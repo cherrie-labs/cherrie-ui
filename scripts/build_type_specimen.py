@@ -1,0 +1,74 @@
+"""components/Typography — 글자 스타일 견본 카드를 tokens.json 에서 만든다(build_bundle.py 가 부른다).
+
+디자인 시스템 페이지의 Typography 보기는 영어 문장만 보여 주므로, 한글 견본은 이 카드가 맡는다.
+스타일마다: 한글 견본 문장 · 라틴·숫자 · 그 스타일의 실제 쓰임 예(tokens 의 sample)."""
+import html
+import json
+
+from tokens_lib import ROOT, TOKENS
+
+COMP = ROOT / "components"
+KO = "다람쥐 헌 쳇바퀴에 타고파"
+LATIN = "Armatura Aa Bb 0123456789"
+
+
+def build():
+    doc = json.loads(TOKENS.read_text())
+    fams = doc["type"]["families"]
+    rows, count = [], 0
+    for g in doc["type"]["groups"]:
+        rows.append(f'<h2 class="pv-group">{html.escape(g["name"])} <span>· font-{g["family"]}</span></h2>')
+        for st in g["styles"]:
+            count += 1
+            fam = st.get("family", g["family"])
+            meta = f'{st["fontSize"]} / {st["lineHeight"]} · {st["fontWeight"]}' + (f' · {st["letterSpacing"]}' if "letterSpacing" in st else "")
+            rows.append(
+                f'<div class="pv-row"><div class="pv-meta"><code class="pv-name">{st["name"]}</code>'
+                f'<span class="pv-spec">{html.escape(meta)}</span></div>'
+                f'<div class="pv-samples {st["name"]}" style="font-family: var(--font-{fam})">'
+                f'<p class="pv-ko">{KO}</p><p class="pv-sample">{html.escape(st.get("sample", ""))}</p>'
+                f'<p class="pv-latin">{LATIN}</p></div>'
+                f'<p class="pv-usage">{html.escape(st.get("usage", ""))}</p></div>')
+    height = 140 + count * 150
+    page = f'''<!-- @dsCard group="Foundations" height={height} subtitle="한글·라틴·숫자를 함께 보는 글자 스타일 견본" -->
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Typography — preview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  body {{ margin: 0; padding: var(--space-16); background: var(--bg); color: var(--text); }}
+  .pv-group {{ margin: var(--space-24) 0 var(--space-8); font: 500 11px/16px var(--font-mono); letter-spacing: .06em; color: var(--text-3); }}
+  .pv-group:first-child {{ margin-top: 0; }}
+  .pv-group span {{ letter-spacing: 0; }}
+  .pv-row {{ display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: var(--space-4) var(--space-16); padding: var(--space-12) 0; border-top: 1px solid var(--border); }}
+  .pv-meta {{ display: grid; gap: var(--space-2); align-content: start; }}
+  .pv-name {{ font: 600 13px/20px var(--font-mono); color: var(--text); }}
+  .pv-spec {{ font: 400 12px/16px var(--font-mono); color: var(--text-3); font-variant-numeric: tabular-nums; }}
+  .pv-samples {{ display: grid; gap: var(--space-4); min-width: 0; }}
+  .pv-samples p {{ margin: 0; overflow-wrap: anywhere; }}
+  .pv-samples .pv-latin {{ color: var(--text-2); }}
+  .pv-usage {{ grid-column: 2; margin: 0; font: 400 12px/16px var(--font-sans); color: var(--text-3); }}
+  @media (max-width: 600px) {{ .pv-row {{ grid-template-columns: minmax(0, 1fr); }} .pv-usage {{ grid-column: 1; }} }}
+</style>
+</head>
+<body class="ui-root">
+{"".join(rows)}
+</body>
+</html>
+'''
+    d = COMP / "Typography"
+    d.mkdir(exist_ok=True)
+    (d / "preview.html").write_text(page)
+    (d / "README.md").write_text(
+        "글자 스타일 전부를 한글·라틴·숫자로 함께 보는 견본이다. 디자인 시스템 페이지의 Typography 보기는 영어 문장만 보여 주므로 한글 확인은 이 카드로 한다.\n\n"
+        "`scripts/build_type_specimen.py`가 `tokens.json`의 `type`에서 만든다. 스타일을 바꾸면 빌드가 다시 만든다 — 손으로 고치지 않는다.\n\n"
+        "## 볼 것\n\n- 한글과 라틴·숫자가 같은 줄 높이 안에서 높이와 굵기가 어긋나지 않는지.\n"
+        "- 제목 계열(`display`, `heading-*`)의 음수 자간이 한글을 너무 좁히지 않는지.\n"
+        "- 고정폭(`overline`, `code`, `numeric`)에서 한글이 대체 글꼴로 넘어갈 때 크기가 튀지 않는지.\n")
+    print(f"썼다: components/Typography ({count}개 스타일)")
+
+
+if __name__ == "__main__":
+    build()

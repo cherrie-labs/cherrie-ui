@@ -435,6 +435,14 @@
       "globe-hemisphere-east"
     ]
   },
+  "Diagram": {
+    "css": [
+      "00-base.css",
+      "diagram.css"
+    ],
+    "js": [],
+    "icons": []
+  },
   "Dialog": {
     "css": [
       "00-base.css",

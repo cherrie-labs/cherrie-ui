@@ -4,7 +4,9 @@ import json
 import re
 import sys
 
+from build_catalog import build as build_catalog, ordered_names
 from build_icons import generate as build_icons
+from build_type_specimen import build as build_type_specimen
 from tokens_lib import ROOT
 
 SRC = ROOT / "src"
@@ -29,7 +31,7 @@ def build_css():
 
 
 def build_js():
-    comps = sorted(p.name for p in OUT.iterdir() if p.is_dir() and p.name != "Cover")
+    comps = ordered_names()  # 목록 카드 → 묶음 순 → 이름 순(페이지 표시 순서)
     header = {"format": 4, "namespace": NAMESPACE, "components": [{"name": c} for c in comps]}
     parts = []
     for f in sorted((SRC / "js").glob("*.js")):
@@ -43,6 +45,8 @@ def build_js():
 
 
 if __name__ == "__main__":
+    build_type_specimen()
+    build_catalog()
     build_icons()
     build_css()
     build_js()

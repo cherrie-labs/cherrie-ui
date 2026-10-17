@@ -42,27 +42,79 @@
     host.appendChild(probe);
     function c(t) { return hex(probe, "color", t); }
     var font = getComputedStyle(host).getPropertyValue("--font-sans").trim() || "sans-serif";
+    /* Diagram 컴포넌트와 같은 규칙: 바탕 surface · 테두리 border-strong · 글자 text · 선 text-2.
+       강조색은 쓰지 않는다. 초점은 사용자가 classDef focal 을 달 때만(아래 THEME_CSS) */
     var v = {
       darkMode: false,
-      background: c("surface"), fontFamily: font, fontSize: "14px",
-      primaryColor: c("accent-soft"), primaryTextColor: c("text"), primaryBorderColor: c("accent"),
+      background: c("surface"), fontFamily: font, fontSize: "13px",
+      primaryColor: c("surface"), primaryTextColor: c("text"), primaryBorderColor: c("border-strong"),
       secondaryColor: c("surface-sunken"), secondaryTextColor: c("text"), secondaryBorderColor: c("border-strong"),
       tertiaryColor: c("surface"), tertiaryTextColor: c("text"), tertiaryBorderColor: c("border-strong"),
-      mainBkg: c("accent-soft"), nodeBorder: c("accent"), nodeTextColor: c("text"), textColor: c("text"),
-      lineColor: c("border-strong"), clusterBkg: c("surface-sunken"), clusterBorder: c("border-strong"),
+      mainBkg: c("surface"), nodeBorder: c("border-strong"), nodeTextColor: c("text"), textColor: c("text"),
+      lineColor: c("text-2"), clusterBkg: c("surface-sunken"), clusterBorder: c("border-strong"),
       titleColor: c("text"), edgeLabelBackground: c("surface"),
-      noteBkgColor: c("warning-soft"), noteTextColor: c("text"), noteBorderColor: c("warning"),
-      actorBkg: c("accent-soft"), actorBorder: c("accent"), actorTextColor: c("text"), actorLineColor: c("border-strong"),
-      signalColor: c("text"), signalTextColor: c("text"),
+      noteBkgColor: c("surface-sunken"), noteTextColor: c("text"), noteBorderColor: c("border-strong"),
+      actorBkg: c("surface"), actorBorder: c("border-strong"), actorTextColor: c("text"), actorLineColor: c("border-strong"),
+      signalColor: c("text-2"), signalTextColor: c("text-2"),
       labelBoxBkgColor: c("surface-sunken"), labelBoxBorderColor: c("border-strong"), labelTextColor: c("text"), loopTextColor: c("text"),
-      activationBkgColor: c("accent-soft"), activationBorderColor: c("accent"),
-      sequenceNumberColor: c("text-on-accent"),
-      stateBkg: c("accent-soft"), altBackground: c("surface-sunken"), compositeBackground: c("surface-sunken"),
-      compositeTitleBackground: c("surface-sunken"), transitionColor: c("border-strong"), specialStateColor: c("text-2"),
-      labelColor: c("text"), stateLabelColor: c("text"), transitionLabelColor: c("text"), compositeBorder: c("border-strong"), innerEndBackground: c("accent"), nodeBkg: c("accent-soft"), errorBkgColor: c("danger-soft"), errorTextColor: c("danger-text")
+      activationBkgColor: c("surface-sunken"), activationBorderColor: c("text-2"),
+      sequenceNumberColor: c("surface"),
+      stateBkg: c("surface"), altBackground: c("surface-sunken"), compositeBackground: c("surface-sunken"),
+      compositeTitleBackground: c("surface-sunken"), transitionColor: c("text-2"), specialStateColor: c("text-2"),
+      labelColor: c("text"), stateLabelColor: c("text"), transitionLabelColor: c("text-2"), compositeBorder: c("border-strong"), innerEndBackground: c("text"), nodeBkg: c("surface"), errorBkgColor: c("danger-soft"), errorTextColor: c("danger-text")
     };
     host.removeChild(probe);
     return v;
+  }
+
+  /* 라이브러리가 만든 SVG 의 겉모양을 토큰으로 덮는다. 값이 var() 라 밝음·어두움을 그대로 따라간다.
+     그림자·그라데이션 없음, 모서리 6, 선 text-2, 라벨 바탕 surface(마스크 역할), 초점(.focal)만 accent */
+  var THEME_CSS = [
+    ".node rect, .node polygon, .node circle, .node ellipse, .node path { stroke-width: 1px; filter: none; }",
+    ".node rect { rx: 6px; ry: 6px; }",
+    ".node.focal rect, .node.focal polygon, .node.focal circle, .node.focal ellipse, .node.focal path { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.2px; }",
+    ".nodeLabel, .nodeLabel p, .label, .label text { color: var(--text); fill: var(--text); font-weight: 500; }",
+    ".cluster rect { rx: 8px; ry: 8px; fill: var(--surface-sunken); stroke: var(--border-strong); stroke-width: 1px; stroke-dasharray: 4 4; }",
+    ".cluster-label, .cluster-label span, .cluster-label p, .cluster text { color: var(--text-3); fill: var(--text-3); font-weight: 600; }",
+    ".flowchart-link, .edgePath .path, path.transition, .relationshipLine { stroke: var(--text-2); stroke-width: 1.2px; }",
+    ".arrowheadPath, .marker, .marker.cross { fill: var(--text-2); stroke: var(--text-2); }",
+    ".edgeLabel, .edgeLabel p, .edgeLabel span, .labelBkg { background-color: var(--surface); color: var(--text-2); font: 500 12px var(--font-sans); }",
+    "foreignObject { overflow: visible; }", /* 라벨 폭은 라이브러리가 글꼴 적용 전에 재서 한글·대문자가 잘릴 수 있다 */
+    ".edgeLabel rect { fill: var(--surface); opacity: 1; }",
+    ".edgeLabel text, .edgeLabel tspan { fill: var(--text-2); }",
+    /* 시퀀스 */
+    "rect.actor, .actor { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1px; rx: 6px; ry: 6px; }",
+    "text.actor, text.actor > tspan { fill: var(--text); stroke: none; font: 600 13px var(--font-sans); }",
+    ".actor-line { stroke: var(--border-strong); stroke-width: 1px; stroke-dasharray: 3 3; }",
+    ".messageLine0, .messageLine1 { stroke: var(--text-2); stroke-width: 1.2px; }",
+    ".messageLine1 { stroke-dasharray: 5 4; }",
+    "#arrowhead path, #crosshead path, #filled-head path { fill: var(--text-2); stroke: var(--text-2); }",
+    ".messageText, .messageText > tspan { fill: var(--text-2) !important; stroke: none !important; font: 500 12px var(--font-sans) !important; }",
+    ".sequenceNumber { fill: var(--surface); }",
+    ".activation0, .activation1, .activation2 { fill: var(--surface-sunken); stroke: var(--text-2); stroke-width: 1px; }",
+    ".note { fill: var(--surface-sunken); stroke: var(--border-strong); stroke-width: 1px; }",
+    ".noteText, .noteText > tspan { fill: var(--text); stroke: none; font: 400 12px var(--font-sans); }",
+    ".labelBox { fill: var(--surface-sunken); stroke: var(--border-strong); }",
+    ".labelText, .labelText > tspan, .loopText, .loopText > tspan { fill: var(--text); stroke: none; }",
+    ".loopLine { stroke: var(--border-strong); stroke-dasharray: 4 3; }",
+    /* 상태도 */
+    ".statediagram-state rect, .stateGroup rect { rx: 6px; ry: 6px; }",
+    ".node circle.state-start, .node circle.state-end { fill: var(--text); stroke: var(--text); }",
+    "#statediagram-barbEnd, .transition + marker path { fill: var(--text-2); stroke: var(--text-2); }",
+    ".statediagram-cluster rect { fill: var(--surface-sunken); stroke: var(--border-strong); }"
+  ].join("\n");
+
+  function config(host) {
+    var fam = getComputedStyle(host).getPropertyValue("--font-sans").trim() || "sans-serif";
+    return {
+      startOnLoad: false, securityLevel: "strict", theme: "base", themeVariables: themeVariables(host), themeCSS: THEME_CSS, fontFamily: fam,
+      flowchart: { curve: "step", nodeSpacing: 48, rankSpacing: 80, padding: 16, useMaxWidth: false },
+      sequence: {
+        useMaxWidth: false, mirrorActors: false, width: 152, height: 48, actorMargin: 48, boxMargin: 12, boxTextMargin: 8, noteMargin: 12, messageMargin: 40, diagramMarginX: 16, diagramMarginY: 16,
+        actorFontFamily: fam, actorFontSize: 13, actorFontWeight: 600, messageFontFamily: fam, messageFontSize: 12, messageFontWeight: 500, noteFontFamily: fam, noteFontSize: 12, noteFontWeight: 400
+      },
+      state: { useMaxWidth: false }
+    };
   }
 
   function dedent(text) {
@@ -95,7 +147,11 @@
   Armatura.register("mermaid", function (root) {
     var srcEl = root.querySelector("[data-mermaid-src]") || root.querySelector("script[type='text/plain']");
     var source = dedent(srcEl ? srcEl.textContent : (root.getAttribute("data-source") || ""));
-    var title = root.getAttribute("data-title") || "다이어그램";
+    var accT = /^\s*accTitle\s*:\s*(.+)$/m.exec(source);
+    var accD = /^\s*accDescr\s*:\s*(.+)$/m.exec(source) || /accDescr\s*\{([\s\S]*?)\}/.exec(source);
+    var title = root.getAttribute("data-title") || (accT && accT[1].trim()) || "다이어그램";
+    /* 캡션: 이 그림이 말하는 주장 한 문장. data-caption 이 먼저, 없으면 원문의 accDescr */
+    var caption = (root.getAttribute("data-caption") || (accD && accD[1].replace(/\s+/g, " ").trim()) || "");
     var id = ++uid;
     var z = 1, auto = true, nat = null, state = "idle", view = "diagram", dead = false, timer = 0;
 
@@ -147,6 +203,10 @@
     viewport.hidden = true;
     [wait, viewport, err, srcPre].forEach(function (n) { body.appendChild(n); });
     root.appendChild(body);
+    if (caption) {
+      root.classList.add("ui-mermaid--captioned");
+      root.appendChild(mk("figcaption", "ui-mermaid__caption", caption));
+    }
     var status = mk("span", "ui-mermaid__status"); status.setAttribute("role", "status");
     root.appendChild(status);
 
@@ -269,7 +329,7 @@
         var key = (document.documentElement.getAttribute("data-theme") || "light") + "\u0000" + source;
         if (cache[key]) return Promise.resolve({ svg: cache[key] }).then(onDrawn);
         try {
-          window.mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "base", themeVariables: themeVariables(root), fontFamily: getComputedStyle(root).getPropertyValue("--font-sans").trim() || undefined });
+          window.mermaid.initialize(config(root));
         } catch (e) { /* 이미 초기화됐으면 그대로 */ }
         return Promise.resolve(window.mermaid.parse(source)).then(function () {
           return window.mermaid.render(rid, source);
@@ -290,6 +350,9 @@
           var h = vb && vb.height ? vb.height : parseFloat(svg.getAttribute("height")) || 300;
           svg.setAttribute("width", String(w)); svg.setAttribute("height", String(h));
           svg.style.maxWidth = "none";
+          /* 그림은 하나의 이미지로 읽힌다. accTitle 이 있으면 라이브러리가 단 제목·설명 연결을 그대로 쓴다 */
+          svg.setAttribute("role", "img");
+          if (!svg.getAttribute("aria-labelledby")) svg.setAttribute("aria-label", caption ? title + ". " + caption : title);
           nat = { w: w, h: h };
           var first = state !== "drawn";
           state = "drawn";

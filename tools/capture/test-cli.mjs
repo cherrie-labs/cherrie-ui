@@ -55,5 +55,22 @@ try {
   assert.equal(diff.summary.changed,4);
   assert(diff.captures.every(c=>c.comparison.percent>99));
   assert((await fs.readFile(path.join(fixture,'changed/index.html'),'utf8')).includes('바뀜'));
-  console.log('PASS: HTML 보존·스크립트 순서·4조건·오류 수집·실패 종료·동일/다른 PNG 비교·바뀜 비실패');
+  // Layout warnings do not change the default exit code; strict mode opts in.
+  await fs.writeFile(path.join(fixture,'components/Good/preview.html'), '<!doctype html><html><head></head><body><button class="ui-btn" style="height:35px;background:white;color:black">Layout fixture</button></body></html>');
+  const advisory = await run(['--only','Good','--out',path.join(fixture,'advisory')]);
+  assert.equal(advisory.code,0,advisory.output);
+  const advisoryReport=JSON.parse(await fs.readFile(path.join(fixture,'advisory/report.json')));
+  assert.equal(advisoryReport.layout.byCategory['control-height'],2);
+  assert(advisoryReport.layout.warnings>=2);
+  assert.equal(advisoryReport.summary.failed,0);
+  const strict = await run(['--only','Good','--layout-strict','--out',path.join(fixture,'strict')]);
+  assert.equal(strict.code,1,strict.output);
+  const strictReport=JSON.parse(await fs.readFile(path.join(fixture,'strict/report.json')));
+  assert.equal(strictReport.summary.failed,2);
+  assert(strictReport.captures.filter(c=>c.theme==='light').every(c=>c.failures.includes('layout')));
+  const warning=strictReport.captures.find(c=>c.layout?.warnings.length).layout.warnings[0];
+  const svg=await fs.readFile(path.join(fixture,'strict',warning.crop),'utf8');
+  assert(svg.includes('stroke="#ff2020"'));
+  assert((await fs.readFile(path.join(fixture,'strict/index.html'),'utf8')).includes(warning.crop));
+  console.log('PASS: HTML 보존·스크립트 순서·4조건·오류 수집·실패 종료·동일/다른 PNG 비교·바뀜 비실패·layout 경고/strict 종료·빨간 상자 확대');
 } finally { await fs.rm(fixture,{recursive:true,force:true}); }

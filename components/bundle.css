@@ -165,6 +165,9 @@
   .ui-app-shell__drawer.ui-overlay--drawer { display: none; }
 }
 
+/* 상단 막대의 조작 요소는 모두 control-sm(32px)로 맞춘다 — 검색 칸(ui-input--sm)과 단추 높이가 갈리지 않게 */
+.ui-app-shell__top .ui-btn { --_h: var(--control-sm); }
+
 /* ── aspect-ratio.css ── */
 /* AspectRatio */
 .ui-aspect { position: relative; display: grid; place-items: center; width: 100%; min-width: 0; aspect-ratio: var(--_ratio, 16 / 9); overflow: hidden; border-radius: var(--radius-lg); background: var(--surface-sunken); color: var(--text-3); }
@@ -891,6 +894,66 @@ td[data-range="middle"] > .ui-calendar__day[aria-current="date"] { border-radius
 .ui-datetime-input__tz { display: flex; align-items: center; gap: var(--space-4); margin: 0; }
 .ui-datetime-input__tz .ui-icon { color: var(--text-3); }
 
+/* ── diagram.css ── */
+/* Diagram — 손으로 배치한 편집용 다이어그램(인라인 SVG).
+   SVG 안의 색·글꼴은 전부 이 클래스가 칠한다. 마크업에는 리터럴 색을 쓰지 않는다. */
+.ui-diagram {
+  --_paper: var(--surface); /* 노드 바탕·라벨 마스크가 같은 값이어야 선이 비치지 않는다 */
+  display: grid; gap: var(--space-12); min-width: 0; max-width: 100%; margin: 0; color: var(--text);
+}
+.ui-diagram__scroll {
+  min-width: 0; max-width: 100%; overflow-x: auto; padding: var(--space-16);
+  border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--_paper);
+}
+.ui-diagram__scroll:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+/* 캔버스는 읽을 수 있는 폭(viewBox 폭)을 지킨다. 좁은 화면에서는 줄어들지 않고 가로로 스크롤한다 */
+.ui-diagram__svg { display: block; width: 100%; height: auto; min-width: var(--_w, 0); overflow: visible; }
+.ui-diagram__caption { max-width: var(--prose-max); font: 400 14px/22px var(--font-sans); color: var(--text-2); }
+
+/* 영역(신뢰 경계) */
+.ui-diagram__zone { fill: var(--surface-sunken); stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 4 4; }
+.ui-diagram__zone-label { font: 600 12px var(--font-sans); fill: var(--text-3); }
+.ui-diagram__row-label { font: 600 12px var(--font-sans); fill: var(--text-2); }
+.ui-diagram__rule { stroke: var(--border); stroke-width: 1; }
+
+/* 노드 상자: 불투명 마스크 → 상자 → 종류 꼬리표 → 이름 → 기술 보조 글자 */
+.ui-diagram__node-mask { fill: var(--_paper); }
+.ui-diagram__node { fill: var(--surface); stroke: var(--text); stroke-width: 1; stroke-linejoin: round; }
+.ui-diagram__node--store { fill: var(--surface-sunken); stroke: var(--text-2); }
+.ui-diagram__node--external { fill: var(--surface); stroke: var(--border-strong); }
+.ui-diagram__node--async { stroke: var(--border-strong); stroke-dasharray: 4 3; }
+.ui-diagram__node--focal { fill: var(--accent-soft); stroke: var(--accent); } /* 초점: 한 그림에 1~2개 */
+.ui-diagram__tag { fill: none; stroke: var(--border-strong); stroke-width: .8; }
+.ui-diagram__tag--focal { stroke: var(--accent); }
+.ui-diagram__tag-text { font: 500 8px var(--font-mono); letter-spacing: .08em; fill: var(--text-2); }
+.ui-diagram__tag-text--focal { fill: var(--accent-text); }
+.ui-diagram__name { font: 600 12px var(--font-sans); fill: var(--text); }
+.ui-diagram__sub { font: 400 9px var(--font-mono); fill: var(--text-2); }
+
+/* 화살표 */
+.ui-diagram__edge { fill: none; stroke: var(--text-2); stroke-width: 1.2; stroke-linejoin: round; }
+.ui-diagram__edge--focal { stroke: var(--accent); stroke-width: 2; } /* 강조색과 링크색이 가까운 테마에서도 굵기로 갈린다 */
+.ui-diagram__edge--link { stroke: var(--info); }
+.ui-diagram__edge--async { stroke-width: 1; stroke-dasharray: 5 4; }
+.ui-diagram__head { fill: var(--text-2); }
+.ui-diagram__head--focal { fill: var(--accent); }
+.ui-diagram__head--link { fill: var(--info); }
+
+/* 화살표 라벨: 라틴은 mono 대문자, 한글은 12px sans 500(대문자·자간 없음). 마스크가 선을 가린다 */
+.ui-diagram__label-mask { fill: var(--_paper); }
+.ui-diagram__label { font: 400 8px var(--font-mono); letter-spacing: .06em; fill: var(--text-3); }
+.ui-diagram__label--ko { font: 500 12px var(--font-sans); letter-spacing: 0; fill: var(--text-2); }
+.ui-diagram__label--focal { fill: var(--accent-text); }
+.ui-diagram__label--link { fill: var(--info-text); }
+
+/* 범례: 아래 가로 띠 */
+.ui-diagram__legend-text { font: 500 12px var(--font-sans); fill: var(--text-2); }
+
+@media print {
+  .ui-diagram__scroll { overflow-x: visible; }
+  .ui-diagram__svg { min-width: 0; }
+}
+
 /* ── dialog.css ── */
 /* Dialog */
 .ui-overlay { position: fixed; inset: 0; z-index: var(--z-overlay); display: grid; place-items: center; padding: var(--space-16); background: var(--overlay); animation: ui-overlay-in var(--duration-fast) var(--ease-smooth-out); }
@@ -964,7 +1027,7 @@ td[data-range="middle"] > .ui-calendar__day[aria-current="date"] { border-radius
 .ui-overlay--drawer[data-under="true"] > .ui-drawer { opacity: 0.6; scale: var(--scale-small); filter: blur(var(--blur-small)); pointer-events: none; }
 .ui-drawer__head { flex: none; display: flex; align-items: flex-start; gap: var(--space-12); padding: var(--space-16) var(--space-24); border-bottom: 1px solid var(--border); }
 .ui-drawer__title { flex: 1; margin: 0; font: 600 18px/28px var(--font-sans); letter-spacing: -0.01em; color: var(--text); text-wrap: balance; }
-.ui-drawer__close { display: grid; place-items: center; width: var(--control-sm); height: var(--control-sm); margin-right: -8px; border: 0; border-radius: var(--radius-md); background: transparent; color: var(--text-2); cursor: pointer; }
+.ui-drawer__close { display: grid; place-items: center; width: var(--control-sm); height: var(--control-sm); margin-right: -8px; padding: 0; border: 0; border-radius: var(--radius-md); background: transparent; color: var(--text-2); cursor: pointer; }
 .ui-drawer__close:hover { background: var(--surface-hover); color: var(--text); }
 .ui-drawer__close:active { background: var(--surface-pressed); }
 .ui-drawer__close:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
@@ -1220,7 +1283,7 @@ a.ui-list__row:hover, button.ui-list__row:hover, .ui-list__row[role="option"]:ho
 .ui-list__description { color: var(--text-2); font-size: 13px; }
 .ui-list__meta { flex: none; color: var(--text-3); font: 400 12px/16px var(--font-sans); }
 .ui-list__actions { display: flex; flex: none; gap: var(--space-4); }
-.ui-list__heading { padding: var(--space-16) var(--space-16) var(--space-8); color: var(--text-3); font: 500 11px/16px var(--font-mono); letter-spacing: .06em; }
+.ui-list__heading { margin: 0; padding: var(--space-16) var(--space-16) var(--space-8); color: var(--text-3); font: 500 11px/16px var(--font-mono); letter-spacing: .06em; }
 .ui-list--divided > li + li, .ui-list--divided > .ui-list__row + .ui-list__row { border-top: 1px solid var(--border); }
 .ui-list--divided .ui-list__row { border-radius: 0; }
 .ui-list--card { padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
@@ -1380,6 +1443,8 @@ a.ui-list__row:hover, button.ui-list__row:hover, .ui-list__row[role="option"]:ho
 .ui-mermaid__wait .ui-skeleton--block { height: 160px; }
 .ui-mermaid__rendered { animation: ui-reveal var(--duration-slow) var(--ease-in-out) both; }
 
+.ui-mermaid__caption { padding: var(--space-12) var(--space-16); border-top: 1px solid var(--border); font: 400 14px/22px var(--font-sans); color: var(--text-2); }
+.ui-mermaid--captioned .ui-mermaid__source { border-radius: 0; }
 .ui-mermaid__source { margin: 0; max-height: var(--_max); overflow: auto; padding: var(--space-12) var(--space-16); background: var(--code-bg); color: var(--code-text); border-radius: 0 0 calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px); font: 400 12.5px/20px var(--font-mono); tab-size: 2; white-space: pre; }
 
 /* 문법 오류 — Alert danger 모양 */
@@ -2366,7 +2431,8 @@ a.ui-list__row:hover, button.ui-list__row:hover, .ui-list__row[role="option"]:ho
 .ui-toast__title { font-weight: 600; }
 .ui-toast__text { color: var(--text-2); font-size: 13px; line-height: 20px; }
 .ui-toast__action { justify-self: start; margin-top: var(--space-4); padding: 0; border: 0; background: none; font: 600 13px/20px var(--font-sans); color: var(--accent-text); cursor: pointer; }
-.ui-toast__close { display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: var(--radius-md); background: transparent; color: var(--text-3); cursor: pointer; }
+/* 28px 누름 영역의 중심을 22px 첫 줄 글자 중심에 맞춘다: (28 − 22) / 2 = 3 */
+.ui-toast__close { display: grid; place-items: center; width: 28px; height: 28px; margin-top: -3px; padding: 0; border: 0; border-radius: var(--radius-md); background: transparent; color: var(--text-3); cursor: pointer; }
 .ui-toast__close:hover { background: var(--surface-hover); color: var(--text); }
 .ui-toast__close svg { width: var(--icon-sm); height: var(--icon-sm); }
 .ui-toast--success { --_mark: var(--success); }

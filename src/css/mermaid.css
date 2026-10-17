@@ -24,6 +24,8 @@
 .ui-mermaid__wait .ui-skeleton--block { height: 160px; }
 .ui-mermaid__rendered { animation: ui-reveal var(--duration-slow) var(--ease-in-out) both; }
 
+.ui-mermaid__caption { padding: var(--space-12) var(--space-16); border-top: 1px solid var(--border); font: 400 14px/22px var(--font-sans); color: var(--text-2); }
+.ui-mermaid--captioned .ui-mermaid__source { border-radius: 0; }
 .ui-mermaid__source { margin: 0; max-height: var(--_max); overflow: auto; padding: var(--space-12) var(--space-16); background: var(--code-bg); color: var(--code-text); border-radius: 0 0 calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px); font: 400 12.5px/20px var(--font-mono); tab-size: 2; white-space: pre; }
 
 /* 문법 오류 — Alert danger 모양 */

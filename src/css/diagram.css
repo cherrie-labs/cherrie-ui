@@ -1,0 +1,58 @@
+/* Diagram — 손으로 배치한 편집용 다이어그램(인라인 SVG).
+   SVG 안의 색·글꼴은 전부 이 클래스가 칠한다. 마크업에는 리터럴 색을 쓰지 않는다. */
+.ui-diagram {
+  --_paper: var(--surface); /* 노드 바탕·라벨 마스크가 같은 값이어야 선이 비치지 않는다 */
+  display: grid; gap: var(--space-12); min-width: 0; max-width: 100%; margin: 0; color: var(--text);
+}
+.ui-diagram__scroll {
+  min-width: 0; max-width: 100%; overflow-x: auto; padding: var(--space-16);
+  border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--_paper);
+}
+.ui-diagram__scroll:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+/* 캔버스는 읽을 수 있는 폭(viewBox 폭)을 지킨다. 좁은 화면에서는 줄어들지 않고 가로로 스크롤한다 */
+.ui-diagram__svg { display: block; width: 100%; height: auto; min-width: var(--_w, 0); overflow: visible; }
+.ui-diagram__caption { max-width: var(--prose-max); font: 400 14px/22px var(--font-sans); color: var(--text-2); }
+
+/* 영역(신뢰 경계) */
+.ui-diagram__zone { fill: var(--surface-sunken); stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 4 4; }
+.ui-diagram__zone-label { font: 600 12px var(--font-sans); fill: var(--text-3); }
+.ui-diagram__row-label { font: 600 12px var(--font-sans); fill: var(--text-2); }
+.ui-diagram__rule { stroke: var(--border); stroke-width: 1; }
+
+/* 노드 상자: 불투명 마스크 → 상자 → 종류 꼬리표 → 이름 → 기술 보조 글자 */
+.ui-diagram__node-mask { fill: var(--_paper); }
+.ui-diagram__node { fill: var(--surface); stroke: var(--text); stroke-width: 1; stroke-linejoin: round; }
+.ui-diagram__node--store { fill: var(--surface-sunken); stroke: var(--text-2); }
+.ui-diagram__node--external { fill: var(--surface); stroke: var(--border-strong); }
+.ui-diagram__node--async { stroke: var(--border-strong); stroke-dasharray: 4 3; }
+.ui-diagram__node--focal { fill: var(--accent-soft); stroke: var(--accent); } /* 초점: 한 그림에 1~2개 */
+.ui-diagram__tag { fill: none; stroke: var(--border-strong); stroke-width: .8; }
+.ui-diagram__tag--focal { stroke: var(--accent); }
+.ui-diagram__tag-text { font: 500 8px var(--font-mono); letter-spacing: .08em; fill: var(--text-2); }
+.ui-diagram__tag-text--focal { fill: var(--accent-text); }
+.ui-diagram__name { font: 600 12px var(--font-sans); fill: var(--text); }
+.ui-diagram__sub { font: 400 9px var(--font-mono); fill: var(--text-2); }
+
+/* 화살표 */
+.ui-diagram__edge { fill: none; stroke: var(--text-2); stroke-width: 1.2; stroke-linejoin: round; }
+.ui-diagram__edge--focal { stroke: var(--accent); stroke-width: 2; } /* 강조색과 링크색이 가까운 테마에서도 굵기로 갈린다 */
+.ui-diagram__edge--link { stroke: var(--info); }
+.ui-diagram__edge--async { stroke-width: 1; stroke-dasharray: 5 4; }
+.ui-diagram__head { fill: var(--text-2); }
+.ui-diagram__head--focal { fill: var(--accent); }
+.ui-diagram__head--link { fill: var(--info); }
+
+/* 화살표 라벨: 라틴은 mono 대문자, 한글은 12px sans 500(대문자·자간 없음). 마스크가 선을 가린다 */
+.ui-diagram__label-mask { fill: var(--_paper); }
+.ui-diagram__label { font: 400 8px var(--font-mono); letter-spacing: .06em; fill: var(--text-3); }
+.ui-diagram__label--ko { font: 500 12px var(--font-sans); letter-spacing: 0; fill: var(--text-2); }
+.ui-diagram__label--focal { fill: var(--accent-text); }
+.ui-diagram__label--link { fill: var(--info-text); }
+
+/* 범례: 아래 가로 띠 */
+.ui-diagram__legend-text { font: 500 12px var(--font-sans); fill: var(--text-2); }
+
+@media print {
+  .ui-diagram__scroll { overflow-x: visible; }
+  .ui-diagram__svg { min-width: 0; }
+}

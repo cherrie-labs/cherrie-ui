@@ -105,7 +105,7 @@ def pack(css_files, js_files, icons):
 def manifest():
     cidx, jidx = css_index(), js_index()
     out = {}
-    for d in sorted(p for p in COMP.iterdir() if p.is_dir() and p.name != "Cover"):
+    for d in sorted(p for p in COMP.iterdir() if p.is_dir() and p.name not in ("Cover", "Catalog", "Typography")):
         if not (d / "preview.html").exists():
             continue
         css, js, icons = needs(d.name, cidx, jidx)

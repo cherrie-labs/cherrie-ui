@@ -1,0 +1,142 @@
+"""components/Catalog — 전체 컴포넌트 목록 카드를 만든다(build_bundle.py 가 부른다).
+
+각 미리보기 1행의 group 과 README 첫 문장으로 묶음별 목록을 그린다. 이름을 누르면
+디자인 시스템 페이지의 그 컴포넌트 줄로 스크롤한다(미리보기는 페이지와 같은 출처에서 돈다).
+페이지 밖에서 열면 스크롤 대신 이름만 보인다."""
+import html
+import json
+import re
+
+from tokens_lib import ROOT
+
+COMP = ROOT / "components"
+GROUP_ORDER = ["Overview", "Foundations", "Layout", "Navigation", "Actions", "Forms", "Feedback",
+               "Overlays", "Data", "Content", "Identity", "Templates"]
+GROUP_KO = {"Overview": "둘러보기", "Foundations": "기초", "Layout": "배치", "Navigation": "탐색", "Actions": "동작",
+            "Forms": "입력", "Feedback": "상태", "Overlays": "겹침", "Data": "데이터", "Content": "내용",
+            "Identity": "사람", "Templates": "화면 견본"}
+SKIP = {"Cover", "Catalog"}
+
+
+def entries():
+    out = []
+    for d in sorted(p for p in COMP.iterdir() if p.is_dir() and p.name not in SKIP):
+        pv = d / "preview.html"
+        if not pv.exists():
+            continue
+        m = re.search(r'group="([^"]+)"', pv.read_text().split("\n", 1)[0])
+        group = m.group(1) if m else "Content"
+        first = ""
+        rd = d / "README.md"
+        if rd.exists():
+            line = rd.read_text().strip().split("\n")[0]
+            first = re.split(r"(?<=다\.)\s|(?<=\.)\s", line)[0].strip()
+            first = re.sub(r"`([^`]*)`", r"\1", first)
+        out.append({"name": d.name, "group": group, "summary": first})
+    return out
+
+
+def ordered_names():
+    """페이지의 컴포넌트 순서: 목록 카드 → 묶음 순서 → 이름 순."""
+    rank = {g: i for i, g in enumerate(GROUP_ORDER)}
+    es = sorted(entries(), key=lambda e: (rank.get(e["group"], 99), e["name"]))
+    return ["Catalog"] + [e["name"] for e in es]
+
+
+def build():
+    es = entries()
+    rank = {g: i for i, g in enumerate(GROUP_ORDER)}
+    groups = {}
+    for e in sorted(es, key=lambda e: (rank.get(e["group"], 99), e["name"])):
+        groups.setdefault(e["group"], []).append(e)
+    sections = []
+    for g, items in groups.items():
+        cells = "".join(
+            f'<li><button type="button" class="pv-item" data-target="{html.escape(e["name"])}">'
+            f'<span class="pv-name">{html.escape(e["name"])}</span>'
+            f'<span class="pv-sum">{html.escape(e["summary"])}</span></button></li>'
+            for e in items)
+        sections.append(
+            f'<section class="pv-group" data-group="{g}"><h2 class="pv-head">{GROUP_KO.get(g, g)}'
+            f' <span class="pv-count">{len(items)}</span></h2><ul class="pv-list">{cells}</ul></section>')
+    rows = sum(max(1, -(-len(v) // 3)) for v in groups.values())
+    height = 120 + len(groups) * 56 + rows * 64
+    page = f'''<!-- @dsCard group="Overview" height={height} subtitle="전체 목록 — 이름을 누르면 그 컴포넌트로 바로 갑니다" -->
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Catalog — preview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  body {{ margin: 0; padding: var(--space-16); background: var(--bg); }}
+  .pv-top {{ display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); margin-bottom: var(--space-16); }}
+  .pv-top .ui-input-wrap {{ flex: 1 1 240px; max-width: 360px; }}
+  .pv-total {{ font: 500 12px/16px var(--font-mono); color: var(--text-3); }}
+  .pv-group {{ margin-bottom: var(--space-16); }}
+  .pv-group[hidden] {{ display: none; }}
+  .pv-head {{ margin: 0 0 var(--space-8); font: 500 11px/16px var(--font-mono); letter-spacing: .06em; color: var(--text-3); }}
+  .pv-count {{ color: var(--text-3); font-variant-numeric: tabular-nums; }}
+  .pv-list {{ list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-8); }}
+  .pv-list li[hidden] {{ display: none; }}
+  .pv-item {{ display: grid; gap: var(--space-2); width: 100%; min-height: 56px; padding: var(--space-8) var(--space-12); text-align: left; cursor: pointer;
+    background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius-md); font: inherit;
+    transition: border-color var(--duration-quick) var(--ease-smooth-out); }}
+  .pv-item:hover {{ border-color: var(--border-strong); }}
+  .pv-item:focus-visible {{ outline: 2px solid var(--focus-ring); outline-offset: 2px; }}
+  .pv-name {{ font: 600 14px/20px var(--font-sans); }}
+  .pv-sum {{ font: 400 12px/16px var(--font-sans); color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }}
+</style>
+</head>
+<body class="ui-root">
+<div class="pv-top">
+  <div class="ui-input-wrap"><i class="ui-icon" data-icon="magnifying-glass"></i><input class="ui-input" id="pv-q" type="search" placeholder="이름이나 설명으로 찾기" aria-label="컴포넌트 찾기"></div>
+  <span class="pv-total" id="pv-total" aria-live="polite">{len(es)}개</span>
+</div>
+{"".join(sections)}
+<script>
+(function () {{
+  function jump(name) {{
+    try {{
+      var doc = window.parent && window.parent.document;
+      var row = doc && (doc.querySelector('[data-testid="ds-comp-' + name + '"]') || doc.querySelector('[data-testid="ds-comp-name-' + name + '"]'));
+      if (row) {{ row.scrollIntoView({{ behavior: "smooth", block: "start" }}); return true; }}
+    }} catch (e) {{}}
+    return false;
+  }}
+  document.addEventListener("click", function (e) {{
+    var b = e.target.closest(".pv-item");
+    if (!b) return;
+    if (!jump(b.getAttribute("data-target")) && window.Armatura && Armatura.toast) {{
+      Armatura.toast.show({{ tone: "info", title: b.getAttribute("data-target"), text: "디자인 시스템 페이지 안에서 누르면 그 컴포넌트로 갑니다." }});
+    }}
+  }});
+  var q = document.getElementById("pv-q"), total = document.getElementById("pv-total");
+  q.addEventListener("input", function () {{
+    var v = q.value.trim().toLowerCase(), n = 0;
+    document.querySelectorAll(".pv-group").forEach(function (g) {{
+      var shown = 0;
+      g.querySelectorAll("li").forEach(function (li) {{
+        var hit = !v || li.textContent.toLowerCase().indexOf(v) >= 0;
+        li.hidden = !hit; if (hit) shown++;
+      }});
+      g.hidden = shown === 0; n += shown;
+    }});
+    total.textContent = n + "개";
+  }});
+}})();
+</script>
+</body>
+</html>
+'''
+    d = COMP / "Catalog"
+    d.mkdir(exist_ok=True)
+    (d / "preview.html").write_text(page)
+    (d / "README.md").write_text(
+        "전체 컴포넌트를 묶음별로 한눈에 보는 목록이다. 디자인 시스템 페이지 안에서 이름을 누르면 그 컴포넌트 줄로 바로 간다.\n\n"
+        "`scripts/build_catalog.py`가 각 미리보기의 묶음과 README 첫 문장으로 만든다. 손으로 고치지 않는다.\n")
+    print(f"썼다: components/Catalog ({len(es)}개)")
+
+
+if __name__ == "__main__":
+    build()

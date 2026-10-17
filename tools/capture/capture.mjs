@@ -3,14 +3,16 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
 import http from 'node:http';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
-import { audit } from './audit.mjs';
+import { audit, auditLayout } from './audit.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const args = process.argv.slice(2), options = {};
 for (let i = 0; i < args.length; i++) {
-  if (args[i] === '--help') { console.log('node tools/capture/capture.mjs [--only A,B] [--out folder] [--compare previous-folder]'); process.exit(0); }
+  if (args[i] === '--help') { console.log('node tools/capture/capture.mjs [--only A,B] [--out folder] [--compare previous-folder] [--layout-strict]'); process.exit(0); }
+  if (args[i] === '--layout-strict') { options.layoutStrict = true; continue; }
   if (!['--only', '--out', '--compare'].includes(args[i]) || !args[i + 1] || args[i + 1].startsWith('--')) throw new Error('알 수 없거나 값이 없는 옵션: ' + args[i]);
   options[args[i].slice(2)] = args[++i];
 }
@@ -30,9 +32,24 @@ const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'armatura-capture-'));
 const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 const conditions = [1200, 390].flatMap(width => ['light', 'dark'].map(theme => ({ width, theme, id: `${theme}-${width}` })));
 const report = { version: 1, startedAt: now.toISOString(), root, output: out, compare, conditions, components: names, captures: [], notes: ['정지 화면만 검사하며 닫힌 메뉴·대화상자와 상호작용 이후 상태는 열지 않습니다.', '배경 이미지·그라데이션·겹친 형제 요소·가상 요소의 글자는 대비 계산에서 완전히 재현하지 못합니다. unsupported 항목과 캡처를 함께 확인하세요.', '반복 애니메이션은 끄지 않으며 2초 뒤의 프레임을 찍습니다. 픽셀 비교는 글꼴·브라우저·시간 의존 콘텐츠의 영향도 받습니다.'] };
+// Read source tokens once; the fallback supports isolated fixture repositories.
+let layoutTokens = { controlHeights: [32,40,48], spacing: [0,2,4,6,8,10,12,16,20,24,32,40,48,64] };
+try {
+  const tokens = JSON.parse(await fs.readFile(path.join(root,'tokens.json'),'utf8'));
+  layoutTokens = { controlHeights: tokens.size.tokens.filter(t=>/^control-/.test(t.name)).map(t=>parseFloat(t.value)), spacing: tokens.spacing.tokens.map(t=>parseFloat(t.value)) };
+} catch (error) { if (error.code !== 'ENOENT') throw error; }
+report.layout = { strict: !!options.layoutStrict, conditions: ['light-1200: all five checks', 'light-390: control-height only'], tokens: layoutTokens, warnings: 0, byCategory: {}, checkedCaptures: 0, textMethod: 'Range.getClientRects() first visual line; multi-line list body group box; native input content-box approximation', scope: 'pv-* layout branches excluded; nested ui-* component starts a fresh scope', notes: ['닫힌 상태와 상호작용 뒤 상태는 검사하지 않습니다.', '텍스트 Range 상자는 글꼴 메트릭 상자이며 실제 잉크 윤곽과 다를 수 있습니다.', 'calc/auto 및 토큰에서 1px 차이는 눈금 밖(계산) 후보로 분류합니다. 원인 확정은 CSS 확인이 필요합니다.'] };
 let browser, context, server;
 const files = new Map();
 try {
+  // Freeze shared built assets for one run, even if another worker rebuilds them.
+  report.resources = {};
+  for (const relative of ['tokens.css','components/bundle.css','components/bundle.js']) {
+    const bytes = await fs.readFile(path.join(root,relative));
+    const target = path.join(temporary,path.basename(relative));
+    await fs.writeFile(target,bytes); files.set('/'+relative,target);
+    report.resources[relative] = { sha256: createHash('sha256').update(bytes).digest('hex'), bytes: bytes.length };
+  }
   for (const name of names) {
     const preview = await fs.readFile(path.join(root, 'components', name, 'preview.html'), 'utf8');
     for (const condition of conditions) {
@@ -84,7 +101,9 @@ try {
         });
         await page.waitForTimeout(2000);
         item.audit = await page.evaluate(audit);
-        await page.screenshot({ path: path.join(out, item.image), fullPage: true, animations: 'allow', timeout: 30000 });
+        if (job.theme === 'light') item.layout = await page.evaluate(auditLayout, { ...layoutTokens, heightOnly: job.width === 390 });
+        const png = await page.screenshot({ path: path.join(out, item.image), fullPage: true, animations: 'allow', timeout: 30000 });
+        item.imageSize = { width: png.readUInt32BE(16), height: png.readUInt32BE(20) };
         if (compare) {
           try {
             await fs.access(path.join(compare, item.image));
@@ -111,9 +130,10 @@ try {
       if (item.audit?.blank) item.failures.push('blank');
       if (item.audit?.icons.length) item.failures.push('icons');
       if (item.audit?.contrast.length) item.failures.push('contrast');
+      if (options.layoutStrict && item.layout?.warnings.length) item.failures.push('layout');
       item.passed = !item.failures.length;
       report.captures.push(item);
-      console.log(`${report.captures.length}/${names.length * 4} ${job.name} ${job.id}: ${item.passed ? 'PASS' : item.failures.join(', ')}${item.comparison?.changed ? ' 바뀜' : ''}`);
+      console.log(`${report.captures.length}/${names.length * 4} ${job.name} ${job.id}: ${item.passed ? 'PASS' : item.failures.join(', ')}${item.comparison?.changed ? ' 바뀜' : ''}${item.layout?.warnings.length ? ' · 간격/정렬 경고 '+item.layout.warnings.length : ''}`);
     }
   }
   await Promise.all(Array.from({ length: 4 }, run));
@@ -125,8 +145,67 @@ try {
 report.captures.sort((a,b) => names.indexOf(a.component)-names.indexOf(b.component) || conditions.findIndex(c => c.id===a.condition)-conditions.findIndex(c => c.id===b.condition));
 report.finishedAt = new Date().toISOString();
 report.summary = { total: report.captures.length, passed: report.captures.filter(c => c.passed).length, failed: report.captures.filter(c => !c.passed).length, changed: report.captures.filter(c => c.comparison?.changed).length, byCondition: Object.fromEntries(conditions.map(c => { const rows=report.captures.filter(r=>r.condition===c.id);return [c.id,{passed:rows.filter(r=>r.passed).length,failed:rows.filter(r=>!r.passed).length}]; })) };
+// CSS source locations are candidates: matching rules and variables still need
+// cascade/contents review before attributing a defect to a particular rule.
+const sourceRules = new Map();
+const normalizeRule = value => value.replace(/\s+/g,' ').trim();
+try {
+  for (const file of await fs.readdir(path.join(root,'src/css'))) {
+    if (!file.endsWith('.css')) continue;
+    const css = await fs.readFile(path.join(root,'src/css',file),'utf8');
+    const clean = css.replace(/\/\*[\s\S]*?\*\//g, match=>match.replace(/[^\n]/g,' '));
+    for (const match of clean.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      const rule = normalizeRule(match[1]);
+      if (!rule.includes('.ui-')) continue;
+      const offset = match.index+match[1].search(/\S/);
+      const entry = { file: 'src/css/'+file, line: clean.slice(0,offset).split('\n').length, rule };
+      if (!sourceRules.has(rule)) sourceRules.set(rule,[]);
+      sourceRules.get(rule).push(entry);
+    }
+  }
+} catch (error) { if (error.code !== 'ENOENT') throw error; }
+function sourceHints(w) {
+  const authored = [...(w.authored||[]), ...(w.values||[]).flatMap(v=>v.authored||[])];
+  return [...new Map(authored.flatMap(a=>sourceRules.get(normalizeRule(a.rule))||[]).map(s=>[s.file+':'+s.line,s])).values()];
+}
+for (const c of report.captures) if (c.layout) {
+  report.layout.checkedCaptures++;
+  report.layout.warnings += c.layout.warnings.length;
+  for (const w of c.layout.warnings) {
+    w.sourceCandidates = sourceHints(w);
+    report.layout.byCategory[w.category] = (report.layout.byCategory[w.category] || 0) + 1;
+  }
+}
+// Standalone SVG crops reuse the unchanged PNG: red boxes show the actual
+// measured geometry, and viewBox supplies a zoom without changing the page.
+await fs.mkdir(path.join(out,'layout'), { recursive:true });
+function layoutSVG(c, rectangles, crop = false) {
+  const docHeight = c.imageSize?.height || 900, docWidth = c.imageSize?.width || c.width;
+  const left = Math.max(0, Math.min(...rectangles.map(r=>r.x))-12);
+  const top = Math.max(0, Math.min(...rectangles.map(r=>r.y))-12);
+  const right = Math.min(docWidth, Math.max(...rectangles.map(r=>r.x+r.width))+12);
+  const bottom = Math.min(docHeight, Math.max(...rectangles.map(r=>r.y+r.height))+12);
+  const view = crop ? [left,top,Math.max(1,right-left),Math.max(1,bottom-top)] : [0,0,docWidth,docHeight];
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${Math.min(1400,view[2]*2)}" height="${Math.min(1200,view[3]*2)}" viewBox="${view.join(' ')}"><image href="../${escape(c.image)}" width="${docWidth}" height="${docHeight}" preserveAspectRatio="xMinYMin meet"/>${rectangles.map(r=>`<rect x="${r.x}" y="${r.y}" width="${Math.max(.5,r.width)}" height="${Math.max(.5,r.height)}" fill="none" stroke="#ff2020" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`).join('')}</svg>`;
+}
+for (const c of report.captures) if (c.layout?.warnings.length) {
+  const prefix = `${c.component}-${c.condition}`;
+  const rectangles = c.layout.warnings.flatMap(w=>w.peers?.map(p=>p.textRect || p.rect) || [w.rect]);
+  c.layout.annotated = `layout/${prefix}.svg`;
+  await fs.writeFile(path.join(out,c.layout.annotated), layoutSVG(c,rectangles));
+  for (const [i,w] of c.layout.warnings.entries()) {
+    w.crop = `layout/${prefix}-${i+1}.svg`;
+    const boxes = w.peers?.map(p=>p.textRect || p.rect) || [w.rect];
+    await fs.writeFile(path.join(out,w.crop), layoutSVG(c,boxes,true));
+  }
+}
 await fs.writeFile(path.join(out, 'report.json'), JSON.stringify(report, null, 2) + '\n');
-const cards = names.map(name => `<section><h2>${escape(name)}</h2><div class="grid">${report.captures.filter(c=>c.component===name).map(c=>`<article class="${c.passed?'pass':'fail'}"><h3>${escape(c.condition)} · ${c.passed?'통과':'실패'}</h3><p>${escape(c.failures.join(', '))}${c.comparison ? c.comparison.error ? ' · 비교 불가' : ` · ${c.comparison.percent.toFixed(3)}% ${c.comparison.changed?'바뀜':'동일 범위'}` : ''}</p><a href="${escape(c.image)}"><img loading="lazy" src="${escape(c.image)}" alt="${escape(name+' '+c.condition)}"></a><details><summary>검사 상세</summary><pre>${escape(JSON.stringify({failures:c.failures,consoleErrors:c.consoleErrors,pageErrors:c.pageErrors,captureError:c.captureError,audit:c.audit,comparison:c.comparison,networkFailures:c.networkFailures},null,2))}</pre></details></article>`).join('')}</div></section>`).join('');
-await fs.writeFile(path.join(out,'index.html'), `<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Armatura 화면 캡처 검사</title><style>body{margin:24px;font:14px/1.5 system-ui;background:#eee;color:#222}section{margin:32px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}article{padding:12px;background:white;border:2px solid #398044;min-width:0}.fail{border-color:#b42318}h3,p{margin:4px 0 8px}img{display:block;width:100%;max-height:500px;object-fit:contain;object-position:top;background:#ddd}pre{overflow:auto;max-height:500px;font-size:12px}@media(max-width:600px){body{margin:8px}.grid{gap:6px}article{padding:6px}}</style><h1>Armatura 화면 캡처 검사</h1><p>${escape(report.startedAt)} · Chrome ${escape(report.browser)} · 전체 ${report.summary.total}, 통과 ${report.summary.passed}, 실패 ${report.summary.failed}, 바뀜 ${report.summary.changed}</p><p><a href="report.json">report.json</a> · 각 행의 왼쪽은 밝음, 오른쪽은 어두움입니다. 첫 행은 1200px, 둘째 행은 390px입니다.</p><ul>${report.notes.map(n=>`<li>${escape(n)}</li>`).join('')}</ul>${cards}</html>`);
-console.log(JSON.stringify({ output: out, ...report.summary }, null, 2));
+function layoutHTML(c) {
+  if (!c.layout) return '';
+  if (!c.layout.warnings.length) return '<p>간격·정렬 경고 0</p>';
+  return `<details><summary>간격·정렬 경고 ${c.layout.warnings.length}</summary><p><a href="${escape(c.layout.annotated)}">빨간 상자 전체 캡처</a></p><ol>${c.layout.warnings.map(w=>`<li><strong>${escape(w.category)}</strong> · ${escape(w.message)}<br><code>${escape(w.classes || w.selector)}</code> · <a href="${escape(w.crop)}" target="_blank">빨간 상자로 확대</a><details><summary>확대 캡처 보기</summary><iframe loading="lazy" title="${escape(w.category+' '+w.classes)}" src="${escape(w.crop)}" width="100%" height="220"></iframe></details><details><summary>위치·실측값</summary><pre>${escape(JSON.stringify(w,null,2))}</pre></details></li>`).join('')}</ol></details>`;
+}
+const cards = names.map(name => `<section><h2>${escape(name)}</h2><div class="grid">${report.captures.filter(c=>c.component===name).map(c=>`<article class="${c.passed?'pass':'fail'}"><h3>${escape(c.condition)} · ${c.passed?'통과':'실패'}</h3><p>${escape(c.failures.join(', '))}${c.comparison ? c.comparison.error ? ' · 비교 불가' : ` · ${c.comparison.percent.toFixed(3)}% ${c.comparison.changed?'바뀜':'동일 범위'}` : ''}</p><a href="${escape(c.image)}"><img loading="lazy" src="${escape(c.image)}" alt="${escape(name+' '+c.condition)}"></a>${layoutHTML(c)}<details><summary>검사 상세</summary><pre>${escape(JSON.stringify({failures:c.failures,consoleErrors:c.consoleErrors,pageErrors:c.pageErrors,captureError:c.captureError,audit:c.audit,layout:c.layout,comparison:c.comparison,networkFailures:c.networkFailures},null,2))}</pre></details></article>`).join('')}</div></section>`).join('');
+await fs.writeFile(path.join(out,'index.html'), `<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Armatura 화면 캡처 검사</title><style>body{margin:24px;font:14px/1.5 system-ui;background:#eee;color:#222}section{margin:32px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}article{padding:12px;background:white;border:2px solid #398044;min-width:0}.fail{border-color:#b42318}h3,p{margin:4px 0 8px}img{display:block;width:100%;max-height:500px;object-fit:contain;object-position:top;background:#ddd}pre{overflow:auto;max-height:500px;font-size:12px}@media(max-width:600px){body{margin:8px}.grid{gap:6px}article{padding:6px}}</style><h1>Armatura 화면 캡처 검사</h1><p>${escape(report.startedAt)} · Chrome ${escape(report.browser)} · 전체 ${report.summary.total}, 통과 ${report.summary.passed}, 실패 ${report.summary.failed}, 바뀜 ${report.summary.changed} · 간격·정렬 경고 ${report.layout.warnings}${report.layout.strict?' (실패 판정)':' (참고)'}</p><p><a href="report.json">report.json</a> · 각 행의 왼쪽은 밝음, 오른쪽은 어두움입니다. 첫 행은 1200px, 둘째 행은 390px입니다.</p><ul>${report.notes.map(n=>`<li>${escape(n)}</li>`).join('')}</ul>${cards}</html>`);
+console.log(JSON.stringify({ output: out, ...report.summary, layout: report.layout }, null, 2));
 process.exitCode = report.summary.failed ? 1 : 0;
