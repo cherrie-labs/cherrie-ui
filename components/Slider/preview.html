@@ -1,0 +1,51 @@
+<!-- @dsCard group="Forms" height=360 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<title>Slider — preview</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  body { margin: 0; padding: var(--space-16); background: var(--bg); }
+  .pv-stack { display: grid; gap: var(--space-24); max-width: var(--bp-sm); }
+  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-8); }
+</style>
+</head>
+<body class="ui-root">
+<div class="pv-stack">
+  <section>
+    <div class="pv-cap">끌어서 값이 바뀐다</div>
+    <div class="pv-stack">
+      <div class="ui-slider" data-ui="slider" data-unit="%">
+        <div class="ui-slider__head">
+          <label class="ui-slider__label" for="pv-vol">볼륨</label>
+          <output class="ui-slider__value" for="pv-vol">40%</output>
+        </div>
+        <input class="ui-slider__input" id="pv-vol" type="range" min="0" max="100" value="40">
+        <div class="ui-slider__scale"><span>0</span><span>100</span></div>
+      </div>
+      <div class="ui-slider" data-ui="slider" data-unit="원" data-format="comma">
+        <div class="ui-slider__head">
+          <label class="ui-slider__label" for="pv-price">최대 가격</label>
+          <output class="ui-slider__value" for="pv-price">20,000원</output>
+        </div>
+        <input class="ui-slider__input" id="pv-price" type="range" min="1000" max="50000" step="1000" value="20000">
+        <div class="ui-slider__scale"><span>1,000원</span><span>50,000원</span></div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="pv-cap">꺼짐</div>
+    <div class="ui-slider" data-ui="slider" data-unit="%">
+      <div class="ui-slider__head">
+        <label class="ui-slider__label" for="pv-off">밝기</label>
+        <output class="ui-slider__value" for="pv-off">70%</output>
+      </div>
+      <input class="ui-slider__input" id="pv-off" type="range" min="0" max="100" value="70" disabled>
+      <div class="ui-slider__scale"><span>0</span><span>100</span></div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

@@ -1,4 +1,4 @@
-<!-- @dsCard group="Forms" height=460 -->
+<!-- @dsCard group="Forms" height=560 -->
 <!doctype html>
 <html lang="ko">
 <head>
@@ -44,7 +44,32 @@
       <label class="ui-check"><input type="checkbox" checked disabled><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span>보안 알림 (끌 수 없음)</span></label>
     </fieldset>
   </section>
+  <section>
+    <div class="pv-cap">눌러 보기 — 하위를 고르면 상위가 일부 선택이 됩니다</div>
+    <div class="pv-col" style="gap:var(--space-8)">
+      <label class="ui-check"><input type="checkbox" id="cb-all"><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span>모두 선택</span></label>
+      <div class="pv-col" style="gap:var(--space-8);padding-left:var(--space-24)">
+        <label class="ui-check"><input type="checkbox" data-grp="c" checked><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span>개요</span></label>
+        <label class="ui-check"><input type="checkbox" data-grp="c"><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span>작업</span></label>
+        <label class="ui-check"><input type="checkbox" data-grp="c"><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span>멤버</span></label>
+      </div>
+    </div>
+  </section>
 </div>
-<script>document.getElementById('cb-mixed').indeterminate = true;</script>
+<script>
+document.getElementById('cb-mixed').indeterminate = true;
+(function () {
+  var all = document.getElementById('cb-all');
+  var kids = Array.prototype.slice.call(document.querySelectorAll('input[data-grp="c"]'));
+  function sync() {
+    var n = kids.filter(function (k) { return k.checked; }).length;
+    all.checked = n === kids.length;
+    all.indeterminate = n > 0 && n < kids.length;
+  }
+  all.addEventListener('change', function () { kids.forEach(function (k) { k.checked = all.checked; }); all.indeterminate = false; });
+  kids.forEach(function (k) { k.addEventListener('change', sync); });
+  sync();
+})();
+</script>
 </body>
 </html>

@@ -1,0 +1,78 @@
+<!-- @dsCard group="Navigation" height=560 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<title>Stepper — preview</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  body { margin: 0; padding: var(--space-16); background: var(--bg); }
+  .pv-stack { display: grid; gap: var(--space-32); max-width: var(--bp-md); }
+  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-12); }
+  .pv-row { display: flex; gap: var(--space-8); margin-top: var(--space-16); }
+  .pv-v { max-width: 280px; }
+</style>
+</head>
+<body class="ui-root">
+<div class="pv-stack">
+  <div>
+    <div class="pv-cap">가로 — 「다음」「이전」으로 옮겨 보세요</div>
+  <ol class="ui-stepper" data-ui="stepper" id="stp">
+    <li class="ui-stepper__step" data-state="done">
+      <span class="ui-stepper__marker"><span class="ui-stepper__num" aria-hidden="true">1</span><svg class="ui-stepper__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
+      <span class="ui-stepper__body"><span class="ui-stepper__title">계정 만들기<span class="ui-sr-only ui-stepper__status"> (완료)</span></span><span class="ui-stepper__desc">이메일과 비밀번호</span></span>
+    </li>
+    <li class="ui-stepper__step" aria-current="step">
+      <span class="ui-stepper__marker"><span class="ui-stepper__num" aria-hidden="true">2</span><svg class="ui-stepper__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
+      <span class="ui-stepper__body"><span class="ui-stepper__title">정보 입력<span class="ui-sr-only ui-stepper__status"> (진행 중)</span></span><span class="ui-stepper__desc">이름과 연락처</span></span>
+    </li>
+    <li class="ui-stepper__step">
+      <span class="ui-stepper__marker"><span class="ui-stepper__num" aria-hidden="true">3</span><svg class="ui-stepper__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
+      <span class="ui-stepper__body"><span class="ui-stepper__title">결제 수단<span class="ui-sr-only ui-stepper__status"> (예정)</span></span><span class="ui-stepper__desc">카드 등록</span></span>
+    </li>
+    <li class="ui-stepper__step">
+      <span class="ui-stepper__marker"><span class="ui-stepper__num" aria-hidden="true">4</span><svg class="ui-stepper__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
+      <span class="ui-stepper__body"><span class="ui-stepper__title">완료<span class="ui-sr-only ui-stepper__status"> (예정)</span></span><span class="ui-stepper__desc">시작할 준비</span></span>
+    </li>
+  </ol>
+    <div class="pv-row">
+      <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="prev">이전</button>
+      <button type="button" class="ui-btn ui-btn--primary ui-btn--sm" id="next">다음</button>
+    </div>
+  </div>
+  <div class="pv-v">
+    <div class="pv-cap">세로</div>
+  <ol class="ui-stepper ui-stepper--vertical" data-ui="stepper">
+    <li class="ui-stepper__step" data-state="done">
+      <span class="ui-stepper__marker"><span class="ui-stepper__num" aria-hidden="true">1</span><svg class="ui-stepper__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
+      <span class="ui-stepper__body"><span class="ui-stepper__title">계정 만들기<span class="ui-sr-only ui-stepper__status"> (완료)</span></span><span class="ui-stepper__desc">이메일과 비밀번호</span></span>
+    </li>
+    <li class="ui-stepper__step" data-state="done">
+      <span class="ui-stepper__marker"><span class="ui-stepper__num" aria-hidden="true">2</span><svg class="ui-stepper__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
+      <span class="ui-stepper__body"><span class="ui-stepper__title">정보 입력<span class="ui-sr-only ui-stepper__status"> (완료)</span></span><span class="ui-stepper__desc">이름과 연락처</span></span>
+    </li>
+    <li class="ui-stepper__step" aria-current="step">
+      <span class="ui-stepper__marker"><span class="ui-stepper__num" aria-hidden="true">3</span><svg class="ui-stepper__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
+      <span class="ui-stepper__body"><span class="ui-stepper__title">결제 수단<span class="ui-sr-only ui-stepper__status"> (진행 중)</span></span><span class="ui-stepper__desc">카드 등록</span></span>
+    </li>
+    <li class="ui-stepper__step">
+      <span class="ui-stepper__marker"><span class="ui-stepper__num" aria-hidden="true">4</span><svg class="ui-stepper__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
+      <span class="ui-stepper__body"><span class="ui-stepper__title">완료<span class="ui-sr-only ui-stepper__status"> (예정)</span></span><span class="ui-stepper__desc">시작할 준비</span></span>
+    </li>
+  </ol>
+  </div>
+</div>
+<script>
+  var el = document.getElementById('stp');
+  document.getElementById('next').addEventListener('click', function () { Armatura.stepper.set(el, Armatura.stepper.get(el) + 1); sync(); });
+  document.getElementById('prev').addEventListener('click', function () { Armatura.stepper.set(el, Armatura.stepper.get(el) - 1); sync(); });
+  function sync() {
+    var i = Armatura.stepper.get(el);
+    document.getElementById('prev').disabled = i <= 0;
+    document.getElementById('next').disabled = i >= 4;
+  }
+  sync();
+</script>
+</body>
+</html>

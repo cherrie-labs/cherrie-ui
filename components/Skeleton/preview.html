@@ -1,4 +1,4 @@
-<!-- @dsCard group="Feedback" height=380 -->
+<!-- @dsCard group="Feedback" height=470 -->
 <!doctype html>
 <html lang="ko">
 <head>
@@ -12,26 +12,58 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
 .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); }
 .pv-set { display: grid; gap: var(--space-8); }
 .pv-short { width: 60%; }
+.pv-card { min-height: 148px; }
+.pv-person { display: flex; align-items: center; gap: var(--space-12); }
+.pv-avatar { display: grid; place-items: center; width: var(--control-md); height: var(--control-md); border-radius: var(--radius-full); background: var(--accent-soft); color: var(--accent-text); font: 600 14px/20px var(--font-sans); }
+.pv-name { font: 600 16px/24px var(--font-sans); color: var(--text); }
+.pv-body { margin: var(--space-12) 0 0; font: 400 15px/24px var(--font-sans); color: var(--text-2); }
 </style>
 </head>
 <body class="ui-root">
 <div class="pv-col">
-  <div class="pv-set"><span class="pv-cap">카드 모양</span>
-  <div class="ui-card" aria-busy="true">
-    <span class="ui-sr-only">불러오는 중</span>
-    <div class="pv-row" aria-hidden="true">
-      <span class="ui-skeleton ui-skeleton--circle"></span>
-      <span class="ui-skeleton ui-skeleton--title"></span>
-    </div>
-    <div aria-hidden="true">
+  <div class="pv-row">
+    <button type="button" class="ui-btn ui-btn--secondary" id="pv-reload">다시 불러오기</button>
+    <span class="pv-cap">틀이 맥박처럼 깜빡이다가 1.5초 뒤 내용이 흐림에서 선명해지며 드러납니다.</span>
+  </div>
+  <div class="ui-card pv-card" id="pv-card"></div>
+  <div class="pv-set"><span class="pv-cap">큰 덩어리</span>
+  <div aria-busy="true"><span class="ui-sr-only">불러오는 중</span><span class="ui-skeleton ui-skeleton--block" aria-hidden="true"></span></div></div>
+</div>
+<template id="pv-loading">
+  <span class="ui-sr-only">불러오는 중</span>
+  <div aria-hidden="true">
+    <div class="pv-person"><span class="ui-skeleton ui-skeleton--circle"></span><span class="ui-skeleton ui-skeleton--title"></span></div>
+    <div style="margin-top:var(--space-12)">
       <span class="ui-skeleton ui-skeleton--text"></span>
       <span class="ui-skeleton ui-skeleton--text"></span>
       <span class="ui-skeleton ui-skeleton--text pv-short"></span>
     </div>
-  </div></div>
-  <div class="pv-set"><span class="pv-cap">큰 덩어리</span>
-  <div aria-busy="true"><span class="ui-sr-only">불러오는 중</span><span class="ui-skeleton ui-skeleton--block" aria-hidden="true"></span></div></div>
-</div>
-
+  </div>
+</template>
+<template id="pv-done">
+  <div class="ui-reveal">
+    <div class="pv-person"><span class="pv-avatar" aria-hidden="true">김</span><span class="pv-name">김서연</span></div>
+    <p class="pv-body">이번 주 작업 12개 중 9개를 끝냈습니다. 남은 3개는 금요일까지 검토를 마칠 예정입니다.</p>
+  </div>
+</template>
+<script>
+(function () {
+  var card = document.getElementById('pv-card'), btn = document.getElementById('pv-reload'), timer;
+  function fill(id) { card.replaceChildren(document.getElementById(id).content.cloneNode(true)); }
+  function load() {
+    clearTimeout(timer);
+    btn.disabled = true;
+    card.setAttribute('aria-busy', 'true');
+    fill('pv-loading');
+    timer = setTimeout(function () {
+      card.removeAttribute('aria-busy');
+      fill('pv-done');
+      btn.disabled = false;
+    }, 1500);
+  }
+  btn.addEventListener('click', load);
+  load();
+})();
+</script>
 </body>
 </html>

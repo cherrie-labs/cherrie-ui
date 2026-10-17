@@ -1,0 +1,11 @@
+/* Card */
+.ui-card { display: grid; gap: var(--space-12); padding: var(--space-20); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); min-width: 0; }
+.ui-card__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-12); }
+.ui-card__title { margin: 0; font: 600 17px/24px var(--font-sans); color: var(--text); }
+.ui-card__meta { font: 400 13px/20px var(--font-sans); color: var(--text-3); }
+.ui-card__body { font: 400 15px/24px var(--font-sans); color: var(--text-2); }
+.ui-card__foot { display: flex; flex-wrap: wrap; gap: var(--space-8); justify-content: flex-end; padding-top: var(--space-12); border-top: 1px solid var(--border); }
+.ui-card--interactive { cursor: pointer; text-decoration: none; color: inherit; transition: border-color var(--duration-quick) var(--ease-smooth-out), box-shadow var(--duration-quick) var(--ease-smooth-out); }
+.ui-card--interactive:hover { border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
+.ui-card--interactive[aria-current="true"], .ui-card--interactive[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.ui-card--sunken { background: var(--surface-sunken); border-color: transparent; }

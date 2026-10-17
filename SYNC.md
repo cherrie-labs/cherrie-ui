@@ -8,7 +8,8 @@
 | --- | --- | --- |
 | `README.md` | `README.md` | 규칙 문서(브랜드 북) |
 | `tokens.json` | `tokens.json` | 토큰 원본 |
-| `components/**` | `components/**` | 스타일시트·컴포넌트 규칙·미리보기·표지 |
+| `components/**` | `components/**` | 컴포넌트 규칙·미리보기·표지, 그리고 빌드된 `bundle.css`·`bundle.js` |
+| `src/css/*.css`, `src/js/*.js` | 올리지 않는다 | `bundle.css`·`bundle.js`의 원본. 컴포넌트마다 한 파일 |
 | `artifact/design-system.json` | `design-system.json` | 페이지 목차(제목·이름공간·변경 기록) |
 | `tokens.css` | 올리지 않는다 | 페이지가 스스로 만든다. 저장소의 것은 제품에서 불러 쓰는 용도다 |
 | `scripts/`, `SYNC.md` | 올리지 않는다 | 저장소 전용 |
@@ -16,6 +17,7 @@
 ## 바꾼 뒤 할 일
 
 1. `tokens.json`을 바꿨으면 `python3 scripts/build_tokens.py`로 `tokens.css`를 다시 만든다.
+1. `src/`를 바꿨으면 `python3 scripts/build_bundle.py`로 `components/bundle.css`·`bundle.js`를 다시 만든다. 이 두 파일은 직접 고치지 않는다.
 2. `python3 scripts/check_contrast.py`로 두 테마의 대비를 잰다. 미달이 있으면 종료 코드가 1이다.
 3. 커밋하고 푸시한다.
 4. Claude Code에서 「Armatura 페이지를 저장소 기준으로 동기화해줘」라고 하면 바뀐 파일만 페이지에 올린다.

@@ -1,4 +1,4 @@
-<!-- @dsCard group="Feedback" height=260 -->
+<!-- @dsCard group="Feedback" height=340 -->
 <!doctype html>
 <html lang="ko">
 <head>
@@ -11,7 +11,9 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
 .pv-col { display: grid; gap: var(--space-16); }
 .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); }
 .pv-set { display: grid; gap: var(--space-8); }
-
+.pv-bell { position: relative; display: inline-grid; place-items: center; width: var(--control-md); height: var(--control-md); color: var(--text-2); }
+.pv-bell svg { width: var(--icon-lg); height: var(--icon-lg); }
+.pv-bell__n { position: absolute; top: 0; right: 0; }
 </style>
 </head>
 <body class="ui-root">
@@ -31,6 +33,14 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
       <span class="ui-badge ui-badge--danger">만료됨</span>
       <span class="ui-badge ui-badge--warning">3일 남음</span>
     </div></div>
+  <div class="pv-set"><span class="pv-cap">눌러 보기 — 숫자가 올라갈 때마다 배지가 튀어나옵니다</span>
+    <div class="pv-row">
+      <button type="button" class="ui-btn ui-btn--secondary" id="pv-notify">알림 받기</button>
+      <span class="pv-bell">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+        <span class="ui-badge ui-badge--count pv-bell__n" id="pv-count" aria-label="읽지 않은 알림 3개">3</span>
+      </span>
+    </div></div>
   <div class="pv-set"><span class="pv-cap">개수</span>
     <div class="pv-row">
       <span class="ui-badge ui-badge--count" aria-label="읽지 않은 알림 3개">3</span>
@@ -39,5 +49,16 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
     </div></div>
 </div>
 
+<script>
+(function () {
+  var n = 3, el = document.getElementById('pv-count');
+  document.getElementById('pv-notify').addEventListener('click', function () {
+    n += 1;
+    el.textContent = n;
+    el.setAttribute('aria-label', '읽지 않은 알림 ' + n + '개');
+    Armatura.motion.replay(el, 'is-popping');
+  });
+})();
+</script>
 </body>
 </html>

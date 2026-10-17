@@ -1,0 +1,5 @@
+/* 움직임 줄이기 */
+@media (prefers-reduced-motion: reduce) {
+  .ui-root *, .ui-root *::before, .ui-root *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .ui-skeleton::after { display: none; }
+}

@@ -1,0 +1,79 @@
+<!-- @dsCard group="Feedback" height=520 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<title>Progress — preview</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  body { margin: 0; padding: var(--space-16); background: var(--bg); }
+  .pv-stack { display: grid; gap: var(--space-24); max-width: var(--bp-sm); }
+  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-8); }
+  .pv-col { display: grid; gap: var(--space-16); }
+  .pv-row { display: flex; align-items: center; gap: var(--space-12); }
+</style>
+</head>
+<body class="ui-root">
+<div class="pv-stack">
+  <section>
+    <div class="pv-cap">시연 — 올리기 시작</div>
+    <div class="pv-col">
+      <div class="ui-progress-field">
+        <div class="ui-progress-field__head">
+          <span class="ui-progress-field__label" id="pv-l">보고서.pdf 올리는 중</span>
+          <span class="ui-progress-field__value" id="pv-v">0%</span>
+        </div>
+        <div class="ui-progress" id="pv-p" role="progressbar" aria-labelledby="pv-l" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="ui-progress__bar"></div></div>
+      </div>
+      <div class="pv-row"><button type="button" class="ui-btn ui-btn--primary ui-btn--sm" id="pv-go">올리기 시작</button></div>
+    </div>
+  </section>
+  <section>
+    <div class="pv-cap">상태 (기본 · 성공 · 주의 · 실패)</div>
+    <div class="pv-col">
+      <div class="ui-progress" role="progressbar" aria-label="기본" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" style="--_v:.6"><div class="ui-progress__bar"></div></div>
+      <div class="ui-progress ui-progress--success" role="progressbar" aria-label="성공" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" style="--_v:1"><div class="ui-progress__bar"></div></div>
+      <div class="ui-progress ui-progress--warning" role="progressbar" aria-label="주의" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85" style="--_v:.85"><div class="ui-progress__bar"></div></div>
+      <div class="ui-progress ui-progress--danger" role="progressbar" aria-label="실패" aria-valuemin="0" aria-valuemax="100" aria-valuenow="30" style="--_v:.3"><div class="ui-progress__bar"></div></div>
+    </div>
+  </section>
+  <section>
+    <div class="pv-cap">작은 크기 4px · 값을 모를 때</div>
+    <div class="pv-col">
+      <div class="ui-progress ui-progress--sm" role="progressbar" aria-label="작은 막대" aria-valuemin="0" aria-valuemax="100" aria-valuenow="45" style="--_v:.45"><div class="ui-progress__bar"></div></div>
+      <div class="ui-progress ui-progress--indeterminate" role="progressbar" aria-label="불러오는 중"><div class="ui-progress__bar"></div></div>
+    </div>
+  </section>
+  <section>
+    <div class="pv-cap">단계 막대 — 3단계 중 2단계</div>
+    <ol class="ui-progress-steps" aria-label="가입 단계">
+      <li class="ui-progress-steps__step" data-state="done"><span class="ui-sr-only">계정 정보 완료</span></li>
+      <li class="ui-progress-steps__step" data-state="current" aria-current="step"><span class="ui-sr-only">프로필 진행 중</span></li>
+      <li class="ui-progress-steps__step"><span class="ui-sr-only">알림 설정 전</span></li>
+    </ol>
+  </section>
+</div>
+<script>
+  (function () {
+    var bar = document.getElementById("pv-p"), val = document.getElementById("pv-v"), lab = document.getElementById("pv-l"), go = document.getElementById("pv-go");
+    var timer = null;
+    function set(f) {
+      bar.style.setProperty("--_v", String(f));
+      bar.setAttribute("aria-valuenow", String(Math.round(f * 100)));
+      val.textContent = Math.round(f * 100) + "%";
+    }
+    go.addEventListener("click", function () {
+      clearInterval(timer);
+      set(0); lab.textContent = "보고서.pdf 올리는 중"; go.disabled = true;
+      var f = 0;
+      timer = setInterval(function () {
+        f = Math.min(1, f + 0.08 + Math.random() * 0.12);
+        set(f);
+        if (f >= 1) { clearInterval(timer); lab.textContent = "보고서.pdf 올렸습니다"; go.disabled = false; go.textContent = "다시 올리기"; }
+      }, 450);
+    });
+  })();
+</script>
+</body>
+</html>

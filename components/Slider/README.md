@@ -1,0 +1,47 @@
+범위 입력. 네이티브 `input type="range"`를 꾸민 것으로, 끌어서 숫자 값을 고른다.
+
+## 언제 쓰나
+
+- 볼륨·가격 범위처럼 연속된 값에서 대략 맞는 위치를 고를 때 쓴다.
+- 정확한 숫자가 필요하면 `TextField`를 쓴다.
+
+## 마크업
+
+```html
+<div class="ui-slider" data-ui="slider" data-unit="원" data-format="comma">
+  <div class="ui-slider__head">
+    <label class="ui-slider__label" for="price">최대 가격</label>
+    <output class="ui-slider__value" for="price">20,000원</output>
+  </div>
+  <input class="ui-slider__input" id="price" type="range" min="1000" max="50000" step="1000" value="20000">
+  <div class="ui-slider__scale"><span>1,000원</span><span>50,000원</span></div>
+</div>
+```
+
+## 행동
+
+- `data-ui="slider"`는 `.ui-slider`에 단다. 끄는 동안 채운 부분(`--_p`, 0~1)과 `output` 글자를 갱신한다.
+- `data-unit`은 값 뒤에 붙일 단위, `data-format="comma"`는 천 단위 쉼표다.
+- 명령형: `Armatura.slider.set(el, value)`.
+- 키보드는 네이티브 그대로다. 화살표 키·Home·End·PageUp·PageDown이 먹는다.
+
+## 움직임
+
+- 누르는 동안 손잡이가 `scale(1.1)`로 커지고 테두리가 `accent`가 된다. `duration-quick`, `ease-smooth-out`.
+
+## 소비자가 주는 것
+
+- `min`·`max`·`step`·`value`와 보이는 `label`(`for`로 잇는다).
+- 단위와 형식, 최소·최대 눈금 글자.
+- 꺼짐은 `disabled`.
+
+## 해야 할 것
+
+- 현재 값을 `output`으로 늘 보인다.
+- 눈금 글자는 최소·최대를 같은 단위로 쓴다.
+- 포커스 링(손잡이 바깥 2px)을 그대로 둔다.
+
+## 하지 말 것
+
+- 값 하나를 정확히 입력해야 하는 곳에 슬라이더만 두지 않는다.
+- 트랙이나 손잡이를 `div`로 새로 그리지 않는다. 키보드와 낭독기 지원이 사라진다.

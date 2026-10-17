@@ -26,11 +26,23 @@
 - 변형: 기본, `ui-toast--success`·`--warning`·`--danger`·`--info`. 색은 아이콘에만 쓴다.
 - 부분: `__body`, `__title`, `__text`, `__action`, `__close`.
 
+## 행동
+
+- `Armatura.toast.show({ tone, title, text, action: { label, onClick }, duration })`가 토스트를 쌓는다. `tone`은 `success`·`warning`·`danger`·`info`(기본 `info`)다.
+- `.ui-toast-region`이 없으면 `body` 끝에 만든다. 안에 낭독 영역이 둘 생긴다: 오류는 `role="alert"`, 나머지는 `role="status"`.
+- 오류가 아니면 5초(`duration`, 밀리초) 뒤에 닫힌다. 오류는 자동으로 닫히지 않는다. `duration: 0`이면 안 닫힌다. 마우스를 올리거나 포커스가 안에 있는 동안 시간이 멈춘다.
+- 닫기 단추와 동작 단추를 누르면 닫힌다. 반환값 `{ el, close }`로 직접 닫을 수 있다.
+- 선언형: `<button data-ui-toast='{"tone":"success","title":"저장했습니다"}'>` 같은 단추도 된다.
+
+## 움직임
+
+- 열림: `duration-medium`, 16px(`space-16`) 아래·`scale-medium`·`blur-small`에서 제자리로, `ease-smooth-out`.
+- 닫힘: `duration-fast`, 같은 모양으로 되돌아가며 사라진다(`data-state="closing"`).
+
 ## 소비자가 주는 것
 
 - 제목 한 줄. 본문과 동작 단추는 필요할 때만 쓴다.
-- `role`: 오류는 `role="alert"`, 나머지는 `role="status"`.
-- 자동 닫힘: 오류가 아니면 5초 뒤에 닫는다. 오류는 자동으로 닫지 않고 사용자가 닫게 한다. 동작 단추가 있으면 마우스를 올리거나 포커스가 있는 동안 시간을 멈춘다.
+- 낭독 영역(`role`)과 자동 닫힘은 스크립트가 맡는다. 직접 마크업을 쓸 때만 오류에 `role="alert"`, 나머지에 `role="status"`를 단다.
 - 여러 개가 쌓일 때는 최근 것을 아래에 둔다.
 
 ## 해야 할 것

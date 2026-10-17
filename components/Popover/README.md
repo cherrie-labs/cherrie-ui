@@ -1,0 +1,51 @@
+단추 옆에 뜨는 작은 상자이며, 필터 설정이나 짧은 설명을 담는다.
+
+## 언제 쓰나
+
+- 화면을 벗어나지 않고 짧은 설정을 고치거나 설명을 읽게 할 때 쓴다: 필터, 용어 설명.
+- 이름만 알리면 `Tooltip`, 동작 목록이면 `Menu`다. 결정을 강제하면 `Dialog`다.
+
+## 마크업
+
+```html
+<div class="ui-popover-anchor">
+  <button class="ui-btn ui-btn--secondary" data-ui="popover" aria-controls="p1">필터</button>
+  <div class="ui-popover" id="p1" aria-labelledby="p1-t" hidden>
+    <h2 class="ui-popover__title" id="p1-t">필터 설정</h2>
+    <div class="ui-popover__body">…</div>
+    <div class="ui-popover__foot">
+      <button class="ui-btn ui-btn--primary ui-btn--sm" data-ui-close>적용</button>
+    </div>
+  </div>
+</div>
+```
+
+- 위치: `ui-popover--bottom`(기본), `--top`, `--end`(오른쪽 끝에 맞춤). `--top`과 `--end`는 함께 쓸 수 있다.
+- 부분: `__title`, `__body`, `__foot`.
+
+## 행동
+
+- 트리거는 `data-ui="popover"`와 `aria-controls`. 상자에는 `role="dialog"`가 붙는다.
+- 열면 상자 안 첫 조작 요소로 포커스가 가고, 닫으면 트리거로 돌아온다. Esc·바깥 누르기·`data-ui-close`로 닫는다.
+- 포커스를 가두지 않는다. 뒤 화면은 그대로 쓸 수 있다.
+- 명령형: `Armatura.popover.open(트리거)`, `Armatura.popover.close(트리거)`.
+
+## 움직임
+
+- 열림 `duration-fast`, `scale-medium`→1, 투명도, 기준점은 붙은 쪽(위쪽 또는 아래쪽). `ease-smooth-out`.
+- 닫힘 `duration-quick`, 1→`scale-tiny`.
+
+## 소비자가 주는 것
+
+- 제목, 본문, 발의 단추 글자. 적용한 값은 제품이 읽어 화면에 반영한다.
+
+## 해야 할 것
+
+- 폭 320px 안에서 끝나는 내용만 담는다.
+- 값을 바꾸는 상자는 「적용」처럼 동작 이름을 단추에 쓴다.
+
+## 하지 말 것
+
+- 팝오버 안에 긴 폼이나 여러 단계를 넣지 않는다.
+- 팝오버 위에 팝오버를 겹치지 않는다.
+- 꼭 읽어야 하는 경고를 팝오버에만 두지 않는다. `Alert`를 쓴다.

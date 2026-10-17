@@ -25,6 +25,18 @@
 - 아이콘이 붙은 칸은 `ui-input-wrap` 안에 아이콘 SVG를 먼저, `ui-input`을 뒤에 둔다.
 - 작은 칸은 `ui-input--sm`, 읽기 전용은 `readonly` 속성이다.
 
+## 행동
+
+- 폼에 `data-ui="field-validate"`를 달면 제출 때 `required` 칸을 검사한다. 브라우저 기본 말풍선은 끈다(`novalidate`).
+- 비었거나 형식이 틀린 칸에는 `aria-invalid="true"`, 오류 문장(`ui-field__error`, 없으면 칸 뒤에 만들고 `aria-describedby`로 잇는다), 흔들림이 걸리고 첫 칸으로 포커스가 간다. 문장을 바꾸려면 칸에 `data-error`를 단다.
+- 고쳐 쓰면 오류가 걷힌다. 모두 통과하면 제출을 막지 않는다.
+- 다른 곳에서 흔들기만 하려면 `Armatura.motion.replay(el, "ui-shake")`.
+
+## 움직임
+
+- 오류 흔들림(`ui-shake`): 좌우 `distance-base`, `distance-small` 순으로 오가며 토막마다 `duration-micro`, `ease-smooth-out`. 총 400ms.
+- 테두리색 전환: `duration-quick`.
+
 ## 소비자가 주는 것
 
 - 보이는 label 글자와 `for`·`id` 연결.

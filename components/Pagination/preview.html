@@ -1,0 +1,51 @@
+<!-- @dsCard group="Navigation" height=330 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<title>Pagination — preview</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  body { margin: 0; padding: var(--space-16); background: var(--bg); }
+  .pv-stack { display: grid; gap: var(--space-24); }
+  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-8); }
+  .pv-out { font: 400 13px/20px var(--font-sans); color: var(--text-3); margin-top: var(--space-8); text-align: center; }
+  .pv-box { max-width: var(--bp-md); }
+</style>
+</head>
+<body class="ui-root">
+<div class="pv-stack pv-box">
+  <div>
+    <div class="pv-cap">쪽 번호 — 눌러서 넘겨 보세요 (12쪽 중)</div>
+    <nav class="ui-pagination" data-ui="pagination" data-total="12" data-page="5" aria-label="쪽 넘김" id="pg-main"></nav>
+    <div class="pv-out" id="pg-out" aria-live="polite">5쪽을 보고 있습니다.</div>
+  </div>
+  <div>
+    <div class="pv-cap">첫 쪽 — 「이전」이 꺼집니다</div>
+    <nav class="ui-pagination" data-ui="pagination" data-total="12" data-page="1" aria-label="쪽 넘김"></nav>
+  </div>
+  <div>
+    <div class="pv-cap">작은 변형 — 건수 글자와 이전·다음만</div>
+    <nav class="ui-pagination ui-pagination--compact" data-ui="pagination" data-count="1284" data-size="20" aria-label="쪽 넘김"></nav>
+  </div>
+  <div>
+    <div class="pv-cap">고정 마크업(스크립트 없이)</div>
+    <nav class="ui-pagination" aria-label="쪽 넘김">
+      <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>이전</button>
+      <ul class="ui-pagination__list">
+        <li><button type="button" class="ui-pagination__page" aria-current="page" aria-label="1쪽">1</button></li>
+        <li><button type="button" class="ui-pagination__page" aria-label="2쪽">2</button></li>
+        <li><button type="button" class="ui-pagination__page" aria-label="3쪽">3</button></li>
+      </ul>
+      <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">다음<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+    </nav>
+  </div>
+</div>
+<script>
+  document.getElementById('pg-main').addEventListener('ui-pagination:change', function (e) {
+    document.getElementById('pg-out').textContent = e.detail.page + '쪽을 보고 있습니다.';
+  });
+</script>
+</body>
+</html>

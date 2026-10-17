@@ -1,0 +1,44 @@
+/* Field (TextField · Select 공통 틀) */
+.ui-field { display: grid; gap: var(--space-4); min-width: 0; }
+.ui-field__label { font: 500 14px/20px var(--font-sans); color: var(--text); }
+.ui-field__label .ui-field__opt { font-weight: 400; color: var(--text-3); margin-left: var(--space-4); }
+.ui-field__help { font: 400 13px/20px var(--font-sans); color: var(--text-3); }
+.ui-field__error { display: flex; gap: var(--space-4); align-items: flex-start; font: 400 13px/20px var(--font-sans); color: var(--danger-text); }
+.ui-field__error svg { width: var(--icon-sm); height: var(--icon-sm); flex: none; margin-top: 2px; }
+.ui-field__count { font: 400 12px/16px var(--font-sans); color: var(--text-3); justify-self: end; font-variant-numeric: tabular-nums; }
+
+.ui-input, .ui-select {
+  width: 100%; height: var(--control-md); padding: 0 var(--space-12);
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--border-strong); border-radius: var(--radius-md);
+  font: 400 15px/24px var(--font-sans);
+  transition: border-color var(--duration-quick) var(--ease-smooth-out);
+}
+.ui-input::placeholder { color: var(--text-3); }
+.ui-input:hover, .ui-select:hover { border-color: var(--text-3); }
+.ui-input:focus-visible, .ui-select:focus-visible { border-color: var(--accent); }
+textarea.ui-input { height: auto; min-height: 96px; padding: var(--space-8) var(--space-12); resize: vertical; }
+.ui-input[aria-invalid="true"], .ui-select[aria-invalid="true"] { border-color: var(--danger); }
+.ui-input:disabled, .ui-select:disabled { background: var(--surface-sunken); color: var(--text-disabled); border-color: var(--border); cursor: not-allowed; }
+.ui-input[readonly] { background: var(--surface-sunken); border-color: var(--border); }
+.ui-input--sm, .ui-select--sm { height: var(--control-sm); font-size: 13px; }
+
+.ui-input-wrap { position: relative; display: flex; align-items: center; }
+.ui-input-wrap > svg { position: absolute; left: var(--space-12); width: var(--icon-sm); height: var(--icon-sm); color: var(--text-3); pointer-events: none; }
+.ui-input-wrap > svg ~ .ui-input { padding-left: calc(var(--space-12) + var(--icon-sm) + var(--space-8)); }
+
+/* Select — 기본 select 를 쓰고 화살표만 그린다 */
+.ui-select-wrap { position: relative; }
+.ui-select { appearance: none; padding-right: calc(var(--space-12) + var(--icon-sm) + var(--space-8)); cursor: pointer; }
+.ui-select-wrap > svg { position: absolute; right: var(--space-12); top: 50%; translate: 0 -50%; width: var(--icon-sm); height: var(--icon-sm); color: var(--text-2); pointer-events: none; }
+
+/* 오류 흔들림: 좌우로 distance-base → distance-small, 토막마다 duration-micro. Armatura.motion.replay(el, "ui-shake") */
+.ui-shake { animation: ui-shake calc(var(--duration-micro) * 5) var(--ease-smooth-out); }
+@keyframes ui-shake {
+  20% { translate: calc(var(--distance-base) * -1) 0; }
+  40% { translate: var(--distance-base) 0; }
+  60% { translate: calc(var(--distance-small) * -1) 0; }
+  80% { translate: var(--distance-small) 0; }
+  100% { translate: 0 0; }
+}
+.ui-field__error[hidden] { display: none; }

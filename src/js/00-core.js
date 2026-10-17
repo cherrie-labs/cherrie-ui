@@ -1,0 +1,102 @@
+/* Armatura 코어 — 행동 등록, 자동 연결, 움직임 도우미.
+   컴포넌트 행동은 마크업의 data-ui="<이름>" 에 붙는다. 문서에 새 요소가 들어와도 자동으로 붙는다. */
+var Armatura = (function () {
+  var behaviors = {};
+  var bound = new WeakMap();
+
+  function reducedMotion() {
+    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  /* 이름 하나에 행동 하나를 등록한다. fn(el) 은 정리 함수를 돌려줄 수 있다. */
+  function register(name, fn) {
+    behaviors[name] = fn;
+    if (document.readyState !== "loading") init(document);
+  }
+
+  function bind(el) {
+    var names = (el.getAttribute("data-ui") || "").split(/\s+/);
+    var done = bound.get(el) || {};
+    names.forEach(function (n) {
+      if (!n || done[n] || !behaviors[n]) return;
+      done[n] = behaviors[n](el) || true;
+    });
+    bound.set(el, done);
+  }
+
+  function init(root) {
+    root = root || document;
+    if (root.nodeType === 1 && root.hasAttribute("data-ui")) bind(root);
+    var list = (root.querySelectorAll ? root.querySelectorAll("[data-ui]") : []);
+    for (var i = 0; i < list.length; i++) bind(list[i]);
+  }
+
+  /* 나가는 움직임을 끝까지 보여 준 뒤 done 을 부른다.
+     el 에 data-state="closing" 을 걸고, CSS 의 animation 이 끝나면 지운다. 움직임 줄이기면 바로 끝낸다. */
+  function leave(el, done) {
+    if (reducedMotion()) { done && done(); return; }
+    el.setAttribute("data-state", "closing");
+    var finished = false;
+    function end() {
+      if (finished) return;
+      finished = true;
+      el.removeEventListener("animationend", end);
+      el.removeAttribute("data-state");
+      done && done();
+    }
+    el.addEventListener("animationend", end);
+    setTimeout(end, 600); // animation 이 없을 때의 안전장치
+  }
+
+  /* 같은 animation 을 다시 돌린다(흔들림·숫자 등장 같은 일회성 움직임). */
+  function replay(el, cls) {
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+    el.addEventListener("animationend", function off() {
+      el.classList.remove(cls);
+      el.removeEventListener("animationend", off);
+    });
+  }
+
+  var FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+
+  /* 열린 층 안에서만 Tab 이 돈다. 돌려준 함수를 부르면 풀린다. */
+  function trapFocus(container) {
+    function onKey(e) {
+      if (e.key !== "Tab") return;
+      var items = container.querySelectorAll(FOCUSABLE);
+      if (!items.length) return;
+      var first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+    container.addEventListener("keydown", onKey);
+    return function () { container.removeEventListener("keydown", onKey); };
+  }
+
+  function byId(idOrEl) {
+    return typeof idOrEl === "string" ? document.getElementById(idOrEl) : idOrEl;
+  }
+
+  function start() {
+    init(document);
+    new MutationObserver(function (records) {
+      records.forEach(function (r) {
+        r.addedNodes.forEach(function (n) { if (n.nodeType === 1) init(n); });
+      });
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+
+  return {
+    version: "0.2.0",
+    register: register,
+    init: init,
+    motion: { leave: leave, replay: replay, reduced: reducedMotion },
+    focus: { trap: trapFocus, selector: FOCUSABLE },
+    byId: byId
+  };
+})();
+window.Armatura = Armatura;

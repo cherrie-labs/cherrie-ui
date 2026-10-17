@@ -1,0 +1,47 @@
+/* Progress */
+.ui-progress {
+  --_h: 8px;
+  --_v: 0;
+  --_c: var(--accent);
+  position: relative; display: block; width: 100%; height: var(--_h); overflow: hidden;
+  border-radius: var(--radius-full); background: var(--surface-sunken);
+}
+.ui-progress--sm { --_h: 4px; }
+.ui-progress--success { --_c: var(--success); }
+.ui-progress--warning { --_c: var(--warning); }
+.ui-progress--danger { --_c: var(--danger); }
+
+/* 채움 — 너비가 아니라 scaleX 로 움직인다. 값 --_v 는 0~1 */
+.ui-progress__bar {
+  position: absolute; inset: 0; background: var(--_c);
+  transform-origin: left center; transform: scaleX(var(--_v));
+  transition: transform var(--duration-slow) var(--ease-smooth-out);
+}
+
+/* 불확정 — 값을 모르면 띠가 흐른다 */
+.ui-progress--indeterminate .ui-progress__bar {
+  right: auto; width: 40%; transform: none; transition: none;
+  animation: ui-progress-flow 1400ms var(--ease-linear) infinite;
+}
+@keyframes ui-progress-flow { from { translate: -100% 0; } to { translate: 250% 0; } }
+
+/* 이름과 퍼센트 글자 줄 */
+.ui-progress-field { display: grid; gap: var(--space-8); }
+.ui-progress-field__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-12); }
+.ui-progress-field__label { font: 500 14px/20px var(--font-sans); color: var(--text); min-width: 0; }
+.ui-progress-field__value { font: 500 13px/20px var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text-2); flex: none; }
+
+/* 단계 막대 — 칸마다 채워진다 */
+.ui-progress-steps { display: flex; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+.ui-progress-steps__step {
+  --_f: 0;
+  position: relative; flex: 1 1 0; height: 4px; overflow: hidden;
+  border-radius: var(--radius-full); background: var(--surface-sunken);
+}
+.ui-progress-steps__step::after {
+  content: ""; position: absolute; inset: 0; background: var(--accent);
+  transform-origin: left center; transform: scaleX(var(--_f));
+  transition: transform var(--duration-slow) var(--ease-smooth-out);
+}
+.ui-progress-steps__step[data-state="done"] { --_f: 1; }
+.ui-progress-steps__step[data-state="current"] { --_f: 0.5; }

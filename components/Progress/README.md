@@ -1,0 +1,55 @@
+진행 막대. 올리기·처리처럼 끝이 있는 일이 얼마나 왔는지 보이고, 값을 모르면 흐르는 띠로 바뀐다.
+
+## 언제 쓰나
+
+- 파일 올리기, 가져오기, 여러 단계로 된 가입처럼 끝이 있는 일의 진행을 보일 때 쓴다.
+- 값을 모르면 숫자를 지어내지 말고 불확정 변형(`ui-progress--indeterminate`)을 쓴다.
+- 자리 모양을 아는 곳의 불러오기는 `Skeleton`, 단추 안은 `ui-spinner`가 맡는다.
+
+## 마크업
+
+```html
+<div class="ui-progress-field">
+  <div class="ui-progress-field__head">
+    <span class="ui-progress-field__label" id="p-l">보고서.pdf 올리는 중</span>
+    <span class="ui-progress-field__value">60%</span>
+  </div>
+  <div class="ui-progress" role="progressbar" aria-labelledby="p-l"
+       aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" style="--_v:.6">
+    <div class="ui-progress__bar"></div>
+  </div>
+</div>
+
+<ol class="ui-progress-steps" aria-label="가입 단계">
+  <li class="ui-progress-steps__step" data-state="done">…</li>
+  <li class="ui-progress-steps__step" data-state="current" aria-current="step">…</li>
+</ol>
+```
+
+- 크기: 기본 8px, `ui-progress--sm` 4px. 상태: `--success` · `--warning` · `--danger`.
+- 채움 값은 `--_v`(0~1)다. 소비자가 `aria-valuenow`와 함께 바꾼다.
+- 단계 막대는 칸마다 `data-state="done"`(꽉 참)·`"current"`(반)·없음(빔)이다.
+
+## 움직임
+
+- 값이 바뀌면 `transform: scaleX`가 `duration-slow`·`ease-smooth-out`으로 따라간다. `width`를 움직이지 않는다.
+- 불확정 띠는 `ease-linear`로 되풀이해 흐른다.
+- 단계 막대도 같은 길이·곡선으로 칸이 찬다.
+
+## 소비자가 주는 것
+
+- `--_v`와 `aria-valuenow`, 이름(`aria-labelledby` 또는 `aria-label`).
+- 이름·퍼센트 글자. 퍼센트는 `numeric` 꼴로 센 값을 쓴다.
+- 상태 변형. 실패는 `--danger`와 함께 글자로도 말한다.
+
+## 해야 할 것
+
+- 막대에 `role="progressbar"`와 이름을 단다.
+- 퍼센트는 데이터에서 센 값을 쓴다.
+- 끝났으면 `--success`로 바꾸고 글자도 「올렸습니다」처럼 바꾼다.
+
+## 하지 말 것
+
+- 값을 모르는데 가짜 퍼센트를 보이지 않는다.
+- 색만으로 실패를 알리지 않는다.
+- 채움을 `width`로 움직이지 않는다.

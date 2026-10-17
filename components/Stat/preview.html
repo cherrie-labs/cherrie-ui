@@ -1,0 +1,51 @@
+<!-- @dsCard group="Data" height=400 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<title>Stat — preview</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  body { margin: 0; padding: var(--space-16); background: var(--bg); }
+  .pv-stack { display: grid; gap: var(--space-16); }
+  .pv-row { display: flex; align-items: center; gap: var(--space-12); }
+</style>
+</head>
+<body class="ui-root">
+<div class="pv-stack">
+  <div class="pv-row"><button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="pv-refresh">새로 고침</button></div>
+  <div class="ui-stat-group">
+    <div class="ui-stat">
+      <div class="ui-stat__label">방문자</div>
+      <div class="ui-stat__value"><span class="ui-stat__number" data-ui="stat" id="pv-s1">1,284</span><span class="ui-stat__unit">명</span></div>
+      <div class="ui-stat__delta ui-stat__delta--success">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+        <span>12.4%</span><span class="ui-stat__vs">지난주보다</span>
+      </div>
+      <svg class="ui-stat__spark" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24 L14 20 L28 22 L42 14 L56 16 L70 8 L84 10 L100 3"/></svg>
+    </div>
+    <div class="ui-stat">
+      <div class="ui-stat__label">결제 금액</div>
+      <div class="ui-stat__value"><span class="ui-stat__number" data-ui="stat" id="pv-s2">3,920,500</span><span class="ui-stat__unit">원</span></div>
+      <div class="ui-stat__delta ui-stat__delta--danger">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+        <span>3.1%</span><span class="ui-stat__vs">지난주보다</span>
+      </div>
+    </div>
+    <div class="ui-stat">
+      <div class="ui-stat__label">처리 대기</div>
+      <div class="ui-stat__value"><span class="ui-stat__number" data-ui="stat" id="pv-s3">42</span><span class="ui-stat__unit">건</span></div>
+      <div class="ui-stat__delta"><span>변화 없음</span><span class="ui-stat__vs">지난주보다</span></div>
+    </div>
+  </div>
+</div>
+<script>
+  document.getElementById("pv-refresh").addEventListener("click", function () {
+    Armatura.stat.set("pv-s1", 800 + Math.floor(Math.random() * 9000));
+    Armatura.stat.set("pv-s2", 1000000 + Math.floor(Math.random() * 9000000));
+    Armatura.stat.set("pv-s3", Math.floor(Math.random() * 120));
+  });
+</script>
+</body>
+</html>

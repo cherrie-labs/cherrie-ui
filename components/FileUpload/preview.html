@@ -1,0 +1,65 @@
+<!-- @dsCard group="Forms" height=480 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<title>FileUpload — preview</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  body { margin: 0; padding: var(--space-16); background: var(--bg); }
+  .pv-stack { display: grid; gap: var(--space-24); max-width: var(--bp-sm); }
+  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-8); }
+</style>
+</head>
+<body class="ui-root">
+<div class="pv-stack">
+  <section>
+    <div class="pv-cap">끌어다 놓거나 골라 보세요 (10MB 초과는 오류 행)</div>
+    <div class="ui-upload" data-ui="upload" data-max-size="10485760" id="pv-up">
+      <label class="ui-upload__drop">
+        <input class="ui-upload__input" type="file" multiple>
+        <svg class="ui-upload__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <span class="ui-upload__title">파일을 끌어다 놓거나 고르세요</span>
+        <span class="ui-upload__hint">PNG, JPG, PDF · 파일당 최대 10MB</span>
+      </label>
+      <ul class="ui-upload__list" aria-live="polite">
+        <li class="ui-upload__item">
+          <div class="ui-upload__info"><span class="ui-upload__name">분기 보고서.pdf</span><span class="ui-upload__size">2.4MB</span></div>
+          <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" aria-label="분기 보고서.pdf 지우기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+          <div class="ui-progress ui-progress--sm" role="progressbar" aria-label="분기 보고서.pdf 올리는 중" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" style="--_v:.6"><div class="ui-progress__bar"></div></div>
+        </li>
+        <li class="ui-upload__item" data-state="error">
+          <div class="ui-upload__info"><span class="ui-upload__name">현장 영상.mov</span><span class="ui-upload__size">48.2MB</span></div>
+          <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" aria-label="현장 영상.mov 지우기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+          <p class="ui-upload__error">파일이 너무 큽니다. 10MB 이하로 올려 주세요.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+  <section>
+    <div class="pv-cap">끌고 있을 때</div>
+    <label class="ui-upload__drop" data-dragging>
+      <input class="ui-upload__input" type="file" tabindex="-1">
+      <svg class="ui-upload__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      <span class="ui-upload__title">여기에 놓으세요</span>
+      <span class="ui-upload__hint">PNG, JPG, PDF · 파일당 최대 10MB</span>
+    </label>
+  </section>
+</div>
+<script>
+  /* 데모용 가짜 진행. 실제 올리기는 소비자가 ui-upload:files 에서 한다 */
+  document.getElementById("pv-up").addEventListener("ui-upload:files", function (e) {
+    e.detail.rows.forEach(function (row) {
+      var f = 0;
+      var t = setInterval(function () {
+        if (!row.isConnected) { clearInterval(t); return; }
+        f = Math.min(1, f + 0.06 + Math.random() * 0.1);
+        Armatura.upload.progress(row, f);
+        if (f >= 1) clearInterval(t);
+      }, 350);
+    });
+  });
+</script>
+</body>
+</html>

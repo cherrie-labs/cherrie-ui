@@ -1,0 +1,28 @@
+/* Dialog */
+.ui-overlay { position: fixed; inset: 0; z-index: var(--z-overlay); display: grid; place-items: center; padding: var(--space-16); background: var(--overlay); animation: ui-overlay-in var(--duration-fast) var(--ease-smooth-out); }
+.ui-overlay[hidden] { display: none; }
+.ui-dialog {
+  position: relative; z-index: var(--z-modal); width: min(480px, 100%); max-height: calc(100% - var(--space-32)); overflow: auto;
+  display: grid; gap: var(--space-16); padding: var(--space-24);
+  background: var(--surface-raised); border-radius: var(--radius-xl); box-shadow: var(--shadow-lg);
+  animation: ui-dialog-in var(--duration-fast) var(--ease-smooth-out);
+}
+.ui-overlay[data-state="closing"] { animation: ui-overlay-out var(--duration-quick) var(--ease-smooth-out) forwards; }
+.ui-overlay[data-state="closing"] .ui-dialog { animation: ui-dialog-out var(--duration-quick) var(--ease-smooth-out) forwards; }
+.ui-dialog--lg { width: min(720px, 100%); }
+.ui-dialog__head { display: flex; align-items: flex-start; gap: var(--space-12); }
+.ui-dialog__title { flex: 1; margin: 0; font: 600 20px/28px var(--font-sans); letter-spacing: -0.01em; color: var(--text); text-wrap: balance; }
+.ui-dialog__close { display: grid; place-items: center; width: var(--control-sm); height: var(--control-sm); margin: -4px -8px 0 0; border: 0; border-radius: var(--radius-md); background: transparent; color: var(--text-2); cursor: pointer; }
+.ui-dialog__close:hover { background: var(--surface-hover); color: var(--text); }
+.ui-dialog__close svg { width: var(--icon-md); height: var(--icon-md); }
+.ui-dialog__body { font: 400 15px/24px var(--font-sans); color: var(--text-2); }
+.ui-dialog__foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-8); }
+@keyframes ui-dialog-in { from { opacity: 0; scale: var(--scale-large); } }
+@keyframes ui-dialog-out { to { opacity: 0; scale: var(--scale-large); } }
+@keyframes ui-overlay-in { from { opacity: 0; } }
+@keyframes ui-overlay-out { to { opacity: 0; } }
+@media (max-width: 480px) {
+  .ui-overlay--sheet { place-items: end stretch; padding: 0; }
+  .ui-overlay--sheet .ui-dialog { width: 100%; border-radius: var(--radius-xl) var(--radius-xl) 0 0; padding-bottom: calc(var(--space-24) + env(safe-area-inset-bottom, 0px)); }
+  .ui-dialog__foot .ui-btn { flex: 1; }
+}

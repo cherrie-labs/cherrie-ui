@@ -1,0 +1,90 @@
+<!-- @dsCard group="Data" height=500 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<title>Timeline — preview</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  body { margin: 0; padding: var(--space-16); background: var(--bg); }
+  .pv-stack { display: grid; gap: var(--space-16); max-width: var(--bp-sm); }
+  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); }
+</style>
+</head>
+<body class="ui-root">
+<div class="pv-stack">
+  <div><button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="pv-add">기록 추가</button></div>
+  <div class="pv-cap">최신 기록이 위에 있습니다</div>
+  <ol class="ui-timeline" id="pv-tl">
+    <li class="ui-timeline__item" aria-current="step">
+      <span class="ui-timeline__dot"></span>
+      <div class="ui-timeline__body">
+        <time class="ui-timeline__time">10-15 16:46</time>
+        <p class="ui-timeline__title">결제 검토 중</p>
+        <p class="ui-timeline__desc">담당자가 결제 내역을 확인하고 있습니다.</p>
+        <span class="ui-timeline__who"><span class="ui-avatar ui-avatar--sm" aria-hidden="true">김</span>김서연</span>
+      </div>
+    </li>
+    <li class="ui-timeline__item ui-timeline__item--warning">
+      <span class="ui-timeline__dot"></span>
+      <div class="ui-timeline__body">
+        <time class="ui-timeline__time">10-15 14:20</time>
+        <p class="ui-timeline__title">추가 서류 요청</p>
+        <p class="ui-timeline__desc">사업자등록증 사본을 올려 주세요.</p>
+      </div>
+    </li>
+    <li class="ui-timeline__item ui-timeline__item--danger">
+      <span class="ui-timeline__dot"></span>
+      <div class="ui-timeline__body">
+        <time class="ui-timeline__time">10-14 18:05</time>
+        <p class="ui-timeline__title">결제 실패</p>
+        <p class="ui-timeline__desc">카드 한도를 넘어 승인되지 않았습니다.</p>
+      </div>
+    </li>
+    <li class="ui-timeline__item ui-timeline__item--success">
+      <span class="ui-timeline__dot"></span>
+      <div class="ui-timeline__body">
+        <time class="ui-timeline__time">10-14 09:12</time>
+        <p class="ui-timeline__title">신청 접수</p>
+        <span class="ui-timeline__who"><span class="ui-avatar ui-avatar--sm" aria-hidden="true">박</span>박민수</span>
+      </div>
+    </li>
+    <li class="ui-timeline__item">
+      <span class="ui-timeline__dot"></span>
+      <div class="ui-timeline__body">
+        <time class="ui-timeline__time">10-13 17:30</time>
+        <p class="ui-timeline__title">초안 저장</p>
+      </div>
+    </li>
+  </ol>
+</div>
+<script>
+  (function () {
+    var list = document.getElementById("pv-tl");
+    var items = [
+      ["info", "담당자 배정", "김서연 님이 이 건을 맡았습니다."],
+      ["success", "승인 완료", "결제가 정상 처리되었습니다."],
+      ["warning", "답변 대기", "신청자의 회신을 기다리고 있습니다."],
+      ["danger", "반려", "서류가 맞지 않아 돌려보냈습니다."]
+    ];
+    var n = 0;
+    function stamp() {
+      var d = new Date(), p = function (v) { return String(v).padStart(2, "0"); };
+      return p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+    }
+    document.getElementById("pv-add").addEventListener("click", function () {
+      var it = items[n++ % items.length];
+      var li = document.createElement("li");
+      li.className = "ui-timeline__item ui-timeline__item--" + it[0];
+      li.setAttribute("data-state", "new");
+      li.innerHTML = '<span class="ui-timeline__dot"></span><div class="ui-timeline__body"><time class="ui-timeline__time"></time><p class="ui-timeline__title"></p><p class="ui-timeline__desc"></p></div>';
+      li.querySelector("time").textContent = stamp();
+      li.querySelector(".ui-timeline__title").textContent = it[1];
+      li.querySelector(".ui-timeline__desc").textContent = it[2];
+      list.insertBefore(li, list.firstChild);
+    });
+  })();
+</script>
+</body>
+</html>

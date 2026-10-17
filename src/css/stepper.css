@@ -1,0 +1,38 @@
+/* Stepper */
+.ui-stepper { display: flex; gap: 0; margin: 0; padding: 0; list-style: none; font: 400 14px/20px var(--font-sans); }
+.ui-stepper__step {
+  --_line: var(--border-strong);
+  flex: 1 1 0; min-width: 0; display: grid; grid-template-columns: auto 1fr; grid-template-areas: "marker line" "body body"; align-items: center; row-gap: var(--space-8);
+}
+.ui-stepper__marker {
+  grid-area: marker; position: relative; display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--radius-full);
+  background: var(--surface); border: 1.5px solid var(--border-strong); color: var(--text-3); font: 600 13px/20px var(--font-sans); font-variant-numeric: tabular-nums;
+  transition: background-color var(--duration-quick) var(--ease-smooth-out), border-color var(--duration-quick) var(--ease-smooth-out), color var(--duration-quick) var(--ease-smooth-out);
+}
+.ui-stepper__num, .ui-stepper__check { grid-area: 1 / 1; }
+.ui-stepper__num { transition: opacity var(--duration-quick) var(--ease-smooth-out); }
+.ui-stepper__check { width: 16px; height: 16px; opacity: 0; }
+.ui-stepper__check path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset var(--duration-medium) var(--ease-smooth-out); }
+.ui-stepper__step::after { content: ""; grid-area: line; height: 2px; margin: 0 var(--space-8); border-radius: 2px; background: var(--border); transition: background-color var(--duration-medium) var(--ease-smooth-out); }
+.ui-stepper__step:last-child::after { display: none; }
+.ui-stepper__body { grid-area: body; display: grid; gap: 2px; padding-right: var(--space-8); }
+.ui-stepper__title { font: 500 14px/20px var(--font-sans); color: var(--text-3); }
+.ui-stepper__desc { font: 400 13px/20px var(--font-sans); color: var(--text-3); }
+
+.ui-stepper__step[aria-current="step"] .ui-stepper__marker { border-color: var(--accent); border-width: 2px; color: var(--accent-text); }
+.ui-stepper__step[aria-current="step"] .ui-stepper__title { color: var(--text); font-weight: 600; }
+.ui-stepper__step[data-state="done"] .ui-stepper__marker { background: var(--accent); border-color: var(--accent); color: var(--text-on-accent); }
+.ui-stepper__step[data-state="done"] .ui-stepper__num { opacity: 0; }
+.ui-stepper__step[data-state="done"] .ui-stepper__check { opacity: 1; }
+.ui-stepper__step[data-state="done"] .ui-stepper__check path { stroke-dashoffset: 0; }
+.ui-stepper__step[data-state="done"]::after { background: var(--accent); }
+.ui-stepper__step[data-state="done"] .ui-stepper__title { color: var(--text); }
+
+.ui-stepper--vertical { flex-direction: column; }
+.ui-stepper--vertical .ui-stepper__step {
+  flex: none; grid-template-columns: 28px 1fr; grid-template-rows: 28px 1fr; grid-template-areas: "marker body" "line body"; align-items: start; column-gap: var(--space-12); row-gap: 0;
+}
+.ui-stepper--vertical .ui-stepper__marker { align-self: start; }
+.ui-stepper--vertical .ui-stepper__step::after { width: 2px; height: auto; min-height: var(--space-16); margin: var(--space-4) 0; justify-self: center; align-self: stretch; }
+.ui-stepper--vertical .ui-stepper__body { padding: 4px 0 var(--space-24); }
+.ui-stepper--vertical .ui-stepper__step:last-child .ui-stepper__body { padding-bottom: 0; }

@@ -29,6 +29,17 @@
 - 설명이 붙으면 글자를 `ui-check__text`로 감싸고 그 안에 본문과 `ui-check__desc`를 둔다.
 - 묶음은 `fieldset.ui-choice-group` + `legend`다.
 
+## 행동
+
+- 스크립트는 없다. 누르면 브라우저가 `checked`를 바꾸고 CSS가 모양을 따라간다.
+- 상위·하위 연동이 필요하면 하위 상태를 세어 상위의 `checked`·`indeterminate`를 제품이 정한다(미리보기 참고).
+
+## 움직임
+
+- 상자 채움: 바탕·테두리색이 `duration-quick`.
+- 체크 선 그리기: `stroke-dasharray`·`stroke-dashoffset`으로 `duration-medium`, `ease-smooth-out`. 가로선(일부 선택)도 같다.
+- 해제: 선이 `duration-quick`에 걷힌다.
+
 ## 소비자가 주는 것
 
 - 항목 글자. label 안에 둔다.

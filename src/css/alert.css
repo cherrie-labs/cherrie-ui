@@ -1,0 +1,14 @@
+/* Alert (인라인 알림 상자) */
+.ui-alert {
+  --_soft: var(--info-soft); --_ink: var(--info-text); --_mark: var(--info);
+  display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-4) var(--space-12); align-items: start;
+  padding: var(--space-12) var(--space-16); border-radius: var(--radius-lg); background: var(--_soft); color: var(--text);
+}
+.ui-alert > svg { width: var(--icon-md); height: var(--icon-md); color: var(--_mark); margin-top: 2px; }
+.ui-alert__body { display: grid; gap: var(--space-4); min-width: 0; }
+.ui-alert__title { font: 600 15px/24px var(--font-sans); color: var(--_ink); }
+.ui-alert__text { font: 400 14px/22px var(--font-sans); color: var(--text); }
+.ui-alert__actions { display: flex; gap: var(--space-8); margin-top: var(--space-4); }
+.ui-alert--success { --_soft: var(--success-soft); --_ink: var(--success-text); --_mark: var(--success); }
+.ui-alert--warning { --_soft: var(--warning-soft); --_ink: var(--warning-text); --_mark: var(--warning); }
+.ui-alert--danger  { --_soft: var(--danger-soft);  --_ink: var(--danger-text);  --_mark: var(--danger); }

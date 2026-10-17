@@ -7,17 +7,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
 <style>
-  body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-stack { display: grid; gap: var(--space-24); }
-  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); }
-  .pv-col { display: grid; gap: var(--space-16); max-width: var(--bp-sm); }
-  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-8); }
+body { margin: 0; padding: var(--space-16); background: var(--bg); }
+.pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); }
+.pv-col { display: grid; gap: var(--space-16); }
+.pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); }
+.pv-set { display: grid; gap: var(--space-8); }
+.pv-stack { display: grid; gap: var(--space-24); }
+.pv-narrow { max-width: var(--bp-sm); }
 </style>
 </head>
 <body class="ui-root">
-<div class="pv-stack">
-  <section class="ui-tabs">
-    <div class="pv-cap">밑줄 탭</div>
+<div class="pv-stack pv-narrow">
+  <section class="ui-tabs" data-ui="tabs">
+    <div class="pv-cap">밑줄 탭 — 눌러 보세요. 방향키 · Home · End도 됩니다.</div>
     <div class="ui-tabs__list" role="tablist" aria-label="프로젝트 보기">
       <button type="button" class="ui-tabs__tab" role="tab" id="t1" aria-selected="true" aria-controls="p1">개요</button>
       <button type="button" class="ui-tabs__tab" role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">작업 <span class="ui-badge ui-badge--count">12</span></button>
@@ -30,8 +32,8 @@
     <div class="ui-tabs__panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>결제 정보를 확인합니다.</div>
   </section>
 
-  <section class="ui-tabs ui-tabs--segmented">
-    <div class="pv-cap">분할 단추</div>
+  <section class="ui-tabs ui-tabs--segmented" data-ui="tabs" id="pv-seg">
+    <div class="pv-cap">분할 단추 — 흰 알약이 미끄러집니다.</div>
     <div class="ui-tabs__list" role="tablist" aria-label="기간">
       <button type="button" class="ui-tabs__tab" role="tab" id="s1" aria-selected="false" aria-controls="sp1" tabindex="-1">일</button>
       <button type="button" class="ui-tabs__tab" role="tab" id="s2" aria-selected="true" aria-controls="sp1">주</button>
@@ -40,23 +42,9 @@
     <div class="ui-tabs__panel" role="tabpanel" id="sp1" aria-labelledby="s2">이번 주 방문자는 1,284명입니다.</div>
   </section>
 </div>
-<script>
-  document.querySelectorAll('.ui-tabs').forEach(function (root) {
-    var tabs = root.querySelectorAll('[role="tab"]');
-    var panels = root.querySelectorAll('[role="tabpanel"]');
-    var segmented = root.classList.contains('ui-tabs--segmented');
-    tabs.forEach(function (tab) {
-      tab.addEventListener('click', function () {
-        tabs.forEach(function (t) {
-          var on = t === tab;
-          t.setAttribute('aria-selected', on ? 'true' : 'false');
-          t.tabIndex = on ? 0 : -1;
-        });
-        if (!segmented) panels.forEach(function (p) { p.hidden = p.id !== tab.getAttribute('aria-controls'); });
-        else panels[0].setAttribute('aria-labelledby', tab.id);
-      });
-    });
-  });
-</script>
+<script>var TEXT = { s1: '오늘 방문자는 187명입니다.', s2: '이번 주 방문자는 1,284명입니다.', s3: '이번 달 방문자는 5,902명입니다.' };
+document.getElementById('pv-seg').addEventListener('ui-tabs-change', function (e) {
+  document.getElementById('sp1').textContent = TEXT[e.detail.tab.id];
+});</script>
 </body>
 </html>

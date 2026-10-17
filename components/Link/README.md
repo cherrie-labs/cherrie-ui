@@ -1,0 +1,43 @@
+글 안에서 다른 곳으로 이어 주는 링크. 색은 `accent-text`이고 밑줄은 올리거나 포커스할 때만 나온다.
+
+## 언제 쓰나
+
+- 문장 속에서 다른 화면이나 문서로 안내할 때 쓴다.
+- 동작을 일으키는 것(저장·삭제)은 링크가 아니라 `Button`이다.
+- 눈에 띄는 이동 단추가 필요하면 `a`에 `ui-btn` 클래스를 입힌다.
+
+## 마크업
+
+```html
+<a class="ui-link" href="/changelog">업데이트 기록</a>
+
+<a class="ui-link ui-link--external" href="https://example.com"
+   target="_blank" rel="noopener">이용 안내<span class="ui-link__ext"
+   aria-hidden="true">↗</span><span class="ui-sr-only"> (새 탭에서 열림)</span></a>
+
+<a class="ui-link ui-link--subtle" href="/settings">알림 설정 바꾸기</a>
+```
+
+- 바깥 링크(`ui-link--external`)는 끝에 ↗를 붙인다. 화살표는 장식이라 `aria-hidden`, 낭독용 「새 탭에서 열림」은 `ui-sr-only`다. `target="_blank"`에는 `rel="noopener"`를 함께 단다.
+- 약한 링크(`ui-link--subtle`)는 `text-2` 글자다. hover에서 `text`가 된다.
+- 방문한 링크도 색이 그대로다.
+
+## 움직임
+
+- 글자색 전환은 `duration-quick`, `ease-smooth-out`이다. 밑줄은 즉시 나온다.
+
+## 소비자가 주는 것
+
+- 링크 글자와 `href`. 글자는 어디로 가는지 알 수 있게 쓴다.
+
+## 해야 할 것
+
+- 링크 글자만 읽어도 도착지가 보이게 쓴다(「업데이트 기록」).
+- 밑줄 없이 `accent-text`만으로 구분되는 자리라도 본문 속에서는 주변 글자와 색이 달라야 한다.
+- 새 탭으로 열리면 반드시 알린다.
+
+## 하지 말 것
+
+- 「여기」「클릭」처럼 도착지를 알 수 없는 글자를 링크로 걸지 않는다.
+- 링크를 `div`나 `span`에 클릭 처리로 만들지 않는다.
+- 링크 색을 `accent`로 쓰지 않는다. 글자는 `accent-text`다.

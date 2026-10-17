@@ -1,0 +1,54 @@
+화면 안의 절 머리. 제목과 건수, 보조 문장, 오른쪽 동작 단추를 한 줄에 묶는다.
+
+## 언제 쓰나
+
+- 한 화면을 여러 묶음으로 나눌 때 각 묶음 위에 쓴다.
+- 누르지 않는 묶음은 카드로 감싸지 않고 절 제목과 구분선으로 나눈다. 카드(`Card`)는 눌리는 것에 먼저 쓴다.
+- 대화상자·서랍 안의 소제목에도 쓴다.
+
+## 마크업
+
+```html
+<section class="ui-section" aria-labelledby="s-open">
+  <div class="ui-section__header">
+    <div class="ui-section__heading">
+      <p class="ui-section__eyebrow">이번 주</p>
+      <div class="ui-section__titleline">
+        <h2 class="ui-section__title" id="s-open">열린 항목</h2>
+        <span class="ui-section__count">3</span>
+      </div>
+      <p class="ui-section__desc">아직 끝나지 않은 일을 보여 줍니다.</p>
+    </div>
+    <div class="ui-section__actions">
+      <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">항목 추가</button>
+    </div>
+  </div>
+  …내용…
+</section>
+```
+
+- 제목은 `title` 스타일의 `h2`다. 건수는 `numeric`처럼 고정폭 숫자(`ui-section__count`), 보조 문장은 `text-3`다.
+- 표지 글자(`ui-section__eyebrow`)는 `overline` 스타일이고 선택이다.
+- `ui-section--divided`를 더하면 위에 `border` 구분선과 `space-24` 여백이 생긴다. 절 사이 간격은 부모의 `gap`(`space-32` 이상)으로 준다.
+
+## 움직임
+
+- 없다.
+
+## 소비자가 주는 것
+
+- 제목, 필요하면 건수·보조 문장·표지 글자·동작 단추.
+- 절 사이 간격을 주는 부모 레이아웃.
+- 건수 숫자. 손으로 적지 않고 데이터에서 센다.
+
+## 해야 할 것
+
+- `section`에 `aria-labelledby`로 제목을 잇는다.
+- 한 절에 동작 단추는 많아야 둘이다. 주 동작은 `secondary`, 덜 중요한 것은 `ghost`다.
+- 화면 제목(`h1`) 아래에서 제목 단계를 건너뛰지 않는다.
+
+## 하지 말 것
+
+- 누르지 않는 묶음을 카드로 감싸지 않는다.
+- 제목 옆에 상태 색 배지를 건수 대신 쓰지 않는다.
+- 보조 문장을 두 줄 넘게 쓰지 않는다.

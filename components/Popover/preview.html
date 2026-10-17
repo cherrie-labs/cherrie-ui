@@ -1,0 +1,50 @@
+<!-- @dsCard group="Overlays" height=420 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Popover — preview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+body { margin: 0; padding: var(--space-16); background: var(--bg); }
+.pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); }
+.pv-col { display: grid; gap: var(--space-24); }
+.pv-set:first-child { min-height: 260px; }
+.pv-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-24); }
+.pv-set { display: grid; gap: var(--space-8); }
+.pv-static .ui-popover { position: static; z-index: auto; animation: none; }
+.pv-checks { display: grid; gap: var(--space-8); }
+</style>
+</head>
+<body class="ui-root">
+<div class="pv-col">
+  <div class="pv-set">
+    <span class="pv-cap">눌러 보기 — 필터 설정</span>
+    <div class="ui-popover-anchor">
+      <button type="button" class="ui-btn ui-btn--secondary" data-ui="popover" aria-controls="pv-pop-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/></svg><span class="ui-btn__label">필터</span></button>
+      <div class="ui-popover" id="pv-pop-1" aria-labelledby="pv-pop-1-t" hidden>
+        <h2 class="ui-popover__title" id="pv-pop-1-t">필터 설정</h2>
+        <div class="ui-popover__body">
+          <div class="pv-checks">
+            <label class="ui-check"><input type="checkbox" checked><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><span>진행 중인 프로젝트</span></label>
+            <label class="ui-check"><input type="checkbox"><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><span>보관한 프로젝트</span></label>
+            <label class="ui-check"><input type="checkbox"><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><span>내가 만든 프로젝트만</span></label>
+          </div>
+        </div>
+        <div class="ui-popover__foot">
+          <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-close>초기화</button>
+          <button type="button" class="ui-btn ui-btn--primary ui-btn--sm" data-ui-close>적용</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pv-set pv-static">
+    <span class="pv-cap">열린 모양 — 설명만 있는 팝오버</span>
+    <div class="ui-popover" role="dialog" aria-labelledby="pv-pop-s-t" style="width: 280px">
+      <h2 class="ui-popover__title" id="pv-pop-s-t">보관이란?</h2>
+      <div class="ui-popover__body">보관한 프로젝트는 목록에서 숨겨지고 읽기만 할 수 있습니다. 언제든 다시 꺼낼 수 있습니다.</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

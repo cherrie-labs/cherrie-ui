@@ -19,6 +19,15 @@
 - 상태는 `checked` 속성이 정한다. 클래스를 바꾸지 않는다.
 - 꺼진 상태는 `disabled`다. 손잡이와 선이 `border-strong` 쪽으로 바뀐다.
 
+## 행동
+
+- 스크립트는 없다. 체크박스 입력이 상태를 갖고 CSS가 모양을 따라간다.
+
+## 움직임
+
+- 손잡이 이동: `duration-medium`, `ease-bounce`.
+- 바탕·테두리·손잡이 색: `duration-quick`, `ease-smooth-out`.
+
 ## 소비자가 주는 것
 
 - 설정 이름 글자. 켜면 무슨 일이 일어나는지 알 수 있게 쓴다.

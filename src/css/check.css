@@ -1,0 +1,33 @@
+/* Checkbox · Radio */
+.ui-check, .ui-radio { display: inline-flex; align-items: flex-start; gap: var(--space-8); cursor: pointer; font: 400 15px/24px var(--font-sans); color: var(--text); }
+.ui-check input, .ui-radio input, .ui-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.ui-check__box, .ui-radio__dot {
+  flex: none; width: 18px; height: 18px; margin-top: 3px;
+  display: grid; place-items: center;
+  background: var(--surface); border: 1.5px solid var(--border-strong);
+  transition: background-color var(--duration-quick) var(--ease-smooth-out), border-color var(--duration-quick) var(--ease-smooth-out);
+}
+.ui-check__box { border-radius: var(--radius-xs); color: var(--text-on-accent); }
+.ui-check__box svg { width: 12px; height: 12px; }
+/* 체크 선 그리기: 해제는 duration-quick, 그릴 때는 duration-medium */
+.ui-check__box > svg { grid-area: 1 / 1; }
+.ui-check__tick > * { stroke-dasharray: 24; stroke-dashoffset: 25; transition: stroke-dashoffset var(--duration-quick) var(--ease-smooth-out); }
+.ui-check__dash > * { stroke-dasharray: 16; stroke-dashoffset: 17; transition: stroke-dashoffset var(--duration-quick) var(--ease-smooth-out); }
+.ui-check input:checked + .ui-check__box,
+.ui-check input:indeterminate + .ui-check__box { background: var(--accent); border-color: var(--accent); }
+.ui-check input:checked + .ui-check__box .ui-check__tick > *,
+.ui-check input:indeterminate + .ui-check__box .ui-check__dash > * { stroke-dashoffset: 0; transition-duration: var(--duration-medium); }
+.ui-radio__dot { border-radius: var(--radius-full); }
+.ui-radio__dot::after { content: ""; width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--text-on-accent); scale: 0; transition: scale var(--duration-quick) var(--ease-smooth-out); }
+.ui-radio input:checked + .ui-radio__dot { background: var(--accent); border-color: var(--accent); }
+.ui-radio input:checked + .ui-radio__dot::after { scale: 1; }
+.ui-check:hover .ui-check__box, .ui-radio:hover .ui-radio__dot { border-color: var(--text-3); }
+.ui-check input:checked:hover + .ui-check__box, .ui-radio input:checked:hover + .ui-radio__dot { background: var(--accent-hover); border-color: var(--accent-hover); }
+.ui-check input[aria-invalid="true"] + .ui-check__box { border-color: var(--danger); }
+.ui-check:has(input:disabled), .ui-radio:has(input:disabled) { color: var(--text-disabled); cursor: not-allowed; }
+.ui-check input:disabled + .ui-check__box, .ui-radio input:disabled + .ui-radio__dot { background: var(--surface-sunken); border-color: var(--border); }
+.ui-check input:disabled:checked + .ui-check__box, .ui-radio input:disabled:checked + .ui-radio__dot { background: var(--border-strong); border-color: var(--border-strong); }
+.ui-check__text { display: grid; }
+.ui-check__desc { font: 400 13px/20px var(--font-sans); color: var(--text-3); }
+.ui-choice-group { border: 0; margin: 0; padding: 0; display: grid; gap: var(--space-8); min-width: 0; }
+.ui-choice-group > legend { padding: 0; margin-bottom: var(--space-8); font: 500 14px/20px var(--font-sans); color: var(--text); }

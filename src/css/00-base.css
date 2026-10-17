@@ -1,0 +1,29 @@
+.ui-root, .ui-root * { box-sizing: border-box; }
+.ui-root {
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--bg);
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 화면 낭독기에만 읽히는 글자 */
+.ui-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* 포커스 — 모든 조작 요소가 같은 윤곽선을 쓴다 */
+.ui-focusable:focus-visible,
+.ui-btn:focus-visible,
+.ui-input:focus-visible,
+.ui-select:focus-visible,
+.ui-check input:focus-visible + .ui-check__box,
+.ui-radio input:focus-visible + .ui-radio__dot,
+.ui-switch input:focus-visible + .ui-switch__track,
+.ui-tabs__tab:focus-visible,
+.ui-card--interactive:focus-visible,
+.ui-table__row--interactive:focus-visible,
+.ui-tag__remove:focus-visible,
+.ui-dialog__close:focus-visible,
+.ui-toast__close:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}

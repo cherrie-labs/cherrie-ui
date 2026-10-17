@@ -10,7 +10,7 @@
 ## 마크업
 
 ```html
-<div class="ui-tabs">
+<div class="ui-tabs" data-ui="tabs">
   <div class="ui-tabs__list" role="tablist" aria-label="프로젝트 보기">
     <button type="button" class="ui-tabs__tab" role="tab"
             id="t1" aria-selected="true" aria-controls="p1">개요</button>
@@ -26,13 +26,25 @@
 
 - 분할 단추는 바깥 요소에 `ui-tabs--segmented`를 더한다.
 - 개수는 탭 안의 `ui-badge ui-badge--count`다.
+- 표시줄(`ui-tabs__indicator`)은 스크립트가 목록 맨 앞에 만든다. 표시줄이 생기면 탭의 `::after` 밑줄은 숨는다.
+
+## 행동
+
+- `data-ui="tabs"`를 단 요소에 붙는다. 탭을 누르면 `aria-selected`, `tabindex`(선택된 것만 0), 패널의 `hidden`을 스크립트가 갱신한다. 분할 단추처럼 패널 하나를 나눠 쓰면 패널의 `aria-labelledby`만 바뀐다.
+- 좌우 화살표는 꺼지지 않은 다음·이전 탭으로 옮기며 바로 선택한다(끝에서 돌아온다). Home·End는 처음·끝이다.
+- 선택이 바뀌면 `ui-tabs-change` 이벤트가 오른다(`detail.tab`).
+- 목록이나 탭의 크기가 바뀌면(`ResizeObserver`, 글꼴 로딩 포함) 표시줄 자리를 다시 잡는다.
+
+## 움직임
+
+- 표시줄이 선택 탭으로 미끄러진다: `duration-fast`, `ease-smooth-out`. 자리는 `--_x`(위치)·`--_w`(폭 배율)로 받고 `translate`·`scale`로 움직인다.
+- 분할 단추는 흰 알약이 같은 시간·곡선으로 미끄러진다. 알약은 모서리가 일그러지지 않게 `scale` 대신 `width`를 쓴다.
+- 처음 자리는 움직임 없이 잡는다.
 
 ## 소비자가 주는 것
 
 - 탭 글자. 짧은 명사로 쓴다.
 - `role="tablist"`에 `aria-label`, 탭마다 `role="tab"`·`id`·`aria-selected`·`aria-controls`, 패널마다 `role="tabpanel"`·`aria-labelledby`.
-- 선택이 바뀔 때 `aria-selected`, `tabindex`(선택된 것만 0), 패널의 `hidden`을 갱신하는 스크립트.
-- 방향키로 탭을 옮기고 Home·End로 처음·끝에 가는 처리.
 - 못 쓰는 탭은 `disabled`다.
 
 ## 해야 할 것

@@ -1,0 +1,32 @@
+<!-- @dsCard group="Layout" height=300 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<title>Link — preview</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  body { margin: 0; padding: var(--space-16); background: var(--bg); }
+  .pv-stack { display: grid; gap: var(--space-24); max-width: var(--prose-max); }
+  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-8); }
+  .pv-p { margin: 0; font: 400 15px/26px var(--font-sans); color: var(--text); }
+</style>
+</head>
+<body class="ui-root">
+<div class="pv-stack">
+  <div>
+    <div class="pv-cap">기본 — 밑줄은 올리거나 포커스할 때 나타납니다</div>
+    <p class="pv-p">변경 내용은 <a class="ui-link" href="#">업데이트 기록</a>에서 볼 수 있습니다. 계정 설정은 <a class="ui-link" href="#">보안 화면</a>에서 바꿉니다.</p>
+  </div>
+  <div>
+    <div class="pv-cap">바깥 링크 — 새 탭에서 열립니다</div>
+    <p class="pv-p">자세한 규칙은 <a class="ui-link ui-link--external" href="#" target="_blank" rel="noopener">이용 안내<span class="ui-link__ext" aria-hidden="true">↗</span><span class="ui-sr-only"> (새 탭에서 열림)</span></a>를 확인해 주세요.</p>
+  </div>
+  <div>
+    <div class="pv-cap">약한 링크 — 본문 곁의 보조 링크</div>
+    <p class="pv-p">이 알림은 7일 뒤 사라집니다. <a class="ui-link ui-link--subtle" href="#">알림 설정 바꾸기</a></p>
+  </div>
+</div>
+</body>
+</html>

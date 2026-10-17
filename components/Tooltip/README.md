@@ -9,23 +9,31 @@
 ## 마크업
 
 ```html
-<span class="ui-tooltip-anchor">
+<span class="ui-tooltip-anchor" data-ui="tooltip">
   <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="검색" aria-describedby="tip-search"><svg …/></button>
   <span class="ui-tooltip ui-tooltip--bottom" id="tip-search" role="tooltip">검색 <kbd class="ui-kbd">K</kbd></span>
 </span>
 ```
 
 - 기본은 앵커 위쪽에 뜬다. 아래쪽은 `ui-tooltip--bottom`.
-- 앵커에 마우스를 올리거나 포커스가 들어오면 CSS가 300ms 지연 뒤 보인다. 소비자가 켜야 할 때는 `data-open="true"`를 단다.
+- 앵커에 마우스를 올리거나 포커스가 들어오면 CSS가 `duration-micro`(80ms) 기다린 뒤 보인다. 소비자가 켜야 할 때는 `data-open="true"`를 단다.
 - 단축키는 `ui-kbd`로 감싼다.
 - 최대 폭은 240px이고, 한두 줄 안에서 끝낸다.
+
+## 행동
+
+- 보이고 숨기는 것은 CSS(hover·focus-within)가 한다. `data-ui="tooltip"` 스크립트는 둘을 더한다: `aria-describedby` 연결, 그리고 Esc로 닫기(앵커 위에 마우스가 있거나 포커스가 있을 때, 앵커에 `data-dismissed`를 건다). 마우스가 다시 들어오거나 포커스가 다시 오면 풀린다.
+
+## 움직임
+
+- 나타남: `duration-micro`(80ms) 기다린 뒤 `duration-quick`, `scale-small`에서 1로, 투명도, `ease-out`.
+- 사라짐: 50ms.
 
 ## 소비자가 주는 것
 
 - 짧은 이름 한 줄. 문장 부호 없이 쓴다.
-- 앵커의 `aria-describedby`를 툴팁 `id`에 잇고, 툴팁에 `role="tooltip"`을 단다.
+- 앵커에 `data-ui="tooltip"`을 달면 스크립트가 툴팁 `id`·`role="tooltip"`과 단추의 `aria-describedby` 연결을 보장한다.
 - 아이콘 단추에는 `aria-label`도 단다. 툴팁이 이름을 대신하지 않는다.
-- Esc를 누르면 닫히게 하려면 `data-open`을 소비자가 관리한다.
 - 가장자리에서 잘리면 `ui-tooltip--bottom`으로 방향을 바꾼다.
 
 ## 해야 할 것

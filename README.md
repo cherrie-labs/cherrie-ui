@@ -113,9 +113,30 @@
 
 ### 움직임
 
-- 길이는 셋이다. 색 전환·닫힘 `duration-fast`(150ms), 메뉴·서랍·화면 전환 `duration-base`(250ms), 대화상자 열림 `duration-slow`(320ms). 닫을 때가 열 때보다 빠르다.
-- 곡선은 기본 `ease-standard`, 들어옴 `ease-enter`, 나감 `ease-exit`이다.
+움직임은 [transitions.dev](https://transitions.dev/)의 모션 토큰과 방식을 이름·값 그대로 따른다. 새 길이·곡선을 만들지 않고 아래 토큰에서 고른다.
+
+- **길이:** `duration-stagger`(40ms, 항목 간격) · `duration-micro`(80ms) · `duration-quick`(150ms) · `duration-fast`(250ms) · `duration-medium`(350ms) · `duration-slow`(400ms) · `duration-very-slow`(500ms, 강조 순간).
+- **곡선:** 기본은 `ease-smooth-out`이다. 제자리에서 바뀌는 것은 `ease-in-out`, 툴팁은 `ease-out`, 되풀이는 `ease-linear`, 한 번 튀어나오는 것은 `ease-bounce`다.
+- **거리·크기·흐림:** 움직임은 `distance-*`(4·6·8·12·30px)만큼 옮기고, 떠오르는 것은 `scale-*`(0.96~0.99)에서 1로 커지며, 바뀌는 순간에 `blur-*`(2·3·8px)를 짧게 건다.
+
+| 무엇 | 열림 | 닫힘 |
+| --- | --- | --- |
+| 대화상자 | `duration-fast`, `scale-large`→1, 투명도, `ease-smooth-out` | `duration-quick`, 1→`scale-large` |
+| 메뉴·팝오버 | `duration-fast`, `scale-medium`→1, 위쪽 기준 | `duration-quick`, 1→`scale-tiny` |
+| 서랍·패널 | `duration-slow`, 옆에서 들어옴, `blur-small` | `duration-medium` |
+| 토스트 | `duration-medium`, 16px 아래·`scale-medium`·`blur-small`에서 | `duration-fast` |
+| 툴팁 | `duration-micro` 기다린 뒤 `duration-quick`, `scale-small`→1, `ease-out` | 50ms |
+| 탭 표시줄 | 선택 탭으로 미끄러짐 `duration-fast`, `ease-smooth-out` | — |
+| 체크박스 | 상자 채움 `duration-quick`, 체크 선 그리기 `duration-medium` | `duration-quick` |
+| 스위치 | 손잡이 이동 `duration-medium`, `ease-bounce` | 같음 |
+| 개수 배지 | `duration-very-slow`, `ease-bounce`로 튀어나옴 | — |
+| 입력 오류 | `distance-small`·`distance-base` 좌우 흔들림, `duration-micro` 토막 | — |
+| 스켈레톤 | 맥박 1000ms `ease-linear`, 내용 드러남 `duration-slow`·`blur-small`·`ease-in-out` | — |
+
+- 닫을 때가 열 때보다 빠르다. 사람은 닫은 뒤를 기다리지 않는다.
+- `opacity`·`transform`·`filter`만 움직인다. 너비·높이·위치(레이아웃)를 직접 움직이지 않고, `transition: all`을 쓰지 않는다.
 - 움직이는 것은 상태가 바뀐 것뿐이다. 데이터를 읽는 그림(차트·흐름도·표)은 움직이지 않는다. `prefers-reduced-motion: reduce`에서는 전부 끈다(`ui-root`가 건다).
+- 나가는 움직임은 `data-state="closing"`으로 건다. 스크립트는 `Armatura.motion.leave(el, done)`으로 그 움직임이 끝난 뒤 요소를 치운다.
 
 ### 배치
 
@@ -162,5 +183,30 @@
 | `EmptyState` | 비었음·불러오지 못함 상자 |
 | `Skeleton` | 불러오는 동안 자리 모양을 보이는 회색 틀 |
 | `Avatar` | 사람·팀의 머리글자나 사진, 겹친 묶음 |
+| `Menu` | 단추를 누르면 열리는 동작 목록 |
+| `Popover` | 단추 옆에 뜨는 작은 설정·설명 상자 |
+| `Drawer` | 화면 가장자리에서 들어오는 패널, 쌓기 |
+| `Accordion` | 자주 안 보는 보조 정보를 접고 펴는 절 |
+| `Breadcrumb` | 현재 위치까지의 경로 |
+| `Pagination` | 쪽 넘김 |
+| `Link` | 글 안의 링크, 바깥 링크(↗) |
+| `Section` | 화면 안의 절 머리(제목·건수·동작) |
+| `SidebarNav` | 앱 왼쪽 내비게이션 |
+| `Stepper` | 여러 단계의 진행 표시 |
+| `Progress` | 진행 막대(확정·불확정) |
+| `Spinner` | 독립 스피너와 「불러오는 중」 |
+| `Slider` | 범위 입력 |
+| `FileUpload` | 끌어다 놓는 파일 올리기 칸과 파일 목록 |
+| `Timeline` | 시간순 기록 |
+| `Stat` | 대시보드 요약 숫자 타일 |
 
 각 컴포넌트의 마크업은 `components/<이름>/preview.html`이 보여 주고, 언제 쓰고 무엇을 넘기는지는 같은 폴더의 `README.md`가 말한다.
+
+## 행동(스크립트)
+
+`components/bundle.js`는 프레임워크 없는 스크립트 하나이고, `window.Armatura`를 만든다. 생김새는 CSS만으로 되고, 열고 닫기·키보드·포커스 같은 행동만 이 스크립트가 맡는다.
+
+- 마크업에 `data-ui="<이름>"`을 달면 행동이 자동으로 붙는다. 나중에 들어온 요소에도 붙는다. 여는 단추는 `data-ui-open="<대상 id>"`, 닫는 단추는 `data-ui-close`다.
+- 명령형으로도 부른다: `Armatura.dialog.open('id')`, `Armatura.toast.show({ tone: 'success', title: '저장했습니다' })`.
+- React·Vue 같은 프레임워크를 쓰면 이 스크립트 대신 그 프레임워크의 접근성 라이브러리(Radix 등)를 쓰고, 클래스와 토큰만 가져가도 된다. 뼈대는 클래스와 토큰이고, 스크립트는 기본 살이다.
+- 새 행동은 `Armatura.register('<이름>', el => { … return cleanup })`로 더한다.

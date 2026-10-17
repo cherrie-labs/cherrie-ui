@@ -1,0 +1,49 @@
+파일 올리기 칸. 끌어다 놓거나 골라 올릴 파일을 받고, 올린 파일의 목록·진행·오류를 행으로 보인다.
+
+## 언제 쓰나
+
+- 첨부·가져오기처럼 사용자가 컴퓨터의 파일을 넘길 때 쓴다.
+- 파일 하나를 단추로만 받을 때는 `Button`과 숨긴 `input type="file"`로 충분하다.
+
+## 마크업
+
+```html
+<div class="ui-upload" data-ui="upload" data-max-size="10485760">
+  <label class="ui-upload__drop">
+    <input class="ui-upload__input" type="file" multiple>
+    <svg class="ui-upload__icon" …></svg>
+    <span class="ui-upload__title">파일을 끌어다 놓거나 고르세요</span>
+    <span class="ui-upload__hint">PNG, JPG, PDF · 파일당 최대 10MB</span>
+  </label>
+  <ul class="ui-upload__list" aria-live="polite"></ul>
+</div>
+```
+
+- 올린 행은 `ui-upload__item`: 이름(`__name`)·크기(`__size`)·지우기 단추·진행 막대(`ui-progress ui-progress--sm`). 오류 행은 `data-state="error"`와 `ui-upload__error` 문장이다.
+- 끌고 있는 동안 `__drop`에 `data-dragging`이 붙는다.
+
+## 행동
+
+- `data-ui="upload"`와 `data-max-size`(바이트). 끌어놓기·고르기가 행을 더하고, 크기를 넘으면 오류 행이 된다.
+- 실제 올리기는 소비자 몫이다. 행을 더한 뒤 `ui-upload:files` 이벤트로 `detail.files`(File 목록)·`rows`·`rejected`를 넘긴다. 지우면 `ui-upload:remove`가 간다.
+- 명령형: `Armatura.upload.progress(row, 0~1)`, `Armatura.upload.fail(row, 문장)`.
+- 키보드: 숨긴 input이 포커스를 받고 Enter·Space로 파일 창이 열린다.
+
+## 움직임
+
+- 새 행은 `duration-fast`, `ease-smooth-out`으로 `distance-micro` 아래에서 `blur-small`과 함께 들어온다. 지울 때는 `duration-quick`으로 반대로 나간다.
+
+## 소비자가 주는 것
+
+- `accept`·`multiple`, 조건 글자, 최대 크기.
+- `ui-upload:files`에서 실제 올리기와 진행률 갱신, 실패 문장.
+
+## 해야 할 것
+
+- 조건(형식·크기)을 칸 안에 미리 적는다.
+- 오류는 무엇이 잘못됐고 어떻게 고치는지 쓴다.
+
+## 하지 말 것
+
+- 진행률을 모르는데 막대를 지어내지 않는다.
+- input을 `display: none`으로 숨기지 않는다. 키보드 포커스가 사라진다.

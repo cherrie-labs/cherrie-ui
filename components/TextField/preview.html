@@ -1,4 +1,4 @@
-<!-- @dsCard group="Forms" height=520 -->
+<!-- @dsCard group="Forms" height=760 -->
 <!doctype html>
 <html lang="ko">
 <head>
@@ -16,6 +16,21 @@
 </head>
 <body class="ui-root">
 <div class="pv-col">
+  <form class="pv-col" id="pv-form" data-ui="field-validate" novalidate>
+    <div class="pv-cap">비워 두고 「가입하기」를 누르면 오류가 흔들리며 나타납니다.</div>
+    <div class="ui-field">
+      <label class="ui-field__label" for="su-name">이름</label>
+      <input class="ui-input" id="su-name" name="name" type="text" autocomplete="name" required>
+    </div>
+    <div class="ui-field">
+      <label class="ui-field__label" for="su-mail">이메일</label>
+      <input class="ui-input" id="su-mail" name="mail" type="email" autocomplete="email" placeholder="name@example.com" required>
+    </div>
+    <div class="pv-row">
+      <button type="submit" class="ui-btn ui-btn--primary">가입하기</button>
+      <span class="pv-cap" id="pv-done" role="status"></span>
+    </div>
+  </form>
   <div class="ui-field">
     <label class="ui-field__label" for="tf-name">이름</label>
     <input class="ui-input" id="tf-name" type="text" placeholder="홍길동">
@@ -56,5 +71,12 @@
     </div>
   </div>
 </div>
+<script>
+document.getElementById('pv-form').addEventListener('submit', function (e) {
+  if (e.defaultPrevented) { document.getElementById('pv-done').textContent = ''; return; }
+  e.preventDefault();
+  document.getElementById('pv-done').textContent = '가입 신청을 보냈습니다.';
+});
+</script>
 </body>
 </html>

@@ -1,0 +1,47 @@
+시간순 기록. 왼쪽 세로 선 위에 상태 점·시각·제목·보조 문장·사람을 늘어놓는다.
+
+## 언제 쓰나
+
+- 주문·검토·승인처럼 한 건에 일어난 일을 시간 순서로 남길 때 쓴다.
+- 서로 다른 건을 비교하는 목록은 `Table`을 쓴다.
+
+## 마크업
+
+```html
+<ol class="ui-timeline">
+  <li class="ui-timeline__item ui-timeline__item--success">
+    <span class="ui-timeline__dot"></span>
+    <div class="ui-timeline__body">
+      <time class="ui-timeline__time">10-15 16:46</time>
+      <p class="ui-timeline__title">승인 완료</p>
+      <p class="ui-timeline__desc">결제가 정상 처리되었습니다.</p>
+      <span class="ui-timeline__who"><span class="ui-avatar ui-avatar--sm">김</span>김서연</span>
+    </div>
+  </li>
+</ol>
+```
+
+- 점 색: `--success` · `--info` · `--warning` · `--danger`, 없으면 중립. 뜻은 상태 색 표를 따른다.
+- 진행 중인 항목은 `aria-current="step"`이다. 점이 속 빈 링이 된다.
+- 시각은 한 제품 안에서 한 꼴(`10-15 16:46`)로 쓴다.
+- 사람은 `Avatar`의 `ui-avatar ui-avatar--sm`을 재사용한다.
+
+## 움직임
+
+- 새 항목이 위에 들어올 때 `data-state="new"`를 단다. `duration-very-slow`, `ease-smooth-out`으로 `distance-medium` 아래에서 `blur-medium`과 함께 드러난다.
+- 한꺼번에 들어오면 `--_i`(0, 1, 2 …)를 주어 항목마다 `duration-stagger`씩 늦춘다.
+
+## 소비자가 주는 것
+
+- 항목 데이터(시각·제목·문장·사람)와 상태 변형. 시각은 한 함수에서 만든다.
+- 새 항목을 목록 맨 위에 넣는 일.
+
+## 해야 할 것
+
+- 최신이 위인지 아래인지 한 목록 안에서 통일한다.
+- 점 색만으로 뜻을 말하지 않고 제목에 낱말을 쓴다.
+
+## 하지 말 것
+
+- 선과 점을 이미지로 그리지 않는다.
+- 데이터를 읽는 표를 타임라인으로 바꾸지 않는다.

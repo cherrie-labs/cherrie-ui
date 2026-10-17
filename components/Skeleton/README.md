@@ -10,7 +10,7 @@
 
 ```html
 <div class="ui-card" aria-busy="true">
-  <span class="visually-hidden">불러오는 중</span>
+  <span class="ui-sr-only">불러오는 중</span>
   <div aria-hidden="true">
     <span class="ui-skeleton ui-skeleton--circle" style="width:40px;height:40px"></span>
     <span class="ui-skeleton ui-skeleton--title"></span>
@@ -20,7 +20,17 @@
 ```
 
 - 변형: `ui-skeleton--text`(글 줄), `--title`(제목 줄), `--circle`(원형, 크기는 소비자가 준다), `--block`(이미지·차트 덩어리).
-- 반짝임은 `prefers-reduced-motion`에서 꺼진다.
+- 틀은 반짝이는 띠 대신 투명도가 맥박처럼 오르내린다. 움직임 줄이기에서는 멈춘다.
+- 내용이 오면 틀을 치우고 내용 덮개에 `ui-reveal`을 단다.
+
+## 행동
+
+- 스크립트는 없다. 내용이 오면 소비자가 틀을 내용으로 바꾸고 `aria-busy`를 지운다(미리보기는 「다시 불러오기」로 1.5초 뒤 바꾼다).
+
+## 움직임
+
+- 맥박: 투명도 1에서 0.5, 1000ms, `ease-linear`, 무한 왕복.
+- 내용 드러남(`ui-reveal`): 투명도 0·`blur-small`에서 선명하게, `duration-slow`, `ease-in-out`.
 
 ## 소비자가 주는 것
 

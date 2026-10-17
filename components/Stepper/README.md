@@ -1,0 +1,60 @@
+여러 단계로 된 흐름(가입·결제)에서 지금 어디인지 보여 주는 진행 표시.
+
+## 언제 쓰나
+
+- 순서가 정해진 두세 단계 이상의 흐름에서 쓴다(가입, 결제, 설정 마법사).
+- 단계가 둘뿐이거나 순서가 없으면 쓰지 않는다. 진행률만 알리려면 숫자나 문장(「2 / 4단계」)으로 충분하다.
+- 같은 자리의 보기 전환은 `Tabs`다.
+
+## 마크업
+
+```html
+<ol class="ui-stepper" data-ui="stepper">
+  <li class="ui-stepper__step" data-state="done">
+    <span class="ui-stepper__marker">
+      <span class="ui-stepper__num" aria-hidden="true">1</span>
+      <svg class="ui-stepper__check" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20 6 9 17l-5-5" pathLength="1"/></svg>
+    </span>
+    <span class="ui-stepper__body">
+      <span class="ui-stepper__title">계정 만들기
+        <span class="ui-sr-only ui-stepper__status"> (완료)</span></span>
+      <span class="ui-stepper__desc">이메일과 비밀번호</span>
+    </span>
+  </li>
+  <li class="ui-stepper__step" aria-current="step">…</li>
+  <li class="ui-stepper__step">…</li>
+</ol>
+```
+
+- 가로가 기본이고, `ui-stepper--vertical`을 더하면 세로다.
+- 끝난 단계는 `data-state="done"`: `accent` 채움 원에 체크, 뒤따르는 선도 `accent`다. 현재 단계는 `aria-current="step"`: `accent` 테두리와 `accent-text` 번호. 앞으로의 단계는 `border-strong` 테두리와 `text-3` 번호다.
+- 각 단계 이름 곁의 `ui-stepper__status`는 화면 낭독기에만 읽히는 상태 글자다. 스크립트가 함께 갱신한다.
+
+## 행동
+
+- `Armatura.stepper.set(el, index)`: `index`(0부터) 앞 단계를 끝남, 그 단계를 현재, 뒤를 예정으로 바꾼다. 단계 수와 같은 값을 주면 모두 끝난다. 바뀌면 `ui-stepper:change` 이벤트가 오른다. `get(el)`은 현재 번호를 돌려준다.
+- 처음 상태는 마크업의 `aria-current="step"` 위치(없으면 `data-current`)에서 읽는다.
+- 단계 원은 누르는 요소가 아니다. 이동 단추는 소비자가 만든다.
+
+## 움직임
+
+- 체크 표시는 선이 그려진다: `stroke-dashoffset` 1에서 0으로, `duration-medium`(350ms), `ease-smooth-out`. 번호는 `duration-quick`으로 사라진다.
+- 원 색과 이어지는 선의 색은 `duration-quick`·`duration-medium`으로 바뀐다.
+
+## 소비자가 주는 것
+
+- 단계 이름과 보조 문장.
+- 단계를 옮기는 단추와 `set` 호출. 단계 안의 내용 화면.
+
+## 해야 할 것
+
+- 단계 이름은 짧은 명사나 동사구다.
+- 현재 단계의 입력 화면 제목도 같은 말을 쓴다.
+- 상태는 색뿐 아니라 체크·번호·굵기로도 구분된다. 이 구조를 유지한다.
+
+## 하지 말 것
+
+- 단계가 일곱을 넘으면 가로로 늘어놓지 않는다. 세로나 절 나누기를 쓴다.
+- 끝난 단계의 원을 눌러 이동하는 동작을 이 요소에 직접 달지 않는다.
+- 이어지는 선의 색을 상태 색(`success`)으로 바꾸지 않는다.

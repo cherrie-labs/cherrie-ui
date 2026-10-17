@@ -1,0 +1,53 @@
+요약 타일. 대시보드의 큰 숫자 하나와 라벨·단위·변화량·작은 추이선을 한 칸에 묶는다.
+
+## 언제 쓰나
+
+- 방문자 수·결제 금액처럼 한눈에 읽는 핵심 수치를 보일 때 쓴다.
+- 수치가 많으면 `ui-stat-group`으로 묶는다. 자세한 비교는 `Table`이나 차트가 맡는다.
+
+## 마크업
+
+```html
+<div class="ui-stat-group">
+  <div class="ui-stat">
+    <div class="ui-stat__label">방문자</div>
+    <div class="ui-stat__value">
+      <span class="ui-stat__number" data-ui="stat" id="visitors">1,284</span>
+      <span class="ui-stat__unit">명</span>
+    </div>
+    <div class="ui-stat__delta ui-stat__delta--success">
+      <svg …>화살표</svg><span>12.4%</span><span class="ui-stat__vs">지난주보다</span>
+    </div>
+    <svg class="ui-stat__spark" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24 L50 14 L100 3"/></svg>
+  </div>
+</div>
+```
+
+- 라벨은 `overline`(`font-mono`), 숫자는 `display` 스타일에 `tabular-nums`다.
+- 변화량은 화살표 아이콘과 글자가 같이 간다. 좋은 쪽은 `ui-stat__delta--success`, 나쁜 쪽은 `--danger`. 위·아래 방향은 아이콘으로 정한다.
+- 스파크라인은 선택이다. 선은 `accent`다.
+- `ui-stat-group`은 타일을 자동 열 격자로 놓는다.
+
+## 행동
+
+- `data-ui="stat"`은 숫자 요소에 단다. 처음 글자를 자릿수별 칸으로 쪼갠다(움직임 없이).
+- `Armatura.stat.set(el, value)`는 숫자를 천 단위 쉼표로 다시 그리고 튀어 오르게 한다. `data-decimals`로 소수 자릿수를 준다.
+
+## 움직임
+
+- transitions.dev의 Number pop-in이다. 자릿수마다 `distance-base` 아래·`blur-small`에서 올라오고, `duration-very-slow`, `cubic-bezier(0.34, 1.45, 0.64, 1)`(토큰에 없어 CSS의 `--_ease`로 둔다), 자릿수 간 70ms다.
+- 화면 낭독기에는 숫자 전체가 한 번에 읽힌다.
+
+## 소비자가 주는 것
+
+- 값·단위·변화량과 그 방향·좋고 나쁨. 숫자는 화면 코드가 데이터에서 센다.
+
+## 해야 할 것
+
+- 변화량에는 비교 기준(「지난주보다」)을 적는다.
+- 데이터가 바뀔 때만 `set`을 부른다.
+
+## 하지 말 것
+
+- ▲▼ 글자로 방향을 쓰지 않는다. 화살표 아이콘을 쓴다.
+- 처음 그릴 때마다 숫자를 튀게 하지 않는다. 움직임은 바뀐 순간만이다.
