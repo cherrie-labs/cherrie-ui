@@ -1,0 +1,174 @@
+<!-- @dsCard group="Data" height=1700 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Chart — preview</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  body { margin: 0; padding: var(--space-16); background: var(--bg); }
+  .pv-stack { display: grid; gap: var(--space-24); }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); }
+  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-8); }
+  .pv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--space-16); }
+</style>
+</head>
+<body class="ui-root">
+<div class="pv-stack">
+  <div class="pv-row">
+    <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="pv-texture" aria-pressed="false">질감 켜기</button>
+    <span class="pv-cap" style="margin:0">범례를 누르면 계열이 꺼집니다(Shift+누름은 그 계열만 보기). 차트 위에서 좌우 방향키로도 값을 읽습니다.</span>
+  </div>
+
+  <section>
+    <div class="pv-cap">묶음 막대 · 세 계열 · 한국어 줄임(만·억)</div>
+    <div class="ui-card">
+      <div data-ui="chart" id="pv-revenue"><script type="application/json" data-chart-spec>
+        {"type":"bar","title":"월별 매출","subtitle":"단위: 원","locale":"ko-KR",
+         "x":{"key":"month","type":"time","format":"month"},
+         "series":[{"key":"sub","label":"구독"},{"key":"ads","label":"광고"},{"key":"fee","label":"수수료"}],
+         "y":{"format":"currency"},
+         "data":[
+          {"month":"2026-01","sub":182000000,"ads":96000000,"fee":58000000},
+          {"month":"2026-02","sub":176000000,"ads":88000000,"fee":61000000},
+          {"month":"2026-03","sub":205000000,"ads":112000000,"fee":66000000},
+          {"month":"2026-04","sub":221000000,"ads":104000000,"fee":72000000},
+          {"month":"2026-05","sub":236000000,"ads":121000000,"fee":70000000},
+          {"month":"2026-06","sub":249000000,"ads":133000000,"fee":79000000},
+          {"month":"2026-07","sub":262000000,"ads":127000000,"fee":84000000},
+          {"month":"2026-08","sub":258000000,"ads":119000000,"fee":88000000},
+          {"month":"2026-09","sub":281000000,"ads":141000000,"fee":93000000},
+          {"month":"2026-10","sub":297000000,"ads":150000000,"fee":97000000},
+          {"month":"2026-11","sub":318000000,"ads":158000000,"fee":104000000},
+          {"month":"2026-12","sub":341000000,"ads":172000000,"fee":112000000}]}
+      </script></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="pv-cap">선 · 두 계열 · 30일 · 영어 줄임(K) · 끝 라벨은 자리가 있을 때만</div>
+    <div class="ui-card"><div id="pv-dau"></div></div>
+  </section>
+
+  <section>
+    <div class="pv-cap">가로 막대 순위 · 한 계열(범례 없음, 제목이 이름) · 값은 끝에</div>
+    <div class="ui-card">
+      <div data-ui="chart" id="pv-rank"><script type="application/json" data-chart-spec>
+        {"type":"bar","horizontal":true,"title":"지역별 주문 수","subtitle":"2026년 3분기","locale":"ko-KR",
+         "x":{"key":"region","type":"category","label":"지역"},
+         "series":[{"key":"orders","label":"주문 수"}],
+         "y":{"format":"number","unit":"건"},
+         "data":[
+          {"region":"서울특별시 강남구","orders":48210},{"region":"경기도 성남시 분당구","orders":36450},
+          {"region":"부산광역시","orders":29800},{"region":"인천광역시","orders":24170},
+          {"region":"대구광역시","orders":18930},{"region":"대전광역시","orders":15240},
+          {"region":"광주광역시","orders":11760},{"region":"제주특별자치도","orders":6320}]}
+      </script></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="pv-cap">누적 막대 · 다섯 계열 + 「기타」(회색)</div>
+    <div class="ui-card">
+      <div data-ui="chart" id="pv-stack"><script type="application/json" data-chart-spec>
+        {"type":"bar","stacked":true,"title":"채널별 방문 수","subtitle":"월 합계","locale":"ko-KR",
+         "x":{"key":"m","type":"time","format":"month"},
+         "series":[{"key":"search","label":"검색"},{"key":"direct","label":"직접 유입"},{"key":"social","label":"소셜"},
+                   {"key":"mail","label":"메일"},{"key":"ref","label":"추천 링크"},{"key":"etc","label":"기타","other":true}],
+         "y":{"format":"number","unit":"회"},
+         "data":[
+          {"m":"2026-05","search":412000,"direct":238000,"social":96000,"mail":58000,"ref":41000,"etc":22000},
+          {"m":"2026-06","search":436000,"direct":251000,"social":112000,"mail":61000,"ref":46000,"etc":25000},
+          {"m":"2026-07","search":451000,"direct":262000,"social":131000,"mail":64000,"ref":52000,"etc":27000},
+          {"m":"2026-08","search":447000,"direct":270000,"social":148000,"mail":70000,"ref":57000,"etc":31000},
+          {"m":"2026-09","search":472000,"direct":284000,"social":163000,"mail":73000,"ref":61000,"etc":34000},
+          {"m":"2026-10","search":495000,"direct":301000,"social":177000,"mail":79000,"ref":66000,"etc":36000}]}
+      </script></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="pv-cap">누적 비율 막대 · 부분과 전체 · 가로 · 네 계열</div>
+    <div class="ui-card">
+      <div data-ui="chart" id="pv-share"><script type="application/json" data-chart-spec>
+        {"type":"share","title":"결제 수단 비중","subtitle":"분기별, 결제 건수 기준","locale":"ko-KR",
+         "x":{"key":"q","type":"category","label":"분기"},
+         "series":[{"key":"card","label":"신용카드"},{"key":"pay","label":"간편결제"},{"key":"bank","label":"계좌이체"},{"key":"point","label":"포인트"}],
+         "data":[
+          {"q":"2025 4분기","card":5400,"pay":3100,"bank":1200,"point":300},
+          {"q":"2026 1분기","card":5200,"pay":3600,"bank":1100,"point":350},
+          {"q":"2026 2분기","card":4900,"pay":4200,"bank":1050,"point":420},
+          {"q":"2026 3분기","card":4500,"pay":4800,"bank":980,"point":510}]}
+      </script></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="pv-cap">스파크라인 · Stat 타일 안 (축 없이 선 하나, 마지막 점)</div>
+    <div class="ui-stat-group">
+      <div class="ui-stat">
+        <div class="ui-stat__label">방문자</div>
+        <div class="ui-stat__value"><span class="ui-stat__number">12.8</span><span class="ui-stat__unit">만 명</span></div>
+        <div class="ui-stat__delta ui-stat__delta--success"><i class="ui-icon" data-icon="arrow-up"></i><span>12.4%</span><span class="ui-stat__vs">지난주보다</span></div>
+        <div class="ui-stat__spark" data-ui="chart"><script type="application/json" data-chart-spec>
+          {"type":"sparkline","title":"방문자 추이(최근 12주)","locale":"ko-KR","x":{"key":"w","type":"category"},"series":[{"key":"v","label":"방문자"}],
+           "y":{"format":"number","unit":"명"},
+           "data":[{"w":"1주 전","v":98000},{"w":"2주 전","v":101000},{"w":"3주 전","v":99500},{"w":"4주 전","v":104000},{"w":"5주 전","v":108000},{"w":"6주 전","v":106500},{"w":"7주 전","v":113000},{"w":"8주 전","v":116000},{"w":"9주 전","v":112500},{"w":"10주 전","v":121000},{"w":"11주 전","v":124000},{"w":"이번 주","v":128000}]}
+        </script></div>
+      </div>
+      <div class="ui-stat">
+        <div class="ui-stat__label">결제 금액</div>
+        <div class="ui-stat__value"><span class="ui-stat__number">3.9</span><span class="ui-stat__unit">억 원</span></div>
+        <div class="ui-stat__delta ui-stat__delta--danger"><i class="ui-icon" data-icon="arrow-down"></i><span>3.1%</span><span class="ui-stat__vs">지난주보다</span></div>
+        <div class="ui-stat__spark" data-ui="chart"><script type="application/json" data-chart-spec>
+          {"type":"sparkline","title":"결제 금액 추이(최근 12주)","locale":"ko-KR","x":{"key":"w","type":"category"},"series":[{"key":"v","label":"결제 금액"}],
+           "y":{"format":"currency"},
+           "data":[{"w":"1주 전","v":352000000},{"w":"2주 전","v":361000000},{"w":"3주 전","v":374000000},{"w":"4주 전","v":369000000},{"w":"5주 전","v":381000000},{"w":"6주 전","v":397000000},{"w":"7주 전","v":405000000},{"w":"8주 전","v":412000000},{"w":"9주 전","v":408000000},{"w":"10주 전","v":403000000},{"w":"11주 전","v":402000000},{"w":"이번 주","v":392000000}]}
+        </script></div>
+      </div>
+      <div class="ui-stat">
+        <div class="ui-stat__label">ACTIVE USERS</div>
+        <div class="ui-stat__value"><span class="ui-stat__number">12.3K</span></div>
+        <div class="ui-stat__delta ui-stat__delta--success"><i class="ui-icon" data-icon="arrow-up"></i><span>4.2%</span><span class="ui-stat__vs">vs last week</span></div>
+        <div class="ui-stat__spark" data-ui="chart"><script type="application/json" data-chart-spec>
+          {"type":"sparkline","title":"Active users, last 12 days","locale":"en-US","x":{"key":"d","type":"time"},"series":[{"key":"v","label":"Active users"}],
+           "y":{"format":"number"},
+           "data":[{"d":"2026-10-05","v":10400},{"d":"2026-10-06","v":10900},{"d":"2026-10-07","v":10650},{"d":"2026-10-08","v":11200},{"d":"2026-10-09","v":11050},{"d":"2026-10-10","v":9800},{"d":"2026-10-11","v":9500},{"d":"2026-10-12","v":11600},{"d":"2026-10-13","v":11900},{"d":"2026-10-14","v":12100},{"d":"2026-10-15","v":11800},{"d":"2026-10-16","v":12300}]}
+        </script></div>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+  /* 30일 활성 사용자 — 영어 화면. 값은 결정적 식으로 만든다 */
+  (function () {
+    var rows = [];
+    for (var i = 0; i < 30; i++) {
+      var d = new Date(2026, 8, 17 + i);
+      var wk = d.getDay() === 0 || d.getDay() === 6 ? 0.82 : 1;
+      var web = Math.round((7200 + i * 95 + Math.sin(i * 0.9) * 420) * wk);
+      var app = Math.round((3900 + i * 120 + Math.cos(i * 0.7) * 300) * wk);
+      rows.push({ day: d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"), web: web, app: app });
+    }
+    var spec = {
+      type: "line", title: "Daily active users", subtitle: "Last 30 days", locale: "en-US",
+      x: { key: "day", type: "time" },
+      series: [{ key: "web", label: "Web" }, { key: "app", label: "App" }],
+      y: { format: "number" }, data: rows
+    };
+    Armatura.chart.render(document.getElementById("pv-dau"), spec);
+  })();
+
+  var tx = document.getElementById("pv-texture");
+  tx.addEventListener("click", function () {
+    var on = tx.getAttribute("aria-pressed") !== "true";
+    tx.setAttribute("aria-pressed", String(on));
+    tx.textContent = on ? "질감 끄기" : "질감 켜기";
+    ["pv-revenue", "pv-dau", "pv-rank", "pv-stack", "pv-share"].forEach(function (id) {
+      Armatura.chart.update(document.getElementById(id), { texture: on });
+    });
+  });
+</script>
+</body>
+</html>

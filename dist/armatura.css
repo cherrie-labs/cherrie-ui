@@ -62,12 +62,23 @@
   --overlay: oklch(20% 0.01 260 / 0.22);
   --tooltip-bg: var(--neutral-950);
   --tooltip-text: var(--neutral-50);
-  --data-1: #0072b2;
-  --data-2: #b87a00;
-  --data-3: #009e73;
-  --data-4: #d55e00;
-  --data-5: #cc79a7;
-  --data-6: #6f7680;
+  --data-1: #2a78d6;
+  --data-2: #eb6834;
+  --data-3: #1baf7a;
+  --data-4: #eda100;
+  --data-5: #e87ba4;
+  --data-6: #008300;
+  --data-7: #6250d6;
+  --data-8: #e34948;
+  --data-other: #8a8d93;
+  --data-seq-1: #86b6ef;
+  --data-seq-2: #5598e7;
+  --data-seq-3: #2a78d6;
+  --data-seq-4: #1c5cab;
+  --data-seq-5: #104281;
+  --data-div-neg: #eb6834;
+  --data-div-mid: #f0efec;
+  --data-div-pos: #2a78d6;
   --code-bg: var(--surface-sunken);
   --code-text: var(--text);
   --code-comment: oklch(50% 0.01 260);
@@ -123,12 +134,23 @@
   --overlay: oklch(5% 0 0 / 0.64);
   --tooltip-bg: var(--neutral-50);
   --tooltip-text: var(--neutral-950);
-  --data-1: #56b4e9;
-  --data-2: #e69f00;
-  --data-3: #33c69c;
-  --data-4: #f07a2e;
-  --data-5: #dd94bc;
-  --data-6: #9aa1ab;
+  --data-1: #3987e5;
+  --data-2: #d95926;
+  --data-3: #199e70;
+  --data-4: #c98500;
+  --data-5: #d55181;
+  --data-6: #008300;
+  --data-7: #9085e9;
+  --data-8: #e66767;
+  --data-other: #6b6f76;
+  --data-seq-1: #86b6ef;
+  --data-seq-2: #6da7ec;
+  --data-seq-3: #3987e5;
+  --data-seq-4: #256abf;
+  --data-seq-5: #184f95;
+  --data-div-neg: #d95926;
+  --data-div-mid: #383835;
+  --data-div-pos: #3987e5;
   --code-bg: var(--neutral-900);
   --code-text: var(--neutral-50);
   --code-comment: oklch(70% 0.012 260);
@@ -185,12 +207,23 @@
     --overlay: oklch(5% 0 0 / 0.64);
     --tooltip-bg: var(--neutral-50);
     --tooltip-text: var(--neutral-950);
-    --data-1: #56b4e9;
-    --data-2: #e69f00;
-    --data-3: #33c69c;
-    --data-4: #f07a2e;
-    --data-5: #dd94bc;
-    --data-6: #9aa1ab;
+    --data-1: #3987e5;
+    --data-2: #d95926;
+    --data-3: #199e70;
+    --data-4: #c98500;
+    --data-5: #d55181;
+    --data-6: #008300;
+    --data-7: #9085e9;
+    --data-8: #e66767;
+    --data-other: #6b6f76;
+    --data-seq-1: #86b6ef;
+    --data-seq-2: #6da7ec;
+    --data-seq-3: #3987e5;
+    --data-seq-4: #256abf;
+    --data-seq-5: #184f95;
+    --data-div-neg: #d95926;
+    --data-div-mid: #383835;
+    --data-div-pos: #3987e5;
     --code-bg: var(--neutral-900);
     --code-text: var(--neutral-50);
     --code-comment: oklch(70% 0.012 260);
@@ -850,6 +883,97 @@ td[data-range="middle"] > .ui-calendar__day[aria-current="date"] { border-radius
 .ui-card--interactive:hover { border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
 .ui-card--interactive[aria-current="true"], .ui-card--interactive[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); }
 .ui-card--sunken { background: var(--surface-sunken); border-color: transparent; }
+
+/* ── chart.css ── */
+/* Chart — 막대·선·스파크라인. 색은 data-N 토큰이라 테마가 바뀌어도 다시 그리지 않는다. */
+.ui-chart { --_surface: var(--surface); display: grid; gap: var(--space-12); min-width: 0; margin: 0; color: var(--text-2); font: 400 13px/20px var(--font-sans); }
+
+/* 계열 색 — 색은 개체를 따른다(필터로 계열이 줄어도 번호가 안 바뀐다) */
+.ui-chart [data-c="1"] { --_c: var(--data-1); }
+.ui-chart [data-c="2"] { --_c: var(--data-2); }
+.ui-chart [data-c="3"] { --_c: var(--data-3); }
+.ui-chart [data-c="4"] { --_c: var(--data-4); }
+.ui-chart [data-c="5"] { --_c: var(--data-5); }
+.ui-chart [data-c="6"] { --_c: var(--data-6); }
+.ui-chart [data-c="7"] { --_c: var(--data-7); }
+.ui-chart [data-c="8"] { --_c: var(--data-8); }
+.ui-chart [data-c="other"] { --_c: var(--data-other); }
+
+/* 머리 */
+.ui-chart__head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--space-8) var(--space-12); }
+.ui-chart__titles { display: grid; gap: var(--space-2); min-width: 0; flex: 1 1 160px; }
+.ui-chart__title { font: 600 15px/24px var(--font-sans); color: var(--text); }
+.ui-chart__subtitle { font: 400 12px/16px var(--font-sans); color: var(--text-3); }
+.ui-chart__switch { flex: none; }
+
+/* 범례 — 글자는 글자 토큰, 색은 옆의 작은 표지 */
+.ui-chart__legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-8); }
+.ui-chart__legend-item {
+  display: inline-flex; align-items: center; gap: var(--space-8); min-height: 24px; padding: var(--space-2) 0;
+  border: 0; border-radius: var(--radius-xs); background: transparent; color: var(--text-2);
+  font: 500 12px/16px var(--font-sans); cursor: pointer;
+  transition: color var(--duration-quick) var(--ease-smooth-out), background-color var(--duration-quick) var(--ease-smooth-out);
+}
+.ui-chart__legend-item:hover { color: var(--text); }
+.ui-chart__legend-item:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.ui-chart__legend-item[aria-pressed="false"] { color: var(--text-3); }
+.ui-chart__legend-item[aria-disabled="true"] { cursor: default; }
+.ui-chart__key { flex: none; display: inline-block; box-sizing: border-box; }
+.ui-chart__key--rect { width: 10px; height: 10px; border-radius: 2px; background: var(--_c); }
+.ui-chart__key--line { width: 14px; height: 2px; border-radius: 1px; background: var(--_c); }
+.ui-chart__legend-item[aria-pressed="false"] .ui-chart__key { background: transparent; box-shadow: inset 0 0 0 1.5px var(--text-3); }
+.ui-chart__legend-item[aria-pressed="false"] .ui-chart__key--line { box-shadow: none; background: var(--text-3); opacity: 0.5; }
+.ui-chart--texture .ui-chart__key--rect {
+  background-color: var(--_c);
+  background-image: repeating-linear-gradient(45deg, transparent 0 2px, color-mix(in srgb, var(--_c) 55%, black) 2px 3px);
+}
+.ui-chart--texture .ui-chart__legend-item[aria-pressed="false"] .ui-chart__key--rect { background: transparent; }
+
+/* 판 */
+.ui-chart__plot { position: relative; width: 100%; min-width: 0; border-radius: var(--radius-xs); touch-action: pan-y; }
+.ui-chart__plot:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.ui-chart__plot svg { display: block; max-width: 100%; overflow: visible; }
+.ui-chart--spark { display: block; }
+.ui-chart--spark .ui-chart__plot { border-radius: 0; }
+
+/* 격자·축 — 한 단계만 옅은 실선 */
+.ui-chart__gridline { stroke: var(--border); stroke-width: 1; shape-rendering: crispEdges; }
+.ui-chart__gridline--base { stroke: var(--border-strong); }
+.ui-chart__tick { fill: var(--text-3); font: 500 11px/12px var(--font-sans); font-variant-numeric: tabular-nums; }
+.ui-chart__tick--cat { font-size: 12px; }
+.ui-chart__label { fill: var(--text-2); font: 500 12px/16px var(--font-sans); font-variant-numeric: tabular-nums; }
+.ui-chart__empty { fill: var(--text-3); font: 400 13px/20px var(--font-sans); }
+
+/* 표시 */
+.ui-chart__bar { fill: var(--_c); transition: filter var(--duration-quick) var(--ease-smooth-out); }
+.ui-chart__bar[data-active] { filter: brightness(1.14) saturate(1.05); }
+.ui-chart__line { fill: none; stroke: var(--_c); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ui-chart__area { fill: var(--_c); fill-opacity: 0.1; stroke: none; }
+.ui-chart__dot { fill: var(--_c); stroke: var(--_surface); stroke-width: 2; }
+.ui-chart__cross { stroke: var(--border-strong); stroke-width: 1; shape-rendering: crispEdges; pointer-events: none; }
+.ui-chart__hit { cursor: default; }
+.ui-chart__pattern-bg { fill: var(--_c); }
+.ui-chart__pattern-ink { stroke: color-mix(in srgb, var(--_c) 55%, black); stroke-width: 2; }
+
+/* 툴팁 — Tooltip 과 같은 면·글자 */
+.ui-chart__tip {
+  position: absolute; z-index: var(--z-tooltip); min-width: 120px; max-width: 260px; padding: 6px var(--space-8);
+  background: var(--tooltip-bg); color: var(--tooltip-text); border-radius: var(--radius-xs); box-shadow: var(--shadow-md);
+  font: 500 12px/16px var(--font-sans); pointer-events: none;
+}
+.ui-chart__tip[hidden] { display: none; }
+.ui-chart__tip-title { padding-bottom: var(--space-4); opacity: 0.72; }
+.ui-chart__tip-row { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-8); padding: 1px 0; }
+.ui-chart__tip-key { width: 10px; height: 3px; border-radius: 2px; background: var(--_c, transparent); }
+.ui-chart__tip-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: 0.72; }
+.ui-chart__tip-value { display: inline-flex; align-items: baseline; justify-content: flex-end; gap: var(--space-4); font-weight: 600; font-variant-numeric: tabular-nums; }
+.ui-chart__tip-exact { font-weight: 400; opacity: 0.72; }
+.ui-chart__tip-row--on { margin-top: var(--space-2); padding-top: var(--space-4); border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
+
+/* 표 보기 */
+.ui-chart__table[hidden], .ui-chart__plot[hidden], .ui-chart__legend[hidden] { display: none; }
+.ui-chart__table { min-width: 0; }
+.ui-chart__table .ui-table-wrap { border-radius: var(--radius-md); }
 
 /* ── check.css ── */
 /* Checkbox · Radio */
@@ -2376,9 +2500,9 @@ a.ui-list__row:hover, button.ui-list__row:hover, .ui-list__row[role="option"]:ho
 .ui-stat__delta--danger { color: var(--danger-text); }
 .ui-stat__vs { margin-left: var(--space-4); font: 500 12px/16px var(--font-sans); color: var(--text-3); }
 
-/* 스파크라인 자리 */
+/* 스파크라인 자리 — 요소(div)에 data-ui="chart" 를 달면 Chart 의 스파크라인이 그려진다. svg 직접 그리기는 옛 방식 */
 .ui-stat__spark { display: block; width: 100%; height: 32px; margin-top: var(--space-12); overflow: visible; }
-.ui-stat__spark path { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+svg.ui-stat__spark path { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 
 /* 숫자 바뀜 — 자릿수마다 아래에서 튀어 오른다 (transitions.dev Number pop-in) */
 .ui-stat__digit {

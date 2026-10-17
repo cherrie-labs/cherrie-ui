@@ -18,14 +18,16 @@
     <div class="ui-stat__delta ui-stat__delta--success">
       <i class="ui-icon" data-icon="arrow-up"></i><span>12.4%</span><span class="ui-stat__vs">지난주보다</span>
     </div>
-    <svg class="ui-stat__spark" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24 L50 14 L100 3"/></svg>
+    <div class="ui-stat__spark" data-ui="chart">
+      <script type="application/json" data-chart-spec>{"type":"sparkline","title":"방문자 추이","x":{"key":"w","type":"category"},"series":[{"key":"v","label":"방문자"}],"data":[{"w":"1주 전","v":98},{"w":"2주 전","v":104},{"w":"이번 주","v":128}]}</script>
+    </div>
   </div>
 </div>
 ```
 
 - 라벨은 `overline`(`font-mono`), 숫자는 `display` 스타일에 `tabular-nums`다.
 - 변화량은 화살표 아이콘과 글자가 같이 간다. 좋은 쪽은 `ui-stat__delta--success`, 나쁜 쪽은 `--danger`. 위·아래 방향은 아이콘으로 정한다.
-- 스파크라인은 선택이다. 선은 `accent`다.
+- 스파크라인은 선택이다. `Chart`의 `sparkline`이 그린다(축 없이 선 하나, 마지막 점, 올리면 값). 선은 `data-1`이고 spec은 `Chart`의 문서를 따른다. 옛 `svg.ui-stat__spark` 직접 그리기도 그대로 동작한다.
 - `ui-stat-group`은 타일을 자동 열 격자로 놓는다.
 
 ## 행동

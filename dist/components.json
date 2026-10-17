@@ -217,6 +217,28 @@
     "js": [],
     "icons": []
   },
+  "Chart": {
+    "css": [
+      "00-base.css",
+      "aspect-ratio.css",
+      "button-group.css",
+      "button.css",
+      "card.css",
+      "chart.css",
+      "datatable.css",
+      "segmented.css",
+      "stat.css",
+      "table.css"
+    ],
+    "js": [
+      "02-format.js",
+      "chart.js"
+    ],
+    "icons": [
+      "arrow-down",
+      "arrow-up"
+    ]
+  },
   "Checkbox": {
     "css": [
       "00-base.css",
@@ -337,6 +359,7 @@
       "badge.css",
       "button-group.css",
       "button.css",
+      "chart.css",
       "check.css",
       "context-menu.css",
       "datatable.css",
@@ -1035,9 +1058,15 @@
       "aspect-ratio.css",
       "button-group.css",
       "button.css",
-      "stat.css"
+      "chart.css",
+      "datatable.css",
+      "segmented.css",
+      "stat.css",
+      "table.css"
     ],
     "js": [
+      "02-format.js",
+      "chart.js",
       "stat.js"
     ],
     "icons": [
@@ -1082,6 +1111,7 @@
       "badge.css",
       "button-group.css",
       "button.css",
+      "chart.css",
       "check.css",
       "datatable.css",
       "empty.css",
@@ -1254,6 +1284,7 @@
       "breadcrumb.css",
       "button-group.css",
       "button.css",
+      "chart.css",
       "context-menu.css",
       "datatable.css",
       "dialog.css",

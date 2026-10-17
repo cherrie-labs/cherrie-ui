@@ -23,7 +23,10 @@
         <i class="ui-icon" data-icon="arrow-up"></i>
         <span>12.4%</span><span class="ui-stat__vs">지난주보다</span>
       </div>
-      <svg class="ui-stat__spark" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24 L14 20 L28 22 L42 14 L56 16 L70 8 L84 10 L100 3"/></svg>
+      <div class="ui-stat__spark" data-ui="chart"><script type="application/json" data-chart-spec>
+        {"type":"sparkline","title":"방문자 추이(최근 12주)","locale":"ko-KR","x":{"key":"w","type":"category"},"series":[{"key":"v","label":"방문자"}],"y":{"format":"number","unit":"명"},
+         "data":[{"w":"11주 전","v":980},{"w":"10주 전","v":1010},{"w":"9주 전","v":995},{"w":"8주 전","v":1040},{"w":"7주 전","v":1080},{"w":"6주 전","v":1065},{"w":"5주 전","v":1130},{"w":"4주 전","v":1160},{"w":"3주 전","v":1125},{"w":"2주 전","v":1210},{"w":"지난주","v":1240},{"w":"이번 주","v":1284}]}
+      </script></div>
     </div>
     <div class="ui-stat">
       <div class="ui-stat__label">결제 금액</div>
@@ -32,11 +35,19 @@
         <i class="ui-icon" data-icon="arrow-down"></i>
         <span>3.1%</span><span class="ui-stat__vs">지난주보다</span>
       </div>
+      <div class="ui-stat__spark" data-ui="chart"><script type="application/json" data-chart-spec>
+        {"type":"sparkline","title":"결제 금액 추이(최근 12주)","locale":"ko-KR","x":{"key":"w","type":"category"},"series":[{"key":"v","label":"결제 금액"}],"y":{"format":"currency"},
+         "data":[{"w":"11주 전","v":3520000},{"w":"10주 전","v":3610000},{"w":"9주 전","v":3740000},{"w":"8주 전","v":3690000},{"w":"7주 전","v":3810000},{"w":"6주 전","v":3970000},{"w":"5주 전","v":4050000},{"w":"4주 전","v":4120000},{"w":"3주 전","v":4080000},{"w":"2주 전","v":4030000},{"w":"지난주","v":4045000},{"w":"이번 주","v":3920500}]}
+      </script></div>
     </div>
     <div class="ui-stat">
       <div class="ui-stat__label">처리 대기</div>
       <div class="ui-stat__value"><span class="ui-stat__number" data-ui="stat" id="pv-s3">42</span><span class="ui-stat__unit">건</span></div>
       <div class="ui-stat__delta"><span>변화 없음</span><span class="ui-stat__vs">지난주보다</span></div>
+      <div class="ui-stat__spark" data-ui="chart"><script type="application/json" data-chart-spec>
+        {"type":"sparkline","title":"처리 대기 추이(최근 12주)","locale":"ko-KR","x":{"key":"w","type":"category"},"series":[{"key":"v","label":"처리 대기"}],"y":{"format":"number","unit":"건"},
+         "data":[{"w":"11주 전","v":38},{"w":"10주 전","v":45},{"w":"9주 전","v":41},{"w":"8주 전","v":52},{"w":"7주 전","v":47},{"w":"6주 전","v":39},{"w":"5주 전","v":44},{"w":"4주 전","v":50},{"w":"3주 전","v":46},{"w":"2주 전","v":43},{"w":"지난주","v":42},{"w":"이번 주","v":42}]}
+      </script></div>
     </div>
   </div>
 </div>
