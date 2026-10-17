@@ -1,0 +1,59 @@
+<!-- @dsCard group="Layout" height=420 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Table — preview</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  body { margin: 0; padding: var(--space-16); background: var(--bg); }
+  .pv-stack { display: grid; gap: var(--space-24); }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); }
+  .pv-col { display: grid; gap: var(--space-16); max-width: var(--bp-sm); }
+  .pv-pad { text-align: left; padding: var(--space-8) var(--space-16); margin: 0; }
+  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-8); }
+</style>
+</head>
+<body class="ui-root">
+<div class="ui-table-wrap">
+  <table class="ui-table">
+    <caption class="pv-cap pv-pad">최근 주문 (이름순)</caption>
+    <thead>
+      <tr>
+        <th scope="col" aria-sort="ascending"><button type="button" class="ui-table__sort">이름 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button></th>
+        <th scope="col" aria-sort="none"><button type="button" class="ui-table__sort">상태 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="7 15 12 20 17 15"/><polyline points="7 9 12 4 17 9"/></svg></button></th>
+        <th scope="col" class="ui-table__num" aria-sort="none"><button type="button" class="ui-table__sort">금액 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="7 15 12 20 17 15"/><polyline points="7 9 12 4 17 9"/></svg></button></th>
+        <th scope="col">주문일</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="ui-table__row--interactive" tabindex="0">
+        <td class="ui-table__primary">김하늘</td>
+        <td><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>완료</span></td>
+        <td class="ui-table__num">128,000</td>
+        <td>2026. 10. 17.</td>
+      </tr>
+      <tr class="ui-table__row--interactive" tabindex="0" aria-selected="true">
+        <td class="ui-table__primary">박서준</td>
+        <td><span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>결제 대기</span></td>
+        <td class="ui-table__num">54,500</td>
+        <td>2026. 10. 16.</td>
+      </tr>
+      <tr class="ui-table__row--interactive" tabindex="0">
+        <td class="ui-table__primary">이도윤</td>
+        <td><span class="ui-badge ui-badge--danger"><span class="ui-badge__dot"></span>실패</span></td>
+        <td class="ui-table__num">9,900</td>
+        <td>2026. 10. 15.</td>
+      </tr>
+      <tr>
+        <td class="ui-table__primary">최유진</td>
+        <td><span class="ui-badge"><span class="ui-badge__dot"></span>시작 전</span></td>
+        <td class="ui-table__num">1,284,000</td>
+        <td>3분 전</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>

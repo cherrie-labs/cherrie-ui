@@ -1,0 +1,43 @@
+<!-- @dsCard group="Feedback" height=260 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Badge — preview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+body { margin: 0; padding: var(--space-16); background: var(--bg); }
+.pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); }
+.pv-col { display: grid; gap: var(--space-16); }
+.pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); }
+.pv-set { display: grid; gap: var(--space-8); }
+
+</style>
+</head>
+<body class="ui-root">
+<div class="pv-col">
+  <div class="pv-set"><span class="pv-cap">상태</span>
+    <div class="pv-row">
+      <span class="ui-badge">대기</span>
+      <span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>완료</span>
+      <span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>검토 필요</span>
+      <span class="ui-badge ui-badge--danger"><span class="ui-badge__dot"></span>실패</span>
+      <span class="ui-badge ui-badge--info"><span class="ui-badge__dot"></span>안내</span>
+      <span class="ui-badge ui-badge--accent"><span class="ui-badge__dot"></span>새 기능</span>
+    </div></div>
+  <div class="pv-set"><span class="pv-cap">점 없이</span>
+    <div class="pv-row">
+      <span class="ui-badge ui-badge--success">게시됨</span>
+      <span class="ui-badge ui-badge--danger">만료됨</span>
+      <span class="ui-badge ui-badge--warning">3일 남음</span>
+    </div></div>
+  <div class="pv-set"><span class="pv-cap">개수</span>
+    <div class="pv-row">
+      <span class="ui-badge ui-badge--count" aria-label="읽지 않은 알림 3개">3</span>
+      <span class="ui-badge ui-badge--count" aria-label="읽지 않은 알림 128개">128</span>
+      <span class="pv-cap">받은 알림</span><span class="ui-badge ui-badge--count" aria-label="읽지 않은 알림 12개">12</span>
+    </div></div>
+</div>
+
+</body>
+</html>

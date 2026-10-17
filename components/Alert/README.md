@@ -1,0 +1,42 @@
+화면 안에 계속 남아 상태를 알리는 알림 상자다.
+
+## 언제 쓰나
+
+- 페이지나 영역에 대한 안내·경고·오류를 사용자가 읽을 때까지 남겨 두어야 할 때 쓴다.
+- 점검 예정, 저장 공간 부족, 폼 전체의 실패처럼 한참 뒤에도 유효한 내용에 쓴다.
+- 방금 한 동작의 결과를 잠깐 알리는 것은 `Toast`다. Alert는 화면 흐름 안에 자리를 차지하고 사라지지 않는다.
+
+## 마크업
+
+```html
+<div class="ui-alert ui-alert--danger" role="alert">
+  <svg …aria-hidden="true">…</svg>
+  <div class="ui-alert__body">
+    <div class="ui-alert__title">파일을 올리지 못했습니다</div>
+    <div class="ui-alert__text">10MB 이하인지 확인한 뒤 다시 올려 주세요.</div>
+    <div class="ui-alert__actions"><button class="ui-btn ui-btn--secondary ui-btn--sm">다시 올리기</button></div>
+  </div>
+</div>
+```
+
+- 변형: 기본(info), `ui-alert--success`·`--warning`·`--danger`.
+- 부분: `__body`, `__title`, `__text`, `__actions`. 아이콘은 첫 자식 `svg`다(`icon-md`).
+- 상태 색은 아이콘과 제목에 쓰고, 본문은 `text` 색이다.
+
+## 소비자가 주는 것
+
+- 상태에 맞는 아이콘: success 체크 원, warning 삼각 느낌표, danger 원 느낌표, info 원 i.
+- 제목 한 줄과 본문 한두 문장. 오류는 무엇이 잘못됐고 어떻게 고치는지를 쓴다.
+- `role`: 오류는 `role="alert"`, 나머지는 `role="status"`.
+- 동작이 필요하면 `ui-alert__actions`에 작은 단추를 둔다.
+
+## 해야 할 것
+
+- 알림이 가리키는 영역 바로 위에 둔다.
+- 한 화면에 같은 시점의 Alert를 둘 이하로 둔다.
+
+## 하지 말 것
+
+- 색만으로 상태를 말하지 않는다. 아이콘과 제목이 같이 간다.
+- 동작 결과를 알리려고 Alert를 띄우지 않는다. `Toast`를 쓴다.
+- 닫기 단추를 임의로 붙이지 않는다. 사라져도 되는 내용이면 Alert가 아니다.

@@ -1,0 +1,25 @@
+# 저장소와 디자인 시스템 페이지 맞추기
+
+이 저장소가 Armatura의 원본이다. claude.ai의 디자인 시스템 페이지(https://claude.ai/artifact/6L1xX31NxuPSCBpfvx3yZb)는 이 저장소의 파일을 그대로 올려 보여 주는 화면이다. 고치는 일은 저장소에서 하고 페이지는 따라오게 한다.
+
+## 파일이 놓이는 자리
+
+| 저장소 | 페이지(`project/` 아래) | 설명 |
+| --- | --- | --- |
+| `README.md` | `README.md` | 규칙 문서(브랜드 북) |
+| `tokens.json` | `tokens.json` | 토큰 원본 |
+| `components/**` | `components/**` | 스타일시트·컴포넌트 규칙·미리보기·표지 |
+| `artifact/design-system.json` | `design-system.json` | 페이지 목차(제목·이름공간·변경 기록) |
+| `tokens.css` | 올리지 않는다 | 페이지가 스스로 만든다. 저장소의 것은 제품에서 불러 쓰는 용도다 |
+| `scripts/`, `SYNC.md` | 올리지 않는다 | 저장소 전용 |
+
+## 바꾼 뒤 할 일
+
+1. `tokens.json`을 바꿨으면 `python3 scripts/build_tokens.py`로 `tokens.css`를 다시 만든다.
+2. `python3 scripts/check_contrast.py`로 두 테마의 대비를 잰다. 미달이 있으면 종료 코드가 1이다.
+3. 커밋하고 푸시한다.
+4. Claude Code에서 「Armatura 페이지를 저장소 기준으로 동기화해줘」라고 하면 바뀐 파일만 페이지에 올린다.
+
+## 페이지에서 고친 경우
+
+페이지에서 토큰이나 문서를 직접 고쳤다면, 저장소로 먼저 가져온다. 「Armatura 페이지에서 바뀐 것을 저장소로 가져와줘」라고 하면 페이지 파일을 읽어 저장소와 다른 곳을 보여 주고 반영한다. 양쪽을 동시에 고치지 않는다.

@@ -1,0 +1,37 @@
+<!-- @dsCard group="Feedback" height=380 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Skeleton — preview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+body { margin: 0; padding: var(--space-16); background: var(--bg); }
+.pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); }
+.pv-col { display: grid; gap: var(--space-16); }
+.pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); }
+.pv-set { display: grid; gap: var(--space-8); }
+.pv-short { width: 60%; }
+</style>
+</head>
+<body class="ui-root">
+<div class="pv-col">
+  <div class="pv-set"><span class="pv-cap">카드 모양</span>
+  <div class="ui-card" aria-busy="true">
+    <span class="ui-sr-only">불러오는 중</span>
+    <div class="pv-row" aria-hidden="true">
+      <span class="ui-skeleton ui-skeleton--circle"></span>
+      <span class="ui-skeleton ui-skeleton--title"></span>
+    </div>
+    <div aria-hidden="true">
+      <span class="ui-skeleton ui-skeleton--text"></span>
+      <span class="ui-skeleton ui-skeleton--text"></span>
+      <span class="ui-skeleton ui-skeleton--text pv-short"></span>
+    </div>
+  </div></div>
+  <div class="pv-set"><span class="pv-cap">큰 덩어리</span>
+  <div aria-busy="true"><span class="ui-sr-only">불러오는 중</span><span class="ui-skeleton ui-skeleton--block" aria-hidden="true"></span></div></div>
+</div>
+
+</body>
+</html>

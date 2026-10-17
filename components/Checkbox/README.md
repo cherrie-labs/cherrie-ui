@@ -1,0 +1,51 @@
+여럿을 켜고 끄는 상자. 켜짐·꺼짐·일부 선택이 있고 묶음(`fieldset`)으로도 쓴다.
+
+## 언제 쓰나
+
+- 서로 독립적인 항목을 각각 켜고 끌 때 쓴다(알림 받을 곳).
+- 약관 동의처럼 하나를 켜는 일도 여기서 맡는다.
+- 하나만 고르는 목록은 `Radio`, 누르자마자 적용되는 켜기·끄기는 `Switch`다.
+- 상위 상자 하나가 아래 항목들의 일부만 켜졌음을 보일 때 일부 선택을 쓴다.
+
+## 마크업
+
+```html
+<label class="ui-check">
+  <input type="checkbox" checked>
+  <span class="ui-check__box">
+    <svg class="ui-check__tick" viewBox="0 0 24 24" aria-hidden="true">…체크…</svg>
+    <svg class="ui-check__dash" viewBox="0 0 24 24" aria-hidden="true">…가로선…</svg>
+  </span>
+  <span>이메일</span>
+</label>
+
+<fieldset class="ui-choice-group">
+  <legend>알림 받을 곳</legend>
+  …
+</fieldset>
+```
+
+- 일부 선택은 속성이 없다. 스크립트로 `input.indeterminate = true`를 준다.
+- 설명이 붙으면 글자를 `ui-check__text`로 감싸고 그 안에 본문과 `ui-check__desc`를 둔다.
+- 묶음은 `fieldset.ui-choice-group` + `legend`다.
+
+## 소비자가 주는 것
+
+- 항목 글자. label 안에 둔다.
+- 켜짐 `checked`, 꺼짐 `disabled`, 오류 `aria-invalid="true"`.
+- 일부 선택 상태에서는 `indeterminate`를 직접 켜고 끈다.
+- 묶음의 이름(`legend`).
+
+## 해야 할 것
+
+- 항목 글자 어디를 눌러도 켜지게 `label`로 감싼다.
+- 관련 항목이 둘 이상이면 `fieldset`과 `legend`로 묶는다.
+- 꺼져서 바꿀 수 없는 항목은 이유를 설명 글로 적는다(「보안 알림 (끌 수 없음)」).
+- 켜짐·꺼짐은 상자 안 표시(체크·가로선)도 함께 달라진다. 색만으로 말하지 않는다.
+
+## 하지 말 것
+
+- label 없이 상자만 두지 않는다.
+- 하나만 고르는 목록에 쓰지 않는다.
+- 꺼짐을 `opacity`로 흐리지 않는다.
+- 상자 크기(18px)를 늘려 맞추지 않는다. 누를 면은 label 전체가 넓혀 준다.

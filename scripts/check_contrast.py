@@ -1,0 +1,49 @@
+"""모든 테마에서 README 가 약속한 글자·경계 대비를 잰다. 미달이 있으면 종료 코드 1."""
+import sys
+
+from tokens_lib import contrast, load, themes
+
+STATUS = ("success", "warning", "danger", "info")
+SURFACES = ("bg", "bg-subtle", "surface", "surface-raised", "surface-sunken", "surface-hover")
+
+
+def pairs():
+    for fg in ("text", "text-2", "text-3"):
+        for bg in SURFACES:
+            yield fg, bg, 4.5
+    yield "text", "accent-soft", 4.5
+    for bg in ("bg", "surface", "surface-raised", "accent-soft"):
+        yield "accent-text", bg, 4.5
+    for bg in ("accent", "accent-hover", "accent-pressed", "danger"):
+        yield "text-on-accent", bg, 4.5
+    yield "tooltip-text", "tooltip-bg", 4.5
+    for bg in ("bg", "surface", "surface-raised", "surface-sunken"):
+        yield "focus-ring", bg, 3
+        yield "accent", bg, 3
+        if bg != "surface-sunken":
+            yield "border-strong", bg, 3
+    for s in STATUS:
+        for bg in (f"{s}-soft", "surface", "bg"):
+            yield f"{s}-text", bg, 4.5
+        yield s, "surface", 3
+    for i in range(1, 7):
+        yield f"data-{i}", "surface", 3
+
+
+def main():
+    doc = load()
+    fails = 0
+    total = 0
+    for theme in themes(doc):
+        for fg, bg, need in pairs():
+            total += 1
+            r = contrast(fg, bg, theme, doc)
+            if r < need:
+                fails += 1
+                print(f"미달 {theme:6} {fg:16} / {bg:16} {r:5.2f} < {need}")
+    print(f"{total}쌍 중 미달 {fails}")
+    return 1 if fails else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

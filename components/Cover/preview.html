@@ -1,0 +1,73 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Armatura</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font-sans); overflow: hidden; }
+  .cover { position: relative; width: 960px; height: 288px; overflow: hidden; }
+  .art { position: absolute; inset: 0; }
+  .art svg { display: block; width: 960px; height: 288px; }
+  .slot { fill: none; stroke: var(--border-strong); stroke-width: 1; rx: var(--radius-md); }
+  .accent { fill: var(--accent); }
+  .ink { fill: var(--text); }
+  .brand3 { fill: var(--brand-300); }
+  .tint { fill: var(--accent-soft-hover); }
+  .warn { fill: var(--warning); }
+  .r-md { rx: var(--radius-md); }
+  .r-lg { rx: var(--radius-lg); }
+  .words { position: absolute; left: var(--space-32); bottom: var(--space-32); max-width: 440px; }
+  .name { margin: 0; font-family: var(--font-display); font-size: 88px; line-height: .95; font-weight: 600; letter-spacing: -0.03em; color: var(--text); }
+  .tag { margin: var(--space-12) 0 0; font: 400 14px/20px var(--font-sans); color: var(--text-3); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 960 288" width="960" height="288">
+<!--
+  blocks      accent 136×136 · text(ink) 136×64 · accent-soft-hover 136×136 · brand-300 64 · warning 64 — 브랜드 한 색이 가장 크고, 상태 색(warning)은 한 칸만
+  arrangement x 496부터 7열×5행 칸 격자(칸 64, 틈 8), 위·오른쪽·아래로 넘쳐 흐름. 색 블록은 칸을 1×1·2×1·2×2로 합친다
+  pattern     빈 칸 테두리(border-strong 1px) — 뼈대(빈 칸 격자)에 살(색 블록)을 채워 넣는 이 시스템의 구조를 그대로 그렸다 — 칸은 뼈대, 채운 블록은 기본 스타일, 비어 있는 칸은 제품이 뻗어 나갈 자리
+  scales      칸 64 = control-lg + space-16, 틈 space-8, 피치 72, 칸 모서리 radius-md, 합친 블록 radius-lg, 이름 88px · 여백 space-32
+-->
+<rect class="slot" x="496.5" y="-23.5" width="63" height="63"/>
+<rect class="slot" x="496.5" y="192.5" width="63" height="63"/>
+<rect class="slot" x="496.5" y="264.5" width="63" height="63"/>
+<rect class="slot" x="568.5" y="-23.5" width="63" height="63"/>
+<rect class="slot" x="568.5" y="192.5" width="63" height="63"/>
+<rect class="slot" x="568.5" y="264.5" width="63" height="63"/>
+<rect class="slot" x="640.5" y="48.5" width="63" height="63"/>
+<rect class="slot" x="640.5" y="120.5" width="63" height="63"/>
+<rect class="slot" x="640.5" y="192.5" width="63" height="63"/>
+<rect class="slot" x="640.5" y="264.5" width="63" height="63"/>
+<rect class="slot" x="712.5" y="48.5" width="63" height="63"/>
+<rect class="slot" x="712.5" y="192.5" width="63" height="63"/>
+<rect class="slot" x="712.5" y="264.5" width="63" height="63"/>
+<rect class="slot" x="784.5" y="-23.5" width="63" height="63"/>
+<rect class="slot" x="784.5" y="120.5" width="63" height="63"/>
+<rect class="slot" x="784.5" y="192.5" width="63" height="63"/>
+<rect class="slot" x="784.5" y="264.5" width="63" height="63"/>
+<rect class="slot" x="856.5" y="-23.5" width="63" height="63"/>
+<rect class="slot" x="856.5" y="48.5" width="63" height="63"/>
+<rect class="slot" x="856.5" y="264.5" width="63" height="63"/>
+<rect class="slot" x="928.5" y="-23.5" width="63" height="63"/>
+<rect class="slot" x="928.5" y="48.5" width="63" height="63"/>
+<rect class="slot" x="928.5" y="264.5" width="63" height="63"/>
+<rect class="accent r-lg" x="496" y="48" width="136" height="136"/>
+<rect class="ink r-lg" x="640" y="-24" width="136" height="64"/>
+<rect class="brand3 r-md" x="784" y="48" width="64" height="64"/>
+<rect class="warn r-md" x="712" y="120" width="64" height="64"/>
+<rect class="tint r-lg" x="856" y="120" width="136" height="136"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Armatura</h1>
+<p class="tag">모든 디자인 시스템이 올라서는 뼈대. 기본 스타일 위에 어떤 형태로든 뻗어 나간다.</p>
+</div>
+</div>
+</body>
+</html>

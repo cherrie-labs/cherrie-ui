@@ -1,0 +1,53 @@
+내용을 묶는 면. 기본 카드, 눌리는 카드, 움푹한 카드가 있다.
+
+## 언제 쓰나
+
+- 서로 관련된 제목·메타·본문·동작을 한 덩어리로 보이고 싶을 때 쓴다.
+- 눌러서 다른 화면으로 가는 목록 항목은 `ui-card--interactive`를 단 `a`다.
+- 배경과 구분이 약한 보조 설명은 `ui-card--sunken`이다.
+- 카드 안에 카드를 겹치지 않는다.
+
+## 마크업
+
+```html
+<article class="ui-card">
+  <div class="ui-card__head">
+    <div>
+      <h3 class="ui-card__title">3분기 보고서</h3>
+      <div class="ui-card__meta">김하늘 · 3분 전 수정</div>
+    </div>
+    <span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>게시됨</span>
+  </div>
+  <div class="ui-card__body">…</div>
+  <div class="ui-card__foot">
+    <button type="button" class="ui-btn ui-btn--primary">저장</button>
+  </div>
+</article>
+
+<a class="ui-card ui-card--interactive" href="/teams/1" aria-current="true">…</a>
+```
+
+- 부분: `ui-card__head` · `ui-card__title` · `ui-card__meta` · `ui-card__body` · `ui-card__foot`.
+- 선택된 눌리는 카드는 `aria-current="true"`(또는 `aria-selected="true"`)로 건다.
+- 평소 면은 그림자 없이 `border`로 가른다. 눌리는 카드만 hover에서 테두리가 `border-strong`으로 바뀌고 `shadow-sm`이 붙는다.
+
+## 소비자가 주는 것
+
+- 제목 글자와 알맞은 제목 단계(`h2`~`h4`).
+- 눌리는 카드는 `a`와 `href`. 카드 전체가 하나의 링크다.
+- 선택 상태의 `aria-current`.
+- 발에 둘 동작. 주 단추는 오른쪽 끝에 하나다.
+
+## 해야 할 것
+
+- 카드 하나에 동작 하나를 기본으로 한다.
+- 선택된 카드는 테두리와 옅은 바탕이 함께 바뀐다. 접근성 이름(`aria-current`)도 단다.
+- 묶음 간격은 부모의 `gap`이 준다.
+- 눌리는 카드의 포커스 링을 그대로 둔다.
+
+## 하지 말 것
+
+- 눌리는 카드 안에 단추나 링크를 또 넣지 않는다. 중첩 조작 요소는 키보드와 낭독기에서 깨진다.
+- 평소 카드에 그림자를 주지 않는다.
+- `div`에 클릭만 달아 눌리는 카드를 만들지 않는다.
+- 제목 없이 내용만 담은 카드를 만들지 않는다. 낭독기에서 무엇인지 알 수 없다.

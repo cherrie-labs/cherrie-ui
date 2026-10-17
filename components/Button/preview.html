@@ -1,0 +1,65 @@
+<!-- @dsCard group="Actions" height=400 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Button — preview</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  body { margin: 0; padding: var(--space-16); background: var(--bg); }
+  .pv-stack { display: grid; gap: var(--space-24); }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); }
+  .pv-col { display: grid; gap: var(--space-16); max-width: var(--bp-sm); }
+  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-8); }
+</style>
+</head>
+<body class="ui-root">
+<div class="pv-stack">
+  <section>
+    <div class="pv-cap">변형</div>
+    <div class="pv-row">
+      <button type="button" class="ui-btn ui-btn--primary">저장</button>
+      <button type="button" class="ui-btn ui-btn--secondary">초대 보내기</button>
+      <button type="button" class="ui-btn ui-btn--ghost">취소</button>
+      <button type="button" class="ui-btn ui-btn--danger">계정 삭제</button>
+    </div>
+  </section>
+  <section>
+    <div class="pv-cap">크기 (작게 · 보통 · 크게)</div>
+    <div class="pv-row">
+      <button type="button" class="ui-btn ui-btn--primary ui-btn--sm">저장</button>
+      <button type="button" class="ui-btn ui-btn--primary">저장</button>
+      <button type="button" class="ui-btn ui-btn--primary ui-btn--lg">저장</button>
+    </div>
+  </section>
+  <section>
+    <div class="pv-cap">아이콘</div>
+    <div class="pv-row">
+      <button type="button" class="ui-btn ui-btn--primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        새 프로젝트
+      </button>
+      <button type="button" class="ui-btn ui-btn--secondary ui-btn--icon" aria-label="검색">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="항목 삭제">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+      </button>
+    </div>
+  </section>
+  <section>
+    <div class="pv-cap">불러오는 중 · 꺼짐</div>
+    <div class="pv-row">
+      <button type="button" class="ui-btn ui-btn--primary" aria-busy="true">
+        <span class="ui-spinner" aria-hidden="true"></span>
+        <span class="ui-btn__label">저장 중</span>
+      </button>
+      <button type="button" class="ui-btn ui-btn--primary" disabled>저장</button>
+      <button type="button" class="ui-btn ui-btn--secondary" disabled>초대 보내기</button>
+      <button type="button" class="ui-btn ui-btn--ghost" disabled>취소</button>
+    </div>
+  </section>
+</div>
+</body>
+</html>

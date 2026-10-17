@@ -1,0 +1,30 @@
+<!-- @dsCard group="Identity" height=420 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Avatar — preview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+body { margin: 0; padding: var(--space-16); background: var(--bg); }
+.pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); }
+.pv-col { display: grid; gap: var(--space-16); }
+.pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); }
+.pv-set { display: grid; gap: var(--space-8); }
+
+</style>
+</head>
+<body class="ui-root">
+<div class="pv-col">
+  <div class="pv-set"><span class="pv-cap">크기 24 · 32 · 40 · 64</span>
+    <div class="pv-row"><span class="ui-avatar ui-avatar--sm" role="img" aria-label="김">김</span><span class="ui-avatar" role="img" aria-label="이">이</span><span class="ui-avatar ui-avatar--lg" role="img" aria-label="박">박</span><span class="ui-avatar ui-avatar--xl" role="img" aria-label="최">최</span></div></div>
+  <div class="pv-set"><span class="pv-cap">머리글자</span>
+    <div class="pv-row"><span class="ui-avatar ui-avatar--lg" role="img" aria-label="정">정</span><span class="ui-avatar ui-avatar--lg" role="img" aria-label="JK">JK</span><span class="ui-avatar ui-avatar--lg" role="img" aria-label="AM">AM</span></div></div>
+  <div class="pv-set"><span class="pv-cap">상태 점</span>
+    <div class="pv-row"><span class="ui-avatar ui-avatar--lg" role="img" aria-label="김">김<span class="ui-avatar__status ui-avatar__status--online" role="img" aria-label="접속 중"></span></span><span class="ui-avatar ui-avatar--lg" role="img" aria-label="이">이<span class="ui-avatar__status ui-avatar__status--away" role="img" aria-label="자리 비움"></span></span><span class="ui-avatar ui-avatar--lg" role="img" aria-label="박">박<span class="ui-avatar__status ui-avatar__status--busy" role="img" aria-label="다른 용무 중"></span></span></div></div>
+  <div class="pv-set"><span class="pv-cap">겹친 묶음</span>
+    <div class="ui-avatar-stack" role="group" aria-label="참여자 6명"><span class="ui-avatar ui-avatar--lg" role="img" aria-label="김">김</span><span class="ui-avatar ui-avatar--lg" role="img" aria-label="이">이</span><span class="ui-avatar ui-avatar--lg" role="img" aria-label="박">박</span><span class="ui-avatar ui-avatar--lg ui-avatar--more" role="img" aria-label="외 3명">+3</span></div></div>
+</div>
+
+</body>
+</html>

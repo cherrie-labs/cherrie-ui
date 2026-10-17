@@ -1,0 +1,48 @@
+한 줄·여러 줄 글자 입력 칸. 이름(label)·도움말·오류·글자 수가 한 틀(`ui-field`)로 묶인다.
+
+## 언제 쓰나
+
+- 이름·이메일·메모처럼 사용자가 직접 글자를 적을 때 쓴다.
+- 정해진 목록에서 고르면 `Select`, 켜고 끄기면 `Switch`나 `Checkbox`를 쓴다.
+- 여러 줄은 `textarea`에 같은 `ui-input`을 단다.
+
+## 마크업
+
+```html
+<div class="ui-field">
+  <label class="ui-field__label" for="email">이메일</label>
+  <input class="ui-input" id="email" type="email"
+         aria-invalid="true" aria-describedby="email-err">
+  <div class="ui-field__error" id="email-err">
+    <svg viewBox="0 0 24 24" aria-hidden="true">…</svg>
+    <span>올바른 이메일 주소를 입력해 주세요.</span>
+  </div>
+</div>
+```
+
+- 도움말은 `ui-field__help`, 오류는 `ui-field__error`(아이콘 + 문장), 글자 수는 `ui-field__count`다.
+- 선택 항목은 label 안에 `<span class="ui-field__opt">(선택)</span>`을 둔다.
+- 아이콘이 붙은 칸은 `ui-input-wrap` 안에 아이콘 SVG를 먼저, `ui-input`을 뒤에 둔다.
+- 작은 칸은 `ui-input--sm`, 읽기 전용은 `readonly` 속성이다.
+
+## 소비자가 주는 것
+
+- 보이는 label 글자와 `for`·`id` 연결.
+- 도움말·오류·글자 수의 `id`를 `aria-describedby`로 칸에 잇는다.
+- 오류일 때 `aria-invalid="true"`와 `ui-field__error` 문장. 문장은 무엇이 잘못됐고 어떻게 고치는지 쓴다.
+- 입력 종류에 맞는 `type`·`autocomplete`·`inputmode`.
+- 꺼짐은 `disabled`다.
+
+## 해야 할 것
+
+- 모든 칸에 보이는 label을 둔다.
+- 오류는 테두리(`danger`)와 문장을 함께 보인다. 문장에는 아이콘이 붙는다.
+- 글자 수 제한이 있으면 `maxlength`와 `ui-field__count`를 함께 쓴다.
+- 칸을 꺼야 하는 이유가 있으면 도움말로 적는다.
+
+## 하지 말 것
+
+- 자리표시 글자(`placeholder`)로 label을 대신하지 않는다. 자리표시는 입력 예시만 맡는다.
+- 오류를 빨간 테두리만으로 알리지 않는다.
+- 꺼진 칸을 `opacity`로 흐리지 않는다.
+- 칸마다 `margin`으로 간격을 주지 않는다. 부모의 `gap`을 쓴다.

@@ -1,0 +1,48 @@
+여럿 중 하나를 고르는 동그라미 묶음. 같은 `name`으로 묶인 것 중 하나만 켜진다.
+
+## 언제 쓰나
+
+- 선택지가 둘에서 넷쯤이고 한 가지만 고르며, 선택지를 한눈에 비교해야 할 때 쓴다.
+- 선택지가 많으면 `Select`를 쓴다.
+- 독립된 여러 항목을 켜는 일은 `Checkbox`다.
+
+## 마크업
+
+```html
+<fieldset class="ui-choice-group">
+  <legend>결제 주기</legend>
+  <label class="ui-radio">
+    <input type="radio" name="cycle" checked>
+    <span class="ui-radio__dot"></span>
+    <span>월간</span>
+  </label>
+  <label class="ui-radio">
+    <input type="radio" name="cycle">
+    <span class="ui-radio__dot"></span>
+    <span>연간</span>
+  </label>
+</fieldset>
+```
+
+- 설명이 붙으면 글자를 `ui-check__text`로 감싸고 `ui-check__desc`를 둔다.
+- 간격은 `ui-choice-group`의 `gap`이 준다.
+
+## 소비자가 주는 것
+
+- 묶음의 이름(`legend`)과 항목 글자.
+- 같은 묶음 항목에 같은 `name`, 항목마다 다른 `value`.
+- 처음 고른 항목의 `checked`. 항상 하나는 켜 둔다.
+- 못 고르는 항목은 `disabled`다.
+
+## 해야 할 것
+
+- 묶음마다 `fieldset`과 `legend`를 둔다.
+- 기본값이 있으면 미리 켜 둔다. 켜진 것을 끄는 방법은 없기 때문이다.
+- 꺼진 항목에는 왜 못 고르는지 글자로 적는다(「분기 (준비 중)」).
+
+## 하지 말 것
+
+- 항목 하나만 두지 않는다. 하나를 켜고 끄려면 `Checkbox`나 `Switch`다.
+- 고르면 바로 화면이 바뀌는 용도로 쓰지 않는다.
+- 꺼짐을 `opacity`로 흐리지 않는다.
+- 선택된 항목을 색 하나로만 알리지 않는다. 안쪽 점이 함께 나타난다.

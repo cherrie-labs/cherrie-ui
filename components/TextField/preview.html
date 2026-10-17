@@ -1,0 +1,60 @@
+<!-- @dsCard group="Forms" height=520 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>TextField — preview</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  body { margin: 0; padding: var(--space-16); background: var(--bg); }
+  .pv-stack { display: grid; gap: var(--space-24); }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); }
+  .pv-col { display: grid; gap: var(--space-16); max-width: var(--bp-sm); }
+  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-8); }
+</style>
+</head>
+<body class="ui-root">
+<div class="pv-col">
+  <div class="ui-field">
+    <label class="ui-field__label" for="tf-name">이름</label>
+    <input class="ui-input" id="tf-name" type="text" placeholder="홍길동">
+  </div>
+
+  <div class="ui-field">
+    <label class="ui-field__label" for="tf-help">이메일 <span class="ui-field__opt">(선택)</span></label>
+    <input class="ui-input" id="tf-help" type="email" placeholder="name@example.com" aria-describedby="tf-help-d">
+    <div class="ui-field__help" id="tf-help-d">결제 영수증을 받을 주소입니다.</div>
+  </div>
+
+  <div class="ui-field">
+    <label class="ui-field__label" for="tf-err">이메일</label>
+    <input class="ui-input" id="tf-err" type="email" value="name@" aria-invalid="true" aria-describedby="tf-err-d">
+    <div class="ui-field__error" id="tf-err-d">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <span>올바른 이메일 주소를 입력해 주세요.</span>
+    </div>
+  </div>
+
+  <div class="ui-field">
+    <label class="ui-field__label" for="tf-dis">조직 이름</label>
+    <input class="ui-input" id="tf-dis" type="text" value="디자인팀" disabled aria-describedby="tf-dis-d">
+    <div class="ui-field__help" id="tf-dis-d">관리자만 바꿀 수 있습니다.</div>
+  </div>
+
+  <div class="ui-field">
+    <label class="ui-field__label" for="tf-area">메모</label>
+    <textarea class="ui-input" id="tf-area" rows="3" maxlength="200" aria-describedby="tf-area-c">회의 전에 자료를 먼저 공유합니다.</textarea>
+    <div class="ui-field__count" id="tf-area-c">17 / 200</div>
+  </div>
+
+  <div class="ui-field">
+    <label class="ui-field__label" for="tf-search">검색</label>
+    <div class="ui-input-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input class="ui-input" id="tf-search" type="search" placeholder="프로젝트 이름으로 찾기">
+    </div>
+  </div>
+</div>
+</body>
+</html>

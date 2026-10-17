@@ -1,0 +1,59 @@
+<!-- @dsCard group="Forms" height=300 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Select — preview</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  body { margin: 0; padding: var(--space-16); background: var(--bg); }
+  .pv-stack { display: grid; gap: var(--space-24); }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); }
+  .pv-col { display: grid; gap: var(--space-16); max-width: var(--bp-sm); }
+  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-8); }
+</style>
+</head>
+<body class="ui-root">
+<div class="pv-col">
+  <div class="ui-field">
+    <label class="ui-field__label" for="sel-a">역할</label>
+    <div class="ui-select-wrap">
+      <select class="ui-select" id="sel-a">
+        <option>관리자</option>
+        <option selected>편집자</option>
+        <option>보기 전용</option>
+      </select>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+  </div>
+
+  <div class="ui-field">
+    <label class="ui-field__label" for="sel-b">공개 범위</label>
+    <div class="ui-select-wrap">
+      <select class="ui-select" id="sel-b" aria-invalid="true" aria-describedby="sel-b-d">
+        <option value="" selected>선택해 주세요</option>
+        <option>팀원 전체</option>
+        <option>초대한 사람만</option>
+      </select>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="ui-field__error" id="sel-b-d">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <span>공개 범위를 골라 주세요.</span>
+    </div>
+  </div>
+
+  <div class="ui-field">
+    <label class="ui-field__label" for="sel-c">언어</label>
+    <div class="ui-select-wrap">
+      <select class="ui-select" id="sel-c" disabled aria-describedby="sel-c-d">
+        <option selected>한국어</option>
+      </select>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="ui-field__help" id="sel-c-d">조직 설정을 따릅니다.</div>
+  </div>
+</div>
+</body>
+</html>

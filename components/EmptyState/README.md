@@ -1,0 +1,39 @@
+내용이 비었거나 불러오지 못했을 때 이유와 첫 동작을 보이는 상자다.
+
+## 언제 쓰나
+
+- 목록·검색 결과·화면이 비어 있을 때, 무엇이 비었는지와 다음에 할 일을 알린다.
+- 불러오기에 실패해 내용을 보일 수 없을 때 `ui-empty--danger`로 알린다.
+- 불러오는 중에는 쓰지 않는다. 그때는 `Skeleton`이다. Skeleton은 곧 채워질 자리를 보이고, EmptyState는 채워질 것이 없다고 말한다.
+
+## 마크업
+
+```html
+<section class="ui-empty">
+  <div class="ui-empty__mark"><svg …aria-hidden="true">…</svg></div>
+  <h3 class="ui-empty__title">아직 프로젝트가 없습니다</h3>
+  <p class="ui-empty__text">프로젝트를 만들면 작업과 파일을 한곳에 모아 볼 수 있습니다.</p>
+  <div class="ui-empty__actions"><button class="ui-btn ui-btn--primary">새 프로젝트</button></div>
+</section>
+```
+
+- 변형: 기본, `ui-empty--danger`(마크가 `danger` 색), `ui-empty--compact`(카드나 패널 안에 들어가는 가로 배치).
+- 부분: `__mark`, `__title`, `__text`, `__actions`.
+
+## 소비자가 주는 것
+
+- 제목: 무엇이 비었는지. 본문: 왜 비었고 어떻게 채우는지 한두 문장.
+- 아이콘 하나(`icon-lg`, compact는 `icon-sm`). 장식이면 `aria-hidden="true"`.
+- 동작 단추: 비었음은 주 단추 하나, 오류는 「다시 시도」 보조 단추. 동작 이름은 동사로 쓴다.
+- 오류 상태에는 `role="alert"`를 달아 낭독기가 읽게 한다.
+
+## 해야 할 것
+
+- 첫 동작이 있으면 반드시 단추로 준다.
+- 검색 결과가 없을 때는 검색어를 바꿔 보라고 알린다.
+
+## 하지 말 것
+
+- 「데이터가 없습니다」처럼 이유도 다음 동작도 없는 문구로 끝내지 않는다.
+- 오류를 비었음과 같은 모양으로 그리지 않는다. 오류는 `--danger`와 다시 시도 동작을 쓴다.
+- 일러스트나 이모지로 마크를 대신하지 않는다.

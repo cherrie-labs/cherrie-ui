@@ -1,0 +1,65 @@
+"""tokens.json → tokens.css. 디자인 시스템 페이지가 만드는 tokens.css 와 같은 모양으로 쓴다."""
+import re
+
+from tokens_lib import ROOT, load, themes
+
+OUT = ROOT / "tokens.css"
+LENGTH_KEYS = ("fontSize", "lineHeight", "letterSpacing")
+
+
+def css_value(v):
+    m = re.fullmatch(r"\{(.+)\}", v)
+    return f"var(--{m.group(1)})" if m else v
+
+
+def per_theme(doc, families):
+    """색·그림자처럼 테마마다 값이 다른 토큰을 테마별로 모은다."""
+    ids = themes(doc)
+    out = {t: [] for t in ids}
+    for fam in families:
+        for tok in doc.get(fam, {}).get("tokens", []):
+            v = tok["value"]
+            for t in ids:
+                if isinstance(v, dict):
+                    if t in v:
+                        out[t].append((tok["name"], v[t]))
+                elif t == ids[0]:
+                    out[t].append((tok["name"], v))
+    return out
+
+
+def main():
+    doc = load()
+    ids = themes(doc)
+    lines = [f"/* {doc['name']} — generated from tokens.json */", ""]
+    themed = per_theme(doc, ("color", "shadow"))
+    for i, t in enumerate(ids):
+        sel = f':root, [data-theme="{t}"]' if i == 0 else f'[data-theme="{t}"]'
+        lines.append(sel + " {")
+        if i > 0:
+            lines.append("  color-scheme: dark;" if t == "dark" else "")
+        lines += [f"  --{n}: {css_value(v)};" for n, v in themed[t]]
+        lines += ["}", ""]
+    lines.append(":root {")
+    for fam, body in doc.items():
+        if fam in ("name", "version", "color", "type", "shadow") or not isinstance(body, dict):
+            continue
+        lines += [f"  --{t['name']}: {t['value']};" for t in body.get("tokens", [])]
+    for key, stack in doc["type"]["families"].items():
+        lines.append(f"  --font-{key}: {stack};")
+    lines += ["}", ""]
+    fams = doc["type"]["families"]
+    for group in doc["type"]["groups"]:
+        for st in group["styles"]:
+            fam = st.get("family", group["family"])
+            decl = [f"font-family: var(--font-{fam})" if fam in fams else ""]
+            decl += [f"font-size: {st['fontSize']}", f"line-height: {st['lineHeight']}", f"font-weight: {st['fontWeight']}"]
+            if "letterSpacing" in st:
+                decl.append(f"letter-spacing: {st['letterSpacing']}")
+            lines.append(f".{st['name']} {{ " + "; ".join(d for d in decl if d) + "; }")
+    OUT.write_text("\n".join(l for l in lines if l is not None) + "\n")
+    print(f"썼다: {OUT.relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    main()

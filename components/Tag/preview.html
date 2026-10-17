@@ -1,0 +1,36 @@
+<!-- @dsCard group="Feedback" height=280 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Tag — preview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+body { margin: 0; padding: var(--space-16); background: var(--bg); }
+.pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); }
+.pv-col { display: grid; gap: var(--space-16); }
+.pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); }
+.pv-set { display: grid; gap: var(--space-8); }
+
+</style>
+</head>
+<body class="ui-root">
+<div class="pv-col">
+  <div class="pv-set"><span class="pv-cap">분류 태그</span>
+    <div class="ui-tag-group"><span class="ui-tag">디자인</span><span class="ui-tag">개발팀</span><span class="ui-tag">문서</span></div></div>
+  <div class="pv-set"><span class="pv-cap">지울 수 있는 태그</span>
+    <div class="ui-tag-group">
+      <span class="ui-tag">고객 지원<button type="button" class="ui-tag__remove" aria-label="고객 지원 태그 지우기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></span>
+      <span class="ui-tag">내부용<button type="button" class="ui-tag__remove" aria-label="내부용 태그 지우기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></span>
+    </div></div>
+  <div class="pv-set"><span class="pv-cap" id="pv-filter">필터 칩</span>
+    <div class="ui-tag-group" role="group" aria-labelledby="pv-filter">
+      <button type="button" class="ui-tag ui-tag--filter" aria-pressed="true">전체</button>
+      <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">진행 중</button>
+      <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">완료</button>
+      <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">보관</button>
+    </div></div>
+</div>
+
+</body>
+</html>
