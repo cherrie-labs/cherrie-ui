@@ -4,6 +4,7 @@ import json
 import re
 import sys
 
+from build_icons import generate as build_icons
 from tokens_lib import ROOT
 
 SRC = ROOT / "src"
@@ -42,6 +43,7 @@ def build_js():
 
 
 if __name__ == "__main__":
+    build_icons()
     build_css()
     build_js()
     print("썼다: components/bundle.css, components/bundle.js")

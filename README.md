@@ -155,9 +155,13 @@
 
 ## 아이콘
 
-- Armatura는 아이콘 세트를 담지 않는다. 제품이 선 아이콘 한 벌을 골라 한 화면에 한 벌만 쓴다. 기준은 24×24 격자, 선 굵기 1.75~2, 둥근 끝·둥근 이음이다. Lucide 같은 공개 세트가 이 기준에 맞는다.
-- 미리보기의 아이콘은 이 기준대로 그린 인라인 SVG(`stroke="currentColor"`)다. 색은 글자색을 따르고, 상태 아이콘만 상태의 진한 색을 쓴다.
-- 크기는 `icon-sm`(16px)·`icon-md`(20px)·`icon-lg`(24px) 셋이다. 바깥으로 나가는 링크는 끝에 ↗를 붙인다.
+- 아이콘은 [Phosphor](https://phosphoricons.com)(MIT) 한 벌만 쓴다. 다른 세트를 섞지 않고, 손으로 그리지 않는다. 없는 아이콘이 필요하면 Phosphor 안에서 가장 가까운 것을 고른다.
+- 마크업은 `<i class="ui-icon" data-icon="trash"></i>`다. `bundle.js`가 실제 svg로 바꾼다. 스크립트에서는 `Armatura.icon('trash')`. 저장소에는 쓰는 아이콘만 `vendor/phosphor/`에 들여 두고, 새로 쓰려면 `python3 scripts/build_icons.py add --from <@phosphor-icons/core 의 assets> <이름>`으로 들인다.
+- 굵기는 `regular`가 기본이다. 선택·켜짐 상태(선택된 내비 항목 등)는 `data-weight="fill"`, 16px 이하에서 가늘어 보이면 `bold`. 그 밖의 굵기(thin·light·duotone)는 쓰지 않는다.
+- 색은 글자색을 따르고(`fill: currentColor`), 상태 아이콘만 상태의 진한 색을 쓴다.
+- 크기는 `icon-sm`(16px)·`icon-md`(20px)·`icon-lg`(24px) 셋이다. 바깥으로 나가는 링크는 아이콘 대신 끝에 ↗를 붙인다.
+- 다른 스택에서는 같은 아이콘을 공식 패키지로 쓴다: React `@phosphor-icons/react`, Vue `@phosphor-icons/vue`. 이름이 같아서 마크업을 옮겨도 아이콘이 바뀌지 않는다.
+- 체크박스의 체크 선, 단계 표시의 체크, 스피너, 표의 정렬 표시는 아이콘이 아니라 컴포넌트가 그리는 표식이다. 선을 그리는 움직임이 있어 Phosphor로 바꾸지 않는다.
 - 글자 없는 아이콘 단추(`ui-btn--icon`)에는 `aria-label`을 달고 툴팁으로 이름을 보인다. 장식 아이콘은 `aria-hidden="true"`다.
 - 로고와 마스코트는 뼈대에 없다. 제품이 자기 파일로 넣는다.
 
@@ -176,7 +180,8 @@
 | `Alert` | 화면 안에 놓이는 알림 상자 |
 | `Card` | 내용을 묶는 면, 눌리는 카드 |
 | `Tabs` | 같은 자리의 내용을 바꾸는 탭과 분할 단추 |
-| `Table` | 행과 열로 읽는 데이터 표(정렬·선택·숫자 열) |
+| `Table` | 행과 열로 읽는 표의 마크업 층(행 높이·선택 열·행 동작·펼침·고정 열·불러오는 중·빈 상태) |
+| `DataTable` | Table 위의 조합: 정렬·검색·필터·선택과 일괄 동작·열 보이기·쪽 넘김, 클라이언트·서버 모드 |
 | `Dialog` | 막 위에 뜨는 대화상자, 휴대폰에서는 시트 |
 | `Toast` | 동작의 결과를 잠깐 알리는 쪽지 |
 | `Tooltip` | 아이콘·줄인 글자의 이름을 알려 주는 말풍선 |
@@ -199,6 +204,7 @@
 | `FileUpload` | 끌어다 놓는 파일 올리기 칸과 파일 목록 |
 | `Timeline` | 시간순 기록 |
 | `Stat` | 대시보드 요약 숫자 타일 |
+| `Icon` | Phosphor 아이콘 한 벌과 굵기·크기·색 |
 
 각 컴포넌트의 마크업은 `components/<이름>/preview.html`이 보여 주고, 언제 쓰고 무엇을 넘기는지는 같은 폴더의 `README.md`가 말한다.
 

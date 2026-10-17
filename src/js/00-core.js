@@ -3,14 +3,17 @@
 var Armatura = (function () {
   var behaviors = {};
   var bound = new WeakMap();
+  var selectorBehaviors = []; // {selector, fn, seen}
 
   function reducedMotion() {
     return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   }
 
-  /* 이름 하나에 행동 하나를 등록한다. fn(el) 은 정리 함수를 돌려줄 수 있다. */
-  function register(name, fn) {
-    behaviors[name] = fn;
+  /* 이름 하나에 행동 하나를 등록한다. fn(el) 은 정리 함수를 돌려줄 수 있다.
+     opts.selector 를 주면 data-ui 대신 그 선택자에 맞는 요소마다 한 번 붙는다(예: 아이콘 i[data-icon]). */
+  function register(name, fn, opts) {
+    if (opts && opts.selector) selectorBehaviors.push({ selector: opts.selector, fn: fn, seen: new WeakSet() });
+    else behaviors[name] = fn;
     if (document.readyState !== "loading") init(document);
   }
 
@@ -26,6 +29,12 @@ var Armatura = (function () {
 
   function init(root) {
     root = root || document;
+    selectorBehaviors.forEach(function (b) {
+      var hits = [];
+      if (root.nodeType === 1 && root.matches(b.selector)) hits.push(root);
+      if (root.querySelectorAll) hits = hits.concat([].slice.call(root.querySelectorAll(b.selector)));
+      hits.forEach(function (el) { if (!b.seen.has(el)) { b.seen.add(el); b.fn(el); } });
+    });
     if (root.nodeType === 1 && root.hasAttribute("data-ui")) bind(root);
     var list = (root.querySelectorAll ? root.querySelectorAll("[data-ui]") : []);
     for (var i = 0; i < list.length; i++) bind(list[i]);

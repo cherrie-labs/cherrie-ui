@@ -16,7 +16,7 @@
       <span class="ui-stat__unit">명</span>
     </div>
     <div class="ui-stat__delta ui-stat__delta--success">
-      <svg …>화살표</svg><span>12.4%</span><span class="ui-stat__vs">지난주보다</span>
+      <i class="ui-icon" data-icon="arrow-up"></i><span>12.4%</span><span class="ui-stat__vs">지난주보다</span>
     </div>
     <svg class="ui-stat__spark" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24 L50 14 L100 3"/></svg>
   </div>

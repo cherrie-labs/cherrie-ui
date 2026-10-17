@@ -13,7 +13,7 @@
   <ol class="ui-breadcrumb__list">
     <li class="ui-breadcrumb__item">
       <a class="ui-breadcrumb__link" href="/projects">프로젝트</a>
-      <span class="ui-breadcrumb__sep" aria-hidden="true"><svg>…</svg></span>
+      <span class="ui-breadcrumb__sep" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span>
     </li>
     <li class="ui-breadcrumb__item">
       <span class="ui-breadcrumb__current" aria-current="page">작업 목록</span>

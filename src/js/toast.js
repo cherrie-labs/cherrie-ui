@@ -1,13 +1,8 @@
 /* Toast — 쌓기, 자동 닫힘, 멈춤, 되돌리기 단추. */
 (function () {
-  var ICONS = {
-    success: '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
-    danger: '<circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/>',
-    warning: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
-    info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>'
-  };
-  var CLOSE = '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>';
-  var SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+  var ICONS = { success: "check-circle", danger: "warning-circle", warning: "warning", info: "info" };
+  var CLOSE = "x";
+  function mark(name) { return '<i class="ui-icon" data-icon="' + name + '"></i>'; }
 
   function region() {
     var r = document.querySelector(".ui-toast-region");
@@ -47,7 +42,7 @@
     var duration = opts.duration != null ? opts.duration : (tone === "danger" ? 0 : 5000);
 
     var t = el("div", "ui-toast ui-toast--" + tone);
-    t.insertAdjacentHTML("beforeend", SVG + ICONS[tone] + "</svg>");
+    t.insertAdjacentHTML("beforeend", mark(ICONS[tone]));
     var body = el("div", "ui-toast__body");
     if (opts.title) body.appendChild(el("div", "ui-toast__title", opts.title));
     if (opts.text) body.appendChild(el("div", "ui-toast__text", opts.text));
@@ -72,7 +67,7 @@
     var x = el("button", "ui-toast__close");
     x.type = "button";
     x.setAttribute("aria-label", "닫기");
-    x.insertAdjacentHTML("beforeend", SVG + CLOSE + "</svg>");
+    x.insertAdjacentHTML("beforeend", mark(CLOSE));
     x.addEventListener("click", dismiss);
     t.appendChild(x);
 

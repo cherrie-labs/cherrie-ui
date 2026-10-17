@@ -1,0 +1,6 @@
+/* Icon — Phosphor 아이콘 한 벌. 크기는 icon-* 토큰, 색은 글자색을 따른다 */
+.ui-icon { display: inline-block; flex: none; width: var(--icon-md); height: var(--icon-md); vertical-align: middle; }
+.ui-icon--sm { width: var(--icon-sm); height: var(--icon-sm); }
+.ui-icon--lg { width: var(--icon-lg); height: var(--icon-lg); }
+.ui-icon--muted { color: var(--text-3); }
+i.ui-icon[data-icon] { font-style: normal; } /* 스크립트가 바꾸기 전 자리 */

@@ -17,8 +17,8 @@
   },
   "lastChange": {
     "by": "김영준",
-    "at": "2026-10-17T02:09:28Z",
+    "at": "2026-10-17T03:18:39Z",
     "via": "Claude Code",
-    "note": "동작 스크립트(bundle.js)·transitions.dev 움직임·컴포넌트 16개 추가(34개)"
+    "note": "DataTable 추가·Table 확장, 아이콘을 Phosphor 로 통일(Icon 추가)"
   }
 }

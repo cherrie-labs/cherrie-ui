@@ -1,0 +1,274 @@
+<!-- @dsCard group="Data" height=760 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>DataTable — preview</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  body { margin: 0; padding: var(--space-16); background: var(--bg); }
+  .pv-stack { display: grid; gap: var(--space-48); }
+  .pv-set { display: grid; gap: var(--space-12); }
+  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); }
+  .pv-out { margin: 0; padding: var(--space-8) var(--space-12); border-radius: var(--radius-md); background: var(--surface-sunken); font: 400 12px/18px var(--font-mono); color: var(--text-2); min-height: 34px; overflow-wrap: anywhere; }
+  .pv-title { margin: 0; font: 600 17px/24px var(--font-sans); color: var(--text); }
+</style>
+</head>
+<body class="ui-root">
+<div class="pv-stack">
+
+<!-- 1. 클라이언트 모드 -->
+<section class="pv-set" aria-labelledby="pv-t1">
+  <h2 class="pv-title" id="pv-t1">클라이언트 모드 — 팀원 37명</h2>
+  <span class="pv-cap">머리를 눌러 정렬하고, 검색·필터·체크·열 보이기·행 높이·쪽 넘기기를 모두 눌러 볼 수 있습니다. 행을 누르면 아래 칸에 이벤트가 찍힙니다.</span>
+  <div class="ui-datatable" id="dt-client" data-ui="datatable" data-size="10" data-row-open>
+    <div class="ui-datatable__head">
+      <div class="ui-datatable__toolbar">
+        <div class="ui-input-wrap ui-datatable__search">
+          <i class="ui-icon" data-icon="magnifying-glass"></i>
+          <input class="ui-input ui-input--sm" type="search" data-dt="search" placeholder="이름·이메일로 찾기" aria-label="팀원 검색">
+        </div>
+        <div class="ui-datatable__filters" role="group" aria-label="역할로 거르기">
+          <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false" data-dt-filter data-col="role" data-value="관리자">관리자</button>
+          <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false" data-dt-filter data-col="role" data-value="편집자">편집자</button>
+          <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false" data-dt-filter data-col="role" data-value="보기 전용">보기 전용</button>
+        </div>
+        <div class="ui-datatable__tools">
+          <div class="ui-menu-anchor">
+            <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-ui="menu" data-dt-columns aria-controls="dt-cols">
+              <i class="ui-icon" data-icon="columns"></i>열
+            </button>
+            <div class="ui-menu ui-menu--end" id="dt-cols" hidden>
+              <div class="ui-menu__label" role="presentation">보이는 열</div>
+              <button type="button" class="ui-menu__item" role="menuitemcheckbox" aria-checked="true" data-value="role"><span class="ui-menu__check"><i class="ui-icon" data-icon="check"></i></span><span class="ui-menu__text">역할</span></button>
+              <button type="button" class="ui-menu__item" role="menuitemcheckbox" aria-checked="true" data-value="status"><span class="ui-menu__check"><i class="ui-icon" data-icon="check"></i></span><span class="ui-menu__text">상태</span></button>
+              <button type="button" class="ui-menu__item" role="menuitemcheckbox" aria-checked="true" data-value="seen"><span class="ui-menu__check"><i class="ui-icon" data-icon="check"></i></span><span class="ui-menu__text">마지막 접속</span></button>
+              <button type="button" class="ui-menu__item" role="menuitemcheckbox" aria-checked="true" data-value="projects"><span class="ui-menu__check"><i class="ui-icon" data-icon="check"></i></span><span class="ui-menu__text">프로젝트</span></button>
+            </div>
+          </div>
+          <div class="ui-tabs ui-tabs--segmented" data-ui="tabs">
+            <div class="ui-tabs__list" role="tablist" aria-label="행 높이">
+              <button type="button" class="ui-tabs__tab" role="tab" aria-selected="false" tabindex="-1" data-density="compact">촘촘</button>
+              <button type="button" class="ui-tabs__tab" role="tab" aria-selected="true" data-density="default">기본</button>
+              <button type="button" class="ui-tabs__tab" role="tab" aria-selected="false" tabindex="-1" data-density="comfortable">넉넉</button>
+            </div>
+          </div>
+          <button type="button" class="ui-btn ui-btn--primary ui-btn--sm" id="dt-invite">팀원 초대</button>
+        </div>
+      </div>
+      <div class="ui-datatable__bulk" role="group" aria-label="선택한 팀원 일괄 동작">
+        <span class="ui-datatable__count"><span data-dt="count">0</span>개 선택됨</span>
+        <div class="ui-datatable__bulk-actions">
+          <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-action="export">내보내기</button>
+          <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-action="role">역할 바꾸기</button>
+          <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-action="remove">삭제</button>
+        </div>
+        <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-datatable__bulk-end" data-dt="clear">선택 해제</button>
+      </div>
+    </div>
+
+    <div class="ui-table-wrap ui-table-wrap--scroll" style="--_max:520px">
+      <table class="ui-table">
+        <caption class="ui-sr-only">팀원 목록</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="ui-table__select"><label class="ui-check"><input type="checkbox" aria-label="이 쪽 전체 선택"><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></label></th>
+            <th scope="col" style="width:40px"><span class="ui-sr-only">자세히</span></th>
+            <th scope="col" data-col="name" data-type="text" aria-sort="none"><button type="button" class="ui-table__sort">이름 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline class="ui-table__sort-up" points="7 9 12 4 17 9"/><polyline class="ui-table__sort-down" points="7 15 12 20 17 15"/></svg></button></th>
+            <th scope="col" data-col="role" data-type="text" aria-sort="none"><button type="button" class="ui-table__sort">역할 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline class="ui-table__sort-up" points="7 9 12 4 17 9"/><polyline class="ui-table__sort-down" points="7 15 12 20 17 15"/></svg></button></th>
+            <th scope="col" data-col="status" data-type="text" aria-sort="none"><button type="button" class="ui-table__sort">상태 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline class="ui-table__sort-up" points="7 9 12 4 17 9"/><polyline class="ui-table__sort-down" points="7 15 12 20 17 15"/></svg></button></th>
+            <th scope="col" data-col="seen" data-type="date" aria-sort="none"><button type="button" class="ui-table__sort">마지막 접속 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline class="ui-table__sort-up" points="7 9 12 4 17 9"/><polyline class="ui-table__sort-down" points="7 15 12 20 17 15"/></svg></button></th>
+            <th scope="col" class="ui-table__num" data-col="projects" data-type="number" aria-sort="none"><button type="button" class="ui-table__sort">프로젝트 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline class="ui-table__sort-up" points="7 9 12 4 17 9"/><polyline class="ui-table__sort-down" points="7 15 12 20 17 15"/></svg></button></th>
+            <th scope="col" class="ui-table__actions"><span class="ui-sr-only">동작</span></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="ui-datatable__foot">
+      <span class="ui-datatable__range" data-dt="range"></span>
+      <div class="ui-datatable__foot-end">
+        <label class="ui-datatable__size">쪽당
+          <span class="ui-select-wrap">
+            <select class="ui-select ui-select--sm" data-dt="size" aria-label="쪽당 개수">
+              <option value="10">10개</option>
+              <option value="20">20개</option>
+              <option value="50">50개</option>
+            </select>
+            <i class="ui-icon" data-icon="caret-down"></i>
+          </span>
+        </label>
+        <nav class="ui-pagination" data-dt="pagination" aria-label="쪽 넘김"></nav>
+      </div>
+    </div>
+    <div class="ui-sr-only" role="status" aria-live="polite" data-dt="live"></div>
+  </div>
+  <p class="pv-out" id="dt-out" role="log" aria-label="이벤트 기록">이벤트가 여기에 찍힙니다.</p>
+</section>
+
+<!-- 2. 서버 모드 -->
+<section class="pv-set" aria-labelledby="pv-t2">
+  <h2 class="pv-title" id="pv-t2">서버 모드 — 가짜 서버 응답 600ms</h2>
+  <span class="pv-cap">정렬·검색·쪽 이동을 표가 직접 하지 않고 이벤트만 냅니다. 이 시연은 이벤트마다 600ms 스켈레톤을 보이고 결과를 넣습니다.</span>
+  <div class="ui-datatable" id="dt-server" data-ui="datatable" data-mode="server" data-size="5" data-total="37">
+    <div class="ui-datatable__head">
+      <div class="ui-datatable__toolbar">
+        <div class="ui-input-wrap ui-datatable__search">
+          <i class="ui-icon" data-icon="magnifying-glass"></i>
+          <input class="ui-input ui-input--sm" type="search" data-dt="search" placeholder="이름·이메일로 찾기" aria-label="팀원 검색(서버)">
+        </div>
+      </div>
+      <div class="ui-datatable__bulk" role="group" aria-label="선택한 팀원 일괄 동작">
+        <span class="ui-datatable__count"><span data-dt="count">0</span>개 선택됨</span>
+        <div class="ui-datatable__bulk-actions">
+          <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-action="export">내보내기</button>
+        </div>
+        <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-datatable__bulk-end" data-dt="clear">선택 해제</button>
+      </div>
+    </div>
+    <div class="ui-table-wrap ui-table-wrap--scroll">
+      <table class="ui-table">
+        <caption class="ui-sr-only">팀원 목록(서버)</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="ui-table__select"><label class="ui-check"><input type="checkbox" aria-label="이 쪽 전체 선택"><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></label></th>
+            <th scope="col" data-col="name" aria-sort="none"><button type="button" class="ui-table__sort">이름 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline class="ui-table__sort-up" points="7 9 12 4 17 9"/><polyline class="ui-table__sort-down" points="7 15 12 20 17 15"/></svg></button></th>
+            <th scope="col" data-col="role">역할</th>
+            <th scope="col" class="ui-table__num" data-col="projects" aria-sort="none"><button type="button" class="ui-table__sort">프로젝트 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline class="ui-table__sort-up" points="7 9 12 4 17 9"/><polyline class="ui-table__sort-down" points="7 15 12 20 17 15"/></svg></button></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="ui-datatable__foot">
+      <span class="ui-datatable__range" data-dt="range"></span>
+      <div class="ui-datatable__foot-end">
+        <label class="ui-datatable__size">쪽당
+          <span class="ui-select-wrap">
+            <select class="ui-select ui-select--sm" data-dt="size" aria-label="쪽당 개수">
+              <option value="5">5개</option>
+              <option value="10">10개</option>
+            </select>
+            <i class="ui-icon" data-icon="caret-down"></i>
+          </span>
+        </label>
+        <nav class="ui-pagination" data-dt="pagination" aria-label="쪽 넘김"></nav>
+      </div>
+    </div>
+    <div class="ui-sr-only" role="status" aria-live="polite" data-dt="live"></div>
+  </div>
+  <p class="pv-out" id="dt-out-s" role="log" aria-label="서버 요청 기록">요청이 여기에 찍힙니다.</p>
+</section>
+
+</div>
+<script>
+(function () {
+  /* 고정 데이터(난수 없음) — 이름, 메일 아이디 */
+  var PEOPLE = "김하늘 haneul.kim|박서준 seojun.park|이도윤 doyun.lee|최유진 yujin.choi|정민재 minjae.jung|강서연 seoyeon.kang|조현우 hyunwoo.cho|윤지아 jia.yoon|장예준 yejun.jang|임수빈 subin.lim|한지호 jiho.han|오채원 chaewon.oh|서민준 minjun.seo|신하은 haeun.shin|권태양 taeyang.kwon|황소율 soyul.hwang|안주원 juwon.ahn|송다인 dain.song|류시우 siwoo.ryu|전아린 arin.jeon|홍지훈 jihoon.hong|문서아 seoa.moon|양준혁 junhyeok.yang|배나윤 nayoon.bae|백도현 dohyun.baek|허은서 eunseo.heo|남건우 geonwoo.nam|심하린 harin.sim|노지안 jian.no|하준서 junseo.ha|곽수아 sua.kwak|성민석 minseok.seong|차예린 yerin.cha|주태오 taeo.joo|우서진 seojin.woo|구하윤 hayoon.koo|민재희 jaehee.min".split("|");
+  var ROLES = ["관리자", "편집자", "보기 전용"];
+  var BASE = Date.UTC(2026, 9, 17, 7, 46); /* 10-17 16:46 (KST) */
+  var S = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+
+  function build() {
+    return PEOPLE.map(function (s, i) {
+      var p = s.split(" ");
+      var status = i % 7 === 3 ? "초대 대기" : i % 11 === 5 ? "정지" : "활성";
+      var ts = status === "초대 대기" ? 0 : BASE - ((i * i * 37 + i * 911) % 20000) * 60000;
+      return { key: "u" + (i + 1), name: p[0], email: p[1] + "@example.com", role: ROLES[(i * 7 + 1) % 5 % 3], status: status, ts: ts, projects: status === "초대 대기" ? 0 : (i * 5 + 3) % 19 };
+    });
+  }
+  function two(n) { return n < 10 ? "0" + n : String(n); }
+  function when(ts) {
+    if (!ts) return "—";
+    var d = new Date(ts + 9 * 3600000);
+    return two(d.getUTCMonth() + 1) + "-" + two(d.getUTCDate()) + " " + two(d.getUTCHours()) + ":" + two(d.getUTCMinutes());
+  }
+  var BADGE = { "활성": "success", "초대 대기": "warning", "정지": "danger" };
+  function check(label) {
+    return '<label class="ui-check"><input type="checkbox" aria-label="' + label + ' 선택"><span class="ui-check__box"><svg class="ui-check__tick" ' + S + '><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" ' + S + '><line x1="5" y1="12" x2="19" y2="12"/></svg></span></label>';
+  }
+  function fullRow(p) {
+    var id = "m-" + p.key;
+    return '<tr data-key="' + p.key + '">' +
+      '<td class="ui-table__select">' + check(p.name) + '</td>' +
+      '<td><button type="button" class="ui-table__expand" aria-expanded="false" aria-controls="d-' + p.key + '" aria-label="' + p.name + ' 자세히 보기"><i class="ui-icon" data-icon="caret-right"></i></button></td>' +
+      '<td data-col="name" data-value="' + p.name + '"><span class="ui-table__primary">' + p.name + '</span><span class="ui-table__sub">' + p.email + '</span></td>' +
+      '<td data-col="role" data-value="' + p.role + '"><span class="ui-tag">' + p.role + '</span></td>' +
+      '<td data-col="status" data-value="' + p.status + '"><span class="ui-badge ui-badge--' + BADGE[p.status] + '"><span class="ui-badge__dot"></span>' + p.status + '</span></td>' +
+      '<td data-col="seen" data-value="' + p.ts + '">' + when(p.ts) + '</td>' +
+      '<td class="ui-table__num" data-col="projects" data-value="' + p.projects + '">' + p.projects + '</td>' +
+      '<td class="ui-table__actions"><div class="ui-menu-anchor"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui="menu" aria-controls="' + id + '" aria-label="' + p.name + ' 동작"><i class="ui-icon" data-icon="dots-three-vertical"></i></button>' +
+      '<div class="ui-menu ui-menu--end" id="' + id + '" hidden><button type="button" class="ui-menu__item" role="menuitem" data-value="edit"><span class="ui-menu__text">역할 바꾸기</span></button><button type="button" class="ui-menu__item" role="menuitem" data-value="resend"><span class="ui-menu__text">초대 다시 보내기</span></button><hr class="ui-menu__sep" role="separator"><button type="button" class="ui-menu__item ui-menu__item--danger" role="menuitem" data-value="remove"><span class="ui-menu__text">팀에서 내보내기</span></button></div></div></td>' +
+      '</tr>' +
+      '<tr class="ui-table__detail" data-detail-for="' + p.key + '" id="d-' + p.key + '"><td colspan="8">' + p.name + '님은 ' + p.projects + '개 프로젝트에 참여하고 있습니다. 초대 메일: ' + p.email + '</td></tr>';
+  }
+  function serverRow(p) {
+    return '<tr data-key="' + p.key + '">' +
+      '<td class="ui-table__select">' + check(p.name) + '</td>' +
+      '<td data-col="name"><span class="ui-table__primary">' + p.name + '</span><span class="ui-table__sub">' + p.email + '</span></td>' +
+      '<td data-col="role"><span class="ui-tag">' + p.role + '</span></td>' +
+      '<td class="ui-table__num" data-col="projects">' + p.projects + '</td></tr>';
+  }
+  function log(id, text) { document.getElementById(id).textContent = text; }
+
+  function start() {
+    var all = build();
+    var client = document.getElementById("dt-client");
+    var server = document.getElementById("dt-server");
+
+    function load(list) { Armatura.datatable.setRows(client, list.map(fullRow).join("")); }
+    load(all);
+    ["select", "bulk", "open", "sort", "search", "page"].forEach(function (n) {
+      client.addEventListener("ui-datatable:" + n, function (e) {
+        var d = e.detail || {};
+        var txt = n === "open" ? d.key : JSON.stringify(d.keys || d);
+        log("dt-out", "ui-datatable:" + n + " " + txt);
+      });
+    });
+    client.addEventListener("ui-datatable:bulk", function (e) {
+      if (e.detail.action !== "remove") return;
+      var gone = {};
+      e.detail.keys.forEach(function (k) { gone[k] = 1; });
+      all = all.filter(function (p) { return !gone[p.key]; });
+      Armatura.datatable.clearSelection(client);
+      load(all);
+      log("dt-out", "삭제한 뒤 " + all.length + "명 남았습니다.");
+    });
+    client.addEventListener("ui-menu:select", function (e) {
+      if (e.target.hasAttribute("data-dt-columns")) return;
+      var tr = e.target.closest("tr");
+      log("dt-out", "행 동작 " + e.detail.value + " — " + (tr ? tr.getAttribute("data-key") : ""));
+    });
+    document.getElementById("dt-invite").addEventListener("click", function () { log("dt-out", "팀원 초대 단추를 눌렀습니다."); });
+
+    /* 가짜 서버: 정렬·검색·쪽 상태를 들고 있다가 600ms 뒤 결과를 돌려준다 */
+    var q = { key: "", dir: "none", q: "", page: 1, size: 5 };
+    function fetchRows() {
+      Armatura.datatable.setLoading(server, true);
+      log("dt-out-s", "요청 " + JSON.stringify(q));
+      setTimeout(function () {
+        var list = all.filter(function (p) { return !q.q || (p.name + p.email).indexOf(q.q) >= 0; });
+        if (q.key && q.dir !== "none") {
+          var s = q.dir === "asc" ? 1 : -1;
+          list = list.slice().sort(function (a, b) {
+            var r = q.key === "name" ? a.name.localeCompare(b.name, "ko") : a.projects - b.projects;
+            return r * s;
+          });
+        }
+        var rows = list.slice((q.page - 1) * q.size, q.page * q.size);
+        Armatura.datatable.setRows(server, rows.map(serverRow).join(""), { total: list.length, page: q.page });
+        log("dt-out-s", "응답 " + rows.length + "행 / 전체 " + list.length + "건");
+      }, 600);
+    }
+    server.addEventListener("ui-datatable:sort", function (e) { q.key = e.detail.key; q.dir = e.detail.dir; q.page = 1; fetchRows(); });
+    server.addEventListener("ui-datatable:search", function (e) { q.q = e.detail.q; q.page = 1; fetchRows(); });
+    server.addEventListener("ui-datatable:page", function (e) { q.page = e.detail.page; q.size = e.detail.size; fetchRows(); });
+    fetchRows();
+  }
+  if (window.Armatura) start(); else window.addEventListener("load", start);
+})();
+</script>
+</body>
+</html>

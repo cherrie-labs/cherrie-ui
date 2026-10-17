@@ -1,6 +1,6 @@
 /* Field — 제출 시 빈 필수 칸에 오류 문장과 흔들림. */
 (function () {
-  var ALERT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>';
+  var ALERT = '<i class="ui-icon" data-icon="warning-circle"></i>';
 
   function errorBox(input) {
     var field = input.closest(".ui-field");

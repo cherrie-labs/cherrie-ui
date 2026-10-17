@@ -11,13 +11,13 @@
 ```html
 <div class="ui-toast-region">
   <div class="ui-toast ui-toast--danger" role="alert">
-    <svg …aria-hidden="true">…</svg>
+    <i class="ui-icon" data-icon="warning-circle"></i>
     <div class="ui-toast__body">
       <div class="ui-toast__title">메시지를 보내지 못했습니다</div>
       <div class="ui-toast__text">연결을 확인한 뒤 다시 시도해 주세요.</div>
       <button type="button" class="ui-toast__action">되돌리기</button>
     </div>
-    <button type="button" class="ui-toast__close" aria-label="닫기"><svg …/></button>
+    <button type="button" class="ui-toast__close" aria-label="닫기"><i class="ui-icon" data-icon="x"></i></button>
   </div>
 </div>
 ```

@@ -10,7 +10,7 @@
 
 ```html
 <section class="ui-empty">
-  <div class="ui-empty__mark"><svg …aria-hidden="true">…</svg></div>
+  <div class="ui-empty__mark"><i class="ui-icon" data-icon="tray"></i></div>
   <h3 class="ui-empty__title">아직 프로젝트가 없습니다</h3>
   <p class="ui-empty__text">프로젝트를 만들면 작업과 파일을 한곳에 모아 볼 수 있습니다.</p>
   <div class="ui-empty__actions"><button class="ui-btn ui-btn--primary">새 프로젝트</button></div>

@@ -1,6 +1,6 @@
 (function () {
-  var CHEV_L = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>';
-  var CHEV_R = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
+  var CHEV_L = '<i class="ui-icon" data-icon="caret-left"></i>';
+  var CHEV_R = '<i class="ui-icon" data-icon="caret-right"></i>';
 
   function num(v, d) { var n = parseInt(v, 10); return isNaN(n) ? d : n; }
   function clamp(n, lo, hi) { return Math.min(hi, Math.max(lo, n)); }

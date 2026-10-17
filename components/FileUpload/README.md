@@ -11,7 +11,7 @@
 <div class="ui-upload" data-ui="upload" data-max-size="10485760">
   <label class="ui-upload__drop">
     <input class="ui-upload__input" type="file" multiple>
-    <svg class="ui-upload__icon" …></svg>
+    <i class="ui-icon ui-upload__icon" data-icon="upload-simple"></i>
     <span class="ui-upload__title">파일을 끌어다 놓거나 고르세요</span>
     <span class="ui-upload__hint">PNG, JPG, PDF · 파일당 최대 10MB</span>
   </label>

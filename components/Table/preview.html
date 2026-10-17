@@ -1,4 +1,4 @@
-<!-- @dsCard group="Layout" height=420 -->
+<!-- @dsCard group="Layout" height=1180 -->
 <!doctype html>
 <html lang="ko">
 <head>
@@ -8,52 +8,215 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-stack { display: grid; gap: var(--space-24); }
-  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); }
-  .pv-col { display: grid; gap: var(--space-16); max-width: var(--bp-sm); }
+  .pv-stack { display: grid; gap: var(--space-32); }
   .pv-pad { text-align: left; padding: var(--space-8) var(--space-16); margin: 0; }
-  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-8); }
+  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); }
+  .pv-set { display: grid; gap: var(--space-8); }
+  .pv-narrow { max-width: 520px; }
 </style>
 </head>
 <body class="ui-root">
+<div class="pv-stack">
+
+  <div class="pv-set">
+    <span class="pv-cap">기본 행 높이 — 셀 세로 12px</span>
 <div class="ui-table-wrap">
   <table class="ui-table">
-    <caption class="pv-cap pv-pad">최근 주문 (이름순)</caption>
+    <caption class="pv-cap pv-pad">팀원 (이름순)</caption>
     <thead>
       <tr>
-        <th scope="col" aria-sort="ascending"><button type="button" class="ui-table__sort">이름 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button></th>
-        <th scope="col" aria-sort="none"><button type="button" class="ui-table__sort">상태 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="7 15 12 20 17 15"/><polyline points="7 9 12 4 17 9"/></svg></button></th>
-        <th scope="col" class="ui-table__num" aria-sort="none"><button type="button" class="ui-table__sort">금액 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="7 15 12 20 17 15"/><polyline points="7 9 12 4 17 9"/></svg></button></th>
-        <th scope="col">주문일</th>
+        <th scope="col" aria-sort="ascending"><button type="button" class="ui-table__sort">이름 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline class="ui-table__sort-up" points="7 9 12 4 17 9"/><polyline class="ui-table__sort-down" points="7 15 12 20 17 15"/></svg></button></th>
+        <th scope="col">상태</th>
+        <th scope="col" class="ui-table__num">프로젝트</th>
+        <th scope="col">마지막 접속</th>
       </tr>
     </thead>
     <tbody>
-      <tr class="ui-table__row--interactive" tabindex="0">
-        <td class="ui-table__primary">김하늘</td>
-        <td><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>완료</span></td>
-        <td class="ui-table__num">128,000</td>
-        <td>2026. 10. 17.</td>
-      </tr>
-      <tr class="ui-table__row--interactive" tabindex="0" aria-selected="true">
-        <td class="ui-table__primary">박서준</td>
-        <td><span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>결제 대기</span></td>
-        <td class="ui-table__num">54,500</td>
-        <td>2026. 10. 16.</td>
-      </tr>
-      <tr class="ui-table__row--interactive" tabindex="0">
-        <td class="ui-table__primary">이도윤</td>
-        <td><span class="ui-badge ui-badge--danger"><span class="ui-badge__dot"></span>실패</span></td>
-        <td class="ui-table__num">9,900</td>
-        <td>2026. 10. 15.</td>
-      </tr>
-      <tr>
-        <td class="ui-table__primary">최유진</td>
-        <td><span class="ui-badge"><span class="ui-badge__dot"></span>시작 전</span></td>
-        <td class="ui-table__num">1,284,000</td>
-        <td>3분 전</td>
-      </tr>
+        <tr><td class="ui-table__primary">김하늘</td><td><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>활성</span></td><td class="ui-table__num">12</td><td>10-17 09:12</td></tr>
+        <tr><td class="ui-table__primary">박서준</td><td><span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>초대 대기</span></td><td class="ui-table__num">3</td><td>10-16 18:40</td></tr>
+        <tr><td class="ui-table__primary">이도윤</td><td><span class="ui-badge ui-badge--danger"><span class="ui-badge__dot"></span>정지</span></td><td class="ui-table__num">0</td><td>10-15 16:46</td></tr>
+        <tr><td class="ui-table__primary">최유진</td><td><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>활성</span></td><td class="ui-table__num">27</td><td>10-17 08:03</td></tr>
     </tbody>
   </table>
 </div>
+  </div>
+
+  <div class="pv-set">
+    <span class="pv-cap">촘촘 <code>ui-table--compact</code> — 셀 세로 6px</span>
+<div class="ui-table-wrap">
+  <table class="ui-table ui-table--compact">
+    <caption class="pv-cap pv-pad">팀원 (촘촘)</caption>
+    <thead>
+      <tr>
+        <th scope="col" aria-sort="ascending"><button type="button" class="ui-table__sort">이름 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline class="ui-table__sort-up" points="7 9 12 4 17 9"/><polyline class="ui-table__sort-down" points="7 15 12 20 17 15"/></svg></button></th>
+        <th scope="col">상태</th>
+        <th scope="col" class="ui-table__num">프로젝트</th>
+        <th scope="col">마지막 접속</th>
+      </tr>
+    </thead>
+    <tbody>
+        <tr><td class="ui-table__primary">김하늘</td><td><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>활성</span></td><td class="ui-table__num">12</td><td>10-17 09:12</td></tr>
+        <tr><td class="ui-table__primary">박서준</td><td><span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>초대 대기</span></td><td class="ui-table__num">3</td><td>10-16 18:40</td></tr>
+        <tr><td class="ui-table__primary">이도윤</td><td><span class="ui-badge ui-badge--danger"><span class="ui-badge__dot"></span>정지</span></td><td class="ui-table__num">0</td><td>10-15 16:46</td></tr>
+        <tr><td class="ui-table__primary">최유진</td><td><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>활성</span></td><td class="ui-table__num">27</td><td>10-17 08:03</td></tr>
+    </tbody>
+  </table>
+</div>
+  </div>
+
+  <div class="pv-set">
+    <span class="pv-cap">넉넉 <code>ui-table--comfortable</code> — 셀 세로 16px</span>
+<div class="ui-table-wrap">
+  <table class="ui-table ui-table--comfortable">
+    <caption class="pv-cap pv-pad">팀원 (넉넉)</caption>
+    <thead>
+      <tr>
+        <th scope="col" aria-sort="ascending"><button type="button" class="ui-table__sort">이름 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline class="ui-table__sort-up" points="7 9 12 4 17 9"/><polyline class="ui-table__sort-down" points="7 15 12 20 17 15"/></svg></button></th>
+        <th scope="col">상태</th>
+        <th scope="col" class="ui-table__num">프로젝트</th>
+        <th scope="col">마지막 접속</th>
+      </tr>
+    </thead>
+    <tbody>
+        <tr><td class="ui-table__primary">김하늘</td><td><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>활성</span></td><td class="ui-table__num">12</td><td>10-17 09:12</td></tr>
+        <tr><td class="ui-table__primary">박서준</td><td><span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>초대 대기</span></td><td class="ui-table__num">3</td><td>10-16 18:40</td></tr>
+        <tr><td class="ui-table__primary">이도윤</td><td><span class="ui-badge ui-badge--danger"><span class="ui-badge__dot"></span>정지</span></td><td class="ui-table__num">0</td><td>10-15 16:46</td></tr>
+        <tr><td class="ui-table__primary">최유진</td><td><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>활성</span></td><td class="ui-table__num">27</td><td>10-17 08:03</td></tr>
+    </tbody>
+  </table>
+</div>
+  </div>
+
+  <div class="pv-set">
+    <span class="pv-cap">선택 열 · 펼침 · 보조 줄 · 말줄임 · 행 동작 — 체크하고 갈매기를 눌러 보세요</span>
+    <div class="ui-table-wrap">
+      <table class="ui-table" id="pv-rich">
+        <caption class="ui-sr-only">팀원 목록</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="ui-table__select"><label class="ui-check"><input type="checkbox" aria-label="이 쪽 전체 선택"><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></label></th>
+            <th scope="col"><span class="ui-sr-only">펼침</span></th>
+            <th scope="col">이름</th>
+            <th scope="col">상태</th>
+            <th scope="col">최근 활동</th>
+            <th scope="col" class="ui-table__actions"><span class="ui-sr-only">동작</span></th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr data-r>
+          <td class="ui-table__select"><label class="ui-check"><input type="checkbox" aria-label="김하늘 선택"><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></label></td>
+          <td><button type="button" class="ui-table__expand" aria-expanded="true" aria-controls="pv-detail-0" aria-label="자세히 보기"><i class="ui-icon" data-icon="caret-right"></i></button></td>
+          <td><span class="ui-table__primary">김하늘</span><span class="ui-table__sub">haneul.kim@example.com</span></td>
+          <td><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>활성</span></td>
+          <td><span class="ui-table__truncate" style="--_w:180px" title="김하늘님이 지난 분기 결제 흐름 개선 작업을 이어받았습니다">김하늘님이 지난 분기 결제 흐름 개선 작업을 이어받았습니다</span></td>
+          <td class="ui-table__actions"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" aria-label="김하늘 더보기"><i class="ui-icon" data-icon="dots-three-vertical"></i></button></td>
+        </tr>
+        <tr class="ui-table__detail" id="pv-detail-0"><td colspan="6">김하늘님은 12개 프로젝트에 참여하고 있고, 마지막으로 바꾼 설정은 알림 수신 방식입니다.</td></tr>
+        <tr data-r aria-selected="true">
+          <td class="ui-table__select"><label class="ui-check"><input type="checkbox" aria-label="박서준 선택" checked><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></label></td>
+          <td><button type="button" class="ui-table__expand" aria-expanded="false" aria-controls="pv-detail-1" aria-label="자세히 보기"><i class="ui-icon" data-icon="caret-right"></i></button></td>
+          <td><span class="ui-table__primary">박서준</span><span class="ui-table__sub">seojun.park@example.com</span></td>
+          <td><span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>초대 대기</span></td>
+          <td><span class="ui-table__truncate" style="--_w:180px" title="박서준님이 지난 분기 결제 흐름 개선 작업을 이어받았습니다">박서준님이 지난 분기 결제 흐름 개선 작업을 이어받았습니다</span></td>
+          <td class="ui-table__actions"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" aria-label="박서준 더보기"><i class="ui-icon" data-icon="dots-three-vertical"></i></button></td>
+        </tr>
+        <tr class="ui-table__detail" id="pv-detail-1" hidden><td colspan="6">박서준님은 3개 프로젝트에 참여하고 있고, 마지막으로 바꾼 설정은 알림 수신 방식입니다.</td></tr>
+        <tr data-r>
+          <td class="ui-table__select"><label class="ui-check"><input type="checkbox" aria-label="이도윤 선택"><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></label></td>
+          <td><button type="button" class="ui-table__expand" aria-expanded="false" aria-controls="pv-detail-2" aria-label="자세히 보기"><i class="ui-icon" data-icon="caret-right"></i></button></td>
+          <td><span class="ui-table__primary">이도윤</span><span class="ui-table__sub">doyun.lee@example.com</span></td>
+          <td><span class="ui-badge ui-badge--danger"><span class="ui-badge__dot"></span>정지</span></td>
+          <td><span class="ui-table__truncate" style="--_w:180px" title="이도윤님이 지난 분기 결제 흐름 개선 작업을 이어받았습니다">이도윤님이 지난 분기 결제 흐름 개선 작업을 이어받았습니다</span></td>
+          <td class="ui-table__actions"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" aria-label="이도윤 더보기"><i class="ui-icon" data-icon="dots-three-vertical"></i></button></td>
+        </tr>
+        <tr class="ui-table__detail" id="pv-detail-2" hidden><td colspan="6">이도윤님은 0개 프로젝트에 참여하고 있고, 마지막으로 바꾼 설정은 알림 수신 방식입니다.</td></tr>
+        <tr data-r>
+          <td class="ui-table__select"><label class="ui-check"><input type="checkbox" aria-label="최유진 선택"><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></label></td>
+          <td><button type="button" class="ui-table__expand" aria-expanded="false" aria-controls="pv-detail-3" aria-label="자세히 보기"><i class="ui-icon" data-icon="caret-right"></i></button></td>
+          <td><span class="ui-table__primary">최유진</span><span class="ui-table__sub">yujin.choi@example.com</span></td>
+          <td><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>활성</span></td>
+          <td><span class="ui-table__truncate" style="--_w:180px" title="최유진님이 지난 분기 결제 흐름 개선 작업을 이어받았습니다">최유진님이 지난 분기 결제 흐름 개선 작업을 이어받았습니다</span></td>
+          <td class="ui-table__actions"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" aria-label="최유진 더보기"><i class="ui-icon" data-icon="dots-three-vertical"></i></button></td>
+        </tr>
+        <tr class="ui-table__detail" id="pv-detail-3" hidden><td colspan="6">최유진님은 27개 프로젝트에 참여하고 있고, 마지막으로 바꾼 설정은 알림 수신 방식입니다.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="pv-set pv-narrow">
+    <span class="pv-cap">불러오는 중 — <code>tbody[aria-busy="true"]</code> 안 스켈레톤 행</span>
+    <div class="ui-table-wrap">
+      <table class="ui-table">
+        <caption class="ui-sr-only">불러오는 중인 표</caption>
+        <thead><tr><th scope="col">이름</th><th scope="col">상태</th><th scope="col" class="ui-table__num">프로젝트</th></tr></thead>
+        <tbody aria-busy="true">
+        <tr class="ui-table__loading" aria-hidden="true"><td><span class="ui-skeleton ui-skeleton--text"></span></td><td><span class="ui-skeleton ui-skeleton--text"></span></td><td class="ui-table__num"><span class="ui-skeleton ui-skeleton--text"></span></td></tr>
+        <tr class="ui-table__loading" aria-hidden="true"><td><span class="ui-skeleton ui-skeleton--text"></span></td><td><span class="ui-skeleton ui-skeleton--text"></span></td><td class="ui-table__num"><span class="ui-skeleton ui-skeleton--text"></span></td></tr>
+        <tr class="ui-table__loading" aria-hidden="true"><td><span class="ui-skeleton ui-skeleton--text"></span></td><td><span class="ui-skeleton ui-skeleton--text"></span></td><td class="ui-table__num"><span class="ui-skeleton ui-skeleton--text"></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="pv-set pv-narrow">
+    <span class="pv-cap">빈 상태 — <code>tr.ui-table__empty</code></span>
+    <div class="ui-table-wrap">
+      <table class="ui-table">
+        <caption class="ui-sr-only">빈 표</caption>
+        <thead><tr><th scope="col">이름</th><th scope="col">상태</th><th scope="col" class="ui-table__num">프로젝트</th></tr></thead>
+        <tbody>
+          <tr class="ui-table__empty"><td colspan="3">
+            <div class="ui-empty ui-empty--compact">
+              <span class="ui-empty__mark"><i class="ui-icon" data-icon="magnifying-glass"></i></span>
+              <p class="ui-empty__title">‘하늘’과 맞는 팀원이 없습니다</p>
+              <p class="ui-empty__text">철자를 확인하거나 다른 낱말로 찾아 보세요.</p>
+              <div class="ui-empty__actions"><button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">검색 지우기</button></div>
+            </div>
+          </td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="pv-set">
+    <span class="pv-cap">넓은 표 — 첫 열 고정(<code>ui-table__sticky</code>), 가로·세로로 밀어 보세요</span>
+    <div class="ui-table-wrap ui-table-wrap--scroll" style="--_max:200px">
+      <table class="ui-table" style="min-width: 1100px">
+        <caption class="ui-sr-only">팀원 상세</caption>
+        <thead><tr><th scope="col" class="ui-table__sticky">이름</th><th scope="col">이메일</th><th scope="col">역할</th><th scope="col">부서</th><th scope="col">위치</th><th scope="col">입사일</th><th scope="col">마지막 접속</th><th scope="col">프로젝트</th><th scope="col">비고</th></tr></thead>
+        <tbody>
+        <tr><td class="ui-table__sticky ui-table__primary">김하늘</td><td>haneul.kim@example.com</td><td>편집자</td><td>제품 디자인</td><td>서울</td><td>2024-03-04</td><td>10-17 09:12</td><td class="ui-table__num">12</td><td>온보딩 문서를 함께 검토하는 중입니다</td></tr>
+        <tr><td class="ui-table__sticky ui-table__primary">박서준</td><td>seojun.park@example.com</td><td>편집자</td><td>제품 디자인</td><td>서울</td><td>2024-03-04</td><td>10-16 18:40</td><td class="ui-table__num">3</td><td>온보딩 문서를 함께 검토하는 중입니다</td></tr>
+        <tr><td class="ui-table__sticky ui-table__primary">이도윤</td><td>doyun.lee@example.com</td><td>편집자</td><td>제품 디자인</td><td>서울</td><td>2024-03-04</td><td>10-15 16:46</td><td class="ui-table__num">0</td><td>온보딩 문서를 함께 검토하는 중입니다</td></tr>
+        <tr><td class="ui-table__sticky ui-table__primary">최유진</td><td>yujin.choi@example.com</td><td>편집자</td><td>제품 디자인</td><td>서울</td><td>2024-03-04</td><td>10-17 08:03</td><td class="ui-table__num">27</td><td>온보딩 문서를 함께 검토하는 중입니다</td></tr>
+        <tr><td class="ui-table__sticky ui-table__primary">김하늘</td><td>haneul.kim@example.com</td><td>편집자</td><td>제품 디자인</td><td>서울</td><td>2024-03-04</td><td>10-17 09:12</td><td class="ui-table__num">12</td><td>온보딩 문서를 함께 검토하는 중입니다</td></tr>
+        <tr><td class="ui-table__sticky ui-table__primary">박서준</td><td>seojun.park@example.com</td><td>편집자</td><td>제품 디자인</td><td>서울</td><td>2024-03-04</td><td>10-16 18:40</td><td class="ui-table__num">3</td><td>온보딩 문서를 함께 검토하는 중입니다</td></tr>
+        <tr><td class="ui-table__sticky ui-table__primary">이도윤</td><td>doyun.lee@example.com</td><td>편집자</td><td>제품 디자인</td><td>서울</td><td>2024-03-04</td><td>10-15 16:46</td><td class="ui-table__num">0</td><td>온보딩 문서를 함께 검토하는 중입니다</td></tr>
+        <tr><td class="ui-table__sticky ui-table__primary">최유진</td><td>yujin.choi@example.com</td><td>편집자</td><td>제품 디자인</td><td>서울</td><td>2024-03-04</td><td>10-17 08:03</td><td class="ui-table__num">27</td><td>온보딩 문서를 함께 검토하는 중입니다</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+<script>
+  /* 시연: 체크하면 행이 선택되고, 갈매기는 상세 행을 접고 폅니다 */
+  (function () {
+    var t = document.getElementById("pv-rich");
+    t.addEventListener("change", function (e) {
+      var tr = e.target.closest("tbody tr");
+      if (tr) { if (e.target.checked) tr.setAttribute("aria-selected", "true"); else tr.removeAttribute("aria-selected"); }
+    });
+    t.addEventListener("click", function (e) {
+      var b = e.target.closest(".ui-table__expand");
+      if (!b) return;
+      var open = b.getAttribute("aria-expanded") !== "true";
+      b.setAttribute("aria-expanded", open ? "true" : "false");
+      var d = document.getElementById(b.getAttribute("aria-controls"));
+      if (d) d.hidden = !open;
+    });
+  })();
+</script>
 </body>
 </html>

@@ -14,7 +14,7 @@
   <input class="ui-input" id="email" type="email"
          aria-invalid="true" aria-describedby="email-err">
   <div class="ui-field__error" id="email-err">
-    <svg viewBox="0 0 24 24" aria-hidden="true">…</svg>
+    <i class="ui-icon" data-icon="warning-circle"></i>
     <span>올바른 이메일 주소를 입력해 주세요.</span>
   </div>
 </div>

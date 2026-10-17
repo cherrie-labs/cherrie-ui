@@ -18,7 +18,7 @@
 </button>
 
 <button type="button" class="ui-btn ui-btn--secondary ui-btn--icon" aria-label="검색">
-  <svg viewBox="0 0 24 24" aria-hidden="true">…</svg>
+  <i class="ui-icon" data-icon="magnifying-glass"></i>
 </button>
 ```
 

@@ -15,12 +15,12 @@
     <p class="ui-sidebar__group-title">작업 공간</p>
     <ul class="ui-sidebar__list">
       <li><a class="ui-sidebar__item" href="/" aria-current="page">
-        <svg>…</svg><span class="ui-sidebar__label">홈</span>
+        <i class="ui-icon" data-icon="house" data-weight="fill"></i><span class="ui-sidebar__label">홈</span>
         <span class="ui-badge ui-badge--count">5</span></a></li>
       <li>
         <button type="button" class="ui-sidebar__item" aria-expanded="false" aria-controls="sb-sub">
-          <svg>…</svg><span class="ui-sidebar__label">프로젝트</span>
-          <span class="ui-sidebar__chevron" aria-hidden="true"><svg>…</svg></span></button>
+          <i class="ui-icon" data-icon="folder"></i><span class="ui-sidebar__label">프로젝트</span>
+          <span class="ui-sidebar__chevron" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span></button>
         <ul class="ui-sidebar__sub" id="sb-sub" hidden>
           <li><a class="ui-sidebar__sublink" href="/p/1">웹사이트 개편</a></li>
         </ul>

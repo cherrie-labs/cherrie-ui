@@ -10,7 +10,7 @@
 
 ```html
 <div class="ui-alert ui-alert--danger" role="alert">
-  <svg …aria-hidden="true">…</svg>
+  <i class="ui-icon" data-icon="warning-circle"></i>
   <div class="ui-alert__body">
     <div class="ui-alert__title">파일을 올리지 못했습니다</div>
     <div class="ui-alert__text">10MB 이하인지 확인한 뒤 다시 올려 주세요.</div>

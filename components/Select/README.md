@@ -16,7 +16,7 @@
       <option>관리자</option>
       <option selected>편집자</option>
     </select>
-    <svg viewBox="0 0 24 24" aria-hidden="true">…chevron…</svg>
+    <i class="ui-icon" data-icon="caret-down"></i>
   </div>
 </div>
 ```
