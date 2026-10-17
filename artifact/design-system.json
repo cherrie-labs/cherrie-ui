@@ -17,8 +17,8 @@
   },
   "lastChange": {
     "by": "김영준",
-    "at": "2026-10-17T08:11:25Z",
+    "at": "2026-10-17T09:12:23Z",
     "via": "Claude Code",
-    "note": "Chart 컴포넌트·검증된 차트 팔레트·큰 수 줄임(format.compact)"
+    "note": "컴포넌트 목록 카드에 썸네일"
   }
 }
