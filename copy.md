@@ -142,6 +142,8 @@
 | 비율 | 25.6% | `format.percent(0.256, { decimals: 1 })` |
 | 금액 | 24,000원 | `format.currency(n, "KRW")` |
 | 파일 크기 | 10MB · 1.5KB | `format.bytes(n)` |
+| 큰 수 줄여 쓰기(한국어) | 1.2만 · 3.5억 · 1.5조 | `format.compact(n)` — 한국어 로캘 기본 |
+| 큰 수 줄여 쓰기(영어) | 1.2K · 10.0K · 2.5M · 3.2B | `format.compact(n, { locale: "en" })`, 한국어 화면에서도 K·M 이 낫다면 `{ style: "latin" }` |
 | 걸린 시간 | 1시간 5분 | `format.duration(ms)` |
 | 값 없음 | — | 함수가 돌려준다 |
 

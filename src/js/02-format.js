@@ -140,8 +140,42 @@
     return out.length ? out.join(" ") : "0초";
   }
 
+
+  /* 큰 수를 줄여 쓴다. 영어 1,234 → 1.2K · 10,000 → 10.0K · 2,500,000 → 2.5M (K·M·B·T)
+     한국어 12,345 → 1.2만 · 350,000,000 → 3.5억 (만·억·조·경)
+     o.locale: 기본은 setLocale 값. o.style: "auto"(로캘 따라) | "latin"(늘 K·M) | "korean"(늘 만·억)
+     o.decimals: 기본 1. o.trim: true 면 끝의 .0 을 뗀다(10.0K → 10K).
+     단위보다 작은 수(영어 1,000 미만·한국어 1만 미만)는 줄이지 않고 천 단위 쉼표로 쓴다. */
+  var LATIN_UNITS = [[1e12, "T"], [1e9, "B"], [1e6, "M"], [1e3, "K"]];
+  var KOREAN_UNITS = [[1e16, "경"], [1e12, "조"], [1e8, "억"], [1e4, "만"]];
+
+  function compact(n, o) {
+    o = o || {};
+    var x = num(n);
+    if (x === null) return DASH;
+    var loc = o.locale || locale;
+    var style = o.style || "auto";
+    var korean = style === "korean" || (style === "auto" && /^ko/i.test(loc));
+    var units = korean ? KOREAN_UNITS : LATIN_UNITS;
+    var d = o.decimals === undefined ? 1 : Math.max(0, Math.min(3, Math.floor(o.decimals)));
+    var sign = x < 0 ? "-" : "";
+    var a = Math.abs(x);
+    var fmt = new Intl.NumberFormat(korean ? "ko-KR" : "en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+    for (var i = 0; i < units.length; i++) {
+      var size = units[i][0];
+      if (a < size) continue;
+      var v = Math.round(a / size * Math.pow(10, d)) / Math.pow(10, d);
+      // 반올림해서 다음 단위에 닿으면(999,950 → 1000.0K) 한 단위 올린다
+      if (i > 0 && v * size >= units[i - 1][0]) { size = units[i - 1][0]; v = Math.round(a / size * Math.pow(10, d)) / Math.pow(10, d); i = i - 1; }
+      var text = fmt.format(v);
+      if (o.trim) text = text.replace(/\.0+$/, "");
+      return sign + text + units[i][1];
+    }
+    return sign + new Intl.NumberFormat(korean ? "ko-KR" : "en-US").format(Math.round(a));
+  }
+
   Armatura.format = {
     date: date, relative: relative, number: number, percent: percent,
-    currency: currency, bytes: bytes, duration: duration, setLocale: setLocale
+    currency: currency, bytes: bytes, duration: duration, compact: compact, setLocale: setLocale
   };
 })();

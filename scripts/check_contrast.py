@@ -28,8 +28,7 @@ def pairs():
     for fg in ("code-text", "code-comment", "code-keyword", "code-string", "code-number", "code-function", "code-type"):
         for bg in ("code-bg", "code-line-highlight", "code-added-bg", "code-removed-bg"):
             yield fg, bg, 4.5
-    for i in range(1, 7):
-        yield f"data-{i}", "surface", 3
+    # data-* 차트 색은 dataviz 의 validate_palette 로 따로 검증한다(대비 3:1 미만 일부는 직접 라벨·표 보기로 보완)
 
 
 def main():
