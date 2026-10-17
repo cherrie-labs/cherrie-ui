@@ -1,0 +1,59 @@
+검색되는 선택 상자. 입력 칸에 글자를 치면 목록이 걸러지고, 하나를 골라 폼 값으로 담는다.
+
+## 언제 쓰나
+
+- 고를 것이 열 개를 넘어 `Select`로는 찾기 어려울 때 쓴다(나라·도시·담당자).
+- 서버에서 검색해야 하는 긴 목록도 같은 칸으로 쓴다(`data-async`).
+- 열 개 이하이거나 모바일 기본 선택창이 낫다면 `Select`를 쓴다. 여러 개를 고르면 `MultiSelect`, 자유 입력이면 `TagInput`이다.
+
+## 마크업
+
+```html
+<div class="ui-field">
+  <label class="ui-field__label" for="country">나라</label>
+  <div class="ui-combobox" data-ui="combobox" data-name="country">
+    <div class="ui-combobox__control">
+      <input class="ui-combobox__input" id="country" type="text" placeholder="나라 이름을 검색합니다">
+    </div>
+    <select class="ui-combobox__source" hidden>
+      <option value="kr" selected>대한민국</option>
+      <optgroup label="유럽"><option value="fr" data-meta="프랑스어">프랑스</option></optgroup>
+    </select>
+  </div>
+</div>
+```
+
+- 옵션 원천은 `option`·`optgroup`이다. `data-icon`은 아이콘 이름, `data-meta`는 오른쪽 보조 글자, `disabled`는 꺼진 항목이다. 스크립트에서는 옵션 배열(`{ value, label, icon, meta, group, disabled }`)을 줘도 된다.
+- 지우기·열기 단추와 숨은 `input`(폼 값)은 스크립트가 만든다. `data-name`(또는 칸의 `name`)이 폼 이름이 된다.
+
+## 행동
+
+- `data-async`: 거르지 않고 `ui-combobox:query`(`detail.q`)를 보낸다. 받은 쪽이 결과를 구해 `Armatura.combobox.setOptions(el, options)`를 부르면 목록이 바뀐다. 그동안 목록에 스피너 행이 뜬다. 입력 뒤 150ms(`data-debounce`)를 기다린다.
+- `data-creatable`: 일치하는 항목이 없으면 「“검색어” 새로 만들기」 행이 붙는다. `ui-combobox:create`(취소 가능)를 거쳐 새 항목이 선택된다.
+- 선택하면 `ui-combobox:select`(`detail.value·label·option·created`)가 나가고, 숨은 칸에서 `change`가 난다.
+- 명령형: `setOptions`·`setLoading`·`setValue(el, value, label)`·`getValue`·`open`·`close`·`clear`.
+- 키보드: ↓·↑ 열고 옮김, Enter 고름, Esc 닫음(한 번 더 누르면 친 글자를 되돌림), Home·End는 목록이 열려 활성 항목이 있을 때 처음·끝으로(그 밖에는 글자 칸 커서). 활성 항목은 `aria-activedescendant`로 알린다. 포커스는 늘 입력 칸에 있다.
+- 칸을 비우면 선택이 풀린다. 칸을 떠날 때 목록에서 고르지 않은 글자는 마지막 선택으로 되돌아간다.
+- 검색은 포함 검색이다. 한글 초성 검색은 하지 않는다.
+
+## 움직임
+
+목록은 `Menu`와 같다. 열림 `duration-fast`·`scale-medium`→1, 닫힘 `duration-quick`·1→`scale-tiny`, 곡선 `ease-smooth-out`. 열기 화살표는 `duration-quick`으로 돈다.
+
+## 소비자가 주는 것
+
+- 이름표(`label`)와 `id`. 도움말·오류는 `aria-describedby`로 잇는다.
+- 옵션 목록, 비동기면 `query` 처리와 `setOptions` 호출. 늦게 온 옛 답은 소비자가 `q`를 비교해 버린다.
+- 오류는 입력 칸에 `aria-invalid="true"`, 꺼짐은 `disabled`, 읽기 전용은 `readonly`.
+- 「결과 없음」 문구가 다르면 `data-empty`, 로딩 문구는 `data-loading-text`.
+
+## 해야 할 것
+
+- 목록에 없는 값을 받으려면 `data-creatable`을 켜고 새 항목의 저장은 소비자가 맡는다.
+- 항목 이름은 고르는 사람이 아는 말로 쓴다. 보조 글자는 짧게 둔다.
+
+## 하지 말 것
+
+- 열 개 이하의 고정 목록에 쓰지 않는다. `Select`가 더 빠르다.
+- 입력 칸 대신 `div`로 흉내 내지 않는다. 낭독기가 `combobox`로 읽을 수 있어야 한다.
+- 비동기에서 로딩 중에 옛 목록을 계속 보이지 않는다. 스피너 행으로 바꾼다.

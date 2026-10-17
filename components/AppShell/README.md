@@ -1,0 +1,56 @@
+사이드바·상단 막대·본문·오른쪽 상세 패널로 이루어진 앱 바깥 틀이다. 스크롤은 본문만 한다.
+
+## 언제 쓰나
+
+- 로그인한 뒤의 업무 화면 전체 틀에 쓴다. 공개 페이지는 `TopNav`를 쓴다.
+- 폭에 따라 사이드바가 고정 → 아이콘만 → 서랍으로 바뀐다. 기준은 화면이 아니라 `ui-app-shell` 상자의 폭이다.
+
+## 마크업
+
+```html
+<div class="ui-app-shell ui-app-shell--rail" data-ui="app-shell">
+  <a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
+  <div class="ui-app-shell__grid">
+    <div class="ui-app-shell__side"><nav class="ui-sidebar" data-ui="sidebar" data-select aria-label="주 메뉴">…</nav></div>
+    <header class="ui-app-shell__top">
+      <button class="ui-btn ui-btn--ghost ui-btn--icon ui-app-shell__menu" data-ui-open="drawer" aria-label="메뉴 열기">…</button>
+      <h1 class="ui-app-shell__title">홈</h1><div class="ui-app-shell__spacer"></div>
+      <div class="ui-app-shell__actions">…</div>
+    </header>
+    <main class="ui-app-shell__main" id="main" tabindex="-1">…</main>
+    <aside class="ui-app-shell__detail" id="detail" aria-label="상세" hidden>…</aside>
+  </div>
+  <div class="ui-overlay ui-overlay--drawer ui-app-shell__drawer" id="drawer" data-ui="drawer" hidden>
+    <section class="ui-drawer ui-drawer--left" aria-label="주 메뉴">…<nav class="ui-sidebar" data-ui="sidebar" data-select>…</nav></section>
+  </div>
+</div>
+```
+
+- 1024px 이상: 사이드바 240px 고정. 상세 패널은 오른쪽 320px 열이다.
+- 768px 이상 1024px 미만: 기본은 같은 사이드바. `ui-app-shell--rail`이면 64px 아이콘 막대가 되고, 글자는 화면 낭독기용으로만 남는다. 상세 패널은 본문 위에 뜬다.
+- 768px 미만: 사이드바가 숨고 `__menu` 단추가 `Drawer`를 연다.
+- 높이는 부모가 준다. 앱에서는 `height: 100dvh`인 부모 안에 둔다.
+
+## 행동
+
+- 사이드바 두 벌(데스크톱·서랍)의 선택 항목을 맞춘다. 서랍에서 고르면 서랍이 닫힌다.
+- 단추 `data-ui-toggle="상세 id"`가 상세 패널을 열고 닫고 `aria-expanded`를 맞춘다. 패널 안 `[data-ui-close]`도 닫는다. `Armatura.appShell.toggleDetail(id)`.
+- 서랍은 `Drawer`의 규약 그대로다(Esc, 포커스 가두기와 복귀).
+
+## 움직임
+
+서랍은 `Drawer`와 같다. 열림 `duration-slow`, 닫힘 `duration-medium`, `blur-small`. 건너뛰기 링크는 `duration-quick`으로 나타난다.
+
+## 소비자가 주는 것
+
+- 사이드바 항목, 상단 막대 내용, 본문, 상세 내용. 사이드바 항목은 서랍에 같은 순서로 한 벌 더 둔다.
+
+## 해야 할 것
+
+- landmark를 지킨다: `nav`·`header`·`main`·`aside`. 건너뛰기 링크가 `main`을 가리키게 한다.
+- 본문 안쪽 폭은 `Container`나 자체 레이아웃이 정한다.
+
+## 하지 말 것
+
+- 본문 말고 `body`가 스크롤하게 하지 않는다.
+- 서랍 안 사이드바에 데스크톱과 다른 항목을 두지 않는다.

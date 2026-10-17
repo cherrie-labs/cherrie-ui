@@ -1,0 +1,136 @@
+<!-- @dsCard group="Content" height=900 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Markdown — preview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/highlight.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<style>
+body { margin: 0; padding: var(--space-16); background: var(--bg); }
+.pv-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-16); align-items: start; }
+.pv-pane { display: grid; gap: var(--space-8); min-width: 0; }
+.pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); }
+.pv-src { width: 100%; height: 820px; resize: vertical; }
+.pv-out { padding: var(--space-16) var(--space-24); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); height: 820px; overflow: auto; }
+@media (max-width: 767px) {
+  .pv-split { grid-template-columns: minmax(0, 1fr); }
+  .pv-src { height: 320px; }
+  .pv-out { height: auto; }
+}
+</style>
+</head>
+<body class="ui-root">
+<div class="pv-split">
+  <div class="pv-pane">
+    <label class="pv-cap" for="pv-src">마크다운 — 고치면 오른쪽이 바로 바뀝니다</label>
+    <textarea id="pv-src" class="ui-input pv-src" spellcheck="false"></textarea>
+  </div>
+  <div class="pv-pane">
+    <div class="pv-cap">미리보기</div>
+    <div id="pv-out" class="pv-out" aria-live="polite"><div id="pv-prose"></div></div>
+  </div>
+</div>
+
+<script id="pv-sample" type="text/plain">
+# 배포 점검표
+
+새 버전을 내보내기 전에 **세 가지**를 확인합니다. 자세한 절차는 [운영 문서](#절차)를 봅니다.<sup id="fnref1"><a href="#fn1">1</a></sup>
+
+## 해야 할 일
+
+- [x] 변경 내용을 `CHANGELOG.md` 에 적는다
+- [x] 테스트를 모두 통과시킨다
+- [ ] 배포 알림을 보낸다
+  - 알림은 오전 10시 이후에 보낸다
+
+1. 브랜치를 합친다
+2. 태그를 만든다
+3. 배포 단추를 누른다
+
+> 되돌릴 수 없는 작업은 두 사람이 함께 확인합니다.
+
+## 단계별 소요 시간
+
+| 단계 | 담당 | 소요 시간 |
+| --- | :---: | ---: |
+| 빌드 | 자동 | 4분 |
+| 시험 | 자동 | 12분 |
+| 승인 | 검토자 | 30분 |
+
+## 명령
+
+배포는 <kbd>Ctrl</kbd> + <kbd>K</kbd> 로 명령 창을 연 뒤 실행합니다. 설정이 맞으면 <mark>초록색 표시</mark>가 나옵니다.
+
+```bash
+git tag v1.4.0
+git push origin v1.4.0
+```
+
+```js
+const version = "1.4.0";
+console.log(`배포 ${version} 시작`);
+```
+
+## 흐름
+
+```mermaid
+flowchart LR
+  A[코드 합치기] --> B{시험 통과?}
+  B -- 예 --> C[배포]
+  B -- 아니요 --> D[수정]
+  D --> A
+```
+
+---
+
+{{IMG}}
+
+<details>
+<summary>실패했을 때</summary>
+
+직전 버전으로 되돌리고, 원인을 기록한 뒤 다시 시도합니다.
+
+</details>
+
+### 절차
+
+운영 문서는 팀 위키에 있습니다.
+
+<ol class="footnotes"><li id="fn1">배포 권한이 있는 사람만 단추를 누를 수 있습니다.</li></ol>
+</script>
+
+<script>
+window.addEventListener("load", function () {
+  var src = document.getElementById("pv-src");
+  var out = document.getElementById("pv-prose");
+  var timer = 0;
+
+  /* 이미지 예시 — 외부 파일 없이, 현재 테마 색으로 그린 data URI */
+  function sampleImage() {
+    var cs = getComputedStyle(document.body);
+    var probe = document.createElement("i");
+    document.body.appendChild(probe);
+    function c(t) { probe.style.color = "var(--" + t + ")"; return getComputedStyle(probe).color; }
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="160" viewBox="0 0 600 160">' +
+      '<rect width="600" height="160" fill="' + c("surface-sunken") + '"/>' +
+      '<rect x="40" y="40" width="160" height="80" rx="10" fill="' + c("accent-soft") + '" stroke="' + c("accent") + '"/>' +
+      '<rect x="220" y="40" width="160" height="80" rx="10" fill="' + c("success-soft") + '" stroke="' + c("success") + '"/>' +
+      '<rect x="400" y="40" width="160" height="80" rx="10" fill="' + c("warning-soft") + '" stroke="' + c("warning") + '"/></svg>';
+    probe.remove();
+    var url = "data:image/svg+xml," + encodeURIComponent(svg).replace(/\(/g, "%28").replace(/\)/g, "%29");
+    return '![배포 세 단계를 색으로 나눈 그림](' + url + ' "그림 1. 빌드·시험·승인 단계")';
+  }
+
+  src.value = document.getElementById("pv-sample").textContent.replace(/^\n+/, "").replace("{{IMG}}", sampleImage());
+
+  function draw() { Armatura.markdown.render(out, src.value); }
+  src.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(draw, 150); });
+  draw();
+});
+</script>
+</body>
+</html>

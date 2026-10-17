@@ -1,0 +1,96 @@
+<!-- @dsCard group="Navigation" height=720 -->
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>TopNav — preview</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  body { margin: 0; padding: var(--space-16); background: var(--bg); }
+  .pv-page { display: grid; gap: var(--space-12); }
+  .pv-bar { display: flex; flex-wrap: wrap; gap: var(--space-8); align-items: center; }
+  .pv-cap { margin: 0; font: 500 12px/16px var(--font-sans); color: var(--text-3); }
+  .pv-bar .ui-btn[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); }
+  .pv-device { position: relative; width: 100%; max-width: 100%; height: 480px; border: 1px solid var(--border-strong); border-radius: var(--radius-lg); overflow: hidden; container-type: inline-size; contain: layout; }
+  .pv-scroll { height: 100%; overflow-y: auto; background: var(--bg); }
+  .pv-body { display: grid; gap: var(--space-16); padding: var(--space-24) var(--space-16); }
+  .pv-body h1 { margin: 0; font: 600 24px/32px var(--font-display); letter-spacing: -0.02em; color: var(--text); }
+  .pv-body p { margin: 0; font: 400 15px/24px var(--font-sans); color: var(--text-2); max-width: var(--prose-max); }
+  .pv-sk { height: 96px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+</style></head>
+<body class="ui-root">
+<div class="pv-page">
+  <div class="pv-bar" role="group" aria-label="미리보기 폭">
+    <p class="pv-cap">눌러 보기 — 폭, 아래로 스크롤하면 그림자가 생긴다</p>
+    <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-w="100%" aria-pressed="true">넓게</button>
+    <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-w="390px" aria-pressed="false">휴대폰(메뉴 단추)</button>
+  </div>
+  <div class="pv-device" id="tn-device">
+    <div class="pv-scroll">
+      <header class="ui-top-nav" data-ui="top-nav">
+        <div class="ui-top-nav__inner">
+          <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-top-nav__toggle" data-ui-open="tn-menu" aria-label="메뉴 열기" aria-haspopup="dialog" aria-expanded="false"><i class="ui-icon" data-icon="list"></i></button>
+          <a class="ui-top-nav__brand" href="#">서비스 이름</a>
+          <nav class="ui-top-nav__links" aria-label="주요 메뉴">
+            <a class="ui-top-nav__link" href="#" aria-current="page">홈</a>
+            <div class="ui-menu-anchor">
+              <button type="button" class="ui-top-nav__link" data-ui="menu" aria-controls="tn-m-prod">제품<i class="ui-icon" data-icon="caret-down"></i></button>
+              <div class="ui-menu" id="tn-m-prod" hidden>
+                <a class="ui-menu__item" role="menuitem" href="#" data-value="reports"><i class="ui-icon" data-icon="chart-bar"></i><span class="ui-menu__text">보고서</span></a>
+                <a class="ui-menu__item" role="menuitem" href="#" data-value="projects"><i class="ui-icon" data-icon="folder"></i><span class="ui-menu__text">프로젝트</span></a>
+                <a class="ui-menu__item" role="menuitem" href="#" data-value="members"><i class="ui-icon" data-icon="users"></i><span class="ui-menu__text">멤버 관리</span></a>
+              </div>
+            </div>
+            <a class="ui-top-nav__link" href="#">요금</a>
+            <a class="ui-top-nav__link" href="#">문서</a>
+            <a class="ui-top-nav__link" href="#">고객 지원</a>
+          </nav>
+          <div class="ui-top-nav__actions">
+            <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="검색"><i class="ui-icon" data-icon="magnifying-glass"></i></button>
+            <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="알림"><i class="ui-icon" data-icon="bell"></i></button>
+            <div class="ui-menu-anchor">
+              <button type="button" class="ui-top-nav__avatar" data-ui="menu" aria-controls="tn-m-user" aria-label="계정 메뉴"><span class="ui-avatar ui-avatar--sm" aria-hidden="true">김</span></button>
+              <div class="ui-menu ui-menu--end" id="tn-m-user" hidden>
+                <div class="ui-menu__label" role="presentation">김하늘</div>
+                <a class="ui-menu__item" role="menuitem" href="#" data-value="profile"><i class="ui-icon" data-icon="user"></i><span class="ui-menu__text">프로필</span></a>
+                <a class="ui-menu__item" role="menuitem" href="#" data-value="settings"><i class="ui-icon" data-icon="gear"></i><span class="ui-menu__text">설정</span></a>
+                <hr class="ui-menu__sep" role="separator">
+                <button type="button" class="ui-menu__item" role="menuitem" data-value="logout"><i class="ui-icon" data-icon="sign-out"></i><span class="ui-menu__text">로그아웃</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+      <div class="pv-body">
+        <h1>홈</h1>
+        <p>이 영역을 아래로 스크롤하면 위 막대 아래에 그림자가 생깁니다. 「제품」과 아바타를 눌러 메뉴를 열어 봅니다.</p>
+        <div class="pv-sk"></div><div class="pv-sk"></div><div class="pv-sk"></div><div class="pv-sk"></div><div class="pv-sk"></div>
+      </div>
+    </div>
+    <div class="ui-mobile-menu" id="tn-menu" data-ui="mobile-menu" hidden>
+      <div class="ui-mobile-menu__panel" aria-label="메뉴">
+        <div class="ui-mobile-menu__head"><p class="ui-mobile-menu__title">서비스 이름</p><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="메뉴 닫기"><i class="ui-icon" data-icon="x"></i></button></div>
+        <nav class="ui-mobile-menu__body" aria-label="전체 메뉴">
+          <ul class="ui-mobile-menu__list">
+            <li><a class="ui-mobile-menu__link" href="#" aria-current="page">홈<i class="ui-icon" data-icon="caret-right"></i></a></li>
+            <li><a class="ui-mobile-menu__link" href="#">제품<i class="ui-icon" data-icon="caret-right"></i></a></li>
+            <li><a class="ui-mobile-menu__link" href="#">요금<i class="ui-icon" data-icon="caret-right"></i></a></li>
+            <li><a class="ui-mobile-menu__link" href="#">문서<i class="ui-icon" data-icon="caret-right"></i></a></li>
+            <li><a class="ui-mobile-menu__link" href="#">고객 지원<i class="ui-icon" data-icon="caret-right"></i></a></li>
+          </ul>
+        </nav>
+        <div class="ui-mobile-menu__foot"><button type="button" class="ui-btn ui-btn--secondary ui-btn--lg">로그인</button><button type="button" class="ui-btn ui-btn--primary ui-btn--lg">시작하기</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  (function () {
+    var device = document.getElementById("tn-device"), btns = document.querySelectorAll("[data-w]");
+    [].forEach.call(btns, function (b) {
+      b.addEventListener("click", function () {
+        device.style.width = b.getAttribute("data-w");
+        [].forEach.call(btns, function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+      });
+    });
+    document.addEventListener("click", function (e) { if (e.target.closest("a[href='#']")) e.preventDefault(); });
+  })();
+</script>
+</body></html>

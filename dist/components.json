@@ -1,0 +1,1556 @@
+{
+  "Accordion": {
+    "css": [
+      "00-base.css",
+      "accordion.css",
+      "aspect-ratio.css"
+    ],
+    "js": [
+      "accordion.js"
+    ],
+    "icons": [
+      "caret-down"
+    ]
+  },
+  "Alert": {
+    "css": [
+      "00-base.css",
+      "alert.css",
+      "aspect-ratio.css",
+      "button-group.css",
+      "button.css"
+    ],
+    "js": [],
+    "icons": [
+      "check-circle",
+      "info",
+      "warning",
+      "warning-circle"
+    ]
+  },
+  "AppShell": {
+    "css": [
+      "00-base.css",
+      "app-shell.css",
+      "aspect-ratio.css",
+      "avatar.css",
+      "badge.css",
+      "button-group.css",
+      "button.css",
+      "dialog.css",
+      "drawer.css",
+      "field.css",
+      "section.css",
+      "sidebar.css",
+      "stack.css",
+      "stat.css"
+    ],
+    "js": [
+      "app-shell.js",
+      "drawer.js",
+      "sidebar.js"
+    ],
+    "icons": [
+      "bell",
+      "chart-bar",
+      "chat-circle",
+      "check-square",
+      "folder",
+      "gear",
+      "house",
+      "list",
+      "magnifying-glass",
+      "users",
+      "x"
+    ]
+  },
+  "AspectRatio": {
+    "css": [
+      "00-base.css",
+      "aspect-ratio.css",
+      "button-group.css",
+      "button.css"
+    ],
+    "js": [],
+    "icons": [
+      "image"
+    ]
+  },
+  "Avatar": {
+    "css": [
+      "00-base.css",
+      "avatar.css"
+    ],
+    "js": [],
+    "icons": []
+  },
+  "Badge": {
+    "css": [
+      "00-base.css",
+      "app-shell.css",
+      "aspect-ratio.css",
+      "badge.css",
+      "button-group.css"
+    ],
+    "js": [],
+    "icons": [
+      "bell"
+    ]
+  },
+  "Banner": {
+    "css": [
+      "00-base.css",
+      "aspect-ratio.css",
+      "banner.css",
+      "button-group.css",
+      "button.css"
+    ],
+    "js": [
+      "banner.js"
+    ],
+    "icons": [
+      "check-circle",
+      "info",
+      "sparkle",
+      "warning",
+      "wifi-slash",
+      "x"
+    ]
+  },
+  "Blockquote": {
+    "css": [
+      "00-base.css",
+      "aspect-ratio.css",
+      "blockquote.css",
+      "link.css"
+    ],
+    "js": [],
+    "icons": [
+      "quotes"
+    ]
+  },
+  "BottomSheet": {
+    "css": [
+      "00-base.css",
+      "aspect-ratio.css",
+      "avatar.css",
+      "bottom-sheet.css",
+      "button-group.css"
+    ],
+    "js": [
+      "bottom-sheet.js"
+    ],
+    "icons": [
+      "export",
+      "x"
+    ]
+  },
+  "Breadcrumb": {
+    "css": [
+      "00-base.css",
+      "aspect-ratio.css",
+      "breadcrumb.css"
+    ],
+    "js": [],
+    "icons": [
+      "caret-right",
+      "dots-three"
+    ]
+  },
+  "Button": {
+    "css": [
+      "00-base.css",
+      "aspect-ratio.css",
+      "button-group.css",
+      "button.css"
+    ],
+    "js": [],
+    "icons": [
+      "magnifying-glass",
+      "plus",
+      "trash"
+    ]
+  },
+  "ButtonGroup": {
+    "css": [
+      "00-base.css",
+      "aspect-ratio.css",
+      "button-group.css",
+      "button.css",
+      "context-menu.css",
+      "menu.css"
+    ],
+    "js": [
+      "menu.js"
+    ],
+    "icons": [
+      "caret-down"
+    ]
+  },
+  "Calendar": {
+    "css": [
+      "00-base.css",
+      "aspect-ratio.css",
+      "button.css",
+      "calendar.css",
+      "field.css",
+      "popover.css"
+    ],
+    "js": [
+      "04-date-util.js",
+      "calendar.js"
+    ],
+    "icons": [
+      "caret-left",
+      "caret-right"
+    ]
+  },
+  "Card": {
+    "css": [
+      "00-base.css",
+      "app-shell.css",
+      "badge.css",
+      "button-group.css",
+      "button.css",
+      "card.css"
+    ],
+    "js": [],
+    "icons": []
+  },
+  "Checkbox": {
+    "css": [
+      "00-base.css",
+      "check.css"
+    ],
+    "js": [],
+    "icons": []
+  },
+  "Cluster": {
+    "css": [
+      "00-base.css",
+      "button-group.css",
+      "button.css",
+      "cluster.css",
+      "datatable.css",
+      "field.css",
+      "multi-select.css"
+    ],
+    "js": [],
+    "icons": []
+  },
+  "CodeBlock": {
+    "css": [
+      "00-base.css",
+      "aspect-ratio.css",
+      "button.css",
+      "code-block.css"
+    ],
+    "js": [
+      "01-icons.js",
+      "code-block.js"
+    ],
+    "icons": [
+      "caret-down",
+      "check",
+      "copy",
+      "trash"
+    ]
+  },
+  "Combobox": {
+    "css": [
+      "00-base.css",
+      "aspect-ratio.css",
+      "button.css",
+      "combobox.css",
+      "field.css",
+      "listbox.css"
+    ],
+    "js": [
+      "01-icons.js",
+      "03-listbox.js",
+      "combobox.js"
+    ],
+    "icons": [
+      "caret-down",
+      "check",
+      "plus",
+      "trash",
+      "warning-circle",
+      "x"
+    ]
+  },
+  "CommandPalette": {
+    "css": [
+      "00-base.css",
+      "aspect-ratio.css",
+      "button-group.css",
+      "command-palette.css",
+      "kbd.css"
+    ],
+    "js": [
+      "01-icons.js",
+      "command-palette.js"
+    ],
+    "icons": [
+      "caret-right",
+      "magnifying-glass",
+      "trash"
+    ]
+  },
+  "Container": {
+    "css": [
+      "00-base.css",
+      "button-group.css",
+      "button.css",
+      "container.css"
+    ],
+    "js": [],
+    "icons": []
+  },
+  "ContextMenu": {
+    "css": [
+      "00-base.css",
+      "aspect-ratio.css",
+      "context-menu.css",
+      "kbd.css",
+      "menu.css"
+    ],
+    "js": [
+      "01-icons.js",
+      "context-menu.js"
+    ],
+    "icons": [
+      "caret-right",
+      "copy",
+      "export",
+      "file-text",
+      "folder-open",
+      "pencil-simple",
+      "trash"
+    ]
+  },
+  "DataTable": {
+    "css": [
+      "00-base.css",
+      "app-shell.css",
+      "aspect-ratio.css",
+      "badge.css",
+      "button-group.css",
+      "button.css",
+      "check.css",
+      "context-menu.css",
+      "datatable.css",
+      "empty.css",
+      "field.css",
+      "list.css",
+      "menu.css",
+      "multi-select.css",
+      "pagination.css",
+      "skeleton.css",
+      "table.css",
+      "tabs.css",
+      "tag.css"
+    ],
+    "js": [
+      "datatable.js",
+      "menu.js",
+      "tabs.js"
+    ],
+    "icons": [
+      "caret-down",
+      "caret-left",
+      "caret-right",
+      "check",
+      "columns",
+      "dots-three-vertical",
+      "magnifying-glass",
+      "tray"
+    ]
+  },
+  "DateInput": {
+    "css": [
+      "00-base.css",
+      "aspect-ratio.css",
+      "button.css",
+      "calendar.css",
+      "date-input.css",
+      "datetime-input.css",
+      "field.css",
+      "popover.css"
+    ],
+    "js": [
+      "04-date-util.js",
+      "calendar.js",
+      "date-input.js"
+    ],
+    "icons": [
+      "caret-left",
+      "caret-right"
+    ]
+  },
+  "DateRangeInput": {
+    "css": [
+      "00-base.css",
+      "aspect-ratio.css",
+      "button.css",
+      "calendar.css",
+      "date-input.css",
+      "date-range-input.css",
+      "field.css",
+      "popover.css"
+    ],
+    "js": [
+      "04-date-util.js",
+      "calendar.js",
+      "date-range-input.js"
+    ],
+    "icons": [
+      "caret-left",
+      "caret-right"
+    ]
+  },
+  "DateTimeInput": {
+    "css": [
+      "00-base.css",
+      "aspect-ratio.css",
+      "button.css",
+      "calendar.css",
+      "date-input.css",
+      "datetime-input.css",
+      "field.css",
+      "icon.css",
+      "popover.css",
+      "time-input.css"
+    ],
+    "js": [
+      "04-date-util.js",
+      "calendar.js",
+      "date-input.js",
+      "datetime-input.js",
+      "time-input.js"
+    ],
+    "icons": [
+      "caret-left",
+      "caret-right",
+      "globe-hemisphere-east"
+    ]
+  },
+  "Dialog": {
+    "css": [
+      "00-base.css",
+      "app-shell.css",
+      "aspect-ratio.css",
+      "button-group.css",
+      "dialog.css"
+    ],
+    "js": [
+      "dialog.js"
+    ],
+    "icons": [
+      "x"
+    ]
+  },
+  "Divider": {
+    "css": [
+      "00-base.css",
+      "button-group.css",
+      "button.css",
+      "cluster.css",
+      "divider.css",
+      "field.css",
+      "stack.css"
+    ],
+    "js": [],
+    "icons": []
+  },
+  "Drawer": {
+    "css": [
+      "00-base.css",
+      "app-shell.css",
+      "aspect-ratio.css",
+      "button-group.css",
+      "dialog.css",
+      "drawer.css",
+      "field.css"
+    ],
+    "js": [
+      "drawer.js"
+    ],
+    "icons": [
+      "x"
+    ]
+  },
+  "EmptyState": {
+    "css": [
+      "00-base.css",
+      "aspect-ratio.css",
+      "button-group.css",
+      "empty.css"
+    ],
+    "js": [],
+    "icons": [
+      "magnifying-glass",
+      "plus",
+      "tray",
+      "warning-circle"
+    ]
+  },
+  "FileUpload": {
+    "css": [
+      "00-base.css",
+      "aspect-ratio.css",
+      "button.css",
+      "progress.css",
+      "upload.css"
+    ],
+    "js": [
+      "upload.js"
+    ],
+    "icons": [
+      "upload-simple",
+      "x"
+    ]
+  },
+  "FormLayout": {
+    "css": [
+      "00-base.css",
+      "alert.css",
+      "aspect-ratio.css",
+      "button-group.css",
+      "button.css",
+      "check.css",
+      "datatable.css",
+      "field.css",
+      "form-layout.css"
+    ],
+    "js": [
+      "form-layout.js"
+    ],
+    "icons": [
+      "warning-circle"
+    ]
+  },
+  "Grid": {
+    "css": [
+      "00-base.css",
+      "datatable.css",
+      "field.css",
+      "grid.css"
+    ],
+    "js": [],
+    "icons": []
+  },
+  "Heading": {
+    "css": [
+      "00-base.css",
+      "app-shell.css",
+      "badge.css",
+      "button-group.css",
+      "button.css",
+      "heading.css"
+    ],
+    "js": [],
+    "icons": []
+  },
+  "HoverCard": {
+    "css": [
+      "00-base.css",
+      "avatar.css",
+      "button-group.css",
+      "button.css",
+      "hover-card.css",
+      "link.css"
+    ],
+    "js": [
+      "hover-card.js"
+    ],
+    "icons": []
+  },
+  "Icon": {
+    "css": [
+      "00-base.css",
+      "aspect-ratio.css",
+      "icon.css"
+    ],
+    "js": [],
+    "icons": [
+      "archive",
+      "arrow-clockwise",
+      "arrow-down",
+      "arrow-left",
+      "arrow-right",
+      "arrow-up",
+      "bell",
+      "calendar-blank",
+      "caret-down",
+      "caret-left",
+      "caret-right",
+      "caret-up",
+      "check",
+      "check-circle",
+      "check-square",
+      "clock",
+      "columns",
+      "copy",
+      "dots-three",
+      "dots-three-vertical",
+      "download-simple",
+      "eye",
+      "eye-slash",
+      "file",
+      "folder",
+      "funnel",
+      "gear",
+      "heart",
+      "house",
+      "image",
+      "info",
+      "link-simple",
+      "list",
+      "lock-simple",
+      "magnifying-glass",
+      "paperclip",
+      "pencil-simple",
+      "plus",
+      "question",
+      "sidebar-simple",
+      "sign-out",
+      "sort-ascending",
+      "star",
+      "trash",
+      "tray",
+      "upload-simple",
+      "user",
+      "users",
+      "warning",
+      "warning-circle",
+      "x",
+      "x-circle"
+    ]
+  },
+  "Kbd": {
+    "css": [
+      "00-base.css",
+      "kbd.css",
+      "text.css"
+    ],
+    "js": [],
+    "icons": []
+  },
+  "Link": {
+    "css": [
+      "00-base.css",
+      "link.css"
+    ],
+    "js": [],
+    "icons": []
+  },
+  "List": {
+    "css": [
+      "00-base.css",
+      "aspect-ratio.css",
+      "avatar.css",
+      "button.css",
+      "empty.css",
+      "list.css",
+      "skeleton.css"
+    ],
+    "js": [
+      "list.js"
+    ],
+    "icons": [
+      "bell",
+      "caret-right",
+      "chat-circle",
+      "check"
+    ]
+  },
+  "Markdown": {
+    "css": [
+      "00-base.css"
+    ],
+    "js": [],
+    "icons": []
+  },
+  "Menu": {
+    "css": [
+      "00-base.css",
+      "aspect-ratio.css",
+      "button-group.css",
+      "button.css",
+      "context-menu.css",
+      "kbd.css",
+      "menu.css"
+    ],
+    "js": [
+      "menu.js"
+    ],
+    "icons": [
+      "arrow-right",
+      "caret-down",
+      "check",
+      "copy",
+      "dots-three",
+      "pencil-simple",
+      "trash"
+    ]
+  },
+  "Mermaid": {
+    "css": [
+      "00-base.css",
+      "alert.css",
+      "aspect-ratio.css",
+      "button.css",
+      "datatable.css",
+      "list.css",
+      "mermaid.css",
+      "skeleton.css",
+      "tooltip.css"
+    ],
+    "js": [
+      "01-icons.js",
+      "mermaid.js"
+    ],
+    "icons": [
+      "check",
+      "copy",
+      "trash",
+      "warning-circle"
+    ]
+  },
+  "MetadataList": {
+    "css": [
+      "00-base.css",
+      "app-shell.css",
+      "aspect-ratio.css",
+      "badge.css",
+      "button.css",
+      "link.css",
+      "metadata-list.css"
+    ],
+    "js": [
+      "01-icons.js",
+      "metadata-list.js"
+    ],
+    "icons": [
+      "check",
+      "copy",
+      "trash"
+    ]
+  },
+  "MobileNav": {
+    "css": [
+      "00-base.css",
+      "aspect-ratio.css",
+      "button-group.css",
+      "button.css",
+      "mobile-nav.css"
+    ],
+    "js": [
+      "mobile-nav.js"
+    ],
+    "icons": [
+      "bell",
+      "caret-right",
+      "chat-circle",
+      "house",
+      "list",
+      "magnifying-glass",
+      "user",
+      "x"
+    ]
+  },
+  "MultiSelect": {
+    "css": [
+      "00-base.css",
+      "aspect-ratio.css",
+      "button.css",
+      "field.css",
+      "listbox.css",
+      "multi-select.css"
+    ],
+    "js": [
+      "01-icons.js",
+      "03-listbox.js",
+      "multi-select.js"
+    ],
+    "icons": [
+      "caret-down",
+      "check",
+      "plus",
+      "trash",
+      "warning-circle",
+      "x"
+    ]
+  },
+  "NumberInput": {
+    "css": [
+      "00-base.css",
+      "aspect-ratio.css",
+      "field.css",
+      "number-input.css"
+    ],
+    "js": [
+      "01-icons.js",
+      "number-input.js"
+    ],
+    "icons": [
+      "trash",
+      "warning-circle"
+    ]
+  },
+  "OtpInput": {
+    "css": [
+      "00-base.css",
+      "aspect-ratio.css",
+      "button-group.css",
+      "button.css",
+      "field.css",
+      "otp-input.css"
+    ],
+    "js": [
+      "01-icons.js",
+      "otp-input.js"
+    ],
+    "icons": [
+      "trash",
+      "warning-circle"
+    ]
+  },
+  "OverflowList": {
+    "css": [
+      "00-base.css",
+      "avatar.css",
+      "button-group.css",
+      "button.css",
+      "date-input.css",
+      "multi-select.css",
+      "overflow-list.css"
+    ],
+    "js": [
+      "overflow-list.js"
+    ],
+    "icons": []
+  },
+  "Pagination": {
+    "css": [
+      "00-base.css",
+      "aspect-ratio.css",
+      "button-group.css",
+      "button.css",
+      "datatable.css",
+      "pagination.css"
+    ],
+    "js": [
+      "pagination.js"
+    ],
+    "icons": [
+      "caret-left",
+      "caret-right"
+    ]
+  },
+  "Popover": {
+    "css": [
+      "00-base.css",
+      "aspect-ratio.css",
+      "button-group.css",
+      "button.css",
+      "check.css",
+      "date-input.css",
+      "popover.css"
+    ],
+    "js": [
+      "popover.js"
+    ],
+    "icons": [
+      "funnel"
+    ]
+  },
+  "Progress": {
+    "css": [
+      "00-base.css",
+      "button-group.css",
+      "button.css",
+      "progress.css"
+    ],
+    "js": [],
+    "icons": []
+  },
+  "Radio": {
+    "css": [
+      "00-base.css",
+      "check.css"
+    ],
+    "js": [],
+    "icons": []
+  },
+  "ScrollArea": {
+    "css": [
+      "00-base.css",
+      "app-shell.css",
+      "button-group.css",
+      "button.css",
+      "list.css",
+      "scroll-area.css"
+    ],
+    "js": [
+      "scroll-area.js"
+    ],
+    "icons": []
+  },
+  "Section": {
+    "css": [
+      "00-base.css",
+      "button-group.css",
+      "button.css",
+      "section.css"
+    ],
+    "js": [],
+    "icons": []
+  },
+  "SegmentedControl": {
+    "css": [
+      "00-base.css",
+      "aspect-ratio.css",
+      "segmented.css"
+    ],
+    "js": [
+      "segmented.js"
+    ],
+    "icons": [
+      "eye",
+      "list-bullets",
+      "lock-simple",
+      "squares-four",
+      "text-align-center",
+      "text-align-left",
+      "text-align-right",
+      "users"
+    ]
+  },
+  "Select": {
+    "css": [
+      "00-base.css",
+      "aspect-ratio.css",
+      "datatable.css",
+      "field.css"
+    ],
+    "js": [],
+    "icons": [
+      "caret-down",
+      "warning-circle"
+    ]
+  },
+  "SelectableCard": {
+    "css": [
+      "00-base.css",
+      "app-shell.css",
+      "aspect-ratio.css",
+      "badge.css",
+      "selectable-card.css"
+    ],
+    "js": [],
+    "icons": [
+      "archive",
+      "house"
+    ]
+  },
+  "SidebarNav": {
+    "css": [
+      "00-base.css",
+      "app-shell.css",
+      "aspect-ratio.css",
+      "badge.css",
+      "sidebar.css"
+    ],
+    "js": [
+      "sidebar.js"
+    ],
+    "icons": [
+      "archive",
+      "caret-right",
+      "check-square",
+      "folder",
+      "gear",
+      "house",
+      "users"
+    ]
+  },
+  "Skeleton": {
+    "css": [
+      "00-base.css",
+      "button-group.css",
+      "card.css",
+      "list.css",
+      "mermaid.css",
+      "skeleton.css"
+    ],
+    "js": [],
+    "icons": []
+  },
+  "Slider": {
+    "css": [
+      "00-base.css",
+      "slider.css"
+    ],
+    "js": [
+      "slider.js"
+    ],
+    "icons": []
+  },
+  "Spinner": {
+    "css": [
+      "00-base.css",
+      "button.css",
+      "spinner.css"
+    ],
+    "js": [],
+    "icons": []
+  },
+  "Stack": {
+    "css": [
+      "00-base.css",
+      "check.css",
+      "datatable.css",
+      "field.css",
+      "stack.css"
+    ],
+    "js": [],
+    "icons": []
+  },
+  "Stat": {
+    "css": [
+      "00-base.css",
+      "aspect-ratio.css",
+      "button-group.css",
+      "button.css",
+      "stat.css"
+    ],
+    "js": [
+      "stat.js"
+    ],
+    "icons": [
+      "arrow-down",
+      "arrow-up"
+    ]
+  },
+  "StatusDot": {
+    "css": [
+      "00-base.css",
+      "button-group.css",
+      "button.css",
+      "status-dot.css"
+    ],
+    "js": [],
+    "icons": []
+  },
+  "Stepper": {
+    "css": [
+      "00-base.css",
+      "button-group.css",
+      "button.css",
+      "stepper.css"
+    ],
+    "js": [
+      "stepper.js"
+    ],
+    "icons": []
+  },
+  "Switch": {
+    "css": [
+      "00-base.css"
+    ],
+    "js": [],
+    "icons": []
+  },
+  "Table": {
+    "css": [
+      "00-base.css",
+      "app-shell.css",
+      "aspect-ratio.css",
+      "badge.css",
+      "button-group.css",
+      "button.css",
+      "check.css",
+      "datatable.css",
+      "empty.css",
+      "list.css",
+      "skeleton.css",
+      "table.css"
+    ],
+    "js": [],
+    "icons": [
+      "caret-right",
+      "dots-three-vertical",
+      "magnifying-glass"
+    ]
+  },
+  "Tabs": {
+    "css": [
+      "00-base.css",
+      "app-shell.css",
+      "badge.css",
+      "datatable.css",
+      "tabs.css"
+    ],
+    "js": [
+      "tabs.js"
+    ],
+    "icons": []
+  },
+  "Tag": {
+    "css": [
+      "00-base.css",
+      "aspect-ratio.css",
+      "multi-select.css",
+      "tag.css"
+    ],
+    "js": [],
+    "icons": [
+      "x"
+    ]
+  },
+  "TagInput": {
+    "css": [
+      "00-base.css",
+      "aspect-ratio.css",
+      "button-group.css",
+      "button.css",
+      "field.css",
+      "listbox.css",
+      "multi-select.css",
+      "tag-input.css"
+    ],
+    "js": [
+      "01-icons.js",
+      "03-listbox.js",
+      "tag-input.js"
+    ],
+    "icons": [
+      "check",
+      "plus",
+      "trash",
+      "warning-circle",
+      "x"
+    ]
+  },
+  "TemplateAuth": {
+    "css": [
+      "00-base.css",
+      "alert.css",
+      "aspect-ratio.css",
+      "button-group.css",
+      "button.css",
+      "check.css",
+      "datatable.css",
+      "divider.css",
+      "field.css",
+      "heading.css",
+      "link.css",
+      "text.css"
+    ],
+    "js": [
+      "field.js"
+    ],
+    "icons": [
+      "eye",
+      "warning-circle"
+    ]
+  },
+  "TemplateEmpty": {
+    "css": [
+      "00-base.css",
+      "app-shell.css",
+      "aspect-ratio.css",
+      "avatar.css",
+      "button-group.css",
+      "button.css",
+      "check.css",
+      "dialog.css",
+      "drawer.css",
+      "empty.css",
+      "grid.css",
+      "link.css",
+      "list.css",
+      "progress.css",
+      "section.css",
+      "sidebar.css",
+      "stack.css"
+    ],
+    "js": [
+      "app-shell.js",
+      "drawer.js",
+      "sidebar.js"
+    ],
+    "icons": [
+      "folder",
+      "gear",
+      "house",
+      "list",
+      "plus",
+      "tray",
+      "users",
+      "x"
+    ]
+  },
+  "TemplateError": {
+    "css": [
+      "00-base.css",
+      "button-group.css",
+      "button.css",
+      "datatable.css",
+      "heading.css",
+      "link.css",
+      "tabs.css",
+      "text.css"
+    ],
+    "js": [
+      "tabs.js"
+    ],
+    "icons": []
+  },
+  "TemplateForm": {
+    "css": [
+      "00-base.css",
+      "alert.css",
+      "aspect-ratio.css",
+      "breadcrumb.css",
+      "button-group.css",
+      "button.css",
+      "check.css",
+      "container.css",
+      "datatable.css",
+      "field.css",
+      "form-layout.css",
+      "heading.css"
+    ],
+    "js": [
+      "form-layout.js"
+    ],
+    "icons": [
+      "caret-down",
+      "caret-right",
+      "warning-circle"
+    ]
+  },
+  "TemplateListDetail": {
+    "css": [
+      "00-base.css",
+      "app-shell.css",
+      "aspect-ratio.css",
+      "avatar.css",
+      "badge.css",
+      "breadcrumb.css",
+      "button-group.css",
+      "button.css",
+      "context-menu.css",
+      "datatable.css",
+      "dialog.css",
+      "drawer.css",
+      "empty.css",
+      "field.css",
+      "heading.css",
+      "list.css",
+      "metadata-list.css",
+      "multi-select.css",
+      "pagination.css",
+      "section.css",
+      "sidebar.css",
+      "skeleton.css",
+      "stack.css",
+      "table.css",
+      "tag.css"
+    ],
+    "js": [
+      "app-shell.js",
+      "datatable.js",
+      "drawer.js",
+      "menu.js",
+      "sidebar.js"
+    ],
+    "icons": [
+      "bell",
+      "caret-left",
+      "caret-right",
+      "check-square",
+      "folder",
+      "gear",
+      "house",
+      "list",
+      "magnifying-glass",
+      "plus",
+      "tray",
+      "users",
+      "x"
+    ]
+  },
+  "TemplateSettings": {
+    "css": [
+      "00-base.css",
+      "app-shell.css",
+      "aspect-ratio.css",
+      "avatar.css",
+      "button-group.css",
+      "button.css",
+      "datatable.css",
+      "dialog.css",
+      "drawer.css",
+      "field.css",
+      "form-layout.css",
+      "list.css",
+      "section.css",
+      "sidebar.css",
+      "text.css"
+    ],
+    "js": [
+      "app-shell.js",
+      "dialog.js",
+      "drawer.js",
+      "field.js",
+      "sidebar.js"
+    ],
+    "icons": [
+      "bell",
+      "caret-down",
+      "list",
+      "shield-check",
+      "user",
+      "warning-circle",
+      "x"
+    ]
+  },
+  "Text": {
+    "css": [
+      "00-base.css",
+      "text.css"
+    ],
+    "js": [],
+    "icons": []
+  },
+  "TextField": {
+    "css": [
+      "00-base.css",
+      "aspect-ratio.css",
+      "button-group.css",
+      "datatable.css",
+      "field.css"
+    ],
+    "js": [
+      "field.js"
+    ],
+    "icons": [
+      "magnifying-glass",
+      "warning-circle"
+    ]
+  },
+  "TimeInput": {
+    "css": [
+      "00-base.css",
+      "aspect-ratio.css",
+      "button.css",
+      "date-input.css",
+      "datetime-input.css",
+      "field.css",
+      "popover.css",
+      "time-input.css"
+    ],
+    "js": [
+      "04-date-util.js",
+      "time-input.js"
+    ],
+    "icons": []
+  },
+  "Timeline": {
+    "css": [
+      "00-base.css",
+      "avatar.css",
+      "button-group.css",
+      "button.css",
+      "timeline.css"
+    ],
+    "js": [],
+    "icons": []
+  },
+  "Timer": {
+    "css": [
+      "00-base.css",
+      "aspect-ratio.css",
+      "button-group.css",
+      "button.css",
+      "text.css",
+      "timer.css"
+    ],
+    "js": [
+      "timer.js"
+    ],
+    "icons": [
+      "arrow-counter-clockwise",
+      "pause",
+      "play"
+    ]
+  },
+  "Timestamp": {
+    "css": [
+      "00-base.css",
+      "button-group.css",
+      "button.css",
+      "text.css",
+      "timestamp.css"
+    ],
+    "js": [
+      "02-format.js",
+      "timestamp.js"
+    ],
+    "icons": []
+  },
+  "Toast": {
+    "css": [
+      "00-base.css",
+      "button-group.css",
+      "toast.css"
+    ],
+    "js": [],
+    "icons": []
+  },
+  "ToggleButton": {
+    "css": [
+      "00-base.css",
+      "aspect-ratio.css",
+      "toggle-button.css"
+    ],
+    "js": [],
+    "icons": [
+      "bell",
+      "heart",
+      "star",
+      "text-b",
+      "text-italic",
+      "text-underline"
+    ]
+  },
+  "ToggleGroup": {
+    "css": [
+      "00-base.css",
+      "aspect-ratio.css",
+      "toggle-button.css",
+      "toggle-group.css"
+    ],
+    "js": [
+      "01-icons.js",
+      "toggle-button.js",
+      "toggle-group.js"
+    ],
+    "icons": [
+      "text-align-center",
+      "text-align-left",
+      "text-align-right",
+      "text-b",
+      "trash"
+    ]
+  },
+  "Toolbar": {
+    "css": [
+      "00-base.css",
+      "aspect-ratio.css",
+      "button-group.css",
+      "button.css",
+      "context-menu.css",
+      "menu.css",
+      "segmented.css",
+      "toggle-button.css",
+      "toggle-group.css",
+      "toolbar.css"
+    ],
+    "js": [
+      "01-icons.js",
+      "menu.js",
+      "segmented.js",
+      "toggle-button.js",
+      "toggle-group.js",
+      "toolbar.js"
+    ],
+    "icons": [
+      "arrow-u-up-left",
+      "arrow-u-up-right",
+      "check",
+      "dots-three",
+      "image",
+      "link-simple",
+      "text-align-center",
+      "text-align-left",
+      "text-align-right",
+      "text-b",
+      "text-italic",
+      "text-underline",
+      "trash"
+    ]
+  },
+  "Tooltip": {
+    "css": [
+      "00-base.css",
+      "aspect-ratio.css",
+      "button.css",
+      "kbd.css",
+      "tooltip.css"
+    ],
+    "js": [
+      "tooltip.js"
+    ],
+    "icons": [
+      "magnifying-glass",
+      "plus",
+      "question"
+    ]
+  },
+  "TopNav": {
+    "css": [
+      "00-base.css",
+      "aspect-ratio.css",
+      "avatar.css",
+      "button-group.css",
+      "button.css",
+      "context-menu.css",
+      "menu.css",
+      "mobile-nav.css",
+      "top-nav.css"
+    ],
+    "js": [
+      "menu.js",
+      "mobile-nav.js",
+      "top-nav.js"
+    ],
+    "icons": [
+      "bell",
+      "caret-down",
+      "caret-right",
+      "chart-bar",
+      "folder",
+      "gear",
+      "list",
+      "magnifying-glass",
+      "sign-out",
+      "user",
+      "users",
+      "x"
+    ]
+  },
+  "TreeList": {
+    "css": [
+      "00-base.css",
+      "aspect-ratio.css",
+      "check.css",
+      "tree-list.css"
+    ],
+    "js": [
+      "01-icons.js",
+      "tree-list.js"
+    ],
+    "icons": [
+      "caret-right",
+      "file",
+      "folder",
+      "folder-open",
+      "trash"
+    ]
+  }
+}

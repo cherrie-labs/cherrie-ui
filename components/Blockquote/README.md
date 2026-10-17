@@ -1,0 +1,43 @@
+다른 사람의 말을 따옴표 기호와 출처 줄로 보이는 인용. 옆줄 강조 대신 큰 따옴표 기호로 인용임을 알린다.
+
+## 언제 쓰나
+
+- 사용자 후기, 인터뷰 발췌, 문서 속 인용을 놓을 때 쓴다.
+- 안내·주의 문장은 인용이 아니다. `Alert`를 쓴다.
+- 글 본문(`ui-prose`) 안의 `blockquote`는 `Markdown`이 알아서 입힌다.
+
+## 마크업
+
+```html
+<figure class="ui-blockquote">
+  <i class="ui-icon ui-blockquote__mark" data-icon="quotes" data-weight="fill"></i>
+  <blockquote class="ui-blockquote__body"><p>처음 설정하는 데 10분이 걸리지 않았습니다.</p></blockquote>
+  <figcaption class="ui-blockquote__cite">— 김하늘, 운영팀 리드</figcaption>
+</figure>
+```
+
+- 기호는 Phosphor `quotes`(`text-3`)다. 본문은 들여 써서 기호 오른쪽에 정렬된다.
+- 출처 줄은 `ui-blockquote__cite`다. 「— 이름, 직함」 꼴로 쓴다. 출처가 없으면 생략한다. 링크는 `Link`를 쓴다.
+- `ui-blockquote--pull`은 강조 인용이다. 기호가 위로 올라가고 본문이 `heading-3` 크기의 진한 글자가 된다. 글 중간에 눈길을 모으는 한 줄에만 쓴다.
+- 출처 주소가 있으면 `blockquote`에 `cite`를 단다.
+
+## 움직임
+
+없다.
+
+## 소비자가 주는 것
+
+- 인용 글, 말한 사람의 이름과 직함.
+- 실제로 한 말인지 확인하는 일. 지어낸 인용을 넣지 않는다.
+
+## 해야 할 것
+
+- 인용은 `figure`+`blockquote`+`figcaption` 구조를 지킨다.
+- 한 번에 한두 문단까지만 인용한다.
+- 강조 인용은 한 화면에 하나다.
+
+## 하지 말 것
+
+- 왼쪽 색 막대를 만들지 않는다. 이 시스템은 옆줄 강조를 쓰지 않는다.
+- 기호를 장식으로 따로 쓰지 않는다. 낭독기에서는 숨겨진다(`aria-hidden`).
+- 강조 인용 안에 긴 글을 넣지 않는다.

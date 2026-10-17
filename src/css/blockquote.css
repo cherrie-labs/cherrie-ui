@@ -1,0 +1,16 @@
+/* Blockquote — 옆줄 대신 큰 따옴표 기호와 들여쓴 본문 */
+.ui-blockquote {
+  display: grid; grid-template-columns: var(--icon-lg) minmax(0, 1fr); column-gap: var(--space-12); row-gap: var(--space-8);
+  margin: 0; padding: 0;
+}
+.ui-blockquote__mark { grid-column: 1; grid-row: 1; width: var(--icon-lg); height: var(--icon-lg); color: var(--text-3); }
+.ui-blockquote__body { grid-column: 2; grid-row: 1; margin: 0; max-width: var(--prose-max); color: var(--text); font: 400 16px/26px var(--font-sans); }
+.ui-blockquote__body > p { margin: 0; }
+.ui-blockquote__body > p + p { margin-top: var(--space-8); }
+.ui-blockquote__cite { grid-column: 2; grid-row: 2; margin: 0; font: 500 12px/16px var(--font-sans); color: var(--text-3); font-style: normal; }
+
+/* 강조 인용: 기호가 위로 올라가고 본문은 제목 크기 */
+.ui-blockquote--pull { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-12); }
+.ui-blockquote--pull .ui-blockquote__mark { grid-column: 1; grid-row: 1; }
+.ui-blockquote--pull .ui-blockquote__body { grid-column: 1; grid-row: 2; font: 600 16px/24px var(--font-display); letter-spacing: -0.01em; text-wrap: balance; }
+.ui-blockquote--pull .ui-blockquote__cite { grid-column: 1; grid-row: 3; }

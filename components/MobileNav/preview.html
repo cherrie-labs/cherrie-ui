@@ -1,0 +1,64 @@
+<!-- @dsCard group="Navigation" height=720 -->
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>MobileNav — preview</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  body { margin: 0; padding: var(--space-16); background: var(--bg); }
+  .pv-page { display: grid; gap: var(--space-16); justify-items: start; }
+  .pv-cap { margin: 0; font: 500 12px/16px var(--font-sans); color: var(--text-3); }
+  .pv-phone { position: relative; display: flex; flex-direction: column; width: 360px; max-width: 100%; height: 520px; border: 1px solid var(--border-strong); border-radius: var(--radius-xl); overflow: hidden; container-type: inline-size; contain: layout; background: var(--bg); }
+  .pv-top { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); height: 56px; padding: 0 var(--space-16); background: var(--surface); border-bottom: 1px solid var(--border); }
+  .pv-top h1 { margin: 0; font: 600 16px/24px var(--font-display); color: var(--text); }
+  .pv-screen { flex: 1; min-height: 0; overflow-y: auto; padding: var(--space-16); }
+  .pv-screen p { margin: 0; font: 400 15px/24px var(--font-sans); color: var(--text-2); }
+  .pv-screen h2 { margin: 0 0 var(--space-8); font: 600 20px/28px var(--font-display); color: var(--text); }
+</style></head>
+<body class="ui-root">
+<div class="pv-page">
+  <p class="pv-cap">눌러 보기 — 아래 탭을 누르면 선택이 바뀌고(채운 아이콘), 오른쪽 위 단추는 전체 화면 메뉴를 연다</p>
+  <div class="pv-phone">
+    <div class="pv-top"><h1 id="mn-title">홈</h1><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-open="mn-menu" aria-label="메뉴 열기" aria-haspopup="dialog" aria-expanded="false"><i class="ui-icon" data-icon="list"></i></button></div>
+    <main class="pv-screen"><h2 id="mn-head">홈</h2><p id="mn-text">아래 탭에서 화면을 고릅니다. 선택한 탭은 아이콘이 채워지고 글자가 강조색이 됩니다.</p></main>
+    <nav class="ui-mobile-nav" data-ui="mobile-nav" data-select aria-label="하단 메뉴">
+      <a class="ui-mobile-nav__item" href="#" aria-current="page"><span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="house"></i><i class="ui-icon" data-icon="house" data-weight="fill"></i></span><span class="ui-mobile-nav__label">홈</span></a>
+      <a class="ui-mobile-nav__item" href="#"><span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="magnifying-glass"></i><i class="ui-icon" data-icon="magnifying-glass" data-weight="fill"></i></span><span class="ui-mobile-nav__label">검색</span></a>
+      <a class="ui-mobile-nav__item" href="#"><span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="chat-circle"></i><i class="ui-icon" data-icon="chat-circle" data-weight="fill"></i></span><span class="ui-mobile-nav__label">메시지</span></a>
+      <a class="ui-mobile-nav__item" href="#"><span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="bell"></i><i class="ui-icon" data-icon="bell" data-weight="fill"></i></span><span class="ui-mobile-nav__label">알림</span></a>
+      <a class="ui-mobile-nav__item" href="#"><span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="user"></i><i class="ui-icon" data-icon="user" data-weight="fill"></i></span><span class="ui-mobile-nav__label">내 정보</span></a>
+    </nav>
+    <div class="ui-mobile-menu" id="mn-menu" data-ui="mobile-menu" hidden>
+      <div class="ui-mobile-menu__panel" aria-label="전체 메뉴">
+        <div class="ui-mobile-menu__head"><p class="ui-mobile-menu__title">메뉴</p><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="메뉴 닫기"><i class="ui-icon" data-icon="x"></i></button></div>
+        <nav class="ui-mobile-menu__body" aria-label="전체 메뉴">
+          <div>
+            <p class="ui-mobile-menu__group-title">서비스</p>
+            <ul class="ui-mobile-menu__list">
+              <li><a class="ui-mobile-menu__link" href="#" aria-current="page">홈<i class="ui-icon" data-icon="caret-right"></i></a></li>
+              <li><a class="ui-mobile-menu__link" href="#">예약 내역<i class="ui-icon" data-icon="caret-right"></i></a></li>
+              <li><a class="ui-mobile-menu__link" href="#">결제 수단<i class="ui-icon" data-icon="caret-right"></i></a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="ui-mobile-menu__group-title">도움</p>
+            <ul class="ui-mobile-menu__list">
+              <li><a class="ui-mobile-menu__link" href="#">자주 묻는 질문<i class="ui-icon" data-icon="caret-right"></i></a></li>
+              <li><a class="ui-mobile-menu__link" href="#">문의하기<i class="ui-icon" data-icon="caret-right"></i></a></li>
+            </ul>
+          </div>
+        </nav>
+        <div class="ui-mobile-menu__foot"><button type="button" class="ui-btn ui-btn--secondary ui-btn--lg" data-ui-close>로그아웃</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  (function () {
+    var texts = { "홈": "아래 탭에서 화면을 고릅니다. 선택한 탭은 아이콘이 채워지고 글자가 강조색이 됩니다.", "검색": "찾을 말을 입력하는 화면입니다.", "메시지": "받은 메시지가 모이는 화면입니다.", "알림": "새 소식이 모이는 화면입니다.", "내 정보": "계정과 설정을 바꾸는 화면입니다." };
+    document.querySelector(".pv-phone").addEventListener("ui-mobile-nav:select", function (e) {
+      var name = e.detail.item.querySelector(".ui-mobile-nav__label").textContent;
+      document.getElementById("mn-title").textContent = name; document.getElementById("mn-head").textContent = name; document.getElementById("mn-text").textContent = texts[name];
+    });
+    document.addEventListener("click", function (e) { if (e.target.closest("a[href='#']")) e.preventDefault(); });
+  })();
+</script>
+</body></html>

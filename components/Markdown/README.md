@@ -1,0 +1,46 @@
+마크다운이 바뀐 HTML 을 시스템 글꼴과 간격으로 읽게 하는 글 스타일 `ui-prose` 와, 변환·정화·렌더를 한 번에 하는 `Armatura.markdown.render` 다.
+
+## 언제 쓰나
+
+- 도움말·공지·README 처럼 마크다운으로 쓴 글을 화면에 보일 때 쓴다.
+- 입력 칸이 있는 화면의 구성에는 쓰지 않는다. 글만 읽히는 영역이다.
+
+## 마크업
+
+```html
+<div id="doc" class="ui-prose"></div>
+<script src=".../marked.min.js"></script>
+<script src=".../purify.min.js"></script>
+<script>Armatura.markdown.render('doc', source);</script>
+```
+
+- 제목(h1~h4)·문단·목록·작업 목록·인용·표·구분선·그림(figure/figcaption)·코드·각주·`kbd`·`mark`·`details` 의 모양이 정해져 있다. 표는 Table 클래스 없이도 같은 모양이다.
+- 글 폭은 `prose-max`(640px)에서 멈추고 한글은 `keep-all` 이다.
+
+## 행동
+
+- `Armatura.markdown.render(el, source, {sanitize})`: `window.marked` 로 변환하고 **`window.DOMPurify` 로 정화한 뒤에만** 넣는다. `sanitize` 는 DOMPurify 설정 객체로, 허용을 더할 때만 준다. 정화를 끌 수는 없다.
+- DOMPurify 가 없으면 렌더를 거부하고 콘솔에 경고하며 원문을 글자로 보인다.
+- 제목에는 id 와 앵커(`#`)가 붙는다. 가리키면 나타난다.
+- ```` ```mermaid ```` 코드 블록은 Mermaid 뷰어로, 다른 코드 블록은 CodeBlock 으로 감싼다. 두 컴포넌트와 해당 라이브러리가 있어야 한다.
+- `data-ui="markdown"` 요소 속 `<script type="text/markdown">` 도 같은 길로 그린다.
+
+## 움직임
+
+- 앵커 `#` 나타남: `duration-quick`, `ease-smooth-out`, 투명도만.
+
+## 소비자가 주는 것
+
+- 마크다운 원문, marked·DOMPurify(필수), highlight.js·mermaid(코드·다이어그램을 쓸 때).
+- 각주는 marked 가 만들지 않는다. `sup` 링크와 `ol.footnotes` 를 HTML 로 직접 적는다.
+
+## 해야 할 것
+
+- 마크다운은 늘 `render` 를 거쳐 넣는다. 사용자가 쓴 글이면 더 그렇다. 정화 설정을 넓힐 땐 허용할 태그를 하나씩 적는다.
+- 그림에는 대체 글을 적고, 설명이 필요하면 따옴표 제목을 단다(`figcaption` 이 된다).
+
+## 하지 말 것
+
+- **정화 없이 `innerHTML` 에 변환 결과를 넣지 않는다.** marked 는 HTML 을 걸러 주지 않아 스크립트가 그대로 실행될 수 있다.
+- `render` 를 부르지 않고 `marked.parse` 결과를 직접 붙이지 않는다.
+- 글 폭을 `prose-max` 보다 넓히지 않는다. 줄이 길어 읽기 어렵다.

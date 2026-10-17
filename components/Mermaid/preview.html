@@ -1,0 +1,85 @@
+<!-- @dsCard group="Content" height=1500 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Mermaid — preview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<style>
+body { margin: 0; padding: var(--space-16); background: var(--bg); }
+.pv-col { display: grid; gap: var(--space-24); max-width: 860px; }
+.pv-set { display: grid; gap: var(--space-8); min-width: 0; }
+.pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); }
+</style>
+</head>
+<body class="ui-root">
+<div class="pv-col">
+
+  <div class="pv-set">
+    <div class="pv-cap">흐름도 — 확대·축소·맞추기, 「원문」 탭, 원문 복사를 눌러 보세요</div>
+    <figure data-ui="mermaid" data-title="결제 승인 흐름">
+<script type="text/plain" data-mermaid-src>
+flowchart LR
+  accTitle: 결제 승인 흐름
+  accDescr: 결제를 요청하면 한도를 확인하고, 통과하면 승인하고 아니면 거절한다.
+  A[결제 요청] --> B{한도 확인}
+  B -- 통과 --> C[승인]
+  B -- 초과 --> D[거절]
+  C --> E[영수증 발송]
+  D --> F[사유 안내]
+</script>
+    </figure>
+  </div>
+
+  <div class="pv-set">
+    <div class="pv-cap">시퀀스</div>
+    <figure data-ui="mermaid" data-title="로그인 요청 순서">
+<script type="text/plain" data-mermaid-src>
+sequenceDiagram
+  accTitle: 로그인 요청 순서
+  accDescr: 사용자가 로그인하면 서버가 인증 서비스에 확인하고 결과를 돌려준다.
+  participant U as 사용자
+  participant S as 서버
+  participant A as 인증
+  U->>S: 이메일·비밀번호 보내기
+  S->>A: 자격 확인
+  A-->>S: 확인됨
+  Note over S: 세션 만들기
+  S-->>U: 로그인 완료
+</script>
+    </figure>
+  </div>
+
+  <div class="pv-set">
+    <div class="pv-cap">상태도</div>
+    <figure data-ui="mermaid" data-title="주문 상태">
+<script type="text/plain" data-mermaid-src>
+stateDiagram-v2
+  accTitle: 주문 상태
+  accDescr: 주문은 접수에서 결제를 거쳐 배송되고, 결제 전에는 취소할 수 있다.
+  [*] --> 접수
+  접수 --> 결제대기
+  결제대기 --> 배송중: 결제 완료
+  결제대기 --> 취소: 취소 요청
+  배송중 --> 완료
+  완료 --> [*]
+  취소 --> [*]
+</script>
+    </figure>
+  </div>
+
+  <div class="pv-set">
+    <div class="pv-cap">문법 오류 — 오류 상자와 원문 줄 번호</div>
+    <figure data-ui="mermaid" data-title="일부러 틀린 예">
+<script type="text/plain" data-mermaid-src>
+flowchart LR
+  A[시작] --> B[처리]
+  B --> --> C[끝]
+  C --> D[정리]
+</script>
+    </figure>
+  </div>
+</div>
+</body>
+</html>

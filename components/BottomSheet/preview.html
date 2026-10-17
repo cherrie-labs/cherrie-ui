@@ -1,0 +1,75 @@
+<!-- @dsCard group="Overlays" height=540 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>BottomSheet — preview</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+body { margin: 0; padding: var(--space-16); background: var(--bg); }
+.pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); }
+.pv-stage { position: relative; width: min(100%, 360px); height: 480px; margin: var(--space-12) auto 0; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-xl); background: var(--surface-sunken); }
+.pv-stage .ui-bottom-sheet { position: absolute; }
+.pv-body { display: grid; align-content: center; justify-items: center; gap: var(--space-12); height: 100%; padding: var(--space-16); text-align: center; }
+.pv-list { display: grid; margin: 0; padding: 0; list-style: none; }
+.pv-item { display: flex; align-items: center; gap: var(--space-12); width: 100%; min-height: var(--control-lg); padding: 0 var(--space-8); border: 0; border-radius: var(--radius-md); background: transparent; color: var(--text); font: 400 15px/24px var(--font-sans); text-align: left; cursor: pointer; }
+.pv-item:hover { background: var(--surface-hover); }
+.pv-item:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.pv-out { min-height: 20px; font: 400 14px/20px var(--font-sans); color: var(--text-2); }
+.pv-opt { display: grid; gap: var(--space-12); }
+</style>
+</head>
+<body class="ui-root">
+<div class="pv-cap" style="text-align:center">손잡이를 끌어 올리면 전체, 내리면 닫힙니다. 손잡이를 누르면 높이가 바뀝니다. 창을 768px 이상으로 넓히면 「보기 설정」은 가운데 상자가 됩니다.</div>
+<div class="pv-stage">
+  <div class="pv-body">
+    <button type="button" class="ui-btn ui-btn--primary" data-ui-open="pv-share"><i class="ui-icon" data-icon="export"></i>공유하기</button>
+    <button type="button" class="ui-btn ui-btn--secondary" data-ui-open="pv-view">보기 설정</button>
+    <div class="pv-out" id="pv-out" aria-live="polite">고른 곳이 여기에 표시됩니다.</div>
+  </div>
+
+  <div class="ui-bottom-sheet" id="pv-share" data-ui="bottom-sheet" data-snap="half" hidden>
+    <section class="ui-bottom-sheet__panel" aria-labelledby="pv-share-title">
+      <button type="button" class="ui-bottom-sheet__grabber"></button>
+      <div class="ui-bottom-sheet__head">
+        <h2 class="ui-bottom-sheet__title" id="pv-share-title">공유하기</h2>
+        <button type="button" class="ui-bottom-sheet__close" aria-label="닫기" data-ui-close><i class="ui-icon" data-icon="x"></i></button>
+      </div>
+      <div class="ui-bottom-sheet__body"><ul class="pv-list" id="pv-share-list"></ul></div>
+    </section>
+  </div>
+
+  <div class="ui-bottom-sheet ui-bottom-sheet--adaptive" id="pv-view" data-ui="bottom-sheet" data-snap="half" hidden>
+    <section class="ui-bottom-sheet__panel" aria-labelledby="pv-view-title">
+      <button type="button" class="ui-bottom-sheet__grabber"></button>
+      <div class="ui-bottom-sheet__head">
+        <h2 class="ui-bottom-sheet__title" id="pv-view-title">보기 설정</h2>
+        <button type="button" class="ui-bottom-sheet__close" aria-label="닫기" data-ui-close><i class="ui-icon" data-icon="x"></i></button>
+      </div>
+      <div class="ui-bottom-sheet__body">
+        <div class="pv-opt">
+          <label style="display:flex;gap:var(--space-8);align-items:center"><input type="checkbox" checked> 완료한 항목 보이기</label>
+          <label style="display:flex;gap:var(--space-8);align-items:center"><input type="checkbox"> 담당자 이름 보이기</label>
+          <button type="button" class="ui-btn ui-btn--primary" data-ui-close>적용</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<script>
+(function () {
+  var names = ["링크 복사", "메일", "메시지", "메모", "캘린더", "파일로 저장", "인쇄", "이지원", "박서준", "김하늘", "최민재", "정유진", "한도윤", "오세아", "강태양", "윤서아", "임주원", "송지호", "문채원", "배현우"];
+  var ul = document.getElementById("pv-share-list"), out = document.getElementById("pv-out");
+  names.forEach(function (n) {
+    var li = document.createElement("li"), b = document.createElement("button");
+    b.type = "button"; b.className = "pv-item";
+    var a = document.createElement("span"); a.className = "ui-avatar ui-avatar--sm"; a.setAttribute("aria-hidden", "true"); a.textContent = n.charAt(0);
+    b.appendChild(a); b.appendChild(document.createTextNode(n));
+    b.addEventListener("click", function () { out.textContent = n + "(으)로 공유했습니다."; Armatura.bottomSheet.close("pv-share"); });
+    li.appendChild(b); ul.appendChild(li);
+  });
+})();
+</script>
+</body>
+</html>

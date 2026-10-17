@@ -1,0 +1,130 @@
+<!-- @dsCard group="Layout" height=760 -->
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>AppShell — preview</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  body { margin: 0; padding: var(--space-16); background: var(--bg); }
+  .pv-page { display: grid; gap: var(--space-12); }
+  .pv-bar { display: flex; flex-wrap: wrap; gap: var(--space-8); align-items: center; }
+  .pv-cap { margin: 0; font: 500 12px/16px var(--font-sans); color: var(--text-3); }
+  .pv-bar .ui-btn[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); }
+  .pv-device { width: 100%; max-width: 100%; height: 560px; border: 1px solid var(--border-strong); border-radius: var(--radius-lg); overflow: hidden; }
+  .pv-lines { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+  .pv-lines li { display: flex; justify-content: space-between; gap: var(--space-12); padding: var(--space-10) 0; border-bottom: 1px solid var(--border); font: 400 14px/22px var(--font-sans); color: var(--text); }
+  .pv-lines li span { color: var(--text-3); font-variant-numeric: tabular-nums; }
+  .pv-detail { display: grid; gap: var(--space-12); padding: var(--space-16); }
+  .pv-detail h2 { margin: 0; font: 600 16px/24px var(--font-sans); color: var(--text); }
+  .pv-detail p { margin: 0; font: 400 14px/22px var(--font-sans); color: var(--text-2); }
+  .pv-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); }
+</style></head>
+<body class="ui-root">
+<div class="pv-page">
+  <div class="pv-bar" role="group" aria-label="미리보기 폭">
+    <p class="pv-cap">눌러 보기 — 앱 폭</p>
+    <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-w="100%" aria-pressed="true">넓게</button>
+    <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-w="860px" aria-pressed="false">중간(아이콘 사이드바)</button>
+    <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-w="390px" aria-pressed="false">휴대폰(서랍)</button>
+  </div>
+  <div class="pv-device" id="as-device">
+    <div class="ui-app-shell ui-app-shell--rail" data-ui="app-shell">
+      <a class="ui-app-shell__skip" href="#as-main">본문으로 건너뛰기</a>
+      <div class="ui-app-shell__grid">
+        <div class="ui-app-shell__side">
+          <nav class="ui-sidebar" data-ui="sidebar" data-select aria-label="주 메뉴">
+            <p class="ui-sidebar__brand">서비스 이름</p>
+            <div class="ui-sidebar__group">
+<ul class="ui-sidebar__list">
+  <li><a class="ui-sidebar__item" href="#" aria-current="page"><i class="ui-icon" data-icon="house"></i><span class="ui-sidebar__label">홈</span></a></li>
+  <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="chart-bar"></i><span class="ui-sidebar__label">대시보드</span></a></li>
+  <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="folder"></i><span class="ui-sidebar__label">프로젝트</span></a></li>
+  <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="check-square"></i><span class="ui-sidebar__label">내 작업</span><span class="ui-sidebar__count">12</span></a></li>
+  <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="chat-circle"></i><span class="ui-sidebar__label">메시지</span><span class="ui-badge ui-badge--count">3</span></a></li>
+  <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="users"></i><span class="ui-sidebar__label">멤버</span></a></li>
+  <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="gear"></i><span class="ui-sidebar__label">설정</span></a></li>
+</ul>
+            </div>
+          </nav>
+        </div>
+        <header class="ui-app-shell__top">
+          <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-app-shell__menu" data-ui-open="as-drawer" aria-label="메뉴 열기" aria-haspopup="dialog"><i class="ui-icon" data-icon="list"></i></button>
+          <h1 class="ui-app-shell__title">홈</h1>
+          <div class="ui-app-shell__spacer"></div>
+          <div class="ui-app-shell__search ui-input-wrap">
+            <i class="ui-icon" data-icon="magnifying-glass"></i>
+            <input class="ui-input ui-input--sm" type="search" placeholder="검색" aria-label="검색">
+          </div>
+          <div class="ui-app-shell__actions">
+            <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-app-shell__search-icon" aria-label="검색"><i class="ui-icon" data-icon="magnifying-glass"></i></button>
+            <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="알림"><i class="ui-icon" data-icon="bell"></i></button>
+            <span class="ui-avatar ui-avatar--sm" role="img" aria-label="김하늘">김</span>
+          </div>
+        </header>
+        <main class="ui-app-shell__main" id="as-main" tabindex="-1">
+          <div class="ui-stack ui-stack--24">
+            <section class="ui-section" aria-labelledby="as-s1">
+              <div class="ui-section__header">
+                <div class="ui-section__heading"><div class="ui-section__titleline"><h2 class="ui-section__title" id="as-s1">이번 주 요약</h2></div></div>
+                <div class="ui-section__actions"><button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-ui-toggle="as-detail" aria-expanded="false" aria-controls="as-detail">상세 패널</button></div>
+              </div>
+            </section>
+            <div class="ui-stat-group">
+              <div class="ui-stat"><div class="ui-stat__label">방문자</div><div class="ui-stat__value"><span class="ui-stat__number">1,284</span><span class="ui-stat__unit">명</span></div></div>
+              <div class="ui-stat"><div class="ui-stat__label">완료한 작업</div><div class="ui-stat__value"><span class="ui-stat__number">86</span><span class="ui-stat__unit">건</span></div></div>
+              <div class="ui-stat"><div class="ui-stat__label">열린 문의</div><div class="ui-stat__value"><span class="ui-stat__number">7</span><span class="ui-stat__unit">건</span></div></div>
+            </div>
+            <section class="ui-section" aria-labelledby="as-s2">
+              <div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h2 class="ui-section__title" id="as-s2">최근 작업</h2><span class="ui-section__count">6</span></div></div></div>
+              <ul class="pv-lines">
+                <li>디자인 검토<span>10-17</span></li><li>배포 일정 확정<span>10-18</span></li><li>고객 안내문 작성<span>10-21</span></li>
+                <li>분기 보고서 정리<span>10-22</span></li><li>접근성 점검<span>10-24</span></li><li>팀 회고 준비<span>10-25</span></li>
+              </ul>
+            </section>
+          </div>
+        </main>
+        <aside class="ui-app-shell__detail" id="as-detail" aria-label="상세" hidden>
+          <div class="pv-detail">
+            <div class="pv-head"><h2>디자인 검토</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-close aria-label="상세 닫기"><i class="ui-icon" data-icon="x"></i></button></div>
+            <p>마감 10-17. 담당 김하늘. 시안 열두 장 가운데 아홉 장을 확인했습니다.</p>
+          </div>
+        </aside>
+      </div>
+      <div class="ui-overlay ui-overlay--drawer ui-app-shell__drawer" id="as-drawer" data-ui="drawer" hidden>
+        <section class="ui-drawer ui-drawer--left" aria-label="주 메뉴">
+          <div class="ui-drawer__head"><h2 class="ui-drawer__title">서비스 이름</h2><button type="button" class="ui-drawer__close" data-ui-close aria-label="메뉴 닫기"><i class="ui-icon" data-icon="x"></i></button></div>
+          <div class="ui-drawer__body">
+            <nav class="ui-sidebar" data-ui="sidebar" data-select aria-label="주 메뉴">
+              <div class="ui-sidebar__group">
+<ul class="ui-sidebar__list">
+  <li><a class="ui-sidebar__item" href="#" aria-current="page"><i class="ui-icon" data-icon="house"></i><span class="ui-sidebar__label">홈</span></a></li>
+  <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="chart-bar"></i><span class="ui-sidebar__label">대시보드</span></a></li>
+  <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="folder"></i><span class="ui-sidebar__label">프로젝트</span></a></li>
+  <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="check-square"></i><span class="ui-sidebar__label">내 작업</span><span class="ui-sidebar__count">12</span></a></li>
+  <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="chat-circle"></i><span class="ui-sidebar__label">메시지</span><span class="ui-badge ui-badge--count">3</span></a></li>
+  <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="users"></i><span class="ui-sidebar__label">멤버</span></a></li>
+  <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="gear"></i><span class="ui-sidebar__label">설정</span></a></li>
+</ul>
+              </div>
+            </nav>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  (function () {
+    var device = document.getElementById("as-device"), btns = document.querySelectorAll("[data-w]");
+    var title = document.querySelector(".ui-app-shell__title");
+    [].forEach.call(btns, function (b) {
+      b.addEventListener("click", function () {
+        device.style.width = b.getAttribute("data-w");
+        [].forEach.call(btns, function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+      });
+    });
+    document.querySelector(".ui-app-shell").addEventListener("ui-sidebar:select", function (e) {
+      var l = e.detail.item.querySelector(".ui-sidebar__label");
+      if (l) title.textContent = l.textContent;
+    });
+  })();
+</script>
+</body></html>

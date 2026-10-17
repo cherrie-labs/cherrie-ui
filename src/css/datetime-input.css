@@ -1,0 +1,6 @@
+/* DateTimeInput */
+.ui-datetime-input__row { display: flex; align-items: flex-start; gap: var(--space-8); min-width: 0; }
+.ui-datetime-input__row > .ui-date-input { flex: 3 1 0; min-width: 0; }
+.ui-datetime-input__row > .ui-time-input { flex: 2 1 0; min-width: 0; }
+.ui-datetime-input__tz { display: flex; align-items: center; gap: var(--space-4); margin: 0; }
+.ui-datetime-input__tz .ui-icon { color: var(--text-3); }

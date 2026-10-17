@@ -1,0 +1,50 @@
+토글 단추를 묶어 여러 개를 켜거나 하나만 켜게 하는 묶음. 체크 성격과 라디오 성격 두 모드가 있다.
+
+## 언제 쓰나
+
+- 여럿을 동시에 켤 수 있는 보기 옵션: 보이는 열, 필터 조건. `data-mode="multiple"`이다.
+- 서로 배타적인 선택: 글자 정렬, 보기 방식. `data-mode="single"`이고 `radiogroup`이 된다.
+- 선택지가 글자 몇 개이고 값을 고르는 칸이면 `SegmentedControl`이 더 어울린다. ToggleGroup은 아이콘 단추나 도구 막대 안 묶음에 맞다.
+- 서식 도구 막대처럼 다른 단추와 한 줄에 놓이면 `Toolbar` 안에 넣는다.
+
+## 마크업
+
+```html
+<div class="ui-toggle-group" data-ui="toggle-group" data-mode="single" aria-label="글자 정렬">
+  <button type="button" class="ui-toggle-button ui-toggle-button--icon" data-value="left" aria-checked="true" aria-label="왼쪽 정렬">
+    <i class="ui-icon" data-icon="text-align-left"></i>
+  </button>
+  <button type="button" class="ui-toggle-button ui-toggle-button--icon" data-value="center" aria-checked="false" aria-label="가운데 정렬">…</button>
+</div>
+```
+
+- `multiple`이면 단추는 `aria-pressed`, `single`이면 `aria-checked`를 쓴다. 역할(`group`·`radiogroup`, `radio`)은 스크립트가 단다.
+- `ui-toggle-group--outline`은 묶음 전체를 테두리 상자로 감싼다.
+
+## 행동
+
+- 바뀔 때마다 `ui-toggle-group:change`가 오른다. `detail.value`는 `multiple`이면 켜진 `data-value`의 배열, `single`이면 하나의 값이다.
+- 명령형: `Armatura.toggleGroup.value(el)` · `.set(el, 값)`.
+- 키보드는 roving tabindex다. 묶음에서 Tab 정지점은 하나이고, 방향키·Home·End로 옮긴다. `single`은 옮기면서 바로 고르고, `multiple`은 옮기기만 하고 Space·Enter로 켠다.
+- `single`은 켜진 것을 다시 눌러도 꺼지지 않는다. 하나는 늘 켜져 있다.
+- `Toolbar` 안에서는 이동을 도구 막대가 맡는다.
+
+## 움직임
+
+- 켜짐 색 전환은 `duration-quick`, `ease-smooth-out`이다. 켜진 단추의 아이콘은 `fill` 굵기가 된다.
+
+## 소비자가 주는 것
+
+- 묶음의 이름(`aria-label`)과 단추마다 `data-value`.
+- 시작 상태. `single`은 하나를 켜 둔다.
+- 값이 바뀌었을 때 할 일.
+
+## 해야 할 것
+
+- 단추 사이 간격은 `gap`이 준다. 묶음 안에 margin을 따로 주지 않는다.
+- 아이콘 단추에는 모두 `aria-label`을 단다.
+
+## 하지 말 것
+
+- 서로 영향을 주는 선택지를 `multiple`로 만들지 않는다.
+- 단추가 여섯을 넘으면 `Select`나 `Menu`로 바꾼다.

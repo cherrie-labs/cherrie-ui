@@ -1,0 +1,49 @@
+화면과 절의 제목. 모양 단계(`display`·1·2·3)와 제목 옆 배지·동작 줄, 위 설명(eyebrow)이 있다.
+
+## 언제 쓰나
+
+- 화면 제목, 절 제목, 카드 제목처럼 아래 내용의 이름이 될 때 쓴다.
+- 절 머리에 건수·동작이 붙는 구조는 `Section`이 이미 갖고 있다. 이 컴포넌트는 글자 모양과 제목 줄만 맡는다.
+- 큰 숫자는 제목이 아니다. 요약 수치는 `Stat`을 쓴다. `ui-heading--display`는 제목 자리에 큰 글자가 필요한 첫 화면용이다.
+
+## 마크업
+
+```html
+<div class="ui-heading-group">
+  <p class="ui-heading__eyebrow">이번 주</p>
+  <div class="ui-heading-row">
+    <h2 class="ui-heading ui-heading--1">주문 현황</h2>
+    <span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>정상</span>
+    <div class="ui-heading-row__actions">
+      <button type="button" class="ui-btn ui-btn--primary ui-btn--sm">새 주문</button>
+    </div>
+  </div>
+  <p class="ui-heading__desc">지난 7일 동안 들어온 주문을 상태별로 모았습니다.</p>
+</div>
+```
+
+- 모양: `ui-heading--display`(36px) · `--1`(26px, 500px 이하 22px) · `--2`(20px) · `--3`(16px). 클래스만 쓰면 `--2`다.
+- **태그 단계와 모양 단계는 따로 고른다.** 문서 구조는 `h1`~`h6`로, 보이는 크기는 `--1`~`--3`로 정한다. 절 제목이 `h2`여도 화면에서 작게 보여야 하면 `<h2 class="ui-heading ui-heading--3">`이다. 단계를 건너뛰지 않는다.
+- `ui-heading__eyebrow`는 `overline` 스타일의 위 설명이다. `ui-heading__desc`는 아래 설명이다.
+- `ui-heading-row`는 제목·배지·동작을 한 줄에 놓고, 좁으면 줄을 바꾼다. 동작은 `ui-heading-row__actions`로 묶어 오른쪽 끝으로 민다.
+
+## 움직임
+
+없다. 제목은 움직이지 않는다.
+
+## 소비자가 주는 것
+
+- 제목 글자와 알맞은 태그(`h1`~`h6`). 화면에 `h1`은 하나다.
+- 배지 글자, 동작 단추.
+
+## 해야 할 것
+
+- 제목은 무엇의 이름인지 한눈에 읽히게 쓴다.
+- 한 화면에 모양 단계를 세 개 넘게 쓰지 않는다.
+- 제목에는 `text-wrap: balance`가 걸려 있다. 줄바꿈을 직접 넣지 않는다.
+
+## 하지 말 것
+
+- 모양이 마음에 든다는 이유로 태그 단계를 바꾸지 않는다. 낭독기 사용자가 구조를 잃는다.
+- `ui-heading` 안에 배지·단추를 넣지 않는다. `ui-heading-row`에 나란히 둔다.
+- `display`를 절 제목에 쓰지 않는다.

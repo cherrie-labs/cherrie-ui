@@ -1,0 +1,48 @@
+제목·설명·앞 표시·뒤 동작을 한 행으로 묶는 목록이다. 알림이나 검색 결과처럼 같은 형태의 항목을 훑을 때 쓴다.
+
+## 언제 쓰나
+
+각 항목에 제목과 짧은 설명이 있고 열을 맞춰 비교할 필요가 없을 때 쓴다. 여러 열의 수치를 비교하려면 Table을 쓴다. 묶음 제목은 `ui-list__heading`으로 표시한다.
+
+## 마크업
+
+```html
+<ul class="ui-list ui-list--card ui-list--divided">
+  <li><a class="ui-list__row" href="/notice/42">
+    <span class="ui-list__leading"><i class="ui-icon" data-icon="bell"></i></span>
+    <span class="ui-list__body">
+      <span class="ui-list__title">새 댓글이 등록됐습니다</span>
+      <span class="ui-list__description">발송 일정 문서 · 댓글 2개</span>
+    </span>
+    <span class="ui-list__meta">3분 전</span>
+  </a></li>
+</ul>
+<div class="ui-list" data-ui="list" role="listbox" aria-label="알림 분류">
+  <div class="ui-list__row" role="option" aria-selected="true" data-value="all">전체</div>
+  <div class="ui-list__row" role="option" aria-selected="false" data-value="mentions">언급</div>
+</div>
+```
+
+`--divided`는 행 사이 선, `--card`는 바깥 테두리와 바탕이다. `__leading`에 Avatar를 넣을 수도 있다. 빈 목록은 `ui-empty ui-empty--compact`, 불러오는 중에는 `ui-skeleton`과 바깥의 `aria-busy="true"`를 재사용한다.
+
+## 행동
+
+일반 목록의 링크와 단추는 기본 브라우저 동작을 따른다. `data-ui="list"`와 `role="listbox"`를 함께 쓰면 단일 선택을 연결한다. 위아래·Home·End는 포커스만 옮기고 Enter·Space·클릭은 선택한다. Tab으로는 현재 항목 하나만 방문한다. `data-value`는 소비자가 정한 값이다.
+
+`Armatura.list.select(rootOrId, value)`로 선택한다. `ui-list:select` 이벤트의 `detail`에는 `value`와 `option`이 있다. 처음부터 선택된 항목 또는 첫 항목이 Tab 진입점이다.
+
+## 움직임
+
+목록 자체에는 움직임이 없다. 로딩 자리의 맥박과 내용 전환은 기존 Skeleton의 규칙을 따른다. 포커스와 선택 바탕은 즉시 바뀐다.
+
+## 소비자가 주는 것
+
+제목·설명·시간·아이콘과 실제 링크 주소, 단추 동작을 준다. 선택 목록에는 보이는 제목과 연결한 `aria-labelledby` 또는 `aria-label`을 준다. 항목의 수와 로딩 상태도 소비자가 관리한다.
+
+## 해야 할 것
+
+선택된 행에는 `aria-selected="true"`를 쓴다. 행 안에 별도 동작이 있으면 일반 목록의 `div.ui-list__row` 안에 링크와 단추를 형제로 배치한다. 읽음 처리 결과처럼 바뀐 내용은 상태 영역으로 알린다.
+
+## 하지 말 것
+
+링크나 단추 안에 다른 단추를 넣지 않는다. `role="option"` 안에 조작 요소를 넣지 않는다. 일반 알림 목록에 선택 목적 없이 listbox 역할을 붙이지 않는다. 보조 설명이 길 때 한 줄 말줄임으로 정보를 숨기지 않는다.

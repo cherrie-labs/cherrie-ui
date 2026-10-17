@@ -1,0 +1,49 @@
+본문 글자의 크기·색·굵기와 줄 자르기, 형광 강조. 날짜·숫자를 같은 꼴로 만드는 `Armatura.format`도 이 폴더의 규칙이다.
+
+## 언제 쓰나
+
+- 문단, 보조 설명, 메타 정보처럼 읽는 글을 놓을 때 쓴다.
+- 읽는 긴 글(글 본문·약관)은 `Markdown`·`ui-prose`가 맡고, 한두 문단의 화면 문구는 이 클래스를 쓴다.
+
+## 마크업
+
+```html
+<p class="ui-text ui-text--lg">읽는 글은 큰 본문이다.</p>
+<p class="ui-text ui-text--sm ui-text--muted">최대 10MB까지 올릴 수 있습니다.</p>
+<p class="ui-text ui-text--clamp-2">두 줄까지만 보인다 …</p>
+<p class="ui-text">검색어 <mark class="ui-mark">결제</mark> 강조</p>
+```
+
+- 크기: 기본 `body`(14px) · `--lg`(16px) · `--sm`(13px) · `--caption`(12px).
+- 색: `--muted`(`text-2`) · `--subtle`(`text-3`) · `--danger` · `--success`. 상태 색은 낱말이나 아이콘과 같이 쓴다.
+- 굵기: `--medium` · `--strong`.
+- 자르기: `--truncate`(한 줄 말줄임) · `--clamp-2` · `--clamp-3`. 자른 글은 전체를 볼 길(`title`, 펼치기)을 둔다.
+- `--tabular`는 자릿수를 맞춘다. 숫자가 위아래로 놓일 때 쓴다. `--prose`는 `prose-max`에서 멈춘다.
+- `ui-mark`는 `accent-soft` 바탕의 강조다. 검색어 표시에 쓴다.
+
+## 날짜·숫자는 한 함수에서
+
+화면에 보이는 날짜·숫자는 손으로 짜지 않고 `Armatura.format`에서 만든다. 로캘은 `ko-KR`, 시간대는 실행 환경이고 `Armatura.format.setLocale(locale, timeZone)`로 바꾼다. 잘못된 값은 「—」이다. 이 폴더의 미리보기 하단에 결과표가 있다.
+
+| 호출 | 결과 |
+| --- | --- |
+| `date(v, "short")` · `"datetime"` · `"full"` · `"long"` · `"time"` | `10-17` · `10-17 14:30` · `2026-10-17 14:30` · `2026년 10월 17일` · `14:30` |
+| `relative(v, now?)` | `방금` · `3분 전` · `2시간 전` · `어제` · `3일 전`, 7일을 넘으면 `10-07`, 미래는 `3분 후` |
+| `number(n, {decimals})` · `percent(n, {decimals})` | `1,284` · `25.6%`(n 은 비율, 0.256) |
+| `currency(n, "KRW")` | `12,000원`. 그 밖의 통화는 Intl 통화 꼴 |
+| `bytes(n)` · `duration(ms)` | `1.2MB`(1024 기준, 소수 한 자리, `.0`은 뗀다) · `1시간 5분` · `3분 20초` |
+
+## 소비자가 주는 것
+
+- 글. 숫자와 날짜는 데이터에서 `Armatura.format`으로 만든다.
+
+## 해야 할 것
+
+- 줄을 자르는 곳은 부모 너비를 정해 준다.
+- 색은 의미 토큰이 입혀 준다. 낱말이 상태를 말하게 둔다.
+
+## 하지 말 것
+
+- 새 글자 크기를 만들지 않는다. 위 네 크기에서 고른다.
+- 연한 `--subtle`로 꼭 읽어야 할 문장을 쓰지 않는다. 메타 정보용이다.
+- 화면마다 `toLocaleString`으로 날짜를 따로 짜지 않는다.

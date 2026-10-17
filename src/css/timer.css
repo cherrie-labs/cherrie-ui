@@ -1,0 +1,14 @@
+/* Timer */
+.ui-timer { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-12) var(--space-16); }
+.ui-timer__display { font: 500 36px/40px var(--font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--text); }
+.ui-timer--sm .ui-timer__display { font: 600 20px/28px var(--font-display); letter-spacing: -0.02em; }
+.ui-timer__actions { display: flex; align-items: center; gap: var(--space-8); }
+[data-timer-when][hidden] { display: none; }
+
+/* 상태 색: 한 줄 남으면 주의, 끝나면 위험 */
+.ui-timer[data-tone="warning"] .ui-timer__display { color: var(--warning-text); }
+.ui-timer[data-tone="danger"] .ui-timer__display { color: var(--danger-text); }
+
+/* 「N초 뒤 다시」 작은 변형 */
+.ui-timer-resend { display: inline-flex; align-items: center; gap: var(--space-8); }
+.ui-timer-resend__count { font: 500 13px/20px var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-2); }

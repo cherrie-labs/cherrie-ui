@@ -1,0 +1,38 @@
+/* Mermaid — 다이어그램 틀(머리줄·탭·확대·축소·맞추기·원문 복사), 그리는 중, 문법 오류 */
+.ui-mermaid {
+  --_max: 480px;
+  min-width: 0; max-width: 100%; margin: 0; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); color: var(--text);
+}
+.ui-mermaid [hidden] { display: none !important; }
+.ui-mermaid__head {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8) var(--space-12);
+  padding: var(--space-8) var(--space-8) var(--space-8) var(--space-16); border-bottom: 1px solid var(--border);
+}
+.ui-mermaid__title { margin-right: auto; min-width: 0; font: 600 14px/20px var(--font-sans); color: var(--text); }
+.ui-mermaid__tools { display: flex; align-items: center; gap: var(--space-2); }
+.ui-mermaid__zoom { min-width: 4ch; text-align: center; font: 500 12px/16px var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text-2); }
+.ui-mermaid__sep { width: 1px; height: var(--space-16); margin: 0 var(--space-4); background: var(--border); }
+
+.ui-mermaid__body { position: relative; }
+.ui-mermaid__viewport { max-height: var(--_max); overflow: auto; padding: var(--space-16); }
+.ui-mermaid__viewport:focus-visible, .ui-mermaid__source:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+/* 확대하면 이 상자가 커진다(스크롤 범위). 그림은 그 안에서 transform scale 로만 커진다 */
+.ui-mermaid__sizer { margin-inline: auto; }
+.ui-mermaid__stage { transform-origin: 0 0; transform: scale(var(--_z, 1)); transition: transform var(--duration-quick) var(--ease-smooth-out); }
+.ui-mermaid__stage svg { display: block; max-width: none; height: auto; }
+.ui-mermaid__wait { display: grid; gap: var(--space-8); padding: var(--space-16); }
+.ui-mermaid__wait .ui-skeleton--block { height: 160px; }
+.ui-mermaid__rendered { animation: ui-reveal var(--duration-slow) var(--ease-in-out) both; }
+
+.ui-mermaid__source { margin: 0; max-height: var(--_max); overflow: auto; padding: var(--space-12) var(--space-16); background: var(--code-bg); color: var(--code-text); border-radius: 0 0 calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px); font: 400 12.5px/20px var(--font-mono); tab-size: 2; white-space: pre; }
+
+/* 문법 오류 — Alert danger 모양 */
+.ui-mermaid__error { margin: var(--space-16); }
+.ui-mermaid__msg { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 400 12.5px/20px var(--font-mono); color: var(--text); }
+.ui-mermaid__excerpt { margin: var(--space-8) 0 0; padding: var(--space-8) 0; overflow-x: auto; border-radius: var(--radius-md); background: var(--surface); font: 400 12.5px/20px var(--font-mono); color: var(--text); }
+.ui-mermaid__ln { display: block; width: max-content; min-width: 100%; padding: 0 var(--space-12) 0 0; white-space: pre; }
+.ui-mermaid__ln::before { content: attr(data-n); display: inline-block; width: 4ch; margin-right: var(--space-12); text-align: right; color: var(--text-3); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+.ui-mermaid__ln[data-err] { background: var(--danger-soft); color: var(--danger-text); }
+.ui-mermaid__ln[data-err]::before { color: var(--danger-text); }
+
+.ui-mermaid__status { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

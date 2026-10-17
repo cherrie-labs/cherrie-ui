@@ -1,0 +1,37 @@
+/* FormLayout */
+.ui-form-layout { --_label: 200px; container-type: inline-size; display: grid; gap: var(--space-24); min-width: 0; }
+.ui-form-layout > * { min-width: 0; }
+.ui-form-layout__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-16); align-items: start; }
+.ui-form-layout__row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ui-form-layout__group { display: grid; gap: var(--space-16); min-width: 0; margin: 0; padding: 0; border: 0; }
+.ui-form-layout__legend { padding: 0; margin: 0 0 var(--space-4); font: 600 16px/24px var(--font-sans); color: var(--text); }
+.ui-form-layout__desc { margin: 0; font: 400 14px/22px var(--font-sans); color: var(--text-2); max-width: var(--prose-max); }
+.ui-form-layout__legend + .ui-form-layout__desc { margin-top: calc(-1 * var(--space-4)); }
+.ui-form-layout__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-8); padding-top: var(--space-16); border-top: 1px solid var(--border); }
+/* 긴 폼: 제출 줄이 화면 아래에 붙어 따라온다 */
+.ui-form-layout__actions--sticky { position: sticky; bottom: 0; z-index: var(--z-sticky); padding-bottom: var(--space-16); background: var(--bg); }
+.ui-form-layout__summary { scroll-margin-top: var(--space-16); }
+.ui-form-layout__summary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.ui-form-layout__errors { display: grid; gap: var(--space-2); margin: 0; padding: 0 0 0 var(--space-20); font: 400 14px/22px var(--font-sans); }
+.ui-form-layout__errors a { color: var(--danger-text); text-decoration: underline; text-underline-offset: 2px; border-radius: var(--radius-xs); }
+.ui-form-layout__errors a:hover { text-decoration-thickness: 2px; }
+.ui-form-layout__errors a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.ui-form-layout__summary[hidden] { display: none; }
+
+/* 라벨을 왼쪽에 두는 두 열 */
+.ui-form-layout--horizontal .ui-form-layout__group > .ui-field,
+.ui-form-layout--horizontal > .ui-field { grid-template-columns: var(--_label) minmax(0, 1fr); column-gap: var(--space-24); }
+.ui-form-layout--horizontal .ui-field > * { grid-column: 2; }
+.ui-form-layout--horizontal .ui-field > .ui-field__label { grid-column: 1; grid-row: 1; padding-top: var(--space-10); }
+.ui-form-layout--horizontal .ui-form-layout__row { grid-template-columns: minmax(0, 1fr); }
+
+/* 폭이 좁으면(폼 상자 기준) 세로로 접힌다 */
+@container (max-width: 599px) {
+  .ui-form-layout--horizontal .ui-field { grid-template-columns: minmax(0, 1fr); }
+  .ui-form-layout--horizontal .ui-field > *, .ui-form-layout--horizontal .ui-field > .ui-field__label { grid-column: 1; grid-row: auto; padding-top: 0; }
+}
+@container (max-width: 479px) {
+  .ui-form-layout__row, .ui-form-layout__row--3 { grid-template-columns: minmax(0, 1fr); }
+  .ui-form-layout__actions { flex-wrap: nowrap; padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .ui-form-layout__actions > .ui-btn { flex: 1; min-width: 0; }
+}

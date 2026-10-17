@@ -1,0 +1,23 @@
+/* Heading */
+.ui-heading {
+  margin: 0; color: var(--text); text-wrap: balance;
+  font: 600 20px/28px var(--font-display); letter-spacing: -0.02em;
+}
+.ui-heading--display { font: 500 36px/40px var(--font-display); letter-spacing: -0.03em; }
+.ui-heading--1 { font: 600 26px/32px var(--font-display); letter-spacing: -0.02em; }
+.ui-heading--2 { font: 600 20px/28px var(--font-display); letter-spacing: -0.02em; }
+.ui-heading--3 { font: 600 16px/24px var(--font-display); letter-spacing: -0.01em; }
+@media (max-width: 500px) {
+  .ui-heading--1 { font-size: 22px; line-height: 28px; }
+  .ui-heading--display { font-size: 30px; line-height: 36px; }
+}
+
+/* 제목 + 위 설명 + 아래 설명 */
+.ui-heading-group { display: grid; gap: var(--space-4); min-width: 0; }
+.ui-heading__eyebrow { margin: 0; font: 500 11px/16px var(--font-mono); letter-spacing: 0.06em; color: var(--text-2); }
+.ui-heading__desc { margin: 0; max-width: var(--prose-max); font: 400 14px/22px var(--font-sans); color: var(--text-2); }
+
+/* 제목 옆 배지·동작 줄 */
+.ui-heading-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8) var(--space-12); min-width: 0; }
+.ui-heading-row > .ui-heading { min-width: 0; }
+.ui-heading-row__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); margin-inline-start: auto; }

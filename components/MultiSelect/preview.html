@@ -1,0 +1,102 @@
+<!-- @dsCard group="Forms" height=860 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>MultiSelect — preview</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  body { margin: 0; padding: var(--space-16); background: var(--bg); }
+  .pv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-24); align-items: start; }
+  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin: 0 0 var(--space-8); }
+  .pv-out { font: 400 13px/20px var(--font-sans); color: var(--text-2); min-height: 20px; margin-top: var(--space-8); }
+  .pv-stack { display: grid; gap: var(--space-16); }
+  .pv-pad { height: 160px; }
+</style>
+</head>
+
+<body class="ui-root">
+<div class="pv-grid">
+
+  <section>
+    <p class="pv-cap">눌러 보기 — 다섯 개를 골라 두었습니다. 칸을 벗어나면 「+2」로 줄어듭니다.</p>
+    <div class="ui-field">
+      <label class="ui-field__label" for="ms-skill">기술 스택</label>
+      <div class="ui-multi-select" data-ui="multi-select" data-name="skills" data-max-visible="3" id="ms-skill-root">
+        <div class="ui-multi-select__control"><div class="ui-multi-select__tags"><input class="ui-multi-select__input" id="ms-skill" type="text" placeholder="기술을 검색합니다" aria-describedby="ms-skill-help"></div></div>
+      </div>
+      <div class="ui-field__help" id="ms-skill-help">입력 칸이 비었을 때 Backspace로 마지막 태그를 지웁니다.</div>
+    </div>
+    <div class="pv-out" id="out-skill" role="status"></div>
+  </section>
+
+  <section>
+    <p class="pv-cap">눌러 보기 — 최대 3개. 다 고르면 나머지는 꺼집니다.</p>
+    <div class="ui-field">
+      <label class="ui-field__label" for="ms-team">참여 팀</label>
+      <div class="ui-multi-select" data-ui="multi-select" data-name="teams" data-max="3" id="ms-team-root">
+        <div class="ui-multi-select__control"><div class="ui-multi-select__tags"><input class="ui-multi-select__input" id="ms-team" type="text" placeholder="팀을 고릅니다" aria-describedby="ms-team-help"></div></div>
+      </div>
+      <div class="ui-field__help" id="ms-team-help">최대 3개까지 고를 수 있습니다.</div>
+    </div>
+    <div class="pv-out" id="out-team" role="status"></div>
+  </section>
+
+  <section>
+    <p class="pv-cap">오류</p>
+    <div class="ui-field">
+      <label class="ui-field__label" for="ms-err">알림 받을 팀</label>
+      <div class="ui-multi-select" data-ui="multi-select" id="ms-err-root">
+        <div class="ui-multi-select__control"><div class="ui-multi-select__tags"><input class="ui-multi-select__input" id="ms-err" type="text" placeholder="팀을 고릅니다" aria-invalid="true" aria-describedby="ms-err-msg"></div></div>
+      </div>
+      <div class="ui-field__error" id="ms-err-msg"><i class="ui-icon" data-icon="warning-circle"></i><span>알림 받을 팀을 한 곳 이상 골라 주세요.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="pv-cap">꺼짐 · 읽기 전용</p>
+    <div class="pv-stack">
+      <div class="ui-field">
+        <label class="ui-field__label" for="ms-dis">참여 팀</label>
+        <div class="ui-multi-select" data-ui="multi-select" id="ms-dis-root">
+          <div class="ui-multi-select__control"><div class="ui-multi-select__tags"><input class="ui-multi-select__input" id="ms-dis" type="text" disabled placeholder="지금은 고를 수 없습니다"></div></div>
+        </div>
+      </div>
+      <div class="ui-field">
+        <label class="ui-field__label" for="ms-ro">참여 팀</label>
+        <div class="ui-multi-select" data-ui="multi-select" id="ms-ro-root">
+          <div class="ui-multi-select__control"><div class="ui-multi-select__tags"><input class="ui-multi-select__input" id="ms-ro" type="text" readonly></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="pv-pad"></div>
+<script>
+(function () {
+  var SKILLS = ["TypeScript", "JavaScript", "Python", "Go", "Rust", "Java", "Kotlin", "Swift", "SQL", "GraphQL", "Docker", "Kubernetes"].map(function (s) {
+    return { value: s.toLowerCase(), label: s, meta: /^(TypeScript|JavaScript)$/.test(s) ? "웹" : /^(Docker|Kubernetes)$/.test(s) ? "인프라" : "" };
+  });
+  var TEAMS = ["디자인", "프론트엔드", "백엔드", "데이터", "제품", "운영", "보안", "고객 지원"].map(function (s, i) { return { value: "t" + i, label: s }; });
+  var out = function (id, t) { document.getElementById(id).textContent = t; };
+
+  Armatura.multiSelect.setOptions("ms-skill-root", SKILLS);
+  Armatura.multiSelect.setValue("ms-skill-root", ["typescript", "python", "go", "sql", "docker"]);
+  Armatura.multiSelect.setOptions("ms-team-root", TEAMS);
+  Armatura.multiSelect.setOptions("ms-err-root", TEAMS);
+  Armatura.multiSelect.setOptions("ms-dis-root", TEAMS);
+  Armatura.multiSelect.setValue("ms-dis-root", ["t0", "t2"]);
+  Armatura.multiSelect.setOptions("ms-ro-root", TEAMS);
+  Armatura.multiSelect.setValue("ms-ro-root", ["t1", "t3", "t5", "t6"]);
+
+  document.getElementById("ms-skill-root").addEventListener("ui-multi-select:change", function (e) {
+    out("out-skill", "고른 값 " + e.detail.values.length + "개: " + e.detail.options.map(function (o) { return o.label; }).join(", "));
+  });
+  document.getElementById("ms-team-root").addEventListener("ui-multi-select:change", function (e) {
+    out("out-team", e.detail.values.length ? "고른 팀 " + e.detail.values.length + "곳" : "");
+  });
+})();
+</script>
+</body>
+</html>

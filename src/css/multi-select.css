@@ -1,0 +1,14 @@
+/* MultiSelect — 여러 개를 골라 칸 안 태그로 보이는 선택 상자. 틀과 목록은 listbox.css */
+.ui-multi-select__source { display: none; }
+.ui-multi-select__tags { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+.ui-multi-select__tags .ui-tag { max-width: 100%; min-width: 0; }
+.ui-multi-select__input { flex: 1 1 64px; min-width: 64px; }
+.ui-multi-select__more { color: var(--text-2); background: var(--surface-sunken); font-variant-numeric: tabular-nums; }
+.ui-multi-select__more[hidden] { display: none; }
+/* 칸에서 나가면 앞 몇 개만 보이고 나머지는 「+3」으로 줄인다. 포커스가 들어오면 모두 펼친다 */
+.ui-multi-select:not(:focus-within) .ui-multi-select__tag[data-extra] { display: none; }
+.ui-multi-select:focus-within .ui-multi-select__more { display: none; }
+.ui-multi-select:not(:focus-within) .ui-multi-select__input { flex-basis: 0; min-width: 0; }
+.ui-multi-select__control:has(input:disabled) .ui-tag, .ui-multi-select__control:has(input[readonly]) .ui-tag { color: var(--text-3); }
+.ui-multi-select__control:has(input:disabled) .ui-tag { background: var(--surface-sunken); color: var(--text-disabled); }
+.ui-multi-select__control:has(input:disabled) .ui-tag__remove, .ui-multi-select__control:has(input[readonly]) .ui-tag__remove { display: none; }

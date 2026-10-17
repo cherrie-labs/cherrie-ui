@@ -1,0 +1,33 @@
+/* SegmentedControl — 값 고르기(radiogroup). 흰 알약이 고른 칸으로 미끄러진다. */
+.ui-segmented {
+  --_h: calc(var(--control-md) - var(--space-4));
+  --_n: 1; --_i: 0;
+  position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: stretch;
+  padding: var(--space-2); border-radius: var(--radius-md); background: var(--surface-sunken);
+  isolation: isolate;
+}
+.ui-segmented--sm { --_h: calc(var(--control-sm) - var(--space-4)); }
+.ui-segmented--block { display: grid; width: 100%; }
+.ui-segmented__thumb {
+  position: absolute; z-index: 0; top: var(--space-2); bottom: var(--space-2); left: var(--space-2);
+  width: calc((100% - var(--space-4)) / var(--_n));
+  border-radius: var(--radius-sm); background: var(--surface); box-shadow: var(--shadow-sm);
+  translate: calc(var(--_i) * 100%) 0; pointer-events: none;
+}
+.ui-segmented[data-ready] > .ui-segmented__thumb { transition: translate var(--duration-fast) var(--ease-smooth-out); }
+.ui-segmented__item {
+  position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-6);
+  min-width: var(--_h); height: var(--_h); padding: 0 var(--space-12); border-radius: var(--radius-sm);
+  color: var(--text-2); font: 500 14px/20px var(--font-sans); white-space: nowrap; cursor: pointer; user-select: none;
+  transition: color var(--duration-quick) var(--ease-smooth-out);
+}
+.ui-segmented--sm .ui-segmented__item { padding: 0 var(--space-8); font-size: 13px; }
+.ui-segmented__item--icon { padding: 0; }
+.ui-segmented__item svg { width: var(--icon-sm); height: var(--icon-sm); flex: none; }
+.ui-segmented__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.ui-segmented__item:hover { color: var(--text); }
+.ui-segmented__item:has(input:checked) { color: var(--text); }
+.ui-segmented__item:has(input:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.ui-segmented__item:has(input:disabled) { color: var(--text-disabled); cursor: not-allowed; }
+/* 스크립트가 아직 알약을 못 놓았을 때(또는 없을 때)도 고른 칸이 보이게 한다 */
+.ui-segmented:not([data-ready]) .ui-segmented__item:has(input:checked) { background: var(--surface); box-shadow: var(--shadow-sm); }

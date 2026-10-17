@@ -1,0 +1,51 @@
+숫자 입력 칸과 빼기·더하기 단추. 범위·간격·단위를 갖고 천 단위 쉼표로 보인다.
+
+## 언제 쓰나
+
+- 수량·금액·비율처럼 정확한 숫자를 넣을 때 쓴다.
+- 대략의 값을 끌어서 정하면 `Slider`다.
+- 계좌·전화번호처럼 계산하지 않는 숫자열은 `TextField`다.
+
+## 마크업
+
+```html
+<div class="ui-field">
+  <label class="ui-field__label" for="price">결제 금액</label>
+  <div class="ui-number-input" data-ui="number-input" data-min="1000" data-max="1000000" data-step="1000" data-unit="원" data-name="price">
+    <input class="ui-number-input__input" id="price" type="text" value="25000">
+  </div>
+  <div class="ui-field__help">1,000원 단위로 바뀝니다.</div>
+</div>
+```
+
+- 빼기·더하기 단추와 단위 글자, 폼 값을 담는 숨은 `input`은 스크립트가 만든다. 보이는 칸은 쉼표가 붙어서 폼 이름은 숨은 칸이 갖는다.
+- 속성: `data-min`·`data-max`·`data-step`(기본 1)·`data-page-step`(기본 step×10)·`data-unit`·`data-decimals`·`data-format="plain"`(쉼표 끔). 크기는 `ui-number-input--sm`·`--lg`.
+- 칸은 `role="spinbutton"`, `inputmode="decimal"`이다.
+
+## 행동
+
+- ↑·↓는 한 간격, Shift+↑·↓는 열 간격, PageUp·PageDown은 `data-page-step`, Home·End는 최소·최대다. 단추는 누르고 있으면 반복한다.
+- 입력 중에는 원값(`25000`), 칸을 떠나면 쉼표(`25,000`)로 보인다. 숫자와 소수점·빼기만 받는다.
+- 단추와 키는 범위 안으로 맞춘다. 직접 친 범위 밖 값은 남겨 두고 오류를 보인다(「1,000원 이상 1,000,000원 이하로 입력해 주세요」, 문구는 `data-range-error`).
+- 칸이 비어 있을 때 처음 누르면 범위에 든 0이 들어간다.
+- `ui-number-input:change`(`detail.value·valid`). 명령형: `Armatura.numberInput.getValue·setValue·refresh`.
+
+## 움직임
+
+단추 바탕은 `duration-quick`으로 바뀐다. 따로 움직이는 것은 없다.
+
+## 소비자가 주는 것
+
+- 이름표와 `id`, 범위·간격·단위, 폼 이름.
+- 꺼짐·읽기 전용은 칸의 `disabled`·`readonly`(바꾼 뒤에는 `refresh`). 서버 검증 오류는 `aria-invalid`와 오류 문장으로 건다.
+
+## 해야 할 것
+
+- 단위는 `data-unit`으로 붙이고 라벨에 반복하지 않는다.
+- 범위는 도움말에도 적는다.
+
+## 하지 말 것
+
+- 단위를 입력 글자 안에 섞어 쓰지 않는다. 값은 숫자뿐이다.
+- 자릿수가 긴 식별 번호에 쓰지 않는다.
+- `type="number"`로 바꾸지 않는다. 쉼표 표시와 한글 입력기 처리가 깨진다.

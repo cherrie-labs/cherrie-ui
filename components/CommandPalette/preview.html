@@ -1,0 +1,71 @@
+<!-- @dsCard group="Overlays" height=460 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>CommandPalette — preview</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+body { margin: 0; padding: var(--space-16); background: var(--bg); }
+.pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); }
+.pv-stage { position: relative; height: 420px; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface-sunken); }
+.pv-stage .ui-command-palette { position: absolute; padding-top: var(--space-32); }
+.pv-body { display: grid; place-content: center; justify-items: center; gap: var(--space-12); height: 100%; text-align: center; padding: var(--space-16); }
+.pv-out { min-height: 20px; font: 400 14px/20px var(--font-sans); color: var(--text-2); }
+.pv-out b { font-weight: 600; color: var(--text); }
+</style>
+</head>
+<body class="ui-root">
+<div class="pv-stage">
+  <div class="pv-body">
+    <span class="pv-cap">단추를 누르거나 이 프레임을 한 번 누른 뒤 ⌘K (Ctrl+K)를 눌러 보세요.</span>
+    <button type="button" class="ui-btn ui-btn--secondary" data-ui-open="pv-cp"><i class="ui-icon" data-icon="magnifying-glass"></i>명령 검색 <kbd class="ui-kbd">⌘K</kbd></button>
+    <div class="pv-out" id="pv-out" aria-live="polite">실행한 명령이 여기에 표시됩니다.</div>
+  </div>
+  <div class="ui-command-palette" id="pv-cp" data-ui="command-palette" hidden>
+    <div class="ui-command-palette__panel" aria-label="명령 팔레트">
+      <div class="ui-command-palette__search">
+        <i class="ui-icon" data-icon="magnifying-glass"></i>
+        <span class="ui-command-palette__crumb" hidden></span>
+        <input class="ui-command-palette__input" type="text" placeholder="명령이나 페이지 검색" aria-label="명령이나 페이지 검색">
+      </div>
+      <div class="ui-command-palette__list"></div>
+      <div class="ui-command-palette__empty" hidden></div>
+      <div class="ui-command-palette__foot">
+        <span><kbd class="ui-kbd">↑</kbd><kbd class="ui-kbd">↓</kbd> 이동</span>
+        <span><kbd class="ui-kbd">↵</kbd> 실행</span>
+        <span><kbd class="ui-kbd">⌫</kbd> 뒤로</span>
+        <span><kbd class="ui-kbd">esc</kbd> 닫기</span>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var cp = document.getElementById("pv-cp"), out = document.getElementById("pv-out");
+  Armatura.commandPalette.setItems(cp, [
+    { id: "recent-settings", group: "최근", name: "프로젝트 설정", hint: "설정", icon: "gear" },
+    { id: "recent-report", group: "최근", name: "지난주 보고서", hint: "문서", icon: "file-text" },
+    { id: "page-home", group: "페이지", name: "홈", hint: "대시보드", icon: "house", kbd: "G H" },
+    { id: "page-members", group: "페이지", name: "팀원", hint: "멤버 관리", icon: "users", kbd: "G M" },
+    { id: "page-alerts", group: "페이지", name: "알림", hint: "받은 알림", icon: "bell" },
+    { id: "act-new", group: "동작", name: "새 문서 만들기", icon: "plus", kbd: ["⌘", "N"] },
+    { id: "act-link", group: "동작", name: "링크 복사", icon: "link-simple", kbd: ["⌘", "L"] },
+    { id: "act-theme", group: "동작", name: "테마 바꾸기", icon: "palette", children: [
+      { id: "theme-light", name: "밝은 테마", icon: "sun" },
+      { id: "theme-dark", name: "어두운 테마", icon: "moon" },
+      { id: "theme-system", name: "시스템 설정 따르기", icon: "gear" }
+    ] },
+    { id: "act-logout", group: "동작", name: "로그아웃", icon: "sign-out" }
+  ]);
+  cp.addEventListener("ui-command:run", function (e) {
+    out.textContent = "";
+    out.appendChild(document.createTextNode("실행: "));
+    var b = document.createElement("b"); b.textContent = e.detail.item.name; out.appendChild(b);
+    out.appendChild(document.createTextNode(" (" + e.detail.id + ")"));
+  });
+})();
+</script>
+</body>
+</html>

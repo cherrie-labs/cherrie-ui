@@ -1,0 +1,91 @@
+<!-- @dsCard group="Data" height=640 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<title>Timer — preview</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  body { margin: 0; padding: var(--space-16); background: var(--bg); }
+  .pv-stack { display: grid; gap: var(--space-24); max-width: 640px; }
+  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-8); }
+  .pv-card { padding: var(--space-16); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); display: grid; gap: var(--space-12); justify-items: start; }
+  .pv-row { display: flex; flex-wrap: wrap; gap: var(--space-24); align-items: flex-start; }
+</style>
+</head>
+<body class="ui-root">
+<div class="pv-stack">
+  <section>
+    <div class="pv-cap">카운트다운 — 1분 남으면 주의색, 끝나면 위험색 (70초짜리, 눌러 보기)</div>
+    <div class="pv-card">
+      <div class="ui-timer" id="pv-cd" data-ui="timer" data-mode="countdown" data-duration="70">
+        <output class="ui-timer__display" role="timer" data-timer-display></output>
+        <div class="ui-timer__actions">
+          <button type="button" class="ui-btn ui-btn--primary ui-btn--sm" data-timer-action="toggle">
+            <span data-timer-when="idle paused ended"><i class="ui-icon" data-icon="play" data-weight="fill"></i></span>
+            <span data-timer-when="running" hidden><i class="ui-icon" data-icon="pause" data-weight="fill"></i></span>
+            <span data-timer-when="idle ended">시작</span>
+            <span data-timer-when="running" hidden>멈춤</span>
+            <span data-timer-when="paused" hidden>계속</span>
+          </button>
+          <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-timer-action="reset">
+            <i class="ui-icon" data-icon="arrow-counter-clockwise"></i>재설정
+          </button>
+        </div>
+      </div>
+      <span class="ui-text ui-text--sm ui-text--muted" id="pv-log">이벤트가 오면 여기에 적힙니다</span>
+    </div>
+  </section>
+  <section>
+    <div class="pv-cap">스톱워치 · 한 시간 넘는 카운트다운(hh:mm:ss) · 작은 크기</div>
+    <div class="pv-row">
+      <div class="pv-card">
+        <div class="ui-timer" data-ui="timer" data-mode="stopwatch">
+          <output class="ui-timer__display" role="timer" data-timer-display></output>
+          <div class="ui-timer__actions">
+            <button type="button" class="ui-btn ui-btn--primary ui-btn--sm" data-timer-action="toggle">
+              <span data-timer-when="idle paused ended"><i class="ui-icon" data-icon="play" data-weight="fill"></i></span>
+              <span data-timer-when="running" hidden><i class="ui-icon" data-icon="pause" data-weight="fill"></i></span>
+              <span data-timer-when="idle ended">시작</span>
+              <span data-timer-when="running" hidden>멈춤</span>
+              <span data-timer-when="paused" hidden>계속</span>
+            </button>
+            <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-timer-action="reset">재설정</button>
+          </div>
+        </div>
+      </div>
+      <div class="pv-card">
+        <div class="ui-timer ui-timer--sm" data-ui="timer" data-mode="countdown" data-duration="5400" data-timer-autostart>
+          <output class="ui-timer__display" role="timer" data-timer-display></output>
+          <span class="ui-text ui-text--sm ui-text--muted">남은 시간</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="pv-cap">N초 뒤 다시 — 인증번호 다시 보내기 (10초짜리)</div>
+    <div class="pv-card">
+      <div class="ui-timer-resend" data-ui="timer" data-mode="countdown" data-duration="10" data-timer-autostart>
+        <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="pv-resend" data-timer-action="restart" disabled>
+          인증번호 다시 보내기
+        </button>
+        <span class="ui-timer-resend__count" data-timer-when="running"><span data-timer-display data-format="seconds"></span>초 뒤 다시 보낼 수 있습니다</span>
+        <span class="ui-timer-resend__count" data-timer-when="idle ended" hidden>다시 보낼 수 있습니다</span>
+      </div>
+      <span class="ui-text ui-text--sm ui-text--muted" id="pv-sent">보낸 횟수 1</span>
+    </div>
+  </section>
+</div>
+<script>
+  var log = document.getElementById("pv-log");
+  ["start", "pause", "reset", "end"].forEach(function (n) {
+    document.getElementById("pv-cd").addEventListener("ui-timer:" + n, function () { log.textContent = "ui-timer:" + n; });
+  });
+  var sent = 1;
+  document.getElementById("pv-resend").addEventListener("click", function () {
+    document.getElementById("pv-sent").textContent = "보낸 횟수 " + (++sent);
+  });
+</script>
+</body>
+</html>

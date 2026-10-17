@@ -1,0 +1,60 @@
+<!-- @dsCard group="Overlays" height=400 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>ContextMenu — preview</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+body { margin: 0; padding: var(--space-16); background: var(--bg); }
+.pv-col { display: grid; gap: var(--space-12); }
+.pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); }
+.pv-files { display: grid; margin: 0; padding: var(--space-4); list-style: none; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+.pv-file { display: flex; align-items: center; gap: var(--space-12); min-height: var(--control-lg); padding: 0 var(--space-12); border-radius: var(--radius-md); font: 400 14px/20px var(--font-sans); color: var(--text); cursor: default; user-select: none; }
+.pv-file:hover { background: var(--surface-hover); }
+.pv-file:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.pv-file .ui-icon { flex: none; width: var(--icon-md); height: var(--icon-md); color: var(--text-2); }
+.pv-file__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pv-file__meta { font: 400 13px/20px var(--font-sans); color: var(--text-3); }
+.pv-out { min-height: 20px; font: 400 14px/20px var(--font-sans); color: var(--text-2); }
+.pv-out b { font-weight: 600; color: var(--text); }
+</style>
+</head>
+<body class="ui-root">
+<div class="pv-col">
+  <span class="pv-cap">행에서 오른쪽 단추를 누르세요. 키보드는 행에 포커스한 뒤 Shift+F10 이나 메뉴 키, 터치는 0.5초 길게 누르기입니다.</span>
+  <ul class="pv-files" data-ui="context-menu" data-context-menu="pv-cm" aria-label="파일 목록">
+    <li class="pv-file" tabindex="0" data-context-target="분기 보고서.pdf"><i class="ui-icon" data-icon="file-text"></i><span class="pv-file__name">분기 보고서.pdf</span><span class="pv-file__meta">2.4 MB</span></li>
+    <li class="pv-file" tabindex="0" data-context-target="디자인 시안"><i class="ui-icon" data-icon="folder-open"></i><span class="pv-file__name">디자인 시안</span><span class="pv-file__meta">12개 항목</span></li>
+    <li class="pv-file" tabindex="0" data-context-target="회의록 10월.txt"><i class="ui-icon" data-icon="file-text"></i><span class="pv-file__name">회의록 10월.txt</span><span class="pv-file__meta">8 KB</span></li>
+  </ul>
+  <div class="pv-out" id="pv-out" aria-live="polite">고른 동작이 여기에 표시됩니다.</div>
+</div>
+<div class="ui-menu ui-context-menu" id="pv-cm" role="menu" aria-label="파일 동작" hidden>
+  <button type="button" class="ui-menu__item" role="menuitem" data-value="open"><i class="ui-icon" data-icon="folder-open"></i><span class="ui-menu__text">열기</span><kbd class="ui-kbd">↵</kbd></button>
+  <button type="button" class="ui-menu__item" role="menuitem" data-value="rename"><i class="ui-icon" data-icon="pencil-simple"></i><span class="ui-menu__text">이름 바꾸기</span><kbd class="ui-kbd">F2</kbd></button>
+  <button type="button" class="ui-menu__item" role="menuitem" data-value="copy"><i class="ui-icon" data-icon="copy"></i><span class="ui-menu__text">복사</span><kbd class="ui-kbd">⌘C</kbd></button>
+  <div class="ui-context-menu__sub">
+    <button type="button" class="ui-menu__item" role="menuitem" aria-haspopup="menu" aria-controls="pv-cm-sub"><i class="ui-icon" data-icon="export"></i><span class="ui-menu__text">다른 이름으로 내보내기</span></button>
+    <div class="ui-menu ui-context-menu__submenu" id="pv-cm-sub" role="menu" aria-label="내보내기 형식" hidden>
+      <button type="button" class="ui-menu__item" role="menuitem" data-value="export-pdf"><span class="ui-menu__text">PDF 문서</span></button>
+      <button type="button" class="ui-menu__item" role="menuitem" data-value="export-png"><span class="ui-menu__text">PNG 이미지</span></button>
+      <button type="button" class="ui-menu__item" role="menuitem" data-value="export-txt"><span class="ui-menu__text">일반 텍스트</span></button>
+    </div>
+  </div>
+  <hr class="ui-menu__sep" role="separator">
+  <button type="button" class="ui-menu__item ui-menu__item--danger" role="menuitem" data-value="delete"><i class="ui-icon" data-icon="trash"></i><span class="ui-menu__text">삭제</span></button>
+</div>
+<script>
+document.querySelector('[data-ui~="context-menu"]').addEventListener("ui-context-menu:select", function (e) {
+  var out = document.getElementById("pv-out");
+  out.textContent = "";
+  var b = document.createElement("b");
+  b.textContent = e.detail.target.getAttribute("data-context-target") || "";
+  out.appendChild(b);
+  out.appendChild(document.createTextNode(" · " + e.detail.item.textContent.trim()));
+});
+</script>
+</body>
+</html>

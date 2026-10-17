@@ -1,0 +1,42 @@
+<!-- @dsCard group="Layout" height=520 -->
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>Divider — preview</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  body { margin: 0; padding: var(--space-16); background: var(--bg); }
+  .pv-page { display: grid; gap: var(--space-32); max-width: var(--bp-sm); }
+  .pv-cap { margin: 0 0 var(--space-12); font: 500 12px/16px var(--font-sans); color: var(--text-3); }
+  .pv-text { margin: 0; font: 400 14px/22px var(--font-sans); color: var(--text-2); }
+  .pv-bar { display: flex; align-items: center; gap: var(--space-12); height: var(--control-md); font: 500 14px/20px var(--font-sans); color: var(--text-2); }
+</style></head>
+<body class="ui-root">
+<div class="pv-page">
+  <section>
+    <p class="pv-cap">가로 — 기본과 진한 선</p>
+    <p class="pv-text">첫 번째 문단입니다.</p>
+    <hr class="ui-divider" style="margin: var(--space-16) 0">
+    <p class="pv-text">두 번째 문단입니다.</p>
+    <hr class="ui-divider ui-divider--strong" style="margin: var(--space-16) 0">
+    <p class="pv-text">세 번째 문단입니다.</p>
+  </section>
+  <section>
+    <p class="pv-cap">세로 — 한 줄 안의 항목을 가른다</p>
+    <div class="pv-bar"><span>보고서</span><span class="ui-divider ui-divider--vertical" role="separator" aria-orientation="vertical"></span><span>수정 10-17</span><span class="ui-divider ui-divider--vertical" role="separator" aria-orientation="vertical"></span><span>작성자 김하늘</span></div>
+  </section>
+  <section>
+    <p class="pv-cap">글자가 든 구분선 — 눌러 보기</p>
+    <div class="ui-stack ui-stack--16">
+      <button type="button" class="ui-btn ui-btn--secondary ui-btn--lg" id="dv-a">Google로 계속</button>
+      <div class="ui-divider ui-divider--label" role="separator"><span class="ui-divider__label" id="dv-label">또는</span></div>
+      <div class="ui-field"><label class="ui-field__label" for="dv-mail">이메일</label><input class="ui-input" id="dv-mail" type="email" placeholder="name@example.com"></div>
+      <div class="ui-cluster ui-cluster--8"><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" id="dv-swap">구분선 글자 바꾸기</button></div>
+    </div>
+  </section>
+</div>
+<script>
+  (function () {
+    var words = ["또는", "이메일로 계속", "그리고"], i = 0, lab = document.getElementById("dv-label");
+    document.getElementById("dv-swap").addEventListener("click", function () { i = (i + 1) % words.length; lab.textContent = words[i]; });
+  })();
+</script>
+</body></html>

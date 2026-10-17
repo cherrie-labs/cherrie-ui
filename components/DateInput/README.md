@@ -1,0 +1,47 @@
+날짜를 직접 쓰거나 달력에서 고르는 한 칸짜리 입력이다.
+
+## 언제 쓰나
+
+- 예약일, 마감일처럼 날짜 하나를 받을 때 쓴다.
+- 기간이면 `DateRangeInput`, 시각까지면 `DateTimeInput`이다.
+
+## 마크업
+
+```html
+<div class="ui-field ui-date-input" data-ui="date-input" data-name="visit_date"
+     data-min="2026-10-17" data-quick="today,tomorrow">
+  <label class="ui-field__label" for="visit">예약일</label>
+  <input class="ui-input" id="visit" placeholder="YYYY-MM-DD" required>
+  <div class="ui-field__help">오늘부터 예약할 수 있습니다.</div>
+</div>
+```
+
+- 속성: `data-value`, `data-min`, `data-max`, `data-format`(`iso`·`long`), `data-quick`(`today`·`tomorrow`·`yesterday`), `data-week-start`, `data-disable-weekends`.
+- 꺼짐·읽기 전용은 `input`의 `disabled`·`readonly`다.
+- 폼에는 숨은 입력이 `data-name`으로 `YYYY-MM-DD`를 보낸다. 보이는 칸에는 `name`이 붙지 않는다.
+
+## 행동
+
+- `2026-10-17`, `2026. 10. 17.`, `2026/10/17`, `20261017`, `2026년 10월 17일`을 읽는다. 칸을 벗어나거나 Enter를 누르면 확정하고 고른 표시 꼴로 고쳐 쓴다.
+- 잘못이면 값을 비우고 오류 문장을 칸 아래에 보인다. 범위 밖이면 고를 수 있는 범위를 말한다.
+- 달력 단추, 아래 화살표로 팝오버가 열린다. 날을 고르면 닫히고 포커스가 칸으로 돌아온다. Esc·바깥 누르기로도 닫힌다.
+- `date-input:change`(`detail.value`)가 올라오고 숨은 입력은 `change`를 낸다.
+- 명령형: `Armatura.dateInput.get(el)`의 `setValue`·`setOptions`·`open`·`validate`.
+
+## 움직임
+
+- 팝오버는 `Popover`와 같다: `duration-fast`, `scale-medium`→1. 오류는 `distance-small`·`distance-base` 흔들림.
+
+## 소비자가 주는 것
+
+- 보이는 label, 도움말, 범위 값. 쉬는 날 같은 규칙은 `setOptions({ isDisabled })`로 준다.
+
+## 해야 할 것
+
+- 표시 꼴은 제품에서 한 가지만 쓴다. 기본은 `2026-10-17`이고, 요일이 필요하면 `long`(`2026년 10월 17일 (토)`)이다.
+- 날짜에 시간대를 붙이지 않는다. 서버가 필요한 시간대로 해석한다.
+
+## 하지 말 것
+
+- 서버 검증을 이 칸의 검증으로 갈음하지 않는다.
+- 입력 칸을 읽기 전용으로 막고 달력만 쓰게 하지 않는다.

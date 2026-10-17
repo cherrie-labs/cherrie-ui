@@ -1,0 +1,151 @@
+<!-- @dsCard group="Forms" height=1000 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Combobox — preview</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  body { margin: 0; padding: var(--space-16); background: var(--bg); }
+  .pv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-24) var(--space-24); align-items: start; }
+  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin: 0 0 var(--space-8); }
+  .pv-out { font: 400 13px/20px var(--font-sans); color: var(--text-2); min-height: 20px; margin-top: var(--space-8); }
+  .pv-pad { height: 200px; }
+</style>
+</head>
+<body class="ui-root">
+<div class="pv-grid">
+
+  <section>
+    <p class="pv-cap">눌러 보기 — 나라 30곳. 「일」「아」를 쳐 보세요. 일치한 글자가 굵게 보입니다.</p>
+    <div class="ui-field">
+      <label class="ui-field__label" for="cb-country">나라</label>
+      <div class="ui-combobox" data-ui="combobox" data-name="country" id="cb-country-root">
+        <div class="ui-combobox__control"><input class="ui-combobox__input" id="cb-country" type="text" placeholder="나라 이름을 검색합니다" aria-describedby="cb-country-help"></div>
+      </div>
+      <div class="ui-field__help" id="cb-country-help">위아래 화살표로 고르고 Enter로 정합니다. Esc로 닫습니다.</div>
+    </div>
+    <div class="pv-out" id="out-country" role="status">고른 값이 여기에 나옵니다.</div>
+  </section>
+
+  <section>
+    <p class="pv-cap">눌러 보기 — 묶음 머리·아이콘·꺼진 항목·「새로 만들기」</p>
+    <div class="ui-field">
+      <label class="ui-field__label" for="cb-city">출장 도시</label>
+      <div class="ui-combobox" data-ui="combobox" data-name="city" data-creatable id="cb-city-root">
+        <div class="ui-combobox__control"><input class="ui-combobox__input" id="cb-city" type="text" placeholder="도시를 고르거나 직접 추가합니다"></div>
+      </div>
+      <div class="ui-field__help">목록에 없는 도시는 「새로 만들기」 행으로 추가합니다.</div>
+    </div>
+    <div class="pv-out" id="out-city" role="status"></div>
+  </section>
+
+  <section>
+    <p class="pv-cap">눌러 보기 — 비동기 검색. 가짜 서버가 0.4초 뒤에 답합니다.</p>
+    <div class="ui-field">
+      <label class="ui-field__label" for="cb-async">나라 검색(서버)</label>
+      <div class="ui-combobox" data-ui="combobox" data-async data-name="country-remote" id="cb-async-root">
+        <div class="ui-combobox__control"><input class="ui-combobox__input" id="cb-async" type="text" placeholder="두 글자 이상 입력하면 좋습니다"></div>
+      </div>
+      <div class="ui-field__help">치는 동안 목록에 스피너 행이 보입니다. 최대 8개를 보여 줍니다.</div>
+    </div>
+    <div class="pv-out" id="out-async" role="status"></div>
+  </section>
+
+  <section>
+    <p class="pv-cap">처음부터 값이 있는 칸 — 지우기 단추가 보입니다</p>
+    <div class="ui-field">
+      <label class="ui-field__label" for="cb-sel">거주 국가</label>
+      <div class="ui-combobox" data-ui="combobox" data-name="home" id="cb-sel-root">
+        <div class="ui-combobox__control"><input class="ui-combobox__input" id="cb-sel" type="text"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="pv-cap">오류</p>
+    <div class="ui-field">
+      <label class="ui-field__label" for="cb-err">배송 국가</label>
+      <div class="ui-combobox" data-ui="combobox" id="cb-err-root">
+        <div class="ui-combobox__control"><input class="ui-combobox__input" id="cb-err" type="text" aria-invalid="true" aria-describedby="cb-err-msg" placeholder="나라 이름을 검색합니다"></div>
+      </div>
+      <div class="ui-field__error" id="cb-err-msg"><i class="ui-icon" data-icon="warning-circle"></i><span>배송 국가를 목록에서 골라 주세요.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="pv-cap">꺼짐 · 읽기 전용</p>
+    <div style="display:grid; gap: var(--space-16)">
+      <div class="ui-field">
+        <label class="ui-field__label" for="cb-dis">나라</label>
+        <div class="ui-combobox" data-ui="combobox" id="cb-dis-root">
+          <div class="ui-combobox__control"><input class="ui-combobox__input" id="cb-dis" type="text" disabled placeholder="지금은 고를 수 없습니다"></div>
+        </div>
+      </div>
+      <div class="ui-field">
+        <label class="ui-field__label" for="cb-ro">나라</label>
+        <div class="ui-combobox" data-ui="combobox" id="cb-ro-root">
+          <div class="ui-combobox__control"><input class="ui-combobox__input" id="cb-ro" type="text" readonly></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="pv-pad"></div>
+<script>
+(function () {
+  var C = [
+    ["kr", "대한민국", "아시아"], ["jp", "일본", "아시아"], ["cn", "중국", "아시아"], ["tw", "대만", "아시아"], ["vn", "베트남", "아시아"],
+    ["th", "태국", "아시아"], ["sg", "싱가포르", "아시아"], ["in", "인도", "아시아"], ["id", "인도네시아", "아시아"], ["ph", "필리핀", "아시아"],
+    ["au", "호주", "오세아니아"], ["nz", "뉴질랜드", "오세아니아"], ["us", "미국", "북아메리카"], ["ca", "캐나다", "북아메리카"], ["mx", "멕시코", "북아메리카"],
+    ["br", "브라질", "남아메리카"], ["ar", "아르헨티나", "남아메리카"], ["cl", "칠레", "남아메리카"], ["gb", "영국", "유럽"], ["fr", "프랑스", "유럽"],
+    ["de", "독일", "유럽"], ["es", "스페인", "유럽"], ["it", "이탈리아", "유럽"], ["nl", "네덜란드", "유럽"], ["se", "스웨덴", "유럽"],
+    ["no", "노르웨이", "유럽"], ["tr", "튀르키예", "유럽"], ["eg", "이집트", "아프리카"], ["za", "남아프리카공화국", "아프리카"], ["ke", "케냐", "아프리카"]
+  ].map(function (c) { return { value: c[0], label: c[1], meta: c[2] }; });
+
+  var CITIES = [
+    { value: "seoul", label: "서울", group: "한국", icon: "map-pin", meta: "본사" },
+    { value: "busan", label: "부산", group: "한국", icon: "map-pin" },
+    { value: "jeju", label: "제주", group: "한국", icon: "map-pin", disabled: true, meta: "준비 중" },
+    { value: "tokyo", label: "도쿄", group: "일본", icon: "map-pin" },
+    { value: "osaka", label: "오사카", group: "일본", icon: "map-pin" },
+    { value: "fukuoka", label: "후쿠오카", group: "일본", icon: "map-pin", disabled: true, meta: "예약 마감" },
+    { value: "paris", label: "파리", group: "유럽", icon: "globe-simple" },
+    { value: "london", label: "런던", group: "유럽", icon: "globe-simple" },
+    { value: "berlin", label: "베를린", group: "유럽", icon: "globe-simple" }
+  ];
+
+  var out = function (id, t) { document.getElementById(id).textContent = t; };
+  Armatura.combobox.setOptions("cb-country-root", C);
+  Armatura.combobox.setOptions("cb-city-root", CITIES);
+  Armatura.combobox.setOptions("cb-sel-root", C);
+  Armatura.combobox.setOptions("cb-err-root", C);
+  Armatura.combobox.setValue("cb-sel-root", "kr");
+  Armatura.combobox.setValue("cb-ro-root", "jp", "일본");
+
+  document.getElementById("cb-country-root").addEventListener("ui-combobox:select", function (e) {
+    out("out-country", e.detail.value ? "고른 값: " + e.detail.label + " (" + e.detail.value + ")" : "고른 값이 없습니다.");
+  });
+  document.getElementById("cb-city-root").addEventListener("ui-combobox:select", function (e) {
+    out("out-city", e.detail.value ? (e.detail.created ? "새로 만든 도시: " : "고른 도시: ") + e.detail.label : "");
+  });
+
+  // 가짜 서버: 400ms 뒤에 포함 검색 결과를 돌려준다. 늦게 온 옛 답은 버린다.
+  var latest = 0;
+  var asyncRoot = document.getElementById("cb-async-root");
+  asyncRoot.addEventListener("ui-combobox:query", function (e) {
+    var q = e.detail.q.trim(), mine = ++latest;
+    setTimeout(function () {
+      if (mine !== latest) return;
+      var hit = C.filter(function (c) { return !q || c.label.indexOf(q) >= 0; }).slice(0, 8);
+      Armatura.combobox.setOptions(asyncRoot, hit);
+    }, 400);
+  });
+  asyncRoot.addEventListener("ui-combobox:select", function (e) {
+    out("out-async", e.detail.value ? "고른 값: " + e.detail.label : "");
+  });
+})();
+</script>
+</body>
+</html>

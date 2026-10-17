@@ -58,3 +58,7 @@
 - 오류를 빨간 테두리만으로 알리지 않는다.
 - 꺼진 칸을 `opacity`로 흐리지 않는다.
 - 칸마다 `margin`으로 간격을 주지 않는다. 부모의 `gap`을 쓴다.
+
+## 칸 끝 단추
+
+비밀번호 보이기·지우기처럼 칸 안 오른쪽에 붙는 작은 단추는 `ui-input-wrap` 안에 `ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm ui-input-wrap__end`로 둔다. 칸의 오른쪽 안쪽 여백은 자동으로 늘어난다. 단추에는 `aria-label`을, 보이기 토글에는 `aria-pressed`를 단다.

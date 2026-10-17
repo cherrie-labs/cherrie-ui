@@ -1,0 +1,62 @@
+<!-- @dsCard group="Forms" height=620 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>TimeInput — preview</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  body { margin: 0; padding: var(--space-16); background: var(--bg); }
+  .pv-stack { display: grid; gap: var(--space-24); max-width: var(--bp-sm); }
+  .pv-set { display: grid; gap: var(--space-8); }
+  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); }
+  .pv-out { margin: 0; font: 400 13px/20px var(--font-mono); color: var(--text-2); }
+  .pv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-16); align-items: start; }
+</style>
+</head>
+<body class="ui-root">
+<form class="pv-stack" onsubmit="return false">
+
+  <div class="pv-set">
+    <span class="pv-cap">눌러 보기 — 회의 시각. 목록(30분 간격)에서 고르거나 14:30 · 오후 2:30 처럼 직접 입력한다</span>
+    <div class="ui-field ui-time-input" id="ti-meet" data-ui="time-input" data-name="meeting_time" data-step="30" data-min="09:00" data-max="18:00" data-value="14:00">
+      <label class="ui-field__label" for="ti-meet-in">회의 시각</label>
+      <input class="ui-input" id="ti-meet-in" placeholder="14:30">
+      <div class="ui-field__help">업무 시간(09:00~18:00) 안에서 고릅니다.</div>
+    </div>
+    <p class="pv-out" id="ti-out" role="status">폼 값: meeting_time=14:00</p>
+  </div>
+
+  <div class="pv-grid">
+    <div class="ui-field ui-time-input" data-ui="time-input" data-hour12 data-step="15" data-value="14:30">
+      <label class="ui-field__label" for="ti-12-in">12시간 표시 · 15분 간격</label>
+      <input class="ui-input" id="ti-12-in" placeholder="오후 2:30">
+    </div>
+    <div class="ui-field ui-time-input" id="ti-err" data-ui="time-input">
+      <label class="ui-field__label" for="ti-err-in">시작 시각</label>
+      <input class="ui-input" id="ti-err-in">
+    </div>
+    <div class="ui-field ui-time-input" data-ui="time-input" data-value="09:00">
+      <label class="ui-field__label" for="ti-dis-in">꺼짐</label>
+      <input class="ui-input" id="ti-dis-in" disabled>
+    </div>
+    <div class="ui-field ui-time-input" data-ui="time-input" data-value="09:00">
+      <label class="ui-field__label" for="ti-ro-in">읽기 전용</label>
+      <input class="ui-input" id="ti-ro-in" readonly>
+    </div>
+  </div>
+
+</form>
+<script>
+  window.addEventListener("load", function () {
+    var out = document.getElementById("ti-out");
+    document.getElementById("ti-meet").addEventListener("time-input:change", function (e) {
+      out.textContent = "폼 값: meeting_time=" + (e.detail.value || "(비어 있음)");
+    });
+    document.getElementById("ti-err-in").value = "25:70";
+    Armatura.timeInput.get("ti-err").validate();
+  });
+</script>
+</body>
+</html>

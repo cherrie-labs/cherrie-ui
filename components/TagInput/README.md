@@ -1,0 +1,53 @@
+자유 입력 태그(Tokenizer). Enter·쉼표로 태그를 만들고, 형식이 틀린 태그는 붉게 표시한다.
+
+## 언제 쓰나
+
+- 초대할 이메일, 키워드처럼 후보 밖의 말을 여러 개 받을 때 쓴다.
+- 정해진 후보에서만 고르면 `MultiSelect`다.
+- 제안 목록을 붙일 수 있다. 제안은 참고일 뿐이고 직접 친 말도 태그가 된다.
+
+## 마크업
+
+```html
+<div class="ui-field">
+  <label class="ui-field__label" for="invitees">초대할 사람</label>
+  <div class="ui-tag-input" data-ui="tag-input" data-name="invitees" data-max="5" data-validate="email">
+    <div class="ui-tag-input__control">
+      <input class="ui-tag-input__input" id="invitees" type="text" placeholder="이메일을 입력하고 Enter">
+    </div>
+    <select class="ui-tag-input__source" hidden><option>제안 하나</option></select>
+  </div>
+</div>
+```
+
+- 제안 목록(`ui-tag-input__source`)은 없어도 된다. 있으면 `Combobox`와 같은 목록 상자가 뜬다.
+- 시작 태그는 `data-initial="a,b"`. 유효한 태그마다 `data-name`의 숨은 `input`이 생기고, 틀린 태그는 폼에 담기지 않는다.
+
+## 행동
+
+- Enter·쉼표로 만든다. 한글 조합 중에는 만들지 않는다. 칸을 떠날 때 남은 글자도 태그가 된다.
+- 쉼표·줄바꿈·세미콜론이 든 글을 붙이면 나뉘어 한꺼번에 태그가 된다.
+- 중복과 `data-max` 초과는 막고 칸을 흔든다. 이유는 오류 줄에 쓰고, 다음 입력에서 사라진다.
+- 검증: `data-validate="email"` 또는 `data-pattern="정규식"`, 문구는 `data-invalid-text`. 코드에서는 `Armatura.tagInput.setValidator(el, text => 오류문장 또는 "")`. 실패한 태그는 `danger` 테두리로 남고 오류 줄에 이유가 나온다.
+- `ui-tag-input:change`(`detail.values`·`invalid`). 명령형: `getValue·setValue·add·clear·setSuggestions`.
+- Backspace는 입력 칸이 비었을 때 마지막 태그를 지운다. 제안 목록의 키보드는 `Combobox`와 같다.
+
+## 움직임
+
+흔들림은 `ui-shake`(`distance-base`→`distance-small`, `duration-micro` 토막)다. 제안 목록은 `Menu`와 같다.
+
+## 소비자가 주는 것
+
+- 이름표와 `id`, 폼 이름, 상한, 검증 규칙과 오류 문장.
+- 형식이 틀린 태그가 있을 때 저장을 막을지는 소비자가 정한다(`detail.invalid`).
+
+## 해야 할 것
+
+- 오류 문장에 무엇이 틀렸고 어떻게 고치는지 쓴다(「name@example.com 처럼 입력해 주세요」).
+- 상한이 있으면 도움말에 적는다.
+
+## 하지 말 것
+
+- 틀린 태그를 말없이 지우지 않는다. 사람이 보고 고치게 남긴다.
+- 정해진 후보만 받는 곳에 쓰지 않는다. `MultiSelect`를 쓴다.
+- 쉼표가 들어가는 값(주소 등)을 받는 칸에 쓰지 않는다.

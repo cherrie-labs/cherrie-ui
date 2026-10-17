@@ -1,0 +1,45 @@
+시작일과 종료일을 한 칸에서 받는 기간 입력이다.
+
+## 언제 쓰나
+
+- 조회 기간 필터, 이용 기간처럼 두 날짜가 한 쌍일 때 쓴다.
+- 날짜 하나면 `DateInput`이다.
+
+## 마크업
+
+```html
+<div class="ui-field ui-date-range-input" data-ui="date-range-input"
+     data-name-start="from" data-name-end="to" data-max="2026-10-17">
+  <span class="ui-field__label">조회 기간</span>
+  <div class="ui-field__help">오늘까지의 기록만 볼 수 있습니다.</div>
+</div>
+```
+
+- 두 입력과 팝오버는 스크립트가 만든다. 속성: `data-start`·`data-end`, `data-min`·`data-max`, `data-format`, `data-presets`(비우면 목록 없음), `data-week-start`.
+- 꺼짐·읽기 전용은 호스트의 `data-disabled`·`data-readonly`다.
+- 숨은 입력 둘이 `YYYY-MM-DD`를 보낸다. 한쪽만 입력하면 다른 쪽은 빈 값이다.
+
+## 행동
+
+- 두 칸 모두 `DateInput`과 같은 꼴로 읽는다. 끝이 시작보다 앞이면 자리를 바꾸고 화면 낭독기에 알린다.
+- 팝오버: 폭이 `bp-lg` 이상이면 두 달을 나란히, 좁으면 한 달과 빠른 범위 줄이다. 빠른 범위는 오늘·지난 7일·지난 30일·이번 달·지난달이고, `data-max`·`data-min` 밖은 잘라서 쓴다.
+- 시작을 누르면 마우스를 옮기는 동안 범위와 일수가 미리 보인다. 끝을 누르면 닫힌다. 중간에 닫으면 원래 값으로 돌아간다.
+- `date-range-input:change`(`detail.start`·`end`). 명령형은 `Armatura.dateRangeInput.get(el)`의 `setValue(start, end)`·`getValue`·`open`.
+
+## 움직임
+
+- 팝오버 열림 `duration-fast`, `scale-medium`→1. 달 넘김은 `Calendar`의 페이지 슬라이드.
+
+## 소비자가 주는 것
+
+- label, 도움말, 가능한 범위. 서버에는 두 값을 따로 받는다.
+
+## 해야 할 것
+
+- 종료일은 그날을 포함한다. 서버에서 「종료일 다음 날 0시 미만」으로 바꿀 때는 그렇게 적는다.
+- 표시 꼴은 제품에서 한 가지로 통일한다(`2026-10-01 ~ 2026-10-17`).
+
+## 하지 말 것
+
+- 빠른 범위 이름을 날짜 계산 규칙 없이 바꾸지 않는다. 「지난 7일」은 오늘 포함 7일이다.
+- 한쪽만 있는 기간을 완성된 값으로 서버에 보내지 않는다.

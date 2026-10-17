@@ -1,0 +1,51 @@
+머리줄(파일 이름·언어·복사)이 달린 코드 상자와, 글 속에 끼우는 인라인 코드다. 줄 번호·줄 강조·diff·긴 줄 처리·펼치기를 갖춘다.
+
+## 언제 쓰나
+
+- 설정·명령·응답 예시처럼 여러 줄 코드를 보여 줄 때 쓴다.
+- 글 속 낱말 하나(`order_id`, `retry()`)는 인라인 `ui-code`다.
+- 코드를 고치게 하려면 코드 상자가 아니라 입력 칸(TextField)을 쓴다. 이 상자는 읽기 전용이다.
+
+## 마크업
+
+```html
+<figure class="ui-code-block ui-code-block--numbered" data-ui="code-block"
+        data-file="cart.js" data-lang="javascript" data-highlight="3,5-7">
+  <pre><code>function total(items) { … }</code></pre>
+</figure>
+
+<p>주문 번호는 <code class="ui-code">order_id</code> 로 넘긴다.</p>
+```
+
+- 코드 속 `<`·`&` 는 `&lt;`·`&amp;` 로 적는다.
+- 변형: `--numbered`(줄 번호, 선택되지 않음) · `--wrap`(긴 줄 줄바꿈, 기본은 가로 스크롤).
+- 머리줄은 스크립트가 `data-file`·`data-lang` 으로 만든다. 언어는 `<code class="language-js">` 에서도 읽는다.
+
+## 행동
+
+- `data-highlight="3,5-7"` 줄 강조. `data-diff` 는 줄 앞 `+`·`-` 로 바탕을 칠하고(`data-lang="diff"` 도 같다), 칠할 언어는 `data-lang` 이 정한다.
+- `data-max-height="240"` 을 넘으면 「펼치기」 단추가 생긴다(`aria-expanded`).
+- 복사 단추는 `clipboard` 로 원문을 복사하고 1.5초 동안 체크 아이콘과 「복사했습니다」를 보인다. 막히거나 1초 안에 답이 없으면 글자를 선택해 두고 직접 복사하라고 알린다. `data-copy="false"` 로 끈다.
+- `window.hljs`(highlight.js)가 있으면 칠하고, 없거나 모르는 언어면 칠하지 않은 채로 둔다. 상자 자체는 라이브러리에 기대지 않는다.
+- 코드 영역은 `tabindex="0"` 이라 키보드로 가로 스크롤한다.
+
+## 움직임
+
+- 복사 아이콘 교체: `duration-quick`, `scale-large`→1, 투명도, `ease-smooth-out`.
+- 펼치기 화살표 회전: `duration-quick`. 높이는 움직이지 않는다.
+
+## 소비자가 주는 것
+
+- 코드 원문, 언어(`data-lang`), 파일 이름(있으면).
+- highlight.js 와 필요한 언어. 라이브러리의 기본 테마 CSS 는 불러오지 않는다. `.hljs-*` 클래스를 `code-*` 토큰에 잇는 규칙이 `code-block.css` 에 있다.
+
+## 해야 할 것
+
+- 파일 이름이 있으면 머리줄에 적어 어디에 넣을 코드인지 알린다.
+- diff 의 기호 색은 `success-text`·`danger-text` 다. 색만으로 말하지 않게 `+`·`-` 글자를 그대로 둔다.
+
+## 하지 말 것
+
+- highlight.js 기본 테마 CSS 를 함께 불러오지 않는다. 두 테마와 토큰이 어긋난다.
+- 코드에 리터럴 색을 직접 입히지 않는다. 문법 색은 `code-*` 토큰만 쓴다.
+- 사용자 입력을 이스케이프 없이 `pre > code` 안에 넣지 않는다.

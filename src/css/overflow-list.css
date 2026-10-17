@@ -1,0 +1,9 @@
+/* OverflowList */
+.ui-overflow { position: relative; min-width: 0; color: var(--text); }
+.ui-overflow__track { display: flex; align-items: center; gap: var(--space-8); min-width: 0; overflow: hidden; }
+.ui-overflow__item, .ui-overflow__more { flex: none; white-space: nowrap; }
+.ui-overflow__item[hidden], .ui-overflow__more[hidden] { display: none; }
+.ui-overflow__panel { inset-inline: auto 0; width: max-content; min-width: 0; max-width: min(100%, var(--bp-sm)); max-height: calc(var(--control-lg) * 5); overflow: auto; }
+.ui-overflow__panel-list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); }
+/* 실측은 문서 흐름 밖에서 한다. 보이는 항목을 잠깐 늘려 놓지 않는다. */
+.ui-overflow__measure { position: fixed; left: -10000px; top: 0; display: flex; width: max-content; visibility: hidden; pointer-events: none; }

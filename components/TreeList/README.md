@@ -1,0 +1,51 @@
+프로젝트 폴더처럼 부모와 자식이 있는 자료를 탐색하는 트리다. 단일 선택과 부모의 일부 선택 상태를 표시하는 체크 트리를 제공한다.
+
+## 언제 쓰나
+
+파일 구조나 분류 계층을 탐색할 때 쓴다. 계층이 없는 항목은 List를 쓴다. 펼침 여부와 선택 여부는 서로 다른 상태다.
+
+## 마크업
+
+```html
+<ul class="ui-tree" data-ui="tree-list" role="tree" aria-label="프로젝트 파일">
+  <li role="treeitem" id="source" aria-expanded="true" aria-selected="false">
+    <div class="ui-tree__row">
+      <i class="ui-icon ui-tree__caret" data-icon="caret-right"></i>
+      <i class="ui-icon ui-tree__folder" data-icon="folder-open" data-weight="fill"></i>
+      <span class="ui-tree__label">src</span>
+    </div>
+    <ul role="group">
+      <li role="treeitem" aria-selected="false">
+        <div class="ui-tree__row">
+          <i class="ui-icon ui-tree__file" data-icon="file"></i>
+          <span class="ui-tree__label">App.tsx</span>
+        </div>
+      </li>
+    </ul>
+  </li>
+</ul>
+```
+
+체크 트리는 루트에 `data-checkable`, 각 항목에 `aria-checked`를 준다. 행 안에 `ui-check`의 숨긴 input과 상자·체크·가로줄을 넣는다. input은 `tabindex="-1"`, 바깥 표시는 `aria-hidden="true"`로 두고 treeitem이 선택을 알린다. 자세한 마크업은 preview를 따른다.
+
+## 행동
+
+위아래·Home·End는 보이는 노드 사이를 이동한다. 오른쪽은 펼치거나 첫 자식으로, 왼쪽은 접거나 부모로 간다. Enter·Space·행 클릭은 선택한다. 갈매기 클릭은 펼침만 바꾼다. 첫 글자 입력과 연속 입력으로 이름을 찾는다. 같은 글자를 반복하면 해당 글자로 시작하는 다음 항목으로 간다.
+
+일반 트리는 `aria-selected` 하나를, 체크 트리는 `aria-checked`를 쓴다. 부모 체크는 자손에 전파되고 자식 일부만 체크하면 부모는 `mixed`, input은 `indeterminate`가 된다. `Armatura.treeList.expand(itemOrId, boolean)`과 `.select(itemOrId)`를 제공한다. `ui-tree:select`·`:check`·`:toggle` 이벤트의 detail은 `item`·`value`·`checked`다.
+
+## 움직임
+
+갈매기만 `duration-fast` 250ms와 `ease-smooth-out`으로 90도 회전한다. 자식은 `hidden`으로 즉시 바꾸며 높이를 움직이지 않는다. 체크 선은 Checkbox의 기존 모션을 재사용한다.
+
+## 소비자가 주는 것
+
+트리 이름, 노드 이름, 계층 구조와 `data-value`, 초기 펼침·선택 상태를 준다. 실제 파일 열기나 저장은 이벤트를 받아 처리한다.
+
+## 해야 할 것
+
+폴더에만 `aria-expanded`를 준다. 자식 그룹은 부모 treeitem 안에 둔다. 일반 트리와 체크 트리를 별도로 쓰고 초기 체크 값은 끝 노드에 준다. 키보드 포커스는 현재 노드 하나만 방문한다.
+
+## 하지 말 것
+
+단일 트리에 선택과 체크의 의미를 섞지 않는다. 접힌 자식으로 포커스를 보내지 않는다. 계층 들여쓰기를 공백 문자로 흉내 내지 않는다. 체크 input을 별도 Tab 순서에 넣지 않는다.

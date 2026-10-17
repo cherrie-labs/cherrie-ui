@@ -1,0 +1,18 @@
+/* Toolbar */
+.ui-toolbar {
+  display: flex; align-items: center; gap: var(--space-4); min-width: 0;
+  padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface);
+}
+.ui-toolbar__items { display: flex; align-items: center; gap: var(--space-4); flex: 1 1 auto; min-width: 0; overflow: hidden; }
+.ui-toolbar__group { display: inline-flex; align-items: center; gap: var(--space-2); flex: none; }
+.ui-toolbar__group[hidden], .ui-toolbar__sep[hidden] { display: none; }
+.ui-toolbar__sep { flex: none; align-self: center; width: 1px; height: var(--icon-md); margin: 0 var(--space-4); border: 0; background: var(--border); }
+.ui-toolbar__spacer { flex: 1 1 auto; }
+.ui-toolbar__more { flex: none; }
+.ui-toolbar__more[hidden] { display: none; }
+.ui-toolbar .ui-btn { flex: none; }
+.ui-toolbar .ui-btn--ghost { color: var(--text-2); }
+.ui-toolbar .ui-btn--ghost:hover { color: var(--text); }
+.ui-toolbar .ui-btn--ghost:disabled { color: var(--text-disabled); background: transparent; }
+.ui-toolbar .ui-toggle-button:disabled { background: transparent; }
+.ui-toolbar .ui-btn:focus-visible, .ui-toolbar .ui-toggle-button:focus-visible { outline-offset: -2px; }

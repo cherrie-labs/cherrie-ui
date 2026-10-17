@@ -1,0 +1,174 @@
+<!-- @dsCard group="Templates" height=820 page -->
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>TemplateForm — preview</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  body { margin: 0; padding: var(--space-16); background: var(--bg); }
+  .pv-device { height: calc(100vh - 2 * var(--space-16)); min-height: 480px; border: 1px solid var(--border-strong); border-radius: var(--radius-lg); overflow: auto; background: var(--bg); }
+  .pv-page { display: grid; gap: var(--space-24); padding-block: var(--space-24) 0; }
+</style></head>
+<body class="ui-root">
+<div class="pv-device">
+<div class="ui-container ui-container--prose">
+<div class="pv-page">
+  <nav class="ui-breadcrumb" aria-label="경로">
+    <ol class="ui-breadcrumb__list">
+      <li class="ui-breadcrumb__item"><a class="ui-breadcrumb__link" href="#">프로젝트</a><span class="ui-breadcrumb__sep" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span></li>
+      <li class="ui-breadcrumb__item"><span class="ui-breadcrumb__current" aria-current="page">새 프로젝트</span></li>
+    </ol>
+  </nav>
+  <div class="ui-heading-group">
+    <h1 class="ui-heading ui-heading--1">새 프로젝트 만들기</h1>
+    <p class="ui-heading__desc">별표가 없는 칸은 나중에 채워도 됩니다.</p>
+  </div>
+
+  <form class="ui-form-layout" id="fm" data-ui="form-layout" novalidate>
+    <div class="ui-alert ui-alert--danger ui-form-layout__summary" role="alert" tabindex="-1" hidden>
+      <i class="ui-icon" data-icon="warning-circle"></i>
+      <div class="ui-alert__body">
+        <div class="ui-alert__title">입력을 확인해 주세요</div>
+        <ul class="ui-form-layout__errors"></ul>
+      </div>
+    </div>
+
+    <fieldset class="ui-form-layout__group">
+      <legend class="ui-form-layout__legend">기본 정보</legend>
+      <p class="ui-form-layout__desc">팀원 모두에게 보입니다.</p>
+      <div class="ui-field">
+        <label class="ui-field__label" for="fm-name">프로젝트 이름</label>
+        <input class="ui-input" id="fm-name" name="name" autocomplete="off" placeholder="예: 가을 캠페인" required>
+      </div>
+      <div class="ui-field">
+        <label class="ui-field__label" for="fm-desc">설명 <span class="ui-field__opt">(선택)</span></label>
+        <textarea class="ui-input" id="fm-desc" rows="3" maxlength="200" aria-describedby="fm-desc-count"></textarea>
+        <div class="ui-field__count" id="fm-desc-count">0 / 200</div>
+      </div>
+      <div class="ui-form-layout__row">
+        <div class="ui-field">
+          <label class="ui-field__label" for="fm-scope">공개 범위</label>
+          <div class="ui-select-wrap"><select class="ui-select" id="fm-scope"><option>팀 전체</option><option>초대한 사람만</option></select><i class="ui-icon" data-icon="caret-down"></i></div>
+        </div>
+        <div class="ui-field">
+          <label class="ui-field__label" for="fm-team">담당 팀</label>
+          <div class="ui-select-wrap"><select class="ui-select" id="fm-team"><option>디자인</option><option>개발</option><option>운영</option></select><i class="ui-icon" data-icon="caret-down"></i></div>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="ui-form-layout__group">
+      <legend class="ui-form-layout__legend">담당자</legend>
+      <div class="ui-form-layout__row">
+        <div class="ui-field">
+          <label class="ui-field__label" for="fm-owner">이름</label>
+          <input class="ui-input" id="fm-owner" name="owner" autocomplete="name" required>
+        </div>
+        <div class="ui-field">
+          <label class="ui-field__label" for="fm-mail">이메일</label>
+          <input class="ui-input" id="fm-mail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com" required>
+        </div>
+      </div>
+      <div class="ui-field">
+        <label class="ui-field__label" for="fm-tel">연락처 <span class="ui-field__opt">(선택)</span></label>
+        <input class="ui-input" id="fm-tel" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="fm-tel-help">
+        <div class="ui-field__help" id="fm-tel-help">급한 일이 생겼을 때만 사용합니다.</div>
+      </div>
+    </fieldset>
+
+    <fieldset class="ui-form-layout__group">
+      <legend class="ui-form-layout__legend">알림</legend>
+      <div class="ui-choice-group">
+        <label class="ui-check"><input type="checkbox" id="fm-n1" checked><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span>새 댓글</span></label>
+        <label class="ui-check"><input type="checkbox" id="fm-n2" checked><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span>마감이 가까워질 때</span></label>
+        <label class="ui-check"><input type="checkbox" id="fm-n3"><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span>주간 요약 메일</span></label>
+      </div>
+    </fieldset>
+
+    <div class="ui-field" id="fm-terms-field">
+      <label class="ui-check"><input type="checkbox" id="fm-terms"><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span>운영 정책에 동의합니다</span></label>
+    </div>
+
+    <div class="ui-form-layout__actions ui-form-layout__actions--sticky">
+      <button type="reset" class="ui-btn ui-btn--ghost">취소</button>
+      <button type="submit" class="ui-btn ui-btn--primary" id="fm-submit">프로젝트 만들기</button>
+    </div>
+  </form>
+</div>
+</div>
+</div>
+
+<script>
+(function () {
+  function start() {
+    var form = document.getElementById("fm"), submit = document.getElementById("fm-submit");
+    var FIELDS = [
+      { id: "fm-name", test: function (v) { return v.trim() !== ""; }, msg: "프로젝트 이름을 입력해 주세요." },
+      { id: "fm-owner", test: function (v) { return v.trim() !== ""; }, msg: "담당자 이름을 입력해 주세요." },
+      { id: "fm-mail", test: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); }, msg: "이메일 형식이 맞지 않습니다. name@example.com 처럼 입력해 주세요." },
+      { id: "fm-terms", checkbox: true, msg: "운영 정책에 동의해야 만들 수 있습니다. 체크해 주세요." }
+    ];
+    var flagged = {};
+    function value(f) { var el = document.getElementById(f.id); return f.checkbox ? el.checked : el.value; }
+    function ok(f) { return f.checkbox ? value(f) : f.test(value(f)); }
+    function errBox(f) {
+      var el = document.getElementById(f.id), box = document.getElementById(f.id + "-err");
+      if (!box) {
+        box = document.createElement("div");
+        box.className = "ui-field__error"; box.id = f.id + "-err";
+        box.innerHTML = '<i class="ui-icon" data-icon="warning-circle"></i><span></span>';
+        var anchor = f.checkbox ? el.closest(".ui-check") : el;
+        anchor.insertAdjacentElement("afterend", box);
+        Armatura.init(box);
+        var ids = (el.getAttribute("aria-describedby") || "").split(" ").filter(Boolean); ids.push(box.id);
+        el.setAttribute("aria-describedby", ids.join(" "));
+      }
+      return box;
+    }
+    function mark(f) {
+      var box = errBox(f); box.hidden = false; box.querySelector("span").textContent = f.msg;
+      document.getElementById(f.id).setAttribute("aria-invalid", "true");
+    }
+    function clear(f) {
+      var box = document.getElementById(f.id + "-err"); if (box) box.hidden = true;
+      document.getElementById(f.id).removeAttribute("aria-invalid");
+    }
+    function summary() {
+      var list = FIELDS.filter(function (f) { return flagged[f.id]; }).map(function (f) { return { id: f.id, message: f.msg }; });
+      if (list.length) Armatura.formLayout.showSummary(form, list); else Armatura.formLayout.hideSummary(form);
+    }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var bad = FIELDS.filter(function (f) { var good = ok(f); flagged[f.id] = !good; if (good) clear(f); else mark(f); return !good; });
+      summary();
+      if (bad.length) {
+        bad.forEach(function (f) {
+          var el = document.getElementById(f.id);
+          Armatura.motion.replay(f.checkbox ? el.closest(".ui-check") : el, "ui-shake");
+        });
+        return;
+      }
+      submit.setAttribute("aria-busy", "true");
+      submit.innerHTML = '<span class="ui-spinner" aria-hidden="true"></span><span class="ui-btn__label">만드는 중</span>';
+      setTimeout(function () {
+        submit.removeAttribute("aria-busy"); submit.textContent = "프로젝트 만들기";
+        Armatura.toast.show({ tone: "success", title: "프로젝트를 만들었습니다" });
+      }, 800);
+    });
+    // 오류가 난 칸만 입력 중에 바로 다시 검사한다
+    function recheck(e) {
+      var f = FIELDS.filter(function (x) { return x.id === e.target.id; })[0];
+      if (!f || !flagged[f.id]) return;
+      if (ok(f)) { flagged[f.id] = false; clear(f); summary(); }
+    }
+    form.addEventListener("input", recheck);
+    form.addEventListener("change", recheck);
+    form.addEventListener("reset", function () {
+      FIELDS.forEach(function (f) { flagged[f.id] = false; clear(f); });
+      Armatura.formLayout.hideSummary(form);
+    });
+    var d = document.getElementById("fm-desc"), c = document.getElementById("fm-desc-count");
+    d.addEventListener("input", function () { c.textContent = d.value.length + " / 200"; });
+  }
+  if (window.Armatura && document.readyState !== "loading") start(); else window.addEventListener("DOMContentLoaded", start);
+})();
+</script>
+</body></html>

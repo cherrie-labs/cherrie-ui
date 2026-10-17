@@ -1,0 +1,12 @@
+/* MetadataList */
+.ui-metadata { display: grid; gap: var(--space-16); margin: 0; color: var(--text); font: 400 14px/20px var(--font-sans); }
+.ui-metadata__item { display: grid; align-content: start; gap: var(--space-4); min-width: 0; }
+.ui-metadata dt { color: var(--text-3); font-size: 13px; }
+.ui-metadata dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+.ui-metadata__value { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); }
+.ui-metadata__value > span { min-width: 0; overflow-wrap: anywhere; }
+.ui-metadata__empty { color: var(--text-3); }
+.ui-metadata--horizontal .ui-metadata__item { grid-template-columns: var(--_key-width, 8em) minmax(0, 1fr); gap: var(--space-16); }
+.ui-metadata--columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ui-metadata__copy[data-copied="true"] { color: var(--success-text); }
+@media (max-width: 480px) { .ui-metadata--horizontal .ui-metadata__item { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); } .ui-metadata--columns { grid-template-columns: minmax(0, 1fr); } }

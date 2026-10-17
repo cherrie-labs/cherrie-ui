@@ -1,0 +1,62 @@
+폼 칸을 쌓고 묶고 나란히 놓고, 아래 제출 줄과 오류 요약까지 한 틀로 다루는 배치 틀이다.
+
+## 언제 쓰나
+
+- `ui-field`·`ui-input`·`ui-select`·`ui-check` 같은 칸을 여럿 담는 폼에 쓴다.
+- 칸 하나만 있는 검색 상자 같은 곳에는 쓰지 않는다.
+
+## 마크업
+
+```html
+<form class="ui-form-layout" data-ui="form-layout" novalidate>
+  <div class="ui-alert ui-alert--danger ui-form-layout__summary" role="alert" tabindex="-1" hidden>
+    <i class="ui-icon" data-icon="warning-circle"></i>
+    <div class="ui-alert__body">
+      <div class="ui-alert__title">입력을 확인해 주세요</div>
+      <ul class="ui-form-layout__errors"></ul>
+    </div>
+  </div>
+  <fieldset class="ui-form-layout__group">
+    <legend class="ui-form-layout__legend">기본 정보</legend>
+    <p class="ui-form-layout__desc">다른 멤버에게 보입니다.</p>
+    <div class="ui-field">…</div>
+    <div class="ui-form-layout__row"><div class="ui-field">…</div><div class="ui-field">…</div></div>
+  </fieldset>
+  <div class="ui-form-layout__actions">
+    <button type="reset" class="ui-btn ui-btn--ghost">취소</button>
+    <button type="submit" class="ui-btn ui-btn--primary">저장</button>
+  </div>
+</form>
+```
+
+- 기본은 세로 쌓기다. `ui-form-layout--horizontal`은 라벨을 왼쪽 두 열로 놓고, 폼 상자가 600px 미만이면 세로로 접힌다. 라벨 폭은 `--_label`(200px)이다.
+- `__row`는 두 칸 나란히(`__row--3`은 세 칸), 폼 상자가 480px 미만이면 한 칸씩이다.
+- `__group`은 fieldset 묶음이다. 제목 `__legend`, 설명 `__desc`.
+- `__actions`는 오른쪽 정렬이고 480px 미만에서는 단추가 폭을 나눠 가진다.
+
+## 행동
+
+- `data-ui="form-layout"`이 오류 요약의 링크(`<a href="#칸id">`)를 누르면 그 칸으로 스크롤하고 포커스를 둔다.
+- `Armatura.formLayout.showSummary(form, [{ id, message }])`가 요약을 채우고 보이고 포커스를 요약으로 옮긴다. `hideSummary(form)`으로 숨긴다. `focusField(id)`도 있다.
+
+## 움직임
+
+없다. 요약이 나타나는 것은 상태 바뀜이라 움직이지 않는다.
+
+## 소비자가 주는 것
+
+- 칸, 검증 규칙, 오류 문구. 칸마다 `aria-invalid`와 `ui-field__error`는 소비자가 건다.
+
+## 해야 할 것
+
+- 오류 요약은 제출 뒤 한 번에 모아 보이고, 각 칸 아래에도 같은 문구를 남긴다.
+- 요약의 문구는 무엇이 잘못됐고 어떻게 고치는지 한 문장이다.
+
+## 하지 말 것
+
+- 칸 사이 간격을 칸마다 margin으로 주지 않는다.
+- 제출 줄에 「확인」「예」 같은 단추 글자를 쓰지 않는다.
+
+## 따라오는 제출 줄
+
+화면보다 긴 폼은 `ui-form-layout__actions--sticky`를 더해 제출 줄이 화면 아래에 붙어 따라오게 한다. 바탕은 `bg`로 칠해 아래 내용이 비치지 않는다.

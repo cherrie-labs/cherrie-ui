@@ -1,0 +1,54 @@
+휴대폰 아래 탭 막대와, 위쪽 막대의 메뉴 단추로 여는 전체 화면 메뉴다.
+
+## 언제 쓰나
+
+- 주요 화면이 넷~다섯일 때 아래 탭 막대(`ui-mobile-nav`)를 쓴다. 여섯이 넘으면 전체 화면 메뉴로 보낸다.
+- `TopNav`나 상단 막대의 메뉴 단추가 열 패널은 전체 화면 메뉴(`ui-mobile-menu`)다.
+
+## 마크업
+
+```html
+<nav class="ui-mobile-nav ui-mobile-nav--fixed" data-ui="mobile-nav" data-select aria-label="하단 메뉴">
+  <a class="ui-mobile-nav__item" href="/" aria-current="page">
+    <span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="house"></i><i class="ui-icon" data-icon="house" data-weight="fill"></i></span>
+    <span class="ui-mobile-nav__label">홈</span>
+  </a>
+  …
+</nav>
+
+<div class="ui-mobile-menu" id="menu" data-ui="mobile-menu" hidden>
+  <div class="ui-mobile-menu__panel" aria-label="메뉴">
+    <div class="ui-mobile-menu__head"><p class="ui-mobile-menu__title">메뉴</p><button data-ui-close aria-label="메뉴 닫기">…</button></div>
+    <nav class="ui-mobile-menu__body">
+      <ul class="ui-mobile-menu__list"><li><a class="ui-mobile-menu__link" href="/">홈</a></li></ul>
+    </nav>
+    <div class="ui-mobile-menu__foot">…</div>
+  </div>
+</div>
+```
+
+- 탭 항목은 아이콘을 두 벌(보통·`fill`) 넣는다. 선택(`aria-current="page"`)이면 채운 아이콘과 `accent-text` 글자로 바뀐다.
+- 막대 아래는 `env(safe-area-inset-bottom)`만큼 비운다. `--fixed`는 화면 아래에 붙인다.
+
+## 행동
+
+- 탭 막대: `data-select`가 있으면 누른 탭이 선택되고 `ui-mobile-nav:select`(`detail.item`)가 뜬다.
+- 전체 화면 메뉴: 여는 단추 `data-ui-open="id"`, 닫는 단추 `data-ui-close`. 링크를 누르거나 Esc를 누르면 닫힌다. 열리면 포커스가 안으로 가고(Tab이 안에서만 돎) 닫히면 단추로 돌아온다. `Armatura.mobileNav.open(id)` · `close(id)`.
+
+## 움직임
+
+전체 화면 메뉴는 옆에서 들어온다. 열림 `duration-slow`, 닫힘 `duration-medium`, `blur-small`, `ease-smooth-out`. 탭 아이콘 전환은 `duration-quick`.
+
+## 소비자가 주는 것
+
+- 탭 항목(아이콘·글자), 메뉴 링크, 하단 동작 단추.
+
+## 해야 할 것
+
+- 탭 글자는 짧게(두~네 글자) 쓴다. 아이콘만 두지 않는다.
+- 본문 아래가 탭 막대에 가리지 않게 `--fixed`를 쓸 때는 본문에 막대 높이만큼 여백을 둔다.
+
+## 하지 말 것
+
+- 탭이 여섯 개를 넘지 않게 한다.
+- 선택 표시를 색만으로 하지 않는다(채운 아이콘이 같이 간다).

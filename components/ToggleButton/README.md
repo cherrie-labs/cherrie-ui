@@ -1,0 +1,51 @@
+켜고 끄는 단추. 굵게·즐겨찾기처럼 눌러 두면 그 상태가 남는 동작에 쓴다.
+
+## 언제 쓰나
+
+- 눌러 두면 켜진 채로 남는 동작: 굵게, 알림 받기, 즐겨찾기, 초안만 보기.
+- 누를 때마다 무슨 일이 한 번 일어나는 동작은 `Button`이다. 켜짐이 화면에 남지 않는다.
+- 설정을 켜고 끄고 저장은 따로 하는 폼이면 `Switch`가 맞다. ToggleButton은 도구 막대나 필터처럼 바로 보이는 자리에 둔다.
+- 여럿을 묶어 하나만 켜야 하면 `ToggleGroup`, 값을 고르는 칸이면 `SegmentedControl`이다.
+
+## 마크업
+
+```html
+<button type="button" class="ui-toggle-button" aria-pressed="false">
+  <i class="ui-icon" data-icon="star"></i>즐겨찾기
+</button>
+
+<button type="button" class="ui-toggle-button ui-toggle-button--icon" aria-pressed="false" aria-label="굵게">
+  <i class="ui-icon" data-icon="text-b"></i>
+</button>
+```
+
+- 변형: 기본(투명) · `ui-toggle-button--outline`(테두리). 크기: 기본(`control-md`) · `ui-toggle-button--sm`(`control-sm`). 글자 없는 정사각은 `ui-toggle-button--icon`.
+- 켜짐은 `accent-soft` 바탕에 `accent-text` 글자다.
+
+## 행동
+
+- `aria-pressed`가 있는 `ui-toggle-button`은 자동으로 붙는다. 누르면 `aria-pressed`가 뒤집히고, 바뀐 값은 `ui-toggle:change` 이벤트(`detail.pressed`)로 알린다.
+- 켜지면 단추 안 아이콘이 `fill` 굵기로 바뀌고, 꺼지면 `regular`로 돌아온다. 스크립트가 `Armatura.icon`으로 다시 그린다.
+- 명령형: `Armatura.toggleButton.set(el, true)` · `.toggle(el)` · `.isOn(el)`.
+- 키보드는 단추 그대로다. Tab으로 오고 Space·Enter로 켜고 끈다.
+
+## 움직임
+
+- 바탕·테두리·글자 색 전환은 `duration-quick`, `ease-smooth-out`이다. 아이콘은 굵기만 바뀌고 움직이지 않는다.
+
+## 소비자가 주는 것
+
+- 시작 상태: `aria-pressed="true|false"`. 이 속성이 없으면 스크립트가 붙지 않는다.
+- 글자 없는 단추의 이름(`aria-label`). 이름은 켜짐과 상관없이 같게 둔다(「굵게」). 「굵게 켜기」로 바꾸지 않는다.
+- 켜졌을 때 실제로 일어날 일(서식 적용, 필터 적용). `ui-toggle:change`를 받아 처리한다.
+
+## 해야 할 것
+
+- 켜짐과 꺼짐이 아이콘 굵기와 바탕으로 함께 달라 보이게 둔다. 색만으로 알리지 않는다.
+- 도구 막대에서는 `ui-toggle-button--sm`과 아이콘 단추를 쓴다.
+
+## 하지 말 것
+
+- 글자를 켜짐에 따라 바꾸지 않는다(「켜기」↔「끄기」). `aria-pressed`가 이미 뜻을 말한다.
+- 한 번 누르고 끝나는 동작에 쓰지 않는다.
+- 꺼짐을 `opacity`로 만들지 않는다. `disabled`가 `surface-sunken`과 `text-disabled`를 입힌다.

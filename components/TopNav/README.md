@@ -1,0 +1,52 @@
+서비스 이름·주요 링크·동작을 가로로 놓은 위쪽 내비게이션 막대다. 스크롤하면 그림자가 생긴다.
+
+## 언제 쓰나
+
+- 공개 사이트나 사이드바 없는 앱의 맨 위에 쓴다. 사이드바가 있는 업무 앱은 `AppShell`이다.
+- 막대 폭이 768px 미만이면 링크가 접히고 메뉴 단추(`ui-top-nav__toggle`)가 `MobileNav`의 전체 화면 메뉴를 연다.
+
+## 마크업
+
+```html
+<header class="ui-top-nav" data-ui="top-nav">
+  <div class="ui-top-nav__inner">
+    <button class="ui-btn ui-btn--ghost ui-btn--icon ui-top-nav__toggle" data-ui-open="menu" aria-label="메뉴 열기">…</button>
+    <a class="ui-top-nav__brand" href="/">서비스 이름</a>
+    <nav class="ui-top-nav__links" aria-label="주요 메뉴">
+      <a class="ui-top-nav__link" href="/" aria-current="page">홈</a>
+      <div class="ui-menu-anchor">
+        <button class="ui-top-nav__link" data-ui="menu" aria-controls="m1">제품 <i class="ui-icon" data-icon="caret-down"></i></button>
+        <div class="ui-menu" id="m1" hidden>…</div>
+      </div>
+    </nav>
+    <div class="ui-top-nav__actions">…아이콘 단추·알림·아바타 메뉴…</div>
+  </div>
+</header>
+```
+
+- 서비스 이름은 글자만 쓴다. 로고는 제품이 넣는다.
+- 현재 페이지 링크는 `aria-current="page"`이고 `accent` 밑줄이 붙는다.
+- 드롭다운은 `Menu`를 그대로 쓴다. 오른쪽 끝 메뉴는 `ui-menu--end`.
+- `ui-top-nav--full`은 `content-max` 제한을 푼다.
+
+## 행동
+
+- `data-ui="top-nav"`가 스크롤 상자(`data-scroll-target="id"`, 없으면 가장 가까운 스크롤 상자, 없으면 창)를 보고 `data-scrolled`를 건다. 그림자는 이 속성에 따라 `duration-fast`로 나타난다.
+
+## 움직임
+
+그림자의 투명도만 움직인다(`duration-fast`, `ease-smooth-out`). 링크 hover는 `duration-quick`.
+
+## 소비자가 주는 것
+
+- 링크, 동작 단추, 접힌 뒤에 열릴 `ui-mobile-menu`.
+
+## 해야 할 것
+
+- 메뉴 항목이 링크이면 `a`에 `role="menuitem"`을 단다.
+- 전체 화면 메뉴는 막대 바깥(형제)에 둔다. 막대 안에 두면 막대 크기에 갇힌다.
+
+## 하지 말 것
+
+- 링크를 여섯 개 넘게 늘어놓지 않는다. 넘치면 드롭다운으로 묶는다.
+- 현재 페이지 표시를 색만으로 하지 않는다.

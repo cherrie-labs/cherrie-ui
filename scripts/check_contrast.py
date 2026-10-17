@@ -26,6 +26,9 @@ def pairs():
         for bg in (f"{s}-soft", "surface", "bg"):
             yield f"{s}-text", bg, 4.5
         yield s, "surface", 3
+    for fg in ("code-text", "code-comment", "code-keyword", "code-string", "code-number", "code-function", "code-type"):
+        for bg in ("code-bg", "code-line-highlight", "code-added-bg", "code-removed-bg"):
+            yield fg, bg, 4.5
     for i in range(1, 7):
         yield f"data-{i}", "surface", 3
 

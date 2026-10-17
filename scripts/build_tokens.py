@@ -35,11 +35,13 @@ def main():
     themed = per_theme(doc, ("color", "shadow"))
     for i, t in enumerate(ids):
         sel = f':root, [data-theme="{t}"]' if i == 0 else f'[data-theme="{t}"]'
-        lines.append(sel + " {")
-        if i > 0:
-            lines.append("  color-scheme: dark;" if t == "dark" else "")
-        lines += [f"  --{n}: {css_value(v)};" for n, v in themed[t]]
-        lines += ["}", ""]
+        block = [f"  --{n}: {css_value(v)};" for n, v in themed[t]]
+        scheme = "  color-scheme: dark;" if t == "dark" else "  color-scheme: light;"
+        lines += [sel + " {", scheme] + block + ["}", ""]
+        if t == "dark":
+            # 속성이 없으면 시스템 설정을 따른다. data-theme="light" 로 고정할 수 있다.
+            lines += ['@media (prefers-color-scheme: dark) {', '  :root:not([data-theme]) {', "  " + scheme]
+            lines += ["  " + b for b in block] + ["  }", "}", ""]
     lines.append(":root {")
     for fam, body in doc.items():
         if fam in ("name", "version", "color", "type", "shadow") or not isinstance(body, dict):

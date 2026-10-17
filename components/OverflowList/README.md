@@ -1,0 +1,47 @@
+한 줄에 들어가는 항목만 표시하고 나머지를 +N 단추로 펼치는 목록이다. 가용 너비와 항목의 실제 폭을 재서 표시 개수를 결정한다.
+
+## 언제 쓰나
+
+분류 Tag나 담당자 Avatar처럼 짧은 항목을 한 줄 안에 모을 때 쓴다. 모든 항목을 동시에 비교해야 한다면 줄바꿈하는 일반 목록이 알맞다.
+
+## 마크업
+
+```html
+<div class="ui-overflow" data-ui="overflow-list" id="topics" data-max="3">
+  <div class="ui-overflow__track">
+    <span class="ui-overflow__item"><span class="ui-tag">기획</span></span>
+    <span class="ui-overflow__item"><span class="ui-tag">개발</span></span>
+    <span class="ui-overflow__item"><span class="ui-tag">운영</span></span>
+    <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm ui-overflow__more" hidden>
+      더 보기
+    </button>
+  </div>
+  <div class="ui-popover ui-overflow__panel" hidden>
+    <div class="ui-overflow__panel-list"></div>
+  </div>
+</div>
+```
+
+`data-max`는 너비가 넉넉해도 한 줄에서 표시할 최대 개수다. 생략하면 너비만 기준으로 삼는다. 0이면 전부 +N 뒤에 둔다. 각 항목을 `ui-overflow__item`으로 감싸고 펼칠 상자는 비워 둔다.
+
+## 행동
+
+ResizeObserver로 너비가 바뀌면 다시 잰다. 항목과 +N 단추의 폭, 항목 사이 간격을 포함한다. 원본 항목을 줄과 패널 사이로 옮기므로 항목의 이벤트 리스너와 상태가 유지된다. 복제본은 측정에만 쓰고 바로 지운다.
+
++N을 누르면 이름 있는 비모달 dialog가 열리고 패널로 포커스가 간다. Esc는 닫고 단추로 돌아온다. 바깥 누르기나 목록 밖으로의 포커스 이동도 닫는다. Tab을 가두지 않는다. `Armatura.overflowList.open(rootOrId)`·`.close(rootOrId)`·`.refresh(rootOrId)`를 제공한다. 동적으로 항목을 추가하거나 제거한 뒤에는 refresh를 부른다.
+
+## 움직임
+
+열림은 Popover의 `duration-fast` 250ms·`scale-medium`·`ease-smooth-out`, 닫힘은 `duration-quick` 150ms·`scale-tiny`다. 닫힘은 `Armatura.motion.leave`를 사용한다. 항목 너비나 목록 높이는 애니메이션하지 않는다.
+
+## 소비자가 주는 것
+
+고정된 순서의 짧은 항목, 각 Avatar의 이름, 필요한 항목 동작과 최대 개수를 준다. 루트가 들어갈 가용 너비는 부모 레이아웃이 정한다. 팝오버를 자르는 overflow 조상을 피한다.
+
+## 해야 할 것
+
+아이콘이나 Avatar에는 접근 가능한 이름을 준다. 복잡한 폼보다 짧은 Tag·Avatar를 넣는다. 동적으로 만든 요소를 초기화한 뒤 크기를 다시 확인한다. +N이 들어갈 최소 너비는 확보한다.
+
+## 하지 말 것
+
+숨긴 개수를 하드코딩하지 않는다. 항목을 문자열로 다시 만들어 기존 이벤트와 상태를 잃지 않는다. 패널의 사본을 별도로 관리하지 않는다. 남은 항목을 보려면 마우스가 꼭 필요하도록 만들지 않는다.

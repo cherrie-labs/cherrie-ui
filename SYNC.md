@@ -7,12 +7,13 @@
 | 저장소 | 페이지(`project/` 아래) | 설명 |
 | --- | --- | --- |
 | `README.md` | `README.md` | 규칙 문서(브랜드 북) |
+| `USING.md`, `patterns.md`, `copy.md` | 같은 이름 | 페이지에서 규칙 문서 뒤에 붙는 절(복사 안내·패턴·문구 사전) |
 | `tokens.json` | `tokens.json` | 토큰 원본 |
 | `components/**` | `components/**` | 컴포넌트 규칙·미리보기·표지, 그리고 빌드된 `bundle.css`·`bundle.js` |
 | `src/css/*.css`, `src/js/*.js` | 올리지 않는다 | `bundle.css`·`bundle.js`의 원본. 컴포넌트마다 한 파일 |
 | `artifact/design-system.json` | `design-system.json` | 페이지 목차(제목·이름공간·변경 기록) |
 | `tokens.css` | 올리지 않는다 | 페이지가 스스로 만든다. 저장소의 것은 제품에서 불러 쓰는 용도다 |
-| `scripts/`, `SYNC.md` | 올리지 않는다 | 저장소 전용 |
+| `scripts/`, `tools/`, `vendor/`, `dist/`, `SYNC.md`, `ROADMAP.md` | 올리지 않는다 | 저장소 전용 |
 
 ## 바꾼 뒤 할 일
 

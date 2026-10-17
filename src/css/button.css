@@ -9,6 +9,7 @@
   white-space: nowrap; cursor: pointer; user-select: none;
   transition: background-color var(--duration-quick) var(--ease-smooth-out), border-color var(--duration-quick) var(--ease-smooth-out), color var(--duration-quick) var(--ease-smooth-out);
 }
+a.ui-btn { text-decoration: none; }
 .ui-btn svg { width: var(--icon-sm); height: var(--icon-sm); flex: none; }
 .ui-btn--sm { --_h: var(--control-sm); --_px: var(--space-12); font-size: 13px; }
 .ui-btn--lg { --_h: var(--control-lg); --_px: var(--space-20); font-size: 15px; }

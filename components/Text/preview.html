@@ -1,0 +1,92 @@
+<!-- @dsCard group="Content" height=760 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<title>Text — preview</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  body { margin: 0; padding: var(--space-16); background: var(--bg); }
+  .pv-stack { display: grid; gap: var(--space-24); max-width: 720px; }
+  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-8); }
+  .pv-card { padding: var(--space-16); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); display: grid; gap: var(--space-8); }
+  .pv-narrow { max-width: 320px; }
+  .pv-row { display: flex; flex-wrap: wrap; gap: var(--space-8); align-items: center; }
+  .pv-table { width: 100%; border-collapse: collapse; font: 400 13px/20px var(--font-sans); }
+  .pv-table th { text-align: left; padding: var(--space-8) var(--space-12); font: 600 12px/16px var(--font-sans); color: var(--text-3); border-bottom: 1px solid var(--border); }
+  .pv-table td { padding: var(--space-8) var(--space-12); border-bottom: 1px solid var(--border); color: var(--text-2); }
+  .pv-table td:first-child { font-family: var(--font-mono); color: var(--text-3); white-space: nowrap; }
+  .pv-table td:last-child { color: var(--text); font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body class="ui-root">
+<div class="pv-stack">
+  <section>
+    <div class="pv-cap">크기와 색</div>
+    <div class="pv-card">
+      <p class="ui-text ui-text--lg">읽는 글은 큰 본문입니다. 주문하신 상품이 오늘 출발합니다.</p>
+      <p class="ui-text">기본 본문입니다. 변경 사항은 저장하면 바로 반영됩니다.</p>
+      <p class="ui-text ui-text--sm ui-text--muted">보조 설명입니다. 최대 10MB까지 올릴 수 있습니다.</p>
+      <p class="ui-text ui-text--caption ui-text--subtle">메타 정보 · 10-15 16:46</p>
+      <p class="ui-text ui-text--sm ui-text--danger">카드 번호가 맞지 않습니다. 숫자를 다시 확인해 주세요.</p>
+      <p class="ui-text ui-text--sm ui-text--success">저장했습니다.</p>
+      <p class="ui-text"><span class="ui-text--medium">중간 굵기</span> · <span class="ui-text--strong">진한 글씨</span> · 검색어 <mark class="ui-mark">결제</mark> 강조</p>
+    </div>
+  </section>
+  <section>
+    <div class="pv-cap">줄 수 자르기 — 폭 320px</div>
+    <div class="pv-card pv-narrow">
+      <p class="ui-text ui-text--truncate">한 줄만 보이고 넘치면 끝에 말줄임표가 붙는 긴 제목입니다</p>
+      <p class="ui-text ui-text--clamp-2">두 줄까지만 보입니다. 배송이 늦어질 때는 알림으로 안내하며, 도착 예정일은 주문 상세에서 바뀐 날짜로 다시 확인할 수 있습니다.</p>
+      <p class="ui-text ui-text--clamp-3">세 줄까지만 보입니다. 배송이 늦어질 때는 알림으로 안내하며, 도착 예정일은 주문 상세에서 바뀐 날짜로 다시 확인할 수 있습니다. 문의가 필요하면 고객센터로 연락해 주세요. 영업일 기준 하루 안에 답변합니다.</p>
+    </div>
+  </section>
+  <section>
+    <div class="pv-cap">숫자 정렬 (tabular)</div>
+    <div class="pv-card">
+      <p class="ui-text ui-text--tabular" style="text-align:right;max-width:160px">1,111<br>8,888<br>12,000</p>
+    </div>
+  </section>
+  <section>
+    <div class="pv-cap">Armatura.format 결과표 — 입력을 바꿔 보세요</div>
+    <div class="pv-card">
+      <div class="pv-row">
+        <label class="ui-text ui-text--sm ui-text--muted" for="pv-n">숫자</label>
+        <input id="pv-n" class="ui-input" type="number" value="1234567.891" style="width:160px">
+        <label class="ui-text ui-text--sm ui-text--muted" for="pv-d">시각</label>
+        <input id="pv-d" class="ui-input" type="datetime-local" style="width:240px">
+      </div>
+      <table class="pv-table">
+        <thead><tr><th>호출</th><th>결과</th></tr></thead>
+        <tbody id="pv-out"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+<script>
+  var d = document.getElementById("pv-d");
+  var t = new Date(Date.now() - 3 * 3600 * 1000 - 20 * 60 * 1000);
+  t.setSeconds(0, 0);
+  d.value = new Date(t.getTime() - t.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+  function rows() {
+    var f = Armatura.format, n = Number(document.getElementById("pv-n").value), v = d.value;
+    var list = [
+      ["number(n)", f.number(n)], ["number(n, {decimals: 2})", f.number(n, { decimals: 2 })],
+      ["percent(0.256, {decimals: 1})", f.percent(0.256, { decimals: 1 })],
+      ["currency(n, \"KRW\")", f.currency(n, "KRW")], ["currency(n, \"USD\")", f.currency(n, "USD")],
+      ["bytes(n)", f.bytes(n)], ["duration(n)", f.duration(n)],
+      ["date(v, \"short\")", f.date(v, "short")], ["date(v, \"datetime\")", f.date(v, "datetime")],
+      ["date(v, \"full\")", f.date(v, "full")], ["date(v, \"long\")", f.date(v, "long")],
+      ["date(v, \"time\")", f.date(v, "time")], ["relative(v)", f.relative(v)], ["number(\"abc\")", f.number("abc")]
+    ];
+    document.getElementById("pv-out").innerHTML = list.map(function (r) {
+      return "<tr><td>" + r[0].replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</td><td>" + r[1] + "</td></tr>";
+    }).join("");
+  }
+  document.getElementById("pv-n").addEventListener("input", rows);
+  d.addEventListener("input", rows);
+  rows();
+</script>
+</body>
+</html>

@@ -2,6 +2,7 @@
 
   python3 scripts/build_icons.py add --from <@phosphor-icons/core 의 assets 폴더> caret-down trash ...
   python3 scripts/build_icons.py            # 01-icons.js 만 다시 만든다(build_bundle.py 가 부른다)
+  python3 scripts/build_icons.py prune      # 어디서도 안 쓰는 아이콘을 vendor 에서 지운다
 
 vendor/phosphor/<굵기>/<이름>.svg 에 쓰는 아이콘만 둔다. 굵기는 regular·bold·fill 셋.
 미리보기·스크립트가 쓰는 data-icon 이름이 vendor 에 없으면 실패한다."""
@@ -102,10 +103,20 @@ TEMPLATE = """/* Phosphor 아이콘(MIT, @phosphor-icons/core 2.1.1) — scripts
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", nargs="?", default="generate", choices=["generate", "add"])
+    ap.add_argument("cmd", nargs="?", default="generate", choices=["generate", "add", "prune"])
     ap.add_argument("names", nargs="*")
     ap.add_argument("--from", dest="src")
     a = ap.parse_args()
+    if a.cmd == "prune":
+        # 이름을 문자열 값으로 넘기는 곳({icon: "minus"} 등)도 쓰는 것으로 센다
+        texts = [f.read_text() for f in list((ROOT / "components").rglob("*.html")) + list((ROOT / "src" / "js").glob("*.js")) if f.name != OUT.name]
+        have = {p.stem for p in (VENDOR / "regular").glob("*.svg")}
+        quoted = {n for n in have if any(re.search(r"[\"']" + re.escape(n) + r"[\"']", t) for t in texts)}
+        unused = sorted(have - used_names() - quoted)
+        for n in unused:
+            for w in WEIGHTS:
+                (VENDOR / w / f"{n}.svg").unlink(missing_ok=True)
+        print("지웠다(안 쓰는 아이콘): " + (", ".join(unused) or "없음"))
     if a.cmd == "add":
         from pathlib import Path
         add(Path(a.src), a.names)

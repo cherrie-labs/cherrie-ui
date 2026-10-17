@@ -27,3 +27,8 @@
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
+
+/* 터치 기기에서 16px 보다 작은 입력 칸은 iOS 가 포커스 때 화면을 확대한다 */
+@media (hover: none) and (pointer: coarse) {
+  .ui-root :is(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea) { font-size: max(16px, 1em); }
+}

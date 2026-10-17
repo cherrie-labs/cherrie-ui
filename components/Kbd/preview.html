@@ -1,0 +1,66 @@
+<!-- @dsCard group="Content" height=380 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<title>Kbd — preview</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  body { margin: 0; padding: var(--space-16); background: var(--bg); }
+  .pv-stack { display: grid; gap: var(--space-24); max-width: 640px; }
+  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-8); }
+  .pv-row { display: flex; flex-wrap: wrap; gap: var(--space-16); align-items: center; }
+  .pv-out { min-height: 24px; }
+</style>
+</head>
+<body class="ui-root">
+<div class="pv-stack">
+  <section>
+    <div class="pv-cap">크기 (작게 · 보통 · 크게)</div>
+    <div class="pv-row">
+      <kbd class="ui-kbd ui-kbd--sm">Esc</kbd>
+      <kbd class="ui-kbd">Enter</kbd>
+      <kbd class="ui-kbd ui-kbd--lg">Tab</kbd>
+    </div>
+  </section>
+  <section>
+    <div class="pv-cap">키 조합</div>
+    <div class="pv-row">
+      <span class="ui-kbd-combo"><kbd class="ui-kbd">⌘</kbd><span class="ui-kbd-combo__sep" aria-hidden="true">+</span><kbd class="ui-kbd">K</kbd></span>
+      <span class="ui-kbd-combo"><kbd class="ui-kbd">Ctrl</kbd><span class="ui-kbd-combo__sep" aria-hidden="true">+</span><kbd class="ui-kbd">Shift</kbd><span class="ui-kbd-combo__sep" aria-hidden="true">+</span><kbd class="ui-kbd">P</kbd></span>
+    </div>
+  </section>
+  <section>
+    <div class="pv-cap">글 안에서</div>
+    <p class="ui-text">검색을 열려면 <span class="ui-kbd-combo"><kbd class="ui-kbd">⌘</kbd><span class="ui-kbd-combo__sep" aria-hidden="true">+</span><kbd class="ui-kbd">K</kbd></span>를 누르고, 닫으려면 <kbd class="ui-kbd">Esc</kbd>를 누릅니다.</p>
+  </section>
+  <section>
+    <div class="pv-cap">직접 눌러 보기 — 키보드를 눌러 보세요</div>
+    <div class="pv-row pv-out" id="pv-keys" aria-live="polite"><span class="ui-text ui-text--sm ui-text--subtle">아무 키나 누르면 여기에 나타납니다</span></div>
+  </section>
+</div>
+<script>
+  var box = document.getElementById("pv-keys");
+  var names = { " ": "Space", ArrowUp: "↑", ArrowDown: "↓", ArrowLeft: "←", ArrowRight: "→", Meta: "⌘" };
+  document.addEventListener("keydown", function (e) {
+    var keys = [];
+    if (e.metaKey) keys.push("⌘");
+    if (e.ctrlKey) keys.push("Ctrl");
+    if (e.altKey) keys.push("Alt");
+    if (e.shiftKey) keys.push("Shift");
+    var k = names[e.key] || (e.key.length === 1 ? e.key.toUpperCase() : e.key);
+    if (["⌘", "Ctrl", "Alt", "Shift", "Meta", "Control"].indexOf(k) < 0) keys.push(k);
+    if (!keys.length) return;
+    box.textContent = "";
+    var combo = document.createElement("span");
+    combo.className = "ui-kbd-combo";
+    keys.forEach(function (key, i) {
+      if (i) { var s = document.createElement("span"); s.className = "ui-kbd-combo__sep"; s.setAttribute("aria-hidden", "true"); s.textContent = "+"; combo.appendChild(s); }
+      var kb = document.createElement("kbd"); kb.className = "ui-kbd ui-kbd--lg"; kb.textContent = key; combo.appendChild(kb);
+    });
+    box.appendChild(combo);
+  });
+</script>
+</body>
+</html>

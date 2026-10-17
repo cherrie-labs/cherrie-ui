@@ -1,0 +1,65 @@
+<!-- @dsCard group="Actions" height=440 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>ToggleButton — preview</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  body { margin: 0; padding: var(--space-16); background: var(--bg); }
+  .pv-stack { display: grid; gap: var(--space-24); }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); }
+  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-8); }
+  .pv-out { font: 400 13px/20px var(--font-sans); color: var(--text-2); }
+
+</style>
+</head>
+<body class="ui-root">
+<div class="pv-stack">
+  <section>
+    <div class="pv-cap">상태 — 꺼짐 · 켜짐 · 꺼진 단추 (켜지면 아이콘이 굵게 채워집니다)</div>
+    <div class="pv-row">
+      <button type="button" class="ui-toggle-button" aria-pressed="false"><i class="ui-icon" data-icon="star"></i>즐겨찾기</button>
+      <button type="button" class="ui-toggle-button" aria-pressed="true"><i class="ui-icon" data-icon="star"></i>즐겨찾기</button>
+      <button type="button" class="ui-toggle-button" aria-pressed="false" disabled><i class="ui-icon" data-icon="star"></i>즐겨찾기</button>
+    </div>
+  </section>
+  <section>
+    <div class="pv-cap">테두리 변형 · 크기 (작게 · 보통)</div>
+    <div class="pv-row">
+      <button type="button" class="ui-toggle-button ui-toggle-button--outline" aria-pressed="false"><i class="ui-icon" data-icon="bell"></i>알림 받기</button>
+      <button type="button" class="ui-toggle-button ui-toggle-button--outline" aria-pressed="true"><i class="ui-icon" data-icon="bell"></i>알림 받기</button>
+      <button type="button" class="ui-toggle-button ui-toggle-button--sm" aria-pressed="false">초안만 보기</button>
+      <button type="button" class="ui-toggle-button" aria-pressed="false">초안만 보기</button>
+    </div>
+  </section>
+  <section>
+    <div class="pv-cap">눌러 보세요 — 글자 모양 (아이콘만, 이름은 aria-label)</div>
+    <div class="pv-row">
+      <button type="button" class="ui-toggle-button ui-toggle-button--icon" aria-pressed="false" aria-label="굵게" data-demo="굵게"><i class="ui-icon" data-icon="text-b"></i></button>
+      <button type="button" class="ui-toggle-button ui-toggle-button--icon" aria-pressed="true" aria-label="기울임" data-demo="기울임"><i class="ui-icon" data-icon="text-italic"></i></button>
+      <button type="button" class="ui-toggle-button ui-toggle-button--icon" aria-pressed="false" aria-label="밑줄" data-demo="밑줄"><i class="ui-icon" data-icon="text-underline"></i></button>
+      <span class="pv-out" id="pv-out" aria-live="polite">기울임</span>
+    </div>
+  </section>
+  <section>
+    <div class="pv-cap">눌러 보세요 — 즐겨찾기</div>
+    <div class="pv-row">
+      <button type="button" class="ui-toggle-button ui-toggle-button--outline" id="pv-fav" aria-pressed="false"><i class="ui-icon" data-icon="heart"></i><span id="pv-fav-t">관심 등록</span></button>
+    </div>
+  </section>
+</div>
+<script>
+  var on = { "기울임": true };
+  document.addEventListener("ui-toggle:change", function (e) {
+    var b = e.target;
+    if (b.dataset.demo) {
+      on[b.dataset.demo] = e.detail.pressed;
+      document.getElementById("pv-out").textContent = Object.keys(on).filter(function (k) { return on[k]; }).join(" · ") || "서식 없음";
+    }
+    if (b.id === "pv-fav") document.getElementById("pv-fav-t").textContent = e.detail.pressed ? "관심 등록됨" : "관심 등록";
+  });
+</script>
+</body>
+</html>

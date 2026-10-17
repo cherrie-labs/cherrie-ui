@@ -1,0 +1,106 @@
+<!-- @dsCard group="Forms" height=860 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>NumberInput — preview</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  body { margin: 0; padding: var(--space-16); background: var(--bg); }
+  .pv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-24); align-items: start; }
+  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin: 0 0 var(--space-8); }
+  .pv-out { font: 400 13px/20px var(--font-sans); color: var(--text-2); min-height: 20px; margin-top: var(--space-8); }
+  .pv-stack { display: grid; gap: var(--space-16); }
+  .pv-pad { height: 160px; }
+</style>
+</head>
+
+<body class="ui-root">
+<div class="pv-grid">
+
+  <section>
+    <p class="pv-cap">눌러 보기 — 수량. 단추를 누르고 있으면 계속 변합니다. 위아래 화살표·PageUp/Down·Home/End도 됩니다.</p>
+    <div class="ui-field">
+      <label class="ui-field__label" for="ni-qty">수량</label>
+      <div class="ui-number-input" data-ui="number-input" data-min="0" data-max="20" data-step="1" data-unit="개" data-name="qty">
+        <input class="ui-number-input__input" id="ni-qty" type="text" value="3" aria-describedby="ni-qty-help">
+      </div>
+      <div class="ui-field__help" id="ni-qty-help">0개에서 20개까지 담을 수 있습니다.</div>
+    </div>
+    <div class="pv-out" id="out-qty" role="status"></div>
+  </section>
+
+  <section>
+    <p class="pv-cap">눌러 보기 — 금액. 천 단위 쉼표는 칸을 벗어나면 붙고, 입력 중에는 원값입니다. 범위 밖 값을 넣어 보세요.</p>
+    <div class="ui-field">
+      <label class="ui-field__label" for="ni-price">결제 금액</label>
+      <div class="ui-number-input" data-ui="number-input" data-min="1000" data-max="1000000" data-step="1000" data-page-step="10000" data-unit="원" data-name="price">
+        <input class="ui-number-input__input" id="ni-price" type="text" value="25000" aria-describedby="ni-price-help">
+      </div>
+      <div class="ui-field__help" id="ni-price-help">1,000원 단위로 바뀝니다.</div>
+    </div>
+    <div class="pv-out" id="out-price" role="status"></div>
+  </section>
+
+  <section>
+    <p class="pv-cap">소수와 백분율</p>
+    <div class="ui-field">
+      <label class="ui-field__label" for="ni-rate">할인율</label>
+      <div class="ui-number-input" data-ui="number-input" data-min="0" data-max="100" data-step="0.5" data-unit="%">
+        <input class="ui-number-input__input" id="ni-rate" type="text" value="12.5">
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="pv-cap">오류 — 범위 밖 값이 들어 있습니다</p>
+    <div class="ui-field">
+      <label class="ui-field__label" for="ni-err">최소 주문 금액</label>
+      <div class="ui-number-input" data-ui="number-input" data-min="1000" data-max="1000000" data-step="1000" data-unit="원">
+        <input class="ui-number-input__input" id="ni-err" type="text" value="200">
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="pv-cap">크기 — 작게</p>
+    <div class="ui-field">
+      <label class="ui-field__label" for="ni-sm">인원</label>
+      <div class="ui-number-input ui-number-input--sm" data-ui="number-input" data-min="1" data-max="10" data-unit="명" style="max-width: 200px">
+        <input class="ui-number-input__input" id="ni-sm" type="text" value="2">
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="pv-cap">꺼짐 · 읽기 전용</p>
+    <div class="pv-stack">
+      <div class="ui-field">
+        <label class="ui-field__label" for="ni-dis">수량</label>
+        <div class="ui-number-input" data-ui="number-input" data-min="0" data-unit="개">
+          <input class="ui-number-input__input" id="ni-dis" type="text" value="5" disabled>
+        </div>
+      </div>
+      <div class="ui-field">
+        <label class="ui-field__label" for="ni-ro">수량</label>
+        <div class="ui-number-input" data-ui="number-input" data-min="0" data-unit="개">
+          <input class="ui-number-input__input" id="ni-ro" type="text" value="1200" readonly>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+(function () {
+  var fmt = function (n) { return n == null ? "비어 있음" : String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); };
+  document.getElementById("ni-qty").closest(".ui-number-input").addEventListener("ui-number-input:change", function (e) {
+    document.getElementById("out-qty").textContent = "값: " + fmt(e.detail.value) + "개";
+  });
+  document.getElementById("ni-price").closest(".ui-number-input").addEventListener("ui-number-input:change", function (e) {
+    document.getElementById("out-price").textContent = "값: " + fmt(e.detail.value) + (e.detail.valid ? "" : " (범위 밖)");
+  });
+})();
+</script>
+</body>
+</html>

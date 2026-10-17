@@ -26,6 +26,9 @@ textarea.ui-input { height: auto; min-height: 96px; padding: var(--space-8) var(
 .ui-input-wrap { position: relative; display: flex; align-items: center; }
 .ui-input-wrap > svg { position: absolute; left: var(--space-12); width: var(--icon-sm); height: var(--icon-sm); color: var(--text-3); pointer-events: none; }
 .ui-input-wrap > svg ~ .ui-input { padding-left: calc(var(--space-12) + var(--icon-sm) + var(--space-8)); }
+/* 칸 끝에 붙는 작은 단추(비밀번호 보이기·지우기) */
+.ui-input-wrap__end { position: absolute; right: var(--space-4); }
+.ui-input-wrap:has(.ui-input-wrap__end) .ui-input { padding-right: calc(var(--control-sm) + var(--space-8)); }
 
 /* Select — 기본 select 를 쓰고 화살표만 그린다 */
 .ui-select-wrap { position: relative; }

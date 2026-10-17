@@ -1,0 +1,193 @@
+<!-- @dsCard group="Templates" height=800 page -->
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>TemplateListDetail — preview</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  body { margin: 0; padding: var(--space-16); background: var(--bg); }
+  .pv-device { height: calc(100vh - 2 * var(--space-16)); min-height: 480px; border: 1px solid var(--border-strong); border-radius: var(--radius-lg); overflow: hidden; }
+  .pv-head { display: grid; gap: var(--space-16); }
+  .pv-lines { display: grid; gap: var(--space-16); }
+</style></head>
+<body class="ui-root">
+<div class="pv-device">
+<div class="ui-app-shell ui-app-shell--rail" data-ui="app-shell">
+  <a class="ui-app-shell__skip" href="#ld-main">본문으로 건너뛰기</a>
+  <div class="ui-app-shell__grid">
+    <div class="ui-app-shell__side">
+      <nav class="ui-sidebar" data-ui="sidebar" aria-label="주 메뉴">
+        <p class="ui-sidebar__brand">서비스 이름</p>
+        <div class="ui-sidebar__group">
+          <ul class="ui-sidebar__list">
+            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="house"></i><span class="ui-sidebar__label">홈</span></a></li>
+            <li><a class="ui-sidebar__item" href="#" aria-current="page"><i class="ui-icon" data-icon="check-square" data-weight="fill"></i><span class="ui-sidebar__label">주문</span></a></li>
+            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="folder"></i><span class="ui-sidebar__label">프로젝트</span></a></li>
+            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="users"></i><span class="ui-sidebar__label">팀원</span></a></li>
+            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="gear"></i><span class="ui-sidebar__label">설정</span></a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <header class="ui-app-shell__top">
+      <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-app-shell__menu" data-ui-open="ld-nav" aria-label="메뉴 열기" aria-haspopup="dialog"><i class="ui-icon" data-icon="list"></i></button>
+      <h1 class="ui-app-shell__title">주문</h1>
+      <div class="ui-app-shell__spacer"></div>
+      <div class="ui-app-shell__actions">
+        <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="알림"><i class="ui-icon" data-icon="bell"></i></button>
+        <span class="ui-avatar ui-avatar--sm" role="img" aria-label="김하늘">김</span>
+      </div>
+    </header>
+    <main class="ui-app-shell__main" id="ld-main" tabindex="-1">
+      <div class="ui-stack ui-stack--24">
+        <div class="pv-head">
+          <nav class="ui-breadcrumb" aria-label="경로">
+            <ol class="ui-breadcrumb__list">
+              <li class="ui-breadcrumb__item"><a class="ui-breadcrumb__link" href="#">홈</a><span class="ui-breadcrumb__sep" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span></li>
+              <li class="ui-breadcrumb__item"><span class="ui-breadcrumb__current" aria-current="page">주문</span></li>
+            </ol>
+          </nav>
+          <div class="ui-heading-group">
+            <div class="ui-heading-row">
+              <h2 class="ui-heading ui-heading--1">주문 목록</h2>
+              <div class="ui-heading-row__actions">
+                <button type="button" class="ui-btn ui-btn--secondary">내보내기</button>
+                <button type="button" class="ui-btn ui-btn--primary" id="ld-new"><i class="ui-icon" data-icon="plus"></i>새 주문</button>
+              </div>
+            </div>
+            <p class="ui-heading__desc">행을 누르면 오른쪽에 주문 내용이 열립니다.</p>
+          </div>
+        </div>
+
+        <div class="ui-datatable" id="ld-table" data-ui="datatable" data-size="10" data-row-open>
+          <div class="ui-datatable__head">
+            <div class="ui-datatable__toolbar">
+              <div class="ui-input-wrap ui-datatable__search">
+                <i class="ui-icon" data-icon="magnifying-glass"></i>
+                <input class="ui-input ui-input--sm" type="search" data-dt="search" placeholder="주문 번호·이름으로 찾기" aria-label="주문 검색">
+              </div>
+              <div class="ui-datatable__filters" role="group" aria-label="상태로 거르기">
+                <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false" data-dt-filter data-col="status" data-value="결제 대기">결제 대기</button>
+                <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false" data-dt-filter data-col="status" data-value="배송 중">배송 중</button>
+                <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false" data-dt-filter data-col="status" data-value="완료">완료</button>
+              </div>
+            </div>
+          </div>
+          <div class="ui-table-wrap ui-table-wrap--scroll" style="--_max:440px">
+            <table class="ui-table">
+              <caption class="ui-sr-only">주문 목록</caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-col="no" data-type="text" aria-sort="none">주문</th>
+                  <th scope="col" data-col="status" data-type="text" aria-sort="none">상태</th>
+                  <th scope="col" class="ui-table__num" data-col="amount" data-type="number" aria-sort="none">금액</th>
+                  <th scope="col" data-col="at" data-type="date" aria-sort="descending">주문 일시</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="ui-datatable__foot">
+            <span class="ui-datatable__range" data-dt="range"></span>
+            <div class="ui-datatable__foot-end"><nav class="ui-pagination" data-dt="pagination" aria-label="쪽 넘김"></nav></div>
+          </div>
+          <div class="ui-sr-only" role="status" aria-live="polite" data-dt="live"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="ui-overlay ui-overlay--drawer ui-app-shell__drawer" id="ld-nav" data-ui="drawer" hidden>
+    <section class="ui-drawer ui-drawer--left" aria-label="주 메뉴">
+      <div class="ui-drawer__head"><h2 class="ui-drawer__title">서비스 이름</h2><button type="button" class="ui-drawer__close" data-ui-close aria-label="메뉴 닫기"><i class="ui-icon" data-icon="x"></i></button></div>
+      <div class="ui-drawer__body">
+        <nav class="ui-sidebar" data-ui="sidebar" aria-label="주 메뉴">
+          <div class="ui-sidebar__group"><ul class="ui-sidebar__list">
+            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="house"></i><span class="ui-sidebar__label">홈</span></a></li>
+            <li><a class="ui-sidebar__item" href="#" aria-current="page"><i class="ui-icon" data-icon="check-square" data-weight="fill"></i><span class="ui-sidebar__label">주문</span></a></li>
+            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="folder"></i><span class="ui-sidebar__label">프로젝트</span></a></li>
+            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="users"></i><span class="ui-sidebar__label">팀원</span></a></li>
+            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="gear"></i><span class="ui-sidebar__label">설정</span></a></li>
+          </ul></div>
+        </nav>
+      </div>
+    </section>
+  </div>
+</div>
+</div>
+
+<div class="ui-overlay ui-overlay--drawer" id="ld-drawer" data-ui="drawer" hidden>
+  <section class="ui-drawer" aria-labelledby="ld-drawer-title">
+    <div class="ui-drawer__head">
+      <h2 class="ui-drawer__title" id="ld-drawer-title">주문</h2>
+      <button type="button" class="ui-drawer__close" data-ui-close aria-label="닫기"><i class="ui-icon" data-icon="x"></i></button>
+    </div>
+    <div class="ui-drawer__body">
+      <div class="pv-lines">
+        <div id="ld-badge"></div>
+        <section class="ui-section" aria-labelledby="ld-s1">
+          <div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h3 class="ui-section__title" id="ld-s1">주문 정보</h3></div></div></div>
+          <dl class="ui-metadata ui-metadata--horizontal" id="ld-meta"></dl>
+        </section>
+        <section class="ui-section ui-section--divided" aria-labelledby="ld-s2">
+          <div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h3 class="ui-section__title" id="ld-s2">배송</h3></div></div></div>
+          <dl class="ui-metadata ui-metadata--horizontal" id="ld-ship"></dl>
+        </section>
+      </div>
+    </div>
+    <div class="ui-drawer__foot">
+      <button type="button" class="ui-btn ui-btn--secondary" data-ui-close data-autofocus>닫기</button>
+      <button type="button" class="ui-btn ui-btn--primary" id="ld-edit">주문 수정</button>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  var NAMES = ["김하늘", "이서준", "박지우", "최민재", "정다은", "한유진", "오세훈", "윤서아", "장도현", "임하린"];
+  var ST = [["결제 대기", "warning"], ["배송 중", "info"], ["완료", "success"], ["취소됨", ""]];
+  var now = Date.now();
+  var list = [];
+  for (var i = 0; i < 24; i++) {
+    var s = ST[(i * 7 + 2) % 4];
+    list.push({ key: "ORD-" + (20481 - i), name: NAMES[(i * 3) % 10], status: s[0], tone: s[1], amount: 12000 + ((i * 7919) % 90) * 1000, ts: now - (i * 5 + 1) * 3600000 * 3 });
+  }
+  var byKey = {};
+  list.forEach(function (o) { byKey[o.key] = o; });
+  function badge(o) {
+    return '<span class="ui-badge' + (o.tone ? ' ui-badge--' + o.tone : '') + '"><span class="ui-badge__dot"></span>' + o.status + '</span>';
+  }
+  function row(o) {
+    return '<tr data-key="' + o.key + '">' +
+      '<td data-col="no" data-value="' + o.key + '"><span class="ui-table__primary">' + o.key + '</span><span class="ui-table__sub">' + o.name + '</span></td>' +
+      '<td data-col="status" data-value="' + o.status + '">' + badge(o) + '</td>' +
+      '<td class="ui-table__num" data-col="amount" data-value="' + o.amount + '">' + Armatura.format.number(o.amount) + '원</td>' +
+      '<td data-col="at" data-value="' + o.ts + '">' + Armatura.format.date(o.ts) + '</td></tr>';
+  }
+  function item(k, v) { return '<div class="ui-metadata__item"><dt>' + k + '</dt><dd>' + v + '</dd></div>'; }
+  function start() {
+    var table = document.getElementById("ld-table");
+    Armatura.datatable.setLoading(table, true);
+    setTimeout(function () {
+      Armatura.datatable.setRows(table, list.map(row).join(""));
+      Armatura.datatable.setLoading(table, false);
+    }, 700);
+    table.addEventListener("ui-datatable:open", function (e) {
+      var o = byKey[e.detail.key];
+      if (!o) return;
+      document.getElementById("ld-drawer-title").textContent = o.key;
+      document.getElementById("ld-badge").innerHTML = badge(o);
+      document.getElementById("ld-meta").innerHTML = item("주문자", o.name) + item("금액", Armatura.format.number(o.amount) + '원') + item("주문 일시", Armatura.format.date(o.ts, "full")) + item("결제 수단", "신용카드");
+      document.getElementById("ld-ship").innerHTML = item("받는 분", o.name) + item("주소", "서울특별시 성동구 성수이로 100") + item("요청 사항", '<span class="ui-metadata__empty" aria-label="없음">—</span>');
+      Armatura.drawer.open("ld-drawer");
+    });
+    document.getElementById("ld-edit").addEventListener("click", function () {
+      Armatura.drawer.close("ld-drawer");
+      Armatura.toast.show({ tone: "info", title: "수정 화면은 이 견본에 없습니다" });
+    });
+    document.getElementById("ld-new").addEventListener("click", function () {
+      Armatura.toast.show({ tone: "info", title: "새 주문 화면은 이 견본에 없습니다" });
+    });
+  }
+  if (window.Armatura && document.readyState !== "loading") start(); else window.addEventListener("DOMContentLoaded", start);
+})();
+</script>
+</body></html>

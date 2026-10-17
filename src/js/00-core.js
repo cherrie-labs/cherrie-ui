@@ -20,11 +20,12 @@ var Armatura = (function () {
   function bind(el) {
     var names = (el.getAttribute("data-ui") || "").split(/\s+/);
     var done = bound.get(el) || {};
+    bound.set(el, done); // 행동 안에서 init(el) 을 다시 불러도 두 번 붙지 않게 먼저 기록한다
     names.forEach(function (n) {
       if (!n || done[n] || !behaviors[n]) return;
+      done[n] = true;
       done[n] = behaviors[n](el) || true;
     });
-    bound.set(el, done);
   }
 
   function init(root) {

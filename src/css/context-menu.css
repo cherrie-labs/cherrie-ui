@@ -1,0 +1,14 @@
+/* ContextMenu — 모양은 Menu(ui-menu, ui-menu__item …)를 그대로 쓰고, 위치만 포인터 자리에 둔다. */
+[data-ui~="context-menu"] { -webkit-touch-callout: none; }
+.ui-menu.ui-context-menu { position: fixed; z-index: var(--z-dropdown); top: 0; left: 0; outline: none; transform-origin: top left; }
+.ui-menu.ui-context-menu[data-x="end"] { transform-origin: top right; }
+.ui-menu.ui-context-menu[data-y="end"] { transform-origin: bottom left; }
+.ui-menu.ui-context-menu[data-x="end"][data-y="end"] { transform-origin: bottom right; }
+.ui-context-menu__sub { position: relative; display: block; }
+.ui-context-menu__sub > .ui-menu__item[aria-expanded="true"] { background: var(--surface-hover); }
+.ui-context-menu__sub > .ui-menu__item > .ui-context-menu__next { margin-left: auto; width: var(--icon-sm); height: var(--icon-sm); color: var(--text-3); }
+.ui-menu.ui-context-menu__submenu {
+  position: absolute; z-index: 1; top: calc((var(--space-4) + 1px) * -1); left: calc(100% + var(--space-4)); right: auto;
+  transform-origin: top left;
+}
+.ui-menu.ui-context-menu__submenu[data-side="left"] { left: auto; right: calc(100% + var(--space-4)); transform-origin: top right; }

@@ -1,0 +1,51 @@
+주문 상세처럼 이름과 값을 짝지어 읽는 목록이다. 세로·가로·두 열 배치를 지원하고 복사 단추의 성공 상태를 표시한다.
+
+## 언제 쓰나
+
+한 건의 상세 정보를 훑거나 주문 번호·담당자·결제 상태를 설명할 때 쓴다. 여러 건의 같은 열을 비교하는 일은 Table이 맡는다. 키와 값의 관계는 `dl`·`dt`·`dd`로 유지한다.
+
+## 마크업
+
+```html
+<dl class="ui-metadata ui-metadata--horizontal" data-ui="metadata-list">
+  <div class="ui-metadata__item">
+    <dt>주문 번호</dt>
+    <dd><span class="ui-metadata__value">
+      <span>ORD-20481</span>
+      <button type="button"
+        class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm ui-metadata__copy"
+        data-copy="ORD-20481" aria-label="주문 번호 복사">
+        <i class="ui-icon" data-icon="copy"></i>
+      </button>
+    </span></dd>
+  </div>
+  <div class="ui-metadata__item">
+    <dt>요청 사항</dt>
+    <dd><span class="ui-metadata__empty" aria-label="없음">—</span></dd>
+  </div>
+</dl>
+```
+
+기본은 키 위에 값이 놓인다. `--horizontal`은 키를 고정 폭으로 왼쪽에 둔다. 키 폭은 `--_key-width`로 바꾼다. `--columns`는 두 열 격자다. 480px 이하에서는 가로 배치와 두 열 모두 한 열로 바뀐다. 값 안에는 Badge나 Link를 그대로 넣는다.
+
+## 행동
+
+`data-ui="metadata-list"`가 복사 단추를 연결한다. `data-copy`의 문자열을 Clipboard API로 복사하고 성공한 뒤에만 Phosphor `copy`를 `check`로 바꾼다. 1.5초 뒤 원래 아이콘과 접근 가능한 이름으로 돌아온다. 결과는 자동으로 만든 상태 영역에서도 알린다.
+
+`Armatura.metadataList.copy(buttonOrId)`는 성공 여부를 Promise로 돌려준다. Enter와 Space는 실제 단추의 기본 동작을 따른다. 포커스를 이동하지 않는다. HTTPS나 localhost의 보안 환경과 클립보드 권한이 필요하다. 실패 시 직접 복사하라는 안내를 읽는다.
+
+## 움직임
+
+값 배치와 아이콘 교체에는 크기·높이 애니메이션을 넣지 않는다. 1.5초는 성공 상태를 읽는 시간이며 모션 길이가 아니다.
+
+## 소비자가 주는 것
+
+키, 화면에 보일 값, 복사할 원문, 단추 이름을 준다. 날짜와 금액의 표기, 빈 값 여부도 데이터에서 결정한다. 링크 주소와 Badge의 상태 뜻은 소비자가 정한다.
+
+## 해야 할 것
+
+빈 값은 `ui-metadata__empty`의 대시로 표시한다. 긴 주소와 식별자는 줄바꿈을 허용한다. 복사 단추의 이름에 복사할 대상을 넣고, 표시 값과 실제 복사 문자열이 같은 뜻인지 확인한다.
+
+## 하지 말 것
+
+빈 값을 0이나 임의의 기본값으로 바꾸지 않는다. 단추를 누른 시점만으로 복사 성공을 표시하지 않는다. `dt`와 `dd`를 일반 `div`로 바꿔 키와 값의 관계를 없애지 않는다.

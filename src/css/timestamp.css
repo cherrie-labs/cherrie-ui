@@ -1,0 +1,7 @@
+/* Timestamp */
+.ui-timestamp { display: inline-block; font: 500 12px/16px var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-3); white-space: nowrap; }
+.ui-timestamp--body { font: 400 14px/22px var(--font-sans); color: var(--text-2); }
+
+/* 글자 바뀜 — 새 글자가 아래에서 흐릿하게 들어온다 (transitions.dev 글자 바꿈) */
+.ui-timestamp[data-swap] { animation: ui-timestamp-swap var(--duration-quick) var(--ease-in-out) both; }
+@keyframes ui-timestamp-swap { from { opacity: 0; transform: translateY(var(--distance-micro)); filter: blur(var(--blur-small)); } }

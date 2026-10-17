@@ -1,0 +1,91 @@
+<!-- @dsCard group="Actions" height=520 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>ButtonGroup — preview</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  body { margin: 0; padding: var(--space-16); background: var(--bg); }
+  .pv-stack { display: grid; gap: var(--space-24); }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); }
+  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-8); }
+  .pv-out { font: 400 13px/20px var(--font-sans); color: var(--text-2); margin: var(--space-8) 0 0; }
+
+</style>
+</head>
+<body class="ui-root">
+<div class="pv-stack">
+  <section>
+    <div class="pv-cap">붙은 단추 — 이음매는 모서리 없이 테두리가 겹칩니다</div>
+    <div class="pv-row">
+      <div class="ui-button-group" role="group" aria-label="쪽 이동">
+        <button type="button" class="ui-btn ui-btn--secondary">이전</button>
+        <button type="button" class="ui-btn ui-btn--secondary">오늘</button>
+        <button type="button" class="ui-btn ui-btn--secondary">다음</button>
+      </div>
+      <div class="ui-button-group" role="group" aria-label="내보내기 형식">
+        <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">CSV</button>
+        <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">엑셀</button>
+        <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" disabled>PDF</button>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="pv-cap">분할 단추 — 주 동작 + 갈매기 Menu. 눌러 보세요.</div>
+    <div class="pv-row">
+      <div class="ui-button-group" role="group" aria-label="저장">
+        <button type="button" class="ui-btn ui-btn--primary" id="pv-main">저장</button>
+        <div class="ui-menu-anchor">
+          <button type="button" class="ui-btn ui-btn--primary ui-btn--icon" data-ui="menu" aria-controls="pv-split" aria-label="다른 저장 방법"><i class="ui-icon" data-icon="caret-down"></i></button>
+          <div class="ui-menu ui-menu--end" id="pv-split" hidden>
+            <button type="button" class="ui-menu__item" role="menuitem" data-value="저장하고 닫기"><span class="ui-menu__text">저장하고 닫기</span></button>
+            <button type="button" class="ui-menu__item" role="menuitem" data-value="새 이름으로 저장"><span class="ui-menu__text">새 이름으로 저장</span></button>
+            <button type="button" class="ui-menu__item" role="menuitem" data-value="초안으로 저장"><span class="ui-menu__text">초안으로 저장</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="ui-button-group" role="group" aria-label="보내기">
+        <button type="button" class="ui-btn ui-btn--secondary">초대 보내기</button>
+        <div class="ui-menu-anchor">
+          <button type="button" class="ui-btn ui-btn--secondary ui-btn--icon" data-ui="menu" aria-controls="pv-split2" aria-label="다른 방법으로 보내기"><i class="ui-icon" data-icon="caret-down"></i></button>
+          <div class="ui-menu ui-menu--end" id="pv-split2" hidden>
+            <button type="button" class="ui-menu__item" role="menuitem" data-value="링크 복사"><span class="ui-menu__text">링크 복사</span></button>
+            <button type="button" class="ui-menu__item" role="menuitem" data-value="메일로 보내기"><span class="ui-menu__text">메일로 보내기</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="pv-out" id="pv-out" aria-live="polite">&nbsp;</p>
+  </section>
+  <section>
+    <div class="pv-cap">세로로 붙인 단추 · 띄운 묶음(ui-btn-group)과 비교</div>
+    <div class="pv-row" style="align-items:flex-start;gap:var(--space-32)">
+      <div class="ui-button-group ui-button-group--vertical" role="group" aria-label="정렬 기준">
+        <button type="button" class="ui-btn ui-btn--secondary">이름순</button>
+        <button type="button" class="ui-btn ui-btn--secondary">최신순</button>
+        <button type="button" class="ui-btn ui-btn--secondary">오래된순</button>
+      </div>
+      <div>
+        <div class="ui-btn-group">
+          <button type="button" class="ui-btn ui-btn--secondary">취소</button>
+          <button type="button" class="ui-btn ui-btn--primary">저장</button>
+        </div>
+        <p class="pv-out">띄운 묶음 — 따로 누르는 단추</p>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+  document.addEventListener("click", function (e) {
+    var out = document.getElementById("pv-out");
+    var main = e.target.closest && e.target.closest("#pv-main");
+    if (main) out.textContent = "저장했습니다.";
+  });
+  document.addEventListener("ui-menu:select", function (e) {
+    document.getElementById("pv-out").textContent = e.detail.value + " 을(를) 골랐습니다.";
+  });
+</script>
+</body>
+</html>
