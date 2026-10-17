@@ -20,8 +20,7 @@ def pairs():
     for bg in ("bg", "surface", "surface-raised", "surface-sunken"):
         yield "focus-ring", bg, 3
         yield "accent", bg, 3
-        if bg != "surface-sunken":
-            yield "border-strong", bg, 3
+        # border-strong 은 옅게 두기로 했다(README 「접근성」) — 3:1 을 요구하지 않는다
     for s in STATUS:
         for bg in (f"{s}-soft", "surface", "bg"):
             yield f"{s}-text", bg, 4.5

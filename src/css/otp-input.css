@@ -8,7 +8,7 @@
   font: 600 24px/32px var(--font-display); font-variant-numeric: tabular-nums; text-align: center; caret-color: var(--accent);
   transition: border-color var(--duration-quick) var(--ease-smooth-out);
 }
-.ui-otp-input__cell:hover { border-color: var(--text-3); }
+.ui-otp-input__cell:hover { border-color: var(--border-hover); }
 .ui-otp-input__cell:focus-visible { border-color: var(--accent); outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .ui-otp-input__cell[aria-invalid="true"] { border-color: var(--danger); }
 .ui-otp-input__cell:disabled { background: var(--surface-sunken); color: var(--text-disabled); border-color: var(--border); cursor: not-allowed; }

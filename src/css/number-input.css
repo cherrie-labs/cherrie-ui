@@ -8,7 +8,7 @@
 }
 .ui-number-input--sm { --_h: var(--control-sm); }
 .ui-number-input--lg { --_h: var(--control-lg); }
-.ui-number-input:hover { border-color: var(--text-3); }
+.ui-number-input:hover { border-color: var(--border-hover); }
 .ui-number-input:focus-within { border-color: var(--accent); }
 .ui-number-input:has(.ui-number-input__input:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .ui-number-input:has(.ui-number-input__input[aria-invalid="true"]) { border-color: var(--danger); }

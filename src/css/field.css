@@ -15,7 +15,7 @@
   transition: border-color var(--duration-quick) var(--ease-smooth-out);
 }
 .ui-input::placeholder { color: var(--text-3); }
-.ui-input:hover, .ui-select:hover { border-color: var(--text-3); }
+.ui-input:hover, .ui-select:hover { border-color: var(--border-hover); }
 .ui-input:focus-visible, .ui-select:focus-visible { border-color: var(--accent); }
 textarea.ui-input { height: auto; min-height: 96px; padding: var(--space-8) var(--space-12); resize: vertical; }
 .ui-input[aria-invalid="true"], .ui-select[aria-invalid="true"] { border-color: var(--danger); }

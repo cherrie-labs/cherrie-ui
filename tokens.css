@@ -33,7 +33,8 @@
   --surface-hover: var(--neutral-100);
   --surface-pressed: var(--neutral-200);
   --border: var(--neutral-200);
-  --border-strong: var(--neutral-400);
+  --border-strong: var(--neutral-300);
+  --border-hover: var(--neutral-400);
   --text: var(--neutral-900);
   --text-2: var(--neutral-700);
   --text-3: var(--neutral-500);
@@ -93,7 +94,8 @@
   --surface-hover: oklch(33% 0.014 260);
   --surface-pressed: oklch(37% 0.014 260);
   --border: var(--neutral-700);
-  --border-strong: var(--neutral-400);
+  --border-strong: var(--neutral-700);
+  --border-hover: var(--neutral-500);
   --text: var(--neutral-50);
   --text-2: var(--neutral-300);
   --text-3: oklch(72% 0.011 255);
@@ -154,7 +156,8 @@
     --surface-hover: oklch(33% 0.014 260);
     --surface-pressed: oklch(37% 0.014 260);
     --border: var(--neutral-700);
-    --border-strong: var(--neutral-400);
+    --border-strong: var(--neutral-700);
+    --border-hover: var(--neutral-500);
     --text: var(--neutral-50);
     --text-2: var(--neutral-300);
     --text-3: oklch(72% 0.011 255);

@@ -563,7 +563,7 @@ td[data-range="middle"] > .ui-calendar__day[aria-current="date"] { border-radius
 .ui-check__box, .ui-radio__dot {
   flex: none; width: 18px; height: 18px; margin-top: 3px;
   display: grid; place-items: center;
-  background: var(--surface); border: 1.5px solid var(--border-strong);
+  background: var(--surface); border: 1.5px solid var(--border-hover);
   transition: background-color var(--duration-quick) var(--ease-smooth-out), border-color var(--duration-quick) var(--ease-smooth-out);
 }
 .ui-check__box { border-radius: var(--radius-xs); color: var(--text-on-accent); }
@@ -580,7 +580,7 @@ td[data-range="middle"] > .ui-calendar__day[aria-current="date"] { border-radius
 .ui-radio__dot::after { content: ""; width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--text-on-accent); scale: 0; transition: scale var(--duration-quick) var(--ease-smooth-out); }
 .ui-radio input:checked + .ui-radio__dot { background: var(--accent); border-color: var(--accent); }
 .ui-radio input:checked + .ui-radio__dot::after { scale: 1; }
-.ui-check:hover .ui-check__box, .ui-radio:hover .ui-radio__dot { border-color: var(--text-3); }
+.ui-check:hover .ui-check__box, .ui-radio:hover .ui-radio__dot { border-color: var(--border-hover); }
 .ui-check input:checked:hover + .ui-check__box, .ui-radio input:checked:hover + .ui-radio__dot { background: var(--accent-hover); border-color: var(--accent-hover); }
 .ui-check input[aria-invalid="true"] + .ui-check__box { border-color: var(--danger); }
 .ui-check:has(input:disabled), .ui-radio:has(input:disabled) { color: var(--text-disabled); cursor: not-allowed; }
@@ -859,7 +859,7 @@ td[data-range="middle"] > .ui-calendar__day[aria-current="date"] { border-radius
   border: 1px solid var(--border-strong); border-radius: var(--radius-md);
   transition: border-color var(--duration-quick) var(--ease-smooth-out);
 }
-.ui-date-range-input__box:hover { border-color: var(--text-3); }
+.ui-date-range-input__box:hover { border-color: var(--border-hover); }
 .ui-date-range-input__box:focus-within { border-color: var(--accent); }
 .ui-date-range-input__box:has(input[aria-invalid="true"]) { border-color: var(--danger); }
 .ui-date-range-input__field {
@@ -1099,7 +1099,7 @@ td[data-range="middle"] > .ui-calendar__day[aria-current="date"] { border-radius
   transition: border-color var(--duration-quick) var(--ease-smooth-out);
 }
 .ui-input::placeholder { color: var(--text-3); }
-.ui-input:hover, .ui-select:hover { border-color: var(--text-3); }
+.ui-input:hover, .ui-select:hover { border-color: var(--border-hover); }
 .ui-input:focus-visible, .ui-select:focus-visible { border-color: var(--accent); }
 textarea.ui-input { height: auto; min-height: 96px; padding: var(--space-8) var(--space-12); resize: vertical; }
 .ui-input[aria-invalid="true"], .ui-select[aria-invalid="true"] { border-color: var(--danger); }
@@ -1358,7 +1358,7 @@ a.ui-list__row:hover, button.ui-list__row:hover, .ui-list__row[role="option"]:ho
   transition: border-color var(--duration-quick) var(--ease-smooth-out);
 }
 .ui-multi-select__control, .ui-tag-input__control { align-items: flex-start; padding-top: calc((var(--control-md) - 26px) / 2); padding-bottom: calc((var(--control-md) - 26px) / 2); }
-.ui-combobox__control:hover, .ui-multi-select__control:hover, .ui-tag-input__control:hover { border-color: var(--text-3); }
+.ui-combobox__control:hover, .ui-multi-select__control:hover, .ui-tag-input__control:hover { border-color: var(--border-hover); }
 .ui-combobox__control:focus-within, .ui-multi-select__control:focus-within, .ui-tag-input__control:focus-within { border-color: var(--accent); }
 .ui-combobox__control:has(.ui-combobox__input:focus-visible),
 .ui-multi-select__control:has(.ui-multi-select__input:focus-visible),
@@ -1574,7 +1574,7 @@ a.ui-list__row:hover, button.ui-list__row:hover, .ui-list__row[role="option"]:ho
 }
 .ui-number-input--sm { --_h: var(--control-sm); }
 .ui-number-input--lg { --_h: var(--control-lg); }
-.ui-number-input:hover { border-color: var(--text-3); }
+.ui-number-input:hover { border-color: var(--border-hover); }
 .ui-number-input:focus-within { border-color: var(--accent); }
 .ui-number-input:has(.ui-number-input__input:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .ui-number-input:has(.ui-number-input__input[aria-invalid="true"]) { border-color: var(--danger); }
@@ -1617,7 +1617,7 @@ a.ui-list__row:hover, button.ui-list__row:hover, .ui-list__row[role="option"]:ho
   font: 600 24px/32px var(--font-display); font-variant-numeric: tabular-nums; text-align: center; caret-color: var(--accent);
   transition: border-color var(--duration-quick) var(--ease-smooth-out);
 }
-.ui-otp-input__cell:hover { border-color: var(--text-3); }
+.ui-otp-input__cell:hover { border-color: var(--border-hover); }
 .ui-otp-input__cell:focus-visible { border-color: var(--accent); outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .ui-otp-input__cell[aria-invalid="true"] { border-color: var(--danger); }
 .ui-otp-input__cell:disabled { background: var(--surface-sunken); color: var(--text-disabled); border-color: var(--border); cursor: not-allowed; }
@@ -1932,7 +1932,7 @@ a.ui-list__row:hover, button.ui-list__row:hover, .ui-list__row[role="option"]:ho
 .ui-selectable-card__mark svg { width: 12px; height: 12px; }
 .ui-selectable-card__mark svg > * { stroke-dasharray: 24; stroke-dashoffset: 25; transition: stroke-dashoffset var(--duration-quick) var(--ease-smooth-out); }
 .ui-selectable-card:hover { border-color: var(--border-strong); }
-.ui-selectable-card:hover .ui-selectable-card__mark { border-color: var(--text-3); }
+.ui-selectable-card:hover .ui-selectable-card__mark { border-color: var(--border-hover); }
 .ui-selectable-card:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 1px var(--accent); }
 .ui-selectable-card:has(input:checked) .ui-selectable-card__mark { background: var(--accent); border-color: var(--accent); }
 .ui-selectable-card:has(input:checked) .ui-selectable-card__mark svg > * { stroke-dashoffset: 0; transition-duration: var(--duration-medium); }
@@ -2169,7 +2169,7 @@ a.ui-list__row:hover, button.ui-list__row:hover, .ui-list__row[role="option"]:ho
 .ui-switch { display: inline-flex; align-items: center; gap: var(--space-12); cursor: pointer; font: 400 15px/24px var(--font-sans); color: var(--text); }
 .ui-switch__track {
   position: relative; flex: none; width: 40px; height: 24px; border-radius: var(--radius-full);
-  background: var(--surface-sunken); border: 1.5px solid var(--border-strong);
+  background: var(--surface-sunken); border: 1.5px solid var(--border-hover);
   transition: background-color var(--duration-quick) var(--ease-smooth-out), border-color var(--duration-quick) var(--ease-smooth-out);
 }
 .ui-switch__track::after {

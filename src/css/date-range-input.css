@@ -6,7 +6,7 @@
   border: 1px solid var(--border-strong); border-radius: var(--radius-md);
   transition: border-color var(--duration-quick) var(--ease-smooth-out);
 }
-.ui-date-range-input__box:hover { border-color: var(--text-3); }
+.ui-date-range-input__box:hover { border-color: var(--border-hover); }
 .ui-date-range-input__box:focus-within { border-color: var(--accent); }
 .ui-date-range-input__box:has(input[aria-invalid="true"]) { border-color: var(--danger); }
 .ui-date-range-input__field {

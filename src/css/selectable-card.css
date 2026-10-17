@@ -24,7 +24,7 @@
 .ui-selectable-card__mark svg { width: 12px; height: 12px; }
 .ui-selectable-card__mark svg > * { stroke-dasharray: 24; stroke-dashoffset: 25; transition: stroke-dashoffset var(--duration-quick) var(--ease-smooth-out); }
 .ui-selectable-card:hover { border-color: var(--border-strong); }
-.ui-selectable-card:hover .ui-selectable-card__mark { border-color: var(--text-3); }
+.ui-selectable-card:hover .ui-selectable-card__mark { border-color: var(--border-hover); }
 .ui-selectable-card:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 1px var(--accent); }
 .ui-selectable-card:has(input:checked) .ui-selectable-card__mark { background: var(--accent); border-color: var(--accent); }
 .ui-selectable-card:has(input:checked) .ui-selectable-card__mark svg > * { stroke-dashoffset: 0; transition-duration: var(--duration-medium); }
