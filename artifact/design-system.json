@@ -17,8 +17,8 @@
   },
   "lastChange": {
     "by": "김영준",
-    "at": "2026-10-17T06:12:52Z",
+    "at": "2026-10-17T07:54:50Z",
     "via": "Claude Code",
-    "note": "Mermaid 문법 → Diagram 규칙 렌더(흐름도·상태도·시퀀스), Mermaid 틀 크기 개선"
+    "note": "기본 테두리를 옅게(border-strong 86%), border-hover 추가"
   }
 }
