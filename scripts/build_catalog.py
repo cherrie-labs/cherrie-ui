@@ -10,6 +10,7 @@ import re
 from tokens_lib import ROOT
 
 COMP = ROOT / "components"
+THUMBS = COMP / "Catalog" / "thumbs"
 GROUP_ORDER = ["Overview", "Foundations", "Layout", "Navigation", "Actions", "Forms", "Feedback",
                "Overlays", "Data", "Content", "Identity", "Templates"]
 GROUP_KO = {"Overview": "둘러보기", "Foundations": "기초", "Layout": "배치", "Navigation": "탐색", "Actions": "동작",
@@ -53,14 +54,18 @@ def build():
     for g, items in groups.items():
         cells = "".join(
             f'<li><button type="button" class="pv-item" data-target="{html.escape(e["name"])}">'
-            f'<span class="pv-name">{html.escape(e["name"])}</span>'
+            + (f'<span class="pv-thumb" aria-hidden="true">'
+               f'<img class="pv-thumb-light" src="../../components/Catalog/thumbs/{e["name"]}-light.jpg" alt="" loading="lazy" width="440" height="275">'
+               f'<img class="pv-thumb-dark" src="../../components/Catalog/thumbs/{e["name"]}-dark.jpg" alt="" loading="lazy" width="440" height="275"></span>'
+               if (THUMBS / f'{e["name"]}-light.jpg').exists() else '')
+            + f'<span class="pv-name">{html.escape(e["name"])}</span>'
             f'<span class="pv-sum">{html.escape(e["summary"])}</span></button></li>'
             for e in items)
         sections.append(
             f'<section class="pv-group" data-group="{g}"><h2 class="pv-head">{GROUP_KO.get(g, g)}'
             f' <span class="pv-count">{len(items)}</span></h2><ul class="pv-list">{cells}</ul></section>')
-    rows = sum(max(1, -(-len(v) // 3)) for v in groups.values())
-    height = 120 + len(groups) * 56 + rows * 64
+    rows = sum(max(1, -(-len(v) // 4)) for v in groups.values())
+    height = 120 + len(groups) * 56 + rows * 218
     page = f'''<!-- @dsCard group="Overview" height={height} subtitle="전체 목록 — 이름을 누르면 그 컴포넌트로 바로 갑니다" -->
 <!doctype html>
 <html lang="ko">
@@ -77,15 +82,21 @@ def build():
   .pv-group[hidden] {{ display: none; }}
   .pv-head {{ margin: 0 0 var(--space-8); font: 500 11px/16px var(--font-mono); letter-spacing: .06em; color: var(--text-3); }}
   .pv-count {{ color: var(--text-3); font-variant-numeric: tabular-nums; }}
-  .pv-list {{ list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-8); }}
+  .pv-list {{ list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space-12); }}
   .pv-list li[hidden] {{ display: none; }}
-  .pv-item {{ display: grid; gap: var(--space-2); width: 100%; min-height: 56px; padding: var(--space-8) var(--space-12); text-align: left; cursor: pointer;
+  .pv-item {{ display: grid; gap: var(--space-2); width: 100%; min-height: 56px; padding: 0 0 var(--space-8); text-align: left; cursor: pointer; overflow: hidden;
     background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius-md); font: inherit;
     transition: border-color var(--duration-quick) var(--ease-smooth-out); }}
   .pv-item:hover {{ border-color: var(--border-strong); }}
   .pv-item:focus-visible {{ outline: 2px solid var(--focus-ring); outline-offset: 2px; }}
-  .pv-name {{ font: 600 14px/20px var(--font-sans); }}
-  .pv-sum {{ font: 400 12px/16px var(--font-sans); color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }}
+  .pv-thumb {{ display: block; aspect-ratio: 16 / 10; margin-bottom: var(--space-6); background: var(--surface-sunken); border-bottom: 1px solid var(--border); overflow: hidden; }}
+  .pv-thumb img {{ display: block; width: 100%; height: 100%; object-fit: cover; }}
+  .pv-thumb-dark {{ display: none !important; }}
+  :root[data-theme="dark"] .pv-thumb-light {{ display: none !important; }}
+  :root[data-theme="dark"] .pv-thumb-dark {{ display: block !important; }}
+  @media (prefers-color-scheme: dark) {{ :root:not([data-theme]) .pv-thumb-light {{ display: none !important; }} :root:not([data-theme]) .pv-thumb-dark {{ display: block !important; }} }}
+  .pv-name {{ padding: 0 var(--space-12); font: 600 14px/20px var(--font-sans); }}
+  .pv-sum {{ padding: 0 var(--space-12); font: 400 12px/16px var(--font-sans); color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }}
 </style>
 </head>
 <body class="ui-root">
