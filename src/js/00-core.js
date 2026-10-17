@@ -90,12 +90,13 @@ var Armatura = (function () {
   }
 
   function start() {
-    init(document);
+    // 감시를 먼저 건다 — 첫 init 안에서 행동이 그린 마크업(아이콘 등)도 놓치지 않게
     new MutationObserver(function (records) {
       records.forEach(function (r) {
         r.addedNodes.forEach(function (n) { if (n.nodeType === 1) init(n); });
       });
     }).observe(document.documentElement, { childList: true, subtree: true });
+    init(document);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();

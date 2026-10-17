@@ -8,12 +8,13 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-stack { display: grid; gap: var(--space-24); max-width: 640px; }
+  .pv-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-24); max-width: 640px; }
   .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-8); }
   .pv-list { margin: 0; padding: 0; list-style: none; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
   .pv-list li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); padding: var(--space-12) var(--space-16); }
   .pv-list li + li { border-top: 1px solid var(--border); }
   .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); }
+  .pv-table-wrap { overflow-x: auto; max-width: 100%; }
   .pv-table { width: 100%; border-collapse: collapse; font: 400 13px/20px var(--font-sans); }
   .pv-table td { padding: var(--space-8) var(--space-12); border-bottom: 1px solid var(--border); color: var(--text-2); }
   .pv-table td:first-child { font-family: var(--font-mono); color: var(--text-3); white-space: nowrap; }
@@ -48,7 +49,7 @@
   </section>
   <section>
     <div class="pv-cap">형식 함수 결과표 (Armatura.format)</div>
-    <table class="pv-table"><tbody id="pv-out"></tbody></table>
+    <div class="pv-table-wrap" tabindex="0" aria-label="형식 함수 결과표"><table class="pv-table"><tbody id="pv-out"></tbody></table></div>
   </section>
 </div>
 <script>

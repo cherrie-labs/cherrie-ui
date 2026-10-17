@@ -4,7 +4,7 @@
 
 ## 1차 — 새 제품을 바로 시작하게 하는 것
 - [x] 브랜드 색 생성 스크립트(대표색 하나 → `brand-50`~`900` + 대비 검사)
-- [ ] 화면 캡처 검사(모든 미리보기 × 밝음·어두움 × 데스크톱·휴대폰)
+- [x] 화면 캡처 검사(모든 미리보기 × 밝음·어두움 × 데스크톱·휴대폰)
 - [x] App Shell
 - [x] Top Nav · Mobile Nav
 - [x] Stack · Cluster · Grid · Container · Divider

@@ -13,6 +13,7 @@
   .pv-card { padding: var(--space-16); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); display: grid; gap: var(--space-8); }
   .pv-narrow { max-width: 320px; }
   .pv-row { display: flex; flex-wrap: wrap; gap: var(--space-8); align-items: center; }
+  .pv-table-wrap { overflow-x: auto; max-width: 100%; }
   .pv-table { width: 100%; border-collapse: collapse; font: 400 13px/20px var(--font-sans); }
   .pv-table th { text-align: left; padding: var(--space-8) var(--space-12); font: 600 12px/16px var(--font-sans); color: var(--text-3); border-bottom: 1px solid var(--border); }
   .pv-table td { padding: var(--space-8) var(--space-12); border-bottom: 1px solid var(--border); color: var(--text-2); }
@@ -57,10 +58,10 @@
         <label class="ui-text ui-text--sm ui-text--muted" for="pv-d">시각</label>
         <input id="pv-d" class="ui-input" type="datetime-local" style="width:240px">
       </div>
-      <table class="pv-table">
+      <div class="pv-table-wrap" tabindex="0" aria-label="형식 함수 결과표"><table class="pv-table">
         <thead><tr><th>호출</th><th>결과</th></tr></thead>
         <tbody id="pv-out"></tbody>
-      </table>
+      </table></div>
     </div>
   </section>
 </div>

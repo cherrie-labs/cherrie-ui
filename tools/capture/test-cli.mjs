@@ -1,0 +1,59 @@
+// Isolated fixture repository: never writes into the real components directory.
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { spawn } from 'node:child_process';
+import { chromium } from 'playwright-core';
+const here = path.dirname(fileURLToPath(import.meta.url));
+const fixture = await fs.mkdtemp(path.join(os.tmpdir(), 'armatura-capture-test-'));
+async function run(args) {
+  return await new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, [path.join(fixture,'tools/capture/capture.mjs'), ...args]);
+    let output = '';
+    child.stdout.on('data', b => output += b); child.stderr.on('data', b => output += b);
+    child.on('error', reject); child.on('exit', code => resolve({ code, output }));
+  });
+}
+try {
+  await fs.mkdir(path.join(fixture, 'tools/capture'), {recursive:true});
+  await fs.mkdir(path.join(fixture, 'components/Good'), {recursive:true});
+  await fs.mkdir(path.join(fixture, 'components/Bad'), {recursive:true});
+  for (const name of ['capture.mjs','audit.mjs']) await fs.copyFile(path.join(here,name),path.join(fixture,'tools/capture',name));
+  await fs.symlink(path.join(here,'node_modules'),path.join(fixture,'tools/capture/node_modules'));
+  await fs.writeFile(path.join(fixture,'tokens.css'),'html{--bg:white;--text:black}');
+  await fs.writeFile(path.join(fixture,'components/bundle.css'),'body{margin:0;min-height:100px}');
+  await fs.writeFile(path.join(fixture,'components/bundle.js'),'window.bundleReady=true;');
+  await fs.writeFile(path.join(fixture,'components/Good/head.js'),'if(!window.bundleReady)throw Error("bundle order");window.headReady=true;');
+  await fs.writeFile(path.join(fixture,'components/Good/preview.html'),`<!doctype html><html><head><style>.ok{height:100px;background:white;color:black}</style><script src="head.js"></script></head><body class="ok"><p>정상 글자</p><script>if(!window.headReady||!document.body.classList.contains('ok'))throw Error('preservation');</script></body></html>`);
+  await fs.writeFile(path.join(fixture,'components/Bad/preview.html'),`<!doctype html><html><head></head><body><p style="color:#eee;width:2000px">낮은 대비</p><i data-icon="lost"></i><script>console.error('fixture console');throw Error('fixture exception');</script></body></html>`);
+  const first = path.join(fixture,'first');
+  const initial = await run(['--out',first]);
+  assert.equal(initial.code,1,initial.output);
+  const report = JSON.parse(await fs.readFile(path.join(first,'report.json')));
+  assert.equal(report.summary.total,8);
+  assert.equal(report.summary.passed,4);
+  for(const c of report.captures.filter(c=>c.component==='Bad')) assert.deepEqual(c.failures,['console','pageerror','overflow','icons','contrast']);
+  const identical = await run(['--only','Good','--compare',first,'--out',path.join(fixture,'same')]);
+  assert.equal(identical.code,0,identical.output);
+  const same = JSON.parse(await fs.readFile(path.join(fixture,'same/report.json')));
+  assert(same.captures.every(c=>c.comparison.percent >= 0 && c.comparison.percent <= .5),JSON.stringify(same.captures.map(c=>({condition:c.condition,comparison:c.comparison})),null,2));
+  // Replace previous PNGs with black screenshots: all four must be changed, without failing.
+  const browser=await chromium.launch({channel:'chrome',headless:true});
+  try {
+    const page=await browser.newPage();
+    for(const c of report.captures.filter(c=>c.component==='Good')) {
+      await page.setViewportSize({width:c.width,height:900});
+      await page.setContent('<body style="margin:0;background:black"></body>');
+      await page.screenshot({path:path.join(first,c.image)});
+    }
+  } finally { await browser.close(); }
+  const changed = await run(['--only','Good','--compare',first,'--out',path.join(fixture,'changed')]);
+  assert.equal(changed.code,0,changed.output);
+  const diff=JSON.parse(await fs.readFile(path.join(fixture,'changed/report.json')));
+  assert.equal(diff.summary.changed,4);
+  assert(diff.captures.every(c=>c.comparison.percent>99));
+  assert((await fs.readFile(path.join(fixture,'changed/index.html'),'utf8')).includes('바뀜'));
+  console.log('PASS: HTML 보존·스크립트 순서·4조건·오류 수집·실패 종료·동일/다른 PNG 비교·바뀜 비실패');
+} finally { await fs.rm(fixture,{recursive:true,force:true}); }
