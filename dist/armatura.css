@@ -1241,6 +1241,22 @@ td[data-range="middle"] > .ui-calendar__day[aria-current="date"] { border-radius
 /* 범례: 아래 가로 띠 */
 .ui-diagram__legend-text { font: 500 12px var(--font-sans); fill: var(--text-2); }
 
+/* 텍스트에서 그린 그림(Armatura.diagram.fromMermaid) — 위 규칙에 더하는 것만 */
+.ui-diagram--rendered .ui-diagram__svg { max-width: var(--_w); } /* 작은 그림이 넓은 칸에서 커지지 않게 */
+.ui-diagram--rendered .ui-diagram__name { font-size: 13px; }
+.ui-diagram--bare { display: block; }
+.ui-diagram--bare .ui-diagram__svg { max-width: none; min-width: 0; }
+.ui-diagram__budget { margin: 0; max-width: var(--prose-max); }
+/* 상태도 시작·끝 점 */
+.ui-diagram__dot { fill: var(--text); stroke: none; }
+.ui-diagram__dot--focal { fill: var(--accent); }
+.ui-diagram__dot-ring { fill: none; stroke: var(--text); stroke-width: 1; }
+.ui-diagram__dot-ring--focal { stroke: var(--accent); }
+/* 시퀀스: 생명선·틀(loop/alt/opt)·메모 글자 */
+.ui-diagram__lifeline { stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 3 3; }
+.ui-diagram__frame { fill: none; stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 4 4; }
+.ui-diagram__note-text { font: 400 12px var(--font-sans); fill: var(--text); }
+
 @media print {
   .ui-diagram__scroll { overflow-x: visible; }
   .ui-diagram__svg { min-width: 0; }
@@ -1711,7 +1727,7 @@ a.ui-list__row:hover, button.ui-list__row:hover, .ui-list__row[role="option"]:ho
 /* ── mermaid.css ── */
 /* Mermaid — 다이어그램 틀(머리줄·탭·확대·축소·맞추기·원문 복사), 그리는 중, 문법 오류 */
 .ui-mermaid {
-  --_max: 480px;
+  --_max: none; /* 높이 제한은 data-max 로만 건다 — 그림은 기본으로 전체 높이 */
   min-width: 0; max-width: 100%; margin: 0; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); color: var(--text);
 }
 .ui-mermaid [hidden] { display: none !important; }
@@ -1749,6 +1765,10 @@ a.ui-list__row:hover, button.ui-list__row:hover, .ui-list__row[role="option"]:ho
 .ui-mermaid__ln[data-err]::before { color: var(--danger-text); }
 
 .ui-mermaid__status { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* 그림이 틀보다 넓을 때: 한글 글자를 12px 아래로 줄이지 않으려고 가로 스크롤을 남기고, 그 사실을 알린다 */
+.ui-mermaid__overflow-hint { display: none; margin: 0; padding: 0 var(--space-16) var(--space-8); font: 400 12px/16px var(--font-sans); color: var(--text-3); }
+.ui-mermaid[data-overflow-x] .ui-mermaid__overflow-hint { display: block; }
 
 /* ── metadata-list.css ── */
 /* MetadataList */

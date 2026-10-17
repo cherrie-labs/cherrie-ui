@@ -237,11 +237,18 @@
     });
 
     /* 확대·축소·맞추기 */
+    if (root.hasAttribute("data-max")) root.style.setProperty("--_max", root.getAttribute("data-max"));
+    var hint = document.createElement("p");
+    hint.className = "ui-mermaid__overflow-hint";
+    hint.textContent = "그림이 넓어 옆으로 넘겨 보아야 합니다(가로 스크롤).";
+    viewport.parentNode.insertBefore(hint, viewport.nextSibling);
     function apply() {
       if (!nat) return;
       root.style.setProperty("--_z", String(z));
       sizer.style.width = Math.ceil(nat.w * z) + "px";
       sizer.style.height = Math.ceil(nat.h * z) + "px";
+      // 실제로 가로로 넘칠 때만(계산값 대신 상자의 스크롤 폭으로 판정)
+      root.toggleAttribute("data-overflow-x", viewport.scrollWidth - viewport.clientWidth > 24 && !(auto && z < 1)); // 반올림으로 생기는 몇 px 넘침은 무시
       zoomLabel.textContent = Math.round(z * 100) + "%";
       zoomOut.button.disabled = z <= 0.25;
       zoomIn.button.disabled = z >= 3;
@@ -316,9 +323,58 @@
     }
 
     /* 그리기 */
+    /* Armatura 렌더: 흐름도·상태도·시퀀스의 일부 문법은 Diagram 규칙대로 직접 그린다.
+       data-renderer="mermaid" 면 건너뛰고, 지원 밖이면 null 이 와서 아래 Mermaid 렌더로 간다 */
+    var forced = (root.getAttribute("data-renderer") || "").toLowerCase() === "mermaid";
+    var own = null; // "armatura" 로 그렸으면 그 이름
+    function tryOwn() {
+      if (forced || !source.trim() || !(window.Armatura && Armatura.diagram && Armatura.diagram.fromMermaid)) return Promise.resolve(null);
+      var o = { caption: caption };
+      var dt = root.getAttribute("data-title");
+      if (dt) o.title = dt;
+      return Promise.resolve(Armatura.diagram.fromMermaid(source, o)).catch(function () { return null; });
+    }
+    function showOwn(fig) {
+      if (dead) return;
+      var svg = fig.querySelector("svg");
+      var meta = fig.__armaturaDiagram || {};
+      var w = meta.width || 600, h = meta.height || 300;
+      svg.setAttribute("width", String(w)); svg.setAttribute("height", String(h));
+      svg.style.cssText = "width:" + w + "px;height:" + h + "px;max-width:none;min-width:0";
+      var wrap = mk("div", "ui-diagram ui-diagram--bare ui-diagram--rendered");
+      wrap.setAttribute("data-renderer", "armatura");
+      wrap.appendChild(svg);
+      stage.innerHTML = ""; stage.appendChild(wrap);
+      if (meta.overBudget && !root.querySelector(".ui-diagram__budget")) {
+        var note = mk("p", "ui-text ui-text--caption ui-text--subtle ui-diagram__budget", "노드가 많습니다 — 개요와 세부로 나눠 그리기를 권합니다");
+        note.style.padding = "0 var(--space-16) var(--space-12)";
+        root.insertBefore(note, status);
+      }
+      own = "armatura";
+      root.setAttribute("data-renderer-used", "armatura");
+      nat = { w: w, h: h };
+      var first = state !== "drawn";
+      state = "drawn";
+      refreshPanels();
+      if (first) { stage.classList.remove("ui-mermaid__rendered"); void stage.offsetWidth; stage.classList.add("ui-mermaid__rendered"); }
+      /* 읽을 수 있는 크기를 지킨다: 처음엔 100%로 두고 넘치면 스크롤. 「화면에 맞추기」를 누르면 줄인다 */
+      auto = false; z = 1; apply();
+    }
+
     function draw() {
       if (dead) return;
+      if (own === "armatura") return; // 클래스로 칠해져 테마가 바뀌어도 다시 그릴 필요가 없다
       if (state === "idle") state = "loading";
+      return tryOwn().then(function (fig) {
+        if (dead) return;
+        if (fig) { showOwn(fig); return; }
+        root.setAttribute("data-renderer-used", "mermaid");
+        return drawMermaid();
+      });
+    }
+
+    function drawMermaid() {
+      if (dead) return;
       if (!window.mermaid) {
         showError(new Error("다이어그램 라이브러리(mermaid)를 불러오지 못했습니다. 원문 탭에서 내용을 볼 수 있습니다."));
         return;
@@ -399,6 +455,7 @@
       var el = document.createElement("figure");
       el.setAttribute("data-ui", "mermaid");
       if (opts.title) el.setAttribute("data-title", opts.title);
+      if (opts.renderer) el.setAttribute("data-renderer", opts.renderer);
       var s = document.createElement("script");
       s.type = "text/plain"; s.setAttribute("data-mermaid-src", ""); s.textContent = source;
       el.appendChild(s);

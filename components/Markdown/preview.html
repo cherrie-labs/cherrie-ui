@@ -78,7 +78,7 @@ console.log(`배포 ${version} 시작`);
 ## 흐름
 
 ```mermaid
-flowchart LR
+flowchart TD
   A[코드 합치기] --> B{시험 통과?}
   B -- 예 --> C[배포]
   B -- 아니요 --> D[수정]

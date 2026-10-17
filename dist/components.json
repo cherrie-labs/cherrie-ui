@@ -710,13 +710,16 @@
       "aspect-ratio.css",
       "button.css",
       "datatable.css",
+      "diagram.css",
       "list.css",
       "mermaid.css",
       "skeleton.css",
+      "text.css",
       "tooltip.css"
     ],
     "js": [
       "01-icons.js",
+      "diagram-render.js",
       "mermaid.js"
     ],
     "icons": [

@@ -210,6 +210,29 @@
     </figure>
   </div>
 
+  <div class="pv-set">
+    <div class="pv-cap">텍스트에서 그리기 — Armatura.diagram.fromMermaid 가 Mermaid 문법을 읽어 같은 규칙으로 그린다(ELK 를 처음 그릴 때만 불러온다)</div>
+    <div id="pv-from-text"></div>
+  </div>
+
 </div>
+<script id="pv-from-text-src" type="text/plain">
+flowchart LR
+  accTitle: 알림 발송 경로
+  accDescr: 주문 서비스가 알림을 큐에 넣고, 알림 서비스가 꺼내 메일 서버로 보낸다.
+  O[주문 서비스] == 발행 ==> Q[(메시지 큐)]
+  Q -- 구독 --> N[알림 서비스]
+  N -- SMTP --> M[메일 서버]
+  class Q focal
+</script>
+<script>
+window.addEventListener("load", function () {
+  var host = document.getElementById("pv-from-text");
+  var src = document.getElementById("pv-from-text-src").textContent;
+  Armatura.diagram.fromMermaid(src, { caption: "발행·구독으로 바뀐 연결이 이 그림의 요점이다. 메시지 큐 하나만 강조했다.", slug: "pv-text" }).then(function (fig) {
+    if (fig) host.appendChild(fig); else host.textContent = "그리지 못했습니다(지원 밖이거나 ELK 를 불러오지 못함).";
+  });
+});
+</script>
 </body>
 </html>

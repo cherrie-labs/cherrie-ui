@@ -52,6 +52,22 @@
 /* 범례: 아래 가로 띠 */
 .ui-diagram__legend-text { font: 500 12px var(--font-sans); fill: var(--text-2); }
 
+/* 텍스트에서 그린 그림(Armatura.diagram.fromMermaid) — 위 규칙에 더하는 것만 */
+.ui-diagram--rendered .ui-diagram__svg { max-width: var(--_w); } /* 작은 그림이 넓은 칸에서 커지지 않게 */
+.ui-diagram--rendered .ui-diagram__name { font-size: 13px; }
+.ui-diagram--bare { display: block; }
+.ui-diagram--bare .ui-diagram__svg { max-width: none; min-width: 0; }
+.ui-diagram__budget { margin: 0; max-width: var(--prose-max); }
+/* 상태도 시작·끝 점 */
+.ui-diagram__dot { fill: var(--text); stroke: none; }
+.ui-diagram__dot--focal { fill: var(--accent); }
+.ui-diagram__dot-ring { fill: none; stroke: var(--text); stroke-width: 1; }
+.ui-diagram__dot-ring--focal { stroke: var(--accent); }
+/* 시퀀스: 생명선·틀(loop/alt/opt)·메모 글자 */
+.ui-diagram__lifeline { stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 3 3; }
+.ui-diagram__frame { fill: none; stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 4 4; }
+.ui-diagram__note-text { font: 400 12px var(--font-sans); fill: var(--text); }
+
 @media print {
   .ui-diagram__scroll { overflow-x: visible; }
   .ui-diagram__svg { min-width: 0; }

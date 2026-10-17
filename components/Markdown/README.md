@@ -22,7 +22,7 @@
 - `Armatura.markdown.render(el, source, {sanitize})`: `window.marked` 로 변환하고 **`window.DOMPurify` 로 정화한 뒤에만** 넣는다. `sanitize` 는 DOMPurify 설정 객체로, 허용을 더할 때만 준다. 정화를 끌 수는 없다.
 - DOMPurify 가 없으면 렌더를 거부하고 콘솔에 경고하며 원문을 글자로 보인다.
 - 제목에는 id 와 앵커(`#`)가 붙는다. 가리키면 나타난다.
-- ```` ```mermaid ```` 코드 블록은 Mermaid 뷰어로, 다른 코드 블록은 CodeBlock 으로 감싼다. 두 컴포넌트와 해당 라이브러리가 있어야 한다.
+- ```` ```mermaid ```` 코드 블록은 Mermaid 뷰어로, 다른 코드 블록은 CodeBlock 으로 감싼다. 뷰어는 Armatura 렌더(Diagram 규칙, 흐름도·상태도·시퀀스의 지원 문법)를 먼저 시도하고, 지원 밖이면 mermaid 라이브러리로 그린다. 글 요소에 `data-mermaid-renderer="mermaid"` 를 주거나 `render(el, src, {mermaid: "mermaid"})` 로 부르면 Mermaid 로 강제한다. 뷰어(Mermaid 컴포넌트)가 없으면 Diagram 그림만 직접 넣고, 지원 밖이면 코드 블록으로 남는다. mermaid 라이브러리는 지원 밖 종류에만 필요하다.
 - `data-ui="markdown"` 요소 속 `<script type="text/markdown">` 도 같은 길로 그린다.
 
 ## 움직임

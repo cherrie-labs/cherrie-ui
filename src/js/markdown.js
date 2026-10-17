@@ -23,7 +23,7 @@
       : "window.marked 가 없어 렌더하지 못했습니다. 원문을 글자로 보입니다.");
   }
 
-  function decorate(el) {
+  function decorate(el, mermaidRenderer) {
     /* 제목: id 와 앵커 */
     var used = {};
     [].forEach.call(el.querySelectorAll("h1, h2, h3, h4"), function (h) {
@@ -59,8 +59,14 @@
       var text = code.textContent;
       var fig;
       if (lang === "mermaid") {
-        fig = Armatura.mermaid ? Armatura.mermaid.create(text, {}) : null;
-        if (!fig) return;
+        /* Mermaid 틀(탭·확대·복사)이 있으면 그 안에서 Armatura 렌더를 먼저 시도한다. 틀이 없으면 Diagram 그림만 직접 넣는다.
+           data-mermaid-renderer="mermaid" (글 요소) 또는 render 의 mermaid: "mermaid" 옵션이면 Mermaid 로 강제 */
+        var rend = (mermaidRenderer || el.getAttribute("data-mermaid-renderer") || "").toLowerCase();
+        if (Armatura.mermaid) fig = Armatura.mermaid.create(text, rend === "mermaid" ? { renderer: "mermaid" } : {});
+        else if (rend !== "mermaid" && Armatura.diagram && Armatura.diagram.fromMermaid) {
+          Armatura.diagram.fromMermaid(text, {}).then(function (d) { if (d && pre.parentNode) pre.parentNode.replaceChild(d, pre); });
+          return;
+        } else return;
       } else {
         fig = mk("figure", "ui-code-block");
         fig.setAttribute("data-ui", "code-block");
@@ -88,7 +94,7 @@
     el.classList.add("ui-prose");
     el.innerHTML = clean;
     el.setAttribute("data-rendered", "true");
-    decorate(el);
+    decorate(el, opts.mermaid);
     Armatura.init(el);
   }
 
