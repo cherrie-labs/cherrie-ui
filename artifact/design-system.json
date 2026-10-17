@@ -17,8 +17,8 @@
   },
   "lastChange": {
     "by": "김영준",
-    "at": "2026-10-17T05:40:38Z",
+    "at": "2026-10-17T06:12:52Z",
     "via": "Claude Code",
-    "note": "Diagram·Typography 견본·전체 목록 카드, Mermaid 재디자인, 정렬 수정"
+    "note": "Mermaid 문법 → Diagram 규칙 렌더(흐름도·상태도·시퀀스), Mermaid 틀 크기 개선"
   }
 }
