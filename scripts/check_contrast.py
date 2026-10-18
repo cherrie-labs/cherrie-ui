@@ -21,8 +21,8 @@ def pairs():
         yield "text-on-key", bg, 4.5
     for bg in ("bg", "surface"):
         yield "key-text", bg, 4.5
-    for bg in ("bg", "surface"):
-        yield "key", bg, 3
+    for bg in ("bg", "surface", "surface-raised", "surface-sunken", "accent-soft"):
+        yield "key", bg, 3  # 진행 막대·선택 밑줄·현재 위치 아이콘
     for bg in ("bg", "surface", "surface-raised", "surface-sunken"):
         yield "focus-ring", bg, 3
         yield "accent", bg, 3

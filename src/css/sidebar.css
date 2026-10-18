@@ -20,6 +20,7 @@
 .ui-sidebar__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-sidebar__count { flex: none; font: 500 13px/20px var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text-3); }
 .ui-sidebar__item[aria-current="page"] .ui-sidebar__count { color: var(--accent-text); }
+.ui-sidebar__item[aria-current="page"] > svg, .ui-sidebar__item[aria-current="page"] > .ui-icon { color: var(--key); } /* 지금 있는 곳: 아이콘만 키 컬러 */
 .ui-sidebar__chevron { flex: none; transition: rotate var(--duration-fast) var(--ease-smooth-out); }
 .ui-sidebar__item[aria-expanded="true"] .ui-sidebar__chevron { rotate: 90deg; }
 .ui-sidebar__sub { display: grid; gap: 2px; margin: 2px 0 0; padding: 0; list-style: none; }

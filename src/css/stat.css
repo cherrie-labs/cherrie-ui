@@ -19,7 +19,7 @@
 
 /* 스파크라인 자리 — 요소(div)에 data-ui="chart" 를 달면 Chart 의 스파크라인이 그려진다. svg 직접 그리기는 옛 방식 */
 .ui-stat__spark { display: block; width: 100%; height: 32px; margin-top: var(--space-12); overflow: visible; }
-svg.ui-stat__spark path { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+svg.ui-stat__spark path { fill: none; stroke: var(--key); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 
 /* 숫자 바뀜 — 자릿수마다 아래에서 튀어 오른다 (transitions.dev Number pop-in) */
 .ui-stat__digit {

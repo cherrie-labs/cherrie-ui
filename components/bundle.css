@@ -215,7 +215,7 @@
 .ui-badge--danger  { --_soft: var(--danger-soft);  --_ink: var(--danger-text);  --_dot: var(--danger); }
 .ui-badge--info    { --_soft: var(--info-soft);    --_ink: var(--info-text);    --_dot: var(--info); }
 .ui-badge--accent  { --_soft: var(--accent-soft);  --_ink: var(--accent-text);  --_dot: var(--accent); }
-.ui-badge--count { border-radius: var(--radius-full); min-width: 20px; height: 20px; padding: 0 6px; justify-content: center; background: var(--accent); color: var(--text-on-accent); font-variant-numeric: tabular-nums; }
+.ui-badge--count { border-radius: var(--radius-full); min-width: 20px; height: 20px; padding: 0 6px; justify-content: center; background: var(--key-solid); color: var(--text-on-key); font-variant-numeric: tabular-nums; }
 .ui-badge--count[data-pop], .ui-badge--count.is-popping { animation: ui-badge-pop var(--duration-very-slow) var(--ease-bounce) both; }
 @keyframes ui-badge-pop { from { opacity: 0; scale: 0; } }
 
@@ -1609,6 +1609,7 @@ a.ui-list__row:hover, button.ui-list__row:hover, .ui-list__row[role="option"]:ho
 }
 .ui-mobile-nav__label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-mobile-nav__item[aria-current="page"] { color: var(--accent-text); font-weight: 600; }
+.ui-mobile-nav__item[aria-current="page"] svg { color: var(--key); } /* 지금 있는 곳: 아이콘만 키 컬러 */
 .ui-mobile-nav__item[aria-current="page"] .ui-mobile-nav__icon .ui-icon:first-child { opacity: 0; }
 .ui-mobile-nav__item[aria-current="page"] .ui-mobile-nav__icon .ui-icon + .ui-icon { opacity: 1; scale: 1; }
 .ui-mobile-nav__badge { position: absolute; top: -4px; right: -10px; }
@@ -1790,7 +1791,7 @@ a.ui-list__row:hover, button.ui-list__row:hover, .ui-list__row[role="option"]:ho
 .ui-progress {
   --_h: 8px;
   --_v: 0;
-  --_c: var(--accent);
+  --_c: var(--key);
   position: relative; display: block; width: 100%; height: var(--_h); overflow: hidden;
   border-radius: var(--radius-full); background: var(--surface-sunken);
 }
@@ -1827,7 +1828,7 @@ a.ui-list__row:hover, button.ui-list__row:hover, .ui-list__row[role="option"]:ho
   border-radius: var(--radius-full); background: var(--surface-sunken);
 }
 .ui-progress-steps__step::after {
-  content: ""; position: absolute; inset: 0; background: var(--accent);
+  content: ""; position: absolute; inset: 0; background: var(--key);
   transform-origin: left center; transform: scaleX(var(--_f));
   transition: transform var(--duration-slow) var(--ease-smooth-out);
 }
@@ -2062,6 +2063,7 @@ a.ui-list__row:hover, button.ui-list__row:hover, .ui-list__row[role="option"]:ho
 .ui-sidebar__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-sidebar__count { flex: none; font: 500 13px/20px var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text-3); }
 .ui-sidebar__item[aria-current="page"] .ui-sidebar__count { color: var(--accent-text); }
+.ui-sidebar__item[aria-current="page"] > svg, .ui-sidebar__item[aria-current="page"] > .ui-icon { color: var(--key); } /* 지금 있는 곳: 아이콘만 키 컬러 */
 .ui-sidebar__chevron { flex: none; transition: rotate var(--duration-fast) var(--ease-smooth-out); }
 .ui-sidebar__item[aria-expanded="true"] .ui-sidebar__chevron { rotate: 90deg; }
 .ui-sidebar__sub { display: grid; gap: 2px; margin: 2px 0 0; padding: 0; list-style: none; }
@@ -2178,7 +2180,7 @@ a.ui-list__row:hover, button.ui-list__row:hover, .ui-list__row[role="option"]:ho
 
 /* 스파크라인 자리 — 요소(div)에 data-ui="chart" 를 달면 Chart 의 스파크라인이 그려진다. svg 직접 그리기는 옛 방식 */
 .ui-stat__spark { display: block; width: 100%; height: 32px; margin-top: var(--space-12); overflow: visible; }
-svg.ui-stat__spark path { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+svg.ui-stat__spark path { fill: none; stroke: var(--key); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 
 /* 숫자 바뀜 — 자릿수마다 아래에서 튀어 오른다 (transitions.dev Number pop-in) */
 .ui-stat__digit {
@@ -2379,10 +2381,10 @@ svg.ui-stat__spark path { fill: none; stroke: var(--accent); stroke-width: 1.5; 
 .ui-tabs__tab:hover { color: var(--text); }
 .ui-tabs__tab::after { content: ""; position: absolute; left: var(--space-8); right: var(--space-8); bottom: -1px; height: 2px; border-radius: 2px 2px 0 0; background: transparent; transition: background-color var(--duration-fast) var(--ease-smooth-out); }
 .ui-tabs__tab[aria-selected="true"] { color: var(--accent-text); font-weight: 600; }
-.ui-tabs__tab[aria-selected="true"]::after { background: var(--accent); }
+.ui-tabs__tab[aria-selected="true"]::after { background: var(--key); }
 .ui-tabs__tab:disabled { color: var(--text-disabled); cursor: not-allowed; }
 /* 표시줄: JS 가 선택 탭의 자리를 --_x(위치)·--_w(폭 배율)로 준다. 움직임은 translate·scale 만 쓴다. */
-.ui-tabs__indicator { position: absolute; left: 0; bottom: 0; width: 1px; height: 2px; background: var(--accent); transform-origin: 0 50%; translate: var(--_x, 0) 0; scale: var(--_w, 0) 1; pointer-events: none; }
+.ui-tabs__indicator { position: absolute; left: 0; bottom: 0; width: 1px; height: 2px; background: var(--key); transform-origin: 0 50%; translate: var(--_x, 0) 0; scale: var(--_w, 0) 1; pointer-events: none; }
 .ui-tabs__list[data-ready] > .ui-tabs__indicator { transition: translate var(--duration-fast) var(--ease-smooth-out), scale var(--duration-fast) var(--ease-smooth-out); }
 .ui-tabs__list:has(> .ui-tabs__indicator) .ui-tabs__tab::after { display: none; }
 .ui-tabs__panel { padding-top: var(--space-16); }
@@ -2662,7 +2664,7 @@ svg.ui-stat__spark path { fill: none; stroke: var(--accent); stroke-width: 1.5; 
 .ui-top-nav__link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .ui-top-nav__link[aria-current="page"] { color: var(--text); }
 .ui-top-nav__link[aria-current="page"]::after {
-  content: ""; position: absolute; left: var(--space-12); right: var(--space-12); bottom: calc(-1 * var(--space-8) - 1px); height: 2px; background: var(--accent);
+  content: ""; position: absolute; left: var(--space-12); right: var(--space-12); bottom: calc(-1 * var(--space-8) - 1px); height: 2px; background: var(--key);
 }
 .ui-top-nav__link svg { width: var(--icon-sm); height: var(--icon-sm); flex: none; }
 .ui-top-nav__link[aria-expanded="true"] { color: var(--text); background: var(--surface-hover); }

@@ -8,10 +8,10 @@
 .ui-tabs__tab:hover { color: var(--text); }
 .ui-tabs__tab::after { content: ""; position: absolute; left: var(--space-8); right: var(--space-8); bottom: -1px; height: 2px; border-radius: 2px 2px 0 0; background: transparent; transition: background-color var(--duration-fast) var(--ease-smooth-out); }
 .ui-tabs__tab[aria-selected="true"] { color: var(--accent-text); font-weight: 600; }
-.ui-tabs__tab[aria-selected="true"]::after { background: var(--accent); }
+.ui-tabs__tab[aria-selected="true"]::after { background: var(--key); }
 .ui-tabs__tab:disabled { color: var(--text-disabled); cursor: not-allowed; }
 /* 표시줄: JS 가 선택 탭의 자리를 --_x(위치)·--_w(폭 배율)로 준다. 움직임은 translate·scale 만 쓴다. */
-.ui-tabs__indicator { position: absolute; left: 0; bottom: 0; width: 1px; height: 2px; background: var(--accent); transform-origin: 0 50%; translate: var(--_x, 0) 0; scale: var(--_w, 0) 1; pointer-events: none; }
+.ui-tabs__indicator { position: absolute; left: 0; bottom: 0; width: 1px; height: 2px; background: var(--key); transform-origin: 0 50%; translate: var(--_x, 0) 0; scale: var(--_w, 0) 1; pointer-events: none; }
 .ui-tabs__list[data-ready] > .ui-tabs__indicator { transition: translate var(--duration-fast) var(--ease-smooth-out), scale var(--duration-fast) var(--ease-smooth-out); }
 .ui-tabs__list:has(> .ui-tabs__indicator) .ui-tabs__tab::after { display: none; }
 .ui-tabs__panel { padding-top: var(--space-16); }

@@ -12,6 +12,6 @@
 .ui-badge--danger  { --_soft: var(--danger-soft);  --_ink: var(--danger-text);  --_dot: var(--danger); }
 .ui-badge--info    { --_soft: var(--info-soft);    --_ink: var(--info-text);    --_dot: var(--info); }
 .ui-badge--accent  { --_soft: var(--accent-soft);  --_ink: var(--accent-text);  --_dot: var(--accent); }
-.ui-badge--count { border-radius: var(--radius-full); min-width: 20px; height: 20px; padding: 0 6px; justify-content: center; background: var(--accent); color: var(--text-on-accent); font-variant-numeric: tabular-nums; }
+.ui-badge--count { border-radius: var(--radius-full); min-width: 20px; height: 20px; padding: 0 6px; justify-content: center; background: var(--key-solid); color: var(--text-on-key); font-variant-numeric: tabular-nums; }
 .ui-badge--count[data-pop], .ui-badge--count.is-popping { animation: ui-badge-pop var(--duration-very-slow) var(--ease-bounce) both; }
 @keyframes ui-badge-pop { from { opacity: 0; scale: 0; } }

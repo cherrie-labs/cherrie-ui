@@ -24,7 +24,7 @@
 .ui-top-nav__link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .ui-top-nav__link[aria-current="page"] { color: var(--text); }
 .ui-top-nav__link[aria-current="page"]::after {
-  content: ""; position: absolute; left: var(--space-12); right: var(--space-12); bottom: calc(-1 * var(--space-8) - 1px); height: 2px; background: var(--accent);
+  content: ""; position: absolute; left: var(--space-12); right: var(--space-12); bottom: calc(-1 * var(--space-8) - 1px); height: 2px; background: var(--key);
 }
 .ui-top-nav__link svg { width: var(--icon-sm); height: var(--icon-sm); flex: none; }
 .ui-top-nav__link[aria-expanded="true"] { color: var(--text); background: var(--surface-hover); }
