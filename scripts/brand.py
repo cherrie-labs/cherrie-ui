@@ -3,9 +3,10 @@
   python3 scripts/brand.py "#3b5bdb"          # 바꾸고 대비 검사까지
   python3 scripts/brand.py "#3b5bdb" --dry    # 쓰지 않고 값만 보기
 
-색상(hue)과 채도는 대표색에서 가져오고, 명도 사다리는 기본 스타일(코발트)과 같게 둔다.
-그다음 두 조건을 맞출 때까지 600·400 의 명도를 옮긴다:
-  brand-600 이 흰 바탕 위 4.5:1 이상, brand-400 이 neutral-950 위 4.5:1 이상."""
+색상(hue)과 채도는 대표색에서 가져오고, 명도 사다리는 기본 스타일(체리 캔디)과 같게 둔다.
+대표색이 brand-400(키 컬러)이 된다. 그다음 세 조건을 맞출 때까지 명도를 옮긴다:
+  brand-400 이 neutral-950 위 4.5:1 이상, brand-500 이 흰 글자와 4.5:1 이상,
+  brand-600 이 흰 바탕 위 4.5:1 이상."""
 import argparse
 import json
 import math
@@ -15,8 +16,8 @@ import sys
 from tokens_lib import ROOT, TOKENS, luminance, resolve
 
 STEPS = ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900"]
-LIGHT = [96.5, 93, 86.5, 77.5, 68.5, 60, 52, 45, 37.5, 28]          # 기본 스타일과 같은 명도 사다리
-CHROMA = [0.02, 0.04, 0.075, 0.12, 0.16, 0.19, 0.19, 0.17, 0.14, 0.09]  # 코발트의 채도 곡선(최대 0.19)
+LIGHT = [97.5, 94, 87, 77, 64, 58, 51, 44, 36, 28]                  # 기본 스타일과 같은 명도 사다리(400 은 대표색으로 바뀐다)
+CHROMA = [0.016, 0.036, 0.08, 0.135, 0.2, 0.212, 0.19, 0.165, 0.13, 0.095]  # 체리 캔디의 채도 곡선(400 이 0.2)
 
 
 def hex_to_oklch(h):
@@ -47,15 +48,18 @@ def contrast(c1, c2):
 
 
 def build(hex_color):
-    _, c0, hue = hex_to_oklch(hex_color)
-    k = min(c0 / 0.19, 1.6)  # 대표색이 얼마나 짙은지에 따라 채도 곡선을 늘이고 줄인다
+    L0, c0, hue = hex_to_oklch(hex_color)
+    k = min(c0 / 0.2, 1.6)  # 대표색이 얼마나 짙은지에 따라 채도 곡선을 늘이고 줄인다
     light = LIGHT[:]
     scale = {s: [light[i], CHROMA[i] * k] for i, s in enumerate(STEPS)}
+    scale["400"] = [L0, c0]  # 대표색이 곧 키 컬러
     white = "oklch(100% 0 0)"
     doc = json.loads(TOKENS.read_text())
     ink = resolve("neutral-950", "light", doc)
     while contrast(fmt(*scale["600"], hue), white) < 4.5 and scale["600"][0] > 20:
         scale["600"][0] -= 0.5
+    while contrast(fmt(*scale["500"], hue), white) < 4.5 and scale["500"][0] > 20:
+        scale["500"][0] -= 0.5
     while contrast(fmt(*scale["400"], hue), ink) < 4.5 and scale["400"][0] < 90:
         scale["400"][0] += 0.5
     return {s: fmt(L, C, hue) for s, (L, C) in scale.items()}, hue, c0
@@ -76,7 +80,7 @@ def main():
     for t in doc["color"]["tokens"]:
         if t["name"].startswith("brand-"):
             t["value"] = values[t["name"][6:]]
-            t["usage"] = t["usage"].replace("(기본 스타일: 코발트)", f"(대표색 {a.color})")
+            t["usage"] = t["usage"].replace("(기본 스타일: 체리 캔디)", f"(대표색 {a.color})")
     TOKENS.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n")
     sys.stdout.flush()
     subprocess.run([sys.executable, str(ROOT / "scripts" / "build_tokens.py")], check=True)

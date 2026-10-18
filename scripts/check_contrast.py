@@ -17,6 +17,12 @@ def pairs():
     for bg in ("accent", "accent-hover", "accent-pressed", "danger"):
         yield "text-on-accent", bg, 4.5
     yield "tooltip-text", "tooltip-bg", 4.5
+    for bg in ("key-solid", "key-solid-hover"):
+        yield "text-on-key", bg, 4.5
+    for bg in ("bg", "surface"):
+        yield "key-text", bg, 4.5
+    for bg in ("bg", "surface"):
+        yield "key", bg, 3
     for bg in ("bg", "surface", "surface-raised", "surface-sunken"):
         yield "focus-ring", bg, 3
         yield "accent", bg, 3

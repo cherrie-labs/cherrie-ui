@@ -1,11 +1,11 @@
 /* Link */
 .ui-link {
-  color: var(--accent-text); text-decoration: none; text-decoration-thickness: 1px; text-underline-offset: 3px;
+  color: var(--accent-text); text-decoration: underline; text-decoration-color: var(--border-hover); text-decoration-thickness: 1px; text-underline-offset: 3px;
   border-radius: var(--radius-xs); cursor: pointer;
   transition: color var(--duration-quick) var(--ease-smooth-out);
 }
 .ui-link:visited { color: var(--accent-text); }
-.ui-link:hover, .ui-link:focus-visible { text-decoration-line: underline; }
+.ui-link:hover, .ui-link:focus-visible { text-decoration-color: currentColor; }
 .ui-link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .ui-link__ext { display: inline-block; margin-left: 2px; font-size: 0.9em; text-decoration: none; }
 .ui-link--subtle, .ui-link--subtle:visited { color: var(--text-2); }

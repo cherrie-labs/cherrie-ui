@@ -27,4 +27,4 @@
 .ui-text--prose { max-width: var(--prose-max); }
 
 /* 형광 강조 */
-.ui-mark { padding: 0 var(--space-2); border-radius: var(--radius-xs); background: var(--accent-soft); color: inherit; }
+.ui-mark { padding: 0 var(--space-2); border-radius: var(--radius-xs); background: var(--accent-soft-hover); color: inherit; }

@@ -415,6 +415,10 @@ a.ui-btn { text-decoration: none; }
 .ui-btn--primary:hover { background: var(--accent-hover); }
 .ui-btn--primary:active { background: var(--accent-pressed); }
 
+/* 키 단추: 화면에 하나뿐인 결정적 동작(결제하기·가입하기)에만. 브랜드 체리 */
+.ui-btn--key { background: var(--key-solid); color: var(--text-on-key); font-weight: 600; }
+.ui-btn--key:hover, .ui-btn--key:active { background: var(--key-solid-hover); }
+
 .ui-btn--secondary { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
 .ui-btn--secondary:hover { background: var(--surface-hover); }
 .ui-btn--secondary:active { background: var(--surface-pressed); }
@@ -1365,12 +1369,12 @@ i.ui-icon[data-icon] { font-style: normal; } /* 스크립트가 바꾸기 전 �
 /* ── link.css ── */
 /* Link */
 .ui-link {
-  color: var(--accent-text); text-decoration: none; text-decoration-thickness: 1px; text-underline-offset: 3px;
+  color: var(--accent-text); text-decoration: underline; text-decoration-color: var(--border-hover); text-decoration-thickness: 1px; text-underline-offset: 3px;
   border-radius: var(--radius-xs); cursor: pointer;
   transition: color var(--duration-quick) var(--ease-smooth-out);
 }
 .ui-link:visited { color: var(--accent-text); }
-.ui-link:hover, .ui-link:focus-visible { text-decoration-line: underline; }
+.ui-link:hover, .ui-link:focus-visible { text-decoration-color: currentColor; }
 .ui-link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .ui-link__ext { display: inline-block; margin-left: 2px; font-size: 0.9em; text-decoration: none; }
 .ui-link--subtle, .ui-link--subtle:visited { color: var(--text-2); }
@@ -2202,6 +2206,7 @@ svg.ui-stat__spark path { fill: none; stroke: var(--accent); stroke-width: 1.5; 
 .ui-status-dot--danger  { --_c: var(--danger); }
 .ui-status-dot--info    { --_c: var(--info); }
 .ui-status-dot--neutral { --_c: var(--text-3); }
+.ui-status-dot--key     { --_c: var(--key); } /* 새 소식·안 읽음 표시. 상태가 아니라 브랜드 점이다 */
 /* 속 빈 점: 색을 못 가려도 구분되게 모양을 더한 변형(예: 이번 범위 밖) */
 .ui-status-dot--hollow { background: transparent; box-shadow: inset 0 0 0 1.5px var(--_c); }
 /* 살아 있음: 점이 깜빡이고 링이 퍼진다. 1000ms ease-linear (transitions.dev 맥박) */
@@ -2445,7 +2450,7 @@ svg.ui-stat__spark path { fill: none; stroke: var(--accent); stroke-width: 1.5; 
 .ui-text--prose { max-width: var(--prose-max); }
 
 /* 형광 강조 */
-.ui-mark { padding: 0 var(--space-2); border-radius: var(--radius-xs); background: var(--accent-soft); color: inherit; }
+.ui-mark { padding: 0 var(--space-2); border-radius: var(--radius-xs); background: var(--accent-soft-hover); color: inherit; }
 
 /* ── time-input.css ── */
 /* TimeInput */

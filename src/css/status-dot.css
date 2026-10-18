@@ -11,6 +11,7 @@
 .ui-status-dot--danger  { --_c: var(--danger); }
 .ui-status-dot--info    { --_c: var(--info); }
 .ui-status-dot--neutral { --_c: var(--text-3); }
+.ui-status-dot--key     { --_c: var(--key); } /* 새 소식·안 읽음 표시. 상태가 아니라 브랜드 점이다 */
 /* 속 빈 점: 색을 못 가려도 구분되게 모양을 더한 변형(예: 이번 범위 밖) */
 .ui-status-dot--hollow { background: transparent; box-shadow: inset 0 0 0 1.5px var(--_c); }
 /* 살아 있음: 점이 깜빡이고 링이 퍼진다. 1000ms ease-linear (transitions.dev 맥박) */

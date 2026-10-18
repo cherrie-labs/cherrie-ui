@@ -20,6 +20,10 @@ a.ui-btn { text-decoration: none; }
 .ui-btn--primary:hover { background: var(--accent-hover); }
 .ui-btn--primary:active { background: var(--accent-pressed); }
 
+/* 키 단추: 화면에 하나뿐인 결정적 동작(결제하기·가입하기)에만. 브랜드 체리 */
+.ui-btn--key { background: var(--key-solid); color: var(--text-on-key); font-weight: 600; }
+.ui-btn--key:hover, .ui-btn--key:active { background: var(--key-solid-hover); }
+
 .ui-btn--secondary { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
 .ui-btn--secondary:hover { background: var(--surface-hover); }
 .ui-btn--secondary:active { background: var(--surface-pressed); }
