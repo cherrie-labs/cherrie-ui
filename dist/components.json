@@ -536,9 +536,12 @@
   "Diagram": {
     "css": [
       "00-base.css",
-      "diagram.css"
+      "diagram.css",
+      "text.css"
     ],
-    "js": [],
+    "js": [
+      "diagram-render.js"
+    ],
     "icons": []
   },
   "Dialog": {
@@ -815,10 +818,32 @@
   },
   "Markdown": {
     "css": [
-      "00-base.css"
+      "00-base.css",
+      "alert.css",
+      "aspect-ratio.css",
+      "button.css",
+      "code-block.css",
+      "datatable.css",
+      "diagram.css",
+      "list.css",
+      "mermaid.css",
+      "prose.css",
+      "skeleton.css",
+      "text.css",
+      "tooltip.css"
     ],
-    "js": [],
-    "icons": []
+    "js": [
+      "01-icons.js",
+      "diagram-render.js",
+      "markdown.js",
+      "mermaid.js"
+    ],
+    "icons": [
+      "check",
+      "copy",
+      "trash",
+      "warning-circle"
+    ]
   },
   "Menu": {
     "css": [
@@ -1326,13 +1351,17 @@
       "field.css",
       "heading.css",
       "link.css",
-      "text.css"
+      "text.css",
+      "toast.css"
     ],
     "js": [
-      "field.js"
+      "01-icons.js",
+      "field.js",
+      "toast.js"
     ],
     "icons": [
       "eye",
+      "trash",
       "warning-circle"
     ]
   },
@@ -1407,13 +1436,16 @@
       "progress.css",
       "section.css",
       "sidebar.css",
-      "stack.css"
+      "stack.css",
+      "toast.css"
     ],
     "js": [
       "01-icons.js",
+      "02-format.js",
       "app-shell.js",
       "drawer.js",
-      "sidebar.js"
+      "sidebar.js",
+      "toast.js"
     ],
     "icons": [
       "arrow-left",
@@ -1431,16 +1463,19 @@
   "TemplateError": {
     "css": [
       "00-base.css",
+      "aspect-ratio.css",
       "button-group.css",
       "button.css",
       "datatable.css",
       "heading.css",
       "link.css",
       "tabs.css",
-      "text.css"
+      "text.css",
+      "toast.css"
     ],
     "js": [
-      "tabs.js"
+      "tabs.js",
+      "toast.js"
     ],
     "icons": []
   },
@@ -1457,10 +1492,12 @@
       "datatable.css",
       "field.css",
       "form-layout.css",
-      "heading.css"
+      "heading.css",
+      "toast.css"
     ],
     "js": [
-      "form-layout.js"
+      "form-layout.js",
+      "toast.js"
     ],
     "icons": [
       "caret-down",
@@ -1497,16 +1534,19 @@
       "skeleton.css",
       "stack.css",
       "table.css",
-      "tag.css"
+      "tag.css",
+      "toast.css"
     ],
     "js": [
       "01-icons.js",
+      "02-format.js",
       "app-shell.js",
       "datatable.js",
       "drawer.js",
       "inline-confirm.js",
       "menu.js",
-      "sidebar.js"
+      "sidebar.js",
+      "toast.js"
     ],
     "icons": [
       "arrow-left",
@@ -1544,7 +1584,8 @@
       "list.css",
       "section.css",
       "sidebar.css",
-      "text.css"
+      "text.css",
+      "toast.css"
     ],
     "js": [
       "01-icons.js",
@@ -1552,7 +1593,8 @@
       "dialog.js",
       "drawer.js",
       "field.js",
-      "sidebar.js"
+      "sidebar.js",
+      "toast.js"
     ],
     "icons": [
       "arrow-left",
@@ -1571,7 +1613,9 @@
       "00-base.css",
       "text.css"
     ],
-    "js": [],
+    "js": [
+      "02-format.js"
+    ],
     "icons": []
   },
   "TextField": {
@@ -1653,10 +1697,13 @@
   "Toast": {
     "css": [
       "00-base.css",
+      "aspect-ratio.css",
       "button-group.css",
       "toast.css"
     ],
-    "js": [],
+    "js": [
+      "toast.js"
+    ],
     "icons": []
   },
   "ToggleButton": {

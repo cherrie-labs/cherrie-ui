@@ -52,6 +52,9 @@ def needs(comp, cidx, jidx):
     css = {cidx[c] for c in CLASS_USE.findall(text) if c in cidx}
     names = {n for v in DATA_UI.findall(text) for n in v.split()}
     js = {jidx[n] for n in names if n in jidx}
+    # data-ui 없이 API 로만 쓰는 컴포넌트(Armatura.toast.show 등)도 그 API 를 정의한 JS 를 담는다
+    aidx = api_index()
+    js |= {aidx[n] for n in API_USE.findall(text) if n in aidx}
     icons = set(ICON.findall(text))
     return css, js, icons
 
