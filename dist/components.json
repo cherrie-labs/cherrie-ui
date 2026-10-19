@@ -307,7 +307,7 @@
       "cluster.css",
       "datatable.css",
       "field.css",
-      "multi-select.css"
+      "metadata-list.css"
     ],
     "js": [],
     "icons": []
@@ -442,7 +442,7 @@
       "field.css",
       "list.css",
       "menu.css",
-      "multi-select.css",
+      "metadata-list.css",
       "pagination.css",
       "skeleton.css",
       "table.css",
@@ -628,7 +628,7 @@
       "button.css",
       "field.css",
       "filter-bar.css",
-      "multi-select.css",
+      "metadata-list.css",
       "tag.css"
     ],
     "js": [],
@@ -918,6 +918,7 @@
       "button.css",
       "field.css",
       "listbox.css",
+      "metadata-list.css",
       "multi-select.css"
     ],
     "js": [
@@ -975,7 +976,7 @@
       "button-group.css",
       "button.css",
       "date-input.css",
-      "multi-select.css",
+      "metadata-list.css",
       "overflow-list.css"
     ],
     "js": [
@@ -1269,7 +1270,7 @@
     "css": [
       "00-base.css",
       "aspect-ratio.css",
-      "multi-select.css",
+      "metadata-list.css",
       "tag.css"
     ],
     "js": [],
@@ -1285,7 +1286,7 @@
       "button.css",
       "field.css",
       "listbox.css",
-      "multi-select.css",
+      "metadata-list.css",
       "tag-input.css"
     ],
     "js": [
@@ -1479,7 +1480,6 @@
       "link.css",
       "list.css",
       "metadata-list.css",
-      "multi-select.css",
       "pagination.css",
       "section.css",
       "sidebar.css",

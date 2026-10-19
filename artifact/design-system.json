@@ -17,8 +17,8 @@
   },
   "lastChange": {
     "by": "김영준",
-    "at": "2026-10-19T06:40:00Z",
+    "at": "2026-10-19T06:55:00Z",
     "via": "Claude Code",
-    "note": "Armatura+: 가독성(text-2·표 글자·채움 색)·간격 리듬·정렬·모양 문법·더 보기 링크·FilterBar, 형태·UX(밀어내는 상세·서랍 쌓기·InlineConfirm·요약 견본), 채팅 묶음(Chat·Composer·ChatPanel)·StatusBar"
+    "note": "MetadataList: 키와 값을 기준선으로 맞추고, 값 줄 안의 복사 단추·배지가 줄 높이를 키우지 않게 했다"
   }
 }
