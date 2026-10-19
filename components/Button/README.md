@@ -26,7 +26,7 @@
 ```
 
 - 변형: `ui-btn--primary` · `ui-btn--key` · `ui-btn--secondary` · `ui-btn--ghost` · `ui-btn--danger`.
-- 크기: `ui-btn--xs`(`control-xs`, 알약·12px) · `ui-btn--sm`(`control-sm`) · 기본(`control-md`) · `ui-btn--lg`(`control-lg`). 조작 요소가 많은 업무용 대시보드의 화면 머리·카드·절 머리 단추는 `ui-btn--xs`다. 손가락으로 누르는 화면의 주 동작은 `ui-btn--lg`다.
+- 크기: `ui-btn--xs`(`control-xs`, 모서리 6·12px) · `ui-btn--sm`(`control-sm`) · 기본(`control-md`) · `ui-btn--lg`(`control-lg`). 카드·절 머리처럼 좁은 자리의 보조 동작은 `ui-btn--xs`다. 한 줄에 놓이는 조작 요소는 같은 크기를 쓴다(도구 막대는 `--sm`). 손가락으로 누르는 화면의 주 동작은 `ui-btn--lg`다.
 - `ui-btn--icon`은 글자 없는 정사각 단추, `ui-btn--block`은 한 줄을 다 채우는 단추다.
 - 단추 여럿은 `ui-btn-group`으로 묶는다. 간격은 `gap`이 준다.
 
@@ -48,7 +48,7 @@
 ## 하지 말 것
 
 - 「확인」「예」처럼 무슨 일인지 알 수 없는 글자를 쓰지 않는다.
-- 꺼짐을 `opacity`로 흐리게 만들지 않는다. `disabled`가 `surface-sunken`과 `text-disabled`를 입힌다.
+- 꺼짐을 `opacity`로 흐리게 만들지 않는다. `disabled`가 `surface-sunken`·`text-disabled`와 옅은 `border` 테두리를 입힌다. 테두리가 남아 있어 회색 배지와 헷갈리지 않는다.
 - 위험 단추를 주 단추처럼 화면 곳곳에 쓰지 않는다. 색은 한 번 눌러 보라는 경고다.
 - 키 단추를 목록의 행마다 두거나 한 화면에 둘 이상 두지 않는다. 체리가 흔해지면 포인트가 사라진다.
 - `div`나 `span`에 클릭을 달아 단추를 흉내 내지 않는다.

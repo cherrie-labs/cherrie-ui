@@ -40,6 +40,7 @@
       "dialog.css",
       "drawer.css",
       "field.css",
+      "filter-bar.css",
       "section.css",
       "sidebar.css",
       "stack.css",
@@ -239,6 +240,54 @@
       "arrow-up"
     ]
   },
+  "Chat": {
+    "css": [
+      "00-base.css",
+      "aspect-ratio.css",
+      "avatar.css",
+      "button-group.css",
+      "button.css",
+      "chat.css"
+    ],
+    "js": [
+      "01-icons.js",
+      "chat.js"
+    ],
+    "icons": [
+      "arrow-down",
+      "arrow-up",
+      "check",
+      "copy",
+      "paperclip",
+      "sparkle",
+      "trash",
+      "warning-circle"
+    ]
+  },
+  "ChatPanel": {
+    "css": [
+      "00-base.css",
+      "aspect-ratio.css",
+      "avatar.css",
+      "button-group.css",
+      "button.css",
+      "chat.css"
+    ],
+    "js": [
+      "01-icons.js",
+      "chat.js"
+    ],
+    "icons": [
+      "arrow-down",
+      "arrow-up",
+      "check",
+      "copy",
+      "sparkle",
+      "trash",
+      "warning-circle",
+      "x"
+    ]
+  },
   "Checkbox": {
     "css": [
       "00-base.css",
@@ -317,6 +366,29 @@
       "caret-right",
       "magnifying-glass",
       "trash"
+    ]
+  },
+  "Composer": {
+    "css": [
+      "00-base.css",
+      "aspect-ratio.css",
+      "avatar.css",
+      "button-group.css",
+      "button.css",
+      "chat.css"
+    ],
+    "js": [
+      "01-icons.js",
+      "chat.js"
+    ],
+    "icons": [
+      "arrow-down",
+      "arrow-up",
+      "check",
+      "copy",
+      "paperclip",
+      "trash",
+      "warning-circle"
     ]
   },
   "Container": {
@@ -540,6 +612,22 @@
     "icons": [
       "upload-simple",
       "x"
+    ]
+  },
+  "FilterBar": {
+    "css": [
+      "00-base.css",
+      "aspect-ratio.css",
+      "button-group.css",
+      "button.css",
+      "field.css",
+      "filter-bar.css",
+      "multi-select.css",
+      "tag.css"
+    ],
+    "js": [],
+    "icons": [
+      "magnifying-glass"
     ]
   },
   "FormLayout": {
@@ -937,6 +1025,7 @@
       "00-base.css",
       "button-group.css",
       "button.css",
+      "filter-bar.css",
       "section.css"
     ],
     "js": [],
@@ -1218,6 +1307,7 @@
       "dialog.css",
       "drawer.css",
       "empty.css",
+      "filter-bar.css",
       "grid.css",
       "link.css",
       "list.css",
@@ -1299,6 +1389,7 @@
       "drawer.css",
       "empty.css",
       "field.css",
+      "filter-bar.css",
       "heading.css",
       "list.css",
       "metadata-list.css",
@@ -1346,6 +1437,7 @@
       "dialog.css",
       "drawer.css",
       "field.css",
+      "filter-bar.css",
       "form-layout.css",
       "list.css",
       "section.css",

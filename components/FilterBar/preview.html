@@ -1,0 +1,56 @@
+<!-- @dsCard group="Data" height=300 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<title>FilterBar — preview</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  body { margin: 0; padding: var(--space-16); background: var(--bg); }
+  .pv-stack { display: grid; gap: var(--space-32); max-width: 880px; }
+  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-12); }
+</style>
+</head>
+<body class="ui-root">
+<div class="pv-stack">
+  <section>
+    <div class="pv-cap">찾기 · 거르기 ←16→ … 동작은 오른쪽 끝</div>
+    <div class="ui-filter-bar" role="group" aria-label="할 일 도구">
+      <div class="ui-input-wrap ui-filter-bar__search"><i class="ui-icon" data-icon="magnifying-glass"></i><input class="ui-input ui-input--sm" type="search" placeholder="제목으로 찾기" aria-label="할 일 찾기"></div>
+      <div class="ui-tag-group ui-filter-bar__group" role="group" aria-label="상태로 거르기">
+        <button type="button" class="ui-tag ui-tag--filter" aria-pressed="true">전체 <span class="ui-tag__n">83</span></button>
+        <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">진행 중 <span class="ui-tag__n">12</span></button>
+        <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">막힘 <span class="ui-tag__n">29</span></button>
+      </div>
+      <div class="ui-filter-bar__actions"><button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">내보내기</button></div>
+    </div>
+  </section>
+  <section>
+    <div class="pv-cap">거르기와 정렬을 세로선으로 더 가른다</div>
+    <div class="ui-filter-bar" role="group" aria-label="기획서 도구">
+      <div class="ui-tag-group ui-filter-bar__group" role="group" aria-label="거르기">
+        <button type="button" class="ui-tag ui-tag--filter" aria-pressed="true">전체</button>
+        <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">막힘 있음</button>
+        <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">P0 있음</button>
+      </div>
+      <hr class="ui-filter-bar__sep" aria-orientation="vertical">
+      <div class="ui-tag-group ui-filter-bar__group" role="group" aria-label="정렬">
+        <span class="ui-filter-bar__label">정렬</span>
+        <button type="button" class="ui-tag ui-tag--filter" aria-pressed="true">기본</button>
+        <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">막힘순</button>
+      </div>
+      <div class="ui-filter-bar__actions"><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm">조건 지우기</button><button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">내보내기</button></div>
+    </div>
+  </section>
+</div>
+<script>
+document.querySelectorAll('.ui-filter-bar__group').forEach(function (g) {
+  g.addEventListener('click', function (e) {
+    var b = e.target.closest('.ui-tag--filter'); if (!b) return;
+    g.querySelectorAll('.ui-tag--filter').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+  });
+});
+</script>
+</body>
+</html>

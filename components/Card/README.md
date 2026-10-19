@@ -27,9 +27,12 @@
 <a class="ui-card ui-card--interactive" href="/teams/1" aria-current="true">…</a>
 ```
 
-- 부분: `ui-card__head` · `ui-card__title` · `ui-card__meta` · `ui-card__body` · `ui-card__foot`.
+- 부분: `ui-card__head` · `ui-card__title` · `ui-card__meta` · `ui-card__body` · `ui-card__foot` · `ui-card__end`.
+- 카드는 세로로 흐른다. 같은 줄의 카드가 높이를 맞추면 발(`__foot`)과 끝 줄(`__end`, 큰 숫자·링크 줄처럼 바닥에 둘 것)이 **바닥에 붙어** 줄마다 수평선이 맞는다.
+- 카드에서 이동하는 길은 하나다. 카드 전체가 눌리거나(`ui-card--interactive`), 눌리지 않는 카드의 머리 오른쪽 끝에 더 보기 링크(`ui-link--more`)를 둔다. 둘을 함께 두지 않는다.
+- `ui-card--compact`: 대시보드처럼 작은 카드가 여럿 놓이는 자리. 여백 위아래 16·좌우 20, 제목 15px, 본문 13px/20px. 기본 카드는 문서처럼 넉넉한 자리에 쓴다.
 - 선택된 눌리는 카드는 `aria-current="true"`(또는 `aria-selected="true"`)로 건다.
-- 평소 면은 그림자 없이 `border`로 가른다. 눌리는 카드만 hover에서 테두리가 `border-strong`으로 바뀐다. 그림자는 붙지 않는다. 선택된 카드(`aria-current`·`aria-selected`)는 `accent` 테두리가 2px로 굵어지고 바탕은 그대로다.
+- 평소 면은 그림자 없이 `border`로 가른다. 눌리는 카드만 hover에서 테두리가 `border-strong`으로 바뀌고 `shadow-sm`이 붙는다.
 
 ## 소비자가 주는 것
 

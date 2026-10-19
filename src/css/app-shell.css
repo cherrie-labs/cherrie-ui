@@ -1,6 +1,8 @@
 /* AppShell */
 .ui-app-shell {
   --_side: 240px; --_top: calc(var(--control-lg) + var(--space-8)); --_detail: 320px;
+  --_content: var(--content-max); /* 본문 최대 폭. 넓은 화면에서 표·카드가 늘어지지 않게 가운데에 둔다. 끝까지 쓰려면 100% */
+  --_gutter: var(--space-32);
   container: ui-app-shell / inline-size; contain: layout; position: relative; height: 100%; min-height: 0; background: var(--bg); color: var(--text);
 }
 .ui-app-shell__grid {
@@ -10,9 +12,11 @@
   grid-template-areas: "side top" "side main";
 }
 .ui-app-shell__side { grid-area: side; min-height: 0; overflow-y: auto; overflow-x: hidden; background: var(--bg-subtle); }
-.ui-app-shell__side .ui-sidebar { min-height: 100%; }
+.ui-app-shell__side .ui-sidebar { min-height: 100%; padding-top: 0; }
+/* 사이드바 이름 줄은 상단 막대와 같은 높이·같은 아래 선 — 화면을 가로지르는 선 하나가 된다 */
+.ui-app-shell__side .ui-sidebar__brand { min-height: var(--_top); margin-inline: calc(-1 * var(--space-12)); padding: 0 var(--space-20); border-bottom: 1px solid var(--border); }
 .ui-app-shell__top {
-  grid-area: top; display: flex; align-items: center; gap: var(--space-12); min-width: 0; padding: 0 var(--space-24);
+  grid-area: top; display: flex; align-items: center; gap: var(--space-12); min-width: 0; padding: 0 max(var(--_gutter), calc((100% - var(--_content)) / 2));
   background: var(--surface); border-bottom: 1px solid var(--border);
 }
 .ui-app-shell__title { margin: 0; font: 600 16px/24px var(--font-display); letter-spacing: -0.01em; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -21,7 +25,8 @@
 .ui-app-shell .ui-app-shell__search-icon { display: none; }
 .ui-app-shell__actions { display: flex; align-items: center; gap: var(--space-4); flex: none; }
 .ui-app-shell .ui-app-shell__menu { display: none; flex: none; margin-left: calc(-1 * var(--space-8)); }
-.ui-app-shell__main { grid-area: main; min-width: 0; min-height: 0; overflow: auto; padding: var(--space-24); background: var(--bg); outline: 0; }
+/* 좌우 여백은 「최소 거터」와 「최대 폭을 넘는 만큼의 절반」 중 큰 값 — 상단 막대도 같은 식이라 제목과 본문이 한 세로선에서 시작한다 */
+.ui-app-shell__main { grid-area: main; min-width: 0; min-height: 0; overflow: auto; padding: var(--space-32) max(var(--_gutter), calc((100% - var(--_content)) / 2)) var(--space-48); background: var(--bg); outline: 0; }
 .ui-app-shell__detail {
   grid-area: detail; min-height: 0; overflow-y: auto; background: var(--surface); border-left: 1px solid var(--border);
 }
@@ -30,6 +35,8 @@
   grid-template-columns: var(--_side) minmax(0, 1fr) var(--_detail);
   grid-template-areas: "side top top" "side main detail";
 }
+/* 상세 패널이 열리면 상단 막대가 본문보다 넓다 — 왼쪽 여백은 본문 폭 기준으로 계산해 세로선을 지킨다 */
+.ui-app-shell__grid:has(> .ui-app-shell__detail:not([hidden])) > .ui-app-shell__top { padding-left: max(var(--_gutter), calc((100% - var(--_detail) - var(--_content)) / 2)); }
 .ui-app-shell__skip {
   position: absolute; z-index: var(--z-modal); left: var(--space-8); top: var(--space-8); padding: var(--space-8) var(--space-16);
   background: var(--surface-raised); color: var(--text); border: 1px solid var(--border-strong); border-radius: var(--radius-md); box-shadow: var(--shadow-md);
@@ -50,7 +57,7 @@
 @container ui-app-shell (min-width: 768px) and (max-width: 1023px) {
   .ui-app-shell--rail .ui-app-shell__grid { --_side: 64px; }
   .ui-app-shell--rail .ui-app-shell__side .ui-sidebar { width: 64px; padding-inline: var(--space-8); align-items: center; }
-  .ui-app-shell--rail .ui-app-shell__side .ui-sidebar__brand { padding-inline: 0; font-size: 0; line-height: 24px; }
+  .ui-app-shell--rail .ui-app-shell__side .ui-sidebar__brand { margin-inline: calc(-1 * var(--space-8)); padding-inline: 0; display: block; text-align: center; align-content: center; font-size: 0; line-height: 24px; }
   .ui-app-shell--rail .ui-app-shell__side .ui-sidebar__brand::first-letter { font-size: 16px; }
   .ui-app-shell--rail .ui-app-shell__side .ui-sidebar__group { width: 100%; }
   .ui-app-shell--rail .ui-app-shell__side .ui-sidebar__item { justify-content: center; padding: 0; }
@@ -66,7 +73,7 @@
   .ui-app-shell__side { display: none; }
   .ui-app-shell .ui-app-shell__menu { display: inline-flex; }
   .ui-app-shell__top { padding: 0 var(--space-16); }
-  .ui-app-shell__main { padding: var(--space-16); }
+  .ui-app-shell__main { padding: var(--space-16) var(--space-16) var(--space-32); }
   .ui-app-shell .ui-app-shell__search { display: none; }
   .ui-app-shell .ui-app-shell__search-icon { display: inline-flex; }
 }

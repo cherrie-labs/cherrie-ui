@@ -1,0 +1,123 @@
+/* Chat — 대화 목록. 내 말은 오른쪽 말풍선, 상대·AI 는 왼쪽에 말풍선 없이 글로 둔다 */
+.ui-chat { position: relative; display: flex; flex-direction: column; gap: var(--space-20); min-height: 0; overflow-y: auto; padding: var(--space-16); scroll-behavior: smooth; overscroll-behavior: contain; }
+
+/* 날짜 구분 */
+.ui-chat__day { display: flex; align-items: center; gap: var(--space-12); font: 500 12px/16px var(--font-sans); color: var(--text-3); }
+.ui-chat__day::before, .ui-chat__day::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+/* 메시지 한 건: 얼굴 칸 + 본문 칸 */
+.ui-chat__msg { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--space-4) var(--space-10); align-items: start; max-width: 100%; }
+.ui-chat__avatar { grid-row: span 3; width: 28px; height: 28px; }
+.ui-chat__avatar > img { width: 28px; height: 28px; display: block; }
+.ui-chat__avatar > .ui-avatar { --_s: 28px; }
+.ui-chat__head { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--space-4) var(--space-8); min-width: 0; }
+.ui-chat__author { font: 600 13px/20px var(--font-sans); color: var(--text); }
+.ui-chat__time { font: 500 12px/16px var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text-3); }
+.ui-chat__text { min-width: 0; font: 400 14px/22px var(--font-sans); color: var(--text); overflow-wrap: anywhere; white-space: pre-wrap; }
+.ui-chat__text > :first-child { margin-top: 0; }
+.ui-chat__text > :last-child { margin-bottom: 0; }
+
+/* 내 말: 오른쪽 말풍선. 얼굴·이름 없이 시각만 아래에 */
+.ui-chat__msg--mine { grid-template-columns: minmax(0, 1fr); justify-items: end; padding-left: 15%; }
+.ui-chat__msg--mine .ui-chat__text { padding: var(--space-8) var(--space-12); border-radius: var(--radius-lg) var(--radius-lg) var(--radius-xs) var(--radius-lg); background: var(--surface-sunken); }
+.ui-chat__msg--mine .ui-chat__foot { justify-content: flex-end; }
+
+/* 시스템 안내: 가운데 한 줄 */
+.ui-chat__note { align-self: center; max-width: 80%; font: 400 13px/20px var(--font-sans); color: var(--text-3); text-align: center; }
+
+/* 발: 시각·상태·동작 */
+.ui-chat__foot { grid-column: 2; display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-4) var(--space-8); }
+.ui-chat__foot:empty { display: none; }
+.ui-chat__msg--mine .ui-chat__foot { grid-column: 1; }
+.ui-chat__status { font: 500 12px/16px var(--font-sans); color: var(--text-3); }
+.ui-chat__status--failed { display: inline-flex; align-items: center; gap: var(--space-4); color: var(--danger-text); }
+.ui-chat__status--failed svg { width: 14px; height: 14px; }
+.ui-chat__retry { padding: 0; border: 0; background: none; font: 600 12px/16px var(--font-sans); color: var(--danger-text); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.ui-chat__actions { display: inline-flex; gap: 2px; opacity: 0; transition: opacity var(--duration-quick) var(--ease-smooth-out); }
+.ui-chat__msg:hover .ui-chat__actions, .ui-chat__msg:focus-within .ui-chat__actions { opacity: 1; }
+@media (hover: none) { .ui-chat__actions { opacity: 1; } }
+.ui-chat__actions .ui-btn { --_h: 24px; color: var(--text-3); }
+.ui-chat__actions .ui-btn:hover { color: var(--text); }
+.ui-chat__actions svg { width: 14px; height: 14px; }
+
+/* 근거: 답 안에서 누르는 작은 단추. 글줄 안에 놓여 24px 이지만 테두리로 누를 수 있음을 알린다 */
+.ui-chat__cites { grid-column: 2; display: flex; flex-wrap: wrap; gap: var(--space-4); }
+.ui-chat__cite { display: inline-flex; align-items: center; gap: var(--space-4); max-width: 220px; height: 24px; padding: 0 var(--space-8); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--text-2); font: 500 12px/16px var(--font-sans); text-decoration: none; cursor: pointer; transition: border-color var(--duration-quick) var(--ease-smooth-out), color var(--duration-quick) var(--ease-smooth-out); }
+.ui-chat__cite > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-chat__cite b { font: 500 11px/16px var(--font-mono); color: var(--text-3); }
+.ui-chat__cite:hover { border-color: var(--border-hover); color: var(--text); }
+.ui-chat__cite:focus-visible, .ui-chat__retry:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+/* 답이 흘러나오는 중: 글 끝의 막대 */
+.ui-chat__caret { display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -2px; background: var(--text); animation: ui-chat-caret 1s steps(1) infinite; }
+@keyframes ui-chat-caret { 50% { opacity: 0; } }
+
+/* 입력 중 표시: 점 셋 */
+.ui-chat__typing { display: inline-flex; align-items: center; gap: 4px; height: 22px; }
+.ui-chat__typing i { width: 6px; height: 6px; border-radius: var(--radius-full); background: var(--text-3); animation: ui-chat-dot 1200ms var(--ease-in-out) infinite; }
+.ui-chat__typing i:nth-child(2) { animation-delay: 160ms; }
+.ui-chat__typing i:nth-child(3) { animation-delay: 320ms; }
+@keyframes ui-chat-dot { 0%, 60%, 100% { opacity: 0.35; translate: 0 0; } 30% { opacity: 1; translate: 0 -3px; } }
+@media (prefers-reduced-motion: reduce) {
+  .ui-chat__typing i { animation: none; opacity: 0.6; }
+  .ui-chat__caret { animation: none; }
+}
+
+/* 새 메시지가 왔는데 위를 보고 있을 때: 아래로 가는 단추 */
+.ui-chat__jump { position: sticky; bottom: 0; align-self: center; z-index: 1; box-shadow: var(--shadow-md); }
+.ui-chat__jump[hidden] { display: none; }
+
+/* 첫 화면: 무엇을 할 수 있는지 한 문장 + 눌러서 바로 보내는 예시 */
+.ui-chat__intro { display: grid; gap: var(--space-12); padding: var(--space-8) 0; }
+.ui-chat__intro p { margin: 0; font: 400 14px/22px var(--font-sans); color: var(--text-2); }
+.ui-chat__suggest { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-8); }
+.ui-chat__suggest .ui-btn { height: auto; min-height: var(--control-sm); padding-block: var(--space-6); white-space: normal; text-align: left; justify-content: flex-start; }
+
+/* ── Composer — 쓰고 보내는 칸. 입력 칸 모양(사각 8·border-strong)을 따른다 ── */
+.ui-composer { display: grid; gap: var(--space-4); padding: var(--space-8); border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: var(--surface); transition: border-color var(--duration-quick) var(--ease-smooth-out); }
+.ui-composer:hover { border-color: var(--border-hover); }
+.ui-composer:focus-within { border-color: var(--accent); }
+.ui-composer__input { display: block; width: 100%; min-height: 24px; max-height: calc(22px * 8 + var(--space-8)); margin: 0; padding: var(--space-4); border: 0; outline: 0; resize: none; background: transparent; font: 400 14px/22px var(--font-sans); color: var(--text); overflow-y: auto; }
+.ui-composer__input::placeholder { color: var(--text-3); }
+.ui-composer__bar { display: flex; align-items: center; gap: var(--space-8); }
+.ui-composer__tools { display: flex; align-items: center; gap: 2px; margin-right: auto; }
+.ui-composer__hint { font: 400 12px/16px var(--font-sans); color: var(--text-3); }
+.ui-composer__send, .ui-composer__stop { flex: none; }
+.ui-composer__stop { display: none; }
+.ui-composer[data-state="streaming"] .ui-composer__send { display: none; }
+.ui-composer[data-state="streaming"] .ui-composer__stop { display: inline-flex; }
+.ui-composer[aria-disabled="true"] { background: var(--surface-sunken); border-color: var(--border); }
+.ui-composer[aria-disabled="true"] .ui-composer__input { color: var(--text-disabled); cursor: not-allowed; }
+
+/* ── ChatPanel — 오른쪽 아래 떠 있는 대화창과 여는 단추 ── */
+.ui-chat-launcher {
+  position: fixed; z-index: var(--z-dropdown); right: max(var(--space-20), env(safe-area-inset-right, 0px)); bottom: max(var(--space-20), env(safe-area-inset-bottom, 0px));
+  display: inline-flex; align-items: center; gap: var(--space-8); height: var(--control-lg); padding: 0 var(--space-20) 0 var(--space-12);
+  border: 1px solid var(--border-strong); border-radius: var(--radius-full); background: var(--surface-raised); color: var(--text); box-shadow: var(--shadow-md);
+  font: 600 14px/20px var(--font-sans); cursor: pointer; transition: border-color var(--duration-quick) var(--ease-smooth-out), translate var(--duration-quick) var(--ease-smooth-out);
+}
+.ui-chat-launcher:hover { border-color: var(--border-hover); translate: 0 -1px; }
+.ui-chat-launcher:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.ui-chat-launcher > img, .ui-chat-launcher > svg { width: 24px; height: 24px; flex: none; }
+.ui-chat-launcher[aria-expanded="true"] { display: none; }
+
+.ui-chat-panel {
+  position: fixed; z-index: var(--z-modal); right: max(var(--space-20), env(safe-area-inset-right, 0px)); bottom: max(var(--space-20), env(safe-area-inset-bottom, 0px));
+  display: flex; flex-direction: column; width: min(400px, calc(100vw - 2 * var(--space-20))); height: min(640px, calc(100vh - 2 * var(--space-20)));
+  border: 1px solid var(--border); border-radius: var(--radius-xl); background: var(--surface-raised); box-shadow: var(--shadow-lg); overflow: hidden;
+  transform-origin: right bottom;
+  animation: ui-chat-panel-in var(--duration-fast) var(--ease-smooth-out);
+}
+.ui-chat-panel[hidden] { display: none; }
+.ui-chat-panel[data-state="closing"] { animation: ui-chat-panel-out var(--duration-quick) var(--ease-smooth-out) forwards; pointer-events: none; }
+@keyframes ui-chat-panel-in { from { opacity: 0; translate: 0 var(--distance-medium); scale: var(--scale-medium); filter: blur(var(--blur-small)); } }
+@keyframes ui-chat-panel-out { to { opacity: 0; translate: 0 var(--distance-base); scale: var(--scale-tiny); } }
+.ui-chat-panel__head { flex: none; display: flex; align-items: center; gap: var(--space-10); min-height: calc(var(--control-lg) + var(--space-8)); padding: 0 var(--space-8) 0 var(--space-16); border-bottom: 1px solid var(--border); }
+.ui-chat-panel__head > img { width: 28px; height: 28px; flex: none; }
+.ui-chat-panel__title { flex: 1; min-width: 0; margin: 0; font: 600 15px/22px var(--font-sans); color: var(--text); }
+.ui-chat-panel__sub { display: block; font: 400 12px/16px var(--font-sans); color: var(--text-3); }
+.ui-chat-panel > .ui-chat { flex: 1; }
+.ui-chat-panel__foot { flex: none; padding: var(--space-12); border-top: 1px solid var(--border); }
+@media (max-width: 500px) {
+  .ui-chat-panel { right: 0; bottom: 0; width: 100vw; height: 100dvh; border-radius: 0; border: 0; }
+}
