@@ -40,6 +40,12 @@
 - transitions.dev의 Number pop-in이다. 자릿수마다 `distance-base` 아래·`blur-small`에서 올라오고, `duration-very-slow`, `cubic-bezier(0.34, 1.45, 0.64, 1)`(토큰에 없어 CSS의 `--_ease`로 둔다), 자릿수 간 70ms다.
 - 화면 낭독기에는 숫자 전체가 한 번에 읽힌다.
 
+## 눌리는 타일
+
+- 요약 숫자는 그 조건의 목록으로 가는 입구다. 다른 화면으로 가면 `a.ui-stat.ui-stat--interactive`, 같은 화면의 목록을 거르면 `button.ui-stat.ui-stat--interactive[aria-pressed]`다.
+- hover는 테두리(`border-strong`), 눌린 거르기 타일은 `accent` 2px 테두리다. 바탕은 바뀌지 않는다.
+- 거르기 타일과 필터 칩이 같은 조건을 가리키면 둘의 눌림을 함께 맞춘다.
+
 ## 소비자가 주는 것
 
 - 값·단위·변화량과 그 방향·좋고 나쁨. 숫자는 화면 코드가 데이터에서 센다.

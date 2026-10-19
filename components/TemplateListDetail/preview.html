@@ -10,7 +10,7 @@
 </style></head>
 <body class="ui-root">
 <div class="pv-device">
-<div class="ui-app-shell ui-app-shell--rail" data-ui="app-shell">
+<div class="ui-app-shell ui-app-shell--rail ui-app-shell--wide-detail" data-ui="app-shell">
   <a class="ui-app-shell__skip" href="#ld-main">본문으로 건너뛰기</a>
   <div class="ui-app-shell__grid">
     <div class="ui-app-shell__side">
@@ -53,7 +53,7 @@
                 <button type="button" class="ui-btn ui-btn--primary" id="ld-new"><i class="ui-icon" data-icon="plus"></i>새 주문</button>
               </div>
             </div>
-            <p class="ui-heading__desc">행을 누르면 오른쪽에 주문 내용이 열립니다.</p>
+            <p class="ui-heading__desc">행을 누르면 오른쪽에 주문 내용이 열립니다. 열린 채로 다른 행을 눌러 넘겨 볼 수 있습니다.</p>
           </div>
         </div>
 
@@ -79,7 +79,7 @@
                   <th scope="col" data-col="no" data-type="text" aria-sort="none">주문</th>
                   <th scope="col" data-col="status" data-type="text" aria-sort="none">상태</th>
                   <th scope="col" class="ui-table__num" data-col="amount" data-type="number" aria-sort="none">금액</th>
-                  <th scope="col" data-col="at" data-type="date" aria-sort="descending">주문 일시</th>
+                  <th scope="col" data-col="at" data-type="date" aria-sort="descending" data-collapse>주문 일시</th>
                 </tr>
               </thead>
               <tbody></tbody>
@@ -93,6 +93,40 @@
         </div>
       </div>
     </main>
+    <aside class="ui-app-shell__detail" id="ld-detail" aria-labelledby="ld-d-title" hidden>
+      <div class="ui-app-shell__detail-head">
+        <h2 class="ui-app-shell__detail-title" id="ld-d-title">주문</h2>
+        <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-ui-close aria-label="상세 닫기"><i class="ui-icon" data-icon="x"></i></button>
+      </div>
+      <div class="ui-app-shell__detail-body">
+        <div id="ld-badge"></div>
+        <section class="ui-section" aria-labelledby="ld-s1">
+          <div class="ui-section__header"><h3 class="ui-section__title" id="ld-s1">주문 정보</h3><button type="button" class="ui-link ui-link--more" data-ui-open="ld-pay">결제 내역</button></div>
+          <dl class="ui-metadata ui-metadata--horizontal" id="ld-meta"></dl>
+        </section>
+        <section class="ui-section" aria-labelledby="ld-s2">
+          <div class="ui-section__header"><h3 class="ui-section__title" id="ld-s2">배송</h3></div>
+          <dl class="ui-metadata ui-metadata--horizontal" id="ld-ship"></dl>
+        </section>
+        <section class="ui-section" aria-labelledby="ld-s3">
+          <div class="ui-section__header"><h3 class="ui-section__title" id="ld-s3">메모</h3></div>
+          <p class="ui-section__none">— 없음</p>
+        </section>
+        <section class="ui-section" aria-labelledby="ld-s4">
+          <div class="ui-section__header"><h3 class="ui-section__title" id="ld-s4">주문 취소</h3></div>
+          <div class="ui-inline-confirm" data-ui="inline-confirm" id="ld-cancel">
+            <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-confirm-start>주문 취소</button>
+            <div class="ui-inline-confirm__box" role="group" aria-label="주문 취소 확인" hidden>
+              <p class="ui-inline-confirm__text">주문을 취소하면 <b>결제가 환불되고 배송이 멈춥니다.</b> 취소한 주문은 되살릴 수 없습니다.</p>
+              <div class="ui-inline-confirm__actions">
+                <button type="button" class="ui-btn ui-btn--danger ui-btn--sm" data-confirm-ok data-busy-label="취소하는 중…">주문 취소</button>
+                <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-confirm-cancel>그대로 두기</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </aside>
   </div>
 
   <div class="ui-overlay ui-overlay--drawer ui-app-shell__drawer" id="ld-nav" data-ui="drawer" hidden>
@@ -114,28 +148,26 @@
 </div>
 </div>
 
-<div class="ui-overlay ui-overlay--drawer" id="ld-drawer" data-ui="drawer" hidden>
-  <section class="ui-drawer" aria-labelledby="ld-drawer-title">
+<div class="ui-overlay ui-overlay--drawer" id="ld-pay" data-ui="drawer" hidden>
+  <section class="ui-drawer" aria-labelledby="ld-pay-title">
     <div class="ui-drawer__head">
-      <h2 class="ui-drawer__title" id="ld-drawer-title">주문</h2>
+      <h2 class="ui-drawer__title" id="ld-pay-title">결제 내역</h2>
       <button type="button" class="ui-drawer__close" data-ui-close aria-label="닫기"><i class="ui-icon" data-icon="x"></i></button>
     </div>
     <div class="ui-drawer__body">
-      <div class="pv-lines">
-        <div id="ld-badge"></div>
-        <section class="ui-section" aria-labelledby="ld-s1">
-          <div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h3 class="ui-section__title" id="ld-s1">주문 정보</h3></div></div></div>
-          <dl class="ui-metadata ui-metadata--horizontal" id="ld-meta"></dl>
-        </section>
-        <section class="ui-section ui-section--divided" aria-labelledby="ld-s2">
-          <div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h3 class="ui-section__title" id="ld-s2">배송</h3></div></div></div>
-          <dl class="ui-metadata ui-metadata--horizontal" id="ld-ship"></dl>
-        </section>
-      </div>
+      <dl class="ui-metadata ui-metadata--horizontal" id="ld-pay-meta"></dl>
+      <p style="margin:var(--space-16) 0 0"><button type="button" class="ui-link ui-link--more" style="margin:0" data-ui-open="ld-policy">환불 규정</button></p>
     </div>
-    <div class="ui-drawer__foot">
-      <button type="button" class="ui-btn ui-btn--secondary" data-ui-close data-autofocus>닫기</button>
-      <button type="button" class="ui-btn ui-btn--primary" id="ld-edit">주문 수정</button>
+  </section>
+</div>
+<div class="ui-overlay ui-overlay--drawer" id="ld-policy" data-ui="drawer" hidden>
+  <section class="ui-drawer" aria-labelledby="ld-policy-title">
+    <div class="ui-drawer__head">
+      <h2 class="ui-drawer__title" id="ld-policy-title">환불 규정</h2>
+      <button type="button" class="ui-drawer__close" data-ui-close aria-label="닫기"><i class="ui-icon" data-icon="x"></i></button>
+    </div>
+    <div class="ui-drawer__body">
+      <p>배송 전 취소는 결제 수단으로 바로 환불합니다. 배송 뒤에는 반품이 도착한 날 환불합니다.</p>
     </div>
   </section>
 </div>
@@ -160,7 +192,7 @@
       '<td data-col="no" data-value="' + o.key + '"><span class="ui-table__primary">' + o.key + '</span><span class="ui-table__sub">' + o.name + '</span></td>' +
       '<td data-col="status" data-value="' + o.status + '">' + badge(o) + '</td>' +
       '<td class="ui-table__num" data-col="amount" data-value="' + o.amount + '">' + Armatura.format.number(o.amount) + '원</td>' +
-      '<td data-col="at" data-value="' + o.ts + '">' + Armatura.format.date(o.ts) + '</td></tr>';
+      '<td data-col="at" data-value="' + o.ts + '" data-collapse>' + Armatura.format.date(o.ts) + '</td></tr>';
   }
   function item(k, v) { return '<div class="ui-metadata__item"><dt>' + k + '</dt><dd>' + v + '</dd></div>'; }
   function start() {
@@ -170,18 +202,25 @@
       Armatura.datatable.setRows(table, list.map(row).join(""));
       Armatura.datatable.setLoading(table, false);
     }, 700);
+    // 행을 누르면 상세 칸이 목록을 밀어낸다. 목록은 계속 눌리고, 다른 행을 누르면 상세만 바뀐다
     table.addEventListener("ui-datatable:open", function (e) {
       var o = byKey[e.detail.key];
       if (!o) return;
-      document.getElementById("ld-drawer-title").textContent = o.key;
+      [].forEach.call(table.querySelectorAll("tbody tr[aria-selected]"), function (r) { r.removeAttribute("aria-selected"); });
+      var tr = table.querySelector('tbody tr[data-key="' + o.key + '"]');
+      if (tr) tr.setAttribute("aria-selected", "true");
+      document.getElementById("ld-d-title").textContent = o.key;
       document.getElementById("ld-badge").innerHTML = badge(o);
       document.getElementById("ld-meta").innerHTML = item("주문자", o.name) + item("금액", Armatura.format.number(o.amount) + '원') + item("주문 일시", Armatura.format.date(o.ts, "full")) + item("결제 수단", "신용카드");
       document.getElementById("ld-ship").innerHTML = item("받는 분", o.name) + item("주소", "서울특별시 성동구 성수이로 100") + item("요청 사항", '<span class="ui-metadata__empty" aria-label="없음">—</span>');
-      Armatura.drawer.open("ld-drawer");
+      document.getElementById("ld-pay-meta").innerHTML = item("결제 수단", "신용카드") + item("승인 번호", "3021-" + o.key.slice(-5)) + item("금액", Armatura.format.number(o.amount) + '원');
+      Armatura.inlineConfirm.close("ld-cancel");
+      Armatura.appShell.openDetail("ld-detail", tr || document.activeElement);
     });
-    document.getElementById("ld-edit").addEventListener("click", function () {
-      Armatura.drawer.close("ld-drawer");
-      Armatura.toast.show({ tone: "info", title: "수정 화면은 이 견본에 없습니다" });
+    document.getElementById("ld-cancel").addEventListener("ui-inline-confirm:confirm", function (e) {
+      e.preventDefault();
+      var d = e.detail;
+      setTimeout(function () { d.done(); Armatura.toast.show({ tone: "success", title: "주문을 취소했습니다" }); }, 700);
     });
     document.getElementById("ld-new").addEventListener("click", function () {
       Armatura.toast.show({ tone: "info", title: "새 주문 화면은 이 견본에 없습니다" });

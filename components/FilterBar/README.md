@@ -29,6 +29,19 @@
 - 절 제목과 한 줄에 둘 때는 제목 바로 뒤에 둔다. 제목과 24px 떨어진다.
 - 모든 조작 요소는 `control-sm`(32px)이다. 한 줄에 높이가 섞이지 않는다.
 
+## 주의 띠
+
+```html
+<div class="ui-attention" role="status">
+  <span class="ui-attention__count">분류 대기 <b>7</b></span>
+  <p class="ui-attention__text">과제가 정해지지 않은 할 일이 있다. 영역 담당이 과제를 고른다.</p>
+  <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">분류 대기만 보기</button>
+</div>
+```
+
+- 목록 위, FilterBar 아래에 둔다. 위아래 선으로 목록과 가른다. 건수가 0이면 그리지 않는다.
+- 칩을 누르면 그것만 보이고 글자가 「분류 대기만 보는 중」으로 바뀐다.
+
 ## 소비자가 주는 것
 
 - 묶음 이름(`aria-label`). 칩 안의 건수는 화면 코드가 센 값이다(`ui-tag__n`).

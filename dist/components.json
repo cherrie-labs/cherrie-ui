@@ -47,11 +47,13 @@
       "stat.css"
     ],
     "js": [
+      "01-icons.js",
       "app-shell.js",
       "drawer.js",
       "sidebar.js"
     ],
     "icons": [
+      "arrow-left",
       "bell",
       "chart-bar",
       "chat-circle",
@@ -61,6 +63,7 @@
       "house",
       "list",
       "magnifying-glass",
+      "trash",
       "users",
       "x"
     ]
@@ -577,9 +580,12 @@
       "field.css"
     ],
     "js": [
+      "01-icons.js",
       "drawer.js"
     ],
     "icons": [
+      "arrow-left",
+      "trash",
       "x"
     ]
   },
@@ -745,6 +751,29 @@
       "warning-circle",
       "x",
       "x-circle"
+    ]
+  },
+  "InlineConfirm": {
+    "css": [
+      "00-base.css",
+      "app-shell.css",
+      "aspect-ratio.css",
+      "badge.css",
+      "button-group.css",
+      "button.css",
+      "card.css",
+      "filter-bar.css",
+      "inline-confirm.css",
+      "metadata-list.css",
+      "section.css"
+    ],
+    "js": [
+      "01-icons.js",
+      "inline-confirm.js"
+    ],
+    "icons": [
+      "trash",
+      "warning-circle"
     ]
   },
   "Kbd": {
@@ -1295,6 +1324,58 @@
       "warning-circle"
     ]
   },
+  "TemplateDashboard": {
+    "css": [
+      "00-base.css",
+      "app-shell.css",
+      "aspect-ratio.css",
+      "avatar.css",
+      "badge.css",
+      "button-group.css",
+      "button.css",
+      "card.css",
+      "chart.css",
+      "chat.css",
+      "datatable.css",
+      "dialog.css",
+      "drawer.css",
+      "field.css",
+      "filter-bar.css",
+      "link.css",
+      "list.css",
+      "section.css",
+      "segmented.css",
+      "sidebar.css",
+      "stat.css",
+      "status-bar.css",
+      "table.css"
+    ],
+    "js": [
+      "01-icons.js",
+      "02-format.js",
+      "app-shell.js",
+      "chart.js",
+      "chat.js",
+      "drawer.js",
+      "sidebar.js"
+    ],
+    "icons": [
+      "arrow-down",
+      "arrow-left",
+      "arrow-up",
+      "check",
+      "check-square",
+      "clock",
+      "copy",
+      "magnifying-glass",
+      "sparkle",
+      "squares-four",
+      "trash",
+      "warning",
+      "warning-circle",
+      "x"
+    ]
+  },
   "TemplateEmpty": {
     "css": [
       "00-base.css",
@@ -1317,16 +1398,19 @@
       "stack.css"
     ],
     "js": [
+      "01-icons.js",
       "app-shell.js",
       "drawer.js",
       "sidebar.js"
     ],
     "icons": [
+      "arrow-left",
       "folder",
       "gear",
       "house",
       "list",
       "plus",
+      "trash",
       "tray",
       "users",
       "x"
@@ -1391,6 +1475,8 @@
       "field.css",
       "filter-bar.css",
       "heading.css",
+      "inline-confirm.css",
+      "link.css",
       "list.css",
       "metadata-list.css",
       "multi-select.css",
@@ -1403,13 +1489,16 @@
       "tag.css"
     ],
     "js": [
+      "01-icons.js",
       "app-shell.js",
       "datatable.js",
       "drawer.js",
+      "inline-confirm.js",
       "menu.js",
       "sidebar.js"
     ],
     "icons": [
+      "arrow-left",
       "bell",
       "caret-left",
       "caret-right",
@@ -1420,8 +1509,10 @@
       "list",
       "magnifying-glass",
       "plus",
+      "trash",
       "tray",
       "users",
+      "warning-circle",
       "x"
     ]
   },
@@ -1445,6 +1536,7 @@
       "text.css"
     ],
     "js": [
+      "01-icons.js",
       "app-shell.js",
       "dialog.js",
       "drawer.js",
@@ -1452,10 +1544,12 @@
       "sidebar.js"
     ],
     "icons": [
+      "arrow-left",
       "bell",
       "caret-down",
       "list",
       "shield-check",
+      "trash",
       "user",
       "warning-circle",
       "x"

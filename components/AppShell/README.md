@@ -49,6 +49,9 @@
 
 - landmark를 지킨다: `nav`·`header`·`main`·`aside`. 건너뛰기 링크가 `main`을 가리키게 한다.
 - 본문은 `content-max`(1200px)에서 멈추고 가운데에 놓인다. 좌우 여백은 「최소 32px」과 「최대 폭을 넘는 만큼의 절반」 중 큰 값이고, 상단 막대도 같은 식이라 상단 막대의 제목과 본문의 제목이 한 세로선에서 시작한다. 끝까지 쓰려면 `.ui-app-shell { --_content: 100%; }`.
+- 상세 칸은 **목록을 떠나지 않는 상세**다(`patterns.md`). 막이 없고 본문은 계속 눌린다. `Armatura.appShell.openDetail(id, opener)`로 열면 옆에서 미끄러져 들어오고 머리(`ui-app-shell__detail-head`, 56px: `__detail-title`·닫기)로 포커스가 간다. Esc·닫기(`data-ui-close`)는 opener 로 포커스를 돌려준다. `closeDetail(id)`·`toggleDetail(id)`도 있다.
+- 상세가 열리면 본문 안의 `[data-collapse]` 요소(표의 덜 중요한 열)가 접힌다. 접히는 값은 상세가 갖는다.
+- 행 하나를 읽는 넓은 상세는 `ui-app-shell--wide-detail`(480px)이다. 기본은 320px.
 - 사이드바 이름 줄(`ui-sidebar__brand`)은 상단 막대와 같은 높이(56px)에 같은 아래 선을 둔다. 두 선이 한 줄로 이어진다.
 
 ## 하지 말 것

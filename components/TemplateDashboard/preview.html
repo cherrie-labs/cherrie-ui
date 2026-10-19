@@ -1,0 +1,131 @@
+<!-- @dsCard group="Templates" height=900 page -->
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>TemplateDashboard — preview</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  body { margin: 0; padding: var(--space-16); background: var(--bg); }
+  .pv-device { height: calc(100vh - 2 * var(--space-16)); min-height: 560px; border: 1px solid var(--border-strong); border-radius: var(--radius-lg); overflow: hidden; position: relative; }
+  /* 화면 배치: 맨 위 큰 진척 + 추이, 눌리는 요약 타일, 영역 카드, 막힌 곳 띠, 최근 변화 */
+  .pv-page { display: flex; flex-direction: column; gap: var(--space-32); }
+  .pv-top { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-12); }
+  .pv-big { justify-content: space-between; gap: var(--space-20); }
+  .pv-big-n { font: 500 72px/1 var(--font-display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; color: var(--text); }
+  .pv-big-n small { font-size: 28px; color: var(--text-2); letter-spacing: 0; margin-left: 2px; }
+  .pv-big-t { margin: var(--space-8) 0 0; font: 500 15px/22px var(--font-sans); color: var(--text); }
+  .pv-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-12); }
+  .pv-band { display: grid; grid-template-columns: minmax(0, 1.2fr) repeat(3, minmax(0, 1fr)); gap: var(--space-24); padding: var(--space-24); }
+  .pv-band h3 { margin: var(--space-8) 0 0; font: 600 20px/28px var(--font-display); color: var(--text); text-wrap: balance; }
+  .pv-band h3 em { font-style: normal; color: var(--danger-text); }
+  .pv-w { display: grid; gap: var(--space-8); align-content: start; padding-top: var(--space-12); border-top: 1px solid var(--border); }
+  .pv-w-h { display: flex; justify-content: space-between; align-items: baseline; font: 600 14px/20px var(--font-sans); color: var(--text); }
+  .pv-w-h .ui-stat__number { font-size: 28px; line-height: 32px; }
+  .pv-w ul { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-4); font: 400 13px/20px var(--font-sans); color: var(--text-2); }
+  .pv-rc .ui-list__row { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: var(--space-12); padding-inline: 0; }
+  .pv-rc .ui-list__title { font-weight: 400; white-space: normal; }
+  .pv-mono { font: 500 12px/16px var(--font-mono); color: var(--text-3); font-variant-numeric: tabular-nums; }
+  @container ui-app-shell (max-width: 1023px) { .pv-top, .pv-band { grid-template-columns: minmax(0, 1fr); } }
+  .pv-device .ui-chat-launcher, .pv-device .ui-chat-panel { position: absolute; }
+</style></head>
+<body class="ui-root">
+<div class="pv-device">
+<div class="ui-app-shell" data-ui="app-shell">
+  <div class="ui-app-shell__grid">
+    <div class="ui-app-shell__side">
+      <nav class="ui-sidebar" data-ui="sidebar" aria-label="주 메뉴">
+        <p class="ui-sidebar__brand">운영 콘솔</p>
+        <div class="ui-sidebar__group">
+          <p class="ui-sidebar__group-title">한눈에</p>
+          <ul class="ui-sidebar__list">
+            <li><a class="ui-sidebar__item" href="#" aria-current="page"><i class="ui-icon" data-icon="squares-four" data-weight="fill"></i><span class="ui-sidebar__label">요약</span></a></li>
+            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="check-square"></i><span class="ui-sidebar__label">할 일</span><span class="ui-sidebar__count">83</span></a></li>
+            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="warning"></i><span class="ui-sidebar__label">막힘</span><span class="ui-sidebar__count ui-sidebar__count--danger">29</span></a></li>
+            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="clock"></i><span class="ui-sidebar__label">변화</span><span class="ui-badge ui-badge--count">5</span></a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <header class="ui-app-shell__top">
+      <h1 class="ui-app-shell__title">요약</h1>
+      <div class="ui-app-shell__spacer"></div>
+      <div class="ui-input-wrap ui-app-shell__search"><i class="ui-icon" data-icon="magnifying-glass"></i><input class="ui-input ui-input--sm" type="search" placeholder="할 일·요구 검색" aria-label="검색"></div>
+    </header>
+    <main class="ui-app-shell__main" tabindex="-1">
+      <div class="pv-page">
+        <div class="pv-top">
+          <section class="ui-card pv-big" aria-labelledby="pv-big-l">
+            <div>
+              <div class="ui-stat__label" id="pv-big-l">전체 진행</div>
+              <div class="pv-big-n">63<small>%</small></div>
+              <p class="pv-big-t">요구 314개 중 199개 구현</p>
+            </div>
+            <div>
+              <div class="ui-status-bar ui-status-bar--lg" role="img" aria-label="완료 199, 진행 59, 막힘 29, 시작 전 27">
+                <i class="ui-status-bar__seg ui-status-bar__seg--success" style="--_n:199"></i><i class="ui-status-bar__seg ui-status-bar__seg--info" style="--_n:59"></i><i class="ui-status-bar__seg ui-status-bar__seg--danger" style="--_n:29"></i><i class="ui-status-bar__seg" style="--_n:27"></i>
+              </div>
+              <ul class="ui-status-bar__legend">
+                <li class="ui-status-bar__key ui-status-bar__key--success">완료 <span class="ui-status-bar__n">199</span></li>
+                <li class="ui-status-bar__key ui-status-bar__key--info">진행 <span class="ui-status-bar__n">59</span></li>
+                <li class="ui-status-bar__key ui-status-bar__key--danger">막힘 <span class="ui-status-bar__n">29</span></li>
+                <li class="ui-status-bar__key">시작 전 <span class="ui-status-bar__n">27</span></li>
+              </ul>
+            </div>
+          </section>
+          <section class="ui-card" aria-label="할 일 추이">
+            <div data-ui="chart"><script type="application/json" data-chart-spec>{"type":"line","title":"할 일 추이","locale":"ko-KR","height":180,"table":false,"x":{"key":"d","type":"time"},"series":[{"key":"done","label":"완료"},{"key":"total","label":"전체","other":true}],"data":[{"d":"2026-10-06","done":12,"total":162},{"d":"2026-10-08","done":21,"total":162},{"d":"2026-10-10","done":21,"total":162},{"d":"2026-10-12","done":35,"total":162},{"d":"2026-10-14","done":63,"total":162},{"d":"2026-10-16","done":64,"total":162},{"d":"2026-10-19","done":65,"total":162}]}</script></div>
+            <div class="ui-section__header ui-card__end"><p class="ui-card__meta" style="margin:0">최근 7일 완료 +30</p><a class="ui-link ui-link--more" href="#">변화 전체</a></div>
+          </section>
+        </div>
+
+        <div class="ui-stat-group" role="group" aria-label="요약 숫자 — 누르면 그 목록으로 간다">
+          <a class="ui-stat ui-stat--interactive" href="#"><span class="ui-stat__label">열린 할 일</span><span class="ui-stat__value"><span class="ui-stat__number">83</span><span class="ui-stat__unit">건</span></span></a>
+          <a class="ui-stat ui-stat--interactive" href="#"><span class="ui-stat__label">진행 중</span><span class="ui-stat__value"><span class="ui-stat__number">12</span><span class="ui-stat__unit">건</span></span></a>
+          <a class="ui-stat ui-stat--interactive" href="#"><span class="ui-stat__label">막힘</span><span class="ui-stat__value"><span class="ui-stat__number">29</span><span class="ui-stat__unit">건</span></span></a>
+          <a class="ui-stat ui-stat--interactive" href="#"><span class="ui-stat__label">확인 대기</span><span class="ui-stat__value"><span class="ui-stat__number">80</span><span class="ui-stat__unit">건</span></span></a>
+        </div>
+
+        <section class="ui-section" aria-labelledby="pv-ar">
+          <div class="ui-section__header"><h2 class="ui-section__title" id="pv-ar">영역 <span class="ui-section__count">4</span></h2><a class="ui-link ui-link--more" href="#">기획서별 현황</a></div>
+          <div class="pv-cards">
+            <a class="ui-card ui-card--interactive ui-card--compact" href="#"><div class="ui-card__head"><div><h3 class="ui-card__title">신고 처리</h3><div class="ui-card__meta">검토 그룹 · 문서 3개</div></div><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>거의 됨</span></div>
+              <p class="ui-card__body">판정을 내리면 서비스에 반영된다. 접수 당시 내용 보여주기와 탈퇴 회원 기록 지우기가 남았다.</p>
+              <div class="ui-stat__value ui-card__end"><span class="ui-stat__number">81</span><span class="ui-stat__unit">%</span><span class="pv-mono">47 / 58</span></div></a>
+            <a class="ui-card ui-card--interactive ui-card--compact" href="#"><div class="ui-card__head"><div><h3 class="ui-card__title">캡틴 관리</h3><div class="ui-card__meta">캡틴·크루 그룹 · 문서 4개</div></div><span class="ui-badge ui-badge--danger"><span class="ui-badge__dot"></span>핵심 기능 막힘</span></div>
+              <p class="ui-card__body">목록과 임기를 볼 수 있다. 강제 해임은 서비스 쪽 기능이 없어 누를 수 없다.</p>
+              <div class="ui-stat__value ui-card__end"><span class="ui-stat__number">79</span><span class="ui-stat__unit">%</span><span class="pv-mono">15 / 19</span></div></a>
+            <a class="ui-card ui-card--interactive ui-card--compact" href="#"><div class="ui-card__head"><div><h3 class="ui-card__title">운영 설정</h3><div class="ui-card__meta">운영 그룹 · 문서 5개</div></div><span class="ui-badge ui-badge--info ui-badge--ring"><span class="ui-badge__dot"></span>만드는 중</span></div>
+              <p class="ui-card__body">공지·카테고리를 만들고 고칠 수 있다.</p>
+              <div class="ui-stat__value ui-card__end"><span class="ui-stat__number">67</span><span class="ui-stat__unit">%</span><span class="pv-mono">20 / 30</span></div></a>
+            <a class="ui-card ui-card--interactive ui-card--compact" href="#"><div class="ui-card__head"><div><h3 class="ui-card__title">지표</h3><div class="ui-card__meta">지표 그룹 · 문서 3개</div></div><span class="ui-badge"><span class="ui-badge__dot"></span>시작 전</span></div>
+              <p class="ui-card__body">설계는 끝났다. 무엇을 어디서 셀지 기획 정의를 기다린다.</p>
+              <div class="ui-stat__value ui-card__end"><span class="ui-stat__number">0</span><span class="ui-stat__unit">%</span><span class="pv-mono">0 / 26</span></div></a>
+          </div>
+        </section>
+
+        <section class="ui-card pv-band" aria-labelledby="pv-bl">
+          <div><a class="ui-link ui-link--more" style="margin-left:0" href="#">막힌 곳 전체</a><h3 id="pv-bl">요구 29개가 <em>바깥의 준비를 기다린다</em></h3></div>
+          <div class="pv-w"><div class="pv-w-h">서비스 백엔드 대기<span class="ui-stat__number">18</span></div><ul><li>캡틴 강제 해임 — 해임 요청 기능</li><li>전문가 서류 인증 — 인증 요청 기능</li></ul></div>
+          <div class="pv-w"><div class="pv-w-h">기획 결정 대기<span class="ui-stat__number">4</span></div><ul><li>인증 알림 — 알림톡·푸시 결정</li><li>서류 인증 취소 — 단추 위치</li></ul></div>
+          <div class="pv-w"><div class="pv-w-h">지표 정의 대기<span class="ui-stat__number">7</span></div><ul><li>지표 화면 — PM 요청 지표 확정</li><li>이용 지표 — 수집 위치 결정</li></ul></div>
+        </section>
+
+        <section class="ui-section pv-rc" aria-labelledby="pv-re">
+          <div class="ui-section__header"><h2 class="ui-section__title" id="pv-re">최근 변화</h2><a class="ui-link ui-link--more" href="#">변화 전체</a></div>
+          <ul class="ui-list ui-list--divided">
+            <li><a class="ui-list__row" href="#"><span class="pv-mono">10-19</span><span class="ui-list__body"><span class="ui-list__title">조치 이력 탭에 본부원과 정렬을 더했다</span></span><span class="pv-mono">#257</span></a></li>
+            <li><a class="ui-list__row" href="#"><span class="pv-mono">10-15</span><span class="ui-list__body"><span class="ui-list__title">계정 정보 카드를 탭 왼쪽 기둥으로 옮겼다</span></span><span class="pv-mono">#254</span></a></li>
+            <li><a class="ui-list__row" href="#"><span class="pv-mono">10-15</span><span class="ui-list__body"><span class="ui-list__title">서류 인증 판정의 본부 정본과 백엔드 연동 설계를 세웠다</span></span><span class="pv-mono">#253</span></a></li>
+          </ul>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+<button type="button" class="ui-chat-launcher" data-ui="chat-launcher" aria-controls="pv-ask" aria-expanded="false"><span class="ui-avatar ui-avatar--sm" aria-hidden="true"><i class="ui-icon" data-icon="sparkle" data-weight="fill"></i></span>물어보기</button>
+<section class="ui-chat-panel" id="pv-ask" data-ui="chat-panel" role="dialog" aria-modal="false" aria-labelledby="pv-ask-t" hidden>
+  <header class="ui-chat-panel__head"><h2 class="ui-chat-panel__title" id="pv-ask-t">도우미에게 묻기<span class="ui-chat-panel__sub">이 화면의 자료로만 답합니다</span></h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-ui-close aria-label="닫기"><i class="ui-icon" data-icon="x"></i></button></header>
+  <div class="ui-chat" data-ui="chat" role="log" aria-live="polite" aria-label="대화"><div class="ui-chat__intro"><p>막힌 곳과 할 일에 대해 물어보세요.</p><div class="ui-chat__suggest"><button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-chat-suggest>기획 결정을 기다리는 요구는?</button></div></div></div>
+  <div class="ui-chat-panel__foot"><form class="ui-composer" data-ui="composer"><textarea class="ui-composer__input" rows="1" placeholder="무엇이든 물어보세요" aria-label="질문"></textarea><div class="ui-composer__bar"><div class="ui-composer__tools"></div><button type="submit" class="ui-btn ui-btn--primary ui-btn--sm ui-btn--icon ui-composer__send" aria-label="보내기"><i class="ui-icon" data-icon="arrow-up"></i></button><button type="button" class="ui-btn ui-btn--secondary ui-btn--sm ui-composer__stop">멈추기</button></div></form></div>
+</section>
+</div>
+<script>document.addEventListener("ui-composer:send", function (e) { e.preventDefault(); });</script>
+</body></html>

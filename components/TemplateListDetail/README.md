@@ -1,4 +1,4 @@
-목록에서 행을 누르면 오른쪽 서랍에 상세가 열리는 업무 화면 견본이다.
+목록에서 행을 누르면 오른쪽 상세 칸이 목록을 밀어내며 열리는 업무 화면 견본이다. 목록은 계속 눌려서 행을 넘겨 가며 본다.
 
 ## 푸는 문제
 
@@ -7,25 +7,29 @@
 
 ## 쓰는 컴포넌트
 
-`AppShell` · `SidebarNav` · `Breadcrumb` · `Heading` · `Button` · `DataTable`(검색·상태 필터·정렬·쪽 넘김) · `Badge` · `Drawer` · `Section` · `MetadataList`.
+`AppShell`(상세 칸) · `SidebarNav` · `Breadcrumb` · `Heading` · `Button` · `DataTable`(검색·상태 필터·정렬·쪽 넘김) · `Badge` · `Drawer`(관련 항목 쌓기) · `Section` · `MetadataList` · `InlineConfirm` · `Link`(더 보기).
 
 ## 행동
 
-- `DataTable`에 `data-row-open`을 달면 행이 눌린다. `ui-datatable:open` 이벤트의 `detail.key`로 데이터를 찾아 서랍 내용을 채우고 `Armatura.drawer.open(id)`를 부른다.
+- `DataTable`에 `data-row-open`을 달면 행이 눌린다. `ui-datatable:open` 이벤트의 `detail.key`로 데이터를 찾아 상세 칸을 채우고 `Armatura.appShell.openDetail(id, 행)`을 부른다. 고른 행은 `aria-selected="true"`다.
+- 상세가 열리면 「주문 일시」 열(`data-collapse`)이 접힌다. 그 값은 상세의 주문 정보에 있다.
+- 상세의 「결제 내역 ›」은 관련 항목 서랍을 열고, 그 안의 「환불 규정 ›」은 서랍을 한 단 더 쌓는다. 둘째 단 머리에 「← 결제 내역」이 생긴다.
+- 값이 없는 「메모」 절은 빼지 않고 「— 없음」으로 둔다. 주문마다 같은 절이 같은 자리에 있다.
+- 「주문 취소」는 그 자리 확인(`InlineConfirm`)이다. 진행 중에는 단추가 잠기고, 끝나면 토스트로 알린다.
 - 목록 불러오기는 `Armatura.datatable.setLoading(el, true)` 뒤 `setRows`로 마친다.
-- 서랍은 Esc·막·닫기 단추로 닫히고, 닫히면 포커스가 누른 행으로 돌아온다.
+- 상세는 Esc·닫기 단추로 닫히고, 닫히면 포커스가 누른 행으로 돌아온다. 서랍이 위에 떠 있으면 Esc는 서랍부터 한 단씩 닫는다.
 
 ## 반응형
 
 - 1024px 이상: 사이드바 240px. 768~1023px: 아이콘 막대. 768px 미만: 사이드바가 숨고 메뉴 단추가 서랍을 연다(`AppShell` 규칙).
-- 표는 좁아지면 가로로 스크롤한다. 상세 서랍은 480px 이하에서 전체 폭이다.
-- 상세가 늘 보여야 하는 넓은 화면이면 서랍 대신 `AppShell`의 상세 패널(`ui-app-shell__detail`)을 쓴다.
+- 1024px 이상: 상세 칸(480px)이 목록을 밀어내고 막이 없다. 1024px 미만: 같은 칸이 본문 위에 뜬다.
+- 표는 좁아지면 가로로 스크롤한다. 관련 항목 서랍은 480px 이하에서 전체 폭이다.
 
 ## 바꿔 쓸 때 지킬 것
 
 - 행의 `data-key`는 바뀌지 않는 값(주문 번호)이다. 순서나 인덱스를 키로 쓰지 않는다.
 - 상태는 `Badge`로 그리고 낱말과 색의 대응표를 한 곳에 둔다. 분류는 `Tag`다.
-- 서랍 제목에 항목 이름을 넣고, 상세 안의 소제목은 `h3`부터 시작한다.
+- 상세 제목에 항목 이름을 넣고, 상세 안의 소제목은 `h3`부터 시작한다.
 - 목록이 갱신되는 화면이면 `patterns.md`의 LiveList 규칙을 따른다.
 
 ## 하지 말 것

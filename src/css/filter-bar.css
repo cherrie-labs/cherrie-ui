@@ -9,3 +9,9 @@
 .ui-filter-bar__actions { display: flex; align-items: center; gap: var(--space-8); margin-left: auto; }
 /* 절 제목 뒤에 이어 둘 때: 제목과 한 묶음으로 붙지 않게 24 떨어진다(머리 줄 gap 12 + 12) */
 .ui-section__title + .ui-filter-bar { margin-left: var(--space-12); }
+
+/* 주의 띠: 목록 위에 「봐야 할 것 n」과 그것만 보는 칩 하나. 0 이면 그리지 않는다 */
+.ui-attention { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-8) var(--space-12); padding: var(--space-8) 0; border-block: 1px solid var(--border); }
+.ui-attention__count { display: inline-flex; align-items: baseline; gap: var(--space-6); font: 600 14px/20px var(--font-sans); color: var(--text); }
+.ui-attention__count b { font: 600 14px/20px var(--font-mono); font-variant-numeric: tabular-nums; color: var(--warning-text); }
+.ui-attention__text { flex: 1; min-width: 200px; margin: 0; font: 400 13px/20px var(--font-sans); color: var(--text-2); }

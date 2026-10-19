@@ -32,3 +32,9 @@ svg.ui-stat__spark path { fill: none; stroke: var(--key); stroke-width: 1.5; str
   animation-delay: calc(var(--_i, 0) * var(--_step));
 }
 @keyframes ui-stat-pop { from { opacity: 0; transform: translateY(var(--distance-base)); filter: blur(var(--blur-small)); } }
+
+/* 눌리는 타일: 요약 숫자를 누르면 그 조건으로 걸러진 목록으로 간다(a) 또는 같은 화면의 목록을 거른다(button[aria-pressed]) */
+.ui-stat--interactive { color: inherit; text-decoration: none; text-align: left; font: inherit; cursor: pointer; transition: border-color var(--duration-quick) var(--ease-smooth-out); }
+.ui-stat--interactive:hover { border-color: var(--border-strong); }
+.ui-stat--interactive:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.ui-stat--interactive[aria-pressed="true"], .ui-stat--interactive[aria-current="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }

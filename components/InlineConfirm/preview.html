@@ -1,0 +1,45 @@
+<!-- @dsCard group="Feedback" height=420 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<title>InlineConfirm — preview</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  body { margin: 0; padding: var(--space-16); background: var(--bg); }
+  .pv-box { max-width: 520px; display: grid; gap: var(--space-16); }
+  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); }
+</style>
+</head>
+<body class="ui-root">
+<div class="pv-box">
+  <section class="ui-card" aria-labelledby="pv-t">
+    <div class="ui-section__header"><h3 class="ui-section__title" id="pv-t">내 Slack 연결</h3></div>
+    <dl class="ui-metadata ui-metadata--horizontal">
+      <div class="ui-metadata__item"><dt>연결 상태</dt><dd><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>연결됨</span></dd></div>
+      <div class="ui-metadata__item"><dt>계정</dt><dd>hanul.kim</dd></div>
+    </dl>
+    <div class="ui-inline-confirm" data-ui="inline-confirm" id="pv-ic">
+      <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-confirm-start>연결 해제</button>
+      <div class="ui-inline-confirm__box" role="group" aria-label="연결 해제 확인" hidden>
+        <p class="ui-inline-confirm__text">연결을 해제하면 <b>이 계정의 새 대화는 더 이상 정리되지 않습니다.</b> 이미 정리된 결과는 남습니다.</p>
+        <div class="ui-inline-confirm__actions">
+          <button type="button" class="ui-btn ui-btn--danger ui-btn--sm" data-confirm-ok data-busy-label="해제하는 중…">연결 해제</button>
+          <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-confirm-cancel>취소</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <p class="pv-cap">미리보기: 처음 누르면 실패(서버에 닿지 못함), 다시 누르면 성공한다.</p>
+</div>
+<script>
+var tries = 0;
+document.getElementById("pv-ic").addEventListener("ui-inline-confirm:confirm", function (e) {
+  e.preventDefault();
+  var d = e.detail;
+  setTimeout(function () { if (tries++ === 0) d.fail("연결을 해제하지 못했습니다. 서버에 닿지 못했습니다 — 잠시 뒤 다시 눌러 주세요."); else d.done(); }, 900);
+});
+</script>
+</body>
+</html>

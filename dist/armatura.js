@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format": 4, "namespace": "Armatura", "components": [{"name": "Catalog"}, {"name": "Icon"}, {"name": "Typography"}, {"name": "Accordion"}, {"name": "AppShell"}, {"name": "AspectRatio"}, {"name": "Card"}, {"name": "Cluster"}, {"name": "Container"}, {"name": "Divider"}, {"name": "FormLayout"}, {"name": "Grid"}, {"name": "Link"}, {"name": "ScrollArea"}, {"name": "Section"}, {"name": "Stack"}, {"name": "Table"}, {"name": "Tabs"}, {"name": "Breadcrumb"}, {"name": "MobileNav"}, {"name": "Pagination"}, {"name": "SidebarNav"}, {"name": "Stepper"}, {"name": "TopNav"}, {"name": "Button"}, {"name": "ButtonGroup"}, {"name": "SegmentedControl"}, {"name": "ToggleButton"}, {"name": "ToggleGroup"}, {"name": "Toolbar"}, {"name": "Calendar"}, {"name": "Checkbox"}, {"name": "Combobox"}, {"name": "Composer"}, {"name": "DateInput"}, {"name": "DateRangeInput"}, {"name": "DateTimeInput"}, {"name": "FileUpload"}, {"name": "MultiSelect"}, {"name": "NumberInput"}, {"name": "OtpInput"}, {"name": "Radio"}, {"name": "Select"}, {"name": "SelectableCard"}, {"name": "Slider"}, {"name": "Switch"}, {"name": "TagInput"}, {"name": "TextField"}, {"name": "TimeInput"}, {"name": "Alert"}, {"name": "Badge"}, {"name": "Banner"}, {"name": "EmptyState"}, {"name": "Progress"}, {"name": "Skeleton"}, {"name": "Spinner"}, {"name": "StatusDot"}, {"name": "Tag"}, {"name": "Toast"}, {"name": "BottomSheet"}, {"name": "ChatPanel"}, {"name": "CommandPalette"}, {"name": "ContextMenu"}, {"name": "Dialog"}, {"name": "Drawer"}, {"name": "HoverCard"}, {"name": "Menu"}, {"name": "Popover"}, {"name": "Tooltip"}, {"name": "Chart"}, {"name": "DataTable"}, {"name": "FilterBar"}, {"name": "List"}, {"name": "MetadataList"}, {"name": "OverflowList"}, {"name": "Stat"}, {"name": "StatusBar"}, {"name": "Timeline"}, {"name": "Timer"}, {"name": "Timestamp"}, {"name": "TreeList"}, {"name": "Blockquote"}, {"name": "Chat"}, {"name": "CodeBlock"}, {"name": "Diagram"}, {"name": "Heading"}, {"name": "Kbd"}, {"name": "Markdown"}, {"name": "Mermaid"}, {"name": "Text"}, {"name": "Avatar"}, {"name": "TemplateAuth"}, {"name": "TemplateEmpty"}, {"name": "TemplateError"}, {"name": "TemplateForm"}, {"name": "TemplateListDetail"}, {"name": "TemplateSettings"}]} */
+/* @ds-bundle: {"format": 4, "namespace": "Armatura", "components": [{"name": "Catalog"}, {"name": "Icon"}, {"name": "Typography"}, {"name": "Accordion"}, {"name": "AppShell"}, {"name": "AspectRatio"}, {"name": "Card"}, {"name": "Cluster"}, {"name": "Container"}, {"name": "Divider"}, {"name": "FormLayout"}, {"name": "Grid"}, {"name": "Link"}, {"name": "ScrollArea"}, {"name": "Section"}, {"name": "Stack"}, {"name": "Table"}, {"name": "Tabs"}, {"name": "Breadcrumb"}, {"name": "MobileNav"}, {"name": "Pagination"}, {"name": "SidebarNav"}, {"name": "Stepper"}, {"name": "TopNav"}, {"name": "Button"}, {"name": "ButtonGroup"}, {"name": "SegmentedControl"}, {"name": "ToggleButton"}, {"name": "ToggleGroup"}, {"name": "Toolbar"}, {"name": "Calendar"}, {"name": "Checkbox"}, {"name": "Combobox"}, {"name": "Composer"}, {"name": "DateInput"}, {"name": "DateRangeInput"}, {"name": "DateTimeInput"}, {"name": "FileUpload"}, {"name": "MultiSelect"}, {"name": "NumberInput"}, {"name": "OtpInput"}, {"name": "Radio"}, {"name": "Select"}, {"name": "SelectableCard"}, {"name": "Slider"}, {"name": "Switch"}, {"name": "TagInput"}, {"name": "TextField"}, {"name": "TimeInput"}, {"name": "Alert"}, {"name": "Badge"}, {"name": "Banner"}, {"name": "EmptyState"}, {"name": "InlineConfirm"}, {"name": "Progress"}, {"name": "Skeleton"}, {"name": "Spinner"}, {"name": "StatusDot"}, {"name": "Tag"}, {"name": "Toast"}, {"name": "BottomSheet"}, {"name": "ChatPanel"}, {"name": "CommandPalette"}, {"name": "ContextMenu"}, {"name": "Dialog"}, {"name": "Drawer"}, {"name": "HoverCard"}, {"name": "Menu"}, {"name": "Popover"}, {"name": "Tooltip"}, {"name": "Chart"}, {"name": "DataTable"}, {"name": "FilterBar"}, {"name": "List"}, {"name": "MetadataList"}, {"name": "OverflowList"}, {"name": "Stat"}, {"name": "StatusBar"}, {"name": "Timeline"}, {"name": "Timer"}, {"name": "Timestamp"}, {"name": "TreeList"}, {"name": "Blockquote"}, {"name": "Chat"}, {"name": "CodeBlock"}, {"name": "Diagram"}, {"name": "Heading"}, {"name": "Kbd"}, {"name": "Markdown"}, {"name": "Mermaid"}, {"name": "Text"}, {"name": "Avatar"}, {"name": "TemplateAuth"}, {"name": "TemplateDashboard"}, {"name": "TemplateEmpty"}, {"name": "TemplateError"}, {"name": "TemplateForm"}, {"name": "TemplateListDetail"}, {"name": "TemplateSettings"}]} */
 /* Armatura — 컴포넌트 행동. src/js 에서 만든다 — 이 파일을 고치지 않는다. */
 /* ── 00-core.js ── */
 /* Armatura 코어 — 행동 등록, 자동 연결, 움직임 도우미.
@@ -984,15 +984,36 @@ window.Armatura = Armatura;
     return [].slice.call(nav.querySelectorAll("a" + ITEM.replace(", ", ", a")));
   }
 
-  function setDetail(panel, open) {
+  var openers = new WeakMap();
+
+  /* 상세 칸은 모달이 아니다: 막이 없고 목록은 계속 눌린다. 열면 칸의 머리로 포커스가 가고,
+     닫으면(Esc·닫기 단추) 연 요소로 돌아간다. opener 를 주면 그 요소로 돌아간다(행을 눌러 연 경우). */
+  function setDetail(panel, open, opener) {
     if (!panel) return;
-    panel.hidden = !open;
     var root = panel.closest(".ui-app-shell");
+    if (open) {
+      if (opener || panel.hidden) openers.set(panel, opener || document.activeElement);
+      var was = panel.hidden;
+      panel.hidden = false;
+      if (was) {
+        Armatura.motion.replay(panel, "is-entering");
+        var head = panel.querySelector(".ui-app-shell__detail-title, h2, h3") || panel;
+        if (!head.hasAttribute("tabindex")) head.tabIndex = -1;
+        head.focus({ preventScroll: true });
+      }
+    } else if (!panel.hidden) {
+      panel.hidden = true;
+      var back = openers.get(panel);
+      if (back && document.contains(back) && back.focus) back.focus();
+    }
     if (!root) return;
     [].forEach.call(root.querySelectorAll('[data-ui-toggle="' + panel.id + '"]'), function (b) {
       b.setAttribute("aria-expanded", open ? "true" : "false");
     });
+    panel.dispatchEvent(new CustomEvent(open ? "ui-app-shell:detail-open" : "ui-app-shell:detail-close", { bubbles: true }));
   }
+  function openDetail(idOrEl, opener) { setDetail(Armatura.byId(idOrEl), true, opener); }
+  function closeDetail(idOrEl) { setDetail(Armatura.byId(idOrEl), false); }
 
   function toggleDetail(idOrEl) {
     var panel = Armatura.byId(idOrEl);
@@ -1020,15 +1041,23 @@ window.Armatura = Armatura;
       var c = e.target.closest && e.target.closest(".ui-app-shell__detail [data-ui-close]");
       if (c && root.contains(c)) setDetail(c.closest(".ui-app-shell__detail"), false);
     }
+    // 상세 칸 안에서 Esc: 칸을 닫는다(서랍·메뉴가 위에 떠 있으면 그쪽이 먼저 받는다)
+    function onKey(e) {
+      if (e.key !== "Escape" || e.defaultPrevented) return;
+      var p = e.target.closest && e.target.closest(".ui-app-shell__detail");
+      if (p && root.contains(p)) { e.preventDefault(); setDetail(p, false); }
+    }
     root.addEventListener("ui-sidebar:select", onSelect);
     root.addEventListener("click", onClick);
+    root.addEventListener("keydown", onKey);
     return function cleanup() {
       root.removeEventListener("ui-sidebar:select", onSelect);
       root.removeEventListener("click", onClick);
+      root.removeEventListener("keydown", onKey);
     };
   });
 
-  Armatura.appShell = { toggleDetail: toggleDetail, setDetail: setDetail };
+  Armatura.appShell = { toggleDetail: toggleDetail, setDetail: setDetail, openDetail: openDetail, closeDetail: closeDetail };
 })();
 
 /* ── banner.js ── */
@@ -6789,7 +6818,7 @@ window.Armatura = Armatura;
    여는 단추 data-ui-open="id", 닫는 단추 data-ui-close, 막·Esc, 포커스 가두기와 복귀.
    마크업: <div class="ui-overlay ui-overlay--drawer" id="id" data-ui="drawer" hidden><section class="ui-drawer" role="dialog" aria-modal="true" aria-labelledby="…">…</section></div> */
 (function () {
-  var MAX = 2;
+  var MAX = 3;
   var stack = [];          // 열린 서랍 막 요소, 아래 단부터
   var state = new WeakMap(); // overlay -> { release, opener }
   var locked = 0, prevOverflow = "";
@@ -6813,6 +6842,8 @@ window.Armatura = Armatura;
     var below = stack[stack.length - 1];
     if (below) { below.setAttribute("data-under", "true"); below.setAttribute("inert", ""); }
     stack.push(overlay);
+    depths();
+    backLink(overlay, below);
     overlay.setAttribute("data-level", String(stack.length));
     overlay.removeAttribute("data-state");
     overlay.hidden = false;
@@ -6820,6 +6851,29 @@ window.Armatura = Armatura;
     state.set(overlay, { release: Armatura.focus.trap(overlay), opener: document.activeElement });
     var first = panel.querySelector(".ui-drawer__body " + "a[href],.ui-drawer__body button,.ui-drawer__body input,.ui-drawer__body select,.ui-drawer__body textarea") || panel.querySelector(Armatura.focus.selector);
     (first || panel).focus();
+  }
+
+  /* 쌓인 깊이: 아래 단일수록 왼쪽으로 밀려 가장자리가 보인다(--_depth = 위에 쌓인 단 수) */
+  function depths() {
+    stack.forEach(function (o, i) { o.style.setProperty("--_depth", String(stack.length - 1 - i)); });
+  }
+
+  /* 둘째 단부터 머리에 「← 아래 단 제목」을 둔다. 누르면 맨 위 단만 닫힌다 */
+  function backLink(overlay, below) {
+    var old = overlay.querySelector(".ui-drawer__back[data-auto]");
+    if (old) old.remove();
+    if (!below) return;
+    var head = overlay.querySelector(".ui-drawer__head");
+    var t = below.querySelector(".ui-drawer__title");
+    if (!head) return;
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "ui-drawer__back"; b.setAttribute("data-auto", "");
+    b.appendChild(Armatura.icon("arrow-left"));
+    var s = document.createElement("span"); s.textContent = t ? t.textContent.trim() : "이전";
+    b.appendChild(s);
+    b.setAttribute("aria-label", (t ? t.textContent.trim() : "이전") + "(으)로 돌아가기");
+    b.addEventListener("click", function () { close(overlay); });
+    head.insertBefore(b, head.firstChild);
   }
 
   function close(idOrEl) {
@@ -6834,6 +6888,9 @@ window.Armatura = Armatura;
     if (st) st.release();
     var below = stack[stack.length - 1];
     if (below) { below.removeAttribute("data-under"); below.removeAttribute("inert"); }
+    depths();
+    var bl = overlay.querySelector(".ui-drawer__back[data-auto]");
+    if (bl) bl.remove();
     Armatura.motion.leave(overlay, function () {
       if (stack.indexOf(overlay) < 0) { overlay.hidden = true; overlay.removeAttribute("data-level"); }
     });
@@ -7121,6 +7178,96 @@ window.Armatura = Armatura;
   Armatura.hoverCard = {
     open: function (idOrEl) { var a = get(idOrEl); if (a) a.open(); },
     close: function (idOrEl) { var a = get(idOrEl); if (a) a.close(); }
+  };
+})();
+
+/* ── inline-confirm.js ── */
+/* InlineConfirm — 그 자리 확인. 단추를 누르면 같은 자리가 확인 상자로 바뀐다.
+   마크업: <div class="ui-inline-confirm" data-ui="inline-confirm">
+     <button class="ui-btn …" data-confirm-start>연결 해제</button>
+     <div class="ui-inline-confirm__box" role="group" aria-label="연결 해제 확인" hidden>
+       <p class="ui-inline-confirm__text">…결과 한 문장…</p>
+       <div class="ui-inline-confirm__actions"><button class="ui-btn ui-btn--danger ui-btn--sm" data-confirm-ok data-busy-label="해제하는 중…">연결 해제</button>
+         <button class="ui-btn ui-btn--ghost ui-btn--sm" data-confirm-cancel>취소</button></div></div></div>
+   상태: idle → confirm → busy → (성공) idle · (실패) confirm + 오류 문장.
+   확인을 누르면 ui-inline-confirm:confirm 이 난다. detail.done() 으로 끝내고, detail.fail("문장") 으로 실패를 알린다. */
+(function () {
+  function parts(root) {
+    return {
+      start: root.querySelector("[data-confirm-start]"),
+      box: root.querySelector(".ui-inline-confirm__box"),
+      ok: root.querySelector("[data-confirm-ok]"),
+      cancel: root.querySelector("[data-confirm-cancel]")
+    };
+  }
+
+  function errorBox(box) {
+    var e = box.querySelector(".ui-inline-confirm__error");
+    if (e) return e;
+    e = document.createElement("p");
+    e.className = "ui-inline-confirm__error"; e.setAttribute("role", "alert"); e.hidden = true;
+    e.appendChild(Armatura.icon("warning-circle"));
+    e.appendChild(document.createElement("span"));
+    var acts = box.querySelector(".ui-inline-confirm__actions");
+    box.insertBefore(e, acts);
+    return e;
+  }
+
+  function setState(root, state, message) {
+    var p = parts(root);
+    if (!p.box) return;
+    root.setAttribute("data-state", state);
+    var err = errorBox(p.box);
+    if (state === "idle") {
+      p.box.hidden = true; err.hidden = true;
+      if (p.start) { p.start.hidden = false; p.start.focus(); }
+    } else {
+      if (p.start) p.start.hidden = true;
+      p.box.hidden = false;
+    }
+    var busy = state === "busy";
+    [p.ok, p.cancel].forEach(function (b) { if (b) b.disabled = busy; });
+    if (p.ok) {
+      if (!p.ok.hasAttribute("data-idle-label")) p.ok.setAttribute("data-idle-label", p.ok.textContent.trim());
+      p.ok.textContent = busy ? (p.ok.getAttribute("data-busy-label") || p.ok.getAttribute("data-idle-label")) : p.ok.getAttribute("data-idle-label");
+      p.ok.setAttribute("aria-busy", busy ? "true" : "false");
+    }
+    if (state === "confirm") {
+      if (message) { err.lastChild.textContent = message; err.hidden = false; } else err.hidden = true;
+      // 처음 포커스는 취소 — 되돌릴 수 없는 쪽을 실수로 바로 누르지 않게
+      if (!message && p.cancel) p.cancel.focus(); else if (p.ok) p.ok.focus();
+    }
+  }
+
+  Armatura.register("inline-confirm", function (root) {
+    function onClick(e) {
+      var t = e.target.closest && e.target.closest("[data-confirm-start],[data-confirm-ok],[data-confirm-cancel]");
+      if (!t || !root.contains(t) || t.disabled) return;
+      if (t.hasAttribute("data-confirm-start")) setState(root, "confirm");
+      else if (t.hasAttribute("data-confirm-cancel")) setState(root, "idle");
+      else {
+        setState(root, "busy");
+        var settled = false;
+        var ev = new CustomEvent("ui-inline-confirm:confirm", { bubbles: true, cancelable: true, detail: {
+          done: function () { if (!settled) { settled = true; setState(root, "idle"); } },
+          fail: function (msg) { if (!settled) { settled = true; setState(root, "confirm", msg || "하지 못했습니다. 잠시 뒤 다시 시도해 주세요."); } }
+        } });
+        // 아무도 받지 않으면(소비자가 없음) 바로 끝낸다
+        if (root.dispatchEvent(ev) && !root.hasAttribute("data-async")) ev.detail.done();
+      }
+    }
+    function onKey(e) {
+      if (e.key === "Escape" && root.getAttribute("data-state") === "confirm") { e.preventDefault(); setState(root, "idle"); }
+    }
+    root.setAttribute("data-state", "idle");
+    root.addEventListener("click", onClick);
+    root.addEventListener("keydown", onKey);
+    return function cleanup() { root.removeEventListener("click", onClick); root.removeEventListener("keydown", onKey); };
+  });
+
+  Armatura.inlineConfirm = {
+    open: function (el) { el = Armatura.byId(el); if (el) setState(el, "confirm"); },
+    close: function (el) { el = Armatura.byId(el); if (el) setState(el, "idle"); }
   };
 })();
 

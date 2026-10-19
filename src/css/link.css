@@ -5,6 +5,8 @@
   transition: color var(--duration-quick) var(--ease-smooth-out);
 }
 .ui-link:visited { color: var(--accent-text); }
+/* 단추에 링크 모양을 입힐 때(같은 화면 안의 동작): 브라우저 단추 모양을 지운다 */
+:where(button).ui-link { padding: 0; border: 0; background: none; font: inherit; }
 .ui-link:hover, .ui-link:focus-visible { text-decoration-color: currentColor; }
 .ui-link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .ui-link__ext { display: inline-block; margin-left: 2px; font-size: 0.9em; text-decoration: none; }

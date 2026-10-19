@@ -31,6 +31,16 @@
   grid-area: detail; min-height: 0; overflow-y: auto; background: var(--surface); border-left: 1px solid var(--border);
 }
 .ui-app-shell__detail[hidden] { display: none; }
+.ui-app-shell__detail.is-entering { animation: ui-detail-in var(--duration-slow) var(--ease-smooth-out); }
+@keyframes ui-detail-in { from { opacity: 0; translate: var(--distance-medium) 0; filter: blur(var(--blur-small)); } }
+/* 넓은 상세: 행 하나를 읽는 칸(기본 320 → 480) */
+.ui-app-shell--wide-detail { --_detail: 480px; }
+/* 상세 칸의 머리: 상단 막대 아래에서 시작하므로 56px 머리 + 아래 선, 제목 · 닫기 */
+.ui-app-shell__detail-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: var(--space-12); min-height: var(--_top); padding: var(--space-8) var(--space-12) var(--space-8) var(--space-24); background: var(--surface); border-bottom: 1px solid var(--border); }
+.ui-app-shell__detail-title { flex: 1; min-width: 0; margin: 0; font: 600 16px/24px var(--font-sans); color: var(--text); outline: 0; }
+.ui-app-shell__detail-body { display: grid; gap: var(--space-32); padding: var(--space-24); }
+/* 상세가 열리면 본문이 좁아진다 — 표의 덜 중요한 열(data-collapse)은 접고, 그 값은 상세가 갖는다 */
+.ui-app-shell__grid:has(> .ui-app-shell__detail:not([hidden])) [data-collapse] { display: none; }
 .ui-app-shell__grid:has(> .ui-app-shell__detail:not([hidden])) {
   grid-template-columns: var(--_side) minmax(0, 1fr) var(--_detail);
   grid-template-areas: "side top top" "side main detail";

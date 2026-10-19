@@ -11,15 +11,36 @@
     return [].slice.call(nav.querySelectorAll("a" + ITEM.replace(", ", ", a")));
   }
 
-  function setDetail(panel, open) {
+  var openers = new WeakMap();
+
+  /* 상세 칸은 모달이 아니다: 막이 없고 목록은 계속 눌린다. 열면 칸의 머리로 포커스가 가고,
+     닫으면(Esc·닫기 단추) 연 요소로 돌아간다. opener 를 주면 그 요소로 돌아간다(행을 눌러 연 경우). */
+  function setDetail(panel, open, opener) {
     if (!panel) return;
-    panel.hidden = !open;
     var root = panel.closest(".ui-app-shell");
+    if (open) {
+      if (opener || panel.hidden) openers.set(panel, opener || document.activeElement);
+      var was = panel.hidden;
+      panel.hidden = false;
+      if (was) {
+        Armatura.motion.replay(panel, "is-entering");
+        var head = panel.querySelector(".ui-app-shell__detail-title, h2, h3") || panel;
+        if (!head.hasAttribute("tabindex")) head.tabIndex = -1;
+        head.focus({ preventScroll: true });
+      }
+    } else if (!panel.hidden) {
+      panel.hidden = true;
+      var back = openers.get(panel);
+      if (back && document.contains(back) && back.focus) back.focus();
+    }
     if (!root) return;
     [].forEach.call(root.querySelectorAll('[data-ui-toggle="' + panel.id + '"]'), function (b) {
       b.setAttribute("aria-expanded", open ? "true" : "false");
     });
+    panel.dispatchEvent(new CustomEvent(open ? "ui-app-shell:detail-open" : "ui-app-shell:detail-close", { bubbles: true }));
   }
+  function openDetail(idOrEl, opener) { setDetail(Armatura.byId(idOrEl), true, opener); }
+  function closeDetail(idOrEl) { setDetail(Armatura.byId(idOrEl), false); }
 
   function toggleDetail(idOrEl) {
     var panel = Armatura.byId(idOrEl);
@@ -47,13 +68,21 @@
       var c = e.target.closest && e.target.closest(".ui-app-shell__detail [data-ui-close]");
       if (c && root.contains(c)) setDetail(c.closest(".ui-app-shell__detail"), false);
     }
+    // 상세 칸 안에서 Esc: 칸을 닫는다(서랍·메뉴가 위에 떠 있으면 그쪽이 먼저 받는다)
+    function onKey(e) {
+      if (e.key !== "Escape" || e.defaultPrevented) return;
+      var p = e.target.closest && e.target.closest(".ui-app-shell__detail");
+      if (p && root.contains(p)) { e.preventDefault(); setDetail(p, false); }
+    }
     root.addEventListener("ui-sidebar:select", onSelect);
     root.addEventListener("click", onClick);
+    root.addEventListener("keydown", onKey);
     return function cleanup() {
       root.removeEventListener("ui-sidebar:select", onSelect);
       root.removeEventListener("click", onClick);
+      root.removeEventListener("keydown", onKey);
     };
   });
 
-  Armatura.appShell = { toggleDetail: toggleDetail, setDetail: setDetail };
+  Armatura.appShell = { toggleDetail: toggleDetail, setDetail: setDetail, openDetail: openDetail, closeDetail: closeDetail };
 })();
