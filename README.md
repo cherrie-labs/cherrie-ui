@@ -1,8 +1,61 @@
-모든 제품 디자인 시스템이 올라서는 뼈대다. 이름은 라틴어 armatura(아르마투라)다. 원뜻은 「무장·장비」이고, 이탈리아어에서는 콘크리트 속 철근 뼈대, 영어 armature에서는 조각가가 점토를 붙이기 전에 세우는 철사 뼈대를 뜻한다. 그 뼈대처럼, Armatura 자체는 모양을 고집하지 않는다. 고정된 것은 구조, 곧 토큰 이름과 클래스 규약과 상태의 뜻뿐이다. 그 위에 기본 스타일(Base) 한 벌을 첫 점토로 붙여 두었고, 제품은 이것을 그대로 쓰거나, 값을 바꾸거나, 새 테마·변형·컴포넌트를 덧붙여 어떤 형태로든 뻗어 나간다.
+# Armatura
+
+![철사 뼈대 친구가 손을 흔들고, 점토를 입은 친구가 옆에서 웃는다](docs/armatura-hero.svg)
+
+**뼈대는 그대로, 살은 마음대로.** 어떤 제품 디자인 시스템이든 세울 수 있는 철사 뼈대에, 바로 쓸 수 있는 첫 점토 한 벌을 붙여 두었다.
+
+이름은 라틴어 armatura(아르마투라)다. 원뜻은 「무장·장비」이고, 이탈리아어에서는 콘크리트 속 철근 뼈대, 영어 armature에서는 조각가가 점토를 붙이기 전에 세우는 철사 뼈대를 뜻한다. 그 뼈대처럼, Armatura 자체는 모양을 고집하지 않는다. 고정된 것은 구조, 곧 토큰 이름과 클래스 규약과 상태의 뜻뿐이다. 그 위에 기본 스타일(Base) 한 벌을 첫 점토로 붙여 두었고, 제품은 이것을 그대로 쓰거나, 값을 바꾸거나, 새 테마·변형·컴포넌트를 덧붙여 어떤 형태로든 뻗어 나간다.
 
 > **원본은 저장소다.** 이 문서와 디자인 시스템 페이지는 https://github.com/yjun1806/armatura (비공개, 로컬 `~/Documents/projects/armatura`)의 사본이다. 이 시스템으로 화면을 만들라는 요청을 받으면 저장소의 `USING.md`를 먼저 읽고, 복사할 파일(`dist/`, `scripts/build_dist.py --pick`)과 최신 컴포넌트는 저장소에서 가져온다. 저장소에 닿을 수 없으면 이 페이지의 `components/bundle.css`·`bundle.js`·`tokens.json`을 쓰되 그 사실을 사용자에게 알린다.
 
 컴포넌트는 프레임워크에 묶이지 않은 HTML 마크업과 `components/bundle.css`의 `ui-` 클래스다. 값은 전부 `tokens.json`의 CSS 변수(`var(--surface)` 같은 것)에서 온다.
+
+## 한눈에
+
+| | |
+| --- | --- |
+| 컴포넌트 | 91개. 기초·배치·탐색·동작·입력·상태·겹침·데이터·내용·사람, 그리고 화면 견본 7종 |
+| 토큰 | 색·글자·간격·모서리·그림자·움직임을 `tokens.json` 하나에서 CSS 변수로 |
+| 테마 | 라이트·다크. 글자와 바탕의 대비는 `check_contrast.py`가 모든 쌍을 검사한다 |
+| 의존 | 없다. HTML 마크업 + `ui-` 클래스 + 프레임워크 없는 스크립트 하나 |
+| 쓰는 법 | 설치하지 않고 **복사해 가서 내 것으로 만든다**(shadcn 방식) |
+
+## 빨리 시작하기
+
+```html
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components/bundle.css">
+
+<body class="ui-root">
+  <button class="ui-btn ui-btn--primary">저장</button>
+  <span class="ui-badge ui-badge--success">완료</span>
+  <script src="components/bundle.js"></script>
+</body>
+```
+
+- 한 파일로 가져가려면 `dist/armatura.css`(토큰 포함)·`dist/armatura.js`를 쓴다. 필요한 컴포넌트만 고르려면 `python3 scripts/build_dist.py --pick Button,Badge,Table -o <폴더>`다(의존까지 함께 담는다).
+- 컴포넌트마다 `components/<이름>/README.md`(언제 쓰나·마크업·하지 말 것)와 `preview.html`(그대로 옮겨 쓰는 예시)이 있다.
+- 새 화면은 가장 가까운 견본 `components/Template*/`에서 시작한다. 다른 프로젝트에 붙이는 절차는 [`USING.md`](USING.md)다.
+
+## 저장소 지도
+
+| 자리 | 무엇 |
+| --- | --- |
+| `tokens.json` → `tokens.css` | 토큰 원본과 만들어진 CSS 변수 |
+| `src/css`·`src/js` | 컴포넌트 원본 |
+| `components/` | 컴포넌트별 문서·미리보기와 합본 `bundle.css`·`bundle.js` |
+| `dist/` | 한 파일 합본과 컴포넌트 목록 `components.json` |
+| `patterns.md`·`copy.md` | 반복 문제의 해법, 표준 문구 |
+| `scripts/` | 만들기와 검사(아래) |
+| `ROADMAP.md`·`SYNC.md` | 앞으로 할 일, 디자인 시스템 페이지와 맞추는 법 |
+
+```bash
+python3 scripts/build_tokens.py     # tokens.json → tokens.css
+python3 scripts/build_bundle.py     # src → components/bundle.*, 전체 목록
+python3 scripts/build_dist.py       # dist/ 합본
+python3 scripts/check_contrast.py   # 글자·바탕 대비 검사
+python3 scripts/brand.py "#EB4766"  # 대표색 하나로 brand 열 단계 만들기
+```
 
 ## 뼈대와 살
 
