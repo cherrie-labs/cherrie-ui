@@ -7,3 +7,16 @@
 .ui-overflow__panel-list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); }
 /* 실측은 문서 흐름 밖에서 한다. 보이는 항목을 잠깐 늘려 놓지 않는다. */
 .ui-overflow__measure { position: fixed; left: -10000px; top: 0; display: flex; width: max-content; visibility: hidden; pointer-events: none; }
+/* +N 단추: 표식 줄 안의 조작 요소다. 단추 크기(32px)가 아니라 옆 항목의 높이·모서리를 따르고,
+   바탕 없이 테두리로만 누를 수 있음을 알린다. 항목이 태그면 22px·모서리 4, 아바타면 아바타 높이다 */
+.ui-overflow .ui-overflow__more {
+  --_h: auto;
+  align-self: stretch; min-height: 22px; height: auto; padding: 0 var(--space-8);
+  border: 1px solid var(--border-strong); border-radius: var(--radius-xs); background: transparent;
+  color: var(--text-2); font: 500 12px/16px var(--font-sans); font-variant-numeric: tabular-nums;
+}
+.ui-overflow .ui-overflow__more:hover { background: var(--surface-hover); border-color: var(--border-hover); color: var(--text); }
+.ui-overflow .ui-overflow__more[aria-expanded="true"] { background: var(--surface-hover); border-color: var(--border-hover); color: var(--text); }
+/* 항목이 아바타(원)면 +N 도 원이다 — 높이와 같은 폭, 모서리 끝까지 */
+.ui-overflow:has(.ui-overflow__item.ui-avatar, .ui-overflow__item .ui-avatar) .ui-overflow__more { --_s: 32px; align-self: center; width: var(--_s); height: var(--_s); min-height: 0; padding: 0; border-radius: var(--radius-full); justify-content: center; }
+.ui-overflow:has(.ui-avatar--sm) .ui-overflow__more { --_s: 24px; font-size: 11px; }
