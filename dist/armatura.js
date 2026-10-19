@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format": 4, "namespace": "Armatura", "components": [{"name": "Catalog"}, {"name": "Icon"}, {"name": "Typography"}, {"name": "Accordion"}, {"name": "AppShell"}, {"name": "AspectRatio"}, {"name": "Card"}, {"name": "Cluster"}, {"name": "Container"}, {"name": "Divider"}, {"name": "FormLayout"}, {"name": "Grid"}, {"name": "Link"}, {"name": "ScrollArea"}, {"name": "Section"}, {"name": "Stack"}, {"name": "Table"}, {"name": "Tabs"}, {"name": "Breadcrumb"}, {"name": "MobileNav"}, {"name": "Pagination"}, {"name": "SidebarNav"}, {"name": "Stepper"}, {"name": "TopNav"}, {"name": "Button"}, {"name": "ButtonGroup"}, {"name": "SegmentedControl"}, {"name": "ToggleButton"}, {"name": "ToggleGroup"}, {"name": "Toolbar"}, {"name": "Calendar"}, {"name": "Checkbox"}, {"name": "Combobox"}, {"name": "Composer"}, {"name": "DateInput"}, {"name": "DateRangeInput"}, {"name": "DateTimeInput"}, {"name": "FileUpload"}, {"name": "MultiSelect"}, {"name": "NumberInput"}, {"name": "OtpInput"}, {"name": "Radio"}, {"name": "Select"}, {"name": "SelectableCard"}, {"name": "Slider"}, {"name": "Switch"}, {"name": "TagInput"}, {"name": "TextField"}, {"name": "TimeInput"}, {"name": "Alert"}, {"name": "Badge"}, {"name": "Banner"}, {"name": "EmptyState"}, {"name": "InlineConfirm"}, {"name": "Progress"}, {"name": "Skeleton"}, {"name": "Spinner"}, {"name": "StatusDot"}, {"name": "Tag"}, {"name": "Toast"}, {"name": "BottomSheet"}, {"name": "ChatPanel"}, {"name": "CommandPalette"}, {"name": "ContextMenu"}, {"name": "Dialog"}, {"name": "Drawer"}, {"name": "HoverCard"}, {"name": "Menu"}, {"name": "Popover"}, {"name": "Tooltip"}, {"name": "Chart"}, {"name": "DataTable"}, {"name": "FilterBar"}, {"name": "List"}, {"name": "MetadataList"}, {"name": "OverflowList"}, {"name": "Stat"}, {"name": "StatusBar"}, {"name": "Timeline"}, {"name": "Timer"}, {"name": "Timestamp"}, {"name": "TreeList"}, {"name": "Blockquote"}, {"name": "Chat"}, {"name": "CodeBlock"}, {"name": "Diagram"}, {"name": "Heading"}, {"name": "Kbd"}, {"name": "Markdown"}, {"name": "Mermaid"}, {"name": "Text"}, {"name": "Avatar"}, {"name": "TemplateAuth"}, {"name": "TemplateDashboard"}, {"name": "TemplateEmpty"}, {"name": "TemplateError"}, {"name": "TemplateForm"}, {"name": "TemplateListDetail"}, {"name": "TemplateSettings"}]} */
+/* @ds-bundle: {"format": 4, "namespace": "Armatura", "components": [{"name": "Catalog"}, {"name": "Icon"}, {"name": "Typography"}, {"name": "Accordion"}, {"name": "AppShell"}, {"name": "AspectRatio"}, {"name": "Card"}, {"name": "Cluster"}, {"name": "Container"}, {"name": "Divider"}, {"name": "FormLayout"}, {"name": "Grid"}, {"name": "Link"}, {"name": "ScrollArea"}, {"name": "Section"}, {"name": "Stack"}, {"name": "Table"}, {"name": "Tabs"}, {"name": "Breadcrumb"}, {"name": "MobileNav"}, {"name": "Pagination"}, {"name": "SidebarNav"}, {"name": "Stepper"}, {"name": "TopNav"}, {"name": "Button"}, {"name": "ButtonGroup"}, {"name": "SegmentedControl"}, {"name": "ToggleButton"}, {"name": "ToggleGroup"}, {"name": "Toolbar"}, {"name": "Calendar"}, {"name": "Checkbox"}, {"name": "Combobox"}, {"name": "Composer"}, {"name": "DateInput"}, {"name": "DateRangeInput"}, {"name": "DateTimeInput"}, {"name": "FileUpload"}, {"name": "MultiSelect"}, {"name": "NumberInput"}, {"name": "OtpInput"}, {"name": "Radio"}, {"name": "Select"}, {"name": "SelectableCard"}, {"name": "Slider"}, {"name": "Switch"}, {"name": "TagInput"}, {"name": "TextField"}, {"name": "TimeInput"}, {"name": "Alert"}, {"name": "Badge"}, {"name": "Banner"}, {"name": "EmptyState"}, {"name": "InlineConfirm"}, {"name": "Progress"}, {"name": "Skeleton"}, {"name": "Spinner"}, {"name": "StatusDot"}, {"name": "Tag"}, {"name": "Toast"}, {"name": "BottomSheet"}, {"name": "ChatPanel"}, {"name": "CommandPalette"}, {"name": "ContextMenu"}, {"name": "Dialog"}, {"name": "Drawer"}, {"name": "HoverCard"}, {"name": "Menu"}, {"name": "Popover"}, {"name": "Tooltip"}, {"name": "Chart"}, {"name": "DataTable"}, {"name": "FilterBar"}, {"name": "List"}, {"name": "MetadataList"}, {"name": "OverflowList"}, {"name": "RowList"}, {"name": "Stat"}, {"name": "StatusBar"}, {"name": "Timeline"}, {"name": "Timer"}, {"name": "Timestamp"}, {"name": "TreeList"}, {"name": "Blockquote"}, {"name": "Chat"}, {"name": "CodeBlock"}, {"name": "Diagram"}, {"name": "Heading"}, {"name": "Kbd"}, {"name": "Markdown"}, {"name": "Mermaid"}, {"name": "Text"}, {"name": "Avatar"}, {"name": "TemplateAuth"}, {"name": "TemplateDashboard"}, {"name": "TemplateEmpty"}, {"name": "TemplateError"}, {"name": "TemplateForm"}, {"name": "TemplateListDetail"}, {"name": "TemplateSettings"}]} */
 /* Armatura — 컴포넌트 행동. src/js 에서 만든다 — 이 파일을 고치지 않는다. */
 /* ── 00-core.js ── */
 /* Armatura 코어 — 행동 등록, 자동 연결, 움직임 도우미.
@@ -9126,6 +9126,37 @@ window.Armatura = Armatura;
     open: function (idOrEl) { var a = get(idOrEl); if (a) a.open(); },
     close: function (idOrEl) { var a = get(idOrEl); if (a) a.close(); }
   };
+})();
+
+/* ── row-list.js ── */
+/* RowList — 행 전체가 눌린다. 행 안의 링크·단추는 행보다 먼저 받는다.
+   마크업: <div class="ui-row-list" data-ui="row-list"> … <li class="ui-row-list__row" role="button" tabindex="0" data-key="…">
+   행을 누르거나 Enter·Space 를 누르면 ui-row-list:open {key, row} 이 난다. 이동하는 행은 a.ui-row-list__row 로 쓴다. */
+(function () {
+  Armatura.register("row-list", function (root) {
+    function fire(row) {
+      root.dispatchEvent(new CustomEvent("ui-row-list:open", { bubbles: true, detail: { key: row.getAttribute("data-key"), row: row } }));
+    }
+    function inner(e, row) {
+      var t = e.target.closest && e.target.closest("a, button, input, select, textarea, [role='button']");
+      return t && t !== row && row.contains(t);
+    }
+    function onClick(e) {
+      var row = e.target.closest && e.target.closest('.ui-row-list__row[role="button"]');
+      if (!row || !root.contains(row) || inner(e, row)) return;
+      fire(row);
+    }
+    function onKey(e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      var row = e.target.closest && e.target.closest('.ui-row-list__row[role="button"]');
+      if (!row || e.target !== row) return;
+      e.preventDefault();
+      fire(row);
+    }
+    root.addEventListener("click", onClick);
+    root.addEventListener("keydown", onKey);
+    return function cleanup() { root.removeEventListener("click", onClick); root.removeEventListener("keydown", onKey); };
+  });
 })();
 
 /* ── scroll-area.js ── */

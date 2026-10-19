@@ -1036,6 +1036,17 @@
     "js": [],
     "icons": []
   },
+  "RowList": {
+    "css": [
+      "00-base.css",
+      "link.css",
+      "row-list.css"
+    ],
+    "js": [
+      "row-list.js"
+    ],
+    "icons": []
+  },
   "ScrollArea": {
     "css": [
       "00-base.css",
