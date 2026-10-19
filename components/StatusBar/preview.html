@@ -1,0 +1,49 @@
+<!-- @dsCard group="Data" height=460 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<title>StatusBar — preview</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  body { margin: 0; padding: var(--space-16); background: var(--bg); }
+  .pv-stack { display: grid; gap: var(--space-32); max-width: 640px; }
+  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-12); }
+  .pv-rows { display: grid; gap: var(--space-16); }
+  .pv-row { display: grid; grid-template-columns: 120px minmax(0, 1fr); align-items: center; gap: var(--space-16); font: 400 14px/20px var(--font-sans); color: var(--text); }
+</style>
+</head>
+<body class="ui-root">
+<div class="pv-stack">
+  <section>
+    <div class="pv-cap">화면 맨 위 — 큰 막대와 범례</div>
+    <div class="ui-status-bar ui-status-bar--lg" role="img" aria-label="완료 199, 진행 59, 막힘 29, 시작 전 27">
+      <i class="ui-status-bar__seg ui-status-bar__seg--success" style="--_n:199"></i>
+      <i class="ui-status-bar__seg ui-status-bar__seg--info" style="--_n:59"></i>
+      <i class="ui-status-bar__seg ui-status-bar__seg--danger" style="--_n:29"></i>
+      <i class="ui-status-bar__seg" style="--_n:27"></i>
+    </div>
+    <ul class="ui-status-bar__legend">
+      <li class="ui-status-bar__key ui-status-bar__key--success">완료 <span class="ui-status-bar__n">199</span></li>
+      <li class="ui-status-bar__key ui-status-bar__key--info">진행 <span class="ui-status-bar__n">59</span></li>
+      <li class="ui-status-bar__key ui-status-bar__key--danger">막힘 <span class="ui-status-bar__n">29</span></li>
+      <li class="ui-status-bar__key">시작 전 <span class="ui-status-bar__n">27</span></li>
+    </ul>
+  </section>
+  <section>
+    <div class="pv-cap">표의 진행 열 — 막대 + 완료 / 전체</div>
+    <div class="pv-rows">
+      <div class="pv-row"><span>검색 규칙</span>
+        <div class="ui-status-bar-field"><div class="ui-status-bar" role="img" aria-label="6개 중 완료 3, 진행 3"><i class="ui-status-bar__seg ui-status-bar__seg--success" style="--_n:3"></i><i class="ui-status-bar__seg ui-status-bar__seg--info" style="--_n:3"></i></div><span class="ui-status-bar-field__value">3 / 6</span></div></div>
+      <div class="pv-row"><span>콘솔 조치 정의</span>
+        <div class="ui-status-bar-field"><div class="ui-status-bar" role="img" aria-label="8개 중 완료 5, 진행 1, 막힘 1, 시작 전 1"><i class="ui-status-bar__seg ui-status-bar__seg--success" style="--_n:5"></i><i class="ui-status-bar__seg ui-status-bar__seg--info" style="--_n:1"></i><i class="ui-status-bar__seg ui-status-bar__seg--danger" style="--_n:1"></i><i class="ui-status-bar__seg" style="--_n:1"></i></div><span class="ui-status-bar-field__value">5 / 8</span></div></div>
+      <div class="pv-row"><span>인증 회원 관리</span>
+        <div class="ui-status-bar-field"><div class="ui-status-bar" role="img" aria-label="9개 중 막힘 2, 시작 전 7"><i class="ui-status-bar__seg ui-status-bar__seg--danger" style="--_n:2"></i><i class="ui-status-bar__seg" style="--_n:7"></i></div><span class="ui-status-bar-field__value">0 / 9</span></div></div>
+      <div class="pv-row"><span>알림 정리</span>
+        <div class="ui-status-bar-field"><div class="ui-status-bar" role="img" aria-label="5개 중 완료 2, 대기 1, 범위 밖 2"><i class="ui-status-bar__seg ui-status-bar__seg--success" style="--_n:2"></i><i class="ui-status-bar__seg ui-status-bar__seg--warning" style="--_n:1"></i><i class="ui-status-bar__seg ui-status-bar__seg--later" style="--_n:2"></i></div><span class="ui-status-bar-field__value">2 / 5</span></div></div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

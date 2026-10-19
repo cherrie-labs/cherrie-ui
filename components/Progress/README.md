@@ -26,7 +26,7 @@
 </ol>
 ```
 
-- 크기: 기본 8px, `ui-progress--sm` 4px. 상태: `--success` · `--warning` · `--danger`.
+- 크기: 기본 6px, `ui-progress--sm` 4px. 채움 색은 `accent`(잉크)다. 상태가 둘 이상으로 갈리면 `StatusBar`를 쓴다. 상태: `--success` · `--warning` · `--danger`.
 - 채움 값은 `--_v`(0~1)다. 소비자가 `aria-valuenow`와 함께 바꾼다.
 - 단계 막대는 칸마다 `data-state="done"`(꽉 참)·`"current"`(반)·없음(빔)이다.
 

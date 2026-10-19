@@ -29,7 +29,7 @@
 
 - 부분: `ui-card__head` · `ui-card__title` · `ui-card__meta` · `ui-card__body` · `ui-card__foot`.
 - 선택된 눌리는 카드는 `aria-current="true"`(또는 `aria-selected="true"`)로 건다.
-- 평소 면은 그림자 없이 `border`로 가른다. 눌리는 카드만 hover에서 테두리가 `border-strong`으로 바뀌고 `shadow-sm`이 붙는다.
+- 평소 면은 그림자 없이 `border`로 가른다. 눌리는 카드만 hover에서 테두리가 `border-strong`으로 바뀐다. 그림자는 붙지 않는다. 선택된 카드(`aria-current`·`aria-selected`)는 `accent` 테두리가 2px로 굵어지고 바탕은 그대로다.
 
 ## 소비자가 주는 것
 

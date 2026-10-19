@@ -7,7 +7,12 @@
 .ui-tag__remove { display: grid; place-items: center; width: 16px; height: 16px; margin-right: -4px; padding: 0; border: 0; border-radius: var(--radius-xs); background: transparent; color: var(--text-3); cursor: pointer; }
 .ui-tag__remove:hover { background: var(--surface-hover); color: var(--text); }
 .ui-tag__remove svg { width: 12px; height: 12px; }
-.ui-tag--filter { height: 32px; padding: 0 var(--space-12); border-radius: var(--radius-full); border-color: var(--border-strong); font-size: 13px; cursor: pointer; }
+.ui-tag--filter { height: var(--control-xs); padding: 0 var(--space-12); border-radius: var(--radius-full); border-color: var(--border-strong); background: transparent; cursor: pointer; transition: background-color var(--duration-quick) var(--ease-smooth-out), color var(--duration-quick) var(--ease-smooth-out); }
 .ui-tag--filter:hover { background: var(--surface-hover); }
-.ui-tag--filter[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-text); }
+/* 눌린 칩은 잉크로 채운다 — 화면에서 「지금 고른 것」만 검은 덩어리가 된다 */
+.ui-tag--filter[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--text-on-accent); font-weight: 600; }
+.ui-tag--filter:active { translate: 0 1px; }
+.ui-tag--filter:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.ui-tag__n { font-family: var(--font-mono); font-weight: 500; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.ui-tag--filter[aria-pressed="true"] .ui-tag__n { color: inherit; opacity: 0.72; }
 .ui-tag-group { display: flex; flex-wrap: wrap; gap: var(--space-8); }

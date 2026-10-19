@@ -23,7 +23,8 @@
 ```
 
 - `ui-tag-group`은 여러 태그를 `space-8` 간격으로 감싼다.
-- 필터 칩은 `radius-full`에 높이 32px이고, 선택되면 `accent-soft` 바탕에 `accent` 테두리가 된다.
+- 필터 칩은 `radius-full`에 높이 `control-xs`(28px)이고, 선택되면 `accent`(잉크)로 채워지고 글자는 `text-on-accent`다. 화면에서 검은 덩어리가 「지금 고른 것」 하나가 되도록 한다.
+- 칩 안의 건수는 `<span class="ui-tag__n">`(모노)다. 화면 코드가 데이터에서 센 값이다.
 
 ## 소비자가 주는 것
 

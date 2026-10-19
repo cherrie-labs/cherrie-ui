@@ -1074,6 +1074,14 @@
       "arrow-up"
     ]
   },
+  "StatusBar": {
+    "css": [
+      "00-base.css",
+      "status-bar.css"
+    ],
+    "js": [],
+    "icons": []
+  },
   "StatusDot": {
     "css": [
       "00-base.css",

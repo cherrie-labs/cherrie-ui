@@ -1,8 +1,8 @@
 /* Progress */
 .ui-progress {
-  --_h: 8px;
+  --_h: 6px;
   --_v: 0;
-  --_c: var(--key);
+  --_c: var(--accent);
   position: relative; display: block; width: 100%; height: var(--_h); overflow: hidden;
   border-radius: var(--radius-full); background: var(--surface-sunken);
 }
@@ -39,7 +39,7 @@
   border-radius: var(--radius-full); background: var(--surface-sunken);
 }
 .ui-progress-steps__step::after {
-  content: ""; position: absolute; inset: 0; background: var(--key);
+  content: ""; position: absolute; inset: 0; background: var(--accent);
   transform-origin: left center; transform: scaleX(var(--_f));
   transition: transform var(--duration-slow) var(--ease-smooth-out);
 }

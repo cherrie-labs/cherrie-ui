@@ -31,6 +31,8 @@ def pairs():
         for bg in (f"{s}-soft", "surface", "bg"):
             yield f"{s}-text", bg, 4.5
         yield s, "surface", 3
+        for bg in ("surface", "bg"):
+            yield f"{s}-fill", bg, 3  # StatusBar 칸
     for fg in ("code-text", "code-comment", "code-keyword", "code-string", "code-number", "code-function", "code-type"):
         for bg in ("code-bg", "code-line-highlight", "code-added-bg", "code-removed-bg"):
             yield fg, bg, 4.5

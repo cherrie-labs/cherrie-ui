@@ -26,7 +26,7 @@
 ```
 
 - 변형: `ui-btn--primary` · `ui-btn--key` · `ui-btn--secondary` · `ui-btn--ghost` · `ui-btn--danger`.
-- 크기: `ui-btn--sm`(`control-sm`) · 기본(`control-md`) · `ui-btn--lg`(`control-lg`). 손가락으로 누르는 화면의 주 동작은 `ui-btn--lg`다.
+- 크기: `ui-btn--xs`(`control-xs`, 알약·12px) · `ui-btn--sm`(`control-sm`) · 기본(`control-md`) · `ui-btn--lg`(`control-lg`). 조작 요소가 많은 업무용 대시보드의 화면 머리·카드·절 머리 단추는 `ui-btn--xs`다. 손가락으로 누르는 화면의 주 동작은 `ui-btn--lg`다.
 - `ui-btn--icon`은 글자 없는 정사각 단추, `ui-btn--block`은 한 줄을 다 채우는 단추다.
 - 단추 여럿은 `ui-btn-group`으로 묶는다. 간격은 `gap`이 준다.
 

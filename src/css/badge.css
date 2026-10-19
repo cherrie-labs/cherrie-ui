@@ -12,6 +12,11 @@
 .ui-badge--danger  { --_soft: var(--danger-soft);  --_ink: var(--danger-text);  --_dot: var(--danger); }
 .ui-badge--info    { --_soft: var(--info-soft);    --_ink: var(--info-text);    --_dot: var(--info); }
 .ui-badge--accent  { --_soft: var(--accent-soft);  --_ink: var(--accent-text);  --_dot: var(--accent); }
+/* 한 단계 남은 진행: 바탕 없이 테두리, 점은 속 빈 링 */
+.ui-badge--ring { background: transparent; box-shadow: inset 0 0 0 1px var(--_dot); }
+.ui-badge--ring .ui-badge__dot { background: transparent; box-shadow: inset 0 0 0 1.5px var(--_dot); }
+/* 이번 범위 밖: 중립 바탕에 빗금 점. 새 색을 만들지 않고 모양을 더한다 */
+.ui-badge--later .ui-badge__dot { background: repeating-linear-gradient(135deg, var(--text-3) 0 1.5px, transparent 1.5px 3px); box-shadow: inset 0 0 0 1px var(--text-3); }
 .ui-badge--count { border-radius: var(--radius-full); min-width: 20px; height: 20px; padding: 0 6px; justify-content: center; background: var(--key-solid); color: var(--text-on-key); font-variant-numeric: tabular-nums; }
 .ui-badge--count[data-pop], .ui-badge--count.is-popping { animation: ui-badge-pop var(--duration-very-slow) var(--ease-bounce) both; }
 @keyframes ui-badge-pop { from { opacity: 0; scale: 0; } }
