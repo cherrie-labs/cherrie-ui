@@ -1072,6 +1072,16 @@
     "js": [],
     "icons": []
   },
+  "SectionSummary": {
+    "css": [
+      "00-base.css",
+      "list.css",
+      "section-summary.css",
+      "section.css"
+    ],
+    "js": [],
+    "icons": []
+  },
   "SegmentedControl": {
     "css": [
       "00-base.css",

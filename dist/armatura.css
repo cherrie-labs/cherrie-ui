@@ -2641,6 +2641,43 @@ a.ui-list__row:hover, button.ui-list__row:hover, .ui-list__row[role="option"]:ho
   100% { border-inline-start-color: var(--border-strong); border-inline-end-color: transparent; }
 }
 
+/* ── section-summary.css ── */
+/* SectionSummary — 이 화면의 절(ui-section)마다 몇 건인지 보이고, 누르면 그 절로 가는 목차 타일 줄.
+   타일은 <a href="#절id"> 라 이동은 브라우저가 한다. 상태 색은 라벨 앞 점 하나에만 켠다(옆줄 강조는 쓰지 않는다). */
+.ui-section-summary__list {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 148px), 1fr)); gap: var(--space-12);
+  margin: 0; padding: 0; list-style: none;
+}
+.ui-section-summary__item {
+  --_c: var(--text-3);
+  display: grid; align-content: start; gap: var(--space-4); height: 100%; padding: var(--space-12) var(--space-16);
+  border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface);
+  color: var(--text); text-decoration: none; cursor: pointer;
+  transition: border-color var(--duration-quick) var(--ease-smooth-out);
+}
+.ui-section-summary__item:hover { border-color: var(--border-strong); }
+.ui-section-summary__item:active { background: var(--surface-pressed); }
+.ui-section-summary__item:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+/* 지금 보고 있는 절(제품이 aria-current 를 단다) */
+.ui-section-summary__item[aria-current="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.ui-section-summary__count { font: 500 24px/32px var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--text); }
+.ui-section-summary__label { display: flex; align-items: flex-start; gap: var(--space-8); min-width: 0; font: 400 14px/20px var(--font-sans); color: var(--text-2); }
+.ui-section-summary__label::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: 6px; border-radius: var(--radius-full); background: var(--_c); } /* 두 줄이 돼도 첫 줄 가운데 */
+.ui-section-summary__item--danger { --_c: var(--danger); }
+.ui-section-summary__item--warning { --_c: var(--warning); }
+.ui-section-summary__item--info { --_c: var(--info); }
+.ui-section-summary__item--success { --_c: var(--success); }
+/* 0건: 숫자를 흐리고 점을 속 빈 점으로. 볼 것이 있는 타일만 눈에 띈다 */
+.ui-section-summary__item--empty .ui-section-summary__count { color: var(--text-3); }
+.ui-section-summary__item--empty .ui-section-summary__label::before { background: transparent; box-shadow: inset 0 0 0 1.5px var(--_c); }
+
+/* 타일을 눌러 절로 갈 때 미끄러지게(움직임 줄이기면 바로 간다). 스크롤 상자는 문서 또는 AppShell 본문이다 */
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.ui-section-summary), .ui-app-shell__main:has(.ui-section-summary) { scroll-behavior: smooth; }
+}
+/* 도착한 절의 제목이 화면 맨 위에 붙거나 상단 막대에 가리지 않게 */
+.ui-section[id] { scroll-margin-top: var(--space-24); }
+
 /* ── section.css ── */
 /* Section */
 .ui-section { display: grid; gap: var(--space-16); }
