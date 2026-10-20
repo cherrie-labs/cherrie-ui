@@ -19,6 +19,7 @@
 | 테마 | 라이트·다크. 글자와 바탕의 대비는 `check_contrast.py`가 모든 쌍을 검사한다 |
 | 의존 | 없다. HTML 마크업 + `ui-` 클래스 + 프레임워크 없는 스크립트 하나 |
 | 쓰는 법 | 설치하지 않고 **복사해 가서 내 것으로 만든다**(shadcn 방식) |
+| 브라우저 | 최신 Chrome·Edge·Safari·Firefox(데스크톱·모바일). 오래된 브라우저는 지원하지 않고 폴리필도 두지 않는다 |
 
 ## 빨리 시작하기
 
@@ -36,6 +37,24 @@
 - 한 파일로 가져가려면 `dist/armatura.css`(토큰 포함)·`dist/armatura.js`를 쓴다. 필요한 컴포넌트만 고르려면 `python3 scripts/build_dist.py --pick Button,Badge,Table -o <폴더>`다(의존까지 함께 담는다).
 - 컴포넌트마다 `components/<이름>/README.md`(언제 쓰나·마크업·하지 말 것)와 `preview.html`(그대로 옮겨 쓰는 예시)이 있다.
 - 새 화면은 가장 가까운 견본 `components/Template*/`에서 시작한다. 다른 프로젝트에 붙이는 절차는 [`USING.md`](USING.md)다.
+
+## 브라우저와 플랫폼 기능
+
+웹(데스크톱·모바일 브라우저)만을 위한 시스템이다. 대상은 각 브라우저의 최신 판이고, 기준선은 **Safari 26**이다. **HTML·CSS가 할 수 있는 일은 스크립트로 하지 않는다.** 스크립트는 HTML·CSS에 없는 행동(키보드 이동, 검색·필터, 끌기, 표·차트·달력 그리기, 한국어 오류 문장)만 맡는다.
+
+| 하는 일 | 쓰는 기능 | 컴포넌트 |
+| --- | --- | --- |
+| 화면을 막는 층, 뒤 문서 비활성, 포커스 가두기·복귀, Esc | `<dialog>` + `showModal()`, `::backdrop`, `html:has(dialog:modal)` 스크롤 잠금 | Dialog, Drawer, BottomSheet, CommandPalette, MobileNav 메뉴 |
+| 떠 있는 상자, 바깥 누르기·Esc로 닫기 | `popover` 속성(`popovertarget`, `auto`·`manual`) | Popover, Menu, ContextMenu, HoverCard, OverflowList, 목록 상자, 날짜·시각 상자 |
+| 기준 요소에 붙이기, 자리가 없으면 뒤집기 | CSS anchor positioning(`anchor-name`, `position-anchor`, `position-area`, `position-try-fallbacks`, `anchor-size()`) | 위와 같음 |
+| 열림·닫힘 움직임 | `@starting-style`, `transition-behavior: allow-discrete`(`display`·`overlay`) | 떠 있는 층 전부 |
+| 접고 펴기, 하나만 열기 | `<details name>`, `::details-content` | Accordion |
+| 스크롤 가장자리 표시 | scroll-driven animation(`animation-timeline: scroll()`) | ScrollArea |
+| 부모 상태에 따른 모양, 폭에 따른 배치 | `:has()`, 컨테이너 쿼리(`@container`) | 곳곳 |
+
+- 최상위 층(top layer)에 뜨는 상자는 부모의 `overflow`·`z-index`에 잘리거나 가려지지 않는다. z-index 싸움을 하지 않는다.
+- 모달이 열린 동안 바깥은 브라우저가 비활성으로 만든다. 그 위에 떠야 하는 토스트는 맨 위 모달 안으로 옮겨 단다(`Armatura.modal.top()`).
+- 한 브라우저만 아직 모르는 기능은 폴리필 대신 작게 물러선다. CSS anchor positioning을 모르면 열 때 한 번 좌표로 두고, `animation-timeline`을 모르면 ScrollArea가 스크롤을 지켜 속성을 단다.
 
 ## 저장소 지도
 

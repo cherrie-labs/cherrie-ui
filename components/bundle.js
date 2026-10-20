@@ -74,20 +74,6 @@ var Armatura = (function () {
 
   var FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
 
-  /* 열린 층 안에서만 Tab 이 돈다. 돌려준 함수를 부르면 풀린다. */
-  function trapFocus(container) {
-    function onKey(e) {
-      if (e.key !== "Tab") return;
-      var items = container.querySelectorAll(FOCUSABLE);
-      if (!items.length) return;
-      var first = items[0], last = items[items.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-    }
-    container.addEventListener("keydown", onKey);
-    return function () { container.removeEventListener("keydown", onKey); };
-  }
-
   /* 모달 층 — <dialog> 의 showModal() 을 쓴다. 최상위 층·바깥 비활성·Tab 가두기·Esc·연 요소로 포커스 복귀는 브라우저가 한다.
      여기서는 나가는 움직임과 막 누르기만 더한다. 층 요소 자체가 화면을 덮는 막이고 패널은 그 안에 있다. */
   var modals = []; // 열린 모달, 아래부터(최상위 층의 쌓임 순서)
@@ -176,7 +162,7 @@ var Armatura = (function () {
     register: register,
     init: init,
     motion: { leave: leave, replay: replay, reduced: reducedMotion },
-    focus: { trap: trapFocus, selector: FOCUSABLE },
+    focus: { selector: FOCUSABLE },
     modal: { open: modalOpen, close: modalClose, bind: modalBind, top: modalTop },
     float: { to: floatTo, show: show, hide: hide, isOpen: isShown },
     byId: byId
