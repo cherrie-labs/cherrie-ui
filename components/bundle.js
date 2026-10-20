@@ -88,6 +88,44 @@ var Armatura = (function () {
     return function () { container.removeEventListener("keydown", onKey); };
   }
 
+  /* 모달 층 — <dialog> 의 showModal() 을 쓴다. 최상위 층·바깥 비활성·Tab 가두기·Esc·연 요소로 포커스 복귀는 브라우저가 한다.
+     여기서는 나가는 움직임과 막 누르기만 더한다. 층 요소 자체가 화면을 덮는 막이고 패널은 그 안에 있다. */
+  var modals = []; // 열린 모달, 아래부터(최상위 층의 쌓임 순서)
+  function modalOpen(dlg) {
+    if (!dlg || dlg.open) return false;
+    dlg.removeAttribute("data-state");
+    dlg.showModal();
+    modals.push(dlg);
+    dlg.addEventListener("close", function off() {
+      dlg.removeEventListener("close", off);
+      var i = modals.indexOf(dlg);
+      if (i >= 0) modals.splice(i, 1);
+    });
+    return true;
+  }
+  /* 맨 위 모달. 모달이 열린 동안 그 바깥은 비활성이므로, 그 위에 떠야 하는 것(토스트)은 이 안으로 옮겨 단다 */
+  function modalTop() { return modals[modals.length - 1] || null; }
+  function modalClose(dlg, done) {
+    if (!dlg || !dlg.open || dlg.getAttribute("data-state") === "closing") return false;
+    leave(dlg, function () { if (dlg.open) dlg.close(); done && done(); });
+    return true;
+  }
+  /* request() 는 닫아 달라는 요청(Esc·막 누르기)이 올 때 불린다. 막은 누르기와 떼기가 둘 다 막 위여야 한다(글자 끌어 고르기 보호). */
+  function modalBind(dlg, request) {
+    var downOnBackdrop = false;
+    function onCancel(e) { e.preventDefault(); request(e); }
+    function onDown(e) { downOnBackdrop = e.target === dlg; }
+    function onClick(e) { if (downOnBackdrop && e.target === dlg) request(e); downOnBackdrop = false; }
+    dlg.addEventListener("cancel", onCancel);
+    dlg.addEventListener("pointerdown", onDown);
+    dlg.addEventListener("click", onClick);
+    return function () {
+      dlg.removeEventListener("cancel", onCancel);
+      dlg.removeEventListener("pointerdown", onDown);
+      dlg.removeEventListener("click", onClick);
+    };
+  }
+
   function byId(idOrEl) {
     return typeof idOrEl === "string" ? document.getElementById(idOrEl) : idOrEl;
   }
@@ -110,6 +148,7 @@ var Armatura = (function () {
     init: init,
     motion: { leave: leave, replay: replay, reduced: reducedMotion },
     focus: { trap: trapFocus, selector: FOCUSABLE },
+    modal: { open: modalOpen, close: modalClose, bind: modalBind, top: modalTop },
     byId: byId
   };
 })();
@@ -1093,19 +1132,15 @@ window.Armatura = Armatura;
 
 /* ── bottom-sheet.js ── */
 /* BottomSheet — 휴대폰 아래에서 올라오는 시트. 높이 단계(half·full), 끌어 내려 닫기, 본문 스크롤과 끌기 구분.
-   마크업: <div class="ui-bottom-sheet" id="id" data-ui="bottom-sheet" data-snap="half" hidden>
-             <section class="ui-bottom-sheet__panel" aria-labelledby="…"> 손잡이(button.__grabber) · __head · __body </section></div>
+   마크업: <dialog class="ui-bottom-sheet" id="id" data-ui="bottom-sheet" data-snap="half" aria-labelledby="…">
+             <section class="ui-bottom-sheet__panel"> 손잡이(button.__grabber) · __head · __body </section></dialog>
+   <dialog> 의 showModal() 로 열린다. 바깥 비활성·포커스 가두기·연 요소로 복귀는 브라우저가 한다.
    여는 단추 data-ui-open="id", 닫는 단추 data-ui-close. ui-bottom-sheet--adaptive 는 768px 이상에서 가운데 상자로 보인다. */
 (function () {
-  var stack = [];
-  var state = new WeakMap(); // root -> { release, opener, api }
-  var locked = 0, prevOverflow = "";
   var TOP_GAP = 32;          // CSS 의 --space-32 (full 일 때 위에 남는 틈)
   var DRAG_START = 6;
 
   function isSheet(el) { return !!el && el.nodeType === 1 && /(^|\s)bottom-sheet(\s|$)/.test(el.getAttribute("data-ui") || ""); }
-  function lock() { if (locked++ === 0) { prevOverflow = document.body.style.overflow; document.body.style.overflow = "hidden"; } }
-  function unlock() { if (--locked === 0) document.body.style.overflow = prevOverflow; }
   function modalMode(root) {
     return root.classList.contains("ui-bottom-sheet--adaptive") && window.matchMedia("(min-width: 768px)").matches;
   }
@@ -1115,15 +1150,12 @@ window.Armatura = Armatura;
     var panel = root.querySelector(".ui-bottom-sheet__panel");
     var body = root.querySelector(".ui-bottom-sheet__body");
     var grabber = root.querySelector(".ui-bottom-sheet__grabber");
-    if (!panel) return null;
+    if (root.tagName !== "DIALOG" || !panel) return null;
     var isOpen = false;
     var drag = null;       // 진행 중인 포인터 제스처
     var swallowClick = false;
     var dismissible = root.getAttribute("data-dismissible") !== "false";
 
-    root.hidden = true;
-    panel.setAttribute("role", "dialog");
-    panel.setAttribute("aria-modal", "true");
     if (!panel.hasAttribute("tabindex")) panel.tabIndex = -1;
     if (grabber) {
       grabber.setAttribute("type", "button");
@@ -1220,7 +1252,6 @@ window.Armatura = Armatura;
 
     /* ---- 열고 닫기 ---- */
     function onRootClick(e) {
-      if (e.target === root) { close(true); return; }
       var c = e.target.closest && e.target.closest("[data-ui-close]");
       if (c && root.contains(c) && c.closest('[data-ui~="bottom-sheet"]') === root) close(true);
     }
@@ -1229,41 +1260,35 @@ window.Armatura = Armatura;
     function open() {
       if (isOpen) return;
       isOpen = true;
-      stack.push(root);
-      var st = { opener: document.activeElement, release: null };
-      state.set(root, st);
-      root.removeAttribute("data-state");
       root.removeAttribute("data-dragging");
-      root.hidden = false;
+      Armatura.modal.open(root);
       applySnap();
-      lock();
       updateTop();
-      st.release = Armatura.focus.trap(panel);
       var first = panel.querySelector("[data-autofocus],[autofocus]") ||
         (body && body.querySelector(Armatura.focus.selector)) || panel;
       first.focus({ preventScroll: true });
       dispatch(root, "open");
     }
-    function close(returnFocus) {
+    function close() {
       if (!isOpen) return;
-      isOpen = false;
       drag = null;
-      var st = state.get(root);
-      state.delete(root);
-      stack.splice(stack.indexOf(root), 1);
-      if (st && st.release) st.release();
       root.removeAttribute("data-dragging");
-      Armatura.motion.leave(root, function () {
-        if (isOpen) return;
-        root.hidden = true;
-        dispatch(root, "close");
-      });
-      unlock();
-      var back = st && st.opener;
-      if (returnFocus !== false && back && back.focus && document.contains(back)) back.focus();
+      Armatura.modal.close(root);
+    }
+    /* 닫힘의 끝. Esc 를 거푸 눌러 움직임 없이 바로 닫혀도 여기로 온다 */
+    function onClose() {
+      isOpen = false;
+      dispatch(root, "close");
+    }
+    /* 닫을 수 없는 시트: Esc 를 브라우저보다 먼저 삼킨다(안에 뜬 팝오버가 있으면 그쪽이 Esc 를 받게 둔다) */
+    function onKey(e) {
+      if (e.key === "Escape" && !dismissible && !root.querySelector(":popover-open")) e.preventDefault();
     }
 
     root.addEventListener("click", onRootClick);
+    root.addEventListener("close", onClose);
+    root.addEventListener("keydown", onKey);
+    var unbind = Armatura.modal.bind(root, function () { if (dismissible) close(); });
     panel.addEventListener("pointerdown", onDown);
     panel.addEventListener("pointermove", onMove);
     panel.addEventListener("pointerup", onUp);
@@ -1274,13 +1299,16 @@ window.Armatura = Armatura;
     window.addEventListener("resize", onResize);
 
     var api = {
-      open: open, close: function () { close(true); },
+      open: open, close: close,
       snap: function (n) { if (n) setSnap(n); return snapName(); },
       isOpen: function () { return isOpen; }
     };
     inst.set(root, api);
     return function cleanup() {
+      unbind();
       root.removeEventListener("click", onRootClick);
+      root.removeEventListener("close", onClose);
+      root.removeEventListener("keydown", onKey);
       panel.removeEventListener("pointerdown", onDown);
       panel.removeEventListener("pointermove", onMove);
       panel.removeEventListener("pointerup", onUp);
@@ -1303,14 +1331,6 @@ window.Armatura = Armatura;
     if (!btn) return;
     var t = Armatura.byId(btn.getAttribute("data-ui-open"));
     if (isSheet(t)) { e.preventDefault(); var a = get(t); if (a) a.open(); }
-  });
-  document.addEventListener("keydown", function (e) {
-    if (e.key !== "Escape" || !stack.length) return;
-    var top = stack[stack.length - 1];
-    if (top.getAttribute("data-dismissible") === "false") return;
-    e.preventDefault();
-    var a = inst.get(top);
-    if (a) a.close();
   });
 
   Armatura.register("bottom-sheet", setup);
@@ -3463,15 +3483,15 @@ window.Armatura = Armatura;
 
 /* ── command-palette.js ── */
 /* CommandPalette — ⌘K / Ctrl+K 로 여는 검색 대화상자.
-   마크업: <div class="ui-command-palette" id="id" data-ui="command-palette" hidden>
-             <div class="ui-command-palette__panel"> 검색 칸(__search > input.__input) · 목록(div.__list) · 빈 상태(__empty) · 바닥 줄(__foot) </div></div>
+   마크업: <dialog class="ui-command-palette" id="id" data-ui="command-palette" aria-label="명령 팔레트">
+             <div class="ui-command-palette__panel"> 검색 칸(__search > input.__input) · 목록(div.__list) · 빈 상태(__empty) · 바닥 줄(__foot) </div></dialog>
+   <dialog> 의 showModal() 로 열린다. 바깥 비활성·포커스 가두기·연 요소로 복귀는 브라우저가 한다.
    여는 단추 data-ui-open="id". 항목은 Armatura.commandPalette.setItems(el, items) 로 준다. 실행하면 ui-command:run 이 오른다. */
 (function () {
   var inst = new WeakMap();   // overlay -> api
   var all = [];               // 등록된 팔레트(단축키 대상)
   var counter = 0;
   var openOne = null;         // 지금 열린 팔레트 api
-  var prevOverflow = "";
 
   function lc(s) { return String(s == null ? "" : s).toLowerCase(); }
   function el(tag, cls, text) {
@@ -3501,19 +3521,16 @@ window.Armatura = Armatura;
     var panel = root.querySelector(".ui-command-palette__panel");
     var input = root.querySelector(".ui-command-palette__input");
     var list = root.querySelector(".ui-command-palette__list");
-    if (!panel || !input || !list) return null;
+    if (root.tagName !== "DIALOG" || !panel || !input || !list) return null;
     var uid = "ui-cp" + (++counter);
     var emptyEl = root.querySelector(".ui-command-palette__empty");
     var crumb = root.querySelector(".ui-command-palette__crumb");
     var status = root.querySelector(".ui-command-palette__status");
     if (!status) { status = el("div", "ui-command-palette__status"); status.setAttribute("role", "status"); panel.appendChild(status); }
     var baseHolder = input.getAttribute("placeholder") || "";
-    var items = [], levels = [], rows = [], active = -1, isOpen = false, opener = null, release = null;
+    var items = [], levels = [], rows = [], active = -1, isOpen = false;
 
-    root.hidden = !isOpen;
-    panel.setAttribute("role", "dialog");
-    panel.setAttribute("aria-modal", "true");
-    if (!panel.hasAttribute("aria-label") && !panel.hasAttribute("aria-labelledby")) panel.setAttribute("aria-label", "명령 팔레트");
+    if (!root.hasAttribute("aria-label") && !root.hasAttribute("aria-labelledby")) root.setAttribute("aria-label", "명령 팔레트");
     list.id = list.id || uid + "-list";
     list.setAttribute("role", "listbox");
     input.setAttribute("role", "combobox");
@@ -3620,9 +3637,6 @@ window.Armatura = Armatura;
       else if (e.key === "Enter") { e.preventDefault(); if (rows[active]) run(rows[active].item); }
       else if (e.key === "Backspace" && input.value === "" && levels.length) { e.preventDefault(); back(); }
     }
-    function onDocKey(e) {
-      if (e.key === "Escape" && openOne === api) { e.preventDefault(); e.stopPropagation(); close(); }
-    }
     function onListClick(e) {
       var t = e.target.closest && e.target.closest(".ui-command-palette__item");
       for (var i = 0; t && i < rows.length; i++) if (rows[i].el === t) { run(rows[i].item); return; }
@@ -3631,40 +3645,28 @@ window.Armatura = Armatura;
       var t = e.target.closest && e.target.closest(".ui-command-palette__item");
       for (var i = 0; t && i < rows.length; i++) if (rows[i].el === t) { if (i !== active) setActive(i, false); return; }
     }
-    function onRootClick(e) { if (e.target === root) close(); }
     function onInput() { render(); }
 
     function open() {
       if (isOpen) return;
       if (openOne && openOne !== api) openOne.close();
       isOpen = true; openOne = api;
-      opener = document.activeElement;
       levels = []; input.value = ""; syncLevel(); render();
-      root.removeAttribute("data-state");
-      root.hidden = false;
+      Armatura.modal.open(root);
       input.setAttribute("aria-expanded", "true");
-      prevOverflow = document.body.style.overflow;
-      document.body.style.overflow = "hidden";
-      release = Armatura.focus.trap(panel);
-      document.addEventListener("keydown", onDocKey, true);
       input.focus();
       root.dispatchEvent(new CustomEvent("ui-command:open", { bubbles: true }));
     }
     function close() {
       if (!isOpen) return;
+      Armatura.modal.close(root);
+    }
+    /* 닫힘의 끝. Esc 를 거푸 눌러 움직임 없이 바로 닫혀도 여기로 온다 */
+    function onClose() {
       isOpen = false;
       if (openOne === api) openOne = null;
-      if (release) release();
-      release = null;
       input.setAttribute("aria-expanded", "false");
-      document.removeEventListener("keydown", onDocKey, true);
-      Armatura.motion.leave(root, function () {
-        if (isOpen) return;
-        root.hidden = true;
-        document.body.style.overflow = prevOverflow;
-        if (opener && opener.focus && document.contains(opener)) opener.focus();
-        root.dispatchEvent(new CustomEvent("ui-command:close", { bubbles: true }));
-      });
+      root.dispatchEvent(new CustomEvent("ui-command:close", { bubbles: true }));
     }
 
     input.addEventListener("input", onInput);
@@ -3672,7 +3674,8 @@ window.Armatura = Armatura;
     list.addEventListener("mousedown", function (e) { e.preventDefault(); });
     list.addEventListener("click", onListClick);
     list.addEventListener("pointermove", onListMove);
-    root.addEventListener("click", onRootClick);
+    root.addEventListener("close", onClose);
+    var unbind = Armatura.modal.bind(root, close);
 
     var api = {
       open: open, close: close, toggle: function () { isOpen ? close() : open(); },
@@ -3682,10 +3685,10 @@ window.Armatura = Armatura;
     inst.set(root, api);
     all.push(root);
     return function cleanup() {
-      document.removeEventListener("keydown", onDocKey, true);
+      unbind();
+      root.removeEventListener("close", onClose);
       input.removeEventListener("input", onInput);
       input.removeEventListener("keydown", onKey);
-      root.removeEventListener("click", onRootClick);
       all.splice(all.indexOf(root), 1);
       inst.delete(root);
     };
@@ -6743,114 +6746,79 @@ window.Armatura = Armatura;
 })();
 
 /* ── dialog.js ── */
-/* Dialog — 열기·닫기, 포커스 가두기, 연 요소로 복귀. */
+/* Dialog — <dialog class="ui-overlay"> 를 모달로 연다. 바깥 비활성·포커스 가두기·연 요소로 복귀·Esc 는 브라우저가 한다.
+   여는 단추 data-ui-open="id", 닫는 단추 data-ui-close, 막을 누르면 닫힌다. */
 (function () {
-  var states = new WeakMap(); // overlay -> { opener, release, onKey, onClick }
-  var stack = [];             // 열린 overlay (맨 뒤가 맨 위)
-
-  function dialogOf(overlay) { return overlay.querySelector(".ui-dialog") || overlay; }
-
-  function firstFocus(overlay) {
-    var dlg = dialogOf(overlay);
-    return dlg.querySelector("[data-autofocus],[autofocus]") ||
-      dlg.querySelector(Armatura.focus.selector) || dlg;
+  function isDialog(el) {
+    return !!el && el.tagName === "DIALOG" && el.classList.contains("ui-overlay") && !el.classList.contains("ui-overlay--drawer");
   }
 
-  function open(idOrEl, opener) {
-    var overlay = Armatura.byId(idOrEl);
-    if (!overlay || states.has(overlay)) return;
-    var dlg = dialogOf(overlay);
-    var state = { opener: opener || document.activeElement, release: null };
-
-    state.onClick = function (e) {
-      if (e.target === overlay || (e.target.closest && e.target.closest("[data-ui-close]") && overlay.contains(e.target))) close(overlay);
-    };
-    state.onKey = function (e) {
-      if (e.key === "Escape" && stack[stack.length - 1] === overlay) { e.preventDefault(); close(overlay); }
-    };
-    overlay.addEventListener("click", state.onClick);
-    document.addEventListener("keydown", state.onKey);
-    state.release = Armatura.focus.trap(dlg);
-    states.set(overlay, state);
-    stack.push(overlay);
-
-    overlay.removeAttribute("data-state");
-    overlay.hidden = false;
-    if (dlg !== overlay && !dlg.hasAttribute("tabindex")) dlg.setAttribute("tabindex", "-1");
-    document.body.style.overflow = "hidden";
-    firstFocus(overlay).focus();
-    overlay.dispatchEvent(new CustomEvent("ui-dialog-open", { bubbles: true }));
+  function open(idOrEl) {
+    var dlg = Armatura.byId(idOrEl);
+    if (!isDialog(dlg) || !Armatura.modal.open(dlg)) return;
+    var first = dlg.querySelector("[data-autofocus]");
+    if (first) first.focus();
+    dlg.dispatchEvent(new CustomEvent("ui-dialog-open", { bubbles: true }));
   }
 
   function close(idOrEl) {
-    var overlay = Armatura.byId(idOrEl);
-    var state = overlay && states.get(overlay);
-    if (!state) return;
-    states.delete(overlay); // 닫는 중에 다시 불리지 않게
-    overlay.removeEventListener("click", state.onClick);
-    document.removeEventListener("keydown", state.onKey);
-    state.release();
-    stack.splice(stack.indexOf(overlay), 1);
-    Armatura.motion.leave(overlay, function () {
-      overlay.hidden = true;
-      if (!stack.length) document.body.style.overflow = "";
-      var back = state.opener;
-      if (back && back.focus && document.contains(back)) back.focus();
-      overlay.dispatchEvent(new CustomEvent("ui-dialog-close", { bubbles: true }));
-    });
+    Armatura.modal.close(Armatura.byId(idOrEl));
   }
 
   document.addEventListener("click", function (e) {
     var t = e.target.closest && e.target.closest("[data-ui-open]");
     if (!t) return;
-    var overlay = document.getElementById(t.getAttribute("data-ui-open"));
-    if (overlay && overlay.classList.contains("ui-overlay") && !overlay.classList.contains("ui-overlay--drawer")) { e.preventDefault(); open(overlay, t); }
+    var dlg = document.getElementById(t.getAttribute("data-ui-open"));
+    if (isDialog(dlg)) { e.preventDefault(); open(dlg); }
   });
 
-  Armatura.register("dialog", function (overlay) {
-    if (!overlay.hasAttribute("hidden") && !states.has(overlay)) overlay.hidden = true;
+  Armatura.register("dialog", function (dlg) {
+    if (!isDialog(dlg)) return null;
+    var unbind = Armatura.modal.bind(dlg, function () { close(dlg); });
+    function onClick(e) {
+      var c = e.target.closest && e.target.closest("[data-ui-close]");
+      if (c && c.closest("dialog") === dlg) close(dlg);
+    }
+    function onClose() { dlg.dispatchEvent(new CustomEvent("ui-dialog-close", { bubbles: true })); }
+    dlg.addEventListener("click", onClick);
+    dlg.addEventListener("close", onClose);
+    return function cleanup() {
+      unbind();
+      dlg.removeEventListener("click", onClick);
+      dlg.removeEventListener("close", onClose);
+    };
   });
   Armatura.dialog = { open: open, close: close };
 })();
 
 /* ── drawer.js ── */
 /* Drawer — 옆·아래에서 들어오는 패널. Dialog 와 같은 규약:
-   여는 단추 data-ui-open="id", 닫는 단추 data-ui-close, 막·Esc, 포커스 가두기와 복귀.
-   마크업: <div class="ui-overlay ui-overlay--drawer" id="id" data-ui="drawer" hidden><section class="ui-drawer" role="dialog" aria-modal="true" aria-labelledby="…">…</section></div> */
+   여는 단추 data-ui-open="id", 닫는 단추 data-ui-close, 막·Esc. 바깥 비활성·포커스 가두기와 복귀는 <dialog> 가 한다.
+   마크업: <dialog class="ui-overlay ui-overlay--drawer" id="id" data-ui="drawer" aria-labelledby="…"><section class="ui-drawer">…</section></dialog>
+   세 단까지 쌓인다. 위에 쌓인 단이 열린 동안 아래 단은 브라우저가 비활성으로 둔다. */
 (function () {
   var MAX = 3;
-  var stack = [];          // 열린 서랍 막 요소, 아래 단부터
-  var state = new WeakMap(); // overlay -> { release, opener }
-  var locked = 0, prevOverflow = "";
+  var stack = []; // 열린 서랍, 아래 단부터
 
   function isDrawer(el) {
-    return !!el && el.nodeType === 1 && /(^|\s)drawer(\s|$)/.test(el.getAttribute("data-ui") || "");
-  }
-
-  function lockScroll() {
-    if (locked++ === 0) { prevOverflow = document.body.style.overflow; document.body.style.overflow = "hidden"; }
-  }
-  function unlockScroll() {
-    if (--locked === 0) document.body.style.overflow = prevOverflow;
+    return !!el && el.tagName === "DIALOG" && /(^|\s)drawer(\s|$)/.test(el.getAttribute("data-ui") || "");
   }
 
   function open(idOrEl) {
-    var overlay = Armatura.byId(idOrEl);
-    if (!isDrawer(overlay) || stack.indexOf(overlay) >= 0 || stack.length >= MAX) return;
-    var panel = overlay.querySelector(".ui-drawer");
+    var dlg = Armatura.byId(idOrEl);
+    if (!isDrawer(dlg) || stack.indexOf(dlg) >= 0 || stack.length >= MAX) return;
+    var panel = dlg.querySelector(".ui-drawer");
     if (!panel) return;
     var below = stack[stack.length - 1];
-    if (below) { below.setAttribute("data-under", "true"); below.setAttribute("inert", ""); }
-    stack.push(overlay);
+    if (below) below.setAttribute("data-under", "true");
+    stack.push(dlg);
     depths();
-    backLink(overlay, below);
-    overlay.setAttribute("data-level", String(stack.length));
-    overlay.removeAttribute("data-state");
-    overlay.hidden = false;
-    lockScroll();
-    state.set(overlay, { release: Armatura.focus.trap(overlay), opener: document.activeElement });
-    var first = panel.querySelector(".ui-drawer__body " + "a[href],.ui-drawer__body button,.ui-drawer__body input,.ui-drawer__body select,.ui-drawer__body textarea") || panel.querySelector(Armatura.focus.selector);
-    (first || panel).focus();
+    backLink(dlg, below);
+    dlg.setAttribute("data-level", String(stack.length));
+    Armatura.modal.open(dlg);
+    var first = panel.querySelector("[data-autofocus]") ||
+      panel.querySelector(".ui-drawer__body a[href],.ui-drawer__body button,.ui-drawer__body input,.ui-drawer__body select,.ui-drawer__body textarea");
+    if (first) first.focus();
   }
 
   /* 쌓인 깊이: 아래 단일수록 왼쪽으로 밀려 가장자리가 보인다(--_depth = 위에 쌓인 단 수) */
@@ -6859,11 +6827,11 @@ window.Armatura = Armatura;
   }
 
   /* 둘째 단부터 머리에 「← 아래 단 제목」을 둔다. 누르면 맨 위 단만 닫힌다 */
-  function backLink(overlay, below) {
-    var old = overlay.querySelector(".ui-drawer__back[data-auto]");
+  function backLink(dlg, below) {
+    var old = dlg.querySelector(".ui-drawer__back[data-auto]");
     if (old) old.remove();
     if (!below) return;
-    var head = overlay.querySelector(".ui-drawer__head");
+    var head = dlg.querySelector(".ui-drawer__head");
     var t = below.querySelector(".ui-drawer__title");
     if (!head) return;
     var b = document.createElement("button");
@@ -6872,48 +6840,47 @@ window.Armatura = Armatura;
     var s = document.createElement("span"); s.textContent = t ? t.textContent.trim() : "이전";
     b.appendChild(s);
     b.setAttribute("aria-label", (t ? t.textContent.trim() : "이전") + "(으)로 돌아가기");
-    b.addEventListener("click", function () { close(overlay); });
+    b.addEventListener("click", function () { close(dlg); });
     head.insertBefore(b, head.firstChild);
   }
 
+  /* 쌓임에서 빼고 아래 단을 되살린다. 움직임이 끝나기 전(Esc 두 번 등으로 바로 닫혀도) 한 번만 돈다 */
+  function forget(dlg) {
+    var i = stack.indexOf(dlg);
+    if (i < 0) return;
+    stack.splice(i, 1);
+    var below = stack[stack.length - 1];
+    if (below) below.removeAttribute("data-under");
+    depths();
+    var bl = dlg.querySelector(".ui-drawer__back[data-auto]");
+    if (bl) bl.remove();
+  }
+
   function close(idOrEl) {
-    var overlay = Armatura.byId(idOrEl);
-    var i = stack.indexOf(overlay);
+    var dlg = Armatura.byId(idOrEl);
+    var i = stack.indexOf(dlg);
     if (i < 0) return;
     // 위에 쌓인 서랍이 있으면 먼저 닫는다
     while (stack.length > i + 1) close(stack[stack.length - 1]);
-    stack.pop();
-    var st = state.get(overlay);
-    state.delete(overlay);
-    if (st) st.release();
-    var below = stack[stack.length - 1];
-    if (below) { below.removeAttribute("data-under"); below.removeAttribute("inert"); }
-    depths();
-    var bl = overlay.querySelector(".ui-drawer__back[data-auto]");
-    if (bl) bl.remove();
-    Armatura.motion.leave(overlay, function () {
-      if (stack.indexOf(overlay) < 0) { overlay.hidden = true; overlay.removeAttribute("data-level"); }
-    });
-    unlockScroll();
-    var back = st && st.opener;
-    if (back && document.contains(back) && back.focus) back.focus();
+    forget(dlg);
+    Armatura.modal.close(dlg, function () { if (stack.indexOf(dlg) < 0) dlg.removeAttribute("data-level"); });
   }
 
-  Armatura.register("drawer", function (overlay) {
-    if (!overlay.hasAttribute("hidden") && stack.indexOf(overlay) < 0) overlay.hidden = true;
-    var panel = overlay.querySelector(".ui-drawer");
-    if (panel) {
-      panel.setAttribute("role", "dialog");
-      panel.setAttribute("aria-modal", "true");
-      if (!panel.hasAttribute("tabindex")) panel.tabIndex = -1;
-    }
+  Armatura.register("drawer", function (dlg) {
+    if (!isDrawer(dlg)) return null;
+    var unbind = Armatura.modal.bind(dlg, function () { close(dlg); });
     function onClick(e) {
-      if (e.target === overlay) { close(overlay); return; }
       var c = e.target.closest && e.target.closest("[data-ui-close]");
-      if (c && overlay.contains(c) && c.closest('[data-ui="drawer"]') === overlay) close(overlay);
+      if (c && c.closest("dialog") === dlg) close(dlg);
     }
-    overlay.addEventListener("click", onClick);
-    return function cleanup() { overlay.removeEventListener("click", onClick); };
+    function onClose() { forget(dlg); }
+    dlg.addEventListener("click", onClick);
+    dlg.addEventListener("close", onClose);
+    return function cleanup() {
+      unbind();
+      dlg.removeEventListener("click", onClick);
+      dlg.removeEventListener("close", onClose);
+    };
   });
 
   document.addEventListener("click", function (e) {
@@ -6921,11 +6888,6 @@ window.Armatura = Armatura;
     if (!btn) return;
     var target = Armatura.byId(btn.getAttribute("data-ui-open"));
     if (isDrawer(target)) { e.preventDefault(); open(target); }
-  });
-  document.addEventListener("keydown", function (e) {
-    if (e.key !== "Escape" || !stack.length) return;
-    e.preventDefault();
-    close(stack[stack.length - 1]);
   });
 
   Armatura.drawer = { open: open, close: close };
@@ -8053,13 +8015,11 @@ window.Armatura = Armatura;
 /* MobileNav — 아래 탭 막대와 전체 화면 메뉴.
    탭 막대: <nav class="ui-mobile-nav" data-ui="mobile-nav" data-select>. data-select 가 있으면 누른 탭이 선택된다(aria-current="page"),
             이벤트 ui-mobile-nav:select (detail.item).
-   전체 화면 메뉴: <div class="ui-mobile-menu" id="id" data-ui="mobile-menu" hidden><div class="ui-mobile-menu__panel">…</div></div>
-            여는 단추 data-ui-open="id", 닫는 단추 data-ui-close, 메뉴 안 링크를 누르면 닫힌다. Esc 로 닫힌다. */
+   전체 화면 메뉴: <dialog class="ui-mobile-menu" id="id" data-ui="mobile-menu" aria-label="메뉴"><div class="ui-mobile-menu__panel">…</div></dialog>
+            여는 단추 data-ui-open="id", 닫는 단추 data-ui-close, 메뉴 안 링크를 누르면 닫힌다. Esc·포커스 가두기·복귀는 <dialog> 가 한다. */
 (function () {
-  var state = new WeakMap(); // menu -> { release, opener, prevOverflow }
-
   function isMenu(el) {
-    return !!el && el.nodeType === 1 && /(^|\s)mobile-menu(\s|$)/.test(el.getAttribute("data-ui") || "");
+    return !!el && el.tagName === "DIALOG" && /(^|\s)mobile-menu(\s|$)/.test(el.getAttribute("data-ui") || "");
   }
 
   function setOpener(menu, expanded) {
@@ -8070,44 +8030,31 @@ window.Armatura = Armatura;
 
   function open(idOrEl) {
     var menu = Armatura.byId(idOrEl);
-    if (!isMenu(menu) || state.has(menu)) return;
-    var panel = menu.querySelector(".ui-mobile-menu__panel");
-    if (!panel) return;
-    menu.removeAttribute("data-state");
-    menu.hidden = false;
-    state.set(menu, { release: Armatura.focus.trap(menu), opener: document.activeElement, prevOverflow: document.body.style.overflow });
-    document.body.style.overflow = "hidden";
+    if (!isMenu(menu) || !Armatura.modal.open(menu)) return;
     setOpener(menu, true);
-    var first = panel.querySelector(".ui-mobile-menu__link") || panel.querySelector(Armatura.focus.selector);
-    (first || panel).focus();
+    var first = menu.querySelector(".ui-mobile-menu__link");
+    if (first) first.focus();
   }
 
   function close(idOrEl) {
-    var menu = Armatura.byId(idOrEl);
-    var st = menu && state.get(menu);
-    if (!st) return;
-    state.delete(menu);
-    st.release();
-    document.body.style.overflow = st.prevOverflow;
-    setOpener(menu, false);
-    Armatura.motion.leave(menu, function () { if (!state.has(menu)) menu.hidden = true; });
-    if (st.opener && document.contains(st.opener) && st.opener.focus) st.opener.focus();
+    Armatura.modal.close(Armatura.byId(idOrEl));
   }
 
   Armatura.register("mobile-menu", function (menu) {
-    if (!menu.hasAttribute("hidden")) menu.hidden = true;
-    var panel = menu.querySelector(".ui-mobile-menu__panel");
-    if (panel) {
-      panel.setAttribute("role", "dialog");
-      panel.setAttribute("aria-modal", "true");
-      if (!panel.hasAttribute("tabindex")) panel.tabIndex = -1;
-    }
+    if (!isMenu(menu)) return null;
+    var unbind = Armatura.modal.bind(menu, function () { close(menu); });
     function onClick(e) {
       var c = e.target.closest && e.target.closest("[data-ui-close], a[href]");
       if (c && menu.contains(c)) close(menu);
     }
+    function onClose() { setOpener(menu, false); }
     menu.addEventListener("click", onClick);
-    return function cleanup() { menu.removeEventListener("click", onClick); };
+    menu.addEventListener("close", onClose);
+    return function cleanup() {
+      unbind();
+      menu.removeEventListener("click", onClick);
+      menu.removeEventListener("close", onClose);
+    };
   });
 
   Armatura.register("mobile-nav", function (nav) {
@@ -8129,11 +8076,6 @@ window.Armatura = Armatura;
     if (!btn) return;
     var target = Armatura.byId(btn.getAttribute("data-ui-open"));
     if (isMenu(target)) { e.preventDefault(); open(target); }
-  });
-  document.addEventListener("keydown", function (e) {
-    if (e.key !== "Escape") return;
-    var openMenu = document.querySelector('[data-ui~="mobile-menu"]:not([hidden]):not([data-state="closing"])');
-    if (openMenu && state.has(openMenu)) { e.preventDefault(); close(openMenu); }
   });
 
   Armatura.mobileNav = { open: open, close: close };
@@ -10257,6 +10199,7 @@ window.Armatura = Armatura;
       r.className = "ui-toast-region";
       document.body.appendChild(r);
     }
+    home(r);
     // 낭독 영역 둘: 알림은 polite, 오류는 assertive
     var lists = {};
     ["status", "alert"].forEach(function (role) {
@@ -10271,6 +10214,19 @@ window.Armatura = Armatura;
       lists[role] = l;
     });
     return lists;
+  }
+
+  /* 모달이 열려 있으면 그 바깥은 비활성이라 토스트를 누를 수 없다. 영역을 맨 위 모달 안으로 옮기고, 그 모달이 닫히면 다시 옮긴다 */
+  function home(r) {
+    var host = Armatura.modal.top() || document.body;
+    if (r.parentNode === host) return;
+    host.appendChild(r);
+    if (host !== document.body) {
+      host.addEventListener("close", function off() {
+        host.removeEventListener("close", off);
+        if (r.parentNode === host) home(r);
+      });
+    }
   }
 
   function el(tag, cls, text) {

@@ -26,7 +26,6 @@
 
 /* 전체 화면 메뉴 */
 .ui-mobile-menu { position: fixed; inset: 0; z-index: var(--z-modal); }
-.ui-mobile-menu[hidden] { display: none; }
 .ui-mobile-menu__panel {
   position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--bg); color: var(--text);
   padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);

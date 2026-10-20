@@ -85,6 +85,44 @@ var Armatura = (function () {
     return function () { container.removeEventListener("keydown", onKey); };
   }
 
+  /* 모달 층 — <dialog> 의 showModal() 을 쓴다. 최상위 층·바깥 비활성·Tab 가두기·Esc·연 요소로 포커스 복귀는 브라우저가 한다.
+     여기서는 나가는 움직임과 막 누르기만 더한다. 층 요소 자체가 화면을 덮는 막이고 패널은 그 안에 있다. */
+  var modals = []; // 열린 모달, 아래부터(최상위 층의 쌓임 순서)
+  function modalOpen(dlg) {
+    if (!dlg || dlg.open) return false;
+    dlg.removeAttribute("data-state");
+    dlg.showModal();
+    modals.push(dlg);
+    dlg.addEventListener("close", function off() {
+      dlg.removeEventListener("close", off);
+      var i = modals.indexOf(dlg);
+      if (i >= 0) modals.splice(i, 1);
+    });
+    return true;
+  }
+  /* 맨 위 모달. 모달이 열린 동안 그 바깥은 비활성이므로, 그 위에 떠야 하는 것(토스트)은 이 안으로 옮겨 단다 */
+  function modalTop() { return modals[modals.length - 1] || null; }
+  function modalClose(dlg, done) {
+    if (!dlg || !dlg.open || dlg.getAttribute("data-state") === "closing") return false;
+    leave(dlg, function () { if (dlg.open) dlg.close(); done && done(); });
+    return true;
+  }
+  /* request() 는 닫아 달라는 요청(Esc·막 누르기)이 올 때 불린다. 막은 누르기와 떼기가 둘 다 막 위여야 한다(글자 끌어 고르기 보호). */
+  function modalBind(dlg, request) {
+    var downOnBackdrop = false;
+    function onCancel(e) { e.preventDefault(); request(e); }
+    function onDown(e) { downOnBackdrop = e.target === dlg; }
+    function onClick(e) { if (downOnBackdrop && e.target === dlg) request(e); downOnBackdrop = false; }
+    dlg.addEventListener("cancel", onCancel);
+    dlg.addEventListener("pointerdown", onDown);
+    dlg.addEventListener("click", onClick);
+    return function () {
+      dlg.removeEventListener("cancel", onCancel);
+      dlg.removeEventListener("pointerdown", onDown);
+      dlg.removeEventListener("click", onClick);
+    };
+  }
+
   function byId(idOrEl) {
     return typeof idOrEl === "string" ? document.getElementById(idOrEl) : idOrEl;
   }
@@ -107,6 +145,7 @@ var Armatura = (function () {
     init: init,
     motion: { leave: leave, replay: replay, reduced: reducedMotion },
     focus: { trap: trapFocus, selector: FOCUSABLE },
+    modal: { open: modalOpen, close: modalClose, bind: modalBind, top: modalTop },
     byId: byId
   };
 })();

@@ -1,6 +1,5 @@
 /* BottomSheet */
-.ui-bottom-sheet { position: fixed; inset: 0; z-index: var(--z-overlay); overflow: hidden; }
-.ui-bottom-sheet[hidden] { display: none; }
+.ui-bottom-sheet { position: fixed; inset: 0; z-index: var(--z-overlay); overflow: clip; }
 .ui-bottom-sheet::before {
   content: ""; position: absolute; inset: 0; background: var(--overlay);
   animation: ui-bs-fade-in var(--duration-slow) var(--ease-smooth-out);
@@ -46,7 +45,6 @@
 /* 데스크톱 폭(bp-md = 768px 이상): 가운데 Dialog 처럼 */
 @media (min-width: 768px) {
   .ui-bottom-sheet--adaptive { display: grid; place-items: center; padding: var(--space-16); }
-  .ui-bottom-sheet--adaptive[hidden] { display: none; }
   .ui-bottom-sheet--adaptive .ui-bottom-sheet__panel {
     position: relative; inset: auto; width: min(480px, 100%); height: auto; max-height: 100%; margin: 0;
     border: 0; border-radius: var(--radius-xl); translate: none; transition: none;

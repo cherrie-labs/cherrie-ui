@@ -11,6 +11,7 @@
       r.className = "ui-toast-region";
       document.body.appendChild(r);
     }
+    home(r);
     // 낭독 영역 둘: 알림은 polite, 오류는 assertive
     var lists = {};
     ["status", "alert"].forEach(function (role) {
@@ -25,6 +26,19 @@
       lists[role] = l;
     });
     return lists;
+  }
+
+  /* 모달이 열려 있으면 그 바깥은 비활성이라 토스트를 누를 수 없다. 영역을 맨 위 모달 안으로 옮기고, 그 모달이 닫히면 다시 옮긴다 */
+  function home(r) {
+    var host = Armatura.modal.top() || document.body;
+    if (r.parentNode === host) return;
+    host.appendChild(r);
+    if (host !== document.body) {
+      host.addEventListener("close", function off() {
+        host.removeEventListener("close", off);
+        if (r.parentNode === host) home(r);
+      });
+    }
   }
 
   function el(tag, cls, text) {

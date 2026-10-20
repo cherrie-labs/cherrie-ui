@@ -10,8 +10,8 @@
 ```html
 <button class="ui-btn" data-ui-open="dr1">설정 열기</button>
 
-<div class="ui-overlay ui-overlay--drawer" id="dr1" data-ui="drawer" hidden>
-  <section class="ui-drawer" aria-labelledby="dr1-t">
+<dialog class="ui-overlay ui-overlay--drawer" id="dr1" data-ui="drawer" aria-labelledby="dr1-t">
+  <section class="ui-drawer">
     <div class="ui-drawer__head">
       <h2 class="ui-drawer__title" id="dr1-t">프로젝트 설정</h2>
       <button class="ui-drawer__close" data-ui-close aria-label="닫기"><svg …/></button>
@@ -19,7 +19,7 @@
     <div class="ui-drawer__body">…</div>
     <div class="ui-drawer__foot">…</div>
   </section>
-</div>
+</dialog>
 ```
 
 - 변형: `ui-drawer--left`, `ui-drawer--bottom`. 폭은 `--_w`(기본 480px)로 바꾼다. 480px 이하에서는 전체 폭이다.
@@ -28,9 +28,10 @@
 ## 행동
 
 - 여는 단추 `data-ui-open="id"`, 닫는 단추 `data-ui-close`. 막을 누르거나 Esc를 눌러도 닫힌다.
-- 열리면 안쪽 첫 조작 요소로 포커스가 가고 안에서만 돈다. 닫히면 연 요소로 돌아온다. `role="dialog" aria-modal="true"`는 스크립트가 단다.
-- 열린 동안 뒤 화면 스크롤이 막힌다.
-- 서랍 위에 서랍은 최대 2단이다. 아래 단은 흐려지고 눌리지 않으며, 위 단이 닫히면 돌아온다.
+- 막은 `<dialog>`이고 `showModal()`로 열린다. 이름(`aria-labelledby`·`aria-label`)은 `<dialog>`에 단다.
+- 열리면 본문의 첫 조작 요소(`data-autofocus`가 있으면 그것)로 포커스가 간다. 뒤 문서는 브라우저가 비활성으로 만든다. 닫히면 연 요소로 돌아온다.
+- 열린 동안 뒤 화면 스크롤이 막힌다(CSS `html:has(dialog:modal)`).
+- 서랍 위에 서랍은 최대 3단이다. 아래 단은 흐려지고 브라우저가 비활성으로 두며, 위 단이 닫히면 돌아온다.
 - 명령형: `Armatura.drawer.open(id)`, `Armatura.drawer.close(id)`.
 
 ## 움직임

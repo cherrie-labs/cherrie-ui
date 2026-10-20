@@ -16,15 +16,15 @@
   …
 </nav>
 
-<div class="ui-mobile-menu" id="menu" data-ui="mobile-menu" hidden>
-  <div class="ui-mobile-menu__panel" aria-label="메뉴">
+<dialog class="ui-mobile-menu" id="menu" data-ui="mobile-menu" aria-label="메뉴">
+  <div class="ui-mobile-menu__panel">
     <div class="ui-mobile-menu__head"><p class="ui-mobile-menu__title">메뉴</p><button data-ui-close aria-label="메뉴 닫기">…</button></div>
     <nav class="ui-mobile-menu__body">
       <ul class="ui-mobile-menu__list"><li><a class="ui-mobile-menu__link" href="/">홈</a></li></ul>
     </nav>
     <div class="ui-mobile-menu__foot">…</div>
   </div>
-</div>
+</dialog>
 ```
 
 - 탭 항목은 아이콘을 두 벌(보통·`fill`) 넣는다. 선택(`aria-current="page"`)이면 채운 아이콘과 `accent-text` 글자로 바뀐다.
@@ -33,7 +33,7 @@
 ## 행동
 
 - 탭 막대: `data-select`가 있으면 누른 탭이 선택되고 `ui-mobile-nav:select`(`detail.item`)가 뜬다.
-- 전체 화면 메뉴: 여는 단추 `data-ui-open="id"`, 닫는 단추 `data-ui-close`. 링크를 누르거나 Esc를 누르면 닫힌다. 열리면 포커스가 안으로 가고(Tab이 안에서만 돎) 닫히면 단추로 돌아온다. `Armatura.mobileNav.open(id)` · `close(id)`.
+- 전체 화면 메뉴: 여는 단추 `data-ui-open="id"`, 닫는 단추 `data-ui-close`. 링크를 누르거나 Esc를 누르면 닫힌다. 메뉴는 `<dialog>`이고 `showModal()`로 열려, 뒤 문서는 브라우저가 비활성으로 두고 닫히면 포커스가 단추로 돌아온다. 이름은 `<dialog>`의 `aria-label`이다. `Armatura.mobileNav.open(id)` · `close(id)`.
 
 ## 움직임
 

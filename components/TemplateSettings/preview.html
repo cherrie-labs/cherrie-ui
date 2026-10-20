@@ -91,8 +91,8 @@
 
     </main>
   </div>
-  <div class="ui-overlay ui-overlay--drawer ui-app-shell__drawer" id="st-nav" data-ui="drawer" hidden>
-    <section class="ui-drawer ui-drawer--left" aria-label="설정 분류">
+  <dialog class="ui-overlay ui-overlay--drawer ui-app-shell__drawer" id="st-nav" data-ui="drawer" aria-label="설정 분류">
+    <section class="ui-drawer ui-drawer--left">
       <div class="ui-drawer__head"><h2 class="ui-drawer__title">설정</h2><button type="button" class="ui-drawer__close" data-ui-close aria-label="닫기"><i class="ui-icon" data-icon="x"></i></button></div>
       <div class="ui-drawer__body">
         <nav class="ui-sidebar" data-ui="sidebar" data-select aria-label="설정 분류">
@@ -100,12 +100,12 @@
         </nav>
       </div>
     </section>
-  </div>
+  </dialog>
 </div>
 </div>
 
-<div class="ui-overlay ui-overlay--sheet" id="st-dlg" data-ui="dialog" hidden>
-  <div class="ui-dialog" role="dialog" aria-modal="true" aria-labelledby="st-dlg-t" aria-describedby="st-dlg-d">
+<dialog class="ui-overlay ui-overlay--sheet" id="st-dlg" data-ui="dialog" aria-labelledby="st-dlg-t" aria-describedby="st-dlg-d">
+  <div class="ui-dialog">
     <div class="ui-dialog__head">
       <h2 class="ui-dialog__title" id="st-dlg-t">계정을 삭제할까요?</h2>
       <button type="button" class="ui-dialog__close" aria-label="닫기" data-ui-close><i class="ui-icon" data-icon="x"></i></button>
@@ -124,7 +124,7 @@
       <button type="button" class="ui-btn ui-btn--danger" id="st-delete" disabled>계정 삭제</button>
     </div>
   </div>
-</div>
+</dialog>
 
 <script>
 (function () {

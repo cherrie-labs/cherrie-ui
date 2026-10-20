@@ -32,3 +32,12 @@
 @media (hover: none) and (pointer: coarse) {
   .ui-root :is(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea) { font-size: max(16px, 1em); }
 }
+
+/* 모달 층 — <dialog> 를 화면 전체를 덮는 막으로 쓴다. 브라우저 기본 상자 모양을 걷어 내고, 막 색은 각 컴포넌트가 칠한다 */
+:where(dialog.ui-overlay, dialog.ui-bottom-sheet, dialog.ui-command-palette, dialog.ui-mobile-menu) {
+  width: auto; height: auto; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: visible; background: transparent; color: inherit;
+}
+dialog:is(.ui-overlay, .ui-bottom-sheet, .ui-command-palette, .ui-mobile-menu):not([open]) { display: none; }
+dialog:is(.ui-overlay, .ui-bottom-sheet, .ui-command-palette, .ui-mobile-menu)::backdrop { background: transparent; }
+/* 모달이 열린 동안 뒤 문서는 스크롤되지 않는다 */
+html:has(dialog:modal:is(.ui-overlay, .ui-bottom-sheet, .ui-command-palette, .ui-mobile-menu)) { overflow: hidden; }

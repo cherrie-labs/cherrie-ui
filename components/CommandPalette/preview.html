@@ -23,8 +23,8 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
     <button type="button" class="ui-btn ui-btn--secondary" data-ui-open="pv-cp"><i class="ui-icon" data-icon="magnifying-glass"></i>명령 검색 <kbd class="ui-kbd">⌘K</kbd></button>
     <div class="pv-out" id="pv-out" aria-live="polite">실행한 명령이 여기에 표시됩니다.</div>
   </div>
-  <div class="ui-command-palette" id="pv-cp" data-ui="command-palette" hidden>
-    <div class="ui-command-palette__panel" aria-label="명령 팔레트">
+  <dialog class="ui-command-palette" id="pv-cp" data-ui="command-palette" aria-label="명령 팔레트">
+    <div class="ui-command-palette__panel">
       <div class="ui-command-palette__search">
         <i class="ui-icon" data-icon="magnifying-glass"></i>
         <span class="ui-command-palette__crumb" hidden></span>
@@ -39,7 +39,7 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
         <span><kbd class="ui-kbd">esc</kbd> 닫기</span>
       </div>
     </div>
-  </div>
+  </dialog>
 </div>
 <script>
 (function () {

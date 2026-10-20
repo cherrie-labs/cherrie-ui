@@ -254,7 +254,7 @@ python3 scripts/brand.py "#EB4766"  # 대표색 하나로 brand 열 단계 만�
 - **알고 넘어가는 예외:** 입력 칸·선택 상자 테두리(`border-strong`)는 옅게 두어 흰 바탕 위 약 1.5:1이라 WCAG 1.4.11(조작 경계 3:1)에 못 미친다. 대신 모든 입력 칸에 보이는 라벨이 있고, hover에 `border-hover`, 포커스에 `focus-ring`으로 진해진다. 공공·접근성 인증이 필요한 제품은 `border-strong`을 `neutral-400` 이상으로 올린다. 기본 스타일 값은 이 기준으로 검사해 두었다. 값을 바꾸거나 테마를 더하면 같은 쌍을 다시 잰다.
 - 누르는 것은 실제 `button`·`a`·`input`으로 만든다. `div`에 클릭을 달아야 하면 `role`, `tabindex="0"`, Enter·Space 처리를 함께 단다.
 - 모든 입력 칸에는 보이는 `label`이 있다. 도움말과 오류는 `aria-describedby`로 칸에 잇는다. 화면 낭독기에만 읽힐 글자는 `ui-sr-only`로 단다.
-- 대화상자는 `role="dialog" aria-modal="true"`와 `aria-labelledby`를 갖고, 열리면 포커스를 안으로 옮기고 닫히면 연 요소로 돌려준다. Esc로 닫힌다.
+- 대화상자·서랍·시트는 `<dialog>`를 `showModal()`로 열고 `aria-labelledby`(또는 `aria-label`)를 `<dialog>`에 단다. 뒤 문서 비활성, 포커스 가두기와 복귀, Esc는 브라우저가 한다.
 - 토스트 영역은 `role="status"`(오류는 `role="alert"`)라 화면 낭독기가 읽는다.
 
 ## 아이콘

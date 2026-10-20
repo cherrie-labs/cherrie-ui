@@ -13,7 +13,6 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
 .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); }
 .pv-set { display: grid; gap: var(--space-8); }
 .pv-stage { position: relative; height: 340px; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface-sunken); }
-.pv-stage .ui-overlay { position: absolute; }
 .pv-stage-body { display: grid; place-content: center; justify-items: center; gap: var(--space-12); height: 100%; text-align: center; }
 </style>
 </head>
@@ -24,8 +23,8 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
       <span class="pv-cap">단추를 누르면 열립니다. Esc · 바깥 · 취소로 닫습니다.</span>
       <button type="button" class="ui-btn ui-btn--danger" data-ui-open="pv-dlg">프로젝트 삭제…</button>
     </div>
-    <div class="ui-overlay" id="pv-dlg" data-ui="dialog" hidden>
-      <div class="ui-dialog" role="dialog" aria-modal="true" aria-labelledby="pv-dlg-title" aria-describedby="pv-dlg-desc">
+    <dialog class="ui-overlay" id="pv-dlg" data-ui="dialog" aria-labelledby="pv-dlg-title" aria-describedby="pv-dlg-desc">
+      <div class="ui-dialog">
         <div class="ui-dialog__head">
           <h2 class="ui-dialog__title" id="pv-dlg-title">프로젝트를 삭제할까요?</h2>
           <button type="button" class="ui-dialog__close" aria-label="닫기" data-ui-close><i class="ui-icon" data-icon="x"></i></button>
@@ -36,7 +35,7 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
           <button type="button" class="ui-btn ui-btn--danger" data-ui-close>프로젝트 삭제</button>
         </div>
       </div>
-    </div>
+    </dialog>
   </div>
 </div>
 

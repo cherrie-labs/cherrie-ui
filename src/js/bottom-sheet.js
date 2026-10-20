@@ -1,17 +1,13 @@
 /* BottomSheet — 휴대폰 아래에서 올라오는 시트. 높이 단계(half·full), 끌어 내려 닫기, 본문 스크롤과 끌기 구분.
-   마크업: <div class="ui-bottom-sheet" id="id" data-ui="bottom-sheet" data-snap="half" hidden>
-             <section class="ui-bottom-sheet__panel" aria-labelledby="…"> 손잡이(button.__grabber) · __head · __body </section></div>
+   마크업: <dialog class="ui-bottom-sheet" id="id" data-ui="bottom-sheet" data-snap="half" aria-labelledby="…">
+             <section class="ui-bottom-sheet__panel"> 손잡이(button.__grabber) · __head · __body </section></dialog>
+   <dialog> 의 showModal() 로 열린다. 바깥 비활성·포커스 가두기·연 요소로 복귀는 브라우저가 한다.
    여는 단추 data-ui-open="id", 닫는 단추 data-ui-close. ui-bottom-sheet--adaptive 는 768px 이상에서 가운데 상자로 보인다. */
 (function () {
-  var stack = [];
-  var state = new WeakMap(); // root -> { release, opener, api }
-  var locked = 0, prevOverflow = "";
   var TOP_GAP = 32;          // CSS 의 --space-32 (full 일 때 위에 남는 틈)
   var DRAG_START = 6;
 
   function isSheet(el) { return !!el && el.nodeType === 1 && /(^|\s)bottom-sheet(\s|$)/.test(el.getAttribute("data-ui") || ""); }
-  function lock() { if (locked++ === 0) { prevOverflow = document.body.style.overflow; document.body.style.overflow = "hidden"; } }
-  function unlock() { if (--locked === 0) document.body.style.overflow = prevOverflow; }
   function modalMode(root) {
     return root.classList.contains("ui-bottom-sheet--adaptive") && window.matchMedia("(min-width: 768px)").matches;
   }
@@ -21,15 +17,12 @@
     var panel = root.querySelector(".ui-bottom-sheet__panel");
     var body = root.querySelector(".ui-bottom-sheet__body");
     var grabber = root.querySelector(".ui-bottom-sheet__grabber");
-    if (!panel) return null;
+    if (root.tagName !== "DIALOG" || !panel) return null;
     var isOpen = false;
     var drag = null;       // 진행 중인 포인터 제스처
     var swallowClick = false;
     var dismissible = root.getAttribute("data-dismissible") !== "false";
 
-    root.hidden = true;
-    panel.setAttribute("role", "dialog");
-    panel.setAttribute("aria-modal", "true");
     if (!panel.hasAttribute("tabindex")) panel.tabIndex = -1;
     if (grabber) {
       grabber.setAttribute("type", "button");
@@ -126,7 +119,6 @@
 
     /* ---- 열고 닫기 ---- */
     function onRootClick(e) {
-      if (e.target === root) { close(true); return; }
       var c = e.target.closest && e.target.closest("[data-ui-close]");
       if (c && root.contains(c) && c.closest('[data-ui~="bottom-sheet"]') === root) close(true);
     }
@@ -135,41 +127,35 @@
     function open() {
       if (isOpen) return;
       isOpen = true;
-      stack.push(root);
-      var st = { opener: document.activeElement, release: null };
-      state.set(root, st);
-      root.removeAttribute("data-state");
       root.removeAttribute("data-dragging");
-      root.hidden = false;
+      Armatura.modal.open(root);
       applySnap();
-      lock();
       updateTop();
-      st.release = Armatura.focus.trap(panel);
       var first = panel.querySelector("[data-autofocus],[autofocus]") ||
         (body && body.querySelector(Armatura.focus.selector)) || panel;
       first.focus({ preventScroll: true });
       dispatch(root, "open");
     }
-    function close(returnFocus) {
+    function close() {
       if (!isOpen) return;
-      isOpen = false;
       drag = null;
-      var st = state.get(root);
-      state.delete(root);
-      stack.splice(stack.indexOf(root), 1);
-      if (st && st.release) st.release();
       root.removeAttribute("data-dragging");
-      Armatura.motion.leave(root, function () {
-        if (isOpen) return;
-        root.hidden = true;
-        dispatch(root, "close");
-      });
-      unlock();
-      var back = st && st.opener;
-      if (returnFocus !== false && back && back.focus && document.contains(back)) back.focus();
+      Armatura.modal.close(root);
+    }
+    /* 닫힘의 끝. Esc 를 거푸 눌러 움직임 없이 바로 닫혀도 여기로 온다 */
+    function onClose() {
+      isOpen = false;
+      dispatch(root, "close");
+    }
+    /* 닫을 수 없는 시트: Esc 를 브라우저보다 먼저 삼킨다(안에 뜬 팝오버가 있으면 그쪽이 Esc 를 받게 둔다) */
+    function onKey(e) {
+      if (e.key === "Escape" && !dismissible && !root.querySelector(":popover-open")) e.preventDefault();
     }
 
     root.addEventListener("click", onRootClick);
+    root.addEventListener("close", onClose);
+    root.addEventListener("keydown", onKey);
+    var unbind = Armatura.modal.bind(root, function () { if (dismissible) close(); });
     panel.addEventListener("pointerdown", onDown);
     panel.addEventListener("pointermove", onMove);
     panel.addEventListener("pointerup", onUp);
@@ -180,13 +166,16 @@
     window.addEventListener("resize", onResize);
 
     var api = {
-      open: open, close: function () { close(true); },
+      open: open, close: close,
       snap: function (n) { if (n) setSnap(n); return snapName(); },
       isOpen: function () { return isOpen; }
     };
     inst.set(root, api);
     return function cleanup() {
+      unbind();
       root.removeEventListener("click", onRootClick);
+      root.removeEventListener("close", onClose);
+      root.removeEventListener("keydown", onKey);
       panel.removeEventListener("pointerdown", onDown);
       panel.removeEventListener("pointermove", onMove);
       panel.removeEventListener("pointerup", onUp);
@@ -209,14 +198,6 @@
     if (!btn) return;
     var t = Armatura.byId(btn.getAttribute("data-ui-open"));
     if (isSheet(t)) { e.preventDefault(); var a = get(t); if (a) a.open(); }
-  });
-  document.addEventListener("keydown", function (e) {
-    if (e.key !== "Escape" || !stack.length) return;
-    var top = stack[stack.length - 1];
-    if (top.getAttribute("data-dismissible") === "false") return;
-    e.preventDefault();
-    var a = inst.get(top);
-    if (a) a.close();
   });
 
   Armatura.register("bottom-sheet", setup);
