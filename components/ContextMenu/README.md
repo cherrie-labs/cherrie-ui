@@ -13,7 +13,7 @@
   <li tabindex="0" data-context-target="보고서.pdf">보고서.pdf</li>
 </ul>
 
-<div class="ui-menu ui-context-menu" id="cm" role="menu" aria-label="파일 동작" hidden>
+<div class="ui-menu ui-context-menu" id="cm" role="menu" aria-label="파일 동작" popover="manual">
   <button class="ui-menu__item" role="menuitem" data-value="rename"><span class="ui-menu__text">이름 바꾸기</span><kbd class="ui-kbd">F2</kbd></button>
   <div class="ui-context-menu__sub">
     <button class="ui-menu__item" role="menuitem" aria-haspopup="menu" aria-controls="cm-sub"><span class="ui-menu__text">내보내기</span></button>

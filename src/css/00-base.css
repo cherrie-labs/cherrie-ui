@@ -54,7 +54,8 @@ html:has(dialog:modal:is(.ui-overlay, .ui-bottom-sheet, .ui-command-palette, .ui
     display var(--duration-quick) allow-discrete, overlay var(--duration-quick) allow-discrete;
 }
 :is(.ui-popover, .ui-menu, .ui-listbox, .ui-hover-card, .ui-overflow__panel):popover-open { transition-duration: var(--duration-fast); }
-:is(.ui-popover, .ui-menu, .ui-listbox, .ui-hover-card, .ui-overflow__panel)[popover]:not(:popover-open) { opacity: 0; scale: var(--scale-tiny); }
+/* 컴포넌트의 display(grid·block)가 브라우저 기본의 닫힌 popover 숨김을 덮지 않게 다시 적는다 */
+:is(.ui-popover, .ui-menu, .ui-listbox, .ui-hover-card, .ui-overflow__panel)[popover]:not(:popover-open) { display: none; opacity: 0; scale: var(--scale-tiny); }
 @starting-style {
   :is(.ui-popover, .ui-menu, .ui-listbox, .ui-hover-card, .ui-overflow__panel):popover-open { opacity: 0; scale: var(--scale-medium); }
 }
