@@ -5,9 +5,7 @@
       "accordion.css",
       "aspect-ratio.css"
     ],
-    "js": [
-      "accordion.js"
-    ],
+    "js": [],
     "icons": [
       "caret-down"
     ]
@@ -37,7 +35,6 @@
       "badge.css",
       "button-group.css",
       "button.css",
-      "dialog.css",
       "drawer.css",
       "field.css",
       "filter-bar.css",
@@ -197,8 +194,7 @@
       "aspect-ratio.css",
       "button.css",
       "calendar.css",
-      "field.css",
-      "popover.css"
+      "field.css"
     ],
     "js": [
       "04-date-util.js",
@@ -473,8 +469,7 @@
       "calendar.css",
       "date-input.css",
       "datetime-input.css",
-      "field.css",
-      "popover.css"
+      "field.css"
     ],
     "js": [
       "04-date-util.js",
@@ -492,10 +487,8 @@
       "aspect-ratio.css",
       "button.css",
       "calendar.css",
-      "date-input.css",
       "date-range-input.css",
-      "field.css",
-      "popover.css"
+      "field.css"
     ],
     "js": [
       "04-date-util.js",
@@ -517,7 +510,6 @@
       "datetime-input.css",
       "field.css",
       "icon.css",
-      "popover.css",
       "time-input.css"
     ],
     "js": [
@@ -578,7 +570,6 @@
       "app-shell.css",
       "aspect-ratio.css",
       "button-group.css",
-      "dialog.css",
       "drawer.css",
       "field.css"
     ],
@@ -1000,7 +991,6 @@
       "avatar.css",
       "button-group.css",
       "button.css",
-      "date-input.css",
       "metadata-list.css",
       "overflow-list.css"
     ],
@@ -1033,7 +1023,6 @@
       "button-group.css",
       "button.css",
       "check.css",
-      "date-input.css",
       "popover.css"
     ],
     "js": [
@@ -1378,7 +1367,6 @@
       "chart.css",
       "chat.css",
       "datatable.css",
-      "dialog.css",
       "drawer.css",
       "field.css",
       "filter-bar.css",
@@ -1426,7 +1414,6 @@
       "button-group.css",
       "button.css",
       "check.css",
-      "dialog.css",
       "drawer.css",
       "empty.css",
       "filter-bar.css",
@@ -1516,9 +1503,7 @@
       "button-group.css",
       "button.css",
       "chart.css",
-      "context-menu.css",
       "datatable.css",
-      "dialog.css",
       "drawer.css",
       "empty.css",
       "field.css",
@@ -1544,7 +1529,6 @@
       "datatable.js",
       "drawer.js",
       "inline-confirm.js",
-      "menu.js",
       "sidebar.js",
       "toast.js"
     ],
@@ -1639,10 +1623,8 @@
       "00-base.css",
       "aspect-ratio.css",
       "button.css",
-      "date-input.css",
       "datetime-input.css",
       "field.css",
-      "popover.css",
       "time-input.css"
     ],
     "js": [
