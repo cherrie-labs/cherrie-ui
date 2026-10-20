@@ -17,8 +17,8 @@
   },
   "lastChange": {
     "by": "김영준",
-    "at": "2026-10-19T07:20:00Z",
+    "at": "2026-10-20T03:39:01Z",
     "via": "Claude Code",
-    "note": "새 RowList: 표처럼 열이 맞는 목록(앞 표식·두 줄 제목·분류 점·끝 칸·+n 열, 행 클릭과 안쪽 링크 우선)"
+    "note": "플랫폼 기능 먼저: 모달은 <dialog>, 떠 있는 상자는 popover + CSS anchor positioning, Accordion 은 <details name>, ScrollArea 는 scroll-driven animation. README 에 지원 브라우저(기준선 Safari 26) 방침"
   }
 }
