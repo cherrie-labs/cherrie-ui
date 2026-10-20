@@ -38,4 +38,3 @@
   .ui-top-nav__links { display: none; }
   .ui-top-nav .ui-top-nav__toggle { display: inline-flex; order: -1; margin-left: calc(-1 * var(--space-8)); }
 }
-.ui-top-nav .ui-menu a.ui-menu__item { text-decoration: none; }

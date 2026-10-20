@@ -17,3 +17,4 @@
 .ui-avatar-stack .ui-avatar { box-shadow: 0 0 0 2px var(--surface); }
 .ui-avatar-stack .ui-avatar + .ui-avatar { margin-left: -8px; }
 .ui-avatar--more { background: var(--surface-sunken); color: var(--text-2); }
+a.ui-avatar { text-decoration: none; }

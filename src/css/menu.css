@@ -15,7 +15,7 @@
 .ui-menu__item {
   display: flex; align-items: center; gap: var(--space-8); width: 100%; min-height: var(--control-sm); padding: 0 var(--space-8);
   border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text);
-  font: 400 14px/20px var(--font-sans); text-align: left; cursor: pointer;
+  font: 400 14px/20px var(--font-sans); text-align: left; text-decoration: none; cursor: pointer;
 }
 .ui-menu__item:hover, .ui-menu__item:focus-visible { background: var(--surface-hover); }
 .ui-menu__item:active { background: var(--surface-pressed); }
