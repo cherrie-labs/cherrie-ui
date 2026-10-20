@@ -33,8 +33,17 @@ JS_ICON = re.compile(r'icon\(\s*["\']([a-z0-9-]+)["\']')
 def css_index():
     owner = {}
     for f in sorted((SRC / "css").glob("*.css")):
-        for c in set(CLASS_DEF.findall(f.read_text())):
+        text = f.read_text()
+        if f.name in ALWAYS_CSS:
+            # 늘 담는 파일의 공용 규칙은 :is()·:where() 안에서 컴포넌트 클래스를 이름만 부른다. 그 클래스의 주인은 컴포넌트 CSS 다
+            text = re.sub(r":(?:is|where)\([^)]*\)", "", text)
+        for c in set(CLASS_DEF.findall(text)):
             owner.setdefault(c, f.name)
+    # 다른 CSS 가 조합 선택자로 먼저 부른 클래스도 이름이 같은 파일이 주인이다(.ui-popover → popover.css)
+    for c in owner:
+        same = SRC / "css" / (c[3:].split("__")[0].split("--")[0] + ".css")
+        if same.exists():
+            owner[c] = same.name
     return owner
 
 

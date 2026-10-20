@@ -3,7 +3,7 @@
     "css": [
       "00-base.css",
       "accordion.css",
-      "aspect-ratio.css"
+      "icon.css"
     ],
     "js": [],
     "icons": [
@@ -14,9 +14,9 @@
     "css": [
       "00-base.css",
       "alert.css",
-      "aspect-ratio.css",
       "button-group.css",
-      "button.css"
+      "button.css",
+      "icon.css"
     ],
     "js": [],
     "icons": [
@@ -30,14 +30,14 @@
     "css": [
       "00-base.css",
       "app-shell.css",
-      "aspect-ratio.css",
       "avatar.css",
       "badge.css",
       "button-group.css",
       "button.css",
+      "dialog.css",
       "drawer.css",
       "field.css",
-      "filter-bar.css",
+      "icon.css",
       "section.css",
       "sidebar.css",
       "stack.css",
@@ -70,7 +70,8 @@
       "00-base.css",
       "aspect-ratio.css",
       "button-group.css",
-      "button.css"
+      "button.css",
+      "icon.css"
     ],
     "js": [],
     "icons": [
@@ -88,10 +89,9 @@
   "Badge": {
     "css": [
       "00-base.css",
-      "app-shell.css",
-      "aspect-ratio.css",
       "badge.css",
-      "button-group.css"
+      "button-group.css",
+      "icon.css"
     ],
     "js": [],
     "icons": [
@@ -101,10 +101,10 @@
   "Banner": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
       "banner.css",
       "button-group.css",
-      "button.css"
+      "button.css",
+      "icon.css"
     ],
     "js": [
       "banner.js"
@@ -121,8 +121,8 @@
   "Blockquote": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
       "blockquote.css",
+      "icon.css",
       "link.css"
     ],
     "js": [],
@@ -133,10 +133,10 @@
   "BottomSheet": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
       "avatar.css",
       "bottom-sheet.css",
-      "button-group.css"
+      "button-group.css",
+      "icon.css"
     ],
     "js": [
       "bottom-sheet.js"
@@ -149,8 +149,8 @@
   "Breadcrumb": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
-      "breadcrumb.css"
+      "breadcrumb.css",
+      "icon.css"
     ],
     "js": [],
     "icons": [
@@ -161,9 +161,10 @@
   "Button": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
       "button-group.css",
-      "button.css"
+      "button.css",
+      "icon.css",
+      "spinner.css"
     ],
     "js": [],
     "icons": [
@@ -175,10 +176,9 @@
   "ButtonGroup": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
       "button-group.css",
       "button.css",
-      "context-menu.css",
+      "icon.css",
       "menu.css"
     ],
     "js": [
@@ -191,10 +191,10 @@
   "Calendar": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
       "button.css",
       "calendar.css",
-      "field.css"
+      "field.css",
+      "icon.css"
     ],
     "js": [
       "04-date-util.js",
@@ -208,7 +208,6 @@
   "Card": {
     "css": [
       "00-base.css",
-      "app-shell.css",
       "badge.css",
       "button-group.css",
       "button.css",
@@ -220,12 +219,11 @@
   "Chart": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
       "button-group.css",
       "button.css",
       "card.css",
       "chart.css",
-      "datatable.css",
+      "icon.css",
       "segmented.css",
       "stat.css",
       "table.css"
@@ -242,11 +240,11 @@
   "Chat": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
       "avatar.css",
       "button-group.css",
       "button.css",
-      "chat.css"
+      "chat.css",
+      "icon.css"
     ],
     "js": [
       "01-icons.js",
@@ -266,11 +264,11 @@
   "ChatPanel": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
       "avatar.css",
       "button-group.css",
       "button.css",
-      "chat.css"
+      "chat.css",
+      "icon.css"
     ],
     "js": [
       "01-icons.js",
@@ -303,7 +301,7 @@
       "cluster.css",
       "datatable.css",
       "field.css",
-      "metadata-list.css"
+      "tag.css"
     ],
     "js": [],
     "icons": []
@@ -311,9 +309,9 @@
   "CodeBlock": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
       "button.css",
-      "code-block.css"
+      "code-block.css",
+      "icon.css"
     ],
     "js": [
       "01-icons.js",
@@ -329,11 +327,11 @@
   "Combobox": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
-      "button.css",
       "combobox.css",
       "field.css",
-      "listbox.css"
+      "icon.css",
+      "listbox.css",
+      "spinner.css"
     ],
     "js": [
       "01-icons.js",
@@ -352,9 +350,9 @@
   "CommandPalette": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
       "button-group.css",
       "command-palette.css",
+      "icon.css",
       "kbd.css"
     ],
     "js": [
@@ -370,11 +368,11 @@
   "Composer": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
       "avatar.css",
       "button-group.css",
       "button.css",
-      "chat.css"
+      "chat.css",
+      "icon.css"
     ],
     "js": [
       "01-icons.js",
@@ -403,8 +401,8 @@
   "ContextMenu": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
       "context-menu.css",
+      "icon.css",
       "kbd.css",
       "menu.css"
     ],
@@ -425,20 +423,16 @@
   "DataTable": {
     "css": [
       "00-base.css",
-      "app-shell.css",
-      "aspect-ratio.css",
       "badge.css",
       "button-group.css",
       "button.css",
       "chart.css",
       "check.css",
-      "context-menu.css",
       "datatable.css",
       "empty.css",
       "field.css",
-      "list.css",
+      "icon.css",
       "menu.css",
-      "metadata-list.css",
       "pagination.css",
       "skeleton.css",
       "table.css",
@@ -464,12 +458,12 @@
   "DateInput": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
       "button.css",
       "calendar.css",
       "date-input.css",
-      "datetime-input.css",
-      "field.css"
+      "field.css",
+      "icon.css",
+      "popover.css"
     ],
     "js": [
       "04-date-util.js",
@@ -484,11 +478,12 @@
   "DateRangeInput": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
       "button.css",
       "calendar.css",
       "date-range-input.css",
-      "field.css"
+      "field.css",
+      "icon.css",
+      "popover.css"
     ],
     "js": [
       "04-date-util.js",
@@ -503,13 +498,13 @@
   "DateTimeInput": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
       "button.css",
       "calendar.css",
       "date-input.css",
       "datetime-input.css",
       "field.css",
       "icon.css",
+      "popover.css",
       "time-input.css"
     ],
     "js": [
@@ -540,9 +535,9 @@
     "css": [
       "00-base.css",
       "app-shell.css",
-      "aspect-ratio.css",
       "button-group.css",
-      "dialog.css"
+      "dialog.css",
+      "icon.css"
     ],
     "js": [
       "dialog.js"
@@ -568,10 +563,11 @@
     "css": [
       "00-base.css",
       "app-shell.css",
-      "aspect-ratio.css",
       "button-group.css",
+      "dialog.css",
       "drawer.css",
-      "field.css"
+      "field.css",
+      "icon.css"
     ],
     "js": [
       "01-icons.js",
@@ -586,9 +582,9 @@
   "EmptyState": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
       "button-group.css",
-      "empty.css"
+      "empty.css",
+      "icon.css"
     ],
     "js": [],
     "icons": [
@@ -601,8 +597,8 @@
   "FileUpload": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
       "button.css",
+      "icon.css",
       "progress.css",
       "upload.css"
     ],
@@ -617,12 +613,11 @@
   "FilterBar": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
       "button-group.css",
       "button.css",
       "field.css",
       "filter-bar.css",
-      "metadata-list.css",
+      "icon.css",
       "tag.css"
     ],
     "js": [],
@@ -634,13 +629,13 @@
     "css": [
       "00-base.css",
       "alert.css",
-      "aspect-ratio.css",
       "button-group.css",
       "button.css",
       "check.css",
       "datatable.css",
       "field.css",
-      "form-layout.css"
+      "form-layout.css",
+      "icon.css"
     ],
     "js": [
       "form-layout.js"
@@ -662,7 +657,6 @@
   "Heading": {
     "css": [
       "00-base.css",
-      "app-shell.css",
       "badge.css",
       "button-group.css",
       "button.css",
@@ -688,7 +682,6 @@
   "Icon": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
       "icon.css"
     ],
     "js": [],
@@ -750,13 +743,11 @@
   "InlineConfirm": {
     "css": [
       "00-base.css",
-      "app-shell.css",
-      "aspect-ratio.css",
       "badge.css",
       "button-group.css",
       "button.css",
       "card.css",
-      "filter-bar.css",
+      "icon.css",
       "inline-confirm.css",
       "metadata-list.css",
       "section.css"
@@ -790,10 +781,10 @@
   "List": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
       "avatar.css",
       "button.css",
       "empty.css",
+      "icon.css",
       "list.css",
       "skeleton.css"
     ],
@@ -811,15 +802,14 @@
     "css": [
       "00-base.css",
       "alert.css",
-      "aspect-ratio.css",
       "button.css",
       "code-block.css",
-      "datatable.css",
       "diagram.css",
-      "list.css",
+      "icon.css",
       "mermaid.css",
       "prose.css",
       "skeleton.css",
+      "tabs.css",
       "text.css",
       "tooltip.css"
     ],
@@ -839,10 +829,9 @@
   "Menu": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
       "button-group.css",
       "button.css",
-      "context-menu.css",
+      "icon.css",
       "kbd.css",
       "menu.css"
     ],
@@ -863,13 +852,12 @@
     "css": [
       "00-base.css",
       "alert.css",
-      "aspect-ratio.css",
       "button.css",
-      "datatable.css",
       "diagram.css",
-      "list.css",
+      "icon.css",
       "mermaid.css",
       "skeleton.css",
+      "tabs.css",
       "text.css",
       "tooltip.css"
     ],
@@ -888,10 +876,9 @@
   "MetadataList": {
     "css": [
       "00-base.css",
-      "app-shell.css",
-      "aspect-ratio.css",
       "badge.css",
       "button.css",
+      "icon.css",
       "link.css",
       "metadata-list.css"
     ],
@@ -908,9 +895,9 @@
   "MobileNav": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
       "button-group.css",
       "button.css",
+      "icon.css",
       "mobile-nav.css"
     ],
     "js": [
@@ -930,12 +917,12 @@
   "MultiSelect": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
-      "button.css",
       "field.css",
+      "icon.css",
       "listbox.css",
-      "metadata-list.css",
-      "multi-select.css"
+      "multi-select.css",
+      "spinner.css",
+      "tag.css"
     ],
     "js": [
       "01-icons.js",
@@ -954,8 +941,8 @@
   "NumberInput": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
       "field.css",
+      "icon.css",
       "number-input.css"
     ],
     "js": [
@@ -970,10 +957,10 @@
   "OtpInput": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
       "button-group.css",
       "button.css",
       "field.css",
+      "icon.css",
       "otp-input.css"
     ],
     "js": [
@@ -991,8 +978,9 @@
       "avatar.css",
       "button-group.css",
       "button.css",
-      "metadata-list.css",
-      "overflow-list.css"
+      "overflow-list.css",
+      "popover.css",
+      "tag.css"
     ],
     "js": [
       "overflow-list.js"
@@ -1002,10 +990,9 @@
   "Pagination": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
       "button-group.css",
       "button.css",
-      "datatable.css",
+      "icon.css",
       "pagination.css"
     ],
     "js": [
@@ -1019,10 +1006,10 @@
   "Popover": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
       "button-group.css",
       "button.css",
       "check.css",
+      "icon.css",
       "popover.css"
     ],
     "js": [
@@ -1064,7 +1051,7 @@
   "ScrollArea": {
     "css": [
       "00-base.css",
-      "app-shell.css",
+      "badge.css",
       "button-group.css",
       "button.css",
       "list.css",
@@ -1080,7 +1067,6 @@
       "00-base.css",
       "button-group.css",
       "button.css",
-      "filter-bar.css",
       "section.css"
     ],
     "js": [],
@@ -1089,7 +1075,7 @@
   "SegmentedControl": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
+      "icon.css",
       "segmented.css"
     ],
     "js": [
@@ -1109,9 +1095,9 @@
   "Select": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
       "datatable.css",
-      "field.css"
+      "field.css",
+      "icon.css"
     ],
     "js": [],
     "icons": [
@@ -1122,9 +1108,8 @@
   "SelectableCard": {
     "css": [
       "00-base.css",
-      "app-shell.css",
-      "aspect-ratio.css",
       "badge.css",
+      "icon.css",
       "selectable-card.css"
     ],
     "js": [],
@@ -1136,9 +1121,8 @@
   "SidebarNav": {
     "css": [
       "00-base.css",
-      "app-shell.css",
-      "aspect-ratio.css",
       "badge.css",
+      "icon.css",
       "sidebar.css"
     ],
     "js": [
@@ -1159,8 +1143,6 @@
       "00-base.css",
       "button-group.css",
       "card.css",
-      "list.css",
-      "mermaid.css",
       "skeleton.css"
     ],
     "js": [],
@@ -1179,7 +1161,6 @@
   "Spinner": {
     "css": [
       "00-base.css",
-      "button.css",
       "spinner.css"
     ],
     "js": [],
@@ -1199,11 +1180,10 @@
   "Stat": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
       "button-group.css",
       "button.css",
       "chart.css",
-      "datatable.css",
+      "icon.css",
       "segmented.css",
       "stat.css",
       "table.css"
@@ -1250,7 +1230,8 @@
   },
   "Switch": {
     "css": [
-      "00-base.css"
+      "00-base.css",
+      "switch.css"
     ],
     "js": [],
     "icons": []
@@ -1258,16 +1239,13 @@
   "Table": {
     "css": [
       "00-base.css",
-      "app-shell.css",
-      "aspect-ratio.css",
       "badge.css",
       "button-group.css",
       "button.css",
       "chart.css",
       "check.css",
-      "datatable.css",
       "empty.css",
-      "list.css",
+      "icon.css",
       "skeleton.css",
       "table.css"
     ],
@@ -1281,9 +1259,7 @@
   "Tabs": {
     "css": [
       "00-base.css",
-      "app-shell.css",
       "badge.css",
-      "datatable.css",
       "tabs.css"
     ],
     "js": [
@@ -1294,8 +1270,7 @@
   "Tag": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
-      "metadata-list.css",
+      "icon.css",
       "tag.css"
     ],
     "js": [],
@@ -1306,13 +1281,14 @@
   "TagInput": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
       "button-group.css",
       "button.css",
       "field.css",
+      "icon.css",
       "listbox.css",
-      "metadata-list.css",
-      "tag-input.css"
+      "spinner.css",
+      "tag-input.css",
+      "tag.css"
     ],
     "js": [
       "01-icons.js",
@@ -1331,7 +1307,6 @@
     "css": [
       "00-base.css",
       "alert.css",
-      "aspect-ratio.css",
       "button-group.css",
       "button.css",
       "check.css",
@@ -1339,7 +1314,9 @@
       "divider.css",
       "field.css",
       "heading.css",
+      "icon.css",
       "link.css",
+      "spinner.css",
       "text.css",
       "toast.css"
     ],
@@ -1358,7 +1335,6 @@
     "css": [
       "00-base.css",
       "app-shell.css",
-      "aspect-ratio.css",
       "avatar.css",
       "badge.css",
       "button-group.css",
@@ -1366,10 +1342,10 @@
       "card.css",
       "chart.css",
       "chat.css",
-      "datatable.css",
+      "dialog.css",
       "drawer.css",
       "field.css",
-      "filter-bar.css",
+      "icon.css",
       "link.css",
       "list.css",
       "section.css",
@@ -1409,15 +1385,15 @@
     "css": [
       "00-base.css",
       "app-shell.css",
-      "aspect-ratio.css",
       "avatar.css",
       "button-group.css",
       "button.css",
       "check.css",
+      "dialog.css",
       "drawer.css",
       "empty.css",
-      "filter-bar.css",
       "grid.css",
+      "icon.css",
       "link.css",
       "list.css",
       "progress.css",
@@ -1450,12 +1426,11 @@
   "TemplateError": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
       "button-group.css",
-      "button.css",
-      "datatable.css",
       "heading.css",
+      "icon.css",
       "link.css",
+      "spinner.css",
       "tabs.css",
       "text.css",
       "toast.css"
@@ -1470,7 +1445,6 @@
     "css": [
       "00-base.css",
       "alert.css",
-      "aspect-ratio.css",
       "breadcrumb.css",
       "button-group.css",
       "button.css",
@@ -1480,6 +1454,8 @@
       "field.css",
       "form-layout.css",
       "heading.css",
+      "icon.css",
+      "spinner.css",
       "toast.css"
     ],
     "js": [
@@ -1496,7 +1472,6 @@
     "css": [
       "00-base.css",
       "app-shell.css",
-      "aspect-ratio.css",
       "avatar.css",
       "badge.css",
       "breadcrumb.css",
@@ -1504,14 +1479,15 @@
       "button.css",
       "chart.css",
       "datatable.css",
+      "dialog.css",
       "drawer.css",
       "empty.css",
       "field.css",
-      "filter-bar.css",
       "heading.css",
+      "icon.css",
       "inline-confirm.css",
       "link.css",
-      "list.css",
+      "menu.css",
       "metadata-list.css",
       "pagination.css",
       "section.css",
@@ -1555,7 +1531,6 @@
     "css": [
       "00-base.css",
       "app-shell.css",
-      "aspect-ratio.css",
       "avatar.css",
       "button-group.css",
       "button.css",
@@ -1563,11 +1538,13 @@
       "dialog.css",
       "drawer.css",
       "field.css",
-      "filter-bar.css",
       "form-layout.css",
+      "icon.css",
       "list.css",
       "section.css",
       "sidebar.css",
+      "spinner.css",
+      "switch.css",
       "text.css",
       "toast.css"
     ],
@@ -1605,10 +1582,10 @@
   "TextField": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
       "button-group.css",
       "datatable.css",
-      "field.css"
+      "field.css",
+      "icon.css"
     ],
     "js": [
       "field.js"
@@ -1621,10 +1598,10 @@
   "TimeInput": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
       "button.css",
-      "datetime-input.css",
       "field.css",
+      "icon.css",
+      "popover.css",
       "time-input.css"
     ],
     "js": [
@@ -1647,9 +1624,9 @@
   "Timer": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
       "button-group.css",
       "button.css",
+      "icon.css",
       "text.css",
       "timer.css"
     ],
@@ -1679,8 +1656,8 @@
   "Toast": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
       "button-group.css",
+      "icon.css",
       "toast.css"
     ],
     "js": [
@@ -1691,7 +1668,7 @@
   "ToggleButton": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
+      "icon.css",
       "toggle-button.css"
     ],
     "js": [],
@@ -1707,7 +1684,7 @@
   "ToggleGroup": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
+      "icon.css",
       "toggle-button.css",
       "toggle-group.css"
     ],
@@ -1727,10 +1704,9 @@
   "Toolbar": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
       "button-group.css",
       "button.css",
-      "context-menu.css",
+      "icon.css",
       "menu.css",
       "segmented.css",
       "toggle-button.css",
@@ -1764,8 +1740,8 @@
   "Tooltip": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
       "button.css",
+      "icon.css",
       "kbd.css",
       "tooltip.css"
     ],
@@ -1781,11 +1757,10 @@
   "TopNav": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
       "avatar.css",
       "button-group.css",
       "button.css",
-      "context-menu.css",
+      "icon.css",
       "menu.css",
       "mobile-nav.css",
       "top-nav.css"
@@ -1813,8 +1788,8 @@
   "TreeList": {
     "css": [
       "00-base.css",
-      "aspect-ratio.css",
       "check.css",
+      "icon.css",
       "tree-list.css"
     ],
     "js": [
