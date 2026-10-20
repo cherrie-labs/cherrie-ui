@@ -10,11 +10,11 @@
 .ui-overlay[data-state="closing"] .ui-dialog { animation: ui-dialog-out var(--duration-quick) var(--ease-smooth-out) forwards; }
 .ui-dialog--lg { width: min(720px, 100%); }
 .ui-dialog__head { display: flex; align-items: flex-start; gap: var(--space-12); }
-.ui-dialog__title { flex: 1; margin: 0; font: 600 20px/28px var(--font-sans); letter-spacing: -0.01em; color: var(--text); text-wrap: balance; }
+.ui-dialog__title { flex: 1; margin: 0; font: 600 var(--type-heading-2-size)/var(--type-heading-2-line) var(--font-sans); letter-spacing: -0.01em; color: var(--text); text-wrap: balance; }
 .ui-dialog__close { display: grid; place-items: center; width: var(--control-sm); height: var(--control-sm); margin: -4px -8px 0 0; border: 0; border-radius: var(--radius-md); background: transparent; color: var(--text-2); cursor: pointer; }
 .ui-dialog__close:hover { background: var(--surface-hover); color: var(--text); }
 .ui-dialog__close svg { width: var(--icon-md); height: var(--icon-md); }
-.ui-dialog__body { font: 400 15px/24px var(--font-sans); color: var(--text-2); }
+.ui-dialog__body { font: 400 var(--type-title-size)/var(--type-title-line) var(--font-sans); color: var(--text-2); }
 .ui-dialog__foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-8); }
 @keyframes ui-dialog-in { from { opacity: 0; scale: var(--scale-large); } }
 @keyframes ui-dialog-out { to { opacity: 0; scale: var(--scale-large); } }

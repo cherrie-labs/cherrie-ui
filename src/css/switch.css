@@ -1,5 +1,5 @@
 /* Switch */
-.ui-switch { display: inline-flex; align-items: center; gap: var(--space-12); cursor: pointer; font: 400 15px/24px var(--font-sans); color: var(--text); }
+.ui-switch { display: inline-flex; align-items: center; gap: var(--space-12); cursor: pointer; font: 400 var(--type-title-size)/var(--type-title-line) var(--font-sans); color: var(--text); }
 .ui-switch__track {
   position: relative; flex: none; width: 40px; height: 24px; border-radius: var(--radius-full);
   background: var(--surface-sunken); border: 1.5px solid var(--border-hover);

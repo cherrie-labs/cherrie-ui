@@ -4,15 +4,15 @@
   --_digits: 2;
   min-width: 0; max-width: 100%; margin: 0; border: 1px solid var(--border); border-radius: var(--radius-lg);
   background: var(--code-bg); color: var(--code-text); overflow: clip;
-  font: 400 12.5px/20px var(--font-mono);
+  font: var(--type-code);
 }
 .ui-code-block__head {
   display: flex; align-items: center; gap: var(--space-12); min-height: var(--control-lg);
   padding: var(--space-4) var(--space-8) var(--space-4) var(--space-16);
   border-bottom: 1px solid var(--border);
 }
-.ui-code-block__file { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 12.5px/18px var(--font-mono); color: var(--text); }
-.ui-code-block__lang { flex: none; font: 500 12px/16px var(--font-sans); color: var(--text-3); }
+.ui-code-block__file { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 var(--type-code-size)/var(--type-code-line) var(--font-mono); color: var(--text); }
+.ui-code-block__lang { flex: none; font: var(--type-caption); color: var(--text-3); }
 .ui-code-block__head > .ui-code-block__lang:first-child { margin-right: auto; }
 .ui-code-block__file + .ui-code-block__lang { margin-right: auto; }
 .ui-code-block__file:only-child { margin-right: auto; }
@@ -70,7 +70,7 @@
 .ui-code-block__status { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* 인라인 코드 — 글 속 */
-.ui-code { padding: 1px var(--space-4); border-radius: var(--radius-xs); background: var(--code-bg); color: var(--code-text); font: 400 12.5px/18px var(--font-mono); word-break: break-all; }
+.ui-code { padding: 1px var(--space-4); border-radius: var(--radius-xs); background: var(--code-bg); color: var(--code-text); font: var(--type-code); word-break: break-all; }
 
 /* 문법 색 — highlight.js 결과 클래스를 code-* 토큰에 잇는다(라이브러리 기본 테마는 쓰지 않는다) */
 .ui-code-block .hljs-keyword, .ui-code-block .hljs-selector-tag, .ui-code-block .hljs-literal, .ui-code-block .hljs-name,

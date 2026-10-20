@@ -1,5 +1,5 @@
 /* Breadcrumb */
-.ui-breadcrumb__list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); margin: 0; padding: 0; list-style: none; font: 400 14px/20px var(--font-sans); }
+.ui-breadcrumb__list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); margin: 0; padding: 0; list-style: none; font: 400 var(--type-label-size)/var(--type-label-line) var(--font-sans); }
 .ui-breadcrumb__item { display: inline-flex; align-items: center; gap: var(--space-4); min-width: 0; }
 .ui-breadcrumb__link { color: var(--text-2); text-decoration: none; border-radius: var(--radius-xs); transition: color var(--duration-quick) var(--ease-smooth-out); }
 .ui-breadcrumb__link:hover { color: var(--text); }

@@ -2,7 +2,7 @@
 .ui-chat { position: relative; display: flex; flex-direction: column; gap: var(--space-20); min-height: 0; overflow-y: auto; padding: var(--space-16); scroll-behavior: smooth; overscroll-behavior: contain; }
 
 /* 날짜 구분 */
-.ui-chat__day { display: flex; align-items: center; gap: var(--space-12); font: 500 12px/16px var(--font-sans); color: var(--text-3); }
+.ui-chat__day { display: flex; align-items: center; gap: var(--space-12); font: var(--type-caption); color: var(--text-3); }
 .ui-chat__day::before, .ui-chat__day::after { content: ""; flex: 1; height: 1px; background: var(--border); }
 
 /* 메시지 한 건: 얼굴 칸 + 본문 칸 */
@@ -11,9 +11,9 @@
 .ui-chat__avatar > img { width: 28px; height: 28px; display: block; }
 .ui-chat__avatar > .ui-avatar { --_s: 28px; }
 .ui-chat__head { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--space-4) var(--space-8); min-width: 0; }
-.ui-chat__author { font: 600 13px/20px var(--font-sans); color: var(--text); }
-.ui-chat__time { font: 500 12px/16px var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text-3); }
-.ui-chat__text { min-width: 0; font: 400 14px/22px var(--font-sans); color: var(--text); overflow-wrap: anywhere; white-space: pre-wrap; }
+.ui-chat__author { font: 600 var(--type-body-sm-size)/var(--type-body-sm-line) var(--font-sans); color: var(--text); }
+.ui-chat__time { font: 500 var(--type-caption-size)/var(--type-caption-line) var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text-3); }
+.ui-chat__text { min-width: 0; font: var(--type-body); color: var(--text); overflow-wrap: anywhere; white-space: pre-wrap; }
 .ui-chat__text > :first-child { margin-top: 0; }
 .ui-chat__text > :last-child { margin-bottom: 0; }
 
@@ -23,16 +23,16 @@
 .ui-chat__msg--mine .ui-chat__foot { justify-content: flex-end; }
 
 /* 시스템 안내: 가운데 한 줄 */
-.ui-chat__note { align-self: center; max-width: 80%; font: 400 13px/20px var(--font-sans); color: var(--text-3); text-align: center; }
+.ui-chat__note { align-self: center; max-width: 80%; font: var(--type-body-sm); color: var(--text-3); text-align: center; }
 
 /* 발: 시각·상태·동작 */
 .ui-chat__foot { grid-column: 2; display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-4) var(--space-8); }
 .ui-chat__foot:empty { display: none; }
 .ui-chat__msg--mine .ui-chat__foot { grid-column: 1; }
-.ui-chat__status { font: 500 12px/16px var(--font-sans); color: var(--text-3); }
+.ui-chat__status { font: var(--type-caption); color: var(--text-3); }
 .ui-chat__status--failed { display: inline-flex; align-items: center; gap: var(--space-4); color: var(--danger-text); }
 .ui-chat__status--failed svg { width: 14px; height: 14px; }
-.ui-chat__retry { padding: 0; border: 0; background: none; font: 600 12px/16px var(--font-sans); color: var(--danger-text); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.ui-chat__retry { padding: 0; border: 0; background: none; font: 600 var(--type-caption-size)/var(--type-caption-line) var(--font-sans); color: var(--danger-text); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .ui-chat__actions { display: inline-flex; gap: 2px; opacity: 0; transition: opacity var(--duration-quick) var(--ease-smooth-out); }
 .ui-chat__msg:hover .ui-chat__actions, .ui-chat__msg:focus-within .ui-chat__actions { opacity: 1; }
 @media (hover: none) { .ui-chat__actions { opacity: 1; } }
@@ -42,9 +42,9 @@
 
 /* 근거: 답 안에서 누르는 작은 단추. 글줄 안에 놓여 24px 이지만 테두리로 누를 수 있음을 알린다 */
 .ui-chat__cites { grid-column: 2; display: flex; flex-wrap: wrap; gap: var(--space-4); }
-.ui-chat__cite { display: inline-flex; align-items: center; gap: var(--space-4); max-width: 220px; height: 24px; padding: 0 var(--space-8); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--text-2); font: 500 12px/16px var(--font-sans); text-decoration: none; cursor: pointer; transition: border-color var(--duration-quick) var(--ease-smooth-out), color var(--duration-quick) var(--ease-smooth-out); }
+.ui-chat__cite { display: inline-flex; align-items: center; gap: var(--space-4); max-width: 220px; height: 24px; padding: 0 var(--space-8); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--text-2); font: var(--type-caption); text-decoration: none; cursor: pointer; transition: border-color var(--duration-quick) var(--ease-smooth-out), color var(--duration-quick) var(--ease-smooth-out); }
 .ui-chat__cite > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ui-chat__cite b { font: 500 11px/16px var(--font-mono); color: var(--text-3); }
+.ui-chat__cite b { font: var(--type-overline); letter-spacing: var(--type-overline-tracking); color: var(--text-3); }
 .ui-chat__cite:hover { border-color: var(--border-hover); color: var(--text); }
 .ui-chat__cite:focus-visible, .ui-chat__retry:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
@@ -69,7 +69,7 @@
 
 /* 첫 화면: 무엇을 할 수 있는지 한 문장 + 눌러서 바로 보내는 예시 */
 .ui-chat__intro { display: grid; gap: var(--space-12); padding: var(--space-8) 0; }
-.ui-chat__intro p { margin: 0; font: 400 14px/22px var(--font-sans); color: var(--text-2); }
+.ui-chat__intro p { margin: 0; font: var(--type-body); color: var(--text-2); }
 .ui-chat__suggest { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-8); }
 .ui-chat__suggest .ui-btn { height: auto; min-height: var(--control-sm); padding-block: var(--space-6); white-space: normal; text-align: left; justify-content: flex-start; }
 
@@ -77,11 +77,11 @@
 .ui-composer { display: grid; gap: var(--space-4); padding: var(--space-8); border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: var(--surface); transition: border-color var(--duration-quick) var(--ease-smooth-out); }
 .ui-composer:hover { border-color: var(--border-hover); }
 .ui-composer:focus-within { border-color: var(--accent); }
-.ui-composer__input { display: block; width: 100%; min-height: 24px; max-height: calc(22px * 8 + var(--space-8)); margin: 0; padding: var(--space-4); border: 0; outline: 0; resize: none; background: transparent; font: 400 14px/22px var(--font-sans); color: var(--text); overflow-y: auto; }
+.ui-composer__input { display: block; width: 100%; min-height: 24px; max-height: calc(22px * 8 + var(--space-8)); margin: 0; padding: var(--space-4); border: 0; outline: 0; resize: none; background: transparent; font: var(--type-body); color: var(--text); overflow-y: auto; }
 .ui-composer__input::placeholder { color: var(--text-3); }
 .ui-composer__bar { display: flex; align-items: center; gap: var(--space-8); }
 .ui-composer__tools { display: flex; align-items: center; gap: 2px; margin-right: auto; }
-.ui-composer__hint { font: 400 12px/16px var(--font-sans); color: var(--text-3); }
+.ui-composer__hint { font: 400 var(--type-caption-size)/var(--type-caption-line) var(--font-sans); color: var(--text-3); }
 .ui-composer__send, .ui-composer__stop { flex: none; }
 .ui-composer__stop { display: none; }
 .ui-composer[data-state="streaming"] .ui-composer__send { display: none; }
@@ -94,7 +94,7 @@
   position: fixed; z-index: var(--z-dropdown); right: max(var(--space-20), env(safe-area-inset-right, 0px)); bottom: max(var(--space-20), env(safe-area-inset-bottom, 0px));
   display: inline-flex; align-items: center; gap: var(--space-8); height: var(--control-lg); padding: 0 var(--space-20) 0 var(--space-12);
   border: 1px solid var(--border-strong); border-radius: var(--radius-full); background: var(--surface-raised); color: var(--text); box-shadow: var(--shadow-md);
-  font: 600 14px/20px var(--font-sans); cursor: pointer; transition: border-color var(--duration-quick) var(--ease-smooth-out), translate var(--duration-quick) var(--ease-smooth-out);
+  font: 600 var(--type-label-size)/var(--type-label-line) var(--font-sans); cursor: pointer; transition: border-color var(--duration-quick) var(--ease-smooth-out), translate var(--duration-quick) var(--ease-smooth-out);
 }
 .ui-chat-launcher:hover { border-color: var(--border-hover); translate: 0 -1px; }
 .ui-chat-launcher:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
@@ -114,8 +114,8 @@
 @keyframes ui-chat-panel-out { to { opacity: 0; translate: 0 var(--distance-base); scale: var(--scale-tiny); } }
 .ui-chat-panel__head { flex: none; display: flex; align-items: center; gap: var(--space-10); min-height: calc(var(--control-lg) + var(--space-8)); padding: 0 var(--space-8) 0 var(--space-16); border-bottom: 1px solid var(--border); }
 .ui-chat-panel__head > img { width: 28px; height: 28px; flex: none; }
-.ui-chat-panel__title { flex: 1; min-width: 0; margin: 0; font: 600 15px/22px var(--font-sans); color: var(--text); }
-.ui-chat-panel__sub { display: block; font: 400 12px/16px var(--font-sans); color: var(--text-3); }
+.ui-chat-panel__title { flex: 1; min-width: 0; margin: 0; font: 600 var(--type-title-size)/var(--type-title-line) var(--font-sans); color: var(--text); }
+.ui-chat-panel__sub { display: block; font: 400 var(--type-caption-size)/var(--type-caption-line) var(--font-sans); color: var(--text-3); }
 .ui-chat-panel > .ui-chat { flex: 1; }
 .ui-chat-panel__foot { flex: none; padding: var(--space-12); border-top: 1px solid var(--border); }
 @media (max-width: 500px) {

@@ -16,7 +16,7 @@
 .ui-popover--end[popover] { position-area: block-end span-inline-start; }
 .ui-popover--top.ui-popover--end[popover] { position-area: block-start span-inline-start; }
 .ui-popover:focus { outline: none; }
-.ui-popover__title { margin: 0; font: 600 15px/24px var(--font-sans); color: var(--text); }
-.ui-popover__body { display: grid; gap: var(--space-12); font: 400 14px/20px var(--font-sans); color: var(--text-2); }
+.ui-popover__title { margin: 0; font: var(--type-title); color: var(--text); }
+.ui-popover__body { display: grid; gap: var(--space-12); font: 400 var(--type-label-size)/var(--type-label-line) var(--font-sans); color: var(--text-2); }
 .ui-popover__foot { display: flex; justify-content: flex-end; gap: var(--space-8); }
 @keyframes ui-popover-in { from { opacity: 0; scale: var(--scale-medium); } }

@@ -1,18 +1,18 @@
 /* SidebarNav */
 .ui-sidebar {
   display: flex; flex-direction: column; gap: var(--space-16); width: 240px; min-height: 100%; padding: var(--space-16) var(--space-12);
-  background: var(--bg-subtle); border-right: 1px solid var(--border); color: var(--text-2); font: 400 14px/20px var(--font-sans);
+  background: var(--bg-subtle); border-right: 1px solid var(--border); color: var(--text-2); font: 400 var(--type-label-size)/var(--type-label-line) var(--font-sans);
 }
-.ui-sidebar__brand { display: flex; align-items: center; gap: var(--space-8); margin: 0; padding: var(--space-4) var(--space-8); font: 600 16px/24px var(--font-display); letter-spacing: -0.01em; color: var(--text); }
+.ui-sidebar__brand { display: flex; align-items: center; gap: var(--space-8); margin: 0; padding: var(--space-4) var(--space-8); font: var(--type-heading-3); letter-spacing: -0.01em; color: var(--text); }
 /* 서비스 로고 자리: 제품의 마크·캐릭터. 28px 정사각, 글자 앞 */
 .ui-sidebar__logo { flex: none; width: 28px; height: 28px; }
 .ui-sidebar__group { display: grid; gap: var(--space-4); }
-.ui-sidebar__group-title { margin: 0; padding: 0 var(--space-8); font: 500 11px/16px var(--font-mono); letter-spacing: 0.06em; color: var(--text-3); }
+.ui-sidebar__group-title { margin: 0; padding: 0 var(--space-8); font: var(--type-overline); letter-spacing: 0.06em; color: var(--text-3); }
 .ui-sidebar__list { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
 .ui-sidebar__item, .ui-sidebar__sublink {
   display: flex; align-items: center; gap: var(--space-10); width: 100%; height: 36px; padding: 0 var(--space-8);
   border: 0; border-radius: var(--radius-md); background: transparent; color: var(--text-2); text-align: left; text-decoration: none; cursor: pointer;
-  font: 500 14px/20px var(--font-sans);
+  font: var(--type-label);
   transition: background-color var(--duration-quick) var(--ease-smooth-out), color var(--duration-quick) var(--ease-smooth-out);
 }
 .ui-sidebar__item svg { width: var(--icon-md); height: var(--icon-md); flex: none; }
@@ -22,7 +22,7 @@
 .ui-sidebar__item:active, .ui-sidebar__sublink:active { background: var(--surface-pressed); }
 .ui-sidebar__item[aria-current="page"], .ui-sidebar__sublink[aria-current="page"] { background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
 .ui-sidebar__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ui-sidebar__count { flex: none; font: 500 13px/20px var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text-3); }
+.ui-sidebar__count { flex: none; font: 500 var(--type-body-sm-size)/var(--type-body-sm-line) var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text-3); }
 .ui-sidebar__item[aria-current="page"] .ui-sidebar__count { color: var(--accent-text); }
 .ui-sidebar__item[aria-current="page"] > svg, .ui-sidebar__item[aria-current="page"] > .ui-icon { color: var(--key); } /* 지금 있는 곳: 아이콘만 키 컬러 */
 /* 봐야 할 개수(막힘·실패)만 위험 글자 색 */

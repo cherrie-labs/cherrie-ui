@@ -7,7 +7,7 @@
 .ui-mobile-nav__item {
   flex: 1 1 0; min-width: 0; min-height: calc(var(--control-lg) + var(--space-8)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2);
   padding: var(--space-6) var(--space-4); color: var(--text-2); text-decoration: none; background: transparent; border: 0; cursor: pointer;
-  font: 500 12px/16px var(--font-sans);
+  font: var(--type-caption);
 }
 .ui-mobile-nav__item:active { background: var(--surface-pressed); }
 .ui-mobile-nav__item:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
@@ -34,13 +34,13 @@
 .ui-mobile-menu[data-state="closing"] { pointer-events: none; }
 .ui-mobile-menu[data-state="closing"] .ui-mobile-menu__panel { animation: ui-mobile-menu-out var(--duration-medium) var(--ease-smooth-out) forwards; }
 .ui-mobile-menu__head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); height: calc(var(--control-lg) + var(--space-8)); padding-inline: var(--space-16); border-bottom: 1px solid var(--border); }
-.ui-mobile-menu__title { margin: 0; font: 600 18px/24px var(--font-display); letter-spacing: -0.01em; }
+.ui-mobile-menu__title { margin: 0; font: 600 var(--type-heading-3-size)/var(--type-heading-3-line) var(--font-display); letter-spacing: -0.01em; }
 .ui-mobile-menu__body { flex: 1; min-height: 0; overflow-y: auto; padding: var(--space-8) var(--space-16) var(--space-24); display: grid; align-content: start; gap: var(--space-16); }
-.ui-mobile-menu__group-title { margin: 0; padding: var(--space-8) var(--space-8) var(--space-4); font: 500 11px/16px var(--font-mono); letter-spacing: 0.06em; color: var(--text-3); }
+.ui-mobile-menu__group-title { margin: 0; padding: var(--space-8) var(--space-8) var(--space-4); font: var(--type-overline); letter-spacing: 0.06em; color: var(--text-3); }
 .ui-mobile-menu__list { display: grid; margin: 0; padding: 0; list-style: none; }
 .ui-mobile-menu__link {
   display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); min-height: var(--control-lg); padding: 0 var(--space-8);
-  border-radius: var(--radius-md); color: var(--text); text-decoration: none; font: 500 17px/24px var(--font-sans);
+  border-radius: var(--radius-md); color: var(--text); text-decoration: none; font: 500 var(--type-heading-3-size)/var(--type-heading-3-line) var(--font-sans);
 }
 .ui-mobile-menu__link:hover { background: var(--surface-hover); }
 .ui-mobile-menu__link:active { background: var(--surface-pressed); }

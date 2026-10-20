@@ -3,7 +3,7 @@
   --_soft: var(--surface-sunken); --_ink: var(--text-2); --_dot: var(--text-3);
   display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 var(--space-8);
   border-radius: var(--radius-xs); background: var(--_soft); color: var(--_ink);
-  font: 500 12px/16px var(--font-sans); white-space: nowrap;
+  font: var(--type-caption); white-space: nowrap;
 }
 .ui-badge__dot { width: 6px; height: 6px; border-radius: var(--radius-full); background: var(--_dot); flex: none; }
 .ui-badge svg { width: 12px; height: 12px; flex: none; color: var(--_dot); }

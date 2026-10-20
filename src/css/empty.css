@@ -10,11 +10,11 @@
 .ui-empty__mark--wiggle img, .ui-empty__mark--wiggle svg { transform-origin: 50% 80%; animation: ui-empty-wiggle 1100ms var(--ease-in-out) infinite; }
 @keyframes ui-empty-wiggle { 0%, 100% { rotate: -7deg; } 50% { rotate: 7deg; translate: 0 -1px; } }
 .ui-empty--danger .ui-empty__mark { background: var(--danger-soft); color: var(--danger); }
-.ui-empty__title { margin: 0; font: 600 17px/24px var(--font-sans); color: var(--text); text-wrap: balance; }
-.ui-empty__text { margin: 0; max-width: 360px; font: 400 14px/22px var(--font-sans); color: var(--text-2); text-wrap: pretty; }
+.ui-empty__title { margin: 0; font: 600 var(--type-heading-3-size)/var(--type-heading-3-line) var(--font-sans); color: var(--text); text-wrap: balance; }
+.ui-empty__text { margin: 0; max-width: 360px; font: var(--type-body); color: var(--text-2); text-wrap: pretty; }
 .ui-empty__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-8); margin-top: var(--space-8); }
 .ui-empty--compact { grid-template-columns: auto 1fr; justify-items: start; text-align: left; padding: var(--space-16); gap: var(--space-4) var(--space-12); }
 .ui-empty--compact .ui-empty__mark { grid-row: span 2; width: 32px; height: 32px; margin: 0; }
 .ui-empty--compact .ui-empty__mark svg { width: var(--icon-sm); height: var(--icon-sm); }
-.ui-empty--compact .ui-empty__title { font-size: 14px; line-height: 20px; }
-.ui-empty--compact .ui-empty__text { font-size: 13px; line-height: 20px; }
+.ui-empty--compact .ui-empty__title { font-size: var(--type-label-size); line-height: var(--type-label-line); }
+.ui-empty--compact .ui-empty__text { font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line); }

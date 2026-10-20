@@ -1,5 +1,5 @@
 /* DataTable */
-.ui-datatable { display: grid; gap: var(--space-12); min-width: 0; font: 400 14px/20px var(--font-sans); color: var(--text-2); }
+.ui-datatable { display: grid; gap: var(--space-12); min-width: 0; font: 400 var(--type-label-size)/var(--type-label-line) var(--font-sans); color: var(--text-2); }
 
 /* 도구 막대와 일괄 동작 막대는 같은 자리에 겹쳐 있고, 글자 바꿈처럼 서로 바뀐다 */
 .ui-datatable__head { display: grid; min-height: var(--control-md); }
@@ -30,15 +30,15 @@
 .ui-datatable__tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); margin-left: auto; }
 .ui-datatable__tools .ui-tabs--segmented .ui-tabs__list { vertical-align: middle; }
 
-.ui-datatable__count { font: 500 14px/20px var(--font-sans); color: var(--text); }
-.ui-datatable__count [data-dt="count"] { font: 500 13px/20px var(--font-mono); font-variant-numeric: tabular-nums; }
+.ui-datatable__count { font: var(--type-label); color: var(--text); }
+.ui-datatable__count [data-dt="count"] { font: 500 var(--type-body-sm-size)/var(--type-body-sm-line) var(--font-mono); font-variant-numeric: tabular-nums; }
 .ui-datatable__bulk-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); margin-left: var(--space-8); }
 .ui-datatable__bulk-end { margin-left: auto; }
 
 .ui-datatable__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-12); }
-.ui-datatable__range { font: 500 13px/20px var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text-2); }
+.ui-datatable__range { font: 500 var(--type-body-sm-size)/var(--type-body-sm-line) var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text-2); }
 .ui-datatable__foot-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-16); }
-.ui-datatable__size { display: inline-flex; align-items: center; gap: var(--space-8); font: 400 13px/20px var(--font-sans); color: var(--text-2); }
+.ui-datatable__size { display: inline-flex; align-items: center; gap: var(--space-8); font: var(--type-body-sm); color: var(--text-2); }
 .ui-datatable__size .ui-select-wrap { width: 88px; }
 .ui-datatable .ui-pagination { justify-content: flex-end; }
 

@@ -25,7 +25,7 @@
 .ui-bottom-sheet__grabber:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
 .ui-bottom-sheet[data-dragging] .ui-bottom-sheet__grabber { cursor: grabbing; }
 .ui-bottom-sheet__head { flex: none; display: flex; align-items: flex-start; gap: var(--space-12); padding: 0 var(--space-16) var(--space-12); touch-action: none; }
-.ui-bottom-sheet__title { flex: 1; margin: 0; font: 600 18px/28px var(--font-sans); letter-spacing: -0.01em; color: var(--text); text-wrap: balance; }
+.ui-bottom-sheet__title { flex: 1; margin: 0; font: 600 var(--type-heading-2-size)/var(--type-heading-2-line) var(--font-sans); letter-spacing: -0.01em; color: var(--text); text-wrap: balance; }
 .ui-bottom-sheet__close { display: grid; place-items: center; width: var(--control-sm); height: var(--control-sm); margin-right: -8px; border: 0; border-radius: var(--radius-md); background: transparent; color: var(--text-2); cursor: pointer; }
 .ui-bottom-sheet__close:hover { background: var(--surface-hover); color: var(--text); }
 .ui-bottom-sheet__close:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
@@ -33,7 +33,7 @@
 /* 시트 아래쪽이 화면 밖에 걸쳐 있는 만큼(--_y) 본문 아래에 여백을 두어 끝까지 스크롤된다 */
 .ui-bottom-sheet__body {
   flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
-  padding: 0 var(--space-16) calc(var(--space-16) + var(--_y) + env(safe-area-inset-bottom, 0px)); font: 400 15px/24px var(--font-sans); color: var(--text-2);
+  padding: 0 var(--space-16) calc(var(--space-16) + var(--_y) + env(safe-area-inset-bottom, 0px)); font: 400 var(--type-title-size)/var(--type-title-line) var(--font-sans); color: var(--text-2);
 }
 .ui-bottom-sheet__body[data-at-top="true"] { touch-action: none; }
 .ui-bottom-sheet[data-dragging] .ui-bottom-sheet__body { overflow: hidden; }

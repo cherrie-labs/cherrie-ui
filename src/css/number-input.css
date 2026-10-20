@@ -17,14 +17,14 @@
 
 .ui-number-input__input {
   flex: 1; min-width: 0; margin: 0; padding: 0 var(--space-12); border: 0; outline: 0; background: transparent; color: inherit;
-  font: 400 15px/24px var(--font-sans); font-variant-numeric: tabular-nums; text-align: center;
+  font: 400 var(--type-title-size)/var(--type-title-line) var(--font-sans); font-variant-numeric: tabular-nums; text-align: center;
 }
-.ui-number-input--sm .ui-number-input__input { font-size: 13px; }
+.ui-number-input--sm .ui-number-input__input { font-size: var(--type-body-sm-size); }
 .ui-number-input[data-has-unit] .ui-number-input__input { text-align: right; padding-right: var(--space-4); }
 .ui-number-input__input::placeholder { color: var(--text-3); }
 .ui-number-input__input:disabled { color: var(--text-disabled); cursor: not-allowed; }
-.ui-number-input__unit { flex: none; display: flex; align-items: center; padding-right: var(--space-12); font: 400 15px/24px var(--font-sans); color: var(--text-2); }
-.ui-number-input--sm .ui-number-input__unit { font-size: 13px; }
+.ui-number-input__unit { flex: none; display: flex; align-items: center; padding-right: var(--space-12); font: 400 var(--type-title-size)/var(--type-title-line) var(--font-sans); color: var(--text-2); }
+.ui-number-input--sm .ui-number-input__unit { font-size: var(--type-body-sm-size); }
 .ui-number-input:has(.ui-number-input__input:disabled) .ui-number-input__unit { color: var(--text-disabled); }
 
 .ui-number-input__btn {

@@ -1,12 +1,12 @@
 /* Stepper */
-.ui-stepper { display: flex; gap: 0; margin: 0; padding: 0; list-style: none; font: 400 14px/20px var(--font-sans); }
+.ui-stepper { display: flex; gap: 0; margin: 0; padding: 0; list-style: none; font: 400 var(--type-label-size)/var(--type-label-line) var(--font-sans); }
 .ui-stepper__step {
   --_line: var(--border-strong);
   flex: 1 1 0; min-width: 0; display: grid; grid-template-columns: auto 1fr; grid-template-areas: "marker line" "body body"; align-items: center; row-gap: var(--space-8);
 }
 .ui-stepper__marker {
   grid-area: marker; position: relative; display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--radius-full);
-  background: var(--surface); border: 1.5px solid var(--border-strong); color: var(--text-3); font: 600 13px/20px var(--font-sans); font-variant-numeric: tabular-nums;
+  background: var(--surface); border: 1.5px solid var(--border-strong); color: var(--text-3); font: 600 var(--type-body-sm-size)/var(--type-body-sm-line) var(--font-sans); font-variant-numeric: tabular-nums;
   transition: background-color var(--duration-quick) var(--ease-smooth-out), border-color var(--duration-quick) var(--ease-smooth-out), color var(--duration-quick) var(--ease-smooth-out);
 }
 .ui-stepper__num, .ui-stepper__check { grid-area: 1 / 1; }
@@ -16,8 +16,8 @@
 .ui-stepper__step::after { content: ""; grid-area: line; height: 2px; margin: 0 var(--space-8); border-radius: 2px; background: var(--border); transition: background-color var(--duration-medium) var(--ease-smooth-out); }
 .ui-stepper__step:last-child::after { display: none; }
 .ui-stepper__body { grid-area: body; display: grid; gap: 2px; padding-right: var(--space-8); }
-.ui-stepper__title { font: 500 14px/20px var(--font-sans); color: var(--text-3); }
-.ui-stepper__desc { font: 400 13px/20px var(--font-sans); color: var(--text-3); }
+.ui-stepper__title { font: var(--type-label); color: var(--text-3); }
+.ui-stepper__desc { font: var(--type-body-sm); color: var(--text-3); }
 
 .ui-stepper__step[aria-current="step"] .ui-stepper__marker { border-color: var(--accent); border-width: 2px; color: var(--accent-text); }
 .ui-stepper__step[aria-current="step"] .ui-stepper__title { color: var(--text); font-weight: 600; }

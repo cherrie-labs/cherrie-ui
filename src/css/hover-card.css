@@ -5,7 +5,7 @@
   position: absolute; display: block; z-index: var(--z-dropdown); top: calc(100% + var(--space-8)); left: 0;
   width: 320px; max-width: calc(100vw - var(--space-16)); padding: var(--space-16);
   background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
-  color: var(--text-2); font: 400 14px/20px var(--font-sans); text-align: left; text-transform: none;
+  color: var(--text-2); font: 400 var(--type-label-size)/var(--type-label-line) var(--font-sans); text-align: left; text-transform: none;
   transform-origin: top left; animation: ui-hover-card-in var(--duration-quick) var(--ease-out);
 }
 .ui-hover-card[hidden] { display: none; }
@@ -14,8 +14,8 @@
 .ui-hover-card__who { display: block; min-width: 0; }
 .ui-hover-card__name, .ui-hover-card__meta, .ui-hover-card__body { display: block; }
 .ui-hover-card__head { display: flex; align-items: center; gap: var(--space-12); }
-.ui-hover-card__name { margin: 0; font: 600 15px/20px var(--font-sans); color: var(--text); }
-.ui-hover-card__meta { margin: 0; font: 400 13px/20px var(--font-sans); color: var(--text-3); }
+.ui-hover-card__name { margin: 0; font: 600 var(--type-title-size)/var(--type-title-line) var(--font-sans); color: var(--text); }
+.ui-hover-card__meta { margin: 0; font: var(--type-body-sm); color: var(--text-3); }
 .ui-hover-card__body { margin: var(--space-12) 0 0; color: var(--text-2); }
 .ui-hover-card-anchor > :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .ui-hover-card__foot { display: flex; flex-wrap: wrap; gap: var(--space-8); margin-top: var(--space-16); }

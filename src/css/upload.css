@@ -18,8 +18,8 @@
 
 .ui-upload__icon { width: var(--icon-lg); height: var(--icon-lg); color: var(--text-2); }
 .ui-upload__drop[data-dragging] .ui-upload__icon { color: var(--accent-text); }
-.ui-upload__title { font: 500 14px/20px var(--font-sans); color: var(--text); }
-.ui-upload__hint { font: 400 12px/16px var(--font-sans); color: var(--text-3); }
+.ui-upload__title { font: var(--type-label); color: var(--text); }
+.ui-upload__hint { font: 400 var(--type-caption-size)/var(--type-caption-line) var(--font-sans); color: var(--text-3); }
 
 /* 올린 파일 목록 */
 .ui-upload__list { display: grid; gap: var(--space-8); margin: 0; padding: 0; list-style: none; }
@@ -31,12 +31,12 @@
 .ui-upload__item[data-state="closing"] { animation: ui-upload-out var(--duration-quick) var(--ease-smooth-out) forwards; }
 .ui-upload__item[data-state="error"] { border-color: var(--danger); }
 .ui-upload__info { display: flex; align-items: baseline; gap: var(--space-8); min-width: 0; }
-.ui-upload__name { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 14px/20px var(--font-sans); color: var(--text); }
-.ui-upload__size { flex: none; font: 500 12px/16px var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text-3); }
+.ui-upload__name { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--type-label); color: var(--text); }
+.ui-upload__size { flex: none; font: 500 var(--type-caption-size)/var(--type-caption-line) var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text-3); }
 .ui-upload__item > .ui-btn { grid-column: 2; grid-row: 1; }
 .ui-upload__item > .ui-progress, .ui-upload__error { grid-column: 1 / -1; }
 .ui-upload__item > .ui-progress { margin-top: calc(var(--space-4) * -1); }
-.ui-upload__error { margin: 0; font: 400 13px/20px var(--font-sans); color: var(--danger-text); }
+.ui-upload__error { margin: 0; font: var(--type-body-sm); color: var(--danger-text); }
 .ui-upload__item[data-state="error"] .ui-upload__size { color: var(--danger-text); }
 
 @keyframes ui-upload-in { from { opacity: 0; transform: translateY(var(--distance-micro)); filter: blur(var(--blur-small)); } }

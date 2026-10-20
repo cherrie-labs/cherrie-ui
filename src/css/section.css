@@ -3,12 +3,12 @@
 .ui-section--divided { border-top: 1px solid var(--border); padding-top: var(--space-24); }
 .ui-section__header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-16); }
 .ui-section__heading { display: grid; gap: var(--space-4); min-width: 0; }
-.ui-section__eyebrow { margin: 0; font: 500 11px/16px var(--font-mono); letter-spacing: 0.06em; color: var(--text-3); }
+.ui-section__eyebrow { margin: 0; font: var(--type-overline); letter-spacing: 0.06em; color: var(--text-3); }
 .ui-section__titleline { display: flex; align-items: baseline; gap: var(--space-8); min-width: 0; }
-.ui-section__title { margin: 0; font: 600 15px/24px var(--font-sans); color: var(--text); }
-.ui-section__count { font: 500 13px/20px var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text-3); }
-.ui-section__desc { margin: 0; font: 400 13px/20px var(--font-sans); color: var(--text-3); }
+.ui-section__title { margin: 0; font: var(--type-title); color: var(--text); }
+.ui-section__count { font: 500 var(--type-body-sm-size)/var(--type-body-sm-line) var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text-3); }
+.ui-section__desc { margin: 0; font: var(--type-body-sm); color: var(--text-3); }
 .ui-section__actions { display: flex; flex: none; align-items: center; gap: var(--space-8); margin-block: calc(var(--space-4) * -1); }
 
 /* 값이 없는 절: 절을 빼지 않고 「— 없음」 한 줄로 둔다. 같은 종류의 상세가 늘 같은 틀을 갖게 */
-.ui-section__none { margin: 0; font: 400 14px/22px var(--font-sans); color: var(--text-3); }
+.ui-section__none { margin: 0; font: var(--type-body); color: var(--text-3); }

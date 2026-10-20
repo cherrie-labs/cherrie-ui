@@ -4,7 +4,7 @@
 .ui-accordion__trigger {
   display: flex; align-items: center; gap: var(--space-12); width: 100%; min-height: var(--control-lg); padding: var(--space-8) var(--space-4);
   border: 0; border-radius: var(--radius-md); background: transparent; color: var(--text);
-  font: 500 15px/24px var(--font-sans); text-align: left; cursor: pointer; list-style: none;
+  font: 500 var(--type-title-size)/var(--type-title-line) var(--font-sans); text-align: left; cursor: pointer; list-style: none;
 }
 .ui-accordion__trigger::-webkit-details-marker { display: none; }
 .ui-accordion__trigger:hover { background: var(--surface-hover); }
@@ -24,4 +24,4 @@
 .ui-accordion__item[open]::details-content { grid-template-rows: 1fr; }
 .ui-accordion__inner { min-height: 0; overflow: hidden; opacity: 0; transition: opacity var(--duration-fast) var(--ease-smooth-out); }
 .ui-accordion__item[open] > .ui-accordion__inner { opacity: 1; }
-.ui-accordion__content { padding: var(--space-4) var(--space-4) var(--space-16); font: 400 15px/24px var(--font-sans); color: var(--text-2); }
+.ui-accordion__content { padding: var(--space-4) var(--space-4) var(--space-16); font: 400 var(--type-title-size)/var(--type-title-line) var(--font-sans); color: var(--text-2); }

@@ -6,8 +6,8 @@
 }
 .ui-alert > svg { width: var(--icon-md); height: var(--icon-md); color: var(--_mark); margin-top: 2px; }
 .ui-alert__body { display: grid; gap: var(--space-4); min-width: 0; }
-.ui-alert__title { font: 600 15px/24px var(--font-sans); color: var(--_ink); }
-.ui-alert__text { font: 400 14px/22px var(--font-sans); color: var(--text); }
+.ui-alert__title { font: var(--type-title); color: var(--_ink); }
+.ui-alert__text { font: var(--type-body); color: var(--text); }
 .ui-alert__actions { display: flex; gap: var(--space-8); margin-top: var(--space-4); }
 .ui-alert--success { --_soft: var(--success-soft); --_ink: var(--success-text); --_mark: var(--success); }
 .ui-alert--warning { --_soft: var(--warning-soft); --_ink: var(--warning-text); --_mark: var(--warning); }

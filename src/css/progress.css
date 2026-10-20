@@ -28,8 +28,8 @@
 /* 이름과 퍼센트 글자 줄 */
 .ui-progress-field { display: grid; gap: var(--space-8); }
 .ui-progress-field__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-12); }
-.ui-progress-field__label { font: 500 14px/20px var(--font-sans); color: var(--text); min-width: 0; }
-.ui-progress-field__value { font: 500 13px/20px var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text-2); flex: none; }
+.ui-progress-field__label { font: var(--type-label); color: var(--text); min-width: 0; }
+.ui-progress-field__value { font: 500 var(--type-body-sm-size)/var(--type-body-sm-line) var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text-2); flex: none; }
 
 /* 단계 막대 — 칸마다 채워진다 */
 .ui-progress-steps { display: flex; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }

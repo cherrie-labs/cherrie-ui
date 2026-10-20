@@ -8,7 +8,7 @@
 }
 .ui-banner[hidden] { display: none; }
 .ui-banner__icon { width: var(--icon-md); height: var(--icon-md); color: var(--_mark); }
-.ui-banner__text { margin: 0; padding: var(--space-4) 0; font: 400 14px/20px var(--font-sans); }
+.ui-banner__text { margin: 0; padding: var(--space-4) 0; font: 400 var(--type-label-size)/var(--type-label-line) var(--font-sans); }
 .ui-banner__title { font-weight: 600; color: var(--_ink); }
 .ui-banner__link { color: var(--_ink); font-weight: 500; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
 .ui-banner__link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: var(--radius-xs); }

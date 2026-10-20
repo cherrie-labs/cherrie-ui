@@ -22,5 +22,5 @@
 }
 @keyframes ui-status-pulse { from { opacity: 1; } to { opacity: 0.5; } }
 @keyframes ui-status-ring { from { opacity: 0.6; scale: 1; } to { opacity: 0; scale: 2.6; } }
-.ui-status { display: inline-flex; align-items: center; gap: var(--space-8); font: 400 14px/20px var(--font-sans); color: var(--text); }
-.ui-status--sm { gap: var(--space-6); font-size: 13px; }
+.ui-status { display: inline-flex; align-items: center; gap: var(--space-8); font: 400 var(--type-label-size)/var(--type-label-line) var(--font-sans); color: var(--text); }
+.ui-status--sm { gap: var(--space-6); font-size: var(--type-body-sm-size); }

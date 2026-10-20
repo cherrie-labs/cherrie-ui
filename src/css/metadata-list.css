@@ -1,7 +1,7 @@
 /* MetadataList */
-.ui-metadata { display: grid; gap: var(--space-16); margin: 0; color: var(--text); font: 400 14px/20px var(--font-sans); }
+.ui-metadata { display: grid; gap: var(--space-16); margin: 0; color: var(--text); font: 400 var(--type-label-size)/var(--type-label-line) var(--font-sans); }
 .ui-metadata__item { display: grid; align-content: start; gap: var(--space-4); min-width: 0; }
-.ui-metadata dt { color: var(--text-3); font-size: 13px; }
+.ui-metadata dt { color: var(--text-3); font-size: var(--type-body-sm-size); }
 .ui-metadata dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
 .ui-metadata__value { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-8); }
 /* 값 줄 안의 단추·배지는 줄 높이(20px)를 키우지 않는다 — 위아래를 음수 여백으로 눌러 글줄 리듬을 지킨다 */

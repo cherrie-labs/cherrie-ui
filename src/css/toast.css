@@ -7,15 +7,15 @@
   display: grid; grid-template-columns: auto 1fr auto; align-items: start; gap: var(--space-12);
   padding: var(--space-12) var(--space-12) var(--space-12) var(--space-16);
   background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
-  font: 400 14px/22px var(--font-sans); color: var(--text);
+  font: var(--type-body); color: var(--text);
   animation: ui-toast-in var(--duration-medium) var(--ease-smooth-out);
 }
 .ui-toast[data-state="closing"] { animation: ui-toast-out var(--duration-fast) var(--ease-smooth-out) forwards; }
 .ui-toast > svg { width: var(--icon-md); height: var(--icon-md); margin-top: 1px; color: var(--_mark); }
 .ui-toast__body { display: grid; gap: var(--space-2); min-width: 0; }
 .ui-toast__title { font-weight: 600; }
-.ui-toast__text { color: var(--text-2); font-size: 13px; line-height: 20px; }
-.ui-toast__action { justify-self: start; margin-top: var(--space-4); padding: 0; border: 0; background: none; font: 600 13px/20px var(--font-sans); color: var(--accent-text); cursor: pointer; }
+.ui-toast__text { color: var(--text-2); font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line); }
+.ui-toast__action { justify-self: start; margin-top: var(--space-4); padding: 0; border: 0; background: none; font: 600 var(--type-body-sm-size)/var(--type-body-sm-line) var(--font-sans); color: var(--accent-text); cursor: pointer; }
 /* 28px 누름 영역의 중심을 22px 첫 줄 글자 중심에 맞춘다: (28 − 22) / 2 = 3 */
 .ui-toast__close { display: grid; place-items: center; width: 28px; height: 28px; margin-top: -3px; padding: 0; border: 0; border-radius: var(--radius-md); background: transparent; color: var(--text-3); cursor: pointer; }
 .ui-toast__close:hover { background: var(--surface-hover); color: var(--text); }

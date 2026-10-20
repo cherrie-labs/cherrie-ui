@@ -3,7 +3,7 @@
 .ui-tabs__tab {
   position: relative; display: inline-flex; align-items: center; gap: var(--space-8);
   height: 44px; padding: 0 var(--space-12); border: 0; background: transparent; cursor: pointer;
-  font: 500 14px/20px var(--font-sans); color: var(--text-2); white-space: nowrap;
+  font: var(--type-label); color: var(--text-2); white-space: nowrap;
 }
 .ui-tabs__tab:hover { color: var(--text); }
 .ui-tabs__tab::after { content: ""; position: absolute; left: var(--space-8); right: var(--space-8); bottom: -1px; height: 2px; border-radius: 2px 2px 0 0; background: transparent; transition: background-color var(--duration-fast) var(--ease-smooth-out); }
