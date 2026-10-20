@@ -338,19 +338,80 @@
   --font-sans: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   --font-display: "IBM Plex Sans KR", "Space Grotesk", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", "IBM Plex Sans KR", ui-monospace, Menlo, monospace;
+  --type-display-size: 36px;
+  --type-display-line: 40px;
+  --type-display-weight: 500;
+  --type-display-tracking: -0.03em;
+  --type-display: var(--type-display-weight) var(--type-display-size)/var(--type-display-line) var(--font-display);
+  --type-heading-1-size: 26px;
+  --type-heading-1-line: 32px;
+  --type-heading-1-weight: 600;
+  --type-heading-1-tracking: -0.02em;
+  --type-heading-1: var(--type-heading-1-weight) var(--type-heading-1-size)/var(--type-heading-1-line) var(--font-display);
+  --type-heading-2-size: 20px;
+  --type-heading-2-line: 28px;
+  --type-heading-2-weight: 600;
+  --type-heading-2-tracking: -0.02em;
+  --type-heading-2: var(--type-heading-2-weight) var(--type-heading-2-size)/var(--type-heading-2-line) var(--font-display);
+  --type-heading-3-size: 16px;
+  --type-heading-3-line: 24px;
+  --type-heading-3-weight: 600;
+  --type-heading-3-tracking: -0.01em;
+  --type-heading-3: var(--type-heading-3-weight) var(--type-heading-3-size)/var(--type-heading-3-line) var(--font-display);
+  --type-title-size: 15px;
+  --type-title-line: 24px;
+  --type-title-weight: 600;
+  --type-title: var(--type-title-weight) var(--type-title-size)/var(--type-title-line) var(--font-sans);
+  --type-body-lg-size: 16px;
+  --type-body-lg-line: 26px;
+  --type-body-lg-weight: 400;
+  --type-body-lg: var(--type-body-lg-weight) var(--type-body-lg-size)/var(--type-body-lg-line) var(--font-sans);
+  --type-body-size: 14px;
+  --type-body-line: 22px;
+  --type-body-weight: 400;
+  --type-body: var(--type-body-weight) var(--type-body-size)/var(--type-body-line) var(--font-sans);
+  --type-body-sm-size: 13px;
+  --type-body-sm-line: 20px;
+  --type-body-sm-weight: 400;
+  --type-body-sm: var(--type-body-sm-weight) var(--type-body-sm-size)/var(--type-body-sm-line) var(--font-sans);
+  --type-label-size: 14px;
+  --type-label-line: 20px;
+  --type-label-weight: 500;
+  --type-label: var(--type-label-weight) var(--type-label-size)/var(--type-label-line) var(--font-sans);
+  --type-label-sm-size: 12px;
+  --type-label-sm-line: 16px;
+  --type-label-sm-weight: 600;
+  --type-label-sm: var(--type-label-sm-weight) var(--type-label-sm-size)/var(--type-label-sm-line) var(--font-sans);
+  --type-caption-size: 12px;
+  --type-caption-line: 16px;
+  --type-caption-weight: 500;
+  --type-caption: var(--type-caption-weight) var(--type-caption-size)/var(--type-caption-line) var(--font-sans);
+  --type-overline-size: 11px;
+  --type-overline-line: 16px;
+  --type-overline-weight: 500;
+  --type-overline-tracking: 0.06em;
+  --type-overline: var(--type-overline-weight) var(--type-overline-size)/var(--type-overline-line) var(--font-mono);
+  --type-code-size: 12.5px;
+  --type-code-line: 18px;
+  --type-code-weight: 400;
+  --type-code: var(--type-code-weight) var(--type-code-size)/var(--type-code-line) var(--font-mono);
+  --type-numeric-size: 13px;
+  --type-numeric-line: 20px;
+  --type-numeric-weight: 500;
+  --type-numeric: var(--type-numeric-weight) var(--type-numeric-size)/var(--type-numeric-line) var(--font-mono);
 }
 
-.display { font-family: var(--font-display); font-size: 36px; line-height: 40px; font-weight: 500; letter-spacing: -0.03em; }
-.heading-1 { font-family: var(--font-display); font-size: 26px; line-height: 32px; font-weight: 600; letter-spacing: -0.02em; }
-.heading-2 { font-family: var(--font-display); font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.02em; }
-.heading-3 { font-family: var(--font-display); font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.01em; }
-.title { font-family: var(--font-sans); font-size: 15px; line-height: 24px; font-weight: 600; }
-.body-lg { font-family: var(--font-sans); font-size: 16px; line-height: 26px; font-weight: 400; }
-.body { font-family: var(--font-sans); font-size: 14px; line-height: 22px; font-weight: 400; }
-.body-sm { font-family: var(--font-sans); font-size: 13px; line-height: 20px; font-weight: 400; }
-.label { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 500; }
-.label-sm { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 600; }
-.caption { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 500; }
-.overline { font-family: var(--font-mono); font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.06em; }
-.code { font-family: var(--font-mono); font-size: 12.5px; line-height: 18px; font-weight: 400; }
-.numeric { font-family: var(--font-mono); font-size: 13px; line-height: 20px; font-weight: 500; }
+.display { font-family: var(--font-display); font-size: var(--type-display-size); line-height: var(--type-display-line); font-weight: var(--type-display-weight); letter-spacing: var(--type-display-tracking); }
+.heading-1 { font-family: var(--font-display); font-size: var(--type-heading-1-size); line-height: var(--type-heading-1-line); font-weight: var(--type-heading-1-weight); letter-spacing: var(--type-heading-1-tracking); }
+.heading-2 { font-family: var(--font-display); font-size: var(--type-heading-2-size); line-height: var(--type-heading-2-line); font-weight: var(--type-heading-2-weight); letter-spacing: var(--type-heading-2-tracking); }
+.heading-3 { font-family: var(--font-display); font-size: var(--type-heading-3-size); line-height: var(--type-heading-3-line); font-weight: var(--type-heading-3-weight); letter-spacing: var(--type-heading-3-tracking); }
+.title { font-family: var(--font-sans); font-size: var(--type-title-size); line-height: var(--type-title-line); font-weight: var(--type-title-weight); }
+.body-lg { font-family: var(--font-sans); font-size: var(--type-body-lg-size); line-height: var(--type-body-lg-line); font-weight: var(--type-body-lg-weight); }
+.body { font-family: var(--font-sans); font-size: var(--type-body-size); line-height: var(--type-body-line); font-weight: var(--type-body-weight); }
+.body-sm { font-family: var(--font-sans); font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line); font-weight: var(--type-body-sm-weight); }
+.label { font-family: var(--font-sans); font-size: var(--type-label-size); line-height: var(--type-label-line); font-weight: var(--type-label-weight); }
+.label-sm { font-family: var(--font-sans); font-size: var(--type-label-sm-size); line-height: var(--type-label-sm-line); font-weight: var(--type-label-sm-weight); }
+.caption { font-family: var(--font-sans); font-size: var(--type-caption-size); line-height: var(--type-caption-line); font-weight: var(--type-caption-weight); }
+.overline { font-family: var(--font-mono); font-size: var(--type-overline-size); line-height: var(--type-overline-line); font-weight: var(--type-overline-weight); letter-spacing: var(--type-overline-tracking); }
+.code { font-family: var(--font-mono); font-size: var(--type-code-size); line-height: var(--type-code-line); font-weight: var(--type-code-weight); }
+.numeric { font-family: var(--font-mono); font-size: var(--type-numeric-size); line-height: var(--type-numeric-line); font-weight: var(--type-numeric-weight); }
