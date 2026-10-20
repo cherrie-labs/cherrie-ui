@@ -4,7 +4,6 @@
   padding: min(12vh, var(--space-64)) var(--space-16) var(--space-16); background: var(--overlay);
   animation: ui-cp-overlay-in var(--duration-fast) var(--ease-smooth-out);
 }
-.ui-command-palette[hidden] { display: none; }
 .ui-command-palette__panel {
   position: relative; z-index: var(--z-modal); display: flex; flex-direction: column; width: min(640px, 100%); max-height: 100%; overflow: hidden;
   background: var(--surface-raised); border-radius: var(--radius-xl); box-shadow: var(--shadow-lg);

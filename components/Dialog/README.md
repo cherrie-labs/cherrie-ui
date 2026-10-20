@@ -11,8 +11,8 @@
 ```html
 <button type="button" class="ui-btn" data-ui-open="dlg">프로젝트 삭제…</button>
 
-<div class="ui-overlay" id="dlg" data-ui="dialog" hidden>
-  <div class="ui-dialog" role="dialog" aria-modal="true" aria-labelledby="dlg-title" aria-describedby="dlg-desc">
+<dialog class="ui-overlay" id="dlg" data-ui="dialog" aria-labelledby="dlg-title" aria-describedby="dlg-desc">
+  <div class="ui-dialog">
     <div class="ui-dialog__head">
       <h2 class="ui-dialog__title" id="dlg-title">프로젝트를 삭제할까요?</h2>
       <button type="button" class="ui-dialog__close" aria-label="닫기" data-ui-close><svg …/></button>
@@ -23,7 +23,7 @@
       <button class="ui-btn ui-btn--danger">프로젝트 삭제</button>
     </div>
   </div>
-</div>
+</dialog>
 ```
 
 - 변형: `ui-dialog--lg`(폭 720px). 480px 이하에서 시트로 만들려면 오버레이에 `ui-overlay--sheet`를 더한다. 이때 단추는 폭을 나눠 가진다.
@@ -31,23 +31,23 @@
 
 ## 행동
 
-- 여는 단추에 `data-ui-open="<overlay id>"`를 단다. 오버레이는 처음에 `hidden`이다.
-- 닫는 단추에 `data-ui-close`를 단다. 오버레이의 빈 곳을 누르거나 Esc를 눌러도 닫힌다. 겹쳐 열려 있으면 맨 위 것만 닫힌다.
-- 열면 `data-autofocus`(없으면 안쪽 첫 조작 요소)로 포커스가 가고, `Armatura.focus.trap`으로 Tab이 안에서만 돈다. 닫으면 연 요소로 돌아온다.
-- 열린 동안 `body`의 스크롤을 막는다. 닫힌 동안 오버레이는 `hidden`이다.
+- 오버레이는 `<dialog>`이고 `showModal()`로 열린다. 최상위 층(top layer)에 뜨므로 부모의 `overflow`·`z-index`에 잘리거나 가려지지 않는다. 이름(`aria-labelledby`·`aria-describedby`)은 `<dialog>`에 단다.
+- 여는 단추에 `data-ui-open="<dialog id>"`를 단다.
+- 닫는 단추에 `data-ui-close`를 단다. 막(대화상자 바깥)을 누르거나 Esc를 눌러도 닫힌다. 겹쳐 열려 있으면 맨 위 것만 닫힌다.
+- 열면 `data-autofocus`(없으면 `autofocus`, 그것도 없으면 안쪽 첫 조작 요소)로 포커스가 간다. 뒤 문서는 브라우저가 비활성(inert)으로 만들어 Tab·클릭·낭독기가 닿지 않는다. 닫으면 연 요소로 포커스가 돌아온다.
+- 열린 동안 문서 스크롤이 멈춘다(CSS `html:has(dialog:modal)`).
 - 명령형: `Armatura.dialog.open(id)`, `Armatura.dialog.close(id)`. 열고 닫힐 때 `ui-dialog-open`·`ui-dialog-close` 이벤트가 오른다.
 
 ## 움직임
 
 - 열림: `duration-fast`, `scale-large`에서 1로, 투명도, `ease-smooth-out`. 막(`ui-overlay`)도 같이 나타난다.
-- 닫힘: `duration-quick`, 1에서 `scale-large`로. 오버레이에 `data-state="closing"`이 걸려 막과 대화상자가 함께 사라진 뒤 `hidden`이 된다.
+- 닫힘: `duration-quick`, 1에서 `scale-large`로. `<dialog>`에 `data-state="closing"`이 걸려 막과 대화상자가 함께 사라진 뒤 `close()`된다.
 
 ## 소비자가 주는 것
 
 - 제목, 본문, 단추 글자. 위험한 동작의 확인 단추는 동작 이름을 반복하고 `ui-btn--danger`를 쓴다.
 - 위험 동작은 취소 단추에 `data-autofocus`를 달아 처음 포커스를 취소로 보낸다.
 - 입력 중인 내용이 있으면 막 클릭으로 닫히지 않게 제품이 막는다.
-- 뒤 내용을 낭독기에서 가리는 일(`inert` 등)은 제품이 한다.
 
 ## 해야 할 것
 

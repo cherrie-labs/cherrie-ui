@@ -1,6 +1,5 @@
-/* Dialog */
+/* Dialog — <dialog class="ui-overlay"> 가 화면을 덮는 막이고, 안의 .ui-dialog 가 상자다 */
 .ui-overlay { position: fixed; inset: 0; z-index: var(--z-overlay); display: grid; place-items: center; padding: var(--space-16); background: var(--overlay); animation: ui-overlay-in var(--duration-fast) var(--ease-smooth-out); }
-.ui-overlay[hidden] { display: none; }
 .ui-dialog {
   position: relative; z-index: var(--z-modal); width: min(480px, 100%); max-height: calc(100% - var(--space-32)); overflow: auto;
   display: grid; gap: var(--space-16); padding: var(--space-24);

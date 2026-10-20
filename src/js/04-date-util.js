@@ -180,30 +180,16 @@
   }
 
   /* ── 떠 있는 상자 ──
-     host(위치 기준이 되는 position:relative 상자) 안의 pop 을 연다. 아래에 자리가 없고 위가 넓으면 위로,
-     오른쪽이 잘리면 오른쪽 끝에 맞추고, 그래도 왼쪽이 잘리면 화면 안으로 민다.
+     host(칸 틀) 에 붙는 pop 을 최상위 층에 연다(popover="manual"). 자리 잡기와 뒤집기는 CSS anchor positioning 이 한다.
+     바깥 누르기·Esc·포커스가 칸을 떠나면 닫는다(칸과 상자를 한 덩어리로 보므로 브라우저의 light dismiss 대신 직접 한다).
      opts: {focusEl: 닫을 때 포커스를 돌려줄 요소, onOpen, onClose} */
   function floating(host, pop, opts) {
     opts = opts || {};
     var isOpen = false;
     var field = opts.field || host;
+    Armatura.float.to(pop, host, "manual");
 
-    function place() {
-      pop.classList.remove("ui-popover--top", "ui-popover--end");
-      pop.style.left = ""; pop.style.right = "";
-      var a = host.getBoundingClientRect();
-      var p = pop.getBoundingClientRect();
-      var vw = document.documentElement.clientWidth, vh = window.innerHeight;
-      if (p.height + 16 > vh - a.bottom && a.top > vh - a.bottom) pop.classList.add("ui-popover--top");
-      if (p.right > vw - 8) {
-        pop.classList.add("ui-popover--end");
-        p = pop.getBoundingClientRect();
-        if (p.left < 8) {
-          pop.classList.remove("ui-popover--end");
-          pop.style.left = (8 - a.left) + "px";
-        }
-      }
-    }
+    function place() { /* 자리는 CSS 가 따라간다. 내용이 바뀌어도 할 일이 없다 */ }
     function onDown(e) { if (!field.contains(e.target)) close(false); }
     function onKey(e) {
       if (e.key === "Escape" && isOpen) { e.stopPropagation(); e.preventDefault(); close(true); }
@@ -215,12 +201,9 @@
     function open() {
       if (isOpen) return;
       isOpen = true;
-      pop.removeAttribute("data-state");
-      pop.hidden = false;
+      Armatura.float.show(pop);
       opts.onOpen && opts.onOpen();
-      place();
       document.addEventListener("pointerdown", onDown, true);
-      window.addEventListener("resize", place);
       field.addEventListener("keydown", onKey);
       field.addEventListener("focusout", onOut);
     }
@@ -228,16 +211,14 @@
       if (!isOpen) return;
       isOpen = false;
       document.removeEventListener("pointerdown", onDown, true);
-      window.removeEventListener("resize", place);
       field.removeEventListener("keydown", onKey);
       field.removeEventListener("focusout", onOut);
-      Armatura.motion.leave(pop, function () { if (!isOpen) pop.hidden = true; });
+      Armatura.float.hide(pop);
       opts.onClose && opts.onClose();
       if (returnFocus && opts.focusEl) opts.focusEl.focus();
     }
     function destroy() {
       document.removeEventListener("pointerdown", onDown, true);
-      window.removeEventListener("resize", place);
       field.removeEventListener("keydown", onKey);
       field.removeEventListener("focusout", onOut);
     }

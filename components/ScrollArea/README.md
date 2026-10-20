@@ -25,9 +25,9 @@
 
 ## 행동
 
-`data-ui="scroll-area"`가 `data-at-top`과 `data-at-bottom`을 갱신한다. 값이 false이면 해당 가장자리에 선을 표시한다. 가로형에서는 두 속성이 각각 시작과 끝을 뜻한다. 오른쪽부터 쓰는 방향에서도 스크롤 위치의 절댓값으로 계산한다.
+가장자리 선은 CSS의 scroll-driven animation(`animation-timeline: scroll(self)`)이 그린다. 스크롤 위치에 따라 위(가로형은 시작)는 맨 위가 아닐 때, 아래(가로형은 끝)는 맨 끝이 아닐 때 선이 보인다. 내용이 전부 들어가면 선이 없다. 스크롤 이벤트를 지켜보지 않으므로 메인 스레드 일이 없다.
 
-스크롤·크기 변화·내용 추가와 텍스트 변경을 관찰한다. 콘텐츠 전체가 들어가면 두 값 모두 true다. `Armatura.scrollArea.refresh(rootOrId)`로 직접 다시 잴 수도 있다. `tabindex`를 빼면 스크립트가 0을 붙인다. 이름은 소비자가 제공한다. 방향키·Page Up·Page Down·Home·End는 브라우저의 기본 스크롤 동작을 따른다.
+`animation-timeline`을 모르는 브라우저에서는 스크립트가 대신 스크롤·크기 변화·내용 변경을 지켜 `data-at-top`·`data-at-bottom`(false면 선)을 단다. 이때는 `Armatura.scrollArea.refresh(rootOrId)`로 다시 잴 수 있다. `tabindex`를 빼면 스크립트가 0을 붙인다. 이름은 소비자가 제공한다. 방향키·Page Up·Page Down·Home·End는 브라우저의 기본 스크롤 동작을 따른다.
 
 ## 움직임
 

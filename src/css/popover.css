@@ -4,18 +4,19 @@
   position: absolute; z-index: var(--z-dropdown); top: calc(100% + var(--space-8)); left: 0;
   display: grid; gap: var(--space-12); width: 320px; max-width: calc(100vw - var(--space-32)); padding: var(--space-16);
   background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
-  transform-origin: top left;
+  --_gap: var(--space-8); transform-origin: top left;
   animation: ui-popover-in var(--duration-fast) var(--ease-smooth-out);
 }
 .ui-popover[hidden] { display: none; }
-.ui-popover--bottom { top: calc(100% + var(--space-8)); bottom: auto; }
-.ui-popover--top { top: auto; bottom: calc(100% + var(--space-8)); transform-origin: bottom left; }
-.ui-popover--end { left: auto; right: 0; transform-origin: top right; }
+/* 자리: 기본은 기준 요소 아래·시작 끝. 자리가 없으면 CSS 가 뒤집는다(00-base 의 떠 있는 층) */
+.ui-popover--top { transform-origin: bottom left; }
+.ui-popover--end { transform-origin: top right; }
 .ui-popover--top.ui-popover--end { transform-origin: bottom right; }
-.ui-popover[data-state="closing"] { animation: ui-popover-out var(--duration-quick) var(--ease-smooth-out) forwards; pointer-events: none; }
+.ui-popover--top[popover] { position-area: block-start span-inline-end; }
+.ui-popover--end[popover] { position-area: block-end span-inline-start; }
+.ui-popover--top.ui-popover--end[popover] { position-area: block-start span-inline-start; }
 .ui-popover:focus { outline: none; }
 .ui-popover__title { margin: 0; font: 600 15px/24px var(--font-sans); color: var(--text); }
 .ui-popover__body { display: grid; gap: var(--space-12); font: 400 14px/20px var(--font-sans); color: var(--text-2); }
 .ui-popover__foot { display: flex; justify-content: flex-end; gap: var(--space-8); }
 @keyframes ui-popover-in { from { opacity: 0; scale: var(--scale-medium); } }
-@keyframes ui-popover-out { to { opacity: 0; scale: var(--scale-tiny); } }

@@ -20,9 +20,9 @@
     <main class="ui-app-shell__main" id="main" tabindex="-1">…</main>
     <aside class="ui-app-shell__detail" id="detail" aria-label="상세" hidden>…</aside>
   </div>
-  <div class="ui-overlay ui-overlay--drawer ui-app-shell__drawer" id="drawer" data-ui="drawer" hidden>
-    <section class="ui-drawer ui-drawer--left" aria-label="주 메뉴">…<nav class="ui-sidebar" data-ui="sidebar" data-select>…</nav></section>
-  </div>
+  <dialog class="ui-overlay ui-overlay--drawer ui-app-shell__drawer" id="drawer" data-ui="drawer" aria-label="주 메뉴">
+    <section class="ui-drawer ui-drawer--left">…<nav class="ui-sidebar" data-ui="sidebar" data-select>…</nav></section>
+  </dialog>
 </div>
 ```
 

@@ -418,7 +418,7 @@
       var ex = t.closest(".ui-table__expand");
       if (ex) { toggleExpand(ex); return; }
       var trg = t.closest("[data-ui~=menu]");
-      if (trg) { placeRowMenu(trg); return; }
+      if (trg) return;
       var tr = t.closest("tr[data-key]");
       if (!tr || !openable(tr)) return;
       if (t.closest(INTERACTIVE)) return;
@@ -429,30 +429,7 @@
       if (e.key === "Enter" && e.target.matches && e.target.matches("tr[data-key]") && openable(e.target)) {
         e.preventDefault();
         openRow(e.target);
-      } else if ((e.key === "ArrowDown" || e.key === "ArrowUp") && e.target.closest("[data-ui~=menu]")) {
-        var trg = e.target.closest("[data-ui~=menu]");
-        setTimeout(function () { placeRowMenu(trg); }, 0);
       }
-    }
-
-    /* 표 안의 메뉴는 스크롤 상자 밖(화면 기준)으로 띄운다 */
-    function placeRowMenu(trigger) {
-      if (trigger.getAttribute("aria-expanded") !== "true") return;
-      var menu = Armatura.byId(trigger.getAttribute("aria-controls"));
-      if (!menu) return;
-      var r = trigger.getBoundingClientRect();
-      menu.removeAttribute("data-align");
-      menu.style.right = "auto";
-      var w = menu.offsetWidth, h = menu.offsetHeight;
-      var left = clamp(r.right - w, 8, Math.max(8, window.innerWidth - w - 8));
-      var top = r.bottom + 4;
-      if (top + h > window.innerHeight - 8 && r.top - h - 4 > 8) top = r.top - h - 4;
-      menu.style.left = left + "px";
-      menu.style.top = top + "px";
-    }
-    function closeRowMenus(e) {
-      if (e && e.target && e.target.closest && e.target.closest(".ui-menu")) return;
-      Array.prototype.forEach.call(tbody.querySelectorAll('[data-ui~=menu][aria-expanded="true"]'), function (t) { Armatura.menu.close(t); });
     }
 
     function onTbodyChange(e) {
@@ -582,9 +559,6 @@
     root.addEventListener("ui-tabs-change", onDensity);
     if (searchInput) { searchInput.addEventListener("input", onSearchInput); searchInput.addEventListener("keydown", onSearchKey); }
     if (sizeSel) sizeSel.addEventListener("change", onSizeChange);
-    if (wrap) wrap.addEventListener("scroll", closeRowMenus);
-    window.addEventListener("scroll", closeRowMenus, true);
-    window.addEventListener("resize", closeRowMenus);
 
     var api = {
       setRows: function (html, opts) {
@@ -626,9 +600,6 @@
       root.removeEventListener("ui-tabs-change", onDensity);
       if (searchInput) { searchInput.removeEventListener("input", onSearchInput); searchInput.removeEventListener("keydown", onSearchKey); }
       if (sizeSel) sizeSel.removeEventListener("change", onSizeChange);
-      if (wrap) wrap.removeEventListener("scroll", closeRowMenus);
-      window.removeEventListener("scroll", closeRowMenus, true);
-      window.removeEventListener("resize", closeRowMenus);
       root._dt = null;
     };
   }

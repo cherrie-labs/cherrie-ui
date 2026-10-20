@@ -39,7 +39,7 @@
             <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-ui="menu" data-dt-columns aria-controls="dt-cols">
               <i class="ui-icon" data-icon="columns"></i>열
             </button>
-            <div class="ui-menu ui-menu--end" id="dt-cols" hidden>
+            <div class="ui-menu ui-menu--end" id="dt-cols" popover>
               <div class="ui-menu__label" role="presentation">보이는 열</div>
               <button type="button" class="ui-menu__item" role="menuitemcheckbox" aria-checked="true" data-value="role"><span class="ui-menu__check"><i class="ui-icon" data-icon="check"></i></span><span class="ui-menu__text">역할</span></button>
               <button type="button" class="ui-menu__item" role="menuitemcheckbox" aria-checked="true" data-value="status"><span class="ui-menu__check"><i class="ui-icon" data-icon="check"></i></span><span class="ui-menu__text">상태</span></button>
@@ -200,7 +200,7 @@
       '<td data-col="seen" data-value="' + p.ts + '">' + when(p.ts) + '</td>' +
       '<td class="ui-table__num" data-col="projects" data-value="' + p.projects + '">' + p.projects + '</td>' +
       '<td class="ui-table__actions"><div class="ui-menu-anchor"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui="menu" aria-controls="' + id + '" aria-label="' + p.name + ' 동작"><i class="ui-icon" data-icon="dots-three-vertical"></i></button>' +
-      '<div class="ui-menu ui-menu--end" id="' + id + '" hidden><button type="button" class="ui-menu__item" role="menuitem" data-value="edit"><span class="ui-menu__text">역할 바꾸기</span></button><button type="button" class="ui-menu__item" role="menuitem" data-value="resend"><span class="ui-menu__text">초대 다시 보내기</span></button><hr class="ui-menu__sep" role="separator"><button type="button" class="ui-menu__item ui-menu__item--danger" role="menuitem" data-value="remove"><span class="ui-menu__text">팀에서 내보내기</span></button></div></div></td>' +
+      '<div class="ui-menu ui-menu--end" id="' + id + '" popover><button type="button" class="ui-menu__item" role="menuitem" data-value="edit"><span class="ui-menu__text">역할 바꾸기</span></button><button type="button" class="ui-menu__item" role="menuitem" data-value="resend"><span class="ui-menu__text">초대 다시 보내기</span></button><hr class="ui-menu__sep" role="separator"><button type="button" class="ui-menu__item ui-menu__item--danger" role="menuitem" data-value="remove"><span class="ui-menu__text">팀에서 내보내기</span></button></div></div></td>' +
       '</tr>' +
       '<tr class="ui-table__detail" data-detail-for="' + p.key + '" id="d-' + p.key + '"><td colspan="8">' + p.name + '님은 ' + p.projects + '개 프로젝트에 참여하고 있습니다. 초대 메일: ' + p.email + '</td></tr>';
   }

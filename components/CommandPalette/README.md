@@ -9,8 +9,8 @@
 ## 마크업
 
 ```html
-<div class="ui-command-palette" id="cp" data-ui="command-palette" hidden>
-  <div class="ui-command-palette__panel" aria-label="명령 팔레트">
+<dialog class="ui-command-palette" id="cp" data-ui="command-palette" aria-label="명령 팔레트">
+  <div class="ui-command-palette__panel">
     <div class="ui-command-palette__search">
       <i class="ui-icon" data-icon="magnifying-glass"></i>
       <span class="ui-command-palette__crumb" hidden></span>
@@ -20,7 +20,7 @@
     <div class="ui-command-palette__empty" hidden></div>
     <div class="ui-command-palette__foot">…↑↓ 이동 · ↵ 실행 · esc 닫기</div>
   </div>
-</div>
+</dialog>
 ```
 
 ```js
@@ -36,7 +36,7 @@ document.getElementById("cp").addEventListener("ui-command:run", e => run(e.deta
 - 여는 법은 `data-ui-open="cp"` 단추, `Armatura.commandPalette.open(el)`, 그리고 문서 전체에서 듣는 ⌘K·Ctrl+K다. 단축키를 끄려면 `data-shortcut="off"`를 단다.
 - 항목은 `id`, `name`, `group`(묶음 머리), `hint`(보조), `icon`, `kbd`(문자열 또는 배열), `keywords`, `children`을 가진다. 검색은 이름·보조·`keywords`에서 일치를 찾고 일치한 부분을 굵게 보인다.
 - 키보드: ↑↓로 옮기고(끝에서 돈다) Enter로 실행한다. `children`이 있는 항목은 Enter로 하위 목록에 들어가고, 입력이 비었을 때 Backspace로 돌아온다. Esc는 닫는다.
-- 실행하면 `ui-command:run`(`detail.id`, `detail.item`)이 올라오고 팔레트가 닫힌다. 닫히면 연 요소로 포커스가 돌아간다.
+- 실행하면 `ui-command:run`(`detail.id`, `detail.item`)이 올라오고 팔레트가 닫힌다. 닫히면 연 요소로 포커스가 돌아간다. 팔레트는 `<dialog>`이고 `showModal()`로 열려 뒤 문서는 브라우저가 비활성으로 둔다. 이름은 `<dialog>`의 `aria-label`이다.
 - ARIA는 combobox(입력)와 listbox(목록)이다. 포커스는 입력에 머물고 `aria-activedescendant`가 선택 항목을 가리킨다. 결과 개수는 보이지 않는 `role="status"`로 읽힌다.
 
 ## 움직임

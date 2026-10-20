@@ -14,11 +14,12 @@
 
 | | |
 | --- | --- |
-| 컴포넌트 | 91개. 기초·배치·탐색·동작·입력·상태·겹침·데이터·내용·사람, 그리고 화면 견본 7종 |
+| 컴포넌트 | 92개. 기초·배치·탐색·동작·입력·상태·겹침·데이터·내용·사람, 그리고 화면 견본 7종 |
 | 토큰 | 색·글자·간격·모서리·그림자·움직임을 `tokens.json` 하나에서 CSS 변수로 |
 | 테마 | 라이트·다크. 글자와 바탕의 대비는 `check_contrast.py`가 모든 쌍을 검사한다 |
 | 의존 | 없다. HTML 마크업 + `ui-` 클래스 + 프레임워크 없는 스크립트 하나 |
 | 쓰는 법 | 설치하지 않고 **복사해 가서 내 것으로 만든다**(shadcn 방식) |
+| 브라우저 | 최신 Chrome·Edge·Safari·Firefox(데스크톱·모바일). 오래된 브라우저는 지원하지 않고 폴리필도 두지 않는다 |
 
 ## 빨리 시작하기
 
@@ -36,6 +37,24 @@
 - 한 파일로 가져가려면 `dist/armatura.css`(토큰 포함)·`dist/armatura.js`를 쓴다. 필요한 컴포넌트만 고르려면 `python3 scripts/build_dist.py --pick Button,Badge,Table -o <폴더>`다(의존까지 함께 담는다).
 - 컴포넌트마다 `components/<이름>/README.md`(언제 쓰나·마크업·하지 말 것)와 `preview.html`(그대로 옮겨 쓰는 예시)이 있다.
 - 새 화면은 가장 가까운 견본 `components/Template*/`에서 시작한다. 다른 프로젝트에 붙이는 절차는 [`USING.md`](USING.md)다.
+
+## 브라우저와 플랫폼 기능
+
+웹(데스크톱·모바일 브라우저)만을 위한 시스템이다. 대상은 각 브라우저의 최신 판이고, 기준선은 **Safari 26**이다. **HTML·CSS가 할 수 있는 일은 스크립트로 하지 않는다.** 스크립트는 HTML·CSS에 없는 행동(키보드 이동, 검색·필터, 끌기, 표·차트·달력 그리기, 한국어 오류 문장)만 맡는다.
+
+| 하는 일 | 쓰는 기능 | 컴포넌트 |
+| --- | --- | --- |
+| 화면을 막는 층, 뒤 문서 비활성, 포커스 가두기·복귀, Esc | `<dialog>` + `showModal()`, `::backdrop`, `html:has(dialog:modal)` 스크롤 잠금 | Dialog, Drawer, BottomSheet, CommandPalette, MobileNav 메뉴 |
+| 떠 있는 상자, 바깥 누르기·Esc로 닫기 | `popover` 속성(`popovertarget`, `auto`·`manual`) | Popover, Menu, ContextMenu, HoverCard, OverflowList, 목록 상자, 날짜·시각 상자 |
+| 기준 요소에 붙이기, 자리가 없으면 뒤집기 | CSS anchor positioning(`anchor-name`, `position-anchor`, `position-area`, `position-try-fallbacks`, `anchor-size()`) | 위와 같음 |
+| 열림·닫힘 움직임 | `@starting-style`, `transition-behavior: allow-discrete`(`display`·`overlay`) | 떠 있는 층 전부 |
+| 접고 펴기, 하나만 열기 | `<details name>`, `::details-content` | Accordion |
+| 스크롤 가장자리 표시 | scroll-driven animation(`animation-timeline: scroll()`) | ScrollArea |
+| 부모 상태에 따른 모양, 폭에 따른 배치 | `:has()`, 컨테이너 쿼리(`@container`) | 곳곳 |
+
+- 최상위 층(top layer)에 뜨는 상자는 부모의 `overflow`·`z-index`에 잘리거나 가려지지 않는다. z-index 싸움을 하지 않는다.
+- 모달이 열린 동안 바깥은 브라우저가 비활성으로 만든다. 그 위에 떠야 하는 토스트는 맨 위 모달 안으로 옮겨 단다(`Armatura.modal.top()`).
+- 한 브라우저만 아직 모르는 기능은 폴리필 대신 작게 물러선다. CSS anchor positioning을 모르면 열 때 한 번 좌표로 두고, `animation-timeline`을 모르면 ScrollArea가 스크롤을 지켜 속성을 단다.
 
 ## 저장소 지도
 
@@ -254,7 +273,7 @@ python3 scripts/brand.py "#EB4766"  # 대표색 하나로 brand 열 단계 만�
 - **알고 넘어가는 예외:** 입력 칸·선택 상자 테두리(`border-strong`)는 옅게 두어 흰 바탕 위 약 1.5:1이라 WCAG 1.4.11(조작 경계 3:1)에 못 미친다. 대신 모든 입력 칸에 보이는 라벨이 있고, hover에 `border-hover`, 포커스에 `focus-ring`으로 진해진다. 공공·접근성 인증이 필요한 제품은 `border-strong`을 `neutral-400` 이상으로 올린다. 기본 스타일 값은 이 기준으로 검사해 두었다. 값을 바꾸거나 테마를 더하면 같은 쌍을 다시 잰다.
 - 누르는 것은 실제 `button`·`a`·`input`으로 만든다. `div`에 클릭을 달아야 하면 `role`, `tabindex="0"`, Enter·Space 처리를 함께 단다.
 - 모든 입력 칸에는 보이는 `label`이 있다. 도움말과 오류는 `aria-describedby`로 칸에 잇는다. 화면 낭독기에만 읽힐 글자는 `ui-sr-only`로 단다.
-- 대화상자는 `role="dialog" aria-modal="true"`와 `aria-labelledby`를 갖고, 열리면 포커스를 안으로 옮기고 닫히면 연 요소로 돌려준다. Esc로 닫힌다.
+- 대화상자·서랍·시트는 `<dialog>`를 `showModal()`로 열고 `aria-labelledby`(또는 `aria-label`)를 `<dialog>`에 단다. 뒤 문서 비활성, 포커스 가두기와 복귀, Esc는 브라우저가 한다.
 - 토스트 영역은 `role="status"`(오류는 `role="alert"`)라 화면 낭독기가 읽는다.
 
 ## 아이콘
@@ -271,7 +290,7 @@ python3 scripts/brand.py "#EB4766"  # 대표색 하나로 brand 열 단계 만�
 
 ## 컴포넌트
 
-모두 91개다(맨 앞의 전체 목록 카드 `Catalog` 제외). 묶음은 디자인 시스템 페이지의 분류와 같다.
+모두 92개다(맨 앞의 전체 목록 카드 `Catalog` 제외). 묶음은 디자인 시스템 페이지의 분류와 같다.
 
 ### 기초
 
@@ -307,6 +326,7 @@ python3 scripts/brand.py "#EB4766"  # 대표색 하나로 brand 열 단계 만�
 | `Breadcrumb` | 현재 위치까지의 경로를 앞에서부터 보여 주고, 앞 항목으로 돌아가는 링크가 된다. |
 | `MobileNav` | 휴대폰 아래 탭 막대와, 위쪽 막대의 메뉴 단추로 여는 전체 화면 메뉴다. |
 | `Pagination` | 긴 목록을 쪽으로 나눠 넘기는 단추 묶음. |
+| `SectionSummary` | 이 화면의 절마다 몇 건이 있는지 보이고, 누르면 그 절로 가는 목차 타일 줄이다. |
 | `SidebarNav` | 앱 왼쪽에 고정되는 내비게이션. |
 | `Stepper` | 여러 단계로 된 흐름(가입·결제)에서 지금 어디인지 보여 주는 진행 표시. |
 | `TopNav` | 서비스 이름·주요 링크·동작을 가로로 놓은 위쪽 내비게이션 막대다. |

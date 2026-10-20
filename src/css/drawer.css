@@ -1,6 +1,5 @@
 /* Drawer */
 .ui-overlay--drawer { display: flex; justify-content: flex-end; align-items: stretch; padding: 0; background: none; }
-.ui-overlay--drawer[hidden] { display: none; }
 .ui-overlay--drawer::before {
   content: ""; position: absolute; inset: 0; background: var(--overlay);
   animation: ui-drawer-fade-in var(--duration-slow) var(--ease-smooth-out);

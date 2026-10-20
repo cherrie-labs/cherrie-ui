@@ -1,0 +1,90 @@
+<!-- @dsCard group="Navigation" height=560 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>SectionSummary — preview</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+body { margin: 0; padding: var(--space-16); background: var(--bg); }
+.pv-page { display: grid; gap: var(--space-32); max-width: 1040px; }
+.pv-head { display: grid; gap: var(--space-8); }
+.pv-head h1 { margin: 0; font: 600 24px/32px var(--font-sans); color: var(--text); }
+.pv-head p, .pv-more { margin: 0; font: 400 14px/20px var(--font-sans); color: var(--text-2); }
+.pv-more { margin-top: var(--space-8); color: var(--text-3); }
+</style>
+</head>
+<body class="ui-root">
+<div class="pv-page">
+  <div class="pv-head">
+    <h1>기획 점검</h1>
+    <p>기획서 쪽에서 봐야 할 것. 타일을 누르면 그 절로 갑니다.</p>
+  </div>
+  <nav class="ui-section-summary" aria-label="이 화면 요약">
+   <ul class="ui-section-summary__list">
+    <li><a class="ui-section-summary__item ui-section-summary__item--danger" href="#ss-conflict"><span class="ui-section-summary__count">3</span><span class="ui-section-summary__label">문서끼리 충돌·확인 요청</span></a></li>
+    <li><a class="ui-section-summary__item ui-section-summary__item--warning" href="#ss-decide"><span class="ui-section-summary__count">11</span><span class="ui-section-summary__label">기획 결정 대기</span></a></li>
+    <li><a class="ui-section-summary__item ui-section-summary__item--warning" href="#ss-define"><span class="ui-section-summary__count">2</span><span class="ui-section-summary__label">정해야 할 것</span></a></li>
+    <li><a class="ui-section-summary__item ui-section-summary__item--warning" href="#ss-unclear"><span class="ui-section-summary__count">51</span><span class="ui-section-summary__label">판단 불가 구간</span></a></li>
+    <li><a class="ui-section-summary__item ui-section-summary__item--danger ui-section-summary__item--empty" href="#ss-diverge"><span class="ui-section-summary__count">0</span><span class="ui-section-summary__label">결정과 다른 기획서</span></a></li>
+    <li><a class="ui-section-summary__item ui-section-summary__item--info" href="#ss-apply"><span class="ui-section-summary__count">2</span><span class="ui-section-summary__label">기획서 반영 대기</span></a></li>
+    <li><a class="ui-section-summary__item ui-section-summary__item--info ui-section-summary__item--empty" href="#ss-change"><span class="ui-section-summary__count">0</span><span class="ui-section-summary__label">판단 대기 기획 변경</span></a></li>
+    <li><a class="ui-section-summary__item" href="#ss-untracked"><span class="ui-section-summary__count">11</span><span class="ui-section-summary__label">일로 옮기지 않은 구간</span></a></li>
+   </ul>
+  </nav>
+  <section class="ui-section" id="ss-conflict" aria-labelledby="ss-conflict-t">
+    <div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h2 class="ui-section__title" id="ss-conflict-t">문서끼리 충돌·확인 요청</h2><span class="ui-section__count">3</span></div></div></div>
+    <ul class="ui-list ui-list--card ui-list--divided">
+      <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">기획 충돌</span><span class="ui-list__description">공지사항·이용 수칙 복구가 1차인가 — 콘솔 조치 정의 v79와 구성정보 탭 v34가 다르게 말한다</span></span></div></li>
+      <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">미정 화면·지표</span><span class="ui-list__description">지표 정의가 빈 항목과 사용 로그 지표의 수집 위치</span></span></div></li>
+      <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">기획 확인 요청 9건에 기획 회신을 받는다</span><span class="ui-list__description">회신이 오면 그 하위 이슈를 끝내고, 고칠 작업이 생기면 본부 이슈로 잇는다</span></span></div></li>
+    </ul>
+  </section>
+  <section class="ui-section" id="ss-decide" aria-labelledby="ss-decide-t">
+    <div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h2 class="ui-section__title" id="ss-decide-t">기획 결정 대기</h2><span class="ui-section__count">11</span></div></div></div>
+    <ul class="ui-list ui-list--card ui-list--divided">
+      <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">지표 그룹 g2-1 유저 지표</span><span class="ui-list__description">지표 그룹</span></span></div></li>
+      <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">대분류·중분류 관리 1-3e 이름 수정·삭제·이동 제한</span><span class="ui-list__description">대분류·중분류 관리</span></span></div></li>
+    </ul>
+    <p class="pv-more">외 9건</p>
+  </section>
+  <section class="ui-section" id="ss-define" aria-labelledby="ss-define-t">
+    <div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h2 class="ui-section__title" id="ss-define-t">정해야 할 것</h2><span class="ui-section__count">2</span></div></div></div>
+    <ul class="ui-list ui-list--card ui-list--divided">
+      <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">환수용 회원 정보를 본부가 보관해도 되는가?</span><span class="ui-list__description">개인정보 보관 범위</span></span></div></li>
+      <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">본부 콘솔이 Braze로 맡을 범위</span><span class="ui-list__description">발송 실행 / 캠페인·세그먼트 관리 / 발송 이력 조회</span></span></div></li>
+    </ul>
+  </section>
+  <section class="ui-section" id="ss-unclear" aria-labelledby="ss-unclear-t">
+    <div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h2 class="ui-section__title" id="ss-unclear-t">판단 불가 구간</h2><span class="ui-section__count">51</span></div></div></div>
+    <ul class="ui-list ui-list--card ui-list--divided">
+      <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">「적절한 시점에」 알림을 보낸다</span><span class="ui-list__description">언제인지 정의가 없다 · 알림 정책 v12 4절</span></span></div></li>
+    </ul>
+    <p class="pv-more">외 50건</p>
+  </section>
+  <section class="ui-section" id="ss-diverge" aria-labelledby="ss-diverge-t">
+    <div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h2 class="ui-section__title" id="ss-diverge-t">결정과 다른 기획서</h2><span class="ui-section__count">0</span></div></div></div>
+    <p class="ui-section__none">— 없음</p>
+  </section>
+  <section class="ui-section" id="ss-apply" aria-labelledby="ss-apply-t">
+    <div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h2 class="ui-section__title" id="ss-apply-t">기획서 반영 대기</h2><span class="ui-section__count">2</span></div></div></div>
+    <ul class="ui-list ui-list--card ui-list--divided">
+      <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">해임 사유 개수 여럿으로 일관</span><span class="ui-list__description">구성정보 탭 v34에 반영 대기</span></span></div></li>
+      <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">1차 조치에는 되살릴 수 없음</span><span class="ui-list__description">콘솔 조치 정의 v80에 반영 대기</span></span></div></li>
+    </ul>
+  </section>
+  <section class="ui-section" id="ss-change" aria-labelledby="ss-change-t">
+    <div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h2 class="ui-section__title" id="ss-change-t">판단 대기 기획 변경</h2><span class="ui-section__count">0</span></div></div></div>
+    <p class="ui-section__none">— 없음</p>
+  </section>
+  <section class="ui-section" id="ss-untracked" aria-labelledby="ss-untracked-t">
+    <div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h2 class="ui-section__title" id="ss-untracked-t">일로 옮기지 않은 구간</h2><span class="ui-section__count">11</span></div></div></div>
+    <ul class="ui-list ui-list--card ui-list--divided">
+      <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">구성정보 탭 7·8절</span><span class="ui-list__description">결정은 났지만 작업 이슈가 없다</span></span></div></li>
+    </ul>
+    <p class="pv-more">외 10건</p>
+  </section>
+</div>
+</body>
+</html>

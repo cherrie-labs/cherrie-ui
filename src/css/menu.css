@@ -8,8 +8,10 @@
   animation: ui-menu-in var(--duration-fast) var(--ease-smooth-out);
 }
 .ui-menu[hidden] { display: none; }
-.ui-menu[data-align="end"], .ui-menu--end { left: auto; right: 0; transform-origin: top right; }
-.ui-menu[data-state="closing"] { animation: ui-menu-out var(--duration-quick) var(--ease-smooth-out) forwards; pointer-events: none; }
+.ui-menu--end { left: auto; right: 0; transform-origin: top right; }
+.ui-menu--end[popover] { position-area: block-end span-inline-start; }
+/* popover 가 아닌 메뉴(ContextMenu)는 data-state="closing" 으로 나간다 */
+.ui-menu:not([popover])[data-state="closing"] { animation: ui-menu-out var(--duration-quick) var(--ease-smooth-out) forwards; pointer-events: none; }
 .ui-menu__item {
   display: flex; align-items: center; gap: var(--space-8); width: 100%; min-height: var(--control-sm); padding: 0 var(--space-8);
   border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text);
