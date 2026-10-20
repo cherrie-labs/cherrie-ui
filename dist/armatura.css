@@ -596,6 +596,7 @@ html:has(dialog:modal:is(.ui-overlay, .ui-bottom-sheet, .ui-command-palette, .ui
 .ui-avatar-stack .ui-avatar { box-shadow: 0 0 0 2px var(--surface); }
 .ui-avatar-stack .ui-avatar + .ui-avatar { margin-left: -8px; }
 .ui-avatar--more { background: var(--surface-sunken); color: var(--text-2); }
+a.ui-avatar { text-decoration: none; }
 
 /* ── badge.css ── */
 /* Badge (상태) */
@@ -958,6 +959,7 @@ td[data-range="middle"] > .ui-calendar__day[aria-current="date"] { border-radius
 .ui-card__meta { font: 400 13px/20px var(--font-sans); color: var(--text-3); }
 .ui-card__body { font: 400 15px/24px var(--font-sans); color: var(--text-2); }
 .ui-card__foot { display: flex; flex-wrap: wrap; gap: var(--space-8); justify-content: flex-end; padding-top: var(--space-12); border-top: 1px solid var(--border); }
+a.ui-card { color: inherit; text-decoration: none; }
 .ui-card--interactive { cursor: pointer; text-decoration: none; color: inherit; transition: border-color var(--duration-quick) var(--ease-smooth-out), box-shadow var(--duration-quick) var(--ease-smooth-out); }
 .ui-card--interactive:hover { border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
 .ui-card--interactive[aria-current="true"], .ui-card--interactive[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); }
@@ -2105,7 +2107,7 @@ a.ui-list__row:hover, button.ui-list__row:hover, .ui-list__row[role="option"]:ho
 .ui-menu__item {
   display: flex; align-items: center; gap: var(--space-8); width: 100%; min-height: var(--control-sm); padding: 0 var(--space-8);
   border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text);
-  font: 400 14px/20px var(--font-sans); text-align: left; cursor: pointer;
+  font: 400 14px/20px var(--font-sans); text-align: left; text-decoration: none; cursor: pointer;
 }
 .ui-menu__item:hover, .ui-menu__item:focus-visible { background: var(--surface-hover); }
 .ui-menu__item:active { background: var(--surface-pressed); }
@@ -3459,7 +3461,6 @@ svg.ui-stat__spark path { fill: none; stroke: var(--key); stroke-width: 1.5; str
   .ui-top-nav__links { display: none; }
   .ui-top-nav .ui-top-nav__toggle { display: inline-flex; order: -1; margin-left: calc(-1 * var(--space-8)); }
 }
-.ui-top-nav .ui-menu a.ui-menu__item { text-decoration: none; }
 
 /* ── tree-list.css ── */
 /* TreeList */

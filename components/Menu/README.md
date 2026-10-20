@@ -20,6 +20,7 @@
 ```
 
 - 부분: `__item`, `__text`, `__check`, `__sep`, `__label`(묶음 머리). 변형: `ui-menu__item--danger`, `ui-menu--end`(오른쪽 정렬).
+- 다른 화면으로 가는 항목은 `<a class="ui-menu__item" role="menuitem" href="…">`로 쓴다. 밑줄은 없다(덩어리째 눌리는 링크).
 - 꺼진 항목은 `disabled`. 체크 항목은 `role="menuitemcheckbox"`·`menuitemradio`와 `aria-checked`를 쓰고 안에 `__check` 칸을 둔다.
 
 ## 행동
