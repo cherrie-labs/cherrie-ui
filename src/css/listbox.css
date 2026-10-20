@@ -9,11 +9,9 @@
   transform-origin: top center;
   animation: ui-listbox-in var(--duration-fast) var(--ease-smooth-out);
 }
-.ui-listbox[hidden] { display: none; }
-.ui-listbox[data-placement="top"] { top: auto; bottom: calc(100% + var(--space-4)); transform-origin: bottom center; }
-.ui-listbox[data-state="closing"] { animation: ui-listbox-out var(--duration-quick) var(--ease-smooth-out) forwards; pointer-events: none; }
+/* 최상위 층에 뜰 때는 칸 틀(기준 요소)과 같은 폭이다 */
+.ui-listbox[popover] { width: anchor-size(width); }
 @keyframes ui-listbox-in { from { opacity: 0; scale: var(--scale-medium); } }
-@keyframes ui-listbox-out { to { opacity: 0; scale: var(--scale-tiny); } }
 
 .ui-listbox__option {
   display: flex; align-items: center; gap: var(--space-8); min-height: var(--control-md); padding: 0 var(--space-8);

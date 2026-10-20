@@ -126,6 +126,35 @@ var Armatura = (function () {
     };
   }
 
+  /* 떠 있는 층 — popover 속성으로 최상위 층(top layer)에 띄우고 CSS anchor positioning 으로 기준 요소에 붙인다.
+     부모의 overflow·z-index 에 잘리거나 가려지지 않는다. 자리 잡기(아래에 자리가 없으면 위로 뒤집기 등)는 CSS 가 한다.
+     mode "auto"(기본): 바깥 누르기·Esc 로 브라우저가 닫는다. "manual": 닫기는 부른 쪽이 맡는다. */
+  var anchorSeq = 0;
+  var hasAnchor = !!(window.CSS && CSS.supports && CSS.supports("anchor-name: --a"));
+  var fallbacks = new WeakSet();
+  function floatTo(pop, ref, mode) {
+    if (!pop.hasAttribute("popover")) pop.setAttribute("popover", mode || "auto");
+    pop.removeAttribute("hidden");
+    var name = ref.style.getPropertyValue("anchor-name");
+    if (!name) { name = "--ui-anchor-" + (++anchorSeq); ref.style.setProperty("anchor-name", name); }
+    pop.style.setProperty("position-anchor", name);
+    if (!hasAnchor && !fallbacks.has(pop)) {
+      fallbacks.add(pop);
+      pop.addEventListener("toggle", function (e) { if (e.newState === "open") fallbackPlace(pop, ref); });
+    }
+  }
+  /* anchor positioning 이 없는 브라우저: 열릴 때 한 번 기준 요소 아래(자리가 없으면 위)에 둔다 */
+  function fallbackPlace(pop, ref) {
+    var r = ref.getBoundingClientRect(), p = pop.getBoundingClientRect(), vw = document.documentElement.clientWidth;
+    var top = r.bottom + 4;
+    if (top + p.height > window.innerHeight && r.top - p.height - 4 > 0) top = r.top - p.height - 4;
+    pop.style.top = top + "px";
+    pop.style.left = Math.max(8, Math.min(r.left, vw - p.width - 8)) + "px";
+  }
+  function isShown(pop) { return pop.matches(":popover-open"); }
+  function show(pop) { if (!isShown(pop)) pop.showPopover(); }
+  function hide(pop) { if (isShown(pop)) pop.hidePopover(); }
+
   function byId(idOrEl) {
     return typeof idOrEl === "string" ? document.getElementById(idOrEl) : idOrEl;
   }
@@ -149,6 +178,7 @@ var Armatura = (function () {
     motion: { leave: leave, replay: replay, reduced: reducedMotion },
     focus: { trap: trapFocus, selector: FOCUSABLE },
     modal: { open: modalOpen, close: modalClose, bind: modalBind, top: modalTop },
+    float: { to: floatTo, show: show, hide: hide, isOpen: isShown },
     byId: byId
   };
 })();
@@ -429,10 +459,11 @@ window.Armatura = Armatura;
     var list = el("div", "ui-listbox");
     list.id = id;
     list.setAttribute("role", "listbox");
-    list.hidden = true;
     if (cfg.multiple) list.setAttribute("aria-multiselectable", "true");
     if (cfg.label) list.setAttribute("aria-label", cfg.label);
     anchor.appendChild(list);
+    // 최상위 층에 띄워 부모의 overflow 에 잘리지 않게 한다. 포커스는 입력 칸에 있으므로 닫기는 컴포넌트가 맡는다(manual)
+    Armatura.float.to(list, anchor, "manual");
     var live = el("div", "ui-sr-only");
     live.setAttribute("role", "status");
     live.setAttribute("aria-live", "polite");
@@ -512,7 +543,6 @@ window.Armatura = Armatura;
         list.setAttribute("aria-busy", "true");
         list.appendChild(statusRow(ctx.loadingText || "검색하는 중", true));
         announce(ctx.loadingText || "검색하는 중");
-        place();
         return;
       }
       var order = [], byGroup = new Map();
@@ -553,7 +583,6 @@ window.Armatura = Armatura;
       } else {
         announce(items.length + "개 결과");
       }
-      place();
     }
 
     function setActive(i, scroll) {
@@ -575,22 +604,12 @@ window.Armatura = Armatura;
       return -1;
     }
 
-    function place() {
-      list.removeAttribute("data-placement");
-      if (list.hidden) return;
-      var r = anchor.getBoundingClientRect();
-      var below = window.innerHeight - r.bottom;
-      var h = Math.min(list.scrollHeight, 280) + 8;
-      if (below < h && r.top > below) list.setAttribute("data-placement", "top");
-    }
 
     function open() {
       if (isOpen) return;
       isOpen = true;
       if (cfg.onOpen) cfg.onOpen();
-      list.removeAttribute("data-state");
-      list.hidden = false;
-      place();
+      Armatura.float.show(list);
       input.setAttribute("aria-expanded", "true");
     }
 
@@ -599,7 +618,7 @@ window.Armatura = Armatura;
       isOpen = false;
       input.setAttribute("aria-expanded", "false");
       setActive(-1);
-      Armatura.motion.leave(list, function () { if (!isOpen) list.hidden = true; });
+      Armatura.float.hide(list);
     }
 
     function move(delta) {
@@ -668,7 +687,7 @@ window.Armatura = Armatura;
       hasActive: function () { return active >= 0; },
       activeIndex: function () { return active; },
       rowCount: function () { return rows.length; },
-      place: place,
+      place: function () { /* 자리는 CSS anchor positioning 이 따라간다 */ },
       announce: announce,
       setSelected: function (values) {
         selected = {};
@@ -871,30 +890,16 @@ window.Armatura = Armatura;
   }
 
   /* ── 떠 있는 상자 ──
-     host(위치 기준이 되는 position:relative 상자) 안의 pop 을 연다. 아래에 자리가 없고 위가 넓으면 위로,
-     오른쪽이 잘리면 오른쪽 끝에 맞추고, 그래도 왼쪽이 잘리면 화면 안으로 민다.
+     host(칸 틀) 에 붙는 pop 을 최상위 층에 연다(popover="manual"). 자리 잡기와 뒤집기는 CSS anchor positioning 이 한다.
+     바깥 누르기·Esc·포커스가 칸을 떠나면 닫는다(칸과 상자를 한 덩어리로 보므로 브라우저의 light dismiss 대신 직접 한다).
      opts: {focusEl: 닫을 때 포커스를 돌려줄 요소, onOpen, onClose} */
   function floating(host, pop, opts) {
     opts = opts || {};
     var isOpen = false;
     var field = opts.field || host;
+    Armatura.float.to(pop, host, "manual");
 
-    function place() {
-      pop.classList.remove("ui-popover--top", "ui-popover--end");
-      pop.style.left = ""; pop.style.right = "";
-      var a = host.getBoundingClientRect();
-      var p = pop.getBoundingClientRect();
-      var vw = document.documentElement.clientWidth, vh = window.innerHeight;
-      if (p.height + 16 > vh - a.bottom && a.top > vh - a.bottom) pop.classList.add("ui-popover--top");
-      if (p.right > vw - 8) {
-        pop.classList.add("ui-popover--end");
-        p = pop.getBoundingClientRect();
-        if (p.left < 8) {
-          pop.classList.remove("ui-popover--end");
-          pop.style.left = (8 - a.left) + "px";
-        }
-      }
-    }
+    function place() { /* 자리는 CSS 가 따라간다. 내용이 바뀌어도 할 일이 없다 */ }
     function onDown(e) { if (!field.contains(e.target)) close(false); }
     function onKey(e) {
       if (e.key === "Escape" && isOpen) { e.stopPropagation(); e.preventDefault(); close(true); }
@@ -906,12 +911,9 @@ window.Armatura = Armatura;
     function open() {
       if (isOpen) return;
       isOpen = true;
-      pop.removeAttribute("data-state");
-      pop.hidden = false;
+      Armatura.float.show(pop);
       opts.onOpen && opts.onOpen();
-      place();
       document.addEventListener("pointerdown", onDown, true);
-      window.addEventListener("resize", place);
       field.addEventListener("keydown", onKey);
       field.addEventListener("focusout", onOut);
     }
@@ -919,16 +921,14 @@ window.Armatura = Armatura;
       if (!isOpen) return;
       isOpen = false;
       document.removeEventListener("pointerdown", onDown, true);
-      window.removeEventListener("resize", place);
       field.removeEventListener("keydown", onKey);
       field.removeEventListener("focusout", onOut);
-      Armatura.motion.leave(pop, function () { if (!isOpen) pop.hidden = true; });
+      Armatura.float.hide(pop);
       opts.onClose && opts.onClose();
       if (returnFocus && opts.focusEl) opts.focusEl.focus();
     }
     function destroy() {
       document.removeEventListener("pointerdown", onDown, true);
-      window.removeEventListener("resize", place);
       field.removeEventListener("keydown", onKey);
       field.removeEventListener("focusout", onOut);
     }
@@ -4403,7 +4403,7 @@ window.Armatura = Armatura;
       var ex = t.closest(".ui-table__expand");
       if (ex) { toggleExpand(ex); return; }
       var trg = t.closest("[data-ui~=menu]");
-      if (trg) { placeRowMenu(trg); return; }
+      if (trg) return;
       var tr = t.closest("tr[data-key]");
       if (!tr || !openable(tr)) return;
       if (t.closest(INTERACTIVE)) return;
@@ -4414,30 +4414,7 @@ window.Armatura = Armatura;
       if (e.key === "Enter" && e.target.matches && e.target.matches("tr[data-key]") && openable(e.target)) {
         e.preventDefault();
         openRow(e.target);
-      } else if ((e.key === "ArrowDown" || e.key === "ArrowUp") && e.target.closest("[data-ui~=menu]")) {
-        var trg = e.target.closest("[data-ui~=menu]");
-        setTimeout(function () { placeRowMenu(trg); }, 0);
       }
-    }
-
-    /* 표 안의 메뉴는 스크롤 상자 밖(화면 기준)으로 띄운다 */
-    function placeRowMenu(trigger) {
-      if (trigger.getAttribute("aria-expanded") !== "true") return;
-      var menu = Armatura.byId(trigger.getAttribute("aria-controls"));
-      if (!menu) return;
-      var r = trigger.getBoundingClientRect();
-      menu.removeAttribute("data-align");
-      menu.style.right = "auto";
-      var w = menu.offsetWidth, h = menu.offsetHeight;
-      var left = clamp(r.right - w, 8, Math.max(8, window.innerWidth - w - 8));
-      var top = r.bottom + 4;
-      if (top + h > window.innerHeight - 8 && r.top - h - 4 > 8) top = r.top - h - 4;
-      menu.style.left = left + "px";
-      menu.style.top = top + "px";
-    }
-    function closeRowMenus(e) {
-      if (e && e.target && e.target.closest && e.target.closest(".ui-menu")) return;
-      Array.prototype.forEach.call(tbody.querySelectorAll('[data-ui~=menu][aria-expanded="true"]'), function (t) { Armatura.menu.close(t); });
     }
 
     function onTbodyChange(e) {
@@ -4567,9 +4544,6 @@ window.Armatura = Armatura;
     root.addEventListener("ui-tabs-change", onDensity);
     if (searchInput) { searchInput.addEventListener("input", onSearchInput); searchInput.addEventListener("keydown", onSearchKey); }
     if (sizeSel) sizeSel.addEventListener("change", onSizeChange);
-    if (wrap) wrap.addEventListener("scroll", closeRowMenus);
-    window.addEventListener("scroll", closeRowMenus, true);
-    window.addEventListener("resize", closeRowMenus);
 
     var api = {
       setRows: function (html, opts) {
@@ -4611,9 +4585,6 @@ window.Armatura = Armatura;
       root.removeEventListener("ui-tabs-change", onDensity);
       if (searchInput) { searchInput.removeEventListener("input", onSearchInput); searchInput.removeEventListener("keydown", onSearchKey); }
       if (sizeSel) sizeSel.removeEventListener("change", onSizeChange);
-      if (wrap) wrap.removeEventListener("scroll", closeRowMenus);
-      window.removeEventListener("scroll", closeRowMenus, true);
-      window.removeEventListener("resize", closeRowMenus);
       root._dt = null;
     };
   }
@@ -7379,7 +7350,9 @@ window.Armatura = Armatura;
 
 /* ── menu.js ── */
 /* Menu — 단추를 누르면 열리는 동작 목록.
-   트리거: <button data-ui="menu" aria-controls="메뉴id">. 메뉴 항목은 role=menuitem|menuitemcheckbox|menuitemradio. */
+   트리거: <button data-ui="menu" aria-controls="메뉴id">. 메뉴: <div class="ui-menu" id="메뉴id" popover>.
+   메뉴 항목은 role=menuitem|menuitemcheckbox|menuitemradio.
+   열고 닫기·바깥 누르기·Esc 는 popover 속성(popovertarget)이, 자리는 CSS anchor positioning 이 맡는다. 여기서는 키보드와 고르기만 한다. */
 (function () {
   var inst = new WeakMap();
   var ITEM = '[role="menuitem"],[role="menuitemcheckbox"],[role="menuitemradio"]';
@@ -7393,11 +7366,12 @@ window.Armatura = Armatura;
   function setup(trigger) {
     var menu = Armatura.byId(trigger.getAttribute("aria-controls"));
     if (!menu) return null;
-    var isOpen = false;
+    var focusFirst = true;
+    Armatura.float.to(menu, trigger);
+    trigger.setAttribute("popovertarget", menu.id);
     trigger.setAttribute("aria-haspopup", "menu");
     trigger.setAttribute("aria-expanded", "false");
     menu.setAttribute("role", "menu");
-    if (!menu.hasAttribute("hidden")) menu.hidden = true;
     Array.prototype.forEach.call(menu.querySelectorAll(ITEM), function (it) { it.tabIndex = -1; });
 
     function focusItem(i) {
@@ -7406,24 +7380,12 @@ window.Armatura = Armatura;
       list[(i + list.length) % list.length].focus();
     }
 
-    function place() {
-      menu.removeAttribute("data-align");
-      var r = menu.getBoundingClientRect();
-      if (r.right > window.innerWidth) menu.setAttribute("data-align", "end");
-    }
-
-    function onDocPointer(e) {
-      if (menu.contains(e.target) || trigger.contains(e.target)) return;
-      close(false);
-    }
-
     function onMenuKey(e) {
       var list = items(menu), i = list.indexOf(document.activeElement);
       if (e.key === "ArrowDown") { e.preventDefault(); focusItem(i + 1); }
       else if (e.key === "ArrowUp") { e.preventDefault(); focusItem(i < 0 ? -1 : i - 1); }
       else if (e.key === "Home") { e.preventDefault(); focusItem(0); }
       else if (e.key === "End") { e.preventDefault(); focusItem(-1); }
-      else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(true); }
       else if (e.key === "Tab") { close(false); }
     }
 
@@ -7445,35 +7407,36 @@ window.Armatura = Armatura;
       close(true);
     }
 
-    function open(focusFirst) {
-      if (isOpen) return;
-      isOpen = true;
-      menu.removeAttribute("data-state");
-      menu.hidden = false;
-      place();
-      trigger.setAttribute("aria-expanded", "true");
-      document.addEventListener("pointerdown", onDocPointer, true);
-      if (focusFirst !== false) {
-        var list = items(menu), checked = menu.querySelector('[aria-checked="true"]');
-        var first = checked && list.indexOf(checked) >= 0 ? checked : list[0];
-        if (first) first.focus();
-      }
+    function open(first) {
+      focusFirst = first !== false;
+      Armatura.float.show(menu);
     }
 
     function close(returnFocus) {
-      if (!isOpen) return;
-      isOpen = false;
-      trigger.setAttribute("aria-expanded", "false");
-      document.removeEventListener("pointerdown", onDocPointer, true);
-      Armatura.motion.leave(menu, function () { if (!isOpen) menu.hidden = true; });
+      if (!Armatura.float.isOpen(menu)) return;
+      Armatura.float.hide(menu);
       if (returnFocus) trigger.focus();
     }
 
-    function onTriggerClick(e) { isOpen ? close(true) : open(e.detail === 0); }
+    /* 열림·닫힘은 바깥 누르기·Esc 로도 오므로 toggle 하나에서 맞춘다 */
+    function onToggle(e) {
+      var isOpen = e.newState === "open";
+      trigger.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      if (isOpen && focusFirst) {
+        var list = items(menu), checked = menu.querySelector('[aria-checked="true"]');
+        var first = checked && list.indexOf(checked) >= 0 ? checked : list[0];
+        if (first) first.focus();
+      } else if (!isOpen && (document.activeElement === document.body || menu.contains(document.activeElement))) {
+        trigger.focus();
+      }
+      focusFirst = true;
+    }
+    // 마우스로 연 메뉴는 포커스를 옮기지 않는다(키보드·Enter 로 열면 detail 이 0 이다)
+    function onTriggerClick(e) { focusFirst = e.detail === 0; }
     function onTriggerKey(e) {
       if (e.key === "ArrowDown" || e.key === "ArrowUp") {
         e.preventDefault();
-        if (!isOpen) open(true);
+        if (!Armatura.float.isOpen(menu)) open(true);
         else focusItem(e.key === "ArrowDown" ? 0 : -1);
       }
     }
@@ -7481,15 +7444,16 @@ window.Armatura = Armatura;
     trigger.addEventListener("keydown", onTriggerKey);
     menu.addEventListener("keydown", onMenuKey);
     menu.addEventListener("click", onMenuClick);
+    menu.addEventListener("toggle", onToggle);
 
     var api = { open: function () { open(true); }, close: function () { close(true); } };
     inst.set(trigger, api);
     return function cleanup() {
-      document.removeEventListener("pointerdown", onDocPointer, true);
       trigger.removeEventListener("click", onTriggerClick);
       trigger.removeEventListener("keydown", onTriggerKey);
       menu.removeEventListener("keydown", onMenuKey);
       menu.removeEventListener("click", onMenuClick);
+      menu.removeEventListener("toggle", onToggle);
       inst.delete(trigger);
     };
   }
@@ -8838,26 +8802,29 @@ window.Armatura = Armatura;
 })();
 
 /* ── overflow-list.js ── */
-/* OverflowList — 원본 항목을 유지한 채 한 줄과 펼친 상자 사이로 옮긴다. */
+/* OverflowList — 원본 항목을 유지한 채 한 줄과 펼친 상자 사이로 옮긴다.
+   펼친 상자는 +N 단추의 popover(popovertarget)다. 바깥 누르기·Esc 로 닫히는 것과 자리 잡기는 브라우저가 한다. */
 (function () {
   var states = new WeakMap(), sequence = 0;
   Armatura.register("overflow-list", function (root) {
     var track = root.querySelector(".ui-overflow__track"), more = root.querySelector(".ui-overflow__more"), panel = root.querySelector(".ui-overflow__panel"), list = root.querySelector(".ui-overflow__panel-list");
     if (!track || !more || !panel || !list) return;
-    var items = [].slice.call(track.querySelectorAll(".ui-overflow__item")), version = 0, frame;
+    var items = [].slice.call(track.querySelectorAll(".ui-overflow__item")), frame;
     if (!panel.id) panel.id = "ui-overflow-panel-" + (++sequence);
     more.setAttribute("aria-controls", panel.id); more.setAttribute("aria-expanded", "false"); more.setAttribute("aria-haspopup", "dialog");
-    panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", "나머지 항목"); panel.tabIndex = -1; panel.hidden = true;
-    function close(restore, instant) {
-      if (panel.hidden) return;
-      var token = ++version; more.setAttribute("aria-expanded", "false");
-      function end() { if (token === version) panel.hidden = true; }
-      if (instant) { panel.removeAttribute("data-state"); end(); } else Armatura.motion.leave(panel, end);
+    panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", "나머지 항목"); panel.tabIndex = -1;
+    Armatura.float.to(panel, more); more.setAttribute("popovertarget", panel.id);
+    function isOpen() { return Armatura.float.isOpen(panel); }
+    function close(restore) {
+      if (!isOpen()) return;
+      Armatura.float.hide(panel);
       if (restore) more.focus();
     }
-    function open() {
-      if (more.hidden) return;
-      ++version; panel.removeAttribute("data-state"); panel.hidden = false; more.setAttribute("aria-expanded", "true"); panel.focus();
+    function open() { if (!more.hidden) Armatura.float.show(panel); }
+    function toggle(e) {
+      more.setAttribute("aria-expanded", e.newState === "open" ? "true" : "false");
+      if (e.newState === "open") panel.focus();
+      else if (document.activeElement === document.body) more.focus();
     }
     function refresh() {
       items = items.filter(function (i) { return root.contains(i); });
@@ -8883,20 +8850,17 @@ window.Armatura = Armatura;
       items.forEach(function (i, index) { var target = index < count ? track : list; if (i.parentElement !== target) target.insertBefore(i, target === track ? more : null); });
       var remaining = items.length - count;
       more.hidden = remaining === 0; more.textContent = "+" + remaining; more.setAttribute("aria-label", "항목 " + remaining + "개 더 보기");
-      if (!remaining) close(false, true);
-      if (list.contains(active) && panel.hidden) more.hidden ? items[0] && items[0].querySelector(Armatura.focus.selector) && items[0].querySelector(Armatura.focus.selector).focus() : more.focus();
+      if (!remaining) close(false);
+      if (list.contains(active) && !isOpen()) more.hidden ? items[0] && items[0].querySelector(Armatura.focus.selector) && items[0].querySelector(Armatura.focus.selector).focus() : more.focus();
     }
-    function click(e) { if (e.target.closest(".ui-overflow__more") === more) { if (more.getAttribute("aria-expanded") === "true") close(true); else open(); } }
-    function outside(e) { if (!root.contains(e.target)) close(false); }
-    function key(e) { if (e.key === "Escape" && !panel.hidden) { e.preventDefault(); close(true); } }
     function focusout(e) { if (e.relatedTarget && !root.contains(e.relatedTarget)) close(false); }
     function schedule() { cancelAnimationFrame(frame); frame = requestAnimationFrame(refresh); }
     var resize = new ResizeObserver(schedule); resize.observe(track); items.forEach(function (i) { resize.observe(i); });
     var mutation = new MutationObserver(schedule); mutation.observe(root, { attributes: true, attributeFilter: ["data-max"] });
-    root.addEventListener("click", click); root.addEventListener("keydown", key); root.addEventListener("focusout", focusout); document.addEventListener("pointerdown", outside);
+    panel.addEventListener("toggle", toggle); root.addEventListener("focusout", focusout);
     if (document.fonts) document.fonts.ready.then(schedule);
     refresh(); states.set(root, { refresh: refresh, open: open, close: function () { close(true); } });
-    return function () { cancelAnimationFrame(frame); resize.disconnect(); mutation.disconnect(); root.removeEventListener("click", click); root.removeEventListener("keydown", key); root.removeEventListener("focusout", focusout); document.removeEventListener("pointerdown", outside); states.delete(root); };
+    return function () { cancelAnimationFrame(frame); resize.disconnect(); mutation.disconnect(); panel.removeEventListener("toggle", toggle); root.removeEventListener("focusout", focusout); states.delete(root); };
   });
   Armatura.overflowList = {};
   ["refresh", "open", "close"].forEach(function (method) { Armatura.overflowList[method] = function (root) { root = Armatura.byId(root); if (states.has(root)) states.get(root)[method](); }; });
@@ -8995,63 +8959,40 @@ window.Armatura = Armatura;
 
 /* ── popover.js ── */
 /* Popover — 단추 옆에 뜨는 작은 상자.
-   트리거: <button data-ui="popover" aria-controls="상자id">. 상자는 role="dialog". */
+   트리거: <button data-ui="popover" aria-controls="상자id">. 상자: <div class="ui-popover" id="상자id" popover>, role="dialog".
+   열고 닫기·바깥 누르기·Esc 는 popover 속성(popovertarget)이 하고, 자리는 CSS anchor positioning 이 잡는다. */
 (function () {
   var inst = new WeakMap();
 
   function setup(trigger) {
     var pop = Armatura.byId(trigger.getAttribute("aria-controls"));
     if (!pop) return null;
-    var isOpen = false;
+    Armatura.float.to(pop, trigger);
+    trigger.setAttribute("popovertarget", pop.id);
     trigger.setAttribute("aria-expanded", "false");
     trigger.setAttribute("aria-haspopup", "dialog");
     pop.setAttribute("role", "dialog");
     if (!pop.hasAttribute("tabindex")) pop.tabIndex = -1;
-    if (!pop.hasAttribute("hidden")) pop.hidden = true;
 
-    function onDocPointer(e) {
-      if (pop.contains(e.target) || trigger.contains(e.target)) return;
-      close(false);
+    function onToggle(e) {
+      var open = e.newState === "open";
+      trigger.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) {
+        var first = pop.querySelector(Armatura.focus.selector);
+        (first || pop).focus();
+      } else if (!document.activeElement || document.activeElement === document.body || pop.contains(document.activeElement)) {
+        trigger.focus();
+      }
     }
-    function onKey(e) {
-      if (e.key === "Escape") { e.stopPropagation(); close(true); }
-    }
-
-    function open() {
-      if (isOpen) return;
-      isOpen = true;
-      pop.removeAttribute("data-state");
-      pop.hidden = false;
-      trigger.setAttribute("aria-expanded", "true");
-      document.addEventListener("pointerdown", onDocPointer, true);
-      pop.addEventListener("keydown", onKey);
-      trigger.addEventListener("keydown", onKey);
-      var first = pop.querySelector(Armatura.focus.selector);
-      (first || pop).focus();
-    }
-
-    function close(returnFocus) {
-      if (!isOpen) return;
-      isOpen = false;
-      trigger.setAttribute("aria-expanded", "false");
-      document.removeEventListener("pointerdown", onDocPointer, true);
-      pop.removeEventListener("keydown", onKey);
-      trigger.removeEventListener("keydown", onKey);
-      Armatura.motion.leave(pop, function () { if (!isOpen) pop.hidden = true; });
-      if (returnFocus) trigger.focus();
-    }
-
-    function onClick() { isOpen ? close(true) : open(); }
     function onInnerClose(e) {
-      if (e.target.closest && e.target.closest("[data-ui-close]")) close(true);
+      if (e.target.closest && e.target.closest("[data-ui-close]")) Armatura.float.hide(pop);
     }
-    trigger.addEventListener("click", onClick);
+    pop.addEventListener("toggle", onToggle);
     pop.addEventListener("click", onInnerClose);
 
-    inst.set(trigger, { open: open, close: function () { close(true); } });
+    inst.set(trigger, { open: function () { Armatura.float.show(pop); }, close: function () { Armatura.float.hide(pop); } });
     return function cleanup() {
-      document.removeEventListener("pointerdown", onDocPointer, true);
-      trigger.removeEventListener("click", onClick);
+      pop.removeEventListener("toggle", onToggle);
       pop.removeEventListener("click", onInnerClose);
       inst.delete(trigger);
     };
@@ -10566,7 +10507,7 @@ window.Armatura = Armatura;
       more.className = "ui-menu-anchor ui-toolbar__more";
       more.hidden = true;
       more.innerHTML = '<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui="menu" aria-controls="' + id + '" aria-label="더보기"></button>' +
-        '<div class="ui-menu ui-menu--end" id="' + id + '" hidden></div>';
+        '<div class="ui-menu ui-menu--end" id="' + id + '" popover></div>';
       moreTrigger = more.firstChild; moreMenu = more.lastChild;
       var ic = Armatura.icon && Armatura.icon("dots-three");
       if (ic) moreTrigger.appendChild(ic);

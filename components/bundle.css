@@ -48,6 +48,23 @@ dialog:is(.ui-overlay, .ui-bottom-sheet, .ui-command-palette, .ui-mobile-menu)::
 /* 모달이 열린 동안 뒤 문서는 스크롤되지 않는다 */
 html:has(dialog:modal:is(.ui-overlay, .ui-bottom-sheet, .ui-command-palette, .ui-mobile-menu)) { overflow: hidden; }
 
+/* 떠 있는 층 — [popover] 로 최상위 층에 뜨고, 기준 요소(position-anchor)의 아래·시작 끝에 맞춰 붙는다.
+   아래에 자리가 없으면 위로, 끝이 잘리면 반대쪽으로 뒤집힌다. 컴포넌트는 --_gap(기준 요소와의 틈)과 position-area 로 바꾼다.
+   움직임: 열림 duration-fast·scale-medium 에서, 닫힘 duration-quick·scale-tiny 로. 닫힐 때도 display 가 끝까지 남아 움직임이 보인다 */
+:is(.ui-popover, .ui-menu, .ui-listbox, .ui-hover-card, .ui-overflow__panel)[popover] {
+  position: fixed; inset: auto; margin: 0; color: inherit;
+  position-area: block-end span-inline-end; margin-block: var(--_gap, var(--space-4));
+  position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  animation: none; opacity: 1; scale: 1;
+  transition: opacity var(--duration-quick) var(--ease-smooth-out), scale var(--duration-quick) var(--ease-smooth-out),
+    display var(--duration-quick) allow-discrete, overlay var(--duration-quick) allow-discrete;
+}
+:is(.ui-popover, .ui-menu, .ui-listbox, .ui-hover-card, .ui-overflow__panel):popover-open { transition-duration: var(--duration-fast); }
+:is(.ui-popover, .ui-menu, .ui-listbox, .ui-hover-card, .ui-overflow__panel)[popover]:not(:popover-open) { opacity: 0; scale: var(--scale-tiny); }
+@starting-style {
+  :is(.ui-popover, .ui-menu, .ui-listbox, .ui-hover-card, .ui-overflow__panel):popover-open { opacity: 0; scale: var(--scale-medium); }
+}
+
 /* ── accordion.css ── */
 /* Accordion */
 .ui-accordion { border-top: 1px solid var(--border); }
@@ -1093,7 +1110,6 @@ td[data-range="middle"] > .ui-calendar__day[aria-current="date"] { border-radius
 .ui-datatable .ui-pagination { justify-content: flex-end; }
 
 /* 줄 안 행 동작 메뉴는 스크롤 상자에 잘리지 않게 화면 기준으로 띄운다(자리는 스크립트가 준다) */
-.ui-datatable .ui-table .ui-menu { position: fixed; }
 .ui-datatable .ui-table__row--interactive:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
 .ui-datatable .ui-table tbody[aria-busy="true"] tr { pointer-events: none; }
 
@@ -1642,11 +1658,9 @@ a.ui-list__row:hover, button.ui-list__row:hover, .ui-list__row[role="option"]:ho
   transform-origin: top center;
   animation: ui-listbox-in var(--duration-fast) var(--ease-smooth-out);
 }
-.ui-listbox[hidden] { display: none; }
-.ui-listbox[data-placement="top"] { top: auto; bottom: calc(100% + var(--space-4)); transform-origin: bottom center; }
-.ui-listbox[data-state="closing"] { animation: ui-listbox-out var(--duration-quick) var(--ease-smooth-out) forwards; pointer-events: none; }
+/* 최상위 층에 뜰 때는 칸 틀(기준 요소)과 같은 폭이다 */
+.ui-listbox[popover] { width: anchor-size(width); }
 @keyframes ui-listbox-in { from { opacity: 0; scale: var(--scale-medium); } }
-@keyframes ui-listbox-out { to { opacity: 0; scale: var(--scale-tiny); } }
 
 .ui-listbox__option {
   display: flex; align-items: center; gap: var(--space-8); min-height: var(--control-md); padding: 0 var(--space-8);
@@ -1730,8 +1744,10 @@ a.ui-list__row:hover, button.ui-list__row:hover, .ui-list__row[role="option"]:ho
   animation: ui-menu-in var(--duration-fast) var(--ease-smooth-out);
 }
 .ui-menu[hidden] { display: none; }
-.ui-menu[data-align="end"], .ui-menu--end { left: auto; right: 0; transform-origin: top right; }
-.ui-menu[data-state="closing"] { animation: ui-menu-out var(--duration-quick) var(--ease-smooth-out) forwards; pointer-events: none; }
+.ui-menu--end { left: auto; right: 0; transform-origin: top right; }
+.ui-menu--end[popover] { position-area: block-end span-inline-start; }
+/* popover 가 아닌 메뉴(ContextMenu)는 data-state="closing" 으로 나간다 */
+.ui-menu:not([popover])[data-state="closing"] { animation: ui-menu-out var(--duration-quick) var(--ease-smooth-out) forwards; pointer-events: none; }
 .ui-menu__item {
   display: flex; align-items: center; gap: var(--space-8); width: 100%; min-height: var(--control-sm); padding: 0 var(--space-8);
   border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text);
@@ -1971,7 +1987,9 @@ a.ui-list__row:hover, button.ui-list__row:hover, .ui-list__row[role="option"]:ho
 .ui-overflow__track { display: flex; align-items: center; gap: var(--space-8); min-width: 0; overflow: hidden; }
 .ui-overflow__item, .ui-overflow__more { flex: none; white-space: nowrap; }
 .ui-overflow__item[hidden], .ui-overflow__more[hidden] { display: none; }
-.ui-overflow__panel { inset-inline: auto 0; width: max-content; min-width: 0; max-width: min(100%, var(--bp-sm)); max-height: calc(var(--control-lg) * 5); overflow: auto; }
+.ui-overflow__panel { width: max-content; min-width: 0; max-width: min(calc(100vw - var(--space-32)), var(--bp-sm)); max-height: calc(var(--control-lg) * 5); overflow: auto; }
+/* +N 단추의 끝에 맞춰 아래로 편다 */
+.ui-overflow__panel[popover] { position-area: block-end span-inline-start; }
 .ui-overflow__panel-list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); }
 /* 실측은 문서 흐름 밖에서 한다. 보이는 항목을 잠깐 늘려 놓지 않는다. */
 .ui-overflow__measure { position: fixed; left: -10000px; top: 0; display: flex; width: max-content; visibility: hidden; pointer-events: none; }
@@ -2015,21 +2033,22 @@ a.ui-list__row:hover, button.ui-list__row:hover, .ui-list__row[role="option"]:ho
   position: absolute; z-index: var(--z-dropdown); top: calc(100% + var(--space-8)); left: 0;
   display: grid; gap: var(--space-12); width: 320px; max-width: calc(100vw - var(--space-32)); padding: var(--space-16);
   background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
-  transform-origin: top left;
+  --_gap: var(--space-8); transform-origin: top left;
   animation: ui-popover-in var(--duration-fast) var(--ease-smooth-out);
 }
 .ui-popover[hidden] { display: none; }
-.ui-popover--bottom { top: calc(100% + var(--space-8)); bottom: auto; }
-.ui-popover--top { top: auto; bottom: calc(100% + var(--space-8)); transform-origin: bottom left; }
-.ui-popover--end { left: auto; right: 0; transform-origin: top right; }
+/* 자리: 기본은 기준 요소 아래·시작 끝. 자리가 없으면 CSS 가 뒤집는다(00-base 의 떠 있는 층) */
+.ui-popover--top { transform-origin: bottom left; }
+.ui-popover--end { transform-origin: top right; }
 .ui-popover--top.ui-popover--end { transform-origin: bottom right; }
-.ui-popover[data-state="closing"] { animation: ui-popover-out var(--duration-quick) var(--ease-smooth-out) forwards; pointer-events: none; }
+.ui-popover--top[popover] { position-area: block-start span-inline-end; }
+.ui-popover--end[popover] { position-area: block-end span-inline-start; }
+.ui-popover--top.ui-popover--end[popover] { position-area: block-start span-inline-start; }
 .ui-popover:focus { outline: none; }
 .ui-popover__title { margin: 0; font: 600 15px/24px var(--font-sans); color: var(--text); }
 .ui-popover__body { display: grid; gap: var(--space-12); font: 400 14px/20px var(--font-sans); color: var(--text-2); }
 .ui-popover__foot { display: flex; justify-content: flex-end; gap: var(--space-8); }
 @keyframes ui-popover-in { from { opacity: 0; scale: var(--scale-medium); } }
-@keyframes ui-popover-out { to { opacity: 0; scale: var(--scale-tiny); } }
 
 /* ── progress.css ── */
 /* Progress */
@@ -2811,7 +2830,7 @@ svg.ui-stat__spark path { fill: none; stroke: var(--key); stroke-width: 1.5; str
 /* TimeInput */
 .ui-time-input__box > .ui-input { padding-right: calc(var(--space-4) + var(--control-sm) + var(--space-4)); font-variant-numeric: tabular-nums; }
 .ui-time-input__open { position: absolute; top: 50%; right: var(--space-4); translate: 0 -50%; }
-.ui-popover.ui-time-input__pop { width: 100%; min-width: calc(var(--control-lg) * 3); padding: var(--space-4); gap: 0; }
+.ui-popover.ui-time-input__pop { width: anchor-size(width); min-width: calc(var(--control-lg) * 3); padding: var(--space-4); gap: 0; }
 .ui-time-input__list { list-style: none; margin: 0; padding: 0; max-height: calc(var(--control-sm) * 7); overflow-y: auto; overscroll-behavior: contain; }
 .ui-time-input__option {
   position: relative; display: flex; align-items: center; height: var(--control-sm); padding: 0 var(--space-12);

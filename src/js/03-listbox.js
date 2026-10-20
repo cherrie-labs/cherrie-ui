@@ -49,10 +49,11 @@
     var list = el("div", "ui-listbox");
     list.id = id;
     list.setAttribute("role", "listbox");
-    list.hidden = true;
     if (cfg.multiple) list.setAttribute("aria-multiselectable", "true");
     if (cfg.label) list.setAttribute("aria-label", cfg.label);
     anchor.appendChild(list);
+    // 최상위 층에 띄워 부모의 overflow 에 잘리지 않게 한다. 포커스는 입력 칸에 있으므로 닫기는 컴포넌트가 맡는다(manual)
+    Armatura.float.to(list, anchor, "manual");
     var live = el("div", "ui-sr-only");
     live.setAttribute("role", "status");
     live.setAttribute("aria-live", "polite");
@@ -132,7 +133,6 @@
         list.setAttribute("aria-busy", "true");
         list.appendChild(statusRow(ctx.loadingText || "검색하는 중", true));
         announce(ctx.loadingText || "검색하는 중");
-        place();
         return;
       }
       var order = [], byGroup = new Map();
@@ -173,7 +173,6 @@
       } else {
         announce(items.length + "개 결과");
       }
-      place();
     }
 
     function setActive(i, scroll) {
@@ -195,22 +194,12 @@
       return -1;
     }
 
-    function place() {
-      list.removeAttribute("data-placement");
-      if (list.hidden) return;
-      var r = anchor.getBoundingClientRect();
-      var below = window.innerHeight - r.bottom;
-      var h = Math.min(list.scrollHeight, 280) + 8;
-      if (below < h && r.top > below) list.setAttribute("data-placement", "top");
-    }
 
     function open() {
       if (isOpen) return;
       isOpen = true;
       if (cfg.onOpen) cfg.onOpen();
-      list.removeAttribute("data-state");
-      list.hidden = false;
-      place();
+      Armatura.float.show(list);
       input.setAttribute("aria-expanded", "true");
     }
 
@@ -219,7 +208,7 @@
       isOpen = false;
       input.setAttribute("aria-expanded", "false");
       setActive(-1);
-      Armatura.motion.leave(list, function () { if (!isOpen) list.hidden = true; });
+      Armatura.float.hide(list);
     }
 
     function move(delta) {
@@ -288,7 +277,7 @@
       hasActive: function () { return active >= 0; },
       activeIndex: function () { return active; },
       rowCount: function () { return rows.length; },
-      place: place,
+      place: function () { /* 자리는 CSS anchor positioning 이 따라간다 */ },
       announce: announce,
       setSelected: function (values) {
         selected = {};

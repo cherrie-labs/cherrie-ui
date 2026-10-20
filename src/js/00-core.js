@@ -123,6 +123,35 @@ var Armatura = (function () {
     };
   }
 
+  /* 떠 있는 층 — popover 속성으로 최상위 층(top layer)에 띄우고 CSS anchor positioning 으로 기준 요소에 붙인다.
+     부모의 overflow·z-index 에 잘리거나 가려지지 않는다. 자리 잡기(아래에 자리가 없으면 위로 뒤집기 등)는 CSS 가 한다.
+     mode "auto"(기본): 바깥 누르기·Esc 로 브라우저가 닫는다. "manual": 닫기는 부른 쪽이 맡는다. */
+  var anchorSeq = 0;
+  var hasAnchor = !!(window.CSS && CSS.supports && CSS.supports("anchor-name: --a"));
+  var fallbacks = new WeakSet();
+  function floatTo(pop, ref, mode) {
+    if (!pop.hasAttribute("popover")) pop.setAttribute("popover", mode || "auto");
+    pop.removeAttribute("hidden");
+    var name = ref.style.getPropertyValue("anchor-name");
+    if (!name) { name = "--ui-anchor-" + (++anchorSeq); ref.style.setProperty("anchor-name", name); }
+    pop.style.setProperty("position-anchor", name);
+    if (!hasAnchor && !fallbacks.has(pop)) {
+      fallbacks.add(pop);
+      pop.addEventListener("toggle", function (e) { if (e.newState === "open") fallbackPlace(pop, ref); });
+    }
+  }
+  /* anchor positioning 이 없는 브라우저: 열릴 때 한 번 기준 요소 아래(자리가 없으면 위)에 둔다 */
+  function fallbackPlace(pop, ref) {
+    var r = ref.getBoundingClientRect(), p = pop.getBoundingClientRect(), vw = document.documentElement.clientWidth;
+    var top = r.bottom + 4;
+    if (top + p.height > window.innerHeight && r.top - p.height - 4 > 0) top = r.top - p.height - 4;
+    pop.style.top = top + "px";
+    pop.style.left = Math.max(8, Math.min(r.left, vw - p.width - 8)) + "px";
+  }
+  function isShown(pop) { return pop.matches(":popover-open"); }
+  function show(pop) { if (!isShown(pop)) pop.showPopover(); }
+  function hide(pop) { if (isShown(pop)) pop.hidePopover(); }
+
   function byId(idOrEl) {
     return typeof idOrEl === "string" ? document.getElementById(idOrEl) : idOrEl;
   }
@@ -146,6 +175,7 @@ var Armatura = (function () {
     motion: { leave: leave, replay: replay, reduced: reducedMotion },
     focus: { trap: trapFocus, selector: FOCUSABLE },
     modal: { open: modalOpen, close: modalClose, bind: modalBind, top: modalTop },
+    float: { to: floatTo, show: show, hide: hide, isOpen: isShown },
     byId: byId
   };
 })();
