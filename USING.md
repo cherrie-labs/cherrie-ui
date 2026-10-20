@@ -50,7 +50,7 @@ python3 scripts/build_dist.py --pick AppShell,DataTable,Dialog,FormLayout -o /tm
 ### 4. 화면을 짠다
 - 바깥은 `AppShell`(사이드바·상단 막대·본문), 화면 안은 `Container`·`Stack`·`Grid`·`Section`으로 배치한다. 요소마다 margin을 주지 않는다.
 - 상태는 `Badge`(상태)와 `Tag`(분류)를 섞지 않는다. 빈 자리·불러오는 중·오류는 `EmptyState`·`Skeleton`으로.
-- 제품 CSS에서 글자 크기·줄 높이를 직접 쓰지 않는다(`font: 13px/20px …` 금지). `font: var(--type-body-sm)` 또는 `font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line)`로 쓴다. 변수는 스타일마다 `--type-<이름>`(축약)·`-size`·`-line`·`-weight`와, 자간이 있는 `display`·`heading-1`~`3`·`overline`의 `-tracking`이다. `font` 축약은 자간을 건드리지 않으니 `letter-spacing: var(--type-heading-2-tracking)`을 따로 쓴다. 크기와 줄 높이를 서로 다른 스타일에서 섞지 않는다. 목록은 README 「글자」.
+- 제품 CSS에서 글자 크기·줄 높이를 직접 쓰지 않는다(`font: 13px/20px …` 금지). `font: var(--type-body-sm)` 또는 `font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line)`로 쓴다. 변수는 스타일마다 `--type-<이름>`(축약)·`-size`·`-line`·`-weight`와, 자간이 있는 `display-lg`·`display`·`heading-1`~`3`·`overline`의 `-tracking`이다. `font` 축약은 자간을 건드리지 않으니 `letter-spacing: var(--type-heading-2-tracking)`을 따로 쓴다. 크기와 줄 높이를 서로 다른 스타일에서 섞지 않는다. 목록은 README 「글자」.
 - 문구는 README 「내용 원칙」과 `copy.md`를 따른다. 날짜·숫자는 `Armatura.format`으로 만든다.
 - 끝나면 두 테마(`data-theme="light"`·`"dark"`)와 휴대폰 폭(390px)에서 한 번씩 본다.
 

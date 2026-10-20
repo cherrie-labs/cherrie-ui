@@ -169,9 +169,9 @@ python3 scripts/brand.py "#EB4766"  # 대표색 하나로 brand 열 단계 만�
 
 ### 글자
 
-- 세 역할이다. 제목·큰 숫자는 `font-display`(`display`, `heading-*`), 본문은 `font-sans`(IBM Plex Sans KR), 표지·코드·자릿수 숫자는 `font-mono`(IBM Plex Mono, `overline`·`code`·`numeric`).
-- 스타일은 정해진 것에서 고른다: `display`, `heading-1`~`heading-3`, `title`, `body-lg`·`body`·`body-sm`, `label`·`label-sm`, `caption`, `overline`, `code`, `numeric`. 새 크기를 만들지 않는다.
-- 제품 CSS 는 글자 크기·줄 높이를 숫자로 쓰지 않고 변수로 쓴다. 스타일마다 `--type-<이름>-size`·`-line`·`-weight`, 자간이 있는 것(`display`·`heading-1`~`3`·`overline`)은 `-tracking`, 그리고 한 줄로 쓰는 `--type-<이름>`(`<굵기> <크기>/<줄 높이> <글꼴>`)이 있다. 이름은 위 14개 스타일과 같다. `font: var(--type-body-sm)` 또는 `font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line)`. `font` 축약은 자간을 건드리지 않으니 자간이 있으면 `letter-spacing: var(--type-heading-2-tracking)`을 따로 쓴다. 크기와 줄 높이를 서로 다른 스타일에서 섞지 않는다(`-size`는 `body`, `-line`은 `body-sm` 같은 조합 금지). 값은 테마·폭에 따라 바뀌지 않아 `:root`에 한 번만 있다.
+- 세 역할이다. 제목·큰 숫자는 `font-display`(`display-lg`, `display`, `heading-*`), 본문은 `font-sans`(IBM Plex Sans KR), 표지·코드·자릿수 숫자는 `font-mono`(IBM Plex Mono, `overline`·`code`·`numeric`).
+- 스타일은 정해진 것에서 고른다: `display-lg`(56/60, 대시보드 맨 위 핵심 수치 하나), `display`, `heading-1`~`heading-3`, `title`, `body-lg`·`body`·`body-sm`, `label`·`label-sm`, `caption`, `overline`, `code`, `numeric`. 새 크기를 만들지 않는다.
+- 제품 CSS 는 글자 크기·줄 높이를 숫자로 쓰지 않고 변수로 쓴다. 스타일마다 `--type-<이름>-size`·`-line`·`-weight`, 자간이 있는 것(`display-lg`·`display`·`heading-1`~`3`·`overline`)은 `-tracking`, 그리고 한 줄로 쓰는 `--type-<이름>`(`<굵기> <크기>/<줄 높이> <글꼴>`)이 있다. 이름은 위 15개 스타일과 같다. `font: var(--type-body-sm)` 또는 `font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line)`. `font` 축약은 자간을 건드리지 않으니 자간이 있으면 `letter-spacing: var(--type-heading-2-tracking)`을 따로 쓴다. 크기와 줄 높이를 서로 다른 스타일에서 섞지 않는다(`-size`는 `body`, `-line`은 `body-sm` 같은 조합 금지). 값은 테마·폭에 따라 바뀌지 않아 `:root`에 한 번만 있다.
 - 한글 본문에는 `word-break: keep-all`(`ui-root`가 건다), 제목에는 `text-wrap: balance`. 읽는 글은 `prose-max`(640px)에서 멈춘다. 줄을 맞추는 숫자는 `tabular-nums`.
 
 ### 간격 — 두 단계 리듬

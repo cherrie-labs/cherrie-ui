@@ -338,6 +338,11 @@
   --font-sans: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   --font-display: "IBM Plex Sans KR", "Space Grotesk", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", "IBM Plex Sans KR", ui-monospace, Menlo, monospace;
+  --type-display-lg-size: 56px;
+  --type-display-lg-line: 60px;
+  --type-display-lg-weight: 500;
+  --type-display-lg-tracking: -0.04em;
+  --type-display-lg: var(--type-display-lg-weight) var(--type-display-lg-size)/var(--type-display-lg-line) var(--font-display);
   --type-display-size: 36px;
   --type-display-line: 40px;
   --type-display-weight: 500;
@@ -401,6 +406,7 @@
   --type-numeric: var(--type-numeric-weight) var(--type-numeric-size)/var(--type-numeric-line) var(--font-mono);
 }
 
+.display-lg { font-family: var(--font-display); font-size: var(--type-display-lg-size); line-height: var(--type-display-lg-line); font-weight: var(--type-display-lg-weight); letter-spacing: var(--type-display-lg-tracking); }
 .display { font-family: var(--font-display); font-size: var(--type-display-size); line-height: var(--type-display-line); font-weight: var(--type-display-weight); letter-spacing: var(--type-display-tracking); }
 .heading-1 { font-family: var(--font-display); font-size: var(--type-heading-1-size); line-height: var(--type-heading-1-line); font-weight: var(--type-heading-1-weight); letter-spacing: var(--type-heading-1-tracking); }
 .heading-2 { font-family: var(--font-display); font-size: var(--type-heading-2-size); line-height: var(--type-heading-2-line); font-weight: var(--type-heading-2-weight); letter-spacing: var(--type-heading-2-tracking); }
