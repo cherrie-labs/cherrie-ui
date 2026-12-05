@@ -55,7 +55,7 @@
     var api = Armatura.dateInput.get("di-book");
     api.setOptions({ min: U.toISO(today), max: U.toISO(U.addDays(today, 90)) });
     var out = document.getElementById("di-out");
-    document.getElementById("di-book").addEventListener("date-input:change", function (e) {
+    document.getElementById("di-book").addEventListener("ui-date-input:change", function (e) {
       out.textContent = "폼 값: visit_date=" + (e.detail.value || "(비어 있음)");
     });
     document.getElementById("di-err-in").value = "2026-13-45";

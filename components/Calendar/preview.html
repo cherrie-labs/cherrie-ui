@@ -60,11 +60,11 @@
     var iso = Armatura.dateUtil.toISO;
     var book = Armatura.calendar.get("cal-book");
     book.setOptions({ min: iso(Armatura.dateUtil.today()) });
-    document.getElementById("cal-book").addEventListener("calendar:change", function (e) {
+    document.getElementById("cal-book").addEventListener("ui-calendar:change", function (e) {
       var d = Armatura.dateUtil.parseISO(e.detail.value);
       document.querySelector("#out-book strong").textContent = Armatura.dateUtil.fullName(d);
     });
-    document.getElementById("cal-range").addEventListener("calendar:change", function (e) {
+    document.getElementById("cal-range").addEventListener("ui-calendar:change", function (e) {
       var s = e.detail;
       document.querySelector("#out-range strong").textContent = s.complete ? s.start + " ~ " + s.end : s.start + " ~ 종료일을 고르세요";
     });

@@ -18,10 +18,14 @@
     return box;
   }
 
+  /* 오류 문장: 비었으면 data-error-missing, 꼴이 틀리면 data-error-invalid, 둘 다 없으면 data-error, 그것도 없으면 기본 문장 */
   function message(input) {
+    var empty = input.value.trim() === "";
+    var own = input.getAttribute(empty ? "data-error-missing" : "data-error-invalid");
+    if (own) return own;
     var custom = input.getAttribute("data-error");
     if (custom) return custom;
-    return input.value.trim() === "" ? "필수 항목입니다. 값을 입력해 주세요." : "형식이 올바르지 않습니다. 다시 확인해 주세요.";
+    return empty ? "필수 항목입니다. 값을 입력해 주세요." : "형식이 올바르지 않습니다. 다시 확인해 주세요.";
   }
 
   function mark(input) {
@@ -36,13 +40,21 @@
     var box = field && field.querySelector(".ui-field__error");
     if (box) box.hidden = true;
   }
+  /* 필수 칸은 비면 틀림. 모든 칸은 값이 있을 때 꼴(type·pattern·min·max·길이)이 틀리면 틀림 */
   function bad(input) {
-    return input.value.trim() === "" || (input.validity && !input.validity.valid && input.value !== "");
+    if (input.value.trim() === "") return input.required;
+    return !!(input.validity && !input.validity.valid);
   }
 
   Armatura.register("field-validate", function (form) {
     form.noValidate = true;
-    function fields() { return Array.prototype.slice.call(form.querySelectorAll("input[required],select[required],textarea[required]")); }
+    function fields() {
+      return Array.prototype.slice.call(form.querySelectorAll("input, select, textarea")).filter(function (f) {
+        if (f.disabled || f.type === "hidden" || f.type === "submit" || f.type === "button") return false;
+        if (f.type === "checkbox" || f.type === "radio") return f.required;
+        return f.required || f.willValidate;
+      });
+    }
 
     function onSubmit(e) {
       var invalid = fields().filter(function (f) {

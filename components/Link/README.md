@@ -21,6 +21,7 @@
 - 바깥 링크(`ui-link--external`)는 끝에 ↗를 붙인다. 화살표는 장식이라 `aria-hidden`, 낭독용 「새 탭에서 열림」은 `ui-sr-only`다. `target="_blank"`에는 `rel="noopener"`를 함께 단다.
 - 약한 링크(`ui-link--subtle`)는 `text-2` 글자다. hover에서 `text`가 된다.
 - 방문한 링크도 색이 그대로다.
+- 글자 크기는 정하지 않고 둘레 글자를 따른다. 문장 밖에 혼자 둘 자리(`ui-section__actions`, `ui-heading-row__actions`)는 자리가 14px를 준다. 다른 자리에 혼자 둘 때는 감싸는 요소에 글자 크기를 주거나 `ui-btn ui-btn--ghost ui-btn--sm`을 쓴다.
 
 ## 움직임
 

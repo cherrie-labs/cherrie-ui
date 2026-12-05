@@ -42,7 +42,7 @@
 <script>
   window.addEventListener("load", function () {
     var out = document.getElementById("dt-out");
-    document.getElementById("dt-meet").addEventListener("datetime-input:change", function (e) {
+    document.getElementById("dt-meet").addEventListener("ui-datetime-input:change", function (e) {
       out.textContent = "폼 값: starts_at=" + (e.detail.value || "(비어 있음)");
     });
   });

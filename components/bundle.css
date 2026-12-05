@@ -5,6 +5,8 @@
 
 /* ── 00-base.css ── */
 .ui-root, .ui-root * { box-sizing: border-box; }
+/* body 에 달면 브라우저 기본 여백(8px)을 지운다: 막대·선이 화면 끝까지 닿게 */
+body.ui-root { margin: 0; }
 .ui-root {
   font-family: var(--font-sans);
   color: var(--text);
@@ -91,7 +93,7 @@
 /* ── app-shell.css ── */
 /* AppShell */
 .ui-app-shell {
-  --_side: 240px; --_top: calc(var(--control-lg) + var(--space-8)); --_detail: 320px;
+  --_side: 240px; --_top: var(--bar); --_detail: 320px;
   container: ui-app-shell / inline-size; contain: layout; position: relative; height: 100%; min-height: 0; background: var(--bg); color: var(--text);
 }
 .ui-app-shell__grid {
@@ -101,7 +103,10 @@
   grid-template-areas: "side top" "side main";
 }
 .ui-app-shell__side { grid-area: side; min-height: 0; overflow-y: auto; overflow-x: hidden; background: var(--bg-subtle); }
-.ui-app-shell__side .ui-sidebar { min-height: 100%; }
+.ui-app-shell__side .ui-sidebar { min-height: 100%; padding-top: 0; }
+/* 상호 줄을 상단 막대와 같은 높이(--bar)에 두어 두 제목이 한 줄에 선다 */
+/* 블록으로 둔다: 좁은 레일에서 ::first-letter 로 첫 글자만 보이는 규칙이 블록에서만 걸린다 */
+.ui-app-shell__side .ui-sidebar__brand { padding-block: calc((var(--bar) - 24px) / 2); }
 .ui-app-shell__top {
   grid-area: top; display: flex; align-items: center; gap: var(--space-12); min-width: 0; padding: 0 var(--space-24);
   background: var(--surface); border-bottom: 1px solid var(--border);
@@ -204,7 +209,7 @@
 /* Badge (상태) */
 .ui-badge {
   --_soft: var(--surface-sunken); --_ink: var(--text-2); --_dot: var(--text-3);
-  display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 var(--space-8);
+  display: inline-flex; align-items: center; gap: 6px; width: fit-content; max-width: 100%; height: 22px; padding: 0 var(--space-8);
   border-radius: var(--radius-sm); background: var(--_soft); color: var(--_ink);
   font: 600 12px/16px var(--font-sans); white-space: nowrap;
 }
@@ -613,7 +618,8 @@ td[data-range="middle"] > .ui-calendar__day[aria-current="date"] { border-radius
 .ui-chart__gridline--base { stroke: var(--border-strong); }
 .ui-chart__tick { fill: var(--text-3); font: 500 11px/12px var(--font-sans); font-variant-numeric: tabular-nums; }
 .ui-chart__tick--cat { font-size: 12px; }
-.ui-chart__label { fill: var(--text-2); font: 500 12px/16px var(--font-sans); font-variant-numeric: tabular-nums; }
+/* 값 글자가 눈금선 위에 놓여도 읽히게, 바탕색 테두리로 선을 끊는다 */
+.ui-chart__label { fill: var(--text-2); font: 500 12px/16px var(--font-sans); font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--_surface); stroke-width: 4px; stroke-linejoin: round; }
 .ui-chart__empty { fill: var(--text-3); font: 400 13px/20px var(--font-sans); }
 
 /* 표시 */
@@ -827,7 +833,7 @@ td[data-range="middle"] > .ui-calendar__day[aria-current="date"] { border-radius
 .ui-command-palette__list { flex: 1 1 auto; min-height: 0; max-height: min(360px, 50vh); overflow-y: auto; padding: var(--space-8); overscroll-behavior: contain; }
 .ui-command-palette__list:empty { display: none; }
 .ui-command-palette__group + .ui-command-palette__group { margin-top: var(--space-4); }
-.ui-command-palette__group-label { padding: var(--space-8) var(--space-8) var(--space-4); font: 500 11px/16px var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-3); }
+.ui-command-palette__group-label { padding: var(--space-8) var(--space-8) var(--space-4); font: 500 12px/16px var(--font-sans); color: var(--text-3); }
 .ui-command-palette__item {
   display: flex; align-items: center; gap: var(--space-12); min-height: var(--control-lg); padding: 0 var(--space-8);
   border-radius: var(--radius-md); color: var(--text); cursor: pointer; scroll-margin: var(--space-8);
@@ -920,7 +926,7 @@ td[data-range="middle"] > .ui-calendar__day[aria-current="date"] { border-radius
 .ui-datatable__bulk-end { margin-left: auto; }
 
 .ui-datatable__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-12); }
-.ui-datatable__range { font: 500 13px/20px var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text-2); }
+.ui-datatable__range { font: 500 13px/20px var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-2); }
 .ui-datatable__foot-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-16); }
 .ui-datatable__size { display: inline-flex; align-items: center; gap: var(--space-8); font: 400 13px/20px var(--font-sans); color: var(--text-2); }
 .ui-datatable__size .ui-select-wrap { width: 88px; }
@@ -1132,8 +1138,9 @@ td[data-range="middle"] > .ui-calendar__day[aria-current="date"] { border-radius
 .ui-overlay--drawer[data-state="closing"] > .ui-drawer--bottom { animation-name: ui-drawer-out-bottom; }
 /* 위에 서랍이 쌓이면 아래 서랍은 흐려지고 눌리지 않는다 */
 .ui-overlay--drawer[data-under="true"] > .ui-drawer { opacity: 0.6; scale: var(--scale-small); filter: blur(var(--blur-small)); pointer-events: none; }
-.ui-drawer__head { flex: none; display: flex; align-items: flex-start; gap: var(--space-12); padding: var(--space-16) var(--space-24); border-bottom: 1px solid var(--border); }
-.ui-drawer__title { flex: 1; margin: 0; font: 600 18px/28px var(--font-sans); letter-spacing: -0.01em; color: var(--text); text-wrap: balance; }
+/* 머리 막대: 높이는 --bar(앱 틀 상단 막대와 같다). 제목이 두 줄이 되면 위아래 여백 8px 로 늘어난다(닫기 단추 32px + 8px×2 + 선 1px 가 --bar 안에 든다) */
+.ui-drawer__head { flex: none; display: flex; align-items: center; gap: var(--space-12); min-height: var(--bar); padding: var(--space-8) var(--space-24); border-bottom: 1px solid var(--border); }
+.ui-drawer__title { flex: 1; margin: 0; font: 600 16px/24px var(--font-display); letter-spacing: -0.01em; color: var(--text); text-wrap: balance; }
 .ui-drawer__close { display: grid; place-items: center; width: var(--control-sm); height: var(--control-sm); margin-right: -8px; padding: 0; border: 0; border-radius: var(--radius-md); background: transparent; color: var(--text-2); cursor: pointer; }
 .ui-drawer__close:hover { background: var(--surface-hover); color: var(--text); }
 .ui-drawer__close:active { background: var(--surface-pressed); }
@@ -1281,8 +1288,10 @@ textarea.ui-input { height: auto; min-height: 96px; padding: var(--space-8) var(
 .ui-grid__span-4 { grid-column: span 4; }
 .ui-grid__span-5 { grid-column: span 5; }
 .ui-grid__span-6 { grid-column: span 6; }
+.ui-grid__span-7 { grid-column: span 7; }
 .ui-grid__span-8 { grid-column: span 8; }
 .ui-grid__span-9 { grid-column: span 9; }
+.ui-grid__span-10 { grid-column: span 10; }
 .ui-grid__span-12 { grid-column: 1 / -1; }
 .ui-grid__full { grid-column: 1 / -1; }
 /* 휴대폰(768px 미만)에서는 고정 열이 모두 한 열이 되고, 칸 걸치기는 풀린다 */
@@ -1308,13 +1317,16 @@ textarea.ui-input { height: auto; min-height: 96px; padding: var(--space-8) var(
 
 /* 제목 + 위 설명 + 아래 설명 */
 .ui-heading-group { display: grid; gap: var(--space-4); min-width: 0; }
-.ui-heading__eyebrow { margin: 0; font: 500 11px/16px var(--font-mono); letter-spacing: 0.06em; color: var(--text-2); }
+.ui-heading__eyebrow { margin: 0; font: 500 12px/16px var(--font-sans); color: var(--text-2); }
 .ui-heading__desc { margin: 0; max-width: var(--prose-max); font: 400 14px/22px var(--font-sans); color: var(--text-2); }
 
 /* 제목 옆 배지·동작 줄 */
-.ui-heading-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8) var(--space-12); min-width: 0; }
+.ui-heading-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8) var(--space-12); min-width: 0; container-type: inline-size; }
 .ui-heading-row > .ui-heading { min-width: 0; }
-.ui-heading-row__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); margin-inline-start: auto; }
+/* 단추 자리의 글자 크기를 정해 둔다: 혼자 놓인 링크가 감싸는 요소의 16px 를 받지 않게 */
+.ui-heading-row__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); margin-inline-start: auto; font: 500 14px/20px var(--font-sans); }
+/* 좁은 폭에서는 단추가 제목 아래 줄로 내려가므로, 오른쪽에 떠 있지 않게 왼쪽에 붙인다 */
+@container (max-width: 520px) { .ui-heading-row__actions { margin-inline-start: 0; flex-basis: 100%; } }
 
 /* ── hover-card.css ── */
 /* HoverCard */
@@ -1390,7 +1402,7 @@ a.ui-list__row:hover, button.ui-list__row:hover, .ui-list__row[role="option"]:ho
 .ui-list__description { color: var(--text-2); font-size: 13px; }
 .ui-list__meta { flex: none; color: var(--text-3); font: 400 12px/16px var(--font-sans); }
 .ui-list__actions { display: flex; flex: none; gap: var(--space-4); }
-.ui-list__heading { margin: 0; padding: var(--space-16) var(--space-16) var(--space-8); color: var(--text-3); font: 500 11px/16px var(--font-mono); letter-spacing: .06em; }
+.ui-list__heading { margin: 0; padding: var(--space-16) var(--space-16) var(--space-8); color: var(--text-3); font: 500 12px/16px var(--font-sans); }
 .ui-list--divided > li + li, .ui-list--divided > .ui-list__row + .ui-list__row { border-top: 1px solid var(--border); }
 .ui-list--divided .ui-list__row { border-radius: 0; }
 .ui-list--card { padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
@@ -1434,7 +1446,7 @@ a.ui-list__row:hover, button.ui-list__row:hover, .ui-list__row[role="option"]:ho
 .ui-listbox__check { flex: none; display: grid; place-items: center; width: var(--icon-sm); height: var(--icon-sm); color: var(--accent-text); }
 .ui-listbox__check svg { width: var(--icon-sm); height: var(--icon-sm); visibility: hidden; }
 .ui-listbox__option[aria-selected="true"] .ui-listbox__check svg { visibility: visible; }
-.ui-listbox__group { padding: var(--space-8) var(--space-8) var(--space-4); font: 500 11px/16px var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-3); }
+.ui-listbox__group { padding: var(--space-8) var(--space-8) var(--space-4); font: 500 12px/16px var(--font-sans); color: var(--text-3); }
 .ui-listbox__sep { height: 1px; margin: var(--space-4) calc(var(--space-4) * -1); background: var(--border); }
 .ui-listbox__status { display: flex; align-items: center; gap: var(--space-8); min-height: var(--control-md); padding: 0 var(--space-8); font: 400 14px/20px var(--font-sans); color: var(--text-2); }
 
@@ -1519,7 +1531,7 @@ a.ui-list__row:hover, button.ui-list__row:hover, .ui-list__row[role="option"]:ho
 .ui-menu__check svg { width: var(--icon-sm); height: var(--icon-sm); color: currentColor; visibility: hidden; }
 .ui-menu__item[aria-checked="true"] .ui-menu__check svg { visibility: visible; }
 .ui-menu__sep { height: 1px; margin: var(--space-4) calc(var(--space-4) * -1); background: var(--border); border: 0; }
-.ui-menu__label { padding: var(--space-8) var(--space-8) var(--space-4); font: 500 11px/16px var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-3); }
+.ui-menu__label { padding: var(--space-8) var(--space-8) var(--space-4); font: 500 12px/16px var(--font-sans); color: var(--text-3); }
 @keyframes ui-menu-in { from { opacity: 0; scale: var(--scale-medium); } }
 @keyframes ui-menu-out { to { opacity: 0; scale: var(--scale-tiny); } }
 
@@ -1619,10 +1631,10 @@ a.ui-list__row:hover, button.ui-list__row:hover, .ui-list__row[role="option"]:ho
 }
 .ui-mobile-menu[data-state="closing"] { pointer-events: none; }
 .ui-mobile-menu[data-state="closing"] .ui-mobile-menu__panel { animation: ui-mobile-menu-out var(--duration-medium) var(--ease-smooth-out) forwards; }
-.ui-mobile-menu__head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); height: calc(var(--control-lg) + var(--space-8)); padding-inline: var(--space-16); border-bottom: 1px solid var(--border); }
-.ui-mobile-menu__title { margin: 0; font: 600 18px/24px var(--font-display); letter-spacing: -0.01em; }
+.ui-mobile-menu__head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); height: var(--bar); padding-inline: var(--space-16); border-bottom: 1px solid var(--border); }
+.ui-mobile-menu__title { margin: 0; font: 600 16px/24px var(--font-display); letter-spacing: -0.01em; }
 .ui-mobile-menu__body { flex: 1; min-height: 0; overflow-y: auto; padding: var(--space-8) var(--space-16) var(--space-24); display: grid; align-content: start; gap: var(--space-16); }
-.ui-mobile-menu__group-title { margin: 0; padding: var(--space-8) var(--space-8) var(--space-4); font: 500 11px/16px var(--font-mono); letter-spacing: 0.06em; color: var(--text-3); }
+.ui-mobile-menu__group-title { margin: 0; padding: var(--space-8) var(--space-8) var(--space-4); font: 500 12px/16px var(--font-sans); color: var(--text-3); }
 .ui-mobile-menu__list { display: grid; margin: 0; padding: 0; list-style: none; }
 .ui-mobile-menu__link {
   display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); min-height: var(--control-lg); padding: 0 var(--space-8);
@@ -1954,12 +1966,12 @@ a.ui-list__row:hover, button.ui-list__row:hover, .ui-list__row[role="option"]:ho
 .ui-section--divided { border-top: 1px solid var(--border); padding-top: var(--space-24); }
 .ui-section__header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-16); }
 .ui-section__heading { display: grid; gap: var(--space-4); min-width: 0; }
-.ui-section__eyebrow { margin: 0; font: 500 11px/16px var(--font-mono); letter-spacing: 0.06em; color: var(--text-3); }
+.ui-section__eyebrow { margin: 0; font: 500 12px/16px var(--font-sans); color: var(--text-3); }
 .ui-section__titleline { display: flex; align-items: baseline; gap: var(--space-8); min-width: 0; }
 .ui-section__title { margin: 0; font: 600 15px/24px var(--font-sans); color: var(--text); }
 .ui-section__count { font: 500 13px/20px var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text-3); }
 .ui-section__desc { margin: 0; font: 400 13px/20px var(--font-sans); color: var(--text-3); }
-.ui-section__actions { display: flex; flex: none; align-items: center; gap: var(--space-8); margin-block: calc(var(--space-4) * -1); }
+.ui-section__actions { display: flex; flex: none; align-items: center; gap: var(--space-8); margin-block: calc(var(--space-4) * -1); font: 500 14px/20px var(--font-sans); }
 
 /* ── segmented.css ── */
 /* SegmentedControl — 값 고르기(radiogroup). 흰 알약이 고른 칸으로 미끄러진다. */
@@ -1969,16 +1981,20 @@ a.ui-list__row:hover, button.ui-list__row:hover, .ui-list__row[role="option"]:ho
   position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: stretch;
   padding: var(--space-2); border-radius: var(--radius-md); background: var(--surface-sunken);
   isolation: isolate;
+  /* 칸이 다 안 들어가면 자르지 않고 가로로 민다. 고른 칸은 스크립트가 보이는 자리로 옮긴다 */
+  max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
 }
+.ui-segmented::-webkit-scrollbar { display: none; }
 .ui-segmented--sm { --_h: calc(var(--control-sm) - var(--space-4)); }
 .ui-segmented--block { display: grid; width: 100%; }
 .ui-segmented__thumb {
-  position: absolute; z-index: 0; top: var(--space-2); bottom: var(--space-2); left: var(--space-2);
-  width: calc((100% - var(--space-4)) / var(--_n));
+  position: absolute; z-index: 0; top: var(--space-2); bottom: var(--space-2); left: 0;
+  /* 고른 칸의 실제 자리(--_x)와 폭(--_w)을 스크립트가 잰다. 재기 전에는 칸 수로 나눈 값을 쓴다 */
+  width: var(--_w, calc((100% - var(--space-4)) / var(--_n)));
   border-radius: var(--radius-sm); background: var(--surface); box-shadow: var(--shadow-sm);
-  translate: calc(var(--_i) * 100%) 0; pointer-events: none;
+  translate: var(--_x, calc(var(--space-2) + var(--_i) * 100%)) 0; pointer-events: none;
 }
-.ui-segmented[data-ready] > .ui-segmented__thumb { transition: translate var(--duration-fast) var(--ease-smooth-out); }
+.ui-segmented[data-ready] > .ui-segmented__thumb { transition: translate var(--duration-fast) var(--ease-smooth-out), width var(--duration-fast) var(--ease-smooth-out); }
 .ui-segmented__item {
   position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-6);
   min-width: var(--_h); height: var(--_h); padding: 0 var(--space-12); border-radius: var(--radius-sm);
@@ -2043,7 +2059,7 @@ a.ui-list__row:hover, button.ui-list__row:hover, .ui-list__row[role="option"]:ho
 }
 .ui-sidebar__brand { margin: 0; padding: var(--space-4) var(--space-8); font: 600 16px/24px var(--font-display); letter-spacing: -0.01em; color: var(--text); }
 .ui-sidebar__group { display: grid; gap: var(--space-4); }
-.ui-sidebar__group-title { margin: 0; padding: 0 var(--space-8); font: 500 11px/16px var(--font-mono); letter-spacing: 0.06em; color: var(--text-3); }
+.ui-sidebar__group-title { margin: 0; padding: 0 var(--space-8); font: 500 12px/16px var(--font-sans); color: var(--text-3); }
 .ui-sidebar__list { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
 .ui-sidebar__item, .ui-sidebar__sublink {
   display: flex; align-items: center; gap: var(--space-10); width: 100%; height: 36px; padding: 0 var(--space-8);
@@ -2160,7 +2176,7 @@ a.ui-list__row:hover, button.ui-list__row:hover, .ui-list__row[role="option"]:ho
   display: grid; align-content: start; gap: var(--space-4); min-width: 0;
   padding: var(--space-20); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface);
 }
-.ui-stat__label { font: 500 11px/16px var(--font-mono); letter-spacing: 0.06em; color: var(--text-2); }
+.ui-stat__label { font: 500 12px/16px var(--font-sans); color: var(--text-2); }
 .ui-stat__value { display: flex; align-items: baseline; gap: var(--space-4); }
 .ui-stat__number { font: 500 36px/40px var(--font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--text); }
 .ui-stat__unit { font: 500 14px/20px var(--font-sans); color: var(--text-2); }
@@ -2286,7 +2302,8 @@ svg.ui-stat__spark path { fill: none; stroke: var(--accent); stroke-width: 1.5; 
   padding: var(--space-8) var(--space-16); background: var(--bg-subtle); border-bottom: 1px solid var(--border);
   font: 600 12px/16px var(--font-sans); color: var(--text-3);
 }
-.ui-table td { padding: var(--_py, var(--space-12)) var(--space-16); border-bottom: 1px solid var(--border); background: var(--surface); vertical-align: middle; }
+/* 좁아져도 한글을 글자 단위로 꺾지 않고 낱말 단위로 꺾는다. 그래도 모자라면 표가 가로로 밀린다 */
+.ui-table td { padding: var(--_py, var(--space-12)) var(--space-16); border-bottom: 1px solid var(--border); background: var(--surface); vertical-align: middle; word-break: keep-all; overflow-wrap: break-word; }
 .ui-table tr:last-child td { border-bottom: 0; }
 
 /* 행 높이: 촘촘 · 기본 · 넉넉 */
@@ -2302,7 +2319,11 @@ svg.ui-stat__spark path { fill: none; stroke: var(--accent); stroke-width: 1.5; 
 .ui-table th.ui-table__sticky { z-index: 3; }
 
 .ui-table__primary { color: var(--text); font-weight: 500; }
-.ui-table__num, .ui-table th.ui-table__num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text); }
+/* 꺾지 않는 칸 글자: 주문 번호·코드처럼 붙임표에서 꺾이면 안 되는 값 */
+.ui-table__nowrap { white-space: nowrap; }
+/* 숫자 칸만 고정폭. 머리 글자(한글)는 다른 머리와 같은 본문 글꼴로 둔다 */
+.ui-table__num, .ui-table th.ui-table__num { text-align: right; font-variant-numeric: tabular-nums; color: var(--text); }
+.ui-table td.ui-table__num { font-family: var(--font-mono); }
 .ui-table th.ui-table__num { color: var(--text-3); }
 .ui-table th.ui-table__num[aria-sort="ascending"], .ui-table th.ui-table__num[aria-sort="descending"] { color: var(--text); }
 
@@ -2403,7 +2424,8 @@ svg.ui-stat__spark path { fill: none; stroke: var(--accent); stroke-width: 1.5; 
 /* ── tag.css ── */
 /* Tag (분류·필터) */
 .ui-tag {
-  display: inline-flex; align-items: center; gap: var(--space-4); height: 24px; padding: 0 var(--space-8);
+  /* 세로 쌓기(flex column) 안에서도 줄 폭으로 늘어나지 않게 글자만큼의 폭 */
+  display: inline-flex; align-items: center; gap: var(--space-4); width: fit-content; max-width: 100%; height: 24px; padding: 0 var(--space-8);
   border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface);
   color: var(--text-2); font: 500 12px/16px var(--font-sans); white-space: nowrap;
 }
@@ -2641,7 +2663,8 @@ svg.ui-stat__spark path { fill: none; stroke: var(--accent); stroke-width: 1.5; 
   box-shadow: var(--shadow-sm); opacity: 0; transition: opacity var(--duration-fast) var(--ease-smooth-out);
 }
 .ui-top-nav[data-scrolled]::after { opacity: 1; }
-.ui-top-nav__inner { display: flex; align-items: center; gap: var(--space-24); height: calc(var(--control-lg) + var(--space-8)); padding-inline: var(--space-24); max-width: var(--content-max); margin-inline: auto; }
+/* 선(1px)이 바깥 상자에 있으므로 안쪽은 1px 뺀다: 선까지 합쳐 --bar */
+.ui-top-nav__inner { display: flex; align-items: center; gap: var(--space-24); height: calc(var(--bar) - 1px); padding-inline: var(--space-24); max-width: var(--content-max); margin-inline: auto; }
 .ui-top-nav--full .ui-top-nav__inner { max-width: none; }
 .ui-top-nav__brand { flex: none; font: 600 18px/24px var(--font-display); letter-spacing: -0.01em; color: var(--text); text-decoration: none; border-radius: var(--radius-sm); }
 .ui-top-nav__brand:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }

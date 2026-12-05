@@ -26,10 +26,21 @@ for (const name of (await fs.readdir(path.join(root, 'components'))).sort()) {
   try { await fs.access(path.join(root, 'components', name, 'preview.html')); available.push(name); } catch {}
 }
 // Sample site pages are captured as they are served, one entry per URL state (query string).
+// The portal's capture.json lists portal states; each site folder (commerce/, blog/ …) has its own,
+// with paths relative to that folder.
 const samples = new Map();
+const sampleRoot = path.join(root, 'examples/sample-site');
+async function readManifest(dir, prefix) {
+  try {
+    const manifest = JSON.parse(await fs.readFile(path.join(sampleRoot, dir, 'capture.json'), 'utf8'));
+    for (const p of manifest.pages) samples.set('Sample-' + prefix + p.name, { url: '/examples/sample-site/' + (dir ? dir + '/' : '') + p.path, note: p.note || '' });
+  } catch (error) { if (error.code !== 'ENOENT') throw error; }
+}
+await readManifest('', '');
 try {
-  const manifest = JSON.parse(await fs.readFile(path.join(root, 'examples/sample-site/capture.json'), 'utf8'));
-  for (const p of manifest.pages) samples.set('Sample-' + p.name, { url: '/examples/sample-site/' + p.path, note: p.note || '' });
+  for (const entry of (await fs.readdir(sampleRoot, { withFileTypes: true })).sort((a, b) => a.name.localeCompare(b.name))) {
+    if (entry.isDirectory() && entry.name !== 'shared') await readManifest(entry.name, '');
+  }
 } catch (error) { if (error.code !== 'ENOENT') throw error; }
 available.push(...samples.keys());
 // --only accepts exact names and a trailing * as a prefix match (Sample-*).
@@ -37,6 +48,19 @@ const names = options.only ? [...new Set(options.only.split(',').map(n => n.trim
 if (!names.length || names.some(n => !available.includes(n))) throw new Error('컴포넌트·샘플 이름을 확인하세요: ' + (options.only || names.join(',')));
 await fs.mkdir(out, { recursive: true });
 const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'armatura-capture-'));
+// loading="lazy" 이미지는 화면 밖에서는 안 불러오므로 eager 로 바꾸고, 모두 decode 될 때까지(최대 10초) 기다린다.
+// 못 불러온 이미지는 건너뛰고 item.images.pending 에 적는다.
+async function loadLazyImages(page) {
+  return page.evaluate(async () => {
+    const imgs = [...document.images];
+    for (const img of imgs) if (img.loading === 'lazy') img.loading = 'eager';
+    await Promise.race([
+      Promise.all(imgs.map(img => img.decode().catch(() => {}))),
+      new Promise(resolve => setTimeout(resolve, 10000)),
+    ]);
+    return { total: imgs.length, pending: imgs.filter(i => !i.complete || !i.naturalWidth).map(i => i.currentSrc || i.src) };
+  });
+}
 const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 const conditions = [1200, 390].flatMap(width => ['light', 'dark'].map(theme => ({ width, theme, id: `${theme}-${width}` })));
 const report = { version: 1, startedAt: now.toISOString(), root, output: out, compare, conditions, components: names, samples: Object.fromEntries(names.filter(n => samples.has(n)).map(n => [n, samples.get(n)])), captures: [], notes: ['정지 화면만 검사하며 닫힌 메뉴·대화상자와 상호작용 이후 상태는 열지 않습니다.', '배경 이미지·그라데이션·겹친 형제 요소·가상 요소의 글자는 대비 계산에서 완전히 재현하지 못합니다. unsupported 항목과 캡처를 함께 확인하세요.', '반복 애니메이션은 끄지 않으며 2초 뒤의 프레임을 찍습니다. 픽셀 비교는 글꼴·브라우저·시간 의존 콘텐츠의 영향도 받습니다.'] };
@@ -110,6 +134,7 @@ try {
           await Promise.race([document.fonts.ready, new Promise(resolve => setTimeout(resolve, 10000))]);
           return { status: document.fonts.status, faces: [...document.fonts].map(f => ({ family: f.family, status: f.status })) };
         });
+        item.images = await loadLazyImages(page);
         await page.waitForTimeout(2000);
         if (sample) {
           // The app shell scrolls inside its main area; grow the viewport so the whole main area is drawn.

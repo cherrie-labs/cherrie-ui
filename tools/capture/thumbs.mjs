@@ -37,6 +37,12 @@ function doc(html, theme) {
 
 async function load(page, html, theme, name) {
   try { await page.setContent(doc(html, theme), { waitUntil: 'networkidle', timeout: 20000 }); } catch { /* 늦은 CDN 은 기다리지 않는다 */ }
+  // loading="lazy" 이미지는 eager 로 바꿔 모두 decode 될 때까지(최대 10초) 기다린다
+  await page.evaluate(async () => {
+    const imgs = [...document.images];
+    for (const img of imgs) if (img.loading === 'lazy') img.loading = 'eager';
+    await Promise.race([Promise.all(imgs.map((img) => img.decode().catch(() => {}))), new Promise((r) => setTimeout(r, 10000))]);
+  });
   await page.waitForTimeout(1000);
   if (OPEN[name]) {
     try { await page.locator(OPEN[name]).first().click({ timeout: 2000 }); await page.waitForTimeout(700); } catch { /* 못 열면 닫힌 모습 */ }

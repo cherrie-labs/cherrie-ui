@@ -11,7 +11,7 @@ a.ui-list__row:hover, button.ui-list__row:hover, .ui-list__row[role="option"]:ho
 .ui-list__description { color: var(--text-2); font-size: 13px; }
 .ui-list__meta { flex: none; color: var(--text-3); font: 400 12px/16px var(--font-sans); }
 .ui-list__actions { display: flex; flex: none; gap: var(--space-4); }
-.ui-list__heading { margin: 0; padding: var(--space-16) var(--space-16) var(--space-8); color: var(--text-3); font: 500 11px/16px var(--font-mono); letter-spacing: .06em; }
+.ui-list__heading { margin: 0; padding: var(--space-16) var(--space-16) var(--space-8); color: var(--text-3); font: 500 12px/16px var(--font-sans); }
 .ui-list--divided > li + li, .ui-list--divided > .ui-list__row + .ui-list__row { border-top: 1px solid var(--border); }
 .ui-list--divided .ui-list__row { border-radius: 0; }
 .ui-list--card { padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }

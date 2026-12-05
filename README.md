@@ -24,7 +24,7 @@
 ## 변형하고 확장하는 법
 
 - **브랜드 색 바꾸기:** `brand-50`~`brand-900` 열 단계만 갈아 끼운다. `accent`·`accent-text`·`focus-ring` 같은 의미 토큰은 이 단계를 가리키는 별칭이라 그대로 따라온다. 두 조건만 지킨다: `brand-600`이 흰 바탕 위 4.5:1 이상, `brand-400`이 `neutral-950` 위 4.5:1 이상.
-- **글꼴 바꾸기:** `type.families`의 `sans`(본문)·`display`(제목·큰 숫자)·`mono`(표지·코드·숫자) 세 줄만 바꾼다. 스타일 이름(`heading-1`, `body` …)은 그대로 둔다.
+- **글꼴 바꾸기:** `type.families`의 `sans`(본문)·`display`(제목·큰 숫자)·`mono`(코드·숫자) 세 줄만 바꾼다. 스타일 이름(`heading-1`, `body` …)은 그대로 둔다.
 - **모양 바꾸기:** 모서리를 더 둥글게, 그림자를 더 깊게 하려면 `radius-*`·`shadow-*` 값을 바꾼다. 컴포넌트 CSS는 손대지 않아도 따라온다.
 - **테마 더하기:** 새 테마는 의미 토큰만 다시 정의하는 블록 하나다. 원시 팔레트는 건드리지 않는다.
 
@@ -88,7 +88,7 @@
 
 ### 글자
 
-- 세 역할이다. 제목·큰 숫자는 `font-display`(`display`, `heading-*`), 본문은 `font-sans`(IBM Plex Sans KR), 표지·코드·자릿수 숫자는 `font-mono`(IBM Plex Mono, `overline`·`code`·`numeric`).
+- 세 역할이다. 제목·큰 숫자는 `font-display`(`display`, `heading-*`), 본문은 `font-sans`(IBM Plex Sans KR), 코드·자릿수 숫자는 `font-mono`(IBM Plex Mono, `code`·`numeric`). 표지 글자(`overline`)는 한글이므로 본문 글꼴로 쓴다. 고정폭 글꼴에는 한글이 없어 한글 문장에 쓰면 낱말 사이가 벌어진다.
 - 스타일은 정해진 것에서 고른다: `display`, `heading-1`~`heading-3`, `title`, `body-lg`·`body`·`body-sm`, `label`·`label-sm`, `caption`, `overline`, `code`, `numeric`. 새 크기를 만들지 않는다.
 - 한글 본문에는 `word-break: keep-all`(`ui-root`가 건다), 제목에는 `text-wrap: balance`. 읽는 글은 `prose-max`(640px)에서 멈춘다. 줄을 맞추는 숫자는 `tabular-nums`.
 
@@ -325,6 +325,7 @@
 `components/bundle.js`는 프레임워크 없는 스크립트 하나이고, `window.Armatura`를 만든다. 생김새는 CSS만으로 되고, 열고 닫기·키보드·포커스 같은 행동만 이 스크립트가 맡는다.
 
 - 마크업에 `data-ui="<이름>"`을 달면 행동이 자동으로 붙는다. 나중에 들어온 요소에도 붙는다. 여는 단추는 `data-ui-open="<대상 id>"`, 닫는 단추는 `data-ui-close`다.
+- 컴포넌트가 올리는 이벤트 이름은 `ui-<부품>:<사건>`이다(예: `ui-tabs:change`, `ui-dialog:open`, `ui-datatable:bulk`). 2026-12-05 전의 붙임표 이름(`ui-tabs-change`, `ui-dialog-open`, `date-input:change` 등)은 한동안 함께 오르지만 다음 큰 판에서 뺀다.
 - 명령형으로도 부른다: `Armatura.dialog.open('id')`, `Armatura.toast.show({ tone: 'success', title: '저장했습니다' })`.
 - React·Vue 같은 프레임워크를 쓰면 이 스크립트 대신 그 프레임워크의 접근성 라이브러리(Radix 등)를 쓰고, 클래스와 토큰만 가져가도 된다. 뼈대는 클래스와 토큰이고, 스크립트는 기본 살이다.
 - 새 행동은 `Armatura.register('<이름>', el => { … return cleanup })`로 더한다.

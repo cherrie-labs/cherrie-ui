@@ -34,7 +34,7 @@
     if (dlg !== overlay && !dlg.hasAttribute("tabindex")) dlg.setAttribute("tabindex", "-1");
     document.body.style.overflow = "hidden";
     firstFocus(overlay).focus();
-    overlay.dispatchEvent(new CustomEvent("ui-dialog-open", { bubbles: true }));
+    overlay.dispatchEvent(new CustomEvent("ui-dialog:open", { bubbles: true })); /* 옛 이름도 보낸다(다음 큰 판에서 뺀다) */ overlay.dispatchEvent(new CustomEvent("ui-dialog-open", { bubbles: true }));
   }
 
   function close(idOrEl) {
@@ -51,7 +51,7 @@
       if (!stack.length) document.body.style.overflow = "";
       var back = state.opener;
       if (back && back.focus && document.contains(back)) back.focus();
-      overlay.dispatchEvent(new CustomEvent("ui-dialog-close", { bubbles: true }));
+      overlay.dispatchEvent(new CustomEvent("ui-dialog:close", { bubbles: true })); /* 옛 이름도 보낸다(다음 큰 판에서 뺀다) */ overlay.dispatchEvent(new CustomEvent("ui-dialog-close", { bubbles: true }));
     });
   }
 
@@ -61,6 +61,11 @@
     var overlay = document.getElementById(t.getAttribute("data-ui-open"));
     if (overlay && overlay.classList.contains("ui-overlay") && !overlay.classList.contains("ui-overlay--drawer")) { e.preventDefault(); open(overlay, t); }
   });
+
+  /* 대화상자·서랍을 여는 단추는 눌렀을 때 대화상자가 열린다는 것을 화면 낭독기에 알린다 */
+  Armatura.register("overlay-opener", function (btn) {
+    if (!btn.hasAttribute("aria-haspopup")) btn.setAttribute("aria-haspopup", "dialog");
+  }, { selector: "[data-ui-open]" });
 
   Armatura.register("dialog", function (overlay) {
     if (!overlay.hasAttribute("hidden") && !states.has(overlay)) overlay.hidden = true;

@@ -79,7 +79,7 @@
     }
     function emit() {
       hidden.dispatchEvent(new Event("change", { bubbles: true }));
-      host.dispatchEvent(new CustomEvent("time-input:change", { bubbles: true, detail: { value: value } }));
+      host.dispatchEvent(new CustomEvent("ui-time-input:change", { bubbles: true, detail: { value: value } })); /* 옛 이름도 보낸다(다음 큰 판에서 뺀다) */ host.dispatchEvent(new CustomEvent("time-input:change", { bubbles: true, detail: { value: value } }));
     }
     function set(hhmm, notify) {
       var changed = hhmm !== value;

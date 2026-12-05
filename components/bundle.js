@@ -1566,7 +1566,7 @@ window.Armatura = Armatura;
       var detail = isRange() ? { start: st.start, end: st.end, complete: !!(st.start && st.end) } : { value: st.value };
       if (extra) for (var k in extra) detail[k] = extra[k];
       o.onChange && o.onChange(detail);
-      el.dispatchEvent(new CustomEvent("calendar:change", { bubbles: true, detail: detail }));
+      el.dispatchEvent(new CustomEvent("ui-calendar:change", { bubbles: true, detail: detail })); /* 옛 이름도 보낸다(다음 큰 판에서 뺀다) */ el.dispatchEvent(new CustomEvent("calendar:change", { bubbles: true, detail: detail }));
     }
 
     function goToMonth(d, dir) {
@@ -4242,7 +4242,7 @@ window.Armatura = Armatura;
     tbody.addEventListener("change", onTbodyChange);
     root.addEventListener("click", onRootClick);
     root.addEventListener("ui-menu:select", onMenuSelect);
-    root.addEventListener("ui-tabs-change", onDensity);
+    root.addEventListener("ui-tabs:change", onDensity);
     if (searchInput) { searchInput.addEventListener("input", onSearchInput); searchInput.addEventListener("keydown", onSearchKey); }
     if (sizeSel) sizeSel.addEventListener("change", onSizeChange);
     if (wrap) wrap.addEventListener("scroll", closeRowMenus);
@@ -4286,7 +4286,7 @@ window.Armatura = Armatura;
       tbody.removeEventListener("change", onTbodyChange);
       root.removeEventListener("click", onRootClick);
       root.removeEventListener("ui-menu:select", onMenuSelect);
-      root.removeEventListener("ui-tabs-change", onDensity);
+      root.removeEventListener("ui-tabs:change", onDensity);
       if (searchInput) { searchInput.removeEventListener("input", onSearchInput); searchInput.removeEventListener("keydown", onSearchKey); }
       if (sizeSel) sizeSel.removeEventListener("change", onSizeChange);
       if (wrap) wrap.removeEventListener("scroll", closeRowMenus);
@@ -4422,7 +4422,7 @@ window.Armatura = Armatura;
     }
     function emit() {
       hidden.dispatchEvent(new Event("change", { bubbles: true }));
-      host.dispatchEvent(new CustomEvent("date-input:change", { bubbles: true, detail: { value: value, date: value ? U.parseISO(value) : null } }));
+      host.dispatchEvent(new CustomEvent("ui-date-input:change", { bubbles: true, detail: { value: value, date: value ? U.parseISO(value) : null } })); /* 옛 이름도 보낸다(다음 큰 판에서 뺀다) */ host.dispatchEvent(new CustomEvent("date-input:change", { bubbles: true, detail: { value: value, date: value ? U.parseISO(value) : null } }));
     }
     function set(iso, notify) {
       var changed = iso !== value;
@@ -4721,7 +4721,7 @@ window.Armatura = Armatura;
     }
     function emit() {
       hiddenS.dispatchEvent(new Event("change", { bubbles: true }));
-      host.dispatchEvent(new CustomEvent("date-range-input:change", { bubbles: true, detail: { start: value.start, end: value.end } }));
+      host.dispatchEvent(new CustomEvent("ui-date-range-input:change", { bubbles: true, detail: { start: value.start, end: value.end } })); /* 옛 이름도 보낸다(다음 큰 판에서 뺀다) */ host.dispatchEvent(new CustomEvent("date-range-input:change", { bubbles: true, detail: { start: value.start, end: value.end } }));
     }
     function setValue(s, e, notify) {
       var swapped = false;
@@ -5021,7 +5021,7 @@ window.Armatura = Armatura;
       if (v !== value) {
         value = v;
         hidden.dispatchEvent(new Event("change", { bubbles: true }));
-        host.dispatchEvent(new CustomEvent("datetime-input:change", { bubbles: true, detail: { value: v } }));
+        host.dispatchEvent(new CustomEvent("ui-datetime-input:change", { bubbles: true, detail: { value: v } })); /* 옛 이름도 보낸다(다음 큰 판에서 뺀다) */ host.dispatchEvent(new CustomEvent("datetime-input:change", { bubbles: true, detail: { value: v } }));
       }
     }
     function onChild(e) { if (e.target !== host) combine(); }
@@ -5030,8 +5030,8 @@ window.Armatura = Armatura;
       var a = !!dateApi.getValue(), b = !!timeApi.getValue();
       if (d.required !== undefined && (a !== b) ) setError(a ? "시각을 입력해 주세요." : "날짜를 입력해 주세요.");
     }
-    host.addEventListener("date-input:change", onChild);
-    host.addEventListener("time-input:change", onChild);
+    host.addEventListener("ui-date-input:change", onChild);
+    host.addEventListener("ui-time-input:change", onChild);
     host.addEventListener("focusout", onFocusOut);
 
     function applyState() {
@@ -5069,8 +5069,8 @@ window.Armatura = Armatura;
     inst.set(host, api);
     return function cleanup() {
       mo.disconnect();
-      host.removeEventListener("date-input:change", onChild);
-      host.removeEventListener("time-input:change", onChild);
+      host.removeEventListener("ui-date-input:change", onChild);
+      host.removeEventListener("ui-time-input:change", onChild);
       host.removeEventListener("focusout", onFocusOut);
       inst.delete(host);
     };
@@ -6460,7 +6460,7 @@ window.Armatura = Armatura;
     if (dlg !== overlay && !dlg.hasAttribute("tabindex")) dlg.setAttribute("tabindex", "-1");
     document.body.style.overflow = "hidden";
     firstFocus(overlay).focus();
-    overlay.dispatchEvent(new CustomEvent("ui-dialog-open", { bubbles: true }));
+    overlay.dispatchEvent(new CustomEvent("ui-dialog:open", { bubbles: true })); /* 옛 이름도 보낸다(다음 큰 판에서 뺀다) */ overlay.dispatchEvent(new CustomEvent("ui-dialog-open", { bubbles: true }));
   }
 
   function close(idOrEl) {
@@ -6477,7 +6477,7 @@ window.Armatura = Armatura;
       if (!stack.length) document.body.style.overflow = "";
       var back = state.opener;
       if (back && back.focus && document.contains(back)) back.focus();
-      overlay.dispatchEvent(new CustomEvent("ui-dialog-close", { bubbles: true }));
+      overlay.dispatchEvent(new CustomEvent("ui-dialog:close", { bubbles: true })); /* 옛 이름도 보낸다(다음 큰 판에서 뺀다) */ overlay.dispatchEvent(new CustomEvent("ui-dialog-close", { bubbles: true }));
     });
   }
 
@@ -6487,6 +6487,11 @@ window.Armatura = Armatura;
     var overlay = document.getElementById(t.getAttribute("data-ui-open"));
     if (overlay && overlay.classList.contains("ui-overlay") && !overlay.classList.contains("ui-overlay--drawer")) { e.preventDefault(); open(overlay, t); }
   });
+
+  /* 대화상자·서랍을 여는 단추는 눌렀을 때 대화상자가 열린다는 것을 화면 낭독기에 알린다 */
+  Armatura.register("overlay-opener", function (btn) {
+    if (!btn.hasAttribute("aria-haspopup")) btn.setAttribute("aria-haspopup", "dialog");
+  }, { selector: "[data-ui-open]" });
 
   Armatura.register("dialog", function (overlay) {
     if (!overlay.hasAttribute("hidden") && !states.has(overlay)) overlay.hidden = true;
@@ -6528,7 +6533,9 @@ window.Armatura = Armatura;
     overlay.hidden = false;
     lockScroll();
     state.set(overlay, { release: Armatura.focus.trap(overlay), opener: document.activeElement });
-    var first = panel.querySelector(".ui-drawer__body " + "a[href],.ui-drawer__body button,.ui-drawer__body input,.ui-drawer__body select,.ui-drawer__body textarea") || panel.querySelector(Armatura.focus.selector);
+    /* 대화상자와 같은 순서: data-autofocus·autofocus 가 먼저, 없으면 본문의 첫 조작부, 그다음 아무 조작부 */
+    var first = panel.querySelector("[data-autofocus],[autofocus]") ||
+      panel.querySelector(".ui-drawer__body " + "a[href],.ui-drawer__body button,.ui-drawer__body input,.ui-drawer__body select,.ui-drawer__body textarea") || panel.querySelector(Armatura.focus.selector);
     (first || panel).focus();
   }
 
@@ -6605,10 +6612,14 @@ window.Armatura = Armatura;
     return box;
   }
 
+  /* 오류 문장: 비었으면 data-error-missing, 꼴이 틀리면 data-error-invalid, 둘 다 없으면 data-error, 그것도 없으면 기본 문장 */
   function message(input) {
+    var empty = input.value.trim() === "";
+    var own = input.getAttribute(empty ? "data-error-missing" : "data-error-invalid");
+    if (own) return own;
     var custom = input.getAttribute("data-error");
     if (custom) return custom;
-    return input.value.trim() === "" ? "필수 항목입니다. 값을 입력해 주세요." : "형식이 올바르지 않습니다. 다시 확인해 주세요.";
+    return empty ? "필수 항목입니다. 값을 입력해 주세요." : "형식이 올바르지 않습니다. 다시 확인해 주세요.";
   }
 
   function mark(input) {
@@ -6623,13 +6634,21 @@ window.Armatura = Armatura;
     var box = field && field.querySelector(".ui-field__error");
     if (box) box.hidden = true;
   }
+  /* 필수 칸은 비면 틀림. 모든 칸은 값이 있을 때 꼴(type·pattern·min·max·길이)이 틀리면 틀림 */
   function bad(input) {
-    return input.value.trim() === "" || (input.validity && !input.validity.valid && input.value !== "");
+    if (input.value.trim() === "") return input.required;
+    return !!(input.validity && !input.validity.valid);
   }
 
   Armatura.register("field-validate", function (form) {
     form.noValidate = true;
-    function fields() { return Array.prototype.slice.call(form.querySelectorAll("input[required],select[required],textarea[required]")); }
+    function fields() {
+      return Array.prototype.slice.call(form.querySelectorAll("input, select, textarea")).filter(function (f) {
+        if (f.disabled || f.type === "hidden" || f.type === "submit" || f.type === "button") return false;
+        if (f.type === "checkbox" || f.type === "radio") return f.required;
+        return f.required || f.willValidate;
+      });
+    }
 
     function onSubmit(e) {
       var invalid = fields().filter(function (f) {
@@ -8735,28 +8754,42 @@ window.Armatura = Armatura;
 
     function inputs() { return Array.prototype.slice.call(root.querySelectorAll(".ui-segmented__input")); }
 
-    function place() {
+    /* 알약은 고른 칸의 실제 자리와 폭에 놓는다. 칸이 넘쳐 가로로 밀릴 때도 맞는다 */
+    function place(reveal) {
       var list = inputs(), idx = 0;
       list.forEach(function (inp, i) { if (inp.checked) idx = i; });
       root.style.setProperty("--_n", String(list.length || 1));
       root.style.setProperty("--_i", String(idx));
+      var item = list[idx] && list[idx].closest(".ui-segmented__item");
+      if (!item || !item.offsetWidth) return;
+      root.style.setProperty("--_x", item.offsetLeft + "px");
+      root.style.setProperty("--_w", item.offsetWidth + "px");
+      if (reveal && root.scrollWidth > root.clientWidth) {
+        var left = item.offsetLeft, right = left + item.offsetWidth;
+        if (left < root.scrollLeft) root.scrollLeft = left - 8;
+        else if (right > root.scrollLeft + root.clientWidth) root.scrollLeft = right - root.clientWidth + 8;
+      }
     }
     /* 처음 자리는 움직임 없이 잡고, 그다음 변화부터 미끄러지게 한다 */
-    place();
-    requestAnimationFrame(function () { requestAnimationFrame(function () { root.setAttribute("data-ready", ""); }); });
+    place(true);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { place(true); root.setAttribute("data-ready", ""); }); });
+    /* 글꼴이 늦게 들어오거나 폭이 바뀌면 칸 폭도 바뀌므로 다시 잰다 */
+    var ro = window.ResizeObserver ? new ResizeObserver(function () { place(false); }) : null;
+    if (ro) { ro.observe(root); inputs().forEach(function (i) { var it = i.closest(".ui-segmented__item"); if (it) ro.observe(it); }); }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { place(false); });
 
     function onChange(e) {
       if (!e.target.matches || !e.target.matches(".ui-segmented__input")) return;
-      place();
+      place(true);
       root.dispatchEvent(new CustomEvent("ui-segmented:change", { bubbles: true, detail: { value: e.target.value } }));
     }
     root.addEventListener("change", onChange);
 
     inst.set(root, {
       value: function () { var c = inputs().filter(function (i) { return i.checked; })[0]; return c ? c.value : null; },
-      set: function (v) { inputs().forEach(function (i) { i.checked = i.value === v; }); place(); }
+      set: function (v) { inputs().forEach(function (i) { i.checked = i.value === v; }); place(true); }
     });
-    return function cleanup() { root.removeEventListener("change", onChange); inst.delete(root); };
+    return function cleanup() { root.removeEventListener("change", onChange); if (ro) ro.disconnect(); inst.delete(root); };
   }
 
   function get(idOrEl) {
@@ -8977,7 +9010,7 @@ window.Armatura = Armatura;
       });
       place(true);
       if (focus) tab.focus();
-      root.dispatchEvent(new CustomEvent("ui-tabs-change", { bubbles: true, detail: { tab: tab } }));
+      root.dispatchEvent(new CustomEvent("ui-tabs:change", { bubbles: true, detail: { tab: tab } })); /* 옛 이름도 보낸다(다음 큰 판에서 뺀다) */ root.dispatchEvent(new CustomEvent("ui-tabs-change", { bubbles: true, detail: { tab: tab } }));
     }
 
     function onClick(e) {
@@ -9380,7 +9413,7 @@ window.Armatura = Armatura;
     }
     function emit() {
       hidden.dispatchEvent(new Event("change", { bubbles: true }));
-      host.dispatchEvent(new CustomEvent("time-input:change", { bubbles: true, detail: { value: value } }));
+      host.dispatchEvent(new CustomEvent("ui-time-input:change", { bubbles: true, detail: { value: value } })); /* 옛 이름도 보낸다(다음 큰 판에서 뺀다) */ host.dispatchEvent(new CustomEvent("time-input:change", { bubbles: true, detail: { value: value } }));
     }
     function set(hhmm, notify) {
       var changed = hhmm !== value;

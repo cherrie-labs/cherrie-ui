@@ -20,7 +20,7 @@
 ## 행동
 
 - 날짜와 시각이 모두 있어야 값이 생긴다. 하나만 있으면 숨은 입력은 빈 값이고, 필수일 때는 칸을 벗어나면 빈 쪽을 알린다.
-- 숨은 입력이 `data-name`으로 `2026-10-17T14:30`을 보낸다. `datetime-input:change`(`detail.value`)가 올라온다.
+- 숨은 입력이 `data-name`으로 `2026-10-17T14:30`을 보낸다. `ui-datetime-input:change`(`detail.value`)가 올라온다(옛 이름도 함께 오르지만 다음 큰 판에서 빠진다).
 - 시간대 줄은 `Intl`로 읽은 이 기기의 시간대다(「시간대: 한국 표준시(KST)」).
 - 명령형: `Armatura.datetimeInput.get(el)`의 `setValue`·`getValue`·`setOptions`.
 

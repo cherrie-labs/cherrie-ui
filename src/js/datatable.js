@@ -579,7 +579,7 @@
     tbody.addEventListener("change", onTbodyChange);
     root.addEventListener("click", onRootClick);
     root.addEventListener("ui-menu:select", onMenuSelect);
-    root.addEventListener("ui-tabs-change", onDensity);
+    root.addEventListener("ui-tabs:change", onDensity);
     if (searchInput) { searchInput.addEventListener("input", onSearchInput); searchInput.addEventListener("keydown", onSearchKey); }
     if (sizeSel) sizeSel.addEventListener("change", onSizeChange);
     if (wrap) wrap.addEventListener("scroll", closeRowMenus);
@@ -623,7 +623,7 @@
       tbody.removeEventListener("change", onTbodyChange);
       root.removeEventListener("click", onRootClick);
       root.removeEventListener("ui-menu:select", onMenuSelect);
-      root.removeEventListener("ui-tabs-change", onDensity);
+      root.removeEventListener("ui-tabs:change", onDensity);
       if (searchInput) { searchInput.removeEventListener("input", onSearchInput); searchInput.removeEventListener("keydown", onSearchKey); }
       if (sizeSel) sizeSel.removeEventListener("change", onSizeChange);
       if (wrap) wrap.removeEventListener("scroll", closeRowMenus);

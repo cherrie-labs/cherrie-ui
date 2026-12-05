@@ -43,7 +43,7 @@
       });
       place(true);
       if (focus) tab.focus();
-      root.dispatchEvent(new CustomEvent("ui-tabs-change", { bubbles: true, detail: { tab: tab } }));
+      root.dispatchEvent(new CustomEvent("ui-tabs:change", { bubbles: true, detail: { tab: tab } })); /* 옛 이름도 보낸다(다음 큰 판에서 뺀다) */ root.dispatchEvent(new CustomEvent("ui-tabs-change", { bubbles: true, detail: { tab: tab } }));
     }
 
     function onClick(e) {

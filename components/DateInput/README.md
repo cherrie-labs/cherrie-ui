@@ -25,7 +25,7 @@
 - `2026-10-17`, `2026. 10. 17.`, `2026/10/17`, `20261017`, `2026년 10월 17일`을 읽는다. 칸을 벗어나거나 Enter를 누르면 확정하고 고른 표시 꼴로 고쳐 쓴다.
 - 잘못이면 값을 비우고 오류 문장을 칸 아래에 보인다. 범위 밖이면 고를 수 있는 범위를 말한다.
 - 달력 단추, 아래 화살표로 팝오버가 열린다. 날을 고르면 닫히고 포커스가 칸으로 돌아온다. Esc·바깥 누르기로도 닫힌다.
-- `date-input:change`(`detail.value`)가 올라오고 숨은 입력은 `change`를 낸다.
+- `ui-date-input:change`(`detail.value`, 옛 이름 `date-input:change`도 함께 오르지만 다음 큰 판에서 빠진다)가 올라오고 숨은 입력은 `change`를 낸다.
 - 명령형: `Armatura.dateInput.get(el)`의 `setValue`·`setOptions`·`open`·`validate`.
 
 ## 움직임

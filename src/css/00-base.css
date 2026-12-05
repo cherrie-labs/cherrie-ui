@@ -1,4 +1,6 @@
 .ui-root, .ui-root * { box-sizing: border-box; }
+/* body 에 달면 브라우저 기본 여백(8px)을 지운다: 막대·선이 화면 끝까지 닿게 */
+body.ui-root { margin: 0; }
 .ui-root {
   font-family: var(--font-sans);
   color: var(--text);

@@ -266,6 +266,7 @@
   --control-sm: 32px;
   --control-md: 40px;
   --control-lg: 48px;
+  --bar: 56px;
   --icon-sm: 16px;
   --icon-md: 20px;
   --icon-lg: 24px;
@@ -322,6 +323,6 @@
 .label { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 500; }
 .label-sm { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 600; }
 .caption { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 500; }
-.overline { font-family: var(--font-mono); font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.06em; }
+.overline { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 500; }
 .code { font-family: var(--font-mono); font-size: 12.5px; line-height: 18px; font-weight: 400; }
 .numeric { font-family: var(--font-mono); font-size: 13px; line-height: 20px; font-weight: 500; }

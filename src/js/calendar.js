@@ -271,7 +271,7 @@
       var detail = isRange() ? { start: st.start, end: st.end, complete: !!(st.start && st.end) } : { value: st.value };
       if (extra) for (var k in extra) detail[k] = extra[k];
       o.onChange && o.onChange(detail);
-      el.dispatchEvent(new CustomEvent("calendar:change", { bubbles: true, detail: detail }));
+      el.dispatchEvent(new CustomEvent("ui-calendar:change", { bubbles: true, detail: detail })); /* 옛 이름도 보낸다(다음 큰 판에서 뺀다) */ el.dispatchEvent(new CustomEvent("calendar:change", { bubbles: true, detail: detail }));
     }
 
     function goToMonth(d, dir) {

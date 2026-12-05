@@ -93,7 +93,7 @@
       if (v !== value) {
         value = v;
         hidden.dispatchEvent(new Event("change", { bubbles: true }));
-        host.dispatchEvent(new CustomEvent("datetime-input:change", { bubbles: true, detail: { value: v } }));
+        host.dispatchEvent(new CustomEvent("ui-datetime-input:change", { bubbles: true, detail: { value: v } })); /* 옛 이름도 보낸다(다음 큰 판에서 뺀다) */ host.dispatchEvent(new CustomEvent("datetime-input:change", { bubbles: true, detail: { value: v } }));
       }
     }
     function onChild(e) { if (e.target !== host) combine(); }
@@ -102,8 +102,8 @@
       var a = !!dateApi.getValue(), b = !!timeApi.getValue();
       if (d.required !== undefined && (a !== b) ) setError(a ? "시각을 입력해 주세요." : "날짜를 입력해 주세요.");
     }
-    host.addEventListener("date-input:change", onChild);
-    host.addEventListener("time-input:change", onChild);
+    host.addEventListener("ui-date-input:change", onChild);
+    host.addEventListener("ui-time-input:change", onChild);
     host.addEventListener("focusout", onFocusOut);
 
     function applyState() {
@@ -141,8 +141,8 @@
     inst.set(host, api);
     return function cleanup() {
       mo.disconnect();
-      host.removeEventListener("date-input:change", onChild);
-      host.removeEventListener("time-input:change", onChild);
+      host.removeEventListener("ui-date-input:change", onChild);
+      host.removeEventListener("ui-time-input:change", onChild);
       host.removeEventListener("focusout", onFocusOut);
       inst.delete(host);
     };

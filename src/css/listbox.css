@@ -34,7 +34,7 @@
 .ui-listbox__check { flex: none; display: grid; place-items: center; width: var(--icon-sm); height: var(--icon-sm); color: var(--accent-text); }
 .ui-listbox__check svg { width: var(--icon-sm); height: var(--icon-sm); visibility: hidden; }
 .ui-listbox__option[aria-selected="true"] .ui-listbox__check svg { visibility: visible; }
-.ui-listbox__group { padding: var(--space-8) var(--space-8) var(--space-4); font: 500 11px/16px var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-3); }
+.ui-listbox__group { padding: var(--space-8) var(--space-8) var(--space-4); font: 500 12px/16px var(--font-sans); color: var(--text-3); }
 .ui-listbox__sep { height: 1px; margin: var(--space-4) calc(var(--space-4) * -1); background: var(--border); }
 .ui-listbox__status { display: flex; align-items: center; gap: var(--space-8); min-height: var(--control-md); padding: 0 var(--space-8); font: 400 14px/20px var(--font-sans); color: var(--text-2); }
 

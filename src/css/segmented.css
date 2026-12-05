@@ -5,16 +5,20 @@
   position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: stretch;
   padding: var(--space-2); border-radius: var(--radius-md); background: var(--surface-sunken);
   isolation: isolate;
+  /* 칸이 다 안 들어가면 자르지 않고 가로로 민다. 고른 칸은 스크립트가 보이는 자리로 옮긴다 */
+  max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
 }
+.ui-segmented::-webkit-scrollbar { display: none; }
 .ui-segmented--sm { --_h: calc(var(--control-sm) - var(--space-4)); }
 .ui-segmented--block { display: grid; width: 100%; }
 .ui-segmented__thumb {
-  position: absolute; z-index: 0; top: var(--space-2); bottom: var(--space-2); left: var(--space-2);
-  width: calc((100% - var(--space-4)) / var(--_n));
+  position: absolute; z-index: 0; top: var(--space-2); bottom: var(--space-2); left: 0;
+  /* 고른 칸의 실제 자리(--_x)와 폭(--_w)을 스크립트가 잰다. 재기 전에는 칸 수로 나눈 값을 쓴다 */
+  width: var(--_w, calc((100% - var(--space-4)) / var(--_n)));
   border-radius: var(--radius-sm); background: var(--surface); box-shadow: var(--shadow-sm);
-  translate: calc(var(--_i) * 100%) 0; pointer-events: none;
+  translate: var(--_x, calc(var(--space-2) + var(--_i) * 100%)) 0; pointer-events: none;
 }
-.ui-segmented[data-ready] > .ui-segmented__thumb { transition: translate var(--duration-fast) var(--ease-smooth-out); }
+.ui-segmented[data-ready] > .ui-segmented__thumb { transition: translate var(--duration-fast) var(--ease-smooth-out), width var(--duration-fast) var(--ease-smooth-out); }
 .ui-segmented__item {
   position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-6);
   min-width: var(--_h); height: var(--_h); padding: 0 var(--space-12); border-radius: var(--radius-sm);

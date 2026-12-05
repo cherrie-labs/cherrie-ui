@@ -14,10 +14,13 @@
 
 /* 제목 + 위 설명 + 아래 설명 */
 .ui-heading-group { display: grid; gap: var(--space-4); min-width: 0; }
-.ui-heading__eyebrow { margin: 0; font: 500 11px/16px var(--font-mono); letter-spacing: 0.06em; color: var(--text-2); }
+.ui-heading__eyebrow { margin: 0; font: 500 12px/16px var(--font-sans); color: var(--text-2); }
 .ui-heading__desc { margin: 0; max-width: var(--prose-max); font: 400 14px/22px var(--font-sans); color: var(--text-2); }
 
 /* 제목 옆 배지·동작 줄 */
-.ui-heading-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8) var(--space-12); min-width: 0; }
+.ui-heading-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8) var(--space-12); min-width: 0; container-type: inline-size; }
 .ui-heading-row > .ui-heading { min-width: 0; }
-.ui-heading-row__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); margin-inline-start: auto; }
+/* 단추 자리의 글자 크기를 정해 둔다: 혼자 놓인 링크가 감싸는 요소의 16px 를 받지 않게 */
+.ui-heading-row__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); margin-inline-start: auto; font: 500 14px/20px var(--font-sans); }
+/* 좁은 폭에서는 단추가 제목 아래 줄로 내려가므로, 오른쪽에 떠 있지 않게 왼쪽에 붙인다 */
+@container (max-width: 520px) { .ui-heading-row__actions { margin-inline-start: 0; flex-basis: 100%; } }

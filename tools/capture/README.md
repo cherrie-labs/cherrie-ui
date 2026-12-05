@@ -10,9 +10,9 @@ node tools/capture/capture.mjs --only 'Sample-*' --out out/capture/sample-site
 node tools/capture/capture.mjs --compare out/capture/sample --out out/capture/next
 ```
 
-`components/*/preview.html` 전체(Cover 포함)와 샘플 사이트의 상태 목록(`examples/sample-site/capture.json`)을 밝음·어두움 × 1200·390px로 찍는다. 원본의 스타일·스크립트·CDN·본문 속성을 보존한 임시 페이지에 `tokens.css`, `components/bundle.css`, `components/bundle.js`를 넣는다. 이 파일들은 미리 빌드돼 있어야 한다. 원본은 수정하지 않고 임시 페이지는 실행 뒤 지운다. 공용 빌드 파일 세 개는 실행 시작 때 복사해 고정하고 SHA-256을 `report.resources`에 남긴다. 다른 작업자의 재빌드가 한 회차의 중간부터 섞이지 않게 하기 위해서다.
+`components/*/preview.html` 전체(Cover 포함)와 샘플 모음의 상태 목록(포털은 `examples/sample-site/capture.json`, 사이트는 `examples/sample-site/<사이트>/capture.json`)을 밝음·어두움 × 1200·390px로 찍는다. 원본의 스타일·스크립트·CDN·본문 속성을 보존한 임시 페이지에 `tokens.css`, `components/bundle.css`, `components/bundle.js`를 넣는다. 이 파일들은 미리 빌드돼 있어야 한다. 원본은 수정하지 않고 임시 페이지는 실행 뒤 지운다. 공용 빌드 파일 세 개는 실행 시작 때 복사해 고정하고 SHA-256을 `report.resources`에 남긴다. 다른 작업자의 재빌드가 한 회차의 중간부터 섞이지 않게 하기 위해서다.
 
-샘플 사이트는 임시 페이지를 만들지 않고 저장소 루트를 띄운 서버에서 쪽 주소를 그대로 연다. 이름은 `Sample-` 뒤에 `capture.json`의 `name`을 붙인다. `--only 'Sample-*'`처럼 끝에 `*`를 붙이면 그 앞부분으로 시작하는 이름을 모두 고른다. 테마는 `data-theme` 대신 `prefers-color-scheme`으로 바꾼다. 앱 틀은 본문 영역 안에서 스크롤하므로, 본문 높이만큼 화면을 늘려(최대 6000px) 전체를 찍는다. 샘플은 `tokens.css`와 빌드 파일을 직접 불러오므로 고정 복사본을 쓰지 않는다. 실행 도중에 다시 빌드하면 샘플 캡처에는 새 빌드가 섞인다.
+샘플 사이트는 임시 페이지를 만들지 않고 저장소 루트를 띄운 서버에서 쪽 주소를 그대로 연다. 이름은 `Sample-` 뒤에 `capture.json`의 `name`을 붙인다(`Sample-commerce-orders`처럼 사이트 이름으로 시작한다). 경로는 그 `capture.json`이 있는 폴더 기준이다. `--only 'Sample-*'`처럼 끝에 `*`를 붙이면 그 앞부분으로 시작하는 이름을 모두 고른다. 테마는 `data-theme` 대신 `prefers-color-scheme`으로 바꾼다. 앱 틀은 본문 영역 안에서 스크롤하므로, 본문 높이만큼 화면을 늘려(최대 6000px) 전체를 찍는다. 샘플은 `tokens.css`와 빌드 파일을 직접 불러오므로 고정 복사본을 쓰지 않는다. 실행 도중에 다시 빌드하면 샘플 캡처에는 새 빌드가 섞인다.
 
 결과 기본 위치는 `out/capture/YYYYMMDD-HHMM/`이다. 같은 분에 다시 실행하면 같은 파일을 덮어쓰므로 결과를 보존하려면 `--out`을 쓴다. `index.html`을 열면 컴포넌트별 네 장을 볼 수 있다. 각 행은 밝음·어두움 순서이며, 위는 1200px, 아래는 390px다. `report.json`에는 선택자·글자·대비값·오류 전문이 남는다.
 
@@ -51,3 +51,7 @@ node tools/capture/test-layout.mjs
 미리보기 전용 `.pv-*` 요소와 그 아래 일반 설명·배치 요소는 제외한다. 다만 실제 컴포넌트도 모두 `.pv-stack`/`.pv-row` 안에 있으므로 **중첩된 `ui-*` 컴포넌트에서 검사 범위를 다시 시작한다**. 그 아래의 `.pv-*` 가지는 다시 제외한다. 캡처별 `layout.skipped`에 범위 밖 요소 수(`previewElements`, 미리보기 배치·설명 등 전체), 숨김·잘림 요소 수(`hiddenElements`), 여러 줄이라 반복 비교에서 뺀 요소 수(`multilineRepeated`)를 남긴다. 이 수는 각각 해당 판정의 제외 관찰이며 서로 합쳐서 DOM 전체 수로 해석하지 않는다. 숨김·투명·완전히 잘린 요소도 제외하며, 화면 아래로 스크롤해야 하는 요소는 검사한다.
 
 자동 경고는 수정 지시가 아니다. 의도된 작은 부속, 음수 이음매, 아이콘의 비대칭 도형, 글꼴 메트릭, 내용 길이·상태에 따른 차이를 사람이 확인해야 한다. 닫힌 메뉴·대화상자나 단추를 눌러야 생기는 토스트는 기본 캡처에서 열지 않는다. 따라서 경고 0은 모든 상호작용 상태가 정렬됐다는 뜻이 아니다.
+
+## 지연 로딩 이미지
+
+찍기 전에 `loading="lazy"` 이미지를 eager 로 바꾸고 모두 decode 될 때까지 최대 10초 기다린다(`capture.mjs`, `thumbs.mjs`). 못 불러온 이미지는 `report.json` 의 `images.pending` 에 남는다.

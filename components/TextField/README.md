@@ -28,7 +28,7 @@
 ## 행동
 
 - 폼에 `data-ui="field-validate"`를 달면 제출 때 `required` 칸을 검사한다. 브라우저 기본 말풍선은 끈다(`novalidate`).
-- 비었거나 형식이 틀린 칸에는 `aria-invalid="true"`, 오류 문장(`ui-field__error`, 없으면 칸 뒤에 만들고 `aria-describedby`로 잇는다), 흔들림이 걸리고 첫 칸으로 포커스가 간다. 문장을 바꾸려면 칸에 `data-error`를 단다.
+- 비었거나 형식이 틀린 칸에는 `aria-invalid="true"`, 오류 문장(`ui-field__error`, 없으면 칸 뒤에 만들고 `aria-describedby`로 잇는다), 흔들림이 걸리고 첫 칸으로 포커스가 간다. 문장을 바꾸려면 칸에 `data-error`를 단다. 빈 칸과 틀린 꼴에 다른 문장을 주려면 `data-error-missing`(비었을 때)과 `data-error-invalid`(꼴이 틀렸을 때)를 단다. 둘이 없으면 `data-error`를 쓴다. 필수가 아닌 칸도 값이 있으면 꼴(`type`, `pattern`, `min`, `max`, 길이)을 검사한다.
 - 고쳐 쓰면 오류가 걷힌다. 모두 통과하면 제출을 막지 않는다.
 - 다른 곳에서 흔들기만 하려면 `Armatura.motion.replay(el, "ui-shake")`.
 

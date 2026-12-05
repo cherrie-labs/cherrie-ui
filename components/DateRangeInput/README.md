@@ -24,7 +24,7 @@
 - 두 칸 모두 `DateInput`과 같은 꼴로 읽는다. 끝이 시작보다 앞이면 자리를 바꾸고 화면 낭독기에 알린다.
 - 팝오버: 폭이 `bp-lg` 이상이면 두 달을 나란히, 좁으면 한 달과 빠른 범위 줄이다. 빠른 범위는 오늘·지난 7일·지난 30일·이번 달·지난달이고, `data-max`·`data-min` 밖은 잘라서 쓴다.
 - 시작을 누르면 마우스를 옮기는 동안 범위와 일수가 미리 보인다. 끝을 누르면 닫힌다. 중간에 닫으면 원래 값으로 돌아간다.
-- `date-range-input:change`(`detail.start`·`end`). 명령형은 `Armatura.dateRangeInput.get(el)`의 `setValue(start, end)`·`getValue`·`open`.
+- `ui-date-range-input:change`(`detail.start`·`end`, 옛 이름 `date-range-input:change`도 함께 오르지만 다음 큰 판에서 빠진다). 명령형은 `Armatura.dateRangeInput.get(el)`의 `setValue(start, end)`·`getValue`·`open`.
 
 ## 움직임
 

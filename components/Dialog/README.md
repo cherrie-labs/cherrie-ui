@@ -9,7 +9,7 @@
 ## 마크업
 
 ```html
-<button type="button" class="ui-btn" data-ui-open="dlg">프로젝트 삭제…</button>
+<button type="button" class="ui-btn" data-ui-open="dlg">프로젝트 삭제</button>
 
 <div class="ui-overlay" id="dlg" data-ui="dialog" hidden>
   <div class="ui-dialog" role="dialog" aria-modal="true" aria-labelledby="dlg-title" aria-describedby="dlg-desc">
@@ -35,7 +35,7 @@
 - 닫는 단추에 `data-ui-close`를 단다. 오버레이의 빈 곳을 누르거나 Esc를 눌러도 닫힌다. 겹쳐 열려 있으면 맨 위 것만 닫힌다.
 - 열면 `data-autofocus`(없으면 안쪽 첫 조작 요소)로 포커스가 가고, `Armatura.focus.trap`으로 Tab이 안에서만 돈다. 닫으면 연 요소로 돌아온다.
 - 열린 동안 `body`의 스크롤을 막는다. 닫힌 동안 오버레이는 `hidden`이다.
-- 명령형: `Armatura.dialog.open(id)`, `Armatura.dialog.close(id)`. 열고 닫힐 때 `ui-dialog-open`·`ui-dialog-close` 이벤트가 오른다.
+- 명령형: `Armatura.dialog.open(id)`, `Armatura.dialog.close(id)`. 열고 닫힐 때 `ui-dialog:open`·`ui-dialog:close` 이벤트가 오른다(옛 이름도 함께 오르지만 다음 큰 판에서 빠진다).
 
 ## 움직임
 

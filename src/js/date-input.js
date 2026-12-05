@@ -106,7 +106,7 @@
     }
     function emit() {
       hidden.dispatchEvent(new Event("change", { bubbles: true }));
-      host.dispatchEvent(new CustomEvent("date-input:change", { bubbles: true, detail: { value: value, date: value ? U.parseISO(value) : null } }));
+      host.dispatchEvent(new CustomEvent("ui-date-input:change", { bubbles: true, detail: { value: value, date: value ? U.parseISO(value) : null } })); /* 옛 이름도 보낸다(다음 큰 판에서 뺀다) */ host.dispatchEvent(new CustomEvent("date-input:change", { bubbles: true, detail: { value: value, date: value ? U.parseISO(value) : null } }));
     }
     function set(iso, notify) {
       var changed = iso !== value;

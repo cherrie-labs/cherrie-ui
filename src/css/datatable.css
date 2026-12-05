@@ -36,7 +36,7 @@
 .ui-datatable__bulk-end { margin-left: auto; }
 
 .ui-datatable__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-12); }
-.ui-datatable__range { font: 500 13px/20px var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text-2); }
+.ui-datatable__range { font: 500 13px/20px var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-2); }
 .ui-datatable__foot-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-16); }
 .ui-datatable__size { display: inline-flex; align-items: center; gap: var(--space-8); font: 400 13px/20px var(--font-sans); color: var(--text-2); }
 .ui-datatable__size .ui-select-wrap { width: 88px; }

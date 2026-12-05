@@ -31,7 +31,9 @@
     overlay.hidden = false;
     lockScroll();
     state.set(overlay, { release: Armatura.focus.trap(overlay), opener: document.activeElement });
-    var first = panel.querySelector(".ui-drawer__body " + "a[href],.ui-drawer__body button,.ui-drawer__body input,.ui-drawer__body select,.ui-drawer__body textarea") || panel.querySelector(Armatura.focus.selector);
+    /* 대화상자와 같은 순서: data-autofocus·autofocus 가 먼저, 없으면 본문의 첫 조작부, 그다음 아무 조작부 */
+    var first = panel.querySelector("[data-autofocus],[autofocus]") ||
+      panel.querySelector(".ui-drawer__body " + "a[href],.ui-drawer__body button,.ui-drawer__body input,.ui-drawer__body select,.ui-drawer__body textarea") || panel.querySelector(Armatura.focus.selector);
     (first || panel).focus();
   }
 

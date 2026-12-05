@@ -24,7 +24,7 @@
 - `14:30`, `1430`, `14`, `오후 2:30`, `오후 2시 30분`, `2:30 PM`을 읽는다. 목록에 없는 `14:37`도 받는다.
 - 칸을 누르거나 위·아래 화살표로 목록이 열린다. 위·아래로 옮기고 Enter로 고르고 Esc로 닫는다. 포커스는 계속 입력 칸에 있다(`combobox`·`listbox`).
 - 범위 밖이면 「09:00부터 18:00까지 고를 수 있습니다」처럼 말한다.
-- `time-input:change`(`detail.value`). 명령형은 `Armatura.timeInput.get(el)`.
+- `ui-time-input:change`(`detail.value`)(옛 이름도 함께 오르지만 다음 큰 판에서 빠진다). 명령형은 `Armatura.timeInput.get(el)`.
 
 ## 움직임
 
