@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="ko" data-ui-now="2026-12-04T14:00:00+09:00">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>거래 내역 — 살림 가계부</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="../../../tokens.css">
+<link rel="stylesheet" href="../../../components/bundle.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body class="ui-root">
+<div class="ui-app-shell ui-app-shell--rail" data-ui="app-shell" data-page="transactions" data-title="거래 내역">
+  <a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
+  <div class="ui-app-shell__grid">
+    <div class="ui-app-shell__side" data-shell="side"></div>
+    <header class="ui-app-shell__top" data-shell="top"></header>
+    <main class="ui-app-shell__main" id="main" tabindex="-1">
+      <div class="ui-stack ui-stack--24">
+        <div class="ui-heading-group">
+          <div class="ui-heading-row">
+            <h2 class="ui-heading ui-heading--1">거래 내역</h2>
+            <div class="ui-heading-row__actions"><button type="button" class="ui-btn ui-btn--primary" id="open-add"><i class="ui-icon" data-icon="plus"></i>거래 추가</button></div>
+          </div>
+          <p class="ui-heading__desc">행을 누르면 오른쪽에서 분류와 메모를 고치고 한 거래를 여러 분류로 나눕니다. 왼쪽 상자로 여러 건을 골라 분류를 한꺼번에 바꿉니다.</p>
+        </div>
+        <div id="view">
+          <div class="ui-stack ui-stack--16" aria-hidden="true">
+            <div class="ui-grid ui-grid--2"><span class="ui-skeleton ui-skeleton--block"></span><span class="ui-skeleton ui-skeleton--block"></span></div>
+            <span class="ui-skeleton ui-skeleton--block"></span>
+            <span class="ui-skeleton ui-skeleton--block"></span>
+          </div>
+          <span class="ui-sr-only">불러오는 중</span>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- 거래 고치기 서랍 -->
+<div class="ui-overlay ui-overlay--drawer" id="edit" data-ui="drawer" hidden>
+  <form class="ui-drawer" aria-labelledby="edit-title" id="edit-form" data-ui="field-validate" novalidate>
+    <div class="ui-drawer__head">
+      <h2 class="ui-drawer__title" id="edit-title">거래</h2>
+      <button type="button" class="ui-drawer__close" data-ui-close aria-label="닫기"><i class="ui-icon" data-icon="x"></i></button>
+    </div>
+    <div class="ui-drawer__body">
+      <div class="app-detail">
+        <dl class="ui-metadata ui-metadata--horizontal" id="edit-meta"></dl>
+        <div class="ui-field">
+          <label class="ui-field__label" for="e-name">내용</label>
+          <input class="ui-input" id="e-name" required maxlength="60" data-error-missing="내용을 입력해 주세요. 가게 이름이나 무엇에 썼는지 적습니다.">
+        </div>
+        <div class="ui-field" id="e-cat-field">
+          <label class="ui-field__label" for="e-cat">분류</label>
+          <div class="ui-combobox" data-ui="combobox" data-name="cat" id="e-cat-root">
+            <div class="ui-combobox__control"><input class="ui-combobox__input" id="e-cat" type="text" placeholder="분류를 찾습니다" aria-describedby="e-cat-help"></div>
+          </div>
+          <div class="ui-field__help" id="e-cat-help">나누면 분류는 나눈 줄에서 정합니다.</div>
+        </div>
+        <div class="ui-field">
+          <label class="ui-field__label" for="e-memo">메모 <span class="ui-field__opt">(선택)</span></label>
+          <textarea class="ui-input" id="e-memo" rows="3" maxlength="200" aria-describedby="e-memo-c"></textarea>
+          <div class="ui-field__count" id="e-memo-c">0 / 200</div>
+        </div>
+        <section class="ui-section" aria-labelledby="split-t">
+          <div class="ui-section__header">
+            <div class="ui-section__heading">
+              <div class="ui-section__titleline"><h3 class="ui-section__title" id="split-t">나누기</h3></div>
+              <p class="ui-section__desc" id="split-desc">한 번에 결제한 돈을 여러 분류로 나눕니다. 나눈 금액의 합은 결제 금액과 같아야 합니다.</p>
+            </div>
+            <div class="ui-section__actions"><button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="split-toggle">나누기</button></div>
+          </div>
+          <!-- ui-stack 은 hidden 속성을 이기므로(README 결함 표) 숨김은 바깥 div 가 맡는다 -->
+          <div id="split-box" hidden><div class="ui-stack ui-stack--12">
+            <div class="app-split" data-split="0">
+              <div class="ui-field"><label class="ui-field__label" for="sp0-cat">분류 1</label><div class="ui-select-wrap"><select class="ui-select" id="sp0-cat"></select><i class="ui-icon" data-icon="caret-down"></i></div></div>
+              <div class="ui-field"><label class="ui-field__label" for="sp0-amt">금액 1</label><div class="ui-number-input" data-ui="number-input" data-min="0" data-step="100" data-unit="원" id="sp0-root"><input class="ui-number-input__input" id="sp0-amt" type="text"></div></div>
+              <span></span>
+            </div>
+            <div class="app-split" data-split="1">
+              <div class="ui-field"><label class="ui-field__label" for="sp1-cat">분류 2</label><div class="ui-select-wrap"><select class="ui-select" id="sp1-cat"></select><i class="ui-icon" data-icon="caret-down"></i></div></div>
+              <div class="ui-field"><label class="ui-field__label" for="sp1-amt">금액 2</label><div class="ui-number-input" data-ui="number-input" data-min="0" data-step="100" data-unit="원" id="sp1-root"><input class="ui-number-input__input" id="sp1-amt" type="text"></div></div>
+              <span></span>
+            </div>
+            <div class="app-split" data-split="2" hidden>
+              <div class="ui-field"><label class="ui-field__label" for="sp2-cat">분류 3</label><div class="ui-select-wrap"><select class="ui-select" id="sp2-cat"></select><i class="ui-icon" data-icon="caret-down"></i></div></div>
+              <div class="ui-field"><label class="ui-field__label" for="sp2-amt">금액 3</label><div class="ui-number-input" data-ui="number-input" data-min="0" data-step="100" data-unit="원" id="sp2-root"><input class="ui-number-input__input" id="sp2-amt" type="text"></div></div>
+              <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" id="split-remove" aria-label="셋째 줄 지우기"><i class="ui-icon" data-icon="trash"></i></button>
+            </div>
+            <div><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" id="split-add"><i class="ui-icon" data-icon="plus"></i>줄 더하기</button></div>
+            <p class="ui-text" id="split-left" role="status"></p>
+          </div></div>
+        </section>
+      </div>
+    </div>
+    <div class="ui-drawer__foot">
+      <button type="button" class="ui-btn ui-btn--secondary" data-ui-close>취소</button>
+      <button type="submit" class="ui-btn ui-btn--primary">저장</button>
+    </div>
+  </form>
+</div>
+
+<!-- 거래 추가 -->
+<div class="ui-overlay ui-overlay--sheet" id="add" data-ui="dialog" hidden>
+  <form class="ui-dialog" role="dialog" aria-modal="true" aria-labelledby="add-t" id="add-form" data-ui="field-validate" novalidate>
+    <div class="ui-dialog__head">
+      <h2 class="ui-dialog__title" id="add-t">거래 추가</h2>
+      <button type="button" class="ui-dialog__close" aria-label="닫기" data-ui-close><i class="ui-icon" data-icon="x"></i></button>
+    </div>
+    <div class="ui-dialog__body">
+      <div class="ui-stack ui-stack--16">
+        <div class="ui-segmented" data-ui="segmented" role="radiogroup" aria-label="거래 종류" id="a-kind">
+          <span class="ui-segmented__thumb" aria-hidden="true"></span>
+          <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="a-kind" value="expense" checked><span>지출</span></label>
+          <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="a-kind" value="income"><span>수입</span></label>
+        </div>
+        <div class="ui-field ui-date-input" data-ui="date-input" data-name="date" id="a-date-root" data-quick="today,yesterday">
+          <label class="ui-field__label" for="a-date">날짜</label>
+          <input class="ui-input" id="a-date" placeholder="YYYY-MM-DD" required data-error-missing="날짜를 입력해 주세요.">
+        </div>
+        <div class="ui-field">
+          <label class="ui-field__label" for="a-name">내용</label>
+          <input class="ui-input" id="a-name" required maxlength="60" placeholder="예: 동네 마트" data-error-missing="내용을 입력해 주세요. 가게 이름이나 무엇에 썼는지 적습니다.">
+        </div>
+        <div class="ui-field">
+          <label class="ui-field__label" for="a-amt">금액</label>
+          <div class="ui-number-input" data-ui="number-input" data-min="1" data-max="1000000000" data-step="1000" data-unit="원" id="a-amt-root" data-range-error="1원 이상 10억 원 이하로 입력해 주세요.">
+            <input class="ui-number-input__input" id="a-amt" type="text" required aria-describedby="a-amt-help" data-error-missing="금액을 입력해 주세요.">
+          </div>
+          <div class="ui-field__help" id="a-amt-help">1원부터 10억 원까지 적습니다. 환불은 거래를 고칠 때 넣습니다.</div>
+        </div>
+        <div class="ui-form-layout__row">
+          <div class="ui-field">
+            <label class="ui-field__label" for="a-cat">분류</label>
+            <div class="ui-select-wrap"><select class="ui-select" id="a-cat"></select><i class="ui-icon" data-icon="caret-down"></i></div>
+          </div>
+          <div class="ui-field">
+            <label class="ui-field__label" for="a-pay">결제 수단</label>
+            <div class="ui-select-wrap"><select class="ui-select" id="a-pay"></select><i class="ui-icon" data-icon="caret-down"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ui-dialog__foot">
+      <button type="button" class="ui-btn ui-btn--secondary" data-ui-close>취소</button>
+      <button type="submit" class="ui-btn ui-btn--primary">추가</button>
+    </div>
+  </form>
+</div>
+
+<!-- 고른 거래 분류 바꾸기 -->
+<div class="ui-overlay ui-overlay--sheet" id="recat" data-ui="dialog" hidden>
+  <form class="ui-dialog" role="dialog" aria-modal="true" aria-labelledby="recat-t" aria-describedby="recat-d" id="recat-form">
+    <div class="ui-dialog__head">
+      <h2 class="ui-dialog__title" id="recat-t">분류 바꾸기</h2>
+      <button type="button" class="ui-dialog__close" aria-label="닫기" data-ui-close><i class="ui-icon" data-icon="x"></i></button>
+    </div>
+    <div class="ui-dialog__body">
+      <div class="ui-stack ui-stack--16">
+        <p class="ui-text" id="recat-d"></p>
+        <div class="ui-field">
+          <label class="ui-field__label" for="recat-cat">새 분류</label>
+          <div class="ui-select-wrap"><select class="ui-select" id="recat-cat"></select><i class="ui-icon" data-icon="caret-down"></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="ui-dialog__foot">
+      <button type="button" class="ui-btn ui-btn--secondary" data-ui-close>취소</button>
+      <button type="submit" class="ui-btn ui-btn--primary" id="recat-go">분류 바꾸기</button>
+    </div>
+  </form>
+</div>
+
+<script src="assets/shell.js"></script>
+<script src="../../../components/bundle.js"></script>
+<script src="../shared/lib/faker-ko-10.6.0.min.js"></script>
+<script src="../shared/images.js"></script>
+<script src="assets/data/catalog.js"></script>
+<script src="assets/data/generate.js"></script>
+<script src="assets/app.js"></script>
+<script>
+App.boot((data, view, m) => {
+  const F = Armatura.format, H = FinanceData.helpers, C = FinanceCatalog, esc = App.esc, NOW = data.NOW;
+  let txs = data.transactions.slice();
+  const catsOf = kind => C.CATEGORIES.filter(c => c.kind === kind).map(c => c.name);
+  const KIND_LABEL = { expense: "지출", income: "수입", saving: "저축", transfer: "이체" };
+  const today = H.isoDay(NOW);
+
+  document.getElementById("open-add").addEventListener("click", openAdd);
+
+  if (!txs.length) {
+    view.innerHTML = App.emptyState({ icon: "receipt", title: "아직 적은 거래가 없습니다", text: "거래를 추가하면 날짜순으로 쌓이고, 분류와 기간으로 거를 수 있습니다.",
+      action: '<button type="button" class="ui-btn ui-btn--primary" id="empty-add"><i class="ui-icon" data-icon="plus"></i>첫 거래 추가</button>' });
+    document.getElementById("empty-add").addEventListener("click", openAdd);
+    setupAdd();
+    if (App.params.get("add")) openAdd();
+    return;
+  }
+
+  /* 거르기 상태: 기간·분류·종류. 검색은 데이터 표가 맡는다 */
+  const wantCats = (App.params.get("cat") || "").split(",").filter(c => H.KIND[c]);
+  const filter = {
+    from: App.params.get("from") || H.isoDay(m.prevStart + 12 * H.HOUR),
+    to: App.params.get("to") || today,
+    cats: wantCats,
+    kind: "all"
+  };
+
+  function inFilter(t) {
+    const day = H.isoDay(t.ts);
+    if (filter.from && day < filter.from) return false;
+    if (filter.to && day > filter.to) return false;
+    if (filter.kind !== "all" && (filter.kind === "other" ? (t.kind !== "saving" && t.kind !== "transfer") : t.kind !== filter.kind)) return false;
+    if (filter.cats.length) {
+      const names = t.splits ? t.splits.map(s => s.cat) : [t.cat];
+      if (!names.some(n => filter.cats.includes(n))) return false;
+    }
+    return true;
+  }
+
+  function row(t) {
+    const sub = t.fx ? `${F.currency(t.fx.amount, t.fx.currency)} · 환율 ${F.number(t.fx.rate, { decimals: 2 })}원` : t.memo;
+    return `<tr data-key="${t.id}"><td class="ui-table__select">${App.check(`${t.name} 고르기`)}</td><td data-col="at" data-value="${t.ts}"><span class="ui-table__nowrap">${F.date(t.ts, "short")}</span><span class="ui-table__sub">${F.date(t.ts, "time")}</span></td><td data-col="name" data-value="${esc(`${t.name} ${t.memo}`)}"><span class="ui-table__primary ui-table__truncate">${esc(t.name)}</span>${sub ? `<span class="ui-table__sub ui-table__truncate">${esc(sub)}</span>` : ""}</td><td data-col="cat" data-value="${esc(t.splits ? t.splits.map(s => s.cat).join(" ") : t.cat)}"><span class="ui-tag-group">${t.splits ? t.splits.map(s => App.tag(s.cat)).join("") : App.tag(t.cat)}</span></td><td data-col="pay" data-value="${esc(t.pay)}"><span class="ui-table__nowrap">${esc(t.pay)}</span></td><td class="ui-table__num" data-col="amount" data-value="${t.flow}"><span class="ui-table__nowrap">${App.signed(t.flow)}</span><span class="ui-table__sub">${App.flowWord(t)}</span></td></tr>`;
+  }
+
+  const allCats = C.CATEGORIES.map(c => ({
+    value: c.name,
+    label: c.name,
+    meta: KIND_LABEL[c.kind]
+  }));
+  let counts = { all: 0, expense: 0, income: 0, other: 0 };
+
+  view.innerHTML =
+    `<div class="ui-stack ui-stack--16"><div class="app-filters"><div class="ui-field ui-date-range-input" data-ui="date-range-input" id="range" data-name-start="from" data-name-end="to" data-start="${filter.from}" data-end="${filter.to}" data-max="${today}" data-min="2026-01-01"><span class="ui-field__label">기간</span><div class="ui-field__help">2026년 1월 1일부터 오늘까지 볼 수 있습니다.</div></div><div class="ui-field"><label class="ui-field__label" for="f-cat">분류</label><div class="ui-multi-select" data-ui="multi-select" data-name="cat" data-max-visible="3" id="f-cat-root"><div class="ui-multi-select__control"><div class="ui-multi-select__tags"><input class="ui-multi-select__input" id="f-cat" type="text" placeholder="모든 분류" aria-describedby="f-cat-help"></div></div></div><div class="ui-field__help" id="f-cat-help">여럿 고르면 그중 하나에 든 거래를 봅니다.</div></div></div><div class="ui-segmented" data-ui="segmented" role="radiogroup" aria-label="거래 종류" id="kinds"><span class="ui-segmented__thumb" aria-hidden="true"></span>${[["all", "전체"], ["expense", "지출"], ["income", "수입"], ["other", "저축·이체"]].map(k => `<label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="kind" value="${k[0]}"${k[0] === filter.kind ? " checked" : ""}><span>${k[1]} <span data-kind-count="${k[0]}"></span></span></label>`).join("")}</div><p class="ui-text ui-text--sm" id="sum" role="status" aria-live="polite"></p><div class="ui-datatable" id="txs" data-ui="datatable" data-size="50" data-row-open><div class="ui-datatable__head"><div class="ui-datatable__toolbar"><div class="ui-input-wrap ui-datatable__search"><i class="ui-icon" data-icon="magnifying-glass"></i><input class="ui-input ui-input--sm" type="search" data-dt="search" placeholder="내용·메모·결제 수단으로 찾기" aria-label="거래 검색"></div></div><div class="ui-datatable__bulk" role="group" aria-label="고른 거래 일괄 동작"><span class="ui-datatable__count"><span data-dt="count">0</span>건 고름</span><div class="ui-datatable__bulk-actions"><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-action="recat">분류 바꾸기</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-action="export">CSV로 받기</button></div><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-datatable__bulk-end" data-dt="clear">고르기 해제</button></div></div><div class="ui-table-wrap ui-table-wrap--scroll" style="--_max: 64vh"><table class="ui-table"><caption class="ui-sr-only">거래 목록</caption><thead><tr><th scope="col" class="ui-table__select">${App.check("이 쪽의 거래 모두 고르기")}</th><th scope="col" data-col="at" data-type="date" aria-sort="descending">날짜</th><th scope="col" data-col="name" data-type="text" aria-sort="none">내용</th><th scope="col" data-col="cat" data-type="text" aria-sort="none">분류</th><th scope="col" data-col="pay" data-type="text" aria-sort="none">결제 수단</th><th scope="col" class="ui-table__num" data-col="amount" data-type="number" aria-sort="none">금액</th></tr></thead><tbody></tbody></table></div><div class="ui-datatable__foot"><span class="ui-datatable__range" data-dt="range"></span><div class="ui-datatable__foot-end"><label class="ui-datatable__size">쪽당 <span class="ui-select-wrap"><select class="ui-select ui-select--sm" data-dt="size" aria-label="쪽당 개수"><option value="20">20개</option><option value="50" selected>50개</option><option value="100">100개</option></select><i class="ui-icon" data-icon="caret-down"></i></span></label><nav class="ui-pagination" data-dt="pagination" aria-label="쪽 넘김"></nav></div></div><div class="ui-sr-only" role="status" aria-live="polite" data-dt="live"></div></div></div>`;
+
+  const table = document.getElementById("txs");
+  function byId(id) { for (let i = 0; i < txs.length; i++) if (txs[i].id === id) return txs[i]; return null; }
+
+  function refresh() {
+    const base = txs.filter(t => { const k = filter.kind; filter.kind = "all"; const ok = inFilter(t); filter.kind = k; return ok; });
+    counts = { all: base.length, expense: 0, income: 0, other: 0 };
+    base.forEach(t => { if (t.kind === "expense") counts.expense++; else if (t.kind === "income") counts.income++; else counts.other++; });
+    Object.keys(counts).forEach(k => { const el = document.querySelector(`[data-kind-count="${k}"]`); if (el) el.textContent = F.number(counts[k]); });
+    const list = txs.filter(inFilter);
+    const T = H.totals(list);
+    document.getElementById("sum").textContent = `${filter.from} ~ ${filter.to} · ${F.number(list.length)}건 · 지출 ${App.won(T.expense)} · 수입 ${App.won(T.income)}${T.saving ? ` · 저축 ${App.won(T.saving)}` : ""}`;
+    Armatura.datatable.setRows(table, list.map(row).join(""));
+  }
+
+  /* 컴포넌트가 행동을 붙인 뒤에 값을 넣는다 */
+  requestAnimationFrame(() => {
+    Armatura.multiSelect.setOptions("f-cat-root", allCats);
+    if (filter.cats.length) Armatura.multiSelect.setValue("f-cat-root", filter.cats);
+    refresh();
+    setupAdd();
+    const want = App.params.get("open");
+    const finders = {
+      split(t) { return t.splits; }, fx(t) { return t.fx; }, refund(t) { return t.kind === "expense" && t.flow > 0; },
+      zero(t) { return t.flow === 0; }, big(t) { return Math.abs(t.flow) >= 1e8; }, long(t) { return t.name.length > 30; }
+    };
+    if (want) { const t = finders[want] ? txs.filter(finders[want])[0] : byId(want); if (t) openEdit(t.id); }
+    if (want && App.params.get("split")) document.getElementById("split-toggle").click();
+    if (App.params.get("add")) openAdd();
+  });
+
+  document.getElementById("range").addEventListener("ui-date-range-input:change", e => {
+    if (!e.detail.start || !e.detail.end) return;
+    filter.from = e.detail.start; filter.to = e.detail.end; refresh();
+  });
+  document.getElementById("f-cat-root").addEventListener("ui-multi-select:change", e => { filter.cats = e.detail.values; refresh(); });
+  document.getElementById("kinds").addEventListener("ui-segmented:change", e => { filter.kind = e.detail.value; refresh(); });
+
+  /* ── 고치기 서랍 ── */
+  let current = null, splitOn = false, splitRows = 2;
+  const SPLITS = [0, 1, 2];
+  function catOptions(sel, kind, value) {
+    sel.innerHTML = catsOf(kind).map(c => `<option${c === value ? " selected" : ""}>${esc(c)}</option>`).join("");
+  }
+  function meta(k, v) { return `<div class="ui-metadata__item"><dt>${esc(k)}</dt><dd>${v}</dd></div>`; }
+  function openEdit(id) {
+    const t = byId(id);
+    if (!t) return;
+    current = t.id;
+    document.getElementById("edit-title").textContent = t.name;
+    document.getElementById("edit-meta").innerHTML =
+      meta("금액", `<span class="ui-table__nowrap">${App.signed(t.flow)}</span> ${App.flowWord(t)}`) +
+      (t.fx ? meta("외화", `${F.currency(t.fx.amount, t.fx.currency)} · 환율 ${F.number(t.fx.rate, { decimals: 2 })}원`) : "") +
+      meta("날짜", F.date(t.ts, "full")) + meta("결제 수단", esc(t.pay)) + meta("쓴 사람", esc(data.household.members[t.who] || "")) +
+      (t.fixed ? meta("반복", "매달 같은 날") : "");
+    document.getElementById("e-name").value = t.name;
+    const memo = document.getElementById("e-memo");
+    memo.value = t.memo || "";
+    document.getElementById("e-memo-c").textContent = `${memo.value.length} / 200`;
+    Armatura.combobox.setOptions("e-cat-root", catsOf(t.kind).map(c => ({
+      value: c,
+      label: c
+    })));
+    Armatura.combobox.setValue("e-cat-root", t.cat, t.cat);
+    /* 나누기는 나간 지출만 */
+    const can = t.kind === "expense" && t.flow < 0;
+    document.getElementById("split-toggle").hidden = !can;
+    document.getElementById("split-desc").textContent = can ? `한 번에 결제한 돈을 여러 분류로 나눕니다. 나눈 금액의 합은 ${App.won(-t.flow)}이어야 합니다.` : `나간 지출만 나눌 수 있습니다. 이 거래는 ${App.flowWord(t)}입니다.`;
+    setSplit(!!t.splits, t);
+    if (document.getElementById("edit").hidden) Armatura.drawer.open("edit");
+  }
+  function setSplit(on, t) {
+    splitOn = on;
+    const parts = t.splits || [{ cat: t.cat, amount: -t.flow }, { cat: catsOf("expense").filter(c => c !== t.cat)[0], amount: 0 }];
+    splitRows = Math.max(2, parts.length);
+    SPLITS.forEach(i => {
+      const p = parts[i] || { cat: "기타", amount: 0 };
+      catOptions(document.getElementById(`sp${i}-cat`), "expense", p.cat);
+      Armatura.numberInput.setValue(`sp${i}-root`, p.amount);
+    });
+    document.getElementById("split-box").hidden = !on;
+    document.getElementById("split-toggle").textContent = on ? "나누지 않기" : "나누기";
+    document.getElementById("e-cat").disabled = on;
+    Armatura.combobox.setValue("e-cat-root", t.cat, t.cat);
+    layoutSplit();
+  }
+  function layoutSplit() {
+    document.querySelector('[data-split="2"]').hidden = splitRows < 3;
+    document.getElementById("split-add").hidden = splitRows >= 3;
+    splitLeft();
+  }
+  function splitValues() {
+    return SPLITS.slice(0, splitRows).map(i => ({
+      cat: document.getElementById(`sp${i}-cat`).value,
+      amount: Armatura.numberInput.getValue(`sp${i}-root`) || 0
+    }));
+  }
+  function splitLeft() {
+    const t = byId(current);
+    if (!t) return 0;
+    const left = -t.flow - splitValues().reduce((s, p) => s + p.amount, 0);
+    document.getElementById("split-left").textContent = left === 0 ? "나눈 금액이 결제 금액과 같습니다." : left > 0 ? `${App.won(left)}이 남았습니다. 어느 줄에 더할지 정해 주세요.` : `${App.won(-left)}을 더 나눴습니다. 줄 금액을 줄여 주세요.`;
+    return left;
+  }
+  table.addEventListener("ui-datatable:open", e => { openEdit(e.detail.key); });
+  document.getElementById("split-toggle").addEventListener("click", () => { const t = byId(current); if (t) setSplit(!splitOn, Object.assign({}, t, splitOn ? { splits: null } : {})); });
+  document.getElementById("split-add").addEventListener("click", () => { splitRows = 3; layoutSplit(); document.getElementById("sp2-cat").focus(); });
+  document.getElementById("split-remove").addEventListener("click", () => { splitRows = 2; Armatura.numberInput.setValue("sp2-root", 0); layoutSplit(); document.getElementById("split-add").focus(); });
+  document.getElementById("split-box").addEventListener("ui-number-input:change", splitLeft);
+  document.getElementById("split-box").addEventListener("change", splitLeft);
+  document.getElementById("e-memo").addEventListener("input", e => { document.getElementById("e-memo-c").textContent = `${e.target.value.length} / 200`; });
+
+  document.getElementById("edit-form").addEventListener("submit", e => {
+    if (e.defaultPrevented) return;
+    e.preventDefault();
+    const t = byId(current);
+    const patch = { name: document.getElementById("e-name").value.trim(), memo: document.getElementById("e-memo").value.trim() };
+    if (splitOn) {
+      const parts = splitValues().filter(p => p.amount > 0);
+      if (splitLeft() !== 0 || parts.length < 2) {
+        Armatura.motion.replay(document.getElementById("split-left"), "ui-shake");
+        if (parts.length < 2) document.getElementById("split-left").textContent = "두 줄 이상에 금액을 넣어야 나눌 수 있습니다.";
+        return;
+      }
+      /* 같은 분류 줄은 합친다 */
+      let merged = [];
+      parts.forEach(p => { const same = merged.filter(x => x.cat === p.cat)[0]; if (same) merged = merged.map(x => x === same ? { cat: x.cat, amount: x.amount + p.amount } : x); else merged.push(p); });
+      patch.splits = merged.length > 1 ? merged : null;
+      patch.cat = merged[0].cat;
+    } else {
+      patch.splits = null;
+      patch.cat = Armatura.combobox.getValue("e-cat-root") || t.cat;
+    }
+    replace(Object.assign({}, t, patch));
+    Armatura.drawer.close("edit");
+    Armatura.toast.show({ tone: "success", title: "거래를 고쳤습니다", text: patch.splits ? `${patch.splits.length}개 분류로 나눴습니다.` : undefined, action: { label: "되돌리기", onClick() { replace(t); } } });
+  });
+  function replace(t) { txs = txs.map(x => x.id === t.id ? t : x); refresh(); }
+
+  /* ── 여러 건 분류 바꾸기 ── */
+  let recatKeys = [];
+  table.addEventListener("ui-datatable:bulk", e => {
+    const keys = e.detail.keys;
+    if (e.detail.action === "export") { download(keys.map(byId).filter(Boolean)); return; }
+    const ok = keys.map(byId).filter(t => t && t.kind === "expense" && !t.splits);
+    const skip = keys.length - ok.length;
+    if (!ok.length) { Armatura.toast.show({ tone: "warning", title: "분류를 바꿀 거래가 없습니다", text: `고른 ${keys.length}건이 모두 수입·저축·이체이거나 나눈 거래입니다.` }); return; }
+    recatKeys = ok.map(t => t.id);
+    catOptions(document.getElementById("recat-cat"), "expense", ok[0].cat);
+    document.getElementById("recat-d").textContent = `지출 ${ok.length}건의 분류를 바꿉니다.${skip ? ` 수입·저축·이체와 나눈 거래 ${skip}건은 건너뜁니다.` : ""}`;
+    Armatura.dialog.open("recat");
+  });
+  document.getElementById("recat-form").addEventListener("submit", e => {
+    e.preventDefault();
+    const cat = document.getElementById("recat-cat").value, before = txs;
+    txs = txs.map(t => recatKeys.includes(t.id) ? Object.assign({}, t, { cat }) : t);
+    refresh();
+    Armatura.dialog.close("recat");
+    const clear = table.querySelector('[data-dt="clear"]'); if (clear) clear.click();
+    Armatura.toast.show({ tone: "success", title: `${recatKeys.length}건의 분류를 바꿨습니다`, text: `새 분류: ${cat}`, action: { label: "되돌리기", onClick() { txs = before; refresh(); } } });
+  });
+
+  function download(list) {
+    const lines = [["날짜", "내용", "분류", "결제 수단", "금액(원)", "메모"].join(",")].concat(list.map(t => [F.date(t.ts, "full"), t.name, t.splits ? t.splits.map(s => `${s.cat} ${s.amount}`).join(" / ") : t.cat, t.pay, t.flow, t.memo].map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")));
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([`${lines.join("\n")}`], { type: "text/csv" }));
+    a.download = `살림-거래-${list.length}건.csv`;
+    document.body.appendChild(a); a.click(); a.remove();
+    Armatura.toast.show({ tone: "success", title: `${list.length}건을 CSV로 받았습니다` });
+  }
+
+  /* ── 거래 추가 ── */
+  let addReady = false;
+  function setupAdd() {
+    if (addReady) return;
+    addReady = true;
+    const kindBox = document.getElementById("a-kind");
+    function fillCats(kind) { catOptions(document.getElementById("a-cat"), kind, kind === "expense" ? "식비" : "급여"); }
+    document.getElementById("a-pay").innerHTML = C.PAYMENTS.map(p => `<option>${p}</option>`).join("");
+    fillCats("expense");
+    kindBox.addEventListener("ui-segmented:change", e => { fillCats(e.detail.value); });
+    document.getElementById("add-form").addEventListener("submit", e => {
+      const amtRoot = document.getElementById("a-amt-root"), amt = Armatura.numberInput.getValue(amtRoot);
+      /* NumberInput 의 범위 오류는 field-validate 가 모르므로 여기서 막는다 */
+      if (amt != null && (amt < 1 || amt > 1e9)) {
+        const firstBad = !e.defaultPrevented;
+        e.preventDefault();
+        const input = document.getElementById("a-amt");
+        input.setAttribute("aria-invalid", "true");
+        const box = amtRoot.closest(".ui-field").querySelector(".ui-field__error");
+        if (box) { box.querySelector("span").textContent = amtRoot.getAttribute("data-range-error"); box.hidden = false; }
+        Armatura.motion.replay(amtRoot, "ui-shake");
+        if (firstBad) input.focus();
+      }
+      if (e.defaultPrevented) return;
+      e.preventDefault();
+      const kind = (kindBox.querySelector("input:checked") || {}).value || "expense";
+      const day = document.querySelector('#a-date-root input[type="hidden"]');
+      const iso = (day && day.value) || today;
+      const ts = Date.parse(`${iso}T12:00:00+09:00`);
+      const t = { id: `N${String(txs.length + 1)}`, ts: Math.min(ts, NOW), kind, cat: document.getElementById("a-cat").value, name: document.getElementById("a-name").value.trim(),
+        pay: document.getElementById("a-pay").value, flow: kind === "income" ? amt : -amt, memo: "", splits: null, fx: null, fixed: false, who: 0 };
+      txs = [t].concat(txs);
+      Armatura.dialog.close("add");
+      if (document.getElementById("txs")) {
+        if (filter.to < H.isoDay(t.ts)) filter.to = H.isoDay(t.ts);
+        refresh();
+      }
+      Armatura.toast.show({ tone: "success", title: "거래를 추가했습니다", text: `${t.name} ${App.signed(t.flow)}` });
+      e.target.reset();
+      Armatura.numberInput.setValue(amtRoot, null);
+    });
+  }
+  function openAdd() {
+    setupAdd();
+    const dateRoot = document.getElementById("a-date-root");
+    const di = Armatura.dateInput && Armatura.dateInput.get(dateRoot);
+    if (di) { di.setOptions({ max: today, min: "2026-01-01" }); di.setValue(today); }
+    Armatura.dialog.open("add");
+    if (App.params.get("invalid")) {
+      Armatura.numberInput.setValue("a-amt-root", 0);
+      document.getElementById("add-form").requestSubmit();
+    }
+  }
+}, { errorTitle: "거래 내역을 불러오지 못했습니다" });
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+{
+  "about": "잇다(가상의 일정 알림 라이브러리) 문서 사이트의 캡처 상태 목록. path 는 docs/ 폴더 기준이다. 상태는 주소의 질의 문자열로 연다(README 「주소로 여는 상태」).",
+  "pages": [
+    {
+      "name": "docs-index",
+      "path": "index.html",
+      "note": "시작하기: 설치 탭, 주의·팁 알림, 첫 예제, 다음 쪽 카드"
+    },
+    {
+      "name": "docs-guide",
+      "path": "guide.html",
+      "note": "안내서: 코드 상자 여러 개, 표, 키 표시"
+    },
+    {
+      "name": "docs-guide-states",
+      "path": "guide.html#states",
+      "note": "상태도(Mermaid → Armatura 렌더), 좁은 폭에서 가로 스크롤, 영문 선 라벨이 대문자로 바뀌는 결함"
+    },
+    {
+      "name": "docs-guide-route",
+      "path": "guide.html#route",
+      "note": "손으로 배치한 구조도(Diagram). 390px에서는 그림 상자 안에서 가로로 스크롤한다"
+    },
+    {
+      "name": "docs-guide-longline",
+      "path": "guide.html#rule",
+      "note": "아주 긴 코드 한 줄(가로 스크롤), 짧은 인라인 코드가 줄 끝에서 쪼개지는 결함"
+    },
+    {
+      "name": "docs-api",
+      "path": "api.html#schedule-recurring",
+      "note": "긴 함수 이름, 긴 타입 이름이 든 매개변수 표, 새 기능 배지"
+    },
+    {
+      "name": "docs-api-deprecated",
+      "path": "api.html#set-quiet-hours",
+      "note": "「더 이상 쓰지 않음」 배지와 diff 코드"
+    },
+    {
+      "name": "docs-api-old-version",
+      "path": "api.html?v=2.4",
+      "note": "옛 버전 띠, 고른 버전에 없는 함수의 알림 상자"
+    },
+    {
+      "name": "docs-changelog",
+      "path": "changelog.html",
+      "note": "Timeline 버전 기록, 개발 중 버전, 호환 깨짐 배지"
+    },
+    {
+      "name": "docs-search-empty",
+      "path": "index.html?q=웹훅",
+      "note": "검색 팔레트, 결과 없음"
+    },
+    {
+      "name": "docs-nav-drawer",
+      "path": "api.html?nav=open",
+      "note": "문서 트리 서랍(좁은 폭에서 메뉴 단추가 여는 것), 긴 함수 이름이 서랍 밖으로 넘치는 결함"
+    },
+    {
+      "name": "docs-error",
+      "path": "index.html?scenario=error",
+      "note": "문서 불러오기 실패, 다시 시도 단추"
+    }
+  ]
+}

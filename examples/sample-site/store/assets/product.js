@@ -1,0 +1,169 @@
+/* 상품 상세(product.html?id=P02): 사진 여러 장, 옵션(품절 옵션은 못 고름), 각인 글자(P09), 포장, 수량,
+   장바구니 담기와 바로 주문, 배송 안내, 상세 정보 접기. */
+App.boot((data, view) => {
+  const esc = App.esc, won = App.won, F = Armatura.format;
+  const id = (App.params.get("id") || "P02").toUpperCase();
+  const p = data.empty ? null : App.find(data, id);
+
+  if (!p || p.hidden) {
+    document.title = "판매하지 않는 상품 — 소담 공방";
+    view.innerHTML = App.emptyState({ icon: "archive", title: p ? "지금은 판매하지 않는 상품입니다" : "상품을 찾지 못했습니다",
+      text: p ? `${p.name}은(는) 판매를 멈췄습니다. 다른 상품을 둘러봐 주세요.` : `주소의 상품 번호(${id})가 맞는지 확인해 주세요.`,
+      action: '<a class="ui-btn ui-btn--primary" href="index.html">전체 상품 보기</a>' });
+    return;
+  }
+  document.title = `${p.name} — 소담 공방`;
+  const cat = data.categories.filter(c => c.key === p.cat)[0];
+  const soldOut = p.state === "품절";
+  const pick = p.options.filter(o => o.stock !== 0)[0] || p.options[0];
+  const showOptions = p.multi;
+  const VIEWS = [{ key: "all", label: "전체" }, { key: "near", label: "가까이" }, { key: "top", label: "위에서" }];
+  const MARK = '<span class="ui-selectable-card__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>';
+
+  function stockText(o) {
+    if (o.stock === null) return `주문 제작 · ${p.made}일 걸립니다`;
+    if (o.stock === 0) return "품절 · 다시 굽는 날은 아직 정하지 않았습니다";
+    if (o.stock <= 3) return `남은 수량 ${o.stock}개`;
+    return "바로 출고";
+  }
+
+  const optionsHtml = showOptions ? `<fieldset class="ui-selectable-card-group"><legend>옵션</legend>${p.options.map(o => `<label class="ui-selectable-card"><input class="ui-selectable-card__input" type="radio" name="sku" value="${o.sku}"${o === pick ? " checked" : ""}${o.stock === 0 ? " disabled" : ""}><span class="ui-selectable-card__body"><span class="ui-selectable-card__head">${esc(o.label)}</span><span class="ui-selectable-card__price">${won(o.sale)}</span><span class="ui-selectable-card__desc">${esc(stockText(o))}</span></span>${MARK}</label>`).join("")}</fieldset>` : "";
+
+  const engraveHtml = p.engrave ? `<div class="ui-field"><label class="ui-field__label" for="engrave">새길 글자</label><input class="ui-input" id="engrave" type="text" maxlength="${p.engrave}" autocomplete="off" placeholder="예: 우리 집 첫 머그" aria-describedby="engrave-help engrave-count"><div class="ui-field__help" id="engrave-help">한글·영문·숫자와 띄어쓰기로 ${p.engrave}자까지 새깁니다. 받은 글자 그대로 새기니 맞춤법을 한 번 더 봐 주세요.</div><div class="ui-field__count" id="engrave-count">0 / ${p.engrave}</div></div>` : "";
+
+  const wrapHtml = `<fieldset class="ui-choice-group"><legend>포장</legend>${data.wraps.map((w, i) => `<label class="ui-radio"><input type="radio" name="wrap" value="${w.key}"${i === 0 ? " checked" : ""}><span class="ui-radio__dot"></span><span class="ui-check__text"><span>${esc(w.label)}</span><span class="ui-check__desc">${esc(w.desc)}</span></span></label>`).join("")}</fieldset>`;
+
+  const maxQty = o => o.stock === null ? 5 : Math.max(1, Math.min(o.stock, 10));
+
+  const shipHtml = `<dl class="ui-metadata ui-metadata--horizontal">${meta("출고", esc(App.shipNote(data, p)))}${meta("배송비", `${won(data.shipping.fee)}. 상품 금액이 ${won(data.shipping.freeFrom)} 이상이면 무료입니다.`)}${meta("추가 배송비", `${data.regions.filter(r => r.extra).map(r => `${esc(r.sido === "제주특별자치도" ? "제주" : `도서산간(${r.sigungu.join("·")})`)} ${won(r.extra)}`).join(", ")}. 무료 배송이어도 붙습니다.`)}</dl>`;
+
+  const micro = p.micro ? "전자레인지와 식기세척기에 써도 됩니다." : "전자레인지와 식기세척기에 넣지 마세요.";
+  const accordion = `<div class="ui-accordion" data-ui="accordion">${acc("info", "상품 정보", `<dl class="ui-metadata ui-metadata--horizontal">${meta("흙", esc(p.clay))}${meta("크기", esc(p.size))}${meta("무게", esc(p.weight))}${meta("만든 곳", "소담 공방(예시)에서 손으로 빚고 1,250℃에서 두 번 굽습니다")}</dl>`, true)}${acc("care", "쓰는 법과 관리", `<p>${micro} 처음 쓰기 전에 쌀뜨물에 한 번 끓이면 물이 덜 뱁니다. 손으로 빚어 크기와 무늬가 사진과 조금씩 다릅니다.</p>`)}${acc("return", "교환과 반품", `<p>받은 날부터 7일 안에 신청합니다. 깨지거나 이가 나간 채 도착하면 사진을 보내 주세요. 새 상품을 보내고 왕복 배송비는 공방이 냅니다. 마음이 바뀐 반품은 왕복 배송비 ${won(data.shipping.fee * 2)}을 빼고 환불합니다.${p.engrave ? " 글자를 새긴 상품은 마음이 바뀐 반품을 받지 않습니다." : ""}</p>`)}</div>`;
+
+  view.innerHTML = `<div class="ui-stack ui-stack--24"><nav class="ui-breadcrumb" aria-label="경로"><ol class="ui-breadcrumb__list"><li class="ui-breadcrumb__item"><a class="ui-breadcrumb__link" href="index.html">전체 상품</a><span class="ui-breadcrumb__sep" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span></li>${cat ? `<li class="ui-breadcrumb__item"><a class="ui-breadcrumb__link" href="index.html?cat=${cat.key}">${esc(cat.label)}</a><span class="ui-breadcrumb__sep" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span></li>` : ""}<li class="ui-breadcrumb__item"><span class="ui-breadcrumb__current" aria-current="page">${esc(p.name)}</span></li></ol></nav><div class="ui-grid ui-grid--12 ui-grid--gap-32 ui-grid--top"><section class="ui-grid__span-7 app-gallery" aria-label="상품 사진"><div id="main-photo">${App.photo(p)}</div><div class="app-thumbs" role="group" aria-label="사진 고르기">${VIEWS.map((v, i) => `<button type="button" class="app-thumb" data-view="${v.key}" aria-pressed="${i === 0}" aria-label="사진 ${i + 1}: ${v.label}">${App.photo(p, { decorative: true, small: true, cls: `app-view-${v.key}` })}</button>`).join("")}</div></section><div class="ui-grid__span-5 app-buy"><div class="ui-stack ui-stack--12">${App.stateBadge(p.state) || p.saleRate ? `<div class="app-product__badges">${App.stateBadge(p.state)}${p.saleRate ? `<span class="ui-badge ui-badge--accent">겨울 할인 ${F.percent(p.saleRate)}</span>` : ""}</div>` : ""}<h1 class="ui-heading ui-heading--1">${esc(p.name)}</h1><p class="ui-heading ui-heading--2" id="price"></p><p class="ui-text ui-text--lg ui-text--muted">${esc(p.desc)}</p></div><form class="ui-stack ui-stack--24" id="buy" novalidate><div class="ui-stack ui-stack--24" id="buy-fields">${optionsHtml}${engraveHtml}${wrapHtml}${soldOut ? "" : `<div class="ui-field"><label class="ui-field__label" for="qty">수량</label><div class="ui-number-input" data-ui="number-input" data-min="1" data-max="${maxQty(pick)}" data-step="1" data-unit="개" id="qty-box"><input class="ui-number-input__input" id="qty" type="text" value="1" aria-describedby="qty-help"></div><div class="ui-field__help" id="qty-help"></div></div>`}<div class="app-total-line"><span class="ui-text ui-text--muted">합계</span><span class="ui-heading ui-heading--2 app-price" id="sum" aria-live="polite"></span></div></div>${soldOut
+          ? '<div class="ui-alert ui-alert--warning" role="status"><i class="ui-icon" data-icon="warning"></i><div class="ui-alert__body"><div class="ui-alert__title">모든 옵션이 품절입니다</div><div class="ui-alert__text">다시 굽는 날을 정하면 이 쪽에 적습니다.</div></div></div>' +
+            '<div class="app-buy__actions"><button type="button" class="ui-btn ui-btn--primary ui-btn--lg" disabled>품절</button></div>'
+          : '<div class="app-buy__actions"><button type="submit" class="ui-btn ui-btn--primary ui-btn--lg" data-act="cart">장바구니에 담기</button><button type="submit" class="ui-btn ui-btn--secondary ui-btn--lg" data-act="buy">바로 주문하기</button></div>' +
+            /* 휴대폰 폭에서는 옵션·수량 칸(#buy-fields)이 이 시트로 옮겨 온다 */
+            '<div class="ui-bottom-sheet" id="buy-sheet" data-ui="bottom-sheet" data-snap="full" hidden>' +
+              '<section class="ui-bottom-sheet__panel" aria-labelledby="buy-sheet-t">' +
+                '<button type="button" class="ui-bottom-sheet__grabber" aria-label="시트 높이 바꾸기"></button>' +
+                '<div class="ui-bottom-sheet__head"><h2 class="ui-bottom-sheet__title" id="buy-sheet-t">옵션과 수량 고르기</h2>' +
+                  '<button type="button" class="ui-bottom-sheet__close" aria-label="닫기" data-ui-close><i class="ui-icon" data-icon="x"></i></button></div>' +
+                '<div class="ui-bottom-sheet__body ui-stack ui-stack--24" id="buy-sheet-body">' +
+                  '<button type="submit" class="ui-btn ui-btn--primary ui-btn--lg app-sheet-go" id="buy-sheet-go"></button></div>' +
+              "</section></div>"}</form><section class="ui-section" aria-labelledby="ship-t"><div class="ui-section__header"><div class="ui-section__heading"><h2 class="ui-section__title" id="ship-t">배송 안내</h2></div></div>${shipHtml}</section></div></div><section class="ui-section ui-section--divided" aria-labelledby="detail-t"><div class="ui-section__header"><div class="ui-section__heading"><h2 class="ui-section__title" id="detail-t">자세한 정보</h2></div></div>${accordion}</section></div>`;
+
+  function meta(k, v) { return `<div class="ui-metadata__item"><dt>${k}</dt><dd>${v}</dd></div>`; }
+  function acc(key, title, body, open) {
+    return `<div class="ui-accordion__item"><h3 class="ui-accordion__heading"><button type="button" class="ui-accordion__trigger" id="ac-${key}-t" aria-expanded="${!!open}" aria-controls="ac-${key}-p"><span class="ui-accordion__title">${title}</span><i class="ui-icon ui-accordion__icon" data-icon="caret-down"></i></button></h3><div class="ui-accordion__panel" id="ac-${key}-p" aria-labelledby="ac-${key}-t"><div class="ui-accordion__inner"><div class="ui-accordion__content">${body}</div></div></div></div>`;
+  }
+
+  /* ── 사진 고르기 ── */
+  view.querySelectorAll(".app-thumb").forEach(b => {
+    b.addEventListener("click", () => {
+      const v = b.getAttribute("data-view");
+      view.querySelectorAll(".app-thumb").forEach(o => { o.setAttribute("aria-pressed", String(o === b)); });
+      document.getElementById("main-photo").innerHTML = App.photo(p, { cls: v === "all" ? "" : `app-view-${v}` });
+    });
+  });
+
+  /* ── 값과 합계 ── */
+  const form = document.getElementById("buy");
+  const qtyBox = document.getElementById("qty-box");
+  function current() {
+    const r = form.querySelector('input[name="sku"]:checked');
+    return r ? p.options.filter(o => o.sku === r.value)[0] : pick;
+  }
+  function wrap() { const k = form.querySelector('input[name="wrap"]:checked').value; return data.wraps.filter(w => w.key === k)[0]; }
+  function qty() { if (!qtyBox) return 1; const v = Armatura.numberInput.getValue(qtyBox); return v && v > 0 ? v : 1; }
+  function inCart(sku) { return App.readCart().filter(l => l.sku === sku).reduce((s, l) => s + l.qty, 0); }
+  function refresh() {
+    const o = current(), w = wrap();
+    document.getElementById("price").innerHTML = App.priceHtml(o);
+    if (qtyBox) {
+      const max = maxQty(o);
+      qtyBox.setAttribute("data-max", max);
+      Armatura.numberInput.refresh && Armatura.numberInput.refresh(qtyBox);
+      if (qty() > max) Armatura.numberInput.setValue(qtyBox, max);
+      const already = inCart(o.sku);
+      document.getElementById("qty-help").textContent = (o.stock === null ? "주문 제작이라 한 번에 5개까지 주문합니다." : `한 번에 ${max}개까지 담을 수 있습니다.`) + (already ? ` 장바구니에 이미 ${already}개 있습니다.` : "");
+    }
+    const unit = o.sale + w.price, unitOrig = o.price + w.price, n = qty();
+    document.getElementById("sum").innerHTML = `${unitOrig > unit ? `<del class="app-price__was">${won(unitOrig * n)}</del> ` : ""}<span class="app-price__now">${won(unit * n)}</span>`;
+  }
+  form.addEventListener("change", refresh);
+  if (qtyBox) qtyBox.addEventListener("ui-number-input:change", refresh);
+
+  const engrave = document.getElementById("engrave");
+  function engraveError(msg) {
+    const field = engrave.closest(".ui-field");
+    let err = field.querySelector(".ui-field__error");
+    if (!msg) { engrave.removeAttribute("aria-invalid"); if (err) err.remove(); engrave.setAttribute("aria-describedby", "engrave-help engrave-count"); return true; }
+    if (!err) { err = document.createElement("div"); err.className = "ui-field__error"; err.id = "engrave-err"; engrave.insertAdjacentElement("afterend", err); }
+    err.innerHTML = `<i class="ui-icon" data-icon="warning-circle"></i><span>${esc(msg)}</span>`;
+    engrave.setAttribute("aria-invalid", "true");
+    engrave.setAttribute("aria-describedby", "engrave-err engrave-help engrave-count");
+    Armatura.motion.replay(engrave, "ui-shake");
+    engrave.focus();
+    return false;
+  }
+  function checkEngrave() {
+    if (!engrave) return true;
+    const v = engrave.value.trim();
+    if (!v) return engraveError("새길 글자를 입력해 주세요.");
+    if (!/^[가-힣a-zA-Z0-9 ]+$/.test(v)) return engraveError("한글·영문·숫자와 띄어쓰기만 새길 수 있습니다. 문장 부호와 그림 글자를 빼 주세요.");
+    return engraveError("");
+  }
+  if (engrave) engrave.addEventListener("input", () => {
+    document.getElementById("engrave-count").textContent = `${engrave.value.length} / ${p.engrave}`;
+    if (engrave.getAttribute("aria-invalid")) checkEngrave();
+  });
+
+  let lastAct = "cart";
+  const ACT_LABEL = { cart: "장바구니에 담기", buy: "바로 주문하기" };
+  const sheet = document.getElementById("buy-sheet");
+  const fields = document.getElementById("buy-fields");
+  const narrow = window.matchMedia("(max-width: 767.98px)");
+  const actBtns = form.querySelectorAll(".app-buy__actions [data-act]");
+  /* 휴대폰 폭: 옵션·수량 칸을 시트 안으로 옮기고, 쪽의 두 단추는 시트를 여는 단추가 된다. 넓은 폭: 쪽 안에서 고른다 */
+  function layout() {
+    if (!sheet) return;
+    const go = document.getElementById("buy-sheet-go");
+    if (narrow.matches) {
+      document.getElementById("buy-sheet-body").insertBefore(fields, go);
+    } else {
+      Armatura.bottomSheet.close(sheet);
+      form.insertBefore(fields, form.querySelector(".app-buy__actions"));
+    }
+    actBtns.forEach(b => { b.type = narrow.matches ? "button" : "submit"; });
+  }
+  actBtns.forEach(b => {
+    b.addEventListener("click", () => {
+      lastAct = b.getAttribute("data-act");
+      if (!sheet || !narrow.matches) return;
+      document.getElementById("buy-sheet-go").textContent = ACT_LABEL[lastAct];
+      Armatura.bottomSheet.open(sheet);
+    });
+  });
+  if (narrow.addEventListener) narrow.addEventListener("change", layout);
+  layout();
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    if (!checkEngrave()) return;
+    const o = current(), n = qty();
+    if (o.stock !== null && inCart(o.sku) + n > o.stock) {
+      Armatura.toast.show({ tone: "warning", title: `남은 수량은 ${o.stock}개입니다`, text: `장바구니에 이미 ${inCart(o.sku)}개가 있어 더 담지 못했습니다.` });
+      return;
+    }
+    App.addLine({ id: p.id, sku: o.sku, qty: n, wrap: wrap().key, engraving: engrave ? engrave.value.trim() : undefined });
+    refresh();
+    if (sheet) Armatura.bottomSheet.close(sheet);
+    if (lastAct === "buy") { App.go("checkout.html"); return; }
+    Armatura.toast.show({ tone: "success", title: "장바구니에 담았습니다",
+      text: `${p.name + (p.multi ? ` · ${o.label}` : "")} ${n}개. 장바구니에는 모두 ${App.cartQty()}개가 있습니다.`,
+      action: { label: "장바구니 보기", onClick() { App.go("cart.html"); } } });
+  });
+
+  refresh();
+});

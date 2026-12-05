@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ko" data-ui-now="2026-12-04T14:00:00+09:00">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>글 — 느린 기록</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="../../../tokens.css">
+<link rel="stylesheet" href="../../../components/bundle.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body class="ui-root" data-page="index">
+<div data-shell="top"></div>
+<main class="ui-container app-main" id="main">
+  <div id="view">
+    <div class="ui-stack ui-stack--24" aria-hidden="true">
+      <span class="ui-skeleton ui-skeleton--title"></span>
+      <span class="ui-skeleton ui-skeleton--block"></span>
+      <span class="ui-skeleton ui-skeleton--text"></span>
+      <span class="ui-skeleton ui-skeleton--text"></span>
+    </div>
+    <span class="ui-sr-only">불러오는 중</span>
+  </div>
+</main>
+<footer class="app-footer" data-shell="foot"></footer>
+
+<script src="assets/shell.js"></script>
+<script src="../../../components/bundle.js"></script>
+<script src="../shared/lib/faker-ko-10.6.0.min.js"></script>
+<script src="../shared/images.js"></script>
+<script src="assets/data/posts.js"></script>
+<script src="assets/data/comments.js"></script>
+<script src="assets/data/generate.js"></script>
+<script src="assets/app.js"></script>
+<script>
+App.boot((data, view) => {
+  const F = Armatura.format, esc = App.esc, P = App.params;
+  const PAGE_SIZE = 8;
+  const state = { q: P.get("q") || "", tag: P.get("tag") || "", page: Math.max(1, parseInt(P.get("page"), 10) || 1) };
+  const posts = data.posts;
+
+  /* 글 0편 */
+  if (!posts.length) {
+    view.innerHTML = `<div class="ui-stack ui-stack--32"><div class="ui-heading-group"><h1 class="ui-heading ui-heading--1">아직 올린 글이 없습니다</h1><p class="ui-heading__desc">${esc(data.author.name)}의 블로그 「${esc(data.blog.name)}」입니다. 글쓴이와 글은 모두 예시 데이터입니다.</p></div><div class="app-state">${App.emptyState({ icon: "file-text", title: "첫 글을 준비하고 있습니다", text: "한 달에 한 편씩 올립니다. 새 글이 올라오면 메일로 받아 볼 수 있습니다.",
+    action: '<a class="ui-btn ui-btn--primary" href="about.html#subscribe">새 글 메일로 받기</a>' })}</div></div>`;
+    return;
+  }
+
+  const featured = posts.filter(p => p.featured)[0] || posts[0];
+  const topTags = data.tags.slice(0, 6).map(t => t.name);
+  if (state.tag && !topTags.includes(state.tag)) topTags.push(state.tag);
+
+  view.innerHTML =
+    `<div class="ui-stack ui-stack--32"><div class="ui-heading-group"><h1 class="ui-heading ui-heading--1">${esc(data.blog.desc)}</h1><p class="ui-heading__desc">글 ${F.number(posts.length)}편 · 마지막 글 ${App.day(posts[0].ts)}. 글쓴이와 글, 댓글은 모두 예시 데이터입니다.</p></div><div class="ui-grid ui-grid--12 ui-grid--gap-32 ui-grid--top"><div class="ui-grid__span-8 ui-stack ui-stack--32"><div id="featured"></div><section class="ui-section" aria-labelledby="t-list"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h2 class="ui-section__title" id="t-list">최신 글</h2><span class="ui-section__count" id="count"></span></div><p class="ui-section__desc" id="list-desc"></p></div><div class="ui-section__actions" id="list-actions"></div></div><div class="ui-stack ui-stack--24"><div class="ui-stack ui-stack--16"><form class="ui-field" role="search" id="search-form"><label class="ui-field__label" for="q">글 찾기</label><div class="ui-input-wrap"><i class="ui-icon" data-icon="magnifying-glass" aria-hidden="true"></i><input class="ui-input" id="q" type="search" placeholder="제목·요약·태그로 찾기" autocomplete="off" value="${esc(state.q)}"></div></form><div class="ui-tag-group" role="group" aria-labelledby="t-filter"><span class="ui-sr-only" id="t-filter">태그로 거르기(하나만 고릅니다)</span><button type="button" class="ui-tag ui-tag--filter" data-tag="" aria-pressed="false">전체</button>${topTags.map(t => `<button type="button" class="ui-tag ui-tag--filter" data-tag="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join("")}</div></div><div id="list" aria-live="polite"></div><div id="pager-box"><nav class="ui-pagination" id="pager" aria-label="글 목록 쪽 넘김"></nav></div></div></section></div><aside class="ui-grid__span-4 ui-stack ui-stack--32 app-aside" aria-label="글쓴이와 태그"><section class="ui-section" aria-labelledby="t-author"><div class="ui-section__header"><div class="ui-section__heading"><h2 class="ui-section__title" id="t-author">글쓴이</h2></div></div><div class="ui-stack ui-stack--12"><div class="ui-cluster ui-cluster--12">${App.avatar(data.author.name, { size: "lg", decorative: true, key: 0 })}<div><p class="ui-text ui-text--strong">${esc(data.author.name)}</p><p class="ui-text ui-text--sm ui-text--muted">${esc(data.author.role)}</p></div></div><p class="ui-text ui-text--muted">${esc(data.author.intro)}</p><p class="ui-text"><a class="ui-link" href="about.html">소개와 구독</a></p></div></section><section class="ui-section" aria-labelledby="t-tags"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h2 class="ui-section__title" id="t-tags">태그</h2><span class="ui-section__count">${data.tags.length}</span></div><p class="ui-section__desc">눌러서 그 태그의 글만 봅니다. 숫자는 글 수입니다.</p></div></div><div class="ui-tag-group" role="group" aria-labelledby="t-tags">${data.tags.map(t => `<button type="button" class="ui-tag ui-tag--filter" data-tag="${esc(t.name)}" aria-pressed="false">${esc(t.name)} <span class="app-tag-count">${t.count}</span></button>`).join("")}</div></section></aside></div></div>`;
+
+  const listEl = document.getElementById("list");
+
+  function norm(s) { return String(s).toLowerCase().replace(/\s+/g, ""); }
+  function mark(text) {
+    const safe = esc(text);
+    if (!state.q.trim()) return safe;
+    const q = esc(state.q.trim()).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return safe.replace(new RegExp(q, "gi"), m => `<mark class="ui-mark">${m}</mark>`);
+  }
+  function matches(p) {
+    if (state.tag && !p.tags.includes(state.tag)) return false;
+    const q = norm(state.q);
+    if (!q) return true;
+    return norm(`${p.title} ${p.excerpt} ${p.tags.join(" ")}`).includes(q);
+  }
+  function filtering() { return !!(state.q.trim() || state.tag); }
+
+  function entry(p) {
+    return `<article class="app-entry" aria-labelledby="e-${p.id}"><h3 class="ui-heading ui-heading--2 app-entry__title" id="e-${p.id}"><a class="app-entry__link" href="post.html?id=${encodeURIComponent(p.id)}">${mark(p.title)}</a></h3><p class="ui-text ui-text--lg ui-text--muted ui-text--clamp-2">${mark(p.excerpt)}</p><div class="ui-cluster ui-cluster--12">${App.meta(p)}${App.tags(p.tags)}</div></article>`;
+  }
+
+  function paintFeatured() {
+    const box = document.getElementById("featured");
+    if (filtering() || state.page > 1) { box.innerHTML = ""; box.hidden = true; return; }
+    box.hidden = false;
+    box.innerHTML = `<a class="ui-card ui-card--interactive app-featured" href="post.html?id=${encodeURIComponent(featured.id)}">${App.picture("covers", featured.id, "21-9", "대표 글 표지 사진 자리")}<div class="ui-stack ui-stack--12"><h2 class="ui-heading ui-heading--1">${esc(featured.title)}</h2>${featured.subtitle ? `<p class="ui-text ui-text--lg ui-text--muted">${esc(featured.subtitle)}</p>` : ""}<p class="ui-text ui-text--lg">${esc(featured.excerpt)}</p><div class="ui-cluster ui-cluster--12">${App.meta(featured)}${App.tags(featured.tags)}</div></div></a>`;
+  }
+
+  function paint() {
+    let list = posts.filter(matches);
+    if (!filtering()) list = list.filter(p => p !== featured);
+    const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+    if (state.page > pages) state.page = pages;
+    const slice = list.slice((state.page - 1) * PAGE_SIZE, state.page * PAGE_SIZE);
+
+    document.querySelectorAll("[data-tag]").forEach(b => { b.setAttribute("aria-pressed", b.getAttribute("data-tag") === state.tag ? "true" : "false"); });
+    document.getElementById("t-list").textContent = state.q.trim() ? "검색 결과" : state.tag ? `「${state.tag}」 태그 글` : "최신 글";
+    document.getElementById("count").textContent = F.number(list.length);
+    const desc = [];
+    if (state.q.trim()) desc.push(`「${state.q.trim()}」로 찾았습니다`);
+    if (state.tag && state.q.trim()) desc.push(`「${state.tag}」 태그 안에서`);
+    if (!filtering()) desc.push(`대표 글을 뺀 ${F.number(list.length)}편을 새 글부터 놓았습니다`);
+    document.getElementById("list-desc").textContent = desc.join(", ") + (desc.length ? "." : "");
+    document.getElementById("list-actions").innerHTML = filtering() ? '<button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="clear">거르기 풀기</button>' : "";
+    const clear = document.getElementById("clear");
+    if (clear) clear.addEventListener("click", () => { state.q = ""; state.tag = ""; state.page = 1; document.getElementById("q").value = ""; sync(); });
+
+    paintFeatured();
+    if (!list.length) {
+      listEl.innerHTML = App.emptyState({ icon: "magnifying-glass", title: state.q.trim() ? `「${state.q.trim()}」에 맞는 글이 없습니다` : "이 태그의 글이 없습니다",
+        text: "제목·요약·태그에서 찾았습니다. 다른 낱말로 찾거나 태그 거르기를 풀어 보세요.",
+        action: '<button type="button" class="ui-btn ui-btn--secondary" id="clear2">검색어 지우기</button>' });
+      document.getElementById("clear2").addEventListener("click", () => { state.q = ""; document.getElementById("q").value = ""; state.page = 1; sync(); document.getElementById("q").focus(); });
+    } else {
+      listEl.innerHTML = `<div class="ui-stack ui-stack--24">${slice.map(entry).join('<hr class="ui-divider">')}</div>`;
+    }
+    /* Pagination 은 처음 붙을 때만 data-total 을 읽는다. 쪽 수가 바뀌면 요소를 새로 만든다. */
+    const nav = document.createElement("nav");
+    nav.className = "ui-pagination"; nav.id = "pager"; nav.setAttribute("aria-label", "글 목록 쪽 넘김");
+    nav.setAttribute("data-ui", "pagination"); nav.setAttribute("data-total", pages); nav.setAttribute("data-page", state.page);
+    /* ui-pagination 은 hidden 속성을 이기는 display 를 갖고 있어 감싸는 div 를 숨긴다 */
+    document.getElementById("pager-box").hidden = pages < 2;
+    document.getElementById("pager").replaceWith(nav);
+    App.keepScenario(view);
+  }
+
+  function sync() {
+    const u = new URLSearchParams(location.search);
+    ["q", "tag", "page"].forEach(k => { u.delete(k); });
+    if (state.q.trim()) u.set("q", state.q.trim());
+    if (state.tag) u.set("tag", state.tag);
+    if (state.page > 1) u.set("page", state.page);
+    history.replaceState(null, "", location.pathname + (u.toString() ? `?${u.toString()}` : ""));
+    paint();
+  }
+
+  view.addEventListener("click", e => {
+    const b = e.target.closest("[data-tag]");
+    if (!b) return;
+    const t = b.getAttribute("data-tag");
+    state.tag = state.tag === t ? "" : t;
+    state.page = 1;
+    sync();
+  });
+  let timer = 0;
+  document.getElementById("q").addEventListener("input", e => {
+    clearTimeout(timer);
+    timer = setTimeout(() => { state.q = e.target.value; state.page = 1; sync(); }, 200);
+  });
+  document.getElementById("search-form").addEventListener("submit", e => { e.preventDefault(); state.q = document.getElementById("q").value; state.page = 1; sync(); });
+
+  paint();
+  view.addEventListener("ui-pagination:change", e => {
+    if (e.detail.page === state.page) return;
+    state.page = e.detail.page; sync();
+    document.getElementById("t-list").scrollIntoView({ block: "start" });
+    /* 새로 만든 쪽 넘김에서 현재 쪽 단추로 포커스를 돌려준다 */
+    setTimeout(() => { const c = document.querySelector('#pager [aria-current="page"]'); if (c) c.focus({ preventScroll: true }); }, 0);
+  });
+});
+</script>
+</body>
+</html>

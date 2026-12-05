@@ -1,9 +1,9 @@
 /* 소담 공방(가상의 도자기 공방)의 고정 사전.
    faker 는 난수·이름·도로명을 맡고, 한국 상점에 맞는 낱말은 여기에 둔다. 실제 상점·고객이 아니다. */
-(function () {
+(() => {
   /* 상태 낱말 → 상태 색과 묶음. 같은 뜻이면 같은 색이다(README 「상태 색」).
      action: 사람이 손대야 끝나는 주문, progress: 흘러가는 중, done: 끝난 주문 */
-  var STATUS = {
+  const STATUS = {
     "입금 대기":      { tone: "warning", group: "action",   hint: "고객 입금을 기다립니다" },
     "입금 기한 지남": { tone: "danger",  group: "action",   hint: "입금 기한이 지났습니다. 주문을 취소하거나 고객에게 연락합니다" },
     "재고 대기":      { tone: "warning", group: "action",   hint: "품절 상품이 들어오면 출고합니다" },
@@ -20,7 +20,7 @@
     "환불 완료":      { tone: "",        group: "done",     hint: "반품을 받고 환불했습니다" }
   };
 
-  var GROUPS = [
+  const GROUPS = [
     { key: "all",      label: "전체" },
     { key: "action",   label: "처리 필요" },
     { key: "progress", label: "진행 중" },
@@ -29,7 +29,7 @@
 
   /* 상품. stock 0 은 품절, made 는 주문 제작(제작 기간 일), hidden 은 판매 중지.
      pop 은 팔리는 비율(가중치)이다. */
-  var PRODUCTS = [
+  const PRODUCTS = [
     { id: "P01", name: "백자 머그", options: [{ sku: "MUG-W", label: "백색", price: 28000, stock: 34 }, { sku: "MUG-I", label: "미색", price: 28000, stock: 2 }], pop: 18 },
     { id: "P02", name: "분청 접시", options: [{ sku: "PLT-18", label: "18cm", price: 32000, stock: 21 }, { sku: "PLT-24", label: "24cm", price: 42000, stock: 15 }, { sku: "PLT-30", label: "30cm", price: 58000, stock: 0 }], pop: 14 },
     { id: "P03", name: "찻잔 2인 세트", options: [{ sku: "TEA-2", label: "기본", price: 56000, stock: 9 }], pop: 9 },
@@ -47,7 +47,7 @@
   ];
 
   /* 시군구는 인구 비율을 어림한 가중치다. extra 는 추가 배송비(제주·도서산간). */
-  var REGIONS = [
+  const REGIONS = [
     { sido: "서울특별시", sigungu: ["강남구", "송파구", "마포구", "성동구", "관악구", "강서구", "노원구", "용산구"], weight: 19 },
     { sido: "경기도", sigungu: ["성남시 분당구", "수원시 영통구", "고양시 일산동구", "용인시 수지구", "화성시", "남양주시", "파주시"], weight: 26 },
     { sido: "인천광역시", sigungu: ["연수구", "부평구", "서구"], weight: 6 },
@@ -65,13 +65,13 @@
     { sido: "경상북도", sigungu: ["울릉군"], weight: 0.3, extra: 5000 }
   ];
 
-  var CARRIERS = [
+  const CARRIERS = [
     { name: "CJ대한통운", digits: 12, weight: 70 },
     { name: "우체국택배", digits: 13, weight: 20 },
     { name: "한진택배", digits: 12, weight: 10 }
   ];
 
-  var PAYMENTS = [
+  const PAYMENTS = [
     { name: "신용카드", weight: 50 },
     { name: "카카오페이", weight: 14 },
     { name: "네이버페이", weight: 14 },
@@ -79,7 +79,7 @@
     { name: "무통장입금", weight: 15, deposit: true }
   ];
 
-  var MEMOS = [
+  const MEMOS = [
     "부재 시 문 앞에 놓아 주세요.",
     "배송 전에 연락 부탁드립니다.",
     "경비실에 맡겨 주세요.",
@@ -91,34 +91,34 @@
     "회사로 받습니다. 평일 9시부터 18시 사이에 와 주세요."
   ];
 
-  var GIFT_NOTES = [
+  const GIFT_NOTES = [
     "생일 축하해. 아침마다 이 머그로 커피 마셔.",
     "새집 마련 축하드려요!",
     "늘 고마운 마음 담아 보냅니다.",
     "결혼 축하해. 두 사람 식탁에 잘 어울릴 것 같아서 골랐어."
   ];
 
-  var CANCEL_REASONS = ["단순 변심", "다른 상품으로 다시 주문", "배송이 너무 늦음", "결제 수단 변경"];
-  var RETURN_REASONS = [
+  const CANCEL_REASONS = ["단순 변심", "다른 상품으로 다시 주문", "배송이 너무 늦음", "결제 수단 변경"];
+  const RETURN_REASONS = [
     { text: "받아 보니 이가 나가 있었습니다", fault: "shop" },
     { text: "사진과 색이 달라요", fault: "shop" },
     { text: "단순 변심", fault: "customer" },
     { text: "크기가 생각보다 작습니다", fault: "customer" }
   ];
 
-  var EMAIL_DOMAINS = ["naver.com", "gmail.com", "kakao.com", "daum.net", "hanmail.net"];
+  const EMAIL_DOMAINS = ["naver.com", "gmail.com", "kakao.com", "daum.net", "hanmail.net"];
 
   /* 일부러 넣는 긴 값. 말줄임·줄바꿈 처리를 확인한다. */
-  var EDGE = {
+  const EDGE = {
     longName: "알렉산드라 크리스티나 페트로바",
     companyName: "(주)온담디자인스튜디오 구매팀",
     longDetail: "한빛마을 휴먼시아 아파트 1203동 1502호 (관리사무소 옆 출입구, 엘리베이터 없음)"
   };
 
   window.SampleCatalog = {
-    STATUS: STATUS, GROUPS: GROUPS, PRODUCTS: PRODUCTS, REGIONS: REGIONS, CARRIERS: CARRIERS,
-    PAYMENTS: PAYMENTS, MEMOS: MEMOS, GIFT_NOTES: GIFT_NOTES, CANCEL_REASONS: CANCEL_REASONS,
-    RETURN_REASONS: RETURN_REASONS, EMAIL_DOMAINS: EMAIL_DOMAINS, EDGE: EDGE,
+    STATUS, GROUPS, PRODUCTS, REGIONS, CARRIERS,
+    PAYMENTS, MEMOS, GIFT_NOTES, CANCEL_REASONS,
+    RETURN_REASONS, EMAIL_DOMAINS, EDGE,
     SHIPPING_FEE: 3000, FREE_SHIPPING_FROM: 50000, CUTOFF_HOUR: 16, DEPOSIT_DAYS: 3
   };
 })();

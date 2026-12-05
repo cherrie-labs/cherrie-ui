@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>컴포넌트 — Armatura 디자인 시스템</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="../../../tokens.css">
+<link rel="stylesheet" href="../../../components/bundle.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body class="ui-root" data-page="components">
+<a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
+<div data-shell="top"></div>
+<main id="main" class="ui-container app-page" tabindex="-1">
+  <div id="view">
+    <div class="ui-stack ui-stack--24" aria-hidden="true">
+      <span class="ui-skeleton ui-skeleton--title"></span>
+      <span class="ui-skeleton ui-skeleton--text"></span>
+      <div class="ui-grid ui-grid--3 ui-grid--gap-24"><span class="ui-skeleton ui-skeleton--block"></span><span class="ui-skeleton ui-skeleton--block"></span><span class="ui-skeleton ui-skeleton--block"></span></div>
+    </div>
+    <span class="ui-sr-only">불러오는 중</span>
+  </div>
+</main>
+
+<script src="assets/shell.js"></script>
+<script src="../../../components/bundle.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+SystemApp.boot((data, view) => {
+  const esc = SystemApp.esc, inline = SystemApp.inline, code = SystemApp.code, F = Armatura.format;
+  const ROOT = "../../../components/";
+  const groupLabel = {};
+  data.componentGroups.forEach(g => { groupLabel[g.id] = g.label; });
+  const state = { q: SystemApp.params.get("q") || "", group: SystemApp.params.get("group") || "all", unused: SystemApp.params.get("unused") === "1" };
+  const unusedCount = data.components.filter(c => c.usedIn && !c.usedIn.length).length;
+  if (state.group !== "all" && !groupLabel[state.group]) state.group = "all";
+
+  if (!data.components.length) {
+    view.innerHTML = `<div class="ui-stack ui-stack--32">${header()}${SystemApp.emptyState({ icon: "squares-four", title: "아직 컴포넌트가 없습니다",
+  text: "components/<이름>/preview.html 을 만들고 build.py 를 다시 실행하면 이 목록에 보입니다.",
+  action: '<a class="ui-btn ui-btn--secondary" href="tokens.html">토큰 보기</a>' })}</div>`;
+    return;
+  }
+
+  function header() {
+    return `<div class="ui-heading-group"><h1 class="ui-heading ui-heading--1">컴포넌트</h1><p class="ui-heading__desc">각 컴포넌트 폴더의 ${code("README.md")} 첫 문단과 ${code("preview.html")}의 분류로 만든 목록입니다. 카드를 누르면 설명과 미리보기, 샘플 사이트에서 쓴 곳이 열립니다.</p><p class="ui-heading__desc">화면 단위 예시(로그인·설정·목록과 상세)는 <a class="ui-link" href="../index.html">샘플 모음</a>의 사이트를 보세요.</p></div>`;
+  }
+
+  function matches(c) {
+    if (state.group !== "all" && c.group !== state.group) return false;
+    if (state.unused && !(c.usedIn && !c.usedIn.length)) return false;
+    if (!state.q) return true;
+    const q = state.q.trim().toLowerCase();
+    return (`${c.name} ${c.summary} ${groupLabel[c.group]}`).toLowerCase().includes(q);
+  }
+
+  function card(c) {
+    const detail = `component.html?name=${encodeURIComponent(c.name)}`;
+    const thumb = c.thumb
+      ? `<picture><source srcset="${ROOT}Catalog/thumbs/${c.name}-dark.jpg" media="(prefers-color-scheme: dark)"><img src="${ROOT}Catalog/thumbs/${c.name}-light.jpg" alt="" loading="lazy" width="440" height="275"></picture>`
+      : '<span class="ui-aspect__placeholder"><i class="ui-icon" data-icon="image"></i><span>미리보기 그림이 없습니다</span></span>';
+    return `<article class="ui-card ui-card--interactive app-comp" aria-labelledby="c-${c.name}"><div class="ui-aspect app-comp__thumb" style="--_ratio: 440 / 275">${thumb}</div><div class="ui-card__head"><h3 class="ui-card__title" id="c-${c.name}"><a class="app-comp__link" href="${detail}">${esc(c.name)}</a></h3></div><div class="ui-card__body"><p class="ui-text ui-text--sm ui-text--muted ui-text--clamp-3" title="${esc(c.summary)}">${c.summary ? inline(c.summary) : "README.md 가 없습니다."}</p></div><div class="ui-card__foot"><span class="ui-text ui-text--sm ui-text--subtle">${SystemApp.usageLine(c)}</span></div></article>`;
+  }
+
+  view.innerHTML = `<div class="ui-stack ui-stack--32">${header()}<div class="ui-stack ui-stack--16"><div class="ui-field app-search"><label class="ui-field__label" for="q">이름이나 설명으로 찾기</label><div class="ui-input-wrap"><i class="ui-icon" data-icon="magnifying-glass"></i><input class="ui-input" id="q" type="search" placeholder="예: 날짜, Dialog" autocomplete="off" value="${esc(state.q)}"></div></div><div class="ui-tag-group" role="group" aria-label="분류로 거르기" id="groups"><button type="button" class="ui-tag ui-tag--filter" data-group="all" aria-pressed="false">전체 ${data.components.length}</button>${data.componentGroups.map(g => `<button type="button" class="ui-tag ui-tag--filter" data-group="${g.id}" aria-pressed="false">${esc(g.label)} ${g.count}</button>`).join("")}</div><div class="ui-cluster ui-cluster--12"><button type="button" class="ui-tag ui-tag--filter" data-unused aria-pressed="false">샘플에서 아직 쓰지 않은 것만 ${unusedCount}</button><p class="ui-text ui-text--sm ui-text--subtle" id="count" role="status"></p></div></div><div id="results" class="ui-stack ui-stack--32"></div></div>`;
+
+  const results = view.querySelector("#results"), count = view.querySelector("#count"), input = view.querySelector("#q");
+
+  function syncUrl() {
+    const p = new URLSearchParams(location.search);
+    if (state.q) p.set("q", state.q); else p.delete("q");
+    if (state.group !== "all") p.set("group", state.group); else p.delete("group");
+    if (state.unused) p.set("unused", "1"); else p.delete("unused");
+    const s = p.toString();
+    history.replaceState(null, "", location.pathname + (s ? `?${s}` : "") + location.hash);
+  }
+
+  function render() {
+    view.querySelectorAll("[data-group]").forEach(b => { b.setAttribute("aria-pressed", String(b.getAttribute("data-group") === state.group)); });
+    view.querySelector("[data-unused]").setAttribute("aria-pressed", String(state.unused));
+    const shown = data.components.filter(matches);
+    count.textContent = `${F.number(data.components.length)}개 중 ${F.number(shown.length)}개`;
+    if (!shown.length) {
+      results.innerHTML = SystemApp.emptyState({ compact: true, icon: "magnifying-glass", title: state.q ? `「${state.q}」에 맞는 컴포넌트가 없습니다` : "조건에 맞는 컴포넌트가 없습니다",
+        text: state.group !== "all" ? `${groupLabel[state.group]} 분류 안에서 찾았습니다. 분류를 「전체」로 바꾸거나 다른 낱말로 찾아 보세요.` : "영어 이름(Dialog)이나 한글 설명(날짜)으로 찾아 보세요.",
+        action: '<button type="button" class="ui-btn ui-btn--secondary" data-clear>검색 지우기</button>' });
+      return;
+    }
+    results.innerHTML = data.componentGroups.map(g => {
+      const list = shown.filter(c => c.group === g.id);
+      if (!list.length) return "";
+      return `<section class="ui-section" aria-labelledby="g-${g.id}"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h2 class="ui-section__title" id="g-${g.id}">${esc(g.label)}</h2><span class="ui-section__count">${list.length}</span></div></div></div><div class="ui-grid ui-grid--auto ui-grid--gap-24" style="--_min: 260px">${list.map(card).join("")}</div></section>`;
+    }).join("");
+  }
+
+  input.addEventListener("input", () => { state.q = input.value; syncUrl(); render(); });
+  view.addEventListener("click", e => {
+    const g = e.target.closest("[data-group]");
+    if (g) { state.group = g.getAttribute("data-group"); syncUrl(); render(); return; }
+    if (e.target.closest("[data-unused]")) { state.unused = !state.unused; syncUrl(); render(); return; }
+    if (e.target.closest("[data-clear]")) { state.q = ""; state.unused = false; input.value = ""; syncUrl(); render(); input.focus(); }
+  });
+  render();
+});
+</script>
+</body>
+</html>

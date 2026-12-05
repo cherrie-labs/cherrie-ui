@@ -1,0 +1,104 @@
+{
+  "about": "커머스(소담 공방 주문 관리) 상태 목록. 경로는 이 폴더 기준이다.",
+  "pages": [
+    {
+      "name": "commerce-index",
+      "path": "index.html",
+      "note": "평소: 금요일 14:00, 출고 마감 전"
+    },
+    {
+      "name": "commerce-index-late",
+      "path": "index.html?scenario=late",
+      "note": "출고 마감 뒤, 다음 출고는 월요일"
+    },
+    {
+      "name": "commerce-index-closed",
+      "path": "index.html?scenario=closed",
+      "note": "상점 닫힘 띠"
+    },
+    {
+      "name": "commerce-index-empty",
+      "path": "index.html?scenario=empty",
+      "note": "첫 주문 전"
+    },
+    {
+      "name": "commerce-index-error",
+      "path": "index.html?scenario=error",
+      "note": "불러오기 실패"
+    },
+    {
+      "name": "commerce-orders",
+      "path": "orders.html",
+      "note": "전체 주문 1,192건"
+    },
+    {
+      "name": "commerce-orders-action",
+      "path": "orders.html?group=action",
+      "note": "처리 필요 묶음"
+    },
+    {
+      "name": "commerce-orders-huge",
+      "path": "orders.html?scenario=huge",
+      "note": "주문 약 9,900건"
+    },
+    {
+      "name": "commerce-orders-empty",
+      "path": "orders.html?scenario=empty",
+      "note": "주문 0건"
+    },
+    {
+      "name": "commerce-orders-detail-partial",
+      "path": "orders.html?open=status:부분 출고",
+      "note": "서랍: 줄마다 상태가 다른 주문"
+    },
+    {
+      "name": "commerce-orders-detail-refund",
+      "path": "orders.html?open=status:환불 완료",
+      "note": "서랍: 부분 환불과 긴 처리 기록"
+    },
+    {
+      "name": "commerce-orders-detail-address",
+      "path": "orders.html?open=status:주소 확인 필요",
+      "note": "서랍: 오류 알림과 동작 단추"
+    },
+    {
+      "name": "commerce-orders-detail-long",
+      "path": "orders.html?open=SD-25190",
+      "note": "서랍: 긴 받는 분 이름·주소·요청 사항"
+    },
+    {
+      "name": "commerce-orders-invoice-invalid",
+      "path": "orders.html?open=status:출고 준비&act=invoice&invalid=1",
+      "note": "송장 등록 대화상자, 빈 칸 오류"
+    },
+    {
+      "name": "commerce-products",
+      "path": "products.html?expand=P02",
+      "note": "옵션 펼침, 품절·재고 부족"
+    },
+    {
+      "name": "commerce-settings",
+      "path": "settings.html"
+    },
+    {
+      "name": "commerce-settings-invalid",
+      "path": "settings.html?invalid=1",
+      "note": "폼 오류 세 칸"
+    },
+    {
+      "name": "commerce-settings-close-dialog",
+      "path": "settings.html?act=close",
+      "note": "상점 닫기 확인"
+    },
+    {
+      "name": "commerce-orders-tooltip",
+      "path": "orders.html?act=tip",
+      "note": "새로고침 단추의 Tooltip을 연 채로"
+    },
+    {
+      "name": "commerce-orders-shipping",
+      "path": "orders.html?open=status:배송 중",
+      "note": "서랍: 배송지 머리의 출력 ButtonGroup, 송장 번호 복사 단추"
+    }
+  ]
+}

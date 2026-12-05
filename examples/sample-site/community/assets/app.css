@@ -1,0 +1,49 @@
+/* 제품 층. 이 샘플에만 있는 배치만 둔다. 값은 토큰에서만 가져온다.
+   긴 별명이 넘치는 곳에 overflow-wrap 을 따로 주지 않는다. ui-root 의 결함을 그대로 보이기 위해서다.
+   Armatura 의 결함을 여기서 덮어 가리지 않는다 — 이 샘플은 결함을 찾는 기준 화면이다. */
+@layer armatura, product;
+
+@layer product {
+  body { margin: 0; background: var(--bg); }
+
+  /* 쪽 바깥 여백과 바닥글 */
+  .app-main { padding-block: var(--space-32) var(--space-64); }
+  .app-footer { padding-block: var(--space-24); border-top: 1px solid var(--border); }
+  .app-state { padding-block: var(--space-48); }
+
+  /* 게시판 도구 줄: 검색 칸이 남는 폭을 차지한다 */
+  .app-search { flex: 1 1 calc(var(--bp-sm) / 2); min-width: 0; }
+
+  /* 글 한 줄: 제목 줄(말머리·제목·상태)과 메타 줄 */
+  .app-post__title { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-8); }
+  .app-post__link { color: var(--text); text-decoration: none; border-radius: var(--radius-xs); }
+  .app-post__link:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .app-post__link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+  .app-post__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-6); }
+  .app-post__counts { display: flex; gap: var(--space-12); font-variant-numeric: tabular-nums; }
+  .app-post__stat { display: inline-flex; align-items: center; gap: var(--space-4); }
+
+  /* 넓은 폭에서 옆 칸을 따라 내려오게 */
+  @media (min-width: 1024px) {
+    .app-aside { position: sticky; top: calc(var(--bar) + var(--space-24)); }
+  }
+
+  /* 글 쪽 */
+  .app-thread-head { max-width: var(--prose-max); }
+  .app-byline { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-8); }
+  .app-photos { display: grid; gap: var(--space-12); grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--bp-sm) / 2)), 1fr)); margin: 0; }
+
+  /* 댓글: 아바타 | 내용, 답글은 한 단 들여 쓴다 */
+  .app-comments { display: grid; gap: var(--space-24); margin: 0; padding: 0; list-style: none; }
+  .app-comment { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-12); align-items: start; }
+  .app-comment__body { display: grid; gap: var(--space-4); min-width: 0; }
+  .app-comment__actions { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-left: calc(var(--space-8) * -1); }
+  .app-replies { display: grid; gap: var(--space-16); margin: var(--space-12) 0 0; padding: 0; list-style: none; }
+  .app-replies[hidden] { display: none; }
+  /* 댓글이 없을 때 빈 목록과 빈 「더 보기」 자리가 묶음 간격을 차지하지 않게 */
+  .app-comments:empty, .app-more:empty { display: none; }
+  .app-reply-form { margin-top: var(--space-8); }
+
+  /* 프로필 머리: 아바타 | 이름·소개 */
+  .app-profile { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-20); align-items: start; }
+}

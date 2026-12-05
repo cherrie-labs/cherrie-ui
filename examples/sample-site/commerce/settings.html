@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-ui-now="2026-12-04T14:00:00+09:00">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>설정 — 소담 공방 주문 관리</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
-<link rel="stylesheet" href="../../tokens.css">
-<link rel="stylesheet" href="../../components/bundle.css">
+<link rel="stylesheet" href="../../../tokens.css">
+<link rel="stylesheet" href="../../../components/bundle.css">
 <link rel="stylesheet" href="assets/app.css">
 </head>
 <body class="ui-root">
@@ -26,11 +26,11 @@
             <p class="ui-form-layout__desc">주문 메일과 송장에 이 정보가 들어갑니다.</p>
             <div class="ui-field">
               <label class="ui-field__label" for="f-name">상점 이름</label>
-              <input class="ui-input" id="f-name" name="name" value="소담 공방" required maxlength="30" data-error="상점 이름을 입력해 주세요. 주문 메일 제목에 들어갑니다.">
+              <input class="ui-input" id="f-name" name="name" value="소담 공방" required maxlength="30" data-error-missing="상점 이름을 입력해 주세요. 주문 메일 제목에 들어갑니다.">
             </div>
             <div class="ui-field">
               <label class="ui-field__label" for="f-mail">고객 문의 받을 메일</label>
-              <input class="ui-input" id="f-mail" name="mail" type="email" value="hello@example.com" required inputmode="email" aria-describedby="f-mail-help" data-error="메일 주소 꼴이 아닙니다. 예: hello@example.com">
+              <input class="ui-input" id="f-mail" name="mail" type="email" value="hello@example.com" required inputmode="email" aria-describedby="f-mail-help" data-error-missing="문의 받을 메일을 입력해 주세요." data-error-invalid="메일 주소 꼴이 아닙니다. 예: hello@example.com">
               <div class="ui-field__help" id="f-mail-help">주문 확인 메일의 답장이 이 주소로 갑니다.</div>
             </div>
             <div class="ui-form-layout__row">
@@ -46,7 +46,7 @@
             </div>
             <div class="ui-field">
               <label class="ui-field__label" for="f-free">무료 배송 기준 금액</label>
-              <div class="ui-input-wrap"><input class="ui-input" id="f-free" type="number" inputmode="numeric" min="0" step="1000" value="50000" required aria-describedby="f-free-help" data-error="0원 이상, 1,000원 단위로 입력해 주세요."></div>
+              <div class="ui-input-wrap"><input class="ui-input" id="f-free" type="number" inputmode="numeric" min="0" step="1000" value="50000" required aria-describedby="f-free-help" data-error-missing="금액을 입력해 주세요. 무료 배송을 하지 않으려면 0을 넣습니다." data-error-invalid="0원 이상, 1,000원 단위로 입력해 주세요."></div>
               <div class="ui-field__help" id="f-free-help">이 금액 이상이면 기본 배송비 3,000원을 받지 않습니다. 제주·도서산간 추가 배송비는 따로 받습니다.</div>
             </div>
           </fieldset>
@@ -100,45 +100,46 @@
 </div>
 
 <script src="assets/shell.js"></script>
-<script src="../../components/bundle.js"></script>
-<script src="assets/lib/faker-ko-10.6.0.min.js"></script>
+<script src="../../../components/bundle.js"></script>
+<script src="../shared/lib/faker-ko-10.6.0.min.js"></script>
+<script src="../shared/images.js"></script>
 <script src="assets/data/catalog.js"></script>
 <script src="assets/data/generate.js"></script>
 <script src="assets/app.js"></script>
 <script>
 /* 설정 폼은 데이터 없이도 그려진다. 데이터는 상점 열림 상태와 남은 주문 수에만 쓴다. */
-App.boot(function (data) {
-  var closed = data.store.closed;
-  var pending = data.orders.filter(function (o) { return o.group !== "done"; }).length;
+App.boot(data => {
+  let closed = data.store.closed;
+  const pending = data.orders.filter(o => o.group !== "done").length;
   function paint() {
-    var box = document.getElementById("store-state");
+    const box = document.getElementById("store-state");
     box.innerHTML = closed
       ? '<p class="ui-text">지금 닫혀 있습니다. 열면 바로 주문을 받습니다.</p><button type="button" class="ui-btn ui-btn--primary" id="open-store">상점 열기</button>'
-      : '<p class="ui-text">휴가나 재고 정리 때 씁니다. 언제든 다시 열 수 있습니다.</p><button type="button" class="ui-btn ui-btn--danger" data-ui-open="close-dlg">상점 닫기…</button>';
-    var b = document.getElementById("open-store");
-    if (b) b.addEventListener("click", function () {
+      : '<p class="ui-text">휴가나 재고 정리 때 씁니다. 언제든 다시 열 수 있습니다.</p><button type="button" class="ui-btn ui-btn--danger" data-ui-open="close-dlg" aria-haspopup="dialog">상점 닫기</button>';
+    const b = document.getElementById("open-store");
+    if (b) b.addEventListener("click", () => {
       closed = false; paint(); document.getElementById("banner").innerHTML = "";
       Armatura.toast.show({ tone: "success", title: "상점을 열었습니다", text: "예시 화면이라 실제로 바뀐 것은 없습니다." });
     });
   }
   paint();
-  document.getElementById("close-d").textContent = "닫으면 상점 페이지에 「잠시 쉬어 갑니다」가 보이고 새 주문을 받지 않습니다. 끝나지 않은 주문 " + pending + "건은 그대로 처리합니다.";
-  document.getElementById("close-store").addEventListener("click", function () {
+  document.getElementById("close-d").textContent = `닫으면 상점 페이지에 「잠시 쉬어 갑니다」가 보이고 새 주문을 받지 않습니다. 끝나지 않은 주문 ${pending}건은 그대로 처리합니다.`;
+  document.getElementById("close-store").addEventListener("click", () => {
     Armatura.dialog.close("close-dlg");
     closed = true; paint();
     Armatura.toast.show({ tone: "success", title: "상점을 닫았습니다", text: "예시 화면이라 실제로 바뀐 것은 없습니다." });
   });
 
-  var form = document.getElementById("store-form"), save = document.getElementById("save");
-  form.addEventListener("submit", function (e) {
+  const form = document.getElementById("store-form"), save = document.getElementById("save");
+  form.addEventListener("submit", e => {
     if (e.defaultPrevented) return;
     e.preventDefault();
     save.setAttribute("aria-busy", "true");
     save.innerHTML = '<span class="ui-spinner" aria-hidden="true"></span><span class="ui-btn__label">저장 중</span>';
-    setTimeout(function () { save.removeAttribute("aria-busy"); save.textContent = "저장"; Armatura.toast.show({ tone: "success", title: "저장했습니다" }); }, 600);
+    setTimeout(() => { save.removeAttribute("aria-busy"); save.textContent = "저장"; Armatura.toast.show({ tone: "success", title: "저장했습니다" }); }, 600);
   });
-  document.querySelectorAll(".ui-switch input").forEach(function (sw) {
-    sw.addEventListener("change", function () { Armatura.toast.show({ tone: "success", title: sw.dataset.label + (sw.checked ? "을 켰습니다" : "을 껐습니다") }); });
+  document.querySelectorAll(".ui-switch input").forEach(sw => {
+    sw.addEventListener("change", () => { Armatura.toast.show({ tone: "success", title: sw.dataset.label + (sw.checked ? "을 켰습니다" : "을 껐습니다") }); });
   });
 
   if (App.params.get("invalid")) {

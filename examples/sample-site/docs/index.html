@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko" data-ui-now="2026-12-04T14:00:00+09:00">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>설치와 첫 알림 — 잇다 문서</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="../../../tokens.css">
+<link rel="stylesheet" href="../../../components/bundle.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body class="ui-root">
+<div class="app-docs" data-page="index">
+  <a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
+  <div data-shell="top"></div>
+  <div id="banner"></div>
+  <div class="app-docs__grid">
+    <aside class="app-docs__side" data-shell="side"></aside>
+    <main class="app-docs__main" id="main" tabindex="-1">
+      <div class="app-docs__body">
+        <div data-shell="crumb"></div>
+        <div id="view" class="ui-stack ui-stack--24">
+          <div class="ui-stack ui-stack--16" aria-hidden="true">
+            <span class="ui-skeleton ui-skeleton--title"></span>
+            <span class="ui-skeleton ui-skeleton--text"></span>
+            <span class="ui-skeleton ui-skeleton--text"></span>
+            <span class="ui-skeleton ui-skeleton--block"></span>
+          </div>
+          <span class="ui-sr-only">불러오는 중</span>
+        </div>
+        <div id="pager"></div>
+      </div>
+    </main>
+    <aside class="app-docs__toc" id="toc"></aside>
+  </div>
+</div>
+
+<template id="doc">
+  <div class="ui-heading-group">
+    <p class="ui-heading__eyebrow">시작하기</p>
+    <h1 class="ui-heading ui-heading--1">설치와 첫 알림</h1>
+    <p class="ui-heading__desc">잇다는 정한 시각에 브라우저 알림이나 메일을 보내는 작은 JS 라이브러리입니다. 이 쪽을 따라 하면 5분 뒤에 첫 알림을 받습니다. 잇다와 이 문서의 함수는 Armatura 샘플을 위해 지어낸 예시이고, 설치 명령은 실제로 동작하지 않습니다.</p>
+  </div>
+
+  <article class="ui-prose">
+    <h2 id="install">설치</h2>
+    <p>잇다는 Node.js 20 이상과 ES 모듈을 씁니다. 쓰는 패키지 관리자의 탭을 고릅니다.</p>
+
+    <div class="ui-tabs" data-ui="tabs">
+      <div class="ui-tabs__list" role="tablist" aria-label="패키지 관리자">
+        <button type="button" class="ui-tabs__tab" role="tab" id="pm-npm" aria-selected="true" aria-controls="pm-npm-p">npm</button>
+        <button type="button" class="ui-tabs__tab" role="tab" id="pm-pnpm" aria-selected="false" aria-controls="pm-pnpm-p" tabindex="-1">pnpm</button>
+        <button type="button" class="ui-tabs__tab" role="tab" id="pm-yarn" aria-selected="false" aria-controls="pm-yarn-p" tabindex="-1">yarn</button>
+      </div>
+      <div class="ui-tabs__panel" role="tabpanel" id="pm-npm-p" aria-labelledby="pm-npm">
+        <figure class="ui-code-block" data-ui="code-block" data-lang="bash"><pre><code>npm install itda@3.2.0</code></pre></figure>
+      </div>
+      <div class="ui-tabs__panel" role="tabpanel" id="pm-pnpm-p" aria-labelledby="pm-pnpm" hidden>
+        <figure class="ui-code-block" data-ui="code-block" data-lang="bash"><pre><code>pnpm add itda@3.2.0</code></pre></figure>
+      </div>
+      <div class="ui-tabs__panel" role="tabpanel" id="pm-yarn-p" aria-labelledby="pm-yarn" hidden>
+        <figure class="ui-code-block" data-ui="code-block" data-lang="bash"><pre><code>yarn add itda@3.2.0</code></pre></figure>
+      </div>
+    </div>
+
+    <p>설치가 끝나면 <code>node_modules/itda/package.json</code>의 <code>version</code>이 <code>3.2.0</code>인지 확인합니다.</p>
+
+    <h2 id="permission">알림 권한 받기</h2>
+    <p>브라우저 알림은 사용자가 허락해야 보입니다. 권한은 사용자가 단추를 누른 뒤에 묻습니다. 쪽을 열자마자 물으면 브라우저가 요청을 막습니다.</p>
+
+    <figure class="ui-code-block" data-ui="code-block" data-file="permission.js" data-lang="javascript"><pre><code>const button = document.querySelector("#enable-reminders");
+
+button.addEventListener("click", async () =&gt; {
+  const state = await Notification.requestPermission();
+  if (state === "denied") {
+    showHint("브라우저 설정에서 이 사이트의 알림을 켜 주세요.");
+  }
+});</code></pre></figure>
+
+    <div class="ui-alert ui-alert--warning" role="status">
+      <i class="ui-icon" data-icon="warning"></i>
+      <div class="ui-alert__body">
+        <div class="ui-alert__title">탭을 닫으면 브라우저 알림이 가지 않습니다</div>
+        <div class="ui-alert__text">잇다는 열린 탭 안에서 시계를 봅니다. 탭이 닫혀 있어도 보내려면 <code>channel</code>에 <code>"email"</code>을 더합니다. 자세한 방법은 안내서의 「전달 실패와 다시 보내기」에 있습니다.</div>
+      </div>
+    </div>
+
+    <h2 id="first">첫 알림 보내기</h2>
+    <p><code>createReminder</code>에 시각과 문장을 넘기면 예약이 끝납니다. 아래 코드는 지금부터 5분 뒤에 알림을 보냅니다.</p>
+
+    <figure class="ui-code-block ui-code-block--numbered" data-ui="code-block" data-file="first.js" data-lang="javascript" data-highlight="5-8"><pre><code>import { createReminder } from "itda";
+
+const fiveMinutes = 5 * 60 * 1000;
+
+const reminder = await createReminder({
+  at: new Date(Date.now() + fiveMinutes),
+  message: "물 한 잔 마실 시간입니다.",
+});
+
+console.log(reminder.id, reminder.state); // "rm_8f2c1a" "scheduled"</code></pre></figure>
+
+    <p><code>reminder.state</code>는 처음에 <code>"scheduled"</code>입니다. 보낸 뒤에는 <code>"delivered"</code>가 됩니다. 상태가 바뀌는 길은 안내서의 「알림의 상태」에 그림으로 있습니다.</p>
+
+    <div class="ui-alert" role="status">
+      <i class="ui-icon" data-icon="info"></i>
+      <div class="ui-alert__body">
+        <div class="ui-alert__title">시각 문자열에는 시간대를 붙입니다</div>
+        <div class="ui-alert__text"><code>"2026-12-05T09:00"</code>처럼 시간대가 없으면 잇다는 브라우저의 시간대로 읽습니다. 다른 나라 사용자에게도 서울 09:00에 보내려면 <code>"2026-12-05T09:00+09:00"</code>으로 씁니다.</div>
+      </div>
+    </div>
+
+    <h2 id="next">다음에 읽을 것</h2>
+    <ul>
+      <li>매주 같은 시각에 보내는 알림: <a href="guide.html">반복 알림과 시간대</a></li>
+      <li>함수의 모든 옵션과 예외: <a href="api.html">API 참조</a></li>
+      <li>2.x에서 옮겨 오기: <a href="changelog.html">변경 기록</a>의 3.0 항목</li>
+    </ul>
+  </article>
+</template>
+
+<script src="assets/data/site.js"></script>
+<script src="assets/shell.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/highlight.min.js"></script>
+<script src="../../../components/bundle.js"></script>
+<script src="../shared/lib/faker-ko-10.6.0.min.js"></script>
+<script src="../shared/images.js"></script>
+<script src="assets/data/generate.js"></script>
+<script src="assets/app.js"></script>
+<script>Docs.boot();</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+/* 제품 층. 이 샘플에만 있는 배치만 둔다. 값은 토큰에서만 가져온다.
+   Armatura 의 결함을 여기서 덮어 가리지 않는다 — 이 샘플은 결함을 찾는 기준 화면이다. */
+@layer armatura, product;
+
+@layer product {
+  body { margin: 0; background: var(--bg); }
+
+  /* 쪽 바깥 여백과 바닥글 */
+  .app-main { padding-block: var(--space-32) var(--space-64); }
+  .app-footer { padding-block: var(--space-24); border-top: 1px solid var(--border); }
+
+  /* 빈 상태·오류 상자를 본문 가운데에 */
+  .app-state { padding-block: var(--space-48); }
+
+  /* 글 목록 한 줄: 제목 · 요약 · 메타 */
+  .app-entry { display: grid; gap: var(--space-8); }
+  .app-entry__link { color: var(--text); text-decoration: none; border-radius: var(--radius-xs); }
+  .app-entry__link:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .app-entry__link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+  /* 날짜 · 읽는 시간 · 댓글 */
+  .app-meta { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-6); }
+  .app-tag-count { color: var(--text-3); font-variant-numeric: tabular-nums; }
+
+  /* 대표 글 카드: 그림 아래에 제목 */
+  .app-featured { gap: var(--space-20); }
+
+  /* 넓은 폭에서 옆 칸을 따라 내려오게 */
+  @media (min-width: 1024px) {
+    .app-aside { position: sticky; top: calc(var(--bar) + var(--space-24)); }
+  }
+
+  /* 글 쪽: 넓은 폭에서 목차를 오른쪽에 붙이고, 좁은 폭에서는 본문 위에 둔다 */
+  .app-post-head { max-width: var(--prose-max); }
+  .app-post-cover { max-width: calc(var(--prose-max) * 1.25); }
+  @media (min-width: 768px) {
+    .app-toc { order: 2; position: sticky; top: calc(var(--bar) + var(--space-24)); }
+  }
+  .app-toc__list { display: grid; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+  .app-toc__list li[data-level="3"] { padding-left: var(--space-16); }
+  .app-toc__list a[aria-current="location"] { color: var(--accent-text); font-weight: 500; }
+
+  /* 댓글: 아바타 | 내용, 답글은 한 단 들여 쓴다 */
+  .app-comments { display: grid; gap: var(--space-24); margin: 0; padding: 0; list-style: none; }
+  .app-comment { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-12); align-items: start; }
+  .app-comment__body { display: grid; gap: var(--space-4); min-width: 0; }
+  .app-comment__body > .ui-text { overflow-wrap: anywhere; }
+  .app-comment__actions { margin-top: var(--space-4); }
+  .app-replies[hidden] { display: none; }
+  .app-replies { display: grid; gap: var(--space-16); margin: var(--space-12) 0 0; padding: 0; list-style: none; }
+}

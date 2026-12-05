@@ -1,0 +1,17 @@
+{
+  "about": "예약(자리, 동네 공방·작업실 예약) 상태 목록. 경로는 이 폴더 기준이다.",
+  "pages": [
+    { "name": "booking-index", "path": "index.html", "note": "찾기: 결과 15곳과 모두 찬 곳 1곳, 마감 임박 배지" },
+    { "name": "booking-index-full", "path": "index.html?area=mullae&from=2026-12-05&to=2026-12-05&people=3", "note": "고른 날에 3명이 들어갈 자리 없음, 모두 찬 곳 묶음" },
+    { "name": "booking-index-empty", "path": "index.html?scenario=empty", "note": "열린 수업 0건" },
+    { "name": "booking-detail-lastseat", "path": "detail.html?id=R01&date=2026-12-05&people=2", "note": "1자리 남은 시간대가 2명이라 꺼짐, 마감 시간대, 다음 날 전부 마감" },
+    { "name": "booking-detail-soldout", "path": "detail.html?id=R09", "note": "4주 동안 모든 시간 마감, 빈자리 알림" },
+    { "name": "booking-reserve-pay-hold", "path": "reserve.html?id=R01&date=2026-12-05&time=14:00&people=1&step=3&hold=60", "note": "결제 단계: 자리 잡아 두기 남은 시간 01:00" },
+    { "name": "booking-reserve-expired", "path": "reserve.html?id=R01&date=2026-12-05&time=14:00&people=1&expired=1", "note": "자리를 잡아 둔 시간이 끝나 1단계로 돌아온 안내" },
+    { "name": "booking-reserve-invalid", "path": "reserve.html?id=R05&date=2026-12-06&time=16:00&people=1&step=2&invalid=1", "note": "예약자 정보: 빈 칸·틀린 꼴 오류 문구가 다름" },
+    { "name": "booking-mine", "path": "mine.html", "note": "다가오는 예약 4건, 시간 겹침, 자정 넘김" },
+    { "name": "booking-mine-cancel", "path": "mine.html?act=cancel&rid=JR-48452", "note": "취소 확인: 50% 환불 계산" },
+    { "name": "booking-mine-change-invalid", "path": "mine.html?act=change&rid=JR-48213&time=16:30", "note": "시간 바꾸기: 없는 시각 오류" },
+    { "name": "booking-mine-error", "path": "mine.html?scenario=error", "note": "불러오기 실패, 다시 시도" }
+  ]
+}

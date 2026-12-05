@@ -1,0 +1,70 @@
+{
+  "about": "한마당(가상의 팀 업무 관리 도구) 샘플의 캡처 상태 목록. 경로는 이 폴더 기준이다. 상태는 주소의 질의 문자열로 연다(README 「주소로 여는 상태」).",
+  "pages": [
+    {
+      "name": "workspace-index",
+      "path": "index.html",
+      "note": "내 할 일: 오늘·이번 주 마감, 마감 지남 경고, 알림, 진행률, 최근 활동"
+    },
+    {
+      "name": "workspace-index-empty",
+      "path": "index.html?scenario=empty",
+      "note": "팀을 막 만든 상태, 이슈 0건"
+    },
+    {
+      "name": "workspace-issues",
+      "path": "issues.html",
+      "note": "이슈 목록(DataTable) 140건"
+    },
+    {
+      "name": "workspace-issues-board",
+      "path": "issues.html?view=board",
+      "note": "보드 보기. 390px 에서 가로 스크롤"
+    },
+    {
+      "name": "workspace-issues-huge",
+      "path": "issues.html?scenario=huge&view=board",
+      "note": "이슈 600건, 「할 일」 열 215장(40장 뒤 더 보기)"
+    },
+    {
+      "name": "workspace-issues-error",
+      "path": "issues.html?scenario=error",
+      "note": "불러오기 실패와 다시 시도"
+    },
+    {
+      "name": "workspace-issue-detail-long",
+      "path": "issues.html?open=long",
+      "note": "서랍: 아주 긴 제목, 설명(Markdown), 하위 작업, 댓글, 활동 기록"
+    },
+    {
+      "name": "workspace-new-issue-invalid",
+      "path": "issues.html?act=new&invalid=1",
+      "note": "새 이슈 대화상자, 빈 제목·프로젝트 오류와 지난 마감일"
+    },
+    {
+      "name": "workspace-calendar",
+      "path": "calendar.html",
+      "note": "달력과 그날 마감, 이달 마감 표"
+    },
+    {
+      "name": "workspace-team",
+      "path": "team.html",
+      "note": "팀원·역할·다른 시간대·초대 대기"
+    },
+    {
+      "name": "workspace-issues-menu",
+      "path": "issues.html?act=menu",
+      "note": "목록 첫 행의 오른쪽 클릭 메뉴(상태·담당자·복사·삭제)"
+    },
+    {
+      "name": "workspace-issues-board-menu",
+      "path": "issues.html?view=board&act=menu",
+      "note": "보드 첫 카드의 오른쪽 클릭 메뉴"
+    },
+    {
+      "name": "workspace-notifications",
+      "path": "index.html?act=noti",
+      "note": "위 막대의 알림 팝오버(읽지 않은 알림 5개, 모두 읽음)"
+    }
+  ]
+}

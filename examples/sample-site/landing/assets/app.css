@@ -1,0 +1,62 @@
+/* 제품 층. 이 샘플에만 있는 배치만 둔다. 값은 토큰에서만 가져온다.
+   Armatura 의 결함을 여기서 덮어 가리지 않는다 — 이 샘플은 결함을 찾는 기준 화면이다. */
+@layer armatura, product;
+
+@layer product {
+  body { margin: 0; background: var(--bg); }
+  main:focus { outline: none; }
+
+  /* 쪽을 가로로 나누는 띠. 띠 사이 간격은 띠 안쪽 여백이 준다 */
+  .app-band { padding-block: var(--space-64); }
+  .app-band--subtle { background: var(--bg-subtle); border-block: 1px solid var(--border); }
+  /* 위에 붙은 TopNav 높이만큼 앵커 이동 자리를 비운다 */
+  .app-band[id] { scroll-margin-top: var(--bar); }
+
+  /* 첫 화면 */
+  .app-hero { padding-block: var(--space-64) var(--space-48); }
+  .app-hero__grid { align-items: center; }
+
+  /* 제품 화면 예시: 움푹한 판 위에 Armatura 컴포넌트로 만든 화면을 얹는다 */
+  .app-shot { display: grid; gap: var(--space-8); margin: 0; min-width: 0; }
+  .app-shot__screen { display: grid; gap: var(--space-16); padding: var(--space-24); background: var(--surface-sunken); border-radius: var(--radius-xl); min-width: 0; }
+  .app-shot--hero .app-shot__screen { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: end; padding: var(--space-32); }
+  .app-hero__foot { align-items: center; justify-content: space-between; }
+  .app-sms { align-content: start; }
+  @media (max-width: 767px) {
+    .app-shot__screen, .app-shot--hero .app-shot__screen { grid-template-columns: minmax(0, 1fr); padding: var(--space-16); }
+  }
+
+  /* 대기 번호 */
+  .app-ticket { min-width: var(--space-32); color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  /* 기능 소개: 글과 화면을 번갈아 놓는다 */
+  .app-feature { align-items: center; }
+  @media (min-width: 768px) {
+    .app-feature--flip .app-feature__copy { order: 2; }
+  }
+
+  /* 체크 표시가 붙은 짧은 목록 */
+  .app-points { display: grid; gap: var(--space-8); margin: 0; padding: 0; list-style: none; color: var(--text-2); }
+  .app-points li { display: flex; gap: var(--space-8); align-items: flex-start; }
+  .app-points .ui-icon, .app-points svg { flex: none; width: var(--icon-sm); height: var(--icon-sm); margin-top: var(--space-2); color: var(--accent-text); }
+
+  /* 요금제 카드 */
+  .app-plan { align-content: start; gap: var(--space-16); padding: var(--space-24); }
+  .app-plan--recommended { border-color: var(--accent); }
+  .app-plan__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-4); margin: 0; }
+  .app-plan__note { min-height: var(--space-40); }
+  .app-num { font-variant-numeric: tabular-nums; }
+
+  /* 바닥글 */
+  .app-footer { padding-block: var(--space-48); background: var(--bg-subtle); border-top: 1px solid var(--border); }
+  .app-footer__links { display: grid; gap: var(--space-8); margin: 0; padding: 0; list-style: none; }
+
+  /* TopNav 가 접히는 폭에서는 「도입 문의」를 메뉴로만 보낸다 */
+  @container ui-top-nav (max-width: 767px) {
+    .app-hide-narrow { display: none; }
+  }
+
+  /* 가입 쪽 */
+  .app-signup { padding-block: var(--space-40) var(--space-64); }
+  .app-signup__nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-8); }
+}

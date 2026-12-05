@@ -1,0 +1,60 @@
+{
+  "about": "블로그 「느린 기록」의 캡처 상태 목록. path 는 이 폴더 기준이다. 상태는 주소의 질의 문자열로 연다(README 「주소로 여는 상태」).",
+  "pages": [
+    {
+      "name": "blog-index",
+      "path": "index.html",
+      "note": "대표 글, 최신 글 8편, 쪽 넘김, 글쓴이·태그 구름"
+    },
+    {
+      "name": "blog-index-search-none",
+      "path": "index.html?q=고양이",
+      "note": "검색 결과 없음"
+    },
+    {
+      "name": "blog-index-empty",
+      "path": "index.html?scenario=empty",
+      "note": "글 0편"
+    },
+    {
+      "name": "blog-index-error",
+      "path": "index.html?scenario=error",
+      "note": "불러오기 실패, 다시 시도"
+    },
+    {
+      "name": "blog-post-long",
+      "path": "post.html?id=no-friday-deploy",
+      "note": "긴 글: 목차, 표, Bash·YAML 코드, 그림 자리, 각주, 댓글 답글"
+    },
+    {
+      "name": "blog-post-cite",
+      "path": "post.html?id=sourdough-90days#s-4",
+      "note": "본문 속 다른 사람의 인용(Blockquote). prose 안에서 회색 상자가 겹치는 결함이 보인다"
+    },
+    {
+      "name": "blog-post-long-title",
+      "path": "post.html?id=first-postmortem",
+      "note": "아주 긴 제목(경로·제목·보관함)"
+    },
+    {
+      "name": "blog-post-oneline",
+      "path": "post.html?id=first-snow",
+      "note": "한 줄짜리 글, 목차 없음"
+    },
+    {
+      "name": "blog-post-many-comments",
+      "path": "post.html?id=new-laptop#comments",
+      "note": "댓글 46개(답글 포함 75), 긴 이름·긴 댓글·끊을 곳 없는 주소, 더 보기"
+    },
+    {
+      "name": "blog-post-comment-invalid",
+      "path": "post.html?id=books-to-read&invalid=1#t-write",
+      "note": "태그 없는 글, 댓글 0개, 댓글 폼 오류 네 칸"
+    },
+    {
+      "name": "blog-archive",
+      "path": "archive.html",
+      "note": "연도·월별 보관함, 태그별 글 수, 태그 없음"
+    }
+  ]
+}

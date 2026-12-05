@@ -1,0 +1,60 @@
+{
+  "about": "커뮤니티(마실 동네 모임 게시판) 상태 목록. 경로는 이 폴더 기준이다.",
+  "pages": [
+    {
+      "name": "community-index",
+      "path": "index.html",
+      "note": "게시판 전체: 공지 고정 글 2개, 글 15개, 쪽 넘김, 다가오는 모임"
+    },
+    {
+      "name": "community-index-empty",
+      "path": "index.html?scenario=empty",
+      "note": "글 0개, 모임 0개"
+    },
+    {
+      "name": "community-index-error",
+      "path": "index.html?scenario=error",
+      "note": "불러오기 실패와 다시 시도"
+    },
+    {
+      "name": "community-thread-many",
+      "path": "thread.html?id=p18",
+      "note": "댓글 300개, 지운 댓글 자리, 20개씩 더 보기"
+    },
+    {
+      "name": "community-thread-long",
+      "path": "thread.html?id=p07",
+      "note": "아주 긴 제목, 긴 별명의 글쓴이, 모임 정보"
+    },
+    {
+      "name": "community-thread-zero",
+      "path": "thread.html?id=p15&invalid=1",
+      "note": "댓글 0개와 빈 댓글 제출 오류, 사진 3장 자리"
+    },
+    {
+      "name": "community-thread-withdrawn",
+      "path": "thread.html?id=p36",
+      "note": "탈퇴한 사용자의 글"
+    },
+    {
+      "name": "community-write-invalid",
+      "path": "write.html?invalid=1",
+      "note": "빈 칸으로 올려 오류 요약과 칸별 오류"
+    },
+    {
+      "name": "community-write-meeting",
+      "path": "write.html?act=meeting",
+      "note": "말머리 「모임」과 지난 시각을 고른 모임 일시 오류, 서식 도구 줄"
+    },
+    {
+      "name": "community-write-leave",
+      "path": "write.html?act=leave",
+      "note": "쓰던 글이 있는 채로 나가기 확인 대화상자"
+    },
+    {
+      "name": "community-profile-long",
+      "path": "profile.html?u=u19&act=report",
+      "note": "긴 별명 프로필과 신고 대화상자(제목이 넘친다)"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>컴포넌트 — Armatura 디자인 시스템</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="../../../tokens.css">
+<link rel="stylesheet" href="../../../components/bundle.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body class="ui-root" data-page="component">
+<a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
+<div data-shell="top"></div>
+<main id="main" class="ui-container app-page" tabindex="-1">
+  <div id="view">
+    <div class="ui-stack ui-stack--24" aria-hidden="true">
+      <span class="ui-skeleton ui-skeleton--text"></span>
+      <span class="ui-skeleton ui-skeleton--title"></span>
+      <span class="ui-skeleton ui-skeleton--block"></span>
+      <span class="ui-skeleton ui-skeleton--text"></span>
+      <span class="ui-skeleton ui-skeleton--text"></span>
+    </div>
+    <span class="ui-sr-only">불러오는 중</span>
+  </div>
+</main>
+
+<script src="assets/shell.js"></script>
+<script src="../../../components/bundle.js"></script>
+<!-- README 를 그리는 Markdown 컴포넌트가 쓰는 라이브러리(components/Markdown/preview.html 과 같은 판) -->
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+SystemApp.boot((data, view) => {
+  const esc = SystemApp.esc, inline = SystemApp.inline;
+  const ROOT = "../../../components/";
+  const name = SystemApp.params.get("name") || "";
+  const list = data.components;
+  const index = list.map(c => c.name).indexOf(name);
+  const groupLabel = {};
+  data.componentGroups.forEach(g => { groupLabel[g.id] = g.label; });
+
+  function crumb(current) {
+    return `<nav class="ui-breadcrumb" aria-label="경로"><ol class="ui-breadcrumb__list"><li class="ui-breadcrumb__item"><a class="ui-breadcrumb__link" href="components.html">컴포넌트</a><span class="ui-breadcrumb__sep" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span></li><li class="ui-breadcrumb__item"><span class="ui-breadcrumb__current" aria-current="page">${esc(current)}</span></li></ol></nav>`;
+  }
+
+  if (index < 0) {
+    const template = /^Template/.test(name);
+    view.innerHTML = `<div class="ui-stack ui-stack--24">${crumb(name || "없음")}${SystemApp.emptyState({ icon: "squares-four",
+  title: template ? `화면 견본(${name})은 이 목록에 없습니다` : name ? `「${name}」 컴포넌트가 없습니다` : "컴포넌트 이름이 주소에 없습니다",
+  text: template ? "화면 견본은 이 목록에서 뺐습니다. 화면 단위 예시는 샘플 모음의 사이트에서 봅니다." : "이름의 대소문자를 확인하거나 목록에서 고릅니다.",
+  action: `${template ? '<a class="ui-btn ui-btn--secondary" href="../index.html">샘플 모음</a>' : ""}<a class="ui-btn ui-btn--secondary" href="components.html">컴포넌트 목록</a>` })}</div>`;
+    return;
+  }
+
+  const c = list[index], prev = list[index - 1], next = list[index + 1];
+  const preview = `${ROOT + c.name}/preview.html`;
+  document.title = `${c.name} — Armatura 디자인 시스템`;
+
+  function usage() {
+    if (c.usedIn === null) return '<p class="ui-text ui-text--muted">이 컴포넌트에는 쓰임을 셀 자기 클래스·행동·API가 없습니다.</p>';
+    if (!c.usedIn.length) return SystemApp.emptyState({ compact: true, icon: "tray", title: "아직 샘플에서 쓰지 않음",
+      text: "샘플 사이트 아홉 곳 어디에도 이 컴포넌트의 클래스·행동·API가 나오지 않습니다. 붙여 볼 자리를 찾아야 합니다." });
+    return `<ul class="ui-list ui-list--divided">${c.usedIn.map(s => `<li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title"><a class="ui-link" href="../${s.site}/index.html">${esc(s.name)}</a></span><span class="ui-list__description app-page-links">${s.pages.map(p => `<a class="ui-link" href="../${s.site}/${p.file}">${esc(p.title)}</a>`).join("")}</span></span></div></li>`).join("")}</ul>`;
+  }
+  function neighbour(c2, label) {
+    return c2 ? `<a class="ui-btn ui-btn--secondary" href="component.html?name=${encodeURIComponent(c2.name)}">${label} ${esc(c2.name)}</a>` : "";
+  }
+
+  view.innerHTML =
+    `<div class="ui-stack ui-stack--32"><div class="ui-stack ui-stack--16">${crumb(c.name)}<div class="ui-heading-group"><div class="ui-heading-row"><h1 class="ui-heading ui-heading--1">${esc(c.name)}</h1><span class="ui-tag">${esc(groupLabel[c.group] || c.group)}</span></div><p class="ui-heading__desc">${inline(c.summary)}</p></div></div><section class="ui-stack ui-stack--12" aria-labelledby="t-preview"><div class="ui-cluster ui-cluster--12 ui-cluster--between"><h2 class="ui-heading ui-heading--2" id="t-preview">미리보기</h2><a class="ui-link" href="${preview}" target="_blank" rel="noopener">미리보기만 따로 열기</a></div><iframe class="app-preview" src="${preview}" title="${esc(c.name)} 미리보기" style="--_h: ${c.previewHeight}px" loading="lazy"></iframe></section><div class="ui-grid ui-grid--12 ui-grid--gap-32 ui-grid--top"><section class="ui-grid__span-8 ui-stack ui-stack--12" aria-labelledby="t-readme"><h2 class="ui-heading ui-heading--2" id="t-readme">설명</h2><div class="ui-prose" id="readme"></div></section><section class="ui-grid__span-4 ui-stack ui-stack--12" aria-labelledby="t-used"><h2 class="ui-heading ui-heading--2" id="t-used">샘플 사이트에서 쓴 곳</h2>${usage()}</section></div><nav class="ui-cluster ui-cluster--8 ui-cluster--between app-neighbours" aria-label="이전·다음 컴포넌트">${neighbour(prev, "이전")}<span></span>${neighbour(next, "다음")}</nav></div>`;
+
+  const readme = document.getElementById("readme");
+  /* README 첫 문단은 제목 아래 설명으로 이미 보였으므로 본문에서는 뺀다 */
+  const source = c.readmeSource.replace(/^[^\n#][\s\S]*?(\n\s*\n|$)/, "");
+  if (window.marked && window.DOMPurify) Armatura.markdown.render(readme, source);
+  else readme.innerHTML = `<p>README를 그리는 라이브러리(marked·DOMPurify)를 불러오지 못했습니다. 인터넷 연결을 확인하거나 <a class="ui-link" href="${ROOT}${c.name}/README.md">README.md 원문</a>을 엽니다.</p>`;
+
+  /* 같은 출처로 열리면(서버로 띄운 경우) 미리보기 높이를 내용에 맞추고 사이트 테마를 넘긴다.
+     file:// 에서는 브라우저가 iframe 안을 막아 preview.html 1행의 높이를 그대로 쓴다. */
+  const frame = view.querySelector(".app-preview");
+  frame.addEventListener("load", () => {
+    try {
+      const doc = frame.contentDocument;
+      if (!doc) return;
+      const theme = document.documentElement.getAttribute("data-theme");
+      if (theme) doc.documentElement.setAttribute("data-theme", theme);
+      frame.style.setProperty("--_h", `${doc.documentElement.scrollHeight}px`);
+    } catch (e) { /* 다른 출처: 그대로 둔다 */ }
+  });
+});
+</script>
+</body>
+</html>

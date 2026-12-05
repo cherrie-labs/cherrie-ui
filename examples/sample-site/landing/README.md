@@ -1,0 +1,76 @@
+# 랜딩 샘플: 모아
+
+가상의 서비스 「모아」를 소개하는 정적 HTML 두 쪽이다. 모아는 작은 가게가 대기 손님에게 차례를, 예약 손님에게 방문 시간을 문자로 알리는 서비스다. 회사·가게·손님·요금은 모두 지어낸 예시 데이터다. 지어낸 후기, 고객사 로고, 사용자 수 같은 실적 숫자는 넣지 않았다. 그런 자리는 Armatura 컴포넌트로 만든 제품 화면 모형이 채운다.
+
+업무 화면(commerce)이 다루지 않는 공개 사이트 조합을 본다. 위에 붙는 `TopNav`와 휴대폰 메뉴, 긴 한 쪽의 띠 간격, 가격표와 비교 표의 좁은 폭, 문의 폼의 오류·보내는 중·실패·보낸 뒤 상태, 단계형 가입이다.
+
+데이터는 faker(한국어)로 이름·전화 뒷자리·시각을 흩뿌린다. 씨앗값과 기준 시각(2026-12-04 금요일 14:00 KST)을 고정해서, 몇 번을 열어도 같은 화면이 나온다.
+
+## 여는 법
+
+1. `src/`를 바꿨으면 `python3 scripts/build_bundle.py`를 실행한다.
+2. `examples/sample-site/landing/index.html`을 브라우저로 연다. 서버는 필요 없다.
+
+## 화면과 쓰는 컴포넌트
+
+| 파일 | 화면 | 쓰는 컴포넌트 |
+| --- | --- | --- |
+| `index.html` | 긴 한 쪽. 첫 화면(제목·설명·주요 단추·대기 명단 모형과 호출 문자), 쓰는 순서 3단계(단계를 넘기면 그 단계의 화면 모형이 바뀐다), 기능 셋(예약 문자 기록, 문구 편집, 오지 않은 손님 표)과 가게 사진 자리, 요금(월간·연간, 추천 요금제), 기능 비교 표, 자주 묻는 질문, 도입 문의 폼, 바닥글 | Banner, TopNav, MobileNav(전체 화면 메뉴), Container, Grid, Stack, Cluster, Heading, Text, Button, Card, List, Badge, Avatar, EmptyState, Stepper, FormLayout, TextField, Select, SegmentedControl, Tag, Timeline, Table, AspectRatio, Section, Accordion, MetadataList, Checkbox, Alert, Spinner, Link, Divider |
+| `signup.html` | 단계형 가입. 가게 정보(담당자 휴대폰 포함) → 번호 인증(문자 6자리, 남은 시간, 다시 받기) → 요금제(월간·연간, 카드 고르기) → 약관 동의(모두 동의) → 끝난 화면. 단계마다 그 단계의 칸만 검사한다 | Banner, TopNav, Container, Heading, Stepper, FormLayout(오류 요약), TextField, OtpInput(오류·만료·다시 받기), Select, SegmentedControl, SelectableCard, Badge, Checkbox(일부 선택), Divider, Alert, Spinner, MetadataList, Button |
+
+제품 화면 모형은 `inert`를 단 판 안에 있다. 키보드와 화면 낭독기는 모형 속 입력 칸을 지나치고, 판 아래 설명(`figcaption`)이 모형이 무엇인지 말한다.
+
+## 데이터
+
+| 파일 | 하는 일 |
+| --- | --- |
+| `../shared/lib/faker-ko-10.6.0.min.js` | faker 10.6.0 한국어판(전역 `SampleFaker`). commerce 와 같이 쓴다 |
+| `assets/data/plans.js` | 손으로 정한 값. 요금제 셋(월간 요금만 적는다), `?scenario=long`의 긴 요금제, 기능 비교 표의 줄, 업종 목록 |
+| `assets/data/waitlist.js` | faker 로 대기 명단(이름은 가운데를 가린다, 인원, 전화 뒷자리, 등록 시각)과 오지 않은 손님 기록을 만든다 |
+| `assets/app.js` | 두 쪽이 함께 쓰는 조각: 시나리오, 요금 계산(연간은 두 달 치를 뺀다), 폼 검사(TemplateForm 견본의 흐름), 보내는 중 단추, 가짜 요청, 공용 사진 넣기 |
+| `assets/index.js`, `assets/signup.js` | 쪽마다 화면을 채우고 동작을 잇는다 |
+
+사진: `../shared/images.js`(전역 `SampleImages`)가 생기면 `index.html` 아래쪽 주석 자리에 `<script src="../shared/images.js"></script>`를 넣는다. 그 전에는 가게 사진 두 곳이 AspectRatio 빈 자리로, 근무 직원 아바타가 머리글자로 보인다. 파일이 있으면 `places`의 0·1번이 기능 소개 위(21:9)와 도입 문의 옆(4:3)에, `people`의 0번이 첫 화면 모형의 첫째 직원 아바타에 들어간다. 둘째 직원은 늘 머리글자다. 없는 스크립트를 미리 부르면 콘솔 오류가 나서 태그를 빼 두었다.
+
+## 주소로 여는 상태
+
+| 값 | 뜻 |
+| --- | --- |
+| `index.html?scenario=empty` | 제품 모형의 대기 손님이 0팀이다 |
+| `index.html?scenario=busy` | 대기 42팀. 앞 5팀만 보이고 「외 37팀」 |
+| `?scenario=long` | 아주 긴 요금제 이름(「프랜차이즈 본사·가맹점 통합 운영 요금제(…)」)과 월 1,290,000원, 긴 가게·손님 이름. 두 쪽 모두 |
+| `?scenario=error` | 문의 보내기(랜딩)와 가입하기(가입)의 첫 시도가 실패한다. 「다시 보내기」「다시 시도」는 성공한다 |
+| `index.html?billing=year` | 요금을 연간으로 연다 |
+| `index.html?step=2` | 쓰는 순서를 2단계로 연다(1~3) |
+| `index.html?form=invalid` | 도입 문의를 비워 보내 오류를 보인다 |
+| `index.html?form=submit` | 예시 값을 채워 문의를 보낸다. `&hold=1`이면 「보내는 중」에서 멈춘다 |
+| `signup.html?step=2` | 가입 2단계(번호 인증). 앞 단계는 예시 값으로 채운다. 인증번호는 화면에 적혀 있다(faker 씨앗값 8641로 정한 값). 틀리면 남은 시도 5번에서 줄어들고, 5번을 넘으면 「다시 받기」로만 풀린다 |
+| `signup.html?step=2&otp=wrong` | 번호 인증에서 틀린 번호를 넣은 오류 상태(칸 테두리, 오류 문장) |
+| `signup.html?step=3&plan=shop` | 가입 3단계, 「가게」 요금제를 골라 둔다. 인증은 마친 것으로 본다 |
+| `signup.html?invalid=1` | 지금 단계를 비워 넘기려 해 오류를 보인다 |
+| `signup.html?step=4&agree=all&submit=1` | 모두 동의하고 가입을 누른다. `scenario=error`를 붙이면 실패 화면 |
+
+시나리오 값은 화면 안의 링크를 따라가도 유지된다(샘플 모음으로 가는 링크는 빼고).
+
+## 점검 순서
+
+1. `capture.json`의 10개 상태를 밝음·어두움 × 1440·390px로 찍는다. 문의·가입을 보내는 상태는 가짜 요청이 900ms 걸리므로 1초 넘게 기다린 뒤 찍는다.
+2. 키보드로만 끝까지 간다.
+   - 랜딩: Tab 첫 정지가 「본문으로 건너뛰기」다. 모형 안 칸에는 멈추지 않는다. 쓰는 순서의 「다음 단계」, 결제 주기(방향키), 비교 표(가로 스크롤 영역), 자주 묻는 질문, 문의 폼, 바닥글 순서다.
+   - 390px: 메뉴 단추를 Enter 로 열면 첫 링크에 포커스가 가고, Esc 로 닫으면 메뉴 단추로 돌아온다.
+   - 가입: 칸을 채우고 Enter 로 다음 단계, 단계가 바뀌면 그 단계의 제목으로 포커스가 간다. 요금제는 방향키, 모두 동의는 Space. 실패하면 오류 알림으로, 끝나면 완료 알림으로 포커스가 간다.
+3. 390px 에서 비교 표를 옆으로 민다. 첫 열(기능 이름)이 제자리에 남는다.
+4. `?scenario=long&billing=year#pricing`에서 긴 요금제 이름이 카드와 비교 표 머리를 어떻게 밀어내는지 본다.
+
+`assets/app.css`에는 이 샘플에만 있는 배치(띠 간격, 모형 판, 요금 카드의 추천 테두리, 바닥글)만 둔다. Armatura 의 결함을 여기서 덮어 가리지 않는다.
+
+## 지금 보이는 결함(2026-12-05 검토)
+
+| 어디서 보이나 | 무엇 | 원인 |
+| --- | --- | --- |
+| 문의 실패 알림, 가입 실패 알림, 쓰는 순서의 단계별 화면(처음 만든 판) | `hidden`을 단 `ui-alert`·`ui-card`가 그대로 보였다. 지금은 `hidden`을 바깥 `div`에 달아 피했다. TemplateAuth 견본(`components/TemplateAuth/preview.html`의 `#au-alert`)도 같은 마크업이라 오류 알림이 처음부터 보일 것으로 추정한다 | `display`를 정한 컴포넌트(`ui-alert`, `ui-card`, `ui-stack`, `ui-btn`, `ui-form-layout` 등)에 `[hidden] { display: none }` 규칙이 없다. `ui-form-layout__summary`·`ui-field__error` 등 몇 곳에만 있다 |
+| 요금 비교 표의 기능 이름 열 | 행 머리(`th scope="row"`)가 열 머리와 같은 모양(옅은 바탕, 12px, `text-3`)이라 칸 값보다 흐리고 작다 | `table.css`의 `.ui-table th` 규칙이 `thead`와 `tbody`를 가리지 않는다. 행 머리 모양이 따로 없다 |
+| 두 쪽의 첫 Tab | TopNav 로 짠 쪽에는 본문 건너뛰기 부품이 없어 `ui-app-shell__skip`을 빌려 썼다 | 건너뛰기 링크가 AppShell 의 부분으로만 있다 |
+| 요금 비교 표(`?scenario=long`) | 긴 요금제 이름이 머리에서 한 줄로 늘어나 그 열만 넓어진다 | `.ui-table th`가 `white-space: nowrap`이다. 짧은 머리에 맞춘 규칙으로 추정한다 |
+| 쓰는 순서 | `Armatura.stepper.set`이 화면 낭독용 상태 글자를 「진행 중·완료·예정」으로 덮어쓴다. 진행이 아니라 「보는 단계」를 가리키는 쓰임에서는 샘플이 set 뒤에 다시 쓴다 | 상태 글자를 바꿀 수 없다 |
+| 앵커 이동(`#pricing` 등) | 위에 붙는 TopNav 가 제목을 가린다. 샘플이 띠에 `scroll-margin-top: var(--bar)`를 준다(관찰, 결함인지는 판단 보류) | TopNav 가 앵커 여백을 주지 않는다 |

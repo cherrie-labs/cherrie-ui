@@ -1,0 +1,16 @@
+{
+  "about": "랜딩 샘플(모아)의 캡처 상태 목록. 경로는 이 폴더 기준이다. form=submit·submit=1 상태는 가짜 요청이 900ms 뒤에 끝나므로 1초 넘게 기다린 뒤 찍는다.",
+  "pages": [
+    { "name": "landing-home", "path": "index.html", "note": "첫 화면의 대기 명단 모형부터 바닥글까지 긴 한 쪽" },
+    { "name": "landing-pricing-year", "path": "index.html?billing=year#pricing", "note": "연간 요금, 추천 요금제 강조, 기능 비교 표" },
+    { "name": "landing-long", "path": "index.html?scenario=long&billing=year#pricing", "note": "아주 긴 요금제 이름과 1,075,000원/월 금액, 긴 가게·손님 이름" },
+    { "name": "landing-empty", "path": "index.html?scenario=empty", "note": "제품 모형의 대기 손님 0팀" },
+    { "name": "landing-form-invalid", "path": "index.html?form=invalid", "note": "도입 문의를 비워 보내 오류 요약과 칸 오류 다섯 개" },
+    { "name": "landing-form-error", "path": "index.html?scenario=error&form=submit", "note": "문의 보내기 실패와 「다시 보내기」" },
+    { "name": "landing-form-sent", "path": "index.html?form=submit", "note": "문의를 보낸 뒤 받은 내용 요약" },
+    { "name": "signup-plan", "path": "signup.html?step=3&plan=shop", "note": "가입 3단계: 요금제 고르기(SelectableCard)" },
+    { "name": "signup-otp-wrong", "path": "signup.html?step=2&otp=wrong", "note": "번호 인증 2단계: 틀린 인증번호 오류, 남은 시간 03:00, 남은 시도 4번" },
+    { "name": "signup-invalid", "path": "signup.html?invalid=1", "note": "가입 1단계를 비워 넘기려 해 칸 오류 세 개" },
+    { "name": "signup-error", "path": "signup.html?scenario=error&step=4&agree=all&submit=1", "note": "약관 동의 뒤 가입 실패와 「다시 시도」" }
+  ]
+}
