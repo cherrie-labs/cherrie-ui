@@ -1,0 +1,18 @@
+/* 제품 층. 이 샘플에만 있는 배치만 둔다. 값은 토큰에서만 가져온다.
+   Armatura 의 결함을 여기서 덮어 가리지 않는다 — 이 샘플은 결함을 찾는 기준 화면이다. */
+@layer armatura, product;
+
+@layer product {
+  html, body { height: 100%; margin: 0; }
+  .ui-app-shell { height: 100vh; height: 100dvh; }
+
+  /* 오늘 현황 제목 속 숫자 */
+  .app-lead__number { font-variant-numeric: tabular-nums; }
+
+  /* 주문 상세 서랍 안 절 간격 */
+  .app-detail { display: grid; gap: var(--space-24); }
+
+  /* 위험 구역 줄 */
+  .app-danger { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-16);
+    padding: var(--space-16); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+}
