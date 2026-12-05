@@ -5,10 +5,22 @@
 
   function dialogOf(overlay) { return overlay.querySelector(".ui-dialog") || overlay; }
 
+  /* 첫 초점: data-autofocus·autofocus → (위험 확인이면) 바닥의 안전한 단추 → 본문 첫 조작부 → 바닥 첫 조작부 → 대화상자 자체.
+     머리의 닫기(X)는 건너뛴다. 위험 확인 = role="alertdialog" 이거나 위험 단추(.ui-btn--danger)가 있는 대화상자 */
   function firstFocus(overlay) {
     const dlg = dialogOf(overlay);
-    return dlg.querySelector("[data-autofocus],[autofocus]") ||
-      dlg.querySelector(Armatura.focus.selector) || dlg;
+    const marked = dlg.querySelector("[data-autofocus],[autofocus]");
+    if (marked) return marked;
+    const usable = el => !el.disabled && el.type !== "hidden" && !el.closest("[hidden]") && !el.matches(".ui-dialog__close");
+    const pick = (root, sel) => root ? [...root.querySelectorAll(sel)].find(usable) : null;
+    const foot = dlg.querySelector(".ui-dialog__foot");
+    const risky = dlg.getAttribute("role") === "alertdialog" || !!dlg.querySelector(".ui-btn--danger");
+    if (risky) {
+      const safe = pick(foot, ".ui-btn:not(.ui-btn--danger):not(.ui-btn--primary)") || pick(foot, "[data-ui-close]:not(.ui-btn--danger)");
+      if (safe) return safe;
+    }
+    return pick(dlg.querySelector(".ui-dialog__body"), Armatura.focus.selector) ||
+      pick(foot, Armatura.focus.selector) || pick(dlg, Armatura.focus.selector) || dlg;
   }
 
   function open(idOrEl, opener) {

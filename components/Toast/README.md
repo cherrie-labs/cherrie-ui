@@ -26,6 +26,9 @@
 - 변형: 기본, `ui-toast--success`·`--warning`·`--danger`·`--info`. 색은 아이콘에만 쓴다.
 - 부분: `__body`, `__title`, `__text`, `__action`, `__close`.
 - 서랍(`ui-overlay--drawer`)이나 시트(`ui-bottom-sheet`, 휴대폰의 `ui-overlay--sheet`)가 열려 있으면 토스트 영역이 80px 올라가 아래 단추 줄을 가리지 않는다(CSS `:has` 규칙이라 스크립트가 필요 없다).
+- 페이지 아래에 고정된 동작 막대(구매 단추 줄, 저장 막대)에는 `data-sticky-bottom`을 단다. 그 요소가 문서에 있고 `hidden`이 아니면 토스트 영역이 `--sticky-bottom-h`(기본 72px = `control-lg` + 위아래 12px)만큼 올라간다. 막대 높이가 다르면 `:root { --sticky-bottom-h: 88px; }`처럼 제품이 준다. 넓은 화면에서 막대를 CSS로만 감추면 규칙이 그대로 걸리니, 막대가 없는 화면에서는 `hidden`을 달거나 같은 미디어 조건에서 `--sticky-bottom-h: 0px`을 준다.
+- 화면 끝에서 띄우는 기본 거리는 `--toast-offset-bottom`(넓은 화면 24px, 480px 이하 16px + 홈 막대 안전 영역)이다. 바꾸려면 `.ui-toast-region`에 이 변수를 준다.
+- 본문 칸은 닫기 단추 앞까지 다 쓴다(`minmax(0, 1fr)`). 표시 아이콘이 없는 토스트도 본문이 넓은 칸에 놓인다.
 
 ## 행동
 

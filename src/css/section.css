@@ -7,6 +7,6 @@
 .ui-section__eyebrow { margin: 0; font: 500 12px/16px var(--font-sans); color: var(--text-3); }
 .ui-section__titleline { display: flex; align-items: baseline; gap: var(--space-8); min-width: 0; }
 .ui-section__title { margin: 0; font: 600 15px/24px var(--font-sans); color: var(--text); }
-.ui-section__count { font: 500 13px/20px var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text-3); }
+.ui-section__count { font: 500 13px/20px var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-3); }
 .ui-section__desc { margin: 0; font: 400 13px/20px var(--font-sans); color: var(--text-3); }
 .ui-section__actions { display: flex; flex: none; align-items: center; gap: var(--space-8); margin-block: calc(var(--space-4) * -1); font: 500 14px/20px var(--font-sans); }

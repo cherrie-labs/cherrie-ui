@@ -92,7 +92,7 @@
     function daysHTML(y, m, paneIdx) {
       const first = new Date(y, m, 1);
       const from = U.startOfWeek(first, o.weekStart);
-      let h = `<div class="ui-calendar__pane"><table class="ui-calendar__grid" role="grid" aria-labelledby="${uid}-t${paneIdx}"><thead><tr>`;
+      let h = `<div class="ui-calendar__pane"><table class="ui-calendar__grid" role="grid" aria-labelledby="${uid}-t${paneIdx}" data-pane-month="${y}-${U.pad(m + 1)}"><thead><tr>`;
       for (let i = 0; i < 7; i++) {
         const wd = (o.weekStart + i) % 7;
         h += `<th scope="col" abbr="${U.weekdayLong(wd)}">${U.weekdayShort(wd)}</th>`;
@@ -227,6 +227,9 @@
 
       for (const td of cells) {
         const btn = td.firstChild, iso = td.getAttribute("data-date");
+        /* 다른 달 날짜 표시는 그릴 때뿐 아니라 갱신 때마다 표의 달(data-pane-month)과 견줘 다시 붙인다 */
+        const paneMonth = td.closest("table")?.getAttribute("data-pane-month");
+        if (paneMonth) iso.slice(0, 7) !== paneMonth ? td.setAttribute("data-outside", "") : td.removeAttribute("data-outside");
         let sel = false, kind = null, pv = false;
         if (isRange()) {
           const rk = rangeKind(iso);

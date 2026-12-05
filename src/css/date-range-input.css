@@ -9,14 +9,21 @@
 .ui-date-range-input__box:hover { border-color: var(--border-hover); }
 .ui-date-range-input__box:focus-within { border-color: var(--accent); }
 .ui-date-range-input__box:has(input[aria-invalid="true"]) { border-color: var(--danger); }
+/* 두 날짜는 다른 입력 칸처럼 왼쪽 안쪽 여백(space-12)에서 시작하고 내용 폭(10ch = 「2026-10-15」)만 차지한다.
+   「~」는 첫 날짜 바로 뒤, 남는 폭은 둘째 날짜 뒤(지우기·달력 단추 앞)로 간다 */
 .ui-date-range-input__field {
-  flex: 1 1 0; min-width: 0; width: 100%; height: 100%; padding: 0; text-align: center;
+  flex: 0 1 10ch; min-width: 0; width: 10ch; height: 100%; padding: 0; text-align: start;
   background: transparent; color: var(--text); border: 0;
   font: 400 15px/24px var(--font-sans); font-variant-numeric: tabular-nums;
+}
+/* 내용 크기를 아는 브라우저는 글자(비면 자리 표시) 폭에 꼭 맞춘다: 「시작일 ~ 종료일」도 붙어 읽힌다 */
+@supports (field-sizing: content) {
+  .ui-date-range-input__field { field-sizing: content; flex: 0 1 auto; width: auto; max-width: 10ch; }
 }
 .ui-date-range-input__field::placeholder { color: var(--text-3); }
 .ui-date-range-input__field:focus-visible { outline: 0; }
 .ui-date-range-input__sep { flex: none; color: var(--text-3); }
+.ui-date-range-input__sep + .ui-date-range-input__field { margin-inline-end: auto; }
 .ui-date-range-input__clear, .ui-date-range-input__open { flex: none; }
 .ui-date-range-input__clear[hidden] { display: none; }
 .ui-date-range-input__box[data-disabled] { background: var(--surface-sunken); border-color: var(--border); }

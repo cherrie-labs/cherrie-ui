@@ -24,10 +24,26 @@
       list[(i + list.length) % list.length].focus();
     }
 
+    /* 자리 잡기: 오른쪽이 넘치면 data-align="end"(단추 오른쪽 끝에 맞춤).
+       아래 공간이 메뉴 높이보다 모자라고 위 공간이 더 크면 data-side="top"(단추 위로 연다).
+       고른 쪽도 모자라면 data-fit 과 그 공간 높이(--_menu-max-h)를 두고 메뉴 안에서 스크롤한다.
+       크기는 배율 움직임의 영향을 받지 않는 offset 값으로 잰다 */
     function place() {
       menu.removeAttribute("data-align");
-      const r = menu.getBoundingClientRect();
-      if (r.right > window.innerWidth) menu.setAttribute("data-align", "end");
+      menu.removeAttribute("data-side");
+      menu.removeAttribute("data-fit");
+      menu.style.removeProperty("--_menu-max-h");
+      const edge = 8;
+      const anchor = (menu.offsetParent && menu.offsetParent !== document.body ? menu.offsetParent : trigger).getBoundingClientRect();
+      const gap = Math.min(Math.max(menu.getBoundingClientRect().top - anchor.bottom, 0), 16); /* top: calc(100% + 4px). 배율 원점이 위라 top 은 움직임과 무관하다 */
+      const h = menu.scrollHeight + (menu.offsetHeight - menu.clientHeight);
+      const below = window.innerHeight - anchor.bottom - gap - edge;
+      const above = anchor.top - gap - edge;
+      let room = below;
+      if (h > below && above > below) { menu.setAttribute("data-side", "top"); room = above; }
+      if (h > room) { menu.setAttribute("data-fit", ""); menu.style.setProperty("--_menu-max-h", `${Math.max(room, 0)}px`); }
+      const left = menu.getBoundingClientRect().left;
+      if (left + menu.offsetWidth > window.innerWidth) menu.setAttribute("data-align", "end");
     }
 
     function onDocPointer(e) {

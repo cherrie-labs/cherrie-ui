@@ -21,7 +21,7 @@
 </div>
 ```
 
-- 크기: `ui-avatar--sm`(24px), 기본(32px), `--lg`(40px), `--xl`(64px). 글자 크기는 아바타 크기의 40%로 따라간다.
+- 크기: `ui-avatar--sm`(24px), 기본(32px), `--lg`(40px), `--xl`(64px). 머리글자 크기는 아바타 크기의 40%로 따라가되 11px 아래로 내려가지 않는다(`--sm`은 11px 600). 글자색 `accent-text`는 바탕 `accent-soft` 위에서 두 테마 모두 4.5:1 이상이다(`scripts/check_contrast.py`가 잰다).
 - 상태 점: `ui-avatar__status--online`·`--away`·`--busy`. 점이 없으면 중립 색이다.
 - 사진은 `img`를 안에 넣는다. 사진이 없을 때 머리글자로 대신한다.
 - 겹침(`ui-avatar-stack`)은 아바타 크기의 25%다(기본 8px, `--xl`이면 16px). 안에 아이콘(익명·탈퇴)을 두면 아바타 크기의 60%로 줄어든다.

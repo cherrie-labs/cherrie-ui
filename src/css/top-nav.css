@@ -23,16 +23,18 @@
 .ui-top-nav__link:hover { background: var(--surface-hover); color: var(--text); }
 .ui-top-nav__link:active { background: var(--surface-pressed); }
 .ui-top-nav__link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-.ui-top-nav__link[aria-current="page"] { color: var(--text); }
+/* 현재 쪽: 글자를 --text + 600 으로 올리고, 밑줄은 항목의 안쪽 여백까지 포함한 폭으로 긋는다(한 글자 메뉴도 38px 이상, 점처럼 짧아지지 않는다) */
+.ui-top-nav__link[aria-current="page"] { color: var(--text); font-weight: 600; }
 .ui-top-nav__link[aria-current="page"]::after {
-  content: ""; position: absolute; left: var(--space-12); right: var(--space-12); bottom: calc(-1 * var(--space-8) - 1px); height: 2px; background: var(--accent);
+  content: ""; position: absolute; inset-inline: 0; bottom: calc(-1 * var(--space-8) - 1px); height: 2px; background: var(--accent);
 }
 .ui-top-nav__link svg { width: var(--icon-sm); height: var(--icon-sm); flex: none; }
 .ui-top-nav__link[aria-expanded="true"] { color: var(--text); background: var(--surface-hover); }
 .ui-top-nav__actions { display: flex; align-items: center; gap: var(--space-4); flex: none; margin-left: auto; }
 .ui-top-nav__avatar { display: inline-flex; padding: 0; border: 0; border-radius: var(--radius-full); background: none; cursor: pointer; }
 .ui-top-nav__avatar:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-.ui-top-nav .ui-top-nav__toggle { display: none; }
+/* 햄버거 단추는 앱 틀의 메뉴 단추(ui-app-shell__menu)와 같은 40px(control-md)다 */
+.ui-top-nav .ui-top-nav__toggle { display: none; --_h: var(--control-md); width: var(--control-md); height: var(--control-md); }
 /* 폭이 768px 미만이면 링크가 접히고 메뉴 단추가 보인다 */
 @container ui-top-nav (max-width: 767px) {
   .ui-top-nav__inner { gap: var(--space-12); padding-inline: var(--space-16); }

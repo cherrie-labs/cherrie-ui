@@ -22,6 +22,7 @@
 - 변형: 기본(info), `ui-alert--success`·`--warning`·`--danger`.
 - 부분: `__body`, `__title`, `__text`, `__actions`. 아이콘은 첫 자식 `svg`다(`icon-md`).
 - 상태 색은 아이콘과 제목에 쓰고, 본문은 `text` 색이다.
+- 본문 안 목록(`ui-alert__body`의 `ul`·`ol`, 예: 폼 오류 요약)은 점이 제목 글자 시작선에 오고 글은 그 뒤에 온다. `ui-alert--danger` 안의 포커스 링은 `focus-ring-danger`다(2026-12-06).
 
 ## 소비자가 주는 것
 

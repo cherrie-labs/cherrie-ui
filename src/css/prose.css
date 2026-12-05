@@ -50,8 +50,16 @@
   border: solid var(--text-on-accent); border-width: 0 2px 2px 0; rotate: 45deg;
 }
 
-.ui-prose blockquote { margin-left: 0; margin-right: 0; padding: var(--space-12) var(--space-16); border-radius: var(--radius-lg); background: var(--surface-sunken); color: var(--text-2); }
-.ui-prose blockquote > * + * { margin-top: var(--space-8); }
+/* 마크다운 인용은 Blockquote 부품과 한 모양이다: 배경 없이 본문 글자(--text), 왼쪽에 따옴표 기호(quotes fill, text-3), 본문은 기호 폭 + 12px 들여 쓴다.
+   Blockquote 부품(.ui-blockquote) 안의 blockquote 에는 걸지 않는다 — 부품이 제 모양을 가진다 */
+:where(.ui-prose) blockquote:not(.ui-blockquote *) {
+  position: relative; margin-inline: 0; padding: 0 0 0 calc(var(--icon-lg) + var(--space-12)); color: var(--text);
+}
+:where(.ui-prose) blockquote:not(.ui-blockquote *)::before {
+  content: ""; position: absolute; left: 0; top: 0; width: var(--icon-lg); height: var(--icon-lg); background: var(--text-3);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M116,72v88a48.05,48.05,0,0,1-48,48,8,8,0,0,1,0-16,32,32,0,0,0,32-32v-8H40a16,16,0,0,1-16-16V72A16,16,0,0,1,40,56h60A16,16,0,0,1,116,72ZM216,56H156a16,16,0,0,0-16,16v64a16,16,0,0,0,16,16h60v8a32,32,0,0,1-32,32,8,8,0,0,0,0,16,48.05,48.05,0,0,0,48-48V72A16,16,0,0,0,216,56Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M116,72v88a48.05,48.05,0,0,1-48,48,8,8,0,0,1,0-16,32,32,0,0,0,32-32v-8H40a16,16,0,0,1-16-16V72A16,16,0,0,1,40,56h60A16,16,0,0,1,116,72ZM216,56H156a16,16,0,0,0-16,16v64a16,16,0,0,0,16,16h60v8a32,32,0,0,1-32,32,8,8,0,0,0,0,16,48.05,48.05,0,0,0,48-48V72A16,16,0,0,0,216,56Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+:where(.ui-prose) blockquote:not(.ui-blockquote *) > * + * { margin-top: var(--space-8); }
 .ui-prose hr { height: 0; border: 0; border-top: 1px solid var(--border); margin-block: var(--space-24); }
 
 /* 코드 — 인라인은 ui-code 모양, 블록은 CodeBlock 모양(감싸지 않은 pre 도 같은 얼굴) */
@@ -81,7 +89,7 @@
 /* 그림 */
 .ui-prose img { display: block; max-width: 100%; height: auto; border-radius: var(--radius-lg); }
 /* 간격은 위의 흐름 규칙(> * + *)이 준다. 여기서 margin 을 0 으로 두면 그 간격이 지워진다 */
-.ui-prose figure:not(.ui-code-block, .ui-mermaid) > figcaption { margin-top: var(--space-8); font: 500 12px/16px var(--font-sans); color: var(--text-3); }
+.ui-prose figure:not(.ui-code-block, .ui-mermaid, .ui-blockquote) > figcaption { margin-top: var(--space-8); font: 500 12px/16px var(--font-sans); color: var(--text-3); }
 
 /* 접는 상자 */
 .ui-prose details { border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }

@@ -99,10 +99,14 @@
 
     function setError(msg) { U.showError(host, input, msg, box); }
 
+    /* 지우기(×)는 칸에 글자가 있으면 보인다. 잘못 친 날짜로 오류가 난 동안에도 한 번에 비울 수 있게 한다 */
+    function syncClear() {
+      clearBtn.hidden = !(value || input.value.trim()) || input.disabled || input.readOnly;
+    }
     function render() {
       input.value = show(value);
       hidden.value = value;
-      clearBtn.hidden = !value || input.disabled || input.readOnly;
+      syncClear();
     }
     function emit() {
       hidden.dispatchEvent(new Event("change", { bubbles: true }));
@@ -126,7 +130,7 @@
       }
       if (r.error) {
         const changed = value !== "";
-        value = ""; hidden.value = ""; clearBtn.hidden = true;
+        value = ""; hidden.value = ""; syncClear();
         setError(r.error === "invalid" ? "없는 날짜입니다. 월과 일을 확인해 주세요." : `날짜 형식이 맞지 않습니다. ${example()} 꼴로 입력해 주세요.`);
         if (changed) emit();
         return;
@@ -135,7 +139,7 @@
       const msg = problem(iso);
       if (msg) {
         const ch = value !== "";
-        value = ""; hidden.value = ""; clearBtn.hidden = true;
+        value = ""; hidden.value = ""; syncClear();
         setError(msg);
         if (ch) emit();
         return;
@@ -194,6 +198,7 @@
       pv.close(true);
     }
     function onInput() {
+      syncClear();
       if (input.getAttribute("aria-invalid") === "true") {
         const r = U.parseDateText(input.value);
         if (r.date && !problem(U.toISO(r.date))) setError("");
@@ -218,7 +223,7 @@
       const off = input.disabled || input.readOnly;
       openBtn.disabled = off;
       clearBtn.disabled = off;
-      clearBtn.hidden = !value || off;
+      syncClear();
       if (off && pv.isOpen()) pv.close(false);
     }
     const mo = new MutationObserver(applyState);

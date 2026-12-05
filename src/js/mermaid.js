@@ -178,7 +178,7 @@
     const zoomOut = iconBtn("축소", "magnifying-glass-minus", () => { zoomBy(-0.25); });
     const zoomLabel = mk("span", "ui-mermaid__zoom", "100%");
     const zoomIn = iconBtn("확대", "magnifying-glass-plus", () => { zoomBy(0.25); });
-    const fitBtn = iconBtn("화면에 맞추기", "corners-in", () => { auto = true; fit(); });
+    const fitBtn = iconBtn("화면에 맞추기", "corners-in", () => { auto = true; fitAll = true; fit(); });
     const zoomGroup = mk("div", "ui-mermaid__tools");
     [zoomOut.anchor, zoomLabel, zoomIn.anchor, fitBtn.anchor].forEach(n => { zoomGroup.appendChild(n); });
     const copyBtn = iconBtn("원문 복사", "copy", copy);
@@ -253,17 +253,20 @@
       zoomOut.button.disabled = z <= 0.25;
       zoomIn.button.disabled = z >= 3;
     }
-    function fit() {
+    const READABLE = 0.7; // Armatura 로 그린 그림을 저절로 줄이는 한도
+    let fitAll = false;   // 「화면에 맞추기」를 눌렀으면 한도 없이 맞춘다(창 크기가 바뀌어도)
+    function fit(force = fitAll) {
       if (!nat) return;
       const avail = viewport.clientWidth - 2 * parseFloat(getComputedStyle(viewport).paddingLeft || 0);
       z = Math.max(0.25, Math.min(1, avail > 0 ? avail / nat.w : 1));
+      if (!force && own === "armatura" && z < READABLE) z = 1;
       apply();
     }
-    function zoomBy(d) { auto = false; z = Math.min(3, Math.max(0.25, Math.round((z + d) * 100) / 100)); apply(); }
+    function zoomBy(d) { auto = false; fitAll = false; z = Math.min(3, Math.max(0.25, Math.round((z + d) * 100) / 100)); apply(); }
     viewport.addEventListener("keydown", e => {
       if (e.key === "+" || e.key === "=") zoomBy(0.25);
       else if (e.key === "-") zoomBy(-0.25);
-      else if (e.key === "0") { auto = true; fit(); }
+      else if (e.key === "0") { auto = true; fitAll = true; fit(); }
     });
     let ro = null;
     if (window.ResizeObserver) {
@@ -357,8 +360,9 @@
       state = "drawn";
       refreshPanels();
       if (first) { stage.classList.remove("ui-mermaid__rendered"); void stage.offsetWidth; stage.classList.add("ui-mermaid__rendered"); }
-      /* 읽을 수 있는 크기를 지킨다: 처음엔 100%로 두고 넘치면 스크롤. 「화면에 맞추기」를 누르면 줄인다 */
-      auto = false; z = 1; apply();
+      /* 칸보다 조금 넓은 그림(70% 이상으로 줄여 들어가는 그림)은 칸에 맞춰 줄인다. 글자가 70% 밑으로 작아질 만큼 넓은 그림은
+         읽을 수 있는 크기를 지켜 100%로 두고 가로로 넘긴다. 「화면에 맞추기」를 누르면 그때는 끝까지 줄인다 */
+      auto = true; fit();
     }
 
     function draw() {

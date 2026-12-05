@@ -1,6 +1,8 @@
-/* Kbd — 기본 .ui-kbd 는 tooltip.css 에 있다. 여기는 크기와 키 조합만 더한다 */
-.ui-kbd--sm { min-width: 16px; padding: 0 3px; font-size: 10px; line-height: 14px; }
-.ui-kbd--lg { min-width: 24px; padding: 0 var(--space-6); font-size: 13px; line-height: 22px; }
+/* Kbd — 기본 .ui-kbd 는 tooltip.css 에 있다. 여기는 크기와 키 조합만 더한다.
+   tooltip.css 가 묶음에서 이 파일보다 뒤에 오고 font 줄임 속성으로 글자 크기·줄 높이를 다시 정하므로, 크기 변형은 .ui-kbd 와 함께 건다 */
+/* 작은 크기: 글자 11px(⌘ 같은 기호가 읽히는 하한), 높이 20px(선 포함). 글 속 키(ui-prose kbd, 12px·21px)와 한 단계 차이다 */
+.ui-kbd.ui-kbd--sm { min-width: 20px; padding: 0 var(--space-4); font-size: 11px; line-height: 18px; }
+.ui-kbd.ui-kbd--lg { min-width: 24px; padding: 0 var(--space-6); font-size: 13px; line-height: 22px; }
 
 /* 키 조합: ⌘ + K */
 .ui-kbd-combo { display: inline-flex; align-items: center; gap: var(--space-4); vertical-align: baseline; white-space: nowrap; }

@@ -26,3 +26,14 @@
 .ui-heading-row__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); margin-inline-start: auto; font: 500 14px/20px var(--font-sans); }
 /* 좁은 폭에서는 단추가 제목 아래 줄로 내려가므로, 오른쪽에 떠 있지 않게 왼쪽에 붙인다 */
 @container (max-width: 520px) { .ui-heading-row__actions { margin-inline-start: 0; flex-basis: 100%; } }
+
+/* 제목 줄이 든 묶음: 묶음 폭을 잰다. 넓을 때는 위 설명·제목 줄·아래 설명을 한 줄씩 쌓는다(격자와 같은 모양).
+   좁을 때(520px 미만)는 제목 줄을 풀어(display: contents) 제목·배지는 그대로 한 줄에 두고, 단추만 설명 뒤로 보낸다 */
+.ui-heading-group:has(> .ui-heading-row) { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-12); container: ui-heading-group / inline-size; }
+.ui-heading-group:has(> .ui-heading-row) > * { flex: 0 0 100%; min-width: 0; }
+/* 제목 줄도 컨테이너라, 이름(ui-heading-group)으로 바깥 묶음의 폭을 묻는다 */
+@container ui-heading-group (max-width: 519.98px) {
+  .ui-heading-group > .ui-heading-row { display: contents; }
+  .ui-heading-group > .ui-heading-row > * { flex: 0 1 auto; }
+  .ui-heading-group > .ui-heading-row > .ui-heading-row__actions { order: 1; flex: 0 0 100%; margin-inline-start: 0; margin-top: var(--space-8); }
+}

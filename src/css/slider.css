@@ -2,13 +2,13 @@
 .ui-slider { --_thumb: 18px; display: grid; gap: var(--space-8); width: 100%; }
 .ui-slider__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-12); }
 .ui-slider__label { font: 500 14px/20px var(--font-sans); color: var(--text); }
-.ui-slider__value { font: 500 13px/20px var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text-2); }
+.ui-slider__value { font: 500 13px/20px var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-2); }
 .ui-slider__scale { display: flex; justify-content: space-between; font: 500 12px/16px var(--font-sans); color: var(--text-3); font-variant-numeric: tabular-nums; }
 
 .ui-slider__input {
   --_p: 0;
   --_fill: var(--accent);
-  --_track: var(--surface-sunken);
+  --_track: var(--control-track);
   -webkit-appearance: none; appearance: none;
   display: block; width: 100%; height: var(--_thumb); margin: 0; padding: 0;
   background: transparent; cursor: pointer;
@@ -27,12 +27,12 @@
 .ui-slider__input::-webkit-slider-thumb {
   -webkit-appearance: none; appearance: none; box-sizing: border-box;
   width: var(--_thumb); height: var(--_thumb); margin-top: calc((4px - var(--_thumb)) / 2);
-  border: 2px solid var(--border-strong); border-radius: var(--radius-full); background: var(--surface);
+  border: 2px solid var(--control-border); border-radius: var(--radius-full); background: var(--control-knob);
   transition: border-color var(--duration-quick) var(--ease-smooth-out), transform var(--duration-quick) var(--ease-smooth-out);
 }
 .ui-slider__input::-moz-range-thumb {
   box-sizing: border-box; width: var(--_thumb); height: var(--_thumb);
-  border: 2px solid var(--border-strong); border-radius: var(--radius-full); background: var(--surface);
+  border: 2px solid var(--control-border); border-radius: var(--radius-full); background: var(--control-knob);
   transition: border-color var(--duration-quick) var(--ease-smooth-out), transform var(--duration-quick) var(--ease-smooth-out);
 }
 .ui-slider__input:active::-webkit-slider-thumb { border-color: var(--accent); transform: scale(1.1); }

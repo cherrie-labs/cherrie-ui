@@ -39,7 +39,7 @@
 | `ui-table--compact` · `--comfortable` | 셀 세로 `space-6` · `space-16`(기본 `space-12`) |
 | `ui-table--fixed` | 고정 배치. 열 너비는 `col`로 준다 |
 | `ui-table-wrap--scroll` | 세로 스크롤. 높이는 `--_max`(기본 480px), 머리는 위에 붙는다 |
-| `ui-table__sticky` | 첫 열 고정. 가로로 밀면 오른쪽에 `border` 선이 생긴다 |
+| `ui-table__sticky` | 첫 열 고정. 오른쪽 구분선은 같은 칸의 안쪽 그림자(`inset -1px 0 var(--border)`)라 아래 선과 끊기지 않는다 |
 | `ui-table__select` | 선택 열(폭 40px, `ui-check`를 가운데). 선택된 행은 `aria-selected="true"` |
 | `ui-table__actions` | 행 동작 열. 포인터에서는 행에 올리거나 포커스가 들어올 때만 진하고, 터치에서는 늘 보인다 |
 | `ui-table__truncate` | 안쪽 요소를 한 줄로 줄인다. 폭은 `--_w`(기본 240px). `title`로 전체를 보인다 |
@@ -76,3 +76,10 @@
 - 행 전체를 누르게 하면서 안에 단추를 겹쳐 두지 않는다.
 - 상태를 점이나 색 하나로만 말하지 않는다.
 - 행 높이 변형이나 `--_max`를 인라인 값으로 새로 만들지 않는다. 정해진 변형 중에서 고른다.
+
+## 좁은 폭과 넘침
+
+- 숫자 칸(`ui-table__num`)은 본문 글꼴에 `tabular-nums`다. 같은 화면의 다른 금액과 숫자 모양이 같다.
+- `ui-table-wrap`이 가로로 넘치면 더 있는 쪽 끝에 안쪽 그림자가 생긴다. 넘침은 스크립트(`bundle.js` 코어)가 재어 `data-overflow-start`·`data-overflow-end`를 단다. 첫 열이 고정된 표는 시작 쪽 그림자 대신 고정 칸의 구분선이 그 몫을 한다.
+- 감싸개는 표와 그림자를 한 칸에 겹치는 격자(`minmax(min-content, 1fr)`)다. 표 말고 다른 요소를 감싸개에 직접 넣지 않는다.
+- 상세 행 안에 하위 표(`td > .ui-table`)를 두면 칸 여백 없이 부모 열 격자에 붙는다. DataTable이 부모 열 폭을 복사해 숫자 열을 위아래로 맞춘다.

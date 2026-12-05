@@ -57,9 +57,28 @@
     return li;
   }
 
+  /* 필수(input 의 required 또는 .ui-upload 의 data-required)면 올린 파일이 하나도 없을 때 칸에 setCustomValidity 를 건다.
+     file input 은 고를 때마다 값을 비우므로 브라우저의 required 대신 이 검사를 쓴다. FieldValidate 가 제출 때 이 문장으로
+     aria-invalid 와 오류 문구(.ui-field__error)를 붙이고, 파일이 들어오면 여기서 떼어 낸다 */
+  function syncValidity(root) {
+    const input = root.querySelector(".ui-upload__input");
+    if (!input || !root.hasAttribute("data-required")) return;
+    const ok = root.querySelectorAll('.ui-upload__item:not([data-state="error"]):not([data-state="closing"])').length;
+    input.setCustomValidity(ok ? "" : input.getAttribute("data-error-missing") || "파일을 하나 이상 올려 주세요.");
+    if (ok && input.getAttribute("aria-invalid") === "true") {
+      input.removeAttribute("aria-invalid");
+      const field = root.closest(".ui-field");
+      const box = field && field.querySelector(".ui-field__error");
+      if (box && !field.querySelector('[aria-invalid="true"]')) box.hidden = true;
+    }
+  }
+
   function remove(root, li, file) {
+    li.setAttribute("data-state", "closing");
+    syncValidity(root);
     Armatura.motion.leave(li, () => {
       if (li.parentNode) li.parentNode.removeChild(li);
+      syncValidity(root);
       emit(root, "ui-upload:remove", { file });
     });
   }
@@ -79,6 +98,7 @@
         rows.push(row);
       }
     });
+    syncValidity(root);
     /* 실제 올리기는 소비자 몫이다. 받은 File 목록과 행을 넘긴다 */
     emit(root, "ui-upload:files", { files: accepted, rows, rejected });
   }
@@ -89,6 +109,8 @@
     const input = el.querySelector(".ui-upload__input");
     const list = el.querySelector(".ui-upload__list");
     if (!drop || !input || !list) return;
+    if (input.required) { input.required = false; el.setAttribute("data-required", ""); }
+    syncValidity(el);
     let depth = 0;
 
     function onEnter(e) { e.preventDefault(); depth++; drop.setAttribute("data-dragging", ""); }
@@ -140,6 +162,7 @@
       const bar = row.querySelector(".ui-progress");
       if (bar) bar.parentNode.removeChild(bar);
       row.setAttribute("data-state", "error");
+      syncValidity(row.closest(".ui-upload"));
       let msg = row.querySelector(".ui-upload__error");
       if (!msg) { msg = document.createElement("p"); msg.className = "ui-upload__error"; row.appendChild(msg); }
       msg.textContent = message;

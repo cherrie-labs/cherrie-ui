@@ -35,6 +35,10 @@
   --border: var(--neutral-200);
   --border-strong: var(--neutral-300);
   --border-hover: var(--neutral-400);
+  --control-track: var(--neutral-200);
+  --control-knob: var(--neutral-0);
+  --control-border: var(--neutral-400);
+  --control-selected: var(--neutral-0);
   --text: var(--neutral-900);
   --text-2: var(--neutral-700);
   --text-3: var(--neutral-500);
@@ -47,6 +51,7 @@
   --accent-soft-hover: var(--brand-100);
   --accent-text: var(--brand-600);
   --focus-ring: var(--brand-500);
+  --focus-ring-danger: var(--danger);
   --success: oklch(56% 0.1 165);
   --success-soft: oklch(95.6% 0.028 165);
   --success-text: oklch(44% 0.08 165);
@@ -107,6 +112,10 @@
   --border: var(--neutral-700);
   --border-strong: var(--neutral-700);
   --border-hover: var(--neutral-500);
+  --control-track: var(--neutral-700);
+  --control-knob: var(--neutral-0);
+  --control-border: var(--neutral-500);
+  --control-selected: var(--neutral-700);
   --text: var(--neutral-50);
   --text-2: var(--neutral-300);
   --text-3: oklch(72% 0.011 255);
@@ -119,6 +128,7 @@
   --accent-soft-hover: var(--brand-800);
   --accent-text: var(--brand-300);
   --focus-ring: var(--brand-400);
+  --focus-ring-danger: var(--danger);
   --success: oklch(72% 0.11 165);
   --success-soft: oklch(27% 0.04 165);
   --success-text: oklch(84% 0.08 165);
@@ -180,6 +190,10 @@
     --border: var(--neutral-700);
     --border-strong: var(--neutral-700);
     --border-hover: var(--neutral-500);
+    --control-track: var(--neutral-700);
+    --control-knob: var(--neutral-0);
+    --control-border: var(--neutral-500);
+    --control-selected: var(--neutral-700);
     --text: var(--neutral-50);
     --text-2: var(--neutral-300);
     --text-3: oklch(72% 0.011 255);
@@ -192,6 +206,7 @@
     --accent-soft-hover: var(--brand-800);
     --accent-text: var(--brand-300);
     --focus-ring: var(--brand-400);
+    --focus-ring-danger: var(--danger);
     --success: oklch(72% 0.11 165);
     --success-soft: oklch(27% 0.04 165);
     --success-text: oklch(84% 0.08 165);

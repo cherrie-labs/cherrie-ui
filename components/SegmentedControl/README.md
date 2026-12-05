@@ -24,6 +24,7 @@
 - 아이콘만: 라벨에 `ui-segmented__item--icon`, 이름은 `input`의 `aria-label`. 아이콘과 글자를 같이 넣어도 된다.
 - 크기: 기본(`control-md`) · `ui-segmented--sm`(`control-sm`). 한 줄을 채우려면 `ui-segmented--block`.
 - 칸은 모두 같은 폭이다(가장 긴 칸 기준). 알약이 `translate`만으로 움직이기 때문이다.
+- 알약 바탕은 `control-selected`다. 밝은 테마에서는 흰색, 어두운 테마에서는 틀(`surface-sunken`)보다 밝은 `neutral-700`이라 어느 테마에서나 고른 칸이 틀과 갈린다.
 
 ## 행동
 
@@ -51,3 +52,8 @@
 - 칸마다 내용 패널을 달지 않는다. 그건 `Tabs`다.
 - 아무것도 고르지 않은 상태를 만들지 않는다.
 - 알약을 `width`로 움직이는 코드를 더하지 않는다.
+
+## 좁은 폭과 넘침
+
+- 칸은 글자 폭 + 같은 좌우 여백이다. 같은 폭이 필요하면 `--block`(칸 폭이 같고 전체 폭)을 쓴다.
+- 칸이 넘치면 마지막 칸 뒤에 여백이 생기고, 더 있는 쪽 끝이 흐려진다(`data-overflow-start`·`data-overflow-end`, 코어 스크립트가 잰다).

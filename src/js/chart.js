@@ -502,12 +502,13 @@
         left = Math.max(28, Math.ceil(lw) + 14);
         right = 12;
       }
-      /* 끝 라벨(4개 이하·자리가 있을 때만) */
+      /* 끝 라벨(계열 2~4개): 가장 긴 라벨 폭을 재서 그만큼 오른쪽 여백을 늘린다. 그러고도 판 폭이 60%(최소 160px) 남으면 그린다.
+         넓은 화면과 좁은 화면에 같은 규칙이다. 자리가 없으면 그리지 않고 범례(계열이 둘 이상이면 늘 있다)가 대신한다 */
       let endLabels = false, labelW = 0;
-      if (!spark && vis.length >= 2 && vis.length <= 4 && W >= 420) {
+      if (!spark && vis.length >= 2 && vis.length <= 4) {
         vis.forEach(s => { labelW = Math.max(labelW, Math.min(112, textW(s.label, 12))); });
-        right = Math.ceil(labelW) + 22;
-        endLabels = true;
+        const r2 = Math.ceil(labelW) + 22;
+        if (W - left - r2 >= Math.max(160, (W - left) * 0.6)) { right = r2; endLabels = true; }
       }
       const pw = W - left - right, ph = H - top - bottom;
       function py(v) { return top + (1 - (v - yscale.min) / (yscale.max - yscale.min)) * ph; }
@@ -578,13 +579,16 @@
           ends.push({ s, x: lp[0], y: lp[1] });
         }
       });
-      /* 끝 라벨이 서로 14px 안에 겹치면 모두 접고 범례·툴팁에 맡긴다 */
-      if (endLabels) {
-        const ys = ends.map(e => e.y).sort((a, b) => a - b);
-        let ok = true;
-        for (let q = 1; q < ys.length; q++) if (ys[q] - ys[q - 1] < 14) ok = false;
-        if (ok) ends.forEach(e => {
-          const tx = svg("text", { x: e.x + 12, y: e.y, "dominant-baseline": "central", class: "ui-chart__label" }, gMarks);
+      /* 끝 라벨이 서로 14px 안에 붙으면 위아래로 벌려 놓는다(판 위아래 4px 까지). 벌릴 자리도 없으면 모두 접고 범례·툴팁에 맡긴다 */
+      if (endLabels && ends.length) {
+        const GAPY = 14, lo2 = top - 4, hi2 = top + ph + 4;
+        const order = ends.slice().sort((a, b) => a.y - b.y);
+        const ys = order.map(e => e.y);
+        for (let q = 1; q < ys.length; q++) ys[q] = Math.max(ys[q], ys[q - 1] + GAPY);
+        ys[ys.length - 1] = Math.min(ys[ys.length - 1], hi2);
+        for (let q = ys.length - 2; q >= 0; q--) ys[q] = Math.min(ys[q], ys[q + 1] - GAPY);
+        if (ys[0] >= lo2) order.forEach((e, q) => {
+          const tx = svg("text", { x: e.x + 12, y: r1(ys[q]), "dominant-baseline": "central", class: "ui-chart__label" }, gMarks);
           tx.textContent = truncate(e.s.label, 112, 12);
         });
       }
@@ -676,12 +680,29 @@
       function vpx(v) { return hor ? left + (v - nt.min) / (nt.max - nt.min) * pw : top + (1 - (v - nt.min) / (nt.max - nt.min)) * ph; }
       const bandLen = (hor ? ph : pw) / n, bandStart = hor ? top : left;
 
+      /* 가로 막대 끝 값 라벨이 차지할 상자. 격자선은 이 상자를 비켜 끊어 그린다 — 「38만원」이 40만 선 위에 걸쳐도 선이 글자 사이로 비치지 않는다.
+         바탕을 칠하지 않으므로 판이 어떤 색(bg·surface, 밝음·어두움)이어도 맞는다 */
+      const labelBoxes = [];
+      if (hor && wantLabels && !stackMode) rows.forEach((r, i) => {
+        const v = val(r, vis[0]);
+        if (v === null || !(v > 0)) return;
+        const w = textW(labelOf(i), 12), x0 = vpx(v) + 8;
+        if (x0 + w > W - 2) return;
+        const cy = bandStart + bandLen * (i + 0.5);
+        labelBoxes.push({ x0: x0 - 3, x1: x0 + w + 3, y0: cy - 9, y1: cy + 9 });
+      });
+      function vline(p, cls) {
+        const cuts = labelBoxes.filter(b => p >= b.x0 && p <= b.x1).sort((a, b) => a.y0 - b.y0);
+        let y = top;
+        cuts.forEach(b => { if (b.y0 > y) svg("line", { x1: p, x2: p, y1: y, y2: b.y0, class: cls }, gGrid); y = Math.max(y, b.y1); });
+        if (y < top + ph) svg("line", { x1: p, x2: p, y1: y, y2: top + ph, class: cls }, gGrid);
+      }
       const gGrid = svg("g", { class: "ui-chart__grid" }, s0);
       const gAxis = svg("g", { class: "ui-chart__axis" }, s0);
       nt.ticks.forEach(t => {
         const p = Math.round(vpx(t)) + 0.5;
         const base = t === 0;
-        if (hor) svg("line", { x1: p, x2: p, y1: top, y2: top + ph, class: `ui-chart__gridline${base ? " ui-chart__gridline--base" : ""}` }, gGrid);
+        if (hor) vline(p, `ui-chart__gridline${base ? " ui-chart__gridline--base" : ""}`);
         else svg("line", { x1: left, x2: left + pw, y1: p, y2: p, class: `ui-chart__gridline${base ? " ui-chart__gridline--base" : ""}` }, gGrid);
         const txt = pctMode ? fmt.share(t) : fmt.tick(t);
         if (hor) {

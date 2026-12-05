@@ -4,12 +4,15 @@
 .ui-upload__drop {
   position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--space-8);
   padding: var(--space-32) var(--space-16); text-align: center; cursor: pointer;
-  border: 1px dashed var(--border-strong); border-radius: var(--radius-lg); background: var(--surface);
+  border: 1px dashed var(--control-border); border-radius: var(--radius-lg); background: var(--surface);
   transition: background-color var(--duration-quick) var(--ease-smooth-out), border-color var(--duration-quick) var(--ease-smooth-out);
 }
 .ui-upload__drop:hover { background: var(--surface-hover); }
 .ui-upload__drop[data-dragging] { border-color: var(--accent); background: var(--accent-soft); }
 .ui-upload__drop:has(.ui-upload__input:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+/* 오류(필수인데 파일이 없음 등): 점선과 포커스 링이 오류 색이다 */
+.ui-upload__drop:has(.ui-upload__input[aria-invalid="true"]) { border-color: var(--danger); --focus-ring: var(--focus-ring-danger); }
+.ui-upload__drop:has(.ui-upload__input[aria-invalid="true"]) .ui-upload__icon { color: var(--danger); }
 .ui-upload__drop:has(.ui-upload__input:disabled) { background: var(--surface-sunken); border-color: var(--border); cursor: not-allowed; }
 .ui-upload__drop:has(.ui-upload__input:disabled) > * { color: var(--text-disabled); }
 
@@ -21,9 +24,9 @@
 .ui-upload__title { font: 500 14px/20px var(--font-sans); color: var(--text); }
 .ui-upload__hint { font: 400 12px/16px var(--font-sans); color: var(--text-3); }
 
-/* 올린 파일 목록 */
-.ui-upload__list:not(:has(> *)) { display: none; }
+/* 올린 파일 목록. 비면 감춘다 — 감추는 규칙이 뒤에 와야 같은 세기의 display: grid 를 이긴다(앞에 두면 빈 목록이 gap 만큼 띠를 남긴다) */
 .ui-upload__list { display: grid; gap: var(--space-8); margin: 0; padding: 0; list-style: none; }
+.ui-upload__list:not(:has(> *)) { display: none; }
 .ui-upload__item {
   display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-12); row-gap: var(--space-8);
   padding: var(--space-12); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface);

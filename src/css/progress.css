@@ -4,7 +4,7 @@
   --_v: 0;
   --_c: var(--accent);
   position: relative; display: block; width: 100%; height: var(--_h); overflow: hidden;
-  border-radius: var(--radius-full); background: var(--surface-sunken);
+  border-radius: var(--radius-full); background: var(--control-track);
 }
 .ui-progress--sm { --_h: 4px; }
 .ui-progress--success { --_c: var(--success); }
@@ -37,7 +37,7 @@
 .ui-progress-steps__step {
   --_f: 0;
   position: relative; flex: 1 1 0; height: 4px; overflow: hidden;
-  border-radius: var(--radius-full); background: var(--surface-sunken);
+  border-radius: var(--radius-full); background: var(--control-track);
 }
 .ui-progress-steps__step::after {
   content: ""; position: absolute; inset: 0; background: var(--accent);

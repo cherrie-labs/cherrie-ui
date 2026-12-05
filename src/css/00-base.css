@@ -15,6 +15,13 @@ body.ui-root { margin: 0; }
    until-found 는 브라우저 찾기에 열려야 하므로 뺀다 */
 .ui-root [hidden]:not([hidden="until-found"]), [class*="ui-"][hidden]:not([hidden="until-found"]) { display: none !important; }
 
+/* 전각 낫표(「」)·괄호가 가진 반 칸 여백을 줄인다. 줄 첫머리는 늘 덜어 내고(trim-start), 제목·라벨·값처럼
+   한 줄로 읽히는 글은 앞뒤와 낫표 안쪽까지 반각으로 둔다(halt). 지원하지 않는 브라우저와 halt 가 없는 글꼴(기본 IBM Plex Sans KR)에서는 그대로이니, 줄 첫머리·제목 첫 글자에 낫표를 두지 않는다 */
+.ui-root { text-spacing-trim: trim-start; }
+.ui-root :is(.ui-heading, .ui-section__title, .ui-empty__title, .ui-metadata__value, .ui-field__label, .ui-alert__title, .ui-card__title) {
+  text-spacing-trim: trim-both; font-feature-settings: "halt";
+}
+
 /* 긴 낱말·주소가 좁은 화면 밖으로 밀지 않게 한다. 한글은 낱말 단위(keep-all)를 지키다가 정 모자랄 때만 꺾는다 */
 .ui-root { overflow-wrap: break-word; }
 
@@ -38,6 +45,13 @@ body.ui-root { margin: 0; }
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
+/* 오류 문맥에서는 링도 오류 색이다: 빨간 테두리 밖에 파란 링이 한 겹 더 생기지 않게 한다.
+   오류 칸 자신, 오류 칸을 바로 담은 틀(입력 묶음·OTP·숫자 입력), 오류 알림 상자 안이 해당한다 */
+:where([aria-invalid="true"], :has(> [aria-invalid="true"]), .ui-alert--danger) { --focus-ring: var(--focus-ring-danger); }
+/* 오류 칸에 초점이 오면 링을 빨간 테두리 위에 겹쳐 그린다. 바깥에 2px 틈을 두고 그리면 빨간 선이 두 겹으로 보인다 */
+:is(.ui-input, .ui-select, .ui-otp-input__cell)[aria-invalid="true"]:focus-visible,
+.ui-number-input:has(.ui-number-input__input[aria-invalid="true"]:focus-visible),
+.ui-tag-input__control:has(.ui-tag-input__input[aria-invalid="true"]:focus-visible) { outline-offset: -1px; }
 
 /* 터치 기기에서 16px 보다 작은 입력 칸은 iOS 가 포커스 때 화면을 확대한다 */
 @media (hover: none) and (pointer: coarse) {

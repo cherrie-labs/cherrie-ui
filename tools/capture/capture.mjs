@@ -143,7 +143,19 @@ try {
         }
         item.audit = await page.evaluate(audit);
         if (job.theme === 'light') item.layout = await page.evaluate(auditLayout, { ...layoutTokens, heightOnly: job.width === 390 });
-        const png = await page.screenshot({ path: path.join(out, item.image), fullPage: true, animations: 'allow', timeout: 30000 });
+        // 아주 긴 쪽(Catalog 390 은 약 27,000px)은 Chrome 이 한 장으로 못 찍을 때가 있다. 한 번 더 찍고, 그래도 안 되면 위 12,000px 만 찍고 표시한다.
+        // 검사(audit·layout)는 이미 쪽 전체 DOM 에서 끝났으므로 그림만 잘린다.
+        let png;
+        try { png = await page.screenshot({ path: path.join(out, item.image), fullPage: true, animations: 'allow', timeout: 30000 }); }
+        catch {
+          try { png = await page.screenshot({ path: path.join(out, item.image), fullPage: true, animations: 'allow', timeout: 30000 }); }
+          catch {
+            const vw = page.viewportSize().width;
+            await page.setViewportSize({ width: vw, height: 12000 }); await page.waitForTimeout(300);
+            png = await page.screenshot({ path: path.join(out, item.image), animations: 'allow', timeout: 30000 });
+            item.imageTruncated = 12000;
+          }
+        }
         item.imageSize = { width: png.readUInt32BE(16), height: png.readUInt32BE(20) };
         if (compare) {
           try {

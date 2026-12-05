@@ -31,10 +31,13 @@
     overlay.hidden = false;
     lockScroll();
     state.set(overlay, { release: Armatura.focus.trap(overlay), opener: document.activeElement });
-    /* 대화상자와 같은 순서: data-autofocus·autofocus 가 먼저, 없으면 본문의 첫 조작부, 그다음 아무 조작부 */
-    const first = panel.querySelector("[data-autofocus],[autofocus]") ||
-      panel.querySelector(".ui-drawer__body " + "a[href],.ui-drawer__body button,.ui-drawer__body input,.ui-drawer__body select,.ui-drawer__body textarea") || panel.querySelector(Armatura.focus.selector);
-    (first || panel).focus();
+    /* 첫 초점: data-autofocus·autofocus 가 있으면 그것. 없으면 패널 자체(tabindex=-1)에 두어,
+       본문 아래쪽 조작부로 초점이 가며 본문이 스크롤된 채 열리지 않게 한다. 본문은 늘 맨 위에서 시작한다 */
+    const body = panel.querySelector(".ui-drawer__body");
+    if (body) body.scrollTop = 0;
+    const first = panel.querySelector("[data-autofocus],[autofocus]");
+    (first || panel).focus({ preventScroll: !first });
+    if (body && !first) body.scrollTop = 0;
   }
 
   function close(idOrEl) {

@@ -1,16 +1,23 @@
 /* Calendar */
-/* 달력은 놓인 칸을 채운다: 7열이 칸 폭을 고르게 나누고 날짜 칸 높이는 --_cell 로 고정이다.
+/* 달력은 날짜 칸이 정사각형에 가까운 크기(--_cell + space-16)를 넘지 않는다: 넓은 칸에 놓여도 최대 폭(--_max ≈ 400px)에서 멈추고
+   왼쪽에 붙는다. 일정 보기처럼 놓인 칸을 다 채우려면 .ui-calendar--fill 을 쓴다.
    팝오버(DateInput·DateRangeInput) 안이나 .ui-calendar--fixed 는 옛 크기(7 × --_cell = 280px)를 지킨다 */
 .ui-calendar {
   --_cell: var(--control-md);
+  --_day: calc(var(--_cell) + var(--space-16));
+  --_max: calc(var(--_day) * 7 + var(--space-4) * 2);
   --_col: minmax(0, 1fr); --_gw: 100%; --_w2: minmax(0, 1fr);
-  display: grid; width: 100%; gap: var(--space-8); max-width: 100%;
+  display: grid; width: 100%; gap: var(--space-8); max-width: 100%; max-inline-size: var(--_max); margin-inline: 0;
+  padding-inline: var(--space-4);
   font: 400 14px/20px var(--font-sans); color: var(--text); font-variant-numeric: tabular-nums;
   user-select: none;
 }
+.ui-calendar[data-months="2"] { --_max: calc(var(--_day) * 14 + var(--space-24) + var(--space-4) * 2); }
+.ui-calendar--fill { max-inline-size: none; --_day: 100%; }
 .ui-popover .ui-calendar, .ui-calendar--fixed {
   --_col: calc(var(--_cell) * 7); --_gw: calc(var(--_cell) * 7); --_w2: calc(var(--_cell) * 14 + var(--space-24));
-  display: inline-grid; width: auto;
+  --_day: 100%;
+  display: inline-grid; width: auto; max-inline-size: none; padding-inline: 0;
 }
 .ui-calendar__head {
   position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: var(--_col);
@@ -40,7 +47,7 @@
 .ui-calendar[data-months="2"] td[data-outside] { visibility: hidden; }
 
 .ui-calendar__day {
-  position: relative; display: block; width: 100%; height: var(--_cell); padding: 0;
+  position: relative; display: block; width: min(100%, var(--_day)); height: var(--_cell); margin-inline: auto; padding: 0;
   background: transparent; color: var(--text);
   border: 1px solid transparent; border-radius: var(--radius-md);
   font: inherit; cursor: pointer;
@@ -48,9 +55,13 @@
 }
 .ui-calendar__day:hover:not([aria-disabled="true"]) { background: var(--surface-hover); }
 .ui-calendar__day:active:not([aria-disabled="true"]) { background: var(--surface-pressed); }
+/* 세 상태를 글자로 가른다: 이번 달 고를 수 있음 text · 다른 달 고를 수 있음 text-3 · 고를 수 없음 text-disabled + 옅은 가로줄 */
 td[data-outside] > .ui-calendar__day { color: var(--text-3); }
 .ui-calendar__day[aria-current="date"] { border-color: var(--accent); }
-td > .ui-calendar__day[aria-disabled="true"] { color: var(--text-disabled); cursor: not-allowed; }
+td > .ui-calendar__day[aria-disabled="true"] {
+  color: var(--text-disabled); cursor: not-allowed;
+  text-decoration: line-through 1px var(--text-disabled);
+}
 /* 날마다 표시(Armatura.calendar.mark): 개수만큼 점 1~3개. 정확한 수는 낭독 문구가 말한다 */
 td[data-mark] { --_mark: var(--accent); }
 td[data-mark][data-selected] { --_mark: var(--text-on-accent); }

@@ -27,7 +27,7 @@
 .ui-mobile-menu { position: fixed; inset: 0; z-index: var(--z-modal); }
 .ui-mobile-menu[hidden] { display: none; }
 .ui-mobile-menu__panel {
-  position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--bg); color: var(--text);
+  position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--surface-raised); color: var(--text);
   padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
   animation: ui-mobile-menu-in var(--duration-slow) var(--ease-smooth-out);
 }
@@ -35,18 +35,24 @@
 .ui-mobile-menu[data-state="closing"] .ui-mobile-menu__panel { animation: ui-mobile-menu-out var(--duration-medium) var(--ease-smooth-out) forwards; }
 .ui-mobile-menu__head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); height: var(--bar); padding-inline: var(--space-16); border-bottom: 1px solid var(--border); }
 .ui-mobile-menu__title { margin: 0; font: 600 16px/24px var(--font-display); letter-spacing: -0.01em; }
+/* 시작선 하나: 본문 좌우 여백 16px 이 글자·입력 칸의 시작선이다. 눌리는 행(목록·트리)은 안쪽 여백(8px)만큼 음수 여백으로 밖으로 내어
+   배경은 8px 에서, 글자는 16px 에서 시작한다. 앱 틀 서랍(ui-app-shell__drawer)도 같은 선을 쓴다 */
 .ui-mobile-menu__body { flex: 1; min-height: 0; overflow-y: auto; padding: var(--space-8) var(--space-16) var(--space-24); display: grid; align-content: start; gap: var(--space-16); }
-.ui-mobile-menu__group-title { margin: 0; padding: var(--space-8) var(--space-8) var(--space-4); font: 500 12px/16px var(--font-sans); color: var(--text-3); }
-.ui-mobile-menu__list { display: grid; margin: 0; padding: 0; list-style: none; }
+.ui-mobile-menu__group-title { margin: 0; padding: var(--space-8) 0 var(--space-4); font: 500 12px/16px var(--font-sans); color: var(--text-3); }
+.ui-mobile-menu__list { display: grid; margin: 0 calc(-1 * var(--space-8)); padding: 0; list-style: none; }
+.ui-mobile-menu__body > .ui-tree, .ui-mobile-menu__body > .ui-sidebar__list { margin-inline: calc(-1 * var(--space-8)); }
 .ui-mobile-menu__link {
   display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); min-height: var(--control-lg); padding: 0 var(--space-8);
-  border-radius: var(--radius-md); color: var(--text); text-decoration: none; font: 500 17px/24px var(--font-sans);
+  border-radius: var(--radius-md); color: var(--text); text-decoration: none; font: 500 15px/24px var(--font-sans);
 }
 .ui-mobile-menu__link:hover { background: var(--surface-hover); }
 .ui-mobile-menu__link:active { background: var(--surface-pressed); }
 .ui-mobile-menu__link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-.ui-mobile-menu__link[aria-current="page"] { color: var(--accent-text); }
+/* 현재 위치: 사이드바(SidebarNav)와 같은 표시 — 옅은 강조 바탕 + 강조 글자 */
+.ui-mobile-menu__link[aria-current="page"] { background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
+.ui-mobile-menu__link[aria-current="page"] svg { color: currentColor; }
 .ui-mobile-menu__link svg { width: var(--icon-md); height: var(--icon-md); color: var(--text-3); flex: none; }
+/* 바닥 영역: 앱 틀 서랍 바닥(ui-drawer__foot)과 같은 구성 — 위 선, 16px 여백, 단추가 폭을 나눠 가진다 */
 .ui-mobile-menu__foot { flex: none; display: flex; gap: var(--space-8); padding: var(--space-16); border-top: 1px solid var(--border); }
 .ui-mobile-menu__foot > .ui-btn { flex: 1; }
 @keyframes ui-mobile-menu-in { from { translate: 100% 0; filter: blur(var(--blur-small)); } }

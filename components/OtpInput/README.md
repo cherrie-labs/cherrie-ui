@@ -31,6 +31,7 @@
 - 틀리면 `Armatura.otpInput.setError(el, 문장)`: 칸이 `danger` 테두리가 되고 좌우로 흔들리며(`ui-shake`) 오류 문장이 뜬다. 다시 치면 오류가 걷힌다.
 - 다시 보내기: `ui-otp:resend`를 받아 소비자가 발송하고 `startTimer(el, 초)`를 부른다. 만료 때 `ui-otp:expire`.
 - 명령형: `getValue·setError·clearError·reset·focus·startTimer·refresh`.
+- 칸에 포커스가 오면 값을 고르지만 선택 강조는 그리지 않는다(`::selection` 투명). 오류 칸의 포커스 링은 `focus-ring-danger`라 오류 테두리와 같은 색이고, 테두리 위에 겹쳐 그려 칸이 두 겹 선으로 보이지 않는다(2026-12-06).
 
 ## 움직임
 

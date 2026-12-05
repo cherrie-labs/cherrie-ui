@@ -1,17 +1,22 @@
 /* TreeList */
 .ui-tree, .ui-tree [role="group"] { list-style: none; margin: 0; padding: 0; }
-.ui-tree { color: var(--text); font: 400 14px/20px var(--font-sans); }
-.ui-tree [role="group"] { padding-inline-start: var(--space-16); }
+/* min-width: 0 — 한 줄 이름의 폭이 격자·flex 부모를 밀어 넓히지 않고 말줄임으로 줄게 한다 */
+.ui-tree { min-width: 0; color: var(--text); font: 400 14px/20px var(--font-sans); }
+/* 들여쓰기 한 단계 = 갈매기 칸 폭(icon-sm, 16px) 하나 */
+.ui-tree [role="group"] { padding-inline-start: var(--icon-sm); }
 .ui-tree [role="group"][hidden] { display: none; }
 .ui-tree__row { display: flex; align-items: center; gap: var(--space-8); min-height: var(--control-sm); padding: var(--space-4) var(--space-8); border-radius: var(--radius-md); cursor: pointer; }
 .ui-tree__row:hover { background: var(--surface-hover); }
 .ui-tree [aria-selected="true"] > .ui-tree__row, .ui-tree [aria-checked="true"] > .ui-tree__row { background: var(--accent-soft); }
 .ui-tree [role="treeitem"]:focus { outline: none; }
 .ui-tree [role="treeitem"]:focus-visible > .ui-tree__row { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-.ui-tree__caret { flex: none; color: var(--text-3); transition: rotate var(--duration-fast) var(--ease-smooth-out); }
+.ui-tree__caret, .ui-tree__caret.ui-icon { flex: none; width: var(--icon-sm); height: var(--icon-sm); margin-inline-end: calc(var(--space-4) - var(--space-8)); color: var(--text-3); transition: rotate var(--duration-fast) var(--ease-smooth-out); }
 .ui-tree [aria-expanded="true"] > .ui-tree__row > .ui-tree__caret { rotate: 90deg; }
-.ui-tree [role="treeitem"]:not([aria-expanded]) > .ui-tree__row::before { content: ""; width: var(--icon-md); flex: none; }
+/* 자식이 없는 항목은 갈매기 칸만큼(16px + 4px)만 비워 형제 폴더와 아이콘·이름의 시작선을 맞춘다 */
+.ui-tree [role="treeitem"]:not([aria-expanded]) > .ui-tree__row::before { content: ""; width: var(--icon-sm); flex: none; margin-inline-end: calc(var(--space-4) - var(--space-8)); }
 .ui-tree__folder, .ui-tree__file { flex: none; color: var(--text-3); }
-.ui-tree__label { min-width: 0; overflow-wrap: anywhere; }
+/* 이름은 한 줄 말줄임이 기본이다. 잘린 항목에는 스크립트가 title 로 전체 이름을 단다. 여러 줄로 보이려면 .ui-tree--wrap */
+.ui-tree__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-tree--wrap .ui-tree__label { overflow: visible; white-space: normal; overflow-wrap: break-word; }
 .ui-tree__row .ui-check { pointer-events: none; }
 .ui-tree__row .ui-check__box { margin: 0; }

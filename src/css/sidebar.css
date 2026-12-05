@@ -19,7 +19,7 @@
 .ui-sidebar__item[aria-current="page"], .ui-sidebar__sublink[aria-current="page"] { background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
 .ui-sidebar__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-sidebar__item, .ui-sidebar__sublink { min-width: 0; }
-.ui-sidebar__count { flex: none; font: 500 13px/20px var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text-3); }
+.ui-sidebar__count { flex: none; font: 500 13px/20px var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-3); }
 .ui-sidebar__item[aria-current="page"] .ui-sidebar__count { color: var(--accent-text); }
 .ui-sidebar__chevron { flex: none; transition: rotate var(--duration-fast) var(--ease-smooth-out); }
 .ui-sidebar__item[aria-expanded="true"] .ui-sidebar__chevron { rotate: 90deg; }

@@ -28,7 +28,8 @@
 
 - 1024px 이상: 사이드바 240px 고정. 상세 패널은 오른쪽 320px 열이다.
 - 768px 이상 1024px 미만: 기본은 같은 사이드바. `ui-app-shell--rail`이면 64px 아이콘 막대가 되고, 글자는 화면 낭독기용으로만 남는다. 상세 패널은 본문 위에 뜬다.
-- 768px 미만: 사이드바가 숨고 `__menu` 단추가 `Drawer`를 연다.
+- 768px 미만: 사이드바가 숨고 `__menu` 단추가 `Drawer`를 연다. `__menu`는 위 내비게이션의 메뉴 단추(`ui-top-nav__toggle`)와 같은 40px(`control-md`)다. 상단 막대의 다른 단추는 32px(`control-sm`) 그대로다.
+- 서랍 안 사이드바(`ui-app-shell__drawer`)는 휴대폰 메뉴(`MobileNav`의 전체 화면 메뉴)와 한 모양이다. 좌우 여백 16px이 시작선이고 눌리는 행(`ui-sidebar__list`, `ui-tree`)은 8px 밖으로 나가 글자가 그 선에 선다. 항목 글자 15px/24px·높이 `control-lg`, 현재 쪽은 `accent-soft` 바탕 + `accent-text`, 표면은 서랍의 `surface-raised`다.
 - 높이는 부모가 준다. 앱에서는 `height: 100dvh`인 부모 안에 둔다.
 
 ## 행동

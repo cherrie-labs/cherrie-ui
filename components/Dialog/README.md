@@ -35,7 +35,12 @@
 
 - 여는 단추에 `data-ui-open="<overlay id>"`를 단다. 오버레이는 처음에 `hidden`이다.
 - 닫는 단추에 `data-ui-close`를 단다. 오버레이의 빈 곳을 누르거나 Esc를 눌러도 닫힌다. 겹쳐 열려 있으면 맨 위 것만 닫힌다.
-- 열면 `data-autofocus`(없으면 안쪽 첫 조작 요소)로 포커스가 가고, `Armatura.focus.trap`으로 Tab이 안에서만 돈다. 닫으면 연 요소로 돌아온다.
+- 열면 첫 포커스를 아래 순서로 정한다. 머리의 닫기 단추(`__close`)는 첫 포커스 후보에서 늘 빠진다.
+  1. `data-autofocus`·`autofocus`가 달린 요소.
+  2. 위험 확인(`role="alertdialog"`이거나 안에 `ui-btn--danger`가 있음)이면 바닥(`__foot`)의 안전한 단추. 위험·주 단추가 아닌 단추(대개 `ui-btn--secondary`의 「취소」「돌아가기」)다. Enter를 잘못 눌러도 되돌릴 수 없는 동작이 일어나지 않는다.
+  3. 본문(`__body`)의 첫 조작 요소(입력 칸 등).
+  4. 바닥의 첫 조작 요소, 그다음 대화상자 자체.
+- `Armatura.focus.trap`으로 Tab이 안에서만 돈다. 닫으면 연 요소로 돌아온다.
 - 열린 동안 `body`의 스크롤을 막는다. 닫힌 동안 오버레이는 `hidden`이다.
 - 명령형: `Armatura.dialog.open(id)`, `Armatura.dialog.close(id)`. 열고 닫힐 때 `ui-dialog:open`·`ui-dialog:close` 이벤트가 오른다(옛 이름도 함께 오르지만 다음 큰 판에서 빠진다).
 
@@ -47,7 +52,7 @@
 ## 소비자가 주는 것
 
 - 제목, 본문, 단추 글자. 위험한 동작의 확인 단추는 동작 이름을 반복하고 `ui-btn--danger`를 쓴다.
-- 위험 동작은 취소 단추에 `data-autofocus`를 달아 처음 포커스를 취소로 보낸다.
+- 위험 동작은 확인 단추에 `ui-btn--danger`를 쓰면 처음 포커스가 저절로 취소 단추로 간다. 취소 단추에 `data-autofocus`를 달아도 같다.
 - 입력 중인 내용이 있으면 막 클릭으로 닫히지 않게 제품이 막는다.
 - 뒤 내용을 낭독기에서 가리는 일(`inert` 등)은 제품이 한다.
 

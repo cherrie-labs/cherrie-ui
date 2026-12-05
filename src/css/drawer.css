@@ -15,6 +15,8 @@
   transition: opacity var(--duration-medium) var(--ease-smooth-out), scale var(--duration-medium) var(--ease-smooth-out), filter var(--duration-medium) var(--ease-smooth-out);
   animation: ui-drawer-in-right var(--duration-slow) var(--ease-smooth-out);
 }
+/* 열릴 때 초점은 패널 자체(tabindex=-1)에 둔다. 패널은 조작 요소가 아니므로 윤곽을 그리지 않는다. Tab 한 번에 첫 요소로 간다 */
+.ui-drawer:focus { outline: none; }
 .ui-drawer--left { border-left: 0; border-right: 1px solid var(--border); animation-name: ui-drawer-in-left; }
 .ui-drawer--bottom {
   width: min(640px, 100%); height: auto; max-height: 85%; border: 1px solid var(--border); border-bottom: 0;

@@ -258,12 +258,56 @@
       ths().forEach(th => { th.hidden = st.hiddenCols.has(th.getAttribute("data-col")); });
       updateFoot();
       updateSelectState();
+      syncAllDetails();
       restore();
     }
 
     function applyDetailSpan(d) {
       const td = q1(d, "td");
       if (td) td.colSpan = Math.max(1, visibleCols());
+    }
+
+    /* 펼친 상세 행 안의 하위 표(td > .ui-table)는 부모 표의 열 폭을 쓴다.
+       하위 표의 열을 부모의 보이는 열에 끝에서부터 하나씩 맞추고(숫자 열이 끝에 있다), 남은 앞쪽 부모 열은 하위 표 첫 열로 합친다.
+       그래서 가격·재고·판매 같은 숫자 열의 오른쪽 끝이 위아래로 맞는다 */
+    function syncDetailCols(d) {
+      const inner = q1(d, ":scope > td > .ui-table");
+      if (!inner || !d.isConnected) return;
+      const headRow = (inner.tHead && inner.tHead.rows[0]) || inner.rows[0];
+      if (!headRow) return;
+      const outer = ths().filter(th => !th.hidden).map(th => th.getBoundingClientRect().width);
+      const m = headRow.cells.length, n = outer.length;
+      if (!m || m > n || outer.some(w => !w)) return;
+      const widths = [];
+      for (let i = 1; i < m; i++) widths.unshift(outer[n - i]);
+      widths.unshift(outer.slice(0, n - m + 1).reduce((a, b) => a + b, 0));
+      let cg = q1(inner, ":scope > colgroup[data-dt-sync]");
+      if (!cg) {
+        cg = document.createElement("colgroup");
+        cg.setAttribute("data-dt-sync", "");
+        inner.insertBefore(cg, inner.firstChild && inner.firstChild.tagName === "CAPTION" ? inner.firstChild.nextSibling : inner.firstChild);
+      }
+      cg.innerHTML = widths.map(w => `<col style="width:${w.toFixed(2)}px">`).join("");
+      // 하위 표 첫 칸 글자는 부모의 이름 열 시작선에 맞춘다(앞의 펼침·선택 열만큼 들여 쓴다)
+      inner.style.setProperty("--_indent", `${outer.slice(0, n - m).reduce((a, b) => a + b, 0).toFixed(2)}px`);
+      inner.classList.add("ui-table--fixed");
+      d.setAttribute("data-dt-synced", "");
+    }
+    function syncAllDetails() {
+      Array.prototype.forEach.call(tbody.querySelectorAll(":scope > tr.ui-table__detail"), syncDetailCols);
+    }
+
+    /* 정렬할 수 있는 머리(aria-sort)에 정렬 단추가 없으면 만든다. 위·아래 화살표는 aria-sort 를 따라 보인다 */
+    function upgradeSortHeads() {
+      Array.prototype.forEach.call(thead.querySelectorAll("th[aria-sort]"), th => {
+        if (q1(th, ".ui-table__sort")) return;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "ui-table__sort";
+        while (th.firstChild) btn.appendChild(th.firstChild);
+        btn.insertAdjacentHTML("beforeend", ' <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline class="ui-table__sort-up" points="7 9 12 4 17 9"/><polyline class="ui-table__sort-down" points="7 15 12 20 17 15"/></svg>');
+        th.appendChild(btn);
+      });
     }
 
     function updateFoot() {
@@ -282,7 +326,10 @@
           if (p === null) return '<li><span class="ui-pagination__gap" aria-hidden="true">…</span></li>';
           return `<li><button type="button" class="ui-pagination__page" data-pg="${p}" aria-label="${p}쪽"${p === st.page ? ' aria-current="page"' : ""}>${p}</button></li>`;
         }).join("");
-        pagerEl.innerHTML = `${prev}<ul class="ui-pagination__list">${items}</ul>${next}`;
+        const position = `<span class="ui-pagination__summary ui-pagination__position"><span class="ui-sr-only">${pages}쪽 중 </span>${st.page}<span aria-hidden="true"> / ${fmt(pages)}</span><span class="ui-sr-only">쪽</span></span>`;
+        pagerEl.innerHTML = `${prev}<ul class="ui-pagination__list">${items}</ul>${position}${next}`;
+        // 쪽이 하나뿐이면 넘길 곳이 없으니 쪽 넘김을 숨긴다(건수 요약은 남는다)
+        pagerEl.hidden = pages <= 1;
       }
     }
 
@@ -400,7 +447,7 @@
       if (open) st.expanded.add(row.key); else st.expanded.delete(row.key);
       btn.setAttribute("aria-expanded", open ? "true" : "false");
       if (row.detail) {
-        if (open) { applyDetailSpan(row.detail); applyHidden(row.detail); tr.parentNode.insertBefore(row.detail, tr.nextSibling); }
+        if (open) { applyDetailSpan(row.detail); applyHidden(row.detail); tr.parentNode.insertBefore(row.detail, tr.nextSibling); syncDetailCols(row.detail); }
         else if (row.detail.parentNode) row.detail.parentNode.removeChild(row.detail);
       }
     }
@@ -552,6 +599,7 @@
     }
 
     /* ── 시작 ── */
+    upgradeSortHeads();
     ingest(tbody.querySelectorAll("tr"));
     if (st.server) st.total = num(root.getAttribute("data-total"), st.rows.length);
     const initSort = q1(thead, 'th[aria-sort="ascending"],th[aria-sort="descending"]');
@@ -585,6 +633,9 @@
     if (wrap) wrap.addEventListener("scroll", closeRowMenus);
     window.addEventListener("scroll", closeRowMenus, true);
     window.addEventListener("resize", closeRowMenus);
+    // 부모 열 폭이 바뀌면(창 크기, 열 숨김, 행 바뀜) 펼친 하위 표의 열 폭을 다시 맞춘다
+    const colRO = typeof ResizeObserver === "function" ? new ResizeObserver(() => { syncAllDetails(); }) : null;
+    if (colRO) colRO.observe(table);
 
     const api = {
       setRows(html, opts) {
@@ -629,6 +680,7 @@
       if (wrap) wrap.removeEventListener("scroll", closeRowMenus);
       window.removeEventListener("scroll", closeRowMenus, true);
       window.removeEventListener("resize", closeRowMenus);
+      if (colRO) colRO.disconnect();
       root._dt = null;
     };
   }

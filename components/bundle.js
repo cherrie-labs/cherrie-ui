@@ -137,6 +137,64 @@ const Armatura = (() => {
     return box;
   }
 
+
+  /* ── 가로 넘침 표시 ──
+     가로로 스크롤되는 칸에 앞·뒤로 더 있는지를 [data-overflow-start]·[data-overflow-end] 로 알린다.
+     CSS 가 그 끝을 흐리게 하거나(탭·분할 단추·코드) 그림자를 그린다(표). 크기·내용이 바뀌거나 스크롤하면 다시 잰다.
+     아래 OVERFLOW_SCROLLERS 에 맞는 칸에는 자동으로 붙는다. 다른 칸은 Armatura.overflow.watch(el) 로 붙인다. */
+  const OVERFLOW_SCROLLERS = ".ui-tabs__list, .ui-segmented, .ui-table-wrap, .ui-code-block pre, .ui-diagram__scroll";
+  const OVERFLOW_HINT = "그림이 넓어 옆으로 넘겨 보아야 합니다(가로 스크롤).";
+  const overflowWatched = new WeakSet();
+  let overflowRO = null;
+  function measureOverflow(el) {
+    const max = el.scrollWidth - el.clientWidth;
+    const x = Math.abs(el.scrollLeft); // 오른쪽에서 왼쪽으로 쓰는 문서에서는 scrollLeft 가 음수다
+    const start = max > 1 && x > 1;
+    const end = max > 1 && x < max - 1;
+    if (start !== el.hasAttribute("data-overflow-start")) el.toggleAttribute("data-overflow-start", start);
+    if (end !== el.hasAttribute("data-overflow-end")) el.toggleAttribute("data-overflow-end", end);
+  }
+  function watchOverflow(el) {
+    if (!el || overflowWatched.has(el)) return;
+    overflowWatched.add(el);
+    if (el.matches(".ui-diagram__scroll") && !el.closest(".ui-mermaid")) {
+      const fig = el.parentElement;
+      if (fig && !fig.querySelector(":scope > .ui-diagram__overflow-hint")) {
+        const hint = document.createElement("p");
+        hint.className = "ui-diagram__overflow-hint";
+        hint.textContent = OVERFLOW_HINT;
+        el.insertAdjacentElement("afterend", hint);
+      }
+    }
+    el.addEventListener("scroll", () => { measureOverflow(el); }, { passive: true });
+    if (typeof ResizeObserver === "function") {
+      overflowRO ??= new ResizeObserver(entries => {
+        entries.forEach(en => {
+          const t = overflowWatched.has(en.target) ? en.target : en.target.parentElement;
+          if (t && overflowWatched.has(t)) measureOverflow(t);
+        });
+      });
+      overflowRO.observe(el);
+      // 칸 크기는 그대로인데 안의 내용만 넓어지는 경우(표 행이 바뀜, 코드가 들어옴)도 잰다
+      Array.prototype.forEach.call(el.children, c => { overflowRO.observe(c); });
+    }
+    measureOverflow(el);
+  }
+  register("overflow", watchOverflow, { selector: OVERFLOW_SCROLLERS });
+
+  /* 배지 글자 칸: 배지는 줄어들지 않지만, 칸 자체가 배지보다 좁으면 글자가 말줄임표로 끝나야 한다.
+     flex 안의 맨 글자에는 말줄임표가 붙지 않으므로 글자를 .ui-badge__text 로 감싼다. 이미 감쌌으면 두지 않는다 */
+  function wrapBadgeText(el) {
+    if (el.querySelector(":scope > .ui-badge__text")) return;
+    const texts = Array.prototype.filter.call(el.childNodes, n => n.nodeType === 3 && n.nodeValue.trim());
+    if (texts.length !== 1) return; // 글자가 요소 사이에 흩어져 있으면 순서를 바꾸지 않게 그대로 둔다
+    const span = document.createElement("span");
+    span.className = "ui-badge__text";
+    texts[0].before(span);
+    span.appendChild(texts[0]);
+  }
+  register("badge-text", wrapBadgeText, { selector: ".ui-badge:not(.ui-badge--count)" });
+
   function start() {
     // 감시를 먼저 건다 — 첫 init 안에서 행동이 그린 마크업(아이콘 등)도 놓치지 않게
     new MutationObserver(records => {
@@ -159,7 +217,8 @@ const Armatura = (() => {
     config,
     now,
     nowFor,
-    fieldError: { place: placeError }
+    fieldError: { place: placeError },
+    overflow: { watch: watchOverflow, update: measureOverflow }
   };
 })();
 window.Armatura = Armatura;
@@ -1444,7 +1503,7 @@ window.Armatura = Armatura;
     function daysHTML(y, m, paneIdx) {
       const first = new Date(y, m, 1);
       const from = U.startOfWeek(first, o.weekStart);
-      let h = `<div class="ui-calendar__pane"><table class="ui-calendar__grid" role="grid" aria-labelledby="${uid}-t${paneIdx}"><thead><tr>`;
+      let h = `<div class="ui-calendar__pane"><table class="ui-calendar__grid" role="grid" aria-labelledby="${uid}-t${paneIdx}" data-pane-month="${y}-${U.pad(m + 1)}"><thead><tr>`;
       for (let i = 0; i < 7; i++) {
         const wd = (o.weekStart + i) % 7;
         h += `<th scope="col" abbr="${U.weekdayLong(wd)}">${U.weekdayShort(wd)}</th>`;
@@ -1579,6 +1638,9 @@ window.Armatura = Armatura;
 
       for (const td of cells) {
         const btn = td.firstChild, iso = td.getAttribute("data-date");
+        /* 다른 달 날짜 표시는 그릴 때뿐 아니라 갱신 때마다 표의 달(data-pane-month)과 견줘 다시 붙인다 */
+        const paneMonth = td.closest("table")?.getAttribute("data-pane-month");
+        if (paneMonth) iso.slice(0, 7) !== paneMonth ? td.setAttribute("data-outside", "") : td.removeAttribute("data-outside");
         let sel = false, kind = null, pv = false;
         if (isRange()) {
           const rk = rangeKind(iso);
@@ -2420,12 +2482,13 @@ window.Armatura = Armatura;
         left = Math.max(28, Math.ceil(lw) + 14);
         right = 12;
       }
-      /* 끝 라벨(4개 이하·자리가 있을 때만) */
+      /* 끝 라벨(계열 2~4개): 가장 긴 라벨 폭을 재서 그만큼 오른쪽 여백을 늘린다. 그러고도 판 폭이 60%(최소 160px) 남으면 그린다.
+         넓은 화면과 좁은 화면에 같은 규칙이다. 자리가 없으면 그리지 않고 범례(계열이 둘 이상이면 늘 있다)가 대신한다 */
       let endLabels = false, labelW = 0;
-      if (!spark && vis.length >= 2 && vis.length <= 4 && W >= 420) {
+      if (!spark && vis.length >= 2 && vis.length <= 4) {
         vis.forEach(s => { labelW = Math.max(labelW, Math.min(112, textW(s.label, 12))); });
-        right = Math.ceil(labelW) + 22;
-        endLabels = true;
+        const r2 = Math.ceil(labelW) + 22;
+        if (W - left - r2 >= Math.max(160, (W - left) * 0.6)) { right = r2; endLabels = true; }
       }
       const pw = W - left - right, ph = H - top - bottom;
       function py(v) { return top + (1 - (v - yscale.min) / (yscale.max - yscale.min)) * ph; }
@@ -2496,13 +2559,16 @@ window.Armatura = Armatura;
           ends.push({ s, x: lp[0], y: lp[1] });
         }
       });
-      /* 끝 라벨이 서로 14px 안에 겹치면 모두 접고 범례·툴팁에 맡긴다 */
-      if (endLabels) {
-        const ys = ends.map(e => e.y).sort((a, b) => a - b);
-        let ok = true;
-        for (let q = 1; q < ys.length; q++) if (ys[q] - ys[q - 1] < 14) ok = false;
-        if (ok) ends.forEach(e => {
-          const tx = svg("text", { x: e.x + 12, y: e.y, "dominant-baseline": "central", class: "ui-chart__label" }, gMarks);
+      /* 끝 라벨이 서로 14px 안에 붙으면 위아래로 벌려 놓는다(판 위아래 4px 까지). 벌릴 자리도 없으면 모두 접고 범례·툴팁에 맡긴다 */
+      if (endLabels && ends.length) {
+        const GAPY = 14, lo2 = top - 4, hi2 = top + ph + 4;
+        const order = ends.slice().sort((a, b) => a.y - b.y);
+        const ys = order.map(e => e.y);
+        for (let q = 1; q < ys.length; q++) ys[q] = Math.max(ys[q], ys[q - 1] + GAPY);
+        ys[ys.length - 1] = Math.min(ys[ys.length - 1], hi2);
+        for (let q = ys.length - 2; q >= 0; q--) ys[q] = Math.min(ys[q], ys[q + 1] - GAPY);
+        if (ys[0] >= lo2) order.forEach((e, q) => {
+          const tx = svg("text", { x: e.x + 12, y: r1(ys[q]), "dominant-baseline": "central", class: "ui-chart__label" }, gMarks);
           tx.textContent = truncate(e.s.label, 112, 12);
         });
       }
@@ -2594,12 +2660,29 @@ window.Armatura = Armatura;
       function vpx(v) { return hor ? left + (v - nt.min) / (nt.max - nt.min) * pw : top + (1 - (v - nt.min) / (nt.max - nt.min)) * ph; }
       const bandLen = (hor ? ph : pw) / n, bandStart = hor ? top : left;
 
+      /* 가로 막대 끝 값 라벨이 차지할 상자. 격자선은 이 상자를 비켜 끊어 그린다 — 「38만원」이 40만 선 위에 걸쳐도 선이 글자 사이로 비치지 않는다.
+         바탕을 칠하지 않으므로 판이 어떤 색(bg·surface, 밝음·어두움)이어도 맞는다 */
+      const labelBoxes = [];
+      if (hor && wantLabels && !stackMode) rows.forEach((r, i) => {
+        const v = val(r, vis[0]);
+        if (v === null || !(v > 0)) return;
+        const w = textW(labelOf(i), 12), x0 = vpx(v) + 8;
+        if (x0 + w > W - 2) return;
+        const cy = bandStart + bandLen * (i + 0.5);
+        labelBoxes.push({ x0: x0 - 3, x1: x0 + w + 3, y0: cy - 9, y1: cy + 9 });
+      });
+      function vline(p, cls) {
+        const cuts = labelBoxes.filter(b => p >= b.x0 && p <= b.x1).sort((a, b) => a.y0 - b.y0);
+        let y = top;
+        cuts.forEach(b => { if (b.y0 > y) svg("line", { x1: p, x2: p, y1: y, y2: b.y0, class: cls }, gGrid); y = Math.max(y, b.y1); });
+        if (y < top + ph) svg("line", { x1: p, x2: p, y1: y, y2: top + ph, class: cls }, gGrid);
+      }
       const gGrid = svg("g", { class: "ui-chart__grid" }, s0);
       const gAxis = svg("g", { class: "ui-chart__axis" }, s0);
       nt.ticks.forEach(t => {
         const p = Math.round(vpx(t)) + 0.5;
         const base = t === 0;
-        if (hor) svg("line", { x1: p, x2: p, y1: top, y2: top + ph, class: `ui-chart__gridline${base ? " ui-chart__gridline--base" : ""}` }, gGrid);
+        if (hor) vline(p, `ui-chart__gridline${base ? " ui-chart__gridline--base" : ""}`);
         else svg("line", { x1: left, x2: left + pw, y1: p, y2: p, class: `ui-chart__gridline${base ? " ui-chart__gridline--base" : ""}` }, gGrid);
         const txt = pctMode ? fmt.share(t) : fmt.tick(t);
         if (hor) {
@@ -4081,12 +4164,56 @@ window.Armatura = Armatura;
       ths().forEach(th => { th.hidden = st.hiddenCols.has(th.getAttribute("data-col")); });
       updateFoot();
       updateSelectState();
+      syncAllDetails();
       restore();
     }
 
     function applyDetailSpan(d) {
       const td = q1(d, "td");
       if (td) td.colSpan = Math.max(1, visibleCols());
+    }
+
+    /* 펼친 상세 행 안의 하위 표(td > .ui-table)는 부모 표의 열 폭을 쓴다.
+       하위 표의 열을 부모의 보이는 열에 끝에서부터 하나씩 맞추고(숫자 열이 끝에 있다), 남은 앞쪽 부모 열은 하위 표 첫 열로 합친다.
+       그래서 가격·재고·판매 같은 숫자 열의 오른쪽 끝이 위아래로 맞는다 */
+    function syncDetailCols(d) {
+      const inner = q1(d, ":scope > td > .ui-table");
+      if (!inner || !d.isConnected) return;
+      const headRow = (inner.tHead && inner.tHead.rows[0]) || inner.rows[0];
+      if (!headRow) return;
+      const outer = ths().filter(th => !th.hidden).map(th => th.getBoundingClientRect().width);
+      const m = headRow.cells.length, n = outer.length;
+      if (!m || m > n || outer.some(w => !w)) return;
+      const widths = [];
+      for (let i = 1; i < m; i++) widths.unshift(outer[n - i]);
+      widths.unshift(outer.slice(0, n - m + 1).reduce((a, b) => a + b, 0));
+      let cg = q1(inner, ":scope > colgroup[data-dt-sync]");
+      if (!cg) {
+        cg = document.createElement("colgroup");
+        cg.setAttribute("data-dt-sync", "");
+        inner.insertBefore(cg, inner.firstChild && inner.firstChild.tagName === "CAPTION" ? inner.firstChild.nextSibling : inner.firstChild);
+      }
+      cg.innerHTML = widths.map(w => `<col style="width:${w.toFixed(2)}px">`).join("");
+      // 하위 표 첫 칸 글자는 부모의 이름 열 시작선에 맞춘다(앞의 펼침·선택 열만큼 들여 쓴다)
+      inner.style.setProperty("--_indent", `${outer.slice(0, n - m).reduce((a, b) => a + b, 0).toFixed(2)}px`);
+      inner.classList.add("ui-table--fixed");
+      d.setAttribute("data-dt-synced", "");
+    }
+    function syncAllDetails() {
+      Array.prototype.forEach.call(tbody.querySelectorAll(":scope > tr.ui-table__detail"), syncDetailCols);
+    }
+
+    /* 정렬할 수 있는 머리(aria-sort)에 정렬 단추가 없으면 만든다. 위·아래 화살표는 aria-sort 를 따라 보인다 */
+    function upgradeSortHeads() {
+      Array.prototype.forEach.call(thead.querySelectorAll("th[aria-sort]"), th => {
+        if (q1(th, ".ui-table__sort")) return;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "ui-table__sort";
+        while (th.firstChild) btn.appendChild(th.firstChild);
+        btn.insertAdjacentHTML("beforeend", ' <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline class="ui-table__sort-up" points="7 9 12 4 17 9"/><polyline class="ui-table__sort-down" points="7 15 12 20 17 15"/></svg>');
+        th.appendChild(btn);
+      });
     }
 
     function updateFoot() {
@@ -4105,7 +4232,10 @@ window.Armatura = Armatura;
           if (p === null) return '<li><span class="ui-pagination__gap" aria-hidden="true">…</span></li>';
           return `<li><button type="button" class="ui-pagination__page" data-pg="${p}" aria-label="${p}쪽"${p === st.page ? ' aria-current="page"' : ""}>${p}</button></li>`;
         }).join("");
-        pagerEl.innerHTML = `${prev}<ul class="ui-pagination__list">${items}</ul>${next}`;
+        const position = `<span class="ui-pagination__summary ui-pagination__position"><span class="ui-sr-only">${pages}쪽 중 </span>${st.page}<span aria-hidden="true"> / ${fmt(pages)}</span><span class="ui-sr-only">쪽</span></span>`;
+        pagerEl.innerHTML = `${prev}<ul class="ui-pagination__list">${items}</ul>${position}${next}`;
+        // 쪽이 하나뿐이면 넘길 곳이 없으니 쪽 넘김을 숨긴다(건수 요약은 남는다)
+        pagerEl.hidden = pages <= 1;
       }
     }
 
@@ -4223,7 +4353,7 @@ window.Armatura = Armatura;
       if (open) st.expanded.add(row.key); else st.expanded.delete(row.key);
       btn.setAttribute("aria-expanded", open ? "true" : "false");
       if (row.detail) {
-        if (open) { applyDetailSpan(row.detail); applyHidden(row.detail); tr.parentNode.insertBefore(row.detail, tr.nextSibling); }
+        if (open) { applyDetailSpan(row.detail); applyHidden(row.detail); tr.parentNode.insertBefore(row.detail, tr.nextSibling); syncDetailCols(row.detail); }
         else if (row.detail.parentNode) row.detail.parentNode.removeChild(row.detail);
       }
     }
@@ -4375,6 +4505,7 @@ window.Armatura = Armatura;
     }
 
     /* ── 시작 ── */
+    upgradeSortHeads();
     ingest(tbody.querySelectorAll("tr"));
     if (st.server) st.total = num(root.getAttribute("data-total"), st.rows.length);
     const initSort = q1(thead, 'th[aria-sort="ascending"],th[aria-sort="descending"]');
@@ -4408,6 +4539,9 @@ window.Armatura = Armatura;
     if (wrap) wrap.addEventListener("scroll", closeRowMenus);
     window.addEventListener("scroll", closeRowMenus, true);
     window.addEventListener("resize", closeRowMenus);
+    // 부모 열 폭이 바뀌면(창 크기, 열 숨김, 행 바뀜) 펼친 하위 표의 열 폭을 다시 맞춘다
+    const colRO = typeof ResizeObserver === "function" ? new ResizeObserver(() => { syncAllDetails(); }) : null;
+    if (colRO) colRO.observe(table);
 
     const api = {
       setRows(html, opts) {
@@ -4452,6 +4586,7 @@ window.Armatura = Armatura;
       if (wrap) wrap.removeEventListener("scroll", closeRowMenus);
       window.removeEventListener("scroll", closeRowMenus, true);
       window.removeEventListener("resize", closeRowMenus);
+      if (colRO) colRO.disconnect();
       root._dt = null;
     };
   }
@@ -4575,10 +4710,14 @@ window.Armatura = Armatura;
 
     function setError(msg) { U.showError(host, input, msg, box); }
 
+    /* 지우기(×)는 칸에 글자가 있으면 보인다. 잘못 친 날짜로 오류가 난 동안에도 한 번에 비울 수 있게 한다 */
+    function syncClear() {
+      clearBtn.hidden = !(value || input.value.trim()) || input.disabled || input.readOnly;
+    }
     function render() {
       input.value = show(value);
       hidden.value = value;
-      clearBtn.hidden = !value || input.disabled || input.readOnly;
+      syncClear();
     }
     function emit() {
       hidden.dispatchEvent(new Event("change", { bubbles: true }));
@@ -4602,7 +4741,7 @@ window.Armatura = Armatura;
       }
       if (r.error) {
         const changed = value !== "";
-        value = ""; hidden.value = ""; clearBtn.hidden = true;
+        value = ""; hidden.value = ""; syncClear();
         setError(r.error === "invalid" ? "없는 날짜입니다. 월과 일을 확인해 주세요." : `날짜 형식이 맞지 않습니다. ${example()} 꼴로 입력해 주세요.`);
         if (changed) emit();
         return;
@@ -4611,7 +4750,7 @@ window.Armatura = Armatura;
       const msg = problem(iso);
       if (msg) {
         const ch = value !== "";
-        value = ""; hidden.value = ""; clearBtn.hidden = true;
+        value = ""; hidden.value = ""; syncClear();
         setError(msg);
         if (ch) emit();
         return;
@@ -4670,6 +4809,7 @@ window.Armatura = Armatura;
       pv.close(true);
     }
     function onInput() {
+      syncClear();
       if (input.getAttribute("aria-invalid") === "true") {
         const r = U.parseDateText(input.value);
         if (r.date && !problem(U.toISO(r.date))) setError("");
@@ -4694,7 +4834,7 @@ window.Armatura = Armatura;
       const off = input.disabled || input.readOnly;
       openBtn.disabled = off;
       clearBtn.disabled = off;
-      clearBtn.hidden = !value || off;
+      syncClear();
       if (off && pv.isOpen()) pv.close(false);
     }
     const mo = new MutationObserver(applyState);
@@ -5154,10 +5294,12 @@ window.Armatura = Armatura;
 
     row.appendChild(dateHost); row.appendChild(timeHost);
 
-    const tz = document.createElement("p");
-    tz.className = "ui-field__help ui-datetime-input__tz";
-    tz.id = `${idBase}-tz`;
-    tz.innerHTML = '<i class="ui-icon ui-icon--sm" data-icon="globe-hemisphere-east"></i><span></span>';
+    /* 시간대: 기본은 칸 아래 도움말 줄. 라벨 안 등에 [data-tz-slot] 이 있으면 그 자리에 보조 글자로 넣는다 */
+    const slot = host.querySelector("[data-tz-slot]");
+    const tz = slot || document.createElement("p");
+    tz.className = slot ? `${slot.className} ui-datetime-input__tz-inline`.trim() : "ui-field__help ui-datetime-input__tz";
+    tz.id = tz.id || `${idBase}-tz`;
+    tz.innerHTML = slot ? "<span></span>" : '<i class="ui-icon ui-icon--sm" data-icon="globe-hemisphere-east"></i><span></span>';
     tz.querySelector("span").textContent = `시간대: ${U.timeZoneLabel(d.timezone)}`;
     dateIn.setAttribute("aria-describedby", tz.id); timeIn.setAttribute("aria-describedby", tz.id);
 
@@ -5166,7 +5308,7 @@ window.Armatura = Armatura;
 
     const anchor = host.querySelector(".ui-field__help");
     host.insertBefore(row, anchor || null);
-    host.insertBefore(tz, anchor || null);
+    if (!slot) host.insertBefore(tz, anchor || null);
     host.appendChild(hidden);
     Armatura.init(row);
     Armatura.init(tz);
@@ -5175,23 +5317,42 @@ window.Armatura = Armatura;
     const timeApi = Armatura.timeInput.get(timeHost);
     let value = "";
 
-    function setError(msg) { U.showError(host, [dateIn, timeIn], msg, row); }
+    /* 시각 칸에도 날짜 칸과 같은 지우기(×)를 둔다. 글자가 있고 바꿀 수 있을 때만 보인다 */
+    const timeBox = timeHost.querySelector(".ui-time-input__box");
+    const timeClear = U.button("ui-datetime-input__clear", "x", "시각 지우기");
+    timeClear.hidden = true;
+    if (timeBox) { timeBox.insertBefore(timeClear, timeBox.querySelector(".ui-time-input__open")); Armatura.init(timeClear); }
+    function syncTimeClear() { timeClear.hidden = !timeIn.value.trim() || timeIn.disabled || timeIn.readOnly; }
+    function onTimeClear() { timeApi.setValue(""); timeIn.value = ""; syncTimeClear(); combine(); timeIn.focus(); }
+    timeClear.addEventListener("click", onTimeClear);
+    timeIn.addEventListener("input", syncTimeClear);
+
+    /* 오류 테두리는 문제가 있는 칸에만 건다: which 가 "date"·"time" 이면 그 칸, 없으면 두 칸 */
+    function setError(msg, which) {
+      const all = [dateIn, timeIn];
+      const bad = !msg || !which ? all : which === "date" ? [dateIn] : [timeIn];
+      U.showError(host, bad, msg, row);
+      if (msg) all.filter(i => !bad.includes(i)).forEach(i => { i.removeAttribute("aria-invalid"); i.setCustomValidity(""); });
+    }
     function show(iso) {
       const p = U.splitDateTime(iso);
       if (!p) return U.format(U.parseISO(iso.slice(0, 10)), d.format === "long" ? "long" : "iso");
       return `${U.format(U.parseISO(p.date), d.format === "long" ? "long" : "iso")} ${U.formatTime(U.parseHHMM(p.time), d.hour12 !== undefined)}`;
     }
+    /* 범위 밖이면 { msg, which }. 날짜가 경계일과 같으면 시각이, 아니면 날짜가 문제다 */
     function problem(v) {
       const lo = d.min && d.min.length > 10 ? d.min : "", hi = d.max && d.max.length > 10 ? d.max : "";
-      if (lo && v < lo) return `${show(lo)} 이후로 고를 수 있습니다.`;
-      if (hi && v > hi) return `${show(hi)} 이전으로 고를 수 있습니다.`;
-      return "";
+      const day = v.slice(0, 10);
+      if (lo && v < lo) return { msg: `${show(lo)} 이후로 고를 수 있습니다.`, which: day === lo.slice(0, 10) ? "time" : "date" };
+      if (hi && v > hi) return { msg: `${show(hi)} 이전으로 고를 수 있습니다.`, which: day === hi.slice(0, 10) ? "time" : "date" };
+      return null;
     }
     function combine() {
       const dvv = dateApi.getValue(), tvv = timeApi.getValue();
       let v = dvv && tvv ? `${dvv}T${tvv}` : "";
-      const msg = v ? problem(v) : "";
-      if (msg) { v = ""; setError(msg); } else if (host.querySelector(":scope > .ui-field__error:not([hidden])")) setError("");
+      syncTimeClear();
+      const bad = v ? problem(v) : null;
+      if (bad) { v = ""; setError(bad.msg, bad.which); } else if (host.querySelector(":scope > .ui-field__error:not([hidden])")) setError("");
       hidden.value = v;
       if (v !== value) {
         value = v;
@@ -5203,7 +5364,7 @@ window.Armatura = Armatura;
     function onFocusOut(e) {
       if (e.relatedTarget && host.contains(e.relatedTarget)) return;
       const a = !!dateApi.getValue(), b = !!timeApi.getValue();
-      if (d.required !== undefined && (a !== b) ) setError(a ? "시각을 입력해 주세요." : "날짜를 입력해 주세요.");
+      if (d.required !== undefined && (a !== b) ) setError(a ? "시각을 입력해 주세요." : "날짜를 입력해 주세요.", a ? "time" : "date");
     }
     host.addEventListener("ui-date-input:change", onChild);
     host.addEventListener("ui-time-input:change", onChild);
@@ -5213,6 +5374,7 @@ window.Armatura = Armatura;
       const off = host.hasAttribute("data-disabled"), ro = host.hasAttribute("data-readonly");
       dateApi.setDisabled(off); timeApi.setDisabled(off);
       dateApi.setReadOnly(ro); timeApi.setReadOnly(ro);
+      syncTimeClear();
     }
     const mo = new MutationObserver(applyState);
     mo.observe(host, { attributes: true, attributeFilter: ["data-disabled", "data-readonly"] });
@@ -5247,6 +5409,8 @@ window.Armatura = Armatura;
       host.removeEventListener("ui-date-input:change", onChild);
       host.removeEventListener("ui-time-input:change", onChild);
       host.removeEventListener("focusout", onFocusOut);
+      timeClear.removeEventListener("click", onTimeClear);
+      timeIn.removeEventListener("input", syncTimeClear);
       inst.delete(host);
     };
   }
@@ -6658,10 +6822,22 @@ window.Armatura = Armatura;
 
   function dialogOf(overlay) { return overlay.querySelector(".ui-dialog") || overlay; }
 
+  /* 첫 초점: data-autofocus·autofocus → (위험 확인이면) 바닥의 안전한 단추 → 본문 첫 조작부 → 바닥 첫 조작부 → 대화상자 자체.
+     머리의 닫기(X)는 건너뛴다. 위험 확인 = role="alertdialog" 이거나 위험 단추(.ui-btn--danger)가 있는 대화상자 */
   function firstFocus(overlay) {
     const dlg = dialogOf(overlay);
-    return dlg.querySelector("[data-autofocus],[autofocus]") ||
-      dlg.querySelector(Armatura.focus.selector) || dlg;
+    const marked = dlg.querySelector("[data-autofocus],[autofocus]");
+    if (marked) return marked;
+    const usable = el => !el.disabled && el.type !== "hidden" && !el.closest("[hidden]") && !el.matches(".ui-dialog__close");
+    const pick = (root, sel) => root ? [...root.querySelectorAll(sel)].find(usable) : null;
+    const foot = dlg.querySelector(".ui-dialog__foot");
+    const risky = dlg.getAttribute("role") === "alertdialog" || !!dlg.querySelector(".ui-btn--danger");
+    if (risky) {
+      const safe = pick(foot, ".ui-btn:not(.ui-btn--danger):not(.ui-btn--primary)") || pick(foot, "[data-ui-close]:not(.ui-btn--danger)");
+      if (safe) return safe;
+    }
+    return pick(dlg.querySelector(".ui-dialog__body"), Armatura.focus.selector) ||
+      pick(foot, Armatura.focus.selector) || pick(dlg, Armatura.focus.selector) || dlg;
   }
 
   function open(idOrEl, opener) {
@@ -6760,10 +6936,13 @@ window.Armatura = Armatura;
     overlay.hidden = false;
     lockScroll();
     state.set(overlay, { release: Armatura.focus.trap(overlay), opener: document.activeElement });
-    /* 대화상자와 같은 순서: data-autofocus·autofocus 가 먼저, 없으면 본문의 첫 조작부, 그다음 아무 조작부 */
-    const first = panel.querySelector("[data-autofocus],[autofocus]") ||
-      panel.querySelector(".ui-drawer__body " + "a[href],.ui-drawer__body button,.ui-drawer__body input,.ui-drawer__body select,.ui-drawer__body textarea") || panel.querySelector(Armatura.focus.selector);
-    (first || panel).focus();
+    /* 첫 초점: data-autofocus·autofocus 가 있으면 그것. 없으면 패널 자체(tabindex=-1)에 두어,
+       본문 아래쪽 조작부로 초점이 가며 본문이 스크롤된 채 열리지 않게 한다. 본문은 늘 맨 위에서 시작한다 */
+    const body = panel.querySelector(".ui-drawer__body");
+    if (body) body.scrollTop = 0;
+    const first = panel.querySelector("[data-autofocus],[autofocus]");
+    (first || panel).focus({ preventScroll: !first });
+    if (body && !first) body.scrollTop = 0;
   }
 
   function close(idOrEl) {
@@ -7270,10 +7449,26 @@ window.Armatura = Armatura;
       list[(i + list.length) % list.length].focus();
     }
 
+    /* 자리 잡기: 오른쪽이 넘치면 data-align="end"(단추 오른쪽 끝에 맞춤).
+       아래 공간이 메뉴 높이보다 모자라고 위 공간이 더 크면 data-side="top"(단추 위로 연다).
+       고른 쪽도 모자라면 data-fit 과 그 공간 높이(--_menu-max-h)를 두고 메뉴 안에서 스크롤한다.
+       크기는 배율 움직임의 영향을 받지 않는 offset 값으로 잰다 */
     function place() {
       menu.removeAttribute("data-align");
-      const r = menu.getBoundingClientRect();
-      if (r.right > window.innerWidth) menu.setAttribute("data-align", "end");
+      menu.removeAttribute("data-side");
+      menu.removeAttribute("data-fit");
+      menu.style.removeProperty("--_menu-max-h");
+      const edge = 8;
+      const anchor = (menu.offsetParent && menu.offsetParent !== document.body ? menu.offsetParent : trigger).getBoundingClientRect();
+      const gap = Math.min(Math.max(menu.getBoundingClientRect().top - anchor.bottom, 0), 16); /* top: calc(100% + 4px). 배율 원점이 위라 top 은 움직임과 무관하다 */
+      const h = menu.scrollHeight + (menu.offsetHeight - menu.clientHeight);
+      const below = window.innerHeight - anchor.bottom - gap - edge;
+      const above = anchor.top - gap - edge;
+      let room = below;
+      if (h > below && above > below) { menu.setAttribute("data-side", "top"); room = above; }
+      if (h > room) { menu.setAttribute("data-fit", ""); menu.style.setProperty("--_menu-max-h", `${Math.max(room, 0)}px`); }
+      const left = menu.getBoundingClientRect().left;
+      if (left + menu.offsetWidth > window.innerWidth) menu.setAttribute("data-align", "end");
     }
 
     function onDocPointer(e) {
@@ -7555,7 +7750,7 @@ window.Armatura = Armatura;
     const zoomOut = iconBtn("축소", "magnifying-glass-minus", () => { zoomBy(-0.25); });
     const zoomLabel = mk("span", "ui-mermaid__zoom", "100%");
     const zoomIn = iconBtn("확대", "magnifying-glass-plus", () => { zoomBy(0.25); });
-    const fitBtn = iconBtn("화면에 맞추기", "corners-in", () => { auto = true; fit(); });
+    const fitBtn = iconBtn("화면에 맞추기", "corners-in", () => { auto = true; fitAll = true; fit(); });
     const zoomGroup = mk("div", "ui-mermaid__tools");
     [zoomOut.anchor, zoomLabel, zoomIn.anchor, fitBtn.anchor].forEach(n => { zoomGroup.appendChild(n); });
     const copyBtn = iconBtn("원문 복사", "copy", copy);
@@ -7630,17 +7825,20 @@ window.Armatura = Armatura;
       zoomOut.button.disabled = z <= 0.25;
       zoomIn.button.disabled = z >= 3;
     }
-    function fit() {
+    const READABLE = 0.7; // Armatura 로 그린 그림을 저절로 줄이는 한도
+    let fitAll = false;   // 「화면에 맞추기」를 눌렀으면 한도 없이 맞춘다(창 크기가 바뀌어도)
+    function fit(force = fitAll) {
       if (!nat) return;
       const avail = viewport.clientWidth - 2 * parseFloat(getComputedStyle(viewport).paddingLeft || 0);
       z = Math.max(0.25, Math.min(1, avail > 0 ? avail / nat.w : 1));
+      if (!force && own === "armatura" && z < READABLE) z = 1;
       apply();
     }
-    function zoomBy(d) { auto = false; z = Math.min(3, Math.max(0.25, Math.round((z + d) * 100) / 100)); apply(); }
+    function zoomBy(d) { auto = false; fitAll = false; z = Math.min(3, Math.max(0.25, Math.round((z + d) * 100) / 100)); apply(); }
     viewport.addEventListener("keydown", e => {
       if (e.key === "+" || e.key === "=") zoomBy(0.25);
       else if (e.key === "-") zoomBy(-0.25);
-      else if (e.key === "0") { auto = true; fit(); }
+      else if (e.key === "0") { auto = true; fitAll = true; fit(); }
     });
     let ro = null;
     if (window.ResizeObserver) {
@@ -7734,8 +7932,9 @@ window.Armatura = Armatura;
       state = "drawn";
       refreshPanels();
       if (first) { stage.classList.remove("ui-mermaid__rendered"); void stage.offsetWidth; stage.classList.add("ui-mermaid__rendered"); }
-      /* 읽을 수 있는 크기를 지킨다: 처음엔 100%로 두고 넘치면 스크롤. 「화면에 맞추기」를 누르면 줄인다 */
-      auto = false; z = 1; apply();
+      /* 칸보다 조금 넓은 그림(70% 이상으로 줄여 들어가는 그림)은 칸에 맞춰 줄인다. 글자가 70% 밑으로 작아질 만큼 넓은 그림은
+         읽을 수 있는 크기를 지켜 100%로 두고 가로로 넘긴다. 「화면에 맞추기」를 누르면 그때는 끝까지 줄인다 */
+      auto = true; fit();
     }
 
     function draw() {
@@ -8837,8 +9036,12 @@ window.Armatura = Armatura;
         if (p === null) return '<li><span class="ui-pagination__gap" aria-hidden="true">…</span></li>';
         return `<li><button type="button" class="ui-pagination__page" data-pg="${p}" aria-label="${p}쪽"${p === st.page ? ' aria-current="page"' : ""}>${p}</button></li>`;
       }).join("");
-      el.innerHTML = `${prev}<ul class="ui-pagination__list">${items}</ul>${next}`;
+      // 「3 / 60」 위치는 좁은 폭에서 쪽 번호 목록 대신 보인다(CSS 컨테이너 쿼리)
+      const position = `<span class="ui-pagination__summary ui-pagination__position"><span class="ui-sr-only">${st.total}쪽 중 </span>${st.page}<span aria-hidden="true"> / ${fmt(st.total)}</span><span class="ui-sr-only">쪽</span></span>`;
+      el.innerHTML = `${prev}<ul class="ui-pagination__list">${items}</ul>${position}${next}`;
     }
+    // 쪽이 하나뿐이면 넘길 곳이 없으니 숨긴다(건수 요약이 있는 compact 형은 요약을 위해 남긴다)
+    el.hidden = !compact && st.total <= 1;
     if (focusKey) {
       const target = el.querySelector(`[data-pg="${focusKey}"]:not(:disabled)`) || el.querySelector('[aria-current="page"]') || el.querySelector("button:not(:disabled)");
       if (target) target.focus();
@@ -8943,16 +9146,31 @@ window.Armatura = Armatura;
       if (e.key === "Escape") { e.stopPropagation(); close(true); }
     }
 
-    function open() {
+    /* 트리거 끝에 맞춘 상자가 좁은 화면에서 왼쪽(또는 오른쪽) 밖으로 나가면, 화면 가장자리에서 space-16 안쪽으로 옮긴다 */
+    function keepInView() {
+      pop.style.translate = "";
+      /* 들어오는 움직임(scale)에 흔들리지 않게 배치 상자 기준으로 잰다 */
+      const base = pop.offsetParent ? pop.offsetParent.getBoundingClientRect() : { left: 0 };
+      const left = base.left + pop.offsetLeft, r = { left, right: left + pop.offsetWidth };
+      const m = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--space-16")) || 16;
+      const vw = document.documentElement.clientWidth;
+      const dx = r.left < m ? m - r.left : (r.right > vw - m ? vw - m - r.right : 0);
+      if (dx) pop.style.translate = `${Math.round(dx)}px 0`;
+    }
+
+    /* 키보드로 열면 첫 조작 요소로, 포인터·스크립트로 열면 상자 자체로 초점을 옮긴다.
+       상자에 초점이 있으면 윤곽이 없고, Tab 한 번에 첫 요소로 간다. 포인터로 연 목록의 첫 행에 링이 서지 않는다 */
+    function open(fromKeyboard = false) {
       if (isOpen) return;
       isOpen = true;
       pop.removeAttribute("data-state");
       pop.hidden = false;
       trigger.setAttribute("aria-expanded", "true");
+      keepInView();
       document.addEventListener("pointerdown", onDocPointer, true);
       pop.addEventListener("keydown", onKey);
       trigger.addEventListener("keydown", onKey);
-      const first = pop.querySelector(Armatura.focus.selector);
+      const first = fromKeyboard ? pop.querySelector(Armatura.focus.selector) : null;
       (first || pop).focus();
     }
 
@@ -8967,14 +9185,15 @@ window.Armatura = Armatura;
       if (returnFocus) trigger.focus();
     }
 
-    function onClick() { isOpen ? close(true) : open(); }
+    /* Enter·Space 로 누른 단추의 click 은 detail 이 0 이다 */
+    function onClick(e) { isOpen ? close(true) : open(e.detail === 0); }
     function onInnerClose(e) {
       if (e.target.closest && e.target.closest("[data-ui-close]")) close(true);
     }
     trigger.addEventListener("click", onClick);
     pop.addEventListener("click", onInnerClose);
 
-    inst.set(trigger, { open, close() { close(true); } });
+    inst.set(trigger, { open() { open(false); }, close() { close(true); } });
     return function cleanup() {
       document.removeEventListener("pointerdown", onDocPointer, true);
       trigger.removeEventListener("click", onClick);
@@ -10674,9 +10893,19 @@ window.Armatura = Armatura;
       } else return;
       e.preventDefault();if (next) focus(next);
     }
+    /* 한 줄 말줄임으로 잘린 이름에만 title 로 전체 이름을 단다. 폭은 펼침·창 크기에 따라 바뀌므로 포인터가 오거나 초점이 올 때 잰다 */
+    function hint(e) {
+      const t = e.target;
+      const r = t.closest?.(".ui-tree__row") || (t.getAttribute?.("role") === "treeitem" ? row(t) : null);
+      const label = r && root.contains(r) && r.querySelector(".ui-tree__label");
+      if (!label) return;
+      if (label.scrollWidth > label.clientWidth) label.title = label.textContent.trim();
+      else label.removeAttribute("title");
+    }
+    root.addEventListener("pointerover", hint); root.addEventListener("focusin", hint);
     root.addEventListener("click", click);root.addEventListener("keydown", key);
     states.set(root, { expand, select });
-    return () => { clearTimeout(timer); root.removeEventListener("click", click); root.removeEventListener("keydown", key); states.delete(root); };
+    return () => { clearTimeout(timer); root.removeEventListener("pointerover", hint); root.removeEventListener("focusin", hint); root.removeEventListener("click", click); root.removeEventListener("keydown", key); states.delete(root); };
   });
   Armatura.treeList = {
     expand(item, open) { item = Armatura.byId(item); const root = item && item.closest('[data-ui~="tree-list"]'); if (states.has(root)) states.get(root).expand(item, open !== false); },
@@ -10744,9 +10973,28 @@ window.Armatura = Armatura;
     return li;
   }
 
+  /* 필수(input 의 required 또는 .ui-upload 의 data-required)면 올린 파일이 하나도 없을 때 칸에 setCustomValidity 를 건다.
+     file input 은 고를 때마다 값을 비우므로 브라우저의 required 대신 이 검사를 쓴다. FieldValidate 가 제출 때 이 문장으로
+     aria-invalid 와 오류 문구(.ui-field__error)를 붙이고, 파일이 들어오면 여기서 떼어 낸다 */
+  function syncValidity(root) {
+    const input = root.querySelector(".ui-upload__input");
+    if (!input || !root.hasAttribute("data-required")) return;
+    const ok = root.querySelectorAll('.ui-upload__item:not([data-state="error"]):not([data-state="closing"])').length;
+    input.setCustomValidity(ok ? "" : input.getAttribute("data-error-missing") || "파일을 하나 이상 올려 주세요.");
+    if (ok && input.getAttribute("aria-invalid") === "true") {
+      input.removeAttribute("aria-invalid");
+      const field = root.closest(".ui-field");
+      const box = field && field.querySelector(".ui-field__error");
+      if (box && !field.querySelector('[aria-invalid="true"]')) box.hidden = true;
+    }
+  }
+
   function remove(root, li, file) {
+    li.setAttribute("data-state", "closing");
+    syncValidity(root);
     Armatura.motion.leave(li, () => {
       if (li.parentNode) li.parentNode.removeChild(li);
+      syncValidity(root);
       emit(root, "ui-upload:remove", { file });
     });
   }
@@ -10766,6 +11014,7 @@ window.Armatura = Armatura;
         rows.push(row);
       }
     });
+    syncValidity(root);
     /* 실제 올리기는 소비자 몫이다. 받은 File 목록과 행을 넘긴다 */
     emit(root, "ui-upload:files", { files: accepted, rows, rejected });
   }
@@ -10776,6 +11025,8 @@ window.Armatura = Armatura;
     const input = el.querySelector(".ui-upload__input");
     const list = el.querySelector(".ui-upload__list");
     if (!drop || !input || !list) return;
+    if (input.required) { input.required = false; el.setAttribute("data-required", ""); }
+    syncValidity(el);
     let depth = 0;
 
     function onEnter(e) { e.preventDefault(); depth++; drop.setAttribute("data-dragging", ""); }
@@ -10827,6 +11078,7 @@ window.Armatura = Armatura;
       const bar = row.querySelector(".ui-progress");
       if (bar) bar.parentNode.removeChild(bar);
       row.setAttribute("data-state", "error");
+      syncValidity(row.closest(".ui-upload"));
       let msg = row.querySelector(".ui-upload__error");
       if (!msg) { msg = document.createElement("p"); msg.className = "ui-upload__error"; row.appendChild(msg); }
       msg.textContent = message;

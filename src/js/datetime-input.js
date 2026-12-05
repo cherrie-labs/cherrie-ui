@@ -51,10 +51,12 @@
 
     row.appendChild(dateHost); row.appendChild(timeHost);
 
-    const tz = document.createElement("p");
-    tz.className = "ui-field__help ui-datetime-input__tz";
-    tz.id = `${idBase}-tz`;
-    tz.innerHTML = '<i class="ui-icon ui-icon--sm" data-icon="globe-hemisphere-east"></i><span></span>';
+    /* 시간대: 기본은 칸 아래 도움말 줄. 라벨 안 등에 [data-tz-slot] 이 있으면 그 자리에 보조 글자로 넣는다 */
+    const slot = host.querySelector("[data-tz-slot]");
+    const tz = slot || document.createElement("p");
+    tz.className = slot ? `${slot.className} ui-datetime-input__tz-inline`.trim() : "ui-field__help ui-datetime-input__tz";
+    tz.id = tz.id || `${idBase}-tz`;
+    tz.innerHTML = slot ? "<span></span>" : '<i class="ui-icon ui-icon--sm" data-icon="globe-hemisphere-east"></i><span></span>';
     tz.querySelector("span").textContent = `시간대: ${U.timeZoneLabel(d.timezone)}`;
     dateIn.setAttribute("aria-describedby", tz.id); timeIn.setAttribute("aria-describedby", tz.id);
 
@@ -63,7 +65,7 @@
 
     const anchor = host.querySelector(".ui-field__help");
     host.insertBefore(row, anchor || null);
-    host.insertBefore(tz, anchor || null);
+    if (!slot) host.insertBefore(tz, anchor || null);
     host.appendChild(hidden);
     Armatura.init(row);
     Armatura.init(tz);
@@ -72,23 +74,42 @@
     const timeApi = Armatura.timeInput.get(timeHost);
     let value = "";
 
-    function setError(msg) { U.showError(host, [dateIn, timeIn], msg, row); }
+    /* 시각 칸에도 날짜 칸과 같은 지우기(×)를 둔다. 글자가 있고 바꿀 수 있을 때만 보인다 */
+    const timeBox = timeHost.querySelector(".ui-time-input__box");
+    const timeClear = U.button("ui-datetime-input__clear", "x", "시각 지우기");
+    timeClear.hidden = true;
+    if (timeBox) { timeBox.insertBefore(timeClear, timeBox.querySelector(".ui-time-input__open")); Armatura.init(timeClear); }
+    function syncTimeClear() { timeClear.hidden = !timeIn.value.trim() || timeIn.disabled || timeIn.readOnly; }
+    function onTimeClear() { timeApi.setValue(""); timeIn.value = ""; syncTimeClear(); combine(); timeIn.focus(); }
+    timeClear.addEventListener("click", onTimeClear);
+    timeIn.addEventListener("input", syncTimeClear);
+
+    /* 오류 테두리는 문제가 있는 칸에만 건다: which 가 "date"·"time" 이면 그 칸, 없으면 두 칸 */
+    function setError(msg, which) {
+      const all = [dateIn, timeIn];
+      const bad = !msg || !which ? all : which === "date" ? [dateIn] : [timeIn];
+      U.showError(host, bad, msg, row);
+      if (msg) all.filter(i => !bad.includes(i)).forEach(i => { i.removeAttribute("aria-invalid"); i.setCustomValidity(""); });
+    }
     function show(iso) {
       const p = U.splitDateTime(iso);
       if (!p) return U.format(U.parseISO(iso.slice(0, 10)), d.format === "long" ? "long" : "iso");
       return `${U.format(U.parseISO(p.date), d.format === "long" ? "long" : "iso")} ${U.formatTime(U.parseHHMM(p.time), d.hour12 !== undefined)}`;
     }
+    /* 범위 밖이면 { msg, which }. 날짜가 경계일과 같으면 시각이, 아니면 날짜가 문제다 */
     function problem(v) {
       const lo = d.min && d.min.length > 10 ? d.min : "", hi = d.max && d.max.length > 10 ? d.max : "";
-      if (lo && v < lo) return `${show(lo)} 이후로 고를 수 있습니다.`;
-      if (hi && v > hi) return `${show(hi)} 이전으로 고를 수 있습니다.`;
-      return "";
+      const day = v.slice(0, 10);
+      if (lo && v < lo) return { msg: `${show(lo)} 이후로 고를 수 있습니다.`, which: day === lo.slice(0, 10) ? "time" : "date" };
+      if (hi && v > hi) return { msg: `${show(hi)} 이전으로 고를 수 있습니다.`, which: day === hi.slice(0, 10) ? "time" : "date" };
+      return null;
     }
     function combine() {
       const dvv = dateApi.getValue(), tvv = timeApi.getValue();
       let v = dvv && tvv ? `${dvv}T${tvv}` : "";
-      const msg = v ? problem(v) : "";
-      if (msg) { v = ""; setError(msg); } else if (host.querySelector(":scope > .ui-field__error:not([hidden])")) setError("");
+      syncTimeClear();
+      const bad = v ? problem(v) : null;
+      if (bad) { v = ""; setError(bad.msg, bad.which); } else if (host.querySelector(":scope > .ui-field__error:not([hidden])")) setError("");
       hidden.value = v;
       if (v !== value) {
         value = v;
@@ -100,7 +121,7 @@
     function onFocusOut(e) {
       if (e.relatedTarget && host.contains(e.relatedTarget)) return;
       const a = !!dateApi.getValue(), b = !!timeApi.getValue();
-      if (d.required !== undefined && (a !== b) ) setError(a ? "시각을 입력해 주세요." : "날짜를 입력해 주세요.");
+      if (d.required !== undefined && (a !== b) ) setError(a ? "시각을 입력해 주세요." : "날짜를 입력해 주세요.", a ? "time" : "date");
     }
     host.addEventListener("ui-date-input:change", onChild);
     host.addEventListener("ui-time-input:change", onChild);
@@ -110,6 +131,7 @@
       const off = host.hasAttribute("data-disabled"), ro = host.hasAttribute("data-readonly");
       dateApi.setDisabled(off); timeApi.setDisabled(off);
       dateApi.setReadOnly(ro); timeApi.setReadOnly(ro);
+      syncTimeClear();
     }
     const mo = new MutationObserver(applyState);
     mo.observe(host, { attributes: true, attributeFilter: ["data-disabled", "data-readonly"] });
@@ -144,6 +166,8 @@
       host.removeEventListener("ui-date-input:change", onChild);
       host.removeEventListener("ui-time-input:change", onChild);
       host.removeEventListener("focusout", onFocusOut);
+      timeClear.removeEventListener("click", onTimeClear);
+      timeIn.removeEventListener("input", syncTimeClear);
       inst.delete(host);
     };
   }

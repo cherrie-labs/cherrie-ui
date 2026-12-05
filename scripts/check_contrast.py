@@ -17,6 +17,9 @@ def pairs():
     for bg in ("accent", "accent-hover", "accent-pressed", "danger"):
         yield "text-on-accent", bg, 4.5
     yield "tooltip-text", "tooltip-bg", 4.5
+    # Avatar 이니셜(accent-text / accent-soft, 24px 에서 11px 600)과 「+3」 더보기 아바타(text-2 / surface-sunken)
+    yield "accent-text", "accent-soft", 4.5
+    yield "text-2", "surface-sunken", 4.5
     for bg in ("bg", "surface", "surface-raised", "surface-sunken"):
         yield "focus-ring", bg, 3
         yield "accent", bg, 3

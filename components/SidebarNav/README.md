@@ -42,6 +42,7 @@
 - 바깥 요소에 `data-select`를 달면 항목을 누를 때 `aria-current="page"`가 옮겨 가고 `a`의 이동은 막힌다(시연용). 실제 제품은 이 속성을 빼고 라우터가 `aria-current`를 건다. 선택이 바뀌면 `ui-sidebar:select` 이벤트가 오른다.
 - `Armatura.sidebar.toggle(button, open?)`, `Armatura.sidebar.select(item)`.
 - 키보드: Tab으로 항목을 옮기고 Enter·Space로 누른다.
+- 개수(`ui-sidebar__count`)는 본문 글꼴 + `tabular-nums`다(2026-12-06).
 
 ## 움직임
 

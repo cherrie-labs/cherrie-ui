@@ -73,9 +73,19 @@
       } else return;
       e.preventDefault();if (next) focus(next);
     }
+    /* 한 줄 말줄임으로 잘린 이름에만 title 로 전체 이름을 단다. 폭은 펼침·창 크기에 따라 바뀌므로 포인터가 오거나 초점이 올 때 잰다 */
+    function hint(e) {
+      const t = e.target;
+      const r = t.closest?.(".ui-tree__row") || (t.getAttribute?.("role") === "treeitem" ? row(t) : null);
+      const label = r && root.contains(r) && r.querySelector(".ui-tree__label");
+      if (!label) return;
+      if (label.scrollWidth > label.clientWidth) label.title = label.textContent.trim();
+      else label.removeAttribute("title");
+    }
+    root.addEventListener("pointerover", hint); root.addEventListener("focusin", hint);
     root.addEventListener("click", click);root.addEventListener("keydown", key);
     states.set(root, { expand, select });
-    return () => { clearTimeout(timer); root.removeEventListener("click", click); root.removeEventListener("keydown", key); states.delete(root); };
+    return () => { clearTimeout(timer); root.removeEventListener("pointerover", hint); root.removeEventListener("focusin", hint); root.removeEventListener("click", click); root.removeEventListener("keydown", key); states.delete(root); };
   });
   Armatura.treeList = {
     expand(item, open) { item = Armatura.byId(item); const root = item && item.closest('[data-ui~="tree-list"]'); if (states.has(root)) states.get(root).expand(item, open !== false); },

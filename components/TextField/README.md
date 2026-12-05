@@ -34,6 +34,9 @@
 - 폼에 결과 이벤트가 올라온다. 틀리면 `ui-field-validate:invalid`(`detail.fields`는 틀린 칸 배열), 맞으면 `ui-field-validate:valid`다. `valid`는 제품의 처리기보다 먼저 올라온다.
 - 다른 부품(`DateInput`의 범위 오류, `NumberInput`의 `data-min` 미만 등)이 칸에 `setCustomValidity`로 건 오류도 틀림으로 본다. 그 부품이 보인 문장을 그대로 쓰고, 제출은 막힌다. 제품이 직접 만든 칸의 서버 검증 오류도 `input.setCustomValidity("문장")`으로 걸면 같은 길로 보인다. 풀 때는 `setCustomValidity("")`다.
 - 다른 곳에서 흔들기만 하려면 `Armatura.motion.replay(el, "ui-shake")`.
+- 도움말과 오류 문장은 `text-wrap: pretty`라 마지막 줄에 낱말 하나만 넘어가지 않는다(2026-12-06).
+- 오류가 보이는 동안 같은 말을 되풀이할 도움말에는 `data-hide-on-error`를 단다. `.ui-field` 바로 아래 오류(`ui-field__error`)가 보이면 숨는다.
+- 오류 칸(`aria-invalid="true"`)과 그 칸을 바로 담은 틀에서는 포커스 링이 `focus-ring-danger`(오류 색)다. 빨간 테두리 밖에 파란 링이 겹치지 않는다. 링은 테두리 위에 겹쳐 그린다(`outline-offset: -1px`). 틈을 두면 빨간 선이 두 겹으로 보이기 때문이다. 숫자 입력·태그 입력 틀도 같다.
 
 ## 움직임
 

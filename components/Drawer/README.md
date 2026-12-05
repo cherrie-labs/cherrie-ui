@@ -31,7 +31,8 @@
 ## 행동
 
 - 여는 단추 `data-ui-open="id"`, 닫는 단추 `data-ui-close`. 막을 누르거나 Esc를 눌러도 닫힌다.
-- 열리면 `data-autofocus`(또는 `autofocus`)가 달린 요소로, 없으면 본문의 첫 조작 요소로 포커스가 가고 안에서만 돈다. 닫히면 연 요소로 돌아온다. `role="dialog" aria-modal="true"`는 스크립트가 단다.
+- 열리면 `data-autofocus`(또는 `autofocus`)가 달린 요소로 포커스가 간다. 없으면 패널(`ui-drawer`, `tabindex="-1"`) 자체가 포커스를 받고(`preventScroll`, 패널에는 윤곽을 그리지 않는다), 본문(`__body`)은 늘 맨 위(`scrollTop = 0`)에서 시작한다. 본문 아래쪽 조작부로 포커스를 보내 본문이 스크롤된 채 열리거나 그 단추에 포커스 윤곽이 남지 않게 하기 위해서다. Tab 한 번이면 머리의 닫기 단추부터 차례로 간다. 포커스는 안에서만 돌고, 닫히면 연 요소로 돌아온다. `role="dialog" aria-modal="true"`는 스크립트가 단다.
+- 열자마자 입력을 받아야 하는 서랍(편집 폼)은 첫 입력 칸에 `data-autofocus`를 단다.
 - 열린 동안 뒤 화면 스크롤이 막힌다.
 - 서랍 위에 서랍은 최대 2단이다. 아래 단은 흐려지고 눌리지 않으며, 위 단이 닫히면 돌아온다.
 - 명령형: `Armatura.drawer.open(id)`, `Armatura.drawer.close(id)`.

@@ -24,7 +24,11 @@
 ```
 
 `--divided`는 행 사이 선, `--card`는 바깥 테두리와 바탕이다. `__leading`에 Avatar를 넣을 수도 있다. 빈 목록은 `ui-empty ui-empty--compact`, 불러오는 중에는 `ui-skeleton`과 바깥의 `aria-busy="true"`를 재사용한다.
-- 오른쪽 메타(`ui-list__meta`)는 줄어들고 긴 글은 줄을 바꾼다. 좁은 폭에서 행이 넘치지 않는다.
+- 오른쪽 메타(`ui-list__meta`)는 한 덩어리다. 줄어들거나 줄을 바꾸지 않고(`flex: none`, `nowrap`, `tabular-nums`) 숫자·배지·「약 186,000원」이 통째로 보인다.
+- 목록(`ui-list`가 컨테이너) 폭이 좁으면 오른쪽 칸이 본문 아래 줄로 내려가 본문 시작선에 맞춘다. 동작(`__actions`)이 있는 행은 420px 미만, 짧은 메타(`__meta`)만 있는 행은 360px 미만에서 내려간다. 그래서 팝오버(약 380px) 안 알림 목록은 시간이 제목 첫 줄 옆에 남고, 390px 휴대폰의 본문 폭(약 358px)에서는 내려간다. 본문은 줄어들지 않는다.
+- 설명이 있는 여러 줄 행에서는 메타와 아이콘 앞 표시가 제목 첫 줄 높이에 맞는다.
+- 본문은 긴 낱말(이메일·주소)만 넘칠 때 꺾는다(`overflow-wrap: break-word`). 다 보이지 않아도 되는 제목·설명에는 한 줄 말줄임 `ui-list__title--truncate`·`ui-list__description--truncate`를 달고 `title`로 전체를 준다.
+- 행 초점 링은 행 안쪽(`outline-offset: -2px`)에 그려 이웃 행·구분선에 가려지지 않는다.
 
 ## 행동
 

@@ -29,6 +29,12 @@
   font: inherit; tab-size: 2; counter-reset: line;
 }
 .ui-code-block pre:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+/* 긴 줄이 넘치면 더 있는 쪽 끝을 흐린다(넘침 표시는 스크립트가 잰다). 줄 끝 여백은 줄(__line)의 오른쪽 안쪽 여백이 맡는다 */
+.ui-code-block pre[data-overflow-start] { --_fade-s: var(--space-24); }
+.ui-code-block pre[data-overflow-end] { --_fade-e: var(--space-24); }
+.ui-code-block pre:is([data-overflow-start], [data-overflow-end]) {
+  mask-image: linear-gradient(to right, transparent, #000 var(--_fade-s, 0px), #000 calc(100% - var(--_fade-e, 0px)), transparent);
+}
 .ui-code-block code { font: inherit; background: transparent; padding: 0; white-space: pre; }
 .ui-code-block__line { position: relative; display: block; width: max-content; min-width: 100%; padding: 0 var(--space-16); }
 .ui-code-block__line:empty::after { content: " "; }

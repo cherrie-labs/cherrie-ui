@@ -21,16 +21,31 @@
       if (e.key === "Escape") { e.stopPropagation(); close(true); }
     }
 
-    function open() {
+    /* 트리거 끝에 맞춘 상자가 좁은 화면에서 왼쪽(또는 오른쪽) 밖으로 나가면, 화면 가장자리에서 space-16 안쪽으로 옮긴다 */
+    function keepInView() {
+      pop.style.translate = "";
+      /* 들어오는 움직임(scale)에 흔들리지 않게 배치 상자 기준으로 잰다 */
+      const base = pop.offsetParent ? pop.offsetParent.getBoundingClientRect() : { left: 0 };
+      const left = base.left + pop.offsetLeft, r = { left, right: left + pop.offsetWidth };
+      const m = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--space-16")) || 16;
+      const vw = document.documentElement.clientWidth;
+      const dx = r.left < m ? m - r.left : (r.right > vw - m ? vw - m - r.right : 0);
+      if (dx) pop.style.translate = `${Math.round(dx)}px 0`;
+    }
+
+    /* 키보드로 열면 첫 조작 요소로, 포인터·스크립트로 열면 상자 자체로 초점을 옮긴다.
+       상자에 초점이 있으면 윤곽이 없고, Tab 한 번에 첫 요소로 간다. 포인터로 연 목록의 첫 행에 링이 서지 않는다 */
+    function open(fromKeyboard = false) {
       if (isOpen) return;
       isOpen = true;
       pop.removeAttribute("data-state");
       pop.hidden = false;
       trigger.setAttribute("aria-expanded", "true");
+      keepInView();
       document.addEventListener("pointerdown", onDocPointer, true);
       pop.addEventListener("keydown", onKey);
       trigger.addEventListener("keydown", onKey);
-      const first = pop.querySelector(Armatura.focus.selector);
+      const first = fromKeyboard ? pop.querySelector(Armatura.focus.selector) : null;
       (first || pop).focus();
     }
 
@@ -45,14 +60,15 @@
       if (returnFocus) trigger.focus();
     }
 
-    function onClick() { isOpen ? close(true) : open(); }
+    /* Enter·Space 로 누른 단추의 click 은 detail 이 0 이다 */
+    function onClick(e) { isOpen ? close(true) : open(e.detail === 0); }
     function onInnerClose(e) {
       if (e.target.closest && e.target.closest("[data-ui-close]")) close(true);
     }
     trigger.addEventListener("click", onClick);
     pop.addEventListener("click", onInnerClose);
 
-    inst.set(trigger, { open, close() { close(true); } });
+    inst.set(trigger, { open() { open(false); }, close() { close(true); } });
     return function cleanup() {
       document.removeEventListener("pointerdown", onDocPointer, true);
       trigger.removeEventListener("click", onClick);

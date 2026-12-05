@@ -134,6 +134,64 @@ const Armatura = (() => {
     return box;
   }
 
+
+  /* ── 가로 넘침 표시 ──
+     가로로 스크롤되는 칸에 앞·뒤로 더 있는지를 [data-overflow-start]·[data-overflow-end] 로 알린다.
+     CSS 가 그 끝을 흐리게 하거나(탭·분할 단추·코드) 그림자를 그린다(표). 크기·내용이 바뀌거나 스크롤하면 다시 잰다.
+     아래 OVERFLOW_SCROLLERS 에 맞는 칸에는 자동으로 붙는다. 다른 칸은 Armatura.overflow.watch(el) 로 붙인다. */
+  const OVERFLOW_SCROLLERS = ".ui-tabs__list, .ui-segmented, .ui-table-wrap, .ui-code-block pre, .ui-diagram__scroll";
+  const OVERFLOW_HINT = "그림이 넓어 옆으로 넘겨 보아야 합니다(가로 스크롤).";
+  const overflowWatched = new WeakSet();
+  let overflowRO = null;
+  function measureOverflow(el) {
+    const max = el.scrollWidth - el.clientWidth;
+    const x = Math.abs(el.scrollLeft); // 오른쪽에서 왼쪽으로 쓰는 문서에서는 scrollLeft 가 음수다
+    const start = max > 1 && x > 1;
+    const end = max > 1 && x < max - 1;
+    if (start !== el.hasAttribute("data-overflow-start")) el.toggleAttribute("data-overflow-start", start);
+    if (end !== el.hasAttribute("data-overflow-end")) el.toggleAttribute("data-overflow-end", end);
+  }
+  function watchOverflow(el) {
+    if (!el || overflowWatched.has(el)) return;
+    overflowWatched.add(el);
+    if (el.matches(".ui-diagram__scroll") && !el.closest(".ui-mermaid")) {
+      const fig = el.parentElement;
+      if (fig && !fig.querySelector(":scope > .ui-diagram__overflow-hint")) {
+        const hint = document.createElement("p");
+        hint.className = "ui-diagram__overflow-hint";
+        hint.textContent = OVERFLOW_HINT;
+        el.insertAdjacentElement("afterend", hint);
+      }
+    }
+    el.addEventListener("scroll", () => { measureOverflow(el); }, { passive: true });
+    if (typeof ResizeObserver === "function") {
+      overflowRO ??= new ResizeObserver(entries => {
+        entries.forEach(en => {
+          const t = overflowWatched.has(en.target) ? en.target : en.target.parentElement;
+          if (t && overflowWatched.has(t)) measureOverflow(t);
+        });
+      });
+      overflowRO.observe(el);
+      // 칸 크기는 그대로인데 안의 내용만 넓어지는 경우(표 행이 바뀜, 코드가 들어옴)도 잰다
+      Array.prototype.forEach.call(el.children, c => { overflowRO.observe(c); });
+    }
+    measureOverflow(el);
+  }
+  register("overflow", watchOverflow, { selector: OVERFLOW_SCROLLERS });
+
+  /* 배지 글자 칸: 배지는 줄어들지 않지만, 칸 자체가 배지보다 좁으면 글자가 말줄임표로 끝나야 한다.
+     flex 안의 맨 글자에는 말줄임표가 붙지 않으므로 글자를 .ui-badge__text 로 감싼다. 이미 감쌌으면 두지 않는다 */
+  function wrapBadgeText(el) {
+    if (el.querySelector(":scope > .ui-badge__text")) return;
+    const texts = Array.prototype.filter.call(el.childNodes, n => n.nodeType === 3 && n.nodeValue.trim());
+    if (texts.length !== 1) return; // 글자가 요소 사이에 흩어져 있으면 순서를 바꾸지 않게 그대로 둔다
+    const span = document.createElement("span");
+    span.className = "ui-badge__text";
+    texts[0].before(span);
+    span.appendChild(texts[0]);
+  }
+  register("badge-text", wrapBadgeText, { selector: ".ui-badge:not(.ui-badge--count)" });
+
   function start() {
     // 감시를 먼저 건다 — 첫 init 안에서 행동이 그린 마크업(아이콘 등)도 놓치지 않게
     new MutationObserver(records => {
@@ -156,7 +214,8 @@ const Armatura = (() => {
     config,
     now,
     nowFor,
-    fieldError: { place: placeError }
+    fieldError: { place: placeError },
+    overflow: { watch: watchOverflow, update: measureOverflow }
   };
 })();
 window.Armatura = Armatura;

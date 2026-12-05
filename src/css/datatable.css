@@ -40,7 +40,15 @@
 .ui-datatable__foot-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-16); }
 .ui-datatable__size { display: inline-flex; align-items: center; gap: var(--space-8); font: 400 13px/20px var(--font-sans); color: var(--text-2); }
 .ui-datatable__size .ui-select-wrap { width: 88px; }
-.ui-datatable .ui-pagination { justify-content: flex-end; }
+/* 바닥 줄은 「건수 요약」과 「쪽당 개수 + 쪽 넘김」 두 덩어리다. 폭은 바닥 줄이 잰다(쪽 넘김은 내용 폭이라 스스로 재지 않는다) */
+.ui-datatable__foot { container: ui-dt-foot / inline-size; }
+.ui-datatable .ui-pagination { justify-content: flex-end; container-type: normal; }
+/* 좁은 폭(바닥 줄 560px 미만): 쪽당 개수를 숨기고, 쪽 번호 목록 대신 「3 / 60」 위치와 이전·다음만 한 줄로 둔다 */
+@container ui-dt-foot (max-width: 559.98px) {
+  .ui-datatable__size { display: none; }
+  .ui-datatable .ui-pagination__list { display: none; }
+  .ui-datatable .ui-pagination__position { display: inline-block; }
+}
 
 /* 줄 안 행 동작 메뉴는 스크롤 상자에 잘리지 않게 화면 기준으로 띄운다(자리는 스크립트가 준다) */
 .ui-datatable .ui-table .ui-menu { position: fixed; }

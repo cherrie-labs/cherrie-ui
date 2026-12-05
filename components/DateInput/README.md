@@ -28,6 +28,8 @@
 - 달력 단추, 아래 화살표로 팝오버가 열린다. 날을 고르면 닫히고 포커스가 칸으로 돌아온다. Esc·바깥 누르기로도 닫힌다.
 - `ui-date-input:change`(`detail.value`, 옛 이름 `date-input:change`도 함께 오르지만 다음 큰 판에서 빠진다)가 올라오고 숨은 입력은 `change`를 낸다.
 - 명령형: `Armatura.dateInput.get(el)`의 `setValue`·`setOptions`·`open`·`validate`.
+- 지우기(×)는 칸에 글자가 있으면 보인다. 잘못 친 날짜로 오류가 난 동안(값은 비었지만 글자가 남은 때)에도 보여 한 번에 비울 수 있다(2026-12-06).
+- 오류 문장이 보이는 동안 같은 필드의 도움말(`ui-field__help`)은 숨는다. 오류 문장이 범위를 다시 말하기 때문이다. 남겨야 하는 도움말에는 `data-keep-on-error`를 단다.
 
 ## 움직임
 

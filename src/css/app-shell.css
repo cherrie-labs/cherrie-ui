@@ -23,7 +23,9 @@
 .ui-app-shell .ui-app-shell__search { flex: 0 1 280px; min-width: 0; }
 .ui-app-shell .ui-app-shell__search-icon { display: none; }
 .ui-app-shell__actions { display: flex; align-items: center; gap: var(--space-4); flex: none; }
+/* 햄버거 단추는 위 내비게이션의 메뉴 단추(ui-top-nav__toggle)와 같은 40px(control-md)다 */
 .ui-app-shell .ui-app-shell__menu { display: none; flex: none; margin-left: calc(-1 * var(--space-8)); }
+.ui-app-shell__top .ui-btn.ui-app-shell__menu { --_h: var(--control-md); width: var(--control-md); height: var(--control-md); }
 .ui-app-shell__main { grid-area: main; min-width: 0; min-height: 0; overflow: auto; padding: var(--space-24); background: var(--bg); outline: 0; }
 .ui-app-shell__detail {
   grid-area: detail; min-height: 0; overflow-y: auto; background: var(--surface); border-left: 1px solid var(--border);
@@ -42,7 +44,13 @@
 .ui-app-shell__skip:focus-visible { translate: 0 0; opacity: 1; outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .ui-app-shell__drawer .ui-drawer { --_w: 288px; }
 .ui-app-shell__drawer .ui-drawer__body { padding: 0; }
-.ui-app-shell__drawer .ui-sidebar { width: auto; min-height: 100%; border-right: 0; background: none; }
+/* 좁은 화면의 사이드바 서랍은 위 내비게이션의 휴대폰 메뉴(ui-mobile-menu)와 한 모양이다:
+   표면 surface-raised(서랍 자체), 좌우 여백 16px 하나를 시작선으로 두고 눌리는 행은 안쪽 여백만큼 밖으로 낸다,
+   항목 글자 15px/24px·높이 control-lg, 현재 위치는 accent-soft 바탕 + accent-text */
+.ui-app-shell__drawer .ui-sidebar { width: auto; min-height: 100%; padding: var(--space-8) var(--space-16) var(--space-24); border-right: 0; background: none; }
+.ui-app-shell__drawer .ui-sidebar__group-title { padding-inline: 0; }
+.ui-app-shell__drawer .ui-sidebar :is(.ui-sidebar__list, .ui-tree) { margin-inline: calc(-1 * var(--space-8)); }
+.ui-app-shell__drawer .ui-sidebar__item { height: auto; min-height: var(--control-lg); font-size: 15px; line-height: 24px; }
 
 /* 1024px 미만: 오른쪽 상세 패널은 본문 위에 뜬다 */
 @container ui-app-shell (max-width: 1023px) {
