@@ -11,7 +11,7 @@ import { audit, auditLayout } from './audit.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const args = process.argv.slice(2), options = {};
 for (let i = 0; i < args.length; i++) {
-  if (args[i] === '--help') { console.log('node tools/capture/capture.mjs [--only A,B] [--out folder] [--compare previous-folder] [--layout-strict]'); process.exit(0); }
+  if (args[i] === '--help') { console.log('node tools/capture/capture.mjs [--only A,B,Sample-*] [--out folder] [--compare previous-folder] [--layout-strict]'); process.exit(0); }
   if (args[i] === '--layout-strict') { options.layoutStrict = true; continue; }
   if (!['--only', '--out', '--compare'].includes(args[i]) || !args[i + 1] || args[i + 1].startsWith('--')) throw new Error('알 수 없거나 값이 없는 옵션: ' + args[i]);
   options[args[i].slice(2)] = args[++i];
@@ -25,13 +25,21 @@ const available = [];
 for (const name of (await fs.readdir(path.join(root, 'components'))).sort()) {
   try { await fs.access(path.join(root, 'components', name, 'preview.html')); available.push(name); } catch {}
 }
-const names = options.only ? [...new Set(options.only.split(',').map(n => n.trim()).filter(Boolean))] : available;
-if (!names.length || names.some(n => !available.includes(n))) throw new Error('컴포넌트 이름을 확인하세요: ' + names.join(','));
+// Sample site pages are captured as they are served, one entry per URL state (query string).
+const samples = new Map();
+try {
+  const manifest = JSON.parse(await fs.readFile(path.join(root, 'examples/sample-site/capture.json'), 'utf8'));
+  for (const p of manifest.pages) samples.set('Sample-' + p.name, { url: '/examples/sample-site/' + p.path, note: p.note || '' });
+} catch (error) { if (error.code !== 'ENOENT') throw error; }
+available.push(...samples.keys());
+// --only accepts exact names and a trailing * as a prefix match (Sample-*).
+const names = options.only ? [...new Set(options.only.split(',').map(n => n.trim()).filter(Boolean).flatMap(n => n.endsWith('*') ? available.filter(a => a.startsWith(n.slice(0, -1))) : [n]))] : available;
+if (!names.length || names.some(n => !available.includes(n))) throw new Error('컴포넌트·샘플 이름을 확인하세요: ' + (options.only || names.join(',')));
 await fs.mkdir(out, { recursive: true });
 const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'armatura-capture-'));
 const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 const conditions = [1200, 390].flatMap(width => ['light', 'dark'].map(theme => ({ width, theme, id: `${theme}-${width}` })));
-const report = { version: 1, startedAt: now.toISOString(), root, output: out, compare, conditions, components: names, captures: [], notes: ['정지 화면만 검사하며 닫힌 메뉴·대화상자와 상호작용 이후 상태는 열지 않습니다.', '배경 이미지·그라데이션·겹친 형제 요소·가상 요소의 글자는 대비 계산에서 완전히 재현하지 못합니다. unsupported 항목과 캡처를 함께 확인하세요.', '반복 애니메이션은 끄지 않으며 2초 뒤의 프레임을 찍습니다. 픽셀 비교는 글꼴·브라우저·시간 의존 콘텐츠의 영향도 받습니다.'] };
+const report = { version: 1, startedAt: now.toISOString(), root, output: out, compare, conditions, components: names, samples: Object.fromEntries(names.filter(n => samples.has(n)).map(n => [n, samples.get(n)])), captures: [], notes: ['정지 화면만 검사하며 닫힌 메뉴·대화상자와 상호작용 이후 상태는 열지 않습니다.', '배경 이미지·그라데이션·겹친 형제 요소·가상 요소의 글자는 대비 계산에서 완전히 재현하지 못합니다. unsupported 항목과 캡처를 함께 확인하세요.', '반복 애니메이션은 끄지 않으며 2초 뒤의 프레임을 찍습니다. 픽셀 비교는 글꼴·브라우저·시간 의존 콘텐츠의 영향도 받습니다.'] };
 // Read source tokens once; the fallback supports isolated fixture repositories.
 let layoutTokens = { controlHeights: [32,40,48], spacing: [0,2,4,6,8,10,12,16,20,24,32,40,48,64] };
 try {
@@ -50,7 +58,7 @@ try {
     await fs.writeFile(target,bytes); files.set('/'+relative,target);
     report.resources[relative] = { sha256: createHash('sha256').update(bytes).digest('hex'), bytes: bytes.length };
   }
-  for (const name of names) {
+  for (const name of names.filter(n => !samples.has(n))) {
     const preview = await fs.readFile(path.join(root, 'components', name, 'preview.html'), 'utf8');
     for (const condition of conditions) {
       // Preserve the complete preview, including head scripts, CDN links and body attributes.
@@ -88,18 +96,26 @@ try {
   async function run() {
     while (queue.length) {
       const job = queue.shift(), page = await context.newPage();
-      const item = { component: job.name, condition: job.id, theme: job.theme, width: job.width, image: `${job.name}-${job.id}.png`, consoleErrors: [], pageErrors: [], networkFailures: [], fonts: null, comparison: null };
+      const sample = samples.get(job.name);
+      const item = { component: job.name, kind: sample ? 'sample' : 'component', url: sample?.url, condition: job.id, theme: job.theme, width: job.width, image: `${job.name}-${job.id}.png`, consoleErrors: [], pageErrors: [], networkFailures: [], fonts: null, comparison: null };
       page.on('console', message => { if (message.type() === 'error') item.consoleErrors.push(message.text()); });
       page.on('pageerror', error => item.pageErrors.push(error.message));
       page.on('requestfailed', request => item.networkFailures.push({ url: request.url(), error: request.failure()?.errorText }));
       try {
         await page.setViewportSize({ width: job.width, height: 900 });
-        await page.goto(`${origin}/harness/${job.name}-${job.id}.html`, { waitUntil: 'load', timeout: 45000 });
+        // Samples carry no data-theme, so the system setting picks the theme, as in a real product.
+        await page.emulateMedia({ colorScheme: job.theme });
+        await page.goto(sample ? origin + encodeURI(sample.url) : `${origin}/harness/${job.name}-${job.id}.html`, { waitUntil: 'load', timeout: 45000 });
         item.fonts = await page.evaluate(async () => {
           await Promise.race([document.fonts.ready, new Promise(resolve => setTimeout(resolve, 10000))]);
           return { status: document.fonts.status, faces: [...document.fonts].map(f => ({ family: f.family, status: f.status })) };
         });
         await page.waitForTimeout(2000);
+        if (sample) {
+          // The app shell scrolls inside its main area; grow the viewport so the whole main area is drawn.
+          const height = await page.evaluate(() => { const m = document.querySelector('.ui-app-shell__main'); return m ? Math.ceil(m.getBoundingClientRect().top + m.scrollHeight) : 0; });
+          if (height > 900) { item.viewportHeight = Math.min(height, 6000); await page.setViewportSize({ width: job.width, height: item.viewportHeight }); await page.waitForTimeout(400); }
+        }
         item.audit = await page.evaluate(audit);
         if (job.theme === 'light') item.layout = await page.evaluate(auditLayout, { ...layoutTokens, heightOnly: job.width === 390 });
         const png = await page.screenshot({ path: path.join(out, item.image), fullPage: true, animations: 'allow', timeout: 30000 });
@@ -205,7 +221,7 @@ function layoutHTML(c) {
   if (!c.layout.warnings.length) return '<p>간격·정렬 경고 0</p>';
   return `<details><summary>간격·정렬 경고 ${c.layout.warnings.length}</summary><p><a href="${escape(c.layout.annotated)}">빨간 상자 전체 캡처</a></p><ol>${c.layout.warnings.map(w=>`<li><strong>${escape(w.category)}</strong> · ${escape(w.message)}<br><code>${escape(w.classes || w.selector)}</code> · <a href="${escape(w.crop)}" target="_blank">빨간 상자로 확대</a><details><summary>확대 캡처 보기</summary><iframe loading="lazy" title="${escape(w.category+' '+w.classes)}" src="${escape(w.crop)}" width="100%" height="220"></iframe></details><details><summary>위치·실측값</summary><pre>${escape(JSON.stringify(w,null,2))}</pre></details></li>`).join('')}</ol></details>`;
 }
-const cards = names.map(name => `<section><h2>${escape(name)}</h2><div class="grid">${report.captures.filter(c=>c.component===name).map(c=>`<article class="${c.passed?'pass':'fail'}"><h3>${escape(c.condition)} · ${c.passed?'통과':'실패'}</h3><p>${escape(c.failures.join(', '))}${c.comparison ? c.comparison.error ? ' · 비교 불가' : ` · ${c.comparison.percent.toFixed(3)}% ${c.comparison.changed?'바뀜':'동일 범위'}` : ''}</p><a href="${escape(c.image)}"><img loading="lazy" src="${escape(c.image)}" alt="${escape(name+' '+c.condition)}"></a>${layoutHTML(c)}<details><summary>검사 상세</summary><pre>${escape(JSON.stringify({failures:c.failures,consoleErrors:c.consoleErrors,pageErrors:c.pageErrors,captureError:c.captureError,audit:c.audit,layout:c.layout,comparison:c.comparison,networkFailures:c.networkFailures},null,2))}</pre></details></article>`).join('')}</div></section>`).join('');
+const cards = names.map(name => `<section><h2>${escape(name)}</h2>${samples.has(name) ? `<p><code>${escape(samples.get(name).url)}</code> ${escape(samples.get(name).note)}</p>` : ''}<div class="grid">${report.captures.filter(c=>c.component===name).map(c=>`<article class="${c.passed?'pass':'fail'}"><h3>${escape(c.condition)} · ${c.passed?'통과':'실패'}</h3><p>${escape(c.failures.join(', '))}${c.comparison ? c.comparison.error ? ' · 비교 불가' : ` · ${c.comparison.percent.toFixed(3)}% ${c.comparison.changed?'바뀜':'동일 범위'}` : ''}</p><a href="${escape(c.image)}"><img loading="lazy" src="${escape(c.image)}" alt="${escape(name+' '+c.condition)}"></a>${layoutHTML(c)}<details><summary>검사 상세</summary><pre>${escape(JSON.stringify({failures:c.failures,consoleErrors:c.consoleErrors,pageErrors:c.pageErrors,captureError:c.captureError,audit:c.audit,layout:c.layout,comparison:c.comparison,networkFailures:c.networkFailures},null,2))}</pre></details></article>`).join('')}</div></section>`).join('');
 await fs.writeFile(path.join(out,'index.html'), `<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Armatura 화면 캡처 검사</title><style>body{margin:24px;font:14px/1.5 system-ui;background:#eee;color:#222}section{margin:32px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}article{padding:12px;background:white;border:2px solid #398044;min-width:0}.fail{border-color:#b42318}h3,p{margin:4px 0 8px}img{display:block;width:100%;max-height:500px;object-fit:contain;object-position:top;background:#ddd}pre{overflow:auto;max-height:500px;font-size:12px}@media(max-width:600px){body{margin:8px}.grid{gap:6px}article{padding:6px}}</style><h1>Armatura 화면 캡처 검사</h1><p>${escape(report.startedAt)} · Chrome ${escape(report.browser)} · 전체 ${report.summary.total}, 통과 ${report.summary.passed}, 실패 ${report.summary.failed}, 바뀜 ${report.summary.changed} · 간격·정렬 경고 ${report.layout.warnings}${report.layout.strict?' (실패 판정)':' (참고)'}</p><p><a href="report.json">report.json</a> · 각 행의 왼쪽은 밝음, 오른쪽은 어두움입니다. 첫 행은 1200px, 둘째 행은 390px입니다.</p><ul>${report.notes.map(n=>`<li>${escape(n)}</li>`).join('')}</ul>${cards}</html>`);
 console.log(JSON.stringify({ output: out, ...report.summary, layout: report.layout }, null, 2));
 process.exitCode = report.summary.failed ? 1 : 0;

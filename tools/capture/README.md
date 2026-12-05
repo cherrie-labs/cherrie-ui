@@ -6,10 +6,13 @@
 npm ci --prefix tools/capture
 node tools/capture/capture.mjs
 node tools/capture/capture.mjs --only Dialog,DataTable,Cover --out out/capture/sample
+node tools/capture/capture.mjs --only 'Sample-*' --out out/capture/sample-site
 node tools/capture/capture.mjs --compare out/capture/sample --out out/capture/next
 ```
 
-`components/*/preview.html` 전체(Cover 포함)를 밝음·어두움 × 1200·390px로 찍는다. 원본의 스타일·스크립트·CDN·본문 속성을 보존한 임시 페이지에 `tokens.css`, `components/bundle.css`, `components/bundle.js`를 넣는다. 이 파일들은 미리 빌드돼 있어야 한다. 원본은 수정하지 않고 임시 페이지는 실행 뒤 지운다. 공용 빌드 파일 세 개는 실행 시작 때 복사해 고정하고 SHA-256을 `report.resources`에 남긴다. 다른 작업자의 재빌드가 한 회차의 중간부터 섞이지 않게 하기 위해서다.
+`components/*/preview.html` 전체(Cover 포함)와 샘플 사이트의 상태 목록(`examples/sample-site/capture.json`)을 밝음·어두움 × 1200·390px로 찍는다. 원본의 스타일·스크립트·CDN·본문 속성을 보존한 임시 페이지에 `tokens.css`, `components/bundle.css`, `components/bundle.js`를 넣는다. 이 파일들은 미리 빌드돼 있어야 한다. 원본은 수정하지 않고 임시 페이지는 실행 뒤 지운다. 공용 빌드 파일 세 개는 실행 시작 때 복사해 고정하고 SHA-256을 `report.resources`에 남긴다. 다른 작업자의 재빌드가 한 회차의 중간부터 섞이지 않게 하기 위해서다.
+
+샘플 사이트는 임시 페이지를 만들지 않고 저장소 루트를 띄운 서버에서 쪽 주소를 그대로 연다. 이름은 `Sample-` 뒤에 `capture.json`의 `name`을 붙인다. `--only 'Sample-*'`처럼 끝에 `*`를 붙이면 그 앞부분으로 시작하는 이름을 모두 고른다. 테마는 `data-theme` 대신 `prefers-color-scheme`으로 바꾼다. 앱 틀은 본문 영역 안에서 스크롤하므로, 본문 높이만큼 화면을 늘려(최대 6000px) 전체를 찍는다. 샘플은 `tokens.css`와 빌드 파일을 직접 불러오므로 고정 복사본을 쓰지 않는다. 실행 도중에 다시 빌드하면 샘플 캡처에는 새 빌드가 섞인다.
 
 결과 기본 위치는 `out/capture/YYYYMMDD-HHMM/`이다. 같은 분에 다시 실행하면 같은 파일을 덮어쓰므로 결과를 보존하려면 `--out`을 쓴다. `index.html`을 열면 컴포넌트별 네 장을 볼 수 있다. 각 행은 밝음·어두움 순서이며, 위는 1200px, 아래는 390px다. `report.json`에는 선택자·글자·대비값·오류 전문이 남는다.
 
