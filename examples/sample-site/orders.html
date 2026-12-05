@@ -10,99 +10,28 @@
 <link rel="stylesheet" href="assets/app.css">
 </head>
 <body class="ui-root">
-<div class="ui-app-shell ui-app-shell--rail" data-ui="app-shell">
+<div class="ui-app-shell ui-app-shell--rail" data-ui="app-shell" data-page="orders" data-title="주문">
   <a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
   <div class="ui-app-shell__grid">
-    <div class="ui-app-shell__side">
-      <nav class="ui-sidebar" data-ui="sidebar" aria-label="주 메뉴">
-        <p class="ui-sidebar__brand">소담 공방</p>
-        <div class="ui-sidebar__group">
-          <ul class="ui-sidebar__list">
-            <li><a class="ui-sidebar__item" href="index.html"><i class="ui-icon" data-icon="house"></i><span class="ui-sidebar__label">오늘 현황</span></a></li>
-            <li><a class="ui-sidebar__item" href="orders.html" aria-current="page"><i class="ui-icon" data-icon="tray" data-weight="fill"></i><span class="ui-sidebar__label">주문</span><span class="ui-sidebar__count" data-count="ready"></span></a></li>
-            <li><a class="ui-sidebar__item" href="settings.html"><i class="ui-icon" data-icon="gear"></i><span class="ui-sidebar__label">설정</span></a></li>
-          </ul>
-        </div>
-      </nav>
-    </div>
-    <header class="ui-app-shell__top">
-      <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-app-shell__menu" data-ui-open="nav" aria-label="메뉴 열기" aria-haspopup="dialog"><i class="ui-icon" data-icon="list"></i></button>
-      <h1 class="ui-app-shell__title">주문</h1>
-      <div class="ui-app-shell__spacer"></div>
-      <div class="ui-app-shell__actions">
-        <span class="ui-avatar ui-avatar--sm" role="img" aria-label="운영자 김하늘">김</span>
-      </div>
-    </header>
+    <div class="ui-app-shell__side" data-shell="side"></div>
+    <header class="ui-app-shell__top" data-shell="top"></header>
     <main class="ui-app-shell__main" id="main" tabindex="-1">
       <div class="ui-stack ui-stack--24">
+        <div id="banner"></div>
         <div class="ui-heading-group">
-          <div class="ui-heading-row">
-            <h2 class="ui-heading ui-heading--1">주문 목록</h2>
-          </div>
-          <p class="ui-heading__desc">행을 누르면 오른쪽에 주문 내용과 처리 기록이 열립니다. 왼쪽 상자로 여러 건을 골라 한 번에 출고 처리할 수도 있습니다.</p>
+          <h2 class="ui-heading ui-heading--1">주문</h2>
+          <p class="ui-heading__desc">행을 누르면 오른쪽에 주문 내용과 처리 기록이 열립니다. 왼쪽 상자로 여러 건을 골라 한 번에 처리할 수 있습니다.</p>
         </div>
-
-        <div class="ui-datatable" id="orders" data-ui="datatable" data-size="12" data-row-open>
-          <div class="ui-datatable__head">
-            <div class="ui-datatable__toolbar">
-              <div class="ui-input-wrap ui-datatable__search">
-                <i class="ui-icon" data-icon="magnifying-glass"></i>
-                <input class="ui-input ui-input--sm" type="search" data-dt="search" placeholder="주문 번호·이름·상품으로 찾기" aria-label="주문 검색">
-              </div>
-              <div class="ui-datatable__filters" role="group" aria-label="상태로 거르기">
-                <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false" data-dt-filter data-col="status" data-value="결제 대기">결제 대기</button>
-                <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false" data-dt-filter data-col="status" data-value="출고 준비">출고 준비</button>
-                <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false" data-dt-filter data-col="status" data-value="배송 중">배송 중</button>
-                <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false" data-dt-filter data-col="status" data-value="배송 완료">배송 완료</button>
-              </div>
-            </div>
-            <div class="ui-datatable__bulk" role="group" aria-label="고른 주문 일괄 동작">
-              <span class="ui-datatable__count"><span data-dt="count">0</span>건 고름</span>
-              <div class="ui-datatable__bulk-actions">
-                <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-action="ship">출고 처리</button>
-              </div>
-              <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-datatable__bulk-end" data-dt="clear">고르기 해제</button>
-            </div>
+        <div id="view">
+          <div class="ui-stack ui-stack--16" aria-hidden="true">
+            <span class="ui-skeleton ui-skeleton--text"></span>
+            <span class="ui-skeleton ui-skeleton--block"></span>
+            <span class="ui-skeleton ui-skeleton--block"></span>
           </div>
-          <div class="ui-table-wrap ui-table-wrap--scroll" style="--_max: 62vh">
-            <table class="ui-table">
-              <caption class="ui-sr-only">주문 목록</caption>
-              <thead>
-                <tr>
-                  <th scope="col" class="ui-table__select"><label class="ui-check"><input type="checkbox" aria-label="이 쪽의 주문 모두 고르기"><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></label></th>
-                  <th scope="col" data-col="no" data-type="text" aria-sort="none">주문</th>
-                  <th scope="col" data-col="product" data-type="text" aria-sort="none">상품</th>
-                  <th scope="col" data-col="status" data-type="text" aria-sort="none">상태</th>
-                  <th scope="col" class="ui-table__num" data-col="amount" data-type="number" aria-sort="none">결제 금액</th>
-                  <th scope="col" data-col="at" data-type="date" aria-sort="descending">주문 일시</th>
-                </tr>
-              </thead>
-              <tbody></tbody>
-            </table>
-          </div>
-          <div class="ui-datatable__foot">
-            <span class="ui-datatable__range" data-dt="range"></span>
-            <div class="ui-datatable__foot-end"><nav class="ui-pagination" data-dt="pagination" aria-label="쪽 넘김"></nav></div>
-          </div>
-          <div class="ui-sr-only" role="status" aria-live="polite" data-dt="live"></div>
+          <span class="ui-sr-only">불러오는 중</span>
         </div>
       </div>
     </main>
-  </div>
-
-  <div class="ui-overlay ui-overlay--drawer ui-app-shell__drawer" id="nav" data-ui="drawer" hidden>
-    <section class="ui-drawer ui-drawer--left" aria-label="주 메뉴">
-      <div class="ui-drawer__head"><h2 class="ui-drawer__title">소담 공방</h2><button type="button" class="ui-drawer__close" data-ui-close aria-label="메뉴 닫기"><i class="ui-icon" data-icon="x"></i></button></div>
-      <div class="ui-drawer__body">
-        <nav class="ui-sidebar" data-ui="sidebar" aria-label="주 메뉴">
-          <div class="ui-sidebar__group"><ul class="ui-sidebar__list">
-            <li><a class="ui-sidebar__item" href="index.html"><i class="ui-icon" data-icon="house"></i><span class="ui-sidebar__label">오늘 현황</span></a></li>
-            <li><a class="ui-sidebar__item" href="orders.html" aria-current="page"><i class="ui-icon" data-icon="tray" data-weight="fill"></i><span class="ui-sidebar__label">주문</span><span class="ui-sidebar__count" data-count="ready"></span></a></li>
-            <li><a class="ui-sidebar__item" href="settings.html"><i class="ui-icon" data-icon="gear"></i><span class="ui-sidebar__label">설정</span></a></li>
-          </ul></div>
-        </nav>
-      </div>
-    </section>
   </div>
 </div>
 
@@ -112,122 +41,200 @@
       <h2 class="ui-drawer__title" id="detail-title">주문</h2>
       <button type="button" class="ui-drawer__close" data-ui-close aria-label="닫기"><i class="ui-icon" data-icon="x"></i></button>
     </div>
-    <div class="ui-drawer__body">
-      <div class="app-detail">
-        <div id="detail-badge"></div>
-        <section class="ui-section" aria-labelledby="d-s1">
-          <div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h3 class="ui-section__title" id="d-s1">주문 내용</h3></div></div></div>
-          <dl class="ui-metadata ui-metadata--horizontal" id="detail-meta"></dl>
-        </section>
-        <section class="ui-section ui-section--divided" aria-labelledby="d-s2">
-          <div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h3 class="ui-section__title" id="d-s2">처리 기록</h3></div></div></div>
-          <div id="detail-history"></div>
-        </section>
-      </div>
-    </div>
-    <div class="ui-drawer__foot">
-      <button type="button" class="ui-btn ui-btn--secondary" data-ui-close data-autofocus>닫기</button>
-      <button type="button" class="ui-btn ui-btn--primary" id="detail-ship">출고 처리</button>
-    </div>
+    <div class="ui-drawer__body" id="detail-body"></div>
+    <div class="ui-drawer__foot" id="detail-foot"></div>
   </section>
 </div>
 
-<script src="../../components/bundle.js"></script>
-<script src="assets/data.js"></script>
-<script src="assets/app.js"></script>
-<script>
-App.ready(function () {
-  var D = window.SampleData, F = Armatura.format;
-  /* 화면 안에서만 바뀌는 사본. 원본 예시 데이터는 그대로 둔다. */
-  var orders = D.orders.map(function (o) { return Object.assign({}, o); });
-  var byKey = {};
-  orders.forEach(function (o) { byKey[o.key] = o; });
-  var table = document.getElementById("orders");
-  var current = null;
+<div class="ui-overlay ui-overlay--sheet" id="invoice" data-ui="dialog" hidden>
+  <form class="ui-dialog" role="dialog" aria-modal="true" aria-labelledby="invoice-t" id="invoice-form" data-ui="field-validate" novalidate>
+    <div class="ui-dialog__head">
+      <h2 class="ui-dialog__title" id="invoice-t">송장 등록</h2>
+      <button type="button" class="ui-dialog__close" aria-label="닫기" data-ui-close><i class="ui-icon" data-icon="x"></i></button>
+    </div>
+    <div class="ui-dialog__body">
+      <div class="ui-stack ui-stack--16">
+        <p class="ui-text" id="invoice-d"></p>
+        <div class="ui-field">
+          <label class="ui-field__label" for="inv-carrier">택배사</label>
+          <div class="ui-select-wrap"><select class="ui-select" id="inv-carrier"><option>CJ대한통운</option><option>우체국택배</option><option>한진택배</option></select><i class="ui-icon" data-icon="caret-down"></i></div>
+        </div>
+        <div class="ui-field">
+          <label class="ui-field__label" for="inv-no">송장 번호</label>
+          <input class="ui-input" id="inv-no" inputmode="numeric" autocomplete="off" required pattern="\d{10,13}" aria-describedby="inv-help" data-error="송장 번호는 숫자 10~13자리입니다. 하이픈(-) 없이 입력해 주세요.">
+          <div class="ui-field__help" id="inv-help">택배사 송장에 적힌 번호입니다.</div>
+        </div>
+      </div>
+    </div>
+    <div class="ui-dialog__foot">
+      <button type="button" class="ui-btn ui-btn--secondary" data-ui-close>취소</button>
+      <button type="submit" class="ui-btn ui-btn--primary">등록하고 출고 처리</button>
+    </div>
+  </form>
+</div>
 
+<script src="assets/shell.js"></script>
+<script src="../../components/bundle.js"></script>
+<script src="assets/lib/faker-ko-10.6.0.min.js"></script>
+<script src="assets/data/catalog.js"></script>
+<script src="assets/data/generate.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/order-detail.js"></script>
+<script>
+App.boot(function (data, view) {
+  var F = Armatura.format, esc = App.esc, NOW = data.NOW, C = SampleCatalog;
+  var orders = data.orders.slice();
+  var current = null;
+  var group = App.params.get("group") || "all";
+  var wantStatus = App.params.get("status");
+  if (wantStatus && C.STATUS[wantStatus]) group = C.STATUS[wantStatus].group;
+
+  if (!orders.length) {
+    view.innerHTML = App.emptyState({ icon: "tray", title: "아직 주문이 없습니다", text: "첫 주문이 들어오면 이곳에서 출고와 배송을 관리합니다." });
+    return;
+  }
+
+  function inGroup(o) { return group === "all" || o.group === group; }
+  function count(g) { return orders.filter(function (o) { return g === "all" || o.group === g; }).length; }
+  function check(label) {
+    return '<label class="ui-check"><input type="checkbox" aria-label="' + esc(label) + '"><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></label>';
+  }
   function row(o) {
     return '<tr data-key="' + o.key + '">' +
-      '<td class="ui-table__select"><label class="ui-check"><input type="checkbox" aria-label="' + o.key + ' 고르기"><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></label></td>' +
-      '<td data-col="no" data-value="' + o.key + " " + App.esc(o.name) + '"><span class="ui-table__primary">' + o.key + '</span><span class="ui-table__sub">' + App.esc(o.name) + '</span></td>' +
-      '<td data-col="product" data-value="' + App.esc(o.product) + '">' + App.esc(o.product) + ' <span class="ui-table__sub">' + o.qty + '개</span></td>' +
-      '<td data-col="status" data-value="' + o.status + '">' + App.badge(o) + '</td>' +
-      '<td class="ui-table__num" data-col="amount" data-value="' + o.amount + '">' + App.won(o.amount) + '</td>' +
-      '<td data-col="at" data-value="' + o.ts + '">' + F.date(o.ts) + '</td></tr>';
+      '<td class="ui-table__select">' + check(o.key + " 고르기") + "</td>" +
+      '<td data-col="no" data-value="' + o.key + " " + esc(o.recipient) + " " + esc(o.customer.name) + '"><span class="ui-table__primary">' + o.key + '</span><span class="ui-table__sub ui-table__truncate">' + esc(o.recipient) + (o.gift ? " · 선물" : "") + "</span></td>" +
+      '<td data-col="product" data-value="' + esc(o.lines.map(function (l) { return l.name; }).join(" ")) + '"><span class="ui-table__truncate">' + esc(o.summary) + '</span><span class="ui-table__sub">' + o.itemCount + "개</span></td>" +
+      '<td data-col="status" data-value="' + o.status + '">' + App.badge(o.status) + "</td>" +
+      '<td data-col="pay" data-value="' + o.payment + '">' + esc(o.payment) + "</td>" +
+      '<td class="ui-table__num" data-col="amount" data-value="' + o.amounts.total + '">' + App.won(o.amounts.total) + (o.refund ? '<span class="ui-table__sub">환불 ' + App.won(o.refund) + "</span>" : "") + "</td>" +
+      '<td data-col="at" data-value="' + o.ts + '">' + F.date(o.ts) + "</td></tr>";
+  }
+  function statusTags() {
+    return Object.keys(C.STATUS).filter(function (s) { return (group === "all" || C.STATUS[s].group === group) && orders.some(function (o) { return o.status === s; }); })
+      .map(function (s) { return '<button type="button" class="ui-tag ui-tag--filter" aria-pressed="false" data-dt-filter data-col="status" data-value="' + s + '">' + s + "</button>"; }).join("");
+  }
+  function segment() {
+    return C.GROUPS.map(function (g) {
+      return '<label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="grp" value="' + g.key + '"' + (g.key === group ? " checked" : "") + "><span>" + g.label + " " + F.number(count(g.key)) + "</span></label>";
+    }).join("");
   }
 
-  function counts() {
-    var n = orders.filter(function (o) { return o.status === "출고 준비"; }).length;
-    document.querySelectorAll('[data-count="ready"]').forEach(function (el) { el.textContent = F.number(n); });
-  }
+  view.innerHTML =
+    '<div class="ui-stack ui-stack--16">' +
+    '<div class="ui-segmented" data-ui="segmented" role="radiogroup" aria-label="주문 묶음" id="groups"><span class="ui-segmented__thumb" aria-hidden="true"></span>' + segment() + "</div>" +
+    '<div class="ui-datatable" id="orders" data-ui="datatable" data-size="20" data-row-open>' +
+      '<div class="ui-datatable__head"><div class="ui-datatable__toolbar">' +
+        '<div class="ui-input-wrap ui-datatable__search"><i class="ui-icon" data-icon="magnifying-glass"></i><input class="ui-input ui-input--sm" type="search" data-dt="search" placeholder="주문 번호·이름·상품으로 찾기" aria-label="주문 검색"></div>' +
+        '<div class="ui-datatable__filters" role="group" aria-label="상태로 거르기" id="status-tags">' + statusTags() + "</div>" +
+      "</div>" +
+      '<div class="ui-datatable__bulk" role="group" aria-label="고른 주문 일괄 동작"><span class="ui-datatable__count"><span data-dt="count">0</span>건 고름</span>' +
+        '<div class="ui-datatable__bulk-actions"><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-action="ship">송장 자동 발급하고 출고</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-action="export">엑셀로 받기</button></div>' +
+        '<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-datatable__bulk-end" data-dt="clear">고르기 해제</button></div></div>' +
+      '<div class="ui-table-wrap ui-table-wrap--scroll" style="--_max: 64vh"><table class="ui-table"><caption class="ui-sr-only">주문 목록</caption><thead><tr>' +
+        '<th scope="col" class="ui-table__select">' + check("이 쪽의 주문 모두 고르기") + "</th>" +
+        '<th scope="col" data-col="no" data-type="text" aria-sort="none">주문</th>' +
+        '<th scope="col" data-col="product" data-type="text" aria-sort="none">상품</th>' +
+        '<th scope="col" data-col="status" data-type="text" aria-sort="none">상태</th>' +
+        '<th scope="col" data-col="pay" data-type="text" aria-sort="none">결제 수단</th>' +
+        '<th scope="col" class="ui-table__num" data-col="amount" data-type="number" aria-sort="none">결제 금액</th>' +
+        '<th scope="col" data-col="at" data-type="date" aria-sort="descending">주문 일시</th>' +
+      "</tr></thead><tbody></tbody></table></div>" +
+      '<div class="ui-datatable__foot"><span class="ui-datatable__range" data-dt="range"></span><div class="ui-datatable__foot-end">' +
+        '<label class="ui-datatable__size">쪽당 <span class="ui-select-wrap"><select class="ui-select ui-select--sm" data-dt="size" aria-label="쪽당 개수"><option value="20" selected>20개</option><option value="50">50개</option><option value="100">100개</option></select><i class="ui-icon" data-icon="caret-down"></i></span></label>' +
+        '<nav class="ui-pagination" data-dt="pagination" aria-label="쪽 넘김"></nav></div></div>' +
+      '<div class="ui-sr-only" role="status" aria-live="polite" data-dt="live"></div>' +
+    "</div></div>";
 
-  function render() {
-    Armatura.datatable.setRows(table, orders.map(row).join(""));
-    counts();
+  var table = document.getElementById("orders");
+  function byKey(k) { for (var i = 0; i < orders.length; i++) if (orders[i].key === k) return orders[i]; return null; }
+  function refresh() {
+    Armatura.datatable.setRows(table, orders.filter(inGroup).map(row).join(""));
+    document.querySelectorAll('[data-count="action"]').forEach(function (el) { el.textContent = F.number(orders.filter(function (o) { return o.group === "action"; }).length); });
   }
+  function replace(o) { orders = orders.map(function (x) { return x.key === o.key ? o : x; }); refresh(); if (current === o.key) open(o.key); }
 
-  function shippable(keys) {
-    return keys.map(function (k) { return byKey[k]; }).filter(function (o) { return o && o.status === "출고 준비"; });
-  }
-
-  /* 출고 처리: 출고 준비 → 배송 중. 다른 상태는 건너뛰고 몇 건을 건너뛰었는지 알린다. */
-  function ship(keys) {
-    var ok = shippable(keys);
-    var skipped = keys.length - ok.length;
-    ok.forEach(function (o) {
-      var next = Object.assign({}, o, { status: "배송 중", tone: D.STATUS["배송 중"] });
-      byKey[o.key] = next;
-      orders[orders.indexOf(o)] = next;
-    });
-    render();
-    if (ok.length) {
-      Armatura.toast.show({ tone: "success", title: ok.length + "건을 출고 처리했습니다",
-        text: skipped ? "출고 준비가 아닌 " + skipped + "건은 건너뛰었습니다." : undefined });
-    } else {
-      Armatura.toast.show({ tone: "warning", title: "출고할 주문이 없습니다", text: "출고 준비 상태인 주문만 출고 처리할 수 있습니다." });
+  /* 데이터 표가 자기 행동을 붙인 뒤에 행을 넣는다 */
+  requestAnimationFrame(function () {
+    refresh();
+    if (wantStatus) { var f = table.querySelector('[data-dt-filter][data-value="' + wantStatus + '"]'); if (f) f.click(); }
+    var want = App.params.get("open");
+    if (want) {
+      var o = /^status:/.test(want) ? orders.filter(function (x) { return x.status === want.slice(7); })[0] : byKey(want);
+      if (o) open(o.key);
+      if (o && App.params.get("act")) act(App.params.get("act"));
     }
-  }
+  });
+
+  document.getElementById("groups").addEventListener("ui-segmented:change", function (e) {
+    group = e.detail.value;
+    table.querySelectorAll('[data-dt-filter][aria-pressed="true"]').forEach(function (b) { b.click(); });
+    document.getElementById("status-tags").innerHTML = statusTags();
+    refresh();
+  });
 
   function open(key) {
-    var o = byKey[key];
+    var o = byKey(key);
     if (!o) return;
     current = key;
     document.getElementById("detail-title").textContent = o.key;
-    document.getElementById("detail-badge").innerHTML = App.badge(o);
-    document.getElementById("detail-meta").innerHTML =
-      App.metaItem("주문한 분", App.esc(o.name)) +
-      App.metaItem("상품", App.esc(o.product) + " · " + o.qty + "개") +
-      App.metaItem("결제 금액", App.won(o.amount)) +
-      App.metaItem("주문 일시", F.date(o.ts, "full")) +
-      App.metaItem("받는 곳", App.esc(o.region));
-    document.getElementById("detail-history").innerHTML = App.history(o);
-    var btn = document.getElementById("detail-ship");
-    btn.disabled = o.status !== "출고 준비";
-    Armatura.drawer.open("detail");
+    document.getElementById("detail-body").innerHTML = OrderDetail.render(o, NOW);
+    document.getElementById("detail-foot").innerHTML = OrderDetail.footer(o);
+    var overlay = document.getElementById("detail");
+    if (overlay.hidden) Armatura.drawer.open("detail");
   }
-
-  Armatura.datatable.setLoading(table, true);
-  setTimeout(function () {
-    render();
-    Armatura.datatable.setLoading(table, false);
-    var params = new URLSearchParams(location.search);
-    var status = params.get("status");
-    if (status) {
-      var f = table.querySelector('[data-dt-filter][data-value="' + status + '"]');
-      if (f) f.click();
-    }
-    if (params.get("open")) open(params.get("open"));
-  }, 400);
-
   table.addEventListener("ui-datatable:open", function (e) { open(e.detail.key); });
-  table.addEventListener("ui-datatable:bulk", function (e) {
-    if (e.detail.action !== "ship") return;
-    ship(e.detail.keys);
-    var clear = table.querySelector('[data-dt="clear"]');
-    if (clear) clear.click();
+
+  /* 서랍의 동작 단추 */
+  function act(id) {
+    var o = byKey(current);
+    if (!o) return;
+    if (id === "invoice") {
+      document.getElementById("invoice-d").textContent = o.key + " · " + o.recipient + " · " + o.summary;
+      document.getElementById("inv-no").value = "";
+      Armatura.dialog.open("invoice");
+      if (App.params.get("invalid")) document.getElementById("invoice-form").requestSubmit();
+      return;
+    }
+    if (id === "confirm-deposit") { replace(OrderDetail.next(o, NOW, "출고 준비", "입금 확인", "운영자가 입금을 확인했습니다")); Armatura.toast.show({ tone: "success", title: o.key + " 입금을 확인했습니다" }); return; }
+    if (id === "approve-return") { replace(OrderDetail.next(o, NOW, "반품 요청", "반품 승인", "회수 기사 배정을 기다립니다")); Armatura.toast.show({ tone: "success", title: "반품을 승인했습니다", text: "회수가 끝나면 환불합니다." }); return; }
+    if (id === "resend") { replace(OrderDetail.next(o, NOW, "출고 준비", "주소 수정", "고객 확인 뒤 다시 보냅니다")); Armatura.toast.show({ tone: "success", title: "다시 보낼 주문에 넣었습니다" }); return; }
+    if (id === "cancel" || id === "approve-cancel") {
+      var before = o;
+      replace(OrderDetail.next(o, NOW, "취소됨", id === "cancel" ? "운영자 취소" : "취소 승인", "전액 환불 " + App.won(o.amounts.total), { refund: o.deposit && o.status !== "취소 요청" ? 0 : o.amounts.total }));
+      Armatura.drawer.close("detail");
+      Armatura.toast.show({ tone: "success", title: o.key + " 주문을 취소했습니다", action: { label: "되돌리기", onClick: function () { replace(before); } } });
+      return;
+    }
+    Armatura.toast.show({ tone: "info", title: "예시 화면이라 보내지 않습니다", text: "실제 제품에서는 " + (id === "carrier" ? "택배사 문의 창" : "고객 알림 문자") + "이 열립니다." });
+  }
+  document.getElementById("detail-foot").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-act]");
+    if (b) act(b.getAttribute("data-act"));
   });
-  document.getElementById("detail-ship").addEventListener("click", function () {
-    Armatura.drawer.close("detail");
-    ship([current]);
+
+  document.getElementById("invoice-form").addEventListener("submit", function (e) {
+    if (e.defaultPrevented) return;
+    e.preventDefault();
+    var o = byKey(current), no = document.getElementById("inv-no").value, carrier = document.getElementById("inv-carrier").value;
+    Armatura.dialog.close("invoice");
+    replace(OrderDetail.next(o, NOW, "배송 중", "출고", carrier + " " + no, { tracking: no, carrier: carrier, shipAt: NOW, lines: o.lines.map(function (l) { return Object.assign({}, l, { state: "출고됨" }); }) }));
+    Armatura.toast.show({ tone: "success", title: o.key + " 송장을 등록했습니다" });
+  });
+
+  /* 일괄 출고: 출고 준비만 처리하고, 나머지는 몇 건을 왜 건너뛰었는지 알린다 */
+  table.addEventListener("ui-datatable:bulk", function (e) {
+    var keys = e.detail.keys;
+    if (e.detail.action === "export") { Armatura.toast.show({ tone: "info", title: keys.length + "건을 엑셀로 받습니다", text: "예시 화면이라 파일을 만들지 않습니다." }); return; }
+    var ok = keys.map(byKey).filter(function (o) { return o && o.status === "출고 준비"; });
+    var skipped = keys.length - ok.length;
+    ok.forEach(function (o, i) {
+      var no = String(6820000000 + NOW % 100000 + i) + "01";
+      orders = orders.map(function (x) { return x.key === o.key ? OrderDetail.next(o, NOW, "배송 중", "출고", "CJ대한통운 " + no, { tracking: no, carrier: "CJ대한통운", shipAt: NOW }) : x; });
+    });
+    refresh();
+    var clear = table.querySelector('[data-dt="clear"]'); if (clear) clear.click();
+    if (ok.length) Armatura.toast.show({ tone: skipped ? "warning" : "success", title: ok.length + "건을 출고 처리했습니다", text: skipped ? "출고 준비가 아닌 " + skipped + "건은 건너뛰었습니다." : undefined });
+    else Armatura.toast.show({ tone: "warning", title: "출고할 주문이 없습니다", text: "고른 " + keys.length + "건 가운데 출고 준비 상태인 주문이 없습니다." });
   });
 });
 </script>

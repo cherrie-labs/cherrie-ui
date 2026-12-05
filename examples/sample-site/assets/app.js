@@ -1,45 +1,110 @@
-/* 세 화면이 함께 쓰는 조각. 값은 SampleData, 꼴은 Armatura.format 에서만 만든다. */
+/* 네 화면이 함께 쓰는 조각: 시나리오, 데이터 불러오기(불러오는 중·오류), 상점 닫힘 띠, 사이드바 개수, 글자 꼴.
+   값은 SampleData, 날짜·숫자 꼴은 Armatura.format 에서만 만든다. */
 (function () {
-  var F = function () { return window.Armatura.format; };
+  var params = new URLSearchParams(location.search);
+  var scenario = params.get("scenario") || "default";
+
+  function F() { return window.Armatura.format; }
 
   function esc(s) {
-    return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
   }
-
-  function badge(o) {
-    return '<span class="ui-badge' + (o.tone ? " ui-badge--" + o.tone : "") + '"><span class="ui-badge__dot"></span>' + esc(o.status) + "</span>";
-  }
-
   function won(n) { return F().currency(n); }
+  function badge(status) {
+    var meta = window.SampleCatalog.STATUS[status] || { tone: "" };
+    return '<span class="ui-badge' + (meta.tone ? " ui-badge--" + meta.tone : "") + '"><span class="ui-badge__dot"></span>' + esc(status) + "</span>";
+  }
+  function metaItem(k, v) { return '<div class="ui-metadata__item"><dt>' + esc(k) + "</dt><dd>" + v + "</dd></div>"; }
+  function emptyValue() { return '<span class="ui-metadata__empty" aria-label="없음">—</span>'; }
+  function maskPhone(p) { return p.replace(/^(\d{3})-(\d{4})-(\d{4})$/, "$1-****-$3"); }
+  function address(c) { return esc(c.address) + (c.detail ? ", " + esc(c.detail) : ""); }
 
-  function metaItem(k, v) {
-    return '<div class="ui-metadata__item"><dt>' + esc(k) + "</dt><dd>" + v + "</dd></div>";
+  /* 화면 안 링크가 시나리오를 잃지 않게 한다 */
+  function withScenario(href) {
+    if (scenario === "default" || !/\.html(\?|$)/.test(href) || /^https?:/.test(href)) return href;
+    return href + (href.indexOf("?") < 0 ? "?" : "&") + "scenario=" + encodeURIComponent(scenario);
+  }
+  function keepScenario(root) {
+    (root || document).querySelectorAll("a[href]").forEach(function (a) {
+      var h = a.getAttribute("href");
+      if (h && h.indexOf("scenario=") < 0) a.setAttribute("href", withScenario(h));
+    });
   }
 
-  /* 주문 하나의 처리 기록. 상태에 따라 지나온 단계만 보인다. */
-  function history(o) {
-    var steps = [
-      { at: o.ts, title: "주문 접수", desc: o.product + " " + o.qty + "개" },
-      { at: o.ts + 0.4 * 3600000, title: "결제 완료", desc: "신용카드" },
-      { at: o.ts + 20 * 3600000, title: "출고", desc: "CJ대한통운 송장 등록" },
-      { at: o.ts + 60 * 3600000, title: "배송 완료", desc: o.region }
-    ];
-    var reach = { "결제 대기": 1, "출고 준비": 2, "배송 중": 3, "배송 완료": 4, "취소": 1 }[o.status];
-    var shown = steps.slice(0, reach).reverse();
-    if (o.status === "취소") shown.unshift({ at: o.ts + 1 * 3600000, title: "주문 취소", desc: "고객 요청", tone: "danger" });
-    return '<ol class="ui-timeline">' + shown.map(function (s, i) {
+  function emptyState(o) {
+    return '<section class="ui-empty' + (o.tone ? " ui-empty--" + o.tone : "") + (o.compact ? " ui-empty--compact" : "") + '"' + (o.tone === "danger" ? ' role="alert"' : "") + ">" +
+      '<div class="ui-empty__mark"><i class="ui-icon" data-icon="' + o.icon + '"></i></div>' +
+      '<h3 class="ui-empty__title">' + esc(o.title) + "</h3>" +
+      (o.text ? '<p class="ui-empty__text">' + esc(o.text) + "</p>" : "") +
+      (o.action ? '<div class="ui-empty__actions">' + o.action + "</div>" : "") + "</section>";
+  }
+
+  function closedBanner(data) {
+    if (!data.store.closed) return "";
+    return '<div class="ui-banner-stack"><div class="ui-banner ui-banner--warning" role="status">' +
+      '<i class="ui-icon ui-banner__icon" data-icon="warning"></i>' +
+      '<p class="ui-banner__text"><span class="ui-banner__title">상점을 닫아 두었습니다.</span> 새 주문을 받지 않고, 들어온 주문은 그대로 출고합니다.</p>' +
+      '<div class="ui-banner__actions"><a class="ui-btn ui-btn--secondary ui-btn--sm" href="settings.html">상점 열기</a></div></div></div>';
+  }
+
+  function sidebarCounts(data) {
+    var action = data.orders.filter(function (o) { return o.group === "action"; }).length;
+    document.querySelectorAll('[data-count="action"]').forEach(function (el) {
+      el.textContent = action ? F().number(action) : "";
+      el.setAttribute("aria-label", "처리 필요 " + action + "건");
+    });
+  }
+
+  /* 화면을 띄우는 순서: 뼈대(불러오는 중) → 데이터 → render. 실패하면 오류 상자와 다시 시도 단추. */
+  function boot(render, opts) {
+    opts = opts || {};
+    function ready(fn) {
+      if (window.Armatura && document.readyState !== "loading") fn(); else window.addEventListener("DOMContentLoaded", fn);
+    }
+    ready(function () {
+      var main = document.getElementById("main");
+      /* #view 가 없는 쪽(설정)은 불러오는 동안 그대로 두고, 실패하면 띠 자리에 오류를 보인다 */
+      var slot = document.getElementById("view");
+      var loading = slot ? slot.innerHTML : "";
+      keepScenario();
+      function attempt() {
+        if (slot) { slot.setAttribute("aria-busy", "true"); slot.innerHTML = loading; }
+        window.SampleData.load(scenario).then(function (data) {
+          if (slot) slot.removeAttribute("aria-busy");
+          var banner = document.getElementById("banner");
+          if (banner) banner.innerHTML = closedBanner(data);
+          sidebarCounts(data);
+          render(data, slot);
+          keepScenario();
+        }, function (err) {
+          var target = slot || document.getElementById("banner");
+          if (slot) slot.removeAttribute("aria-busy");
+          target.innerHTML = emptyState({ tone: "danger", icon: "warning-circle", title: opts.errorTitle || "주문을 불러오지 못했습니다",
+            text: err.message + " 잠시 뒤 다시 시도해 주세요. 계속되면 상태 페이지를 확인합니다.",
+            action: '<button type="button" class="ui-btn ui-btn--secondary" data-retry>다시 시도</button>' });
+          target.querySelector("[data-retry]").addEventListener("click", attempt);
+        });
+      }
+      attempt();
+      if (main) main.setAttribute("data-scenario", scenario);
+    });
+  }
+
+  /* 주문 상세 등에서 쓰는 처리 기록 */
+  function timeline(events) {
+    if (!events.length) return "";
+    return '<ol class="ui-timeline">' + events.map(function (s, i) {
       return '<li class="ui-timeline__item' + (s.tone ? " ui-timeline__item--" + s.tone : "") + '"' + (i === 0 ? ' aria-current="step"' : "") + ">" +
         '<span class="ui-timeline__dot"></span><div class="ui-timeline__body">' +
-        '<time class="ui-timeline__time">' + F().date(s.at) + "</time>" +
+        '<time class="ui-timeline__time" datetime="' + new Date(s.at).toISOString() + '">' + F().date(s.at) + "</time>" +
         '<p class="ui-timeline__title">' + esc(s.title) + "</p>" +
-        '<p class="ui-timeline__desc">' + esc(s.desc) + "</p></div></li>";
+        (s.desc ? '<p class="ui-timeline__desc">' + esc(s.desc) + "</p>" : "") + "</div></li>";
     }).join("") + "</ol>";
   }
 
-  function ready(fn) {
-    if (window.Armatura && document.readyState !== "loading") fn();
-    else window.addEventListener("DOMContentLoaded", fn);
-  }
-
-  window.App = { esc: esc, badge: badge, won: won, metaItem: metaItem, history: history, ready: ready };
+  window.App = {
+    scenario: scenario, params: params, esc: esc, won: won, badge: badge, metaItem: metaItem, emptyValue: emptyValue,
+    maskPhone: maskPhone, address: address, emptyState: emptyState, timeline: timeline, boot: boot,
+    withScenario: withScenario, keepScenario: keepScenario
+  };
 })();
