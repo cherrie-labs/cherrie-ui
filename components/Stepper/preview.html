@@ -2,6 +2,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script src="../standalone.js"></script>
 <title>Stepper — preview</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -64,11 +65,11 @@
   </div>
 </div>
 <script>
-  var el = document.getElementById('stp');
-  document.getElementById('next').addEventListener('click', function () { Armatura.stepper.set(el, Armatura.stepper.get(el) + 1); sync(); });
-  document.getElementById('prev').addEventListener('click', function () { Armatura.stepper.set(el, Armatura.stepper.get(el) - 1); sync(); });
+  const el = document.getElementById('stp');
+  document.getElementById('next').addEventListener('click', () => { Armatura.stepper.set(el, Armatura.stepper.get(el) + 1); sync(); });
+  document.getElementById('prev').addEventListener('click', () => { Armatura.stepper.set(el, Armatura.stepper.get(el) - 1); sync(); });
   function sync() {
-    var i = Armatura.stepper.get(el);
+    const i = Armatura.stepper.get(el);
     document.getElementById('prev').disabled = i <= 0;
     document.getElementById('next').disabled = i >= 4;
   }

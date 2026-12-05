@@ -29,7 +29,7 @@
 
 - 가로가 기본이고, `ui-stepper--vertical`을 더하면 세로다.
 - 끝난 단계는 `data-state="done"`: `accent` 채움 원에 체크, 뒤따르는 선도 `accent`다. 현재 단계는 `aria-current="step"`: `accent` 테두리와 `accent-text` 번호. 앞으로의 단계는 `border-strong` 테두리와 `text-3` 번호다.
-- 각 단계 이름 곁의 `ui-stepper__status`는 화면 낭독기에만 읽히는 상태 글자다. 스크립트가 함께 갱신한다.
+- 각 단계 이름 곁의 `ui-stepper__status`는 화면 낭독기에만 읽히는 상태 글자다. 스크립트가 함께 갱신한다. 문구는 기본이 「완료」「진행 중」「예정」이고, 루트에 `data-label-done`·`data-label-current`·`data-label-upcoming`을 달면 그 문구로 바꾼다(예: `data-label-upcoming="대기"`). 마크업의 처음 글자와 `set`이 쓰는 글자를 같은 속성에서 읽는다.
 
 ## 행동
 

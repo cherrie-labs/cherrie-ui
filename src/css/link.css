@@ -4,6 +4,8 @@
   border-radius: var(--radius-xs); cursor: pointer;
   transition: color var(--duration-quick) var(--ease-smooth-out);
 }
+/* button 에 달면 브라우저 기본 단추 모양을 지운다 */
+button.ui-link { appearance: none; padding: 0; border: 0; background: none; font: inherit; text-align: inherit; }
 .ui-link:visited { color: var(--accent-text); }
 .ui-link:hover, .ui-link:focus-visible { text-decoration-line: underline; }
 .ui-link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }

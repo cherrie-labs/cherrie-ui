@@ -7,6 +7,8 @@
 .ui-heading--1 { font: 600 26px/32px var(--font-display); letter-spacing: -0.02em; }
 .ui-heading--2 { font: 600 20px/28px var(--font-display); letter-spacing: -0.02em; }
 .ui-heading--3 { font: 600 16px/24px var(--font-display); letter-spacing: -0.01em; }
+/* 4단: 절·서랍 안의 소제목. 절 제목(15px)과 서랍 제목(16px)보다 커지지 않도록 3단을 한 단계 내려 쓴다 */
+.ui-heading--4, .ui-section .ui-heading--3, .ui-drawer__body .ui-heading--3 { font: 600 14px/20px var(--font-sans); letter-spacing: 0; }
 @media (max-width: 500px) {
   .ui-heading--1 { font-size: 22px; line-height: 28px; }
   .ui-heading--display { font-size: 30px; line-height: 36px; }

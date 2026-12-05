@@ -2,6 +2,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script src="../standalone.js"></script>
 <meta charset="utf-8">
 <title>DateTimeInput — preview</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -40,10 +41,10 @@
 
 </form>
 <script>
-  window.addEventListener("load", function () {
-    var out = document.getElementById("dt-out");
-    document.getElementById("dt-meet").addEventListener("ui-datetime-input:change", function (e) {
-      out.textContent = "폼 값: starts_at=" + (e.detail.value || "(비어 있음)");
+  window.addEventListener("load", () => {
+    const out = document.getElementById("dt-out");
+    document.getElementById("dt-meet").addEventListener("ui-datetime-input:change", e => {
+      out.textContent = `폼 값: starts_at=${e.detail.value || "(비어 있음)"}`;
     });
   });
 </script>

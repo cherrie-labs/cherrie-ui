@@ -15,14 +15,14 @@
 </div>
 ```
 
-- 두 입력과 팝오버는 스크립트가 만든다. 속성: `data-start`·`data-end`, `data-min`·`data-max`, `data-format`, `data-presets`(비우면 목록 없음), `data-week-start`.
+- 두 입력과 팝오버는 스크립트가 만든다. 속성: `data-start`·`data-end`, `data-min`·`data-max`, `data-format`, `data-presets`(비우면 목록 없음), `data-week-start`, `data-today`(기준일을 고정, 기본은 기준 시각 설정이나 실제 시계).
 - 꺼짐·읽기 전용은 호스트의 `data-disabled`·`data-readonly`다.
 - 숨은 입력 둘이 `YYYY-MM-DD`를 보낸다. 한쪽만 입력하면 다른 쪽은 빈 값이다.
 
 ## 행동
 
 - 두 칸 모두 `DateInput`과 같은 꼴로 읽는다. 끝이 시작보다 앞이면 자리를 바꾸고 화면 낭독기에 알린다.
-- 팝오버: 폭이 `bp-lg` 이상이면 두 달을 나란히, 좁으면 한 달과 빠른 범위 줄이다. 빠른 범위는 오늘·지난 7일·지난 30일·이번 달·지난달이고, `data-max`·`data-min` 밖은 잘라서 쓴다.
+- 팝오버: 폭이 `bp-lg` 이상이면 두 달을 나란히, 좁으면 한 달과 빠른 범위 줄이다. 빠른 범위 기본은 과거 쪽 다섯 개(`today`·`last7`·`last30`·`thisMonth`·`lastMonth`)다. `data-presets`에 이름을 쉼표로 적어 고른다. 미래 쪽은 `tomorrow`(내일)·`next7`(다음 7일, 오늘 포함)·`next30`·`thisWeek`(이번 주)·`nextWeek`(다음 주)·`weekend`(이번 주말, 일요일이면 그날만)·`nextMonth`(다음 달)이고, 주는 `data-week-start`를 따른다(예: `data-presets="today,next7,weekend,nextMonth"`). 어느 쪽이든 `data-max`·`data-min` 밖은 잘라서 쓴다.
 - 시작을 누르면 마우스를 옮기는 동안 범위와 일수가 미리 보인다. 끝을 누르면 닫힌다. 중간에 닫으면 원래 값으로 돌아간다.
 - `ui-date-range-input:change`(`detail.start`·`end`, 옛 이름 `date-range-input:change`도 함께 오르지만 다음 큰 판에서 빠진다). 명령형은 `Armatura.dateRangeInput.get(el)`의 `setValue(start, end)`·`getValue`·`open`.
 

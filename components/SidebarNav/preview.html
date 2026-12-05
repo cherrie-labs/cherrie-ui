@@ -2,6 +2,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script src="../standalone.js"></script>
 <title>SidebarNav — preview</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -53,8 +54,8 @@
   </main>
 </div>
 <script>
-  document.querySelector('.ui-sidebar').addEventListener('ui-sidebar:select', function (e) {
-    var l = e.detail.item.querySelector('.ui-sidebar__label');
+  document.querySelector('.ui-sidebar').addEventListener('ui-sidebar:select', e => {
+    const l = e.detail.item.querySelector('.ui-sidebar__label');
     document.getElementById('pv-title').textContent = l ? l.textContent : e.detail.item.textContent;
   });
 </script>

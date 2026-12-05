@@ -2,6 +2,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script src="../standalone.js"></script>
 <meta charset="utf-8">
 <title>SegmentedControl — preview</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -67,7 +68,7 @@
   </section>
 </div>
 <script>
-  document.addEventListener("ui-segmented:change", function (e) {
+  document.addEventListener("ui-segmented:change", e => {
     if (e.target.id === "pv-seg1") document.getElementById("pv-seg1-out").textContent = e.detail.value;
   });
 </script>

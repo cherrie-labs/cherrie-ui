@@ -25,6 +25,8 @@
 
 - 단추를 누르면 쪽이 바뀌고 `ui-pagination:change` 이벤트가 오른다. `event.detail.page`에 새 쪽이 들어 있다.
 - `Armatura.pagination.set(el, page)`로 코드에서 쪽을 바꾼다(이벤트도 오른다). `get(el)`은 현재 쪽을 돌려준다.
+- 거르기·검색으로 전체 쪽 수가 바뀌면 `Armatura.pagination.set(el, { total, page })`를 부른다. 건수 형은 `{ count, size, page }`다. 주지 않은 값은 그대로 두고, 현재 쪽이 새 전체보다 크면 마지막 쪽으로 당긴다. 쪽이 달라지면 `ui-pagination:change`가 오르고, `silent: true`를 함께 주면 오르지 않는다. 건수 형에서는 `total`을 무시하고 `count`·`size`로 센다.
+- `data-total`·`data-page`·`data-count`·`data-size` 속성을 바꿔도 따라간다(`MutationObserver`). 이 경로는 이벤트를 올리지 않으며, 쪽이 당겨지면 `data-page`가 고쳐 쓰인다.
 - 쪽이 많으면 처음·끝·현재 앞뒤 하나만 두고 나머지는 「…」로 줄인다.
 - 키보드: Tab으로 단추를 옮기고 Enter·Space로 누른다. 다시 그린 뒤 포커스는 누른 단추 자리에 남는다.
 
@@ -34,7 +36,7 @@
 
 ## 소비자가 주는 것
 
-- 전체 쪽 수(또는 건수와 쪽 크기)와 현재 쪽.
+- 전체 쪽 수(또는 건수와 쪽 크기)와 현재 쪽. 거르기로 바뀌면 `set(el, { total, page })`로 다시 준다.
 - `ui-pagination:change`를 받아 해당 쪽의 데이터를 불러와 그리는 코드.
 - `aria-label`.
 

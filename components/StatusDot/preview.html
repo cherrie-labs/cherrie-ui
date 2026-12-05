@@ -2,6 +2,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script src="../standalone.js"></script>
 <meta charset="utf-8">
 <title>StatusDot — preview</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -53,10 +54,10 @@
   </section>
 </div>
 <script>
-  var live = true;
+  let live = true;
   document.getElementById("pv-live-btn").addEventListener("click", function () {
     live = !live;
-    var d = document.getElementById("pv-live");
+    const d = document.getElementById("pv-live");
     d.classList.toggle("ui-status-dot--live", live);
     d.classList.toggle("ui-status-dot--success", live);
     d.classList.toggle("ui-status-dot--neutral", !live);

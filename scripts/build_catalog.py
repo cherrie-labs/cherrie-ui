@@ -70,6 +70,7 @@ def build():
 <!doctype html>
 <html lang="ko">
 <head>
+<script src="../standalone.js"></script>
 <meta charset="utf-8">
 <title>Catalog — preview</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
@@ -107,33 +108,34 @@ def build():
 {"".join(sections)}
 <script>
 (function () {{
-  function jump(name) {{
+  const jump = name => {{
     try {{
-      var doc = window.parent && window.parent.document;
-      var row = doc && (doc.querySelector('[data-testid="ds-comp-' + name + '"]') || doc.querySelector('[data-testid="ds-comp-name-' + name + '"]'));
+      const doc = window.parent && window.parent.document;
+      const row = doc && (doc.querySelector(`[data-testid="ds-comp-${{name}}"]`) || doc.querySelector(`[data-testid="ds-comp-name-${{name}}"]`));
       if (row) {{ row.scrollIntoView({{ behavior: "smooth", block: "start" }}); return true; }}
     }} catch (e) {{}}
     return false;
-  }}
-  document.addEventListener("click", function (e) {{
-    var b = e.target.closest(".pv-item");
+  }};
+  document.addEventListener("click", e => {{
+    const b = e.target.closest(".pv-item");
     if (!b) return;
     if (!jump(b.getAttribute("data-target")) && window.Armatura && Armatura.toast) {{
       Armatura.toast.show({{ tone: "info", title: b.getAttribute("data-target"), text: "디자인 시스템 페이지 안에서 누르면 그 컴포넌트로 갑니다." }});
     }}
   }});
-  var q = document.getElementById("pv-q"), total = document.getElementById("pv-total");
-  q.addEventListener("input", function () {{
-    var v = q.value.trim().toLowerCase(), n = 0;
-    document.querySelectorAll(".pv-group").forEach(function (g) {{
-      var shown = 0;
-      g.querySelectorAll("li").forEach(function (li) {{
-        var hit = !v || li.textContent.toLowerCase().indexOf(v) >= 0;
+  const q = document.getElementById("pv-q"), total = document.getElementById("pv-total");
+  q.addEventListener("input", () => {{
+    const v = q.value.trim().toLowerCase();
+    let n = 0;
+    document.querySelectorAll(".pv-group").forEach(g => {{
+      let shown = 0;
+      g.querySelectorAll("li").forEach(li => {{
+        const hit = !v || li.textContent.toLowerCase().includes(v);
         li.hidden = !hit; if (hit) shown++;
       }});
       g.hidden = shown === 0; n += shown;
     }});
-    total.textContent = n + "개";
+    total.textContent = `${{n}}개`;
   }});
 }})();
 </script>

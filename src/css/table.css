@@ -4,11 +4,20 @@
 .ui-table-wrap--scroll { max-height: var(--_max, 480px); overflow: auto; }
 /* 칸 선이 칸과 함께 움직이도록 separate 로 둔다(머리 고정·첫 열 고정에 필요) */
 .ui-table { width: 100%; border-collapse: separate; border-spacing: 0; font: 400 13px/20px var(--font-sans); color: var(--text-2); }
+/* 열 머리(thead th·scope="col"): 옅은 바탕에 위에 붙는다. 긴 머리는 낱말 단위로 줄을 바꿔 열이 넓어지지 않게 한다(숫자 열 머리만 한 줄) */
 .ui-table th {
-  position: sticky; top: 0; z-index: 2; text-align: left; white-space: nowrap;
-  padding: var(--space-8) var(--space-16); background: var(--bg-subtle); border-bottom: 1px solid var(--border);
-  font: 600 12px/16px var(--font-sans); color: var(--text-3);
+  text-align: left; padding: var(--space-8) var(--space-16);
+  font: 600 12px/16px var(--font-sans); color: var(--text-3); word-break: keep-all; overflow-wrap: break-word;
 }
+.ui-table thead th, .ui-table th[scope="col"] {
+  position: sticky; top: 0; z-index: 2; background: var(--bg-subtle); border-bottom: 1px solid var(--border);
+}
+/* 행 머리(tbody th·scope="row"): 그 행의 이름이다. 열 머리 모양을 따르지 않고 칸처럼 읽히며 본문 글자색을 쓴다 */
+.ui-table tbody th, .ui-table tfoot th, .ui-table th[scope="row"] {
+  padding: var(--_py, var(--space-12)) var(--space-16); background: var(--surface); border-bottom: 1px solid var(--border);
+  font: 500 13px/20px var(--font-sans); color: var(--text); vertical-align: middle;
+}
+.ui-table tbody tr:last-child th { border-bottom: 0; }
 /* 좁아져도 한글을 글자 단위로 꺾지 않고 낱말 단위로 꺾는다. 그래도 모자라면 표가 가로로 밀린다 */
 .ui-table td { padding: var(--_py, var(--space-12)) var(--space-16); border-bottom: 1px solid var(--border); background: var(--surface); vertical-align: middle; word-break: keep-all; overflow-wrap: break-word; }
 .ui-table tr:last-child td { border-bottom: 0; }
@@ -24,6 +33,7 @@
 .ui-table th.ui-table__sticky, .ui-table td.ui-table__sticky { position: sticky; left: 0; border-right: 1px solid var(--border); }
 .ui-table td.ui-table__sticky { z-index: 1; }
 .ui-table th.ui-table__sticky { z-index: 3; }
+.ui-table tbody th.ui-table__sticky, .ui-table th[scope="row"].ui-table__sticky { z-index: 1; }
 
 .ui-table__primary { color: var(--text); font-weight: 500; }
 /* 꺾지 않는 칸 글자: 주문 번호·코드처럼 붙임표에서 꺾이면 안 되는 값 */
@@ -31,7 +41,8 @@
 /* 숫자 칸만 고정폭. 머리 글자(한글)는 다른 머리와 같은 본문 글꼴로 둔다 */
 .ui-table__num, .ui-table th.ui-table__num { text-align: right; font-variant-numeric: tabular-nums; color: var(--text); }
 .ui-table td.ui-table__num { font-family: var(--font-mono); }
-.ui-table th.ui-table__num { color: var(--text-3); }
+.ui-table th.ui-table__num { color: var(--text-3); white-space: nowrap; }
+.ui-table tbody th.ui-table__num { color: var(--text); }
 .ui-table th.ui-table__num[aria-sort="ascending"], .ui-table th.ui-table__num[aria-sort="descending"] { color: var(--text); }
 
 /* 긴 글자: 안쪽 요소에 달고 title 로 전체를 보인다. 폭은 --_w (기본 240px) */
@@ -66,8 +77,8 @@
 
 /* 눌리는 행 · 선택된 행(아래 규칙이 위의 칸 바탕을 이긴다) */
 .ui-table__row--interactive { cursor: pointer; }
-.ui-table__row--interactive:hover td { background: var(--surface-hover); }
-.ui-table tr[aria-selected="true"] td { background: var(--accent-soft); }
+.ui-table__row--interactive:hover :is(td, th) { background: var(--surface-hover); }
+.ui-table tr[aria-selected="true"] :is(td, th) { background: var(--accent-soft); }
 
 /* 정렬 머리: 모양이 aria-sort 를 따른다(위아래 둘 → 위 → 아래) */
 .ui-table__sort { display: inline-flex; align-items: center; gap: var(--space-4); padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }

@@ -22,6 +22,7 @@
 - 약한 링크(`ui-link--subtle`)는 `text-2` 글자다. hover에서 `text`가 된다.
 - 방문한 링크도 색이 그대로다.
 - 글자 크기는 정하지 않고 둘레 글자를 따른다. 문장 밖에 혼자 둘 자리(`ui-section__actions`, `ui-heading-row__actions`)는 자리가 14px를 준다. 다른 자리에 혼자 둘 때는 감싸는 요소에 글자 크기를 주거나 `ui-btn ui-btn--ghost ui-btn--sm`을 쓴다.
+- `<button class="ui-link">`에도 쓴다. 브라우저 기본 단추 테두리·바탕·안쪽 여백이 지워지고 글 속 링크와 같은 모양이 된다.
 
 ## 움직임
 

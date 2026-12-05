@@ -2,6 +2,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script src="../standalone.js"></script>
 <title>Progress — preview</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -55,19 +56,19 @@
   </section>
 </div>
 <script>
-  (function () {
-    var bar = document.getElementById("pv-p"), val = document.getElementById("pv-v"), lab = document.getElementById("pv-l"), go = document.getElementById("pv-go");
-    var timer = null;
+  (() => {
+    const bar = document.getElementById("pv-p"), val = document.getElementById("pv-v"), lab = document.getElementById("pv-l"), go = document.getElementById("pv-go");
+    let timer = null;
     function set(f) {
       bar.style.setProperty("--_v", String(f));
       bar.setAttribute("aria-valuenow", String(Math.round(f * 100)));
-      val.textContent = Math.round(f * 100) + "%";
+      val.textContent = `${Math.round(f * 100)}%`;
     }
-    go.addEventListener("click", function () {
+    go.addEventListener("click", () => {
       clearInterval(timer);
       set(0); lab.textContent = "보고서.pdf 올리는 중"; go.disabled = true;
-      var f = 0;
-      timer = setInterval(function () {
+      let f = 0;
+      timer = setInterval(() => {
         f = Math.min(1, f + 0.08 + Math.random() * 0.12);
         set(f);
         if (f >= 1) { clearInterval(timer); lab.textContent = "보고서.pdf 올렸습니다"; go.disabled = false; go.textContent = "다시 올리기"; }

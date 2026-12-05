@@ -24,6 +24,7 @@
 ```
 
 `--divided`는 행 사이 선, `--card`는 바깥 테두리와 바탕이다. `__leading`에 Avatar를 넣을 수도 있다. 빈 목록은 `ui-empty ui-empty--compact`, 불러오는 중에는 `ui-skeleton`과 바깥의 `aria-busy="true"`를 재사용한다.
+- 오른쪽 메타(`ui-list__meta`)는 줄어들고 긴 글은 줄을 바꾼다. 좁은 폭에서 행이 넘치지 않는다.
 
 ## 행동
 

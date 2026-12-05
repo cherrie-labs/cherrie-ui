@@ -29,6 +29,7 @@
 - 크기: 기본 8px, `ui-progress--sm` 4px. 상태: `--success` · `--warning` · `--danger`.
 - 채움 값은 `--_v`(0~1)다. 소비자가 `aria-valuenow`와 함께 바꾼다.
 - 단계 막대는 칸마다 `data-state="done"`(꽉 참)·`"current"`(반)·없음(빔)이다.
+- 진행 막대 옆 값(`ui-progress-field__value`)은 본문 글꼴에 `tabular-nums`다. 「329,400원」처럼 단위(한글)가 붙어도 자간이 벌어지지 않는다.
 
 ## 움직임
 

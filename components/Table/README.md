@@ -50,6 +50,9 @@
 | `tr.ui-table__empty` | 빈 행. 안에 `ui-empty ui-empty--compact` |
 | `ui-table__primary` · `ui-table__num` · `ui-table__row--interactive` | 첫 열 주된 글자 · 숫자 열 · 눌리는 행 |
 
+- 머리 칸은 둘로 갈린다. `thead`·`scope="col"`은 옅은 바탕에 위에 붙는 열 머리이고, `tbody`의 `<th scope="row">`는 칸처럼 읽히는 행 머리(본문 글자색, 12px 아닌 13px, 붙지 않음)다.
+- 열 머리는 낱말 단위로 줄을 바꾼다. 긴 머리가 열을 넓히지 않는다. 숫자 열 머리(`ui-table__num`)와 동작 열만 한 줄이다.
+
 ## 움직임
 
 - 데이터를 읽는 표는 움직이지 않는다. 정렬·필터로 행이 바뀌어도 애니메이션이 없다.

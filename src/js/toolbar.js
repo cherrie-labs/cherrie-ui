@@ -3,35 +3,35 @@
              <div class="ui-toolbar__items"> <div class="ui-toolbar__group">…</div> <hr class="ui-toolbar__sep" role="separator" aria-orientation="vertical"> … </div>
            </div>
    접히는 단위는 묶음(.ui-toolbar__group)이다. 접힌 단추의 이름은 aria-label · title · data-label 순으로 읽는다. */
-(function () {
-  var inst = new WeakMap();
-  var uid = 0;
-  var ITEM = 'button, [role="radio"], [role="checkbox"], a[href], input';
+(() => {
+  const inst = new WeakMap();
+  let uid = 0;
+  const ITEM = 'button, [role="radio"], [role="checkbox"], a[href], input';
 
   function setup(root) {
-    var items = root.querySelector(".ui-toolbar__items") || root;
-    var vertical = root.getAttribute("aria-orientation") === "vertical";
-    var more = null, moreTrigger = null, moreMenu = null, sources = [];
-    var current = null;
+    const items = root.querySelector(".ui-toolbar__items") || root;
+    const vertical = root.getAttribute("aria-orientation") === "vertical";
+    let more = null, moreTrigger = null, moreMenu = null, sources = [];
+    let current = null;
 
     /* ── 이동 ── */
     function focusables() {
-      return Array.prototype.filter.call(root.querySelectorAll(ITEM), function (el) {
-        return !el.disabled && el.getAttribute("aria-disabled") !== "true" && !el.closest("[hidden]") && !el.closest(".ui-menu");
-      });
+      return Array.prototype.filter.call(root.querySelectorAll(ITEM), el => !el.disabled && el.getAttribute("aria-disabled") !== "true" && !el.closest("[hidden]") && !el.closest(".ui-menu"));
     }
     function rove(target) {
-      var list = focusables();
+      const list = focusables();
       if (!list.length) return;
       if (target) current = target;
-      if (!current || list.indexOf(current) < 0) current = list[0];
-      list.forEach(function (el) { el.tabIndex = el === current ? 0 : -1; });
+      if (!current || !list.includes(current)) current = list[0];
+      list.forEach(el => { el.tabIndex = el === current ? 0 : -1; });
     }
     function onKey(e) {
-      var t = e.target.closest && e.target.closest(ITEM);
+      const t = e.target.closest && e.target.closest(ITEM);
       if (!t || t.closest(".ui-menu")) return;
-      var list = focusables(), i = list.indexOf(t), next;
-      var fwd = vertical ? "ArrowDown" : "ArrowRight", back = vertical ? "ArrowUp" : "ArrowLeft";
+      const list = focusables();
+      const i = list.indexOf(t);
+      let next;
+      const fwd = vertical ? "ArrowDown" : "ArrowRight", back = vertical ? "ArrowUp" : "ArrowLeft";
       if (e.key === fwd) next = list[(i + 1) % list.length];
       else if (e.key === back) next = list[(i - 1 + list.length) % list.length];
       else if (e.key === "Home") next = list[0];
@@ -42,7 +42,7 @@
       next.focus();
     }
     function onFocusIn(e) {
-      var t = e.target.closest && e.target.closest(ITEM);
+      const t = e.target.closest && e.target.closest(ITEM);
       if (t && !t.closest(".ui-menu") && t !== current) rove(t);
     }
     root.addEventListener("keydown", onKey);
@@ -51,7 +51,7 @@
     /* ── 넘침 ── */
     function groups() { return Array.prototype.slice.call(items.querySelectorAll(":scope > .ui-toolbar__group")); }
     function sepBefore(g) {
-      var p = g.previousElementSibling;
+      const p = g.previousElementSibling;
       return p && p.classList.contains("ui-toolbar__sep") ? p : null;
     }
     function labelOf(b) {
@@ -61,28 +61,28 @@
     function buildMenu(hidden) {
       moreMenu.textContent = "";
       sources = [];
-      hidden.forEach(function (g, gi) {
+      hidden.forEach((g, gi) => {
         if (gi > 0 || moreMenu.firstChild) {
-          var sep = document.createElement("hr");
+          const sep = document.createElement("hr");
           sep.className = "ui-menu__sep"; sep.setAttribute("role", "separator");
           moreMenu.appendChild(sep);
         }
-        Array.prototype.forEach.call(g.querySelectorAll(ITEM), function (b) {
-          var pressed = b.getAttribute("aria-pressed"), checked = b.getAttribute("aria-checked");
-          var role = b.getAttribute("role") === "radio" ? "menuitemradio" : (pressed !== null ? "menuitemcheckbox" : "menuitem");
-          var it = document.createElement("button");
+        Array.prototype.forEach.call(g.querySelectorAll(ITEM), b => {
+          const pressed = b.getAttribute("aria-pressed"), checked = b.getAttribute("aria-checked");
+          const role = b.getAttribute("role") === "radio" ? "menuitemradio" : (pressed !== null ? "menuitemcheckbox" : "menuitem");
+          const it = document.createElement("button");
           it.type = "button"; it.className = "ui-menu__item"; it.setAttribute("role", role); it.tabIndex = -1;
           if (b.disabled) it.disabled = true;
           if (role !== "menuitem") {
             it.setAttribute("aria-checked", (pressed === "true" || checked === "true") ? "true" : "false");
-            if (role === "menuitemradio") it.setAttribute("name", g.id || "g" + gi);
+            if (role === "menuitemradio") it.setAttribute("name", g.id || `g${gi}`);
           }
-          var ic = b.querySelector("[data-icon]");
-          if (ic && Armatura.icon) { var s = Armatura.icon(ic.getAttribute("data-icon")); if (s) it.appendChild(s); }
-          var tx = document.createElement("span"); tx.className = "ui-menu__text"; tx.textContent = labelOf(b);
+          const ic = b.querySelector("[data-icon]");
+          if (ic && Armatura.icon) { const s = Armatura.icon(ic.getAttribute("data-icon")); if (s) it.appendChild(s); }
+          const tx = document.createElement("span"); tx.className = "ui-menu__text"; tx.textContent = labelOf(b);
           it.appendChild(tx);
           if (role !== "menuitem") {
-            var ck = document.createElement("span"); ck.className = "ui-menu__check";
+            const ck = document.createElement("span"); ck.className = "ui-menu__check";
             if (Armatura.icon) ck.appendChild(Armatura.icon("check"));
             it.appendChild(ck);
           }
@@ -95,22 +95,21 @@
 
     function ensureMore() {
       if (more) return;
-      var n = ++uid, id = "ui-toolbar-menu-" + n;
+      const n = ++uid, id = `ui-toolbar-menu-${n}`;
       more = document.createElement("div");
       more.className = "ui-menu-anchor ui-toolbar__more";
       more.hidden = true;
-      more.innerHTML = '<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui="menu" aria-controls="' + id + '" aria-label="더보기"></button>' +
-        '<div class="ui-menu ui-menu--end" id="' + id + '" hidden></div>';
+      more.innerHTML = `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui="menu" aria-controls="${id}" aria-label="더보기"></button><div class="ui-menu ui-menu--end" id="${id}" hidden></div>`;
       moreTrigger = more.firstChild; moreMenu = more.lastChild;
-      var ic = Armatura.icon && Armatura.icon("dots-three");
+      const ic = Armatura.icon && Armatura.icon("dots-three");
       if (ic) moreTrigger.appendChild(ic);
-      moreTrigger.addEventListener("ui-menu:select", function (e) {
-        var it = e.detail && e.detail.item;
+      moreTrigger.addEventListener("ui-menu:select", e => {
+        const it = e.detail && e.detail.item;
         if (!it || !it._src) return;
         it._src.click();
         // 원래 단추의 켜짐을 메뉴 표시에 다시 맞춘다
-        sources.forEach(function (x) {
-          var b = x._src, role = x.getAttribute("role");
+        sources.forEach(x => {
+          const b = x._src, role = x.getAttribute("role");
           if (role === "menuitem") return;
           x.setAttribute("aria-checked", (b.getAttribute("aria-pressed") === "true" || b.getAttribute("aria-checked") === "true") ? "true" : "false");
         });
@@ -119,25 +118,25 @@
     }
 
     function fit() {
-      var gs = groups();
-      gs.forEach(function (g) { g.hidden = false; var s = sepBefore(g); if (s) s.hidden = false; });
+      const gs = groups();
+      gs.forEach(g => { g.hidden = false; const s = sepBefore(g); if (s) s.hidden = false; });
       if (more) more.hidden = true;
       if (items.scrollWidth <= items.clientWidth + 1) { rove(); return; }
       ensureMore();
       more.hidden = false;
-      var hidden = [];
-      for (var i = gs.length - 1; i > 0 && items.scrollWidth > items.clientWidth + 1; i--) {
+      const hidden = [];
+      for (let i = gs.length - 1; i > 0 && items.scrollWidth > items.clientWidth + 1; i--) {
         gs[i].hidden = true;
-        var s = sepBefore(gs[i]); if (s) s.hidden = true;
+        const s = sepBefore(gs[i]); if (s) s.hidden = true;
         hidden.unshift(gs[i]);
       }
       if (hidden.length) buildMenu(hidden); else more.hidden = true;
       rove();
     }
 
-    var raf = 0;
+    let raf = 0;
     function schedule() { cancelAnimationFrame(raf); raf = requestAnimationFrame(fit); }
-    var ro = null;
+    let ro = null;
     if (window.ResizeObserver) { ro = new ResizeObserver(schedule); ro.observe(root); }
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
     rove();
@@ -157,9 +156,9 @@
   Armatura.register("toolbar", setup);
   Armatura.toolbar = {
     /* 단추를 더하거나 뺀 뒤 넘침을 다시 잰다 */
-    update: function (idOrEl) {
-      var r = Armatura.byId(idOrEl);
-      var a = r && inst.get(r);
+    update(idOrEl) {
+      const r = Armatura.byId(idOrEl);
+      const a = r && inst.get(r);
       if (a) a.update();
     }
   };

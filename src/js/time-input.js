@@ -5,45 +5,45 @@
      <input class="ui-input" id="start">
    </div>
    명령형: Armatura.timeInput.get(el) → {getValue, setValue, setOptions, open, close, setDisabled, setReadOnly}. */
-(function () {
-  var inst = new WeakMap();
-  var U;
+(() => {
+  const inst = new WeakMap();
+  let U;
 
   function setup(host) {
     U = Armatura.dateUtil;
-    var d = host.dataset;
+    const d = host.dataset;
 
-    var input = host.querySelector("input:not([type=hidden])");
+    let input = host.querySelector("input:not([type=hidden])");
     if (!input) { input = document.createElement("input"); host.appendChild(input); }
     input.classList.add("ui-input");
     input.type = "text"; input.autocomplete = "off"; input.spellcheck = false;
     if (!input.id) input.id = U.uid("ui-time");
-    var label = host.querySelector(".ui-field__label");
+    const label = host.querySelector(".ui-field__label");
     if (label && !label.getAttribute("for")) label.setAttribute("for", input.id);
 
-    var name = d.name || input.name || "";
+    const name = d.name || input.name || "";
     input.removeAttribute("name");
-    var hidden = document.createElement("input");
+    const hidden = document.createElement("input");
     hidden.type = "hidden"; if (name) hidden.name = name;
     host.appendChild(hidden);
 
-    var box = document.createElement("div");
+    const box = document.createElement("div");
     box.className = "ui-input-wrap ui-time-input__box";
     input.parentNode.insertBefore(box, input);
     box.appendChild(input);
 
-    var openBtn = U.button("ui-time-input__open", "clock", "시각 목록 열기");
+    const openBtn = U.button("ui-time-input__open", "clock", "시각 목록 열기");
     openBtn.tabIndex = -1;
     box.appendChild(openBtn);
 
-    var pop = document.createElement("div");
+    const pop = document.createElement("div");
     pop.className = "ui-popover ui-time-input__pop";
     pop.hidden = true;
-    var list = document.createElement("ul");
+    const list = document.createElement("ul");
     list.className = "ui-time-input__list";
     list.id = U.uid("ui-time-list");
     list.setAttribute("role", "listbox");
-    list.setAttribute("aria-label", (label ? label.textContent.replace(/\(선택\)/, "").trim() + " " : "") + "시각 목록");
+    list.setAttribute("aria-label", `${label ? `${label.textContent.replace(/\(선택\)/, "").trim()} ` : ""}시각 목록`);
     pop.appendChild(list);
     box.appendChild(pop);
     Armatura.init(box);
@@ -54,20 +54,20 @@
     input.setAttribute("aria-expanded", "false");
     input.setAttribute("aria-controls", list.id);
 
-    var value = "";
-    var touched = false;
-    var active = null;
+    let value = "";
+    let touched = false;
+    let active = null;
 
     function hour12() { return d.hour12 !== undefined && d.hour12 !== "false"; }
-    function step() { var n = parseInt(d.step, 10); return n > 0 && n <= 120 ? n : 30; }
+    function step() { const n = parseInt(d.step, 10); return n > 0 && n <= 120 ? n : 30; }
     function min() { return d.min || ""; }
     function max() { return d.max || ""; }
-    function show(hhmm) { var t = U.parseHHMM(hhmm); return t ? U.formatTime(t, hour12()) : ""; }
+    function show(hhmm) { const t = U.parseHHMM(hhmm); return t ? U.formatTime(t, hour12()) : ""; }
     function example() { return hour12() ? "오후 2:30" : "14:30"; }
     function problem(hhmm) {
       if ((min() && hhmm < min()) || (max() && hhmm > max())) {
-        if (min() && max()) return show(min()) + "부터 " + show(max()) + "까지 고를 수 있습니다.";
-        return min() ? show(min()) + "부터 고를 수 있습니다." : show(max()) + "까지 고를 수 있습니다.";
+        if (min() && max()) return `${show(min())}부터 ${show(max())}까지 고를 수 있습니다.`;
+        return min() ? `${show(min())}부터 고를 수 있습니다.` : `${show(max())}까지 고를 수 있습니다.`;
       }
       return "";
     }
@@ -79,27 +79,27 @@
     }
     function emit() {
       hidden.dispatchEvent(new Event("change", { bubbles: true }));
-      host.dispatchEvent(new CustomEvent("ui-time-input:change", { bubbles: true, detail: { value: value } })); /* 옛 이름도 보낸다(다음 큰 판에서 뺀다) */ host.dispatchEvent(new CustomEvent("time-input:change", { bubbles: true, detail: { value: value } }));
+      host.dispatchEvent(new CustomEvent("ui-time-input:change", { bubbles: true, detail: { value } })); /* 옛 이름도 보낸다(다음 큰 판에서 뺀다) */ host.dispatchEvent(new CustomEvent("time-input:change", { bubbles: true, detail: { value } }));
     }
     function set(hhmm, notify) {
-      var changed = hhmm !== value;
+      const changed = hhmm !== value;
       value = hhmm;
       render();
       setError("");
       if (changed && notify) emit();
     }
     function commit() {
-      var r = U.parseTimeText(input.value);
+      const r = U.parseTimeText(input.value);
       if (r.empty) {
         set("", true);
         if (touched && (input.required || d.required !== undefined)) setError("시각을 입력해 주세요.");
         return;
       }
-      var msg = "";
+      let msg = "";
       if (r.error) msg = r.error === "invalid" ? "없는 시각입니다. 시는 0~23, 분은 0~59로 입력해 주세요." : "시각 형식이 맞지 않습니다. 14:30 또는 오후 2:30 꼴로 입력해 주세요.";
       else msg = problem(U.toHHMM(r.h, r.m));
       if (msg) {
-        var had = value !== "";
+        const had = value !== "";
         value = ""; hidden.value = "";
         setError(msg);
         if (had) emit();
@@ -109,17 +109,16 @@
     }
 
     /* ── 목록 ── */
-    function toMin(hhmm) { var t = U.parseHHMM(hhmm); return t.h * 60 + t.m; }
+    function toMin(hhmm) { const t = U.parseHHMM(hhmm); return t.h * 60 + t.m; }
     function build() {
-      var from = min() && U.parseHHMM(min()) ? toMin(min()) : 0;
-      var to = max() && U.parseHHMM(max()) ? toMin(max()) : 24 * 60 - 1;
-      var st = step();
-      var start = Math.ceil(from / st) * st;
-      var h = "";
-      for (var m = start; m <= to; m += st) {
-        var hhmm = U.toHHMM(Math.floor(m / 60), m % 60);
-        h += '<li role="option" class="ui-time-input__option" id="' + list.id + "-" + m + '" data-value="' + hhmm + '" aria-selected="false">' +
-          U.formatTime({ h: Math.floor(m / 60), m: m % 60 }, hour12()) + "</li>";
+      const from = min() && U.parseHHMM(min()) ? toMin(min()) : 0;
+      const to = max() && U.parseHHMM(max()) ? toMin(max()) : 24 * 60 - 1;
+      const st = step();
+      const start = Math.ceil(from / st) * st;
+      let h = "";
+      for (let m = start; m <= to; m += st) {
+        const hhmm = U.toHHMM(Math.floor(m / 60), m % 60);
+        h += `<li role="option" class="ui-time-input__option" id="${list.id}-${m}" data-value="${hhmm}" aria-selected="false">${U.formatTime({ h: Math.floor(m / 60), m: m % 60 }, hour12())}</li>`;
       }
       list.innerHTML = h;
     }
@@ -131,35 +130,35 @@
         active.setAttribute("data-active", "");
         input.setAttribute("aria-activedescendant", active.id);
         if (scroll !== false) {
-          var top = active.offsetTop, bottom = top + active.offsetHeight;
+          const top = active.offsetTop, bottom = top + active.offsetHeight;
           if (top < list.scrollTop) list.scrollTop = top;
           else if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight;
         }
       } else input.removeAttribute("aria-activedescendant");
     }
     function nearest(hhmm) {
-      var opts = options();
+      const opts = options();
       if (!hhmm || !opts.length) return null;
-      for (var i = 0; i < opts.length; i++) if (opts[i].getAttribute("data-value") >= hhmm) return opts[i];
+      for (let i = 0; i < opts.length; i++) if (opts[i].getAttribute("data-value") >= hhmm) return opts[i];
       return opts[opts.length - 1];
     }
     function markSelected() {
-      options().forEach(function (li) { li.setAttribute("aria-selected", li.getAttribute("data-value") === value ? "true" : "false"); });
+      options().forEach(li => { li.setAttribute("aria-selected", li.getAttribute("data-value") === value ? "true" : "false"); });
     }
-    var pv = U.floating(box, pop, {
+    const pv = U.floating(box, pop, {
       field: host,
       focusEl: input,
-      onOpen: function () {
+      onOpen() {
         input.setAttribute("aria-expanded", "true");
         build();
         markSelected();
-        var base = value;
-        if (!base) { var n = new Date(); base = U.toHHMM(n.getHours(), n.getMinutes()); }
-        var target = nearest(base);
+        let base = value;
+        if (!base) { const n = Armatura.now(); base = U.toHHMM(n.getHours(), n.getMinutes()); }
+        const target = nearest(base);
         setActive(target, false);
         if (target) list.scrollTop = Math.max(0, target.offsetTop - list.clientHeight / 2 + target.offsetHeight / 2);
       },
-      onClose: function () { input.setAttribute("aria-expanded", "false"); setActive(null); }
+      onClose() { input.setAttribute("aria-expanded", "false"); setActive(null); }
     });
 
     function pick(li) {
@@ -171,9 +170,9 @@
     /* ── 이벤트 ── */
     function canEdit() { return !input.disabled && !input.readOnly; }
     function move(delta) {
-      var opts = options();
+      const opts = options();
       if (!opts.length) return;
-      var i = active ? opts.indexOf(active) : -1;
+      let i = active ? opts.indexOf(active) : -1;
       i = Math.max(0, Math.min(opts.length - 1, i + delta));
       setActive(opts[i]);
     }
@@ -185,14 +184,14 @@
         move(e.key === "ArrowDown" ? 1 : -1);
       } else if (e.key === "Enter") {
         if (pv.isOpen() && active) { e.preventDefault(); pick(active); return; }
-        var before = input.value;
+        const before = input.value;
         commit();
         if (input.value !== before || input.getAttribute("aria-invalid") === "true") e.preventDefault();
       } else if (e.key === "PageDown" && pv.isOpen()) { e.preventDefault(); move(4); }
       else if (e.key === "PageUp" && pv.isOpen()) { e.preventDefault(); move(-4); }
     }
     function onInput() {
-      var r = U.parseTimeText(input.value);
+      const r = U.parseTimeText(input.value);
       if (input.getAttribute("aria-invalid") === "true" && r.h != null && !problem(U.toHHMM(r.h, r.m))) setError("");
       if (pv.isOpen() && r.h != null) setActive(nearest(U.toHHMM(r.h, r.m)));
     }
@@ -212,37 +211,37 @@
     input.addEventListener("click", onInputClick);
     list.addEventListener("mousedown", onListDown);
     list.addEventListener("click", onListClick);
-    openBtn.addEventListener("mousedown", function (e) { e.preventDefault(); });
+    openBtn.addEventListener("mousedown", e => { e.preventDefault(); });
     openBtn.addEventListener("click", onBtn);
     host.addEventListener("focusin", onFocusIn);
     host.addEventListener("focusout", onFocusOut);
 
     function applyState() {
-      var off = input.disabled || input.readOnly;
+      const off = input.disabled || input.readOnly;
       openBtn.disabled = off;
       if (off && pv.isOpen()) pv.close(false);
     }
-    var mo = new MutationObserver(applyState);
+    const mo = new MutationObserver(applyState);
     mo.observe(input, { attributes: true, attributeFilter: ["disabled", "readonly"] });
 
-    var r0 = U.parseTimeText(d.value || input.value || "");
+    const r0 = U.parseTimeText(d.value || input.value || "");
     if (r0.h != null && !problem(U.toHHMM(r0.h, r0.m))) value = U.toHHMM(r0.h, r0.m);
     render(); applyState();
 
-    var api = {
+    const api = {
       el: host,
-      getValue: function () { return value; },
-      setValue: function (hhmm) { set(U.parseHHMM(hhmm) ? hhmm : "", false); },
-      setOptions: function (patch) {
-        ["min", "max", "step"].forEach(function (k) { if (k in patch) { patch[k] ? d[k] = String(patch[k]) : delete d[k]; } });
+      getValue() { return value; },
+      setValue(hhmm) { set(U.parseHHMM(hhmm) ? hhmm : "", false); },
+      setOptions(patch) {
+        ["min", "max", "step"].forEach(k => { if (k in patch) { patch[k] ? d[k] = String(patch[k]) : delete d[k]; } });
         if ("hour12" in patch) { patch.hour12 ? d.hour12 = "true" : delete d.hour12; }
         render();
       },
-      open: function () { if (canEdit()) pv.open(); },
-      close: function () { pv.close(false); },
-      setDisabled: function (on) { input.disabled = !!on; },
-      setReadOnly: function (on) { input.readOnly = !!on; },
-      validate: function () { commit(); return !input.hasAttribute("aria-invalid"); }
+      open() { if (canEdit()) pv.open(); },
+      close() { pv.close(false); },
+      setDisabled(on) { input.disabled = !!on; },
+      setReadOnly(on) { input.readOnly = !!on; },
+      validate() { commit(); return !input.hasAttribute("aria-invalid"); }
     };
     inst.set(host, api);
     return function cleanup() {
@@ -256,15 +255,15 @@
   }
 
   function get(idOrEl) {
-    var el = Armatura.byId(idOrEl);
+    const el = Armatura.byId(idOrEl);
     if (el && !inst.get(el)) Armatura.init(el.parentNode || document);
     return el && inst.get(el);
   }
 
-  Promise.resolve().then(function () { Armatura.register("time-input", setup); });
+  Promise.resolve().then(() => { Armatura.register("time-input", setup); });
   Armatura.timeInput = {
-    get: get,
-    open: function (id) { var a = get(id); a && a.open(); },
-    close: function (id) { var a = get(id); a && a.close(); }
+    get,
+    open(id) { const a = get(id); a && a.open(); },
+    close(id) { const a = get(id); a && a.close(); }
   };
 })();

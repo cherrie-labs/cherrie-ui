@@ -28,6 +28,8 @@
 
 - 변형: `ui-dialog--lg`(폭 720px). 480px 이하에서 시트로 만들려면 오버레이에 `ui-overlay--sheet`를 더한다. 이때 단추는 폭을 나눠 가진다.
 - 부분: `__head`, `__title`, `__close`, `__body`, `__foot`.
+- `form`으로 감싸도 머리·몸·발의 간격이 같다(`.ui-dialog > form`은 `display: contents`). 폼 대화상자는 `<div class="ui-dialog" role="dialog" …><form method="dialog"><div class="ui-dialog__head">…</div><div class="ui-dialog__body">…</div><div class="ui-dialog__foot">…</div></form></div>`다.
+- 제목은 줄이 모자라면 긴 낱말도 꺾어 가로로 넘치지 않는다.
 
 ## 행동
 

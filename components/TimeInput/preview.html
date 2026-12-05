@@ -2,6 +2,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script src="../standalone.js"></script>
 <meta charset="utf-8">
 <title>TimeInput — preview</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -49,10 +50,10 @@
 
 </form>
 <script>
-  window.addEventListener("load", function () {
-    var out = document.getElementById("ti-out");
-    document.getElementById("ti-meet").addEventListener("ui-time-input:change", function (e) {
-      out.textContent = "폼 값: meeting_time=" + (e.detail.value || "(비어 있음)");
+  window.addEventListener("load", () => {
+    const out = document.getElementById("ti-out");
+    document.getElementById("ti-meet").addEventListener("ui-time-input:change", e => {
+      out.textContent = `폼 값: meeting_time=${e.detail.value || "(비어 있음)"}`;
     });
     document.getElementById("ti-err-in").value = "25:70";
     Armatura.timeInput.get("ti-err").validate();

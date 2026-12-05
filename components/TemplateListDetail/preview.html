@@ -1,6 +1,7 @@
 <!-- @dsCard group="Templates" height=800 page -->
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><title>TemplateListDetail — preview</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="ko"><head>
+<script src="../standalone.js"></script><meta charset="utf-8"><title>TemplateListDetail — preview</title><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
@@ -141,49 +142,45 @@
 </div>
 
 <script>
-(function () {
-  var NAMES = ["김하늘", "이서준", "박지우", "최민재", "정다은", "한유진", "오세훈", "윤서아", "장도현", "임하린"];
-  var ST = [["결제 대기", "warning"], ["배송 중", "info"], ["완료", "success"], ["취소됨", ""]];
-  var now = Date.now();
-  var list = [];
-  for (var i = 0; i < 24; i++) {
-    var s = ST[(i * 7 + 2) % 4];
-    list.push({ key: "ORD-" + (20481 - i), name: NAMES[(i * 3) % 10], status: s[0], tone: s[1], amount: 12000 + ((i * 7919) % 90) * 1000, ts: now - (i * 5 + 1) * 3600000 * 3 });
+(() => {
+  const NAMES = ["김하늘", "이서준", "박지우", "최민재", "정다은", "한유진", "오세훈", "윤서아", "장도현", "임하린"];
+  const ST = [["결제 대기", "warning"], ["배송 중", "info"], ["완료", "success"], ["취소됨", ""]];
+  const now = Date.now();
+  const list = [];
+  for (let i = 0; i < 24; i++) {
+    const s = ST[(i * 7 + 2) % 4];
+    list.push({ key: `ORD-${20481 - i}`, name: NAMES[(i * 3) % 10], status: s[0], tone: s[1], amount: 12000 + ((i * 7919) % 90) * 1000, ts: now - (i * 5 + 1) * 3600000 * 3 });
   }
-  var byKey = {};
-  list.forEach(function (o) { byKey[o.key] = o; });
+  const byKey = {};
+  list.forEach(o => { byKey[o.key] = o; });
   function badge(o) {
-    return '<span class="ui-badge' + (o.tone ? ' ui-badge--' + o.tone : '') + '"><span class="ui-badge__dot"></span>' + o.status + '</span>';
+    return `<span class="ui-badge${o.tone ? ` ui-badge--${o.tone}` : ''}"><span class="ui-badge__dot"></span>${o.status}</span>`;
   }
   function row(o) {
-    return '<tr data-key="' + o.key + '">' +
-      '<td data-col="no" data-value="' + o.key + '"><span class="ui-table__primary">' + o.key + '</span><span class="ui-table__sub">' + o.name + '</span></td>' +
-      '<td data-col="status" data-value="' + o.status + '">' + badge(o) + '</td>' +
-      '<td class="ui-table__num" data-col="amount" data-value="' + o.amount + '">' + Armatura.format.number(o.amount) + '원</td>' +
-      '<td data-col="at" data-value="' + o.ts + '">' + Armatura.format.date(o.ts) + '</td></tr>';
+    return `<tr data-key="${o.key}"><td data-col="no" data-value="${o.key}"><span class="ui-table__primary">${o.key}</span><span class="ui-table__sub">${o.name}</span></td><td data-col="status" data-value="${o.status}">${badge(o)}</td><td class="ui-table__num" data-col="amount" data-value="${o.amount}">${Armatura.format.number(o.amount)}원</td><td data-col="at" data-value="${o.ts}">${Armatura.format.date(o.ts)}</td></tr>`;
   }
-  function item(k, v) { return '<div class="ui-metadata__item"><dt>' + k + '</dt><dd>' + v + '</dd></div>'; }
+  function item(k, v) { return `<div class="ui-metadata__item"><dt>${k}</dt><dd>${v}</dd></div>`; }
   function start() {
-    var table = document.getElementById("ld-table");
+    const table = document.getElementById("ld-table");
     Armatura.datatable.setLoading(table, true);
-    setTimeout(function () {
+    setTimeout(() => {
       Armatura.datatable.setRows(table, list.map(row).join(""));
       Armatura.datatable.setLoading(table, false);
     }, 700);
-    table.addEventListener("ui-datatable:open", function (e) {
-      var o = byKey[e.detail.key];
+    table.addEventListener("ui-datatable:open", e => {
+      const o = byKey[e.detail.key];
       if (!o) return;
       document.getElementById("ld-drawer-title").textContent = o.key;
       document.getElementById("ld-badge").innerHTML = badge(o);
-      document.getElementById("ld-meta").innerHTML = item("주문자", o.name) + item("금액", Armatura.format.number(o.amount) + '원') + item("주문 일시", Armatura.format.date(o.ts, "full")) + item("결제 수단", "신용카드");
+      document.getElementById("ld-meta").innerHTML = item("주문자", o.name) + item("금액", `${Armatura.format.number(o.amount)}원`) + item("주문 일시", Armatura.format.date(o.ts, "full")) + item("결제 수단", "신용카드");
       document.getElementById("ld-ship").innerHTML = item("받는 분", o.name) + item("주소", "서울특별시 성동구 성수이로 100") + item("요청 사항", '<span class="ui-metadata__empty" aria-label="없음">—</span>');
       Armatura.drawer.open("ld-drawer");
     });
-    document.getElementById("ld-edit").addEventListener("click", function () {
+    document.getElementById("ld-edit").addEventListener("click", () => {
       Armatura.drawer.close("ld-drawer");
       Armatura.toast.show({ tone: "info", title: "수정 화면은 이 견본에 없습니다" });
     });
-    document.getElementById("ld-new").addEventListener("click", function () {
+    document.getElementById("ld-new").addEventListener("click", () => {
       Armatura.toast.show({ tone: "info", title: "새 주문 화면은 이 견본에 없습니다" });
     });
   }

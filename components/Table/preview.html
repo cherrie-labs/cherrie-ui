@@ -2,6 +2,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script src="../standalone.js"></script>
 <meta charset="utf-8">
 <title>Table — preview</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -202,18 +203,18 @@
 </div>
 <script>
   /* 시연: 체크하면 행이 선택되고, 갈매기는 상세 행을 접고 폅니다 */
-  (function () {
-    var t = document.getElementById("pv-rich");
-    t.addEventListener("change", function (e) {
-      var tr = e.target.closest("tbody tr");
+  (() => {
+    const t = document.getElementById("pv-rich");
+    t.addEventListener("change", e => {
+      const tr = e.target.closest("tbody tr");
       if (tr) { if (e.target.checked) tr.setAttribute("aria-selected", "true"); else tr.removeAttribute("aria-selected"); }
     });
-    t.addEventListener("click", function (e) {
-      var b = e.target.closest(".ui-table__expand");
+    t.addEventListener("click", e => {
+      const b = e.target.closest(".ui-table__expand");
       if (!b) return;
-      var open = b.getAttribute("aria-expanded") !== "true";
+      const open = b.getAttribute("aria-expanded") !== "true";
       b.setAttribute("aria-expanded", open ? "true" : "false");
-      var d = document.getElementById(b.getAttribute("aria-controls"));
+      const d = document.getElementById(b.getAttribute("aria-controls"));
       if (d) d.hidden = !open;
     });
   })();

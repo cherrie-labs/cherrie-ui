@@ -2,6 +2,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script src="../standalone.js"></script>
 <title>Kbd — preview</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -41,23 +42,23 @@
   </section>
 </div>
 <script>
-  var box = document.getElementById("pv-keys");
-  var names = { " ": "Space", ArrowUp: "↑", ArrowDown: "↓", ArrowLeft: "←", ArrowRight: "→", Meta: "⌘" };
-  document.addEventListener("keydown", function (e) {
-    var keys = [];
+  const box = document.getElementById("pv-keys");
+  const names = { " ": "Space", ArrowUp: "↑", ArrowDown: "↓", ArrowLeft: "←", ArrowRight: "→", Meta: "⌘" };
+  document.addEventListener("keydown", e => {
+    const keys = [];
     if (e.metaKey) keys.push("⌘");
     if (e.ctrlKey) keys.push("Ctrl");
     if (e.altKey) keys.push("Alt");
     if (e.shiftKey) keys.push("Shift");
-    var k = names[e.key] || (e.key.length === 1 ? e.key.toUpperCase() : e.key);
-    if (["⌘", "Ctrl", "Alt", "Shift", "Meta", "Control"].indexOf(k) < 0) keys.push(k);
+    const k = names[e.key] || (e.key.length === 1 ? e.key.toUpperCase() : e.key);
+    if (!["⌘", "Ctrl", "Alt", "Shift", "Meta", "Control"].includes(k)) keys.push(k);
     if (!keys.length) return;
     box.textContent = "";
-    var combo = document.createElement("span");
+    const combo = document.createElement("span");
     combo.className = "ui-kbd-combo";
-    keys.forEach(function (key, i) {
-      if (i) { var s = document.createElement("span"); s.className = "ui-kbd-combo__sep"; s.setAttribute("aria-hidden", "true"); s.textContent = "+"; combo.appendChild(s); }
-      var kb = document.createElement("kbd"); kb.className = "ui-kbd ui-kbd--lg"; kb.textContent = key; combo.appendChild(kb);
+    keys.forEach((key, i) => {
+      if (i) { const s = document.createElement("span"); s.className = "ui-kbd-combo__sep"; s.setAttribute("aria-hidden", "true"); s.textContent = "+"; combo.appendChild(s); }
+      const kb = document.createElement("kbd"); kb.className = "ui-kbd ui-kbd--lg"; kb.textContent = key; combo.appendChild(kb);
     });
     box.appendChild(combo);
   });

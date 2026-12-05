@@ -19,6 +19,7 @@
 
 - 변형: 기본, `ui-empty--danger`(마크가 `danger` 색), `ui-empty--compact`(카드나 패널 안에 들어가는 가로 배치).
 - 부분: `__mark`, `__title`, `__text`, `__actions`.
+- `ui-empty--compact`의 동작 줄(`ui-empty__actions`)은 표 안이 아니어도 아이콘 오른쪽(두 번째 열)에서 왼쪽 정렬로 시작한다.
 
 ## 소비자가 주는 것
 

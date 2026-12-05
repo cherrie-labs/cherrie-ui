@@ -2,6 +2,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script src="../standalone.js"></script>
 <title>Timeline — preview</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -60,23 +61,23 @@
   </ol>
 </div>
 <script>
-  (function () {
-    var list = document.getElementById("pv-tl");
-    var items = [
+  (() => {
+    const list = document.getElementById("pv-tl");
+    const items = [
       ["info", "담당자 배정", "김서연 님이 이 건을 맡았습니다."],
       ["success", "승인 완료", "결제가 정상 처리되었습니다."],
       ["warning", "답변 대기", "신청자의 회신을 기다리고 있습니다."],
       ["danger", "반려", "서류가 맞지 않아 돌려보냈습니다."]
     ];
-    var n = 0;
+    let n = 0;
     function stamp() {
-      var d = new Date(), p = function (v) { return String(v).padStart(2, "0"); };
-      return p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+      const d = new Date(), p = v => String(v).padStart(2, "0");
+      return `${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
     }
-    document.getElementById("pv-add").addEventListener("click", function () {
-      var it = items[n++ % items.length];
-      var li = document.createElement("li");
-      li.className = "ui-timeline__item ui-timeline__item--" + it[0];
+    document.getElementById("pv-add").addEventListener("click", () => {
+      const it = items[n++ % items.length];
+      const li = document.createElement("li");
+      li.className = `ui-timeline__item ui-timeline__item--${it[0]}`;
       li.setAttribute("data-state", "new");
       li.innerHTML = '<span class="ui-timeline__dot"></span><div class="ui-timeline__body"><time class="ui-timeline__time"></time><p class="ui-timeline__title"></p><p class="ui-timeline__desc"></p></div>';
       li.querySelector("time").textContent = stamp();

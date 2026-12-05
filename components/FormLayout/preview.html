@@ -1,6 +1,7 @@
 <!-- @dsCard group="Layout" height=900 -->
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><title>FormLayout — preview</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="ko"><head>
+<script src="../standalone.js"></script><meta charset="utf-8"><title>FormLayout — preview</title><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
@@ -74,17 +75,17 @@
   </section>
 </div>
 <script>
-  (function () {
-    var form = document.getElementById("fl-form"), ok = document.getElementById("fl-ok");
-    var checks = [
-      { id: "fl-name", test: function (v) { return v.trim() !== ""; }, msg: "이름을 입력해 주세요." },
-      { id: "fl-mail", test: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }, msg: "올바른 이메일 주소를 입력해 주세요." }
+  (() => {
+    const form = document.getElementById("fl-form"), ok = document.getElementById("fl-ok");
+    const checks = [
+      { id: "fl-name", test(v) { return v.trim() !== ""; }, msg: "이름을 입력해 주세요." },
+      { id: "fl-mail", test(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }, msg: "올바른 이메일 주소를 입력해 주세요." }
     ];
-    form.addEventListener("submit", function (e) {
+    form.addEventListener("submit", e => {
       e.preventDefault();
-      var errs = [];
-      checks.forEach(function (c) {
-        var input = document.getElementById(c.id), err = document.getElementById(c.id + "-e"), bad = !c.test(input.value);
+      const errs = [];
+      checks.forEach(c => {
+        const input = document.getElementById(c.id), err = document.getElementById(`${c.id}-e`), bad = !c.test(input.value);
         input.setAttribute("aria-invalid", bad ? "true" : "false");
         if (!bad) input.removeAttribute("aria-invalid");
         err.hidden = !bad;
@@ -94,9 +95,9 @@
       if (errs.length) Armatura.formLayout.showSummary(form, errs);
       else Armatura.formLayout.hideSummary(form);
     });
-    form.addEventListener("reset", function () {
+    form.addEventListener("reset", () => {
       Armatura.formLayout.hideSummary(form); ok.hidden = true;
-      checks.forEach(function (c) { document.getElementById(c.id).removeAttribute("aria-invalid"); document.getElementById(c.id + "-e").hidden = true; });
+      checks.forEach(c => { document.getElementById(c.id).removeAttribute("aria-invalid"); document.getElementById(`${c.id}-e`).hidden = true; });
     });
   })();
 </script>

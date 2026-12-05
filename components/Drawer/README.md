@@ -24,6 +24,9 @@
 
 - 변형: `ui-drawer--left`, `ui-drawer--bottom`. 폭은 `--_w`(기본 480px)로 바꾼다. 480px 이하에서는 전체 폭이다.
 - 부분: `__head`, `__title`, `__close`, `__body`(세로 스크롤), `__foot`.
+- 제목은 한 줄 말줄임이라 머리 높이가 늘 `--bar`(56px)다. 긴 제목의 전체 글은 `title`에 둔다. 상단 막대와 선이 어긋나지 않는다.
+- 서랍도 `form`으로 감쌀 수 있다(`.ui-drawer > form`은 `display: contents`).
+- 서랍 몸 안의 `ui-heading--3`은 14px로 내려가 서랍 제목(16px)보다 커지지 않는다.
 
 ## 행동
 

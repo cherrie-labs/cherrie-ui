@@ -309,20 +309,22 @@
   --bp-xl: 1440px;
   --font-sans: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   --font-display: "IBM Plex Sans KR", "Space Grotesk", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", "IBM Plex Sans KR", ui-monospace, Menlo, monospace;
+  --font-mono: "IBM Plex Mono", "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", ui-monospace, Menlo, monospace;
 }
 
-.display { font-family: var(--font-display); font-size: 36px; line-height: 40px; font-weight: 500; letter-spacing: -0.03em; }
-.heading-1 { font-family: var(--font-display); font-size: 26px; line-height: 32px; font-weight: 600; letter-spacing: -0.02em; }
-.heading-2 { font-family: var(--font-display); font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.02em; }
-.heading-3 { font-family: var(--font-display); font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.01em; }
-.title { font-family: var(--font-sans); font-size: 15px; line-height: 24px; font-weight: 600; }
-.body-lg { font-family: var(--font-sans); font-size: 16px; line-height: 26px; font-weight: 400; }
-.body { font-family: var(--font-sans); font-size: 14px; line-height: 22px; font-weight: 400; }
-.body-sm { font-family: var(--font-sans); font-size: 13px; line-height: 20px; font-weight: 400; }
-.label { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 500; }
-.label-sm { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 600; }
-.caption { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 500; }
-.overline { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 500; }
-.code { font-family: var(--font-mono); font-size: 12.5px; line-height: 18px; font-weight: 400; }
-.numeric { font-family: var(--font-mono); font-size: 13px; line-height: 20px; font-weight: 500; }
+@layer armatura {
+  .ui-type-display { font-family: var(--font-display); font-size: 36px; line-height: 40px; font-weight: 500; letter-spacing: -0.03em; }
+  .ui-type-heading-1 { font-family: var(--font-display); font-size: 26px; line-height: 32px; font-weight: 600; letter-spacing: -0.02em; }
+  .ui-type-heading-2 { font-family: var(--font-display); font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.02em; }
+  .ui-type-heading-3 { font-family: var(--font-display); font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.01em; }
+  .ui-type-title { font-family: var(--font-sans); font-size: 15px; line-height: 24px; font-weight: 600; }
+  .ui-type-body-lg { font-family: var(--font-sans); font-size: 16px; line-height: 26px; font-weight: 400; }
+  .ui-type-body { font-family: var(--font-sans); font-size: 14px; line-height: 22px; font-weight: 400; }
+  .ui-type-body-sm { font-family: var(--font-sans); font-size: 13px; line-height: 20px; font-weight: 400; }
+  .ui-type-label { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 500; }
+  .ui-type-label-sm { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 600; }
+  .ui-type-caption { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 500; }
+  .ui-type-overline { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 500; }
+  .ui-type-code { font-family: var(--font-mono); font-size: 12.5px; line-height: 18px; font-weight: 400; }
+  .ui-type-numeric { font-family: var(--font-mono); font-size: 13px; line-height: 20px; font-weight: 500; }
+}

@@ -2,6 +2,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script src="../standalone.js"></script>
 <title>Timer — preview</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -78,13 +79,13 @@
   </section>
 </div>
 <script>
-  var log = document.getElementById("pv-log");
-  ["start", "pause", "reset", "end"].forEach(function (n) {
-    document.getElementById("pv-cd").addEventListener("ui-timer:" + n, function () { log.textContent = "ui-timer:" + n; });
+  const log = document.getElementById("pv-log");
+  ["start", "pause", "reset", "end"].forEach(n => {
+    document.getElementById("pv-cd").addEventListener(`ui-timer:${n}`, () => { log.textContent = `ui-timer:${n}`; });
   });
-  var sent = 1;
-  document.getElementById("pv-resend").addEventListener("click", function () {
-    document.getElementById("pv-sent").textContent = "보낸 횟수 " + (++sent);
+  let sent = 1;
+  document.getElementById("pv-resend").addEventListener("click", () => {
+    document.getElementById("pv-sent").textContent = `보낸 횟수 ${++sent}`;
   });
 </script>
 </body>

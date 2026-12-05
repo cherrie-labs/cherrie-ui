@@ -31,6 +31,23 @@ Armatura.commandPalette.setItems("cp", [
 document.getElementById("cp").addEventListener("ui-command:run", e => run(e.detail.id));
 ```
 
+### 빈 상태
+
+검색 결과가 없으면 `__empty`에 제목과 한 문장을 채운다. 기본은 「「검색어」와 맞는 결과가 없습니다」 + 「검색어를 바꿔 보세요.」(`copy.md` 빈 상태 틀, 받침에 따라 과·와)다.
+
+- 루트의 `data-empty-title`·`data-empty-text`로 문구를 바꾼다. `{q}`는 검색어 자리다(예: `data-empty-title="{q} 문서가 없습니다"`). `data-empty-text=""`면 설명을 뺀다.
+- `__empty` 안에 `<div class="ui-command-palette__empty-actions">`를 두고 단추를 넣으면 제목·설명 아래에 보인다(`ui-empty__actions`와 같은 가운데 줄). 단추 동작은 소비자가 건다. 자리를 두지 않으면 단추는 없다.
+- 화면 낭독기에는 제목과 설명이 읽힌다.
+
+```html
+<div class="ui-command-palette__empty" hidden>
+  <div class="ui-command-palette__empty-actions">
+    <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="cp-clear">검색어 지우기</button>
+  </div>
+</div>
+```
+- 빈 상태에 `ui-empty`가 붙어도 팔레트 안에서는 위아래 여백이 32px다(`ui-empty` 기본 48px 아님).
+
 ## 행동
 
 - 여는 법은 `data-ui-open="cp"` 단추, `Armatura.commandPalette.open(el)`, 그리고 문서 전체에서 듣는 ⌘K·Ctrl+K다. 단축키를 끄려면 `data-shortcut="off"`를 단다.

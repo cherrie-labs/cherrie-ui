@@ -2,6 +2,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script src="../standalone.js"></script>
 <meta charset="utf-8">
 <title>Tabs — preview</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -42,8 +43,8 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
     <div class="ui-tabs__panel" role="tabpanel" id="sp1" aria-labelledby="s2">이번 주 방문자는 1,284명입니다.</div>
   </section>
 </div>
-<script>var TEXT = { s1: '오늘 방문자는 187명입니다.', s2: '이번 주 방문자는 1,284명입니다.', s3: '이번 달 방문자는 5,902명입니다.' };
-document.getElementById('pv-seg').addEventListener('ui-tabs:change', function (e) {
+<script>const TEXT = { s1: '오늘 방문자는 187명입니다.', s2: '이번 주 방문자는 1,284명입니다.', s3: '이번 달 방문자는 5,902명입니다.' };
+document.getElementById('pv-seg').addEventListener('ui-tabs:change', e => {
   document.getElementById('sp1').textContent = TEXT[e.detail.tab.id];
 });</script>
 </body>

@@ -51,6 +51,8 @@ def main():
         lines.append(f"  --font-{key}: {stack};")
     lines += ["}", ""]
     fams = doc["type"]["families"]
+    # 글자 클래스는 ui-type- 접두를 달고 @layer armatura 안에 둔다 — 제품의 .title·.label 같은 이름과 부딪치지 않고, 제품 CSS 가 늘 이긴다
+    lines.append("@layer armatura {")
     for group in doc["type"]["groups"]:
         for st in group["styles"]:
             fam = st.get("family", group["family"])
@@ -58,7 +60,8 @@ def main():
             decl += [f"font-size: {st['fontSize']}", f"line-height: {st['lineHeight']}", f"font-weight: {st['fontWeight']}"]
             if "letterSpacing" in st:
                 decl.append(f"letter-spacing: {st['letterSpacing']}")
-            lines.append(f".{st['name']} {{ " + "; ".join(d for d in decl if d) + "; }")
+            lines.append(f"  .ui-type-{st['name']} {{ " + "; ".join(d for d in decl if d) + "; }")
+    lines.append("}")
     OUT.write_text("\n".join(l for l in lines if l is not None) + "\n")
     print(f"썼다: {OUT.relative_to(ROOT)}")
 

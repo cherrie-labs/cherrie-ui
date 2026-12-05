@@ -2,6 +2,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script src="../standalone.js"></script>
 <title>Breadcrumb — preview</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -39,9 +40,9 @@
   </div>
 </div>
 <script>
-  var bc = document.getElementById('bc-long');
-  bc.querySelector('.ui-breadcrumb__more').addEventListener('click', function () {
-    bc.querySelectorAll('[data-hidden]').forEach(function (li) { li.hidden = false; });
+  const bc = document.getElementById('bc-long');
+  bc.querySelector('.ui-breadcrumb__more').addEventListener('click', () => {
+    bc.querySelectorAll('[data-hidden]').forEach(li => { li.hidden = false; });
     bc.querySelector('[data-more]').remove();
     bc.querySelector('.ui-breadcrumb__link').focus();
   });

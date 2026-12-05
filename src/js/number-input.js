@@ -1,43 +1,44 @@
 /* NumberInput — 숫자 입력 칸과 빼기·더하기 단추 (WAI-ARIA spinbutton).
    마크업: <div class="ui-number-input" data-ui="number-input" data-min="0" data-max="100000" data-step="1000" data-unit="원"> 안에 input.ui-number-input__input.
    보이는 칸은 천 단위 쉼표를 달고(입력 중에는 원값), 폼 값은 숨은 input 에 숫자만 담긴다. */
-(function () {
-  var inst = new WeakMap();
+(() => {
+  const inst = new WeakMap();
 
   function num(attr, d) {
     if (attr == null || attr === "") return d;
-    var n = Number(attr);
+    const n = Number(attr);
     return isFinite(n) ? n : d;
   }
   function decimals(x) {
-    var s = String(x);
-    if (s.indexOf("e-") >= 0) return parseInt(s.split("e-")[1], 10);
-    var i = s.indexOf(".");
+    const s = String(x);
+    if (s.includes("e-")) return parseInt(s.split("e-")[1], 10);
+    const i = s.indexOf(".");
     return i < 0 ? 0 : s.length - i - 1;
   }
   function group(n) {
-    var s = String(n), neg = s.charAt(0) === "-";
+    let s = String(n);
+    const neg = s.charAt(0) === "-";
     if (neg) s = s.slice(1);
-    var p = s.split(".");
+    const p = s.split(".");
     p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
     return (neg ? "-" : "") + p.join(".");
   }
 
   function setup(root) {
-    var input = root.querySelector(".ui-number-input__input");
+    const input = root.querySelector(".ui-number-input__input");
     if (!input) return null;
-    var min = num(root.getAttribute("data-min"), null);
-    var max = num(root.getAttribute("data-max"), null);
-    var step = num(root.getAttribute("data-step"), 1);
-    var pageStep = num(root.getAttribute("data-page-step"), step * 10);
-    var unit = root.getAttribute("data-unit") || "";
-    var plain = root.getAttribute("data-format") === "plain";
-    var precision = Math.max(decimals(step), min == null ? 0 : decimals(min), num(root.getAttribute("data-decimals"), 0));
-    var value = null;
-    var holdTimer = 0, holdIv = 0;
+    const min = num(root.getAttribute("data-min"), null);
+    const max = num(root.getAttribute("data-max"), null);
+    const step = num(root.getAttribute("data-step"), 1);
+    const pageStep = num(root.getAttribute("data-page-step"), step * 10);
+    const unit = root.getAttribute("data-unit") || "";
+    const plain = root.getAttribute("data-format") === "plain";
+    const precision = Math.max(decimals(step), min == null ? 0 : decimals(min), num(root.getAttribute("data-decimals"), 0));
+    let value = null;
+    let holdTimer = 0, holdIv = 0;
 
-    var name = root.getAttribute("data-name") || input.getAttribute("name");
-    var hidden = document.createElement("input");
+    const name = root.getAttribute("data-name") || input.getAttribute("name");
+    const hidden = document.createElement("input");
     hidden.type = "hidden";
     if (name) hidden.name = name;
     input.removeAttribute("name");
@@ -51,17 +52,17 @@
     if (max != null) input.setAttribute("aria-valuemax", String(max));
 
     function mkBtn(cls, label, icon) {
-      var b = document.createElement("button");
+      const b = document.createElement("button");
       b.type = "button"; b.tabIndex = -1;
-      b.className = "ui-number-input__btn " + cls;
+      b.className = `ui-number-input__btn ${cls}`;
       b.setAttribute("aria-label", label);
       b.appendChild(Armatura.icon(icon, { weight: "bold" }));
       return b;
     }
-    var minus = mkBtn("ui-number-input__minus", root.getAttribute("data-minus-label") || "값 줄이기", "minus");
-    var plus = mkBtn("ui-number-input__plus", root.getAttribute("data-plus-label") || "값 늘리기", "plus");
+    const minus = mkBtn("ui-number-input__minus", root.getAttribute("data-minus-label") || "값 줄이기", "minus");
+    const plus = mkBtn("ui-number-input__plus", root.getAttribute("data-plus-label") || "값 늘리기", "plus");
     root.insertBefore(minus, input);
-    var unitEl = null;
+    let unitEl = null;
     if (unit) {
       unitEl = document.createElement("span");
       unitEl.className = "ui-number-input__unit";
@@ -72,19 +73,19 @@
     }
     root.appendChild(plus);
 
-    var field = root.closest(".ui-field");
-    var errBox = field && field.querySelector(".ui-field__error");
+    const field = root.closest(".ui-field");
+    let errBox = field && field.querySelector(".ui-field__error");
     if (!errBox) {
       errBox = document.createElement("div");
       errBox.className = "ui-field__error";
       errBox.hidden = true;
-      errBox.id = (input.id || "ui-num-" + Math.random().toString(36).slice(2, 7)) + "-err";
+      errBox.id = `${input.id || `ui-num-${Math.random().toString(36).slice(2, 7)}`}-err`;
       errBox.appendChild(Armatura.icon("warning-circle"));
       errBox.appendChild(document.createElement("span"));
-      if (field) field.appendChild(errBox); else root.insertAdjacentElement("afterend", errBox);
     }
-    var ids = (input.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
-    if (errBox.id && ids.indexOf(errBox.id) < 0) { ids.push(errBox.id); input.setAttribute("aria-describedby", ids.join(" ")); }
+    Armatura.fieldError.place(errBox, field, root);
+    const ids = (input.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+    if (errBox.id && !ids.includes(errBox.id)) { ids.push(errBox.id); input.setAttribute("aria-describedby", ids.join(" ")); }
 
     function inactive() { return input.disabled || input.readOnly; }
     function round(n) { return Number(n.toFixed(precision)); }
@@ -93,29 +94,32 @@
     function outOfRange(n) { return n != null && ((min != null && n < min) || (max != null && n > max)); }
 
     function parse(str) {
-      var s = str.replace(/[,\s]/g, "");
+      const s = str.replace(/[,\s]/g, "");
       if (s === "" || s === "-" || s === "." || s === "-.") return null;
-      var n = Number(s);
+      const n = Number(s);
       return isFinite(n) ? n : null;
     }
 
     function rangeText() {
-      var custom = root.getAttribute("data-range-error");
+      const custom = root.getAttribute("data-range-error");
       if (custom) return custom;
-      if (min != null && max != null) return fmt(min) + unit + " 이상 " + fmt(max) + unit + " 이하로 입력해 주세요.";
-      if (min != null) return fmt(min) + unit + " 이상으로 입력해 주세요.";
-      return fmt(max) + unit + " 이하로 입력해 주세요.";
+      if (min != null && max != null) return `${fmt(min) + unit} 이상 ${fmt(max)}${unit} 이하로 입력해 주세요.`;
+      if (min != null) return `${fmt(min) + unit} 이상으로 입력해 주세요.`;
+      return `${fmt(max) + unit} 이하로 입력해 주세요.`;
     }
 
     function showError(on) {
       if (on) {
         errBox.querySelector("span").textContent = rangeText();
+        Armatura.fieldError.place(errBox, field, root);
         errBox.hidden = false;
         input.setAttribute("aria-invalid", "true");
+        input.setCustomValidity(errBox.textContent); /* FieldValidate 가 제출 때 이 오류를 알아본다 */
         input.setAttribute("data-range-invalid", "");
       } else if (input.hasAttribute("data-range-invalid")) {
         input.removeAttribute("data-range-invalid");
         input.removeAttribute("aria-invalid");
+        input.setCustomValidity("");
         errBox.hidden = true;
       }
     }
@@ -124,7 +128,7 @@
       hidden.value = value == null ? "" : String(value);
       if (value == null) { input.removeAttribute("aria-valuenow"); input.removeAttribute("aria-valuetext"); }
       else { input.setAttribute("aria-valuenow", String(value)); input.setAttribute("aria-valuetext", fmt(value) + unit); }
-      var lock = inactive();
+      const lock = inactive();
       minus.disabled = lock || (value != null && min != null && value <= min);
       plus.disabled = lock || (value != null && max != null && value >= max);
     }
@@ -134,11 +138,11 @@
     }
 
     function emit() {
-      root.dispatchEvent(new CustomEvent("ui-number-input:change", { bubbles: true, detail: { value: value, valid: !outOfRange(value) } }));
+      root.dispatchEvent(new CustomEvent("ui-number-input:change", { bubbles: true, detail: { value, valid: !outOfRange(value) } }));
     }
 
     function commit(announce) {
-      var n = parse(input.value);
+      const n = parse(input.value);
       value = n == null ? null : round(n);
       show(document.activeElement === input);
       showError(outOfRange(value));
@@ -148,7 +152,7 @@
 
     function stepBy(dir, mult) {
       if (inactive()) return;
-      var next;
+      let next;
       if (value == null) next = clamp(0);
       else next = clamp(round(value + dir * step * (mult || 1)));
       value = next;
@@ -168,16 +172,16 @@
     }
 
     function onInput() {
-      var v = input.value.replace(/,/g, "");
-      var neg = v.charAt(0) === "-" && (min == null || min < 0);
+      let v = input.value.replace(/,/g, "");
+      const neg = v.charAt(0) === "-" && (min == null || min < 0);
       v = v.replace(/[^\d.]/g, "");
-      var dot = v.indexOf(".");
+      const dot = v.indexOf(".");
       if (dot >= 0) v = v.slice(0, dot + 1) + v.slice(dot + 1).replace(/\./g, "");
       if (precision === 0) v = v.replace(/\./g, "");
       else if (dot >= 0) v = v.slice(0, v.indexOf(".") + 1 + precision + 20); // 너무 긴 소수는 확정할 때 반올림한다
       v = (neg ? "-" : "") + v;
       if (v !== input.value) input.value = v;
-      var n = parse(v);
+      const n = parse(v);
       value = n;
       if (!outOfRange(value) && input.hasAttribute("data-range-invalid")) showError(false);
       syncAria();
@@ -185,7 +189,7 @@
 
     function onKey(e) {
       if (inactive()) return;
-      var k = e.key;
+      const k = e.key;
       if (k === "ArrowUp" || k === "ArrowDown") { e.preventDefault(); stepBy(k === "ArrowUp" ? 1 : -1, e.shiftKey ? 10 : 1); }
       else if (k === "PageUp" || k === "PageDown") { e.preventDefault(); stepBy(k === "PageUp" ? 1 : -1, pageStep / step); }
       else if (k === "Home" && min != null) { e.preventDefault(); jump(min); }
@@ -198,13 +202,13 @@
 
     function stopHold() { clearTimeout(holdTimer); clearInterval(holdIv); holdTimer = 0; holdIv = 0; }
     function holdStart(dir) {
-      return function (e) {
+      return e => {
         if (e.button !== 0 || inactive()) return;
         e.preventDefault();
         stepBy(dir, 1);
-        holdTimer = setTimeout(function () {
-          holdIv = setInterval(function () {
-            var b = dir > 0 ? plus : minus;
+        holdTimer = setTimeout(() => {
+          holdIv = setInterval(() => {
+            const b = dir > 0 ? plus : minus;
             if (b.disabled) { stopHold(); return; }
             stepBy(dir, 1);
           }, 80);
@@ -212,9 +216,9 @@
       };
     }
     function btnKeyClick(dir) {
-      return function (e) { if (e.detail === 0) stepBy(dir, 1); }; // 키보드·보조기기가 누른 경우
+      return e => { if (e.detail === 0) stepBy(dir, 1); }; // 키보드·보조기기가 누른 경우
     }
-    var downMinus = holdStart(-1), downPlus = holdStart(1), clickMinus = btnKeyClick(-1), clickPlus = btnKeyClick(1);
+    const downMinus = holdStart(-1), downPlus = holdStart(1), clickMinus = btnKeyClick(-1), clickPlus = btnKeyClick(1);
     minus.addEventListener("pointerdown", downMinus);
     plus.addEventListener("pointerdown", downPlus);
     minus.addEventListener("click", clickMinus);
@@ -229,21 +233,21 @@
     input.addEventListener("blur", onBlur);
 
     // 처음 값
-    var n0 = parse(input.value);
+    const n0 = parse(input.value);
     value = n0 == null ? null : round(n0);
     show(false);
     showError(outOfRange(value));
     syncAria();
 
-    var api = {
-      getValue: function () { return value; },
-      setValue: function (v) {
+    const api = {
+      getValue() { return value; },
+      setValue(v) {
         value = v == null || v === "" ? null : round(Number(v));
         show(document.activeElement === input);
         showError(outOfRange(value));
         syncAria();
       },
-      refresh: function () { syncAria(); }
+      refresh() { syncAria(); }
     };
     inst.set(root, api);
 
@@ -268,7 +272,7 @@
   }
 
   function get(idOrEl) {
-    var t = Armatura.byId(idOrEl);
+    let t = Armatura.byId(idOrEl);
     if (t && t.closest && !inst.get(t)) t = t.closest(".ui-number-input") || t;
     if (t && !inst.get(t)) Armatura.init(t.parentNode || document);
     return t && inst.get(t);
@@ -276,8 +280,8 @@
 
   Armatura.register("number-input", setup);
   Armatura.numberInput = {
-    getValue: function (el) { var a = get(el); return a ? a.getValue() : null; },
-    setValue: function (el, v) { var a = get(el); if (a) a.setValue(v); },
-    refresh: function (el) { var a = get(el); if (a) a.refresh(); }
+    getValue(el) { const a = get(el); return a ? a.getValue() : null; },
+    setValue(el, v) { const a = get(el); if (a) a.setValue(v); },
+    refresh(el) { const a = get(el); if (a) a.refresh(); }
   };
 })();

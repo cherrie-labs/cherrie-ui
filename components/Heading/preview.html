@@ -2,6 +2,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script src="../standalone.js"></script>
 <title>Heading — preview</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -65,10 +66,10 @@
   </section>
 </div>
 <script>
-  document.querySelectorAll("[data-lv]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var h = document.getElementById("pv-demo");
-      h.className = "ui-heading ui-heading--" + b.getAttribute("data-lv");
+  document.querySelectorAll("[data-lv]").forEach(b => {
+    b.addEventListener("click", () => {
+      const h = document.getElementById("pv-demo");
+      h.className = `ui-heading ui-heading--${b.getAttribute("data-lv")}`;
       document.getElementById("pv-lv").textContent = h.className.replace("ui-heading ", "");
     });
   });

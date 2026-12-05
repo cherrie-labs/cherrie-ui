@@ -2,6 +2,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script src="../standalone.js"></script>
 <meta charset="utf-8">
 <title>BottomSheet — preview</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -58,15 +59,15 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
   </div>
 </div>
 <script>
-(function () {
-  var names = ["링크 복사", "메일", "메시지", "메모", "캘린더", "파일로 저장", "인쇄", "이지원", "박서준", "김하늘", "최민재", "정유진", "한도윤", "오세아", "강태양", "윤서아", "임주원", "송지호", "문채원", "배현우"];
-  var ul = document.getElementById("pv-share-list"), out = document.getElementById("pv-out");
-  names.forEach(function (n) {
-    var li = document.createElement("li"), b = document.createElement("button");
+(() => {
+  const names = ["링크 복사", "메일", "메시지", "메모", "캘린더", "파일로 저장", "인쇄", "이지원", "박서준", "김하늘", "최민재", "정유진", "한도윤", "오세아", "강태양", "윤서아", "임주원", "송지호", "문채원", "배현우"];
+  const ul = document.getElementById("pv-share-list"), out = document.getElementById("pv-out");
+  names.forEach(n => {
+    const li = document.createElement("li"), b = document.createElement("button");
     b.type = "button"; b.className = "pv-item";
-    var a = document.createElement("span"); a.className = "ui-avatar ui-avatar--sm"; a.setAttribute("aria-hidden", "true"); a.textContent = n.charAt(0);
+    const a = document.createElement("span"); a.className = "ui-avatar ui-avatar--sm"; a.setAttribute("aria-hidden", "true"); a.textContent = n.charAt(0);
     b.appendChild(a); b.appendChild(document.createTextNode(n));
-    b.addEventListener("click", function () { out.textContent = n + "(으)로 공유했습니다."; Armatura.bottomSheet.close("pv-share"); });
+    b.addEventListener("click", () => { out.textContent = `${n}(으)로 공유했습니다.`; Armatura.bottomSheet.close("pv-share"); });
     li.appendChild(b); ul.appendChild(li);
   });
 })();

@@ -15,5 +15,7 @@
 .ui-avatar__status--away { background: var(--warning); }
 .ui-avatar-stack { display: inline-flex; }
 .ui-avatar-stack .ui-avatar { box-shadow: 0 0 0 2px var(--surface); }
-.ui-avatar-stack .ui-avatar + .ui-avatar { margin-left: -8px; }
+.ui-avatar-stack .ui-avatar + .ui-avatar { margin-left: calc(var(--_s) * -0.25); }
+/* 사진이 아니라 아이콘(익명·탈퇴)이 들어가면 아바타 크기의 60% 로 줄인다 */
+.ui-avatar > .ui-icon, .ui-avatar > svg { width: 60%; height: 60%; }
 .ui-avatar--more { background: var(--surface-sunken); color: var(--text-2); }

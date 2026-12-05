@@ -2,6 +2,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script src="../standalone.js"></script>
 <meta charset="utf-8">
 <title>ToggleGroup — preview</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -52,10 +53,10 @@
   </section>
 </div>
 <script>
-  document.addEventListener("ui-toggle-group:change", function (e) {
-    var v = e.detail.value;
-    if (e.target.id === "pv-multi") document.getElementById("pv-multi-out").textContent = "켜진 열: " + (v.join(", ") || "없음");
-    if (e.target.id === "pv-single") document.getElementById("pv-single-out").textContent = "정렬: " + v;
+  document.addEventListener("ui-toggle-group:change", e => {
+    const v = e.detail.value;
+    if (e.target.id === "pv-multi") document.getElementById("pv-multi-out").textContent = `켜진 열: ${v.join(", ") || "없음"}`;
+    if (e.target.id === "pv-single") document.getElementById("pv-single-out").textContent = `정렬: ${v}`;
   });
 </script>
 </body>

@@ -6,7 +6,7 @@
 .ui-sidebar__brand { margin: 0; padding: var(--space-4) var(--space-8); font: 600 16px/24px var(--font-display); letter-spacing: -0.01em; color: var(--text); }
 .ui-sidebar__group { display: grid; gap: var(--space-4); }
 .ui-sidebar__group-title { margin: 0; padding: 0 var(--space-8); font: 500 12px/16px var(--font-sans); color: var(--text-3); }
-.ui-sidebar__list { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.ui-sidebar__list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; margin: 0; padding: 0; list-style: none; }
 .ui-sidebar__item, .ui-sidebar__sublink {
   display: flex; align-items: center; gap: var(--space-10); width: 100%; height: 36px; padding: 0 var(--space-8);
   border: 0; border-radius: var(--radius-md); background: transparent; color: var(--text-2); text-align: left; text-decoration: none; cursor: pointer;
@@ -18,11 +18,15 @@
 .ui-sidebar__item:active, .ui-sidebar__sublink:active { background: var(--surface-pressed); }
 .ui-sidebar__item[aria-current="page"], .ui-sidebar__sublink[aria-current="page"] { background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
 .ui-sidebar__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-sidebar__item, .ui-sidebar__sublink { min-width: 0; }
 .ui-sidebar__count { flex: none; font: 500 13px/20px var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text-3); }
 .ui-sidebar__item[aria-current="page"] .ui-sidebar__count { color: var(--accent-text); }
 .ui-sidebar__chevron { flex: none; transition: rotate var(--duration-fast) var(--ease-smooth-out); }
 .ui-sidebar__item[aria-expanded="true"] .ui-sidebar__chevron { rotate: 90deg; }
-.ui-sidebar__sub { display: grid; gap: 2px; margin: 2px 0 0; padding: 0; list-style: none; }
+.ui-sidebar__sub { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; margin: 2px 0 0; padding: 0; list-style: none; }
 .ui-sidebar__sub[hidden] { display: none; }
+/* 하위 링크: 글자만 있으면 블록으로 두어 길면 말줄임, 라벨·개수가 있으면 flex 로 라벨만 줄고 개수는 줄지 않는다 */
+.ui-sidebar__sublink { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 32px; }
+.ui-sidebar__sublink:has(> .ui-sidebar__label, > .ui-sidebar__count) { display: flex; }
 .ui-sidebar__sublink { height: 32px; padding-left: calc(var(--space-8) + var(--icon-md) + var(--space-10)); font-weight: 400; }
 .ui-sidebar__item:focus-visible, .ui-sidebar__sublink:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }

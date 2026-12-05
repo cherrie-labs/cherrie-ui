@@ -1,12 +1,12 @@
 /* Popover — 단추 옆에 뜨는 작은 상자.
    트리거: <button data-ui="popover" aria-controls="상자id">. 상자는 role="dialog". */
-(function () {
-  var inst = new WeakMap();
+(() => {
+  const inst = new WeakMap();
 
   function setup(trigger) {
-    var pop = Armatura.byId(trigger.getAttribute("aria-controls"));
+    const pop = Armatura.byId(trigger.getAttribute("aria-controls"));
     if (!pop) return null;
-    var isOpen = false;
+    let isOpen = false;
     trigger.setAttribute("aria-expanded", "false");
     trigger.setAttribute("aria-haspopup", "dialog");
     pop.setAttribute("role", "dialog");
@@ -30,7 +30,7 @@
       document.addEventListener("pointerdown", onDocPointer, true);
       pop.addEventListener("keydown", onKey);
       trigger.addEventListener("keydown", onKey);
-      var first = pop.querySelector(Armatura.focus.selector);
+      const first = pop.querySelector(Armatura.focus.selector);
       (first || pop).focus();
     }
 
@@ -41,7 +41,7 @@
       document.removeEventListener("pointerdown", onDocPointer, true);
       pop.removeEventListener("keydown", onKey);
       trigger.removeEventListener("keydown", onKey);
-      Armatura.motion.leave(pop, function () { if (!isOpen) pop.hidden = true; });
+      Armatura.motion.leave(pop, () => { if (!isOpen) pop.hidden = true; });
       if (returnFocus) trigger.focus();
     }
 
@@ -52,7 +52,7 @@
     trigger.addEventListener("click", onClick);
     pop.addEventListener("click", onInnerClose);
 
-    inst.set(trigger, { open: open, close: function () { close(true); } });
+    inst.set(trigger, { open, close() { close(true); } });
     return function cleanup() {
       document.removeEventListener("pointerdown", onDocPointer, true);
       trigger.removeEventListener("click", onClick);
@@ -62,14 +62,14 @@
   }
 
   function get(idOrEl) {
-    var t = Armatura.byId(idOrEl);
+    const t = Armatura.byId(idOrEl);
     if (t && !inst.get(t)) Armatura.init(t.parentNode || document);
     return t && inst.get(t);
   }
 
   Armatura.register("popover", setup);
   Armatura.popover = {
-    open: function (idOrEl) { var a = get(idOrEl); if (a) a.open(); },
-    close: function (idOrEl) { var a = get(idOrEl); if (a) a.close(); }
+    open(idOrEl) { const a = get(idOrEl); if (a) a.open(); },
+    close(idOrEl) { const a = get(idOrEl); if (a) a.close(); }
   };
 })();

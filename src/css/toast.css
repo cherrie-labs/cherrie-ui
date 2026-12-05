@@ -24,6 +24,11 @@
 .ui-toast--warning { --_mark: var(--warning); }
 .ui-toast--danger  { --_mark: var(--danger); }
 .ui-toast--info    { --_mark: var(--info); }
+/* 서랍·시트가 열려 있으면 아래 단추 줄(약 73px)을 가리지 않도록 토스트를 올린다 */
+html:has(.ui-overlay--drawer:not([hidden], [data-state="closing"]), .ui-bottom-sheet:not([hidden])) .ui-toast-region { bottom: calc(var(--space-24) + 80px); }
 @keyframes ui-toast-in { from { opacity: 0; translate: 0 var(--space-16); scale: var(--scale-medium); filter: blur(var(--blur-small)); } }
 @keyframes ui-toast-out { to { opacity: 0; translate: 0 var(--space-16); scale: var(--scale-medium); filter: blur(var(--blur-small)); } }
-@media (max-width: 480px) { .ui-toast-region { left: var(--space-16); right: var(--space-16); bottom: calc(var(--space-16) + env(safe-area-inset-bottom, 0px)); width: auto; } }
+@media (max-width: 480px) {
+  .ui-toast-region { left: var(--space-16); right: var(--space-16); bottom: calc(var(--space-16) + env(safe-area-inset-bottom, 0px)); width: auto; }
+  html:has(.ui-overlay--drawer:not([hidden], [data-state="closing"]), .ui-overlay--sheet:not([hidden], [data-state="closing"]), .ui-bottom-sheet:not([hidden])) .ui-toast-region { bottom: calc(var(--space-16) + 80px + env(safe-area-inset-bottom, 0px)); }
+}

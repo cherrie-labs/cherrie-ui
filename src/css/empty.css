@@ -7,6 +7,7 @@
 .ui-empty__text { margin: 0; max-width: 360px; font: 400 14px/22px var(--font-sans); color: var(--text-2); text-wrap: pretty; }
 .ui-empty__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-8); margin-top: var(--space-8); }
 .ui-empty--compact { grid-template-columns: auto 1fr; justify-items: start; text-align: left; padding: var(--space-16); gap: var(--space-4) var(--space-12); }
+.ui-empty--compact .ui-empty__actions { grid-column: 2; justify-content: flex-start; margin-top: var(--space-4); }
 .ui-empty--compact .ui-empty__mark { grid-row: span 2; width: 32px; height: 32px; margin: 0; }
 .ui-empty--compact .ui-empty__mark svg { width: var(--icon-sm); height: var(--icon-sm); }
 .ui-empty--compact .ui-empty__title { font-size: 14px; line-height: 20px; }

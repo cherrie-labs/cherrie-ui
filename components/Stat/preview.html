@@ -2,6 +2,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script src="../standalone.js"></script>
 <title>Stat — preview</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -52,7 +53,7 @@
   </div>
 </div>
 <script>
-  document.getElementById("pv-refresh").addEventListener("click", function () {
+  document.getElementById("pv-refresh").addEventListener("click", () => {
     Armatura.stat.set("pv-s1", 800 + Math.floor(Math.random() * 9000));
     Armatura.stat.set("pv-s2", 1000000 + Math.floor(Math.random() * 9000000));
     Armatura.stat.set("pv-s3", Math.floor(Math.random() * 120));

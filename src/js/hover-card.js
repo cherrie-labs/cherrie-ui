@@ -2,20 +2,20 @@
    마크업: <span class="ui-hover-card-anchor" data-ui="hover-card"> 트리거(첫 요소) + <div class="ui-hover-card" role="dialog" aria-label="…" hidden>…</div></span>
    카드는 트리거 바로 뒤에 둔다. 그래야 Tab 이 트리거에서 카드 안 링크·단추로 이어진다.
    터치 기기((hover: none))에서는 포인터로 뜨지 않는다. */
-(function () {
-  var OPEN_DELAY = 500, CLOSE_DELAY = 200, EDGE = 8;
+(() => {
+  const OPEN_DELAY = 500, CLOSE_DELAY = 200, EDGE = 8;
 
   function setup(anchor) {
-    var card = anchor.querySelector(".ui-hover-card");
+    const card = anchor.querySelector(".ui-hover-card");
     if (!card) return null;
-    var trigger = null;
-    for (var c = anchor.firstElementChild; c; c = c.nextElementSibling) { if (c !== card) { trigger = c; break; } }
+    let trigger = null;
+    for (let c = anchor.firstElementChild; c; c = c.nextElementSibling) { if (c !== card) { trigger = c; break; } }
     if (!trigger) return null;
-    var openDelay = parseInt(anchor.getAttribute("data-open-delay"), 10);
-    var closeDelay = parseInt(anchor.getAttribute("data-close-delay"), 10);
+    let openDelay = parseInt(anchor.getAttribute("data-open-delay"), 10);
+    let closeDelay = parseInt(anchor.getAttribute("data-close-delay"), 10);
     if (isNaN(openDelay)) openDelay = OPEN_DELAY;
     if (isNaN(closeDelay)) closeDelay = CLOSE_DELAY;
-    var isOpen = false, openTimer = 0, closeTimer = 0, dismissed = false;
+    let isOpen = false, openTimer = 0, closeTimer = 0, dismissed = false;
 
     if (!card.hasAttribute("role")) card.setAttribute("role", "dialog");
     if (!card.hasAttribute("hidden")) card.hidden = true;
@@ -25,13 +25,13 @@
     function place() {
       card.removeAttribute("data-side");
       card.style.setProperty("--_dx", "0px");
-      var r = card.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
-      var tr = trigger.getBoundingClientRect();
+      const r = card.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+      const tr = trigger.getBoundingClientRect();
       if (r.bottom > vh - EDGE && tr.top - r.height - 8 > EDGE) card.setAttribute("data-side", "top");
-      var dx = 0;
+      let dx = 0;
       if (r.right > vw - EDGE) dx = vw - EDGE - r.right;
       if (r.left + dx < EDGE) dx = EDGE - r.left;
-      if (dx) card.style.setProperty("--_dx", dx + "px");
+      if (dx) card.style.setProperty("--_dx", `${dx}px`);
     }
 
     function open() {
@@ -51,7 +51,7 @@
       isOpen = false;
       trigger.setAttribute("aria-expanded", "false");
       document.removeEventListener("keydown", onDocKey, true);
-      Armatura.motion.leave(card, function () { if (!isOpen) card.hidden = true; });
+      Armatura.motion.leave(card, () => { if (!isOpen) card.hidden = true; });
     }
     function scheduleOpen(delay) { clearTimeout(closeTimer); clearTimeout(openTimer); openTimer = setTimeout(open, delay); }
     function scheduleClose() { clearTimeout(openTimer); clearTimeout(closeTimer); closeTimer = setTimeout(close, closeDelay); }
@@ -74,7 +74,7 @@
     }
     function onFocusIn(e) {
       clearTimeout(closeTimer);
-      var visible = false;
+      let visible = false;
       try { visible = e.target.matches(":focus-visible"); } catch (err) { visible = false; }
       if (e.target === trigger || trigger.contains(e.target)) { if (visible) open(); }
     }
@@ -88,7 +88,7 @@
     anchor.addEventListener("pointerleave", onLeave);
     anchor.addEventListener("focusin", onFocusIn);
     anchor.addEventListener("focusout", onFocusOut);
-    inst.set(anchor, { open: open, close: close });
+    inst.set(anchor, { open, close });
     return function cleanup() {
       clearTimeout(openTimer); clearTimeout(closeTimer);
       document.removeEventListener("keydown", onDocKey, true);
@@ -100,16 +100,16 @@
     };
   }
 
-  var inst = new WeakMap();
+  const inst = new WeakMap();
   function get(idOrEl) {
-    var t = Armatura.byId(idOrEl);
+    const t = Armatura.byId(idOrEl);
     if (t && !inst.get(t)) Armatura.init(t.parentNode || document);
     return t && inst.get(t);
   }
 
   Armatura.register("hover-card", setup);
   Armatura.hoverCard = {
-    open: function (idOrEl) { var a = get(idOrEl); if (a) a.open(); },
-    close: function (idOrEl) { var a = get(idOrEl); if (a) a.close(); }
+    open(idOrEl) { const a = get(idOrEl); if (a) a.open(); },
+    close(idOrEl) { const a = get(idOrEl); if (a) a.close(); }
   };
 })();

@@ -2,6 +2,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script src="../standalone.js"></script>
 <meta charset="utf-8">
 <title>TextField — preview</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -72,7 +73,7 @@
   </div>
 </div>
 <script>
-document.getElementById('pv-form').addEventListener('submit', function (e) {
+document.getElementById('pv-form').addEventListener('submit', e => {
   if (e.defaultPrevented) { document.getElementById('pv-done').textContent = ''; return; }
   e.preventDefault();
   document.getElementById('pv-done').textContent = '가입 신청을 보냈습니다.';

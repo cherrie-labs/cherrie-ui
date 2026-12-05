@@ -2,6 +2,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script src="../standalone.js"></script>
 <meta charset="utf-8">
 <title>Toolbar — preview</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -90,25 +91,25 @@
   </section>
 </div>
 <script>
-  var st = { b: false, i: false, u: false };
+  const st = { b: false, i: false, u: false };
   function paint() {
-    var s = document.getElementById("pv-sample");
+    const s = document.getElementById("pv-sample");
     s.style.fontWeight = st.b ? "700" : "400";
     s.style.fontStyle = st.i ? "italic" : "normal";
     s.style.textDecoration = st.u ? "underline" : "none";
   }
-  document.addEventListener("ui-toggle:change", function (e) {
-    var k = e.target.dataset.demo;
+  document.addEventListener("ui-toggle:change", e => {
+    const k = e.target.dataset.demo;
     if (k) { st[k] = e.detail.pressed; paint(); }
   });
-  document.addEventListener("ui-toggle-group:change", function (e) {
+  document.addEventListener("ui-toggle-group:change", e => {
     if (e.target.id === "pv-align") document.getElementById("pv-page").style.textAlign = e.detail.value;
   });
-  document.addEventListener("ui-segmented:change", function (e) {
+  document.addEventListener("ui-segmented:change", e => {
     document.getElementById("pv-resize").style.width = e.detail.value;
   });
-  document.addEventListener("click", function (e) {
-    var b = e.target.closest && e.target.closest("[data-act]");
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("[data-act]");
     if (b) document.getElementById("pv-log").textContent = b.dataset.act;
   });
 </script>

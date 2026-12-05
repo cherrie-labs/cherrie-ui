@@ -29,6 +29,7 @@
 - 변화량은 화살표 아이콘과 글자가 같이 간다. 좋은 쪽은 `ui-stat__delta--success`, 나쁜 쪽은 `--danger`. 위·아래 방향은 아이콘으로 정한다.
 - 스파크라인은 선택이다. `Chart`의 `sparkline`이 그린다(축 없이 선 하나, 마지막 점, 올리면 값). 선은 `data-1`이고 spec은 `Chart`의 문서를 따른다. 옛 `svg.ui-stat__spark` 직접 그리기도 그대로 동작한다.
 - `ui-stat-group`은 타일을 자동 열 격자로 놓는다.
+- 480px 이하에서 `ui-stat-group`은 한 줄에 둘씩 놓이고, 큰 숫자는 28px, 안쪽 여백은 16px다.
 
 ## 행동
 

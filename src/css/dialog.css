@@ -9,9 +9,11 @@
 }
 .ui-overlay[data-state="closing"] { animation: ui-overlay-out var(--duration-quick) var(--ease-smooth-out) forwards; }
 .ui-overlay[data-state="closing"] .ui-dialog { animation: ui-dialog-out var(--duration-quick) var(--ease-smooth-out) forwards; }
+/* form 으로 감싸도 머리·몸·발이 같은 줄 간격으로 놓인다 */
+.ui-dialog > form { display: contents; }
 .ui-dialog--lg { width: min(720px, 100%); }
 .ui-dialog__head { display: flex; align-items: flex-start; gap: var(--space-12); }
-.ui-dialog__title { flex: 1; margin: 0; font: 600 20px/28px var(--font-sans); letter-spacing: -0.01em; color: var(--text); text-wrap: balance; }
+.ui-dialog__title { flex: 1; min-width: 0; margin: 0; overflow-wrap: anywhere; font: 600 20px/28px var(--font-sans); letter-spacing: -0.01em; color: var(--text); text-wrap: balance; }
 .ui-dialog__close { display: grid; place-items: center; width: var(--control-sm); height: var(--control-sm); margin: -4px -8px 0 0; border: 0; border-radius: var(--radius-md); background: transparent; color: var(--text-2); cursor: pointer; }
 .ui-dialog__close:hover { background: var(--surface-hover); color: var(--text); }
 .ui-dialog__close svg { width: var(--icon-md); height: var(--icon-md); }

@@ -1,6 +1,7 @@
 <!-- @dsCard group="Templates" height=820 page -->
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><title>TemplateSettings — preview</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="ko"><head>
+<script src="../standalone.js"></script><meta charset="utf-8"><title>TemplateSettings — preview</title><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
@@ -127,37 +128,37 @@
 </div>
 
 <script>
-(function () {
+(() => {
   function start() {
-    var shell = document.querySelector(".ui-app-shell");
-    var panels = document.querySelectorAll("[data-panel-for]");
-    var title = document.getElementById("st-title");
-    shell.addEventListener("ui-sidebar:select", function (e) {
-      var key = e.detail.item.getAttribute("data-panel");
+    const shell = document.querySelector(".ui-app-shell");
+    const panels = document.querySelectorAll("[data-panel-for]");
+    const title = document.getElementById("st-title");
+    shell.addEventListener("ui-sidebar:select", e => {
+      const key = e.detail.item.getAttribute("data-panel");
       if (!key) return;
-      [].forEach.call(panels, function (p) { p.hidden = p.getAttribute("data-panel-for") !== key; });
+      [].forEach.call(panels, p => { p.hidden = p.getAttribute("data-panel-for") !== key; });
       title.textContent = e.detail.item.querySelector(".ui-sidebar__label").textContent;
     });
 
-    var form = document.getElementById("st-form"), save = document.getElementById("st-save");
-    var bio = document.getElementById("st-bio"), count = document.getElementById("st-bio-count");
-    bio.addEventListener("input", function () { count.textContent = bio.value.length + " / 120"; });
-    form.addEventListener("reset", function () { setTimeout(function () { count.textContent = bio.value.length + " / 120"; }, 0); });
-    form.addEventListener("submit", function (e) {
+    const form = document.getElementById("st-form"), save = document.getElementById("st-save");
+    const bio = document.getElementById("st-bio"), count = document.getElementById("st-bio-count");
+    bio.addEventListener("input", () => { count.textContent = `${bio.value.length} / 120`; });
+    form.addEventListener("reset", () => { setTimeout(() => { count.textContent = `${bio.value.length} / 120`; }, 0); });
+    form.addEventListener("submit", e => {
       if (e.defaultPrevented) return;
       e.preventDefault();
       save.setAttribute("aria-busy", "true");
       save.innerHTML = '<span class="ui-spinner" aria-hidden="true"></span><span class="ui-btn__label">저장 중</span>';
-      setTimeout(function () {
+      setTimeout(() => {
         save.removeAttribute("aria-busy");
         save.textContent = "저장";
         Armatura.toast.show({ tone: "success", title: "저장했습니다" });
       }, 700);
     });
 
-    var input = document.getElementById("st-confirm"), del = document.getElementById("st-delete");
-    input.addEventListener("input", function () { del.disabled = input.value.trim() !== "김하늘"; });
-    del.addEventListener("click", function () {
+    const input = document.getElementById("st-confirm"), del = document.getElementById("st-delete");
+    input.addEventListener("input", () => { del.disabled = input.value.trim() !== "김하늘"; });
+    del.addEventListener("click", () => {
       Armatura.dialog.close("st-dlg");
       input.value = ""; del.disabled = true;
       Armatura.toast.show({ tone: "success", title: "계정을 삭제했습니다" });

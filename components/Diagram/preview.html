@@ -2,6 +2,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script src="../standalone.js"></script>
 <meta charset="utf-8">
 <title>Diagram — preview</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -28,8 +29,8 @@
               <text class="ui-diagram__zone-label" x="224" y="48">서버 영역</text>
               <line class="ui-diagram__rule" x1="24" y1="340" x2="904" y2="340"/>
               <path class="ui-diagram__edge ui-diagram__edge--link" d="M152,156 H240" marker-end="url(#dg-arch-arrow-link)"/>
-              <rect class="ui-diagram__label-mask" x="162" y="136" width="36" height="12" rx="2"/>
-              <text class="ui-diagram__label ui-diagram__label--link" x="180" y="145" text-anchor="middle">HTTPS</text>
+              <rect class="ui-diagram__label-mask" x="158" y="132" width="44" height="16" rx="2"/>
+              <text class="ui-diagram__label ui-diagram__label--link" x="180" y="144" text-anchor="middle">HTTPS</text>
               <path class="ui-diagram__edge ui-diagram__edge--async" d="M240,188 H152" marker-end="url(#dg-arch-arrow)"/>
               <rect class="ui-diagram__label-mask" x="164" y="196" width="32" height="16" rx="2"/>
               <text class="ui-diagram__label ui-diagram__label--ko" x="180" y="208" text-anchor="middle">응답</text>
@@ -47,32 +48,32 @@
               <text class="ui-diagram__label ui-diagram__label--ko" x="832" y="176" text-anchor="middle">캐시 없음</text>
               <rect class="ui-diagram__node-mask" x="24" y="140" width="128" height="64" rx="6"/>
               <rect class="ui-diagram__node ui-diagram__node--external" x="24" y="140" width="128" height="64" rx="6"/>
-              <rect class="ui-diagram__tag" x="32" y="148" width="44" height="12" rx="2"/>
-              <text class="ui-diagram__tag-text" x="54" y="157" text-anchor="middle">CLIENT</text>
+              <rect class="ui-diagram__tag" x="32" y="146" width="48" height="16" rx="2"/>
+              <text class="ui-diagram__tag-text" x="56" y="156" text-anchor="middle">CLIENT</text>
               <text class="ui-diagram__name" x="88" y="178" text-anchor="middle">브라우저</text>
               <text class="ui-diagram__sub" x="88" y="194" text-anchor="middle">HTTPS</text>
               <rect class="ui-diagram__node-mask" x="240" y="140" width="144" height="64" rx="6"/>
               <rect class="ui-diagram__node" x="240" y="140" width="144" height="64" rx="6"/>
-              <rect class="ui-diagram__tag" x="248" y="148" width="28" height="12" rx="2"/>
-              <text class="ui-diagram__tag-text" x="262" y="157" text-anchor="middle">API</text>
+              <rect class="ui-diagram__tag" x="248" y="146" width="28" height="16" rx="2"/>
+              <text class="ui-diagram__tag-text" x="262" y="156" text-anchor="middle">API</text>
               <text class="ui-diagram__name" x="312" y="178" text-anchor="middle">게이트웨이</text>
               <text class="ui-diagram__sub" x="312" y="194" text-anchor="middle">nginx :443</text>
               <rect class="ui-diagram__node-mask" x="448" y="140" width="144" height="64" rx="6"/>
               <rect class="ui-diagram__node" x="448" y="140" width="144" height="64" rx="6"/>
-              <rect class="ui-diagram__tag" x="456" y="148" width="28" height="12" rx="2"/>
-              <text class="ui-diagram__tag-text" x="470" y="157" text-anchor="middle">SVC</text>
+              <rect class="ui-diagram__tag" x="456" y="146" width="28" height="16" rx="2"/>
+              <text class="ui-diagram__tag-text" x="470" y="156" text-anchor="middle">SVC</text>
               <text class="ui-diagram__name" x="520" y="178" text-anchor="middle">주문 서비스</text>
               <text class="ui-diagram__sub" x="520" y="194" text-anchor="middle">orders :8080</text>
               <rect class="ui-diagram__node-mask" x="712" y="60" width="160" height="64" rx="6"/>
               <rect class="ui-diagram__node ui-diagram__node--store ui-diagram__node--focal" x="712" y="60" width="160" height="64" rx="6"/>
-              <rect class="ui-diagram__tag ui-diagram__tag--focal" x="720" y="68" width="36" height="12" rx="2"/>
-              <text class="ui-diagram__tag-text ui-diagram__tag-text--focal" x="738" y="77" text-anchor="middle">CACHE</text>
+              <rect class="ui-diagram__tag ui-diagram__tag--focal" x="720" y="66" width="44" height="16" rx="2"/>
+              <text class="ui-diagram__tag-text ui-diagram__tag-text--focal" x="742" y="76" text-anchor="middle">CACHE</text>
               <text class="ui-diagram__name" x="792" y="98" text-anchor="middle">캐시</text>
               <text class="ui-diagram__sub" x="792" y="114" text-anchor="middle">redis :6379</text>
               <rect class="ui-diagram__node-mask" x="712" y="220" width="160" height="64" rx="6"/>
               <rect class="ui-diagram__node ui-diagram__node--store" x="712" y="220" width="160" height="64" rx="6"/>
-              <rect class="ui-diagram__tag" x="720" y="228" width="20" height="12" rx="2"/>
-              <text class="ui-diagram__tag-text" x="730" y="237" text-anchor="middle">DB</text>
+              <rect class="ui-diagram__tag" x="720" y="226" width="24" height="16" rx="2"/>
+              <text class="ui-diagram__tag-text" x="732" y="236" text-anchor="middle">DB</text>
               <text class="ui-diagram__name" x="792" y="258" text-anchor="middle">데이터베이스</text>
               <text class="ui-diagram__sub" x="792" y="274" text-anchor="middle">postgres :5432</text>
               <line class="ui-diagram__edge ui-diagram__edge--focal" x1="24" y1="360" x2="48" y2="360"/>
@@ -160,44 +161,44 @@
               <text class="ui-diagram__label ui-diagram__label--link" x="706" y="221" text-anchor="middle">SMTP</text>
               <rect class="ui-diagram__node-mask" x="24" y="56" width="144" height="64" rx="6"/>
               <rect class="ui-diagram__node" x="24" y="56" width="144" height="64" rx="6"/>
-              <rect class="ui-diagram__tag" x="32" y="64" width="28" height="12" rx="2"/>
-              <text class="ui-diagram__tag-text" x="46" y="73" text-anchor="middle">SVC</text>
+              <rect class="ui-diagram__tag" x="32" y="62" width="28" height="16" rx="2"/>
+              <text class="ui-diagram__tag-text" x="46" y="72" text-anchor="middle">SVC</text>
               <text class="ui-diagram__name" x="96" y="94" text-anchor="middle">주문 서비스</text>
               <text class="ui-diagram__sub" x="96" y="110" text-anchor="middle">orders :8080</text>
               <rect class="ui-diagram__node-mask" x="512" y="56" width="144" height="64" rx="6"/>
               <rect class="ui-diagram__node" x="512" y="56" width="144" height="64" rx="6"/>
-              <rect class="ui-diagram__tag" x="520" y="64" width="28" height="12" rx="2"/>
-              <text class="ui-diagram__tag-text" x="534" y="73" text-anchor="middle">SVC</text>
+              <rect class="ui-diagram__tag" x="520" y="62" width="28" height="16" rx="2"/>
+              <text class="ui-diagram__tag-text" x="534" y="72" text-anchor="middle">SVC</text>
               <text class="ui-diagram__name" x="584" y="94" text-anchor="middle">알림 서비스</text>
               <text class="ui-diagram__sub" x="584" y="110" text-anchor="middle">notify :8090</text>
               <rect class="ui-diagram__node-mask" x="756" y="56" width="144" height="64" rx="6"/>
               <rect class="ui-diagram__node ui-diagram__node--external" x="756" y="56" width="144" height="64" rx="6"/>
-              <rect class="ui-diagram__tag" x="764" y="64" width="28" height="12" rx="2"/>
-              <text class="ui-diagram__tag-text" x="778" y="73" text-anchor="middle">EXT</text>
+              <rect class="ui-diagram__tag" x="764" y="62" width="28" height="16" rx="2"/>
+              <text class="ui-diagram__tag-text" x="778" y="72" text-anchor="middle">EXT</text>
               <text class="ui-diagram__name" x="828" y="94" text-anchor="middle">메일 서버</text>
               <text class="ui-diagram__sub" x="828" y="110" text-anchor="middle">smtp :587</text>
               <rect class="ui-diagram__node-mask" x="24" y="200" width="144" height="64" rx="6"/>
               <rect class="ui-diagram__node" x="24" y="200" width="144" height="64" rx="6"/>
-              <rect class="ui-diagram__tag" x="32" y="208" width="28" height="12" rx="2"/>
-              <text class="ui-diagram__tag-text" x="46" y="217" text-anchor="middle">SVC</text>
+              <rect class="ui-diagram__tag" x="32" y="206" width="28" height="16" rx="2"/>
+              <text class="ui-diagram__tag-text" x="46" y="216" text-anchor="middle">SVC</text>
               <text class="ui-diagram__name" x="96" y="238" text-anchor="middle">주문 서비스</text>
               <text class="ui-diagram__sub" x="96" y="254" text-anchor="middle">orders :8080</text>
               <rect class="ui-diagram__node-mask" x="512" y="200" width="144" height="64" rx="6"/>
               <rect class="ui-diagram__node" x="512" y="200" width="144" height="64" rx="6"/>
-              <rect class="ui-diagram__tag" x="520" y="208" width="28" height="12" rx="2"/>
-              <text class="ui-diagram__tag-text" x="534" y="217" text-anchor="middle">SVC</text>
+              <rect class="ui-diagram__tag" x="520" y="206" width="28" height="16" rx="2"/>
+              <text class="ui-diagram__tag-text" x="534" y="216" text-anchor="middle">SVC</text>
               <text class="ui-diagram__name" x="584" y="238" text-anchor="middle">알림 서비스</text>
               <text class="ui-diagram__sub" x="584" y="254" text-anchor="middle">notify :8090</text>
               <rect class="ui-diagram__node-mask" x="756" y="200" width="144" height="64" rx="6"/>
               <rect class="ui-diagram__node ui-diagram__node--external" x="756" y="200" width="144" height="64" rx="6"/>
-              <rect class="ui-diagram__tag" x="764" y="208" width="28" height="12" rx="2"/>
-              <text class="ui-diagram__tag-text" x="778" y="217" text-anchor="middle">EXT</text>
+              <rect class="ui-diagram__tag" x="764" y="206" width="28" height="16" rx="2"/>
+              <text class="ui-diagram__tag-text" x="778" y="216" text-anchor="middle">EXT</text>
               <text class="ui-diagram__name" x="828" y="238" text-anchor="middle">메일 서버</text>
               <text class="ui-diagram__sub" x="828" y="254" text-anchor="middle">smtp :587</text>
               <rect class="ui-diagram__node-mask" x="268" y="200" width="144" height="64" rx="6"/>
               <rect class="ui-diagram__node ui-diagram__node--store ui-diagram__node--focal" x="268" y="200" width="144" height="64" rx="6"/>
-              <rect class="ui-diagram__tag ui-diagram__tag--focal" x="276" y="208" width="36" height="12" rx="2"/>
-              <text class="ui-diagram__tag-text ui-diagram__tag-text--focal" x="294" y="217" text-anchor="middle">QUEUE</text>
+              <rect class="ui-diagram__tag ui-diagram__tag--focal" x="276" y="206" width="44" height="16" rx="2"/>
+              <text class="ui-diagram__tag-text ui-diagram__tag-text--focal" x="298" y="216" text-anchor="middle">QUEUE</text>
               <text class="ui-diagram__name" x="340" y="238" text-anchor="middle">메시지 큐</text>
               <text class="ui-diagram__sub" x="340" y="254" text-anchor="middle">rabbitmq :5672</text>
               <line class="ui-diagram__edge ui-diagram__edge--focal" x1="24" y1="316" x2="48" y2="316"/>
@@ -226,10 +227,10 @@ flowchart LR
   class Q focal
 </script>
 <script>
-window.addEventListener("load", function () {
-  var host = document.getElementById("pv-from-text");
-  var src = document.getElementById("pv-from-text-src").textContent;
-  Armatura.diagram.fromMermaid(src, { caption: "발행·구독으로 바뀐 연결이 이 그림의 요점이다. 메시지 큐 하나만 강조했다.", slug: "pv-text" }).then(function (fig) {
+window.addEventListener("load", () => {
+  const host = document.getElementById("pv-from-text");
+  const src = document.getElementById("pv-from-text-src").textContent;
+  Armatura.diagram.fromMermaid(src, { caption: "발행·구독으로 바뀐 연결이 이 그림의 요점이다. 메시지 큐 하나만 강조했다.", slug: "pv-text" }).then(fig => {
     if (fig) host.appendChild(fig); else host.textContent = "그리지 못했습니다(지원 밖이거나 ELK 를 불러오지 못함).";
   });
 });

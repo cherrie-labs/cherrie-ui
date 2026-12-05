@@ -16,7 +16,8 @@
 </div>
 ```
 
-- 속성: `data-value`, `data-min`, `data-max`, `data-format`(`iso`·`long`), `data-quick`(`today`·`tomorrow`·`yesterday`), `data-week-start`, `data-disable-weekends`.
+- 속성: `data-value`, `data-min`, `data-max`, `data-format`(`iso`·`long`), `data-quick`(`today`·`tomorrow`·`yesterday`), `data-week-start`, `data-disable-weekends`, `data-today`(「오늘」·빠른 고르기의 기준일을 고정. 기본은 `Armatura.config({ now })`·`<html data-ui-now>`, 그것도 없으면 기기 시계).
+- 범위를 벗어난 날짜의 오류 문장은 칸의 `setCustomValidity`에도 걸린다. `data-ui="field-validate"` 폼은 이 오류를 알아보고 제출을 막는다. 문장은 필드 묶음의 맨 끝(도움말 아래)에 붙는다.
 - 꺼짐·읽기 전용은 `input`의 `disabled`·`readonly`다.
 - 폼에는 숨은 입력이 `data-name`으로 `YYYY-MM-DD`를 보낸다. 보이는 칸에는 `name`이 붙지 않는다.
 

@@ -2,6 +2,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script src="../standalone.js"></script>
 <meta charset="utf-8">
 <title>Checkbox — preview</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -58,16 +59,16 @@
 </div>
 <script>
 document.getElementById('cb-mixed').indeterminate = true;
-(function () {
-  var all = document.getElementById('cb-all');
-  var kids = Array.prototype.slice.call(document.querySelectorAll('input[data-grp="c"]'));
+(() => {
+  const all = document.getElementById('cb-all');
+  const kids = Array.prototype.slice.call(document.querySelectorAll('input[data-grp="c"]'));
   function sync() {
-    var n = kids.filter(function (k) { return k.checked; }).length;
+    const n = kids.filter(k => k.checked).length;
     all.checked = n === kids.length;
     all.indeterminate = n > 0 && n < kids.length;
   }
-  all.addEventListener('change', function () { kids.forEach(function (k) { k.checked = all.checked; }); all.indeterminate = false; });
-  kids.forEach(function (k) { k.addEventListener('change', sync); });
+  all.addEventListener('change', () => { kids.forEach(k => { k.checked = all.checked; }); all.indeterminate = false; });
+  kids.forEach(k => { k.addEventListener('change', sync); });
   sync();
 })();
 </script>

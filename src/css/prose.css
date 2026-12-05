@@ -55,7 +55,7 @@
 .ui-prose hr { height: 0; border: 0; border-top: 1px solid var(--border); margin-block: var(--space-24); }
 
 /* 코드 — 인라인은 ui-code 모양, 블록은 CodeBlock 모양(감싸지 않은 pre 도 같은 얼굴) */
-.ui-prose :not(pre) > code { padding: 1px var(--space-4); border-radius: var(--radius-xs); background: var(--code-bg); color: var(--code-text); font: 400 12.5px/18px var(--font-mono); word-break: break-all; }
+.ui-prose :not(pre) > code { padding: 1px var(--space-4); border-radius: var(--radius-xs); background: var(--code-bg); color: var(--code-text); font: 400 12.5px/18px var(--font-mono); overflow-wrap: break-word; }
 .ui-prose pre:not(.ui-code-block *, .ui-mermaid *) {
   margin-block: 0; padding: var(--space-12) var(--space-16); overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-lg);
   background: var(--code-bg); color: var(--code-text); font: 400 12.5px/20px var(--font-mono); tab-size: 2;
@@ -80,7 +80,7 @@
 
 /* 그림 */
 .ui-prose img { display: block; max-width: 100%; height: auto; border-radius: var(--radius-lg); }
-.ui-prose figure:not(.ui-code-block, .ui-mermaid) { margin: 0; }
+/* 간격은 위의 흐름 규칙(> * + *)이 준다. 여기서 margin 을 0 으로 두면 그 간격이 지워진다 */
 .ui-prose figure:not(.ui-code-block, .ui-mermaid) > figcaption { margin-top: var(--space-8); font: 500 12px/16px var(--font-sans); color: var(--text-3); }
 
 /* 접는 상자 */
@@ -101,3 +101,13 @@
 
 /* 정화 거부 — 원문을 글자로 보인다 */
 .ui-prose--raw { white-space: pre-wrap; font: 400 12.5px/20px var(--font-mono); color: var(--text-2); }
+
+/* 작은 크기 — 서랍·패널·카드 안의 글. 제목이 그 서랍·절의 제목(16px 이하)보다 커지지 않는다 */
+.ui-prose--sm { font: 400 14px/22px var(--font-sans); }
+.ui-prose--sm > * + * { margin-top: var(--space-12); }
+.ui-prose--sm > :is(h1, h2, h3, h4) { margin-top: var(--space-24); }
+.ui-prose--sm > :is(h1, h2, h3, h4) + * { margin-top: var(--space-8); }
+.ui-prose--sm :is(h1, h2) { font: 600 15px/24px var(--font-display); letter-spacing: -0.01em; }
+.ui-prose--sm :is(h3, h4) { font: 600 14px/20px var(--font-sans); letter-spacing: 0; }
+.ui-prose--sm :not(pre) > code, .ui-prose--sm pre:not(.ui-code-block *, .ui-mermaid *) { font-size: 12px; }
+.ui-prose--sm table { font-size: 12.5px; }

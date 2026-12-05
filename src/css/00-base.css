@@ -1,3 +1,5 @@
+/* 위에 붙는 막대(TopNav)가 앵커로 이동한 제목을 가리지 않게 한다. 막대 높이는 --bar. AppShell 은 본문이 따로 스크롤하므로 막대가 본문 밖에 있어 해당 없다 */
+html:has(.ui-top-nav) { scroll-padding-top: var(--bar); }
 .ui-root, .ui-root * { box-sizing: border-box; }
 /* body 에 달면 브라우저 기본 여백(8px)을 지운다: 막대·선이 화면 끝까지 닿게 */
 body.ui-root { margin: 0; }
@@ -8,6 +10,13 @@ body.ui-root { margin: 0; }
   word-break: keep-all;
   -webkit-font-smoothing: antialiased;
 }
+
+/* hidden 속성은 부품이 display 를 정해 둔 곳에서도 늘 감춘다. 층 안의 !important 는 층 밖 제품 CSS 의 평범한 display 보다 앞서고,
+   until-found 는 브라우저 찾기에 열려야 하므로 뺀다 */
+.ui-root [hidden]:not([hidden="until-found"]), [class*="ui-"][hidden]:not([hidden="until-found"]) { display: none !important; }
+
+/* 긴 낱말·주소가 좁은 화면 밖으로 밀지 않게 한다. 한글은 낱말 단위(keep-all)를 지키다가 정 모자랄 때만 꺾는다 */
+.ui-root { overflow-wrap: break-word; }
 
 /* 화면 낭독기에만 읽히는 글자 */
 .ui-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

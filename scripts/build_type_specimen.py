@@ -25,7 +25,7 @@ def build():
             rows.append(
                 f'<div class="pv-row"><div class="pv-meta"><code class="pv-name">{st["name"]}</code>'
                 f'<span class="pv-spec">{html.escape(meta)}</span></div>'
-                f'<div class="pv-samples {st["name"]}" style="font-family: var(--font-{fam})">'
+                f'<div class="pv-samples ui-type-{st["name"]}" style="font-family: var(--font-{fam})">'
                 f'<p class="pv-ko">{KO}</p><p class="pv-sample">{html.escape(st.get("sample", ""))}</p>'
                 f'<p class="pv-latin">{LATIN}</p></div>'
                 f'<p class="pv-usage">{html.escape(st.get("usage", ""))}</p></div>')
@@ -34,6 +34,7 @@ def build():
 <!doctype html>
 <html lang="ko">
 <head>
+<script src="../standalone.js"></script>
 <meta charset="utf-8">
 <title>Typography — preview</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">

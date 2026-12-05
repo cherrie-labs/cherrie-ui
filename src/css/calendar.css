@@ -1,13 +1,21 @@
 /* Calendar */
+/* 달력은 놓인 칸을 채운다: 7열이 칸 폭을 고르게 나누고 날짜 칸 높이는 --_cell 로 고정이다.
+   팝오버(DateInput·DateRangeInput) 안이나 .ui-calendar--fixed 는 옛 크기(7 × --_cell = 280px)를 지킨다 */
 .ui-calendar {
   --_cell: var(--control-md);
-  display: inline-grid; gap: var(--space-8); max-width: 100%;
+  --_col: minmax(0, 1fr); --_gw: 100%; --_w2: minmax(0, 1fr);
+  display: grid; width: 100%; gap: var(--space-8); max-width: 100%;
   font: 400 14px/20px var(--font-sans); color: var(--text); font-variant-numeric: tabular-nums;
   user-select: none;
 }
+.ui-popover .ui-calendar, .ui-calendar--fixed {
+  --_col: calc(var(--_cell) * 7); --_gw: calc(var(--_cell) * 7); --_w2: calc(var(--_cell) * 14 + var(--space-24));
+  display: inline-grid; width: auto;
+}
 .ui-calendar__head {
-  position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: calc(var(--_cell) * 7);
+  position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: var(--_col);
   column-gap: var(--space-24); align-items: center; justify-items: center; min-height: var(--control-md);
+  max-width: 100%;
 }
 .ui-calendar__title { font-weight: 600; font-size: 15px; font-variant-numeric: tabular-nums; }
 .ui-calendar__title[hidden] { display: none; }
@@ -18,17 +26,17 @@
 .ui-calendar[data-months="2"][data-mode="years"] .ui-calendar__title { grid-column: 1 / span 2; }
 
 .ui-calendar__body { position: relative; min-height: calc(var(--control-sm) + var(--_cell) * 6); }
-.ui-calendar__panes { display: grid; grid-auto-flow: column; grid-auto-columns: calc(var(--_cell) * 7); column-gap: var(--space-24); }
+.ui-calendar__panes { display: grid; grid-auto-flow: column; grid-auto-columns: var(--_col); column-gap: var(--space-24); }
 .ui-calendar[data-months="2"][data-mode="months"] .ui-calendar__panes,
-.ui-calendar[data-months="2"][data-mode="years"] .ui-calendar__panes { grid-auto-columns: calc(var(--_cell) * 14 + var(--space-24)); }
-.ui-calendar__ghost { position: absolute; inset: 0; display: grid; grid-auto-flow: column; grid-auto-columns: calc(var(--_cell) * 7); column-gap: var(--space-24); pointer-events: none; }
+.ui-calendar[data-months="2"][data-mode="years"] .ui-calendar__panes { grid-auto-columns: var(--_w2); }
+.ui-calendar__ghost { position: absolute; inset: 0; display: grid; grid-auto-flow: column; grid-auto-columns: var(--_col); column-gap: var(--space-24); pointer-events: none; }
 
-.ui-calendar__grid { border-collapse: collapse; table-layout: fixed; width: calc(var(--_cell) * 7); }
+.ui-calendar__grid { border-collapse: collapse; table-layout: fixed; width: var(--_gw); }
 .ui-calendar__grid th {
   height: var(--control-sm); padding: 0; text-align: center;
   font: 500 12px/16px var(--font-sans); color: var(--text-3);
 }
-.ui-calendar__grid td { width: var(--_cell); height: var(--_cell); padding: 0; text-align: center; }
+.ui-calendar__grid td { height: var(--_cell); padding: 0; text-align: center; }
 .ui-calendar[data-months="2"] td[data-outside] { visibility: hidden; }
 
 .ui-calendar__day {
@@ -43,6 +51,15 @@
 td[data-outside] > .ui-calendar__day { color: var(--text-3); }
 .ui-calendar__day[aria-current="date"] { border-color: var(--accent); }
 td > .ui-calendar__day[aria-disabled="true"] { color: var(--text-disabled); cursor: not-allowed; }
+/* 날마다 표시(Armatura.calendar.mark): 개수만큼 점 1~3개. 정확한 수는 낭독 문구가 말한다 */
+td[data-mark] { --_mark: var(--accent); }
+td[data-mark][data-selected] { --_mark: var(--text-on-accent); }
+td[data-mark] > .ui-calendar__day::after {
+  content: ""; position: absolute; left: 50%; bottom: 4px; width: 4px; height: 4px; border-radius: 50%;
+  background: var(--_mark); translate: -50% 0;
+}
+td[data-mark="2"] > .ui-calendar__day::after { translate: calc(-50% - 3px) 0; box-shadow: 6px 0 0 var(--_mark); }
+td[data-mark="3"] > .ui-calendar__day::after { box-shadow: -6px 0 0 var(--_mark), 6px 0 0 var(--_mark); }
 .ui-calendar__day:focus-visible, .ui-calendar__pick:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; z-index: 1; }
 
 /* 선택 */

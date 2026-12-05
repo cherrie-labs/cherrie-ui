@@ -30,6 +30,8 @@
 - 제목은 `title` 스타일의 `h2`다. 건수는 `numeric`처럼 고정폭 숫자(`ui-section__count`), 보조 문장은 `text-3`다.
 - 표지 글자(`ui-section__eyebrow`)는 `overline` 스타일이고 선택이다.
 - `ui-section--divided`를 더하면 위에 `border` 구분선과 `space-24` 여백이 생긴다. 절 사이 간격은 부모의 `gap`(`space-32` 이상)으로 준다.
+- 절은 부모 폭(`minmax(0, 1fr)`)에 맞춘다. 긴 보조 문장이 있어도 좁은 화면에서 부모 밖으로 넘치지 않는다.
+- 절 안의 `ui-heading--3`은 14px로 내려가(`ui-heading--4`와 같다) 절 제목(15px)보다 커지지 않는다.
 
 ## 움직임
 

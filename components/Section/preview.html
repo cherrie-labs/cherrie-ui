@@ -2,6 +2,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script src="../standalone.js"></script>
 <title>Section — preview</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -56,11 +57,11 @@
   </section>
 </div>
 <script>
-  var n = 3;
-  document.getElementById('add').addEventListener('click', function () {
+  let n = 3;
+  document.getElementById('add').addEventListener('click', () => {
     n += 1;
-    var li = document.createElement('li');
-    li.innerHTML = '새 항목 ' + (n - 3) + '<span>10-' + (21 + n - 3) + '</span>';
+    const li = document.createElement('li');
+    li.innerHTML = `새 항목 ${n - 3}<span>10-${21 + n - 3}</span>`;
     document.getElementById('open-list').appendChild(li);
     document.getElementById('open-count').textContent = String(n);
   });

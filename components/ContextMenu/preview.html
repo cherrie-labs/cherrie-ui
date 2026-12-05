@@ -2,6 +2,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script src="../standalone.js"></script>
 <meta charset="utf-8">
 <title>ContextMenu — preview</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -47,13 +48,13 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
   <button type="button" class="ui-menu__item ui-menu__item--danger" role="menuitem" data-value="delete"><i class="ui-icon" data-icon="trash"></i><span class="ui-menu__text">삭제</span></button>
 </div>
 <script>
-document.querySelector('[data-ui~="context-menu"]').addEventListener("ui-context-menu:select", function (e) {
-  var out = document.getElementById("pv-out");
+document.querySelector('[data-ui~="context-menu"]').addEventListener("ui-context-menu:select", e => {
+  const out = document.getElementById("pv-out");
   out.textContent = "";
-  var b = document.createElement("b");
+  const b = document.createElement("b");
   b.textContent = e.detail.target.getAttribute("data-context-target") || "";
   out.appendChild(b);
-  out.appendChild(document.createTextNode(" · " + e.detail.item.textContent.trim()));
+  out.appendChild(document.createTextNode(` · ${e.detail.item.textContent.trim()}`));
 });
 </script>
 </body>

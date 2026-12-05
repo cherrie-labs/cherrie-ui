@@ -64,18 +64,18 @@ TEMPLATE = """/* Phosphor 아이콘(MIT, @phosphor-icons/core 2.1.1) — scripts
    <i class="ui-icon" data-icon="trash"></i> 를 실제 svg 로 바꾼다. 굵기는 data-weight="regular|bold|fill".
    이름(aria-label)이 있으면 role="img", 없으면 장식으로 aria-hidden 이다. */
 (function () {
-  var ICONS = __DATA__;
-  var NS = "http://www.w3.org/2000/svg";
+  const ICONS = __DATA__;
+  const NS = "http://www.w3.org/2000/svg";
 
   function icon(name, opts) {
-    opts = opts || {};
-    var set = ICONS[name];
-    if (!set) { console.warn("Armatura: 없는 아이콘 " + name); return null; }
-    var weight = set[opts.weight] ? opts.weight : "regular";
-    var svg = document.createElementNS(NS, "svg");
+    opts ??= {};
+    const set = ICONS[name];
+    if (!set) { console.warn(`Armatura: 없는 아이콘 ${name}`); return null; }
+    const weight = set[opts.weight] ? opts.weight : "regular";
+    const svg = document.createElementNS(NS, "svg");
     svg.setAttribute("viewBox", "0 0 256 256");
     svg.setAttribute("fill", "currentColor");
-    svg.setAttribute("class", "ui-icon" + (opts.className ? " " + opts.className : ""));
+    svg.setAttribute("class", `ui-icon${opts.className ? ` ${opts.className}` : ""}`);
     svg.setAttribute("data-icon", name);
     svg.setAttribute("data-weight", weight);
     svg.innerHTML = set[weight];
@@ -84,10 +84,10 @@ TEMPLATE = """/* Phosphor 아이콘(MIT, @phosphor-icons/core 2.1.1) — scripts
     return svg;
   }
 
-  Armatura.register("icon", function (el) {
+  Armatura.register("icon", el => {
     if (el.namespaceURI === NS) return;
-    var cls = (el.getAttribute("class") || "").split(/\\s+/).filter(function (c) { return c && c !== "ui-icon"; }).join(" ");
-    var svg = icon(el.getAttribute("data-icon"), {
+    const cls = (el.getAttribute("class") || "").split(/\\s+/).filter(c => c && c !== "ui-icon").join(" ");
+    const svg = icon(el.getAttribute("data-icon"), {
       weight: el.getAttribute("data-weight"),
       label: el.getAttribute("aria-label"),
       className: cls

@@ -26,7 +26,7 @@
 
 - 트리거는 `data-ui="menu"`와 `aria-controls`. `aria-haspopup`·`aria-expanded`는 스크립트가 맞춘다.
 - 키보드: 트리거에서 ↓·↑로 열고 첫·끝 항목으로 간다. 열린 뒤 ↑↓·Home·End로 옮기고, Esc는 닫고 트리거로 포커스를 돌린다. Tab은 닫는다.
-- 바깥을 누르면 닫힌다. 항목을 고르면 닫히고 트리거에서 `ui-menu:select`가 올라온다(`detail.item`, `detail.value`, `detail.checked`).
+- 바깥을 누르면 닫힌다. 항목을 고르면 닫히고 트리거에서 `ui-menu:select`가 올라온다(`detail.item`, `detail.value`, `detail.checked`). 닫힐 때 포커스는 트리거로 돌아가지만, 선택 처리기가 대화상자를 여는 등 포커스를 다른 곳으로 옮겼으면 되돌리지 않는다.
 - 화면 오른쪽에 넘치면 자동으로 오른쪽 정렬이 된다.
 - 명령형: `Armatura.menu.open(트리거)`, `Armatura.menu.close(트리거)`.
 

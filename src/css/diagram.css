@@ -28,10 +28,10 @@
 .ui-diagram__node--focal { fill: var(--accent-soft); stroke: var(--accent); } /* 초점: 한 그림에 1~2개 */
 .ui-diagram__tag { fill: none; stroke: var(--border-strong); stroke-width: .8; }
 .ui-diagram__tag--focal { stroke: var(--accent); }
-.ui-diagram__tag-text { font: 500 8px var(--font-mono); letter-spacing: .08em; fill: var(--text-2); }
+.ui-diagram__tag-text { font: 500 11px var(--font-mono); fill: var(--text-2); }
 .ui-diagram__tag-text--focal { fill: var(--accent-text); }
 .ui-diagram__name { font: 600 12px var(--font-sans); fill: var(--text); }
-.ui-diagram__sub { font: 400 9px var(--font-mono); fill: var(--text-2); }
+.ui-diagram__sub { font: 400 11px var(--font-mono); fill: var(--text-2); }
 
 /* 화살표 */
 .ui-diagram__edge { fill: none; stroke: var(--text-2); stroke-width: 1.2; stroke-linejoin: round; }
@@ -42,9 +42,9 @@
 .ui-diagram__head--focal { fill: var(--accent); }
 .ui-diagram__head--link { fill: var(--info); }
 
-/* 화살표 라벨: 라틴은 mono 대문자, 한글은 12px sans 500(대문자·자간 없음). 마스크가 선을 가린다 */
+/* 화살표 라벨: 라틴은 mono 12px 원문 그대로, 한글은 12px sans 500. 대문자·자간 없음. 마스크가 선을 가린다 */
 .ui-diagram__label-mask { fill: var(--_paper); }
-.ui-diagram__label { font: 400 8px var(--font-mono); letter-spacing: .06em; fill: var(--text-3); }
+.ui-diagram__label { font: 400 12px var(--font-mono); fill: var(--text-2); }
 .ui-diagram__label--ko { font: 500 12px var(--font-sans); letter-spacing: 0; fill: var(--text-2); }
 .ui-diagram__label--focal { fill: var(--accent-text); }
 .ui-diagram__label--link { fill: var(--info-text); }

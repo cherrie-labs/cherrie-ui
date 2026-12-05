@@ -28,8 +28,11 @@
 ## 행동
 
 - 폼에 `data-ui="field-validate"`를 달면 제출 때 `required` 칸을 검사한다. 브라우저 기본 말풍선은 끈다(`novalidate`).
-- 비었거나 형식이 틀린 칸에는 `aria-invalid="true"`, 오류 문장(`ui-field__error`, 없으면 칸 뒤에 만들고 `aria-describedby`로 잇는다), 흔들림이 걸리고 첫 칸으로 포커스가 간다. 문장을 바꾸려면 칸에 `data-error`를 단다. 빈 칸과 틀린 꼴에 다른 문장을 주려면 `data-error-missing`(비었을 때)과 `data-error-invalid`(꼴이 틀렸을 때)를 단다. 둘이 없으면 `data-error`를 쓴다. 필수가 아닌 칸도 값이 있으면 꼴(`type`, `pattern`, `min`, `max`, 길이)을 검사한다.
+- 비었거나 형식이 틀린 칸에는 `aria-invalid="true"`, 오류 문장(`ui-field__error`, 없으면 필드 묶음 `ui-field`의 맨 끝, 곧 도움말 아래에 만들고 `aria-describedby`로 잇는다. 묶음이 없으면 칸(체크박스는 `ui-check` 라벨) 바로 뒤), 흔들림이 걸리고 첫 칸으로 포커스가 간다. 문장을 바꾸려면 칸에 `data-error`를 단다. 빈 칸과 틀린 꼴에 다른 문장을 주려면 `data-error-missing`(비었을 때)과 `data-error-invalid`(꼴이 틀렸을 때)를 단다. 둘이 없으면 `data-error`를 쓴다. 필수가 아닌 칸도 값이 있으면 꼴(`type`, `pattern`, `min`, `max`, 길이)을 검사한다.
 - 고쳐 쓰면 오류가 걷힌다. 모두 통과하면 제출을 막지 않는다.
+- 검사는 `document`의 capture 단계에서 `submit`을 먼저 듣는다. 제품이 폼을 `innerHTML`로 넣고 `submit` 듣개를 먼저 달아도 검사가 앞선다. 틀린 칸이 있으면 `preventDefault`와 `stopImmediatePropagation`으로 멈추므로 **제품의 `submit` 처리기는 검사를 통과한 경우에만 불린다.** `formnovalidate` 단추로 낸 제출은 검사하지 않는다.
+- 폼에 결과 이벤트가 올라온다. 틀리면 `ui-field-validate:invalid`(`detail.fields`는 틀린 칸 배열), 맞으면 `ui-field-validate:valid`다. `valid`는 제품의 처리기보다 먼저 올라온다.
+- 다른 부품(`DateInput`의 범위 오류, `NumberInput`의 `data-min` 미만 등)이 칸에 `setCustomValidity`로 건 오류도 틀림으로 본다. 그 부품이 보인 문장을 그대로 쓰고, 제출은 막힌다. 제품이 직접 만든 칸의 서버 검증 오류도 `input.setCustomValidity("문장")`으로 걸면 같은 길로 보인다. 풀 때는 `setCustomValidity("")`다.
 - 다른 곳에서 흔들기만 하려면 `Armatura.motion.replay(el, "ui-shake")`.
 
 ## 움직임
