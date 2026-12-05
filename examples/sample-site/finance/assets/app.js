@@ -85,10 +85,9 @@
     const slot = document.querySelector('[data-shell="members"]');
     if (!slot) return;
     const names = data.household.members;
-    slot.innerHTML = `<span class="ui-avatar-stack" role="group" aria-label="가구원 ${names.length}명: ${esc(names.join(", "))}">${names.map((n, i) => {
-  const src = photo(i);
-  return `<span class="ui-avatar ui-avatar--sm" aria-hidden="true">${src ? `<img src="${esc(src)}" alt="">` : esc(n.charAt(0))}</span>`;
-}).join("")}</span>`;
+    /* 상단 막대에는 지금 쓰는 사람(첫 가구원) 아바타 하나만 둔다. 사진 아바타와 글자 아바타를 겹쳐 두면 두 사람이 아니라 깨진 아바타처럼 읽힌다. */
+    const src = photo(0);
+    slot.innerHTML = `<span class="ui-avatar ui-avatar--sm" role="img" aria-label="${esc(names[0])}, 가구원 ${names.length}명: ${esc(names.join(", "))}">${src ? `<img src="${esc(src)}" alt="">` : esc(names[0].charAt(0))}</span>`;
   }
 
   function sidebarCounts(m) {

@@ -82,7 +82,7 @@ App.boot((data, view) => {
       box.innerHTML = App.emptyState({ compact: true, icon: "calendar-blank", title: `${App.day(state.date)}은 모든 시간이 찼습니다`, text: "달력에서 다른 날을 골라 주세요." });
       renderSummary(); return;
     }
-    box.innerHTML = `<fieldset class="ui-selectable-card-group"><legend>${App.day(state.date)} 시간대</legend>${list.map(s => {
+    box.innerHTML = `<fieldset class="ui-selectable-card-group app-slots"><legend>${App.day(state.date)} 시간대</legend>${list.map(s => {
   const off = s.left < need();
   const desc = s.left === 0 ? "모두 찼습니다" : off ? `남은 자리가 ${s.left}개라 ${need()}명은 예약할 수 없습니다` : s.nextDay ? `자정을 넘겨 다음 날 ${s.end}에 끝납니다` : App.minutes(s.minutes);
   return `<label class="ui-selectable-card"><input class="ui-selectable-card__input" type="radio" name="slot" value="${s.time}"${s.time === state.time ? " checked" : ""}${off ? " disabled" : ""}><span class="ui-selectable-card__body"><span class="ui-selectable-card__head">${App.hours(s)} ${App.seats(s.left)}</span><span class="ui-selectable-card__desc">${desc}</span></span><span class="ui-selectable-card__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></label>`;

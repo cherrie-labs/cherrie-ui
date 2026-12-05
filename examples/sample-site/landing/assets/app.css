@@ -21,6 +21,7 @@
   .app-shot__screen { display: grid; gap: var(--space-16); padding: var(--space-24); background: var(--surface-sunken); border-radius: var(--radius-xl); min-width: 0; }
   .app-shot--hero .app-shot__screen { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: end; padding: var(--space-32); }
   .app-hero__foot { align-items: center; justify-content: space-between; }
+  .app-shot__screen--bare { padding: 0; background: none; border-radius: 0; }
   .app-sms { align-content: start; }
   @media (max-width: 767px) {
     .app-shot__screen, .app-shot--hero .app-shot__screen { grid-template-columns: minmax(0, 1fr); padding: var(--space-16); }
@@ -59,4 +60,8 @@
   /* 가입 쪽 */
   .app-signup { padding-block: var(--space-40) var(--space-64); }
   .app-signup__nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-8); }
+  /* 첫 단계처럼 「이전」이 감춰져도 「다음」은 오른쪽 끝에 둔다 */
+  .app-signup__nav > [type="submit"] { margin-inline-start: auto; }
+  /* 요금제 카드 설명: 항목마다 한 줄. 「·」로 이어 두면 줄바꿈 자리에 따라 「·」가 줄 첫머리에 온다 */
+  .app-plan-points > span { display: block; }
 }

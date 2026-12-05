@@ -23,11 +23,17 @@
   .app-toc__link[aria-current="true"] { border-left-color: var(--accent); color: var(--accent-text); font-weight: 600; }
 
   /* 위 막대의 버전 고르기와 검색 단추 */
-  .app-version { display: flex; align-items: center; gap: var(--space-8); }
+  /* 버전 묶음은 검색 단추와 다른 일이라 묶음 사이를 16px(막대 동작 간격 4px + 12px) 띄운다 */
+  .app-version { display: flex; align-items: center; gap: var(--space-8); margin-inline-start: var(--space-12); }
   .app-search { gap: var(--space-8); }
 
   /* 본문 안 함수 머리: 이름과 배지를 한 줄에, 좁으면 줄을 바꾼다 */
   .app-sig { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); }
+
+  /* 이전·다음 쪽: 있는 카드만 그린다. 「다음」은 하나만 있어도 오른쪽 칸에, 글자는 오른쪽 정렬(블로그 「다음 글 →」과 같은 표기) */
+  .app-pager__next { text-align: end; }
+  .app-pager__next .ui-card__head { justify-content: flex-end; }
+  @media (min-width: 768px) { .app-pager__next { grid-column: 2; } }
 
   /* 변경 기록의 변경 줄 */
   .app-changes { display: grid; gap: var(--space-8); margin: var(--space-8) 0 0; padding: 0; list-style: none; }

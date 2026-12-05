@@ -22,12 +22,21 @@
     return `<span class="ui-badge${tone ? ` ui-badge--${tone}` : ""}"><span class="ui-badge__dot"></span>${A().esc(state)}</span>`;
   }
 
+  /* 주문 상품: 넓은 화면은 표, 좁은 화면(767px 아래)은 행마다 [이름 / 수량·금액·상태] 목록. CSS 가 둘 중 하나만 보인다. */
+  function itemsList(o) {
+    const esc = A().esc, won = A().won;
+    return `<ul class="ui-list ui-list--divided app-lines" aria-label="주문 상품">${o.lines.map(l => {
+        const sub = [l.option !== "기본" ? l.option : "", l.engraving ? `각인 「${l.engraving}」` : ""].filter(Boolean).join(" · ");
+        return `<li><div class="ui-list__row"><span class="ui-list__leading">${A().thumb({ id: l.productId, name: l.name }, { eager: true })}</span><span class="ui-list__body"><span class="ui-list__title">${esc(l.name)}</span>${sub ? `<span class="ui-list__description">${esc(sub)}</span>` : ""}<span class="ui-list__description app-line__meta"><span>${l.qty}개</span><span>${won(l.total)}</span>${lineBadge(l.state)}</span></span></div></li>`;
+      }).join("")}</ul>`;
+  }
+
   function itemsTable(o) {
     const esc = A().esc, won = A().won;
-    return `<div class="ui-table-wrap"><table class="ui-table ui-table--compact"><caption class="ui-sr-only">주문 상품</caption><thead><tr><th scope="col">상품</th><th scope="col" class="ui-table__num">수량</th><th scope="col" class="ui-table__num">금액</th><th scope="col">상태</th></tr></thead><tbody>${o.lines.map(l => {
+    return `${itemsList(o)}<div class="ui-table-wrap app-lines-table"><table class="ui-table ui-table--compact"><caption class="ui-sr-only">주문 상품</caption><thead><tr><th scope="col">상품</th><th scope="col" class="ui-table__num">수량</th><th scope="col" class="ui-table__num">금액</th><th scope="col">상태</th></tr></thead><tbody>${o.lines.map(l => {
         const sub = [l.option !== "기본" ? l.option : "", l.engraving ? `각인 「${l.engraving}」` : ""].filter(Boolean).join(" · ");
         const name = `<span class="ui-table__primary">${esc(l.name)}</span>${sub ? `<span class="ui-table__sub">${esc(sub)}</span>` : ""}`;
-        return `<tr><td><div class="app-product">${A().thumb({ id: l.productId, name: l.name })}<span class="app-product__text">${name}</span></div></td><td class="ui-table__num">${l.qty}</td><td class="ui-table__num">${won(l.total)}</td><td>${lineBadge(l.state)}</td></tr>`;
+        return `<tr><td><div class="app-product">${A().thumb({ id: l.productId, name: l.name }, { eager: true })}<span class="app-product__text">${name}</span></div></td><td class="ui-table__num">${l.qty}</td><td class="ui-table__num">${won(l.total)}</td><td>${lineBadge(l.state)}</td></tr>`;
       }).join("")}</tbody></table></div>`;
   }
 

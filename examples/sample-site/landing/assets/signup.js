@@ -25,7 +25,7 @@ App.ready(() => {
     const b = billing();
     $("s-plan").innerHTML = `<legend>쓸 요금제</legend>${plans.map(p => {
   const pr = App.price(p, b);
-  return `<label class="ui-selectable-card"><input class="ui-selectable-card__input" type="radio" name="plan" value="${p.id}"${p.id === chosen ? " checked" : ""}><span class="ui-selectable-card__body"><span class="ui-selectable-card__head">${esc(p.name)}${p.recommended ? ' <span class="ui-badge ui-badge--accent">추천</span>' : ""}</span><span class="ui-selectable-card__price">${pr.main}${pr.per ? `<small>${pr.per}</small>` : ""}</span><span class="ui-selectable-card__desc">${esc(p.points.slice(0, 2).join(" · "))}</span></span>${MARK}</label>`;
+  return `<label class="ui-selectable-card"><input class="ui-selectable-card__input" type="radio" name="plan" value="${p.id}"${p.id === chosen ? " checked" : ""}><span class="ui-selectable-card__body"><span class="ui-selectable-card__head">${esc(p.name)}${p.recommended ? ' <span class="ui-badge ui-badge--accent">추천</span>' : ""}</span><span class="ui-selectable-card__price">${pr.main}${pr.per ? `<small>${pr.per}</small>` : ""}</span><span class="ui-selectable-card__desc app-plan-points">${p.points.slice(0, 2).map(x => `<span>${esc(x)}</span>`).join("")}</span></span>${MARK}</label>`;
 }).join("")}`;
     charge();
   }
@@ -111,7 +111,8 @@ App.ready(() => {
     step = i;
     panels.forEach(p => { p.hidden = Number(p.getAttribute("data-panel")) !== i; });
     Armatura.stepper.set(stepper, i);
-    prev.disabled = i === 0;
+    /* 첫 단계에는 돌아갈 곳이 없어 「이전」을 꺼 두지 않고 감춘다 */
+    prev.hidden = i === 0;
     next.textContent = i === 3 ? "가입하기" : "다음";
     Armatura.formLayout.hideSummary(form);
     if (i === 1) sendCode();

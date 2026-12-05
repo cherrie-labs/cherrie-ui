@@ -99,7 +99,7 @@ App.ready(() => {
     if (v === false) return '<span aria-hidden="true">—</span><span class="ui-sr-only">없음</span>';
     return esc(v);
   }
-  $("compare").innerHTML = `<table class="ui-table"><caption class="ui-sr-only">요금제별 기능 비교</caption><thead><tr><th scope="col" class="ui-table__sticky">기능</th>${plans.map(p => `<th scope="col">${esc(p.name)}</th>`).join("")}</tr></thead>${P.compare.map(g => `<tbody><tr><th scope="colgroup" colspan="${plans.length + 1}" class="ui-table__sticky">${esc(g.group)}</th></tr>${g.rows.map(r => `<tr><th scope="row" class="ui-table__sticky">${esc(r.label)}</th>${plans.map(p => `<td>${cell(r.value(p))}</td>`).join("")}</tr>`).join("")}</tbody>`).join("")}</table>`;
+  $("compare").innerHTML = `<table class="ui-table"><caption class="ui-sr-only">요금제별 기능 비교</caption><thead><tr><th scope="col" class="ui-table__sticky">기능</th>${plans.map(p => `<th scope="col">${esc(p.name)}</th>`).join("")}</tr></thead>${P.compare.map(g => `<tbody><tr><th scope="colgroup" colspan="${plans.length + 1}" class="ui-table__sticky">${esc(g.group)}</th></tr>${g.rows.map(r => `<tr><th scope="row" class="ui-table__sticky">${esc(r.label)}</th>${plans.map(p => `<td class="ui-table__nowrap">${cell(r.value(p))}</td>`).join("")}</tr>`).join("")}</tbody>`).join("")}</table>`;
 
   /* ── 도입 문의 ── */
   const form = $("contact-form"), submit = $("c-submit"), fail = $("c-fail");

@@ -32,7 +32,10 @@
 
   /* 글 쪽: 넓은 폭에서 목차를 오른쪽에 붙이고, 좁은 폭에서는 본문 위에 둔다 */
   .app-post-head { max-width: var(--prose-max); }
-  .app-post-cover { max-width: calc(var(--prose-max) * 1.25); }
+  /* 대표 사진은 제목·본문과 같은 폭(prose-max 640px)에서 끝난다. 800px 은 본문 폭도 목차를 포함한 폭도 아니었다. */
+  .app-post-cover { max-width: var(--prose-max); }
+  /* 「다음 글 →」 카드는 오른쪽 정렬(문서 사이트 「다음 쪽 →」과 같은 표기) */
+  .app-pager-next { text-align: end; }
   @media (min-width: 768px) {
     .app-toc { order: 2; position: sticky; top: calc(var(--bar) + var(--space-24)); }
   }

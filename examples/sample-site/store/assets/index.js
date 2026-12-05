@@ -40,7 +40,10 @@ App.boot((data, view) => {
     const badges = App.stateBadge(p.state) + (p.saleRate ? `<span class="ui-badge ui-badge--accent">겨울 할인 ${F.percent(p.saleRate)}</span>` : "");
     const o = p.options.filter(x => x.sale === p.minPrice)[0] || p.options[0];
     const price = `${o.sale < o.price ? `<del class="app-price__was">${won(o.price)}</del>` : ""}<span class="app-price__now">${won(o.sale)}</span>${p.minPrice !== p.maxPrice ? '<span class="app-price__from">부터</span>' : ""}`;
-    return `<a class="ui-card ui-card--interactive app-product" href="product.html?id=${p.id}">${App.photo(p, { decorative: true })}${badges ? `<div class="app-product__badges">${badges}</div>` : ""}<h2 class="ui-card__title app-product__name">${esc(p.name)}</h2><p class="ui-text ui-text--sm ui-text--muted ui-text--clamp-2">${esc(p.desc)}</p><p class="app-price">${price}</p></a>`;
+    /* 배지는 사진 위 왼쪽 위에 얹는다. 배지 줄을 사진 아래에 두면 배지가 있는 카드만 제목이 내려가 같은 줄 카드끼리 제목 기준선이 어긋난다.
+       설명은 첫 문장만 두고 넘치면 CSS(ui-text--clamp-2)가 줄인다. 마침표 뒤에서 잘리면 「입니다.…」로 점이 네 개처럼 보여서다. */
+    const lead = p.desc.split(/(?<=[.!?])\s+/)[0];
+    return `<a class="ui-card ui-card--interactive app-product" href="product.html?id=${p.id}"><div class="app-product__media">${App.photo(p, { decorative: true })}${badges ? `<div class="app-product__badges">${badges}</div>` : ""}</div><h2 class="ui-card__title app-product__name">${esc(p.name)}</h2><p class="ui-text ui-text--sm ui-text--muted ui-text--clamp-2">${esc(lead)}</p><p class="app-price">${price}</p></a>`;
   }
 
   function render() {

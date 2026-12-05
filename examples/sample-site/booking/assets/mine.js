@@ -45,7 +45,7 @@ App.boot((data, view) => {
 
   function item(m, extra, actions) {
     const l = m.item;
-    return `<article class="ui-card" aria-labelledby="h-${m.rid}"><div class="app-booking">${App.photo(l.photo, l.name, "1-1")}<div class="ui-stack ui-stack--8"><div class="ui-cluster ui-cluster--8">${extra}</div><h3 class="ui-card__title" id="h-${m.rid}"><a class="ui-link" href="detail.html?id=${l.id}&date=${m.date}">${esc(l.name)}</a></h3><p class="ui-text ui-text--tabular">${App.span(m.slot)} · ${m.people}명 · ${App.won(m.amount.total)}</p><p class="ui-text ui-text--sm ui-text--muted">${esc(l.place)} · 예약 번호 ${m.rid}</p>${actions ? `<div class="ui-cluster ui-cluster--8">${actions}</div>` : ""}</div></div></article>`;
+    return `<article class="ui-card" aria-labelledby="h-${m.rid}"><div class="app-booking">${App.photo(l.photo, l.name, "1-1")}<div class="ui-stack ui-stack--8"><h3 class="ui-card__title" id="h-${m.rid}"><a class="ui-link" href="detail.html?id=${l.id}&date=${m.date}">${esc(l.name)}</a></h3><p class="ui-text ui-text--tabular">${App.span(m.slot)} · ${m.people}명</p><p class="ui-text ui-text--sm ui-text--muted">${esc(l.place)} · 예약 번호 ${m.rid}</p></div><div class="app-booking__aside">${extra ? `<div class="ui-cluster ui-cluster--8">${extra}</div>` : ""}<p class="ui-text ui-text--strong ui-text--tabular">${App.won(m.amount.total)}</p>${actions ? `<div class="ui-cluster ui-cluster--8">${actions}</div>` : ""}</div></div></article>`;
   }
 
   function upcomingPanel(up) {

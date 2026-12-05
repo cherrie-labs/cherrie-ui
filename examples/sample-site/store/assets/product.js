@@ -27,7 +27,7 @@ App.boot((data, view) => {
     return "바로 출고";
   }
 
-  const optionsHtml = showOptions ? `<fieldset class="ui-selectable-card-group"><legend>옵션</legend>${p.options.map(o => `<label class="ui-selectable-card"><input class="ui-selectable-card__input" type="radio" name="sku" value="${o.sku}"${o === pick ? " checked" : ""}${o.stock === 0 ? " disabled" : ""}><span class="ui-selectable-card__body"><span class="ui-selectable-card__head">${esc(o.label)}</span><span class="ui-selectable-card__price">${won(o.sale)}</span><span class="ui-selectable-card__desc">${esc(stockText(o))}</span></span>${MARK}</label>`).join("")}</fieldset>` : "";
+  const optionsHtml = showOptions ? `<fieldset class="ui-selectable-card-group app-options"><legend>옵션</legend>${p.options.map(o => `<label class="ui-selectable-card"><input class="ui-selectable-card__input" type="radio" name="sku" value="${o.sku}"${o === pick ? " checked" : ""}${o.stock === 0 ? " disabled" : ""}><span class="ui-selectable-card__body"><span class="ui-selectable-card__head">${esc(o.label)}</span><span class="ui-selectable-card__price">${won(o.sale)}</span><span class="ui-selectable-card__desc">${esc(stockText(o))}</span></span>${MARK}</label>`).join("")}</fieldset>` : "";
 
   const engraveHtml = p.engrave ? `<div class="ui-field"><label class="ui-field__label" for="engrave">새길 글자</label><input class="ui-input" id="engrave" type="text" maxlength="${p.engrave}" autocomplete="off" placeholder="예: 우리 집 첫 머그" aria-describedby="engrave-help engrave-count"><div class="ui-field__help" id="engrave-help">한글·영문·숫자와 띄어쓰기로 ${p.engrave}자까지 새깁니다. 받은 글자 그대로 새기니 맞춤법을 한 번 더 봐 주세요.</div><div class="ui-field__count" id="engrave-count">0 / ${p.engrave}</div></div>` : "";
 
@@ -42,17 +42,23 @@ App.boot((data, view) => {
 
   view.innerHTML = `<div class="ui-stack ui-stack--24"><nav class="ui-breadcrumb" aria-label="경로"><ol class="ui-breadcrumb__list"><li class="ui-breadcrumb__item"><a class="ui-breadcrumb__link" href="index.html">전체 상품</a><span class="ui-breadcrumb__sep" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span></li>${cat ? `<li class="ui-breadcrumb__item"><a class="ui-breadcrumb__link" href="index.html?cat=${cat.key}">${esc(cat.label)}</a><span class="ui-breadcrumb__sep" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span></li>` : ""}<li class="ui-breadcrumb__item"><span class="ui-breadcrumb__current" aria-current="page">${esc(p.name)}</span></li></ol></nav><div class="ui-grid ui-grid--12 ui-grid--gap-32 ui-grid--top"><section class="ui-grid__span-7 app-gallery" aria-label="상품 사진"><div id="main-photo">${App.photo(p)}</div><div class="app-thumbs" role="group" aria-label="사진 고르기">${VIEWS.map((v, i) => `<button type="button" class="app-thumb" data-view="${v.key}" aria-pressed="${i === 0}" aria-label="사진 ${i + 1}: ${v.label}">${App.photo(p, { decorative: true, small: true, cls: `app-view-${v.key}` })}</button>`).join("")}</div></section><div class="ui-grid__span-5 app-buy"><div class="ui-stack ui-stack--12">${App.stateBadge(p.state) || p.saleRate ? `<div class="app-product__badges">${App.stateBadge(p.state)}${p.saleRate ? `<span class="ui-badge ui-badge--accent">겨울 할인 ${F.percent(p.saleRate)}</span>` : ""}</div>` : ""}<h1 class="ui-heading ui-heading--1">${esc(p.name)}</h1><p class="ui-heading ui-heading--2" id="price"></p><p class="ui-text ui-text--lg ui-text--muted">${esc(p.desc)}</p></div><form class="ui-stack ui-stack--24" id="buy" novalidate><div class="ui-stack ui-stack--24" id="buy-fields">${optionsHtml}${engraveHtml}${wrapHtml}${soldOut ? "" : `<div class="ui-field"><label class="ui-field__label" for="qty">수량</label><div class="ui-number-input" data-ui="number-input" data-min="1" data-max="${maxQty(pick)}" data-step="1" data-unit="개" id="qty-box"><input class="ui-number-input__input" id="qty" type="text" value="1" aria-describedby="qty-help"></div><div class="ui-field__help" id="qty-help"></div></div>`}<div class="app-total-line"><span class="ui-text ui-text--muted">합계</span><span class="ui-heading ui-heading--2 app-price" id="sum" aria-live="polite"></span></div></div>${soldOut
           ? '<div class="ui-alert ui-alert--warning" role="status"><i class="ui-icon" data-icon="warning"></i><div class="ui-alert__body"><div class="ui-alert__title">모든 옵션이 품절입니다</div><div class="ui-alert__text">다시 굽는 날을 정하면 이 쪽에 적습니다.</div></div></div>' +
-            '<div class="app-buy__actions"><button type="button" class="ui-btn ui-btn--primary ui-btn--lg" disabled>품절</button></div>'
-          : '<div class="app-buy__actions"><button type="submit" class="ui-btn ui-btn--primary ui-btn--lg" data-act="cart">장바구니에 담기</button><button type="submit" class="ui-btn ui-btn--secondary ui-btn--lg" data-act="buy">바로 주문하기</button></div>' +
+            '<div class="app-buy__actions" data-sticky-bottom><button type="button" class="ui-btn ui-btn--primary ui-btn--lg" disabled>품절</button></div>'
+          : '<div class="app-buy__actions" data-sticky-bottom><button type="submit" class="ui-btn ui-btn--primary ui-btn--lg" data-act="cart">장바구니에 담기</button><button type="submit" class="ui-btn ui-btn--secondary ui-btn--lg" data-act="buy">바로 주문하기</button></div>' +
             /* 휴대폰 폭에서는 옵션·수량 칸(#buy-fields)이 이 시트로 옮겨 온다 */
             '<div class="ui-bottom-sheet" id="buy-sheet" data-ui="bottom-sheet" data-snap="full" hidden>' +
               '<section class="ui-bottom-sheet__panel" aria-labelledby="buy-sheet-t">' +
                 '<button type="button" class="ui-bottom-sheet__grabber" aria-label="시트 높이 바꾸기"></button>' +
                 '<div class="ui-bottom-sheet__head"><h2 class="ui-bottom-sheet__title" id="buy-sheet-t">옵션과 수량 고르기</h2>' +
                   '<button type="button" class="ui-bottom-sheet__close" aria-label="닫기" data-ui-close><i class="ui-icon" data-icon="x"></i></button></div>' +
-                '<div class="ui-bottom-sheet__body ui-stack ui-stack--24" id="buy-sheet-body">' +
-                  '<button type="submit" class="ui-btn ui-btn--primary ui-btn--lg app-sheet-go" id="buy-sheet-go"></button></div>' +
+                '<div class="ui-bottom-sheet__body ui-stack ui-stack--24" id="buy-sheet-body"></div>' +
+                /* 주 동작은 패널 바닥(__foot)에 둔다. 본문만 스크롤하고 단추는 늘 보인다 */
+                '<div class="ui-bottom-sheet__foot"><button type="submit" class="ui-btn ui-btn--primary ui-btn--lg app-sheet-go" id="buy-sheet-go"></button></div>' +
               "</section></div>"}</form><section class="ui-section" aria-labelledby="ship-t"><div class="ui-section__header"><div class="ui-section__heading"><h2 class="ui-section__title" id="ship-t">배송 안내</h2></div></div>${shipHtml}</section></div></div><section class="ui-section ui-section--divided" aria-labelledby="detail-t"><div class="ui-section__header"><div class="ui-section__heading"><h2 class="ui-section__title" id="detail-t">자세한 정보</h2></div></div>${accordion}</section></div>`;
+
+  /* 위 내비게이션·휴대폰 메뉴에서 이 상품의 분류(예: 식기)를 지금 자리로 표시한다. shell.js 는 데이터보다 먼저 돌아 분류를 모른다. */
+  if (cat) document.querySelectorAll(".ui-top-nav__link, .ui-mobile-menu__link").forEach(a => {
+    if ((a.getAttribute("href") || "").split("&")[0] === `index.html?cat=${cat.key}`) a.setAttribute("aria-current", "page");
+  });
 
   function meta(k, v) { return `<div class="ui-metadata__item"><dt>${k}</dt><dd>${v}</dd></div>`; }
   function acc(key, title, body, open) {
@@ -129,11 +135,14 @@ App.boot((data, view) => {
   /* 휴대폰 폭: 옵션·수량 칸을 시트 안으로 옮기고, 쪽의 두 단추는 시트를 여는 단추가 된다. 넓은 폭: 쪽 안에서 고른다 */
   function layout() {
     if (!sheet) return;
-    const go = document.getElementById("buy-sheet-go");
+    const total = view.querySelector(".app-total-line"), go = document.getElementById("buy-sheet-go");
     if (narrow.matches) {
-      document.getElementById("buy-sheet-body").insertBefore(fields, go);
+      /* 합계는 단추와 함께 시트 바닥에 고정한다. 옵션을 내려 보는 동안에도 합계가 보인다 */
+      document.getElementById("buy-sheet-body").appendChild(fields);
+      go.parentNode.insertBefore(total, go);
     } else {
       Armatura.bottomSheet.close(sheet);
+      fields.appendChild(total);
       form.insertBefore(fields, form.querySelector(".app-buy__actions"));
     }
     actBtns.forEach(b => { b.type = narrow.matches ? "button" : "submit"; });

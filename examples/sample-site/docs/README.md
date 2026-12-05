@@ -88,3 +88,5 @@ Armatura 컴포넌트로 짠 개발 문서 사이트 네 쪽이다. 문서 사�
 | 변경 기록의 겹친 아바타(`ui-avatar--sm`) | 겹침 때문에 머리글자 반쪽이 앞 아바타에 가린다 | `ui-avatar-stack`의 겹침이 크기와 상관없이 `margin-left: -8px`로 고정이라, 24px 아바타에서는 1/3이 가린다 |
 | 문서 트리(TreeList) 항목 | 항목이 링크가 아니다. 새 탭에서 열기·주소 복사가 안 되고, 「쪽으로 간다」는 것은 샘플이 `ui-tree:select`를 받아 `location`을 바꿔 한다. 같은 쪽의 `#절`을 고르면 브라우저가 포커스를 문서로 돌려, 키보드로 이어서 옮기려면 샘플이 포커스를 항목에 되돌려야 했다 | TreeList의 항목은 `li[role=treeitem]`과 `span` 라벨이라 `<a>`를 둘 자리가 없다. 사이트 탐색용(이동하는 항목)으로 쓰기 위한 링크 항목 마크업이 README에 없다 |
 | 문서 트리의 긴 이름 | `scheduleRecurringReminderWithTimezoneAwareness`가 「scheduleRecurrin / gReminderWithTi / mezoneAwarene / ss」처럼 낱말 중간에서 네 줄로 꺾인다. 사이드바 폭은 지켜지나 읽기 어렵다 | `.ui-tree__label { overflow-wrap: anywhere }`가 모든 라벨에 걸려 말줄임 대신 글자 단위로 꺾는다. 파일 이름처럼 끊을 곳 없는 긴 이름에 쓸 말줄임 변형이 없다 |
+
+고친 기록(2026-12-06, 샘플 화면 검토): 앞·뒤 쪽 이동 카드에서 빈 칸을 그리지 않고, 「다음 쪽」 카드를 오른쪽에 붙였다. 버전 칸과 검색 단추 사이를 띄웠다. 767px 아래에서는 검색 단추를 아이콘 단추로 바꾼다.

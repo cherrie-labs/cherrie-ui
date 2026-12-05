@@ -19,6 +19,24 @@
   .app-product { display: flex; align-items: center; gap: var(--space-12); min-width: 0; }
   .app-product__text { display: grid; min-width: 0; }
 
+  /* 상태 거르기 태그 앞의 색 점: 표의 상태 Badge 와 같은 색으로 상태를 알아보게 한다 */
+  .app-tone-dot { width: var(--space-6); height: var(--space-6); flex: none; border-radius: var(--radius-full); background: var(--text-3); }
+  .app-tone-dot--info { background: var(--info); }
+  .app-tone-dot--warning { background: var(--warning); }
+  .app-tone-dot--danger { background: var(--danger); }
+  .app-tone-dot--success { background: var(--success); }
+
+  /* 좁은 화면(767px 아래): 표의 상태를 첫 칸 둘째 줄로, 주문 일시는 상대 시간만, 서랍의 주문 상품은 목록으로 */
+  .app-narrow { display: none; }
+  .app-lines { display: none; }
+  .app-line__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-8); font-variant-numeric: tabular-nums; }
+  @media (max-width: 767px) {
+    .app-narrow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); margin-top: var(--space-4); }
+    .ui-table .app-wide, .app-wide-line { display: none; }
+    .app-lines { display: block; }
+    .app-lines-table { display: none; }
+  }
+
   /* 위험 구역 줄 */
   .app-danger { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-16);
     padding: var(--space-16); border: 1px solid var(--border); border-radius: var(--radius-lg); }

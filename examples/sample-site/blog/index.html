@@ -24,6 +24,7 @@
 </main>
 <footer class="app-footer" data-shell="foot"></footer>
 
+<script src="../shared/sample-link.js"></script>
 <script src="assets/shell.js"></script>
 <script src="../../../components/bundle.js"></script>
 <script src="../shared/lib/faker-ko-10.6.0.min.js"></script>
@@ -35,6 +36,13 @@
 <script>
 App.boot((data, view) => {
   const F = Armatura.format, esc = App.esc, P = App.params;
+  /* 낱말 끝 받침에 따라 조사를 고른다. 한글이 아니면 받침 없는 쪽(「를」·「로」) */
+  const finalConsonant = (word) => {
+    const code = word.charCodeAt(word.length - 1) - 0xac00;
+    return code >= 0 && code < 11172 ? code % 28 : 0;
+  };
+  const objectParticle = (word) => (finalConsonant(word) ? "을" : "를");
+  const meansParticle = (word) => (finalConsonant(word) && finalConsonant(word) !== 8 ? "으로" : "로");
   const PAGE_SIZE = 8;
   const state = { q: P.get("q") || "", tag: P.get("tag") || "", page: Math.max(1, parseInt(P.get("page"), 10) || 1) };
   const posts = data.posts;
@@ -92,7 +100,7 @@ App.boot((data, view) => {
     document.getElementById("t-list").textContent = state.q.trim() ? "검색 결과" : state.tag ? `「${state.tag}」 태그 글` : "최신 글";
     document.getElementById("count").textContent = F.number(list.length);
     const desc = [];
-    if (state.q.trim()) desc.push(`「${state.q.trim()}」로 찾았습니다`);
+    if (state.q.trim()) desc.push(`검색어 「${state.q.trim()}」${meansParticle(state.q.trim())} 찾았습니다`);
     if (state.tag && state.q.trim()) desc.push(`「${state.tag}」 태그 안에서`);
     if (!filtering()) desc.push(`대표 글을 뺀 ${F.number(list.length)}편을 새 글부터 놓았습니다`);
     document.getElementById("list-desc").textContent = desc.join(", ") + (desc.length ? "." : "");
@@ -102,8 +110,9 @@ App.boot((data, view) => {
 
     paintFeatured();
     if (!list.length) {
-      listEl.innerHTML = App.emptyState({ icon: "magnifying-glass", title: state.q.trim() ? `「${state.q.trim()}」에 맞는 글이 없습니다` : "이 태그의 글이 없습니다",
-        text: "제목·요약·태그에서 찾았습니다. 다른 낱말로 찾거나 태그 거르기를 풀어 보세요.",
+      listEl.innerHTML = App.emptyState({ icon: "magnifying-glass", title: state.q.trim() ? "검색어에 맞는 글이 없습니다" : "이 태그의 글이 없습니다",
+        /* 낫표로 시작하는 제목은 가운데 정렬에서 반 칸 밀려 보인다(글꼴에 halt 가 없다). 검색어는 본문에 둔다 */
+        text: state.q.trim() ? `제목·요약·태그에서 「${state.q.trim()}」${objectParticle(state.q.trim())} 찾지 못했습니다. 다른 낱말로 찾거나 태그 거르기를 풀어 보세요.` : "다른 태그를 고르거나 태그 거르기를 풀어 보세요.",
         action: '<button type="button" class="ui-btn ui-btn--secondary" id="clear2">검색어 지우기</button>' });
       document.getElementById("clear2").addEventListener("click", () => { state.q = ""; document.getElementById("q").value = ""; state.page = 1; sync(); document.getElementById("q").focus(); });
     } else {

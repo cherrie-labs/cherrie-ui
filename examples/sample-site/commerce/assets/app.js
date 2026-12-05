@@ -19,6 +19,12 @@
     const meta = window.SampleCatalog.STATUS[status] || { tone: "" };
     return `<span class="ui-badge${meta.tone ? ` ui-badge--${meta.tone}` : ""}"><span class="ui-badge__dot"></span>${esc(status)}</span>`;
   }
+  /* 상대 시간. Armatura.format.relative 는 7일이 넘으면 날짜(「11-20」)를 돌려줘, 날짜 줄 아래에 두면 같은 날짜가 두 번 찍힌다.
+     그래서 7일이 넘어도 「N일 전」으로 센다. */
+  function ago(ts, now) {
+    const days = Math.floor((now - ts) / 86400000);
+    return days > 7 ? `${days}일 전` : F().relative(ts, now);
+  }
   function metaItem(k, v) { return `<div class="ui-metadata__item"><dt>${esc(k)}</dt><dd>${v}</dd></div>`; }
   function emptyValue() { return '<span class="ui-metadata__empty" aria-label="없음">—</span>'; }
   function maskPhone(p) { return p.replace(/^(\d{3})-(\d{4})-(\d{4})$/, "$1-****-$3"); }
@@ -96,7 +102,8 @@
     return `<ol class="ui-timeline">${events.map((s, i) => `<li class="ui-timeline__item${s.tone ? ` ui-timeline__item--${s.tone}` : ""}"${i === 0 ? ' aria-current="step"' : ""}><span class="ui-timeline__dot"></span><div class="ui-timeline__body"><time class="ui-timeline__time" datetime="${new Date(s.at).toISOString()}">${F().date(s.at)}</time><p class="ui-timeline__title">${esc(s.title)}</p>${s.desc ? `<p class="ui-timeline__desc">${esc(s.desc)}</p>` : ""}</div></li>`).join("")}</ol>`;
   }
 
-  /* 사진 자리. shared/images.js 가 있으면 상품 사진을, 없으면 빈 자리를 그린다. 이름 옆 장식이라 alt 는 비운다. 이름이 없는 자리에서는 opt.named 로 「이름 사진」을 쓴다. */
+  /* 사진 자리. shared/images.js 가 있으면 상품 사진을, 없으면 빈 자리를 그린다. 이름 옆 장식이라 alt 는 비운다. 이름이 없는 자리에서는 opt.named 로 「이름 사진」을 쓴다.
+     서랍처럼 열 때 바로 보이는 몇 장은 opt.eager 로 지연 로딩을 끈다(숨은 채 그려진 서랍 안 사진은 열린 뒤에야 받기 시작해 잠깐 빈칸으로 보인다). */
   function productPhoto(id) {
     const v = window.SampleImages?.products?.[id];
     return v && typeof v === "object" && v.src ? v : null;
@@ -104,12 +111,12 @@
   function thumb(product, opt = {}) {
     const v = productPhoto(product.id);
     const label = opt.named ? ` role="img" aria-label="${esc(product.name)} 사진"` : ' aria-hidden="true"';
-    if (v) return `<span class="ui-aspect ui-aspect--1-1 app-thumb"><img src="${esc(v.src)}" alt="${opt.named ? esc(`${product.name} 사진`) : ""}" loading="lazy" width="96" height="96"></span>`;
+    if (v) return `<span class="ui-aspect ui-aspect--1-1 app-thumb"><img src="${esc(v.src)}" alt="${opt.named ? esc(`${product.name} 사진`) : ""}" loading="${opt.eager ? "eager" : "lazy"}" width="96" height="96"></span>`;
     return `<span class="ui-aspect ui-aspect--1-1 app-thumb"${label}><span class="ui-aspect__placeholder"><i class="ui-icon" data-icon="image"></i></span></span>`;
   }
 
   window.App = {
-    scenario, params, esc, won, badge, metaItem, emptyValue,
+    scenario, params, esc, won, badge, ago, metaItem, emptyValue,
     maskPhone, address, emptyState, timeline, boot,
     withScenario, keepScenario, thumb
   };

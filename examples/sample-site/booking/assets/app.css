@@ -24,7 +24,20 @@
   .app-step { display: grid; gap: var(--space-24); }
 
   /* 내 예약: 사진 칸과 글 칸 */
-  .app-booking { display: grid; grid-template-columns: calc(var(--space-48) * 2) minmax(0, 1fr); gap: var(--space-16); align-items: start; }
+  /* 내 예약 카드: 사진 | 이름·시간·장소 | 상태·금액·단추(오른쪽 끝). 넓은 화면에서 카드 폭을 다 쓴다.
+     767px 아래에서는 오른쪽 묶음이 글 칸 아래로 내려간다. */
+  .app-booking { display: grid; grid-template-columns: calc(var(--space-48) * 2) minmax(0, 1fr) auto; gap: var(--space-16); align-items: start; }
+  .app-booking__aside { display: grid; gap: var(--space-8); justify-items: end; text-align: end; }
+  .app-booking__aside > .ui-cluster { justify-content: flex-end; }
+  .app-booking__aside > p { margin: 0; }
+  @media (max-width: 767px) {
+    .app-booking { grid-template-columns: calc(var(--space-48) * 2) minmax(0, 1fr); }
+    .app-booking__aside { grid-column: 2; justify-items: start; text-align: start; }
+    .app-booking__aside > .ui-cluster { justify-content: flex-start; }
+  }
+
+  /* 상세: 시간대 카드는 한 줄에 하나씩(셋을 2열에 두면 셋째가 혼자 남는다) */
+  .app-slots { grid-template-columns: minmax(0, 1fr); }
 
   /* 바닥 글 */
   .app-foot { border-top: 1px solid var(--border); padding-block: var(--space-24); }

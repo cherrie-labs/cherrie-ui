@@ -76,3 +76,5 @@ faker(`../shared/lib/faker-ko-10.6.0.min.js`)는 이름과 시각에만 쓴다. 
 | 코드 블록 속 한글 주석 | 「운영 배포만 골라」처럼 낱말 사이가 넓다 | 고정폭 글꼴(IBM Plex Mono)에 한글이 없어 대체 글꼴로 그려지고 공백만 고정폭 너비로 남는다(커머스 샘플에서 본 문제와 같다) |
 | 코드 블록 | 언어 이름은 나오지만 문법 색이 없다 | highlight.js를 불러오지 않았다(file://에서 외부 스크립트 없이 열려고). 결함이 아니라 이 샘플의 선택이다 |
 | `post.html?id=sourdough-90days` 「첫 빵은 납작했다」 절의 인용(Blockquote) | 인용 글이 회색 상자(안쪽 여백·둥근 모서리)에 담겨 따옴표 기호 옆에 떠 있고, 출처 줄이 상자 밑에서 8px 더 떨어진다. Blockquote README가 그리는 「기호 + 들여 쓴 글 + 출처 줄」이 아니다 | `.ui-prose blockquote`(`padding`·`background: surface-sunken`·`border-radius`)가 `figure.ui-blockquote` 안의 `blockquote.ui-blockquote__body`에도 걸리고, `.ui-prose figure > figcaption { margin-top: 8px }`가 출처 줄에 겹쳐 걸린다. Blockquote 쪽은 이 둘을 막는 규칙이 없다 |
+
+고친 기록(2026-12-06, 샘플 화면 검토): 글 표지 사진 폭을 본문 폭(`--prose-max`)에 맞췄다. 「다음 글」 카드를 오른쪽 정렬했다. 글 쪽에서도 「글」이 지금 자리로 보인다. 머리에 「샘플 모음」 링크를 두고 메뉴 바닥 단추는 뺐다.

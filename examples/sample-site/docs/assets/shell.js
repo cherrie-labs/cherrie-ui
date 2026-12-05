@@ -84,6 +84,12 @@
   document.querySelector('[data-shell="top"]').outerHTML =
     `<header class="ui-top-nav ui-top-nav--full" data-ui="top-nav"><div class="ui-top-nav__inner"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-top-nav__toggle" data-ui-open="nav" aria-label="문서 목차 열기" aria-haspopup="dialog">${icon("list")}</button><a class="ui-top-nav__brand" href="index.html">잇다</a><nav class="ui-top-nav__links" aria-label="주요 메뉴">${LINKS.map(l => `<a class="ui-top-nav__link" href="${l.href}"${l.on ? ' aria-current="page"' : ""}>${l.label}</a>`).join("")}</nav><div class="ui-top-nav__actions"><button type="button" class="ui-btn ui-btn--secondary ui-btn--sm app-search" data-ui-open="search" aria-label="문서 검색 (${isMac ? "⌘K" : "Ctrl+K"})">${icon("magnifying-glass")}<span class="app-search__text">문서 검색</span>${combo}</button>${versionSelect("version")}</div></div></header>`;
 
+  /* 좁은 폭(767px 아래)에서는 검색 단추가 글자 없이 아이콘만 남아, 정사각형 아이콘 단추(ui-btn--icon)로 바꾼다 */
+  const narrowTop = window.matchMedia("(max-width: 767px)");
+  function fitSearch() { document.querySelectorAll(".app-search").forEach(b => { b.classList.toggle("ui-btn--icon", narrowTop.matches); }); }
+  narrowTop.addEventListener("change", fitSearch);
+  fitSearch();
+
   document.querySelector('[data-shell="side"]').innerHTML =
     `<nav class="ui-sidebar" data-ui="sidebar" aria-label="문서 목차">${tree("tree")}</nav>`;
 

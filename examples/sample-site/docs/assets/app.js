@@ -109,10 +109,13 @@
     const slot = document.getElementById("pager");
     const i = S.PAGES.map(p => p.page).indexOf(SH.page);
     const prev = S.PAGES[i - 1], next = S.PAGES[i + 1];
+    /* 없는 쪽은 빈 칸을 그리지 않는다. 표기는 블로그와 같다: 「← 이전 쪽」, 「다음 쪽 →」(오른쪽 정렬) */
     function card(p, dir) {
-      if (!p) return "<div></div>";
-      return `<a class="ui-card ui-card--interactive app-pager__${dir}" href="${p.href}"><div class="ui-card__head"><div><div class="ui-card__meta">${dir === "prev" ? "이전 쪽" : "다음 쪽"}</div><h2 class="ui-card__title">${esc(p.title)}</h2></div></div></a>`;
+      if (!p) return "";
+      const label = dir === "prev" ? `<i class="ui-icon" data-icon="arrow-left" aria-hidden="true"></i> 이전 쪽` : `다음 쪽 <i class="ui-icon" data-icon="arrow-right" aria-hidden="true"></i>`;
+      return `<a class="ui-card ui-card--interactive app-pager__${dir}" href="${p.href}"><div class="ui-card__head"><div><div class="ui-card__meta">${label}</div><h2 class="ui-card__title">${esc(p.title)}</h2></div></div></a>`;
     }
+    if (!prev && !next) { slot.innerHTML = ""; return; }
     slot.innerHTML = `<nav class="ui-grid ui-grid--2 ui-grid--gap-16 app-pager" aria-label="이전 쪽과 다음 쪽">${card(prev, "prev")}${card(next, "next")}</nav>`;
   }
 

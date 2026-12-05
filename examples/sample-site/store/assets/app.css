@@ -26,7 +26,10 @@
   .app-filters .ui-field { min-width: calc(var(--space-64) * 2.5); }
   .app-products { --_min: calc(var(--space-64) * 2.5); }
   .app-product { display: flex; flex-direction: column; gap: var(--space-12); height: 100%; text-decoration: none; color: inherit; }
-  .app-product__badges { display: flex; flex-wrap: wrap; gap: var(--space-6); min-height: var(--space-20); }
+  .app-product__badges { display: flex; flex-wrap: wrap; gap: var(--space-6); }
+  /* 목록 카드: 배지를 사진 왼쪽 위에 얹어, 배지 유무와 상관없이 제목 기준선이 맞는다 */
+  .app-product__media { position: relative; }
+  .app-product__media > .app-product__badges { position: absolute; inset: var(--space-8) var(--space-8) auto var(--space-8); }
   .app-product__name { margin: 0; }
   .app-product .app-price { margin-top: auto; }
 
@@ -41,7 +44,17 @@
   .app-buy { display: grid; gap: var(--space-24); align-content: start; }
   .app-buy__actions { display: flex; flex-wrap: wrap; gap: var(--space-8); }
   .app-buy__actions .ui-btn { flex: 1 1 calc(var(--space-64) * 2.5); }
-  .app-sheet-go { position: sticky; bottom: 0; }
+  /* 옵션 카드: 셋이 2열에 들어가 하나가 혼자 남지 않게 한 줄에 하나씩 */
+  .app-options { grid-template-columns: minmax(0, 1fr); }
+  /* 휴대폰 폭: 구매 단추 줄을 화면 아래에 고정한다. data-sticky-bottom 이 있어 알림(Toast)이 이 줄 위로 뜬다.
+     줄 높이 = 단추(control-lg) + 위아래 12px = 토스트가 기본으로 비키는 높이(--sticky-bottom-h 기본값). */
+  @media (max-width: 767.98px) {
+    .app-buy__actions { position: fixed; inset: auto 0 0 0; z-index: var(--z-sticky); flex-wrap: nowrap; padding: var(--space-12) var(--space-16) calc(var(--space-12) + env(safe-area-inset-bottom, 0px)); background: var(--surface); border-top: 1px solid var(--border); }
+    .app-buy__actions .ui-btn { flex: 1 1 0; min-width: 0; }
+    [data-page="product"] .app-main { padding-bottom: calc(var(--control-lg) + var(--space-24) + var(--space-64)); }
+  }
+  @media (min-width: 768px) { :root { --sticky-bottom-h: 0px; } }
+  .app-sheet-go { width: 100%; }
   .app-total-line { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-12); }
 
   /* 장바구니 줄 */

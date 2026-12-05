@@ -92,7 +92,7 @@
   }
   /* 담당자: 아바타 + 이름. 없으면 「담당자 없음」 */
   function who(m) {
-    return `<span class="app-who">${avatar(m, "sm", true)}<span class="app-who__name">${m ? esc(m.name) : '<span class="ui-text ui-text--muted">담당자 없음</span>'}</span></span>`;
+    return `<span class="app-who">${avatar(m, "sm", true)}<span class="app-who__name"${m ? ` title="${esc(m.name)}"` : ""}>${m ? esc(m.name) : '<span class="ui-text ui-text--muted">담당자 없음</span>'}</span></span>`;
   }
   function labels(list, max) {
     if (!list.length) return "";
@@ -119,14 +119,16 @@
     if (iss.due === today) return "today";
     return "";
   }
-  function due(iss, today) {
+  /* form "short": 보드 카드처럼 좁은 자리. 지난 마감은 날짜 없이 「2일 지남」만, 날짜는 aria-label 로 남긴다. */
+  function due(iss, today, form) {
     if (!iss.due) return '<span class="ui-text ui-text--muted">없음</span>';
     const st = dueState(iss, today);
     if (st === "overdue") {
       const days = Math.round((Date.parse(today) - Date.parse(iss.due)) / 86400000);
+      if (form === "short") return `<span class="ui-badge ui-badge--warning" title="마감 ${dayLabel(iss.due)}"><i class="ui-icon" data-icon="warning"></i>${days}일 지남<span class="ui-sr-only">, 마감 ${dayLabel(iss.due)}</span></span>`;
       return `<span class="ui-badge ui-badge--warning"><i class="ui-icon" data-icon="warning"></i>${dayLabel(iss.due)} · ${days}일 지남</span>`;
     }
-    if (st === "today") return '<span class="ui-badge ui-badge--info"><span class="ui-badge__dot"></span>오늘 마감</span>';
+    if (st === "today") return `<span class="ui-badge ui-badge--info"><span class="ui-badge__dot"></span>${form === "short" ? "오늘" : "오늘 마감"}</span>`;
     return `<span class="app-num">${dayLabel(iss.due)}</span>`;
   }
 
@@ -184,6 +186,7 @@
     /* 읽지 않음: 마감 지남은 상태 알림이라 세지 않고, 하루 안에 온 것만 센다 */
     function isNew(n) { return !n.meta && data.NOW - n.at < data.helpers.DAY; }
     function unread() { const r = readSet(); return items.filter(n => isNew(n) && !r.includes(idOf(n))); }
+    /* 시간은 본문 밖 오른쪽 메타(__meta)다. 넓으면 제목 첫 줄 옆, 목록이 좁으면(360px 미만) List 가 본문 아래로 내린다 */
     function row(n) {
       const fresh = isNew(n) && !readSet().includes(idOf(n));
       return `<li><a class="ui-list__row" href="${withParams(`issues.html?open=${n.key}`)}"><span class="ui-list__leading"><i class="ui-icon" data-icon="${n.icon}"></i></span><span class="ui-list__body"><span class="ui-list__title">${n.key} ${esc(n.text)}</span><span class="ui-list__description">${esc(n.title)}</span></span><span class="ui-list__meta">${fresh ? '<span class="ui-sr-only">읽지 않음. </span>' : ""}${n.meta || F().relative(n.at, data.NOW)}</span></a></li>`;
