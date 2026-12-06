@@ -7,7 +7,8 @@
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
   .pv-device { height: calc(100vh - 2 * var(--space-16)); min-height: 480px; border: 1px solid var(--border-strong); border-radius: var(--radius-lg); overflow: hidden; }
-  .pv-panel { max-width: var(--prose-max); }
+  /* 설정 패널은 쪽 틀(ui-page)이다. 폼·목록·위험 구역이 모두 글 끝선(measure)에서 멈춘다 */
+  .pv-panel { max-width: var(--measure); }
   .pv-danger { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-16); padding: var(--space-16); border: 1px solid var(--danger); border-radius: var(--radius-lg); }
   .pv-danger p { margin: 0; }
   .pv-confirm { display: grid; gap: var(--space-12); }
@@ -33,7 +34,7 @@
     </header>
     <main class="ui-app-shell__main" id="st-main" tabindex="-1">
 
-      <div class="pv-panel" data-panel-for="profile">
+      <div class="ui-page pv-panel" data-panel-for="profile">
         <form class="ui-form-layout" id="st-form" data-ui="field-validate" novalidate>
           <fieldset class="ui-form-layout__group">
             <legend class="ui-form-layout__legend">프로필</legend>
@@ -64,7 +65,7 @@
         </form>
       </div>
 
-      <div class="pv-panel" data-panel-for="notify" hidden>
+      <div class="ui-page pv-panel" data-panel-for="notify" hidden>
         <section class="ui-section" aria-labelledby="st-n-t">
           <div class="ui-section__header"><div class="ui-section__heading">
             <div class="ui-section__titleline"><h2 class="ui-section__title" id="st-n-t">알림</h2></div>
@@ -78,7 +79,7 @@
         </section>
       </div>
 
-      <div class="pv-panel" data-panel-for="account" hidden>
+      <div class="ui-page pv-panel" data-panel-for="account" hidden>
         <section class="ui-section" aria-labelledby="st-a-t">
           <div class="ui-section__header"><div class="ui-section__heading">
             <div class="ui-section__titleline"><h2 class="ui-section__title" id="st-a-t">위험 구역</h2></div>

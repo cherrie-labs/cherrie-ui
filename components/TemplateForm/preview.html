@@ -7,22 +7,20 @@
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
   .pv-device { height: calc(100vh - 2 * var(--space-16)); min-height: 480px; border: 1px solid var(--border-strong); border-radius: var(--radius-lg); overflow: auto; background: var(--bg); }
-  .pv-page { display: grid; gap: var(--space-24); padding-block: var(--space-24) 0; }
 </style></head>
 <body class="ui-root">
 <div class="pv-device">
-<div class="ui-container ui-container--prose">
-<div class="pv-page">
+<main class="ui-page">
+  <header class="ui-page-header">
   <nav class="ui-breadcrumb" aria-label="경로">
     <ol class="ui-breadcrumb__list">
       <li class="ui-breadcrumb__item"><a class="ui-breadcrumb__link" href="#">프로젝트</a><span class="ui-breadcrumb__sep" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span></li>
       <li class="ui-breadcrumb__item"><span class="ui-breadcrumb__current" aria-current="page">새 프로젝트</span></li>
     </ol>
   </nav>
-  <div class="ui-heading-group">
-    <h1 class="ui-heading ui-heading--1">새 프로젝트 만들기</h1>
-    <p class="ui-heading__desc">별표가 없는 칸은 나중에 채워도 됩니다.</p>
-  </div>
+  <div class="ui-page-header__row"><h1 class="ui-page-header__title">새 프로젝트 만들기</h1></div>
+  <p class="ui-page-header__desc">별표가 없는 칸은 나중에 채워도 됩니다.</p>
+  </header>
 
   <form class="ui-form-layout" id="fm" data-ui="form-layout" novalidate>
     <div class="ui-alert ui-alert--danger ui-form-layout__summary" role="alert" tabindex="-1" hidden>
@@ -69,7 +67,7 @@
           <input class="ui-input" id="fm-mail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com" required>
         </div>
       </div>
-      <div class="ui-field">
+      <div class="ui-field ui-field--medium">
         <label class="ui-field__label" for="fm-tel">연락처 <span class="ui-field__opt">(선택)</span></label>
         <input class="ui-input" id="fm-tel" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="fm-tel-help">
         <div class="ui-field__help" id="fm-tel-help">급한 일이 생겼을 때만 사용합니다.</div>
@@ -94,8 +92,7 @@
       <button type="submit" class="ui-btn ui-btn--primary" id="fm-submit">프로젝트 만들기</button>
     </div>
   </form>
-</div>
-</div>
+</main>
 </div>
 
 <script>

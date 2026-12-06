@@ -7,7 +7,7 @@
 
 ## 쓰는 컴포넌트
 
-`AppShell` · `SidebarNav` · `Grid`(자동 열) · `EmptyState` · `Section` · `Progress` · `Checkbox`(설명 달린 형) · `List` · `Link` · `Toast`.
+`AppShell` · `Page`(쪽 틀) · `SidebarNav` · `Grid`(자동 열) · `EmptyState` · `Section` · `Progress` · `Checkbox`(설명 달린 형) · `List` · `Link` · `Toast`.
 
 ## 행동
 
@@ -17,7 +17,7 @@
 
 ## 반응형
 
-- 본문 안의 `ui-grid--auto`(`--_min: 320px`)가 본문 폭에 맞춰 두 열 또는 한 열이 된다. 화면 폭이 아니라 본문 폭 기준이라 사이드바가 있어도 맞다.
+- 본문은 쪽 틀(`ui-page`)이라 덩어리 사이가 `gap-section`이다. 그 안의 `ui-grid--auto`(`--_min: 320px`, 열 사이 `gap-section`)가 본문 폭에 맞춰 두 열 또는 한 열이 된다. 화면 폭이 아니라 본문 폭 기준이라 사이드바가 있어도 맞다.
 - 한 열이 되면 빈 상태가 위, 체크리스트가 아래다. 주 동작이 먼저 보인다.
 
 ## 바꿔 쓸 때 지킬 것

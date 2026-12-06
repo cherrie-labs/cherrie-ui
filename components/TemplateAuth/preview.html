@@ -5,27 +5,27 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-  body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-center { min-height: calc(100vh - 2 * var(--space-16)); display: grid; place-items: center; align-content: center; gap: var(--space-16); }
+  body { margin: 0; background: var(--bg); }
+  /* 쪽 틀(ui-page)이 여백과 덩어리 사이를 준다. 이 화면만 가운데 축 하나에 놓는다 */
+  .pv-center { min-height: 100vh; place-items: center; align-content: center; }
   .pv-card { width: min(100%, 400px); padding: var(--space-24); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); }
   .pv-form { display: grid; gap: var(--space-16); }
   .pv-brand { margin: 0; font: 600 16px/24px var(--font-display); letter-spacing: -0.01em; color: var(--text); }
-  .pv-title { display: grid; gap: var(--space-4); }
   .pv-label-row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-8); }
   .pv-social { display: grid; gap: var(--space-8); }
   .pv-foot { margin: 0; text-align: center; }
   .pv-cap { margin: 0; font: 500 12px/16px var(--font-sans); color: var(--text-3); text-align: center; }
 </style></head>
 <body class="ui-root">
-<div class="pv-center">
+<main class="ui-page pv-center">
   <p class="pv-cap">시연 — 비밀번호를 armatura 로 넣으면 로그인됩니다. 다른 값은 오류가 납니다.</p>
-  <main class="pv-card">
+  <div class="pv-card">
     <div class="pv-form">
       <p class="pv-brand">서비스 이름</p>
-      <div class="pv-title">
-        <h1 class="ui-heading ui-heading--1">로그인</h1>
-        <p class="ui-heading__desc">계정에 로그인해 작업을 이어 가세요.</p>
-      </div>
+      <header class="ui-page-header">
+        <div class="ui-page-header__row"><h1 class="ui-page-header__title">로그인</h1></div>
+        <p class="ui-page-header__desc">계정에 로그인해 작업을 이어 가세요.</p>
+      </header>
 
       <div class="ui-alert ui-alert--danger" role="alert" id="au-alert" hidden>
         <i class="ui-icon" data-icon="warning-circle"></i>
@@ -61,8 +61,8 @@
       </div>
       <p class="ui-text ui-text--muted pv-foot">계정이 없으신가요? <a class="ui-link" href="#">회원가입</a></p>
     </div>
-  </main>
-</div>
+  </div>
+</main>
 
 <script>
 (() => {
