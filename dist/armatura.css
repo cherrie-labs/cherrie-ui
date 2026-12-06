@@ -4118,6 +4118,12 @@ svg.ui-stat__spark path { fill: none; stroke: var(--key); stroke-width: 1.5; str
     > .ui-table > * > tr > :is(th, td):first-child:not(.ui-table__select) { padding-left: var(--page-gutter); }
   .ui-table-wrap:not(:is(.ui-card, .ui-dialog, .ui-drawer, .ui-bottom-sheet, .ui-popover, .ui-app-shell__detail, [data-bleed="off"]) *, [data-bleed="off"], .ui-table-wrap--stack)
     > .ui-table > * > tr > :is(th, td):last-child:not(.ui-table__select) { padding-right: var(--page-gutter); }
+  /* 첫 칸이 선택 칸이면 40px 칸 가운데의 체크 상자(18px, 왼쪽 11px)가 쪽 여백선에 오도록 칸을 (쪽 여백 − 11px)만큼 넓힌다 */
+  .ui-table-wrap:not(:is(.ui-card, .ui-dialog, .ui-drawer, .ui-bottom-sheet, .ui-popover, .ui-app-shell__detail, [data-bleed="off"]) *, [data-bleed="off"], .ui-table-wrap--stack)
+    > .ui-table > * > tr > .ui-table__select:first-child {
+    --_select-shift: calc(var(--page-gutter) - 11px);
+    width: calc(40px + var(--_select-shift)); min-width: calc(40px + var(--_select-shift)); max-width: calc(40px + var(--_select-shift)); padding-left: var(--_select-shift);
+  }
 }
 
 /* ── tabs.css ── */
