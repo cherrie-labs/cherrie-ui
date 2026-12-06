@@ -15,8 +15,8 @@ python3 examples/sample-site/system/build.py
 | `index.html` 개요 | Armatura가 무엇인지와 지금 개수, 원칙 세 절의 요약(원칙 쪽으로 가는 행), 쓰는 법 네 단계, 샘플 모음으로 가는 단추 | Heading, List, CodeBlock, Section(구분선), Button |
 | `principles.html` 원칙 | 저장소 README의 「내용 원칙」「조립 원칙」「사람이 짠 화면처럼」(위계와 강조·묶음과 배치·장식과 기호·내용·취향) 전문 | Heading, Section(구분선), Link, Text |
 | `tokens.html` 토큰 | 색 112개(쓰임별 표, 밝음·어두움 두 열, 별칭과 실제 값, 대비가 가장 낮은 쌍), 원시 팔레트, 글꼴과 글자 스타일, 간격 막대, 모서리, 두 테마의 그림자, 크기(control·bar 막대 옆에 실제 단추·입력 칸), 움직임 재생, 겹침 순서, 폭 기준. 행마다 `id="token-<이름>"`(글자 스타일은 `token-type-<이름>`)이 있어 검색이 그 행으로 온다 | Heading, Section, Table, Link, Button, TextField, Icon, Text, Grid, Cluster |
-| `components.html` 컴포넌트 | 분류별 카드(화면 견본은 뺐다). 썸네일, 이름, README 첫 문단, 샘플에서 쓴 곳 수. 검색, 분류 거르기, 「샘플에서 아직 쓰지 않은 것만」 | TextField, Tag(필터 칩), Section, Grid, Card, AspectRatio, EmptyState |
-| `component.html?name=<이름>` 상세 | 경로, 미리보기(iframe, 위 막대에서 고른 테마로 열고 내용 높이에 맞춤), README 본문(코드 블록은 글 폭 안에서 줄바꿈), 샘플 사이트에서 쓴 곳(사이트·쪽 링크) | Breadcrumb, Heading, Tag, Markdown, CodeBlock, List, EmptyState, Grid, Button, Icon |
+| `components.html` 컴포넌트 | 분류별 썸네일 카드 격자(화면 견본은 뺐다, 1200px에서 세 줄). 썸네일은 위 막대에서 고른 테마의 판, 이름, README 첫 문단, 샘플에서 쓴 곳 수. 이름·설명 거르기, 분류 칩, 「샘플에서 아직 쓰지 않은 것만」, 결과 없음 상태 | TextField, Tag(필터 칩), Section, Grid, Card(compact), AspectRatio, EmptyState |
+| `component.html?name=<이름>` 상세 | 모든 부품이 같은 차례의 표준 절을 쓴다(아래 「컴포넌트 상세의 표준 절」). 원천이 없는 절은 그리지 않는다 | Breadcrumb, Heading, Tag, Example, DoDont, Table, Kbd, CodeBlock, CopyButton, List, Card, AspectRatio, Accordion, EmptyState, Grid, Icon |
 
 탐색에는 아직 없는 쪽의 자리도 있다. `build.py`의 `NAV`가 파일 이름을 정해 두고, 파일이 없으면 `exists: false`로 적어 화면이 거른다. 파일을 만들고 `build.py`를 다시 돌리면 왼쪽 탐색·휴대폰 메뉴·검색·이전·다음에 함께 나타난다.
 
@@ -57,9 +57,29 @@ python3 examples/sample-site/system/build.py
 
 `app.js`는 이 밖에 불러오기(불러오는 중·오류·다시 시도)와 짧은 마크다운(`**굵게**`·`코드`·링크), 빈 상태 마크업을 맡는다. 본문을 나중에 다시 그리면 `SystemApp.frame.refresh()`로 목차를 다시 만든다. 쪽 전용 배치는 `assets/app.css`(`@layer product`)에 있고 값은 토큰에서만 가져온다.
 
-문서 쪽이 쓸 부품 셋을 이 작업에서 Armatura에 더했다. `Example`(예시 틀: 테마·폭 390 전환과 코드 펼치기·복사), `DoDont`(해야 할 것·하지 말 것 두 칸), `CopyButton`(이름 옆 복사 단추)이다. 지금 쪽들은 아직 이 셋을 쓰지 않는다. 컴포넌트 상세와 기초 쪽을 고칠 때 쓴다. `Example`에 `data-theme-value`를 주지 않으면 위 막대에서 고른 테마를 따라가고, 예시 막대에서 테마를 고른 뒤에는 그 값에 머문다.
+문서 쪽이 쓸 부품 셋은 `Example`(예시 틀: 테마·폭 390 전환과 코드 펼치기·복사), `DoDont`(해야 할 것·하지 말 것 두 칸), `CopyButton`(이름 옆 복사 단추)이다. 컴포넌트 상세가 셋을 모두 쓴다. `Example`에 `data-theme-value`를 주지 않으면 위 막대에서 고른 테마를 따라가고, 예시 막대에서 테마를 고른 뒤에는 그 값에 머문다.
 
 화면 견본(`Template*`)을 목록에서 뺀 까닭은 같은 일을 샘플 모음의 사이트가 더 실제에 가깝게 하기 때문이다. `component.html?name=TemplateAuth`처럼 열면 샘플 모음으로 안내한다.
+
+### 컴포넌트 상세의 표준 절
+
+`component_doc.py`가 README 절 이름을 아래 표준 절로 잇는다(`SECTION_MAP`). 잇지 못한 절은 「더 읽기」에 README 이름 그대로 남는다. 화면은 `assets/component-page.js`가 그린다.
+
+| 차례 | 절 | 원천 |
+| --- | --- | --- |
+| 1 | 개요 | README 첫 문단(쪽 머리 설명), 그 뒤 머리글 문단과 「푸는 문제」, `preview.html` 전체를 담은 `Example` |
+| 2 | 언제 쓰나 | 「언제 쓰나」 절을 README 차례 그대로. 한 항목에 쓸 때와 다른 부품 안내가 섞인 README가 많아 「쓸 때」「쓰지 않을 때」로 가르지 않는다. 다른 부품 이름은 그 상세로 잇는다 |
+| 3 | 구성 | 「마크업」·「클래스」 항목 가운데 `__부분` 이름이 든 것, 「쓰는 컴포넌트」. 부분 이름을 이름표로 앞에 둔다 |
+| 4 | 변형과 상태 | 「마크업」 항목 가운데 `--변형`·`aria-`·`disabled`·「변형」「상태」가 든 것, `preview.html`의 절 이름표마다 `Example` 하나(`?section=<번호>`, 코드는 그 절 마크업). 절 이름표는 `<caption>`이 아니고 앞 절 안에 들지 않은 `pv-cap`이다. 코드가 빈 절은 만들지 않는다. 처음 넷만 바로 보이고, 여섯 개 이상이면 나머지는 접힌 `Accordion` 안에 둔다(iframe 수와 Tab 횟수를 줄인다) |
+| 5 | 해야 할 것과 하지 말 것 | 같은 이름의 절. `DoDont` 두 칸. README에 예시 마크업이 있는 항목이 없어 그림 칸은 지금 비어 있다 |
+| 6 | 접근성과 키보드 | 「행동」·「접근성」 문장 가운데 키 이름(Tab·Enter·Space·Esc·방향키·Home·End·Shift+↑ 등)이 든 조각으로 만든 `Kbd` 표. 「키보드:」 문장은 쉼표마다 한 행이다. 좁은 폭 절은 이름 있는 키(Esc·Enter 등)가 든 문장만 쓰고 「캡처에서 볼 것」 메모는 뺀다. 앞뒤가 띄어 쓰인 「→」(「15px → 17px」)는 흐름 표시로 보고, 「화살표」는 같은 조각에 키·방향·누르기·옮기기가 있을 때만 키로 센다. 「행동」의 접근성 항목(aria·포커스·낭독 등) |
+| 7 | 휴대폰 모양 | 폭 390으로 연 `Example`, 「좁은 폭」·「좁은 폭·손가락 화면」·「좁은 폭과 넘침」·「반응형」 |
+| 8 | 코드 | 「마크업」의 코드 블록(`CodeBlock`, 복사), 나머지 문장, 「소비자가 주는 것」 |
+| 9 | 클래스·속성·이벤트·토큰 | 자기 파일(`usage.py`의 `own_stems`)의 `src/css`·`src/js`. 클래스는 자기 블록만, 속성은 `data-`·`aria-`, 이벤트는 `ui-x:y` 문자열, 명령형은 README 「명령형:」 줄, 토큰은 `var(--…)` 가운데 `tokens.json`에 있는 것. 설명 칸은 그 이름을 `코드`로 처음 부르는 README 문장이다. 그런 문장이 없는 이름은 표에 넣지 않고 표 아래에 이름만 모은다. 이름마다 `CopyButton` |
+| 10 | 관련 부품 | README 글(코드 블록 밖)에 나오는 다른 부품 이름, 처음 나온 차례. 썸네일 카드 |
+| 11 | 샘플에서 쓴 곳 | `usage.py`. 600px 미만에서는 접힌 `Accordion`으로 시작한다 |
+| 12 | 변경 기록 | `CHANGELOG.md`의 표 행·목록 항목 가운데 부품 이름(`` `이름` ``·`**이름:**`)이나 자기 블록 클래스가 나오는 것. 판·절 이름과 「제품이 할 일」 칸을 함께 보인다 |
+| 13 | 더 읽기 | 위에 잇지 못한 README 절(「움직임」, 「행동」의 나머지, 부품만의 절) |
 
 ## 데이터
 
@@ -67,7 +87,8 @@ python3 examples/sample-site/system/build.py
 
 - 원칙: 저장소 `README.md`의 `## 내용 원칙`·`## 조립 원칙`·`## 사람이 짠 화면처럼` 절. 한 줄 전체가 `**굵게**`인 줄을 묶음 제목으로, `- `로 시작하는 줄을 규칙으로 읽는다.
 - 색: `tokens.json`의 `color.tokens`. 별칭은 `scripts/tokens_lib.py`의 `resolve`로 끝까지 따라간다. 대비는 `scripts/check_contrast.py`의 `pairs()`가 정한 쌍을 같은 계산식으로 잰다. 표에는 가장 낮은 값을 보인다. 바탕 토큰에는 그 위 `text*` 글자의 값을 보이고, 검사 쌍에 없는 토큰은 「검사 안 함」이다.
-- 컴포넌트: `components/<이름>/preview.html` 첫 줄의 `group`·`height`, 같은 폴더 `README.md`(첫 문단과 전문). 분류 이름과 순서는 `scripts/build_catalog.py`를 쓴다.
+- 컴포넌트: `components/<이름>/preview.html` 첫 줄의 `group`·`height`, 같은 폴더 `README.md` 첫 문단. 분류 이름과 순서는 `scripts/build_catalog.py`를 쓴다.
+- 컴포넌트 상세의 표준 절: `component_doc.py`가 `assets/component-docs.js`(`window.SystemComponentDocs`, 약 1MB)로 따로 쓴다. `component.html`만 이 파일을 읽는다.
 - 탐색(`nav`): `build.py`의 `NAV` 표. 쪽 파일이 있는지(`exists`)와 그 쪽 `<title>`을 읽는다.
 - 검색 색인(`search`): 컴포넌트(이름·분류·README 첫 문장), 토큰(`tokens.json`의 색·글꼴·글자 스타일·간격·모서리·그림자·크기·움직임·겹침·폭 기준, 쓰임 첫 문장), 클래스(`src/css`가 정의하는 `ui-` 클래스 가운데 블록이 어느 컴포넌트의 자기 블록인 것, 아래 「샘플에서 쓴 곳」과 같은 표지). 토큰은 그 묶음의 기초 쪽(`foundations-*.html`)이 있으면 그 쪽의 `#token-<이름>`으로, 없으면 `tokens.html`의 같은 행으로 간다. 클래스는 그 컴포넌트 상세로 간다. 쪽은 `app.js`가 탐색 나무에서 더한다.
 - 샘플에서 쓴 곳(`usage.py`):
@@ -79,9 +100,9 @@ python3 examples/sample-site/system/build.py
 
 견본 색은 `data.js`의 값이 아니라 `tokens.css`의 CSS 변수로 칠한다. 그래서 `tokens.json`과 `tokens.css`가 어긋나면 표의 글자 값과 견본 색이 다르게 보인다.
 
-README 본문은 Markdown 컴포넌트(`Armatura.markdown.render`)가 그린다. 이 컴포넌트가 요구하는 marked·DOMPurify는 `components/Markdown/preview.html`과 같은 판을 CDN에서 불러온다. 인터넷이 없으면 README.md 원문 링크를 대신 보인다.
+README 글은 `build.py`가 블록(문단·목록·표·코드)으로 미리 나눠 두고, 상세 쪽이 `ui-prose`·`CodeBlock`·`Table`로 그린다. 그래서 CDN의 marked·DOMPurify가 없어도 상세 쪽이 그려진다.
 
-미리보기 iframe은 처음에 `preview.html` 첫 줄의 `height`로 열린다. 열린 뒤에는 `components/standalone.js`가 내용 높이를 `postMessage`로 알려 와 그 높이에 맞춘다. 파일로 열어 부모가 iframe 안을 읽지 못해도 이 메시지는 닿는다. 테마는 주소의 `?theme=light|dark`로 넘기고, `standalone.js`가 그 값을 `html[data-theme]`에 건다. 위 막대에서 테마를 바꾸면 미리보기를 새 주소로 다시 연다.
+미리보기는 `Example`의 `data-src` iframe이다. 처음 높이는 320px이고, 열린 뒤에는 `components/standalone.js`가 내용 높이를 `postMessage`로 알려 와 그 높이에 맞춘다. 파일로 열어 부모가 iframe 안을 읽지 못해도 이 메시지는 닿는다. 테마는 주소의 `?theme=light|dark`로 넘기고, `standalone.js`가 그 값을 `html[data-theme]`에 건다. 위 막대에서 테마를 바꾸면 막대에서 테마를 고르지 않은 예시가 따라 바뀌고 iframe을 새 주소로 다시 연다. `?section=<번호>`를 붙이면 `standalone.js`가 그 번째 이름표 절만 남긴다.
 
 ## 주소로 여는 상태
 
@@ -90,11 +111,15 @@ README 본문은 Markdown 컴포넌트(`Armatura.markdown.render`)가 그린다.
 | `principles.html#p-2` | 「사람이 짠 화면처럼」 절. 목차의 지금 절도 그 절이다 |
 | `tokens.html#s-size` | 크기 절. 막대와 실제 컴포넌트 높이 견주기 |
 | `tokens.html#token-border-subtle` | 검색이 여는 토큰 행 |
-| `components.html?q=날짜` | 검색 |
+| `components.html?q=날짜` | 이름·설명 거르기 |
 | `components.html?group=Forms` | 분류 거르기(`Foundations`·`Layout`·`Navigation`·`Actions`·`Forms`·`Feedback`·`Overlays`·`Data`·`Content`·`Identity`) |
 | `components.html?unused=1` | 샘플에서 아직 쓰지 않은 컴포넌트만 |
 | `components.html?q=없는부품` | 검색 결과 0개 |
-| `component.html?name=DataTable` | 상세. 세 사이트에서 쓴 컴포넌트 |
+| `component.html?name=DataTable` | 상세. 표준 절이 모두 있는 컴포넌트 |
+| `component.html?name=Button#s-variants` | 변형과 상태. 이름표 다섯 개가 예시 틀 하나씩 |
+| `component.html?name=Calendar#s-a11y` | 키 표(「키보드:」 문장을 쪼갠 행) |
+| `component.html?name=Dialog#s-api` | 클래스·속성·이벤트·명령형·토큰 의존 표 |
+| `component.html?name=Typography#s-more` | 더 읽기. 표준 절에 잇지 못한 README 절 |
 | `component.html?name=Toolbar` | 상세. 샘플에서 쓰지 않은 컴포넌트 |
 | `component.html?name=Icon` | 첫 컴포넌트. 이전은 「전체 목록」이고 왼쪽 탐색의 「기본 요소」 묶음이 펼쳐져 있다 |
 | `component.html?name=TemplateAuth` | 목록에서 뺀 화면 견본. 샘플 모음 안내 |
@@ -120,7 +145,9 @@ README 본문은 Markdown 컴포넌트(`Armatura.markdown.render`)가 그린다.
 
 | 어디서 | 무엇 | 원인 |
 | --- | --- | --- |
-| `component.html?name=DataTable` 설명 첫 목록 | `**클라이언트 모드(기본)**는`이 굵게 바뀌지 않고 별표가 그대로 보인다. 한국어 README에서 「닫는 괄호 + `**` + 조사」 꼴은 흔하다 | Markdown 컴포넌트가 쓰는 marked가 CommonMark 강조 규칙을 따른다. 닫는 `**` 앞이 문장부호이고 뒤가 글자면 닫는 표시로 보지 않는다. 한국어 조사를 붙여 쓰는 경우를 렌더 쪽에서 다루지 않는다(추정) |
+| `component.html?name=DataTable` 개요 미리보기 | 1200px 창에서도 표가 휴대폰처럼 두 줄 목록으로 쌓여 보인다 | 목차가 있는 본문 칸이 약 650px이고 예시 틀 안 iframe이 600px보다 좁아, iframe 안의 600px 미만 규칙이 걸린다. 넓은 모양은 「미리보기만 따로 열기」로 본다 |
+| 상세 「접근성과 키보드」 | 키 표의 행 나눔이 낱말 규칙(`component_doc.py`의 `KEY`·`FLOW_ARROW`·`ARROW_WORD_OK`)이다. Calendar의 「Shift와 함께 연」처럼 조합을 말로 적은 문장은 키 칸에 Shift 하나만 보인다 | README가 키 조작을 표로 적지 않는다. 동작 칸은 README 글 그대로라 내용이 지어지지는 않는다 |
+| 상세 「클래스·속성·이벤트·토큰」 | 클래스·속성·이벤트 1,474개 가운데 739개는 README에 그 이름을 부르는 문장이 없어 표 아래 이름 목록에만 있다 | 원천 README가 그 이름을 설명하지 않는다. 설명을 채우려면 각 부품 README에 문장을 더한다 |
 | `Section` 안의 소제목 | 절 제목(`ui-section__title`, 15px)보다 그 아래 `ui-heading--3`(16px)이 커서 위계가 뒤집힌다. 이 사이트는 긴 문서 쪽의 절을 `ui-heading--2`로 바꿔 피했다 | `Section`은 촘촘한 업무 화면용 제목 크기만 있고, 그 아래 단계를 어떻게 잇는지 README에 없다 |
 
 ### 고쳐진 것(2026-12-05 확인)

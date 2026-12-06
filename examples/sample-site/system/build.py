@@ -18,8 +18,9 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from tokens_lib import contrast, load, resolve, themes  # noqa: E402
 from check_contrast import pairs  # noqa: E402
 from build_catalog import GROUP_KO, GROUP_ORDER  # noqa: E402
-from usage import block, used_in  # noqa: E402
+from usage import block, used_in, own_stems  # noqa: E402
 from build_dist import subject_classes  # noqa: E402
+from component_doc import api_tables, changelog_entries, component_doc  # noqa: E402
 
 COMP = ROOT / "components"
 THUMBS = COMP / "Catalog" / "thumbs"
@@ -106,10 +107,41 @@ def components():
         })
     rank = {g: i for i, g in enumerate(GROUP_ORDER)}
     out = sorted(out, key=lambda e: (rank.get(e["group"], 99), e["name"]))
-    usage, marks = used_in([e["name"] for e in out])
+    names = [e["name"] for e in out]
+    usage, marks = used_in(names)
+    tokens = token_table(load())
+    entries = changelog_entries()
+    docs = {}
+    helpers = {
+        "api": lambda n, stems, blocks, texts: api_tables(n, stems, blocks, texts, set(tokens), lambda v: tokens[v]["kind"],
+                                                          subject_classes, block),
+        "changes": entries,
+    }
     for e in out:
         e["usedIn"] = usage[e["name"]]  # None 이면 셀 표지(자기 클래스·data-ui·API)가 없는 컴포넌트
-    return out, marks
+        docs[e["name"]] = component_doc(e["name"], e["readmeSource"], (COMP / e["name"] / "preview.html").read_text(),
+                                 names, marks[e["name"]], own_stems(e["name"]), helpers)
+        for t in docs[e["name"]]["api"]["tokens"]:
+            t["href"] = tokens[t["name"]]["href"]
+        del e["readmeSource"]
+    return out, marks, docs
+
+
+def token_table(doc):
+    """CSS 변수 이름(-- 뒤) → {kind, href}. 상세 쪽의 「토큰 의존」 표가 쓴다."""
+    out = {}
+    for t in doc["color"]["tokens"]:
+        out[t["name"]] = {"kind": TOKEN_KIND["color"], "href": token_href("color", t["name"])}
+    for fam in doc["type"]["families"]:
+        out[f"font-{fam}"] = {"kind": TOKEN_KIND["font"], "href": token_href("font", f"font-{fam}")}
+    for g in doc["type"]["groups"]:
+        for st in g["styles"]:
+            n = f"type-{st['name']}"
+            out[n] = {"kind": TOKEN_KIND["type"], "href": token_href("type", n)}
+    for kind in ("spacing", "radius", "shadow", "size", "duration", "easing", "distance", "scale", "blur", "zIndex", "breakpoint"):
+        for t in doc[kind]["tokens"]:
+            out[t["name"]] = {"kind": TOKEN_KIND[kind], "href": token_href(kind, t["name"])}
+    return out
 
 
 PRINCIPLE_SECTIONS = ("내용 원칙", "조립 원칙", "사람이 짠 화면처럼")
@@ -262,7 +294,7 @@ def search_index(doc, comps, marks):
 
 def build():
     doc = load()
-    comps, marks = components()
+    comps, marks, docs = components()
     used = {c["group"] for c in comps}
     data = {
         "source": "tokens.json, components/*/README.md, components/*/preview.html 1행, examples/sample-site/<사이트>/",
@@ -287,12 +319,18 @@ def build():
         "/* build.py 가 만든 파일. 손으로 고치지 않는다 — 디자인 시스템을 바꾸면\n"
         "   python3 examples/sample-site/system/build.py 를 다시 실행한다. */\n"
         f"window.SystemData = {body};\n")
+    # 상세 쪽(component.html)만 읽는 표준 절 데이터는 따로 둔다. 다른 쪽이 1MB 가까운 글을 읽지 않게
+    doc_target = HERE / "assets" / "component-docs.js"
+    doc_target.write_text(
+        "/* build.py(component_doc.py)가 만든 파일. 손으로 고치지 않는다 — README·preview·src·CHANGELOG 를 바꾸면\n"
+        "   python3 examples/sample-site/system/build.py 를 다시 실행한다. */\n"
+        f"window.SystemComponentDocs = {json.dumps(docs, ensure_ascii=False, separators=(',', ':'))};\n")
     unused = [c["name"] for c in comps if c["usedIn"] == []]
     pages = sum(1 for g in data["nav"]["groups"] for i in g["items"] if i["exists"])
     planned = sum(1 for g in data["nav"]["groups"] for i in g["items"] if not i["exists"])
     idx = data["search"]
     print(f"썼다: {target.relative_to(ROOT)} (색 {len(data['colors'])}개, 컴포넌트 {len(comps)}개, 샘플에서 안 쓴 것 {len(unused)}개, "
-          f"탐색 쪽 {pages}개·아직 없는 쪽 {planned}개, 검색 색인 토큰 {len(idx['tokens'])}개·클래스 {len(idx['classes'])}개)")
+          f"상세 절 {doc_target.name}, 탐색 쪽 {pages}개·아직 없는 쪽 {planned}개, 검색 색인 토큰 {len(idx['tokens'])}개·클래스 {len(idx['classes'])}개)")
 
 
 if __name__ == "__main__":

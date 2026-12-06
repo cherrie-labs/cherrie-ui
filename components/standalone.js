@@ -12,10 +12,57 @@ if (!window.Armatura && !getComputedStyle(document.documentElement).getPropertyV
 
 /* 주소의 ?theme=light|dark 를 문서 테마로 건다. 문서 사이트가 고른 테마를 iframe 미리보기에 넘길 때 쓴다(file:// 에서도 된다). */
 (() => {
-  const theme = new URLSearchParams(location.search).get("theme");
+  const params = new URLSearchParams(location.search);
+  const theme = params.get("theme");
   if (theme === "light" || theme === "dark") document.documentElement.setAttribute("data-theme", theme);
+  /* ?section=<번호>: 미리보기의 절 이름표 가운데 그 번째 절만 남긴다. 문서 사이트의 「변형과 상태」 예시가 쓴다.
+     절 이름표는 <caption> 이 아니고, 앞선 이름표의 절 안에 들지 않은 .pv-cap 이다(절 안의 그림 이름표·줄 안 이름표는 내용이다).
+     부모의 바로 아래 이름표가 그것 하나뿐이면 부모 전체, 여럿이면 이름표부터 다음 이름표 앞까지의 형제들이 절이다
+     (examples/sample-site/system/component_doc.py 의 preview_sections 와 같은 규칙). 이름표 글은 예시 틀의 제목이 대신하므로 숨긴다.
+     대화상자·팝오버·스크립트처럼 절 밖에서 절을 돕는 요소는 남긴다. */
+  const section = params.get("section");
+  if (section !== null && /^\d+$/.test(section)) {
+    document.addEventListener("DOMContentLoaded", () => {
+      const isLabel = e => e.matches(".pv-cap") && e.tagName !== "CAPTION";
+      const labels = [];
+      let claimed = [];
+      Array.prototype.forEach.call(document.querySelectorAll(".pv-cap"), cap => {
+        if (!isLabel(cap) || claimed.some(k => k.contains(cap))) return;
+        const parent = cap.parentElement;
+        let nodes;
+        if (Array.prototype.filter.call(parent.children, isLabel).length === 1) nodes = [parent];
+        else {
+          nodes = [cap];
+          for (let n = cap.nextElementSibling; n && !isLabel(n); n = n.nextElementSibling) nodes.push(n);
+        }
+        claimed = claimed.concat(nodes);
+        labels.push({ cap, nodes });
+      });
+      const hit = labels[Number(section)];
+      if (!hit) return;
+      const cap = hit.cap, keep = hit.nodes;
+      const ancestors = new Set();
+      keep.forEach(k => { for (let e = k.parentElement; e; e = e.parentElement) ancestors.add(e); });
+      ancestors.forEach(a => {
+        if (a === document.documentElement) return;
+        Array.prototype.forEach.call(a.children, c => {
+          if (keep.indexOf(c) >= 0 || ancestors.has(c) || c.matches("script, style, template, link, meta, dialog, [popover]")) return;
+          c.style.display = "none";
+        });
+      });
+      cap.style.display = "none";
+    });
+  }
   /* iframe 안이면 내용 높이를 부모에게 알린다. 다른 출처(file://)라 부모가 안을 읽지 못해도 postMessage 는 닿는다. */
   if (window.parent === window) return;
+  /* 초점이 이 문서 안에 있으면 ⌘K·Ctrl+K 가 부모 문서로 가지 않는다. 이 문서에 단축키를 받는 CommandPalette 가 없으면
+     armatura:shortcut 메시지로 부모에게 넘긴다. 부모의 CommandPalette 가 받아 검색을 연다. */
+  document.addEventListener("keydown", e => {
+    if (!(e.metaKey || e.ctrlKey) || e.altKey || e.shiftKey || e.isComposing || String(e.key).toLowerCase() !== "k") return;
+    if (document.querySelector('[data-ui~="command-palette"]:not([data-shortcut="off"])')) return;
+    e.preventDefault();
+    window.parent.postMessage({ type: "armatura:shortcut", key: "k" }, "*");
+  });
   function post() {
     /* 문서 높이(scrollHeight)는 iframe 보다 작아지지 않아 줄어들 수 없다. body 상자 높이를 보낸다. */
     const r = document.body.getBoundingClientRect();

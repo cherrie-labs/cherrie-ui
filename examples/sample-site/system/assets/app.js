@@ -359,8 +359,18 @@
     return `샘플 사이트 ${c.usedIn.length}곳 · ${pages}쪽에서 씀`;
   }
 
+  /* 컴포넌트 썸네일(components/Catalog/thumbs). 위 막대에서 고른 테마의 판을 쓰고, 테마가 바뀌면 같은 자리의 그림을 바꾼다 */
+  const THUMBS = "../../../components/Catalog/thumbs/";
+  function thumb(c) {
+    if (!c.thumb) return '<span class="ui-aspect__placeholder"><i class="ui-icon" data-icon="image"></i><span>미리보기 그림이 없습니다</span></span>';
+    return `<img src="${THUMBS}${esc(c.name)}-${theme()}.jpg" data-thumb="${esc(c.name)}" alt="" loading="lazy" width="440" height="275">`;
+  }
+  document.addEventListener("docs:theme", () => {
+    document.querySelectorAll("img[data-thumb]").forEach(img => { img.src = `${THUMBS}${img.getAttribute("data-thumb")}-${theme()}.jpg`; });
+  });
+
   window.SystemApp = {
-    theme, usageLine, scenario, params, esc, inline, code, emptyState, boot, byName,
+    theme, usageLine, thumb, scenario, params, esc, inline, code, emptyState, boot, byName,
     frame: { refresh: refreshToc, order: () => ORDER.slice(), href, componentHref }
   };
 })();

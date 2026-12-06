@@ -32,7 +32,6 @@
 <script>
 SystemApp.boot((data, view) => {
   const esc = SystemApp.esc, inline = SystemApp.inline, code = SystemApp.code, F = Armatura.format;
-  const ROOT = "../../../components/";
   const groupLabel = {};
   data.componentGroups.forEach(g => { groupLabel[g.id] = g.label; });
   const state = { q: SystemApp.params.get("q") || "", group: SystemApp.params.get("group") || "all", unused: SystemApp.params.get("unused") === "1" };
@@ -47,7 +46,7 @@ SystemApp.boot((data, view) => {
   }
 
   function header() {
-    return `<div class="ui-heading-group"><h1 class="ui-heading ui-heading--1">컴포넌트</h1><p class="ui-heading__desc">각 컴포넌트 폴더의 ${code("README.md")} 첫 문단과 ${code("preview.html")}의 분류로 만든 목록입니다. 카드를 누르면 설명과 미리보기, 샘플 사이트에서 쓴 곳이 열립니다.</p><p class="ui-heading__desc">화면 단위 예시(로그인·설정·목록과 상세)는 <a class="ui-link" href="../index.html">샘플 모음</a>의 사이트를 보세요.</p></div>`;
+    return `<div class="ui-heading-group"><h1 class="ui-heading ui-heading--1">컴포넌트</h1><p class="ui-heading__desc">각 컴포넌트 폴더의 ${code("README.md")} 첫 문단과 ${code("preview.html")}의 분류로 만든 목록입니다. 카드를 누르면 상세 쪽이 열립니다. 상세 쪽은 모든 컴포넌트가 개요부터 변경 기록까지 같은 차례의 절을 씁니다.</p><p class="ui-heading__desc">화면 단위 예시(로그인·설정·목록과 상세)는 <a class="ui-link" href="../index.html">샘플 모음</a>의 사이트를 보세요.</p></div>`;
   }
 
   function matches(c) {
@@ -59,11 +58,8 @@ SystemApp.boot((data, view) => {
   }
 
   function card(c) {
-    const detail = `component.html?name=${encodeURIComponent(c.name)}`;
-    const thumb = c.thumb
-      ? `<picture><source srcset="${ROOT}Catalog/thumbs/${c.name}-dark.jpg" media="(prefers-color-scheme: dark)"><img src="${ROOT}Catalog/thumbs/${c.name}-light.jpg" alt="" loading="lazy" width="440" height="275"></picture>`
-      : '<span class="ui-aspect__placeholder"><i class="ui-icon" data-icon="image"></i><span>미리보기 그림이 없습니다</span></span>';
-    return `<article class="ui-card ui-card--interactive app-comp" aria-labelledby="c-${c.name}"><div class="ui-aspect app-comp__thumb" style="--_ratio: 440 / 275">${thumb}</div><div class="ui-card__head"><h3 class="ui-card__title" id="c-${c.name}"><a class="app-comp__link" href="${detail}">${esc(c.name)}</a></h3></div><div class="ui-card__body"><p class="ui-text ui-text--sm ui-text--muted ui-text--clamp-3" title="${esc(c.summary)}">${c.summary ? inline(c.summary) : "README.md 가 없습니다."}</p></div><div class="ui-card__foot"><span class="ui-text ui-text--sm ui-text--subtle">${SystemApp.usageLine(c)}</span></div></article>`;
+    const detail = SystemApp.frame.componentHref(c.name);
+    return `<article class="ui-card ui-card--interactive ui-card--compact app-comp" aria-labelledby="c-${c.name}"><div class="ui-aspect app-comp__thumb" style="--_ratio: 440 / 275">${SystemApp.thumb(c)}</div><div class="ui-card__head"><h3 class="ui-card__title" id="c-${c.name}"><a class="app-comp__link" href="${detail}">${esc(c.name)}</a></h3></div><div class="ui-card__body"><p class="ui-text ui-text--sm ui-text--muted ui-text--clamp-3" title="${esc(c.summary)}">${c.summary ? inline(c.summary) : "README.md 가 없습니다."}</p></div><div class="ui-card__foot"><span class="ui-text ui-text--sm ui-text--subtle">${SystemApp.usageLine(c)}</span></div></article>`;
   }
 
   view.innerHTML = `<div class="ui-stack ui-stack--32">${header()}<div class="ui-stack ui-stack--16"><div class="ui-field app-search"><label class="ui-field__label" for="q">이름이나 설명으로 찾기</label><div class="ui-input-wrap"><i class="ui-icon" data-icon="magnifying-glass"></i><input class="ui-input" id="q" type="search" placeholder="예: 날짜, Dialog" autocomplete="off" value="${esc(state.q)}"></div></div><div class="ui-tag-group" role="group" aria-label="분류로 거르기" id="groups"><button type="button" class="ui-tag ui-tag--filter" data-group="all" aria-pressed="false">전체 ${data.components.length}</button>${data.componentGroups.map(g => `<button type="button" class="ui-tag ui-tag--filter" data-group="${g.id}" aria-pressed="false">${esc(g.label)} ${g.count}</button>`).join("")}</div><div class="ui-cluster ui-cluster--12"><button type="button" class="ui-tag ui-tag--filter" data-unused aria-pressed="false">샘플에서 아직 쓰지 않은 것만 ${unusedCount}</button><p class="ui-text ui-text--sm ui-text--subtle" id="count" role="status"></p></div></div><div id="results" class="ui-stack ui-stack--32"></div></div>`;
@@ -93,7 +89,7 @@ SystemApp.boot((data, view) => {
     results.innerHTML = data.componentGroups.map(g => {
       const list = shown.filter(c => c.group === g.id);
       if (!list.length) return "";
-      return `<section class="ui-section" aria-labelledby="g-${g.id}"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h2 class="ui-section__title" id="g-${g.id}">${esc(g.label)}</h2><span class="ui-section__count">${list.length}</span></div></div></div><div class="ui-grid ui-grid--auto ui-grid--gap-24" style="--_min: 260px">${list.map(card).join("")}</div></section>`;
+      return `<section class="ui-section" aria-labelledby="g-${g.id}"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h2 class="ui-section__title" id="g-${g.id}">${esc(g.label)}</h2><span class="ui-section__count">${list.length}</span></div></div></div><div class="ui-grid ui-grid--auto ui-grid--gap-16" style="--_min: 240px">${list.map(card).join("")}</div></section>`;
     }).join("");
   }
 

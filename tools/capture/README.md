@@ -54,4 +54,4 @@ node tools/capture/test-layout.mjs
 
 ## 지연 로딩 이미지
 
-찍기 전에 `loading="lazy"` 이미지를 eager 로 바꾸고 모두 decode 될 때까지 최대 10초 기다린다(`capture.mjs`, `thumbs.mjs`). 못 불러온 이미지는 `report.json` 의 `images.pending` 에 남는다.
+찍기 전에 `loading="lazy"` 이미지를 eager 로 바꾸고 모두 decode 될 때까지 최대 10초 기다린다(`capture.mjs`, `thumbs.mjs`). 못 불러온 이미지는 `report.json` 의 `images.pending` 에 남는다. `capture.mjs` 는 `loading="lazy"` iframe(문서 사이트의 예시 틀)도 eager 로 바꾸고 load 될 때까지 같은 10초 안에서 기다린다. 못 불러온 iframe 주소는 `images.framesPending` 에 남는다.
