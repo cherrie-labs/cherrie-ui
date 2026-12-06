@@ -2796,7 +2796,10 @@ window.Armatura = Armatura;
         } else {
           const avail = bandLen * every - 6;
           const vt = truncate(c, avail, 12);
-          const node = svg("text", { x: center, y: H - bottom + 18, "text-anchor": "middle", class: "ui-chart__tick ui-chart__tick--x" }, gAxis);
+          /* 양 끝 눈금 글자가 그림 밖(쪽 여백)으로 넘치면 끝에 붙여 정렬한다 */
+          const half = textW(vt, 12) / 2;
+          const edge = center + half > W ? { x: W, a: "end" } : center - half < 0 ? { x: 0, a: "start" } : { x: center, a: "middle" };
+          const node = svg("text", { x: edge.x, y: H - bottom + 18, "text-anchor": edge.a, class: "ui-chart__tick ui-chart__tick--x" }, gAxis);
           node.textContent = vt;
           if (vt !== c) svg("title", null, node).textContent = c;
         }
