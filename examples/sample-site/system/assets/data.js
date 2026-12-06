@@ -18112,29 +18112,42 @@ window.SystemData = {
    "intro": [
     {
      "t": "p",
-     "text": "Armatura를 복사해 간 제품이 따라잡을 때 읽는 기록이다. 판 번호는 `tokens.json`의 `version`이다. 가져갈 때 맨 위 판 번호를 제품 쪽에 적어 두고, 다음에는 그 판 이후 항목만 읽는다(`SYNC.md`). 판마다 「복사해 간 제품이 고칠 것」을 먼저 읽는다. 나머지는 고치지 않아도 기존 화면이 깨지지 않는 추가다."
+     "text": "Armatura를 복사해 간 제품이 따라잡을 때 읽는 기록이다. 판 번호는 `tokens.json`의 `version`이다. 가져갈 때 날짜가 붙은 맨 위 판 번호를 제품 쪽에 적어 두고, 다음에는 그 판 이후 항목만 읽는다(`SYNC.md`). 판마다 「복사해 간 제품이 고칠 것」을 먼저 읽는다. 나머지는 고치지 않아도 기존 화면이 깨지지 않는 추가다."
     },
     {
      "t": "p",
-     "text": "git tag는 아직 달지 않는다. 판을 내면 `tokens.json`의 `version`을 올리고, 아래 「다음 판(미출시)」 제목을 그 번호와 날짜로 바꾼다."
+     "text": "git tag는 아직 달지 않는다. 새 변경은 맨 위 「다음 판(미출시)」 절에 적는다. 판을 내면 `tokens.json`의 `version`을 올리고, 「다음 판(미출시)」 제목을 「번호 — 날짜」(예: `2 — 2026-12-07`)로 바꾼 뒤, 그 위에 빈 「다음 판(미출시)」 절을 새로 연다."
     }
    ],
    "sections": [
     {
      "title": "다음 판(미출시)",
-     "id": "v-1",
+     "id": "next",
      "version": "다음 판(미출시)",
      "date": "",
      "intro": [
       {
        "t": "p",
-       "text": "휴대폰(390px)과 손가락 화면에서 맞는 규칙을 부품 기본값에 넣었다. 조작 요소 테두리를 옅은 회색 하나로 맞췄고, `Select`가 OS 목록 대신 Armatura 목록 팝업을 연다. 글꼴을 Pretendard로 바꿨고, 키 컬러를 위험 빨강에서 떼어 냈다. 개편안 2판(PR #6~#10)으로 제목 굵기, 선 두 단계, 선택 표시 색, 600px 미만 끝까지 붙기, 조작 요소 테두리, 44px 컨트롤, 차트 막대가 바뀌었다. `tokens.json`의 `version`은 아직 `1`이다."
+       "text": "판 2 뒤에 들어온 변경을 여기에 적는다. 아직 없다."
+      }
+     ],
+     "parts": []
+    },
+    {
+     "title": "2 — 2026-12-07",
+     "id": "v2",
+     "version": "2",
+     "date": "2026-12-07",
+     "intro": [
+      {
+       "t": "p",
+       "text": "휴대폰(390px)과 손가락 화면에서 맞는 규칙을 부품 기본값에 넣었다. 조작 요소 테두리를 옅은 회색 하나로 맞췄고, `Select`가 OS 목록 대신 Armatura 목록 팝업을 연다. 글꼴을 Pretendard로 바꿨고, 키 컬러를 위험 빨강에서 떼어 냈다. 개편안 2(PR #6~#10)으로 제목 굵기, 선 두 단계, 선택 표시 색, 600px 미만 끝까지 붙기, 조작 요소 테두리, 44px 컨트롤, 차트 막대가 바뀌었다. 부품 스크립트가 정보를 `title` 말풍선에만 두지 않게 `title`을 걷었고, 상대 시각은 하루가 넘으면 날짜로 보인다. 부품이 문서에서 빠지면 행동을 정리하고 다시 붙으면 상태를 잇는다(`Armatura.onRemove` 추가). 이 판부터 `tokens.json`의 `version`은 `2`다."
       }
      ],
      "parts": [
       {
        "title": "복사해 간 제품이 고칠 것",
-       "id": "v-1-1",
+       "id": "v2-1",
        "blocks": [
         {
          "t": "table",
@@ -18256,7 +18269,7 @@ window.SystemData = {
            "`TopNav` 아래 본문을 `ui-container`로 감싸지 않은 화면과, 쪽 여백을 `ui-container`나 앱 틀이 아닌 제품 CSS로 준 화면은 그 요소에 `--page-gutter`를 같은 값으로 둔다. 안 두면 기본 16px만큼 밀린다. 상자를 남겨야 하는 자리는 그 요소나 조상에 `data-bleed=\"off\"`를 단다"
           ],
           [
-           "구분선이 있는 카드 목록(`.ui-list--card.ui-list--divided`)이 안쪽 여백 0과 `overflow: hidden`이 됐다. 행과 구분선이 상자 끝까지 닿고, 행의 hover·고름 바탕은 상자 모서리가 자른다. 1판 개편 계획은 `ui-list--card` 전체의 여백 0을 「캡처에서 다시 확인되지 않았다」는 이유로 뺐다. 이번에는 구분선이 상자 끝에서 끊기는 결함이 확인된 구분선 있는 카드 목록으로 범위를 좁혔다. 구분선 없는 `ui-list--card`는 그대로다",
+           "구분선이 있는 카드 목록(`.ui-list--card.ui-list--divided`)이 안쪽 여백 0과 `overflow: hidden`이 됐다. 행과 구분선이 상자 끝까지 닿고, 행의 hover·고름 바탕은 상자 모서리가 자른다. 개편안 1은 `ui-list--card` 전체의 여백 0을 「캡처에서 다시 확인되지 않았다」는 이유로 뺐다. 이번에는 구분선이 상자 끝에서 끊기는 결함이 확인된 구분선 있는 카드 목록으로 범위를 좁혔다. 구분선 없는 `ui-list--card`는 그대로다",
            "제품 CSS가 이 목록에 안쪽 여백을 따로 주었다면 지운다. 행 안 글자의 시작선이 상자 여백만큼 바깥으로 옮겨지므로 목록 옆 글과 줄을 맞춘 자리는 다시 본다"
           ],
           [
@@ -18406,7 +18419,7 @@ window.SystemData = {
       },
       {
        "title": "새로 생긴 것",
-       "id": "v-1-2",
+       "id": "v2-2",
        "blocks": [
         {
          "t": "ul",
@@ -18439,7 +18452,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "**토큰(2판 개편):** `border-subtle`(묶음 안 행 사이·목록 구분선·차트 격자선), `check-fill`·`check-mark`(선택 표시 짝, 프리셋이 바꾸지 않는다), `photo-ring`(사진 안쪽 1px 고리), `page-gutter`(쪽 여백, 기본 `space-16`). 글자 스타일 `section-title`(15/24 600, 599px 이하 17/24)과 `stat`(600, `clamp(20px, 13cqi, 28px)`/1.2). `check_contrast.py`가 `check-mark`/`check-fill`·`check-fill`/`bg` 3:1, `border-subtle`과 `border`가 다른지, 프리셋이 `check-*`를 바꾸지 않는지 잰다."
+             "text": "**토큰(개편안 2):** `border-subtle`(묶음 안 행 사이·목록 구분선·차트 격자선), `check-fill`·`check-mark`(선택 표시 짝, 프리셋이 바꾸지 않는다), `photo-ring`(사진 안쪽 1px 고리), `page-gutter`(쪽 여백, 기본 `space-16`). 글자 스타일 `section-title`(15/24 600, 599px 이하 17/24)과 `stat`(600, `clamp(20px, 13cqi, 28px)`/1.2). `check_contrast.py`가 `check-mark`/`check-fill`·`check-fill`/`bg` 3:1, `border-subtle`과 `border`가 다른지, 프리셋이 `check-*`를 바꾸지 않는지 잰다."
             }
            ]
           },
@@ -18567,7 +18580,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "**문서(2판 개편):** `README.md` 「글자」 표와 굵기·요약 숫자·좁은 폭 절 제목 규칙, 「색 — 두 층」의 선 두 단계·조작 요소 테두리·체리 세 자리, 차트 그리기 규칙, 「면과 그림자」의 상자 안 상자 금지, 「배치」의 600px 미만 끝까지 붙기. `patterns.md`의 「쪽 머리」(상단 막대 제목과 h1, 휴대폰 주 동작 자리)·「도구 줄」·쌓인 행 두 줄 규칙. `copy.md`의 좁은 폭 검색 자리표시와 「짧게 쓰는 문구」. `USING.md`의 `--page-gutter` 쓰는 법."
+             "text": "**문서(개편안 2):** `README.md` 「글자」 표와 굵기·요약 숫자·좁은 폭 절 제목 규칙, 「색 — 두 층」의 선 두 단계·조작 요소 테두리·체리 세 자리, 차트 그리기 규칙, 「면과 그림자」의 상자 안 상자 금지, 「배치」의 600px 미만 끝까지 붙기. `patterns.md`의 「쪽 머리」(상단 막대 제목과 h1, 휴대폰 주 동작 자리)·「도구 줄」·쌓인 행 두 줄 규칙. `copy.md`의 좁은 폭 검색 자리표시와 「짧게 쓰는 문구」. `USING.md`의 `--page-gutter` 쓰는 법."
             }
            ]
           },
@@ -18634,7 +18647,7 @@ window.SystemData = {
       },
       {
        "title": "390px에서 달라지는 것",
-       "id": "v-1-3",
+       "id": "v2-3",
        "blocks": [
         {
          "t": "table",
@@ -18726,7 +18739,7 @@ window.SystemData = {
       },
       {
        "title": "알려진 한계",
-       "id": "v-1-4",
+       "id": "v2-4",
        "blocks": [
         {
          "t": "ul",
@@ -18764,7 +18777,7 @@ window.SystemData = {
     },
     {
      "title": "1 — 2026-12-06",
-     "id": "v-2",
+     "id": "v1",
      "version": "1",
      "date": "2026-12-06",
      "intro": [
@@ -18962,11 +18975,11 @@ window.SystemData = {
       "blocks": [
        {
         "t": "p",
-        "text": "바뀐 내용은 `CHANGELOG.md`에 판마다 적는다. 기본값이 바뀌어 복사해 간 제품이 고쳐야 하는 것이 있으면, 그 항목을 「복사해 간 제품이 고칠 것」에 쓴다. 판 번호는 `tokens.json`의 `version`이고, git tag는 아직 달지 않는다."
+        "text": "바뀐 내용은 `CHANGELOG.md`에 판마다 적는다. 기본값이 바뀌어 복사해 간 제품이 고쳐야 하는 것이 있으면, 그 항목을 「복사해 간 제품이 고칠 것」에 쓴다. 판 번호는 `tokens.json`의 `version`이고, git tag는 아직 달지 않는다. 스크립트의 `Armatura.version`(`\"0.2.0\"`)은 판 번호가 아니다. 판을 확인할 때는 `tokens.json`의 `version`을 본다."
        },
        {
         "t": "p",
-        "text": "가져갈 때 `CHANGELOG.md` 맨 위 판 번호를 제품 쪽에 적고, 다음에는 그 판 이후 항목만 읽어 따라잡는다."
+        "text": "가져갈 때 `CHANGELOG.md`에서 날짜가 붙은 맨 위 판 번호를 제품 쪽에 적고(맨 위 「다음 판(미출시)」은 아직 낸 판이 아니다), 다음에는 그 판 이후 항목만 읽어 따라잡는다."
        }
       ]
      },
@@ -20796,8 +20809,8 @@ window.SystemData = {
      "kind": "color",
      "var": "bg-side",
      "usage": "앱 틀 사이드 영역 바탕. 본문 `bg`와 선 없이 면으로 가른다. 밝은 테마는 흰 본문보다 어둡고(1.10:1), 어두운 테마는 본문보다 살짝 밝다(1.04:1). 그 위 글자는 `text`·`text-2`·`text-3`, 고른 항목은 `surface`에 `shadow-xs`.",
-     "release": "다음 판(미출시)",
-     "releaseId": "v-1",
+     "release": "판 2",
+     "releaseId": "v2",
      "line": "토큰",
      "components": [
       "AppShell"
@@ -20809,8 +20822,8 @@ window.SystemData = {
      "kind": "color",
      "var": "bg-side-hover",
      "usage": "`bg-side` 위 메뉴 항목에 포인터가 올라갔을 때의 바탕. `surface-hover`는 회색 사이드 위에서 거의 안 보여 따로 둔다. `bg-side`와 1.10:1 로 갈리고, `text-2`가 밝은 테마 8.97, 어두운 테마 11.04로 4.5:1 을 넘는다.",
-     "release": "다음 판(미출시)",
-     "releaseId": "v-1",
+     "release": "판 2",
+     "releaseId": "v2",
      "line": "토큰",
      "components": [
       "AppShell"
@@ -20822,8 +20835,8 @@ window.SystemData = {
      "kind": "shadow",
      "var": "shadow-xs",
      "usage": "바탕 바로 위 한 단계. 회색 사이드(`bg-side`) 위의 선택된 항목처럼 면을 살짝만 띄울 때 `surface`와 함께 쓴다.",
-     "release": "다음 판(미출시)",
-     "releaseId": "v-1",
+     "release": "판 2",
+     "releaseId": "v2",
      "line": "토큰",
      "components": [
       "AppShell"
@@ -20835,8 +20848,8 @@ window.SystemData = {
      "kind": "color",
      "var": "key-solid-pressed",
      "usage": "`key-solid` 바탕을 누르고 있는 동안. hover(`brand-600`)보다 한 단계 어둡다. 그 위 글자는 `text-on-key`.",
-     "release": "다음 판(미출시)",
-     "releaseId": "v-1",
+     "release": "판 2",
+     "releaseId": "v2",
      "line": "토큰",
      "components": [
       "Button"
@@ -20848,8 +20861,8 @@ window.SystemData = {
      "kind": "color",
      "var": "danger-hover",
      "usage": "위험 단추(`danger` 바탕)에 포인터가 올라갔을 때. `accent` 짝과 같이 밝은 테마는 한 단계 어둡게, 어두운 테마도 한 단계 어둡게 둔다. `text-on-danger`와 밝은 테마 6.34, 어두운 테마 5.79.",
-     "release": "다음 판(미출시)",
-     "releaseId": "v-1",
+     "release": "판 2",
+     "releaseId": "v2",
      "line": "토큰",
      "components": [
       "Button"
@@ -20861,8 +20874,8 @@ window.SystemData = {
      "kind": "color",
      "var": "danger-pressed",
      "usage": "위험 단추를 누르고 있는 동안. `danger-hover`보다 한 단계 더 어둡다. `text-on-danger`와 밝은 테마 7.82, 어두운 테마 4.95.",
-     "release": "다음 판(미출시)",
-     "releaseId": "v-1",
+     "release": "판 2",
+     "releaseId": "v2",
      "line": "토큰",
      "components": [
       "Button",
@@ -20875,8 +20888,8 @@ window.SystemData = {
      "kind": "color",
      "var": "text-on-danger",
      "usage": "`danger`·`danger-hover`·`danger-pressed` 바탕(위험 단추) 위의 글자와 아이콘. 4.5:1 이상.",
-     "release": "다음 판(미출시)",
-     "releaseId": "v-1",
+     "release": "판 2",
+     "releaseId": "v2",
      "line": "토큰",
      "components": [
       "Button"
@@ -20888,9 +20901,9 @@ window.SystemData = {
      "kind": "color",
      "var": "border-subtle",
      "usage": "묶음 안의 옅은 선: 표 행 사이·목록 구분선·차트 격자선·요약 칸 사이. 흰 바탕 위 1.16:1로 `border`(1.25:1)보다 한 단계 옅다. `bg-side`·`surface-raised` 위에서는 거의 보이지 않아(밝은 테마 `bg-side` 위 1.05:1) 그 위에서는 `border`를 쓴다. 장식 선이라 3:1 을 요구하지 않는다.",
-     "release": "다음 판(미출시)",
-     "releaseId": "v-1",
-     "line": "토큰(2판 개편)",
+     "release": "판 2",
+     "releaseId": "v2",
+     "line": "토큰(개편안 2)",
      "components": [
       "Table",
       "Stat",
@@ -20907,9 +20920,9 @@ window.SystemData = {
      "kind": "color",
      "var": "check-fill",
      "usage": "선택 표시의 바탕: 켜진 체크박스·라디오·스위치, 슬라이더 채움, 고른 선택 카드·썸네일 테두리. `accent`와 값이 같지만 프리셋이 바꾸지 않는다 — `consumer` 프리셋에서 주 단추가 체리가 되어도 선택 표시는 잉크로 남는다. `bg` 위 3:1 이상.",
-     "release": "다음 판(미출시)",
-     "releaseId": "v-1",
-     "line": "토큰(2판 개편)",
+     "release": "판 2",
+     "releaseId": "v2",
+     "line": "토큰(개편안 2)",
      "components": [
       "Checkbox",
       "Radio",
@@ -20924,9 +20937,9 @@ window.SystemData = {
      "kind": "color",
      "var": "check-mark",
      "usage": "`check-fill` 위의 체크 모양과 라디오 점. `text-on-accent`를 따르지 않아 프리셋이 바꿔도 `check-fill`과 짝이 맞는다. `check-fill` 위 3:1 이상.",
-     "release": "다음 판(미출시)",
-     "releaseId": "v-1",
-     "line": "토큰(2판 개편)",
+     "release": "판 2",
+     "releaseId": "v2",
+     "line": "토큰(개편안 2)",
      "components": [
       "Checkbox",
       "Radio",
@@ -20940,9 +20953,9 @@ window.SystemData = {
      "kind": "shadow",
      "var": "photo-ring",
      "usage": "사진 안쪽 1px 고리. 밝은 사진이 흰 바탕에 녹지 않게 사진 틀(`.ui-aspect::after`) 위에 그린다. 떠 있는 정도를 나타내는 그림자가 아니다.",
-     "release": "다음 판(미출시)",
-     "releaseId": "v-1",
-     "line": "토큰(2판 개편)",
+     "release": "판 2",
+     "releaseId": "v2",
+     "line": "토큰(개편안 2)",
      "components": [
       "AspectRatio"
      ],
@@ -20953,9 +20966,9 @@ window.SystemData = {
      "kind": "spacing",
      "var": "page-gutter",
      "usage": "화면 가장자리와 본문 사이 여백. 600px 미만에서 표·목록·통계 묶음이 화면 끝까지 붙을 때 행 안쪽 여백을 이 값으로 맞춰 행 글자가 쪽 제목과 같은 선에 선다. 기본값은 `space-16`이고 `:root`에서 내려 준다.",
-     "release": "다음 판(미출시)",
-     "releaseId": "v-1",
-     "line": "토큰(2판 개편)",
+     "release": "판 2",
+     "releaseId": "v2",
+     "line": "토큰(개편안 2)",
      "components": [
       "Table",
       "ActionBar",
@@ -20974,9 +20987,9 @@ window.SystemData = {
      "kind": "type",
      "var": "type-section-title",
      "usage": "절 제목·차트 제목·알림 상자 제목. 599px 이하 화면에서는 17px / 24px 로 올려 좁은 폭 본문(16px)보다 작아지지 않는다.",
-     "release": "다음 판(미출시)",
-     "releaseId": "v-1",
-     "line": "토큰(2판 개편)",
+     "release": "판 2",
+     "releaseId": "v2",
+     "line": "토큰(개편안 2)",
      "components": [
       "Alert",
       "Chart",
@@ -20989,9 +21002,9 @@ window.SystemData = {
      "kind": "type",
      "var": "type-stat",
      "usage": "요약 타일 숫자. 타일 폭(컨테이너 쿼리)을 따라 20~28px 사이에서 바뀐다. 제목(700)보다 한 단계 가벼운 600이다.",
-     "release": "다음 판(미출시)",
-     "releaseId": "v-1",
-     "line": "토큰(2판 개편)",
+     "release": "판 2",
+     "releaseId": "v2",
+     "line": "토큰(개편안 2)",
      "components": [
       "Stat"
      ],
@@ -21002,8 +21015,8 @@ window.SystemData = {
      "kind": "color",
      "var": "check-border",
      "usage": "체크박스·라디오·스위치 트랙·슬라이더 손잡이처럼 테두리가 곧 모양인 표식의 꺼진 윤곽. 입력 칸 틀과 달리 선이 없으면 표식이 보이지 않으므로 WCAG 1.4.11 에 맞춰 `bg`·`bg-side`·`surface`·`surface-raised`·`surface-sunken` 위 3:1 이상이다(밝은 테마 63%: `bg` 3.50, `bg-side` 3.17, `surface-sunken` 3.23. 어두운 테마 58%: `surface-raised` 3.30, `surface` 3.79, `bg` 4.53).",
-     "release": "다음 판(미출시)",
-     "releaseId": "v-1",
+     "release": "판 2",
+     "releaseId": "v2",
      "line": "토큰",
      "components": [
       "Slider",

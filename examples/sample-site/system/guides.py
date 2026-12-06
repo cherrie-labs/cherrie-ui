@@ -348,6 +348,11 @@ def changelog():
     for s in doc["sections"]:
         m = re.fullmatch(r"(.+?) — (\d{4}-\d{2}-\d{2})", s["title"])
         s["version"], s["date"] = (m.group(1), m.group(2)) if m else (s["title"], "")
+        # 절 id 는 판 번호에서 만든다(낸 판 `v2`, 미출시 `next`). 위에서 매긴 순번이면 새 판을 열 때마다 밖에서 걸어 둔 고리가 다른 판을 가리킨다
+        old, s["id"] = s["id"], f"v{s['version']}" if s["date"] else "next"
+        for b in s["blocks"]:
+            if b["t"] == "h" and b.get("id", "").startswith(old + "-"):
+                b["id"] = s["id"] + b["id"][len(old):]
         parts, intro = [], []
         for b in s["blocks"]:
             if b["t"] == "h" and b["level"] == 3:
@@ -520,7 +525,7 @@ def new_tokens(doc, comp_names):
                             comps += [c for c in more if c not in comps]
                             files += [f for f in mf if f not in files]
                         out.append({"name": name, "kind": kind, "var": var, "usage": usage,
-                                    "release": v["version"], "releaseId": v["id"], "line": m.group(1),
+                                    "release": f"판 {v['version']}" if v["date"] else v["version"], "releaseId": v["id"], "line": m.group(1),
                                     "components": comps, "files": files})
     return out
 

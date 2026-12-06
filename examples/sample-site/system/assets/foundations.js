@@ -36,6 +36,8 @@
     return `<span class="ui-table__primary" id="token-${esc(id || n)}">${S.copyName(n, copy || `--${n}`)}${newBadge(n)}</span>${sub ? `<span class="ui-table__sub">${sub}</span>` : ""}`;
   }
   function H(s) { return { html: s }; }
+  /* 「더한 판」 칸은 「판 2」처럼 짧아 열이 좁다. 열 제목이 두 줄로 꺾이지 않게 한다 */
+  const RELEASE_HEAD = { html: '<span class="ui-table__nowrap">더한 판</span>', label: "더한 판" };
   function tokenTable(caption, head, rows, opts) {
     return S.table(head, rows, Object.assign({ caption, narrow: i => i === 0 ? "title" : "block" }, opts || {}));
   }
@@ -61,7 +63,7 @@
     const o = opts || {};
     const list = D.guides.foundations.newTokens.filter(t => names.indexOf(t.name) >= 0);
     if (!list.length) return "";
-    const big = list.filter(t => /2판/.test(t.line)), small = list.filter(t => !/2판/.test(t.line));
+    const big = list.filter(t => /개편안 2/.test(t.line)), small = list.filter(t => !/개편안 2/.test(t.line));
     const releaseLink = t => `<a class="ui-link" href="${esc(A.frame.href(`changelog.html#${t.releaseId}`))}">${esc(t.release)}</a>`;
     const cards = big.map(t => {
       const demo = o.demo && o.demo[t.name] ? `<div class="app-new-demo">${o.demo[t.name]}</div>` : "";
@@ -74,7 +76,7 @@
       const copy = t.kind === "type" ? `--type-${t.name}` : `--${t.name}`;
       return `<article class="ui-card" aria-labelledby="new-${esc(t.name)}"><div class="ui-card__head"><h3 class="ui-card__title" id="new-${esc(t.name)}">${S.copyName(t.name, copy)}</h3>${newBadge(t.name)}</div><div class="ui-card__body ui-stack ui-stack--16">${demo}<dl class="ui-metadata ui-metadata--horizontal" data-ui="metadata-list">${rows.map(r => `<div class="ui-metadata__item"><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl></div></article>`;
     });
-    const rest = small.length ? S.table(["토큰", "더한 판", "읽는 부품", "쓰임"], small.map(t => [H(`<span class="ui-table__primary">${S.copyName(t.name, `--${t.name}`)}</span>`), H(releaseLink(t)), H(t.components.length ? S.compLinks(t.components) : "—"), t.usage]), { caption: "같은 판에 더한 다른 토큰" }) : "";
+    const rest = small.length ? S.table(["토큰", RELEASE_HEAD, "읽는 부품", "쓰임"], small.map(t => [H(`<span class="ui-table__primary">${S.copyName(t.name, `--${t.name}`)}</span>`), H(releaseLink(t)), H(t.components.length ? S.compLinks(t.components) : "—"), t.usage]), { caption: "같은 판에 더한 다른 토큰" }) : "";
     return S.section(o.id || "new", "새로 생긴 토큰", `${muted(inline("`CHANGELOG.md` 「새로 생긴 것」의 토큰 줄에 나온 이름이다. 읽는 부품은 `src/css`에서 이 변수를 읽는 부품이고, 많이 읽는 순이다."))}<div class="ui-stack ui-stack--16">${cards.join("")}${rest}</div>`, { count: list.length });
   }
 
@@ -429,7 +431,7 @@
     };
     const cards = Object.keys(PAGES).map(k => `<li><a class="ui-card ui-card--interactive app-foundation-card" href="${esc(A.frame.href(PAGES[k].href))}"><span class="ui-card__title">${esc(PAGES[k].title)}</span><span class="ui-card__meta">${esc(counts[k])}</span>${S.leadText(rules(k)[0].blocks) ? `<span class="ui-text ui-text--sm ui-text--muted ui-text--clamp-3">${S.plain(S.leadText(rules(k)[0].blocks))}</span>` : ""}</a></li>`).join("");
     const all = data.guides.foundations.newTokens;
-    const newTable = S.table(["토큰", "묶음", "더한 판", "쓰임"], all.map(t => {
+    const newTable = S.table(["토큰", "묶음", RELEASE_HEAD, "쓰임"], all.map(t => {
       const page = PAGES[KIND_PAGE[t.kind]];
       const id = t.kind === "type" ? `type-${t.name}` : t.name;
       return [H(`<span class="ui-table__primary">${S.copyName(t.name, t.kind === "type" ? `--type-${t.name}` : `--${t.name}`)}${newBadge(t.name)}</span>`), H(page ? `<a class="ui-link" href="${esc(A.frame.href(`${page.href}#token-${id}`))}">${esc(page.title)}</a>` : esc(t.kind)), H(`<a class="ui-link" href="${esc(A.frame.href(`changelog.html#${t.releaseId}`))}">${esc(t.release)}</a>`), t.usage];
