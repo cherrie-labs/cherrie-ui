@@ -53,7 +53,8 @@
     .app-recent > tbody > tr > [data-col="date"] { order: 4; font-variant-numeric: tabular-nums; }
     .app-recent > tbody > tr > [data-col="date"] > .ui-table__sub { display: inline; margin: 0 0 0 var(--space-4); font: inherit; color: inherit; }
     .app-recent > tbody > tr > [data-col="cat"] { order: 5; }
-    .app-recent > tbody > tr > [data-col="cat"] .ui-tag { height: auto; padding: 0; border: 0; background: none; font: inherit; color: inherit; }
+    .app-recent > tbody > tr > [data-col="cat"] .ui-tag { height: auto; padding: 0; gap: 0; border: 0; background: none; font: inherit; color: inherit; }
+    /* 나눈 거래의 분류 사이 「·」: 태그 사이 빈칸(약 4px)이 왼쪽 틈을 채우므로 왼쪽 2 · 오른쪽 6 으로 양쪽 틈이 같다. 태그의 gap 은 0 으로 둔다 */
     .app-recent > tbody > tr > [data-col="cat"] .ui-tag + .ui-tag::before { content: "·"; margin-inline: var(--space-2) var(--space-6); color: var(--text-3); }
     .app-recent > tbody > tr > [data-col="name"] > .ui-table__sub { order: 6; flex: 0 1 auto; min-width: 0; margin: var(--space-2) 0 0; font: var(--type-body-sm); color: var(--text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .app-recent > tbody > tr > [data-col="name"] > .ui-table__sub::before { content: "·"; margin-inline: var(--space-6); color: var(--text-3); }
