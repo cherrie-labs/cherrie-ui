@@ -45,6 +45,17 @@ def preset_blocks(doc):
     return out
 
 
+def narrow_decls(st):
+    """글자 스타일의 좁은 폭 값. 크기·줄 높이에 더해 굵기·자간도 받는다(heading-2 는 600, -0.01em)."""
+    n, nw = st["name"], st["narrow"]
+    out = [f"--type-{n}-size: {nw['fontSize']}", f"--type-{n}-line: {nw['lineHeight']}"]
+    if "fontWeight" in nw:
+        out.append(f"--type-{n}-weight: {nw['fontWeight']}")
+    if "letterSpacing" in nw:
+        out.append(f"--type-{n}-tracking: {nw['letterSpacing']}")
+    return out
+
+
 def media_block(query, decls):
     """@media 안 :root 한 블록. 선언이 없으면 아무것도 내지 않는다."""
     if not decls:
@@ -88,9 +99,7 @@ def main():
         lines.append(f"  --type-{n}: var(--type-{n}-weight) var(--type-{n}-size)/var(--type-{n}-line) var(--font-{fam});")
     lines += ["}", ""]
     lines += preset_blocks(doc)
-    lines += media_block(NARROW_MEDIA, [
-        decl for st, _ in styles if "narrow" in st
-        for decl in (f"--type-{st['name']}-size: {st['narrow']['fontSize']}", f"--type-{st['name']}-line: {st['narrow']['lineHeight']}")])
+    lines += media_block(NARROW_MEDIA, [decl for st, _ in styles if "narrow" in st for decl in narrow_decls(st)])
     lines += media_block(COARSE_MEDIA, [
         f"--{t['name']}: {t['coarse']}" for body in doc.values() if isinstance(body, dict)
         for t in body.get("tokens", []) if "coarse" in t])

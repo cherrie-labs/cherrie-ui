@@ -487,6 +487,16 @@
 
 @media (max-width: 599.98px) {
   :root {
+    --type-display-size: 31px;
+    --type-display-line: 38px;
+    --type-heading-1-size: 24px;
+    --type-heading-1-line: 32px;
+    --type-heading-2-size: 18px;
+    --type-heading-2-line: 26px;
+    --type-heading-2-weight: 600;
+    --type-heading-2-tracking: -0.01em;
+    --type-heading-3-size: 17px;
+    --type-heading-3-line: 24px;
     --type-section-title-size: 17px;
     --type-section-title-line: 24px;
     --type-body-size: 16px;

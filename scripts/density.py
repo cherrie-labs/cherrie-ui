@@ -22,8 +22,8 @@ PX = re.compile(r"^(-?\d+(?:\.\d+)?)px$")
 REF = re.compile(r"^\{(.+)\}$")
 VAR = re.compile(r"^var\(--([a-z0-9-]+)\)$")
 MEDIA_ORDER = ("narrow", "touch", "typeNarrow")
-# 검사 5 가 보는 폭. 제목 스타일의 좁은 폭 값이 토큰에 올라오면 (False, True)
-HEADING_WIDTHS = (False,)
+# 검사 5 가 보는 폭(넓은 폭 · 600px 미만)
+HEADING_WIDTHS = (False, True)
 
 
 # ── 값 풀기 ──
@@ -392,9 +392,7 @@ def check(doc, lines, blocks):
 
     frames = [None] + list(den.get("frames", {}))
 
-    # 5. 제목 순서. 틀이 없는 쪽과 틀마다 본다. 좁은 폭은 제목 스타일(display · heading-1~3)의 좁은 폭 값이
-    #    tokens.json 에 올라온 뒤 함께 본다. 지금은 그 값이 heading.css 의 클래스 규칙에 있어, 토큰만으로는
-    #    compact 읽는 글 h3(16)와 본문(16)이 같다
+    # 5. 제목 순서. 틀이 없는 쪽과 틀마다, 넓은 폭과 좁은 폭에서 본다
     for frame in frames:
         for lv in lvs:
             for narrow in HEADING_WIDTHS:

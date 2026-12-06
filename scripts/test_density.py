@@ -65,6 +65,15 @@ class DensityCheckTest(unittest.TestCase):
         # 절 제목을 카드 제목보다 작게
         self.assertCaught(errors(self.broken(lambda d: role(d, "heading-section")["values"].update(regular="body-sm"))), "[5 제목 순서]")
 
+    def test_5_heading_order_narrow(self):
+        # heading-3 의 좁은 폭 값(17)이 없으면 compact 읽는 글 h3(16)와 좁은 폭 본문(16)이 같아진다. 넓은 폭은 통과한다
+        def drop(d):
+            st = next(s for g in d["type"]["groups"] for s in g["styles"] if s["name"] == "heading-3")
+            del st["narrow"]
+        errs = errors(self.broken(drop))
+        self.assertCaught(errs, "[5 제목 순서] compact 좁은 폭")
+        self.assertFalse(any("넓은 폭" in e for e in errs), errs)
+
     def test_6_floating_list(self):
         def drop(d):
             d["density"]["floating"]["selectors"] = [s for s in d["density"]["floating"]["selectors"] if s != ".ui-listbox"]

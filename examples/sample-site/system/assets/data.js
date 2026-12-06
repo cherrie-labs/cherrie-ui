@@ -2774,7 +2774,11 @@ window.SystemData = {
       "fontWeight": 700,
       "letterSpacing": "-0.03em",
       "sample": "1,284건 · 98.2%",
-      "usage": "답 숫자를 담은 화면 제목(「오늘 출고할 주문 9건」)·첫 화면의 큰 숫자. 숫자에는 tabular-nums 를 켠다."
+      "usage": "답 숫자를 담은 화면 제목(「오늘 출고할 주문 9건」)·첫 화면의 큰 숫자. 숫자에는 tabular-nums 를 켠다. 599px 이하 화면에서는 31px / 38px.",
+      "narrow": {
+       "fontSize": "31px",
+       "lineHeight": "38px"
+      }
      },
      {
       "name": "heading-1",
@@ -2783,7 +2787,11 @@ window.SystemData = {
       "fontWeight": 700,
       "letterSpacing": "-0.02em",
       "sample": "결제 수단 관리",
-      "usage": "화면 제목 h1. 500px 이하 화면의 `ui-heading--1`은 24px / 32px."
+      "usage": "화면 제목 h1. 599px 이하 화면에서는 24px / 32px.",
+      "narrow": {
+       "fontSize": "24px",
+       "lineHeight": "32px"
+      }
      },
      {
       "name": "heading-2",
@@ -2792,7 +2800,13 @@ window.SystemData = {
       "fontWeight": 700,
       "letterSpacing": "-0.02em",
       "sample": "최근 주문 12건",
-      "usage": "대화상자·서랍 제목, 큰 절 제목."
+      "usage": "대화상자·서랍 제목, 큰 절 제목. 599px 이하 화면에서는 18px / 26px, 굵기 600, 자간 -0.01em.",
+      "narrow": {
+       "fontSize": "18px",
+       "lineHeight": "26px",
+       "fontWeight": 600,
+       "letterSpacing": "-0.01em"
+      }
      },
      {
       "name": "heading-3",
@@ -2801,7 +2815,11 @@ window.SystemData = {
       "fontWeight": 600,
       "letterSpacing": "-0.01em",
       "sample": "배송지 · Seoul",
-      "usage": "카드 제목·상단 바 제목."
+      "usage": "카드 제목·상단 바 제목. 599px 이하 화면에서는 17px / 24px(좁은 폭 본문 16px보다 크다).",
+      "narrow": {
+       "fontSize": "17px",
+       "lineHeight": "24px"
+      }
      },
      {
       "name": "stat",
@@ -18681,11 +18699,15 @@ window.SystemData = {
           [
            "`DataTable` 행 높이 탭의 속성이 `data-density`에서 `data-rows`로, 값 `compact`가 `single`로 바뀌었다. 라벨은 아직 「촘촘 · 기본 · 넉넉」이다. `single`이 보조 줄까지 숨기게 되면 라벨을 「한 줄」로 바꾼다. 판 3 동안은 옛 속성(`data-density`)과 옛 값(`compact`)도 읽는다. 스크립트가 시작할 때 옛 속성을 `data-rows`로 바꿔 쓰고 지운다",
            "탭 단추의 `data-density=\"compact\"`·`\"default\"`·`\"comfortable\"`을 `data-rows=\"single\"`·`\"default\"`·`\"comfortable\"`로 바꾼다. 스크립트가 돌기 전(또는 스크립트 없이)에는 옛 속성에 밀도 선택자(`[data-density]`)가 걸려, 그 탭 단추 하나에 밀도 역할 토큰이 다시 선언된다"
+          ],
+          [
+           "제목 스타일 넷의 좁은 폭 값이 `heading.css`의 클래스 규칙에서 글자 토큰(`tokens.json`의 `narrow`)으로 올라갔다. 경계도 500px에서 599.98px 하나로 합쳤다. 600px 미만에서 `display` 31/38, `heading-1` 24/32, `heading-2` 18/26 600(자간 -0.01em), `heading-3` 17/24다. 그래서 `ui-heading--*`뿐 아니라 `--type-display*`·`--type-heading-1~3*`을 읽는 모든 자리가 함께 바뀐다. 카드·빈 상태·폼 묶음 제목, 대화상자·서랍·시트 제목, 읽는 글 h1~h3, 클래스 없는 `ui-heading`, 상단 막대 상표, 요약 숫자(`ui-section-summary__count`), 타이머 숫자, OTP 칸이 그렇다. 500~599px에서는 `ui-heading--1`·`--display`도 이제 작은 값이다. 600px 미만의 `ui-heading--display-lg`는 36/44가 아니라 `display`의 좁은 폭 값(31/38)으로 내려간다. 읽는 글(`ui-prose`)의 h2와 h3은 600px 미만에서 18/26 600과 17/24 600이 된다(전에는 20/28 700과 16/24 600). 둘의 크기 차는 1px이고 굵기가 같다. 같은 쪽 절 제목(`ui-section__title`, 17/24 600)과 h3도 같다",
+           "제품 CSS가 600px 미만에서 이 변수를 읽어 넓은 폭 크기를 기대했다면 그 자리를 다시 본다. 500px 경계에 맞춰 제목 크기를 따로 적은 규칙은 지운다. 읽는 글 h2와 h3을 600px 미만에서도 갈라 보여야 하면 제품 층에서 `.ui-prose h2`의 굵기를 700으로 둔다"
           ]
          ]
         }
        ],
-       "count": 2
+       "count": 3
       },
       {
        "title": "새로 생긴 것",
@@ -20320,7 +20342,7 @@ window.SystemData = {
           "blocks": [
            {
             "t": "p",
-            "text": "스타일은 아래 표에서 고른다. 새 크기는 밀도 역할 표(`tokens.json`의 `density.roles`)에 그 크기가 들어갈 자리가 있을 때만 더한다. `title-lg`·`body-xl`이 그렇게 더한 것이다(2026-12-07). 크기·줄 높이는 px이다. 「좁은 폭」은 599px 이하 화면이고, `ui-heading--1`·`ui-heading--display`만 500px 이하다. 「…만」이라고 적은 칸은 토큰 값은 그대로이고 그 클래스만 바뀐다."
+            "text": "스타일은 아래 표에서 고른다. 새 크기는 밀도 역할 표(`tokens.json`의 `density.roles`)에 그 크기가 들어갈 자리가 있을 때만 더한다. `title-lg`·`body-xl`이 그렇게 더한 것이다(2026-12-07). 크기·줄 높이는 px이다. 「좁은 폭」은 599px 이하 화면이다. 「…만」이라고 적은 칸은 토큰 값은 그대로이고 그 클래스만 바뀐다."
            },
            {
             "t": "table",
@@ -20336,35 +20358,35 @@ window.SystemData = {
               "`display-lg`",
               "56/64",
               "700",
-              "`ui-heading--display-lg`만 36/44",
+              "`ui-heading--display-lg`만 `display`의 좁은 폭 값(31/38)",
               "랜딩 첫 제목. 한 화면에 하나"
              ],
              [
               "`display`",
               "36/44",
               "700",
-              "`ui-heading--display`만 31/38",
+              "31/38",
               "답 숫자를 담은 화면 제목(「오늘 출고할 주문 9건」)"
              ],
              [
               "`heading-1`",
               "26/32",
               "700",
-              "`ui-heading--1`만 24/32",
+              "24/32",
               "화면 제목 h1, 상품 이름"
              ],
              [
               "`heading-2`",
               "20/28",
               "700",
-              "`ui-heading--2`만 18/26 600",
+              "18/26 600, 자간 -0.01em",
               "대화상자·서랍·시트 제목, 랜딩 절 제목"
              ],
              [
               "`heading-3`",
               "16/24",
               "600",
-              "`ui-heading--3`·`ui-card__title`만 17/24",
+              "17/24",
               "카드 제목, 상단 막대 제목"
              ],
              [
@@ -20466,7 +20488,7 @@ window.SystemData = {
           "blocks": [
            {
             "t": "p",
-            "text": "**요약 숫자는 제목보다 한 단계 가볍다.** `stat`은 600이고 상한 28px이다. 화면 제목 `display` 36px의 78%라, 요약 타일 숫자가 화면 제목과 겨루지 않는다. 상품 상세의 대표 가격도 이름보다 작게 둔다. 샘플 상점은 가격 22/28 600(좁은 폭 20), 이름 `heading-1` 26(500px 이하 24)이다."
+            "text": "**요약 숫자는 제목보다 한 단계 가볍다.** `stat`은 600이고 상한 28px이다. 화면 제목 `display` 36px의 78%라, 요약 타일 숫자가 화면 제목과 겨루지 않는다. 상품 상세의 대표 가격도 이름보다 작게 둔다. 샘플 상점은 가격 22/28 600(좁은 폭 20), 이름 `heading-1` 26(599px 이하 24)이다."
            }
           ]
          },
@@ -20490,7 +20512,7 @@ window.SystemData = {
           "blocks": [
            {
             "t": "p",
-            "text": "**좁은 화면(599px 이하)에서는 본문 두 단계와 절 제목(`section-title`)이 커진다.** `body`가 14/22에서 16/24로, `body-sm`이 13/20에서 14/20으로, `section-title`이 15/24에서 17/24로 바뀐다. 390px 휴대폰에서 본문은 16px, 표 칸 글자는 14px이다. `:root` 변수는 컨테이너 쿼리로 바꿀 수 없어 화면 폭 `@media (max-width: 599.98px)`로 나눈다. 그래서 넓은 화면 안의 좁은 상자에서는 커지지 않는다. 변수를 읽는 부품은 따로 고치지 않아도 따라온다. 이 셋 밖의 스타일(`label`·`caption`·`heading-*`·`stat` 등)은 미디어 쿼리로 바뀌지 않는다."
+            "text": "**좁은 화면(599px 이하)에서는 본문 두 단계와 절 제목(`section-title`)이 커지고, 큰 제목 넷의 값이 바뀐다.** `body`가 14/22에서 16/24로, `body-sm`이 13/20에서 14/20으로, `section-title`이 15/24에서 17/24로 바뀐다. `display`는 31/38, `heading-1`은 24/32, `heading-2`는 18/26 600(자간 -0.01em), `heading-3`은 17/24다(2026-12-07에 `heading.css`의 클래스 규칙에서 토큰으로 올렸다. 경계도 500px에서 599px 하나로 합쳤다). 390px 휴대폰에서 본문은 16px, 표 칸 글자는 14px이다. `:root` 변수는 컨테이너 쿼리로 바꿀 수 없어 화면 폭 `@media (max-width: 599.98px)`로 나눈다. 그래서 넓은 화면 안의 좁은 상자에서는 커지지 않는다. 변수를 읽는 부품은 따로 고치지 않아도 따라온다. 이 일곱 밖의 스타일(`label`·`caption`·`stat` 등)은 미디어 쿼리로 바뀌지 않는다."
            }
           ]
          },
