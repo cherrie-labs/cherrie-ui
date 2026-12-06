@@ -33,7 +33,6 @@
     const clear = document.createElement("button");
     clear.type = "button"; clear.className = "ui-multi-select__clear"; clear.tabIndex = -1; clear.hidden = true;
     clear.setAttribute("aria-label", "모두 지우기");
-    clear.setAttribute("title", "모두 지우기");
     clear.appendChild(Armatura.icon("x", { weight: "bold" }));
     const toggle = document.createElement("button");
     toggle.type = "button"; toggle.className = "ui-multi-select__toggle"; toggle.tabIndex = -1;

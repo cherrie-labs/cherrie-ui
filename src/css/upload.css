@@ -35,7 +35,8 @@
 .ui-upload__item[data-state="closing"] { animation: ui-upload-out var(--duration-quick) var(--ease-smooth-out) forwards; }
 .ui-upload__item[data-state="error"] { border-color: var(--danger); }
 .ui-upload__info { display: flex; align-items: baseline; gap: var(--space-8); min-width: 0; }
-.ui-upload__name { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--type-label); color: var(--text); }
+/* 파일 이름은 자르지 않는다. 긴 이름은 글자 단위로 꺾어 전체가 보인다(손가락 화면에는 title 말풍선이 없다) */
+.ui-upload__name { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; font: var(--type-label); color: var(--text); }
 .ui-upload__size { flex: none; font: 500 var(--type-caption-size)/var(--type-caption-line) var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text-3); }
 .ui-upload__item > .ui-btn { grid-column: 2; grid-row: 1; }
 .ui-upload__item > .ui-progress, .ui-upload__error { grid-column: 1 / -1; }

@@ -1,12 +1,13 @@
 (() => {
   const INTERVAL = 60000;
 
+  /* 전체 시각을 title 말풍선에 두지 않는다. 손가락 화면에는 마우스 올림이 없어 볼 수 없다.
+     하루 안은 「3시간 전」, 그보다 오래면 날짜(「12월 3일」)가 보이는 글자에 들어간다 */
   function render(el, animate) {
     const iso = el.getAttribute("datetime");
     const style = el.getAttribute("data-style") || "relative";
     const f = Armatura.format;
     const text = style === "relative" ? f.relative(iso, Armatura.nowFor(el)) : f.date(iso, style);
-    el.setAttribute("title", f.date(iso, "full"));
     if (el.textContent === text) return;
     el.textContent = text;
     if (animate && !Armatura.motion.reduced()) {

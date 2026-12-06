@@ -45,16 +45,14 @@
   function set(idOrEl, value) {
     const el = Armatura.byId(idOrEl);
     if (!el) return;
-    /* 줄여 쓴 숫자는 정확한 값을 title 로 남긴다 */
-    if (groupFormat(el) === "compact" && typeof value === "number") el.setAttribute("title", new Intl.NumberFormat("ko-KR").format(value));
     render(el, format(el, value), true);
   }
 
   /* data-ui="stat" 는 큰 숫자 요소(.ui-stat__number)에 단다. 처음 글자를 칸으로 쪼갠다(움직임 없이) */
   Armatura.register("stat", el => {
     const text = el.textContent.trim();
+    /* 줄인 꼴(compact)은 정확한 값을 화면에 남기지 않는다. 정확한 값이 필요한 묶음은 exact 로 둔다 */
     const n = groupFormat(el) === "compact" ? parse(text) : null;
-    if (n !== null) el.setAttribute("title", text);
     render(el, n === null ? text : format(el, n), false);
   });
 

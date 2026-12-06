@@ -77,7 +77,7 @@ App.ready(() => {
 
   /* ── 기능 3: 오지 않은 손님 ── */
   const ns = SampleWaitlist.noShows(S);
-  $("f3-table").innerHTML = `<table class="ui-table"><caption class="ui-sr-only">오지 않은 손님</caption><thead><tr><th scope="col">손님</th><th scope="col">마지막으로 오지 않은 날</th><th scope="col" class="ui-table__num">횟수</th></tr></thead><tbody>${ns.map(r => `<tr><td><span class="ui-table__primary">${esc(r.name)}</span><span class="ui-table__sub">뒷자리 ${r.phone}</span></td><td>${F.date(r.last)}${W.now - r.last < 7 * 86400000 ? `<span class="ui-table__sub">${F.relative(r.last, W.now)}</span>` : ""}</td><td class="ui-table__num">${r.times}번</td></tr>`).join("")}</tbody></table>`;
+  $("f3-table").innerHTML = `<table class="ui-table"><caption class="ui-sr-only">오지 않은 손님</caption><thead><tr><th scope="col">손님</th><th scope="col">마지막으로 오지 않은 날</th><th scope="col" class="ui-table__num">횟수</th></tr></thead><tbody>${ns.map(r => `<tr><td><span class="ui-table__primary">${esc(r.name)}</span><span class="ui-table__sub">뒷자리 ${r.phone}</span></td><td>${F.date(r.last)}${W.now - r.last < 7 * 86400000 ? `<span class="ui-table__sub">${W.now - r.last >= 86400000 ? `${Math.floor((W.now - r.last) / 86400000)}일 전` : F.relative(r.last, W.now)}</span>` : ""}</td><td class="ui-table__num">${r.times}번</td></tr>`).join("")}</tbody></table>`;
 
   /* ── 요금 ── */
   const billingEl = $("billing");

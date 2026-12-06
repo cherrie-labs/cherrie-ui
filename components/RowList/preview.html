@@ -58,17 +58,19 @@
     } else {
       end = '<span class="ui-row-list__cell ui-row-list__cell--end ' + (r.p === "P0" ? "ui-row-list__cell--accent" : "ui-row-list__cell--strong") + '">' + r.p + '</span>';
     }
-    return '<li class="ui-row-list__row" role="button" tabindex="0" data-key="t-' + i + '"' + (done ? ' data-state="done"' : "") + ' title="' + esc(r.t) + '">' +
+    return '<li class="ui-row-list__row" role="button" tabindex="0" data-key="t-' + i + '"' + (done ? ' data-state="done"' : "") + '>' +
       '<span class="ui-row-list__mark" aria-label="' + (done ? "완료" : "열림") + '"></span>' +
       '<span class="ui-row-list__title">' + esc(r.t) + '</span>' +
       '<span class="ui-row-list__cell"><span class="ui-row-list__kind" style="' + r.k[1] + '">' + r.k[0] + '</span></span>' + end +
-      '<span class="ui-row-list__cell ui-row-list__more"' + (r.pr && r.pr.length > 1 ? ' title="PR ' + r.pr.slice(1).map(n => "#" + n).join(" ") + '">+' + (r.pr.length - 1) : '>') + '</span></li>';
+      '<span class="ui-row-list__cell ui-row-list__more"' + (r.pr && r.pr.length > 1 ? '>+' + (r.pr.length - 1) + '<span class="ui-sr-only"> PR 더 있음</span>' : '>') + '</span></li>';
   }).join("");
   document.getElementById("pv-rows-n").innerHTML = document.getElementById("pv-rows").innerHTML.replace(/ tabindex="0"/g, ' tabindex="-1"');
   document.getElementById("pv-rl").addEventListener("ui-row-list:open", e => {
     document.querySelectorAll(".ui-row-list__row[aria-selected]").forEach(r => { r.removeAttribute("aria-selected"); });
     e.detail.row.setAttribute("aria-selected", "true");
-    document.getElementById("pv-out").textContent = "열린 행: " + e.detail.row.querySelector(".ui-row-list__title").textContent;
+    /* 두 줄을 넘어 잘린 제목과 +n 으로 접힌 PR 번호는 상세(여기서는 결과 줄)에 전체를 보인다 */
+    const r = rows[Number(String(e.detail.key).slice(2))];
+    document.getElementById("pv-out").textContent = "열린 행: " + r.t + (r.pr ? " · PR " + r.pr.map(n => "#" + n).join(" ") : "");
   });
 })();
 </script>

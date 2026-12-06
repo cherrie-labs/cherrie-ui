@@ -796,7 +796,6 @@
         if (hor) {
           const t = svg("text", { x: left - 10, y: center, "text-anchor": "end", "dominant-baseline": "central", class: "ui-chart__tick ui-chart__tick--cat" }, gAxis);
           const tt = truncate(c, left - 10, 12); t.textContent = tt;
-          if (tt !== c) svg("title", null, t).textContent = c;
         } else {
           const avail = bandLen * every - 6;
           const vt = truncate(c, avail, 12);
@@ -805,7 +804,6 @@
           const edge = center + half > W ? { x: W, a: "end" } : center - half < 0 ? { x: 0, a: "start" } : { x: center, a: "middle" };
           const node = svg("text", { x: edge.x, y: H - bottom + 18, "text-anchor": edge.a, class: "ui-chart__tick ui-chart__tick--x" }, gAxis);
           node.textContent = vt;
-          if (vt !== c) svg("title", null, node).textContent = c;
         }
       });
 
@@ -846,7 +844,6 @@
           const name = svg("text", { x: 0, y: cy, "dominant-baseline": "central", class: "ui-chart__tick ui-chart__tick--cat" }, gAxis);
           const nm = truncate(cats[bi], Math.max(24, W - vw - 12), 12);
           name.textContent = nm;
-          if (nm !== cats[bi]) svg("title", null, name).textContent = cats[bi];
           if (v !== null) putLabel(gMarks, { x: W, y: cy, "text-anchor": "end", "dominant-baseline": "central" }, bi);
           if (v !== null && v > 0 && max > 0) {
             const rc = { x: 0, y: y + ROW_NAME + 4, w: Math.max(2, W * v / max), h: ROW_BAR };

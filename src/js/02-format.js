@@ -66,10 +66,19 @@
     if (min < 60) return `${min}분${suffix}`;
     const hour = Math.floor(abs / 3600000);
     if (hour < 24) return `${hour}시간${suffix}`;
-    const day = Math.floor(abs / 86400000);
-    if (day === 1) return future ? "내일" : "어제";
-    if (day <= 7) return `${day}일${suffix}`;
-    return date(d, "short");
+    return day(d, base);
+  }
+
+  /* 하루가 넘은 시각은 날짜로 쓴다: 「12월 3일」, 해가 다르면 「2025년 12월 3일」.
+     「10일 전」은 날짜를 찾기 어렵고, 전체 시각을 title 말풍선에 숨기면 손가락 화면에서 볼 수 없다 */
+  function day(v, now) {
+    const d = toDate(v);
+    if (!d) return DASH;
+    const base = toDate(now) || Armatura.now();
+    const p = parts(d);
+    const same = p.year === parts(base).year;
+    if (/^ko/i.test(locale)) return `${same ? "" : `${p.year}년 `}${Number(p.month)}월 ${Number(p.day)}일`;
+    return dtf(same ? "md" : "ymd", same ? { month: "short", day: "numeric" } : { year: "numeric", month: "short", day: "numeric" }).format(d);
   }
 
   function nf(key, opts) {
@@ -175,7 +184,7 @@
   }
 
   Armatura.format = {
-    date, relative, number, percent,
+    date, relative, day, number, percent,
     currency, bytes, duration, compact, setLocale
   };
 })();

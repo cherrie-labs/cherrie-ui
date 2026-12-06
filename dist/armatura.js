@@ -417,10 +417,19 @@ window.Armatura = Armatura;
     if (min < 60) return `${min}분${suffix}`;
     const hour = Math.floor(abs / 3600000);
     if (hour < 24) return `${hour}시간${suffix}`;
-    const day = Math.floor(abs / 86400000);
-    if (day === 1) return future ? "내일" : "어제";
-    if (day <= 7) return `${day}일${suffix}`;
-    return date(d, "short");
+    return day(d, base);
+  }
+
+  /* 하루가 넘은 시각은 날짜로 쓴다: 「12월 3일」, 해가 다르면 「2025년 12월 3일」.
+     「10일 전」은 날짜를 찾기 어렵고, 전체 시각을 title 말풍선에 숨기면 손가락 화면에서 볼 수 없다 */
+  function day(v, now) {
+    const d = toDate(v);
+    if (!d) return DASH;
+    const base = toDate(now) || Armatura.now();
+    const p = parts(d);
+    const same = p.year === parts(base).year;
+    if (/^ko/i.test(locale)) return `${same ? "" : `${p.year}년 `}${Number(p.month)}월 ${Number(p.day)}일`;
+    return dtf(same ? "md" : "ymd", same ? { month: "short", day: "numeric" } : { year: "numeric", month: "short", day: "numeric" }).format(d);
   }
 
   function nf(key, opts) {
@@ -526,7 +535,7 @@ window.Armatura = Armatura;
   }
 
   Armatura.format = {
-    date, relative, number, percent,
+    date, relative, day, number, percent,
     currency, bytes, duration, compact, setLocale
   };
 })();
@@ -2810,7 +2819,6 @@ window.Armatura = Armatura;
         if (hor) {
           const t = svg("text", { x: left - 10, y: center, "text-anchor": "end", "dominant-baseline": "central", class: "ui-chart__tick ui-chart__tick--cat" }, gAxis);
           const tt = truncate(c, left - 10, 12); t.textContent = tt;
-          if (tt !== c) svg("title", null, t).textContent = c;
         } else {
           const avail = bandLen * every - 6;
           const vt = truncate(c, avail, 12);
@@ -2819,7 +2827,6 @@ window.Armatura = Armatura;
           const edge = center + half > W ? { x: W, a: "end" } : center - half < 0 ? { x: 0, a: "start" } : { x: center, a: "middle" };
           const node = svg("text", { x: edge.x, y: H - bottom + 18, "text-anchor": edge.a, class: "ui-chart__tick ui-chart__tick--x" }, gAxis);
           node.textContent = vt;
-          if (vt !== c) svg("title", null, node).textContent = c;
         }
       });
 
@@ -2860,7 +2867,6 @@ window.Armatura = Armatura;
           const name = svg("text", { x: 0, y: cy, "dominant-baseline": "central", class: "ui-chart__tick ui-chart__tick--cat" }, gAxis);
           const nm = truncate(cats[bi], Math.max(24, W - vw - 12), 12);
           name.textContent = nm;
-          if (nm !== cats[bi]) svg("title", null, name).textContent = cats[bi];
           if (v !== null) putLabel(gMarks, { x: W, y: cy, "text-anchor": "end", "dominant-baseline": "central" }, bi);
           if (v !== null && v > 0 && max > 0) {
             const rc = { x: 0, y: y + ROW_NAME + 4, w: Math.max(2, W * v / max), h: ROW_BAR };
@@ -8426,6 +8432,16 @@ window.Armatura = Armatura;
       fig.appendChild(img); fig.appendChild(cap);
       p.parentNode.replaceChild(fig, p);
     });
+    /* 글 사이 그림과 링크의 제목(title)은 말풍선에만 보여 휴대폰에서 읽을 수 없다.
+       제목을 지우고 요소 바로 뒤에 「(설명)」 글자로 붙인다. 링크 글자와 같은 제목은 그냥 지운다 */
+    [].forEach.call(el.querySelectorAll("img[title], a[title]"), node => {
+      const t = node.getAttribute("title").trim();
+      node.removeAttribute("title");
+      if (!t || t === node.textContent.trim()) return;
+      const note = mk("span", "ui-prose__title-note");
+      note.textContent = ` (${t})`;
+      node.parentNode.insertBefore(note, node.nextSibling);
+    });
     /* 코드 블록: mermaid 는 뷰어로, 나머지는 CodeBlock 으로 */
     [].forEach.call(el.querySelectorAll("pre > code"), code => {
       const pre = code.parentNode;
@@ -9245,7 +9261,6 @@ window.Armatura = Armatura;
     const clear = document.createElement("button");
     clear.type = "button"; clear.className = "ui-multi-select__clear"; clear.tabIndex = -1; clear.hidden = true;
     clear.setAttribute("aria-label", "모두 지우기");
-    clear.setAttribute("title", "모두 지우기");
     clear.appendChild(Armatura.icon("x", { weight: "bold" }));
     const toggle = document.createElement("button");
     toggle.type = "button"; toggle.className = "ui-multi-select__toggle"; toggle.tabIndex = -1;
@@ -10948,16 +10963,14 @@ window.Armatura = Armatura;
   function set(idOrEl, value) {
     const el = Armatura.byId(idOrEl);
     if (!el) return;
-    /* 줄여 쓴 숫자는 정확한 값을 title 로 남긴다 */
-    if (groupFormat(el) === "compact" && typeof value === "number") el.setAttribute("title", new Intl.NumberFormat("ko-KR").format(value));
     render(el, format(el, value), true);
   }
 
   /* data-ui="stat" 는 큰 숫자 요소(.ui-stat__number)에 단다. 처음 글자를 칸으로 쪼갠다(움직임 없이) */
   Armatura.register("stat", el => {
     const text = el.textContent.trim();
+    /* 줄인 꼴(compact)은 정확한 값을 화면에 남기지 않는다. 정확한 값이 필요한 묶음은 exact 로 둔다 */
     const n = groupFormat(el) === "compact" ? parse(text) : null;
-    if (n !== null) el.setAttribute("title", text);
     render(el, n === null ? text : format(el, n), false);
   });
 
@@ -11994,12 +12007,13 @@ window.Armatura = Armatura;
 (() => {
   const INTERVAL = 60000;
 
+  /* 전체 시각을 title 말풍선에 두지 않는다. 손가락 화면에는 마우스 올림이 없어 볼 수 없다.
+     하루 안은 「3시간 전」, 그보다 오래면 날짜(「12월 3일」)가 보이는 글자에 들어간다 */
   function render(el, animate) {
     const iso = el.getAttribute("datetime");
     const style = el.getAttribute("data-style") || "relative";
     const f = Armatura.format;
     const text = style === "relative" ? f.relative(iso, Armatura.nowFor(el)) : f.date(iso, style);
-    el.setAttribute("title", f.date(iso, "full"));
     if (el.textContent === text) return;
     el.textContent = text;
     if (animate && !Armatura.motion.reduced()) {
@@ -12626,19 +12640,9 @@ window.Armatura = Armatura;
       } else return;
       e.preventDefault();if (next) focus(next);
     }
-    /* 한 줄 말줄임으로 잘린 이름에만 title 로 전체 이름을 단다. 폭은 펼침·창 크기에 따라 바뀌므로 포인터가 오거나 초점이 올 때 잰다 */
-    function hint(e) {
-      const t = e.target;
-      const r = t.closest?.(".ui-tree__row") || (t.getAttribute?.("role") === "treeitem" ? row(t) : null);
-      const label = r && root.contains(r) && r.querySelector(".ui-tree__label");
-      if (!label) return;
-      if (label.scrollWidth > label.clientWidth) label.title = label.textContent.trim();
-      else label.removeAttribute("title");
-    }
-    root.addEventListener("pointerover", hint); root.addEventListener("focusin", hint);
     root.addEventListener("click", click);root.addEventListener("keydown", key);
     states.set(root, { expand, select });
-    return () => { clearTimeout(timer); root.removeEventListener("pointerover", hint); root.removeEventListener("focusin", hint); root.removeEventListener("click", click); root.removeEventListener("keydown", key); states.delete(root); };
+    return () => { clearTimeout(timer); root.removeEventListener("click", click); root.removeEventListener("keydown", key); states.delete(root); };
   });
   Armatura.treeList = {
     expand(item, open) { item = Armatura.byId(item); const root = item && item.closest('[data-ui~="tree-list"]'); if (states.has(root)) states.get(root).expand(item, open !== false); },
@@ -12669,7 +12673,6 @@ window.Armatura = Armatura;
     const name = document.createElement("span");
     name.className = "ui-upload__name";
     name.textContent = file.name;
-    name.title = file.name;
     const size = document.createElement("span");
     size.className = "ui-upload__size";
     size.textContent = sizeText(file.size);

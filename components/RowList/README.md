@@ -23,7 +23,7 @@
       <span class="ui-row-list__title">판정·위반 없음 아지트 Command 호출</span>
       <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-2)">API</span></span>
       <span class="ui-row-list__cell ui-row-list__cell--end">10-13 · <a class="ui-link" href="…" target="_blank" rel="noopener">#234<span aria-hidden="true">↗</span></a></span>
-      <span class="ui-row-list__cell ui-row-list__more" title="PR #233 #230">+2</span>
+      <span class="ui-row-list__cell ui-row-list__more">+2<span class="ui-sr-only"> PR 더 있음</span></span>
     </li>
   </ul>
 </div>
@@ -31,9 +31,9 @@
 
 - 열은 `--_cols`로 준다(기본 `28px minmax(0, 1fr) max-content`). 행은 그 열을 subgrid로 나눠 쓴다. 행 안 칸의 개수와 순서가 열과 같아야 한다.
 - 앞 표식(`__mark`): 없음 = 열림(빈 원), `data-state="done"` = 끝남(채움 원 + 체크, 제목이 한 단계 옅어진다), `data-state="blocked"` = 막힘(빨간 테두리 원). 표식에 `aria-label`로 낱말을 준다.
-- 제목(`__title`)은 두 줄까지 보이고 넘치면 자른다. 전체 글자는 행의 `title`에 둔다. 아랫줄 설명은 `<small>`이다.
+- 제목(`__title`)은 두 줄까지 보이고 넘치면 자른다. 전체 제목은 행을 열면 나오는 상세에 둔다. 행의 `title` 말풍선에 두지 않는다(손가락 화면에는 마우스 올림이 없다). 아랫줄 설명은 `<small>`이다.
 - 분류(`__kind`)는 색 점과 낱말이다. 상태가 아니므로 상태 색이 아니라 차트 색(`--_c: var(--data-1)` …)을 쓰고, 한 제품 안에서 분류마다 색을 고정한다.
-- 끝 칸(`__cell--end`)은 오른쪽 정렬이고 본문 글꼴에 `tabular-nums`다(날짜·번호의 자릿수 폭이 같다). 상태에 따라 한 칸이 다른 값을 맡는다: 열린 일은 우선순위(`--accent` P0, `--strong` P1), 끝난 일은 완료일과 PR. 둘 이상이면 첫 개만 끝 칸에 두고, 나머지 수 `+n`은 **끝 칸 뒤의 따로 된 열**(`__cell __more`)에 둔다. 끝 칸 안에 붙이면 그 줄만 날짜·번호가 왼쪽으로 밀려 열이 어긋난다. `+n`이 없는 줄도 빈 칸으로 자리를 지킨다.
+- 끝 칸(`__cell--end`)은 오른쪽 정렬이고 본문 글꼴에 `tabular-nums`다(날짜·번호의 자릿수 폭이 같다). 상태에 따라 한 칸이 다른 값을 맡는다: 열린 일은 우선순위(`--accent` P0, `--strong` P1), 끝난 일은 완료일과 PR. 둘 이상이면 첫 개만 끝 칸에 두고, 나머지 수 `+n`은 **끝 칸 뒤의 따로 된 열**(`__cell __more`)에 두고, 나머지 PR 번호는 상세에 보인다. 끝 칸 안에 붙이면 그 줄만 날짜·번호가 왼쪽으로 밀려 열이 어긋난다. `+n`이 없는 줄도 빈 칸으로 자리를 지킨다.
 - 머리(`__head`)는 표지 한 줄이다(건수는 데이터에서 센다).
 
 ## 행동
@@ -60,5 +60,5 @@
 RowList는 줄을 쌓지 않는다. 열이 표식·제목·끝 칸 셋 안팎이라 390px 휴대폰(목록 폭 358px)에서도 한 줄에 든다.
 
 - 화면 폭 480px 이하(`@media`)에서 열 사이가 16에서 10으로 줄고 `[data-collapse]` 칸이 숨는다. 목록 폭이 아니라 화면 폭이 기준이라, 넓은 화면의 좁은 칸 안에서는 접히지 않는다.
-- 제목은 두 줄까지 꺾이고, 넘치면 자르고 `title`로 전체를 준다. 끝 칸은 줄을 바꾸지 않는다.
+- 제목은 두 줄까지 꺾이고, 넘치면 자른다. 전체 제목은 상세에 있다. 끝 칸은 줄을 바꾸지 않는다.
 - 390px 캡처에서 볼 것: 끝 칸 날짜·번호가 위아래로 맞는가, 제목이 두 줄을 넘지 않는가, 접은 칸 자리가 비어 열이 어긋나지 않는가.
