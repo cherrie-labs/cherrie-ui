@@ -1822,6 +1822,9 @@ a.ui-card { color: inherit; text-decoration: none; }
   opacity: 0; translate: 0 var(--distance-micro); filter: blur(var(--blur-small)); visibility: hidden; pointer-events: none;
   transition-delay: 0s, 0s, 0s, var(--duration-quick);
 }
+/* 숨은 일괄 동작 막대는 자리 높이를 정하지 않는다. 좁은 폭에서 일괄 단추가 두 줄로 감기면
+   도구 줄이 한 줄이어도 머리가 72px 이 되어 표 위에 빈 줄이 생기기 때문이다. 나타날 때만 제 높이를 낸다 */
+.ui-datatable:not([data-bulk="true"]) .ui-datatable__bulk { contain: size; }
 .ui-datatable[data-bulk="true"] .ui-datatable__toolbar {
   opacity: 0; translate: 0 calc(var(--distance-micro) * -1); filter: blur(var(--blur-small)); visibility: hidden; pointer-events: none;
   transition-delay: 0s, 0s, 0s, var(--duration-quick);
@@ -2241,6 +2244,9 @@ textarea.ui-input { height: auto; min-height: 96px; padding: var(--space-8) var(
 .ui-filter-bar :is(.ui-input, .ui-select) { height: var(--control-sm); font-size: var(--type-body-sm-size); }
 .ui-filter-bar .ui-btn { --_h: var(--control-sm); }
 .ui-filter-bar .ui-segmented { --_h: calc(var(--control-sm) - var(--space-4)); }
+/* 복합 입력 칸(Combobox·MultiSelect·TagInput) 틀도 control-sm 으로 맞춘다. 칸 안 태그(26px)가 위아래 가운데에 온다 */
+.ui-filter-bar :is(.ui-combobox__control, .ui-multi-select__control, .ui-tag-input__control) { min-height: var(--control-sm); }
+.ui-filter-bar :is(.ui-multi-select__control, .ui-tag-input__control) { padding-top: calc((var(--control-sm) - 26px) / 2); padding-bottom: calc((var(--control-sm) - 26px) / 2); }
 
 /* 「필터 N」 단추: 접을 묶음이 있을 때만 스크립트가 만든다. 넓은 폭에서는 숨는다 */
 .ui-filter-bar__sheet-toggle { display: none; }
@@ -2597,7 +2603,7 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
   display: flex; align-items: center; gap: var(--space-4); width: 100%; min-height: var(--control-md);
   padding: 0 var(--space-8) 0 var(--space-12);
   background: var(--surface); color: var(--text);
-  border: 1px solid var(--border-strong); border-radius: var(--radius-md);
+  border: 1px solid var(--control-border); border-radius: var(--radius-md);
   cursor: text;
   transition: border-color var(--duration-quick) var(--ease-smooth-out);
 }
@@ -3870,6 +3876,14 @@ svg.ui-stat__spark path { fill: none; stroke: var(--key); stroke-width: 1.5; str
 }
 .ui-table__row--interactive:active :is(td, th) { background: var(--surface-pressed); }
 .ui-table tr[aria-selected="true"] :is(td, th) { background: var(--accent-soft); }
+/* 상세가 열린 행(aria-current="true", Armatura.datatable.setCurrent 가 단다): 고른 행과 같은 옅은 바탕에 첫 칸 왼쪽 2px 막대를 더한다.
+   막대가 있어 고른 행과 구분되고, 고른 행이 상세도 열려 있으면 둘 다 보인다 */
+.ui-table tr[aria-current="true"] > :is(td, th) { background: var(--accent-soft); }
+.ui-table tr[aria-current="true"] > :first-child { box-shadow: inset 2px 0 0 var(--accent); }
+.ui-table tr[aria-current="true"] > .ui-table__sticky:first-child { box-shadow: inset 2px 0 0 var(--accent), inset -1px 0 0 var(--border); }
+@media (forced-colors: active) {
+  .ui-table tr[aria-current="true"] { outline: 2px solid SelectedItem; outline-offset: -2px; }
+}
 
 /* 묶음 머리 행: 아래 행들을 묶는 이름 줄. 바탕 한 단계, 이름은 굵게, 오른쪽은 묶음 합계 */
 .ui-table tr.ui-table__group td { background: var(--surface-sunken); color: var(--text-2); padding-top: var(--space-8); padding-bottom: var(--space-8); }
@@ -3906,6 +3920,9 @@ svg.ui-stat__spark path { fill: none; stroke: var(--key); stroke-width: 1.5; str
 .ui-table-wrap--stack { container: ui-table-stack / inline-size; }
 @container ui-table-stack (max-width: 599.98px) {
   .ui-table--stack, .ui-table--stack > tbody { display: block; width: 100%; }
+  /* 감싸개 칸 폭(minmax(min-content, 1fr))이 표의 최소 폭을 따르므로, 쌓은 표는 내용 폭을 내놓지 않는다.
+     그래야 한 줄로 두는 제목(ui-table__truncate)이 표를 넓히지 않고 칸 안에서 말줄임된다 */
+  .ui-table--stack { contain: inline-size; }
   /* 열 머리는 화면에서만 숨기고 화면 낭독기에는 남긴다 */
   .ui-table--stack > thead { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   /* 행이 줄 바꿈 flex 가 되고, 칸은 flex 항목이 된다(표 칸 모양이 풀린다) */
@@ -3940,6 +3957,7 @@ svg.ui-stat__spark path { fill: none; stroke: var(--key); stroke-width: 1.5; str
   .ui-table--stack > tbody > tr.ui-table__loading > :not([data-narrow="title"]) .ui-skeleton { width: 64px; }
   /* 눌리는 행 · 고른 행 */
   .ui-table--stack > tbody > tr[aria-selected="true"] { background: var(--accent-soft); }
+  .ui-table--stack > tbody > tr[aria-current="true"] { background: var(--accent-soft); box-shadow: inset 2px 0 0 var(--accent); }
   .ui-table--stack > tbody > tr.ui-table__row--interactive:active { background: var(--surface-pressed); }
   @media (hover: hover) {
     .ui-table--stack > tbody > tr.ui-table__row--interactive:hover { background: var(--surface-hover); }

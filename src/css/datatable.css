@@ -16,6 +16,9 @@
   opacity: 0; translate: 0 var(--distance-micro); filter: blur(var(--blur-small)); visibility: hidden; pointer-events: none;
   transition-delay: 0s, 0s, 0s, var(--duration-quick);
 }
+/* 숨은 일괄 동작 막대는 자리 높이를 정하지 않는다. 좁은 폭에서 일괄 단추가 두 줄로 감기면
+   도구 줄이 한 줄이어도 머리가 72px 이 되어 표 위에 빈 줄이 생기기 때문이다. 나타날 때만 제 높이를 낸다 */
+.ui-datatable:not([data-bulk="true"]) .ui-datatable__bulk { contain: size; }
 .ui-datatable[data-bulk="true"] .ui-datatable__toolbar {
   opacity: 0; translate: 0 calc(var(--distance-micro) * -1); filter: blur(var(--blur-small)); visibility: hidden; pointer-events: none;
   transition-delay: 0s, 0s, 0s, var(--duration-quick);

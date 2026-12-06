@@ -5,8 +5,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-page { display: grid; gap: var(--space-24); justify-items: start; }
-  .pv-block { display: grid; gap: var(--space-8); width: 100%; }
+  .pv-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-24); justify-items: start; }
+  .pv-block { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8); width: 100%; }
   .pv-cap { margin: 0; font: var(--type-caption); color: var(--text-3); }
   .pv-wide { width: 100%; max-width: 640px; padding: var(--space-24); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
   .pv-wide p { margin: 0 0 var(--space-16); font: var(--type-body); color: var(--text-2); }

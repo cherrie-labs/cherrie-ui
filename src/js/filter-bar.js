@@ -9,13 +9,17 @@
   let seq = 0;
 
   /* 기본값과 다른 거르기 수. 칩은 aria-pressed="true" 이면서 기본 칩(data-default)이 아닌 것,
-     선택 상자는 처음 고른 값(defaultSelected)과 다른 것, 체크 칸·라디오는 처음 상태와 달라 체크된 것을 센다 */
+     선택 상자는 처음 고른 값(defaultSelected)과 다른 것, 체크 칸·라디오는 처음 상태와 달라 체크된 것,
+     슬라이더(range)는 value 속성(defaultValue)과 지금 값이 다른 것, MultiSelect 는 하나라도 고른 것을 센다.
+     MultiSelect 의 원천 select(__source)는 고른 값을 따라 바뀌지 않으므로 선택 상자로 세지 않는다 */
   function countActive(groups) {
     return groups.reduce((sum, g) => {
       const chips = Array.from(g.querySelectorAll('[aria-pressed="true"]')).filter(b => !b.hasAttribute("data-default")).length;
-      const selects = Array.from(g.querySelectorAll("select")).filter(s => !s.disabled && Array.from(s.options).some(o => o.selected !== o.defaultSelected)).length;
+      const selects = Array.from(g.querySelectorAll("select:not(.ui-multi-select__source)")).filter(s => !s.disabled && Array.from(s.options).some(o => o.selected !== o.defaultSelected)).length;
       const inputs = Array.from(g.querySelectorAll('input[type="checkbox"], input[type="radio"]')).filter(i => i.checked && !i.defaultChecked).length;
-      return sum + chips + selects + inputs;
+      const ranges = Array.from(g.querySelectorAll('input[type="range"]')).filter(i => !i.disabled && i.value !== i.defaultValue).length;
+      const multis = Array.from(g.querySelectorAll(".ui-multi-select")).filter(m => Armatura.multiSelect.getValue(m).length).length;
+      return sum + chips + selects + inputs + ranges + multis;
     }, 0);
   }
 
@@ -26,7 +30,7 @@
       const chips = Array.from(g.querySelectorAll("[aria-pressed]"));
       chips.filter(b => b.hasAttribute("data-default") && b.getAttribute("aria-pressed") !== "true").forEach(b => { b.click(); });
       chips.filter(b => !b.hasAttribute("data-default") && b.getAttribute("aria-pressed") === "true").forEach(b => { b.click(); });
-      Array.from(g.querySelectorAll("select")).forEach(s => {
+      Array.from(g.querySelectorAll("select:not(.ui-multi-select__source)")).forEach(s => {
         const changed = Array.from(s.options).some(o => o.selected !== o.defaultSelected);
         if (!changed) return;
         Array.from(s.options).forEach(o => { o.selected = o.defaultSelected; });
@@ -37,6 +41,14 @@
         i.checked = i.defaultChecked;
         i.dispatchEvent(new Event("change", { bubbles: true }));
       });
+      Array.from(g.querySelectorAll('input[type="range"]')).forEach(i => {
+        if (i.value === i.defaultValue) return;
+        i.value = i.defaultValue;
+        i.dispatchEvent(new Event("input", { bubbles: true }));
+        i.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+      /* MultiSelect 는 모두 지운다. 지우면 ui-multi-select:change 가 난다 */
+      Array.from(g.querySelectorAll(".ui-multi-select")).forEach(m => { Armatura.multiSelect.clear(m); });
     });
   }
 
@@ -130,6 +142,8 @@
     groups.forEach(g => {
       g.addEventListener("click", settle);
       g.addEventListener("change", settle);
+      g.addEventListener("input", settle);
+      g.addEventListener("ui-multi-select:change", settle);
       if (watch) watch.observe(g, { subtree: true, attributes: true, attributeFilter: ["aria-pressed"] });
     });
     toggle.addEventListener("click", onToggle);
@@ -143,6 +157,8 @@
       groups.forEach(g => {
         g.removeEventListener("click", settle);
         g.removeEventListener("change", settle);
+        g.removeEventListener("input", settle);
+        g.removeEventListener("ui-multi-select:change", settle);
       });
       toggle.removeEventListener("click", onToggle);
       sheet.removeEventListener("click", onSheetClick);

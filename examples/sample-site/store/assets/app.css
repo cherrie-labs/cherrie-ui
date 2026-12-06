@@ -20,10 +20,11 @@
   p.app-price { margin: 0; }
 
   /* 상품 목록 */
-  .app-filters { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-16); }
-  .app-filters__group { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); }
+  /* 거르기 줄(FilterBar): 정렬은 오른쪽 끝. 가격 슬라이더와 품절 체크는 한 묶음이라 사이를 16 띄운다.
+     줄은 가운데 정렬이라 칩·체크·정렬이 슬라이더 막대 높이에 맞는다 */
+  .app-shop-filters__stock { gap: var(--space-8) var(--space-16); }
+  .app-shop-filters__sort { margin-left: auto; }
   .app-price-slider { width: calc(var(--space-64) * 4); max-width: 100%; }
-  .app-filters .ui-field { min-width: calc(var(--space-64) * 2.5); }
   /* 상품 격자: 열 수는 격자가 정한다(Card README). 1200px 이상 4열, 768px 이상 3열, 그 아래 2열. 열 사이 16px, 줄 사이 40px.
      390px(여백 16px)에서 사진은 약 170px 정사각이다 */
   .app-products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-40) var(--space-16); }

@@ -47,7 +47,7 @@ faker 한국어판의 사용자 이름 생성기는 깨진 문자열을 내서 �
 | `?scenario=huge` | 이슈 약 600건 |
 | `issues.html?view=board` | 보드 보기 |
 | `issues.html?project=checkout` | 그 프로젝트만. 표지 자리가 생긴다(`migration`은 표지 없음) |
-| `issues.html?assignee=me` · `?label=접근성` | 거르기를 걸고 연다. 여러 값은 쉼표로 잇는다 |
+| `issues.html?assignee=me` · `?label=접근성` · `?status=진행 중` | 거르기를 걸고 연다. 여러 값은 쉼표로 잇는다. 상태 거르기는 목록과 보드에 함께 걸린다 |
 | `issues.html?open=APP-12` | 그 이슈의 상세를 연다(1024px 이상은 상세 칸, 그 아래는 서랍). `open=long`은 긴 제목 이슈, `open=status:검토 중`은 그 상태의 첫 이슈 |
 | `issues.html?act=menu` | 첫 행(`&view=board`면 첫 카드)의 오른쪽 클릭 메뉴를 연 채로 연다 |
 | `?act=noti` | 어느 쪽이든 위 막대의 알림 팝오버를 연 채로 연다 |

@@ -38,6 +38,8 @@
 
 일반 트리는 `aria-selected` 하나를, 체크 트리는 `aria-checked`를 쓴다. 부모 체크는 자손에 전파되고 자식 일부만 체크하면 부모는 `mixed`, input은 `indeterminate`가 된다. `Armatura.treeList.expand(itemOrId, boolean)`과 `.select(itemOrId)`를 제공한다. `ui-tree:select`·`:check`·`:toggle` 이벤트의 detail은 `item`·`value`·`checked`다.
 
+행 hover 바탕(`surface-hover`)은 `(hover: hover)` 기기에서만 칠한다. 손가락 화면에서는 누르는 동안만 눌림 바탕(`surface-pressed`)이 보이고, 손을 떼면 남지 않는다.
+
 ## 움직임
 
 갈매기만 `duration-fast` 250ms와 `ease-smooth-out`으로 90도 회전한다. 자식은 `hidden`으로 즉시 바꾸며 높이를 움직이지 않는다. 체크 선은 Checkbox의 기존 모션을 재사용한다.

@@ -303,6 +303,8 @@ App.boot((data, view, m) => {
     document.getElementById("split-desc").textContent = can ? `한 번에 결제한 돈을 여러 분류로 나눕니다. 나눈 금액의 합은 ${App.won(-t.flow)}이어야 합니다.` : `나간 지출만 나눌 수 있습니다. 이 거래는 ${App.flowWord(t)}입니다.`;
     setSplit(!!t.splits, t);
     if (!document.getElementById("edit").open) Armatura.drawer.open("edit");
+    /* 서랍이 열린 동안 고친 거래의 행을 표시한다. 닫으면 아래 close 처리가 지운다 */
+    Armatura.datatable.setCurrent(table, t.id);
   }
   function setSplit(on, t) {
     splitOn = on;
@@ -339,6 +341,7 @@ App.boot((data, view, m) => {
     return left;
   }
   table.addEventListener("ui-datatable:open", e => { openEdit(e.detail.key); });
+  document.getElementById("edit").addEventListener("close", () => { Armatura.datatable.setCurrent(table, null); });
   document.getElementById("split-toggle").addEventListener("click", () => { const t = byId(current); if (t) setSplit(!splitOn, Object.assign({}, t, splitOn ? { splits: null } : {})); });
   document.getElementById("split-add").addEventListener("click", () => { splitRows = 3; layoutSplit(); document.getElementById("sp2-cat").focus(); });
   document.getElementById("split-remove").addEventListener("click", () => { splitRows = 2; Armatura.numberInput.setValue("sp2-root", 0); layoutSplit(); document.getElementById("split-add").focus(); });

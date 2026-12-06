@@ -16,6 +16,9 @@
 .ui-filter-bar :is(.ui-input, .ui-select) { height: var(--control-sm); font-size: var(--type-body-sm-size); }
 .ui-filter-bar .ui-btn { --_h: var(--control-sm); }
 .ui-filter-bar .ui-segmented { --_h: calc(var(--control-sm) - var(--space-4)); }
+/* 복합 입력 칸(Combobox·MultiSelect·TagInput) 틀도 control-sm 으로 맞춘다. 칸 안 태그(26px)가 위아래 가운데에 온다 */
+.ui-filter-bar :is(.ui-combobox__control, .ui-multi-select__control, .ui-tag-input__control) { min-height: var(--control-sm); }
+.ui-filter-bar :is(.ui-multi-select__control, .ui-tag-input__control) { padding-top: calc((var(--control-sm) - 26px) / 2); padding-bottom: calc((var(--control-sm) - 26px) / 2); }
 
 /* 「필터 N」 단추: 접을 묶음이 있을 때만 스크립트가 만든다. 넓은 폭에서는 숨는다 */
 .ui-filter-bar__sheet-toggle { display: none; }

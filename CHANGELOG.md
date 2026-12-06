@@ -13,7 +13,7 @@ git tag는 아직 달지 않는다. 판을 내면 `tokens.json`의 `version`을 
 | 무엇이 바뀌었나 | 제품이 할 일 |
 | --- | --- |
 | 토큰 `ease-bounce-strong`을 지웠다 | `var(--ease-bounce-strong)`을 `var(--ease-bounce)`로 바꾼다. 남겨 두면 그 전환은 곡선 없이 기본값으로 돈다 |
-| 입력 칸·선택 상자·OTP·숫자 입력 칸 테두리가 `border-strong`에서 `control-border`로 바뀌었다. `control-border` 값도 진해졌다(밝은 테마 `oklch(63% 0.01 260)`, 어두운 테마 `oklch(58% 0.012 260)`) | 제품이 `border-strong`을 바꿔 입력 칸 테두리를 조절했다면, 그 값을 `control-border`로 옮긴다. 두 테마의 모든 바탕 위 3:1 아래로 내리지 않는다(`check_contrast.py`가 실패한다) |
+| 입력 칸·선택 상자·OTP·숫자 입력 칸과 `Combobox`·`MultiSelect`·`TagInput` 입력 틀의 테두리가 `border-strong`에서 `control-border`로 바뀌었다. `control-border` 값도 진해졌다(밝은 테마 `oklch(63% 0.01 260)`, 어두운 테마 `oklch(58% 0.012 260)`) | 제품이 `border-strong`을 바꿔 입력 칸 테두리를 조절했다면, 그 값을 `control-border`로 옮긴다. 두 테마의 모든 바탕 위 3:1 아래로 내리지 않는다(`check_contrast.py`가 실패한다) |
 | `border-hover`가 한 단계 진해졌다(밝은 `neutral-400`→`neutral-500`, 어두운 `neutral-500`→`neutral-400`) | 바꿀 것은 없다. 입력 칸 hover가 전보다 진하게 보인다 |
 | 어두운 테마의 선이 갈렸다. `border`는 `neutral-700`→`neutral-750`(더 어둡게), `border-strong`은 `neutral-700`→`neutral-600`(더 밝게) | 어두운 테마 화면에서 `border`와 `border-strong`이 같은 색이라고 기대한 자리가 있으면 다시 본다 |
 | 대표색이 `#EB4766`에서 `#E64885`(`oklch(64% 0.199 1)`)로 바뀌었고, `brand-50`~`900`의 색상각이 모두 1도가 되었다 | 기본 체리를 그대로 쓰는 제품은 `tokens.json`의 `brand-*` 열 단계를 새로 가져온다. 자기 대표색을 쓰는 제품은 바꿀 것이 없다 |
@@ -56,7 +56,6 @@ git tag는 아직 달지 않는다. 판을 내면 `tokens.json`의 `version`을 
 
 ### 알려진 한계
 
-- `Combobox`·`MultiSelect`·`TagInput`의 입력 틀 테두리(`src/css/listbox.css`)는 이번 판 작업 중 `control-border`로 옮기는 일이 남아 있다. 판을 내기 전에 확인한다.
 - `Tag` 지우기 단추(16px)와 `Slider` 손잡이(18px)는 누름 범위를 44px로 넓히지 않았다. 이웃 요소와 누름 범위가 겹친다.
 - `DataTable` 쌓기에서는 열 머리를 화면에서 숨기므로 정렬 단추가 보이지 않는다. 좁은 폭용 정렬 선택은 아직 없다.
 - 샘플 사이트 상품 사진은 바꾸지 않았다(`README.md`의 「사진」).

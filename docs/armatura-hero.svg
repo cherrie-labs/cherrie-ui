@@ -24,15 +24,15 @@
   <!-- 오른쪽: 칠이 끝난 부품 -->
   <rect x="682" y="104" width="128" height="40" rx="8" fill="#23262F"/>
   <path d="M716 124 h 60" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
-  <rect x="736" y="182" width="64" height="34" rx="17" fill="#EB4766"/>
+  <rect x="736" y="182" width="64" height="34" rx="17" fill="#E64885"/>
   <circle cx="783" cy="199" r="11" fill="#FFFFFF"/>
   <rect x="756" y="252" width="72" height="24" rx="4" fill="#FCDDE3"/>
   <path d="M770 264 h 44" stroke="#C7304F" stroke-width="3" stroke-linecap="round"/>
-  <rect x="706" y="253" width="22" height="22" rx="5" fill="#EB4766"/>
+  <rect x="706" y="253" width="22" height="22" rx="5" fill="#E64885"/>
   <path d="M711 264 l 4 4 l 8 -8" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 
   <!-- 반짝 -->
-  <g fill="#EB4766"><path d="M640 92l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><circle cx="858" cy="170" r="3"/></g>
+  <g fill="#E64885"><path d="M640 92l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><circle cx="858" cy="170" r="3"/></g>
   <g fill="#C9CDD6"><path d="M318 80l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><circle cx="96" cy="196" r="3"/></g>
 
   <!-- 그림자 -->
@@ -53,7 +53,7 @@
     <path d="M420 80 Q 396 190 420 300"/><path d="M452 80 Q 446 190 452 300"/>
   </g>
   <g clip-path="url(#clayHalf)">
-    <use href="#body" fill="#EB4766"/>
+    <use href="#body" fill="#E64885"/>
     <ellipse cx="540" cy="128" rx="22" ry="12" fill="#F58AA0" transform="rotate(-24 540 128)"/>
   </g>
   <use href="#body" fill="none" stroke="#23262F" stroke-width="3"/>
@@ -68,11 +68,11 @@
 
   <!-- 오른팔: 살, 붓을 든다 -->
   <path d="M588 214 C 606 208 618 196 622 182" fill="none" stroke="#23262F" stroke-width="13" stroke-linecap="round"/>
-  <path d="M588 214 C 606 208 618 196 622 182" fill="none" stroke="#EB4766" stroke-width="7" stroke-linecap="round"/>
+  <path d="M588 214 C 606 208 618 196 622 182" fill="none" stroke="#E64885" stroke-width="7" stroke-linecap="round"/>
   <g transform="translate(-4 12) rotate(32 640 170)">
     <rect x="608" y="166" width="46" height="8" rx="4" fill="#23262F"/>
     <rect x="652" y="164" width="10" height="12" rx="2" fill="#A9AFBC"/>
-    <path d="M662 164 C 676 164 686 168 690 170 C 686 172 676 176 662 176 Z" fill="#EB4766"/>
+    <path d="M662 164 C 676 164 686 168 690 170 C 686 172 676 176 662 176 Z" fill="#E64885"/>
   </g>
-  <circle cx="622" cy="182" r="7" fill="#EB4766" stroke="#23262F" stroke-width="3"/>
+  <circle cx="622" cy="182" r="7" fill="#E64885" stroke="#23262F" stroke-width="3"/>
 </svg>

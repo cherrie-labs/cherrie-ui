@@ -29,13 +29,10 @@
   /* 긴 이름은 일곱 글자 남짓에서 말줄임하고 title 로 전체를 준다. 담당자 칸이 가장 긴 이름만큼 넓어져 표를 밀지 않게 한다 */
   .app-who__name { min-width: 0; max-width: calc(var(--control-lg) * 2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-  /* 이슈 목록·보드 위 거르기 줄 */
-  .app-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(calc(var(--control-lg) * 5), 1fr)); gap: var(--space-16); align-items: end; }
-  /* 767px 이하: 보기 고르기는 한 줄, 라벨·담당자는 둘이 한 줄에 나란히. 390px 첫 화면에 목록이 더 일찍 나온다 */
-  @media (max-width: 767px) {
-    .app-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-12); }
-    .app-filters > :first-child { grid-column: 1 / -1; }
-  }
+  /* 이슈 목록·보드 위 거르기 줄(FilterBar). 바가 600px 보다 좁으면 상태·라벨·담당자가 「필터 N」 시트로 접혀
+     390px 첫 줄에 「필터 N」과 보기 고르기만 남는다. 라벨·담당자 칸은 넓은 줄에서 폭을 정해 둔다 */
+  .app-issue-filters__pick .ui-multi-select { width: calc(var(--space-64) * 2.5); }
+  .ui-filter-bar__sheet .app-issue-filters__pick .ui-multi-select { width: 100%; }
 
   /* 보드: 상태별 열을 가로로 놓는다. 좁은 폭에서는 ScrollArea 가 가로로 스크롤한다. */
   /* 보드: 상태별 열을 가로로 놓는다. 좁은 폭에서는 ScrollArea 가 가로로 스크롤한다.

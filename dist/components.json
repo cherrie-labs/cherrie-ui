@@ -711,17 +711,27 @@
       "field.css",
       "filter-bar.css",
       "icon.css",
+      "listbox.css",
+      "multi-select.css",
+      "spinner.css",
       "tag.css",
       "zz-reduced-motion.css"
     ],
     "js": [
+      "01-icons.js",
+      "03-listbox.js",
       "bottom-sheet.js",
-      "filter-bar.js"
+      "filter-bar.js",
+      "multi-select.js"
     ],
     "icons": [
+      "caret-down",
+      "check",
       "export",
       "funnel",
       "magnifying-glass",
+      "plus",
+      "trash",
       "x"
     ]
   },
