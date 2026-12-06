@@ -44,7 +44,9 @@
   }
   function priority(p) {
     const meta = C().PRIORITY[p];
-    return `<span class="app-prio"><i class="ui-icon" data-icon="${meta.icon}"></i>${esc(p)}</span>`;
+    /* 「높음」 이상은 글자를 진하게, 「긴급」만 위험 글자색이다. 아이콘은 16px(icon-sm) */
+    const cls = meta.rank === 0 ? " app-prio--high app-prio--urgent" : meta.rank === 1 ? " app-prio--high" : "";
+    return `<span class="app-prio${cls}"><i class="ui-icon" data-icon="${meta.icon}"></i>${esc(p)}</span>`;
   }
   function initial(name) { return esc(String(name).charAt(0)); }
 
@@ -108,7 +110,7 @@
     return `<div class="ui-overflow app-label-fit" data-ui="overflow-list" id="ov-${esc(id)}"${max ? ` data-max="${max}"` : ""}><div class="ui-overflow__track">${list.map(l => `<span class="ui-overflow__item"><span class="ui-tag">${esc(l)}</span></span>`).join("")}<button type="button" class="ui-btn ui-btn--secondary ui-btn--sm ui-overflow__more" hidden>더 보기</button></div><div class="ui-popover ui-overflow__panel" popover><div class="ui-overflow__panel-list"></div></div></div>`;
   }
 
-  /* 마감일: 「12-05(토)」. 지났으면 경고 배지, 오늘이면 info 배지 */
+  /* 마감일: 「12-05(토)」 글자. 오늘이면 warning 배지, 지났으면 danger 배지 */
   function dayLabel(iso) {
     const d = new Date(`${iso}T12:00:00+09:00`);
     return `${iso.slice(5)}(${WEEK[d.getUTCDay()]})`;
@@ -125,11 +127,11 @@
     const st = dueState(iss, today);
     if (st === "overdue") {
       const days = Math.round((Date.parse(today) - Date.parse(iss.due)) / 86400000);
-      if (form === "short") return `<span class="ui-badge ui-badge--warning" title="마감 ${dayLabel(iss.due)}"><i class="ui-icon" data-icon="warning"></i>${days}일 지남<span class="ui-sr-only">, 마감 ${dayLabel(iss.due)}</span></span>`;
-      return `<span class="ui-badge ui-badge--warning"><i class="ui-icon" data-icon="warning"></i>${dayLabel(iss.due)} · ${days}일 지남</span>`;
+      if (form === "short") return `<span class="ui-badge ui-badge--danger" title="마감 ${dayLabel(iss.due)}"><i class="ui-icon" data-icon="warning"></i>${days}일 지남<span class="ui-sr-only">, 마감 ${dayLabel(iss.due)}</span></span>`;
+      return `<span class="ui-badge ui-badge--danger"><i class="ui-icon" data-icon="warning"></i>${dayLabel(iss.due)} · ${days}일 지남</span>`;
     }
-    if (st === "today") return `<span class="ui-badge ui-badge--info"><span class="ui-badge__dot"></span>${form === "short" ? "오늘" : "오늘 마감"}</span>`;
-    return `<span class="app-num">${dayLabel(iss.due)}</span>`;
+    if (st === "today") return `<span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>${form === "short" ? "오늘" : "오늘 마감"}</span>`;
+    return `<span class="app-num app-due">${dayLabel(iss.due)}</span>`;
   }
 
   /* 「로/으로」: 마지막 한글 글자나 숫자의 받침을 본다(ㄹ 받침은 「로」) */

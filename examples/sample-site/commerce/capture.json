@@ -32,6 +32,11 @@
       "note": "전체 주문 1,192건"
     },
     {
+      "name": "commerce-orders-select",
+      "path": "orders.html?act=select",
+      "note": "고르기를 켜고 두 건을 고른 채(좁은 폭 쌓인 표에 선택 칸이 나온다)"
+    },
+    {
       "name": "commerce-orders-action",
       "path": "orders.html?group=action",
       "note": "처리 필요 묶음"

@@ -54,6 +54,15 @@
       '<div class="ui-banner__actions"><a class="ui-btn ui-btn--secondary ui-btn--sm" href="settings.html">상점 열기</a></div></div></div>';
   }
 
+  /* 띠 자리(#banner): 비어 있으면 hidden 으로 접어, 쌓기 간격이 제목 위에 한 칸 더 생기지 않게 한다.
+     제목 위 여백은 앱 틀(본문 위 여백 32, 좁은 폭 24)이 정한다. 띠를 넣고 빼는 곳은 모두 이 함수를 쓴다 */
+  function setBanner(html) {
+    const banner = document.getElementById("banner");
+    if (!banner) return;
+    banner.innerHTML = html;
+    banner.hidden = !html;
+  }
+
   /* 처리가 필요한 주문. 사이드바 개수, 오늘 현황 「확인이 필요한 주문」, 주문 목록 「처리 필요」가 모두 이 함수로 센다 */
   function needsAction(orders) { return orders.filter(o => o.group === "action"); }
 
@@ -80,14 +89,14 @@
         if (slot) { slot.setAttribute("aria-busy", "true"); slot.innerHTML = loading; }
         window.SampleData.load(scenario).then(data => {
           if (slot) slot.removeAttribute("aria-busy");
-          const banner = document.getElementById("banner");
-          if (banner) banner.innerHTML = closedBanner(data);
+          setBanner(closedBanner(data));
           sidebarCounts(data);
           render(data, slot);
           keepScenario();
         }, err => {
           const target = slot || document.getElementById("banner");
           if (slot) slot.removeAttribute("aria-busy");
+          target.hidden = false;
           target.innerHTML = emptyState({ tone: "danger", icon: "warning-circle", title: opts.errorTitle || "주문을 불러오지 못했습니다",
             text: `${err.message} 잠시 뒤 다시 시도해 주세요. 계속되면 상태 페이지를 확인합니다.`,
             action: '<button type="button" class="ui-btn ui-btn--secondary" data-retry>다시 시도</button>' });
@@ -120,7 +129,7 @@
 
   window.App = {
     scenario, params, esc, won, badge, ago, metaItem, emptyValue,
-    maskPhone, address, emptyState, timeline, boot,
+    maskPhone, address, emptyState, timeline, boot, setBanner,
     withScenario, keepScenario, thumb, needsAction, sidebarCounts
   };
 })();

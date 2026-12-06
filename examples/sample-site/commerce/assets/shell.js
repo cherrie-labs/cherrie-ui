@@ -9,7 +9,8 @@
   ];
   const shell = document.querySelector(".ui-app-shell");
   const page = shell.getAttribute("data-page");
-  const title = shell.getAttribute("data-title");
+  /* 상단 막대 제목은 쪽 제목(h2)과 같은 말을 쓰지 않고 상위 맥락을 둔다. 넓은 화면(1024px 이상)은 사이드가 상표를 보이므로 화면에서만 숨긴다(app.css) */
+  const CONTEXT = "소담 공방";
 
   function list() {
     return `<div class="ui-sidebar__group"><ul class="ui-sidebar__list">${NAV.map(n => {
@@ -22,7 +23,7 @@
     `<nav class="ui-sidebar" data-ui="sidebar" aria-label="주 메뉴"><p class="ui-sidebar__brand">소담 공방</p>${list()}</nav>`;
 
   document.querySelector('[data-shell="top"]').innerHTML =
-    `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-app-shell__menu" data-ui-open="nav" aria-label="메뉴 열기" aria-haspopup="dialog"><i class="ui-icon" data-icon="list"></i></button><h1 class="ui-app-shell__title">${title}</h1><div class="ui-app-shell__spacer"></div><div class="ui-app-shell__actions">${SampleLink.top()}<span class="ui-avatar ui-avatar--sm" role="img" aria-label="운영자 김하늘">김</span></div>`;
+    `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-app-shell__menu" data-ui-open="nav" aria-label="메뉴 열기" aria-haspopup="dialog"><i class="ui-icon" data-icon="list"></i></button><h1 class="ui-app-shell__title app-context">${CONTEXT}</h1><div class="ui-app-shell__spacer"></div><div class="ui-app-shell__actions">${SampleLink.top()}<span class="ui-avatar ui-avatar--sm" role="img" aria-label="운영자 김하늘">김</span></div>`;
 
   const drawer = document.createElement("dialog");
   drawer.className = "ui-overlay ui-overlay--drawer ui-app-shell__drawer";

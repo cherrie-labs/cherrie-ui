@@ -8,12 +8,12 @@
      group 「action」(처리 필요)이 사이드바 「주문」 개수·오늘 현황 「확인이 필요한 주문」·주문 목록 「처리 필요」 묶음의 한 원천이다. */
   const STATUS = {
     "입금 대기":      { tone: "",        group: "action",   hint: "고객 입금을 기다립니다" },
-    "입금 기한 지남": { tone: "danger",  group: "action",   hint: "입금 기한이 지났습니다. 주문을 취소하거나 고객에게 연락합니다" },
+    "입금 기한 지남": { tone: "danger",  group: "action",   hint: "고객에게 연락하거나 주문을 취소합니다. 입금 기한이 지났습니다" },
     "재고 대기":      { tone: "",        group: "action",   hint: "품절 상품이 들어오면 출고합니다" },
     "취소 요청":      { tone: "warning", group: "action",   hint: "고객이 취소를 요청했습니다. 승인하면 환불합니다" },
     "반품 요청":      { tone: "warning", group: "action",   hint: "고객이 반품을 요청했습니다. 회수 뒤 환불합니다" },
     "주소 확인 필요": { tone: "danger",  group: "action",   hint: "택배사가 주소 불명으로 돌려보냈습니다" },
-    "배송 지연":      { tone: "warning", group: "action",   hint: "출고 뒤 4일이 지나도 배송 완료가 안 됐습니다. 택배사에 문의합니다" },
+    "배송 지연":      { tone: "warning", group: "action",   hint: "택배사에 문의합니다. 출고 뒤 4일이 지나도 배송 완료가 안 됐습니다" },
     "출고 준비":      { tone: "info",    group: "progress", hint: "포장해서 송장을 등록합니다" },
     "제작 중":        { tone: "info",    group: "progress", hint: "주문 제작 상품을 만들고 있습니다" },
     "부분 출고":      { tone: "info",    group: "progress", hint: "일부 상품만 먼저 보냈습니다" },

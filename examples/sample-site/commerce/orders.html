@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>주문 — 소담 공방 주문 관리</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../../../tokens.css">
 <link rel="stylesheet" href="../../../components/bundle.css">
@@ -19,10 +19,10 @@
     <header class="ui-app-shell__top" data-shell="top"></header>
     <main class="ui-app-shell__main" id="main" tabindex="-1">
       <div class="ui-stack ui-stack--24">
-        <div id="banner"></div>
+        <div id="banner" hidden></div>
         <div class="ui-heading-group">
           <h2 class="ui-heading ui-heading--1">주문</h2>
-          <p class="ui-heading__desc">주문을 고르면 상품·결제·배송지와 처리 기록을 봅니다. 여러 건을 골라 한 번에 출고할 수 있습니다.</p>
+          <p class="ui-heading__desc app-orders-desc">주문을 고르면 상품·결제·배송지와 처리 기록을 봅니다.<span class="app-wide-text"> 여러 건을 골라 한 번에 출고할 수 있습니다.</span></p>
         </div>
         <div id="view">
           <div class="ui-stack ui-stack--16" aria-hidden="true">
@@ -113,7 +113,7 @@ App.boot((data, view) => {
     return `<label class="ui-check"><input type="checkbox" aria-label="${esc(label)}"><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></label>`;
   }
   function row(o) {
-    return `<tr data-key="${o.key}"><td class="ui-table__select">${check(`${o.key} 고르기`)}</td><td data-col="no" data-value="${o.key} ${esc(o.recipient)} ${esc(o.customer.name)}"><span class="ui-table__primary ui-table__nowrap">${o.key}</span><span class="ui-table__sub ui-table__truncate">${esc(o.recipient)}${o.gift ? " · 선물" : ""}</span></td><td data-col="product" data-value="${esc(o.lines.map(l => l.name).join(" "))}"><span class="ui-table__truncate">${esc(o.summary)}</span><span class="ui-table__sub">${o.itemCount}개</span></td><td data-col="status" data-value="${o.status}">${App.badge(o.status)}</td><td data-col="pay" data-value="${o.payment}" data-collapse>${esc(o.payment)}</td><td class="ui-table__num" data-col="amount" data-value="${o.amounts.total}">${App.won(o.amounts.total)}${o.refund ? `<span class="ui-table__sub">환불 ${App.won(o.refund)}</span>` : ""}</td><td data-col="at" data-value="${o.ts}">${F.date(o.ts)}</td></tr>`;
+    return `<tr data-key="${o.key}"><td class="ui-table__select">${check(`${o.key} 고르기`)}</td><td data-col="no" data-value="${o.key} ${esc(o.recipient)} ${esc(o.customer.name)}"><span class="ui-table__primary ui-table__nowrap">${o.key}</span><span class="ui-table__sub ui-table__truncate">${esc(o.recipient)}${o.gift ? "(선물)" : ""}</span></td><td data-col="product" data-value="${esc(o.lines.map(l => l.name).join(" "))}"><span class="ui-table__truncate">${esc(o.summary)}</span><span class="ui-table__sub">${o.itemCount}개</span></td><td data-col="status" data-value="${o.status}">${App.badge(o.status)}</td><td data-col="pay" data-value="${o.payment}" data-collapse>${esc(o.payment)}</td><td class="ui-table__num" data-col="amount" data-value="${o.amounts.total}">${App.won(o.amounts.total)}${o.refund ? `<span class="ui-table__sub">환불 ${App.won(o.refund)}</span>` : ""}</td><td data-col="at" data-value="${o.ts}">${F.date(o.ts)}</td></tr>`;
   }
   /* 상태 칩은 화면 코드가 직접 거른다. 좁은 폭에서 칩 묶음이 「필터 N」 시트(body 아래)로 옮겨 가므로
      데이터 표의 위임 거르기(data-dt-filter) 대신 묶음에 붙인 click 으로 받는다.
@@ -123,7 +123,7 @@ App.boot((data, view) => {
   function inStatus(o) { return !picked.size || picked.has(o.status); }
   function statusTags() {
     return Object.keys(C.STATUS).filter(s => (group === "all" || C.STATUS[s].group === group) && orders.some(o => o.status === s))
-      .map(s => `<span class="ui-overflow__item"><button type="button" class="ui-tag ui-tag--filter" aria-pressed="${picked.has(s)}" data-status="${s}"><span class="app-tone-dot${C.STATUS[s].tone ? ` app-tone-dot--${C.STATUS[s].tone}` : ""}" aria-hidden="true"></span>${s}</button></span>`).join("");
+      .map(s => `<span class="ui-overflow__item"><button type="button" class="ui-tag ui-tag--filter" aria-pressed="${picked.has(s)}" data-status="${s}">${s}</button></span>`).join("");
   }
   /* 묶음을 바꾸면 칩만 갈아 끼우고 OverflowList 가 한 줄에 들 개수를 다시 잰다 */
   function swapStatusTags() {
@@ -133,13 +133,36 @@ App.boot((data, view) => {
     Armatura.overflowList.refresh(ov);
   }
   function segment() {
-    return C.GROUPS.map(g => `<label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="grp" value="${g.key}"${g.key === group ? " checked" : ""}><span>${g.label} ${F.number(count(g.key))}</span></label>`).join("");
+    return C.GROUPS.map(g => `<label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="grp" value="${g.key}"${g.key === group ? " checked" : ""}><span>${g.label}<span class="app-seg-count">${F.number(count(g.key))}</span></span></label>`).join("");
   }
 
   view.innerHTML =
-    `<div class="ui-stack ui-stack--16"><div class="ui-segmented" data-ui="segmented" role="radiogroup" aria-label="주문 묶음" id="groups"><span class="ui-segmented__thumb" aria-hidden="true"></span>${segment()}</div><div class="ui-datatable" id="orders" data-ui="datatable" data-size="20" data-row-open><div class="ui-datatable__head"><div class="ui-datatable__toolbar"><div class="ui-filter-bar app-toolbar-bar" data-ui="filter-bar" role="group" aria-label="주문 도구"><div class="ui-input-wrap ui-filter-bar__search"><i class="ui-icon" data-icon="magnifying-glass"></i><input class="ui-input ui-input--sm" type="search" data-dt="search" placeholder="주문 번호·이름·상품으로 찾기" aria-label="주문 검색"></div><div class="ui-tag-group ui-filter-bar__group" role="group" aria-label="상태" data-narrow="sheet" id="status-tags"><div class="ui-overflow" data-ui="overflow-list" id="status-ov"><div class="ui-overflow__track">${statusTags()}<button type="button" class="ui-btn ui-btn--secondary ui-btn--sm ui-overflow__more" hidden>더 보기</button></div><div class="ui-popover ui-overflow__panel" popover><div class="ui-overflow__panel-list"></div></div></div></div><div class="ui-filter-bar__actions"><span class="ui-tooltip-anchor" data-ui="tooltip"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" id="reload" aria-label="목록 새로고침" aria-describedby="tip-reload"><i class="ui-icon" data-icon="arrow-clockwise"></i></button><span class="ui-tooltip ui-tooltip--bottom" id="tip-reload" role="tooltip">새로고침</span></span></div></div></div><div class="ui-datatable__bulk" role="group" aria-label="고른 주문 일괄 동작"><span class="ui-datatable__count"><span data-dt="count">0</span>건 고름</span><div class="ui-datatable__bulk-actions"><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-action="ship">송장 자동 발급하고 출고</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-action="export">엑셀로 받기</button></div><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-datatable__bulk-end" data-dt="clear">고르기 해제</button></div></div><div class="ui-table-wrap ui-table-wrap--scroll" style="--_max: 64vh"><table class="ui-table ui-table--compact"><caption class="ui-sr-only">주문 목록</caption><thead><tr><th scope="col" class="ui-table__select">${check("이 쪽의 주문 모두 고르기")}</th><th scope="col" data-col="no" data-type="text" aria-sort="none" data-narrow="title">주문</th><th scope="col" data-col="product" data-type="text" aria-sort="none" data-narrow="meta">상품</th><th scope="col" data-col="status" data-type="text" aria-sort="none" data-narrow="end">상태</th><th scope="col" data-col="pay" data-type="text" aria-sort="none" data-narrow="hide" data-collapse>결제 수단</th><th scope="col" class="ui-table__num" data-col="amount" data-type="number" aria-sort="none" data-narrow="end">결제 금액</th><th scope="col" data-col="at" data-type="date" aria-sort="descending" data-narrow="meta">주문 일시</th></tr></thead><tbody></tbody></table></div><div class="ui-datatable__foot"><span class="ui-datatable__range" data-dt="range"></span><div class="ui-datatable__foot-end"><label class="ui-datatable__size">쪽당 <span class="ui-select-wrap"><select class="ui-select ui-select--sm" data-dt="size" aria-label="쪽당 개수"><option value="20" selected>20개</option><option value="50">50개</option><option value="100">100개</option></select><i class="ui-icon" data-icon="caret-down"></i></span></label><nav class="ui-pagination" data-dt="pagination" aria-label="쪽 넘김"></nav></div></div><div class="ui-sr-only" role="status" aria-live="polite" data-dt="live"></div></div></div>`;
+    `<div class="ui-stack ui-stack--16"><div class="ui-segmented" data-ui="segmented" role="radiogroup" aria-label="주문 묶음" id="groups"><span class="ui-segmented__thumb" aria-hidden="true"></span>${segment()}</div><div class="ui-datatable" id="orders" data-ui="datatable" data-size="20" data-row-open><div class="ui-datatable__head"><div class="ui-datatable__toolbar"><div class="ui-filter-bar app-toolbar-bar" data-ui="filter-bar" role="group" aria-label="주문 도구"><div class="ui-input-wrap ui-filter-bar__search"><i class="ui-icon" data-icon="magnifying-glass"></i><input class="ui-input ui-input--sm" type="search" data-dt="search" placeholder="주문 번호·이름·상품으로 찾기" data-placeholder-narrow="주문 찾기" aria-label="주문 검색"></div><div class="ui-tag-group ui-filter-bar__group" role="group" aria-label="상태" data-narrow="sheet" id="status-tags"><div class="ui-overflow" data-ui="overflow-list" id="status-ov"><div class="ui-overflow__track">${statusTags()}<button type="button" class="ui-btn ui-btn--secondary ui-btn--sm ui-overflow__more" hidden>더 보기</button></div><div class="ui-popover ui-overflow__panel" popover><div class="ui-overflow__panel-list"></div></div></div></div><div class="ui-filter-bar__actions"><button type="button" class="ui-btn ui-btn--secondary ui-btn--sm app-pick-toggle" id="pick-mode" aria-pressed="false">고르기</button><span class="ui-tooltip-anchor" data-ui="tooltip"><button type="button" class="ui-btn ui-btn--secondary ui-btn--icon ui-btn--sm" id="reload" aria-label="목록 새로고침" aria-describedby="tip-reload"><i class="ui-icon" data-icon="arrow-clockwise"></i></button><span class="ui-tooltip ui-tooltip--bottom" id="tip-reload" role="tooltip">새로고침</span></span></div></div></div><div class="ui-datatable__bulk" role="group" aria-label="고른 주문 일괄 동작"><span class="ui-datatable__count"><span data-dt="count">0</span>건 고름</span><div class="ui-datatable__bulk-actions"><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-action="ship">송장 자동 발급하고 출고</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-action="export">엑셀로 받기</button></div><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-datatable__bulk-end" data-dt="clear">고르기 해제</button></div></div><div class="ui-table-wrap ui-table-wrap--scroll" style="--_max: 64vh"><table class="ui-table ui-table--compact"><caption class="ui-sr-only">주문 목록</caption><thead><tr><th scope="col" class="ui-table__select">${check("이 쪽의 주문 모두 고르기")}</th><th scope="col" data-col="no" data-type="text" aria-sort="none" data-narrow="title">주문</th><th scope="col" data-col="product" data-type="text" aria-sort="none" data-narrow="meta">상품</th><th scope="col" data-col="status" data-type="text" aria-sort="none" data-narrow="end">상태</th><th scope="col" data-col="pay" data-type="text" aria-sort="none" data-narrow="hide" data-collapse>결제 수단</th><th scope="col" class="ui-table__num" data-col="amount" data-type="number" aria-sort="none" data-narrow="end">결제 금액</th><th scope="col" data-col="at" data-type="date" aria-sort="descending" data-narrow="meta">주문 일시</th></tr></thead><tbody></tbody></table></div><div class="ui-datatable__foot"><span class="ui-datatable__range" data-dt="range"></span><div class="ui-datatable__foot-end"><label class="ui-datatable__size">쪽당 <span class="ui-select-wrap"><select class="ui-select ui-select--sm" data-dt="size" aria-label="쪽당 개수"><option value="20" selected>20개</option><option value="50">50개</option><option value="100">100개</option></select><i class="ui-icon" data-icon="caret-down"></i></span></label><nav class="ui-pagination" data-dt="pagination" aria-label="쪽 넘김"></nav></div></div><div class="ui-sr-only" role="status" aria-live="polite" data-dt="live"></div></div></div>`;
 
   const table = document.getElementById("orders");
+
+  /* 좁은 폭(600px 미만): 검색 자리표시는 칸에 드는 「주문 찾기」로 줄인다 */
+  const narrowMq = matchMedia("(max-width: 599.98px)");
+  const search = table.querySelector('input[data-dt="search"]');
+  const wideHint = search.placeholder;
+  function fitPlaceholder() { search.placeholder = narrowMq.matches ? search.dataset.placeholderNarrow : wideHint; }
+  fitPlaceholder();
+  narrowMq.addEventListener("change", fitPlaceholder);
+
+  /* 쌓인 표(좁은 폭)는 선택 칸을 숨겨 행 글자가 쪽 여백선에서 시작한다. 「고르기」를 누르면 data-narrow-select 로 선택 칸(44px)을 꺼내
+     여러 건을 골라 일괄 출고할 수 있다. 넓은 표는 선택 칸이 늘 있어 이 단추를 숨긴다(app.css).
+     단추 이름은 「고르기」로 두고 켜짐은 aria-pressed 로만 알린다(이름까지 바꾸면 낭독기가 상태를 두 번 읽는다).
+     고르는 동안 도구 줄 대신 보이는 일괄 동작 막대의 「고르기 해제」는 고른 것을 비우고 고르기도 끈다 */
+  const pickBtn = document.getElementById("pick-mode");
+  const clearBtn = table.querySelector('[data-dt="clear"]');
+  function setPickMode(on) {
+    if (on === table.hasAttribute("data-narrow-select")) return;
+    table.toggleAttribute("data-narrow-select", on);
+    pickBtn.setAttribute("aria-pressed", String(on));
+    if (!on && clearBtn) clearBtn.click();
+  }
+  pickBtn.addEventListener("click", () => { setPickMode(!table.hasAttribute("data-narrow-select")); });
+  if (clearBtn) clearBtn.addEventListener("click", () => { setPickMode(false); });
   /* 1024px 이상은 앱 틀의 상세 칸(비모달, ↑↓ 로 행을 옮기면 따라 바뀜), 그보다 좁으면 서랍 */
   const detail = SampleDetail.create({ drawer: "detail", pane: "detail-pane", table, title: "detail-title", parts: ["detail-body", "detail-foot"] });
   function byKey(k) { for (let i = 0; i < orders.length; i++) if (orders[i].key === k) return orders[i]; return null; }
@@ -153,6 +176,11 @@ App.boot((data, view) => {
   requestAnimationFrame(() => {
     refresh();
     if (App.params.get("act") === "tip") document.getElementById("tip-reload").setAttribute("data-open", "true");
+    /* ?act=select — 고르기를 켜고 첫 두 주문을 고른 채로 본다 */
+    if (App.params.get("act") === "select") {
+      setPickMode(true);
+      table.querySelectorAll("tbody tr .ui-table__select input").forEach((c, i) => { if (i < 2) c.click(); });
+    }
     if (wantStatus) { const f = document.querySelector(`[data-status="${wantStatus}"]`); if (f) f.click(); }
     const want = App.params.get("open");
     if (want) {
