@@ -32,7 +32,8 @@ const names = (await fs.readdir(path.join(root, 'components'), { withFileTypes: 
 function doc(html, theme) {
   return html.replace(/^<!--.*?-->\n/, '')
     .replace(/<html([^>]*)>/, `<html$1 data-theme="${theme}">`)
-    .replace('<head>', `<head><style>${tokens}\n${css}\nhtml{scrollbar-width:none}</style><script>${js.replace(/<\/script/gi, '<\\/script')}</script>`);
+    // 바꿀 글자를 함수로 넘긴다: 문자열로 넘기면 bundle.js 안의 $` · $' 가 치환 기호로 읽혀 스크립트가 깨진다
+    .replace('<head>', () => `<head><style>${tokens}\n${css}\nhtml{scrollbar-width:none}</style><script>${js.replace(/<\/script/gi, '<\\/script')}</script>`);
 }
 
 async function load(page, html, theme, name) {

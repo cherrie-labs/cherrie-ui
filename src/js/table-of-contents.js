@@ -1,0 +1,186 @@
+/* TableOfContents — 쪽 안 목차.
+   마크업: <nav class="ui-toc" data-ui="toc" aria-label="이 쪽 목차"><p class="ui-toc__title">이 쪽 목차</p>
+             <ol class="ui-toc__list"><li><a class="ui-toc__link" href="#절-id">절 이름</a></li></ol></nav>
+   링크의 #id 가 가리키는 절을 보고, 화면 위쪽 기준선을 지난 마지막 절의 링크에 aria-current="location" 을 단다.
+   data-fold="1200" 이면 화면 폭이 그 값보다 좁을 때 접힌다(data-folded). ui-toc--fold 는 늘 접힌다.
+   기준선은 data-offset(px), 없으면 html 의 scroll-padding-top + 8px. 스크롤 상자는 data-scroll-target(id), 없으면 창. */
+(() => {
+  let uid = 0;
+  const inst = new WeakMap();
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]); }
+
+  /* items: [{ id, label, level }] — level 2 는 첫 단계, 3 은 바로 앞 2 아래의 하위 목록 */
+  function listHtml(items) {
+    let html = "", open = false;
+    items.forEach((it, i) => {
+      const link = `<a class="ui-toc__link" href="#${encodeURIComponent(it.id)}">${esc(it.label)}</a>`;
+      const sub = (it.level || 2) > 2 && i > 0;
+      if (sub && !open) { html = html.replace(/<\/li>$/, ""); html += `<ol class="ui-toc__list">`; open = true; }
+      if (!sub && open) { html += "</ol></li>"; open = false; }
+      html += `<li>${link}</li>`;
+    });
+    if (open) html += "</ol></li>";
+    return html;
+  }
+
+  function setup(nav) {
+    let list = nav.querySelector(":scope > .ui-toc__list");
+    if (!list) { list = document.createElement("ol"); list.className = "ui-toc__list"; nav.appendChild(list); }
+    if (!list.id) list.id = `ui-toc-${++uid}`;
+    if (!nav.hasAttribute("aria-label") && !nav.hasAttribute("aria-labelledby")) nav.setAttribute("aria-label", "이 쪽 목차");
+    const titleEl = nav.querySelector(":scope > .ui-toc__title");
+    const name = (titleEl && titleEl.textContent.trim()) || nav.getAttribute("aria-label") || "이 쪽 목차";
+
+    /* 접힌 모양의 단추. 마크업에 없으면 만든다 */
+    let toggle = nav.querySelector(":scope > .ui-toc__toggle");
+    if (!toggle) {
+      toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "ui-toc__toggle";
+      const l = document.createElement("span"); l.className = "ui-toc__toggle-label"; l.textContent = name;
+      const c = document.createElement("span"); c.className = "ui-toc__toggle-current";
+      toggle.appendChild(l); toggle.appendChild(c);
+      const caret = Armatura.icon && Armatura.icon("caret-down");
+      if (caret) toggle.appendChild(caret);
+      nav.insertBefore(toggle, list);
+    }
+    toggle.setAttribute("aria-controls", list.id);
+    toggle.setAttribute("aria-expanded", "false");
+    const currentLabel = toggle.querySelector(".ui-toc__toggle-current");
+
+    const foldAt = parseFloat(nav.getAttribute("data-fold"));
+    const mq = foldAt > 0 && window.matchMedia ? window.matchMedia(`(max-width: ${foldAt - 0.02}px)`) : null;
+    function folded() { return nav.classList.contains("ui-toc--fold") || !!(mq && mq.matches); }
+    function setOpen(open) {
+      nav.toggleAttribute("data-open", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    function applyFold() {
+      const f = folded();
+      nav.toggleAttribute("data-folded", f);
+      if (!f) setOpen(false);
+    }
+
+    const scrollTarget = nav.getAttribute("data-scroll-target");
+    const scroller = scrollTarget ? document.getElementById(scrollTarget) : null;
+    let links = [], targets = [], current = null, frame = 0;
+
+    function collect() {
+      links = Array.prototype.slice.call(nav.querySelectorAll(".ui-toc__link"));
+      targets = links.map(a => {
+        const h = a.getAttribute("href") || "";
+        if (h.charAt(0) !== "#") return null;
+        try { return document.getElementById(decodeURIComponent(h.slice(1))); } catch (e) { return null; }
+      });
+    }
+    function offset() {
+      const o = parseFloat(nav.getAttribute("data-offset"));
+      if (!isNaN(o)) return o;
+      const pad = parseFloat(getComputedStyle(scroller || document.documentElement).scrollPaddingTop);
+      return (isNaN(pad) ? 0 : pad) + 8;
+    }
+    function setCurrent(link) {
+      if (link === current) return;
+      if (current) current.removeAttribute("aria-current");
+      current = link;
+      if (link) link.setAttribute("aria-current", "location");
+      if (currentLabel) currentLabel.textContent = link ? link.textContent : "";
+      /* 목차가 스스로 스크롤하는 상자면 지금 링크가 보이게 목차만 움직인다(창은 움직이지 않는다) */
+      if (link && nav.scrollHeight > nav.clientHeight + 1 && !nav.hasAttribute("data-folded")) {
+        const n = nav.getBoundingClientRect(), r = link.getBoundingClientRect();
+        if (r.top < n.top) nav.scrollTop -= n.top - r.top + 8;
+        else if (r.bottom > n.bottom) nav.scrollTop += r.bottom - n.bottom + 8;
+      }
+      nav.dispatchEvent(new CustomEvent("ui-toc:change", { bubbles: true, detail: { link, id: link ? link.hash.slice(1) : null } }));
+    }
+    function update() {
+      frame = 0;
+      if (!links.length) return;
+      const top = scroller ? scroller.getBoundingClientRect().top : 0;
+      const view = scroller ? scroller.clientHeight : window.innerHeight;
+      const line = top + offset();
+      const el = scroller || document.documentElement;
+      const scrolled = scroller ? scroller.scrollTop : window.scrollY;
+      const atEnd = scrolled > 0 && scrolled + view >= el.scrollHeight - 2;
+      let pick = -1;
+      targets.forEach((t, i) => {
+        if (!t) return;
+        const y = t.getBoundingClientRect().top;
+        /* 끝까지 내려왔으면 화면 안에 들어온 마지막 절, 아니면 기준선을 지난 마지막 절 */
+        if (atEnd ? y < top + view : y <= line + 1) pick = i;
+      });
+      if (pick < 0) pick = targets.findIndex(Boolean);
+      setCurrent(pick >= 0 ? links[pick] : null);
+    }
+    function schedule() { if (!frame) frame = requestAnimationFrame(update); }
+
+    function onClick(e) {
+      if (e.target.closest(".ui-toc__toggle")) { setOpen(!nav.hasAttribute("data-open")); return; }
+      const link = e.target.closest(".ui-toc__link");
+      if (!link || !nav.contains(link)) return;
+      if (nav.hasAttribute("data-folded")) setOpen(false);
+    }
+    function onKey(e) {
+      if (e.key === "Escape" && nav.hasAttribute("data-open")) { setOpen(false); toggle.focus(); }
+    }
+
+    collect();
+    applyFold();
+    update();
+    const src = scroller || window;
+    src.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    nav.addEventListener("click", onClick);
+    nav.addEventListener("keydown", onKey);
+    if (mq) (mq.addEventListener ? mq.addEventListener("change", applyFold) : mq.addListener(applyFold));
+
+    const api = {
+      refresh() { current = null; collect(); applyFold(); update(); },
+      build(items) { list.innerHTML = listHtml(items || []); api.refresh(); },
+      open() { if (nav.hasAttribute("data-folded")) setOpen(true); },
+      close() { setOpen(false); }
+    };
+    inst.set(nav, api);
+    return function cleanup() {
+      src.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      nav.removeEventListener("click", onClick);
+      nav.removeEventListener("keydown", onKey);
+      if (mq && mq.removeEventListener) mq.removeEventListener("change", applyFold);
+      if (frame) cancelAnimationFrame(frame);
+      inst.delete(nav);
+    };
+  }
+
+  function get(idOrEl) {
+    const t = Armatura.byId(idOrEl);
+    if (t && !inst.get(t)) Armatura.init(t.parentNode || document);
+    return t && inst.get(t);
+  }
+
+  Armatura.register("toc", setup);
+  Armatura.toc = {
+    /* 목록을 items([{ id, label, level }])로 다시 그린다 */
+    build(idOrEl, items) { const a = get(idOrEl); if (a) a.build(items); },
+    /* root 안의 제목(기본 h2[id]·h3[id])으로 목록을 만든다. 만든 항목 수를 돌려준다 */
+    fromHeadings(idOrEl, root, selector) {
+      const scope = Armatura.byId(root) || document;
+      /* 제목 안의 고리 링크(Markdown 의 ui-prose__anchor, 숨긴 링크) 글자는 이름에서 뺀다 */
+      function label(h) {
+        if (h.hasAttribute("data-toc-label")) return h.getAttribute("data-toc-label").trim();
+        const c = h.cloneNode(true);
+        c.querySelectorAll(".ui-prose__anchor, [aria-hidden=\"true\"]").forEach(n => { n.remove(); });
+        return c.textContent.replace(/\s+/g, " ").trim();
+      }
+      const items = Array.prototype.map.call(scope.querySelectorAll(selector || "h2[id], h3[id]"), h => ({
+        id: h.id, label: label(h), level: Number(h.tagName.charAt(1)) || 2
+      })).filter(it => it.label);
+      Armatura.toc.build(idOrEl, items);
+      return items.length;
+    },
+    refresh(idOrEl) { const a = get(idOrEl); if (a) a.refresh(); },
+    open(idOrEl) { const a = get(idOrEl); if (a) a.open(); },
+    close(idOrEl) { const a = get(idOrEl); if (a) a.close(); }
+  };
+})();

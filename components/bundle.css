@@ -1431,6 +1431,30 @@ a.ui-card { color: inherit; text-decoration: none; }
 }
 .ui-menu.ui-context-menu__submenu[data-side="left"] { left: auto; right: calc(100% + var(--space-4)); transform-origin: top right; }
 
+/* ── copy-button.css ── */
+/* CopyButton — 이름·값 옆에 붙는 작은 복사 단추. 모양은 Button(ui-btn ui-btn--ghost ui-btn--icon ui-btn--xs)이고,
+   이 파일은 복사 아이콘이 체크로 바뀌는 움직임과 단추 위 「복사했습니다」 말풍선만 더한다 */
+/* 이름과 단추를 한 덩어리로: 줄이 바뀌어도 단추만 다음 줄로 떨어지지 않는다 */
+.ui-copy-text { display: inline-flex; align-items: center; gap: var(--space-2); max-width: 100%; vertical-align: middle; }
+.ui-copy-text > :first-child { min-width: 0; }
+.ui-copy { flex: none; }
+.ui-copy__icon { position: relative; display: inline-block; width: var(--_i, var(--icon-sm)); height: var(--_i, var(--icon-sm)); flex: none; }
+.ui-btn--xs .ui-copy__icon { --_i: 14px; }
+.ui-copy__icon > svg { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity var(--duration-quick) var(--ease-smooth-out), scale var(--duration-quick) var(--ease-smooth-out); }
+.ui-copy__icon > svg:last-child { opacity: 0; scale: var(--scale-large); color: var(--success-text); }
+.ui-copy[data-copied] .ui-copy__icon > svg:first-child { opacity: 0; scale: var(--scale-large); }
+.ui-copy[data-copied] .ui-copy__icon > svg:last-child { opacity: 1; scale: 1; }
+/* 말풍선: 최상위 층(popover)에 떠서 표 상자·스크롤 영역에 잘리지 않는다. 단추 위, 자리가 없으면 아래 */
+.ui-copy__bubble[popover] {
+  position: fixed; inset: auto; margin: 0; position-area: block-start; margin-block: var(--space-4); position-try-fallbacks: flip-block;
+  padding: var(--space-4) var(--space-8); border: 0; border-radius: var(--radius-xs); background: var(--tooltip-bg); color: var(--tooltip-text);
+  box-shadow: var(--shadow-md); font: var(--type-caption); white-space: nowrap; pointer-events: none;
+  opacity: 1; scale: 1; transition: opacity var(--duration-quick) var(--ease-smooth-out), scale var(--duration-quick) var(--ease-smooth-out),
+    display var(--duration-quick) allow-discrete, overlay var(--duration-quick) allow-discrete;
+}
+.ui-copy__bubble[popover]:not(:popover-open) { display: none; opacity: 0; scale: var(--scale-small); }
+@starting-style { .ui-copy__bubble[popover]:popover-open { opacity: 0; scale: var(--scale-small); } }
+
 /* ── datatable.css ── */
 /* DataTable — 표의 쌓기(600px 미만 목록 모양)는 table.css 의 ui-table--stack 이 그린다. 스크립트가 표와 감싸개에 수식어를 단다 */
 .ui-datatable { container: ui-datatable / inline-size; display: grid; gap: var(--space-12); min-width: 0; font: 400 var(--type-label-size)/var(--type-label-line) var(--font-sans); color: var(--text-2); }
@@ -1729,6 +1753,30 @@ a.ui-card { color: inherit; text-decoration: none; }
 .ui-divider--label.ui-divider--strong::before, .ui-divider--label.ui-divider--strong::after { border-top-color: var(--border-strong); }
 .ui-divider__label { flex: none; }
 
+/* ── do-dont.css ── */
+/* DoDont — 해야 할 것·하지 말 것을 나란히 놓는 두 칸. 칸 위에 성공·위험 띠, 그 아래 예시(있으면), 판정 이름표와 설명.
+   칸이 256px 아래로 좁아지면 한 줄에 하나씩 쌓인다 */
+.ui-do-dont { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 256px), 1fr)); gap: var(--space-16); margin: 0; padding: 0; list-style: none; }
+.ui-do-dont__item {
+  --_tone: var(--success); --_tone-text: var(--success-text);
+  display: flex; flex-direction: column; min-width: 0; margin: 0; overflow: hidden;
+  border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface);
+}
+.ui-do-dont__item--dont { --_tone: var(--danger); --_tone-text: var(--danger-text); }
+/* 판정 띠: 색만으로 말하지 않게 아래 이름표(아이콘 + 글자)가 늘 함께 있다 */
+.ui-do-dont__item::before { content: ""; flex: none; block-size: var(--space-4); background: var(--_tone); }
+/* 예시 자리: 옅은 바탕 위 가운데. 넓으면 칸 안에서 가로로 민다 */
+.ui-do-dont__example {
+  display: grid; place-items: center; min-block-size: calc(var(--space-64) * 2); padding: var(--space-24);
+  border-bottom: 1px solid var(--border-subtle); background: var(--bg-subtle); overflow-x: auto;
+}
+.ui-do-dont__body { display: grid; align-content: start; gap: var(--space-6); padding: var(--space-16); }
+.ui-do-dont__verdict { display: flex; align-items: center; gap: var(--space-6); margin: 0; color: var(--_tone-text); font: var(--type-label); font-weight: 600; }
+.ui-do-dont__verdict > svg { flex: none; width: var(--icon-sm); height: var(--icon-sm); }
+.ui-do-dont__text { margin: 0; color: var(--text-2); font: var(--type-body-sm); }
+.ui-do-dont__list { display: grid; gap: var(--space-4); margin: 0; padding-inline-start: var(--space-20); color: var(--text-2); font: var(--type-body-sm); }
+.ui-do-dont__list > li::marker { color: var(--text-3); }
+
 /* ── drawer.css ── */
 /* Drawer */
 .ui-overlay--drawer { display: flex; justify-content: flex-end; align-items: stretch; padding: 0; background: none; }
@@ -1821,6 +1869,32 @@ a.ui-card { color: inherit; text-decoration: none; }
 .ui-empty--compact .ui-empty__mark svg { width: var(--icon-sm); height: var(--icon-sm); }
 .ui-empty--compact .ui-empty__title { font-size: var(--type-label-size); line-height: var(--type-label-line); }
 .ui-empty--compact .ui-empty__text { max-width: var(--prose-max); font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line); text-wrap: pretty; }
+
+/* ── example.css ── */
+/* Example — 예시 틀. 위 막대(제목 · 테마 · 폭 · 코드 단추), 예시 무대, 펼치는 코드(CodeBlock) 세 칸이 한 상자다.
+   테마는 무대 안 캔버스에 data-theme 을 걸어 바꾸고, 폭 390은 캔버스 폭을 줄인다. data-src(iframe) 예시는 iframe 폭이 줄어 @media 규칙까지 바뀐다 */
+.ui-example { container: ui-example / inline-size; display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; margin: 0; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+.ui-example__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8) var(--space-12); padding: var(--space-8) var(--space-8) var(--space-8) var(--space-16); border-bottom: 1px solid var(--border); }
+.ui-example__title { flex: 1 1 auto; min-width: 0; margin: 0; color: var(--text); font: var(--type-label); font-weight: 600; }
+.ui-example__controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); margin-inline-start: auto; }
+/* 무대: 페이지 테마의 옅은 바탕. 그 안 캔버스가 예시의 테마로 칠해진다 */
+.ui-example__stage { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; padding: var(--space-16); background: var(--bg-subtle); overflow-x: auto; }
+.ui-example__canvas { box-sizing: border-box; inline-size: 100%; min-width: 0; padding: var(--space-24); border-radius: var(--radius-md); background: var(--bg); color: var(--text); }
+/* 폭 390: 휴대폰 기준 폭. 무대가 그보다 좁으면 무대 폭까지만 */
+.ui-example[data-width="390"] .ui-example__canvas { inline-size: 390px; max-inline-size: 100%; box-shadow: 0 0 0 1px var(--border); }
+/* iframe 예시: 캔버스 여백 없이 iframe 이 채운다. 높이는 iframe 안 문서가 알려 준 값(--_h) */
+.ui-example__canvas:has(> .ui-example__frame) { padding: 0; overflow: hidden; }
+.ui-example__frame { display: block; inline-size: 100%; block-size: var(--_h, 320px); border: 0; background: var(--bg); }
+.ui-example__code { border-top: 1px solid var(--border); }
+.ui-example__code[hidden] { display: none; }
+.ui-example__code > .ui-code-block { margin: 0; border: 0; border-radius: 0; }
+.ui-example__toggle > svg { transition: rotate var(--duration-fast) var(--ease-smooth-out); }
+.ui-example__toggle[aria-expanded="true"] > svg { rotate: 180deg; }
+/* 좁은 폭: 제목이 한 줄을 차지하고 조작 묶음은 그 아래 줄에서 시작한다 */
+@container ui-example (max-width: 479px) {
+  .ui-example__title { flex-basis: 100%; }
+  .ui-example__controls { margin-inline-start: 0; }
+}
 
 /* ── field.css ── */
 /* Field (TextField · Select 공통 틀) */
@@ -2509,6 +2583,13 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
 .ui-mobile-menu__group-title { margin: 0; padding: var(--space-8) 0 var(--space-4); font: var(--type-overline); color: var(--text-3); }
 .ui-mobile-menu__list { display: grid; margin: 0 calc(-1 * var(--space-8)); padding: 0; list-style: none; }
 .ui-mobile-menu__body > .ui-tree, .ui-mobile-menu__body > .ui-sidebar__list { margin-inline: calc(-1 * var(--space-8)); }
+/* 본문 안의 사이드바 나무(묶음 머리·접히는 하위 목록, 문서 사이트처럼 쪽이 많은 메뉴): 앱 틀 서랍의 사이드바와 같은 모양.
+   바탕·선·고정 폭을 벗고, 항목은 title 글자(15/24)·높이 control-lg, 하위 링크는 control-md(손가락 화면 44px) */
+.ui-mobile-menu__body > .ui-sidebar { width: auto; min-height: 0; padding: 0; border-right: 0; background: none; }
+.ui-mobile-menu__body > .ui-sidebar .ui-sidebar__group-title { padding-inline: 0; }
+.ui-mobile-menu__body > .ui-sidebar .ui-sidebar__list { margin-inline: calc(-1 * var(--space-8)); }
+.ui-mobile-menu__body > .ui-sidebar .ui-sidebar__item { height: auto; min-height: var(--control-lg); font-size: var(--type-title-size); line-height: var(--type-title-line); }
+.ui-mobile-menu__body > .ui-sidebar .ui-sidebar__sublink { height: var(--control-md); line-height: var(--control-md); }
 .ui-mobile-menu__link {
   display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); min-height: var(--control-lg); padding: 0 var(--space-8);
   border-radius: var(--radius-md); color: var(--text); text-decoration: none; font: 500 var(--type-title-size)/var(--type-title-line) var(--font-sans);
@@ -3544,6 +3625,63 @@ svg.ui-stat__spark path { fill: none; stroke: var(--key); stroke-width: 1.5; str
 .ui-switch:has(input:disabled) { color: var(--text-disabled); cursor: not-allowed; }
 .ui-switch input:disabled + .ui-switch__track { border-color: var(--border); }
 .ui-switch input:disabled + .ui-switch__track::after { background: var(--border-strong); }
+
+/* ── table-of-contents.css ── */
+/* TableOfContents — 쪽 안 목차. 넓은 폭에서는 본문 옆에 붙어 따라오는 목록이고, 지금 읽는 절의 링크에 키 색 막대가 선다.
+   좁은 폭(data-folded)에서는 본문 위의 접힌 단추 한 줄이 되고, 누르면 목록이 아래로 펼쳐진다. 접힘은 스크립트가 data-fold 폭으로 건다 */
+.ui-toc { --_top: calc(var(--bar) + var(--space-24)); display: grid; align-content: start; gap: var(--space-8); min-width: 0; color: var(--text-2); font: var(--type-body-sm); }
+/* 옆에 붙어 따라오기: 머리 막대(--bar) 아래 24px 에 멈추고, 목록이 화면보다 길면 목차 안에서 스크롤한다 */
+.ui-toc--sticky { position: sticky; top: var(--_top); max-height: calc(100dvh - var(--_top) - var(--space-24)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.ui-toc__title { margin: 0; padding-inline-start: var(--space-12); font: var(--type-overline); color: var(--text-3); }
+.ui-toc__list { display: grid; margin: 0; padding: 0; list-style: none; border-inline-start: 1px solid var(--border-subtle); }
+.ui-toc__list .ui-toc__list { border-inline-start: 0; }
+.ui-toc__link {
+  position: relative; display: block; padding: var(--space-4) var(--space-8) var(--space-4) var(--space-12);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0; color: var(--text-2); text-decoration: none; overflow-wrap: anywhere;
+  transition: color var(--duration-quick) var(--ease-smooth-out);
+}
+/* 하위 절은 한 단계 들여 쓴다. 두 단계(h2·h3)까지만 쓴다 */
+.ui-toc__list .ui-toc__list .ui-toc__link { padding-inline-start: var(--space-24); }
+@media (hover: hover) {
+  .ui-toc__link:hover { color: var(--text); }
+}
+.ui-toc__link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+/* 지금 읽는 절: 글자 text + 600, 왼쪽 선 위에 2px 키 색 막대 */
+.ui-toc__link[aria-current] { color: var(--text); font-weight: 600; }
+.ui-toc__link[aria-current]::before {
+  content: ""; position: absolute; inset-block: var(--space-4); inset-inline-start: -1px; width: 2px; border-radius: var(--radius-full); background: var(--key);
+}
+
+/* 접힌 목차: 단추 한 줄(이름 · 지금 절 · 갈매기). 단추와 목록이 한 상자 안에 있다 */
+.ui-toc__toggle { display: none; }
+/* 접히면 따라오지 않는다(본문 위 제자리) */
+.ui-toc--sticky[data-folded] { position: static; max-height: none; overflow: visible; }
+.ui-toc[data-folded] { gap: 0; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+.ui-toc[data-folded] > .ui-toc__title { display: none; }
+.ui-toc[data-folded] > .ui-toc__toggle {
+  display: flex; align-items: center; gap: var(--space-6); width: 100%; min-height: var(--control-md); padding: 0 var(--space-12) 0 var(--space-16);
+  border: 0; border-radius: inherit; background: none; color: var(--text); font: var(--type-label); text-align: start; cursor: pointer;
+}
+.ui-toc__toggle-label { flex: none; font-weight: 600; }
+/* 지금 읽는 절 이름: 길면 말줄임 */
+.ui-toc__toggle-current { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-2); }
+.ui-toc__toggle-current:not(:empty)::before { content: "·"; margin-inline-end: var(--space-6); color: var(--text-3); }
+.ui-toc__toggle > svg { flex: none; width: var(--icon-sm); height: var(--icon-sm); color: var(--text-3); transition: rotate var(--duration-fast) var(--ease-smooth-out); }
+.ui-toc[data-open] > .ui-toc__toggle > svg { rotate: 180deg; }
+.ui-toc__toggle:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.ui-toc[data-folded] > .ui-toc__list { padding: var(--space-8) var(--space-8) var(--space-12); border-inline-start: 0; border-top: 1px solid var(--border-subtle); }
+.ui-toc[data-folded]:not([data-open]) > .ui-toc__list { display: none; }
+.ui-toc[data-folded] .ui-toc__link { border-radius: var(--radius-sm); }
+.ui-toc[data-folded] .ui-toc__link[aria-current] { background: var(--accent-soft); color: var(--accent-text); }
+.ui-toc[data-folded] .ui-toc__link[aria-current]::before { display: none; }
+@media (hover: hover) {
+  .ui-toc[data-folded] > .ui-toc__toggle:hover { background: var(--surface-hover); }
+}
+/* 손가락 화면: 링크 한 줄이 44px(14/20 글자 + 위아래 12px) */
+@media (pointer: coarse) {
+  .ui-toc[data-folded] .ui-toc__link { padding-block: var(--space-12); }
+  .ui-toc[data-folded] > .ui-toc__toggle { min-height: 44px; }
+}
 
 /* ── table.css ── */
 /* Table */

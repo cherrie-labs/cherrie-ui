@@ -475,6 +475,26 @@
       "trash"
     ]
   },
+  "CopyButton": {
+    "css": [
+      "00-base.css",
+      "button.css",
+      "code-block.css",
+      "copy-button.css",
+      "icon.css",
+      "table.css",
+      "zz-reduced-motion.css"
+    ],
+    "js": [
+      "01-icons.js",
+      "copy-button.js"
+    ],
+    "icons": [
+      "check",
+      "copy",
+      "trash"
+    ]
+  },
   "DataTable": {
     "css": [
       "00-base.css",
@@ -650,6 +670,24 @@
     "js": [],
     "icons": []
   },
+  "DoDont": {
+    "css": [
+      "00-base.css",
+      "button.css",
+      "cluster.css",
+      "code-block.css",
+      "do-dont.css",
+      "icon.css",
+      "kbd.css",
+      "tooltip.css",
+      "zz-reduced-motion.css"
+    ],
+    "js": [],
+    "icons": [
+      "check-circle",
+      "x-circle"
+    ]
+  },
   "Drawer": {
     "css": [
       "00-base.css",
@@ -684,6 +722,34 @@
       "plus",
       "tray",
       "warning-circle"
+    ]
+  },
+  "Example": {
+    "css": [
+      "00-base.css",
+      "button.css",
+      "cluster.css",
+      "code-block.css",
+      "copy-button.css",
+      "example.css",
+      "field.css",
+      "icon.css",
+      "kbd.css",
+      "segmented.css",
+      "tooltip.css",
+      "zz-reduced-motion.css"
+    ],
+    "js": [
+      "01-icons.js",
+      "copy-button.js",
+      "example.js",
+      "segmented.js"
+    ],
+    "icons": [
+      "caret-down",
+      "check",
+      "copy",
+      "trash"
     ]
   },
   "FileUpload": {
@@ -1410,6 +1476,26 @@
       "caret-right",
       "dots-three-vertical",
       "magnifying-glass"
+    ]
+  },
+  "TableOfContents": {
+    "css": [
+      "00-base.css",
+      "code-block.css",
+      "heading.css",
+      "icon.css",
+      "prose.css",
+      "table-of-contents.css",
+      "text.css",
+      "zz-reduced-motion.css"
+    ],
+    "js": [
+      "01-icons.js",
+      "table-of-contents.js"
+    ],
+    "icons": [
+      "caret-down",
+      "trash"
     ]
   },
   "Tabs": {

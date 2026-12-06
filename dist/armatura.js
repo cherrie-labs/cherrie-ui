@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format": 4, "namespace": "Armatura", "components": [{"name": "Catalog"}, {"name": "Icon"}, {"name": "Typography"}, {"name": "Accordion"}, {"name": "AppShell"}, {"name": "AspectRatio"}, {"name": "Card"}, {"name": "Cluster"}, {"name": "Container"}, {"name": "Divider"}, {"name": "FormLayout"}, {"name": "Grid"}, {"name": "Link"}, {"name": "ScrollArea"}, {"name": "Section"}, {"name": "Stack"}, {"name": "Table"}, {"name": "Tabs"}, {"name": "Breadcrumb"}, {"name": "MobileNav"}, {"name": "Pagination"}, {"name": "SectionSummary"}, {"name": "SidebarNav"}, {"name": "Stepper"}, {"name": "TopNav"}, {"name": "ActionBar"}, {"name": "Button"}, {"name": "ButtonGroup"}, {"name": "SegmentedControl"}, {"name": "ToggleButton"}, {"name": "ToggleGroup"}, {"name": "Toolbar"}, {"name": "Calendar"}, {"name": "Checkbox"}, {"name": "Combobox"}, {"name": "Composer"}, {"name": "DateInput"}, {"name": "DateRangeInput"}, {"name": "DateTimeInput"}, {"name": "FileUpload"}, {"name": "MultiSelect"}, {"name": "NumberInput"}, {"name": "OtpInput"}, {"name": "Radio"}, {"name": "Select"}, {"name": "SelectableCard"}, {"name": "Slider"}, {"name": "Switch"}, {"name": "TagInput"}, {"name": "TextField"}, {"name": "TimeInput"}, {"name": "Alert"}, {"name": "Badge"}, {"name": "Banner"}, {"name": "EmptyState"}, {"name": "InlineConfirm"}, {"name": "Progress"}, {"name": "Skeleton"}, {"name": "Spinner"}, {"name": "StatusDot"}, {"name": "Tag"}, {"name": "Toast"}, {"name": "BottomSheet"}, {"name": "ChatPanel"}, {"name": "CommandPalette"}, {"name": "ContextMenu"}, {"name": "Dialog"}, {"name": "Drawer"}, {"name": "HoverCard"}, {"name": "Menu"}, {"name": "Popover"}, {"name": "Tooltip"}, {"name": "Chart"}, {"name": "DataTable"}, {"name": "FilterBar"}, {"name": "List"}, {"name": "MetadataList"}, {"name": "OverflowList"}, {"name": "RowList"}, {"name": "Stat"}, {"name": "StatusBar"}, {"name": "Timeline"}, {"name": "Timer"}, {"name": "Timestamp"}, {"name": "TreeList"}, {"name": "Blockquote"}, {"name": "Chat"}, {"name": "CodeBlock"}, {"name": "Diagram"}, {"name": "Heading"}, {"name": "Kbd"}, {"name": "Markdown"}, {"name": "Mermaid"}, {"name": "Text"}, {"name": "Avatar"}, {"name": "TemplateAuth"}, {"name": "TemplateDashboard"}, {"name": "TemplateEmpty"}, {"name": "TemplateError"}, {"name": "TemplateForm"}, {"name": "TemplateListDetail"}, {"name": "TemplateSettings"}]} */
+/* @ds-bundle: {"format": 4, "namespace": "Armatura", "components": [{"name": "Catalog"}, {"name": "Icon"}, {"name": "Typography"}, {"name": "Accordion"}, {"name": "AppShell"}, {"name": "AspectRatio"}, {"name": "Card"}, {"name": "Cluster"}, {"name": "Container"}, {"name": "Divider"}, {"name": "FormLayout"}, {"name": "Grid"}, {"name": "Link"}, {"name": "ScrollArea"}, {"name": "Section"}, {"name": "Stack"}, {"name": "Table"}, {"name": "Tabs"}, {"name": "Breadcrumb"}, {"name": "MobileNav"}, {"name": "Pagination"}, {"name": "SectionSummary"}, {"name": "SidebarNav"}, {"name": "Stepper"}, {"name": "TableOfContents"}, {"name": "TopNav"}, {"name": "ActionBar"}, {"name": "Button"}, {"name": "ButtonGroup"}, {"name": "CopyButton"}, {"name": "SegmentedControl"}, {"name": "ToggleButton"}, {"name": "ToggleGroup"}, {"name": "Toolbar"}, {"name": "Calendar"}, {"name": "Checkbox"}, {"name": "Combobox"}, {"name": "Composer"}, {"name": "DateInput"}, {"name": "DateRangeInput"}, {"name": "DateTimeInput"}, {"name": "FileUpload"}, {"name": "MultiSelect"}, {"name": "NumberInput"}, {"name": "OtpInput"}, {"name": "Radio"}, {"name": "Select"}, {"name": "SelectableCard"}, {"name": "Slider"}, {"name": "Switch"}, {"name": "TagInput"}, {"name": "TextField"}, {"name": "TimeInput"}, {"name": "Alert"}, {"name": "Badge"}, {"name": "Banner"}, {"name": "EmptyState"}, {"name": "InlineConfirm"}, {"name": "Progress"}, {"name": "Skeleton"}, {"name": "Spinner"}, {"name": "StatusDot"}, {"name": "Tag"}, {"name": "Toast"}, {"name": "BottomSheet"}, {"name": "ChatPanel"}, {"name": "CommandPalette"}, {"name": "ContextMenu"}, {"name": "Dialog"}, {"name": "Drawer"}, {"name": "HoverCard"}, {"name": "Menu"}, {"name": "Popover"}, {"name": "Tooltip"}, {"name": "Chart"}, {"name": "DataTable"}, {"name": "FilterBar"}, {"name": "List"}, {"name": "MetadataList"}, {"name": "OverflowList"}, {"name": "RowList"}, {"name": "Stat"}, {"name": "StatusBar"}, {"name": "Timeline"}, {"name": "Timer"}, {"name": "Timestamp"}, {"name": "TreeList"}, {"name": "Blockquote"}, {"name": "Chat"}, {"name": "CodeBlock"}, {"name": "Diagram"}, {"name": "DoDont"}, {"name": "Example"}, {"name": "Heading"}, {"name": "Kbd"}, {"name": "Markdown"}, {"name": "Mermaid"}, {"name": "Text"}, {"name": "Avatar"}, {"name": "TemplateAuth"}, {"name": "TemplateDashboard"}, {"name": "TemplateEmpty"}, {"name": "TemplateError"}, {"name": "TemplateForm"}, {"name": "TemplateListDetail"}, {"name": "TemplateSettings"}]} */
 /* Armatura — 컴포넌트 행동. src/js 에서 만든다 — 이 파일을 고치지 않는다. */
 /* ── 00-core.js ── */
 /* Armatura 코어 — 행동 등록, 자동 연결, 움직임 도우미.
@@ -4301,6 +4301,108 @@ window.Armatura = Armatura;
   };
 })();
 
+/* ── copy-button.js ── */
+/* CopyButton — 단추를 누르면 글자를 클립보드에 넣는다.
+   마크업: <span class="ui-copy-text"><code class="ui-code">--border-subtle</code>
+             <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--xs ui-copy" data-ui="copy" data-copy="--border-subtle" aria-label="--border-subtle 복사"></button></span>
+   복사할 글자: data-copy, 없으면 data-copy-target(id) 요소의 글자, 없으면 단추 바로 앞 형제의 글자.
+   성공하면 1.5초 동안 체크 아이콘과 「복사했습니다」 말풍선, 실패하면(권한 거절·1초 안에 답 없음) 대상 글자를 선택해 두고 직접 복사하라고 알린다.
+   어느 쪽이든 ui-copy:done(detail.text, detail.ok)이 오른다. */
+(() => {
+  const SHOW_MS = 1500;
+  let live = null;
+
+  function write(text) {
+    if (!(navigator.clipboard && navigator.clipboard.writeText)) return Promise.reject(new Error("no clipboard"));
+    return Promise.race([
+      navigator.clipboard.writeText(text),
+      new Promise((_, no) => { setTimeout(() => { no(new Error("timeout")); }, 1000); })
+    ]);
+  }
+
+  /* 화면 낭독기에 읽히는 알림 한 곳(문서에 하나) */
+  function announce(msg) {
+    if (!live) {
+      live = document.createElement("div");
+      live.className = "ui-sr-only";
+      live.setAttribute("role", "status");
+      document.body.appendChild(live);
+    }
+    live.textContent = "";
+    setTimeout(() => { live.textContent = msg; }, 30);
+  }
+
+  function targetOf(btn) {
+    const id = btn.getAttribute("data-copy-target");
+    if (id) return document.getElementById(id);
+    const prev = btn.previousElementSibling;
+    return prev && !prev.classList.contains("ui-copy__bubble") ? prev : null;
+  }
+  function textOf(btn) {
+    const v = btn.getAttribute("data-copy");
+    if (v != null) return v;
+    const t = targetOf(btn);
+    return t ? (t.value != null && t.tagName !== "BUTTON" ? t.value : t.textContent).trim() : "";
+  }
+  function selectTarget(btn) {
+    const t = targetOf(btn);
+    if (!t) return;
+    if (typeof t.select === "function") { t.select(); return; }
+    const r = document.createRange(); r.selectNodeContents(t);
+    const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+  }
+
+  Armatura.register("copy", btn => {
+    if (!btn.querySelector(".ui-copy__icon")) {
+      const ic = document.createElement("span");
+      ic.className = "ui-copy__icon";
+      const a = Armatura.icon("copy"), b = Armatura.icon("check");
+      if (a) ic.appendChild(a);
+      if (b) ic.appendChild(b);
+      btn.insertBefore(ic, btn.firstChild);
+    }
+    if (btn.tagName === "BUTTON" && !btn.hasAttribute("type")) btn.type = "button";
+    if (!btn.hasAttribute("aria-label") && !btn.textContent.trim()) {
+      const t = textOf(btn);
+      btn.setAttribute("aria-label", t && t.length <= 40 ? `${t} 복사` : "복사");
+    }
+    const bubble = document.createElement("span");
+    bubble.className = "ui-copy__bubble";
+    bubble.setAttribute("aria-hidden", "true");
+    btn.insertAdjacentElement("afterend", bubble);
+
+    let timer = 0;
+    function flash(msg, ok) {
+      clearTimeout(timer);
+      btn.toggleAttribute("data-copied", ok);
+      bubble.textContent = ok ? (btn.getAttribute("data-copied-label") || "복사했습니다") : "직접 복사해 주세요";
+      Armatura.float.to(bubble, btn, "manual");
+      try { Armatura.float.hide(bubble); Armatura.float.show(bubble); } catch (e) { /* popover 가 없는 브라우저: 말풍선 없이 낭독 알림만 */ }
+      announce(msg);
+      timer = setTimeout(() => {
+        btn.removeAttribute("data-copied");
+        try { Armatura.float.hide(bubble); } catch (e) { /* 이미 닫힘 */ }
+      }, ok ? SHOW_MS : SHOW_MS * 2);
+    }
+    function onClick() {
+      const text = textOf(btn);
+      if (!text) return;
+      write(text).then(() => {
+        flash("복사했습니다.", true);
+        btn.dispatchEvent(new CustomEvent("ui-copy:done", { bubbles: true, detail: { text, ok: true } }));
+      }, () => {
+        selectTarget(btn);
+        flash("복사하지 못했습니다. 선택된 글자를 직접 복사해 주세요.", false);
+        btn.dispatchEvent(new CustomEvent("ui-copy:done", { bubbles: true, detail: { text, ok: false } }));
+      });
+    }
+    btn.addEventListener("click", onClick);
+    return function cleanup() { clearTimeout(timer); btn.removeEventListener("click", onClick); bubble.remove(); };
+  });
+
+  Armatura.copy = { write, text: textOf };
+})();
+
 /* ── datatable.js ── */
 /* DataTable — 정렬·검색·선택·쪽 나눔·열 보이기를 얹은 데이터 표.
    <div class="ui-datatable" data-ui="datatable" [data-mode="server"] [data-size="20"] [data-total="1284"]
@@ -7463,6 +7565,182 @@ window.Armatura = Armatura;
   Armatura.drawer = { open, close };
 })();
 
+/* ── example.js ── */
+/* Example — 예시 틀.
+   마크업: <figure class="ui-example" data-ui="example">
+             <figcaption class="ui-example__bar"><p class="ui-example__title">주 단추</p></figcaption>
+             <div class="ui-example__stage"><div class="ui-example__canvas">…예시 마크업…</div></div>
+             <template class="ui-example__source">…코드로 보일 글자(없으면 캔버스 마크업)…</template></figure>
+   막대 오른쪽에 테마(밝음·어두움)와 폭(넓게·390) 분할 선택, 코드 펼치기 단추, 코드 복사 단추를 만든다.
+   테마는 캔버스의 data-theme, 폭은 루트의 data-width="390". data-src 를 주면 캔버스에 그 주소의 iframe 을 넣고
+   테마를 주소의 ?theme= 로 넘긴다(components/standalone.js 가 받는다). iframe 은 폭이 실제로 390px 이 되어 @media 규칙도 바뀐다.
+   끄기: data-themes="off" · data-widths="off" · data-code="off". 처음 값: data-theme-value="light|dark", data-width-value="wide|390".
+   바뀌면 ui-example:change(detail.theme, detail.width)가 오른다. */
+(() => {
+  let uid = 0;
+  const inst = new WeakMap();
+  const THEMES = [{ v: "light", label: "밝음" }, { v: "dark", label: "어두움" }];
+  const WIDTHS = [{ v: "wide", label: "넓게" }, { v: "390", label: "390" }];
+
+  function attr(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]); }
+  /* 공통 들여쓰기를 걷고 앞뒤 빈 줄을 지운다 */
+  function dedent(text) {
+    const lines = String(text).replace(/\r\n?/g, "\n").replace(/^\s*\n/, "").replace(/\s+$/, "").split("\n");
+    const pad = lines.filter(l => l.trim()).reduce((m, l) => Math.min(m, /^[ \t]*/.exec(l)[0].length), Infinity);
+    return lines.map(l => l.slice(pad === Infinity ? 0 : pad)).join("\n");
+  }
+  /* 아이콘 행동은 다른 행동보다 먼저 <i data-icon> 을 svg 로 바꾼다. 캔버스 마크업을 코드로 보일 때는 원래 꼴로 되돌린다 */
+  function unicon(html) {
+    return html.replace(/<svg\b[^>]*\bdata-icon="([a-z0-9-]+)"[^>]*>[\s\S]*?<\/svg>/g, (m, n) => {
+      const w = /\bdata-weight="(bold|fill)"/.exec(m);
+      return `<i class="ui-icon" data-icon="${n}"${w ? ` data-weight="${w[1]}"` : ""}></i>`;
+    });
+  }
+  function pageTheme() {
+    const t = document.documentElement.getAttribute("data-theme");
+    if (t === "light" || t === "dark") return t;
+    return window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function segmented(name, label, options, value) {
+    return `<div class="ui-segmented ui-segmented--sm" data-ui="segmented" role="radiogroup" aria-label="${attr(label)}"><span class="ui-segmented__thumb" aria-hidden="true"></span>${options.map(o => `<label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="${name}" value="${o.v}"${o.v === value ? " checked" : ""}><span>${o.label}</span></label>`).join("")}</div>`;
+  }
+
+  function setup(root) {
+    const id = `ui-example-${++uid}`;
+    const title = root.querySelector(".ui-example__title");
+    const name = (title && title.textContent.trim()) || root.getAttribute("aria-label") || "예시";
+    let bar = root.querySelector(":scope > .ui-example__bar");
+    if (!bar) { bar = document.createElement("figcaption"); bar.className = "ui-example__bar"; root.insertBefore(bar, root.firstChild); }
+    let stage = root.querySelector(":scope > .ui-example__stage");
+    if (!stage) { stage = document.createElement("div"); stage.className = "ui-example__stage"; bar.insertAdjacentElement("afterend", stage); }
+    let canvas = stage.querySelector(":scope > .ui-example__canvas");
+    if (!canvas) { canvas = document.createElement("div"); canvas.className = "ui-example__canvas"; stage.appendChild(canvas); }
+
+    const tpl = root.querySelector(":scope > template.ui-example__source");
+    const src = root.getAttribute("data-src");
+    const source = dedent(tpl ? tpl.innerHTML : (src ? "" : unicon(canvas.innerHTML)));
+    let frame = null;
+    if (src) {
+      canvas.textContent = "";
+      frame = document.createElement("iframe");
+      frame.className = "ui-example__frame";
+      frame.title = `${name} 예시`;
+      frame.loading = "lazy";
+      canvas.appendChild(frame);
+    }
+
+    let theme = root.getAttribute("data-theme-value") || pageTheme();
+    let width = root.getAttribute("data-width-value") === "390" ? "390" : "wide";
+    const withThemes = root.getAttribute("data-themes") !== "off";
+    const withWidths = root.getAttribute("data-widths") !== "off";
+    const withCode = root.getAttribute("data-code") !== "off" && !!source;
+
+    let controls = bar.querySelector(":scope > .ui-example__controls");
+    if (!controls) { controls = document.createElement("div"); controls.className = "ui-example__controls"; bar.appendChild(controls); }
+    const parts = [];
+    if (withThemes) parts.push(segmented(`${id}-theme`, `${name} 테마`, THEMES, theme));
+    if (withWidths) parts.push(segmented(`${id}-width`, `${name} 폭`, WIDTHS, width));
+    if (withCode) {
+      parts.push(`<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-example__toggle" aria-expanded="false" aria-controls="${id}-code"><span>코드</span><i class="ui-icon" data-icon="caret-down"></i></button>`);
+      parts.push(`<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm ui-copy" data-ui="copy" data-copied-label="코드를 복사했습니다" aria-label="${attr(name)} 코드 복사"></button>`);
+    }
+    controls.innerHTML = parts.join("");
+    const copyBtn = controls.querySelector(".ui-copy");
+    if (copyBtn) copyBtn.setAttribute("data-copy", source);
+
+    let codeBox = null, toggle = null;
+    if (withCode) {
+      codeBox = document.createElement("div");
+      codeBox.className = "ui-example__code";
+      codeBox.id = `${id}-code`;
+      codeBox.hidden = true;
+      const fig = document.createElement("figure");
+      fig.className = "ui-code-block";
+      fig.setAttribute("data-ui", "code-block");
+      fig.setAttribute("data-lang", root.getAttribute("data-lang") || "html");
+      fig.setAttribute("data-wrap", "");
+      if (root.getAttribute("data-file")) fig.setAttribute("data-file", root.getAttribute("data-file"));
+      const pre = document.createElement("pre"), code = document.createElement("code");
+      code.textContent = source;
+      pre.appendChild(code); fig.appendChild(pre); codeBox.appendChild(fig);
+      stage.insertAdjacentElement("afterend", codeBox);
+      toggle = controls.querySelector(".ui-example__toggle");
+    }
+
+    function frameSrc() { return `${src}${src.indexOf("?") >= 0 ? "&" : "?"}theme=${theme}`; }
+    function apply(silent) {
+      canvas.setAttribute("data-theme", theme);
+      if (width === "390") root.setAttribute("data-width", "390"); else root.removeAttribute("data-width");
+      if (frame && frame.getAttribute("src") !== frameSrc()) frame.setAttribute("src", frameSrc());
+      if (!silent) root.dispatchEvent(new CustomEvent("ui-example:change", { bubbles: true, detail: { theme, width } }));
+    }
+    function setCode(open) {
+      if (!toggle) return;
+      codeBox.hidden = !open;
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.querySelector("span").textContent = open ? "코드 접기" : "코드";
+    }
+
+    function onChange(e) {
+      const t = e.target;
+      if (!t.matches || !t.matches(".ui-segmented__input")) return;
+      if (t.name === `${id}-theme`) theme = t.value;
+      else if (t.name === `${id}-width`) width = t.value;
+      else return;
+      apply();
+    }
+    function onClick(e) {
+      if (toggle && e.target.closest(".ui-example__toggle") === toggle) setCode(codeBox.hidden);
+    }
+    /* iframe 안 문서(standalone.js)가 내용 높이를 알려 온다 */
+    function onMessage(e) {
+      if (!frame || e.source !== frame.contentWindow || !e.data || e.data.type !== "armatura:preview-height") return;
+      const h = Math.ceil(Number(e.data.height));
+      if (h > 0) frame.style.setProperty("--_h", `${h}px`);
+    }
+    controls.addEventListener("change", onChange);
+    controls.addEventListener("click", onClick);
+    if (frame) window.addEventListener("message", onMessage);
+    apply(true);
+
+    const api = {
+      set(o) {
+        if (o && (o.theme === "light" || o.theme === "dark")) theme = o.theme;
+        if (o && (o.width === "wide" || o.width === "390")) width = o.width;
+        controls.querySelectorAll(".ui-segmented__input").forEach(inp => {
+          const want = inp.name === `${id}-theme` ? theme : inp.name === `${id}-width` ? width : null;
+          if (want != null && inp.value === want && !inp.checked) { inp.checked = true; inp.dispatchEvent(new Event("change", { bubbles: true })); }
+        });
+        apply();
+      },
+      state() { return { theme, width }; },
+      source() { return source; },
+      code(open) { setCode(open !== false); }
+    };
+    inst.set(root, api);
+    return function cleanup() {
+      controls.removeEventListener("change", onChange);
+      controls.removeEventListener("click", onClick);
+      window.removeEventListener("message", onMessage);
+      inst.delete(root);
+    };
+  }
+
+  function get(idOrEl) {
+    const t = Armatura.byId(idOrEl);
+    if (t && !inst.get(t)) Armatura.init(t.parentNode || document);
+    return t && inst.get(t);
+  }
+
+  Armatura.register("example", setup);
+  Armatura.example = {
+    set(idOrEl, o) { const a = get(idOrEl); if (a) a.set(o); },
+    state(idOrEl) { const a = get(idOrEl); return a ? a.state() : null; },
+    source(idOrEl) { const a = get(idOrEl); return a ? a.source() : ""; },
+    code(idOrEl, open) { const a = get(idOrEl); if (a) a.code(open); }
+  };
+})();
+
 /* ── field.js ── */
 /* Field — 제출 시 틀린 칸에 오류 문장과 흔들림.
    <form data-ui="field-validate">. 검사는 document 의 capture 단계에서 submit 을 먼저 듣는다.
@@ -10211,6 +10489,194 @@ window.Armatura = Armatura;
   });
 
   Armatura.stepper = { set, get };
+})();
+
+/* ── table-of-contents.js ── */
+/* TableOfContents — 쪽 안 목차.
+   마크업: <nav class="ui-toc" data-ui="toc" aria-label="이 쪽 목차"><p class="ui-toc__title">이 쪽 목차</p>
+             <ol class="ui-toc__list"><li><a class="ui-toc__link" href="#절-id">절 이름</a></li></ol></nav>
+   링크의 #id 가 가리키는 절을 보고, 화면 위쪽 기준선을 지난 마지막 절의 링크에 aria-current="location" 을 단다.
+   data-fold="1200" 이면 화면 폭이 그 값보다 좁을 때 접힌다(data-folded). ui-toc--fold 는 늘 접힌다.
+   기준선은 data-offset(px), 없으면 html 의 scroll-padding-top + 8px. 스크롤 상자는 data-scroll-target(id), 없으면 창. */
+(() => {
+  let uid = 0;
+  const inst = new WeakMap();
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]); }
+
+  /* items: [{ id, label, level }] — level 2 는 첫 단계, 3 은 바로 앞 2 아래의 하위 목록 */
+  function listHtml(items) {
+    let html = "", open = false;
+    items.forEach((it, i) => {
+      const link = `<a class="ui-toc__link" href="#${encodeURIComponent(it.id)}">${esc(it.label)}</a>`;
+      const sub = (it.level || 2) > 2 && i > 0;
+      if (sub && !open) { html = html.replace(/<\/li>$/, ""); html += `<ol class="ui-toc__list">`; open = true; }
+      if (!sub && open) { html += "</ol></li>"; open = false; }
+      html += `<li>${link}</li>`;
+    });
+    if (open) html += "</ol></li>";
+    return html;
+  }
+
+  function setup(nav) {
+    let list = nav.querySelector(":scope > .ui-toc__list");
+    if (!list) { list = document.createElement("ol"); list.className = "ui-toc__list"; nav.appendChild(list); }
+    if (!list.id) list.id = `ui-toc-${++uid}`;
+    if (!nav.hasAttribute("aria-label") && !nav.hasAttribute("aria-labelledby")) nav.setAttribute("aria-label", "이 쪽 목차");
+    const titleEl = nav.querySelector(":scope > .ui-toc__title");
+    const name = (titleEl && titleEl.textContent.trim()) || nav.getAttribute("aria-label") || "이 쪽 목차";
+
+    /* 접힌 모양의 단추. 마크업에 없으면 만든다 */
+    let toggle = nav.querySelector(":scope > .ui-toc__toggle");
+    if (!toggle) {
+      toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "ui-toc__toggle";
+      const l = document.createElement("span"); l.className = "ui-toc__toggle-label"; l.textContent = name;
+      const c = document.createElement("span"); c.className = "ui-toc__toggle-current";
+      toggle.appendChild(l); toggle.appendChild(c);
+      const caret = Armatura.icon && Armatura.icon("caret-down");
+      if (caret) toggle.appendChild(caret);
+      nav.insertBefore(toggle, list);
+    }
+    toggle.setAttribute("aria-controls", list.id);
+    toggle.setAttribute("aria-expanded", "false");
+    const currentLabel = toggle.querySelector(".ui-toc__toggle-current");
+
+    const foldAt = parseFloat(nav.getAttribute("data-fold"));
+    const mq = foldAt > 0 && window.matchMedia ? window.matchMedia(`(max-width: ${foldAt - 0.02}px)`) : null;
+    function folded() { return nav.classList.contains("ui-toc--fold") || !!(mq && mq.matches); }
+    function setOpen(open) {
+      nav.toggleAttribute("data-open", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    function applyFold() {
+      const f = folded();
+      nav.toggleAttribute("data-folded", f);
+      if (!f) setOpen(false);
+    }
+
+    const scrollTarget = nav.getAttribute("data-scroll-target");
+    const scroller = scrollTarget ? document.getElementById(scrollTarget) : null;
+    let links = [], targets = [], current = null, frame = 0;
+
+    function collect() {
+      links = Array.prototype.slice.call(nav.querySelectorAll(".ui-toc__link"));
+      targets = links.map(a => {
+        const h = a.getAttribute("href") || "";
+        if (h.charAt(0) !== "#") return null;
+        try { return document.getElementById(decodeURIComponent(h.slice(1))); } catch (e) { return null; }
+      });
+    }
+    function offset() {
+      const o = parseFloat(nav.getAttribute("data-offset"));
+      if (!isNaN(o)) return o;
+      const pad = parseFloat(getComputedStyle(scroller || document.documentElement).scrollPaddingTop);
+      return (isNaN(pad) ? 0 : pad) + 8;
+    }
+    function setCurrent(link) {
+      if (link === current) return;
+      if (current) current.removeAttribute("aria-current");
+      current = link;
+      if (link) link.setAttribute("aria-current", "location");
+      if (currentLabel) currentLabel.textContent = link ? link.textContent : "";
+      /* 목차가 스스로 스크롤하는 상자면 지금 링크가 보이게 목차만 움직인다(창은 움직이지 않는다) */
+      if (link && nav.scrollHeight > nav.clientHeight + 1 && !nav.hasAttribute("data-folded")) {
+        const n = nav.getBoundingClientRect(), r = link.getBoundingClientRect();
+        if (r.top < n.top) nav.scrollTop -= n.top - r.top + 8;
+        else if (r.bottom > n.bottom) nav.scrollTop += r.bottom - n.bottom + 8;
+      }
+      nav.dispatchEvent(new CustomEvent("ui-toc:change", { bubbles: true, detail: { link, id: link ? link.hash.slice(1) : null } }));
+    }
+    function update() {
+      frame = 0;
+      if (!links.length) return;
+      const top = scroller ? scroller.getBoundingClientRect().top : 0;
+      const view = scroller ? scroller.clientHeight : window.innerHeight;
+      const line = top + offset();
+      const el = scroller || document.documentElement;
+      const scrolled = scroller ? scroller.scrollTop : window.scrollY;
+      const atEnd = scrolled > 0 && scrolled + view >= el.scrollHeight - 2;
+      let pick = -1;
+      targets.forEach((t, i) => {
+        if (!t) return;
+        const y = t.getBoundingClientRect().top;
+        /* 끝까지 내려왔으면 화면 안에 들어온 마지막 절, 아니면 기준선을 지난 마지막 절 */
+        if (atEnd ? y < top + view : y <= line + 1) pick = i;
+      });
+      if (pick < 0) pick = targets.findIndex(Boolean);
+      setCurrent(pick >= 0 ? links[pick] : null);
+    }
+    function schedule() { if (!frame) frame = requestAnimationFrame(update); }
+
+    function onClick(e) {
+      if (e.target.closest(".ui-toc__toggle")) { setOpen(!nav.hasAttribute("data-open")); return; }
+      const link = e.target.closest(".ui-toc__link");
+      if (!link || !nav.contains(link)) return;
+      if (nav.hasAttribute("data-folded")) setOpen(false);
+    }
+    function onKey(e) {
+      if (e.key === "Escape" && nav.hasAttribute("data-open")) { setOpen(false); toggle.focus(); }
+    }
+
+    collect();
+    applyFold();
+    update();
+    const src = scroller || window;
+    src.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    nav.addEventListener("click", onClick);
+    nav.addEventListener("keydown", onKey);
+    if (mq) (mq.addEventListener ? mq.addEventListener("change", applyFold) : mq.addListener(applyFold));
+
+    const api = {
+      refresh() { current = null; collect(); applyFold(); update(); },
+      build(items) { list.innerHTML = listHtml(items || []); api.refresh(); },
+      open() { if (nav.hasAttribute("data-folded")) setOpen(true); },
+      close() { setOpen(false); }
+    };
+    inst.set(nav, api);
+    return function cleanup() {
+      src.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      nav.removeEventListener("click", onClick);
+      nav.removeEventListener("keydown", onKey);
+      if (mq && mq.removeEventListener) mq.removeEventListener("change", applyFold);
+      if (frame) cancelAnimationFrame(frame);
+      inst.delete(nav);
+    };
+  }
+
+  function get(idOrEl) {
+    const t = Armatura.byId(idOrEl);
+    if (t && !inst.get(t)) Armatura.init(t.parentNode || document);
+    return t && inst.get(t);
+  }
+
+  Armatura.register("toc", setup);
+  Armatura.toc = {
+    /* 목록을 items([{ id, label, level }])로 다시 그린다 */
+    build(idOrEl, items) { const a = get(idOrEl); if (a) a.build(items); },
+    /* root 안의 제목(기본 h2[id]·h3[id])으로 목록을 만든다. 만든 항목 수를 돌려준다 */
+    fromHeadings(idOrEl, root, selector) {
+      const scope = Armatura.byId(root) || document;
+      /* 제목 안의 고리 링크(Markdown 의 ui-prose__anchor, 숨긴 링크) 글자는 이름에서 뺀다 */
+      function label(h) {
+        if (h.hasAttribute("data-toc-label")) return h.getAttribute("data-toc-label").trim();
+        const c = h.cloneNode(true);
+        c.querySelectorAll(".ui-prose__anchor, [aria-hidden=\"true\"]").forEach(n => { n.remove(); });
+        return c.textContent.replace(/\s+/g, " ").trim();
+      }
+      const items = Array.prototype.map.call(scope.querySelectorAll(selector || "h2[id], h3[id]"), h => ({
+        id: h.id, label: label(h), level: Number(h.tagName.charAt(1)) || 2
+      })).filter(it => it.label);
+      Armatura.toc.build(idOrEl, items);
+      return items.length;
+    },
+    refresh(idOrEl) { const a = get(idOrEl); if (a) a.refresh(); },
+    open(idOrEl) { const a = get(idOrEl); if (a) a.open(); },
+    close(idOrEl) { const a = get(idOrEl); if (a) a.close(); }
+  };
 })();
 
 /* ── tabs.js ── */

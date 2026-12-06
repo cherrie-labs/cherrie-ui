@@ -1,0 +1,69 @@
+부품 예시를 보이는 틀이다. 위 막대에서 테마(밝음·어두움)와 폭(넓게·390)을 바꾸고, 예시의 코드를 펼치거나 복사한다.
+
+## 언제 쓰나
+
+- 문서에서 부품의 한 쓰임을 실제 마크업으로 보이고, 같은 예시를 어둡게·좁게 바꿔 볼 때 쓴다.
+- 코드만 보일 때는 `CodeBlock`이다. 예시 없이 규칙을 견줄 때는 `DoDont`다.
+- 화면 하나 전체를 보일 때는 `data-src`로 그 화면의 미리보기 문서를 iframe으로 넣는다.
+
+## 마크업
+
+```html
+<figure class="ui-example" data-ui="example">
+  <figcaption class="ui-example__bar"><p class="ui-example__title">확인 대화상자의 단추</p></figcaption>
+  <div class="ui-example__stage">
+    <div class="ui-example__canvas">
+      <div class="ui-cluster ui-cluster--8">
+        <button type="button" class="ui-btn ui-btn--secondary">취소</button>
+        <button type="button" class="ui-btn ui-btn--danger">계정 삭제</button>
+      </div>
+    </div>
+  </div>
+</figure>
+
+<!-- 다른 문서를 iframe 으로: 테마는 주소의 ?theme= 로 넘긴다 -->
+<figure class="ui-example" data-ui="example" data-src="components/Button/preview.html" data-code="off">
+  <figcaption class="ui-example__bar"><p class="ui-example__title">Button 미리보기</p></figcaption>
+</figure>
+```
+
+- 막대 오른쪽의 조작은 스크립트가 만든다. 테마 분할 선택(밝음·어두움), 폭 분할 선택(넓게·390), 「코드」 펼치기 단추, 코드 복사 단추(`CopyButton`) 순서다. 모두 `sm`(32px)이다.
+- 무대(`__stage`)는 쪽 테마의 `bg-subtle` 바탕이다. 그 안 캔버스(`__canvas`)에 고른 테마의 `data-theme`이 걸려 `bg` 바탕과 그 테마의 토큰으로 칠해진다. 무대와 캔버스가 갈려 어두운 예시도 쪽 안에서 경계가 보인다.
+- 폭 390을 고르면 루트에 `data-width="390"`이 붙고 캔버스가 390px(무대가 더 좁으면 무대 폭)이 된다.
+- 코드는 `template.ui-example__source`의 글자다. 없으면 캔버스 안 마크업이고, 스크립트가 바꾼 아이콘은 `<i class="ui-icon" data-icon>` 꼴로 되돌려 보인다. 펼친 코드는 `CodeBlock`(`--wrap`, 긴 줄은 상자 폭에서 줄바꿈)이라 머리줄에 언어와 복사 단추가 있다. 언어는 `data-lang`(기본 `html`), 파일 이름은 `data-file`이다.
+- 상자는 `surface` 면, 1px `border`, `radius-lg` 모서리다. 막대·무대·코드는 1px 선으로 나뉜다.
+
+## 좁은 폭
+
+- 상자 폭이 480px보다 좁으면 제목이 한 줄을 차지하고, 조작 묶음은 그 아래 줄에서 왼쪽부터 놓인다.
+- 캔버스 안 예시는 상자 폭을 따른다. 넓은 예시는 무대 안에서 가로로 민다.
+- 인라인 예시의 폭 390은 상자 폭만 줄인다. 화면 폭(`@media`)에 걸린 규칙은 바뀌지 않는다. 컨테이너 쿼리로 짠 부품(표 쌓기, 위 막대 접기 등)은 바뀐다. 휴대폰 모양 전체를 보이려면 `data-src` iframe을 쓴다. iframe은 폭이 실제로 390px이 되어 `@media` 규칙까지 바뀐다.
+
+## 행동
+
+- 테마·폭을 바꾸면 `ui-example:change`(`detail.theme`, `detail.width`)가 오른다. 처음 테마는 `data-theme-value`, 없으면 쪽의 테마다. 처음 폭은 `data-width-value`, 없으면 넓게다.
+- 「코드」 단추는 `aria-expanded`·`aria-controls`로 코드 칸을 펼치고 접는다. 펼치면 글자가 「코드 접기」로 바뀐다.
+- `data-src`: 캔버스에 iframe을 넣고 주소 끝에 `?theme=light|dark`를 붙인다. 테마를 바꾸면 iframe을 새 주소로 다시 연다. iframe 안 문서가 `components/standalone.js`로 내용 높이를 `postMessage`(`armatura:preview-height`)로 알려 오면 그 높이에 맞춘다. 처음 높이는 320px이다.
+- 끄기: `data-themes="off"`(테마 선택 없음) · `data-widths="off"`(폭 선택 없음) · `data-code="off"`(코드 단추·복사 없음).
+- 명령형: `Armatura.example.set(el, { theme, width })` · `.state(el)` · `.source(el)` · `.code(el, open)`.
+- 키보드: 분할 선택은 방향키, 단추는 Enter·Space다.
+
+## 움직임
+
+- 분할 선택의 알약 이동은 `SegmentedControl`과 같다. 코드 단추의 갈매기는 `duration-fast`로 180도 돈다. 코드 칸 높이와 캔버스 폭은 움직이지 않는다.
+
+## 소비자가 주는 것
+
+- 예시 마크업과 제목. 코드로 보일 글자가 캔버스 마크업과 다르면 `template.ui-example__source`.
+- `data-src` 예시의 문서. 그 문서는 `components/standalone.js`를 불러야 테마와 높이가 맞는다.
+
+## 해야 할 것
+
+- 예시 하나에 쓰임 하나를 보인다. 제목은 그 쓰임을 부른다(「확인 대화상자의 단추」).
+- 예시는 실제 부품 마크업으로 짓는다. 코드 칸의 글자를 그대로 붙여 넣으면 같은 모양이 나와야 한다.
+
+## 하지 말 것
+
+- 예시 안에 쪽 전용 CSS를 넣지 않는다. 복사한 코드가 다르게 보인다.
+- 한 상자에 여러 예시를 늘어놓지 않는다. 비교가 필요하면 상자를 나누거나 `DoDont`를 쓴다.
+- 인라인 예시의 폭 390을 휴대폰 화면 확인으로 대신하지 않는다. 화면 폭 규칙은 `data-src` iframe에서 본다.

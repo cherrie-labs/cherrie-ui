@@ -1,0 +1,174 @@
+/* Example — 예시 틀.
+   마크업: <figure class="ui-example" data-ui="example">
+             <figcaption class="ui-example__bar"><p class="ui-example__title">주 단추</p></figcaption>
+             <div class="ui-example__stage"><div class="ui-example__canvas">…예시 마크업…</div></div>
+             <template class="ui-example__source">…코드로 보일 글자(없으면 캔버스 마크업)…</template></figure>
+   막대 오른쪽에 테마(밝음·어두움)와 폭(넓게·390) 분할 선택, 코드 펼치기 단추, 코드 복사 단추를 만든다.
+   테마는 캔버스의 data-theme, 폭은 루트의 data-width="390". data-src 를 주면 캔버스에 그 주소의 iframe 을 넣고
+   테마를 주소의 ?theme= 로 넘긴다(components/standalone.js 가 받는다). iframe 은 폭이 실제로 390px 이 되어 @media 규칙도 바뀐다.
+   끄기: data-themes="off" · data-widths="off" · data-code="off". 처음 값: data-theme-value="light|dark", data-width-value="wide|390".
+   바뀌면 ui-example:change(detail.theme, detail.width)가 오른다. */
+(() => {
+  let uid = 0;
+  const inst = new WeakMap();
+  const THEMES = [{ v: "light", label: "밝음" }, { v: "dark", label: "어두움" }];
+  const WIDTHS = [{ v: "wide", label: "넓게" }, { v: "390", label: "390" }];
+
+  function attr(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]); }
+  /* 공통 들여쓰기를 걷고 앞뒤 빈 줄을 지운다 */
+  function dedent(text) {
+    const lines = String(text).replace(/\r\n?/g, "\n").replace(/^\s*\n/, "").replace(/\s+$/, "").split("\n");
+    const pad = lines.filter(l => l.trim()).reduce((m, l) => Math.min(m, /^[ \t]*/.exec(l)[0].length), Infinity);
+    return lines.map(l => l.slice(pad === Infinity ? 0 : pad)).join("\n");
+  }
+  /* 아이콘 행동은 다른 행동보다 먼저 <i data-icon> 을 svg 로 바꾼다. 캔버스 마크업을 코드로 보일 때는 원래 꼴로 되돌린다 */
+  function unicon(html) {
+    return html.replace(/<svg\b[^>]*\bdata-icon="([a-z0-9-]+)"[^>]*>[\s\S]*?<\/svg>/g, (m, n) => {
+      const w = /\bdata-weight="(bold|fill)"/.exec(m);
+      return `<i class="ui-icon" data-icon="${n}"${w ? ` data-weight="${w[1]}"` : ""}></i>`;
+    });
+  }
+  function pageTheme() {
+    const t = document.documentElement.getAttribute("data-theme");
+    if (t === "light" || t === "dark") return t;
+    return window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function segmented(name, label, options, value) {
+    return `<div class="ui-segmented ui-segmented--sm" data-ui="segmented" role="radiogroup" aria-label="${attr(label)}"><span class="ui-segmented__thumb" aria-hidden="true"></span>${options.map(o => `<label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="${name}" value="${o.v}"${o.v === value ? " checked" : ""}><span>${o.label}</span></label>`).join("")}</div>`;
+  }
+
+  function setup(root) {
+    const id = `ui-example-${++uid}`;
+    const title = root.querySelector(".ui-example__title");
+    const name = (title && title.textContent.trim()) || root.getAttribute("aria-label") || "예시";
+    let bar = root.querySelector(":scope > .ui-example__bar");
+    if (!bar) { bar = document.createElement("figcaption"); bar.className = "ui-example__bar"; root.insertBefore(bar, root.firstChild); }
+    let stage = root.querySelector(":scope > .ui-example__stage");
+    if (!stage) { stage = document.createElement("div"); stage.className = "ui-example__stage"; bar.insertAdjacentElement("afterend", stage); }
+    let canvas = stage.querySelector(":scope > .ui-example__canvas");
+    if (!canvas) { canvas = document.createElement("div"); canvas.className = "ui-example__canvas"; stage.appendChild(canvas); }
+
+    const tpl = root.querySelector(":scope > template.ui-example__source");
+    const src = root.getAttribute("data-src");
+    const source = dedent(tpl ? tpl.innerHTML : (src ? "" : unicon(canvas.innerHTML)));
+    let frame = null;
+    if (src) {
+      canvas.textContent = "";
+      frame = document.createElement("iframe");
+      frame.className = "ui-example__frame";
+      frame.title = `${name} 예시`;
+      frame.loading = "lazy";
+      canvas.appendChild(frame);
+    }
+
+    let theme = root.getAttribute("data-theme-value") || pageTheme();
+    let width = root.getAttribute("data-width-value") === "390" ? "390" : "wide";
+    const withThemes = root.getAttribute("data-themes") !== "off";
+    const withWidths = root.getAttribute("data-widths") !== "off";
+    const withCode = root.getAttribute("data-code") !== "off" && !!source;
+
+    let controls = bar.querySelector(":scope > .ui-example__controls");
+    if (!controls) { controls = document.createElement("div"); controls.className = "ui-example__controls"; bar.appendChild(controls); }
+    const parts = [];
+    if (withThemes) parts.push(segmented(`${id}-theme`, `${name} 테마`, THEMES, theme));
+    if (withWidths) parts.push(segmented(`${id}-width`, `${name} 폭`, WIDTHS, width));
+    if (withCode) {
+      parts.push(`<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-example__toggle" aria-expanded="false" aria-controls="${id}-code"><span>코드</span><i class="ui-icon" data-icon="caret-down"></i></button>`);
+      parts.push(`<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm ui-copy" data-ui="copy" data-copied-label="코드를 복사했습니다" aria-label="${attr(name)} 코드 복사"></button>`);
+    }
+    controls.innerHTML = parts.join("");
+    const copyBtn = controls.querySelector(".ui-copy");
+    if (copyBtn) copyBtn.setAttribute("data-copy", source);
+
+    let codeBox = null, toggle = null;
+    if (withCode) {
+      codeBox = document.createElement("div");
+      codeBox.className = "ui-example__code";
+      codeBox.id = `${id}-code`;
+      codeBox.hidden = true;
+      const fig = document.createElement("figure");
+      fig.className = "ui-code-block";
+      fig.setAttribute("data-ui", "code-block");
+      fig.setAttribute("data-lang", root.getAttribute("data-lang") || "html");
+      fig.setAttribute("data-wrap", "");
+      if (root.getAttribute("data-file")) fig.setAttribute("data-file", root.getAttribute("data-file"));
+      const pre = document.createElement("pre"), code = document.createElement("code");
+      code.textContent = source;
+      pre.appendChild(code); fig.appendChild(pre); codeBox.appendChild(fig);
+      stage.insertAdjacentElement("afterend", codeBox);
+      toggle = controls.querySelector(".ui-example__toggle");
+    }
+
+    function frameSrc() { return `${src}${src.indexOf("?") >= 0 ? "&" : "?"}theme=${theme}`; }
+    function apply(silent) {
+      canvas.setAttribute("data-theme", theme);
+      if (width === "390") root.setAttribute("data-width", "390"); else root.removeAttribute("data-width");
+      if (frame && frame.getAttribute("src") !== frameSrc()) frame.setAttribute("src", frameSrc());
+      if (!silent) root.dispatchEvent(new CustomEvent("ui-example:change", { bubbles: true, detail: { theme, width } }));
+    }
+    function setCode(open) {
+      if (!toggle) return;
+      codeBox.hidden = !open;
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.querySelector("span").textContent = open ? "코드 접기" : "코드";
+    }
+
+    function onChange(e) {
+      const t = e.target;
+      if (!t.matches || !t.matches(".ui-segmented__input")) return;
+      if (t.name === `${id}-theme`) theme = t.value;
+      else if (t.name === `${id}-width`) width = t.value;
+      else return;
+      apply();
+    }
+    function onClick(e) {
+      if (toggle && e.target.closest(".ui-example__toggle") === toggle) setCode(codeBox.hidden);
+    }
+    /* iframe 안 문서(standalone.js)가 내용 높이를 알려 온다 */
+    function onMessage(e) {
+      if (!frame || e.source !== frame.contentWindow || !e.data || e.data.type !== "armatura:preview-height") return;
+      const h = Math.ceil(Number(e.data.height));
+      if (h > 0) frame.style.setProperty("--_h", `${h}px`);
+    }
+    controls.addEventListener("change", onChange);
+    controls.addEventListener("click", onClick);
+    if (frame) window.addEventListener("message", onMessage);
+    apply(true);
+
+    const api = {
+      set(o) {
+        if (o && (o.theme === "light" || o.theme === "dark")) theme = o.theme;
+        if (o && (o.width === "wide" || o.width === "390")) width = o.width;
+        controls.querySelectorAll(".ui-segmented__input").forEach(inp => {
+          const want = inp.name === `${id}-theme` ? theme : inp.name === `${id}-width` ? width : null;
+          if (want != null && inp.value === want && !inp.checked) { inp.checked = true; inp.dispatchEvent(new Event("change", { bubbles: true })); }
+        });
+        apply();
+      },
+      state() { return { theme, width }; },
+      source() { return source; },
+      code(open) { setCode(open !== false); }
+    };
+    inst.set(root, api);
+    return function cleanup() {
+      controls.removeEventListener("change", onChange);
+      controls.removeEventListener("click", onClick);
+      window.removeEventListener("message", onMessage);
+      inst.delete(root);
+    };
+  }
+
+  function get(idOrEl) {
+    const t = Armatura.byId(idOrEl);
+    if (t && !inst.get(t)) Armatura.init(t.parentNode || document);
+    return t && inst.get(t);
+  }
+
+  Armatura.register("example", setup);
+  Armatura.example = {
+    set(idOrEl, o) { const a = get(idOrEl); if (a) a.set(o); },
+    state(idOrEl) { const a = get(idOrEl); return a ? a.state() : null; },
+    source(idOrEl) { const a = get(idOrEl); return a ? a.source() : ""; },
+    code(idOrEl, open) { const a = get(idOrEl); if (a) a.code(open); }
+  };
+})();

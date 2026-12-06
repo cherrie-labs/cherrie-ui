@@ -50,6 +50,21 @@
       "name": "system-component-unused",
       "path": "component.html?name=Toolbar",
       "note": "상세: 샘플에서 쓰지 않은 컴포넌트"
+    },
+    {
+      "name": "system-search",
+      "path": "index.html?search=border",
+      "note": "⌘K 검색: 토큰 결과(border·border-subtle …)"
+    },
+    {
+      "name": "system-search-empty",
+      "path": "index.html?search=없는부품",
+      "note": "검색 결과 없음: 검색어 지우기·컴포넌트 목록 단추"
+    },
+    {
+      "name": "system-component-first",
+      "path": "component.html?name=Icon",
+      "note": "첫 컴포넌트: 이전은 「전체 목록」, 왼쪽 탐색의 기초 묶음이 펼쳐짐"
     }
   ]
 }

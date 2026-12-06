@@ -13,7 +13,8 @@
 <body class="ui-root" data-page="components">
 <a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
 <div data-shell="top"></div>
-<main id="main" class="ui-container app-page" tabindex="-1">
+<div class="app-frame" data-shell="frame">
+<main id="main" class="app-main" tabindex="-1">
   <div id="view">
     <div class="ui-stack ui-stack--24" aria-hidden="true">
       <span class="ui-skeleton ui-skeleton--title"></span>
@@ -23,11 +24,11 @@
     <span class="ui-sr-only">불러오는 중</span>
   </div>
 </main>
+</div>
 
-<script src="assets/shell.js"></script>
-<script src="../../../components/bundle.js"></script>
 <script src="assets/data.js"></script>
 <script src="assets/app.js"></script>
+<script src="../../../components/bundle.js"></script>
 <script>
 SystemApp.boot((data, view) => {
   const esc = SystemApp.esc, inline = SystemApp.inline, code = SystemApp.code, F = Armatura.format;
