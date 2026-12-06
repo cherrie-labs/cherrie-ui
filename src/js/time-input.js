@@ -21,7 +21,8 @@
     const label = host.querySelector(".ui-field__label");
     if (label && !label.getAttribute("for")) label.setAttribute("for", input.id);
 
-    const name = d.name || input.name || "";
+    const ownName = input.getAttribute("name");
+    const name = d.name || ownName || "";
     input.removeAttribute("name");
     const hidden = document.createElement("input");
     hidden.type = "hidden"; if (name) hidden.name = name;
@@ -226,7 +227,9 @@
 
     const r0 = U.parseTimeText(d.value || input.value || "");
     if (r0.h != null && !problem(U.toHHMM(r0.h, r0.m))) value = U.toHHMM(r0.h, r0.m);
-    render(); applyState();
+    // 못 읽은 글자(떼었다 다시 붙은 칸에 남은 잘못 친 시각 등)는 지우지 않고 둔다. DateInput 과 같다
+    if (value || !input.value) render(); else hidden.value = "";
+    applyState();
 
     const api = {
       el: host,
@@ -250,7 +253,14 @@
       input.removeEventListener("keydown", onKey);
       input.removeEventListener("input", onInput);
       input.removeEventListener("click", onInputClick);
+      host.removeEventListener("focusin", onFocusIn);
+      host.removeEventListener("focusout", onFocusOut);
       inst.delete(host);
+      /* 같은 요소가 문서에 다시 붙으면 setup 이 다시 돈다. 처음 마크업으로 되돌리고 지금 값은 data-value 로 넘긴다 */
+      box.before(input); box.remove(); hidden.remove();
+      ["role", "aria-autocomplete", "aria-haspopup", "aria-expanded", "aria-controls", "aria-activedescendant"].forEach(a => { input.removeAttribute(a); });
+      if (ownName !== null) input.setAttribute("name", ownName);
+      if (value) d.value = value; else delete d.value;
     };
   }
 

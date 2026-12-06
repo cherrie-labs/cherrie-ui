@@ -121,6 +121,9 @@
     .app-opt-summary__out { color: var(--text-3); }
     .app-opt-summary .ui-icon { width: var(--icon-sm); height: var(--icon-sm); flex: none; color: var(--text-2); }
   }
+  /* 상품 안내 아코디언(배송 안내·상품 정보)의 가로형 목록 둘은 가장 긴 키가 「추가 배송비」(4.5em 안)다.
+     키 열 최소 폭을 기본 6em 대신 4.5em 으로 두어 두 목록의 값 시작선을 맞추면서 1200px 에서 값 칸이 줄어 한 줄 늘지 않게 한다 */
+  .app-details { --_key-min: 4.5em; }
   /* 구매 단추 줄은 ActionBar(ui-action-bar)다. 767px 이하에서 화면 바닥에 붙는 일은 부품이 한다(product.js 가 줄을 본문 끝으로 옮긴다) */
   @media (min-width: 768px) { :root { --sticky-bottom-h: 0px; } }
   .app-sheet-go { width: 100%; }

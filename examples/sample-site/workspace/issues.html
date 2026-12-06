@@ -228,6 +228,8 @@ App.boot((data, view) => {
   boardMenu.id = "issue-cm-b";
   boardMenu.querySelectorAll("[id]").forEach(n => { n.id += "-b"; });
   boardMenu.querySelectorAll("[aria-controls]").forEach(n => { n.setAttribute("aria-controls", `${n.getAttribute("aria-controls")}-b`); });
+  const oldBoardMenu = document.getElementById("issue-cm-b"); // 다시 그릴 때 사본이 쌓이지 않게 지난 사본을 바꾼다
+  if (oldBoardMenu) oldBoardMenu.remove();
   document.body.appendChild(boardMenu);
 
   function msOptions(list, picked) {

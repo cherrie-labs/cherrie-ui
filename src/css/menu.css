@@ -24,7 +24,8 @@
 .ui-menu__item svg { flex: none; width: var(--icon-sm); height: var(--icon-sm); color: var(--text-2); }
 .ui-menu__item--danger { color: var(--danger-text); }
 .ui-menu__item--danger svg { color: currentColor; }
-.ui-menu__item:disabled, .ui-menu__item[aria-disabled="true"] { background: var(--surface-sunken); color: var(--text-disabled); cursor: not-allowed; }
+/* 꺼진 항목은 바탕 없이 글자색(text-disabled)으로만 보인다. 가리켜도 칠하지 않는다(surface-sunken 바탕은 밝은 테마에서 surface-hover 와 같은 회색) */
+.ui-menu__item:disabled, .ui-menu__item[aria-disabled="true"] { background: transparent; color: var(--text-disabled); cursor: not-allowed; }
 .ui-menu__item:disabled svg, .ui-menu__item[aria-disabled="true"] svg { color: currentColor; }
 .ui-menu__text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-menu__item .ui-kbd { margin-left: auto; }

@@ -3,6 +3,7 @@
    .ui-tag-input__control > input.ui-tag-input__input. 제안 목록은 <select class="ui-tag-input__source" hidden>. */
 (() => {
   const inst = new WeakMap();
+  const kept = new WeakMap(); // 문서에서 빠질 때의 태그·제안·검사 함수. 다시 붙으면 이어받는다
   const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
   function setup(root) {
@@ -11,16 +12,19 @@
     const input = root.querySelector(".ui-tag-input__input");
     if (!control || !input) return null;
     const src = root.querySelector(".ui-tag-input__source");
-    let suggestions = LB.parseSource(src);
+    const was = kept.get(root);
+    kept.delete(root);
+    let suggestions = was ? was.suggestions : LB.parseSource(src);
     const max = parseInt(root.getAttribute("data-max") || "0", 10);
     const kind = root.getAttribute("data-validate") || "";
     const pattern = root.getAttribute("data-pattern") ? new RegExp(root.getAttribute("data-pattern")) : null;
     const invalidText = root.getAttribute("data-invalid-text") || "";
-    const name = root.getAttribute("data-name") || input.getAttribute("name");
+    const ownName = input.getAttribute("name");
+    const name = root.getAttribute("data-name") || ownName;
     input.removeAttribute("name");
     const basePlaceholder = input.getAttribute("placeholder") || "";
-    let customValidator = null;
-    let tags = [];           // { text, error }
+    let customValidator = was ? was.customValidator : null;
+    let tags = was ? was.tags : [];  // { text, error }
     let transient = "";      // 중복·상한 안내(다음 입력에서 사라진다)
     const field = root.closest(".ui-field");
 
@@ -30,6 +34,7 @@
 
     // 오류 문장 자리: 같은 ui-field 안의 .ui-field__error 를 쓰고, 없으면 만든다.
     let errBox = field && field.querySelector(".ui-field__error");
+    const ownErrBox = !errBox;
     if (!errBox) {
       errBox = document.createElement("div");
       errBox.className = "ui-field__error";
@@ -220,9 +225,9 @@
     control.addEventListener("mousedown", onControlDown);
     root.addEventListener("focusout", onFocusOut);
 
-    // 처음에 들어 있는 태그: data-initial="a,b,c"
+    // 처음에 들어 있는 태그: data-initial="a,b,c". 다시 붙은 칸은 떼기 직전의 태그를 그대로 쓴다
     const init = root.getAttribute("data-initial");
-    if (init) addMany(init.split(","));
+    if (!was && init) addMany(init.split(","));
     else refresh();
 
     const api = {
@@ -245,7 +250,16 @@
       root.removeEventListener("focusout", onFocusOut);
       if (lb) lb.destroy();
       values.remove();
+      control.querySelectorAll(".ui-tag-input__tag").forEach(n => { n.remove(); });
+      if (ownErrBox) {
+        errBox.remove();
+        const rest = (input.getAttribute("aria-describedby") || "").split(/\s+/).filter(t => t && t !== errBox.id);
+        if (rest.length) input.setAttribute("aria-describedby", rest.join(" ")); else input.removeAttribute("aria-describedby");
+      }
+      if (basePlaceholder) input.setAttribute("placeholder", basePlaceholder); else input.removeAttribute("placeholder");
+      if (ownName !== null) input.setAttribute("name", ownName);
       inst.delete(root);
+      kept.set(root, { tags, suggestions, customValidator });
     };
   }
 

@@ -14,6 +14,9 @@
    키와 값은 첫 글자의 기준선으로 맞춘다. 값 칸에 단추·배지가 들어와도 「키 · 값」이 한 선에 놓인다 */
 .ui-metadata--horizontal { grid-template-columns: var(--_key-width, fit-content(40%)) minmax(0, 1fr); column-gap: var(--space-16); container-type: inline-size; }
 .ui-metadata--horizontal .ui-metadata__item { grid-column: 1 / -1; grid-template-columns: subgrid; gap: var(--space-16); align-items: baseline; }
+/* 키 열의 최소 폭: 한 화면에 가로형 목록을 여럿 이어 두면(아코디언 항목마다 목록 하나) 목록마다 가장 긴 키가 달라 값의 시작선이 어긋난다.
+   키 글자 6자 폭(6em)을 최소로 두어 키가 그보다 짧은 목록끼리는 값이 같은 선에서 시작한다. 더 긴 키가 섞이면 공통 부모에 --_key-width 를 준다(상속된다). --_key-width 가 길이가 아니면(fit-content 등) 이 선언은 무효가 되어 최소 폭이 없다 */
+.ui-metadata--horizontal > .ui-metadata__item > dt { min-width: min(var(--_key-min, 6em), 40cqi, var(--_key-width, 100cqi)); }
 .ui-metadata--horizontal.ui-metadata--columns { grid-template-columns: repeat(2, var(--_key-width, fit-content(40%)) minmax(0, 1fr)); }
 .ui-metadata--horizontal.ui-metadata--columns .ui-metadata__item { grid-column: span 2; }
 .ui-metadata--columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }

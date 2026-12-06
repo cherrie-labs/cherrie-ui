@@ -46,7 +46,8 @@
       nav.insertBefore(toggle, list);
     }
     toggle.setAttribute("aria-controls", list.id);
-    toggle.setAttribute("aria-expanded", "false");
+    // 펼침 상태는 nav 의 data-open 이 기억한다. 떼었다 다시 붙은 목차도 펼친 채로 이어진다
+    toggle.setAttribute("aria-expanded", nav.hasAttribute("data-open") ? "true" : "false");
     const currentLabel = toggle.querySelector(".ui-toc__toggle-current");
 
     const foldAt = parseFloat(nav.getAttribute("data-fold"));

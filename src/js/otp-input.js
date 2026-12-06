@@ -4,12 +4,15 @@
    다시 보내기 줄: 안에 [data-otp-timer](남은 시간) 와 [data-otp-resend](단추) 를 두면 data-timer="180"(초)로 시작한다. */
 (() => {
   const inst = new WeakMap();
+  const kept = new WeakMap(); // 문서에서 빠질 때의 값·오류 문장·남은 시간. 다시 붙으면 이어받는다
 
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function clockText(sec) { return `${pad(Math.floor(sec / 60))}:${pad(sec % 60)}`; }
 
   function setup(root) {
     const length = Math.max(1, parseInt(root.getAttribute("data-length") || "6", 10));
+    const was = kept.get(root);
+    kept.delete(root);
     const name = root.getAttribute("data-name");
     let cellsBox = root.querySelector(".ui-otp-input__cells");
     if (!cellsBox) {
@@ -38,6 +41,7 @@
 
     const field = root.closest(".ui-field");
     let errBox = field && field.querySelector(".ui-field__error");
+    const ownErrBox = !errBox;
     if (!errBox) {
       errBox = document.createElement("div");
       errBox.className = "ui-field__error";
@@ -163,19 +167,24 @@
       c.addEventListener("focus", onFocus);
     });
     if (resendBtn) resendBtn.addEventListener("click", onResend);
-    const initVal = digits(root.getAttribute("data-value") || "");
+    // 다시 붙은 칸은 떼기 직전의 값·오류 문장·남은 시간을 쓴다. 원문의 data-value·data-invalid·data-timer 로 돌아가지 않는다
+    const initVal = was ? was.value : digits(root.getAttribute("data-value") || "");
     for (let j = 0; j < initVal.length && j < length; j++) cells[j].value = initVal.charAt(j);
     if (initVal) update(false);
     applyLock();
-    const initErr = root.getAttribute("data-invalid");
+    const initErr = was ? was.error : root.getAttribute("data-invalid");
+    if (was) root.removeAttribute("data-error");
     if (initErr) {
       root.setAttribute("data-error", "");
       cells.forEach(c => { c.setAttribute("aria-invalid", "true"); });
       errBox.querySelector("span").textContent = initErr;
       errBox.hidden = false;
     }
-    const t0 = parseInt(root.getAttribute("data-timer") || "0", 10);
-    if (t0 > 0 && (timerEl || resendBtn)) startTimer(t0);
+    if (was) { if (was.ticking && (timerEl || resendBtn)) startTimer(Math.max(0, was.left - Math.floor((Date.now() - was.at) / 1000))); }
+    else {
+      const t0 = parseInt(root.getAttribute("data-timer") || "0", 10);
+      if (t0 > 0 && (timerEl || resendBtn)) startTimer(t0);
+    }
 
     const api = {
       getValue: value,
@@ -206,7 +215,10 @@
       });
       if (resendBtn) resendBtn.removeEventListener("click", onResend);
       hidden.remove();
+      if (ownErrBox) errBox.remove();
       inst.delete(root);
+      const error = root.hasAttribute("data-error") ? errBox.querySelector("span").textContent : "";
+      kept.set(root, { value: value(), error, ticking: !!tick && left > 0, left, at: Date.now() });
     };
   }
 

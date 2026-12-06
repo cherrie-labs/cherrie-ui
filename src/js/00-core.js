@@ -12,6 +12,8 @@ const Armatura = (() => {
   }
 
   /* 이름 하나에 행동 하나를 등록한다. fn(el) 은 정리 함수를 돌려줄 수 있다.
+     정리 함수는 요소가 문서에서 빠지면 불리고, 같은 요소가 다시 붙으면 fn 이 다시 돈다(teardown·init).
+     그래서 정리 함수는 document·window·body 에 단 것을 떼고, 요소 안에 지은 칸을 걷어 처음 마크업으로 되돌린다.
      opts.selector 를 주면 data-ui 대신 그 선택자에 맞는 요소마다 한 번 붙는다(예: 아이콘 i[data-icon]). */
   function register(name, fn, opts) {
     if (opts && opts.selector) selectorBehaviors.push({ selector: opts.selector, fn, seen: new WeakSet() });
@@ -28,6 +30,72 @@ const Armatura = (() => {
       done[n] = true;
       done[n] = behaviors[n](el) || true;
     });
+  }
+
+  /* 문서에서 빠진 요소의 data-ui 행동을 정리한다. setup 이 돌려준 정리 함수를 부르고, 그 이름의 기록을 지워
+     같은 요소가 다시 문서에 붙으면 init 이 그 행동을 새로 붙이게 한다.
+     정리 함수가 없는 행동은 요소에 직접 단 듣개·상태가 요소와 함께 남으므로 기록을 두어 두 번 붙지 않게 한다. */
+  function teardownOne(el) {
+    if (el.isConnected) return;
+    const done = bound.get(el);
+    if (!done) return;
+    const offs = Object.keys(done).filter(n => typeof done[n] === "function");
+    if (!offs.length) return;
+    bound.set(el, Object.fromEntries(Object.entries(done).filter(([n]) => !offs.includes(n))));
+    offs.forEach(n => {
+      try { done[n](); } catch (err) { setTimeout(() => { throw err; }); } // 한 행동의 정리 실패가 다른 정리를 막지 않게
+    });
+  }
+  /* data-ui 없이 명령형으로 붙인 행동(Armatura.chart.render 등)의 정리. 요소가 문서에서 빠지면 fn 을 한 번 부른다.
+     fn 이 함수를 돌려주면 같은 요소가 다시 문서에 붙을 때 그 함수를 한 번 부른다(감시를 다시 걸 때).
+     onRemove 가 돌려준 함수를 부르면 등록을 지운다(행동이 먼저 스스로 정리될 때) */
+  const removalHooks = new Map(); // el → Set(fn)
+  const reattach = new WeakMap(); // el → [fn]. 다시 붙을 때 부를 함수
+  const reattachRefs = new Set(); // WeakRef(el). 빠진 요소를 붙잡아 두지 않으려고 약한 참조로 둔다
+  function onRemove(el, fn) {
+    if (!removalHooks.has(el)) removalHooks.set(el, new Set());
+    removalHooks.get(el).add(fn);
+    return () => {
+      const set = removalHooks.get(el);
+      if (!set) return;
+      set.delete(fn);
+      if (!set.size) removalHooks.delete(el);
+    };
+  }
+  function runRemovalHooks(node) {
+    removalHooks.forEach((set, el) => {
+      if (el.isConnected || (el !== node && !node.contains(el))) return;
+      removalHooks.delete(el);
+      set.forEach(fn => {
+        let back = null;
+        try { back = fn(); } catch (err) { setTimeout(() => { throw err; }); }
+        if (typeof back !== "function") return;
+        if (!reattach.has(el)) { reattach.set(el, []); reattachRefs.add(new WeakRef(el)); }
+        reattach.get(el).push(back);
+      });
+    });
+  }
+  function runReattach() {
+    reattachRefs.forEach(ref => {
+      const el = ref.deref();
+      if (!el) { reattachRefs.delete(ref); return; }
+      if (!el.isConnected) return;
+      reattachRefs.delete(ref);
+      const fns = reattach.get(el) || [];
+      reattach.delete(el);
+      fns.forEach(fn => {
+        try { fn(); } catch (err) { setTimeout(() => { throw err; }); }
+      });
+    });
+  }
+
+  function teardown(node) {
+    if (node.nodeType !== 1 || node.isConnected) return;
+    if (removalHooks.size) runRemovalHooks(node);
+    // 자손 목록을 먼저 모은다. 바깥 행동의 정리 함수가 자기가 지은 자손을 떼어 내도 그 안 행동까지 정리한다
+    const list = [].slice.call(node.querySelectorAll("[data-ui]"));
+    if (node.hasAttribute("data-ui")) list.unshift(node);
+    list.forEach(teardownOne);
   }
 
   function init(root) {
@@ -93,8 +161,15 @@ const Armatura = (() => {
     });
     return true;
   }
-  /* 맨 위 모달. 모달이 열린 동안 그 바깥은 비활성이므로, 그 위에 떠야 하는 것(토스트)은 이 안으로 옮겨 단다 */
-  function modalTop() { return modals[modals.length - 1] || null; }
+  /* 맨 위 모달. 모달이 열린 동안 그 바깥은 비활성이므로, 그 위에 떠야 하는 것(토스트)은 이 안으로 옮겨 단다.
+     열린 채 문서에서 빠진 dialog 는 close 이벤트 없이 사라질 수 있으므로 여기서 걸러 버린다 */
+  function modalTop() {
+    for (let i = modals.length - 1; i >= 0; i--) {
+      if (modals[i].isConnected && modals[i].open) return modals[i];
+      modals.splice(i, 1);
+    }
+    return null;
+  }
   function modalClose(dlg, done) {
     if (!dlg || !dlg.open || dlg.getAttribute("data-state") === "closing") return false;
     leave(dlg, () => { if (dlg.open) dlg.close(); done && done(); });
@@ -268,11 +343,19 @@ const Armatura = (() => {
     // 감시를 먼저 건다 — 첫 init 안에서 행동이 그린 마크업(아이콘 등)도 놓치지 않게
     new MutationObserver(records => {
       let removed = false;
+      // 빠진 요소를 먼저 정리한다. 옮겨진 요소는 이 시점에 다시 문서 안이라 teardown 이 건너뛴다.
+      // 빠졌다가 같은 묶음 안에서 다시 붙은 요소도 문서 안이므로 그대로 둔다(정리도 재설정도 없음)
       records.forEach(r => {
-        if (r.removedNodes.length) removed = true;
-        r.addedNodes.forEach(n => { if (n.nodeType === 1) init(n); });
+        if (!r.removedNodes.length) return;
+        removed = true;
+        r.removedNodes.forEach(teardown);
       });
-      // 옮겨진 요소는 이 시점에 다시 문서 안이다. 정말 빠진 요소만 정리하고, 다시 들어오면 새로 붙게 seen 에서 지운다
+      // 같은 묶음 안에서 붙었다가 다시 빠진 요소(innerHTML 을 연달아 바꾼 경우 등)는 이미 문서 밖이다. 붙이면 정리할 기회가 없어 듣개가 남으므로 건너뛴다
+      records.forEach(r => {
+        r.addedNodes.forEach(n => { if (n.nodeType === 1 && n.isConnected) init(n); });
+      });
+      if (reattachRefs.size && records.some(r => r.addedNodes.length)) runReattach();
+      // 선택자 행동도 정말 빠진 요소만 정리하고, 다시 들어오면 새로 붙게 seen 에서 지운다
       if (removed && selectorCleanups.size) {
         selectorCleanups.forEach((c, el) => {
           if (el.isConnected) return;
@@ -300,6 +383,7 @@ const Armatura = (() => {
     now,
     nowFor,
     fieldError: { place: placeError },
+    onRemove,
     overflow: { watch: watchOverflow, update: measureOverflow }
   };
 })();

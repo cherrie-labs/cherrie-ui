@@ -9,6 +9,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { chromium } from 'playwright-core';
+import { eagerImagesInit, loadImages } from './images.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const samples = path.join(root, 'examples/sample-site');
@@ -73,6 +74,7 @@ const errors = [];
 
 async function run(cond) {
   const context = await browser.newContext({ viewport: { width: cond.width, height: 900 }, colorScheme: cond.theme, locale: 'ko-KR', timezoneId: 'Asia/Seoul', deviceScaleFactor: 1 });
+  await context.addInitScript(eagerImagesInit);
   const page = await context.newPage();
   page.on('pageerror', e => errors.push({ cond: cond.id, url: page.url(), error: e.message }));
   for (const job of jobs.values()) {
@@ -85,6 +87,7 @@ async function run(cond) {
       // 쪽 전체를 그리도록 높이를 늘린다(앱 틀은 본문 안에서 스크롤한다)
       const h = await page.evaluate(() => Math.max(document.documentElement.scrollHeight, ...[...document.querySelectorAll('main, .ui-app-shell__main')].map(m => m.scrollHeight)));
       if (h > 900) { await page.setViewportSize({ width: cond.width, height: Math.min(h + 40, 8000) }); await page.waitForTimeout(300); }
+      await loadImages(page);
     } catch (e) { errors.push({ cond: cond.id, url, error: String(e.message || e) }); continue; }
     for (const name of job.components) {
       const pageKey = `${name}|${job.site}|${job.path.split(/[?#]/)[0]}|${cond.id}`;

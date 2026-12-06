@@ -10,6 +10,7 @@
    명령형: Armatura.dateRangeInput.get(el) → {getValue, setValue(start,end), setOptions, open, close}. */
 (() => {
   const inst = new WeakMap();
+  const kept = new WeakMap(); // 문서에서 빠질 때 두 칸에 친 글자와 오류 문장. 다시 붙으면 이어받는다(값은 data-start·data-end 로 넘긴다)
   let U;
 
   const PRESETS = {
@@ -105,7 +106,8 @@
     const live = document.createElement("span");
     live.className = "ui-sr-only"; live.setAttribute("role", "status");
     const anchor = host.querySelector(".ui-field__help");
-    host.insertBefore(box, anchor || null);
+    // 떼었다 다시 붙은 칸에는 오류 문장이 남아 있다. 칸은 도움말·오류 문장보다 앞에 둔다
+    host.insertBefore(box, host.querySelector(":scope > .ui-field__help, :scope > .ui-field__error") || anchor || null);
     host.appendChild(hiddenS); host.appendChild(hiddenE); host.appendChild(live);
     if (anchor && anchor.id) { startIn.setAttribute("aria-describedby", anchor.id); endIn.setAttribute("aria-describedby", anchor.id); }
     Armatura.init(box);
@@ -129,7 +131,8 @@
       if (o.isDisabled && o.isDisabled(U.parseISO(iso), iso)) return "이 날짜는 고를 수 없습니다. 다른 날짜를 입력해 주세요.";
       return "";
     }
-    function setError(msg) { U.showError(host, [startIn, endIn], msg, box); }
+    let errText = "";
+    function setError(msg) { errText = msg || ""; U.showError(host, [startIn, endIn], msg, box); }
     function isOff() { return startIn.disabled || startIn.readOnly; }
 
     function days(s, e) { return Math.round((U.parseISO(e) - U.parseISO(s)) / 86400000) + 1; }
@@ -304,7 +307,15 @@
     let si = s0.date ? U.toISO(s0.date) : "", ei = e0.date ? U.toISO(e0.date) : "";
     if (si && ei && ei < si) { const tt = si; si = ei; ei = tt; }
     value = { start: si, end: ei };
-    render(); applyState();
+    render();
+    const was = kept.get(host);
+    kept.delete(host);
+    if (was) {
+      // 잘못 친 글자는 값이 되지 못해 data-* 로 넘어오지 않는다. 친 글자와 오류 문장을 그대로 되살린다
+      startIn.value = was.startText; endIn.value = was.endText;
+      if (was.error) setError(was.error);
+    }
+    applyState();
 
     const api = {
       el: host,
@@ -327,7 +338,14 @@
     return function cleanup() {
       mo.disconnect(); pv.destroy(); cal.destroy();
       window.removeEventListener("resize", onResize);
+      host.removeEventListener("focusin", onFocusIn);
+      host.removeEventListener("focusout", onFocusOut);
       inst.delete(host);
+      /* 같은 요소가 문서에 다시 붙으면 setup 이 다시 돈다. 지은 칸을 걷고 지금 값은 data-start·data-end 로 넘긴다 */
+      kept.set(host, { startText: startIn.value, endText: endIn.value, error: errText });
+      box.remove(); hiddenS.remove(); hiddenE.remove(); live.remove();
+      if (value.start) d.start = value.start; else delete d.start;
+      if (value.end) d.end = value.end; else delete d.end;
     };
   }
 

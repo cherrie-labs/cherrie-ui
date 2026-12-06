@@ -9,6 +9,7 @@
           Armatura.calendar.mark(el, { "2026-12-05": 3 }, { label: "일정 {n}건" }) → 날마다 표시. */
 (() => {
   const inst = new WeakMap();
+  const kept = new WeakMap(); // data-ui 달력이 문서에서 빠질 때의 상태(snapshot). 다시 붙으면 이어받는다
   let seq = 0;
   let U;
 
@@ -128,7 +129,7 @@
     }
 
     function renderHead() {
-      el.setAttribute("data-mode", st.mode);
+      el.setAttribute("data-view", st.mode); // 보는 판(날·달·연). 선택 방식 data-mode(single·range)와 겹치지 않게 이름을 따로 둔다
       el.setAttribute("data-months", String(o.months));
       const n = st.mode === "days" ? o.months : 1;
       titles.forEach((t, i) => {
@@ -511,6 +512,14 @@
       },
       reset,
       focus: focusStart,
+      /* 지금 설정·값·표시·보는 달. data-ui 달력이 문서에서 빠졌다가 다시 붙을 때 이것으로 다시 만든다 */
+      snapshot() {
+        const opts = {};
+        Object.keys(o).forEach(k => { opts[k] = o[k]; });
+        opts.value = st.value; opts.start = st.start; opts.end = st.end;
+        opts.marks = Object.assign({}, marks);
+        return { opts, vy: st.vy, vm: st.vm };
+      },
       destroy() {
         el.removeEventListener("click", onClick);
         el.removeEventListener("keydown", onKeyDown);
@@ -553,8 +562,15 @@
   Armatura.dateUtil ? boot() : Promise.resolve().then(boot);
   function boot() {
     Armatura.register("calendar", el => {
-      const api = mount(el, fromData(el));
-      return function cleanup() { api.destroy(); };
+      // 같은 요소가 문서에 다시 붙으면 setup 이 다시 돈다. 떼기 직전의 설정(setOptions 포함)·고른 값·표시·보는 달을 잇는다
+      const was = kept.get(el);
+      kept.delete(el);
+      const api = mount(el, was ? was.opts : fromData(el));
+      if (was) api.setView(was.vy, was.vm + 1);
+      return function cleanup() {
+        kept.set(el, api.snapshot());
+        api.destroy();
+      };
     });
   }
   /* 날마다 표시를 건다. map: { "YYYY-MM-DD": 개수 | true | { count, label } }. 이전 표시는 모두 바뀐다. */

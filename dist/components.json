@@ -229,6 +229,7 @@
       "badge.css",
       "button.css",
       "calendar.css",
+      "chart.css",
       "code-block.css",
       "diagram.css",
       "field.css",
@@ -241,8 +242,10 @@
     ],
     "js": [
       "00-core.js",
+      "02-format.js",
       "04-date-util.js",
-      "calendar.js"
+      "calendar.js",
+      "chart.js"
     ],
     "icons": [
       "caret-left",
@@ -565,6 +568,7 @@
       "badge.css",
       "button.css",
       "calendar.css",
+      "chart.css",
       "code-block.css",
       "date-input.css",
       "date-range-input.css",
@@ -582,8 +586,10 @@
     ],
     "js": [
       "00-core.js",
+      "02-format.js",
       "04-date-util.js",
       "calendar.js",
+      "chart.js",
       "date-input.js"
     ],
     "icons": [
@@ -597,6 +603,7 @@
       "badge.css",
       "button.css",
       "calendar.css",
+      "chart.css",
       "code-block.css",
       "date-input.css",
       "date-range-input.css",
@@ -613,8 +620,10 @@
     ],
     "js": [
       "00-core.js",
+      "02-format.js",
       "04-date-util.js",
       "calendar.js",
+      "chart.js",
       "date-range-input.js"
     ],
     "icons": [
@@ -628,6 +637,7 @@
       "badge.css",
       "button.css",
       "calendar.css",
+      "chart.css",
       "code-block.css",
       "date-input.css",
       "date-range-input.css",
@@ -645,8 +655,10 @@
     ],
     "js": [
       "00-core.js",
+      "02-format.js",
       "04-date-util.js",
       "calendar.js",
+      "chart.js",
       "date-input.js",
       "datetime-input.js",
       "time-input.js"
@@ -1971,6 +1983,7 @@
       "badge.css",
       "button.css",
       "calendar.css",
+      "chart.css",
       "code-block.css",
       "date-input.css",
       "date-range-input.css",
@@ -1988,8 +2001,10 @@
     ],
     "js": [
       "00-core.js",
+      "02-format.js",
       "04-date-util.js",
       "calendar.js",
+      "chart.js",
       "time-input.js"
     ],
     "icons": [

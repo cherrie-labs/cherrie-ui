@@ -242,7 +242,7 @@
     const fmt = makeValueFormat(spec, loc);
     const texture = !!spec.texture;
     let model = null;
-    let ro = null, disposed = false, raf = 0;
+    let ro = null, disposed = false, paused = false, raf = 0;
     const els = {};
     const scriptNode = root.querySelector("script[data-chart-spec]");
 
@@ -969,7 +969,7 @@
 
     /* ── 크기 ── */
     function sizeCheck() {
-      if (disposed || els.plot.hidden) return;
+      if (disposed || paused || els.plot.hidden) return;
       const w = Math.floor(els.plot.clientWidth);
       if (w > 0 && w !== state.width) { state.width = w; draw(); }
     }
@@ -986,6 +986,19 @@
         for (const k in spec) next[k] = spec[k];
         for (const k2 in patch) next[k2] = patch[k2];
         return render(root, next);
+      },
+      /* 문서에서 빠지면 크기 감시만 멈춘다. 차트와 spec 은 남아 다시 붙으면 resume 으로 감시를 다시 걸고, 그동안 update 도 그대로 된다 */
+      pause() {
+        if (disposed || paused) return;
+        paused = true;
+        if (ro) ro.disconnect();
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      },
+      resume() {
+        if (disposed || !paused) return;
+        paused = false;
+        ro.observe(els.plot);
+        sizeCheck();
       },
       destroy() {
         disposed = true;
@@ -1004,6 +1017,21 @@
     el.classList.remove("ui-chart--spark", "ui-chart--texture");
     const h = create(el, spec || {});
     inst.set(el, h);
+    /* 명령형으로 그린 차트(data-ui 없음)도 요소가 문서에서 빠지면 크기 감시를 멈추고, 다시 붙으면 다시 건다.
+       data-ui 차트는 등록된 정리 함수와 setup 이 맡는다 */
+    if (!el.matches('[data-ui~="chart"]') && Armatura.onRemove) {
+      let off = null;
+      const watch = () => {
+        off = Armatura.onRemove(el, () => {
+          if (inst.get(el) !== h) return undefined;
+          h.pause();
+          return () => { if (inst.get(el) === h) { h.resume(); watch(); } };
+        });
+      };
+      watch();
+      const destroy = h.destroy;
+      h.destroy = () => { off(); destroy(); };
+    }
     return h;
   }
   function update(el, patch) {
@@ -1019,9 +1047,12 @@
       try { spec = JSON.parse(node.textContent); }
       catch (e) { if (window.console) console.error("Armatura.chart: spec JSON 을 읽지 못했다", e); }
     }
-    if (!spec) return;
-    render(el, spec);
-    return () => { const h = inst.get(el); if (h) h.destroy(); };
+    // 떼었다 다시 붙은 차트는 그려 둔 차트(update 로 바꾼 spec 포함)의 크기 감시만 다시 건다. 원문 spec 으로 되돌리지 않는다
+    const drawn = inst.get(el);
+    if (drawn) drawn.resume();
+    else if (spec) render(el, spec);
+    // 원문 없이 data-ui 만 단 차트는 스크립트가 Armatura.chart.render 로 그린다. 그 차트도 요소가 빠지면 여기서 감시를 멈춘다
+    return () => { const h = inst.get(el); if (h) h.pause(); };
   });
 
   Armatura.chart = { render, update, niceTicks };
