@@ -15399,6 +15399,10 @@ window.SystemData = {
     "component": "Table"
    },
    {
+    "name": "ui-table--single",
+    "component": "Table"
+   },
+   {
     "name": "ui-table--stack",
     "component": "Table"
    },

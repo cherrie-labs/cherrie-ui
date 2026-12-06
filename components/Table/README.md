@@ -36,7 +36,8 @@
 
 | 클래스 | 뜻 |
 | --- | --- |
-| `ui-table--compact` · `--comfortable` | 셀 세로 `space-6` · `space-16`(기본 `space-12`) |
+| `ui-table--compact` · `--comfortable` | 이 표 하나만 행 높이를 33px · 55px로 바꾼다(기본은 사이트 밀도의 `row-h`). 손가락 화면·600px 미만에서 `--compact`는 45px다 |
+| `ui-table--single` | 보조 줄(`ui-table__sub`)을 숨겨 모든 행을 한 줄 행 높이로 둔다. `DataTable`의 「한 줄」 탭이 단다 |
 | `ui-table--fixed` | 고정 배치. 열 너비는 `col`로 준다 |
 | `ui-table-wrap--scroll` | 세로 스크롤. 높이는 `--_max`(기본 480px), 머리는 위에 붙는다 |
 | `ui-table__sticky` | 첫 열 고정. 오른쪽 구분선은 같은 칸의 안쪽 그림자(`inset -1px 0 var(--border)`)라 아래 선과 끊기지 않는다 |
@@ -53,6 +54,9 @@
 | `ui-table__primary` · `ui-table__num` · `ui-table__row--interactive` | 첫 열 주된 글자 · 숫자 열 · 눌리는 행. 눌리는 행은 포인터를 올리면(`hover: hover` 화면만) `surface-hover`, 누르는 동안 `surface-pressed`다 |
 | `ui-table--stack` + `ui-table-wrap--stack` | 감싸개가 600px 미만이면 행을 2~3줄 목록 모양으로 쌓는다. 칸 자리는 `data-narrow`(아래 「좁은 폭」) |
 
+- 행 높이는 밀도 역할 `row-h`다. 한 줄 행은 `compact` 33px · `regular` 45px · `spacious` 55px(아래 선 1px 포함)이고, 손가락 화면·600px 미만에서는 45 · 45 · 55px다. 칸 위아래 여백은 `(row-h − 1 − control-h-row) ÷ 2`라서 글자·배지·아바타·체크 상자·행 안 단추가 든 행이 모두 같은 높이다. 행 안 단추·입력 칸은 크기 변형 없이 `control-h-row`(28 · 32 · 32px)가 된다.
+- 보조 줄(`ui-table__sub`)이 있는 두 줄 행은 높이 하한 없이 위아래 여백 `pad-row-block`을 둔다. 행 높이는 `compact` 49 · `regular` 61 · `spacious` 71px다.
+- 첫 칸 왼쪽과 끝 칸 오른쪽 여백은 상자 안쪽 여백 `pad-box-inline`(768px 이상 20px, 미만 16px)이라 같은 열의 카드 글자와 시작선이 맞는다. 칸과 칸 사이는 16px다.
 - 머리 칸은 둘로 갈린다. `thead`·`scope="col"`은 옅은 바탕에 위에 붙는 열 머리이고, `tbody`의 `<th scope="row">`는 칸처럼 읽히는 행 머리(본문 글자색, 12px 아닌 13px, 붙지 않음)다.
 - 열 머리는 낱말 단위로 줄을 바꾼다. 긴 머리가 열을 넓히지 않는다. 숫자 열 머리(`ui-table__num`)와 동작 열만 한 줄이다.
 

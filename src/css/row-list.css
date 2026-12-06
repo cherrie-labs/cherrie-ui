@@ -8,7 +8,8 @@
 }
 .ui-row-list__row {
   display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; column-gap: var(--space-16);
-  min-height: 44px; padding: var(--space-10) var(--space-16) var(--space-10) var(--space-12); border-bottom: 1px solid var(--border);
+  /* 높이 하한은 표 행과 같은 row-h(선 포함). 좌우는 pad-box-inline 이고, 왼쪽은 앞 표식 칸(28px 가운데 18px 원)의 빈 4px 만큼 덜어 원이 글자 시작선 가까이에 온다 */
+  min-height: var(--row-h); padding: var(--space-10) var(--pad-box-inline) var(--space-10) calc(var(--pad-box-inline) - var(--space-4)); border-bottom: 1px solid var(--border);
   font: var(--type-body); color: var(--text); text-decoration: none;
 }
 .ui-row-list__row { --control-h: var(--control-h-row); --control-icon: var(--control-h-row); }
