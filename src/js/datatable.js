@@ -10,7 +10,8 @@
   const INBOX = '<i class="ui-icon" data-icon="tray"></i>';
   const INTERACTIVE = "a,button,input,select,textarea,label,summary,[role=menuitem],[role=menuitemcheckbox],[role=menuitemradio],.ui-menu-anchor";
   /* 행 높이 탭(data-rows): single(한 줄) · default(기본) · comfortable(넉넉). 기본은 변형 없이 사이트 밀도를 따른다.
-     single 은 compact 세로 값(ui-table--compact)에 보조 줄 숨김(ui-table--single)을 더한다. 숨긴 보조 줄 글은 그 칸의 title 로 옮긴다 */
+     single 은 compact 세로 값(ui-table--compact)에 보조 줄 숨김(ui-table--single, 화면에서만 숨기고 600px 미만 쌓기에서는 보인다)을 더한다.
+     숨긴 보조 줄 글은 그 칸의 title 로도 옮긴다 */
   const ROW_HEIGHT = { single: ["ui-table--compact", "ui-table--single"], comfortable: ["ui-table--comfortable"] };
   /* 판 2까지의 탭 속성 data-density 와 값 compact 도 읽는다. 판 3 뒤 지운다.
      옛 속성은 시작할 때 data-rows 로 바꿔 쓰고 지운다. 탭 단추에 data-density 가 남으면 밀도 선택자([data-density])가

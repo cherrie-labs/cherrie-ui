@@ -15,7 +15,8 @@ a.ui-card { color: inherit; text-decoration: none; }
 .ui-card--interactive[aria-current="true"], .ui-card--interactive[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); }
 .ui-card__foot, .ui-card__end { margin-top: auto; }
 /* 촘촘한 카드: 대시보드처럼 작은 카드가 여럿 놓이는 자리. 위아래 여백을 좌우보다 작게, 글자를 한 단계 작게 */
-.ui-card--compact { gap: var(--space-8); padding: var(--space-16) var(--space-20); }
+/* 좌우 여백은 보통 카드와 같은 pad-box-inline 이라 한 열에 쌓아도 글자 시작선이 같다(768px 미만 16) */
+.ui-card--compact { gap: var(--space-8); padding: var(--space-16) var(--pad-box-inline); }
 .ui-card--compact .ui-card__title { font-size: var(--type-title-size); line-height: var(--type-title-line); }
 .ui-card--compact .ui-card__body { font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line); }
 .ui-card--compact .ui-card__foot { padding-top: var(--space-8); }

@@ -28,29 +28,32 @@
 <!-- 밀도 세 단계: 상자에 data-density 를 달면 그 안의 부품만 바뀐다. 시연용이라 부품 의존(build_dist --pick)에 넣지 않는다 -->
 <!-- pv-demo -->
 <div class="pv-density" style="display:grid;gap:var(--space-32);padding:var(--space-32) 0 var(--space-24);min-width:0">
-  <p style="margin:0;font:500 12px/16px var(--font-sans);color:var(--text-3)">밀도 세 단계 · 행 위아래 여백(pad-row-block)·좌우 여백(pad-box-inline)·행 하한(row-h)·행 안 단추(control-h-row)가 함께 바뀐다</p>
+  <p style="margin:0;font:500 var(--type-caption-size)/var(--type-caption-line) var(--font-sans);color:var(--text-3)">밀도 세 단계 · 행 위아래 여백(pad-row-block)·좌우 여백(pad-box-inline)·칸 사이(gap-item)·행 안 단추(control-h-row)가 함께 바뀐다. 한 줄 행은 단추가 있어도 32 · 44 · 54px이고, 설명이 있는 두 줄 행은 pad-row-block 여백이다</p>
   <section data-density="compact" aria-label="목록 compact" style="display:grid;gap:var(--space-8);min-width:0;background:var(--bg)">
-    <p style="margin:0;font:500 12px/16px var(--font-sans);color:var(--text-3)">compact · 촘촘 — 주문 목록·관리 화면</p>
+    <p style="margin:0;font:500 var(--type-caption-size)/var(--type-caption-line) var(--font-sans);color:var(--text-3)">compact · 촘촘 — 주문 목록·관리 화면</p>
     <ul class="ui-list ui-list--divided ui-list--card">
       <li><div class="ui-list__row"><span class="ui-avatar" aria-hidden="true">서</span><span class="ui-list__body"><span class="ui-list__title">서연님이 문서 검토를 요청했습니다</span><span class="ui-list__description">분기 운영 계획에 의견을 남겨 주세요.</span></span><time class="ui-list__meta">3분 전</time><span class="ui-list__actions"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="서연님의 알림 읽음으로 표시 (compact)"><i class="ui-icon" data-icon="check"></i></button></span></div></li>
       <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">입금 대기</span><span class="ui-list__description">3일 안에 입금하지 않으면 취소됩니다</span></span><span class="ui-list__meta">3건</span></div></li>
       <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">배송 지연</span></span><span class="ui-list__meta">1건</span></div></li>
+      <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">배송 지연</span></span><span class="ui-list__actions"><button type="button" class="ui-btn ui-btn--secondary" aria-label="택배사에 확인 요청 (compact)">택배사에 확인 요청</button></span></div></li>
     </ul>
   </section>
   <section data-density="regular" aria-label="목록 regular" style="display:grid;gap:var(--space-8);min-width:0;background:var(--bg)">
-    <p style="margin:0;font:500 12px/16px var(--font-sans);color:var(--text-3)">regular · 보통 — 속성이 없을 때와 같다</p>
+    <p style="margin:0;font:500 var(--type-caption-size)/var(--type-caption-line) var(--font-sans);color:var(--text-3)">regular · 보통 — 속성이 없을 때와 같다</p>
     <ul class="ui-list ui-list--divided ui-list--card">
       <li><div class="ui-list__row"><span class="ui-avatar" aria-hidden="true">서</span><span class="ui-list__body"><span class="ui-list__title">서연님이 문서 검토를 요청했습니다</span><span class="ui-list__description">분기 운영 계획에 의견을 남겨 주세요.</span></span><time class="ui-list__meta">3분 전</time><span class="ui-list__actions"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="서연님의 알림 읽음으로 표시 (regular)"><i class="ui-icon" data-icon="check"></i></button></span></div></li>
       <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">입금 대기</span><span class="ui-list__description">3일 안에 입금하지 않으면 취소됩니다</span></span><span class="ui-list__meta">3건</span></div></li>
       <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">배송 지연</span></span><span class="ui-list__meta">1건</span></div></li>
+      <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">배송 지연</span></span><span class="ui-list__actions"><button type="button" class="ui-btn ui-btn--secondary" aria-label="택배사에 확인 요청 (regular)">택배사에 확인 요청</button></span></div></li>
     </ul>
   </section>
   <section data-density="spacious" aria-label="목록 spacious" style="display:grid;gap:var(--space-8);min-width:0;background:var(--bg)">
-    <p style="margin:0;font:500 12px/16px var(--font-sans);color:var(--text-3)">spacious · 여유 — 블로그·랜딩</p>
+    <p style="margin:0;font:500 var(--type-caption-size)/var(--type-caption-line) var(--font-sans);color:var(--text-3)">spacious · 여유 — 블로그·랜딩</p>
     <ul class="ui-list ui-list--divided ui-list--card">
       <li><div class="ui-list__row"><span class="ui-avatar" aria-hidden="true">서</span><span class="ui-list__body"><span class="ui-list__title">서연님이 문서 검토를 요청했습니다</span><span class="ui-list__description">분기 운영 계획에 의견을 남겨 주세요.</span></span><time class="ui-list__meta">3분 전</time><span class="ui-list__actions"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="서연님의 알림 읽음으로 표시 (spacious)"><i class="ui-icon" data-icon="check"></i></button></span></div></li>
       <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">입금 대기</span><span class="ui-list__description">3일 안에 입금하지 않으면 취소됩니다</span></span><span class="ui-list__meta">3건</span></div></li>
       <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">배송 지연</span></span><span class="ui-list__meta">1건</span></div></li>
+      <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">배송 지연</span></span><span class="ui-list__actions"><button type="button" class="ui-btn ui-btn--secondary" aria-label="택배사에 확인 요청 (spacious)">택배사에 확인 요청</button></span></div></li>
     </ul>
   </section>
 </div>

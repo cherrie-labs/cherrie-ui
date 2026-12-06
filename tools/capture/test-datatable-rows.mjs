@@ -78,14 +78,14 @@ try {
   const sub = () => page.evaluate(() => {
     const t = document.querySelector('#sub .ui-table');
     return { cls: t.classList.contains('ui-table--single'), titles: Array.from(t.querySelectorAll('tbody td[data-col=name]'), c => c.getAttribute('title')),
-      subShown: Array.from(t.querySelectorAll('.ui-table__sub'), s => getComputedStyle(s).display !== 'none'), heights: Array.from(t.querySelectorAll('tbody tr'), r => r.getBoundingClientRect().height) };
+      subShown: Array.from(t.querySelectorAll('.ui-table__sub'), s => s.getBoundingClientRect().height > 1), heights: Array.from(t.querySelectorAll('tbody tr'), r => r.getBoundingClientRect().height) };
   });
   await click('sub', 0);
   await page.evaluate(() => new Promise(r => setTimeout(r, 100)));
   const one = await sub();
   assert.equal(one.cls, true, '한 줄 탭은 ui-table--single 을 건다');
   assert.deepEqual(one.titles, ['haneul@example.com', 'seojun@example.com', null], '보조 줄 글이 칸 title 로 간다');
-  assert.deepEqual(one.subShown, [false, false], '보조 줄을 숨긴다');
+  assert.deepEqual(one.subShown, [false, false], '보조 줄을 화면에서 숨긴다(1px 낭독 전용 상자)');
   assert.deepEqual(one.heights, [33, 33, 33], '한 줄 탭의 모든 행이 33px');
   await click('sub', 1);
   const back = await sub();
