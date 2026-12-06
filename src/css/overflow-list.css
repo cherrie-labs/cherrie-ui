@@ -29,15 +29,18 @@
 /* 아바타 줄: 원 — 높이와 같은 폭, 모서리 끝까지 */
 .ui-overflow:has(.ui-overflow__item.ui-avatar, .ui-overflow__item .ui-avatar) .ui-overflow__more { --_s: 32px; align-self: center; width: var(--_s); height: var(--_s); min-height: 0; padding: 0; border-radius: var(--radius-full); justify-content: center; }
 .ui-overflow:has(.ui-overflow__item.ui-avatar--sm, .ui-overflow__item .ui-avatar--sm) .ui-overflow__more { --_s: 24px; font-size: 11px; }
-/* 손가락 화면과 좁은 폭(600px 미만): +N 의 보이는 모양(태그 22px, 아바타 32·24px 원)은 그대로 두고 ::after 로 누를 영역만 44×44px 로 넓힌다.
-   줄(track)이 overflow: hidden 이면 줄 밖으로 나간 누를 영역이 잘린다. 줄은 스크립트가 넘치는 항목을 펼침 상자로 옮겨 늘 맞으므로,
-   hidden 대신 clip 으로 자르고 자르는 선을 사방 11px 바깥으로 민다(22px → 44px 에 필요한 한쪽 몫).
-   overflow-clip-margin 은 두 축이 모두 clip 일 때만 듣는다. 이 속성을 모르는 브라우저(Safari)는 줄 끝에서 자른다 */
+/* 손가락 화면과 좁은 폭(600px 미만): +N 의 보이는 모양(태그 22px, 아바타 32·24px 원)은 그대로 두고 ::after 로 누를 영역만 넓힌다.
+   줄(track)은 overflow: hidden 이라 줄 밖으로 나간 누를 영역이 잘린다. overflow-clip-margin 은 Safari 가 몰라 쓰지 않는다.
+   대신 줄에 사방 11px(22px → 44px 에 필요한 한쪽 몫) 안쪽 여백을 주고 같은 크기의 음수 바깥 여백을 줘, 보이는 자리는 그대로 둔 채
+   자르는 상자만 넓힌다. 스크립트는 줄 폭을 잴 때 이 안쪽 여백을 뺀다.
+   세로는 44px 까지 넓힌다. 가로는 44px 와 「보이는 폭(테두리 포함) + 양쪽 줄 간격」 중 작은 쪽까지만 넓혀, 넓힌 영역이 앞 항목을 덮지 않는다.
+   작은 아바타 줄(24px)은 줄 간격을 10px 로 둬 가로도 44px 가 된다 */
 @media (pointer: coarse), (max-width: 599.98px) {
-  .ui-overflow__track { overflow: clip; overflow-clip-margin: 11px; }
+  .ui-overflow__track:not(.ui-overflow__measure) { --_gap: var(--space-8); gap: var(--_gap); padding: 11px; margin: -11px; }
+  .ui-overflow:has(.ui-overflow__item.ui-avatar--sm, .ui-overflow__item .ui-avatar--sm) .ui-overflow__track:not(.ui-overflow__measure) { --_gap: var(--space-10); }
   .ui-overflow .ui-overflow__more { position: relative; }
   .ui-overflow .ui-overflow__more::after {
     content: ""; position: absolute; left: 50%; top: 50%; translate: -50% -50%;
-    width: max(100% + 2px, 44px); height: max(100% + 2px, 44px);
+    width: max(100% + 2px, min(44px, 100% + 2px + 2 * var(--_gap, var(--space-8)))); height: max(100% + 2px, 44px);
   }
 }
