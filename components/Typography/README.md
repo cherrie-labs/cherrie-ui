@@ -16,6 +16,6 @@
 - `section-title`: 15px / 24px → 17px / 24px. `tokens.css`가 `(max-width: 599.98px)`에서 `--type-section-title-size`·`--type-section-title-line`을 바꾼다.
 - `body`: 14px / 22px → 16px / 24px. `tokens.css`가 `(max-width: 599.98px)`에서 `--type-body-size`·`--type-body-line`을 바꾼다.
 - `body-sm`: 13px / 20px → 14px / 20px. `tokens.css`가 `(max-width: 599.98px)`에서 `--type-body-sm-size`·`--type-body-sm-line`을 바꾼다.
-- `ui-heading--display-lg`: 599px 이하에서 `display` 크기(36 / 40)로 내린다. 56px로는 휴대폰 한 줄에 네댓 글자만 들어간다.
-- `ui-heading--display`: 500px 이하에서 `display`와 `heading-1`의 가운데 크기(31 / 36)로 내린다.
+- `ui-heading--display-lg`: 599px 이하에서 `display` 크기(36 / 44)로 내린다. 56px로는 휴대폰 한 줄에 네댓 글자만 들어간다.
+- `ui-heading--display`: 500px 이하에서 `display`와 `heading-1`의 가운데 크기(31 / 38)로 내린다.
 - `ui-heading--1`: 500px 이하에서 22 / 28로 내린다.

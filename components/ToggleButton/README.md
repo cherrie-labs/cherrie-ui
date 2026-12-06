@@ -19,7 +19,7 @@
 </button>
 ```
 
-- 변형: 기본(투명) · `ui-toggle-button--outline`(테두리). 크기: 기본(`control-md`) · `ui-toggle-button--sm`(`control-sm`). 글자 없는 정사각은 `ui-toggle-button--icon`.
+- 변형: 기본(투명) · `ui-toggle-button--outline`(`control-border` 테두리). 크기: 기본(`control-md`) · `ui-toggle-button--sm`(`control-sm`). 글자 없는 정사각은 `ui-toggle-button--icon`.
 - 켜짐은 `accent-soft` 바탕에 `accent-text` 글자다.
 
 ## 행동

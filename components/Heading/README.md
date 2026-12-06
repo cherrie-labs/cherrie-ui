@@ -23,7 +23,7 @@
 ```
 
 - 모양: `ui-heading--display-lg`(56px) · `--display`(36px) · `--1`(26px, 500px 이하 22px) · `--2`(20px) · `--3`(16px). 클래스만 쓰면 `--2`다. 글자는 모두 `--type-*` 토큰이다.
-- `ui-heading--display-lg`는 랜딩 첫 화면의 큰 제목(히어로) 하나에만 쓴다. `display-lg` 토큰(500 56/60, 자간 -0.04em)에 `text-wrap: balance`다.
+- `ui-heading--display-lg`는 랜딩 첫 화면의 큰 제목(히어로) 하나에만 쓴다. `display-lg` 토큰(700 56/64, 자간 -0.035em)에 `text-wrap: balance`다.
 - **태그 단계와 모양 단계는 따로 고른다.** 문서 구조는 `h1`~`h6`로, 보이는 크기는 `--1`~`--3`로 정한다. 절 제목이 `h2`여도 화면에서 작게 보여야 하면 `<h2 class="ui-heading ui-heading--3">`이다. 단계를 건너뛰지 않는다.
 - `ui-heading__eyebrow`는 `overline` 스타일의 위 설명이다. `ui-heading__desc`는 아래 설명이다.
 - `ui-heading-row`는 제목·배지·동작을 한 줄에 놓고, 좁으면 줄을 바꾼다. 동작은 `ui-heading-row__actions`로 묶어 오른쪽 끝으로 민다. 줄의 폭이 520px 이하이면 동작이 다음 줄 왼쪽에서 시작한다(컨테이너 쿼리라 화면 폭이 아니라 줄의 폭을 본다).
@@ -53,4 +53,4 @@
 ## 좁은 폭과 넘침
 
 - 제목 줄(`ui-heading-row`)이 든 묶음(`ui-heading-group`)은 자기 폭을 잰다. 520px보다 좁으면 단추(`__actions`)가 설명 뒤 줄로 간다. 순서는 제목(+배지) → 설명 → 단추다. 넓은 화면 배치는 그대로다.
-- 600px 미만에서는 `display-lg`가 `display` 크기(36/40)로 내려간다. 56px로는 390px 한 줄에 네댓 글자만 들어간다. 500px 이하에서 `display`는 31/36, `--1`은 22/28이다.
+- 600px 미만에서는 `display-lg`가 `display` 크기(36/44)로 내려간다. 56px로는 390px 한 줄에 네댓 글자만 들어간다. 500px 이하에서 `display`는 31/38, `--1`은 22/28이다.

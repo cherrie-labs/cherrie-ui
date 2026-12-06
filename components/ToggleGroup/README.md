@@ -19,7 +19,7 @@
 ```
 
 - `multiple`이면 단추는 `aria-pressed`, `single`이면 `aria-checked`를 쓴다. 역할(`group`·`radiogroup`, `radio`)은 스크립트가 단다.
-- `ui-toggle-group--outline`은 묶음 전체를 테두리 상자로 감싼다.
+- `ui-toggle-group--outline`은 묶음 전체를 `control-border` 테두리 상자로 감싼다.
 
 ## 행동
 

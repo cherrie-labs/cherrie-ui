@@ -20,7 +20,7 @@ git tag는 아직 달지 않는다. 판을 내면 `tokens.json`의 `version`을 
 | 대표색이 `#EB4766`에서 `#E64885`(`oklch(64% 0.199 1)`)로 바뀌었고, `brand-50`~`900`의 색상각이 모두 1도가 되었다 | 기본 체리를 그대로 쓰는 제품은 `tokens.json`의 `brand-*` 열 단계를 새로 가져온다. 자기 대표색을 쓰는 제품은 바꿀 것이 없다 |
 | `brand.py`와 `check_contrast.py`가 `key`와 `danger`의 색상각이 30도 미만이면 실패한다 | 대표색이 빨강에 가까운 제품은 `python3 scripts/brand.py "#대표색"`을 다시 돌려 본다. 실패하면 대표색의 색상을 옮기거나 `--force`로 쓴다 |
 | 글자 스타일 `numeric`이 고정폭(IBM Plex Mono)에서 본문 글꼴(Pretendard)+`tabular-nums`로 바뀌었다 | `font: var(--type-numeric)` 축약을 쓰는 제품 CSS에는 `font-variant-numeric: tabular-nums`를 더한다. 축약은 이 속성을 담지 못한다. `ui-type-numeric` 클래스는 그대로 맞는다 |
-| 599px 이하 화면에서 `body`가 14/22→16/24, `body-sm`이 13/20→14/20이 된다 | 높이를 px로 못 박은 제품 요소(한 줄 칸, 고정 높이 카드)가 있으면 390px에서 넘치지 않는지 본다 |
+| 599px 이하 화면에서 `body`가 14/22→16/24, `body-sm`이 13/20→14/20, `section-title`이 15/24→17/24가 된다 | 높이를 px로 못 박은 제품 요소(한 줄 칸, 고정 높이 카드)가 있으면 390px에서 넘치지 않는지 본다 |
 | 손가락 화면(`pointer: coarse`)에서 `control-md`가 40→44px, `control-sm`이 32→36px이 된다 | 단추·입력 칸 높이에 맞춰 px로 짠 배치가 있으면 휴대폰에서 다시 본다 |
 | `DataTable`이 600px 미만에서 열 머리를 숨기고 행을 두 줄 목록으로 쌓는다(기본) | 가로 스크롤을 남기려면 바깥 요소에 `data-narrow-layout="scroll"`을 단다. 쌓을 때 상태 열이 2행으로 밀리면 `th`에 `data-narrow="end"`를 단다(`patterns.md`의 「390px 목록 화면」) |
 | hover 바탕·테두리·밑줄을 `@media (hover: hover)` 안으로 옮겼다(hover가 있는 부품 거의 전부) | 제품 CSS가 부품의 `:hover`를 덮어썼다면 같은 `@media`로 감싼다. 감싸지 않으면 손가락 화면에서 누른 뒤 hover 모양이 남는다 |
@@ -28,8 +28,10 @@ git tag는 아직 달지 않는다. 판을 내면 `tokens.json`의 `version`을 
 | `SelectableCard` 가격(`__price`) 글자가 `heading-1`에서 `title`로 작아졌다 | 큰 가격을 원하면 제품 층에서 덮는다 |
 | 앱 틀(`AppShell`) 사이드 영역이 `bg-subtle` 바탕과 오른쪽 선에서 `bg-side` 바탕, 선 없음으로 바뀌었다. 사이드의 지금 항목은 흰 면(`surface`)+`shadow-xs`+1px `border` 고리다 | 사이드 바탕이나 지금 항목을 제품 CSS로 칠했다면 지운다. 사이드바를 앱 틀 밖에서 쓰거나 서랍 안에 두면 지금처럼 `accent-soft`다 |
 | 제목 굵기가 올랐다. `display-lg`·`display`·`heading-1`·`heading-2`가 700이다(전에는 500·500·600·600). `display-lg`는 56/60, -0.04em에서 56/64, -0.035em으로, `display`는 36/40에서 36/44로 줄 높이가 늘었다 | 제목 높이를 px로 못 박은 자리(머리 줄, 한 줄 카드)가 있으면 두 줄 제목이 넘치지 않는지 본다. 굵기를 제품 CSS로 덮어 500·600으로 두었다면 지운다 |
-| 밝은 테마 `shadow-md`가 한 겹(`0 8px 24px … / 0.08`)에서 두 겹(`0 1px 2px … / 0.06, 0 8px 24px -6px … / 0.12`)이 됐다. 메뉴·팝오버·툴팁·토스트의 가장자리가 조금 또렷해진다 | 바꿀 것은 없다. `shadow-md`를 제품 CSS로 덮었다면 새 값과 견준다 |
-| `border-strong`의 설명에서 「보조 단추·태그·칩 테두리」를 뺐다. 누르거나 입력하는 요소의 테두리는 `control-border` 하나다 | 제품 CSS가 보조 단추·칩·토글 테두리를 `border-strong`으로 칠했다면 `control-border`로 바꾼다 |
+| 누르거나 입력하는 요소의 테두리가 `control-border` 하나가 됐다. 보조 단추(`ui-btn--secondary`)·필터 칩(`ui-tag--filter`)·「+N」(`ui-overflow__more`)·`Composer`·`ui-toggle-button--outline`·`ui-toggle-group--outline`이 `border-strong`에서 `control-border`로 바뀌어 전보다 진하다. `border-strong`의 설명에서 「보조 단추·태그·칩 테두리」를 뺐다 | 제품 CSS가 보조 단추·칩·토글 테두리를 `border-strong`으로 칠했다면 `control-border`로 바꾼다 |
+| 요약 타일 숫자(`ui-stat__number`)가 `display` 굵기(500)·20~36px에서 글자 스타일 `stat`(600, `clamp(20px, 13cqi, 28px)`/1.2, 자간 -0.02em)으로 바뀌었다. 제목보다 한 단계 가볍고 작다 | 숫자 크기를 px로 맞춰 둔 배치가 있으면 다시 본다. 제품 CSS로 숫자를 키웠다면 `font: var(--type-stat)`과 견준다 |
+| `Timer` 숫자 굵기가 500(작은 판 600)에서 600으로 고정됐다. 큰 판 줄 높이는 `display`를 따라 40→44px이다 | 타이머 높이를 px로 못 박았다면 다시 본다 |
+| 대화상자·서랍·바닥 시트 제목이 600 고정에서 `--type-heading-2-weight`(700)를 읽는다. 화면 안 `heading-2` 절 제목과 같은 굵기다 | 바꿀 것은 없다. 제목 굵기를 제품 CSS로 덮었다면 지운다 |
 
 ### 새로 생긴 것
 
@@ -56,7 +58,7 @@ git tag는 아직 달지 않는다. 판을 내면 `tokens.json`의 `version`을 
 | `ActionBar` | 스크롤 상자 바닥에 붙음. 단추 높이 48px, 폭을 반씩 |
 | `AppShell` | 767px 이하에서 사이드가 숨고 서랍으로 열림(전과 같음). 서랍 안 지금 항목은 `accent-soft` |
 | `ui-stat-group--joined` | 2열, 칸 사이에만 1px 선 |
-| `ui-heading--display-lg` | `display` 크기(36/40)로 내려감 |
+| `ui-heading--display-lg` | `display` 크기(36/44)로 내려감 |
 | 손가락 화면 전체 | hover 모양이 누른 뒤 남지 않음. 기본 단추·입력 칸 44px |
 
 ### 알려진 한계

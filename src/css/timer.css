@@ -1,7 +1,8 @@
 /* Timer */
 .ui-timer { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-12) var(--space-16); }
-.ui-timer__display { font: var(--type-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--text); }
-.ui-timer--sm .ui-timer__display { font: var(--type-heading-2); letter-spacing: -0.02em; }
+/* 숫자 표시라 제목(700)보다 한 단계 가볍게 600 으로 둔다. 크기·줄 높이는 display·heading-2 를 따른다 */
+.ui-timer__display { font: 600 var(--type-display-size)/var(--type-display-line) var(--font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--text); }
+.ui-timer--sm .ui-timer__display { font: 600 var(--type-heading-2-size)/var(--type-heading-2-line) var(--font-display); letter-spacing: -0.02em; }
 .ui-timer__actions { display: flex; align-items: center; gap: var(--space-8); }
 [data-timer-when][hidden] { display: none; }
 
