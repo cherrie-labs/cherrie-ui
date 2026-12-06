@@ -1,6 +1,6 @@
 /* Prose — 마크다운이 바뀐 HTML 을 시스템 글꼴·간격으로 읽는 글 */
 .ui-prose {
-  max-width: var(--measure); color: var(--text); font: var(--type-body-lg);
+  max-width: var(--measure); color: var(--text); font: var(--copy-prose);
   word-break: keep-all; overflow-wrap: break-word;
 }
 .ui-prose :where(p, ul, ol, pre, blockquote, figure, table, h1, h2, h3, h4) { margin: 0; }
@@ -12,7 +12,7 @@
 
 .ui-prose :is(h1, h2, h3, h4) { position: relative; margin-bottom: 0; color: var(--text); font-family: var(--font-display); text-wrap: balance; scroll-margin-top: var(--space-24); }
 .ui-prose h1 { font: var(--type-heading-1); letter-spacing: -0.02em; }
-.ui-prose h2 { font: var(--type-heading-2); letter-spacing: -0.02em; }
+.ui-prose h2 { font: var(--heading-prose-2); letter-spacing: -0.02em; }
 .ui-prose h3 { font: var(--type-heading-3); letter-spacing: -0.01em; }
 .ui-prose h4 { font: var(--type-title); }
 .ui-prose strong { font-weight: 600; }

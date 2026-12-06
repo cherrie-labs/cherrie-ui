@@ -22,7 +22,7 @@
 /* 세로로도 스크롤: 머리(th)가 위에 붙어 따라온다. 높이는 --_max (기본 480px) */
 .ui-table-wrap--scroll { max-height: var(--_max, 480px); overflow: auto; }
 /* 칸 선이 칸과 함께 움직이도록 separate 로 둔다(머리 고정·첫 열 고정에 필요) */
-.ui-table { width: 100%; border-collapse: separate; border-spacing: 0; font: var(--type-body-sm); color: var(--text); }
+.ui-table { width: 100%; border-collapse: separate; border-spacing: 0; font: var(--copy-cell); color: var(--text); }
 /* 열 머리(thead th·scope="col"): 옅은 바탕에 위에 붙는다. 긴 머리는 낱말 단위로 줄을 바꿔 열이 넓어지지 않게 한다(숫자 열 머리만 한 줄) */
 .ui-table th {
   text-align: left; padding: var(--space-8) var(--space-16);
@@ -34,7 +34,7 @@
 /* 행 머리(tbody th·scope="row"): 그 행의 이름이다. 열 머리 모양을 따르지 않고 칸처럼 읽히며 본문 글자색을 쓴다 */
 .ui-table tbody th, .ui-table tfoot th, .ui-table th[scope="row"], .ui-table th[scope="colgroup"] {
   height: var(--row-h); padding: calc((var(--row-h) - 1px - var(--control-h-row)) / 2) var(--space-16); background: var(--_cell-bg, var(--surface)); border-bottom: 1px solid var(--border-subtle);
-  font: 500 var(--type-body-sm-size)/var(--type-body-sm-line) var(--font-sans); color: var(--text); vertical-align: middle;
+  font: 500 var(--copy-cell-size)/var(--copy-cell-line) var(--font-sans); color: var(--text); vertical-align: middle;
 }
 .ui-table > :last-child > tr:last-child th { border-bottom: 0; } /* 표 전체의 마지막 행만. 묶음(tbody)이 여럿이면 묶음 사이 선은 남긴다 */
 /* 좁아져도 한글을 글자 단위로 꺾지 않고 낱말 단위로 꺾는다. 그래도 모자라면 표가 가로로 밀린다 */
