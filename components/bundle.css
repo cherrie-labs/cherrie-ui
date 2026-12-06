@@ -1910,7 +1910,7 @@ textarea.ui-input { height: auto; min-height: 96px; padding: var(--space-8) var(
   .ui-heading--1 { font-size: 22px; line-height: 28px; }
   .ui-heading--display { font-size: calc((var(--type-display-size) + var(--type-heading-1-size)) / 2); line-height: calc((var(--type-display-line) + var(--type-heading-1-line)) / 2); }
 }
-/* 휴대폰 폭에서 display-lg(56px)는 한 줄에 네댓 글자만 들어가므로 display(36/40)로 내린다 */
+/* 휴대폰 폭에서 display-lg(56px)는 한 줄에 네댓 글자만 들어가므로 display(36/44)로 내린다 */
 @media (max-width: 599.98px) {
   .ui-heading--display-lg { font-size: var(--type-display-size); line-height: var(--type-display-line); letter-spacing: var(--type-display-tracking); }
 }

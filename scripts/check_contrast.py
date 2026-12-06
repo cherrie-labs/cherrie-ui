@@ -9,6 +9,7 @@ SURFACES = ("bg", "bg-subtle", "bg-side", "bg-side-hover", "surface", "surface-r
 MIN_HUE_GAP = 30  # key 와 danger 사이 최소 색상각(도). brand.py 와 같은 값
 # 상태 짝: 같은 자리의 기본·hover·누름 값이 같으면 상태 변화가 보이지 않는다
 STATE_SETS = (
+    ("border-subtle", "border"),  # 선 두 단계: 묶음 안 행 선과 묶음 틀 선이 같으면 한 단계로 무너진다
     ("border", "border-strong"),
     ("control-border", "border-hover"),
     ("accent", "accent-hover", "accent-pressed"),
@@ -46,6 +47,9 @@ def pairs():
     # 입력 칸·선택 상자·체크박스의 꺼진 윤곽(WCAG 1.4.11). border-strong 은 장식 선이라 3:1 을 요구하지 않는다
     for bg in ("bg", "surface", "surface-raised", "surface-sunken", "bg-side"):
         yield "control-border", bg, 3
+    # 선택 표시(체크박스·라디오·스위치·선택 카드). 프리셋이 accent 를 바꿔도 이 짝은 그대로여야 한다
+    yield "check-mark", "check-fill", 3
+    yield "check-fill", "bg", 3
     for s in STATUS:
         for bg in (f"{s}-soft", "surface", "bg"):
             yield f"{s}-text", bg, 4.5
@@ -81,6 +85,19 @@ def check_states(doc):
     return fails
 
 
+PRESET_FIXED = ("check-fill", "check-mark")  # 프리셋이 바꾸면 선택 표시가 주 단추 색을 따라간다
+
+
+def check_preset_fixed(doc):
+    fails = 0
+    for item in doc.get("presets", {}).get("items", []):
+        for n in PRESET_FIXED:
+            if n in item["values"]:
+                fails += 1
+                print(f"프리셋 {item['id']}이 {n}을 바꾼다(선택 표시는 프리셋과 상관없이 잉크로 둔다)")
+    return fails
+
+
 def check_hue(doc):
     fails = 0
     for theme in themes(doc):
@@ -99,8 +116,8 @@ def main():
         fails, total = fails + f, total + t
     print(f"대비 {total}쌍 중 미달 {fails}")
     state_fails = check_states(doc)
-    hue_fails = check_hue(doc)
-    print(f"상태 짝 미달 {state_fails}, 색상각 미달 {hue_fails}")
+    hue_fails = check_hue(doc) + check_preset_fixed(doc)
+    print(f"상태 짝 미달 {state_fails}, 색상각·프리셋 미달 {hue_fails}")
     return 1 if fails + state_fails + hue_fails else 0
 
 

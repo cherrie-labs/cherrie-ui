@@ -35,7 +35,7 @@ window.SystemData = {
   },
   {
    "id": "accent",
-   "label": "강조·포커스"
+   "label": "강조·포커스·선택"
   },
   {
    "id": "status",
@@ -619,7 +619,7 @@ window.SystemData = {
   {
    "name": "border",
    "group": "border",
-   "usage": "카드·표·구분선의 1px 선. 장식 선이라 대비 기준(3:1)을 요구하지 않는다. 어두운 테마는 `neutral-750`(36%)로 두어 `border-strong`(46%)과 한 단계 갈린다.",
+   "usage": "카드·입력 묶음 틀·표 바깥 틀·표 머리 아래 선처럼 묶음의 경계인 1px 선. 장식 선이라 대비 기준(3:1)을 요구하지 않는다. 묶음 안 행 사이 선은 한 단계 옅은 `border-subtle`이다. 어두운 테마는 `neutral-750`(36%)로 두어 `border-strong`(46%)과 한 단계 갈린다.",
    "themed": true,
    "values": {
     "light": {
@@ -634,9 +634,26 @@ window.SystemData = {
    "contrast": []
   },
   {
+   "name": "border-subtle",
+   "group": "border",
+   "usage": "묶음 안의 옅은 선: 표 행 사이·목록 구분선·차트 격자선·요약 칸 사이. 흰 바탕 위 1.16:1로 `border`(1.25:1)보다 한 단계 옅다. `bg-side`·`surface-raised` 위에서는 거의 보이지 않아(밝은 테마 `bg-side` 위 1.05:1) 그 위에서는 `border`를 쓴다. 장식 선이라 3:1 을 요구하지 않는다.",
+   "themed": true,
+   "values": {
+    "light": {
+     "raw": "oklch(94.8% 0.003 260)",
+     "resolved": "oklch(94.8% 0.003 260)"
+    },
+    "dark": {
+     "raw": "oklch(33% 0.013 260)",
+     "resolved": "oklch(33% 0.013 260)"
+    }
+   },
+   "contrast": []
+  },
+  {
    "name": "border-strong",
    "group": "border",
-   "usage": "보조 단추·태그·칩의 테두리, `border`보다 한 단계 진한 구분선. 장식에 가까운 선이라 3:1 을 요구하지 않는다. 입력 칸 테두리는 `control-border`다. 어두운 테마는 `neutral-600`(46%)으로 `border`(36%)보다 밝다.",
+   "usage": "`border`보다 한 단계 진한 구분선. 장식에 가까운 선이라 3:1 을 요구하지 않는다. 누르거나 입력하는 요소의 테두리는 `control-border` 하나다. 어두운 테마는 `neutral-600`(46%)으로 `border`(36%)보다 밝다.",
    "themed": true,
    "values": {
     "light": {
@@ -704,7 +721,7 @@ window.SystemData = {
   {
    "name": "control-border",
    "group": "other",
-   "usage": "조작 요소의 꺼진 상태 윤곽: 입력 칸·선택 상자·OTP 칸·숫자 입력 칸의 테두리, 체크박스·라디오·스위치·슬라이더 손잡이·파일 올리기 점선. WCAG 1.4.11 에 맞춰 `bg`·`bg-side`·`surface`·`surface-raised`·`surface-sunken` 위 3:1 이상이다. 밝은 테마는 `neutral-400`(64.5%)이 `bg-side` 위 2.99 라 63%로 내렸다(`bg` 3.50, `bg-side` 3.17, `surface-sunken` 3.23). 어두운 테마는 58%로 올렸다(`surface-raised` 3.30, `surface` 3.79, `bg` 4.53).",
+   "usage": "누르거나 입력하는 모든 요소의 테두리: 입력 칸·선택 상자·OTP 칸·숫자 입력 칸·보조 단추·칩·토글·「+N」 더보기·분할 선택 틀, 꺼진 체크박스·라디오·스위치·슬라이더 손잡이·파일 올리기 점선. 묶기만 하는 상자는 `border`·`border-subtle`이다. WCAG 1.4.11 에 맞춰 `bg`·`bg-side`·`surface`·`surface-raised`·`surface-sunken` 위 3:1 이상이다. 밝은 테마는 `neutral-400`(64.5%)이 `bg-side` 위 2.99 라 63%로 내렸다(`bg` 3.50, `bg-side` 3.17, `surface-sunken` 3.23). 어두운 테마는 58%로 올렸다(`surface-raised` 3.30, `surface` 3.79, `bg` 4.53).",
    "themed": true,
    "values": {
     "light": {
@@ -996,7 +1013,7 @@ window.SystemData = {
   {
    "name": "text-on-accent",
    "group": "text",
-   "usage": "`accent` 바탕(주 단추·선택된 체크박스·켜진 스위치) 위의 글자와 아이콘. 위험 단추 글자는 `text-on-danger`다.",
+   "usage": "`accent` 바탕(주 단추) 위의 글자와 아이콘. 선택 표시 위 체크 모양은 `check-mark`, 위험 단추 글자는 `text-on-danger`다.",
    "themed": true,
    "values": {
     "light": {
@@ -1032,7 +1049,7 @@ window.SystemData = {
   {
    "name": "accent",
    "group": "accent",
-   "usage": "주 동작 색(기본 스타일: 검정). 주 단추 바탕·선택된 체크박스·켜진 스위치·탭 밑줄·진행 막대. 화면 하나에 주 단추는 하나다. 브랜드 체리는 `key`가 따로 맡는다.",
+   "usage": "주 동작 색(기본 스타일: 검정). 주 단추 바탕·탭 밑줄·진행 막대. 화면 하나에 주 단추는 하나다. 체크박스·라디오·스위치·선택 카드 같은 선택 표시는 `check-fill`이 맡아, `consumer` 프리셋이 주 단추를 체리로 바꿔도 잉크로 남는다. 브랜드 체리는 `key`가 따로 맡는다.",
    "themed": true,
    "values": {
     "light": {
@@ -1184,6 +1201,54 @@ window.SystemData = {
      "need": 4.5,
      "light": 15.97,
      "dark": 13.56
+    }
+   ]
+  },
+  {
+   "name": "check-fill",
+   "group": "accent",
+   "usage": "선택 표시의 바탕: 켜진 체크박스·라디오·스위치, 슬라이더 채움, 고른 선택 카드·썸네일 테두리. `accent`와 값이 같지만 프리셋이 바꾸지 않는다 — `consumer` 프리셋에서 주 단추가 체리가 되어도 선택 표시는 잉크로 남는다. `bg` 위 3:1 이상.",
+   "themed": true,
+   "values": {
+    "light": {
+     "raw": "{neutral-900}",
+     "resolved": "oklch(22% 0.012 260)"
+    },
+    "dark": {
+     "raw": "{neutral-50}",
+     "resolved": "oklch(98.6% 0.002 260)"
+    }
+   },
+   "contrast": [
+    {
+     "on": "bg",
+     "need": 3,
+     "light": 17.31,
+     "dark": 18.64
+    }
+   ]
+  },
+  {
+   "name": "check-mark",
+   "group": "accent",
+   "usage": "`check-fill` 위의 체크 모양과 라디오 점. `text-on-accent`를 따르지 않아 프리셋이 바꿔도 `check-fill`과 짝이 맞는다. `check-fill` 위 3:1 이상.",
+   "themed": true,
+   "values": {
+    "light": {
+     "raw": "{neutral-0}",
+     "resolved": "oklch(100% 0 0)"
+    },
+    "dark": {
+     "raw": "{neutral-950}",
+     "resolved": "oklch(16% 0.01 260)"
+    }
+   },
+   "contrast": [
+    {
+     "on": "check-fill",
+     "need": 3,
+     "light": 17.31,
+     "dark": 18.64
     }
    ]
   },
@@ -2635,26 +2700,26 @@ window.SystemData = {
      {
       "name": "display-lg",
       "fontSize": "56px",
-      "lineHeight": "60px",
-      "fontWeight": 500,
-      "letterSpacing": "-0.04em",
+      "lineHeight": "64px",
+      "fontWeight": 700,
+      "letterSpacing": "-0.035em",
       "sample": "98%",
-      "usage": "대시보드 맨 위 핵심 수치 하나. 한 화면에 하나만, tabular-nums 와 함께."
+      "usage": "랜딩 첫 제목. 한 화면에 하나만. 599px 이하 화면에서는 `display` 크기로 내린다."
      },
      {
       "name": "display",
       "fontSize": "36px",
-      "lineHeight": "40px",
-      "fontWeight": 500,
+      "lineHeight": "44px",
+      "fontWeight": 700,
       "letterSpacing": "-0.03em",
       "sample": "1,284건 · 98.2%",
-      "usage": "요약 수치·첫 화면의 큰 숫자. tabular-nums 와 함께."
+      "usage": "답 숫자를 담은 화면 제목(「오늘 출고할 주문 9건」)·첫 화면의 큰 숫자. 숫자에는 tabular-nums 를 켠다."
      },
      {
       "name": "heading-1",
       "fontSize": "26px",
       "lineHeight": "32px",
-      "fontWeight": 600,
+      "fontWeight": 700,
       "letterSpacing": "-0.02em",
       "sample": "결제 수단 관리",
       "usage": "화면 제목 h1. 500px 이하에서는 22px."
@@ -2663,7 +2728,7 @@ window.SystemData = {
       "name": "heading-2",
       "fontSize": "20px",
       "lineHeight": "28px",
-      "fontWeight": 600,
+      "fontWeight": 700,
       "letterSpacing": "-0.02em",
       "sample": "최근 주문 12건",
       "usage": "대화상자·서랍 제목, 큰 절 제목."
@@ -2676,6 +2741,16 @@ window.SystemData = {
       "letterSpacing": "-0.01em",
       "sample": "배송지 · Seoul",
       "usage": "카드 제목·상단 바 제목."
+     },
+     {
+      "name": "stat",
+      "fontSize": "clamp(20px, 13cqi, 28px)",
+      "lineHeight": "1.2",
+      "fontWeight": 600,
+      "letterSpacing": "-0.02em",
+      "sample": "2,888,940원",
+      "usage": "요약 타일 숫자. 타일 폭(컨테이너 쿼리)을 따라 20~28px 사이에서 바뀐다. 제목(700)보다 한 단계 가벼운 600이다.",
+      "fontVariantNumeric": "tabular-nums"
      }
     ]
    },
@@ -2690,7 +2765,19 @@ window.SystemData = {
       "lineHeight": "24px",
       "fontWeight": 600,
       "sample": "열린 항목 3",
-      "usage": "절 제목 h2·목록 묶음 제목."
+      "usage": "입력 칸 글자·체크와 스위치 라벨·큰 단추·목록 상자 항목. 조작 요소가 함께 쓰므로 좁은 폭 값을 두지 않는다. 절 제목은 `section-title`이다."
+     },
+     {
+      "name": "section-title",
+      "fontSize": "15px",
+      "lineHeight": "24px",
+      "fontWeight": 600,
+      "sample": "최근 주문 12건",
+      "usage": "절 제목·차트 제목·알림 상자 제목. 599px 이하 화면에서는 17px / 24px 로 올려 좁은 폭 본문(16px)보다 작아지지 않는다.",
+      "narrow": {
+       "fontSize": "17px",
+       "lineHeight": "24px"
+      }
      },
      {
       "name": "body-lg",
@@ -2857,6 +2944,11 @@ window.SystemData = {
     "name": "space-64",
     "value": "64px",
     "usage": "랜딩·첫 화면의 큰 띠 사이."
+   },
+   {
+    "name": "page-gutter",
+    "value": "var(--space-16)",
+    "usage": "화면 가장자리와 본문 사이 여백. 600px 미만에서 표·목록·통계 묶음이 화면 끝까지 붙을 때 행 안쪽 여백을 이 값으로 맞춰 행 글자가 쪽 제목과 같은 선에 선다. 기본값은 `space-16`이고 앱 틀·`Container`·`TopNav`가 자기 여백으로 다시 내려 준다."
    }
   ]
  },
@@ -2920,7 +3012,7 @@ window.SystemData = {
    {
     "name": "shadow-md",
     "value": {
-     "light": "0 8px 24px oklch(22% 0.012 260 / 0.08)",
+     "light": "0 1px 2px oklch(22% 0.012 260 / 0.06), 0 8px 24px -6px oklch(22% 0.012 260 / 0.12)",
      "dark": "0 4px 12px oklch(0% 0 0 / 0.5), 0 0 0 1px oklch(100% 0 0 / 0.06)"
     },
     "usage": "메뉴·선택 목록·툴팁·토스트처럼 화면 위에 잠깐 뜨는 것."
@@ -2932,6 +3024,14 @@ window.SystemData = {
      "dark": "0 16px 40px oklch(0% 0 0 / 0.6), 0 0 0 1px oklch(100% 0 0 / 0.08)"
     },
     "usage": "대화상자·서랍처럼 막 위에 뜨는 것."
+   },
+   {
+    "name": "photo-ring",
+    "value": {
+     "light": "inset 0 0 0 1px oklch(20% 0.01 260 / 0.06)",
+     "dark": "inset 0 0 0 1px oklch(100% 0 0 / 0.08)"
+    },
+    "usage": "사진 안쪽 1px 고리. 밝은 사진이 흰 바탕에 녹지 않게 사진 틀(`.ui-aspect::after`) 위에 그린다. 떠 있는 정도를 나타내는 그림자가 아니다."
    }
   ]
  },
@@ -3453,8 +3553,8 @@ window.SystemData = {
    "group": "Foundations",
    "summary": "글자 스타일 전부를 한글·라틴·숫자로 함께 보는 견본이다. 디자인 시스템 페이지의 Typography 보기는 영어 문장만 보여 주므로 한글 확인은 이 카드로 한다.",
    "readme": true,
-   "readmeSource": "글자 스타일 전부를 한글·라틴·숫자로 함께 보는 견본이다. 디자인 시스템 페이지의 Typography 보기는 영어 문장만 보여 주므로 한글 확인은 이 카드로 한다.\n\n`scripts/build_type_specimen.py`가 `tokens.json`의 `type`에서 만든다. 스타일을 바꾸면 빌드가 다시 만든다 — 손으로 고치지 않는다.\n\n## 볼 것\n\n- 한글과 라틴·숫자가 같은 줄 높이 안에서 높이와 굵기가 어긋나지 않는지.\n- 제목 계열(`display`, `heading-*`)의 음수 자간이 한글을 너무 좁히지 않는지.\n- 고정폭 글꼴은 `code`만 쓴다. IBM Plex Mono에는 한글이 없어 한글이 대체 글꼴로 넘어갈 때 크기가 튀지 않는지 본다.\n- `numeric`은 본문 글꼴에 `tabular-nums`를 켠 스타일이다. 표 숫자의 자릿수가 줄마다 맞는지 본다. `overline`도 본문 글꼴이다.\n\n## 좁은 폭\n\n견본 카드는 넓은 화면 값을 보여 준다. 좁은 화면에서는 다음 크기가 바뀐다.\n\n- `body`: 14px / 22px → 16px / 24px. `tokens.css`가 `(max-width: 599.98px)`에서 `--type-body-size`·`--type-body-line`을 바꾼다.\n- `body-sm`: 13px / 20px → 14px / 20px. `tokens.css`가 `(max-width: 599.98px)`에서 `--type-body-sm-size`·`--type-body-sm-line`을 바꾼다.\n- `ui-heading--display-lg`: 599px 이하에서 `display` 크기(36 / 40)로 내린다. 56px로는 휴대폰 한 줄에 네댓 글자만 들어간다.\n- `ui-heading--display`: 500px 이하에서 `display`와 `heading-1`의 가운데 크기(31 / 36)로 내린다.\n- `ui-heading--1`: 500px 이하에서 22 / 28로 내린다.\n",
-   "previewHeight": 2390,
+   "readmeSource": "글자 스타일 전부를 한글·라틴·숫자로 함께 보는 견본이다. 디자인 시스템 페이지의 Typography 보기는 영어 문장만 보여 주므로 한글 확인은 이 카드로 한다.\n\n`scripts/build_type_specimen.py`가 `tokens.json`의 `type`에서 만든다. 스타일을 바꾸면 빌드가 다시 만든다 — 손으로 고치지 않는다.\n\n## 볼 것\n\n- 한글과 라틴·숫자가 같은 줄 높이 안에서 높이와 굵기가 어긋나지 않는지.\n- 제목 계열(`display`, `heading-*`)의 음수 자간이 한글을 너무 좁히지 않는지.\n- 고정폭 글꼴은 `code`만 쓴다. IBM Plex Mono에는 한글이 없어 한글이 대체 글꼴로 넘어갈 때 크기가 튀지 않는지 본다.\n- `numeric`은 본문 글꼴에 `tabular-nums`를 켠 스타일이다. 표 숫자의 자릿수가 줄마다 맞는지 본다. `overline`도 본문 글꼴이다.\n\n## 좁은 폭\n\n견본 카드는 넓은 화면 값을 보여 준다. 좁은 화면에서는 다음 크기가 바뀐다.\n\n- `section-title`: 15px / 24px → 17px / 24px. `tokens.css`가 `(max-width: 599.98px)`에서 `--type-section-title-size`·`--type-section-title-line`을 바꾼다.\n- `body`: 14px / 22px → 16px / 24px. `tokens.css`가 `(max-width: 599.98px)`에서 `--type-body-size`·`--type-body-line`을 바꾼다.\n- `body-sm`: 13px / 20px → 14px / 20px. `tokens.css`가 `(max-width: 599.98px)`에서 `--type-body-sm-size`·`--type-body-sm-line`을 바꾼다.\n- `ui-heading--display-lg`: 599px 이하에서 `display` 크기(36 / 40)로 내린다. 56px로는 휴대폰 한 줄에 네댓 글자만 들어간다.\n- `ui-heading--display`: 500px 이하에서 `display`와 `heading-1`의 가운데 크기(31 / 36)로 내린다.\n- `ui-heading--1`: 500px 이하에서 22 / 28로 내린다.\n",
+   "previewHeight": 2690,
    "thumb": true,
    "usedIn": null
   },
