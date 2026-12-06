@@ -14,7 +14,7 @@
 .ui-form-layout__summary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .ui-form-layout__errors { display: grid; gap: var(--space-2); margin: 0; padding: 0 0 0 var(--space-20); font: var(--type-body); }
 .ui-form-layout__errors a { color: var(--danger-text); text-decoration: underline; text-underline-offset: 2px; border-radius: var(--radius-xs); }
-.ui-form-layout__errors a:hover { text-decoration-thickness: 2px; }
+@media (hover: hover) { .ui-form-layout__errors a:hover { text-decoration-thickness: 2px; } }
 .ui-form-layout__errors a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .ui-form-layout__summary[hidden] { display: none; }
 

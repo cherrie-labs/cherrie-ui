@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format": 4, "namespace": "Armatura", "components": [{"name": "Catalog"}, {"name": "Icon"}, {"name": "Typography"}, {"name": "Accordion"}, {"name": "AppShell"}, {"name": "AspectRatio"}, {"name": "Card"}, {"name": "Cluster"}, {"name": "Container"}, {"name": "Divider"}, {"name": "FormLayout"}, {"name": "Grid"}, {"name": "Link"}, {"name": "ScrollArea"}, {"name": "Section"}, {"name": "Stack"}, {"name": "Table"}, {"name": "Tabs"}, {"name": "Breadcrumb"}, {"name": "MobileNav"}, {"name": "Pagination"}, {"name": "SectionSummary"}, {"name": "SidebarNav"}, {"name": "Stepper"}, {"name": "TopNav"}, {"name": "Button"}, {"name": "ButtonGroup"}, {"name": "SegmentedControl"}, {"name": "ToggleButton"}, {"name": "ToggleGroup"}, {"name": "Toolbar"}, {"name": "Calendar"}, {"name": "Checkbox"}, {"name": "Combobox"}, {"name": "Composer"}, {"name": "DateInput"}, {"name": "DateRangeInput"}, {"name": "DateTimeInput"}, {"name": "FileUpload"}, {"name": "MultiSelect"}, {"name": "NumberInput"}, {"name": "OtpInput"}, {"name": "Radio"}, {"name": "Select"}, {"name": "SelectableCard"}, {"name": "Slider"}, {"name": "Switch"}, {"name": "TagInput"}, {"name": "TextField"}, {"name": "TimeInput"}, {"name": "Alert"}, {"name": "Badge"}, {"name": "Banner"}, {"name": "EmptyState"}, {"name": "InlineConfirm"}, {"name": "Progress"}, {"name": "Skeleton"}, {"name": "Spinner"}, {"name": "StatusDot"}, {"name": "Tag"}, {"name": "Toast"}, {"name": "BottomSheet"}, {"name": "ChatPanel"}, {"name": "CommandPalette"}, {"name": "ContextMenu"}, {"name": "Dialog"}, {"name": "Drawer"}, {"name": "HoverCard"}, {"name": "Menu"}, {"name": "Popover"}, {"name": "Tooltip"}, {"name": "Chart"}, {"name": "DataTable"}, {"name": "FilterBar"}, {"name": "List"}, {"name": "MetadataList"}, {"name": "OverflowList"}, {"name": "RowList"}, {"name": "Stat"}, {"name": "StatusBar"}, {"name": "Timeline"}, {"name": "Timer"}, {"name": "Timestamp"}, {"name": "TreeList"}, {"name": "Blockquote"}, {"name": "Chat"}, {"name": "CodeBlock"}, {"name": "Diagram"}, {"name": "Heading"}, {"name": "Kbd"}, {"name": "Markdown"}, {"name": "Mermaid"}, {"name": "Text"}, {"name": "Avatar"}, {"name": "TemplateAuth"}, {"name": "TemplateDashboard"}, {"name": "TemplateEmpty"}, {"name": "TemplateError"}, {"name": "TemplateForm"}, {"name": "TemplateListDetail"}, {"name": "TemplateSettings"}]} */
+/* @ds-bundle: {"format": 4, "namespace": "Armatura", "components": [{"name": "Catalog"}, {"name": "Icon"}, {"name": "Typography"}, {"name": "Accordion"}, {"name": "AppShell"}, {"name": "AspectRatio"}, {"name": "Card"}, {"name": "Cluster"}, {"name": "Container"}, {"name": "Divider"}, {"name": "FormLayout"}, {"name": "Grid"}, {"name": "Link"}, {"name": "ScrollArea"}, {"name": "Section"}, {"name": "Stack"}, {"name": "Table"}, {"name": "Tabs"}, {"name": "Breadcrumb"}, {"name": "MobileNav"}, {"name": "Pagination"}, {"name": "SectionSummary"}, {"name": "SidebarNav"}, {"name": "Stepper"}, {"name": "TopNav"}, {"name": "ActionBar"}, {"name": "Button"}, {"name": "ButtonGroup"}, {"name": "SegmentedControl"}, {"name": "ToggleButton"}, {"name": "ToggleGroup"}, {"name": "Toolbar"}, {"name": "Calendar"}, {"name": "Checkbox"}, {"name": "Combobox"}, {"name": "Composer"}, {"name": "DateInput"}, {"name": "DateRangeInput"}, {"name": "DateTimeInput"}, {"name": "FileUpload"}, {"name": "MultiSelect"}, {"name": "NumberInput"}, {"name": "OtpInput"}, {"name": "Radio"}, {"name": "Select"}, {"name": "SelectableCard"}, {"name": "Slider"}, {"name": "Switch"}, {"name": "TagInput"}, {"name": "TextField"}, {"name": "TimeInput"}, {"name": "Alert"}, {"name": "Badge"}, {"name": "Banner"}, {"name": "EmptyState"}, {"name": "InlineConfirm"}, {"name": "Progress"}, {"name": "Skeleton"}, {"name": "Spinner"}, {"name": "StatusDot"}, {"name": "Tag"}, {"name": "Toast"}, {"name": "BottomSheet"}, {"name": "ChatPanel"}, {"name": "CommandPalette"}, {"name": "ContextMenu"}, {"name": "Dialog"}, {"name": "Drawer"}, {"name": "HoverCard"}, {"name": "Menu"}, {"name": "Popover"}, {"name": "Tooltip"}, {"name": "Chart"}, {"name": "DataTable"}, {"name": "FilterBar"}, {"name": "List"}, {"name": "MetadataList"}, {"name": "OverflowList"}, {"name": "RowList"}, {"name": "Stat"}, {"name": "StatusBar"}, {"name": "Timeline"}, {"name": "Timer"}, {"name": "Timestamp"}, {"name": "TreeList"}, {"name": "Blockquote"}, {"name": "Chat"}, {"name": "CodeBlock"}, {"name": "Diagram"}, {"name": "Heading"}, {"name": "Kbd"}, {"name": "Markdown"}, {"name": "Mermaid"}, {"name": "Text"}, {"name": "Avatar"}, {"name": "TemplateAuth"}, {"name": "TemplateDashboard"}, {"name": "TemplateEmpty"}, {"name": "TemplateError"}, {"name": "TemplateForm"}, {"name": "TemplateListDetail"}, {"name": "TemplateSettings"}]} */
 /* Armatura — 컴포넌트 행동. src/js 에서 만든다 — 이 파일을 고치지 않는다. */
 /* ── 00-core.js ── */
 /* Armatura 코어 — 행동 등록, 자동 연결, 움직임 도우미.
@@ -247,6 +247,18 @@ const Armatura = (() => {
     span.appendChild(texts[0]);
   }
   register("badge-text", wrapBadgeText, { selector: ".ui-badge:not(.ui-badge--count)" });
+
+  /* 불러오는 중(aria-busy="true")인 단추는 다시 눌리지 않는다. CSS 의 pointer-events: none 은 포인터만 막으므로,
+     키보드(Enter·Space)와 스크립트 클릭(el.click()), 폼 안 Enter 로 생기는 제출 클릭은 문서 캡처 단계에서 끊는다 */
+  const BUSY_BUTTON = '.ui-btn[aria-busy="true"]';
+  function blockBusy(e) {
+    if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return;
+    if (!(e.target instanceof Element) || !e.target.closest(BUSY_BUTTON)) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+  }
+  document.addEventListener("click", blockBusy, true);
+  document.addEventListener("keydown", blockBusy, true);
 
   function start() {
     // 감시를 먼저 건다 — 첫 init 안에서 행동이 그린 마크업(아이콘 등)도 놓치지 않게
@@ -1987,8 +1999,13 @@ window.Armatura = Armatura;
    색은 전부 CSS 변수(data-1~8, data-other)라 테마가 바뀌어도 다시 그리지 않는다. 데이터를 읽는 그림이라 움직이지 않는다.
    spec: { type: "bar"|"line"|"sparkline"|"share", title, subtitle, data: [...],
            x: { key, type: "time"|"category"|"linear", format, label },
-           series: [{ key, label, other }], y: { format: "number"|"compact"|"percent"|"currency", min, max, currency, unit },
-           stacked: true|"percent", horizontal, area, texture, table, hover, locale, height, summary } */
+           series: [{ key, label, other, role: "current"|"comparison" }], partialFrom, highlight, y: { format: "number"|"compact"|"percent"|"currency", min, max, currency, unit },
+           stacked: true|"percent", horizontal, area, texture, table, hover, locale, height, summary }
+   지금 계열은 role: "current" 로 key 색, 비교 계열은 role: "comparison"(또는 other: true)으로 회색이다.
+   role: "current" 는 견줄 계열이 함께 있을 때만 key 다. 계열이 하나뿐이면 data-1 로 그린다.
+   계열 하나인 막대 차트는 spec.highlight(x 값)로 막대 하나만 key 로 칠할 수 있다(오늘·선택된 막대).
+   끝나지 않은 구간은 spec.partialFrom(이 x 값부터) 또는 행의 partial: true 로 표시한다. 막대는 옅게, 선은 점선이다.
+   비교 계열(지난해 등)은 이미 끝난 값이라 그 구간에서도 실선이다. */
 (() => {
   const NS = "http://www.w3.org/2000/svg";
   let uid = 0;
@@ -1998,11 +2015,11 @@ window.Armatura = Armatura;
     ko: { chart: "차트", table: "표", other: "기타", total: "합계", share: "비율", view: "보기 방식", legend: "계열 표시",
           key: "좌우 방향키로 값을 옮겨 가며 읽습니다.", dateHead: "날짜", itemHead: "항목", none: "표시할 데이터가 없습니다.",
           bar: "막대 차트", line: "선 차트", spark: "추이", series: "계열", points: "개의 값", max: "가장 큰 값", last: "마지막 값",
-          tableHint: "전체 값은 표 보기에서 읽을 수 있습니다." },
+          tableHint: "전체 값은 표 보기에서 읽을 수 있습니다.", partial: "집계 중" },
     en: { chart: "Chart", table: "Table", other: "Other", total: "Total", share: "Share", view: "View", legend: "Series",
           key: "Use the left and right arrow keys to move between values.", dateHead: "Date", itemHead: "Item", none: "No data to show.",
           bar: "Bar chart", line: "Line chart", spark: "Trend", series: "series", points: "values", max: "Highest", last: "Latest",
-          tableHint: "Every value is available in the table view." }
+          tableHint: "Every value is available in the table view.", partial: "in progress" }
   };
   const MONTH_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -2164,18 +2181,39 @@ window.Armatura = Armatura;
       return { raw: o, x: r[xkey], xv, i };
     });
     if (xtype !== "category") rows.sort((a, b) => a.xv - b.xv);
+    const from = xPos(spec.partialFrom, rows, xtype, xkey);
+    const hl = xPos(spec.highlight, rows, xtype, xkey);
+    const at = r => (xtype === "category" ? r.i : r.xv);
+    const marked = rows.map(r => ({ ...r, partial: r.raw.partial === true || (from !== null && at(r) >= from), highlight: hl !== null && at(r) === hl }));
     let series = spec.series;
     if (!series || !series.length) {
       series = [];
       if (rows.length) Object.keys(rows[0].raw).forEach(k => { if (k !== xkey && num(rows[0].raw[k]) !== null) series.push({ key: k }); });
     }
+    const lone = series.length === 1;
     series = series.map((s, i) => ({
       key: s.key,
       label: s.label || s.key,
-      color: (s.other || i >= 8) ? "other" : String(i + 1),
+      color: seriesColor(s, i, lone),
+      role: s.role,
       idx: i
     }));
-    return { rows, series, xtype };
+    return { rows: marked, series, xtype };
+  }
+  /* 계열 색: 지금 계열은 key, 비교 계열·기타는 회색(data-other), 나머지는 순서대로 data-1~8.
+     계열이 하나뿐이면(lone) 견줄 것이 없어 role: "current" 여도 data-1 이다. 차트 전체가 key 로 칠해지지 않게 한다 */
+  function seriesColor(s, i, lone) {
+    if (s.role === "current" && !lone) return "key";
+    if (s.role === "comparison" || s.other || i >= 8) return "other";
+    return String(i + 1);
+  }
+  /* partialFrom·highlight 를 비교할 값으로 바꾼다. 범주 축은 그 범주의 순서, 시간·수 축은 그 값이다. 못 찾으면 null */
+  function xPos(v, rows, xtype, xkey) {
+    if (v === undefined || v === null) return null;
+    if (xtype === "time") { const d = parseDate(v); return d ? d.getTime() : null; }
+    if (xtype === "linear") return num(v);
+    const hit = rows.find(r => String(r.raw[xkey]) === String(v));
+    return hit ? hit.i : null;
   }
   function val(row, s) { return num(row.raw[s.key]); }
 
@@ -2341,7 +2379,7 @@ window.Armatura = Armatura;
       const tbody = html("tbody", "", tb);
       data.rows.forEach(r => {
         const row = html("tr", "", tbody);
-        html("td", "ui-table__primary", row, fmtX(spec, r.x, loc, true));
+        html("td", "ui-table__primary", row, tipTitle(r));
         let sum = 0;
         data.series.forEach(s => { const v = val(r, s); if (v !== null) sum += v; html("td", "ui-table__num", row, fmt.exact(v)); });
         if (stacked) html("td", "ui-table__num", row, fmt.exact(sum));
@@ -2379,6 +2417,11 @@ window.Armatura = Armatura;
       }
       tip.style.left = `${Math.round(x)}px`;
       tip.style.top = `${Math.round(y)}px`;
+    }
+    /* 툴팁·표의 x 이름. 끝나지 않은 구간이면 「(집계 중)」을 붙인다 */
+    function tipTitle(row) {
+      const t = fmtX(spec, row.x, loc, true);
+      return row.partial ? `${t} (${T.partial})` : t;
     }
     function descText(d) {
       return [d.title].concat(d.rows.map(r => `${r.label} ${r.exact}`)).join(", ");
@@ -2552,14 +2595,21 @@ window.Armatura = Armatura;
             svg("path", { d: ad, class: "ui-chart__area" }, g);
           }
         });
+        /* 끝나지 않은 구간은 바로 앞 확정 점부터 점선으로 잇는다 */
+        const pathOf = pts => pts.map((p, j) => `${(j ? "L" : "M") + r1(p[0])} ${r1(p[1])}`).join("");
         segs.forEach(seg => {
-          if (seg.length > 1) svg("path", { d: seg.map((p, j) => `${(j ? "L" : "M") + r1(p[0])} ${r1(p[1])}`).join(""), class: "ui-chart__line" }, g);
+          const cut = s.role === "comparison" ? -1 : seg.findIndex(p => rows[p[2]].partial);
+          const solid = cut < 0 ? seg : seg.slice(0, cut);
+          const dashed = cut < 0 ? [] : seg.slice(Math.max(0, cut - 1));
+          if (solid.length > 1) svg("path", { d: pathOf(solid), class: "ui-chart__line" }, g);
+          if (dashed.length > 1) svg("path", { d: pathOf(dashed), class: "ui-chart__line ui-chart__mark--partial" }, g);
         });
-        if (showAllDots) segs.forEach(seg => { seg.forEach(p => { svg("circle", { cx: r1(p[0]), cy: r1(p[1]), r: 4, class: "ui-chart__dot" }, g); }); });
+        const dotCls = p => `ui-chart__dot${rows[p[2]].partial && s.role !== "comparison" ? " ui-chart__mark--partial" : ""}`;
+        if (showAllDots) segs.forEach(seg => { seg.forEach(p => { svg("circle", { cx: r1(p[0]), cy: r1(p[1]), r: 4, class: dotCls(p) }, g); }); });
         const lastSeg = segs[segs.length - 1];
         if (lastSeg) {
           const lp = lastSeg[lastSeg.length - 1];
-          svg("circle", { cx: r1(lp[0]), cy: r1(lp[1]), r: 4, class: "ui-chart__dot" }, g);
+          svg("circle", { cx: r1(lp[0]), cy: r1(lp[1]), r: 4, class: dotCls(lp) }, g);
           ends.push({ s, x: lp[0], y: lp[1] });
         }
       });
@@ -2607,7 +2657,7 @@ window.Armatura = Armatura;
         clear() { cross.style.display = "none"; dots.textContent = ""; },
         describe(i) {
           return {
-            title: fmtX(spec, rows[i].x, loc, true),
+            title: tipTitle(rows[i]),
             rows: vis.map(s => { const v = val(rows[i], s); return { label: s.label, color: s.color, short: fmt.short(v), exact: fmt.exact(v) }; })
           };
         },
@@ -2724,8 +2774,8 @@ window.Armatura = Armatura;
         return hor ? { x: Math.min(a, b), y: bandPos, w: Math.abs(b - a), h: thick } : { x: bandPos, y: Math.min(a, b), w: thick, h: Math.abs(b - a) };
       }
       function endSide(pos) { return hor ? (pos ? "right" : "left") : (pos ? "top" : "bottom"); }
-      function mkBar(parent, rc, s, end) {
-        const p = svg("path", { d: barPath(r1(rc.x), r1(rc.y), r1(rc.w), r1(rc.h), R, end), class: "ui-chart__bar", "data-c": s.color }, parent);
+      function mkBar(parent, rc, s, end, partial, color) {
+        const p = svg("path", { d: barPath(r1(rc.x), r1(rc.y), r1(rc.w), r1(rc.h), R, end), class: `ui-chart__bar${partial ? " ui-chart__mark--partial" : ""}`, "data-c": color || s.color }, parent);
         const f = fillFor(s); if (f) p.style.fill = f;
         return p;
       }
@@ -2745,11 +2795,13 @@ window.Armatura = Armatura;
           const x0 = bandStart + bandLen * bi + (bandLen - cluster) / 2;
           vis.forEach((s, si) => {
             const v = val(r, s);
-            const entry = { band: bi, si, s, v, nodes: [] };
+            /* highlight 는 계열이 하나일 때만 그 막대를 key 로 칠한다. 계열이 여럿이면 한 칸에 key 가 여럿 생겨 무시한다 */
+            const color = r.highlight && data.series.length === 1 ? "key" : s.color;
+            const entry = { band: bi, si, s, v, color, nodes: [] };
             const pos = bandStart + bandLen * bi + (bandLen - cluster) / 2 + si * (bw + GAP);
             if (v !== null && v !== 0) {
               const rc = rectFor(pos, bw, 0, v);
-              entry.nodes.push(mkBar(gMarks, rc, s, endSide(v > 0)));
+              entry.nodes.push(mkBar(gMarks, rc, s, endSide(v > 0), r.partial && s.role !== "comparison", color));
               entry.rc = rc;
               entry.tip = { x: hor ? (v > 0 ? rc.x + rc.w : rc.x) : rc.x + rc.w / 2, y: hor ? rc.y + rc.h / 2 : (v > 0 ? rc.y : rc.y + rc.h) };
             } else entry.tip = { x: hor ? vpx(0) : pos + bw / 2, y: hor ? pos + bw / 2 : vpx(0) };
@@ -2797,7 +2849,7 @@ window.Armatura = Armatura;
             if (sg.a !== 0) inset(rc, inner);
             if (!isOuter) inset(rc, outer);
             if (rc.w < 0.5 || rc.h < 0.5) return;
-            nodes.push(mkBar(gMarks, rc, sg.s, isOuter ? endSide(sg.pos) : null));
+            nodes.push(mkBar(gMarks, rc, sg.s, isOuter ? endSide(sg.pos) : null, r.partial && sg.s.role !== "comparison"));
           });
           const entry = { band: bi, nodes, totals: tot };
           const bx = hor ? left : bandStart + bandLen * bi, by = hor ? bandStart + bandLen * bi : top;
@@ -2829,7 +2881,7 @@ window.Armatura = Armatura;
         describe(i) {
           const en = ents[i], row = rows[en.band];
           if (!stackMode) {
-            return { title: fmtX(spec, row.x, loc, true), rows: [{ label: en.s.label, color: en.s.color, short: fmt.short(en.v), exact: fmt.exact(en.v) }] };
+            return { title: tipTitle(row), rows: [{ label: en.s.label, color: en.color, short: fmt.short(en.v), exact: fmt.exact(en.v) }] };
           }
           const out = [], t = totals[en.band];
           vis.forEach(s => {
@@ -2838,7 +2890,7 @@ window.Armatura = Armatura;
             else out.push({ label: s.label, color: s.color, short: fmt.short(v), exact: fmt.exact(v) });
           });
           out.push({ label: T.total, color: "none", short: pctMode ? numPlain(t.tot) : fmt.short(t.tot), exact: pctMode ? "" : fmt.exact(t.tot), strong: true });
-          return { title: fmtX(spec, row.x, loc, true), rows: out };
+          return { title: tipTitle(row), rows: out };
         },
         anchor(i) { return ents[i].tip; }
       };
@@ -4182,7 +4234,10 @@ window.Armatura = Armatura;
 
 /* ── datatable.js ── */
 /* DataTable — 정렬·검색·선택·쪽 나눔·열 보이기를 얹은 데이터 표.
-   <div class="ui-datatable" data-ui="datatable" [data-mode="server"] [data-size="20"] [data-total="1284"]> */
+   <div class="ui-datatable" data-ui="datatable" [data-mode="server"] [data-size="20"] [data-total="1284"]
+        [data-narrow-layout="stack|scroll"] [data-narrow-select]>
+   좁은 폭(600px 미만): 기본(stack)은 행을 2~3줄 목록 모양으로 쌓는다. 열 머리 th[data-narrow] 로 칸 자리를 고른다
+   (title · end · meta · hide). scroll 은 이전처럼 표를 가로로 민다. */
 (() => {
   const CHEV_L = '<i class="ui-icon" data-icon="caret-left"></i>';
   const CHEV_R = '<i class="ui-icon" data-icon="caret-right"></i>';
@@ -4190,6 +4245,8 @@ window.Armatura = Armatura;
   const INBOX = '<i class="ui-icon" data-icon="tray"></i>';
   const INTERACTIVE = "a,button,input,select,textarea,label,summary,[role=menuitem],[role=menuitemcheckbox],[role=menuitemradio],.ui-menu-anchor";
   const DENSITY = { compact: "ui-table--compact", comfortable: "ui-table--comfortable" };
+  const NARROW = ["title", "end", "meta", "hide"];
+  const ROW_KEYS = ["ArrowDown", "ArrowUp", "Home", "End"];
 
   function fmt(n) { return n.toLocaleString("en-US"); }
   function num(v, d) { const n = parseInt(v, 10); return isNaN(n) ? d : n; }
@@ -4241,9 +4298,39 @@ window.Armatura = Armatura;
       page: 1, size: num(root.getAttribute("data-size"), sizeSel ? num(sizeSel.value, 20) : 20),
       total: 0,
       selected: new Set(), expanded: new Set(), hiddenCols: new Set(),
-      loading: false, timer: 0, liveTimer: 0
+      loading: false, timer: 0, liveTimer: 0,
+      focusKey: null, current: null
     };
     if (sizeSel) sizeSel.value = String(st.size);
+
+    /* ── 좁은 폭 배치 ── */
+    const stackLayout = root.getAttribute("data-narrow-layout") !== "scroll" && !root.classList.contains("ui-datatable--scroll");
+    if (stackLayout) {
+      table.classList.add("ui-table--stack");
+      if (wrap) wrap.classList.add("ui-table-wrap--stack");
+    } else {
+      root.classList.add("ui-datatable--scroll");
+    }
+    /* 열마다 좁은 폭에서의 자리. 머리의 data-narrow 가 먼저이고, 없으면 첫 글자 열이 title,
+       숫자 열·동작 열·이름 없는 열(펼침)이 end, 나머지가 meta 다. 선택 열은 CSS 가 따로 다룬다(null) */
+    const narrowRoles = (() => {
+      const list = ths();
+      const hasTitle = list.some(th => th.getAttribute("data-narrow") === "title");
+      const titleAt = hasTitle ? -1 : list.findIndex(th => th.hasAttribute("data-col") && !th.classList.contains("ui-table__num") && !th.hasAttribute("data-narrow"));
+      return list.map((th, i) => {
+        const given = th.getAttribute("data-narrow");
+        if (NARROW.includes(given)) return given;
+        if (th.classList.contains("ui-table__select")) return null;
+        if (i === titleAt) return "title";
+        if (th.classList.contains("ui-table__num") || th.classList.contains("ui-table__actions") || !th.hasAttribute("data-col")) return "end";
+        return "meta";
+      });
+    })();
+    function applyNarrow(tr) {
+      Array.prototype.forEach.call(tr.cells, (cell, i) => {
+        if (narrowRoles[i] && !cell.hasAttribute("data-narrow")) cell.setAttribute("data-narrow", narrowRoles[i]);
+      });
+    }
 
     /* ── 읽어 들이기 ── */
     function ingest(trs) {
@@ -4351,8 +4438,9 @@ window.Armatura = Armatura;
       const tr = document.createElement("tr");
       tr.className = "ui-table__loading";
       tr.setAttribute("aria-hidden", "true");
-      ths().forEach(th => {
+      ths().forEach((th, i) => {
         const td = document.createElement("td");
+        td.setAttribute("data-narrow", narrowRoles[i] || "hide");
         if (th.hidden) td.hidden = true;
         if (th.classList.contains("ui-table__num")) td.className = "ui-table__num";
         if (th.hasAttribute("data-col")) {
@@ -4397,9 +4485,43 @@ window.Armatura = Armatura;
       const cb = q1(tr, "td.ui-table__select input[type=checkbox]");
       if (cb) cb.checked = sel;
       if (sel) tr.setAttribute("aria-selected", "true"); else tr.removeAttribute("aria-selected");
+      if (st.current != null) {
+        if (row.key === st.current) tr.setAttribute("aria-current", "true"); else tr.removeAttribute("aria-current");
+      }
       const ex = q1(tr, ".ui-table__expand");
       if (ex) ex.setAttribute("aria-expanded", st.expanded.has(row.key) ? "true" : "false");
-      if (openable(tr)) { tr.tabIndex = 0; tr.classList.add("ui-table__row--interactive"); }
+      if (openable(tr)) {
+        tr.classList.add("ui-table__row--interactive");
+        // 행 초점은 하나만 탭 순서에 든다(roving). 어느 행이 0 인지는 그린 뒤 syncRoving 이 정한다
+        if (!tr.hasAttribute("tabindex")) tr.tabIndex = -1;
+      }
+      applyNarrow(tr);
+    }
+
+    /* ── 행 사이 키보드 이동(roving tabindex) ── */
+    function focusableRows() {
+      return Array.prototype.filter.call(tbody.querySelectorAll(":scope > tr[data-key]"), tr => openable(tr));
+    }
+    function currentRow() { return q1(tbody, ':scope > tr[data-key][aria-current="true"]'); }
+    function syncRoving() {
+      const rows = focusableRows();
+      if (!rows.length) return;
+      const active = rows.find(r => r.getAttribute("data-key") === st.focusKey) || currentRow() || rows[0];
+      rows.forEach(r => { r.tabIndex = r === active ? 0 : -1; });
+    }
+    function setCurrent(key) {
+      Array.prototype.forEach.call(tbody.querySelectorAll(':scope > tr[aria-current="true"]'), tr => { tr.removeAttribute("aria-current"); });
+      st.current = key == null ? null : String(key);
+      const row = st.current != null ? st.map[st.current] : null;
+      if (row) row.el.setAttribute("aria-current", "true");
+    }
+    /* 상세가 열려 있으면(aria-current="true" 행이 있으면) 초점이 옮겨 간 행으로 상세를 바꾼다 */
+    function moveRowFocus(tr) {
+      const follow = !!currentRow();
+      st.focusKey = tr.getAttribute("data-key");
+      syncRoving();
+      tr.focus();
+      if (follow) { setCurrent(st.focusKey); openRow(tr); }
     }
 
     function openable(tr) { return tr.hasAttribute("data-href") || tr.hasAttribute("data-open") || root.hasAttribute("data-row-open"); }
@@ -4442,6 +4564,7 @@ window.Armatura = Armatura;
       updateFoot();
       updateSelectState();
       syncAllDetails();
+      syncRoving();
       restore();
     }
 
@@ -4456,6 +4579,8 @@ window.Armatura = Armatura;
     function syncDetailCols(d) {
       const inner = q1(d, ":scope > td > .ui-table");
       if (!inner || !d.isConnected) return;
+      // 쌓기 모양(좁은 폭)에서는 부모 열이 없으므로 맞추지 않는다
+      if (getComputedStyle(table).display !== "table") return;
       const headRow = (inner.tHead && inner.tHead.rows[0]) || inner.rows[0];
       if (!headRow) return;
       const outer = ths().filter(th => !th.hidden).map(th => th.getBoundingClientRect().width);
@@ -4655,11 +4780,29 @@ window.Armatura = Armatura;
       openRow(tr);
     }
 
+    /* 행 자체에 초점이 있을 때만 받는다. 행 안의 입력 칸·단추에서 누른 화살표는 그 요소의 것이다 */
     function onTbodyKey(e) {
-      if (e.key === "Enter" && e.target.matches && e.target.matches("tr[data-key]") && openable(e.target)) {
+      const tr = e.target;
+      if (!tr.matches || !tr.matches("tr[data-key]") || !openable(tr)) return;
+      if (e.key === "Enter") {
         e.preventDefault();
-        openRow(e.target);
+        openRow(tr);
+        return;
       }
+      if (!ROW_KEYS.includes(e.key) || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const rows = focusableRows();
+      const i = rows.indexOf(tr);
+      if (i < 0) return;
+      e.preventDefault();
+      const j = e.key === "Home" ? 0 : e.key === "End" ? rows.length - 1 : clamp(i + (e.key === "ArrowDown" ? 1 : -1), 0, rows.length - 1);
+      if (j !== i) moveRowFocus(rows[j]);
+    }
+    /* 누르거나 탭으로 들어온 행이 다음 탭 순서의 행이 된다 */
+    function onTbodyFocus(e) {
+      const tr = e.target.closest && e.target.closest("tr[data-key]");
+      if (!tr || !openable(tr) || tr.getAttribute("data-key") === st.focusKey) return;
+      st.focusKey = tr.getAttribute("data-key");
+      syncRoving();
     }
 
     function onTbodyChange(e) {
@@ -4784,6 +4927,7 @@ window.Armatura = Armatura;
     thead.addEventListener("change", onTheadChange);
     tbody.addEventListener("click", onTbodyClick);
     tbody.addEventListener("keydown", onTbodyKey);
+    tbody.addEventListener("focusin", onTbodyFocus);
     tbody.addEventListener("change", onTbodyChange);
     root.addEventListener("click", onRootClick);
     root.addEventListener("ui-menu:select", onMenuSelect);
@@ -4817,6 +4961,7 @@ window.Armatura = Armatura;
       },
       getSelection() { return Array.from(st.selected); },
       clearSelection() { clearSelection(false); },
+      setCurrent(key) { setCurrent(key); syncRoving(); },
       refresh() { render(); }
     };
     root._dt = api;
@@ -4828,6 +4973,7 @@ window.Armatura = Armatura;
       thead.removeEventListener("change", onTheadChange);
       tbody.removeEventListener("click", onTbodyClick);
       tbody.removeEventListener("keydown", onTbodyKey);
+      tbody.removeEventListener("focusin", onTbodyFocus);
       tbody.removeEventListener("change", onTbodyChange);
       root.removeEventListener("click", onRootClick);
       root.removeEventListener("ui-menu:select", onMenuSelect);
@@ -4852,6 +4998,8 @@ window.Armatura = Armatura;
     setLoading(el, on) { const a = get(el); if (a) a.setLoading(on); },
     getSelection(el) { const a = get(el); return a ? a.getSelection() : []; },
     clearSelection(el) { const a = get(el); if (a) a.clearSelection(); },
+    /* 상세가 열린 행을 표시한다(aria-current). 상세를 닫으면 null 로 지운다. 표시가 있는 동안 ↑↓ 이 상세를 따라 바꾼다 */
+    setCurrent(el, key) { const a = get(el); if (a) a.setCurrent(key); },
     refresh(el) { const a = get(el); if (a) a.refresh(); }
   };
 })();
@@ -7353,6 +7501,180 @@ window.Armatura = Armatura;
   });
 })();
 
+/* ── filter-bar.js ── */
+/* FilterBar — 좁은 폭에서 거르기 묶음을 「필터 N」 단추 뒤 BottomSheet 로 접는다.
+   마크업: <div class="ui-filter-bar" data-ui="filter-bar" [data-sheet="시트 id"]> … <div class="ui-filter-bar__group" data-narrow="sheet"> … </div> … </div>
+   단추(.ui-filter-bar__sheet-toggle)가 없으면 스크립트가 검색 칸 뒤에 만든다. 단추는 CSS 가 바 600px 미만에서만 보인다.
+   단추를 누르면 data-narrow="sheet" 묶음 노드를 시트 본문으로 옮기고, 시트가 닫히면 원래 자리로 되돌린다.
+   노드를 옮기므로 묶음 안의 요소에 붙은 이벤트와 상태가 그대로 남는다. 바깥 조상에 위임한 이벤트는 시트 안에서 받지 못한다. */
+(() => {
+  const FILTER_ICON = '<i class="ui-icon" data-icon="funnel"></i>';
+  const CLOSE_ICON = '<i class="ui-icon" data-icon="x"></i>';
+  let seq = 0;
+
+  /* 기본값과 다른 거르기 수. 칩은 aria-pressed="true" 이면서 기본 칩(data-default)이 아닌 것,
+     선택 상자는 처음 고른 값(defaultSelected)과 다른 것, 체크 칸·라디오는 처음 상태와 달라 체크된 것,
+     슬라이더(range)는 value 속성(defaultValue)과 지금 값이 다른 것, MultiSelect 는 하나라도 고른 것을 센다.
+     MultiSelect 의 원천 select(__source)는 고른 값을 따라 바뀌지 않으므로 선택 상자로 세지 않는다 */
+  function countActive(groups) {
+    return groups.reduce((sum, g) => {
+      const chips = Array.from(g.querySelectorAll('[aria-pressed="true"]')).filter(b => !b.hasAttribute("data-default")).length;
+      const selects = Array.from(g.querySelectorAll("select:not(.ui-multi-select__source)")).filter(s => !s.disabled && Array.from(s.options).some(o => o.selected !== o.defaultSelected)).length;
+      const inputs = Array.from(g.querySelectorAll('input[type="checkbox"], input[type="radio"]')).filter(i => i.checked && !i.defaultChecked).length;
+      const ranges = Array.from(g.querySelectorAll('input[type="range"]')).filter(i => !i.disabled && i.value !== i.defaultValue).length;
+      const multis = Array.from(g.querySelectorAll(".ui-multi-select")).filter(m => Armatura.multiSelect.getValue(m).length).length;
+      return sum + chips + selects + inputs + ranges + multis;
+    }, 0);
+  }
+
+  /* 기본값으로 되돌린다. 칩은 눌러서(click) 바꾼다 — 화면 코드의 칩 처리(하나만 고르기 등)가 그대로 돈다.
+     기본 칩을 먼저 누르고, 그래도 눌린 채 남은 기본 아닌 칩을 다시 누른다 */
+  function resetGroups(groups) {
+    groups.forEach(g => {
+      const chips = Array.from(g.querySelectorAll("[aria-pressed]"));
+      chips.filter(b => b.hasAttribute("data-default") && b.getAttribute("aria-pressed") !== "true").forEach(b => { b.click(); });
+      chips.filter(b => !b.hasAttribute("data-default") && b.getAttribute("aria-pressed") === "true").forEach(b => { b.click(); });
+      Array.from(g.querySelectorAll("select:not(.ui-multi-select__source)")).forEach(s => {
+        const changed = Array.from(s.options).some(o => o.selected !== o.defaultSelected);
+        if (!changed) return;
+        Array.from(s.options).forEach(o => { o.selected = o.defaultSelected; });
+        s.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+      Array.from(g.querySelectorAll('input[type="checkbox"], input[type="radio"]')).forEach(i => {
+        if (i.checked === i.defaultChecked) return;
+        i.checked = i.defaultChecked;
+        i.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+      Array.from(g.querySelectorAll('input[type="range"]')).forEach(i => {
+        if (i.value === i.defaultValue) return;
+        i.value = i.defaultValue;
+        i.dispatchEvent(new Event("input", { bubbles: true }));
+        i.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+      /* MultiSelect 는 모두 지운다. 지우면 ui-multi-select:change 가 난다 */
+      Array.from(g.querySelectorAll(".ui-multi-select")).forEach(m => { Armatura.multiSelect.clear(m); });
+    });
+  }
+
+  function buildSheet(id) {
+    const sheet = document.createElement("dialog");
+    sheet.className = "ui-bottom-sheet ui-bottom-sheet--adaptive";
+    sheet.id = id;
+    sheet.setAttribute("data-ui", "bottom-sheet");
+    sheet.setAttribute("data-snap", "half");
+    sheet.setAttribute("aria-labelledby", `${id}-title`);
+    sheet.setAttribute("data-filter-bar-sheet", "");
+    sheet.innerHTML = `<section class="ui-bottom-sheet__panel"><button type="button" class="ui-bottom-sheet__grabber"></button>`
+      + `<div class="ui-bottom-sheet__head"><h2 class="ui-bottom-sheet__title" id="${id}-title">필터</h2>`
+      + `<button type="button" class="ui-bottom-sheet__close" aria-label="닫기" data-ui-close>${CLOSE_ICON}</button></div>`
+      + `<div class="ui-bottom-sheet__body"></div>`
+      + `<div class="ui-bottom-sheet__foot"><div class="ui-filter-bar__sheet-actions">`
+      + `<button type="button" class="ui-btn ui-btn--secondary" data-filter-reset>초기화</button>`
+      + `<button type="button" class="ui-btn ui-btn--primary" data-ui-close>결과 보기</button>`
+      + `</div></div></section>`;
+    return sheet;
+  }
+
+  function setup(root) {
+    const groups = Array.from(root.querySelectorAll(':scope > .ui-filter-bar__group[data-narrow="sheet"]'));
+    if (!groups.length) return null;
+
+    const givenId = root.getAttribute("data-sheet");
+    const found = givenId ? document.getElementById(givenId) : null;
+    const sheetId = found ? givenId : (givenId || `ui-filter-bar-sheet-${++seq}`);
+    const sheet = found || buildSheet(sheetId);
+    const madeSheet = !found;
+    // 소비자가 준 시트에도 같은 본문 배치(묶음 세로 쌓기)를 입힌다
+    sheet.classList.add("ui-filter-bar__sheet");
+    if (madeSheet) {
+      document.body.appendChild(sheet);
+      Armatura.init(sheet);
+    }
+    if (!givenId) root.setAttribute("data-sheet", sheetId);
+    const body = sheet.querySelector(".ui-bottom-sheet__body");
+
+    const givenToggle = root.querySelector(":scope > .ui-filter-bar__sheet-toggle");
+    const toggle = givenToggle || (() => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "ui-btn ui-btn--secondary ui-btn--sm ui-filter-bar__sheet-toggle";
+      b.innerHTML = `${FILTER_ICON}<span class="ui-filter-bar__sheet-label">필터</span>`;
+      const search = root.querySelector(":scope > .ui-filter-bar__search");
+      root.insertBefore(b, search ? search.nextSibling : root.firstChild);
+      return b;
+    })();
+    toggle.setAttribute("aria-haspopup", "dialog");
+    toggle.setAttribute("aria-controls", sheetId);
+    const label = toggle.querySelector(".ui-filter-bar__sheet-label") || toggle;
+
+    /* 시트가 열려 있는 동안만 값이 있다: 묶음마다 원래 자리를 가리키는 표식(주석 노드) */
+    let parked = [];
+
+    function updateCount() {
+      const n = countActive(groups);
+      label.textContent = n ? `필터 ${n}` : "필터";
+      if (n) toggle.setAttribute("data-active", ""); else toggle.removeAttribute("data-active");
+    }
+    function settle() { queueMicrotask(updateCount); }
+
+    function openSheet() {
+      if (parked.length || !body) return;
+      parked = groups.map(g => {
+        const mark = document.createComment("ui-filter-bar group");
+        g.parentNode.insertBefore(mark, g);
+        return { group: g, mark };
+      });
+      parked.forEach(p => { body.appendChild(p.group); });
+      Armatura.bottomSheet.open(sheet);
+    }
+    function restore() {
+      parked.forEach(p => {
+        if (p.mark.parentNode) { p.mark.parentNode.insertBefore(p.group, p.mark); p.mark.remove(); }
+      });
+      parked = [];
+      updateCount();
+    }
+
+    function onToggle() { openSheet(); }
+    function onSheetClick(e) {
+      const reset = e.target.closest && e.target.closest("[data-filter-reset]");
+      if (reset && sheet.contains(reset)) { resetGroups(groups); settle(); }
+    }
+    function onSheetClose() { restore(); }
+
+    const watch = typeof MutationObserver === "function" ? new MutationObserver(settle) : null;
+    groups.forEach(g => {
+      g.addEventListener("click", settle);
+      g.addEventListener("change", settle);
+      g.addEventListener("input", settle);
+      g.addEventListener("ui-multi-select:change", settle);
+      if (watch) watch.observe(g, { subtree: true, attributes: true, attributeFilter: ["aria-pressed"] });
+    });
+    toggle.addEventListener("click", onToggle);
+    sheet.addEventListener("click", onSheetClick);
+    sheet.addEventListener("ui-bottom-sheet:close", onSheetClose);
+    updateCount();
+
+    return function cleanup() {
+      restore();
+      if (watch) watch.disconnect();
+      groups.forEach(g => {
+        g.removeEventListener("click", settle);
+        g.removeEventListener("change", settle);
+        g.removeEventListener("input", settle);
+        g.removeEventListener("ui-multi-select:change", settle);
+      });
+      toggle.removeEventListener("click", onToggle);
+      sheet.removeEventListener("click", onSheetClick);
+      sheet.removeEventListener("ui-bottom-sheet:close", onSheetClose);
+      if (!givenToggle) toggle.remove();
+      if (madeSheet) sheet.remove();
+    };
+  }
+
+  Armatura.register("filter-bar", setup);
+})();
+
 /* ── form-layout.js ── */
 /* FormLayout — 오류 요약의 링크가 해당 칸으로 포커스를 옮긴다.
    마크업: <form class="ui-form-layout" data-ui="form-layout"> 안에 <div class="ui-alert ui-alert--danger ui-form-layout__summary" role="alert" tabindex="-1" hidden>.
@@ -9684,11 +10006,27 @@ window.Armatura = Armatura;
 /* ── stat.js ── */
 (() => {
   const nf = {};
+  /* 숫자 꼴은 묶음(.ui-stat-group)의 data-format 이 정한다. 한 묶음 안의 숫자는 모두 같은 꼴이다.
+     exact(기본): 3,012,345 · compact: 301.2만(영어 화면은 3M). data-decimals 는 exact 의 소수 자릿수, compact 의 줄임 소수 자릿수(기본 1)다 */
+  function groupFormat(el) {
+    const g = el.closest(".ui-stat-group");
+    return g && g.getAttribute("data-format") === "compact" ? "compact" : "exact";
+  }
   function format(el, value) {
     if (typeof value !== "number") return String(value);
-    const d = Number(el.getAttribute("data-decimals") || 0);
+    const dAttr = el.getAttribute("data-decimals");
+    if (groupFormat(el) === "compact") {
+      const locale = document.documentElement.lang || "ko";
+      return Armatura.format.compact(value, { locale, decimals: dAttr === null ? 1 : Number(dAttr), trim: true });
+    }
+    const d = Number(dAttr || 0);
     nf[d] = nf[d] || new Intl.NumberFormat("ko-KR", { minimumFractionDigits: d, maximumFractionDigits: d });
     return nf[d].format(value);
+  }
+  /* 마크업에 쓴 「3,012,345」를 수로 읽는다. 수가 아니면(「—」 등) null */
+  function parse(text) {
+    const n = Number(text.replace(/,/g, ""));
+    return text !== "" && Number.isFinite(n) ? n : null;
   }
 
   /* 글자 하나가 한 칸이다. animate 면 칸마다 data-pop 을 달아 튀어 오르게 한다 */
@@ -9712,12 +10050,18 @@ window.Armatura = Armatura;
 
   function set(idOrEl, value) {
     const el = Armatura.byId(idOrEl);
-    if (el) render(el, format(el, value), true);
+    if (!el) return;
+    /* 줄여 쓴 숫자는 정확한 값을 title 로 남긴다 */
+    if (groupFormat(el) === "compact" && typeof value === "number") el.setAttribute("title", new Intl.NumberFormat("ko-KR").format(value));
+    render(el, format(el, value), true);
   }
 
   /* data-ui="stat" 는 큰 숫자 요소(.ui-stat__number)에 단다. 처음 글자를 칸으로 쪼갠다(움직임 없이) */
   Armatura.register("stat", el => {
-    render(el, el.textContent.trim(), false);
+    const text = el.textContent.trim();
+    const n = groupFormat(el) === "compact" ? parse(text) : null;
+    if (n !== null) el.setAttribute("title", text);
+    render(el, n === null ? text : format(el, n), false);
   });
 
   Armatura.stat = { set };

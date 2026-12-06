@@ -49,3 +49,10 @@
 - 글자를 켜짐에 따라 바꾸지 않는다(「켜기」↔「끄기」). `aria-pressed`가 이미 뜻을 말한다.
 - 한 번 누르고 끝나는 동작에 쓰지 않는다.
 - 꺼짐을 `opacity`로 만들지 않는다. `disabled`가 `surface-sunken`과 `text-disabled`를 입힌다.
+
+## 좁은 폭·손가락 화면
+
+- 손가락 화면(`pointer: coarse`)에서 기본은 44px(`control-md`), `--sm`은 36px 이다.
+- 누르는 동안 97%(`scale-medium`)로 줄어든다. 꺼진 토글은 줄지 않고, 움직임 줄이기 설정에서도 줄지 않는다.
+- hover 바탕은 마우스가 있는 화면에만 생긴다.
+- 고대비 모드(`forced-colors: active`)에서 눌린 토글(`aria-pressed`·`aria-checked`)은 `SelectedItem` 윤곽, 꺼진 토글은 `GrayText`다.

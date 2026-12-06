@@ -53,7 +53,7 @@
   font: inherit; cursor: pointer;
   transition: background-color var(--duration-quick) var(--ease-smooth-out), color var(--duration-quick) var(--ease-smooth-out);
 }
-.ui-calendar__day:hover:not([aria-disabled="true"]) { background: var(--surface-hover); }
+@media (hover: hover) { .ui-calendar__day:hover:not([aria-disabled="true"]) { background: var(--surface-hover); } }
 .ui-calendar__day:active:not([aria-disabled="true"]) { background: var(--surface-pressed); }
 /* 세 상태를 글자로 가른다: 이번 달 고를 수 있음 text · 다른 달 고를 수 있음 text-3 · 고를 수 없음 text-disabled + 옅은 가로줄 */
 td[data-outside] > .ui-calendar__day { color: var(--text-3); }
@@ -75,7 +75,7 @@ td[data-mark="3"] > .ui-calendar__day::after { box-shadow: -6px 0 0 var(--_mark)
 
 /* 선택 */
 td[data-selected] > .ui-calendar__day { background: var(--accent); color: var(--text-on-accent); border-color: var(--accent); }
-td[data-selected] > .ui-calendar__day:hover:not([aria-disabled="true"]) { background: var(--accent-hover); }
+@media (hover: hover) { td[data-selected] > .ui-calendar__day:hover:not([aria-disabled="true"]) { background: var(--accent-hover); } }
 td[data-selected] > .ui-calendar__day:active:not([aria-disabled="true"]) { background: var(--accent-pressed); }
 
 /* 범위: 칸 바탕이 띠가 되고, 시작·끝은 속이 찬 날로 띠 끝을 막는다 */
@@ -83,7 +83,7 @@ td[data-range="middle"] { background: var(--accent-soft); }
 td[data-range="middle"]:first-child { border-radius: var(--radius-md) 0 0 var(--radius-md); }
 td[data-range="middle"]:last-child { border-radius: 0 var(--radius-md) var(--radius-md) 0; }
 td[data-range="middle"] > .ui-calendar__day { border-radius: 0; color: var(--accent-text); }
-td[data-range="middle"] > .ui-calendar__day:hover:not([aria-disabled="true"]) { background: var(--accent-soft-hover); }
+@media (hover: hover) { td[data-range="middle"] > .ui-calendar__day:hover:not([aria-disabled="true"]) { background: var(--accent-soft-hover); } }
 td[data-range="start"] { background: linear-gradient(to right, transparent 50%, var(--accent-soft) 50%); }
 td[data-range="end"] { background: linear-gradient(to left, transparent 50%, var(--accent-soft) 50%); }
 td[data-preview][data-range="start"], td[data-preview][data-range="end"] { background: linear-gradient(to right, transparent 50%, var(--accent-soft) 50%); }
@@ -103,7 +103,7 @@ td[data-preview][data-range="end"] > .ui-calendar__day { background: var(--accen
   font: inherit; cursor: pointer;
   transition: background-color var(--duration-quick) var(--ease-smooth-out);
 }
-.ui-calendar__pick:hover:not([aria-disabled="true"]) { background: var(--surface-hover); }
+@media (hover: hover) { .ui-calendar__pick:hover:not([aria-disabled="true"]) { background: var(--surface-hover); } }
 .ui-calendar__pick:active:not([aria-disabled="true"]) { background: var(--surface-pressed); }
 .ui-calendar__pick[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
 .ui-calendar__pick[aria-current="date"] { border-color: var(--accent); }

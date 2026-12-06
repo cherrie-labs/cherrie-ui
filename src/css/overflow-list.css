@@ -17,7 +17,7 @@
   border: 1px solid var(--border-strong); border-radius: var(--radius-xs); background: transparent;
   color: var(--text-2); font: var(--type-caption); font-variant-numeric: tabular-nums;
 }
-.ui-overflow .ui-overflow__more:hover { background: var(--surface-hover); border-color: var(--border-hover); color: var(--text); }
+@media (hover: hover) { .ui-overflow .ui-overflow__more:hover { background: var(--surface-hover); border-color: var(--border-hover); color: var(--text); } }
 .ui-overflow .ui-overflow__more[aria-expanded="true"] { background: var(--surface-hover); border-color: var(--border-hover); color: var(--text); }
 /* 항목이 아바타(원)면 +N 도 원이다 — 높이와 같은 폭, 모서리 끝까지 */
 .ui-overflow:has(.ui-overflow__item.ui-avatar, .ui-overflow__item .ui-avatar) .ui-overflow__more { --_s: 32px; align-self: center; width: var(--_s); height: var(--_s); min-height: 0; padding: 0; border-radius: var(--radius-full); justify-content: center; }

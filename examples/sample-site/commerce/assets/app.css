@@ -26,15 +26,31 @@
   .app-tone-dot--danger { background: var(--danger); }
   .app-tone-dot--success { background: var(--success); }
 
-  /* 좁은 화면(767px 아래): 표의 상태를 첫 칸 둘째 줄로, 주문 일시는 상대 시간만, 서랍의 주문 상품은 목록으로 */
-  .app-narrow { display: none; }
+  /* 주문 목록 도구 줄: 데이터 표 도구 줄 안의 FilterBar 가 한 줄을 다 쓴다. 좁은 폭 접기는 FilterBar 가 자기 폭(600px 미만)으로 정한다 */
+  .app-toolbar-bar { flex: 1 1 100%; min-width: 0; }
+
+  /* 주문 상세 칸(1024px 이상, 앱 틀 __detail): 머리 아래를 본문(스크롤)과 바닥 단추 줄로 나눈다.
+     상세 내용 노드는 서랍과 같은 것을 옮겨 쓰므로(shared/detail-host.js) 서랍의 본문·바닥 클래스가 그대로 붙어 온다 */
+  .app-pane:not([hidden]) { display: flex; flex-direction: column; overflow: hidden; }
+  .app-pane__slot { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  /* 칸 폭(320px)에서는 주문 상품을 표 대신 목록으로 보인다 */
+  .app-pane .app-lines { display: block; }
+  .app-pane .app-lines-table { display: none; }
+
+  /* 좁은 화면(767px 아래): 주문 일시는 상대 시간만, 서랍의 주문 상품은 목록으로 */
   .app-lines { display: none; }
   .app-line__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-8); font-variant-numeric: tabular-nums; }
   @media (max-width: 767px) {
-    .app-narrow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); margin-top: var(--space-4); }
-    .ui-table .app-wide, .app-wide-line { display: none; }
+    .app-wide-line { display: none; }
     .app-lines { display: block; }
     .app-lines-table { display: none; }
+  }
+
+  /* 오늘 현황의 주 동작: 넓은 화면은 제목 줄 오른쪽, 앱 틀 767px 이하에서는 본문 바닥의 ActionBar */
+  .app-narrow-bar { display: none; }
+  @container ui-app-shell (max-width: 767px) {
+    .app-narrow-bar { display: flex; }
+    .app-wide-actions { display: none; }
   }
 
   /* 위험 구역 줄 */

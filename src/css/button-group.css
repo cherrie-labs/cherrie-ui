@@ -9,13 +9,16 @@
 .ui-button-group > :last-child, .ui-button-group > :last-child > .ui-btn {
   border-start-end-radius: var(--radius-md); border-end-end-radius: var(--radius-md);
 }
-.ui-button-group .ui-btn:hover, .ui-button-group .ui-btn:focus-visible { position: relative; z-index: 1; }
+.ui-button-group .ui-btn:focus-visible { position: relative; z-index: 1; }
+@media (hover: hover) {
+  .ui-button-group .ui-btn:hover { position: relative; z-index: 1; }
+}
 .ui-button-group .ui-btn--secondary:disabled { border-color: var(--border); }
-/* 주 단추끼리는 테두리가 없어, 이음매에 한 단계 진한 선을 둔다 */
+/* 주 단추끼리는 테두리가 없어, 이음매에 눌림 색(한 단계 진한 선)을 둔다 */
 .ui-button-group > .ui-btn--primary + .ui-btn--primary,
 .ui-button-group > .ui-btn--primary + .ui-menu-anchor > .ui-btn--primary { border-inline-start-color: var(--accent-pressed); }
 .ui-button-group > .ui-btn--danger + .ui-btn--danger,
-.ui-button-group > .ui-btn--danger + .ui-menu-anchor > .ui-btn--danger { border-inline-start-color: var(--danger-text); }
+.ui-button-group > .ui-btn--danger + .ui-menu-anchor > .ui-btn--danger { border-inline-start-color: var(--danger-pressed); }
 .ui-button-group--vertical { flex-direction: column; }
 .ui-button-group--vertical > * + * { margin-inline-start: 0; margin-top: -1px; }
 .ui-button-group--vertical > .ui-btn, .ui-button-group--vertical > .ui-menu-anchor > .ui-btn { width: 100%; }

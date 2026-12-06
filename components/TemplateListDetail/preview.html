@@ -2,7 +2,8 @@
 <!doctype html>
 <html lang="ko"><head>
 <script src="../standalone.js"></script><meta charset="utf-8"><title>TemplateListDetail — preview</title><meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
   .pv-device { height: calc(100vh - 2 * var(--space-16)); min-height: 480px; border: 1px solid var(--border-strong); border-radius: var(--radius-lg); overflow: hidden; }
@@ -73,12 +74,12 @@
             </div>
           </div>
           <div class="ui-table-wrap ui-table-wrap--scroll" style="--_max:440px">
-            <table class="ui-table">
+            <table class="ui-table ui-table--compact">
               <caption class="ui-sr-only">주문 목록</caption>
               <thead>
                 <tr>
                   <th scope="col" data-col="no" data-type="text" aria-sort="none">주문</th>
-                  <th scope="col" data-col="status" data-type="text" aria-sort="none">상태</th>
+                  <th scope="col" data-col="status" data-type="text" aria-sort="none" data-narrow="end">상태</th>
                   <th scope="col" class="ui-table__num" data-col="amount" data-type="number" aria-sort="none">금액</th>
                   <th scope="col" data-col="at" data-type="date" aria-sort="descending" data-collapse>주문 일시</th>
                 </tr>

@@ -15,7 +15,7 @@
 
 | 파일 | 화면 | 쓰는 컴포넌트 |
 | --- | --- | --- |
-| `index.html` | 긴 한 쪽. 첫 화면(제목·설명·주요 단추·대기 명단 모형과 호출 문자), 쓰는 순서 3단계(단계를 넘기면 그 단계의 화면 모형이 바뀐다), 기능 셋(예약 문자 기록, 문구 편집, 오지 않은 손님 표)과 가게 사진 자리, 요금(월간·연간, 추천 요금제), 기능 비교 표, 자주 묻는 질문, 도입 문의 폼, 바닥글 | Banner, TopNav, MobileNav(전체 화면 메뉴), Container, Grid, Stack, Cluster, Heading, Text, Button, Card, List, Badge, Avatar, EmptyState, Stepper, FormLayout, TextField, Select, SegmentedControl, Tag, Timeline, Table, AspectRatio, Section, Accordion, MetadataList, Checkbox, Alert, Spinner, Link, Divider |
+| `index.html` | 긴 한 쪽. 첫 화면(제목(`ui-heading--display-lg`, 600px 미만에서 display 크기)·설명·주요 단추·대기 명단 모형과 호출 문자), 쓰는 순서 3단계(단계를 넘기면 그 단계의 화면 모형이 바뀐다. 설명 문장은 모형의 위치를 말하지 않는다), 기능 셋(예약 문자 기록, 문구 편집, 오지 않은 손님 표)과 가게 사진 자리, 요금(월간·연간, 추천 요금제), 기능 비교 표, 자주 묻는 질문, 도입 문의 폼, 바닥글 | Banner, TopNav, MobileNav(전체 화면 메뉴), Container, Grid, Stack, Cluster, Heading, Text, Button, Card, List, Badge, Avatar, EmptyState, Stepper, FormLayout, TextField, Select, SegmentedControl, Tag, Timeline, Table, AspectRatio, Section, Accordion, MetadataList, Checkbox, Alert, Spinner, Link, Divider |
 | `signup.html` | 단계형 가입. 가게 정보(담당자 휴대폰 포함) → 번호 인증(문자 6자리, 남은 시간, 다시 받기) → 요금제(월간·연간, 카드 고르기) → 약관 동의(모두 동의) → 끝난 화면. 단계마다 그 단계의 칸만 검사한다 | Banner, TopNav, Container, Heading, Stepper, FormLayout(오류 요약), TextField, OtpInput(오류·만료·다시 받기), Select, SegmentedControl, SelectableCard, Badge, Checkbox(일부 선택), Divider, Alert, Spinner, MetadataList, Button |
 
 제품 화면 모형은 `inert`를 단 판 안에 있다. 키보드와 화면 낭독기는 모형 속 입력 칸을 지나치고, 판 아래 설명(`figcaption`)이 모형이 무엇인지 말한다.
@@ -30,7 +30,7 @@
 | `assets/app.js` | 두 쪽이 함께 쓰는 조각: 시나리오, 요금 계산(연간은 두 달 치를 뺀다), 폼 검사(TemplateForm 견본의 흐름), 보내는 중 단추, 가짜 요청, 공용 사진 넣기 |
 | `assets/index.js`, `assets/signup.js` | 쪽마다 화면을 채우고 동작을 잇는다 |
 
-사진: `../shared/images.js`(전역 `SampleImages`)가 생기면 `index.html` 아래쪽 주석 자리에 `<script src="../shared/images.js"></script>`를 넣는다. 그 전에는 가게 사진 두 곳이 AspectRatio 빈 자리로, 근무 직원 아바타가 머리글자로 보인다. 파일이 있으면 `places`의 0·1번이 기능 소개 위(21:9)와 도입 문의 옆(4:3)에, `people`의 0번이 첫 화면 모형의 첫째 직원 아바타에 들어간다. 둘째 직원은 늘 머리글자다. 없는 스크립트를 미리 부르면 콘솔 오류가 나서 태그를 빼 두었다.
+사진: `../shared/images.js`(전역 `SampleImages`)가 생기면 `index.html` 아래쪽 주석 자리에 `<script src="../shared/images.js"></script>`를 넣는다. 그 전에는 가게 사진 두 곳이 AspectRatio 빈 자리로, 근무 직원 아바타가 머리글자로 보인다. 파일이 있으면 `places`의 0·1번이 기능 소개 위(21:9)와 도입 문의 옆(4:3)에, `people`은 2026-12-06부터 비어 있어 직원 아바타는 둘 다 머리글자다. 없는 스크립트를 미리 부르면 콘솔 오류가 나서 태그를 빼 두었다.
 
 ## 주소로 여는 상태
 

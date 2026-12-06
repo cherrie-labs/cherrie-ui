@@ -4,9 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>거래 내역 — 살림 가계부</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../../../tokens.css">
 <link rel="stylesheet" href="../../../components/bundle.css">
+<link rel="stylesheet" href="../shared/tab-bar.css">
 <link rel="stylesheet" href="assets/app.css">
 </head>
 <body class="ui-root">
@@ -22,7 +24,7 @@
             <h2 class="ui-heading ui-heading--1">거래 내역</h2>
             <div class="ui-heading-row__actions"><button type="button" class="ui-btn ui-btn--primary" id="open-add"><i class="ui-icon" data-icon="plus"></i>거래 추가</button></div>
           </div>
-          <p class="ui-heading__desc">행을 누르면 오른쪽에서 분류와 메모를 고치고 한 거래를 여러 분류로 나눕니다. 왼쪽 상자로 여러 건을 골라 분류를 한꺼번에 바꿉니다.</p>
+          <p class="ui-heading__desc">거래를 고르면 분류와 메모를 고치고 한 거래를 여러 분류로 나눕니다. 여러 건을 골라 분류를 한꺼번에 바꿀 수도 있습니다.</p>
         </div>
         <div id="view">
           <div class="ui-stack ui-stack--16" aria-hidden="true">
@@ -170,6 +172,7 @@
 </dialog>
 
 <script src="../shared/sample-link.js"></script>
+<script src="../shared/tab-bar.js"></script>
 <script src="assets/shell.js"></script>
 <script src="../../../components/bundle.js"></script>
 <script src="../shared/lib/faker-ko-10.6.0.min.js"></script>
@@ -301,6 +304,8 @@ App.boot((data, view, m) => {
     document.getElementById("split-desc").textContent = can ? `한 번에 결제한 돈을 여러 분류로 나눕니다. 나눈 금액의 합은 ${App.won(-t.flow)}이어야 합니다.` : `나간 지출만 나눌 수 있습니다. 이 거래는 ${App.flowWord(t)}입니다.`;
     setSplit(!!t.splits, t);
     if (!document.getElementById("edit").open) Armatura.drawer.open("edit");
+    /* 서랍이 열린 동안 고친 거래의 행을 표시한다. 닫으면 아래 close 처리가 지운다 */
+    Armatura.datatable.setCurrent(table, t.id);
   }
   function setSplit(on, t) {
     splitOn = on;
@@ -337,6 +342,7 @@ App.boot((data, view, m) => {
     return left;
   }
   table.addEventListener("ui-datatable:open", e => { openEdit(e.detail.key); });
+  document.getElementById("edit").addEventListener("close", () => { Armatura.datatable.setCurrent(table, null); });
   document.getElementById("split-toggle").addEventListener("click", () => { const t = byId(current); if (t) setSplit(!splitOn, Object.assign({}, t, splitOn ? { splits: null } : {})); });
   document.getElementById("split-add").addEventListener("click", () => { splitRows = 3; layoutSplit(); document.getElementById("sp2-cat").focus(); });
   document.getElementById("split-remove").addEventListener("click", () => { splitRows = 2; Armatura.numberInput.setValue("sp2-root", 0); layoutSplit(); document.getElementById("split-add").focus(); });

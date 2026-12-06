@@ -31,6 +31,12 @@
 - `ui-top-nav--full`은 `content-max` 제한을 푼다.
 - `ui-top-nav`가 있는 문서는 `html`에 `scroll-padding-top: var(--bar)`가 걸려, 주소의 `#앵커`로 이동한 제목이 위에 붙은 막대 밑에 가리지 않는다.
 
+## 좁은 폭
+
+- 기준은 `ui-top-nav` 상자의 폭이다(`@container ui-top-nav`). 767px 이하(390px 휴대폰 포함)에서 링크 줄이 숨고, 메뉴 단추(`__toggle`, 40px)가 이름 앞에 나온다. 좌우 여백은 24px에서 16px로 줄고 항목 사이 간격은 12px이 된다.
+- 메뉴 단추는 `MobileNav`의 전체 화면 메뉴를 연다. 현재 쪽 표시는 그 메뉴 안에서 `accent-soft` 바탕 + `accent-text`로 바뀐다.
+- 링크의 hover 바탕은 마우스가 있는 화면(`@media (hover: hover)`)에서만 칠한다. 손가락 화면에서는 누르는 동안의 `surface-pressed`만 보인다.
+
 ## 행동
 
 - `data-ui="top-nav"`가 스크롤 상자(`data-scroll-target="id"`, 없으면 가장 가까운 스크롤 상자, 없으면 창)를 보고 `data-scrolled`를 건다. 그림자는 이 속성에 따라 `duration-fast`로 나타난다.

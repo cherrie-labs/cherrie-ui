@@ -21,7 +21,7 @@ Armatura 컴포넌트를 분야가 다른 아홉 사이트에 붙여 본 정적 
 | `landing/` | 모아 | 랜딩 페이지 | 첫 화면, 가격표, 자주 묻는 질문, 문의 폼, 단계형 가입 |
 | `docs/` | 잇다 문서 | 개발 문서 | 문서 트리, 코드 탭, API 표, 검색 창, 옛 버전 띠 |
 | `workspace/` | 한마당 | 협업 도구 | 이슈 목록과 보드, 이슈 서랍, 달력, 팀원 관리 |
-| `store/` | 소담 공방 상점 | 쇼핑몰 | 상품 격자와 상세, 옵션, 장바구니, 단계형 주문 |
+| `store/` | 소담 공방 상점 | 쇼핑몰 | 상품 격자와 상세, 옵션, 장바구니, 단계형 주문. 열 샘플 가운데 이곳만 소비자 화면 프리셋(`<html data-preset="consumer">`, 주 단추가 체리)을 쓴다 |
 | `community/` | 마실 | 커뮤니티 | 게시판 목록, 댓글과 답글, 글쓰기, 프로필 |
 | `booking/` | 자리 | 예약 | 날짜·시간대 고르기, 남은 자리, 단계형 예약과 취소 |
 | `finance/` | 살림 | 가계부 | 큰 숫자, 차트, 거래 표, 예산 사용률 |
@@ -31,6 +31,9 @@ Armatura 컴포넌트를 분야가 다른 아홉 사이트에 붙여 본 정적 
 ## 함께 쓰는 것
 
 - `shared/lib/faker-ko-10.6.0.min.js`: 목업 데이터 라이브러리 faker의 한국어판(MIT). 사이트마다 씨앗값과 기준 시각(2026-12-04 14:00 KST)을 고정해 열 때마다 같은 화면이 나온다. 다시 묶는 법은 `commerce/README.md` 「데이터」.
+- `shared/images.js`: 사진 주소 목록(전역 `SampleImages`). 상품·표지·장소 사진은 picsum.photos 번호로 고정한다. 인물 사진(`people`)은 비워 두어 아바타는 머리글자가 기본이다.
+- `shared/tab-bar.js`·`shared/tab-bar.css`: 앱 틀 샘플(commerce·finance·workspace)의 767px 이하 아래 탭 막대(MobileNav). 상단 막대의 메뉴 단추를 숨기고 앱 틀 높이를 막대만큼 줄인다.
+- `shared/detail-host.js`: 목록 화면의 상세를 1024px 이상에서는 앱 틀 상세 칸(비모달, ↑↓로 행을 옮기면 따라 바뀜)에, 그보다 좁으면 서랍에 연다. commerce `orders.html`과 workspace `issues.html`이 쓴다.
 - `portal.css`: 포털 쪽 배치.
 
 ## 캡처 검사

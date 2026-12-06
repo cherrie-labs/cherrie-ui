@@ -16,7 +16,7 @@ body.ui-root { margin: 0; }
 .ui-root [hidden]:not([hidden="until-found"]), [class*="ui-"][hidden]:not([hidden="until-found"]) { display: none !important; }
 
 /* 전각 낫표(「」)·괄호가 가진 반 칸 여백을 줄인다. 줄 첫머리는 늘 덜어 내고(trim-start), 제목·라벨·값처럼
-   한 줄로 읽히는 글은 앞뒤와 낫표 안쪽까지 반각으로 둔다(halt). 지원하지 않는 브라우저와 halt 가 없는 글꼴(기본 IBM Plex Sans KR)에서는 그대로이니, 줄 첫머리·제목 첫 글자에 낫표를 두지 않는다 */
+   한 줄로 읽히는 글은 앞뒤와 낫표 안쪽까지 반각으로 둔다(halt). 지원하지 않는 브라우저와 halt 가 없는 글꼴에서는 그대로이니, 줄 첫머리·제목 첫 글자에 낫표를 두지 않는다 */
 .ui-root { text-spacing-trim: trim-start; }
 .ui-root :is(.ui-heading, .ui-section__title, .ui-empty__title, .ui-metadata__value, .ui-field__label, .ui-alert__title, .ui-card__title) {
   text-spacing-trim: trim-both; font-feature-settings: "halt";
@@ -56,6 +56,29 @@ body.ui-root { margin: 0; }
 /* 터치 기기에서 16px 보다 작은 입력 칸은 iOS 가 포커스 때 화면을 확대한다 */
 @media (hover: none) and (pointer: coarse) {
   .ui-root :is(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea) { font-size: max(16px, 1em); }
+}
+
+/* 고대비 모드(Windows 대비 테마 등) — 브라우저가 색을 시스템 색으로 바꾸면 바탕색으로만 그린 차이가 사라진다.
+   포커스는 Highlight 윤곽으로, 선택 상태는 SelectedItem 윤곽으로 다시 그려 바탕 없이도 읽히게 한다 */
+@media (forced-colors: active) {
+  /* 선택 상태: 고른 탭·목록 항목·지금 쪽·눌린 토글·고른 세그먼트 칸 */
+  [class*="ui-"]:is([aria-selected="true"], [aria-current="page"], [aria-pressed="true"], [aria-checked="true"]),
+  .ui-segmented__item:has(input:checked) { outline: 2px solid SelectedItem; outline-offset: -2px; }
+  /* 포커스: 선택 윤곽보다 뒤에 둬 초점이 온 칸은 Highlight 로 그린다 */
+  [class*="ui-"]:focus-visible,
+  [class*="ui-"]:has(input:focus-visible),
+  :is(.ui-check, .ui-radio, .ui-switch) input:focus-visible + * { outline-color: Highlight; }
+  /* 체크박스·라디오·스위치 표식: 테두리는 CanvasText, 켜진 표식은 Highlight 면에 HighlightText 표시.
+     켜진 표식만 forced-color-adjust: none 으로 시스템 색을 직접 칠한다(브랜드 색은 쓰지 않는다) */
+  .ui-check__box, .ui-radio__dot, .ui-switch__track { border-color: CanvasText; }
+  .ui-check input:is(:checked, :indeterminate) + .ui-check__box,
+  .ui-radio input:checked + .ui-radio__dot,
+  .ui-switch input:checked + .ui-switch__track { forced-color-adjust: none; background: Highlight; border-color: Highlight; color: HighlightText; }
+  .ui-radio__dot::after, .ui-switch__track::after { forced-color-adjust: none; background: CanvasText; }
+  .ui-radio input:checked + .ui-radio__dot::after, .ui-switch input:checked + .ui-switch__track::after { background: HighlightText; }
+  /* 꺼진 조작 요소는 GrayText 로 흐린다(바탕 회색이 사라지므로) */
+  :is(.ui-btn, .ui-input, .ui-select, .ui-toggle-button):is(:disabled, [aria-disabled="true"]),
+  :is(.ui-check, .ui-radio, .ui-switch) input:disabled + * { color: GrayText; border-color: GrayText; }
 }
 
 /* 모달 층 — <dialog> 를 화면 전체를 덮는 막으로 쓴다. 브라우저 기본 상자 모양을 걷어 내고, 막 색은 각 컴포넌트가 칠한다 */

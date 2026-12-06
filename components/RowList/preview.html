@@ -1,4 +1,4 @@
-<!-- @dsCard group="Data" height=640 -->
+<!-- @dsCard group="Data" height=1240 -->
 <!doctype html>
 <html lang="ko">
 <head>
@@ -6,11 +6,15 @@
 <title>RowList — preview</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
   .pv-box { max-width: 560px; }
   .pv-result { margin: var(--space-12) 0 0; font: 400 13px/20px var(--font-sans); color: var(--text-3); }
+  /* 390px 휴대폰 화면 폭을 흉내 내는 틀. 접기([data-collapse])는 화면 폭(480px 이하) 기준이라 이 틀에서는 일어나지 않는다 */
+  .pv-phone { width: 390px; max-width: 100%; margin-top: var(--space-32); padding: var(--space-16); border: 1px dashed var(--border-strong); border-radius: var(--radius-lg); box-sizing: border-box; }
+  .pv-cap { margin: 0 0 var(--space-12); font: 500 12px/16px var(--font-sans); color: var(--text-3); }
 </style>
 </head>
 <body class="ui-root">
@@ -20,6 +24,13 @@
     <ul class="ui-row-list__rows" id="pv-rows"></ul>
   </div>
   <p class="pv-result" id="pv-out" role="status">행을 누르면 상세가 열린다. PR 번호는 행보다 먼저 받는다.</p>
+</div>
+<div class="pv-phone">
+  <p class="pv-cap">390px 틀 — 열은 그대로 한 줄이고, 제목은 두 줄까지 꺾인다</p>
+  <div class="ui-row-list" style="--_cols: 28px minmax(0, 1fr) max-content max-content max-content">
+    <p class="ui-row-list__head">할 일 11개 · 완료 9</p>
+    <ul class="ui-row-list__rows" id="pv-rows-n"></ul>
+  </div>
 </div>
 <script>
 (() => {
@@ -53,6 +64,7 @@
       '<span class="ui-row-list__cell"><span class="ui-row-list__kind" style="' + r.k[1] + '">' + r.k[0] + '</span></span>' + end +
       '<span class="ui-row-list__cell ui-row-list__more"' + (r.pr && r.pr.length > 1 ? ' title="PR ' + r.pr.slice(1).map(n => "#" + n).join(" ") + '">+' + (r.pr.length - 1) : '>') + '</span></li>';
   }).join("");
+  document.getElementById("pv-rows-n").innerHTML = document.getElementById("pv-rows").innerHTML.replace(/ tabindex="0"/g, ' tabindex="-1"');
   document.getElementById("pv-rl").addEventListener("ui-row-list:open", e => {
     document.querySelectorAll(".ui-row-list__row[aria-selected]").forEach(r => { r.removeAttribute("aria-selected"); });
     e.detail.row.setAttribute("aria-selected", "true");

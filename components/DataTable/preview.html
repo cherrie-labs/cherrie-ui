@@ -1,4 +1,4 @@
-<!-- @dsCard group="Data" height=760 -->
+<!-- @dsCard group="Data" height=1400 -->
 <!doctype html>
 <html lang="ko">
 <head>
@@ -6,14 +6,17 @@
 <meta charset="utf-8">
 <title>DataTable — preview</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-stack { display: grid; gap: var(--space-48); }
-  .pv-set { display: grid; gap: var(--space-12); }
+  .pv-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-48); }
+  .pv-set { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-12); }
   .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); }
   .pv-out { margin: 0; padding: var(--space-8) var(--space-12); border-radius: var(--radius-md); background: var(--surface-sunken); font: 400 12px/18px var(--font-mono); color: var(--text-2); min-height: 34px; overflow-wrap: anywhere; }
   .pv-title { margin: 0; font: 600 17px/24px var(--font-sans); color: var(--text); }
+  /* 390px 휴대폰 화면 폭을 흉내 내는 틀. 표는 자기 폭(600px 미만)으로 쌓기 모양을 고른다 */
+  .pv-narrow { width: 390px; max-width: 100%; padding: var(--space-16); border: 1px dashed var(--border-strong); border-radius: var(--radius-lg); box-sizing: border-box; }
 </style>
 </head>
 <body class="ui-root">
@@ -163,6 +166,48 @@
   <p class="pv-out" id="dt-out-s" role="log" aria-label="서버 요청 기록">요청이 여기에 찍힙니다.</p>
 </section>
 
+<!-- 3. 좁은 폭 -->
+<section class="pv-set" aria-labelledby="pv-t3">
+  <h2 class="pv-title" id="pv-t3">390px 틀 — 행을 목록 모양으로 쌓는다</h2>
+  <span class="pv-cap">1행은 이름(title)과 상태(end), 2행은 역할 · 마지막 접속(meta)입니다. 행에 초점을 두고 ↑↓ Home End로 옮기고, Enter로 엽니다. 한 번 열면 ↑↓이 연 행을 따라 바꿉니다.</span>
+  <div class="pv-narrow">
+    <div class="ui-datatable" id="dt-narrow" data-ui="datatable" data-size="6" data-row-open>
+      <div class="ui-datatable__head">
+        <div class="ui-datatable__toolbar">
+          <div class="ui-input-wrap ui-datatable__search">
+            <i class="ui-icon" data-icon="magnifying-glass"></i>
+            <input class="ui-input ui-input--sm" type="search" data-dt="search" placeholder="이름·이메일로 찾기" aria-label="팀원 검색(좁은 폭)">
+          </div>
+          <div class="ui-datatable__tools">
+            <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm"><i class="ui-icon" data-icon="export"></i>내보내기</button>
+          </div>
+        </div>
+      </div>
+      <div class="ui-table-wrap">
+        <table class="ui-table">
+          <caption class="ui-sr-only">팀원 목록(좁은 폭)</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-col="name" data-type="text" aria-sort="none">이름</th>
+              <th scope="col" data-col="role" data-type="text">역할</th>
+              <th scope="col" data-col="status" data-type="text" data-narrow="end">상태</th>
+              <th scope="col" data-col="seen" data-type="date">마지막 접속</th>
+              <th scope="col" class="ui-table__num" data-col="projects" data-type="number" data-narrow="hide">프로젝트</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="ui-datatable__foot">
+        <span class="ui-datatable__range" data-dt="range"></span>
+        <nav class="ui-pagination" data-dt="pagination" aria-label="쪽 넘김"></nav>
+      </div>
+      <div class="ui-sr-only" role="status" aria-live="polite" data-dt="live"></div>
+    </div>
+    <p class="pv-out" id="dt-out-n" role="log" aria-label="좁은 폭 이벤트 기록">연 행이 여기에 찍힙니다.</p>
+  </div>
+</section>
+
 </div>
 <script>
 (() => {
@@ -196,6 +241,9 @@
   }
   function serverRow(p) {
     return `<tr data-key="${p.key}"><td class="ui-table__select">${check(p.name)}</td><td data-col="name"><span class="ui-table__primary">${p.name}</span><span class="ui-table__sub">${p.email}</span></td><td data-col="role"><span class="ui-tag">${p.role}</span></td><td class="ui-table__num" data-col="projects">${p.projects}</td></tr>`;
+  }
+  function narrowRow(p) {
+    return `<tr data-key="${p.key}"><td data-col="name" data-value="${p.name}"><span class="ui-table__primary">${p.name}</span><span class="ui-table__sub">${p.email}</span></td><td data-col="role" data-value="${p.role}">${p.role}</td><td data-col="status" data-value="${p.status}"><span class="ui-badge ui-badge--${BADGE[p.status]}"><span class="ui-badge__dot"></span>${p.status}</span></td><td data-col="seen" data-value="${p.ts}">${when(p.ts)}</td><td class="ui-table__num" data-col="projects" data-value="${p.projects}">${p.projects}</td></tr>`;
   }
   function log(id, text) { document.getElementById(id).textContent = text; }
 
@@ -252,6 +300,14 @@
     server.addEventListener("ui-datatable:search", e => { q.q = e.detail.q; q.page = 1; fetchRows(); });
     server.addEventListener("ui-datatable:page", e => { q.page = e.detail.page; q.size = e.detail.size; fetchRows(); });
     fetchRows();
+
+    /* 좁은 폭: 연 행을 setCurrent 로 표시한다. 표시가 있는 동안 ↑↓ 이 연 행을 따라 바꾼다 */
+    const narrow = document.getElementById("dt-narrow");
+    Armatura.datatable.setRows(narrow, all.map(narrowRow).join(""));
+    narrow.addEventListener("ui-datatable:open", e => {
+      Armatura.datatable.setCurrent(narrow, e.detail.key);
+      log("dt-out-n", `연 행: ${e.detail.key}`);
+    });
   }
   if (window.Armatura) start(); else window.addEventListener("load", start);
 })();

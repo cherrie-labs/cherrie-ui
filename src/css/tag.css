@@ -6,15 +6,21 @@
   color: var(--text-2); font: var(--type-caption); white-space: nowrap;
 }
 .ui-tag__remove { display: grid; place-items: center; width: 16px; height: 16px; margin-right: -4px; padding: 0; border: 0; border-radius: var(--radius-xs); background: transparent; color: var(--text-3); cursor: pointer; }
-.ui-tag__remove:hover { background: var(--surface-hover); color: var(--text); }
+@media (hover: hover) {
+  .ui-tag__remove:hover { background: var(--surface-hover); color: var(--text); }
+}
 .ui-tag__remove svg { width: 12px; height: 12px; }
-.ui-tag--filter { height: var(--control-sm); padding: 0 var(--space-12); border-radius: var(--radius-md); border-color: var(--border-strong); background: var(--surface); color: var(--text-2); font-size: var(--type-body-sm-size); font-weight: 400; cursor: pointer; transition: background-color var(--duration-quick) var(--ease-smooth-out), color var(--duration-quick) var(--ease-smooth-out); }
-.ui-tag--filter:hover { background: var(--surface-hover); color: var(--text); }
+.ui-tag--filter { height: var(--control-sm); padding: 0 var(--space-12); border-radius: var(--radius-md); border-color: var(--border-strong); background: var(--surface); color: var(--text-2); font-size: var(--type-body-sm-size); font-weight: 400; cursor: pointer; transition: background-color var(--duration-quick) var(--ease-smooth-out), color var(--duration-quick) var(--ease-smooth-out), scale var(--duration-quick) var(--ease-smooth-out); }
+@media (hover: hover) {
+  .ui-tag--filter:hover { background: var(--surface-hover); color: var(--text); }
+}
 .ui-tag--filter[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-text); font-weight: 500; }
 /* 칩 묶음은 촘촘하게 — 한 벌의 선택지로 읽힌다 */
 .ui-tag-group:has(> .ui-tag--filter) { gap: var(--space-4); }
-.ui-tag--filter:active { translate: 0 1px; }
+/* 눌림: 단추와 같은 scale-medium(97%). 움직임 줄이기에서는 토큰이 1이 된다 */
+.ui-tag--filter:not(:disabled):active { scale: var(--scale-medium); }
 .ui-tag--filter:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-.ui-tag__n { font-family: var(--font-mono); font-weight: 500; color: var(--text-3); font-variant-numeric: tabular-nums; }
+/* 개수는 숫자라 본문 글꼴에 고정 폭 숫자로 쓴다(mono 는 식별자·코드에만) */
+.ui-tag__n { font-weight: 500; color: var(--text-3); font-variant-numeric: tabular-nums; }
 .ui-tag--filter[aria-pressed="true"] .ui-tag__n { color: inherit; }
 .ui-tag-group { display: flex; flex-wrap: wrap; gap: var(--space-8); }

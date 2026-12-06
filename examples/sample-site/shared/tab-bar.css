@@ -1,0 +1,16 @@
+/* 앱 틀 샘플의 휴대폰 아래 탭 막대(tab-bar.js). 제품 층에 둔다. 값은 토큰에서만 가져온다.
+   767px 이하: 상단 막대의 메뉴 단추를 숨기고, 앱 틀 높이를 탭 막대(bar 56px + 위 선 1px + 안전 영역)만큼 줄인다.
+   탭 막대는 앱 틀 바로 아래 흐름에 놓여 본문 스크롤 상자와 겹치지 않는다.
+   768px 이상: 탭 막대를 숨기고 사이드바(또는 아이콘 막대)가 같은 화면들을 보인다. */
+@layer armatura, product;
+
+@layer product {
+  @media (min-width: 768px) {
+    .app-tab-bar { display: none; }
+  }
+  @media (max-width: 767.98px) {
+    /* 사이트 app.css 의 「.ui-app-shell { height: 100dvh }」보다 구체적으로 써서 이긴다 */
+    .ui-root > .ui-app-shell { height: calc(100dvh - var(--bar) - 1px - env(safe-area-inset-bottom, 0px)); }
+    .ui-app-shell__menu { display: none; }
+  }
+}

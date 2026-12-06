@@ -29,8 +29,10 @@
   /* 긴 이름은 일곱 글자 남짓에서 말줄임하고 title 로 전체를 준다. 담당자 칸이 가장 긴 이름만큼 넓어져 표를 밀지 않게 한다 */
   .app-who__name { min-width: 0; max-width: calc(var(--control-lg) * 2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-  /* 이슈 목록·보드 위 거르기 줄 */
-  .app-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(calc(var(--control-lg) * 5), 1fr)); gap: var(--space-16); align-items: end; }
+  /* 이슈 목록·보드 위 거르기 줄(FilterBar). 바가 600px 보다 좁으면 상태·라벨·담당자가 「필터 N」 시트로 접혀
+     390px 첫 줄에 「필터 N」과 보기 고르기만 남는다. 라벨·담당자 칸은 넓은 줄에서 폭을 정해 둔다 */
+  .app-issue-filters__pick .ui-multi-select { width: calc(var(--space-64) * 2.5); }
+  .ui-filter-bar__sheet .app-issue-filters__pick .ui-multi-select { width: 100%; }
 
   /* 보드: 상태별 열을 가로로 놓는다. 좁은 폭에서는 ScrollArea 가 가로로 스크롤한다. */
   /* 보드: 상태별 열을 가로로 놓는다. 좁은 폭에서는 ScrollArea 가 가로로 스크롤한다.
@@ -56,6 +58,11 @@
   .app-btn-danger-text { color: var(--danger-text); }
   .app-btn-danger-text:hover { color: var(--danger-text); background: var(--danger-soft); }
   .ui-drawer__foot > .app-foot-start { margin-inline-end: auto; }
+
+  /* 이슈 상세 칸(1024px 이상, 앱 틀 __detail 480px): 머리 아래를 본문(스크롤)과 바닥 단추 줄로 나눈다.
+     상세 내용 노드는 서랍과 같은 것을 옮겨 쓰므로(shared/detail-host.js) 서랍의 본문·바닥 클래스가 그대로 붙어 온다 */
+  .app-pane:not([hidden]) { display: flex; flex-direction: column; overflow: hidden; }
+  .app-pane__slot { flex: 1; min-height: 0; display: flex; flex-direction: column; }
   .app-comment { display: grid; grid-template-columns: auto 1fr; gap: var(--space-4) var(--space-12); }
   .app-comment__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-8); }
   .app-comments { display: grid; gap: var(--space-16); list-style: none; margin: 0; padding: 0; }

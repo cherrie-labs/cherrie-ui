@@ -42,6 +42,12 @@ class PickTest(unittest.TestCase):
         _, _, js = self.pick("TemplateError")
         self.assertIn("/* ── toast.js ── */", js)
 
+    def test_context_selector_is_not_ownership(self):
+        # chat.css 의 `.ui-chat__actions .ui-btn` 처럼 다른 부품 안에서 단추를 꾸미는 규칙은 Button 의 의존이 아니다.
+        # 고치기 전에는 Button 의 css 가 27개 파일이었다. spinner.css 는 미리보기의 불러오는 단추(.ui-spinner)가 쓴다.
+        css = set(bd.manifest()["Button"]["css"])
+        self.assertEqual(css - set(bd.ALWAYS_CSS), {"button.css", "spinner.css"})
+
     def test_every_used_class_and_api_has_its_definition(self):
         cidx, aidx = bd.css_index(), bd.api_index()
         man = bd.manifest()

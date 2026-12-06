@@ -8,6 +8,8 @@
   border-radius: var(--radius-sm); cursor: pointer;
   font: 400 var(--type-label-size)/var(--type-label-line) var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text);
 }
-.ui-time-input__option:hover { background: var(--surface-hover); }
+@media (hover: hover) {
+  .ui-time-input__option:hover { background: var(--surface-hover); }
+}
 .ui-time-input__option[aria-selected="true"] { background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
 .ui-time-input__option[data-active] { outline: 2px solid var(--focus-ring); outline-offset: -2px; }

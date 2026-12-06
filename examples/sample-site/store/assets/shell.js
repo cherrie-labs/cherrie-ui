@@ -11,7 +11,8 @@
     { href: "index.html?cat=deco", label: "화병과 소품", on: page === "index" && cat === "deco" }
   ];
   function cartLink(extra) {
-    return `<a class="ui-btn ui-btn--ghost${extra || ""}" href="cart.html" data-cart-link${page === "cart" ? ' aria-current="page"' : ""}><span aria-hidden="true">장바구니</span><span data-cart-slot></span></a>`;
+    /* 장바구니: 아이콘과 개수 배지(ui-badge--count). 이름은 aria-label 이 말하고, app.js 가 개수를 넣으며 「장바구니, 상품 N개」로 바꾼다 */
+    return `<a class="ui-btn ui-btn--ghost${extra || ""}" href="cart.html" data-cart-link aria-label="장바구니"${page === "cart" ? ' aria-current="page"' : ""}><i class="ui-icon" data-icon="shopping-bag"${page === "cart" ? ' data-weight="fill"' : ""}></i><span data-cart-slot></span></a>`;
   }
 
   document.querySelector('[data-shell="top"]').innerHTML =

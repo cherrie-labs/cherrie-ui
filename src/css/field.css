@@ -14,12 +14,15 @@
 .ui-input, .ui-select {
   width: 100%; height: var(--control-md); padding: 0 var(--space-12);
   background: var(--surface); color: var(--text);
-  border: 1px solid var(--border-strong); border-radius: var(--radius-md);
+  /* 테두리는 바탕과 3:1 이상인 control-border 다(WCAG 1.4.11). border-strong 은 카드·구분선용이라 입력 칸에 쓰지 않는다 */
+  border: 1px solid var(--control-border); border-radius: var(--radius-md);
   font: 400 var(--type-title-size)/var(--type-title-line) var(--font-sans);
   transition: border-color var(--duration-quick) var(--ease-smooth-out);
 }
 .ui-input::placeholder { color: var(--text-3); }
-.ui-input:hover, .ui-select:hover { border-color: var(--border-hover); }
+@media (hover: hover) {
+  .ui-input:hover, .ui-select:hover { border-color: var(--border-hover); }
+}
 .ui-input:focus-visible, .ui-select:focus-visible { border-color: var(--accent); }
 textarea.ui-input { height: auto; min-height: 96px; padding: var(--space-8) var(--space-12); resize: vertical; }
 .ui-input[aria-invalid="true"], .ui-select[aria-invalid="true"] { border-color: var(--danger); }

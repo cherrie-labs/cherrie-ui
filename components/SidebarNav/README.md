@@ -36,6 +36,13 @@
 - 서비스 이름 자리는 글자만 둔다. 로고는 제품이 넣는다. 넣을 때는 `ui-sidebar__brand` 안의 글자 앞에 `<img class="ui-sidebar__logo" alt="">`(28px)를 둔다.
 - 라벨(`ui-sidebar__label`)과 하위 링크(`ui-sidebar__sublink`)는 길면 말줄임(…)이다. 옆 개수(`ui-sidebar__count`·`ui-badge--count`)는 줄지 않는다. 하위 링크에 글자만 두면 블록으로, 라벨·개수를 함께 두면 가로 배치로 그려진다.
 
+## 좁은 폭
+
+- 사이드바는 폭 240px 고정 부품이다. 768px 미만에서는 제품이 사이드바를 숨기고 서랍(`Drawer`) 안에 한 벌 더 둔다. 앱 틀(`AppShell`)을 쓰면 앱 틀이 이 전환을 맡는다.
+- 앱 틀 밖에서 단독으로 쓰면 바탕은 `bg-subtle`, 오른쪽 선 1px, 현재 항목은 `accent-soft` 바탕 + `accent-text`다.
+- 앱 틀 사이드(`ui-app-shell__side`) 안에서는 바탕이 `bg-side`가 되고 오른쪽 선이 사라진다. 현재 항목은 흰 면(`surface`) + `shadow-xs` + 1px `border` 고리다. 서랍 안에서는 단독일 때와 같은 `accent-soft` 표시다(서랍 면이 흰색이라 흰 면이 보이지 않는다).
+- hover 바탕은 마우스가 있는 화면(`@media (hover: hover)`)에서만 칠한다. 손가락 화면에서는 누르는 동안의 `surface-pressed`만 보이고, 뗀 뒤 바탕이 남지 않는다.
+
 ## 행동
 
 - `data-ui="sidebar"`는 하위 목록 펼침을 맡는다. `aria-expanded`가 있는 단추를 누르면 `aria-controls`가 가리키는 목록의 `hidden`이 바뀐다.

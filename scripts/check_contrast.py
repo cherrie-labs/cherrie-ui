@@ -1,10 +1,22 @@
-"""모든 테마에서 README 가 약속한 글자·경계 대비를 잰다. 미달이 있으면 종료 코드 1."""
+"""모든 테마·프리셋에서 README 가 약속한 글자·경계 대비, 상태 짝 구분, 키 컬러와 위험 색의 색상각을 잰다.
+미달이 하나라도 있으면 종료 코드 1."""
 import sys
 
-from tokens_lib import contrast, load, themes
+from tokens_lib import contrast, hue_gap, load, presets, resolve, themes, with_preset
 
 STATUS = ("success", "warning", "danger", "info")
-SURFACES = ("bg", "bg-subtle", "surface", "surface-raised", "surface-sunken", "surface-hover")
+SURFACES = ("bg", "bg-subtle", "bg-side", "bg-side-hover", "surface", "surface-raised", "surface-sunken", "surface-hover")
+MIN_HUE_GAP = 30  # key 와 danger 사이 최소 색상각(도). brand.py 와 같은 값
+# 상태 짝: 같은 자리의 기본·hover·누름 값이 같으면 상태 변화가 보이지 않는다
+STATE_SETS = (
+    ("border", "border-strong"),
+    ("control-border", "border-hover"),
+    ("accent", "accent-hover", "accent-pressed"),
+    ("key-solid", "key-solid-hover", "key-solid-pressed"),
+    ("danger", "danger-hover", "danger-pressed"),
+    ("surface-hover", "surface-pressed"),
+    ("bg-side", "bg-side-hover"),
+)
 
 
 def pairs():
@@ -14,13 +26,15 @@ def pairs():
     yield "text", "accent-soft", 4.5
     for bg in ("bg", "surface", "surface-raised", "accent-soft"):
         yield "accent-text", bg, 4.5
-    for bg in ("accent", "accent-hover", "accent-pressed", "danger"):
+    for bg in ("accent", "accent-hover", "accent-pressed"):
         yield "text-on-accent", bg, 4.5
+    for bg in ("danger", "danger-hover", "danger-pressed"):
+        yield "text-on-danger", bg, 4.5
     yield "tooltip-text", "tooltip-bg", 4.5
     # Avatar 이니셜(accent-text / accent-soft, 24px 에서 11px 600)과 「+3」 더보기 아바타(text-2 / surface-sunken)
     yield "accent-text", "accent-soft", 4.5
     yield "text-2", "surface-sunken", 4.5
-    for bg in ("key-solid", "key-solid-hover"):
+    for bg in ("key-solid", "key-solid-hover", "key-solid-pressed"):
         yield "text-on-key", bg, 4.5
     for bg in ("bg", "surface"):
         yield "key-text", bg, 4.5
@@ -29,7 +43,9 @@ def pairs():
     for bg in ("bg", "surface", "surface-raised", "surface-sunken"):
         yield "focus-ring", bg, 3
         yield "accent", bg, 3
-        # border-strong 은 옅게 두기로 했다(README 「접근성」) — 3:1 을 요구하지 않는다
+    # 입력 칸·선택 상자·체크박스의 꺼진 윤곽(WCAG 1.4.11). border-strong 은 장식 선이라 3:1 을 요구하지 않는다
+    for bg in ("bg", "surface", "surface-raised", "surface-sunken", "bg-side"):
+        yield "control-border", bg, 3
     for s in STATUS:
         for bg in (f"{s}-soft", "surface", "bg"):
             yield f"{s}-text", bg, 4.5
@@ -42,19 +58,50 @@ def pairs():
     # data-* 차트 색은 dataviz 의 validate_palette 로 따로 검증한다(대비 3:1 미만 일부는 직접 라벨·표 보기로 보완)
 
 
-def main():
-    doc = load()
-    fails = 0
-    total = 0
+def check_contrast(doc, label):
+    fails, total = 0, 0
     for theme in themes(doc):
         for fg, bg, need in pairs():
             total += 1
             r = contrast(fg, bg, theme, doc)
             if r < need:
                 fails += 1
-                print(f"미달 {theme:6} {fg:16} / {bg:16} {r:5.2f} < {need}")
-    print(f"{total}쌍 중 미달 {fails}")
-    return 1 if fails else 0
+                print(f"미달 {label:8} {theme:6} {fg:16} / {bg:16} {r:5.2f} < {need}")
+    return fails, total
+
+
+def check_states(doc):
+    fails = 0
+    for theme in themes(doc):
+        for names in STATE_SETS:
+            vals = [resolve(n, theme, doc) for n in names]
+            if len(set(vals)) < len(vals):
+                fails += 1
+                print(f"상태 짝 값 같음 {theme:6} {' / '.join(names)}: {' / '.join(vals)}")
+    return fails
+
+
+def check_hue(doc):
+    fails = 0
+    for theme in themes(doc):
+        g = hue_gap("key", "danger", theme, doc)
+        if g < MIN_HUE_GAP:
+            fails += 1
+            print(f"키 컬러가 위험 빨강과 {g:.0f}도 차이({theme} 테마, {MIN_HUE_GAP}도 이상이어야 한다)")
+    return fails
+
+
+def main():
+    doc = load()
+    fails, total = 0, 0
+    for preset in (None, *presets(doc)):
+        f, t = check_contrast(with_preset(doc, preset), preset or "기본")
+        fails, total = fails + f, total + t
+    print(f"대비 {total}쌍 중 미달 {fails}")
+    state_fails = check_states(doc)
+    hue_fails = check_hue(doc)
+    print(f"상태 짝 미달 {state_fails}, 색상각 미달 {hue_fails}")
+    return 1 if fails + state_fails + hue_fails else 0
 
 
 if __name__ == "__main__":

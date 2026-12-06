@@ -31,4 +31,7 @@
   drawer.setAttribute("aria-label", "주 메뉴");
   drawer.innerHTML = `<section class="ui-drawer ui-drawer--left"><div class="ui-drawer__head"><h2 class="ui-drawer__title">살림</h2><button type="button" class="ui-drawer__close" data-ui-close aria-label="메뉴 닫기"><i class="ui-icon" data-icon="x"></i></button></div><div class="ui-drawer__body"><nav class="ui-sidebar" data-ui="sidebar" aria-label="주 메뉴">${list()}${SampleLink.sidebarGroup()}</nav></div></section>`;
   shell.appendChild(drawer);
+
+  /* 767px 이하: 메뉴 단추 대신 아래 탭 막대로 네 화면을 오간다 */
+  SampleTabBar.mount(NAV, page);
 })();

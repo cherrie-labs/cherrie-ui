@@ -17,6 +17,28 @@ GROUP_KO = {"Overview": "둘러보기", "Foundations": "기초", "Layout": "배�
             "Forms": "입력", "Feedback": "상태", "Overlays": "겹침", "Data": "데이터", "Content": "내용",
             "Identity": "사람", "Templates": "화면 견본"}
 SKIP = {"Cover", "Catalog"}
+README = ROOT / "README.md"
+COUNT_MARK = re.compile(r"(<!-- count:components -->)\d*(<!-- /count -->)")
+
+
+def component_count():
+    """README 「컴포넌트」 절의 셈법: components/ 아래 README.md 가 있는 폴더 수에서 전체 목록 카드 Catalog 하나를 뺀다.
+    Template* 견본과 Cover 는 README 표에 실리므로 센다."""
+    return sum(1 for d in COMP.iterdir() if d.is_dir() and d.name != "Catalog" and (d / "README.md").exists())
+
+
+def update_readme_count():
+    """README.md 의 <!-- count:components -->N<!-- /count --> 표식 안 숫자를 실제 부품 수로 채운다.
+    표식이 없으면 경고만 내고 README 는 고치지 않는다(표식은 문서 쪽에서 넣는다)."""
+    text = README.read_text()
+    n = component_count()
+    if not COUNT_MARK.search(text):
+        print("경고: README.md 에 <!-- count:components --> 표식이 없어 부품 수를 채우지 않았다")
+        return
+    new = COUNT_MARK.sub(lambda m: f"{m.group(1)}{n}{m.group(2)}", text)
+    if new != text:
+        README.write_text(new)
+        print(f"썼다: README.md 부품 수 {n}")
 
 
 def entries():
@@ -73,7 +95,8 @@ def build():
 <script src="../standalone.js"></script>
 <meta charset="utf-8">
 <title>Catalog — preview</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
   body {{ margin: 0; padding: var(--space-16); background: var(--bg); }}
   .pv-top {{ display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); margin-bottom: var(--space-16); }}
@@ -149,6 +172,7 @@ def build():
         "전체 컴포넌트를 묶음별로 한눈에 보는 목록이다. 디자인 시스템 페이지 안에서 이름을 누르면 그 컴포넌트 줄로 바로 간다.\n\n"
         "`scripts/build_catalog.py`가 각 미리보기의 묶음과 README 첫 문장으로 만든다. 손으로 고치지 않는다.\n")
     print(f"썼다: components/Catalog ({len(es)}개)")
+    update_readme_count()
 
 
 if __name__ == "__main__":

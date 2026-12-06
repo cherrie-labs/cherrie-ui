@@ -7,7 +7,7 @@
   border: 1px dashed var(--control-border); border-radius: var(--radius-lg); background: var(--surface);
   transition: background-color var(--duration-quick) var(--ease-smooth-out), border-color var(--duration-quick) var(--ease-smooth-out);
 }
-.ui-upload__drop:hover { background: var(--surface-hover); }
+@media (hover: hover) { .ui-upload__drop:hover { background: var(--surface-hover); } }
 .ui-upload__drop[data-dragging] { border-color: var(--accent); background: var(--accent-soft); }
 .ui-upload__drop:has(.ui-upload__input:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 /* 오류(필수인데 파일이 없음 등): 점선과 포커스 링이 오류 색이다 */

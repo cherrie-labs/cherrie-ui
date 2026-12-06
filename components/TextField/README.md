@@ -68,3 +68,10 @@
 ## 칸 끝 단추
 
 비밀번호 보이기·지우기처럼 칸 안 오른쪽에 붙는 작은 단추는 `ui-input-wrap` 안에 `ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm ui-input-wrap__end`로 둔다. 칸의 오른쪽 안쪽 여백은 자동으로 늘어난다. 단추에는 `aria-label`을, 보이기 토글에는 `aria-pressed`를 단다.
+
+## 좁은 폭·손가락 화면
+
+- 손가락 화면(`pointer: coarse`)에서 기본 칸은 44px(`control-md`), `--sm` 칸은 36px(`control-sm`)이다. 입력 글자는 16px 이상이라 iOS 가 포커스 때 화면을 확대하지 않는다(00-base.css).
+- 테두리는 `control-border`다. 칸 바탕과 3:1 이상이라 390px 화면에서도 칸 경계가 보인다. 마우스를 올렸을 때 진해지는 테두리(`border-hover`)는 마우스가 있는 화면에만 생긴다.
+- 칸 끝 단추(`ui-btn--icon ui-btn--sm`)는 손가락 화면에서 누름 범위가 44px 로 넓어진다. 보이는 크기와 칸의 오른쪽 여백은 그대로다.
+- 고대비 모드(`forced-colors: active`)에서는 포커스 윤곽을 시스템 강조색(`Highlight`)으로 그린다.

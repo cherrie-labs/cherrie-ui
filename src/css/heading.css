@@ -1,29 +1,36 @@
 /* Heading */
 .ui-heading {
   margin: 0; color: var(--text); text-wrap: balance;
-  font: 600 20px/28px var(--font-display); letter-spacing: -0.02em;
+  font: var(--type-heading-2); letter-spacing: var(--type-heading-2-tracking);
 }
-.ui-heading--display { font: 500 36px/40px var(--font-display); letter-spacing: -0.03em; }
-.ui-heading--1 { font: 600 26px/32px var(--font-display); letter-spacing: -0.02em; }
-.ui-heading--2 { font: 600 20px/28px var(--font-display); letter-spacing: -0.02em; }
-.ui-heading--3 { font: 600 16px/24px var(--font-display); letter-spacing: -0.01em; }
+/* 랜딩 첫 화면의 큰 제목. 한 화면에 하나만 둔다 */
+.ui-heading--display-lg { font: var(--type-display-lg); letter-spacing: var(--type-display-lg-tracking); text-wrap: balance; }
+.ui-heading--display { font: var(--type-display); letter-spacing: var(--type-display-tracking); }
+.ui-heading--1 { font: var(--type-heading-1); letter-spacing: var(--type-heading-1-tracking); }
+.ui-heading--2 { font: var(--type-heading-2); letter-spacing: var(--type-heading-2-tracking); }
+.ui-heading--3 { font: var(--type-heading-3); letter-spacing: var(--type-heading-3-tracking); }
 /* 4단: 절·서랍 안의 소제목. 절 제목(15px)과 서랍 제목(16px)보다 커지지 않도록 3단을 한 단계 내려 쓴다 */
-.ui-heading--4, .ui-section .ui-heading--3, .ui-drawer__body .ui-heading--3 { font: 600 14px/20px var(--font-sans); letter-spacing: 0; }
+.ui-heading--4, .ui-section .ui-heading--3, .ui-drawer__body .ui-heading--3 { font: 600 var(--type-label-size)/var(--type-label-line) var(--font-sans); letter-spacing: 0; }
+/* 좁은 폭: 1단은 22/28, display 는 1단과 display 의 가운데 크기(31/36)로 줄인다 */
 @media (max-width: 500px) {
   .ui-heading--1 { font-size: 22px; line-height: 28px; }
-  .ui-heading--display { font-size: 30px; line-height: 36px; }
+  .ui-heading--display { font-size: calc((var(--type-display-size) + var(--type-heading-1-size)) / 2); line-height: calc((var(--type-display-line) + var(--type-heading-1-line)) / 2); }
+}
+/* 휴대폰 폭에서 display-lg(56px)는 한 줄에 네댓 글자만 들어가므로 display(36/40)로 내린다 */
+@media (max-width: 599.98px) {
+  .ui-heading--display-lg { font-size: var(--type-display-size); line-height: var(--type-display-line); letter-spacing: var(--type-display-tracking); }
 }
 
 /* 제목 + 위 설명 + 아래 설명 */
 .ui-heading-group { display: grid; gap: var(--space-4); min-width: 0; }
-.ui-heading__eyebrow { margin: 0; font: 500 12px/16px var(--font-sans); color: var(--text-2); }
-.ui-heading__desc { margin: 0; max-width: var(--prose-max); font: 400 14px/22px var(--font-sans); color: var(--text-2); }
+.ui-heading__eyebrow { margin: 0; font: var(--type-caption); color: var(--text-2); }
+.ui-heading__desc { margin: 0; max-width: var(--prose-max); font: var(--type-body); color: var(--text-2); }
 
 /* 제목 옆 배지·동작 줄 */
 .ui-heading-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8) var(--space-12); min-width: 0; container-type: inline-size; }
 .ui-heading-row > .ui-heading { min-width: 0; }
 /* 단추 자리의 글자 크기를 정해 둔다: 혼자 놓인 링크가 감싸는 요소의 16px 를 받지 않게 */
-.ui-heading-row__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); margin-inline-start: auto; font: 500 14px/20px var(--font-sans); }
+.ui-heading-row__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); margin-inline-start: auto; font: var(--type-label); }
 /* 좁은 폭에서는 단추가 제목 아래 줄로 내려가므로, 오른쪽에 떠 있지 않게 왼쪽에 붙인다 */
 @container (max-width: 520px) { .ui-heading-row__actions { margin-inline-start: 0; flex-basis: 100%; } }
 

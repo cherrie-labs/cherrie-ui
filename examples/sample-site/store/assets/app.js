@@ -130,8 +130,10 @@
     const src = typeof v === "string" ? v : v && (v.src || v.url);
     const alt = opt.decorative ? "" : (v && v.alt) || (`${product.name} 사진`);
     const cls = `ui-aspect ui-aspect--${opt.ratio || "1-1"}${opt.cls ? ` ${opt.cls}` : ""}`;
-    if (src) return `<div class="${cls}"${opt.view ? ` data-view="${opt.view}"` : ""}><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"></div>`;
-    return `<div class="${cls}"${opt.decorative ? ' aria-hidden="true"' : ` role="img" aria-label="${esc(product.name)} 사진 자리"`}><span class="ui-aspect__placeholder"><i class="ui-icon" data-icon="image"></i>${opt.small ? "" : "<span>사진 준비 중</span>"}</span></div>`;
+    /* opt.overlay: 사진 위에 얹을 마크업(목록 카드의 상태 배지) */
+    const over = opt.overlay || "";
+    if (src) return `<div class="${cls}"${opt.view ? ` data-view="${opt.view}"` : ""}><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy">${over}</div>`;
+    return `<div class="${cls}"${opt.decorative ? ' aria-hidden="true"' : ` role="img" aria-label="${esc(product.name)} 사진 자리"`}><span class="ui-aspect__placeholder"><i class="ui-icon" data-icon="image"></i>${opt.small ? "" : "<span>사진 준비 중</span>"}</span>${over}</div>`;
   }
 
   /* 상품 상태 → 배지. 품절은 살 수 없음(danger), 일부 품절은 곧 문제(warning), 주문 제작은 알아 둘 것(info) */

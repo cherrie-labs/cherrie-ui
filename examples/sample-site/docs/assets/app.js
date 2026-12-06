@@ -173,7 +173,7 @@
         }, err => {
           view.removeAttribute("aria-busy");
           view.innerHTML = emptyState({ tone: "danger", icon: "warning-circle", title: "문서를 불러오지 못했습니다",
-            text: `${err.message} 잠시 뒤 다시 시도해 주세요. 왼쪽 목차로 다른 쪽을 열 수는 있습니다.`,
+            text: `${err.message} 잠시 뒤 다시 시도해 주세요. 문서 목차로 다른 쪽을 열 수는 있습니다.`,
             action: '<button type="button" class="ui-btn ui-btn--secondary" data-retry>다시 시도</button>' });
           view.querySelector("[data-retry]").addEventListener("click", attempt);
         });

@@ -50,7 +50,8 @@
 | `ui-table__sort` | 정렬 머리 단추. 모양이 `aria-sort`를 따른다(위아래 → 위 → 아래) |
 | `tbody[aria-busy="true"]` · `tr.ui-table__loading` | 스켈레톤 행 |
 | `tr.ui-table__empty` | 빈 행. 안에 `ui-empty ui-empty--compact` |
-| `ui-table__primary` · `ui-table__num` · `ui-table__row--interactive` | 첫 열 주된 글자 · 숫자 열 · 눌리는 행 |
+| `ui-table__primary` · `ui-table__num` · `ui-table__row--interactive` | 첫 열 주된 글자 · 숫자 열 · 눌리는 행. 눌리는 행은 포인터를 올리면(`hover: hover` 화면만) `surface-hover`, 누르는 동안 `surface-pressed`다 |
+| `ui-table--stack` + `ui-table-wrap--stack` | 감싸개가 600px 미만이면 행을 2~3줄 목록 모양으로 쌓는다. 칸 자리는 `data-narrow`(아래 「좁은 폭」) |
 
 - 머리 칸은 둘로 갈린다. `thead`·`scope="col"`은 옅은 바탕에 위에 붙는 열 머리이고, `tbody`의 `<th scope="row">`는 칸처럼 읽히는 행 머리(본문 글자색, 12px 아닌 13px, 붙지 않음)다.
 - 열 머리는 낱말 단위로 줄을 바꾼다. 긴 머리가 열을 넓히지 않는다. 숫자 열 머리(`ui-table__num`)와 동작 열만 한 줄이다.
@@ -85,3 +86,34 @@
 - `ui-table-wrap`이 가로로 넘치면 더 있는 쪽 끝에 안쪽 그림자가 생긴다. 넘침은 스크립트(`bundle.js` 코어)가 재어 `data-overflow-start`·`data-overflow-end`를 단다. 첫 열이 고정된 표는 시작 쪽 그림자 대신 고정 칸의 구분선이 그 몫을 한다.
 - 감싸개는 표와 그림자를 한 칸에 겹치는 격자(`minmax(min-content, 1fr)`)다. 표 말고 다른 요소를 감싸개에 직접 넣지 않는다.
 - 상세 행 안에 하위 표(`td > .ui-table`)를 두면 칸 여백 없이 부모 열 격자에 붙는다. DataTable이 부모 열 폭을 복사해 숫자 열을 위아래로 맞춘다.
+
+## 좁은 폭
+
+수식어가 없는 `ui-table`은 390px에서도 표 모양을 지키고 가로로 스크롤한다. 행을 목록 모양으로 쌓으려면 표에 `ui-table--stack`, 감싸개에 `ui-table-wrap--stack`을 단다. 감싸개가 컨테이너(`ui-table-stack`)이고, 감싸개 폭이 600px보다 좁을 때만 쌓는다. `DataTable`은 이 수식어를 스스로 단다.
+
+```html
+<div class="ui-table-wrap ui-table-wrap--stack">
+  <table class="ui-table ui-table--stack">
+    <thead>…</thead>
+    <tbody><tr>
+      <td data-narrow="title"><span class="ui-table__primary">A-20418</span><span class="ui-table__sub">무선 이어폰 외 1건</span></td>
+      <td data-narrow="meta">김하늘</td>
+      <td data-narrow="end"><span class="ui-badge ui-badge--info">…배송 중</span></td>
+      <td class="ui-table__num" data-narrow="end">128,000원</td>
+    </tr></tbody>
+  </table>
+</div>
+```
+
+| `data-narrow` | 600px 미만에서 |
+| --- | --- |
+| `title` | 1행 왼쪽. 남은 폭을 다 쓰고, `ui-table__sub`가 그 아래 둘째 줄이 된다 |
+| `end` | 1행 오른쪽, 한 줄. 금액·상태·동작 단추 |
+| `meta` | 2행. 칸끼리 「 · 」로 이어진 한 줄이고 `type-body-sm`·`text-2`다 |
+| `hide` | 숨김 |
+| (없음) | `td`는 `meta`, `tbody`의 행 머리 `th`는 `title`로 본다 |
+
+- 열 머리(`thead`)는 화면에서만 숨고 화면 낭독기에는 남는다. 칸 여백·선·바탕은 없어지고 행이 바탕과 아래 선을 맡는다. 행 여백은 `space-12` `space-16`, 최소 높이는 44px다.
+- 선택 칸(`ui-table__select`)과 `[data-collapse]` 칸은 숨는다. 표에 `data-narrow-select`를 달면 선택 칸이 1행 맨 앞에 나온다.
+- 고정 열(`ui-table__sticky`)과 가로 넘침 그림자는 이 폭에서 꺼진다. 상세 행·묶음 머리 행·빈 행은 한 칸이 줄을 다 쓴다.
+- 390px 캡처에서 볼 것: 표가 가로로 밀리지 않는가, 1행 오른쪽 값이 줄을 바꾸지 않는가, 2행 첫 값 앞에 「·」가 없는가.

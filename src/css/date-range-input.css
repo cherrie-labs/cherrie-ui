@@ -3,10 +3,12 @@
   position: relative; display: flex; align-items: center; gap: var(--space-4);
   height: var(--control-md); padding: 0 var(--space-4) 0 var(--space-12);
   background: var(--surface); color: var(--text);
-  border: 1px solid var(--border-strong); border-radius: var(--radius-md);
+  border: 1px solid var(--control-border); border-radius: var(--radius-md);
   transition: border-color var(--duration-quick) var(--ease-smooth-out);
 }
-.ui-date-range-input__box:hover { border-color: var(--border-hover); }
+@media (hover: hover) {
+  .ui-date-range-input__box:hover { border-color: var(--border-hover); }
+}
 .ui-date-range-input__box:focus-within { border-color: var(--accent); }
 .ui-date-range-input__box:has(input[aria-invalid="true"]) { border-color: var(--danger); }
 /* 두 날짜는 다른 입력 칸처럼 왼쪽 안쪽 여백(space-12)에서 시작하고 내용 폭(10ch = 「2026-10-15」)만 차지한다.

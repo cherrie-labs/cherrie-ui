@@ -34,7 +34,7 @@
 
 - 단추 글자. 일어나는 일을 동사로 쓴다(「저장」「초대 보내기」).
 - `type`. 폼 안에서는 `submit`·`button`을 분명히 적는다.
-- 꺼짐은 `disabled`. 불러오는 중은 `aria-busy="true"`와 `ui-spinner`다. 불러오는 중에도 다시 눌리지 않게 막는 일은 소비자 몫이다.
+- 꺼짐은 `disabled`. 불러오는 중은 `aria-busy="true"`와 `ui-spinner`다. 불러오는 중인 단추는 다시 눌리지 않는다(CSS 가 포인터를, 코어 스크립트가 키보드·스크립트 클릭을 막는다). 작업이 끝나면 `aria-busy`를 지우는 일은 소비자 몫이다.
 - 아이콘 단추의 이름은 `aria-label`로 준다.
 
 ## 해야 할 것
@@ -53,3 +53,12 @@
 - 키 단추를 목록의 행마다 두거나 한 화면에 둘 이상 두지 않는다. 체리가 흔해지면 포인트가 사라진다.
 - `div`나 `span`에 클릭을 달아 단추를 흉내 내지 않는다.
 - 글자 없는 단추에 `aria-label`을 빼먹지 않는다.
+
+## 좁은 폭·손가락 화면
+
+- 손가락 화면(`pointer: coarse`)에서 기본 단추는 44px(`control-md`), `ui-btn--sm`은 36px(`control-sm`)이다. 390px 화면의 주 동작은 `ui-btn--lg ui-btn--block`으로 한 줄을 채운다.
+- `ui-btn--icon`과 `ui-btn--xs`는 손가락 화면에서 보이는 크기는 그대로 두고, 투명한 `::after`로 누름 범위만 44px 로 넓힌다. 이 단추를 서로 44px 보다 가깝게 붙이면 누름 범위가 겹치므로 `gap`을 `space-8` 이상 둔다.
+- 누르는 동안 단추가 97%(`scale-medium`)로 줄어든다. 꺼진 단추와 불러오는 중인 단추는 줄지 않는다. 움직임 줄이기 설정에서는 줄지 않고 색만 바뀐다.
+- hover 바탕은 마우스가 있는 화면에만 생긴다. 손가락으로 누른 뒤 hover 색이 남지 않는다. 누르는 동안의 색(`--pressed`)은 모든 변형이 hover 보다 한 단계 진하다.
+- `aria-busy="true"`인 단추는 다시 눌리지 않는다. CSS 가 포인터를 막고, 코어 스크립트(00-core.js)가 키보드 Enter·Space 와 스크립트 클릭을 문서 캡처 단계에서 끊는다.
+- 고대비 모드(`forced-colors: active`)에서는 포커스 윤곽을 `Highlight`로, 눌린 토글(`aria-pressed="true"`)을 `SelectedItem` 윤곽으로, 꺼진 단추를 `GrayText`로 그린다.

@@ -2,7 +2,8 @@
 <!doctype html>
 <html lang="ko"><head>
 <script src="../standalone.js"></script><meta charset="utf-8"><title>AppShell — preview</title><meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
   .pv-page { display: grid; gap: var(--space-12); }
@@ -80,6 +81,10 @@
                 <li>분기 보고서 정리<span>10-22</span></li><li>접근성 점검<span>10-24</span></li><li>팀 회고 준비<span>10-25</span></li>
               </ul>
             </section>
+          </div>
+          <div class="ui-action-bar">
+            <button type="button" class="ui-btn ui-btn--secondary">임시 저장</button>
+            <button type="button" class="ui-btn ui-btn--primary">작업 추가</button>
           </div>
         </main>
         <aside class="ui-app-shell__detail" id="as-detail" aria-label="상세" hidden>

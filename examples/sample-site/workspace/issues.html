@@ -4,13 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이슈 — 한마당</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../../../tokens.css">
 <link rel="stylesheet" href="../../../components/bundle.css">
+<link rel="stylesheet" href="../shared/tab-bar.css">
 <link rel="stylesheet" href="assets/app.css">
 </head>
 <body class="ui-root">
-<div class="ui-app-shell ui-app-shell--rail" data-ui="app-shell" data-page="issues" data-title="이슈">
+<div class="ui-app-shell ui-app-shell--rail ui-app-shell--wide-detail" data-ui="app-shell" data-page="issues" data-title="이슈">
   <a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
   <div class="ui-app-shell__grid">
     <div class="ui-app-shell__side" data-shell="side"></div>
@@ -26,6 +28,13 @@
         <span class="ui-sr-only">불러오는 중</span>
       </div>
     </main>
+    <aside class="ui-app-shell__detail app-pane" id="detail-pane" aria-labelledby="detail-pane-title" hidden>
+      <div class="ui-app-shell__detail-head">
+        <h2 class="ui-app-shell__detail-title" id="detail-pane-title">이슈</h2>
+        <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-ui-close aria-label="상세 닫기"><i class="ui-icon" data-icon="x"></i></button>
+      </div>
+      <div class="app-pane__slot" data-detail-slot></div>
+    </aside>
   </div>
 </div>
 
@@ -36,7 +45,7 @@
       <button type="button" class="ui-drawer__close" data-ui-close aria-label="닫기"><i class="ui-icon" data-icon="x"></i></button>
     </div>
     <div class="ui-drawer__body" id="detail-body"></div>
-    <div class="ui-drawer__foot">
+    <div class="ui-drawer__foot" id="detail-foot">
       <button type="button" class="ui-btn ui-btn--ghost app-btn-danger-text app-foot-start" id="delete-issue"><i class="ui-icon" data-icon="trash"></i>삭제</button>
       <button type="button" class="ui-btn ui-btn--secondary" id="copy-link"><i class="ui-icon" data-icon="link-simple"></i>주소 복사</button>
       <button type="button" class="ui-btn ui-btn--primary" data-ui-close>닫기</button>
@@ -119,6 +128,7 @@
 </div>
 
 <script src="assets/data/catalog.js"></script>
+<script src="../shared/tab-bar.js"></script>
 <script src="assets/shell.js"></script>
 <script src="../../../components/bundle.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
@@ -127,6 +137,7 @@
 <script src="../shared/images.js"></script>
 <script src="assets/data/generate.js"></script>
 <script src="assets/app.js"></script>
+<script src="../shared/detail-host.js"></script>
 <script src="assets/issue-detail.js"></script>
 <script>
 App.boot((data, view) => {
@@ -137,6 +148,7 @@ App.boot((data, view) => {
   let viewMode = App.params.get("view") === "board" ? "board" : "list";
   let labelFilter = (App.params.get("label") || "").split(",").filter(Boolean);
   let whoFilter = (App.params.get("assignee") || "").split(",").filter(Boolean);
+  let statusFilter = (App.params.get("status") || "").split(",").filter(s => C.STATUS_ORDER.includes(s));
   const BOARD_CAP = 40;
   const expanded = {};
 
@@ -177,6 +189,7 @@ App.boot((data, view) => {
     return scope().filter(i => {
       if (labelFilter.length && !labelFilter.some(l => i.labels.includes(l))) return false;
       if (whoFilter.length && !whoFilter.includes(i.assignee || "none")) return false;
+      if (statusFilter.length && !statusFilter.includes(i.status)) return false;
       return true;
     });
   }
@@ -186,7 +199,7 @@ App.boot((data, view) => {
   }
   function row(i) {
     const m = App.member(data, i.assignee);
-    return `<tr data-key="${i.key}" data-context-target="${i.key}"><td class="ui-table__select">${check(`${i.key} 고르기`)}</td><td data-col="no" data-value="${i.num}" class="ui-table__nowrap">${i.key}</td><td data-col="title" data-value="${esc(`${i.title} ${i.key}`)}"><span class="ui-table__primary ui-table__truncate">${esc(i.title)}</span><span class="ui-table__sub">${esc(App.project(data, i.project).name)}</span><span class="app-narrow">${App.badge(i.status)}${i.due ? App.due(i, today, "short") : ""}</span></td><td data-col="status" data-value="${i.status}" class="app-wide">${App.badge(i.status)}</td><td data-col="prio" data-value="${C.PRIORITY[i.priority].rank}">${App.priority(i.priority)}</td><td data-col="who" data-value="${esc(m ? m.name : "")}">${App.who(m)}</td><td data-col="due" data-value="${i.due ? Date.parse(i.due) : 9e15}" class="ui-table__nowrap">${App.due(i, today)}</td><td data-col="labels" data-value="${esc(i.labels.join(" "))}">${App.labelsFit(i.labels, i.key, 3)}</td></tr>`;
+    return `<tr data-key="${i.key}" data-context-target="${i.key}"><td class="ui-table__select">${check(`${i.key} 고르기`)}</td><td data-col="no" data-value="${i.num}" class="ui-table__nowrap">${i.key}</td><td data-col="title" data-value="${esc(`${i.title} ${i.key}`)}"><span class="ui-table__primary ui-table__truncate">${esc(i.title)}</span><span class="ui-table__sub">${esc(App.project(data, i.project).name)}</span></td><td data-col="status" data-value="${i.status}">${App.badge(i.status)}</td><td data-col="prio" data-value="${C.PRIORITY[i.priority].rank}">${App.priority(i.priority)}</td><td data-col="who" data-value="${esc(m ? m.name : "")}">${App.who(m)}</td><td data-col="due" data-value="${i.due ? Date.parse(i.due) : 9e15}" class="ui-table__nowrap">${App.due(i, today)}</td><td data-col="labels" data-value="${esc(i.labels.join(" "))}" data-collapse>${App.labelsFit(i.labels, i.key, 3)}</td></tr>`;
   }
 
   function card(i) {
@@ -228,7 +241,7 @@ App.boot((data, view) => {
     meta: m.me ? "나" : ""
   })));
 
-  view.innerHTML = `<div class="ui-stack ui-stack--24">${heading()}<div class="app-filters"><div class="ui-field"><span class="ui-field__label" id="view-l">보기</span><div class="ui-segmented" data-ui="segmented" role="radiogroup" aria-labelledby="view-l" id="view-mode"><span class="ui-segmented__thumb" aria-hidden="true"></span><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="view" value="list"${viewMode === "list" ? " checked" : ""}><i class="ui-icon" data-icon="list-bullets"></i><span>목록</span></label><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="view" value="board"${viewMode === "board" ? " checked" : ""}><i class="ui-icon" data-icon="columns"></i><span>보드</span></label></div></div><div class="ui-field"><label class="ui-field__label" for="f-label">라벨</label><div class="ui-multi-select" data-ui="multi-select" data-max-visible="2" id="f-label-root"><div class="ui-multi-select__control"><div class="ui-multi-select__tags"><input class="ui-multi-select__input" id="f-label" type="text" placeholder="모든 라벨"></div></div><select class="ui-multi-select__source" hidden multiple>${msOptions(labelOpts, labelFilter)}</select></div></div><div class="ui-field"><label class="ui-field__label" for="f-who">담당자</label><div class="ui-multi-select" data-ui="multi-select" data-max-visible="2" id="f-who-root"><div class="ui-multi-select__control"><div class="ui-multi-select__tags"><input class="ui-multi-select__input" id="f-who" type="text" placeholder="모든 담당자"></div></div><select class="ui-multi-select__source" hidden multiple>${msOptions(whoOpts, whoFilter)}</select></div></div></div><div id="list-view"${viewMode === "list" ? "" : " hidden"}><div class="ui-datatable" id="issues" data-ui="datatable" data-size="20" data-row-open><div class="ui-datatable__head"><div class="ui-datatable__toolbar"><div class="ui-input-wrap ui-datatable__search"><i class="ui-icon" data-icon="magnifying-glass"></i><input class="ui-input ui-input--sm" type="search" data-dt="search" placeholder="번호·제목으로 찾기" aria-label="이슈 검색"></div><div class="ui-datatable__filters" role="group" aria-label="상태로 거르기">${C.STATUS_ORDER.map(s => `<button type="button" class="ui-tag ui-tag--filter" aria-pressed="false" data-dt-filter data-col="status" data-value="${s}">${s}</button>`).join("")}</div></div><div class="ui-datatable__bulk" role="group" aria-label="고른 이슈 일괄 동작"><span class="ui-datatable__count"><span data-dt="count">0</span>건 고름</span><div class="ui-datatable__bulk-actions"><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-action="done">완료로 바꾸기</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-action="me">나에게 배정</button></div><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-datatable__bulk-end" data-dt="clear">고르기 해제</button></div></div><div class="ui-table-wrap ui-table-wrap--scroll" style="--_max: 64vh"><table class="ui-table"><caption class="ui-sr-only">이슈 목록</caption><thead><tr><th scope="col" class="ui-table__select">${check("이 쪽의 이슈 모두 고르기")}</th><th scope="col" data-col="no" data-type="number" aria-sort="descending">번호</th><th scope="col" data-col="title" data-type="text" aria-sort="none">제목</th><th scope="col" data-col="status" data-type="text" aria-sort="none" class="app-wide">상태</th><th scope="col" data-col="prio" data-type="number" aria-sort="none">우선순위</th><th scope="col" data-col="who" data-type="text" aria-sort="none">담당자</th><th scope="col" data-col="due" data-type="number" aria-sort="none">마감일</th><th scope="col" data-col="labels" data-type="text">라벨</th></tr></thead><tbody data-ui="context-menu" data-context-menu="issue-cm"></tbody></table></div><div class="ui-datatable__foot"><span class="ui-datatable__range" data-dt="range"></span><div class="ui-datatable__foot-end"><label class="ui-datatable__size">쪽당 <span class="ui-select-wrap"><select class="ui-select ui-select--sm" data-dt="size" aria-label="쪽당 개수"><option value="20" selected>20개</option><option value="50">50개</option><option value="100">100개</option></select><i class="ui-icon" data-icon="caret-down"></i></span></label><nav class="ui-pagination" data-dt="pagination" aria-label="쪽 넘김"></nav></div></div><div class="ui-sr-only" role="status" aria-live="polite" data-dt="live"></div></div></div><div id="board-view"${viewMode === "board" ? "" : " hidden"}><div id="board-region" data-ui="context-menu" data-context-menu="issue-cm-b"><div class="ui-scroll-area ui-scroll-area--horizontal" data-ui="scroll-area" tabindex="0" aria-label="상태별 이슈 보드" style="--_max: none" id="board"></div></div></div></div>`;
+  view.innerHTML = `<div class="ui-stack ui-stack--24">${heading()}<div class="ui-filter-bar app-issue-filters" data-ui="filter-bar" role="group" aria-label="이슈 보기와 거르기"><div class="ui-filter-bar__group"><span class="ui-filter-bar__label" id="view-l">보기</span><div class="ui-segmented" data-ui="segmented" role="radiogroup" aria-labelledby="view-l" id="view-mode"><span class="ui-segmented__thumb" aria-hidden="true"></span><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="view" value="list"${viewMode === "list" ? " checked" : ""}><i class="ui-icon" data-icon="list-bullets"></i><span>목록</span></label><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="view" value="board"${viewMode === "board" ? " checked" : ""}><i class="ui-icon" data-icon="columns"></i><span>보드</span></label></div></div><div class="ui-tag-group ui-filter-bar__group" role="group" aria-label="상태" data-narrow="sheet" id="status-tags">${C.STATUS_ORDER.map(st => `<button type="button" class="ui-tag ui-tag--filter" aria-pressed="${statusFilter.includes(st)}" data-status="${st}">${st}</button>`).join("")}</div><div class="ui-filter-bar__group app-issue-filters__pick" data-narrow="sheet"><label class="ui-filter-bar__label" for="f-label">라벨</label><div class="ui-multi-select" data-ui="multi-select" data-max-visible="2" id="f-label-root"><div class="ui-multi-select__control"><div class="ui-multi-select__tags"><input class="ui-multi-select__input" id="f-label" type="text" placeholder="모든 라벨"></div></div><select class="ui-multi-select__source" hidden multiple>${msOptions(labelOpts, labelFilter)}</select></div></div><div class="ui-filter-bar__group app-issue-filters__pick" data-narrow="sheet"><label class="ui-filter-bar__label" for="f-who">담당자</label><div class="ui-multi-select" data-ui="multi-select" data-max-visible="2" id="f-who-root"><div class="ui-multi-select__control"><div class="ui-multi-select__tags"><input class="ui-multi-select__input" id="f-who" type="text" placeholder="모든 담당자"></div></div><select class="ui-multi-select__source" hidden multiple>${msOptions(whoOpts, whoFilter)}</select></div></div></div><div id="list-view"${viewMode === "list" ? "" : " hidden"}><div class="ui-datatable" id="issues" data-ui="datatable" data-size="20" data-row-open><div class="ui-datatable__head"><div class="ui-datatable__toolbar"><div class="ui-input-wrap ui-datatable__search"><i class="ui-icon" data-icon="magnifying-glass"></i><input class="ui-input ui-input--sm" type="search" data-dt="search" placeholder="번호·제목으로 찾기" aria-label="이슈 검색"></div></div><div class="ui-datatable__bulk" role="group" aria-label="고른 이슈 일괄 동작"><span class="ui-datatable__count"><span data-dt="count">0</span>건 고름</span><div class="ui-datatable__bulk-actions"><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-action="done">완료로 바꾸기</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-action="me">나에게 배정</button></div><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-datatable__bulk-end" data-dt="clear">고르기 해제</button></div></div><div class="ui-table-wrap ui-table-wrap--scroll" style="--_max: 64vh"><table class="ui-table ui-table--compact"><caption class="ui-sr-only">이슈 목록</caption><thead><tr><th scope="col" class="ui-table__select">${check("이 쪽의 이슈 모두 고르기")}</th><th scope="col" data-col="no" data-type="number" aria-sort="descending" data-narrow="meta">번호</th><th scope="col" data-col="title" data-type="text" aria-sort="none" data-narrow="title">제목</th><th scope="col" data-col="status" data-type="text" aria-sort="none" data-narrow="end">상태</th><th scope="col" data-col="prio" data-type="number" aria-sort="none" data-narrow="meta">우선순위</th><th scope="col" data-col="who" data-type="text" aria-sort="none" data-narrow="meta">담당자</th><th scope="col" data-col="due" data-type="number" aria-sort="none" data-narrow="meta">마감일</th><th scope="col" data-col="labels" data-type="text" data-narrow="hide" data-collapse>라벨</th></tr></thead><tbody data-ui="context-menu" data-context-menu="issue-cm"></tbody></table></div><div class="ui-datatable__foot"><span class="ui-datatable__range" data-dt="range"></span><div class="ui-datatable__foot-end"><label class="ui-datatable__size">쪽당 <span class="ui-select-wrap"><select class="ui-select ui-select--sm" data-dt="size" aria-label="쪽당 개수"><option value="20" selected>20개</option><option value="50">50개</option><option value="100">100개</option></select><i class="ui-icon" data-icon="caret-down"></i></span></label><nav class="ui-pagination" data-dt="pagination" aria-label="쪽 넘김"></nav></div></div><div class="ui-sr-only" role="status" aria-live="polite" data-dt="live"></div></div></div><div id="board-view"${viewMode === "board" ? "" : " hidden"}><div id="board-region" data-ui="context-menu" data-context-menu="issue-cm-b"><div class="ui-scroll-area ui-scroll-area--horizontal" data-ui="scroll-area" tabindex="0" aria-label="상태별 이슈 보드" style="--_max: none" id="board"></div></div></div></div>`;
 
   const table = document.getElementById("issues");
   const boardEl = document.getElementById("board");
@@ -236,14 +249,15 @@ App.boot((data, view) => {
   function refresh() {
     const list = visible();
     const all = scope();
-    document.getElementById("summary").textContent = `${list.length === all.length ? `이슈 ${F.number(all.length)}건` : `이슈 ${F.number(all.length)}건 중 ${F.number(list.length)}건`} · 열린 이슈 ${F.number(list.filter(App.isOpen).length)}건. 행이나 카드를 누르면 오른쪽에 상세가 열립니다.`;
+    document.getElementById("summary").textContent = `${list.length === all.length ? `이슈 ${F.number(all.length)}건` : `이슈 ${F.number(all.length)}건 중 ${F.number(list.length)}건`} · 열린 이슈 ${F.number(list.filter(App.isOpen).length)}건. 이슈를 고르면 상세를 보고 상태·담당자·마감일을 바꿉니다.`;
     Armatura.datatable.setRows(table, list.map(row).join(""));
     boardEl.innerHTML = board(list);
     App.sidebarCounts(Object.assign({}, data, { issues }));
     App.keepParams(boardEl);
   }
 
-  const detail = IssueDetail.controller(data, store);
+  /* 1024px 이상은 앱 틀의 상세 칸(비모달, ↑↓ 로 행을 옮기면 따라 바뀜), 그보다 좁으면 서랍 */
+  const detail = IssueDetail.controller(data, store, SampleDetail.create({ drawer: "detail", pane: "detail-pane", table: document.getElementById("issues"), title: "detail-title", parts: ["detail-body", "detail-foot"] }));
 
   requestAnimationFrame(() => {
     refresh();
@@ -262,7 +276,7 @@ App.boot((data, view) => {
     }
   });
 
-  table.addEventListener("ui-datatable:open", e => { detail.open(e.detail.key); });
+  table.addEventListener("ui-datatable:open", e => { detail.open(e.detail.key, table.querySelector(`tr[data-key="${e.detail.key}"]`)); });
   boardEl.addEventListener("click", e => {
     const a = e.target.closest("[data-open]");
     if (a && !e.metaKey && !e.ctrlKey) { e.preventDefault(); detail.open(a.getAttribute("data-open")); return; }
@@ -284,6 +298,17 @@ App.boot((data, view) => {
   });
   document.getElementById("f-label-root").addEventListener("ui-multi-select:change", e => { labelFilter = e.detail.values; setParam("label", labelFilter.join(",")); refresh(); });
   document.getElementById("f-who-root").addEventListener("ui-multi-select:change", e => { whoFilter = e.detail.values; setParam("assignee", whoFilter.join(",")); refresh(); });
+  /* 상태 칩은 화면 코드가 직접 거른다(목록·보드 둘 다). 좁은 폭에서 칩 묶음이 「필터 N」 시트(body 아래)로 옮겨 가므로
+     데이터 표의 위임 거르기(data-dt-filter) 대신 묶음에 붙인 click 으로 받는다(commerce orders 와 같다) */
+  document.getElementById("status-tags").addEventListener("click", e => {
+    const b = e.target.closest("[data-status]");
+    if (!b) return;
+    const st = b.getAttribute("data-status"), on = !statusFilter.includes(st);
+    statusFilter = on ? statusFilter.concat([st]) : statusFilter.filter(x => x !== st);
+    b.setAttribute("aria-pressed", String(on));
+    setParam("status", C.STATUS_ORDER.filter(x => statusFilter.includes(x)).join(","));
+    refresh();
+  });
 
   /* 일괄 동작: 바꾸기 전 목록을 들고 있다가 「되돌리기」에서 그대로 돌린다 */
   table.addEventListener("ui-datatable:bulk", e => {
@@ -336,8 +361,8 @@ App.boot((data, view) => {
     store.set(after);
     /* 행·카드를 다시 그리면 연 요소가 사라져 포커스가 문서 처음으로 가므로 같은 이슈로 돌린다 */
     requestAnimationFrame(() => { const t = document.querySelector(`[data-context-target="${iss.key}"]:not([hidden])`); if (t && t.offsetParent) t.focus(); });
-    if (detail.current() === iss.key && document.getElementById("detail").open) detail.open(iss.key);
-    Armatura.toast.show({ tone: "success", title: toast, action: { label: "되돌리기", onClick() { store.set(iss); if (detail.current() === iss.key && document.getElementById("detail").open) detail.open(iss.key); } } });
+    if (detail.current() === iss.key && detail.isOpen()) detail.open(iss.key);
+    Armatura.toast.show({ tone: "success", title: toast, action: { label: "되돌리기", onClick() { store.set(iss); if (detail.current() === iss.key && detail.isOpen()) detail.open(iss.key); } } });
   }
   function copyText(text, done) {
     const ok = navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(text) : Promise.reject();
@@ -346,7 +371,7 @@ App.boot((data, view) => {
   }
   function deleteIssue(key) {
     const iss = byKey(key); if (!iss) return;
-    if (detail.current() === key && document.getElementById("detail").open) Armatura.drawer.close("detail");
+    if (detail.current() === key && detail.isOpen()) detail.close();
     store.remove(key);
     Armatura.toast.show({ tone: "success", title: `${key} 이슈를 지웠습니다`, action: { label: "되돌리기", onClick() { store.set(iss); } } });
   }

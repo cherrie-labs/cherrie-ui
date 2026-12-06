@@ -20,18 +20,20 @@
   p.app-price { margin: 0; }
 
   /* 상품 목록 */
-  .app-filters { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-16); }
-  .app-filters__group { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); }
+  /* 거르기 줄(FilterBar): 정렬은 오른쪽 끝. 가격 슬라이더와 품절 체크는 한 묶음이라 사이를 16 띄운다.
+     줄은 가운데 정렬이라 칩·체크·정렬이 슬라이더 막대 높이에 맞는다 */
+  .app-shop-filters__stock { gap: var(--space-8) var(--space-16); }
+  .app-shop-filters__sort { margin-left: auto; }
   .app-price-slider { width: calc(var(--space-64) * 4); max-width: 100%; }
-  .app-filters .ui-field { min-width: calc(var(--space-64) * 2.5); }
-  .app-products { --_min: calc(var(--space-64) * 2.5); }
-  .app-product { display: flex; flex-direction: column; gap: var(--space-12); height: 100%; text-decoration: none; color: inherit; }
+  /* 상품 격자: 열 수는 격자가 정한다(Card README). 1200px 이상 4열, 768px 이상 3열, 그 아래 2열. 열 사이 16px, 줄 사이 40px.
+     390px(여백 16px)에서 사진은 약 170px 정사각이다 */
+  .app-products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-40) var(--space-16); }
+  @media (min-width: 768px) { .app-products { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1200px) { .app-products { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .app-product__badges { display: flex; flex-wrap: wrap; gap: var(--space-6); }
-  /* 목록 카드: 배지를 사진 왼쪽 위에 얹어, 배지 유무와 상관없이 제목 기준선이 맞는다 */
-  .app-product__media { position: relative; }
-  .app-product__media > .app-product__badges { position: absolute; inset: var(--space-8) var(--space-8) auto var(--space-8); }
-  .app-product__name { margin: 0; }
-  .app-product .app-price { margin-top: auto; }
+  /* 목록 카드: 배지를 사진 왼쪽 위에 얹는다(사진 칸 안, AspectRatio 가 위치 기준) */
+  .app-product__photo { position: relative; }
+  .app-product__photo > .app-product__badges { position: absolute; inset: var(--space-8) var(--space-8) auto var(--space-8); }
 
   /* 상품 상세 */
   .app-gallery { display: grid; gap: var(--space-12); align-content: start; }
@@ -42,17 +44,7 @@
   .app-view-near img { transform: scale(1.8); }
   .app-view-top img { object-position: top; transform: scale(1.3); }
   .app-buy { display: grid; gap: var(--space-24); align-content: start; }
-  .app-buy__actions { display: flex; flex-wrap: wrap; gap: var(--space-8); }
-  .app-buy__actions .ui-btn { flex: 1 1 calc(var(--space-64) * 2.5); }
-  /* 옵션 카드: 셋이 2열에 들어가 하나가 혼자 남지 않게 한 줄에 하나씩 */
-  .app-options { grid-template-columns: minmax(0, 1fr); }
-  /* 휴대폰 폭: 구매 단추 줄을 화면 아래에 고정한다. data-sticky-bottom 이 있어 알림(Toast)이 이 줄 위로 뜬다.
-     줄 높이 = 단추(control-lg) + 위아래 12px = 토스트가 기본으로 비키는 높이(--sticky-bottom-h 기본값). */
-  @media (max-width: 767.98px) {
-    .app-buy__actions { position: fixed; inset: auto 0 0 0; z-index: var(--z-sticky); flex-wrap: nowrap; padding: var(--space-12) var(--space-16) calc(var(--space-12) + env(safe-area-inset-bottom, 0px)); background: var(--surface); border-top: 1px solid var(--border); }
-    .app-buy__actions .ui-btn { flex: 1 1 0; min-width: 0; }
-    [data-page="product"] .app-main { padding-bottom: calc(var(--control-lg) + var(--space-24) + var(--space-64)); }
-  }
+  /* 구매 단추 줄은 ActionBar(ui-action-bar)다. 767px 이하에서 화면 바닥에 붙는 일은 부품이 한다(product.js 가 줄을 본문 끝으로 옮긴다) */
   @media (min-width: 768px) { :root { --sticky-bottom-h: 0px; } }
   .app-sheet-go { width: 100%; }
   .app-total-line { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-12); }

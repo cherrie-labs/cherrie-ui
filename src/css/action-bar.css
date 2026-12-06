@@ -1,0 +1,36 @@
+/* ActionBar — 화면의 주 동작 단추 1~2개를 담는 줄.
+   768px 이상: 제자리(static)에 놓인 보통 높이 단추 줄이고, 단추는 오른쪽 끝에 모인다.
+   768px 미만: 스크롤 상자의 아래에 붙는다(sticky). 단추가 폭을 나눠 가지고 높이는 control-lg 다.
+   줄 높이 = control-lg + 위아래 12px = 72px 로, 알림(Toast)이 data-sticky-bottom 을 보고 비키는 기본 높이와 같다.
+   좁은 폭 판단은 두 가지다. 페이지에 바로 놓이면 화면 폭(@media), 앱 틀 안이면 앱 틀 상자의 폭(@container ui-app-shell)이다 */
+.ui-action-bar { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: var(--space-8); }
+/* 앱 틀 본문의 마지막 자식이면 위 내용과 24px 띄운다 */
+.ui-app-shell__main > .ui-action-bar { margin-top: var(--space-24); }
+
+@media (max-width: 767.98px) {
+  .ui-action-bar {
+    position: sticky; bottom: 0; z-index: var(--z-sticky); flex-wrap: nowrap;
+    padding: var(--space-12) var(--space-16) calc(var(--space-12) + env(safe-area-inset-bottom, 0px));
+    background: var(--surface); border-top: 1px solid var(--border);
+  }
+  .ui-action-bar > .ui-btn { flex: 1 1 0; min-width: 0; --_h: var(--control-lg); --_px: var(--space-20); font-size: var(--type-title-size); }
+  /* 화면 아래에 고정된 탭 막대(MobileNav --fixed)가 있으면 그 위에 선다. 탭 막대 높이 = bar(56px) + 위 선 1px + 안전 영역.
+     안전 영역은 탭 막대가 이미 비우므로 이 줄의 아래 여백에서는 뺀다 */
+  .ui-root:has(.ui-mobile-nav--fixed) .ui-action-bar {
+    bottom: calc(var(--bar) + 1px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: var(--space-12);
+  }
+}
+
+/* 앱 틀 안: 본문(__main)이 스크롤 상자이므로 그 바닥에 붙는다. 앱 틀이 좁으면(767px 이하) 화면이 넓어도 같은 모양이 된다 */
+@container ui-app-shell (max-width: 767px) {
+  /* 브라우저는 sticky 의 바닥을 스크롤 상자의 안쪽 여백만큼 올려 잡는다. 본문 아래 여백(32px)만큼 bottom 을 내려 본문 맨 아래에 붙인다 */
+  .ui-app-shell__main .ui-action-bar {
+    position: sticky; bottom: calc(-1 * var(--space-32)); z-index: var(--z-sticky); flex-wrap: nowrap;
+    padding: var(--space-12) var(--space-16) calc(var(--space-12) + env(safe-area-inset-bottom, 0px));
+    background: var(--surface); border-top: 1px solid var(--border);
+  }
+  .ui-app-shell__main .ui-action-bar > .ui-btn { flex: 1 1 0; min-width: 0; --_h: var(--control-lg); --_px: var(--space-20); font-size: var(--type-title-size); }
+  /* 본문 좌우·아래 여백(16px·32px)만큼 음수 여백을 준다. 줄이 본문 가장자리까지 닿고, 끝까지 내렸을 때 아래 여백 위에 떠 있지 않다 */
+  .ui-app-shell__main > .ui-action-bar { margin: var(--space-24) calc(-1 * var(--space-16)) calc(-1 * var(--space-32)); }
+}

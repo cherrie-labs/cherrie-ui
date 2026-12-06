@@ -8,16 +8,22 @@
   opacity: 0; scale: var(--scale-small); transform-origin: 50% 100%;
   transition: opacity 50ms var(--ease-out), scale 50ms var(--ease-out); /* 사라짐 */
 }
+/* 마우스 화면은 :hover 로, 손가락 화면은 :focus-within 과 data-open(스크립트)으로 연다 */
 .ui-tooltip[data-open="true"],
-.ui-tooltip-anchor:hover > .ui-tooltip,
 .ui-tooltip-anchor:focus-within > .ui-tooltip {
   opacity: 1; scale: 1;
   transition: opacity var(--duration-quick) var(--ease-out) var(--duration-micro), scale var(--duration-quick) var(--ease-out) var(--duration-micro); /* 나타남: 80ms 기다린 뒤 */
 }
+@media (hover: hover) {
+  .ui-tooltip-anchor:hover > .ui-tooltip {
+    opacity: 1; scale: 1;
+    transition: opacity var(--duration-quick) var(--ease-out) var(--duration-micro), scale var(--duration-quick) var(--ease-out) var(--duration-micro);
+  }
+}
 /* Esc 로 닫았을 때(JS 가 data-dismissed 를 건다) */
 .ui-tooltip-anchor[data-dismissed] > .ui-tooltip,
-.ui-tooltip-anchor[data-dismissed]:hover > .ui-tooltip,
 .ui-tooltip-anchor[data-dismissed]:focus-within > .ui-tooltip { opacity: 0; scale: var(--scale-small); transition: opacity 50ms var(--ease-out), scale 50ms var(--ease-out); }
+@media (hover: hover) { .ui-tooltip-anchor[data-dismissed]:hover > .ui-tooltip { opacity: 0; scale: var(--scale-small); transition: opacity 50ms var(--ease-out), scale 50ms var(--ease-out); } }
 .ui-tooltip--bottom { bottom: auto; top: calc(100% + var(--space-8)); transform-origin: 50% 0; }
 .ui-kbd { display: inline-block; min-width: 18px; padding: 0 4px; border: 1px solid var(--border-strong); border-radius: var(--radius-xs); background: var(--surface-sunken); font: var(--type-overline); letter-spacing: var(--type-overline-tracking); color: var(--text-2); text-align: center; }
 .ui-tooltip .ui-kbd { background: transparent; border-color: currentColor; color: inherit; opacity: 0.8; }

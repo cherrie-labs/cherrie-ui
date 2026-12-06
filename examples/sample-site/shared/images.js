@@ -1,24 +1,16 @@
-/* 샘플 사이트 공용 사진 목록(전역 SampleImages). faker 의 이미지 주소를 그대로 쓴다. 사진 파일을 저장소에 두지 않는다.
-   - people: 사람 얼굴. faker.image.personPortrait(AI가 만든 인물 사진, jsDelivr 의 faker-js/assets-person-portrait)
+/* 샘플 사이트 공용 사진 목록(전역 SampleImages). 외부 사진 주소를 그대로 쓴다. 사진 파일을 저장소에 두지 않는다.
+   - people: 비어 있다. 아바타는 머리글자가 기본이다. 전에 쓰던 AI 인물 사진(faker personPortrait)은
+     실제 사람처럼 보여 예시 화면의 기본값으로 맞지 않고, 외부 저장소 한도 때문에 일부가 열리지 않아 걷어 냈다.
+     people 을 읽는 사이트(commerce·landing·booking·docs·finance·community·workspace)는 사진이 없으면 머리글자를 그린다.
    - products(키 P01~P14)·covers·places·workspace: picsum.photos 에서 주제에 맞게 골라 번호로 고정한 사진
-   씨앗값을 고정해 열 때마다 같은 사진이 나온다. 인터넷이 없으면 사진이 비고, 사이트는 깨진 그림 대신 빈 자리를 보인다.
-   불러오는 순서: ../shared/lib/faker-ko-10.6.0.min.js 다음, 사이트 스크립트 앞. */
+   사진 번호를 고정해 열 때마다 같은 사진이 나온다. 인터넷이 없으면 사진이 비고, 사이트는 깨진 그림 대신 빈 자리를 보인다.
+   불러오는 순서: 사이트 스크립트 앞. */
 (() => {
   "use strict";
-  if (!window.SampleFaker) return;
-  const faker = window.SampleFaker.faker;
-  faker.seed(20261204);
 
   function pic(id, w, h, alt) { return { src: `https://picsum.photos/id/${id}/${w}/${h}`, alt }; }
-  function times(n, fn) { const out = []; for (let i = 0; i < n; i++) out.push(fn(i)); return out; }
 
-  /* 얼굴: 여자·남자를 번갈아 40장. 이름 옆 장식이라 alt 는 비운다(이름은 옆 글자가 말한다). */
-  /* faker 는 jsDelivr 주소를 주는데, 그 저장소가 jsDelivr 의 50MB 한도를 넘어 일부 사진이 열리지 않는다. 같은 파일을 GitHub 원본에서 받는다. */
-  const people = times(40, i => {
-    const src = faker.image.personPortrait({ sex: i % 2 ? "male" : "female", size: 256 })
-      .replace("https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/", "https://raw.githubusercontent.com/faker-js/assets-person-portrait/main/");
-    return { src, alt: "" };
-  });
+  const people = [];
 
   /* 상품·표지·장소·협업 사진: picsum.photos(Unsplash 사진)에서 주제에 맞는 것을 눈으로 골라 번호로 고정했다.
      faker 의 주제별 주소(loremflickr)는 2026-12 기준 오류(500)를 내서 쓰지 않는다. 키 P01~P14 는 commerce/assets/data/catalog.js 순서. */
@@ -76,7 +68,7 @@
   /* 사진을 못 불러오면(오프라인 등) 깨진 그림 표시 대신 빈 자리로 둔다 */
   window.addEventListener("error", e => {
     const t = e.target;
-    if (t && t.tagName === "IMG" && /assets-person-portrait|picsum\.photos/.test(t.src)) t.style.visibility = "hidden";
+    if (t && t.tagName === "IMG" && /picsum\.photos/.test(t.src)) t.style.visibility = "hidden";
   }, true);
 
   window.SampleImages = { people, products, covers, places, workspace };

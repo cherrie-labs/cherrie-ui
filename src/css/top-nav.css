@@ -20,7 +20,10 @@
   font: var(--type-label); text-decoration: none;
   transition: background-color var(--duration-quick) var(--ease-smooth-out), color var(--duration-quick) var(--ease-smooth-out);
 }
-.ui-top-nav__link:hover { background: var(--surface-hover); color: var(--text); }
+/* hover 는 마우스가 있는 화면에서만 칠한다. 손가락 화면에서는 눌림(:active)만 보인다 */
+@media (hover: hover) {
+  .ui-top-nav__link:hover { background: var(--surface-hover); color: var(--text); }
+}
 .ui-top-nav__link:active { background: var(--surface-pressed); }
 .ui-top-nav__link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 /* 현재 쪽: 글자를 --text + 600 으로 올리고, 밑줄은 항목의 안쪽 여백까지 포함한 폭으로 긋는다(한 글자 메뉴도 38px 이상, 점처럼 짧아지지 않는다) */

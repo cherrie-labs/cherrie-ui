@@ -9,8 +9,12 @@
 }
 .ui-accordion__trigger::-webkit-details-marker { display: none; }
 /* 구분선 사이에 둥근 면이 뜨면 어색하다. 면을 칠하지 않고 제목 밑줄과 아이콘 색으로 누를 수 있음을 보인다 */
-.ui-accordion__trigger:hover .ui-accordion__title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-.ui-accordion__trigger:hover .ui-accordion__icon,
+@media (hover: hover) {
+@media (hover: hover) { .ui-accordion__trigger:hover .ui-accordion__title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; } }
+@media (hover: hover) { .ui-accordion__trigger:hover .ui-accordion__icon { color: var(--text); } }
+}
+/* 누름: 손가락 화면에도 보이게 hover 와 같은 밑줄·아이콘 색을 :active 에 준다. 면은 칠하지 않는다(위 주석) */
+.ui-accordion__trigger:active .ui-accordion__title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .ui-accordion__trigger:active .ui-accordion__icon { color: var(--text); }
 .ui-accordion__trigger:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .ui-accordion__title { flex: 1; min-width: 0; }

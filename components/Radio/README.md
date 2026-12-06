@@ -46,3 +46,9 @@
 - 고르면 바로 화면이 바뀌는 용도로 쓰지 않는다.
 - 꺼짐을 `opacity`로 흐리지 않는다.
 - 선택된 항목을 색 하나로만 알리지 않는다. 안쪽 점이 함께 나타난다.
+
+## 좁은 폭·손가락 화면
+
+- 점은 18px 이지만 누름 범위는 `label` 전체다. 390px 화면에서 선택지는 세로로 쌓는다(`ui-choice-group`).
+- 테두리는 `control-border`(바탕과 3:1 이상)다. hover 때 진해지는 테두리는 마우스가 있는 화면에만 생긴다.
+- 고대비 모드(`forced-colors: active`)에서 테두리는 `CanvasText`, 고른 점은 `Highlight` 면에 `HighlightText` 가운데 점이다.

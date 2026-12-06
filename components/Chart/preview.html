@@ -6,7 +6,8 @@
 <meta charset="utf-8">
 <title>Chart — preview</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
   .pv-stack { display: grid; gap: var(--space-24); }
@@ -43,6 +44,38 @@
           {"month":"2026-10","sub":297000000,"ads":150000000,"fee":97000000},
           {"month":"2026-11","sub":318000000,"ads":158000000,"fee":104000000},
           {"month":"2026-12","sub":341000000,"ads":172000000,"fee":112000000}]}
+      </script></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="pv-cap">지금 계열(key)과 비교 계열(회색) · 끝나지 않은 구간은 점선(partialFrom)</div>
+    <div class="ui-card">
+      <div data-ui="chart" id="pv-current"><script type="application/json" data-chart-spec>
+        {"type":"line","title":"주별 매출","subtitle":"단위: 원","locale":"ko-KR","partialFrom":"12월 1주",
+         "x":{"key":"w","type":"category"},
+         "series":[{"key":"now","label":"올해","role":"current"},{"key":"prev","label":"작년","role":"comparison"}],
+         "y":{"format":"currency"},
+         "data":[
+          {"w":"10월 1주","now":41200000,"prev":38100000},{"w":"10월 2주","now":43800000,"prev":39400000},
+          {"w":"10월 3주","now":42100000,"prev":40200000},{"w":"10월 4주","now":46900000,"prev":41800000},
+          {"w":"11월 1주","now":48300000,"prev":43100000},{"w":"11월 2주","now":51700000,"prev":44900000},
+          {"w":"11월 3주","now":50200000,"prev":46300000},{"w":"11월 4주","now":55800000,"prev":47800000},
+          {"w":"12월 1주","now":31400000,"prev":49200000}]}
+      </script></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="pv-cap">한 계열 막대(data-1) · 이번 달만 집계 중(행의 partial: true)이라 옅고, highlight 로 그 막대 하나만 key</div>
+    <div class="ui-card">
+      <div data-ui="chart" id="pv-partial-bar"><script type="application/json" data-chart-spec>
+        {"type":"bar","title":"월별 주문 수","subtitle":"단위: 건","locale":"ko-KR",
+         "x":{"key":"m","type":"time","format":"month"},
+         "series":[{"key":"n","label":"주문 수"}],"highlight":"2026-12",
+         "y":{"format":"number","unit":"건"},
+         "data":[{"m":"2026-07","n":1820},{"m":"2026-08","n":1960},{"m":"2026-09","n":2140},
+                 {"m":"2026-10","n":2310},{"m":"2026-11","n":2480},{"m":"2026-12","n":640,"partial":true}]}
       </script></div>
     </div>
   </section>

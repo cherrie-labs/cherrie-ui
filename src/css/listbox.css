@@ -42,12 +42,12 @@
   display: flex; align-items: center; gap: var(--space-4); width: 100%; min-height: var(--control-md);
   padding: 0 var(--space-8) 0 var(--space-12);
   background: var(--surface); color: var(--text);
-  border: 1px solid var(--border-strong); border-radius: var(--radius-md);
+  border: 1px solid var(--control-border); border-radius: var(--radius-md);
   cursor: text;
   transition: border-color var(--duration-quick) var(--ease-smooth-out);
 }
 .ui-multi-select__control, .ui-tag-input__control { align-items: flex-start; padding-top: calc((var(--control-md) - 26px) / 2); padding-bottom: calc((var(--control-md) - 26px) / 2); }
-.ui-combobox__control:hover, .ui-multi-select__control:hover, .ui-tag-input__control:hover { border-color: var(--border-hover); }
+@media (hover: hover) { .ui-combobox__control:hover, .ui-multi-select__control:hover, .ui-tag-input__control:hover { border-color: var(--border-hover); } }
 .ui-combobox__control:focus-within, .ui-multi-select__control:focus-within, .ui-tag-input__control:focus-within { border-color: var(--accent); }
 .ui-combobox__control:has(.ui-combobox__input:focus-visible),
 .ui-multi-select__control:has(.ui-multi-select__input:focus-visible),
@@ -71,7 +71,7 @@
   border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-3); cursor: pointer;
 }
 .ui-combobox__control > .ui-combobox__clear, .ui-combobox__control > .ui-combobox__toggle { align-self: center; }
-.ui-combobox__clear:hover, .ui-combobox__toggle:hover, .ui-multi-select__clear:hover, .ui-multi-select__toggle:hover { background: var(--surface-hover); color: var(--text); }
+@media (hover: hover) { .ui-combobox__clear:hover, .ui-combobox__toggle:hover, .ui-multi-select__clear:hover, .ui-multi-select__toggle:hover { background: var(--surface-hover); color: var(--text); } }
 .ui-combobox__clear:focus-visible, .ui-multi-select__clear:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .ui-combobox__clear svg, .ui-combobox__toggle svg, .ui-multi-select__clear svg, .ui-multi-select__toggle svg { width: var(--icon-sm); height: var(--icon-sm); }
 .ui-combobox__clear[hidden], .ui-multi-select__clear[hidden] { display: none; }
