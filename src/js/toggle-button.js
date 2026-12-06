@@ -1,6 +1,7 @@
 /* ToggleButton — 켜고 끄는 단추. aria-pressed 를 바꾸고, 아이콘은 켜지면 fill 굵기로 다시 그린다.
    마크업: <button class="ui-toggle-button" aria-pressed="false"><i class="ui-icon" data-icon="text-b"></i></button>
-   ToggleGroup 안의 단추는 묶음이 켜짐을 맡는다. */
+   ToggleGroup 안의 단추는 묶음이 켜짐을 맡는다. DateRangeInput 의 미리 정한 기간 단추(data-preset)는
+   DateRangeInput 이 고른 기간에 맞춰 aria-pressed 를 정하므로, 이 스크립트가 붙잡지 않는다(누름을 뒤집지 않고 ui-toggle:change 도 보내지 않는다). */
 (() => {
   const SVGNS = "http://www.w3.org/2000/svg";
 
@@ -40,7 +41,7 @@
     }
     btn.addEventListener("click", onClick);
     return function cleanup() { btn.removeEventListener("click", onClick); };
-  }, { selector: ".ui-toggle-button[aria-pressed]" });
+  }, { selector: ".ui-toggle-button[aria-pressed]:not([data-preset])" });
 
   Armatura.toggleButton = {
     set(idOrEl, on) { const b = Armatura.byId(idOrEl); if (b) setPressed(b, !!on); },

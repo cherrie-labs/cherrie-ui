@@ -26,7 +26,7 @@
 </button>
 
 <!-- 단추 줄: 글자 단추(취소) + 주 단추(저장) -->
-<div class="ui-cluster ui-cluster--group">
+<div class="ui-cluster ui-cluster--16">
   <button type="button" class="ui-btn ui-btn--text">취소</button>
   <button type="submit" class="ui-btn ui-btn--primary">저장</button>
 </div>
@@ -43,8 +43,10 @@
 - 글자 단추 `ui-btn--text`는 좌우 여백·바탕·테두리가 없다. 높이는 다른 단추와 같은 `--_h`(기본 `control-h`, 크기 변형이면 그 높이)라 한 줄에 놓으면 세로 가운데가 맞는다. 글자의 왼쪽 끝이 단추의 왼쪽 끝이어서, 위 문단·입력 칸과 같은 시작선에 선다. `--sm`·`--xs`와 함께 써도 좌우 여백은 0이다. 아이콘을 앞에 둘 수 있다(「＋ 줄 더하기」).
 - 글자 단추의 hover는 밑줄이다(1px, 글자 아래 3px). 글자색은 바꾸지 않는다. `accent`가 본문 글자색과 같은 검정이라 색으로는 hover가 보이지 않기 때문이다. 포커스 윤곽은 다른 단추와 같은 2px `focus-ring`이고, 여백이 없으니 글자 상자 둘레에 붙어 그려진다.
 - 아이콘 도구 단추 `ui-btn--ghost`는 바탕·테두리 없는 정사각 단추다. 크기는 밀도 역할 `control-icon`(크기 변형이면 그 높이)이고, 마우스를 올리면 `surface-hover` 면이, 누르면 `surface-pressed` 면이 생긴다. 판 2까지 쓰던 `ui-btn--ghost ui-btn--icon`은 그대로 같은 모양이다.
-- 글자 단추 둘이 나란히 붙으면 그 묶음의 가로 간격(`column-gap`)이 16px가 된다(`:has(> .ui-btn--text + .ui-btn--text)`). 배치 부품 `ui-cluster`·`ui-grid`는 빼고, 제품이 고른 간격(`ui-cluster--16` 등)을 따른다. 제품 CSS가 `gap`을 준 상자도 제품 값이 이긴다(층 밖 CSS). 여백이 없어 묶음 간격 4·8px만으로는 두 낱말이 한 덩어리로 읽히기 때문이다. `margin`이 아니라 간격을 바꾸므로 줄이 감겨도 둘째 줄 첫 단추가 시작선에 선다. 블록 상자처럼 간격이 없는 부모에 단추를 늘어놓지 말고 `ui-cluster ui-cluster--16`으로 묶는다.
-- 부품의 동작 묶음(`Card`·`Dialog`·`Drawer`·`Popover` 바닥, `FormLayout`·`Alert`·`Banner`·`Section`·`Heading`·`List`·`EmptyState`·`InlineConfirm`·`FilterBar`·`Timer` 단추 줄, `MobileNav` 바닥, `HoverCard` 바닥)에서는 글자 단추가 상자 단추 옆에 붙어도 간격이 16px다. 8px이면 글자가 상자에 붙어 보인다. 배치 부품(`ui-cluster`)에서 글자 단추와 상자 단추 사이는 제품이 고른 간격 그대로다. 단추 줄에는 `ui-cluster--group`을 쓴다.
+- 부품의 단추 묶음에서는 글자 단추 옆의 가로 간격(`column-gap`)이 16px다. 글자 단추끼리 붙어도, 글자 단추가 상자 단추 옆에 붙어도 같다. 여백이 없어 묶음 간격 4·8px만으로는 두 낱말이 한 덩어리로 읽히고, 글자가 상자 단추에 붙어 보이기 때문이다. `margin`이 아니라 간격을 바꾸므로 줄이 감겨도 둘째 줄 첫 단추가 시작선에 선다. 이 규칙이 걸리는 묶음은 `ui-btn-group`, `Card`·`Dialog`·`Drawer`·`Popover`·`HoverCard` 바닥, `FormLayout`·`Alert`·`Banner`·`Section`·`Heading`·`List`·`EmptyState`·`InlineConfirm`·`FilterBar`·`Timer` 단추 줄, `MobileNav` 바닥, `DataTable` 일괄 동작, `DateInput` 빠른 고르기다. 이름을 적은 묶음에만 걸어, 다른 부품이 정한 간격(`Calendar` 머리 24 등)과 제품 상자의 다른 자식 사이 간격은 바꾸지 않는다.
+- `TopNav`·`AppShell` 머리 막대의 동작 묶음은 간격 4에 글자 단추 옆 `margin` 12를 더해 16px로 벌린다.
+- 배치 부품(`ui-cluster`·`ui-grid`)과 제품이 만든 상자는 간격을 바꾸지 않는다. 글자 단추가 든 단추 줄은 `ui-cluster ui-cluster--16`으로 묶어, 부품 바닥과 같은 16px를 준다. 블록 상자처럼 간격이 없는 부모에 단추를 늘어놓지 않는다.
+- 줄 첫머리나 끝에 놓인 아이콘 도구 단추(`ui-btn--ghost`)는 아이콘이 단추 가장자리에서 (단추 폭 − 아이콘 폭) ÷ 2만큼 들어가 있다(`regular` 40px 단추의 16px 아이콘이면 12px). 아이콘을 위 문단과 같은 시작선에 세우려면 그 단추에 `margin-inline-start: calc((var(--icon-sm) - var(--control-icon)) / 2)`(끝이면 `margin-inline-end`)를 준다. `TopNav`·`AppShell`의 메뉴 단추가 이 방식이다. 단추 줄에서는 아이콘 도구 단추를 상자 단추 뒤에 둔다.
 - 단추 여럿은 `ui-btn-group`으로 묶는다. 간격은 `gap`이 준다.
 
 ## 소비자가 주는 것
@@ -80,7 +82,7 @@
 
 - 손가락 화면(`pointer: coarse`)과 600px 미만 화면에서 글자가 있는 기본 단추와 `ui-btn--sm`은 모두 44px다. 마우스를 쓰는 좁은 화면에서도 같다. 작은 단추만 44px로 올라가 옆의 40px 기본 단추보다 커지던 것을 없앴다. 390px 화면의 주 동작은 `ui-btn--lg ui-btn--block`으로 한 줄을 채운다.
 - 아이콘 단추(`ui-btn--icon`)의 기본 크기는 밀도 역할 `control-icon`(`compact` 32 · `regular`·`spacious` 40)이다. 표·목록 행 안에 놓인 단추·입력 칸은 행 안 조작 높이 `control-h-row`(28·32·32)를 따르므로 크기 변형을 적지 않는다.
-- `ui-btn--icon`·`ui-btn--ghost`·`ui-btn--text`·`ui-btn--xs`는 손가락 화면과 600px 미만 화면에서 보이는 크기는 그대로 두고, 투명한 `::after`로 누름 범위만 44×44px로 넓힌다. 글자 단추는 가운데를 맞춘 상자를 폭·높이 모두 44px 이상으로 넓히고, 글자가 44px보다 길면 글자 폭 그대로다. 새로고침·알림 같은 아이콘 단추가 여기에 든다. 이 단추를 서로 44px 보다 가깝게 붙이면 누름 범위가 겹치므로 `gap`을 `space-8` 이상 둔다.
+- `ui-btn--icon`·`ui-btn--ghost`·`ui-btn--text`·`ui-btn--xs`는 손가락 화면과 600px 미만 화면에서 보이는 크기는 그대로 두고, 투명한 `::after`로 누름 범위만 44×44px로 넓힌다. 글자 단추는 높이만 44px 이상으로 넓히고 폭은 글자 폭 그대로다. 옆으로 넓히면 「취소」처럼 짧은 글자 단추의 누름 범위가 간격 8px를 넘어 옆 단추를 덮기 때문이다. 새로고침·알림 같은 아이콘 단추가 여기에 든다. 아이콘 단추·아이콘 도구 단추·`xs` 단추를 서로 44px 보다 가깝게 붙이면 누름 범위가 겹치므로 `gap`을 `space-8` 이상 둔다.
 - 누르는 동안 단추가 97%(`scale-medium`)로 줄어든다. 꺼진 단추와 불러오는 중인 단추는 줄지 않는다. 움직임 줄이기 설정에서는 줄지 않고 색만 바뀐다.
 - hover 바탕은 마우스가 있는 화면에만 생긴다. 손가락으로 누른 뒤 hover 색이 남지 않는다. 누르는 동안의 색(`--pressed`)은 모든 변형이 hover 보다 한 단계 진하다.
 - `aria-busy="true"`인 단추는 다시 눌리지 않는다. CSS 가 포인터를 막고, 코어 스크립트(00-core.js)가 키보드 Enter·Space 와 스크립트 클릭을 문서 캡처 단계에서 끊는다.
