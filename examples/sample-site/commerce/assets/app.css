@@ -33,7 +33,7 @@
     .app-orders-desc { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     #main > .ui-stack:has(> .ui-heading-group > .app-orders-desc) { gap: var(--space-16); }
     /* 단계 탭: 칸 안쪽 여백과 건수 앞 틈을 줄여 「끝난 주문 1,134」까지 390px 한 화면에 든다(숫자 중간에서 잘리지 않는다) */
-    #groups .ui-segmented__item { padding-inline: var(--space-6); }
+    #groups { --_pad-x: var(--space-6); }
     #groups .app-seg-count { margin-left: var(--space-2); }
   }
   /* 쌓인 행 세 줄(76px 이하): 1행 주문 번호 · 금액 / 2행 이름(선물) · 상품 · 수량 / 3행 상태 배지 · 시각 */
