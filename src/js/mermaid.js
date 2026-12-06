@@ -3,6 +3,7 @@
 (() => {
   let uid = 0;
   let instances = [];
+  const kept = new WeakMap(); // 문서에서 빠질 때의 보기(다이어그램·원문)와 확대 배율. 다시 붙으면 이어받는다
   let queue = Promise.resolve();
   const cache = {}; // 테마+원문 → 그린 svg. 같은 원문을 다시 그릴 때(글 미리보기) 아낀다
   const cvs = document.createElement("canvas");
@@ -162,6 +163,9 @@
     const caption = (root.getAttribute("data-caption") || (accD && accD[1].replace(/\s+/g, " ").trim()) || "");
     const id = ++uid;
     let z = 1, auto = true, nat = null, state = "idle", view = "diagram", dead = false, timer = 0;
+    const was = kept.get(root);
+    kept.delete(root);
+    if (was) { z = was.z; auto = was.auto; }
 
     root.classList.add("ui-mermaid");
     if (srcEl) srcEl.remove();
@@ -262,7 +266,7 @@
       zoomIn.button.disabled = z >= 3;
     }
     const READABLE = 0.7; // Armatura 로 그린 그림을 저절로 줄이는 한도
-    let fitAll = false;   // 「화면에 맞추기」를 눌렀으면 한도 없이 맞춘다(창 크기가 바뀌어도)
+    let fitAll = was ? was.fitAll : false;   // 「화면에 맞추기」를 눌렀으면 한도 없이 맞춘다(창 크기가 바뀌어도)
     function fit(force = fitAll) {
       if (!nat) return;
       const avail = viewport.clientWidth - 2 * parseFloat(getComputedStyle(viewport).paddingLeft || 0);
@@ -433,7 +437,7 @@
     const entry = { root, redraw() { if (state !== "idle" && !dead) draw(); } };
     instances = instances.filter(i => i.root.isConnected);
     instances.push(entry);
-    setView("diagram");
+    setView(was ? was.view : "diagram");
     refreshPanels();
     if (window.IntersectionObserver) {
       io = new IntersectionObserver(items => {
@@ -449,6 +453,7 @@
       if (io) io.disconnect();
       if (ro) ro.disconnect();
       instances = instances.filter(x => x !== entry);
+      kept.set(root, { view, z, auto, fitAll });
       /* 같은 요소가 문서에 다시 붙으면 setup 이 다시 돈다. 그린 칸을 걷고 원문 요소를 되돌려 둔다 */
       root.textContent = "";
       if (srcEl) root.appendChild(srcEl);

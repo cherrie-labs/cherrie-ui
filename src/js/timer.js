@@ -1,5 +1,6 @@
 (() => {
   const instances = new WeakMap();
+  const kept = new WeakMap(); // 문서에서 빠질 때의 상태·지난 시간. 다시 붙으면 이어받는다
 
   function pad(n) { return n < 10 ? `0${n}` : String(n); }
 
@@ -129,11 +130,23 @@
 
     inst.start = start; inst.pause = pause; inst.reset = reset; inst.toggle = toggle;
     instances.set(el, inst);
+    /* 다시 붙은 타이머는 떼기 직전 상태를 잇는다. 돌던 타이머는 떨어져 있던 동안도 시간이 흐른 것으로 센다 */
+    const was = kept.get(el);
+    kept.delete(el);
+    if (was) {
+      inst.state = was.state; inst.base = was.base; inst.t0 = was.t0;
+      if (inst.state === "running") inst.id = setInterval(tick, 250);
+    }
     paint();
     sync();
-    if (el.hasAttribute("data-timer-autostart")) start();
-    // 같은 요소가 문서에 다시 붙으면 setup 이 다시 돈다. 듣개와 알림 칸을 걷어 두 번 붙지 않게 한다
-    return function cleanup() { stopLoop(); instances.delete(el); el.removeEventListener("click", onClick); live.remove(); };
+    if (was) { if (inst.state === "running") tick(); }
+    else if (el.hasAttribute("data-timer-autostart")) start();
+    // 같은 요소가 문서에 다시 붙으면 setup 이 다시 돈다. 듣개와 알림 칸을 걷어 두 번 붙지 않게 하고 상태는 kept 로 넘긴다
+    return function cleanup() {
+      stopLoop();
+      kept.set(el, { state: inst.state, base: inst.base, t0: inst.t0 });
+      instances.delete(el); el.removeEventListener("click", onClick); live.remove();
+    };
   }
 
   function get(idOrEl) {

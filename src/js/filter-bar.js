@@ -153,6 +153,8 @@
 
     return function cleanup() {
       restore();
+      // 시트가 열린 채 바가 빠지면 시트를 바로 닫는다. 닫지 않고 지우면 close 이벤트가 나지 않아 모달 층 기록에 남는다
+      if (sheet.open) sheet.close();
       if (watch) watch.disconnect();
       groups.forEach(g => {
         g.removeEventListener("click", settle);

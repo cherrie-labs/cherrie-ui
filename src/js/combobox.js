@@ -3,7 +3,7 @@
    그리고 옵션 원천 <select class="ui-combobox__source" hidden>. 목록 상자는 listbox.js 가 준다. */
 (() => {
   const inst = new WeakMap();
-  const kept = new WeakMap(); // 문서에서 빠질 때의 옵션(setOptions 로 받은 목록 포함). 다시 붙으면 이어받는다
+  const kept = new WeakMap(); // 문서에서 빠질 때의 옵션(setOptions 로 받은 목록 포함)과 고른 값. 다시 붙으면 이어받는다
 
   function setup(root) {
     const LB = Armatura.listbox;
@@ -14,10 +14,13 @@
     const isAsync = root.hasAttribute("data-async");
     const creatable = root.hasAttribute("data-creatable");
     const debounceMs = parseInt(root.getAttribute("data-debounce") || "150", 10);
-    let options = kept.get(root) || LB.parseSource(src);
+    const was = kept.get(root);
     kept.delete(root);
+    let options = was ? was.options : LB.parseSource(src);
     let sel = null;
-    options.forEach(o => { if (o.selected && !sel) sel = o; });
+    /* 다시 붙은 칸은 떼기 직전에 고른 값(지운 경우 빈 값)을 쓴다. 원문의 <option selected> 로 돌아가지 않는다 */
+    if (was) sel = was.sel;
+    else options.forEach(o => { if (o.selected && !sel) sel = o; });
     let dirty = false;      // 사용자가 글자를 쳐서 걸러 보는 중
     let loading = false;
     let timer = 0;
@@ -36,7 +39,7 @@
     const ownName = input.getAttribute("name");
     if (name) { hidden.name = name; input.removeAttribute("name"); }
     /* 숨은 칸에 값이 이미 있으면(문서에서 빠졌다가 다시 붙은 칸, 서버가 채운 값) 그 값을 고른 값으로 이어받는다 */
-    if (!sel && hidden.value) {
+    if (!was && !sel && hidden.value) {
       sel = options.find(o => String(o.value) === hidden.value) || (input.value ? { value: hidden.value, label: input.value } : null);
     }
 
@@ -231,7 +234,7 @@
       lb.destroy();
       clear.remove(); toggle.remove();
       inst.delete(root);
-      kept.set(root, options);
+      kept.set(root, { options, sel });
       if (ownName !== null) input.setAttribute("name", ownName);
     };
   }

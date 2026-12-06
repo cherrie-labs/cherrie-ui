@@ -50,8 +50,11 @@ const Armatura = (() => {
     });
   }
   /* data-ui 없이 명령형으로 붙인 행동(Armatura.chart.render 등)의 정리. 요소가 문서에서 빠지면 fn 을 한 번 부른다.
-     돌려준 함수를 부르면 등록을 지운다(행동이 먼저 스스로 정리될 때) */
+     fn 이 함수를 돌려주면 같은 요소가 다시 문서에 붙을 때 그 함수를 한 번 부른다(감시를 다시 걸 때).
+     onRemove 가 돌려준 함수를 부르면 등록을 지운다(행동이 먼저 스스로 정리될 때) */
   const removalHooks = new Map(); // el → Set(fn)
+  const reattach = new WeakMap(); // el → [fn]. 다시 붙을 때 부를 함수
+  const reattachRefs = new Set(); // WeakRef(el). 빠진 요소를 붙잡아 두지 않으려고 약한 참조로 둔다
   function onRemove(el, fn) {
     if (!removalHooks.has(el)) removalHooks.set(el, new Set());
     removalHooks.get(el).add(fn);
@@ -67,6 +70,23 @@ const Armatura = (() => {
       if (el.isConnected || (el !== node && !node.contains(el))) return;
       removalHooks.delete(el);
       set.forEach(fn => {
+        let back = null;
+        try { back = fn(); } catch (err) { setTimeout(() => { throw err; }); }
+        if (typeof back !== "function") return;
+        if (!reattach.has(el)) { reattach.set(el, []); reattachRefs.add(new WeakRef(el)); }
+        reattach.get(el).push(back);
+      });
+    });
+  }
+  function runReattach() {
+    reattachRefs.forEach(ref => {
+      const el = ref.deref();
+      if (!el) { reattachRefs.delete(ref); return; }
+      if (!el.isConnected) return;
+      reattachRefs.delete(ref);
+      const fns = reattach.get(el) || [];
+      reattach.delete(el);
+      fns.forEach(fn => {
         try { fn(); } catch (err) { setTimeout(() => { throw err; }); }
       });
     });
@@ -144,8 +164,15 @@ const Armatura = (() => {
     });
     return true;
   }
-  /* 맨 위 모달. 모달이 열린 동안 그 바깥은 비활성이므로, 그 위에 떠야 하는 것(토스트)은 이 안으로 옮겨 단다 */
-  function modalTop() { return modals[modals.length - 1] || null; }
+  /* 맨 위 모달. 모달이 열린 동안 그 바깥은 비활성이므로, 그 위에 떠야 하는 것(토스트)은 이 안으로 옮겨 단다.
+     열린 채 문서에서 빠진 dialog 는 close 이벤트 없이 사라질 수 있으므로 여기서 걸러 버린다 */
+  function modalTop() {
+    for (let i = modals.length - 1; i >= 0; i--) {
+      if (modals[i].isConnected && modals[i].open) return modals[i];
+      modals.splice(i, 1);
+    }
+    return null;
+  }
   function modalClose(dlg, done) {
     if (!dlg || !dlg.open || dlg.getAttribute("data-state") === "closing") return false;
     leave(dlg, () => { if (dlg.open) dlg.close(); done && done(); });
@@ -326,9 +353,11 @@ const Armatura = (() => {
         removed = true;
         r.removedNodes.forEach(teardown);
       });
+      // 같은 묶음 안에서 붙었다가 다시 빠진 요소(innerHTML 을 연달아 바꾼 경우 등)는 이미 문서 밖이다. 붙이면 정리할 기회가 없어 듣개가 남으므로 건너뛴다
       records.forEach(r => {
-        r.addedNodes.forEach(n => { if (n.nodeType === 1) init(n); });
+        r.addedNodes.forEach(n => { if (n.nodeType === 1 && n.isConnected) init(n); });
       });
+      if (reattachRefs.size && records.some(r => r.addedNodes.length)) runReattach();
       // 선택자 행동도 정말 빠진 요소만 정리하고, 다시 들어오면 새로 붙게 seen 에서 지운다
       if (removed && selectorCleanups.size) {
         selectorCleanups.forEach((c, el) => {
@@ -1518,6 +1547,7 @@ window.Armatura = Armatura;
           Armatura.calendar.mark(el, { "2026-12-05": 3 }, { label: "일정 {n}건" }) → 날마다 표시. */
 (() => {
   const inst = new WeakMap();
+  const kept = new WeakMap(); // data-ui 달력이 문서에서 빠질 때의 상태(snapshot). 다시 붙으면 이어받는다
   let seq = 0;
   let U;
 
@@ -2020,6 +2050,14 @@ window.Armatura = Armatura;
       },
       reset,
       focus: focusStart,
+      /* 지금 설정·값·표시·보는 달. data-ui 달력이 문서에서 빠졌다가 다시 붙을 때 이것으로 다시 만든다 */
+      snapshot() {
+        const opts = {};
+        Object.keys(o).forEach(k => { opts[k] = o[k]; });
+        opts.value = st.value; opts.start = st.start; opts.end = st.end;
+        opts.marks = Object.assign({}, marks);
+        return { opts, vy: st.vy, vm: st.vm };
+      },
       destroy() {
         el.removeEventListener("click", onClick);
         el.removeEventListener("keydown", onKeyDown);
@@ -2062,12 +2100,13 @@ window.Armatura = Armatura;
   Armatura.dateUtil ? boot() : Promise.resolve().then(boot);
   function boot() {
     Armatura.register("calendar", el => {
-      const api = mount(el, fromData(el));
+      // 같은 요소가 문서에 다시 붙으면 setup 이 다시 돈다. 떼기 직전의 설정(setOptions 포함)·고른 값·표시·보는 달을 잇는다
+      const was = kept.get(el);
+      kept.delete(el);
+      const api = mount(el, was ? was.opts : fromData(el));
+      if (was) api.setView(was.vy, was.vm + 1);
       return function cleanup() {
-        // 같은 요소가 문서에 다시 붙으면 setup 이 다시 돈다. 고른 값은 data-* 로 넘긴다
-        const d = el.dataset, r = api.getRange(), v = api.getValue();
-        const put = (k, x) => { if (x) d[k] = x; else delete d[k]; };
-        if (d.mode === "range") { put("start", r.start); put("end", r.end); } else put("value", v);
+        kept.set(el, api.snapshot());
         api.destroy();
       };
     });
@@ -2326,7 +2365,7 @@ window.Armatura = Armatura;
     const fmt = makeValueFormat(spec, loc);
     const texture = !!spec.texture;
     let model = null;
-    let ro = null, disposed = false, raf = 0;
+    let ro = null, disposed = false, paused = false, raf = 0;
     const els = {};
     const scriptNode = root.querySelector("script[data-chart-spec]");
 
@@ -3053,7 +3092,7 @@ window.Armatura = Armatura;
 
     /* ── 크기 ── */
     function sizeCheck() {
-      if (disposed || els.plot.hidden) return;
+      if (disposed || paused || els.plot.hidden) return;
       const w = Math.floor(els.plot.clientWidth);
       if (w > 0 && w !== state.width) { state.width = w; draw(); }
     }
@@ -3070,6 +3109,19 @@ window.Armatura = Armatura;
         for (const k in spec) next[k] = spec[k];
         for (const k2 in patch) next[k2] = patch[k2];
         return render(root, next);
+      },
+      /* 문서에서 빠지면 크기 감시만 멈춘다. 차트와 spec 은 남아 다시 붙으면 resume 으로 감시를 다시 걸고, 그동안 update 도 그대로 된다 */
+      pause() {
+        if (disposed || paused) return;
+        paused = true;
+        if (ro) ro.disconnect();
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      },
+      resume() {
+        if (disposed || !paused) return;
+        paused = false;
+        ro.observe(els.plot);
+        sizeCheck();
       },
       destroy() {
         disposed = true;
@@ -3088,9 +3140,18 @@ window.Armatura = Armatura;
     el.classList.remove("ui-chart--spark", "ui-chart--texture");
     const h = create(el, spec || {});
     inst.set(el, h);
-    /* 명령형으로 그린 차트(data-ui 없음)도 요소가 문서에서 빠지면 크기 감시를 끊는다. data-ui 차트는 등록된 정리 함수가 맡는다 */
+    /* 명령형으로 그린 차트(data-ui 없음)도 요소가 문서에서 빠지면 크기 감시를 멈추고, 다시 붙으면 다시 건다.
+       data-ui 차트는 등록된 정리 함수와 setup 이 맡는다 */
     if (!el.matches('[data-ui~="chart"]') && Armatura.onRemove) {
-      const off = Armatura.onRemove(el, () => { if (inst.get(el) === h) h.destroy(); });
+      let off = null;
+      const watch = () => {
+        off = Armatura.onRemove(el, () => {
+          if (inst.get(el) !== h) return undefined;
+          h.pause();
+          return () => { if (inst.get(el) === h) { h.resume(); watch(); } };
+        });
+      };
+      watch();
       const destroy = h.destroy;
       h.destroy = () => { off(); destroy(); };
     }
@@ -3109,9 +3170,12 @@ window.Armatura = Armatura;
       try { spec = JSON.parse(node.textContent); }
       catch (e) { if (window.console) console.error("Armatura.chart: spec JSON 을 읽지 못했다", e); }
     }
-    if (spec) render(el, spec);
-    // 원문 없이 data-ui 만 단 차트는 스크립트가 Armatura.chart.render 로 그린다. 그 차트도 요소가 빠지면 여기서 정리한다
-    return () => { const h = inst.get(el); if (h) h.destroy(); };
+    // 떼었다 다시 붙은 차트는 그려 둔 차트(update 로 바꾼 spec 포함)의 크기 감시만 다시 건다. 원문 spec 으로 되돌리지 않는다
+    const drawn = inst.get(el);
+    if (drawn) drawn.resume();
+    else if (spec) render(el, spec);
+    // 원문 없이 data-ui 만 단 차트는 스크립트가 Armatura.chart.render 로 그린다. 그 차트도 요소가 빠지면 여기서 감시를 멈춘다
+    return () => { const h = inst.get(el); if (h) h.pause(); };
   });
 
   Armatura.chart = { render, update, niceTicks };
@@ -3625,7 +3689,7 @@ window.Armatura = Armatura;
    그리고 옵션 원천 <select class="ui-combobox__source" hidden>. 목록 상자는 listbox.js 가 준다. */
 (() => {
   const inst = new WeakMap();
-  const kept = new WeakMap(); // 문서에서 빠질 때의 옵션(setOptions 로 받은 목록 포함). 다시 붙으면 이어받는다
+  const kept = new WeakMap(); // 문서에서 빠질 때의 옵션(setOptions 로 받은 목록 포함)과 고른 값. 다시 붙으면 이어받는다
 
   function setup(root) {
     const LB = Armatura.listbox;
@@ -3636,10 +3700,13 @@ window.Armatura = Armatura;
     const isAsync = root.hasAttribute("data-async");
     const creatable = root.hasAttribute("data-creatable");
     const debounceMs = parseInt(root.getAttribute("data-debounce") || "150", 10);
-    let options = kept.get(root) || LB.parseSource(src);
+    const was = kept.get(root);
     kept.delete(root);
+    let options = was ? was.options : LB.parseSource(src);
     let sel = null;
-    options.forEach(o => { if (o.selected && !sel) sel = o; });
+    /* 다시 붙은 칸은 떼기 직전에 고른 값(지운 경우 빈 값)을 쓴다. 원문의 <option selected> 로 돌아가지 않는다 */
+    if (was) sel = was.sel;
+    else options.forEach(o => { if (o.selected && !sel) sel = o; });
     let dirty = false;      // 사용자가 글자를 쳐서 걸러 보는 중
     let loading = false;
     let timer = 0;
@@ -3658,7 +3725,7 @@ window.Armatura = Armatura;
     const ownName = input.getAttribute("name");
     if (name) { hidden.name = name; input.removeAttribute("name"); }
     /* 숨은 칸에 값이 이미 있으면(문서에서 빠졌다가 다시 붙은 칸, 서버가 채운 값) 그 값을 고른 값으로 이어받는다 */
-    if (!sel && hidden.value) {
+    if (!was && !sel && hidden.value) {
       sel = options.find(o => String(o.value) === hidden.value) || (input.value ? { value: hidden.value, label: input.value } : null);
     }
 
@@ -3853,7 +3920,7 @@ window.Armatura = Armatura;
       lb.destroy();
       clear.remove(); toggle.remove();
       inst.delete(root);
-      kept.set(root, options);
+      kept.set(root, { options, sel });
       if (ownName !== null) input.setAttribute("name", ownName);
     };
   }
@@ -5616,6 +5683,7 @@ window.Armatura = Armatura;
    명령형: Armatura.dateRangeInput.get(el) → {getValue, setValue(start,end), setOptions, open, close}. */
 (() => {
   const inst = new WeakMap();
+  const kept = new WeakMap(); // 문서에서 빠질 때 두 칸에 친 글자와 오류 문장. 다시 붙으면 이어받는다(값은 data-start·data-end 로 넘긴다)
   let U;
 
   const PRESETS = {
@@ -5711,7 +5779,8 @@ window.Armatura = Armatura;
     const live = document.createElement("span");
     live.className = "ui-sr-only"; live.setAttribute("role", "status");
     const anchor = host.querySelector(".ui-field__help");
-    host.insertBefore(box, anchor || null);
+    // 떼었다 다시 붙은 칸에는 오류 문장이 남아 있다. 칸은 도움말·오류 문장보다 앞에 둔다
+    host.insertBefore(box, host.querySelector(":scope > .ui-field__help, :scope > .ui-field__error") || anchor || null);
     host.appendChild(hiddenS); host.appendChild(hiddenE); host.appendChild(live);
     if (anchor && anchor.id) { startIn.setAttribute("aria-describedby", anchor.id); endIn.setAttribute("aria-describedby", anchor.id); }
     Armatura.init(box);
@@ -5735,7 +5804,8 @@ window.Armatura = Armatura;
       if (o.isDisabled && o.isDisabled(U.parseISO(iso), iso)) return "이 날짜는 고를 수 없습니다. 다른 날짜를 입력해 주세요.";
       return "";
     }
-    function setError(msg) { U.showError(host, [startIn, endIn], msg, box); }
+    let errText = "";
+    function setError(msg) { errText = msg || ""; U.showError(host, [startIn, endIn], msg, box); }
     function isOff() { return startIn.disabled || startIn.readOnly; }
 
     function days(s, e) { return Math.round((U.parseISO(e) - U.parseISO(s)) / 86400000) + 1; }
@@ -5910,7 +5980,15 @@ window.Armatura = Armatura;
     let si = s0.date ? U.toISO(s0.date) : "", ei = e0.date ? U.toISO(e0.date) : "";
     if (si && ei && ei < si) { const tt = si; si = ei; ei = tt; }
     value = { start: si, end: ei };
-    render(); applyState();
+    render();
+    const was = kept.get(host);
+    kept.delete(host);
+    if (was) {
+      // 잘못 친 글자는 값이 되지 못해 data-* 로 넘어오지 않는다. 친 글자와 오류 문장을 그대로 되살린다
+      startIn.value = was.startText; endIn.value = was.endText;
+      if (was.error) setError(was.error);
+    }
+    applyState();
 
     const api = {
       el: host,
@@ -5937,6 +6015,7 @@ window.Armatura = Armatura;
       host.removeEventListener("focusout", onFocusOut);
       inst.delete(host);
       /* 같은 요소가 문서에 다시 붙으면 setup 이 다시 돈다. 지은 칸을 걷고 지금 값은 data-start·data-end 로 넘긴다 */
+      kept.set(host, { startText: startIn.value, endText: endIn.value, error: errText });
       box.remove(); hiddenS.remove(); hiddenE.remove(); live.remove();
       if (value.start) d.start = value.start; else delete d.start;
       if (value.end) d.end = value.end; else delete d.end;
@@ -7736,7 +7815,7 @@ window.Armatura = Armatura;
 (() => {
   let uid = 0;
   const inst = new WeakMap();
-  const kept = new WeakMap(); // 문서에서 빠질 때의 원문·테마·폭. 다시 붙으면 이어받는다(캔버스 마크업은 그새 부품이 바꿔 놓았을 수 있다)
+  const kept = new WeakMap(); // 문서에서 빠질 때의 원문·테마·폭·코드 펼침. 다시 붙으면 이어받는다(캔버스 마크업은 그새 부품이 바꿔 놓았을 수 있다)
   const THEMES = [{ v: "light", label: "밝음" }, { v: "dark", label: "어두움" }];
   const WIDTHS = [{ v: "wide", label: "넓게" }, { v: "390", label: "390" }];
 
@@ -7901,6 +7980,7 @@ window.Armatura = Armatura;
     if (frame) window.addEventListener("message", onMessage);
     apply(true);
 
+    if (was && was.codeOpen) setCode(true); // 다시 붙은 예시는 코드를 펼쳐 둔 채로 잇는다
     const api = {
       set(o) {
         if (o && (o.theme === "light" || o.theme === "dark")) { theme = o.theme; pinned = true; }
@@ -7923,7 +8003,7 @@ window.Armatura = Armatura;
       window.removeEventListener("message", onMessage);
       inst.delete(root);
       /* 같은 요소가 문서에 다시 붙으면 setup 이 다시 돈다. 지은 막대 단추·코드 칸·iframe 을 걷고 원문과 고른 값은 kept 로 넘긴다 */
-      kept.set(root, { source, theme, width, pinned });
+      kept.set(root, { source, theme, width, pinned, codeOpen: !!codeBox && !codeBox.hidden });
       if (madeControls) controls.remove(); else controls.textContent = "";
       if (codeBox) codeBox.remove();
       if (frame) frame.remove();
@@ -8209,6 +8289,8 @@ window.Armatura = Armatura;
 
     return function cleanup() {
       restore();
+      // 시트가 열린 채 바가 빠지면 시트를 바로 닫는다. 닫지 않고 지우면 close 이벤트가 나지 않아 모달 층 기록에 남는다
+      if (sheet.open) sheet.close();
       if (watch) watch.disconnect();
       groups.forEach(g => {
         g.removeEventListener("click", settle);
@@ -8762,6 +8844,7 @@ window.Armatura = Armatura;
 (() => {
   let uid = 0;
   let instances = [];
+  const kept = new WeakMap(); // 문서에서 빠질 때의 보기(다이어그램·원문)와 확대 배율. 다시 붙으면 이어받는다
   let queue = Promise.resolve();
   const cache = {}; // 테마+원문 → 그린 svg. 같은 원문을 다시 그릴 때(글 미리보기) 아낀다
   const cvs = document.createElement("canvas");
@@ -8921,6 +9004,9 @@ window.Armatura = Armatura;
     const caption = (root.getAttribute("data-caption") || (accD && accD[1].replace(/\s+/g, " ").trim()) || "");
     const id = ++uid;
     let z = 1, auto = true, nat = null, state = "idle", view = "diagram", dead = false, timer = 0;
+    const was = kept.get(root);
+    kept.delete(root);
+    if (was) { z = was.z; auto = was.auto; }
 
     root.classList.add("ui-mermaid");
     if (srcEl) srcEl.remove();
@@ -9021,7 +9107,7 @@ window.Armatura = Armatura;
       zoomIn.button.disabled = z >= 3;
     }
     const READABLE = 0.7; // Armatura 로 그린 그림을 저절로 줄이는 한도
-    let fitAll = false;   // 「화면에 맞추기」를 눌렀으면 한도 없이 맞춘다(창 크기가 바뀌어도)
+    let fitAll = was ? was.fitAll : false;   // 「화면에 맞추기」를 눌렀으면 한도 없이 맞춘다(창 크기가 바뀌어도)
     function fit(force = fitAll) {
       if (!nat) return;
       const avail = viewport.clientWidth - 2 * parseFloat(getComputedStyle(viewport).paddingLeft || 0);
@@ -9192,7 +9278,7 @@ window.Armatura = Armatura;
     const entry = { root, redraw() { if (state !== "idle" && !dead) draw(); } };
     instances = instances.filter(i => i.root.isConnected);
     instances.push(entry);
-    setView("diagram");
+    setView(was ? was.view : "diagram");
     refreshPanels();
     if (window.IntersectionObserver) {
       io = new IntersectionObserver(items => {
@@ -9208,6 +9294,7 @@ window.Armatura = Armatura;
       if (io) io.disconnect();
       if (ro) ro.disconnect();
       instances = instances.filter(x => x !== entry);
+      kept.set(root, { view, z, auto, fitAll });
       /* 같은 요소가 문서에 다시 붙으면 setup 이 다시 돈다. 그린 칸을 걷고 원문 요소를 되돌려 둔다 */
       root.textContent = "";
       if (srcEl) root.appendChild(srcEl);
@@ -9901,12 +9988,15 @@ window.Armatura = Armatura;
    다시 보내기 줄: 안에 [data-otp-timer](남은 시간) 와 [data-otp-resend](단추) 를 두면 data-timer="180"(초)로 시작한다. */
 (() => {
   const inst = new WeakMap();
+  const kept = new WeakMap(); // 문서에서 빠질 때의 값·오류 문장·남은 시간. 다시 붙으면 이어받는다
 
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function clockText(sec) { return `${pad(Math.floor(sec / 60))}:${pad(sec % 60)}`; }
 
   function setup(root) {
     const length = Math.max(1, parseInt(root.getAttribute("data-length") || "6", 10));
+    const was = kept.get(root);
+    kept.delete(root);
     const name = root.getAttribute("data-name");
     let cellsBox = root.querySelector(".ui-otp-input__cells");
     if (!cellsBox) {
@@ -9935,6 +10025,7 @@ window.Armatura = Armatura;
 
     const field = root.closest(".ui-field");
     let errBox = field && field.querySelector(".ui-field__error");
+    const ownErrBox = !errBox;
     if (!errBox) {
       errBox = document.createElement("div");
       errBox.className = "ui-field__error";
@@ -10060,19 +10151,24 @@ window.Armatura = Armatura;
       c.addEventListener("focus", onFocus);
     });
     if (resendBtn) resendBtn.addEventListener("click", onResend);
-    const initVal = digits(root.getAttribute("data-value") || "");
+    // 다시 붙은 칸은 떼기 직전의 값·오류 문장·남은 시간을 쓴다. 원문의 data-value·data-invalid·data-timer 로 돌아가지 않는다
+    const initVal = was ? was.value : digits(root.getAttribute("data-value") || "");
     for (let j = 0; j < initVal.length && j < length; j++) cells[j].value = initVal.charAt(j);
     if (initVal) update(false);
     applyLock();
-    const initErr = root.getAttribute("data-invalid");
+    const initErr = was ? was.error : root.getAttribute("data-invalid");
+    if (was) root.removeAttribute("data-error");
     if (initErr) {
       root.setAttribute("data-error", "");
       cells.forEach(c => { c.setAttribute("aria-invalid", "true"); });
       errBox.querySelector("span").textContent = initErr;
       errBox.hidden = false;
     }
-    const t0 = parseInt(root.getAttribute("data-timer") || "0", 10);
-    if (t0 > 0 && (timerEl || resendBtn)) startTimer(t0);
+    if (was) { if (was.ticking && (timerEl || resendBtn)) startTimer(Math.max(0, was.left - Math.floor((Date.now() - was.at) / 1000))); }
+    else {
+      const t0 = parseInt(root.getAttribute("data-timer") || "0", 10);
+      if (t0 > 0 && (timerEl || resendBtn)) startTimer(t0);
+    }
 
     const api = {
       getValue: value,
@@ -10103,7 +10199,10 @@ window.Armatura = Armatura;
       });
       if (resendBtn) resendBtn.removeEventListener("click", onResend);
       hidden.remove();
+      if (ownErrBox) errBox.remove();
       inst.delete(root);
+      const error = root.hasAttribute("data-error") ? errBox.querySelector("span").textContent : "";
+      kept.set(root, { value: value(), error, ticking: !!tick && left > 0, left, at: Date.now() });
     };
   }
 
@@ -11211,7 +11310,8 @@ window.Armatura = Armatura;
       nav.insertBefore(toggle, list);
     }
     toggle.setAttribute("aria-controls", list.id);
-    toggle.setAttribute("aria-expanded", "false");
+    // 펼침 상태는 nav 의 data-open 이 기억한다. 떼었다 다시 붙은 목차도 펼친 채로 이어진다
+    toggle.setAttribute("aria-expanded", nav.hasAttribute("data-open") ? "true" : "false");
     const currentLabel = toggle.querySelector(".ui-toc__toggle-current");
 
     const foldAt = parseFloat(nav.getAttribute("data-fold"));
@@ -11448,6 +11548,7 @@ window.Armatura = Armatura;
    .ui-tag-input__control > input.ui-tag-input__input. 제안 목록은 <select class="ui-tag-input__source" hidden>. */
 (() => {
   const inst = new WeakMap();
+  const kept = new WeakMap(); // 문서에서 빠질 때의 태그·제안·검사 함수. 다시 붙으면 이어받는다
   const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
   function setup(root) {
@@ -11456,16 +11557,19 @@ window.Armatura = Armatura;
     const input = root.querySelector(".ui-tag-input__input");
     if (!control || !input) return null;
     const src = root.querySelector(".ui-tag-input__source");
-    let suggestions = LB.parseSource(src);
+    const was = kept.get(root);
+    kept.delete(root);
+    let suggestions = was ? was.suggestions : LB.parseSource(src);
     const max = parseInt(root.getAttribute("data-max") || "0", 10);
     const kind = root.getAttribute("data-validate") || "";
     const pattern = root.getAttribute("data-pattern") ? new RegExp(root.getAttribute("data-pattern")) : null;
     const invalidText = root.getAttribute("data-invalid-text") || "";
-    const name = root.getAttribute("data-name") || input.getAttribute("name");
+    const ownName = input.getAttribute("name");
+    const name = root.getAttribute("data-name") || ownName;
     input.removeAttribute("name");
     const basePlaceholder = input.getAttribute("placeholder") || "";
-    let customValidator = null;
-    let tags = [];           // { text, error }
+    let customValidator = was ? was.customValidator : null;
+    let tags = was ? was.tags : [];  // { text, error }
     let transient = "";      // 중복·상한 안내(다음 입력에서 사라진다)
     const field = root.closest(".ui-field");
 
@@ -11475,6 +11579,7 @@ window.Armatura = Armatura;
 
     // 오류 문장 자리: 같은 ui-field 안의 .ui-field__error 를 쓰고, 없으면 만든다.
     let errBox = field && field.querySelector(".ui-field__error");
+    const ownErrBox = !errBox;
     if (!errBox) {
       errBox = document.createElement("div");
       errBox.className = "ui-field__error";
@@ -11665,9 +11770,9 @@ window.Armatura = Armatura;
     control.addEventListener("mousedown", onControlDown);
     root.addEventListener("focusout", onFocusOut);
 
-    // 처음에 들어 있는 태그: data-initial="a,b,c"
+    // 처음에 들어 있는 태그: data-initial="a,b,c". 다시 붙은 칸은 떼기 직전의 태그를 그대로 쓴다
     const init = root.getAttribute("data-initial");
-    if (init) addMany(init.split(","));
+    if (!was && init) addMany(init.split(","));
     else refresh();
 
     const api = {
@@ -11690,7 +11795,16 @@ window.Armatura = Armatura;
       root.removeEventListener("focusout", onFocusOut);
       if (lb) lb.destroy();
       values.remove();
+      control.querySelectorAll(".ui-tag-input__tag").forEach(n => { n.remove(); });
+      if (ownErrBox) {
+        errBox.remove();
+        const rest = (input.getAttribute("aria-describedby") || "").split(/\s+/).filter(t => t && t !== errBox.id);
+        if (rest.length) input.setAttribute("aria-describedby", rest.join(" ")); else input.removeAttribute("aria-describedby");
+      }
+      if (basePlaceholder) input.setAttribute("placeholder", basePlaceholder); else input.removeAttribute("placeholder");
+      if (ownName !== null) input.setAttribute("name", ownName);
       inst.delete(root);
+      kept.set(root, { tags, suggestions, customValidator });
     };
   }
 
@@ -11949,7 +12063,9 @@ window.Armatura = Armatura;
 
     const r0 = U.parseTimeText(d.value || input.value || "");
     if (r0.h != null && !problem(U.toHHMM(r0.h, r0.m))) value = U.toHHMM(r0.h, r0.m);
-    render(); applyState();
+    // 못 읽은 글자(떼었다 다시 붙은 칸에 남은 잘못 친 시각 등)는 지우지 않고 둔다. DateInput 과 같다
+    if (value || !input.value) render(); else hidden.value = "";
+    applyState();
 
     const api = {
       el: host,
@@ -12001,6 +12117,7 @@ window.Armatura = Armatura;
 /* ── timer.js ── */
 (() => {
   const instances = new WeakMap();
+  const kept = new WeakMap(); // 문서에서 빠질 때의 상태·지난 시간. 다시 붙으면 이어받는다
 
   function pad(n) { return n < 10 ? `0${n}` : String(n); }
 
@@ -12130,11 +12247,23 @@ window.Armatura = Armatura;
 
     inst.start = start; inst.pause = pause; inst.reset = reset; inst.toggle = toggle;
     instances.set(el, inst);
+    /* 다시 붙은 타이머는 떼기 직전 상태를 잇는다. 돌던 타이머는 떨어져 있던 동안도 시간이 흐른 것으로 센다 */
+    const was = kept.get(el);
+    kept.delete(el);
+    if (was) {
+      inst.state = was.state; inst.base = was.base; inst.t0 = was.t0;
+      if (inst.state === "running") inst.id = setInterval(tick, 250);
+    }
     paint();
     sync();
-    if (el.hasAttribute("data-timer-autostart")) start();
-    // 같은 요소가 문서에 다시 붙으면 setup 이 다시 돈다. 듣개와 알림 칸을 걷어 두 번 붙지 않게 한다
-    return function cleanup() { stopLoop(); instances.delete(el); el.removeEventListener("click", onClick); live.remove(); };
+    if (was) { if (inst.state === "running") tick(); }
+    else if (el.hasAttribute("data-timer-autostart")) start();
+    // 같은 요소가 문서에 다시 붙으면 setup 이 다시 돈다. 듣개와 알림 칸을 걷어 두 번 붙지 않게 하고 상태는 kept 로 넘긴다
+    return function cleanup() {
+      stopLoop();
+      kept.set(el, { state: inst.state, base: inst.base, t0: inst.t0 });
+      instances.delete(el); el.removeEventListener("click", onClick); live.remove();
+    };
   }
 
   function get(idOrEl) {

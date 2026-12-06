@@ -18370,11 +18370,39 @@ window.SystemData = {
           [
            "`FileUpload`의 파일 이름(`ui-upload__name`)이 말줄임 대신 글자 단위로 꺾여 여러 줄로 보인다",
            "올린 행 높이를 px로 못 박았다면 지운다"
+          ],
+          [
+           "**`data-ui` 행동이 요소가 문서에서 빠질 때 정리된다.** 전에는 `Select` 같은 선택자 행동만 정리 함수가 불렸다. 이제 `data-ui`로 붙은 행동의 정리 함수도 그 요소나 조상이 빠지면 불린다. 같은 요소가 다시 붙으면 행동 함수가 다시 돈다. 같은 순간에 다른 자리로 옮겨진 요소는 건드리지 않는다. 샘플 열아홉 쪽에서 `render`를 다섯 번 다시 부른 시험에서, 전에는 `document`·`window` 듣개(가계부 예산 쪽 140개)와 살아 있는 감시자(이슈 쪽 `MutationObserver`·`ResizeObserver` 각 110개), `body` 아래 시트가 쌓였다. 이제 모두 0개 늘어난다",
+           "제품이 직접 등록한 행동(`Armatura.register`)의 정리 함수가 요소 안에 지은 칸을 걷지 않으면, 요소가 다시 붙을 때 칸이 두 겹이 된다. 정리 함수에서 지은 칸을 걷고 `document`·`window`에 단 듣개를 뗀다. 값은 `data-*`로 넘긴다(`README.md`의 「행동」)"
+          ],
+          [
+           "날짜·시각·기간 칸(`DateInput`·`TimeInput`·`DateTimeInput`·`DateRangeInput`), `CodeBlock`, `Mermaid`, `Example`의 정리 함수가 지은 칸을 걷어 처음 마크업으로 되돌린다. 지금 값은 `data-value`(기간은 `data-start`·`data-end`)에 적어 둔다. 다시 붙은 부품은 빠질 때의 상태를 잇는다. `Combobox`는 옵션과 고른 값(지운 경우 빈 값)을 잇고 원문 `<option selected>`로 돌아가지 않는다. `MultiSelect`는 옵션과 고른 값, `TagInput`은 태그·제안·검사 함수, `OtpInput`은 친 숫자·오류 문장·남은 시간, `Timer`는 상태와 지난 시간(도는 중이면 떨어져 있던 시간도 센다)을 잇는다. `Calendar`는 `setOptions`로 바꾼 설정·고른 날·날마다 표시·보는 달을, `DateRangeInput`은 잘못 친 글자와 오류 문장을, `TimeInput`은 잘못 친 글자를 잇는다. `Mermaid`는 보기(다이어그램·원문)와 배율, `Example`은 코드 펼침, `TableOfContents`는 펼침을 잇는다. `DataTable`은 쪽·불러오는 중·고른 행·펼친 행을 잇고, 빠질 때 모든 행을 처음 순서로 `tbody`에 되돌려 둔다",
+           "문서에서 뺀 칸의 `data-value`·`data-start`·`data-end`를 읽는 코드가 있으면, 그 값이 이제 빠질 때의 값이라는 점을 본다"
+          ],
+          [
+           "`Calendar`가 보는 판(날·달·연)을 `data-mode`가 아니라 `data-view`에 적는다. 전에는 선택 방식 `data-mode=\"range\"`를 `days`로 덮어써, 범위 달력을 다시 붙이면 하루 고르기 달력이 됐다",
+           "제품 CSS가 `.ui-calendar[data-mode=\"months\"]`·`[data-mode=\"years\"]`로 꾸몄다면 `data-view`로 바꾼다"
+          ],
+          [
+           "`Armatura.chart.render`로 그린 차트도 요소가 빠지면 크기 감시(`ResizeObserver`)를 멈추고, 다시 붙으면 다시 건다. 원문 없이 `data-ui=\"chart\"`만 단 차트도 같다. 떨어져 있는 동안과 다시 붙은 뒤에도 `Armatura.chart.update`가 된다",
+           "바꿀 것은 없다"
+          ],
+          [
+           "시트가 열린 채 `FilterBar`가 문서에서 빠지면 시트를 바로 닫는다. `Armatura.modal.top()`은 문서 밖이거나 닫힌 dialog를 건너뛴다. 전에는 문서 밖 dialog가 맨 위 모달로 남아 그 뒤 토스트가 모두 그 안에 들어가 보이지 않았다",
+           "바꿀 것은 없다"
+          ],
+          [
+           "`Combobox`·`MultiSelect` 목록과 `Menu`의 꺼진 항목이 바탕 없이 글자색(`text-disabled`)으로만 보인다. 전에는 `surface-sunken` 바탕이라 밝은 테마에서 가리키는 항목(`surface-hover`)과 같은 회색이었다. `Select` 목록(#16)과 같은 규칙이다. 꺼진 메뉴 항목은 마우스를 올려도 칠하지 않는다",
+           "꺼진 항목에 바탕을 기대한 제품 CSS가 있으면 지운다"
+          ],
+          [
+           "가로형 `MetadataList`(`ui-metadata--horizontal`)의 키 열이 키 글자 6자 폭(`6em`, 목록 폭의 40% 이하)보다 좁아지지 않는다. 키가 짧은 목록을 이어 두면(아코디언 항목마다 목록 하나) 값의 시작선이 같아진다. 예약 상세·예약하기 쪽 목록의 값 시작선이 같아졌다. 상점 상품 쪽 1200px에서 「배송 안내」와 「상품 정보」의 값 시작선이 x=790과 767로 어긋나던 것은, 쪽 CSS가 `--_key-min: 4.5em`을 주어 둘 다 790이 됐다(기본 6em이면 첫 목록 값 칸이 좁아져 한 줄 는다). 최소 폭은 `--_key-min`으로 바꾼다",
+           "키가 짧은 가로형 목록의 값이 전보다 오른쪽에서 시작한다. 더 좁게 두려면 `--_key-min`이나 `--_key-width`를 준다. 6자보다 긴 키가 섞인 목록을 이어 두면 공통 부모에 `--_key-width`를 준다"
           ]
          ]
         }
        ],
-       "count": 57
+       "count": 64
       },
       {
        "title": "새로 생긴 것",
@@ -18383,6 +18411,22 @@ window.SystemData = {
         {
          "t": "ul",
          "items": [
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**코어:** `Armatura.onRemove(el, fn)`. `data-ui` 없이 명령형으로 붙인 행동의 정리 함수를 건다. 요소가 문서에서 빠지면 `fn`을 한 번 부른다. `fn`이 함수를 돌려주면 같은 요소가 다시 문서에 붙을 때 그 함수를 한 번 부른다. `onRemove`가 돌려준 함수를 부르면 등록을 지운다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**화면 캡처(`tools/capture`):** 지연 로딩 사진과 iframe을 load 뒤에 그려진 것까지 불러온 다음 찍는다(`images.mjs`). 전에는 데이터를 받은 뒤 그리는 상점 목록·「많이 팔린 상품」 사진이 빈 칸으로 찍혔다. 쪽을 스크롤하지 않으므로 목차의 현재 절 표시 같은 스크롤 상태가 바뀌지 않는다. `test-lifecycle.mjs`가 행동의 정리와 다시 붙이기, 상태를 가진 부품 열일곱 경우의 「값 바꿈 → 뗌 → 붙임 → 값 비교」를 시험한다."
+            }
+           ]
+          },
           {
            "blocks": [
             {
@@ -18586,7 +18630,7 @@ window.SystemData = {
          ]
         }
        ],
-       "count": 25
+       "count": 27
       },
       {
        "title": "390px에서 달라지는 것",

@@ -47,8 +47,11 @@ const Armatura = (() => {
     });
   }
   /* data-ui 없이 명령형으로 붙인 행동(Armatura.chart.render 등)의 정리. 요소가 문서에서 빠지면 fn 을 한 번 부른다.
-     돌려준 함수를 부르면 등록을 지운다(행동이 먼저 스스로 정리될 때) */
+     fn 이 함수를 돌려주면 같은 요소가 다시 문서에 붙을 때 그 함수를 한 번 부른다(감시를 다시 걸 때).
+     onRemove 가 돌려준 함수를 부르면 등록을 지운다(행동이 먼저 스스로 정리될 때) */
   const removalHooks = new Map(); // el → Set(fn)
+  const reattach = new WeakMap(); // el → [fn]. 다시 붙을 때 부를 함수
+  const reattachRefs = new Set(); // WeakRef(el). 빠진 요소를 붙잡아 두지 않으려고 약한 참조로 둔다
   function onRemove(el, fn) {
     if (!removalHooks.has(el)) removalHooks.set(el, new Set());
     removalHooks.get(el).add(fn);
@@ -64,6 +67,23 @@ const Armatura = (() => {
       if (el.isConnected || (el !== node && !node.contains(el))) return;
       removalHooks.delete(el);
       set.forEach(fn => {
+        let back = null;
+        try { back = fn(); } catch (err) { setTimeout(() => { throw err; }); }
+        if (typeof back !== "function") return;
+        if (!reattach.has(el)) { reattach.set(el, []); reattachRefs.add(new WeakRef(el)); }
+        reattach.get(el).push(back);
+      });
+    });
+  }
+  function runReattach() {
+    reattachRefs.forEach(ref => {
+      const el = ref.deref();
+      if (!el) { reattachRefs.delete(ref); return; }
+      if (!el.isConnected) return;
+      reattachRefs.delete(ref);
+      const fns = reattach.get(el) || [];
+      reattach.delete(el);
+      fns.forEach(fn => {
         try { fn(); } catch (err) { setTimeout(() => { throw err; }); }
       });
     });
@@ -141,8 +161,15 @@ const Armatura = (() => {
     });
     return true;
   }
-  /* 맨 위 모달. 모달이 열린 동안 그 바깥은 비활성이므로, 그 위에 떠야 하는 것(토스트)은 이 안으로 옮겨 단다 */
-  function modalTop() { return modals[modals.length - 1] || null; }
+  /* 맨 위 모달. 모달이 열린 동안 그 바깥은 비활성이므로, 그 위에 떠야 하는 것(토스트)은 이 안으로 옮겨 단다.
+     열린 채 문서에서 빠진 dialog 는 close 이벤트 없이 사라질 수 있으므로 여기서 걸러 버린다 */
+  function modalTop() {
+    for (let i = modals.length - 1; i >= 0; i--) {
+      if (modals[i].isConnected && modals[i].open) return modals[i];
+      modals.splice(i, 1);
+    }
+    return null;
+  }
   function modalClose(dlg, done) {
     if (!dlg || !dlg.open || dlg.getAttribute("data-state") === "closing") return false;
     leave(dlg, () => { if (dlg.open) dlg.close(); done && done(); });
@@ -323,9 +350,11 @@ const Armatura = (() => {
         removed = true;
         r.removedNodes.forEach(teardown);
       });
+      // 같은 묶음 안에서 붙었다가 다시 빠진 요소(innerHTML 을 연달아 바꾼 경우 등)는 이미 문서 밖이다. 붙이면 정리할 기회가 없어 듣개가 남으므로 건너뛴다
       records.forEach(r => {
-        r.addedNodes.forEach(n => { if (n.nodeType === 1) init(n); });
+        r.addedNodes.forEach(n => { if (n.nodeType === 1 && n.isConnected) init(n); });
       });
+      if (reattachRefs.size && records.some(r => r.addedNodes.length)) runReattach();
       // 선택자 행동도 정말 빠진 요소만 정리하고, 다시 들어오면 새로 붙게 seen 에서 지운다
       if (removed && selectorCleanups.size) {
         selectorCleanups.forEach((c, el) => {

@@ -12,7 +12,7 @@
 (() => {
   let uid = 0;
   const inst = new WeakMap();
-  const kept = new WeakMap(); // 문서에서 빠질 때의 원문·테마·폭. 다시 붙으면 이어받는다(캔버스 마크업은 그새 부품이 바꿔 놓았을 수 있다)
+  const kept = new WeakMap(); // 문서에서 빠질 때의 원문·테마·폭·코드 펼침. 다시 붙으면 이어받는다(캔버스 마크업은 그새 부품이 바꿔 놓았을 수 있다)
   const THEMES = [{ v: "light", label: "밝음" }, { v: "dark", label: "어두움" }];
   const WIDTHS = [{ v: "wide", label: "넓게" }, { v: "390", label: "390" }];
 
@@ -177,6 +177,7 @@
     if (frame) window.addEventListener("message", onMessage);
     apply(true);
 
+    if (was && was.codeOpen) setCode(true); // 다시 붙은 예시는 코드를 펼쳐 둔 채로 잇는다
     const api = {
       set(o) {
         if (o && (o.theme === "light" || o.theme === "dark")) { theme = o.theme; pinned = true; }
@@ -199,7 +200,7 @@
       window.removeEventListener("message", onMessage);
       inst.delete(root);
       /* 같은 요소가 문서에 다시 붙으면 setup 이 다시 돈다. 지은 막대 단추·코드 칸·iframe 을 걷고 원문과 고른 값은 kept 로 넘긴다 */
-      kept.set(root, { source, theme, width, pinned });
+      kept.set(root, { source, theme, width, pinned, codeOpen: !!codeBox && !codeBox.hidden });
       if (madeControls) controls.remove(); else controls.textContent = "";
       if (codeBox) codeBox.remove();
       if (frame) frame.remove();

@@ -227,7 +227,9 @@
 
     const r0 = U.parseTimeText(d.value || input.value || "");
     if (r0.h != null && !problem(U.toHHMM(r0.h, r0.m))) value = U.toHHMM(r0.h, r0.m);
-    render(); applyState();
+    // 못 읽은 글자(떼었다 다시 붙은 칸에 남은 잘못 친 시각 등)는 지우지 않고 둔다. DateInput 과 같다
+    if (value || !input.value) render(); else hidden.value = "";
+    applyState();
 
     const api = {
       el: host,
