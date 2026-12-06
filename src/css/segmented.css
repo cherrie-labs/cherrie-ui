@@ -42,6 +42,8 @@
 }
 .ui-segmented--sm .ui-segmented__item { font-size: var(--type-body-sm-size); }
 .ui-segmented__item--icon { padding: 0; }
+/* 작은 분할 선택의 아이콘 칸은 정사각이 아니라 좌우 여백(8)을 둔다(42×26) */
+.ui-segmented--sm .ui-segmented__item--icon { padding: 0 var(--_pad-x); }
 .ui-segmented__item svg { width: var(--icon-sm); height: var(--icon-sm); flex: none; }
 .ui-segmented__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
 @media (hover: hover) {
