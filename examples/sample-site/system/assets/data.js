@@ -678,50 +678,19 @@ window.SystemData = {
   {
    "name": "border-hover",
    "group": "border",
-   "usage": "조작 요소에 포인터가 올라갔을 때의 테두리. 옅은 `control-border`(밝은 테마 86%)보다 한 단계 진하고, 입력 칸 hover 에서 `bg`·`bg-side`·`surface`·`surface-raised`·`surface-sunken` 위 3:1 이상이다(밝은 테마 63%: `bg` 3.50, `bg-side` 3.17, 어두운 테마 `neutral-400` 64.5%). 너무 진하면 마우스를 올렸을 때 검은 선이 튀어 보여 `neutral-500`(51%)에서 올렸다.",
+   "usage": "조작 요소에 포인터가 올라갔을 때의 테두리. 옅은 `control-border`(밝은 테마 86%)보다 한 단계 진해 hover 가 보이는 것이 목적이다(`control-border` 와 1.4:1 이상, check_contrast 의 HOVER_STEPS). 바탕과 3:1 을 요구하지 않는다 — hover 는 손가락 화면·키보드 사용자에게 생기지 않으므로 경계 대비(WCAG 1.4.11)를 대신하지 못한다. 63%(바탕과 3:1)는 평소 테두리 때 「검은 테두리」로 보인다는 의견을 받은 값이라, hover 에서 그 선이 다시 튀지 않게 74%(흰 바탕과 2.31:1)로 내렸다. 링크 밑줄색(Link)·composer·채팅 인용 hover 도 이 값을 쓴다. 어두운 테마는 `neutral-400`(64.5%).",
    "themed": true,
    "values": {
     "light": {
-     "raw": "oklch(63% 0.01 260)",
-     "resolved": "oklch(63% 0.01 260)"
+     "raw": "oklch(74% 0.008 260)",
+     "resolved": "oklch(74% 0.008 260)"
     },
     "dark": {
      "raw": "{neutral-400}",
      "resolved": "oklch(64.5% 0.01 260)"
     }
    },
-   "contrast": [
-    {
-     "on": "bg",
-     "need": 3,
-     "light": 3.5,
-     "dark": 5.89
-    },
-    {
-     "on": "surface",
-     "need": 3,
-     "light": 3.5,
-     "dark": 4.92
-    },
-    {
-     "on": "surface-raised",
-     "need": 3,
-     "light": 3.5,
-     "dark": 4.28
-    },
-    {
-     "on": "surface-sunken",
-     "need": 3,
-     "light": 3.23,
-     "dark": 5.25
-    },
-    {
-     "on": "bg-side",
-     "need": 3,
-     "light": 3.17,
-     "dark": 5.65
-    }
-   ]
+   "contrast": []
   },
   {
    "name": "control-track",
@@ -760,7 +729,7 @@ window.SystemData = {
   {
    "name": "control-border",
    "group": "control",
-   "usage": "누르거나 입력하는 요소의 테두리: 입력 칸·선택 상자·OTP 칸·숫자 입력 칸·보조 단추·칩·토글·「+N」 더보기·파일 올리기 점선. 묶기만 하는 상자는 `border`·`border-subtle`이다. 일부러 옅은 회색(밝은 테마 `neutral-300` 86%, 어두운 테마 `neutral-600` 46%)이라 칸 경계는 바탕과 3:1(WCAG 1.4.11)이 되지 않는다 — 3:1 이 되는 진한 선(63%)은 단추·칸이 검은 테두리처럼 보여 다른 면과 따로 논다는 사용자 의견으로 내렸다. 칸이 어디 있는지는 이름표·안 글자·바탕(`surface`)이 함께 알리고, 마우스를 올리면 `border-hover`(3:1 이상), 포커스는 `focus-ring` 윤곽이 3:1 이상으로 보인다. 체크박스·라디오·스위치처럼 테두리만으로 모양이 보이는 표식은 `check-border`다.",
+   "usage": "누르거나 입력하는 요소의 테두리: 입력 칸·선택 상자·OTP 칸·숫자 입력 칸·보조 단추·칩·토글·「+N」 더보기·파일 올리기 점선. 묶기만 하는 상자는 `border`·`border-subtle`이다. 일부러 옅은 회색(밝은 테마 `neutral-300` 86%, 어두운 테마 `neutral-600` 46%)이라 칸 경계는 바탕과 3:1(WCAG 1.4.11)이 되지 않는다 — 3:1 이 되는 진한 선(63%)은 단추·칸이 검은 테두리처럼 보여 다른 면과 따로 논다는 사용자 의견으로 내렸다. 칸이 어디 있는지는 이름표·안 글자·바탕(`surface`)이 함께 알린다. 평소 경계는 WCAG 1.4.11 을 채우지 않는다 — 사용자 결정에 따른 예외다. 마우스를 올리면 한 단계 진한 `border-hover`, 포커스는 `focus-ring` 윤곽(3:1 이상)이 보인다. 체크박스·라디오·스위치처럼 테두리만으로 모양이 보이는 표식은 `check-border`다.",
    "themed": true,
    "values": {
     "light": {
@@ -1125,6 +1094,18 @@ window.SystemData = {
      "dark": 18.64
     },
     {
+     "on": "bg-subtle",
+     "need": 3,
+     "light": 16.63,
+     "dark": 16.63
+    },
+    {
+     "on": "bg-side",
+     "need": 3,
+     "light": 15.69,
+     "dark": 17.9
+    },
+    {
      "on": "surface",
      "need": 3,
      "light": 17.31,
@@ -1141,12 +1122,6 @@ window.SystemData = {
      "need": 3,
      "light": 15.97,
      "dark": 16.63
-    },
-    {
-     "on": "bg-side",
-     "need": 3,
-     "light": 15.69,
-     "dark": 17.9
     }
    ]
   },
@@ -1337,6 +1312,24 @@ window.SystemData = {
      "dark": 18.64
     },
     {
+     "on": "bg-subtle",
+     "need": 3,
+     "light": 16.63,
+     "dark": 16.63
+    },
+    {
+     "on": "bg-side",
+     "need": 3,
+     "light": 15.69,
+     "dark": 17.9
+    },
+    {
+     "on": "bg-side-hover",
+     "need": 3,
+     "light": 14.3,
+     "dark": 16.22
+    },
+    {
      "on": "surface",
      "need": 3,
      "light": 17.31,
@@ -1355,10 +1348,10 @@ window.SystemData = {
      "dark": 16.63
     },
     {
-     "on": "bg-side",
+     "on": "surface-hover",
      "need": 3,
-     "light": 15.69,
-     "dark": 17.9
+     "light": 15.97,
+     "dark": 11.73
     }
    ]
   },
@@ -6089,7 +6082,7 @@ window.SystemData = {
    "group": "Actions",
    "summary": "값 하나를 고르는 알약 선택 칸. 고른 칸으로 흰 알약이 미끄러진다.",
    "readme": true,
-   "readmeSource": "값 하나를 고르는 알약 선택 칸. 고른 칸으로 흰 알약이 미끄러진다.\n\n## 언제 쓰나\n\n- 두세 개 안에서 값을 고를 때: 월간·연간, 목록·바둑판, 공개 범위. `radiogroup`이다.\n- 같은 자리에서 보는 내용을 바꾸는 일은 `Tabs`의 분할 단추(`ui-tabs--segmented`)다. 탭은 아래의 패널을 바꾸고, SegmentedControl은 **값**을 바꾼다. 폼이나 필터 줄에 놓이면 이쪽이다.\n- 선택지가 넷을 넘거나 글자가 길면 `Select`나 `Radio`로 간다.\n- 켜고 끄는 선택지 둘이면 `Switch`나 `ToggleButton`이 맞다.\n\n## 마크업\n\n```html\n<div class=\"ui-segmented\" data-ui=\"segmented\" role=\"radiogroup\" aria-label=\"청구 주기\">\n  <span class=\"ui-segmented__thumb\" aria-hidden=\"true\"></span>\n  <label class=\"ui-segmented__item\">\n    <input class=\"ui-segmented__input\" type=\"radio\" name=\"cycle\" value=\"month\" checked><span>월간</span>\n  </label>\n  <label class=\"ui-segmented__item\">\n    <input class=\"ui-segmented__input\" type=\"radio\" name=\"cycle\" value=\"year\"><span>연간</span>\n  </label>\n</div>\n```\n\n- 아이콘만: 라벨에 `ui-segmented__item--icon`, 이름은 `input`의 `aria-label`. 아이콘과 글자를 같이 넣어도 된다.\n- 크기: 기본(`control-md`) · `ui-segmented--sm`(`control-sm`). 높이는 틀 바깥 높이다. 한 줄을 채우려면 `ui-segmented--block`.\n- 바깥 틀은 선이 없다. 옅은 바탕(`surface-sunken`)과 `radius-md` 모서리로만 묶고, 고른 칸은 그 위에 그림자(`shadow-sm`)를 단 알약으로 뜬다. 진한 틀 선이 다른 면과 따로 논다는 사용자 의견으로 선을 뺐다(2026-12-06).\n- 고른 칸은 `text` 글자에 600, 안 고른 칸은 `text-2`다. 굵기가 바뀌어 칸 폭이 늘면 스크립트가 알약을 다시 잰다.\n- 쪽 안 거르기(세로 쌓기 `ui-stack` 바로 안)는 내용 폭이다. 줄 폭으로 늘어나지 않는다.\n- 알약 바탕은 `control-selected`다. 밝은 테마에서는 흰색, 어두운 테마에서는 틀(`surface-sunken`)보다 밝은 `neutral-700`이라 어느 테마에서나 고른 칸이 틀과 갈린다.\n\n## 행동\n\n- 실제 `radio` 입력이라 방향키 이동·Tab 한 번 정지·폼 제출이 브라우저 그대로다.\n- 바뀌면 `ui-segmented:change`(`detail.value`)가 오른다. 일반 `change`도 그대로 오른다.\n- 명령형: `Armatura.segmented.value(el)` · `.set(el, 값)`.\n\n## 움직임\n\n- 알약이 고른 칸으로 미끄러진다: `duration-fast`, `ease-smooth-out`(transitions.dev의 탭 이동). 처음 자리는 움직임 없이 잡는다.\n\n## 소비자가 주는 것\n\n- 그룹 이름(`aria-label`)과 `name`·`value`.\n- 시작 선택(`checked`). 늘 하나는 골라져 있어야 한다.\n- 선택이 바뀌었을 때 화면이 할 일.\n\n## 해야 할 것\n\n- 칸 글자는 한두 낱말로 짧게 쓴다.\n- 아이콘만 쓸 때는 `aria-label`을 단다.\n\n## 하지 말 것\n\n- 칸마다 내용 패널을 달지 않는다. 그건 `Tabs`다.\n- 아무것도 고르지 않은 상태를 만들지 않는다.\n- 알약을 `width`로 움직이는 코드를 더하지 않는다.\n\n## 좁은 폭과 넘침\n\n- 칸은 글자 폭 + 같은 좌우 여백이다. 같은 폭이 필요하면 `--block`(칸 폭이 같고 전체 폭)을 쓴다.\n- 칸이 넘치면 마지막 칸 뒤에 여백이 생기고, 더 있는 쪽 끝이 24px 흐려진다(`data-overflow-start`·`data-overflow-end`, 코어 스크립트가 잰다). 고른 칸은 스크립트가 보이는 자리로 스크롤한다.\n- 600px 미만에서 쪽 안 거르기(`ui-stack` 바로 안)가 넘치거나, 바로 다음 형제가 목록·표(`ui-datatable`·`ui-table-wrap`·`ui-list`·`ui-row-list`)이면 화면 끝까지 밀린 띠가 된다. 목록 바로 위라면 칸이 넘치지 않아도 띠다. 조건은 바로 다음 형제일 때만이다 — 합계 글처럼 다른 요소가 사이에 있으면 상자로 남으므로, 그런 글은 분할 선택 위에 둔다.\n- 띠는 쪽 여백(`--page-gutter`)만큼 음수 여백을 쓴다. 안쪽 시작 여백은 쪽 여백에서 칸 좌우 여백(`--_pad-x`, 기본 12px, `--sm` 8px)을 뺀 값이라, 칸 상자가 아니라 첫 칸 글자가 쪽 제목과 같은 선(16)에서 시작한다. 끝 여백은 흐림만큼(24px) 둔다. 띠가 된 줄은 좌우 테두리·모서리·위아래 선이 없다.\n- 칸 좌우 여백을 줄이려면 칸에 `padding-inline`을 주지 말고 분할 선택 요소에 `--_pad-x`를 둔다(예: `#groups { --_pad-x: 6px }`). 칸 padding을 직접 바꾸면 띠 시작 여백 계산과 어긋나 첫 칸 글자가 쪽 여백선에서 벗어난다.\n- 카드·대화상자·서랍·시트·팝오버·앱 틀 상세 안, 그리고 자신이나 조상에 `data-bleed=\"off\"`를 단 줄은 밀리지 않는다. 제목 줄·도구 줄에 놓인 작은 분할 선택(차트/표, 목록/보드)은 세로 쌓기 바로 안이 아니라 상자 그대로다.\n- 알약 자리(`--_x`·`--_w`)는 고른 칸의 실제 자리와 소수점 폭이다. 틀과 칸을 `ResizeObserver`로 보고, 칸이 다시 그려지거나 새로 들어오면 `MutationObserver`가 새 칸을 관찰에 넣고 다시 잰다. Pretendard가 늦게 들어오거나 「전체 1,192」처럼 건수 글자가 바뀌어도 알약이 고른 칸에 맞는다.\n\n## 좁은 폭·손가락 화면\n\n- 손가락 화면(`pointer: coarse`)과 600px 미만 화면에서 틀 높이는 기본·`--sm`·도구 줄 안 모두 44px다. 넓은 화면에서는 기본 40px, `--sm`과 도구 줄 안은 32px다.\n- 누르는 칸은 97%(`scale-medium`)로 줄어든다. 움직임 줄이기 설정에서는 줄지 않고, 흰 알약도 미끄러지지 않고 바로 옮겨 간다.\n- 칸 글자의 hover 색은 마우스가 있는 화면에만 생긴다.\n- 고대비 모드(`forced-colors: active`)에서 고른 칸은 `SelectedItem` 윤곽, 포커스는 `Highlight` 윤곽이다.\n",
+   "readmeSource": "값 하나를 고르는 알약 선택 칸. 고른 칸으로 흰 알약이 미끄러진다.\n\n## 언제 쓰나\n\n- 두세 개 안에서 값을 고를 때: 월간·연간, 목록·바둑판, 공개 범위. `radiogroup`이다.\n- 같은 자리에서 보는 내용을 바꾸는 일은 `Tabs`의 분할 단추(`ui-tabs--segmented`)다. 탭은 아래의 패널을 바꾸고, SegmentedControl은 **값**을 바꾼다. 폼이나 필터 줄에 놓이면 이쪽이다.\n- 선택지가 넷을 넘거나 글자가 길면 `Select`나 `Radio`로 간다.\n- 켜고 끄는 선택지 둘이면 `Switch`나 `ToggleButton`이 맞다.\n\n## 마크업\n\n```html\n<div class=\"ui-segmented\" data-ui=\"segmented\" role=\"radiogroup\" aria-label=\"청구 주기\">\n  <span class=\"ui-segmented__thumb\" aria-hidden=\"true\"></span>\n  <label class=\"ui-segmented__item\">\n    <input class=\"ui-segmented__input\" type=\"radio\" name=\"cycle\" value=\"month\" checked><span>월간</span>\n  </label>\n  <label class=\"ui-segmented__item\">\n    <input class=\"ui-segmented__input\" type=\"radio\" name=\"cycle\" value=\"year\"><span>연간</span>\n  </label>\n</div>\n```\n\n- 아이콘만: 라벨에 `ui-segmented__item--icon`, 이름은 `input`의 `aria-label`. 아이콘과 글자를 같이 넣어도 된다.\n- 크기: 기본(`control-md`) · `ui-segmented--sm`(`control-sm`). 높이는 틀 바깥 높이다. 한 줄을 채우려면 `ui-segmented--block`.\n- 바깥 틀은 선이 없다. 옅은 바탕(`surface-sunken`)과 `radius-md` 모서리로만 묶고, 고른 칸은 그 위에 그림자(`shadow-sm`)를 단 알약으로 뜬다. 진한 틀 선이 다른 면과 따로 논다는 사용자 의견으로 선을 뺐다(2026-12-06).\n- 틀 바탕이 놓인 바탕과 같으면 틀이 사라진다. 앱 틀 옆 띠(`bg-side`)·`ui-sidebar`·`ui-card--sunken`·표 펼친 행 안에서는 틀이 한 단계 진한 `surface-pressed`가 된다. 그 밖의 옅은 바탕(`bg-subtle`·`surface-sunken`) 위에 둘 때는 `ui-segmented--on-sunken`을 단다. `check_contrast.py`가 틀과 바탕이 같아지는 조합을 막는다.\n- 고른 칸은 `text` 글자에 600, 안 고른 칸은 `text-2`다. 굵기가 바뀌어 칸 폭이 늘면 스크립트가 알약을 다시 잰다.\n- 쪽 안 거르기(세로 쌓기 `ui-stack` 바로 안)는 내용 폭이다. 줄 폭으로 늘어나지 않는다.\n- 알약 바탕은 `control-selected`다. 밝은 테마에서는 흰색, 어두운 테마에서는 틀(`surface-sunken`)보다 밝은 `neutral-700`이라 어느 테마에서나 고른 칸이 틀과 갈린다.\n\n## 행동\n\n- 실제 `radio` 입력이라 방향키 이동·Tab 한 번 정지·폼 제출이 브라우저 그대로다.\n- 바뀌면 `ui-segmented:change`(`detail.value`)가 오른다. 일반 `change`도 그대로 오른다.\n- 명령형: `Armatura.segmented.value(el)` · `.set(el, 값)`.\n\n## 움직임\n\n- 알약이 고른 칸으로 미끄러진다: `duration-fast`, `ease-smooth-out`(transitions.dev의 탭 이동). 처음 자리는 움직임 없이 잡는다.\n\n## 소비자가 주는 것\n\n- 그룹 이름(`aria-label`)과 `name`·`value`.\n- 시작 선택(`checked`). 늘 하나는 골라져 있어야 한다.\n- 선택이 바뀌었을 때 화면이 할 일.\n\n## 해야 할 것\n\n- 칸 글자는 한두 낱말로 짧게 쓴다.\n- 아이콘만 쓸 때는 `aria-label`을 단다.\n\n## 하지 말 것\n\n- 칸마다 내용 패널을 달지 않는다. 그건 `Tabs`다.\n- 아무것도 고르지 않은 상태를 만들지 않는다.\n- 알약을 `width`로 움직이는 코드를 더하지 않는다.\n\n## 좁은 폭과 넘침\n\n- 칸은 글자 폭 + 같은 좌우 여백이다. 같은 폭이 필요하면 `--block`(칸 폭이 같고 전체 폭)을 쓴다.\n- 칸이 넘치면 마지막 칸 뒤에 여백이 생기고, 더 있는 쪽 끝이 24px 흐려진다(`data-overflow-start`·`data-overflow-end`, 코어 스크립트가 잰다). 고른 칸은 스크립트가 보이는 자리로 스크롤한다.\n- 600px 미만에서 쪽 안 거르기(`ui-stack` 바로 안)가 넘치거나, 바로 다음 형제가 목록·표(`ui-datatable`·`ui-table-wrap`·`ui-list`·`ui-row-list`)이면 화면 끝까지 밀린 띠가 된다. 목록 바로 위라면 칸이 넘치지 않아도 띠다. 조건은 바로 다음 형제일 때만이다 — 합계 글처럼 다른 요소가 사이에 있으면 상자로 남으므로, 그런 글은 분할 선택 위에 둔다.\n- 띠는 쪽 여백(`--page-gutter`)만큼 음수 여백을 쓴다. 안쪽 시작 여백은 쪽 여백에서 칸 좌우 여백(`--_pad-x`, 기본 12px, `--sm` 8px)을 뺀 값이라, 칸 상자가 아니라 첫 칸 글자가 쪽 제목과 같은 선(16)에서 시작한다. 끝 여백은 흐림만큼(24px) 둔다. 띠가 된 줄은 좌우 테두리·모서리·위아래 선이 없다.\n- 칸 좌우 여백을 줄이려면 칸에 `padding-inline`을 주지 말고 분할 선택 요소에 `--_pad-x`를 둔다(예: `#groups { --_pad-x: 6px }`). 칸 padding을 직접 바꾸면 띠 시작 여백 계산과 어긋나 첫 칸 글자가 쪽 여백선에서 벗어난다.\n- 카드·대화상자·서랍·시트·팝오버·앱 틀 상세 안, 그리고 자신이나 조상에 `data-bleed=\"off\"`를 단 줄은 밀리지 않는다. 제목 줄·도구 줄에 놓인 작은 분할 선택(차트/표, 목록/보드)은 세로 쌓기 바로 안이 아니라 상자 그대로다.\n- 알약 자리(`--_x`·`--_w`)는 고른 칸의 실제 자리와 소수점 폭이다. 틀과 칸을 `ResizeObserver`로 보고, 칸이 다시 그려지거나 새로 들어오면 `MutationObserver`가 새 칸을 관찰에 넣고 다시 잰다. Pretendard가 늦게 들어오거나 「전체 1,192」처럼 건수 글자가 바뀌어도 알약이 고른 칸에 맞는다.\n\n## 좁은 폭·손가락 화면\n\n- 손가락 화면(`pointer: coarse`)과 600px 미만 화면에서 틀 높이는 기본·`--sm`·도구 줄 안 모두 44px다. 넓은 화면에서는 기본 40px, `--sm`과 도구 줄 안은 32px다.\n- 누르는 칸은 97%(`scale-medium`)로 줄어든다. 움직임 줄이기 설정에서는 줄지 않고, 흰 알약도 미끄러지지 않고 바로 옮겨 간다.\n- 칸 글자의 hover 색은 마우스가 있는 화면에만 생긴다.\n- 고대비 모드(`forced-colors: active`)에서 고른 칸은 `SelectedItem` 윤곽, 포커스는 `Highlight` 윤곽이다.\n",
    "previewHeight": 520,
    "thumb": true,
    "usedIn": [
@@ -6756,7 +6749,7 @@ window.SystemData = {
    "group": "Forms",
    "summary": "정해진 목록에서 하나를 고르는 칸. 기본 `select`를 쓰고, 스크립트가 그 위에 Armatura 목록 팝업(Menu와 같은 면)을 얹는다. 휴대폰에서는 같은 목록을 바닥 시트로 연다.",
    "readme": true,
-   "readmeSource": "정해진 목록에서 하나를 고르는 칸. 기본 `select`를 쓰고, 스크립트가 그 위에 Armatura 목록 팝업(Menu와 같은 면)을 얹는다. 휴대폰에서는 같은 목록을 바닥 시트로 연다.\n\n## 언제 쓰나\n\n- 선택지가 대략 다섯 개 이상이고 한 가지만 고를 때 쓴다.\n- 선택지가 둘에서 넷이고 한눈에 비교해야 하면 `Radio`가 낫다.\n- 고를 것이 열 개를 넘어 찾아야 하면 `Combobox`, 여럿을 고르면 `MultiSelect`다.\n- 동작 목록(「더보기」·「복제」·「지우기」)은 `Menu`다. Select 는 폼 값을 고른다.\n\n## 마크업\n\n```html\n<div class=\"ui-field\">\n  <label class=\"ui-field__label\" for=\"role\">역할</label>\n  <div class=\"ui-select-wrap\">\n    <select class=\"ui-select\" id=\"role\">\n      <option>관리자</option>\n      <option selected>편집자</option>\n    </select>\n    <i class=\"ui-icon\" data-icon=\"caret-down\"></i>\n  </div>\n</div>\n```\n\n- `data-ui`를 달지 않는다. 스크립트(`select.js`)가 `select.ui-select`마다 한 번 붙는다. 스크립트가 나중에 그린 마크업 안의 칸에도 붙는다.\n- 화살표 아이콘은 `ui-select-wrap` 안에서 `select` 뒤에 둔다. 감싸개가 없으면 스크립트가 감싸개와 화살표를 만든다.\n- 이름·도움말·오류는 `TextField`와 같은 `ui-field` 틀이다.\n- 작은 칸은 `ui-select--sm`, 큰 칸은 `ui-select--lg`다. 트리거가 같은 클래스를 받는다.\n- 묶음은 `optgroup`, 꺼진 항목은 `option disabled`, 목록에서 뺄 항목은 `option hidden`이다.\n- 여럿 고르기(`multiple`)와 펼친 목록(`size` 2 이상)에는 붙지 않는다. 그 칸은 기본 `select`로 남는다.\n\n## 스크립트가 만드는 것\n\n| 요소 | 하는 일 |\n| --- | --- |\n| 트리거 `button.ui-select.ui-select__trigger` | `role=\"combobox\"`, `aria-haspopup=\"listbox\"`, `aria-expanded`, `aria-controls`. 이름은 원본의 `label`(없으면 원본의 `aria-label`)을 잇는다. `disabled`·`aria-invalid`·`aria-describedby`·`required`(→`aria-required`)를 원본에서 따라 쓴다 |\n| 목록 `div.ui-menu.ui-select__list[role=\"listbox\"]` | 최상위 층(popover)에 뜨고 트리거 아래에 붙는다. 아래에 자리가 없으면 위로 뒤집힌다. 폭은 트리거보다 좁지 않다 |\n| 항목 `div.ui-menu__item.ui-select__option[role=\"option\"]` | Menu 항목과 같은 높이·글자·모서리. 고른 항목은 `aria-selected=\"true\"`와 왼쪽 체크 표시, 꺼진 항목은 `aria-disabled=\"true\"` |\n| 휴대폰 시트 `dialog.ui-bottom-sheet.ui-select__sheet` | 600px 미만 손가락 화면(`pointer: coarse`)에서만 만든다. 제목은 칸 이름표, 본문은 같은 항목 목록(`ui-select__sheet-list`, 항목 48px) |\n\n원본 `select`는 값·폼 제출·`required` 검사·`disabled`·`change` 이벤트의 원천으로 남는다. 트리거 아래에 투명하게 겹쳐 있고, 탭 순서와 낭독에서는 빠진다(`tabindex=\"-1\"`, `aria-hidden=\"true\"`). 이름표를 누르거나 폼 검사가 원본에 포커스를 주면 스크립트가 트리거로 넘긴다. 스크립트가 없으면 원본이 그대로 OS 목록을 연다.\n\n## 행동\n\n- 트리거를 누르면 목록이 열리고, 다시 누르거나 바깥을 누르면 닫힌다. 항목을 누르면 고르고 닫힌다. 포커스는 트리거에 남는다.\n- 닫힌 트리거에서 ↓·↑·Enter·Space를 누르면 열린다. 열면 고른 항목이 활성이다. Home·End는 열면서 첫·끝 항목으로 간다.\n- 열린 목록에서 ↑↓는 한 칸, PageUp·PageDown은 열 칸, Home·End는 처음·끝으로 간다. Enter·Space로 고르고 닫는다. Esc는 고르지 않고 닫는다(대화상자 안이면 대화상자는 닫히지 않는다). Tab은 목록을 닫고 다음 칸으로 간다.\n- 글자를 치면 그 글자로 시작하는 항목으로 간다. 이어 치면 이어진 글자로 찾고, 같은 글자를 거듭 치면 그 글자로 시작하는 다음 항목으로 간다. 한글은 첫소리로도 맞춘다(「ㅂ」→「보통」). 닫힌 트리거에서 치면 열면서 찾는다.\n- 활성 항목은 포커스가 아니라 `aria-activedescendant`로 가리킨다. 시트에서는 목록 자신이 포커스를 받는다.\n- 고르면 스크립트가 원본의 값을 바꾸고, 원본에서 `input`, `change`가 차례로 올라온다. 같은 항목을 다시 고르면 이벤트가 나지 않는다.\n- 원본을 스크립트로 바꿔도 트리거가 따라온다: `select.value = …`, `selectedIndex`, `option` 더하기·지우기, `disabled`·`aria-invalid` 속성, 폼 `reset`. `option.selected`를 직접 바꾸고 `change`를 올리지 않았다면 `Armatura.select.sync(select)`를 부른다.\n- 값이 빈 첫 항목(「선택해 주세요」)이 골라져 있으면 트리거 글자가 자리 글자처럼 옅다(`text-3`).\n- 명령형: `Armatura.select.open(select, { focus, sheet })`, `close(select)`, `sync(select)`. `focus: false`면 포커스를 옮기지 않고, `sheet: false`면 휴대폰에서도 팝업으로 연다.\n\n## 소비자가 주는 것\n\n- 보이는 label과 `for`·`id` 연결. 이름표를 보일 자리가 없는 칸(표 도구 줄의 정렬 등)은 원본에 `aria-label`을 단다.\n- `option` 목록. 아직 고르지 않았다면 첫 `option`에 값이 빈 「선택해 주세요」를 둔다.\n- 오류는 원본에 `aria-invalid=\"true\"`, 도움말·오류의 `id`는 원본의 `aria-describedby`로 잇는다. 트리거가 따라 쓴다.\n- 꺼짐은 원본의 `disabled`다.\n- 값이 바뀐 뒤 할 일은 원본의 `change`로 받는다. 원본의 `click`·`focus`·`mousedown`은 더 오지 않는다.\n\n## 해야 할 것\n\n- 선택지 글자는 사용자가 아는 이름으로 쓴다.\n- 필수인데 고르지 않았다면 오류 문장으로 고르라고 말한다(「공개 범위를 골라 주세요.」).\n- 꺼진 이유를 도움말로 적는다.\n\n## 하지 말 것\n\n- label 없이 쓰지 않는다.\n- 동작을 일으키는 용도로 쓰지 않는다. 고르자마자 화면이 바뀌면 사용자가 놀란다. 그런 일은 `Button`·`Menu`·`Tabs`가 맡는다.\n- 트리거(`ui-select__trigger`)를 마크업에 직접 쓰지 않는다. 스크립트가 만든다.\n- 꺼진 칸을 `opacity`로 흐리지 않는다.\n\n## 움직임\n\n목록은 Menu와 같다. 열림은 `duration-fast`·`scale-medium`에서, 닫힘은 `duration-quick`·`scale-tiny`로 간다. 휴대폰 시트는 BottomSheet 움직임을 따른다.\n\n## 좁은 폭·손가락 화면\n\n- 600px 미만 손가락 화면에서는 목록을 바닥 시트(BottomSheet)로 연다. 절반 높이로 열리고 끌어 올리면 전체가 된다. 항목은 48px(`control-lg`)이고 본문 글자 크기다. 고르면 시트가 닫히고 포커스가 트리거로 돌아온다. 이미 바닥 시트 안에 있는 칸(FilterBar 「필터」 시트 등)은 시트를 겹쳐 쌓지 않고 팝업으로 연다.\n- 손가락 화면(`pointer: coarse`)에서 기본 칸은 44px(`control-md`)이다. `--sm` 칸은 손가락 화면과 600px 미만 화면에서 44px다(넓은 화면 32px). 거르기 줄·DataTable 도구 줄 안의 칸도 같다. 칸 글자는 16px 이상이라 iOS 가 포커스 때 화면을 확대하지 않는다(00-base.css).\n- 테두리는 `control-border`다. 보조 단추·칩·토글·+N과 같은 옅은 회색이라 바탕과 3:1 이 되지 않는다. 칸 경계는 칸 바탕(`surface`)과 이름표가 함께 알린다(README 「색」 절). 마우스를 올리면 `border-hover`(3:1 이상)로 진해지고, 목록이 열린 동안에도 같은 선이다.\n- 고대비 모드(`forced-colors: active`)에서는 포커스 윤곽을 시스템 강조색(`Highlight`)으로, 고른 항목을 `SelectedItem` 윤곽으로 그린다.\n",
+   "readmeSource": "정해진 목록에서 하나를 고르는 칸. 기본 `select`를 쓰고, 스크립트가 그 위에 Armatura 목록 팝업(Menu와 같은 면)을 얹는다. 휴대폰에서는 같은 목록을 바닥 시트로 연다.\n\n## 언제 쓰나\n\n- 선택지가 대략 다섯 개 이상이고 한 가지만 고를 때 쓴다.\n- 선택지가 둘에서 넷이고 한눈에 비교해야 하면 `Radio`가 낫다.\n- 고를 것이 열 개를 넘어 찾아야 하면 `Combobox`, 여럿을 고르면 `MultiSelect`다.\n- 동작 목록(「더보기」·「복제」·「지우기」)은 `Menu`다. Select 는 폼 값을 고른다.\n\n## 마크업\n\n```html\n<div class=\"ui-field\">\n  <label class=\"ui-field__label\" for=\"role\">역할</label>\n  <div class=\"ui-select-wrap\">\n    <select class=\"ui-select\" id=\"role\">\n      <option>관리자</option>\n      <option selected>편집자</option>\n    </select>\n    <i class=\"ui-icon\" data-icon=\"caret-down\"></i>\n  </div>\n</div>\n```\n\n- `data-ui`를 달지 않는다. 스크립트(`select.js`)가 `select.ui-select`마다 한 번 붙는다. 스크립트가 나중에 그린 마크업 안의 칸에도 붙는다.\n- 화살표 아이콘은 `ui-select-wrap` 안에서 `select` 뒤에 둔다. 감싸개가 없으면 스크립트가 블록 감싸개(`div.ui-select-wrap`)와 화살표를 만든다. 그래서 글 줄 안에 둔 `select`도 제 줄을 차지한다.\n- 이름·도움말·오류는 `TextField`와 같은 `ui-field` 틀이다.\n- 작은 칸은 `ui-select--sm`, 큰 칸은 `ui-select--lg`다. 트리거가 같은 클래스를 받는다.\n- 묶음은 `optgroup`, 꺼진 항목은 `option disabled`, 목록에서 뺄 항목은 `option hidden`이다.\n- 여럿 고르기(`multiple`)와 펼친 목록(`size` 2 이상)에는 붙지 않는다. 그 칸은 기본 `select`로 남는다.\n\n## 스크립트가 만드는 것\n\n| 요소 | 하는 일 |\n| --- | --- |\n| 트리거 `button.ui-select.ui-select__trigger` | `role=\"combobox\"`, `aria-haspopup=\"listbox\"`, `aria-expanded`, `aria-controls`. 이름은 원본의 `label`(없으면 원본의 `aria-label`)을 잇는다. `disabled`·`aria-invalid`·`aria-describedby`·`required`(→`aria-required`)를 원본에서 따라 쓴다 |\n| 목록 `div.ui-menu.ui-select__list[role=\"listbox\"]` | 최상위 층(popover)에 뜨고 트리거 아래에 붙는다. 아래에 자리가 없으면 위로 뒤집힌다. 폭은 트리거보다 좁지 않다 |\n| 항목 `div.ui-menu__item.ui-select__option[role=\"option\"]` | Menu 항목과 같은 높이·글자·모서리. 고른 항목은 `aria-selected=\"true\"`와 왼쪽 체크 표시, 꺼진 항목은 `aria-disabled=\"true\"` |\n| 휴대폰 시트 `dialog.ui-bottom-sheet.ui-select__sheet` | 600px 미만 손가락 화면(`pointer: coarse`)에서만 만든다. 제목은 칸 이름표, 본문은 같은 항목 목록(`ui-select__sheet-list`, 항목 48px). 시트 높이는 항목 수에 맞추고(`data-fit`), 화면 절반보다 길면 절반에서 멈춘다. 바닥 시트·시트 모양 대화상자(`ui-overlay--sheet`)·서랍·휴대폰 메뉴 안의 칸은 시트를 겹쳐 쌓지 않고 팝업으로 연다. 시트 `id`에는 번호가 붙어, 같은 `id`의 칸을 다시 그려도 겹치지 않는다. 원본 `select`가 문서에서 빠지면 시트와 감시도 함께 정리된다 |\n\n원본 `select`는 값·폼 제출·`required` 검사·`disabled`·`change` 이벤트의 원천으로 남는다. 트리거 아래에 투명하게 겹쳐 있고, 탭 순서와 낭독에서는 빠진다(`tabindex=\"-1\"`, `aria-hidden=\"true\"`). 이름표를 누르거나 폼 검사가 원본에 포커스를 주면 스크립트가 트리거로 넘긴다. 스크립트가 없으면 원본이 그대로 OS 목록을 연다.\n\n## 행동\n\n- 트리거를 누르면 목록이 열리고, 다시 누르거나 바깥을 누르면 닫힌다. 항목을 누르면 고르고 닫힌다. 포커스는 트리거에 남는다.\n- 닫힌 트리거에서 ↓·↑·Enter·Space를 누르면 열린다. 열면 고른 항목이 활성이다. Home·End는 열면서 첫·끝 항목으로 간다.\n- 열린 목록에서 ↑↓는 한 칸, PageUp·PageDown은 열 칸, Home·End는 처음·끝으로 간다. Enter·Space로 고르고 닫는다. Esc는 고르지 않고 닫는다(대화상자 안이면 대화상자는 닫히지 않는다). Tab은 목록을 닫고 다음 칸으로 간다.\n- 글자를 치면 그 글자로 시작하는 항목으로 간다. 이어 치면 이어진 글자로 찾고, 같은 글자를 거듭 치면 그 글자로 시작하는 다음 항목으로 간다. 한글은 첫소리로도 맞춘다(「ㅂ」→「보통」). 닫힌 트리거에서 치면 열면서 찾는다.\n- 활성 항목은 포커스가 아니라 `aria-activedescendant`로 가리킨다. 시트에서는 목록 자신이 포커스를 받는다.\n- 고르면 스크립트가 원본의 값을 바꾸고, 원본에서 `input`, `change`가 차례로 올라온다. 같은 항목을 다시 고르면 이벤트가 나지 않는다.\n- 원본을 스크립트로 바꿔도 트리거가 따라온다: `select.value = …`, `selectedIndex`, `option` 더하기·지우기, `option`의 `selected`·`label`·`hidden`·`disabled` 속성, 원본의 `disabled`·`aria-invalid` 속성, 폼 `reset`. 속성이 아니라 속성값(`option.selected = true`)을 바꾸고 `change`를 올리지 않았다면 `Armatura.select.sync(select)`를 부른다.\n- 원본의 `aria-invalid`는 한 박자 늦게(다음 마이크로태스크) 트리거에 옮겨진다. 같은 묶음에 틀린 칸이 남았는지 셀 때는 원본 칸만 센다(`[aria-invalid=\"true\"]:not(.ui-select__trigger)`). `field-validate`가 그렇게 센다.\n- 열린 트리거는 테두리 색을 바꾸지 않는다. 열린 것은 목록과 `aria-expanded`가 알린다. 틀린 칸은 열어도 빨간 테두리가 남는다.\n- 꺼진 항목은 바탕 없이 옅은 글자(`text-disabled`)로만 보인다. 키보드·마우스가 가리키는 항목만 `surface-hover` 바탕이다. 손가락으로 연 시트는 가리키는 항목도 칠하지 않는다.\n- 값이 빈 첫 항목(「선택해 주세요」)이 골라져 있으면 트리거 글자가 자리 글자처럼 옅다(`text-3`).\n- 명령형: `Armatura.select.open(select, { focus, sheet })`, `close(select)`, `sync(select)`. `focus: false`면 포커스를 옮기지 않고, `sheet: false`면 휴대폰에서도 팝업으로 연다.\n\n## 소비자가 주는 것\n\n- 보이는 label과 `for`·`id` 연결. 이름표를 보일 자리가 없는 칸(표 도구 줄의 정렬 등)은 원본에 `aria-label`을 단다.\n- `option` 목록. 아직 고르지 않았다면 첫 `option`에 값이 빈 「선택해 주세요」를 둔다.\n- 오류는 원본에 `aria-invalid=\"true\"`, 도움말·오류의 `id`는 원본의 `aria-describedby`로 잇는다. 트리거가 따라 쓴다.\n- 꺼짐은 원본의 `disabled`다.\n- 값이 바뀐 뒤 할 일은 원본의 `change`로 받는다. 원본의 `click`·`focus`·`mousedown`은 더 오지 않는다.\n\n## 해야 할 것\n\n- 선택지 글자는 사용자가 아는 이름으로 쓴다.\n- 필수인데 고르지 않았다면 오류 문장으로 고르라고 말한다(「공개 범위를 골라 주세요.」).\n- 꺼진 이유를 도움말로 적는다.\n\n## 하지 말 것\n\n- label 없이 쓰지 않는다.\n- 동작을 일으키는 용도로 쓰지 않는다. 고르자마자 화면이 바뀌면 사용자가 놀란다. 그런 일은 `Button`·`Menu`·`Tabs`가 맡는다.\n- 트리거(`ui-select__trigger`)를 마크업에 직접 쓰지 않는다. 스크립트가 만든다.\n- 꺼진 칸을 `opacity`로 흐리지 않는다.\n\n## 움직임\n\n목록은 Menu와 같다. 열림은 `duration-fast`·`scale-medium`에서, 닫힘은 `duration-quick`·`scale-tiny`로 간다. 휴대폰 시트는 BottomSheet 움직임을 따른다.\n\n## 좁은 폭·손가락 화면\n\n- 600px 미만 손가락 화면에서는 목록을 바닥 시트(BottomSheet)로 연다. 절반 높이로 열리고 끌어 올리면 전체가 된다. 항목은 48px(`control-lg`)이고 본문 글자 크기다. 고르면 시트가 닫히고 포커스가 트리거로 돌아온다. 이미 바닥 시트 안에 있는 칸(FilterBar 「필터」 시트 등)은 시트를 겹쳐 쌓지 않고 팝업으로 연다.\n- 손가락 화면(`pointer: coarse`)에서 기본 칸은 44px(`control-md`)이다. `--sm` 칸은 손가락 화면과 600px 미만 화면에서 44px다(넓은 화면 32px). 거르기 줄·DataTable 도구 줄 안의 칸도 같다. 칸 글자는 16px 이상이라 iOS 가 포커스 때 화면을 확대하지 않는다(00-base.css).\n- 테두리는 `control-border`다. 보조 단추·칩·토글·+N과 같은 옅은 회색이라 바탕과 3:1 이 되지 않는다. 칸 경계는 칸 바탕(`surface`)과 이름표가 함께 알린다(README 「색」 절). 마우스를 올리면 `border-hover`(3:1 이상)로 진해지고, 목록이 열린 동안에도 같은 선이다.\n- 고대비 모드(`forced-colors: active`)에서는 포커스 윤곽을 시스템 강조색(`Highlight`)으로, 고른 항목을 `SelectedItem` 윤곽으로 그린다.\n",
    "previewHeight": 620,
    "thumb": true,
    "usedIn": [
@@ -14440,6 +14433,10 @@ window.SystemData = {
    },
    {
     "name": "ui-segmented--block",
+    "component": "SegmentedControl"
+   },
+   {
+    "name": "ui-segmented--on-sunken",
     "component": "SegmentedControl"
    },
    {

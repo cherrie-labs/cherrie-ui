@@ -7,7 +7,6 @@
 /* 값이 빈 첫 항목(「선택해 주세요」)이 골라져 있으면 자리 글자처럼 옅게 */
 .ui-select__value[data-placeholder] { color: var(--text-3); }
 .ui-select__trigger:disabled .ui-select__value { color: inherit; }
-.ui-select__trigger[aria-expanded="true"] { border-color: var(--border-hover); }
 .ui-select-wrap:has(> .ui-select__trigger:disabled) > svg { color: var(--text-disabled); }
 
 /* 목록 — Menu 와 같은 면·그림자·모서리·항목 높이(ui-menu · ui-menu__item). 폭은 트리거보다 좁지 않다(스크립트가 min-width 를 준다) */
@@ -20,7 +19,9 @@
 .ui-select__option[data-active]:active { background: var(--surface-pressed); }
 .ui-select__option[aria-selected="true"] { font-weight: 500; }
 .ui-select__option[aria-selected="true"] .ui-menu__check svg { visibility: visible; }
-.ui-select__option[aria-disabled="true"] { cursor: not-allowed; }
+/* 꺼진 항목은 바탕 없이 글자색(text-disabled)으로만 보인다. Menu 의 꺼진 바탕(surface-sunken)은 밝은 테마에서 활성 바탕(surface-hover)과 같은 색이라,
+   목록을 열면 고른 항목과 꺼진 항목이 함께 칠해져 어느 쪽이 현재 항목인지 가릴 수 없다 */
+.ui-select__option[aria-disabled="true"] { background: transparent; cursor: not-allowed; }
 /* 마우스로 가리킨 항목과 키보드 항목이 둘 다 칠해지지 않게, 목록 안의 hover 바탕은 data-active 하나로 그린다 */
 @media (hover: hover) { .ui-select__list .ui-select__option:not([data-active]):hover { background: transparent; } }
 
@@ -28,6 +29,10 @@
 .ui-select__sheet-list { display: grid; gap: 1px; outline: none; }
 .ui-select__sheet-list .ui-select__option { min-height: var(--control-lg); padding: 0 var(--space-12); font: 400 var(--type-title-size)/var(--type-title-line) var(--font-sans); }
 .ui-select__sheet-list:focus-visible .ui-select__option[data-active] { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+/* 손가락으로 연 시트는 활성 항목을 칠하지 않는다(눌러 보지 않은 항목이 눌린 것처럼 보이지 않게). 고른 항목은 체크 표시로 보인다 */
+.ui-select__sheet-list[data-touch] .ui-select__option[data-active]:not(:active) { background: transparent; }
+/* 시트 높이는 항목 수에 맞춘다. 화면 절반보다 길면 절반에서 멈추고(시트 기본), 끌어 올리면 전체가 된다 */
+.ui-select__sheet[data-fit] .ui-bottom-sheet__panel { height: auto; max-height: calc(100% - var(--space-32)); }
 
 /* 고대비 모드: 바탕색이 사라지므로 활성 항목은 Highlight 윤곽으로 그린다(고른 항목의 SelectedItem 윤곽은 00-base.css) */
 @media (forced-colors: active) {

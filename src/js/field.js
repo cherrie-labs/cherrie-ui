@@ -45,8 +45,9 @@
     input.removeAttribute("aria-invalid");
     const field = input.closest(".ui-field");
     const box = field && field.querySelector(".ui-field__error");
-    /* 같은 묶음의 다른 칸이 아직 틀렸으면 문장을 남긴다 */
-    if (box && !(field.querySelector('[aria-invalid="true"]'))) box.hidden = true;
+    /* 같은 묶음의 다른 칸이 아직 틀렸으면 문장을 남긴다.
+       Select 트리거는 원본 select 의 aria-invalid 를 한 박자 늦게(MutationObserver) 따라 하므로 세지 않는다 */
+    if (box && !(field.querySelector('[aria-invalid="true"]:not(.ui-select__trigger)'))) box.hidden = true;
   }
   /* 필수 칸은 비면 틀림. 모든 칸은 값이 있을 때 꼴(type·pattern·min·max·길이)이 틀리면 틀림 */
   function bad(input) {

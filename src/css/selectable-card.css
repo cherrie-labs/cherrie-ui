@@ -18,7 +18,8 @@
 .ui-selectable-card__mark {
   position: absolute; top: var(--space-16); right: var(--space-16);
   display: grid; place-items: center; width: 20px; height: 20px;
-  border: 1.5px solid var(--border-strong); border-radius: var(--radius-full); background: var(--surface); color: var(--check-mark);
+  /* 테두리가 곧 모양인 표식이라 Checkbox·Radio 와 같은 check-border(바탕과 3:1)다 */
+  border: 1.5px solid var(--check-border); border-radius: var(--radius-full); background: var(--surface); color: var(--check-mark);
   transition: background-color var(--duration-quick) var(--ease-smooth-out), border-color var(--duration-quick) var(--ease-smooth-out);
 }
 .ui-selectable-card--check .ui-selectable-card__mark { border-radius: var(--radius-xs); }
@@ -26,7 +27,7 @@
 .ui-selectable-card__mark svg > * { stroke-dasharray: 24; stroke-dashoffset: 25; transition: stroke-dashoffset var(--duration-quick) var(--ease-smooth-out); }
 @media (hover: hover) {
   .ui-selectable-card:hover { border-color: var(--border-strong); }
-  .ui-selectable-card:hover .ui-selectable-card__mark { border-color: var(--border-hover); }
+  .ui-selectable-card:hover .ui-selectable-card__mark { border-color: var(--text-3); }
 }
 /* 고름: 테두리와 표시는 잉크 짝(check-fill · check-mark)이다. 바탕은 그대로 surface 라 고른 카드의 글자 대비가 바뀌지 않는다 */
 .ui-selectable-card:has(input:checked) { border-color: var(--check-fill); background: var(--surface); box-shadow: 0 0 0 1px var(--check-fill); }

@@ -9,6 +9,10 @@
   const inst = new WeakMap();
   const PHONE = "(max-width: 599.98px) and (pointer: coarse)";
   const MIRROR = ["disabled", "required", "aria-invalid", "aria-describedby", "aria-label", "aria-labelledby", "class"];
+  /* 원본 안의 option·optgroup 속성 중 목록과 트리거 글자를 바꾸는 것. 속성 감시(attributeFilter)는 원본과 자식 모두에 걸린다 */
+  const OPTION_ATTRS = ["selected", "label", "hidden", "value"];
+  /* 이미 바닥 시트 모양으로 뜬 층. 이 안의 Select 는 시트를 겹쳐 쌓지 않고 팝업으로 연다 */
+  const SHEET_LIKE = ".ui-bottom-sheet, .ui-overlay--sheet, .ui-drawer, .ui-mobile-menu";
   const CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
   const proto = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value");
   const protoIndex = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "selectedIndex");
@@ -35,7 +39,8 @@
     let wrap = select.parentElement;
     let madeWrap = false;
     if (!wrap || !wrap.classList.contains("ui-select-wrap")) {
-      wrap = el("span", "ui-select-wrap");
+      // 감싸개는 블록(div)이다. 트리거가 감싸개 폭을 채우고 화살표가 그 오른쪽 끝에 놓인다
+      wrap = el("div", "ui-select-wrap");
       select.before(wrap);
       wrap.appendChild(select);
       const caret = el("i", "ui-icon");
@@ -77,6 +82,7 @@
     let mode = null;    // 열린 곳: "pop" | "sheet" | null
     let typed = "", typedAt = 0;
     let pressOpen = false;
+    let pointerType = "";
 
     /* ── 원본과 맞추기 ── */
     function labelIds() {
@@ -111,7 +117,7 @@
     /* ── 목록 그리기 ── */
     function option(o, host) {
       const n = el("div", "ui-menu__item ui-select__option");
-      n.id = `${lid}-o${o.index}`;
+      n.id = `${prefix}-o${o.index}`;
       n.setAttribute("role", "option");
       n.setAttribute("aria-selected", o.selected ? "true" : "false");
       const ck = el("span", "ui-menu__check");
@@ -127,7 +133,9 @@
       else rows.push({ el: n, option: o });
       host.appendChild(n);
     }
+    let prefix = lid; // 항목 id 의 앞부분. 팝업 목록과 시트 목록의 항목 id 가 겹치지 않게 그리는 곳의 id 를 쓴다
     function render(host) {
+      prefix = host.id;
       host.textContent = "";
       rows = [];
       active = -1;
@@ -180,7 +188,7 @@
 
     /* ── 열고 닫기 ── */
     function usesSheet() {
-      return !!(window.matchMedia && window.matchMedia(PHONE).matches && Armatura.bottomSheet && !wrap.closest(".ui-bottom-sheet"));
+      return !!(window.matchMedia && window.matchMedia(PHONE).matches && Armatura.bottomSheet && !wrap.closest(SHEET_LIKE));
     }
     function open(where, noSheet) {
       if (mode || trigger.disabled) return;
@@ -210,20 +218,24 @@
 
     function buildSheet() {
       sheet = el("dialog", "ui-bottom-sheet ui-select__sheet");
-      sheet.id = `${id}-sheet`;
+      // 같은 id 의 select 가 다시 그려져도 시트·항목 id 가 겹치지 않게 번호를 붙인다
+      const sid = `${id}-sheet-${++seq}`;
+      sheet.id = sid;
       sheet.setAttribute("data-ui", "bottom-sheet");
       sheet.setAttribute("data-snap", "half");
+      // 시트 높이는 항목 수에 맞춘다(select.css). 화면 절반을 넘으면 절반에서 멈추고 끌어 올리면 전체가 된다
+      sheet.setAttribute("data-fit", "");
       const title = (select.labels && select.labels[0] ? select.labels[0].textContent : select.getAttribute("aria-label") || "").trim() || "고르기";
       sheet.innerHTML = '<section class="ui-bottom-sheet__panel"><button type="button" class="ui-bottom-sheet__grabber"></button>'
         + '<div class="ui-bottom-sheet__head"><h2 class="ui-bottom-sheet__title"></h2>'
         + '<button type="button" class="ui-bottom-sheet__close" aria-label="닫기" data-ui-close><i class="ui-icon" data-icon="x"></i></button></div>'
         + '<div class="ui-bottom-sheet__body"></div></section>';
       const h = sheet.querySelector(".ui-bottom-sheet__title");
-      h.id = `${id}-sheet-title`;
+      h.id = `${sid}-title`;
       h.textContent = title;
       sheet.setAttribute("aria-labelledby", h.id);
       sheetList = el("div", "ui-select__sheet-list");
-      sheetList.id = `${lid}-sheet`;
+      sheetList.id = `${sid}-list`;
       sheetList.setAttribute("role", "listbox");
       sheetList.setAttribute("aria-labelledby", h.id);
       sheetList.tabIndex = 0;
@@ -234,13 +246,15 @@
       sheet.addEventListener("ui-bottom-sheet:close", () => {
         if (mode === "sheet") { setActive(-1); mode = null; trigger.setAttribute("aria-expanded", "false"); }
       });
-      sheetList.addEventListener("keydown", onKey);
+      // 손가락으로 연 동안은 활성 항목 바탕을 그리지 않는다(눌러 본 적 없는 항목이 칠해져 보이지 않게). 키를 누르면 다시 그린다
+      sheetList.addEventListener("keydown", e => { sheetList.removeAttribute("data-touch"); onKey(e); });
       sheetList.addEventListener("click", onListClick);
     }
     function openSheet(where) {
       if (!sheet) buildSheet();
       render(sheetList);
       syncValue();
+      sheetList.toggleAttribute("data-touch", pointerType === "touch" || pointerType === "pen");
       mode = "sheet";
       trigger.setAttribute("aria-expanded", "true");
       Armatura.bottomSheet.open(sheet);
@@ -268,6 +282,7 @@
       if (e.isComposing || e.metaKey || e.ctrlKey) return;
       const k = e.key;
       if (!mode) {
+        pointerType = "";
         if (k === "ArrowDown" || k === "ArrowUp" || k === "Enter" || k === " " || k === "Home" || k === "End") {
           e.preventDefault();
           open(k === "Home" ? "first" : k === "End" ? "last" : null);
@@ -299,7 +314,7 @@
 
     /* ── 마우스·손가락 ── */
     // 열린 팝업은 트리거를 누르는 순간 바깥 누르기로 먼저 닫힌다. 그 누르기가 곧바로 다시 열지 않게 기억해 둔다
-    function onPointerDown() { pressOpen = mode === "pop"; }
+    function onPointerDown(e) { pressOpen = mode === "pop"; pointerType = e.pointerType || ""; }
     function onClick(e) {
       if (e.detail === 0) return; // 키보드로 생긴 click 은 onKey 가 이미 처리했다
       if (pressOpen || mode) { pressOpen = false; close(true); return; }
@@ -338,11 +353,14 @@
     });
     const watch = new MutationObserver(records => {
       let attrs = false, opts = false;
-      records.forEach(r => { if (r.type === "attributes" && r.target === select) attrs = true; else opts = true; });
+      records.forEach(r => {
+        if (r.type === "attributes" && r.target === select) { if (r.attributeName !== "value") attrs = true; }
+        else if (r.type !== "attributes" || r.target !== select && (OPTION_ATTRS.includes(r.attributeName) || r.attributeName === "disabled")) opts = true;
+      });
       if (attrs) mirror();
       if (opts) { if (mode) render(box()); syncValue(); }
     });
-    watch.observe(select, { attributes: true, attributeFilter: MIRROR, childList: true, subtree: true, characterData: true });
+    watch.observe(select, { attributes: true, attributeFilter: MIRROR.concat(OPTION_ATTRS), childList: true, subtree: true, characterData: true });
     // 바깥 조상의 disabled(fieldset)는 트리거에 포커스가 올 때 다시 본다(focus → mirror)
     const form = select.form;
 

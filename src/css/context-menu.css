@@ -1,6 +1,6 @@
 /* ContextMenu — 모양은 Menu(ui-menu, ui-menu__item …)를 그대로 쓰고, 위치만 포인터 자리에 둔다. */
 [data-ui~="context-menu"] { -webkit-touch-callout: none; }
-.ui-menu.ui-context-menu { --_gap: 0px; position: fixed; z-index: var(--z-dropdown); top: 0; left: 0; outline: none; transform-origin: top left; }
+.ui-menu.ui-context-menu { --_float-gap: 0px; position: fixed; z-index: var(--z-dropdown); top: 0; left: 0; outline: none; transform-origin: top left; }
 .ui-menu.ui-context-menu[data-x="end"] { transform-origin: top right; }
 .ui-menu.ui-context-menu[data-y="end"] { transform-origin: bottom left; }
 .ui-menu.ui-context-menu[data-x="end"][data-y="end"] { transform-origin: bottom right; }

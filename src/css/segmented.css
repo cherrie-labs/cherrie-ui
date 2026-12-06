@@ -1,5 +1,6 @@
 /* SegmentedControl — 값 고르기(radiogroup). 흰 알약이 고른 칸으로 미끄러진다.
-   바깥 틀은 선 없이 옅은 바탕(surface-sunken)과 radius-md 모서리로만 묶는다. 고른 칸은 그 위에 뜬 알약이다. */
+   바깥 틀은 선 없이 옅은 바탕(--_frame, 기본 surface-sunken)과 radius-md 모서리로만 묶는다. 고른 칸은 그 위에 뜬 알약이다.
+   틀 바탕이 놓인 바탕과 같아지면 틀이 사라진다. 옆 띠(bg-side)·옅은 면(bg-subtle·surface-sunken) 위에서는 한 단계 진한 surface-pressed 를 쓴다(check_contrast 의 FRAMES). */
 .ui-segmented {
   /* --_size 는 틀 바깥 높이다. 칸 높이(--_h)는 틀 안쪽 여백(2+2)을 뺀 값이다 */
   --_size: var(--control-md);
@@ -9,7 +10,7 @@
   --_pad-x: var(--space-12);
   position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: max-content; align-items: stretch;
   /* 칸은 글자 폭 + 같은 좌우 여백이다(긴 칸만 넓어지고 짧은 칸에 여백이 몰리지 않는다). 같은 폭이 필요하면 --block */
-  padding: var(--space-2); border: 0; border-radius: var(--radius-md); background: var(--surface-sunken);
+  padding: var(--space-2); border: 0; border-radius: var(--radius-md); background: var(--_frame, var(--surface-sunken));
   isolation: isolate;
   /* 칸이 다 안 들어가면 자르지 않고 가로로 민다. 고른 칸은 스크립트가 보이는 자리로 옮긴다 */
   max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
@@ -28,6 +29,8 @@
 }
 .ui-segmented[data-overflow-start] { --_fade-s: var(--space-24); }
 .ui-segmented[data-overflow-end] { --_fade-e: var(--space-24); }
+/* 옅은 바탕 위: 앱 틀 옆 띠·사이드바·움푹한 카드·표 펼친 행 안. 다른 자리는 --on-sunken 변형을 단다 */
+:is(.ui-app-shell__side, .ui-sidebar, .ui-card--sunken, .ui-table__detail) .ui-segmented, .ui-segmented--on-sunken { --_frame: var(--surface-pressed); }
 .ui-segmented--sm { --_size: var(--control-sm); --_pad-x: var(--space-8); }
 .ui-segmented--block { display: grid; grid-auto-columns: minmax(max-content, 1fr); width: 100%; }
 /* 쪽 안 거르기(제목 아래·목록 위)는 내용 폭이다. 세로 쌓기 안에서도 줄 폭으로 늘어나지 않는다 */
