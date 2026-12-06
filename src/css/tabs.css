@@ -5,8 +5,14 @@
 .ui-tabs__list:is([data-overflow-start], [data-overflow-end]) { padding-inline-end: var(--space-16); }
 .ui-tabs__list[data-overflow-start] { --_fade-s: var(--space-24); }
 .ui-tabs__list[data-overflow-end] { --_fade-e: var(--space-24); }
+/* 흐림은 줄 안쪽(탭)에만 건다. 둘째·셋째 층이 테두리 자리(border-box 빼기 padding-box, 여기서는 아래 1px 선)를 늘 남겨
+   아래 선이 양 끝에서 사라지지 않는다 */
 .ui-tabs__list:is([data-overflow-start], [data-overflow-end]) {
-  mask-image: linear-gradient(to right, transparent, #000 var(--_fade-s, 0px), #000 calc(100% - var(--_fade-e, 0px)), transparent);
+  mask-image:
+    linear-gradient(to right, transparent, #000 var(--_fade-s, 0px), #000 calc(100% - var(--_fade-e, 0px)), transparent),
+    linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+  mask-clip: border-box, border-box, padding-box;
+  mask-composite: add, exclude, add;
 }
 .ui-tabs__tab {
   position: relative; display: inline-flex; align-items: center; gap: var(--space-8);

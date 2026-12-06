@@ -15,10 +15,16 @@
   max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
 }
 .ui-segmented::-webkit-scrollbar { display: none; }
-/* 칸이 넘치면 더 있는 쪽 끝을 24px 흐리고, 마지막 칸 뒤에 여백을 둔다(넘침 표시는 스크립트가 잰다) */
+/* 칸이 넘치면 더 있는 쪽 끝을 24px 흐리고, 마지막 칸 뒤에 여백을 둔다(넘침 표시는 스크립트가 잰다).
+   흐림은 틀 안쪽(칸 줄)에만 건다. 둘째·셋째 층이 테두리 고리(border-box 빼기 padding-box)를 늘 보이게 남겨
+   틀의 위·아래·끝 선과 둥근 모서리가 흐림에 지워지지 않는다 */
 .ui-segmented:is([data-overflow-start], [data-overflow-end]) {
   padding-inline-end: var(--space-16);
-  mask-image: linear-gradient(to right, transparent, #000 var(--_fade-s, 0px), #000 calc(100% - var(--_fade-e, 0px)), transparent);
+  mask-image:
+    linear-gradient(to right, transparent, #000 var(--_fade-s, 0px), #000 calc(100% - var(--_fade-e, 0px)), transparent),
+    linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+  mask-clip: border-box, border-box, padding-box;
+  mask-composite: add, exclude, add;
 }
 .ui-segmented[data-overflow-start] { --_fade-s: var(--space-24); }
 .ui-segmented[data-overflow-end] { --_fade-e: var(--space-24); }
