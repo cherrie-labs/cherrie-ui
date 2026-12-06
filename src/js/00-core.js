@@ -71,19 +71,72 @@ const Armatura = (() => {
 
   const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
 
-  /* 열린 층 안에서만 Tab 이 돈다. 돌려준 함수를 부르면 풀린다. */
-  function trapFocus(container) {
-    function onKey(e) {
-      if (e.key !== "Tab") return;
-      const items = container.querySelectorAll(FOCUSABLE);
-      if (!items.length) return;
-      const first = items[0], last = items[items.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-    }
-    container.addEventListener("keydown", onKey);
-    return () => { container.removeEventListener("keydown", onKey); };
+  /* 모달 층 — <dialog> 의 showModal() 을 쓴다. 최상위 층·바깥 비활성·Tab 가두기·Esc·연 요소로 포커스 복귀는 브라우저가 한다.
+     여기서는 나가는 움직임과 막 누르기만 더한다. 층 요소 자체가 화면을 덮는 막이고 패널은 그 안에 있다. */
+  const modals = []; // 열린 모달, 아래부터(최상위 층의 쌓임 순서)
+  function modalOpen(dlg) {
+    if (!dlg || dlg.open) return false;
+    dlg.removeAttribute("data-state");
+    dlg.showModal();
+    modals.push(dlg);
+    dlg.addEventListener("close", function off() {
+      dlg.removeEventListener("close", off);
+      const i = modals.indexOf(dlg);
+      if (i >= 0) modals.splice(i, 1);
+    });
+    return true;
   }
+  /* 맨 위 모달. 모달이 열린 동안 그 바깥은 비활성이므로, 그 위에 떠야 하는 것(토스트)은 이 안으로 옮겨 단다 */
+  function modalTop() { return modals[modals.length - 1] || null; }
+  function modalClose(dlg, done) {
+    if (!dlg || !dlg.open || dlg.getAttribute("data-state") === "closing") return false;
+    leave(dlg, () => { if (dlg.open) dlg.close(); done && done(); });
+    return true;
+  }
+  /* request() 는 닫아 달라는 요청(Esc·막 누르기)이 올 때 불린다. 막은 누르기와 떼기가 둘 다 막 위여야 한다(글자 끌어 고르기 보호). */
+  function modalBind(dlg, request) {
+    let downOnBackdrop = false;
+    function onCancel(e) { e.preventDefault(); request(e); }
+    function onDown(e) { downOnBackdrop = e.target === dlg; }
+    function onClick(e) { if (downOnBackdrop && e.target === dlg) request(e); downOnBackdrop = false; }
+    dlg.addEventListener("cancel", onCancel);
+    dlg.addEventListener("pointerdown", onDown);
+    dlg.addEventListener("click", onClick);
+    return () => {
+      dlg.removeEventListener("cancel", onCancel);
+      dlg.removeEventListener("pointerdown", onDown);
+      dlg.removeEventListener("click", onClick);
+    };
+  }
+
+  /* 떠 있는 층 — popover 속성으로 최상위 층(top layer)에 띄우고 CSS anchor positioning 으로 기준 요소에 붙인다.
+     부모의 overflow·z-index 에 잘리거나 가려지지 않는다. 자리 잡기(아래에 자리가 없으면 위로 뒤집기 등)는 CSS 가 한다.
+     mode "auto"(기본): 바깥 누르기·Esc 로 브라우저가 닫는다. "manual": 닫기는 부른 쪽이 맡는다. */
+  let anchorSeq = 0;
+  const hasAnchor = !!(window.CSS && CSS.supports && CSS.supports("anchor-name: --a"));
+  const fallbacks = new WeakSet();
+  function floatTo(pop, ref, mode) {
+    if (!pop.hasAttribute("popover")) pop.setAttribute("popover", mode || "auto");
+    pop.removeAttribute("hidden");
+    let name = ref.style.getPropertyValue("anchor-name");
+    if (!name) { name = "--ui-anchor-" + (++anchorSeq); ref.style.setProperty("anchor-name", name); }
+    pop.style.setProperty("position-anchor", name);
+    if (!hasAnchor && !fallbacks.has(pop)) {
+      fallbacks.add(pop);
+      pop.addEventListener("toggle", e => { if (e.newState === "open") fallbackPlace(pop, ref); });
+    }
+  }
+  /* anchor positioning 이 없는 브라우저: 열릴 때 한 번 기준 요소 아래(자리가 없으면 위)에 둔다 */
+  function fallbackPlace(pop, ref) {
+    const r = ref.getBoundingClientRect(), p = pop.getBoundingClientRect(), vw = document.documentElement.clientWidth;
+    let top = r.bottom + 4;
+    if (top + p.height > window.innerHeight && r.top - p.height - 4 > 0) top = r.top - p.height - 4;
+    pop.style.top = top + "px";
+    pop.style.left = Math.max(8, Math.min(r.left, vw - p.width - 8)) + "px";
+  }
+  function isShown(pop) { return pop.matches(":popover-open"); }
+  function show(pop) { if (!isShown(pop)) pop.showPopover(); }
+  function hide(pop) { if (isShown(pop)) pop.hidePopover(); }
 
   function byId(idOrEl) {
     return typeof idOrEl === "string" ? document.getElementById(idOrEl) : idOrEl;
@@ -209,7 +262,9 @@ const Armatura = (() => {
     register,
     init,
     motion: { leave, replay, reduced: reducedMotion },
-    focus: { trap: trapFocus, selector: FOCUSABLE },
+    focus: { selector: FOCUSABLE },
+    modal: { open: modalOpen, close: modalClose, bind: modalBind, top: modalTop },
+    float: { to: floatTo, show, hide, isOpen: isShown },
     byId,
     config,
     now,

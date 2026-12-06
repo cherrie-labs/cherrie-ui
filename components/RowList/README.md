@@ -1,0 +1,55 @@
+표처럼 열이 맞는 목록이다. 행마다 앞 표식·제목·분류·끝 칸이 같은 열 폭을 나눠 써서, 제목이 두 줄이 돼도 옆 칸이 위아래로 맞는다.
+
+## 언제 쓰나
+
+- 할 일·요청·변경처럼 「제목이 주인공이고 옆에 짧은 값 몇 개」가 붙는 목록. 상태 표식(열림·끝남)이 앞에 서고, 끝 칸이 진행 정보를 말한다.
+- 열 머리·정렬·선택이 필요한 데이터 표는 `Table`·`DataTable`이다. 칸 폭이 행마다 달라도 되는 목록은 `List`다.
+
+## 마크업
+
+```html
+<div class="ui-row-list" data-ui="row-list" style="--_cols: 28px minmax(0, 1fr) max-content max-content max-content">
+  <p class="ui-row-list__head">할 일 11개 · 완료 9</p>
+  <ul class="ui-row-list__rows">
+    <li class="ui-row-list__row" role="button" tabindex="0" data-key="t-12">
+      <span class="ui-row-list__mark" aria-label="열림"></span>
+      <span class="ui-row-list__title">큐 조회 응답에 스냅샷 결합</span>
+      <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-2)">API</span></span>
+      <span class="ui-row-list__cell ui-row-list__cell--end ui-row-list__cell--accent">P0</span>
+      <span class="ui-row-list__cell ui-row-list__more"></span>
+    </li>
+    <li class="ui-row-list__row" role="button" tabindex="0" data-key="t-7" data-state="done">
+      <span class="ui-row-list__mark" aria-label="완료"></span>
+      <span class="ui-row-list__title">판정·위반 없음 아지트 Command 호출</span>
+      <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-2)">API</span></span>
+      <span class="ui-row-list__cell ui-row-list__cell--end">10-13 · <a class="ui-link" href="…" target="_blank" rel="noopener">#234<span aria-hidden="true">↗</span></a></span>
+      <span class="ui-row-list__cell ui-row-list__more" title="PR #233 #230">+2</span>
+    </li>
+  </ul>
+</div>
+```
+
+- 열은 `--_cols`로 준다(기본 `28px minmax(0, 1fr) max-content`). 행은 그 열을 subgrid로 나눠 쓴다. 행 안 칸의 개수와 순서가 열과 같아야 한다.
+- 앞 표식(`__mark`): 없음 = 열림(빈 원), `data-state="done"` = 끝남(채움 원 + 체크, 제목이 한 단계 옅어진다), `data-state="blocked"` = 막힘(빨간 테두리 원). 표식에 `aria-label`로 낱말을 준다.
+- 제목(`__title`)은 두 줄까지 보이고 넘치면 자른다. 전체 글자는 행의 `title`에 둔다. 아랫줄 설명은 `<small>`이다.
+- 분류(`__kind`)는 색 점과 낱말이다. 상태가 아니므로 상태 색이 아니라 차트 색(`--_c: var(--data-1)` …)을 쓰고, 한 제품 안에서 분류마다 색을 고정한다.
+- 끝 칸(`__cell--end`)은 오른쪽 정렬·모노다. 상태에 따라 한 칸이 다른 값을 맡는다: 열린 일은 우선순위(`--accent` P0, `--strong` P1), 끝난 일은 완료일과 PR. 둘 이상이면 첫 개만 끝 칸에 두고, 나머지 수 `+n`은 **끝 칸 뒤의 따로 된 열**(`__cell __more`)에 둔다. 끝 칸 안에 붙이면 그 줄만 날짜·번호가 왼쪽으로 밀려 열이 어긋난다. `+n`이 없는 줄도 빈 칸으로 자리를 지킨다.
+- 머리(`__head`)는 표지 한 줄이다(건수는 데이터에서 센다).
+
+## 행동
+
+- `data-ui="row-list"`: `role="button"` 행을 누르거나 Enter·Space를 누르면 `ui-row-list:open`(`detail.key`·`detail.row`)이 난다. 상세 칸(`Armatura.appShell.openDetail`)을 열 때 쓴다.
+- 행 안의 링크·단추는 행보다 먼저 받는다. PR 번호를 눌러도 행이 열리지 않는다.
+- 다른 화면으로 가는 행은 `a.ui-row-list__row`로 쓴다. 그때는 행 안에 링크를 두지 않는다.
+- 고른 행은 `aria-selected="true"`(`accent-soft` 바탕)다.
+
+## 소비자가 주는 것
+
+- 행 데이터와 열 구성. **값이 있는 열만 만든다** — 모든 행에서 비는 열은 `--_cols`에서 빼고 칸도 그리지 않는다(`patterns.md` 「목록은 줄이고 상세는 고정한다」).
+- 480px 이하에서 접을 칸에는 `data-collapse`를 단다.
+
+## 하지 말 것
+
+- 행마다 칸 수를 다르게 두지 않는다. 열이 어긋난다. 값이 없는 칸은 빈 `<span>`으로 자리를 지킨다.
+- 우선순위·완료일·PR을 따로 열로 늘리지 않는다. 끝 칸 하나가 상태에 맞는 값을 맡는다.
+- 분류에 상태 색(초록·빨강)을 쓰지 않는다.

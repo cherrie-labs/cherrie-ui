@@ -1,13 +1,13 @@
 /* Pagination */
 /* 한 줄로 둔다: 「다음」만 둘째 줄로 떨어지지 않게 줄을 바꾸지 않고, 폭이 모자라면(420px 미만) 쪽 번호 목록 대신 「3 / 60」 위치만 보인다.
    폭은 쪽 넘김 자신을 잰다(블록 폭을 받는 자리). DataTable 처럼 줄 안에 놓인 쪽 넘김은 바깥 줄이 폭을 잰다 */
-.ui-pagination { display: flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: var(--space-8); min-width: 0; font: 400 14px/20px var(--font-sans); color: var(--text-2); font-variant-numeric: tabular-nums; white-space: nowrap; container-type: inline-size; }
+.ui-pagination { display: flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: var(--space-8); min-width: 0; font: 400 var(--type-label-size)/var(--type-label-line) var(--font-sans); color: var(--text-2); font-variant-numeric: tabular-nums; white-space: nowrap; container-type: inline-size; }
 .ui-pagination[hidden] { display: none; }
 .ui-pagination__list { display: flex; align-items: center; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
 .ui-pagination__page {
   display: inline-flex; align-items: center; justify-content: center; min-width: var(--control-sm); height: var(--control-sm); padding: 0 var(--space-8);
   border: 0; border-radius: var(--radius-md); background: transparent; color: var(--text-2); cursor: pointer;
-  font: 500 14px/20px var(--font-sans); font-variant-numeric: tabular-nums;
+  font: var(--type-label); font-variant-numeric: tabular-nums;
   transition: background-color var(--duration-quick) var(--ease-smooth-out), color var(--duration-quick) var(--ease-smooth-out);
 }
 .ui-pagination__page:hover { background: var(--surface-hover); color: var(--text); }

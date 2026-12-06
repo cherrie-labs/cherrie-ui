@@ -1,27 +1,27 @@
 /* HoverCard */
 .ui-hover-card-anchor { position: relative; display: inline-block; }
 .ui-hover-card {
-  --_dx: 0px;
-  position: absolute; display: block; z-index: var(--z-dropdown); top: calc(100% + var(--space-8)); left: 0; translate: var(--_dx) 0;
+  --_gap: var(--space-8);
+  position: absolute; display: block; z-index: var(--z-dropdown); top: calc(100% + var(--space-8)); left: 0;
   width: 320px; max-width: calc(100vw - var(--space-16)); padding: var(--space-16);
   background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
-  color: var(--text-2); font: 400 14px/20px var(--font-sans); text-align: left; text-transform: none;
+  color: var(--text-2); font: 400 var(--type-label-size)/var(--type-label-line) var(--font-sans); text-align: left; text-transform: none;
   transform-origin: top left; animation: ui-hover-card-in var(--duration-quick) var(--ease-out);
 }
 .ui-hover-card[hidden] { display: none; }
-/* 트리거와 카드 사이 틈을 메워 포인터가 건너가도 끊기지 않게 한다 */
-.ui-hover-card::before { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--space-8) * -1); height: var(--space-8); }
-.ui-hover-card[data-side="top"] { top: auto; bottom: calc(100% + var(--space-8)); transform-origin: bottom left; }
-.ui-hover-card[data-side="top"]::before { top: 100%; }
-.ui-hover-card[data-state="closing"] { animation: ui-hover-card-out var(--duration-quick) var(--ease-out) forwards; pointer-events: none; }
+/* 트리거와 카드 사이 틈을 메워 포인터가 건너가도 끊기지 않게 한다. 카드가 위로 뒤집혀도 맞도록 위아래 모두 */
+.ui-hover-card::before { content: ""; position: absolute; z-index: -1; inset: calc(var(--space-8) * -1) 0; }
 .ui-hover-card__who { display: block; min-width: 0; }
 .ui-hover-card__name, .ui-hover-card__meta, .ui-hover-card__body { display: block; }
 .ui-hover-card__head { display: flex; align-items: center; gap: var(--space-12); }
-.ui-hover-card__name { margin: 0; font: 600 15px/20px var(--font-sans); color: var(--text); }
-.ui-hover-card__meta { margin: 0; font: 400 13px/20px var(--font-sans); color: var(--text-3); }
+.ui-hover-card__name { margin: 0; font: 600 var(--type-title-size)/var(--type-title-line) var(--font-sans); color: var(--text); }
+.ui-hover-card__meta { margin: 0; font: var(--type-body-sm); color: var(--text-3); }
 .ui-hover-card__body { margin: var(--space-12) 0 0; color: var(--text-2); }
 .ui-hover-card-anchor > :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .ui-hover-card__foot { display: flex; flex-wrap: wrap; gap: var(--space-8); margin-top: var(--space-16); }
 @keyframes ui-hover-card-in { from { opacity: 0; scale: var(--scale-small); } }
-@keyframes ui-hover-card-out { to { opacity: 0; scale: var(--scale-small); } }
 .ui-hover-card a.ui-btn { text-decoration: none; }
+/* 최상위 층의 카드: 열림·닫힘 모두 duration-quick, scale-small */
+.ui-hover-card[popover] { transition-duration: var(--duration-quick); }
+.ui-hover-card[popover]:not(:popover-open) { scale: var(--scale-small); }
+@starting-style { .ui-hover-card:popover-open { opacity: 0; scale: var(--scale-small); } }

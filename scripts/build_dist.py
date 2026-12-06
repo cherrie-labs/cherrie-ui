@@ -65,6 +65,11 @@ def css_index():
     for f in sorted((SRC / "css").glob("*.css")):
         for c in subject_classes(f.read_text()):
             owner.setdefault(c, set()).add(f.name)
+    # 다른 CSS 가 조합 선택자로만 부른 클래스도 이름이 같은 파일을 늘 담는다(.ui-popover → popover.css)
+    for c, files in owner.items():
+        same = SRC / "css" / (c[3:].split("__")[0].split("--")[0] + ".css")
+        if same.exists():
+            files.add(same.name)
     return owner
 
 
@@ -92,7 +97,8 @@ def needs(comp, cidx, jidx):
     names = {n for v in DATA_UI.findall(text) for n in v.split()}
     js = union(jidx, names)
     js |= union(attr_index(), DATA_UI_ATTR.findall(text))
-    js |= union(api_index(), API_USE.findall(text))  # <script> 안의 Armatura.toast.show 같은 호출
+    # data-ui 없이 API 로만 쓰는 컴포넌트(<script> 안의 Armatura.toast.show 등)도 그 API 를 정의한 JS 를 담는다
+    js |= union(api_index(), API_USE.findall(text))
     icons = set(ICON.findall(text))
     return css, js, icons
 

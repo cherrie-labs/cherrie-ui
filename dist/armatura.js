@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format": 4, "namespace": "Armatura", "components": [{"name": "Catalog"}, {"name": "Icon"}, {"name": "Typography"}, {"name": "Accordion"}, {"name": "AppShell"}, {"name": "AspectRatio"}, {"name": "Card"}, {"name": "Cluster"}, {"name": "Container"}, {"name": "Divider"}, {"name": "FormLayout"}, {"name": "Grid"}, {"name": "Link"}, {"name": "ScrollArea"}, {"name": "Section"}, {"name": "Stack"}, {"name": "Table"}, {"name": "Tabs"}, {"name": "Breadcrumb"}, {"name": "MobileNav"}, {"name": "Pagination"}, {"name": "SidebarNav"}, {"name": "Stepper"}, {"name": "TopNav"}, {"name": "Button"}, {"name": "ButtonGroup"}, {"name": "SegmentedControl"}, {"name": "ToggleButton"}, {"name": "ToggleGroup"}, {"name": "Toolbar"}, {"name": "Calendar"}, {"name": "Checkbox"}, {"name": "Combobox"}, {"name": "DateInput"}, {"name": "DateRangeInput"}, {"name": "DateTimeInput"}, {"name": "FileUpload"}, {"name": "MultiSelect"}, {"name": "NumberInput"}, {"name": "OtpInput"}, {"name": "Radio"}, {"name": "Select"}, {"name": "SelectableCard"}, {"name": "Slider"}, {"name": "Switch"}, {"name": "TagInput"}, {"name": "TextField"}, {"name": "TimeInput"}, {"name": "Alert"}, {"name": "Badge"}, {"name": "Banner"}, {"name": "EmptyState"}, {"name": "Progress"}, {"name": "Skeleton"}, {"name": "Spinner"}, {"name": "StatusDot"}, {"name": "Tag"}, {"name": "Toast"}, {"name": "BottomSheet"}, {"name": "CommandPalette"}, {"name": "ContextMenu"}, {"name": "Dialog"}, {"name": "Drawer"}, {"name": "HoverCard"}, {"name": "Menu"}, {"name": "Popover"}, {"name": "Tooltip"}, {"name": "Chart"}, {"name": "DataTable"}, {"name": "List"}, {"name": "MetadataList"}, {"name": "OverflowList"}, {"name": "Stat"}, {"name": "Timeline"}, {"name": "Timer"}, {"name": "Timestamp"}, {"name": "TreeList"}, {"name": "Blockquote"}, {"name": "CodeBlock"}, {"name": "Diagram"}, {"name": "Heading"}, {"name": "Kbd"}, {"name": "Markdown"}, {"name": "Mermaid"}, {"name": "Text"}, {"name": "Avatar"}, {"name": "TemplateAuth"}, {"name": "TemplateEmpty"}, {"name": "TemplateError"}, {"name": "TemplateForm"}, {"name": "TemplateListDetail"}, {"name": "TemplateSettings"}]} */
+/* @ds-bundle: {"format": 4, "namespace": "Armatura", "components": [{"name": "Catalog"}, {"name": "Icon"}, {"name": "Typography"}, {"name": "Accordion"}, {"name": "AppShell"}, {"name": "AspectRatio"}, {"name": "Card"}, {"name": "Cluster"}, {"name": "Container"}, {"name": "Divider"}, {"name": "FormLayout"}, {"name": "Grid"}, {"name": "Link"}, {"name": "ScrollArea"}, {"name": "Section"}, {"name": "Stack"}, {"name": "Table"}, {"name": "Tabs"}, {"name": "Breadcrumb"}, {"name": "MobileNav"}, {"name": "Pagination"}, {"name": "SectionSummary"}, {"name": "SidebarNav"}, {"name": "Stepper"}, {"name": "TopNav"}, {"name": "Button"}, {"name": "ButtonGroup"}, {"name": "SegmentedControl"}, {"name": "ToggleButton"}, {"name": "ToggleGroup"}, {"name": "Toolbar"}, {"name": "Calendar"}, {"name": "Checkbox"}, {"name": "Combobox"}, {"name": "Composer"}, {"name": "DateInput"}, {"name": "DateRangeInput"}, {"name": "DateTimeInput"}, {"name": "FileUpload"}, {"name": "MultiSelect"}, {"name": "NumberInput"}, {"name": "OtpInput"}, {"name": "Radio"}, {"name": "Select"}, {"name": "SelectableCard"}, {"name": "Slider"}, {"name": "Switch"}, {"name": "TagInput"}, {"name": "TextField"}, {"name": "TimeInput"}, {"name": "Alert"}, {"name": "Badge"}, {"name": "Banner"}, {"name": "EmptyState"}, {"name": "InlineConfirm"}, {"name": "Progress"}, {"name": "Skeleton"}, {"name": "Spinner"}, {"name": "StatusDot"}, {"name": "Tag"}, {"name": "Toast"}, {"name": "BottomSheet"}, {"name": "ChatPanel"}, {"name": "CommandPalette"}, {"name": "ContextMenu"}, {"name": "Dialog"}, {"name": "Drawer"}, {"name": "HoverCard"}, {"name": "Menu"}, {"name": "Popover"}, {"name": "Tooltip"}, {"name": "Chart"}, {"name": "DataTable"}, {"name": "FilterBar"}, {"name": "List"}, {"name": "MetadataList"}, {"name": "OverflowList"}, {"name": "RowList"}, {"name": "Stat"}, {"name": "StatusBar"}, {"name": "Timeline"}, {"name": "Timer"}, {"name": "Timestamp"}, {"name": "TreeList"}, {"name": "Blockquote"}, {"name": "Chat"}, {"name": "CodeBlock"}, {"name": "Diagram"}, {"name": "Heading"}, {"name": "Kbd"}, {"name": "Markdown"}, {"name": "Mermaid"}, {"name": "Text"}, {"name": "Avatar"}, {"name": "TemplateAuth"}, {"name": "TemplateDashboard"}, {"name": "TemplateEmpty"}, {"name": "TemplateError"}, {"name": "TemplateForm"}, {"name": "TemplateListDetail"}, {"name": "TemplateSettings"}]} */
 /* Armatura — 컴포넌트 행동. src/js 에서 만든다 — 이 파일을 고치지 않는다. */
 /* ── 00-core.js ── */
 /* Armatura 코어 — 행동 등록, 자동 연결, 움직임 도우미.
@@ -74,19 +74,72 @@ const Armatura = (() => {
 
   const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
 
-  /* 열린 층 안에서만 Tab 이 돈다. 돌려준 함수를 부르면 풀린다. */
-  function trapFocus(container) {
-    function onKey(e) {
-      if (e.key !== "Tab") return;
-      const items = container.querySelectorAll(FOCUSABLE);
-      if (!items.length) return;
-      const first = items[0], last = items[items.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-    }
-    container.addEventListener("keydown", onKey);
-    return () => { container.removeEventListener("keydown", onKey); };
+  /* 모달 층 — <dialog> 의 showModal() 을 쓴다. 최상위 층·바깥 비활성·Tab 가두기·Esc·연 요소로 포커스 복귀는 브라우저가 한다.
+     여기서는 나가는 움직임과 막 누르기만 더한다. 층 요소 자체가 화면을 덮는 막이고 패널은 그 안에 있다. */
+  const modals = []; // 열린 모달, 아래부터(최상위 층의 쌓임 순서)
+  function modalOpen(dlg) {
+    if (!dlg || dlg.open) return false;
+    dlg.removeAttribute("data-state");
+    dlg.showModal();
+    modals.push(dlg);
+    dlg.addEventListener("close", function off() {
+      dlg.removeEventListener("close", off);
+      const i = modals.indexOf(dlg);
+      if (i >= 0) modals.splice(i, 1);
+    });
+    return true;
   }
+  /* 맨 위 모달. 모달이 열린 동안 그 바깥은 비활성이므로, 그 위에 떠야 하는 것(토스트)은 이 안으로 옮겨 단다 */
+  function modalTop() { return modals[modals.length - 1] || null; }
+  function modalClose(dlg, done) {
+    if (!dlg || !dlg.open || dlg.getAttribute("data-state") === "closing") return false;
+    leave(dlg, () => { if (dlg.open) dlg.close(); done && done(); });
+    return true;
+  }
+  /* request() 는 닫아 달라는 요청(Esc·막 누르기)이 올 때 불린다. 막은 누르기와 떼기가 둘 다 막 위여야 한다(글자 끌어 고르기 보호). */
+  function modalBind(dlg, request) {
+    let downOnBackdrop = false;
+    function onCancel(e) { e.preventDefault(); request(e); }
+    function onDown(e) { downOnBackdrop = e.target === dlg; }
+    function onClick(e) { if (downOnBackdrop && e.target === dlg) request(e); downOnBackdrop = false; }
+    dlg.addEventListener("cancel", onCancel);
+    dlg.addEventListener("pointerdown", onDown);
+    dlg.addEventListener("click", onClick);
+    return () => {
+      dlg.removeEventListener("cancel", onCancel);
+      dlg.removeEventListener("pointerdown", onDown);
+      dlg.removeEventListener("click", onClick);
+    };
+  }
+
+  /* 떠 있는 층 — popover 속성으로 최상위 층(top layer)에 띄우고 CSS anchor positioning 으로 기준 요소에 붙인다.
+     부모의 overflow·z-index 에 잘리거나 가려지지 않는다. 자리 잡기(아래에 자리가 없으면 위로 뒤집기 등)는 CSS 가 한다.
+     mode "auto"(기본): 바깥 누르기·Esc 로 브라우저가 닫는다. "manual": 닫기는 부른 쪽이 맡는다. */
+  let anchorSeq = 0;
+  const hasAnchor = !!(window.CSS && CSS.supports && CSS.supports("anchor-name: --a"));
+  const fallbacks = new WeakSet();
+  function floatTo(pop, ref, mode) {
+    if (!pop.hasAttribute("popover")) pop.setAttribute("popover", mode || "auto");
+    pop.removeAttribute("hidden");
+    let name = ref.style.getPropertyValue("anchor-name");
+    if (!name) { name = "--ui-anchor-" + (++anchorSeq); ref.style.setProperty("anchor-name", name); }
+    pop.style.setProperty("position-anchor", name);
+    if (!hasAnchor && !fallbacks.has(pop)) {
+      fallbacks.add(pop);
+      pop.addEventListener("toggle", e => { if (e.newState === "open") fallbackPlace(pop, ref); });
+    }
+  }
+  /* anchor positioning 이 없는 브라우저: 열릴 때 한 번 기준 요소 아래(자리가 없으면 위)에 둔다 */
+  function fallbackPlace(pop, ref) {
+    const r = ref.getBoundingClientRect(), p = pop.getBoundingClientRect(), vw = document.documentElement.clientWidth;
+    let top = r.bottom + 4;
+    if (top + p.height > window.innerHeight && r.top - p.height - 4 > 0) top = r.top - p.height - 4;
+    pop.style.top = top + "px";
+    pop.style.left = Math.max(8, Math.min(r.left, vw - p.width - 8)) + "px";
+  }
+  function isShown(pop) { return pop.matches(":popover-open"); }
+  function show(pop) { if (!isShown(pop)) pop.showPopover(); }
+  function hide(pop) { if (isShown(pop)) pop.hidePopover(); }
 
   function byId(idOrEl) {
     return typeof idOrEl === "string" ? document.getElementById(idOrEl) : idOrEl;
@@ -137,6 +190,64 @@ const Armatura = (() => {
     return box;
   }
 
+
+  /* ── 가로 넘침 표시 ──
+     가로로 스크롤되는 칸에 앞·뒤로 더 있는지를 [data-overflow-start]·[data-overflow-end] 로 알린다.
+     CSS 가 그 끝을 흐리게 하거나(탭·분할 단추·코드) 그림자를 그린다(표). 크기·내용이 바뀌거나 스크롤하면 다시 잰다.
+     아래 OVERFLOW_SCROLLERS 에 맞는 칸에는 자동으로 붙는다. 다른 칸은 Armatura.overflow.watch(el) 로 붙인다. */
+  const OVERFLOW_SCROLLERS = ".ui-tabs__list, .ui-segmented, .ui-table-wrap, .ui-code-block pre, .ui-diagram__scroll";
+  const OVERFLOW_HINT = "그림이 넓어 옆으로 넘겨 보아야 합니다(가로 스크롤).";
+  const overflowWatched = new WeakSet();
+  let overflowRO = null;
+  function measureOverflow(el) {
+    const max = el.scrollWidth - el.clientWidth;
+    const x = Math.abs(el.scrollLeft); // 오른쪽에서 왼쪽으로 쓰는 문서에서는 scrollLeft 가 음수다
+    const start = max > 1 && x > 1;
+    const end = max > 1 && x < max - 1;
+    if (start !== el.hasAttribute("data-overflow-start")) el.toggleAttribute("data-overflow-start", start);
+    if (end !== el.hasAttribute("data-overflow-end")) el.toggleAttribute("data-overflow-end", end);
+  }
+  function watchOverflow(el) {
+    if (!el || overflowWatched.has(el)) return;
+    overflowWatched.add(el);
+    if (el.matches(".ui-diagram__scroll") && !el.closest(".ui-mermaid")) {
+      const fig = el.parentElement;
+      if (fig && !fig.querySelector(":scope > .ui-diagram__overflow-hint")) {
+        const hint = document.createElement("p");
+        hint.className = "ui-diagram__overflow-hint";
+        hint.textContent = OVERFLOW_HINT;
+        el.insertAdjacentElement("afterend", hint);
+      }
+    }
+    el.addEventListener("scroll", () => { measureOverflow(el); }, { passive: true });
+    if (typeof ResizeObserver === "function") {
+      overflowRO ??= new ResizeObserver(entries => {
+        entries.forEach(en => {
+          const t = overflowWatched.has(en.target) ? en.target : en.target.parentElement;
+          if (t && overflowWatched.has(t)) measureOverflow(t);
+        });
+      });
+      overflowRO.observe(el);
+      // 칸 크기는 그대로인데 안의 내용만 넓어지는 경우(표 행이 바뀜, 코드가 들어옴)도 잰다
+      Array.prototype.forEach.call(el.children, c => { overflowRO.observe(c); });
+    }
+    measureOverflow(el);
+  }
+  register("overflow", watchOverflow, { selector: OVERFLOW_SCROLLERS });
+
+  /* 배지 글자 칸: 배지는 줄어들지 않지만, 칸 자체가 배지보다 좁으면 글자가 말줄임표로 끝나야 한다.
+     flex 안의 맨 글자에는 말줄임표가 붙지 않으므로 글자를 .ui-badge__text 로 감싼다. 이미 감쌌으면 두지 않는다 */
+  function wrapBadgeText(el) {
+    if (el.querySelector(":scope > .ui-badge__text")) return;
+    const texts = Array.prototype.filter.call(el.childNodes, n => n.nodeType === 3 && n.nodeValue.trim());
+    if (texts.length !== 1) return; // 글자가 요소 사이에 흩어져 있으면 순서를 바꾸지 않게 그대로 둔다
+    const span = document.createElement("span");
+    span.className = "ui-badge__text";
+    texts[0].before(span);
+    span.appendChild(texts[0]);
+  }
+  register("badge-text", wrapBadgeText, { selector: ".ui-badge:not(.ui-badge--count)" });
+
   function start() {
     // 감시를 먼저 건다 — 첫 init 안에서 행동이 그린 마크업(아이콘 등)도 놓치지 않게
     new MutationObserver(records => {
@@ -154,12 +265,15 @@ const Armatura = (() => {
     register,
     init,
     motion: { leave, replay, reduced: reducedMotion },
-    focus: { trap: trapFocus, selector: FOCUSABLE },
+    focus: { selector: FOCUSABLE },
+    modal: { open: modalOpen, close: modalClose, bind: modalBind, top: modalTop },
+    float: { to: floatTo, show, hide, isOpen: isShown },
     byId,
     config,
     now,
     nowFor,
-    fieldError: { place: placeError }
+    fieldError: { place: placeError },
+    overflow: { watch: watchOverflow, update: measureOverflow }
   };
 })();
 window.Armatura = Armatura;
@@ -439,10 +553,11 @@ window.Armatura = Armatura;
     const list = el("div", "ui-listbox");
     list.id = id;
     list.setAttribute("role", "listbox");
-    list.hidden = true;
     if (cfg.multiple) list.setAttribute("aria-multiselectable", "true");
     if (cfg.label) list.setAttribute("aria-label", cfg.label);
     anchor.appendChild(list);
+    // 최상위 층에 띄워 부모의 overflow 에 잘리지 않게 한다. 포커스는 입력 칸에 있으므로 닫기는 컴포넌트가 맡는다(manual)
+    Armatura.float.to(list, anchor, "manual");
     const live = el("div", "ui-sr-only");
     live.setAttribute("role", "status");
     live.setAttribute("aria-live", "polite");
@@ -522,7 +637,6 @@ window.Armatura = Armatura;
         list.setAttribute("aria-busy", "true");
         list.appendChild(statusRow(ctx.loadingText || "검색하는 중", true));
         announce(ctx.loadingText || "검색하는 중");
-        place();
         return;
       }
       const order = [], byGroup = new Map();
@@ -563,7 +677,6 @@ window.Armatura = Armatura;
       } else {
         announce(`${items.length}개 결과`);
       }
-      place();
     }
 
     function setActive(i, scroll) {
@@ -585,22 +698,11 @@ window.Armatura = Armatura;
       return -1;
     }
 
-    function place() {
-      list.removeAttribute("data-placement");
-      if (list.hidden) return;
-      const r = anchor.getBoundingClientRect();
-      const below = window.innerHeight - r.bottom;
-      const h = Math.min(list.scrollHeight, 280) + 8;
-      if (below < h && r.top > below) list.setAttribute("data-placement", "top");
-    }
-
     function open() {
       if (isOpen) return;
       isOpen = true;
       if (cfg.onOpen) cfg.onOpen();
-      list.removeAttribute("data-state");
-      list.hidden = false;
-      place();
+      Armatura.float.show(list);
       input.setAttribute("aria-expanded", "true");
     }
 
@@ -609,7 +711,7 @@ window.Armatura = Armatura;
       isOpen = false;
       input.setAttribute("aria-expanded", "false");
       setActive(-1);
-      Armatura.motion.leave(list, () => { if (!isOpen) list.hidden = true; });
+      Armatura.float.hide(list);
     }
 
     function move(delta) {
@@ -678,7 +780,7 @@ window.Armatura = Armatura;
       hasActive() { return active >= 0; },
       activeIndex() { return active; },
       rowCount() { return rows.length; },
-      place,
+      place() { /* 자리는 CSS anchor positioning 이 따라간다 */ },
       announce,
       setSelected(values) {
         selected = {};
@@ -891,30 +993,16 @@ window.Armatura = Armatura;
   }
 
   /* ── 떠 있는 상자 ──
-     host(위치 기준이 되는 position:relative 상자) 안의 pop 을 연다. 아래에 자리가 없고 위가 넓으면 위로,
-     오른쪽이 잘리면 오른쪽 끝에 맞추고, 그래도 왼쪽이 잘리면 화면 안으로 민다.
+     host(칸 틀) 에 붙는 pop 을 최상위 층에 연다(popover="manual"). 자리 잡기와 뒤집기는 CSS anchor positioning 이 한다.
+     바깥 누르기·Esc·포커스가 칸을 떠나면 닫는다(칸과 상자를 한 덩어리로 보므로 브라우저의 light dismiss 대신 직접 한다).
      opts: {focusEl: 닫을 때 포커스를 돌려줄 요소, onOpen, onClose} */
   function floating(host, pop, opts) {
     opts ??= {};
     let isOpen = false;
     const field = opts.field || host;
+    Armatura.float.to(pop, host, "manual");
 
-    function place() {
-      pop.classList.remove("ui-popover--top", "ui-popover--end");
-      pop.style.left = ""; pop.style.right = "";
-      const a = host.getBoundingClientRect();
-      let p = pop.getBoundingClientRect();
-      const vw = document.documentElement.clientWidth, vh = window.innerHeight;
-      if (p.height + 16 > vh - a.bottom && a.top > vh - a.bottom) pop.classList.add("ui-popover--top");
-      if (p.right > vw - 8) {
-        pop.classList.add("ui-popover--end");
-        p = pop.getBoundingClientRect();
-        if (p.left < 8) {
-          pop.classList.remove("ui-popover--end");
-          pop.style.left = `${8 - a.left}px`;
-        }
-      }
-    }
+    function place() { /* 자리는 CSS 가 따라간다. 내용이 바뀌어도 할 일이 없다 */ }
     function onDown(e) { if (!field.contains(e.target)) close(false); }
     function onKey(e) {
       if (e.key === "Escape" && isOpen) { e.stopPropagation(); e.preventDefault(); close(true); }
@@ -926,12 +1014,9 @@ window.Armatura = Armatura;
     function open() {
       if (isOpen) return;
       isOpen = true;
-      pop.removeAttribute("data-state");
-      pop.hidden = false;
+      Armatura.float.show(pop);
       opts.onOpen && opts.onOpen();
-      place();
       document.addEventListener("pointerdown", onDown, true);
-      window.addEventListener("resize", place);
       field.addEventListener("keydown", onKey);
       field.addEventListener("focusout", onOut);
     }
@@ -939,16 +1024,14 @@ window.Armatura = Armatura;
       if (!isOpen) return;
       isOpen = false;
       document.removeEventListener("pointerdown", onDown, true);
-      window.removeEventListener("resize", place);
       field.removeEventListener("keydown", onKey);
       field.removeEventListener("focusout", onOut);
-      Armatura.motion.leave(pop, () => { if (!isOpen) pop.hidden = true; });
+      Armatura.float.hide(pop);
       opts.onClose && opts.onClose();
       if (returnFocus && opts.focusEl) opts.focusEl.focus();
     }
     function destroy() {
       document.removeEventListener("pointerdown", onDown, true);
-      window.removeEventListener("resize", place);
       field.removeEventListener("keydown", onKey);
       field.removeEventListener("focusout", onOut);
     }
@@ -984,45 +1067,15 @@ window.Armatura = Armatura;
 })();
 
 /* ── accordion.js ── */
-/* Accordion — 접고 펴는 절. 머리 단추의 aria-expanded 가 상태이고, 높이 전환은 CSS(grid-template-rows)가 한다.
-   <div class="ui-accordion" data-ui="accordion" data-single> … </div> */
+/* Accordion — 행동은 <details>·<summary> 가 한다(열고 닫기, Enter·Space, 같은 name 끼리 하나만 열기, 찾기로 닫힌 절 열기).
+   여기에는 명령형 도우미만 둔다. */
 (() => {
-  Armatura.register("accordion", root => {
-    function triggers() {
-      return Array.prototype.filter.call(root.querySelectorAll(".ui-accordion__trigger"), t => t.closest('[data-ui~="accordion"]') === root);
-    }
-    function panelOf(t) { return Armatura.byId(t.getAttribute("aria-controls")); }
-    function set(t, expanded) {
-      t.setAttribute("aria-expanded", expanded ? "true" : "false");
-    }
-    triggers().forEach(t => {
-      if (!t.hasAttribute("aria-expanded")) set(t, false);
-      const p = panelOf(t);
-      if (p) { p.setAttribute("role", "region"); if (!p.hasAttribute("aria-labelledby") && t.id) p.setAttribute("aria-labelledby", t.id); }
-    });
-    // 하나만 열기: 처음에 둘 이상 열려 있으면 첫 번째만 남긴다
-    if (root.hasAttribute("data-single")) {
-      let seen = false;
-      triggers().forEach(t => {
-        if (t.getAttribute("aria-expanded") === "true") { if (seen) set(t, false); seen = true; }
-      });
-    }
-    function onClick(e) {
-      const t = e.target.closest && e.target.closest(".ui-accordion__trigger");
-      if (!t || !root.contains(t) || t.closest('[data-ui~="accordion"]') !== root) return;
-      const next = t.getAttribute("aria-expanded") !== "true";
-      if (next && root.hasAttribute("data-single")) triggers().forEach(o => { if (o !== t) set(o, false); });
-      set(t, next);
-    }
-    root.addEventListener("click", onClick);
-    return function cleanup() { root.removeEventListener("click", onClick); };
-  });
   Armatura.accordion = {
-    toggle(trigger, force) {
-      const t = Armatura.byId(trigger);
-      if (!t) return;
-      const next = typeof force === "boolean" ? force : t.getAttribute("aria-expanded") !== "true";
-      if (next !== (t.getAttribute("aria-expanded") === "true")) t.click();
+    toggle(item, force) {
+      let d = Armatura.byId(item);
+      if (d && d.tagName !== "DETAILS") d = d.closest && d.closest("details");
+      if (!d) return;
+      d.open = typeof force === "boolean" ? force : !d.open;
     }
   };
 })();
@@ -1041,15 +1094,36 @@ window.Armatura = Armatura;
     return [].slice.call(nav.querySelectorAll(`a${ITEM.replace(", ", ", a")}`));
   }
 
-  function setDetail(panel, open) {
+  const openers = new WeakMap();
+
+  /* 상세 칸은 모달이 아니다: 막이 없고 목록은 계속 눌린다. 열면 칸의 머리로 포커스가 가고,
+     닫으면(Esc·닫기 단추) 연 요소로 돌아간다. opener 를 주면 그 요소로 돌아간다(행을 눌러 연 경우). */
+  function setDetail(panel, open, opener) {
     if (!panel) return;
-    panel.hidden = !open;
     const root = panel.closest(".ui-app-shell");
+    if (open) {
+      if (opener || panel.hidden) openers.set(panel, opener || document.activeElement);
+      const was = panel.hidden;
+      panel.hidden = false;
+      if (was) {
+        Armatura.motion.replay(panel, "is-entering");
+        const head = panel.querySelector(".ui-app-shell__detail-title, h2, h3") || panel;
+        if (!head.hasAttribute("tabindex")) head.tabIndex = -1;
+        head.focus({ preventScroll: true });
+      }
+    } else if (!panel.hidden) {
+      panel.hidden = true;
+      const back = openers.get(panel);
+      if (back && document.contains(back) && back.focus) back.focus();
+    }
     if (!root) return;
     [].forEach.call(root.querySelectorAll(`[data-ui-toggle="${panel.id}"]`), b => {
       b.setAttribute("aria-expanded", open ? "true" : "false");
     });
+    panel.dispatchEvent(new CustomEvent(open ? "ui-app-shell:detail-open" : "ui-app-shell:detail-close", { bubbles: true }));
   }
+  function openDetail(idOrEl, opener) { setDetail(Armatura.byId(idOrEl), true, opener); }
+  function closeDetail(idOrEl) { setDetail(Armatura.byId(idOrEl), false); }
 
   function toggleDetail(idOrEl) {
     const panel = Armatura.byId(idOrEl);
@@ -1077,15 +1151,23 @@ window.Armatura = Armatura;
       const c = e.target.closest && e.target.closest(".ui-app-shell__detail [data-ui-close]");
       if (c && root.contains(c)) setDetail(c.closest(".ui-app-shell__detail"), false);
     }
+    // 상세 칸 안에서 Esc: 칸을 닫는다(서랍·메뉴가 위에 떠 있으면 그쪽이 먼저 받는다)
+    function onKey(e) {
+      if (e.key !== "Escape" || e.defaultPrevented) return;
+      const p = e.target.closest && e.target.closest(".ui-app-shell__detail");
+      if (p && root.contains(p)) { e.preventDefault(); setDetail(p, false); }
+    }
     root.addEventListener("ui-sidebar:select", onSelect);
     root.addEventListener("click", onClick);
+    root.addEventListener("keydown", onKey);
     return function cleanup() {
       root.removeEventListener("ui-sidebar:select", onSelect);
       root.removeEventListener("click", onClick);
+      root.removeEventListener("keydown", onKey);
     };
   });
 
-  Armatura.appShell = { toggleDetail, setDetail };
+  Armatura.appShell = { toggleDetail, setDetail, openDetail, closeDetail };
 })();
 
 /* ── banner.js ── */
@@ -1121,19 +1203,15 @@ window.Armatura = Armatura;
 
 /* ── bottom-sheet.js ── */
 /* BottomSheet — 휴대폰 아래에서 올라오는 시트. 높이 단계(half·full), 끌어 내려 닫기, 본문 스크롤과 끌기 구분.
-   마크업: <div class="ui-bottom-sheet" id="id" data-ui="bottom-sheet" data-snap="half" hidden>
-             <section class="ui-bottom-sheet__panel" aria-labelledby="…"> 손잡이(button.__grabber) · __head · __body </section></div>
+   마크업: <dialog class="ui-bottom-sheet" id="id" data-ui="bottom-sheet" data-snap="half" aria-labelledby="…">
+             <section class="ui-bottom-sheet__panel"> 손잡이(button.__grabber) · __head · __body </section></dialog>
+   <dialog> 의 showModal() 로 열린다. 바깥 비활성·포커스 가두기·연 요소로 복귀는 브라우저가 한다.
    여는 단추 data-ui-open="id", 닫는 단추 data-ui-close. ui-bottom-sheet--adaptive 는 768px 이상에서 가운데 상자로 보인다. */
 (() => {
-  const stack = [];
-  const state = new WeakMap(); // root -> { release, opener, api }
-  let locked = 0, prevOverflow = "";
   const TOP_GAP = 32;          // CSS 의 --space-32 (full 일 때 위에 남는 틈)
   const DRAG_START = 6;
 
   function isSheet(el) { return !!el && el.nodeType === 1 && /(^|\s)bottom-sheet(\s|$)/.test(el.getAttribute("data-ui") || ""); }
-  function lock() { if (locked++ === 0) { prevOverflow = document.body.style.overflow; document.body.style.overflow = "hidden"; } }
-  function unlock() { if (--locked === 0) document.body.style.overflow = prevOverflow; }
   function modalMode(root) {
     return root.classList.contains("ui-bottom-sheet--adaptive") && window.matchMedia("(min-width: 768px)").matches;
   }
@@ -1143,15 +1221,12 @@ window.Armatura = Armatura;
     const panel = root.querySelector(".ui-bottom-sheet__panel");
     const body = root.querySelector(".ui-bottom-sheet__body");
     const grabber = root.querySelector(".ui-bottom-sheet__grabber");
-    if (!panel) return null;
+    if (root.tagName !== "DIALOG" || !panel) return null;
     let isOpen = false;
     let drag = null;       // 진행 중인 포인터 제스처
     let swallowClick = false;
     const dismissible = root.getAttribute("data-dismissible") !== "false";
 
-    root.hidden = true;
-    panel.setAttribute("role", "dialog");
-    panel.setAttribute("aria-modal", "true");
     if (!panel.hasAttribute("tabindex")) panel.tabIndex = -1;
     if (grabber) {
       grabber.setAttribute("type", "button");
@@ -1248,7 +1323,6 @@ window.Armatura = Armatura;
 
     /* ---- 열고 닫기 ---- */
     function onRootClick(e) {
-      if (e.target === root) { close(true); return; }
       const c = e.target.closest && e.target.closest("[data-ui-close]");
       if (c && root.contains(c) && c.closest('[data-ui~="bottom-sheet"]') === root) close(true);
     }
@@ -1257,41 +1331,35 @@ window.Armatura = Armatura;
     function open() {
       if (isOpen) return;
       isOpen = true;
-      stack.push(root);
-      const st = { opener: document.activeElement, release: null };
-      state.set(root, st);
-      root.removeAttribute("data-state");
       root.removeAttribute("data-dragging");
-      root.hidden = false;
+      Armatura.modal.open(root);
       applySnap();
-      lock();
       updateTop();
-      st.release = Armatura.focus.trap(panel);
       const first = panel.querySelector("[data-autofocus],[autofocus]") ||
         (body && body.querySelector(Armatura.focus.selector)) || panel;
       first.focus({ preventScroll: true });
       dispatch(root, "open");
     }
-    function close(returnFocus) {
+    function close() {
       if (!isOpen) return;
-      isOpen = false;
       drag = null;
-      const st = state.get(root);
-      state.delete(root);
-      stack.splice(stack.indexOf(root), 1);
-      if (st && st.release) st.release();
       root.removeAttribute("data-dragging");
-      Armatura.motion.leave(root, () => {
-        if (isOpen) return;
-        root.hidden = true;
-        dispatch(root, "close");
-      });
-      unlock();
-      const back = st && st.opener;
-      if (returnFocus !== false && back && back.focus && document.contains(back)) back.focus();
+      Armatura.modal.close(root);
+    }
+    /* 닫힘의 끝. Esc 를 거푸 눌러 움직임 없이 바로 닫혀도 여기로 온다 */
+    function onClose() {
+      isOpen = false;
+      dispatch(root, "close");
+    }
+    /* 닫을 수 없는 시트: Esc 를 브라우저보다 먼저 삼킨다(안에 뜬 팝오버가 있으면 그쪽이 Esc 를 받게 둔다) */
+    function onKey(e) {
+      if (e.key === "Escape" && !dismissible && !root.querySelector(":popover-open")) e.preventDefault();
     }
 
     root.addEventListener("click", onRootClick);
+    root.addEventListener("close", onClose);
+    root.addEventListener("keydown", onKey);
+    const unbind = Armatura.modal.bind(root, () => { if (dismissible) close(); });
     panel.addEventListener("pointerdown", onDown);
     panel.addEventListener("pointermove", onMove);
     panel.addEventListener("pointerup", onUp);
@@ -1302,13 +1370,16 @@ window.Armatura = Armatura;
     window.addEventListener("resize", onResize);
 
     const api = {
-      open, close() { close(true); },
+      open, close,
       snap(n) { if (n) setSnap(n); return snapName(); },
       isOpen() { return isOpen; }
     };
     inst.set(root, api);
     return function cleanup() {
+      unbind();
       root.removeEventListener("click", onRootClick);
+      root.removeEventListener("close", onClose);
+      root.removeEventListener("keydown", onKey);
       panel.removeEventListener("pointerdown", onDown);
       panel.removeEventListener("pointermove", onMove);
       panel.removeEventListener("pointerup", onUp);
@@ -1331,14 +1402,6 @@ window.Armatura = Armatura;
     if (!btn) return;
     const t = Armatura.byId(btn.getAttribute("data-ui-open"));
     if (isSheet(t)) { e.preventDefault(); const a = get(t); if (a) a.open(); }
-  });
-  document.addEventListener("keydown", e => {
-    if (e.key !== "Escape" || !stack.length) return;
-    const top = stack[stack.length - 1];
-    if (top.getAttribute("data-dismissible") === "false") return;
-    e.preventDefault();
-    const a = inst.get(top);
-    if (a) a.close();
   });
 
   Armatura.register("bottom-sheet", setup);
@@ -1444,7 +1507,7 @@ window.Armatura = Armatura;
     function daysHTML(y, m, paneIdx) {
       const first = new Date(y, m, 1);
       const from = U.startOfWeek(first, o.weekStart);
-      let h = `<div class="ui-calendar__pane"><table class="ui-calendar__grid" role="grid" aria-labelledby="${uid}-t${paneIdx}"><thead><tr>`;
+      let h = `<div class="ui-calendar__pane"><table class="ui-calendar__grid" role="grid" aria-labelledby="${uid}-t${paneIdx}" data-pane-month="${y}-${U.pad(m + 1)}"><thead><tr>`;
       for (let i = 0; i < 7; i++) {
         const wd = (o.weekStart + i) % 7;
         h += `<th scope="col" abbr="${U.weekdayLong(wd)}">${U.weekdayShort(wd)}</th>`;
@@ -1579,6 +1642,9 @@ window.Armatura = Armatura;
 
       for (const td of cells) {
         const btn = td.firstChild, iso = td.getAttribute("data-date");
+        /* 다른 달 날짜 표시는 그릴 때뿐 아니라 갱신 때마다 표의 달(data-pane-month)과 견줘 다시 붙인다 */
+        const paneMonth = td.closest("table")?.getAttribute("data-pane-month");
+        if (paneMonth) iso.slice(0, 7) !== paneMonth ? td.setAttribute("data-outside", "") : td.removeAttribute("data-outside");
         let sel = false, kind = null, pv = false;
         if (isRange()) {
           const rk = rangeKind(iso);
@@ -2420,12 +2486,13 @@ window.Armatura = Armatura;
         left = Math.max(28, Math.ceil(lw) + 14);
         right = 12;
       }
-      /* 끝 라벨(4개 이하·자리가 있을 때만) */
+      /* 끝 라벨(계열 2~4개): 가장 긴 라벨 폭을 재서 그만큼 오른쪽 여백을 늘린다. 그러고도 판 폭이 60%(최소 160px) 남으면 그린다.
+         넓은 화면과 좁은 화면에 같은 규칙이다. 자리가 없으면 그리지 않고 범례(계열이 둘 이상이면 늘 있다)가 대신한다 */
       let endLabels = false, labelW = 0;
-      if (!spark && vis.length >= 2 && vis.length <= 4 && W >= 420) {
+      if (!spark && vis.length >= 2 && vis.length <= 4) {
         vis.forEach(s => { labelW = Math.max(labelW, Math.min(112, textW(s.label, 12))); });
-        right = Math.ceil(labelW) + 22;
-        endLabels = true;
+        const r2 = Math.ceil(labelW) + 22;
+        if (W - left - r2 >= Math.max(160, (W - left) * 0.6)) { right = r2; endLabels = true; }
       }
       const pw = W - left - right, ph = H - top - bottom;
       function py(v) { return top + (1 - (v - yscale.min) / (yscale.max - yscale.min)) * ph; }
@@ -2496,13 +2563,16 @@ window.Armatura = Armatura;
           ends.push({ s, x: lp[0], y: lp[1] });
         }
       });
-      /* 끝 라벨이 서로 14px 안에 겹치면 모두 접고 범례·툴팁에 맡긴다 */
-      if (endLabels) {
-        const ys = ends.map(e => e.y).sort((a, b) => a - b);
-        let ok = true;
-        for (let q = 1; q < ys.length; q++) if (ys[q] - ys[q - 1] < 14) ok = false;
-        if (ok) ends.forEach(e => {
-          const tx = svg("text", { x: e.x + 12, y: e.y, "dominant-baseline": "central", class: "ui-chart__label" }, gMarks);
+      /* 끝 라벨이 서로 14px 안에 붙으면 위아래로 벌려 놓는다(판 위아래 4px 까지). 벌릴 자리도 없으면 모두 접고 범례·툴팁에 맡긴다 */
+      if (endLabels && ends.length) {
+        const GAPY = 14, lo2 = top - 4, hi2 = top + ph + 4;
+        const order = ends.slice().sort((a, b) => a.y - b.y);
+        const ys = order.map(e => e.y);
+        for (let q = 1; q < ys.length; q++) ys[q] = Math.max(ys[q], ys[q - 1] + GAPY);
+        ys[ys.length - 1] = Math.min(ys[ys.length - 1], hi2);
+        for (let q = ys.length - 2; q >= 0; q--) ys[q] = Math.min(ys[q], ys[q + 1] - GAPY);
+        if (ys[0] >= lo2) order.forEach((e, q) => {
+          const tx = svg("text", { x: e.x + 12, y: r1(ys[q]), "dominant-baseline": "central", class: "ui-chart__label" }, gMarks);
           tx.textContent = truncate(e.s.label, 112, 12);
         });
       }
@@ -2594,12 +2664,29 @@ window.Armatura = Armatura;
       function vpx(v) { return hor ? left + (v - nt.min) / (nt.max - nt.min) * pw : top + (1 - (v - nt.min) / (nt.max - nt.min)) * ph; }
       const bandLen = (hor ? ph : pw) / n, bandStart = hor ? top : left;
 
+      /* 가로 막대 끝 값 라벨이 차지할 상자. 격자선은 이 상자를 비켜 끊어 그린다 — 「38만원」이 40만 선 위에 걸쳐도 선이 글자 사이로 비치지 않는다.
+         바탕을 칠하지 않으므로 판이 어떤 색(bg·surface, 밝음·어두움)이어도 맞는다 */
+      const labelBoxes = [];
+      if (hor && wantLabels && !stackMode) rows.forEach((r, i) => {
+        const v = val(r, vis[0]);
+        if (v === null || !(v > 0)) return;
+        const w = textW(labelOf(i), 12), x0 = vpx(v) + 8;
+        if (x0 + w > W - 2) return;
+        const cy = bandStart + bandLen * (i + 0.5);
+        labelBoxes.push({ x0: x0 - 3, x1: x0 + w + 3, y0: cy - 9, y1: cy + 9 });
+      });
+      function vline(p, cls) {
+        const cuts = labelBoxes.filter(b => p >= b.x0 && p <= b.x1).sort((a, b) => a.y0 - b.y0);
+        let y = top;
+        cuts.forEach(b => { if (b.y0 > y) svg("line", { x1: p, x2: p, y1: y, y2: b.y0, class: cls }, gGrid); y = Math.max(y, b.y1); });
+        if (y < top + ph) svg("line", { x1: p, x2: p, y1: y, y2: top + ph, class: cls }, gGrid);
+      }
       const gGrid = svg("g", { class: "ui-chart__grid" }, s0);
       const gAxis = svg("g", { class: "ui-chart__axis" }, s0);
       nt.ticks.forEach(t => {
         const p = Math.round(vpx(t)) + 0.5;
         const base = t === 0;
-        if (hor) svg("line", { x1: p, x2: p, y1: top, y2: top + ph, class: `ui-chart__gridline${base ? " ui-chart__gridline--base" : ""}` }, gGrid);
+        if (hor) vline(p, `ui-chart__gridline${base ? " ui-chart__gridline--base" : ""}`);
         else svg("line", { x1: left, x2: left + pw, y1: p, y2: p, class: `ui-chart__gridline${base ? " ui-chart__gridline--base" : ""}` }, gGrid);
         const txt = pctMode ? fmt.share(t) : fmt.tick(t);
         if (hor) {
@@ -2816,6 +2903,296 @@ window.Armatura = Armatura;
   });
 
   Armatura.chart = { render, update, niceTicks };
+})();
+
+/* ── chat.js ── */
+/* Chat · Composer · ChatPanel — 대화 목록, 쓰고 보내는 칸, 떠 있는 대화창.
+   마크업:
+   <div class="ui-chat" data-ui="chat" role="log" aria-live="polite" aria-label="대화"> … .ui-chat__msg … </div>
+   <form class="ui-composer" data-ui="composer"><textarea class="ui-composer__input" rows="1" aria-label="메시지"></textarea>
+     <div class="ui-composer__bar"> … <button class="ui-btn ui-btn--primary ui-btn--sm ui-btn--icon ui-composer__send" type="submit" aria-label="보내기">…</button>
+     <button class="ui-btn ui-btn--secondary ui-btn--sm ui-composer__stop" type="button">멈추기</button></div></form>
+   <button class="ui-chat-launcher" data-ui="chat-launcher" aria-controls="ask" aria-expanded="false">…</button>
+   <section class="ui-chat-panel" id="ask" data-ui="chat-panel" role="dialog" aria-modal="false" aria-labelledby="…" hidden> … </section>
+   이벤트: ui-composer:send {text}(취소하면 칸을 비우지 않는다) · ui-composer:stop · ui-chat:retry {message} · ui-chat:cite {cite} · ui-chat:copy {text} */
+(() => {
+  const NEAR = 48; // 바닥에서 이만큼 안이면 「바닥을 보고 있다」
+
+  /* ── 대화 목록 ── */
+  function atBottom(list) { return list.scrollHeight - list.scrollTop - list.clientHeight < NEAR; }
+
+  function jumpButton(list) {
+    let b = list.querySelector(".ui-chat__jump");
+    if (b) return b;
+    b = document.createElement("button");
+    b.type = "button";
+    b.className = "ui-btn ui-btn--secondary ui-btn--sm ui-chat__jump";
+    b.hidden = true;
+    b.appendChild(Armatura.icon("arrow-down"));
+    b.appendChild(document.createTextNode("새 메시지"));
+    list.appendChild(b);
+    return b;
+  }
+
+  function scrollToEnd(idOrEl, smooth) {
+    const list = Armatura.byId(idOrEl);
+    if (!list) return;
+    list.scrollTo({ top: list.scrollHeight, behavior: smooth === false || Armatura.motion.reduced() ? "auto" : "smooth" });
+    const j = list.querySelector(".ui-chat__jump");
+    if (j) j.hidden = true;
+  }
+
+  Armatura.register("chat", list => {
+    let pinned = true;
+    const jump = jumpButton(list);
+    function onScroll() { pinned = atBottom(list); if (pinned) jump.hidden = true; }
+    function onClick(e) {
+      const t = e.target.closest && e.target.closest("button, a");
+      if (!t || !list.contains(t)) return;
+      const msg = t.closest(".ui-chat__msg");
+      if (t === jump) { scrollToEnd(list); return; }
+      if (t.classList.contains("ui-chat__retry")) {
+        list.dispatchEvent(new CustomEvent("ui-chat:retry", { bubbles: true, detail: { message: msg } }));
+      } else if (t.classList.contains("ui-chat__cite")) {
+        list.dispatchEvent(new CustomEvent("ui-chat:cite", { bubbles: true, detail: { cite: t.getAttribute("data-cite"), message: msg } }));
+      } else if (t.hasAttribute("data-chat-copy") && msg) {
+        const text = (msg.querySelector(".ui-chat__text") || msg).innerText;
+        copy(text).then(() => { flash(t); }, () => {});
+        list.dispatchEvent(new CustomEvent("ui-chat:copy", { bubbles: true, detail: { text: text, message: msg } }));
+      }
+    }
+    // 새 메시지가 들어오면: 바닥을 보고 있었으면 따라 내려가고, 위를 보고 있었으면 「새 메시지」 단추만 띄운다
+    const mo = new MutationObserver(records => {
+      const added = records.some(r => {
+        return Array.prototype.some.call(r.addedNodes, (n) => { return n.nodeType === 1 && n !== jump; }) || r.type === "characterData";
+      });
+      if (!added) return;
+      if (jump.nextSibling) list.appendChild(jump); // 단추는 늘 맨 끝(sticky)
+      if (pinned) scrollToEnd(list, false); else jump.hidden = false;
+    });
+    mo.observe(list, { childList: true, subtree: true, characterData: true });
+    list.addEventListener("scroll", onScroll, { passive: true });
+    list.addEventListener("click", onClick);
+    scrollToEnd(list, false);
+    return function cleanup() { mo.disconnect(); list.removeEventListener("scroll", onScroll); list.removeEventListener("click", onClick); };
+  });
+
+  function copy(text) {
+    if (!(navigator.clipboard && navigator.clipboard.writeText)) return Promise.reject(new Error("no clipboard"));
+    return navigator.clipboard.writeText(text);
+  }
+  function flash(btn) {
+    const label = btn.getAttribute("aria-label") || "";
+    btn.setAttribute("aria-label", "복사했습니다");
+    btn.replaceChildren(Armatura.icon("check"));
+    setTimeout(() => { btn.setAttribute("aria-label", label); btn.replaceChildren(Armatura.icon("copy")); }, 1500);
+  }
+
+  /* 메시지 한 건을 만든다. 글은 textContent 로 넣는다(서식이 필요하면 소비자가 만든 노드를 append 에 바로 넘긴다).
+     m: { mine, author, avatar(img 주소), time, text, status: "sending"|"failed", cites: [{id, label, kind}] } */
+  function message(m) {
+    const el = document.createElement("div");
+    el.className = "ui-chat__msg" + (m.mine ? " ui-chat__msg--mine" : "");
+    if (!m.mine) {
+      const av = document.createElement("div");
+      av.className = "ui-chat__avatar";
+      if (m.avatar) { const img = document.createElement("img"); img.src = m.avatar; img.alt = ""; av.appendChild(img); }
+      else { const a = document.createElement("span"); a.className = "ui-avatar ui-avatar--sm"; a.textContent = (m.author || "?").slice(0, 1); av.appendChild(a); }
+      el.appendChild(av);
+      const head = document.createElement("div");
+      head.className = "ui-chat__head";
+      head.innerHTML = '<span class="ui-chat__author"></span><time class="ui-chat__time"></time>';
+      head.firstChild.textContent = m.author || "";
+      head.lastChild.textContent = m.time || "";
+      el.appendChild(head);
+    }
+    const text = document.createElement("div");
+    text.className = "ui-chat__text";
+    text.textContent = m.text || "";
+    el.appendChild(text);
+    if (m.cites && m.cites.length) {
+      const cs = document.createElement("div");
+      cs.className = "ui-chat__cites";
+      m.cites.forEach(c => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "ui-chat__cite"; b.setAttribute("data-cite", c.id);
+        if (c.kind) { const k = document.createElement("b"); k.textContent = c.kind; b.appendChild(k); }
+        const s = document.createElement("span"); s.textContent = c.label; b.appendChild(s);
+        cs.appendChild(b);
+      });
+      el.appendChild(cs);
+    }
+    const foot = document.createElement("div");
+    foot.className = "ui-chat__foot";
+    if (m.mine && m.time) { const t = document.createElement("time"); t.className = "ui-chat__time"; t.textContent = m.time; foot.appendChild(t); }
+    el.appendChild(foot);
+    setStatus(el, m.status || null);
+    return el;
+  }
+
+  function append(idOrEl, m) {
+    const list = Armatura.byId(idOrEl);
+    if (!list) return null;
+    const node = m && m.nodeType === 1 ? m : message(m || {});
+    const jump = list.querySelector(".ui-chat__jump");
+    list.insertBefore(node, jump || null);
+    return node;
+  }
+
+  /* 상태: "sending"(보내는 중…) · "failed"(보내지 못했다 + 다시 보내기) · null(지운다) */
+  function setStatus(msg, state) {
+    const foot = msg.querySelector(".ui-chat__foot");
+    if (!foot) return;
+    const old = foot.querySelector(".ui-chat__status");
+    if (old) old.remove();
+    msg.removeAttribute("data-status");
+    if (!state) return;
+    msg.setAttribute("data-status", state);
+    const s = document.createElement("span");
+    if (state === "sending") { s.className = "ui-chat__status"; s.textContent = "보내는 중…"; }
+    else {
+      s.className = "ui-chat__status ui-chat__status--failed";
+      s.setAttribute("role", "alert");
+      s.appendChild(Armatura.icon("warning-circle"));
+      s.appendChild(document.createTextNode("보내지 못했습니다 · "));
+      const r = document.createElement("button"); r.type = "button"; r.className = "ui-chat__retry"; r.textContent = "다시 보내기";
+      s.appendChild(r);
+    }
+    foot.insertBefore(s, foot.firstChild);
+  }
+
+  /* 상대가 쓰는 중: 목록 끝에 점 셋을 둔다. on=false 면 지운다 */
+  function typing(idOrEl, on, m) {
+    const list = Armatura.byId(idOrEl);
+    if (!list) return null;
+    const cur = list.querySelector(".ui-chat__msg[data-typing]");
+    if (!on) { if (cur) cur.remove(); return null; }
+    if (cur) return cur;
+    const el = message(Object.assign({}, m || {}, { text: "" }));
+    el.setAttribute("data-typing", "");
+    const t = el.querySelector(".ui-chat__text");
+    t.innerHTML = '<span class="ui-chat__typing" role="status" aria-label="답을 쓰는 중"><i></i><i></i><i></i></span>';
+    return append(list, el);
+  }
+
+  Armatura.chat = { append: append, message: message, setStatus: setStatus, typing: typing, scrollToEnd: scrollToEnd };
+
+  /* ── 쓰고 보내는 칸 ── */
+  function autosize(ta) {
+    ta.style.height = "auto";
+    ta.style.height = ta.scrollHeight + "px";
+  }
+
+  Armatura.register("composer", root => {
+    const ta = root.querySelector(".ui-composer__input");
+    const send = root.querySelector(".ui-composer__send");
+    const stop = root.querySelector(".ui-composer__stop");
+    if (!ta) return;
+    function sync() {
+      autosize(ta);
+      if (send) send.disabled = !ta.value.trim() || root.getAttribute("aria-disabled") === "true";
+    }
+    function submit() {
+      const text = ta.value.trim();
+      if (!text || root.getAttribute("aria-disabled") === "true" || root.getAttribute("data-state") === "streaming") return;
+      const ev = new CustomEvent("ui-composer:send", { bubbles: true, cancelable: true, detail: { text: text } });
+      if (!root.dispatchEvent(ev)) return; // 소비자가 막으면(예: 검증 실패) 쓴 글을 지우지 않는다
+      ta.value = "";
+      sync();
+    }
+    function onKey(e) {
+      // 한글 조합 중의 Enter 는 글자를 확정하는 Enter 다 — 보내지 않는다
+      if (e.key !== "Enter" || e.shiftKey || e.isComposing || e.keyCode === 229) return;
+      e.preventDefault();
+      submit();
+    }
+    function onSubmit(e) { e.preventDefault(); submit(); }
+    function onStop() { root.dispatchEvent(new CustomEvent("ui-composer:stop", { bubbles: true })); }
+    ta.addEventListener("input", sync);
+    ta.addEventListener("keydown", onKey);
+    root.addEventListener("submit", onSubmit);
+    if (send && root.tagName !== "FORM") send.addEventListener("click", submit);
+    if (stop) stop.addEventListener("click", onStop);
+    sync();
+    return function cleanup() {
+      ta.removeEventListener("input", sync); ta.removeEventListener("keydown", onKey); root.removeEventListener("submit", onSubmit);
+      if (send) send.removeEventListener("click", submit);
+      if (stop) stop.removeEventListener("click", onStop);
+    };
+  });
+
+  /* 답이 흘러나오는 동안: 보내기 대신 멈추기 단추를 보이고 새 글을 막는다 */
+  function setStreaming(idOrEl, on) {
+    const root = Armatura.byId(idOrEl);
+    if (!root) return;
+    if (on) root.setAttribute("data-state", "streaming"); else root.removeAttribute("data-state");
+    const send = root.querySelector(".ui-composer__send");
+    if (send) send.disabled = on || !root.querySelector(".ui-composer__input").value.trim();
+  }
+  function setValue(idOrEl, text) {
+    const root = Armatura.byId(idOrEl);
+    const ta = root && root.querySelector(".ui-composer__input");
+    if (!ta) return;
+    ta.value = text; ta.dispatchEvent(new Event("input")); ta.focus();
+  }
+  Armatura.composer = { setStreaming: setStreaming, setValue: setValue };
+
+  /* ── 떠 있는 대화창 ──
+     모달이 아니다: 열려 있어도 화면은 그대로 쓸 수 있다. Esc 는 창 안에 포커스가 있을 때만 닫는다. */
+  const openers = new WeakMap();
+
+  function open(idOrEl) {
+    const panel = Armatura.byId(idOrEl);
+    if (!panel || !panel.hidden) return;
+    openers.set(panel, document.activeElement);
+    panel.removeAttribute("data-state");
+    panel.hidden = false;
+    launchersFor(panel).forEach((b) => { b.setAttribute("aria-expanded", "true"); });
+    const first = panel.querySelector(".ui-composer__input") || panel.querySelector(Armatura.focus.selector);
+    if (first) first.focus();
+    const list = panel.querySelector(".ui-chat");
+    if (list) scrollToEnd(list, false);
+    panel.dispatchEvent(new CustomEvent("ui-chat-panel:open", { bubbles: true }));
+  }
+  function close(idOrEl) {
+    const panel = Armatura.byId(idOrEl);
+    if (!panel || panel.hidden) return;
+    Armatura.motion.leave(panel, () => { panel.hidden = true; });
+    const ls = launchersFor(panel);
+    ls.forEach((b) => { b.setAttribute("aria-expanded", "false"); });
+    const back = openers.get(panel);
+    const target = ls[0] || back;
+    if (target && target.focus) target.focus();
+    panel.dispatchEvent(new CustomEvent("ui-chat-panel:close", { bubbles: true }));
+  }
+  function toggle(idOrEl) { const p = Armatura.byId(idOrEl); if (p) (p.hidden ? open : close)(p); }
+  function launchersFor(panel) {
+    return panel.id ? Array.prototype.slice.call(document.querySelectorAll('[aria-controls="' + panel.id + '"].ui-chat-launcher')) : [];
+  }
+
+  Armatura.register("chat-panel", panel => {
+    function onClick(e) {
+      const c = e.target.closest && e.target.closest("[data-ui-close]");
+      if (c && panel.contains(c)) close(panel);
+      const s = e.target.closest && e.target.closest("[data-chat-suggest]");
+      if (s && panel.contains(s)) {
+        const comp = panel.querySelector(".ui-composer");
+        if (comp) { setValue(comp, s.getAttribute("data-chat-suggest") || s.textContent.trim()); const f = comp.tagName === "FORM" ? comp : null; if (f && f.requestSubmit) f.requestSubmit(); }
+      }
+    }
+    function onKey(e) { if (e.key === "Escape" && !e.defaultPrevented) { e.preventDefault(); close(panel); } }
+    panel.addEventListener("click", onClick);
+    panel.addEventListener("keydown", onKey);
+    return function cleanup() { panel.removeEventListener("click", onClick); panel.removeEventListener("keydown", onKey); };
+  });
+
+  Armatura.register("chat-launcher", btn => {
+    function onClick() { toggle(btn.getAttribute("aria-controls")); }
+    btn.addEventListener("click", onClick);
+    return function cleanup() { btn.removeEventListener("click", onClick); };
+  });
+
+  Armatura.chatPanel = { open: open, close: close, toggle: toggle };
 })();
 
 /* ── code-block.js ── */
@@ -3280,15 +3657,15 @@ window.Armatura = Armatura;
 
 /* ── command-palette.js ── */
 /* CommandPalette — ⌘K / Ctrl+K 로 여는 검색 대화상자.
-   마크업: <div class="ui-command-palette" id="id" data-ui="command-palette" hidden>
-             <div class="ui-command-palette__panel"> 검색 칸(__search > input.__input) · 목록(div.__list) · 빈 상태(__empty) · 바닥 줄(__foot) </div></div>
+   마크업: <dialog class="ui-command-palette" id="id" data-ui="command-palette" aria-label="명령 팔레트">
+             <div class="ui-command-palette__panel"> 검색 칸(__search > input.__input) · 목록(div.__list) · 빈 상태(__empty) · 바닥 줄(__foot) </div></dialog>
+   <dialog> 의 showModal() 로 열린다. 바깥 비활성·포커스 가두기·연 요소로 복귀는 브라우저가 한다.
    여는 단추 data-ui-open="id". 항목은 Armatura.commandPalette.setItems(el, items) 로 준다. 실행하면 ui-command:run 이 오른다. */
 (() => {
   const inst = new WeakMap();   // overlay -> api
   const all = [];               // 등록된 팔레트(단축키 대상)
   let counter = 0;
   let openOne = null;         // 지금 열린 팔레트 api
-  let prevOverflow = "";
 
   function lc(s) { return String(s == null ? "" : s).toLowerCase(); }
   function el(tag, cls, text) {
@@ -3325,19 +3702,16 @@ window.Armatura = Armatura;
     const panel = root.querySelector(".ui-command-palette__panel");
     const input = root.querySelector(".ui-command-palette__input");
     const list = root.querySelector(".ui-command-palette__list");
-    if (!panel || !input || !list) return null;
+    if (root.tagName !== "DIALOG" || !panel || !input || !list) return null;
     const uid = `ui-cp${++counter}`;
     const emptyEl = root.querySelector(".ui-command-palette__empty");
     const crumb = root.querySelector(".ui-command-palette__crumb");
     let status = root.querySelector(".ui-command-palette__status");
     if (!status) { status = el("div", "ui-command-palette__status"); status.setAttribute("role", "status"); panel.appendChild(status); }
     const baseHolder = input.getAttribute("placeholder") || "";
-    let emptySpoken = "", items = [], levels = [], rows = [], active = -1, isOpen = false, opener = null, release = null;
+    let emptySpoken = "", items = [], levels = [], rows = [], active = -1, isOpen = false;
 
-    root.hidden = !isOpen;
-    panel.setAttribute("role", "dialog");
-    panel.setAttribute("aria-modal", "true");
-    if (!panel.hasAttribute("aria-label") && !panel.hasAttribute("aria-labelledby")) panel.setAttribute("aria-label", "명령 팔레트");
+    if (!root.hasAttribute("aria-label") && !root.hasAttribute("aria-labelledby")) root.setAttribute("aria-label", "명령 팔레트");
     list.id = list.id || `${uid}-list`;
     list.setAttribute("role", "listbox");
     input.setAttribute("role", "combobox");
@@ -3463,9 +3837,6 @@ window.Armatura = Armatura;
       else if (e.key === "Enter") { e.preventDefault(); if (rows[active]) run(rows[active].item); }
       else if (e.key === "Backspace" && input.value === "" && levels.length) { e.preventDefault(); back(); }
     }
-    function onDocKey(e) {
-      if (e.key === "Escape" && openOne === api) { e.preventDefault(); e.stopPropagation(); close(); }
-    }
     function onListClick(e) {
       const t = e.target.closest && e.target.closest(".ui-command-palette__item");
       for (let i = 0; t && i < rows.length; i++) if (rows[i].el === t) { run(rows[i].item); return; }
@@ -3474,40 +3845,28 @@ window.Armatura = Armatura;
       const t = e.target.closest && e.target.closest(".ui-command-palette__item");
       for (let i = 0; t && i < rows.length; i++) if (rows[i].el === t) { if (i !== active) setActive(i, false); return; }
     }
-    function onRootClick(e) { if (e.target === root) close(); }
     function onInput() { render(); }
 
     function open() {
       if (isOpen) return;
       if (openOne && openOne !== api) openOne.close();
       isOpen = true; openOne = api;
-      opener = document.activeElement;
       levels = []; input.value = ""; syncLevel(); render();
-      root.removeAttribute("data-state");
-      root.hidden = false;
+      Armatura.modal.open(root);
       input.setAttribute("aria-expanded", "true");
-      prevOverflow = document.body.style.overflow;
-      document.body.style.overflow = "hidden";
-      release = Armatura.focus.trap(panel);
-      document.addEventListener("keydown", onDocKey, true);
       input.focus();
       root.dispatchEvent(new CustomEvent("ui-command:open", { bubbles: true }));
     }
     function close() {
       if (!isOpen) return;
+      Armatura.modal.close(root);
+    }
+    /* 닫힘의 끝. Esc 를 거푸 눌러 움직임 없이 바로 닫혀도 여기로 온다 */
+    function onClose() {
       isOpen = false;
       if (openOne === api) openOne = null;
-      if (release) release();
-      release = null;
       input.setAttribute("aria-expanded", "false");
-      document.removeEventListener("keydown", onDocKey, true);
-      Armatura.motion.leave(root, () => {
-        if (isOpen) return;
-        root.hidden = true;
-        document.body.style.overflow = prevOverflow;
-        if (opener && opener.focus && document.contains(opener)) opener.focus();
-        root.dispatchEvent(new CustomEvent("ui-command:close", { bubbles: true }));
-      });
+      root.dispatchEvent(new CustomEvent("ui-command:close", { bubbles: true }));
     }
 
     input.addEventListener("input", onInput);
@@ -3515,7 +3874,8 @@ window.Armatura = Armatura;
     list.addEventListener("mousedown", e => { e.preventDefault(); });
     list.addEventListener("click", onListClick);
     list.addEventListener("pointermove", onListMove);
-    root.addEventListener("click", onRootClick);
+    root.addEventListener("close", onClose);
+    const unbind = Armatura.modal.bind(root, close);
 
     const api = {
       open, close, toggle() { isOpen ? close() : open(); },
@@ -3525,10 +3885,10 @@ window.Armatura = Armatura;
     inst.set(root, api);
     all.push(root);
     return function cleanup() {
-      document.removeEventListener("keydown", onDocKey, true);
+      unbind();
+      root.removeEventListener("close", onClose);
       input.removeEventListener("input", onInput);
       input.removeEventListener("keydown", onKey);
-      root.removeEventListener("click", onRootClick);
       all.splice(all.indexOf(root), 1);
       inst.delete(root);
     };
@@ -3570,7 +3930,7 @@ window.Armatura = Armatura;
 /* ContextMenu — 우클릭·메뉴 키·Shift+F10·터치 길게 누르기(500ms)로 포인터 자리에 여는 메뉴.
    영역: <div data-ui="context-menu" data-context-menu="메뉴id">. 영역 안 어디서든 열리고, 어느 요소에서 열었는지는
    가장 가까운 [data-context-target] (없으면 눌린 요소)가 ui-context-menu:select 의 detail.target 으로 간다.
-   메뉴: <div class="ui-menu ui-context-menu" id="…" role="menu" hidden> 안에 Menu 의 항목을 쓴다.
+   메뉴: <div class="ui-menu ui-context-menu" id="…" role="menu" popover="manual"> 안에 Menu 의 항목을 쓴다. 최상위 층에 떠 잘리지 않는다.
    하위 메뉴: <div class="ui-context-menu__sub"><button class="ui-menu__item" role="menuitem" aria-haspopup="menu" aria-controls="sub">…</button><div class="ui-menu ui-context-menu__submenu" id="sub" role="menu" hidden>…</div></div> */
 (() => {
   const ITEM = '[role="menuitem"],[role="menuitemcheckbox"],[role="menuitemradio"]';
@@ -3589,7 +3949,8 @@ window.Armatura = Armatura;
     let openSub = null; // { item, sub }
 
     menu.setAttribute("role", "menu");
-    menu.hidden = true;
+    menu.setAttribute("popover", "manual"); // 자리는 포인터 좌표라 anchor 없이 쓴다. 닫기는 아래에서 직접 한다
+    menu.removeAttribute("hidden");
     if (!menu.hasAttribute("tabindex")) menu.tabIndex = -1;
     Array.prototype.forEach.call(menu.querySelectorAll(ITEM), it => { it.tabIndex = -1; });
     Array.prototype.forEach.call(menu.querySelectorAll('[role="menuitem"][aria-haspopup="menu"]'), it => {
@@ -3706,8 +4067,7 @@ window.Armatura = Armatura;
       const wasOpen = isOpen;
       if (!wasOpen) returnTo = document.activeElement;
       isOpen = true; current = api;
-      menu.removeAttribute("data-state");
-      menu.hidden = false;
+      Armatura.float.show(menu);
       if (wasOpen) hideSub(false);
       place(x, y);
       openedAt = Date.now();
@@ -3729,7 +4089,7 @@ window.Armatura = Armatura;
       window.removeEventListener("resize", onWinChange);
       window.removeEventListener("scroll", onWinChange, true);
       window.removeEventListener("blur", onWinChange);
-      Armatura.motion.leave(menu, () => { if (!isOpen) menu.hidden = true; });
+      Armatura.float.hide(menu);
       if (returnFocus && returnTo && returnTo.focus && document.contains(returnTo)) returnTo.focus({ preventScroll: true });
     }
 
@@ -4081,12 +4441,56 @@ window.Armatura = Armatura;
       ths().forEach(th => { th.hidden = st.hiddenCols.has(th.getAttribute("data-col")); });
       updateFoot();
       updateSelectState();
+      syncAllDetails();
       restore();
     }
 
     function applyDetailSpan(d) {
       const td = q1(d, "td");
       if (td) td.colSpan = Math.max(1, visibleCols());
+    }
+
+    /* 펼친 상세 행 안의 하위 표(td > .ui-table)는 부모 표의 열 폭을 쓴다.
+       하위 표의 열을 부모의 보이는 열에 끝에서부터 하나씩 맞추고(숫자 열이 끝에 있다), 남은 앞쪽 부모 열은 하위 표 첫 열로 합친다.
+       그래서 가격·재고·판매 같은 숫자 열의 오른쪽 끝이 위아래로 맞는다 */
+    function syncDetailCols(d) {
+      const inner = q1(d, ":scope > td > .ui-table");
+      if (!inner || !d.isConnected) return;
+      const headRow = (inner.tHead && inner.tHead.rows[0]) || inner.rows[0];
+      if (!headRow) return;
+      const outer = ths().filter(th => !th.hidden).map(th => th.getBoundingClientRect().width);
+      const m = headRow.cells.length, n = outer.length;
+      if (!m || m > n || outer.some(w => !w)) return;
+      const widths = [];
+      for (let i = 1; i < m; i++) widths.unshift(outer[n - i]);
+      widths.unshift(outer.slice(0, n - m + 1).reduce((a, b) => a + b, 0));
+      let cg = q1(inner, ":scope > colgroup[data-dt-sync]");
+      if (!cg) {
+        cg = document.createElement("colgroup");
+        cg.setAttribute("data-dt-sync", "");
+        inner.insertBefore(cg, inner.firstChild && inner.firstChild.tagName === "CAPTION" ? inner.firstChild.nextSibling : inner.firstChild);
+      }
+      cg.innerHTML = widths.map(w => `<col style="width:${w.toFixed(2)}px">`).join("");
+      // 하위 표 첫 칸 글자는 부모의 이름 열 시작선에 맞춘다(앞의 펼침·선택 열만큼 들여 쓴다)
+      inner.style.setProperty("--_indent", `${outer.slice(0, n - m).reduce((a, b) => a + b, 0).toFixed(2)}px`);
+      inner.classList.add("ui-table--fixed");
+      d.setAttribute("data-dt-synced", "");
+    }
+    function syncAllDetails() {
+      Array.prototype.forEach.call(tbody.querySelectorAll(":scope > tr.ui-table__detail"), syncDetailCols);
+    }
+
+    /* 정렬할 수 있는 머리(aria-sort)에 정렬 단추가 없으면 만든다. 위·아래 화살표는 aria-sort 를 따라 보인다 */
+    function upgradeSortHeads() {
+      Array.prototype.forEach.call(thead.querySelectorAll("th[aria-sort]"), th => {
+        if (q1(th, ".ui-table__sort")) return;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "ui-table__sort";
+        while (th.firstChild) btn.appendChild(th.firstChild);
+        btn.insertAdjacentHTML("beforeend", ' <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline class="ui-table__sort-up" points="7 9 12 4 17 9"/><polyline class="ui-table__sort-down" points="7 15 12 20 17 15"/></svg>');
+        th.appendChild(btn);
+      });
     }
 
     function updateFoot() {
@@ -4105,7 +4509,10 @@ window.Armatura = Armatura;
           if (p === null) return '<li><span class="ui-pagination__gap" aria-hidden="true">…</span></li>';
           return `<li><button type="button" class="ui-pagination__page" data-pg="${p}" aria-label="${p}쪽"${p === st.page ? ' aria-current="page"' : ""}>${p}</button></li>`;
         }).join("");
-        pagerEl.innerHTML = `${prev}<ul class="ui-pagination__list">${items}</ul>${next}`;
+        const position = `<span class="ui-pagination__summary ui-pagination__position"><span class="ui-sr-only">${pages}쪽 중 </span>${st.page}<span aria-hidden="true"> / ${fmt(pages)}</span><span class="ui-sr-only">쪽</span></span>`;
+        pagerEl.innerHTML = `${prev}<ul class="ui-pagination__list">${items}</ul>${position}${next}`;
+        // 쪽이 하나뿐이면 넘길 곳이 없으니 쪽 넘김을 숨긴다(건수 요약은 남는다)
+        pagerEl.hidden = pages <= 1;
       }
     }
 
@@ -4223,7 +4630,7 @@ window.Armatura = Armatura;
       if (open) st.expanded.add(row.key); else st.expanded.delete(row.key);
       btn.setAttribute("aria-expanded", open ? "true" : "false");
       if (row.detail) {
-        if (open) { applyDetailSpan(row.detail); applyHidden(row.detail); tr.parentNode.insertBefore(row.detail, tr.nextSibling); }
+        if (open) { applyDetailSpan(row.detail); applyHidden(row.detail); tr.parentNode.insertBefore(row.detail, tr.nextSibling); syncDetailCols(row.detail); }
         else if (row.detail.parentNode) row.detail.parentNode.removeChild(row.detail);
       }
     }
@@ -4241,7 +4648,7 @@ window.Armatura = Armatura;
       const ex = t.closest(".ui-table__expand");
       if (ex) { toggleExpand(ex); return; }
       const trg = t.closest("[data-ui~=menu]");
-      if (trg) { placeRowMenu(trg); return; }
+      if (trg) return;
       const tr = t.closest("tr[data-key]");
       if (!tr || !openable(tr)) return;
       if (t.closest(INTERACTIVE)) return;
@@ -4252,30 +4659,7 @@ window.Armatura = Armatura;
       if (e.key === "Enter" && e.target.matches && e.target.matches("tr[data-key]") && openable(e.target)) {
         e.preventDefault();
         openRow(e.target);
-      } else if ((e.key === "ArrowDown" || e.key === "ArrowUp") && e.target.closest("[data-ui~=menu]")) {
-        const trg = e.target.closest("[data-ui~=menu]");
-        setTimeout(() => { placeRowMenu(trg); }, 0);
       }
-    }
-
-    /* 표 안의 메뉴는 스크롤 상자 밖(화면 기준)으로 띄운다 */
-    function placeRowMenu(trigger) {
-      if (trigger.getAttribute("aria-expanded") !== "true") return;
-      const menu = Armatura.byId(trigger.getAttribute("aria-controls"));
-      if (!menu) return;
-      const r = trigger.getBoundingClientRect();
-      menu.removeAttribute("data-align");
-      menu.style.right = "auto";
-      const w = menu.offsetWidth, h = menu.offsetHeight;
-      const left = clamp(r.right - w, 8, Math.max(8, window.innerWidth - w - 8));
-      let top = r.bottom + 4;
-      if (top + h > window.innerHeight - 8 && r.top - h - 4 > 8) top = r.top - h - 4;
-      menu.style.left = `${left}px`;
-      menu.style.top = `${top}px`;
-    }
-    function closeRowMenus(e) {
-      if (e && e.target && e.target.closest && e.target.closest(".ui-menu")) return;
-      Array.prototype.forEach.call(tbody.querySelectorAll('[data-ui~=menu][aria-expanded="true"]'), t => { Armatura.menu.close(t); });
     }
 
     function onTbodyChange(e) {
@@ -4375,6 +4759,7 @@ window.Armatura = Armatura;
     }
 
     /* ── 시작 ── */
+    upgradeSortHeads();
     ingest(tbody.querySelectorAll("tr"));
     if (st.server) st.total = num(root.getAttribute("data-total"), st.rows.length);
     const initSort = q1(thead, 'th[aria-sort="ascending"],th[aria-sort="descending"]');
@@ -4405,9 +4790,9 @@ window.Armatura = Armatura;
     root.addEventListener("ui-tabs:change", onDensity);
     if (searchInput) { searchInput.addEventListener("input", onSearchInput); searchInput.addEventListener("keydown", onSearchKey); }
     if (sizeSel) sizeSel.addEventListener("change", onSizeChange);
-    if (wrap) wrap.addEventListener("scroll", closeRowMenus);
-    window.addEventListener("scroll", closeRowMenus, true);
-    window.addEventListener("resize", closeRowMenus);
+    // 부모 열 폭이 바뀌면(창 크기, 열 숨김, 행 바뀜) 펼친 하위 표의 열 폭을 다시 맞춘다
+    const colRO = typeof ResizeObserver === "function" ? new ResizeObserver(() => { syncAllDetails(); }) : null;
+    if (colRO) colRO.observe(table);
 
     const api = {
       setRows(html, opts) {
@@ -4449,9 +4834,7 @@ window.Armatura = Armatura;
       root.removeEventListener("ui-tabs:change", onDensity);
       if (searchInput) { searchInput.removeEventListener("input", onSearchInput); searchInput.removeEventListener("keydown", onSearchKey); }
       if (sizeSel) sizeSel.removeEventListener("change", onSizeChange);
-      if (wrap) wrap.removeEventListener("scroll", closeRowMenus);
-      window.removeEventListener("scroll", closeRowMenus, true);
-      window.removeEventListener("resize", closeRowMenus);
+      if (colRO) colRO.disconnect();
       root._dt = null;
     };
   }
@@ -4575,10 +4958,14 @@ window.Armatura = Armatura;
 
     function setError(msg) { U.showError(host, input, msg, box); }
 
+    /* 지우기(×)는 칸에 글자가 있으면 보인다. 잘못 친 날짜로 오류가 난 동안에도 한 번에 비울 수 있게 한다 */
+    function syncClear() {
+      clearBtn.hidden = !(value || input.value.trim()) || input.disabled || input.readOnly;
+    }
     function render() {
       input.value = show(value);
       hidden.value = value;
-      clearBtn.hidden = !value || input.disabled || input.readOnly;
+      syncClear();
     }
     function emit() {
       hidden.dispatchEvent(new Event("change", { bubbles: true }));
@@ -4602,7 +4989,7 @@ window.Armatura = Armatura;
       }
       if (r.error) {
         const changed = value !== "";
-        value = ""; hidden.value = ""; clearBtn.hidden = true;
+        value = ""; hidden.value = ""; syncClear();
         setError(r.error === "invalid" ? "없는 날짜입니다. 월과 일을 확인해 주세요." : `날짜 형식이 맞지 않습니다. ${example()} 꼴로 입력해 주세요.`);
         if (changed) emit();
         return;
@@ -4611,7 +4998,7 @@ window.Armatura = Armatura;
       const msg = problem(iso);
       if (msg) {
         const ch = value !== "";
-        value = ""; hidden.value = ""; clearBtn.hidden = true;
+        value = ""; hidden.value = ""; syncClear();
         setError(msg);
         if (ch) emit();
         return;
@@ -4670,6 +5057,7 @@ window.Armatura = Armatura;
       pv.close(true);
     }
     function onInput() {
+      syncClear();
       if (input.getAttribute("aria-invalid") === "true") {
         const r = U.parseDateText(input.value);
         if (r.date && !problem(U.toISO(r.date))) setError("");
@@ -4694,7 +5082,7 @@ window.Armatura = Armatura;
       const off = input.disabled || input.readOnly;
       openBtn.disabled = off;
       clearBtn.disabled = off;
-      clearBtn.hidden = !value || off;
+      syncClear();
       if (off && pv.isOpen()) pv.close(false);
     }
     const mo = new MutationObserver(applyState);
@@ -5154,10 +5542,12 @@ window.Armatura = Armatura;
 
     row.appendChild(dateHost); row.appendChild(timeHost);
 
-    const tz = document.createElement("p");
-    tz.className = "ui-field__help ui-datetime-input__tz";
-    tz.id = `${idBase}-tz`;
-    tz.innerHTML = '<i class="ui-icon ui-icon--sm" data-icon="globe-hemisphere-east"></i><span></span>';
+    /* 시간대: 기본은 칸 아래 도움말 줄. 라벨 안 등에 [data-tz-slot] 이 있으면 그 자리에 보조 글자로 넣는다 */
+    const slot = host.querySelector("[data-tz-slot]");
+    const tz = slot || document.createElement("p");
+    tz.className = slot ? `${slot.className} ui-datetime-input__tz-inline`.trim() : "ui-field__help ui-datetime-input__tz";
+    tz.id = tz.id || `${idBase}-tz`;
+    tz.innerHTML = slot ? "<span></span>" : '<i class="ui-icon ui-icon--sm" data-icon="globe-hemisphere-east"></i><span></span>';
     tz.querySelector("span").textContent = `시간대: ${U.timeZoneLabel(d.timezone)}`;
     dateIn.setAttribute("aria-describedby", tz.id); timeIn.setAttribute("aria-describedby", tz.id);
 
@@ -5166,7 +5556,7 @@ window.Armatura = Armatura;
 
     const anchor = host.querySelector(".ui-field__help");
     host.insertBefore(row, anchor || null);
-    host.insertBefore(tz, anchor || null);
+    if (!slot) host.insertBefore(tz, anchor || null);
     host.appendChild(hidden);
     Armatura.init(row);
     Armatura.init(tz);
@@ -5175,23 +5565,42 @@ window.Armatura = Armatura;
     const timeApi = Armatura.timeInput.get(timeHost);
     let value = "";
 
-    function setError(msg) { U.showError(host, [dateIn, timeIn], msg, row); }
+    /* 시각 칸에도 날짜 칸과 같은 지우기(×)를 둔다. 글자가 있고 바꿀 수 있을 때만 보인다 */
+    const timeBox = timeHost.querySelector(".ui-time-input__box");
+    const timeClear = U.button("ui-datetime-input__clear", "x", "시각 지우기");
+    timeClear.hidden = true;
+    if (timeBox) { timeBox.insertBefore(timeClear, timeBox.querySelector(".ui-time-input__open")); Armatura.init(timeClear); }
+    function syncTimeClear() { timeClear.hidden = !timeIn.value.trim() || timeIn.disabled || timeIn.readOnly; }
+    function onTimeClear() { timeApi.setValue(""); timeIn.value = ""; syncTimeClear(); combine(); timeIn.focus(); }
+    timeClear.addEventListener("click", onTimeClear);
+    timeIn.addEventListener("input", syncTimeClear);
+
+    /* 오류 테두리는 문제가 있는 칸에만 건다: which 가 "date"·"time" 이면 그 칸, 없으면 두 칸 */
+    function setError(msg, which) {
+      const all = [dateIn, timeIn];
+      const bad = !msg || !which ? all : which === "date" ? [dateIn] : [timeIn];
+      U.showError(host, bad, msg, row);
+      if (msg) all.filter(i => !bad.includes(i)).forEach(i => { i.removeAttribute("aria-invalid"); i.setCustomValidity(""); });
+    }
     function show(iso) {
       const p = U.splitDateTime(iso);
       if (!p) return U.format(U.parseISO(iso.slice(0, 10)), d.format === "long" ? "long" : "iso");
       return `${U.format(U.parseISO(p.date), d.format === "long" ? "long" : "iso")} ${U.formatTime(U.parseHHMM(p.time), d.hour12 !== undefined)}`;
     }
+    /* 범위 밖이면 { msg, which }. 날짜가 경계일과 같으면 시각이, 아니면 날짜가 문제다 */
     function problem(v) {
       const lo = d.min && d.min.length > 10 ? d.min : "", hi = d.max && d.max.length > 10 ? d.max : "";
-      if (lo && v < lo) return `${show(lo)} 이후로 고를 수 있습니다.`;
-      if (hi && v > hi) return `${show(hi)} 이전으로 고를 수 있습니다.`;
-      return "";
+      const day = v.slice(0, 10);
+      if (lo && v < lo) return { msg: `${show(lo)} 이후로 고를 수 있습니다.`, which: day === lo.slice(0, 10) ? "time" : "date" };
+      if (hi && v > hi) return { msg: `${show(hi)} 이전으로 고를 수 있습니다.`, which: day === hi.slice(0, 10) ? "time" : "date" };
+      return null;
     }
     function combine() {
       const dvv = dateApi.getValue(), tvv = timeApi.getValue();
       let v = dvv && tvv ? `${dvv}T${tvv}` : "";
-      const msg = v ? problem(v) : "";
-      if (msg) { v = ""; setError(msg); } else if (host.querySelector(":scope > .ui-field__error:not([hidden])")) setError("");
+      syncTimeClear();
+      const bad = v ? problem(v) : null;
+      if (bad) { v = ""; setError(bad.msg, bad.which); } else if (host.querySelector(":scope > .ui-field__error:not([hidden])")) setError("");
       hidden.value = v;
       if (v !== value) {
         value = v;
@@ -5203,7 +5612,7 @@ window.Armatura = Armatura;
     function onFocusOut(e) {
       if (e.relatedTarget && host.contains(e.relatedTarget)) return;
       const a = !!dateApi.getValue(), b = !!timeApi.getValue();
-      if (d.required !== undefined && (a !== b) ) setError(a ? "시각을 입력해 주세요." : "날짜를 입력해 주세요.");
+      if (d.required !== undefined && (a !== b) ) setError(a ? "시각을 입력해 주세요." : "날짜를 입력해 주세요.", a ? "time" : "date");
     }
     host.addEventListener("ui-date-input:change", onChild);
     host.addEventListener("ui-time-input:change", onChild);
@@ -5213,6 +5622,7 @@ window.Armatura = Armatura;
       const off = host.hasAttribute("data-disabled"), ro = host.hasAttribute("data-readonly");
       dateApi.setDisabled(off); timeApi.setDisabled(off);
       dateApi.setReadOnly(ro); timeApi.setReadOnly(ro);
+      syncTimeClear();
     }
     const mo = new MutationObserver(applyState);
     mo.observe(host, { attributes: true, attributeFilter: ["data-disabled", "data-readonly"] });
@@ -5247,6 +5657,8 @@ window.Armatura = Armatura;
       host.removeEventListener("ui-date-input:change", onChild);
       host.removeEventListener("ui-time-input:change", onChild);
       host.removeEventListener("focusout", onFocusOut);
+      timeClear.removeEventListener("click", onTimeClear);
+      timeIn.removeEventListener("input", syncTimeClear);
       inst.delete(host);
     };
   }
@@ -6651,68 +7063,53 @@ window.Armatura = Armatura;
 })();
 
 /* ── dialog.js ── */
-/* Dialog — 열기·닫기, 포커스 가두기, 연 요소로 복귀. */
+/* Dialog — <dialog class="ui-overlay"> 를 모달로 연다. 바깥 비활성·포커스 가두기·연 요소로 복귀·Esc 는 브라우저가 한다.
+   여는 단추 data-ui-open="id", 닫는 단추 data-ui-close, 막을 누르면 닫힌다. */
 (() => {
-  const states = new WeakMap(); // overlay -> { opener, release, onKey, onClick }
-  const stack = [];             // 열린 overlay (맨 뒤가 맨 위)
-
-  function dialogOf(overlay) { return overlay.querySelector(".ui-dialog") || overlay; }
-
-  function firstFocus(overlay) {
-    const dlg = dialogOf(overlay);
-    return dlg.querySelector("[data-autofocus],[autofocus]") ||
-      dlg.querySelector(Armatura.focus.selector) || dlg;
+  function isDialog(el) {
+    return !!el && el.tagName === "DIALOG" && el.classList.contains("ui-overlay") && !el.classList.contains("ui-overlay--drawer");
   }
 
-  function open(idOrEl, opener) {
-    const overlay = Armatura.byId(idOrEl);
-    if (!overlay || states.has(overlay)) return;
-    const dlg = dialogOf(overlay);
-    const state = { opener: opener || document.activeElement, release: null };
+  function panelOf(dlg) { return dlg.querySelector(".ui-dialog") || dlg; }
 
-    state.onClick = e => {
-      if (e.target === overlay || (e.target.closest && e.target.closest("[data-ui-close]") && overlay.contains(e.target))) close(overlay);
-    };
-    state.onKey = e => {
-      if (e.key === "Escape" && stack[stack.length - 1] === overlay) { e.preventDefault(); close(overlay); }
-    };
-    overlay.addEventListener("click", state.onClick);
-    document.addEventListener("keydown", state.onKey);
-    state.release = Armatura.focus.trap(dlg);
-    states.set(overlay, state);
-    stack.push(overlay);
+  /* 첫 초점: data-autofocus·autofocus → (위험 확인이면) 바닥의 안전한 단추 → 본문 첫 조작부 → 바닥 첫 조작부 → 대화상자 자체.
+     머리의 닫기(X)는 건너뛴다. 브라우저는 첫 조작부(대개 닫기 X)로 보내므로 열고 나서 다시 옮긴다.
+     위험 확인 = role="alertdialog" 이거나 위험 단추(.ui-btn--danger)가 있는 대화상자 */
+  function firstFocus(dlg) {
+    const panel = panelOf(dlg);
+    const marked = panel.querySelector("[data-autofocus],[autofocus]");
+    if (marked) return marked;
+    const usable = el => !el.disabled && el.type !== "hidden" && !el.closest("[hidden]") && !el.matches(".ui-dialog__close");
+    const pick = (root, sel) => root ? [...root.querySelectorAll(sel)].find(usable) : null;
+    const foot = panel.querySelector(".ui-dialog__foot");
+    const risky = panel.getAttribute("role") === "alertdialog" || !!panel.querySelector(".ui-btn--danger");
+    if (risky) {
+      const safe = pick(foot, ".ui-btn:not(.ui-btn--danger):not(.ui-btn--primary)") || pick(foot, "[data-ui-close]:not(.ui-btn--danger)");
+      if (safe) return safe;
+    }
+    const found = pick(panel.querySelector(".ui-dialog__body"), Armatura.focus.selector) ||
+      pick(foot, Armatura.focus.selector) || pick(panel, Armatura.focus.selector);
+    if (found) return found;
+    if (panel !== dlg && !panel.hasAttribute("tabindex")) panel.setAttribute("tabindex", "-1");
+    return panel;
+  }
 
-    overlay.removeAttribute("data-state");
-    overlay.hidden = false;
-    if (dlg !== overlay && !dlg.hasAttribute("tabindex")) dlg.setAttribute("tabindex", "-1");
-    document.body.style.overflow = "hidden";
-    firstFocus(overlay).focus();
-    overlay.dispatchEvent(new CustomEvent("ui-dialog:open", { bubbles: true })); /* 옛 이름도 보낸다(다음 큰 판에서 뺀다) */ overlay.dispatchEvent(new CustomEvent("ui-dialog-open", { bubbles: true }));
+  function open(idOrEl) {
+    const dlg = Armatura.byId(idOrEl);
+    if (!isDialog(dlg) || !Armatura.modal.open(dlg)) return;
+    firstFocus(dlg).focus();
+    dlg.dispatchEvent(new CustomEvent("ui-dialog:open", { bubbles: true })); /* 옛 이름도 보낸다(다음 큰 판에서 뺀다) */ dlg.dispatchEvent(new CustomEvent("ui-dialog-open", { bubbles: true }));
   }
 
   function close(idOrEl) {
-    const overlay = Armatura.byId(idOrEl);
-    const state = overlay && states.get(overlay);
-    if (!state) return;
-    states.delete(overlay); // 닫는 중에 다시 불리지 않게
-    overlay.removeEventListener("click", state.onClick);
-    document.removeEventListener("keydown", state.onKey);
-    state.release();
-    stack.splice(stack.indexOf(overlay), 1);
-    Armatura.motion.leave(overlay, () => {
-      overlay.hidden = true;
-      if (!stack.length) document.body.style.overflow = "";
-      const back = state.opener;
-      if (back && back.focus && document.contains(back)) back.focus();
-      overlay.dispatchEvent(new CustomEvent("ui-dialog:close", { bubbles: true })); /* 옛 이름도 보낸다(다음 큰 판에서 뺀다) */ overlay.dispatchEvent(new CustomEvent("ui-dialog-close", { bubbles: true }));
-    });
+    Armatura.modal.close(Armatura.byId(idOrEl));
   }
 
   document.addEventListener("click", e => {
     const t = e.target.closest && e.target.closest("[data-ui-open]");
     if (!t) return;
-    const overlay = document.getElementById(t.getAttribute("data-ui-open"));
-    if (overlay && overlay.classList.contains("ui-overlay") && !overlay.classList.contains("ui-overlay--drawer")) { e.preventDefault(); open(overlay, t); }
+    const dlg = document.getElementById(t.getAttribute("data-ui-open"));
+    if (isDialog(dlg)) { e.preventDefault(); open(dlg); }
   });
 
   /* 대화상자·서랍을 여는 단추는 눌렀을 때 대화상자가 열린다는 것을 화면 낭독기에 알린다 */
@@ -6720,87 +7117,123 @@ window.Armatura = Armatura;
     if (!btn.hasAttribute("aria-haspopup")) btn.setAttribute("aria-haspopup", "dialog");
   }, { selector: "[data-ui-open]" });
 
-  Armatura.register("dialog", overlay => {
-    if (!overlay.hasAttribute("hidden") && !states.has(overlay)) overlay.hidden = true;
+  Armatura.register("dialog", dlg => {
+    if (!isDialog(dlg)) return null;
+    const unbind = Armatura.modal.bind(dlg, () => close(dlg));
+    const onClick = e => {
+      const c = e.target.closest && e.target.closest("[data-ui-close]");
+      if (c && c.closest("dialog") === dlg) close(dlg);
+    };
+    const onClose = () => {
+      dlg.dispatchEvent(new CustomEvent("ui-dialog:close", { bubbles: true })); /* 옛 이름도 보낸다(다음 큰 판에서 뺀다) */ dlg.dispatchEvent(new CustomEvent("ui-dialog-close", { bubbles: true }));
+    };
+    dlg.addEventListener("click", onClick);
+    dlg.addEventListener("close", onClose);
+    return function cleanup() {
+      unbind();
+      dlg.removeEventListener("click", onClick);
+      dlg.removeEventListener("close", onClose);
+    };
   });
   Armatura.dialog = { open, close };
 })();
 
 /* ── drawer.js ── */
 /* Drawer — 옆·아래에서 들어오는 패널. Dialog 와 같은 규약:
-   여는 단추 data-ui-open="id", 닫는 단추 data-ui-close, 막·Esc, 포커스 가두기와 복귀.
-   마크업: <div class="ui-overlay ui-overlay--drawer" id="id" data-ui="drawer" hidden><section class="ui-drawer" role="dialog" aria-modal="true" aria-labelledby="…">…</section></div> */
+   여는 단추 data-ui-open="id", 닫는 단추 data-ui-close, 막·Esc. 바깥 비활성·포커스 가두기와 복귀는 <dialog> 가 한다.
+   마크업: <dialog class="ui-overlay ui-overlay--drawer" id="id" data-ui="drawer" aria-labelledby="…"><section class="ui-drawer">…</section></dialog>
+   세 단까지 쌓인다. 위에 쌓인 단이 열린 동안 아래 단은 브라우저가 비활성으로 둔다. */
 (() => {
-  const MAX = 2;
-  const stack = [];          // 열린 서랍 막 요소, 아래 단부터
-  const state = new WeakMap(); // overlay -> { release, opener }
-  let locked = 0, prevOverflow = "";
+  const MAX = 3;
+  const stack = []; // 열린 서랍, 아래 단부터
 
   function isDrawer(el) {
-    return !!el && el.nodeType === 1 && /(^|\s)drawer(\s|$)/.test(el.getAttribute("data-ui") || "");
-  }
-
-  function lockScroll() {
-    if (locked++ === 0) { prevOverflow = document.body.style.overflow; document.body.style.overflow = "hidden"; }
-  }
-  function unlockScroll() {
-    if (--locked === 0) document.body.style.overflow = prevOverflow;
+    return !!el && el.tagName === "DIALOG" && /(^|\s)drawer(\s|$)/.test(el.getAttribute("data-ui") || "");
   }
 
   function open(idOrEl) {
-    const overlay = Armatura.byId(idOrEl);
-    if (!isDrawer(overlay) || stack.includes(overlay) || stack.length >= MAX) return;
-    const panel = overlay.querySelector(".ui-drawer");
+    const dlg = Armatura.byId(idOrEl);
+    if (!isDrawer(dlg) || stack.includes(dlg) || stack.length >= MAX) return;
+    const panel = dlg.querySelector(".ui-drawer");
     if (!panel) return;
     const below = stack[stack.length - 1];
-    if (below) { below.setAttribute("data-under", "true"); below.setAttribute("inert", ""); }
-    stack.push(overlay);
-    overlay.setAttribute("data-level", String(stack.length));
-    overlay.removeAttribute("data-state");
-    overlay.hidden = false;
-    lockScroll();
-    state.set(overlay, { release: Armatura.focus.trap(overlay), opener: document.activeElement });
-    /* 대화상자와 같은 순서: data-autofocus·autofocus 가 먼저, 없으면 본문의 첫 조작부, 그다음 아무 조작부 */
-    const first = panel.querySelector("[data-autofocus],[autofocus]") ||
-      panel.querySelector(".ui-drawer__body " + "a[href],.ui-drawer__body button,.ui-drawer__body input,.ui-drawer__body select,.ui-drawer__body textarea") || panel.querySelector(Armatura.focus.selector);
-    (first || panel).focus();
+    if (below) below.setAttribute("data-under", "true");
+    stack.push(dlg);
+    depths();
+    backLink(dlg, below);
+    dlg.setAttribute("data-level", String(stack.length));
+    Armatura.modal.open(dlg);
+    /* 첫 초점: data-autofocus·autofocus 가 있으면 그것. 없으면 패널 자체(tabindex=-1)에 두어,
+       본문 아래쪽 조작부로 초점이 가며 본문이 스크롤된 채 열리지 않게 한다. 본문은 늘 맨 위에서 시작한다.
+       브라우저는 첫 조작부로 초점을 보내므로 열고 나서 다시 옮긴다 */
+    const body = panel.querySelector(".ui-drawer__body");
+    if (body) body.scrollTop = 0;
+    const first = panel.querySelector("[data-autofocus],[autofocus]");
+    if (!first && !panel.hasAttribute("tabindex")) panel.tabIndex = -1;
+    (first || panel).focus({ preventScroll: !first });
+    if (body && !first) body.scrollTop = 0;
+  }
+
+  /* 쌓인 깊이: 아래 단일수록 왼쪽으로 밀려 가장자리가 보인다(--_depth = 위에 쌓인 단 수) */
+  function depths() {
+    stack.forEach((o, i) => { o.style.setProperty("--_depth", String(stack.length - 1 - i)); });
+  }
+
+  /* 둘째 단부터 머리에 「← 아래 단 제목」을 둔다. 누르면 맨 위 단만 닫힌다 */
+  function backLink(dlg, below) {
+    const old = dlg.querySelector(".ui-drawer__back[data-auto]");
+    if (old) old.remove();
+    if (!below) return;
+    const head = dlg.querySelector(".ui-drawer__head");
+    const t = below.querySelector(".ui-drawer__title");
+    if (!head) return;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "ui-drawer__back"; b.setAttribute("data-auto", "");
+    b.appendChild(Armatura.icon("arrow-left"));
+    const s = document.createElement("span"); s.textContent = t ? t.textContent.trim() : "이전";
+    b.appendChild(s);
+    b.setAttribute("aria-label", (t ? t.textContent.trim() : "이전") + "(으)로 돌아가기");
+    b.addEventListener("click", () => close(dlg));
+    head.insertBefore(b, head.firstChild);
+  }
+
+  /* 쌓임에서 빼고 아래 단을 되살린다. 움직임이 끝나기 전(Esc 두 번 등으로 바로 닫혀도) 한 번만 돈다 */
+  function forget(dlg) {
+    const i = stack.indexOf(dlg);
+    if (i < 0) return;
+    stack.splice(i, 1);
+    const below = stack[stack.length - 1];
+    if (below) below.removeAttribute("data-under");
+    depths();
+    const bl = dlg.querySelector(".ui-drawer__back[data-auto]");
+    if (bl) bl.remove();
   }
 
   function close(idOrEl) {
-    const overlay = Armatura.byId(idOrEl);
-    const i = stack.indexOf(overlay);
+    const dlg = Armatura.byId(idOrEl);
+    const i = stack.indexOf(dlg);
     if (i < 0) return;
     // 위에 쌓인 서랍이 있으면 먼저 닫는다
     while (stack.length > i + 1) close(stack[stack.length - 1]);
-    stack.pop();
-    const st = state.get(overlay);
-    state.delete(overlay);
-    if (st) st.release();
-    const below = stack[stack.length - 1];
-    if (below) { below.removeAttribute("data-under"); below.removeAttribute("inert"); }
-    Armatura.motion.leave(overlay, () => {
-      if (!stack.includes(overlay)) { overlay.hidden = true; overlay.removeAttribute("data-level"); }
-    });
-    unlockScroll();
-    const back = st && st.opener;
-    if (back && document.contains(back) && back.focus) back.focus();
+    forget(dlg);
+    Armatura.modal.close(dlg, () => { if (!stack.includes(dlg)) dlg.removeAttribute("data-level"); });
   }
 
-  Armatura.register("drawer", overlay => {
-    if (!overlay.hasAttribute("hidden") && !stack.includes(overlay)) overlay.hidden = true;
-    const panel = overlay.querySelector(".ui-drawer");
-    if (panel) {
-      panel.setAttribute("role", "dialog");
-      panel.setAttribute("aria-modal", "true");
-      if (!panel.hasAttribute("tabindex")) panel.tabIndex = -1;
-    }
-    function onClick(e) {
-      if (e.target === overlay) { close(overlay); return; }
+  Armatura.register("drawer", dlg => {
+    if (!isDrawer(dlg)) return null;
+    const unbind = Armatura.modal.bind(dlg, () => close(dlg));
+    const onClick = e => {
       const c = e.target.closest && e.target.closest("[data-ui-close]");
-      if (c && overlay.contains(c) && c.closest('[data-ui="drawer"]') === overlay) close(overlay);
-    }
-    overlay.addEventListener("click", onClick);
-    return function cleanup() { overlay.removeEventListener("click", onClick); };
+      if (c && c.closest("dialog") === dlg) close(dlg);
+    };
+    const onClose = () => forget(dlg);
+    dlg.addEventListener("click", onClick);
+    dlg.addEventListener("close", onClose);
+    return function cleanup() {
+      unbind();
+      dlg.removeEventListener("click", onClick);
+      dlg.removeEventListener("close", onClose);
+    };
   });
 
   document.addEventListener("click", e => {
@@ -6808,11 +7241,6 @@ window.Armatura = Armatura;
     if (!btn) return;
     const target = Armatura.byId(btn.getAttribute("data-ui-open"));
     if (isDrawer(target)) { e.preventDefault(); open(target); }
-  });
-  document.addEventListener("keydown", e => {
-    if (e.key !== "Escape" || !stack.length) return;
-    e.preventDefault();
-    close(stack[stack.length - 1]);
   });
 
   Armatura.drawer = { open, close };
@@ -6982,11 +7410,11 @@ window.Armatura = Armatura;
 
 /* ── hover-card.js ── */
 /* HoverCard — 링크·아바타에 포인터를 올리거나 키보드로 포커스하면 뜨는 미리보기 카드.
-   마크업: <span class="ui-hover-card-anchor" data-ui="hover-card"> 트리거(첫 요소) + <div class="ui-hover-card" role="dialog" aria-label="…" hidden>…</div></span>
+   마크업: <span class="ui-hover-card-anchor" data-ui="hover-card"> 트리거(첫 요소) + <div class="ui-hover-card" role="dialog" aria-label="…" popover="manual">…</div></span>
    카드는 트리거 바로 뒤에 둔다. 그래야 Tab 이 트리거에서 카드 안 링크·단추로 이어진다.
    터치 기기((hover: none))에서는 포인터로 뜨지 않는다. */
 (() => {
-  const OPEN_DELAY = 500, CLOSE_DELAY = 200, EDGE = 8;
+  const OPEN_DELAY = 500, CLOSE_DELAY = 200;
 
   function setup(anchor) {
     const card = anchor.querySelector(".ui-hover-card");
@@ -7001,29 +7429,16 @@ window.Armatura = Armatura;
     let isOpen = false, openTimer = 0, closeTimer = 0, dismissed = false;
 
     if (!card.hasAttribute("role")) card.setAttribute("role", "dialog");
-    if (!card.hasAttribute("hidden")) card.hidden = true;
+    // 최상위 층에 띄워 잘리지 않게 한다. 열고 닫기는 포인터·포커스를 따라 직접 하므로 manual
+    Armatura.float.to(card, trigger, "manual");
 
     function noHover() { return window.matchMedia && window.matchMedia("(hover: none)").matches; }
-
-    function place() {
-      card.removeAttribute("data-side");
-      card.style.setProperty("--_dx", "0px");
-      const r = card.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
-      const tr = trigger.getBoundingClientRect();
-      if (r.bottom > vh - EDGE && tr.top - r.height - 8 > EDGE) card.setAttribute("data-side", "top");
-      let dx = 0;
-      if (r.right > vw - EDGE) dx = vw - EDGE - r.right;
-      if (r.left + dx < EDGE) dx = EDGE - r.left;
-      if (dx) card.style.setProperty("--_dx", `${dx}px`);
-    }
 
     function open() {
       clearTimeout(closeTimer);
       if (isOpen || dismissed) return;
       isOpen = true;
-      card.removeAttribute("data-state");
-      card.hidden = false;
-      place();
+      Armatura.float.show(card);
       trigger.setAttribute("aria-expanded", "true");
       document.addEventListener("keydown", onDocKey, true);
       anchor.dispatchEvent(new CustomEvent("ui-hover-card:open", { bubbles: true }));
@@ -7034,7 +7449,7 @@ window.Armatura = Armatura;
       isOpen = false;
       trigger.setAttribute("aria-expanded", "false");
       document.removeEventListener("keydown", onDocKey, true);
-      Armatura.motion.leave(card, () => { if (!isOpen) card.hidden = true; });
+      Armatura.float.hide(card);
     }
     function scheduleOpen(delay) { clearTimeout(closeTimer); clearTimeout(openTimer); openTimer = setTimeout(open, delay); }
     function scheduleClose() { clearTimeout(openTimer); clearTimeout(closeTimer); closeTimer = setTimeout(close, closeDelay); }
@@ -7094,6 +7509,96 @@ window.Armatura = Armatura;
   Armatura.hoverCard = {
     open(idOrEl) { const a = get(idOrEl); if (a) a.open(); },
     close(idOrEl) { const a = get(idOrEl); if (a) a.close(); }
+  };
+})();
+
+/* ── inline-confirm.js ── */
+/* InlineConfirm — 그 자리 확인. 단추를 누르면 같은 자리가 확인 상자로 바뀐다.
+   마크업: <div class="ui-inline-confirm" data-ui="inline-confirm">
+     <button class="ui-btn …" data-confirm-start>연결 해제</button>
+     <div class="ui-inline-confirm__box" role="group" aria-label="연결 해제 확인" hidden>
+       <p class="ui-inline-confirm__text">…결과 한 문장…</p>
+       <div class="ui-inline-confirm__actions"><button class="ui-btn ui-btn--danger ui-btn--sm" data-confirm-ok data-busy-label="해제하는 중…">연결 해제</button>
+         <button class="ui-btn ui-btn--ghost ui-btn--sm" data-confirm-cancel>취소</button></div></div></div>
+   상태: idle → confirm → busy → (성공) idle · (실패) confirm + 오류 문장.
+   확인을 누르면 ui-inline-confirm:confirm 이 난다. detail.done() 으로 끝내고, detail.fail("문장") 으로 실패를 알린다. */
+(() => {
+  function parts(root) {
+    return {
+      start: root.querySelector("[data-confirm-start]"),
+      box: root.querySelector(".ui-inline-confirm__box"),
+      ok: root.querySelector("[data-confirm-ok]"),
+      cancel: root.querySelector("[data-confirm-cancel]")
+    };
+  }
+
+  function errorBox(box) {
+    let e = box.querySelector(".ui-inline-confirm__error");
+    if (e) return e;
+    e = document.createElement("p");
+    e.className = "ui-inline-confirm__error"; e.setAttribute("role", "alert"); e.hidden = true;
+    e.appendChild(Armatura.icon("warning-circle"));
+    e.appendChild(document.createElement("span"));
+    const acts = box.querySelector(".ui-inline-confirm__actions");
+    box.insertBefore(e, acts);
+    return e;
+  }
+
+  function setState(root, state, message) {
+    const p = parts(root);
+    if (!p.box) return;
+    root.setAttribute("data-state", state);
+    const err = errorBox(p.box);
+    if (state === "idle") {
+      p.box.hidden = true; err.hidden = true;
+      if (p.start) { p.start.hidden = false; p.start.focus(); }
+    } else {
+      if (p.start) p.start.hidden = true;
+      p.box.hidden = false;
+    }
+    const busy = state === "busy";
+    [p.ok, p.cancel].forEach((b) => { if (b) b.disabled = busy; });
+    if (p.ok) {
+      if (!p.ok.hasAttribute("data-idle-label")) p.ok.setAttribute("data-idle-label", p.ok.textContent.trim());
+      p.ok.textContent = busy ? (p.ok.getAttribute("data-busy-label") || p.ok.getAttribute("data-idle-label")) : p.ok.getAttribute("data-idle-label");
+      p.ok.setAttribute("aria-busy", busy ? "true" : "false");
+    }
+    if (state === "confirm") {
+      if (message) { err.lastChild.textContent = message; err.hidden = false; } else err.hidden = true;
+      // 처음 포커스는 취소 — 되돌릴 수 없는 쪽을 실수로 바로 누르지 않게
+      if (!message && p.cancel) p.cancel.focus(); else if (p.ok) p.ok.focus();
+    }
+  }
+
+  Armatura.register("inline-confirm", root => {
+    function onClick(e) {
+      const t = e.target.closest && e.target.closest("[data-confirm-start],[data-confirm-ok],[data-confirm-cancel]");
+      if (!t || !root.contains(t) || t.disabled) return;
+      if (t.hasAttribute("data-confirm-start")) setState(root, "confirm");
+      else if (t.hasAttribute("data-confirm-cancel")) setState(root, "idle");
+      else {
+        setState(root, "busy");
+        let settled = false;
+        const ev = new CustomEvent("ui-inline-confirm:confirm", { bubbles: true, cancelable: true, detail: {
+          done: () => { if (!settled) { settled = true; setState(root, "idle"); } },
+          fail(msg) { if (!settled) { settled = true; setState(root, "confirm", msg || "하지 못했습니다. 잠시 뒤 다시 시도해 주세요."); } }
+        } });
+        // 아무도 받지 않으면(소비자가 없음) 바로 끝낸다
+        if (root.dispatchEvent(ev) && !root.hasAttribute("data-async")) ev.detail.done();
+      }
+    }
+    function onKey(e) {
+      if (e.key === "Escape" && root.getAttribute("data-state") === "confirm") { e.preventDefault(); setState(root, "idle"); }
+    }
+    root.setAttribute("data-state", "idle");
+    root.addEventListener("click", onClick);
+    root.addEventListener("keydown", onKey);
+    return function cleanup() { root.removeEventListener("click", onClick); root.removeEventListener("keydown", onKey); };
+  });
+
+  Armatura.inlineConfirm = {
+    open(el) { el = Armatura.byId(el); if (el) setState(el, "confirm"); },
+    close(el) { el = Armatura.byId(el); if (el) setState(el, "idle"); }
   };
 })();
 
@@ -7245,7 +7750,9 @@ window.Armatura = Armatura;
 
 /* ── menu.js ── */
 /* Menu — 단추를 누르면 열리는 동작 목록.
-   트리거: <button data-ui="menu" aria-controls="메뉴id">. 메뉴 항목은 role=menuitem|menuitemcheckbox|menuitemradio. */
+   트리거: <button data-ui="menu" aria-controls="메뉴id">. 메뉴: <div class="ui-menu" id="메뉴id" popover>.
+   메뉴 항목은 role=menuitem|menuitemcheckbox|menuitemradio.
+   열고 닫기·바깥 누르기·Esc 는 popover 속성(popovertarget)이, 자리는 CSS anchor positioning 이 맡는다. 여기서는 키보드와 고르기만 한다. */
 (() => {
   const inst = new WeakMap();
   const ITEM = '[role="menuitem"],[role="menuitemcheckbox"],[role="menuitemradio"]';
@@ -7257,11 +7764,12 @@ window.Armatura = Armatura;
   function setup(trigger) {
     const menu = Armatura.byId(trigger.getAttribute("aria-controls"));
     if (!menu) return null;
-    let isOpen = false;
+    let focusFirst = true;
+    Armatura.float.to(menu, trigger);
+    trigger.setAttribute("popovertarget", menu.id);
     trigger.setAttribute("aria-haspopup", "menu");
     trigger.setAttribute("aria-expanded", "false");
     menu.setAttribute("role", "menu");
-    if (!menu.hasAttribute("hidden")) menu.hidden = true;
     Array.prototype.forEach.call(menu.querySelectorAll(ITEM), it => { it.tabIndex = -1; });
 
     function focusItem(i) {
@@ -7270,24 +7778,12 @@ window.Armatura = Armatura;
       list[(i + list.length) % list.length].focus();
     }
 
-    function place() {
-      menu.removeAttribute("data-align");
-      const r = menu.getBoundingClientRect();
-      if (r.right > window.innerWidth) menu.setAttribute("data-align", "end");
-    }
-
-    function onDocPointer(e) {
-      if (menu.contains(e.target) || trigger.contains(e.target)) return;
-      close(false);
-    }
-
     function onMenuKey(e) {
       const list = items(menu), i = list.indexOf(document.activeElement);
       if (e.key === "ArrowDown") { e.preventDefault(); focusItem(i + 1); }
       else if (e.key === "ArrowUp") { e.preventDefault(); focusItem(i < 0 ? -1 : i - 1); }
       else if (e.key === "Home") { e.preventDefault(); focusItem(0); }
       else if (e.key === "End") { e.preventDefault(); focusItem(-1); }
-      else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(true); }
       else if (e.key === "Tab") { close(false); }
     }
 
@@ -7312,35 +7808,36 @@ window.Armatura = Armatura;
       close(!moved);
     }
 
-    function open(focusFirst) {
-      if (isOpen) return;
-      isOpen = true;
-      menu.removeAttribute("data-state");
-      menu.hidden = false;
-      place();
-      trigger.setAttribute("aria-expanded", "true");
-      document.addEventListener("pointerdown", onDocPointer, true);
-      if (focusFirst !== false) {
-        const list = items(menu), checked = menu.querySelector('[aria-checked="true"]');
-        const first = checked && list.includes(checked) ? checked : list[0];
-        if (first) first.focus();
-      }
+    function open(first) {
+      focusFirst = first !== false;
+      Armatura.float.show(menu);
     }
 
     function close(returnFocus) {
-      if (!isOpen) return;
-      isOpen = false;
-      trigger.setAttribute("aria-expanded", "false");
-      document.removeEventListener("pointerdown", onDocPointer, true);
-      Armatura.motion.leave(menu, () => { if (!isOpen) menu.hidden = true; });
+      if (!Armatura.float.isOpen(menu)) return;
+      Armatura.float.hide(menu);
       if (returnFocus) trigger.focus();
     }
 
-    function onTriggerClick(e) { isOpen ? close(true) : open(e.detail === 0); }
+    /* 열림·닫힘은 바깥 누르기·Esc 로도 오므로 toggle 하나에서 맞춘다 */
+    function onToggle(e) {
+      const isOpen = e.newState === "open";
+      trigger.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      if (isOpen && focusFirst) {
+        const list = items(menu), checked = menu.querySelector('[aria-checked="true"]');
+        const first = checked && list.includes(checked) ? checked : list[0];
+        if (first) first.focus();
+      } else if (!isOpen && (document.activeElement === document.body || menu.contains(document.activeElement))) {
+        trigger.focus();
+      }
+      focusFirst = true;
+    }
+    // 마우스로 연 메뉴는 포커스를 옮기지 않는다(키보드·Enter 로 열면 detail 이 0 이다)
+    function onTriggerClick(e) { focusFirst = e.detail === 0; }
     function onTriggerKey(e) {
       if (e.key === "ArrowDown" || e.key === "ArrowUp") {
         e.preventDefault();
-        if (!isOpen) open(true);
+        if (!Armatura.float.isOpen(menu)) open(true);
         else focusItem(e.key === "ArrowDown" ? 0 : -1);
       }
     }
@@ -7348,15 +7845,16 @@ window.Armatura = Armatura;
     trigger.addEventListener("keydown", onTriggerKey);
     menu.addEventListener("keydown", onMenuKey);
     menu.addEventListener("click", onMenuClick);
+    menu.addEventListener("toggle", onToggle);
 
     const api = { open() { open(true); }, close() { close(true); } };
     inst.set(trigger, api);
     return function cleanup() {
-      document.removeEventListener("pointerdown", onDocPointer, true);
       trigger.removeEventListener("click", onTriggerClick);
       trigger.removeEventListener("keydown", onTriggerKey);
       menu.removeEventListener("keydown", onMenuKey);
       menu.removeEventListener("click", onMenuClick);
+      menu.removeEventListener("toggle", onToggle);
       inst.delete(trigger);
     };
   }
@@ -7555,7 +8053,7 @@ window.Armatura = Armatura;
     const zoomOut = iconBtn("축소", "magnifying-glass-minus", () => { zoomBy(-0.25); });
     const zoomLabel = mk("span", "ui-mermaid__zoom", "100%");
     const zoomIn = iconBtn("확대", "magnifying-glass-plus", () => { zoomBy(0.25); });
-    const fitBtn = iconBtn("화면에 맞추기", "corners-in", () => { auto = true; fit(); });
+    const fitBtn = iconBtn("화면에 맞추기", "corners-in", () => { auto = true; fitAll = true; fit(); });
     const zoomGroup = mk("div", "ui-mermaid__tools");
     [zoomOut.anchor, zoomLabel, zoomIn.anchor, fitBtn.anchor].forEach(n => { zoomGroup.appendChild(n); });
     const copyBtn = iconBtn("원문 복사", "copy", copy);
@@ -7630,17 +8128,20 @@ window.Armatura = Armatura;
       zoomOut.button.disabled = z <= 0.25;
       zoomIn.button.disabled = z >= 3;
     }
-    function fit() {
+    const READABLE = 0.7; // Armatura 로 그린 그림을 저절로 줄이는 한도
+    let fitAll = false;   // 「화면에 맞추기」를 눌렀으면 한도 없이 맞춘다(창 크기가 바뀌어도)
+    function fit(force = fitAll) {
       if (!nat) return;
       const avail = viewport.clientWidth - 2 * parseFloat(getComputedStyle(viewport).paddingLeft || 0);
       z = Math.max(0.25, Math.min(1, avail > 0 ? avail / nat.w : 1));
+      if (!force && own === "armatura" && z < READABLE) z = 1;
       apply();
     }
-    function zoomBy(d) { auto = false; z = Math.min(3, Math.max(0.25, Math.round((z + d) * 100) / 100)); apply(); }
+    function zoomBy(d) { auto = false; fitAll = false; z = Math.min(3, Math.max(0.25, Math.round((z + d) * 100) / 100)); apply(); }
     viewport.addEventListener("keydown", e => {
       if (e.key === "+" || e.key === "=") zoomBy(0.25);
       else if (e.key === "-") zoomBy(-0.25);
-      else if (e.key === "0") { auto = true; fit(); }
+      else if (e.key === "0") { auto = true; fitAll = true; fit(); }
     });
     let ro = null;
     if (window.ResizeObserver) {
@@ -7734,8 +8235,9 @@ window.Armatura = Armatura;
       state = "drawn";
       refreshPanels();
       if (first) { stage.classList.remove("ui-mermaid__rendered"); void stage.offsetWidth; stage.classList.add("ui-mermaid__rendered"); }
-      /* 읽을 수 있는 크기를 지킨다: 처음엔 100%로 두고 넘치면 스크롤. 「화면에 맞추기」를 누르면 줄인다 */
-      auto = false; z = 1; apply();
+      /* 칸보다 조금 넓은 그림(70% 이상으로 줄여 들어가는 그림)은 칸에 맞춰 줄인다. 글자가 70% 밑으로 작아질 만큼 넓은 그림은
+         읽을 수 있는 크기를 지켜 100%로 두고 가로로 넘긴다. 「화면에 맞추기」를 누르면 그때는 끝까지 줄인다 */
+      auto = true; fit();
     }
 
     function draw() {
@@ -7880,13 +8382,11 @@ window.Armatura = Armatura;
 /* MobileNav — 아래 탭 막대와 전체 화면 메뉴.
    탭 막대: <nav class="ui-mobile-nav" data-ui="mobile-nav" data-select>. data-select 가 있으면 누른 탭이 선택된다(aria-current="page"),
             이벤트 ui-mobile-nav:select (detail.item).
-   전체 화면 메뉴: <div class="ui-mobile-menu" id="id" data-ui="mobile-menu" hidden><div class="ui-mobile-menu__panel">…</div></div>
-            여는 단추 data-ui-open="id", 닫는 단추 data-ui-close, 메뉴 안 링크를 누르면 닫힌다. Esc 로 닫힌다. */
+   전체 화면 메뉴: <dialog class="ui-mobile-menu" id="id" data-ui="mobile-menu" aria-label="메뉴"><div class="ui-mobile-menu__panel">…</div></dialog>
+            여는 단추 data-ui-open="id", 닫는 단추 data-ui-close, 메뉴 안 링크를 누르면 닫힌다. Esc·포커스 가두기·복귀는 <dialog> 가 한다. */
 (() => {
-  const state = new WeakMap(); // menu -> { release, opener, prevOverflow }
-
   function isMenu(el) {
-    return !!el && el.nodeType === 1 && /(^|\s)mobile-menu(\s|$)/.test(el.getAttribute("data-ui") || "");
+    return !!el && el.tagName === "DIALOG" && /(^|\s)mobile-menu(\s|$)/.test(el.getAttribute("data-ui") || "");
   }
 
   function setOpener(menu, expanded) {
@@ -7897,44 +8397,31 @@ window.Armatura = Armatura;
 
   function open(idOrEl) {
     const menu = Armatura.byId(idOrEl);
-    if (!isMenu(menu) || state.has(menu)) return;
-    const panel = menu.querySelector(".ui-mobile-menu__panel");
-    if (!panel) return;
-    menu.removeAttribute("data-state");
-    menu.hidden = false;
-    state.set(menu, { release: Armatura.focus.trap(menu), opener: document.activeElement, prevOverflow: document.body.style.overflow });
-    document.body.style.overflow = "hidden";
+    if (!isMenu(menu) || !Armatura.modal.open(menu)) return;
     setOpener(menu, true);
-    const first = panel.querySelector(".ui-mobile-menu__link") || panel.querySelector(Armatura.focus.selector);
-    (first || panel).focus();
+    const first = menu.querySelector(".ui-mobile-menu__link");
+    if (first) first.focus();
   }
 
   function close(idOrEl) {
-    const menu = Armatura.byId(idOrEl);
-    const st = menu && state.get(menu);
-    if (!st) return;
-    state.delete(menu);
-    st.release();
-    document.body.style.overflow = st.prevOverflow;
-    setOpener(menu, false);
-    Armatura.motion.leave(menu, () => { if (!state.has(menu)) menu.hidden = true; });
-    if (st.opener && document.contains(st.opener) && st.opener.focus) st.opener.focus();
+    Armatura.modal.close(Armatura.byId(idOrEl));
   }
 
   Armatura.register("mobile-menu", menu => {
-    if (!menu.hasAttribute("hidden")) menu.hidden = true;
-    const panel = menu.querySelector(".ui-mobile-menu__panel");
-    if (panel) {
-      panel.setAttribute("role", "dialog");
-      panel.setAttribute("aria-modal", "true");
-      if (!panel.hasAttribute("tabindex")) panel.tabIndex = -1;
-    }
+    if (!isMenu(menu)) return null;
+    const unbind = Armatura.modal.bind(menu, () => { close(menu); });
     function onClick(e) {
       const c = e.target.closest && e.target.closest("[data-ui-close], a[href]");
       if (c && menu.contains(c)) close(menu);
     }
+    function onClose() { setOpener(menu, false); }
     menu.addEventListener("click", onClick);
-    return function cleanup() { menu.removeEventListener("click", onClick); };
+    menu.addEventListener("close", onClose);
+    return function cleanup() {
+      unbind();
+      menu.removeEventListener("click", onClick);
+      menu.removeEventListener("close", onClose);
+    };
   });
 
   Armatura.register("mobile-nav", nav => {
@@ -7956,11 +8443,6 @@ window.Armatura = Armatura;
     if (!btn) return;
     const target = Armatura.byId(btn.getAttribute("data-ui-open"));
     if (isMenu(target)) { e.preventDefault(); open(target); }
-  });
-  document.addEventListener("keydown", e => {
-    if (e.key !== "Escape") return;
-    const openMenu = document.querySelector('[data-ui~="mobile-menu"]:not([hidden]):not([data-state="closing"])');
-    if (openMenu && state.has(openMenu)) { e.preventDefault(); close(openMenu); }
   });
 
   Armatura.mobileNav = { open, close };
@@ -8727,27 +9209,30 @@ window.Armatura = Armatura;
 })();
 
 /* ── overflow-list.js ── */
-/* OverflowList — 원본 항목을 유지한 채 한 줄과 펼친 상자 사이로 옮긴다. */
+/* OverflowList — 원본 항목을 유지한 채 한 줄과 펼친 상자 사이로 옮긴다.
+   펼친 상자는 +N 단추의 popover(popovertarget)다. 바깥 누르기·Esc 로 닫히는 것과 자리 잡기는 브라우저가 한다. */
 (() => {
   const states = new WeakMap();
   let sequence = 0;
   Armatura.register("overflow-list", root => {
     const track = root.querySelector(".ui-overflow__track"), more = root.querySelector(".ui-overflow__more"), panel = root.querySelector(".ui-overflow__panel"), list = root.querySelector(".ui-overflow__panel-list");
     if (!track || !more || !panel || !list) return;
-    let items = [].slice.call(track.querySelectorAll(".ui-overflow__item")), version = 0, frame;
+    let items = [].slice.call(track.querySelectorAll(".ui-overflow__item")), frame;
     if (!panel.id) panel.id = `ui-overflow-panel-${++sequence}`;
     more.setAttribute("aria-controls", panel.id); more.setAttribute("aria-expanded", "false"); more.setAttribute("aria-haspopup", "dialog");
-    panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", "나머지 항목"); panel.tabIndex = -1; panel.hidden = true;
-    function close(restore, instant) {
-      if (panel.hidden) return;
-      const token = ++version; more.setAttribute("aria-expanded", "false");
-      function end() { if (token === version) panel.hidden = true; }
-      if (instant) { panel.removeAttribute("data-state"); end(); } else Armatura.motion.leave(panel, end);
+    panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", "나머지 항목"); panel.tabIndex = -1;
+    Armatura.float.to(panel, more); more.setAttribute("popovertarget", panel.id);
+    function isOpen() { return Armatura.float.isOpen(panel); }
+    function close(restore) {
+      if (!isOpen()) return;
+      Armatura.float.hide(panel);
       if (restore) more.focus();
     }
-    function open() {
-      if (more.hidden) return;
-      ++version; panel.removeAttribute("data-state"); panel.hidden = false; more.setAttribute("aria-expanded", "true"); panel.focus();
+    function open() { if (!more.hidden) Armatura.float.show(panel); }
+    function toggle(e) {
+      more.setAttribute("aria-expanded", e.newState === "open" ? "true" : "false");
+      if (e.newState === "open") panel.focus();
+      else if (document.activeElement === document.body) more.focus();
     }
     function refresh() {
       items = items.filter(i => root.contains(i));
@@ -8773,20 +9258,17 @@ window.Armatura = Armatura;
       items.forEach((i, index) => { const target = index < count ? track : list; if (i.parentElement !== target) target.insertBefore(i, target === track ? more : null); });
       const remaining = items.length - count;
       more.hidden = remaining === 0; more.textContent = `+${remaining}`; more.setAttribute("aria-label", `항목 ${remaining}개 더 보기`);
-      if (!remaining) close(false, true);
-      if (list.contains(active) && panel.hidden) more.hidden ? items[0] && items[0].querySelector(Armatura.focus.selector) && items[0].querySelector(Armatura.focus.selector).focus() : more.focus();
+      if (!remaining) close(false);
+      if (list.contains(active) && !isOpen()) more.hidden ? items[0] && items[0].querySelector(Armatura.focus.selector) && items[0].querySelector(Armatura.focus.selector).focus() : more.focus();
     }
-    function click(e) { if (e.target.closest(".ui-overflow__more") === more) { if (more.getAttribute("aria-expanded") === "true") close(true); else open(); } }
-    function outside(e) { if (!root.contains(e.target)) close(false); }
-    function key(e) { if (e.key === "Escape" && !panel.hidden) { e.preventDefault(); close(true); } }
     function focusout(e) { if (e.relatedTarget && !root.contains(e.relatedTarget)) close(false); }
     function schedule() { cancelAnimationFrame(frame); frame = requestAnimationFrame(refresh); }
     const resize = new ResizeObserver(schedule); resize.observe(track); items.forEach(i => { resize.observe(i); });
     const mutation = new MutationObserver(schedule); mutation.observe(root, { attributes: true, attributeFilter: ["data-max"] });
-    root.addEventListener("click", click); root.addEventListener("keydown", key); root.addEventListener("focusout", focusout); document.addEventListener("pointerdown", outside);
+    panel.addEventListener("toggle", toggle); root.addEventListener("focusout", focusout);
     if (document.fonts) document.fonts.ready.then(schedule);
     refresh(); states.set(root, { refresh, open, close() { close(true); } });
-    return () => { cancelAnimationFrame(frame); resize.disconnect(); mutation.disconnect(); root.removeEventListener("click", click); root.removeEventListener("keydown", key); root.removeEventListener("focusout", focusout); document.removeEventListener("pointerdown", outside); states.delete(root); };
+    return () => { cancelAnimationFrame(frame); resize.disconnect(); mutation.disconnect(); panel.removeEventListener("toggle", toggle); root.removeEventListener("focusout", focusout); states.delete(root); };
   });
   Armatura.overflowList = {};
   ["refresh", "open", "close"].forEach(method => { Armatura.overflowList[method] = root => { root = Armatura.byId(root); if (states.has(root)) states.get(root)[method](); }; });
@@ -8837,8 +9319,12 @@ window.Armatura = Armatura;
         if (p === null) return '<li><span class="ui-pagination__gap" aria-hidden="true">…</span></li>';
         return `<li><button type="button" class="ui-pagination__page" data-pg="${p}" aria-label="${p}쪽"${p === st.page ? ' aria-current="page"' : ""}>${p}</button></li>`;
       }).join("");
-      el.innerHTML = `${prev}<ul class="ui-pagination__list">${items}</ul>${next}`;
+      // 「3 / 60」 위치는 좁은 폭에서 쪽 번호 목록 대신 보인다(CSS 컨테이너 쿼리)
+      const position = `<span class="ui-pagination__summary ui-pagination__position"><span class="ui-sr-only">${st.total}쪽 중 </span>${st.page}<span aria-hidden="true"> / ${fmt(st.total)}</span><span class="ui-sr-only">쪽</span></span>`;
+      el.innerHTML = `${prev}<ul class="ui-pagination__list">${items}</ul>${position}${next}`;
     }
+    // 쪽이 하나뿐이면 넘길 곳이 없으니 숨긴다(건수 요약이 있는 compact 형은 요약을 위해 남긴다)
+    el.hidden = !compact && st.total <= 1;
     if (focusKey) {
       const target = el.querySelector(`[data-pg="${focusKey}"]:not(:disabled)`) || el.querySelector('[aria-current="page"]') || el.querySelector("button:not(:disabled)");
       if (target) target.focus();
@@ -8921,63 +9407,51 @@ window.Armatura = Armatura;
 
 /* ── popover.js ── */
 /* Popover — 단추 옆에 뜨는 작은 상자.
-   트리거: <button data-ui="popover" aria-controls="상자id">. 상자는 role="dialog". */
+   트리거: <button data-ui="popover" aria-controls="상자id">. 상자: <div class="ui-popover" id="상자id" popover>, role="dialog".
+   열고 닫기·바깥 누르기·Esc 는 popover 속성(popovertarget)이 하고, 자리는 CSS anchor positioning 이 잡는다. */
 (() => {
   const inst = new WeakMap();
 
   function setup(trigger) {
     const pop = Armatura.byId(trigger.getAttribute("aria-controls"));
     if (!pop) return null;
-    let isOpen = false;
+    Armatura.float.to(pop, trigger);
+    trigger.setAttribute("popovertarget", pop.id);
     trigger.setAttribute("aria-expanded", "false");
     trigger.setAttribute("aria-haspopup", "dialog");
     pop.setAttribute("role", "dialog");
     if (!pop.hasAttribute("tabindex")) pop.tabIndex = -1;
-    if (!pop.hasAttribute("hidden")) pop.hidden = true;
+    let byKeyboard = false;
 
-    function onDocPointer(e) {
-      if (pop.contains(e.target) || trigger.contains(e.target)) return;
-      close(false);
+    /* 키보드로 열면 첫 조작 요소로, 포인터·스크립트로 열면 상자 자체로 초점을 옮긴다.
+       상자에 초점이 있으면 윤곽이 없고, Tab 한 번에 첫 요소로 간다. 포인터로 연 목록의 첫 행에 링이 서지 않는다 */
+    function onToggle(e) {
+      const open = e.newState === "open";
+      trigger.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) {
+        const first = byKeyboard ? pop.querySelector(Armatura.focus.selector) : null;
+        (first || pop).focus();
+      } else if (!document.activeElement || document.activeElement === document.body || pop.contains(document.activeElement)) {
+        trigger.focus();
+      }
+      byKeyboard = false;
     }
-    function onKey(e) {
-      if (e.key === "Escape") { e.stopPropagation(); close(true); }
-    }
-
-    function open() {
-      if (isOpen) return;
-      isOpen = true;
-      pop.removeAttribute("data-state");
-      pop.hidden = false;
-      trigger.setAttribute("aria-expanded", "true");
-      document.addEventListener("pointerdown", onDocPointer, true);
-      pop.addEventListener("keydown", onKey);
-      trigger.addEventListener("keydown", onKey);
-      const first = pop.querySelector(Armatura.focus.selector);
-      (first || pop).focus();
-    }
-
-    function close(returnFocus) {
-      if (!isOpen) return;
-      isOpen = false;
-      trigger.setAttribute("aria-expanded", "false");
-      document.removeEventListener("pointerdown", onDocPointer, true);
-      pop.removeEventListener("keydown", onKey);
-      trigger.removeEventListener("keydown", onKey);
-      Armatura.motion.leave(pop, () => { if (!isOpen) pop.hidden = true; });
-      if (returnFocus) trigger.focus();
-    }
-
-    function onClick() { isOpen ? close(true) : open(); }
+    /* Enter·Space 로 누른 단추의 click 은 detail 이 0 이다. toggle 은 click 뒤에 오므로 여기서 적어 둔다 */
+    function onTriggerClick(e) { byKeyboard = e.detail === 0; }
     function onInnerClose(e) {
-      if (e.target.closest && e.target.closest("[data-ui-close]")) close(true);
+      if (e.target.closest && e.target.closest("[data-ui-close]")) Armatura.float.hide(pop);
     }
-    trigger.addEventListener("click", onClick);
+    trigger.addEventListener("click", onTriggerClick);
+    pop.addEventListener("toggle", onToggle);
     pop.addEventListener("click", onInnerClose);
 
-    inst.set(trigger, { open, close() { close(true); } });
+    inst.set(trigger, {
+      open() { byKeyboard = false; Armatura.float.show(pop); },
+      close() { Armatura.float.hide(pop); }
+    });
     return function cleanup() {
-      document.removeEventListener("pointerdown", onDocPointer, true);
-      trigger.removeEventListener("click", onClick);
+      trigger.removeEventListener("click", onTriggerClick);
+      pop.removeEventListener("toggle", onToggle);
       pop.removeEventListener("click", onInnerClose);
       inst.delete(trigger);
     };
@@ -8996,11 +9470,46 @@ window.Armatura = Armatura;
   };
 })();
 
+/* ── row-list.js ── */
+/* RowList — 행 전체가 눌린다. 행 안의 링크·단추는 행보다 먼저 받는다.
+   마크업: <div class="ui-row-list" data-ui="row-list"> … <li class="ui-row-list__row" role="button" tabindex="0" data-key="…">
+   행을 누르거나 Enter·Space 를 누르면 ui-row-list:open {key, row} 이 난다. 이동하는 행은 a.ui-row-list__row 로 쓴다. */
+(() => {
+  Armatura.register("row-list", root => {
+    function fire(row) {
+      root.dispatchEvent(new CustomEvent("ui-row-list:open", { bubbles: true, detail: { key: row.getAttribute("data-key"), row: row } }));
+    }
+    function inner(e, row) {
+      const t = e.target.closest && e.target.closest("a, button, input, select, textarea, [role='button']");
+      return t && t !== row && row.contains(t);
+    }
+    function onClick(e) {
+      const row = e.target.closest && e.target.closest('.ui-row-list__row[role="button"]');
+      if (!row || !root.contains(row) || inner(e, row)) return;
+      fire(row);
+    }
+    function onKey(e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const row = e.target.closest && e.target.closest('.ui-row-list__row[role="button"]');
+      if (!row || e.target !== row) return;
+      e.preventDefault();
+      fire(row);
+    }
+    root.addEventListener("click", onClick);
+    root.addEventListener("keydown", onKey);
+    return function cleanup() { root.removeEventListener("click", onClick); root.removeEventListener("keydown", onKey); };
+  });
+})();
+
 /* ── scroll-area.js ── */
-/* ScrollArea — 위/아래(가로는 시작/끝)에 내용이 남았는지 표시한다. */
+/* ScrollArea — 위/아래(가로는 시작/끝)에 내용이 남았는지 표시한다.
+   표시는 CSS 의 scroll-driven animation 이 그린다. 이 스크립트는 키보드 포커스(tabindex)를 주고,
+   animation-timeline 을 모르는 브라우저에서만 스크롤을 지켜 data-at-top·data-at-bottom 을 단다. */
 (() => {
   const updates = new WeakMap();
+  const cssDriven = !!(window.CSS && CSS.supports && CSS.supports("animation-timeline: scroll()"));
   Armatura.register("scroll-area", root => {
+    if (cssDriven) { if (!root.hasAttribute("tabindex")) root.tabIndex = 0; return null; }
     function update() {
       const horizontal = root.classList.contains("ui-scroll-area--horizontal");
       const position = horizontal ? Math.abs(root.scrollLeft) : root.scrollTop;
@@ -10113,6 +10622,7 @@ window.Armatura = Armatura;
       r.className = "ui-toast-region";
       document.body.appendChild(r);
     }
+    home(r);
     // 낭독 영역 둘: 알림은 polite, 오류는 assertive
     const lists = {};
     ["status", "alert"].forEach(role => {
@@ -10127,6 +10637,19 @@ window.Armatura = Armatura;
       lists[role] = l;
     });
     return lists;
+  }
+
+  /* 모달이 열려 있으면 그 바깥은 비활성이라 토스트를 누를 수 없다. 영역을 맨 위 모달 안으로 옮기고, 그 모달이 닫히면 다시 옮긴다 */
+  function home(r) {
+    const host = Armatura.modal.top() || document.body;
+    if (r.parentNode === host) return;
+    host.appendChild(r);
+    if (host !== document.body) {
+      host.addEventListener("close", function off() {
+        host.removeEventListener("close", off);
+        if (r.parentNode === host) home(r);
+      });
+    }
   }
 
   function el(tag, cls, text) {
@@ -10467,7 +10990,7 @@ window.Armatura = Armatura;
       more = document.createElement("div");
       more.className = "ui-menu-anchor ui-toolbar__more";
       more.hidden = true;
-      more.innerHTML = `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui="menu" aria-controls="${id}" aria-label="더보기"></button><div class="ui-menu ui-menu--end" id="${id}" hidden></div>`;
+      more.innerHTML = `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui="menu" aria-controls="${id}" aria-label="더보기"></button><div class="ui-menu ui-menu--end" id="${id}" popover></div>`;
       moreTrigger = more.firstChild; moreMenu = more.lastChild;
       const ic = Armatura.icon && Armatura.icon("dots-three");
       if (ic) moreTrigger.appendChild(ic);
@@ -10674,9 +11197,19 @@ window.Armatura = Armatura;
       } else return;
       e.preventDefault();if (next) focus(next);
     }
+    /* 한 줄 말줄임으로 잘린 이름에만 title 로 전체 이름을 단다. 폭은 펼침·창 크기에 따라 바뀌므로 포인터가 오거나 초점이 올 때 잰다 */
+    function hint(e) {
+      const t = e.target;
+      const r = t.closest?.(".ui-tree__row") || (t.getAttribute?.("role") === "treeitem" ? row(t) : null);
+      const label = r && root.contains(r) && r.querySelector(".ui-tree__label");
+      if (!label) return;
+      if (label.scrollWidth > label.clientWidth) label.title = label.textContent.trim();
+      else label.removeAttribute("title");
+    }
+    root.addEventListener("pointerover", hint); root.addEventListener("focusin", hint);
     root.addEventListener("click", click);root.addEventListener("keydown", key);
     states.set(root, { expand, select });
-    return () => { clearTimeout(timer); root.removeEventListener("click", click); root.removeEventListener("keydown", key); states.delete(root); };
+    return () => { clearTimeout(timer); root.removeEventListener("pointerover", hint); root.removeEventListener("focusin", hint); root.removeEventListener("click", click); root.removeEventListener("keydown", key); states.delete(root); };
   });
   Armatura.treeList = {
     expand(item, open) { item = Armatura.byId(item); const root = item && item.closest('[data-ui~="tree-list"]'); if (states.has(root)) states.get(root).expand(item, open !== false); },
@@ -10744,9 +11277,28 @@ window.Armatura = Armatura;
     return li;
   }
 
+  /* 필수(input 의 required 또는 .ui-upload 의 data-required)면 올린 파일이 하나도 없을 때 칸에 setCustomValidity 를 건다.
+     file input 은 고를 때마다 값을 비우므로 브라우저의 required 대신 이 검사를 쓴다. FieldValidate 가 제출 때 이 문장으로
+     aria-invalid 와 오류 문구(.ui-field__error)를 붙이고, 파일이 들어오면 여기서 떼어 낸다 */
+  function syncValidity(root) {
+    const input = root.querySelector(".ui-upload__input");
+    if (!input || !root.hasAttribute("data-required")) return;
+    const ok = root.querySelectorAll('.ui-upload__item:not([data-state="error"]):not([data-state="closing"])').length;
+    input.setCustomValidity(ok ? "" : input.getAttribute("data-error-missing") || "파일을 하나 이상 올려 주세요.");
+    if (ok && input.getAttribute("aria-invalid") === "true") {
+      input.removeAttribute("aria-invalid");
+      const field = root.closest(".ui-field");
+      const box = field && field.querySelector(".ui-field__error");
+      if (box && !field.querySelector('[aria-invalid="true"]')) box.hidden = true;
+    }
+  }
+
   function remove(root, li, file) {
+    li.setAttribute("data-state", "closing");
+    syncValidity(root);
     Armatura.motion.leave(li, () => {
       if (li.parentNode) li.parentNode.removeChild(li);
+      syncValidity(root);
       emit(root, "ui-upload:remove", { file });
     });
   }
@@ -10766,6 +11318,7 @@ window.Armatura = Armatura;
         rows.push(row);
       }
     });
+    syncValidity(root);
     /* 실제 올리기는 소비자 몫이다. 받은 File 목록과 행을 넘긴다 */
     emit(root, "ui-upload:files", { files: accepted, rows, rejected });
   }
@@ -10776,6 +11329,8 @@ window.Armatura = Armatura;
     const input = el.querySelector(".ui-upload__input");
     const list = el.querySelector(".ui-upload__list");
     if (!drop || !input || !list) return;
+    if (input.required) { input.required = false; el.setAttribute("data-required", ""); }
+    syncValidity(el);
     let depth = 0;
 
     function onEnter(e) { e.preventDefault(); depth++; drop.setAttribute("data-dragging", ""); }
@@ -10827,6 +11382,7 @@ window.Armatura = Armatura;
       const bar = row.querySelector(".ui-progress");
       if (bar) bar.parentNode.removeChild(bar);
       row.setAttribute("data-state", "error");
+      syncValidity(row.closest(".ui-upload"));
       let msg = row.querySelector(".ui-upload__error");
       if (!msg) { msg = document.createElement("p"); msg.className = "ui-upload__error"; row.appendChild(msg); }
       msg.textContent = message;

@@ -35,8 +35,8 @@
   </div>
 </div>
 
-<div class="ui-overlay ui-overlay--drawer" id="detail" data-ui="drawer" hidden>
-  <section class="ui-drawer" aria-labelledby="detail-title">
+<dialog class="ui-overlay ui-overlay--drawer" id="detail" data-ui="drawer" aria-labelledby="detail-title">
+  <section class="ui-drawer">
     <div class="ui-drawer__head">
       <h2 class="ui-drawer__title" id="detail-title">주문</h2>
       <button type="button" class="ui-drawer__close" data-ui-close aria-label="닫기"><i class="ui-icon" data-icon="x"></i></button>
@@ -44,10 +44,10 @@
     <div class="ui-drawer__body" id="detail-body"></div>
     <div class="ui-drawer__foot" id="detail-foot"></div>
   </section>
-</div>
+</dialog>
 
-<div class="ui-overlay ui-overlay--sheet" id="invoice" data-ui="dialog" hidden>
-  <form class="ui-dialog" role="dialog" aria-modal="true" aria-labelledby="invoice-t" id="invoice-form" data-ui="field-validate" novalidate>
+<dialog class="ui-overlay ui-overlay--sheet" id="invoice" data-ui="dialog" aria-labelledby="invoice-t">
+  <form class="ui-dialog" id="invoice-form" data-ui="field-validate" novalidate>
     <div class="ui-dialog__head">
       <h2 class="ui-dialog__title" id="invoice-t">송장 등록</h2>
       <button type="button" class="ui-dialog__close" aria-label="닫기" data-ui-close><i class="ui-icon" data-icon="x"></i></button>
@@ -71,7 +71,7 @@
       <button type="submit" class="ui-btn ui-btn--primary">등록하고 출고 처리</button>
     </div>
   </form>
-</div>
+</dialog>
 
 <script src="../shared/sample-link.js"></script>
 <script src="assets/shell.js"></script>
@@ -151,7 +151,7 @@ App.boot((data, view) => {
     document.getElementById("detail-body").innerHTML = OrderDetail.render(o, NOW);
     document.getElementById("detail-foot").innerHTML = OrderDetail.footer(o);
     const overlay = document.getElementById("detail");
-    if (overlay.hidden) Armatura.drawer.open("detail");
+    if (!overlay.open) Armatura.drawer.open("detail");
   }
   table.addEventListener("ui-datatable:open", e => { open(e.detail.key); });
 

@@ -5,7 +5,7 @@
   width: var(--control-lg); height: calc(var(--control-lg) + var(--space-4)); min-width: 0; margin: 0; padding: 0;
   background: var(--surface); color: var(--text);
   border: 1px solid var(--border-strong); border-radius: var(--radius-md);
-  font: 600 24px/32px var(--font-display); font-variant-numeric: tabular-nums; text-align: center; caret-color: var(--accent);
+  font: 600 var(--type-heading-1-size)/var(--type-heading-1-line) var(--font-display); font-variant-numeric: tabular-nums; text-align: center; caret-color: var(--accent);
   transition: border-color var(--duration-quick) var(--ease-smooth-out);
 }
 .ui-otp-input__cell:hover { border-color: var(--border-hover); }
@@ -19,13 +19,13 @@
 .ui-otp-input[data-length="6"] .ui-otp-input__cell:nth-child(3) { margin-right: var(--space-8); }
 
 /* 다시 보내기 줄 */
-.ui-otp-input__resend { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); font: 400 13px/20px var(--font-sans); color: var(--text-2); }
+.ui-otp-input__resend { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); font: var(--type-body-sm); color: var(--text-2); }
 .ui-otp-input__resend .numeric { color: var(--text); font-variant-numeric: tabular-nums; }
 .ui-otp-input[data-expired] .ui-otp-input__resend .numeric { color: var(--text-3); }
 [data-otp-hint][hidden] { display: none; }
 
 @media (max-width: 480px) {
   .ui-otp-input__cells { gap: var(--space-4); }
-  .ui-otp-input__cell { width: var(--control-md); height: var(--control-lg); font-size: 20px; }
+  .ui-otp-input__cell { width: var(--control-md); height: var(--control-lg); font-size: var(--type-heading-2-size); }
   .ui-otp-input[data-length="6"] .ui-otp-input__cell:nth-child(3) { margin-right: var(--space-4); }
 }

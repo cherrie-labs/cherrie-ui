@@ -49,18 +49,29 @@ def main():
         lines += [f"  --{t['name']}: {t['value']};" for t in body.get("tokens", [])]
     for key, stack in doc["type"]["families"].items():
         lines.append(f"  --font-{key}: {stack};")
-    lines += ["}", ""]
     fams = doc["type"]["families"]
-    # 글자 클래스는 ui-type- 접두를 달고 @layer armatura 안에 둔다 — 제품의 .title·.label 같은 이름과 부딪치지 않고, 제품 CSS 가 늘 이긴다
-    lines.append("@layer armatura {")
+    styles = []
     for group in doc["type"]["groups"]:
         for st in group["styles"]:
-            fam = st.get("family", group["family"])
-            decl = [f"font-family: var(--font-{fam})" if fam in fams else ""]
-            decl += [f"font-size: {st['fontSize']}", f"line-height: {st['lineHeight']}", f"font-weight: {st['fontWeight']}"]
-            if "letterSpacing" in st:
-                decl.append(f"letter-spacing: {st['letterSpacing']}")
-            lines.append(f"  .ui-type-{st['name']} {{ " + "; ".join(d for d in decl if d) + "; }")
+            styles.append((st, st.get("family", group["family"])))
+    # 글자 스타일: 클래스와 제품 CSS 가 같은 값을 쓰도록 변수로도 낸다(테마·폭에 따라 바뀌지 않는다).
+    for st, fam in styles:
+        n = st["name"]
+        lines += [f"  --type-{n}-size: {st['fontSize']};", f"  --type-{n}-line: {st['lineHeight']};",
+                  f"  --type-{n}-weight: {st['fontWeight']};"]
+        if "letterSpacing" in st:
+            lines.append(f"  --type-{n}-tracking: {st['letterSpacing']};")
+        lines.append(f"  --type-{n}: var(--type-{n}-weight) var(--type-{n}-size)/var(--type-{n}-line) var(--font-{fam});")
+    lines += ["}", ""]
+    # 글자 클래스는 ui-type- 접두를 달고 @layer armatura 안에 둔다. 제품의 .title·.label 같은 이름과 부딪치지 않고, 제품 CSS 가 늘 이긴다
+    lines.append("@layer armatura {")
+    for st, fam in styles:
+        n = st["name"]
+        decl = [f"font-family: var(--font-{fam})" if fam in fams else ""]
+        decl += [f"font-size: var(--type-{n}-size)", f"line-height: var(--type-{n}-line)", f"font-weight: var(--type-{n}-weight)"]
+        if "letterSpacing" in st:
+            decl.append(f"letter-spacing: var(--type-{n}-tracking)")
+        lines.append(f"  .ui-type-{n} {{ " + "; ".join(d for d in decl if d) + "; }")
     lines.append("}")
     OUT.write_text("\n".join(l for l in lines if l is not None) + "\n")
     print(f"썼다: {OUT.relative_to(ROOT)}")

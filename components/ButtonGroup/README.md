@@ -20,7 +20,7 @@
   <div class="ui-menu-anchor">
     <button type="button" class="ui-btn ui-btn--primary ui-btn--icon" data-ui="menu"
             aria-controls="save-menu" aria-label="다른 저장 방법"><i class="ui-icon" data-icon="caret-down"></i></button>
-    <div class="ui-menu ui-menu--end" id="save-menu" hidden>…</div>
+    <div class="ui-menu ui-menu--end" id="save-menu" popover>…</div>
   </div>
 </div>
 ```

@@ -94,21 +94,21 @@
     `<nav class="ui-sidebar" data-ui="sidebar" aria-label="문서 목차">${tree("tree")}</nav>`;
 
   /* 좁은 폭: 위 막대 메뉴 단추가 문서 트리를 왼쪽 서랍으로 연다 */
-  const drawer = document.createElement("div");
+  const drawer = document.createElement("dialog");
   drawer.className = "ui-overlay ui-overlay--drawer ui-app-shell__drawer";
   drawer.id = "nav";
   drawer.setAttribute("data-ui", "drawer");
-  drawer.hidden = true;
-  drawer.innerHTML = `<section class="ui-drawer ui-drawer--left" aria-labelledby="nav-t"><div class="ui-drawer__head"><h2 class="ui-drawer__title" id="nav-t">잇다 문서</h2><button type="button" class="ui-drawer__close" data-ui-close aria-label="목차 닫기">${icon("x")}</button></div><div class="ui-drawer__body"><nav class="ui-sidebar" data-ui="sidebar" aria-label="문서 목차(서랍)"><div class="ui-sidebar__group"><ul class="ui-sidebar__list">${LINKS.map(l => `<li><a class="ui-sidebar__item" href="${l.href}"${l.on ? ' aria-current="page"' : ""}><span class="ui-sidebar__label">${l.label}</span></a></li>`).join("")}</ul></div>${tree("drawer")}</nav></div></section>`;
+  drawer.setAttribute("aria-labelledby", "nav-t");
+  drawer.innerHTML = `<section class="ui-drawer ui-drawer--left"><div class="ui-drawer__head"><h2 class="ui-drawer__title" id="nav-t">잇다 문서</h2><button type="button" class="ui-drawer__close" data-ui-close aria-label="목차 닫기">${icon("x")}</button></div><div class="ui-drawer__body"><nav class="ui-sidebar" data-ui="sidebar" aria-label="문서 목차(서랍)"><div class="ui-sidebar__group"><ul class="ui-sidebar__list">${LINKS.map(l => `<li><a class="ui-sidebar__item" href="${l.href}"${l.on ? ' aria-current="page"' : ""}><span class="ui-sidebar__label">${l.label}</span></a></li>`).join("")}</ul></div>${tree("drawer")}</nav></div></section>`;
   root.appendChild(drawer);
 
   /* 검색 팔레트. 항목은 app.js 가 DocsSite.SEARCH 로 채운다. */
-  const palette = document.createElement("div");
+  const palette = document.createElement("dialog");
   palette.className = "ui-command-palette";
   palette.id = "search";
   palette.setAttribute("data-ui", "command-palette");
-  palette.hidden = true;
-  palette.innerHTML = `<div class="ui-command-palette__panel" aria-label="문서 검색"><div class="ui-command-palette__search">${icon("magnifying-glass")}<span class="ui-command-palette__crumb" hidden></span><input class="ui-command-palette__input" type="text" placeholder="쪽, 절, 함수 이름 검색" aria-label="쪽, 절, 함수 이름 검색"></div><div class="ui-command-palette__list"></div><div class="ui-command-palette__empty" hidden></div><div class="ui-command-palette__foot"><span><kbd class="ui-kbd">↑</kbd><kbd class="ui-kbd">↓</kbd> 이동</span><span><kbd class="ui-kbd">↵</kbd> 열기</span><span><kbd class="ui-kbd">esc</kbd> 닫기</span></div></div>`;
+  palette.setAttribute("aria-label", "문서 검색");
+  palette.innerHTML = `<div class="ui-command-palette__panel"><div class="ui-command-palette__search">${icon("magnifying-glass")}<span class="ui-command-palette__crumb" hidden></span><input class="ui-command-palette__input" type="text" placeholder="쪽, 절, 함수 이름 검색" aria-label="쪽, 절, 함수 이름 검색"></div><div class="ui-command-palette__list"></div><div class="ui-command-palette__empty" hidden></div><div class="ui-command-palette__foot"><span><kbd class="ui-kbd">↑</kbd><kbd class="ui-kbd">↓</kbd> 이동</span><span><kbd class="ui-kbd">↵</kbd> 열기</span><span><kbd class="ui-kbd">esc</kbd> 닫기</span></div></div>`;
   root.appendChild(palette);
 
   /* 경로: 샘플 모음 › 잇다 문서 › 지금 쪽 */

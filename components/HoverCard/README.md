@@ -11,7 +11,7 @@
 ```html
 <span class="ui-hover-card-anchor" data-ui="hover-card">
   <a class="ui-link" href="/u/jiwon">@이지원</a>
-  <span class="ui-hover-card" role="dialog" aria-label="이지원 프로필 미리보기" hidden>
+  <span class="ui-hover-card" role="dialog" aria-label="이지원 프로필 미리보기" popover="manual">
     <span class="ui-hover-card__head"><span class="ui-avatar ui-avatar--xl">이</span>
       <span class="ui-hover-card__who"><span class="ui-hover-card__name">이지원</span><span class="ui-hover-card__meta">프로덕트 디자이너</span></span></span>
     <span class="ui-hover-card__body">디자인 시스템을 맡고 있습니다.</span>
@@ -29,7 +29,7 @@
 - 키보드 포커스가 트리거에 들어오면 바로 뜬다(마우스 클릭으로 생긴 포커스는 제외). 포커스가 앵커 밖으로 나가면 닫힌다.
 - Esc는 닫고, 포인터나 포커스가 나갔다 들어오기 전까지 다시 뜨지 않는다.
 - `(hover: none)` 기기와 터치 포인터에서는 뜨지 않고 링크가 그냥 이동한다.
-- 아래에 자리가 없으면 위로, 옆이 잘리면 안쪽으로 밀린다. 명령형 `Armatura.hoverCard.open(앵커)`, `close(앵커)`, 이벤트 `ui-hover-card:open`.
+- 카드는 `popover`(manual)로 최상위 층에 뜨고 CSS anchor positioning으로 트리거에 붙는다. 아래에 자리가 없으면 위로, 옆이 잘리면 반대쪽으로 CSS가 뒤집는다. 명령형 `Armatura.hoverCard.open(앵커)`, `close(앵커)`, 이벤트 `ui-hover-card:open`.
 
 ## 움직임
 

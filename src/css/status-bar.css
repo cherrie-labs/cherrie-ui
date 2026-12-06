@@ -1,0 +1,29 @@
+/* StatusBar — 상태별 건수를 한 줄 막대로 잇는다. 칸 너비는 건수(--_n)에 비례한다 */
+.ui-status-bar { --_h: 6px; display: flex; gap: 2px; height: var(--_h); min-width: 0; }
+.ui-status-bar--lg { --_h: 10px; gap: var(--space-4); }
+.ui-status-bar__seg {
+  --_c: var(--border-strong);
+  flex: var(--_n, 1) 1 0; min-width: 2px; height: 100%; border-radius: 2px; background: var(--_c);
+}
+.ui-status-bar__seg--success { --_c: var(--success-fill); }
+.ui-status-bar__seg--info { --_c: var(--info-fill); }
+.ui-status-bar__seg--warning { --_c: var(--warning-fill); }
+.ui-status-bar__seg--danger { --_c: var(--danger-fill); }
+/* 이번 범위 밖: 빗금 */
+.ui-status-bar__seg--later { background: repeating-linear-gradient(135deg, var(--text-3) 0 1.5px, var(--surface-sunken) 1.5px 4px); }
+
+/* 범례 — 막대 아래에 둔다. 색만으로 읽히지 않게 낱말과 건수가 같이 간다 */
+.ui-status-bar__legend { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-16); margin: var(--space-8) 0 0; padding: 0; list-style: none; font: var(--type-body-sm); color: var(--text-2); }
+.ui-status-bar__key { display: inline-flex; align-items: center; gap: var(--space-6); }
+.ui-status-bar__key::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--_c, var(--border-strong)); flex: none; }
+.ui-status-bar__key--success { --_c: var(--success-fill); }
+.ui-status-bar__key--info { --_c: var(--info-fill); }
+.ui-status-bar__key--warning { --_c: var(--warning-fill); }
+.ui-status-bar__key--danger { --_c: var(--danger-fill); }
+.ui-status-bar__key--later::before { background: repeating-linear-gradient(135deg, var(--text-3) 0 1.5px, var(--surface-sunken) 1.5px 3px); }
+.ui-status-bar__n { font: 500 var(--type-body-sm-size)/var(--type-body-sm-line) var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text); }
+
+/* 막대 + 비율 숫자를 한 줄에 — 표의 진행 열 */
+.ui-status-bar-field { display: flex; align-items: center; gap: var(--space-8); min-width: 0; }
+.ui-status-bar-field > .ui-status-bar { flex: 1; }
+.ui-status-bar-field__value { flex: none; font: 500 var(--type-body-sm-size)/var(--type-body-sm-line) var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; }

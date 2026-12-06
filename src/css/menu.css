@@ -8,17 +8,14 @@
   animation: ui-menu-in var(--duration-fast) var(--ease-smooth-out);
 }
 .ui-menu[hidden] { display: none; }
-.ui-menu[data-align="end"], .ui-menu--end { left: auto; right: 0; transform-origin: top right; }
-/* 아래 공간이 모자라면 스크립트가 data-side="top" 을 달아 단추 위로 연다 */
-.ui-menu[data-side="top"] { top: auto; bottom: calc(100% + var(--space-4)); transform-origin: bottom left; }
-/* 위아래 어느 쪽도 메뉴 높이만큼 비지 않으면 data-fit 을 달고 그 공간 안에서 스크롤한다(하위 메뉴가 잘리지 않게 이때만 넘침을 막는다) */
-.ui-menu[data-fit] { max-height: var(--_menu-max-h); overflow-y: auto; overscroll-behavior: contain; }
-.ui-menu[data-side="top"][data-align="end"], .ui-menu--end[data-side="top"] { transform-origin: bottom right; }
-.ui-menu[data-state="closing"] { animation: ui-menu-out var(--duration-quick) var(--ease-smooth-out) forwards; pointer-events: none; }
+.ui-menu--end { left: auto; right: 0; transform-origin: top right; }
+.ui-menu--end[popover] { position-area: block-end span-inline-start; }
+/* popover 가 아닌 메뉴(ContextMenu)는 data-state="closing" 으로 나간다 */
+.ui-menu:not([popover])[data-state="closing"] { animation: ui-menu-out var(--duration-quick) var(--ease-smooth-out) forwards; pointer-events: none; }
 .ui-menu__item {
   display: flex; align-items: center; gap: var(--space-8); width: 100%; min-height: var(--control-sm); padding: 0 var(--space-8);
   border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text);
-  font: 400 14px/20px var(--font-sans); text-align: left; cursor: pointer;
+  font: 400 var(--type-label-size)/var(--type-label-line) var(--font-sans); text-align: left; text-decoration: none; cursor: pointer;
 }
 .ui-menu__item:hover, .ui-menu__item:focus-visible { background: var(--surface-hover); }
 .ui-menu__item:active { background: var(--surface-pressed); }
@@ -35,6 +32,6 @@
 .ui-menu__check svg { width: var(--icon-sm); height: var(--icon-sm); color: currentColor; visibility: hidden; }
 .ui-menu__item[aria-checked="true"] .ui-menu__check svg { visibility: visible; }
 .ui-menu__sep { height: 1px; margin: var(--space-4) calc(var(--space-4) * -1); background: var(--border); border: 0; }
-.ui-menu__label { padding: var(--space-8) var(--space-8) var(--space-4); font: 500 12px/16px var(--font-sans); color: var(--text-3); }
+.ui-menu__label { padding: var(--space-8) var(--space-8) var(--space-4); font: var(--type-overline); color: var(--text-3); }
 @keyframes ui-menu-in { from { opacity: 0; scale: var(--scale-medium); } }
 @keyframes ui-menu-out { to { opacity: 0; scale: var(--scale-tiny); } }

@@ -6,8 +6,8 @@
 }
 .ui-alert > svg { width: var(--icon-md); height: var(--icon-md); color: var(--_mark); margin-top: 2px; }
 .ui-alert__body { display: grid; gap: var(--space-4); min-width: 0; }
-.ui-alert__title { font: 600 15px/24px var(--font-sans); color: var(--_ink); }
-.ui-alert__text { font: 400 14px/22px var(--font-sans); color: var(--text); }
+.ui-alert__title { font: var(--type-title); color: var(--_ink); }
+.ui-alert__text { font: var(--type-body); color: var(--text); }
 /* 본문 안 목록(오류 요약 등): 점이 제목 글자 시작선에 오고 글은 그 뒤에 온다 */
 .ui-alert__body :is(ul, ol) { margin: 0; padding-inline-start: 1.1em; }
 .ui-alert__actions { display: flex; gap: var(--space-8); margin-top: var(--space-4); }

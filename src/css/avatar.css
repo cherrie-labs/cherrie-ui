@@ -20,3 +20,4 @@
 /* 사진이 아니라 아이콘(익명·탈퇴)이 들어가면 아바타 크기의 60% 로 줄인다 */
 .ui-avatar > .ui-icon, .ui-avatar > svg { width: 60%; height: 60%; }
 .ui-avatar--more { background: var(--surface-sunken); color: var(--text-2); }
+a.ui-avatar { text-decoration: none; }

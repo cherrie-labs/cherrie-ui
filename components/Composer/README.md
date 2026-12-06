@@ -1,0 +1,44 @@
+메시지를 쓰고 보내는 칸이다. 글이 길어지면 여덟 줄까지 늘어나고, Enter로 보내고 Shift+Enter로 줄을 바꾼다.
+
+## 언제 쓰나
+
+- 대화(`Chat`)의 입력 자리, 댓글·질문 입력처럼 한 번 쓰고 바로 보내는 글.
+- 저장하고 고치는 긴 글은 폼의 `textarea.ui-input`이다.
+
+## 마크업
+
+```html
+<form class="ui-composer" data-ui="composer">
+  <textarea class="ui-composer__input" rows="1" placeholder="무엇이든 물어보세요" aria-label="메시지"></textarea>
+  <div class="ui-composer__bar">
+    <div class="ui-composer__tools">
+      <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" aria-label="파일 붙이기"><i class="ui-icon" data-icon="paperclip"></i></button>
+    </div>
+    <span class="ui-composer__hint">Enter 보내기 · Shift+Enter 줄바꿈</span>
+    <button type="submit" class="ui-btn ui-btn--primary ui-btn--sm ui-btn--icon ui-composer__send" aria-label="보내기"><i class="ui-icon" data-icon="arrow-up"></i></button>
+    <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm ui-composer__stop">멈추기</button>
+  </div>
+</form>
+```
+
+- 바깥 모양은 입력 칸과 같다: 모서리 `radius-md`, 테두리 `border-strong`, 포커스에서 `accent`.
+- 도구(`__tools`)는 왼쪽, 안내(`__hint`)와 보내기는 오른쪽이다. 도구가 없으면 `__tools`를 비워 둔다.
+
+## 행동
+
+- 글이 비었거나 칸이 꺼졌으면 보내기 단추가 꺼진다.
+- Enter는 보내고 Shift+Enter는 줄을 바꾼다. **한글을 조합하는 중의 Enter는 보내지 않는다**(`isComposing`). 조합을 확정하는 Enter다.
+- 보내면 `ui-composer:send`(`detail.text`)가 난다. 소비자가 `preventDefault()`하면 쓴 글을 지우지 않는다. 막지 않으면 칸을 비운다.
+- `Armatura.composer.setStreaming(el, true)`: 답이 흘러나오는 동안 보내기 대신 「멈추기」를 보인다. 누르면 `ui-composer:stop`이 난다.
+- `Armatura.composer.setValue(el, text)`: 예시 질문 같은 글을 칸에 넣고 포커스한다.
+- 칸을 끄려면 바깥에 `aria-disabled="true"`를 단다.
+
+## 소비자가 주는 것
+
+- 보내기 처리와 실패 처리(`Chat`의 `setStatus`).
+- 이름(`aria-label`). 자리표시 글은 이름을 대신하지 않는다.
+
+## 하지 말 것
+
+- Enter를 줄바꿈으로, Ctrl+Enter를 보내기로 바꾸지 않는다. 한 제품 안에서 보내는 키는 하나다.
+- 보내는 동안 칸을 꺼서 다음 글을 못 쓰게 하지 않는다. 막는 것은 보내기 단추뿐이다.

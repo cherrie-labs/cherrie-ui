@@ -1,0 +1,11 @@
+/* InlineConfirm — 되돌릴 수 없지만 가벼운 동작을 그 자리에서 한 번 더 묻는다. 모달을 띄우지 않는다 */
+.ui-inline-confirm { display: grid; gap: var(--space-8); justify-items: start; min-width: 0; }
+.ui-inline-confirm__box { display: grid; gap: var(--space-12); width: 100%; padding: var(--space-12) var(--space-16); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface-sunken); animation: ui-inline-confirm-in var(--duration-fast) var(--ease-smooth-out); }
+.ui-inline-confirm__box[hidden] { display: none; }
+@keyframes ui-inline-confirm-in { from { opacity: 0; translate: 0 calc(-1 * var(--distance-micro, 4px)); } }
+.ui-inline-confirm__text { margin: 0; font: var(--type-body); color: var(--text); }
+.ui-inline-confirm__text b { font-weight: 600; }
+.ui-inline-confirm__error { display: flex; align-items: flex-start; gap: var(--space-6); margin: 0; font: 500 var(--type-body-sm-size)/var(--type-body-sm-line) var(--font-sans); color: var(--danger-text); }
+.ui-inline-confirm__error[hidden] { display: none; }
+.ui-inline-confirm__error svg { width: var(--icon-sm); height: var(--icon-sm); flex: none; margin-top: 2px; }
+.ui-inline-confirm__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); }

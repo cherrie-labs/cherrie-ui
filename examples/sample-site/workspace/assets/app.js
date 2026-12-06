@@ -105,7 +105,7 @@
      같은 칸의 id 는 이슈 번호로 만든다. */
   function labelsFit(list, id, max) {
     if (!list.length) return "";
-    return `<div class="ui-overflow app-label-fit" data-ui="overflow-list" id="ov-${esc(id)}"${max ? ` data-max="${max}"` : ""}><div class="ui-overflow__track">${list.map(l => `<span class="ui-overflow__item"><span class="ui-tag">${esc(l)}</span></span>`).join("")}<button type="button" class="ui-btn ui-btn--secondary ui-btn--sm ui-overflow__more" hidden>더 보기</button></div><div class="ui-popover ui-overflow__panel" hidden><div class="ui-overflow__panel-list"></div></div></div>`;
+    return `<div class="ui-overflow app-label-fit" data-ui="overflow-list" id="ov-${esc(id)}"${max ? ` data-max="${max}"` : ""}><div class="ui-overflow__track">${list.map(l => `<span class="ui-overflow__item"><span class="ui-tag">${esc(l)}</span></span>`).join("")}<button type="button" class="ui-btn ui-btn--secondary ui-btn--sm ui-overflow__more" hidden>더 보기</button></div><div class="ui-popover ui-overflow__panel" popover><div class="ui-overflow__panel-list"></div></div></div>`;
   }
 
   /* 마감일: 「12-05(토)」. 지났으면 경고 배지, 오늘이면 info 배지 */

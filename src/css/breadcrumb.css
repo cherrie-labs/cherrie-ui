@@ -1,6 +1,6 @@
 /* Breadcrumb */
 /* 경로는 한 줄이다. 줄을 바꾸면 꺾쇠만 첫 줄 끝에 남으므로, 대신 마지막 항목(현재 화면)이 말줄임표로 줄어든다 */
-.ui-breadcrumb__list { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--space-4); min-width: 0; margin: 0; padding: 0; list-style: none; font: 400 14px/20px var(--font-sans); }
+.ui-breadcrumb__list { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--space-4); min-width: 0; margin: 0; padding: 0; list-style: none; font: 400 var(--type-label-size)/var(--type-label-line) var(--font-sans); }
 .ui-breadcrumb__item { display: inline-flex; flex: none; align-items: center; gap: var(--space-4); min-width: 0; white-space: nowrap; }
 .ui-breadcrumb__item:last-child { flex: 0 1 auto; }
 .ui-breadcrumb__link { max-width: 16em; overflow: hidden; text-overflow: ellipsis; color: var(--text-2); text-decoration: none; border-radius: var(--radius-xs); transition: color var(--duration-quick) var(--ease-smooth-out); }

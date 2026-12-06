@@ -36,8 +36,8 @@
   </div>
 </header>
 
-<div class="ui-mobile-menu" id="site-menu" data-ui="mobile-menu" hidden>
-  <div class="ui-mobile-menu__panel" aria-label="메뉴">
+<dialog class="ui-mobile-menu" id="site-menu" data-ui="mobile-menu" aria-label="메뉴">
+  <div class="ui-mobile-menu__panel">
     <div class="ui-mobile-menu__head"><p class="ui-mobile-menu__title">모아</p><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="메뉴 닫기"><i class="ui-icon" data-icon="x"></i></button></div>
     <nav class="ui-mobile-menu__body" aria-label="전체 메뉴">
       <ul class="ui-mobile-menu__list">
@@ -51,7 +51,7 @@
     </nav>
     <div class="ui-mobile-menu__foot"><a class="ui-btn ui-btn--primary ui-btn--lg" href="signup.html?plan=free">무료로 시작</a></div>
   </div>
-</div>
+</dialog>
 
 <main id="main" tabindex="-1">
 
@@ -269,31 +269,31 @@
           <p class="ui-heading__desc">여기 없는 질문은 아래 도입 문의로 남겨 주세요.</p>
         </div>
         <div class="ui-grid__span-8">
-          <div class="ui-accordion" data-ui="accordion">
-            <div class="ui-accordion__item">
-              <h3 class="ui-accordion__heading"><button type="button" class="ui-accordion__trigger" id="q1-t" aria-expanded="true" aria-controls="q1-p"><span class="ui-accordion__title">손님 전화번호는 어디에 쓰나요?</span><i class="ui-icon ui-accordion__icon" data-icon="caret-down"></i></button></h3>
-              <div class="ui-accordion__panel" id="q1-p" aria-labelledby="q1-t"><div class="ui-accordion__inner"><div class="ui-accordion__content">차례 알림과 예약 알림을 보내는 데만 씁니다. 대기 손님의 번호는 방문한 날로부터 30일, 오지 않은 손님 기록은 90일이 지나면 지웁니다. 광고 문자는 보낼 수 없습니다.</div></div></div>
-            </div>
-            <div class="ui-accordion__item">
-              <h3 class="ui-accordion__heading"><button type="button" class="ui-accordion__trigger" id="q2-t" aria-expanded="false" aria-controls="q2-p"><span class="ui-accordion__title">남은 문자는 다음 달로 넘어가나요?</span><i class="ui-icon ui-accordion__icon" data-icon="caret-down"></i></button></h3>
-              <div class="ui-accordion__panel" id="q2-p" aria-labelledby="q2-t"><div class="ui-accordion__inner"><div class="ui-accordion__content" id="q2-text"></div></div></div>
-            </div>
-            <div class="ui-accordion__item">
-              <h3 class="ui-accordion__heading"><button type="button" class="ui-accordion__trigger" id="q3-t" aria-expanded="false" aria-controls="q3-p"><span class="ui-accordion__title">손님이 문자를 받지 못하면 어떻게 되나요?</span><i class="ui-icon ui-accordion__icon" data-icon="caret-down"></i></button></h3>
-              <div class="ui-accordion__panel" id="q3-p" aria-labelledby="q3-t"><div class="ui-accordion__inner"><div class="ui-accordion__content">통신사가 실패를 알려 오면 대기 명단의 그 손님 줄에 「못 받음」이 뜹니다. 실패한 문자는 건수에서 빠집니다. 그때는 직원이 직접 이름을 부릅니다.</div></div></div>
-            </div>
-            <div class="ui-accordion__item">
-              <h3 class="ui-accordion__heading"><button type="button" class="ui-accordion__trigger" id="q4-t" aria-expanded="false" aria-controls="q4-p"><span class="ui-accordion__title">카운터 태블릿이 꼭 있어야 하나요?</span><i class="ui-icon ui-accordion__icon" data-icon="caret-down"></i></button></h3>
-              <div class="ui-accordion__panel" id="q4-p" aria-labelledby="q4-t"><div class="ui-accordion__inner"><div class="ui-accordion__content">없어도 됩니다. 직원 휴대폰의 웹 브라우저에서 모아를 열고 손님의 전화번호를 받아 적으면 같은 명단에 들어갑니다.</div></div></div>
-            </div>
-            <div class="ui-accordion__item">
-              <h3 class="ui-accordion__heading"><button type="button" class="ui-accordion__trigger" id="q5-t" aria-expanded="false" aria-controls="q5-p"><span class="ui-accordion__title">요금제를 중간에 바꿀 수 있나요?</span><i class="ui-icon ui-accordion__icon" data-icon="caret-down"></i></button></h3>
-              <div class="ui-accordion__panel" id="q5-p" aria-labelledby="q5-t"><div class="ui-accordion__inner"><div class="ui-accordion__content">언제든 바꿉니다. 올리면 남은 날짜만큼 차액을 그날 결제하고, 내리면 다음 결제일부터 낮은 요금이 적용됩니다.</div></div></div>
-            </div>
-            <div class="ui-accordion__item">
-              <h3 class="ui-accordion__heading"><button type="button" class="ui-accordion__trigger" id="q6-t" aria-expanded="false" aria-controls="q6-p"><span class="ui-accordion__title">해지하면 기록은 어떻게 되나요?</span><i class="ui-icon ui-accordion__icon" data-icon="caret-down"></i></button></h3>
-              <div class="ui-accordion__panel" id="q6-p" aria-labelledby="q6-t"><div class="ui-accordion__inner"><div class="ui-accordion__content">해지한 날부터 30일 동안 설정의 「내려받기」에서 예약·대기 기록을 CSV 파일로 받습니다. 30일이 지나면 모두 지웁니다.</div></div></div>
-            </div>
+          <div class="ui-accordion">
+            <details class="ui-accordion__item" open>
+              <summary class="ui-accordion__trigger"><span class="ui-accordion__title">손님 전화번호는 어디에 쓰나요?</span><i class="ui-icon ui-accordion__icon" data-icon="caret-down"></i></summary>
+              <div class="ui-accordion__inner"><div class="ui-accordion__content">차례 알림과 예약 알림을 보내는 데만 씁니다. 대기 손님의 번호는 방문한 날로부터 30일, 오지 않은 손님 기록은 90일이 지나면 지웁니다. 광고 문자는 보낼 수 없습니다.</div></div>
+            </details>
+            <details class="ui-accordion__item">
+              <summary class="ui-accordion__trigger"><span class="ui-accordion__title">남은 문자는 다음 달로 넘어가나요?</span><i class="ui-icon ui-accordion__icon" data-icon="caret-down"></i></summary>
+              <div class="ui-accordion__inner"><div class="ui-accordion__content" id="q2-text"></div></div>
+            </details>
+            <details class="ui-accordion__item">
+              <summary class="ui-accordion__trigger"><span class="ui-accordion__title">손님이 문자를 받지 못하면 어떻게 되나요?</span><i class="ui-icon ui-accordion__icon" data-icon="caret-down"></i></summary>
+              <div class="ui-accordion__inner"><div class="ui-accordion__content">통신사가 실패를 알려 오면 대기 명단의 그 손님 줄에 「못 받음」이 뜹니다. 실패한 문자는 건수에서 빠집니다. 그때는 직원이 직접 이름을 부릅니다.</div></div>
+            </details>
+            <details class="ui-accordion__item">
+              <summary class="ui-accordion__trigger"><span class="ui-accordion__title">카운터 태블릿이 꼭 있어야 하나요?</span><i class="ui-icon ui-accordion__icon" data-icon="caret-down"></i></summary>
+              <div class="ui-accordion__inner"><div class="ui-accordion__content">없어도 됩니다. 직원 휴대폰의 웹 브라우저에서 모아를 열고 손님의 전화번호를 받아 적으면 같은 명단에 들어갑니다.</div></div>
+            </details>
+            <details class="ui-accordion__item">
+              <summary class="ui-accordion__trigger"><span class="ui-accordion__title">요금제를 중간에 바꿀 수 있나요?</span><i class="ui-icon ui-accordion__icon" data-icon="caret-down"></i></summary>
+              <div class="ui-accordion__inner"><div class="ui-accordion__content">언제든 바꿉니다. 올리면 남은 날짜만큼 차액을 그날 결제하고, 내리면 다음 결제일부터 낮은 요금이 적용됩니다.</div></div>
+            </details>
+            <details class="ui-accordion__item">
+              <summary class="ui-accordion__trigger"><span class="ui-accordion__title">해지하면 기록은 어떻게 되나요?</span><i class="ui-icon ui-accordion__icon" data-icon="caret-down"></i></summary>
+              <div class="ui-accordion__inner"><div class="ui-accordion__content">해지한 날부터 30일 동안 설정의 「내려받기」에서 예약·대기 기록을 CSV 파일로 받습니다. 30일이 지나면 모두 지웁니다.</div></div>
+            </details>
           </div>
         </div>
       </div>

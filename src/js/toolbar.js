@@ -99,7 +99,7 @@
       more = document.createElement("div");
       more.className = "ui-menu-anchor ui-toolbar__more";
       more.hidden = true;
-      more.innerHTML = `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui="menu" aria-controls="${id}" aria-label="더보기"></button><div class="ui-menu ui-menu--end" id="${id}" hidden></div>`;
+      more.innerHTML = `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui="menu" aria-controls="${id}" aria-label="더보기"></button><div class="ui-menu ui-menu--end" id="${id}" popover></div>`;
       moreTrigger = more.firstChild; moreMenu = more.lastChild;
       const ic = Armatura.icon && Armatura.icon("dots-three");
       if (ic) moreTrigger.appendChild(ic);

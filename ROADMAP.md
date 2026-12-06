@@ -45,4 +45,4 @@
 - [x] `USING.md` — 다른 프로젝트·아티팩트에서 이 시스템으로 뼈대를 세우는 절차
 
 ## 하지 않는 것
-채팅 묶음, Rich Text Editor, Power Search, Carousel, Lightbox, Resize Handle, 가상 스크롤, 열 너비 끌기, 5차 전부.
+Rich Text Editor, Power Search, Carousel, Lightbox, Resize Handle, 가상 스크롤, 열 너비 끌기, 5차 전부.

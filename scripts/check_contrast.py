@@ -20,6 +20,12 @@ def pairs():
     # Avatar 이니셜(accent-text / accent-soft, 24px 에서 11px 600)과 「+3」 더보기 아바타(text-2 / surface-sunken)
     yield "accent-text", "accent-soft", 4.5
     yield "text-2", "surface-sunken", 4.5
+    for bg in ("key-solid", "key-solid-hover"):
+        yield "text-on-key", bg, 4.5
+    for bg in ("bg", "surface"):
+        yield "key-text", bg, 4.5
+    for bg in ("bg", "surface", "surface-raised", "surface-sunken", "accent-soft"):
+        yield "key", bg, 3  # 진행 막대·선택 밑줄·현재 위치 아이콘
     for bg in ("bg", "surface", "surface-raised", "surface-sunken"):
         yield "focus-ring", bg, 3
         yield "accent", bg, 3
@@ -28,6 +34,8 @@ def pairs():
         for bg in (f"{s}-soft", "surface", "bg"):
             yield f"{s}-text", bg, 4.5
         yield s, "surface", 3
+        for bg in ("surface", "bg"):
+            yield f"{s}-fill", bg, 3  # StatusBar 칸
     for fg in ("code-text", "code-comment", "code-keyword", "code-string", "code-number", "code-function", "code-type"):
         for bg in ("code-bg", "code-line-highlight", "code-added-bg", "code-removed-bg"):
             yield fg, bg, 4.5

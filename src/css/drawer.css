@@ -1,11 +1,12 @@
 /* Drawer */
 .ui-overlay--drawer { display: flex; justify-content: flex-end; align-items: stretch; padding: 0; background: none; }
-.ui-overlay--drawer[hidden] { display: none; }
 .ui-overlay--drawer::before {
   content: ""; position: absolute; inset: 0; background: var(--overlay);
   animation: ui-drawer-fade-in var(--duration-slow) var(--ease-smooth-out);
 }
-.ui-overlay--drawer[data-level="2"] { z-index: var(--z-modal); }
+.ui-overlay--drawer[data-level="2"], .ui-overlay--drawer[data-level="3"] { z-index: var(--z-modal); }
+/* 둘째 단부터는 막을 한 번만 깐다 — 단마다 어두워지지 않게 */
+.ui-overlay--drawer[data-level="2"]::before, .ui-overlay--drawer[data-level="3"]::before { background: none; }
 .ui-overlay--drawer:has(> .ui-drawer--left) { justify-content: flex-start; }
 .ui-overlay--drawer:has(> .ui-drawer--bottom) { justify-content: center; align-items: flex-end; }
 .ui-drawer {
@@ -28,17 +29,26 @@
 .ui-overlay--drawer[data-state="closing"] > .ui-drawer--left { animation-name: ui-drawer-out-left; }
 .ui-overlay--drawer[data-state="closing"] > .ui-drawer--bottom { animation-name: ui-drawer-out-bottom; }
 /* 위에 서랍이 쌓이면 아래 서랍은 흐려지고 눌리지 않는다 */
-.ui-overlay--drawer[data-under="true"] > .ui-drawer { opacity: 0.6; scale: var(--scale-small); filter: blur(var(--blur-small)); pointer-events: none; }
+/* 아래 단은 위에 쌓인 단 수만큼 왼쪽으로 밀려 가장자리가 보인다. 흐려지고 눌리지 않는다 */
+.ui-overlay--drawer[data-under="true"] > .ui-drawer { translate: calc(-24px * var(--_depth, 1)) 0; opacity: 0.55; pointer-events: none; transition: translate var(--duration-medium) var(--ease-smooth-out), opacity var(--duration-medium) var(--ease-smooth-out); }
+.ui-overlay--drawer[data-under="true"] .ui-drawer__close { visibility: hidden; }
+/* form 으로 감싸도 머리·몸·발이 세로로 놓인다 */
 .ui-drawer > form { display: contents; }
-/* 머리 막대: 높이는 --bar(앱 틀 상단 막대와 같다). 제목은 한 줄 말줄임이라 머리 높이가 늘 --bar 다(전체 제목은 title 로 보인다) */
-.ui-drawer__head { flex: none; display: flex; align-items: center; gap: var(--space-12); min-height: var(--bar); padding: var(--space-8) var(--space-24); border-bottom: 1px solid var(--border); }
-.ui-drawer__title { flex: 1; min-width: 0; margin: 0; text-wrap: balance; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; /* text-wrap 이 white-space 의 줄바꿈 값을 지우므로 white-space 를 뒤에 둔다 */ font: 600 16px/24px var(--font-display); letter-spacing: -0.01em; color: var(--text); }
+/* 돌아가기: 아래 단 제목으로 되돌아가는 작은 링크 단추. 머리 왼쪽 위 한 줄 */
+.ui-drawer__back { display: inline-flex; align-items: center; gap: var(--space-4); max-width: 40%; height: var(--control-xs); margin-left: calc(-1 * var(--space-8)); padding: 0 var(--space-8); border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-2); font: 500 var(--type-body-sm-size)/var(--type-body-sm-line) var(--font-sans); cursor: pointer; }
+.ui-drawer__back > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-drawer__back svg { width: var(--icon-sm); height: var(--icon-sm); flex: none; }
+.ui-drawer__back:hover { background: var(--surface-hover); color: var(--text); }
+.ui-drawer__back:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.ui-drawer__head { flex: none; display: flex; align-items: center; gap: var(--space-12); min-height: calc(var(--control-lg) + var(--space-8)); padding: var(--space-12) var(--space-24); border-bottom: 1px solid var(--border); }
+/* 긴 제목이 닫기 단추를 밀어내지 않게 줄어들 수 있게 두고, 띄어쓰기 없는 낱말도 줄을 바꾼다 */
+.ui-drawer__title { flex: 1; min-width: 0; margin: 0; overflow-wrap: anywhere; font: 600 var(--type-heading-2-size)/var(--type-heading-2-line) var(--font-sans); letter-spacing: -0.01em; color: var(--text); text-wrap: balance; }
 .ui-drawer__close { display: grid; place-items: center; width: var(--control-sm); height: var(--control-sm); margin-right: -8px; padding: 0; border: 0; border-radius: var(--radius-md); background: transparent; color: var(--text-2); cursor: pointer; }
 .ui-drawer__close:hover { background: var(--surface-hover); color: var(--text); }
 .ui-drawer__close:active { background: var(--surface-pressed); }
 .ui-drawer__close:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .ui-drawer__close svg { width: var(--icon-md); height: var(--icon-md); }
-.ui-drawer__body { flex: 1; min-height: 0; overflow-y: auto; padding: var(--space-24); font: 400 15px/24px var(--font-sans); color: var(--text-2); }
+.ui-drawer__body { flex: 1; min-height: 0; overflow-y: auto; padding: var(--space-24); font: 400 var(--type-title-size)/var(--type-title-line) var(--font-sans); color: var(--text-2); }
 .ui-drawer__foot { flex: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-8); padding: var(--space-16) var(--space-24); border-top: 1px solid var(--border); }
 @keyframes ui-drawer-fade-in { from { opacity: 0; } }
 @keyframes ui-drawer-fade-out { to { opacity: 0; } }

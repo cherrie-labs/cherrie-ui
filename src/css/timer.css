@@ -1,7 +1,7 @@
 /* Timer */
 .ui-timer { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-12) var(--space-16); }
-.ui-timer__display { font: 500 36px/40px var(--font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--text); }
-.ui-timer--sm .ui-timer__display { font: 600 20px/28px var(--font-display); letter-spacing: -0.02em; }
+.ui-timer__display { font: var(--type-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--text); }
+.ui-timer--sm .ui-timer__display { font: var(--type-heading-2); letter-spacing: -0.02em; }
 .ui-timer__actions { display: flex; align-items: center; gap: var(--space-8); }
 [data-timer-when][hidden] { display: none; }
 
@@ -11,4 +11,4 @@
 
 /* 「N초 뒤 다시」 작은 변형 */
 .ui-timer-resend { display: inline-flex; align-items: center; gap: var(--space-8); }
-.ui-timer-resend__count { font: 500 13px/20px var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-2); }
+.ui-timer-resend__count { font: 500 var(--type-body-sm-size)/var(--type-body-sm-line) var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-2); }

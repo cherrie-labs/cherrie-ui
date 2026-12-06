@@ -465,7 +465,7 @@
       const ex = t.closest(".ui-table__expand");
       if (ex) { toggleExpand(ex); return; }
       const trg = t.closest("[data-ui~=menu]");
-      if (trg) { placeRowMenu(trg); return; }
+      if (trg) return;
       const tr = t.closest("tr[data-key]");
       if (!tr || !openable(tr)) return;
       if (t.closest(INTERACTIVE)) return;
@@ -476,30 +476,7 @@
       if (e.key === "Enter" && e.target.matches && e.target.matches("tr[data-key]") && openable(e.target)) {
         e.preventDefault();
         openRow(e.target);
-      } else if ((e.key === "ArrowDown" || e.key === "ArrowUp") && e.target.closest("[data-ui~=menu]")) {
-        const trg = e.target.closest("[data-ui~=menu]");
-        setTimeout(() => { placeRowMenu(trg); }, 0);
       }
-    }
-
-    /* 표 안의 메뉴는 스크롤 상자 밖(화면 기준)으로 띄운다 */
-    function placeRowMenu(trigger) {
-      if (trigger.getAttribute("aria-expanded") !== "true") return;
-      const menu = Armatura.byId(trigger.getAttribute("aria-controls"));
-      if (!menu) return;
-      const r = trigger.getBoundingClientRect();
-      menu.removeAttribute("data-align");
-      menu.style.right = "auto";
-      const w = menu.offsetWidth, h = menu.offsetHeight;
-      const left = clamp(r.right - w, 8, Math.max(8, window.innerWidth - w - 8));
-      let top = r.bottom + 4;
-      if (top + h > window.innerHeight - 8 && r.top - h - 4 > 8) top = r.top - h - 4;
-      menu.style.left = `${left}px`;
-      menu.style.top = `${top}px`;
-    }
-    function closeRowMenus(e) {
-      if (e && e.target && e.target.closest && e.target.closest(".ui-menu")) return;
-      Array.prototype.forEach.call(tbody.querySelectorAll('[data-ui~=menu][aria-expanded="true"]'), t => { Armatura.menu.close(t); });
     }
 
     function onTbodyChange(e) {
@@ -630,9 +607,6 @@
     root.addEventListener("ui-tabs:change", onDensity);
     if (searchInput) { searchInput.addEventListener("input", onSearchInput); searchInput.addEventListener("keydown", onSearchKey); }
     if (sizeSel) sizeSel.addEventListener("change", onSizeChange);
-    if (wrap) wrap.addEventListener("scroll", closeRowMenus);
-    window.addEventListener("scroll", closeRowMenus, true);
-    window.addEventListener("resize", closeRowMenus);
     // 부모 열 폭이 바뀌면(창 크기, 열 숨김, 행 바뀜) 펼친 하위 표의 열 폭을 다시 맞춘다
     const colRO = typeof ResizeObserver === "function" ? new ResizeObserver(() => { syncAllDetails(); }) : null;
     if (colRO) colRO.observe(table);
@@ -677,9 +651,6 @@
       root.removeEventListener("ui-tabs:change", onDensity);
       if (searchInput) { searchInput.removeEventListener("input", onSearchInput); searchInput.removeEventListener("keydown", onSearchKey); }
       if (sizeSel) sizeSel.removeEventListener("change", onSizeChange);
-      if (wrap) wrap.removeEventListener("scroll", closeRowMenus);
-      window.removeEventListener("scroll", closeRowMenus, true);
-      window.removeEventListener("resize", closeRowMenus);
       if (colRO) colRO.disconnect();
       root._dt = null;
     };

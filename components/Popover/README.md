@@ -10,7 +10,7 @@
 ```html
 <div class="ui-popover-anchor">
   <button class="ui-btn ui-btn--secondary" data-ui="popover" aria-controls="p1">필터</button>
-  <div class="ui-popover" id="p1" aria-labelledby="p1-t" hidden>
+  <div class="ui-popover" id="p1" aria-labelledby="p1-t" popover>
     <h2 class="ui-popover__title" id="p1-t">필터 설정</h2>
     <div class="ui-popover__body">…</div>
     <div class="ui-popover__foot">
@@ -20,21 +20,21 @@
 </div>
 ```
 
-- 위치: `ui-popover--bottom`(기본), `--top`, `--end`(오른쪽 끝에 맞춤). `--top`과 `--end`는 함께 쓸 수 있다.
+- 상자는 `popover` 속성으로 최상위 층(top layer)에 뜨고, CSS anchor positioning으로 트리거에 붙는다. 부모의 `overflow`·`z-index`에 잘리거나 가려지지 않고, 스크롤해도 트리거를 따라간다.
+- 위치: 기본은 트리거 아래·시작 끝. `--top`(위), `--end`(끝에 맞춤)로 바꾸며 함께 쓸 수 있다. 자리가 모자라면 CSS가 반대쪽으로 뒤집는다(`position-try-fallbacks`).
 - 부분: `__title`, `__body`, `__foot`.
 
 ## 행동
 
-- 트리거는 `data-ui="popover"`와 `aria-controls`. 상자에는 `role="dialog"`가 붙는다.
-- 키보드(Enter·Space)로 열면 상자 안 첫 조작 요소로, 포인터나 `Armatura.popover.open`으로 열면 상자 자체(`tabindex=-1`, 윤곽 없음)로 포커스가 간다. 그래서 포인터로 연 목록의 첫 행에 초점 링이 서지 않고, Tab 한 번이면 첫 요소로 간다. 닫으면 트리거로 돌아온다. Esc·바깥 누르기·`data-ui-close`로 닫는다.
-- 열 때 상자가 화면 가장자리 밖으로 나가면 `space-16` 안쪽으로 옮긴다(`translate`). 화면 끝에 붙은 트리거에 `--end`로 단 상자가 좁은 화면에서 왼쪽이 잘리지 않는다.
+- 트리거는 `data-ui="popover"`와 `aria-controls`. 스크립트가 트리거에 `popovertarget`을, 상자에 `role="dialog"`를 단다. 열고 닫기는 브라우저가 한다.
+- 키보드(Enter·Space)로 열면 상자 안 첫 조작 요소로, 포인터나 `Armatura.popover.open`으로 열면 상자 자체(`tabindex=-1`, 윤곽 없음)로 포커스가 간다. 그래서 포인터로 연 목록의 첫 행에 초점 링이 서지 않고, Tab 한 번이면 첫 요소로 간다. 닫으면 트리거로 돌아온다. Esc·바깥 누르기는 브라우저(light dismiss)가, `data-ui-close`는 스크립트가 닫는다.
 - 포커스를 가두지 않는다. 뒤 화면은 그대로 쓸 수 있다.
 - 명령형: `Armatura.popover.open(트리거)`, `Armatura.popover.close(트리거)`.
 
 ## 움직임
 
-- 열림 `duration-fast`, `scale-medium`→1, 투명도, 기준점은 붙은 쪽(위쪽 또는 아래쪽). `ease-smooth-out`.
-- 닫힘 `duration-quick`, 1→`scale-tiny`.
+- 열림 `duration-fast`, `scale-medium`→1, 투명도, 기준점은 붙은 쪽(위쪽 또는 아래쪽). `ease-smooth-out`. CSS `@starting-style`로 그린다.
+- 닫힘 `duration-quick`, 1→`scale-tiny`. `display`를 `allow-discrete`로 넘겨 닫히는 동안에도 보인다.
 
 ## 소비자가 주는 것
 

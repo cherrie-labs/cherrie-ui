@@ -88,21 +88,21 @@ App.boot((data, view) => {
 
   /* ── 대화상자 ── */
   function dialogs() {
-    return '<div class="ui-overlay ui-overlay--sheet" id="dlg-change" data-ui="dialog" hidden><form class="ui-dialog" id="f-change" novalidate role="dialog" aria-modal="true" aria-labelledby="dlg-change-t">' +
+    return '<dialog class="ui-overlay ui-overlay--sheet" id="dlg-change" data-ui="dialog" aria-labelledby="dlg-change-t"><form class="ui-dialog" id="f-change" novalidate>' +
         '<div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dlg-change-t">시간 바꾸기</h2><button type="button" class="ui-dialog__close" aria-label="닫기" data-ui-close><i class="ui-icon" data-icon="x"></i></button></div>' +
         '<div class="ui-dialog__body ui-stack ui-stack--16" id="change-body"></div>' +
-        '<div class="ui-dialog__foot"><button type="button" class="ui-btn ui-btn--secondary" data-ui-close>돌아가기</button><button type="submit" class="ui-btn ui-btn--primary">시간 바꾸기</button></div></form></div>' +
-      '<div class="ui-overlay ui-overlay--sheet" id="dlg-cancel" data-ui="dialog" hidden><div class="ui-dialog" role="dialog" aria-modal="true" aria-labelledby="dlg-cancel-t" aria-describedby="cancel-body">' +
+        '<div class="ui-dialog__foot"><button type="button" class="ui-btn ui-btn--secondary" data-ui-close>돌아가기</button><button type="submit" class="ui-btn ui-btn--primary">시간 바꾸기</button></div></form></dialog>' +
+      '<dialog class="ui-overlay ui-overlay--sheet" id="dlg-cancel" data-ui="dialog" aria-labelledby="dlg-cancel-t" aria-describedby="cancel-body"><div class="ui-dialog">' +
         '<div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dlg-cancel-t">예약을 취소할까요?</h2><button type="button" class="ui-dialog__close" aria-label="닫기" data-ui-close><i class="ui-icon" data-icon="x"></i></button></div>' +
         '<div class="ui-dialog__body ui-stack ui-stack--16" id="cancel-body"></div>' +
-        '<div class="ui-dialog__foot"><button type="button" class="ui-btn ui-btn--secondary" data-ui-close data-autofocus>돌아가기</button><button type="button" class="ui-btn ui-btn--danger" id="cancel-go">예약 취소</button></div></div></div>' +
-      '<div class="ui-overlay ui-overlay--sheet" id="dlg-review" data-ui="dialog" hidden><form class="ui-dialog" id="f-review" data-ui="field-validate" novalidate role="dialog" aria-modal="true" aria-labelledby="dlg-review-t">' +
+        '<div class="ui-dialog__foot"><button type="button" class="ui-btn ui-btn--secondary" data-ui-close data-autofocus>돌아가기</button><button type="button" class="ui-btn ui-btn--danger" id="cancel-go">예약 취소</button></div></div></dialog>' +
+      '<dialog class="ui-overlay ui-overlay--sheet" id="dlg-review" data-ui="dialog" aria-labelledby="dlg-review-t"><form class="ui-dialog" id="f-review" data-ui="field-validate" novalidate>' +
         '<div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dlg-review-t">후기 쓰기</h2><button type="button" class="ui-dialog__close" aria-label="닫기" data-ui-close><i class="ui-icon" data-icon="x"></i></button></div>' +
         '<div class="ui-dialog__body ui-stack ui-stack--16"><p class="ui-text ui-text--muted" id="review-for"></p>' +
           '<div class="ui-field"><label class="ui-field__label" for="rv-text">어땠나요?</label>' +
           '<textarea class="ui-input" id="rv-text" rows="4" required minlength="10" maxlength="300" aria-describedby="rv-help rv-count" data-error-missing="후기를 입력해 주세요." data-error-invalid="10자 이상 써 주세요."></textarea>' +
           '<div class="ui-field__help" id="rv-help">공방 진행자에게만 보입니다. 10자 이상 씁니다.</div><div class="ui-field__count" id="rv-count">0 / 300</div></div></div>' +
-        '<div class="ui-dialog__foot"><button type="button" class="ui-btn ui-btn--secondary" data-ui-close>돌아가기</button><button type="submit" class="ui-btn ui-btn--primary">후기 남기기</button></div></form></div>';
+        '<div class="ui-dialog__foot"><button type="button" class="ui-btn ui-btn--secondary" data-ui-close>돌아가기</button><button type="submit" class="ui-btn ui-btn--primary">후기 남기기</button></div></form></dialog>';
   }
 
   let active = null;

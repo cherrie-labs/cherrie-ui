@@ -1,6 +1,5 @@
 /* BottomSheet */
-.ui-bottom-sheet { position: fixed; inset: 0; z-index: var(--z-overlay); overflow: hidden; }
-.ui-bottom-sheet[hidden] { display: none; }
+.ui-bottom-sheet { position: fixed; inset: 0; z-index: var(--z-overlay); overflow: clip; }
 .ui-bottom-sheet::before {
   content: ""; position: absolute; inset: 0; background: var(--overlay);
   animation: ui-bs-fade-in var(--duration-slow) var(--ease-smooth-out);
@@ -28,7 +27,7 @@
 .ui-bottom-sheet__grabber:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
 .ui-bottom-sheet[data-dragging] .ui-bottom-sheet__grabber { cursor: grabbing; }
 .ui-bottom-sheet__head { flex: none; display: flex; align-items: flex-start; gap: var(--space-12); padding: 0 var(--space-16) var(--space-12); touch-action: none; }
-.ui-bottom-sheet__title { flex: 1; margin: 0; font: 600 18px/28px var(--font-sans); letter-spacing: -0.01em; color: var(--text); text-wrap: balance; }
+.ui-bottom-sheet__title { flex: 1; margin: 0; font: 600 var(--type-heading-2-size)/var(--type-heading-2-line) var(--font-sans); letter-spacing: -0.01em; color: var(--text); text-wrap: balance; }
 .ui-bottom-sheet__close { display: grid; place-items: center; width: var(--control-sm); height: var(--control-sm); margin-right: -8px; border: 0; border-radius: var(--radius-md); background: transparent; color: var(--text-2); cursor: pointer; }
 .ui-bottom-sheet__close:hover { background: var(--surface-hover); color: var(--text); }
 .ui-bottom-sheet__close:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
@@ -36,7 +35,7 @@
 /* 시트 아래쪽이 화면 밖에 걸쳐 있는 만큼(--_y) 본문 아래에 여백을 두어 끝까지 스크롤된다 */
 .ui-bottom-sheet__body {
   flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
-  padding: 0 var(--space-16) calc(var(--space-16) + var(--_y) + env(safe-area-inset-bottom, 0px)); font: 400 15px/24px var(--font-sans); color: var(--text-2);
+  padding: 0 var(--space-16) calc(var(--space-16) + var(--_y) + env(safe-area-inset-bottom, 0px)); font: 400 var(--type-title-size)/var(--type-title-line) var(--font-sans); color: var(--text-2);
 }
 /* 고정 바닥: 합계·주 동작. 본문만 스크롤하고 바닥은 늘 보인다. 시트가 화면 밖에 걸친 만큼(--_y) 위로 올라와 단추가 보인다 */
 .ui-bottom-sheet__foot {
@@ -57,7 +56,6 @@
 /* 데스크톱 폭(bp-md = 768px 이상): 가운데 Dialog 처럼 */
 @media (min-width: 768px) {
   .ui-bottom-sheet--adaptive { display: grid; place-items: center; padding: var(--space-16); }
-  .ui-bottom-sheet--adaptive[hidden] { display: none; }
   .ui-bottom-sheet--adaptive .ui-bottom-sheet__panel {
     position: relative; inset: auto; width: min(480px, 100%); height: auto; max-height: 100%; margin: 0;
     border: 0; border-radius: var(--radius-xl); translate: none; transition: none;

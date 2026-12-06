@@ -4,15 +4,15 @@
 .ui-form-layout__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-16); align-items: start; }
 .ui-form-layout__row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .ui-form-layout__group { display: grid; gap: var(--space-16); min-width: 0; margin: 0; padding: 0; border: 0; }
-.ui-form-layout__legend { padding: 0; margin: 0 0 var(--space-4); font: 600 16px/24px var(--font-sans); color: var(--text); }
-.ui-form-layout__desc { margin: 0; font: 400 14px/22px var(--font-sans); color: var(--text-2); max-width: var(--prose-max); }
+.ui-form-layout__legend { padding: 0; margin: 0 0 var(--space-4); font: 600 var(--type-heading-3-size)/var(--type-heading-3-line) var(--font-sans); color: var(--text); }
+.ui-form-layout__desc { margin: 0; font: var(--type-body); color: var(--text-2); max-width: var(--prose-max); }
 .ui-form-layout__legend + .ui-form-layout__desc { margin-top: calc(-1 * var(--space-4)); }
 .ui-form-layout__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-8); padding-top: var(--space-16); border-top: 1px solid var(--border); }
 /* 긴 폼: 제출 줄이 화면 아래에 붙어 따라온다 */
 .ui-form-layout__actions--sticky { position: sticky; bottom: 0; z-index: var(--z-sticky); padding-bottom: var(--space-16); background: var(--bg); }
 .ui-form-layout__summary { scroll-margin-top: var(--space-16); }
 .ui-form-layout__summary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-.ui-form-layout__errors { display: grid; gap: var(--space-2); margin: 0; padding: 0 0 0 var(--space-20); font: 400 14px/22px var(--font-sans); }
+.ui-form-layout__errors { display: grid; gap: var(--space-2); margin: 0; padding: 0 0 0 var(--space-20); font: var(--type-body); }
 .ui-form-layout__errors a { color: var(--danger-text); text-decoration: underline; text-underline-offset: 2px; border-radius: var(--radius-xs); }
 .ui-form-layout__errors a:hover { text-decoration-thickness: 2px; }
 .ui-form-layout__errors a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }

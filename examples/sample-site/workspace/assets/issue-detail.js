@@ -75,7 +75,7 @@
       body.innerHTML = render(iss, data);
       Armatura.init(body);
       renderDescription(iss);
-      if (document.getElementById("detail").hidden) Armatura.drawer.open("detail");
+      if (!document.getElementById("detail").open) Armatura.drawer.open("detail");
       return true;
     }
 
@@ -87,7 +87,7 @@
       if (!toast) return;
       Armatura.toast.show({ tone: "success", title: toast, action: { label: "되돌리기", onClick() {
         store.set(before);
-        if (current === before.key && !document.getElementById("detail").hidden) open(before.key);
+        if (current === before.key && document.getElementById("detail").open) open(before.key);
         Armatura.toast.show({ tone: "info", title: `${before.key} 바꾼 것을 되돌렸습니다` });
       } } });
     }

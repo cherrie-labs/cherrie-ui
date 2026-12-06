@@ -1,0 +1,64 @@
+<!-- @dsCard group="Data" height=640 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<script src="../standalone.js"></script>
+<title>RowList — preview</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  body { margin: 0; padding: var(--space-16); background: var(--bg); }
+  .pv-box { max-width: 560px; }
+  .pv-result { margin: var(--space-12) 0 0; font: 400 13px/20px var(--font-sans); color: var(--text-3); }
+</style>
+</head>
+<body class="ui-root">
+<div class="pv-box">
+  <div class="ui-row-list" data-ui="row-list" id="pv-rl" style="--_cols: 28px minmax(0, 1fr) max-content max-content max-content">
+    <p class="ui-row-list__head">할 일 11개 · 완료 9</p>
+    <ul class="ui-row-list__rows" id="pv-rows"></ul>
+  </div>
+  <p class="pv-result" id="pv-out" role="status">행을 누르면 상세가 열린다. PR 번호는 행보다 먼저 받는다.</p>
+</div>
+<script>
+(() => {
+  const API = "--_c: var(--data-5)", WEB = "--_c: var(--data-1)";
+  const rows = [
+    { t: "큐 조회 응답에 스냅샷 결합", k: ["API", API], p: "P0" },
+    { t: "지원된 최근 수정 시각·제한 상태 표시.", k: ["웹", WEB], p: "P1" },
+    { t: "판정·위반 없음 아지트 Command 호출", k: ["API", API], d: "10-13", pr: [234] },
+    { t: "임시 대기 기준을 직전 신고 단위 하나로", k: ["API", API], d: "10-13", pr: [236] },
+    { t: "신고 단위 판정·위반 없음의 아지트 Command 연결", k: ["API", API], d: "10-13", pr: [234] },
+    { t: "큐별 처리 대기 건수", k: ["API", API], d: "10-12", pr: [227] },
+    { t: "사이드바 처리 대기 건수", k: ["웹", WEB], d: "10-12", pr: [227] },
+    { t: "콘텐츠 세 목록 실데이터 연결", k: ["웹", WEB], d: "10-12", pr: [224] },
+    { t: "신고 큐 API 연결", k: ["웹", WEB], d: "10-08", pr: [199] },
+    { t: "신고 큐 조회·판정 연산", k: ["API", API], d: "10-08", pr: [199] },
+    { t: "신고 검토 화면", k: ["웹", WEB], d: "10-07", pr: [191, 188, 186, 185] }
+  ];
+  function esc(s) { return String(s).replace(/[&<>"]/g, c => { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  document.getElementById("pv-rows").innerHTML = rows.map((r, i) => {
+    const done = !!r.d;
+    let end;
+    if (done) {
+      end = '<span class="ui-row-list__cell ui-row-list__cell--end">' + r.d + ' · <a class="ui-link" href="#" target="_blank" rel="noopener">#' + r.pr[0] + '<span aria-hidden="true">↗</span></a>' +
+        '</span>';
+    } else {
+      end = '<span class="ui-row-list__cell ui-row-list__cell--end ' + (r.p === "P0" ? "ui-row-list__cell--accent" : "ui-row-list__cell--strong") + '">' + r.p + '</span>';
+    }
+    return '<li class="ui-row-list__row" role="button" tabindex="0" data-key="t-' + i + '"' + (done ? ' data-state="done"' : "") + ' title="' + esc(r.t) + '">' +
+      '<span class="ui-row-list__mark" aria-label="' + (done ? "완료" : "열림") + '"></span>' +
+      '<span class="ui-row-list__title">' + esc(r.t) + '</span>' +
+      '<span class="ui-row-list__cell"><span class="ui-row-list__kind" style="' + r.k[1] + '">' + r.k[0] + '</span></span>' + end +
+      '<span class="ui-row-list__cell ui-row-list__more"' + (r.pr && r.pr.length > 1 ? ' title="PR ' + r.pr.slice(1).map(n => "#" + n).join(" ") + '">+' + (r.pr.length - 1) : '>') + '</span></li>';
+  }).join("");
+  document.getElementById("pv-rl").addEventListener("ui-row-list:open", e => {
+    document.querySelectorAll(".ui-row-list__row[aria-selected]").forEach(r => { r.removeAttribute("aria-selected"); });
+    e.detail.row.setAttribute("aria-selected", "true");
+    document.getElementById("pv-out").textContent = "열린 행: " + e.detail.row.querySelector(".ui-row-list__title").textContent;
+  });
+})();
+</script>
+</body>
+</html>

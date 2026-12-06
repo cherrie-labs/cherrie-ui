@@ -5,11 +5,11 @@
   height: var(--_h); min-width: var(--_h); padding: 0 var(--space-12);
   border: 1px solid transparent; border-radius: var(--radius-md);
   background: transparent; color: var(--text-2);
-  font: 500 14px/20px var(--font-sans); white-space: nowrap; cursor: pointer; user-select: none;
+  font: var(--type-label); white-space: nowrap; cursor: pointer; user-select: none;
   transition: background-color var(--duration-quick) var(--ease-smooth-out), border-color var(--duration-quick) var(--ease-smooth-out), color var(--duration-quick) var(--ease-smooth-out);
 }
 .ui-toggle-button svg { width: var(--icon-sm); height: var(--icon-sm); flex: none; }
-.ui-toggle-button--sm { --_h: var(--control-sm); padding: 0 var(--space-8); font-size: 13px; }
+.ui-toggle-button--sm { --_h: var(--control-sm); padding: 0 var(--space-8); font-size: var(--type-body-sm-size); }
 .ui-toggle-button--icon { padding: 0; }
 .ui-toggle-button--outline { border-color: var(--border-strong); background: var(--surface); }
 .ui-toggle-button:hover { background: var(--surface-hover); color: var(--text); }

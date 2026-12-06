@@ -29,8 +29,8 @@
   </div>
 </div>
 
-<div class="ui-overlay ui-overlay--drawer" id="detail" data-ui="drawer" hidden>
-  <section class="ui-drawer" aria-labelledby="detail-title" style="--_w: 560px">
+<dialog class="ui-overlay ui-overlay--drawer" id="detail" data-ui="drawer" aria-labelledby="detail-title">
+  <section class="ui-drawer" style="--_w: 560px">
     <div class="ui-drawer__head">
       <h2 class="ui-drawer__title" id="detail-title">이슈</h2>
       <button type="button" class="ui-drawer__close" data-ui-close aria-label="닫기"><i class="ui-icon" data-icon="x"></i></button>
@@ -42,10 +42,10 @@
       <button type="button" class="ui-btn ui-btn--primary" data-ui-close>닫기</button>
     </div>
   </section>
-</div>
+</dialog>
 
-<div class="ui-overlay ui-overlay--sheet" id="new-issue" data-ui="dialog" hidden>
-  <form class="ui-dialog ui-dialog--lg" role="dialog" aria-modal="true" aria-labelledby="new-t" id="new-form" data-ui="field-validate" novalidate>
+<dialog class="ui-overlay ui-overlay--sheet" id="new-issue" data-ui="dialog" aria-labelledby="new-t">
+  <form class="ui-dialog ui-dialog--lg" id="new-form" data-ui="field-validate" novalidate>
     <div class="ui-dialog__head">
       <h2 class="ui-dialog__title" id="new-t">새 이슈</h2>
       <button type="button" class="ui-dialog__close" aria-label="닫기" data-ui-close><i class="ui-icon" data-icon="x"></i></button>
@@ -100,9 +100,9 @@
       <button type="submit" class="ui-btn ui-btn--primary">이슈 만들기</button>
     </div>
   </form>
-</div>
+</dialog>
 
-<div class="ui-menu ui-context-menu" id="issue-cm" role="menu" aria-label="이슈 동작" hidden>
+<div class="ui-menu ui-context-menu" id="issue-cm" role="menu" aria-label="이슈 동작" popover="manual">
   <div class="ui-context-menu__sub">
     <button type="button" class="ui-menu__item" role="menuitem" aria-haspopup="menu" aria-controls="issue-cm-status"><i class="ui-icon" data-icon="check-circle"></i><span class="ui-menu__text">상태 바꾸기</span></button>
     <div class="ui-menu ui-context-menu__submenu" id="issue-cm-status" role="menu" aria-label="상태" hidden></div>
@@ -336,8 +336,8 @@ App.boot((data, view) => {
     store.set(after);
     /* 행·카드를 다시 그리면 연 요소가 사라져 포커스가 문서 처음으로 가므로 같은 이슈로 돌린다 */
     requestAnimationFrame(() => { const t = document.querySelector(`[data-context-target="${iss.key}"]:not([hidden])`); if (t && t.offsetParent) t.focus(); });
-    if (detail.current() === iss.key && !document.getElementById("detail").hidden) detail.open(iss.key);
-    Armatura.toast.show({ tone: "success", title: toast, action: { label: "되돌리기", onClick() { store.set(iss); if (detail.current() === iss.key && !document.getElementById("detail").hidden) detail.open(iss.key); } } });
+    if (detail.current() === iss.key && document.getElementById("detail").open) detail.open(iss.key);
+    Armatura.toast.show({ tone: "success", title: toast, action: { label: "되돌리기", onClick() { store.set(iss); if (detail.current() === iss.key && document.getElementById("detail").open) detail.open(iss.key); } } });
   }
   function copyText(text, done) {
     const ok = navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(text) : Promise.reject();
@@ -346,7 +346,7 @@ App.boot((data, view) => {
   }
   function deleteIssue(key) {
     const iss = byKey(key); if (!iss) return;
-    if (detail.current() === key && !document.getElementById("detail").hidden) Armatura.drawer.close("detail");
+    if (detail.current() === key && document.getElementById("detail").open) Armatura.drawer.close("detail");
     store.remove(key);
     Armatura.toast.show({ tone: "success", title: `${key} 이슈를 지웠습니다`, action: { label: "되돌리기", onClick() { store.set(iss); } } });
   }

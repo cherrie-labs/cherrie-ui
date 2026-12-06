@@ -1,9 +1,9 @@
 /* HoverCard — 링크·아바타에 포인터를 올리거나 키보드로 포커스하면 뜨는 미리보기 카드.
-   마크업: <span class="ui-hover-card-anchor" data-ui="hover-card"> 트리거(첫 요소) + <div class="ui-hover-card" role="dialog" aria-label="…" hidden>…</div></span>
+   마크업: <span class="ui-hover-card-anchor" data-ui="hover-card"> 트리거(첫 요소) + <div class="ui-hover-card" role="dialog" aria-label="…" popover="manual">…</div></span>
    카드는 트리거 바로 뒤에 둔다. 그래야 Tab 이 트리거에서 카드 안 링크·단추로 이어진다.
    터치 기기((hover: none))에서는 포인터로 뜨지 않는다. */
 (() => {
-  const OPEN_DELAY = 500, CLOSE_DELAY = 200, EDGE = 8;
+  const OPEN_DELAY = 500, CLOSE_DELAY = 200;
 
   function setup(anchor) {
     const card = anchor.querySelector(".ui-hover-card");
@@ -18,29 +18,16 @@
     let isOpen = false, openTimer = 0, closeTimer = 0, dismissed = false;
 
     if (!card.hasAttribute("role")) card.setAttribute("role", "dialog");
-    if (!card.hasAttribute("hidden")) card.hidden = true;
+    // 최상위 층에 띄워 잘리지 않게 한다. 열고 닫기는 포인터·포커스를 따라 직접 하므로 manual
+    Armatura.float.to(card, trigger, "manual");
 
     function noHover() { return window.matchMedia && window.matchMedia("(hover: none)").matches; }
-
-    function place() {
-      card.removeAttribute("data-side");
-      card.style.setProperty("--_dx", "0px");
-      const r = card.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
-      const tr = trigger.getBoundingClientRect();
-      if (r.bottom > vh - EDGE && tr.top - r.height - 8 > EDGE) card.setAttribute("data-side", "top");
-      let dx = 0;
-      if (r.right > vw - EDGE) dx = vw - EDGE - r.right;
-      if (r.left + dx < EDGE) dx = EDGE - r.left;
-      if (dx) card.style.setProperty("--_dx", `${dx}px`);
-    }
 
     function open() {
       clearTimeout(closeTimer);
       if (isOpen || dismissed) return;
       isOpen = true;
-      card.removeAttribute("data-state");
-      card.hidden = false;
-      place();
+      Armatura.float.show(card);
       trigger.setAttribute("aria-expanded", "true");
       document.addEventListener("keydown", onDocKey, true);
       anchor.dispatchEvent(new CustomEvent("ui-hover-card:open", { bubbles: true }));
@@ -51,7 +38,7 @@
       isOpen = false;
       trigger.setAttribute("aria-expanded", "false");
       document.removeEventListener("keydown", onDocKey, true);
-      Armatura.motion.leave(card, () => { if (!isOpen) card.hidden = true; });
+      Armatura.float.hide(card);
     }
     function scheduleOpen(delay) { clearTimeout(closeTimer); clearTimeout(openTimer); openTimer = setTimeout(open, delay); }
     function scheduleClose() { clearTimeout(openTimer); clearTimeout(closeTimer); closeTimer = setTimeout(close, closeDelay); }

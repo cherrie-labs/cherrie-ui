@@ -1,13 +1,13 @@
-/* Accordion */
+/* Accordion — <details class="ui-accordion__item"> 묶음. 열고 닫기·키보드·하나만 열기(같은 name)는 브라우저가 한다 */
 .ui-accordion { border-top: 1px solid var(--border); }
 .ui-accordion__item { border-bottom: 1px solid var(--border); }
-.ui-accordion__heading { margin: 0; }
 .ui-accordion__trigger {
   /* 글자는 절 제목과 같은 왼쪽 선에서 시작한다. 누름 면만 4px 바깥으로 나온다 */
   display: flex; align-items: center; gap: var(--space-12); width: calc(100% + var(--space-8)); min-height: var(--control-lg); margin-inline: calc(var(--space-4) * -1); padding: var(--space-8) var(--space-4);
   border: 0; border-radius: var(--radius-md); background: transparent; color: var(--text);
-  font: 500 15px/24px var(--font-sans); text-align: left; cursor: pointer;
+  font: 500 var(--type-title-size)/var(--type-title-line) var(--font-sans); text-align: left; cursor: pointer; list-style: none;
 }
+.ui-accordion__trigger::-webkit-details-marker { display: none; }
 /* 구분선 사이에 둥근 면이 뜨면 어색하다. 면을 칠하지 않고 제목 밑줄과 아이콘 색으로 누를 수 있음을 보인다 */
 .ui-accordion__trigger:hover .ui-accordion__title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .ui-accordion__trigger:hover .ui-accordion__icon,
@@ -18,17 +18,14 @@
   flex: none; width: var(--icon-md); height: var(--icon-md); color: var(--text-2);
   transition: rotate var(--duration-fast) var(--ease-smooth-out);
 }
-.ui-accordion__trigger[aria-expanded="true"] .ui-accordion__icon { rotate: 180deg; }
-.ui-accordion__panel {
+.ui-accordion__item[open] > .ui-accordion__trigger .ui-accordion__icon { rotate: 180deg; }
+/* 높이: 내용 칸(::details-content)을 grid-template-rows 0fr → 1fr 로 편다. 닫히는 동안에도 보이도록 content-visibility 를 allow-discrete 로 넘긴다 */
+.ui-accordion__item::details-content {
   display: grid; grid-template-rows: 0fr;
-  transition: grid-template-rows var(--duration-fast) var(--ease-smooth-out);
+  transition: grid-template-rows var(--duration-fast) var(--ease-smooth-out), content-visibility var(--duration-fast) allow-discrete;
 }
-.ui-accordion__item:has(> .ui-accordion__heading > [aria-expanded="true"]) > .ui-accordion__panel { grid-template-rows: 1fr; }
-.ui-accordion__inner {
-  min-height: 0; overflow: hidden; visibility: hidden; opacity: 0;
-  transition: opacity var(--duration-fast) var(--ease-smooth-out), visibility 0s linear var(--duration-fast);
-}
-.ui-accordion__item:has(> .ui-accordion__heading > [aria-expanded="true"]) > .ui-accordion__panel > .ui-accordion__inner {
-  visibility: visible; opacity: 1; transition-delay: 0s;
-}
-.ui-accordion__content { padding: var(--space-4) 0 var(--space-16); font: 400 15px/24px var(--font-sans); color: var(--text-2); }
+.ui-accordion__item[open]::details-content { grid-template-rows: 1fr; }
+.ui-accordion__inner { min-height: 0; overflow: hidden; opacity: 0; transition: opacity var(--duration-fast) var(--ease-smooth-out); }
+.ui-accordion__item[open] > .ui-accordion__inner { opacity: 1; }
+/* 내용 글자는 제목 글자와 같은 왼쪽 선에서 시작한다 */
+.ui-accordion__content { padding: var(--space-4) 0 var(--space-16); font: 400 var(--type-title-size)/var(--type-title-line) var(--font-sans); color: var(--text-2); }

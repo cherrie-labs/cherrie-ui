@@ -6,4 +6,4 @@
 .ui-spinner--accent { color: var(--accent); }
 
 /* 「불러오는 중」 글자와 가로로 쓴다 */
-.ui-loading { display: inline-flex; align-items: center; gap: var(--space-8); font: 400 14px/20px var(--font-sans); color: var(--text-2); }
+.ui-loading { display: inline-flex; align-items: center; gap: var(--space-8); font: 400 var(--type-label-size)/var(--type-label-line) var(--font-sans); color: var(--text-2); }

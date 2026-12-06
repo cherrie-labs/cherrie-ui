@@ -5,20 +5,26 @@
   display: inline-flex; align-items: center; justify-content: center; gap: var(--space-8);
   height: var(--_h); padding: 0 var(--_px);
   border: 1px solid transparent; border-radius: var(--radius-md);
-  font: 500 14px/20px var(--font-sans);
+  font: var(--type-label);
   white-space: nowrap; cursor: pointer; user-select: none;
   transition: background-color var(--duration-quick) var(--ease-smooth-out), border-color var(--duration-quick) var(--ease-smooth-out), color var(--duration-quick) var(--ease-smooth-out);
 }
 a.ui-btn { text-decoration: none; }
 .ui-btn svg { width: var(--icon-sm); height: var(--icon-sm); flex: none; }
-.ui-btn--sm { --_h: var(--control-sm); --_px: var(--space-12); font-size: 13px; }
-.ui-btn--lg { --_h: var(--control-lg); --_px: var(--space-20); font-size: 15px; }
+.ui-btn--sm { --_h: var(--control-sm); --_px: var(--space-12); font-size: var(--type-body-sm-size); }
+.ui-btn--xs { --_h: var(--control-xs); --_px: var(--space-10); border-radius: var(--radius-sm); font-size: var(--type-caption-size); gap: var(--space-4); }
+.ui-btn--xs svg { width: 14px; height: 14px; }
+.ui-btn--lg { --_h: var(--control-lg); --_px: var(--space-20); font-size: var(--type-title-size); }
 .ui-btn--block { display: flex; width: 100%; }
 .ui-btn--icon { --_px: 0; width: var(--_h); }
 
 .ui-btn--primary { background: var(--accent); color: var(--text-on-accent); }
 .ui-btn--primary:hover { background: var(--accent-hover); }
 .ui-btn--primary:active { background: var(--accent-pressed); }
+
+/* 키 단추: 화면에 하나뿐인 결정적 동작(결제하기·가입하기)에만. 브랜드 체리 */
+.ui-btn--key { background: var(--key-solid); color: var(--text-on-key); font-weight: 600; }
+.ui-btn--key:hover, .ui-btn--key:active { background: var(--key-solid-hover); }
 
 .ui-btn--secondary { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
 .ui-btn--secondary:hover { background: var(--surface-hover); }
@@ -32,7 +38,7 @@ a.ui-btn { text-decoration: none; }
 .ui-btn--danger:hover, .ui-btn--danger:active { background: var(--danger-text); }
 
 .ui-btn:disabled, .ui-btn[aria-disabled="true"] {
-  background: var(--surface-sunken); color: var(--text-disabled); border-color: transparent; cursor: not-allowed;
+  background: var(--surface-sunken); color: var(--text-disabled); border-color: var(--border); cursor: not-allowed;
 }
 .ui-btn[aria-busy="true"] { cursor: progress; }
 

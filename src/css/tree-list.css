@@ -1,7 +1,7 @@
 /* TreeList */
 .ui-tree, .ui-tree [role="group"] { list-style: none; margin: 0; padding: 0; }
 /* min-width: 0 — 한 줄 이름의 폭이 격자·flex 부모를 밀어 넓히지 않고 말줄임으로 줄게 한다 */
-.ui-tree { min-width: 0; color: var(--text); font: 400 14px/20px var(--font-sans); }
+.ui-tree { min-width: 0; color: var(--text); font: 400 var(--type-label-size)/var(--type-label-line) var(--font-sans); }
 /* 들여쓰기 한 단계 = 갈매기 칸 폭(icon-sm, 16px) 하나 */
 .ui-tree [role="group"] { padding-inline-start: var(--icon-sm); }
 .ui-tree [role="group"][hidden] { display: none; }

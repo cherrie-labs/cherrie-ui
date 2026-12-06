@@ -1,6 +1,6 @@
 /* SelectableCard — 고르는 카드. 실제 input 이 카드 안에 있고 카드 전체가 라벨이다. */
 .ui-selectable-card-group { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-12); min-width: 0; margin: 0; padding: 0; border: 0; }
-.ui-selectable-card-group > legend { grid-column: 1 / -1; padding: 0; margin-bottom: var(--space-4); font: 500 14px/20px var(--font-sans); color: var(--text); }
+.ui-selectable-card-group > legend { grid-column: 1 / -1; padding: 0; margin-bottom: var(--space-4); font: var(--type-label); color: var(--text); }
 .ui-selectable-card {
   position: relative; display: block; min-width: 0; cursor: pointer;
   padding: var(--space-16); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); color: var(--text);
@@ -8,11 +8,11 @@
 }
 .ui-selectable-card__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
 .ui-selectable-card__body { display: grid; gap: var(--space-4); padding-inline-end: var(--space-24); }
-.ui-selectable-card__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); font: 600 15px/24px var(--font-sans); }
-.ui-selectable-card__price { font: 600 24px/32px var(--font-display); font-variant-numeric: tabular-nums; }
-.ui-selectable-card__price small { font: 400 13px/20px var(--font-sans); color: var(--text-3); }
-.ui-selectable-card__desc { font: 400 13px/20px var(--font-sans); color: var(--text-2); }
-.ui-selectable-card__list { display: grid; gap: var(--space-4); margin: var(--space-8) 0 0; padding: 0; list-style: none; font: 400 13px/20px var(--font-sans); color: var(--text-2); }
+.ui-selectable-card__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); font: var(--type-title); }
+.ui-selectable-card__price { font: 600 var(--type-heading-1-size)/var(--type-heading-1-line) var(--font-display); font-variant-numeric: tabular-nums; }
+.ui-selectable-card__price small { font: var(--type-body-sm); color: var(--text-3); }
+.ui-selectable-card__desc { font: var(--type-body-sm); color: var(--text-2); }
+.ui-selectable-card__list { display: grid; gap: var(--space-4); margin: var(--space-8) 0 0; padding: 0; list-style: none; font: var(--type-body-sm); color: var(--text-2); }
 /* 오른쪽 위 표시: 고르기 전에는 빈 고리, 고르면 채워지며 체크 선이 그려진다 */
 .ui-selectable-card__mark {
   position: absolute; top: var(--space-16); right: var(--space-16);

@@ -21,7 +21,7 @@
   }
 
   function teamMenu(suffix) {
-    return `<div class="ui-menu-anchor app-team"><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-ui="menu" aria-controls="team-menu${suffix}" aria-label="팀 바꾸기, 지금 ${team.name}"><i class="ui-icon" data-icon="users"></i><span class="app-team__name">${team.name}</span><i class="ui-icon" data-icon="caret-down"></i></button><div class="ui-menu" id="team-menu${suffix}" hidden><div class="ui-menu__label" role="presentation">팀 바꾸기</div>${C.TEAMS.map(t => `<button type="button" class="ui-menu__item" role="menuitemradio" name="team${suffix}" aria-checked="${t.id === team.id}" data-value="${t.id}"><span class="ui-menu__check"><i class="ui-icon" data-icon="check"></i></span><span class="ui-menu__text">${t.name}</span></button>`).join("")}</div></div>`;
+    return `<div class="ui-menu-anchor app-team"><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-ui="menu" aria-controls="team-menu${suffix}" aria-label="팀 바꾸기, 지금 ${team.name}"><i class="ui-icon" data-icon="users"></i><span class="app-team__name">${team.name}</span><i class="ui-icon" data-icon="caret-down"></i></button><div class="ui-menu" id="team-menu${suffix}" popover><div class="ui-menu__label" role="presentation">팀 바꾸기</div>${C.TEAMS.map(t => `<button type="button" class="ui-menu__item" role="menuitemradio" name="team${suffix}" aria-checked="${t.id === team.id}" data-value="${t.id}"><span class="ui-menu__check"><i class="ui-icon" data-icon="check"></i></span><span class="ui-menu__text">${t.name}</span></button>`).join("")}</div></div>`;
   }
 
   /* 휴대폰 메뉴 서랍은 서랍 머리가 이미 「한마당」이라 사이드바 이름 줄을 빼고 그린다 */
@@ -33,14 +33,14 @@
     `<nav class="ui-sidebar" data-ui="sidebar" aria-label="주 메뉴">${nav("")}</nav>`;
 
   document.querySelector('[data-shell="top"]').innerHTML =
-    `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-app-shell__menu" data-ui-open="nav" aria-label="메뉴 열기" aria-haspopup="dialog"><i class="ui-icon" data-icon="list"></i></button><h1 class="ui-app-shell__title">${title}</h1><div class="ui-app-shell__spacer"></div><div class="ui-app-shell__actions"><div class="ui-popover-anchor"><button type="button" class="ui-btn ui-btn--ghost" data-ui="popover" data-noti-btn aria-controls="noti-pop" aria-label="알림"><i class="ui-icon" data-icon="bell"></i></button><div class="ui-popover ui-popover--end" id="noti-pop" aria-labelledby="noti-pop-t" hidden><h2 class="ui-popover__title" id="noti-pop-t">알림 <span class="ui-text ui-text--sm ui-text--muted" id="noti-pop-count"></span></h2><div class="ui-popover__body" id="noti-pop-body"><p class="ui-text ui-text--muted">불러오는 중</p></div><div class="ui-popover__foot"><a class="ui-btn ui-btn--ghost ui-btn--sm" href="index.html#t-noti" data-noti-link>모두 보기</a><button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="noti-read-all" disabled>모두 읽음</button></div></div></div><span class="ui-avatar ui-avatar--sm" role="img" data-me-avatar aria-label="나"><i class="ui-icon" data-icon="user"></i></span></div>`;
+    `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-app-shell__menu" data-ui-open="nav" aria-label="메뉴 열기" aria-haspopup="dialog"><i class="ui-icon" data-icon="list"></i></button><h1 class="ui-app-shell__title">${title}</h1><div class="ui-app-shell__spacer"></div><div class="ui-app-shell__actions"><div class="ui-popover-anchor"><button type="button" class="ui-btn ui-btn--ghost" data-ui="popover" data-noti-btn aria-controls="noti-pop" aria-label="알림"><i class="ui-icon" data-icon="bell"></i></button><div class="ui-popover ui-popover--end" id="noti-pop" aria-labelledby="noti-pop-t" popover><h2 class="ui-popover__title" id="noti-pop-t">알림 <span class="ui-text ui-text--sm ui-text--muted" id="noti-pop-count"></span></h2><div class="ui-popover__body" id="noti-pop-body"><p class="ui-text ui-text--muted">불러오는 중</p></div><div class="ui-popover__foot"><a class="ui-btn ui-btn--ghost ui-btn--sm" href="index.html#t-noti" data-noti-link>모두 보기</a><button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="noti-read-all" disabled>모두 읽음</button></div></div></div><span class="ui-avatar ui-avatar--sm" role="img" data-me-avatar aria-label="나"><i class="ui-icon" data-icon="user"></i></span></div>`;
 
-  const drawer = document.createElement("div");
+  const drawer = document.createElement("dialog");
   drawer.className = "ui-overlay ui-overlay--drawer ui-app-shell__drawer";
   drawer.id = "nav";
   drawer.setAttribute("data-ui", "drawer");
-  drawer.hidden = true;
-  drawer.innerHTML = `<section class="ui-drawer ui-drawer--left" aria-label="주 메뉴"><div class="ui-drawer__head"><h2 class="ui-drawer__title">한마당</h2><button type="button" class="ui-drawer__close" data-ui-close aria-label="메뉴 닫기"><i class="ui-icon" data-icon="x"></i></button></div><div class="ui-drawer__body"><nav class="ui-sidebar" data-ui="sidebar" aria-label="주 메뉴">${nav("-m")}</nav></div></section>`;
+  drawer.setAttribute("aria-label", "주 메뉴");
+  drawer.innerHTML = `<section class="ui-drawer ui-drawer--left"><div class="ui-drawer__head"><h2 class="ui-drawer__title">한마당</h2><button type="button" class="ui-drawer__close" data-ui-close aria-label="메뉴 닫기"><i class="ui-icon" data-icon="x"></i></button></div><div class="ui-drawer__body"><nav class="ui-sidebar" data-ui="sidebar" aria-label="주 메뉴">${nav("-m")}</nav></div></section>`;
   shell.appendChild(drawer);
 
   /* 팀을 고르면 같은 쪽을 그 팀으로 다시 연다 */

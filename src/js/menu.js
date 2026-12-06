@@ -1,5 +1,7 @@
 /* Menu — 단추를 누르면 열리는 동작 목록.
-   트리거: <button data-ui="menu" aria-controls="메뉴id">. 메뉴 항목은 role=menuitem|menuitemcheckbox|menuitemradio. */
+   트리거: <button data-ui="menu" aria-controls="메뉴id">. 메뉴: <div class="ui-menu" id="메뉴id" popover>.
+   메뉴 항목은 role=menuitem|menuitemcheckbox|menuitemradio.
+   열고 닫기·바깥 누르기·Esc 는 popover 속성(popovertarget)이, 자리는 CSS anchor positioning 이 맡는다. 여기서는 키보드와 고르기만 한다. */
 (() => {
   const inst = new WeakMap();
   const ITEM = '[role="menuitem"],[role="menuitemcheckbox"],[role="menuitemradio"]';
@@ -11,11 +13,12 @@
   function setup(trigger) {
     const menu = Armatura.byId(trigger.getAttribute("aria-controls"));
     if (!menu) return null;
-    let isOpen = false;
+    let focusFirst = true;
+    Armatura.float.to(menu, trigger);
+    trigger.setAttribute("popovertarget", menu.id);
     trigger.setAttribute("aria-haspopup", "menu");
     trigger.setAttribute("aria-expanded", "false");
     menu.setAttribute("role", "menu");
-    if (!menu.hasAttribute("hidden")) menu.hidden = true;
     Array.prototype.forEach.call(menu.querySelectorAll(ITEM), it => { it.tabIndex = -1; });
 
     function focusItem(i) {
@@ -24,40 +27,12 @@
       list[(i + list.length) % list.length].focus();
     }
 
-    /* 자리 잡기: 오른쪽이 넘치면 data-align="end"(단추 오른쪽 끝에 맞춤).
-       아래 공간이 메뉴 높이보다 모자라고 위 공간이 더 크면 data-side="top"(단추 위로 연다).
-       고른 쪽도 모자라면 data-fit 과 그 공간 높이(--_menu-max-h)를 두고 메뉴 안에서 스크롤한다.
-       크기는 배율 움직임의 영향을 받지 않는 offset 값으로 잰다 */
-    function place() {
-      menu.removeAttribute("data-align");
-      menu.removeAttribute("data-side");
-      menu.removeAttribute("data-fit");
-      menu.style.removeProperty("--_menu-max-h");
-      const edge = 8;
-      const anchor = (menu.offsetParent && menu.offsetParent !== document.body ? menu.offsetParent : trigger).getBoundingClientRect();
-      const gap = Math.min(Math.max(menu.getBoundingClientRect().top - anchor.bottom, 0), 16); /* top: calc(100% + 4px). 배율 원점이 위라 top 은 움직임과 무관하다 */
-      const h = menu.scrollHeight + (menu.offsetHeight - menu.clientHeight);
-      const below = window.innerHeight - anchor.bottom - gap - edge;
-      const above = anchor.top - gap - edge;
-      let room = below;
-      if (h > below && above > below) { menu.setAttribute("data-side", "top"); room = above; }
-      if (h > room) { menu.setAttribute("data-fit", ""); menu.style.setProperty("--_menu-max-h", `${Math.max(room, 0)}px`); }
-      const left = menu.getBoundingClientRect().left;
-      if (left + menu.offsetWidth > window.innerWidth) menu.setAttribute("data-align", "end");
-    }
-
-    function onDocPointer(e) {
-      if (menu.contains(e.target) || trigger.contains(e.target)) return;
-      close(false);
-    }
-
     function onMenuKey(e) {
       const list = items(menu), i = list.indexOf(document.activeElement);
       if (e.key === "ArrowDown") { e.preventDefault(); focusItem(i + 1); }
       else if (e.key === "ArrowUp") { e.preventDefault(); focusItem(i < 0 ? -1 : i - 1); }
       else if (e.key === "Home") { e.preventDefault(); focusItem(0); }
       else if (e.key === "End") { e.preventDefault(); focusItem(-1); }
-      else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(true); }
       else if (e.key === "Tab") { close(false); }
     }
 
@@ -82,35 +57,36 @@
       close(!moved);
     }
 
-    function open(focusFirst) {
-      if (isOpen) return;
-      isOpen = true;
-      menu.removeAttribute("data-state");
-      menu.hidden = false;
-      place();
-      trigger.setAttribute("aria-expanded", "true");
-      document.addEventListener("pointerdown", onDocPointer, true);
-      if (focusFirst !== false) {
-        const list = items(menu), checked = menu.querySelector('[aria-checked="true"]');
-        const first = checked && list.includes(checked) ? checked : list[0];
-        if (first) first.focus();
-      }
+    function open(first) {
+      focusFirst = first !== false;
+      Armatura.float.show(menu);
     }
 
     function close(returnFocus) {
-      if (!isOpen) return;
-      isOpen = false;
-      trigger.setAttribute("aria-expanded", "false");
-      document.removeEventListener("pointerdown", onDocPointer, true);
-      Armatura.motion.leave(menu, () => { if (!isOpen) menu.hidden = true; });
+      if (!Armatura.float.isOpen(menu)) return;
+      Armatura.float.hide(menu);
       if (returnFocus) trigger.focus();
     }
 
-    function onTriggerClick(e) { isOpen ? close(true) : open(e.detail === 0); }
+    /* 열림·닫힘은 바깥 누르기·Esc 로도 오므로 toggle 하나에서 맞춘다 */
+    function onToggle(e) {
+      const isOpen = e.newState === "open";
+      trigger.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      if (isOpen && focusFirst) {
+        const list = items(menu), checked = menu.querySelector('[aria-checked="true"]');
+        const first = checked && list.includes(checked) ? checked : list[0];
+        if (first) first.focus();
+      } else if (!isOpen && (document.activeElement === document.body || menu.contains(document.activeElement))) {
+        trigger.focus();
+      }
+      focusFirst = true;
+    }
+    // 마우스로 연 메뉴는 포커스를 옮기지 않는다(키보드·Enter 로 열면 detail 이 0 이다)
+    function onTriggerClick(e) { focusFirst = e.detail === 0; }
     function onTriggerKey(e) {
       if (e.key === "ArrowDown" || e.key === "ArrowUp") {
         e.preventDefault();
-        if (!isOpen) open(true);
+        if (!Armatura.float.isOpen(menu)) open(true);
         else focusItem(e.key === "ArrowDown" ? 0 : -1);
       }
     }
@@ -118,15 +94,16 @@
     trigger.addEventListener("keydown", onTriggerKey);
     menu.addEventListener("keydown", onMenuKey);
     menu.addEventListener("click", onMenuClick);
+    menu.addEventListener("toggle", onToggle);
 
     const api = { open() { open(true); }, close() { close(true); } };
     inst.set(trigger, api);
     return function cleanup() {
-      document.removeEventListener("pointerdown", onDocPointer, true);
       trigger.removeEventListener("click", onTriggerClick);
       trigger.removeEventListener("keydown", onTriggerKey);
       menu.removeEventListener("keydown", onMenuKey);
       menu.removeEventListener("click", onMenuClick);
+      menu.removeEventListener("toggle", onToggle);
       inst.delete(trigger);
     };
   }

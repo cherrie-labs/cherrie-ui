@@ -11,7 +11,7 @@
 ```html
 <div class="ui-menu-anchor">
   <button class="ui-btn ui-btn--secondary ui-btn--icon" data-ui="menu" aria-controls="m1" aria-label="더보기">…</button>
-  <div class="ui-menu" id="m1" hidden>
+  <div class="ui-menu" id="m1" popover>
     <button class="ui-menu__item" role="menuitem"><span class="ui-menu__text">이름 바꾸기</span><kbd class="ui-kbd">F2</kbd></button>
     <hr class="ui-menu__sep" role="separator">
     <button class="ui-menu__item ui-menu__item--danger" role="menuitem"><span class="ui-menu__text">삭제</span></button>
@@ -20,16 +20,15 @@
 ```
 
 - 부분: `__item`, `__text`, `__check`, `__sep`, `__label`(묶음 머리). 변형: `ui-menu__item--danger`, `ui-menu--end`(오른쪽 정렬).
+- 다른 화면으로 가는 항목은 `<a class="ui-menu__item" role="menuitem" href="…">`로 쓴다. 밑줄은 없다(덩어리째 눌리는 링크).
 - 꺼진 항목은 `disabled`. 체크 항목은 `role="menuitemcheckbox"`·`menuitemradio`와 `aria-checked`를 쓰고 안에 `__check` 칸을 둔다.
 
 ## 행동
 
-- 트리거는 `data-ui="menu"`와 `aria-controls`. `aria-haspopup`·`aria-expanded`는 스크립트가 맞춘다.
+- 트리거는 `data-ui="menu"`와 `aria-controls`, 메뉴는 `popover` 속성을 가진다. 스크립트가 트리거에 `popovertarget`을 달고 `aria-haspopup`·`aria-expanded`를 맞춘다. 열고 닫기와 바깥 누르기·Esc는 브라우저가 한다.
 - 키보드: 트리거에서 ↓·↑로 열고 첫·끝 항목으로 간다. 열린 뒤 ↑↓·Home·End로 옮기고, Esc는 닫고 트리거로 포커스를 돌린다. Tab은 닫는다.
 - 바깥을 누르면 닫힌다. 항목을 고르면 닫히고 트리거에서 `ui-menu:select`가 올라온다(`detail.item`, `detail.value`, `detail.checked`). 닫힐 때 포커스는 트리거로 돌아가지만, 선택 처리기가 대화상자를 여는 등 포커스를 다른 곳으로 옮겼으면 되돌리지 않는다.
-- 화면 오른쪽에 넘치면 자동으로 오른쪽 정렬(`data-align="end"`)이 된다.
-- 단추 아래 공간이 메뉴 높이보다 모자라고 위 공간이 더 크면 위로 열린다(`data-side="top"`, 단추 위 4px). 화면 아래쪽 단추의 마지막 항목(「신고」 등)이 잘리지 않는다.
-- 위아래 어느 쪽도 모자라면 넓은 쪽에 열고 그 공간만큼 높이를 묶어(`data-fit`, `--_menu-max-h`) 메뉴 안에서 스크롤한다. 화면 끝에서 8px는 비운다.
+- 메뉴는 최상위 층에 떠 표·스크롤 상자에 잘리지 않고, CSS anchor positioning으로 트리거에 붙어 스크롤을 따라간다. 아래·오른쪽 자리가 모자라면 CSS가 위·끝 맞춤으로 뒤집는다. 처음부터 끝에 맞추려면 `ui-menu--end`.
 - 명령형: `Armatura.menu.open(트리거)`, `Armatura.menu.close(트리거)`.
 
 ## 움직임

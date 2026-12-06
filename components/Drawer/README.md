@@ -10,8 +10,8 @@
 ```html
 <button class="ui-btn" data-ui-open="dr1">설정 열기</button>
 
-<div class="ui-overlay ui-overlay--drawer" id="dr1" data-ui="drawer" hidden>
-  <section class="ui-drawer" aria-labelledby="dr1-t">
+<dialog class="ui-overlay ui-overlay--drawer" id="dr1" data-ui="drawer" aria-labelledby="dr1-t">
+  <section class="ui-drawer">
     <div class="ui-drawer__head">
       <h2 class="ui-drawer__title" id="dr1-t">프로젝트 설정</h2>
       <button class="ui-drawer__close" data-ui-close aria-label="닫기"><svg …/></button>
@@ -19,7 +19,7 @@
     <div class="ui-drawer__body">…</div>
     <div class="ui-drawer__foot">…</div>
   </section>
-</div>
+</dialog>
 ```
 
 - 변형: `ui-drawer--left`, `ui-drawer--bottom`. 폭은 `--_w`(기본 480px)로 바꾼다. 480px 이하에서는 전체 폭이다.
@@ -31,10 +31,11 @@
 ## 행동
 
 - 여는 단추 `data-ui-open="id"`, 닫는 단추 `data-ui-close`. 막을 누르거나 Esc를 눌러도 닫힌다.
-- 열리면 `data-autofocus`(또는 `autofocus`)가 달린 요소로 포커스가 간다. 없으면 패널(`ui-drawer`, `tabindex="-1"`) 자체가 포커스를 받고(`preventScroll`, 패널에는 윤곽을 그리지 않는다), 본문(`__body`)은 늘 맨 위(`scrollTop = 0`)에서 시작한다. 본문 아래쪽 조작부로 포커스를 보내 본문이 스크롤된 채 열리거나 그 단추에 포커스 윤곽이 남지 않게 하기 위해서다. Tab 한 번이면 머리의 닫기 단추부터 차례로 간다. 포커스는 안에서만 돌고, 닫히면 연 요소로 돌아온다. `role="dialog" aria-modal="true"`는 스크립트가 단다.
+- 막은 `<dialog>`이고 `showModal()`로 열린다. 이름(`aria-labelledby`·`aria-label`)은 `<dialog>`에 단다. 뒤 문서는 브라우저가 비활성으로 만들고, 닫히면 연 요소로 포커스가 돌아온다.
+- 열리면 `data-autofocus`(또는 `autofocus`)가 달린 요소로 포커스가 간다. 없으면 패널(`ui-drawer`, `tabindex="-1"`) 자체가 포커스를 받고(`preventScroll`, 패널에는 윤곽을 그리지 않는다), 본문(`__body`)은 늘 맨 위(`scrollTop = 0`)에서 시작한다. 본문 아래쪽 조작부로 포커스를 보내 본문이 스크롤된 채 열리거나 그 단추에 포커스 윤곽이 남지 않게 하기 위해서다. Tab 한 번이면 머리의 닫기 단추부터 차례로 간다.
 - 열자마자 입력을 받아야 하는 서랍(편집 폼)은 첫 입력 칸에 `data-autofocus`를 단다.
-- 열린 동안 뒤 화면 스크롤이 막힌다.
-- 서랍 위에 서랍은 최대 2단이다. 아래 단은 흐려지고 눌리지 않으며, 위 단이 닫히면 돌아온다.
+- 열린 동안 뒤 화면 스크롤이 막힌다(CSS `html:has(dialog:modal)`).
+- 서랍 위에 서랍은 최대 3단이다. 아래 단은 흐려지고 브라우저가 비활성으로 두며, 위 단이 닫히면 돌아온다.
 - 명령형: `Armatura.drawer.open(id)`, `Armatura.drawer.close(id)`.
 
 ## 움직임
@@ -49,10 +50,13 @@
 ## 해야 할 것
 
 - 저장은 발 오른쪽 맨 끝의 주 단추로 둔다.
-- 서랍 위에 서랍을 열 단추는 아래 서랍 안에 둔다.
+- 서랍 위에 서랍을 열 단추는 아래 서랍 안에 둔다. 상세에서 관련 항목(연결된 결정·근거)을 따라갈 때 쓴다.
+- 쌓이면 아래 단은 위에 쌓인 단 수만큼 24px씩 왼쪽으로 밀려 가장자리가 보이고 흐려진다. 막은 한 번만 깔린다.
+- 둘째 단부터 머리 왼쪽에 「← 아래 단 제목」(`ui-drawer__back`)이 저절로 생긴다. 누르거나 Esc를 누르면 맨 위 단만 닫히고, 포커스는 그 단을 연 요소로 돌아간다.
 
 ## 하지 말 것
 
-- 3단 이상 쌓지 않는다.
+- 4단 이상 쌓지 않는다.
+- 머리 높이를 바꾸지 않는다. 서랍 머리는 상단 막대와 같은 56px라 화면의 가로선이 이어진다.
 - 한 화면에서 끝나는 짧은 확인을 서랍에 담지 않는다.
 - 서랍 위에 `Dialog`를 겹치지 않는다.

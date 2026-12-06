@@ -57,3 +57,30 @@ body.ui-root { margin: 0; }
 @media (hover: none) and (pointer: coarse) {
   .ui-root :is(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea) { font-size: max(16px, 1em); }
 }
+
+/* 모달 층 — <dialog> 를 화면 전체를 덮는 막으로 쓴다. 브라우저 기본 상자 모양을 걷어 내고, 막 색은 각 컴포넌트가 칠한다 */
+:where(dialog.ui-overlay, dialog.ui-bottom-sheet, dialog.ui-command-palette, dialog.ui-mobile-menu) {
+  width: auto; height: auto; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: visible; background: transparent; color: inherit;
+}
+dialog:is(.ui-overlay, .ui-bottom-sheet, .ui-command-palette, .ui-mobile-menu):not([open]) { display: none; }
+dialog:is(.ui-overlay, .ui-bottom-sheet, .ui-command-palette, .ui-mobile-menu)::backdrop { background: transparent; }
+/* 모달이 열린 동안 뒤 문서는 스크롤되지 않는다 */
+html:has(dialog:modal:is(.ui-overlay, .ui-bottom-sheet, .ui-command-palette, .ui-mobile-menu)) { overflow: hidden; }
+
+/* 떠 있는 층 — [popover] 로 최상위 층에 뜨고, 기준 요소(position-anchor)의 아래·시작 끝에 맞춰 붙는다.
+   아래에 자리가 없으면 위로, 끝이 잘리면 반대쪽으로 뒤집힌다. 컴포넌트는 --_gap(기준 요소와의 틈)과 position-area 로 바꾼다.
+   움직임: 열림 duration-fast·scale-medium 에서, 닫힘 duration-quick·scale-tiny 로. 닫힐 때도 display 가 끝까지 남아 움직임이 보인다 */
+:is(.ui-popover, .ui-menu, .ui-listbox, .ui-hover-card, .ui-overflow__panel)[popover] {
+  position: fixed; inset: auto; margin: 0; color: inherit;
+  position-area: block-end span-inline-end; margin-block: var(--_gap, var(--space-4));
+  position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  animation: none; opacity: 1; scale: 1;
+  transition: opacity var(--duration-quick) var(--ease-smooth-out), scale var(--duration-quick) var(--ease-smooth-out),
+    display var(--duration-quick) allow-discrete, overlay var(--duration-quick) allow-discrete;
+}
+:is(.ui-popover, .ui-menu, .ui-listbox, .ui-hover-card, .ui-overflow__panel):popover-open { transition-duration: var(--duration-fast); }
+/* 컴포넌트의 display(grid·block)가 브라우저 기본의 닫힌 popover 숨김을 덮지 않게 다시 적는다 */
+:is(.ui-popover, .ui-menu, .ui-listbox, .ui-hover-card, .ui-overflow__panel)[popover]:not(:popover-open) { display: none; opacity: 0; scale: var(--scale-tiny); }
+@starting-style {
+  :is(.ui-popover, .ui-menu, .ui-listbox, .ui-hover-card, .ui-overflow__panel):popover-open { opacity: 0; scale: var(--scale-medium); }
+}

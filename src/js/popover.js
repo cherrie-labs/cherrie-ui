@@ -1,77 +1,49 @@
 /* Popover — 단추 옆에 뜨는 작은 상자.
-   트리거: <button data-ui="popover" aria-controls="상자id">. 상자는 role="dialog". */
+   트리거: <button data-ui="popover" aria-controls="상자id">. 상자: <div class="ui-popover" id="상자id" popover>, role="dialog".
+   열고 닫기·바깥 누르기·Esc 는 popover 속성(popovertarget)이 하고, 자리는 CSS anchor positioning 이 잡는다. */
 (() => {
   const inst = new WeakMap();
 
   function setup(trigger) {
     const pop = Armatura.byId(trigger.getAttribute("aria-controls"));
     if (!pop) return null;
-    let isOpen = false;
+    Armatura.float.to(pop, trigger);
+    trigger.setAttribute("popovertarget", pop.id);
     trigger.setAttribute("aria-expanded", "false");
     trigger.setAttribute("aria-haspopup", "dialog");
     pop.setAttribute("role", "dialog");
     if (!pop.hasAttribute("tabindex")) pop.tabIndex = -1;
-    if (!pop.hasAttribute("hidden")) pop.hidden = true;
-
-    function onDocPointer(e) {
-      if (pop.contains(e.target) || trigger.contains(e.target)) return;
-      close(false);
-    }
-    function onKey(e) {
-      if (e.key === "Escape") { e.stopPropagation(); close(true); }
-    }
-
-    /* 트리거 끝에 맞춘 상자가 좁은 화면에서 왼쪽(또는 오른쪽) 밖으로 나가면, 화면 가장자리에서 space-16 안쪽으로 옮긴다 */
-    function keepInView() {
-      pop.style.translate = "";
-      /* 들어오는 움직임(scale)에 흔들리지 않게 배치 상자 기준으로 잰다 */
-      const base = pop.offsetParent ? pop.offsetParent.getBoundingClientRect() : { left: 0 };
-      const left = base.left + pop.offsetLeft, r = { left, right: left + pop.offsetWidth };
-      const m = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--space-16")) || 16;
-      const vw = document.documentElement.clientWidth;
-      const dx = r.left < m ? m - r.left : (r.right > vw - m ? vw - m - r.right : 0);
-      if (dx) pop.style.translate = `${Math.round(dx)}px 0`;
-    }
+    let byKeyboard = false;
 
     /* 키보드로 열면 첫 조작 요소로, 포인터·스크립트로 열면 상자 자체로 초점을 옮긴다.
        상자에 초점이 있으면 윤곽이 없고, Tab 한 번에 첫 요소로 간다. 포인터로 연 목록의 첫 행에 링이 서지 않는다 */
-    function open(fromKeyboard = false) {
-      if (isOpen) return;
-      isOpen = true;
-      pop.removeAttribute("data-state");
-      pop.hidden = false;
-      trigger.setAttribute("aria-expanded", "true");
-      keepInView();
-      document.addEventListener("pointerdown", onDocPointer, true);
-      pop.addEventListener("keydown", onKey);
-      trigger.addEventListener("keydown", onKey);
-      const first = fromKeyboard ? pop.querySelector(Armatura.focus.selector) : null;
-      (first || pop).focus();
+    function onToggle(e) {
+      const open = e.newState === "open";
+      trigger.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) {
+        const first = byKeyboard ? pop.querySelector(Armatura.focus.selector) : null;
+        (first || pop).focus();
+      } else if (!document.activeElement || document.activeElement === document.body || pop.contains(document.activeElement)) {
+        trigger.focus();
+      }
+      byKeyboard = false;
     }
-
-    function close(returnFocus) {
-      if (!isOpen) return;
-      isOpen = false;
-      trigger.setAttribute("aria-expanded", "false");
-      document.removeEventListener("pointerdown", onDocPointer, true);
-      pop.removeEventListener("keydown", onKey);
-      trigger.removeEventListener("keydown", onKey);
-      Armatura.motion.leave(pop, () => { if (!isOpen) pop.hidden = true; });
-      if (returnFocus) trigger.focus();
-    }
-
-    /* Enter·Space 로 누른 단추의 click 은 detail 이 0 이다 */
-    function onClick(e) { isOpen ? close(true) : open(e.detail === 0); }
+    /* Enter·Space 로 누른 단추의 click 은 detail 이 0 이다. toggle 은 click 뒤에 오므로 여기서 적어 둔다 */
+    function onTriggerClick(e) { byKeyboard = e.detail === 0; }
     function onInnerClose(e) {
-      if (e.target.closest && e.target.closest("[data-ui-close]")) close(true);
+      if (e.target.closest && e.target.closest("[data-ui-close]")) Armatura.float.hide(pop);
     }
-    trigger.addEventListener("click", onClick);
+    trigger.addEventListener("click", onTriggerClick);
+    pop.addEventListener("toggle", onToggle);
     pop.addEventListener("click", onInnerClose);
 
-    inst.set(trigger, { open() { open(false); }, close() { close(true); } });
+    inst.set(trigger, {
+      open() { byKeyboard = false; Armatura.float.show(pop); },
+      close() { Armatura.float.hide(pop); }
+    });
     return function cleanup() {
-      document.removeEventListener("pointerdown", onDocPointer, true);
-      trigger.removeEventListener("click", onClick);
+      trigger.removeEventListener("click", onTriggerClick);
+      pop.removeEventListener("toggle", onToggle);
       pop.removeEventListener("click", onInnerClose);
       inst.delete(trigger);
     };

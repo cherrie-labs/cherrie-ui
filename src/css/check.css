@@ -1,5 +1,5 @@
 /* Checkbox · Radio */
-.ui-check, .ui-radio { display: inline-flex; align-items: flex-start; gap: var(--space-8); cursor: pointer; font: 400 15px/24px var(--font-sans); color: var(--text); }
+.ui-check, .ui-radio { display: inline-flex; align-items: flex-start; gap: var(--space-8); cursor: pointer; font: 400 var(--type-title-size)/var(--type-title-line) var(--font-sans); color: var(--text); }
 .ui-check input, .ui-radio input, .ui-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
 .ui-check__box, .ui-radio__dot {
   flex: none; width: 18px; height: 18px; margin-top: 3px;
@@ -34,6 +34,6 @@
 .ui-form-layout > .ui-check + .ui-field__error { --_gap: var(--space-24); }
 :is(.ui-form-layout__group, .ui-stack--16) > .ui-check + .ui-field__error { --_gap: var(--space-16); }
 .ui-choice-group > .ui-check + .ui-field__error { --_gap: var(--space-8); }
-.ui-check__desc { font: 400 13px/20px var(--font-sans); color: var(--text-3); }
+.ui-check__desc { font: var(--type-body-sm); color: var(--text-3); }
 .ui-choice-group { border: 0; margin: 0; padding: 0; display: grid; gap: var(--space-8); min-width: 0; }
-.ui-choice-group > legend { padding: 0; margin-bottom: var(--space-8); font: 500 14px/20px var(--font-sans); color: var(--text); }
+.ui-choice-group > legend { padding: 0; margin-bottom: var(--space-8); font: var(--type-label); color: var(--text); }

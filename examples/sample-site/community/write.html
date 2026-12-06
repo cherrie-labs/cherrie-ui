@@ -25,8 +25,8 @@
 <footer class="app-footer" data-shell="foot"></footer>
 
 <!-- 나가기 전 확인 -->
-<div class="ui-overlay ui-overlay--sheet" id="dlg-leave" data-ui="dialog" hidden>
-  <div class="ui-dialog" role="dialog" aria-modal="true" aria-labelledby="dlg-leave-title" aria-describedby="dlg-leave-desc">
+<dialog class="ui-overlay ui-overlay--sheet" id="dlg-leave" data-ui="dialog" aria-labelledby="dlg-leave-title" aria-describedby="dlg-leave-desc">
+  <div class="ui-dialog">
     <div class="ui-dialog__head">
       <h2 class="ui-dialog__title" id="dlg-leave-title">쓰던 글을 두고 나갈까요?</h2>
       <button type="button" class="ui-dialog__close" aria-label="닫기" data-ui-close><i class="ui-icon" data-icon="x"></i></button>
@@ -38,7 +38,7 @@
       <button type="button" class="ui-btn ui-btn--primary" id="leave-save">임시 저장하고 나가기</button>
     </div>
   </div>
-</div>
+</dialog>
 
 <script src="../shared/sample-link.js"></script>
 <script src="assets/shell.js"></script>

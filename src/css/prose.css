@@ -1,6 +1,6 @@
 /* Prose — 마크다운이 바뀐 HTML 을 시스템 글꼴·간격으로 읽는 글 */
 .ui-prose {
-  max-width: var(--prose-max); color: var(--text); font: 400 16px/26px var(--font-sans);
+  max-width: var(--prose-max); color: var(--text); font: var(--type-body-lg);
   word-break: keep-all; overflow-wrap: break-word;
 }
 .ui-prose :where(p, ul, ol, pre, blockquote, figure, table, h1, h2, h3, h4) { margin: 0; }
@@ -10,10 +10,10 @@
 .ui-prose > :is(h1, h2, h3, h4) + * { margin-top: var(--space-12); }
 
 .ui-prose :is(h1, h2, h3, h4) { position: relative; margin-bottom: 0; color: var(--text); font-family: var(--font-display); text-wrap: balance; scroll-margin-top: var(--space-24); }
-.ui-prose h1 { font: 600 26px/32px var(--font-display); letter-spacing: -0.02em; }
-.ui-prose h2 { font: 600 20px/28px var(--font-display); letter-spacing: -0.02em; }
-.ui-prose h3 { font: 600 16px/24px var(--font-display); letter-spacing: -0.01em; }
-.ui-prose h4 { font: 600 15px/24px var(--font-sans); }
+.ui-prose h1 { font: var(--type-heading-1); letter-spacing: -0.02em; }
+.ui-prose h2 { font: var(--type-heading-2); letter-spacing: -0.02em; }
+.ui-prose h3 { font: var(--type-heading-3); letter-spacing: -0.01em; }
+.ui-prose h4 { font: var(--type-title); }
 .ui-prose strong { font-weight: 600; }
 
 /* 제목 앵커 — 가리키면 # 이 나온다 */
@@ -63,22 +63,22 @@
 .ui-prose hr { height: 0; border: 0; border-top: 1px solid var(--border); margin-block: var(--space-24); }
 
 /* 코드 — 인라인은 ui-code 모양, 블록은 CodeBlock 모양(감싸지 않은 pre 도 같은 얼굴) */
-.ui-prose :not(pre) > code { padding: 1px var(--space-4); border-radius: var(--radius-xs); background: var(--code-bg); color: var(--code-text); font: 400 12.5px/18px var(--font-mono); overflow-wrap: break-word; }
+.ui-prose :not(pre) > code { padding: 1px var(--space-4); border-radius: var(--radius-xs); background: var(--code-bg); color: var(--code-text); font: var(--type-code); overflow-wrap: break-word; }
 .ui-prose pre:not(.ui-code-block *, .ui-mermaid *) {
   margin-block: 0; padding: var(--space-12) var(--space-16); overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-lg);
-  background: var(--code-bg); color: var(--code-text); font: 400 12.5px/20px var(--font-mono); tab-size: 2;
+  background: var(--code-bg); color: var(--code-text); font: var(--type-code); tab-size: 2;
 }
 .ui-prose pre:not(.ui-code-block *, .ui-mermaid *) code { font: inherit; background: transparent; padding: 0; }
 .ui-prose kbd {
   display: inline-block; min-width: 20px; padding: 0 var(--space-6); border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: var(--radius-xs);
-  background: var(--surface); color: var(--text); font: 500 12px/18px var(--font-mono); text-align: center;
+  background: var(--surface); color: var(--text); font: 500 var(--type-code-size)/var(--type-code-line) var(--font-mono); text-align: center;
 }
 .ui-prose mark { padding: 0 var(--space-2); border-radius: var(--radius-xs); background: var(--warning-soft); color: var(--text); }
 
 /* 표 — Table 클래스 없이도 같은 모양 */
 .ui-prose__scroll { max-width: 100%; overflow-x: auto; border-radius: var(--radius-lg); }
-.ui-prose table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); font: 400 13px/20px var(--font-sans); color: var(--text-2); }
-.ui-prose th { padding: var(--space-8) var(--space-16); text-align: left; white-space: nowrap; background: var(--bg-subtle); border-bottom: 1px solid var(--border); font: 600 12px/16px var(--font-sans); color: var(--text-3); }
+.ui-prose table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); font: var(--type-body-sm); color: var(--text-2); }
+.ui-prose th { padding: var(--space-8) var(--space-16); text-align: left; white-space: nowrap; background: var(--bg-subtle); border-bottom: 1px solid var(--border); font: 600 var(--type-caption-size)/var(--type-caption-line) var(--font-sans); color: var(--text-3); }
 .ui-prose td { padding: var(--space-12) var(--space-16); border-bottom: 1px solid var(--border); vertical-align: top; }
 .ui-prose tr:last-child > td { border-bottom: 0; }
 .ui-prose :is(th, td)[align="right"] { text-align: right; }
@@ -89,11 +89,11 @@
 /* 그림 */
 .ui-prose img { display: block; max-width: 100%; height: auto; border-radius: var(--radius-lg); }
 /* 간격은 위의 흐름 규칙(> * + *)이 준다. 여기서 margin 을 0 으로 두면 그 간격이 지워진다 */
-.ui-prose figure:not(.ui-code-block, .ui-mermaid, .ui-blockquote) > figcaption { margin-top: var(--space-8); font: 500 12px/16px var(--font-sans); color: var(--text-3); }
+.ui-prose figure:not(.ui-code-block, .ui-mermaid, .ui-blockquote) > figcaption { margin-top: var(--space-8); font: var(--type-caption); color: var(--text-3); }
 
 /* 접는 상자 */
 .ui-prose details { border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
-.ui-prose summary { padding: var(--space-12) var(--space-16); cursor: pointer; font: 500 14px/20px var(--font-sans); color: var(--text); border-radius: var(--radius-lg); }
+.ui-prose summary { padding: var(--space-12) var(--space-16); cursor: pointer; font: var(--type-label); color: var(--text); border-radius: var(--radius-lg); }
 .ui-prose summary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .ui-prose details[open] > summary { border-bottom: 1px solid var(--border); border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
 .ui-prose details > :not(summary) { margin-inline: var(--space-16); }
@@ -103,19 +103,19 @@
 /* 각주 */
 .ui-prose sup { font-size: 0.75em; line-height: 0; }
 .ui-prose sup > a { text-decoration: none; padding: 0 1px; }
-.ui-prose .footnotes, .ui-prose section[data-footnotes] { padding-top: var(--space-12); border-top: 1px solid var(--border); font: 400 13px/20px var(--font-sans); color: var(--text-2); }
+.ui-prose .footnotes, .ui-prose section[data-footnotes] { padding-top: var(--space-12); border-top: 1px solid var(--border); font: var(--type-body-sm); color: var(--text-2); }
 .ui-prose .footnotes ol, .ui-prose section[data-footnotes] ol { padding-left: var(--space-20); }
 .ui-prose .footnotes li:target, .ui-prose section[data-footnotes] li:target { background: var(--warning-soft); border-radius: var(--radius-xs); }
 
 /* 정화 거부 — 원문을 글자로 보인다 */
-.ui-prose--raw { white-space: pre-wrap; font: 400 12.5px/20px var(--font-mono); color: var(--text-2); }
+.ui-prose--raw { white-space: pre-wrap; font: var(--type-code); color: var(--text-2); }
 
 /* 작은 크기 — 서랍·패널·카드 안의 글. 제목이 그 서랍·절의 제목(16px 이하)보다 커지지 않는다 */
-.ui-prose--sm { font: 400 14px/22px var(--font-sans); }
+.ui-prose--sm { font: var(--type-body); }
 .ui-prose--sm > * + * { margin-top: var(--space-12); }
 .ui-prose--sm > :is(h1, h2, h3, h4) { margin-top: var(--space-24); }
 .ui-prose--sm > :is(h1, h2, h3, h4) + * { margin-top: var(--space-8); }
-.ui-prose--sm :is(h1, h2) { font: 600 15px/24px var(--font-display); letter-spacing: -0.01em; }
-.ui-prose--sm :is(h3, h4) { font: 600 14px/20px var(--font-sans); letter-spacing: 0; }
-.ui-prose--sm :not(pre) > code, .ui-prose--sm pre:not(.ui-code-block *, .ui-mermaid *) { font-size: 12px; }
-.ui-prose--sm table { font-size: 12.5px; }
+.ui-prose--sm :is(h1, h2) { font: 600 var(--type-title-size)/var(--type-title-line) var(--font-display); letter-spacing: -0.01em; }
+.ui-prose--sm :is(h3, h4) { font: 600 var(--type-label-size)/var(--type-label-line) var(--font-sans); letter-spacing: 0; }
+.ui-prose--sm :not(pre) > code, .ui-prose--sm pre:not(.ui-code-block *, .ui-mermaid *) { font-size: var(--type-caption-size); }
+.ui-prose--sm table { font-size: var(--type-caption-size); }

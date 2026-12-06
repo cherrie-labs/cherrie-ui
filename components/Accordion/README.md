@@ -8,39 +8,37 @@
 ## 마크업
 
 ```html
-<div class="ui-accordion" data-ui="accordion" data-single>
-  <div class="ui-accordion__item">
-    <h3 class="ui-accordion__heading">
-      <button class="ui-accordion__trigger" id="a1-t" aria-expanded="false" aria-controls="a1-p">
-        <span class="ui-accordion__title">요금은 언제 청구되나요?</span>
-        <svg class="ui-accordion__icon" …/>
-      </button>
-    </h3>
-    <div class="ui-accordion__panel" id="a1-p" aria-labelledby="a1-t">
-      <div class="ui-accordion__inner"><div class="ui-accordion__content">…</div></div>
-    </div>
-  </div>
+<div class="ui-accordion">
+  <details class="ui-accordion__item" name="faq" open>
+    <summary class="ui-accordion__trigger">
+      <span class="ui-accordion__title">요금은 언제 청구되나요?</span>
+      <svg class="ui-accordion__icon" …/>
+    </summary>
+    <div class="ui-accordion__inner"><div class="ui-accordion__content">…</div></div>
+  </details>
 </div>
 ```
 
-- 갈매기 아이콘은 `ui-accordion__icon`. 펼쳐진 절은 처음부터 `aria-expanded="true"`로 둔다.
-- `data-single`이 있으면 하나만 열린다. 없으면 여럿이 열린다.
+- 절 하나가 `<details>`, 머리가 `<summary>`다. 갈매기 아이콘은 `ui-accordion__icon`. 펼쳐 둘 절에는 `open`을 단다.
+- 하나만 열리게 하려면 같은 묶음의 `<details>`에 같은 `name`을 준다. `name`이 없으면 여럿이 열린다.
+- `<summary>`는 단추 역할이라 안의 제목 태그가 낭독기에서 제목으로 읽히지 않을 수 있다. 머리는 `__title` 글자로 쓴다.
 - 머리 글자와 펼친 내용은 절 제목·표 같은 바깥 요소와 같은 왼쪽 선에서 시작한다. 누름 면(초점 테두리 자리)만 좌우로 4px 바깥에 나온다. hover 때 바탕을 칠하지 않는다. 구분선 사이에 둥근 면이 떠 보이기 때문이다. 대신 제목에 밑줄이 생기고 아이콘이 글자색으로 진해진다.
 
 ## 행동
 
-- 머리 단추를 누르거나 Enter·Space를 누르면 토글된다. 상태는 `aria-expanded`에만 있고 CSS가 이를 읽는다.
-- 닫힌 내용은 `visibility`로 감춰 Tab과 낭독기가 지나치지 않는다.
-- 명령형: `Armatura.accordion.toggle(머리 단추, 강제값)`.
+- 스크립트가 필요 없다. 누르기·Enter·Space로 열고 닫기, 같은 `name` 끼리 하나만 열기는 브라우저가 한다.
+- 닫힌 내용은 브라우저가 감춰 Tab과 낭독기가 지나치지 않는다. 페이지 찾기(⌘F)로 닫힌 절의 글자를 찾으면 그 절이 열린다.
+- 상태는 `open` 속성이고 CSS가 `[open]`을 읽는다. 바뀔 때 `<details>`에서 `toggle` 이벤트가 난다.
+- 명령형: `Armatura.accordion.toggle(details 또는 그 안 요소, 강제값)`. `details.open = true`로 직접 바꿔도 된다.
 
 ## 움직임
 
-- 높이는 `grid-template-rows: 0fr → 1fr`로 `duration-fast`, `ease-smooth-out`. 높이를 직접 움직이지 않는다.
+- 높이는 내용 칸(`::details-content`)의 `grid-template-rows: 0fr → 1fr`로 `duration-fast`, `ease-smooth-out`. 높이를 직접 움직이지 않는다.
 - 갈매기는 같은 길이로 180도 돈다. 내용은 투명도로 나타난다.
 
 ## 소비자가 주는 것
 
-- 절 제목, 내용, 처음에 펼칠 절. `id`와 `aria-controls`가 짝이 맞아야 한다.
+- 절 제목, 내용, 처음에 펼칠 절(`open`), 하나만 열 묶음의 `name`.
 
 ## 해야 할 것
 

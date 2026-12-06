@@ -32,8 +32,8 @@
 
 - 바탕은 `bg-subtle`, 오른쪽에 `border`. 폭은 240px이다.
 - 선택된 항목은 `aria-current="page"`다. `accent-soft` 바탕에 `accent-text` 글자, hover는 `surface-hover`다.
-- 숫자는 `ui-badge--count`(알림처럼 눈에 띄어야 할 때)나 `ui-sidebar__count`(고정폭 숫자, 조용한 건수)로 쓴다.
-- 서비스 이름 자리는 글자만 둔다. 로고는 제품이 넣는다.
+- 숫자는 `ui-badge--count`(알림처럼 눈에 띄어야 할 때)나 `ui-sidebar__count`(고정폭 숫자, 조용한 건수)로 쓴다. 막힘·실패처럼 봐야 할 건수만 `ui-sidebar__count--danger`(`danger-text`)로 칠한다.
+- 서비스 이름 자리는 글자만 둔다. 로고는 제품이 넣는다. 넣을 때는 `ui-sidebar__brand` 안의 글자 앞에 `<img class="ui-sidebar__logo" alt="">`(28px)를 둔다.
 - 라벨(`ui-sidebar__label`)과 하위 링크(`ui-sidebar__sublink`)는 길면 말줄임(…)이다. 옆 개수(`ui-sidebar__count`·`ui-badge--count`)는 줄지 않는다. 하위 링크에 글자만 두면 블록으로, 라벨·개수를 함께 두면 가로 배치로 그려진다.
 
 ## 행동

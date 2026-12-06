@@ -1,7 +1,7 @@
 /* ContextMenu — 우클릭·메뉴 키·Shift+F10·터치 길게 누르기(500ms)로 포인터 자리에 여는 메뉴.
    영역: <div data-ui="context-menu" data-context-menu="메뉴id">. 영역 안 어디서든 열리고, 어느 요소에서 열었는지는
    가장 가까운 [data-context-target] (없으면 눌린 요소)가 ui-context-menu:select 의 detail.target 으로 간다.
-   메뉴: <div class="ui-menu ui-context-menu" id="…" role="menu" hidden> 안에 Menu 의 항목을 쓴다.
+   메뉴: <div class="ui-menu ui-context-menu" id="…" role="menu" popover="manual"> 안에 Menu 의 항목을 쓴다. 최상위 층에 떠 잘리지 않는다.
    하위 메뉴: <div class="ui-context-menu__sub"><button class="ui-menu__item" role="menuitem" aria-haspopup="menu" aria-controls="sub">…</button><div class="ui-menu ui-context-menu__submenu" id="sub" role="menu" hidden>…</div></div> */
 (() => {
   const ITEM = '[role="menuitem"],[role="menuitemcheckbox"],[role="menuitemradio"]';
@@ -20,7 +20,8 @@
     let openSub = null; // { item, sub }
 
     menu.setAttribute("role", "menu");
-    menu.hidden = true;
+    menu.setAttribute("popover", "manual"); // 자리는 포인터 좌표라 anchor 없이 쓴다. 닫기는 아래에서 직접 한다
+    menu.removeAttribute("hidden");
     if (!menu.hasAttribute("tabindex")) menu.tabIndex = -1;
     Array.prototype.forEach.call(menu.querySelectorAll(ITEM), it => { it.tabIndex = -1; });
     Array.prototype.forEach.call(menu.querySelectorAll('[role="menuitem"][aria-haspopup="menu"]'), it => {
@@ -137,8 +138,7 @@
       const wasOpen = isOpen;
       if (!wasOpen) returnTo = document.activeElement;
       isOpen = true; current = api;
-      menu.removeAttribute("data-state");
-      menu.hidden = false;
+      Armatura.float.show(menu);
       if (wasOpen) hideSub(false);
       place(x, y);
       openedAt = Date.now();
@@ -160,7 +160,7 @@
       window.removeEventListener("resize", onWinChange);
       window.removeEventListener("scroll", onWinChange, true);
       window.removeEventListener("blur", onWinChange);
-      Armatura.motion.leave(menu, () => { if (!isOpen) menu.hidden = true; });
+      Armatura.float.hide(menu);
       if (returnFocus && returnTo && returnTo.focus && document.contains(returnTo)) returnTo.focus({ preventScroll: true });
     }
 

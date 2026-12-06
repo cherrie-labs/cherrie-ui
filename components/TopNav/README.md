@@ -16,7 +16,7 @@
       <a class="ui-top-nav__link" href="/" aria-current="page">홈</a>
       <div class="ui-menu-anchor">
         <button class="ui-top-nav__link" data-ui="menu" aria-controls="m1">제품 <i class="ui-icon" data-icon="caret-down"></i></button>
-        <div class="ui-menu" id="m1" hidden>…</div>
+        <div class="ui-menu" id="m1" popover>…</div>
       </div>
     </nav>
     <div class="ui-top-nav__actions">…아이콘 단추·알림·아바타 메뉴…</div>

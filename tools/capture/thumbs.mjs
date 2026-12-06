@@ -53,7 +53,10 @@ async function load(page, html, theme, name) {
 async function contentBox(page) {
   return page.evaluate(() => {
     const vis = (el) => { const s = getComputedStyle(el); const r = el.getBoundingClientRect(); return s.display !== 'none' && s.visibility !== 'hidden' && r.width > 4 && r.height > 4; };
-    const overlay = [...document.querySelectorAll('.ui-dialog, .ui-drawer, .ui-bottom-sheet__sheet, .ui-menu, .ui-popover, .ui-command-palette__dialog, .ui-toast, .ui-listbox, .ui-calendar')].find((el) => vis(el) && !el.closest('[hidden]'));
+    // 열린 층: <dialog open> 안의 패널, 떠 있는 층(:popover-open), 토스트. 닫힌 dialog·popover 는 display:none 이라 vis() 가 거른다
+    const SEL = '.ui-dialog, .ui-drawer, .ui-bottom-sheet__panel, .ui-command-palette__panel, .ui-mobile-menu__panel, .ui-menu, .ui-popover, .ui-hover-card, .ui-toast, .ui-listbox, .ui-calendar';
+    const shown = (el) => { const host = el.closest('dialog, [popover]'); return !host || host.matches('dialog[open], :popover-open'); };
+    const overlay = [...document.querySelectorAll(SEL)].find((el) => vis(el) && shown(el) && !el.closest('[hidden]'));
     const rectOf = (els) => {
       let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
       for (const el of els) { const r = el.getBoundingClientRect(); x0 = Math.min(x0, r.left); y0 = Math.min(y0, r.top); x1 = Math.max(x1, r.right); y1 = Math.max(y1, r.bottom); }

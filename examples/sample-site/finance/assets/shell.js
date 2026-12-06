@@ -24,11 +24,11 @@
   document.querySelector('[data-shell="top"]').innerHTML =
     `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-app-shell__menu" data-ui-open="nav" aria-label="메뉴 열기" aria-haspopup="dialog"><i class="ui-icon" data-icon="list"></i></button><h1 class="ui-app-shell__title">${title}</h1><div class="ui-app-shell__spacer"></div><div class="ui-app-shell__actions">${SampleLink.top()}<span data-shell="members"></span></div>`;
 
-  const drawer = document.createElement("div");
+  const drawer = document.createElement("dialog");
   drawer.className = "ui-overlay ui-overlay--drawer ui-app-shell__drawer";
   drawer.id = "nav";
   drawer.setAttribute("data-ui", "drawer");
-  drawer.hidden = true;
-  drawer.innerHTML = `<section class="ui-drawer ui-drawer--left" aria-label="주 메뉴"><div class="ui-drawer__head"><h2 class="ui-drawer__title">살림</h2><button type="button" class="ui-drawer__close" data-ui-close aria-label="메뉴 닫기"><i class="ui-icon" data-icon="x"></i></button></div><div class="ui-drawer__body"><nav class="ui-sidebar" data-ui="sidebar" aria-label="주 메뉴">${list()}${SampleLink.sidebarGroup()}</nav></div></section>`;
+  drawer.setAttribute("aria-label", "주 메뉴");
+  drawer.innerHTML = `<section class="ui-drawer ui-drawer--left"><div class="ui-drawer__head"><h2 class="ui-drawer__title">살림</h2><button type="button" class="ui-drawer__close" data-ui-close aria-label="메뉴 닫기"><i class="ui-icon" data-icon="x"></i></button></div><div class="ui-drawer__body"><nav class="ui-sidebar" data-ui="sidebar" aria-label="주 메뉴">${list()}${SampleLink.sidebarGroup()}</nav></div></section>`;
   shell.appendChild(drawer);
 })();

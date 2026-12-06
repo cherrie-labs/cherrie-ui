@@ -1,24 +1,27 @@
-/* OverflowList — 원본 항목을 유지한 채 한 줄과 펼친 상자 사이로 옮긴다. */
+/* OverflowList — 원본 항목을 유지한 채 한 줄과 펼친 상자 사이로 옮긴다.
+   펼친 상자는 +N 단추의 popover(popovertarget)다. 바깥 누르기·Esc 로 닫히는 것과 자리 잡기는 브라우저가 한다. */
 (() => {
   const states = new WeakMap();
   let sequence = 0;
   Armatura.register("overflow-list", root => {
     const track = root.querySelector(".ui-overflow__track"), more = root.querySelector(".ui-overflow__more"), panel = root.querySelector(".ui-overflow__panel"), list = root.querySelector(".ui-overflow__panel-list");
     if (!track || !more || !panel || !list) return;
-    let items = [].slice.call(track.querySelectorAll(".ui-overflow__item")), version = 0, frame;
+    let items = [].slice.call(track.querySelectorAll(".ui-overflow__item")), frame;
     if (!panel.id) panel.id = `ui-overflow-panel-${++sequence}`;
     more.setAttribute("aria-controls", panel.id); more.setAttribute("aria-expanded", "false"); more.setAttribute("aria-haspopup", "dialog");
-    panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", "나머지 항목"); panel.tabIndex = -1; panel.hidden = true;
-    function close(restore, instant) {
-      if (panel.hidden) return;
-      const token = ++version; more.setAttribute("aria-expanded", "false");
-      function end() { if (token === version) panel.hidden = true; }
-      if (instant) { panel.removeAttribute("data-state"); end(); } else Armatura.motion.leave(panel, end);
+    panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", "나머지 항목"); panel.tabIndex = -1;
+    Armatura.float.to(panel, more); more.setAttribute("popovertarget", panel.id);
+    function isOpen() { return Armatura.float.isOpen(panel); }
+    function close(restore) {
+      if (!isOpen()) return;
+      Armatura.float.hide(panel);
       if (restore) more.focus();
     }
-    function open() {
-      if (more.hidden) return;
-      ++version; panel.removeAttribute("data-state"); panel.hidden = false; more.setAttribute("aria-expanded", "true"); panel.focus();
+    function open() { if (!more.hidden) Armatura.float.show(panel); }
+    function toggle(e) {
+      more.setAttribute("aria-expanded", e.newState === "open" ? "true" : "false");
+      if (e.newState === "open") panel.focus();
+      else if (document.activeElement === document.body) more.focus();
     }
     function refresh() {
       items = items.filter(i => root.contains(i));
@@ -44,20 +47,17 @@
       items.forEach((i, index) => { const target = index < count ? track : list; if (i.parentElement !== target) target.insertBefore(i, target === track ? more : null); });
       const remaining = items.length - count;
       more.hidden = remaining === 0; more.textContent = `+${remaining}`; more.setAttribute("aria-label", `항목 ${remaining}개 더 보기`);
-      if (!remaining) close(false, true);
-      if (list.contains(active) && panel.hidden) more.hidden ? items[0] && items[0].querySelector(Armatura.focus.selector) && items[0].querySelector(Armatura.focus.selector).focus() : more.focus();
+      if (!remaining) close(false);
+      if (list.contains(active) && !isOpen()) more.hidden ? items[0] && items[0].querySelector(Armatura.focus.selector) && items[0].querySelector(Armatura.focus.selector).focus() : more.focus();
     }
-    function click(e) { if (e.target.closest(".ui-overflow__more") === more) { if (more.getAttribute("aria-expanded") === "true") close(true); else open(); } }
-    function outside(e) { if (!root.contains(e.target)) close(false); }
-    function key(e) { if (e.key === "Escape" && !panel.hidden) { e.preventDefault(); close(true); } }
     function focusout(e) { if (e.relatedTarget && !root.contains(e.relatedTarget)) close(false); }
     function schedule() { cancelAnimationFrame(frame); frame = requestAnimationFrame(refresh); }
     const resize = new ResizeObserver(schedule); resize.observe(track); items.forEach(i => { resize.observe(i); });
     const mutation = new MutationObserver(schedule); mutation.observe(root, { attributes: true, attributeFilter: ["data-max"] });
-    root.addEventListener("click", click); root.addEventListener("keydown", key); root.addEventListener("focusout", focusout); document.addEventListener("pointerdown", outside);
+    panel.addEventListener("toggle", toggle); root.addEventListener("focusout", focusout);
     if (document.fonts) document.fonts.ready.then(schedule);
     refresh(); states.set(root, { refresh, open, close() { close(true); } });
-    return () => { cancelAnimationFrame(frame); resize.disconnect(); mutation.disconnect(); root.removeEventListener("click", click); root.removeEventListener("keydown", key); root.removeEventListener("focusout", focusout); document.removeEventListener("pointerdown", outside); states.delete(root); };
+    return () => { cancelAnimationFrame(frame); resize.disconnect(); mutation.disconnect(); panel.removeEventListener("toggle", toggle); root.removeEventListener("focusout", focusout); states.delete(root); };
   });
   Armatura.overflowList = {};
   ["refresh", "open", "close"].forEach(method => { Armatura.overflowList[method] = root => { root = Armatura.byId(root); if (states.has(root)) states.get(root)[method](); }; });

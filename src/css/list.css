@@ -1,7 +1,7 @@
 /* List */
 /* 행 폭을 재어 좁으면(동작 단추는 420px, 짧은 메타는 360px 미만) 오른쪽 칸을 본문 아래 줄로 내린다 */
 .ui-list { margin: 0; padding: 0; list-style: none; color: var(--text); container: ui-list / inline-size; }
-.ui-list__row { display: flex; align-items: center; gap: var(--space-12); width: 100%; min-width: 0; padding: var(--space-12) var(--space-16); border: 0; border-radius: var(--radius-md); background: transparent; color: inherit; font: 400 14px/20px var(--font-sans); text-align: left; text-decoration: none; box-sizing: border-box; }
+.ui-list__row { display: flex; align-items: center; gap: var(--space-12); width: 100%; min-width: 0; padding: var(--space-12) var(--space-16); border: 0; border-radius: var(--radius-md); background: transparent; color: inherit; font: 400 var(--type-label-size)/var(--type-label-line) var(--font-sans); text-align: left; text-decoration: none; box-sizing: border-box; }
 a.ui-list__row, button.ui-list__row, .ui-list__row[role="option"] { cursor: pointer; }
 a.ui-list__row:hover, button.ui-list__row:hover, .ui-list__row[role="option"]:hover { background: var(--surface-hover); }
 .ui-list__row[aria-selected="true"] { background: var(--accent-soft); }
@@ -11,17 +11,17 @@ a.ui-list__row:hover, button.ui-list__row:hover, .ui-list__row[role="option"]:ho
 /* 긴 낱말(이메일·주소)만 넘칠 때 꺾는다. 한국어 낱말은 글자 단위로 꺾지 않는다 */
 .ui-list__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); flex: 1; min-width: 0; overflow-wrap: break-word; }
 .ui-list__title { font-weight: 500; }
-.ui-list__description { color: var(--text-2); font-size: 13px; }
+.ui-list__description { color: var(--text-2); font-size: var(--type-body-sm-size); }
 /* 한 줄 말줄임 변형: 다 못 보여도 되는 제목·설명에만. title 속성으로 전체를 준다 */
 .ui-list__title--truncate, .ui-list__description--truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* 오른쪽 메타(시간·수·배지)는 한 덩어리다. 줄어들거나 줄을 바꾸지 않는다 */
-.ui-list__meta { display: inline-flex; flex: none; align-items: center; gap: var(--space-4); white-space: nowrap; color: var(--text-3); font: 400 12px/16px var(--font-sans); font-variant-numeric: tabular-nums; }
+.ui-list__meta { display: inline-flex; flex: none; align-items: center; gap: var(--space-4); white-space: nowrap; color: var(--text-3); font: 400 var(--type-caption-size)/var(--type-caption-line) var(--font-sans); font-variant-numeric: tabular-nums; }
 /* 설명이 있는 여러 줄 행: 메타를 제목 첫 줄 높이(20px 줄의 가운데)에 맞춘다 */
 .ui-list__row:has(> .ui-list__body > .ui-list__description) > .ui-list__meta { align-self: flex-start; margin-top: var(--space-2); }
 /* 앞 표시(아이콘)도 여러 줄 행에서는 제목 첫 줄에 맞춘다. 높은 앞 표시(아바타)는 가운데 그대로 둔다 */
 .ui-list__row:has(> .ui-list__body > .ui-list__description) > .ui-list__leading:not(:has(.ui-avatar)) { align-self: flex-start; }
 .ui-list__actions { display: flex; flex: none; gap: var(--space-4); }
-.ui-list__heading { margin: 0; padding: var(--space-16) var(--space-16) var(--space-8); color: var(--text-3); font: 500 12px/16px var(--font-sans); }
+.ui-list__heading { margin: 0; padding: var(--space-16) var(--space-16) var(--space-8); color: var(--text-3); font: var(--type-overline); }
 .ui-list--divided > li + li, .ui-list--divided > .ui-list__row + .ui-list__row { border-top: 1px solid var(--border); }
 .ui-list--divided .ui-list__row { border-radius: 0; }
 .ui-list--card { padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }

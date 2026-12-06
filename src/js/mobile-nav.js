@@ -1,13 +1,11 @@
 /* MobileNav — 아래 탭 막대와 전체 화면 메뉴.
    탭 막대: <nav class="ui-mobile-nav" data-ui="mobile-nav" data-select>. data-select 가 있으면 누른 탭이 선택된다(aria-current="page"),
             이벤트 ui-mobile-nav:select (detail.item).
-   전체 화면 메뉴: <div class="ui-mobile-menu" id="id" data-ui="mobile-menu" hidden><div class="ui-mobile-menu__panel">…</div></div>
-            여는 단추 data-ui-open="id", 닫는 단추 data-ui-close, 메뉴 안 링크를 누르면 닫힌다. Esc 로 닫힌다. */
+   전체 화면 메뉴: <dialog class="ui-mobile-menu" id="id" data-ui="mobile-menu" aria-label="메뉴"><div class="ui-mobile-menu__panel">…</div></dialog>
+            여는 단추 data-ui-open="id", 닫는 단추 data-ui-close, 메뉴 안 링크를 누르면 닫힌다. Esc·포커스 가두기·복귀는 <dialog> 가 한다. */
 (() => {
-  const state = new WeakMap(); // menu -> { release, opener, prevOverflow }
-
   function isMenu(el) {
-    return !!el && el.nodeType === 1 && /(^|\s)mobile-menu(\s|$)/.test(el.getAttribute("data-ui") || "");
+    return !!el && el.tagName === "DIALOG" && /(^|\s)mobile-menu(\s|$)/.test(el.getAttribute("data-ui") || "");
   }
 
   function setOpener(menu, expanded) {
@@ -18,44 +16,31 @@
 
   function open(idOrEl) {
     const menu = Armatura.byId(idOrEl);
-    if (!isMenu(menu) || state.has(menu)) return;
-    const panel = menu.querySelector(".ui-mobile-menu__panel");
-    if (!panel) return;
-    menu.removeAttribute("data-state");
-    menu.hidden = false;
-    state.set(menu, { release: Armatura.focus.trap(menu), opener: document.activeElement, prevOverflow: document.body.style.overflow });
-    document.body.style.overflow = "hidden";
+    if (!isMenu(menu) || !Armatura.modal.open(menu)) return;
     setOpener(menu, true);
-    const first = panel.querySelector(".ui-mobile-menu__link") || panel.querySelector(Armatura.focus.selector);
-    (first || panel).focus();
+    const first = menu.querySelector(".ui-mobile-menu__link");
+    if (first) first.focus();
   }
 
   function close(idOrEl) {
-    const menu = Armatura.byId(idOrEl);
-    const st = menu && state.get(menu);
-    if (!st) return;
-    state.delete(menu);
-    st.release();
-    document.body.style.overflow = st.prevOverflow;
-    setOpener(menu, false);
-    Armatura.motion.leave(menu, () => { if (!state.has(menu)) menu.hidden = true; });
-    if (st.opener && document.contains(st.opener) && st.opener.focus) st.opener.focus();
+    Armatura.modal.close(Armatura.byId(idOrEl));
   }
 
   Armatura.register("mobile-menu", menu => {
-    if (!menu.hasAttribute("hidden")) menu.hidden = true;
-    const panel = menu.querySelector(".ui-mobile-menu__panel");
-    if (panel) {
-      panel.setAttribute("role", "dialog");
-      panel.setAttribute("aria-modal", "true");
-      if (!panel.hasAttribute("tabindex")) panel.tabIndex = -1;
-    }
+    if (!isMenu(menu)) return null;
+    const unbind = Armatura.modal.bind(menu, () => { close(menu); });
     function onClick(e) {
       const c = e.target.closest && e.target.closest("[data-ui-close], a[href]");
       if (c && menu.contains(c)) close(menu);
     }
+    function onClose() { setOpener(menu, false); }
     menu.addEventListener("click", onClick);
-    return function cleanup() { menu.removeEventListener("click", onClick); };
+    menu.addEventListener("close", onClose);
+    return function cleanup() {
+      unbind();
+      menu.removeEventListener("click", onClick);
+      menu.removeEventListener("close", onClose);
+    };
   });
 
   Armatura.register("mobile-nav", nav => {
@@ -77,11 +62,6 @@
     if (!btn) return;
     const target = Armatura.byId(btn.getAttribute("data-ui-open"));
     if (isMenu(target)) { e.preventDefault(); open(target); }
-  });
-  document.addEventListener("keydown", e => {
-    if (e.key !== "Escape") return;
-    const openMenu = document.querySelector('[data-ui~="mobile-menu"]:not([hidden]):not([data-state="closing"])');
-    if (openMenu && state.has(openMenu)) { e.preventDefault(); close(openMenu); }
   });
 
   Armatura.mobileNav = { open, close };

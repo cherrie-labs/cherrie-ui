@@ -1,42 +1,12 @@
-/* Accordion — 접고 펴는 절. 머리 단추의 aria-expanded 가 상태이고, 높이 전환은 CSS(grid-template-rows)가 한다.
-   <div class="ui-accordion" data-ui="accordion" data-single> … </div> */
+/* Accordion — 행동은 <details>·<summary> 가 한다(열고 닫기, Enter·Space, 같은 name 끼리 하나만 열기, 찾기로 닫힌 절 열기).
+   여기에는 명령형 도우미만 둔다. */
 (() => {
-  Armatura.register("accordion", root => {
-    function triggers() {
-      return Array.prototype.filter.call(root.querySelectorAll(".ui-accordion__trigger"), t => t.closest('[data-ui~="accordion"]') === root);
-    }
-    function panelOf(t) { return Armatura.byId(t.getAttribute("aria-controls")); }
-    function set(t, expanded) {
-      t.setAttribute("aria-expanded", expanded ? "true" : "false");
-    }
-    triggers().forEach(t => {
-      if (!t.hasAttribute("aria-expanded")) set(t, false);
-      const p = panelOf(t);
-      if (p) { p.setAttribute("role", "region"); if (!p.hasAttribute("aria-labelledby") && t.id) p.setAttribute("aria-labelledby", t.id); }
-    });
-    // 하나만 열기: 처음에 둘 이상 열려 있으면 첫 번째만 남긴다
-    if (root.hasAttribute("data-single")) {
-      let seen = false;
-      triggers().forEach(t => {
-        if (t.getAttribute("aria-expanded") === "true") { if (seen) set(t, false); seen = true; }
-      });
-    }
-    function onClick(e) {
-      const t = e.target.closest && e.target.closest(".ui-accordion__trigger");
-      if (!t || !root.contains(t) || t.closest('[data-ui~="accordion"]') !== root) return;
-      const next = t.getAttribute("aria-expanded") !== "true";
-      if (next && root.hasAttribute("data-single")) triggers().forEach(o => { if (o !== t) set(o, false); });
-      set(t, next);
-    }
-    root.addEventListener("click", onClick);
-    return function cleanup() { root.removeEventListener("click", onClick); };
-  });
   Armatura.accordion = {
-    toggle(trigger, force) {
-      const t = Armatura.byId(trigger);
-      if (!t) return;
-      const next = typeof force === "boolean" ? force : t.getAttribute("aria-expanded") !== "true";
-      if (next !== (t.getAttribute("aria-expanded") === "true")) t.click();
+    toggle(item, force) {
+      let d = Armatura.byId(item);
+      if (d && d.tagName !== "DETAILS") d = d.closest && d.closest("details");
+      if (!d) return;
+      d.open = typeof force === "boolean" ? force : !d.open;
     }
   };
 })();

@@ -19,11 +19,11 @@
 /* 세로로도 스크롤: 머리(th)가 위에 붙어 따라온다. 높이는 --_max (기본 480px) */
 .ui-table-wrap--scroll { max-height: var(--_max, 480px); overflow: auto; }
 /* 칸 선이 칸과 함께 움직이도록 separate 로 둔다(머리 고정·첫 열 고정에 필요) */
-.ui-table { width: 100%; border-collapse: separate; border-spacing: 0; font: 400 13px/20px var(--font-sans); color: var(--text-2); }
+.ui-table { width: 100%; border-collapse: separate; border-spacing: 0; font: var(--type-body-sm); color: var(--text); }
 /* 열 머리(thead th·scope="col"): 옅은 바탕에 위에 붙는다. 긴 머리는 낱말 단위로 줄을 바꿔 열이 넓어지지 않게 한다(숫자 열 머리만 한 줄) */
 .ui-table th {
   text-align: left; padding: var(--space-8) var(--space-16);
-  font: 600 12px/16px var(--font-sans); color: var(--text-3); word-break: keep-all; overflow-wrap: break-word;
+  font: 600 var(--type-caption-size)/var(--type-caption-line) var(--font-sans); color: var(--text-3); word-break: keep-all; overflow-wrap: break-word;
 }
 .ui-table thead th, .ui-table th[scope="col"] {
   position: sticky; top: 0; z-index: 2; background: var(--bg-subtle); border-bottom: 1px solid var(--border);
@@ -31,7 +31,7 @@
 /* 행 머리(tbody th·scope="row"): 그 행의 이름이다. 열 머리 모양을 따르지 않고 칸처럼 읽히며 본문 글자색을 쓴다 */
 .ui-table tbody th, .ui-table tfoot th, .ui-table th[scope="row"], .ui-table th[scope="colgroup"] {
   padding: var(--_py, var(--space-12)) var(--space-16); background: var(--surface); border-bottom: 1px solid var(--border);
-  font: 500 13px/20px var(--font-sans); color: var(--text); vertical-align: middle;
+  font: 500 var(--type-body-sm-size)/var(--type-body-sm-line) var(--font-sans); color: var(--text); vertical-align: middle;
 }
 .ui-table > :last-child > tr:last-child th { border-bottom: 0; } /* 표 전체의 마지막 행만. 묶음(tbody)이 여럿이면 묶음 사이 선은 남긴다 */
 /* 좁아져도 한글을 글자 단위로 꺾지 않고 낱말 단위로 꺾는다. 그래도 모자라면 표가 가로로 밀린다 */
@@ -64,7 +64,7 @@
 /* 긴 글자: 안쪽 요소에 달고 title 로 전체를 보인다. 폭은 --_w (기본 240px) */
 .ui-table__truncate { display: block; max-width: var(--_w, 240px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* 보조 줄: 칸 안의 두 번째 줄 */
-.ui-table__sub { display: block; font: 400 12px/16px var(--font-sans); color: var(--text-3); }
+.ui-table__sub { display: block; font: 400 var(--type-caption-size)/var(--type-caption-line) var(--font-sans); color: var(--text-3); }
 
 /* 선택 열 */
 .ui-table th.ui-table__select, .ui-table td.ui-table__select { width: 40px; min-width: 40px; max-width: 40px; padding-left: 0; padding-right: 0; text-align: center; }
@@ -100,6 +100,10 @@
 .ui-table__row--interactive { cursor: pointer; }
 .ui-table__row--interactive:hover :is(td, th) { background: var(--surface-hover); }
 .ui-table tr[aria-selected="true"] :is(td, th) { background: var(--accent-soft); }
+
+/* 묶음 머리 행: 아래 행들을 묶는 이름 줄. 바탕 한 단계, 이름은 굵게, 오른쪽은 묶음 합계 */
+.ui-table tr.ui-table__group td { background: var(--surface-sunken); color: var(--text-2); padding-top: var(--space-8); padding-bottom: var(--space-8); }
+.ui-table__group-name { display: block; font: 600 var(--type-label-size)/var(--type-label-line) var(--font-sans); color: var(--text); }
 
 /* 정렬 머리: 모양이 aria-sort 를 따른다(위아래 둘 → 위 → 아래) */
 .ui-table__sort { display: inline-flex; align-items: center; gap: var(--space-4); padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }

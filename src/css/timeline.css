@@ -21,10 +21,10 @@
 .ui-timeline__item[aria-current="step"] .ui-timeline__dot { background: var(--surface); border: 2px solid var(--_c); }
 
 .ui-timeline__body { display: grid; gap: var(--space-2); min-width: 0; }
-.ui-timeline__time { font: 500 12px/16px var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-3); }
-.ui-timeline__title { margin: 0; font: 500 14px/22px var(--font-sans); color: var(--text); }
-.ui-timeline__desc { margin: 0; font: 400 13px/20px var(--font-sans); color: var(--text-2); }
-.ui-timeline__who { display: inline-flex; align-items: center; gap: var(--space-8); margin-top: var(--space-4); font: 500 12px/16px var(--font-sans); color: var(--text-2); }
+.ui-timeline__time { font: var(--type-caption); font-variant-numeric: tabular-nums; color: var(--text-3); }
+.ui-timeline__title { margin: 0; font: 500 var(--type-body-size)/var(--type-body-line) var(--font-sans); color: var(--text); }
+.ui-timeline__desc { margin: 0; font: var(--type-body-sm); color: var(--text-2); }
+.ui-timeline__who { display: inline-flex; align-items: center; gap: var(--space-8); margin-top: var(--space-4); font: var(--type-caption); color: var(--text-2); }
 
 /* 새 항목이 위에 들어온다 — 항목 사이 duration-stagger. --_i 는 들어오는 순서 */
 .ui-timeline__item[data-state="new"] {

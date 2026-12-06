@@ -27,8 +27,8 @@
   </div>
 </div>
 
-<div class="ui-overlay ui-overlay--drawer" id="detail" data-ui="drawer" hidden>
-  <section class="ui-drawer" aria-labelledby="detail-title" style="--_w: 560px">
+<dialog class="ui-overlay ui-overlay--drawer" id="detail" data-ui="drawer" aria-labelledby="detail-title">
+  <section class="ui-drawer" style="--_w: 560px">
     <div class="ui-drawer__head">
       <h2 class="ui-drawer__title" id="detail-title">이슈</h2>
       <button type="button" class="ui-drawer__close" data-ui-close aria-label="닫기"><i class="ui-icon" data-icon="x"></i></button>
@@ -36,7 +36,7 @@
     <div class="ui-drawer__body" id="detail-body"></div>
     <div class="ui-drawer__foot"><button type="button" class="ui-btn ui-btn--secondary" data-ui-close>닫기</button></div>
   </section>
-</div>
+</dialog>
 
 <script src="assets/data/catalog.js"></script>
 <script src="assets/shell.js"></script>

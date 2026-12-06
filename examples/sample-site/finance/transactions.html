@@ -38,8 +38,8 @@
 </div>
 
 <!-- 거래 고치기 서랍 -->
-<div class="ui-overlay ui-overlay--drawer" id="edit" data-ui="drawer" hidden>
-  <form class="ui-drawer" aria-labelledby="edit-title" id="edit-form" data-ui="field-validate" novalidate>
+<dialog class="ui-overlay ui-overlay--drawer" id="edit" data-ui="drawer" aria-labelledby="edit-title">
+  <form class="ui-drawer" id="edit-form" data-ui="field-validate" novalidate>
     <div class="ui-drawer__head">
       <h2 class="ui-drawer__title" id="edit-title">거래</h2>
       <button type="button" class="ui-drawer__close" data-ui-close aria-label="닫기"><i class="ui-icon" data-icon="x"></i></button>
@@ -96,11 +96,11 @@
       <button type="submit" class="ui-btn ui-btn--primary">저장</button>
     </div>
   </form>
-</div>
+</dialog>
 
 <!-- 거래 추가 -->
-<div class="ui-overlay ui-overlay--sheet" id="add" data-ui="dialog" hidden>
-  <form class="ui-dialog" role="dialog" aria-modal="true" aria-labelledby="add-t" id="add-form" data-ui="field-validate" novalidate>
+<dialog class="ui-overlay ui-overlay--sheet" id="add" data-ui="dialog" aria-labelledby="add-t">
+  <form class="ui-dialog" id="add-form" data-ui="field-validate" novalidate>
     <div class="ui-dialog__head">
       <h2 class="ui-dialog__title" id="add-t">거래 추가</h2>
       <button type="button" class="ui-dialog__close" aria-label="닫기" data-ui-close><i class="ui-icon" data-icon="x"></i></button>
@@ -144,11 +144,11 @@
       <button type="submit" class="ui-btn ui-btn--primary">추가</button>
     </div>
   </form>
-</div>
+</dialog>
 
 <!-- 고른 거래 분류 바꾸기 -->
-<div class="ui-overlay ui-overlay--sheet" id="recat" data-ui="dialog" hidden>
-  <form class="ui-dialog" role="dialog" aria-modal="true" aria-labelledby="recat-t" aria-describedby="recat-d" id="recat-form">
+<dialog class="ui-overlay ui-overlay--sheet" id="recat" data-ui="dialog" aria-labelledby="recat-t" aria-describedby="recat-d">
+  <form class="ui-dialog" id="recat-form">
     <div class="ui-dialog__head">
       <h2 class="ui-dialog__title" id="recat-t">분류 바꾸기</h2>
       <button type="button" class="ui-dialog__close" aria-label="닫기" data-ui-close><i class="ui-icon" data-icon="x"></i></button>
@@ -167,7 +167,7 @@
       <button type="submit" class="ui-btn ui-btn--primary" id="recat-go">분류 바꾸기</button>
     </div>
   </form>
-</div>
+</dialog>
 
 <script src="../shared/sample-link.js"></script>
 <script src="assets/shell.js"></script>
@@ -300,7 +300,7 @@ App.boot((data, view, m) => {
     document.getElementById("split-toggle").hidden = !can;
     document.getElementById("split-desc").textContent = can ? `한 번에 결제한 돈을 여러 분류로 나눕니다. 나눈 금액의 합은 ${App.won(-t.flow)}이어야 합니다.` : `나간 지출만 나눌 수 있습니다. 이 거래는 ${App.flowWord(t)}입니다.`;
     setSplit(!!t.splits, t);
-    if (document.getElementById("edit").hidden) Armatura.drawer.open("edit");
+    if (!document.getElementById("edit").open) Armatura.drawer.open("edit");
   }
   function setSplit(on, t) {
     splitOn = on;

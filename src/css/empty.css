@@ -2,14 +2,21 @@
 .ui-empty { display: grid; justify-items: center; gap: var(--space-8); padding: var(--space-48) var(--space-24); text-align: center; }
 .ui-empty__mark { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: var(--space-8); border-radius: var(--radius-full); background: var(--surface-sunken); color: var(--text-3); }
 .ui-empty__mark svg { width: var(--icon-lg); height: var(--icon-lg); }
+/* 그림 자리: 제품의 캐릭터·일러스트를 아이콘 원 대신 넣는다. 원 바탕 없이 그림 크기 그대로 */
+.ui-empty__mark--art { width: auto; height: auto; border-radius: 0; background: none; }
+.ui-empty__mark--art img, .ui-empty__mark--art svg { display: block; width: 48px; height: 48px; }
+.ui-empty--compact .ui-empty__mark--art img, .ui-empty--compact .ui-empty__mark--art svg { width: 24px; height: 24px; }
+/* 불러오는 중: 자리 모양을 모르는 곳에서만. 그림이 제자리에서 흔들린다 */
+.ui-empty__mark--wiggle img, .ui-empty__mark--wiggle svg { transform-origin: 50% 80%; animation: ui-empty-wiggle 1100ms var(--ease-in-out) infinite; }
+@keyframes ui-empty-wiggle { 0%, 100% { rotate: -7deg; } 50% { rotate: 7deg; translate: 0 -1px; } }
 .ui-empty--danger .ui-empty__mark { background: var(--danger-soft); color: var(--danger); }
-.ui-empty__title { margin: 0; font: 600 17px/24px var(--font-sans); color: var(--text); text-wrap: balance; }
+.ui-empty__title { margin: 0; font: 600 var(--type-heading-3-size)/var(--type-heading-3-line) var(--font-sans); color: var(--text); text-wrap: balance; }
 /* 설명 폭은 글자 단위로 잡는다. 가운데 정렬형은 두 줄 길이가 비슷하게(balance), 왼쪽 정렬 작은 형은 읽기 폭까지 넓게 */
-.ui-empty__text { margin: 0; max-width: 36em; font: 400 14px/22px var(--font-sans); color: var(--text-2); text-wrap: balance; }
+.ui-empty__text { margin: 0; max-width: 36em; font: var(--type-body); color: var(--text-2); text-wrap: balance; }
 .ui-empty__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-8); margin-top: var(--space-8); }
 .ui-empty--compact { grid-template-columns: auto 1fr; justify-items: start; text-align: left; padding: var(--space-16); gap: var(--space-4) var(--space-12); }
 .ui-empty--compact .ui-empty__actions { grid-column: 2; justify-content: flex-start; margin-top: var(--space-4); }
 .ui-empty--compact .ui-empty__mark { grid-row: span 2; width: 32px; height: 32px; margin: 0; }
 .ui-empty--compact .ui-empty__mark svg { width: var(--icon-sm); height: var(--icon-sm); }
-.ui-empty--compact .ui-empty__title { font-size: 14px; line-height: 20px; }
-.ui-empty--compact .ui-empty__text { max-width: var(--prose-max); font-size: 13px; line-height: 20px; text-wrap: pretty; }
+.ui-empty--compact .ui-empty__title { font-size: var(--type-label-size); line-height: var(--type-label-line); }
+.ui-empty--compact .ui-empty__text { max-width: var(--prose-max); font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line); text-wrap: pretty; }
