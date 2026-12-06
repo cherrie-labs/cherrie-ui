@@ -4602,7 +4602,24 @@ window.Armatura = Armatura;
   const SEARCH = '<i class="ui-icon" data-icon="magnifying-glass"></i>';
   const INBOX = '<i class="ui-icon" data-icon="tray"></i>';
   const INTERACTIVE = "a,button,input,select,textarea,label,summary,[role=menuitem],[role=menuitemcheckbox],[role=menuitemradio],.ui-menu-anchor";
-  const DENSITY = { compact: "ui-table--compact", comfortable: "ui-table--comfortable" };
+  /* 행 높이 탭(data-rows): single · default · comfortable. 기본은 변형 없이 사이트 밀도를 따른다.
+     single 은 아직 ui-table--compact 만 건다. 보조 줄까지 숨기면 라벨을 「촘촘」에서 「한 줄」로 바꾼다 */
+  const ROW_HEIGHT = { single: "ui-table--compact", comfortable: "ui-table--comfortable" };
+  /* 판 2까지의 탭 속성 data-density 와 값 compact 도 읽는다. 판 3 뒤 지운다.
+     옛 속성은 시작할 때 data-rows 로 바꿔 쓰고 지운다. 탭 단추에 data-density 가 남으면 밀도 선택자([data-density])가
+     그 단추 하나에 밀도 역할 토큰을 다시 선언한다. 새 속성에 옛 값(data-rows="compact")을 적은 경우도 같은 값으로 읽는다 */
+  const LEGACY_ROW_HEIGHT = { compact: "single" };
+  const ROW_VALUES = ["single", "default", "comfortable"];
+  function migrateRowTab(tab) {
+    if (tab.hasAttribute("data-density")) {
+      if (!tab.hasAttribute("data-rows")) tab.setAttribute("data-rows", tab.getAttribute("data-density"));
+      tab.removeAttribute("data-density");
+    }
+    const v = tab.getAttribute("data-rows");
+    if (LEGACY_ROW_HEIGHT[v]) tab.setAttribute("data-rows", LEGACY_ROW_HEIGHT[v]);
+    else if (ROW_VALUES.indexOf(v) < 0 && window.console) console.warn(`Armatura.DataTable: 행 높이 탭의 data-rows="${v}" 는 모르는 값이다. single·default·comfortable 중 하나를 쓴다`);
+    return tab.getAttribute("data-rows");
+  }
   const NARROW = ["title", "end", "meta", "hide"];
   const ROW_KEYS = ["ArrowDown", "ArrowUp", "Home", "End"];
   const kept = new WeakMap(); // 문서에서 빠질 때의 쪽·고른 행 등. 다시 붙으면 이어받는다
@@ -5250,14 +5267,14 @@ window.Armatura = Armatura;
       announce(`${clean(item.textContent)} 열 ${show ? "보임" : "숨김"}`);
     }
 
-    function onDensity(e) {
+    function onRowHeight(e) {
       const tab = e.detail && e.detail.tab;
-      if (!tab || !tab.hasAttribute("data-density")) return;
-      setDensity(tab.getAttribute("data-density"));
+      if (!tab || !(tab.hasAttribute("data-rows") || tab.hasAttribute("data-density"))) return;
+      setRowHeight(migrateRowTab(tab));
     }
-    function setDensity(d) {
+    function setRowHeight(r) {
       table.classList.remove("ui-table--compact", "ui-table--comfortable");
-      if (DENSITY[d]) table.classList.add(DENSITY[d]);
+      if (ROW_HEIGHT[r]) table.classList.add(ROW_HEIGHT[r]);
     }
 
     /* ── 시작 ── */
@@ -5273,8 +5290,9 @@ window.Armatura = Armatura;
         if (it.getAttribute("data-value")) st.hiddenCols.add(it.getAttribute("data-value"));
       });
     });
-    const selTab = q1(root, '[role=tab][aria-selected=true][data-density]');
-    if (selTab) setDensity(selTab.getAttribute("data-density"));
+    Array.prototype.forEach.call(root.querySelectorAll("[role=tab][data-rows],[role=tab][data-density]"), migrateRowTab);
+    const selTab = q1(root, "[role=tab][aria-selected=true][data-rows]");
+    if (selTab) setRowHeight(selTab.getAttribute("data-rows"));
     if (searchInput && searchInput.value) st.q = searchInput.value.trim();
     Array.prototype.forEach.call(root.querySelectorAll('[data-dt-filter][aria-pressed="true"]'), b => {
       const c = b.getAttribute("data-col");
@@ -5299,7 +5317,7 @@ window.Armatura = Armatura;
     tbody.addEventListener("change", onTbodyChange);
     root.addEventListener("click", onRootClick);
     root.addEventListener("ui-menu:select", onMenuSelect);
-    root.addEventListener("ui-tabs:change", onDensity);
+    root.addEventListener("ui-tabs:change", onRowHeight);
     if (searchInput) { searchInput.addEventListener("input", onSearchInput); searchInput.addEventListener("keydown", onSearchKey); }
     if (sizeSel) sizeSel.addEventListener("change", onSizeChange);
     // 부모 열 폭이 바뀌면(창 크기, 열 숨김, 행 바뀜) 펼친 하위 표의 열 폭을 다시 맞춘다
@@ -5345,7 +5363,7 @@ window.Armatura = Armatura;
       tbody.removeEventListener("change", onTbodyChange);
       root.removeEventListener("click", onRootClick);
       root.removeEventListener("ui-menu:select", onMenuSelect);
-      root.removeEventListener("ui-tabs:change", onDensity);
+      root.removeEventListener("ui-tabs:change", onRowHeight);
       if (searchInput) { searchInput.removeEventListener("input", onSearchInput); searchInput.removeEventListener("keydown", onSearchKey); }
       if (sizeSel) sizeSel.removeEventListener("change", onSizeChange);
       if (colRO) colRO.disconnect();
