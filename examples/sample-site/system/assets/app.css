@@ -60,3 +60,8 @@
   .app-preview { display: block; inline-size: 100%; block-size: var(--_h); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg); }
   .app-page-links { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-12); }
 }
+
+@layer product {
+  /* 위 막대가 접히는 폭(--bp-md 아래, top-nav.css 와 같은 기준)에서는 「샘플 모음」을 메뉴 안에만 두고 위 막대에는 테마 전환만 남긴다 */
+  @container ui-top-nav (max-width: 767px) { .app-top-samples { display: none; } }
+}

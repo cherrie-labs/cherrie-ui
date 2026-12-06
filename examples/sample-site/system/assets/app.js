@@ -78,5 +78,7 @@
     return `샘플 사이트 ${c.usedIn.length}곳 · ${pages}쪽에서 씀`;
   }
 
-  window.SystemApp = { usageLine, scenario, params, esc, inline, code, emptyState, boot, byName };
+  function theme() { return window.SystemTheme ? window.SystemTheme() : "light"; }
+
+  window.SystemApp = { theme, usageLine, scenario, params, esc, inline, code, emptyState, boot, byName };
 })();
