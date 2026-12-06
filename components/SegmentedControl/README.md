@@ -22,8 +22,10 @@
 ```
 
 - 아이콘만: 라벨에 `ui-segmented__item--icon`, 이름은 `input`의 `aria-label`. 아이콘과 글자를 같이 넣어도 된다.
-- 크기: 기본(`control-md`) · `ui-segmented--sm`(`control-sm`). 한 줄을 채우려면 `ui-segmented--block`.
-- 칸은 모두 같은 폭이다(가장 긴 칸 기준). 알약이 `translate`만으로 움직이기 때문이다.
+- 크기: 기본(`control-md`) · `ui-segmented--sm`(`control-sm`). 높이는 틀 바깥(테두리 포함) 높이다. 한 줄을 채우려면 `ui-segmented--block`.
+- 바깥 틀은 `control-border` 1px 선과 `radius-md` 모서리다. 옆에 놓이는 입력 칸·보조 단추·칩과 같은 계열로 보인다.
+- 고른 칸은 `text` 글자에 600, 안 고른 칸은 `text-2`다. 굵기가 바뀌어 칸 폭이 늘면 스크립트가 알약을 다시 잰다.
+- 쪽 안 거르기(세로 쌓기 `ui-stack` 바로 안)는 내용 폭이다. 줄 폭으로 늘어나지 않는다.
 - 알약 바탕은 `control-selected`다. 밝은 테마에서는 흰색, 어두운 테마에서는 틀(`surface-sunken`)보다 밝은 `neutral-700`이라 어느 테마에서나 고른 칸이 틀과 갈린다.
 
 ## 행동
@@ -56,11 +58,13 @@
 ## 좁은 폭과 넘침
 
 - 칸은 글자 폭 + 같은 좌우 여백이다. 같은 폭이 필요하면 `--block`(칸 폭이 같고 전체 폭)을 쓴다.
-- 칸이 넘치면 마지막 칸 뒤에 여백이 생기고, 더 있는 쪽 끝이 흐려진다(`data-overflow-start`·`data-overflow-end`, 코어 스크립트가 잰다).
+- 칸이 넘치면 마지막 칸 뒤에 여백이 생기고, 더 있는 쪽 끝이 24px 흐려진다(`data-overflow-start`·`data-overflow-end`, 코어 스크립트가 잰다). 고른 칸은 스크립트가 보이는 자리로 스크롤한다.
+- 600px 미만에서 쪽 안 거르기(`ui-stack` 바로 안)가 넘치면 화면 끝까지 밀린다. 쪽 여백(`--page-gutter`)만큼 음수 여백을 쓰고, 안쪽 여백도 `--page-gutter`라 첫 칸이 쪽 제목과 같은 선에서 시작한다. 끝 여백은 흐림만큼(24px) 둔다. 띠가 된 줄은 좌우 테두리·모서리·위아래 선이 없다. 카드·대화상자·서랍·시트·팝오버 안은 밀리지 않는다.
+- 알약 자리(`--_x`·`--_w`)는 고른 칸의 실제 자리와 소수점 폭이다. 틀과 칸을 `ResizeObserver`로 보고, 칸이 다시 그려지거나 새로 들어오면 `MutationObserver`가 새 칸을 관찰에 넣고 다시 잰다. Pretendard가 늦게 들어오거나 「전체 1,192」처럼 건수 글자가 바뀌어도 알약이 고른 칸에 맞는다.
 
 ## 좁은 폭·손가락 화면
 
-- 칸 높이는 `control-md`보다 4px 낮아 손가락 화면(`pointer: coarse`)에서 40px, `--sm`은 32px 이다.
+- 손가락 화면(`pointer: coarse`)과 600px 미만 화면에서 틀 높이는 기본·`--sm`·도구 줄 안 모두 44px다. 넓은 화면에서는 기본 40px, `--sm`과 도구 줄 안은 32px다.
 - 누르는 칸은 97%(`scale-medium`)로 줄어든다. 움직임 줄이기 설정에서는 줄지 않고, 흰 알약도 미끄러지지 않고 바로 옮겨 간다.
 - 칸 글자의 hover 색은 마우스가 있는 화면에만 생긴다.
 - 고대비 모드(`forced-colors: active`)에서 고른 칸은 `SelectedItem` 윤곽, 포커스는 `Highlight` 윤곽이다.

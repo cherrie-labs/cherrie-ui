@@ -113,9 +113,12 @@ App.boot((data, view, m) => {
     series: [{ key: "cur", label: `${m.m}월`, role: "current" }, { key: "prev", label: `${m.m === 1 ? 12 : m.m - 1}월`, role: "comparison" }],
     partialFrom: `${m.d}일`, data: trend
   });
+  /* 예산을 넘은 분류는 값 라벨 뒤에 「 · 예산 넘음」을 danger 글자로 붙인다(막대 색은 그대로) */
+  const overCats = new Set(m.over.map(o => o.cat));
   let cats = Object.keys(T.byCat).map(c => ({
     cat: c,
-    amount: T.byCat[c]
+    amount: T.byCat[c],
+    ...(overCats.has(c) ? { note: "예산 넘음", tone: "danger" } : {})
   })).filter(x => x.amount > 0)
     .sort((a, b) => b.amount - a.amount);
   if (cats.length > 8) {

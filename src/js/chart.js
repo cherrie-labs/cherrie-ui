@@ -8,8 +8,14 @@
    지금 계열은 role: "current" 로 key 색, 비교 계열은 role: "comparison"(또는 other: true)으로 회색이다.
    role: "current" 는 견줄 계열이 함께 있을 때만 key 다. 계열이 하나뿐이면 data-1 로 그린다.
    계열 하나인 막대 차트는 spec.highlight(x 값)로 막대 하나만 key 로 칠할 수 있다(오늘·선택된 막대).
-   끝나지 않은 구간은 spec.partialFrom(이 x 값부터) 또는 행의 partial: true 로 표시한다. 막대는 옅게, 선은 점선이다.
-   비교 계열(지난해 등)은 이미 끝난 값이라 그 구간에서도 실선이다. */
+   끝나지 않은 구간은 spec.partialFrom(이 x 값부터) 또는 행의 partial: true 로 표시한다. 막대는 옅게 채우고 계열색 테두리, 선은 점선이다.
+   비교 계열(지난해 등)은 이미 끝난 값이라 그 구간에서도 실선이다.
+   상태 글자: 행에 note(글자)와 tone(danger·warning·success·info)을 주면 막대 값 라벨 뒤에 「 · note」를 tone 글자색 600 으로 붙인다.
+   막대 색은 바꾸지 않는다 — 상태는 색이 아니라 글자로 알린다. 툴팁 제목에도 붙는다.
+   막대 상수: 끝 모서리 2px, 폭 최대 20px, 칸의 60%. 그렇게 잰 폭이 8px 미만이면 칸의 70%·모서리 0 으로 그리고 막대에 is-thin 을 단다.
+   좁은 판(그림 폭 400px 미만)은 x 축 눈금을 5개 이하로 솎는다. 막대는 모두 그린다.
+   가로 막대(계열 하나)는 판이 480px 미만이면 이름·값을 막대 위 한 줄(이름 왼쪽, 값 오른쪽)로 올리고 막대가 폭 전체를 쓴다.
+   선 차트에 끝 라벨(계열 이름)이 붙으면 범례를 숨긴다. */
 (() => {
   const NS = "http://www.w3.org/2000/svg";
   let uid = 0;
@@ -344,7 +350,7 @@
       state.view = v;
       const isTable = v === "table";
       els.plot.hidden = isTable;
-      if (els.legend) els.legend.hidden = isTable;
+      if (els.legend) els.legend.hidden = isTable || state.endLabels;
       els.tableWrap.hidden = !isTable;
       if (isTable && !els.tableWrap.firstChild) buildTable();
       root.setAttribute("data-view", v);
@@ -425,7 +431,8 @@
     /* 툴팁·표의 x 이름. 끝나지 않은 구간이면 「(집계 중)」을 붙인다 */
     function tipTitle(row) {
       const t = fmtX(spec, row.x, loc, true);
-      return row.partial ? `${t} (${T.partial})` : t;
+      const base = row.partial ? `${t} (${T.partial})` : t;
+      return row.raw && row.raw.note ? `${base} · ${row.raw.note}` : base;
     }
     function descText(d) {
       return [d.title].concat(d.rows.map(r => `${r.label} ${r.exact}`)).join(", ");
@@ -467,6 +474,7 @@
       if (disposed || !state.width) return;
       const svgEl = els.svg;
       svgEl.textContent = "";
+      state.endLabels = false;
       const vis = visible();
       const ctx = { svg: svgEl, W: state.width, vis, rows: data.rows, T, texture, spark };
       let H = spark ? (spec.height || 32) : (spec.height || 240);
@@ -479,7 +487,8 @@
       defs(ctx);
       if (type === "bar") {
         const bandCount = data.rows.length;
-        if (horizontal) H = spec.height || Math.max(120, 8 + bandCount * (stacked === "percent" ? 36 : 32) + 28);
+        if (rowLabels(vis)) H = bandCount * ROW_STEP - ROW_GAP;
+        else if (horizontal) H = spec.height || Math.max(120, 8 + bandCount * (stacked === "percent" ? 36 : 32) + 28);
         ctx.H = H; state.height = H; sizeSvg(H);
         model = drawBars(ctx);
       } else {
@@ -488,7 +497,12 @@
       }
       state.active = -1;
       els.tip.hidden = true;
+      /* 선 끝에 계열 이름이 붙었으면 범례는 같은 말을 되풀이하므로 숨긴다. 표 보기에서는 늘 숨는다 */
+      if (els.legend) els.legend.hidden = state.view === "table" || state.endLabels;
     }
+    /* 좁은 가로 막대: 행 하나 = 이름·값 줄(20) + 틈 4 + 막대 12 + 다음 행까지 16 */
+    const ROW_NAME = 20, ROW_BAR = 12, ROW_GAP = 16, ROW_STEP = ROW_NAME + 4 + ROW_BAR + ROW_GAP;
+    function rowLabels(vis) { return type === "bar" && horizontal && !stacked && vis.length === 1 && state.width < 480; }
     function sizeSvg(H) {
       els.svg.setAttribute("width", state.width);
       els.svg.setAttribute("height", H);
@@ -528,10 +542,12 @@
         const nt = niceTicks(lo, hi, tn);
         ticks = nt.ticks; yscale = nt;
         top = 14; bottom = 28;
+        /* 판에 좌우 안쪽 여백이 없다: 세로축 눈금 글자가 왼쪽 끝(제목 시작선)에서 시작하고, 판은 오른쪽 끝(쪽 여백선)까지 간다.
+           오른쪽은 끝 점의 반지름(4)만 남긴다 */
         let lw = 0;
         ticks.forEach(t => { lw = Math.max(lw, textW(fmt.tick(t), 11)); });
-        left = Math.max(28, Math.ceil(lw) + 14);
-        right = 12;
+        left = Math.ceil(lw) + 8;
+        right = 4;
       }
       /* 끝 라벨(계열 2~4개): 가장 긴 라벨 폭을 재서 그만큼 오른쪽 여백을 늘린다. 그러고도 판 폭이 60%(최소 160px) 남으면 그린다.
          넓은 화면과 좁은 화면에 같은 규칙이다. 자리가 없으면 그리지 않고 범례(계열이 둘 이상이면 늘 있다)가 대신한다 */
@@ -567,8 +583,10 @@
           const labels = rows.map(r => fmtX(spec, r.x, loc));
           let maxLW = 0; labels.forEach(l => { maxLW = Math.max(maxLW, textW(l, 11)); });
           const slot = n > 1 ? pw / (n - 1) : pw;
-          const k = Math.max(1, Math.ceil((maxLW + 12) / slot));
-          for (let i = 0; i < n; i += k) xt.push({ x: px(i), text: labels[i] });
+          /* 좁은 판(400px 미만)은 눈금을 5개 이하로 솎는다. 마지막(가장 최근) 눈금이 남도록 끝에서부터 센다 */
+          const k = Math.max(1, Math.ceil((maxLW + 12) / slot), pw < 400 ? Math.ceil(n / 5) : 1);
+          if (pw < 400) for (let i = n - 1; i >= 0; i -= k) xt.unshift({ x: px(i), text: labels[i] });
+          else for (let i = 0; i < n; i += k) xt.push({ x: px(i), text: labels[i] });
         }
         xt.forEach((t, j) => {
           const w = textW(t.text, 11);
@@ -625,10 +643,13 @@
         for (let q = 1; q < ys.length; q++) ys[q] = Math.max(ys[q], ys[q - 1] + GAPY);
         ys[ys.length - 1] = Math.min(ys[ys.length - 1], hi2);
         for (let q = ys.length - 2; q >= 0; q--) ys[q] = Math.min(ys[q], ys[q + 1] - GAPY);
-        if (ys[0] >= lo2) order.forEach((e, q) => {
-          const tx = svg("text", { x: e.x + 12, y: r1(ys[q]), "dominant-baseline": "central", class: "ui-chart__label" }, gMarks);
-          tx.textContent = truncate(e.s.label, 112, 12);
-        });
+        if (ys[0] >= lo2) {
+          state.endLabels = true;
+          order.forEach((e, q) => {
+            const tx = svg("text", { x: e.x + 12, y: r1(ys[q]), "dominant-baseline": "central", class: "ui-chart__label" }, gMarks);
+            tx.textContent = truncate(e.s.label, 112, 12);
+          });
+        }
       }
       /* 십자선과 점 */
       const cross = svg("line", { y1: top, y2: top + ph, class: "ui-chart__cross" }, s0);
@@ -697,22 +718,36 @@
       if (yMaxFix !== null) hi = yMaxFix;
       const wantLabels = n <= 12 && (!stackMode ? vis.length === 1 : !pctMode);
       const labelOf = i => fmt.short(stackMode ? totals[i].tot : val(rows[i], vis[0]));
+      /* 상태 글자: 행의 note·tone 을 값 라벨 뒤에 「 · note」로 붙인다. 막대 색은 그대로다 */
+      const noteOf = i => { const raw = rows[i].raw; return raw && raw.note ? { text: ` · ${raw.note}`, tone: raw.tone } : null; };
+      const labelW = i => { const nt = noteOf(i); return textW(labelOf(i), 12) + (nt ? Math.ceil(textW(nt.text, 12) * 1.05) : 0); };
+      function putLabel(parent, attrs, i) {
+        const t = svg("text", { ...attrs, class: "ui-chart__label" }, parent);
+        t.textContent = labelOf(i);
+        const nt = noteOf(i);
+        if (nt) svg("tspan", { class: `ui-chart__note${nt.tone ? ` ui-chart__note--${nt.tone}` : ""}` }, t).textContent = nt.text;
+        return t;
+      }
+      /* 좁은 가로 막대: 축 없이 행마다 이름·값 한 줄 + 폭 전체 막대 */
+      const rowMode = rowLabels(vis);
       let top, bottom, left, right;
       let tn;
       if (hor) {
         let cw = 0; cats.forEach(c => { cw = Math.max(cw, textW(c, 12)); });
-        left = Math.min(Math.ceil(cw) + 20, Math.floor(W * 0.38)); top = 8; bottom = 28; right = 12;
-        if (wantLabels) { let lw0 = 0; for (let a = 0; a < n; a++) lw0 = Math.max(lw0, textW(labelOf(a), 12)); right = Math.ceil(lw0) + 14; }
+        /* 판에 좌우 안쪽 여백이 없다: 범주 이름이 왼쪽 끝(제목 시작선)에서 시작하고, 값 라벨이나 판이 오른쪽 끝에 닿는다 */
+        left = Math.min(Math.ceil(cw) + 10, Math.floor(W * 0.38)); top = 8; bottom = 28; right = 4;
+        if (wantLabels) { let lw0 = 0; for (let a = 0; a < n; a++) lw0 = Math.max(lw0, labelW(a)); right = Math.ceil(lw0) + 8; }
         tn = Math.max(2, Math.min(6, Math.floor((W - left - right) / 72)));
       } else {
-        top = wantLabels ? 20 : 12; bottom = 28; right = 8; left = 28;
+        top = wantLabels ? 20 : 12; bottom = 28; right = 0; left = 28;
         tn = Math.max(3, Math.min(6, Math.floor((H - top - bottom) / 44)));
       }
       let nt = pctMode ? { ticks: [0, 0.25, 0.5, 0.75, 1], min: 0, max: 1 } : niceTicks(lo, hi, tn);
       if (pctMode && ((hor ? W - left - right : H - top - bottom) < 200)) nt = { ticks: [0, 0.5, 1], min: 0, max: 1 };
       if (!hor) {
+        /* 세로축 눈금 글자가 왼쪽 끝(제목 시작선)에서 시작한다 */
         let lw = 0; nt.ticks.forEach(t => { lw = Math.max(lw, textW(pctMode ? fmt.share(t) : fmt.tick(t), 11)); });
-        left = Math.max(28, Math.ceil(lw) + 14);
+        left = Math.ceil(lw) + 8;
       }
       const pw = W - left - right, ph = H - top - bottom;
       function vpx(v) { return hor ? left + (v - nt.min) / (nt.max - nt.min) * pw : top + (1 - (v - nt.min) / (nt.max - nt.min)) * ph; }
@@ -724,7 +759,7 @@
       if (hor && wantLabels && !stackMode) rows.forEach((r, i) => {
         const v = val(r, vis[0]);
         if (v === null || !(v > 0)) return;
-        const w = textW(labelOf(i), 12), x0 = vpx(v) + 8;
+        const w = labelW(i), x0 = vpx(v) + 8;
         if (x0 + w > W - 2) return;
         const cy = bandStart + bandLen * (i + 0.5);
         labelBoxes.push({ x0: x0 - 3, x1: x0 + w + 3, y0: cy - 9, y1: cy + 9 });
@@ -737,7 +772,7 @@
       }
       const gGrid = svg("g", { class: "ui-chart__grid" }, s0);
       const gAxis = svg("g", { class: "ui-chart__axis" }, s0);
-      nt.ticks.forEach(t => {
+      if (!rowMode) nt.ticks.forEach(t => {
         const p = Math.round(vpx(t)) + 0.5;
         const base = t === 0;
         if (hor) vline(p, `ui-chart__gridline${base ? " ui-chart__gridline--base" : ""}`);
@@ -751,10 +786,12 @@
         } else svg("text", { x: left - 8, y: p, "text-anchor": "end", "dominant-baseline": "central", class: "ui-chart__tick" }, gAxis).textContent = txt;
       });
       /* 범주 라벨: 회전 없이 줄임·건너뜀 */
+      /* 좁은 판(그림 폭 400px 미만)은 x 축 눈금을 5개 이하로 솎는다. 마지막(오늘) 눈금이 남게 끝에서부터 센다. 막대는 모두 그린다 */
       let maxC = 0;cats.forEach(c => { maxC = Math.max(maxC, textW(c, 12)); });
-      const every = hor ? 1 : Math.max(1, Math.ceil((maxC + 6) / bandLen));
-      cats.forEach((c, i) => {
-        if (i % every) return;
+      const thinX = !hor && pw < 400;
+      const every = hor ? 1 : Math.max(1, Math.ceil((maxC + 6) / bandLen), thinX ? Math.ceil(n / 5) : 1);
+      if (!rowMode) cats.forEach((c, i) => {
+        if ((thinX ? n - 1 - i : i) % every) return;
         const center = bandStart + bandLen * (i + 0.5);
         if (hor) {
           const t = svg("text", { x: left - 10, y: center, "text-anchor": "end", "dominant-baseline": "central", class: "ui-chart__tick ui-chart__tick--cat" }, gAxis);
@@ -763,7 +800,10 @@
         } else {
           const avail = bandLen * every - 6;
           const vt = truncate(c, avail, 12);
-          const node = svg("text", { x: center, y: H - bottom + 18, "text-anchor": "middle", class: "ui-chart__tick ui-chart__tick--x" }, gAxis);
+          /* 양 끝 눈금 글자가 그림 밖(쪽 여백)으로 넘치면 끝에 붙여 정렬한다 */
+          const half = textW(vt, 12) / 2;
+          const edge = center + half > W ? { x: W, a: "end" } : center - half < 0 ? { x: 0, a: "start" } : { x: center, a: "middle" };
+          const node = svg("text", { x: edge.x, y: H - bottom + 18, "text-anchor": edge.a, class: "ui-chart__tick ui-chart__tick--x" }, gAxis);
           node.textContent = vt;
           if (vt !== c) svg("title", null, node).textContent = c;
         }
@@ -772,14 +812,17 @@
       const gMarks = svg("g", null, s0);
       const gHit = svg("g", null, s0);
       const ents = []; // 툴팁 단위
-      const GAP = 2, R = 4, CAP = 24;
+      /* 막대 상수: 묶음 막대 사이 2px, 끝 모서리 2px, 폭 최대 20px, 칸의 60%.
+         그렇게 잰 막대가 8px 보다 가늘면 칸의 70%·모서리 0 으로 그리고 is-thin 을 단다(옅은 채움 막대가 테두리 없이 그려진다) */
+      const GAP = 2, CAP = 20, BAND = 0.6, BAND_THIN = 0.7, THIN = 8;
+      let R = 2, thin = false;
       function rectFor(bandPos, thick, v0, v1) {
         const a = vpx(v0), b = vpx(v1);
         return hor ? { x: Math.min(a, b), y: bandPos, w: Math.abs(b - a), h: thick } : { x: bandPos, y: Math.min(a, b), w: thick, h: Math.abs(b - a) };
       }
       function endSide(pos) { return hor ? (pos ? "right" : "left") : (pos ? "top" : "bottom"); }
       function mkBar(parent, rc, s, end, partial, color) {
-        const p = svg("path", { d: barPath(r1(rc.x), r1(rc.y), r1(rc.w), r1(rc.h), R, end), class: `ui-chart__bar${partial ? " ui-chart__mark--partial" : ""}`, "data-c": color || s.color }, parent);
+        const p = svg("path", { d: barPath(r1(rc.x), r1(rc.y), r1(rc.w), r1(rc.h), R, end), class: `ui-chart__bar${partial ? " ui-chart__mark--partial" : ""}${thin ? " is-thin" : ""}`, "data-c": color || s.color }, parent);
         const f = fillFor(s); if (f) p.style.fill = f;
         return p;
       }
@@ -789,11 +832,36 @@
         else if (side === "top") { rc.y += 1; rc.h -= 1; }
         else rc.h -= 1;
       }
-      function bandPad() { return Math.min(bandLen * 0.72, 1e9); }
+      function barWidth(m, band) { return Math.min(CAP, (bandLen * band - (m - 1) * GAP) / m); }
 
-      if (!stackMode) {
-        const m = vis.length, inner = bandPad();
-        const bw = Math.max(2, Math.min(CAP, (inner - (m - 1) * GAP) / m));
+      if (rowMode) {
+        const s = vis[0];
+        let max = 0;
+        rows.forEach(r => { const v = val(r, s); if (v !== null) max = Math.max(max, v); });
+        rows.forEach((r, bi) => {
+          const y = bi * ROW_STEP, cy = y + ROW_NAME / 2, v = val(r, s);
+          const color = r.highlight && data.series.length === 1 ? "key" : s.color;
+          const entry = { band: bi, si: 0, s, v, color, nodes: [] };
+          const vw = v !== null ? labelW(bi) : 0;
+          const name = svg("text", { x: 0, y: cy, "dominant-baseline": "central", class: "ui-chart__tick ui-chart__tick--cat" }, gAxis);
+          const nm = truncate(cats[bi], Math.max(24, W - vw - 12), 12);
+          name.textContent = nm;
+          if (nm !== cats[bi]) svg("title", null, name).textContent = cats[bi];
+          if (v !== null) putLabel(gMarks, { x: W, y: cy, "text-anchor": "end", "dominant-baseline": "central" }, bi);
+          if (v !== null && v > 0 && max > 0) {
+            const rc = { x: 0, y: y + ROW_NAME + 4, w: Math.max(2, W * v / max), h: ROW_BAR };
+            entry.nodes.push(mkBar(gMarks, rc, s, "right", r.partial && s.role !== "comparison", color));
+            entry.rc = rc;
+            entry.tip = { x: rc.x + rc.w, y: rc.y + rc.h / 2 };
+          } else entry.tip = { x: 0, y: y + ROW_NAME + 4 + ROW_BAR / 2 };
+          ents.push(entry);
+          svg("rect", { x: 0, y: r1(y), width: W, height: ROW_STEP - ROW_GAP, fill: "transparent", class: "ui-chart__hit", "data-i": ents.length - 1 }, gHit);
+        });
+      } else if (!stackMode) {
+        const m = vis.length;
+        let bw = barWidth(m, BAND);
+        if (bw < THIN) { bw = barWidth(m, BAND_THIN); R = 0; thin = true; }
+        bw = Math.max(1, bw);
         const cluster = m * bw + (m - 1) * GAP;
         rows.forEach((r, bi) => {
           const x0 = bandStart + bandLen * bi + (bandLen - cluster) / 2;
@@ -822,11 +890,12 @@
           const txt = labelOf(en.band), w = textW(txt, 12);
           if (hor) {
             const tx = en.rc.x + en.rc.w + 8;
-            if (en.v > 0 && tx + w <= W - 2) svg("text", { x: tx, y: en.rc.y + en.rc.h / 2, "dominant-baseline": "central", class: "ui-chart__label" }, gMarks).textContent = txt;
-          } else if (w <= bandLen - 4 && en.v > 0) svg("text", { x: en.rc.x + en.rc.w / 2, y: en.rc.y - 6, "text-anchor": "middle", class: "ui-chart__label" }, gMarks).textContent = txt;
+            if (en.v > 0 && tx + labelW(en.band) <= W) putLabel(gMarks, { x: tx, y: en.rc.y + en.rc.h / 2, "dominant-baseline": "central" }, en.band);
+          } else if (w <= bandLen - 4 && en.v > 0) putLabel(gMarks, { x: en.rc.x + en.rc.w / 2, y: en.rc.y - 6, "text-anchor": "middle" }, en.band);
         });
       } else {
-        const thick = Math.min(CAP, bandPad());
+        let thick = Math.min(CAP, bandLen * BAND);
+        if (thick < THIN) { thick = bandLen * BAND_THIN; R = 0; thin = true; }
         rows.forEach((r, bi) => {
           const pos0 = bandStart + bandLen * bi + (bandLen - thick) / 2;
           const tot = totals[bi];
@@ -864,8 +933,8 @@
           svg("rect", { x: r1(bx), y: r1(by), width: r1(hw), height: r1(hh), fill: "transparent", class: "ui-chart__hit", "data-i": ents.length - 1 }, gHit);
           if (wantLabels && !pctMode && tot.pos > 0) {
             const txt = labelOf(bi), w = textW(txt, 12);
-            if (hor) { const tx = vpx(tot.pos) + 8; if (tx + w <= W - 2) svg("text", { x: tx, y: by + hh / 2, "dominant-baseline": "central", class: "ui-chart__label" }, gMarks).textContent = txt; }
-            else if (w <= bandLen - 4) svg("text", { x: bx + hw / 2, y: vpx(tot.pos) - 6, "text-anchor": "middle", class: "ui-chart__label" }, gMarks).textContent = txt;
+            if (hor) { const tx = vpx(tot.pos) + 8; if (tx + labelW(bi) <= W) putLabel(gMarks, { x: tx, y: by + hh / 2, "dominant-baseline": "central" }, bi); }
+            else if (w <= bandLen - 4) putLabel(gMarks, { x: bx + hw / 2, y: vpx(tot.pos) - 6, "text-anchor": "middle" }, bi);
           }
         });
       }

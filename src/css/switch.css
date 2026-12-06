@@ -10,8 +10,12 @@
   background: var(--text-3);
   transition: translate var(--duration-medium) var(--ease-bounce), background-color var(--duration-quick) var(--ease-smooth-out);
 }
-.ui-switch input:checked + .ui-switch__track { background: var(--accent); border-color: var(--accent); }
-.ui-switch input:checked + .ui-switch__track::after { translate: 16px 0; background: var(--control-knob); }
+/* 켬: 트랙은 check-fill, 손잡이는 check-mark(잉크 짝). consumer 프리셋에서도 체리가 되지 않는다 */
+.ui-switch input:checked + .ui-switch__track { background: var(--check-fill); border-color: var(--check-fill); }
+.ui-switch input:checked + .ui-switch__track::after { translate: 16px 0; background: var(--check-mark); }
+@media (hover: hover) {
+  .ui-switch:hover input:checked:not(:disabled) + .ui-switch__track { background: color-mix(in oklch, var(--check-fill) 86%, var(--bg)); border-color: color-mix(in oklch, var(--check-fill) 86%, var(--bg)); }
+}
 .ui-switch:has(input:disabled) { color: var(--text-disabled); cursor: not-allowed; }
 .ui-switch input:disabled + .ui-switch__track { border-color: var(--border); }
 .ui-switch input:disabled + .ui-switch__track::after { background: var(--border-strong); }

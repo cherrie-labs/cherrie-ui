@@ -7,7 +7,8 @@
 
 .ui-slider__input {
   --_p: 0;
-  --_fill: var(--accent);
+  /* 채운 트랙은 선택 표시와 같은 잉크(check-fill)다 */
+  --_fill: var(--check-fill);
   --_track: var(--control-track);
   -webkit-appearance: none; appearance: none;
   display: block; width: 100%; height: var(--_thumb); margin: 0; padding: 0;
@@ -35,8 +36,8 @@
   border: 2px solid var(--control-border); border-radius: var(--radius-full); background: var(--control-knob);
   transition: border-color var(--duration-quick) var(--ease-smooth-out), transform var(--duration-quick) var(--ease-smooth-out);
 }
-.ui-slider__input:active::-webkit-slider-thumb { border-color: var(--accent); transform: scale(1.1); }
-.ui-slider__input:active::-moz-range-thumb { border-color: var(--accent); transform: scale(1.1); }
+.ui-slider__input:active::-webkit-slider-thumb { border-color: var(--check-fill); transform: scale(1.1); }
+.ui-slider__input:active::-moz-range-thumb { border-color: var(--check-fill); transform: scale(1.1); }
 .ui-slider__input:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .ui-slider__input:focus-visible::-moz-range-thumb { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 

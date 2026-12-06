@@ -41,6 +41,13 @@ git tag는 아직 달지 않는다. 판을 내면 `tokens.json`의 `version`을 
 | 600px 미만에서 `ui-heading--2`가 18/26·600, `ui-heading--3`·`ui-card__title`이 17/24, 500px 이하 `ui-heading--1`이 22/28에서 24/32가 되고, 절·서랍 안 4단 소제목이 16/24·600이 된다. 절 제목(`ui-section__title`)과 알림 제목(`ui-alert__title`)은 `section-title`을 쓴다 | 제목 높이를 px로 못 박은 자리가 있으면 390px에서 다시 본다 |
 | 사진 칸(`ui-aspect`)에 `::after` 사진 고리(`photo-ring`, `z-index: 1`)가 생겼다 | 사진 위에 얹은 배지·단추는 `z-index: 2` 이상으로 둔다. `ui-aspect::after`를 제품이 따로 쓰고 있었다면 다른 요소로 옮긴다 |
 | 앱 틀 밖 `main`의 마지막 자식인 `ActionBar`가 767px 이하에서 `main` 아래 여백만큼 내려가 바닥에 붙는다 | `main`의 아래 여백을 `--page-bottom`으로 둔다(예: `--page-bottom: var(--space-64); padding-bottom: var(--page-bottom)`). 안 두면 지금처럼 여백 위에 멈춘다 |
+| 손가락 화면(`pointer: coarse`)과 600px 미만 화면에서 `ui-btn--sm`·`ui-input--sm`·`ui-select--sm`·`ui-segmented`(기본·`--sm`)와 `FilterBar`·DataTable 도구 줄·일괄 동작 줄·바닥 줄·`Pagination` 안의 컨트롤이 44px가 된다. 아이콘 단추·`xs` 단추의 44×44 누름 범위도 600px 미만 화면에 생긴다 | 작은 단추 높이(32·36px)에 맞춰 px로 짠 배치가 있으면 390px에서 다시 본다. 겉모양을 작게 둬야 하는 자리는 `ui-btn--icon`처럼 `::after` 누름 범위로 넓힌다 |
+| `SegmentedControl` 바깥 틀에 `control-border` 1px 선이 생겼다. 높이 변수는 칸 높이(`--_h`) 대신 틀 바깥 높이(`--_size`)다. 고른 칸은 600 굵기다 | 제품 CSS가 `.ui-segmented { --_h: … }`로 높이를 맞췄다면 `--_size`(틀 바깥 높이)로 바꾼다. 600px 미만에서 쪽 안 분할 선택이 넘치면 화면 끝까지 밀리므로, 쪽 여백을 제품 CSS로 준 화면은 `--page-gutter`를 같은 값으로 둔다 |
+| 「+N」(`ui-overflow__more`)이 거르기 칩 줄에서 칩 모양(`control-sm`·`radius-md`·13px·`surface` 바탕)이 된다 | +N 모양을 제품 CSS로 맞춰 뒀다면 지운다 |
+| 체크박스·라디오·스위치·슬라이더 채움·`SelectableCard`의 선택 표시가 `accent`·`text-on-accent`에서 `check-fill`·`check-mark`로 바뀌었다. consumer 프리셋에서도 체리가 아니라 잉크다. `SelectableCard`의 고른 바탕은 `accent-soft`에서 `surface`다 | 제품이 `--accent`를 바꿔 선택 표시 색을 맞췄다면 `--check-fill`·`--check-mark`를 같은 짝으로 바꾼다. 두 값의 대비가 3:1 아래로 내려가면 `check_contrast.py`가 실패한다 |
+| `MobileNav`의 고른 탭이 채운 아이콘으로 바뀌지 않는다. 같은 선 아이콘에 색만 `key`다. 두 번째(`data-weight="fill"`) 아이콘은 그리지 않는다 | 탭마다 넣은 두 번째 아이콘은 지워도 된다 |
+| `Pagination`·DataTable 바닥 줄이 600px 미만에서 건수 글자를 빼고 「이전 · 1 / 7 · 다음」만 가운데 둔다. `--compact` 쪽 넘김에도 위치 글자(`ui-pagination__position`)가 생겼고, 건수 글자에 `ui-pagination__range`가 붙었다 | 건수를 390px에서도 보여야 하면 쪽 넘김 밖 제품 글로 둔다 |
+| 차트 막대가 가늘어졌다(칸의 60%, 최대 20px, 끝 모서리 2px). 8px보다 가늘면 칸의 70%·모서리 0에 `is-thin`이다. 집계 중 막대는 45% 옅은 채움에서 30% 채움 + 계열색 1.5px 테두리가 됐다. 채움은 `color-mix(in oklab, …)`로 섞어 계열색의 색상각을 지킨다. 격자선이 `border-subtle`, 제목이 `type-section-title`이고, 그림 영역의 좌우 안쪽 여백이 없어졌다 | 차트 옆에 그림 영역 왼쪽 여백(28px)을 기대어 맞춘 글·범례가 있으면 다시 본다. 그림 폭이 400px 미만이면 x축 눈금이 5개 이하로 솎인다 |
 
 ### 새로 생긴 것
 
@@ -50,6 +57,8 @@ git tag는 아직 달지 않는다. 판을 내면 `tokens.json`의 `version`을 
 - **부품:** `ActionBar`(화면 주 동작 1~2개, 768px 미만에서 바닥에 붙음).
 - **변형:** `ui-badge--subtle`(회색 바탕, 점만 상태색), `ui-alert--outline`(흰 바탕, 테두리, 아이콘만 상태색), `ui-stat-group--joined`(통계 타일을 한 면으로), `ui-stat-group[data-format="exact|compact"]`, `ui-card--product`와 `ui-card__price`(상품 격자 카드), `ui-progress-track`과 `ui-progress__mark`(진행 막대 위 「오늘」 눈금), `ui-heading--display-lg`(랜딩 첫 제목), `ui-table-wrap--stack`·`ui-table--stack`(마크업 표 쌓기).
 - **차트:** `series[].role = "current" | "comparison"`(비교 계열이 함께 있을 때 지금 계열은 키 색, 비교 계열은 회색. 계열이 하나뿐이면 `data-1`), `spec.highlight`(한 계열 막대 차트에서 막대 하나만 키 색), `spec.partialFrom` 또는 행의 `partial: true`(집계가 끝나지 않은 구간을 옅은 막대·점선으로).
+- **차트:** 행의 `note`·`tone`(상태 글자 「 · 예산 넘음」을 값 라벨 뒤에 tone 글자색으로 붙인다. 막대 색은 그대로). 480px 미만 가로 막대는 이름·값을 막대 위 한 줄로 올린다. 선 끝 이름이 그려지면 범례를 숨긴다.
+- **Badge:** 아이콘 단추(`ui-btn--icon`) 안 마지막의 `ui-badge--count`가 아이콘 오른쪽 위 모서리에 겹쳐 붙는다. 어두운 테마의 중립 배지 바탕이 `surface-raised`다.
 - **FilterBar:** 거르기 묶음에 `data-narrow="sheet"`를 달면 600px 미만에서 「필터 N」 단추 뒤 시트로 접힌다.
 - **DataTable:** `th[data-narrow="title|end|meta|hide"]`, `data-narrow-select`, `Armatura.datatable.setCurrent(표, 키 | null)`(상세를 연 행에 `aria-current="true"`, 표시가 있는 동안 ↑↓가 옆 행 상세를 연다). 행 키보드 이동(↑↓ Home End Enter).
 - **누름 표시:** 단추·토글 단추·분할 선택 칸·필터 칩은 누르는 동안 `scale-medium`(0.97)으로 줄어든다. 행·메뉴 항목·탭·날짜 칸·트리 항목은 누르는 동안 `surface-pressed`를 칠한다.

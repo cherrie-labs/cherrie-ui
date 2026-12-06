@@ -29,6 +29,10 @@ textarea.ui-input { height: auto; min-height: 96px; padding: var(--space-8) var(
 .ui-input:disabled, .ui-select:disabled { background: var(--surface-sunken); color: var(--text-disabled); border-color: var(--border); cursor: not-allowed; }
 .ui-input[readonly] { background: var(--surface-sunken); border-color: var(--border); }
 .ui-input--sm, .ui-select--sm { height: var(--control-sm); font-size: var(--type-body-sm-size); }
+/* 손가락 화면·좁은 폭(600px 미만): 작은 입력 칸·선택 상자도 높이 44px 다. 옆의 44px 단추와 한 높이로 선다 */
+@media (pointer: coarse), (max-width: 599.98px) {
+  .ui-input--sm, .ui-select--sm { --control-sm: 44px; }
+}
 .ui-input--lg, .ui-select--lg { height: var(--control-lg); }
 
 .ui-input-wrap { position: relative; display: flex; align-items: center; }

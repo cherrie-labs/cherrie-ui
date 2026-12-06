@@ -25,7 +25,7 @@
 ```
 
 - 실제 `input`이 카드 안에 있고 카드가 `label`이라 어디를 눌러도 고른다. 이름·값·`checked`·`disabled`는 `input`이 가진다.
-- 고른 카드는 `accent` 테두리, `accent-soft` 바탕, 오른쪽 위 체크 표시다. 체크 선은 `Checkbox`처럼 그려지는 인라인 svg다.
+- 고른 카드는 `check-fill` 테두리(1px 선 + 1px 그림자), `surface` 바탕 그대로, 오른쪽 위 표시는 `check-fill` 바탕에 `check-mark` 체크다. consumer 프리셋에서도 체리가 아니라 잉크다. 체크 선은 `Checkbox`처럼 그려지는 인라인 svg다.
 - 가격(`__price`)은 제목과 같은 `title` 크기에 `tabular-nums`다. 카드 안에서 가격이 이름보다 먼저 읽히지 않게 한다. 단위·주기는 `small`로 붙인다.
 - 마우스가 있는 기기에서만 올렸을 때 테두리가 진해진다(`(hover: hover)`). 손가락 화면에서는 누른 뒤 hover 모양이 남지 않는다.
 - 추천은 제목 옆 `Badge`다. 꺼진 카드는 `disabled`다.

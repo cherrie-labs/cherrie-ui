@@ -22,7 +22,7 @@
 ## 행동
 
 - 스크립트는 없다. 체크박스 입력이 상태를 갖고 CSS가 모양을 따라간다.
-- 꺼진 바탕은 `control-track`, 윤곽은 `control-border`, 켜진 손잡이는 두 테마 모두 `control-knob`(흰색)이다(2026-12-06).
+- 꺼진 바탕은 `control-track`, 윤곽은 `control-border`다. 켜진 트랙은 `check-fill`, 켜진 손잡이는 `check-mark`다(잉크 짝). consumer 프리셋에서도 체리가 되지 않는다. 마우스를 올리면 켜진 트랙이 `check-fill` 86% 섞음이 된다.
 
 ## 움직임
 

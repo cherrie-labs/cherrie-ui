@@ -11,14 +11,22 @@
 /* 절 제목 뒤에 이어 둘 때: 제목과 한 묶음으로 붙지 않게 24 떨어진다(머리 줄 gap 12 + 12) */
 .ui-section__title + .ui-filter-bar { margin-left: var(--space-12); }
 
-/* 한 줄 한 높이: 줄 안의 입력·선택 상자·단추·분할 단추를 control-sm 으로 맞춘다.
-   손가락 화면(pointer: coarse)에서는 토큰이 control-sm 을 36px 로 올리므로 따라 커진다 */
+/* 한 줄 한 높이·한 글자: 줄 안의 입력·선택 상자·단추·분할 선택·칩·복합 입력 칸을 control-sm 높이와 body-sm 글자로 맞춘다.
+   손가락 화면(pointer: coarse)과 좁은 폭(600px 미만)에서는 줄의 control-sm 을 44px 로 올려 모두 따라 커진다 */
 .ui-filter-bar :is(.ui-input, .ui-select) { height: var(--control-sm); font-size: var(--type-body-sm-size); }
-.ui-filter-bar .ui-btn { --_h: var(--control-sm); }
-.ui-filter-bar .ui-segmented { --_h: calc(var(--control-sm) - var(--space-4)); }
-/* 복합 입력 칸(Combobox·MultiSelect·TagInput) 틀도 control-sm 으로 맞춘다. 칸 안 태그(26px)가 위아래 가운데에 온다 */
+.ui-filter-bar .ui-btn { --_h: var(--control-sm); font-size: var(--type-body-sm-size); }
+.ui-filter-bar .ui-segmented { --_size: var(--control-sm); }
+.ui-filter-bar .ui-segmented__item { font-size: var(--type-body-sm-size); }
+/* 복합 입력 칸(Combobox·MultiSelect·TagInput) 틀도 control-sm 높이다. 칸 안 태그가 위아래 가운데에 온다.
+   여러 개를 고른 MultiSelect 는 칸에서 나가면 「+N」으로 줄어 한 줄이라 높이가 control-sm 에서 늘지 않는다 */
 .ui-filter-bar :is(.ui-combobox__control, .ui-multi-select__control, .ui-tag-input__control) { min-height: var(--control-sm); }
-.ui-filter-bar :is(.ui-multi-select__control, .ui-tag-input__control) { padding-top: calc((var(--control-sm) - 26px) / 2); padding-bottom: calc((var(--control-sm) - 26px) / 2); }
+.ui-filter-bar :is(.ui-multi-select__control, .ui-tag-input__control) { align-items: center; padding-top: 0; padding-bottom: 0; }
+.ui-filter-bar :is(.ui-combobox__input, .ui-multi-select__input, .ui-tag-input__input) { font-size: var(--type-body-sm-size); }
+.ui-filter-bar .ui-multi-select:not(:focus-within) .ui-multi-select__control { height: var(--control-sm); }
+/* 좁은 폭에서 「필터」 시트(.ui-filter-bar__sheet)로 옮겨진 칩·입력 칸은 바 밖이라 바의 값을 받지 못한다. 시트 루트에도 같은 값을 준다 */
+@media (pointer: coarse), (max-width: 599.98px) {
+  .ui-filter-bar, .ui-filter-bar__sheet { --control-sm: 44px; }
+}
 
 /* 칩이 많은 묶음은 OverflowList 에 담아 한 줄로 둔다. 묶음의 기본 폭을 작게 잡아 검색 칸 옆 남은 폭을 나눠 쓰게 하고,
    한 줄에 들지 않는 칩은 +N 뒤로 간다. 기본 폭이 칩 전체 폭이면 묶음이 통째로 다음 줄로 내려간다 */

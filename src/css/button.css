@@ -17,12 +17,15 @@ a.ui-btn { text-decoration: none; }
 .ui-btn--lg { --_h: var(--control-lg); --_px: var(--space-20); font-size: var(--type-title-size); }
 .ui-btn--block { display: flex; width: 100%; }
 .ui-btn--icon { --_px: 0; width: var(--_h); }
+/* 아이콘 단추 안 건수 배지(ui-badge--count)는 단추 오른쪽 위 모서리에 겹친다(자리는 badge.css) */
+.ui-btn--icon:has(> .ui-badge--count) { position: relative; }
 
 .ui-btn--primary { background: var(--accent); color: var(--text-on-accent); }
 
 /* 키 단추: 화면에 하나뿐인 결정적 동작(결제하기·가입하기)에만. 브랜드 체리 */
 .ui-btn--key { background: var(--key-solid); color: var(--text-on-key); font-weight: 600; }
 
+/* 누르거나 입력하는 요소의 테두리는 control-border 하나다(입력 칸·선택 상자·칩·토글·+N·분할 선택 틀과 같다) */
 .ui-btn--secondary { background: var(--surface); color: var(--text); border-color: var(--control-border); }
 
 .ui-btn--ghost { background: transparent; color: var(--text); }
@@ -52,9 +55,17 @@ a.ui-btn { text-decoration: none; }
 /* 불러오는 중인 단추는 다시 눌리지 않는다. 포인터는 여기서 막고, 키보드·스크립트 클릭은 코어(00-core.js)가 막는다 */
 .ui-btn[aria-busy="true"] { cursor: progress; pointer-events: none; }
 
-/* 손가락 화면: 아이콘 단추와 xs 단추는 보이는 크기를 그대로 두고 누름 범위만 44px 로 넓힌다.
+/* 손가락 화면(pointer: coarse)과 좁은 폭(600px 미만): 기본 단추와 작은 단추(--sm)가 모두 높이 44px 이다.
+   한 화면의 글자 단추가 40·44 두 높이로 갈리지 않게 한다. 단추 안의 control-md·control-sm 을 44px 로 바꿔 --_h 가 따라온다.
+   손가락 화면은 tokens.css 가 control-md 를 이미 44px 로 두고, 마우스를 쓰는 좁은 화면은 여기서 올린다.
+   아이콘 단추는 보이는 크기를 두고 아래 ::after 로 누름 범위만 넓힌다 */
+@media (pointer: coarse), (max-width: 599.98px) {
+  .ui-btn:not(.ui-btn--icon) { --control-md: 44px; }
+  .ui-btn--sm { --control-sm: 44px; }
+}
+/* 아이콘 단추와 xs 단추는 보이는 크기를 그대로 두고 누름 범위만 44×44px 로 넓힌다.
    :where 로 감싸 position 을 약하게 건다 — 칸 끝에 절대 위치로 붙은 단추(DateInput 달력 단추 등)를 밀어내지 않는다 */
-@media (pointer: coarse) {
+@media (pointer: coarse), (max-width: 599.98px) {
   :where(.ui-btn--icon, .ui-btn--xs) { position: relative; }
   .ui-btn:is(.ui-btn--icon, .ui-btn--xs)::after { content: ""; position: absolute; inset: min(0px, calc((var(--_h) - 44px) / 2)); }
 }

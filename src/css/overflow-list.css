@@ -9,8 +9,9 @@
 .ui-overflow__panel-list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); }
 /* 실측은 문서 흐름 밖에서 한다. 보이는 항목을 잠깐 늘려 놓지 않는다. */
 .ui-overflow__measure { position: fixed; left: -10000px; top: 0; display: flex; width: max-content; visibility: hidden; pointer-events: none; }
-/* +N 단추: 표식 줄 안의 조작 요소다. 단추 크기(32px)가 아니라 옆 항목의 높이·모서리를 따르고,
-   바탕 없이 테두리로만 누를 수 있음을 알린다. 항목이 태그면 22px·모서리 4, 아바타면 아바타 높이다 */
+/* +N 단추: 줄 안의 조작 요소다. 테두리는 다른 조작 요소와 같은 control-border 이고, 높이·모서리·글자는 옆 항목을 따른다.
+   항목 종류는 :has 로 가른다 — 태그 줄이면 태그(22px·모서리 4), 거르기 칩 줄이면 칩(control-sm·모서리 8·13px·surface 바탕),
+   아바타 줄이면 원이다. 단추 클래스(ui-btn--sm 등)를 함께 달아도 이 모양이 이긴다 */
 .ui-overflow .ui-overflow__more {
   --_h: auto;
   align-self: stretch; min-height: 22px; height: auto; padding: 0 var(--space-8);
@@ -19,6 +20,12 @@
 }
 @media (hover: hover) { .ui-overflow .ui-overflow__more:hover { background: var(--surface-hover); border-color: var(--border-hover); color: var(--text); } }
 .ui-overflow .ui-overflow__more[aria-expanded="true"] { background: var(--surface-hover); border-color: var(--border-hover); color: var(--text); }
-/* 항목이 아바타(원)면 +N 도 원이다 — 높이와 같은 폭, 모서리 끝까지 */
+/* 거르기 칩 줄: 칩과 같은 높이·모서리·글자·바탕 */
+.ui-overflow:has(.ui-overflow__item .ui-tag--filter, .ui-overflow__item.ui-tag--filter) .ui-overflow__more {
+  align-self: center; height: var(--control-sm); min-height: 0; padding: 0 var(--space-12);
+  border-radius: var(--radius-md); background: var(--surface); color: var(--text-2);
+  font: 400 var(--type-body-sm-size)/var(--type-body-sm-line) var(--font-sans);
+}
+/* 아바타 줄: 원 — 높이와 같은 폭, 모서리 끝까지 */
 .ui-overflow:has(.ui-overflow__item.ui-avatar, .ui-overflow__item .ui-avatar) .ui-overflow__more { --_s: 32px; align-self: center; width: var(--_s); height: var(--_s); min-height: 0; padding: 0; border-radius: var(--radius-full); justify-content: center; }
 .ui-overflow:has(.ui-avatar--sm) .ui-overflow__more { --_s: 24px; font-size: 11px; }

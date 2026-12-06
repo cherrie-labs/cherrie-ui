@@ -24,11 +24,11 @@
 - `data-unit`은 값 뒤에 붙일 단위, `data-format="comma"`는 천 단위 쉼표다.
 - 명령형: `Armatura.slider.set(el, value)`.
 - 키보드는 네이티브 그대로다. 화살표 키·Home·End·PageUp·PageDown이 먹는다.
-- 빈 트랙은 `control-track`, 손잡이는 `control-knob`(흰색) + `control-border` 윤곽이다. 현재값(`ui-slider__value`)은 아래 최소·최대와 같은 본문 글꼴 + `tabular-nums`다(2026-12-06).
+- 채운 트랙은 `check-fill`(선택 표시와 같은 잉크), 빈 트랙은 `control-track`, 손잡이는 `control-knob`(흰색) + `control-border` 윤곽이다. 현재값(`ui-slider__value`)은 아래 최소·최대와 같은 본문 글꼴 + `tabular-nums`다(2026-12-06).
 
 ## 움직임
 
-- 누르는 동안 손잡이가 `scale(1.1)`로 커지고 테두리가 `accent`가 된다. `duration-quick`, `ease-smooth-out`.
+- 누르는 동안 손잡이가 `scale(1.1)`로 커지고 테두리가 `check-fill`이 된다. `duration-quick`, `ease-smooth-out`.
 
 ## 소비자가 주는 것
 

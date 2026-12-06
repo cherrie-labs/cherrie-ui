@@ -46,6 +46,21 @@
 - 배지를 눌러 동작하게 만들지 않는다. 눌러야 하면 `Button`이나 필터 칩을 쓴다.
 - 색만 다르고 글자가 같은 배지를 나란히 두지 않는다.
 
+## 아이콘 단추 위 건수
+
+```html
+<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="알림, 읽지 않은 알림 5개">
+  <i class="ui-icon" data-icon="bell"></i><span class="ui-badge ui-badge--count" aria-hidden="true">5</span>
+</button>
+```
+
+- 아이콘 단추(`ui-btn--icon`) 안 마지막에 `ui-badge--count`를 넣으면 아이콘 오른쪽 위 모서리에 겹쳐 붙는다. 18px 원에 11px 600 숫자, 바탕색 2px 고리다. 배지는 누름을 가로채지 않고, 단추의 누를 자리는 손가락 화면·600px 미만에서 44×44px다.
+- 건수는 단추 이름(`aria-label`)에 넣고 배지는 `aria-hidden`이다.
+
+## 어두운 테마
+
+- 중립 배지(수식어 없음·`--subtle`)는 어두운 테마에서 `surface-raised` 바탕이다. `surface-sunken`은 페이지 바탕(`bg`)과 거의 같아 끝까지 붙은 목록 행 위에서 배지 모양이 사라진다. 고른 행·지금 행(`aria-selected="true"`·`aria-current`) 안에서는 행 바탕(`accent-soft`)이 `surface-raised`와 같은 단계라, 한 단계 더 밝은 `control-selected` 바탕이다.
+
 ## 좁은 폭과 넘침
 
 - 배지는 flex 항목이어도 줄어들지 않는다(`flex: none`). 칸이 배지보다 좁을 때만 글자가 말줄임표로 끝난다. 말줄임표가 붙도록 스크립트가 맨 글자를 `ui-badge__text`로 감싼다(마크업에 직접 써도 된다). 글자가 요소 사이에 흩어져 있으면 감싸지 않는다.
