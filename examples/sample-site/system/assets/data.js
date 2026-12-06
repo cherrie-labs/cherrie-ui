@@ -10217,7 +10217,7 @@ window.SystemData = {
       "key": "getting-started",
       "href": "getting-started.html",
       "label": "시작하기",
-      "exists": false
+      "exists": true
      },
      {
       "key": "principles",
@@ -10242,55 +10242,55 @@ window.SystemData = {
       "key": "foundations-color",
       "href": "foundations-color.html",
       "label": "색",
-      "exists": false
+      "exists": true
      },
      {
       "key": "foundations-type",
       "href": "foundations-type.html",
       "label": "글자",
-      "exists": false
+      "exists": true
      },
      {
       "key": "foundations-space",
       "href": "foundations-space.html",
       "label": "간격",
-      "exists": false
+      "exists": true
      },
      {
       "key": "foundations-radius",
       "href": "foundations-radius.html",
       "label": "모서리",
-      "exists": false
+      "exists": true
      },
      {
       "key": "foundations-shadow",
       "href": "foundations-shadow.html",
       "label": "그림자",
-      "exists": false
+      "exists": true
      },
      {
       "key": "foundations-motion",
       "href": "foundations-motion.html",
       "label": "움직임",
-      "exists": false
+      "exists": true
      },
      {
       "key": "foundations-icons",
       "href": "foundations-icons.html",
       "label": "아이콘",
-      "exists": false
+      "exists": true
      },
      {
       "key": "foundations-layout",
       "href": "foundations-layout.html",
       "label": "레이아웃",
-      "exists": false
+      "exists": true
      },
      {
       "key": "foundations-accessibility",
       "href": "foundations-accessibility.html",
       "label": "접근성",
-      "exists": false
+      "exists": true
      }
     ],
     "components": false
@@ -10316,25 +10316,25 @@ window.SystemData = {
       "key": "patterns",
       "href": "patterns.html",
       "label": "패턴",
-      "exists": false
+      "exists": true
      },
      {
       "key": "content",
       "href": "content.html",
       "label": "문구",
-      "exists": false
+      "exists": true
      },
      {
       "key": "changelog",
       "href": "changelog.html",
       "label": "변경 기록",
-      "exists": false
+      "exists": true
      },
      {
       "key": "contributing",
       "href": "contributing.html",
       "label": "기여",
-      "exists": false
+      "exists": true
      }
     ],
     "components": false
@@ -10839,1225 +10839,1225 @@ window.SystemData = {
     "name": "neutral-0",
     "kind": "색",
     "hint": "원시 회색.",
-    "href": "tokens.html#token-neutral-0"
+    "href": "foundations-color.html#token-neutral-0"
    },
    {
     "name": "neutral-50",
     "kind": "색",
     "hint": "원시 회색.",
-    "href": "tokens.html#token-neutral-50"
+    "href": "foundations-color.html#token-neutral-50"
    },
    {
     "name": "neutral-100",
     "kind": "색",
     "hint": "원시 회색.",
-    "href": "tokens.html#token-neutral-100"
+    "href": "foundations-color.html#token-neutral-100"
    },
    {
     "name": "neutral-200",
     "kind": "색",
     "hint": "원시 회색.",
-    "href": "tokens.html#token-neutral-200"
+    "href": "foundations-color.html#token-neutral-200"
    },
    {
     "name": "neutral-300",
     "kind": "색",
     "hint": "원시 회색.",
-    "href": "tokens.html#token-neutral-300"
+    "href": "foundations-color.html#token-neutral-300"
    },
    {
     "name": "neutral-400",
     "kind": "색",
     "hint": "원시 회색.",
-    "href": "tokens.html#token-neutral-400"
+    "href": "foundations-color.html#token-neutral-400"
    },
    {
     "name": "neutral-500",
     "kind": "색",
     "hint": "원시 회색.",
-    "href": "tokens.html#token-neutral-500"
+    "href": "foundations-color.html#token-neutral-500"
    },
    {
     "name": "neutral-600",
     "kind": "색",
     "hint": "원시 회색.",
-    "href": "tokens.html#token-neutral-600"
+    "href": "foundations-color.html#token-neutral-600"
    },
    {
     "name": "neutral-700",
     "kind": "색",
     "hint": "원시 회색.",
-    "href": "tokens.html#token-neutral-700"
+    "href": "foundations-color.html#token-neutral-700"
    },
    {
     "name": "neutral-750",
     "kind": "색",
     "hint": "밝은 테마의 보조 글자(text-2)와 어두운 테마의 border.",
-    "href": "tokens.html#token-neutral-750"
+    "href": "foundations-color.html#token-neutral-750"
    },
    {
     "name": "neutral-800",
     "kind": "색",
     "hint": "원시 회색.",
-    "href": "tokens.html#token-neutral-800"
+    "href": "foundations-color.html#token-neutral-800"
    },
    {
     "name": "neutral-850",
     "kind": "색",
     "hint": "원시 회색.",
-    "href": "tokens.html#token-neutral-850"
+    "href": "foundations-color.html#token-neutral-850"
    },
    {
     "name": "neutral-900",
     "kind": "색",
     "hint": "원시 회색.",
-    "href": "tokens.html#token-neutral-900"
+    "href": "foundations-color.html#token-neutral-900"
    },
    {
     "name": "neutral-950",
     "kind": "색",
     "hint": "원시 회색.",
-    "href": "tokens.html#token-neutral-950"
+    "href": "foundations-color.html#token-neutral-950"
    },
    {
     "name": "brand-50",
     "kind": "색",
     "hint": "원시 브랜드 색(기본 스타일: 체리 캔디).",
-    "href": "tokens.html#token-brand-50"
+    "href": "foundations-color.html#token-brand-50"
    },
    {
     "name": "brand-100",
     "kind": "색",
     "hint": "원시 브랜드 색(기본 스타일: 체리 캔디).",
-    "href": "tokens.html#token-brand-100"
+    "href": "foundations-color.html#token-brand-100"
    },
    {
     "name": "brand-200",
     "kind": "색",
     "hint": "원시 브랜드 색(기본 스타일: 체리 캔디).",
-    "href": "tokens.html#token-brand-200"
+    "href": "foundations-color.html#token-brand-200"
    },
    {
     "name": "brand-300",
     "kind": "색",
     "hint": "원시 브랜드 색(기본 스타일: 체리 캔디).",
-    "href": "tokens.html#token-brand-300"
+    "href": "foundations-color.html#token-brand-300"
    },
    {
     "name": "brand-400",
     "kind": "색",
     "hint": "원시 브랜드 색(기본 스타일: 체리 캔디).",
-    "href": "tokens.html#token-brand-400"
+    "href": "foundations-color.html#token-brand-400"
    },
    {
     "name": "brand-500",
     "kind": "색",
     "hint": "원시 브랜드 색(기본 스타일: 체리 캔디).",
-    "href": "tokens.html#token-brand-500"
+    "href": "foundations-color.html#token-brand-500"
    },
    {
     "name": "brand-600",
     "kind": "색",
     "hint": "원시 브랜드 색(기본 스타일: 체리 캔디).",
-    "href": "tokens.html#token-brand-600"
+    "href": "foundations-color.html#token-brand-600"
    },
    {
     "name": "brand-700",
     "kind": "색",
     "hint": "원시 브랜드 색(기본 스타일: 체리 캔디).",
-    "href": "tokens.html#token-brand-700"
+    "href": "foundations-color.html#token-brand-700"
    },
    {
     "name": "brand-800",
     "kind": "색",
     "hint": "원시 브랜드 색(기본 스타일: 체리 캔디).",
-    "href": "tokens.html#token-brand-800"
+    "href": "foundations-color.html#token-brand-800"
    },
    {
     "name": "brand-900",
     "kind": "색",
     "hint": "원시 브랜드 색(기본 스타일: 체리 캔디).",
-    "href": "tokens.html#token-brand-900"
+    "href": "foundations-color.html#token-brand-900"
    },
    {
     "name": "bg",
     "kind": "색",
     "hint": "페이지 바탕.",
-    "href": "tokens.html#token-bg"
+    "href": "foundations-color.html#token-bg"
    },
    {
     "name": "bg-subtle",
     "kind": "색",
     "hint": "페이지의 두 번째 바탕(사이드바·설정 화면 바깥).",
-    "href": "tokens.html#token-bg-subtle"
+    "href": "foundations-color.html#token-bg-subtle"
    },
    {
     "name": "bg-side",
     "kind": "색",
     "hint": "앱 틀 사이드 영역 바탕.",
-    "href": "tokens.html#token-bg-side"
+    "href": "foundations-color.html#token-bg-side"
    },
    {
     "name": "bg-side-hover",
     "kind": "색",
     "hint": "bg-side 위 메뉴 항목에 포인터가 올라갔을 때의 바탕.",
-    "href": "tokens.html#token-bg-side-hover"
+    "href": "foundations-color.html#token-bg-side-hover"
    },
    {
     "name": "surface",
     "kind": "색",
     "hint": "카드·표·입력 칸·패널의 바탕.",
-    "href": "tokens.html#token-surface"
+    "href": "foundations-color.html#token-surface"
    },
    {
     "name": "surface-raised",
     "kind": "색",
     "hint": "떠 있는 면(대화상자·메뉴·토스트)의 바탕.",
-    "href": "tokens.html#token-surface-raised"
+    "href": "foundations-color.html#token-surface-raised"
    },
    {
     "name": "surface-sunken",
     "kind": "색",
     "hint": "움푹한 면(코드 블록·읽기 전용 칸·스켈레톤·꺼진 스위치 바탕).",
-    "href": "tokens.html#token-surface-sunken"
+    "href": "foundations-color.html#token-surface-sunken"
    },
    {
     "name": "surface-hover",
     "kind": "색",
     "hint": "누를 수 있는 행·고스트 단추에 포인터가 올라갔을 때의 바탕.",
-    "href": "tokens.html#token-surface-hover"
+    "href": "foundations-color.html#token-surface-hover"
    },
    {
     "name": "surface-pressed",
     "kind": "색",
     "hint": "누를 수 있는 행·고스트 단추를 누르고 있는 동안의 바탕.",
-    "href": "tokens.html#token-surface-pressed"
+    "href": "foundations-color.html#token-surface-pressed"
    },
    {
     "name": "border",
     "kind": "색",
     "hint": "카드·입력 묶음 틀·표 바깥 틀·표 머리 아래 선처럼 묶음의 경계인 1px 선.",
-    "href": "tokens.html#token-border"
+    "href": "foundations-color.html#token-border"
    },
    {
     "name": "border-subtle",
     "kind": "색",
     "hint": "묶음 안의 옅은 선: 표 행 사이·목록 구분선·차트 격자선·요약 칸 사이.",
-    "href": "tokens.html#token-border-subtle"
+    "href": "foundations-color.html#token-border-subtle"
    },
    {
     "name": "border-strong",
     "kind": "색",
     "hint": "border보다 한 단계 진한 구분선.",
-    "href": "tokens.html#token-border-strong"
+    "href": "foundations-color.html#token-border-strong"
    },
    {
     "name": "border-hover",
     "kind": "색",
     "hint": "조작 요소에 포인터가 올라갔을 때의 테두리.",
-    "href": "tokens.html#token-border-hover"
+    "href": "foundations-color.html#token-border-hover"
    },
    {
     "name": "control-track",
     "kind": "색",
     "hint": "조작 요소의 빈 바탕: 슬라이더·진행 막대의 비어 있는 트랙, 꺼진 스위치 바탕, 스켈레톤 블록.",
-    "href": "tokens.html#token-control-track"
+    "href": "foundations-color.html#token-control-track"
    },
    {
     "name": "control-knob",
     "kind": "색",
     "hint": "스위치·슬라이더 손잡이.",
-    "href": "tokens.html#token-control-knob"
+    "href": "foundations-color.html#token-control-knob"
    },
    {
     "name": "control-border",
     "kind": "색",
     "hint": "누르거나 입력하는 요소의 테두리: 입력 칸·선택 상자·OTP 칸·숫자 입력 칸·보조 단추·칩·토글·「+N」 더보기·파일 올리기 점선.",
-    "href": "tokens.html#token-control-border"
+    "href": "foundations-color.html#token-control-border"
    },
    {
     "name": "check-border",
     "kind": "색",
     "hint": "체크박스·라디오·스위치 트랙·슬라이더 손잡이처럼 테두리가 곧 모양인 표식의 꺼진 윤곽.",
-    "href": "tokens.html#token-check-border"
+    "href": "foundations-color.html#token-check-border"
    },
    {
     "name": "control-selected",
     "kind": "색",
     "hint": "세그먼트 컨트롤처럼 같은 틀 안에서 고른 칸의 바탕.",
-    "href": "tokens.html#token-control-selected"
+    "href": "foundations-color.html#token-control-selected"
    },
    {
     "name": "text",
     "kind": "색",
     "hint": "제목·본문 글자.",
-    "href": "tokens.html#token-text"
+    "href": "foundations-color.html#token-text"
    },
    {
     "name": "text-2",
     "kind": "색",
     "hint": "보조 본문·설명 글자.",
-    "href": "tokens.html#token-text-2"
+    "href": "foundations-color.html#token-text-2"
    },
    {
     "name": "text-3",
     "kind": "색",
     "hint": "메타 정보·자리표시 글자·표 머리.",
-    "href": "tokens.html#token-text-3"
+    "href": "foundations-color.html#token-text-3"
    },
    {
     "name": "text-disabled",
     "kind": "색",
     "hint": "꺼진 조작 요소의 글자.",
-    "href": "tokens.html#token-text-disabled"
+    "href": "foundations-color.html#token-text-disabled"
    },
    {
     "name": "text-on-accent",
     "kind": "색",
     "hint": "accent 바탕(주 단추) 위의 글자와 아이콘.",
-    "href": "tokens.html#token-text-on-accent"
+    "href": "foundations-color.html#token-text-on-accent"
    },
    {
     "name": "accent",
     "kind": "색",
     "hint": "주 동작 색(기본 스타일: 검정).",
-    "href": "tokens.html#token-accent"
+    "href": "foundations-color.html#token-accent"
    },
    {
     "name": "accent-hover",
     "kind": "색",
     "hint": "accent 바탕에 포인터가 올라갔을 때.",
-    "href": "tokens.html#token-accent-hover"
+    "href": "foundations-color.html#token-accent-hover"
    },
    {
     "name": "accent-pressed",
     "kind": "색",
     "hint": "accent 바탕을 누르고 있는 동안.",
-    "href": "tokens.html#token-accent-pressed"
+    "href": "foundations-color.html#token-accent-pressed"
    },
    {
     "name": "accent-soft",
     "kind": "색",
     "hint": "선택된 행·선택된 메뉴 항목·내 말풍선의 옅은 바탕(회색).",
-    "href": "tokens.html#token-accent-soft"
+    "href": "foundations-color.html#token-accent-soft"
    },
    {
     "name": "accent-soft-hover",
     "kind": "색",
     "hint": "accent-soft 바탕에 포인터가 올라갔을 때.",
-    "href": "tokens.html#token-accent-soft-hover"
+    "href": "foundations-color.html#token-accent-soft-hover"
    },
    {
     "name": "accent-text",
     "kind": "색",
     "hint": "링크·선택된 탭 글자·강조 숫자.",
-    "href": "tokens.html#token-accent-text"
+    "href": "foundations-color.html#token-accent-text"
    },
    {
     "name": "check-fill",
     "kind": "색",
     "hint": "선택 표시의 바탕: 켜진 체크박스·라디오·스위치, 슬라이더 채움, 고른 선택 카드·썸네일 테두리.",
-    "href": "tokens.html#token-check-fill"
+    "href": "foundations-color.html#token-check-fill"
    },
    {
     "name": "check-mark",
     "kind": "색",
     "hint": "check-fill 위의 체크 모양과 라디오 점.",
-    "href": "tokens.html#token-check-mark"
+    "href": "foundations-color.html#token-check-mark"
    },
    {
     "name": "focus-ring",
     "kind": "색",
     "hint": "키보드 포커스 윤곽선 2px, 오프셋 2px.",
-    "href": "tokens.html#token-focus-ring"
+    "href": "foundations-color.html#token-focus-ring"
    },
    {
     "name": "key",
     "kind": "색",
     "hint": "브랜드 키 컬러(체리 캔디).",
-    "href": "tokens.html#token-key"
+    "href": "foundations-color.html#token-key"
    },
    {
     "name": "key-solid",
     "kind": "색",
     "hint": "키 단추(ui-btn--key)의 바탕.",
-    "href": "tokens.html#token-key-solid"
+    "href": "foundations-color.html#token-key-solid"
    },
    {
     "name": "key-solid-hover",
     "kind": "색",
     "hint": "key-solid 바탕에 포인터가 올라갔을 때.",
-    "href": "tokens.html#token-key-solid-hover"
+    "href": "foundations-color.html#token-key-solid-hover"
    },
    {
     "name": "key-solid-pressed",
     "kind": "색",
     "hint": "key-solid 바탕을 누르고 있는 동안.",
-    "href": "tokens.html#token-key-solid-pressed"
+    "href": "foundations-color.html#token-key-solid-pressed"
    },
    {
     "name": "text-on-key",
     "kind": "색",
     "hint": "key-solid 바탕 위의 글자와 아이콘.",
-    "href": "tokens.html#token-text-on-key"
+    "href": "foundations-color.html#token-text-on-key"
    },
    {
     "name": "key-text",
     "kind": "색",
     "hint": "키 컬러 글자.",
-    "href": "tokens.html#token-key-text"
+    "href": "foundations-color.html#token-key-text"
    },
    {
     "name": "focus-ring-danger",
     "kind": "색",
     "hint": "오류 문맥(aria-invalid=\"true\" 칸, 그 칸을 바로 담은 틀, 오류 알림 상자) 안의 포커스 윤곽선.",
-    "href": "tokens.html#token-focus-ring-danger"
+    "href": "foundations-color.html#token-focus-ring-danger"
    },
    {
     "name": "success",
     "kind": "색",
     "hint": "상태 success(성공·완료·정상)의 진한 색.",
-    "href": "tokens.html#token-success"
+    "href": "foundations-color.html#token-success"
    },
    {
     "name": "success-soft",
     "kind": "색",
     "hint": "상태 success의 옅은 바탕(배지·알림 상자).",
-    "href": "tokens.html#token-success-soft"
+    "href": "foundations-color.html#token-success-soft"
    },
    {
     "name": "success-text",
     "kind": "색",
     "hint": "상태 success의 글자.",
-    "href": "tokens.html#token-success-text"
+    "href": "foundations-color.html#token-success-text"
    },
    {
     "name": "warning",
     "kind": "색",
     "hint": "상태 warning(주의·기다림·검토 필요)의 진한 색.",
-    "href": "tokens.html#token-warning"
+    "href": "foundations-color.html#token-warning"
    },
    {
     "name": "warning-soft",
     "kind": "색",
     "hint": "상태 warning의 옅은 바탕(배지·알림 상자).",
-    "href": "tokens.html#token-warning-soft"
+    "href": "foundations-color.html#token-warning-soft"
    },
    {
     "name": "warning-text",
     "kind": "색",
     "hint": "상태 warning의 글자.",
-    "href": "tokens.html#token-warning-text"
+    "href": "foundations-color.html#token-warning-text"
    },
    {
     "name": "danger",
     "kind": "색",
     "hint": "상태 danger(막힘·실패·되돌릴 수 없는 동작)의 진한 색.",
-    "href": "tokens.html#token-danger"
+    "href": "foundations-color.html#token-danger"
    },
    {
     "name": "danger-hover",
     "kind": "색",
     "hint": "위험 단추(danger 바탕)에 포인터가 올라갔을 때.",
-    "href": "tokens.html#token-danger-hover"
+    "href": "foundations-color.html#token-danger-hover"
    },
    {
     "name": "danger-pressed",
     "kind": "색",
     "hint": "위험 단추를 누르고 있는 동안.",
-    "href": "tokens.html#token-danger-pressed"
+    "href": "foundations-color.html#token-danger-pressed"
    },
    {
     "name": "text-on-danger",
     "kind": "색",
     "hint": "danger·danger-hover·danger-pressed 바탕(위험 단추) 위의 글자와 아이콘.",
-    "href": "tokens.html#token-text-on-danger"
+    "href": "foundations-color.html#token-text-on-danger"
    },
    {
     "name": "danger-soft",
     "kind": "색",
     "hint": "상태 danger의 옅은 바탕(배지·알림 상자).",
-    "href": "tokens.html#token-danger-soft"
+    "href": "foundations-color.html#token-danger-soft"
    },
    {
     "name": "danger-text",
     "kind": "색",
     "hint": "상태 danger의 글자.",
-    "href": "tokens.html#token-danger-text"
+    "href": "foundations-color.html#token-danger-text"
    },
    {
     "name": "info",
     "kind": "색",
     "hint": "상태 info(진행 중·안내·새 소식)의 진한 색.",
-    "href": "tokens.html#token-info"
+    "href": "foundations-color.html#token-info"
    },
    {
     "name": "success-fill",
     "kind": "색",
     "hint": "상태 success(끝났다)를 넓게 칠하는 채움 색.",
-    "href": "tokens.html#token-success-fill"
+    "href": "foundations-color.html#token-success-fill"
    },
    {
     "name": "info-fill",
     "kind": "색",
     "hint": "상태 info(진행 중이다)를 넓게 칠하는 채움 색.",
-    "href": "tokens.html#token-info-fill"
+    "href": "foundations-color.html#token-info-fill"
    },
    {
     "name": "warning-fill",
     "kind": "색",
     "hint": "상태 warning(답·확인을 기다린다)를 넓게 칠하는 채움 색.",
-    "href": "tokens.html#token-warning-fill"
+    "href": "foundations-color.html#token-warning-fill"
    },
    {
     "name": "danger-fill",
     "kind": "색",
     "hint": "상태 danger(막혔다)를 넓게 칠하는 채움 색.",
-    "href": "tokens.html#token-danger-fill"
+    "href": "foundations-color.html#token-danger-fill"
    },
    {
     "name": "info-soft",
     "kind": "색",
     "hint": "상태 info의 옅은 바탕(배지·알림 상자).",
-    "href": "tokens.html#token-info-soft"
+    "href": "foundations-color.html#token-info-soft"
    },
    {
     "name": "info-text",
     "kind": "색",
     "hint": "상태 info의 글자.",
-    "href": "tokens.html#token-info-text"
+    "href": "foundations-color.html#token-info-text"
    },
    {
     "name": "overlay",
     "kind": "색",
     "hint": "대화상자·서랍 뒤를 덮는 막.",
-    "href": "tokens.html#token-overlay"
+    "href": "foundations-color.html#token-overlay"
    },
    {
     "name": "tooltip-bg",
     "kind": "색",
     "hint": "툴팁 바탕.",
-    "href": "tokens.html#token-tooltip-bg"
+    "href": "foundations-color.html#token-tooltip-bg"
    },
    {
     "name": "tooltip-text",
     "kind": "색",
     "hint": "tooltip-bg 위의 글자.",
-    "href": "tokens.html#token-tooltip-text"
+    "href": "foundations-color.html#token-tooltip-text"
    },
    {
     "name": "data-1",
     "kind": "색",
     "hint": "차트 계열 1번(파랑).",
-    "href": "tokens.html#token-data-1"
+    "href": "foundations-color.html#token-data-1"
    },
    {
     "name": "data-2",
     "kind": "색",
     "hint": "차트 계열 2번(주황).",
-    "href": "tokens.html#token-data-2"
+    "href": "foundations-color.html#token-data-2"
    },
    {
     "name": "data-3",
     "kind": "색",
     "hint": "차트 계열 3번(청록).",
-    "href": "tokens.html#token-data-3"
+    "href": "foundations-color.html#token-data-3"
    },
    {
     "name": "data-4",
     "kind": "색",
     "hint": "차트 계열 4번(노랑).",
-    "href": "tokens.html#token-data-4"
+    "href": "foundations-color.html#token-data-4"
    },
    {
     "name": "data-5",
     "kind": "색",
     "hint": "차트 계열 5번(자홍).",
-    "href": "tokens.html#token-data-5"
+    "href": "foundations-color.html#token-data-5"
    },
    {
     "name": "data-6",
     "kind": "색",
     "hint": "차트 계열 6번(초록).",
-    "href": "tokens.html#token-data-6"
+    "href": "foundations-color.html#token-data-6"
    },
    {
     "name": "data-7",
     "kind": "색",
     "hint": "차트 계열 7번(보라).",
-    "href": "tokens.html#token-data-7"
+    "href": "foundations-color.html#token-data-7"
    },
    {
     "name": "data-8",
     "kind": "색",
     "hint": "차트 계열 8번(빨강).",
-    "href": "tokens.html#token-data-8"
+    "href": "foundations-color.html#token-data-8"
    },
    {
     "name": "data-other",
     "kind": "색",
     "hint": "차트의 「기타」 묶음.",
-    "href": "tokens.html#token-data-other"
+    "href": "foundations-color.html#token-data-other"
    },
    {
     "name": "data-seq-1",
     "kind": "색",
     "hint": "순서형(크기) 색 1단계 — 한 색상(파랑) 안에서 옅은 것→진한 것.",
-    "href": "tokens.html#token-data-seq-1"
+    "href": "foundations-color.html#token-data-seq-1"
    },
    {
     "name": "data-seq-2",
     "kind": "색",
     "hint": "순서형(크기) 색 2단계 — 한 색상(파랑) 안에서 옅은 것→진한 것.",
-    "href": "tokens.html#token-data-seq-2"
+    "href": "foundations-color.html#token-data-seq-2"
    },
    {
     "name": "data-seq-3",
     "kind": "색",
     "hint": "순서형(크기) 색 3단계 — 한 색상(파랑) 안에서 옅은 것→진한 것.",
-    "href": "tokens.html#token-data-seq-3"
+    "href": "foundations-color.html#token-data-seq-3"
    },
    {
     "name": "data-seq-4",
     "kind": "색",
     "hint": "순서형(크기) 색 4단계 — 한 색상(파랑) 안에서 옅은 것→진한 것.",
-    "href": "tokens.html#token-data-seq-4"
+    "href": "foundations-color.html#token-data-seq-4"
    },
    {
     "name": "data-seq-5",
     "kind": "색",
     "hint": "순서형(크기) 색 5단계 — 한 색상(파랑) 안에서 옅은 것→진한 것.",
-    "href": "tokens.html#token-data-seq-5"
+    "href": "foundations-color.html#token-data-seq-5"
    },
    {
     "name": "data-div-neg",
     "kind": "색",
     "hint": "발산형(양·음) 차트의 음의 극(주황).",
-    "href": "tokens.html#token-data-div-neg"
+    "href": "foundations-color.html#token-data-div-neg"
    },
    {
     "name": "data-div-mid",
     "kind": "색",
     "hint": "발산형 차트의 가운데(0) 회색.",
-    "href": "tokens.html#token-data-div-mid"
+    "href": "foundations-color.html#token-data-div-mid"
    },
    {
     "name": "data-div-pos",
     "kind": "색",
     "hint": "발산형 차트의 양의 극(파랑).",
-    "href": "tokens.html#token-data-div-pos"
+    "href": "foundations-color.html#token-data-div-pos"
    },
    {
     "name": "code-bg",
     "kind": "색",
     "hint": "코드 블록 바탕.",
-    "href": "tokens.html#token-code-bg"
+    "href": "foundations-color.html#token-code-bg"
    },
    {
     "name": "code-text",
     "kind": "색",
     "hint": "코드의 기본 글자(변수·괄호).",
-    "href": "tokens.html#token-code-text"
+    "href": "foundations-color.html#token-code-text"
    },
    {
     "name": "code-comment",
     "kind": "색",
     "hint": "주석.",
-    "href": "tokens.html#token-code-comment"
+    "href": "foundations-color.html#token-code-comment"
    },
    {
     "name": "code-keyword",
     "kind": "색",
     "hint": "예약어(if·return·const).",
-    "href": "tokens.html#token-code-keyword"
+    "href": "foundations-color.html#token-code-keyword"
    },
    {
     "name": "code-string",
     "kind": "색",
     "hint": "문자열.",
-    "href": "tokens.html#token-code-string"
+    "href": "foundations-color.html#token-code-string"
    },
    {
     "name": "code-number",
     "kind": "색",
     "hint": "숫자·상수·불리언.",
-    "href": "tokens.html#token-code-number"
+    "href": "foundations-color.html#token-code-number"
    },
    {
     "name": "code-function",
     "kind": "색",
     "hint": "함수·메서드 이름.",
-    "href": "tokens.html#token-code-function"
+    "href": "foundations-color.html#token-code-function"
    },
    {
     "name": "code-type",
     "kind": "색",
     "hint": "타입·클래스·태그 이름.",
-    "href": "tokens.html#token-code-type"
+    "href": "foundations-color.html#token-code-type"
    },
    {
     "name": "code-line-highlight",
     "kind": "색",
     "hint": "강조한 줄의 바탕.",
-    "href": "tokens.html#token-code-line-highlight"
+    "href": "foundations-color.html#token-code-line-highlight"
    },
    {
     "name": "code-added-bg",
     "kind": "색",
     "hint": "diff 에서 더한 줄 바탕.",
-    "href": "tokens.html#token-code-added-bg"
+    "href": "foundations-color.html#token-code-added-bg"
    },
    {
     "name": "code-removed-bg",
     "kind": "색",
     "hint": "diff 에서 지운 줄 바탕.",
-    "href": "tokens.html#token-code-removed-bg"
+    "href": "foundations-color.html#token-code-removed-bg"
    },
    {
     "name": "font-sans",
     "kind": "글꼴",
     "hint": "",
-    "href": "tokens.html#token-font-sans"
+    "href": "foundations-type.html#token-font-sans"
    },
    {
     "name": "font-display",
     "kind": "글꼴",
     "hint": "",
-    "href": "tokens.html#token-font-display"
+    "href": "foundations-type.html#token-font-display"
    },
    {
     "name": "font-mono",
     "kind": "글꼴",
     "hint": "",
-    "href": "tokens.html#token-font-mono"
+    "href": "foundations-type.html#token-font-mono"
    },
    {
     "name": "type-display-lg",
     "kind": "글자 스타일",
     "hint": "랜딩 첫 제목.",
-    "href": "tokens.html#token-type-display-lg"
+    "href": "foundations-type.html#token-type-display-lg"
    },
    {
     "name": "type-display",
     "kind": "글자 스타일",
     "hint": "답 숫자를 담은 화면 제목(「오늘 출고할 주문 9건」)·첫 화면의 큰 숫자.",
-    "href": "tokens.html#token-type-display"
+    "href": "foundations-type.html#token-type-display"
    },
    {
     "name": "type-heading-1",
     "kind": "글자 스타일",
     "hint": "화면 제목 h1.",
-    "href": "tokens.html#token-type-heading-1"
+    "href": "foundations-type.html#token-type-heading-1"
    },
    {
     "name": "type-heading-2",
     "kind": "글자 스타일",
     "hint": "대화상자·서랍 제목, 큰 절 제목.",
-    "href": "tokens.html#token-type-heading-2"
+    "href": "foundations-type.html#token-type-heading-2"
    },
    {
     "name": "type-heading-3",
     "kind": "글자 스타일",
     "hint": "카드 제목·상단 바 제목.",
-    "href": "tokens.html#token-type-heading-3"
+    "href": "foundations-type.html#token-type-heading-3"
    },
    {
     "name": "type-stat",
     "kind": "글자 스타일",
     "hint": "요약 타일 숫자.",
-    "href": "tokens.html#token-type-stat"
+    "href": "foundations-type.html#token-type-stat"
    },
    {
     "name": "type-title",
     "kind": "글자 스타일",
     "hint": "입력 칸 글자·체크와 스위치 라벨·큰 단추·목록 상자 항목.",
-    "href": "tokens.html#token-type-title"
+    "href": "foundations-type.html#token-type-title"
    },
    {
     "name": "type-section-title",
     "kind": "글자 스타일",
     "hint": "절 제목·차트 제목·알림 상자 제목.",
-    "href": "tokens.html#token-type-section-title"
+    "href": "foundations-type.html#token-type-section-title"
    },
    {
     "name": "type-body-lg",
     "kind": "글자 스타일",
     "hint": "읽는 글(도움말·약관·글 본문).",
-    "href": "tokens.html#token-type-body-lg"
+    "href": "foundations-type.html#token-type-body-lg"
    },
    {
     "name": "type-body",
     "kind": "글자 스타일",
     "hint": "기본 본문·입력 칸 글자.",
-    "href": "tokens.html#token-type-body"
+    "href": "foundations-type.html#token-type-body"
    },
    {
     "name": "type-body-sm",
     "kind": "글자 스타일",
     "hint": "표 셀·도움말·보조 설명.",
-    "href": "tokens.html#token-type-body-sm"
+    "href": "foundations-type.html#token-type-body-sm"
    },
    {
     "name": "type-label",
     "kind": "글자 스타일",
     "hint": "입력 칸 이름·단추 글자·탭 글자.",
-    "href": "tokens.html#token-type-label"
+    "href": "foundations-type.html#token-type-label"
    },
    {
     "name": "type-label-sm",
     "kind": "글자 스타일",
     "hint": "배지·태그·작은 단추 글자.",
-    "href": "tokens.html#token-type-label-sm"
+    "href": "foundations-type.html#token-type-label-sm"
    },
    {
     "name": "type-caption",
     "kind": "글자 스타일",
     "hint": "시각·메타 정보·각주.",
-    "href": "tokens.html#token-type-caption"
+    "href": "foundations-type.html#token-type-caption"
    },
    {
     "name": "type-overline",
     "kind": "글자 스타일",
     "hint": "요약 타일 라벨·절 머리 위 작은 글자·메뉴 묶음 이름.",
-    "href": "tokens.html#token-type-overline"
+    "href": "foundations-type.html#token-type-overline"
    },
    {
     "name": "type-numeric",
     "kind": "글자 스타일",
     "hint": "표 안 비율·건수·금액처럼 자릿수를 맞추는 숫자.",
-    "href": "tokens.html#token-type-numeric"
+    "href": "foundations-type.html#token-type-numeric"
    },
    {
     "name": "type-code",
     "kind": "글자 스타일",
     "hint": "인라인 코드·식별자·키 값.",
-    "href": "tokens.html#token-type-code"
+    "href": "foundations-type.html#token-type-code"
    },
    {
     "name": "space-0",
     "kind": "간격",
     "hint": "붙여 쌓는 자리(버튼 묶음의 이음매).",
-    "href": "tokens.html#token-space-0"
+    "href": "foundations-space.html#token-space-0"
    },
    {
     "name": "space-2",
     "kind": "간격",
     "hint": "아이콘과 배지 숫자 사이처럼 가장 좁은 틈.",
-    "href": "tokens.html#token-space-2"
+    "href": "foundations-space.html#token-space-2"
    },
    {
     "name": "space-4",
     "kind": "간격",
     "hint": "아이콘과 글자 사이·배지 안쪽 세로.",
-    "href": "tokens.html#token-space-4"
+    "href": "foundations-space.html#token-space-4"
    },
    {
     "name": "space-6",
     "kind": "간격",
     "hint": "칩·배지 안 점과 글자 사이.",
-    "href": "tokens.html#token-space-6"
+    "href": "foundations-space.html#token-space-6"
    },
    {
     "name": "space-8",
     "kind": "간격",
     "hint": "단추 사이·칩 사이·작은 카드 안 요소 사이.",
-    "href": "tokens.html#token-space-8"
+    "href": "foundations-space.html#token-space-8"
    },
    {
     "name": "space-10",
     "kind": "간격",
     "hint": "목록 행 안 열 사이.",
-    "href": "tokens.html#token-space-10"
+    "href": "foundations-space.html#token-space-10"
    },
    {
     "name": "space-12",
     "kind": "간격",
     "hint": "단추 가로 안쪽 여백(sm)·목록 행 세로 여백.",
-    "href": "tokens.html#token-space-12"
+    "href": "foundations-space.html#token-space-12"
    },
    {
     "name": "space-16",
     "kind": "간격",
     "hint": "카드·입력 칸의 기본 안쪽 여백, 모바일 화면 가장자리.",
-    "href": "tokens.html#token-space-16"
+    "href": "foundations-space.html#token-space-16"
    },
    {
     "name": "space-20",
     "kind": "간격",
     "hint": "단추 가로 안쪽 여백(lg)·묶음 사이.",
-    "href": "tokens.html#token-space-20"
+    "href": "foundations-space.html#token-space-20"
    },
    {
     "name": "space-24",
     "kind": "간격",
     "hint": "큰 카드·대화상자 안쪽 여백, 데스크톱 화면 가장자리.",
-    "href": "tokens.html#token-space-24"
+    "href": "foundations-space.html#token-space-24"
    },
    {
     "name": "space-32",
     "kind": "간격",
     "hint": "절과 절 사이.",
-    "href": "tokens.html#token-space-32"
+    "href": "foundations-space.html#token-space-32"
    },
    {
     "name": "space-40",
     "kind": "간격",
     "hint": "큰 묶음 사이.",
-    "href": "tokens.html#token-space-40"
+    "href": "foundations-space.html#token-space-40"
    },
    {
     "name": "space-48",
     "kind": "간격",
     "hint": "빈 상태 상자의 세로 여백.",
-    "href": "tokens.html#token-space-48"
+    "href": "foundations-space.html#token-space-48"
    },
    {
     "name": "space-64",
     "kind": "간격",
     "hint": "랜딩·첫 화면의 큰 띠 사이.",
-    "href": "tokens.html#token-space-64"
+    "href": "foundations-space.html#token-space-64"
    },
    {
     "name": "page-gutter",
     "kind": "간격",
     "hint": "화면 가장자리와 본문 사이 여백.",
-    "href": "tokens.html#token-page-gutter"
+    "href": "foundations-space.html#token-page-gutter"
    },
    {
     "name": "radius-none",
     "kind": "모서리",
     "hint": "표 안 셀·화면 끝에 붙는 띠.",
-    "href": "tokens.html#token-radius-none"
+    "href": "foundations-radius.html#token-radius-none"
    },
    {
     "name": "radius-xs",
     "kind": "모서리",
     "hint": "체크박스·인라인 코드·키보드 키·툴팁.",
-    "href": "tokens.html#token-radius-xs"
+    "href": "foundations-radius.html#token-radius-xs"
    },
    {
     "name": "radius-sm",
     "kind": "모서리",
     "hint": "배지·태그·작은 단추.",
-    "href": "tokens.html#token-radius-sm"
+    "href": "foundations-radius.html#token-radius-sm"
    },
    {
     "name": "radius-md",
     "kind": "모서리",
     "hint": "단추·입력 칸·선택 상자·목록 행·메뉴 항목.",
-    "href": "tokens.html#token-radius-md"
+    "href": "foundations-radius.html#token-radius-md"
    },
    {
     "name": "radius-lg",
     "kind": "모서리",
     "hint": "카드·표 바깥틀·알림 상자·토스트.",
-    "href": "tokens.html#token-radius-lg"
+    "href": "foundations-radius.html#token-radius-lg"
    },
    {
     "name": "radius-xl",
     "kind": "모서리",
     "hint": "대화상자·떠 있는 패널·바텀시트 윗모서리.",
-    "href": "tokens.html#token-radius-xl"
+    "href": "foundations-radius.html#token-radius-xl"
    },
    {
     "name": "radius-full",
     "kind": "모서리",
     "hint": "스위치·아바타·알약 필터·개수 배지.",
-    "href": "tokens.html#token-radius-full"
+    "href": "foundations-radius.html#token-radius-full"
    },
    {
     "name": "shadow-xs",
     "kind": "그림자",
     "hint": "바탕 바로 위 한 단계.",
-    "href": "tokens.html#token-shadow-xs"
+    "href": "foundations-shadow.html#token-shadow-xs"
    },
    {
     "name": "shadow-sm",
     "kind": "그림자",
     "hint": "눌리는 카드가 hover일 때 더한다.",
-    "href": "tokens.html#token-shadow-sm"
+    "href": "foundations-shadow.html#token-shadow-sm"
    },
    {
     "name": "shadow-md",
     "kind": "그림자",
     "hint": "메뉴·선택 목록·툴팁·토스트처럼 화면 위에 잠깐 뜨는 것.",
-    "href": "tokens.html#token-shadow-md"
+    "href": "foundations-shadow.html#token-shadow-md"
    },
    {
     "name": "shadow-lg",
     "kind": "그림자",
     "hint": "대화상자·서랍처럼 막 위에 뜨는 것.",
-    "href": "tokens.html#token-shadow-lg"
+    "href": "foundations-shadow.html#token-shadow-lg"
    },
    {
     "name": "photo-ring",
     "kind": "그림자",
     "hint": "사진 안쪽 1px 고리.",
-    "href": "tokens.html#token-photo-ring"
+    "href": "foundations-shadow.html#token-photo-ring"
    },
    {
     "name": "control-xs",
     "kind": "크기",
     "hint": "가장 작은 단추·필터 칩 높이.",
-    "href": "tokens.html#token-control-xs"
+    "href": "foundations-layout.html#token-control-xs"
    },
    {
     "name": "control-sm",
     "kind": "크기",
     "hint": "작은 단추·입력 칸 높이(표 안, 도구 막대).",
-    "href": "tokens.html#token-control-sm"
+    "href": "foundations-layout.html#token-control-sm"
    },
    {
     "name": "control-md",
     "kind": "크기",
     "hint": "기본 단추·입력 칸·선택 상자 높이.",
-    "href": "tokens.html#token-control-md"
+    "href": "foundations-layout.html#token-control-md"
    },
    {
     "name": "control-lg",
     "kind": "크기",
     "hint": "큰 단추 높이(모바일 주 동작).",
-    "href": "tokens.html#token-control-lg"
+    "href": "foundations-layout.html#token-control-lg"
    },
    {
     "name": "bar",
     "kind": "크기",
     "hint": "머리 막대 높이.",
-    "href": "tokens.html#token-bar"
+    "href": "foundations-layout.html#token-bar"
    },
    {
     "name": "icon-sm",
     "kind": "크기",
     "hint": "단추·입력 칸 안 아이콘.",
-    "href": "tokens.html#token-icon-sm"
+    "href": "foundations-layout.html#token-icon-sm"
    },
    {
     "name": "icon-md",
     "kind": "크기",
     "hint": "기본 아이콘·알림 상자 아이콘.",
-    "href": "tokens.html#token-icon-md"
+    "href": "foundations-layout.html#token-icon-md"
    },
    {
     "name": "icon-lg",
     "kind": "크기",
     "hint": "헤더·내비게이션 아이콘.",
-    "href": "tokens.html#token-icon-lg"
+    "href": "foundations-layout.html#token-icon-lg"
    },
    {
     "name": "content-max",
     "kind": "크기",
     "hint": "본문 영역 최대 폭.",
-    "href": "tokens.html#token-content-max"
+    "href": "foundations-layout.html#token-content-max"
    },
    {
     "name": "prose-max",
     "kind": "크기",
     "hint": "읽는 글의 최대 폭.",
-    "href": "tokens.html#token-prose-max"
+    "href": "foundations-layout.html#token-prose-max"
    },
    {
     "name": "duration-stagger",
     "kind": "움직임 길이",
     "hint": "목록·글자를 하나씩 들일 때 항목마다 더하는 간격.",
-    "href": "tokens.html#token-duration-stagger"
+    "href": "foundations-motion.html#token-duration-stagger"
    },
    {
     "name": "duration-micro",
     "kind": "움직임 길이",
     "hint": "툴팁 나타나기 전 지연, 흔들림 한 토막, 큰 목록의 간격.",
-    "href": "tokens.html#token-duration-micro"
+    "href": "foundations-motion.html#token-duration-micro"
    },
    {
     "name": "duration-quick",
     "kind": "움직임 길이",
     "hint": "대화상자·메뉴 닫힘, 글자 바꿈, 툴팁 나타남, 색 전환, 체크박스 채움.",
-    "href": "tokens.html#token-duration-quick"
+    "href": "foundations-motion.html#token-duration-quick"
    },
    {
     "name": "duration-fast",
     "kind": "움직임 길이",
     "hint": "아이콘 바꿈, 메뉴·대화상자 열림, 탭 표시줄 미끄러짐, 화면 전환, 토스트 닫힘.",
-    "href": "tokens.html#token-duration-fast"
+    "href": "foundations-motion.html#token-duration-fast"
    },
    {
     "name": "duration-medium",
     "kind": "움직임 길이",
     "hint": "패널·토스트 닫힘과 토스트 열림, 체크 표시 그리기, 스위치.",
-    "href": "tokens.html#token-duration-medium"
+    "href": "foundations-motion.html#token-duration-medium"
    },
    {
     "name": "duration-slow",
     "kind": "움직임 길이",
     "hint": "패널 열림, 스켈레톤 뒤 내용 드러남, 입력 지우기.",
-    "href": "tokens.html#token-duration-slow"
+    "href": "foundations-motion.html#token-duration-slow"
    },
    {
     "name": "duration-very-slow",
     "kind": "움직임 길이",
     "hint": "강조 순간: 배지 나타남, 글자 드러남, 성공 체크, 큰 숫자 등장.",
-    "href": "tokens.html#token-duration-very-slow"
+    "href": "foundations-motion.html#token-duration-very-slow"
    },
    {
     "name": "ease-smooth-out",
     "kind": "움직임 곡선",
     "hint": "기본 곡선.",
-    "href": "tokens.html#token-ease-smooth-out"
+    "href": "foundations-motion.html#token-ease-smooth-out"
    },
    {
     "name": "ease-in-out",
     "kind": "움직임 곡선",
     "hint": "제자리에서 바뀌는 것: 아이콘 바꿈, 글자 바꿈·드러남, 스켈레톤 뒤 드러남.",
-    "href": "tokens.html#token-ease-in-out"
+    "href": "foundations-motion.html#token-ease-in-out"
    },
    {
     "name": "ease-out",
     "kind": "움직임 곡선",
     "hint": "툴팁 열고 닫기.",
-    "href": "tokens.html#token-ease-out"
+    "href": "foundations-motion.html#token-ease-out"
    },
    {
     "name": "ease-linear",
     "kind": "움직임 곡선",
     "hint": "되풀이되는 것: 반짝임, 스켈레톤 맥박, 스피너.",
-    "href": "tokens.html#token-ease-linear"
+    "href": "foundations-motion.html#token-ease-linear"
    },
    {
     "name": "ease-bounce",
     "kind": "움직임 곡선",
     "hint": "튀어나오는 것 한 번: 개수 배지 나타남, 스위치 손잡이.",
-    "href": "tokens.html#token-ease-bounce"
+    "href": "foundations-motion.html#token-ease-bounce"
    },
    {
     "name": "distance-micro",
     "kind": "움직임 거리",
     "hint": "글자 바꿈 때 위아래 이동.",
-    "href": "tokens.html#token-distance-micro"
+    "href": "foundations-motion.html#token-distance-micro"
    },
    {
     "name": "distance-small",
     "kind": "움직임 거리",
     "hint": "입력 오류 흔들림의 작은 토막.",
-    "href": "tokens.html#token-distance-small"
+    "href": "foundations-motion.html#token-distance-small"
    },
    {
     "name": "distance-base",
     "kind": "움직임 거리",
     "hint": "화면 전환, 배지 나타남, 큰 숫자 등장, 흔들림의 큰 토막.",
-    "href": "tokens.html#token-distance-base"
+    "href": "foundations-motion.html#token-distance-base"
    },
    {
     "name": "distance-medium",
     "kind": "움직임 거리",
     "hint": "글자 드러남.",
-    "href": "tokens.html#token-distance-medium"
+    "href": "foundations-motion.html#token-distance-medium"
    },
    {
     "name": "distance-large",
     "kind": "움직임 거리",
     "hint": "성공 체크 배지 나타남.",
-    "href": "tokens.html#token-distance-large"
+    "href": "foundations-motion.html#token-distance-large"
    },
    {
     "name": "scale-large",
     "kind": "크기 비율",
     "hint": "대화상자 열고 닫기.",
-    "href": "tokens.html#token-scale-large"
+    "href": "foundations-motion.html#token-scale-large"
    },
    {
     "name": "scale-medium",
     "kind": "크기 비율",
     "hint": "메뉴 열기, 토스트 열고 닫기.",
-    "href": "tokens.html#token-scale-medium"
+    "href": "foundations-motion.html#token-scale-medium"
    },
    {
     "name": "scale-small",
     "kind": "크기 비율",
     "hint": "툴팁 열기.",
-    "href": "tokens.html#token-scale-small"
+    "href": "foundations-motion.html#token-scale-small"
    },
    {
     "name": "scale-tiny",
     "kind": "크기 비율",
     "hint": "메뉴 닫기.",
-    "href": "tokens.html#token-scale-tiny"
+    "href": "foundations-motion.html#token-scale-tiny"
    },
    {
     "name": "blur-small",
     "kind": "흐림",
     "hint": "패널·토스트 드러남, 아이콘·글자 바꿈, 스켈레톤 뒤 드러남, 숫자 등장.",
-    "href": "tokens.html#token-blur-small"
+    "href": "foundations-motion.html#token-blur-small"
    },
    {
     "name": "blur-medium",
     "kind": "흐림",
     "hint": "화면 전환, 글자 드러남.",
-    "href": "tokens.html#token-blur-medium"
+    "href": "foundations-motion.html#token-blur-medium"
    },
    {
     "name": "blur-large",
     "kind": "흐림",
     "hint": "성공 체크 열림.",
-    "href": "tokens.html#token-blur-large"
+    "href": "foundations-motion.html#token-blur-large"
    },
    {
     "name": "z-sticky",
     "kind": "겹침 순서",
     "hint": "붙어 있는 머리 줄·표 머리.",
-    "href": "tokens.html#token-z-sticky"
+    "href": "foundations-layout.html#token-z-sticky"
    },
    {
     "name": "z-dropdown",
     "kind": "겹침 순서",
     "hint": "메뉴·선택 목록.",
-    "href": "tokens.html#token-z-dropdown"
+    "href": "foundations-layout.html#token-z-dropdown"
    },
    {
     "name": "z-overlay",
     "kind": "겹침 순서",
     "hint": "대화상자·서랍 뒤의 막.",
-    "href": "tokens.html#token-z-overlay"
+    "href": "foundations-layout.html#token-z-overlay"
    },
    {
     "name": "z-modal",
     "kind": "겹침 순서",
     "hint": "대화상자·서랍.",
-    "href": "tokens.html#token-z-modal"
+    "href": "foundations-layout.html#token-z-modal"
    },
    {
     "name": "z-toast",
     "kind": "겹침 순서",
     "hint": "토스트.",
-    "href": "tokens.html#token-z-toast"
+    "href": "foundations-layout.html#token-z-toast"
    },
    {
     "name": "z-tooltip",
     "kind": "겹침 순서",
     "hint": "툴팁.",
-    "href": "tokens.html#token-z-tooltip"
+    "href": "foundations-layout.html#token-z-tooltip"
    },
    {
     "name": "bp-sm",
     "kind": "폭 기준",
     "hint": "이보다 좁으면 휴대폰.",
-    "href": "tokens.html#token-bp-sm"
+    "href": "foundations-layout.html#token-bp-sm"
    },
    {
     "name": "bp-md",
     "kind": "폭 기준",
     "hint": "태블릿 세로.",
-    "href": "tokens.html#token-bp-md"
+    "href": "foundations-layout.html#token-bp-md"
    },
    {
     "name": "bp-lg",
     "kind": "폭 기준",
     "hint": "데스크톱.",
-    "href": "tokens.html#token-bp-lg"
+    "href": "foundations-layout.html#token-bp-lg"
    },
    {
     "name": "bp-xl",
     "kind": "폭 기준",
     "hint": "넓은 화면.",
-    "href": "tokens.html#token-bp-xl"
+    "href": "foundations-layout.html#token-bp-xl"
    }
   ],
   "classes": [
@@ -15286,5 +15286,8963 @@ window.SystemData = {
     "component": "FileUpload"
    }
   ]
+ },
+ "guides": {
+  "using": {
+   "title": "Armatura로 뼈대 세우기 — 참조 복사 안내",
+   "intro": [
+    {
+     "t": "p",
+     "text": "다른 프로젝트나 아티팩트에서 「Armatura 기반으로 디자인 뼈대를 세워 줘」라는 요청을 받은 에이전트가 이 문서를 따른다. Armatura는 설치해서 업데이트를 받는 패키지가 아니라, **읽고 필요한 만큼 복사해 가는 원본**이다. 복사해 간 파일은 그 프로젝트의 것이 된다."
+    },
+    {
+     "t": "ul",
+     "items": [
+      {
+       "blocks": [
+        {
+         "t": "p",
+         "text": "원본: https://github.com/yjun1806/armatura (비공개) · 로컬 `~/Documents/projects/armatura`"
+        }
+       ]
+      },
+      {
+       "blocks": [
+        {
+         "t": "p",
+         "text": "둘러보기: 디자인 시스템 페이지 https://claude.ai/artifact/6L1xX31NxuPSCBpfvx3yZb (컴포넌트를 눌러 볼 수 있다)"
+        }
+       ]
+      },
+      {
+       "blocks": [
+        {
+         "t": "p",
+         "text": "브라우저 하한: Chrome 105·Safari 16·Firefox 121 이상. CSS가 `:has()`·`@container`를 쓰고, JS는 그에 맞춰 ES2022 문법이다. 복사해 가는 프로젝트가 더 낮은 브라우저를 지원해야 하면 그 프로젝트에서 따로 바꾼다."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "title": "먼저 읽을 것",
+     "id": "u-1",
+     "blocks": [
+      {
+       "t": "ol",
+       "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "`README.md` — 규칙 전부(뼈대와 살, 문구, 색·상태, 글자, 간격, 움직임, 접근성, 아이콘, 컴포넌트 목록). 화면을 만들기 전에 끝까지 읽는다."
+          }
+         ],
+         "num": 1
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "쓸 컴포넌트마다 `components/<이름>/README.md`(언제 쓰나·마크업·행동·움직임·하지 말 것)와 `preview.html`(그대로 옮겨 쓸 수 있는 마크업 예시)."
+          }
+         ],
+         "num": 2
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "화면 견본 `components/Template*/` — 목록→상세, 설정, 폼, 로그인, 오류, 첫 사용 빈 화면. 새 화면은 가장 가까운 견본에서 시작한다."
+          }
+         ],
+         "num": 3
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "`patterns.md`(갱신되는 목록 같은 반복 문제의 해법)와 `copy.md`(표준 문구)."
+          }
+         ],
+         "num": 4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "절차",
+     "id": "u-2",
+     "blocks": [
+      {
+       "t": "h",
+       "level": 3,
+       "text": "1. 브랜드를 정한다",
+       "id": "u-2-1"
+      },
+      {
+       "t": "p",
+       "text": "대표색이 있으면 원본을 임시로 복제한 곳에서 색 열 단계를 만든다. 원본 저장소의 `tokens.json`은 고치지 않는다."
+      },
+      {
+       "t": "code",
+       "lang": "bash",
+       "text": "git clone git@github.com:yjun1806/armatura.git /tmp/armatura && cd /tmp/armatura\npython3 scripts/brand.py \"#e8590c\"      # brand-50~900 생성 + 두 테마 대비 검사(실패면 종료 코드 1)\npython3 scripts/build_bundle.py"
+      },
+      {
+       "t": "p",
+       "text": "대표색이 없으면 기본 스타일(검정 주 단추·체리 캔디 키 컬러)을 그대로 쓴다. 글꼴을 바꾸려면 `tokens.json`의 `type.families` 세 줄만 바꾸고 `python3 scripts/build_tokens.py`."
+      },
+      {
+       "t": "h",
+       "level": 3,
+       "text": "2. 필요한 만큼 고른다",
+       "id": "u-2-2"
+      },
+      {
+       "t": "p",
+       "text": "`dist/components.json`에 컴포넌트마다 필요한 CSS·JS·아이콘이 적혀 있다. 미리보기에서 `<!-- pv-demo -->`로 감싼 시연용 조작부(OverflowList의 너비 막대 등)는 의존에 넣지 않는다."
+      },
+      {
+       "t": "code",
+       "lang": "bash",
+       "text": "python3 scripts/build_dist.py --pick AppShell,DataTable,Dialog,FormLayout -o /tmp/armatura-kit"
+      },
+      {
+       "t": "p",
+       "text": "고른 컴포넌트와 그 의존만 담은 `armatura.css`·`armatura.js`·`USED.md`가 나온다. 전부 필요하면 `python3 scripts/build_dist.py` 뒤 `dist/armatura.css`·`dist/armatura.js`를 쓴다."
+      },
+      {
+       "t": "h",
+       "level": 3,
+       "text": "3. 프로젝트에 넣는다",
+       "id": "u-2-3"
+      },
+      {
+       "t": "table",
+       "head": [
+        "프로젝트",
+        "넣는 법"
+       ],
+       "rows": [
+        [
+         "정적 HTML·서버 템플릿",
+         "`armatura.css`·`armatura.js`를 `vendor/armatura/`에 두고 불러온다. 마크업은 `preview.html`에서 옮긴다."
+        ],
+        [
+         "React·Vue·Svelte",
+         "CSS는 그대로 불러오고, 컴포넌트는 그 프레임워크로 다시 짜되 **클래스 이름·속성(`aria-*`, `data-*`)은 미리보기 마크업 그대로** 쓴다. 열고 닫기·포커스 같은 행동은 `armatura.js`를 쓰거나, 그 프레임워크의 접근성 라이브러리(Radix 등)로 대신한다. 아이콘은 `@phosphor-icons/react`·`@phosphor-icons/vue`(이름이 같다)."
+        ],
+        [
+         "claude.ai 아티팩트",
+         "아래 「아티팩트에서」."
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "text": "공통 규칙:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "바깥 요소(대개 `body`)에 `class=\"ui-root\"`, 제품 CSS 맨 앞에 `@layer armatura, product;`. 제품 스타일은 `@layer product { … }` 안에 쓴다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "복사해 온 `armatura.css`·`armatura.js`는 고치지 않는다. 바꿀 것은 제품 층에서 덮어쓴다. 파일 첫 줄에 원본 커밋을 적어 둔다(`/* Armatura @<git sha> */`)."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "제품에만 있는 컴포넌트는 `ui-` 대신 제품 접두(`app-`)를 쓰고, 값은 Armatura 토큰(`var(--surface)` 등)에서만 가져온다. 새 색·px를 만들지 않는다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "아이콘은 Phosphor 한 벌. 손으로 그리지 않는다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "글꼴은 링크 두 개로 불러온다. 본문·제목은 Pretendard(쓰는 글자만 받는 분할판), 코드는 IBM Plex Mono: `https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css` 와 `https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap` Pretendard는 jsDelivr의 npm 경로(`/npm/pretendard@1.3.9/…`)로 부른다. claude.ai 아티팩트의 CSP(불러올 수 있는 주소 목록)가 이 경로를 허용하고, GitHub 경로(`/gh/…`)는 막는다. 저장소의 샘플·미리보기도 모두 이 주소를 쓴다."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "h",
+       "level": 3,
+       "text": "4. 화면을 짠다",
+       "id": "u-2-4"
+      },
+      {
+       "t": "ul",
+       "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "바깥은 `AppShell`(사이드바·상단 막대·본문), 화면 안은 `Container`·`Stack`·`Grid`·`Section`으로 배치한다. 요소마다 margin을 주지 않는다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "상태는 `Badge`(상태)와 `Tag`(분류)를 섞지 않는다. 빈 자리·불러오는 중·오류는 `EmptyState`·`Skeleton`으로."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "제품 CSS에서 글자 크기·줄 높이를 직접 쓰지 않는다(`font: 13px/20px …` 금지). `font: var(--type-body-sm)` 또는 `font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line)`로 쓴다. 변수는 스타일마다 `--type-<이름>`(축약)·`-size`·`-line`·`-weight`와, 자간이 있는 `display-lg`·`display`·`heading-1`~`3`·`overline`의 `-tracking`이다. `font` 축약은 자간을 건드리지 않으니 `letter-spacing: var(--type-heading-2-tracking)`을 따로 쓴다. 크기와 줄 높이를 서로 다른 스타일에서 섞지 않는다. 목록은 README 「글자」."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "문구는 README 「내용 원칙」과 `copy.md`를 따른다. 날짜·숫자는 `Armatura.format`으로 만든다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "쪽 여백은 `--page-gutter` 하나로 맞춘다. 600px 미만에서 표 감싸개(`ui-table-wrap`)·카드 목록(`ui-list--card`)·한 면 요약 묶음(`ui-stat-group--joined`)·테두리 알림(`ui-alert--outline`)은 바깥 상자를 버리고 화면 끝까지 붙는다. 이것이 기본값이다. 부품은 `--page-gutter`만큼 음수 여백을 써서 화면 끝에 닿고, 행 글자는 쪽 제목과 같은 선에서 시작한다. `AppShell` 본문과 `Container`는 이 값을 스스로 내려 준다. `TopNav`는 자기 막대 안에만 `--page-gutter`를 둔다. TopNav 아래 본문은 TopNav의 자손이 아니라 이 값을 물려받지 않는다. 그래서 TopNav 아래 본문은 `ui-container`로 감싸거나 `--page-gutter`를 직접 둔다. 이 틀 밖에서 제품 CSS로 쪽 여백을 주는 화면은 그 요소에 `--page-gutter`를 같은 값으로 둔다(예: `main { --page-gutter: 20px; padding-inline: var(--page-gutter); }`). 안 두면 기본값 16px만큼만 밀려 화면 끝과 어긋난다. 카드·대화상자·서랍·시트·팝오버 안은 붙지 않는다. 상자를 남겨야 하는 자리에는 그 요소나 조상에 `data-bleed=\"off\"`를 단다. 넘쳐서 끝까지 밀리는 쪽 안 분할 선택(`ui-segmented`)도 이 표시를 따른다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "끝나면 두 테마(`data-theme=\"light\"`·`\"dark\"`)와 휴대폰 폭(390px)에서 한 번씩 본다."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "아티팩트에서",
+     "id": "u-3",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "아티팩트 페이지는 외부 파일을 불러올 수 없어서(허용된 CDN·Google Fonts만) Armatura를 **인라인으로** 넣는다."
+      },
+      {
+       "t": "ol",
+       "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "위 2단계로 쓰는 컴포넌트만 고른 최소 묶음을 만든다. 크기를 줄이기 위해서다."
+          }
+         ],
+         "num": 1
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "페이지 맨 위 `<style>`에 `armatura.css`를 통째로, 맨 아래 `<script>`에 `armatura.js`를 통째로 넣는다. 제품 스타일은 그 뒤 `<style>`에 `@layer product`로."
+          }
+         ],
+         "num": 2
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "`body`에 `class=\"ui-root\"`. `data-theme`은 달지 않는다 — 속성이 없으면 시스템 설정(밝음·어두움)을 따르게 짜여 있어 아티팩트 규칙과 맞는다. `body` 바탕은 `var(--bg)`가 이미 칠한다."
+          }
+         ],
+         "num": 3
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "글꼴은 위 두 링크(Pretendard npm 경로, IBM Plex Mono Google Fonts)다. 외부 라이브러리가 필요하면(마크다운·코드 색·머메이드) 각 컴포넌트 README에 적힌 고정 버전 CDN 주소를 쓴다."
+          }
+         ],
+         "num": 4
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "디자인 시스템이 필요한 아티팩트 유형(슬라이드·디자인)을 만들 때는 Armatura 페이지를 디자인 시스템으로 고른다."
+          }
+         ],
+         "num": 5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "하지 말 것",
+     "id": "u-4",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "원본 저장소의 파일을 다른 프로젝트 요청 때문에 고치지 않는다. 원본에 넣을 만한 개선이면 그 사실을 사용자에게 알리고 원본에서 따로 작업한다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "클래스 이름을 바꾸거나 다른 디자인 시스템(shadcn 기본 테마, Material 등)의 생김새와 섞지 않는다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "미리보기 마크업의 접근성 속성을 빼고 옮기지 않는다."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "patterns": {
+   "title": "패턴",
+   "intro": [
+    {
+     "t": "p",
+     "text": "컴포넌트 하나로 풀리지 않고, 제품이 달라도 되풀이되는 문제의 해법이다. 도메인 이름은 넣지 않았다. 마크업은 `components/<이름>/preview.html`, 문구는 `copy.md`를 따른다."
+    }
+   ],
+   "sections": [
+    {
+     "title": "LiveList — 열린 목록을 깜빡임 없이 갱신하기",
+     "id": "pt-1",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "화면이 열려 있는 동안 서버의 새 데이터를 주기로 받아도, 바뀐 행만 고쳐서 화면이 깜빡이지 않게 하는 방법이다. 행을 통째로 다시 그리면 사람이 누르려던 행의 포커스·hover·선택이 날아간다. 그래서 데이터를 다시 받을 때마다 「무엇이 바뀌었나」를 견주고 바뀐 조각만 DOM에 반영한다."
+      },
+      {
+       "t": "h",
+       "level": 3,
+       "text": "언제 쓰나",
+       "id": "pt-1-1"
+      },
+      {
+       "t": "ul",
+       "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "사람이 보는 동안 값이 바뀌는 목록이다. 열린 요청, 실행 중인 작업, 대기열 같은 것. 한 번 열면 끝인 상세는 해당 없다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "행이 눌리는 줄일 때 특히 필요하다. 눌리는 줄은 포커스를 갖는다."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "h",
+       "level": 3,
+       "text": "규칙",
+       "id": "pt-1-2"
+      },
+      {
+       "t": "ul",
+       "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "행마다 바뀌지 않는 키(`data-key`)를 단다. 번호나 id 같은 값이다. 표시 순서나 인덱스는 키가 아니다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "행은 키로 찾아 마크업 문자열이 이전과 달라진 행만 교체한다. 같은 행은 건드리지 않으므로 포커스와 hover가 그대로 남는다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "사라진 행은 지우고, 새 행은 넣고, 마지막에 데이터 순서대로 자리를 맞춘다. 순서만 바뀐 행은 교체 없이 옮기기만 한다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "행이 아닌 조각(소제목의 개수, 필터 칩, 「확인 10-15 16:46」 같은 시각)도 안쪽 마크업이 바뀌었을 때만 고친다(`setIfChanged`)."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "비었음은 행이 0개가 될 때 한 번만 `EmptyState`를 넣고, 행이 생기면 치운다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "갱신은 그 화면이 열려 있는 동안만 돈다. 다른 화면으로 가면 타이머를 끄고, 탭이 숨겨진 동안(`document.hidden`)에는 받지 않으며, 탭이 다시 보이면 한 번 바로 받는다. 간격은 20초가 예다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "받지 못했을 때는 마지막으로 받은 목록을 그대로 두고 머리 옆에 「새로 받지 못했습니다」만 보인다. `Badge`(`ui-badge--warning`)나 `Text`의 `--danger` 한 줄이다. 화면을 오류 상태로 바꾸지 않는다. 앞서 받은 값이 아직 유효하기 때문이다. 처음부터 받지 못했다면 `EmptyState`의 오류 변형(`ui-empty--danger`)에 「다시 시도」 단추를 준다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "열려 있는 서랍이나 상세는 그 항목의 데이터가 바뀌었을 때만 다시 그린다."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "h",
+       "level": 3,
+       "text": "코드",
+       "id": "pt-1-3"
+      },
+      {
+       "t": "code",
+       "lang": "js",
+       "text": "// 안쪽 마크업이 바뀌었을 때만 고친다 — 같으면 포커스와 hover가 그대로다\nfunction setIfChanged(el, html) {\n  if (el && el._html !== html) { el.innerHTML = html; el._html = html; }\n}\n\n// rows: [[키, 행 마크업], …] 데이터 순서. box의 자식은 data-key를 가진 행이다.\nfunction syncRows(box, rows, emptyHtml) {\n  if (!box) return;\n  if (!rows.length) { if (!box._empty) { box.innerHTML = emptyHtml; box._empty = true; } return; }\n  if (box._empty) { box.innerHTML = \"\"; box._empty = false; }\n  const cur = new Map([...box.children].map((e) => [e.dataset.key, e]));\n  const want = new Set(rows.map(([k]) => k));\n  for (const [k, e] of cur) if (!want.has(k)) e.remove();\n  let prev = null;\n  for (const [k, html] of rows) {\n    let e = cur.get(k);\n    if (!e || e._sig !== html) {\n      const t = document.createElement(\"template\");\n      t.innerHTML = html.trim();\n      const n = t.content.firstElementChild;\n      n._sig = html;\n      if (e) e.replaceWith(n);\n      e = n;\n    }\n    const at = prev ? prev.nextElementSibling : box.firstElementChild;\n    if (e !== at) box.insertBefore(e, at);\n    prev = e;\n  }\n}"
+      },
+      {
+       "t": "p",
+       "text": "주기 갱신은 이렇게 건다."
+      },
+      {
+       "t": "code",
+       "lang": "js",
+       "text": "let busy = false, timer = null;\nasync function refresh() {\n  if (busy || document.hidden) return;   // 겹치는 요청과 숨은 탭은 건너뛴다\n  busy = true;\n  try {\n    const data = await fetchList();\n    const p = parts(data);               // 첫 그림과 갱신이 같은 함수를 쓴다\n    setIfChanged(head, p.head);\n    syncRows(box, p.rows, p.empty);\n    note.hidden = true;                  // 「새로 받지 못했습니다」를 걷는다\n  } catch (e) {\n    note.hidden = false;                 // 목록은 그대로 둔다\n  } finally { busy = false; }\n}\nfunction start() { refresh(); timer = setInterval(refresh, 20000); }\nfunction stop()  { clearInterval(timer); }\ndocument.addEventListener(\"visibilitychange\", () => { if (!document.hidden) refresh(); });"
+      },
+      {
+       "t": "ul",
+       "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "목록은 조각별 마크업을 만드는 함수 하나(`parts()`)가 돌려준다: 머리·필터·행 배열·비었음."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "갱신은 받은 값이 이전과 달라졌는지(`JSON.stringify` 비교)를 먼저 보고, 달라졌을 때만 열린 서랍을 다시 그린다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "주기는 `setInterval`이 돌리고 화면을 떠날 때 `clearInterval`이다. 같은 요청이 겹치지 않게 진행 중 표시(`busy`)가 있으면 건너뛴다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "`DataTable`을 쓰면 `Armatura.datatable.setRows`가 같은 일을 한다. 선택이 `data-key`로 남고 포커스가 같은 컨트롤에 남는다."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "h",
+       "level": 3,
+       "text": "하지 말 것",
+       "id": "pt-1-4"
+      },
+      {
+       "t": "ul",
+       "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "갱신할 때마다 목록 전체를 `innerHTML`로 갈아끼우지 않는다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "행의 위치(인덱스)를 키로 쓰지 않는다. 앞 행이 사라지면 뒤 행이 다른 행으로 보인다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "갱신 때문에 화면 스크롤이나 열린 서랍을 닫지 않는다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "갱신 중이라는 문구나 스피너를 목록 위에 띄우지 않는다. 사람은 값이 바뀐 것만 알면 된다."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "components": [
+      "EmptyState",
+      "Badge",
+      "Text",
+      "DataTable"
+     ],
+     "templates": [],
+     "samples": [],
+     "citedBy": []
+    },
+    {
+     "title": "낙관적 갱신과 되돌리기",
+     "id": "pt-2",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "서버 답을 기다리지 않고 화면을 먼저 바꾸고, 실패하면 되돌리는 방법이다. 켜고 끄기, 즐겨찾기, 체크, 순서 바꾸기처럼 거의 늘 성공하는 동작에 쓴다."
+      },
+      {
+       "t": "h",
+       "level": 3,
+       "text": "규칙",
+       "id": "pt-2-1"
+      },
+      {
+       "t": "ul",
+       "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "누르는 순간 화면을 바꾼다. 스피너를 띄우지 않는다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "요청이 실패하면 값을 이전으로 되돌리고 `Toast`로 이유와 다음 행동을 알린다. 오류 토스트는 닫을 때까지 남는다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "되돌릴 수 있는 동작이면 성공 토스트에 「되돌리기」를 단다. 시간은 기본 5초이고 눌러도 같은 요청 경로로 반대 동작을 보낸다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "이전 값은 요청을 보내기 전에 지역 변수에 복사해 둔다. 요청이 여럿 겹치면 마지막 요청의 결과만 화면에 반영한다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "되돌아가는 일이 생기면 되돌아간 사실이 눈에 보여야 한다. 조용히 원래 값으로 돌아가면 사용자는 자기가 잘못 눌렀다고 생각한다."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "code",
+       "lang": "js",
+       "text": "async function toggle(el, id) {          // change 이벤트에서 부른다. el.checked 는 이미 바뀐 값이다\n  const next = el.checked;               // 사용자가 원한 값\n  try {\n    await api.setEnabled(id, next);\n  } catch (e) {\n    el.checked = !next;                  // 이전 값으로 되돌린다\n    Armatura.toast.show({ tone: \"danger\", title: \"설정을 바꾸지 못했습니다\", text: \"연결을 확인한 뒤 다시 시도해 주세요.\" });\n  }\n}\n\nfunction archive(item) {\n  removeRow(item.id);                     // 먼저 화면에서 치운다\n  Armatura.toast.show({\n    tone: \"success\", title: \"보관했습니다\", duration: 6000,\n    action: { label: \"되돌리기\", onClick: () => { restoreRow(item); api.unarchive(item.id); } }\n  });\n  api.archive(item.id).catch(() => {\n    restoreRow(item);\n    Armatura.toast.show({ tone: \"danger\", title: \"보관하지 못했습니다\", text: \"목록을 원래대로 되돌렸습니다.\" });\n  });\n}"
+      },
+      {
+       "t": "h",
+       "level": 3,
+       "text": "하지 말 것",
+       "id": "pt-2-2"
+      },
+      {
+       "t": "ul",
+       "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "돈·권한·삭제처럼 실패의 대가가 큰 동작에 쓰지 않는다. 서버가 확정한 뒤 바꾼다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "실패했는데 화면을 그대로 두지 않는다."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "components": [
+      "Toast"
+     ],
+     "templates": [],
+     "samples": [],
+     "citedBy": []
+    },
+    {
+     "title": "확인 세 칸 — 삭제·해제·게시",
+     "id": "pt-3",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "확인 방식은 되돌릴 수 있는지와 그 동작의 무게로 셋으로 갈린다."
+      },
+      {
+       "t": "table",
+       "head": [
+        "되돌릴 수 있나",
+        "방식",
+        "이유"
+       ],
+       "rows": [
+        [
+         "된다(휴지통·보관·소프트 삭제)",
+         "확인 없이 하고 `Toast`에 「되돌리기」",
+         "묻는 것보다 되돌리는 것이 빠르고 흐름을 끊지 않는다"
+        ],
+        [
+         "안 되지만 가볍다(연결 해제·게시·초대 취소·답글 보내기)",
+         "`InlineConfirm` — 그 자리가 결과 한 문장과 확인 단추로 바뀐다",
+         "화면을 막지 않고 무엇이 달라지는지만 한 번 읽게 한다"
+        ],
+        [
+         "안 되고 무겁다(영구 삭제·계정·데이터 파기)",
+         "`Dialog`로 묻고, 대상 이름을 다시 입력하게 한다",
+         "실수로 눌러도 한 번 더 멈추게 한다"
+        ]
+       ]
+      },
+      {
+       "t": "ul",
+       "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "그 자리 확인은 실패해도 닫지 않는다. 오류 문장을 상자 안에 두고 다시 누르게 한다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "진행 중에는 확인·취소를 모두 잠그고 확인 단추 글자를 「해제하는 중…」처럼 바꾼다."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "h",
+       "level": 3,
+       "text": "되돌릴 수 없을 때의 대화상자",
+       "id": "pt-3-1"
+      },
+      {
+       "t": "ul",
+       "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "제목은 「~할까요?」(「프로젝트를 삭제할까요?」), 본문은 무엇이 사라지는지 결과를 쓴다(「파일 12개와 댓글이 모두 사라지고, 되돌릴 수 없습니다.」)."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "대상 이름을 입력 칸에 다시 쓰게 하고, 같을 때만 삭제 단추를 켠다. 비교는 앞뒤 공백을 자르고 글자 그대로 한다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "단추는 「취소」(보조, 처음 포커스)와 「프로젝트 삭제」(위험). 확인 단추는 동작 이름을 반복한다. 「확인」「예」를 쓰지 않는다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "이름이 없는 대상(여러 건 선택)은 개수를 입력하게 한다(「12」)."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "견본: `TemplateSettings`의 계정 삭제."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "h",
+       "level": 3,
+       "text": "하지 말 것",
+       "id": "pt-3-2"
+      },
+      {
+       "t": "ul",
+       "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "되돌릴 수 있는 삭제마다 대화상자를 띄우지 않는다. 사용자가 확인에 익숙해져 읽지 않게 된다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "삭제 단추를 취소 단추 옆에 같은 무게로 두지 않는다. 처음 포커스는 취소다."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "components": [
+      "Toast",
+      "InlineConfirm",
+      "Dialog"
+     ],
+     "templates": [
+      {
+       "name": "TemplateSettings",
+       "href": "../../../components/TemplateSettings/preview.html"
+      }
+     ],
+     "samples": [],
+     "citedBy": [
+      "InlineConfirm"
+     ]
+    },
+    {
+     "title": "빈·불러오는 중·오류 세 상태 고르기",
+     "id": "pt-4",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "목록이나 패널이 그릴 것이 없을 때는 이유가 셋 중 하나다. 이유에 따라 화면이 다르다."
+      },
+      {
+       "t": "table",
+       "head": [
+        "상태",
+        "언제",
+        "보이는 것",
+        "사용자가 할 일"
+       ],
+       "rows": [
+        [
+         "불러오는 중",
+         "요청을 보냈고 답이 아직 없다",
+         "자리 모양을 아는 곳은 `Skeleton`, 단추 안은 `ui-spinner`",
+         "기다린다. 진행률을 모르면 숫자를 지어내지 않는다"
+        ],
+        [
+         "빈",
+         "답이 왔고 항목이 0개다",
+         "`EmptyState`: 무엇이 비었는지 + 첫 동작 단추",
+         "만들거나 가져온다"
+        ],
+        [
+         "오류",
+         "답을 받지 못했다",
+         "`EmptyState`(`ui-empty--danger`) 또는 `Alert`: 무엇이·왜·어떻게 + 「다시 시도」",
+         "다시 시도한다"
+        ]
+       ]
+      },
+      {
+       "t": "ul",
+       "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "세 상태는 겹치지 않는다. 불러오는 중에 「항목이 없습니다」를 먼저 보이지 않는다. 답이 오기 전에는 빈 상태가 아니다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "필터·검색 결과가 0개인 것은 빈 상태와 다르다. 「조건에 맞는 항목이 없습니다」와 「조건 지우기」를 준다(`copy.md`)."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "이미 목록을 한 번 받은 뒤의 갱신 실패는 오류 상태가 아니다. 목록을 두고 알림만 더한다(LiveList)."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "오류 상태는 오류 종류별 문장(`copy.md`)을 쓰고, 권한 없음은 「다시 시도」를 주지 않는다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "상태 전환은 화면이 한 번에 바뀐다. 목록이 먼저 비었다가 채워지는 깜빡임이 없도록 상태를 한 변수(`\"loading\" | \"empty\" | \"error\" | \"ready\"`)로 둔다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "견본: `TemplateListDetail`(불러오는 중), `TemplateEmpty`(빈), `TemplateError`(오류)."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "components": [
+      "Skeleton",
+      "Spinner",
+      "EmptyState",
+      "Alert"
+     ],
+     "templates": [
+      {
+       "name": "TemplateListDetail",
+       "href": "../../../components/TemplateListDetail/preview.html"
+      },
+      {
+       "name": "TemplateEmpty",
+       "href": "../../../components/TemplateEmpty/preview.html"
+      },
+      {
+       "name": "TemplateError",
+       "href": "../../../components/TemplateError/preview.html"
+      }
+     ],
+     "samples": [],
+     "citedBy": []
+    },
+    {
+     "title": "긴 작업 진행 알리기",
+     "id": "pt-5",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "몇 초 넘게 걸리는 작업은 사용자가 지금 무슨 일이 일어나는지 알 수 있어야 한다. 기준은 시간이다."
+      },
+      {
+       "t": "table",
+       "head": [
+        "걸리는 시간",
+        "알리는 법"
+       ],
+       "rows": [
+        [
+         "1초 안팎",
+         "누른 단추가 `aria-busy`(스피너 + 「저장 중」). 다른 표시를 더하지 않는다"
+        ],
+        [
+         "몇 초~수십 초",
+         "진행률을 알면 `Progress`(확정), 모르면 불확정 막대. 위에 한 줄 설명(「보고서.pdf 올리는 중」)"
+        ],
+        [
+         "그보다 길다",
+         "작업을 뒤에서 돌리고 화면을 풀어 준다. 끝나면 `Toast`(성공·실패). 오래 걸림을 미리 말한다"
+        ]
+       ]
+      },
+      {
+       "t": "ul",
+       "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "진행률은 센 값만 쓴다(올린 바이트÷전체). 알 수 없으면 숫자를 지어내지 않고 불확정 막대를 쓴다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "진행 중인 작업은 취소할 수 있게 한다. 취소 단추 글자는 「취소」이고, 취소된 뒤에는 남은 부분이 정리되었음을 알린다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "끝났을 때 사용자가 다른 화면에 있을 수 있으니 결과는 `Toast`로 알린다. 성공은 5초 뒤 닫히고, 실패는 이유와 「다시 시도」를 담아 남는다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "진행 정보는 `aria-valuenow`와 함께 갱신하고, 화면 낭독기에는 10% 단위나 상태가 바뀔 때만 읽히게 한다(`role=\"status\"` 영역을 따로 두고 바뀔 때만 쓴다)."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "진행 중 이탈은 막지 않는다. 막아야 할 만큼 중요한 작업이면 시작 전에 말한다."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "code",
+       "lang": "js",
+       "text": "const t = Armatura.toast.show({ tone: \"info\", title: \"내보내는 중입니다\", text: \"끝나면 알려 드립니다.\", duration: 0 });\nconst result = await exportAll(onProgress);\nt.close();\nArmatura.toast.show({ tone: \"success\", title: \"내보냈습니다\", action: { label: \"열기\", onClick: () => open(result) } });"
+      }
+     ],
+     "components": [
+      "Progress",
+      "Toast"
+     ],
+     "templates": [],
+     "samples": [],
+     "citedBy": []
+    },
+    {
+     "title": "폼 검증 시점",
+     "id": "pt-6",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "검증은 사용자가 입력을 끝냈다고 알린 뒤에 시작한다."
+      },
+      {
+       "t": "table",
+       "head": [
+        "시점",
+        "할 일"
+       ],
+       "rows": [
+        [
+         "입력 중(처음)",
+         "검사하지 않는다. 쓰는 도중에 「형식이 맞지 않습니다」를 보이지 않는다"
+        ],
+        [
+         "제출",
+         "모든 칸을 검사한다. 틀린 칸마다 `aria-invalid=\"true\"`와 칸 아래 오류 문장, 위쪽 오류 요약(`FormLayout`), 첫 틀린 칸으로 포커스"
+        ],
+        [
+         "제출 뒤 고치는 중",
+         "오류가 난 칸만 입력할 때마다 다시 검사해, 고쳐지는 즉시 그 칸의 오류와 요약 줄을 걷는다"
+        ],
+        [
+         "칸을 떠날 때",
+         "서버만 아는 값(중복 이메일 등)은 떠날 때 한 번 확인해도 된다. 형식 검사는 제출 전까지 기다린다"
+        ]
+       ]
+      },
+      {
+       "t": "ul",
+       "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "오류는 요약과 칸 아래 두 곳에 같은 문장으로 둔다. 문장은 무엇이 잘못됐고 어떻게 고치는지다(`copy.md`)."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "오류 표시는 색만이 아니다. 테두리 `danger` + 아이콘 + 문장이다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "제출 단추는 막지 않는다. 틀렸을 때 비활성 단추는 이유를 말해 주지 않는다. 눌러서 오류를 보게 한다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "서버가 돌려준 오류는 칸에 붙인다. 칸을 특정할 수 없는 오류는 폼 위 `Alert`다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "견본: `TemplateForm`."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "components": [
+      "FormLayout",
+      "Alert"
+     ],
+     "templates": [
+      {
+       "name": "TemplateForm",
+       "href": "../../../components/TemplateForm/preview.html"
+      }
+     ],
+     "samples": [],
+     "citedBy": []
+    },
+    {
+     "title": "목록을 떠나지 않는 상세",
+     "id": "pt-7",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "행을 하나씩 열어 보며 훑는 업무 화면에서, 상세가 목록을 가리면 매번 닫고 다시 찾아야 한다. 넓은 화면에서는 상세가 목록을 **밀어낸다**."
+      },
+      {
+       "t": "table",
+       "head": [
+        "화면 폭",
+        "상세",
+        "목록"
+       ],
+       "rows": [
+        [
+         "1024px 이상",
+         "`AppShell` 상세 칸(`ui-app-shell__detail`, 넓게는 `ui-app-shell--wide-detail` 480px). 막이 없다",
+         "계속 눌린다. 다른 행을 누르면 상세만 바뀐다. 덜 중요한 열(`data-collapse`)은 접힌다"
+        ],
+        [
+         "1024px 미만",
+         "같은 칸이 본문 위에 뜬다",
+         "상세를 닫아야 보인다"
+        ]
+       ]
+      },
+      {
+       "t": "ul",
+       "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "행을 누르면 `Armatura.appShell.openDetail(id, 행)`이다. 고른 행은 `aria-selected=\"true\"`, 상세 머리로 포커스가 가고 Esc·닫기로 그 행에 돌아온다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "목록이 `DataTable`이면 연 행 표시는 `aria-selected`가 아니라 `aria-current=\"true\"`다. `DataTable`은 렌더할 때마다 `aria-selected`를 선택 체크 상태로 덮어쓰기 때문이다. 화면 코드가 상세를 열 때 `Armatura.datatable.setCurrent(표, 키)`를, 닫을 때 `setCurrent(표, null)`을 부른다. 표시가 있는 동안 ↑↓가 옆 행으로 옮기며 `ui-datatable:open`을 다시 낸다. 그래서 1024px 이상에서는 상세 칸을 연 채로 키보드만으로 행을 차례로 훑는다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "1024px 이상의 상세 칸은 비모달이다. 막(`::backdrop`)이 없고, 포커스를 가두지 않으며, 목록 스크롤이 그대로 돈다. 상세가 본문 위에 떠서 목록을 가리는 것은 1024px 미만에서뿐이다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "상세는 상단 막대 아래 56px 머리(`__detail-head`: 제목·닫기)와 본문(`__detail-body`, 절 사이 32)이다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "상세 안에서 관련 항목(연결된 결정·근거)을 열면 `Drawer`가 그 위에 쌓인다(최대 3단). 둘째 단부터 머리에 「← 아래 단 제목」이 생기고 Esc는 한 단만 닫는다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "확인·삭제는 상세 안에서 `InlineConfirm`으로 묻는다. 상세 위에 `Dialog`를 겹치지 않는다(무거운 삭제만 예외)."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "h",
+       "level": 3,
+       "text": "하지 말 것",
+       "id": "pt-7-1"
+      },
+      {
+       "t": "ul",
+       "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "넓은 화면에서 상세를 모달 서랍으로 열어 목록을 막지 않는다. 막을 이유(저장하지 않은 입력)가 있을 때만 서랍이다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "상세가 열릴 때 목록의 스크롤 위치나 고른 행을 잃지 않는다."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "components": [
+      "AppShell",
+      "DataTable",
+      "Drawer",
+      "InlineConfirm",
+      "Dialog"
+     ],
+     "templates": [],
+     "samples": [],
+     "citedBy": []
+    },
+    {
+     "title": "목록은 줄이고 상세는 고정한다",
+     "id": "pt-8",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "두 규칙이 짝이다. 목록은 훑기 위해 줄이고, 상세는 견주기 위해 같은 틀을 지킨다."
+      },
+      {
+       "t": "ul",
+       "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "**목록: 값이 있는 열만 만든다.** 모든 행에서 비는 열은 아예 그리지 않는다. 상태에 따라 갈리는 값(열린 일의 우선순위 ↔ 끝난 일의 완료일)은 「진행 정보」 한 칸이 맡는다. 같은 데이터를 자리마다 다른 표로 다시 만들지 않는다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "**상세: 같은 종류는 같은 절 순서.** 값이 없는 절도 빼지 않고 제목 아래 「— 없음」(`ui-section__none`)으로 남긴다. 두 항목을 번갈아 열었을 때 같은 자리에 같은 절이 있어야 빈 곳이 보인다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "목록의 칸 하나에 다 담기지 않는 값은 상세가 갖는다. 상세가 열려 목록이 좁아질 때 접히는 열(`data-collapse`)의 값도 상세에 있어야 한다."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "components": [
+      "Section"
+     ],
+     "templates": [],
+     "samples": [],
+     "citedBy": [
+      "RowList",
+      "Section"
+     ]
+    },
+    {
+     "title": "저장 전 토글 — 표의 행에서 고르고 한 번에 저장",
+     "id": "pt-9",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "역할 지정처럼 행마다 여러 값을 켜고 끈 뒤 확정하는 표."
+      },
+      {
+       "t": "ul",
+       "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "행 안의 선택지는 `ui-tag--filter`(`aria-pressed`)다. 누르는 것은 **아직 저장되지 않은 값**을 바꿀 뿐이다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "행 끝의 「저장」은 칩 값이 저장된 값과 같으면 꺼져 있다. 다르면 켜지고, 칩 줄 옆에 「저장하지 않음」(`text-3`)을 둔다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "저장하는 동안에는 그 행의 칩과 저장을 잠근다. 다른 행은 계속 고칠 수 있다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "실패하면 칩 값을 되돌리지 않는다. 행 아래에 오류 문장을 두고 다시 저장하게 한다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "모두 끄면 단추 글자를 「역할 지우기」처럼 결과로 바꾼다."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "h",
+       "level": 3,
+       "text": "하지 말 것",
+       "id": "pt-9-1"
+      },
+      {
+       "t": "ul",
+       "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "칩을 누를 때마다 서버에 저장하지 않는다. 여러 값을 고르는 사이 중간 상태가 저장된다."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "components": [
+      "Tag"
+     ],
+     "templates": [],
+     "samples": [],
+     "citedBy": []
+    },
+    {
+     "title": "거르기 건수 다시 세기와 주의 띠",
+     "id": "pt-10",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "칩 안의 건수(`ui-tag__n`)는 **다른 줄에서 고른 조건 안에서** 센 값이다. 상태를 「닫힌 것」으로 바꾸면 아래 「태그」 줄의 건수가 그 안에서 다시 세어진다. 0인 칩은 꺼지지 않고 0을 보인다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "목록에 따로 봐야 할 것(분류되지 않은 항목, 확인 대기)이 있으면 목록 위에 **주의 띠**(`ui-attention`)를 둔다: 「분류 대기 7」, 한 문장 안내, 그것만 보는 칩 하나. 칩을 누르면 글자가 「분류 대기만 보는 중」으로 바뀌고 다시 누르면 풀린다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "주의 띠는 0이면 그리지 않는다. 띠는 화면에 하나다."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "components": [
+      "Tag"
+     ],
+     "templates": [],
+     "samples": [],
+     "citedBy": []
+    },
+    {
+     "title": "상태 낱말을 색에 놓는 대응표",
+     "id": "pt-11",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "화면마다 상태 낱말이 달라도(완료·반영됨·성공) 뜻이 같으면 같은 색이다. 낱말을 아래 다섯 칸 중 하나에 놓고, 제품은 이 표를 하나만 갖는다. 색의 뜻은 `README.md`의 「상태 색 — 색 하나에 뜻 하나」다."
+      },
+      {
+       "t": "table",
+       "head": [
+        "뜻",
+        "배지",
+        "낱말 예",
+        "고르는 기준"
+       ],
+       "rows": [
+        [
+         "지금 우리가 할 일이 있다",
+         "`ui-badge--warning`",
+         "확인 필요·답변 대기·검토 요청·결제 실패 재시도",
+         "이 화면을 보는 사람이 움직여야 풀린다"
+        ],
+        [
+         "바깥을 기다린다",
+         "`ui-badge`(중립) 또는 `ui-badge--subtle`에 상태 수식어",
+         "배송 중(택배사)·고객 답 대기·외부 승인 대기",
+         "우리가 할 일은 없고 기다리기만 한다. 주황으로 칠하지 않는다"
+        ],
+        [
+         "진행 중",
+         "`ui-badge--info`",
+         "처리 중·만드는 중·올리는 중",
+         "시스템이나 담당자가 지금 하고 있다"
+        ],
+        [
+         "끝났다",
+         "`ui-badge--success`",
+         "완료·반영됨·배송 완료·승인",
+         "더 할 일이 없다"
+        ],
+        [
+         "막혔다",
+         "`ui-badge--danger`",
+         "실패·반려·취소됨(오류로)·연결 끊김",
+         "누군가 손대지 않으면 앞으로 가지 않는다"
+        ]
+       ]
+      },
+      {
+       "t": "ul",
+       "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "「조치 필요」와 「바깥 대기」를 같은 주황으로 칠하지 않는다. 둘을 섞으면 주황이 화면의 절반을 덮고, 정작 손댈 행이 묻힌다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "시작 전·꺼짐·보관은 중립(`ui-badge`)이다. 이번 범위 밖은 `ui-badge--later`(빗금 점)다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "상태 배지가 한 화면에 많아 색이 시끄러우면 `ui-badge--subtle`(회색 바탕, 점만 상태색)로 바꾼다. 색의 뜻은 점이 그대로 갖는다."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "components": [
+      "Badge"
+     ],
+     "templates": [],
+     "samples": [],
+     "citedBy": []
+    },
+    {
+     "title": "쪽 머리",
+     "id": "pt-12",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "쪽 머리는 화면 제목(h1)과 설명, 그 화면의 주 동작 단추를 담는 맨 위 덩어리다. 상단 막대와 쪽 머리가 같은 말을 되풀이하지 않게 짠다."
+      },
+      {
+       "t": "ul",
+       "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "**상단 막대 제목과 h1은 같은 말을 쓰지 않는다.** 상단 막대(`ui-app-shell__title`)에는 상위 맥락(가게 이름, 작업 공간 이름)을 두거나 비운다. h1은 이 화면이 무엇인지(「주문」) 또는 답 숫자(「오늘 출고할 주문 9건」)를 담는다. 두 곳에 「주문」을 적으면 390px에서 같은 낱말이 81px 간격으로 두 번 나온다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "**제목 위 여백은 앱 틀이 정한다.** `AppShell` 본문 위 여백은 넓은 화면 32px, 767px 이하 24px다. 쪽 머리와 첫 덩어리 사이는 32px(좁은 폭 24px)다. 띠·알림이 나중에 들어올 빈 자리표시 칸은 `hidden`을 달아 접어 둔다. 빈 칸이 세로 쌓기(`ui-stack`)의 첫 자식이면 간격 하나가 더 붙어 제목이 화면마다 다른 높이에서 시작한다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "**휴대폰 주 동작은 화면 종류로 자리를 고른다.**"
+          },
+          {
+           "t": "table",
+           "head": [
+            "화면",
+            "주 동작 자리"
+           ],
+           "rows": [
+            [
+             "아래 탭 막대(`MobileNav`)가 있는 목록·요약 화면",
+             "쪽 머리 안. 제목이 짧으면 제목 줄 오른쪽 단추, 길면 설명 아래 2열 전폭 단추(44px)"
+            ],
+            [
+             "`MobileNav`가 없는 상세·흐름 화면(상품 상세, 결제, 가입)",
+             "`ActionBar`. 바닥에 붙고 단추 1~2개가 폭을 나눈다"
+            ],
+            [
+             "긴 입력 폼",
+             "예외. `MobileNav`가 있어도 저장 단추를 `ActionBar`에 둘 수 있다. 스크롤 끝까지 내려야 저장할 수 있는 것보다 낫다"
+            ]
+           ]
+          },
+          {
+           "t": "p",
+           "text": "탭 막대와 `ActionBar`를 한 화면에 함께 두면 바닥 고정 영역이 약 130px가 된다. 쪽 머리에 두면 탭 막대 57px만 남는다. 두 막대를 함께 쓰는 동작은 부품에 그대로 있다(「390px 목록 화면」)."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "components": [
+      "AppShell",
+      "Stack",
+      "MobileNav",
+      "ActionBar"
+     ],
+     "templates": [],
+     "samples": [],
+     "citedBy": []
+    },
+    {
+     "title": "도구 줄",
+     "id": "pt-13",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "목록 위 도구 줄은 찾기·거르기·정렬·동작 컨트롤을 한 줄에 놓는다(`FilterBar`, DataTable 도구 줄)."
+      },
+      {
+       "t": "ul",
+       "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "**한 줄 안의 컨트롤은 높이와 글자가 같다.** 입력 칸·선택 상자·단추·분할 선택·칩이 모두 `control-sm`(32px) 높이에 `body-sm`(13px) 글자다. 손가락 화면과 600px 미만에서는 모두 44px로 함께 커진다. 예외는 600px 미만의 검색 칸 하나다. 검색 칸 글자만 `body`(16px)다. 16px보다 작은 입력 칸에 초점이 가면 휴대폰이 화면을 확대하기 때문이다. 이 차이를 다른 컨트롤에 맞춰 줄이지 않는다. 높이가 다른 컨트롤(슬라이더, 두 줄짜리 입력)은 줄에 끼우지 않고 단추 뒤 팝오버나 시트로 뺀다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "**검색 칸은 맨 앞이다.** 찾기 → 거르기 → 정렬 → 동작 순서이고 동작은 오른쪽 끝이다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "**쪽 안 거르기는 분할 선택, 쪽 사이 이동은 밑줄 탭이다.** 같은 목록을 상태별로 거르면 분할 선택(`SegmentedControl`)을 쓰고 폭은 내용 폭이다. 세로 쌓기 바로 안의 분할 선택은 줄 폭으로 늘어나지 않는다. 밑줄 탭(`Tabs`)은 다른 쪽으로 옮길 때만 쓴다. 쪽 안 거르기를 밑줄 탭으로 그리면 사이드 메뉴 아이콘과 탭 밑줄, 지금 위치 표시가 둘이 된다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "**가로로 넘치는 줄은 끝을 흐린다.** 분할 선택·칩 줄이 넘치면 더 있는 쪽 끝 24px를 흐리고, 지금 고른 항목을 보이는 자리로 스크롤한다. 600px 미만에서 쪽 안 분할 선택은 화면 끝까지 밀린다. 글자가 잘린 채(「끝난 주문 1,13」) 끝나 보이지 않게 한다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "거르기 칩에 색 점을 달지 않는다. 상태 색은 목록 행의 배지가 갖는다."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "components": [
+      "FilterBar",
+      "SegmentedControl",
+      "Tabs"
+     ],
+     "templates": [],
+     "samples": [],
+     "citedBy": []
+    },
+    {
+     "title": "390px 목록 화면",
+     "id": "pt-14",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "휴대폰(390px, 본문 폭 358px)에서 목록 화면은 아래 네 부품의 기본값으로 짠다. 덮어쓰기 CSS를 더하지 않는다."
+      },
+      {
+       "t": "table",
+       "head": [
+        "자리",
+        "부품",
+        "390px에서"
+       ],
+       "rows": [
+        [
+         "목록 위 도구 줄",
+         "`FilterBar`",
+         "첫 줄에 검색 칸·「필터 N」 단추·동작 아이콘만 남는다. `data-narrow=\"sheet\"`를 단 칩 묶음은 「필터 N」을 누르면 아래에서 올라오는 시트(`BottomSheet`)로 옮겨 간다. N은 고른 조건 수다"
+        ],
+        [
+         "목록",
+         "`DataTable`",
+         "열 머리를 숨기고 행을 두 줄 목록으로 쌓는다. 1행은 제목(`data-narrow=\"title\"`)과 끝 칸(`end`: 상태·금액·동작), 2행은 나머지(`meta`)를 「 · 」로 잇는다. 행 최소 높이 44px. 표는 바깥 상자 없이 화면 끝까지 붙고 행 글자가 쪽 제목과 같은 선(16px)에서 시작한다"
+        ],
+        [
+         "화면의 주 동작",
+         "쪽 머리 단추 또는 `ActionBar`",
+         "`MobileNav`가 있으면 쪽 머리 안 단추(44px)다. `MobileNav`가 없는 상세·흐름 화면은 `ActionBar`이고, 스크롤 상자 바닥에 붙어 단추 1~2개가 폭을 나눈다(48px). 「쪽 머리」"
+        ],
+        [
+         "화면 사이 이동",
+         "`MobileNav`",
+         "아래 탭 막대(`ui-mobile-nav--fixed`)에 목적지 3~5개. 그 밖은 위쪽 메뉴 단추의 전체 화면 메뉴로 보낸다"
+        ]
+       ]
+      },
+      {
+       "t": "ul",
+       "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "**열마다 좁은 폭 자리를 정한다.** `DataTable`의 `th`에 `data-narrow=\"title|end|meta|hide\"`를 단다. 달지 않으면 첫 글자 열이 `title`, 숫자·동작 열이 `end`, 나머지가 `meta`가 된다. 상태 열은 대개 `end`로 올린다. 달지 않으면 상태가 2행 끝으로 밀려 행이 3~4줄이 된다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "**2행 meta는 두세 개로 줄인다.** 넓은 화면의 열을 모두 meta로 보내지 않는다. 휴대폰에서 볼 필요가 없는 열은 `hide`다. 그 값은 상세에서 본다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "**가로 스크롤이 맞는 표도 있다.** 열끼리 견줘야 하는 표(월별 금액, 비교표)는 쌓지 않고 바깥 요소에 `data-narrow-layout=\"scroll\"`을 달아 가로 스크롤을 남긴다. 마크업 표 `Table`은 기본이 가로 스크롤이고, 쌓으려면 `ui-table-wrap--stack`·`ui-table--stack`을 단다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "**칩이 많은 거르기는 시트로 보낸다.** 상태 칩 열몇 개를 휴대폰에서 줄바꿈으로 늘어놓으면 목록 위 네 줄을 먹는다. 자주 쓰는 칩 두세 개만 바에 남기고 나머지 묶음에 `data-narrow=\"sheet\"`를 단다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "**탭 막대는 다섯 개까지다.** 여섯째 목적지부터는 메뉴로 보낸다. 장바구니처럼 개수가 있는 목적지는 아이콘에 개수 배지(`ui-badge--count`)를 단다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "**쌓인 행은 두 줄이 기본이고 세 줄까지다.** 행 높이는 76px 이하다. 값 하나가 혼자 한 줄을 쓰지 않는다(「3개」만 남은 줄). 메타 줄의 구분자는 가운뎃점(「 · 」) 하나로 통일한다. 메타 줄 글자는 `body-sm`(좁은 폭 14/20)이다. 예: 주문은 세 줄(번호와 금액 / 이름·상품·수량 / 배지와 시각), 이슈는 두 줄(제목과 배지 / 번호·프로젝트·우선순위·마감)이다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "**같은 줄의 요약 타일은 같은 구조다.** 스파크라인은 모든 타일에 두거나 하나도 두지 않는다. 한 타일에만 있으면 나머지 타일 아래가 빈다. 값이 아닌 보조 문구(「지난달과 같음」)는 굵게 쓰지 않는다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "**ActionBar를 `ui-mobile-nav--fixed` 탭 막대와 함께 쓰면** ActionBar가 탭 막대 위(56px + 선 1px)에 선다. 바닥 자리는 하나뿐이므로 한 화면에 ActionBar는 하나다. 이 조합은 긴 폼처럼 예외일 때만 쓴다(「쪽 머리」)."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "상세는 1024px 미만에서 본문 위에 뜬다(「목록을 떠나지 않는 상세」)."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "h",
+       "level": 3,
+       "text": "하지 말 것",
+       "id": "pt-14-1"
+      },
+      {
+       "t": "ul",
+       "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "넓은 화면의 표를 그대로 두고 가로 스크롤만 남기지 않는다. 쌓기가 기본이고, 스크롤은 열을 견줘야 하는 표에서만 고른다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "행 안에 「누르면 상세가 열립니다」 같은 조작 설명을 쓰지 않는다(`copy.md`)."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "components": [
+      "FilterBar",
+      "BottomSheet",
+      "DataTable",
+      "ActionBar",
+      "MobileNav",
+      "Table",
+      "Badge"
+     ],
+     "templates": [],
+     "samples": [],
+     "citedBy": []
+    },
+    {
+     "title": "데이터 화면의 밀도",
+     "id": "pt-15",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "밀도 토큰(화면 전체를 촘촘하게 바꾸는 스위치)은 두지 않는다. 대신 화면의 성격에 따라 표의 변형을 고른다."
+      },
+      {
+       "t": "table",
+       "head": [
+        "화면",
+        "표",
+        "이유"
+       ],
+       "rows": [
+        [
+         "데이터 화면(주문 관리, 업무 목록, 거래 내역처럼 행 수십~수백 개를 훑는 화면)",
+         "`ui-table--compact`",
+         "한 화면에 행이 더 많이 보여야 견주고 고른다"
+        ],
+        [
+         "그 밖(설정, 대시보드의 짧은 표, 고객 화면)",
+         "기본 `ui-table`",
+         "행이 열 개 안팎이면 촘촘할 이유가 없다"
+        ]
+       ]
+      },
+      {
+       "t": "ul",
+       "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "`TemplateListDetail` 견본과 샘플 사이트의 주문 관리(`orders`)·업무(`workspace`)는 `ui-table--compact`가 기본이다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "촘촘한 표에서도 도구 줄은 `control-sm`(32px), 손가락 화면과 600px 미만에서는 44px이다. 행 높이를 줄이려고 글자 크기를 낮추지 않는다. 표 칸 글자는 `body-sm`이고 390px에서 14px이다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "한 화면에 촘촘한 표와 기본 표를 섞지 않는다."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "components": [
+      "Table"
+     ],
+     "templates": [
+      {
+       "name": "TemplateListDetail",
+       "href": "../../../components/TemplateListDetail/preview.html"
+      }
+     ],
+     "samples": [
+      {
+       "href": "../commerce/orders.html",
+       "label": "commerce/orders.html"
+      },
+      {
+       "href": "../workspace/index.html",
+       "label": "workspace/"
+      }
+     ],
+     "citedBy": []
+    }
+   ]
+  },
+  "copy": {
+   "title": "문구 사전",
+   "intro": [
+    {
+     "t": "p",
+     "text": "화면에 쓰는 표준 문구다. 새 문구를 짓기 전에 여기서 찾고, 없으면 같은 틀로 만들어 여기에 더한다. 말투와 단추 규칙의 원칙은 `README.md`의 「내용 원칙」이다."
+    }
+   ],
+   "sections": [
+    {
+     "title": "말투 고르기",
+     "id": "c-1",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "기준",
+        "합니다체",
+        "한다체"
+       ],
+       "rows": [
+        [
+         "누가 보나",
+         "고객·외부 사용자",
+         "내부 도구를 쓰는 운영자"
+        ],
+        [
+         "예",
+         "저장했습니다 / 연결을 확인해 주세요",
+         "저장했다 / 연결을 확인한다"
+        ],
+        [
+         "단추",
+         "동사 원형(저장·삭제)",
+         "같다. 단추는 말투와 무관하게 동사 원형이다"
+        ]
+       ]
+      },
+      {
+       "t": "ul",
+       "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "한 제품 안에서 하나만 쓴다. 한 화면에 둘을 섞지 않는다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "하라는 말은 「~해 주세요」로 부드럽게, 사실은 「~했습니다」로 짧게 쓴다. 사과·감탄·이모지·「~하세요!」를 쓰지 않는다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "이하 표는 합니다체다. 내부 도구는 어미만 바꾼다."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "단추",
+     "id": "c-2",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "단추 글자는 무슨 일이 일어나는지 동사로 쓴다. 「확인」「예」「아니요」는 쓰지 않는다. 대화상자를 여는 단추에도 끝에 「…」를 붙이지 않는다. 한글 화면에서는 글자가 잘린 말줄임으로 읽힌다. 대화상자가 열린다는 것은 `aria-haspopup=\"dialog\"`로 알린다."
+      },
+      {
+       "t": "table",
+       "head": [
+        "하는 일",
+        "글자",
+        "메모"
+       ],
+       "rows": [
+        [
+         "저장",
+         "저장",
+         "진행 중: 「저장 중」"
+        ],
+        [
+         "만들기",
+         "새 프로젝트 · 프로젝트 만들기",
+         "목록의 주 동작은 「새 ~」, 폼 제출은 「~ 만들기」"
+        ],
+        [
+         "취소",
+         "취소",
+         "하던 일을 그만둔다. 대화상자의 보조 단추"
+        ],
+        [
+         "삭제",
+         "삭제 · 프로젝트 삭제",
+         "대화상자의 확인 단추는 동작 이름 반복"
+        ],
+        [
+         "닫기",
+         "닫기",
+         "아무것도 바꾸지 않고 창만 닫을 때. 「취소」와 다르다"
+        ],
+        [
+         "다시 시도",
+         "다시 시도",
+         "오류 뒤. 진행 중: 「다시 시도하는 중」"
+        ],
+        [
+         "더 보기",
+         "더 보기",
+         "목록 끝에서 다음 묶음을 받는다. 남은 개수를 알면 「더 보기 (12)」"
+        ],
+        [
+         "수정",
+         "수정",
+         "폼으로 간다. 이어서 저장하면 「저장」"
+        ],
+        [
+         "되돌리기",
+         "되돌리기",
+         "토스트에서 방금 한 일을 되돌린다"
+        ],
+        [
+         "복사",
+         "복사",
+         "복사한 뒤 「복사했습니다」(토스트 없이 단추 옆 글자)"
+        ],
+        [
+         "내보내기 · 가져오기",
+         "내보내기 · 파일 가져오기",
+         ""
+        ],
+        [
+         "초대",
+         "초대 보내기",
+         "「초대」만 쓰면 받는 말인지 보내는 말인지 모른다"
+        ],
+        [
+         "로그인 · 로그아웃",
+         "로그인 · 로그아웃",
+         "회원가입, 비밀번호 찾기는 링크다"
+        ],
+        [
+         "적용",
+         "적용",
+         "필터·설정을 지금 화면에 건다"
+        ],
+        [
+         "조건 지우기",
+         "조건 지우기",
+         "필터·검색 결과가 0개일 때"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "확인 대화상자",
+     "id": "c-3",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "부분",
+        "틀",
+        "예"
+       ],
+       "rows": [
+        [
+         "제목",
+         "「<대상>을 <동작>할까요?」",
+         "프로젝트를 삭제할까요?"
+        ],
+        [
+         "본문",
+         "동작의 결과를 쓴다. 되돌릴 수 없으면 그렇게 말한다",
+         "파일 12개와 댓글이 모두 사라지고, 되돌릴 수 없습니다."
+        ],
+        [
+         "보조 단추",
+         "취소",
+         "취소"
+        ],
+        [
+         "확인 단추",
+         "제목의 동작 이름 그대로",
+         "프로젝트 삭제"
+        ]
+       ]
+      },
+      {
+       "t": "ul",
+       "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "확인 단추는 대상 이름까지 반복한다(「삭제」보다 「프로젝트 삭제」). 처음 포커스는 보조 단추다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "이름을 다시 입력하게 하는 대화상자의 칸 이름은 「확인하려면 <이름>을 입력하세요」다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "변경을 버리는 경우: 제목 「변경한 내용을 버릴까요?」, 본문 「저장하지 않은 내용이 사라집니다.」, 단추 「계속 편집」·「버리기」."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "성공 토스트",
+     "id": "c-4",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "제목 한 줄이 기본이다. 동사의 과거형으로 쓰고 「성공」「완료」를 덧붙이지 않는다."
+      },
+      {
+       "t": "table",
+       "head": [
+        "상황",
+        "문구"
+       ],
+       "rows": [
+        [
+         "저장",
+         "저장했습니다"
+        ],
+        [
+         "만들기",
+         "프로젝트를 만들었습니다"
+        ],
+        [
+         "삭제(되돌릴 수 있음)",
+         "삭제했습니다 + 「되돌리기」"
+        ],
+        [
+         "보내기",
+         "초대를 보냈습니다"
+        ],
+        [
+         "복사",
+         "복사했습니다"
+        ],
+        [
+         "켜기·끄기",
+         "알림을 켰습니다 · 알림을 껐습니다"
+        ],
+        [
+         "끝난 긴 작업",
+         "내보냈습니다 + 「열기」"
+        ]
+       ]
+      },
+      {
+       "t": "ul",
+       "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "설명 줄이 필요하면 그다음에 일어날 일을 쓴다(「이제 첫 프로젝트를 시작해 보세요.」)."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "5초 뒤 닫힌다. 되돌리기가 달리면 6초 이상 둔다."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "오류 문장",
+     "id": "c-5",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "틀은 「무엇이 잘못됐다. 어떻게 고친다.」 두 문장이다. 사과나 「알 수 없는 오류」로 끝내지 않는다. 원인을 모르면 아는 만큼만 쓰고 할 수 있는 일을 준다."
+      },
+      {
+       "t": "table",
+       "head": [
+        "종류",
+        "제목",
+        "설명(어떻게 고치나)",
+        "다시 시도"
+       ],
+       "rows": [
+        [
+         "네트워크",
+         "연결하지 못했습니다",
+         "인터넷 연결을 확인한 뒤 다시 시도해 주세요.",
+         "준다"
+        ],
+        [
+         "권한",
+         "이 작업을 할 권한이 없습니다",
+         "관리자에게 권한을 요청해 주세요.",
+         "주지 않는다"
+        ],
+        [
+         "검증(칸)",
+         "칸 아래에 문장 하나",
+         "<무엇이 틀렸는지>. <어떻게 고치는지>. 예: 이메일 형식이 맞지 않습니다. name@example.com 처럼 입력해 주세요.",
+         "해당 없음"
+        ],
+        [
+         "검증(요약)",
+         "입력을 확인해 주세요",
+         "틀린 칸 문장을 목록으로 둔다",
+         "해당 없음"
+        ],
+        [
+         "찾을 수 없음",
+         "찾을 수 없습니다",
+         "삭제되었거나 주소가 바뀌었을 수 있습니다. 목록에서 다시 찾아 주세요.",
+         "주지 않는다"
+        ],
+        [
+         "충돌",
+         "다른 사람이 먼저 바꿨습니다",
+         "새로 고친 뒤 다시 수정해 주세요.",
+         "「새로 고침」"
+        ],
+        [
+         "서버",
+         "문제가 생겼습니다",
+         "서버에서 처리하지 못했습니다. 잠시 뒤에 다시 시도해 주세요. 계속되면 오류 번호 <번호>를 알려 주세요.",
+         "준다"
+        ],
+        [
+         "시간 초과",
+         "응답이 오래 걸립니다",
+         "요청이 끝나지 않았습니다. 잠시 뒤 목록에서 처리됐는지 확인하고, 안 됐으면 다시 시도해 주세요.",
+         "준다"
+        ],
+        [
+         "파일",
+         "파일을 올리지 못했습니다",
+         "10MB 이하의 PDF·PNG 파일인지 확인한 뒤 다시 올려 주세요.",
+         "「다시 올리기」"
+        ],
+        [
+         "로그인",
+         "로그인하지 못했습니다",
+         "이메일 또는 비밀번호가 맞지 않습니다. 대소문자를 확인해 주세요.",
+         "준다"
+        ],
+        [
+         "복사",
+         "복사하지 못했습니다",
+         "선택된 글자를 직접 복사해 주세요. 단추 옆 글자는 「선택했습니다」다(토스트 없이).",
+         "주지 않는다"
+        ]
+       ]
+      },
+      {
+       "t": "ul",
+       "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "영어 예외 이름·HTTP 코드를 문장에 넣지 않는다. 지원팀이 찾는 번호만 따로 쓴다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "시간 초과처럼 결과를 모를 때는 「실패했습니다」라고 단정하지 않는다."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "빈 상태",
+     "id": "c-6",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "틀은 「아직 <것>이 없습니다」 + 한 문장 설명 + 첫 동작 단추다."
+      },
+      {
+       "t": "table",
+       "head": [
+        "상황",
+        "제목",
+        "설명",
+        "단추"
+       ],
+       "rows": [
+        [
+         "처음",
+         "아직 프로젝트가 없습니다",
+         "프로젝트를 만들면 작업과 파일을 한곳에 모아 볼 수 있습니다.",
+         "새 프로젝트"
+        ],
+        [
+         "비운 뒤",
+         "모두 처리했습니다",
+         "새 알림이 오면 여기에 표시합니다.",
+         "없음"
+        ],
+        [
+         "검색·필터 0개",
+         "조건에 맞는 항목이 없습니다",
+         "검색어나 필터를 바꿔 보세요.",
+         "조건 지우기"
+        ],
+        [
+         "검색만 0개(필터 없음)",
+         "「<검색어>」와 맞는 결과가 없습니다",
+         "검색어를 바꿔 보세요.",
+         "검색어 지우기"
+        ],
+        [
+         "권한 없음",
+         "볼 수 있는 항목이 없습니다",
+         "관리자에게 접근 권한을 요청해 주세요.",
+         "없음"
+        ]
+       ]
+      },
+      {
+       "t": "ul",
+       "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "빈 상태에서 사용자가 할 수 있는 일이 없으면 단추를 두지 않는다."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "불러오는 중",
+     "id": "c-7",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "자리",
+        "문구"
+       ],
+       "rows": [
+        [
+         "화면·목록",
+         "`Skeleton` 틀. 화면 낭독기용 「불러오는 중」(`ui-sr-only`)"
+        ],
+        [
+         "독립 스피너",
+         "불러오는 중"
+        ],
+        [
+         "단추 안",
+         "<동작> 중 — 저장 중 · 보내는 중 · 로그인 중"
+        ],
+        [
+         "파일",
+         "<이름> 올리는 중"
+        ],
+        [
+         "갱신 실패(LiveList)",
+         "새로 받지 못했습니다"
+        ]
+       ]
+      },
+      {
+       "t": "ul",
+       "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "내부 동작(「캐시를 갱신하는 중」)을 설명하지 않는다. 진행률을 모르면 숫자를 쓰지 않는다."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "자리표시(placeholder)",
+     "id": "c-8",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "자리표시는 입력 예시다. 이름(label)을 대신하지 않고, 지시문도 아니다."
+      },
+      {
+       "t": "table",
+       "head": [
+        "칸",
+        "자리표시"
+       ],
+       "rows": [
+        [
+         "이메일",
+         "name@example.com"
+        ],
+        [
+         "검색",
+         "이름·이메일로 찾기"
+        ],
+        [
+         "프로젝트 이름",
+         "예: 가을 캠페인"
+        ],
+        [
+         "전화번호",
+         "010-0000-0000"
+        ]
+       ]
+      },
+      {
+       "t": "ul",
+       "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "「이름을 입력하세요」처럼 지시하는 문장은 label이나 도움말로 옮긴다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "선택 칸의 표시는 label 뒤 「(선택)」이다. 자리표시에 쓰지 않는다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "**좁은 폭 검색 칸은 짧은 자리표시를 따로 둔다.** 넓은 화면의 「주문 번호·이름·상품으로 찾기」는 390px 검색 칸(약 200px)에서 잘린다. 600px 미만에서는 「주문 찾기」처럼 「<대상> 찾기」 두 낱말로 바꾼다. 검색 대상은 칸의 `aria-label`이나 도움말에 남긴다. 부품은 자리표시를 바꾸지 않는다. 샘플 주문 목록(`examples/sample-site/commerce/orders.html`)은 짧은 문구를 `data-placeholder-narrow`에 두고 화면 코드가 폭에 따라 바꾼다."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "위치 단어와 조작 설명",
+     "id": "c-9",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "화면 문구에 위치 단어(오른쪽·왼쪽·위·아래)와 조작 설명 문장을 쓰지 않는다. 같은 화면이 390px에서는 다르게 놓여, 「오른쪽 상세」가 아래에 있거나 시트 안에 들어간다. 손가락 화면에는 「클릭」「마우스를 올리면」이 없다."
+      },
+      {
+       "t": "dodont",
+       "context": "",
+       "doLabel": "대신",
+       "dontLabel": "쓰지 않는다",
+       "rows": [
+        {
+         "context": "",
+         "do": "(안내를 빼고) 행이 눌리는 모양이면 충분하다",
+         "dont": "행을 누르면 오른쪽에 상세가 열립니다"
+        },
+        {
+         "context": "",
+         "do": "「새 프로젝트」로 시작하세요",
+         "dont": "오른쪽 위 「새 프로젝트」를 눌러 시작하세요"
+        },
+        {
+         "context": "",
+         "do": "목록에서 고르세요",
+         "dont": "아래 목록에서 고르세요"
+        },
+        {
+         "context": "",
+         "do": "설정에서 바꿀 수 있습니다 + 「설정」 링크",
+         "dont": "왼쪽 메뉴의 설정으로 가세요"
+        },
+        {
+         "context": "",
+         "do": "(안내를 빼고) `Timestamp`가 알아서 보인다",
+         "dont": "마우스를 올리면 전체 시각이 보입니다"
+        }
+       ]
+      },
+      {
+       "t": "ul",
+       "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "가리킬 것이 있으면 위치 대신 이름(단추 글자, 메뉴 이름)으로 부르고, 가능하면 그 자리로 가는 링크를 단다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "눌리는지는 생김새(바탕·테두리·hover·누름)가 말한다. 문구로 설명해야 눌리는 줄 안다면 문구가 아니라 생김새를 고친다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "「위 내용」「아래 표」처럼 문서 안 가리킴도 같다. 절 제목으로 부른다(「배송 정보」)."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "짧게 쓰는 문구",
+     "id": "c-10",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "요약 타일·차트·휴대폰처럼 자리가 좁은 곳의 문구는 숫자 옆에 붙어 한 번에 읽혀야 한다."
+      },
+      {
+       "t": "dodont",
+       "context": "자리",
+       "doLabel": "쓴다",
+       "dontLabel": "쓰지 않는다",
+       "rows": [
+        {
+         "context": "요약 타일 비교(늘거나 줄었을 때)",
+         "do": "↑ 12.0% 지난달보다. 넓은 화면은 「지난달 같은 기간보다」",
+         "dont": "전월 대비 12% 증가"
+        },
+        {
+         "context": "요약 타일 비교(같을 때)",
+         "do": "지난달과 같음",
+         "dont": "전월 대비 변동 없음 · 0%"
+        },
+        {
+         "context": "차트 상태 글자(행의 `note`)",
+         "do": "예산 넘음 · 기한 지남",
+         "dont": "예산 초과 경고 · 빨간 막대는 초과입니다"
+        },
+        {
+         "context": "진행 상황 한 줄",
+         "do": "예산 사용 18.6% · 달은 12% 지남",
+         "dont": "이번 달 예산 중 18.6%를 사용했으며 …"
+        }
+       ]
+      },
+      {
+       "t": "ul",
+       "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "비교 문구는 숫자 뒤에 기준(「지난달보다」)을 붙인다. 화살표와 색이 늘었는지 줄었는지를 알리므로 「증가」「감소」를 또 쓰지 않는다. 「대비」「증감」 같은 표 머리말 낱말을 문장에 쓰지 않는다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "값이 아닌 보조 문구(「지난달과 같음」)는 본문 굵기로 둔다. 굵게 쓰면 숫자처럼 읽힌다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "차트 상태 글자는 두세 낱말이다. `Chart`가 값 라벨 뒤에 「 · 예산 넘음」으로 붙이고 tone 글자색을 입힌다. 막대 색으로 상태를 알리지 않는다(`README.md`의 「색 — 두 층」)."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "h",
+       "level": 3,
+       "text": "휴대폰에서 줄이는 문구",
+       "id": "c-10-1"
+      },
+      {
+       "t": "p",
+       "text": "390px에서는 머리 부분이 첫 화면의 3분의 1을 먹기 쉽다. 한 번 읽으면 끝인 문장부터 줄인다."
+      },
+      {
+       "t": "ul",
+       "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "**사용법 안내 문장을 빼거나 한 줄로 줄인다.** 「여러 건을 골라 한 번에 출고할 수 있습니다」처럼 조작을 알려 주는 설명은 넓은 화면에만 두거나, 600px 미만에서 한 줄로 줄인다. 조작은 단추 글자가 알린다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "**「~화면입니다」 보조 문구를 쓰지 않는다.** 「주문을 관리하는 화면입니다」는 제목을 되풀이한다. 제목 아래 설명은 제목에 없는 정보(건수, 기한, 마지막 갱신)만 담는다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "**겹치는 설명 줄은 화면 낭독용으로만 남긴다.** 시연 그림·차트 옆에 같은 내용을 글로 한 번 더 적은 줄은 390px에서 `ui-sr-only`로 돌린다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "줄인 문구도 뜻은 같아야 한다. 넓은 화면과 좁은 화면이 서로 다른 사실을 말하게 하지 않는다."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "날짜·숫자 꼴",
+     "id": "c-11",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "모두 `Armatura.format`에서 만든다. 손으로 조립하지 않는다."
+      },
+      {
+       "t": "table",
+       "head": [
+        "무엇",
+        "꼴",
+        "함수"
+       ],
+       "rows": [
+        [
+         "날짜·시각(올해)",
+         "10-17 14:20",
+         "`format.date(v)`"
+        ],
+        [
+         "날짜만(올해)",
+         "10-17",
+         "`format.date(v, \"short\")`"
+        ],
+        [
+         "연도가 필요한 기록",
+         "2026-10-17 14:20",
+         "`format.date(v, \"full\")`"
+        ],
+        [
+         "긴 날짜(안내문)",
+         "2026년 10월 17일",
+         "`format.date(v, \"long\")`"
+        ],
+        [
+         "시각만",
+         "14:20",
+         "`format.date(v, \"time\")`"
+        ],
+        [
+         "상대 시각",
+         "방금 · 3분 전 · 5시간 후 · 어제",
+         "`format.relative(v)`"
+        ],
+        [
+         "숫자",
+         "1,284",
+         "`format.number(n)`"
+        ],
+        [
+         "소수",
+         "1,284.5",
+         "`format.number(n, { decimals: 1 })`"
+        ],
+        [
+         "비율",
+         "25.6%",
+         "`format.percent(0.256, { decimals: 1 })`"
+        ],
+        [
+         "금액",
+         "24,000원",
+         "`format.currency(n, \"KRW\")`"
+        ],
+        [
+         "파일 크기",
+         "10MB · 1.5KB",
+         "`format.bytes(n)`"
+        ],
+        [
+         "큰 수 줄여 쓰기(한국어)",
+         "1.2만 · 3.5억 · 1.5조",
+         "`format.compact(n)` — 한국어 로캘 기본"
+        ],
+        [
+         "큰 수 줄여 쓰기(영어)",
+         "1.2K · 10.0K · 2.5M · 3.2B",
+         "`format.compact(n, { locale: \"en\" })`, 한국어 화면에서도 K·M 이 낫다면 `{ style: \"latin\" }`"
+        ],
+        [
+         "걸린 시간",
+         "1시간 5분",
+         "`format.duration(ms)`"
+        ],
+        [
+         "값 없음",
+         "—",
+         "함수가 돌려준다"
+        ]
+       ]
+      },
+      {
+       "t": "ul",
+       "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "단위는 숫자에 붙여 쓴다(`10MB`, `3분 전`, `24,000원`). 건수는 「12건」, 사람은 「3명」으로 센 단위를 맞춘다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "요약 타일(`Stat`)의 숫자도 단위를 붙여 쓴다(「1,284건」「3.2억원」). 단위를 라벨로 빼서 숫자만 크게 두지 않는다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "한 묶음(`ui-stat-group`) 안에서는 정밀도를 하나로 맞춘다. 한 타일이 「1.2만」이면 옆 타일도 줄여 쓰고, 한 타일이 「12,480」이면 옆 타일도 정확한 값이다. 묶음에 `data-format=\"exact\"`(기본) 또는 `\"compact\"`를 단다. 소수 자릿수도 묶음 안에서 같게 둔다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "상대 시각은 마우스를 올리면 전체 시각이 나오게 한다(`Timestamp`). 일주일이 지난 기록은 날짜로 보인다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "한 제품 안에서 한 꼴만 쓴다. 표마다 날짜 꼴이 다르면 안 된다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "숫자는 화면 코드가 데이터에서 센다. 문구에 손으로 적은 숫자(「12개 남음」)를 넣지 않는다."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "changelog": {
+   "title": "바뀐 내용",
+   "intro": [
+    {
+     "t": "p",
+     "text": "Armatura를 복사해 간 제품이 따라잡을 때 읽는 기록이다. 판 번호는 `tokens.json`의 `version`이다. 가져갈 때 맨 위 판 번호를 제품 쪽에 적어 두고, 다음에는 그 판 이후 항목만 읽는다(`SYNC.md`). 판마다 「복사해 간 제품이 고칠 것」을 먼저 읽는다. 나머지는 고치지 않아도 기존 화면이 깨지지 않는 추가다."
+    },
+    {
+     "t": "p",
+     "text": "git tag는 아직 달지 않는다. 판을 내면 `tokens.json`의 `version`을 올리고, 아래 「다음 판(미출시)」 제목을 그 번호와 날짜로 바꾼다."
+    }
+   ],
+   "sections": [
+    {
+     "title": "다음 판(미출시)",
+     "id": "v-1",
+     "version": "다음 판(미출시)",
+     "date": "",
+     "intro": [
+      {
+       "t": "p",
+       "text": "휴대폰(390px)과 손가락 화면에서 맞는 규칙을 부품 기본값에 넣었다. 조작 요소 테두리를 옅은 회색 하나로 맞췄고, `Select`가 OS 목록 대신 Armatura 목록 팝업을 연다. 글꼴을 Pretendard로 바꿨고, 키 컬러를 위험 빨강에서 떼어 냈다. 개편안 2판(PR #6~#10)으로 제목 굵기, 선 두 단계, 선택 표시 색, 600px 미만 끝까지 붙기, 조작 요소 테두리, 44px 컨트롤, 차트 막대가 바뀌었다. `tokens.json`의 `version`은 아직 `1`이다."
+      }
+     ],
+     "parts": [
+      {
+       "title": "복사해 간 제품이 고칠 것",
+       "id": "v-1-1",
+       "blocks": [
+        {
+         "t": "table",
+         "head": [
+          "무엇이 바뀌었나",
+          "제품이 할 일"
+         ],
+         "rows": [
+          [
+           "본문·제목 글꼴이 IBM Plex Sans KR(제목은 Space Grotesk 대체)에서 Pretendard Variable로 바뀌었다. 코드는 IBM Plex Mono 그대로다",
+           "글꼴 링크를 `USING.md`의 두 줄(Pretendard 분할판, IBM Plex Mono)로 바꾼다. 글자 폭이 달라지므로 px로 폭을 못 박은 자리는 다시 본다"
+          ],
+          [
+           "Pretendard 주소가 jsDelivr GitHub 경로(`cdn.jsdelivr.net/gh/…/pretendard@v1.3.9/…`)에서 npm 경로(`cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css`)로 바뀌었다. 같은 판(1.3.9) 같은 파일이다. claude.ai 아티팩트의 CSP가 GitHub 경로를 막아 아티팩트에서 글꼴이 대체 글꼴로 그려졌다",
+           "글꼴 링크의 주소를 npm 경로로 바꾼다. 아티팩트에 넣은 페이지는 꼭 바꾼다"
+          ],
+          [
+           "토큰 `ease-bounce-strong`을 지웠다",
+           "`var(--ease-bounce-strong)`을 `var(--ease-bounce)`로 바꾼다. 남겨 두면 그 전환은 곡선 없이 기본값으로 돈다"
+          ],
+          [
+           "입력 칸·선택 상자·OTP·숫자 입력 칸과 `Combobox`·`MultiSelect`·`TagInput` 입력 틀의 테두리가 `border-strong`에서 `control-border`로 바뀌었다. `control-border` 값은 아래 「조작 요소 테두리를 옅게」 줄을 따른다",
+           "제품이 `border-strong`을 바꿔 입력 칸 테두리를 조절했다면, 그 값을 `control-border`로 옮긴다"
+          ],
+          [
+           "`border-hover`가 바뀌었다(밝은 `neutral-400`→`oklch(74% 0.008 260)`, 어두운 `neutral-500`→`neutral-400`). 밝은 테마는 전보다 옅다. 바탕과 3:1 을 요구하지 않고 `control-border`와 1.4:1 이상만 지킨다. 63%는 「검은 테두리」로 보인다는 의견을 받은 값이라 hover 때도 쓰지 않는다. 같은 토큰을 쓰는 링크 밑줄(`ui-link`)·`ui-composer` hover·`ui-chat__cite` hover·`ui-chat-launcher` hover·`ui-overflow__more` hover와 열림도 함께 옅어졌다",
+           "링크 밑줄이나 hover 선을 진하게 두어야 하는 제품은 제품 층에서 `--border-hover`를 덮는다"
+          ],
+          [
+           "**조작 요소 테두리를 옅게(2026-12-06).** `control-border`가 3:1 회색(밝은 `oklch(63% 0.01 260)`, 어두운 `oklch(58% 0.012 260)`)에서 `border-strong`과 같은 옅은 회색(밝은 `neutral-300` 86%, 어두운 `neutral-600` 46%)으로 바뀌었다. 사용자가 「분할 선택의 검정 테두리가 별로이고, 검정 테두리를 단 조작 요소들이 이질감이 든다」고 했다. 입력 칸의 평소 경계는 이제 바탕과 3:1(WCAG 1.4.11)이 되지 않는다. 평소 경계는 WCAG 1.4.11 미충족이고, 사용자 결정에 따른 예외다. hover 선은 손가락·키보드 사용자에게 생기지 않으므로 이 예외를 메우지 못한다. `check_contrast.py`는 포커스 윤곽(`focus-ring`)을 모든 바탕 위, 포커스 테두리(`accent`)를 hover 바탕을 뺀 모든 바탕 위 3:1로 검사하고, hover 선은 「hover 가 보이는지」(`control-border`와 1.4:1)만 본다. 보조 단추·필터 칩·`ui-toggle-button--outline`도 마우스를 올리면 `border-hover`가 된다. 답의 근거 칩(`ui-chat__cite`)과 대화 여는 단추(`ui-chat-launcher`)는 `border-strong`에서 `control-border`로 옮겼다",
+           "제품이 3:1 테두리가 필요한 화면(공공·접근성 인증 대상)이면 제품 층에서 `--control-border`를 `var(--check-border)`로 덮는다. `control-border`를 따로 덮어 두었다면 그 값이 의도한 것인지 본다"
+          ],
+          [
+           "체크박스·라디오·스위치 트랙·슬라이더 손잡이의 꺼진 윤곽이 `control-border`에서 새 토큰 `check-border`(전의 3:1 값 그대로)로 옮겼다. `SelectableCard` 표식(`ui-selectable-card__mark`)과 `RowList` 빈 원(`ui-row-list__mark`)도 `border-strong`에서 `check-border`로 옮겼다. 선택 카드 표식의 hover 선은 `text-3`다",
+           "이 표식들의 윤곽을 `--control-border`·`--border-strong`으로 덮었다면 `--check-border`로 옮긴다"
+          ],
+          [
+           "**`SegmentedControl` 바깥 틀에서 선을 뺐다.** 옅은 바탕(`--_frame`, 기본 `surface-sunken`)과 모서리로만 묶고 고른 칸은 그 위에 뜬 알약이다. 앱 틀 옆 띠·`ui-sidebar`·`ui-card--sunken`·표 펼친 행 안과 `ui-segmented--on-sunken` 변형은 한 단계 진한 `surface-pressed` 틀이다(옆 띠 `bg-side` 96.6% 위에서 `surface-sunken` 97.2% 틀은 바탕보다 밝아 사라진다). `check_contrast.py`가 틀과 놓인 바탕이 같아지는 조합을 막는다. 칸 높이(`--_h`)는 틀 높이에서 안쪽 여백 4px만 뺀다(전에는 테두리 2px도 뺐다)",
+           "칸 높이를 px로 맞춰 둔 제품 CSS가 있으면 2px 커진 칸을 다시 본다"
+          ],
+          [
+           "**`Select`가 OS 목록 대신 Armatura 목록 팝업을 연다.** `select.ui-select`마다 스크립트(`select.js`)가 같은 모양의 트리거 단추(`role=\"combobox\"`)와 목록(`role=\"listbox\"`, Menu와 같은 면)을 만든다. 600px 미만 손가락 화면에서는 바닥 시트로 연다. 원본 `select`는 값·폼 제출·`required`·`disabled`·`change`의 원천으로 남고, 트리거 아래에 투명하게 겹쳐 있다",
+           "마크업은 그대로 둔다. 원본 `select`에 직접 단 `click`·`focus`·`mousedown` 처리기는 더 불리지 않으므로 `change`로 옮긴다. `option`을 더하거나 지우거나, `option`의 `selected`·`label`·`hidden`·`disabled` 속성을 바꾸면 트리거가 따라오고, `select.value = …`·`selectedIndex`도 따라온다. 속성값(`option.selected = true`)을 바꾸는 것처럼 그 밖의 길로 값을 바꿨다면 `Armatura.select.sync(select)`를 부른다. 원본의 `aria-invalid`는 한 박자 늦게 트리거로 옮겨지므로, 묶음 안 틀린 칸을 직접 센다면 `.ui-select__trigger`를 빼고 센다"
+          ],
+          [
+           "**떠 있는 층의 틈 변수 이름이 `--_gap`에서 `--_float-gap`으로 바뀌었다.** `ui-popover`·`ui-menu`·`ui-listbox`·`ui-hover-card`·`ui-overflow__panel`의 `[popover]`가 기준 요소와 띄우는 틈이다. 전에는 stack·grid·cluster가 상속해 주는 `--_gap`(배치 간격 24·32px)을 그대로 받아, 배치 안에 둔 목록이 그만큼 떨어져 뜨고 아래 칸을 덮었다",
+           "떠 있는 층의 틈을 `--_gap`으로 바꿨다면 `--_float-gap`으로 옮긴다"
+          ],
+          [
+           "열린 `Select` 트리거가 테두리 색을 바꾸지 않는다(전에는 `border-hover`). 틀린 칸은 열어도 빨간 테두리가 남는다. `Select` 목록의 꺼진 항목은 바탕 없이 옅은 글자로만 보인다",
+           "바꿀 것은 없다 `--pick`으로 고른 묶음은 `ui-select`를 쓰면 `select.js`·`bottom-sheet.js`·`menu.css`를 함께 담는다"
+          ],
+          [
+           "어두운 테마의 선이 갈렸다. `border`는 `neutral-700`→`neutral-750`(더 어둡게), `border-strong`은 `neutral-700`→`neutral-600`(더 밝게)",
+           "어두운 테마 화면에서 `border`와 `border-strong`이 같은 색이라고 기대한 자리가 있으면 다시 본다"
+          ],
+          [
+           "대표색이 `#EB4766`에서 `#E64885`(`oklch(64% 0.199 1)`)로 바뀌었고, `brand-50`~`900`의 색상각이 모두 1도가 되었다",
+           "기본 체리를 그대로 쓰는 제품은 `tokens.json`의 `brand-*` 열 단계를 새로 가져온다. 자기 대표색을 쓰는 제품은 바꿀 것이 없다"
+          ],
+          [
+           "`brand.py`와 `check_contrast.py`가 `key`와 `danger`의 색상각이 30도 미만이면 실패한다",
+           "대표색이 빨강에 가까운 제품은 `python3 scripts/brand.py \"#대표색\"`을 다시 돌려 본다. 실패하면 대표색의 색상을 옮기거나 `--force`로 쓴다"
+          ],
+          [
+           "글자 스타일 `numeric`이 고정폭(IBM Plex Mono)에서 본문 글꼴(Pretendard)+`tabular-nums`로 바뀌었다",
+           "`font: var(--type-numeric)` 축약을 쓰는 제품 CSS에는 `font-variant-numeric: tabular-nums`를 더한다. 축약은 이 속성을 담지 못한다. `ui-type-numeric` 클래스는 그대로 맞는다"
+          ],
+          [
+           "599px 이하 화면에서 `body`가 14/22→16/24, `body-sm`이 13/20→14/20, `section-title`이 15/24→17/24가 된다",
+           "높이를 px로 못 박은 제품 요소(한 줄 칸, 고정 높이 카드)가 있으면 390px에서 넘치지 않는지 본다"
+          ],
+          [
+           "손가락 화면(`pointer: coarse`)에서 `control-md`가 40→44px, `control-sm`이 32→36px이 된다",
+           "단추·입력 칸 높이에 맞춰 px로 짠 배치가 있으면 휴대폰에서 다시 본다"
+          ],
+          [
+           "`DataTable`이 600px 미만에서 열 머리를 숨기고 행을 두 줄 목록으로 쌓는다(기본)",
+           "가로 스크롤을 남기려면 바깥 요소에 `data-narrow-layout=\"scroll\"`을 단다. 쌓을 때 상태 열이 2행으로 밀리면 `th`에 `data-narrow=\"end\"`를 단다(`patterns.md`의 「390px 목록 화면」)"
+          ],
+          [
+           "hover 바탕·테두리·밑줄을 `@media (hover: hover)` 안으로 옮겼다(hover가 있는 부품 거의 전부)",
+           "제품 CSS가 부품의 `:hover`를 덮어썼다면 같은 `@media`로 감싼다. 감싸지 않으면 손가락 화면에서 누른 뒤 hover 모양이 남는다"
+          ],
+          [
+           "`ui-btn[aria-busy=\"true\"]`가 포인터 누름과 Enter·Space를 모두 막는다",
+           "진행 중 단추에 클릭 처리기를 따로 달아 두 번 보내기를 막던 코드는 지워도 된다. 진행 중에도 눌려야 하는 단추에는 `aria-busy`를 달지 않는다"
+          ],
+          [
+           "`SelectableCard` 가격(`__price`) 글자가 `heading-1`에서 `title`로 작아졌다",
+           "큰 가격을 원하면 제품 층에서 덮는다"
+          ],
+          [
+           "앱 틀(`AppShell`) 사이드 영역이 `bg-subtle` 바탕과 오른쪽 선에서 `bg-side` 바탕, 선 없음으로 바뀌었다. 사이드의 지금 항목은 흰 면(`surface`)+`shadow-xs`+1px `border` 고리다",
+           "사이드 바탕이나 지금 항목을 제품 CSS로 칠했다면 지운다. 사이드바를 앱 틀 밖에서 쓰거나 서랍 안에 두면 지금처럼 `accent-soft`다"
+          ],
+          [
+           "제목 굵기가 올랐다. `display-lg`·`display`·`heading-1`·`heading-2`가 700이다(전에는 500·500·600·600). `display-lg`는 56/60, -0.04em에서 56/64, -0.035em으로, `display`는 36/40에서 36/44로 줄 높이가 늘었다",
+           "제목 높이를 px로 못 박은 자리(머리 줄, 한 줄 카드)가 있으면 두 줄 제목이 넘치지 않는지 본다. 굵기를 제품 CSS로 덮어 500·600으로 두었다면 지운다"
+          ],
+          [
+           "누르거나 입력하는 요소의 테두리가 `control-border` 하나가 됐다. 보조 단추(`ui-btn--secondary`)·필터 칩(`ui-tag--filter`)·「+N」(`ui-overflow__more`)·`Composer`·`ui-toggle-button--outline`·`ui-toggle-group--outline`이 `border-strong`에서 `control-border`로 바뀌어 전보다 진하다. `border-strong`의 설명에서 「보조 단추·태그·칩 테두리」를 뺐다",
+           "제품 CSS가 보조 단추·칩·토글 테두리를 `border-strong`으로 칠했다면 `control-border`로 바꾼다"
+          ],
+          [
+           "요약 타일 숫자(`ui-stat__number`)가 `display` 굵기(500)·20~36px에서 글자 스타일 `stat`(600, `clamp(20px, 13cqi, 28px)`/1.2, 자간 -0.02em)으로 바뀌었다. 제목보다 한 단계 가볍고 작다",
+           "숫자 크기를 px로 맞춰 둔 배치가 있으면 다시 본다. 제품 CSS로 숫자를 키웠다면 `font: var(--type-stat)`과 견준다"
+          ],
+          [
+           "`Timer` 숫자 굵기가 500(작은 판 600)에서 600으로 고정됐다. 큰 판 줄 높이는 `display`를 따라 40→44px이다",
+           "타이머 높이를 px로 못 박았다면 다시 본다"
+          ],
+          [
+           "대화상자·서랍·바닥 시트 제목이 600 고정에서 `--type-heading-2-weight`(700)를 읽는다. 화면 안 `heading-2` 절 제목과 같은 굵기다",
+           "바꿀 것은 없다. 제목 굵기를 제품 CSS로 덮었다면 지운다"
+          ],
+          [
+           "600px 미만에서 표 감싸개(`ui-table-wrap`)·카드 목록(`ui-list--card`)·한 면 요약 묶음(`ui-stat-group--joined`)·테두리 알림(`ui-alert--outline`)이 바깥 상자를 버리고 화면 끝까지 붙는다. 음수 여백은 `--page-gutter`다. `ui-container`·`ui-app-shell__main`이 이 값을 내려 준다. `ui-top-nav`는 막대 안에만 이 값을 두므로 그 아래 본문은 따로 감싸야 한다. 카드·대화상자·서랍·시트·팝오버·앱 틀 상세 안은 상자 그대로다",
+           "`TopNav` 아래 본문을 `ui-container`로 감싸지 않은 화면과, 쪽 여백을 `ui-container`나 앱 틀이 아닌 제품 CSS로 준 화면은 그 요소에 `--page-gutter`를 같은 값으로 둔다. 안 두면 기본 16px만큼 밀린다. 상자를 남겨야 하는 자리는 그 요소나 조상에 `data-bleed=\"off\"`를 단다"
+          ],
+          [
+           "구분선이 있는 카드 목록(`.ui-list--card.ui-list--divided`)이 안쪽 여백 0과 `overflow: hidden`이 됐다. 행과 구분선이 상자 끝까지 닿고, 행의 hover·고름 바탕은 상자 모서리가 자른다. 1판 개편 계획은 `ui-list--card` 전체의 여백 0을 「캡처에서 다시 확인되지 않았다」는 이유로 뺐다. 이번에는 구분선이 상자 끝에서 끊기는 결함이 확인된 구분선 있는 카드 목록으로 범위를 좁혔다. 구분선 없는 `ui-list--card`는 그대로다",
+           "제품 CSS가 이 목록에 안쪽 여백을 따로 주었다면 지운다. 행 안 글자의 시작선이 상자 여백만큼 바깥으로 옮겨지므로 목록 옆 글과 줄을 맞춘 자리는 다시 본다"
+          ],
+          [
+           "표 행 사이(행 머리 칸·`td`·쌓인 행)·목록 구분선·요약 칸 사이·카드 발 위 선이 `border`에서 `border-subtle`로 옅어졌다. 바깥 틀과 열 머리 아래는 `border` 그대로다. 회색 사이드와 떠 있는 면(팝오버·메뉴·대화상자·서랍·시트·휴대폰 메뉴) 안에서는 `00-base.css`가 `--border-subtle`을 `--border`로 덮는다. 이 덮기는 언제나 들어가는 파일에 있어 `--pick` 묶음에도 빠지지 않는다",
+           "바꿀 것은 없다. 제품 CSS가 이 선을 `border`로 다시 칠했다면 지운다"
+          ],
+          [
+           "읽는 글(`ui-prose`) 안에서 표를 `ui-table-wrap`으로 감싸면 표 자신의 테두리·모서리가 빠지고 틀은 감싸개만 그린다. 전에는 선이 두 겹이었고, 600px 미만에서 감싸개가 화면 끝까지 붙을 때 표의 왼쪽 선과 둥근 모서리가 화면 끝에 남았다",
+           "바꿀 것은 없다. 제품 CSS로 두 겹 선을 지워 두었다면 그 규칙을 지운다"
+          ],
+          [
+           "앱 틀 머리 막대(`ui-app-shell__top`)와 위 내비게이션(`ui-top-nav`)의 바탕이 `surface`에서 `bg`로 바뀌었다. 밝은 테마는 같은 흰색이고, 어두운 테마에서 막대가 본문과 같은 색이 된다",
+           "어두운 테마에서 막대가 밝은 띠이길 기대했다면 제품 층에서 덮는다"
+          ],
+          [
+           "머리 막대 제목(`ui-app-shell__title`)이 600 고정이고, 그 옆 보조 링크(`ui-app-shell__actions` 안 글자 `a.ui-btn--ghost`)가 `text-2`로 한 단계 흐려졌다. 767px 이하 머리 막대·위 내비게이션의 양 끝 ghost 단추(메뉴 단추, 마지막 동작 단추)는 음수 여백으로 아이콘·글자가 쪽 여백선(16)에 닿는다",
+           "보조 링크를 본문 색으로 두려면 제품 층에서 덮는다. 막대 양 끝에 여백을 따로 준 제품 CSS가 있으면 지운다"
+          ],
+          [
+           "앱 틀 본문(`ui-app-shell__main`) 안의 `ui-container`가 좌우 여백을 0으로 두고 본문의 `--page-gutter`를 물려받는다. `ui-container--prose`는 그 자리에서 640px에서 멈춘다. 넓은 화면의 글 위치는 그대로이고, 767px 이하에서 글이 32에서 16으로 당겨진다",
+           "앱 틀 안 `ui-container`에 여백을 기대어 배치를 맞춘 자리가 있으면 390px에서 다시 본다"
+          ],
+          [
+           "767px 이하 앱 틀 본문 위 여백이 16에서 24px로 늘었다",
+           "첫 화면 높이를 px로 맞춘 배치가 있으면 다시 본다"
+          ],
+          [
+           "정렬 화살표(`ui-table__sort`)가 정렬되지 않은 열에서는 hover·초점일 때만 보인다",
+           "바꿀 것은 없다"
+          ],
+          [
+           "탭(`ui-tabs__tab`) 안 개수 배지(`ui-badge--count`)가 체리 원에서 중립 회색 원(`surface-sunken` 바탕, `text-2` 글자, 고른 탭은 `text`)으로 바뀌었다. 탭 밖 개수 배지(아이콘 단추 위 건수 등)는 체리 그대로다",
+           "탭 개수를 체리로 두어 강조하던 화면은 강조가 정말 필요한지 본다. 체리는 한 화면 세 자리까지다"
+          ],
+          [
+           "600px 미만에서 `ui-heading--2`가 18/26·600, `ui-heading--3`·`ui-card__title`이 17/24, 500px 이하 `ui-heading--1`이 22/28에서 24/32가 되고, 절·서랍 안 4단 소제목이 16/24·600이 된다. 절 제목(`ui-section__title`)과 알림 제목(`ui-alert__title`)은 `section-title`을 쓴다",
+           "제목 높이를 px로 못 박은 자리가 있으면 390px에서 다시 본다"
+          ],
+          [
+           "사진 칸(`ui-aspect`)에 `::after` 사진 고리(`photo-ring`, `z-index: 1`)가 생겼다",
+           "사진 위에 얹은 배지·단추는 `z-index: 2` 이상으로 둔다. `ui-aspect::after`를 제품이 따로 쓰고 있었다면 다른 요소로 옮긴다"
+          ],
+          [
+           "앱 틀 밖 `main`의 마지막 자식인 `ActionBar`가 767px 이하에서 `main` 아래 여백만큼 내려가 바닥에 붙는다",
+           "`main`의 아래 여백을 `--page-bottom`으로 둔다(예: `--page-bottom: var(--space-64); padding-bottom: var(--page-bottom)`). 안 두면 지금처럼 여백 위에 멈춘다"
+          ],
+          [
+           "손가락 화면(`pointer: coarse`)과 600px 미만 화면에서 `ui-btn--sm`·`ui-input--sm`·`ui-select--sm`·`ui-segmented`(기본·`--sm`)와 `FilterBar`(좁은 폭 「필터」 시트 안 포함)·DataTable 도구 줄·일괄 동작 줄·바닥 줄·`Pagination` 안의 컨트롤이 44px가 된다. 마우스를 쓰는 600px 미만 화면에서도 글자가 있는 기본 단추가 44px다. `FilterBar`와 DataTable 도구 줄 컨트롤의 글자는 `body-sm`(13px, 좁은 폭 14px)으로 맞췄다. 600px 미만 검색 칸만 `body`(16px)다 — 초점이 갈 때 화면 확대를 막는다. DataTable 쌓인 행의 선택 칸은 44×44px 누를 자리다. 아이콘 단추·`xs` 단추의 44×44 누름 범위도 600px 미만 화면에 생긴다",
+           "작은 단추 높이(32·36px)에 맞춰 px로 짠 배치가 있으면 390px에서 다시 본다. 겉모양을 작게 둬야 하는 자리는 `ui-btn--icon`처럼 `::after` 누름 범위로 넓힌다"
+          ],
+          [
+           "`SegmentedControl` 바깥 틀에 `control-border` 1px 선이 생겼다(뒤에 다시 뺐다 — 위 「`SegmentedControl` 바깥 틀에서 선을 뺐다」). 높이 변수는 칸 높이(`--_h`) 대신 틀 바깥 높이(`--_size`)다. 고른 칸은 600 굵기다. 세로 쌓기(`ui-stack`) 바로 안의 분할 선택은 줄 폭으로 늘지 않고 내용 폭(`width: fit-content`)이다. 스크립트가 칸 폭 변화(글꼴 로딩, 600 굵기, 건수 글자 교체, 칸 교체)를 모두 다시 재어 알약을 고른 칸에 맞춘다",
+           "제품 CSS가 `.ui-segmented { --_h: … }`로 높이를 맞췄다면 `--_size`(틀 바깥 높이)로 바꾼다. 600px 미만에서 쪽 안 분할 선택이 넘치면 화면 끝까지 밀리므로, 쪽 여백을 제품 CSS로 준 화면은 `--page-gutter`를 같은 값으로 둔다"
+          ],
+          [
+           "차트가 놓인 바탕색(`ui-chart`의 `--_surface`) 기본값이 `surface`에서 `bg`로 바뀌었다. 카드·통계 칸(`ui-stat`)·앱 틀 상세(`ui-app-shell__detail`) 안은 `surface`, 대화상자·서랍·바닥 시트·팝오버·호버 카드 안은 `surface-raised`, `ui-card--sunken` 안은 `surface-sunken`이다. 600px 미만 이어 붙인 통계 띠의 칸 안은 칸 바탕(`--_cell-bg`, `bg`)을 따른다. 이 값은 값 이름표 글자 둘레선·점 둘레선·집계 중 막대 섞임색에 쓰인다. 전에는 어두운 테마 본문 위 차트에서 이름표마다 회청색 상자가 보였다",
+           "차트를 위 목록에 없는 면(제품이 칠한 바탕) 위에 두었다면 그 요소에 `.ui-chart { --_surface: 그 바탕색 }`을 둔다"
+          ],
+          [
+           "600px 미만에서 세로 쌓기(`ui-stack`) 바로 안의 분할 선택이 목록·표(`ui-datatable`·`ui-table-wrap`·`ui-list`·`ui-row-list`) 바로 위에 있으면, 칸이 넘치지 않아도 화면 끝까지 밀린 띠가 된다. 끝까지 밀린 띠의 첫 칸 글자는 쪽 제목과 같은 선(`--page-gutter`)에서 시작한다(안쪽 시작 여백이 쪽 여백 − 12px). 전에는 칸 상자 왼쪽이 그 선에 있어 글자가 12px 안쪽이었다. 넘친 띠에서 칸을 고르면 스크립트가 띠의 `scroll-padding`(시작 = 쪽 여백 − 칸 여백, 끝 24px)만큼 비켜 칸을 보이게 하므로, 고른 칸 글자도 같은 선에 온다",
+           "목록 위 분할 선택을 상자로 남겨야 하면 그 요소나 조상에 `data-bleed=\"off\"`를 단다. 띠가 되는 조건은 목록·표가 바로 다음 형제일 때뿐이다. 합계 글처럼 사이에 낀 요소가 있으면 상자로 남으므로 그 글을 분할 선택 위로 옮긴다. 분할 선택 칸 좌우 여백을 `.ui-segmented__item { padding-inline }`으로 바꿨다면 분할 선택 요소의 `--_pad-x`로 옮긴다. 그래야 끝까지 밀린 띠의 첫 칸 글자가 쪽 여백선에 온다. 분할 선택에 `scroll-padding`을 따로 줬다면 스크립트가 그 값을 비켜 둘 여백으로 쓴다"
+          ],
+          [
+           "「+N」(`ui-overflow__more`)이 옆 항목 모양을 따른다. 거르기 칩 줄에서는 칩 모양(`control-sm`·`radius-md`·13px·`surface` 바탕), 아바타 줄에서는 원(기본 32px, 작은 아바타 줄 24px), 태그 줄에서는 지금처럼 22px 태그다. 테두리는 `control-border`다",
+           "+N 모양을 제품 CSS로 맞춰 뒀다면 지운다"
+          ],
+          [
+           "체크박스·라디오·스위치·슬라이더 채움·`SelectableCard`의 선택 표시가 `accent`·`text-on-accent`에서 `check-fill`·`check-mark`로 바뀌었다. consumer 프리셋에서도 체리가 아니라 잉크다. `SelectableCard`의 고른 바탕은 `accent-soft`에서 `surface`다",
+           "제품이 `--accent`를 바꿔 선택 표시 색을 맞췄다면 `--check-fill`·`--check-mark`를 같은 짝으로 바꾼다. 두 값의 대비가 3:1 아래로 내려가면 `check_contrast.py`가 실패한다"
+          ],
+          [
+           "`MobileNav`의 고른 탭이 채운 아이콘으로 바뀌지 않는다. 같은 선 아이콘에 색만 `key`다. 두 번째(`data-weight=\"fill\"`) 아이콘은 그리지 않는다",
+           "탭마다 넣은 두 번째 아이콘은 지워도 된다"
+          ],
+          [
+           "`Pagination`·DataTable 바닥 줄이 600px 미만에서 건수 글자를 빼고 「이전 · 1 / 7 · 다음」만 가운데 둔다. `--compact` 쪽 넘김에도 위치 글자(`ui-pagination__position`)가 생겼고, 건수 글자에 `ui-pagination__range`가 붙었다. 예외로 쪽이 하나뿐인 `--compact`는 스크립트가 `data-single`을 달아, 600px 미만에서도 건수 글자를 남기고 넘길 곳 없는 이전·다음을 숨긴다",
+           "건수를 390px에서도 보여야 하면 쪽 넘김 밖 제품 글로 둔다"
+          ],
+          [
+           "아이콘 단추와 `--xs` 단추의 누를 영역(`::after`)이 손가락 화면과 600px 미만에서 44×44px다. 전에는 테두리 1px만큼 모자란 42×42px였다",
+           "이 차이를 메우려고 제품 CSS에 단추마다 `::after` 누를 영역을 따로 뒀다면 지운다"
+          ],
+          [
+           "넘치는 분할 선택·탭 줄·다이어그램(`ui-diagram__scroll`)의 끝 흐림(`mask-image`)이 테두리 자리를 비켜 간다. 분할 선택 틀과 다이어그램 상자의 위·아래·끝 선과 모서리, 탭 줄 아래 선이 흐림 쪽 끝에서 더는 사라지지 않는다. 흐림은 `mask-image` 세 층과 `mask-clip`·`mask-composite`로 테두리 고리만 남긴다",
+           "이 세 부품의 `mask-image`를 제품 CSS에서 한 층으로 덮어썼다면 `mask-clip`·`mask-composite`도 같은 세 층으로 맞춘다. 제품이 만든 가로 스크롤 줄에 테두리와 흐림이 함께 있으면 같은 방법을 쓴다(상점 샘플 분류 줄이 그 예)"
+          ],
+          [
+           "아이콘 단추 위 건수 배지(`.ui-btn--icon > .ui-badge--count`)가 18px에서 16px로 작아지고 자리가 옮겨졌다. 전에는 16px 아이콘의 위쪽 11px, 오른쪽 7px을 덮어 종·장바구니 모양을 알아볼 수 없었다. 이제 배지의 왼쪽 아래 4×4px(바탕색 고리까지 6px)만 아이콘 오른쪽 위 모서리에 겹친다. 단추의 누를 자리는 그대로다",
+           "제품 CSS로 배지 `top`·`left`를 옮겨 두었다면 지운다. 배지를 18px로 기대해 둔 배치가 있으면 다시 본다"
+          ],
+          [
+           "손가락 화면과 600px 미만에서 「+N」(`ui-overflow__more`)의 누를 영역이 `::after`로 44×44px까지 넓어진다. 보이는 모양(태그 줄 22px, 아바타 줄 32·24px 원)은 그대로다. 줄(`ui-overflow__track`)은 같은 폭에서 사방 11px 안쪽 여백과 같은 크기의 음수 바깥 여백을 받아, Safari에서도 넓힌 영역이 잘리지 않는다. 가로는 앞 항목을 덮지 않게 「보이는 폭 + 양쪽 줄 간격」까지만 넓히고, 작은 아바타 줄은 이 폭에서 줄 간격이 10px다",
+           "제품 CSS로 +N을 키워 누를 자리를 맞췄다면 지운다. 제품 CSS가 줄에 안쪽 여백이나 바깥 여백을 줬다면 이 폭에서 덮이니 다시 본다"
+          ],
+          [
+           "600px 미만의 알림 본문 재배치(아이콘은 제목 옆, 본문 글·목록·단추는 상자 안쪽 여백 16에서 시작)가 테두리 변형(`ui-alert--outline`)만이 아니라 모든 `ui-alert`에 걸린다. 옅은 바탕 알림의 본문이 390px에서 x=64에서 시작하던 것이 상자 안쪽 여백 선으로 온다. 옅은 바탕 알림의 상자(모서리·바탕)는 그대로이고, 화면 끝까지 붙는 띠는 지금처럼 테두리 변형만이다. 닫기 단추처럼 오른쪽 칸에 놓일 것이 없으면 열을 둘로 둬 제목이 본문과 같은 폭을 쓴다. 본문 안 목록의 점은 이 폭에서 본문과 같은 안쪽 여백 선에 온다",
+           "제품 CSS로 좁은 폭 알림의 격자나 본문 여백을 덮었다면 지운다"
+          ],
+          [
+           "차트 막대가 가늘어졌다(칸의 60%, 최대 20px, 끝 모서리 2px). 전에는 칸의 72%, 최대 24px, 모서리 4px였다. 8px보다 가늘면 칸의 70%·모서리 0에 `is-thin`이다. 집계 중(partial) 막대는 45% 옅은 채움에서 30% 채움 + 계열색 1.5px 테두리가 됐고, `is-thin` 막대는 테두리 없이 55% 채움이다. 채움은 `color-mix(in oklab, …)`로 섞어 계열색의 색상각을 지킨다. 격자선이 `border-subtle`, 제목이 `type-section-title`이고, 그림 영역의 좌우 안쪽 여백이 없어졌다",
+           "차트 옆에 그림 영역 왼쪽 여백(28px)을 기대어 맞춘 글·범례가 있으면 다시 본다. 그림 폭이 400px 미만이면 x축 눈금이 5개 이하로 솎인다"
+          ]
+         ]
+        }
+       ],
+       "count": 54
+      },
+      {
+       "title": "새로 생긴 것",
+       "id": "v-1-2",
+       "blocks": [
+        {
+         "t": "ul",
+         "items": [
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**토큰:** `bg-side`·`bg-side-hover`(앱 틀 사이드), `shadow-xs`(회색 사이드 위 지금 항목), `key-solid-pressed`, `danger-hover`·`danger-pressed`·`text-on-danger`(위험 단추). 위험 단추는 이제 hover·누름 색이 따로 있다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**토큰(2판 개편):** `border-subtle`(묶음 안 행 사이·목록 구분선·차트 격자선), `check-fill`·`check-mark`(선택 표시 짝, 프리셋이 바꾸지 않는다), `photo-ring`(사진 안쪽 1px 고리), `page-gutter`(쪽 여백, 기본 `space-16`). 글자 스타일 `section-title`(15/24 600, 599px 이하 17/24)과 `stat`(600, `clamp(20px, 13cqi, 28px)`/1.2). `check_contrast.py`가 `check-mark`/`check-fill`·`check-fill`/`bg` 3:1, `border-subtle`과 `border`가 다른지, 프리셋이 `check-*`를 바꾸지 않는지 잰다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**프리셋:** `data-preset=\"consumer\"`. 상점·가입처럼 손님이 보는 화면 묶음의 최상위 요소에 달면 주 단추가 검정 대신 체리 면이 된다. 기본값은 여전히 검정이다(`README.md`의 「색 — 두 층」)."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**부품:** `ActionBar`(화면 주 동작 1~2개, 768px 미만에서 바닥에 붙음)."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**부품(문서용):** `TableOfContents`(쪽 안 목차, 지금 절 표시, 좁은 폭에서 접힘), `DoDont`(해야 할 것·하지 말 것 두 칸), `CopyButton`(이름 옆 복사 단추와 「복사했습니다」 말풍선), `Example`(예시 틀: 테마·폭 390 전환, 코드 펼치기·복사). `MobileNav`의 전체 화면 메뉴 본문에 `ui-sidebar`(묶음·접히는 하위 목록)를 그대로 넣을 수 있다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**미리보기 문서(`components/standalone.js`):** `preview.html?section=<번호>`로 열면 그 번째 절만 남기고 그 절의 이름표 글은 숨긴다. 절 이름표는 `<caption>`이 아니고 앞 절 안에 들지 않은 `pv-cap`이다. 그림 아래 이름표·줄 안 이름표는 절로 세지 않는다. 문서 사이트의 「변형과 상태」 예시 틀이 이 주소를 쓴다. iframe 안에서 ⌘K·Ctrl+K를 누르면 `armatura:shortcut` 메시지로 부모 문서에 넘기고, 부모의 `CommandPalette`가 받아 연다. 미리보기를 iframe으로 넣는 제품은 `standalone.js`를 새로 가져가면 된다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**테마 경계:** 테마별 부품 규칙(어두운 테마의 중립 `Badge` 바탕, `Mermaid` 색)이 가장 가까운 `data-theme`을 따른다. 어두운 쪽 안에 `data-theme=\"light\"` 상자를 두면 그 안은 밝은 규칙으로 그려진다. `data-preset` 안의 `data-theme` 상자에도 프리셋 값이 다시 걸린다. 쪽 일부만 다른 테마로 보이는 제품은 따로 고칠 것이 없다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**문구(`copy.md`):** 복사 실패(「복사하지 못했습니다」·「선택된 글자를 직접 복사해 주세요.」·단추 옆 「선택했습니다」)와 필터 없는 검색 0개(「「<검색어>」와 맞는 결과가 없습니다」·「검색어를 바꿔 보세요.」) 줄을 더했다. 컴포넌트 분류 `Foundations`의 한국어 이름을 「기초」에서 「기본 요소」로 바꿨다(문서 사이트의 토큰·기초 쪽 묶음과 겹치지 않게)."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**토큰:** `check-border`(체크박스·라디오·스위치·슬라이더 손잡이의 꺼진 윤곽, 모든 바탕 위 3:1)."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**Select:** `Armatura.select.open(select, { focus, sheet })`·`close(select)`·`sync(select)`. 목록은 ↑↓·Home·End·PageUp·PageDown으로 움직이고, 글자를 치면 그 글자로 시작하는 항목으로 간다(한글은 첫소리로도 맞춘다). Enter·Space로 고르고 Esc로 닫는다. 고르면 원본에서 `input`·`change`가 난다. 값이 빈 첫 항목(「선택해 주세요」)이 골라져 있으면 트리거 글자가 옅다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**build_dist:** `Armatura.register(이름, 함수, { selector })`로 붙는 행동도 `--pick` 의존에 들어간다. 미리보기나 다른 부품 스크립트가 그 선택자의 `ui-` 클래스를 쓰면 담는다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**변형:** `ui-badge--subtle`(회색 바탕, 점만 상태색), `ui-alert--outline`(흰 바탕, 테두리, 아이콘만 상태색), `ui-stat-group--joined`(통계 타일을 한 면으로), `ui-stat-group[data-format=\"exact|compact\"]`, `ui-card--product`와 `ui-card__price`(상품 격자 카드), `ui-progress-track`과 `ui-progress__mark`(진행 막대 위 「오늘」 눈금), `ui-heading--display-lg`(랜딩 첫 제목), `ui-table-wrap--stack`·`ui-table--stack`(마크업 표 쌓기)."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**차트:** `series[].role = \"current\" | \"comparison\"`(비교 계열이 함께 있을 때 지금 계열은 키 색, 비교 계열은 회색. 계열이 하나뿐이면 `data-1`), `spec.highlight`(한 계열 막대 차트에서 막대 하나만 키 색), `spec.partialFrom` 또는 행의 `partial: true`(집계가 끝나지 않은 구간을 옅은 막대·점선으로)."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**차트:** 행의 `note`·`tone`(상태 글자 「 · 예산 넘음」을 값 라벨 뒤에 tone 글자색으로 붙인다. 막대 색은 그대로). 480px 미만 가로 막대는 이름·값을 막대 위 한 줄로 올린다. 선 끝 이름이 그려지면 범례를 숨긴다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**Badge:** 아이콘 단추(`ui-btn--icon`) 안 마지막의 `ui-badge--count`가 아이콘 오른쪽 위 모서리에 겹쳐 붙는다. 어두운 테마의 중립 배지 바탕이 `surface-raised`이고, 고른 행·지금 행 안에서는 한 단계 더 밝은 `control-selected`다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**Table:** 열 묶음 머리(`th[scope=\"colgroup\"]`)가 13px 600 글자에 `bg-subtle` 바탕이다. 여러 칸을 덮는(colspan) 고정 열 칸에는 세로선을 긋지 않는다. 고대비 모드에서 쌓인 행 사이 선을 `CanvasText` 아래 테두리로 긋는다. 쌓인 표(`ui-table--stack`)에 칸 종류 `data-narrow=\"block\"`이 생겼다. 설명 문장·견본처럼 긴 칸이 1행 아래에서 한 줄을 다 쓰고, 「·」로 잇지 않는다. `data-label=\"쓰임\"`을 달면 그 글자가 칸 위 작은 이름표가 된다(열 머리가 숨으므로)."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**끝까지 붙기 끄기:** `data-bleed=\"off\"`를 요소나 조상에 달면 600px 미만에서도 상자 그대로다. 표 감싸개·카드 목록·한 면 요약 묶음·테두리 알림·쪽 안 분할 선택이 모두 이 표시를 따른다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**문서(2판 개편):** `README.md` 「글자」 표와 굵기·요약 숫자·좁은 폭 절 제목 규칙, 「색 — 두 층」의 선 두 단계·조작 요소 테두리·체리 세 자리, 차트 그리기 규칙, 「면과 그림자」의 상자 안 상자 금지, 「배치」의 600px 미만 끝까지 붙기. `patterns.md`의 「쪽 머리」(상단 막대 제목과 h1, 휴대폰 주 동작 자리)·「도구 줄」·쌓인 행 두 줄 규칙. `copy.md`의 좁은 폭 검색 자리표시와 「짧게 쓰는 문구」. `USING.md`의 `--page-gutter` 쓰는 법."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**FilterBar:** 거르기 묶음에 `data-narrow=\"sheet\"`를 달면 600px 미만에서 「필터 N」 단추 뒤 시트로 접힌다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**DataTable:** `th[data-narrow=\"title|end|meta|hide\"]`, `data-narrow-select`, `Armatura.datatable.setCurrent(표, 키 | null)`(상세를 연 행에 `aria-current=\"true\"`, 표시가 있는 동안 ↑↓가 옆 행 상세를 연다). 행 키보드 이동(↑↓ Home End Enter)."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**누름 표시:** 단추·토글 단추·분할 선택 칸·필터 칩은 누르는 동안 `scale-medium`(0.97)으로 줄어든다. 행·메뉴 항목·탭·날짜 칸·트리 항목은 누르는 동안 `surface-pressed`를 칠한다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**접근성:** 고대비 모드(`forced-colors`)에서 선택 상태는 `SelectedItem` 윤곽, 포커스는 `Highlight`. 손가락 화면에서 아이콘 단추·`xs` 단추의 누름 범위가 44px."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**문서:** `README.md`의 「사진」 절, `patterns.md`의 「상태 낱말을 색에 놓는 대응표」·「390px 목록 화면」·「데이터 화면의 밀도」, `copy.md`의 「위치 단어와 조작 설명」, `README.md` 부품 수 자동 채움(`<!-- count:components -->`)."
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "count": 23
+      },
+      {
+       "title": "390px에서 달라지는 것",
+       "id": "v-1-3",
+       "blocks": [
+        {
+         "t": "table",
+         "head": [
+          "부품",
+          "390px에서"
+         ],
+         "rows": [
+          [
+           "글자",
+           "본문 16px, 표 칸 14px"
+          ],
+          [
+           "`FilterBar`",
+           "첫 줄에 검색 칸·「필터 N」·동작 아이콘. `data-narrow=\"sheet\"` 묶음은 시트로"
+          ],
+          [
+           "`DataTable`",
+           "행이 두 줄 목록(1행 제목·끝 칸, 2행 meta). 행 최소 높이 44px, 가로 스크롤과 고정 열은 꺼짐"
+          ],
+          [
+           "`DataTable` 일괄 동작 줄",
+           "두 줄로 고정. 1행은 「N건 고름」과 오른쪽 끝 「고르기 해제」, 2행은 일괄 동작 단추이고 첫 글자 단추가 「N건 고름」과 같은 선에서 시작한다. 단추가 그때그때 감겨 해제 단추만 둘째 줄 끝에 떨어지던 것을 고쳤다"
+          ],
+          [
+           "`Table`",
+           "기본은 지금처럼 가로 스크롤. `ui-table--stack`을 달면 `DataTable`처럼 쌓임. 1행 끝 칸(`end`)이 없는 쌓인 행에서 제목 칸이 폭 0으로 줄던 것을 고쳤다(제목 칸 최소 폭 1px)"
+          ],
+          [
+           "`ActionBar`",
+           "스크롤 상자 바닥에 붙음. 단추 높이 48px, 폭을 반씩"
+          ],
+          [
+           "`AppShell`",
+           "767px 이하에서 사이드가 숨고 서랍으로 열림(전과 같음). 서랍 안 지금 항목은 `accent-soft`"
+          ],
+          [
+           "`ui-stat-group--joined`",
+           "2열, 칸 사이에만 1px `border-subtle` 선. 바깥 상자 없이 화면 끝까지 붙는다"
+          ],
+          [
+           "`ui-table-wrap`·`ui-list--card`",
+           "바깥 상자 없이 화면 끝까지 붙는다. 행 글자가 쪽 제목과 같은 x=16에서 시작한다. 카드·대화상자·서랍·시트 안은 상자 그대로"
+          ],
+          [
+           "`ui-alert--outline`",
+           "아이콘을 제목 옆에 두고, 상자 대신 옅은 상태색 띠로 화면 끝까지 붙는다. 본문이 x=16에서 시작한다"
+          ],
+          [
+           "`ui-alert`(옅은 바탕)",
+           "아이콘을 제목 옆에 두고, 본문 글·단추가 상자 안쪽 여백 16에서 시작한다. 상자 모양은 그대로다"
+          ],
+          [
+           "아이콘 단추 위 건수·「+N」",
+           "건수 배지는 아이콘 오른쪽 위 모서리에만 겹친다. +N은 보이는 모양 그대로 누를 영역이 44×44px다"
+          ],
+          [
+           "`SegmentedControl`",
+           "44px. 쪽 안 분할 선택이 넘치거나 목록·표 바로 위에 있으면 화면 끝까지 밀리고, 넘칠 때 오른쪽 끝 24px를 흐린다"
+          ],
+          [
+           "`Pagination`·DataTable 바닥 줄",
+           "「이전 · 1 / 7 · 다음」만 가운데. 건수 글자는 숨는다"
+          ],
+          [
+           "`Select`",
+           "손가락 화면이면 목록을 바닥 시트로 연다. 항목 높이 48px, 시트 제목은 칸 이름표. 바닥 시트(「필터」 시트 등) 안의 선택 상자는 시트를 겹쳐 쌓지 않고 팝업으로 연다"
+          ],
+          [
+           "`Heading`·절 제목",
+           "`ui-heading--2` 18/26 600, `ui-heading--3`·카드 제목·절 제목 17/24, 절 안 소제목 16/24, 500px 이하 `ui-heading--1` 24/32"
+          ],
+          [
+           "`AppShell` 본문",
+           "위 여백 24px(767px 이하), 앱 틀 안 `ui-container`는 여백 0으로 본문 여백을 물려받는다"
+          ],
+          [
+           "`ui-heading--display-lg`",
+           "`display` 크기(36/44)로 내려감"
+          ],
+          [
+           "손가락 화면 전체",
+           "hover 모양이 누른 뒤 남지 않음. 기본 단추·입력 칸과 작은 컨트롤 44px"
+          ]
+         ]
+        }
+       ],
+       "count": 19
+      },
+      {
+       "title": "알려진 한계",
+       "id": "v-1-4",
+       "blocks": [
+        {
+         "t": "ul",
+         "items": [
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "`Tag` 지우기 단추(16px)와 `Slider` 손잡이(18px)는 누름 범위를 44px로 넓히지 않았다. 이웃 요소와 누름 범위가 겹친다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "`DataTable` 쌓기에서는 열 머리를 화면에서 숨기므로 정렬 단추가 보이지 않는다. 좁은 폭용 정렬 선택은 아직 없다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "샘플 사이트 상품 사진은 바꾸지 않았다(`README.md`의 「사진」)."
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "count": 3
+      }
+     ]
+    },
+    {
+     "title": "1 — 2026-12-06",
+     "id": "v-2",
+     "version": "1",
+     "date": "2026-12-06",
+     "intro": [
+      {
+       "t": "p",
+       "text": "이 기록을 시작한 판이다. `origin/main`을 병합한 시점(커밋 `45264e0`)의 상태이고, 그 전 변경은 `git log`에 있다."
+      }
+     ],
+     "parts": []
+    }
+   ]
+  },
+  "contributing": {
+   "sync": {
+    "title": "저장소와 디자인 시스템 페이지 맞추기",
+    "intro": [
+     {
+      "t": "p",
+      "text": "이 저장소가 Armatura의 원본이다. claude.ai의 디자인 시스템 페이지(https://claude.ai/artifact/6L1xX31NxuPSCBpfvx3yZb)는 이 저장소의 파일을 그대로 올려 보여 주는 화면이다. 고치는 일은 저장소에서 하고 페이지는 따라오게 한다."
+     }
+    ],
+    "sections": [
+     {
+      "title": "파일이 놓이는 자리",
+      "id": "y-1",
+      "blocks": [
+       {
+        "t": "table",
+        "head": [
+         "저장소",
+         "페이지(`project/` 아래)",
+         "설명"
+        ],
+        "rows": [
+         [
+          "`README.md`",
+          "`README.md`",
+          "규칙 문서(브랜드 북)"
+         ],
+         [
+          "`USING.md`, `patterns.md`, `copy.md`",
+          "같은 이름",
+          "페이지에서 규칙 문서 뒤에 붙는 절(복사 안내·패턴·문구 사전)"
+         ],
+         [
+          "`tokens.json`",
+          "`tokens.json`",
+          "토큰 원본"
+         ],
+         [
+          "`components/**`",
+          "`components/**`",
+          "컴포넌트 규칙·미리보기·표지, 그리고 빌드된 `bundle.css`·`bundle.js`"
+         ],
+         [
+          "`src/css/*.css`, `src/js/*.js`",
+          "올리지 않는다",
+          "`bundle.css`·`bundle.js`의 원본. 컴포넌트마다 한 파일"
+         ],
+         [
+          "`artifact/design-system.json`",
+          "`design-system.json`",
+          "페이지 목차(제목·이름공간·변경 기록)"
+         ],
+         [
+          "`tokens.css`",
+          "올리지 않는다",
+          "페이지가 스스로 만든다. 저장소의 것은 제품에서 불러 쓰는 용도다"
+         ],
+         [
+          "`scripts/`, `tools/`, `vendor/`, `dist/`, `examples/`, `SYNC.md`, `ROADMAP.md`",
+          "올리지 않는다",
+          "저장소 전용"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "title": "바꾼 뒤 할 일",
+      "id": "y-2",
+      "blocks": [
+       {
+        "t": "ol",
+        "items": [
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "바꾼 원본에 따라 만든 파일을 다시 만든다."
+           },
+           {
+            "t": "ul",
+            "items": [
+             {
+              "blocks": [
+               {
+                "t": "p",
+                "text": "`tokens.json`을 바꿨으면 `python3 scripts/build_tokens.py`로 `tokens.css`를 다시 만든다."
+               }
+              ]
+             },
+             {
+              "blocks": [
+               {
+                "t": "p",
+                "text": "`src/`를 바꿨으면 `python3 scripts/build_bundle.py`로 `components/bundle.css`·`bundle.js`를 다시 만든다. 이 두 파일은 직접 고치지 않는다."
+               }
+              ]
+             },
+             {
+              "blocks": [
+               {
+                "t": "p",
+                "text": "JS를 바꿨으면 `python3 scripts/check_js_syntax.py`로 `var`가 없는지 본다(ES2022 문법). 있으면 종료 코드가 1이다."
+               }
+              ]
+             }
+            ]
+           }
+          ],
+          "num": 1
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "검사하고, 화면이 바뀌었으면 찍어 본다."
+           },
+           {
+            "t": "ul",
+            "items": [
+             {
+              "blocks": [
+               {
+                "t": "p",
+                "text": "`python3 scripts/check_contrast.py`로 두 테마의 대비를 잰다. 미달이 있으면 종료 코드가 1이다."
+               }
+              ]
+             },
+             {
+              "blocks": [
+               {
+                "t": "p",
+                "text": "화면을 바꿨으면 `node tools/capture/capture.mjs`(처음 한 번 `npm ci --prefix tools/capture`)로 모든 미리보기를 밝음·어두움 × 1200·390px로 찍어 검사한다. 실패가 있으면 종료 코드가 1이고, 결과는 `out/capture/<시각>/index.html`에서 본다. 지난 결과와 견주려면 `--compare <이전 폴더>`."
+               }
+              ]
+             },
+             {
+              "blocks": [
+               {
+                "t": "p",
+                "text": "화면을 바꿨으면 `examples/sample-site/index.html`도 열어 컴포넌트끼리 맞물린 화면을 본다. 점검 순서는 그 폴더의 `README.md`에 있다."
+               }
+              ]
+             },
+             {
+              "blocks": [
+               {
+                "t": "p",
+                "text": "미리보기가 바뀌었거나 컴포넌트를 더했으면 `node tools/capture/thumbs.mjs --only <이름,…>`(전체는 인자 없이)로 목록 카드 썸네일을 다시 찍고 `python3 scripts/build_bundle.py`로 목록 카드를 다시 만든다."
+               }
+              ]
+             }
+            ]
+           }
+          ],
+          "num": 2
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "커밋하고 푸시한다."
+           }
+          ],
+          "num": 3
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "Claude Code에서 「Armatura 페이지를 저장소 기준으로 동기화해줘」라고 하면 바뀐 파일만 페이지에 올린다."
+           }
+          ],
+          "num": 4
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "title": "판 번호와 따라잡기",
+      "id": "y-3",
+      "blocks": [
+       {
+        "t": "p",
+        "text": "바뀐 내용은 `CHANGELOG.md`에 판마다 적는다. 기본값이 바뀌어 복사해 간 제품이 고쳐야 하는 것이 있으면, 그 항목을 「복사해 간 제품이 고칠 것」에 쓴다. 판 번호는 `tokens.json`의 `version`이고, git tag는 아직 달지 않는다."
+       },
+       {
+        "t": "p",
+        "text": "가져갈 때 `CHANGELOG.md` 맨 위 판 번호를 제품 쪽에 적고, 다음에는 그 판 이후 항목만 읽어 따라잡는다."
+       }
+      ]
+     },
+     {
+      "title": "페이지에서 고친 경우",
+      "id": "y-4",
+      "blocks": [
+       {
+        "t": "p",
+        "text": "페이지에서 토큰이나 문서를 직접 고쳤다면, 저장소로 먼저 가져온다. 「Armatura 페이지에서 바뀐 것을 저장소로 가져와줘」라고 하면 페이지 파일을 읽어 저장소와 다른 곳을 보여 주고 반영한다. 양쪽을 동시에 고치지 않는다."
+       }
+      ]
+     }
+    ]
+   },
+   "addSteps": [
+    {
+     "lines": [
+      {
+       "text": "**새 컴포넌트 만들기:** 이름은 `ui-<이름>`, 부분은 `__<부분>`, 변형은 `--<변형>`이다. 값은 의미 토큰에서만 가져오고, 상태는 클래스가 아니라 `aria-*`·`data-*`·`:disabled`로 건다. 포커스는 아래 「상태 표시」의 링을 그대로 쓴다.",
+       "source": "README.md 「변형하고 확장하는 법」",
+       "anchor": ""
+      }
+     ],
+     "commands": []
+    },
+    {
+     "lines": [
+      {
+       "text": "`src/css`·`src/js`: 컴포넌트 원본",
+       "source": "README.md 「저장소 지도」",
+       "anchor": ""
+      },
+      {
+       "text": "`src/css/*.css`, `src/js/*.js`: `bundle.css`·`bundle.js`의 원본. 컴포넌트마다 한 파일",
+       "source": "SYNC.md 「파일이 놓이는 자리」",
+       "anchor": "y-1"
+      }
+     ],
+     "commands": []
+    },
+    {
+     "lines": [
+      {
+       "text": "컴포넌트마다 `components/<이름>/README.md`(언제 쓰나·마크업·하지 말 것)와 `preview.html`(그대로 옮겨 쓰는 예시)이 있다.",
+       "source": "README.md 「빨리 시작하기」",
+       "anchor": "k-readme"
+      }
+     ],
+     "commands": []
+    },
+    {
+     "lines": [
+      {
+       "text": "`src/`를 바꿨으면 `python3 scripts/build_bundle.py`로 `components/bundle.css`·`bundle.js`를 다시 만든다. 이 두 파일은 직접 고치지 않는다.",
+       "source": "SYNC.md 「바꾼 뒤 할 일」",
+       "anchor": "y-2"
+      }
+     ],
+     "commands": [
+      "python3 scripts/build_bundle.py"
+     ]
+    },
+    {
+     "lines": [
+      {
+       "text": "JS를 바꿨으면 `python3 scripts/check_js_syntax.py`로 `var`가 없는지 본다(ES2022 문법). 있으면 종료 코드가 1이다.",
+       "source": "SYNC.md 「바꾼 뒤 할 일」",
+       "anchor": "y-2"
+      }
+     ],
+     "commands": [
+      "python3 scripts/check_js_syntax.py"
+     ]
+    },
+    {
+     "lines": [
+      {
+       "text": "`python3 scripts/check_contrast.py`로 두 테마의 대비를 잰다. 미달이 있으면 종료 코드가 1이다.",
+       "source": "SYNC.md 「바꾼 뒤 할 일」",
+       "anchor": "y-2"
+      }
+     ],
+     "commands": [
+      "python3 scripts/check_contrast.py"
+     ]
+    },
+    {
+     "lines": [
+      {
+       "text": "화면을 바꿨으면 `node tools/capture/capture.mjs`(처음 한 번 `npm ci --prefix tools/capture`)로 모든 미리보기를 밝음·어두움 × 1200·390px로 찍어 검사한다. 실패가 있으면 종료 코드가 1이고, 결과는 `out/capture/<시각>/index.html`에서 본다. 지난 결과와 견주려면 `--compare <이전 폴더>`.",
+       "source": "SYNC.md 「바꾼 뒤 할 일」",
+       "anchor": "y-2"
+      }
+     ],
+     "commands": [
+      "node tools/capture/capture.mjs"
+     ]
+    },
+    {
+     "lines": [
+      {
+       "text": "미리보기가 바뀌었거나 컴포넌트를 더했으면 `node tools/capture/thumbs.mjs --only <이름,…>`(전체는 인자 없이)로 목록 카드 썸네일을 다시 찍고 `python3 scripts/build_bundle.py`로 목록 카드를 다시 만든다.",
+       "source": "SYNC.md 「바꾼 뒤 할 일」",
+       "anchor": "y-2"
+      }
+     ],
+     "commands": [
+      "node tools/capture/thumbs.mjs --only <이름,…>",
+      "python3 scripts/build_bundle.py"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "t": "table",
+     "head": [
+      "자리",
+      "무엇"
+     ],
+     "rows": [
+      [
+       "`tokens.json` → `tokens.css`",
+       "토큰 원본과 만들어진 CSS 변수"
+      ],
+      [
+       "`src/css`·`src/js`",
+       "컴포넌트 원본"
+      ],
+      [
+       "`components/`",
+       "컴포넌트별 문서·미리보기와 합본 `bundle.css`·`bundle.js`"
+      ],
+      [
+       "`dist/`",
+       "한 파일 합본과 컴포넌트 목록 `components.json`"
+      ],
+      [
+       "`patterns.md`·`copy.md`",
+       "반복 문제의 해법, 표준 문구"
+      ],
+      [
+       "`scripts/`",
+       "만들기와 검사(아래)"
+      ],
+      [
+       "`ROADMAP.md`·`SYNC.md`",
+       "앞으로 할 일, 디자인 시스템 페이지와 맞추는 법"
+      ]
+     ]
+    },
+    {
+     "t": "code",
+     "lang": "bash",
+     "text": "python3 scripts/build_tokens.py     # tokens.json → tokens.css\npython3 scripts/build_bundle.py     # src → components/bundle.*, 전체 목록\npython3 scripts/build_dist.py       # dist/ 합본\npython3 scripts/check_contrast.py   # 글자·바탕 대비 검사\npython3 scripts/brand.py \"#E64885\"  # 대표색 하나로 brand 열 단계 만들기"
+    }
+   ],
+   "extend": [
+    {
+     "t": "ul",
+     "items": [
+      {
+       "blocks": [
+        {
+         "t": "p",
+         "text": "**브랜드 색 바꾸기:** `brand-50`~`brand-900` 열 단계만 갈아 끼운다(`python3 scripts/brand.py \"#대표색\"`). `key`·`key-solid`·`key-text` 같은 의미 토큰은 이 단계를 가리키는 별칭이라 그대로 따라온다. 대표색이 `brand-400`이 되고, 세 조건을 지킨다: `brand-400`이 `neutral-950` 위 4.5:1 이상, `brand-500`이 흰 글자와 4.5:1 이상, `brand-600`이 흰 바탕 위 4.5:1 이상. 대표색의 색상각은 `danger`와 30도 이상 떨어져야 한다. 더 가까우면 `brand.py`가 값을 쓰지 않고 종료 코드 1로 멈춘다(「색 — 두 층」). 주 단추를 브랜드 색으로 칠하려면 `accent` 묶음을 `brand-*`로 다시 가리킨다."
+        }
+       ]
+      },
+      {
+       "blocks": [
+        {
+         "t": "p",
+         "text": "**글꼴 바꾸기:** `type.families`의 `sans`(본문·표지)·`display`(제목·큰 숫자)·`mono`(코드) 세 줄만 바꾼다. 스타일 이름(`heading-1`, `body` …)은 그대로 둔다. 화면에서 쓰는 클래스는 `ui-type-heading-1`, `ui-type-body`처럼 `ui-type-` 접두가 붙는다."
+        }
+       ]
+      },
+      {
+       "blocks": [
+        {
+         "t": "p",
+         "text": "**모양 바꾸기:** 모서리를 더 둥글게, 그림자를 더 깊게 하려면 `radius-*`·`shadow-*` 값을 바꾼다. 컴포넌트 CSS는 손대지 않아도 따라온다."
+        }
+       ]
+      },
+      {
+       "blocks": [
+        {
+         "t": "p",
+         "text": "**테마 더하기:** 새 테마는 의미 토큰만 다시 정의하는 블록 하나다. 원시 팔레트는 건드리지 않는다."
+        },
+        {
+         "t": "code",
+         "lang": "css",
+         "text": "[data-theme=\"ocean\"] {\n  --bg: var(--neutral-50);\n  --accent: oklch(55% 0.13 200);\n  --accent-text: oklch(48% 0.12 200);\n  --focus-ring: oklch(60% 0.13 200);\n}"
+        }
+       ]
+      },
+      {
+       "blocks": [
+        {
+         "t": "p",
+         "text": "**변형 더하기:** 기존 컴포넌트에 `ui-<이름>--<새 변형>` 클래스를 제품 층에 더한다. 컴포넌트가 내부 변수(`--_h`, `--_soft`, `--_ink` 같은 `--_` 접두)로 짜인 곳은 그 변수만 바꾸면 된다."
+        },
+        {
+         "t": "code",
+         "lang": "css",
+         "text": "@layer product {\n  .ui-btn--brand-outline { background: transparent; color: var(--accent-text); border-color: var(--accent); }\n  .ui-badge--neutral-strong { --_soft: var(--text); --_ink: var(--bg); --_dot: var(--bg); }\n}"
+        }
+       ]
+      },
+      {
+       "blocks": [
+        {
+         "t": "p",
+         "text": "**새 컴포넌트 만들기:** 이름은 `ui-<이름>`, 부분은 `__<부분>`, 변형은 `--<변형>`이다. 값은 의미 토큰에서만 가져오고, 상태는 클래스가 아니라 `aria-*`·`data-*`·`:disabled`로 건다. 포커스는 아래 「상태 표시」의 링을 그대로 쓴다."
+        }
+       ]
+      },
+      {
+       "blocks": [
+        {
+         "t": "p",
+         "text": "**토큰 더하기:** 새 의미 토큰이 필요하면 쓰임 이름으로 짓고(`sidebar-bg`, `chart-grid`), 값은 원시 팔레트의 별칭으로 둔다. 화면 코드가 원시 팔레트(`neutral-*`, `brand-*`)를 직접 쓰게 하지 않는다."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "readmeHeads": [
+    {
+     "title": "하지 말 것",
+     "count": 103
+    },
+    {
+     "title": "마크업",
+     "count": 97
+    },
+    {
+     "title": "언제 쓰나",
+     "count": 97
+    },
+    {
+     "title": "소비자가 주는 것",
+     "count": 95
+    },
+    {
+     "title": "해야 할 것",
+     "count": 90
+    },
+    {
+     "title": "움직임",
+     "count": 81
+    },
+    {
+     "title": "행동",
+     "count": 73
+    },
+    {
+     "title": "좁은 폭·손가락 화면",
+     "count": 21
+    },
+    {
+     "title": "좁은 폭",
+     "count": 18
+    },
+    {
+     "title": "좁은 폭과 넘침",
+     "count": 15
+    },
+    {
+     "title": "바꿔 쓸 때 지킬 것",
+     "count": 7
+    },
+    {
+     "title": "푸는 문제",
+     "count": 7
+    },
+    {
+     "title": "반응형",
+     "count": 6
+    },
+    {
+     "title": "쓰는 컴포넌트",
+     "count": 6
+    }
+   ],
+   "readmeTotal": 105,
+   "previewHead": "<!-- @dsCard group=\"Actions\" height=400 -->",
+   "groups": [
+    {
+     "id": "Overview",
+     "label": "둘러보기"
+    },
+    {
+     "id": "Foundations",
+     "label": "기본 요소"
+    },
+    {
+     "id": "Layout",
+     "label": "배치"
+    },
+    {
+     "id": "Navigation",
+     "label": "탐색"
+    },
+    {
+     "id": "Actions",
+     "label": "동작"
+    },
+    {
+     "id": "Forms",
+     "label": "입력"
+    },
+    {
+     "id": "Feedback",
+     "label": "상태"
+    },
+    {
+     "id": "Overlays",
+     "label": "겹침"
+    },
+    {
+     "id": "Data",
+     "label": "데이터"
+    },
+    {
+     "id": "Content",
+     "label": "내용"
+    },
+    {
+     "id": "Identity",
+     "label": "사람"
+    },
+    {
+     "id": "Templates",
+     "label": "화면 견본"
+    }
+   ]
+  },
+  "foundations": {
+   "rules": {
+    "color": [
+     {
+      "title": "색 — 두 층",
+      "blocks": [
+       {
+        "t": "p",
+        "text": "토큰은 두 층이다. 원시 팔레트(`neutral-*`, `brand-*`)는 값을 담고, 의미 토큰(`bg`, `surface`, `text`, `accent` …)은 쓰임을 담는다. **화면 코드는 의미 토큰만 쓴다.** 원시 팔레트를 직접 쓰면 테마를 바꿀 때 그 자리만 따라오지 않는다."
+       },
+       {
+        "t": "ul",
+        "items": [
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "바탕은 흰색 한 장이 기본이다. 페이지 `bg`, 카드·표·입력 칸 `surface`, 대화상자·메뉴처럼 뜨는 것 `surface-raised`, 움푹한 자리(코드·읽기 전용 칸·스켈레톤) `surface-sunken`. 넓은 면에 색을 깔지 않는다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "앱 틀(`AppShell`)의 사이드 영역만 회색 `bg-side`다. 본문은 흰 `bg` 그대로이고, 두 영역 사이에 선을 긋지 않는다. 사이드에서 지금 있는 메뉴 항목은 흰 면(`surface`)에 `shadow-xs`와 1px `border` 고리를 둔다. 회색 사이드 위의 hover 바탕은 `bg-side-hover`다(`surface-hover`는 회색 위에서 거의 보이지 않는다). 사이드바를 앱 틀 밖에 따로 쓰거나 휴대폰 서랍 안에 둘 때는 지금 항목이 회색 `accent-soft` 바탕이다. 서랍 면이 흰 `surface-raised`라 흰 면 강조가 보이지 않기 때문이다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "글자는 세 단계다. 제목·본문 `text`, 보조 `text-2`, 메타·자리표시 `text-3`. 표 칸·목록 행처럼 읽어야 하는 값은 `text`이고, `text-2`는 설명 문장에만 쓴다. 옅은 글자가 많아지면 화면 전체가 흐려 보인다. 세 단계 모두 `bg`·`surface`·`surface-sunken` 위에서 4.5:1 이상이다. 꺼진 요소만 `text-disabled`를 쓴다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "화면의 대부분은 회색이다. 바탕·면·선·글자가 모두 `neutral-*`에서 오고, 색은 상태와 브랜드 표시에만 남긴다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "`accent`(검정)는 주 동작 색이다. 주 단추·탭 밑줄·진행 막대에 쓴다. 켜진 체크박스·라디오·스위치는 `accent`가 아니라 아래 `check-fill` 자리다. 링크와 선택된 탭 글자는 `accent-text`(본문과 같은 잉크)이고, 글 안의 링크는 밑줄로 구분한다. 메뉴 항목·목록 행·사이드바·카드·타일처럼 덩어리째 눌리는 링크는 `<a>`여도 밑줄을 긋지 않는다. 생김새(바탕·테두리·올렸을 때 바뀜)가 이미 눌린다고 말하기 때문이다. 선택된 행·메뉴 항목의 바탕은 회색 `accent-soft`다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "`key`(체리 캔디 #E64885, `oklch(64% 0.199 1)`)는 브랜드 키 컬러다. 면을 칠하지 않고, 회색 화면에서 **시선이 가야 할 강조 포인트**에만 켠다:"
+           },
+           {
+            "t": "ul",
+            "items": [
+             {
+              "blocks": [
+               {
+                "t": "p",
+                "text": "진행 막대(`ui-progress`), 선택된 탭·상단 메뉴의 밑줄, 사이드바·하단 메뉴에서 지금 있는 곳의 아이콘"
+               }
+              ]
+             },
+             {
+              "blocks": [
+               {
+                "t": "p",
+                "text": "개수 배지(`ui-badge--count`), 새 소식 점(`ui-status-dot--key`)"
+               }
+              ]
+             },
+             {
+              "blocks": [
+               {
+                "t": "p",
+                "text": "차트 하나에 한 곳. 비교 계열이 함께 있을 때의 지금 계열(가계부의 이번 달 선, 비교 계열은 회색), 또는 막대 하나(오늘·선택된 막대, `Chart`의 `highlight`)다. 계열이 하나뿐인 막대·선 차트와 스파크라인은 `data-1`로 그린다. 막대 30개나 선 전체를 체리로 칠하면 화면이 진해진다"
+               }
+              ]
+             },
+             {
+              "blocks": [
+               {
+                "t": "p",
+                "text": "할인율·혜택 숫자 같은 한두 글자 강조(`key-text`)"
+               }
+              ]
+             },
+             {
+              "blocks": [
+               {
+                "t": "p",
+                "text": "상세 화면에 하나뿐인 결정적 동작의 키 단추(`ui-btn--key`) — 「결제하기」「가입하기」 정도. 목록·설정·폼의 주 단추는 검정이다."
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**체리는 한 화면 세 자리까지다.** 지금 위치(메뉴 아이콘·탭 밑줄) 하나, 차트 한 점 하나, 결정 단추나 개수 배지 하나다. 네 번째 자리가 필요해 보이면 그중 덜 중요한 것을 회색이나 잉크로 내린다. 예를 들어 탭 안 개수 배지는 중립 회색 원이다. 탭 넷의 개수가 모두 체리면 밑줄과 합쳐 다섯 자리가 된다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "체리를 넓은 면·제목·본문 글자·카드 바탕·주 단추·장식·선택 표시에 칠하지 않는다. 한 화면에서 키 컬러가 여러 곳에 보여도 하나하나는 작은 표시여야 한다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "`key`와 `danger`는 색상각(oklch hue)이 30도 이상 떨어져야 한다. 더 가까우면 개수 배지·진행 막대 같은 키 컬러 표시가 오류로 읽힌다. `python3 scripts/brand.py`가 두 테마에서 이 간격을 재고, 30도 미만이면 `tokens.json`을 고치지 않고 종료 코드 1로 끝낸다(`--force`로만 넘긴다). `check_contrast.py`도 같은 간격을 잰다. 기본 스타일은 두 테마 모두 32도 떨어져 있다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**소비자 화면 프리셋.** 상점·가입처럼 손님이 보는 화면 묶음은 최상위 요소에 `data-preset=\"consumer\"`를 달 수 있다. 그 안에서만 `accent`·`accent-hover`·`accent-pressed`가 `key-solid` 계열로, `text-on-accent`가 `text-on-key`로 바뀌어 주 단추가 체리 면이 된다. `accent-soft`·`accent-text`·`focus-ring`은 회색·잉크 그대로다. 선택 표시 짝 `check-fill`·`check-mark`도 바꾸지 않는다. 그래서 프리셋 안에서도 켜진 체크박스·라디오·스위치와 고른 선택 카드는 잉크다. 기본값은 여전히 검정 주 단추이고, 프리셋은 고객 화면 묶음에만 건다. 업무 화면·설정·폼에 걸면 체리가 화면 곳곳의 주 단추를 칠해 위의 「작은 표시」 규칙이 깨진다. 샘플에서는 `examples/sample-site/store`만 이 프리셋을 쓴다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**선은 두 단계다.** 묶기만 하는 상자(표·카드·목록)는 바깥 틀에 `border`, 그 안의 행 사이에 한 단계 옅은 `border-subtle`을 쓴다. 회색 사이드(`bg-side`)와 떠 있는 면(`surface-raised`: 팝오버·메뉴·대화상자·서랍·시트) 위에서는 `border-subtle`이 바탕에 묻히므로 안쪽 선도 `border`다. 언제나 들어가는 바탕 CSS(`00-base.css`)가 그 안에서 `--border-subtle`을 `--border`로 덮어 둔다. 그래서 `--pick`으로 `AppShell` 없이 만든 묶음에도 이 덮기가 들어간다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**누르거나 입력하는 요소의 테두리는 옅은 `control-border` 하나다.** 입력 칸·선택 상자·보조 단추·거르기 칩·토글·「+N」이 같은 선을 쓴다. 한 줄에 입력 칸과 단추가 나란히 있을 때 테두리 색이 갈리지 않는다. 마우스를 올리면 한 단계 진한 `border-hover`(밝은 테마 74%), 포커스는 포커스 윤곽이다. 분할 선택(`SegmentedControl`) 틀은 선 없이 옅은 바탕(`surface-sunken`)으로만 묶고, 옆 띠·사이드바·움푹한 면 위에서는 한 단계 진한 `surface-pressed`를 쓴다(`ui-segmented--on-sunken`)."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**조작 요소 테두리를 3:1 로 진하게 두지 않는다(2026-12-06 결정).** 전에는 `control-border`가 바탕과 3:1(WCAG 1.4.11)이 되는 63% 회색이었다. 사용자가 「분할 선택에 검정 테두리가 생긴 것이 별로이고, 검정 테두리를 단 조작 요소들이 이질감이 든다」고 해 `border-strong`과 같은 옅은 회색(밝은 테마 86%, 어두운 테마 46%)으로 내렸다. 그래서 입력 칸의 평소 경계는 3:1 이 되지 않는다. 칸이 어디 있는지는 이름표·칸 안 글자·칸 바탕(`surface`)이 함께 알린다. **평소 경계는 WCAG 1.4.11 을 채우지 않는다. 사용자 결정에 따른 예외다.** hover 선은 손가락 화면·키보드 사용자에게 생기지 않으므로 이 예외를 메우지 못한다. 그래서 hover 선도 3:1 로 진하게 두지 않는다(74%, 흰 바탕과 2.31:1). 포커스 때 테두리(`accent`)·윤곽(`focus-ring`)은 3:1 이상이다. 체크박스·라디오·스위치·슬라이더 손잡이·선택 카드 표식·RowList 표식처럼 테두리가 곧 모양인 표식은 `check-border`로 3:1 을 지킨다."
+           },
+           {
+            "t": "table",
+            "head": [
+             "토큰",
+             "쓰는 곳",
+             "대비"
+            ],
+            "rows": [
+             [
+              "`border-subtle`",
+              "묶음 안의 선: 표 행 사이·목록 구분선·차트 격자선·요약 칸 사이. `bg-side`·`surface-raised` 위에서는 `border`를 쓴다",
+              "요구 없음. `border`와 값이 같으면 `check_contrast.py`가 실패한다"
+             ],
+             [
+              "`border`",
+              "묶음의 경계: 카드·표 바깥 틀·표 머리 아래 선",
+              "요구 없음"
+             ],
+             [
+              "`border-strong`",
+              "`border`보다 진한 구분선",
+              "요구 없음(장식에 가까운 선)"
+             ],
+             [
+              "`control-border`",
+              "누르거나 입력하는 모든 요소: 입력 칸·선택 상자·OTP·숫자 입력 칸·보조 단추·칩·토글·「+N」·파일 올리기 점선",
+              "요구 없음(일부러 옅다, 1.4.11 예외). `border-hover`와 1.4:1 미만이면 `check_contrast.py`가 실패한다(hover 가 안 보인다)"
+             ],
+             [
+              "`border-hover`",
+              "포인터가 올라간 조작 요소, 링크 밑줄색",
+              "바탕과 3:1 을 요구하지 않는다. `control-border`와 1.4:1 이상(hover 가 보이는지)"
+             ],
+             [
+              "`check-border`",
+              "꺼진 체크박스·라디오·스위치 트랙·슬라이더 손잡이·선택 카드 표식·RowList 빈 원",
+              "`bg`·`bg-side`·`surface`·`surface-raised`·`surface-sunken` 위 3:1 이상(WCAG 1.4.11)"
+             ]
+            ]
+           },
+           {
+            "t": "p",
+            "text": "조작 요소 테두리를 `border-strong`으로 칠하지 않는다. 지금은 두 값이 같지만 하는 일이 다르다. `check_contrast.py`는 `check-border`의 3:1과, 포커스 윤곽(`focus-ring`)의 모든 바탕 위 3:1, 포커스 때 테두리(`accent`)의 hover 바탕을 뺀 모든 바탕 위 3:1을 검사한다. hover 선은 「hover 가 보이는지」(`control-border`와 1.4:1)만, 분할 선택 틀은 「놓인 바탕과 다른 색인지」만 따로 본다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "선택 표시(켜진 체크박스·라디오·스위치, 고른 선택 카드)는 `check-fill` 바탕에 `check-mark` 모양이다. 두 테마 모두 잉크(밝은 테마 검정, 어두운 테마 흰색)이고 프리셋이 바꾸지 않는다. 그래서 `consumer` 프리셋에서 주 단추가 체리가 되어도 선택 표시는 잉크로 남는다. `check_contrast.py`가 모든 테마·프리셋에서 `check-mark`/`check-fill`과 `check-fill`/`bg` 3:1을 재고, 프리셋이 이 둘을 바꾸면 실패한다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "차트 색은 하는 일로 고른다. 계열 구분은 `data-1`~`data-8`을 이 순서대로 고정해 쓰고(필터로 계열이 줄어도 남은 계열의 색은 바뀌지 않는다), 아홉째부터는 `data-other`(회색 「기타」)로 묶는다. 크기는 한 색상의 `data-seq-1`~`5`, 양·음은 `data-div-neg`·`data-div-mid`·`data-div-pos`. 상태 색(`success` 등)을 차트 계열로 쓰지 않는다. 이 팔레트는 dataviz 스킬의 검증된 기본값이며, 색만으로 계열을 구분하지 않도록 범례와 직접 라벨을 함께 둔다(자세히는 `Chart`)."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**차트 막대는 가볍게 그린다.** `Chart`의 그리기 상수는 끝 모서리 R 2px, 막대 폭 상한 CAP 20px, 칸 대비 막대 비율 band 0.6이다. 그렇게 잰 막대가 8px보다 가늘면 band 0.7, R 0으로 그리고 막대에 `is-thin`을 단다. 390px에서 30일 막대도 모두 그린다. 격자선은 `border-subtle`이다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**집계가 끝나지 않은 구간(partial)은 계열 색을 지킨다.** `spec.partialFrom`이나 행의 `partial: true`가 붙은 막대는 계열 색 30%를 면 색에 섞은 채움에 계열 색 1.5px 테두리다. `is-thin` 막대는 테두리 없이 55% 채움이다. 선은 점선, 점은 속이 빈 원이다. 체리는 그 막대가 `highlight`일 때만 나온다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**차트의 상태는 글자 라벨로 알린다.** 예산을 넘은 분류처럼 상태가 있는 막대도 색을 바꾸지 않는다. 행에 `note`·`tone`을 주면 값 라벨 뒤에 「 · 예산 넘음」이 tone 글자색(`danger-text` 등)으로 붙는다. 상태 색을 차트 계열로 쓰지 않는다는 위 규칙은 그대로다."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "title": "상태 색 — 색 하나에 뜻 하나",
+      "blocks": [
+       {
+        "t": "table",
+        "head": [
+         "상태",
+         "진한 색(아이콘·점·테두리)",
+         "옅은 바탕",
+         "글자",
+         "뜻"
+        ],
+        "rows": [
+         [
+          "success",
+          "`success`",
+          "`success-soft`",
+          "`success-text`",
+          "끝났다·정상이다"
+         ],
+         [
+          "info",
+          "`info`",
+          "`info-soft`",
+          "`info-text`",
+          "진행 중이다·알아 두면 좋다"
+         ],
+         [
+          "warning",
+          "`warning`",
+          "`warning-soft`",
+          "`warning-text`",
+          "누군가의 답·확인을 기다린다·곧 문제가 된다"
+         ],
+         [
+          "danger",
+          "`danger`",
+          "`danger-soft`",
+          "`danger-text`",
+          "막혔다·실패했다·되돌릴 수 없다"
+         ],
+         [
+          "중립",
+          "`text-3`",
+          "`surface-sunken`",
+          "`text-2`",
+          "시작 전·꺼짐·판단할 수 없음"
+         ]
+        ]
+       },
+       {
+        "t": "ul",
+        "items": [
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "자리마다 낱말이 달라도(완료·반영됨·성공) 뜻이 같으면 같은 상태 색을 쓴다. 제품은 낱말을 상태에 놓는 대응표를 하나 갖는다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "상태 색은 브랜드 색을 따라 바뀌지 않는다. 브랜드가 빨강이어도 `danger`는 그대로다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "색만으로 상태를 말하지 않는다. 낱말이나 아이콘이 늘 같이 간다(`Badge`, `Alert`, `Toast`)."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "분류(종류·출처·부서)는 상태가 아니다. 상태 색 대신 테두리만 있는 중립 `Tag`로 그린다. 같은 색이 상태로 읽히기 때문이다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "상태 색은 두 벌이다. 점·아이콘·테두리처럼 작은 표식은 진한 색(`success` …), 누적 막대 칸처럼 면적이 있는 표식은 채도를 낮춘 채움 색(`success-fill`·`info-fill`·`warning-fill`·`danger-fill`)이다. 진한 색을 넓게 칠하면 여러 칸이 이어질 때 화면이 시끄러워진다. 채움 색도 `surface` 위 3:1 이상이다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "상태를 더 나눠야 하면(예: 「이번 범위 밖」) 새 색을 만들지 말고 기존 색에 모양(빗금·속 빈 점)을 더한 변형으로 만든다."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "type": [
+     {
+      "title": "글자",
+      "blocks": [
+       {
+        "t": "ul",
+        "items": [
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "세 역할이다. 제목·큰 숫자는 `font-display`(`display-lg`, `display`, `heading-*`), 본문은 `font-sans`(Pretendard), 코드는 `font-mono`(IBM Plex Mono, `code`)다. 자릿수를 맞추는 숫자(`numeric`)는 고정폭 글꼴이 아니라 본문 글꼴에 `tabular-nums`를 켠 것이다. `ui-type-numeric` 클래스는 `tabular-nums`까지 입히지만, `font: var(--type-numeric)` 축약은 `font-variant-numeric`을 담지 못한다. 그래서 부품·제품 CSS에서 축약을 쓰면 `font-variant-numeric: tabular-nums`를 따로 단다. 표지 글자(`overline`)는 한글이므로 본문 글꼴로 쓴다. 고정폭 글꼴에는 한글이 없어 한글 문장에 쓰면 낱말 사이가 벌어진다. 그래서 `mono` 스택은 한글이 나오면 Pretendard → Apple SD Gothic Neo → Malgun Gothic 순으로 받는다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**제목 굵기는 크기로 정한다.** 20px 이상 제목은 700, 15~17px 제목과 요약 숫자는 600, 라벨·캡션은 500, 본문은 400이다. 650처럼 중간 굵기는 쓰지 않는다. 대체 글꼴(Apple SD Gothic Neo, Malgun Gothic)에 그런 굵기가 없다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "스타일은 아래 표에서 고른다. 새 크기를 만들지 않는다. 크기·줄 높이는 px이다. 「좁은 폭」은 599px 이하 화면이고, `ui-heading--1`·`ui-heading--display`만 500px 이하다. 「…만」이라고 적은 칸은 토큰 값은 그대로이고 그 클래스만 바뀐다."
+           },
+           {
+            "t": "table",
+            "head": [
+             "스타일",
+             "크기/줄 높이",
+             "굵기",
+             "좁은 폭",
+             "쓰는 곳"
+            ],
+            "rows": [
+             [
+              "`display-lg`",
+              "56/64",
+              "700",
+              "`ui-heading--display-lg`만 36/44",
+              "랜딩 첫 제목. 한 화면에 하나"
+             ],
+             [
+              "`display`",
+              "36/44",
+              "700",
+              "`ui-heading--display`만 31/38",
+              "답 숫자를 담은 화면 제목(「오늘 출고할 주문 9건」)"
+             ],
+             [
+              "`heading-1`",
+              "26/32",
+              "700",
+              "`ui-heading--1`만 24/32",
+              "화면 제목 h1, 상품 이름"
+             ],
+             [
+              "`heading-2`",
+              "20/28",
+              "700",
+              "`ui-heading--2`만 18/26 600",
+              "대화상자·서랍·시트 제목, 랜딩 절 제목"
+             ],
+             [
+              "`heading-3`",
+              "16/24",
+              "600",
+              "`ui-heading--3`·`ui-card__title`만 17/24",
+              "카드 제목, 상단 막대 제목"
+             ],
+             [
+              "`title`",
+              "15/24",
+              "600",
+              "15/24 그대로",
+              "입력 칸 글자, 체크·스위치 라벨, 큰 단추, 목록 상자 항목"
+             ],
+             [
+              "`section-title`",
+              "15/24",
+              "600",
+              "17/24",
+              "절 제목(`ui-section__title`), 차트 제목, 알림 제목"
+             ],
+             [
+              "`stat`",
+              "`clamp(20px, 13cqi, 28px)`/1.2",
+              "600",
+              "같은 식(390px 2열에서 20)",
+              "요약 타일 숫자. `tabular-nums`"
+             ],
+             [
+              "`body-lg`",
+              "16/26",
+              "400",
+              "그대로",
+              "읽는 글, 랜딩 소개 문단"
+             ],
+             [
+              "`body`",
+              "14/22",
+              "400",
+              "16/24",
+              "기본 본문"
+             ],
+             [
+              "`body-sm`",
+              "13/20",
+              "400",
+              "14/20",
+              "표 칸, 도움말, 도구 줄 컨트롤 글자, 쌓인 행 메타 줄"
+             ],
+             [
+              "`label`",
+              "14/20",
+              "500",
+              "그대로",
+              "단추·탭·입력 칸 이름"
+             ],
+             [
+              "`label-sm`",
+              "12/16",
+              "600",
+              "그대로",
+              "작은 단추, 사진 위 배지"
+             ],
+             [
+              "`caption`·`overline`",
+              "12/16",
+              "500",
+              "그대로",
+              "시각·메타, 요약 타일 라벨"
+             ],
+             [
+              "`code`",
+              "12.5/18",
+              "400",
+              "그대로",
+              "코드(IBM Plex Mono)"
+             ],
+             [
+              "`numeric`",
+              "13/20",
+              "500",
+              "그대로",
+              "자릿수를 맞추는 숫자"
+             ]
+            ]
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**요약 숫자는 제목보다 한 단계 가볍다.** `stat`은 600이고 상한 28px이다. 화면 제목 `display` 36px의 78%라, 요약 타일 숫자가 화면 제목과 겨루지 않는다. 상품 상세의 대표 가격도 이름보다 작게 둔다. 샘플 상점은 가격 22/28 600(좁은 폭 20), 이름 `heading-1` 26(500px 이하 24)이다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**좁은 폭에서 절 제목은 본문보다 크다.** 599px 이하에서 본문이 16px로 커지므로 `section-title`·`ui-heading--3`·카드 제목은 17/24, 절·서랍 안 소제목은 16/24 600이다. 컨트롤이 빌려 쓰는 `title` 토큰은 바꾸지 않는다. 입력 칸 글자와 단추 글자가 17px로 커지지 않게 하려는 것이다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "제품 CSS 는 글자 크기·줄 높이를 숫자로 쓰지 않고 변수로 쓴다. 스타일마다 `--type-<이름>-size`·`-line`·`-weight`, 자간이 있는 것(`display-lg`·`display`·`heading-1`~`3`·`stat`)은 `-tracking`, 그리고 한 줄로 쓰는 `--type-<이름>`(`<굵기> <크기>/<줄 높이> <글꼴>`)이 있다. 이름은 위 17개 스타일과 같다. `font: var(--type-body-sm)` 또는 `font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line)`. `font` 축약은 자간을 건드리지 않으니 자간이 있으면 `letter-spacing: var(--type-heading-2-tracking)`을 따로 쓴다. 크기와 줄 높이를 서로 다른 스타일에서 섞지 않는다(`-size`는 `body`, `-line`은 `body-sm` 같은 조합 금지). 값은 테마에 따라 바뀌지 않고 `:root`에 있다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**좁은 화면(599px 이하)에서는 본문 두 단계와 절 제목(`section-title`)이 커진다.** `body`가 14/22에서 16/24로, `body-sm`이 13/20에서 14/20으로, `section-title`이 15/24에서 17/24로 바뀐다. 390px 휴대폰에서 본문은 16px, 표 칸 글자는 14px이다. `:root` 변수는 컨테이너 쿼리로 바꿀 수 없어 화면 폭 `@media (max-width: 599.98px)`로 나눈다. 그래서 넓은 화면 안의 좁은 상자에서는 커지지 않는다. 변수를 읽는 부품은 따로 고치지 않아도 따라온다. 이 셋 밖의 스타일(`label`·`caption`·`heading-*`·`stat` 등)은 미디어 쿼리로 바뀌지 않는다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "마크업에서 스타일을 통째로 입히는 클래스는 `ui-type-display`, `ui-type-heading-1`, `ui-type-body`, `ui-type-label`, `ui-type-code` …처럼 `ui-type-` 접두가 붙고 `@layer armatura` 안에 있다. 값은 위 변수를 읽는다. 제품의 `.title`·`.label`·`.code` 같은 이름과 부딪치지 않는다. 접두 없는 옛 이름(`.title`, `.body` …)은 없앴다. 옛 이름을 쓰던 제품은 마크업을 `ui-type-*`로 바꾸거나, 바꾸는 동안 제품 CSS에 `.title { font: var(--type-title); }`처럼 필요한 줄만 둔다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "`hidden` 속성은 부품이 `display`를 정해 둔 곳(`ui-alert`·`ui-card`·`ui-btn`·`ui-stack` …)에서도 늘 감춘다(`00-base`의 전역 규칙, 층 안 `!important`). 보이려면 `hidden`을 뗀다. 브라우저 찾기에 열리는 `hidden=\"until-found\"`는 뺀다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "한글 본문에는 `word-break: keep-all`(`ui-root`가 건다), 제목에는 `text-wrap: balance`. 읽는 글은 `prose-max`(640px)에서 멈춘다. 줄을 맞추는 숫자는 `tabular-nums`."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "space": [
+     {
+      "title": "간격 — 두 단계 리듬",
+      "blocks": [
+       {
+        "t": "ul",
+        "items": [
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "간격은 `space-*`에서 고른다. 원시 px를 새로 만들지 않는다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**묶음 안은 가깝게, 묶음 사이는 멀게.** 같은 묶음의 형제(카드 줄·요약 타일·칩)는 `space-12`, 화면의 큰 덩어리 사이(제목 → 본문, 표 ↔ 옆 칸, 절과 절)는 `space-32`다. 두 값이 비슷하면 모든 것이 고르게 떠서 답답해 보인다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "덩어리 안의 작은 간격은 `space-4`(낱말과 아이콘)·`space-8`(제목과 설명, 행 안 요소)이다. 이 넷(4·8·12·32)이 화면 간격의 대부분이다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "카드 안쪽은 기본 `space-20`, 작은 카드가 여럿 놓이는 자리는 `ui-card--compact`(위아래 16·좌우 20)다. 위아래를 좌우보다 작게 두면 같은 상자에서도 글이 숨을 쉰다."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "title": "정렬 — 선을 잇는다",
+      "blocks": [
+       {
+        "t": "ul",
+        "items": [
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**세로선:** 상단 막대의 제목과 본문의 제목은 같은 세로선에서 시작한다. `AppShell`의 상단 막대와 본문은 같은 좌우 여백 식을 쓴다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**가로선:** 사이드바 이름 줄·상단 막대·서랍 머리·떠 있는 창의 머리는 같은 높이(56px)에 아래 선을 둔다. 화면을 가로지르는 선이 하나로 이어진다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**끝 맞추기:** 나란한 카드는 높이를 맞추고, 큰 숫자·링크 줄·발은 바닥에 붙인다(`ui-card__end`, `ui-card__foot`). 내용 길이가 달라도 숫자들이 한 수평선에 놓인다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**머리 한 줄:** 표·목록 위의 절 제목과 거르기·정렬은 한 줄에 둔다(제목 왼쪽, 도구 오른쪽). 제목 줄과 도구 줄을 따로 쌓지 않는다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**성격이 다르면 간격도 다르다:** 한 줄의 도구는 찾기·거르기·정렬과 동작(내보내기·만들기)으로 묶는다. 묶음 안은 4~8, 묶음 사이는 16 이상, 동작은 오른쪽 끝이다(`FilterBar`). 같은 모양의 상자가 같은 간격으로 이어지면 한 묶음으로 읽힌다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**최대 폭:** 본문은 `content-max`에서 멈추고 가운데에 놓인다. 넓은 화면에서 표의 열 사이가 벌어지지 않는다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "숫자 열은 오른쪽 정렬·`tabular-nums`, 숫자와 단위는 기준선(baseline)으로 맞춘다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**키·값, 라벨·글처럼 옆으로 놓인 글은 기준선으로 맞춘다.** 가운데 맞춤은 한쪽에 단추·배지가 들어와 줄이 커지는 순간 어긋난다. 글줄 안에 놓이는 작은 단추(복사·편집)와 배지는 위아래 음수 여백으로 줄 높이를 키우지 않는다."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "radius": [
+     {
+      "title": "모양 — 모양 하나에 뜻 하나",
+      "blocks": [
+       {
+        "t": "p",
+        "text": "모서리·높이·테두리가 그 요소가 **누르는 것인지 읽는 것인지**를 말한다. 크기만으로 가르지 않는다."
+       },
+       {
+        "t": "table",
+        "head": [
+         "역할",
+         "무엇",
+         "모서리",
+         "높이",
+         "테두리·바탕",
+         "반응"
+        ],
+        "rows": [
+         [
+          "조작",
+          "단추·필터 칩·검색·입력 칸·선택 상자·분할 선택",
+          "`radius-md`(8), 28px는 `radius-sm`(6)",
+          "28 이상(`control-xs`~`lg`)",
+          "테두리 또는 잉크 채움",
+          "hover·누름·포커스"
+         ],
+         [
+          "표식",
+          "배지·태그·키",
+          "`radius-xs`(4)",
+          "22 이하",
+          "테두리 없이 옅은 바탕",
+          "없음"
+         ],
+         [
+          "면",
+          "카드·표·알림",
+          "`radius-lg`(10)",
+          "—",
+          "`border`",
+          "눌리는 카드만"
+         ],
+         [
+          "떠 있는 것",
+          "대화상자·떠 있는 창",
+          "`radius-xl`(14)",
+          "—",
+          "그림자(떠 있는 단계 하나)",
+          "—"
+         ],
+         [
+          "동그란 것",
+          "개수 배지·아바타·스위치·점·떠 있는 단추",
+          "`radius-full`",
+          "—",
+          "—",
+          "—"
+         ]
+        ]
+       },
+       {
+        "t": "ul",
+        "items": [
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**한 줄에 놓이는 조작 요소는 같은 높이**다. 도구 막대는 모두 `control-sm`(32), 폼은 모두 `control-md`(40)다. 검색 칸 옆의 칩이 더 작거나 둥글면 줄이 어긋나 보인다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**「+N」은 옆 항목의 모양을 따른다.** `ui-overflow__more`는 태그 줄이면 태그(22px·`radius-xs`), 거르기 칩 줄이면 칩(`control-sm`·`radius-md`·13px·`surface` 바탕), 아바타 줄이면 아바타 크기의 원이다. 테두리는 어느 줄에서나 `control-border`다. 표식 줄 안의 다른 조작 요소(답 안의 근거 칩)도 단추 크기를 쓰지 않고 그 줄의 표식 높이·모서리를 따른다. 한 줄에 크기가 다른 상자가 섞이지 않게 한다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "표식은 조작보다 진해 보이지 않는다. 배지·태그 글자는 500이고, 꺼진 단추도 테두리를 남겨 회색 배지와 헷갈리지 않게 한다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "손가락으로 누르는 화면의 주 동작은 `control-lg`다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**손가락 화면(`pointer: coarse`)에서는 높이 토큰 둘이 커진다.** `control-md`가 40에서 44px, `control-sm`이 32에서 36px이 된다. `control-xs`(28)와 `control-lg`(48)는 그대로다. 폭과 상관없이 기기의 포인터로 가른다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**손가락 화면과 600px 미만 화면에서 작은 컨트롤도 44px다.** 작은 단추(`ui-btn--sm`)·작은 입력 칸·작은 선택 상자·분할 선택, 그리고 `FilterBar`·DataTable 도구 줄·일괄 동작 줄·바닥 줄·`Pagination` 안의 컨트롤이 44px로 선다. 한 화면의 글자 단추가 36·44 두 높이로 갈리지 않게 하려는 것이다. 아이콘 단추(`ui-btn--icon`)와 `ui-btn--xs`는 보이는 크기를 두고 누름 범위만 44×44px로 넓힌다."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "shadow": [
+     {
+      "title": "면과 그림자",
+      "blocks": [
+       {
+        "t": "ul",
+        "items": [
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "평소 면은 그림자 없이 `border`로 가른다. 누르지 않는 묶음은 카드로 감싸기보다 절 제목과 구분선으로 나누고, 카드 모양은 눌리는 것에 우선 쓴다. 옆줄 강조(왼쪽 색 막대)는 쓰지 않는다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**상자 안에 상자를 넣지 않는다.** 회색 판 안의 카드는 테두리를 지운다. **같은 줄의 형제 덩어리는 같은 처리다.** 한 줄에 목록과 차트가 나란하면 둘 다 상자에 넣거나 둘 다 상자 없이 절 제목과 `border-subtle` 행으로 둔다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "그림자는 떠 있는 것에만 쓰고, 떠 있는 단계는 하나다: 메뉴·툴팁·토스트 `shadow-md`, 대화상자·서랍 `shadow-lg`. 겹 그림자와 어두운 테마의 1px 고리는 토큰이 정한다. 밝은 테마 `shadow-lg`는 두 겹이고, 어두운 테마 `shadow-md`·`shadow-lg`는 그림자에 고리를 더한다. 눌리는 카드의 hover만 `shadow-sm`을 더한다. 예외는 회색 `bg-side` 위에서 지금 항목을 띄우는 `shadow-xs` 하나다. 이 그림자를 흰 바탕 위의 평소 면(카드·표·목록)에 쓰지 않는다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "어두운 테마에서는 뜨는 면을 한 단계 밝은 바탕(`surface-raised`)으로 띄운다. 토큰이 이미 그렇게 짜여 있다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "겹침 순서는 `z-sticky` < `z-dropdown` < `z-overlay` < `z-modal` < `z-toast` < `z-tooltip`이다."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "title": "사진",
+      "blocks": [
+       {
+        "t": "ul",
+        "items": [
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "사람은 머리글자 아바타가 기본이다(`Avatar`의 머리글자 변형). 얼굴 사진은 그 사람이 직접 올린 사진이 있을 때만 쓴다. 지어낸 인물 사진이나 남의 얼굴 사진을 자리 채우기로 넣지 않는다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "상품 사진은 실제 상품과 맞는 것만 쓴다. 이름은 「가죽 지갑」인데 사진이 다른 물건이면 손님은 사진을 믿고, 화면 전체를 믿지 않게 된다. 맞는 사진이 없으면 중립 자리표시를 쓴다. 자리표시는 `ui-aspect`(1:1) 상자에 `surface-sunken` 바탕과 회색 아이콘 하나다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "사진에는 무엇이 찍혔는지 `alt`를 단다. 장식 사진만 `alt=\"\"`다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "현재 상태: 샘플 사이트의 상품 사진은 아직 바꾸지 않았다. `examples/sample-site/shared/images.js`가 picsum.photos 사진을 번호로 고정해 쓰는데, 일부는 상품과 다르다(예: 「분청 접시」 자리에 샐러드 그릇 사진). 사진이 저장소 밖에 있어 인터넷이 없으면 빈다. 맞는 사진 원천을 구하면 저장소 안 사진으로 바꾼다."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "motion": [
+     {
+      "title": "움직임",
+      "blocks": [
+       {
+        "t": "p",
+        "text": "움직임은 [transitions.dev](https://transitions.dev/)의 모션 토큰과 방식을 이름·값 그대로 따른다. 새 길이·곡선을 만들지 않고 아래 토큰에서 고른다."
+       },
+       {
+        "t": "ul",
+        "items": [
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**길이:** `duration-stagger`(40ms, 항목 간격) · `duration-micro`(80ms) · `duration-quick`(150ms) · `duration-fast`(250ms) · `duration-medium`(350ms) · `duration-slow`(400ms) · `duration-very-slow`(500ms, 강조 순간)."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**곡선:** 기본은 `ease-smooth-out`이다. 제자리에서 바뀌는 것은 `ease-in-out`, 툴팁은 `ease-out`, 되풀이는 `ease-linear`, 한 번 튀어나오는 것은 `ease-bounce`다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**거리·크기·흐림:** 움직임은 `distance-*`(4·6·8·12·30px)만큼 옮기고, 떠오르는 것은 `scale-*`(0.96~0.99)에서 1로 커지며, 바뀌는 순간에 `blur-*`(2·3·8px)를 짧게 건다."
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "t": "table",
+        "head": [
+         "무엇",
+         "열림",
+         "닫힘"
+        ],
+        "rows": [
+         [
+          "대화상자",
+          "`duration-fast`, `scale-large`→1, 투명도, `ease-smooth-out`",
+          "`duration-quick`, 1→`scale-large`"
+         ],
+         [
+          "메뉴·팝오버",
+          "`duration-fast`, `scale-medium`→1, 위쪽 기준",
+          "`duration-quick`, 1→`scale-tiny`"
+         ],
+         [
+          "서랍·패널",
+          "`duration-slow`, 옆에서 들어옴, `blur-small`",
+          "`duration-medium`"
+         ],
+         [
+          "토스트",
+          "`duration-medium`, 16px 아래·`scale-medium`·`blur-small`에서",
+          "`duration-fast`"
+         ],
+         [
+          "툴팁",
+          "`duration-micro` 기다린 뒤 `duration-quick`, `scale-small`→1, `ease-out`",
+          "50ms"
+         ],
+         [
+          "탭 표시줄",
+          "선택 탭으로 미끄러짐 `duration-fast`, `ease-smooth-out`",
+          "—"
+         ],
+         [
+          "체크박스",
+          "상자 채움 `duration-quick`, 체크 선 그리기 `duration-medium`",
+          "`duration-quick`"
+         ],
+         [
+          "스위치",
+          "손잡이 이동 `duration-medium`, `ease-bounce`",
+          "같음"
+         ],
+         [
+          "개수 배지",
+          "`duration-very-slow`, `ease-bounce`로 튀어나옴",
+          "—"
+         ],
+         [
+          "입력 오류",
+          "`distance-small`·`distance-base` 좌우 흔들림, `duration-micro` 토막",
+          "—"
+         ],
+         [
+          "스켈레톤",
+          "맥박 1000ms `ease-linear`, 내용 드러남 `duration-slow`·`blur-small`·`ease-in-out`",
+          "—"
+         ]
+        ]
+       },
+       {
+        "t": "ul",
+        "items": [
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "닫을 때가 열 때보다 빠르다. 사람은 닫은 뒤를 기다리지 않는다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "`opacity`·`transform`·`filter`만 움직인다. 너비·높이·위치(레이아웃)를 직접 움직이지 않고, `transition: all`을 쓰지 않는다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "움직이는 것은 상태가 바뀐 것뿐이다. 데이터를 읽는 그림(차트·흐름도·표)은 움직이지 않는다. `prefers-reduced-motion: reduce`에서는 옮김·커짐·흐림을 끄고 투명도·색 변화만 남긴다. `ui-root`가 `distance-*`를 0, `scale-*`를 1, `blur-*`를 0으로 덮고 전환 길이를 `duration-quick` 하나로 맞춘다. 이 토큰을 읽는 부품은 따로 고치지 않아도 따라온다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "나가는 움직임은 `data-state=\"closing\"`으로 건다. 스크립트는 `Armatura.motion.leave(el, done)`으로 그 움직임이 끝난 뒤 요소를 치운다."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "icons": [
+     {
+      "title": "아이콘",
+      "blocks": [
+       {
+        "t": "ul",
+        "items": [
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "아이콘은 [Phosphor](https://phosphoricons.com)(MIT) 한 벌만 쓴다. 다른 세트를 섞지 않고, 손으로 그리지 않는다. 없는 아이콘이 필요하면 Phosphor 안에서 가장 가까운 것을 고른다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "마크업은 `<i class=\"ui-icon\" data-icon=\"trash\"></i>`다. `bundle.js`가 실제 svg로 바꾼다. 스크립트에서는 `Armatura.icon('trash')`. 저장소에는 쓰는 아이콘만 `vendor/phosphor/`에 들여 두고, 새로 쓰려면 `python3 scripts/build_icons.py add --from <@phosphor-icons/core 의 assets> <이름>`으로 들인다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "굵기는 `regular`가 기본이다. 선택·켜짐 상태(선택된 내비 항목 등)는 `data-weight=\"fill\"`, 16px 이하에서 가늘어 보이면 `bold`. 그 밖의 굵기(thin·light·duotone)는 쓰지 않는다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "색은 글자색을 따르고(`fill: currentColor`), 상태 아이콘만 상태의 진한 색을 쓴다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "크기는 `icon-sm`(16px)·`icon-md`(20px)·`icon-lg`(24px) 셋이다. 바깥으로 나가는 링크는 아이콘 대신 끝에 ↗를 붙인다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "다른 스택에서는 같은 아이콘을 공식 패키지로 쓴다: React `@phosphor-icons/react`, Vue `@phosphor-icons/vue`. 이름이 같아서 마크업을 옮겨도 아이콘이 바뀌지 않는다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "체크박스의 체크 선, 단계 표시의 체크, 스피너, 표의 정렬 표시는 아이콘이 아니라 컴포넌트가 그리는 표식이다. 선을 그리는 움직임이 있어 Phosphor로 바꾸지 않는다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "글자 없는 아이콘 단추(`ui-btn--icon`)에는 `aria-label`을 달고 툴팁으로 이름을 보인다. 장식 아이콘은 `aria-hidden=\"true\"`다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "로고와 마스코트는 뼈대에 없다. 제품이 자기 파일로 넣는다."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "layout": [
+     {
+      "title": "배치",
+      "blocks": [
+       {
+        "t": "ul",
+        "items": [
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "폭 기준은 `bp-sm`(480px)·`bp-md`(768px)·`bp-lg`(1024px)·`bp-xl`(1440px)이다. 기본 스타일은 데스크톱 업무 화면을 먼저 짜고, 고객용 제품은 휴대폰부터 짠다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "본문 영역은 `content-max`(1200px)에서 멈춘다. `AppShell`이 기본으로 그렇게 둔다. 480px 이하에서 대화상자는 아래에서 올라오는 시트(`ui-overlay--sheet`)가 된다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "내용을 접어 숨기지 않는 것이 기본이다. 훑기 좋게 하려면 소제목과 개요 목록을 쓴다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "묶음 간격은 요소마다 margin을 주지 않고 부모의 `gap`으로 준다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**600px 미만에서 목록·표·요약 묶음은 화면 끝까지 붙는다.** 표 감싸개(`ui-table-wrap`)·카드 목록(`ui-list--card`)·한 면 요약 묶음(`ui-stat-group--joined`)이 좌우 테두리·모서리를 버리고 쪽 여백(`--page-gutter`)만큼 밖으로 나간다. 위·아래 선만 `border-subtle`로 남고 바탕은 페이지 바탕 `bg`다. 행 안쪽 여백이 쪽 여백(16)과 같아져, 행 글자가 쪽 제목과 같은 선(x=16)에서 시작한다. 넓은 화면에서는 지금처럼 상자다."
+           },
+           {
+            "t": "ul",
+            "items": [
+             {
+              "blocks": [
+               {
+                "t": "p",
+                "text": "예외: 카드·대화상자·서랍·시트·팝오버·앱 틀 상세 안은 붙지 않는다. 요금제 카드처럼 상자 자체가 뜻인 것도 상자로 남긴다. 그런 자리에는 요소나 조상에 `data-bleed=\"off\"`를 단다."
+               }
+              ]
+             },
+             {
+              "blocks": [
+               {
+                "t": "p",
+                "text": "테두리 알림(`ui-alert--outline`)은 상자 대신 옅은 상태색 띠로 끝까지 붙는다. 띠 색이 알림이라는 뜻을 남기고, 본문 글자가 쪽 제목과 같은 선에서 시작한다."
+               }
+              ]
+             },
+             {
+              "blocks": [
+               {
+                "t": "p",
+                "text": "목록 위 쪽 안 분할 선택(`ui-segmented`)이 넘치면 화면 끝까지 밀리고 오른쪽 끝 24px를 흐린다. 표·목록과 같은 예외를 따라, 앱 틀 상세 안이나 `data-bleed=\"off\"` 안에서는 밀리지 않는다."
+               }
+              ]
+             },
+             {
+              "blocks": [
+               {
+                "t": "p",
+                "text": "`AppShell` 본문과 `Container`가 `--page-gutter`를 내려 준다. `TopNav`는 막대 안에만 이 값을 두므로, TopNav 아래 본문은 `ui-container`로 감싼다. 이 틀 밖에서 쪽 여백을 따로 주면 같은 값으로 `--page-gutter`를 둔다(`USING.md`)."
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "좁은 폭 규칙은 부품 기본값에 들어 있다. 부품 안의 배치는 컨테이너 쿼리로 자기 폭을 보고 바뀌고, `:root` 토큰처럼 컨테이너로 바꿀 수 없는 것만 화면 폭 `@media`를 쓴다. 좁은 폭에서 모양이 바뀌는 부품은 390px에서 무엇이 바뀌는지를 자기 README에 적었다. 목록 화면을 390px에서 짜는 법은 `patterns.md`의 「390px 목록 화면」이다."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "title": "덜 그리기 — 업무용 대시보드",
+      "blocks": [
+       {
+        "t": "p",
+        "text": "회색 화면이 깔끔하게 읽히는 것은 토큰보다 **화면에 그리는 요소의 개수**에서 온다. 정보가 많은 업무용 화면(상황판·관리 콘솔)은 아래를 기본으로 한다."
+       },
+       {
+        "t": "ul",
+        "items": [
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "큰 막대는 화면 맨 위에 하나만 둔다(`StatusBar --lg` 또는 `Progress`). 표에는 진행 열의 작은 막대만, 요약 타일에는 숫자만 둔다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "단추·변화량 글자 옆에 덧붙이는 장식 아이콘은 뺀다. 아이콘은 글자를 대신할 때(아이콘만 있는 단추, 상태 아이콘)와 사이드바 메뉴처럼 훑을 때 자리를 잡아 주는 곳에 쓴다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "표는 테두리 하나로 감싼다. 행마다 테두리를 두르지 않는다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "묶음은 간격(12/32)과 절 제목으로 나눈다. 구분선은 화면 머리·사이드바처럼 영역이 바뀌는 곳에만 긋는다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "접지 않는다. 아코디언·더보기 뒤에 내용을 숨기지 않고, 훑기 좋게 하려면 절 제목과 개요 목록을 쓴다."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "accessibility": [
+     {
+      "title": "접근성",
+      "blocks": [
+       {
+        "t": "ul",
+        "items": [
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "글자 대비는 두 테마 모두 4.5:1 이상(24px 이상 제목은 3:1), 포커스 링·뜻을 가진 아이콘은 3:1 이상이다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "체크박스·라디오·스위치·슬라이더 손잡이의 꺼진 윤곽은 `check-border`이고, 두 테마의 모든 바탕(`bg`·`bg-side`·`surface`·`surface-raised`·`surface-sunken`) 위 3:1 이상이다(WCAG 1.4.11)."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "입력 칸·선택 상자·보조 단추의 평소 테두리(`control-border`)는 3:1 이 되지 않는다. 사용자 의견으로 정한 예외다(「색」 절의 2026-12-06 결정). 평소 경계는 WCAG 1.4.11 미충족이다. hover 선은 손가락·키보드 사용자에게 생기지 않으므로 이 예외를 대신 채우지 못한다. 포커스 윤곽(`focus-ring`)은 모든 바탕 위, 포커스 때 테두리(`accent`)는 칸이 놓이는 바탕 위 3:1 이상이다. `check_contrast.py`가 이 쌍을 검사한다. 값을 바꾸거나 테마를 더하면 같은 검사를 다시 돌린다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "고대비 모드(`forced-colors: active`)를 지원한다. 선택·켜짐 상태는 시스템 색 `SelectedItem` 윤곽으로, 포커스는 `Highlight`로 보인다. 바탕색에만 기댄 상태 표시가 사라지지 않게 한다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "손가락 화면(`pointer: coarse`)과 600px 미만 화면에서 기본 단추·입력 칸과 작은 컨트롤(`--sm` 단추·입력 칸·선택 상자, 분할 선택, 도구 줄·쪽 넘김 안 컨트롤)은 44px이다. 아이콘 단추와 `xs` 단추는 보이는 크기를 두고 누름 범위만 44×44px로 넓힌다. 남은 한계: 태그 지우기 단추(16px)와 슬라이더 손잡이(18px)는 이웃 요소와 겹쳐 누름 범위를 넓히지 않았다(각 부품 README)."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "움직임 줄이기(`prefers-reduced-motion: reduce`)에서는 투명도·색 변화만 남는다(「움직임」)."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "누르는 것은 실제 `button`·`a`·`input`으로 만든다. `div`에 클릭을 달아야 하면 `role`, `tabindex=\"0\"`, Enter·Space 처리를 함께 단다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "모든 입력 칸에는 보이는 `label`이 있다. 도움말과 오류는 `aria-describedby`로 칸에 잇는다. 화면 낭독기에만 읽힐 글자는 `ui-sr-only`로 단다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "대화상자·서랍·시트는 `<dialog>`를 `showModal()`로 열고 `aria-labelledby`(또는 `aria-label`)를 `<dialog>`에 단다. 뒤 문서 비활성, 포커스 가두기와 복귀, Esc는 브라우저가 한다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "토스트 영역은 `role=\"status\"`(오류는 `role=\"alert\"`)라 화면 낭독기가 읽는다."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "title": "상태 표시(조작 요소)",
+      "blocks": [
+       {
+        "t": "ul",
+        "items": [
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "hover는 바탕을 한 단계(`surface-hover`), 누름은 두 단계(`surface-pressed`) 바꾼다. 칠한 단추는 바탕 토큰마다 hover·누름 짝이 있다."
+           },
+           {
+            "t": "table",
+            "head": [
+             "단추",
+             "바탕",
+             "hover",
+             "누름",
+             "글자"
+            ],
+            "rows": [
+             [
+              "주(`--primary`)",
+              "`accent`",
+              "`accent-hover`",
+              "`accent-pressed`",
+              "`text-on-accent`"
+             ],
+             [
+              "키(`--key`)",
+              "`key-solid`",
+              "`key-solid-hover`",
+              "`key-solid-pressed`",
+              "`text-on-key`"
+             ],
+             [
+              "위험(`--danger`)",
+              "`danger`",
+              "`danger-hover`",
+              "`danger-pressed`",
+              "`text-on-danger`"
+             ]
+            ]
+           },
+           {
+            "t": "p",
+            "text": "카드는 바탕 대신 테두리(`border` → `border-strong`)로 알린다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**hover는 hover가 되는 기기에서만 그린다.** hover 바탕·테두리·밑줄은 `@media (hover: hover)` 안에 둔다. 손가락 화면은 누른 뒤에도 `:hover`가 남아, 감싸지 않으면 방금 누른 행이 계속 칠해져 보인다. 대신 손가락 화면에서도 누르는 동안(`:active`)의 모양은 보인다. 행·메뉴 항목·탭·날짜 칸은 누르는 동안 `surface-pressed`를 칠한다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**누름은 작게 줄어든다.** 단추(`ui-btn`)·토글 단추·분할 선택 칸·필터 칩은 `:active`에서 `scale: var(--scale-medium)`(0.97)이다. 꺼진 단추와 `aria-busy=\"true\"` 단추는 줄지 않는다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "키보드 포커스는 모든 요소가 같다: `focus-ring` 2px 실선, 오프셋 2px. `:focus-visible`에만 그리고, 지우지 않는다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "꺼짐은 `surface-sunken` 바탕과 `text-disabled` 글자다. 흐리게(opacity) 만들지 않는다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "오류는 `aria-invalid=\"true\"`로 걸고, 테두리 `danger`와 그 아래 `danger-text` 문장이 같이 간다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "불러오는 중은 자리 모양을 아는 곳이면 `Skeleton`, 단추 안이면 `ui-spinner`다. 진행률을 모르면 숫자를 지어내지 않는다."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "newTokens": [
+    {
+     "name": "bg-side",
+     "kind": "color",
+     "var": "bg-side",
+     "usage": "앱 틀 사이드 영역 바탕. 본문 `bg`와 선 없이 면으로 가른다. 밝은 테마는 흰 본문보다 어둡고(1.10:1), 어두운 테마는 본문보다 살짝 밝다(1.04:1). 그 위 글자는 `text`·`text-2`·`text-3`, 고른 항목은 `surface`에 `shadow-xs`.",
+     "release": "다음 판(미출시)",
+     "releaseId": "v-1",
+     "line": "토큰",
+     "components": [
+      "AppShell"
+     ],
+     "files": []
+    },
+    {
+     "name": "bg-side-hover",
+     "kind": "color",
+     "var": "bg-side-hover",
+     "usage": "`bg-side` 위 메뉴 항목에 포인터가 올라갔을 때의 바탕. `surface-hover`는 회색 사이드 위에서 거의 안 보여 따로 둔다. `bg-side`와 1.10:1 로 갈리고, `text-2`가 밝은 테마 8.97, 어두운 테마 11.04로 4.5:1 을 넘는다.",
+     "release": "다음 판(미출시)",
+     "releaseId": "v-1",
+     "line": "토큰",
+     "components": [
+      "AppShell"
+     ],
+     "files": []
+    },
+    {
+     "name": "shadow-xs",
+     "kind": "shadow",
+     "var": "shadow-xs",
+     "usage": "바탕 바로 위 한 단계. 회색 사이드(`bg-side`) 위의 선택된 항목처럼 면을 살짝만 띄울 때 `surface`와 함께 쓴다.",
+     "release": "다음 판(미출시)",
+     "releaseId": "v-1",
+     "line": "토큰",
+     "components": [
+      "AppShell"
+     ],
+     "files": []
+    },
+    {
+     "name": "key-solid-pressed",
+     "kind": "color",
+     "var": "key-solid-pressed",
+     "usage": "`key-solid` 바탕을 누르고 있는 동안. hover(`brand-600`)보다 한 단계 어둡다. 그 위 글자는 `text-on-key`.",
+     "release": "다음 판(미출시)",
+     "releaseId": "v-1",
+     "line": "토큰",
+     "components": [
+      "Button"
+     ],
+     "files": []
+    },
+    {
+     "name": "danger-hover",
+     "kind": "color",
+     "var": "danger-hover",
+     "usage": "위험 단추(`danger` 바탕)에 포인터가 올라갔을 때. `accent` 짝과 같이 밝은 테마는 한 단계 어둡게, 어두운 테마도 한 단계 어둡게 둔다. `text-on-danger`와 밝은 테마 6.34, 어두운 테마 5.79.",
+     "release": "다음 판(미출시)",
+     "releaseId": "v-1",
+     "line": "토큰",
+     "components": [
+      "Button"
+     ],
+     "files": []
+    },
+    {
+     "name": "danger-pressed",
+     "kind": "color",
+     "var": "danger-pressed",
+     "usage": "위험 단추를 누르고 있는 동안. `danger-hover`보다 한 단계 더 어둡다. `text-on-danger`와 밝은 테마 7.82, 어두운 테마 4.95.",
+     "release": "다음 판(미출시)",
+     "releaseId": "v-1",
+     "line": "토큰",
+     "components": [
+      "Button",
+      "ButtonGroup"
+     ],
+     "files": []
+    },
+    {
+     "name": "text-on-danger",
+     "kind": "color",
+     "var": "text-on-danger",
+     "usage": "`danger`·`danger-hover`·`danger-pressed` 바탕(위험 단추) 위의 글자와 아이콘. 4.5:1 이상.",
+     "release": "다음 판(미출시)",
+     "releaseId": "v-1",
+     "line": "토큰",
+     "components": [
+      "Button"
+     ],
+     "files": []
+    },
+    {
+     "name": "border-subtle",
+     "kind": "color",
+     "var": "border-subtle",
+     "usage": "묶음 안의 옅은 선: 표 행 사이·목록 구분선·차트 격자선·요약 칸 사이. 흰 바탕 위 1.16:1로 `border`(1.25:1)보다 한 단계 옅다. `bg-side`·`surface-raised` 위에서는 거의 보이지 않아(밝은 테마 `bg-side` 위 1.05:1) 그 위에서는 `border`를 쓴다. 장식 선이라 3:1 을 요구하지 않는다.",
+     "release": "다음 판(미출시)",
+     "releaseId": "v-1",
+     "line": "토큰(2판 개편)",
+     "components": [
+      "Table",
+      "Stat",
+      "List",
+      "TableOfContents",
+      "Card",
+      "Chart",
+      "DoDont"
+     ],
+     "files": []
+    },
+    {
+     "name": "check-fill",
+     "kind": "color",
+     "var": "check-fill",
+     "usage": "선택 표시의 바탕: 켜진 체크박스·라디오·스위치, 슬라이더 채움, 고른 선택 카드·썸네일 테두리. `accent`와 값이 같지만 프리셋이 바꾸지 않는다 — `consumer` 프리셋에서 주 단추가 체리가 되어도 선택 표시는 잉크로 남는다. `bg` 위 3:1 이상.",
+     "release": "다음 판(미출시)",
+     "releaseId": "v-1",
+     "line": "토큰(2판 개편)",
+     "components": [
+      "Checkbox",
+      "Radio",
+      "SelectableCard",
+      "Switch",
+      "Slider"
+     ],
+     "files": []
+    },
+    {
+     "name": "check-mark",
+     "kind": "color",
+     "var": "check-mark",
+     "usage": "`check-fill` 위의 체크 모양과 라디오 점. `text-on-accent`를 따르지 않아 프리셋이 바꿔도 `check-fill`과 짝이 맞는다. `check-fill` 위 3:1 이상.",
+     "release": "다음 판(미출시)",
+     "releaseId": "v-1",
+     "line": "토큰(2판 개편)",
+     "components": [
+      "Checkbox",
+      "Radio",
+      "SelectableCard",
+      "Switch"
+     ],
+     "files": []
+    },
+    {
+     "name": "photo-ring",
+     "kind": "shadow",
+     "var": "photo-ring",
+     "usage": "사진 안쪽 1px 고리. 밝은 사진이 흰 바탕에 녹지 않게 사진 틀(`.ui-aspect::after`) 위에 그린다. 떠 있는 정도를 나타내는 그림자가 아니다.",
+     "release": "다음 판(미출시)",
+     "releaseId": "v-1",
+     "line": "토큰(2판 개편)",
+     "components": [
+      "AspectRatio"
+     ],
+     "files": []
+    },
+    {
+     "name": "page-gutter",
+     "kind": "spacing",
+     "var": "page-gutter",
+     "usage": "화면 가장자리와 본문 사이 여백. 600px 미만에서 표·목록·통계 묶음이 화면 끝까지 붙을 때 행 안쪽 여백을 이 값으로 맞춰 행 글자가 쪽 제목과 같은 선에 선다. 기본값은 `space-16`이고 `:root`에서 내려 준다.",
+     "release": "다음 판(미출시)",
+     "releaseId": "v-1",
+     "line": "토큰(2판 개편)",
+     "components": [
+      "Table",
+      "ActionBar",
+      "Alert",
+      "AppShell",
+      "Container",
+      "List",
+      "SegmentedControl",
+      "Stat",
+      "TopNav"
+     ],
+     "files": []
+    },
+    {
+     "name": "section-title",
+     "kind": "type",
+     "var": "type-section-title",
+     "usage": "절 제목·차트 제목·알림 상자 제목. 599px 이하 화면에서는 17px / 24px 로 올려 좁은 폭 본문(16px)보다 작아지지 않는다.",
+     "release": "다음 판(미출시)",
+     "releaseId": "v-1",
+     "line": "토큰(2판 개편)",
+     "components": [
+      "Alert",
+      "Chart",
+      "Section"
+     ],
+     "files": []
+    },
+    {
+     "name": "stat",
+     "kind": "type",
+     "var": "type-stat",
+     "usage": "요약 타일 숫자. 타일 폭(컨테이너 쿼리)을 따라 20~28px 사이에서 바뀐다. 제목(700)보다 한 단계 가벼운 600이다.",
+     "release": "다음 판(미출시)",
+     "releaseId": "v-1",
+     "line": "토큰(2판 개편)",
+     "components": [
+      "Stat"
+     ],
+     "files": []
+    },
+    {
+     "name": "check-border",
+     "kind": "color",
+     "var": "check-border",
+     "usage": "체크박스·라디오·스위치 트랙·슬라이더 손잡이처럼 테두리가 곧 모양인 표식의 꺼진 윤곽. 입력 칸 틀과 달리 선이 없으면 표식이 보이지 않으므로 WCAG 1.4.11 에 맞춰 `bg`·`bg-side`·`surface`·`surface-raised`·`surface-sunken` 위 3:1 이상이다(밝은 테마 63%: `bg` 3.50, `bg-side` 3.17, `surface-sunken` 3.23. 어두운 테마 58%: `surface-raised` 3.30, `surface` 3.79, `bg` 4.53).",
+     "release": "다음 판(미출시)",
+     "releaseId": "v-1",
+     "line": "토큰",
+     "components": [
+      "Slider",
+      "Checkbox",
+      "Radio",
+      "RowList",
+      "SelectableCard",
+      "Switch"
+     ],
+     "files": []
+    }
+   ],
+   "icons": {
+    "weights": [
+     "bold",
+     "fill",
+     "regular"
+    ],
+    "items": [
+     {
+      "name": "archive",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "Icon",
+       "SelectableCard",
+       "SidebarNav"
+      ]
+     },
+     {
+      "name": "arrow-clockwise",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "Icon"
+      ]
+     },
+     {
+      "name": "arrow-counter-clockwise",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "Timer"
+      ]
+     },
+     {
+      "name": "arrow-down",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "Chart",
+       "Chat",
+       "ChatPanel",
+       "Composer",
+       "Icon",
+       "Stat",
+       "TemplateDashboard"
+      ]
+     },
+     {
+      "name": "arrow-left",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "ActionBar",
+       "AppShell",
+       "Drawer",
+       "Icon",
+       "TemplateDashboard",
+       "TemplateEmpty",
+       "TemplateListDetail",
+       "TemplateSettings"
+      ]
+     },
+     {
+      "name": "arrow-right",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "Icon",
+       "Menu"
+      ]
+     },
+     {
+      "name": "arrow-u-up-left",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "Toolbar"
+      ]
+     },
+     {
+      "name": "arrow-u-up-right",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "Toolbar"
+      ]
+     },
+     {
+      "name": "arrow-up",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "Chart",
+       "Chat",
+       "ChatPanel",
+       "Composer",
+       "Icon",
+       "Stat",
+       "TemplateDashboard"
+      ]
+     },
+     {
+      "name": "bell",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "AppShell",
+       "Badge",
+       "Icon",
+       "List",
+       "MobileNav",
+       "TemplateListDetail",
+       "TemplateSettings",
+       "ToggleButton",
+       "TopNav"
+      ]
+     },
+     {
+      "name": "calendar-blank",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "Icon"
+      ]
+     },
+     {
+      "name": "calendar-plus",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": []
+     },
+     {
+      "name": "calendar-x",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": []
+     },
+     {
+      "name": "caret-down",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "Accordion",
+       "ButtonGroup",
+       "CodeBlock",
+       "Combobox",
+       "DataTable",
+       "Example",
+       "FilterBar",
+       "Icon",
+       "Menu",
+       "MultiSelect",
+       "Select",
+       "TableOfContents",
+       "TemplateForm",
+       "TemplateSettings",
+       "TopNav"
+      ]
+     },
+     {
+      "name": "caret-left",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "Calendar",
+       "DataTable",
+       "DateInput",
+       "DateRangeInput",
+       "DateTimeInput",
+       "Icon",
+       "Pagination",
+       "TemplateListDetail",
+       "TimeInput"
+      ]
+     },
+     {
+      "name": "caret-right",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "Breadcrumb",
+       "Calendar",
+       "CommandPalette",
+       "ContextMenu",
+       "DataTable",
+       "DateInput",
+       "DateRangeInput",
+       "DateTimeInput",
+       "Icon",
+       "List",
+       "MobileNav",
+       "Pagination",
+       "SidebarNav",
+       "Table",
+       "TemplateForm",
+       "TemplateListDetail",
+       "TimeInput",
+       "TopNav",
+       "TreeList"
+      ]
+     },
+     {
+      "name": "caret-up",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "Icon"
+      ]
+     },
+     {
+      "name": "chart-bar",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "AppShell",
+       "TopNav"
+      ]
+     },
+     {
+      "name": "chat-circle",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "AppShell",
+       "List",
+       "MobileNav"
+      ]
+     },
+     {
+      "name": "check",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "Chat",
+       "ChatPanel",
+       "Cluster",
+       "CodeBlock",
+       "Combobox",
+       "Composer",
+       "CopyButton",
+       "DataTable",
+       "Example",
+       "FilterBar",
+       "FormLayout",
+       "Grid",
+       "Icon",
+       "List",
+       "Markdown",
+       "Menu",
+       "Mermaid",
+       "MetadataList",
+       "MultiSelect",
+       "Select",
+       "Stack",
+       "TagInput",
+       "TemplateDashboard",
+       "TemplateForm",
+       "TemplateSettings",
+       "Toolbar"
+      ]
+     },
+     {
+      "name": "check-circle",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "Alert",
+       "Banner",
+       "DoDont",
+       "Icon"
+      ]
+     },
+     {
+      "name": "check-square",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "AppShell",
+       "Icon",
+       "SidebarNav",
+       "TemplateDashboard",
+       "TemplateListDetail"
+      ]
+     },
+     {
+      "name": "clock",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "Icon",
+       "TemplateDashboard"
+      ]
+     },
+     {
+      "name": "columns",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "DataTable",
+       "Icon"
+      ]
+     },
+     {
+      "name": "copy",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "Chat",
+       "ChatPanel",
+       "CodeBlock",
+       "Composer",
+       "ContextMenu",
+       "CopyButton",
+       "Example",
+       "Icon",
+       "Markdown",
+       "Menu",
+       "Mermaid",
+       "MetadataList",
+       "TemplateDashboard"
+      ]
+     },
+     {
+      "name": "corners-in",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": []
+     },
+     {
+      "name": "dots-three",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "Breadcrumb",
+       "Icon",
+       "Menu",
+       "Toolbar"
+      ]
+     },
+     {
+      "name": "dots-three-vertical",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "DataTable",
+       "Icon",
+       "Table"
+      ]
+     },
+     {
+      "name": "download-simple",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "Icon"
+      ]
+     },
+     {
+      "name": "export",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "BottomSheet",
+       "ContextMenu",
+       "DataTable",
+       "FilterBar"
+      ]
+     },
+     {
+      "name": "eye",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "Icon",
+       "SegmentedControl",
+       "TemplateAuth"
+      ]
+     },
+     {
+      "name": "eye-slash",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "Icon"
+      ]
+     },
+     {
+      "name": "file",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "Icon",
+       "TreeList"
+      ]
+     },
+     {
+      "name": "file-text",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "ContextMenu"
+      ]
+     },
+     {
+      "name": "folder",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "AppShell",
+       "Icon",
+       "SidebarNav",
+       "TemplateEmpty",
+       "TemplateListDetail",
+       "TopNav",
+       "TreeList"
+      ]
+     },
+     {
+      "name": "folder-open",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "ContextMenu",
+       "TreeList"
+      ]
+     },
+     {
+      "name": "funnel",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "FilterBar",
+       "Icon",
+       "Popover"
+      ]
+     },
+     {
+      "name": "gear",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "AppShell",
+       "Icon",
+       "SidebarNav",
+       "TemplateEmpty",
+       "TemplateListDetail",
+       "TopNav"
+      ]
+     },
+     {
+      "name": "globe-hemisphere-east",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "DateTimeInput"
+      ]
+     },
+     {
+      "name": "globe-simple",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": []
+     },
+     {
+      "name": "heart",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "Icon",
+       "ToggleButton"
+      ]
+     },
+     {
+      "name": "house",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "AppShell",
+       "Icon",
+       "MobileNav",
+       "SelectableCard",
+       "SidebarNav",
+       "TemplateEmpty",
+       "TemplateListDetail"
+      ]
+     },
+     {
+      "name": "image",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "AspectRatio",
+       "Card",
+       "Icon",
+       "Toolbar"
+      ]
+     },
+     {
+      "name": "info",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "Alert",
+       "Banner",
+       "Icon"
+      ]
+     },
+     {
+      "name": "link-simple",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "Icon",
+       "Toolbar"
+      ]
+     },
+     {
+      "name": "list",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "AppShell",
+       "Icon",
+       "MobileNav",
+       "TemplateEmpty",
+       "TemplateListDetail",
+       "TemplateSettings",
+       "TopNav"
+      ]
+     },
+     {
+      "name": "list-bullets",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "SegmentedControl"
+      ]
+     },
+     {
+      "name": "lock-simple",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "Icon",
+       "SegmentedControl"
+      ]
+     },
+     {
+      "name": "magnifying-glass",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "AppShell",
+       "Button",
+       "CommandPalette",
+       "DataTable",
+       "EmptyState",
+       "FilterBar",
+       "Icon",
+       "MobileNav",
+       "Table",
+       "TemplateDashboard",
+       "TemplateListDetail",
+       "TextField",
+       "Tooltip",
+       "TopNav"
+      ]
+     },
+     {
+      "name": "magnifying-glass-minus",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": []
+     },
+     {
+      "name": "magnifying-glass-plus",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": []
+     },
+     {
+      "name": "map-pin",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": []
+     },
+     {
+      "name": "minus",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": []
+     },
+     {
+      "name": "moon",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": []
+     },
+     {
+      "name": "palette",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": []
+     },
+     {
+      "name": "paperclip",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "Chat",
+       "Composer",
+       "Icon"
+      ]
+     },
+     {
+      "name": "pause",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "Timer"
+      ]
+     },
+     {
+      "name": "pencil-simple",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "ContextMenu",
+       "Icon",
+       "Menu"
+      ]
+     },
+     {
+      "name": "play",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "Timer"
+      ]
+     },
+     {
+      "name": "plus",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "Button",
+       "Combobox",
+       "EmptyState",
+       "FilterBar",
+       "Icon",
+       "MultiSelect",
+       "TagInput",
+       "TemplateEmpty",
+       "TemplateListDetail",
+       "Tooltip"
+      ]
+     },
+     {
+      "name": "question",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "Icon",
+       "Tooltip"
+      ]
+     },
+     {
+      "name": "quotes",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "Blockquote"
+      ]
+     },
+     {
+      "name": "receipt",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": []
+     },
+     {
+      "name": "shield-check",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "TemplateSettings"
+      ]
+     },
+     {
+      "name": "shopping-bag",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "Badge"
+      ]
+     },
+     {
+      "name": "shopping-cart",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": []
+     },
+     {
+      "name": "sidebar-simple",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "Icon"
+      ]
+     },
+     {
+      "name": "sign-out",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "Icon",
+       "TopNav"
+      ]
+     },
+     {
+      "name": "sort-ascending",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "Icon"
+      ]
+     },
+     {
+      "name": "sparkle",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "Banner",
+       "Chat",
+       "ChatPanel",
+       "TemplateDashboard"
+      ]
+     },
+     {
+      "name": "squares-four",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "SegmentedControl",
+       "TemplateDashboard"
+      ]
+     },
+     {
+      "name": "star",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "Icon",
+       "ToggleButton"
+      ]
+     },
+     {
+      "name": "storefront",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": []
+     },
+     {
+      "name": "sun",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": []
+     },
+     {
+      "name": "text-align-center",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "SegmentedControl",
+       "ToggleGroup",
+       "Toolbar"
+      ]
+     },
+     {
+      "name": "text-align-left",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "SegmentedControl",
+       "ToggleGroup",
+       "Toolbar"
+      ]
+     },
+     {
+      "name": "text-align-right",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "SegmentedControl",
+       "ToggleGroup",
+       "Toolbar"
+      ]
+     },
+     {
+      "name": "text-b",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "ToggleButton",
+       "ToggleGroup",
+       "Toolbar"
+      ]
+     },
+     {
+      "name": "text-italic",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "ToggleButton",
+       "Toolbar"
+      ]
+     },
+     {
+      "name": "text-underline",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "ToggleButton",
+       "Toolbar"
+      ]
+     },
+     {
+      "name": "timer",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": []
+     },
+     {
+      "name": "trash",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "ActionBar",
+       "AppShell",
+       "Button",
+       "Chat",
+       "ChatPanel",
+       "Cluster",
+       "CodeBlock",
+       "Combobox",
+       "CommandPalette",
+       "Composer",
+       "ContextMenu",
+       "CopyButton",
+       "DataTable",
+       "Drawer",
+       "Example",
+       "FilterBar",
+       "FormLayout",
+       "Grid",
+       "Icon",
+       "InlineConfirm",
+       "Markdown",
+       "Menu",
+       "Mermaid",
+       "MetadataList",
+       "MultiSelect",
+       "NumberInput",
+       "OtpInput",
+       "Select",
+       "Stack",
+       "TableOfContents",
+       "TagInput",
+       "TemplateAuth",
+       "TemplateDashboard",
+       "TemplateEmpty",
+       "TemplateForm",
+       "TemplateListDetail",
+       "TemplateSettings",
+       "ToggleGroup",
+       "Toolbar",
+       "TreeList"
+      ]
+     },
+     {
+      "name": "tray",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "DataTable",
+       "EmptyState",
+       "Icon",
+       "TemplateEmpty",
+       "TemplateListDetail"
+      ]
+     },
+     {
+      "name": "truck",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": []
+     },
+     {
+      "name": "upload-simple",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "FileUpload",
+       "Icon"
+      ]
+     },
+     {
+      "name": "user",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "Icon",
+       "MobileNav",
+       "TemplateSettings",
+       "TopNav"
+      ]
+     },
+     {
+      "name": "users",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "AppShell",
+       "Icon",
+       "SegmentedControl",
+       "SidebarNav",
+       "TemplateEmpty",
+       "TemplateListDetail",
+       "TopNav"
+      ]
+     },
+     {
+      "name": "wallet",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": []
+     },
+     {
+      "name": "warning",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "Alert",
+       "Banner",
+       "Icon",
+       "TemplateDashboard"
+      ]
+     },
+     {
+      "name": "warning-circle",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "Alert",
+       "Chat",
+       "ChatPanel",
+       "Combobox",
+       "Composer",
+       "EmptyState",
+       "FormLayout",
+       "Icon",
+       "InlineConfirm",
+       "Markdown",
+       "Mermaid",
+       "MultiSelect",
+       "NumberInput",
+       "OtpInput",
+       "Select",
+       "TagInput",
+       "TemplateAuth",
+       "TemplateDashboard",
+       "TemplateForm",
+       "TemplateListDetail",
+       "TemplateSettings",
+       "TextField"
+      ]
+     },
+     {
+      "name": "wifi-slash",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "Banner"
+      ]
+     },
+     {
+      "name": "x",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "AppShell",
+       "Banner",
+       "BottomSheet",
+       "ChatPanel",
+       "Cluster",
+       "Combobox",
+       "DataTable",
+       "Dialog",
+       "Drawer",
+       "FileUpload",
+       "FilterBar",
+       "FormLayout",
+       "Grid",
+       "Icon",
+       "MobileNav",
+       "MultiSelect",
+       "Select",
+       "Stack",
+       "Tag",
+       "TagInput",
+       "TemplateDashboard",
+       "TemplateEmpty",
+       "TemplateForm",
+       "TemplateListDetail",
+       "TemplateSettings",
+       "TopNav"
+      ]
+     },
+     {
+      "name": "x-circle",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": [
+       "DoDont",
+       "Icon"
+      ]
+     }
+    ]
+   },
+   "contrast": {
+    "presets": [
+     {
+      "id": "",
+      "name": "기본",
+      "usage": "",
+      "pairs": [
+       {
+        "fg": "text",
+        "on": "bg",
+        "need": 4.5,
+        "light": 17.31,
+        "dark": 18.64
+       },
+       {
+        "fg": "text",
+        "on": "bg-subtle",
+        "need": 4.5,
+        "light": 16.63,
+        "dark": 16.63
+       },
+       {
+        "fg": "text",
+        "on": "bg-side",
+        "need": 4.5,
+        "light": 15.69,
+        "dark": 17.9
+       },
+       {
+        "fg": "text",
+        "on": "bg-side-hover",
+        "need": 4.5,
+        "light": 14.3,
+        "dark": 16.22
+       },
+       {
+        "fg": "text",
+        "on": "surface",
+        "need": 4.5,
+        "light": 17.31,
+        "dark": 15.59
+       },
+       {
+        "fg": "text",
+        "on": "surface-raised",
+        "need": 4.5,
+        "light": 17.31,
+        "dark": 13.56
+       },
+       {
+        "fg": "text",
+        "on": "surface-sunken",
+        "need": 4.5,
+        "light": 15.97,
+        "dark": 16.63
+       },
+       {
+        "fg": "text",
+        "on": "surface-hover",
+        "need": 4.5,
+        "light": 15.97,
+        "dark": 11.73
+       },
+       {
+        "fg": "text-2",
+        "on": "bg",
+        "need": 4.5,
+        "light": 10.86,
+        "dark": 12.68
+       },
+       {
+        "fg": "text-2",
+        "on": "bg-subtle",
+        "need": 4.5,
+        "light": 10.43,
+        "dark": 11.31
+       },
+       {
+        "fg": "text-2",
+        "on": "bg-side",
+        "need": 4.5,
+        "light": 9.84,
+        "dark": 12.18
+       },
+       {
+        "fg": "text-2",
+        "on": "bg-side-hover",
+        "need": 4.5,
+        "light": 8.97,
+        "dark": 11.04
+       },
+       {
+        "fg": "text-2",
+        "on": "surface",
+        "need": 4.5,
+        "light": 10.86,
+        "dark": 10.6
+       },
+       {
+        "fg": "text-2",
+        "on": "surface-raised",
+        "need": 4.5,
+        "light": 10.86,
+        "dark": 9.22
+       },
+       {
+        "fg": "text-2",
+        "on": "surface-sunken",
+        "need": 4.5,
+        "light": 10.02,
+        "dark": 11.31
+       },
+       {
+        "fg": "text-2",
+        "on": "surface-hover",
+        "need": 4.5,
+        "light": 10.02,
+        "dark": 7.98
+       },
+       {
+        "fg": "text-3",
+        "on": "bg",
+        "need": 4.5,
+        "light": 5.75,
+        "dark": 7.83
+       },
+       {
+        "fg": "text-3",
+        "on": "bg-subtle",
+        "need": 4.5,
+        "light": 5.52,
+        "dark": 6.98
+       },
+       {
+        "fg": "text-3",
+        "on": "bg-side",
+        "need": 4.5,
+        "light": 5.21,
+        "dark": 7.52
+       },
+       {
+        "fg": "text-3",
+        "on": "bg-side-hover",
+        "need": 4.5,
+        "light": 4.75,
+        "dark": 6.81
+       },
+       {
+        "fg": "text-3",
+        "on": "surface",
+        "need": 4.5,
+        "light": 5.75,
+        "dark": 6.55
+       },
+       {
+        "fg": "text-3",
+        "on": "surface-raised",
+        "need": 4.5,
+        "light": 5.75,
+        "dark": 5.69
+       },
+       {
+        "fg": "text-3",
+        "on": "surface-sunken",
+        "need": 4.5,
+        "light": 5.3,
+        "dark": 6.98
+       },
+       {
+        "fg": "text-3",
+        "on": "surface-hover",
+        "need": 4.5,
+        "light": 5.3,
+        "dark": 4.93
+       },
+       {
+        "fg": "text",
+        "on": "accent-soft",
+        "need": 4.5,
+        "light": 15.97,
+        "dark": 13.56
+       },
+       {
+        "fg": "accent-text",
+        "on": "bg",
+        "need": 4.5,
+        "light": 17.31,
+        "dark": 18.64
+       },
+       {
+        "fg": "accent-text",
+        "on": "surface",
+        "need": 4.5,
+        "light": 17.31,
+        "dark": 15.59
+       },
+       {
+        "fg": "accent-text",
+        "on": "surface-raised",
+        "need": 4.5,
+        "light": 17.31,
+        "dark": 13.56
+       },
+       {
+        "fg": "accent-text",
+        "on": "accent-soft",
+        "need": 4.5,
+        "light": 15.97,
+        "dark": 13.56
+       },
+       {
+        "fg": "text-on-accent",
+        "on": "accent",
+        "need": 4.5,
+        "light": 17.31,
+        "dark": 18.64
+       },
+       {
+        "fg": "text-on-accent",
+        "on": "accent-hover",
+        "need": 4.5,
+        "light": 14.11,
+        "dark": 15.56
+       },
+       {
+        "fg": "text-on-accent",
+        "on": "accent-pressed",
+        "need": 4.5,
+        "light": 8.46,
+        "dark": 12.68
+       },
+       {
+        "fg": "text-on-danger",
+        "on": "danger",
+        "need": 4.5,
+        "light": 5.14,
+        "dark": 6.77
+       },
+       {
+        "fg": "text-on-danger",
+        "on": "danger-hover",
+        "need": 4.5,
+        "light": 6.34,
+        "dark": 5.79
+       },
+       {
+        "fg": "text-on-danger",
+        "on": "danger-pressed",
+        "need": 4.5,
+        "light": 7.82,
+        "dark": 4.95
+       },
+       {
+        "fg": "tooltip-text",
+        "on": "tooltip-bg",
+        "need": 4.5,
+        "light": 18.64,
+        "dark": 18.64
+       },
+       {
+        "fg": "accent-text",
+        "on": "accent-soft",
+        "need": 4.5,
+        "light": 15.97,
+        "dark": 13.56
+       },
+       {
+        "fg": "text-2",
+        "on": "surface-sunken",
+        "need": 4.5,
+        "light": 10.02,
+        "dark": 11.31
+       },
+       {
+        "fg": "text-on-key",
+        "on": "key-solid",
+        "need": 4.5,
+        "light": 4.61,
+        "dark": 4.61
+       },
+       {
+        "fg": "text-on-key",
+        "on": "key-solid-hover",
+        "need": 4.5,
+        "light": 6.4,
+        "dark": 6.4
+       },
+       {
+        "fg": "text-on-key",
+        "on": "key-solid-pressed",
+        "need": 4.5,
+        "light": 8.52,
+        "dark": 8.52
+       },
+       {
+        "fg": "key-text",
+        "on": "bg",
+        "need": 4.5,
+        "light": 6.4,
+        "dark": 8.8
+       },
+       {
+        "fg": "key-text",
+        "on": "surface",
+        "need": 4.5,
+        "light": 6.4,
+        "dark": 7.36
+       },
+       {
+        "fg": "key",
+        "on": "bg",
+        "need": 3,
+        "light": 3.73,
+        "dark": 5.2
+       },
+       {
+        "fg": "key",
+        "on": "surface",
+        "need": 3,
+        "light": 3.73,
+        "dark": 4.35
+       },
+       {
+        "fg": "key",
+        "on": "surface-raised",
+        "need": 3,
+        "light": 3.73,
+        "dark": 3.78
+       },
+       {
+        "fg": "key",
+        "on": "surface-sunken",
+        "need": 3,
+        "light": 3.44,
+        "dark": 4.64
+       },
+       {
+        "fg": "key",
+        "on": "accent-soft",
+        "need": 3,
+        "light": 3.44,
+        "dark": 3.78
+       },
+       {
+        "fg": "focus-ring",
+        "on": "bg",
+        "need": 3,
+        "light": 17.31,
+        "dark": 18.64
+       },
+       {
+        "fg": "accent",
+        "on": "bg",
+        "need": 3,
+        "light": 17.31,
+        "dark": 18.64
+       },
+       {
+        "fg": "focus-ring",
+        "on": "bg-subtle",
+        "need": 3,
+        "light": 16.63,
+        "dark": 16.63
+       },
+       {
+        "fg": "accent",
+        "on": "bg-subtle",
+        "need": 3,
+        "light": 16.63,
+        "dark": 16.63
+       },
+       {
+        "fg": "focus-ring",
+        "on": "bg-side",
+        "need": 3,
+        "light": 15.69,
+        "dark": 17.9
+       },
+       {
+        "fg": "accent",
+        "on": "bg-side",
+        "need": 3,
+        "light": 15.69,
+        "dark": 17.9
+       },
+       {
+        "fg": "focus-ring",
+        "on": "bg-side-hover",
+        "need": 3,
+        "light": 14.3,
+        "dark": 16.22
+       },
+       {
+        "fg": "focus-ring",
+        "on": "surface",
+        "need": 3,
+        "light": 17.31,
+        "dark": 15.59
+       },
+       {
+        "fg": "accent",
+        "on": "surface",
+        "need": 3,
+        "light": 17.31,
+        "dark": 15.59
+       },
+       {
+        "fg": "focus-ring",
+        "on": "surface-raised",
+        "need": 3,
+        "light": 17.31,
+        "dark": 13.56
+       },
+       {
+        "fg": "accent",
+        "on": "surface-raised",
+        "need": 3,
+        "light": 17.31,
+        "dark": 13.56
+       },
+       {
+        "fg": "focus-ring",
+        "on": "surface-sunken",
+        "need": 3,
+        "light": 15.97,
+        "dark": 16.63
+       },
+       {
+        "fg": "accent",
+        "on": "surface-sunken",
+        "need": 3,
+        "light": 15.97,
+        "dark": 16.63
+       },
+       {
+        "fg": "focus-ring",
+        "on": "surface-hover",
+        "need": 3,
+        "light": 15.97,
+        "dark": 11.73
+       },
+       {
+        "fg": "check-border",
+        "on": "bg",
+        "need": 3,
+        "light": 3.5,
+        "dark": 4.53
+       },
+       {
+        "fg": "check-border",
+        "on": "surface",
+        "need": 3,
+        "light": 3.5,
+        "dark": 3.79
+       },
+       {
+        "fg": "check-border",
+        "on": "surface-raised",
+        "need": 3,
+        "light": 3.5,
+        "dark": 3.3
+       },
+       {
+        "fg": "check-border",
+        "on": "surface-sunken",
+        "need": 3,
+        "light": 3.23,
+        "dark": 4.04
+       },
+       {
+        "fg": "check-border",
+        "on": "bg-side",
+        "need": 3,
+        "light": 3.17,
+        "dark": 4.35
+       },
+       {
+        "fg": "check-mark",
+        "on": "check-fill",
+        "need": 3,
+        "light": 17.31,
+        "dark": 18.64
+       },
+       {
+        "fg": "check-fill",
+        "on": "bg",
+        "need": 3,
+        "light": 17.31,
+        "dark": 18.64
+       },
+       {
+        "fg": "success-text",
+        "on": "success-soft",
+        "need": 4.5,
+        "light": 6.27,
+        "dark": 9.48
+       },
+       {
+        "fg": "success-text",
+        "on": "surface",
+        "need": 4.5,
+        "light": 6.95,
+        "dark": 10.74
+       },
+       {
+        "fg": "success-text",
+        "on": "bg",
+        "need": 4.5,
+        "light": 6.95,
+        "dark": 12.85
+       },
+       {
+        "fg": "success",
+        "on": "surface",
+        "need": 3,
+        "light": 4.12,
+        "dark": 7.51
+       },
+       {
+        "fg": "success-fill",
+        "on": "surface",
+        "need": 3,
+        "light": 3.24,
+        "dark": 5.44
+       },
+       {
+        "fg": "success-fill",
+        "on": "bg",
+        "need": 3,
+        "light": 3.24,
+        "dark": 6.51
+       },
+       {
+        "fg": "warning-text",
+        "on": "warning-soft",
+        "need": 4.5,
+        "light": 5.6,
+        "dark": 9.52
+       },
+       {
+        "fg": "warning-text",
+        "on": "surface",
+        "need": 4.5,
+        "light": 6.27,
+        "dark": 10.84
+       },
+       {
+        "fg": "warning-text",
+        "on": "bg",
+        "need": 4.5,
+        "light": 6.27,
+        "dark": 12.97
+       },
+       {
+        "fg": "warning",
+        "on": "surface",
+        "need": 3,
+        "light": 3.0,
+        "dark": 8.48
+       },
+       {
+        "fg": "warning-fill",
+        "on": "surface",
+        "need": 3,
+        "light": 3.2,
+        "dark": 6.91
+       },
+       {
+        "fg": "warning-fill",
+        "on": "bg",
+        "need": 3,
+        "light": 3.2,
+        "dark": 8.26
+       },
+       {
+        "fg": "danger-text",
+        "on": "danger-soft",
+        "need": 4.5,
+        "light": 5.8,
+        "dark": 8.69
+       },
+       {
+        "fg": "danger-text",
+        "on": "surface",
+        "need": 4.5,
+        "light": 6.6,
+        "dark": 9.42
+       },
+       {
+        "fg": "danger-text",
+        "on": "bg",
+        "need": 4.5,
+        "light": 6.6,
+        "dark": 11.27
+       },
+       {
+        "fg": "danger",
+        "on": "surface",
+        "need": 3,
+        "light": 5.14,
+        "dark": 5.66
+       },
+       {
+        "fg": "danger-fill",
+        "on": "surface",
+        "need": 3,
+        "light": 4.03,
+        "dark": 4.56
+       },
+       {
+        "fg": "danger-fill",
+        "on": "bg",
+        "need": 3,
+        "light": 4.03,
+        "dark": 5.46
+       },
+       {
+        "fg": "info-text",
+        "on": "info-soft",
+        "need": 4.5,
+        "light": 6.19,
+        "dark": 9.21
+       },
+       {
+        "fg": "info-text",
+        "on": "surface",
+        "need": 4.5,
+        "light": 6.99,
+        "dark": 10.15
+       },
+       {
+        "fg": "info-text",
+        "on": "bg",
+        "need": 4.5,
+        "light": 6.99,
+        "dark": 12.14
+       },
+       {
+        "fg": "info",
+        "on": "surface",
+        "need": 3,
+        "light": 4.69,
+        "dark": 6.4
+       },
+       {
+        "fg": "info-fill",
+        "on": "surface",
+        "need": 3,
+        "light": 3.35,
+        "dark": 5.24
+       },
+       {
+        "fg": "info-fill",
+        "on": "bg",
+        "need": 3,
+        "light": 3.35,
+        "dark": 6.27
+       },
+       {
+        "fg": "code-text",
+        "on": "code-bg",
+        "need": 4.5,
+        "light": 15.97,
+        "dark": 16.63
+       },
+       {
+        "fg": "code-text",
+        "on": "code-line-highlight",
+        "need": 4.5,
+        "light": 14.92,
+        "dark": 13.12
+       },
+       {
+        "fg": "code-text",
+        "on": "code-added-bg",
+        "need": 4.5,
+        "light": 15.17,
+        "dark": 12.83
+       },
+       {
+        "fg": "code-text",
+        "on": "code-removed-bg",
+        "need": 4.5,
+        "light": 14.71,
+        "dark": 13.42
+       },
+       {
+        "fg": "code-comment",
+        "on": "code-bg",
+        "need": 4.5,
+        "light": 5.53,
+        "dark": 6.48
+       },
+       {
+        "fg": "code-comment",
+        "on": "code-line-highlight",
+        "need": 4.5,
+        "light": 5.17,
+        "dark": 5.12
+       },
+       {
+        "fg": "code-comment",
+        "on": "code-added-bg",
+        "need": 4.5,
+        "light": 5.26,
+        "dark": 5.0
+       },
+       {
+        "fg": "code-comment",
+        "on": "code-removed-bg",
+        "need": 4.5,
+        "light": 5.1,
+        "dark": 5.23
+       },
+       {
+        "fg": "code-keyword",
+        "on": "code-bg",
+        "need": 4.5,
+        "light": 6.55,
+        "dark": 8.33
+       },
+       {
+        "fg": "code-keyword",
+        "on": "code-line-highlight",
+        "need": 4.5,
+        "light": 6.12,
+        "dark": 6.57
+       },
+       {
+        "fg": "code-keyword",
+        "on": "code-added-bg",
+        "need": 4.5,
+        "light": 6.22,
+        "dark": 6.43
+       },
+       {
+        "fg": "code-keyword",
+        "on": "code-removed-bg",
+        "need": 4.5,
+        "light": 6.03,
+        "dark": 6.72
+       },
+       {
+        "fg": "code-string",
+        "on": "code-bg",
+        "need": 4.5,
+        "light": 6.01,
+        "dark": 9.7
+       },
+       {
+        "fg": "code-string",
+        "on": "code-line-highlight",
+        "need": 4.5,
+        "light": 5.61,
+        "dark": 7.65
+       },
+       {
+        "fg": "code-string",
+        "on": "code-added-bg",
+        "need": 4.5,
+        "light": 5.71,
+        "dark": 7.48
+       },
+       {
+        "fg": "code-string",
+        "on": "code-removed-bg",
+        "need": 4.5,
+        "light": 5.53,
+        "dark": 7.83
+       },
+       {
+        "fg": "code-number",
+        "on": "code-bg",
+        "need": 4.5,
+        "light": 5.82,
+        "dark": 9.04
+       },
+       {
+        "fg": "code-number",
+        "on": "code-line-highlight",
+        "need": 4.5,
+        "light": 5.44,
+        "dark": 7.14
+       },
+       {
+        "fg": "code-number",
+        "on": "code-added-bg",
+        "need": 4.5,
+        "light": 5.53,
+        "dark": 6.98
+       },
+       {
+        "fg": "code-number",
+        "on": "code-removed-bg",
+        "need": 4.5,
+        "light": 5.36,
+        "dark": 7.3
+       },
+       {
+        "fg": "code-function",
+        "on": "code-bg",
+        "need": 4.5,
+        "light": 6.38,
+        "dark": 8.7
+       },
+       {
+        "fg": "code-function",
+        "on": "code-line-highlight",
+        "need": 4.5,
+        "light": 5.96,
+        "dark": 6.87
+       },
+       {
+        "fg": "code-function",
+        "on": "code-added-bg",
+        "need": 4.5,
+        "light": 6.06,
+        "dark": 6.71
+       },
+       {
+        "fg": "code-function",
+        "on": "code-removed-bg",
+        "need": 4.5,
+        "light": 5.87,
+        "dark": 7.02
+       },
+       {
+        "fg": "code-type",
+        "on": "code-bg",
+        "need": 4.5,
+        "light": 6.06,
+        "dark": 9.6
+       },
+       {
+        "fg": "code-type",
+        "on": "code-line-highlight",
+        "need": 4.5,
+        "light": 5.67,
+        "dark": 7.58
+       },
+       {
+        "fg": "code-type",
+        "on": "code-added-bg",
+        "need": 4.5,
+        "light": 5.76,
+        "dark": 7.41
+       },
+       {
+        "fg": "code-type",
+        "on": "code-removed-bg",
+        "need": 4.5,
+        "light": 5.58,
+        "dark": 7.75
+       }
+      ]
+     },
+     {
+      "id": "consumer",
+      "name": "소비자 화면",
+      "usage": "상점·가입처럼 손님이 보는 화면. 주 단추를 검정 대신 키 컬러 면(`key-solid`)으로 칠한다. `accent-soft`·`accent-text`·`focus-ring`은 회색·잉크 그대로 둔다.",
+      "pairs": [
+       {
+        "fg": "text",
+        "on": "bg",
+        "need": 4.5,
+        "light": 17.31,
+        "dark": 18.64
+       },
+       {
+        "fg": "text",
+        "on": "bg-subtle",
+        "need": 4.5,
+        "light": 16.63,
+        "dark": 16.63
+       },
+       {
+        "fg": "text",
+        "on": "bg-side",
+        "need": 4.5,
+        "light": 15.69,
+        "dark": 17.9
+       },
+       {
+        "fg": "text",
+        "on": "bg-side-hover",
+        "need": 4.5,
+        "light": 14.3,
+        "dark": 16.22
+       },
+       {
+        "fg": "text",
+        "on": "surface",
+        "need": 4.5,
+        "light": 17.31,
+        "dark": 15.59
+       },
+       {
+        "fg": "text",
+        "on": "surface-raised",
+        "need": 4.5,
+        "light": 17.31,
+        "dark": 13.56
+       },
+       {
+        "fg": "text",
+        "on": "surface-sunken",
+        "need": 4.5,
+        "light": 15.97,
+        "dark": 16.63
+       },
+       {
+        "fg": "text",
+        "on": "surface-hover",
+        "need": 4.5,
+        "light": 15.97,
+        "dark": 11.73
+       },
+       {
+        "fg": "text-2",
+        "on": "bg",
+        "need": 4.5,
+        "light": 10.86,
+        "dark": 12.68
+       },
+       {
+        "fg": "text-2",
+        "on": "bg-subtle",
+        "need": 4.5,
+        "light": 10.43,
+        "dark": 11.31
+       },
+       {
+        "fg": "text-2",
+        "on": "bg-side",
+        "need": 4.5,
+        "light": 9.84,
+        "dark": 12.18
+       },
+       {
+        "fg": "text-2",
+        "on": "bg-side-hover",
+        "need": 4.5,
+        "light": 8.97,
+        "dark": 11.04
+       },
+       {
+        "fg": "text-2",
+        "on": "surface",
+        "need": 4.5,
+        "light": 10.86,
+        "dark": 10.6
+       },
+       {
+        "fg": "text-2",
+        "on": "surface-raised",
+        "need": 4.5,
+        "light": 10.86,
+        "dark": 9.22
+       },
+       {
+        "fg": "text-2",
+        "on": "surface-sunken",
+        "need": 4.5,
+        "light": 10.02,
+        "dark": 11.31
+       },
+       {
+        "fg": "text-2",
+        "on": "surface-hover",
+        "need": 4.5,
+        "light": 10.02,
+        "dark": 7.98
+       },
+       {
+        "fg": "text-3",
+        "on": "bg",
+        "need": 4.5,
+        "light": 5.75,
+        "dark": 7.83
+       },
+       {
+        "fg": "text-3",
+        "on": "bg-subtle",
+        "need": 4.5,
+        "light": 5.52,
+        "dark": 6.98
+       },
+       {
+        "fg": "text-3",
+        "on": "bg-side",
+        "need": 4.5,
+        "light": 5.21,
+        "dark": 7.52
+       },
+       {
+        "fg": "text-3",
+        "on": "bg-side-hover",
+        "need": 4.5,
+        "light": 4.75,
+        "dark": 6.81
+       },
+       {
+        "fg": "text-3",
+        "on": "surface",
+        "need": 4.5,
+        "light": 5.75,
+        "dark": 6.55
+       },
+       {
+        "fg": "text-3",
+        "on": "surface-raised",
+        "need": 4.5,
+        "light": 5.75,
+        "dark": 5.69
+       },
+       {
+        "fg": "text-3",
+        "on": "surface-sunken",
+        "need": 4.5,
+        "light": 5.3,
+        "dark": 6.98
+       },
+       {
+        "fg": "text-3",
+        "on": "surface-hover",
+        "need": 4.5,
+        "light": 5.3,
+        "dark": 4.93
+       },
+       {
+        "fg": "text",
+        "on": "accent-soft",
+        "need": 4.5,
+        "light": 15.97,
+        "dark": 13.56
+       },
+       {
+        "fg": "accent-text",
+        "on": "bg",
+        "need": 4.5,
+        "light": 17.31,
+        "dark": 18.64
+       },
+       {
+        "fg": "accent-text",
+        "on": "surface",
+        "need": 4.5,
+        "light": 17.31,
+        "dark": 15.59
+       },
+       {
+        "fg": "accent-text",
+        "on": "surface-raised",
+        "need": 4.5,
+        "light": 17.31,
+        "dark": 13.56
+       },
+       {
+        "fg": "accent-text",
+        "on": "accent-soft",
+        "need": 4.5,
+        "light": 15.97,
+        "dark": 13.56
+       },
+       {
+        "fg": "text-on-accent",
+        "on": "accent",
+        "need": 4.5,
+        "light": 4.61,
+        "dark": 4.61,
+        "changed": true
+       },
+       {
+        "fg": "text-on-accent",
+        "on": "accent-hover",
+        "need": 4.5,
+        "light": 6.4,
+        "dark": 6.4,
+        "changed": true
+       },
+       {
+        "fg": "text-on-accent",
+        "on": "accent-pressed",
+        "need": 4.5,
+        "light": 8.52,
+        "dark": 8.52,
+        "changed": true
+       },
+       {
+        "fg": "text-on-danger",
+        "on": "danger",
+        "need": 4.5,
+        "light": 5.14,
+        "dark": 6.77
+       },
+       {
+        "fg": "text-on-danger",
+        "on": "danger-hover",
+        "need": 4.5,
+        "light": 6.34,
+        "dark": 5.79
+       },
+       {
+        "fg": "text-on-danger",
+        "on": "danger-pressed",
+        "need": 4.5,
+        "light": 7.82,
+        "dark": 4.95
+       },
+       {
+        "fg": "tooltip-text",
+        "on": "tooltip-bg",
+        "need": 4.5,
+        "light": 18.64,
+        "dark": 18.64
+       },
+       {
+        "fg": "accent-text",
+        "on": "accent-soft",
+        "need": 4.5,
+        "light": 15.97,
+        "dark": 13.56
+       },
+       {
+        "fg": "text-2",
+        "on": "surface-sunken",
+        "need": 4.5,
+        "light": 10.02,
+        "dark": 11.31
+       },
+       {
+        "fg": "text-on-key",
+        "on": "key-solid",
+        "need": 4.5,
+        "light": 4.61,
+        "dark": 4.61
+       },
+       {
+        "fg": "text-on-key",
+        "on": "key-solid-hover",
+        "need": 4.5,
+        "light": 6.4,
+        "dark": 6.4
+       },
+       {
+        "fg": "text-on-key",
+        "on": "key-solid-pressed",
+        "need": 4.5,
+        "light": 8.52,
+        "dark": 8.52
+       },
+       {
+        "fg": "key-text",
+        "on": "bg",
+        "need": 4.5,
+        "light": 6.4,
+        "dark": 8.8
+       },
+       {
+        "fg": "key-text",
+        "on": "surface",
+        "need": 4.5,
+        "light": 6.4,
+        "dark": 7.36
+       },
+       {
+        "fg": "key",
+        "on": "bg",
+        "need": 3,
+        "light": 3.73,
+        "dark": 5.2
+       },
+       {
+        "fg": "key",
+        "on": "surface",
+        "need": 3,
+        "light": 3.73,
+        "dark": 4.35
+       },
+       {
+        "fg": "key",
+        "on": "surface-raised",
+        "need": 3,
+        "light": 3.73,
+        "dark": 3.78
+       },
+       {
+        "fg": "key",
+        "on": "surface-sunken",
+        "need": 3,
+        "light": 3.44,
+        "dark": 4.64
+       },
+       {
+        "fg": "key",
+        "on": "accent-soft",
+        "need": 3,
+        "light": 3.44,
+        "dark": 3.78
+       },
+       {
+        "fg": "focus-ring",
+        "on": "bg",
+        "need": 3,
+        "light": 17.31,
+        "dark": 18.64
+       },
+       {
+        "fg": "accent",
+        "on": "bg",
+        "need": 3,
+        "light": 4.61,
+        "dark": 4.21,
+        "changed": true
+       },
+       {
+        "fg": "focus-ring",
+        "on": "bg-subtle",
+        "need": 3,
+        "light": 16.63,
+        "dark": 16.63
+       },
+       {
+        "fg": "accent",
+        "on": "bg-subtle",
+        "need": 3,
+        "light": 4.43,
+        "dark": 3.76,
+        "changed": true
+       },
+       {
+        "fg": "focus-ring",
+        "on": "bg-side",
+        "need": 3,
+        "light": 15.69,
+        "dark": 17.9
+       },
+       {
+        "fg": "accent",
+        "on": "bg-side",
+        "need": 3,
+        "light": 4.18,
+        "dark": 4.04,
+        "changed": true
+       },
+       {
+        "fg": "focus-ring",
+        "on": "bg-side-hover",
+        "need": 3,
+        "light": 14.3,
+        "dark": 16.22
+       },
+       {
+        "fg": "focus-ring",
+        "on": "surface",
+        "need": 3,
+        "light": 17.31,
+        "dark": 15.59
+       },
+       {
+        "fg": "accent",
+        "on": "surface",
+        "need": 3,
+        "light": 4.61,
+        "dark": 3.52,
+        "changed": true
+       },
+       {
+        "fg": "focus-ring",
+        "on": "surface-raised",
+        "need": 3,
+        "light": 17.31,
+        "dark": 13.56
+       },
+       {
+        "fg": "accent",
+        "on": "surface-raised",
+        "need": 3,
+        "light": 4.61,
+        "dark": 3.06,
+        "changed": true
+       },
+       {
+        "fg": "focus-ring",
+        "on": "surface-sunken",
+        "need": 3,
+        "light": 15.97,
+        "dark": 16.63
+       },
+       {
+        "fg": "accent",
+        "on": "surface-sunken",
+        "need": 3,
+        "light": 4.25,
+        "dark": 3.76,
+        "changed": true
+       },
+       {
+        "fg": "focus-ring",
+        "on": "surface-hover",
+        "need": 3,
+        "light": 15.97,
+        "dark": 11.73
+       },
+       {
+        "fg": "check-border",
+        "on": "bg",
+        "need": 3,
+        "light": 3.5,
+        "dark": 4.53
+       },
+       {
+        "fg": "check-border",
+        "on": "surface",
+        "need": 3,
+        "light": 3.5,
+        "dark": 3.79
+       },
+       {
+        "fg": "check-border",
+        "on": "surface-raised",
+        "need": 3,
+        "light": 3.5,
+        "dark": 3.3
+       },
+       {
+        "fg": "check-border",
+        "on": "surface-sunken",
+        "need": 3,
+        "light": 3.23,
+        "dark": 4.04
+       },
+       {
+        "fg": "check-border",
+        "on": "bg-side",
+        "need": 3,
+        "light": 3.17,
+        "dark": 4.35
+       },
+       {
+        "fg": "check-mark",
+        "on": "check-fill",
+        "need": 3,
+        "light": 17.31,
+        "dark": 18.64
+       },
+       {
+        "fg": "check-fill",
+        "on": "bg",
+        "need": 3,
+        "light": 17.31,
+        "dark": 18.64
+       },
+       {
+        "fg": "success-text",
+        "on": "success-soft",
+        "need": 4.5,
+        "light": 6.27,
+        "dark": 9.48
+       },
+       {
+        "fg": "success-text",
+        "on": "surface",
+        "need": 4.5,
+        "light": 6.95,
+        "dark": 10.74
+       },
+       {
+        "fg": "success-text",
+        "on": "bg",
+        "need": 4.5,
+        "light": 6.95,
+        "dark": 12.85
+       },
+       {
+        "fg": "success",
+        "on": "surface",
+        "need": 3,
+        "light": 4.12,
+        "dark": 7.51
+       },
+       {
+        "fg": "success-fill",
+        "on": "surface",
+        "need": 3,
+        "light": 3.24,
+        "dark": 5.44
+       },
+       {
+        "fg": "success-fill",
+        "on": "bg",
+        "need": 3,
+        "light": 3.24,
+        "dark": 6.51
+       },
+       {
+        "fg": "warning-text",
+        "on": "warning-soft",
+        "need": 4.5,
+        "light": 5.6,
+        "dark": 9.52
+       },
+       {
+        "fg": "warning-text",
+        "on": "surface",
+        "need": 4.5,
+        "light": 6.27,
+        "dark": 10.84
+       },
+       {
+        "fg": "warning-text",
+        "on": "bg",
+        "need": 4.5,
+        "light": 6.27,
+        "dark": 12.97
+       },
+       {
+        "fg": "warning",
+        "on": "surface",
+        "need": 3,
+        "light": 3.0,
+        "dark": 8.48
+       },
+       {
+        "fg": "warning-fill",
+        "on": "surface",
+        "need": 3,
+        "light": 3.2,
+        "dark": 6.91
+       },
+       {
+        "fg": "warning-fill",
+        "on": "bg",
+        "need": 3,
+        "light": 3.2,
+        "dark": 8.26
+       },
+       {
+        "fg": "danger-text",
+        "on": "danger-soft",
+        "need": 4.5,
+        "light": 5.8,
+        "dark": 8.69
+       },
+       {
+        "fg": "danger-text",
+        "on": "surface",
+        "need": 4.5,
+        "light": 6.6,
+        "dark": 9.42
+       },
+       {
+        "fg": "danger-text",
+        "on": "bg",
+        "need": 4.5,
+        "light": 6.6,
+        "dark": 11.27
+       },
+       {
+        "fg": "danger",
+        "on": "surface",
+        "need": 3,
+        "light": 5.14,
+        "dark": 5.66
+       },
+       {
+        "fg": "danger-fill",
+        "on": "surface",
+        "need": 3,
+        "light": 4.03,
+        "dark": 4.56
+       },
+       {
+        "fg": "danger-fill",
+        "on": "bg",
+        "need": 3,
+        "light": 4.03,
+        "dark": 5.46
+       },
+       {
+        "fg": "info-text",
+        "on": "info-soft",
+        "need": 4.5,
+        "light": 6.19,
+        "dark": 9.21
+       },
+       {
+        "fg": "info-text",
+        "on": "surface",
+        "need": 4.5,
+        "light": 6.99,
+        "dark": 10.15
+       },
+       {
+        "fg": "info-text",
+        "on": "bg",
+        "need": 4.5,
+        "light": 6.99,
+        "dark": 12.14
+       },
+       {
+        "fg": "info",
+        "on": "surface",
+        "need": 3,
+        "light": 4.69,
+        "dark": 6.4
+       },
+       {
+        "fg": "info-fill",
+        "on": "surface",
+        "need": 3,
+        "light": 3.35,
+        "dark": 5.24
+       },
+       {
+        "fg": "info-fill",
+        "on": "bg",
+        "need": 3,
+        "light": 3.35,
+        "dark": 6.27
+       },
+       {
+        "fg": "code-text",
+        "on": "code-bg",
+        "need": 4.5,
+        "light": 15.97,
+        "dark": 16.63
+       },
+       {
+        "fg": "code-text",
+        "on": "code-line-highlight",
+        "need": 4.5,
+        "light": 14.92,
+        "dark": 13.12
+       },
+       {
+        "fg": "code-text",
+        "on": "code-added-bg",
+        "need": 4.5,
+        "light": 15.17,
+        "dark": 12.83
+       },
+       {
+        "fg": "code-text",
+        "on": "code-removed-bg",
+        "need": 4.5,
+        "light": 14.71,
+        "dark": 13.42
+       },
+       {
+        "fg": "code-comment",
+        "on": "code-bg",
+        "need": 4.5,
+        "light": 5.53,
+        "dark": 6.48
+       },
+       {
+        "fg": "code-comment",
+        "on": "code-line-highlight",
+        "need": 4.5,
+        "light": 5.17,
+        "dark": 5.12
+       },
+       {
+        "fg": "code-comment",
+        "on": "code-added-bg",
+        "need": 4.5,
+        "light": 5.26,
+        "dark": 5.0
+       },
+       {
+        "fg": "code-comment",
+        "on": "code-removed-bg",
+        "need": 4.5,
+        "light": 5.1,
+        "dark": 5.23
+       },
+       {
+        "fg": "code-keyword",
+        "on": "code-bg",
+        "need": 4.5,
+        "light": 6.55,
+        "dark": 8.33
+       },
+       {
+        "fg": "code-keyword",
+        "on": "code-line-highlight",
+        "need": 4.5,
+        "light": 6.12,
+        "dark": 6.57
+       },
+       {
+        "fg": "code-keyword",
+        "on": "code-added-bg",
+        "need": 4.5,
+        "light": 6.22,
+        "dark": 6.43
+       },
+       {
+        "fg": "code-keyword",
+        "on": "code-removed-bg",
+        "need": 4.5,
+        "light": 6.03,
+        "dark": 6.72
+       },
+       {
+        "fg": "code-string",
+        "on": "code-bg",
+        "need": 4.5,
+        "light": 6.01,
+        "dark": 9.7
+       },
+       {
+        "fg": "code-string",
+        "on": "code-line-highlight",
+        "need": 4.5,
+        "light": 5.61,
+        "dark": 7.65
+       },
+       {
+        "fg": "code-string",
+        "on": "code-added-bg",
+        "need": 4.5,
+        "light": 5.71,
+        "dark": 7.48
+       },
+       {
+        "fg": "code-string",
+        "on": "code-removed-bg",
+        "need": 4.5,
+        "light": 5.53,
+        "dark": 7.83
+       },
+       {
+        "fg": "code-number",
+        "on": "code-bg",
+        "need": 4.5,
+        "light": 5.82,
+        "dark": 9.04
+       },
+       {
+        "fg": "code-number",
+        "on": "code-line-highlight",
+        "need": 4.5,
+        "light": 5.44,
+        "dark": 7.14
+       },
+       {
+        "fg": "code-number",
+        "on": "code-added-bg",
+        "need": 4.5,
+        "light": 5.53,
+        "dark": 6.98
+       },
+       {
+        "fg": "code-number",
+        "on": "code-removed-bg",
+        "need": 4.5,
+        "light": 5.36,
+        "dark": 7.3
+       },
+       {
+        "fg": "code-function",
+        "on": "code-bg",
+        "need": 4.5,
+        "light": 6.38,
+        "dark": 8.7
+       },
+       {
+        "fg": "code-function",
+        "on": "code-line-highlight",
+        "need": 4.5,
+        "light": 5.96,
+        "dark": 6.87
+       },
+       {
+        "fg": "code-function",
+        "on": "code-added-bg",
+        "need": 4.5,
+        "light": 6.06,
+        "dark": 6.71
+       },
+       {
+        "fg": "code-function",
+        "on": "code-removed-bg",
+        "need": 4.5,
+        "light": 5.87,
+        "dark": 7.02
+       },
+       {
+        "fg": "code-type",
+        "on": "code-bg",
+        "need": 4.5,
+        "light": 6.06,
+        "dark": 9.6
+       },
+       {
+        "fg": "code-type",
+        "on": "code-line-highlight",
+        "need": 4.5,
+        "light": 5.67,
+        "dark": 7.58
+       },
+       {
+        "fg": "code-type",
+        "on": "code-added-bg",
+        "need": 4.5,
+        "light": 5.76,
+        "dark": 7.41
+       },
+       {
+        "fg": "code-type",
+        "on": "code-removed-bg",
+        "need": 4.5,
+        "light": 5.58,
+        "dark": 7.75
+       }
+      ]
+     }
+    ],
+    "states": [
+     {
+      "names": [
+       "border-subtle",
+       "border"
+      ],
+      "values": {
+       "light": [
+        "oklch(94.8% 0.003 260)",
+        "oklch(92.5% 0.004 260)"
+       ],
+       "dark": [
+        "oklch(33% 0.013 260)",
+        "oklch(36% 0.013 260)"
+       ]
+      },
+      "ok": {
+       "light": true,
+       "dark": true
+      }
+     },
+     {
+      "names": [
+       "border",
+       "border-strong"
+      ],
+      "values": {
+       "light": [
+        "oklch(92.5% 0.004 260)",
+        "oklch(86% 0.005 260)"
+       ],
+       "dark": [
+        "oklch(36% 0.013 260)",
+        "oklch(46% 0.012 260)"
+       ]
+      },
+      "ok": {
+       "light": true,
+       "dark": true
+      }
+     },
+     {
+      "names": [
+       "accent",
+       "accent-hover",
+       "accent-pressed"
+      ],
+      "values": {
+       "light": [
+        "oklch(22% 0.012 260)",
+        "oklch(29% 0.014 260)",
+        "oklch(42% 0.012 260)"
+       ],
+       "dark": [
+        "oklch(98.6% 0.002 260)",
+        "oklch(92.5% 0.004 260)",
+        "oklch(86% 0.005 260)"
+       ]
+      },
+      "ok": {
+       "light": true,
+       "dark": true
+      }
+     },
+     {
+      "names": [
+       "key-solid",
+       "key-solid-hover",
+       "key-solid-pressed"
+      ],
+      "values": {
+       "light": [
+        "oklch(59.0% 0.211 1)",
+        "oklch(51.0% 0.189 1)",
+        "oklch(44.0% 0.165 1)"
+       ],
+       "dark": [
+        "oklch(59.0% 0.211 1)",
+        "oklch(51.0% 0.189 1)",
+        "oklch(44.0% 0.165 1)"
+       ]
+      },
+      "ok": {
+       "light": true,
+       "dark": true
+      }
+     },
+     {
+      "names": [
+       "danger",
+       "danger-hover",
+       "danger-pressed"
+      ],
+      "values": {
+       "light": [
+        "oklch(56% 0.205 33)",
+        "oklch(51% 0.2 33)",
+        "oklch(46% 0.19 33)"
+       ],
+       "dark": [
+        "oklch(70% 0.17 33)",
+        "oklch(66% 0.17 33)",
+        "oklch(62% 0.165 33)"
+       ]
+      },
+      "ok": {
+       "light": true,
+       "dark": true
+      }
+     },
+     {
+      "names": [
+       "surface-hover",
+       "surface-pressed"
+      ],
+      "values": {
+       "light": [
+        "oklch(97.2% 0.003 260)",
+        "oklch(92.5% 0.004 260)"
+       ],
+       "dark": [
+        "oklch(33% 0.014 260)",
+        "oklch(37% 0.014 260)"
+       ]
+      },
+      "ok": {
+       "light": true,
+       "dark": true
+      }
+     },
+     {
+      "names": [
+       "bg-side",
+       "bg-side-hover"
+      ],
+      "values": {
+       "light": [
+        "oklch(96.6% 0.004 260)",
+        "oklch(93.5% 0.005 260)"
+       ],
+       "dark": [
+        "oklch(18.5% 0.011 260)",
+        "oklch(23% 0.012 260)"
+       ]
+      },
+      "ok": {
+       "light": true,
+       "dark": true
+      }
+     }
+    ],
+    "hue": [
+     {
+      "theme": "light",
+      "gap": 32.0,
+      "min": 30
+     },
+     {
+      "theme": "dark",
+      "gap": 32.0,
+      "min": 30
+     }
+    ],
+    "presetFixed": [
+     {
+      "preset": "consumer",
+      "name": "소비자 화면",
+      "token": "check-fill",
+      "ok": true
+     },
+     {
+      "preset": "consumer",
+      "name": "소비자 화면",
+      "token": "check-mark",
+      "ok": true
+     }
+    ]
+   },
+   "focusCss": "/* 포커스 — 모든 조작 요소가 같은 윤곽선을 쓴다 */\n.ui-focusable:focus-visible,\n.ui-btn:focus-visible,\n.ui-input:focus-visible,\n.ui-select:focus-visible,\n.ui-check input:focus-visible + .ui-check__box,\n.ui-radio input:focus-visible + .ui-radio__dot,\n.ui-switch input:focus-visible + .ui-switch__track,\n.ui-tabs__tab:focus-visible,\n.ui-card--interactive:focus-visible,\n.ui-table__row--interactive:focus-visible,\n.ui-tag__remove:focus-visible,\n.ui-dialog__close:focus-visible,\n.ui-toast__close:focus-visible {\n  outline: 2px solid var(--focus-ring);\n  outline-offset: 2px;\n}",
+   "reducedMotionCss": "/* 움직임 줄이기 — 미끄러짐·확대·흐림은 없애고 투명도·색 전환만 짧게 남긴다.\n   움직임 토큰(거리·배율·흐림)을 .ui-root 에서 덮어, 토큰으로 움직이는 부품은 따로 손대지 않아도 제자리에서 나타나고 사라진다.\n   토큰은 :root 에 층 밖으로 선언되어 있어 :root 에서는 덮지 못한다. 그래서 ui-root 를 단 요소(보통 body)에서 덮는다 */\n@media (prefers-reduced-motion: reduce) {\n  .ui-root {\n    --distance-micro: 0px; --distance-small: 0px; --distance-base: 0px; --distance-medium: 0px; --distance-large: 0px;\n    --scale-large: 1; --scale-medium: 1; --scale-small: 1; --scale-tiny: 1;\n    --blur-small: 0px; --blur-medium: 0px; --blur-large: 0px;\n  }\n  /* 전환은 duration-quick(150ms) 하나로 맞춘다. 움직임이 빠진 뒤라 남는 것은 투명도·색 변화다 */\n  .ui-root *, .ui-root *::before, .ui-root *::after { transition-duration: var(--duration-quick) !important; transition-delay: 0s !important; }\n  /* 키프레임 움직임은 바로 끝낸다. 불러오는 중 표시(ui-spinner)는 멈추면 「멈춘 화면」으로 읽혀 계속 돈다 */\n  .ui-root :not(.ui-spinner), .ui-root ::before, .ui-root ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }\n  .ui-skeleton::after { display: none; }\n  /* 토큰을 쓰지 않고 자리를 옮기는 전환: 미끄러지지 않고 바로 옮긴다 */\n  .ui-switch__track::after { transition-property: background-color; }\n  .ui-segmented[data-ready] > .ui-segmented__thumb { transition: none; }\n  .ui-slider__input:active::-webkit-slider-thumb { transform: none; }\n  .ui-slider__input:active::-moz-range-thumb { transform: none; }\n  /* 눌림 줄어듦도 없앤다. 토큰이 1이 되어 이미 줄지 않지만, 제품 CSS 가 배율을 숫자로 덮어도 줄지 않게 !important 로 둔다 */\n  .ui-btn:active, .ui-toggle-button:active, .ui-segmented__item:active, .ui-tag--filter:active { scale: 1 !important; }\n}",
+   "layout": {
+    "Container": {
+     "summary": "본문 폭을 제한하고 가운데에 놓는 상자다. 좌우 여백은 휴대폰에서 16px, 768px 이상에서 24px다.",
+     "markup": [
+      {
+       "t": "code",
+       "lang": "html",
+       "text": "<main class=\"ui-container\">…</main>\n<article class=\"ui-container ui-container--prose\">…</article>\n<div class=\"ui-container ui-container--fluid\">…</div>"
+      },
+      {
+       "t": "ul",
+       "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "기본: `content-max`(1200px)에서 멈춘다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "`ui-container--prose`: `prose-max`(640px) 본문에 좌우 여백을 더한 폭이다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "`ui-container--fluid`: 폭 제한이 없고 좌우 여백만 준다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "여백이 바뀌는 기준은 화면 폭 768px이다. 그보다 좁으면 16px(`space-16`), 같거나 넓으면 24px(`space-24`)다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "이 여백을 `--page-gutter`로 내려 준다. 600px 미만에서 안의 표·카드 목록·한 면 요약 묶음·테두리 알림은 이 값만큼 음수 여백을 써서 화면 끝까지 붙는다(각 부품 README의 「좁은 폭」)."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "앱 틀 본문(`ui-app-shell__main`) 안에 둔 `ui-container`는 좌우 여백이 0이고 본문의 `--page-gutter`를 그대로 물려받는다. 본문이 이미 쪽 여백(767px 이하 16, 넓은 화면 32)을 준다. 안쪽 상자가 여백을 한 번 더 얹고 `--page-gutter`를 16으로 다시 정하면, 글은 32에서 시작하는데 끝까지 붙는 목록은 16까지만 나가 화면 끝에도 글 시작선에도 닿지 않는다. `ui-container--prose`는 이때 글 폭 640px에서 멈춘다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "읽는 글 상자 안의 이미지나 표는 글 폭보다 넓게 두지 않는다. 넓게 보여야 하면 그 부분만 기본 상자로 뺀다."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "Grid": {
+     "summary": "열 격자다. 고정 열, 자동 열, 칸 걸치기를 갖고 768px 미만에서는 한 열이 된다.",
+     "markup": [
+      {
+       "t": "code",
+       "lang": "html",
+       "text": "<div class=\"ui-grid ui-grid--3 ui-grid--gap-24\">…</div>\n\n<div class=\"ui-grid ui-grid--12\">\n  <div class=\"ui-grid__span-8\">…</div>\n  <div class=\"ui-grid__span-4\">…</div>\n</div>\n\n<div class=\"ui-grid ui-grid--auto\" style=\"--_min: 200px\">…</div>"
+      },
+      {
+       "t": "ul",
+       "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "고정 열: `ui-grid--2|3|4|6|12`. 768px 미만에서는 전부 한 열이다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "자동 열: `ui-grid--auto`. 칸의 최소 너비는 `--_min`(기본 240px)이고, 남는 폭은 칸이 나눠 가진다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "칸 걸치기: `ui-grid__span-2|3|4|5|6|7|8|9|10|12`, 한 줄을 다 쓰는 `ui-grid__full`. 12칸을 나누는 짝(2+10, 3+9, 4+8, 5+7, 6+6)이 모두 있다. 한 열로 접히면 풀린다. 없는 이름(예: `span-11`)은 오류 없이 한 칸짜리가 되니 이 목록에서만 고른다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "간격: `ui-grid--gap-8|12|16|24|32`. 없으면 `space-16`이다. 맞춤은 `ui-grid--top`."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
  }
 };

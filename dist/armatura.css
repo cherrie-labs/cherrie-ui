@@ -4475,6 +4475,11 @@ svg.ui-stat__spark path { fill: none; stroke: var(--key); stroke-width: 1.5; str
   /* 앞에 보이는 메타 칸이 있는 메타 칸만 「·」를 앞에 붙인다(숨긴 칸·선택 칸은 세지 않는다) */
   .ui-table--stack > tbody > tr > :is([data-narrow="meta"], td:not([data-narrow], .ui-table__select)):not([hidden], [data-collapse])
     ~ :is([data-narrow="meta"], td:not([data-narrow], .ui-table__select)):not([hidden], [data-collapse])::before { content: "·"; margin-inline: var(--space-6); color: var(--text-3); }
+  /* 1행 끝 칸이 없는 행에서도 줄 끊는 빈 항목이 제목과 한 줄에 서지 않게 제목에 최소 폭을 둔다(폭 0 + 100% 는 한 줄에 들어가 제목이 0 폭이 된다) */
+  .ui-table.ui-table--stack > tbody > tr > :is([data-narrow="title"], th:not([data-narrow])) { min-width: 1px; }
+  /* block: 한 줄을 다 쓰는 칸. 설명 문장·견본처럼 「·」로 잇기에 긴 칸이 1행 아래에 한 줄씩 놓인다 */
+  .ui-table--stack > tbody > tr > [data-narrow="block"] { order: 5; flex: 1 1 100%; min-width: 0; margin-top: var(--space-8); font: var(--type-body-sm); color: var(--text-2); }
+  .ui-table--stack > tbody > tr > [data-narrow="block"][data-label]::before { content: attr(data-label); display: block; margin-bottom: var(--space-2); font: var(--type-caption); color: var(--text-3); }
   .ui-table--stack > tbody > tr > :is([data-narrow="hide"], [data-collapse], .ui-table__select) { display: none; }
   /* 고르기를 켠 표(data-narrow-select)는 선택 칸을 1행 맨 앞에 둔다 */
   .ui-table--stack[data-narrow-select] > tbody > tr > .ui-table__select { display: block; order: 0; flex: none; margin-right: var(--space-12); }

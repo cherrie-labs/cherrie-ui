@@ -14,12 +14,7 @@
     {
       "name": "system-tokens",
       "path": "tokens.html",
-      "note": "토큰 전체. 색 표는 밝음·어두움 두 열, 아주 긴 쪽"
-    },
-    {
-      "name": "system-tokens-size",
-      "path": "tokens.html#s-size",
-      "note": "크기: control·bar 막대와 실제 단추·입력 칸 높이 견주기"
+      "note": "토큰 개요: 기초 쪽 아홉으로 가는 카드와 새로 생긴 토큰 표"
     },
     {
       "name": "system-tokens-error",
@@ -105,6 +100,76 @@
       "name": "system-components-group",
       "path": "components.html?group=Forms",
       "note": "분류 칩으로 거르기(입력 19)"
+    },
+    {
+      "name": "system-getting-started",
+      "path": "getting-started.html",
+      "note": "시작하기: USING.md 전부, 절차 단계마다 코드 블록과 복사"
+    },
+    {
+      "name": "system-foundations-color",
+      "path": "foundations-color.html",
+      "note": "색: 새 토큰 카드(border-subtle·check-fill·check-mark), 쓰임별 표(600px 미만 감싸개 폭에서 쌓임), 원시 팔레트, README 「색」"
+    },
+    {
+      "name": "system-foundations-type",
+      "path": "foundations-type.html",
+      "note": "글자: 새 토큰(section-title·stat) 견본, 글꼴, 글자 스타일 표"
+    },
+    {
+      "name": "system-foundations-space",
+      "path": "foundations-space.html",
+      "note": "간격: page-gutter 쪽 여백 그림, 간격 막대 표"
+    },
+    {
+      "name": "system-foundations-radius",
+      "path": "foundations-radius.html",
+      "note": "모서리: 상자 견본과 표"
+    },
+    {
+      "name": "system-foundations-shadow",
+      "path": "foundations-shadow.html",
+      "note": "그림자: photo-ring 견본, 두 테마 판"
+    },
+    {
+      "name": "system-foundations-motion",
+      "path": "foundations-motion.html",
+      "note": "움직임: 길이·곡선·거리·비율·흐림 재생 견본"
+    },
+    {
+      "name": "system-foundations-icons",
+      "path": "foundations-icons.html",
+      "note": "아이콘: 93개 격자, 이름 검색·굵기·크기"
+    },
+    {
+      "name": "system-foundations-layout",
+      "path": "foundations-layout.html",
+      "note": "레이아웃: 폭 기준, 크기, 쪽 여백 그림, Container, 12열 Grid 예시, 겹침 순서"
+    },
+    {
+      "name": "system-foundations-accessibility",
+      "path": "foundations-accessibility.html",
+      "note": "접근성: 대비 검사 115쌍, 포커스 링, 움직임 줄이기 규칙"
+    },
+    {
+      "name": "system-patterns",
+      "path": "patterns.html",
+      "note": "패턴: patterns.md 15절과 절마다 나오는 부품·화면 견본·샘플 화면"
+    },
+    {
+      "name": "system-content",
+      "path": "content.html",
+      "note": "문구: 내용 원칙 + copy.md, 「쓴다/쓰지 않는다」 표는 DoDont 짝"
+    },
+    {
+      "name": "system-changelog",
+      "path": "changelog.html",
+      "note": "변경 기록: 판 Timeline과 판마다 고칠 것·새로 생긴 것"
+    },
+    {
+      "name": "system-contributing",
+      "path": "contributing.html",
+      "note": "기여: 저장소 지도·확장법·README 절 통계·SYNC.md"
     }
   ]
 }
