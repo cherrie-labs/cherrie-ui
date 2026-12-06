@@ -32,6 +32,9 @@
   .ui-pagination__range { display: none; }
   .ui-pagination__list { display: none; }
   .ui-pagination__position { display: inline-block; }
+  /* 쪽이 하나뿐인 compact 형(data-single)은 넘길 곳이 없으니 이전·다음을 빼고 건수 글자만 남긴다 */
+  .ui-pagination[data-single] .ui-pagination__range { display: inline; }
+  .ui-pagination[data-single] .ui-pagination__nav { display: none; }
 }
 /* 손가락 화면·좁은 폭: 이전·다음과 쪽 번호 단추의 높이(누를 자리)는 44px 다 */
 @media (pointer: coarse), (max-width: 599.98px) {

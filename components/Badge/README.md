@@ -59,7 +59,7 @@
 
 ## 어두운 테마
 
-- 중립 배지(수식어 없음·`--subtle`)는 어두운 테마에서 `surface-raised` 바탕이다. `surface-sunken`은 페이지 바탕(`bg`)과 거의 같아 끝까지 붙은 목록 행 위에서 배지 모양이 사라진다.
+- 중립 배지(수식어 없음·`--subtle`)는 어두운 테마에서 `surface-raised` 바탕이다. `surface-sunken`은 페이지 바탕(`bg`)과 거의 같아 끝까지 붙은 목록 행 위에서 배지 모양이 사라진다. 고른 행·지금 행(`aria-selected="true"`·`aria-current`) 안에서는 행 바탕(`accent-soft`)이 `surface-raised`와 같은 단계라, 한 단계 더 밝은 `control-selected` 바탕이다.
 
 ## 좁은 폭과 넘침
 

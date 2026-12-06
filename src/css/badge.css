@@ -45,3 +45,10 @@
   :root:not([data-theme]) .ui-badge:not(.ui-badge--success, .ui-badge--warning, .ui-badge--danger, .ui-badge--info, .ui-badge--accent, .ui-badge--count, .ui-badge--ring),
   :root:not([data-theme]) .ui-badge.ui-badge--subtle { --_soft: var(--surface-raised); }
 }
+/* 고른 행·지금 행의 바탕(accent-soft)은 어두운 테마에서 surface-raised 와 같은 단계다. 그 안의 중립 배지는 한 단계 더 밝은 control-selected 로 띄운다 */
+[data-theme="dark"] :is([aria-selected="true"], [aria-current="true"], [aria-current="page"]) .ui-badge:not(.ui-badge--success, .ui-badge--warning, .ui-badge--danger, .ui-badge--info, .ui-badge--accent, .ui-badge--count, .ui-badge--ring),
+[data-theme="dark"] :is([aria-selected="true"], [aria-current="true"], [aria-current="page"]) .ui-badge.ui-badge--subtle { --_soft: var(--control-selected); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) :is([aria-selected="true"], [aria-current="true"], [aria-current="page"]) .ui-badge:not(.ui-badge--success, .ui-badge--warning, .ui-badge--danger, .ui-badge--info, .ui-badge--accent, .ui-badge--count, .ui-badge--ring),
+  :root:not([data-theme]) :is([aria-selected="true"], [aria-current="true"], [aria-current="page"]) .ui-badge.ui-badge--subtle { --_soft: var(--control-selected); }
+}

@@ -80,6 +80,8 @@
 @media (max-width: 599.98px) {
   .ui-datatable__foot { justify-content: center; }
   .ui-datatable__range { display: none; }
+  /* 쪽이 하나뿐이라 쪽 넘김이 숨으면 위치 글자도 없으니 건수 글자를 남긴다 */
+  .ui-datatable__foot:has(.ui-pagination[hidden]) .ui-datatable__range { display: block; }
   .ui-datatable__foot-end { flex: 1 1 auto; justify-content: center; }
   .ui-datatable .ui-pagination { justify-content: center; }
 }

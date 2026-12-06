@@ -77,9 +77,10 @@
 .ui-chart__pattern-bg { fill: var(--_c); }
 /* 끝나지 않은 구간(집계 중): 막대는 계열색 30% 채움 + 계열색 1.5px 테두리, 선은 점선, 점은 속이 빈 고리. 좁은 폭에서도 같은 모양이다.
    막대 폭이 8px 미만(is-thin)이면 테두리가 막대를 다 덮으므로 테두리 없이 55% 채움이다.
-   key(체리)는 그 막대가 highlight 일 때만 계열색이 되어 나온다 */
-.ui-chart__bar.ui-chart__mark--partial { fill: color-mix(in oklch, var(--_c) 30%, var(--_surface)); stroke: var(--_c); stroke-width: 1.5px; }
-.ui-chart__bar.ui-chart__mark--partial.is-thin { fill: color-mix(in oklch, var(--_c) 55%, var(--_surface)); stroke: none; }
+   key(체리)는 그 막대가 highlight 일 때만 계열색이 되어 나온다.
+   섞는 공간은 oklab 이다. oklch 로 섞으면 색상각이 돌아 파랑이 분홍으로, 체리가 보라로 바뀌어 다른 계열처럼 읽힌다 */
+.ui-chart__bar.ui-chart__mark--partial { fill: color-mix(in oklab, var(--_c) 30%, var(--_surface)); stroke: var(--_c); stroke-width: 1.5px; }
+.ui-chart__bar.ui-chart__mark--partial.is-thin { fill: color-mix(in oklab, var(--_c) 55%, var(--_surface)); stroke: none; }
 .ui-chart__line.ui-chart__mark--partial { stroke-dasharray: 4 3; }
 .ui-chart__dot.ui-chart__mark--partial { fill: var(--_surface); stroke: var(--_c); }
 .ui-chart__pattern-ink { stroke: color-mix(in srgb, var(--_c) 55%, black); stroke-width: 2; }
