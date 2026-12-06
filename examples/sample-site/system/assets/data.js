@@ -21780,8 +21780,7 @@ window.SystemData = {
      "line": "토큰(개편안 2)",
      "components": [
       "Alert",
-      "Chart",
-      "Section"
+      "Chart"
      ],
      "files": []
     },
