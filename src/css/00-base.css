@@ -107,3 +107,7 @@ html:has(dialog:modal:is(.ui-overlay, .ui-bottom-sheet, .ui-command-palette, .ui
 @starting-style {
   :is(.ui-popover, .ui-menu, .ui-listbox, .ui-hover-card, .ui-overflow__panel):popover-open { opacity: 0; scale: var(--scale-medium); }
 }
+
+/* 회색 사이드와 떠 있는 면 위에서는 border-subtle(흰 바탕 기준의 옅은 선)이 바탕과 거의 같아져 사라진다.
+   그 안에서는 안쪽 선도 border 를 쓴다. 언제나 들어가는 이 파일 한 곳에서 덮는다 — --pick 으로 AppShell 없이 만든 묶음에도 빠지지 않게 */
+:is(.ui-app-shell__side, .ui-popover, .ui-menu, .ui-dialog, .ui-drawer, .ui-bottom-sheet__panel, .ui-mobile-menu__panel) { --border-subtle: var(--border); }

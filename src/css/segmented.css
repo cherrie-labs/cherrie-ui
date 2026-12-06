@@ -61,9 +61,9 @@
 /* 좁은 폭(600px 미만): 쪽 안 거르기(세로 쌓기 바로 안)가 넘치면 화면 끝까지 밀린다.
    쪽 여백(--page-gutter)만큼 밖으로 나가고 같은 값을 안쪽 여백으로 둬, 첫 칸이 쪽 제목과 같은 선에서 시작한다.
    끝 여백은 흐림(24px)만큼 둔다 — 마지막 칸이 흐림 밖으로 나올 수 있고, 끝까지 밀어도 다시 넘쳐 줄이 흔들리지 않는다.
-   카드·대화상자·서랍·시트 안은 밀리지 않는다 */
+   카드·대화상자·서랍·시트·팝오버·앱 틀 상세 안, 그리고 자신이나 조상에 data-bleed="off" 를 단 줄은 밀리지 않는다 */
 @media (max-width: 599.98px) {
-  .ui-stack > .ui-segmented:not(.ui-segmented--block, :is(.ui-card, .ui-dialog, .ui-drawer, .ui-bottom-sheet, .ui-popover) *):is([data-overflow-start], [data-overflow-end]) {
+  .ui-stack > .ui-segmented:not(.ui-segmented--block, :is(.ui-card, .ui-dialog, .ui-drawer, .ui-bottom-sheet, .ui-popover, .ui-app-shell__detail, [data-bleed="off"]) *, [data-bleed="off"]):is([data-overflow-start], [data-overflow-end]) {
     align-self: stretch; width: auto; max-width: none;
     margin-inline: calc(-1 * var(--page-gutter));
     padding-inline: var(--page-gutter) var(--space-24);
