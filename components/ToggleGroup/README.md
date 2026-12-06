@@ -48,3 +48,9 @@
 
 - 서로 영향을 주는 선택지를 `multiple`로 만들지 않는다.
 - 단추가 여섯을 넘으면 `Select`나 `Menu`로 바꾼다.
+
+## 좁은 폭·손가락 화면
+
+- 손가락 화면(`pointer: coarse`)에서 안의 토글은 44px(`control-md`)이다. 390px 화면에서 넘치면 줄바꿈된다(`flex-wrap`).
+- 토글마다 누르는 동안 97%로 줄어든다(ToggleButton 참고).
+- 고대비 모드(`forced-colors: active`)에서 고른 토글은 `SelectedItem` 윤곽이다.

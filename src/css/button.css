@@ -7,7 +7,7 @@
   border: 1px solid transparent; border-radius: var(--radius-md);
   font: var(--type-label);
   white-space: nowrap; cursor: pointer; user-select: none;
-  transition: background-color var(--duration-quick) var(--ease-smooth-out), border-color var(--duration-quick) var(--ease-smooth-out), color var(--duration-quick) var(--ease-smooth-out);
+  transition: background-color var(--duration-quick) var(--ease-smooth-out), border-color var(--duration-quick) var(--ease-smooth-out), color var(--duration-quick) var(--ease-smooth-out), scale var(--duration-quick) var(--ease-smooth-out);
 }
 a.ui-btn { text-decoration: none; }
 .ui-btn svg { width: var(--icon-sm); height: var(--icon-sm); flex: none; }
@@ -19,28 +19,45 @@ a.ui-btn { text-decoration: none; }
 .ui-btn--icon { --_px: 0; width: var(--_h); }
 
 .ui-btn--primary { background: var(--accent); color: var(--text-on-accent); }
-.ui-btn--primary:hover { background: var(--accent-hover); }
-.ui-btn--primary:active { background: var(--accent-pressed); }
 
 /* 키 단추: 화면에 하나뿐인 결정적 동작(결제하기·가입하기)에만. 브랜드 체리 */
 .ui-btn--key { background: var(--key-solid); color: var(--text-on-key); font-weight: 600; }
-.ui-btn--key:hover, .ui-btn--key:active { background: var(--key-solid-hover); }
 
 .ui-btn--secondary { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
-.ui-btn--secondary:hover { background: var(--surface-hover); }
-.ui-btn--secondary:active { background: var(--surface-pressed); }
 
 .ui-btn--ghost { background: transparent; color: var(--text); }
-.ui-btn--ghost:hover { background: var(--surface-hover); }
-.ui-btn--ghost:active { background: var(--surface-pressed); }
 
-.ui-btn--danger { background: var(--danger); color: var(--text-on-accent); }
-.ui-btn--danger:hover, .ui-btn--danger:active { background: var(--danger-text); }
+/* 위험 단추: 바탕은 danger 계열만 쓴다. danger-text 는 글자용이라 바탕에 칠하지 않는다 */
+.ui-btn--danger { background: var(--danger); color: var(--text-on-danger); }
+
+/* hover 바탕은 마우스가 있는 화면에만 둔다: 손가락으로 누른 뒤 hover 색이 남지 않게 */
+@media (hover: hover) {
+  .ui-btn--primary:hover { background: var(--accent-hover); }
+  .ui-btn--key:hover { background: var(--key-solid-hover); }
+  .ui-btn--secondary:hover, .ui-btn--ghost:hover { background: var(--surface-hover); }
+  .ui-btn--danger:hover { background: var(--danger-hover); }
+}
+/* 눌림 색은 hover 뒤에 둬야 누르는 동안 이긴다. 모든 변형이 hover 보다 한 단계 더 진하다 */
+.ui-btn--primary:active { background: var(--accent-pressed); }
+.ui-btn--key:active { background: var(--key-solid-pressed); }
+.ui-btn--secondary:active, .ui-btn--ghost:active { background: var(--surface-pressed); }
+.ui-btn--danger:active { background: var(--danger-pressed); }
+
+/* 눌림: 켜진 단추는 누르는 동안 97%로 줄어든다(scale-medium). 움직임 줄이기에서는 토큰이 1이 되어 줄지 않는다 */
+.ui-btn:not(:disabled, [aria-disabled="true"], [aria-busy="true"]):active { scale: var(--scale-medium); }
 
 .ui-btn:disabled, .ui-btn[aria-disabled="true"] {
   background: var(--surface-sunken); color: var(--text-disabled); border-color: var(--border); cursor: not-allowed;
 }
-.ui-btn[aria-busy="true"] { cursor: progress; }
+/* 불러오는 중인 단추는 다시 눌리지 않는다. 포인터는 여기서 막고, 키보드·스크립트 클릭은 코어(00-core.js)가 막는다 */
+.ui-btn[aria-busy="true"] { cursor: progress; pointer-events: none; }
+
+/* 손가락 화면: 아이콘 단추와 xs 단추는 보이는 크기를 그대로 두고 누름 범위만 44px 로 넓힌다.
+   :where 로 감싸 position 을 약하게 건다 — 칸 끝에 절대 위치로 붙은 단추(DateInput 달력 단추 등)를 밀어내지 않는다 */
+@media (pointer: coarse) {
+  :where(.ui-btn--icon, .ui-btn--xs) { position: relative; }
+  .ui-btn:is(.ui-btn--icon, .ui-btn--xs)::after { content: ""; position: absolute; inset: min(0px, calc((var(--_h) - 44px) / 2)); }
+}
 
 .ui-spinner {
   width: var(--icon-sm); height: var(--icon-sm); flex: none;

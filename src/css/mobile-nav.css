@@ -9,9 +9,11 @@
   padding: var(--space-6) var(--space-4); color: var(--text-2); text-decoration: none; background: transparent; border: 0; cursor: pointer;
   font: var(--type-caption);
 }
+/* 탭을 누르는 동안: 바탕이 surface-pressed 가 되고 아이콘이 scale-medium(0.97배)으로 줄었다 돌아온다. hover 바탕은 두지 않는다(손가락 화면에서 남는다) */
 .ui-mobile-nav__item:active { background: var(--surface-pressed); }
+.ui-mobile-nav__item:active .ui-mobile-nav__icon { scale: var(--scale-medium); }
 .ui-mobile-nav__item:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
-.ui-mobile-nav__icon { position: relative; display: grid; place-items: center; width: var(--icon-lg); height: var(--icon-lg); }
+.ui-mobile-nav__icon { position: relative; display: grid; place-items: center; width: var(--icon-lg); height: var(--icon-lg); transition: scale var(--duration-quick) var(--ease-smooth-out); }
 .ui-mobile-nav__icon .ui-icon { grid-area: 1 / 1; width: var(--icon-lg); height: var(--icon-lg); }
 .ui-mobile-nav__icon .ui-icon + .ui-icon { opacity: 0; scale: var(--scale-large); }
 .ui-mobile-nav__icon .ui-icon, .ui-mobile-nav__icon .ui-icon + .ui-icon {
@@ -45,7 +47,9 @@
   display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); min-height: var(--control-lg); padding: 0 var(--space-8);
   border-radius: var(--radius-md); color: var(--text); text-decoration: none; font: 500 var(--type-title-size)/var(--type-title-line) var(--font-sans);
 }
-.ui-mobile-menu__link:hover { background: var(--surface-hover); }
+@media (hover: hover) {
+  .ui-mobile-menu__link:hover { background: var(--surface-hover); }
+}
 .ui-mobile-menu__link:active { background: var(--surface-pressed); }
 .ui-mobile-menu__link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 /* 현재 위치: 사이드바(SidebarNav)와 같은 표시 — 옅은 강조 바탕 + 강조 글자 */

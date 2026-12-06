@@ -19,7 +19,7 @@
   border: 0; border-radius: var(--radius-md); background: transparent; color: inherit; cursor: pointer;
   transition: background-color var(--duration-quick) var(--ease-smooth-out);
 }
-.ui-banner__close:hover { background: var(--_hover); }
+@media (hover: hover) { .ui-banner__close:hover { background: var(--_hover); } }
 .ui-banner__close:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .ui-banner__close svg { width: var(--icon-sm); height: var(--icon-sm); }
 .ui-banner--success { --_bg: var(--success-soft); --_ink: var(--success-text); --_mark: var(--success); }

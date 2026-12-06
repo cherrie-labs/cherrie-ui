@@ -3,7 +3,10 @@
 .ui-list { margin: 0; padding: 0; list-style: none; color: var(--text); container: ui-list / inline-size; }
 .ui-list__row { display: flex; align-items: center; gap: var(--space-12); width: 100%; min-width: 0; padding: var(--space-12) var(--space-16); border: 0; border-radius: var(--radius-md); background: transparent; color: inherit; font: 400 var(--type-label-size)/var(--type-label-line) var(--font-sans); text-align: left; text-decoration: none; box-sizing: border-box; }
 a.ui-list__row, button.ui-list__row, .ui-list__row[role="option"] { cursor: pointer; }
-a.ui-list__row:hover, button.ui-list__row:hover, .ui-list__row[role="option"]:hover { background: var(--surface-hover); }
+@media (hover: hover) {
+  a.ui-list__row:hover, button.ui-list__row:hover, .ui-list__row[role="option"]:hover { background: var(--surface-hover); }
+}
+a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:active { background: var(--surface-pressed); }
 .ui-list__row[aria-selected="true"] { background: var(--accent-soft); }
 /* 초점 링은 행 안쪽에 그려 이웃 행·구분선에 가려지지 않게 한다 */
 .ui-list__row:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }

@@ -46,7 +46,8 @@ def block_homes():
     """블록 → 그 블록의 정의(블록 자신·__부분·--변형)가 가장 많이 든 css 파일 줄기."""
     count = {}
     for f in sorted((SRC / "css").glob("*.css")):
-        for c in subject_classes(f.read_text()):
+        own, _context = subject_classes(f.read_text())  # 다른 부품 안에서 꾸미는 문맥 클래스는 그 파일의 블록으로 세지 않는다
+        for c in own:
             count.setdefault(block(c), {}).setdefault(f.stem, 0)
             count[block(c)][f.stem] += 1
     return {b: max(fs.items(), key=lambda kv: (kv[1], -len(kv[0])))[0] for b, fs in count.items()}

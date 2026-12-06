@@ -143,7 +143,7 @@ window.SystemData = {
   {
    "name": "neutral-400",
    "group": "palette-neutral",
-   "usage": "원시 회색. 화면 코드에서 직접 쓰지 않고 의미 토큰이 가리킨다. 두 테마의 `border-strong`, 밝은 테마의 `text-disabled`.",
+   "usage": "원시 회색. 화면 코드에서 직접 쓰지 않고 의미 토큰이 가리킨다. 밝은 테마의 `text-disabled`, 어두운 테마의 `border-hover`.",
    "themed": false,
    "values": {
     "light": {
@@ -160,7 +160,7 @@ window.SystemData = {
   {
    "name": "neutral-500",
    "group": "palette-neutral",
-   "usage": "원시 회색. 화면 코드에서 직접 쓰지 않고 의미 토큰이 가리킨다. 밝은 테마의 `text-3`.",
+   "usage": "원시 회색. 화면 코드에서 직접 쓰지 않고 의미 토큰이 가리킨다. 밝은 테마의 `text-3`·`border-hover`.",
    "themed": false,
    "values": {
     "light": {
@@ -177,7 +177,7 @@ window.SystemData = {
   {
    "name": "neutral-600",
    "group": "palette-neutral",
-   "usage": "원시 회색. 화면 코드에서 직접 쓰지 않고 의미 토큰이 가리킨다. 어두운 테마의 `text-disabled`.",
+   "usage": "원시 회색. 화면 코드에서 직접 쓰지 않고 의미 토큰이 가리킨다. 어두운 테마의 `border-strong`·`text-disabled`.",
    "themed": false,
    "values": {
     "light": {
@@ -194,7 +194,7 @@ window.SystemData = {
   {
    "name": "neutral-700",
    "group": "palette-neutral",
-   "usage": "원시 회색. 화면 코드에서 직접 쓰지 않고 의미 토큰이 가리킨다. 어두운 테마의 `border`·`surface-pressed`.",
+   "usage": "원시 회색. 화면 코드에서 직접 쓰지 않고 의미 토큰이 가리킨다. 어두운 테마의 `control-track`·`control-selected`, 밝은 테마의 `accent-pressed`.",
    "themed": false,
    "values": {
     "light": {
@@ -211,7 +211,7 @@ window.SystemData = {
   {
    "name": "neutral-750",
    "group": "palette-neutral",
-   "usage": "밝은 테마의 보조 글자(`text-2`). 본문 잉크(`neutral-900`)와 메타 글자(`neutral-500`) 사이에서 카드 설명·보조 문장이 옅어 보이지 않게 한다.",
+   "usage": "밝은 테마의 보조 글자(`text-2`)와 어두운 테마의 `border`. 본문 잉크(`neutral-900`)와 메타 글자(`neutral-500`) 사이에서 카드 설명·보조 문장이 옅어 보이지 않게 한다.",
    "themed": false,
    "values": {
     "light": {
@@ -300,12 +300,12 @@ window.SystemData = {
    "themed": false,
    "values": {
     "light": {
-     "raw": "oklch(97.5% 0.016 8)",
-     "resolved": "oklch(97.5% 0.016 8)"
+     "raw": "oklch(97.5% 0.016 1)",
+     "resolved": "oklch(97.5% 0.016 1)"
     },
     "dark": {
-     "raw": "oklch(97.5% 0.016 8)",
-     "resolved": "oklch(97.5% 0.016 8)"
+     "raw": "oklch(97.5% 0.016 1)",
+     "resolved": "oklch(97.5% 0.016 1)"
     }
    },
    "contrast": []
@@ -317,12 +317,12 @@ window.SystemData = {
    "themed": false,
    "values": {
     "light": {
-     "raw": "oklch(94% 0.036 9)",
-     "resolved": "oklch(94% 0.036 9)"
+     "raw": "oklch(94.0% 0.036 1)",
+     "resolved": "oklch(94.0% 0.036 1)"
     },
     "dark": {
-     "raw": "oklch(94% 0.036 9)",
-     "resolved": "oklch(94% 0.036 9)"
+     "raw": "oklch(94.0% 0.036 1)",
+     "resolved": "oklch(94.0% 0.036 1)"
     }
    },
    "contrast": []
@@ -334,12 +334,12 @@ window.SystemData = {
    "themed": false,
    "values": {
     "light": {
-     "raw": "oklch(87% 0.08 11)",
-     "resolved": "oklch(87% 0.08 11)"
+     "raw": "oklch(87.0% 0.080 1)",
+     "resolved": "oklch(87.0% 0.080 1)"
     },
     "dark": {
-     "raw": "oklch(87% 0.08 11)",
-     "resolved": "oklch(87% 0.08 11)"
+     "raw": "oklch(87.0% 0.080 1)",
+     "resolved": "oklch(87.0% 0.080 1)"
     }
    },
    "contrast": []
@@ -351,12 +351,12 @@ window.SystemData = {
    "themed": false,
    "values": {
     "light": {
-     "raw": "oklch(77% 0.135 13)",
-     "resolved": "oklch(77% 0.135 13)"
+     "raw": "oklch(77.0% 0.135 1)",
+     "resolved": "oklch(77.0% 0.135 1)"
     },
     "dark": {
-     "raw": "oklch(77% 0.135 13)",
-     "resolved": "oklch(77% 0.135 13)"
+     "raw": "oklch(77.0% 0.135 1)",
+     "resolved": "oklch(77.0% 0.135 1)"
     }
    },
    "contrast": []
@@ -368,12 +368,12 @@ window.SystemData = {
    "themed": false,
    "values": {
     "light": {
-     "raw": "oklch(64% 0.2 14)",
-     "resolved": "oklch(64% 0.2 14)"
+     "raw": "oklch(64.0% 0.199 1)",
+     "resolved": "oklch(64.0% 0.199 1)"
     },
     "dark": {
-     "raw": "oklch(64% 0.2 14)",
-     "resolved": "oklch(64% 0.2 14)"
+     "raw": "oklch(64.0% 0.199 1)",
+     "resolved": "oklch(64.0% 0.199 1)"
     }
    },
    "contrast": []
@@ -385,12 +385,12 @@ window.SystemData = {
    "themed": false,
    "values": {
     "light": {
-     "raw": "oklch(58% 0.212 14)",
-     "resolved": "oklch(58% 0.212 14)"
+     "raw": "oklch(59.0% 0.211 1)",
+     "resolved": "oklch(59.0% 0.211 1)"
     },
     "dark": {
-     "raw": "oklch(58% 0.212 14)",
-     "resolved": "oklch(58% 0.212 14)"
+     "raw": "oklch(59.0% 0.211 1)",
+     "resolved": "oklch(59.0% 0.211 1)"
     }
    },
    "contrast": []
@@ -402,12 +402,12 @@ window.SystemData = {
    "themed": false,
    "values": {
     "light": {
-     "raw": "oklch(51% 0.19 14)",
-     "resolved": "oklch(51% 0.19 14)"
+     "raw": "oklch(51.0% 0.189 1)",
+     "resolved": "oklch(51.0% 0.189 1)"
     },
     "dark": {
-     "raw": "oklch(51% 0.19 14)",
-     "resolved": "oklch(51% 0.19 14)"
+     "raw": "oklch(51.0% 0.189 1)",
+     "resolved": "oklch(51.0% 0.189 1)"
     }
    },
    "contrast": []
@@ -419,12 +419,12 @@ window.SystemData = {
    "themed": false,
    "values": {
     "light": {
-     "raw": "oklch(44% 0.165 13)",
-     "resolved": "oklch(44% 0.165 13)"
+     "raw": "oklch(44.0% 0.165 1)",
+     "resolved": "oklch(44.0% 0.165 1)"
     },
     "dark": {
-     "raw": "oklch(44% 0.165 13)",
-     "resolved": "oklch(44% 0.165 13)"
+     "raw": "oklch(44.0% 0.165 1)",
+     "resolved": "oklch(44.0% 0.165 1)"
     }
    },
    "contrast": []
@@ -436,12 +436,12 @@ window.SystemData = {
    "themed": false,
    "values": {
     "light": {
-     "raw": "oklch(36% 0.13 12)",
-     "resolved": "oklch(36% 0.13 12)"
+     "raw": "oklch(36.0% 0.130 1)",
+     "resolved": "oklch(36.0% 0.130 1)"
     },
     "dark": {
-     "raw": "oklch(36% 0.13 12)",
-     "resolved": "oklch(36% 0.13 12)"
+     "raw": "oklch(36.0% 0.130 1)",
+     "resolved": "oklch(36.0% 0.130 1)"
     }
    },
    "contrast": []
@@ -453,12 +453,12 @@ window.SystemData = {
    "themed": false,
    "values": {
     "light": {
-     "raw": "oklch(28% 0.095 10)",
-     "resolved": "oklch(28% 0.095 10)"
+     "raw": "oklch(28.0% 0.095 1)",
+     "resolved": "oklch(28.0% 0.095 1)"
     },
     "dark": {
-     "raw": "oklch(28% 0.095 10)",
-     "resolved": "oklch(28% 0.095 10)"
+     "raw": "oklch(28.0% 0.095 1)",
+     "resolved": "oklch(28.0% 0.095 1)"
     }
    },
    "contrast": []
@@ -493,6 +493,40 @@ window.SystemData = {
     "dark": {
      "raw": "{neutral-900}",
      "resolved": "oklch(22% 0.012 260)"
+    }
+   },
+   "contrast": []
+  },
+  {
+   "name": "bg-side",
+   "group": "surface",
+   "usage": "앱 틀 사이드 영역 바탕. 본문 `bg`와 선 없이 면으로 가른다. 밝은 테마는 흰 본문보다 어둡고(1.10:1), 어두운 테마는 본문보다 살짝 밝다(1.04:1). 그 위 글자는 `text`·`text-2`·`text-3`, 고른 항목은 `surface`에 `shadow-xs`.",
+   "themed": true,
+   "values": {
+    "light": {
+     "raw": "oklch(96.6% 0.004 260)",
+     "resolved": "oklch(96.6% 0.004 260)"
+    },
+    "dark": {
+     "raw": "oklch(18.5% 0.011 260)",
+     "resolved": "oklch(18.5% 0.011 260)"
+    }
+   },
+   "contrast": []
+  },
+  {
+   "name": "bg-side-hover",
+   "group": "surface",
+   "usage": "`bg-side` 위 메뉴 항목에 포인터가 올라갔을 때의 바탕. `surface-hover`는 회색 사이드 위에서 거의 안 보여 따로 둔다. `bg-side`와 1.10:1 로 갈리고, `text-2`가 밝은 테마 8.97, 어두운 테마 11.04로 4.5:1 을 넘는다.",
+   "themed": true,
+   "values": {
+    "light": {
+     "raw": "oklch(93.5% 0.005 260)",
+     "resolved": "oklch(93.5% 0.005 260)"
+    },
+    "dark": {
+     "raw": "oklch(23% 0.012 260)",
+     "resolved": "oklch(23% 0.012 260)"
     }
    },
    "contrast": []
@@ -585,7 +619,7 @@ window.SystemData = {
   {
    "name": "border",
    "group": "border",
-   "usage": "카드·표·구분선의 1px 선. 장식 선이라 대비 기준(3:1)을 요구하지 않는다.",
+   "usage": "카드·표·구분선의 1px 선. 장식 선이라 대비 기준(3:1)을 요구하지 않는다. 어두운 테마는 `neutral-750`(36%)로 두어 `border-strong`(46%)과 한 단계 갈린다.",
    "themed": true,
    "values": {
     "light": {
@@ -593,8 +627,8 @@ window.SystemData = {
      "resolved": "oklch(92.5% 0.004 260)"
     },
     "dark": {
-     "raw": "{neutral-700}",
-     "resolved": "oklch(42% 0.012 260)"
+     "raw": "{neutral-750}",
+     "resolved": "oklch(36% 0.013 260)"
     }
    },
    "contrast": []
@@ -602,7 +636,7 @@ window.SystemData = {
   {
    "name": "border-strong",
    "group": "border",
-   "usage": "입력 칸·선택 상자·보조 단추·태그의 테두리. 원본 대시보드 값(86%)으로 옅게 둔다 — 흰 바탕 위 약 1.5:1 로 WCAG 1.4.11(3:1)에 못 미친다. 대신 라벨이 늘 보이고 hover 에 `border-hover`, 포커스에 `focus-ring`(3:1 이상)으로 진해진다.",
+   "usage": "보조 단추·태그·칩의 테두리, `border`보다 한 단계 진한 구분선. 장식에 가까운 선이라 3:1 을 요구하지 않는다. 입력 칸 테두리는 `control-border`다. 어두운 테마는 `neutral-600`(46%)으로 `border`(36%)보다 밝다.",
    "themed": true,
    "values": {
     "light": {
@@ -610,8 +644,8 @@ window.SystemData = {
      "resolved": "oklch(86% 0.005 260)"
     },
     "dark": {
-     "raw": "{neutral-700}",
-     "resolved": "oklch(42% 0.012 260)"
+     "raw": "{neutral-600}",
+     "resolved": "oklch(46% 0.012 260)"
     }
    },
    "contrast": []
@@ -619,16 +653,16 @@ window.SystemData = {
   {
    "name": "border-hover",
    "group": "border",
-   "usage": "조작 요소에 포인터가 올라갔을 때의 테두리, 그리고 옅으면 안 보이는 작은 조작 요소(체크박스·라디오·스위치 바탕)의 기본 테두리.",
+   "usage": "조작 요소에 포인터가 올라갔을 때의 테두리. `control-border`보다 한 단계 진해(밝은 테마 `neutral-500` 51%, 어두운 테마 `neutral-400` 64.5%) 입력 칸 hover 가 보인다.",
    "themed": true,
    "values": {
     "light": {
-     "raw": "{neutral-400}",
-     "resolved": "oklch(64.5% 0.01 260)"
-    },
-    "dark": {
      "raw": "{neutral-500}",
      "resolved": "oklch(51% 0.01 260)"
+    },
+    "dark": {
+     "raw": "{neutral-400}",
+     "resolved": "oklch(64.5% 0.01 260)"
     }
    },
    "contrast": []
@@ -670,19 +704,50 @@ window.SystemData = {
   {
    "name": "control-border",
    "group": "other",
-   "usage": "작은 조작 요소(체크박스·라디오·스위치·슬라이더 손잡이·파일 올리기 점선)의 꺼진 상태 윤곽. `bg` 위 3:1 이상.",
+   "usage": "조작 요소의 꺼진 상태 윤곽: 입력 칸·선택 상자·OTP 칸·숫자 입력 칸의 테두리, 체크박스·라디오·스위치·슬라이더 손잡이·파일 올리기 점선. WCAG 1.4.11 에 맞춰 `bg`·`bg-side`·`surface`·`surface-raised`·`surface-sunken` 위 3:1 이상이다. 밝은 테마는 `neutral-400`(64.5%)이 `bg-side` 위 2.99 라 63%로 내렸다(`bg` 3.50, `bg-side` 3.17, `surface-sunken` 3.23). 어두운 테마는 58%로 올렸다(`surface-raised` 3.30, `surface` 3.79, `bg` 4.53).",
    "themed": true,
    "values": {
     "light": {
-     "raw": "{neutral-400}",
-     "resolved": "oklch(64.5% 0.01 260)"
+     "raw": "oklch(63% 0.01 260)",
+     "resolved": "oklch(63% 0.01 260)"
     },
     "dark": {
-     "raw": "{neutral-500}",
-     "resolved": "oklch(51% 0.01 260)"
+     "raw": "oklch(58% 0.012 260)",
+     "resolved": "oklch(58% 0.012 260)"
     }
    },
-   "contrast": []
+   "contrast": [
+    {
+     "on": "bg",
+     "need": 3,
+     "light": 3.5,
+     "dark": 4.53
+    },
+    {
+     "on": "surface",
+     "need": 3,
+     "light": 3.5,
+     "dark": 3.79
+    },
+    {
+     "on": "surface-raised",
+     "need": 3,
+     "light": 3.5,
+     "dark": 3.3
+    },
+    {
+     "on": "surface-sunken",
+     "need": 3,
+     "light": 3.23,
+     "dark": 4.04
+    },
+    {
+     "on": "bg-side",
+     "need": 3,
+     "light": 3.17,
+     "dark": 4.35
+    }
+   ]
   },
   {
    "name": "control-selected",
@@ -728,6 +793,18 @@ window.SystemData = {
      "need": 4.5,
      "light": 16.63,
      "dark": 16.63
+    },
+    {
+     "on": "bg-side",
+     "need": 4.5,
+     "light": 15.69,
+     "dark": 17.9
+    },
+    {
+     "on": "bg-side-hover",
+     "need": 4.5,
+     "light": 14.3,
+     "dark": 16.22
     },
     {
      "on": "surface",
@@ -790,6 +867,18 @@ window.SystemData = {
      "dark": 11.31
     },
     {
+     "on": "bg-side",
+     "need": 4.5,
+     "light": 9.84,
+     "dark": 12.18
+    },
+    {
+     "on": "bg-side-hover",
+     "need": 4.5,
+     "light": 8.97,
+     "dark": 11.04
+    },
+    {
      "on": "surface",
      "need": 4.5,
      "light": 10.86,
@@ -850,6 +939,18 @@ window.SystemData = {
      "dark": 6.98
     },
     {
+     "on": "bg-side",
+     "need": 4.5,
+     "light": 5.21,
+     "dark": 7.52
+    },
+    {
+     "on": "bg-side-hover",
+     "need": 4.5,
+     "light": 4.75,
+     "dark": 6.81
+    },
+    {
      "on": "surface",
      "need": 4.5,
      "light": 5.75,
@@ -895,7 +996,7 @@ window.SystemData = {
   {
    "name": "text-on-accent",
    "group": "text",
-   "usage": "`accent`·`danger` 바탕(주 단추·위험 단추·선택된 체크박스) 위의 글자와 아이콘.",
+   "usage": "`accent` 바탕(주 단추·선택된 체크박스·켜진 스위치) 위의 글자와 아이콘. 위험 단추 글자는 `text-on-danger`다.",
    "themed": true,
    "values": {
     "light": {
@@ -925,12 +1026,6 @@ window.SystemData = {
      "need": 4.5,
      "light": 8.46,
      "dark": 12.68
-    },
-    {
-     "on": "danger",
-     "need": 4.5,
-     "light": 5.14,
-     "dark": 6.77
     }
    ]
   },
@@ -1142,43 +1237,43 @@ window.SystemData = {
    "values": {
     "light": {
      "raw": "{brand-400}",
-     "resolved": "oklch(64% 0.2 14)"
+     "resolved": "oklch(64.0% 0.199 1)"
     },
     "dark": {
      "raw": "{brand-400}",
-     "resolved": "oklch(64% 0.2 14)"
+     "resolved": "oklch(64.0% 0.199 1)"
     }
    },
    "contrast": [
     {
      "on": "bg",
      "need": 3,
-     "light": 3.72,
-     "dark": 5.22
+     "light": 3.73,
+     "dark": 5.2
     },
     {
      "on": "surface",
      "need": 3,
-     "light": 3.72,
-     "dark": 4.36
+     "light": 3.73,
+     "dark": 4.35
     },
     {
      "on": "surface-raised",
      "need": 3,
-     "light": 3.72,
-     "dark": 3.79
+     "light": 3.73,
+     "dark": 3.78
     },
     {
      "on": "surface-sunken",
      "need": 3,
-     "light": 3.43,
-     "dark": 4.65
+     "light": 3.44,
+     "dark": 4.64
     },
     {
      "on": "accent-soft",
      "need": 3,
-     "light": 3.43,
-     "dark": 3.79
+     "light": 3.44,
+     "dark": 3.78
     }
    ]
   },
@@ -1190,11 +1285,11 @@ window.SystemData = {
    "values": {
     "light": {
      "raw": "{brand-500}",
-     "resolved": "oklch(58% 0.212 14)"
+     "resolved": "oklch(59.0% 0.211 1)"
     },
     "dark": {
      "raw": "{brand-500}",
-     "resolved": "oklch(58% 0.212 14)"
+     "resolved": "oklch(59.0% 0.211 1)"
     }
    },
    "contrast": []
@@ -1202,16 +1297,33 @@ window.SystemData = {
   {
    "name": "key-solid-hover",
    "group": "other",
-   "usage": "`key-solid` 바탕에 포인터가 올라가거나 눌렸을 때.",
+   "usage": "`key-solid` 바탕에 포인터가 올라갔을 때.",
    "themed": true,
    "values": {
     "light": {
      "raw": "{brand-600}",
-     "resolved": "oklch(51% 0.19 14)"
+     "resolved": "oklch(51.0% 0.189 1)"
     },
     "dark": {
      "raw": "{brand-600}",
-     "resolved": "oklch(51% 0.19 14)"
+     "resolved": "oklch(51.0% 0.189 1)"
+    }
+   },
+   "contrast": []
+  },
+  {
+   "name": "key-solid-pressed",
+   "group": "other",
+   "usage": "`key-solid` 바탕을 누르고 있는 동안. hover(`brand-600`)보다 한 단계 어둡다. 그 위 글자는 `text-on-key`.",
+   "themed": true,
+   "values": {
+    "light": {
+     "raw": "{brand-700}",
+     "resolved": "oklch(44.0% 0.165 1)"
+    },
+    "dark": {
+     "raw": "{brand-700}",
+     "resolved": "oklch(44.0% 0.165 1)"
     }
    },
    "contrast": []
@@ -1235,14 +1347,20 @@ window.SystemData = {
     {
      "on": "key-solid",
      "need": 4.5,
-     "light": 4.79,
-     "dark": 4.79
+     "light": 4.61,
+     "dark": 4.61
     },
     {
      "on": "key-solid-hover",
      "need": 4.5,
-     "light": 6.38,
-     "dark": 6.38
+     "light": 6.4,
+     "dark": 6.4
+    },
+    {
+     "on": "key-solid-pressed",
+     "need": 4.5,
+     "light": 8.52,
+     "dark": 8.52
     }
    ]
   },
@@ -1254,25 +1372,25 @@ window.SystemData = {
    "values": {
     "light": {
      "raw": "{brand-600}",
-     "resolved": "oklch(51% 0.19 14)"
+     "resolved": "oklch(51.0% 0.189 1)"
     },
     "dark": {
      "raw": "{brand-300}",
-     "resolved": "oklch(77% 0.135 13)"
+     "resolved": "oklch(77.0% 0.135 1)"
     }
    },
    "contrast": [
     {
      "on": "bg",
      "need": 4.5,
-     "light": 6.38,
-     "dark": 8.82
+     "light": 6.4,
+     "dark": 8.8
     },
     {
      "on": "surface",
      "need": 4.5,
-     "light": 6.38,
-     "dark": 7.38
+     "light": 6.4,
+     "dark": 7.36
     }
    ]
   },
@@ -1450,7 +1568,7 @@ window.SystemData = {
   {
    "name": "danger",
    "group": "status",
-   "usage": "상태 danger(막힘·실패·되돌릴 수 없는 동작)의 진한 색. 아이콘·점·막대·테두리에 쓰고 `surface` 위 3:1 이상이다. `danger`는 위험 단추의 바탕도 되며 그 위 글자는 `text-on-accent`.",
+   "usage": "상태 danger(막힘·실패·되돌릴 수 없는 동작)의 진한 색. 아이콘·점·막대·테두리에 쓰고 `surface` 위 3:1 이상이다. `danger`는 위험 단추의 바탕도 되며 그 위 글자는 `text-on-danger`, hover·누름은 `danger-hover`·`danger-pressed`.",
    "themed": true,
    "values": {
     "light": {
@@ -1468,6 +1586,76 @@ window.SystemData = {
      "need": 3,
      "light": 5.14,
      "dark": 5.66
+    }
+   ]
+  },
+  {
+   "name": "danger-hover",
+   "group": "status",
+   "usage": "위험 단추(`danger` 바탕)에 포인터가 올라갔을 때. `accent` 짝과 같이 밝은 테마는 한 단계 어둡게, 어두운 테마도 한 단계 어둡게 둔다. `text-on-danger`와 밝은 테마 6.34, 어두운 테마 5.79.",
+   "themed": true,
+   "values": {
+    "light": {
+     "raw": "oklch(51% 0.2 33)",
+     "resolved": "oklch(51% 0.2 33)"
+    },
+    "dark": {
+     "raw": "oklch(66% 0.17 33)",
+     "resolved": "oklch(66% 0.17 33)"
+    }
+   },
+   "contrast": []
+  },
+  {
+   "name": "danger-pressed",
+   "group": "status",
+   "usage": "위험 단추를 누르고 있는 동안. `danger-hover`보다 한 단계 더 어둡다. `text-on-danger`와 밝은 테마 7.82, 어두운 테마 4.95.",
+   "themed": true,
+   "values": {
+    "light": {
+     "raw": "oklch(46% 0.19 33)",
+     "resolved": "oklch(46% 0.19 33)"
+    },
+    "dark": {
+     "raw": "oklch(62% 0.165 33)",
+     "resolved": "oklch(62% 0.165 33)"
+    }
+   },
+   "contrast": []
+  },
+  {
+   "name": "text-on-danger",
+   "group": "text",
+   "usage": "`danger`·`danger-hover`·`danger-pressed` 바탕(위험 단추) 위의 글자와 아이콘. 4.5:1 이상.",
+   "themed": true,
+   "values": {
+    "light": {
+     "raw": "{neutral-0}",
+     "resolved": "oklch(100% 0 0)"
+    },
+    "dark": {
+     "raw": "{neutral-950}",
+     "resolved": "oklch(16% 0.01 260)"
+    }
+   },
+   "contrast": [
+    {
+     "on": "danger",
+     "need": 4.5,
+     "light": 5.14,
+     "dark": 6.77
+    },
+    {
+     "on": "danger-hover",
+     "need": 4.5,
+     "light": 6.34,
+     "dark": 5.79
+    },
+    {
+     "on": "danger-pressed",
+     "need": 4.5,
+     "light": 7.82,
+     "dark": 4.95
     }
    ]
   },
@@ -2518,7 +2706,11 @@ window.SystemData = {
       "lineHeight": "22px",
       "fontWeight": 400,
       "sample": "변경 사항은 저장하면 바로 반영됩니다. (v2.1)",
-      "usage": "기본 본문·입력 칸 글자."
+      "usage": "기본 본문·입력 칸 글자. 599px 이하 화면에서는 16px / 24px.",
+      "narrow": {
+       "fontSize": "16px",
+       "lineHeight": "24px"
+      }
      },
      {
       "name": "body-sm",
@@ -2526,7 +2718,11 @@ window.SystemData = {
       "lineHeight": "20px",
       "fontWeight": 400,
       "sample": "최대 10MB까지 올릴 수 있습니다.",
-      "usage": "표 셀·도움말·보조 설명."
+      "usage": "표 셀·도움말·보조 설명. 599px 이하 화면에서는 14px / 20px.",
+      "narrow": {
+       "fontSize": "14px",
+       "lineHeight": "20px"
+      }
      },
      {
       "name": "label",
@@ -2559,13 +2755,23 @@ window.SystemData = {
       "fontWeight": 500,
       "sample": "이번 주 · 42주차",
       "usage": "요약 타일 라벨·절 머리 위 작은 글자·메뉴 묶음 이름. 한글 낱말 사이가 벌어지지 않게 본문 글꼴로 쓴다."
+     },
+     {
+      "name": "numeric",
+      "fontSize": "13px",
+      "lineHeight": "20px",
+      "fontWeight": 500,
+      "sample": "12,480원 · 12/48",
+      "usage": "표 안 비율·건수·금액처럼 자릿수를 맞추는 숫자. 본문 글꼴에 `tabular-nums`를 켜 숫자 폭을 맞춘다(고정폭 글꼴은 `code`만 쓴다).",
+      "family": "sans",
+      "fontVariantNumeric": "tabular-nums"
      }
     ]
    },
    {
     "name": "Mono",
     "family": "mono",
-    "note": "숫자와 코드에만 쓴다. IBM Plex Mono에는 한글이 없어, 한글 문장에 쓰면 공백만 고정폭 너비로 남아 낱말 사이가 벌어진다.",
+    "note": "코드와 식별자에만 쓴다. IBM Plex Mono에는 한글이 없어, 한글 문장에 쓰면 공백만 고정폭 너비로 남아 낱말 사이가 벌어진다. 표 숫자는 `numeric`(본문 글꼴 + `tabular-nums`)이다.",
     "styles": [
      {
       "name": "code",
@@ -2574,14 +2780,6 @@ window.SystemData = {
       "fontWeight": 400,
       "sample": "const 주문번호 = 20481;",
       "usage": "인라인 코드·식별자·키 값."
-     },
-     {
-      "name": "numeric",
-      "fontSize": "13px",
-      "lineHeight": "20px",
-      "fontWeight": 500,
-      "sample": "12,480원 · 12/48",
-      "usage": "표 안 비율·건수·금액처럼 자릿수를 맞추는 숫자."
      }
     ]
    }
@@ -2704,6 +2902,14 @@ window.SystemData = {
  "shadow": {
   "tokens": [
    {
+    "name": "shadow-xs",
+    "value": {
+     "light": "0 1px 2px oklch(20% 0.01 260 / 0.06)",
+     "dark": "0 1px 2px oklch(0% 0 0 / 0.45)"
+    },
+    "usage": "바탕 바로 위 한 단계. 회색 사이드(`bg-side`) 위의 선택된 항목처럼 면을 살짝만 띄울 때 `surface`와 함께 쓴다."
+   },
+   {
     "name": "shadow-sm",
     "value": {
      "light": "0 1px 3px oklch(20% 0.01 260 / 0.07)",
@@ -2739,12 +2945,14 @@ window.SystemData = {
    {
     "name": "control-sm",
     "value": "32px",
-    "usage": "작은 단추·입력 칸 높이(표 안, 도구 막대)."
+    "usage": "작은 단추·입력 칸 높이(표 안, 도구 막대). 손가락 화면(`pointer: coarse`)에서는 36px.",
+    "coarse": "36px"
    },
    {
     "name": "control-md",
     "value": "40px",
-    "usage": "기본 단추·입력 칸·선택 상자 높이."
+    "usage": "기본 단추·입력 칸·선택 상자 높이. 손가락 화면(`pointer: coarse`)에서는 44px.",
+    "coarse": "44px"
    },
    {
     "name": "control-lg",
@@ -2850,11 +3058,6 @@ window.SystemData = {
     "name": "ease-bounce",
     "value": "cubic-bezier(0.34, 1.36, 0.64, 1)",
     "usage": "튀어나오는 것 한 번: 개수 배지 나타남, 스위치 손잡이."
-   },
-   {
-    "name": "ease-bounce-strong",
-    "value": "cubic-bezier(0.34, 3.85, 0.64, 1)",
-    "usage": "크게 튀는 복귀(hover 뒤 제자리로). 한 화면에 한 곳 이하."
    }
   ]
  },
@@ -3010,7 +3213,7 @@ window.SystemData = {
   {
    "id": "Actions",
    "label": "동작",
-   "count": 6
+   "count": 7
   },
   {
    "id": "Forms",
@@ -3301,7 +3504,7 @@ window.SystemData = {
    "group": "Layout",
    "summary": "사이드바·상단 막대·본문·오른쪽 상세 패널로 이루어진 앱 바깥 틀이다. 스크롤은 본문만 한다.",
    "readme": true,
-   "readmeSource": "사이드바·상단 막대·본문·오른쪽 상세 패널로 이루어진 앱 바깥 틀이다. 스크롤은 본문만 한다.\n\n## 언제 쓰나\n\n- 로그인한 뒤의 업무 화면 전체 틀에 쓴다. 공개 페이지는 `TopNav`를 쓴다.\n- 폭에 따라 사이드바가 고정 → 아이콘만 → 서랍으로 바뀐다. 기준은 화면이 아니라 `ui-app-shell` 상자의 폭이다.\n\n## 마크업\n\n```html\n<div class=\"ui-app-shell ui-app-shell--rail\" data-ui=\"app-shell\">\n  <a class=\"ui-app-shell__skip\" href=\"#main\">본문으로 건너뛰기</a>\n  <div class=\"ui-app-shell__grid\">\n    <div class=\"ui-app-shell__side\"><nav class=\"ui-sidebar\" data-ui=\"sidebar\" data-select aria-label=\"주 메뉴\">…</nav></div>\n    <header class=\"ui-app-shell__top\">\n      <button class=\"ui-btn ui-btn--ghost ui-btn--icon ui-app-shell__menu\" data-ui-open=\"drawer\" aria-label=\"메뉴 열기\">…</button>\n      <h1 class=\"ui-app-shell__title\">홈</h1><div class=\"ui-app-shell__spacer\"></div>\n      <div class=\"ui-app-shell__actions\">…</div>\n    </header>\n    <main class=\"ui-app-shell__main\" id=\"main\" tabindex=\"-1\">…</main>\n    <aside class=\"ui-app-shell__detail\" id=\"detail\" aria-label=\"상세\" hidden>…</aside>\n  </div>\n  <dialog class=\"ui-overlay ui-overlay--drawer ui-app-shell__drawer\" id=\"drawer\" data-ui=\"drawer\" aria-label=\"주 메뉴\">\n    <section class=\"ui-drawer ui-drawer--left\">…<nav class=\"ui-sidebar\" data-ui=\"sidebar\" data-select>…</nav></section>\n  </dialog>\n</div>\n```\n\n- 1024px 이상: 사이드바 240px 고정. 상세 패널은 오른쪽 320px 열이다.\n- 768px 이상 1024px 미만: 기본은 같은 사이드바. `ui-app-shell--rail`이면 64px 아이콘 막대가 되고, 글자는 화면 낭독기용으로만 남는다. 상세 패널은 본문 위에 뜬다.\n- 768px 미만: 사이드바가 숨고 `__menu` 단추가 `Drawer`를 연다. `__menu`는 위 내비게이션의 메뉴 단추(`ui-top-nav__toggle`)와 같은 40px(`control-md`)다. 상단 막대의 다른 단추는 32px(`control-sm`) 그대로다.\n- 서랍 안 사이드바(`ui-app-shell__drawer`)는 휴대폰 메뉴(`MobileNav`의 전체 화면 메뉴)와 한 모양이다. 좌우 여백 16px이 시작선이고 눌리는 행(`ui-sidebar__list`, `ui-tree`)은 8px 밖으로 나가 글자가 그 선에 선다. 항목 글자 15px/24px·높이 `control-lg`, 현재 쪽은 `accent-soft` 바탕 + `accent-text`, 표면은 서랍의 `surface-raised`다.\n- 높이는 부모가 준다. 앱에서는 `height: 100dvh`인 부모 안에 둔다.\n\n## 행동\n\n- 사이드바 두 벌(데스크톱·서랍)의 선택 항목을 맞춘다. 서랍에서 고르면 서랍이 닫힌다.\n- 단추 `data-ui-toggle=\"상세 id\"`가 상세 패널을 열고 닫고 `aria-expanded`를 맞춘다. 패널 안 `[data-ui-close]`도 닫는다. `Armatura.appShell.toggleDetail(id)`.\n- 서랍은 `Drawer`의 규약 그대로다(Esc, 포커스 가두기와 복귀).\n\n## 움직임\n\n서랍은 `Drawer`와 같다. 열림 `duration-slow`, 닫힘 `duration-medium`, `blur-small`. 건너뛰기 링크는 `duration-quick`으로 나타난다.\n\n## 소비자가 주는 것\n\n- 사이드바 항목, 상단 막대 내용, 본문, 상세 내용. 사이드바 항목은 서랍에 같은 순서로 한 벌 더 둔다.\n\n## 해야 할 것\n\n- landmark를 지킨다: `nav`·`header`·`main`·`aside`. 건너뛰기 링크가 `main`을 가리키게 한다.\n- 본문은 `content-max`(1200px)에서 멈추고 가운데에 놓인다. 좌우 여백은 「최소 32px」과 「최대 폭을 넘는 만큼의 절반」 중 큰 값이고, 상단 막대도 같은 식이라 상단 막대의 제목과 본문의 제목이 한 세로선에서 시작한다. 끝까지 쓰려면 `.ui-app-shell { --_content: 100%; }`.\n- 상세 칸은 **목록을 떠나지 않는 상세**다(`patterns.md`). 막이 없고 본문은 계속 눌린다. `Armatura.appShell.openDetail(id, opener)`로 열면 옆에서 미끄러져 들어오고 머리(`ui-app-shell__detail-head`, 56px: `__detail-title`·닫기)로 포커스가 간다. Esc·닫기(`data-ui-close`)는 opener 로 포커스를 돌려준다. `closeDetail(id)`·`toggleDetail(id)`도 있다.\n- 상세가 열리면 본문 안의 `[data-collapse]` 요소(표의 덜 중요한 열)가 접힌다. 접히는 값은 상세가 갖는다.\n- 행 하나를 읽는 넓은 상세는 `ui-app-shell--wide-detail`(480px)이다. 기본은 320px.\n- 사이드바 이름 줄(`ui-sidebar__brand`)은 상단 막대와 같은 높이(56px)에 같은 아래 선을 둔다. 두 선이 한 줄로 이어진다.\n\n## 하지 말 것\n\n- 본문 말고 `body`가 스크롤하게 하지 않는다.\n- 서랍 안 사이드바에 데스크톱과 다른 항목을 두지 않는다.\n\n## 상단 막대 높이\n\n상단 막대 안의 단추는 CSS가 `control-sm`(32px)로 맞춘다. 검색 칸은 `ui-input--sm`을 쓴다. 한 줄에 놓인 조작 요소의 높이를 하나로 맞추기 위해서다.\n",
+   "readmeSource": "사이드바·상단 막대·본문·오른쪽 상세 패널로 이루어진 앱 바깥 틀이다. 스크롤은 본문만 한다.\n\n## 언제 쓰나\n\n- 로그인한 뒤의 업무 화면 전체 틀에 쓴다. 공개 페이지는 `TopNav`를 쓴다.\n- 폭에 따라 사이드바가 고정 → 아이콘만 → 서랍으로 바뀐다. 기준은 화면이 아니라 `ui-app-shell` 상자의 폭이다.\n\n## 마크업\n\n```html\n<div class=\"ui-app-shell ui-app-shell--rail\" data-ui=\"app-shell\">\n  <a class=\"ui-app-shell__skip\" href=\"#main\">본문으로 건너뛰기</a>\n  <div class=\"ui-app-shell__grid\">\n    <div class=\"ui-app-shell__side\"><nav class=\"ui-sidebar\" data-ui=\"sidebar\" data-select aria-label=\"주 메뉴\">…</nav></div>\n    <header class=\"ui-app-shell__top\">\n      <button class=\"ui-btn ui-btn--ghost ui-btn--icon ui-app-shell__menu\" data-ui-open=\"drawer\" aria-label=\"메뉴 열기\">…</button>\n      <h1 class=\"ui-app-shell__title\">홈</h1><div class=\"ui-app-shell__spacer\"></div>\n      <div class=\"ui-app-shell__actions\">…</div>\n    </header>\n    <main class=\"ui-app-shell__main\" id=\"main\" tabindex=\"-1\">…</main>\n    <aside class=\"ui-app-shell__detail\" id=\"detail\" aria-label=\"상세\" hidden>…</aside>\n  </div>\n  <dialog class=\"ui-overlay ui-overlay--drawer ui-app-shell__drawer\" id=\"drawer\" data-ui=\"drawer\" aria-label=\"주 메뉴\">\n    <section class=\"ui-drawer ui-drawer--left\">…<nav class=\"ui-sidebar\" data-ui=\"sidebar\" data-select>…</nav></section>\n  </dialog>\n</div>\n```\n\n- 1024px 이상: 사이드바 240px 고정. 상세 패널은 오른쪽 320px 열이다.\n- 768px 이상 1024px 미만: 기본은 같은 사이드바. `ui-app-shell--rail`이면 64px 아이콘 막대가 되고, 글자는 화면 낭독기용으로만 남는다. 상세 패널은 본문 위에 뜬다.\n- 768px 미만: 사이드바가 숨고 `__menu` 단추가 `Drawer`를 연다. `__menu`는 위 내비게이션의 메뉴 단추(`ui-top-nav__toggle`)와 같은 40px(`control-md`)다. 상단 막대의 다른 단추는 32px(`control-sm`) 그대로다.\n- 서랍 안 사이드바(`ui-app-shell__drawer`)는 휴대폰 메뉴(`MobileNav`의 전체 화면 메뉴)와 한 모양이다. 좌우 여백 16px이 시작선이고 눌리는 행(`ui-sidebar__list`, `ui-tree`)은 8px 밖으로 나가 글자가 그 선에 선다. 항목 글자 15px/24px·높이 `control-lg`, 현재 쪽은 `accent-soft` 바탕 + `accent-text`, 표면은 서랍의 `surface-raised`다.\n- 높이는 부모가 준다. 앱에서는 `height: 100dvh`인 부모 안에 둔다.\n\n## 사이드와 본문의 바탕\n\n- 사이드 영역(`__side`)은 회색 `bg-side`, 본문(`__main`)은 흰 `bg`다. 두 영역 사이에는 선이 없다. 바탕 차이가 경계다.\n- 사이드 안 현재 항목(`aria-current=\"page\"`)은 흰 면(`surface`)에 `shadow-xs`와 1px `border` 고리를 둔다. 아이콘은 `key`, 개수는 `text-2`다. 아이콘 막대(`--rail`, 768px 이상 1024px 미만)의 현재 항목도 같은 흰 면이다.\n- 사이드 안 hover는 `bg-side-hover`, 눌림은 `surface-pressed`다. `surface-hover`는 회색 사이드 위에서 거의 보이지 않아 쓰지 않는다. hover는 마우스가 있는 화면(`@media (hover: hover)`)에서만 칠한다.\n- 어두운 테마에서는 본문 `bg`(16%)보다 사이드 `bg-side`(18.5%)가 조금 밝고, 현재 항목 `surface`(24.5%)가 그보다 밝다.\n\n## 좁은 폭\n\n기준은 화면이 아니라 `ui-app-shell` 상자의 폭이다(`@container ui-app-shell`).\n\n- 1024px 이상: 사이드 240px 고정. 상세(`__detail`)는 본문 오른쪽 320px 열로 열리고 본문이 그만큼 좁아진다. 목록 화면은 행을 누르면 `Armatura.appShell.openDetail(\"detail\", 누른 행)`을 부르고, 상세 안의 닫기 단추에 `data-ui-close`를 단다. 본문의 `[data-collapse]` 열은 상세가 열린 동안 접힌다.\n- 768px 이상 1024px 미만: 상세는 본문 위에 그림자(`shadow-lg`)를 두고 뜬다. 본문 폭은 그대로다.\n- 767px 이하(390px 휴대폰 포함): 사이드가 숨고 상단 막대의 `__menu` 단추가 서랍을 연다. 상단 막대·본문 좌우 여백은 16px, 본문 아래 여백은 32px이다. 검색 칸은 돋보기 단추(`__search-icon`)로 바뀐다. 상세는 화면 폭 전체(`min(320px, 100%)`)를 덮는다.\n- 서랍 안 현재 항목은 흰 면이 아니라 `accent-soft` 바탕 + `accent-text`다. 서랍의 면이 `surface-raised`(흰색)라 흰 면 강조가 보이지 않기 때문이다. 휴대폰 메뉴(`MobileNav`의 전체 화면 메뉴)와 같은 표시다.\n- 본문 바닥에 주 동작 단추를 붙이려면 `__main`의 마지막 자식으로 `ActionBar`(`ui-action-bar`)를 둔다. 767px 이하에서 본문 스크롤 바닥에 붙고, 본문 여백만큼 음수 여백을 써서 좌우 가장자리까지 닿는다.\n\n## 행동\n\n- 사이드바 두 벌(데스크톱·서랍)의 선택 항목을 맞춘다. 서랍에서 고르면 서랍이 닫힌다.\n- 단추 `data-ui-toggle=\"상세 id\"`가 상세 패널을 열고 닫고 `aria-expanded`를 맞춘다. 패널 안 `[data-ui-close]`도 닫는다. `Armatura.appShell.toggleDetail(id)`.\n- 서랍은 `Drawer`의 규약 그대로다(Esc, 포커스 가두기와 복귀).\n\n## 움직임\n\n서랍은 `Drawer`와 같다. 열림 `duration-slow`, 닫힘 `duration-medium`, `blur-small`. 건너뛰기 링크는 `duration-quick`으로 나타난다.\n\n## 소비자가 주는 것\n\n- 사이드바 항목, 상단 막대 내용, 본문, 상세 내용. 사이드바 항목은 서랍에 같은 순서로 한 벌 더 둔다.\n\n## 해야 할 것\n\n- landmark를 지킨다: `nav`·`header`·`main`·`aside`. 건너뛰기 링크가 `main`을 가리키게 한다.\n- 본문은 `content-max`(1200px)에서 멈추고 가운데에 놓인다. 좌우 여백은 「최소 32px」과 「최대 폭을 넘는 만큼의 절반」 중 큰 값이고, 상단 막대도 같은 식이라 상단 막대의 제목과 본문의 제목이 한 세로선에서 시작한다. 끝까지 쓰려면 `.ui-app-shell { --_content: 100%; }`.\n- 상세 칸은 **목록을 떠나지 않는 상세**다(`patterns.md`). 막이 없고 본문은 계속 눌린다. `Armatura.appShell.openDetail(id, opener)`로 열면 옆에서 미끄러져 들어오고 머리(`ui-app-shell__detail-head`, 56px: `__detail-title`·닫기)로 포커스가 간다. Esc·닫기(`data-ui-close`)는 opener 로 포커스를 돌려준다. `closeDetail(id)`·`toggleDetail(id)`도 있다.\n- 상세가 열리면 본문 안의 `[data-collapse]` 요소(표의 덜 중요한 열)가 접힌다. 접히는 값은 상세가 갖는다.\n- 행 하나를 읽는 넓은 상세는 `ui-app-shell--wide-detail`(480px)이다. 기본은 320px.\n- 사이드바 이름 줄(`ui-sidebar__brand`)은 상단 막대와 같은 높이(56px)에 같은 아래 선을 둔다. 두 선이 한 줄로 이어진다.\n\n## 하지 말 것\n\n- 본문 말고 `body`가 스크롤하게 하지 않는다.\n- 서랍 안 사이드바에 데스크톱과 다른 항목을 두지 않는다.\n\n## 상단 막대 높이\n\n상단 막대 안의 단추는 CSS가 `control-sm`(32px)로 맞춘다. 검색 칸은 `ui-input--sm`을 쓴다. 한 줄에 놓인 조작 요소의 높이를 하나로 맞추기 위해서다.\n",
    "previewHeight": 760,
    "thumb": true,
    "usedIn": [
@@ -3599,7 +3802,7 @@ window.SystemData = {
    "group": "Layout",
    "summary": "내용을 묶는 면. 기본 카드, 눌리는 카드, 움푹한 카드가 있다.",
    "readme": true,
-   "readmeSource": "내용을 묶는 면. 기본 카드, 눌리는 카드, 움푹한 카드가 있다.\n\n## 언제 쓰나\n\n- 서로 관련된 제목·메타·본문·동작을 한 덩어리로 보이고 싶을 때 쓴다.\n- 눌러서 다른 화면으로 가는 목록 항목은 `ui-card--interactive`를 단 `a`다.\n- 배경과 구분이 약한 보조 설명은 `ui-card--sunken`이다.\n- 카드 안에 카드를 겹치지 않는다.\n\n## 마크업\n\n```html\n<article class=\"ui-card\">\n  <div class=\"ui-card__head\">\n    <div>\n      <h3 class=\"ui-card__title\">3분기 보고서</h3>\n      <div class=\"ui-card__meta\">김하늘 · 3분 전 수정</div>\n    </div>\n    <span class=\"ui-badge ui-badge--success\"><span class=\"ui-badge__dot\"></span>게시됨</span>\n  </div>\n  <div class=\"ui-card__body\">…</div>\n  <div class=\"ui-card__foot\">\n    <button type=\"button\" class=\"ui-btn ui-btn--primary\">저장</button>\n  </div>\n</article>\n\n<a class=\"ui-card ui-card--interactive\" href=\"/teams/1\" aria-current=\"true\">…</a>\n```\n\n- 부분: `ui-card__head` · `ui-card__title` · `ui-card__meta` · `ui-card__body` · `ui-card__foot` · `ui-card__end`.\n- 카드는 세로로 흐른다. 같은 줄의 카드가 높이를 맞추면 발(`__foot`)과 끝 줄(`__end`, 큰 숫자·링크 줄처럼 바닥에 둘 것)이 **바닥에 붙어** 줄마다 수평선이 맞는다.\n- 카드에서 이동하는 길은 하나다. 카드 전체가 눌리거나(`ui-card--interactive`), 눌리지 않는 카드의 머리 오른쪽 끝에 더 보기 링크(`ui-link--more`)를 둔다. 둘을 함께 두지 않는다.\n- `ui-card--compact`: 대시보드처럼 작은 카드가 여럿 놓이는 자리. 여백 위아래 16·좌우 20, 제목 15px, 본문 13px/20px. 기본 카드는 문서처럼 넉넉한 자리에 쓴다.\n- 선택된 눌리는 카드는 `aria-current=\"true\"`(또는 `aria-selected=\"true\"`)로 건다.\n- 평소 면은 그림자 없이 `border`로 가른다. 눌리는 카드만 hover에서 테두리가 `border-strong`으로 바뀌고 `shadow-sm`이 붙는다.\n\n## 소비자가 주는 것\n\n- 제목 글자와 알맞은 제목 단계(`h2`~`h4`).\n- 눌리는 카드는 `a`와 `href`. 카드 전체가 하나의 링크다.\n- 선택 상태의 `aria-current`.\n- 발에 둘 동작. 주 단추는 오른쪽 끝에 하나다.\n\n## 해야 할 것\n\n- 카드 하나에 동작 하나를 기본으로 한다.\n- 선택된 카드는 테두리와 옅은 바탕이 함께 바뀐다. 접근성 이름(`aria-current`)도 단다.\n- 묶음 간격은 부모의 `gap`이 준다.\n- 눌리는 카드의 포커스 링을 그대로 둔다.\n\n## 하지 말 것\n\n- 눌리는 카드 안에 단추나 링크를 또 넣지 않는다. 중첩 조작 요소는 키보드와 낭독기에서 깨진다.\n- 평소 카드에 그림자를 주지 않는다.\n- `div`에 클릭만 달아 눌리는 카드를 만들지 않는다.\n- 제목 없이 내용만 담은 카드를 만들지 않는다. 낭독기에서 무엇인지 알 수 없다.\n",
+   "readmeSource": "내용을 묶는 면. 기본 카드, 눌리는 카드, 움푹한 카드가 있다.\n\n## 언제 쓰나\n\n- 서로 관련된 제목·메타·본문·동작을 한 덩어리로 보이고 싶을 때 쓴다.\n- 눌러서 다른 화면으로 가는 목록 항목은 `ui-card--interactive`를 단 `a`다.\n- 배경과 구분이 약한 보조 설명은 `ui-card--sunken`이다.\n- 카드 안에 카드를 겹치지 않는다.\n\n## 마크업\n\n```html\n<article class=\"ui-card\">\n  <div class=\"ui-card__head\">\n    <div>\n      <h3 class=\"ui-card__title\">3분기 보고서</h3>\n      <div class=\"ui-card__meta\">김하늘 · 3분 전 수정</div>\n    </div>\n    <span class=\"ui-badge ui-badge--success\"><span class=\"ui-badge__dot\"></span>게시됨</span>\n  </div>\n  <div class=\"ui-card__body\">…</div>\n  <div class=\"ui-card__foot\">\n    <button type=\"button\" class=\"ui-btn ui-btn--primary\">저장</button>\n  </div>\n</article>\n\n<a class=\"ui-card ui-card--interactive\" href=\"/teams/1\" aria-current=\"true\">…</a>\n```\n\n- 부분: `ui-card__head` · `ui-card__title` · `ui-card__meta` · `ui-card__body` · `ui-card__foot` · `ui-card__end`.\n- 카드는 세로로 흐른다. 같은 줄의 카드가 높이를 맞추면 발(`__foot`)과 끝 줄(`__end`, 큰 숫자·링크 줄처럼 바닥에 둘 것)이 **바닥에 붙어** 줄마다 수평선이 맞는다.\n- 카드에서 이동하는 길은 하나다. 카드 전체가 눌리거나(`ui-card--interactive`), 눌리지 않는 카드의 머리 오른쪽 끝에 더 보기 링크(`ui-link--more`)를 둔다. 둘을 함께 두지 않는다.\n- `ui-card--compact`: 대시보드처럼 작은 카드가 여럿 놓이는 자리. 여백 위아래 16·좌우 20, 제목 15px, 본문 13px/20px. 기본 카드는 문서처럼 넉넉한 자리에 쓴다.\n- 선택된 눌리는 카드는 `aria-current=\"true\"`(또는 `aria-selected=\"true\"`)로 건다.\n- 평소 면은 그림자 없이 `border`로 가른다. 눌리는 카드만 hover에서 테두리가 `border-strong`으로 바뀌고 `shadow-sm`이 붙는다. hover는 마우스가 있는 기기에서만 걸린다(`(hover: hover)`). 누르는 순간에는 99%로 살짝 줄고 그림자가 빠진다.\n\n### 상품 카드\n\n```html\n<a class=\"ui-card ui-card--product ui-card--interactive\" href=\"/goods/12\">\n  <div class=\"ui-aspect ui-aspect--1-1\"><img src=\"/goods/12.jpg\" alt=\"린넨 셔츠 아이보리\"></div>\n  <h3 class=\"ui-card__title\">린넨 셔츠</h3>\n  <p class=\"ui-card__body\">통기성 좋은 여름 린넨, 아이보리</p>\n  <span class=\"ui-card__price\">39,000원</span>\n</a>\n```\n\n- `ui-card--product`는 테두리·여백·바탕이 없다. 사진은 폭 전체의 1:1 정사각이고 모서리는 `radius-lg`다. `img`를 바로 두거나 `AspectRatio`로 감싼다.\n- 이름은 `title` 한 줄, 설명은 `body-sm` 한 줄이며 넘치면 말줄임표다. 가격(`ui-card__price`)은 `title`에 `tabular-nums`다.\n- 눌리는 상품 카드는 hover에서 사진만 살짝 어두워진다.\n- 열 수는 카드가 아니라 감싸는 격자가 정한다. 권하는 열 수는 1200px 이상 4열, 768px 이상 3열, 그 아래 2열이다. 390px 2열(간격 16px, 화면 여백 16px)에서 사진은 약 170px 정사각이다.\n\n## 소비자가 주는 것\n\n- 제목 글자와 알맞은 제목 단계(`h2`~`h4`).\n- 눌리는 카드는 `a`와 `href`. 카드 전체가 하나의 링크다.\n- 선택 상태의 `aria-current`.\n- 발에 둘 동작. 주 단추는 오른쪽 끝에 하나다.\n\n## 해야 할 것\n\n- 카드 하나에 동작 하나를 기본으로 한다.\n- 선택된 카드는 테두리와 옅은 바탕이 함께 바뀐다. 접근성 이름(`aria-current`)도 단다.\n- 묶음 간격은 부모의 `gap`이 준다.\n- 눌리는 카드의 포커스 링을 그대로 둔다.\n\n## 하지 말 것\n\n- 눌리는 카드 안에 단추나 링크를 또 넣지 않는다. 중첩 조작 요소는 키보드와 낭독기에서 깨진다.\n- 평소 카드에 그림자를 주지 않는다.\n- `div`에 클릭만 달아 눌리는 카드를 만들지 않는다.\n- 제목 없이 내용만 담은 카드를 만들지 않는다. 낭독기에서 무엇인지 알 수 없다.\n",
    "previewHeight": 520,
    "thumb": true,
    "usedIn": [
@@ -4801,8 +5004,8 @@ window.SystemData = {
    "group": "Layout",
    "summary": "행과 열로 읽는 데이터 표의 마크업 층. 행 높이, 고정 열, 선택·동작·펼침 열, 정렬 머리, 불러오는 중과 빈 상태까지 클래스로 입힌다. 표는 읽기용이다 — 찾기·고르기·쪽 나눔이 필요하면 `DataTable`을 쓴다.",
    "readme": true,
-   "readmeSource": "행과 열로 읽는 데이터 표의 마크업 층. 행 높이, 고정 열, 선택·동작·펼침 열, 정렬 머리, 불러오는 중과 빈 상태까지 클래스로 입힌다. 표는 읽기용이다 — 찾기·고르기·쪽 나눔이 필요하면 `DataTable`을 쓴다.\n\n## 언제 쓰나\n\n- 같은 속성을 가진 항목 여럿을 비교하며 읽을 때 쓴다(주문 목록, 팀원 목록).\n- 행이 20개를 넘거나 찾기·고르기·일괄 처리가 필요하면 `DataTable`이 맞다. 이 문서의 클래스는 `DataTable` 안에서도 그대로 쓰인다.\n- 항목마다 읽을 것이 많고 속성이 적으면 `Card` 목록이 낫다.\n\n## 마크업\n\n```html\n<div class=\"ui-table-wrap ui-table-wrap--scroll\" style=\"--_max:480px\">\n  <table class=\"ui-table ui-table--compact ui-table--fixed\">\n    <caption>팀원</caption>\n    <thead><tr>\n      <th scope=\"col\" class=\"ui-table__select\">…ui-check…</th>\n      <th scope=\"col\" class=\"ui-table__sticky\" aria-sort=\"ascending\">\n        <button type=\"button\" class=\"ui-table__sort\">이름 <svg>\n          <polyline class=\"ui-table__sort-up\" …/><polyline class=\"ui-table__sort-down\" …/></svg></button>\n      </th>\n      <th scope=\"col\" class=\"ui-table__num\">프로젝트</th>\n      <th scope=\"col\" class=\"ui-table__actions\"><span class=\"ui-sr-only\">동작</span></th>\n    </tr></thead>\n    <tbody>\n      <tr aria-selected=\"true\">\n        <td class=\"ui-table__select\">…</td>\n        <td class=\"ui-table__sticky\"><span class=\"ui-table__primary\">김하늘</span>\n          <span class=\"ui-table__sub\">haneul.kim@example.com</span></td>\n        <td class=\"ui-table__num\">12</td>\n        <td class=\"ui-table__actions\"><button class=\"ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm\" aria-label=\"…\">…</button></td>\n      </tr>\n    </tbody>\n  </table>\n</div>\n```\n\n| 클래스 | 뜻 |\n| --- | --- |\n| `ui-table--compact` · `--comfortable` | 셀 세로 `space-6` · `space-16`(기본 `space-12`) |\n| `ui-table--fixed` | 고정 배치. 열 너비는 `col`로 준다 |\n| `ui-table-wrap--scroll` | 세로 스크롤. 높이는 `--_max`(기본 480px), 머리는 위에 붙는다 |\n| `ui-table__sticky` | 첫 열 고정. 오른쪽 구분선은 같은 칸의 안쪽 그림자(`inset -1px 0 var(--border)`)라 아래 선과 끊기지 않는다 |\n| `ui-table__select` | 선택 열(폭 40px, `ui-check`를 가운데). 선택된 행은 `aria-selected=\"true\"` |\n| `ui-table__actions` | 행 동작 열. 포인터에서는 행에 올리거나 포커스가 들어올 때만 진하고, 터치에서는 늘 보인다 |\n| `ui-table__truncate` | 안쪽 요소를 한 줄로 줄인다. 폭은 `--_w`(기본 240px). `title`로 전체를 보인다 |\n| `ui-table__sub` | 칸 안의 두 번째 줄(`text-3`) |\n| `[data-collapse]`(th·td) | 상세 칸이 열려 본문이 좁아지면 접히는 열. 같은 열의 머리와 칸에 모두 단다 |\n| `ui-table__group` · `ui-table__group-name` | 묶음 머리 행(`tr`). 아래 행들을 묶는 이름 줄로, 바탕이 `surface-sunken` 한 단계이고 이름은 굵다. 보조 줄은 `ui-table__sub`, 묶음 합계는 오른쪽 `ui-table__num` 칸이다 |\n| `ui-table__expand` · `tr.ui-table__detail` | 펼침 단추(`aria-expanded`)와 `colspan` 상세 행 |\n| `ui-table__sort` | 정렬 머리 단추. 모양이 `aria-sort`를 따른다(위아래 → 위 → 아래) |\n| `tbody[aria-busy=\"true\"]` · `tr.ui-table__loading` | 스켈레톤 행 |\n| `tr.ui-table__empty` | 빈 행. 안에 `ui-empty ui-empty--compact` |\n| `ui-table__primary` · `ui-table__num` · `ui-table__row--interactive` | 첫 열 주된 글자 · 숫자 열 · 눌리는 행 |\n\n- 머리 칸은 둘로 갈린다. `thead`·`scope=\"col\"`은 옅은 바탕에 위에 붙는 열 머리이고, `tbody`의 `<th scope=\"row\">`는 칸처럼 읽히는 행 머리(본문 글자색, 12px 아닌 13px, 붙지 않음)다.\n- 열 머리는 낱말 단위로 줄을 바꾼다. 긴 머리가 열을 넓히지 않는다. 숫자 열 머리(`ui-table__num`)와 동작 열만 한 줄이다.\n\n## 움직임\n\n- 데이터를 읽는 표는 움직이지 않는다. 정렬·필터로 행이 바뀌어도 애니메이션이 없다.\n- 움직이는 것은 펼침 갈매기의 회전(`duration-fast`)뿐이다.\n\n## 소비자가 주는 것\n\n- `caption`이나 `aria-label`, 모든 머리 칸의 `scope=\"col\"`.\n- 정렬 머리의 `aria-sort`와 정렬 처리, 선택 상태, 행 클릭·Enter 처리. 이 모두를 대신 해 주는 것이 `DataTable`이다.\n- 숫자는 천 단위 쉼표를 찍고 단위는 머리에 둔다.\n\n## 해야 할 것\n\n- 숫자 열은 오른쪽으로 맞춘다. 상태는 낱말이 든 `Badge`로 보인다.\n- 아이콘 단추에는 `aria-label`을 단다.\n- 불러오는 중에는 `aria-busy`와 스켈레톤을, 비면 첫 동작이 있는 빈 행을 둔다.\n\n## 하지 말 것\n\n- 화면 배치를 잡으려고 표를 쓰지 않는다.\n- 행 전체를 누르게 하면서 안에 단추를 겹쳐 두지 않는다.\n- 상태를 점이나 색 하나로만 말하지 않는다.\n- 행 높이 변형이나 `--_max`를 인라인 값으로 새로 만들지 않는다. 정해진 변형 중에서 고른다.\n\n## 좁은 폭과 넘침\n\n- 숫자 칸(`ui-table__num`)은 본문 글꼴에 `tabular-nums`다. 같은 화면의 다른 금액과 숫자 모양이 같다.\n- `ui-table-wrap`이 가로로 넘치면 더 있는 쪽 끝에 안쪽 그림자가 생긴다. 넘침은 스크립트(`bundle.js` 코어)가 재어 `data-overflow-start`·`data-overflow-end`를 단다. 첫 열이 고정된 표는 시작 쪽 그림자 대신 고정 칸의 구분선이 그 몫을 한다.\n- 감싸개는 표와 그림자를 한 칸에 겹치는 격자(`minmax(min-content, 1fr)`)다. 표 말고 다른 요소를 감싸개에 직접 넣지 않는다.\n- 상세 행 안에 하위 표(`td > .ui-table`)를 두면 칸 여백 없이 부모 열 격자에 붙는다. DataTable이 부모 열 폭을 복사해 숫자 열을 위아래로 맞춘다.\n",
-   "previewHeight": 1180,
+   "readmeSource": "행과 열로 읽는 데이터 표의 마크업 층. 행 높이, 고정 열, 선택·동작·펼침 열, 정렬 머리, 불러오는 중과 빈 상태까지 클래스로 입힌다. 표는 읽기용이다 — 찾기·고르기·쪽 나눔이 필요하면 `DataTable`을 쓴다.\n\n## 언제 쓰나\n\n- 같은 속성을 가진 항목 여럿을 비교하며 읽을 때 쓴다(주문 목록, 팀원 목록).\n- 행이 20개를 넘거나 찾기·고르기·일괄 처리가 필요하면 `DataTable`이 맞다. 이 문서의 클래스는 `DataTable` 안에서도 그대로 쓰인다.\n- 항목마다 읽을 것이 많고 속성이 적으면 `Card` 목록이 낫다.\n\n## 마크업\n\n```html\n<div class=\"ui-table-wrap ui-table-wrap--scroll\" style=\"--_max:480px\">\n  <table class=\"ui-table ui-table--compact ui-table--fixed\">\n    <caption>팀원</caption>\n    <thead><tr>\n      <th scope=\"col\" class=\"ui-table__select\">…ui-check…</th>\n      <th scope=\"col\" class=\"ui-table__sticky\" aria-sort=\"ascending\">\n        <button type=\"button\" class=\"ui-table__sort\">이름 <svg>\n          <polyline class=\"ui-table__sort-up\" …/><polyline class=\"ui-table__sort-down\" …/></svg></button>\n      </th>\n      <th scope=\"col\" class=\"ui-table__num\">프로젝트</th>\n      <th scope=\"col\" class=\"ui-table__actions\"><span class=\"ui-sr-only\">동작</span></th>\n    </tr></thead>\n    <tbody>\n      <tr aria-selected=\"true\">\n        <td class=\"ui-table__select\">…</td>\n        <td class=\"ui-table__sticky\"><span class=\"ui-table__primary\">김하늘</span>\n          <span class=\"ui-table__sub\">haneul.kim@example.com</span></td>\n        <td class=\"ui-table__num\">12</td>\n        <td class=\"ui-table__actions\"><button class=\"ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm\" aria-label=\"…\">…</button></td>\n      </tr>\n    </tbody>\n  </table>\n</div>\n```\n\n| 클래스 | 뜻 |\n| --- | --- |\n| `ui-table--compact` · `--comfortable` | 셀 세로 `space-6` · `space-16`(기본 `space-12`) |\n| `ui-table--fixed` | 고정 배치. 열 너비는 `col`로 준다 |\n| `ui-table-wrap--scroll` | 세로 스크롤. 높이는 `--_max`(기본 480px), 머리는 위에 붙는다 |\n| `ui-table__sticky` | 첫 열 고정. 오른쪽 구분선은 같은 칸의 안쪽 그림자(`inset -1px 0 var(--border)`)라 아래 선과 끊기지 않는다 |\n| `ui-table__select` | 선택 열(폭 40px, `ui-check`를 가운데). 선택된 행은 `aria-selected=\"true\"` |\n| `ui-table__actions` | 행 동작 열. 포인터에서는 행에 올리거나 포커스가 들어올 때만 진하고, 터치에서는 늘 보인다 |\n| `ui-table__truncate` | 안쪽 요소를 한 줄로 줄인다. 폭은 `--_w`(기본 240px). `title`로 전체를 보인다 |\n| `ui-table__sub` | 칸 안의 두 번째 줄(`text-3`) |\n| `[data-collapse]`(th·td) | 상세 칸이 열려 본문이 좁아지면 접히는 열. 같은 열의 머리와 칸에 모두 단다 |\n| `ui-table__group` · `ui-table__group-name` | 묶음 머리 행(`tr`). 아래 행들을 묶는 이름 줄로, 바탕이 `surface-sunken` 한 단계이고 이름은 굵다. 보조 줄은 `ui-table__sub`, 묶음 합계는 오른쪽 `ui-table__num` 칸이다 |\n| `ui-table__expand` · `tr.ui-table__detail` | 펼침 단추(`aria-expanded`)와 `colspan` 상세 행 |\n| `ui-table__sort` | 정렬 머리 단추. 모양이 `aria-sort`를 따른다(위아래 → 위 → 아래) |\n| `tbody[aria-busy=\"true\"]` · `tr.ui-table__loading` | 스켈레톤 행 |\n| `tr.ui-table__empty` | 빈 행. 안에 `ui-empty ui-empty--compact` |\n| `ui-table__primary` · `ui-table__num` · `ui-table__row--interactive` | 첫 열 주된 글자 · 숫자 열 · 눌리는 행. 눌리는 행은 포인터를 올리면(`hover: hover` 화면만) `surface-hover`, 누르는 동안 `surface-pressed`다 |\n| `ui-table--stack` + `ui-table-wrap--stack` | 감싸개가 600px 미만이면 행을 2~3줄 목록 모양으로 쌓는다. 칸 자리는 `data-narrow`(아래 「좁은 폭」) |\n\n- 머리 칸은 둘로 갈린다. `thead`·`scope=\"col\"`은 옅은 바탕에 위에 붙는 열 머리이고, `tbody`의 `<th scope=\"row\">`는 칸처럼 읽히는 행 머리(본문 글자색, 12px 아닌 13px, 붙지 않음)다.\n- 열 머리는 낱말 단위로 줄을 바꾼다. 긴 머리가 열을 넓히지 않는다. 숫자 열 머리(`ui-table__num`)와 동작 열만 한 줄이다.\n\n## 움직임\n\n- 데이터를 읽는 표는 움직이지 않는다. 정렬·필터로 행이 바뀌어도 애니메이션이 없다.\n- 움직이는 것은 펼침 갈매기의 회전(`duration-fast`)뿐이다.\n\n## 소비자가 주는 것\n\n- `caption`이나 `aria-label`, 모든 머리 칸의 `scope=\"col\"`.\n- 정렬 머리의 `aria-sort`와 정렬 처리, 선택 상태, 행 클릭·Enter 처리. 이 모두를 대신 해 주는 것이 `DataTable`이다.\n- 숫자는 천 단위 쉼표를 찍고 단위는 머리에 둔다.\n\n## 해야 할 것\n\n- 숫자 열은 오른쪽으로 맞춘다. 상태는 낱말이 든 `Badge`로 보인다.\n- 아이콘 단추에는 `aria-label`을 단다.\n- 불러오는 중에는 `aria-busy`와 스켈레톤을, 비면 첫 동작이 있는 빈 행을 둔다.\n\n## 하지 말 것\n\n- 화면 배치를 잡으려고 표를 쓰지 않는다.\n- 행 전체를 누르게 하면서 안에 단추를 겹쳐 두지 않는다.\n- 상태를 점이나 색 하나로만 말하지 않는다.\n- 행 높이 변형이나 `--_max`를 인라인 값으로 새로 만들지 않는다. 정해진 변형 중에서 고른다.\n\n## 좁은 폭과 넘침\n\n- 숫자 칸(`ui-table__num`)은 본문 글꼴에 `tabular-nums`다. 같은 화면의 다른 금액과 숫자 모양이 같다.\n- `ui-table-wrap`이 가로로 넘치면 더 있는 쪽 끝에 안쪽 그림자가 생긴다. 넘침은 스크립트(`bundle.js` 코어)가 재어 `data-overflow-start`·`data-overflow-end`를 단다. 첫 열이 고정된 표는 시작 쪽 그림자 대신 고정 칸의 구분선이 그 몫을 한다.\n- 감싸개는 표와 그림자를 한 칸에 겹치는 격자(`minmax(min-content, 1fr)`)다. 표 말고 다른 요소를 감싸개에 직접 넣지 않는다.\n- 상세 행 안에 하위 표(`td > .ui-table`)를 두면 칸 여백 없이 부모 열 격자에 붙는다. DataTable이 부모 열 폭을 복사해 숫자 열을 위아래로 맞춘다.\n\n## 좁은 폭\n\n수식어가 없는 `ui-table`은 390px에서도 표 모양을 지키고 가로로 스크롤한다. 행을 목록 모양으로 쌓으려면 표에 `ui-table--stack`, 감싸개에 `ui-table-wrap--stack`을 단다. 감싸개가 컨테이너(`ui-table-stack`)이고, 감싸개 폭이 600px보다 좁을 때만 쌓는다. `DataTable`은 이 수식어를 스스로 단다.\n\n```html\n<div class=\"ui-table-wrap ui-table-wrap--stack\">\n  <table class=\"ui-table ui-table--stack\">\n    <thead>…</thead>\n    <tbody><tr>\n      <td data-narrow=\"title\"><span class=\"ui-table__primary\">A-20418</span><span class=\"ui-table__sub\">무선 이어폰 외 1건</span></td>\n      <td data-narrow=\"meta\">김하늘</td>\n      <td data-narrow=\"end\"><span class=\"ui-badge ui-badge--info\">…배송 중</span></td>\n      <td class=\"ui-table__num\" data-narrow=\"end\">128,000원</td>\n    </tr></tbody>\n  </table>\n</div>\n```\n\n| `data-narrow` | 600px 미만에서 |\n| --- | --- |\n| `title` | 1행 왼쪽. 남은 폭을 다 쓰고, `ui-table__sub`가 그 아래 둘째 줄이 된다 |\n| `end` | 1행 오른쪽, 한 줄. 금액·상태·동작 단추 |\n| `meta` | 2행. 칸끼리 「 · 」로 이어진 한 줄이고 `type-body-sm`·`text-2`다 |\n| `hide` | 숨김 |\n| (없음) | `td`는 `meta`, `tbody`의 행 머리 `th`는 `title`로 본다 |\n\n- 열 머리(`thead`)는 화면에서만 숨고 화면 낭독기에는 남는다. 칸 여백·선·바탕은 없어지고 행이 바탕과 아래 선을 맡는다. 행 여백은 `space-12` `space-16`, 최소 높이는 44px다.\n- 선택 칸(`ui-table__select`)과 `[data-collapse]` 칸은 숨는다. 표에 `data-narrow-select`를 달면 선택 칸이 1행 맨 앞에 나온다.\n- 고정 열(`ui-table__sticky`)과 가로 넘침 그림자는 이 폭에서 꺼진다. 상세 행·묶음 머리 행·빈 행은 한 칸이 줄을 다 쓴다.\n- 390px 캡처에서 볼 것: 표가 가로로 밀리지 않는가, 1행 오른쪽 값이 줄을 바꾸지 않는가, 2행 첫 값 앞에 「·」가 없는가.\n",
+   "previewHeight": 1560,
    "thumb": true,
    "usedIn": [
     {
@@ -5012,7 +5215,7 @@ window.SystemData = {
    "group": "Navigation",
    "summary": "휴대폰 아래 탭 막대와, 위쪽 막대의 메뉴 단추로 여는 전체 화면 메뉴다.",
    "readme": true,
-   "readmeSource": "휴대폰 아래 탭 막대와, 위쪽 막대의 메뉴 단추로 여는 전체 화면 메뉴다.\n\n## 언제 쓰나\n\n- 주요 화면이 넷~다섯일 때 아래 탭 막대(`ui-mobile-nav`)를 쓴다. 여섯이 넘으면 전체 화면 메뉴로 보낸다.\n- `TopNav`나 상단 막대의 메뉴 단추가 열 패널은 전체 화면 메뉴(`ui-mobile-menu`)다.\n\n## 마크업\n\n```html\n<nav class=\"ui-mobile-nav ui-mobile-nav--fixed\" data-ui=\"mobile-nav\" data-select aria-label=\"하단 메뉴\">\n  <a class=\"ui-mobile-nav__item\" href=\"/\" aria-current=\"page\">\n    <span class=\"ui-mobile-nav__icon\"><i class=\"ui-icon\" data-icon=\"house\"></i><i class=\"ui-icon\" data-icon=\"house\" data-weight=\"fill\"></i></span>\n    <span class=\"ui-mobile-nav__label\">홈</span>\n  </a>\n  …\n</nav>\n\n<dialog class=\"ui-mobile-menu\" id=\"menu\" data-ui=\"mobile-menu\" aria-label=\"메뉴\">\n  <div class=\"ui-mobile-menu__panel\">\n    <div class=\"ui-mobile-menu__head\"><p class=\"ui-mobile-menu__title\">메뉴</p><button data-ui-close aria-label=\"메뉴 닫기\">…</button></div>\n    <nav class=\"ui-mobile-menu__body\">\n      <ul class=\"ui-mobile-menu__list\"><li><a class=\"ui-mobile-menu__link\" href=\"/\">홈</a></li></ul>\n    </nav>\n    <div class=\"ui-mobile-menu__foot\">…</div>\n  </div>\n</dialog>\n```\n\n- 탭 항목은 아이콘을 두 벌(보통·`fill`) 넣는다. 선택(`aria-current=\"page\"`)이면 채운 아이콘과 `accent-text` 글자로 바뀐다.\n- 막대 아래는 `env(safe-area-inset-bottom)`만큼 비운다. `--fixed`는 화면 아래에 붙인다.\n- 전체 화면 메뉴는 앱 틀(`AppShell`)의 사이드바 서랍과 한 모양이다. 표면은 두 테마 모두 `surface-raised`, 링크 글자는 15px/24px(높이 `control-lg`), 현재 쪽(`aria-current=\"page\"`)은 `accent-soft` 바탕 + `accent-text` 600이다.\n- 본문(`__body`)의 좌우 여백 16px이 시작선 하나다. 묶음 제목과 입력 칸은 이 선에서 시작하고, 눌리는 행(`__list`, 본문 바로 안의 `ui-tree`·`ui-sidebar__list`)은 안쪽 여백 8px만큼 음수 여백으로 밖으로 나가 글자가 같은 16px 선에 선다.\n- 바닥(`__foot`)은 위 선, 16px 여백, 단추가 폭을 나눠 가지는 구성이다. 앱 틀 서랍에 바닥을 둘 때도 `ui-drawer__foot`(480px 이하에서 같은 구성)을 쓴다.\n\n## 행동\n\n- 탭 막대: `data-select`가 있으면 누른 탭이 선택되고 `ui-mobile-nav:select`(`detail.item`)가 뜬다.\n- 전체 화면 메뉴: 여는 단추 `data-ui-open=\"id\"`, 닫는 단추 `data-ui-close`. 링크를 누르거나 Esc를 누르면 닫힌다. 메뉴는 `<dialog>`이고 `showModal()`로 열려, 뒤 문서는 브라우저가 비활성으로 두고 닫히면 포커스가 단추로 돌아온다. 이름은 `<dialog>`의 `aria-label`이다. `Armatura.mobileNav.open(id)` · `close(id)`.\n\n## 움직임\n\n전체 화면 메뉴는 옆에서 들어온다. 열림 `duration-slow`, 닫힘 `duration-medium`, `blur-small`, `ease-smooth-out`. 탭 아이콘 전환은 `duration-quick`.\n\n## 소비자가 주는 것\n\n- 탭 항목(아이콘·글자), 메뉴 링크, 하단 동작 단추.\n\n## 해야 할 것\n\n- 탭 글자는 짧게(두~네 글자) 쓴다. 아이콘만 두지 않는다.\n- 본문 아래가 탭 막대에 가리지 않게 `--fixed`를 쓸 때는 본문에 막대 높이만큼 여백을 둔다.\n\n## 하지 말 것\n\n- 탭이 여섯 개를 넘지 않게 한다.\n- 선택 표시를 색만으로 하지 않는다(채운 아이콘이 같이 간다).\n",
+   "readmeSource": "휴대폰 아래 탭 막대와, 위쪽 막대의 메뉴 단추로 여는 전체 화면 메뉴다.\n\n## 언제 쓰나\n\n- 주요 화면이 넷~다섯일 때 아래 탭 막대(`ui-mobile-nav`)를 쓴다. 여섯이 넘으면 전체 화면 메뉴로 보낸다.\n- `TopNav`나 상단 막대의 메뉴 단추가 열 패널은 전체 화면 메뉴(`ui-mobile-menu`)다.\n\n## 마크업\n\n```html\n<nav class=\"ui-mobile-nav ui-mobile-nav--fixed\" data-ui=\"mobile-nav\" data-select aria-label=\"하단 메뉴\">\n  <a class=\"ui-mobile-nav__item\" href=\"/\" aria-current=\"page\">\n    <span class=\"ui-mobile-nav__icon\"><i class=\"ui-icon\" data-icon=\"house\"></i><i class=\"ui-icon\" data-icon=\"house\" data-weight=\"fill\"></i></span>\n    <span class=\"ui-mobile-nav__label\">홈</span>\n  </a>\n  …\n</nav>\n\n<dialog class=\"ui-mobile-menu\" id=\"menu\" data-ui=\"mobile-menu\" aria-label=\"메뉴\">\n  <div class=\"ui-mobile-menu__panel\">\n    <div class=\"ui-mobile-menu__head\"><p class=\"ui-mobile-menu__title\">메뉴</p><button data-ui-close aria-label=\"메뉴 닫기\">…</button></div>\n    <nav class=\"ui-mobile-menu__body\">\n      <ul class=\"ui-mobile-menu__list\"><li><a class=\"ui-mobile-menu__link\" href=\"/\">홈</a></li></ul>\n    </nav>\n    <div class=\"ui-mobile-menu__foot\">…</div>\n  </div>\n</dialog>\n```\n\n- 탭 항목은 아이콘을 두 벌(보통·`fill`) 넣는다. 선택(`aria-current=\"page\"`)이면 채운 아이콘과 `accent-text` 글자로 바뀐다.\n- 막대 아래는 `env(safe-area-inset-bottom)`만큼 비운다. `--fixed`는 화면 아래에 붙인다.\n- 전체 화면 메뉴는 앱 틀(`AppShell`)의 사이드바 서랍과 한 모양이다. 표면은 두 테마 모두 `surface-raised`, 링크 글자는 15px/24px(높이 `control-lg`), 현재 쪽(`aria-current=\"page\"`)은 `accent-soft` 바탕 + `accent-text` 600이다.\n- 본문(`__body`)의 좌우 여백 16px이 시작선 하나다. 묶음 제목과 입력 칸은 이 선에서 시작하고, 눌리는 행(`__list`, 본문 바로 안의 `ui-tree`·`ui-sidebar__list`)은 안쪽 여백 8px만큼 음수 여백으로 밖으로 나가 글자가 같은 16px 선에 선다.\n- 바닥(`__foot`)은 위 선, 16px 여백, 단추가 폭을 나눠 가지는 구성이다. 앱 틀 서랍에 바닥을 둘 때도 `ui-drawer__foot`(480px 이하에서 같은 구성)을 쓴다.\n\n## 좁은 폭\n\n- 이 부품은 휴대폰 폭(390px 기준)용이다. 넓은 화면에서 탭 막대를 숨기는 일은 제품이 한다. 보통 768px 이상에서 `TopNav`나 `AppShell` 사이드로 바꾼다.\n- 탭은 폭을 똑같이 나눈다. 다섯 개면 390px에서 한 탭이 78px이고, 길면 글자가 말줄임(…)이 된다.\n- 탭을 누르는 동안 바탕이 `surface-pressed`가 되고 아이콘이 `scale-medium`(0.97배)로 줄었다 돌아온다. 탭 막대에는 hover 바탕이 없다. 전체 화면 메뉴 링크의 hover는 마우스가 있는 화면(`@media (hover: hover)`)에서만 칠한다.\n- `--fixed` 탭 막대와 `ActionBar`가 한 화면에 있으면 `ActionBar`가 탭 막대 위(56px + 1px 선 + 안전 영역)에 선다.\n\n## 행동\n\n- 탭 막대: `data-select`가 있으면 누른 탭이 선택되고 `ui-mobile-nav:select`(`detail.item`)가 뜬다.\n- 전체 화면 메뉴: 여는 단추 `data-ui-open=\"id\"`, 닫는 단추 `data-ui-close`. 링크를 누르거나 Esc를 누르면 닫힌다. 메뉴는 `<dialog>`이고 `showModal()`로 열려, 뒤 문서는 브라우저가 비활성으로 두고 닫히면 포커스가 단추로 돌아온다. 이름은 `<dialog>`의 `aria-label`이다. `Armatura.mobileNav.open(id)` · `close(id)`.\n\n## 움직임\n\n전체 화면 메뉴는 옆에서 들어온다. 열림 `duration-slow`, 닫힘 `duration-medium`, `blur-small`, `ease-smooth-out`. 탭 아이콘 전환은 `duration-quick`.\n\n## 소비자가 주는 것\n\n- 탭 항목(아이콘·글자), 메뉴 링크, 하단 동작 단추.\n\n## 해야 할 것\n\n- 탭 글자는 짧게(두~네 글자) 쓴다. 아이콘만 두지 않는다.\n- 본문 아래가 탭 막대에 가리지 않게 `--fixed`를 쓸 때는 본문에 막대 높이만큼 여백을 둔다.\n\n## 하지 말 것\n\n- 탭이 여섯 개를 넘지 않게 한다.\n- 선택 표시를 색만으로 하지 않는다(채운 아이콘이 같이 간다).\n",
    "previewHeight": 720,
    "thumb": true,
    "usedIn": [
@@ -5196,7 +5399,7 @@ window.SystemData = {
    "group": "Navigation",
    "summary": "앱 왼쪽에 고정되는 내비게이션. 서비스 이름, 묶음 머리, 항목, 접히는 하위 목록으로 이루어진다.",
    "readme": true,
-   "readmeSource": "앱 왼쪽에 고정되는 내비게이션. 서비스 이름, 묶음 머리, 항목, 접히는 하위 목록으로 이루어진다.\n\n## 언제 쓰나\n\n- 화면이 여러 영역으로 나뉘고 사용자가 영역 사이를 자주 오갈 때 쓴다(`bp-lg` 이상의 업무 화면).\n- 768px(`bp-md`) 이하에서는 사이드바를 숨기고 `Dialog`의 서랍 모양으로 연다. 상단 바의 메뉴 단추가 서랍을 여는 규칙이다. 미리보기는 넓은 모양만 보여 준다.\n- 같은 화면 안의 보기 전환은 `Tabs`다. 현재 위치를 알리는 용도는 `Breadcrumb`이다.\n\n## 마크업\n\n```html\n<nav class=\"ui-sidebar\" data-ui=\"sidebar\" data-select aria-label=\"주 메뉴\">\n  <p class=\"ui-sidebar__brand\">서비스 이름</p>\n  <div class=\"ui-sidebar__group\">\n    <p class=\"ui-sidebar__group-title\">작업 공간</p>\n    <ul class=\"ui-sidebar__list\">\n      <li><a class=\"ui-sidebar__item\" href=\"/\" aria-current=\"page\">\n        <i class=\"ui-icon\" data-icon=\"house\" data-weight=\"fill\"></i><span class=\"ui-sidebar__label\">홈</span>\n        <span class=\"ui-badge ui-badge--count\">5</span></a></li>\n      <li>\n        <button type=\"button\" class=\"ui-sidebar__item\" aria-expanded=\"false\" aria-controls=\"sb-sub\">\n          <i class=\"ui-icon\" data-icon=\"folder\"></i><span class=\"ui-sidebar__label\">프로젝트</span>\n          <span class=\"ui-sidebar__chevron\" aria-hidden=\"true\"><i class=\"ui-icon\" data-icon=\"caret-right\"></i></span></button>\n        <ul class=\"ui-sidebar__sub\" id=\"sb-sub\" hidden>\n          <li><a class=\"ui-sidebar__sublink\" href=\"/p/1\">웹사이트 개편</a></li>\n        </ul>\n      </li>\n    </ul>\n  </div>\n</nav>\n```\n\n- 바탕은 `bg-subtle`, 오른쪽에 `border`. 폭은 240px이다.\n- 선택된 항목은 `aria-current=\"page\"`다. `accent-soft` 바탕에 `accent-text` 글자, hover는 `surface-hover`다.\n- 숫자는 `ui-badge--count`(알림처럼 눈에 띄어야 할 때)나 `ui-sidebar__count`(고정폭 숫자, 조용한 건수)로 쓴다. 막힘·실패처럼 봐야 할 건수만 `ui-sidebar__count--danger`(`danger-text`)로 칠한다.\n- 서비스 이름 자리는 글자만 둔다. 로고는 제품이 넣는다. 넣을 때는 `ui-sidebar__brand` 안의 글자 앞에 `<img class=\"ui-sidebar__logo\" alt=\"\">`(28px)를 둔다.\n- 라벨(`ui-sidebar__label`)과 하위 링크(`ui-sidebar__sublink`)는 길면 말줄임(…)이다. 옆 개수(`ui-sidebar__count`·`ui-badge--count`)는 줄지 않는다. 하위 링크에 글자만 두면 블록으로, 라벨·개수를 함께 두면 가로 배치로 그려진다.\n\n## 행동\n\n- `data-ui=\"sidebar\"`는 하위 목록 펼침을 맡는다. `aria-expanded`가 있는 단추를 누르면 `aria-controls`가 가리키는 목록의 `hidden`이 바뀐다.\n- 바깥 요소에 `data-select`를 달면 항목을 누를 때 `aria-current=\"page\"`가 옮겨 가고 `a`의 이동은 막힌다(시연용). 실제 제품은 이 속성을 빼고 라우터가 `aria-current`를 건다. 선택이 바뀌면 `ui-sidebar:select` 이벤트가 오른다.\n- `Armatura.sidebar.toggle(button, open?)`, `Armatura.sidebar.select(item)`.\n- 키보드: Tab으로 항목을 옮기고 Enter·Space로 누른다.\n- 개수(`ui-sidebar__count`)는 본문 글꼴 + `tabular-nums`다(2026-12-06).\n\n## 움직임\n\n- 바탕과 글자색 전환은 `duration-quick`, `ease-smooth-out`이다. 하위 목록의 갈매기는 `duration-fast`로 90도 돈다. 목록 높이는 움직이지 않는다.\n\n## 소비자가 주는 것\n\n- 서비스 이름, 묶음 머리 글자, 항목 이름·아이콘·주소.\n- 현재 주소에 맞춰 `aria-current=\"page\"`를 거는 코드.\n- 768px 이하에서 서랍으로 여는 배선.\n\n## 해야 할 것\n\n- `nav`에 `aria-label`을 단다. 항목은 목록(`ul`)으로 묶는다.\n- 묶음 머리는 짧은 명사다. 한 사이드바에 묶음은 많아야 넷이다.\n- 아이콘은 선 아이콘 한 벌에서 고른다. 현재 항목은 색과 굵기가 함께 바뀐다.\n\n## 하지 말 것\n\n- 하위 목록을 두 단계 넘게 겹치지 않는다.\n- 항목마다 개수 배지를 달지 않는다. 눈에 띄어야 하는 것만 배지다.\n- 선택 표시를 클래스로 따로 만들지 않는다.\n",
+   "readmeSource": "앱 왼쪽에 고정되는 내비게이션. 서비스 이름, 묶음 머리, 항목, 접히는 하위 목록으로 이루어진다.\n\n## 언제 쓰나\n\n- 화면이 여러 영역으로 나뉘고 사용자가 영역 사이를 자주 오갈 때 쓴다(`bp-lg` 이상의 업무 화면).\n- 768px(`bp-md`) 이하에서는 사이드바를 숨기고 `Dialog`의 서랍 모양으로 연다. 상단 바의 메뉴 단추가 서랍을 여는 규칙이다. 미리보기는 넓은 모양만 보여 준다.\n- 같은 화면 안의 보기 전환은 `Tabs`다. 현재 위치를 알리는 용도는 `Breadcrumb`이다.\n\n## 마크업\n\n```html\n<nav class=\"ui-sidebar\" data-ui=\"sidebar\" data-select aria-label=\"주 메뉴\">\n  <p class=\"ui-sidebar__brand\">서비스 이름</p>\n  <div class=\"ui-sidebar__group\">\n    <p class=\"ui-sidebar__group-title\">작업 공간</p>\n    <ul class=\"ui-sidebar__list\">\n      <li><a class=\"ui-sidebar__item\" href=\"/\" aria-current=\"page\">\n        <i class=\"ui-icon\" data-icon=\"house\" data-weight=\"fill\"></i><span class=\"ui-sidebar__label\">홈</span>\n        <span class=\"ui-badge ui-badge--count\">5</span></a></li>\n      <li>\n        <button type=\"button\" class=\"ui-sidebar__item\" aria-expanded=\"false\" aria-controls=\"sb-sub\">\n          <i class=\"ui-icon\" data-icon=\"folder\"></i><span class=\"ui-sidebar__label\">프로젝트</span>\n          <span class=\"ui-sidebar__chevron\" aria-hidden=\"true\"><i class=\"ui-icon\" data-icon=\"caret-right\"></i></span></button>\n        <ul class=\"ui-sidebar__sub\" id=\"sb-sub\" hidden>\n          <li><a class=\"ui-sidebar__sublink\" href=\"/p/1\">웹사이트 개편</a></li>\n        </ul>\n      </li>\n    </ul>\n  </div>\n</nav>\n```\n\n- 바탕은 `bg-subtle`, 오른쪽에 `border`. 폭은 240px이다.\n- 선택된 항목은 `aria-current=\"page\"`다. `accent-soft` 바탕에 `accent-text` 글자, hover는 `surface-hover`다.\n- 숫자는 `ui-badge--count`(알림처럼 눈에 띄어야 할 때)나 `ui-sidebar__count`(고정폭 숫자, 조용한 건수)로 쓴다. 막힘·실패처럼 봐야 할 건수만 `ui-sidebar__count--danger`(`danger-text`)로 칠한다.\n- 서비스 이름 자리는 글자만 둔다. 로고는 제품이 넣는다. 넣을 때는 `ui-sidebar__brand` 안의 글자 앞에 `<img class=\"ui-sidebar__logo\" alt=\"\">`(28px)를 둔다.\n- 라벨(`ui-sidebar__label`)과 하위 링크(`ui-sidebar__sublink`)는 길면 말줄임(…)이다. 옆 개수(`ui-sidebar__count`·`ui-badge--count`)는 줄지 않는다. 하위 링크에 글자만 두면 블록으로, 라벨·개수를 함께 두면 가로 배치로 그려진다.\n\n## 좁은 폭\n\n- 사이드바는 폭 240px 고정 부품이다. 768px 미만에서는 제품이 사이드바를 숨기고 서랍(`Drawer`) 안에 한 벌 더 둔다. 앱 틀(`AppShell`)을 쓰면 앱 틀이 이 전환을 맡는다.\n- 앱 틀 밖에서 단독으로 쓰면 바탕은 `bg-subtle`, 오른쪽 선 1px, 현재 항목은 `accent-soft` 바탕 + `accent-text`다.\n- 앱 틀 사이드(`ui-app-shell__side`) 안에서는 바탕이 `bg-side`가 되고 오른쪽 선이 사라진다. 현재 항목은 흰 면(`surface`) + `shadow-xs` + 1px `border` 고리다. 서랍 안에서는 단독일 때와 같은 `accent-soft` 표시다(서랍 면이 흰색이라 흰 면이 보이지 않는다).\n- hover 바탕은 마우스가 있는 화면(`@media (hover: hover)`)에서만 칠한다. 손가락 화면에서는 누르는 동안의 `surface-pressed`만 보이고, 뗀 뒤 바탕이 남지 않는다.\n\n## 행동\n\n- `data-ui=\"sidebar\"`는 하위 목록 펼침을 맡는다. `aria-expanded`가 있는 단추를 누르면 `aria-controls`가 가리키는 목록의 `hidden`이 바뀐다.\n- 바깥 요소에 `data-select`를 달면 항목을 누를 때 `aria-current=\"page\"`가 옮겨 가고 `a`의 이동은 막힌다(시연용). 실제 제품은 이 속성을 빼고 라우터가 `aria-current`를 건다. 선택이 바뀌면 `ui-sidebar:select` 이벤트가 오른다.\n- `Armatura.sidebar.toggle(button, open?)`, `Armatura.sidebar.select(item)`.\n- 키보드: Tab으로 항목을 옮기고 Enter·Space로 누른다.\n- 개수(`ui-sidebar__count`)는 본문 글꼴 + `tabular-nums`다(2026-12-06).\n\n## 움직임\n\n- 바탕과 글자색 전환은 `duration-quick`, `ease-smooth-out`이다. 하위 목록의 갈매기는 `duration-fast`로 90도 돈다. 목록 높이는 움직이지 않는다.\n\n## 소비자가 주는 것\n\n- 서비스 이름, 묶음 머리 글자, 항목 이름·아이콘·주소.\n- 현재 주소에 맞춰 `aria-current=\"page\"`를 거는 코드.\n- 768px 이하에서 서랍으로 여는 배선.\n\n## 해야 할 것\n\n- `nav`에 `aria-label`을 단다. 항목은 목록(`ul`)으로 묶는다.\n- 묶음 머리는 짧은 명사다. 한 사이드바에 묶음은 많아야 넷이다.\n- 아이콘은 선 아이콘 한 벌에서 고른다. 현재 항목은 색과 굵기가 함께 바뀐다.\n\n## 하지 말 것\n\n- 하위 목록을 두 단계 넘게 겹치지 않는다.\n- 항목마다 개수 배지를 달지 않는다. 눈에 띄어야 하는 것만 배지다.\n- 선택 표시를 클래스로 따로 만들지 않는다.\n",
    "previewHeight": 620,
    "thumb": true,
    "usedIn": [
@@ -5340,7 +5543,7 @@ window.SystemData = {
    "group": "Navigation",
    "summary": "서비스 이름·주요 링크·동작을 가로로 놓은 위쪽 내비게이션 막대다. 스크롤하면 그림자가 생긴다.",
    "readme": true,
-   "readmeSource": "서비스 이름·주요 링크·동작을 가로로 놓은 위쪽 내비게이션 막대다. 스크롤하면 그림자가 생긴다.\n\n## 언제 쓰나\n\n- 공개 사이트나 사이드바 없는 앱의 맨 위에 쓴다. 사이드바가 있는 업무 앱은 `AppShell`이다.\n- 막대 폭이 768px 미만이면 링크가 접히고 메뉴 단추(`ui-top-nav__toggle`)가 `MobileNav`의 전체 화면 메뉴를 연다.\n\n## 마크업\n\n```html\n<header class=\"ui-top-nav\" data-ui=\"top-nav\">\n  <div class=\"ui-top-nav__inner\">\n    <button class=\"ui-btn ui-btn--ghost ui-btn--icon ui-top-nav__toggle\" data-ui-open=\"menu\" aria-label=\"메뉴 열기\">…</button>\n    <a class=\"ui-top-nav__brand\" href=\"/\">서비스 이름</a>\n    <nav class=\"ui-top-nav__links\" aria-label=\"주요 메뉴\">\n      <a class=\"ui-top-nav__link\" href=\"/\" aria-current=\"page\">홈</a>\n      <div class=\"ui-menu-anchor\">\n        <button class=\"ui-top-nav__link\" data-ui=\"menu\" aria-controls=\"m1\">제품 <i class=\"ui-icon\" data-icon=\"caret-down\"></i></button>\n        <div class=\"ui-menu\" id=\"m1\" popover>…</div>\n      </div>\n    </nav>\n    <div class=\"ui-top-nav__actions\">…아이콘 단추·알림·아바타 메뉴…</div>\n  </div>\n</header>\n```\n\n- 서비스 이름은 글자만 쓴다. 로고는 제품이 넣는다.\n- 현재 페이지 링크는 `aria-current=\"page\"`다. 글자가 `text` 600으로 올라가고, `accent` 밑줄(2px)이 항목의 안쪽 여백까지 포함한 폭으로 붙는다. 「글」처럼 한 글자 메뉴도 밑줄이 38px(글자 + 좌우 12px) 이상이라 점처럼 짧아지지 않는다.\n- 메뉴 단추(`__toggle`)는 앱 틀의 메뉴 단추와 같은 40px(`control-md`)다.\n- 드롭다운은 `Menu`를 그대로 쓴다. 오른쪽 끝 메뉴는 `ui-menu--end`.\n- `ui-top-nav--full`은 `content-max` 제한을 푼다.\n- `ui-top-nav`가 있는 문서는 `html`에 `scroll-padding-top: var(--bar)`가 걸려, 주소의 `#앵커`로 이동한 제목이 위에 붙은 막대 밑에 가리지 않는다.\n\n## 행동\n\n- `data-ui=\"top-nav\"`가 스크롤 상자(`data-scroll-target=\"id\"`, 없으면 가장 가까운 스크롤 상자, 없으면 창)를 보고 `data-scrolled`를 건다. 그림자는 이 속성에 따라 `duration-fast`로 나타난다.\n\n## 움직임\n\n그림자의 투명도만 움직인다(`duration-fast`, `ease-smooth-out`). 링크 hover는 `duration-quick`.\n\n## 소비자가 주는 것\n\n- 링크, 동작 단추, 접힌 뒤에 열릴 `ui-mobile-menu`.\n\n## 해야 할 것\n\n- 메뉴 항목이 링크이면 `a`에 `role=\"menuitem\"`을 단다.\n- 전체 화면 메뉴는 막대 바깥(형제)에 둔다. 막대 안에 두면 막대 크기에 갇힌다.\n\n## 하지 말 것\n\n- 링크를 여섯 개 넘게 늘어놓지 않는다. 넘치면 드롭다운으로 묶는다.\n- 현재 페이지 표시를 색만으로 하지 않는다.\n",
+   "readmeSource": "서비스 이름·주요 링크·동작을 가로로 놓은 위쪽 내비게이션 막대다. 스크롤하면 그림자가 생긴다.\n\n## 언제 쓰나\n\n- 공개 사이트나 사이드바 없는 앱의 맨 위에 쓴다. 사이드바가 있는 업무 앱은 `AppShell`이다.\n- 막대 폭이 768px 미만이면 링크가 접히고 메뉴 단추(`ui-top-nav__toggle`)가 `MobileNav`의 전체 화면 메뉴를 연다.\n\n## 마크업\n\n```html\n<header class=\"ui-top-nav\" data-ui=\"top-nav\">\n  <div class=\"ui-top-nav__inner\">\n    <button class=\"ui-btn ui-btn--ghost ui-btn--icon ui-top-nav__toggle\" data-ui-open=\"menu\" aria-label=\"메뉴 열기\">…</button>\n    <a class=\"ui-top-nav__brand\" href=\"/\">서비스 이름</a>\n    <nav class=\"ui-top-nav__links\" aria-label=\"주요 메뉴\">\n      <a class=\"ui-top-nav__link\" href=\"/\" aria-current=\"page\">홈</a>\n      <div class=\"ui-menu-anchor\">\n        <button class=\"ui-top-nav__link\" data-ui=\"menu\" aria-controls=\"m1\">제품 <i class=\"ui-icon\" data-icon=\"caret-down\"></i></button>\n        <div class=\"ui-menu\" id=\"m1\" popover>…</div>\n      </div>\n    </nav>\n    <div class=\"ui-top-nav__actions\">…아이콘 단추·알림·아바타 메뉴…</div>\n  </div>\n</header>\n```\n\n- 서비스 이름은 글자만 쓴다. 로고는 제품이 넣는다.\n- 현재 페이지 링크는 `aria-current=\"page\"`다. 글자가 `text` 600으로 올라가고, `accent` 밑줄(2px)이 항목의 안쪽 여백까지 포함한 폭으로 붙는다. 「글」처럼 한 글자 메뉴도 밑줄이 38px(글자 + 좌우 12px) 이상이라 점처럼 짧아지지 않는다.\n- 메뉴 단추(`__toggle`)는 앱 틀의 메뉴 단추와 같은 40px(`control-md`)다.\n- 드롭다운은 `Menu`를 그대로 쓴다. 오른쪽 끝 메뉴는 `ui-menu--end`.\n- `ui-top-nav--full`은 `content-max` 제한을 푼다.\n- `ui-top-nav`가 있는 문서는 `html`에 `scroll-padding-top: var(--bar)`가 걸려, 주소의 `#앵커`로 이동한 제목이 위에 붙은 막대 밑에 가리지 않는다.\n\n## 좁은 폭\n\n- 기준은 `ui-top-nav` 상자의 폭이다(`@container ui-top-nav`). 767px 이하(390px 휴대폰 포함)에서 링크 줄이 숨고, 메뉴 단추(`__toggle`, 40px)가 이름 앞에 나온다. 좌우 여백은 24px에서 16px로 줄고 항목 사이 간격은 12px이 된다.\n- 메뉴 단추는 `MobileNav`의 전체 화면 메뉴를 연다. 현재 쪽 표시는 그 메뉴 안에서 `accent-soft` 바탕 + `accent-text`로 바뀐다.\n- 링크의 hover 바탕은 마우스가 있는 화면(`@media (hover: hover)`)에서만 칠한다. 손가락 화면에서는 누르는 동안의 `surface-pressed`만 보인다.\n\n## 행동\n\n- `data-ui=\"top-nav\"`가 스크롤 상자(`data-scroll-target=\"id\"`, 없으면 가장 가까운 스크롤 상자, 없으면 창)를 보고 `data-scrolled`를 건다. 그림자는 이 속성에 따라 `duration-fast`로 나타난다.\n\n## 움직임\n\n그림자의 투명도만 움직인다(`duration-fast`, `ease-smooth-out`). 링크 hover는 `duration-quick`.\n\n## 소비자가 주는 것\n\n- 링크, 동작 단추, 접힌 뒤에 열릴 `ui-mobile-menu`.\n\n## 해야 할 것\n\n- 메뉴 항목이 링크이면 `a`에 `role=\"menuitem\"`을 단다.\n- 전체 화면 메뉴는 막대 바깥(형제)에 둔다. 막대 안에 두면 막대 크기에 갇힌다.\n\n## 하지 말 것\n\n- 링크를 여섯 개 넘게 늘어놓지 않는다. 넘치면 드롭다운으로 묶는다.\n- 현재 페이지 표시를 색만으로 하지 않는다.\n",
    "previewHeight": 720,
    "thumb": true,
    "usedIn": [
@@ -5471,11 +5674,42 @@ window.SystemData = {
    ]
   },
   {
+   "name": "ActionBar",
+   "group": "Actions",
+   "summary": "화면의 주 동작 단추 1~2개를 담는 줄이다. 768px 이상에서는 오른쪽 정렬한 단추 줄이고, 768px 미만에서는 화면 바닥에 붙는다.",
+   "readme": true,
+   "readmeSource": "화면의 주 동작 단추 1~2개를 담는 줄이다. 768px 이상에서는 오른쪽 정렬한 단추 줄이고, 768px 미만에서는 화면 바닥에 붙는다.\n\n## 언제 쓰나\n\n- 상품 상세의 「장바구니」·「바로 구매」, 편집 화면의 「취소」·「저장」처럼 그 화면에서 끝내야 할 동작이 1~2개일 때 쓴다.\n- 동작이 셋 이상이면 주 동작 하나만 이 줄에 두고 나머지는 `Menu`로 보낸다.\n- 대화 상자 안의 단추 줄은 `Dialog`의 바닥(`ui-dialog__foot`)이다. 이 부품을 쓰지 않는다.\n\n## 마크업\n\n```html\n<div class=\"ui-action-bar\" data-sticky-bottom>\n  <button type=\"button\" class=\"ui-btn ui-btn--secondary\">장바구니</button>\n  <button type=\"button\" class=\"ui-btn ui-btn--primary\">바로 구매</button>\n</div>\n```\n\n- 주 동작(`ui-btn--primary`)을 오른쪽 끝, 즉 마지막에 둔다.\n- `data-sticky-bottom`을 달면 알림(`Toast`)이 이 줄 위로 뜬다. 줄 높이는 위 선 1px을 빼면 72px(`control-lg` + 위아래 12px)이고, 알림이 비키는 기본 높이(72px)와 같다.\n- 스크립트는 없다.\n\n## 좁은 폭\n\n- 768px 이상: 제자리(`static`)에 놓인다. 단추는 보통 높이(`control-md`)이고 오른쪽 끝에 모인다. 앱 틀 본문(`ui-app-shell__main`)의 마지막 자식이면 위 내용과 24px 띄운다.\n- 767px 이하(390px 휴대폰 포함): `position: sticky; bottom: 0`으로 스크롤 상자 바닥에 붙는다. 바탕은 `surface`, 위 선은 1px `border`, 여백은 위아래 12px·좌우 16px이다. 단추는 폭을 똑같이 나눠 가지고 높이는 `control-lg`(48px), 글자는 `title` 크기다.\n- 아이폰의 홈 막대 영역은 `env(safe-area-inset-bottom)`만큼 아래 여백을 더 둔다. 이 값을 쓰려면 페이지의 `<meta name=\"viewport\">`에 `viewport-fit=cover`가 있어야 한다.\n- 좁은 폭 판단은 두 가지다. 페이지에 바로 놓이면 화면 폭(`@media (max-width: 767.98px)`)을 본다. 앱 틀 본문 안이면 앱 틀 상자 폭(`@container ui-app-shell (max-width: 767px)`)도 본다. 그래서 넓은 화면 안의 좁은 앱 틀에서도 같은 모양이 된다.\n- 앱 틀 안에서는 본문(`__main`)이 스크롤 상자라 본문 바닥에 붙는다. 본문의 바로 아래 자식이면 본문 여백(좌우 16px·아래 32px)만큼 음수 여백을 써서 가장자리까지 닿는다.\n- `MobileNav`의 `--fixed` 탭 막대가 같은 화면에 있으면 탭 막대 위에 선다. 바닥에서 `bar`(56px) + 1px 선 + 안전 영역만큼 띄우고, 안전 영역 여백은 탭 막대가 비우므로 이 줄에서는 빼서 아래 여백이 12px이 된다.\n\n## 행동\n\n- 없다. 단추의 동작은 제품이 붙인다. 단추에 `aria-busy=\"true\"`를 달면 처리 중에 다시 눌리지 않는다(`Button`의 규칙).\n\n## 소비자가 주는 것\n\n- 단추 1~2개와 그 동작.\n- sticky는 부모 상자 안에서만 붙는다. 화면 전체에서 바닥에 붙어 있게 하려면 이 줄을 본문(스크롤 상자)의 바로 아래 자식, 또는 본문 끝까지 이어지는 상자의 마지막 자식으로 둔다.\n\n## 해야 할 것\n\n- 단추 글자는 동작 그대로 짧게 쓴다(「저장」, 「바로 구매」).\n- 휴대폰에서 줄이 마지막 내용을 가리지 않는지 본다. sticky는 문서 흐름 안에 자리를 차지하므로 따로 아래 여백을 줄 필요는 없다.\n\n## 하지 말 것\n\n- 단추를 셋 넘게 두지 않는다. 390px에서 셋이면 한 단추가 100px 안팎이라 글자가 잘린다.\n- 이 줄을 `position: fixed`로 덮어쓰지 않는다. fixed로 바꾸면 본문 끝이 줄 뒤에 가려 별도 여백을 계산해야 한다.\n",
+   "previewHeight": 720,
+   "thumb": false,
+   "usedIn": [
+    {
+     "site": "commerce",
+     "name": "소담 공방 주문 관리",
+     "pages": [
+      {
+       "file": "index.html",
+       "title": "오늘 현황"
+      }
+     ]
+    },
+    {
+     "site": "store",
+     "name": "소담 공방 상점",
+     "pages": [
+      {
+       "file": "product.html",
+       "title": "상품 상세"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "name": "Button",
    "group": "Actions",
    "summary": "동작을 일으키는 단추. 주·키·보조·고스트·위험 다섯 변형과 세 크기, 아이콘 단추, 불러오는 중 상태가 있다.",
    "readme": true,
-   "readmeSource": "동작을 일으키는 단추. 주·키·보조·고스트·위험 다섯 변형과 세 크기, 아이콘 단추, 불러오는 중 상태가 있다.\n\n## 언제 쓰나\n\n- 저장·삭제·초대처럼 지금 무언가 일어나게 할 때 쓴다.\n- 다른 화면이나 주소로 가는 일은 `a` 링크로 만든다. 단추 모양이 필요하면 같은 클래스를 입혀도 되지만 태그는 `a`로 둔다.\n- 한 화면의 가장 중요한 동작은 `ui-btn--primary`(검정) 하나다. 나머지는 `ui-btn--secondary`, 덜 중요한 것은 `ui-btn--ghost`다.\n- 상세 화면에 하나뿐인 결정적 동작(「결제하기」「가입하기」)은 `ui-btn--key`(체리)다. 키 단추가 있는 화면에는 `ui-btn--primary`를 함께 두지 않는다. 목록·설정처럼 단추가 되풀이되는 화면에는 쓰지 않는다.\n- 되돌릴 수 없는 동작은 `ui-btn--danger`다.\n\n## 마크업\n\n```html\n<button type=\"button\" class=\"ui-btn ui-btn--primary\">저장</button>\n\n<button type=\"button\" class=\"ui-btn ui-btn--key ui-btn--lg ui-btn--block\">12,900원 결제하기</button>\n\n<button type=\"button\" class=\"ui-btn ui-btn--primary\" aria-busy=\"true\">\n  <span class=\"ui-spinner\" aria-hidden=\"true\"></span>\n  <span class=\"ui-btn__label\">저장 중</span>\n</button>\n\n<button type=\"button\" class=\"ui-btn ui-btn--secondary ui-btn--icon\" aria-label=\"검색\">\n  <i class=\"ui-icon\" data-icon=\"magnifying-glass\"></i>\n</button>\n```\n\n- 변형: `ui-btn--primary` · `ui-btn--key` · `ui-btn--secondary` · `ui-btn--ghost` · `ui-btn--danger`.\n- 크기: `ui-btn--xs`(`control-xs`, 모서리 6·12px) · `ui-btn--sm`(`control-sm`) · 기본(`control-md`) · `ui-btn--lg`(`control-lg`). 카드·절 머리처럼 좁은 자리의 보조 동작은 `ui-btn--xs`다. 한 줄에 놓이는 조작 요소는 같은 크기를 쓴다(도구 막대는 `--sm`). 손가락으로 누르는 화면의 주 동작은 `ui-btn--lg`다.\n- `ui-btn--icon`은 글자 없는 정사각 단추, `ui-btn--block`은 한 줄을 다 채우는 단추다.\n- 단추 여럿은 `ui-btn-group`으로 묶는다. 간격은 `gap`이 준다.\n\n## 소비자가 주는 것\n\n- 단추 글자. 일어나는 일을 동사로 쓴다(「저장」「초대 보내기」).\n- `type`. 폼 안에서는 `submit`·`button`을 분명히 적는다.\n- 꺼짐은 `disabled`. 불러오는 중은 `aria-busy=\"true\"`와 `ui-spinner`다. 불러오는 중에도 다시 눌리지 않게 막는 일은 소비자 몫이다.\n- 아이콘 단추의 이름은 `aria-label`로 준다.\n\n## 해야 할 것\n\n- 주 단추는 화면에 하나만 둔다. 키 단추는 그보다 드물게, 앱 전체에서 손꼽을 만큼만 쓴다.\n- 확인 단추는 동작 이름을 반복한다. 삭제 대화상자의 단추는 「계정 삭제」다.\n- 단추 안 아이콘은 `aria-hidden=\"true\"`로 숨기고 글자가 이름을 맡게 한다.\n- 꺼진 이유가 궁금할 만한 곳에는 옆에 도움말이나 툴팁을 둔다.\n- 포커스 링을 그대로 둔다.\n\n## 하지 말 것\n\n- 「확인」「예」처럼 무슨 일인지 알 수 없는 글자를 쓰지 않는다.\n- 꺼짐을 `opacity`로 흐리게 만들지 않는다. `disabled`가 `surface-sunken`·`text-disabled`와 옅은 `border` 테두리를 입힌다. 테두리가 남아 있어 회색 배지와 헷갈리지 않는다.\n- 위험 단추를 주 단추처럼 화면 곳곳에 쓰지 않는다. 색은 한 번 눌러 보라는 경고다.\n- 키 단추를 목록의 행마다 두거나 한 화면에 둘 이상 두지 않는다. 체리가 흔해지면 포인트가 사라진다.\n- `div`나 `span`에 클릭을 달아 단추를 흉내 내지 않는다.\n- 글자 없는 단추에 `aria-label`을 빼먹지 않는다.\n",
+   "readmeSource": "동작을 일으키는 단추. 주·키·보조·고스트·위험 다섯 변형과 세 크기, 아이콘 단추, 불러오는 중 상태가 있다.\n\n## 언제 쓰나\n\n- 저장·삭제·초대처럼 지금 무언가 일어나게 할 때 쓴다.\n- 다른 화면이나 주소로 가는 일은 `a` 링크로 만든다. 단추 모양이 필요하면 같은 클래스를 입혀도 되지만 태그는 `a`로 둔다.\n- 한 화면의 가장 중요한 동작은 `ui-btn--primary`(검정) 하나다. 나머지는 `ui-btn--secondary`, 덜 중요한 것은 `ui-btn--ghost`다.\n- 상세 화면에 하나뿐인 결정적 동작(「결제하기」「가입하기」)은 `ui-btn--key`(체리)다. 키 단추가 있는 화면에는 `ui-btn--primary`를 함께 두지 않는다. 목록·설정처럼 단추가 되풀이되는 화면에는 쓰지 않는다.\n- 되돌릴 수 없는 동작은 `ui-btn--danger`다.\n\n## 마크업\n\n```html\n<button type=\"button\" class=\"ui-btn ui-btn--primary\">저장</button>\n\n<button type=\"button\" class=\"ui-btn ui-btn--key ui-btn--lg ui-btn--block\">12,900원 결제하기</button>\n\n<button type=\"button\" class=\"ui-btn ui-btn--primary\" aria-busy=\"true\">\n  <span class=\"ui-spinner\" aria-hidden=\"true\"></span>\n  <span class=\"ui-btn__label\">저장 중</span>\n</button>\n\n<button type=\"button\" class=\"ui-btn ui-btn--secondary ui-btn--icon\" aria-label=\"검색\">\n  <i class=\"ui-icon\" data-icon=\"magnifying-glass\"></i>\n</button>\n```\n\n- 변형: `ui-btn--primary` · `ui-btn--key` · `ui-btn--secondary` · `ui-btn--ghost` · `ui-btn--danger`.\n- 크기: `ui-btn--xs`(`control-xs`, 모서리 6·12px) · `ui-btn--sm`(`control-sm`) · 기본(`control-md`) · `ui-btn--lg`(`control-lg`). 카드·절 머리처럼 좁은 자리의 보조 동작은 `ui-btn--xs`다. 한 줄에 놓이는 조작 요소는 같은 크기를 쓴다(도구 막대는 `--sm`). 손가락으로 누르는 화면의 주 동작은 `ui-btn--lg`다.\n- `ui-btn--icon`은 글자 없는 정사각 단추, `ui-btn--block`은 한 줄을 다 채우는 단추다.\n- 단추 여럿은 `ui-btn-group`으로 묶는다. 간격은 `gap`이 준다.\n\n## 소비자가 주는 것\n\n- 단추 글자. 일어나는 일을 동사로 쓴다(「저장」「초대 보내기」).\n- `type`. 폼 안에서는 `submit`·`button`을 분명히 적는다.\n- 꺼짐은 `disabled`. 불러오는 중은 `aria-busy=\"true\"`와 `ui-spinner`다. 불러오는 중인 단추는 다시 눌리지 않는다(CSS 가 포인터를, 코어 스크립트가 키보드·스크립트 클릭을 막는다). 작업이 끝나면 `aria-busy`를 지우는 일은 소비자 몫이다.\n- 아이콘 단추의 이름은 `aria-label`로 준다.\n\n## 해야 할 것\n\n- 주 단추는 화면에 하나만 둔다. 키 단추는 그보다 드물게, 앱 전체에서 손꼽을 만큼만 쓴다.\n- 확인 단추는 동작 이름을 반복한다. 삭제 대화상자의 단추는 「계정 삭제」다.\n- 단추 안 아이콘은 `aria-hidden=\"true\"`로 숨기고 글자가 이름을 맡게 한다.\n- 꺼진 이유가 궁금할 만한 곳에는 옆에 도움말이나 툴팁을 둔다.\n- 포커스 링을 그대로 둔다.\n\n## 하지 말 것\n\n- 「확인」「예」처럼 무슨 일인지 알 수 없는 글자를 쓰지 않는다.\n- 꺼짐을 `opacity`로 흐리게 만들지 않는다. `disabled`가 `surface-sunken`·`text-disabled`와 옅은 `border` 테두리를 입힌다. 테두리가 남아 있어 회색 배지와 헷갈리지 않는다.\n- 위험 단추를 주 단추처럼 화면 곳곳에 쓰지 않는다. 색은 한 번 눌러 보라는 경고다.\n- 키 단추를 목록의 행마다 두거나 한 화면에 둘 이상 두지 않는다. 체리가 흔해지면 포인트가 사라진다.\n- `div`나 `span`에 클릭을 달아 단추를 흉내 내지 않는다.\n- 글자 없는 단추에 `aria-label`을 빼먹지 않는다.\n\n## 좁은 폭·손가락 화면\n\n- 손가락 화면(`pointer: coarse`)에서 기본 단추는 44px(`control-md`), `ui-btn--sm`은 36px(`control-sm`)이다. 390px 화면의 주 동작은 `ui-btn--lg ui-btn--block`으로 한 줄을 채운다.\n- `ui-btn--icon`과 `ui-btn--xs`는 손가락 화면에서 보이는 크기는 그대로 두고, 투명한 `::after`로 누름 범위만 44px 로 넓힌다. 이 단추를 서로 44px 보다 가깝게 붙이면 누름 범위가 겹치므로 `gap`을 `space-8` 이상 둔다.\n- 누르는 동안 단추가 97%(`scale-medium`)로 줄어든다. 꺼진 단추와 불러오는 중인 단추는 줄지 않는다. 움직임 줄이기 설정에서는 줄지 않고 색만 바뀐다.\n- hover 바탕은 마우스가 있는 화면에만 생긴다. 손가락으로 누른 뒤 hover 색이 남지 않는다. 누르는 동안의 색(`--pressed`)은 모든 변형이 hover 보다 한 단계 진하다.\n- `aria-busy=\"true\"`인 단추는 다시 눌리지 않는다. CSS 가 포인터를 막고, 코어 스크립트(00-core.js)가 키보드 Enter·Space 와 스크립트 클릭을 문서 캡처 단계에서 끊는다.\n- 고대비 모드(`forced-colors: active`)에서는 포커스 윤곽을 `Highlight`로, 눌린 토글(`aria-pressed=\"true\"`)을 `SelectedItem` 윤곽으로, 꺼진 단추를 `GrayText`로 그린다.\n",
    "previewHeight": 400,
    "thumb": true,
    "usedIn": [
@@ -5676,7 +5910,7 @@ window.SystemData = {
    "group": "Actions",
    "summary": "이음매를 붙인 단추 묶음. 같은 종류의 동작 둘셋이나 분할 단추(주 동작 + 갈매기 Menu)에 쓴다.",
    "readme": true,
-   "readmeSource": "이음매를 붙인 단추 묶음. 같은 종류의 동작 둘셋이나 분할 단추(주 동작 + 갈매기 Menu)에 쓴다.\n\n## 언제 쓰나\n\n- 한 덩어리로 읽히는 선택지: 이전·오늘·다음, 내보내기 형식.\n- 분할 단추: 「저장」을 누르면 바로 저장하고, 옆 갈매기를 누르면 다른 저장 방법이 열린다.\n- **`ui-btn-group`(띄운 묶음)과의 차이.** `ui-btn-group`은 서로 다른 동작을 `gap`으로 띄워 놓는다(취소·저장). `ui-button-group`은 같은 부류를 붙인다. 뜻이 다른 주 동작과 보조 동작은 띄운다.\n- 하나가 켜져 남는 묶음이면 `ToggleGroup`·`SegmentedControl`이다.\n\n## 마크업\n\n```html\n<div class=\"ui-button-group\" role=\"group\" aria-label=\"쪽 이동\">\n  <button type=\"button\" class=\"ui-btn ui-btn--secondary\">이전</button>\n  <button type=\"button\" class=\"ui-btn ui-btn--secondary\">다음</button>\n</div>\n\n<div class=\"ui-button-group\" role=\"group\" aria-label=\"저장\">\n  <button type=\"button\" class=\"ui-btn ui-btn--primary\">저장</button>\n  <div class=\"ui-menu-anchor\">\n    <button type=\"button\" class=\"ui-btn ui-btn--primary ui-btn--icon\" data-ui=\"menu\"\n            aria-controls=\"save-menu\" aria-label=\"다른 저장 방법\"><i class=\"ui-icon\" data-icon=\"caret-down\"></i></button>\n    <div class=\"ui-menu ui-menu--end\" id=\"save-menu\" popover>…</div>\n  </div>\n</div>\n```\n\n- 이음매는 모서리를 없애고 테두리를 1px 겹친다. 바깥 모서리만 `radius-md`다.\n- 세로로 붙이려면 `ui-button-group--vertical`.\n- `ui-btn--secondary`·`ui-btn--primary`와 쓴다. 테두리 없는 `ui-btn--ghost`는 붙일 이음매가 없어 맞지 않는다.\n\n## 행동\n\n- 스크립트는 없다. 분할 단추의 갈매기는 `Menu`의 행동(`data-ui=\"menu\"`)을 그대로 쓴다.\n- hover·포커스된 단추는 이웃 위로 올라와 테두리와 포커스 링이 가려지지 않는다.\n\n## 움직임\n\n- 색 전환만 `duration-quick`이다. 메뉴는 `Menu`의 움직임을 따른다.\n\n## 소비자가 주는 것\n\n- 묶음의 이름(`role=\"group\"` + `aria-label`).\n- 단추마다 글자나 `aria-label`. 갈매기 단추의 이름은 「다른 저장 방법」처럼 무엇이 열리는지 말한다.\n\n## 해야 할 것\n\n- 분할 단추의 왼쪽은 가장 흔한 동작 하나만 맡는다.\n- 한 묶음에는 같은 변형만 쓴다.\n\n## 하지 말 것\n\n- 서로 반대되는 동작(취소·삭제)을 붙이지 않는다. 실수로 눌린다.\n- 한 묶음에 넷 넘게 붙이지 않는다.\n",
+   "readmeSource": "이음매를 붙인 단추 묶음. 같은 종류의 동작 둘셋이나 분할 단추(주 동작 + 갈매기 Menu)에 쓴다.\n\n## 언제 쓰나\n\n- 한 덩어리로 읽히는 선택지: 이전·오늘·다음, 내보내기 형식.\n- 분할 단추: 「저장」을 누르면 바로 저장하고, 옆 갈매기를 누르면 다른 저장 방법이 열린다.\n- **`ui-btn-group`(띄운 묶음)과의 차이.** `ui-btn-group`은 서로 다른 동작을 `gap`으로 띄워 놓는다(취소·저장). `ui-button-group`은 같은 부류를 붙인다. 뜻이 다른 주 동작과 보조 동작은 띄운다.\n- 하나가 켜져 남는 묶음이면 `ToggleGroup`·`SegmentedControl`이다.\n\n## 마크업\n\n```html\n<div class=\"ui-button-group\" role=\"group\" aria-label=\"쪽 이동\">\n  <button type=\"button\" class=\"ui-btn ui-btn--secondary\">이전</button>\n  <button type=\"button\" class=\"ui-btn ui-btn--secondary\">다음</button>\n</div>\n\n<div class=\"ui-button-group\" role=\"group\" aria-label=\"저장\">\n  <button type=\"button\" class=\"ui-btn ui-btn--primary\">저장</button>\n  <div class=\"ui-menu-anchor\">\n    <button type=\"button\" class=\"ui-btn ui-btn--primary ui-btn--icon\" data-ui=\"menu\"\n            aria-controls=\"save-menu\" aria-label=\"다른 저장 방법\"><i class=\"ui-icon\" data-icon=\"caret-down\"></i></button>\n    <div class=\"ui-menu ui-menu--end\" id=\"save-menu\" popover>…</div>\n  </div>\n</div>\n```\n\n- 이음매는 모서리를 없애고 테두리를 1px 겹친다. 바깥 모서리만 `radius-md`다.\n- 세로로 붙이려면 `ui-button-group--vertical`.\n- `ui-btn--secondary`·`ui-btn--primary`와 쓴다. 테두리 없는 `ui-btn--ghost`는 붙일 이음매가 없어 맞지 않는다.\n\n## 행동\n\n- 스크립트는 없다. 분할 단추의 갈매기는 `Menu`의 행동(`data-ui=\"menu\"`)을 그대로 쓴다.\n- hover·포커스된 단추는 이웃 위로 올라와 테두리와 포커스 링이 가려지지 않는다.\n\n## 움직임\n\n- 색 전환만 `duration-quick`이다. 메뉴는 `Menu`의 움직임을 따른다.\n\n## 소비자가 주는 것\n\n- 묶음의 이름(`role=\"group\"` + `aria-label`).\n- 단추마다 글자나 `aria-label`. 갈매기 단추의 이름은 「다른 저장 방법」처럼 무엇이 열리는지 말한다.\n\n## 해야 할 것\n\n- 분할 단추의 왼쪽은 가장 흔한 동작 하나만 맡는다.\n- 한 묶음에는 같은 변형만 쓴다.\n\n## 하지 말 것\n\n- 서로 반대되는 동작(취소·삭제)을 붙이지 않는다. 실수로 눌린다.\n- 한 묶음에 넷 넘게 붙이지 않는다.\n\n## 좁은 폭·손가락 화면\n\n- 손가락 화면(`pointer: coarse`)에서 붙은 단추는 44px(`control-md`), `--sm`은 36px 이다. 390px 화면에서 묶음이 넘치면 가로 묶음 대신 `ui-button-group--vertical`이나 메뉴로 접는다.\n- 붙은 단추도 낱개 단추처럼 누르는 동안 97%로 줄어들고, `aria-busy=\"true\"`인 단추는 다시 눌리지 않는다(Button 참고).\n- hover 때 단추를 앞으로 올리는 규칙은 마우스가 있는 화면에만 걸린다.\n- 고대비 모드(`forced-colors: active`)에서는 포커스 윤곽을 시스템 강조색(`Highlight`)으로 그린다.\n",
    "previewHeight": 520,
    "thumb": true,
    "usedIn": [
@@ -5697,7 +5931,7 @@ window.SystemData = {
    "group": "Actions",
    "summary": "값 하나를 고르는 알약 선택 칸. 고른 칸으로 흰 알약이 미끄러진다.",
    "readme": true,
-   "readmeSource": "값 하나를 고르는 알약 선택 칸. 고른 칸으로 흰 알약이 미끄러진다.\n\n## 언제 쓰나\n\n- 두세 개 안에서 값을 고를 때: 월간·연간, 목록·바둑판, 공개 범위. `radiogroup`이다.\n- 같은 자리에서 보는 내용을 바꾸는 일은 `Tabs`의 분할 단추(`ui-tabs--segmented`)다. 탭은 아래의 패널을 바꾸고, SegmentedControl은 **값**을 바꾼다. 폼이나 필터 줄에 놓이면 이쪽이다.\n- 선택지가 넷을 넘거나 글자가 길면 `Select`나 `Radio`로 간다.\n- 켜고 끄는 선택지 둘이면 `Switch`나 `ToggleButton`이 맞다.\n\n## 마크업\n\n```html\n<div class=\"ui-segmented\" data-ui=\"segmented\" role=\"radiogroup\" aria-label=\"청구 주기\">\n  <span class=\"ui-segmented__thumb\" aria-hidden=\"true\"></span>\n  <label class=\"ui-segmented__item\">\n    <input class=\"ui-segmented__input\" type=\"radio\" name=\"cycle\" value=\"month\" checked><span>월간</span>\n  </label>\n  <label class=\"ui-segmented__item\">\n    <input class=\"ui-segmented__input\" type=\"radio\" name=\"cycle\" value=\"year\"><span>연간</span>\n  </label>\n</div>\n```\n\n- 아이콘만: 라벨에 `ui-segmented__item--icon`, 이름은 `input`의 `aria-label`. 아이콘과 글자를 같이 넣어도 된다.\n- 크기: 기본(`control-md`) · `ui-segmented--sm`(`control-sm`). 한 줄을 채우려면 `ui-segmented--block`.\n- 칸은 모두 같은 폭이다(가장 긴 칸 기준). 알약이 `translate`만으로 움직이기 때문이다.\n- 알약 바탕은 `control-selected`다. 밝은 테마에서는 흰색, 어두운 테마에서는 틀(`surface-sunken`)보다 밝은 `neutral-700`이라 어느 테마에서나 고른 칸이 틀과 갈린다.\n\n## 행동\n\n- 실제 `radio` 입력이라 방향키 이동·Tab 한 번 정지·폼 제출이 브라우저 그대로다.\n- 바뀌면 `ui-segmented:change`(`detail.value`)가 오른다. 일반 `change`도 그대로 오른다.\n- 명령형: `Armatura.segmented.value(el)` · `.set(el, 값)`.\n\n## 움직임\n\n- 알약이 고른 칸으로 미끄러진다: `duration-fast`, `ease-smooth-out`(transitions.dev의 탭 이동). 처음 자리는 움직임 없이 잡는다.\n\n## 소비자가 주는 것\n\n- 그룹 이름(`aria-label`)과 `name`·`value`.\n- 시작 선택(`checked`). 늘 하나는 골라져 있어야 한다.\n- 선택이 바뀌었을 때 화면이 할 일.\n\n## 해야 할 것\n\n- 칸 글자는 한두 낱말로 짧게 쓴다.\n- 아이콘만 쓸 때는 `aria-label`을 단다.\n\n## 하지 말 것\n\n- 칸마다 내용 패널을 달지 않는다. 그건 `Tabs`다.\n- 아무것도 고르지 않은 상태를 만들지 않는다.\n- 알약을 `width`로 움직이는 코드를 더하지 않는다.\n\n## 좁은 폭과 넘침\n\n- 칸은 글자 폭 + 같은 좌우 여백이다. 같은 폭이 필요하면 `--block`(칸 폭이 같고 전체 폭)을 쓴다.\n- 칸이 넘치면 마지막 칸 뒤에 여백이 생기고, 더 있는 쪽 끝이 흐려진다(`data-overflow-start`·`data-overflow-end`, 코어 스크립트가 잰다).\n",
+   "readmeSource": "값 하나를 고르는 알약 선택 칸. 고른 칸으로 흰 알약이 미끄러진다.\n\n## 언제 쓰나\n\n- 두세 개 안에서 값을 고를 때: 월간·연간, 목록·바둑판, 공개 범위. `radiogroup`이다.\n- 같은 자리에서 보는 내용을 바꾸는 일은 `Tabs`의 분할 단추(`ui-tabs--segmented`)다. 탭은 아래의 패널을 바꾸고, SegmentedControl은 **값**을 바꾼다. 폼이나 필터 줄에 놓이면 이쪽이다.\n- 선택지가 넷을 넘거나 글자가 길면 `Select`나 `Radio`로 간다.\n- 켜고 끄는 선택지 둘이면 `Switch`나 `ToggleButton`이 맞다.\n\n## 마크업\n\n```html\n<div class=\"ui-segmented\" data-ui=\"segmented\" role=\"radiogroup\" aria-label=\"청구 주기\">\n  <span class=\"ui-segmented__thumb\" aria-hidden=\"true\"></span>\n  <label class=\"ui-segmented__item\">\n    <input class=\"ui-segmented__input\" type=\"radio\" name=\"cycle\" value=\"month\" checked><span>월간</span>\n  </label>\n  <label class=\"ui-segmented__item\">\n    <input class=\"ui-segmented__input\" type=\"radio\" name=\"cycle\" value=\"year\"><span>연간</span>\n  </label>\n</div>\n```\n\n- 아이콘만: 라벨에 `ui-segmented__item--icon`, 이름은 `input`의 `aria-label`. 아이콘과 글자를 같이 넣어도 된다.\n- 크기: 기본(`control-md`) · `ui-segmented--sm`(`control-sm`). 한 줄을 채우려면 `ui-segmented--block`.\n- 칸은 모두 같은 폭이다(가장 긴 칸 기준). 알약이 `translate`만으로 움직이기 때문이다.\n- 알약 바탕은 `control-selected`다. 밝은 테마에서는 흰색, 어두운 테마에서는 틀(`surface-sunken`)보다 밝은 `neutral-700`이라 어느 테마에서나 고른 칸이 틀과 갈린다.\n\n## 행동\n\n- 실제 `radio` 입력이라 방향키 이동·Tab 한 번 정지·폼 제출이 브라우저 그대로다.\n- 바뀌면 `ui-segmented:change`(`detail.value`)가 오른다. 일반 `change`도 그대로 오른다.\n- 명령형: `Armatura.segmented.value(el)` · `.set(el, 값)`.\n\n## 움직임\n\n- 알약이 고른 칸으로 미끄러진다: `duration-fast`, `ease-smooth-out`(transitions.dev의 탭 이동). 처음 자리는 움직임 없이 잡는다.\n\n## 소비자가 주는 것\n\n- 그룹 이름(`aria-label`)과 `name`·`value`.\n- 시작 선택(`checked`). 늘 하나는 골라져 있어야 한다.\n- 선택이 바뀌었을 때 화면이 할 일.\n\n## 해야 할 것\n\n- 칸 글자는 한두 낱말로 짧게 쓴다.\n- 아이콘만 쓸 때는 `aria-label`을 단다.\n\n## 하지 말 것\n\n- 칸마다 내용 패널을 달지 않는다. 그건 `Tabs`다.\n- 아무것도 고르지 않은 상태를 만들지 않는다.\n- 알약을 `width`로 움직이는 코드를 더하지 않는다.\n\n## 좁은 폭과 넘침\n\n- 칸은 글자 폭 + 같은 좌우 여백이다. 같은 폭이 필요하면 `--block`(칸 폭이 같고 전체 폭)을 쓴다.\n- 칸이 넘치면 마지막 칸 뒤에 여백이 생기고, 더 있는 쪽 끝이 흐려진다(`data-overflow-start`·`data-overflow-end`, 코어 스크립트가 잰다).\n\n## 좁은 폭·손가락 화면\n\n- 칸 높이는 `control-md`보다 4px 낮아 손가락 화면(`pointer: coarse`)에서 40px, `--sm`은 32px 이다.\n- 누르는 칸은 97%(`scale-medium`)로 줄어든다. 움직임 줄이기 설정에서는 줄지 않고, 흰 알약도 미끄러지지 않고 바로 옮겨 간다.\n- 칸 글자의 hover 색은 마우스가 있는 화면에만 생긴다.\n- 고대비 모드(`forced-colors: active`)에서 고른 칸은 `SelectedItem` 윤곽, 포커스는 `Highlight` 윤곽이다.\n",
    "previewHeight": 520,
    "thumb": true,
    "usedIn": [
@@ -5766,7 +6000,7 @@ window.SystemData = {
    "group": "Actions",
    "summary": "켜고 끄는 단추. 굵게·즐겨찾기처럼 눌러 두면 그 상태가 남는 동작에 쓴다.",
    "readme": true,
-   "readmeSource": "켜고 끄는 단추. 굵게·즐겨찾기처럼 눌러 두면 그 상태가 남는 동작에 쓴다.\n\n## 언제 쓰나\n\n- 눌러 두면 켜진 채로 남는 동작: 굵게, 알림 받기, 즐겨찾기, 초안만 보기.\n- 누를 때마다 무슨 일이 한 번 일어나는 동작은 `Button`이다. 켜짐이 화면에 남지 않는다.\n- 설정을 켜고 끄고 저장은 따로 하는 폼이면 `Switch`가 맞다. ToggleButton은 도구 막대나 필터처럼 바로 보이는 자리에 둔다.\n- 여럿을 묶어 하나만 켜야 하면 `ToggleGroup`, 값을 고르는 칸이면 `SegmentedControl`이다.\n\n## 마크업\n\n```html\n<button type=\"button\" class=\"ui-toggle-button\" aria-pressed=\"false\">\n  <i class=\"ui-icon\" data-icon=\"star\"></i>즐겨찾기\n</button>\n\n<button type=\"button\" class=\"ui-toggle-button ui-toggle-button--icon\" aria-pressed=\"false\" aria-label=\"굵게\">\n  <i class=\"ui-icon\" data-icon=\"text-b\"></i>\n</button>\n```\n\n- 변형: 기본(투명) · `ui-toggle-button--outline`(테두리). 크기: 기본(`control-md`) · `ui-toggle-button--sm`(`control-sm`). 글자 없는 정사각은 `ui-toggle-button--icon`.\n- 켜짐은 `accent-soft` 바탕에 `accent-text` 글자다.\n\n## 행동\n\n- `aria-pressed`가 있는 `ui-toggle-button`은 자동으로 붙는다. 누르면 `aria-pressed`가 뒤집히고, 바뀐 값은 `ui-toggle:change` 이벤트(`detail.pressed`)로 알린다.\n- 켜지면 단추 안 아이콘이 `fill` 굵기로 바뀌고, 꺼지면 `regular`로 돌아온다. 스크립트가 `Armatura.icon`으로 다시 그린다.\n- 명령형: `Armatura.toggleButton.set(el, true)` · `.toggle(el)` · `.isOn(el)`.\n- 키보드는 단추 그대로다. Tab으로 오고 Space·Enter로 켜고 끈다.\n\n## 움직임\n\n- 바탕·테두리·글자 색 전환은 `duration-quick`, `ease-smooth-out`이다. 아이콘은 굵기만 바뀌고 움직이지 않는다.\n\n## 소비자가 주는 것\n\n- 시작 상태: `aria-pressed=\"true|false\"`. 이 속성이 없으면 스크립트가 붙지 않는다.\n- 글자 없는 단추의 이름(`aria-label`). 이름은 켜짐과 상관없이 같게 둔다(「굵게」). 「굵게 켜기」로 바꾸지 않는다.\n- 켜졌을 때 실제로 일어날 일(서식 적용, 필터 적용). `ui-toggle:change`를 받아 처리한다.\n\n## 해야 할 것\n\n- 켜짐과 꺼짐이 아이콘 굵기와 바탕으로 함께 달라 보이게 둔다. 색만으로 알리지 않는다.\n- 도구 막대에서는 `ui-toggle-button--sm`과 아이콘 단추를 쓴다.\n\n## 하지 말 것\n\n- 글자를 켜짐에 따라 바꾸지 않는다(「켜기」↔「끄기」). `aria-pressed`가 이미 뜻을 말한다.\n- 한 번 누르고 끝나는 동작에 쓰지 않는다.\n- 꺼짐을 `opacity`로 만들지 않는다. `disabled`가 `surface-sunken`과 `text-disabled`를 입힌다.\n",
+   "readmeSource": "켜고 끄는 단추. 굵게·즐겨찾기처럼 눌러 두면 그 상태가 남는 동작에 쓴다.\n\n## 언제 쓰나\n\n- 눌러 두면 켜진 채로 남는 동작: 굵게, 알림 받기, 즐겨찾기, 초안만 보기.\n- 누를 때마다 무슨 일이 한 번 일어나는 동작은 `Button`이다. 켜짐이 화면에 남지 않는다.\n- 설정을 켜고 끄고 저장은 따로 하는 폼이면 `Switch`가 맞다. ToggleButton은 도구 막대나 필터처럼 바로 보이는 자리에 둔다.\n- 여럿을 묶어 하나만 켜야 하면 `ToggleGroup`, 값을 고르는 칸이면 `SegmentedControl`이다.\n\n## 마크업\n\n```html\n<button type=\"button\" class=\"ui-toggle-button\" aria-pressed=\"false\">\n  <i class=\"ui-icon\" data-icon=\"star\"></i>즐겨찾기\n</button>\n\n<button type=\"button\" class=\"ui-toggle-button ui-toggle-button--icon\" aria-pressed=\"false\" aria-label=\"굵게\">\n  <i class=\"ui-icon\" data-icon=\"text-b\"></i>\n</button>\n```\n\n- 변형: 기본(투명) · `ui-toggle-button--outline`(테두리). 크기: 기본(`control-md`) · `ui-toggle-button--sm`(`control-sm`). 글자 없는 정사각은 `ui-toggle-button--icon`.\n- 켜짐은 `accent-soft` 바탕에 `accent-text` 글자다.\n\n## 행동\n\n- `aria-pressed`가 있는 `ui-toggle-button`은 자동으로 붙는다. 누르면 `aria-pressed`가 뒤집히고, 바뀐 값은 `ui-toggle:change` 이벤트(`detail.pressed`)로 알린다.\n- 켜지면 단추 안 아이콘이 `fill` 굵기로 바뀌고, 꺼지면 `regular`로 돌아온다. 스크립트가 `Armatura.icon`으로 다시 그린다.\n- 명령형: `Armatura.toggleButton.set(el, true)` · `.toggle(el)` · `.isOn(el)`.\n- 키보드는 단추 그대로다. Tab으로 오고 Space·Enter로 켜고 끈다.\n\n## 움직임\n\n- 바탕·테두리·글자 색 전환은 `duration-quick`, `ease-smooth-out`이다. 아이콘은 굵기만 바뀌고 움직이지 않는다.\n\n## 소비자가 주는 것\n\n- 시작 상태: `aria-pressed=\"true|false\"`. 이 속성이 없으면 스크립트가 붙지 않는다.\n- 글자 없는 단추의 이름(`aria-label`). 이름은 켜짐과 상관없이 같게 둔다(「굵게」). 「굵게 켜기」로 바꾸지 않는다.\n- 켜졌을 때 실제로 일어날 일(서식 적용, 필터 적용). `ui-toggle:change`를 받아 처리한다.\n\n## 해야 할 것\n\n- 켜짐과 꺼짐이 아이콘 굵기와 바탕으로 함께 달라 보이게 둔다. 색만으로 알리지 않는다.\n- 도구 막대에서는 `ui-toggle-button--sm`과 아이콘 단추를 쓴다.\n\n## 하지 말 것\n\n- 글자를 켜짐에 따라 바꾸지 않는다(「켜기」↔「끄기」). `aria-pressed`가 이미 뜻을 말한다.\n- 한 번 누르고 끝나는 동작에 쓰지 않는다.\n- 꺼짐을 `opacity`로 만들지 않는다. `disabled`가 `surface-sunken`과 `text-disabled`를 입힌다.\n\n## 좁은 폭·손가락 화면\n\n- 손가락 화면(`pointer: coarse`)에서 기본은 44px(`control-md`), `--sm`은 36px 이다.\n- 누르는 동안 97%(`scale-medium`)로 줄어든다. 꺼진 토글은 줄지 않고, 움직임 줄이기 설정에서도 줄지 않는다.\n- hover 바탕은 마우스가 있는 화면에만 생긴다.\n- 고대비 모드(`forced-colors: active`)에서 눌린 토글(`aria-pressed`·`aria-checked`)은 `SelectedItem` 윤곽, 꺼진 토글은 `GrayText`다.\n",
    "previewHeight": 440,
    "thumb": true,
    "usedIn": [
@@ -5797,7 +6031,7 @@ window.SystemData = {
    "group": "Actions",
    "summary": "토글 단추를 묶어 여러 개를 켜거나 하나만 켜게 하는 묶음. 체크 성격과 라디오 성격 두 모드가 있다.",
    "readme": true,
-   "readmeSource": "토글 단추를 묶어 여러 개를 켜거나 하나만 켜게 하는 묶음. 체크 성격과 라디오 성격 두 모드가 있다.\n\n## 언제 쓰나\n\n- 여럿을 동시에 켤 수 있는 보기 옵션: 보이는 열, 필터 조건. `data-mode=\"multiple\"`이다.\n- 서로 배타적인 선택: 글자 정렬, 보기 방식. `data-mode=\"single\"`이고 `radiogroup`이 된다.\n- 선택지가 글자 몇 개이고 값을 고르는 칸이면 `SegmentedControl`이 더 어울린다. ToggleGroup은 아이콘 단추나 도구 막대 안 묶음에 맞다.\n- 서식 도구 막대처럼 다른 단추와 한 줄에 놓이면 `Toolbar` 안에 넣는다.\n\n## 마크업\n\n```html\n<div class=\"ui-toggle-group\" data-ui=\"toggle-group\" data-mode=\"single\" aria-label=\"글자 정렬\">\n  <button type=\"button\" class=\"ui-toggle-button ui-toggle-button--icon\" data-value=\"left\" aria-checked=\"true\" aria-label=\"왼쪽 정렬\">\n    <i class=\"ui-icon\" data-icon=\"text-align-left\"></i>\n  </button>\n  <button type=\"button\" class=\"ui-toggle-button ui-toggle-button--icon\" data-value=\"center\" aria-checked=\"false\" aria-label=\"가운데 정렬\">…</button>\n</div>\n```\n\n- `multiple`이면 단추는 `aria-pressed`, `single`이면 `aria-checked`를 쓴다. 역할(`group`·`radiogroup`, `radio`)은 스크립트가 단다.\n- `ui-toggle-group--outline`은 묶음 전체를 테두리 상자로 감싼다.\n\n## 행동\n\n- 바뀔 때마다 `ui-toggle-group:change`가 오른다. `detail.value`는 `multiple`이면 켜진 `data-value`의 배열, `single`이면 하나의 값이다.\n- 명령형: `Armatura.toggleGroup.value(el)` · `.set(el, 값)`.\n- 키보드는 roving tabindex다. 묶음에서 Tab 정지점은 하나이고, 방향키·Home·End로 옮긴다. `single`은 옮기면서 바로 고르고, `multiple`은 옮기기만 하고 Space·Enter로 켠다.\n- `single`은 켜진 것을 다시 눌러도 꺼지지 않는다. 하나는 늘 켜져 있다.\n- `Toolbar` 안에서는 이동을 도구 막대가 맡는다.\n\n## 움직임\n\n- 켜짐 색 전환은 `duration-quick`, `ease-smooth-out`이다. 켜진 단추의 아이콘은 `fill` 굵기가 된다.\n\n## 소비자가 주는 것\n\n- 묶음의 이름(`aria-label`)과 단추마다 `data-value`.\n- 시작 상태. `single`은 하나를 켜 둔다.\n- 값이 바뀌었을 때 할 일.\n\n## 해야 할 것\n\n- 단추 사이 간격은 `gap`이 준다. 묶음 안에 margin을 따로 주지 않는다.\n- 아이콘 단추에는 모두 `aria-label`을 단다.\n\n## 하지 말 것\n\n- 서로 영향을 주는 선택지를 `multiple`로 만들지 않는다.\n- 단추가 여섯을 넘으면 `Select`나 `Menu`로 바꾼다.\n",
+   "readmeSource": "토글 단추를 묶어 여러 개를 켜거나 하나만 켜게 하는 묶음. 체크 성격과 라디오 성격 두 모드가 있다.\n\n## 언제 쓰나\n\n- 여럿을 동시에 켤 수 있는 보기 옵션: 보이는 열, 필터 조건. `data-mode=\"multiple\"`이다.\n- 서로 배타적인 선택: 글자 정렬, 보기 방식. `data-mode=\"single\"`이고 `radiogroup`이 된다.\n- 선택지가 글자 몇 개이고 값을 고르는 칸이면 `SegmentedControl`이 더 어울린다. ToggleGroup은 아이콘 단추나 도구 막대 안 묶음에 맞다.\n- 서식 도구 막대처럼 다른 단추와 한 줄에 놓이면 `Toolbar` 안에 넣는다.\n\n## 마크업\n\n```html\n<div class=\"ui-toggle-group\" data-ui=\"toggle-group\" data-mode=\"single\" aria-label=\"글자 정렬\">\n  <button type=\"button\" class=\"ui-toggle-button ui-toggle-button--icon\" data-value=\"left\" aria-checked=\"true\" aria-label=\"왼쪽 정렬\">\n    <i class=\"ui-icon\" data-icon=\"text-align-left\"></i>\n  </button>\n  <button type=\"button\" class=\"ui-toggle-button ui-toggle-button--icon\" data-value=\"center\" aria-checked=\"false\" aria-label=\"가운데 정렬\">…</button>\n</div>\n```\n\n- `multiple`이면 단추는 `aria-pressed`, `single`이면 `aria-checked`를 쓴다. 역할(`group`·`radiogroup`, `radio`)은 스크립트가 단다.\n- `ui-toggle-group--outline`은 묶음 전체를 테두리 상자로 감싼다.\n\n## 행동\n\n- 바뀔 때마다 `ui-toggle-group:change`가 오른다. `detail.value`는 `multiple`이면 켜진 `data-value`의 배열, `single`이면 하나의 값이다.\n- 명령형: `Armatura.toggleGroup.value(el)` · `.set(el, 값)`.\n- 키보드는 roving tabindex다. 묶음에서 Tab 정지점은 하나이고, 방향키·Home·End로 옮긴다. `single`은 옮기면서 바로 고르고, `multiple`은 옮기기만 하고 Space·Enter로 켠다.\n- `single`은 켜진 것을 다시 눌러도 꺼지지 않는다. 하나는 늘 켜져 있다.\n- `Toolbar` 안에서는 이동을 도구 막대가 맡는다.\n\n## 움직임\n\n- 켜짐 색 전환은 `duration-quick`, `ease-smooth-out`이다. 켜진 단추의 아이콘은 `fill` 굵기가 된다.\n\n## 소비자가 주는 것\n\n- 묶음의 이름(`aria-label`)과 단추마다 `data-value`.\n- 시작 상태. `single`은 하나를 켜 둔다.\n- 값이 바뀌었을 때 할 일.\n\n## 해야 할 것\n\n- 단추 사이 간격은 `gap`이 준다. 묶음 안에 margin을 따로 주지 않는다.\n- 아이콘 단추에는 모두 `aria-label`을 단다.\n\n## 하지 말 것\n\n- 서로 영향을 주는 선택지를 `multiple`로 만들지 않는다.\n- 단추가 여섯을 넘으면 `Select`나 `Menu`로 바꾼다.\n\n## 좁은 폭·손가락 화면\n\n- 손가락 화면(`pointer: coarse`)에서 안의 토글은 44px(`control-md`)이다. 390px 화면에서 넘치면 줄바꿈된다(`flex-wrap`).\n- 토글마다 누르는 동안 97%로 줄어든다(ToggleButton 참고).\n- 고대비 모드(`forced-colors: active`)에서 고른 토글은 `SelectedItem` 윤곽이다.\n",
    "previewHeight": 520,
    "thumb": true,
    "usedIn": [
@@ -5870,7 +6104,7 @@ window.SystemData = {
    "group": "Forms",
    "summary": "여럿을 켜고 끄는 상자. 켜짐·꺼짐·일부 선택이 있고 묶음(`fieldset`)으로도 쓴다.",
    "readme": true,
-   "readmeSource": "여럿을 켜고 끄는 상자. 켜짐·꺼짐·일부 선택이 있고 묶음(`fieldset`)으로도 쓴다.\n\n## 언제 쓰나\n\n- 서로 독립적인 항목을 각각 켜고 끌 때 쓴다(알림 받을 곳).\n- 약관 동의처럼 하나를 켜는 일도 여기서 맡는다.\n- 하나만 고르는 목록은 `Radio`, 누르자마자 적용되는 켜기·끄기는 `Switch`다.\n- 상위 상자 하나가 아래 항목들의 일부만 켜졌음을 보일 때 일부 선택을 쓴다.\n\n## 마크업\n\n```html\n<label class=\"ui-check\">\n  <input type=\"checkbox\" checked>\n  <span class=\"ui-check__box\">\n    <svg class=\"ui-check__tick\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">…체크…</svg>\n    <svg class=\"ui-check__dash\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">…가로선…</svg>\n  </span>\n  <span>이메일</span>\n</label>\n\n<fieldset class=\"ui-choice-group\">\n  <legend>알림 받을 곳</legend>\n  …\n</fieldset>\n```\n\n- 일부 선택은 속성이 없다. 스크립트로 `input.indeterminate = true`를 준다.\n- 설명이 붙으면 글자를 `ui-check__text`로 감싸고 그 안에 본문과 `ui-check__desc`를 둔다.\n- 묶음은 `fieldset.ui-choice-group` + `legend`다.\n\n## 행동\n\n- 스크립트는 없다. 누르면 브라우저가 `checked`를 바꾸고 CSS가 모양을 따라간다.\n- 상위·하위 연동이 필요하면 하위 상태를 세어 상위의 `checked`·`indeterminate`를 제품이 정한다(미리보기 참고).\n- 빈 상자·빈 원은 속이 비어 있고(`transparent`) 윤곽은 `control-border`(바탕 대비 3:1)다. 어두운 테마에서도 꺼진 것으로 읽히지 않는다(2026-12-06).\n- 체크박스 한 개 바로 뒤의 오류(`.ui-check + .ui-field__error`)는 묶음 간격을 되돌려 상자 바로 아래(`space-4`)에 붙고, 글 시작선(상자 18px + `space-8`)에 맞춘다. 되돌리는 간격은 `ui-form-layout` 24px, `ui-form-layout__group`·`ui-stack--16` 16px, `ui-choice-group` 8px이다.\n\n## 움직임\n\n- 상자 채움: 바탕·테두리색이 `duration-quick`.\n- 체크 선 그리기: `stroke-dasharray`·`stroke-dashoffset`으로 `duration-medium`, `ease-smooth-out`. 가로선(일부 선택)도 같다.\n- 해제: 선이 `duration-quick`에 걷힌다.\n\n## 소비자가 주는 것\n\n- 항목 글자. label 안에 둔다.\n- 켜짐 `checked`, 꺼짐 `disabled`, 오류 `aria-invalid=\"true\"`.\n- 일부 선택 상태에서는 `indeterminate`를 직접 켜고 끈다.\n- 묶음의 이름(`legend`).\n\n## 해야 할 것\n\n- 항목 글자 어디를 눌러도 켜지게 `label`로 감싼다.\n- 관련 항목이 둘 이상이면 `fieldset`과 `legend`로 묶는다.\n- 꺼져서 바꿀 수 없는 항목은 이유를 설명 글로 적는다(「보안 알림 (끌 수 없음)」).\n- 켜짐·꺼짐은 상자 안 표시(체크·가로선)도 함께 달라진다. 색만으로 말하지 않는다.\n\n## 하지 말 것\n\n- label 없이 상자만 두지 않는다.\n- 하나만 고르는 목록에 쓰지 않는다.\n- 꺼짐을 `opacity`로 흐리지 않는다.\n- 상자 크기(18px)를 늘려 맞추지 않는다. 누를 면은 label 전체가 넓혀 준다.\n",
+   "readmeSource": "여럿을 켜고 끄는 상자. 켜짐·꺼짐·일부 선택이 있고 묶음(`fieldset`)으로도 쓴다.\n\n## 언제 쓰나\n\n- 서로 독립적인 항목을 각각 켜고 끌 때 쓴다(알림 받을 곳).\n- 약관 동의처럼 하나를 켜는 일도 여기서 맡는다.\n- 하나만 고르는 목록은 `Radio`, 누르자마자 적용되는 켜기·끄기는 `Switch`다.\n- 상위 상자 하나가 아래 항목들의 일부만 켜졌음을 보일 때 일부 선택을 쓴다.\n\n## 마크업\n\n```html\n<label class=\"ui-check\">\n  <input type=\"checkbox\" checked>\n  <span class=\"ui-check__box\">\n    <svg class=\"ui-check__tick\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">…체크…</svg>\n    <svg class=\"ui-check__dash\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">…가로선…</svg>\n  </span>\n  <span>이메일</span>\n</label>\n\n<fieldset class=\"ui-choice-group\">\n  <legend>알림 받을 곳</legend>\n  …\n</fieldset>\n```\n\n- 일부 선택은 속성이 없다. 스크립트로 `input.indeterminate = true`를 준다.\n- 설명이 붙으면 글자를 `ui-check__text`로 감싸고 그 안에 본문과 `ui-check__desc`를 둔다.\n- 묶음은 `fieldset.ui-choice-group` + `legend`다.\n\n## 행동\n\n- 스크립트는 없다. 누르면 브라우저가 `checked`를 바꾸고 CSS가 모양을 따라간다.\n- 상위·하위 연동이 필요하면 하위 상태를 세어 상위의 `checked`·`indeterminate`를 제품이 정한다(미리보기 참고).\n- 빈 상자·빈 원은 속이 비어 있고(`transparent`) 윤곽은 `control-border`(바탕 대비 3:1)다. 어두운 테마에서도 꺼진 것으로 읽히지 않는다(2026-12-06).\n- 체크박스 한 개 바로 뒤의 오류(`.ui-check + .ui-field__error`)는 묶음 간격을 되돌려 상자 바로 아래(`space-4`)에 붙고, 글 시작선(상자 18px + `space-8`)에 맞춘다. 되돌리는 간격은 `ui-form-layout` 24px, `ui-form-layout__group`·`ui-stack--16` 16px, `ui-choice-group` 8px이다.\n\n## 움직임\n\n- 상자 채움: 바탕·테두리색이 `duration-quick`.\n- 체크 선 그리기: `stroke-dasharray`·`stroke-dashoffset`으로 `duration-medium`, `ease-smooth-out`. 가로선(일부 선택)도 같다.\n- 해제: 선이 `duration-quick`에 걷힌다.\n\n## 소비자가 주는 것\n\n- 항목 글자. label 안에 둔다.\n- 켜짐 `checked`, 꺼짐 `disabled`, 오류 `aria-invalid=\"true\"`.\n- 일부 선택 상태에서는 `indeterminate`를 직접 켜고 끈다.\n- 묶음의 이름(`legend`).\n\n## 해야 할 것\n\n- 항목 글자 어디를 눌러도 켜지게 `label`로 감싼다.\n- 관련 항목이 둘 이상이면 `fieldset`과 `legend`로 묶는다.\n- 꺼져서 바꿀 수 없는 항목은 이유를 설명 글로 적는다(「보안 알림 (끌 수 없음)」).\n- 켜짐·꺼짐은 상자 안 표시(체크·가로선)도 함께 달라진다. 색만으로 말하지 않는다.\n\n## 하지 말 것\n\n- label 없이 상자만 두지 않는다.\n- 하나만 고르는 목록에 쓰지 않는다.\n- 꺼짐을 `opacity`로 흐리지 않는다.\n- 상자 크기(18px)를 늘려 맞추지 않는다. 누를 면은 label 전체가 넓혀 준다.\n\n## 좁은 폭·손가락 화면\n\n- 상자는 18px 이지만 누름 범위는 `label` 전체다. 390px 화면에서도 글자까지 한 줄로 누를 수 있게 라벨을 상자와 함께 `ui-check`로 감싼다.\n- 상자 테두리는 `control-border`(바탕과 3:1 이상)다. hover 때 진해지는 테두리는 마우스가 있는 화면에만 생긴다.\n- 고대비 모드(`forced-colors: active`)에서 상자 테두리는 `CanvasText`, 켜진 상자는 `Highlight` 면에 `HighlightText` 표시, 꺼진 상자는 `GrayText`다. 바탕색이 사라져도 켜짐을 읽을 수 있다.\n",
    "previewHeight": 560,
    "thumb": true,
    "usedIn": [
@@ -5983,7 +6217,7 @@ window.SystemData = {
    "group": "Forms",
    "summary": "검색되는 선택 상자. 입력 칸에 글자를 치면 목록이 걸러지고, 하나를 골라 폼 값으로 담는다.",
    "readme": true,
-   "readmeSource": "검색되는 선택 상자. 입력 칸에 글자를 치면 목록이 걸러지고, 하나를 골라 폼 값으로 담는다.\n\n## 언제 쓰나\n\n- 고를 것이 열 개를 넘어 `Select`로는 찾기 어려울 때 쓴다(나라·도시·담당자).\n- 서버에서 검색해야 하는 긴 목록도 같은 칸으로 쓴다(`data-async`).\n- 열 개 이하이거나 모바일 기본 선택창이 낫다면 `Select`를 쓴다. 여러 개를 고르면 `MultiSelect`, 자유 입력이면 `TagInput`이다.\n\n## 마크업\n\n```html\n<div class=\"ui-field\">\n  <label class=\"ui-field__label\" for=\"country\">나라</label>\n  <div class=\"ui-combobox\" data-ui=\"combobox\" data-name=\"country\">\n    <div class=\"ui-combobox__control\">\n      <input class=\"ui-combobox__input\" id=\"country\" type=\"text\" placeholder=\"나라 이름을 검색합니다\">\n    </div>\n    <select class=\"ui-combobox__source\" hidden>\n      <option value=\"kr\" selected>대한민국</option>\n      <optgroup label=\"유럽\"><option value=\"fr\" data-meta=\"프랑스어\">프랑스</option></optgroup>\n    </select>\n  </div>\n</div>\n```\n\n- 옵션 원천은 `option`·`optgroup`이다. `data-icon`은 아이콘 이름, `data-meta`는 오른쪽 보조 글자, `disabled`는 꺼진 항목이다. 스크립트에서는 옵션 배열(`{ value, label, icon, meta, group, disabled }`)을 줘도 된다.\n- 지우기·열기 단추와 숨은 `input`(폼 값)은 스크립트가 만든다. `data-name`(또는 칸의 `name`)이 폼 이름이 된다.\n\n## 행동\n\n- `data-async`: 거르지 않고 `ui-combobox:query`(`detail.q`)를 보낸다. 받은 쪽이 결과를 구해 `Armatura.combobox.setOptions(el, options)`를 부르면 목록이 바뀐다. 그동안 목록에 스피너 행이 뜬다. 입력 뒤 150ms(`data-debounce`)를 기다린다.\n- `data-creatable`: 일치하는 항목이 없으면 「“검색어” 새로 만들기」 행이 붙는다. `ui-combobox:create`(취소 가능)를 거쳐 새 항목이 선택된다.\n- 선택하면 `ui-combobox:select`(`detail.value·label·option·created`)가 나가고, 숨은 칸에서 `change`가 난다.\n- 명령형: `setOptions`·`setLoading`·`setValue(el, value, label)`·`getValue`·`open`·`close`·`clear`.\n- 키보드: ↓·↑ 열고 옮김, Enter 고름, Esc 닫음(한 번 더 누르면 친 글자를 되돌림), Home·End는 목록이 열려 활성 항목이 있을 때 처음·끝으로(그 밖에는 글자 칸 커서). 활성 항목은 `aria-activedescendant`로 알린다. 포커스는 늘 입력 칸에 있다.\n- 칸을 비우면 선택이 풀린다. 칸을 떠날 때 목록에서 고르지 않은 글자는 마지막 선택으로 되돌아간다.\n- 검색은 포함 검색이다. 한글 초성 검색은 하지 않는다.\n- **꺼짐과 읽기 전용은 뜻이 다르다(2026-12-06).** `disabled`는 「지금은 고를 수 없음」(다른 설정에 묶였을 때, 예: 거래를 나누면 분류는 나눈 줄에서 정한다)이다. 값은 `text-3`으로 읽히고 자리 표시는 `text-disabled`로 더 옅으며, ▾는 흐리게 남는다. 이유는 도움말에 쓴다. `readonly`는 「값이 정해져 바꿀 수 없음」(권한·확정된 기록)이다. 글자는 `text-2`이고 ▾ 대신 자물쇠가 보인다: 컨트롤 안에 `<i class=\"ui-icon ui-combobox__lock\" data-icon=\"lock-simple\" aria-hidden=\"true\"></i>`를 두면 읽기 전용일 때만 나타난다.\n\n## 움직임\n\n목록은 `Menu`와 같다. 열림 `duration-fast`·`scale-medium`→1, 닫힘 `duration-quick`·1→`scale-tiny`, 곡선 `ease-smooth-out`. 열기 화살표는 `duration-quick`으로 돈다.\n\n## 소비자가 주는 것\n\n- 이름표(`label`)와 `id`. 도움말·오류는 `aria-describedby`로 잇는다.\n- 옵션 목록, 비동기면 `query` 처리와 `setOptions` 호출. 늦게 온 옛 답은 소비자가 `q`를 비교해 버린다.\n- 오류는 입력 칸에 `aria-invalid=\"true\"`, 꺼짐은 `disabled`, 읽기 전용은 `readonly`.\n- 「결과 없음」 문구가 다르면 `data-empty`, 로딩 문구는 `data-loading-text`.\n\n## 해야 할 것\n\n- 목록에 없는 값을 받으려면 `data-creatable`을 켜고 새 항목의 저장은 소비자가 맡는다.\n- 항목 이름은 고르는 사람이 아는 말로 쓴다. 보조 글자는 짧게 둔다.\n\n## 하지 말 것\n\n- 열 개 이하의 고정 목록에 쓰지 않는다. `Select`가 더 빠르다.\n- 입력 칸 대신 `div`로 흉내 내지 않는다. 낭독기가 `combobox`로 읽을 수 있어야 한다.\n- 비동기에서 로딩 중에 옛 목록을 계속 보이지 않는다. 스피너 행으로 바꾼다.\n",
+   "readmeSource": "검색되는 선택 상자. 입력 칸에 글자를 치면 목록이 걸러지고, 하나를 골라 폼 값으로 담는다.\n\n## 언제 쓰나\n\n- 고를 것이 열 개를 넘어 `Select`로는 찾기 어려울 때 쓴다(나라·도시·담당자).\n- 서버에서 검색해야 하는 긴 목록도 같은 칸으로 쓴다(`data-async`).\n- 열 개 이하이거나 모바일 기본 선택창이 낫다면 `Select`를 쓴다. 여러 개를 고르면 `MultiSelect`, 자유 입력이면 `TagInput`이다.\n\n## 마크업\n\n```html\n<div class=\"ui-field\">\n  <label class=\"ui-field__label\" for=\"country\">나라</label>\n  <div class=\"ui-combobox\" data-ui=\"combobox\" data-name=\"country\">\n    <div class=\"ui-combobox__control\">\n      <input class=\"ui-combobox__input\" id=\"country\" type=\"text\" placeholder=\"나라 이름을 검색합니다\">\n    </div>\n    <select class=\"ui-combobox__source\" hidden>\n      <option value=\"kr\" selected>대한민국</option>\n      <optgroup label=\"유럽\"><option value=\"fr\" data-meta=\"프랑스어\">프랑스</option></optgroup>\n    </select>\n  </div>\n</div>\n```\n\n- 옵션 원천은 `option`·`optgroup`이다. `data-icon`은 아이콘 이름, `data-meta`는 오른쪽 보조 글자, `disabled`는 꺼진 항목이다. 스크립트에서는 옵션 배열(`{ value, label, icon, meta, group, disabled }`)을 줘도 된다.\n- 지우기·열기 단추와 숨은 `input`(폼 값)은 스크립트가 만든다. `data-name`(또는 칸의 `name`)이 폼 이름이 된다.\n\n## 행동\n\n- `data-async`: 거르지 않고 `ui-combobox:query`(`detail.q`)를 보낸다. 받은 쪽이 결과를 구해 `Armatura.combobox.setOptions(el, options)`를 부르면 목록이 바뀐다. 그동안 목록에 스피너 행이 뜬다. 입력 뒤 150ms(`data-debounce`)를 기다린다.\n- `data-creatable`: 일치하는 항목이 없으면 「“검색어” 새로 만들기」 행이 붙는다. `ui-combobox:create`(취소 가능)를 거쳐 새 항목이 선택된다.\n- 선택하면 `ui-combobox:select`(`detail.value·label·option·created`)가 나가고, 숨은 칸에서 `change`가 난다.\n- 명령형: `setOptions`·`setLoading`·`setValue(el, value, label)`·`getValue`·`open`·`close`·`clear`.\n- 키보드: ↓·↑ 열고 옮김, Enter 고름, Esc 닫음(한 번 더 누르면 친 글자를 되돌림), Home·End는 목록이 열려 활성 항목이 있을 때 처음·끝으로(그 밖에는 글자 칸 커서). 활성 항목은 `aria-activedescendant`로 알린다. 포커스는 늘 입력 칸에 있다.\n- 칸을 비우면 선택이 풀린다. 칸을 떠날 때 목록에서 고르지 않은 글자는 마지막 선택으로 되돌아간다.\n- 검색은 포함 검색이다. 한글 초성 검색은 하지 않는다.\n- **꺼짐과 읽기 전용은 뜻이 다르다(2026-12-06).** `disabled`는 「지금은 고를 수 없음」(다른 설정에 묶였을 때, 예: 거래를 나누면 분류는 나눈 줄에서 정한다)이다. 값은 `text-3`으로 읽히고 자리 표시는 `text-disabled`로 더 옅으며, ▾는 흐리게 남는다. 이유는 도움말에 쓴다. `readonly`는 「값이 정해져 바꿀 수 없음」(권한·확정된 기록)이다. 글자는 `text-2`이고 ▾ 대신 자물쇠가 보인다: 컨트롤 안에 `<i class=\"ui-icon ui-combobox__lock\" data-icon=\"lock-simple\" aria-hidden=\"true\"></i>`를 두면 읽기 전용일 때만 나타난다.\n\n## 움직임\n\n목록은 `Menu`와 같다. 열림 `duration-fast`·`scale-medium`→1, 닫힘 `duration-quick`·1→`scale-tiny`, 곡선 `ease-smooth-out`. 열기 화살표는 `duration-quick`으로 돈다.\n\n## 소비자가 주는 것\n\n- 이름표(`label`)와 `id`. 도움말·오류는 `aria-describedby`로 잇는다.\n- 옵션 목록, 비동기면 `query` 처리와 `setOptions` 호출. 늦게 온 옛 답은 소비자가 `q`를 비교해 버린다.\n- 오류는 입력 칸에 `aria-invalid=\"true\"`, 꺼짐은 `disabled`, 읽기 전용은 `readonly`.\n- 「결과 없음」 문구가 다르면 `data-empty`, 로딩 문구는 `data-loading-text`.\n\n## 해야 할 것\n\n- 목록에 없는 값을 받으려면 `data-creatable`을 켜고 새 항목의 저장은 소비자가 맡는다.\n- 항목 이름은 고르는 사람이 아는 말로 쓴다. 보조 글자는 짧게 둔다.\n\n## 하지 말 것\n\n- 열 개 이하의 고정 목록에 쓰지 않는다. `Select`가 더 빠르다.\n- 입력 칸 대신 `div`로 흉내 내지 않는다. 낭독기가 `combobox`로 읽을 수 있어야 한다.\n- 비동기에서 로딩 중에 옛 목록을 계속 보이지 않는다. 스피너 행으로 바꾼다.\n\n## 좁은 폭·손가락 화면\n\n- 손가락 화면(`pointer: coarse`)에서 기본 칸은 44px(`control-md`), `--sm` 칸은 36px(`control-sm`)이다. 입력 글자는 16px 이상이라 iOS 가 포커스 때 화면을 확대하지 않는다(00-base.css).\n- 테두리는 `control-border`다. 칸 바탕과 3:1 이상이라 390px 화면에서도 칸 경계가 보인다. 마우스를 올렸을 때 진해지는 테두리(`border-hover`)는 마우스가 있는 화면에만 생긴다.\n- 390px 화면에서 목록은 칸 아래로 펼쳐지고, 자리가 모자라면 위로 뒤집힌다. 고른 항목은 고대비 모드에서 `SelectedItem` 윤곽이다.\n- 고대비 모드(`forced-colors: active`)에서는 포커스 윤곽을 시스템 강조색(`Highlight`)으로 그린다.\n",
    "previewHeight": 1000,
    "thumb": true,
    "usedIn": [
@@ -6038,7 +6272,7 @@ window.SystemData = {
    "group": "Forms",
    "summary": "날짜를 직접 쓰거나 달력에서 고르는 한 칸짜리 입력이다.",
    "readme": true,
-   "readmeSource": "날짜를 직접 쓰거나 달력에서 고르는 한 칸짜리 입력이다.\n\n## 언제 쓰나\n\n- 예약일, 마감일처럼 날짜 하나를 받을 때 쓴다.\n- 기간이면 `DateRangeInput`, 시각까지면 `DateTimeInput`이다.\n\n## 마크업\n\n```html\n<div class=\"ui-field ui-date-input\" data-ui=\"date-input\" data-name=\"visit_date\"\n     data-min=\"2026-10-17\" data-quick=\"today,tomorrow\">\n  <label class=\"ui-field__label\" for=\"visit\">예약일</label>\n  <input class=\"ui-input\" id=\"visit\" placeholder=\"YYYY-MM-DD\" required>\n  <div class=\"ui-field__help\">오늘부터 예약할 수 있습니다.</div>\n</div>\n```\n\n- 속성: `data-value`, `data-min`, `data-max`, `data-format`(`iso`·`long`), `data-quick`(`today`·`tomorrow`·`yesterday`), `data-week-start`, `data-disable-weekends`, `data-today`(「오늘」·빠른 고르기의 기준일을 고정. 기본은 `Armatura.config({ now })`·`<html data-ui-now>`, 그것도 없으면 기기 시계).\n- 범위를 벗어난 날짜의 오류 문장은 칸의 `setCustomValidity`에도 걸린다. `data-ui=\"field-validate\"` 폼은 이 오류를 알아보고 제출을 막는다. 문장은 필드 묶음의 맨 끝(도움말 아래)에 붙는다.\n- 꺼짐·읽기 전용은 `input`의 `disabled`·`readonly`다.\n- 폼에는 숨은 입력이 `data-name`으로 `YYYY-MM-DD`를 보낸다. 보이는 칸에는 `name`이 붙지 않는다.\n\n## 행동\n\n- `2026-10-17`, `2026. 10. 17.`, `2026/10/17`, `20261017`, `2026년 10월 17일`을 읽는다. 칸을 벗어나거나 Enter를 누르면 확정하고 고른 표시 꼴로 고쳐 쓴다.\n- 잘못이면 값을 비우고 오류 문장을 칸 아래에 보인다. 범위 밖이면 고를 수 있는 범위를 말한다.\n- 달력 단추, 아래 화살표로 팝오버가 열린다. 날을 고르면 닫히고 포커스가 칸으로 돌아온다. Esc·바깥 누르기로도 닫힌다.\n- `ui-date-input:change`(`detail.value`, 옛 이름 `date-input:change`도 함께 오르지만 다음 큰 판에서 빠진다)가 올라오고 숨은 입력은 `change`를 낸다.\n- 명령형: `Armatura.dateInput.get(el)`의 `setValue`·`setOptions`·`open`·`validate`.\n- 지우기(×)는 칸에 글자가 있으면 보인다. 잘못 친 날짜로 오류가 난 동안(값은 비었지만 글자가 남은 때)에도 보여 한 번에 비울 수 있다(2026-12-06).\n- 오류 문장이 보이는 동안 같은 필드의 도움말(`ui-field__help`)은 숨는다. 오류 문장이 범위를 다시 말하기 때문이다. 남겨야 하는 도움말에는 `data-keep-on-error`를 단다.\n\n## 움직임\n\n- 팝오버는 `Popover`와 같다: `duration-fast`, `scale-medium`→1. 오류는 `distance-small`·`distance-base` 흔들림.\n\n## 소비자가 주는 것\n\n- 보이는 label, 도움말, 범위 값. 쉬는 날 같은 규칙은 `setOptions({ isDisabled })`로 준다.\n\n## 해야 할 것\n\n- 표시 꼴은 제품에서 한 가지만 쓴다. 기본은 `2026-10-17`이고, 요일이 필요하면 `long`(`2026년 10월 17일 (토)`)이다.\n- 날짜에 시간대를 붙이지 않는다. 서버가 필요한 시간대로 해석한다.\n\n## 하지 말 것\n\n- 서버 검증을 이 칸의 검증으로 갈음하지 않는다.\n- 입력 칸을 읽기 전용으로 막고 달력만 쓰게 하지 않는다.\n",
+   "readmeSource": "날짜를 직접 쓰거나 달력에서 고르는 한 칸짜리 입력이다.\n\n## 언제 쓰나\n\n- 예약일, 마감일처럼 날짜 하나를 받을 때 쓴다.\n- 기간이면 `DateRangeInput`, 시각까지면 `DateTimeInput`이다.\n\n## 마크업\n\n```html\n<div class=\"ui-field ui-date-input\" data-ui=\"date-input\" data-name=\"visit_date\"\n     data-min=\"2026-10-17\" data-quick=\"today,tomorrow\">\n  <label class=\"ui-field__label\" for=\"visit\">예약일</label>\n  <input class=\"ui-input\" id=\"visit\" placeholder=\"YYYY-MM-DD\" required>\n  <div class=\"ui-field__help\">오늘부터 예약할 수 있습니다.</div>\n</div>\n```\n\n- 속성: `data-value`, `data-min`, `data-max`, `data-format`(`iso`·`long`), `data-quick`(`today`·`tomorrow`·`yesterday`), `data-week-start`, `data-disable-weekends`, `data-today`(「오늘」·빠른 고르기의 기준일을 고정. 기본은 `Armatura.config({ now })`·`<html data-ui-now>`, 그것도 없으면 기기 시계).\n- 범위를 벗어난 날짜의 오류 문장은 칸의 `setCustomValidity`에도 걸린다. `data-ui=\"field-validate\"` 폼은 이 오류를 알아보고 제출을 막는다. 문장은 필드 묶음의 맨 끝(도움말 아래)에 붙는다.\n- 꺼짐·읽기 전용은 `input`의 `disabled`·`readonly`다.\n- 폼에는 숨은 입력이 `data-name`으로 `YYYY-MM-DD`를 보낸다. 보이는 칸에는 `name`이 붙지 않는다.\n\n## 행동\n\n- `2026-10-17`, `2026. 10. 17.`, `2026/10/17`, `20261017`, `2026년 10월 17일`을 읽는다. 칸을 벗어나거나 Enter를 누르면 확정하고 고른 표시 꼴로 고쳐 쓴다.\n- 잘못이면 값을 비우고 오류 문장을 칸 아래에 보인다. 범위 밖이면 고를 수 있는 범위를 말한다.\n- 달력 단추, 아래 화살표로 팝오버가 열린다. 날을 고르면 닫히고 포커스가 칸으로 돌아온다. Esc·바깥 누르기로도 닫힌다.\n- `ui-date-input:change`(`detail.value`, 옛 이름 `date-input:change`도 함께 오르지만 다음 큰 판에서 빠진다)가 올라오고 숨은 입력은 `change`를 낸다.\n- 명령형: `Armatura.dateInput.get(el)`의 `setValue`·`setOptions`·`open`·`validate`.\n- 지우기(×)는 칸에 글자가 있으면 보인다. 잘못 친 날짜로 오류가 난 동안(값은 비었지만 글자가 남은 때)에도 보여 한 번에 비울 수 있다(2026-12-06).\n- 오류 문장이 보이는 동안 같은 필드의 도움말(`ui-field__help`)은 숨는다. 오류 문장이 범위를 다시 말하기 때문이다. 남겨야 하는 도움말에는 `data-keep-on-error`를 단다.\n\n## 움직임\n\n- 팝오버는 `Popover`와 같다: `duration-fast`, `scale-medium`→1. 오류는 `distance-small`·`distance-base` 흔들림.\n\n## 소비자가 주는 것\n\n- 보이는 label, 도움말, 범위 값. 쉬는 날 같은 규칙은 `setOptions({ isDisabled })`로 준다.\n\n## 해야 할 것\n\n- 표시 꼴은 제품에서 한 가지만 쓴다. 기본은 `2026-10-17`이고, 요일이 필요하면 `long`(`2026년 10월 17일 (토)`)이다.\n- 날짜에 시간대를 붙이지 않는다. 서버가 필요한 시간대로 해석한다.\n\n## 하지 말 것\n\n- 서버 검증을 이 칸의 검증으로 갈음하지 않는다.\n- 입력 칸을 읽기 전용으로 막고 달력만 쓰게 하지 않는다.\n\n## 좁은 폭·손가락 화면\n\n- 손가락 화면(`pointer: coarse`)에서 기본 칸은 44px(`control-md`), `--sm` 칸은 36px(`control-sm`)이다. 입력 글자는 16px 이상이라 iOS 가 포커스 때 화면을 확대하지 않는다(00-base.css). 달력·지우기 단추(`ui-btn--icon ui-btn--sm`)는 36px 로 보이고 누름 범위는 44px 다.\n- 테두리는 `control-border`다. 칸 바탕과 3:1 이상이라 390px 화면에서도 칸 경계가 보인다. 마우스를 올렸을 때 진해지는 테두리(`border-hover`)는 마우스가 있는 화면에만 생긴다.\n- 390px 화면에서 달력은 칸 아래로 펼쳐지고, 자리가 모자라면 위로 뒤집힌다(00-base.css 의 떠 있는 층 규칙).\n- 고대비 모드(`forced-colors: active`)에서는 포커스 윤곽을 시스템 강조색(`Highlight`)으로 그린다.\n",
    "previewHeight": 760,
    "thumb": true,
    "usedIn": [
@@ -6073,7 +6307,7 @@ window.SystemData = {
    "group": "Forms",
    "summary": "시작일과 종료일을 한 칸에서 받는 기간 입력이다.",
    "readme": true,
-   "readmeSource": "시작일과 종료일을 한 칸에서 받는 기간 입력이다.\n\n## 언제 쓰나\n\n- 조회 기간 필터, 이용 기간처럼 두 날짜가 한 쌍일 때 쓴다.\n- 날짜 하나면 `DateInput`이다.\n\n## 마크업\n\n```html\n<div class=\"ui-field ui-date-range-input\" data-ui=\"date-range-input\"\n     data-name-start=\"from\" data-name-end=\"to\" data-max=\"2026-10-17\">\n  <span class=\"ui-field__label\">조회 기간</span>\n  <div class=\"ui-field__help\">오늘까지의 기록만 볼 수 있습니다.</div>\n</div>\n```\n\n- 두 입력과 팝오버는 스크립트가 만든다. 속성: `data-start`·`data-end`, `data-min`·`data-max`, `data-format`, `data-presets`(비우면 목록 없음), `data-week-start`, `data-today`(기준일을 고정, 기본은 기준 시각 설정이나 실제 시계).\n- 꺼짐·읽기 전용은 호스트의 `data-disabled`·`data-readonly`다.\n- 숨은 입력 둘이 `YYYY-MM-DD`를 보낸다. 한쪽만 입력하면 다른 쪽은 빈 값이다.\n\n## 행동\n\n- 두 칸 모두 `DateInput`과 같은 꼴로 읽는다. 끝이 시작보다 앞이면 자리를 바꾸고 화면 낭독기에 알린다.\n- 팝오버: 폭이 `bp-lg` 이상이면 두 달을 나란히, 좁으면 한 달과 빠른 범위 줄이다. 빠른 범위 기본은 과거 쪽 다섯 개(`today`·`last7`·`last30`·`thisMonth`·`lastMonth`)다. `data-presets`에 이름을 쉼표로 적어 고른다. 미래 쪽은 `tomorrow`(내일)·`next7`(다음 7일, 오늘 포함)·`next30`·`thisWeek`(이번 주)·`nextWeek`(다음 주)·`weekend`(이번 주말, 일요일이면 그날만)·`nextMonth`(다음 달)이고, 주는 `data-week-start`를 따른다(예: `data-presets=\"today,next7,weekend,nextMonth\"`). 어느 쪽이든 `data-max`·`data-min` 밖은 잘라서 쓴다.\n- 시작을 누르면 마우스를 옮기는 동안 범위와 일수가 미리 보인다. 끝을 누르면 닫힌다. 중간에 닫으면 원래 값으로 돌아간다.\n- `ui-date-range-input:change`(`detail.start`·`end`, 옛 이름 `date-range-input:change`도 함께 오르지만 다음 큰 판에서 빠진다). 명령형은 `Armatura.dateRangeInput.get(el)`의 `setValue(start, end)`·`getValue`·`open`.\n- 두 날짜는 다른 입력 칸처럼 왼쪽 안쪽 여백(`space-12`)에서 시작하고 내용 폭만 차지한다(`field-sizing: content`, 모르는 브라우저는 `10ch`). 「~」는 첫 날짜 바로 뒤에 오고, 남는 폭은 지우기·달력 단추 앞 빈칸으로 간다. 비었을 때 「시작일 ~ 종료일」도 같은 선에서 시작한다(2026-12-06).\n- 오류 문장이 보이는 동안 도움말은 숨는다(`DateInput`과 같다, `data-keep-on-error`로 남긴다).\n\n## 움직임\n\n- 팝오버 열림 `duration-fast`, `scale-medium`→1. 달 넘김은 `Calendar`의 페이지 슬라이드.\n\n## 소비자가 주는 것\n\n- label, 도움말, 가능한 범위. 서버에는 두 값을 따로 받는다.\n\n## 해야 할 것\n\n- 종료일은 그날을 포함한다. 서버에서 「종료일 다음 날 0시 미만」으로 바꿀 때는 그렇게 적는다.\n- 표시 꼴은 제품에서 한 가지로 통일한다(`2026-10-01 ~ 2026-10-17`).\n\n## 하지 말 것\n\n- 빠른 범위 이름을 날짜 계산 규칙 없이 바꾸지 않는다. 「지난 7일」은 오늘 포함 7일이다.\n- 한쪽만 있는 기간을 완성된 값으로 서버에 보내지 않는다.\n",
+   "readmeSource": "시작일과 종료일을 한 칸에서 받는 기간 입력이다.\n\n## 언제 쓰나\n\n- 조회 기간 필터, 이용 기간처럼 두 날짜가 한 쌍일 때 쓴다.\n- 날짜 하나면 `DateInput`이다.\n\n## 마크업\n\n```html\n<div class=\"ui-field ui-date-range-input\" data-ui=\"date-range-input\"\n     data-name-start=\"from\" data-name-end=\"to\" data-max=\"2026-10-17\">\n  <span class=\"ui-field__label\">조회 기간</span>\n  <div class=\"ui-field__help\">오늘까지의 기록만 볼 수 있습니다.</div>\n</div>\n```\n\n- 두 입력과 팝오버는 스크립트가 만든다. 속성: `data-start`·`data-end`, `data-min`·`data-max`, `data-format`, `data-presets`(비우면 목록 없음), `data-week-start`, `data-today`(기준일을 고정, 기본은 기준 시각 설정이나 실제 시계).\n- 꺼짐·읽기 전용은 호스트의 `data-disabled`·`data-readonly`다.\n- 숨은 입력 둘이 `YYYY-MM-DD`를 보낸다. 한쪽만 입력하면 다른 쪽은 빈 값이다.\n\n## 행동\n\n- 두 칸 모두 `DateInput`과 같은 꼴로 읽는다. 끝이 시작보다 앞이면 자리를 바꾸고 화면 낭독기에 알린다.\n- 팝오버: 폭이 `bp-lg` 이상이면 두 달을 나란히, 좁으면 한 달과 빠른 범위 줄이다. 빠른 범위 기본은 과거 쪽 다섯 개(`today`·`last7`·`last30`·`thisMonth`·`lastMonth`)다. `data-presets`에 이름을 쉼표로 적어 고른다. 미래 쪽은 `tomorrow`(내일)·`next7`(다음 7일, 오늘 포함)·`next30`·`thisWeek`(이번 주)·`nextWeek`(다음 주)·`weekend`(이번 주말, 일요일이면 그날만)·`nextMonth`(다음 달)이고, 주는 `data-week-start`를 따른다(예: `data-presets=\"today,next7,weekend,nextMonth\"`). 어느 쪽이든 `data-max`·`data-min` 밖은 잘라서 쓴다.\n- 시작을 누르면 마우스를 옮기는 동안 범위와 일수가 미리 보인다. 끝을 누르면 닫힌다. 중간에 닫으면 원래 값으로 돌아간다.\n- `ui-date-range-input:change`(`detail.start`·`end`, 옛 이름 `date-range-input:change`도 함께 오르지만 다음 큰 판에서 빠진다). 명령형은 `Armatura.dateRangeInput.get(el)`의 `setValue(start, end)`·`getValue`·`open`.\n- 두 날짜는 다른 입력 칸처럼 왼쪽 안쪽 여백(`space-12`)에서 시작하고 내용 폭만 차지한다(`field-sizing: content`, 모르는 브라우저는 `10ch`). 「~」는 첫 날짜 바로 뒤에 오고, 남는 폭은 지우기·달력 단추 앞 빈칸으로 간다. 비었을 때 「시작일 ~ 종료일」도 같은 선에서 시작한다(2026-12-06).\n- 오류 문장이 보이는 동안 도움말은 숨는다(`DateInput`과 같다, `data-keep-on-error`로 남긴다).\n\n## 움직임\n\n- 팝오버 열림 `duration-fast`, `scale-medium`→1. 달 넘김은 `Calendar`의 페이지 슬라이드.\n\n## 소비자가 주는 것\n\n- label, 도움말, 가능한 범위. 서버에는 두 값을 따로 받는다.\n\n## 해야 할 것\n\n- 종료일은 그날을 포함한다. 서버에서 「종료일 다음 날 0시 미만」으로 바꿀 때는 그렇게 적는다.\n- 표시 꼴은 제품에서 한 가지로 통일한다(`2026-10-01 ~ 2026-10-17`).\n\n## 하지 말 것\n\n- 빠른 범위 이름을 날짜 계산 규칙 없이 바꾸지 않는다. 「지난 7일」은 오늘 포함 7일이다.\n- 한쪽만 있는 기간을 완성된 값으로 서버에 보내지 않는다.\n\n## 좁은 폭·손가락 화면\n\n- 손가락 화면(`pointer: coarse`)에서 기본 칸은 44px(`control-md`), `--sm` 칸은 36px(`control-sm`)이다. 입력 글자는 16px 이상이라 iOS 가 포커스 때 화면을 확대하지 않는다(00-base.css).\n- 테두리는 `control-border`다. 칸 바탕과 3:1 이상이라 390px 화면에서도 칸 경계가 보인다. 마우스를 올렸을 때 진해지는 테두리(`border-hover`)는 마우스가 있는 화면에만 생긴다.\n- 스크립트가 화면 폭을 재서 팝오버의 `data-layout`을 정한다. 390px 화면에서는 `narrow`라 미리 정한 기간(`presets`) 단추가 달력 위에서 줄바꿈되고, 넓은 화면에서만 왼쪽 세로 줄(`wide`)로 놓인다.\n- 고대비 모드(`forced-colors: active`)에서는 포커스 윤곽을 시스템 강조색(`Highlight`)으로 그린다.\n",
    "previewHeight": 860,
    "thumb": true,
    "usedIn": [
@@ -6104,7 +6338,7 @@ window.SystemData = {
    "group": "Forms",
    "summary": "날짜 칸과 시각 칸을 한 줄로 묶고, 어느 시간대인지 아래에 보이는 입력이다.",
    "readme": true,
-   "readmeSource": "날짜 칸과 시각 칸을 한 줄로 묶고, 어느 시간대인지 아래에 보이는 입력이다.\n\n## 언제 쓰나\n\n- 회의 시작, 예약 시각처럼 시점을 하나로 받을 때 쓴다.\n- 날짜나 시각 중 하나만 필요하면 `DateInput`·`TimeInput`이다.\n\n## 마크업\n\n```html\n<div class=\"ui-field ui-datetime-input\" data-ui=\"datetime-input\" data-name=\"starts_at\"\n     data-time-step=\"30\" data-quick=\"today,tomorrow\" data-required>\n  <span class=\"ui-field__label\">회의 시작</span>\n</div>\n```\n\n- 날짜 칸·시각 칸·시간대 줄은 스크립트가 만든다. 속성: `data-value`(`YYYY-MM-DDTHH:MM`), `data-min`·`data-max`(날짜 또는 날짜+시각), `data-time-step`, `data-time-min`·`data-time-max`, `data-hour12`, `data-format`, `data-timezone`(IANA 이름, 표시용).\n- 꺼짐·읽기 전용은 호스트의 `data-disabled`·`data-readonly`다.\n\n## 행동\n\n- 날짜와 시각이 모두 있어야 값이 생긴다. 하나만 있으면 숨은 입력은 빈 값이고, 필수일 때는 칸을 벗어나면 빈 쪽을 알린다.\n- 숨은 입력이 `data-name`으로 `2026-10-17T14:30`을 보낸다. `ui-datetime-input:change`(`detail.value`)가 올라온다(옛 이름도 함께 오르지만 다음 큰 판에서 빠진다).\n- 시간대 줄은 `Intl`로 읽은 이 기기의 시간대다(「시간대: 한국 표준시(KST)」).\n- 명령형: `Armatura.datetimeInput.get(el)`의 `setValue`·`getValue`·`setOptions`.\n- 날짜 칸과 시각 칸 모두 글자가 있으면 지우기(×)가 보인다(시각 칸의 ×는 `ui-datetime-input__clear`, 2026-12-06).\n- 오류 테두리는 문제가 있는 칸에만 걸린다. 범위 밖이면 날짜가 경계일과 같을 때 시각 칸, 다르면 날짜 칸이고, 필수인데 한쪽만 찼으면 빈 칸이다. 오류 문장은 묶음 아래 하나다.\n- 시간대(「시간대: 한국 표준시(KST)」)는 기본이 칸 아래 도움말 줄이다. 호스트 안(대개 라벨 안)에 `<span data-tz-slot></span>`을 두면 그 자리에 보조 글자(`ui-datetime-input__tz-inline`, `text-3`)로 들어간다.\n\n## 움직임\n\n- 두 팝오버는 각 칸과 같다. 오류는 `distance-small`·`distance-base` 흔들림.\n\n## 소비자가 주는 것\n\n- label, 도움말, 범위 값, 서버가 해석할 시간대.\n\n## 해야 할 것\n\n- 값에는 시간대 표시가 없다. 서버에서 사용자 시간대를 붙여 UTC로 저장하고, 화면에는 저장한 시간대로 다시 보인다.\n- 시간대가 사용자 기기와 다를 수 있는 일정(해외 회의)은 시간대를 따로 고르게 한다.\n\n## 하지 말 것\n\n- 값에 `Z`나 오프셋을 직접 붙이지 않는다. 기기 시간대가 어긋나면 한 시간 단위로 밀린다.\n- 시간대 줄을 지우고 「한국 시간」이라 가정하지 않는다.\n",
+   "readmeSource": "날짜 칸과 시각 칸을 한 줄로 묶고, 어느 시간대인지 아래에 보이는 입력이다.\n\n## 언제 쓰나\n\n- 회의 시작, 예약 시각처럼 시점을 하나로 받을 때 쓴다.\n- 날짜나 시각 중 하나만 필요하면 `DateInput`·`TimeInput`이다.\n\n## 마크업\n\n```html\n<div class=\"ui-field ui-datetime-input\" data-ui=\"datetime-input\" data-name=\"starts_at\"\n     data-time-step=\"30\" data-quick=\"today,tomorrow\" data-required>\n  <span class=\"ui-field__label\">회의 시작</span>\n</div>\n```\n\n- 날짜 칸·시각 칸·시간대 줄은 스크립트가 만든다. 속성: `data-value`(`YYYY-MM-DDTHH:MM`), `data-min`·`data-max`(날짜 또는 날짜+시각), `data-time-step`, `data-time-min`·`data-time-max`, `data-hour12`, `data-format`, `data-timezone`(IANA 이름, 표시용).\n- 꺼짐·읽기 전용은 호스트의 `data-disabled`·`data-readonly`다.\n\n## 행동\n\n- 날짜와 시각이 모두 있어야 값이 생긴다. 하나만 있으면 숨은 입력은 빈 값이고, 필수일 때는 칸을 벗어나면 빈 쪽을 알린다.\n- 숨은 입력이 `data-name`으로 `2026-10-17T14:30`을 보낸다. `ui-datetime-input:change`(`detail.value`)가 올라온다(옛 이름도 함께 오르지만 다음 큰 판에서 빠진다).\n- 시간대 줄은 `Intl`로 읽은 이 기기의 시간대다(「시간대: 한국 표준시(KST)」).\n- 명령형: `Armatura.datetimeInput.get(el)`의 `setValue`·`getValue`·`setOptions`.\n- 날짜 칸과 시각 칸 모두 글자가 있으면 지우기(×)가 보인다(시각 칸의 ×는 `ui-datetime-input__clear`, 2026-12-06).\n- 오류 테두리는 문제가 있는 칸에만 걸린다. 범위 밖이면 날짜가 경계일과 같을 때 시각 칸, 다르면 날짜 칸이고, 필수인데 한쪽만 찼으면 빈 칸이다. 오류 문장은 묶음 아래 하나다.\n- 시간대(「시간대: 한국 표준시(KST)」)는 기본이 칸 아래 도움말 줄이다. 호스트 안(대개 라벨 안)에 `<span data-tz-slot></span>`을 두면 그 자리에 보조 글자(`ui-datetime-input__tz-inline`, `text-3`)로 들어간다.\n\n## 움직임\n\n- 두 팝오버는 각 칸과 같다. 오류는 `distance-small`·`distance-base` 흔들림.\n\n## 소비자가 주는 것\n\n- label, 도움말, 범위 값, 서버가 해석할 시간대.\n\n## 해야 할 것\n\n- 값에는 시간대 표시가 없다. 서버에서 사용자 시간대를 붙여 UTC로 저장하고, 화면에는 저장한 시간대로 다시 보인다.\n- 시간대가 사용자 기기와 다를 수 있는 일정(해외 회의)은 시간대를 따로 고르게 한다.\n\n## 하지 말 것\n\n- 값에 `Z`나 오프셋을 직접 붙이지 않는다. 기기 시간대가 어긋나면 한 시간 단위로 밀린다.\n- 시간대 줄을 지우고 「한국 시간」이라 가정하지 않는다.\n\n## 좁은 폭·손가락 화면\n\n- 손가락 화면(`pointer: coarse`)에서 기본 칸은 44px(`control-md`), `--sm` 칸은 36px(`control-sm`)이다. 입력 글자는 16px 이상이라 iOS 가 포커스 때 화면을 확대하지 않는다(00-base.css).\n- 테두리는 `control-border`다. 칸 바탕과 3:1 이상이라 390px 화면에서도 칸 경계가 보인다. 마우스를 올렸을 때 진해지는 테두리(`border-hover`)는 마우스가 있는 화면에만 생긴다.\n- 390px 화면에서도 날짜 칸과 시각 칸이 3:2 로 한 줄에 놓인다. 칸 끝 단추 두 개가 각 칸의 오른쪽 80px 쯤을 차지하므로, 더 좁은 자리에서는 두 칸을 세로로 쌓는다.\n- 고대비 모드(`forced-colors: active`)에서는 포커스 윤곽을 시스템 강조색(`Highlight`)으로 그린다.\n",
    "previewHeight": 760,
    "thumb": true,
    "usedIn": [
@@ -6146,7 +6380,7 @@ window.SystemData = {
    "group": "Forms",
    "summary": "여러 개를 골라 칸 안 태그로 보이는 선택 상자. `Combobox`와 같은 목록 상자를 쓴다.",
    "readme": true,
-   "readmeSource": "여러 개를 골라 칸 안 태그로 보이는 선택 상자. `Combobox`와 같은 목록 상자를 쓴다.\n\n## 언제 쓰나\n\n- 담당 팀·기술 스택처럼 후보가 많고 여러 개를 고를 때 쓴다.\n- 하나만 고르면 `Combobox`, 후보 밖의 말을 받으면 `TagInput`이다.\n- 후보가 대여섯 개뿐이면 `Checkbox` 묶음이 더 낫다.\n\n## 마크업\n\n```html\n<div class=\"ui-field\">\n  <label class=\"ui-field__label\" for=\"skills\">기술 스택</label>\n  <div class=\"ui-multi-select\" data-ui=\"multi-select\" data-name=\"skills\" data-max-visible=\"3\">\n    <div class=\"ui-multi-select__control\">\n      <div class=\"ui-multi-select__tags\">\n        <input class=\"ui-multi-select__input\" id=\"skills\" type=\"text\" placeholder=\"기술을 검색합니다\">\n      </div>\n    </div>\n    <select class=\"ui-multi-select__source\" hidden multiple>\n      <option value=\"ts\" selected>TypeScript</option>\n      <option value=\"py\">Python</option>\n    </select>\n  </div>\n</div>\n```\n\n- 옵션 원천과 옵션 속성(`data-icon`·`data-meta`·`optgroup`)은 `Combobox`와 같다.\n- 고른 것마다 `data-name`으로 이름 붙은 숨은 `input`이 하나씩 생긴다.\n\n## 행동\n\n- 목록은 열어 둔 채 계속 고른다. 고르면 입력 칸이 비고, 고른 옵션에는 체크가 붙는다(`aria-selected`, `aria-multiselectable`).\n- 칸을 벗어나면 앞 `data-max-visible`개(기본 3)만 보이고 나머지는 「+3」으로 줄어든다. 포커스가 들어오면 모두 펼쳐진다.\n- Backspace는 입력 칸이 비었을 때 마지막 태그를 지운다. 태그의 ✕와 「모두 지우기」 단추로도 지운다.\n- `data-max`: 상한에 닿으면 안 고른 항목이 꺼진다.\n- `ui-multi-select:change`(`detail.values·options`)가 선택이 바뀔 때마다 나간다.\n- 명령형: `Armatura.multiSelect.setOptions·setValue(el, 값 배열)·getValue·open·close·clear`.\n- 키보드와 포커스는 `Combobox`와 같다. 고르고 나서도 활성 항목은 그 자리에 남는다.\n\n## 움직임\n\n목록은 `Menu`와 같다(열림 `duration-fast`·`scale-medium`, 닫힘 `duration-quick`·`scale-tiny`).\n\n## 소비자가 주는 것\n\n- 이름표와 `id`, 옵션 목록, 폼 이름(`data-name`).\n- 오류는 입력 칸에 `aria-invalid=\"true\"`와 `ui-field__error` 문장. 꺼짐은 `disabled`, 읽기 전용은 `readonly`.\n\n## 해야 할 것\n\n- 태그 글자는 짧게 둔다. 길면 줄임표로 잘린다.\n- 상한이 있으면 도움말에 숫자를 적는다.\n\n## 하지 말 것\n\n- 선택 수가 한두 개로 정해져 있으면 쓰지 않는다.\n- 태그 안에 다른 동작 단추를 넣지 않는다. 태그에는 지우기 단추뿐이다.\n- 「+3」을 눌러서 펼치는 동작으로 만들지 않는다. 포커스가 들어오면 이미 펼쳐진다.\n",
+   "readmeSource": "여러 개를 골라 칸 안 태그로 보이는 선택 상자. `Combobox`와 같은 목록 상자를 쓴다.\n\n## 언제 쓰나\n\n- 담당 팀·기술 스택처럼 후보가 많고 여러 개를 고를 때 쓴다.\n- 하나만 고르면 `Combobox`, 후보 밖의 말을 받으면 `TagInput`이다.\n- 후보가 대여섯 개뿐이면 `Checkbox` 묶음이 더 낫다.\n\n## 마크업\n\n```html\n<div class=\"ui-field\">\n  <label class=\"ui-field__label\" for=\"skills\">기술 스택</label>\n  <div class=\"ui-multi-select\" data-ui=\"multi-select\" data-name=\"skills\" data-max-visible=\"3\">\n    <div class=\"ui-multi-select__control\">\n      <div class=\"ui-multi-select__tags\">\n        <input class=\"ui-multi-select__input\" id=\"skills\" type=\"text\" placeholder=\"기술을 검색합니다\">\n      </div>\n    </div>\n    <select class=\"ui-multi-select__source\" hidden multiple>\n      <option value=\"ts\" selected>TypeScript</option>\n      <option value=\"py\">Python</option>\n    </select>\n  </div>\n</div>\n```\n\n- 옵션 원천과 옵션 속성(`data-icon`·`data-meta`·`optgroup`)은 `Combobox`와 같다.\n- 고른 것마다 `data-name`으로 이름 붙은 숨은 `input`이 하나씩 생긴다.\n\n## 행동\n\n- 목록은 열어 둔 채 계속 고른다. 고르면 입력 칸이 비고, 고른 옵션에는 체크가 붙는다(`aria-selected`, `aria-multiselectable`).\n- 칸을 벗어나면 앞 `data-max-visible`개(기본 3)만 보이고 나머지는 「+3」으로 줄어든다. 포커스가 들어오면 모두 펼쳐진다.\n- Backspace는 입력 칸이 비었을 때 마지막 태그를 지운다. 태그의 ✕와 「모두 지우기」 단추로도 지운다.\n- `data-max`: 상한에 닿으면 안 고른 항목이 꺼진다.\n- `ui-multi-select:change`(`detail.values·options`)가 선택이 바뀔 때마다 나간다.\n- 명령형: `Armatura.multiSelect.setOptions·setValue(el, 값 배열)·getValue·open·close·clear`.\n- 키보드와 포커스는 `Combobox`와 같다. 고르고 나서도 활성 항목은 그 자리에 남는다.\n\n## 움직임\n\n목록은 `Menu`와 같다(열림 `duration-fast`·`scale-medium`, 닫힘 `duration-quick`·`scale-tiny`).\n\n## 소비자가 주는 것\n\n- 이름표와 `id`, 옵션 목록, 폼 이름(`data-name`).\n- 오류는 입력 칸에 `aria-invalid=\"true\"`와 `ui-field__error` 문장. 꺼짐은 `disabled`, 읽기 전용은 `readonly`.\n\n## 해야 할 것\n\n- 태그 글자는 짧게 둔다. 길면 줄임표로 잘린다.\n- 상한이 있으면 도움말에 숫자를 적는다.\n\n## 하지 말 것\n\n- 선택 수가 한두 개로 정해져 있으면 쓰지 않는다.\n- 태그 안에 다른 동작 단추를 넣지 않는다. 태그에는 지우기 단추뿐이다.\n- 「+3」을 눌러서 펼치는 동작으로 만들지 않는다. 포커스가 들어오면 이미 펼쳐진다.\n\n## 좁은 폭·손가락 화면\n\n- 손가락 화면(`pointer: coarse`)에서 기본 칸은 44px(`control-md`), `--sm` 칸은 36px(`control-sm`)이다. 입력 글자는 16px 이상이라 iOS 가 포커스 때 화면을 확대하지 않는다(00-base.css).\n- 테두리는 `control-border`다. 칸 바탕과 3:1 이상이라 390px 화면에서도 칸 경계가 보인다. 마우스를 올렸을 때 진해지는 테두리(`border-hover`)는 마우스가 있는 화면에만 생긴다.\n- 칸에서 나가면 앞 몇 개만 보이고 나머지는 「+3」으로 줄어든다. 390px 화면에서도 칸이 한 줄 높이를 지킨다.\n- 고대비 모드(`forced-colors: active`)에서는 포커스 윤곽을 시스템 강조색(`Highlight`)으로 그린다.\n",
    "previewHeight": 860,
    "thumb": true,
    "usedIn": [
@@ -6177,7 +6411,7 @@ window.SystemData = {
    "group": "Forms",
    "summary": "숫자 입력 칸과 빼기·더하기 단추. 범위·간격·단위를 갖고 천 단위 쉼표로 보인다.",
    "readme": true,
-   "readmeSource": "숫자 입력 칸과 빼기·더하기 단추. 범위·간격·단위를 갖고 천 단위 쉼표로 보인다.\n\n## 언제 쓰나\n\n- 수량·금액·비율처럼 정확한 숫자를 넣을 때 쓴다.\n- 대략의 값을 끌어서 정하면 `Slider`다.\n- 계좌·전화번호처럼 계산하지 않는 숫자열은 `TextField`다.\n\n## 마크업\n\n```html\n<div class=\"ui-field\">\n  <label class=\"ui-field__label\" for=\"price\">결제 금액</label>\n  <div class=\"ui-number-input\" data-ui=\"number-input\" data-min=\"1000\" data-max=\"1000000\" data-step=\"1000\" data-unit=\"원\" data-name=\"price\">\n    <input class=\"ui-number-input__input\" id=\"price\" type=\"text\" value=\"25000\">\n  </div>\n  <div class=\"ui-field__help\">1,000원 단위로 바뀝니다.</div>\n</div>\n```\n\n- 빼기·더하기 단추와 단위 글자, 폼 값을 담는 숨은 `input`은 스크립트가 만든다. 보이는 칸은 쉼표가 붙어서 폼 이름은 숨은 칸이 갖는다.\n- 속성: `data-min`·`data-max`·`data-step`(기본 1)·`data-page-step`(기본 step×10)·`data-unit`·`data-decimals`·`data-format=\"plain\"`(쉼표 끔). 크기는 `ui-number-input--sm`·`--lg`.\n- 칸은 `role=\"spinbutton\"`, `inputmode=\"decimal\"`이다.\n- **폭은 내용 폭이다(2026-12-06).** 단추 둘 + 숫자 칸(`--_chars`, 기본 `8ch` = 「000,000」) + 단위 글자다. 넓은 칸에서도 늘지 않아 − 단추와 숫자 사이가 비지 않고, 좁은 칸(표 칸)에서도 이 폭 밑으로 줄지 않아 「650,000 원」이 잘리지 않는다(최소 폭도 같은 식이다). 기본 크기·단위 「원」이면 약 190px, `--sm`이면 약 164px이다.\n- 자릿수가 다르면 `--_chars`를 바꾼다: 수량(최대 99)은 `style=\"--_chars: 3ch\"`, 억 단위 금액은 `--_chars: 11ch`. 스크립트가 `data-max`의 자릿수(쉼표 포함)로 `--_chars`를 정해 줄 수 있다 — `el.style.setProperty(\"--_chars\", `${Armatura.format.number(max).length}ch`)`. 지금 `number-input.js`는 이 계산을 하지 않으므로 제품이나 다음 판에서 넣는다.\n- 놓인 칸을 다 채워야 하면 `ui-number-input--block`을 단다. 이때만 가운데 숫자 칸이 늘어난다.\n- 입력 칸 `ui-input--lg`(48px, `control-lg`)도 있어 `ui-btn--lg`와 높이가 맞는다.\n\n## 행동\n\n- ↑·↓는 한 간격, Shift+↑·↓는 열 간격, PageUp·PageDown은 `data-page-step`, Home·End는 최소·최대다. 단추는 누르고 있으면 반복한다.\n- 입력 중에는 원값(`25000`), 칸을 떠나면 쉼표(`25,000`)로 보인다. 숫자와 소수점·빼기만 받는다.\n- 오류 문장은 필드 묶음 `ui-field`의 맨 끝(도움말 아래)에 붙는다. 범위 밖 값에는 칸의 `setCustomValidity`도 걸려, `data-ui=\"field-validate\"` 폼이 제출을 막는다.\n- 단추와 키는 범위 안으로 맞춘다. 직접 친 범위 밖 값은 남겨 두고 오류를 보인다(「1,000원 이상 1,000,000원 이하로 입력해 주세요」, 문구는 `data-range-error`).\n- 칸이 비어 있을 때 처음 누르면 범위에 든 0이 들어간다.\n- `ui-number-input:change`(`detail.value·valid`). 명령형: `Armatura.numberInput.getValue·setValue·refresh`.\n\n## 움직임\n\n단추 바탕은 `duration-quick`으로 바뀐다. 따로 움직이는 것은 없다.\n\n## 소비자가 주는 것\n\n- 이름표와 `id`, 범위·간격·단위, 폼 이름.\n- 꺼짐·읽기 전용은 칸의 `disabled`·`readonly`(바꾼 뒤에는 `refresh`). 서버 검증 오류는 `aria-invalid`와 오류 문장으로 건다.\n\n## 해야 할 것\n\n- 단위는 `data-unit`으로 붙이고 라벨에 반복하지 않는다.\n- 범위는 도움말에도 적는다.\n\n## 하지 말 것\n\n- 단위를 입력 글자 안에 섞어 쓰지 않는다. 값은 숫자뿐이다.\n- 자릿수가 긴 식별 번호에 쓰지 않는다.\n- `type=\"number\"`로 바꾸지 않는다. 쉼표 표시와 한글 입력기 처리가 깨진다.\n",
+   "readmeSource": "숫자 입력 칸과 빼기·더하기 단추. 범위·간격·단위를 갖고 천 단위 쉼표로 보인다.\n\n## 언제 쓰나\n\n- 수량·금액·비율처럼 정확한 숫자를 넣을 때 쓴다.\n- 대략의 값을 끌어서 정하면 `Slider`다.\n- 계좌·전화번호처럼 계산하지 않는 숫자열은 `TextField`다.\n\n## 마크업\n\n```html\n<div class=\"ui-field\">\n  <label class=\"ui-field__label\" for=\"price\">결제 금액</label>\n  <div class=\"ui-number-input\" data-ui=\"number-input\" data-min=\"1000\" data-max=\"1000000\" data-step=\"1000\" data-unit=\"원\" data-name=\"price\">\n    <input class=\"ui-number-input__input\" id=\"price\" type=\"text\" value=\"25000\">\n  </div>\n  <div class=\"ui-field__help\">1,000원 단위로 바뀝니다.</div>\n</div>\n```\n\n- 빼기·더하기 단추와 단위 글자, 폼 값을 담는 숨은 `input`은 스크립트가 만든다. 보이는 칸은 쉼표가 붙어서 폼 이름은 숨은 칸이 갖는다.\n- 속성: `data-min`·`data-max`·`data-step`(기본 1)·`data-page-step`(기본 step×10)·`data-unit`·`data-decimals`·`data-format=\"plain\"`(쉼표 끔). 크기는 `ui-number-input--sm`·`--lg`.\n- 칸은 `role=\"spinbutton\"`, `inputmode=\"decimal\"`이다.\n- **폭은 내용 폭이다(2026-12-06).** 단추 둘 + 숫자 칸(`--_chars`, 기본 `8ch` = 「000,000」) + 단위 글자다. 넓은 칸에서도 늘지 않아 − 단추와 숫자 사이가 비지 않고, 좁은 칸(표 칸)에서도 이 폭 밑으로 줄지 않아 「650,000 원」이 잘리지 않는다(최소 폭도 같은 식이다). 기본 크기·단위 「원」이면 약 190px, `--sm`이면 약 164px이다.\n- 자릿수가 다르면 `--_chars`를 바꾼다: 수량(최대 99)은 `style=\"--_chars: 3ch\"`, 억 단위 금액은 `--_chars: 11ch`. 스크립트가 `data-max`의 자릿수(쉼표 포함)로 `--_chars`를 정해 줄 수 있다 — `el.style.setProperty(\"--_chars\", `${Armatura.format.number(max).length}ch`)`. 지금 `number-input.js`는 이 계산을 하지 않으므로 제품이나 다음 판에서 넣는다.\n- 놓인 칸을 다 채워야 하면 `ui-number-input--block`을 단다. 이때만 가운데 숫자 칸이 늘어난다.\n- 입력 칸 `ui-input--lg`(48px, `control-lg`)도 있어 `ui-btn--lg`와 높이가 맞는다.\n\n## 행동\n\n- ↑·↓는 한 간격, Shift+↑·↓는 열 간격, PageUp·PageDown은 `data-page-step`, Home·End는 최소·최대다. 단추는 누르고 있으면 반복한다.\n- 입력 중에는 원값(`25000`), 칸을 떠나면 쉼표(`25,000`)로 보인다. 숫자와 소수점·빼기만 받는다.\n- 오류 문장은 필드 묶음 `ui-field`의 맨 끝(도움말 아래)에 붙는다. 범위 밖 값에는 칸의 `setCustomValidity`도 걸려, `data-ui=\"field-validate\"` 폼이 제출을 막는다.\n- 단추와 키는 범위 안으로 맞춘다. 직접 친 범위 밖 값은 남겨 두고 오류를 보인다(「1,000원 이상 1,000,000원 이하로 입력해 주세요」, 문구는 `data-range-error`).\n- 칸이 비어 있을 때 처음 누르면 범위에 든 0이 들어간다.\n- `ui-number-input:change`(`detail.value·valid`). 명령형: `Armatura.numberInput.getValue·setValue·refresh`.\n\n## 움직임\n\n단추 바탕은 `duration-quick`으로 바뀐다. 따로 움직이는 것은 없다.\n\n## 소비자가 주는 것\n\n- 이름표와 `id`, 범위·간격·단위, 폼 이름.\n- 꺼짐·읽기 전용은 칸의 `disabled`·`readonly`(바꾼 뒤에는 `refresh`). 서버 검증 오류는 `aria-invalid`와 오류 문장으로 건다.\n\n## 해야 할 것\n\n- 단위는 `data-unit`으로 붙이고 라벨에 반복하지 않는다.\n- 범위는 도움말에도 적는다.\n\n## 하지 말 것\n\n- 단위를 입력 글자 안에 섞어 쓰지 않는다. 값은 숫자뿐이다.\n- 자릿수가 긴 식별 번호에 쓰지 않는다.\n- `type=\"number\"`로 바꾸지 않는다. 쉼표 표시와 한글 입력기 처리가 깨진다.\n\n## 좁은 폭·손가락 화면\n\n- 손가락 화면(`pointer: coarse`)에서 기본 칸은 44px(`control-md`), `--sm` 칸은 36px(`control-sm`)이다. 입력 글자는 16px 이상이라 iOS 가 포커스 때 화면을 확대하지 않는다(00-base.css). 빼기·더하기 단추 폭은 칸 높이를 따라 손가락 화면에서 42px 이 된다.\n- 테두리는 `control-border`다. 칸 바탕과 3:1 이상이라 390px 화면에서도 칸 경계가 보인다. 마우스를 올렸을 때 진해지는 테두리(`border-hover`)는 마우스가 있는 화면에만 생긴다.\n- 빼기·더하기 단추의 hover 바탕은 마우스가 있는 화면에만 생긴다.\n- 고대비 모드(`forced-colors: active`)에서는 포커스 윤곽을 시스템 강조색(`Highlight`)으로 그린다.\n",
    "previewHeight": 860,
    "thumb": true,
    "usedIn": [
@@ -6230,7 +6464,7 @@ window.SystemData = {
    "group": "Forms",
    "summary": "인증번호 칸. 4·6자리를 한 칸씩 받고, 다 채우면 알린다.",
    "readme": true,
-   "readmeSource": "인증번호 칸. 4·6자리를 한 칸씩 받고, 다 채우면 알린다.\n\n## 언제 쓰나\n\n- 문자·이메일로 받은 일회용 번호를 받을 때 쓴다.\n- 길이가 정해지지 않은 코드나 영문이 섞인 코드는 `TextField`다.\n\n## 마크업\n\n```html\n<div class=\"ui-field\">\n  <span class=\"ui-field__label\" id=\"code-l\">인증번호 6자리</span>\n  <div class=\"ui-otp-input\" data-ui=\"otp-input\" data-length=\"6\" data-name=\"code\" data-timer=\"180\" role=\"group\" aria-labelledby=\"code-l\">\n    <div class=\"ui-otp-input__resend\">\n      <span>남은 시간 <span class=\"ui-type-numeric\" data-otp-timer>03:00</span></span>\n      <button type=\"button\" class=\"ui-btn ui-btn--ghost ui-btn--sm\" data-otp-resend disabled>다시 보내기</button>\n    </div>\n  </div>\n</div>\n```\n\n- 칸은 스크립트가 만든다. 첫 칸이 `autocomplete=\"one-time-code\"`라 문자 자동 채움을 받는다. 칸 이름은 「인증번호 6자리 중 3번째」로 붙는다.\n- 다시 보내기 줄은 없어도 된다. `data-timer`(초)가 있으면 시작하고, 0이 되면 단추가 켜진다.\n- 속성: `data-length`(4·6)·`data-name`(폼 값)·`data-value`(처음 값)·`data-invalid=\"문장\"`(처음부터 오류)·`data-disabled`·`data-readonly`.\n\n## 행동\n\n- 숫자만 받는다. 한 자리를 치면 다음 칸으로 옮긴다. 붙여넣거나 자동 채움이 한꺼번에 들어오면 칸마다 나눠 담는다.\n- Backspace는 값이 있는 칸을 비우고, 빈 칸이면 앞 칸으로 가서 지운다. ←·→·Home·End로 옮긴다.\n- 다 채우면 `ui-otp:complete`(`detail.value`)가 나간다. 바뀔 때마다 `ui-otp:change`.\n- 틀리면 `Armatura.otpInput.setError(el, 문장)`: 칸이 `danger` 테두리가 되고 좌우로 흔들리며(`ui-shake`) 오류 문장이 뜬다. 다시 치면 오류가 걷힌다.\n- 다시 보내기: `ui-otp:resend`를 받아 소비자가 발송하고 `startTimer(el, 초)`를 부른다. 만료 때 `ui-otp:expire`.\n- 명령형: `getValue·setError·clearError·reset·focus·startTimer·refresh`.\n- 칸에 포커스가 오면 값을 고르지만 선택 강조는 그리지 않는다(`::selection` 투명). 오류 칸의 포커스 링은 `focus-ring-danger`라 오류 테두리와 같은 색이고, 테두리 위에 겹쳐 그려 칸이 두 겹 선으로 보이지 않는다(2026-12-06).\n\n## 움직임\n\n오류 흔들림은 `distance-base`·`distance-small`, `duration-micro` 토막으로 `ui-shake`를 다시 쓴다. 그 밖의 움직임은 없다.\n\n## 소비자가 주는 것\n\n- 라벨 글자와 `aria-labelledby`, 자릿수, 폼 이름.\n- 번호 확인과 발송, 오류 문장(남은 시도 횟수 같은 것), 타이머 시간.\n\n## 해야 할 것\n\n- 오류 문장은 무엇이 틀렸고 어떻게 하면 되는지 쓴다.\n- 만료 뒤에는 다시 보내기만 켜 둔다.\n\n## 하지 말 것\n\n- 칸을 영문·기호 입력에 쓰지 않는다.\n- 붙여넣기를 막지 않는다. 비밀번호 관리자와 문자 자동 채움이 쓴다.\n- 틀렸을 때 말없이 칸만 비우지 않는다. 이유를 문장으로 쓴다.\n",
+   "readmeSource": "인증번호 칸. 4·6자리를 한 칸씩 받고, 다 채우면 알린다.\n\n## 언제 쓰나\n\n- 문자·이메일로 받은 일회용 번호를 받을 때 쓴다.\n- 길이가 정해지지 않은 코드나 영문이 섞인 코드는 `TextField`다.\n\n## 마크업\n\n```html\n<div class=\"ui-field\">\n  <span class=\"ui-field__label\" id=\"code-l\">인증번호 6자리</span>\n  <div class=\"ui-otp-input\" data-ui=\"otp-input\" data-length=\"6\" data-name=\"code\" data-timer=\"180\" role=\"group\" aria-labelledby=\"code-l\">\n    <div class=\"ui-otp-input__resend\">\n      <span>남은 시간 <span class=\"ui-type-numeric\" data-otp-timer>03:00</span></span>\n      <button type=\"button\" class=\"ui-btn ui-btn--ghost ui-btn--sm\" data-otp-resend disabled>다시 보내기</button>\n    </div>\n  </div>\n</div>\n```\n\n- 칸은 스크립트가 만든다. 첫 칸이 `autocomplete=\"one-time-code\"`라 문자 자동 채움을 받는다. 칸 이름은 「인증번호 6자리 중 3번째」로 붙는다.\n- 다시 보내기 줄은 없어도 된다. `data-timer`(초)가 있으면 시작하고, 0이 되면 단추가 켜진다.\n- 속성: `data-length`(4·6)·`data-name`(폼 값)·`data-value`(처음 값)·`data-invalid=\"문장\"`(처음부터 오류)·`data-disabled`·`data-readonly`.\n\n## 행동\n\n- 숫자만 받는다. 한 자리를 치면 다음 칸으로 옮긴다. 붙여넣거나 자동 채움이 한꺼번에 들어오면 칸마다 나눠 담는다.\n- Backspace는 값이 있는 칸을 비우고, 빈 칸이면 앞 칸으로 가서 지운다. ←·→·Home·End로 옮긴다.\n- 다 채우면 `ui-otp:complete`(`detail.value`)가 나간다. 바뀔 때마다 `ui-otp:change`.\n- 틀리면 `Armatura.otpInput.setError(el, 문장)`: 칸이 `danger` 테두리가 되고 좌우로 흔들리며(`ui-shake`) 오류 문장이 뜬다. 다시 치면 오류가 걷힌다.\n- 다시 보내기: `ui-otp:resend`를 받아 소비자가 발송하고 `startTimer(el, 초)`를 부른다. 만료 때 `ui-otp:expire`.\n- 명령형: `getValue·setError·clearError·reset·focus·startTimer·refresh`.\n- 칸에 포커스가 오면 값을 고르지만 선택 강조는 그리지 않는다(`::selection` 투명). 오류 칸의 포커스 링은 `focus-ring-danger`라 오류 테두리와 같은 색이고, 테두리 위에 겹쳐 그려 칸이 두 겹 선으로 보이지 않는다(2026-12-06).\n\n## 움직임\n\n오류 흔들림은 `distance-base`·`distance-small`, `duration-micro` 토막으로 `ui-shake`를 다시 쓴다. 그 밖의 움직임은 없다.\n\n## 소비자가 주는 것\n\n- 라벨 글자와 `aria-labelledby`, 자릿수, 폼 이름.\n- 번호 확인과 발송, 오류 문장(남은 시도 횟수 같은 것), 타이머 시간.\n\n## 해야 할 것\n\n- 오류 문장은 무엇이 틀렸고 어떻게 하면 되는지 쓴다.\n- 만료 뒤에는 다시 보내기만 켜 둔다.\n\n## 하지 말 것\n\n- 칸을 영문·기호 입력에 쓰지 않는다.\n- 붙여넣기를 막지 않는다. 비밀번호 관리자와 문자 자동 채움이 쓴다.\n- 틀렸을 때 말없이 칸만 비우지 않는다. 이유를 문장으로 쓴다.\n\n## 좁은 폭·손가락 화면\n\n- 480px 이하(390px 포함)에서 칸 폭은 `control-md`, 높이는 `control-lg`, 칸 사이는 `space-4`로 줄어든다. 여섯 칸이 손가락 화면(44px)에서도 288px 안에 들어간다.\n- 칸 테두리는 `control-border`(바탕과 3:1 이상)다. hover 때 진해지는 테두리는 마우스가 있는 화면에만 생긴다.\n- 고대비 모드(`forced-colors: active`)에서는 포커스 윤곽을 시스템 강조색(`Highlight`)으로 그린다.\n",
    "previewHeight": 700,
    "thumb": true,
    "usedIn": [
@@ -6251,7 +6485,7 @@ window.SystemData = {
    "group": "Forms",
    "summary": "여럿 중 하나를 고르는 동그라미 묶음. 같은 `name`으로 묶인 것 중 하나만 켜진다.",
    "readme": true,
-   "readmeSource": "여럿 중 하나를 고르는 동그라미 묶음. 같은 `name`으로 묶인 것 중 하나만 켜진다.\n\n## 언제 쓰나\n\n- 선택지가 둘에서 넷쯤이고 한 가지만 고르며, 선택지를 한눈에 비교해야 할 때 쓴다.\n- 선택지가 많으면 `Select`를 쓴다.\n- 독립된 여러 항목을 켜는 일은 `Checkbox`다.\n\n## 마크업\n\n```html\n<fieldset class=\"ui-choice-group\">\n  <legend>결제 주기</legend>\n  <label class=\"ui-radio\">\n    <input type=\"radio\" name=\"cycle\" checked>\n    <span class=\"ui-radio__dot\"></span>\n    <span>월간</span>\n  </label>\n  <label class=\"ui-radio\">\n    <input type=\"radio\" name=\"cycle\">\n    <span class=\"ui-radio__dot\"></span>\n    <span>연간</span>\n  </label>\n</fieldset>\n```\n\n- 설명이 붙으면 글자를 `ui-check__text`로 감싸고 `ui-check__desc`를 둔다.\n- 간격은 `ui-choice-group`의 `gap`이 준다.\n\n## 소비자가 주는 것\n\n- 묶음의 이름(`legend`)과 항목 글자.\n- 같은 묶음 항목에 같은 `name`, 항목마다 다른 `value`.\n- 처음 고른 항목의 `checked`. 항상 하나는 켜 둔다.\n- 못 고르는 항목은 `disabled`다.\n\n## 해야 할 것\n\n- 묶음마다 `fieldset`과 `legend`를 둔다.\n- 기본값이 있으면 미리 켜 둔다. 켜진 것을 끄는 방법은 없기 때문이다.\n- 꺼진 항목에는 왜 못 고르는지 글자로 적는다(「분기 (준비 중)」).\n\n## 하지 말 것\n\n- 항목 하나만 두지 않는다. 하나를 켜고 끄려면 `Checkbox`나 `Switch`다.\n- 고르면 바로 화면이 바뀌는 용도로 쓰지 않는다.\n- 꺼짐을 `opacity`로 흐리지 않는다.\n- 선택된 항목을 색 하나로만 알리지 않는다. 안쪽 점이 함께 나타난다.\n",
+   "readmeSource": "여럿 중 하나를 고르는 동그라미 묶음. 같은 `name`으로 묶인 것 중 하나만 켜진다.\n\n## 언제 쓰나\n\n- 선택지가 둘에서 넷쯤이고 한 가지만 고르며, 선택지를 한눈에 비교해야 할 때 쓴다.\n- 선택지가 많으면 `Select`를 쓴다.\n- 독립된 여러 항목을 켜는 일은 `Checkbox`다.\n\n## 마크업\n\n```html\n<fieldset class=\"ui-choice-group\">\n  <legend>결제 주기</legend>\n  <label class=\"ui-radio\">\n    <input type=\"radio\" name=\"cycle\" checked>\n    <span class=\"ui-radio__dot\"></span>\n    <span>월간</span>\n  </label>\n  <label class=\"ui-radio\">\n    <input type=\"radio\" name=\"cycle\">\n    <span class=\"ui-radio__dot\"></span>\n    <span>연간</span>\n  </label>\n</fieldset>\n```\n\n- 설명이 붙으면 글자를 `ui-check__text`로 감싸고 `ui-check__desc`를 둔다.\n- 간격은 `ui-choice-group`의 `gap`이 준다.\n\n## 소비자가 주는 것\n\n- 묶음의 이름(`legend`)과 항목 글자.\n- 같은 묶음 항목에 같은 `name`, 항목마다 다른 `value`.\n- 처음 고른 항목의 `checked`. 항상 하나는 켜 둔다.\n- 못 고르는 항목은 `disabled`다.\n\n## 해야 할 것\n\n- 묶음마다 `fieldset`과 `legend`를 둔다.\n- 기본값이 있으면 미리 켜 둔다. 켜진 것을 끄는 방법은 없기 때문이다.\n- 꺼진 항목에는 왜 못 고르는지 글자로 적는다(「분기 (준비 중)」).\n\n## 하지 말 것\n\n- 항목 하나만 두지 않는다. 하나를 켜고 끄려면 `Checkbox`나 `Switch`다.\n- 고르면 바로 화면이 바뀌는 용도로 쓰지 않는다.\n- 꺼짐을 `opacity`로 흐리지 않는다.\n- 선택된 항목을 색 하나로만 알리지 않는다. 안쪽 점이 함께 나타난다.\n\n## 좁은 폭·손가락 화면\n\n- 점은 18px 이지만 누름 범위는 `label` 전체다. 390px 화면에서 선택지는 세로로 쌓는다(`ui-choice-group`).\n- 테두리는 `control-border`(바탕과 3:1 이상)다. hover 때 진해지는 테두리는 마우스가 있는 화면에만 생긴다.\n- 고대비 모드(`forced-colors: active`)에서 테두리는 `CanvasText`, 고른 점은 `Highlight` 면에 `HighlightText` 가운데 점이다.\n",
    "previewHeight": 300,
    "thumb": true,
    "usedIn": [
@@ -6292,7 +6526,7 @@ window.SystemData = {
    "group": "Forms",
    "summary": "정해진 목록에서 하나를 고르는 칸. 기본 `select`를 쓰고 화살표만 그린다.",
    "readme": true,
-   "readmeSource": "정해진 목록에서 하나를 고르는 칸. 기본 `select`를 쓰고 화살표만 그린다.\n\n## 언제 쓰나\n\n- 선택지가 대략 다섯 개 이상이고 한 가지만 고를 때 쓴다.\n- 선택지가 둘에서 넷이고 한눈에 비교해야 하면 `Radio`가 낫다.\n- 목록에서 여럿을 고르거나 검색이 필요하면 별도 컴포넌트를 쓴다.\n\n## 마크업\n\n```html\n<div class=\"ui-field\">\n  <label class=\"ui-field__label\" for=\"role\">역할</label>\n  <div class=\"ui-select-wrap\">\n    <select class=\"ui-select\" id=\"role\">\n      <option>관리자</option>\n      <option selected>편집자</option>\n    </select>\n    <i class=\"ui-icon\" data-icon=\"caret-down\"></i>\n  </div>\n</div>\n```\n\n- 화살표 SVG는 `ui-select-wrap` 안에서 `select` 뒤에 둔다. 클릭은 `select`가 받는다.\n- 이름·도움말·오류는 `TextField`와 같은 `ui-field` 틀이다.\n- 작은 칸은 `ui-select--sm`이다.\n\n## 소비자가 주는 것\n\n- 보이는 label과 `for`·`id` 연결.\n- `option` 목록. 아직 고르지 않았다면 첫 `option`에 「선택해 주세요」를 둔다.\n- 오류는 `aria-invalid=\"true\"`, 도움말·오류의 `id`는 `aria-describedby`로 잇는다.\n- 꺼짐은 `disabled`다.\n\n## 해야 할 것\n\n- 선택지 글자는 사용자가 아는 이름으로 쓴다.\n- 필수인데 고르지 않았다면 오류 문장으로 고르라고 말한다(「공개 범위를 골라 주세요.」).\n- 꺼진 이유를 도움말로 적는다.\n\n## 하지 말 것\n\n- label 없이 쓰지 않는다.\n- 동작을 일으키는 용도로 쓰지 않는다. 고르자마자 화면이 바뀌면 사용자가 놀란다. 그런 일은 `Button`이나 `Tabs`가 맡는다.\n- 화살표 SVG에 `aria-hidden=\"true\"`를 빼먹지 않는다.\n- 꺼진 칸을 `opacity`로 흐리지 않는다.\n",
+   "readmeSource": "정해진 목록에서 하나를 고르는 칸. 기본 `select`를 쓰고 화살표만 그린다.\n\n## 언제 쓰나\n\n- 선택지가 대략 다섯 개 이상이고 한 가지만 고를 때 쓴다.\n- 선택지가 둘에서 넷이고 한눈에 비교해야 하면 `Radio`가 낫다.\n- 목록에서 여럿을 고르거나 검색이 필요하면 별도 컴포넌트를 쓴다.\n\n## 마크업\n\n```html\n<div class=\"ui-field\">\n  <label class=\"ui-field__label\" for=\"role\">역할</label>\n  <div class=\"ui-select-wrap\">\n    <select class=\"ui-select\" id=\"role\">\n      <option>관리자</option>\n      <option selected>편집자</option>\n    </select>\n    <i class=\"ui-icon\" data-icon=\"caret-down\"></i>\n  </div>\n</div>\n```\n\n- 화살표 SVG는 `ui-select-wrap` 안에서 `select` 뒤에 둔다. 클릭은 `select`가 받는다.\n- 이름·도움말·오류는 `TextField`와 같은 `ui-field` 틀이다.\n- 작은 칸은 `ui-select--sm`이다.\n\n## 소비자가 주는 것\n\n- 보이는 label과 `for`·`id` 연결.\n- `option` 목록. 아직 고르지 않았다면 첫 `option`에 「선택해 주세요」를 둔다.\n- 오류는 `aria-invalid=\"true\"`, 도움말·오류의 `id`는 `aria-describedby`로 잇는다.\n- 꺼짐은 `disabled`다.\n\n## 해야 할 것\n\n- 선택지 글자는 사용자가 아는 이름으로 쓴다.\n- 필수인데 고르지 않았다면 오류 문장으로 고르라고 말한다(「공개 범위를 골라 주세요.」).\n- 꺼진 이유를 도움말로 적는다.\n\n## 하지 말 것\n\n- label 없이 쓰지 않는다.\n- 동작을 일으키는 용도로 쓰지 않는다. 고르자마자 화면이 바뀌면 사용자가 놀란다. 그런 일은 `Button`이나 `Tabs`가 맡는다.\n- 화살표 SVG에 `aria-hidden=\"true\"`를 빼먹지 않는다.\n- 꺼진 칸을 `opacity`로 흐리지 않는다.\n\n## 좁은 폭·손가락 화면\n\n- 손가락 화면(`pointer: coarse`)에서 기본 칸은 44px(`control-md`), `--sm` 칸은 36px(`control-sm`)이다. 입력 글자는 16px 이상이라 iOS 가 포커스 때 화면을 확대하지 않는다(00-base.css).\n- 테두리는 `control-border`다. 칸 바탕과 3:1 이상이라 390px 화면에서도 칸 경계가 보인다. 마우스를 올렸을 때 진해지는 테두리(`border-hover`)는 마우스가 있는 화면에만 생긴다.\n- 고대비 모드(`forced-colors: active`)에서는 포커스 윤곽을 시스템 강조색(`Highlight`)으로 그린다.\n",
    "previewHeight": 300,
    "thumb": true,
    "usedIn": [
@@ -6423,7 +6657,7 @@ window.SystemData = {
    "group": "Forms",
    "summary": "카드 전체를 눌러 고르는 선택지. 요금제·배송 방법처럼 설명이 붙는 선택에 쓴다.",
    "readme": true,
-   "readmeSource": "카드 전체를 눌러 고르는 선택지. 요금제·배송 방법처럼 설명이 붙는 선택에 쓴다.\n\n## 언제 쓰나\n\n- 선택지마다 제목·가격·설명이 있어 `Radio` 한 줄로는 모자랄 때.\n- 하나만 고르면 라디오 카드, 여럿이면 체크 카드(`ui-selectable-card--check`)다.\n- 누르면 다른 곳으로 가는 카드는 `Card`의 눌리는 카드다. 이쪽은 값을 고르는 폼 요소다.\n- 선택지가 글자 한두 개면 `Radio`·`SegmentedControl`로 충분하다.\n\n## 마크업\n\n```html\n<fieldset class=\"ui-selectable-card-group\">\n  <legend>요금제</legend>\n  <label class=\"ui-selectable-card\">\n    <input class=\"ui-selectable-card__input\" type=\"radio\" name=\"plan\" value=\"team\" checked>\n    <span class=\"ui-selectable-card__body\">\n      <span class=\"ui-selectable-card__head\">팀 <span class=\"ui-badge ui-badge--accent\">추천</span></span>\n      <span class=\"ui-selectable-card__price\">9,000원<small> / 월</small></span>\n      <span class=\"ui-selectable-card__desc\">여럿이 함께 일하는 팀을 위한 요금제입니다.</span>\n    </span>\n    <span class=\"ui-selectable-card__mark\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"20 6 9 17 4 12\"/></svg></span>\n  </label>\n</fieldset>\n```\n\n- 실제 `input`이 카드 안에 있고 카드가 `label`이라 어디를 눌러도 고른다. 이름·값·`checked`·`disabled`는 `input`이 가진다.\n- 고른 카드는 `accent` 테두리, `accent-soft` 바탕, 오른쪽 위 체크 표시다. 체크 선은 `Checkbox`처럼 그려지는 인라인 svg다.\n- 추천은 제목 옆 `Badge`다. 꺼진 카드는 `disabled`다.\n- 묶음(`ui-selectable-card-group`)은 폭 200px 이상으로 칸을 나눠 채운다.\n\n## 행동\n\n- 스크립트는 없다. 방향키 이동(라디오)과 Space(체크)는 브라우저가 한다.\n- 값은 폼 제출이나 `change` 이벤트로 읽는다.\n\n## 움직임\n\n- 바탕·테두리 전환은 `duration-quick`이다. 체크 선은 고를 때 `duration-medium`으로 그려지고, 풀 때 `duration-quick`으로 지워진다.\n\n## 소비자가 주는 것\n\n- `fieldset`·`legend`로 묶음의 이름.\n- 카드 내용(제목·가격·설명)과 추천 여부.\n- 선택이 바뀌었을 때 화면이 할 일(합계 갱신 등).\n\n## 해야 할 것\n\n- 꺼진 카드는 왜 꺼졌는지 설명 한 줄을 카드 안에 쓴다.\n- 카드 높이는 내용에 맞추되 한 줄의 카드는 같은 구조로 쓴다.\n\n## 하지 말 것\n\n- 카드 안에 링크나 단추를 넣지 않는다. 라벨 안에서 누름이 겹친다.\n- 선택 표시를 색으로만 알리지 않는다. 체크와 테두리가 함께 간다.\n",
+   "readmeSource": "카드 전체를 눌러 고르는 선택지. 요금제·배송 방법처럼 설명이 붙는 선택에 쓴다.\n\n## 언제 쓰나\n\n- 선택지마다 제목·가격·설명이 있어 `Radio` 한 줄로는 모자랄 때.\n- 하나만 고르면 라디오 카드, 여럿이면 체크 카드(`ui-selectable-card--check`)다.\n- 누르면 다른 곳으로 가는 카드는 `Card`의 눌리는 카드다. 이쪽은 값을 고르는 폼 요소다.\n- 선택지가 글자 한두 개면 `Radio`·`SegmentedControl`로 충분하다.\n\n## 마크업\n\n```html\n<fieldset class=\"ui-selectable-card-group\">\n  <legend>요금제</legend>\n  <label class=\"ui-selectable-card\">\n    <input class=\"ui-selectable-card__input\" type=\"radio\" name=\"plan\" value=\"team\" checked>\n    <span class=\"ui-selectable-card__body\">\n      <span class=\"ui-selectable-card__head\">팀 <span class=\"ui-badge ui-badge--accent\">추천</span></span>\n      <span class=\"ui-selectable-card__price\">9,000원<small> / 월</small></span>\n      <span class=\"ui-selectable-card__desc\">여럿이 함께 일하는 팀을 위한 요금제입니다.</span>\n    </span>\n    <span class=\"ui-selectable-card__mark\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"20 6 9 17 4 12\"/></svg></span>\n  </label>\n</fieldset>\n```\n\n- 실제 `input`이 카드 안에 있고 카드가 `label`이라 어디를 눌러도 고른다. 이름·값·`checked`·`disabled`는 `input`이 가진다.\n- 고른 카드는 `accent` 테두리, `accent-soft` 바탕, 오른쪽 위 체크 표시다. 체크 선은 `Checkbox`처럼 그려지는 인라인 svg다.\n- 가격(`__price`)은 제목과 같은 `title` 크기에 `tabular-nums`다. 카드 안에서 가격이 이름보다 먼저 읽히지 않게 한다. 단위·주기는 `small`로 붙인다.\n- 마우스가 있는 기기에서만 올렸을 때 테두리가 진해진다(`(hover: hover)`). 손가락 화면에서는 누른 뒤 hover 모양이 남지 않는다.\n- 추천은 제목 옆 `Badge`다. 꺼진 카드는 `disabled`다.\n- 묶음(`ui-selectable-card-group`)은 폭 200px 이상으로 칸을 나눠 채운다.\n\n## 행동\n\n- 스크립트는 없다. 방향키 이동(라디오)과 Space(체크)는 브라우저가 한다.\n- 값은 폼 제출이나 `change` 이벤트로 읽는다.\n\n## 움직임\n\n- 바탕·테두리 전환은 `duration-quick`이다. 체크 선은 고를 때 `duration-medium`으로 그려지고, 풀 때 `duration-quick`으로 지워진다.\n\n## 소비자가 주는 것\n\n- `fieldset`·`legend`로 묶음의 이름.\n- 카드 내용(제목·가격·설명)과 추천 여부.\n- 선택이 바뀌었을 때 화면이 할 일(합계 갱신 등).\n\n## 해야 할 것\n\n- 꺼진 카드는 왜 꺼졌는지 설명 한 줄을 카드 안에 쓴다.\n- 카드 높이는 내용에 맞추되 한 줄의 카드는 같은 구조로 쓴다.\n\n## 하지 말 것\n\n- 카드 안에 링크나 단추를 넣지 않는다. 라벨 안에서 누름이 겹친다.\n- 선택 표시를 색으로만 알리지 않는다. 체크와 테두리가 함께 간다.\n\n## 좁은 폭\n\n- 묶음은 칸 폭 200px 이상으로 자동 열이라 390px에서는 한 줄에 하나다. 가격이 `title` 크기라 「9,000원 / 월」이 한 줄에 들어간다.\n",
    "previewHeight": 640,
    "thumb": true,
    "usedIn": [
@@ -6468,7 +6702,7 @@ window.SystemData = {
    "group": "Forms",
    "summary": "범위 입력. 네이티브 `input type=\"range\"`를 꾸민 것으로, 끌어서 숫자 값을 고른다.",
    "readme": true,
-   "readmeSource": "범위 입력. 네이티브 `input type=\"range\"`를 꾸민 것으로, 끌어서 숫자 값을 고른다.\n\n## 언제 쓰나\n\n- 볼륨·가격 범위처럼 연속된 값에서 대략 맞는 위치를 고를 때 쓴다.\n- 정확한 숫자가 필요하면 `TextField`를 쓴다.\n\n## 마크업\n\n```html\n<div class=\"ui-slider\" data-ui=\"slider\" data-unit=\"원\" data-format=\"comma\">\n  <div class=\"ui-slider__head\">\n    <label class=\"ui-slider__label\" for=\"price\">최대 가격</label>\n    <output class=\"ui-slider__value\" for=\"price\">20,000원</output>\n  </div>\n  <input class=\"ui-slider__input\" id=\"price\" type=\"range\" min=\"1000\" max=\"50000\" step=\"1000\" value=\"20000\">\n  <div class=\"ui-slider__scale\"><span>1,000원</span><span>50,000원</span></div>\n</div>\n```\n\n## 행동\n\n- `data-ui=\"slider\"`는 `.ui-slider`에 단다. 끄는 동안 채운 부분(`--_p`, 0~1)과 `output` 글자를 갱신한다.\n- `data-unit`은 값 뒤에 붙일 단위, `data-format=\"comma\"`는 천 단위 쉼표다.\n- 명령형: `Armatura.slider.set(el, value)`.\n- 키보드는 네이티브 그대로다. 화살표 키·Home·End·PageUp·PageDown이 먹는다.\n- 빈 트랙은 `control-track`, 손잡이는 `control-knob`(흰색) + `control-border` 윤곽이다. 현재값(`ui-slider__value`)은 아래 최소·최대와 같은 본문 글꼴 + `tabular-nums`다(2026-12-06).\n\n## 움직임\n\n- 누르는 동안 손잡이가 `scale(1.1)`로 커지고 테두리가 `accent`가 된다. `duration-quick`, `ease-smooth-out`.\n\n## 소비자가 주는 것\n\n- `min`·`max`·`step`·`value`와 보이는 `label`(`for`로 잇는다).\n- 단위와 형식, 최소·최대 눈금 글자.\n- 꺼짐은 `disabled`.\n\n## 해야 할 것\n\n- 현재 값을 `output`으로 늘 보인다.\n- 눈금 글자는 최소·최대를 같은 단위로 쓴다.\n- 포커스 링(손잡이 바깥 2px)을 그대로 둔다.\n\n## 하지 말 것\n\n- 값 하나를 정확히 입력해야 하는 곳에 슬라이더만 두지 않는다.\n- 트랙이나 손잡이를 `div`로 새로 그리지 않는다. 키보드와 낭독기 지원이 사라진다.\n",
+   "readmeSource": "범위 입력. 네이티브 `input type=\"range\"`를 꾸민 것으로, 끌어서 숫자 값을 고른다.\n\n## 언제 쓰나\n\n- 볼륨·가격 범위처럼 연속된 값에서 대략 맞는 위치를 고를 때 쓴다.\n- 정확한 숫자가 필요하면 `TextField`를 쓴다.\n\n## 마크업\n\n```html\n<div class=\"ui-slider\" data-ui=\"slider\" data-unit=\"원\" data-format=\"comma\">\n  <div class=\"ui-slider__head\">\n    <label class=\"ui-slider__label\" for=\"price\">최대 가격</label>\n    <output class=\"ui-slider__value\" for=\"price\">20,000원</output>\n  </div>\n  <input class=\"ui-slider__input\" id=\"price\" type=\"range\" min=\"1000\" max=\"50000\" step=\"1000\" value=\"20000\">\n  <div class=\"ui-slider__scale\"><span>1,000원</span><span>50,000원</span></div>\n</div>\n```\n\n## 행동\n\n- `data-ui=\"slider\"`는 `.ui-slider`에 단다. 끄는 동안 채운 부분(`--_p`, 0~1)과 `output` 글자를 갱신한다.\n- `data-unit`은 값 뒤에 붙일 단위, `data-format=\"comma\"`는 천 단위 쉼표다.\n- 명령형: `Armatura.slider.set(el, value)`.\n- 키보드는 네이티브 그대로다. 화살표 키·Home·End·PageUp·PageDown이 먹는다.\n- 빈 트랙은 `control-track`, 손잡이는 `control-knob`(흰색) + `control-border` 윤곽이다. 현재값(`ui-slider__value`)은 아래 최소·최대와 같은 본문 글꼴 + `tabular-nums`다(2026-12-06).\n\n## 움직임\n\n- 누르는 동안 손잡이가 `scale(1.1)`로 커지고 테두리가 `accent`가 된다. `duration-quick`, `ease-smooth-out`.\n\n## 소비자가 주는 것\n\n- `min`·`max`·`step`·`value`와 보이는 `label`(`for`로 잇는다).\n- 단위와 형식, 최소·최대 눈금 글자.\n- 꺼짐은 `disabled`.\n\n## 해야 할 것\n\n- 현재 값을 `output`으로 늘 보인다.\n- 눈금 글자는 최소·최대를 같은 단위로 쓴다.\n- 포커스 링(손잡이 바깥 2px)을 그대로 둔다.\n\n## 하지 말 것\n\n- 값 하나를 정확히 입력해야 하는 곳에 슬라이더만 두지 않는다.\n- 트랙이나 손잡이를 `div`로 새로 그리지 않는다. 키보드와 낭독기 지원이 사라진다.\n\n## 좁은 폭·손가락 화면\n\n- 손잡이는 18px, 입력 높이도 18px 이라 손가락으로 잡기에는 작다. 390px 화면에서는 값 칸(NumberInput)을 함께 두어 정확한 값을 넣을 수 있게 한다.\n- 손잡이 테두리는 `control-border`(바탕과 3:1 이상)다. 움직임 줄이기 설정에서는 누를 때 손잡이가 커지지 않는다.\n- 고대비 모드(`forced-colors: active`)에서는 포커스 윤곽을 시스템 강조색(`Highlight`)으로 그린다.\n",
    "previewHeight": 360,
    "thumb": true,
    "usedIn": [
@@ -6489,7 +6723,7 @@ window.SystemData = {
    "group": "Forms",
    "summary": "바로 적용되는 켜기·끄기. 누르는 즉시 결과가 반영되는 설정에 쓴다.",
    "readme": true,
-   "readmeSource": "바로 적용되는 켜기·끄기. 누르는 즉시 결과가 반영되는 설정에 쓴다.\n\n## 언제 쓰나\n\n- 알림 받기, 다크 모드처럼 누르면 곧바로 적용되는 설정에 쓴다.\n- 저장 단추를 눌러야 반영되는 폼 항목은 `Checkbox`를 쓴다.\n- 여러 선택지 중 고르기는 `Radio`다.\n\n## 마크업\n\n```html\n<label class=\"ui-switch\">\n  <input type=\"checkbox\" role=\"switch\" checked>\n  <span class=\"ui-switch__track\"></span>\n  <span>새 댓글 알림 받기</span>\n</label>\n```\n\n- 상태는 `checked` 속성이 정한다. 클래스를 바꾸지 않는다.\n- 꺼진 상태는 `disabled`다. 손잡이와 선이 `border-strong` 쪽으로 바뀐다.\n\n## 행동\n\n- 스크립트는 없다. 체크박스 입력이 상태를 갖고 CSS가 모양을 따라간다.\n- 꺼진 바탕은 `control-track`, 윤곽은 `control-border`, 켜진 손잡이는 두 테마 모두 `control-knob`(흰색)이다(2026-12-06).\n\n## 움직임\n\n- 손잡이 이동: `duration-medium`, `ease-bounce`.\n- 바탕·테두리·손잡이 색: `duration-quick`, `ease-smooth-out`.\n\n## 소비자가 주는 것\n\n- 설정 이름 글자. 켜면 무슨 일이 일어나는지 알 수 있게 쓴다.\n- `checked` 상태와 바꿀 때의 처리. 서버 저장이 실패하면 상태를 되돌리고 오류를 알린다.\n- 못 바꾸는 이유가 있으면 옆에 도움말로 적는다.\n\n## 해야 할 것\n\n- 글자 어디를 눌러도 바뀌게 `label`로 감싼다.\n- `role=\"switch\"`를 단다. 화면 낭독기가 켜짐·꺼짐으로 읽는다.\n- 글자는 상태가 아니라 설정 이름이다(「알림 받기」). 켜짐·꺼짐은 트랙과 손잡이 위치가 말한다.\n- 즉시 적용됨을 사용자가 알 수 있게 필요하면 `Toast`로 결과를 알린다.\n\n## 하지 말 것\n\n- 저장해야 반영되는 항목에 쓰지 않는다. 사용자는 이미 바뀐 줄 안다.\n- 글자를 「켜기」「끄기」로 뒤집지 않는다. 지금 상태인지 누르면 될 상태인지 헷갈린다.\n- 꺼짐을 `opacity`로 흐리지 않는다.\n- 트랙 색만으로 상태를 말하지 않는다. 손잡이 위치가 함께 다르다.\n",
+   "readmeSource": "바로 적용되는 켜기·끄기. 누르는 즉시 결과가 반영되는 설정에 쓴다.\n\n## 언제 쓰나\n\n- 알림 받기, 다크 모드처럼 누르면 곧바로 적용되는 설정에 쓴다.\n- 저장 단추를 눌러야 반영되는 폼 항목은 `Checkbox`를 쓴다.\n- 여러 선택지 중 고르기는 `Radio`다.\n\n## 마크업\n\n```html\n<label class=\"ui-switch\">\n  <input type=\"checkbox\" role=\"switch\" checked>\n  <span class=\"ui-switch__track\"></span>\n  <span>새 댓글 알림 받기</span>\n</label>\n```\n\n- 상태는 `checked` 속성이 정한다. 클래스를 바꾸지 않는다.\n- 꺼진 상태는 `disabled`다. 손잡이와 선이 `border-strong` 쪽으로 바뀐다.\n\n## 행동\n\n- 스크립트는 없다. 체크박스 입력이 상태를 갖고 CSS가 모양을 따라간다.\n- 꺼진 바탕은 `control-track`, 윤곽은 `control-border`, 켜진 손잡이는 두 테마 모두 `control-knob`(흰색)이다(2026-12-06).\n\n## 움직임\n\n- 손잡이 이동: `duration-medium`, `ease-bounce`.\n- 바탕·테두리·손잡이 색: `duration-quick`, `ease-smooth-out`.\n\n## 소비자가 주는 것\n\n- 설정 이름 글자. 켜면 무슨 일이 일어나는지 알 수 있게 쓴다.\n- `checked` 상태와 바꿀 때의 처리. 서버 저장이 실패하면 상태를 되돌리고 오류를 알린다.\n- 못 바꾸는 이유가 있으면 옆에 도움말로 적는다.\n\n## 해야 할 것\n\n- 글자 어디를 눌러도 바뀌게 `label`로 감싼다.\n- `role=\"switch\"`를 단다. 화면 낭독기가 켜짐·꺼짐으로 읽는다.\n- 글자는 상태가 아니라 설정 이름이다(「알림 받기」). 켜짐·꺼짐은 트랙과 손잡이 위치가 말한다.\n- 즉시 적용됨을 사용자가 알 수 있게 필요하면 `Toast`로 결과를 알린다.\n\n## 하지 말 것\n\n- 저장해야 반영되는 항목에 쓰지 않는다. 사용자는 이미 바뀐 줄 안다.\n- 글자를 「켜기」「끄기」로 뒤집지 않는다. 지금 상태인지 누르면 될 상태인지 헷갈린다.\n- 꺼짐을 `opacity`로 흐리지 않는다.\n- 트랙 색만으로 상태를 말하지 않는다. 손잡이 위치가 함께 다르다.\n\n## 좁은 폭·손가락 화면\n\n- 트랙은 40×24px 이지만 누름 범위는 `label` 전체다. 390px 화면의 설정 목록에서는 줄 전체를 라벨로 감싼다.\n- 트랙 테두리는 `control-border`(바탕과 3:1 이상)다. 움직임 줄이기 설정에서는 손잡이가 미끄러지지 않고 바로 옮겨 간다.\n- 고대비 모드(`forced-colors: active`)에서 트랙 테두리는 `CanvasText`, 켜진 트랙은 `Highlight` 면이다. 손잡이는 꺼짐에서 `CanvasText`, 켜짐에서 `HighlightText`다.\n",
    "previewHeight": 300,
    "thumb": true,
    "usedIn": [
@@ -6510,7 +6744,7 @@ window.SystemData = {
    "group": "Forms",
    "summary": "자유 입력 태그(Tokenizer). Enter·쉼표로 태그를 만들고, 형식이 틀린 태그는 붉게 표시한다.",
    "readme": true,
-   "readmeSource": "자유 입력 태그(Tokenizer). Enter·쉼표로 태그를 만들고, 형식이 틀린 태그는 붉게 표시한다.\n\n## 언제 쓰나\n\n- 초대할 이메일, 키워드처럼 후보 밖의 말을 여러 개 받을 때 쓴다.\n- 정해진 후보에서만 고르면 `MultiSelect`다.\n- 제안 목록을 붙일 수 있다. 제안은 참고일 뿐이고 직접 친 말도 태그가 된다.\n\n## 마크업\n\n```html\n<div class=\"ui-field\">\n  <label class=\"ui-field__label\" for=\"invitees\">초대할 사람</label>\n  <div class=\"ui-tag-input\" data-ui=\"tag-input\" data-name=\"invitees\" data-max=\"5\" data-validate=\"email\">\n    <div class=\"ui-tag-input__control\">\n      <input class=\"ui-tag-input__input\" id=\"invitees\" type=\"text\" placeholder=\"이메일을 입력하고 Enter\">\n    </div>\n    <select class=\"ui-tag-input__source\" hidden><option>제안 하나</option></select>\n  </div>\n</div>\n```\n\n- 제안 목록(`ui-tag-input__source`)은 없어도 된다. 있으면 `Combobox`와 같은 목록 상자가 뜬다.\n- 시작 태그는 `data-initial=\"a,b\"`. 유효한 태그마다 `data-name`의 숨은 `input`이 생기고, 틀린 태그는 폼에 담기지 않는다.\n\n## 행동\n\n- Enter·쉼표로 만든다. 한글 조합 중에는 만들지 않는다. 칸을 떠날 때 남은 글자도 태그가 된다.\n- 쉼표·줄바꿈·세미콜론이 든 글을 붙이면 나뉘어 한꺼번에 태그가 된다.\n- 중복과 `data-max` 초과는 막고 칸을 흔든다. 이유는 오류 줄에 쓰고, 다음 입력에서 사라진다.\n- 검증: `data-validate=\"email\"` 또는 `data-pattern=\"정규식\"`, 문구는 `data-invalid-text`. 코드에서는 `Armatura.tagInput.setValidator(el, text => 오류문장 또는 \"\")`. 실패한 태그는 `danger` 테두리로 남고 오류 줄에 이유가 나온다.\n- `ui-tag-input:change`(`detail.values`·`invalid`). 명령형: `getValue·setValue·add·clear·setSuggestions`.\n- Backspace는 입력 칸이 비었을 때 마지막 태그를 지운다. 제안 목록의 키보드는 `Combobox`와 같다.\n\n## 움직임\n\n흔들림은 `ui-shake`(`distance-base`→`distance-small`, `duration-micro` 토막)다. 제안 목록은 `Menu`와 같다.\n\n## 소비자가 주는 것\n\n- 이름표와 `id`, 폼 이름, 상한, 검증 규칙과 오류 문장.\n- 형식이 틀린 태그가 있을 때 저장을 막을지는 소비자가 정한다(`detail.invalid`).\n\n## 해야 할 것\n\n- 오류 문장에 무엇이 틀렸고 어떻게 고치는지 쓴다(「name@example.com 처럼 입력해 주세요」).\n- 상한이 있으면 도움말에 적는다.\n\n## 하지 말 것\n\n- 틀린 태그를 말없이 지우지 않는다. 사람이 보고 고치게 남긴다.\n- 정해진 후보만 받는 곳에 쓰지 않는다. `MultiSelect`를 쓴다.\n- 쉼표가 들어가는 값(주소 등)을 받는 칸에 쓰지 않는다.\n",
+   "readmeSource": "자유 입력 태그(Tokenizer). Enter·쉼표로 태그를 만들고, 형식이 틀린 태그는 붉게 표시한다.\n\n## 언제 쓰나\n\n- 초대할 이메일, 키워드처럼 후보 밖의 말을 여러 개 받을 때 쓴다.\n- 정해진 후보에서만 고르면 `MultiSelect`다.\n- 제안 목록을 붙일 수 있다. 제안은 참고일 뿐이고 직접 친 말도 태그가 된다.\n\n## 마크업\n\n```html\n<div class=\"ui-field\">\n  <label class=\"ui-field__label\" for=\"invitees\">초대할 사람</label>\n  <div class=\"ui-tag-input\" data-ui=\"tag-input\" data-name=\"invitees\" data-max=\"5\" data-validate=\"email\">\n    <div class=\"ui-tag-input__control\">\n      <input class=\"ui-tag-input__input\" id=\"invitees\" type=\"text\" placeholder=\"이메일을 입력하고 Enter\">\n    </div>\n    <select class=\"ui-tag-input__source\" hidden><option>제안 하나</option></select>\n  </div>\n</div>\n```\n\n- 제안 목록(`ui-tag-input__source`)은 없어도 된다. 있으면 `Combobox`와 같은 목록 상자가 뜬다.\n- 시작 태그는 `data-initial=\"a,b\"`. 유효한 태그마다 `data-name`의 숨은 `input`이 생기고, 틀린 태그는 폼에 담기지 않는다.\n\n## 행동\n\n- Enter·쉼표로 만든다. 한글 조합 중에는 만들지 않는다. 칸을 떠날 때 남은 글자도 태그가 된다.\n- 쉼표·줄바꿈·세미콜론이 든 글을 붙이면 나뉘어 한꺼번에 태그가 된다.\n- 중복과 `data-max` 초과는 막고 칸을 흔든다. 이유는 오류 줄에 쓰고, 다음 입력에서 사라진다.\n- 검증: `data-validate=\"email\"` 또는 `data-pattern=\"정규식\"`, 문구는 `data-invalid-text`. 코드에서는 `Armatura.tagInput.setValidator(el, text => 오류문장 또는 \"\")`. 실패한 태그는 `danger` 테두리로 남고 오류 줄에 이유가 나온다.\n- `ui-tag-input:change`(`detail.values`·`invalid`). 명령형: `getValue·setValue·add·clear·setSuggestions`.\n- Backspace는 입력 칸이 비었을 때 마지막 태그를 지운다. 제안 목록의 키보드는 `Combobox`와 같다.\n\n## 움직임\n\n흔들림은 `ui-shake`(`distance-base`→`distance-small`, `duration-micro` 토막)다. 제안 목록은 `Menu`와 같다.\n\n## 소비자가 주는 것\n\n- 이름표와 `id`, 폼 이름, 상한, 검증 규칙과 오류 문장.\n- 형식이 틀린 태그가 있을 때 저장을 막을지는 소비자가 정한다(`detail.invalid`).\n\n## 해야 할 것\n\n- 오류 문장에 무엇이 틀렸고 어떻게 고치는지 쓴다(「name@example.com 처럼 입력해 주세요」).\n- 상한이 있으면 도움말에 적는다.\n\n## 하지 말 것\n\n- 틀린 태그를 말없이 지우지 않는다. 사람이 보고 고치게 남긴다.\n- 정해진 후보만 받는 곳에 쓰지 않는다. `MultiSelect`를 쓴다.\n- 쉼표가 들어가는 값(주소 등)을 받는 칸에 쓰지 않는다.\n\n## 좁은 폭·손가락 화면\n\n- 손가락 화면(`pointer: coarse`)에서 기본 칸은 44px(`control-md`), `--sm` 칸은 36px(`control-sm`)이다. 입력 글자는 16px 이상이라 iOS 가 포커스 때 화면을 확대하지 않는다(00-base.css).\n- 테두리는 `control-border`다. 칸 바탕과 3:1 이상이라 390px 화면에서도 칸 경계가 보인다. 마우스를 올렸을 때 진해지는 테두리(`border-hover`)는 마우스가 있는 화면에만 생긴다.\n- 태그가 많으면 칸이 여러 줄로 늘어난다. 390px 화면에서도 입력 자리는 96px 이상 남는다.\n- 고대비 모드(`forced-colors: active`)에서는 포커스 윤곽을 시스템 강조색(`Highlight`)으로 그린다.\n",
    "previewHeight": 820,
    "thumb": true,
    "usedIn": [
@@ -6531,7 +6765,7 @@ window.SystemData = {
    "group": "Forms",
    "summary": "한 줄·여러 줄 글자 입력 칸. 이름(label)·도움말·오류·글자 수가 한 틀(`ui-field`)로 묶인다.",
    "readme": true,
-   "readmeSource": "한 줄·여러 줄 글자 입력 칸. 이름(label)·도움말·오류·글자 수가 한 틀(`ui-field`)로 묶인다.\n\n## 언제 쓰나\n\n- 이름·이메일·메모처럼 사용자가 직접 글자를 적을 때 쓴다.\n- 정해진 목록에서 고르면 `Select`, 켜고 끄기면 `Switch`나 `Checkbox`를 쓴다.\n- 여러 줄은 `textarea`에 같은 `ui-input`을 단다.\n\n## 마크업\n\n```html\n<div class=\"ui-field\">\n  <label class=\"ui-field__label\" for=\"email\">이메일</label>\n  <input class=\"ui-input\" id=\"email\" type=\"email\"\n         aria-invalid=\"true\" aria-describedby=\"email-err\">\n  <div class=\"ui-field__error\" id=\"email-err\">\n    <i class=\"ui-icon\" data-icon=\"warning-circle\"></i>\n    <span>올바른 이메일 주소를 입력해 주세요.</span>\n  </div>\n</div>\n```\n\n- 도움말은 `ui-field__help`, 오류는 `ui-field__error`(아이콘 + 문장), 글자 수는 `ui-field__count`다.\n- 선택 항목은 label 안에 `<span class=\"ui-field__opt\">(선택)</span>`을 둔다.\n- 아이콘이 붙은 칸은 `ui-input-wrap` 안에 아이콘 SVG를 먼저, `ui-input`을 뒤에 둔다.\n- 작은 칸은 `ui-input--sm`, 읽기 전용은 `readonly` 속성이다.\n\n## 행동\n\n- 폼에 `data-ui=\"field-validate\"`를 달면 제출 때 `required` 칸을 검사한다. 브라우저 기본 말풍선은 끈다(`novalidate`).\n- 비었거나 형식이 틀린 칸에는 `aria-invalid=\"true\"`, 오류 문장(`ui-field__error`, 없으면 필드 묶음 `ui-field`의 맨 끝, 곧 도움말 아래에 만들고 `aria-describedby`로 잇는다. 묶음이 없으면 칸(체크박스는 `ui-check` 라벨) 바로 뒤), 흔들림이 걸리고 첫 칸으로 포커스가 간다. 문장을 바꾸려면 칸에 `data-error`를 단다. 빈 칸과 틀린 꼴에 다른 문장을 주려면 `data-error-missing`(비었을 때)과 `data-error-invalid`(꼴이 틀렸을 때)를 단다. 둘이 없으면 `data-error`를 쓴다. 필수가 아닌 칸도 값이 있으면 꼴(`type`, `pattern`, `min`, `max`, 길이)을 검사한다.\n- 고쳐 쓰면 오류가 걷힌다. 모두 통과하면 제출을 막지 않는다.\n- 검사는 `document`의 capture 단계에서 `submit`을 먼저 듣는다. 제품이 폼을 `innerHTML`로 넣고 `submit` 듣개를 먼저 달아도 검사가 앞선다. 틀린 칸이 있으면 `preventDefault`와 `stopImmediatePropagation`으로 멈추므로 **제품의 `submit` 처리기는 검사를 통과한 경우에만 불린다.** `formnovalidate` 단추로 낸 제출은 검사하지 않는다.\n- 폼에 결과 이벤트가 올라온다. 틀리면 `ui-field-validate:invalid`(`detail.fields`는 틀린 칸 배열), 맞으면 `ui-field-validate:valid`다. `valid`는 제품의 처리기보다 먼저 올라온다.\n- 다른 부품(`DateInput`의 범위 오류, `NumberInput`의 `data-min` 미만 등)이 칸에 `setCustomValidity`로 건 오류도 틀림으로 본다. 그 부품이 보인 문장을 그대로 쓰고, 제출은 막힌다. 제품이 직접 만든 칸의 서버 검증 오류도 `input.setCustomValidity(\"문장\")`으로 걸면 같은 길로 보인다. 풀 때는 `setCustomValidity(\"\")`다.\n- 다른 곳에서 흔들기만 하려면 `Armatura.motion.replay(el, \"ui-shake\")`.\n- 도움말과 오류 문장은 `text-wrap: pretty`라 마지막 줄에 낱말 하나만 넘어가지 않는다(2026-12-06).\n- 오류가 보이는 동안 같은 말을 되풀이할 도움말에는 `data-hide-on-error`를 단다. `.ui-field` 바로 아래 오류(`ui-field__error`)가 보이면 숨는다.\n- 오류 칸(`aria-invalid=\"true\"`)과 그 칸을 바로 담은 틀에서는 포커스 링이 `focus-ring-danger`(오류 색)다. 빨간 테두리 밖에 파란 링이 겹치지 않는다. 링은 테두리 위에 겹쳐 그린다(`outline-offset: -1px`). 틈을 두면 빨간 선이 두 겹으로 보이기 때문이다. 숫자 입력·태그 입력 틀도 같다.\n\n## 움직임\n\n- 오류 흔들림(`ui-shake`): 좌우 `distance-base`, `distance-small` 순으로 오가며 토막마다 `duration-micro`, `ease-smooth-out`. 총 400ms.\n- 테두리색 전환: `duration-quick`.\n\n## 소비자가 주는 것\n\n- 보이는 label 글자와 `for`·`id` 연결.\n- 도움말·오류·글자 수의 `id`를 `aria-describedby`로 칸에 잇는다.\n- 오류일 때 `aria-invalid=\"true\"`와 `ui-field__error` 문장. 문장은 무엇이 잘못됐고 어떻게 고치는지 쓴다.\n- 입력 종류에 맞는 `type`·`autocomplete`·`inputmode`.\n- 꺼짐은 `disabled`다.\n\n## 해야 할 것\n\n- 모든 칸에 보이는 label을 둔다.\n- 오류는 테두리(`danger`)와 문장을 함께 보인다. 문장에는 아이콘이 붙는다.\n- 글자 수 제한이 있으면 `maxlength`와 `ui-field__count`를 함께 쓴다.\n- 칸을 꺼야 하는 이유가 있으면 도움말로 적는다.\n\n## 하지 말 것\n\n- 자리표시 글자(`placeholder`)로 label을 대신하지 않는다. 자리표시는 입력 예시만 맡는다.\n- 오류를 빨간 테두리만으로 알리지 않는다.\n- 꺼진 칸을 `opacity`로 흐리지 않는다.\n- 칸마다 `margin`으로 간격을 주지 않는다. 부모의 `gap`을 쓴다.\n\n## 칸 끝 단추\n\n비밀번호 보이기·지우기처럼 칸 안 오른쪽에 붙는 작은 단추는 `ui-input-wrap` 안에 `ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm ui-input-wrap__end`로 둔다. 칸의 오른쪽 안쪽 여백은 자동으로 늘어난다. 단추에는 `aria-label`을, 보이기 토글에는 `aria-pressed`를 단다.\n",
+   "readmeSource": "한 줄·여러 줄 글자 입력 칸. 이름(label)·도움말·오류·글자 수가 한 틀(`ui-field`)로 묶인다.\n\n## 언제 쓰나\n\n- 이름·이메일·메모처럼 사용자가 직접 글자를 적을 때 쓴다.\n- 정해진 목록에서 고르면 `Select`, 켜고 끄기면 `Switch`나 `Checkbox`를 쓴다.\n- 여러 줄은 `textarea`에 같은 `ui-input`을 단다.\n\n## 마크업\n\n```html\n<div class=\"ui-field\">\n  <label class=\"ui-field__label\" for=\"email\">이메일</label>\n  <input class=\"ui-input\" id=\"email\" type=\"email\"\n         aria-invalid=\"true\" aria-describedby=\"email-err\">\n  <div class=\"ui-field__error\" id=\"email-err\">\n    <i class=\"ui-icon\" data-icon=\"warning-circle\"></i>\n    <span>올바른 이메일 주소를 입력해 주세요.</span>\n  </div>\n</div>\n```\n\n- 도움말은 `ui-field__help`, 오류는 `ui-field__error`(아이콘 + 문장), 글자 수는 `ui-field__count`다.\n- 선택 항목은 label 안에 `<span class=\"ui-field__opt\">(선택)</span>`을 둔다.\n- 아이콘이 붙은 칸은 `ui-input-wrap` 안에 아이콘 SVG를 먼저, `ui-input`을 뒤에 둔다.\n- 작은 칸은 `ui-input--sm`, 읽기 전용은 `readonly` 속성이다.\n\n## 행동\n\n- 폼에 `data-ui=\"field-validate\"`를 달면 제출 때 `required` 칸을 검사한다. 브라우저 기본 말풍선은 끈다(`novalidate`).\n- 비었거나 형식이 틀린 칸에는 `aria-invalid=\"true\"`, 오류 문장(`ui-field__error`, 없으면 필드 묶음 `ui-field`의 맨 끝, 곧 도움말 아래에 만들고 `aria-describedby`로 잇는다. 묶음이 없으면 칸(체크박스는 `ui-check` 라벨) 바로 뒤), 흔들림이 걸리고 첫 칸으로 포커스가 간다. 문장을 바꾸려면 칸에 `data-error`를 단다. 빈 칸과 틀린 꼴에 다른 문장을 주려면 `data-error-missing`(비었을 때)과 `data-error-invalid`(꼴이 틀렸을 때)를 단다. 둘이 없으면 `data-error`를 쓴다. 필수가 아닌 칸도 값이 있으면 꼴(`type`, `pattern`, `min`, `max`, 길이)을 검사한다.\n- 고쳐 쓰면 오류가 걷힌다. 모두 통과하면 제출을 막지 않는다.\n- 검사는 `document`의 capture 단계에서 `submit`을 먼저 듣는다. 제품이 폼을 `innerHTML`로 넣고 `submit` 듣개를 먼저 달아도 검사가 앞선다. 틀린 칸이 있으면 `preventDefault`와 `stopImmediatePropagation`으로 멈추므로 **제품의 `submit` 처리기는 검사를 통과한 경우에만 불린다.** `formnovalidate` 단추로 낸 제출은 검사하지 않는다.\n- 폼에 결과 이벤트가 올라온다. 틀리면 `ui-field-validate:invalid`(`detail.fields`는 틀린 칸 배열), 맞으면 `ui-field-validate:valid`다. `valid`는 제품의 처리기보다 먼저 올라온다.\n- 다른 부품(`DateInput`의 범위 오류, `NumberInput`의 `data-min` 미만 등)이 칸에 `setCustomValidity`로 건 오류도 틀림으로 본다. 그 부품이 보인 문장을 그대로 쓰고, 제출은 막힌다. 제품이 직접 만든 칸의 서버 검증 오류도 `input.setCustomValidity(\"문장\")`으로 걸면 같은 길로 보인다. 풀 때는 `setCustomValidity(\"\")`다.\n- 다른 곳에서 흔들기만 하려면 `Armatura.motion.replay(el, \"ui-shake\")`.\n- 도움말과 오류 문장은 `text-wrap: pretty`라 마지막 줄에 낱말 하나만 넘어가지 않는다(2026-12-06).\n- 오류가 보이는 동안 같은 말을 되풀이할 도움말에는 `data-hide-on-error`를 단다. `.ui-field` 바로 아래 오류(`ui-field__error`)가 보이면 숨는다.\n- 오류 칸(`aria-invalid=\"true\"`)과 그 칸을 바로 담은 틀에서는 포커스 링이 `focus-ring-danger`(오류 색)다. 빨간 테두리 밖에 파란 링이 겹치지 않는다. 링은 테두리 위에 겹쳐 그린다(`outline-offset: -1px`). 틈을 두면 빨간 선이 두 겹으로 보이기 때문이다. 숫자 입력·태그 입력 틀도 같다.\n\n## 움직임\n\n- 오류 흔들림(`ui-shake`): 좌우 `distance-base`, `distance-small` 순으로 오가며 토막마다 `duration-micro`, `ease-smooth-out`. 총 400ms.\n- 테두리색 전환: `duration-quick`.\n\n## 소비자가 주는 것\n\n- 보이는 label 글자와 `for`·`id` 연결.\n- 도움말·오류·글자 수의 `id`를 `aria-describedby`로 칸에 잇는다.\n- 오류일 때 `aria-invalid=\"true\"`와 `ui-field__error` 문장. 문장은 무엇이 잘못됐고 어떻게 고치는지 쓴다.\n- 입력 종류에 맞는 `type`·`autocomplete`·`inputmode`.\n- 꺼짐은 `disabled`다.\n\n## 해야 할 것\n\n- 모든 칸에 보이는 label을 둔다.\n- 오류는 테두리(`danger`)와 문장을 함께 보인다. 문장에는 아이콘이 붙는다.\n- 글자 수 제한이 있으면 `maxlength`와 `ui-field__count`를 함께 쓴다.\n- 칸을 꺼야 하는 이유가 있으면 도움말로 적는다.\n\n## 하지 말 것\n\n- 자리표시 글자(`placeholder`)로 label을 대신하지 않는다. 자리표시는 입력 예시만 맡는다.\n- 오류를 빨간 테두리만으로 알리지 않는다.\n- 꺼진 칸을 `opacity`로 흐리지 않는다.\n- 칸마다 `margin`으로 간격을 주지 않는다. 부모의 `gap`을 쓴다.\n\n## 칸 끝 단추\n\n비밀번호 보이기·지우기처럼 칸 안 오른쪽에 붙는 작은 단추는 `ui-input-wrap` 안에 `ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm ui-input-wrap__end`로 둔다. 칸의 오른쪽 안쪽 여백은 자동으로 늘어난다. 단추에는 `aria-label`을, 보이기 토글에는 `aria-pressed`를 단다.\n\n## 좁은 폭·손가락 화면\n\n- 손가락 화면(`pointer: coarse`)에서 기본 칸은 44px(`control-md`), `--sm` 칸은 36px(`control-sm`)이다. 입력 글자는 16px 이상이라 iOS 가 포커스 때 화면을 확대하지 않는다(00-base.css).\n- 테두리는 `control-border`다. 칸 바탕과 3:1 이상이라 390px 화면에서도 칸 경계가 보인다. 마우스를 올렸을 때 진해지는 테두리(`border-hover`)는 마우스가 있는 화면에만 생긴다.\n- 칸 끝 단추(`ui-btn--icon ui-btn--sm`)는 손가락 화면에서 누름 범위가 44px 로 넓어진다. 보이는 크기와 칸의 오른쪽 여백은 그대로다.\n- 고대비 모드(`forced-colors: active`)에서는 포커스 윤곽을 시스템 강조색(`Highlight`)으로 그린다.\n",
    "previewHeight": 760,
    "thumb": true,
    "usedIn": [
@@ -6686,7 +6920,7 @@ window.SystemData = {
    "group": "Forms",
    "summary": "시각을 직접 쓰거나 간격 목록에서 고르는 입력이다.",
    "readme": true,
-   "readmeSource": "시각을 직접 쓰거나 간격 목록에서 고르는 입력이다.\n\n## 언제 쓰나\n\n- 회의 시각, 영업 시작 시각처럼 하루 안의 시각 하나를 받을 때 쓴다.\n- 날짜와 함께면 `DateTimeInput`이다.\n\n## 마크업\n\n```html\n<div class=\"ui-field ui-time-input\" data-ui=\"time-input\" data-name=\"meeting_time\"\n     data-step=\"30\" data-min=\"09:00\" data-max=\"18:00\">\n  <label class=\"ui-field__label\" for=\"t\">회의 시각</label>\n  <input class=\"ui-input\" id=\"t\" placeholder=\"14:30\">\n</div>\n```\n\n- 속성: `data-value`(`HH:MM`), `data-step`(분, 기본 30), `data-min`, `data-max`, `data-hour12`.\n- 꺼짐·읽기 전용은 `input`의 `disabled`·`readonly`다.\n- 숨은 입력이 `HH:MM`(24시간)을 보낸다. 12시간 표시여도 같다.\n\n## 행동\n\n- `14:30`, `1430`, `14`, `오후 2:30`, `오후 2시 30분`, `2:30 PM`을 읽는다. 목록에 없는 `14:37`도 받는다.\n- 칸을 누르거나 위·아래 화살표로 목록이 열린다. 위·아래로 옮기고 Enter로 고르고 Esc로 닫는다. 포커스는 계속 입력 칸에 있다(`combobox`·`listbox`).\n- 범위 밖이면 「09:00부터 18:00까지 고를 수 있습니다」처럼 말한다.\n- `ui-time-input:change`(`detail.value`)(옛 이름도 함께 오르지만 다음 큰 판에서 빠진다). 명령형은 `Armatura.timeInput.get(el)`.\n\n## 움직임\n\n- 목록 열림 `duration-fast`, `scale-medium`→1, `ease-smooth-out`.\n\n## 소비자가 주는 것\n\n- label, 간격, 가능한 시각 범위.\n\n## 해야 할 것\n\n- 표시 꼴은 제품에서 한 가지만 쓴다. 업무 도구는 24시간(`14:30`), 고객 화면은 12시간(`오후 2:30`)이 기본이다.\n- 24시를 `24:00`으로 쓰지 않는다. 하루의 끝은 `23:59`다.\n\n## 하지 말 것\n\n- 시각에 시간대를 붙이지 않는다. 날짜가 없어 서머타임·자정 넘김을 판단할 수 없다.\n- 목록 간격이 곧 입력 제한인 것처럼 안내하지 않는다.\n",
+   "readmeSource": "시각을 직접 쓰거나 간격 목록에서 고르는 입력이다.\n\n## 언제 쓰나\n\n- 회의 시각, 영업 시작 시각처럼 하루 안의 시각 하나를 받을 때 쓴다.\n- 날짜와 함께면 `DateTimeInput`이다.\n\n## 마크업\n\n```html\n<div class=\"ui-field ui-time-input\" data-ui=\"time-input\" data-name=\"meeting_time\"\n     data-step=\"30\" data-min=\"09:00\" data-max=\"18:00\">\n  <label class=\"ui-field__label\" for=\"t\">회의 시각</label>\n  <input class=\"ui-input\" id=\"t\" placeholder=\"14:30\">\n</div>\n```\n\n- 속성: `data-value`(`HH:MM`), `data-step`(분, 기본 30), `data-min`, `data-max`, `data-hour12`.\n- 꺼짐·읽기 전용은 `input`의 `disabled`·`readonly`다.\n- 숨은 입력이 `HH:MM`(24시간)을 보낸다. 12시간 표시여도 같다.\n\n## 행동\n\n- `14:30`, `1430`, `14`, `오후 2:30`, `오후 2시 30분`, `2:30 PM`을 읽는다. 목록에 없는 `14:37`도 받는다.\n- 칸을 누르거나 위·아래 화살표로 목록이 열린다. 위·아래로 옮기고 Enter로 고르고 Esc로 닫는다. 포커스는 계속 입력 칸에 있다(`combobox`·`listbox`).\n- 범위 밖이면 「09:00부터 18:00까지 고를 수 있습니다」처럼 말한다.\n- `ui-time-input:change`(`detail.value`)(옛 이름도 함께 오르지만 다음 큰 판에서 빠진다). 명령형은 `Armatura.timeInput.get(el)`.\n\n## 움직임\n\n- 목록 열림 `duration-fast`, `scale-medium`→1, `ease-smooth-out`.\n\n## 소비자가 주는 것\n\n- label, 간격, 가능한 시각 범위.\n\n## 해야 할 것\n\n- 표시 꼴은 제품에서 한 가지만 쓴다. 업무 도구는 24시간(`14:30`), 고객 화면은 12시간(`오후 2:30`)이 기본이다.\n- 24시를 `24:00`으로 쓰지 않는다. 하루의 끝은 `23:59`다.\n\n## 하지 말 것\n\n- 시각에 시간대를 붙이지 않는다. 날짜가 없어 서머타임·자정 넘김을 판단할 수 없다.\n- 목록 간격이 곧 입력 제한인 것처럼 안내하지 않는다.\n\n## 좁은 폭·손가락 화면\n\n- 손가락 화면(`pointer: coarse`)에서 기본 칸은 44px(`control-md`), `--sm` 칸은 36px(`control-sm`)이다. 입력 글자는 16px 이상이라 iOS 가 포커스 때 화면을 확대하지 않는다(00-base.css).\n- 테두리는 `control-border`다. 칸 바탕과 3:1 이상이라 390px 화면에서도 칸 경계가 보인다. 마우스를 올렸을 때 진해지는 테두리(`border-hover`)는 마우스가 있는 화면에만 생긴다.\n- 시각 목록 항목의 hover 바탕은 마우스가 있는 화면에만 생긴다. 고른 항목은 고대비 모드에서 `SelectedItem` 윤곽으로 보인다.\n- 고대비 모드(`forced-colors: active`)에서는 포커스 윤곽을 시스템 강조색(`Highlight`)으로 그린다.\n",
    "previewHeight": 620,
    "thumb": true,
    "usedIn": [
@@ -6707,7 +6941,7 @@ window.SystemData = {
    "group": "Feedback",
    "summary": "화면 안에 계속 남아 상태를 알리는 알림 상자다.",
    "readme": true,
-   "readmeSource": "화면 안에 계속 남아 상태를 알리는 알림 상자다.\n\n## 언제 쓰나\n\n- 페이지나 영역에 대한 안내·경고·오류를 사용자가 읽을 때까지 남겨 두어야 할 때 쓴다.\n- 점검 예정, 저장 공간 부족, 폼 전체의 실패처럼 한참 뒤에도 유효한 내용에 쓴다.\n- 방금 한 동작의 결과를 잠깐 알리는 것은 `Toast`다. Alert는 화면 흐름 안에 자리를 차지하고 사라지지 않는다.\n\n## 마크업\n\n```html\n<div class=\"ui-alert ui-alert--danger\" role=\"alert\">\n  <i class=\"ui-icon\" data-icon=\"warning-circle\"></i>\n  <div class=\"ui-alert__body\">\n    <div class=\"ui-alert__title\">파일을 올리지 못했습니다</div>\n    <div class=\"ui-alert__text\">10MB 이하인지 확인한 뒤 다시 올려 주세요.</div>\n    <div class=\"ui-alert__actions\"><button class=\"ui-btn ui-btn--secondary ui-btn--sm\">다시 올리기</button></div>\n  </div>\n</div>\n```\n\n- 변형: 기본(info), `ui-alert--success`·`--warning`·`--danger`.\n- 부분: `__body`, `__title`, `__text`, `__actions`. 아이콘은 첫 자식 `svg`다(`icon-md`).\n- 상태 색은 아이콘과 제목에 쓰고, 본문은 `text` 색이다.\n- 본문 안 목록(`ui-alert__body`의 `ul`·`ol`, 예: 폼 오류 요약)은 점이 제목 글자 시작선에 오고 글은 그 뒤에 온다. `ui-alert--danger` 안의 포커스 링은 `focus-ring-danger`다(2026-12-06).\n\n## 소비자가 주는 것\n\n- 상태에 맞는 아이콘: success 체크 원, warning 삼각 느낌표, danger 원 느낌표, info 원 i.\n- 제목 한 줄과 본문 한두 문장. 오류는 무엇이 잘못됐고 어떻게 고치는지를 쓴다.\n- `role`: 오류는 `role=\"alert\"`, 나머지는 `role=\"status\"`.\n- 동작이 필요하면 `ui-alert__actions`에 작은 단추를 둔다.\n\n## 해야 할 것\n\n- 알림이 가리키는 영역 바로 위에 둔다.\n- 한 화면에 같은 시점의 Alert를 둘 이하로 둔다.\n\n## 하지 말 것\n\n- 색만으로 상태를 말하지 않는다. 아이콘과 제목이 같이 간다.\n- 동작 결과를 알리려고 Alert를 띄우지 않는다. `Toast`를 쓴다.\n- 닫기 단추를 임의로 붙이지 않는다. 사라져도 되는 내용이면 Alert가 아니다.\n",
+   "readmeSource": "화면 안에 계속 남아 상태를 알리는 알림 상자다.\n\n## 언제 쓰나\n\n- 페이지나 영역에 대한 안내·경고·오류를 사용자가 읽을 때까지 남겨 두어야 할 때 쓴다.\n- 점검 예정, 저장 공간 부족, 폼 전체의 실패처럼 한참 뒤에도 유효한 내용에 쓴다.\n- 방금 한 동작의 결과를 잠깐 알리는 것은 `Toast`다. Alert는 화면 흐름 안에 자리를 차지하고 사라지지 않는다.\n\n## 마크업\n\n```html\n<div class=\"ui-alert ui-alert--danger\" role=\"alert\">\n  <i class=\"ui-icon\" data-icon=\"warning-circle\"></i>\n  <div class=\"ui-alert__body\">\n    <div class=\"ui-alert__title\">파일을 올리지 못했습니다</div>\n    <div class=\"ui-alert__text\">10MB 이하인지 확인한 뒤 다시 올려 주세요.</div>\n    <div class=\"ui-alert__actions\"><button class=\"ui-btn ui-btn--secondary ui-btn--sm\">다시 올리기</button></div>\n  </div>\n</div>\n```\n\n- 변형: 기본(info), `ui-alert--success`·`--warning`·`--danger`.\n- 테두리 변형 `ui-alert--outline`은 상태 수식어와 함께 쓴다(`ui-alert ui-alert--warning ui-alert--outline`). 바탕은 `surface`, 테두리는 1px `border`, 제목은 `text`이고 아이콘만 상태색이다. 카드·표처럼 흰 면이 많은 화면에서 옅은 색 면이 튀어 보일 때 쓴다. 기본은 상태별 옅은 바탕이다.\n- 부분: `__body`, `__title`, `__text`, `__actions`. 아이콘은 첫 자식 `svg`다(`icon-md`).\n- 상태 색은 아이콘과 제목에 쓰고, 본문은 `text` 색이다.\n- 본문 안 목록(`ui-alert__body`의 `ul`·`ol`, 예: 폼 오류 요약)은 점이 제목 글자 시작선에 오고 글은 그 뒤에 온다. `ui-alert--danger` 안의 포커스 링은 `focus-ring-danger`다(2026-12-06).\n\n## 소비자가 주는 것\n\n- 상태에 맞는 아이콘: success 체크 원, warning 삼각 느낌표, danger 원 느낌표, info 원 i.\n- 제목 한 줄과 본문 한두 문장. 오류는 무엇이 잘못됐고 어떻게 고치는지를 쓴다.\n- `role`: 오류는 `role=\"alert\"`, 나머지는 `role=\"status\"`.\n- 동작이 필요하면 `ui-alert__actions`에 작은 단추를 둔다.\n\n## 해야 할 것\n\n- 알림이 가리키는 영역 바로 위에 둔다.\n- 한 화면에 같은 시점의 Alert를 둘 이하로 둔다.\n\n## 하지 말 것\n\n- 색만으로 상태를 말하지 않는다. 아이콘과 제목이 같이 간다.\n- 동작 결과를 알리려고 Alert를 띄우지 않는다. `Toast`를 쓴다.\n- 닫기 단추를 임의로 붙이지 않는다. 사라져도 되는 내용이면 Alert가 아니다.\n\n## 좁은 폭\n\n- 격자가 아이콘 · 본문 · 끝 칸 세 줄이고, 단추 묶음(`__actions`)은 본문(`__body`) 안 마지막 줄이라 390px에서도 제목·설명 아래에 온다. 단추가 한 줄에 다 들어가지 않으면 다음 줄로 넘어간다.\n- 왼쪽 색 막대는 어느 폭에서도 쓰지 않는다(저장소 README의 상태 표시 규칙).\n",
    "previewHeight": 440,
    "thumb": true,
    "usedIn": [
@@ -6868,7 +7102,7 @@ window.SystemData = {
    "group": "Feedback",
    "summary": "상태를 색·점·낱말로 보이는 작은 칩과, 읽지 않은 개수를 보이는 개수 배지다.",
    "readme": true,
-   "readmeSource": "상태를 색·점·낱말로 보이는 작은 칩과, 읽지 않은 개수를 보이는 개수 배지다.\n\n## 언제 쓰나\n\n- 항목의 현재 상태를 한눈에 알릴 때 쓴다: 완료·실패·검토 필요.\n- 아이콘이나 메뉴 옆에 읽지 않은 개수를 붙일 때 `ui-badge--count`를 쓴다.\n- 분류(종류·출처·부서)에는 쓰지 않는다. 그것은 `Tag`다. Badge는 시간이 지나며 바뀌는 상태를, Tag는 바뀌지 않는 분류를 말한다.\n\n## 마크업\n\n```html\n<span class=\"ui-badge ui-badge--success\"><span class=\"ui-badge__dot\"></span>완료</span>\n<span class=\"ui-badge ui-badge--count\" aria-label=\"읽지 않은 알림 3개\">3</span>\n```\n\n- 변형: 없음(중립), `ui-badge--success`·`--warning`·`--danger`·`--info`·`--accent`, 개수용 `--count`.\n- 배지는 **읽기만 하는 표식**이다: 높이 22px, 모서리 `radius-xs`(4), 테두리 없이 옅은 바탕, 글자 500. 단추(모서리 8·테두리·28px 이상)보다 진해 보이지 않게 둔다. 개수 배지만 알약이다.\n- 모양 변형: `ui-badge--ring`은 「한 단계 남은 진행」(만드는 중·확인 대기)이다. 바탕 없이 테두리, 점은 속 빈 링이며 상태 변형과 함께 쓴다(`ui-badge--info ui-badge--ring`). `ui-badge--later`는 「이번 범위 밖」이다. 중립 바탕에 빗금 점이다. 새 상태 색을 만들지 않고 모양으로 가른다.\n- 부분: `ui-badge__dot`은 상태의 진한 색을 따라가는 점이다. 아이콘을 넣으려면 `svg` 하나를 같은 자리에 둔다.\n- 색 뜻은 시스템 README의 상태 표를 따른다. `accent`는 새 기능처럼 강조할 때만 쓴다.\n\n## 행동\n\n- 스크립트는 없다. 숫자가 바뀔 때 튀어나오게 하려면 개수 배지에 `Armatura.motion.replay(el, \"is-popping\")`을 부른다. 처음 그릴 때부터 튀게 하려면 `data-pop` 속성을 단다.\n\n## 움직임\n\n- 개수 배지 등장(`data-pop`·`is-popping`): `duration-very-slow`, `ease-bounce`, 크기 0에서 1, 투명도.\n\n## 소비자가 주는 것\n\n- 상태를 말하는 짧은 낱말. 색만으로 상태를 말하지 않는다.\n- 개수 배지에는 `aria-label`로 \"읽지 않은 알림 3개\"처럼 무엇의 개수인지 적는다.\n- 99를 넘는 개수를 줄여 보일지는 제품이 정한다. 줄이면 `aria-label`에 실제 값을 둔다.\n\n## 해야 할 것\n\n- 낱말은 두세 글자로 짧게 쓴다.\n- 한 항목에 상태 배지를 하나만 둔다.\n- 같은 뜻에는 늘 같은 색을 쓴다.\n\n## 하지 말 것\n\n- 분류를 상태 색으로 칠하지 않는다.\n- 배지를 눌러 동작하게 만들지 않는다. 눌러야 하면 `Button`이나 필터 칩을 쓴다.\n- 색만 다르고 글자가 같은 배지를 나란히 두지 않는다.\n\n## 좁은 폭과 넘침\n\n- 배지는 flex 항목이어도 줄어들지 않는다(`flex: none`). 칸이 배지보다 좁을 때만 글자가 말줄임표로 끝난다. 말줄임표가 붙도록 스크립트가 맨 글자를 `ui-badge__text`로 감싼다(마크업에 직접 써도 된다). 글자가 요소 사이에 흩어져 있으면 감싸지 않는다.\n",
+   "readmeSource": "상태를 색·점·낱말로 보이는 작은 칩과, 읽지 않은 개수를 보이는 개수 배지다.\n\n## 언제 쓰나\n\n- 항목의 현재 상태를 한눈에 알릴 때 쓴다: 완료·실패·검토 필요.\n- 아이콘이나 메뉴 옆에 읽지 않은 개수를 붙일 때 `ui-badge--count`를 쓴다.\n- 분류(종류·출처·부서)에는 쓰지 않는다. 그것은 `Tag`다. Badge는 시간이 지나며 바뀌는 상태를, Tag는 바뀌지 않는 분류를 말한다.\n\n## 마크업\n\n```html\n<span class=\"ui-badge ui-badge--success\"><span class=\"ui-badge__dot\"></span>완료</span>\n<span class=\"ui-badge ui-badge--count\" aria-label=\"읽지 않은 알림 3개\">3</span>\n```\n\n- 변형: 없음(중립), `ui-badge--success`·`--warning`·`--danger`·`--info`·`--accent`, 개수용 `--count`.\n- 배지는 **읽기만 하는 표식**이다: 높이 22px, 모서리 `radius-xs`(4), 테두리 없이 옅은 바탕, 글자 500. 단추(모서리 8·테두리·28px 이상)보다 진해 보이지 않게 둔다. 개수 배지만 알약이다.\n- 모양 변형: `ui-badge--ring`은 「한 단계 남은 진행」(만드는 중·확인 대기)이다. 바탕 없이 테두리, 점은 속 빈 링이며 상태 변형과 함께 쓴다(`ui-badge--info ui-badge--ring`). `ui-badge--later`는 「이번 범위 밖」이다. 중립 바탕에 빗금 점이다. 새 상태 색을 만들지 않고 모양으로 가른다.\n- 옅은 변형 `ui-badge--subtle`은 상태 배지가 한 화면에 많을 때 쓴다. 바탕은 `surface-sunken`, 글자는 `text-2`이고 점만 상태색이다(`ui-badge--warning ui-badge--subtle`은 회색 바탕에 주황 점). 펼친 행(`ui-table__detail`)처럼 바탕이 이미 `surface-sunken`이면 바탕이 `surface`로 바뀐다. 기본 상태 배지는 상태별 옅은 바탕 그대로이고, `--subtle`은 수식어로만 붙인다.\n- 부분: `ui-badge__dot`은 상태의 진한 색을 따라가는 점이다. 아이콘을 넣으려면 `svg` 하나를 같은 자리에 둔다.\n- 색 뜻은 시스템 README의 상태 표를 따른다. `accent`는 새 기능처럼 강조할 때만 쓴다.\n\n## 행동\n\n- 스크립트는 없다. 숫자가 바뀔 때 튀어나오게 하려면 개수 배지에 `Armatura.motion.replay(el, \"is-popping\")`을 부른다. 처음 그릴 때부터 튀게 하려면 `data-pop` 속성을 단다.\n\n## 움직임\n\n- 개수 배지 등장(`data-pop`·`is-popping`): `duration-very-slow`, `ease-bounce`, 크기 0에서 1, 투명도.\n\n## 소비자가 주는 것\n\n- 상태를 말하는 짧은 낱말. 색만으로 상태를 말하지 않는다.\n- 개수 배지에는 `aria-label`로 \"읽지 않은 알림 3개\"처럼 무엇의 개수인지 적는다.\n- 99를 넘는 개수를 줄여 보일지는 제품이 정한다. 줄이면 `aria-label`에 실제 값을 둔다.\n\n## 해야 할 것\n\n- 낱말은 두세 글자로 짧게 쓴다.\n- 한 항목에 상태 배지를 하나만 둔다.\n- 같은 뜻에는 늘 같은 색을 쓴다.\n\n## 하지 말 것\n\n- 분류를 상태 색으로 칠하지 않는다.\n- 배지를 눌러 동작하게 만들지 않는다. 눌러야 하면 `Button`이나 필터 칩을 쓴다.\n- 색만 다르고 글자가 같은 배지를 나란히 두지 않는다.\n\n## 좁은 폭과 넘침\n\n- 배지는 flex 항목이어도 줄어들지 않는다(`flex: none`). 칸이 배지보다 좁을 때만 글자가 말줄임표로 끝난다. 말줄임표가 붙도록 스크립트가 맨 글자를 `ui-badge__text`로 감싼다(마크업에 직접 써도 된다). 글자가 요소 사이에 흩어져 있으면 감싸지 않는다.\n- 390px에서도 높이(22px)와 글자(`caption`)는 그대로다. `--subtle`도 같다.\n",
    "previewHeight": 340,
    "thumb": true,
    "usedIn": [
@@ -7303,7 +7537,7 @@ window.SystemData = {
    "group": "Feedback",
    "summary": "진행 막대. 올리기·처리처럼 끝이 있는 일이 얼마나 왔는지 보이고, 값을 모르면 흐르는 띠로 바뀐다.",
    "readme": true,
-   "readmeSource": "진행 막대. 올리기·처리처럼 끝이 있는 일이 얼마나 왔는지 보이고, 값을 모르면 흐르는 띠로 바뀐다.\n\n## 언제 쓰나\n\n- 파일 올리기, 가져오기, 여러 단계로 된 가입처럼 끝이 있는 일의 진행을 보일 때 쓴다.\n- 값을 모르면 숫자를 지어내지 말고 불확정 변형(`ui-progress--indeterminate`)을 쓴다.\n- 자리 모양을 아는 곳의 불러오기는 `Skeleton`, 단추 안은 `ui-spinner`가 맡는다.\n\n## 마크업\n\n```html\n<div class=\"ui-progress-field\">\n  <div class=\"ui-progress-field__head\">\n    <span class=\"ui-progress-field__label\" id=\"p-l\">보고서.pdf 올리는 중</span>\n    <span class=\"ui-progress-field__value\">60%</span>\n  </div>\n  <div class=\"ui-progress\" role=\"progressbar\" aria-labelledby=\"p-l\"\n       aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"60\" style=\"--_v:.6\">\n    <div class=\"ui-progress__bar\"></div>\n  </div>\n</div>\n\n<ol class=\"ui-progress-steps\" aria-label=\"가입 단계\">\n  <li class=\"ui-progress-steps__step\" data-state=\"done\">…</li>\n  <li class=\"ui-progress-steps__step\" data-state=\"current\" aria-current=\"step\">…</li>\n</ol>\n```\n\n- 크기: 기본 8px, `ui-progress--sm` 4px. 상태가 둘 이상으로 갈리면(완료·진행·막힘) `StatusBar`를 쓴다. 상태: `--success` · `--warning` · `--danger`.\n- 채움 값은 `--_v`(0~1)다. 소비자가 `aria-valuenow`와 함께 바꾼다.\n- 단계 막대는 칸마다 `data-state=\"done\"`(꽉 참)·`\"current\"`(반)·없음(빔)이다.\n- 진행 막대 옆 값(`ui-progress-field__value`)은 본문 글꼴에 `tabular-nums`다. 「329,400원」처럼 단위(한글)가 붙어도 자간이 벌어지지 않는다.\n- 트랙(빈 부분)은 `control-track`이다. 어두운 테마에서도 바탕과 구분된다(2026-12-06).\n\n## 움직임\n\n- 값이 바뀌면 `transform: scaleX`가 `duration-slow`·`ease-smooth-out`으로 따라간다. `width`를 움직이지 않는다.\n- 불확정 띠는 `ease-linear`로 되풀이해 흐른다.\n- 단계 막대도 같은 길이·곡선으로 칸이 찬다.\n\n## 소비자가 주는 것\n\n- `--_v`와 `aria-valuenow`, 이름(`aria-labelledby` 또는 `aria-label`).\n- 이름·퍼센트 글자. 퍼센트는 `numeric` 꼴로 센 값을 쓴다.\n- 상태 변형. 실패는 `--danger`와 함께 글자로도 말한다.\n\n## 해야 할 것\n\n- 막대에 `role=\"progressbar\"`와 이름을 단다.\n- 퍼센트는 데이터에서 센 값을 쓴다.\n- 끝났으면 `--success`로 바꾸고 글자도 「올렸습니다」처럼 바꾼다.\n\n## 하지 말 것\n\n- 값을 모르는데 가짜 퍼센트를 보이지 않는다.\n- 색만으로 실패를 알리지 않는다.\n- 채움을 `width`로 움직이지 않는다.\n",
+   "readmeSource": "진행 막대. 올리기·처리처럼 끝이 있는 일이 얼마나 왔는지 보이고, 값을 모르면 흐르는 띠로 바뀐다.\n\n## 언제 쓰나\n\n- 파일 올리기, 가져오기, 여러 단계로 된 가입처럼 끝이 있는 일의 진행을 보일 때 쓴다.\n- 값을 모르면 숫자를 지어내지 말고 불확정 변형(`ui-progress--indeterminate`)을 쓴다.\n- 자리 모양을 아는 곳의 불러오기는 `Skeleton`, 단추 안은 `ui-spinner`가 맡는다.\n\n## 마크업\n\n```html\n<div class=\"ui-progress-field\">\n  <div class=\"ui-progress-field__head\">\n    <span class=\"ui-progress-field__label\" id=\"p-l\">보고서.pdf 올리는 중</span>\n    <span class=\"ui-progress-field__value\">60%</span>\n  </div>\n  <div class=\"ui-progress\" role=\"progressbar\" aria-labelledby=\"p-l\"\n       aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"60\" style=\"--_v:.6\">\n    <div class=\"ui-progress__bar\"></div>\n  </div>\n</div>\n\n<ol class=\"ui-progress-steps\" aria-label=\"가입 단계\">\n  <li class=\"ui-progress-steps__step\" data-state=\"done\">…</li>\n  <li class=\"ui-progress-steps__step\" data-state=\"current\" aria-current=\"step\">…</li>\n</ol>\n```\n\n- 크기: 기본 8px, `ui-progress--sm` 4px. 상태가 둘 이상으로 갈리면(완료·진행·막힘) `StatusBar`를 쓴다. 상태: `--success` · `--warning` · `--danger`.\n- 채움 값은 `--_v`(0~1)다. 소비자가 `aria-valuenow`와 함께 바꾼다.\n- 단계 막대는 칸마다 `data-state=\"done\"`(꽉 참)·`\"current\"`(반)·없음(빔)이다.\n- 진행 막대 옆 값(`ui-progress-field__value`)은 본문 글꼴에 `tabular-nums`다. 「329,400원」처럼 단위(한글)가 붙어도 자간이 벌어지지 않는다.\n- 기준 눈금: 막대 위 한 지점(예산에서 「오늘까지 써도 되는 만큼」)을 세로 선으로 표시한다. 막대와 눈금을 `ui-progress-track`으로 함께 감싸고, 눈금(`ui-progress__mark`)에 `--_at`(0~100)을 준다. 라벨(`ui-progress__mark-label`)은 눈금 위에 `caption`·`text-2`로 놓인다.\n\n```html\n<div class=\"ui-progress-track\">\n  <div class=\"ui-progress ui-progress--warning\" role=\"progressbar\" aria-label=\"이번 달 식비\" aria-valuenow=\"72\" aria-valuemin=\"0\" aria-valuemax=\"100\" style=\"--_v:.72\">\n    <div class=\"ui-progress__bar\"></div>\n  </div>\n  <span class=\"ui-progress__mark\" style=\"--_at:60\"><span class=\"ui-progress__mark-label\">오늘</span></span>\n</div>\n```\n\n  눈금은 막대보다 위아래로 2px 길고 `text` 색이다. 막대가 눈금을 넘어 주황이면 「오늘 기준보다 많이 썼다」는 이유가 눈에 보인다. 눈금은 장식이라 낭독기에 읽히지 않으므로, 같은 뜻을 `ui-progress-field__value` 글자로도 쓴다.\n- 트랙(빈 부분)은 `control-track`이다. 어두운 테마에서도 바탕과 구분된다(2026-12-06).\n\n## 움직임\n\n- 값이 바뀌면 `transform: scaleX`가 `duration-slow`·`ease-smooth-out`으로 따라간다. `width`를 움직이지 않는다.\n- 불확정 띠는 `ease-linear`로 되풀이해 흐른다.\n- 단계 막대도 같은 길이·곡선으로 칸이 찬다.\n\n## 소비자가 주는 것\n\n- `--_v`와 `aria-valuenow`, 이름(`aria-labelledby` 또는 `aria-label`).\n- 이름·퍼센트 글자. 퍼센트는 `numeric` 꼴로 센 값을 쓴다.\n- 상태 변형. 실패는 `--danger`와 함께 글자로도 말한다.\n\n## 해야 할 것\n\n- 막대에 `role=\"progressbar\"`와 이름을 단다.\n- 퍼센트는 데이터에서 센 값을 쓴다.\n- 끝났으면 `--success`로 바꾸고 글자도 「올렸습니다」처럼 바꾼다.\n\n## 하지 말 것\n\n- 값을 모르는데 가짜 퍼센트를 보이지 않는다.\n- 색만으로 실패를 알리지 않는다.\n- 채움을 `width`로 움직이지 않는다.\n\n## 좁은 폭\n\n- 막대는 폭을 다 쓰고 높이는 그대로다. 눈금 라벨은 자기 폭의 `--_at`%만큼 왼쪽으로 당겨진다. 그래서 눈금이 0이면 라벨이 막대 왼쪽 끝에, 100이면 오른쪽 끝에 맞고, 390px에서도 막대 밖으로 넘치지 않는다. 라벨이 눈금 정가운데에 오는 것은 `--_at`이 50일 때뿐이다.\n",
    "previewHeight": 520,
    "thumb": true,
    "usedIn": [
@@ -7651,7 +7885,7 @@ window.SystemData = {
    "group": "Feedback",
    "summary": "상태가 아닌 분류를 보이는 태그와, 목록을 거르는 필터 칩이다.",
    "readme": true,
-   "readmeSource": "상태가 아닌 분류를 보이는 태그와, 목록을 거르는 필터 칩이다.\n\n## 언제 쓰나\n\n- 항목의 분류·종류·출처를 붙일 때 쓴다: 디자인, 개발팀, 문서.\n- 사용자가 직접 붙이거나 뗄 수 있는 라벨에는 지울 수 있는 태그를 쓴다.\n- 목록을 거르는 선택지에는 `ui-tag--filter`를 쓴다.\n- 상태(완료·실패)는 `Badge`다. Tag는 상태 색을 쓰지 않고 중립 회색 바탕만 쓴다.\n\n## 마크업\n\n```html\n<span class=\"ui-tag\">디자인</span>\n\n<span class=\"ui-tag\">고객 지원\n  <button type=\"button\" class=\"ui-tag__remove\" aria-label=\"고객 지원 태그 지우기\"><svg …/></button>\n</span>\n\n<div class=\"ui-tag-group\" role=\"group\" aria-labelledby=\"filter-label\">\n  <button type=\"button\" class=\"ui-tag ui-tag--filter\" aria-pressed=\"true\">전체</button>\n  <button type=\"button\" class=\"ui-tag ui-tag--filter\" aria-pressed=\"false\">완료</button>\n</div>\n```\n\n- `ui-tag-group`은 여러 태그를 `space-8` 간격으로 감싼다.\n- 태그는 **읽기만 하는 표식**이다: 높이 22px, 모서리 `radius-xs`(4), 테두리 없이 `surface-sunken` 바탕. 배지와 같은 표식 모양이고, 상태 점이 없는 것이 배지와의 차이다.\n- 필터 칩은 **누르는 조작 요소**다: 단추·검색 칸과 같은 모서리 `radius-md`(8)와 높이 `control-sm`(32px), `border-strong` 테두리. 도구 막대에서 검색 칸·정렬과 한 줄로 맞는다. 선택되면 `accent-soft` 바탕에 `accent` 테두리다.\n- 칩 안의 건수는 `<span class=\"ui-tag__n\">`(모노)다. 화면 코드가 데이터에서 센 값이다.\n\n## 소비자가 주는 것\n\n- 분류 이름. 짧은 명사로 쓴다.\n- 필터 칩의 선택 상태는 `aria-pressed=\"true|false\"`로 건다. 클래스로 걸지 않는다.\n- 지우기 단추의 `aria-label`에 어떤 태그를 지우는지 적는다. 지운 뒤 포커스는 이웃 태그나 묶음으로 옮긴다.\n- 필터 묶음에는 이름을 가리키는 `aria-labelledby`를 단다.\n\n## 해야 할 것\n\n- 같은 묶음 안에서는 같은 종류의 태그만 둔다.\n- 필터 칩이 뜻하는 범위(하나만 고르는지 여럿 고르는지)를 주변 글로 알린다.\n\n## 하지 말 것\n\n- 태그에 상태 색을 입히지 않는다.\n- 일반 태그를 눌러 동작하게 만들지 않는다. 누르는 것은 필터 칩이나 `Button`이다.\n- 긴 문장을 태그에 넣지 않는다.\n",
+   "readmeSource": "상태가 아닌 분류를 보이는 태그와, 목록을 거르는 필터 칩이다.\n\n## 언제 쓰나\n\n- 항목의 분류·종류·출처를 붙일 때 쓴다: 디자인, 개발팀, 문서.\n- 사용자가 직접 붙이거나 뗄 수 있는 라벨에는 지울 수 있는 태그를 쓴다.\n- 목록을 거르는 선택지에는 `ui-tag--filter`를 쓴다.\n- 상태(완료·실패)는 `Badge`다. Tag는 상태 색을 쓰지 않고 중립 회색 바탕만 쓴다.\n\n## 마크업\n\n```html\n<span class=\"ui-tag\">디자인</span>\n\n<span class=\"ui-tag\">고객 지원\n  <button type=\"button\" class=\"ui-tag__remove\" aria-label=\"고객 지원 태그 지우기\"><svg …/></button>\n</span>\n\n<div class=\"ui-tag-group\" role=\"group\" aria-labelledby=\"filter-label\">\n  <button type=\"button\" class=\"ui-tag ui-tag--filter\" aria-pressed=\"true\">전체</button>\n  <button type=\"button\" class=\"ui-tag ui-tag--filter\" aria-pressed=\"false\">완료</button>\n</div>\n```\n\n- `ui-tag-group`은 여러 태그를 `space-8` 간격으로 감싼다.\n- 태그는 **읽기만 하는 표식**이다: 높이 22px, 모서리 `radius-xs`(4), 테두리 없이 `surface-sunken` 바탕. 배지와 같은 표식 모양이고, 상태 점이 없는 것이 배지와의 차이다.\n- 필터 칩은 **누르는 조작 요소**다: 단추·검색 칸과 같은 모서리 `radius-md`(8)와 높이 `control-sm`(32px), `border-strong` 테두리. 도구 막대에서 검색 칸·정렬과 한 줄로 맞는다. 선택되면 `accent-soft` 바탕에 `accent` 테두리다.\n- 칩 안의 건수는 `<span class=\"ui-tag__n\">`(모노)다. 화면 코드가 데이터에서 센 값이다.\n\n## 소비자가 주는 것\n\n- 분류 이름. 짧은 명사로 쓴다.\n- 필터 칩의 선택 상태는 `aria-pressed=\"true|false\"`로 건다. 클래스로 걸지 않는다.\n- 지우기 단추의 `aria-label`에 어떤 태그를 지우는지 적는다. 지운 뒤 포커스는 이웃 태그나 묶음으로 옮긴다.\n- 필터 묶음에는 이름을 가리키는 `aria-labelledby`를 단다.\n\n## 해야 할 것\n\n- 같은 묶음 안에서는 같은 종류의 태그만 둔다.\n- 필터 칩이 뜻하는 범위(하나만 고르는지 여럿 고르는지)를 주변 글로 알린다.\n\n## 하지 말 것\n\n- 태그에 상태 색을 입히지 않는다.\n- 일반 태그를 눌러 동작하게 만들지 않는다. 누르는 것은 필터 칩이나 `Button`이다.\n- 긴 문장을 태그에 넣지 않는다.\n\n## 좁은 폭·손가락 화면\n\n- 필터 칩(`ui-tag--filter`)은 `control-sm` 높이라 손가락 화면(`pointer: coarse`)에서 36px 이다. 누르는 동안 97%(`scale-medium`)로 줄어들고, 움직임 줄이기 설정에서는 줄지 않는다.\n- hover 바탕은 마우스가 있는 화면에만 생긴다. 고른 칩(`aria-pressed=\"true\"`)은 고대비 모드에서 `SelectedItem` 윤곽으로 보인다.\n- 칩 안 개수(`ui-tag__n`)는 본문 글꼴에 고정 폭 숫자(`tabular-nums`)다.\n- 지우기 단추(`ui-tag__remove`)는 16px 이라 손가락으로 누르기 어렵다. 손가락 화면에서 지우는 일이 잦으면 태그를 누르면 지우기 확인이 뜨게 한다.\n",
    "previewHeight": 280,
    "thumb": true,
    "usedIn": [
@@ -8342,7 +8576,7 @@ window.SystemData = {
    "group": "Data",
    "summary": "막대·선·스파크라인 차트. 라이브러리 없이 인라인 SVG로 그리고, 색은 `data-1`~`data-8` 토큰이라 테마가 바뀌어도 다시 그리지 않는다.",
    "readme": true,
-   "readmeSource": "막대·선·스파크라인 차트. 라이브러리 없이 인라인 SVG로 그리고, 색은 `data-1`~`data-8` 토큰이라 테마가 바뀌어도 다시 그리지 않는다.\n\n## 언제 쓰나\n\n데이터가 하는 일로 형태를 먼저 고른다. 색은 그다음이다.\n\n| 읽는 사람이 하려는 일 | 형태 | 이렇게 쓴다 |\n| --- | --- | --- |\n| 지금 값 하나(와 추이) | `Stat` 타일 + 스파크라인 | 한 칸짜리 막대 차트를 만들지 않는다. 숫자가 곧 그림이다 |\n| 항목끼리 크기 비교 | 막대(항목 이름이 길면 가로) | 항목마다 다른 색을 주지 않는다. 한 계열이면 `data-1` 하나다 |\n| 시간에 따른 변화 | 선(`area: true`면 면 채움) | 계열이 둘 이상이면 범례가 항상 붙는다 |\n| 여러 계열을 구분해서 비교 | 묶음 막대, 여러 줄 선 | 4개 이하면 직접 라벨, 5~6개는 범례, 8개가 상한이다 |\n| 부분과 전체 | 누적 막대(`stacked`), 비율은 `type: \"share\"` | 항목이 많거나 이름이 길면 가로로 눕힌다 |\n| 아홉 개 넘게 의미가 있는 분류 | 표 | 색을 더 만들지 않는다. 꼬리는 「기타」로 묶는다 |\n\n- 파이·도넛, 이중 축, 3D는 만들지 않는다. 두 값의 크기가 다르면 차트 둘로 나누거나 같은 시작점(=100)으로 맞춰 한 축에 그린다.\n- 한 계열이 이야기의 중심이면 그 계열만 색을 주고 나머지는 `other`(회색)로 둔다.\n- 차트는 읽는 사람이 값을 비교하라고 있다. 값이 열 개 안팎이고 정확한 수가 중요하면 차트 옆에 표 보기를 켜 둔 채로 쓴다.\n\n## 마크업\n\n선언형이다. 요소에 `data-ui=\"chart\"`를 달고 안에 JSON을 넣는다.\n\n```html\n<div data-ui=\"chart\">\n  <script type=\"application/json\" data-chart-spec>\n    {\"type\":\"bar\",\"title\":\"월별 매출\",\"subtitle\":\"단위: 원\",\"locale\":\"ko-KR\",\n     \"x\":{\"key\":\"month\",\"type\":\"time\",\"format\":\"month\"},\n     \"series\":[{\"key\":\"sub\",\"label\":\"구독\"},{\"key\":\"ads\",\"label\":\"광고\"}],\n     \"y\":{\"format\":\"currency\"},\n     \"data\":[{\"month\":\"2026-01\",\"sub\":182000000,\"ads\":96000000}, …]}\n  </script>\n</div>\n```\n\n스크립트에서는 `Armatura.chart.render(el, spec)`다. 다시 그리려면 `Armatura.chart.update(el, { texture: true })`처럼 바꿀 것만 준다. 둘 다 `{ update, destroy }`를 돌려준다.\n\n## spec\n\n| 키 | 값 | 뜻 |\n| --- | --- | --- |\n| `type` | `\"bar\"` · `\"line\"` · `\"sparkline\"` · `\"share\"` | `share`는 `bar` + `stacked: \"percent\"` + 가로의 줄임말이다 |\n| `title` · `subtitle` | 글자 | 제목은 차트의 이름이다. 계열이 하나면 범례 대신 제목이 이름을 말한다 |\n| `data` | 객체 배열 | 한 행이 x 한 칸이다. 값이 없으면 `null`(선은 끊긴다) |\n| `x` | `{ key, type, format, label }` | `type`은 `\"time\"`(날짜 문자열 `2026-01`·`2026-01-31`·밀리초) · `\"category\"` · `\"linear\"`. `format`은 time에서 `\"month\"`(1월·Jan) · `\"ym\"` · `\"year\"` · `\"long\"`, 기본은 `10-15`. 함수도 된다 |\n| `series` | `[{ key, label, other }]` | 순서가 곧 색이다(1번 `data-1`). `other: true`와 아홉째부터는 `data-other`. 빼면 첫 행의 숫자 열로 만든다 |\n| `y` | `{ format, min, max, currency, unit }` | `format`은 `\"number\"` · `\"compact\"` · `\"percent\"`(값은 0.256 꼴 비율) · `\"currency\"`. 줄임은 `Armatura.format.compact`다 |\n| `stacked` | `true` · `\"percent\"` | 누적. `\"percent\"`는 한 칸을 100%로 맞춘다 |\n| `horizontal` | `true` | 가로 막대 |\n| `area` | `true` | 선 아래를 계열 색 10% 옅은 면으로 채운다(0부터 시작) |\n| `texture` | `true` | 45°·135° 빗금으로도 계열을 구분한다 |\n| `table` | `false` | 차트/표 전환을 뺀다 |\n| `hover` | `false` | 툴팁·십자선·키보드 읽기를 끈다 |\n| `locale` | `\"ko-KR\"` · `\"en-US\"` | 줄임 단위와 날짜 꼴. 기본은 `<html lang>` |\n| `height` | 숫자(px) | 축 글자 자리까지 포함한 높이. 기본 240, 스파크라인 32 |\n| `summary` | 글자 | 화면 낭독기용 요약. 없으면 제목·범위·가장 큰 값으로 만든다 |\n\n## 모양\n\n- 막대는 두께 24px 이하, 값 쪽 끝만 4px 둥글고 기준선에 붙은 쪽은 네모다. 묶음 막대와 누적 조각 사이에는 2px 바탕색 틈이 있다. 막대 테두리는 그리지 않는다.\n- 선은 2px, 점은 지름 8px에 바탕색 2px 고리가 붙는다. 점은 항목이 12개 이하일 때 모든 점에, 아니면 마지막 점에만 찍는다.\n- 격자와 축은 `border` 한 단계 옅은 실선(점선 없음), 기준선만 `border-strong`, 눈금 글자는 `text-3`이다. 눈금은 1·2·5 계열이고 축은 한 쪽뿐이다.\n- 글자(값·라벨·범례)는 글자 토큰만 쓴다. 계열 색은 범례와 툴팁 옆의 작은 표지에만 있다.\n- 막대 값은 끝에 쓰되, 한 계열이거나 누적 합계일 때 항목이 12개 이하이고 글자가 들어갈 자리가 있을 때만 쓴다. 자리가 없으면 쓰지 않고 툴팁과 표가 맡는다.\n- 막대 끝 값이 다음 격자선 위에 걸치면(「38만원」과 40만 선) 격자선을 그 값 상자만큼 끊어 그린다. 바탕을 칠하지 않으므로 판 색과 테마에 상관없이 맞다.\n- 선 끝 이름은 계열이 2~4개일 때 쓴다. 가장 긴 이름의 폭을 재서 그만큼 오른쪽 여백을 늘리고, 그러고도 그림 폭이 60%(최소 160px) 남으면 그린다. 넓은 화면과 390px에 같은 규칙이다. 자리가 없으면 쓰지 않고 범례(계열이 둘 이상이면 늘 있다)가 대신한다.\n- 끝 점끼리 14px 안에 붙으면 이름을 위아래로 벌려 놓는다(그림 위아래 4px까지). 벌릴 자리도 없으면 전부 접고 범례와 툴팁에 맡긴다.\n\n## 읽는 법\n\n- 선은 세로 십자선이 가까운 항목에 붙고 툴팁이 그 항목의 모든 계열을 보인다. 막대는 막대마다(누적은 한 칸마다) 툴팁이 뜨고 누른 막대가 살짝 밝아진다. 누르는 영역은 표시보다 넓다.\n- 툴팁 값은 줄여서(`12.3K`, `1.2억`) 크게, 정확한 값은 옆에 작게 쓴다. 줄여도 같으면 한 번만 쓴다.\n- 차트 영역은 Tab으로 들어가고 ←→(가로 막대는 ↑↓도) 방향키로 항목을 옮기며 Home·End·Esc가 된다. 옮길 때마다 값이 화면 낭독기로 읽힌다.\n- 머리의 「차트/표」 전환은 같은 데이터의 표(`Table`)를 보인다. 툴팁이 못 보여 주는 값은 늘 표에서 읽을 수 있다.\n- 범례 단추를 누르면 그 계열이 꺼지고 켜진다. Shift+누름은 그 계열만 남긴다. 남은 계열의 색은 바뀌지 않으며, 마지막 하나는 끌 수 없다.\n\n## 색\n\n- 계열 색은 `data-1`~`data-8` 고정 순서다. 필터로 줄여도 번호를 다시 매기지 않는다(색은 개체를 따른다). 9개째부터는 색을 만들지 않고 `data-other`를 쓴다. 꼬리는 데이터에서 미리 「기타」로 합친다.\n- 밝은 테마에서 aqua(3)·yellow(4)·magenta(5)는 흰 바탕 3:1에 못 미친다. 그래서 4개 이하는 끝 라벨, 모든 값은 표 보기·툴팁으로 읽게 둔다. 5개 이상을 한 차트에 쓰면 이 보완이 필요하다.\n- 4개 이상이면 노랑과 주황이 같은 화면에 놓인다. 선·막대처럼 이웃끼리만 닿는 형태에서만 쓴다. 점이 흩어지는 형태(산점도)에는 3계열이 한계라서 이 컴포넌트에 넣지 않았다.\n- 상태 색(`success` 등)은 차트 계열로 쓰지 않는다. 좋고 나쁨이 뜻인 계열만 상태 색이고, 그때는 아이콘과 글자를 같이 쓴다.\n\n## 접근성과 움직임\n\n- 색만으로 계열을 구분하지 않는다. 범례가 항상 있고, `texture: true`면 45°·135° 빗금이 더해진다. 인쇄나 색약 사용자를 위한 선택 옵션이며 기본은 꺼짐이다. 점선·가로세로 빗금은 격자처럼 읽혀 쓰지 않는다.\n- 차트는 `role=\"figure\"`, 영역은 `role=\"group\"`이며 요약 문장이 `aria-describedby`로 이어진다. 요약은 형태·항목 수·범위·가장 큰 값을 말한다.\n- 데이터를 읽는 그림이라 처음 그릴 때도 값이 바뀔 때도 움직이지 않는다. 막대의 밝기 변화만 `duration-quick`이다.\n- 폭이 바뀌면 `ResizeObserver`가 다시 그린다. 좁아지면 눈금을 줄이고, 라벨은 돌리지 않고 건너뛰거나 `…`로 줄인다(줄인 글자는 `title`에 전체가 있다). 390px에서도 가로로 넘치지 않는다.\n- 높이를 따로 주면 축 글자 자리까지 포함한 높이다. 안쪽에 세로 스크롤이 생기지 않는다.\n\n## 스파크라인\n\n`type: \"sparkline\"`은 축·격자·범례·제목이 없는 선 하나다. 첫 계열만 그리고 마지막 점에 점을 찍는다. `Stat` 안에서는 `ui-stat__spark` 요소에 달아 쓴다. 마우스를 올리거나 방향키로 옮기면 그 시점의 값이 위로 뜬다. `title`은 화면에 보이지 않고 낭독용 이름이 된다.\n\n## 소비자가 주는 것\n\n- 데이터 배열, 계열 이름(「구독」), 단위(`y.unit`·부제의 「단위: 원」), 제목. 줄임·눈금·색은 차트가 정한다.\n- 지금 값 하나는 `Stat`이 맡는다. 하나짜리 차트를 만들지 말 것.\n\n## 해야 할 것\n\n- 제목에 무엇을 얼마 동안 센 것인지 쓴다(「월별 매출」). 단위는 부제에 쓴다.\n- 계열이 많으면 데이터에서 꼬리를 「기타」(`other: true`)로 합친다.\n- 막대 차트는 0에서 시작한다. `y.min`은 선에만 먹는다.\n\n## 하지 말 것\n\n- 한 계열 막대에 값 크기대로 색을 입히지 않는다. 길이가 이미 크기를 말한다.\n- 계열 색으로 글자를 쓰지 않는다. 노랑·청록은 글자로 읽히지 않는다.\n- 값을 모든 점 위에 쓰지 않는다. 끝점·최댓값처럼 이야기가 있는 곳만 쓴다.\n- 파이·도넛·이중 축·3D를 만들지 않는다.\n",
+   "readmeSource": "막대·선·스파크라인 차트. 라이브러리 없이 인라인 SVG로 그리고, 색은 `data-1`~`data-8` 토큰이라 테마가 바뀌어도 다시 그리지 않는다.\n\n## 언제 쓰나\n\n데이터가 하는 일로 형태를 먼저 고른다. 색은 그다음이다.\n\n| 읽는 사람이 하려는 일 | 형태 | 이렇게 쓴다 |\n| --- | --- | --- |\n| 지금 값 하나(와 추이) | `Stat` 타일 + 스파크라인 | 한 칸짜리 막대 차트를 만들지 않는다. 숫자가 곧 그림이다 |\n| 항목끼리 크기 비교 | 막대(항목 이름이 길면 가로) | 항목마다 다른 색을 주지 않는다. 한 계열이면 `data-1` 하나다 |\n| 시간에 따른 변화 | 선(`area: true`면 면 채움) | 계열이 둘 이상이면 범례가 항상 붙는다 |\n| 여러 계열을 구분해서 비교 | 묶음 막대, 여러 줄 선 | 4개 이하면 직접 라벨, 5~6개는 범례, 8개가 상한이다 |\n| 부분과 전체 | 누적 막대(`stacked`), 비율은 `type: \"share\"` | 항목이 많거나 이름이 길면 가로로 눕힌다 |\n| 아홉 개 넘게 의미가 있는 분류 | 표 | 색을 더 만들지 않는다. 꼬리는 「기타」로 묶는다 |\n\n- 파이·도넛, 이중 축, 3D는 만들지 않는다. 두 값의 크기가 다르면 차트 둘로 나누거나 같은 시작점(=100)으로 맞춰 한 축에 그린다.\n- 한 계열이 이야기의 중심이면 그 계열만 색을 주고 나머지는 `other`(회색)로 둔다.\n- 차트는 읽는 사람이 값을 비교하라고 있다. 값이 열 개 안팎이고 정확한 수가 중요하면 차트 옆에 표 보기를 켜 둔 채로 쓴다.\n\n## 마크업\n\n선언형이다. 요소에 `data-ui=\"chart\"`를 달고 안에 JSON을 넣는다.\n\n```html\n<div data-ui=\"chart\">\n  <script type=\"application/json\" data-chart-spec>\n    {\"type\":\"bar\",\"title\":\"월별 매출\",\"subtitle\":\"단위: 원\",\"locale\":\"ko-KR\",\n     \"x\":{\"key\":\"month\",\"type\":\"time\",\"format\":\"month\"},\n     \"series\":[{\"key\":\"sub\",\"label\":\"구독\"},{\"key\":\"ads\",\"label\":\"광고\"}],\n     \"y\":{\"format\":\"currency\"},\n     \"data\":[{\"month\":\"2026-01\",\"sub\":182000000,\"ads\":96000000}, …]}\n  </script>\n</div>\n```\n\n스크립트에서는 `Armatura.chart.render(el, spec)`다. 다시 그리려면 `Armatura.chart.update(el, { texture: true })`처럼 바꿀 것만 준다. 둘 다 `{ update, destroy }`를 돌려준다.\n\n## spec\n\n| 키 | 값 | 뜻 |\n| --- | --- | --- |\n| `type` | `\"bar\"` · `\"line\"` · `\"sparkline\"` · `\"share\"` | `share`는 `bar` + `stacked: \"percent\"` + 가로의 줄임말이다 |\n| `title` · `subtitle` | 글자 | 제목은 차트의 이름이다. 계열이 하나면 범례 대신 제목이 이름을 말한다 |\n| `data` | 객체 배열 | 한 행이 x 한 칸이다. 값이 없으면 `null`(선은 끊긴다) |\n| `x` | `{ key, type, format, label }` | `type`은 `\"time\"`(날짜 문자열 `2026-01`·`2026-01-31`·밀리초) · `\"category\"` · `\"linear\"`. `format`은 time에서 `\"month\"`(1월·Jan) · `\"ym\"` · `\"year\"` · `\"long\"`, 기본은 `10-15`. 함수도 된다 |\n| `series` | `[{ key, label, other, role }]` | 순서가 곧 색이다(1번 `data-1`). `other: true`와 아홉째부터는 `data-other`. `role: \"current\"`는 지금 계열이라 `key` 색, `role: \"comparison\"`은 비교 계열이라 `data-other`(회색)다. 빼면 첫 행의 숫자 열로 만든다 |\n| `partialFrom` | x 값 | 이 x 값부터 끝까지를 끝나지 않은 구간(집계 중)으로 그린다. 행마다 `partial: true`를 달아도 된다 |\n| `y` | `{ format, min, max, currency, unit }` | `format`은 `\"number\"` · `\"compact\"` · `\"percent\"`(값은 0.256 꼴 비율) · `\"currency\"`. 줄임은 `Armatura.format.compact`다 |\n| `stacked` | `true` · `\"percent\"` | 누적. `\"percent\"`는 한 칸을 100%로 맞춘다 |\n| `horizontal` | `true` | 가로 막대 |\n| `area` | `true` | 선 아래를 계열 색 10% 옅은 면으로 채운다(0부터 시작) |\n| `texture` | `true` | 45°·135° 빗금으로도 계열을 구분한다 |\n| `table` | `false` | 차트/표 전환을 뺀다 |\n| `hover` | `false` | 툴팁·십자선·키보드 읽기를 끈다 |\n| `locale` | `\"ko-KR\"` · `\"en-US\"` | 줄임 단위와 날짜 꼴. 기본은 `<html lang>` |\n| `height` | 숫자(px) | 축 글자 자리까지 포함한 높이. 기본 240, 스파크라인 32 |\n| `summary` | 글자 | 화면 낭독기용 요약. 없으면 제목·범위·가장 큰 값으로 만든다 |\n\n## 모양\n\n- 막대는 두께 24px 이하, 값 쪽 끝만 4px 둥글고 기준선에 붙은 쪽은 네모다. 묶음 막대와 누적 조각 사이에는 2px 바탕색 틈이 있다. 막대 테두리는 그리지 않는다.\n- 선은 2px, 점은 지름 8px에 바탕색 2px 고리가 붙는다. 점은 항목이 12개 이하일 때 모든 점에, 아니면 마지막 점에만 찍는다.\n- 격자와 축은 `border` 한 단계 옅은 실선(점선 없음), 기준선만 `border-strong`, 눈금 글자는 `text-3`이다. 눈금은 1·2·5 계열이고 축은 한 쪽뿐이다.\n- 글자(값·라벨·범례)는 글자 토큰만 쓴다. 계열 색은 범례와 툴팁 옆의 작은 표지에만 있다.\n- 막대 값은 끝에 쓰되, 한 계열이거나 누적 합계일 때 항목이 12개 이하이고 글자가 들어갈 자리가 있을 때만 쓴다. 자리가 없으면 쓰지 않고 툴팁과 표가 맡는다.\n- 막대 끝 값이 다음 격자선 위에 걸치면(「38만원」과 40만 선) 격자선을 그 값 상자만큼 끊어 그린다. 바탕을 칠하지 않으므로 판 색과 테마에 상관없이 맞다.\n- 선 끝 이름은 계열이 2~4개일 때 쓴다. 가장 긴 이름의 폭을 재서 그만큼 오른쪽 여백을 늘리고, 그러고도 그림 폭이 60%(최소 160px) 남으면 그린다. 넓은 화면과 390px에 같은 규칙이다. 자리가 없으면 쓰지 않고 범례(계열이 둘 이상이면 늘 있다)가 대신한다.\n- 끝 점끼리 14px 안에 붙으면 이름을 위아래로 벌려 놓는다(그림 위아래 4px까지). 벌릴 자리도 없으면 전부 접고 범례와 툴팁에 맡긴다.\n\n- 끝나지 않은 구간(이번 달처럼 아직 집계 중인 칸)은 막대를 45% 옅게, 선을 `4 3` 점선으로 그린다. 그 구간의 점은 속이 빈 고리다. 선은 바로 앞 확정 점부터 점선이 된다. 비교 계열(`role: \"comparison\"`)은 이미 끝난 기간의 값이라 그 구간에서도 실선이다. 툴팁과 표 보기의 x 이름 뒤에 「(집계 중)」이 붙는다. 390px에서도 모양이 같다.\n\n## 지금 계열과 비교 계열\n\n지금·강조 계열 하나만 `key`(체리) 색으로 두고 비교 계열은 회색으로 둔다(저장소 README의 `key` 규칙). 「이번 달 대 지난달」, 「올해 대 작년」처럼 두 계열을 겹칠 때 쓴다.\n\n```json\n{ \"type\": \"line\", \"title\": \"일별 매출\", \"partialFrom\": \"2026-12-06\",\n  \"x\": { \"key\": \"d\", \"type\": \"time\" },\n  \"series\": [{ \"key\": \"now\", \"label\": \"이번 달\", \"role\": \"current\" },\n             { \"key\": \"prev\", \"label\": \"지난달\", \"role\": \"comparison\" }],\n  \"data\": [{ \"d\": \"2026-12-01\", \"now\": 120, \"prev\": 98 }] }\n```\n\n- `role: \"current\"`는 한 차트에 하나만 둔다. 둘 이상이면 무엇이 지금인지 다시 모호해진다.\n- 기존 `other: true`도 그대로 회색이다. 「기타」로 합친 꼬리는 `other`, 비교 기준선은 `role: \"comparison\"`으로 써서 뜻을 나눈다.\n\n## 읽는 법\n\n- 선은 세로 십자선이 가까운 항목에 붙고 툴팁이 그 항목의 모든 계열을 보인다. 막대는 막대마다(누적은 한 칸마다) 툴팁이 뜨고 누른 막대가 살짝 밝아진다. 누르는 영역은 표시보다 넓다.\n- 툴팁 값은 줄여서(`12.3K`, `1.2억`) 크게, 정확한 값은 옆에 작게 쓴다. 줄여도 같으면 한 번만 쓴다.\n- 차트 영역은 Tab으로 들어가고 ←→(가로 막대는 ↑↓도) 방향키로 항목을 옮기며 Home·End·Esc가 된다. 옮길 때마다 값이 화면 낭독기로 읽힌다.\n- 머리의 「차트/표」 전환은 같은 데이터의 표(`Table`)를 보인다. 툴팁이 못 보여 주는 값은 늘 표에서 읽을 수 있다.\n- 범례 단추를 누르면 그 계열이 꺼지고 켜진다. Shift+누름은 그 계열만 남긴다. 남은 계열의 색은 바뀌지 않으며, 마지막 하나는 끌 수 없다.\n\n## 색\n\n- 계열 색은 `data-1`~`data-8` 고정 순서다. 필터로 줄여도 번호를 다시 매기지 않는다(색은 개체를 따른다). 9개째부터는 색을 만들지 않고 `data-other`를 쓴다. 꼬리는 데이터에서 미리 「기타」로 합친다.\n- 밝은 테마에서 aqua(3)·yellow(4)·magenta(5)는 흰 바탕 3:1에 못 미친다. 그래서 4개 이하는 끝 라벨, 모든 값은 표 보기·툴팁으로 읽게 둔다. 5개 이상을 한 차트에 쓰면 이 보완이 필요하다.\n- 4개 이상이면 노랑과 주황이 같은 화면에 놓인다. 선·막대처럼 이웃끼리만 닿는 형태에서만 쓴다. 점이 흩어지는 형태(산점도)에는 3계열이 한계라서 이 컴포넌트에 넣지 않았다.\n- 상태 색(`success` 등)은 차트 계열로 쓰지 않는다. 좋고 나쁨이 뜻인 계열만 상태 색이고, 그때는 아이콘과 글자를 같이 쓴다.\n\n## 접근성과 움직임\n\n- 색만으로 계열을 구분하지 않는다. 범례가 항상 있고, `texture: true`면 45°·135° 빗금이 더해진다. 인쇄나 색약 사용자를 위한 선택 옵션이며 기본은 꺼짐이다. 가로세로 빗금은 격자처럼 읽혀 쓰지 않는다. 점선은 끝나지 않은 구간에만 쓴다.\n- 차트는 `role=\"figure\"`, 영역은 `role=\"group\"`이며 요약 문장이 `aria-describedby`로 이어진다. 요약은 형태·항목 수·범위·가장 큰 값을 말한다.\n- 데이터를 읽는 그림이라 처음 그릴 때도 값이 바뀔 때도 움직이지 않는다. 막대의 밝기 변화만 `duration-quick`이다.\n- 폭이 바뀌면 `ResizeObserver`가 다시 그린다. 좁아지면 눈금을 줄이고, 라벨은 돌리지 않고 건너뛰거나 `…`로 줄인다(줄인 글자는 `title`에 전체가 있다). 390px에서도 가로로 넘치지 않는다.\n- 높이를 따로 주면 축 글자 자리까지 포함한 높이다. 안쪽에 세로 스크롤이 생기지 않는다.\n\n## 스파크라인\n\n`type: \"sparkline\"`은 축·격자·범례·제목이 없는 선 하나다. 첫 계열만 그리고 마지막 점에 점을 찍는다. `Stat` 안에서는 `ui-stat__spark` 요소에 달아 쓴다. 마우스를 올리거나 방향키로 옮기면 그 시점의 값이 위로 뜬다. `title`은 화면에 보이지 않고 낭독용 이름이 된다.\n\n## 소비자가 주는 것\n\n- 데이터 배열, 계열 이름(「구독」), 단위(`y.unit`·부제의 「단위: 원」), 제목. 줄임·눈금·색은 차트가 정한다.\n- 지금 값 하나는 `Stat`이 맡는다. 하나짜리 차트를 만들지 말 것.\n\n## 해야 할 것\n\n- 제목에 무엇을 얼마 동안 센 것인지 쓴다(「월별 매출」). 단위는 부제에 쓴다.\n- 계열이 많으면 데이터에서 꼬리를 「기타」(`other: true`)로 합친다.\n- 막대 차트는 0에서 시작한다. `y.min`은 선에만 먹는다.\n\n## 하지 말 것\n\n- 한 계열 막대에 값 크기대로 색을 입히지 않는다. 길이가 이미 크기를 말한다.\n- 계열 색으로 글자를 쓰지 않는다. 노랑·청록은 글자로 읽히지 않는다.\n- 값을 모든 점 위에 쓰지 않는다. 끝점·최댓값처럼 이야기가 있는 곳만 쓴다.\n- 파이·도넛·이중 축·3D를 만들지 않는다.\n",
    "previewHeight": 1700,
    "thumb": true,
    "usedIn": [
@@ -8377,8 +8611,8 @@ window.SystemData = {
    "group": "Data",
    "summary": "`Table`에 정렬·검색·선택·쪽 나눔·열 보이기를 얹은 데이터 표. `data-ui=\"datatable\"` 하나로 도구 막대, 일괄 동작 막대, 표, 발이 함께 움직인다.",
    "readme": true,
-   "readmeSource": "`Table`에 정렬·검색·선택·쪽 나눔·열 보이기를 얹은 데이터 표. `data-ui=\"datatable\"` 하나로 도구 막대, 일괄 동작 막대, 표, 발이 함께 움직인다.\n\n## 언제 쓰나\n\n- 행이 20개를 넘거나, 사용자가 찾고·고르고·한꺼번에 처리해야 할 때 쓴다.\n- 읽기만 하는 짧은 표는 `Table`로 충분하다.\n- **클라이언트 모드(기본)**는 행이 수천 개 안쪽일 때, **서버 모드**(`data-mode=\"server\"`)는 수천 개를 넘거나 서버가 정렬·검색을 맡을 때 쓴다.\n\n## 마크업\n\n```html\n<div class=\"ui-datatable\" data-ui=\"datatable\" data-size=\"20\">\n  <div class=\"ui-datatable__head\">\n    <div class=\"ui-datatable__toolbar\">\n      <div class=\"ui-input-wrap ui-datatable__search\">…<input class=\"ui-input ui-input--sm\" type=\"search\" data-dt=\"search\"></div>\n      <div class=\"ui-datatable__filters\"><button class=\"ui-tag ui-tag--filter\" aria-pressed=\"false\"\n        data-dt-filter data-col=\"role\" data-value=\"관리자\">관리자</button></div>\n      <div class=\"ui-datatable__tools\">열 Menu(<code>data-dt-columns</code>) · 행 높이 분할 단추 · 주 동작</div>\n    </div>\n    <div class=\"ui-datatable__bulk\">\n      <span class=\"ui-datatable__count\"><span data-dt=\"count\">0</span>개 선택됨</span>\n      <button data-action=\"export\">내보내기</button> <button data-dt=\"clear\">선택 해제</button>\n    </div>\n  </div>\n  <div class=\"ui-table-wrap ui-table-wrap--scroll\"><table class=\"ui-table\">\n    <thead>… <th data-col=\"name\" data-type=\"text\" aria-sort=\"none\">…</th></thead>\n    <tbody><tr data-key=\"u1\"><td data-col=\"name\" data-value=\"김하늘\">…</td></tr></tbody>\n  </table></div>\n  <div class=\"ui-datatable__foot\">\n    <span data-dt=\"range\"></span> <select data-dt=\"size\">…</select> <nav class=\"ui-pagination\" data-dt=\"pagination\"></nav>\n  </div>\n  <div class=\"ui-sr-only\" role=\"status\" aria-live=\"polite\" data-dt=\"live\"></div>\n</div>\n```\n\n- 행은 `tr[data-key]`, 열 칸은 `data-col`. 정렬값은 `data-value`(없으면 글자)이고, 열 머리의 `data-type`(`text`·`number`·`date`)으로 비교 방식을 정한다. 숫자·날짜는 숫자로, 글자는 `localeCompare('ko')`로 비교한다.\n- 열 보이기 메뉴 항목은 `role=\"menuitemcheckbox\"`와 `data-value=\"<열 이름>\"`이다. 행 높이는 `ui-tabs--segmented` 탭에 `data-density`(`compact`·`default`·`comfortable`)를 단다.\n- 펼침 행은 `tr.ui-table__detail[data-detail-for=\"<key>\"]`, 열 수 있는 행은 `data-href`나 `data-open`(또는 감싸개에 `data-row-open`)이다.\n\n## 행동\n\n| 이벤트(감싸개에서 올라옴) | `detail` |\n| --- | --- |\n| `ui-datatable:select` | `{ keys }` |\n| `ui-datatable:bulk` | `{ action, keys }` |\n| `ui-datatable:open` | `{ key, row, href }`(`data-href`가 있고 취소하지 않으면 이동) |\n| `ui-datatable:sort` · `search` · `page` · `filter` | 서버 모드만. `{ key, dir }` · `{ q }` · `{ page, size }` · `{ filters }` |\n\n- API: `Armatura.datatable.setRows(el, html, { total })`, `setLoading(el, on)`, `getSelection(el)`, `clearSelection(el)`, `refresh(el)`. 클라이언트 모드에서도 `setRows`는 데이터를 통째로 바꾼다.\n- 서버 모드는 정렬·검색·쪽당 개수가 바뀌면 쪽이 1로 돌아간다고 본다. 기다리는 동안 소비자가 `setLoading(el, true)`를 부르고, 결과를 `setRows`로 넣으면 풀린다.\n- 선택은 쪽을 넘어도 `key`로 유지된다. 머리의 전체 선택은 현재 쪽 기준이고 일부면 `indeterminate`다.\n- 키보드: 정렬 머리는 Enter·Space, 열 수 있는 행은 `tabindex=\"0\"`에 Enter. 다시 그린 뒤에도 포커스는 같은 컨트롤에 남는다.\n- 화면 낭독: `aria-live` 영역이 「이메일 오름차순 정렬」「37건 중 3개 선택됨」「검색 결과 4건」을 읽는다.\n\n## 움직임\n\n- 선택이 생기면 도구 막대와 일괄 동작 막대가 글자 바꿈처럼 바뀐다: `duration-quick`, `distance-micro`, `blur-small`, `ease-in-out`.\n- 행은 움직이지 않는다. 정렬·검색·쪽 넘김에 애니메이션이 없다.\n\n## 소비자가 주는 것\n\n- 행 `data-key`, 열 `data-col`, 표 이름(`caption`), 선택 체크박스의 `aria-label`.\n- 서버 모드: 총 건수와 정렬·검색·쪽 처리, 불러오는 중 표시.\n- 일괄 동작·행 동작의 실제 처리와 확인 대화상자.\n\n## 해야 할 것\n\n- 숫자·날짜 열에는 `data-value`(숫자)를 준다.\n- 빈 결과에는 검색어와 「검색 지우기」를 보인다(스크립트가 그린다).\n\n## 하지 말 것\n\n- 가상 스크롤과 열 너비 끌기는 이 시스템에 없다. 필요하면 TanStack Table 같은 라이브러리에 `ui-table` 클래스만 입혀 쓴다.\n- 행이 수천 개를 넘는데 클라이언트 모드로 쓰지 않는다.\n- 일괄 막대를 따로 띄우지 않는다. 선택하면 도구 막대 자리에서 바뀐다.\n\n## 좁은 폭과 넘침\n\n- 펼친 상세 행 안의 하위 표(`tr.ui-table__detail > td > .ui-table`)는 부모 표의 열 폭을 쓴다. 하위 표의 열을 부모의 보이는 열에 끝에서부터 하나씩 맞추고, 남은 앞쪽 부모 열은 하위 표 첫 열로 합친다. 첫 칸 글자는 부모 이름 열 시작선만큼 들여 쓴다. 부모 열 폭이 바뀌면(창 크기, 열 숨김) 다시 맞춘다.\n- `aria-sort`가 달린 머리에 정렬 단추가 없으면 스크립트가 `ui-table__sort` 단추와 위·아래 화살표를 만든다. 정렬 중인 머리는 화살표 하나가 늘 보이고 글자 굵기는 다른 머리와 같다.\n- 바닥 줄은 「건수 요약」과 「쪽당 개수 + 쪽 넘김」 두 덩어리다. 바닥 줄이 560px보다 좁으면 쪽당 개수를 숨기고, 쪽 넘김은 쪽 번호 목록 대신 「3 / 60」 위치와 이전·다음만 한 줄로 보인다.\n- 쪽이 하나뿐이면 쪽 넘김을 숨긴다(`hidden`). 건수 요약은 남는다.\n",
-   "previewHeight": 760,
+   "readmeSource": "`Table`에 정렬·검색·선택·쪽 나눔·열 보이기를 얹은 데이터 표. `data-ui=\"datatable\"` 하나로 도구 막대, 일괄 동작 막대, 표, 발이 함께 움직인다.\n\n## 언제 쓰나\n\n- 행이 20개를 넘거나, 사용자가 찾고·고르고·한꺼번에 처리해야 할 때 쓴다.\n- 읽기만 하는 짧은 표는 `Table`로 충분하다.\n- **클라이언트 모드(기본)**는 행이 수천 개 안쪽일 때, **서버 모드**(`data-mode=\"server\"`)는 수천 개를 넘거나 서버가 정렬·검색을 맡을 때 쓴다.\n\n## 마크업\n\n```html\n<div class=\"ui-datatable\" data-ui=\"datatable\" data-size=\"20\">\n  <div class=\"ui-datatable__head\">\n    <div class=\"ui-datatable__toolbar\">\n      <div class=\"ui-input-wrap ui-datatable__search\">…<input class=\"ui-input ui-input--sm\" type=\"search\" data-dt=\"search\"></div>\n      <div class=\"ui-datatable__filters\"><button class=\"ui-tag ui-tag--filter\" aria-pressed=\"false\"\n        data-dt-filter data-col=\"role\" data-value=\"관리자\">관리자</button></div>\n      <div class=\"ui-datatable__tools\">열 Menu(<code>data-dt-columns</code>) · 행 높이 분할 단추 · 주 동작</div>\n    </div>\n    <div class=\"ui-datatable__bulk\">\n      <span class=\"ui-datatable__count\"><span data-dt=\"count\">0</span>개 선택됨</span>\n      <button data-action=\"export\">내보내기</button> <button data-dt=\"clear\">선택 해제</button>\n    </div>\n  </div>\n  <div class=\"ui-table-wrap ui-table-wrap--scroll\"><table class=\"ui-table\">\n    <thead>… <th data-col=\"name\" data-type=\"text\" aria-sort=\"none\">…</th></thead>\n    <tbody><tr data-key=\"u1\"><td data-col=\"name\" data-value=\"김하늘\">…</td></tr></tbody>\n  </table></div>\n  <div class=\"ui-datatable__foot\">\n    <span data-dt=\"range\"></span> <select data-dt=\"size\">…</select> <nav class=\"ui-pagination\" data-dt=\"pagination\"></nav>\n  </div>\n  <div class=\"ui-sr-only\" role=\"status\" aria-live=\"polite\" data-dt=\"live\"></div>\n</div>\n```\n\n- 행은 `tr[data-key]`, 열 칸은 `data-col`. 정렬값은 `data-value`(없으면 글자)이고, 열 머리의 `data-type`(`text`·`number`·`date`)으로 비교 방식을 정한다. 숫자·날짜는 숫자로, 글자는 `localeCompare('ko')`로 비교한다.\n- 열 보이기 메뉴 항목은 `role=\"menuitemcheckbox\"`와 `data-value=\"<열 이름>\"`이다. 행 높이는 `ui-tabs--segmented` 탭에 `data-density`(`compact`·`default`·`comfortable`)를 단다.\n- 펼침 행은 `tr.ui-table__detail[data-detail-for=\"<key>\"]`, 열 수 있는 행은 `data-href`나 `data-open`(또는 감싸개에 `data-row-open`)이다.\n\n## 행동\n\n| 이벤트(감싸개에서 올라옴) | `detail` |\n| --- | --- |\n| `ui-datatable:select` | `{ keys }` |\n| `ui-datatable:bulk` | `{ action, keys }` |\n| `ui-datatable:open` | `{ key, row, href }`(`data-href`가 있고 취소하지 않으면 이동) |\n| `ui-datatable:sort` · `search` · `page` · `filter` | 서버 모드만. `{ key, dir }` · `{ q }` · `{ page, size }` · `{ filters }` |\n\n- API: `Armatura.datatable.setRows(el, html, { total })`, `setLoading(el, on)`, `getSelection(el)`, `clearSelection(el)`, `setCurrent(el, key)`, `refresh(el)`. 클라이언트 모드에서도 `setRows`는 데이터를 통째로 바꾼다.\n- 서버 모드는 정렬·검색·쪽당 개수가 바뀌면 쪽이 1로 돌아간다고 본다. 기다리는 동안 소비자가 `setLoading(el, true)`를 부르고, 결과를 `setRows`로 넣으면 풀린다.\n- 선택은 쪽을 넘어도 `key`로 유지된다. 머리의 전체 선택은 현재 쪽 기준이고 일부면 `indeterminate`다.\n- 키보드: 정렬 머리는 Enter·Space다. 열 수 있는 행은 roving tabindex로 하나만 탭 순서에 든다(`tabindex=\"0\"`, 나머지 `-1`). 행에 초점이 있을 때 ↑↓는 이전·다음 행, Home·End는 처음·끝 행으로 옮기고, Enter는 연다. 행 안의 입력 칸·단추에서 누른 화살표는 가로채지 않는다. 다시 그린 뒤에도 포커스는 같은 컨트롤에 남는다.\n- 상세를 따라 바꾸기: 열린 행을 `Armatura.datatable.setCurrent(el, key)`로 표시하면 그 행에 `aria-current=\"true\"`가 붙는다. 표시가 있는 동안 ↑↓로 초점을 옮기면 옮겨 간 행으로 `ui-datatable:open`이 다시 난다. 상세를 닫으면 `setCurrent(el, null)`로 지운다. 모달 서랍처럼 닫힌 뒤 다시 뜨면 안 되는 상세는 표시를 남기지 않는다.\n- 화면 낭독: `aria-live` 영역이 「이메일 오름차순 정렬」「37건 중 3개 선택됨」「검색 결과 4건」을 읽는다.\n\n## 움직임\n\n- 선택이 생기면 도구 막대와 일괄 동작 막대가 글자 바꿈처럼 바뀐다: `duration-quick`, `distance-micro`, `blur-small`, `ease-in-out`.\n- 행은 움직이지 않는다. 정렬·검색·쪽 넘김에 애니메이션이 없다.\n\n## 소비자가 주는 것\n\n- 행 `data-key`, 열 `data-col`, 표 이름(`caption`), 선택 체크박스의 `aria-label`.\n- 서버 모드: 총 건수와 정렬·검색·쪽 처리, 불러오는 중 표시.\n- 일괄 동작·행 동작의 실제 처리와 확인 대화상자.\n\n## 해야 할 것\n\n- 숫자·날짜 열에는 `data-value`(숫자)를 준다.\n- 빈 결과에는 검색어와 「검색 지우기」를 보인다(스크립트가 그린다).\n\n## 하지 말 것\n\n- 가상 스크롤과 열 너비 끌기는 이 시스템에 없다. 필요하면 TanStack Table 같은 라이브러리에 `ui-table` 클래스만 입혀 쓴다.\n- 행이 수천 개를 넘는데 클라이언트 모드로 쓰지 않는다.\n- 일괄 막대를 따로 띄우지 않는다. 선택하면 도구 막대 자리에서 바뀐다.\n\n## 좁은 폭\n\n표 감싸개(`ui-table-wrap`) 폭이 600px보다 좁으면 행을 2~3줄 목록 모양으로 쌓는다(기본 `data-narrow-layout=\"stack\"`). 스크립트가 표에 `ui-table--stack`, 감싸개에 `ui-table-wrap--stack`을 달고, 모양은 `Table`의 쌓기 규칙이 그린다. 390px 휴대폰에서는 1행에 이름과 상태·금액, 2행에 나머지 값이 「 · 」로 이어진다. 가로 스크롤과 고정 열은 이 폭에서 꺼진다.\n\n열마다 자리는 열 머리 `th[data-narrow]`로 고른다. 스크립트가 같은 열의 칸(`td`)에 값을 옮겨 단다. 칸에 직접 단 `data-narrow`가 머리 값보다 먼저다.\n\n| 값 | 자리 | 머리에 값이 없을 때 고르는 열 |\n| --- | --- | --- |\n| `title` | 1행 왼쪽, 남은 폭을 다 쓴다 | 첫 글자 열(`data-col`이 있고 `ui-table__num`이 아닌 열) |\n| `end` | 1행 오른쪽, 한 줄 | 숫자 열(`ui-table__num`), 동작 열, `data-col`이 없는 열(펼침) |\n| `meta` | 2행, 「 · 」로 이은 한 줄(`type-body-sm`, `text-2`) | 나머지 열 |\n| `hide` | 숨김 | — |\n\n- 열 머리는 화면에서만 숨고(`sr-only` 방식) 화면 낭독기에는 남는다. 이 폭에서 정렬 단추는 보이지 않는다.\n- 행 여백은 `space-12` `space-16`, 행 최소 높이는 44px다. `[data-collapse]` 칸은 숨는다.\n- 선택 열은 평소 숨고, 일괄 동작 중(`data-bulk=\"true\"`)이거나 바깥 요소(`ui-datatable`)에 `data-narrow-select`를 단 동안만 1행 맨 앞에 나온다. 좁은 폭에서 고르기를 쓰는 화면은 「고르기」 단추로 `data-narrow-select`를 켠다.\n- 상태와 금액을 1행에 함께 두려면 상태 열 머리에 `data-narrow=\"end\"`를 단다. 기본값으로는 상태가 2행 meta로 간다.\n- 이전 동작(표를 가로로 밂)이 필요하면 바깥 요소(`ui-datatable`)에 `data-narrow-layout=\"scroll\"`을 단다. 스크립트가 `ui-datatable--scroll`을 달고 쌓기 수식어를 달지 않는다.\n- 도구 줄은 같은 폭에서 검색 칸이 한 줄을 다 쓰고, 도구(`__tools`)는 다음 줄 오른쪽에 붙는다. 검색 글자는 16px라 초점이 가도 휴대폰 화면이 확대되지 않는다.\n- 390px 캡처에서 볼 것: 가로 스크롤 막대가 없는가, 1행 오른쪽 값이 한 줄인가, 2행 첫 값 앞에 「·」가 붙지 않았는가, 행에 초점을 두고 ↑↓로 옮길 때 초점 링이 행 안쪽에 그려지는가.\n\n## 도구 줄\n\n- 도구 줄(`__toolbar`) 안의 입력·선택 상자·단추·분할 단추는 모두 `control-sm`(32px)이다. 손가락 화면에서는 토큰이 36px로 올린다.\n\n## 좁은 폭과 넘침\n\n- 펼친 상세 행 안의 하위 표(`tr.ui-table__detail > td > .ui-table`)는 부모 표의 열 폭을 쓴다. 하위 표의 열을 부모의 보이는 열에 끝에서부터 하나씩 맞추고, 남은 앞쪽 부모 열은 하위 표 첫 열로 합친다. 첫 칸 글자는 부모 이름 열 시작선만큼 들여 쓴다. 부모 열 폭이 바뀌면(창 크기, 열 숨김) 다시 맞춘다.\n- `aria-sort`가 달린 머리에 정렬 단추가 없으면 스크립트가 `ui-table__sort` 단추와 위·아래 화살표를 만든다. 정렬 중인 머리는 화살표 하나가 늘 보이고 글자 굵기는 다른 머리와 같다.\n- 바닥 줄은 「건수 요약」과 「쪽당 개수 + 쪽 넘김」 두 덩어리다. 바닥 줄이 560px보다 좁으면 쪽당 개수를 숨기고, 쪽 넘김은 쪽 번호 목록 대신 「3 / 60」 위치와 이전·다음만 한 줄로 보인다.\n- 쪽이 하나뿐이면 쪽 넘김을 숨긴다(`hidden`). 건수 요약은 남는다.\n",
+   "previewHeight": 1400,
    "thumb": true,
    "usedIn": [
     {
@@ -8422,18 +8656,29 @@ window.SystemData = {
    "group": "Data",
    "summary": "목록·표 위의 도구 한 줄이다. 찾기·거르기·정렬과 동작을 성격별로 묶고, 묶음 사이를 간격으로 갈라 「무엇을 보고 있나」와 「무엇을 할 수 있나」가 섞이지 않게 한다.",
    "readme": true,
-   "readmeSource": "목록·표 위의 도구 한 줄이다. 찾기·거르기·정렬과 동작을 성격별로 묶고, 묶음 사이를 간격으로 갈라 「무엇을 보고 있나」와 「무엇을 할 수 있나」가 섞이지 않게 한다.\n\n## 언제 쓰나\n\n- 표·목록·카드 묶음 위에서 검색, 필터 칩, 정렬, 내보내기 같은 동작을 한 줄에 둘 때.\n- 글 서식처럼 아이콘 단추가 이어지는 편집 도구는 `Toolbar`다.\n\n## 마크업\n\n```html\n<div class=\"ui-section__header\">\n  <h3 class=\"ui-section__title\">열린 할 일 <span class=\"ui-section__count\">83</span></h3>\n</div>\n<div class=\"ui-filter-bar\" role=\"group\" aria-label=\"할 일 도구\">\n  <div class=\"ui-input-wrap ui-filter-bar__search\"><i class=\"ui-icon\" data-icon=\"magnifying-glass\"></i><input class=\"ui-input ui-input--sm\" type=\"search\" aria-label=\"할 일 찾기\"></div>\n  <div class=\"ui-tag-group ui-filter-bar__group\" role=\"group\" aria-label=\"상태로 거르기\">\n    <button type=\"button\" class=\"ui-tag ui-tag--filter\" aria-pressed=\"true\">전체 <span class=\"ui-tag__n\">83</span></button>\n    <button type=\"button\" class=\"ui-tag ui-tag--filter\" aria-pressed=\"false\">막힘 <span class=\"ui-tag__n\">29</span></button>\n  </div>\n  <div class=\"ui-filter-bar__actions\">\n    <button type=\"button\" class=\"ui-btn ui-btn--secondary ui-btn--sm\">내보내기</button>\n  </div>\n</div>\n```\n\n- 묶음은 셋이다: 찾기(`__search`), 거르기·정렬(`__group`, 칩끼리 4px), 동작(`__actions`). 묶음 사이는 16px다.\n- 동작 묶음은 `margin-left: auto`로 오른쪽 끝에 붙는다. 거르기 칩과 같은 줄에 있어도 맥락이 다르다는 것을 자리로 말한다.\n- 정렬처럼 이름이 필요한 묶음은 앞에 `ui-filter-bar__label`(「정렬」)을 둔다. 거르기와 정렬 사이를 더 갈라야 하면 `<hr class=\"ui-filter-bar__sep\">`(세로 1px)을 둔다.\n- 절 제목과 한 줄에 둘 때는 제목 바로 뒤에 둔다. 제목과 24px 떨어진다.\n- 모든 조작 요소는 `control-sm`(32px)이다. 한 줄에 높이가 섞이지 않는다.\n\n## 주의 띠\n\n```html\n<div class=\"ui-attention\" role=\"status\">\n  <span class=\"ui-attention__count\">분류 대기 <b>7</b></span>\n  <p class=\"ui-attention__text\">과제가 정해지지 않은 할 일이 있다. 영역 담당이 과제를 고른다.</p>\n  <button type=\"button\" class=\"ui-tag ui-tag--filter\" aria-pressed=\"false\">분류 대기만 보기</button>\n</div>\n```\n\n- 목록 위, FilterBar 아래에 둔다. 위아래 선으로 목록과 가른다. 건수가 0이면 그리지 않는다.\n- 칩을 누르면 그것만 보이고 글자가 「분류 대기만 보는 중」으로 바뀐다.\n\n## 소비자가 주는 것\n\n- 묶음 이름(`aria-label`). 칩 안의 건수는 화면 코드가 센 값이다(`ui-tag__n`).\n- 동작은 많아야 둘이다. 더 많으면 `Menu`로 접는다.\n\n## 해야 할 것\n\n- 거르기 칩은 고르지 않은 상태가 조용하다(글자 400·`text-2`). 동작 단추(글자 500·`text`)와 나란히 있어도 선택지와 동작이 갈린다.\n- 줄이 좁아지면 줄바꿈한다. 동작 묶음은 줄이 바뀌어도 오른쪽 끝에 남는다.\n\n## 하지 말 것\n\n- 동작 단추를 거르기 칩 바로 옆에 같은 간격으로 붙이지 않는다. 칩 하나처럼 읽힌다.\n- 주 단추(검정)를 이 줄에 두지 않는다. 화면의 주 동작은 화면 머리(`ui-heading-row__actions`)에 둔다.\n",
-   "previewHeight": 300,
+   "readmeSource": "목록·표 위의 도구 한 줄이다. 찾기·거르기·정렬과 동작을 성격별로 묶고, 묶음 사이를 간격으로 갈라 「무엇을 보고 있나」와 「무엇을 할 수 있나」가 섞이지 않게 한다.\n\n## 언제 쓰나\n\n- 표·목록·카드 묶음 위에서 검색, 필터 칩, 정렬, 내보내기 같은 동작을 한 줄에 둘 때.\n- 글 서식처럼 아이콘 단추가 이어지는 편집 도구는 `Toolbar`다.\n\n## 마크업\n\n```html\n<div class=\"ui-section__header\">\n  <h3 class=\"ui-section__title\">열린 할 일 <span class=\"ui-section__count\">83</span></h3>\n</div>\n<div class=\"ui-filter-bar\" role=\"group\" aria-label=\"할 일 도구\" data-ui=\"filter-bar\">\n  <div class=\"ui-input-wrap ui-filter-bar__search\"><i class=\"ui-icon\" data-icon=\"magnifying-glass\"></i><input class=\"ui-input ui-input--sm\" type=\"search\" aria-label=\"할 일 찾기\"></div>\n  <div class=\"ui-tag-group ui-filter-bar__group\" role=\"group\" aria-label=\"상태\" data-narrow=\"sheet\">\n    <button type=\"button\" class=\"ui-tag ui-tag--filter\" aria-pressed=\"true\" data-default>전체 <span class=\"ui-tag__n\">83</span></button>\n    <button type=\"button\" class=\"ui-tag ui-tag--filter\" aria-pressed=\"false\">막힘 <span class=\"ui-tag__n\">29</span></button>\n  </div>\n  <div class=\"ui-filter-bar__actions\">\n    <button type=\"button\" class=\"ui-btn ui-btn--secondary ui-btn--sm\"><i class=\"ui-icon\" data-icon=\"export\"></i><span class=\"ui-filter-bar__action-label\">내보내기</span></button>\n  </div>\n</div>\n```\n\n- 묶음은 셋이다: 찾기(`__search`), 거르기·정렬(`__group`, 칩끼리 4px), 동작(`__actions`). 묶음 사이는 16px다.\n- 동작 묶음은 `margin-left: auto`로 오른쪽 끝에 붙는다. 거르기 칩과 같은 줄에 있어도 맥락이 다르다는 것을 자리로 말한다.\n- 정렬처럼 이름이 필요한 묶음은 앞에 `ui-filter-bar__label`(「정렬」)을 둔다. 거르기와 정렬 사이를 더 갈라야 하면 `<hr class=\"ui-filter-bar__sep\">`(세로 1px)을 둔다.\n- 절 제목과 한 줄에 둘 때는 제목 바로 뒤에 둔다. 제목과 24px 떨어진다.\n- 모든 조작 요소는 `control-sm`(32px)이다. 바가 줄 안의 `ui-input`·`ui-select`·`ui-btn`·`ui-segmented`를 32px로 맞추므로 `--sm` 수식어를 빠뜨려도 높이가 섞이지 않는다. 손가락 화면(`pointer: coarse`)에서는 토큰이 `control-sm`을 36px로 올린다.\n\n## 주의 띠\n\n```html\n<div class=\"ui-attention\" role=\"status\">\n  <span class=\"ui-attention__count\">분류 대기 <b>7</b></span>\n  <p class=\"ui-attention__text\">과제가 정해지지 않은 할 일이 있다. 영역 담당이 과제를 고른다.</p>\n  <button type=\"button\" class=\"ui-tag ui-tag--filter\" aria-pressed=\"false\">분류 대기만 보기</button>\n</div>\n```\n\n- 목록 위, FilterBar 아래에 둔다. 위아래 선으로 목록과 가른다. 건수가 0이면 그리지 않는다.\n- 칩을 누르면 그것만 보이고 글자가 「분류 대기만 보는 중」으로 바뀐다.\n\n## 소비자가 주는 것\n\n- 묶음 이름(`aria-label`). 칩 안의 건수는 화면 코드가 센 값이다(`ui-tag__n`).\n- 동작은 많아야 둘이다. 더 많으면 `Menu`로 접는다.\n\n## 해야 할 것\n\n- 거르기 칩은 고르지 않은 상태가 조용하다(글자 400·`text-2`). 동작 단추(글자 500·`text`)와 나란히 있어도 선택지와 동작이 갈린다.\n- 줄이 좁아지면 줄바꿈한다. 동작 묶음은 줄이 바뀌어도 오른쪽 끝에 남는다.\n\n## 하지 말 것\n\n- 동작 단추를 거르기 칩 바로 옆에 같은 간격으로 붙이지 않는다. 칩 하나처럼 읽힌다.\n- 주 단추(검정)를 이 줄에 두지 않는다. 화면의 주 동작은 화면 머리(`ui-heading-row__actions`)에 둔다.\n\n## 좁은 폭\n\n바 자신의 폭이 600px보다 좁으면(컨테이너 쿼리 `ui-filter-bar`) 거르기 묶음을 「필터 N」 단추 뒤 BottomSheet로 접는다. 390px 휴대폰(본문 358px)에서는 첫 줄에 [검색 칸][필터 N][동작 아이콘]만 남는다. 칩 14개가 네 줄을 차지하던 목록 위 공간이 한 줄(32px)로 줄어든다.\n\n| 요소 | 600px 미만에서 |\n| --- | --- |\n| `__search` | 남은 폭을 다 쓴다(`flex: 1 1 auto`). 입력 글자는 `type-body`(16px)라 초점이 가도 휴대폰 화면이 확대되지 않는다 |\n| `__group[data-narrow=\"sheet\"]` | 숨는다. 「필터 N」 단추를 누르면 시트 본문으로 옮겨 간다 |\n| `data-narrow`가 없는 `__group` | 그대로 남아 둘째 줄부터 이어진다 |\n| `__sep` | 숨는다 |\n| `__actions` | 첫 줄 끝에 남는다. 글자를 `__action-label`에 담은 단추는 아이콘만 보이는 정사각 단추가 되고, 글자는 화면 낭독용 이름으로 남는다 |\n| `__sheet-toggle` | 평소 `display: none`. 접을 묶음이 있으면 스크립트가 검색 칸 뒤에 만든다 |\n\n「필터 N」 시트는 이렇게 움직인다(`data-ui=\"filter-bar\"`, `src/js/filter-bar.js`).\n\n1. 단추를 누르면 `data-narrow=\"sheet\"` 묶음 노드를 시트 본문으로 옮기고 `Armatura.bottomSheet.open`을 부른다. 시트는 `data-sheet`에 적은 id의 `ui-bottom-sheet`다. 없으면 스크립트가 `ui-bottom-sheet--adaptive`로 만들어 `body`에 붙인다.\n2. 시트 본문에서 묶음은 세로로 쌓이고, `__label`(없으면 묶음의 `aria-label`)이 칩 위 제목 줄이 된다.\n3. 바닥의 「초기화」(`data-filter-reset`)는 칩을 눌러서 기본값으로 되돌린다. 기본 칩은 `data-default`를 단 칩이고, 선택 상자는 처음 고른 값, 체크 칸은 처음 상태가 기본값이다.\n4. 「결과 보기」나 닫기로 시트가 닫히면 묶음을 원래 자리로 되돌린다.\n\n- N은 기본값과 다른 거르기 수다: `aria-pressed=\"true\"`이면서 `data-default`가 아닌 칩, 처음 값과 다른 `select`, 처음과 달리 체크된 체크 칸·라디오. 0이면 「필터」로만 적는다.\n- 노드를 옮기므로 묶음 안 요소에 직접 붙인 이벤트와 상태가 남는다. 바 바깥 조상에 위임한 클릭 처리는 시트 안에서 받지 못한다. 칩 처리는 묶음이나 칩에 붙인다.\n- 바가 다시 600px 이상이 되어도 열린 시트는 닫힐 때까지 묶음을 품는다. 닫히면 제자리로 돌아간다.\n- 390px 캡처에서 볼 것: 첫 줄 높이가 32px(손가락 화면 36px) 하나인가, 동작 단추가 정사각인가, 「필터 2」처럼 수가 맞는가, 시트를 닫은 뒤 칩이 원래 순서로 돌아왔는가.\n",
+   "previewHeight": 460,
    "thumb": true,
-   "usedIn": []
+   "usedIn": [
+    {
+     "site": "commerce",
+     "name": "소담 공방 주문 관리",
+     "pages": [
+      {
+       "file": "orders.html",
+       "title": "주문"
+      }
+     ]
+    }
+   ]
   },
   {
    "name": "List",
    "group": "Data",
    "summary": "제목·설명·앞 표시·뒤 동작을 한 행으로 묶는 목록이다. 알림이나 검색 결과처럼 같은 형태의 항목을 훑을 때 쓴다.",
    "readme": true,
-   "readmeSource": "제목·설명·앞 표시·뒤 동작을 한 행으로 묶는 목록이다. 알림이나 검색 결과처럼 같은 형태의 항목을 훑을 때 쓴다.\n\n## 언제 쓰나\n\n각 항목에 제목과 짧은 설명이 있고 열을 맞춰 비교할 필요가 없을 때 쓴다. 여러 열의 수치를 비교하려면 Table을 쓴다. 묶음 제목은 `ui-list__heading`으로 표시한다.\n\n## 마크업\n\n```html\n<ul class=\"ui-list ui-list--card ui-list--divided\">\n  <li><a class=\"ui-list__row\" href=\"/notice/42\">\n    <span class=\"ui-list__leading\"><i class=\"ui-icon\" data-icon=\"bell\"></i></span>\n    <span class=\"ui-list__body\">\n      <span class=\"ui-list__title\">새 댓글이 등록됐습니다</span>\n      <span class=\"ui-list__description\">발송 일정 문서 · 댓글 2개</span>\n    </span>\n    <span class=\"ui-list__meta\">3분 전</span>\n  </a></li>\n</ul>\n<div class=\"ui-list\" data-ui=\"list\" role=\"listbox\" aria-label=\"알림 분류\">\n  <div class=\"ui-list__row\" role=\"option\" aria-selected=\"true\" data-value=\"all\">전체</div>\n  <div class=\"ui-list__row\" role=\"option\" aria-selected=\"false\" data-value=\"mentions\">언급</div>\n</div>\n```\n\n`--divided`는 행 사이 선, `--card`는 바깥 테두리와 바탕이다. `__leading`에 Avatar를 넣을 수도 있다. 빈 목록은 `ui-empty ui-empty--compact`, 불러오는 중에는 `ui-skeleton`과 바깥의 `aria-busy=\"true\"`를 재사용한다.\n- 오른쪽 메타(`ui-list__meta`)는 한 덩어리다. 줄어들거나 줄을 바꾸지 않고(`flex: none`, `nowrap`, `tabular-nums`) 숫자·배지·「약 186,000원」이 통째로 보인다.\n- 목록(`ui-list`가 컨테이너) 폭이 좁으면 오른쪽 칸이 본문 아래 줄로 내려가 본문 시작선에 맞춘다. 동작(`__actions`)이 있는 행은 420px 미만, 짧은 메타(`__meta`)만 있는 행은 360px 미만에서 내려간다. 그래서 팝오버(약 380px) 안 알림 목록은 시간이 제목 첫 줄 옆에 남고, 390px 휴대폰의 본문 폭(약 358px)에서는 내려간다. 본문은 줄어들지 않는다.\n- 설명이 있는 여러 줄 행에서는 메타와 아이콘 앞 표시가 제목 첫 줄 높이에 맞는다.\n- 본문은 긴 낱말(이메일·주소)만 넘칠 때 꺾는다(`overflow-wrap: break-word`). 다 보이지 않아도 되는 제목·설명에는 한 줄 말줄임 `ui-list__title--truncate`·`ui-list__description--truncate`를 달고 `title`로 전체를 준다.\n- 행 초점 링은 행 안쪽(`outline-offset: -2px`)에 그려 이웃 행·구분선에 가려지지 않는다.\n\n## 행동\n\n일반 목록의 링크와 단추는 기본 브라우저 동작을 따른다. `data-ui=\"list\"`와 `role=\"listbox\"`를 함께 쓰면 단일 선택을 연결한다. 위아래·Home·End는 포커스만 옮기고 Enter·Space·클릭은 선택한다. Tab으로는 현재 항목 하나만 방문한다. `data-value`는 소비자가 정한 값이다.\n\n`Armatura.list.select(rootOrId, value)`로 선택한다. `ui-list:select` 이벤트의 `detail`에는 `value`와 `option`이 있다. 처음부터 선택된 항목 또는 첫 항목이 Tab 진입점이다.\n\n## 움직임\n\n목록 자체에는 움직임이 없다. 로딩 자리의 맥박과 내용 전환은 기존 Skeleton의 규칙을 따른다. 포커스와 선택 바탕은 즉시 바뀐다.\n\n## 소비자가 주는 것\n\n제목·설명·시간·아이콘과 실제 링크 주소, 단추 동작을 준다. 선택 목록에는 보이는 제목과 연결한 `aria-labelledby` 또는 `aria-label`을 준다. 항목의 수와 로딩 상태도 소비자가 관리한다.\n\n## 해야 할 것\n\n선택된 행에는 `aria-selected=\"true\"`를 쓴다. 행 안에 별도 동작이 있으면 일반 목록의 `div.ui-list__row` 안에 링크와 단추를 형제로 배치한다. 읽음 처리 결과처럼 바뀐 내용은 상태 영역으로 알린다.\n\n## 하지 말 것\n\n링크나 단추 안에 다른 단추를 넣지 않는다. `role=\"option\"` 안에 조작 요소를 넣지 않는다. 일반 알림 목록에 선택 목적 없이 listbox 역할을 붙이지 않는다. 보조 설명이 길 때 한 줄 말줄임으로 정보를 숨기지 않는다.\n",
-   "previewHeight": 900,
+   "readmeSource": "제목·설명·앞 표시·뒤 동작을 한 행으로 묶는 목록이다. 알림이나 검색 결과처럼 같은 형태의 항목을 훑을 때 쓴다.\n\n## 언제 쓰나\n\n각 항목에 제목과 짧은 설명이 있고 열을 맞춰 비교할 필요가 없을 때 쓴다. 여러 열의 수치를 비교하려면 Table을 쓴다. 묶음 제목은 `ui-list__heading`으로 표시한다.\n\n## 마크업\n\n```html\n<ul class=\"ui-list ui-list--card ui-list--divided\">\n  <li><a class=\"ui-list__row\" href=\"/notice/42\">\n    <span class=\"ui-list__leading\"><i class=\"ui-icon\" data-icon=\"bell\"></i></span>\n    <span class=\"ui-list__body\">\n      <span class=\"ui-list__title\">새 댓글이 등록됐습니다</span>\n      <span class=\"ui-list__description\">발송 일정 문서 · 댓글 2개</span>\n    </span>\n    <span class=\"ui-list__meta\">3분 전</span>\n  </a></li>\n</ul>\n<div class=\"ui-list\" data-ui=\"list\" role=\"listbox\" aria-label=\"알림 분류\">\n  <div class=\"ui-list__row\" role=\"option\" aria-selected=\"true\" data-value=\"all\">전체</div>\n  <div class=\"ui-list__row\" role=\"option\" aria-selected=\"false\" data-value=\"mentions\">언급</div>\n</div>\n```\n\n`--divided`는 행 사이 선, `--card`는 바깥 테두리와 바탕이다. `__leading`에 Avatar를 넣을 수도 있다. 빈 목록은 `ui-empty ui-empty--compact`, 불러오는 중에는 `ui-skeleton`과 바깥의 `aria-busy=\"true\"`를 재사용한다.\n- 오른쪽 메타(`ui-list__meta`)는 한 덩어리다. 줄어들거나 줄을 바꾸지 않고(`flex: none`, `nowrap`, `tabular-nums`) 숫자·배지·「약 186,000원」이 통째로 보인다.\n- 목록(`ui-list`가 컨테이너) 폭이 좁으면(아래 「좁은 폭」) 오른쪽 칸이 본문 아래 줄로 내려가 본문 시작선에 맞춘다. 동작(`__actions`)이 있는 행은 420px 미만, 짧은 메타(`__meta`)만 있는 행은 360px 미만에서 내려간다. 그래서 팝오버(약 380px) 안 알림 목록은 시간이 제목 첫 줄 옆에 남고, 390px 휴대폰의 본문 폭(약 358px)에서는 내려간다. 본문은 줄어들지 않는다.\n- 설명이 있는 여러 줄 행에서는 메타와 아이콘 앞 표시가 제목 첫 줄 높이에 맞는다.\n- 본문은 긴 낱말(이메일·주소)만 넘칠 때 꺾는다(`overflow-wrap: break-word`). 다 보이지 않아도 되는 제목·설명에는 한 줄 말줄임 `ui-list__title--truncate`·`ui-list__description--truncate`를 달고 `title`로 전체를 준다.\n- 행 초점 링은 행 안쪽(`outline-offset: -2px`)에 그려 이웃 행·구분선에 가려지지 않는다.\n\n## 행동\n\n일반 목록의 링크와 단추는 기본 브라우저 동작을 따른다. `data-ui=\"list\"`와 `role=\"listbox\"`를 함께 쓰면 단일 선택을 연결한다. 위아래·Home·End는 포커스만 옮기고 Enter·Space·클릭은 선택한다. Tab으로는 현재 항목 하나만 방문한다. `data-value`는 소비자가 정한 값이다.\n\n`Armatura.list.select(rootOrId, value)`로 선택한다. `ui-list:select` 이벤트의 `detail`에는 `value`와 `option`이 있다. 처음부터 선택된 항목 또는 첫 항목이 Tab 진입점이다.\n\n## 움직임\n\n목록 자체에는 움직임이 없다. 로딩 자리의 맥박과 내용 전환은 기존 Skeleton의 규칙을 따른다. 포커스와 선택 바탕은 즉시 바뀐다.\n\n## 소비자가 주는 것\n\n제목·설명·시간·아이콘과 실제 링크 주소, 단추 동작을 준다. 선택 목록에는 보이는 제목과 연결한 `aria-labelledby` 또는 `aria-label`을 준다. 항목의 수와 로딩 상태도 소비자가 관리한다.\n\n## 해야 할 것\n\n선택된 행에는 `aria-selected=\"true\"`를 쓴다. 행 안에 별도 동작이 있으면 일반 목록의 `div.ui-list__row` 안에 링크와 단추를 형제로 배치한다. 읽음 처리 결과처럼 바뀐 내용은 상태 영역으로 알린다.\n\n## 하지 말 것\n\n링크나 단추 안에 다른 단추를 넣지 않는다. `role=\"option\"` 안에 조작 요소를 넣지 않는다. 일반 알림 목록에 선택 목적 없이 listbox 역할을 붙이지 않는다. 보조 설명이 길 때 한 줄 말줄임으로 정보를 숨기지 않는다.\n\n## 좁은 폭\n\n목록(`ui-list`)이 컨테이너다. 행 폭이 좁아지면 오른쪽 칸을 본문 아래 줄로 내린다. 390px 휴대폰의 목록 폭(약 358px)에서는 두 조건이 모두 걸린다.\n\n| 오른쪽 칸 | 내려가는 목록 폭 | 390px에서 |\n| --- | --- | --- |\n| 동작(`__actions`)이 있는 행 | 420px 미만 | 시간·동작이 본문 아래 줄에 본문 시작선을 맞춰 놓인다 |\n| 짧은 메타(`__meta`)만 있는 행 | 360px 미만 | 시간이 본문 아래 줄로 내려간다 |\n\n- 화면 폭 480px 이하에서는 행 좌우 여백이 16에서 12로, 칸 사이가 12에서 8로 준다.\n- 눌리는 행(`a`·`button`·`role=\"option\"`)은 포인터를 올리면(`hover: hover` 화면만) `surface-hover`, 누르는 동안 `surface-pressed`다.\n- 390px 캡처에서 볼 것: 본문이 한 글자씩 꺾이지 않는가, 내려간 시간·동작이 본문 시작선에 맞는가.\n",
+   "previewHeight": 1240,
    "thumb": true,
    "usedIn": [
     {
@@ -8695,8 +8940,8 @@ window.SystemData = {
    "group": "Data",
    "summary": "표처럼 열이 맞는 목록이다. 행마다 앞 표식·제목·분류·끝 칸이 같은 열 폭을 나눠 써서, 제목이 두 줄이 돼도 옆 칸이 위아래로 맞는다.",
    "readme": true,
-   "readmeSource": "표처럼 열이 맞는 목록이다. 행마다 앞 표식·제목·분류·끝 칸이 같은 열 폭을 나눠 써서, 제목이 두 줄이 돼도 옆 칸이 위아래로 맞는다.\n\n## 언제 쓰나\n\n- 할 일·요청·변경처럼 「제목이 주인공이고 옆에 짧은 값 몇 개」가 붙는 목록. 상태 표식(열림·끝남)이 앞에 서고, 끝 칸이 진행 정보를 말한다.\n- 열 머리·정렬·선택이 필요한 데이터 표는 `Table`·`DataTable`이다. 칸 폭이 행마다 달라도 되는 목록은 `List`다.\n\n## 마크업\n\n```html\n<div class=\"ui-row-list\" data-ui=\"row-list\" style=\"--_cols: 28px minmax(0, 1fr) max-content max-content max-content\">\n  <p class=\"ui-row-list__head\">할 일 11개 · 완료 9</p>\n  <ul class=\"ui-row-list__rows\">\n    <li class=\"ui-row-list__row\" role=\"button\" tabindex=\"0\" data-key=\"t-12\">\n      <span class=\"ui-row-list__mark\" aria-label=\"열림\"></span>\n      <span class=\"ui-row-list__title\">큐 조회 응답에 스냅샷 결합</span>\n      <span class=\"ui-row-list__cell\"><span class=\"ui-row-list__kind\" style=\"--_c: var(--data-2)\">API</span></span>\n      <span class=\"ui-row-list__cell ui-row-list__cell--end ui-row-list__cell--accent\">P0</span>\n      <span class=\"ui-row-list__cell ui-row-list__more\"></span>\n    </li>\n    <li class=\"ui-row-list__row\" role=\"button\" tabindex=\"0\" data-key=\"t-7\" data-state=\"done\">\n      <span class=\"ui-row-list__mark\" aria-label=\"완료\"></span>\n      <span class=\"ui-row-list__title\">판정·위반 없음 아지트 Command 호출</span>\n      <span class=\"ui-row-list__cell\"><span class=\"ui-row-list__kind\" style=\"--_c: var(--data-2)\">API</span></span>\n      <span class=\"ui-row-list__cell ui-row-list__cell--end\">10-13 · <a class=\"ui-link\" href=\"…\" target=\"_blank\" rel=\"noopener\">#234<span aria-hidden=\"true\">↗</span></a></span>\n      <span class=\"ui-row-list__cell ui-row-list__more\" title=\"PR #233 #230\">+2</span>\n    </li>\n  </ul>\n</div>\n```\n\n- 열은 `--_cols`로 준다(기본 `28px minmax(0, 1fr) max-content`). 행은 그 열을 subgrid로 나눠 쓴다. 행 안 칸의 개수와 순서가 열과 같아야 한다.\n- 앞 표식(`__mark`): 없음 = 열림(빈 원), `data-state=\"done\"` = 끝남(채움 원 + 체크, 제목이 한 단계 옅어진다), `data-state=\"blocked\"` = 막힘(빨간 테두리 원). 표식에 `aria-label`로 낱말을 준다.\n- 제목(`__title`)은 두 줄까지 보이고 넘치면 자른다. 전체 글자는 행의 `title`에 둔다. 아랫줄 설명은 `<small>`이다.\n- 분류(`__kind`)는 색 점과 낱말이다. 상태가 아니므로 상태 색이 아니라 차트 색(`--_c: var(--data-1)` …)을 쓰고, 한 제품 안에서 분류마다 색을 고정한다.\n- 끝 칸(`__cell--end`)은 오른쪽 정렬·모노다. 상태에 따라 한 칸이 다른 값을 맡는다: 열린 일은 우선순위(`--accent` P0, `--strong` P1), 끝난 일은 완료일과 PR. 둘 이상이면 첫 개만 끝 칸에 두고, 나머지 수 `+n`은 **끝 칸 뒤의 따로 된 열**(`__cell __more`)에 둔다. 끝 칸 안에 붙이면 그 줄만 날짜·번호가 왼쪽으로 밀려 열이 어긋난다. `+n`이 없는 줄도 빈 칸으로 자리를 지킨다.\n- 머리(`__head`)는 표지 한 줄이다(건수는 데이터에서 센다).\n\n## 행동\n\n- `data-ui=\"row-list\"`: `role=\"button\"` 행을 누르거나 Enter·Space를 누르면 `ui-row-list:open`(`detail.key`·`detail.row`)이 난다. 상세 칸(`Armatura.appShell.openDetail`)을 열 때 쓴다.\n- 행 안의 링크·단추는 행보다 먼저 받는다. PR 번호를 눌러도 행이 열리지 않는다.\n- 다른 화면으로 가는 행은 `a.ui-row-list__row`로 쓴다. 그때는 행 안에 링크를 두지 않는다.\n- 고른 행은 `aria-selected=\"true\"`(`accent-soft` 바탕)다.\n\n## 소비자가 주는 것\n\n- 행 데이터와 열 구성. **값이 있는 열만 만든다** — 모든 행에서 비는 열은 `--_cols`에서 빼고 칸도 그리지 않는다(`patterns.md` 「목록은 줄이고 상세는 고정한다」).\n- 480px 이하에서 접을 칸에는 `data-collapse`를 단다.\n\n## 하지 말 것\n\n- 행마다 칸 수를 다르게 두지 않는다. 열이 어긋난다. 값이 없는 칸은 빈 `<span>`으로 자리를 지킨다.\n- 우선순위·완료일·PR을 따로 열로 늘리지 않는다. 끝 칸 하나가 상태에 맞는 값을 맡는다.\n- 분류에 상태 색(초록·빨강)을 쓰지 않는다.\n",
-   "previewHeight": 640,
+   "readmeSource": "표처럼 열이 맞는 목록이다. 행마다 앞 표식·제목·분류·끝 칸이 같은 열 폭을 나눠 써서, 제목이 두 줄이 돼도 옆 칸이 위아래로 맞는다.\n\n## 언제 쓰나\n\n- 할 일·요청·변경처럼 「제목이 주인공이고 옆에 짧은 값 몇 개」가 붙는 목록. 상태 표식(열림·끝남)이 앞에 서고, 끝 칸이 진행 정보를 말한다.\n- 열 머리·정렬·선택이 필요한 데이터 표는 `Table`·`DataTable`이다. 칸 폭이 행마다 달라도 되는 목록은 `List`다.\n\n## 마크업\n\n```html\n<div class=\"ui-row-list\" data-ui=\"row-list\" style=\"--_cols: 28px minmax(0, 1fr) max-content max-content max-content\">\n  <p class=\"ui-row-list__head\">할 일 11개 · 완료 9</p>\n  <ul class=\"ui-row-list__rows\">\n    <li class=\"ui-row-list__row\" role=\"button\" tabindex=\"0\" data-key=\"t-12\">\n      <span class=\"ui-row-list__mark\" aria-label=\"열림\"></span>\n      <span class=\"ui-row-list__title\">큐 조회 응답에 스냅샷 결합</span>\n      <span class=\"ui-row-list__cell\"><span class=\"ui-row-list__kind\" style=\"--_c: var(--data-2)\">API</span></span>\n      <span class=\"ui-row-list__cell ui-row-list__cell--end ui-row-list__cell--accent\">P0</span>\n      <span class=\"ui-row-list__cell ui-row-list__more\"></span>\n    </li>\n    <li class=\"ui-row-list__row\" role=\"button\" tabindex=\"0\" data-key=\"t-7\" data-state=\"done\">\n      <span class=\"ui-row-list__mark\" aria-label=\"완료\"></span>\n      <span class=\"ui-row-list__title\">판정·위반 없음 아지트 Command 호출</span>\n      <span class=\"ui-row-list__cell\"><span class=\"ui-row-list__kind\" style=\"--_c: var(--data-2)\">API</span></span>\n      <span class=\"ui-row-list__cell ui-row-list__cell--end\">10-13 · <a class=\"ui-link\" href=\"…\" target=\"_blank\" rel=\"noopener\">#234<span aria-hidden=\"true\">↗</span></a></span>\n      <span class=\"ui-row-list__cell ui-row-list__more\" title=\"PR #233 #230\">+2</span>\n    </li>\n  </ul>\n</div>\n```\n\n- 열은 `--_cols`로 준다(기본 `28px minmax(0, 1fr) max-content`). 행은 그 열을 subgrid로 나눠 쓴다. 행 안 칸의 개수와 순서가 열과 같아야 한다.\n- 앞 표식(`__mark`): 없음 = 열림(빈 원), `data-state=\"done\"` = 끝남(채움 원 + 체크, 제목이 한 단계 옅어진다), `data-state=\"blocked\"` = 막힘(빨간 테두리 원). 표식에 `aria-label`로 낱말을 준다.\n- 제목(`__title`)은 두 줄까지 보이고 넘치면 자른다. 전체 글자는 행의 `title`에 둔다. 아랫줄 설명은 `<small>`이다.\n- 분류(`__kind`)는 색 점과 낱말이다. 상태가 아니므로 상태 색이 아니라 차트 색(`--_c: var(--data-1)` …)을 쓰고, 한 제품 안에서 분류마다 색을 고정한다.\n- 끝 칸(`__cell--end`)은 오른쪽 정렬이고 본문 글꼴에 `tabular-nums`다(날짜·번호의 자릿수 폭이 같다). 상태에 따라 한 칸이 다른 값을 맡는다: 열린 일은 우선순위(`--accent` P0, `--strong` P1), 끝난 일은 완료일과 PR. 둘 이상이면 첫 개만 끝 칸에 두고, 나머지 수 `+n`은 **끝 칸 뒤의 따로 된 열**(`__cell __more`)에 둔다. 끝 칸 안에 붙이면 그 줄만 날짜·번호가 왼쪽으로 밀려 열이 어긋난다. `+n`이 없는 줄도 빈 칸으로 자리를 지킨다.\n- 머리(`__head`)는 표지 한 줄이다(건수는 데이터에서 센다).\n\n## 행동\n\n- `data-ui=\"row-list\"`: `role=\"button\"` 행을 누르거나 Enter·Space를 누르면 `ui-row-list:open`(`detail.key`·`detail.row`)이 난다. 상세 칸(`Armatura.appShell.openDetail`)을 열 때 쓴다.\n- 행 안의 링크·단추는 행보다 먼저 받는다. PR 번호를 눌러도 행이 열리지 않는다.\n- 다른 화면으로 가는 행은 `a.ui-row-list__row`로 쓴다. 그때는 행 안에 링크를 두지 않는다.\n- 고른 행은 `aria-selected=\"true\"`(`accent-soft` 바탕)다.\n- 눌리는 행(`role=\"button\"`·`a`)은 포인터를 올리면(`hover: hover` 화면만) `surface-hover`, 누르는 동안 `surface-pressed`다. 손가락 화면에서는 손을 뗀 뒤 hover 바탕이 남지 않는다.\n\n## 소비자가 주는 것\n\n- 행 데이터와 열 구성. **값이 있는 열만 만든다** — 모든 행에서 비는 열은 `--_cols`에서 빼고 칸도 그리지 않는다(`patterns.md` 「목록은 줄이고 상세는 고정한다」).\n- 480px 이하에서 접을 칸에는 `data-collapse`를 단다.\n\n## 하지 말 것\n\n- 행마다 칸 수를 다르게 두지 않는다. 열이 어긋난다. 값이 없는 칸은 빈 `<span>`으로 자리를 지킨다.\n- 우선순위·완료일·PR을 따로 열로 늘리지 않는다. 끝 칸 하나가 상태에 맞는 값을 맡는다.\n- 분류에 상태 색(초록·빨강)을 쓰지 않는다.\n\n## 좁은 폭\n\nRowList는 줄을 쌓지 않는다. 열이 표식·제목·끝 칸 셋 안팎이라 390px 휴대폰(목록 폭 358px)에서도 한 줄에 든다.\n\n- 화면 폭 480px 이하(`@media`)에서 열 사이가 16에서 10으로 줄고 `[data-collapse]` 칸이 숨는다. 목록 폭이 아니라 화면 폭이 기준이라, 넓은 화면의 좁은 칸 안에서는 접히지 않는다.\n- 제목은 두 줄까지 꺾이고, 넘치면 자르고 `title`로 전체를 준다. 끝 칸은 줄을 바꾸지 않는다.\n- 390px 캡처에서 볼 것: 끝 칸 날짜·번호가 위아래로 맞는가, 제목이 두 줄을 넘지 않는가, 접은 칸 자리가 비어 열이 어긋나지 않는가.\n",
+   "previewHeight": 1240,
    "thumb": true,
    "usedIn": []
   },
@@ -8705,7 +8950,7 @@ window.SystemData = {
    "group": "Data",
    "summary": "요약 타일. 대시보드의 큰 숫자 하나와 라벨·단위·변화량·작은 추이선을 한 칸에 묶는다.",
    "readme": true,
-   "readmeSource": "요약 타일. 대시보드의 큰 숫자 하나와 라벨·단위·변화량·작은 추이선을 한 칸에 묶는다.\n\n## 언제 쓰나\n\n- 방문자 수·결제 금액처럼 한눈에 읽는 핵심 수치를 보일 때 쓴다.\n- 수치가 많으면 `ui-stat-group`으로 묶는다. 자세한 비교는 `Table`이나 차트가 맡는다.\n- 같은 화면 아래 절들의 건수를 보이고 그 절로 가는 타일은 `SectionSummary`다. `Stat`은 집계 숫자다.\n\n## 마크업\n\n```html\n<div class=\"ui-stat-group\">\n  <div class=\"ui-stat\">\n    <div class=\"ui-stat__label\">방문자</div>\n    <div class=\"ui-stat__value\">\n      <span class=\"ui-stat__number\" data-ui=\"stat\" id=\"visitors\">1,284</span>\n      <span class=\"ui-stat__unit\">명</span>\n    </div>\n    <div class=\"ui-stat__delta ui-stat__delta--success\">\n      <i class=\"ui-icon\" data-icon=\"arrow-up\"></i><span>12.4%</span><span class=\"ui-stat__vs\">지난주보다</span>\n    </div>\n    <div class=\"ui-stat__spark\" data-ui=\"chart\">\n      <script type=\"application/json\" data-chart-spec>{\"type\":\"sparkline\",\"title\":\"방문자 추이\",\"x\":{\"key\":\"w\",\"type\":\"category\"},\"series\":[{\"key\":\"v\",\"label\":\"방문자\"}],\"data\":[{\"w\":\"1주 전\",\"v\":98},{\"w\":\"2주 전\",\"v\":104},{\"w\":\"이번 주\",\"v\":128}]}</script>\n    </div>\n  </div>\n</div>\n```\n\n- 라벨은 `overline`(`font-mono`), 숫자는 `display` 스타일에 `tabular-nums`다.\n- 변화량은 화살표 아이콘과 글자가 같이 간다. 좋은 쪽은 `ui-stat__delta--success`, 나쁜 쪽은 `--danger`. 위·아래 방향은 아이콘으로 정한다.\n- 스파크라인은 선택이다. `Chart`의 `sparkline`이 그린다(축 없이 선 하나, 마지막 점, 올리면 값). 선은 `data-1`이고 spec은 `Chart`의 문서를 따른다. 옛 `svg.ui-stat__spark` 직접 그리기도 그대로 동작한다.\n- `ui-stat-group`은 타일을 자동 열 격자로 놓는다.\n- 480px 이하에서 `ui-stat-group`은 한 줄에 둘씩 놓이고, 큰 숫자는 28px, 안쪽 여백은 16px다.\n\n## 행동\n\n- `data-ui=\"stat\"`은 숫자 요소에 단다. 처음 글자를 자릿수별 칸으로 쪼갠다(움직임 없이).\n- `Armatura.stat.set(el, value)`는 숫자를 천 단위 쉼표로 다시 그리고 튀어 오르게 한다. `data-decimals`로 소수 자릿수를 준다.\n\n## 움직임\n\n- transitions.dev의 Number pop-in이다. 자릿수마다 `distance-base` 아래·`blur-small`에서 올라오고, `duration-very-slow`, `cubic-bezier(0.34, 1.45, 0.64, 1)`(토큰에 없어 CSS의 `--_ease`로 둔다), 자릿수 간 70ms다.\n- 화면 낭독기에는 숫자 전체가 한 번에 읽힌다.\n\n## 눌리는 타일\n\n- 요약 숫자는 그 조건의 목록으로 가는 입구다. 다른 화면으로 가면 `a.ui-stat.ui-stat--interactive`, 같은 화면의 목록을 거르면 `button.ui-stat.ui-stat--interactive[aria-pressed]`다.\n- hover는 테두리(`border-strong`), 눌린 거르기 타일은 `accent` 2px 테두리다. 바탕은 바뀌지 않는다.\n- 거르기 타일과 필터 칩이 같은 조건을 가리키면 둘의 눌림을 함께 맞춘다.\n\n## 소비자가 주는 것\n\n- 값·단위·변화량과 그 방향·좋고 나쁨. 숫자는 화면 코드가 데이터에서 센다.\n\n## 해야 할 것\n\n- 변화량에는 비교 기준(「지난주보다」)을 적는다.\n- 데이터가 바뀔 때만 `set`을 부른다.\n\n## 하지 말 것\n\n- ▲▼ 글자로 방향을 쓰지 않는다. 화살표 아이콘을 쓴다.\n- 처음 그릴 때마다 숫자를 튀게 하지 않는다. 움직임은 바뀐 순간만이다.\n\n## 좁은 폭과 넘침\n\n- 카드가 자기 폭을 잰다(`container-type: inline-size`). 큰 숫자는 카드 폭에 맞춰 20~36px(`clamp(20px, 13cqi, 36px)`)로 줄고, 자릿수 중간에서 꺾이지 않는다. 자리가 모자라면 단위만 다음 줄로 내려간다. 그래서 카드는 격자 칸이나 블록 폭을 받는 자리에 둔다.\n- 휴대폰(480px 이하)에서는 두 열이고, 마지막 카드가 홀로 남으면 두 칸을 다 쓴다. 이때도 숫자 크기는 옆 카드와 같다(넓어진 폭만큼 커지지 않는다).\n- 보조 문구(`ui-stat__vs`)는 혼자 쓰이면 라벨·숫자와 같은 시작선이고, 변화량 뒤에 붙을 때만 4px 띄운다.\n",
+   "readmeSource": "요약 타일. 대시보드의 큰 숫자 하나와 라벨·단위·변화량·작은 추이선을 한 칸에 묶는다.\n\n## 언제 쓰나\n\n- 방문자 수·결제 금액처럼 한눈에 읽는 핵심 수치를 보일 때 쓴다.\n- 수치가 많으면 `ui-stat-group`으로 묶는다. 자세한 비교는 `Table`이나 차트가 맡는다.\n- 같은 화면 아래 절들의 건수를 보이고 그 절로 가는 타일은 `SectionSummary`다. `Stat`은 집계 숫자다.\n\n## 마크업\n\n```html\n<div class=\"ui-stat-group\">\n  <div class=\"ui-stat\">\n    <div class=\"ui-stat__label\">방문자</div>\n    <div class=\"ui-stat__value\">\n      <span class=\"ui-stat__number\" data-ui=\"stat\" id=\"visitors\">1,284</span>\n      <span class=\"ui-stat__unit\">명</span>\n    </div>\n    <div class=\"ui-stat__delta ui-stat__delta--success\">\n      <i class=\"ui-icon\" data-icon=\"arrow-up\"></i><span>12.4%</span><span class=\"ui-stat__vs\">지난주보다</span>\n    </div>\n    <div class=\"ui-stat__spark\" data-ui=\"chart\">\n      <script type=\"application/json\" data-chart-spec>{\"type\":\"sparkline\",\"title\":\"방문자 추이\",\"x\":{\"key\":\"w\",\"type\":\"category\"},\"series\":[{\"key\":\"v\",\"label\":\"방문자\"}],\"data\":[{\"w\":\"1주 전\",\"v\":98},{\"w\":\"2주 전\",\"v\":104},{\"w\":\"이번 주\",\"v\":128}]}</script>\n    </div>\n  </div>\n</div>\n```\n\n- 라벨은 `overline`(`font-mono`), 숫자는 `display` 스타일에 `tabular-nums`다.\n- 변화량은 화살표 아이콘과 글자가 같이 간다. 좋은 쪽은 `ui-stat__delta--success`, 나쁜 쪽은 `--danger`. 위·아래 방향은 아이콘으로 정한다.\n- 스파크라인은 선택이다. `Chart`의 `sparkline`이 그린다(축 없이 선 하나, 마지막 점, 올리면 값). 선은 `data-1`이고 spec은 `Chart`의 문서를 따른다. 옛 `svg.ui-stat__spark` 직접 그리기도 그대로 동작한다.\n- `ui-stat-group`은 타일을 자동 열 격자로 놓는다.\n- 단위는 숫자에 붙여 쓴다(「24,000원」). 마크업에 공백 문자를 넣지 않고, 숫자와 단위 사이는 CSS가 2px만 띄운다.\n- 한 면 묶음 `ui-stat-group--joined`: 따로 선 카드 대신 테두리 하나 안에 칸을 1px 선으로 나눈다. 칸 사이에만 선이 생기고, 넓은 화면에서 마지막 줄이 덜 차도 빈 칸은 흰 면이다. 대시보드 첫 줄처럼 숫자가 한 덩어리로 읽혀야 할 때 쓴다.\n- 묶음 정밀도 `data-format`: 묶음에 `data-format=\"compact\"`를 달면 그 묶음의 숫자가 모두 줄인 꼴(`301.2만`, 영어 화면은 `3M`)이 된다. 처음 마크업에 쓴 「3,012,345」도 줄여 그리고, 정확한 값은 `title`에 남긴다. 기본은 `exact`(천 단위 쉼표)다. 한 묶음 안에서 「301.2만」과 「42,118」이 섞이지 않게 묶음 단위로 정한다.\n\n```html\n<div class=\"ui-stat-group ui-stat-group--joined\" data-format=\"compact\">…</div>\n```\n- 480px 이하에서 `ui-stat-group`은 한 줄에 둘씩 놓이고, 큰 숫자는 28px, 안쪽 여백은 16px다.\n\n## 행동\n\n- `data-ui=\"stat\"`은 숫자 요소에 단다. 처음 글자를 자릿수별 칸으로 쪼갠다(움직임 없이).\n- `Armatura.stat.set(el, value)`는 숫자를 묶음의 `data-format` 꼴로 다시 그리고 튀어 오르게 한다. `data-decimals`는 `exact`의 소수 자릿수, `compact`의 줄임 소수 자릿수(기본 1)다.\n\n## 움직임\n\n- transitions.dev의 Number pop-in이다. 자릿수마다 `distance-base` 아래·`blur-small`에서 올라오고, `duration-very-slow`, `cubic-bezier(0.34, 1.45, 0.64, 1)`(토큰에 없어 CSS의 `--_ease`로 둔다), 자릿수 간 70ms다.\n- 화면 낭독기에는 숫자 전체가 한 번에 읽힌다.\n\n## 눌리는 타일\n\n- 요약 숫자는 그 조건의 목록으로 가는 입구다. 다른 화면으로 가면 `a.ui-stat.ui-stat--interactive`, 같은 화면의 목록을 거르면 `button.ui-stat.ui-stat--interactive[aria-pressed]`다.\n- hover는 테두리(`border-strong`), 눌린 거르기 타일은 `accent` 2px 테두리다. 바탕은 바뀌지 않는다. 한 면 묶음 안에서는 테두리가 없으므로 hover에 바탕이 `surface-hover`가 된다.\n- hover는 마우스가 있는 기기에서만 걸린다(`(hover: hover)`). 누르는 순간 타일이 99%로 살짝 준다.\n- 거르기 타일과 필터 칩이 같은 조건을 가리키면 둘의 눌림을 함께 맞춘다.\n\n## 소비자가 주는 것\n\n- 값·단위·변화량과 그 방향·좋고 나쁨. 숫자는 화면 코드가 데이터에서 센다.\n\n## 해야 할 것\n\n- 변화량에는 비교 기준(「지난주보다」)을 적는다.\n- 데이터가 바뀔 때만 `set`을 부른다.\n\n## 하지 말 것\n\n- ▲▼ 글자로 방향을 쓰지 않는다. 화살표 아이콘을 쓴다.\n- 처음 그릴 때마다 숫자를 튀게 하지 않는다. 움직임은 바뀐 순간만이다.\n\n## 좁은 폭과 넘침\n\n- 카드가 자기 폭을 잰다(`container-type: inline-size`). 큰 숫자는 카드 폭에 맞춰 20~36px(`clamp(20px, 13cqi, 36px)`)로 줄고, 자릿수 중간에서 꺾이지 않는다. 자리가 모자라면 단위만 다음 줄로 내려간다. 그래서 카드는 격자 칸이나 블록 폭을 받는 자리에 둔다.\n- 휴대폰(480px 이하)에서는 두 열이고, 마지막 카드가 홀로 남으면 두 칸을 다 쓴다. 이때도 숫자 크기는 옆 카드와 같다(넓어진 폭만큼 커지지 않는다).\n- 한 면 묶음(`--joined`)도 390px에서 두 열이다. 1px 선은 칸 사이에만 생기고, 홀수 마지막 칸은 두 칸을 다 쓴다. 비교 문구(「지난주보다」)는 칸이 좁으면 줄을 바꾼다.\n- 보조 문구(`ui-stat__vs`)는 혼자 쓰이면 라벨·숫자와 같은 시작선이고, 변화량 뒤에 붙을 때만 4px 띄운다.\n",
    "previewHeight": 400,
    "thumb": true,
    "usedIn": [
@@ -9065,7 +9310,7 @@ window.SystemData = {
    "group": "Content",
    "summary": "화면과 절의 제목. 모양 단계(`display`·1·2·3)와 제목 옆 배지·동작 줄, 위 설명(eyebrow)이 있다.",
    "readme": true,
-   "readmeSource": "화면과 절의 제목. 모양 단계(`display`·1·2·3)와 제목 옆 배지·동작 줄, 위 설명(eyebrow)이 있다.\n\n## 언제 쓰나\n\n- 화면 제목, 절 제목, 카드 제목처럼 아래 내용의 이름이 될 때 쓴다.\n- 절 머리에 건수·동작이 붙는 구조는 `Section`이 이미 갖고 있다. 이 컴포넌트는 글자 모양과 제목 줄만 맡는다.\n- 큰 숫자는 제목이 아니다. 요약 수치는 `Stat`을 쓴다. `ui-heading--display`는 제목 자리에 큰 글자가 필요한 첫 화면용이다.\n\n## 마크업\n\n```html\n<div class=\"ui-heading-group\">\n  <p class=\"ui-heading__eyebrow\">이번 주</p>\n  <div class=\"ui-heading-row\">\n    <h2 class=\"ui-heading ui-heading--1\">주문 현황</h2>\n    <span class=\"ui-badge ui-badge--success\"><span class=\"ui-badge__dot\"></span>정상</span>\n    <div class=\"ui-heading-row__actions\">\n      <button type=\"button\" class=\"ui-btn ui-btn--primary ui-btn--sm\">새 주문</button>\n    </div>\n  </div>\n  <p class=\"ui-heading__desc\">지난 7일 동안 들어온 주문을 상태별로 모았습니다.</p>\n</div>\n```\n\n- 모양: `ui-heading--display`(36px) · `--1`(26px, 500px 이하 22px) · `--2`(20px) · `--3`(16px). 클래스만 쓰면 `--2`다.\n- **태그 단계와 모양 단계는 따로 고른다.** 문서 구조는 `h1`~`h6`로, 보이는 크기는 `--1`~`--3`로 정한다. 절 제목이 `h2`여도 화면에서 작게 보여야 하면 `<h2 class=\"ui-heading ui-heading--3\">`이다. 단계를 건너뛰지 않는다.\n- `ui-heading__eyebrow`는 `overline` 스타일의 위 설명이다. `ui-heading__desc`는 아래 설명이다.\n- `ui-heading-row`는 제목·배지·동작을 한 줄에 놓고, 좁으면 줄을 바꾼다. 동작은 `ui-heading-row__actions`로 묶어 오른쪽 끝으로 민다. 줄의 폭이 520px 이하이면 동작이 다음 줄 왼쪽에서 시작한다(컨테이너 쿼리라 화면 폭이 아니라 줄의 폭을 본다).\n- 4단 `ui-heading--4`(14px)가 있다. 절(`Section`)·서랍 몸 안의 `ui-heading--3`도 같은 14px로 내려가 절 제목(15px)과 서랍 제목(16px)의 위계를 뒤집지 않는다.\n\n## 움직임\n\n없다. 제목은 움직이지 않는다.\n\n## 소비자가 주는 것\n\n- 제목 글자와 알맞은 태그(`h1`~`h6`). 화면에 `h1`은 하나다.\n- 배지 글자, 동작 단추.\n\n## 해야 할 것\n\n- 제목은 무엇의 이름인지 한눈에 읽히게 쓴다.\n- 한 화면에 모양 단계를 세 개 넘게 쓰지 않는다.\n- 제목에는 `text-wrap: balance`가 걸려 있다. 줄바꿈을 직접 넣지 않는다.\n\n## 하지 말 것\n\n- 모양이 마음에 든다는 이유로 태그 단계를 바꾸지 않는다. 낭독기 사용자가 구조를 잃는다.\n- `ui-heading` 안에 배지·단추를 넣지 않는다. `ui-heading-row`에 나란히 둔다.\n- `display`를 절 제목에 쓰지 않는다.\n\n## 좁은 폭과 넘침\n\n- 제목 줄(`ui-heading-row`)이 든 묶음(`ui-heading-group`)은 자기 폭을 잰다. 520px보다 좁으면 단추(`__actions`)가 설명 뒤 줄로 간다. 순서는 제목(+배지) → 설명 → 단추다. 넓은 화면 배치는 그대로다.\n",
+   "readmeSource": "화면과 절의 제목. 모양 단계(`display`·1·2·3)와 제목 옆 배지·동작 줄, 위 설명(eyebrow)이 있다.\n\n## 언제 쓰나\n\n- 화면 제목, 절 제목, 카드 제목처럼 아래 내용의 이름이 될 때 쓴다.\n- 절 머리에 건수·동작이 붙는 구조는 `Section`이 이미 갖고 있다. 이 컴포넌트는 글자 모양과 제목 줄만 맡는다.\n- 큰 숫자는 제목이 아니다. 요약 수치는 `Stat`을 쓴다. `ui-heading--display`는 제목 자리에 큰 글자가 필요한 첫 화면용이다.\n\n## 마크업\n\n```html\n<div class=\"ui-heading-group\">\n  <p class=\"ui-heading__eyebrow\">이번 주</p>\n  <div class=\"ui-heading-row\">\n    <h2 class=\"ui-heading ui-heading--1\">주문 현황</h2>\n    <span class=\"ui-badge ui-badge--success\"><span class=\"ui-badge__dot\"></span>정상</span>\n    <div class=\"ui-heading-row__actions\">\n      <button type=\"button\" class=\"ui-btn ui-btn--primary ui-btn--sm\">새 주문</button>\n    </div>\n  </div>\n  <p class=\"ui-heading__desc\">지난 7일 동안 들어온 주문을 상태별로 모았습니다.</p>\n</div>\n```\n\n- 모양: `ui-heading--display-lg`(56px) · `--display`(36px) · `--1`(26px, 500px 이하 22px) · `--2`(20px) · `--3`(16px). 클래스만 쓰면 `--2`다. 글자는 모두 `--type-*` 토큰이다.\n- `ui-heading--display-lg`는 랜딩 첫 화면의 큰 제목(히어로) 하나에만 쓴다. `display-lg` 토큰(500 56/60, 자간 -0.04em)에 `text-wrap: balance`다.\n- **태그 단계와 모양 단계는 따로 고른다.** 문서 구조는 `h1`~`h6`로, 보이는 크기는 `--1`~`--3`로 정한다. 절 제목이 `h2`여도 화면에서 작게 보여야 하면 `<h2 class=\"ui-heading ui-heading--3\">`이다. 단계를 건너뛰지 않는다.\n- `ui-heading__eyebrow`는 `overline` 스타일의 위 설명이다. `ui-heading__desc`는 아래 설명이다.\n- `ui-heading-row`는 제목·배지·동작을 한 줄에 놓고, 좁으면 줄을 바꾼다. 동작은 `ui-heading-row__actions`로 묶어 오른쪽 끝으로 민다. 줄의 폭이 520px 이하이면 동작이 다음 줄 왼쪽에서 시작한다(컨테이너 쿼리라 화면 폭이 아니라 줄의 폭을 본다).\n- 4단 `ui-heading--4`(14px)가 있다. 절(`Section`)·서랍 몸 안의 `ui-heading--3`도 같은 14px로 내려가 절 제목(15px)과 서랍 제목(16px)의 위계를 뒤집지 않는다.\n\n## 움직임\n\n없다. 제목은 움직이지 않는다.\n\n## 소비자가 주는 것\n\n- 제목 글자와 알맞은 태그(`h1`~`h6`). 화면에 `h1`은 하나다.\n- 배지 글자, 동작 단추.\n\n## 해야 할 것\n\n- 제목은 무엇의 이름인지 한눈에 읽히게 쓴다.\n- 한 화면에 모양 단계를 세 개 넘게 쓰지 않는다.\n- 제목에는 `text-wrap: balance`가 걸려 있다. 줄바꿈을 직접 넣지 않는다.\n\n## 하지 말 것\n\n- 모양이 마음에 든다는 이유로 태그 단계를 바꾸지 않는다. 낭독기 사용자가 구조를 잃는다.\n- `ui-heading` 안에 배지·단추를 넣지 않는다. `ui-heading-row`에 나란히 둔다.\n- `display`·`display-lg`를 절 제목에 쓰지 않는다. `display-lg`는 앱 화면(대시보드·목록)에 쓰지 않는다.\n\n## 좁은 폭과 넘침\n\n- 제목 줄(`ui-heading-row`)이 든 묶음(`ui-heading-group`)은 자기 폭을 잰다. 520px보다 좁으면 단추(`__actions`)가 설명 뒤 줄로 간다. 순서는 제목(+배지) → 설명 → 단추다. 넓은 화면 배치는 그대로다.\n- 600px 미만에서는 `display-lg`가 `display` 크기(36/40)로 내려간다. 56px로는 390px 한 줄에 네댓 글자만 들어간다. 500px 이하에서 `display`는 31/36, `--1`은 22/28이다.\n",
    "previewHeight": 520,
    "thumb": true,
    "usedIn": [
@@ -9530,7 +9775,7 @@ window.SystemData = {
    "group": "Identity",
    "summary": "사람이나 팀의 얼굴 사진 또는 머리글자를 동그랗게 보이는 표시이며, 겹친 묶음도 있다.",
    "readme": true,
-   "readmeSource": "사람이나 팀의 얼굴 사진 또는 머리글자를 동그랗게 보이는 표시이며, 겹친 묶음도 있다.\n\n## 언제 쓰나\n\n- 작성자·담당자·참여자가 누구인지 알릴 때 쓴다.\n- 접속 상태를 같이 보여야 할 때 상태 점을 붙인다.\n- 여러 사람을 한 줄에 줄여 보일 때 겹친 묶음을 쓴다.\n- 분류나 상태 표시에는 쓰지 않는다. 그것은 `Tag`와 `Badge`다.\n\n## 마크업\n\n```html\n<span class=\"ui-avatar ui-avatar--lg\" role=\"img\" aria-label=\"김지원\">\n  김<span class=\"ui-avatar__status ui-avatar__status--online\" role=\"img\" aria-label=\"접속 중\"></span>\n</span>\n\n<div class=\"ui-avatar-stack\" role=\"group\" aria-label=\"참여자 6명\">\n  <span class=\"ui-avatar\" role=\"img\" aria-label=\"김지원\">김</span>\n  <span class=\"ui-avatar\" role=\"img\" aria-label=\"이서준\">이</span>\n  <span class=\"ui-avatar ui-avatar--more\" role=\"img\" aria-label=\"외 4명\">+4</span>\n</div>\n```\n\n- 크기: `ui-avatar--sm`(24px), 기본(32px), `--lg`(40px), `--xl`(64px). 머리글자 크기는 아바타 크기의 40%로 따라가되 11px 아래로 내려가지 않는다(`--sm`은 11px 600). 글자색 `accent-text`는 바탕 `accent-soft` 위에서 두 테마 모두 4.5:1 이상이다(`scripts/check_contrast.py`가 잰다).\n- 상태 점: `ui-avatar__status--online`·`--away`·`--busy`. 점이 없으면 중립 색이다.\n- 사진은 `img`를 안에 넣는다. 사진이 없을 때 머리글자로 대신한다.\n- 겹침(`ui-avatar-stack`)은 아바타 크기의 25%다(기본 8px, `--xl`이면 16px). 안에 아이콘(익명·탈퇴)을 두면 아바타 크기의 60%로 줄어든다.\n\n## 소비자가 주는 것\n\n- 머리글자: 한글 이름은 성 한 글자, 영문은 두 글자.\n- 이름을 담은 `aria-label`과 `role=\"img\"`. 옆에 이름 글자가 이미 있으면 `aria-hidden=\"true\"`로 가린다.\n- 상태 점에는 상태를 말하는 `aria-label`을 단다. 색만으로 상태를 말하지 않는다.\n- 사진을 쓸 때는 `alt`를 빈 값으로 두거나 이름을 적는다.\n\n## 해야 할 것\n\n- 한 화면에서 아바타 크기를 목록마다 통일한다.\n- 겹친 묶음은 보이는 수를 제한하고 나머지를 `ui-avatar--more`로 묶는다.\n\n## 하지 말 것\n\n- 머리글자를 세 글자 이상 넣지 않는다.\n- 상태 점을 장식으로 쓰지 않는다.\n- 아바타를 눌러 동작하게 하려면 `button`으로 감싼다. `span`에 클릭을 달지 않는다.\n",
+   "readmeSource": "사람이나 팀의 얼굴 사진 또는 머리글자를 동그랗게 보이는 표시이며, 겹친 묶음도 있다.\n\n## 언제 쓰나\n\n- 작성자·담당자·참여자가 누구인지 알릴 때 쓴다.\n- 접속 상태를 같이 보여야 할 때 상태 점을 붙인다.\n- 여러 사람을 한 줄에 줄여 보일 때 겹친 묶음을 쓴다.\n- 분류나 상태 표시에는 쓰지 않는다. 그것은 `Tag`와 `Badge`다.\n\n## 마크업\n\n```html\n<span class=\"ui-avatar ui-avatar--lg\" role=\"img\" aria-label=\"김지원\">\n  김<span class=\"ui-avatar__status ui-avatar__status--online\" role=\"img\" aria-label=\"접속 중\"></span>\n</span>\n\n<div class=\"ui-avatar-stack\" role=\"group\" aria-label=\"참여자 6명\">\n  <span class=\"ui-avatar\" role=\"img\" aria-label=\"김지원\">김</span>\n  <span class=\"ui-avatar\" role=\"img\" aria-label=\"이서준\">이</span>\n  <span class=\"ui-avatar ui-avatar--more\" role=\"img\" aria-label=\"외 4명\">+4</span>\n</div>\n```\n\n- 크기: `ui-avatar--sm`(24px), 기본(32px), `--lg`(40px), `--xl`(64px). 머리글자 크기는 아바타 크기의 40%로 따라가되 11px 아래로 내려가지 않는다(`--sm`은 11px 600). 글자색 `accent-text`는 바탕 `accent-soft` 위에서 두 테마 모두 4.5:1 이상이다(`scripts/check_contrast.py`가 잰다).\n- 상태 점: `ui-avatar__status--online`·`--away`·`--busy`. 점이 없으면 중립 색이다.\n- **기본은 머리글자다.** 사진은 본인이 직접 올린 경우에만 `img`로 넣는다. 예시·샘플 화면에 남의 얼굴 사진이나 무작위 인물 사진을 넣지 않는다. 사진을 못 불러오면 머리글자로 돌아간다.\n- 겹침(`ui-avatar-stack`)은 아바타 크기의 25%다(기본 8px, `--xl`이면 16px). 안에 아이콘(익명·탈퇴)을 두면 아바타 크기의 60%로 줄어든다.\n\n## 소비자가 주는 것\n\n- 머리글자: 한글 이름은 성 한 글자, 영문은 두 글자.\n- 이름을 담은 `aria-label`과 `role=\"img\"`. 옆에 이름 글자가 이미 있으면 `aria-hidden=\"true\"`로 가린다.\n- 상태 점에는 상태를 말하는 `aria-label`을 단다. 색만으로 상태를 말하지 않는다.\n- 사진을 쓸 때는 `alt`를 빈 값으로 두거나 이름을 적는다.\n\n## 해야 할 것\n\n- 한 화면에서 아바타 크기를 목록마다 통일한다.\n- 겹친 묶음은 보이는 수를 제한하고 나머지를 `ui-avatar--more`로 묶는다.\n\n## 하지 말 것\n\n- 머리글자를 세 글자 이상 넣지 않는다.\n- 상태 점을 장식으로 쓰지 않는다.\n- 아바타를 눌러 동작하게 하려면 `button`으로 감싼다. `span`에 클릭을 달지 않는다.\n\n## 좁은 폭\n\n- 크기는 폭에 따라 바뀌지 않는다. 390px에서도 목록은 기본(32px), 머리글은 `--sm`(24px)이다. 겹친 묶음은 보이는 수를 셋 이하로 줄이고 나머지를 `--more`로 묶는다.\n",
    "previewHeight": 420,
    "thumb": true,
    "usedIn": [

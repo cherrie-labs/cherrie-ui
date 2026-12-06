@@ -11,6 +11,8 @@
 .ui-chart [data-c="7"] { --_c: var(--data-7); }
 .ui-chart [data-c="8"] { --_c: var(--data-8); }
 .ui-chart [data-c="other"] { --_c: var(--data-other); }
+/* 지금 계열(role: "current")은 key 색이다. 비교 계열은 위의 other(회색)를 쓴다 */
+.ui-chart [data-c="key"] { --_c: var(--key); }
 
 /* 머리 */
 .ui-chart__head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--space-8) var(--space-12); }
@@ -27,7 +29,7 @@
   font: 500 12px/16px var(--font-sans); cursor: pointer;
   transition: color var(--duration-quick) var(--ease-smooth-out), background-color var(--duration-quick) var(--ease-smooth-out);
 }
-.ui-chart__legend-item:hover { color: var(--text); }
+@media (hover: hover) { .ui-chart__legend-item:hover { color: var(--text); } }
 .ui-chart__legend-item:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
 .ui-chart__legend-item[aria-pressed="false"] { color: var(--text-3); }
 .ui-chart__legend-item[aria-disabled="true"] { cursor: default; }
@@ -67,6 +69,10 @@
 .ui-chart__cross { stroke: var(--border-strong); stroke-width: 1; shape-rendering: crispEdges; pointer-events: none; }
 .ui-chart__hit { cursor: default; }
 .ui-chart__pattern-bg { fill: var(--_c); }
+/* 끝나지 않은 구간(집계 중): 막대는 옅게, 선은 점선, 점은 속이 빈 고리. 좁은 폭에서도 같은 모양이다 */
+.ui-chart__bar.ui-chart__mark--partial { fill-opacity: 0.45; }
+.ui-chart__line.ui-chart__mark--partial { stroke-dasharray: 4 3; }
+.ui-chart__dot.ui-chart__mark--partial { fill: var(--_surface); stroke: var(--_c); }
 .ui-chart__pattern-ink { stroke: color-mix(in srgb, var(--_c) 55%, black); stroke-width: 2; }
 
 /* 툴팁 — Tooltip 과 같은 면·글자 */

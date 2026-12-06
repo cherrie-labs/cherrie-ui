@@ -54,8 +54,11 @@
       '<div class="ui-banner__actions"><a class="ui-btn ui-btn--secondary ui-btn--sm" href="settings.html">상점 열기</a></div></div></div>';
   }
 
+  /* 처리가 필요한 주문. 사이드바 개수, 오늘 현황 「확인이 필요한 주문」, 주문 목록 「처리 필요」가 모두 이 함수로 센다 */
+  function needsAction(orders) { return orders.filter(o => o.group === "action"); }
+
   function sidebarCounts(data) {
-    const action = data.orders.filter(o => o.group === "action").length;
+    const action = needsAction(data.orders).length;
     document.querySelectorAll('[data-count="action"]').forEach(el => {
       el.textContent = action ? F().number(action) : "";
       el.setAttribute("aria-label", `처리 필요 ${action}건`);
@@ -118,6 +121,6 @@
   window.App = {
     scenario, params, esc, won, badge, ago, metaItem, emptyValue,
     maskPhone, address, emptyState, timeline, boot,
-    withScenario, keepScenario, thumb
+    withScenario, keepScenario, thumb, needsAction, sidebarCounts
   };
 })();

@@ -32,6 +32,23 @@
 - 서랍 안 사이드바(`ui-app-shell__drawer`)는 휴대폰 메뉴(`MobileNav`의 전체 화면 메뉴)와 한 모양이다. 좌우 여백 16px이 시작선이고 눌리는 행(`ui-sidebar__list`, `ui-tree`)은 8px 밖으로 나가 글자가 그 선에 선다. 항목 글자 15px/24px·높이 `control-lg`, 현재 쪽은 `accent-soft` 바탕 + `accent-text`, 표면은 서랍의 `surface-raised`다.
 - 높이는 부모가 준다. 앱에서는 `height: 100dvh`인 부모 안에 둔다.
 
+## 사이드와 본문의 바탕
+
+- 사이드 영역(`__side`)은 회색 `bg-side`, 본문(`__main`)은 흰 `bg`다. 두 영역 사이에는 선이 없다. 바탕 차이가 경계다.
+- 사이드 안 현재 항목(`aria-current="page"`)은 흰 면(`surface`)에 `shadow-xs`와 1px `border` 고리를 둔다. 아이콘은 `key`, 개수는 `text-2`다. 아이콘 막대(`--rail`, 768px 이상 1024px 미만)의 현재 항목도 같은 흰 면이다.
+- 사이드 안 hover는 `bg-side-hover`, 눌림은 `surface-pressed`다. `surface-hover`는 회색 사이드 위에서 거의 보이지 않아 쓰지 않는다. hover는 마우스가 있는 화면(`@media (hover: hover)`)에서만 칠한다.
+- 어두운 테마에서는 본문 `bg`(16%)보다 사이드 `bg-side`(18.5%)가 조금 밝고, 현재 항목 `surface`(24.5%)가 그보다 밝다.
+
+## 좁은 폭
+
+기준은 화면이 아니라 `ui-app-shell` 상자의 폭이다(`@container ui-app-shell`).
+
+- 1024px 이상: 사이드 240px 고정. 상세(`__detail`)는 본문 오른쪽 320px 열로 열리고 본문이 그만큼 좁아진다. 목록 화면은 행을 누르면 `Armatura.appShell.openDetail("detail", 누른 행)`을 부르고, 상세 안의 닫기 단추에 `data-ui-close`를 단다. 본문의 `[data-collapse]` 열은 상세가 열린 동안 접힌다.
+- 768px 이상 1024px 미만: 상세는 본문 위에 그림자(`shadow-lg`)를 두고 뜬다. 본문 폭은 그대로다.
+- 767px 이하(390px 휴대폰 포함): 사이드가 숨고 상단 막대의 `__menu` 단추가 서랍을 연다. 상단 막대·본문 좌우 여백은 16px, 본문 아래 여백은 32px이다. 검색 칸은 돋보기 단추(`__search-icon`)로 바뀐다. 상세는 화면 폭 전체(`min(320px, 100%)`)를 덮는다.
+- 서랍 안 현재 항목은 흰 면이 아니라 `accent-soft` 바탕 + `accent-text`다. 서랍의 면이 `surface-raised`(흰색)라 흰 면 강조가 보이지 않기 때문이다. 휴대폰 메뉴(`MobileNav`의 전체 화면 메뉴)와 같은 표시다.
+- 본문 바닥에 주 동작 단추를 붙이려면 `__main`의 마지막 자식으로 `ActionBar`(`ui-action-bar`)를 둔다. 767px 이하에서 본문 스크롤 바닥에 붙고, 본문 여백만큼 음수 여백을 써서 좌우 가장자리까지 닿는다.
+
 ## 행동
 
 - 사이드바 두 벌(데스크톱·서랍)의 선택 항목을 맞춘다. 서랍에서 고르면 서랍이 닫힌다.

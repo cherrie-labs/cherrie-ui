@@ -21,13 +21,14 @@
   margin-left: var(--space-8); border-radius: var(--radius-xs); color: var(--text-3); font-weight: 400; text-decoration: none;
   opacity: 0; transition: opacity var(--duration-quick) var(--ease-smooth-out), color var(--duration-quick) var(--ease-smooth-out);
 }
-.ui-prose :is(h1, h2, h3, h4):hover > .ui-prose__anchor, .ui-prose__anchor:focus-visible { opacity: 1; }
-.ui-prose__anchor:hover { color: var(--accent-text); }
+@media (hover: hover) { .ui-prose :is(h1, h2, h3, h4):hover > .ui-prose__anchor { opacity: 1; } }
+.ui-prose__anchor:focus-visible { opacity: 1; }
+@media (hover: hover) { .ui-prose__anchor:hover { color: var(--accent-text); } }
 .ui-prose__anchor:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 @media (hover: none) { .ui-prose__anchor { opacity: 0.6; } }
 
 .ui-prose a:not(.ui-prose__anchor) { color: var(--accent-text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; border-radius: var(--radius-xs); }
-.ui-prose a:not(.ui-prose__anchor):hover { text-decoration-thickness: 2px; }
+@media (hover: hover) { .ui-prose a:not(.ui-prose__anchor):hover { text-decoration-thickness: 2px; } }
 .ui-prose a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
 /* 목록 */

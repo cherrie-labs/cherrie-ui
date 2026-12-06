@@ -36,14 +36,15 @@ App.boot((data, view) => {
 
   const results = document.getElementById("results"), count = document.getElementById("count");
 
+  /* 상품 카드(Card --product): 테두리 없이 사진이 폭 전체를 쓰는 정사각, 아래에 이름·설명·가격이 한 줄씩 온다.
+     배지는 사진 위 왼쪽 위에 얹는다. 배지 줄을 사진 아래에 두면 배지가 있는 카드만 제목이 내려가 같은 줄 카드끼리 제목 기준선이 어긋난다.
+     설명은 첫 문장만 두고, 넘치면 부품이 한 줄 말줄임표로 줄인다. */
   function card(p) {
     const badges = App.stateBadge(p.state) + (p.saleRate ? `<span class="ui-badge ui-badge--accent">겨울 할인 ${F.percent(p.saleRate)}</span>` : "");
     const o = p.options.filter(x => x.sale === p.minPrice)[0] || p.options[0];
     const price = `${o.sale < o.price ? `<del class="app-price__was">${won(o.price)}</del>` : ""}<span class="app-price__now">${won(o.sale)}</span>${p.minPrice !== p.maxPrice ? '<span class="app-price__from">부터</span>' : ""}`;
-    /* 배지는 사진 위 왼쪽 위에 얹는다. 배지 줄을 사진 아래에 두면 배지가 있는 카드만 제목이 내려가 같은 줄 카드끼리 제목 기준선이 어긋난다.
-       설명은 첫 문장만 두고 넘치면 CSS(ui-text--clamp-2)가 줄인다. 마침표 뒤에서 잘리면 「입니다.…」로 점이 네 개처럼 보여서다. */
     const lead = p.desc.split(/(?<=[.!?])\s+/)[0];
-    return `<a class="ui-card ui-card--interactive app-product" href="product.html?id=${p.id}"><div class="app-product__media">${App.photo(p, { decorative: true })}${badges ? `<div class="app-product__badges">${badges}</div>` : ""}</div><h2 class="ui-card__title app-product__name">${esc(p.name)}</h2><p class="ui-text ui-text--sm ui-text--muted ui-text--clamp-2">${esc(lead)}</p><p class="app-price">${price}</p></a>`;
+    return `<a class="ui-card ui-card--product ui-card--interactive" href="product.html?id=${p.id}">${App.photo(p, { decorative: true, cls: "app-product__photo", overlay: badges ? `<div class="app-product__badges">${badges}</div>` : "" })}<h2 class="ui-card__title">${esc(p.name)}</h2><p class="ui-card__body">${esc(lead)}</p><span class="ui-card__price app-price">${price}</span></a>`;
   }
 
   function render() {
@@ -54,7 +55,7 @@ App.boot((data, view) => {
       .sort((SORTS.filter(s => s.key === state.sort)[0] || SORTS[0]).fn);
     count.textContent = `상품 ${F.number(list.length)}개`;
     results.innerHTML = list.length
-      ? `<div class="ui-grid ui-grid--auto ui-grid--gap-16 app-products">${list.map(card).join("")}</div>`
+      ? `<div class="app-products">${list.map(card).join("")}</div>`
       : App.emptyState({ icon: "funnel", title: "조건에 맞는 상품이 없습니다", text: `분류나 가격 상한을 넓혀 보세요. 지금 고른 조건: ${state.cat === "all" ? "전체" : data.categories.filter(c => c.key === state.cat)[0].label} · ${priceLabel}${state.avail ? " · 품절 상품 빼기" : ""}.`,
           action: '<button type="button" class="ui-btn ui-btn--secondary" id="reset">조건 지우기</button>' });
     App.keepScenario(results);

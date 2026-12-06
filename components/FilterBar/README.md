@@ -11,14 +11,14 @@
 <div class="ui-section__header">
   <h3 class="ui-section__title">열린 할 일 <span class="ui-section__count">83</span></h3>
 </div>
-<div class="ui-filter-bar" role="group" aria-label="할 일 도구">
+<div class="ui-filter-bar" role="group" aria-label="할 일 도구" data-ui="filter-bar">
   <div class="ui-input-wrap ui-filter-bar__search"><i class="ui-icon" data-icon="magnifying-glass"></i><input class="ui-input ui-input--sm" type="search" aria-label="할 일 찾기"></div>
-  <div class="ui-tag-group ui-filter-bar__group" role="group" aria-label="상태로 거르기">
-    <button type="button" class="ui-tag ui-tag--filter" aria-pressed="true">전체 <span class="ui-tag__n">83</span></button>
+  <div class="ui-tag-group ui-filter-bar__group" role="group" aria-label="상태" data-narrow="sheet">
+    <button type="button" class="ui-tag ui-tag--filter" aria-pressed="true" data-default>전체 <span class="ui-tag__n">83</span></button>
     <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">막힘 <span class="ui-tag__n">29</span></button>
   </div>
   <div class="ui-filter-bar__actions">
-    <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">내보내기</button>
+    <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm"><i class="ui-icon" data-icon="export"></i><span class="ui-filter-bar__action-label">내보내기</span></button>
   </div>
 </div>
 ```
@@ -27,7 +27,7 @@
 - 동작 묶음은 `margin-left: auto`로 오른쪽 끝에 붙는다. 거르기 칩과 같은 줄에 있어도 맥락이 다르다는 것을 자리로 말한다.
 - 정렬처럼 이름이 필요한 묶음은 앞에 `ui-filter-bar__label`(「정렬」)을 둔다. 거르기와 정렬 사이를 더 갈라야 하면 `<hr class="ui-filter-bar__sep">`(세로 1px)을 둔다.
 - 절 제목과 한 줄에 둘 때는 제목 바로 뒤에 둔다. 제목과 24px 떨어진다.
-- 모든 조작 요소는 `control-sm`(32px)이다. 한 줄에 높이가 섞이지 않는다.
+- 모든 조작 요소는 `control-sm`(32px)이다. 바가 줄 안의 `ui-input`·`ui-select`·`ui-btn`·`ui-segmented`를 32px로 맞추므로 `--sm` 수식어를 빠뜨려도 높이가 섞이지 않는다. 손가락 화면(`pointer: coarse`)에서는 토큰이 `control-sm`을 36px로 올린다.
 
 ## 주의 띠
 
@@ -56,3 +56,28 @@
 
 - 동작 단추를 거르기 칩 바로 옆에 같은 간격으로 붙이지 않는다. 칩 하나처럼 읽힌다.
 - 주 단추(검정)를 이 줄에 두지 않는다. 화면의 주 동작은 화면 머리(`ui-heading-row__actions`)에 둔다.
+
+## 좁은 폭
+
+바 자신의 폭이 600px보다 좁으면(컨테이너 쿼리 `ui-filter-bar`) 거르기 묶음을 「필터 N」 단추 뒤 BottomSheet로 접는다. 390px 휴대폰(본문 358px)에서는 첫 줄에 [검색 칸][필터 N][동작 아이콘]만 남는다. 칩 14개가 네 줄을 차지하던 목록 위 공간이 한 줄(32px)로 줄어든다.
+
+| 요소 | 600px 미만에서 |
+| --- | --- |
+| `__search` | 남은 폭을 다 쓴다(`flex: 1 1 auto`). 입력 글자는 `type-body`(16px)라 초점이 가도 휴대폰 화면이 확대되지 않는다 |
+| `__group[data-narrow="sheet"]` | 숨는다. 「필터 N」 단추를 누르면 시트 본문으로 옮겨 간다 |
+| `data-narrow`가 없는 `__group` | 그대로 남아 둘째 줄부터 이어진다 |
+| `__sep` | 숨는다 |
+| `__actions` | 첫 줄 끝에 남는다. 글자를 `__action-label`에 담은 단추는 아이콘만 보이는 정사각 단추가 되고, 글자는 화면 낭독용 이름으로 남는다 |
+| `__sheet-toggle` | 평소 `display: none`. 접을 묶음이 있으면 스크립트가 검색 칸 뒤에 만든다 |
+
+「필터 N」 시트는 이렇게 움직인다(`data-ui="filter-bar"`, `src/js/filter-bar.js`).
+
+1. 단추를 누르면 `data-narrow="sheet"` 묶음 노드를 시트 본문으로 옮기고 `Armatura.bottomSheet.open`을 부른다. 시트는 `data-sheet`에 적은 id의 `ui-bottom-sheet`다. 없으면 스크립트가 `ui-bottom-sheet--adaptive`로 만들어 `body`에 붙인다.
+2. 시트 본문에서 묶음은 세로로 쌓이고, `__label`(없으면 묶음의 `aria-label`)이 칩 위 제목 줄이 된다.
+3. 바닥의 「초기화」(`data-filter-reset`)는 칩을 눌러서 기본값으로 되돌린다. 기본 칩은 `data-default`를 단 칩이고, 선택 상자는 처음 고른 값, 체크 칸은 처음 상태가 기본값이다.
+4. 「결과 보기」나 닫기로 시트가 닫히면 묶음을 원래 자리로 되돌린다.
+
+- N은 기본값과 다른 거르기 수다: `aria-pressed="true"`이면서 `data-default`가 아닌 칩, 처음 값과 다른 `select`, 처음과 달리 체크된 체크 칸·라디오. 0이면 「필터」로만 적는다.
+- 노드를 옮기므로 묶음 안 요소에 직접 붙인 이벤트와 상태가 남는다. 바 바깥 조상에 위임한 클릭 처리는 시트 안에서 받지 못한다. 칩 처리는 묶음이나 칩에 붙인다.
+- 바가 다시 600px 이상이 되어도 열린 시트는 닫힐 때까지 묶음을 품는다. 닫히면 제자리로 돌아간다.
+- 390px 캡처에서 볼 것: 첫 줄 높이가 32px(손가락 화면 36px) 하나인가, 동작 단추가 정사각인가, 「필터 2」처럼 수가 맞는가, 시트를 닫은 뒤 칩이 원래 순서로 돌아왔는가.

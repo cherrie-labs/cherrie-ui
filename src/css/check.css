@@ -21,8 +21,10 @@
 .ui-radio__dot::after { content: ""; width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--text-on-accent); scale: 0; transition: scale var(--duration-quick) var(--ease-smooth-out); }
 .ui-radio input:checked + .ui-radio__dot { background: var(--accent); border-color: var(--accent); }
 .ui-radio input:checked + .ui-radio__dot::after { scale: 1; }
-.ui-check:hover .ui-check__box, .ui-radio:hover .ui-radio__dot { border-color: var(--text-3); }
-.ui-check input:checked:hover + .ui-check__box, .ui-radio input:checked:hover + .ui-radio__dot { background: var(--accent-hover); border-color: var(--accent-hover); }
+@media (hover: hover) {
+  .ui-check:hover .ui-check__box, .ui-radio:hover .ui-radio__dot { border-color: var(--text-3); }
+  .ui-check input:checked:hover + .ui-check__box, .ui-radio input:checked:hover + .ui-radio__dot { background: var(--accent-hover); border-color: var(--accent-hover); }
+}
 .ui-check input[aria-invalid="true"] + .ui-check__box { border-color: var(--danger); }
 .ui-check:has(input:disabled), .ui-radio:has(input:disabled) { color: var(--text-disabled); cursor: not-allowed; }
 .ui-check input:disabled + .ui-check__box, .ui-radio input:disabled + .ui-radio__dot { background: var(--surface-sunken); border-color: var(--border); }

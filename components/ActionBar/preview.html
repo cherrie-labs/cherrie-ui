@@ -1,0 +1,52 @@
+<!-- @dsCard group="Actions" height=720 -->
+<!doctype html>
+<html lang="ko"><head>
+<script src="../standalone.js"></script><meta charset="utf-8"><title>ActionBar — preview</title><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  body { margin: 0; padding: var(--space-16); background: var(--bg); }
+  .pv-page { display: grid; gap: var(--space-24); justify-items: start; }
+  .pv-block { display: grid; gap: var(--space-8); width: 100%; }
+  .pv-cap { margin: 0; font: var(--type-caption); color: var(--text-3); }
+  .pv-wide { width: 100%; max-width: 640px; padding: var(--space-24); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+  .pv-wide p { margin: 0 0 var(--space-16); font: var(--type-body); color: var(--text-2); }
+  .pv-phone { width: 390px; max-width: 100%; height: 520px; border: 1px solid var(--border-strong); border-radius: var(--radius-xl); overflow: hidden; }
+  .pv-lines { display: grid; margin: 0; padding: 0; list-style: none; }
+  .pv-lines li { display: flex; justify-content: space-between; gap: var(--space-12); padding: var(--space-12) 0; border-bottom: 1px solid var(--border); font: var(--type-body); color: var(--text); }
+  .pv-lines li span { color: var(--text-3); font-variant-numeric: tabular-nums; }
+</style></head>
+<body class="ui-root">
+<div class="pv-page">
+  <div class="pv-block">
+    <p class="pv-cap">768px 이상 — 제자리에 놓인 단추 줄, 오른쪽 정렬, 보통 높이</p>
+    <div class="pv-wide">
+      <p>변경한 내용을 저장하면 팀원에게 바로 보입니다.</p>
+      <div class="ui-action-bar">
+        <button type="button" class="ui-btn ui-btn--secondary">취소</button>
+        <button type="button" class="ui-btn ui-btn--primary">저장</button>
+      </div>
+    </div>
+  </div>
+  <div class="pv-block">
+    <p class="pv-cap">390px 휴대폰(앱 틀 안) — 본문을 스크롤해도 단추 줄이 바닥에 붙어 있다. 단추는 폭을 나눠 가지고 48px 높이다</p>
+    <div class="pv-phone">
+      <div class="ui-app-shell" data-ui="app-shell">
+        <div class="ui-app-shell__grid">
+          <header class="ui-app-shell__top"><h1 class="ui-app-shell__title">상품 상세</h1></header>
+          <main class="ui-app-shell__main" tabindex="-1">
+            <ul class="pv-lines">
+              <li>상품<span>린넨 셔츠</span></li><li>색상<span>오트밀</span></li><li>크기<span>M</span></li>
+              <li>수량<span>1</span></li><li>배송<span>내일 도착</span></li><li>적립<span>390원</span></li>
+              <li>교환<span>7일 안</span></li><li>반품<span>무료</span></li><li>가격<span>39,000원</span></li>
+            </ul>
+            <div class="ui-action-bar" data-sticky-bottom>
+              <button type="button" class="ui-btn ui-btn--secondary">장바구니</button>
+              <button type="button" class="ui-btn ui-btn--primary">바로 구매</button>
+            </div>
+          </main>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body></html>

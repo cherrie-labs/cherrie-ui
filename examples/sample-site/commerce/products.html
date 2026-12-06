@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
 <link rel="stylesheet" href="../../../tokens.css">
 <link rel="stylesheet" href="../../../components/bundle.css">
+<link rel="stylesheet" href="../shared/tab-bar.css">
 <link rel="stylesheet" href="assets/app.css">
 </head>
 <body class="ui-root">
@@ -20,7 +21,7 @@
         <div id="banner"></div>
         <div class="ui-heading-group">
           <h2 class="ui-heading ui-heading--1">상품과 재고</h2>
-          <p class="ui-heading__desc">옵션마다 재고가 따로 있습니다. 행 왼쪽의 화살표를 누르면 옵션별 재고와 판매 수량이 펼쳐집니다.</p>
+          <p class="ui-heading__desc">옵션마다 재고가 따로 있습니다. 상품 행을 펼치면 옵션별 재고와 판매 수량을 봅니다.</p>
         </div>
         <div id="view">
           <div class="ui-stack ui-stack--16" aria-hidden="true"><span class="ui-skeleton ui-skeleton--block"></span><span class="ui-skeleton ui-skeleton--block"></span></div>
@@ -32,6 +33,7 @@
 </div>
 
 <script src="../shared/sample-link.js"></script>
+<script src="../shared/tab-bar.js"></script>
 <script src="assets/shell.js"></script>
 <script src="../../../components/bundle.js"></script>
 <script src="../shared/lib/faker-ko-10.6.0.min.js"></script>

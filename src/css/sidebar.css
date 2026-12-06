@@ -18,7 +18,10 @@
 .ui-sidebar__item svg { width: var(--icon-md); height: var(--icon-md); flex: none; }
 /* 개수 배지는 줄 오른쪽 끝에 붙는다 */
 .ui-sidebar__item > .ui-badge { flex: none; }
-.ui-sidebar__item:hover, .ui-sidebar__sublink:hover { background: var(--surface-hover); color: var(--text); }
+/* hover 는 마우스가 있는 화면에서만 칠한다. 손가락 화면에서는 누른 뒤 바탕이 남지 않고, 눌림(:active)만 보인다 */
+@media (hover: hover) {
+  .ui-sidebar__item:hover, .ui-sidebar__sublink:hover { background: var(--surface-hover); color: var(--text); }
+}
 .ui-sidebar__item:active, .ui-sidebar__sublink:active { background: var(--surface-pressed); }
 .ui-sidebar__item[aria-current="page"], .ui-sidebar__sublink[aria-current="page"] { background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
 .ui-sidebar__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

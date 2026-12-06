@@ -245,6 +245,18 @@ const Armatura = (() => {
   }
   register("badge-text", wrapBadgeText, { selector: ".ui-badge:not(.ui-badge--count)" });
 
+  /* 불러오는 중(aria-busy="true")인 단추는 다시 눌리지 않는다. CSS 의 pointer-events: none 은 포인터만 막으므로,
+     키보드(Enter·Space)와 스크립트 클릭(el.click()), 폼 안 Enter 로 생기는 제출 클릭은 문서 캡처 단계에서 끊는다 */
+  const BUSY_BUTTON = '.ui-btn[aria-busy="true"]';
+  function blockBusy(e) {
+    if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return;
+    if (!(e.target instanceof Element) || !e.target.closest(BUSY_BUTTON)) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+  }
+  document.addEventListener("click", blockBusy, true);
+  document.addEventListener("keydown", blockBusy, true);
+
   function start() {
     // 감시를 먼저 건다 — 첫 init 안에서 행동이 그린 마크업(아이콘 등)도 놓치지 않게
     new MutationObserver(records => {

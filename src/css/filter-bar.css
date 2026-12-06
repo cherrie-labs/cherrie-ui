@@ -1,6 +1,7 @@
 /* FilterBar — 목록·표 위의 도구 한 줄. 성격이 다른 것은 간격으로 가른다:
-   찾기·거르기 묶음(안쪽 4~8) ←16→ 다음 묶음 … 동작 묶음은 오른쪽 끝 */
-.ui-filter-bar { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-8) var(--space-16); flex: 1 1 auto; min-width: 0; }
+   찾기·거르기 묶음(안쪽 4~8) ←16→ 다음 묶음 … 동작 묶음은 오른쪽 끝.
+   좁은 폭(바 600px 미만)에서는 data-narrow="sheet" 묶음을 「필터 N」 단추 뒤 BottomSheet 로 접는다(filter-bar.js) */
+.ui-filter-bar { container: ui-filter-bar / inline-size; display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-8) var(--space-16); flex: 1 1 auto; min-width: 0; }
 .ui-filter-bar__group { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-4); min-width: 0; }
 .ui-filter-bar__label { margin-right: var(--space-4); font: var(--type-caption); color: var(--text-3); }
 .ui-filter-bar__search { flex: 0 1 240px; min-width: 160px; }
@@ -10,8 +11,48 @@
 /* 절 제목 뒤에 이어 둘 때: 제목과 한 묶음으로 붙지 않게 24 떨어진다(머리 줄 gap 12 + 12) */
 .ui-section__title + .ui-filter-bar { margin-left: var(--space-12); }
 
+/* 한 줄 한 높이: 줄 안의 입력·선택 상자·단추·분할 단추를 control-sm 으로 맞춘다.
+   손가락 화면(pointer: coarse)에서는 토큰이 control-sm 을 36px 로 올리므로 따라 커진다 */
+.ui-filter-bar :is(.ui-input, .ui-select) { height: var(--control-sm); font-size: var(--type-body-sm-size); }
+.ui-filter-bar .ui-btn { --_h: var(--control-sm); }
+.ui-filter-bar .ui-segmented { --_h: calc(var(--control-sm) - var(--space-4)); }
+
+/* 「필터 N」 단추: 접을 묶음이 있을 때만 스크립트가 만든다. 넓은 폭에서는 숨는다 */
+.ui-filter-bar__sheet-toggle { display: none; }
+
+/* 좁은 폭에서는 묶음 사이도 8로 줄인다(바 자신의 간격은 컨테이너 쿼리로 못 바꿔 화면 폭으로 고른다) */
+@media (max-width: 599.98px) {
+  .ui-filter-bar { column-gap: var(--space-8); }
+}
+/* 좁은 폭(바 600px 미만): 첫 줄에 [검색 칸][필터 N][동작]만 남긴다. 접지 않은 묶음은 그다음 줄부터 이어진다 */
+@container ui-filter-bar (max-width: 599.98px) {
+  .ui-filter-bar__search { flex: 1 1 120px; min-width: 0; }
+  /* 휴대폰에서 16px 아래 글자의 입력 칸은 초점이 가면 화면이 확대된다. 검색 칸만 본문 크기로 둔다 */
+  .ui-filter-bar__search .ui-input { font-size: var(--type-body-size); }
+  .ui-filter-bar__sheet-toggle { display: inline-flex; flex: none; }
+  /* 접는 바만 순서를 바꾼다. 접을 묶음이 없는 바는 마크업 순서대로 줄을 바꾼다 */
+  .ui-filter-bar:has(> .ui-filter-bar__sheet-toggle) > .ui-filter-bar__search { order: 0; }
+  .ui-filter-bar:has(> .ui-filter-bar__sheet-toggle) > .ui-filter-bar__sheet-toggle { order: 1; }
+  .ui-filter-bar:has(> .ui-filter-bar__sheet-toggle) > .ui-filter-bar__actions { order: 2; flex: none; }
+  .ui-filter-bar:has(> .ui-filter-bar__sheet-toggle) > :not(.ui-filter-bar__search, .ui-filter-bar__sheet-toggle, .ui-filter-bar__actions) { order: 3; }
+  .ui-filter-bar__group[data-narrow="sheet"], .ui-filter-bar__sep { display: none; }
+  /* 글자 단추(글자를 __action-label 에 담은 단추)는 아이콘만 남긴 정사각 단추가 된다. 글자는 화면 낭독용으로 남아 단추 이름이 된다 */
+  .ui-filter-bar__action-label { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ui-filter-bar__actions .ui-btn:has(> .ui-filter-bar__action-label) { --_px: 0; width: var(--_h); }
+}
+
+/* 「필터 N」 시트: 접힌 묶음이 시트 본문으로 옮겨 온다. 묶음 이름(__label)은 칩 위 제목 줄이 된다 */
+.ui-filter-bar__sheet .ui-bottom-sheet__body { display: grid; align-content: start; gap: var(--space-24); }
+.ui-filter-bar__sheet .ui-filter-bar__group { gap: var(--space-8); }
+.ui-filter-bar__sheet .ui-filter-bar__label { flex: 1 1 100%; margin: 0; font: var(--type-label); color: var(--text); }
+.ui-filter-bar__sheet .ui-filter-bar__group[aria-label]:not(:has(.ui-filter-bar__label))::before {
+  content: attr(aria-label); flex: 1 1 100%; font: var(--type-label); color: var(--text);
+}
+.ui-filter-bar__sheet .ui-filter-bar__group :is(.ui-input, .ui-select) { font-size: var(--type-body-size); }
+.ui-filter-bar__sheet-actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-8); }
+
 /* 주의 띠: 목록 위에 「봐야 할 것 n」과 그것만 보는 칩 하나. 0 이면 그리지 않는다 */
 .ui-attention { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-8) var(--space-12); padding: var(--space-8) 0; border-block: 1px solid var(--border); }
 .ui-attention__count { display: inline-flex; align-items: baseline; gap: var(--space-6); font: 600 var(--type-label-size)/var(--type-label-line) var(--font-sans); color: var(--text); }
-.ui-attention__count b { font: 600 var(--type-label-size)/var(--type-label-line) var(--font-mono); font-variant-numeric: tabular-nums; color: var(--warning-text); }
+.ui-attention__count b { font: 600 var(--type-label-size)/var(--type-label-line) var(--font-sans); font-variant-numeric: tabular-nums; color: var(--warning-text); }
 .ui-attention__text { flex: 1; min-width: 200px; margin: 0; font: var(--type-body-sm); color: var(--text-2); }

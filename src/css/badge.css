@@ -24,3 +24,9 @@
 .ui-badge--count { border-radius: var(--radius-full); min-width: 20px; height: 20px; padding: 0 6px; justify-content: center; background: var(--key-solid); color: var(--text-on-key); font-variant-numeric: tabular-nums; }
 .ui-badge--count[data-pop], .ui-badge--count.is-popping { animation: ui-badge-pop var(--duration-very-slow) var(--ease-bounce) both; }
 @keyframes ui-badge-pop { from { opacity: 0; scale: 0; } }
+/* 옅은 변형(.ui-badge--subtle): 상태 배지가 한 화면에 많아 색이 시끄러울 때 쓴다.
+   바탕과 글자는 회색이고 점만 상태색이다(상태 수식어의 --_dot 을 그대로 받는다). 예: --warning.--subtle 은 회색 바탕에 주황 점.
+   상태 수식어 뒤에 와야 이기므로 선택자를 둘로 써 우선순위를 올린다 */
+.ui-badge.ui-badge--subtle { --_soft: var(--surface-sunken); --_ink: var(--text-2); }
+/* 펼친 행처럼 바탕이 이미 sunken 인 자리에서는 흰 면으로 띄운다 */
+.ui-table__detail .ui-badge.ui-badge--subtle { --_soft: var(--surface); }

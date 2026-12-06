@@ -84,7 +84,7 @@
   }
 
   function render(o, now) {
-    const alert = o.group === "action" || o.status === "배송 지연"
+    const alert = o.tone === "warning" || o.tone === "danger"
       ? `<div class="ui-alert ui-alert--${o.tone === "danger" ? "danger" : "warning"}" role="status"><i class="ui-icon" data-icon="${o.tone === "danger" ? "warning-circle" : "warning"}"></i><div class="ui-alert__body"><div class="ui-alert__title">${A().esc(o.status)}</div><div class="ui-alert__text">${A().esc(o.hint)}</div></div></div>`
       : `<p class="ui-text ui-text--muted">${A().esc(o.hint)}</p>`;
     return `<div class="app-detail"><div class="app-detail__status">${A().badge(o.status)}<span>${Armatura.format.date(o.ts, "full")} 주문</span></div>${alert}${section("d-items", `주문 상품 ${o.itemCount}개`, itemsTable(o))}${section("d-pay", "결제", `<dl class="ui-metadata ui-metadata--horizontal">${money(o)}</dl>`)}${section("d-to", "배송지", `<dl class="ui-metadata ui-metadata--horizontal">${recipient(o)}</dl>`, printGroup())}${o.tracking ? section("d-ship", "배송", `<dl class="ui-metadata ui-metadata--horizontal">${shipping(o, now)}</dl>`) : ""}${section("d-log", "처리 기록", A().timeline(o.events))}</div>`;

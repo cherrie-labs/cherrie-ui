@@ -61,21 +61,25 @@
   }
 
   /* 서랍 배선. 쪽마다 #detail 서랍 하나를 두고, 바뀐 이슈는 store.set 으로 돌려준다.
-     바꾸면 알림(Toast)에 「되돌리기」가 붙는다. */
-  function controller(data, store) {
+     바꾸면 알림(Toast)에 「되돌리기」가 붙는다.
+     host(shared/detail-host.js)를 주면 1024px 이상에서는 앱 틀 상세 칸에, 그보다 좁으면 서랍에 연다. */
+  function controller(data, store, host) {
     let current = null;
     const body = document.getElementById("detail-body");
     const me = data.me.id;
 
-    function open(key) {
+    function isOpen() { return host ? host.isOpen() : document.getElementById("detail").open; }
+    function close() { if (host) host.close(); else Armatura.drawer.close("detail"); }
+    function open(key, opener) {
       const iss = store.get(key);
       if (!iss) return false;
       current = key;
-      document.getElementById("detail-title").textContent = iss.key;
+      if (host) host.titleText(iss.key); else document.getElementById("detail-title").textContent = iss.key;
       body.innerHTML = render(iss, data);
       Armatura.init(body);
       renderDescription(iss);
-      if (!document.getElementById("detail").open) Armatura.drawer.open("detail");
+      if (host) host.open(key, opener);
+      else if (!document.getElementById("detail").open) Armatura.drawer.open("detail");
       return true;
     }
 
@@ -87,7 +91,7 @@
       if (!toast) return;
       Armatura.toast.show({ tone: "success", title: toast, action: { label: "되돌리기", onClick() {
         store.set(before);
-        if (current === before.key && document.getElementById("detail").open) open(before.key);
+        if (current === before.key && isOpen()) open(before.key);
         Armatura.toast.show({ tone: "info", title: `${before.key} 바꾼 것을 되돌렸습니다` });
       } } });
     }
@@ -138,7 +142,7 @@
       ta.value = "";
     });
 
-    return { open, current() { return current; } };
+    return { open, close, isOpen, current() { return current; } };
   }
 
   window.IssueDetail = { render, refreshParts, renderDescription, next, controller };

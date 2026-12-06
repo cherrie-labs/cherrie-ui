@@ -13,10 +13,10 @@
 
 | 파일 | 화면 | 쓰는 컴포넌트 |
 | --- | --- | --- |
-| `index.html` | 이번 달. 남은 예산을 제목으로 크게, 예산 사용 막대(달이 지난 만큼보다 많이 쓰면 노랑), 수입·지출·저축·저축률과 지난달 같은 기간 대비, 예산 넘은 분류 알림, 날짜별 누적 지출(이번 달·지난달 선), 분류별 지출(가로 막대), 다가오는 고정 지출 2주, 최근 거래 6건 | AppShell, SidebarNav, Drawer, Heading, Button, Progress, Stat, Alert, Chart(선·가로 막대), Grid, Section, List, Table, Tag, Avatar, EmptyState, Skeleton |
+| `index.html` | 이번 달. 남은 예산을 제목으로 크게, 예산 사용 막대(달이 지난 만큼보다 많이 쓰면 노랑, 달이 지난 자리에 「오늘」 눈금), 수입·지출·저축·저축률과 지난달 같은 기간 대비(한 면 묶음, 천 단위 쉼표), 예산 넘은 분류 알림(테두리 경고), 날짜별 누적 지출(이번 달은 key 색 지금 계열, 지난달은 회색 비교 계열, 오늘 점은 집계 중), 분류별 지출(가로 막대), 다가오는 고정 지출 2주, 최근 거래 6건 | AppShell, SidebarNav, MobileNav, Drawer, Heading, Button, Progress(`ui-progress-track`, `ui-progress__mark`), Stat(`--joined`), Alert(`--outline`), Chart(선·가로 막대, `role`, `partialFrom`), Grid, Section, List, Table, Tag, Avatar, EmptyState, Skeleton |
 | `transactions.html` | 거래 내역. 기간(DateRangeInput), 분류(MultiSelect), 종류(전체·지출·수입·저축·이체)로 거르고, 표 안에서 검색·정렬·쪽 넘김을 한다. 행을 누르면 서랍에서 내용·분류(Combobox)·메모를 고치고 한 거래를 2~3개 분류로 나눈다. 여러 건을 골라 분류를 바꾸거나 CSV로 받는다. 거래 추가 대화상자는 금액을 NumberInput으로 받고 검증한다 | DataTable, DateRangeInput, MultiSelect, SegmentedControl, Checkbox, Pagination, Drawer, MetadataList, Combobox, TextField, Select, NumberInput, Section, Dialog, DateInput, FieldValidate, Toast |
 | `budget.html` | 분류별 예산. 표의 칸마다 NumberInput으로 예산을 바꾸면 사용률 막대가 바로 다시 그려지고, 저장 전 바뀐 칸에 「바뀜」 배지와 저장된 값이 붙는다. 넘은 분류는 위 알림과 빨간 막대로 보인다 | Stat, Alert, Section, Table, NumberInput, Progress, Badge, FormLayout(제출 줄), Toast |
-| `report.html` | 연간 보고. 올해 수입·지출·저축(간단 표기)과 저축률, 억 단위 이체를 수입에서 뺐다는 안내, 달마다 수입·지출 묶음 막대, 14분류 × 12달 표(첫 열 고정), CSV 내려받기 | Stat, Alert, Chart(묶음 막대), Section, Table(`ui-table__sticky`), Button, Toast |
+| `report.html` | 연간 보고. 올해 수입·지출·저축(간단 표기)과 저축률, 억 단위 이체를 수입에서 뺐다는 안내, 달마다 수입·지출 묶음 막대(이번 달은 집계 중이라 옅게), 14분류 × 12달 표(첫 열 고정), CSV 내려받기 | Stat, Alert, Chart(묶음 막대), Section, Table(`ui-table__sticky`), Button, Toast |
 
 금액 글자는 모두 `Armatura.format`(`currency`·`number`·`percent`·`compact`)으로 만든다. 들어온 돈은 `+`, 나간 돈은 `-`를 붙이고 금액 아래에 「수입」「지출」「환불」「저축」「나간 이체」를 글자로 쓴다. 색으로 수입·지출을 가르지 않는다.
 
@@ -28,7 +28,7 @@
 | `assets/data/catalog.js` | 손으로 정한 값. 분류 19개(지출 14·수입 3·저축·이체)와 한 달 예산, 결제 수단, 가게 30곳과 금액 범위, 매달 같은 날 오가는 돈 15가지, 일부러 넣는 긴 값 |
 | `assets/data/generate.js` | 2026-01-01부터 기준 시각까지 거래를 만들고 어려운 거래를 더한다. 합계·분류별 지출·다가오는 고정 지출 계산도 여기 있다 |
 | `assets/app.js` | 네 쪽이 함께 쓰는 조각: 불러오는 중, 오류와 다시 시도, 이번 달 계산, 부호 붙은 금액, 가구원 아바타, 사이드바의 「예산 넘은 분류」 개수 |
-| `assets/shell.js` | 사이드바, 상단 막대, 휴대폰 메뉴 서랍을 채운다 |
+| `assets/shell.js` | 사이드바, 상단 막대, 휴대폰 메뉴 서랍, 767px 이하의 아래 탭 막대(`../shared/tab-bar.js`)를 채운다 |
 
 금액 부호(`flow`)는 지갑 기준이다. 지출 -12,000, 지출 환불 +59,000, 수입 +3,412,000, 저축 -1,200,000, 이체 ±.
 
@@ -42,7 +42,7 @@
 - 억 단위 이체: 정기예금 만기 +105,000,000원과 대출 상환 -100,000,000원(6월 30일). 수입·지출 합계에서 뺀다
 - 한 거래를 두 분류로 나눈 것(12월 3일 「동네 마트」 87,400원 = 식비 62,400 + 생활용품 25,000)
 - 긴 내용과 긴 메모(12월 1일 「아파트 단지 주민 공동 시설 이용료(…)」)
-- 가구원 두 사람은 글자 아바타다. `../shared/images.js`가 생기면 `index.html`의 주석 자리에 스크립트 태그를 넣는다. 그러면 첫 사람만 사진이 되어 사진과 글자 아바타를 함께 시험한다
+- 가구원 두 사람은 글자 아바타다. `../shared/images.js`의 `people`은 비어 있어(2026-12-06, 인물 사진을 걷음) 스크립트를 넣어도 머리글자 그대로다
 
 ## 주소로 여는 상태
 
@@ -97,3 +97,5 @@
 | 모든 쪽, 390px | Stat 네 개가 한 줄에 하나씩 쌓여 첫 화면의 절반을 쓴다 | `ui-stat-group`의 자동 열이 좁은 폭에서 두 열로 가지 않는다. 결함인지 의도인지 정해야 한다 |
 
 고친 기록(2026-12-06, 샘플 화면 검토): 거래 나누기 줄의 금액 칸이 메모 칸보다 짧던 것은 NumberInput 폭이 내용에 맞춰지는 탓이라 `ui-number-input--block`을 붙였고, 「셋째 줄 지우기」를 줄 밖으로 옮겼다. 검색 칸 폭을 기간 칸과 맞췄다. 390px 거래 표는 분류·결제 수단·금액 칸을 감추고 첫 칸 아래 줄에 태그와 금액을 둬 가로 스크롤 없이 보인다(내용 줄임 폭도 줄였다). 예산 표는 390px에서 줄마다 덩어리로 쌓는다. 가구원 칸은 아바타 하나에 전체 이름을 aria-label로 단다.
+
+고친 기록(2026-12-06, 모바일 CSS 작업): 예산 사용 막대에 달이 지난 비율 자리의 「오늘」 눈금을 달았다. 예산 넘은 분류 알림을 테두리 경고(`ui-alert--warning ui-alert--outline`)로 바꿨다. 요약 숫자를 한 면 묶음으로 묶었다. 누적 지출 선은 이번 달을 지금 계열, 지난달을 비교 계열로 그린다. 거래 내역과 연간 보고의 위치 안내 문장(「오른쪽에서」, 「왼쪽 상자로」, 「왼쪽 분류 열」)을 위치 낱말 없는 문장으로 바꿨다. 767px 이하에서는 상단 막대의 메뉴 단추 대신 아래 탭 막대(MobileNav) 네 칸을 쓴다.

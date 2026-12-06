@@ -41,10 +41,21 @@ def _index(folder, pattern):
     return owner
 
 
+def _block(c):
+    """ui-tree__caret → ui-tree, ui-btn--sm → ui-btn"""
+    return c.split("__")[0].split("--")[0]
+
+
 def subject_classes(css):
-    """파일이 정의하는 ui- 클래스. 선택자 맨 오른쪽 조각의 클래스가 정의이고(`.ui-a .ui-b` 의 .ui-a 는 문맥일 뿐), 맨 오른쪽에 ui- 클래스가 없으면 앞쪽 클래스를 정의로 센다."""
+    """파일이 정의하는 ui- 클래스를 (소유, 문맥) 두 묶음으로 돌려준다.
+
+    주어 조각은 ui- 클래스가 있는 가장 오른쪽 복합 선택자다(`.ui-switch input` 이면 `.ui-switch`).
+    소유: 주어 조각의 클래스이고, 그 앞 조각에 다른 ui- 클래스가 없을 때다(`.ui-btn`, `.ui-btn:hover`).
+    문맥: 앞 조각에 ui- 클래스가 있으면(`.ui-chat__actions .ui-btn`, `.ui-code-block__more .ui-btn svg`)
+    다른 부품 안에서 꾸미는 규칙이라 주어 클래스는 이 파일의 소유가 아니다 — 소유로 세면 Button 이 chat.css 까지 끌고 온다.
+    주어 조각에 블록이 다른 클래스가 붙어 있으면(`.ui-tree__caret.ui-icon`) 첫 클래스의 블록만 소유이고 나머지는 문맥이다."""
     css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
-    found = set()
+    own, context = set(), set()
     for m in re.finditer(r"([^{}]+)\{", css):
         prelude = m.group(1).strip()
         if prelude.startswith("@"):
@@ -54,20 +65,35 @@ def subject_classes(css):
             parts = [x for x in re.split(r"[\s>+~]+", sel.strip()) if x]
             if not parts:
                 continue
-            own = set(CLASS_DEF.findall(parts[-1]))
-            # 주어에 ui- 클래스가 없으면(`.ui-switch input`) 그 클래스의 속을 꾸미는 규칙이므로 앞쪽 클래스도 이 파일의 정의로 센다
-            found |= own or set(CLASS_DEF.findall(sel))
-    return found
+            at = next((i for i in range(len(parts) - 1, -1, -1) if CLASS_DEF.search(parts[i])), None)
+            if at is None:
+                continue
+            subject = CLASS_DEF.findall(parts[at])
+            before = set(CLASS_DEF.findall(" ".join(parts[:at])))
+            if before:
+                context |= set(subject)
+                continue
+            block = _block(subject[0])
+            own |= {c for c in subject if _block(c) == block}
+            context |= {c for c in subject if _block(c) != block}
+    return own, context
 
 
 def css_index():
-    owner = {}
+    owner, context = {}, {}
     for f in sorted((SRC / "css").glob("*.css")):
-        for c in subject_classes(f.read_text()):
+        own, ctx = subject_classes(f.read_text())
+        for c in own:
             owner.setdefault(c, set()).add(f.name)
+        for c in ctx:
+            context.setdefault(c, set()).add(f.name)
+    # 문맥 규칙으로만 나오는 클래스는(혼자 선 정의가 어디에도 없으면) 그 문맥 파일을 정의로 본다
+    for c, files in context.items():
+        if c not in owner:
+            owner[c] = set(files)
     # 다른 CSS 가 조합 선택자로만 부른 클래스도 이름이 같은 파일을 늘 담는다(.ui-popover → popover.css)
     for c, files in owner.items():
-        same = SRC / "css" / (c[3:].split("__")[0].split("--")[0] + ".css")
+        same = SRC / "css" / (_block(c)[3:] + ".css")
         if same.exists():
             files.add(same.name)
     return owner

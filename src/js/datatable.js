@@ -1,5 +1,8 @@
 /* DataTable — 정렬·검색·선택·쪽 나눔·열 보이기를 얹은 데이터 표.
-   <div class="ui-datatable" data-ui="datatable" [data-mode="server"] [data-size="20"] [data-total="1284"]> */
+   <div class="ui-datatable" data-ui="datatable" [data-mode="server"] [data-size="20"] [data-total="1284"]
+        [data-narrow-layout="stack|scroll"] [data-narrow-select]>
+   좁은 폭(600px 미만): 기본(stack)은 행을 2~3줄 목록 모양으로 쌓는다. 열 머리 th[data-narrow] 로 칸 자리를 고른다
+   (title · end · meta · hide). scroll 은 이전처럼 표를 가로로 민다. */
 (() => {
   const CHEV_L = '<i class="ui-icon" data-icon="caret-left"></i>';
   const CHEV_R = '<i class="ui-icon" data-icon="caret-right"></i>';
@@ -7,6 +10,8 @@
   const INBOX = '<i class="ui-icon" data-icon="tray"></i>';
   const INTERACTIVE = "a,button,input,select,textarea,label,summary,[role=menuitem],[role=menuitemcheckbox],[role=menuitemradio],.ui-menu-anchor";
   const DENSITY = { compact: "ui-table--compact", comfortable: "ui-table--comfortable" };
+  const NARROW = ["title", "end", "meta", "hide"];
+  const ROW_KEYS = ["ArrowDown", "ArrowUp", "Home", "End"];
 
   function fmt(n) { return n.toLocaleString("en-US"); }
   function num(v, d) { const n = parseInt(v, 10); return isNaN(n) ? d : n; }
@@ -58,9 +63,39 @@
       page: 1, size: num(root.getAttribute("data-size"), sizeSel ? num(sizeSel.value, 20) : 20),
       total: 0,
       selected: new Set(), expanded: new Set(), hiddenCols: new Set(),
-      loading: false, timer: 0, liveTimer: 0
+      loading: false, timer: 0, liveTimer: 0,
+      focusKey: null, current: null
     };
     if (sizeSel) sizeSel.value = String(st.size);
+
+    /* ── 좁은 폭 배치 ── */
+    const stackLayout = root.getAttribute("data-narrow-layout") !== "scroll" && !root.classList.contains("ui-datatable--scroll");
+    if (stackLayout) {
+      table.classList.add("ui-table--stack");
+      if (wrap) wrap.classList.add("ui-table-wrap--stack");
+    } else {
+      root.classList.add("ui-datatable--scroll");
+    }
+    /* 열마다 좁은 폭에서의 자리. 머리의 data-narrow 가 먼저이고, 없으면 첫 글자 열이 title,
+       숫자 열·동작 열·이름 없는 열(펼침)이 end, 나머지가 meta 다. 선택 열은 CSS 가 따로 다룬다(null) */
+    const narrowRoles = (() => {
+      const list = ths();
+      const hasTitle = list.some(th => th.getAttribute("data-narrow") === "title");
+      const titleAt = hasTitle ? -1 : list.findIndex(th => th.hasAttribute("data-col") && !th.classList.contains("ui-table__num") && !th.hasAttribute("data-narrow"));
+      return list.map((th, i) => {
+        const given = th.getAttribute("data-narrow");
+        if (NARROW.includes(given)) return given;
+        if (th.classList.contains("ui-table__select")) return null;
+        if (i === titleAt) return "title";
+        if (th.classList.contains("ui-table__num") || th.classList.contains("ui-table__actions") || !th.hasAttribute("data-col")) return "end";
+        return "meta";
+      });
+    })();
+    function applyNarrow(tr) {
+      Array.prototype.forEach.call(tr.cells, (cell, i) => {
+        if (narrowRoles[i] && !cell.hasAttribute("data-narrow")) cell.setAttribute("data-narrow", narrowRoles[i]);
+      });
+    }
 
     /* ── 읽어 들이기 ── */
     function ingest(trs) {
@@ -168,8 +203,9 @@
       const tr = document.createElement("tr");
       tr.className = "ui-table__loading";
       tr.setAttribute("aria-hidden", "true");
-      ths().forEach(th => {
+      ths().forEach((th, i) => {
         const td = document.createElement("td");
+        td.setAttribute("data-narrow", narrowRoles[i] || "hide");
         if (th.hidden) td.hidden = true;
         if (th.classList.contains("ui-table__num")) td.className = "ui-table__num";
         if (th.hasAttribute("data-col")) {
@@ -214,9 +250,43 @@
       const cb = q1(tr, "td.ui-table__select input[type=checkbox]");
       if (cb) cb.checked = sel;
       if (sel) tr.setAttribute("aria-selected", "true"); else tr.removeAttribute("aria-selected");
+      if (st.current != null) {
+        if (row.key === st.current) tr.setAttribute("aria-current", "true"); else tr.removeAttribute("aria-current");
+      }
       const ex = q1(tr, ".ui-table__expand");
       if (ex) ex.setAttribute("aria-expanded", st.expanded.has(row.key) ? "true" : "false");
-      if (openable(tr)) { tr.tabIndex = 0; tr.classList.add("ui-table__row--interactive"); }
+      if (openable(tr)) {
+        tr.classList.add("ui-table__row--interactive");
+        // 행 초점은 하나만 탭 순서에 든다(roving). 어느 행이 0 인지는 그린 뒤 syncRoving 이 정한다
+        if (!tr.hasAttribute("tabindex")) tr.tabIndex = -1;
+      }
+      applyNarrow(tr);
+    }
+
+    /* ── 행 사이 키보드 이동(roving tabindex) ── */
+    function focusableRows() {
+      return Array.prototype.filter.call(tbody.querySelectorAll(":scope > tr[data-key]"), tr => openable(tr));
+    }
+    function currentRow() { return q1(tbody, ':scope > tr[data-key][aria-current="true"]'); }
+    function syncRoving() {
+      const rows = focusableRows();
+      if (!rows.length) return;
+      const active = rows.find(r => r.getAttribute("data-key") === st.focusKey) || currentRow() || rows[0];
+      rows.forEach(r => { r.tabIndex = r === active ? 0 : -1; });
+    }
+    function setCurrent(key) {
+      Array.prototype.forEach.call(tbody.querySelectorAll(':scope > tr[aria-current="true"]'), tr => { tr.removeAttribute("aria-current"); });
+      st.current = key == null ? null : String(key);
+      const row = st.current != null ? st.map[st.current] : null;
+      if (row) row.el.setAttribute("aria-current", "true");
+    }
+    /* 상세가 열려 있으면(aria-current="true" 행이 있으면) 초점이 옮겨 간 행으로 상세를 바꾼다 */
+    function moveRowFocus(tr) {
+      const follow = !!currentRow();
+      st.focusKey = tr.getAttribute("data-key");
+      syncRoving();
+      tr.focus();
+      if (follow) { setCurrent(st.focusKey); openRow(tr); }
     }
 
     function openable(tr) { return tr.hasAttribute("data-href") || tr.hasAttribute("data-open") || root.hasAttribute("data-row-open"); }
@@ -259,6 +329,7 @@
       updateFoot();
       updateSelectState();
       syncAllDetails();
+      syncRoving();
       restore();
     }
 
@@ -273,6 +344,8 @@
     function syncDetailCols(d) {
       const inner = q1(d, ":scope > td > .ui-table");
       if (!inner || !d.isConnected) return;
+      // 쌓기 모양(좁은 폭)에서는 부모 열이 없으므로 맞추지 않는다
+      if (getComputedStyle(table).display !== "table") return;
       const headRow = (inner.tHead && inner.tHead.rows[0]) || inner.rows[0];
       if (!headRow) return;
       const outer = ths().filter(th => !th.hidden).map(th => th.getBoundingClientRect().width);
@@ -472,11 +545,29 @@
       openRow(tr);
     }
 
+    /* 행 자체에 초점이 있을 때만 받는다. 행 안의 입력 칸·단추에서 누른 화살표는 그 요소의 것이다 */
     function onTbodyKey(e) {
-      if (e.key === "Enter" && e.target.matches && e.target.matches("tr[data-key]") && openable(e.target)) {
+      const tr = e.target;
+      if (!tr.matches || !tr.matches("tr[data-key]") || !openable(tr)) return;
+      if (e.key === "Enter") {
         e.preventDefault();
-        openRow(e.target);
+        openRow(tr);
+        return;
       }
+      if (!ROW_KEYS.includes(e.key) || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const rows = focusableRows();
+      const i = rows.indexOf(tr);
+      if (i < 0) return;
+      e.preventDefault();
+      const j = e.key === "Home" ? 0 : e.key === "End" ? rows.length - 1 : clamp(i + (e.key === "ArrowDown" ? 1 : -1), 0, rows.length - 1);
+      if (j !== i) moveRowFocus(rows[j]);
+    }
+    /* 누르거나 탭으로 들어온 행이 다음 탭 순서의 행이 된다 */
+    function onTbodyFocus(e) {
+      const tr = e.target.closest && e.target.closest("tr[data-key]");
+      if (!tr || !openable(tr) || tr.getAttribute("data-key") === st.focusKey) return;
+      st.focusKey = tr.getAttribute("data-key");
+      syncRoving();
     }
 
     function onTbodyChange(e) {
@@ -601,6 +692,7 @@
     thead.addEventListener("change", onTheadChange);
     tbody.addEventListener("click", onTbodyClick);
     tbody.addEventListener("keydown", onTbodyKey);
+    tbody.addEventListener("focusin", onTbodyFocus);
     tbody.addEventListener("change", onTbodyChange);
     root.addEventListener("click", onRootClick);
     root.addEventListener("ui-menu:select", onMenuSelect);
@@ -634,6 +726,7 @@
       },
       getSelection() { return Array.from(st.selected); },
       clearSelection() { clearSelection(false); },
+      setCurrent(key) { setCurrent(key); syncRoving(); },
       refresh() { render(); }
     };
     root._dt = api;
@@ -645,6 +738,7 @@
       thead.removeEventListener("change", onTheadChange);
       tbody.removeEventListener("click", onTbodyClick);
       tbody.removeEventListener("keydown", onTbodyKey);
+      tbody.removeEventListener("focusin", onTbodyFocus);
       tbody.removeEventListener("change", onTbodyChange);
       root.removeEventListener("click", onRootClick);
       root.removeEventListener("ui-menu:select", onMenuSelect);
@@ -669,6 +763,8 @@
     setLoading(el, on) { const a = get(el); if (a) a.setLoading(on); },
     getSelection(el) { const a = get(el); return a ? a.getSelection() : []; },
     clearSelection(el) { const a = get(el); if (a) a.clearSelection(); },
+    /* 상세가 열린 행을 표시한다(aria-current). 상세를 닫으면 null 로 지운다. 표시가 있는 동안 ↑↓ 이 상세를 따라 바꾼다 */
+    setCurrent(el, key) { const a = get(el); if (a) a.setCurrent(key); },
     refresh(el) { const a = get(el); if (a) a.refresh(); }
   };
 })();

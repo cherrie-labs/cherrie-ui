@@ -10,7 +10,7 @@
   font: var(--type-label); font-variant-numeric: tabular-nums;
   transition: background-color var(--duration-quick) var(--ease-smooth-out), color var(--duration-quick) var(--ease-smooth-out);
 }
-.ui-pagination__page:hover { background: var(--surface-hover); color: var(--text); }
+@media (hover: hover) { .ui-pagination__page:hover { background: var(--surface-hover); color: var(--text); } }
 .ui-pagination__page:active { background: var(--surface-pressed); }
 .ui-pagination__page[aria-current="page"] { background: var(--accent-soft); color: var(--accent-text); font-weight: 600; cursor: default; }
 .ui-pagination__gap { display: inline-flex; align-items: center; justify-content: center; min-width: var(--control-sm); height: var(--control-sm); color: var(--text-3); }

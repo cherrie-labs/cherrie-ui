@@ -57,3 +57,10 @@
 
 - 칸은 글자 폭 + 같은 좌우 여백이다. 같은 폭이 필요하면 `--block`(칸 폭이 같고 전체 폭)을 쓴다.
 - 칸이 넘치면 마지막 칸 뒤에 여백이 생기고, 더 있는 쪽 끝이 흐려진다(`data-overflow-start`·`data-overflow-end`, 코어 스크립트가 잰다).
+
+## 좁은 폭·손가락 화면
+
+- 칸 높이는 `control-md`보다 4px 낮아 손가락 화면(`pointer: coarse`)에서 40px, `--sm`은 32px 이다.
+- 누르는 칸은 97%(`scale-medium`)로 줄어든다. 움직임 줄이기 설정에서는 줄지 않고, 흰 알약도 미끄러지지 않고 바로 옮겨 간다.
+- 칸 글자의 hover 색은 마우스가 있는 화면에만 생긴다.
+- 고대비 모드(`forced-colors: active`)에서 고른 칸은 `SelectedItem` 윤곽, 포커스는 `Highlight` 윤곽이다.

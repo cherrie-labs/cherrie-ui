@@ -1,0 +1,66 @@
+# 바뀐 내용
+
+Armatura를 복사해 간 제품이 따라잡을 때 읽는 기록이다. 판 번호는 `tokens.json`의 `version`이다. 가져갈 때 맨 위 판 번호를 제품 쪽에 적어 두고, 다음에는 그 판 이후 항목만 읽는다(`SYNC.md`). 판마다 「복사해 간 제품이 고칠 것」을 먼저 읽는다. 나머지는 고치지 않아도 기존 화면이 깨지지 않는 추가다.
+
+git tag는 아직 달지 않는다. 판을 내면 `tokens.json`의 `version`을 올리고, 아래 「다음 판(미출시)」 제목을 그 번호와 날짜로 바꾼다.
+
+## 다음 판(미출시)
+
+휴대폰(390px)과 손가락 화면에서 맞는 규칙을 부품 기본값에 넣었다. 입력 칸 테두리 대비를 3:1로 올렸고, 키 컬러를 위험 빨강에서 떼어 냈다. `tokens.json`의 `version`은 아직 `1`이다.
+
+### 복사해 간 제품이 고칠 것
+
+| 무엇이 바뀌었나 | 제품이 할 일 |
+| --- | --- |
+| 토큰 `ease-bounce-strong`을 지웠다 | `var(--ease-bounce-strong)`을 `var(--ease-bounce)`로 바꾼다. 남겨 두면 그 전환은 곡선 없이 기본값으로 돈다 |
+| 입력 칸·선택 상자·OTP·숫자 입력 칸 테두리가 `border-strong`에서 `control-border`로 바뀌었다. `control-border` 값도 진해졌다(밝은 테마 `oklch(63% 0.01 260)`, 어두운 테마 `oklch(58% 0.012 260)`) | 제품이 `border-strong`을 바꿔 입력 칸 테두리를 조절했다면, 그 값을 `control-border`로 옮긴다. 두 테마의 모든 바탕 위 3:1 아래로 내리지 않는다(`check_contrast.py`가 실패한다) |
+| `border-hover`가 한 단계 진해졌다(밝은 `neutral-400`→`neutral-500`, 어두운 `neutral-500`→`neutral-400`) | 바꿀 것은 없다. 입력 칸 hover가 전보다 진하게 보인다 |
+| 어두운 테마의 선이 갈렸다. `border`는 `neutral-700`→`neutral-750`(더 어둡게), `border-strong`은 `neutral-700`→`neutral-600`(더 밝게) | 어두운 테마 화면에서 `border`와 `border-strong`이 같은 색이라고 기대한 자리가 있으면 다시 본다 |
+| 대표색이 `#EB4766`에서 `#E64885`(`oklch(64% 0.199 1)`)로 바뀌었고, `brand-50`~`900`의 색상각이 모두 1도가 되었다 | 기본 체리를 그대로 쓰는 제품은 `tokens.json`의 `brand-*` 열 단계를 새로 가져온다. 자기 대표색을 쓰는 제품은 바꿀 것이 없다 |
+| `brand.py`와 `check_contrast.py`가 `key`와 `danger`의 색상각이 30도 미만이면 실패한다 | 대표색이 빨강에 가까운 제품은 `python3 scripts/brand.py "#대표색"`을 다시 돌려 본다. 실패하면 대표색의 색상을 옮기거나 `--force`로 쓴다 |
+| 글자 스타일 `numeric`이 고정폭(IBM Plex Mono)에서 본문 글꼴(IBM Plex Sans KR)+`tabular-nums`로 바뀌었다 | `font: var(--type-numeric)` 축약을 쓰는 제품 CSS에는 `font-variant-numeric: tabular-nums`를 더한다. 축약은 이 속성을 담지 못한다. `ui-type-numeric` 클래스는 그대로 맞는다 |
+| 599px 이하 화면에서 `body`가 14/22→16/24, `body-sm`이 13/20→14/20이 된다 | 높이를 px로 못 박은 제품 요소(한 줄 칸, 고정 높이 카드)가 있으면 390px에서 넘치지 않는지 본다 |
+| 손가락 화면(`pointer: coarse`)에서 `control-md`가 40→44px, `control-sm`이 32→36px이 된다 | 단추·입력 칸 높이에 맞춰 px로 짠 배치가 있으면 휴대폰에서 다시 본다 |
+| `DataTable`이 600px 미만에서 열 머리를 숨기고 행을 두 줄 목록으로 쌓는다(기본) | 가로 스크롤을 남기려면 바깥 요소에 `data-narrow-layout="scroll"`을 단다. 쌓을 때 상태 열이 2행으로 밀리면 `th`에 `data-narrow="end"`를 단다(`patterns.md`의 「390px 목록 화면」) |
+| hover 바탕·테두리·밑줄을 `@media (hover: hover)` 안으로 옮겼다(hover가 있는 부품 거의 전부) | 제품 CSS가 부품의 `:hover`를 덮어썼다면 같은 `@media`로 감싼다. 감싸지 않으면 손가락 화면에서 누른 뒤 hover 모양이 남는다 |
+| `ui-btn[aria-busy="true"]`가 포인터 누름과 Enter·Space를 모두 막는다 | 진행 중 단추에 클릭 처리기를 따로 달아 두 번 보내기를 막던 코드는 지워도 된다. 진행 중에도 눌려야 하는 단추에는 `aria-busy`를 달지 않는다 |
+| `SelectableCard` 가격(`__price`) 글자가 `heading-1`에서 `title`로 작아졌다 | 큰 가격을 원하면 제품 층에서 덮는다 |
+| 앱 틀(`AppShell`) 사이드 영역이 `bg-subtle` 바탕과 오른쪽 선에서 `bg-side` 바탕, 선 없음으로 바뀌었다. 사이드의 지금 항목은 흰 면(`surface`)+`shadow-xs`+1px `border` 고리다 | 사이드 바탕이나 지금 항목을 제품 CSS로 칠했다면 지운다. 사이드바를 앱 틀 밖에서 쓰거나 서랍 안에 두면 지금처럼 `accent-soft`다 |
+
+### 새로 생긴 것
+
+- **토큰:** `bg-side`·`bg-side-hover`(앱 틀 사이드), `shadow-xs`(회색 사이드 위 지금 항목), `key-solid-pressed`, `danger-hover`·`danger-pressed`·`text-on-danger`(위험 단추). 위험 단추는 이제 hover·누름 색이 따로 있다.
+- **프리셋:** `data-preset="consumer"`. 상점·가입처럼 손님이 보는 화면 묶음의 최상위 요소에 달면 주 단추가 검정 대신 체리 면이 된다. 기본값은 여전히 검정이다(`README.md`의 「색 — 두 층」).
+- **부품:** `ActionBar`(화면 주 동작 1~2개, 768px 미만에서 바닥에 붙음).
+- **변형:** `ui-badge--subtle`(회색 바탕, 점만 상태색), `ui-alert--outline`(흰 바탕, 테두리, 아이콘만 상태색), `ui-stat-group--joined`(통계 타일을 한 면으로), `ui-stat-group[data-format="exact|compact"]`, `ui-card--product`와 `ui-card__price`(상품 격자 카드), `ui-progress-track`과 `ui-progress__mark`(진행 막대 위 「오늘」 눈금), `ui-heading--display-lg`(랜딩 첫 제목), `ui-table-wrap--stack`·`ui-table--stack`(마크업 표 쌓기).
+- **차트:** `series[].role = "current" | "comparison"`(지금 계열은 키 색, 비교 계열은 회색), `spec.partialFrom` 또는 행의 `partial: true`(집계가 끝나지 않은 구간을 옅은 막대·점선으로).
+- **FilterBar:** 거르기 묶음에 `data-narrow="sheet"`를 달면 600px 미만에서 「필터 N」 단추 뒤 시트로 접힌다.
+- **DataTable:** `th[data-narrow="title|end|meta|hide"]`, `data-narrow-select`, `Armatura.datatable.setCurrent(표, 키 | null)`(상세를 연 행에 `aria-current="true"`, 표시가 있는 동안 ↑↓가 옆 행 상세를 연다). 행 키보드 이동(↑↓ Home End Enter).
+- **누름 표시:** 단추·토글 단추·분할 선택 칸·필터 칩은 누르는 동안 `scale-medium`(0.97)으로 줄어든다. 행·메뉴 항목·탭·날짜 칸·트리 항목은 누르는 동안 `surface-pressed`를 칠한다.
+- **접근성:** 고대비 모드(`forced-colors`)에서 선택 상태는 `SelectedItem` 윤곽, 포커스는 `Highlight`. 손가락 화면에서 아이콘 단추·`xs` 단추의 누름 범위가 44px.
+- **문서:** `README.md`의 「사진」 절, `patterns.md`의 「상태 낱말을 색에 놓는 대응표」·「390px 목록 화면」·「데이터 화면의 밀도」, `copy.md`의 「위치 단어와 조작 설명」, `README.md` 부품 수 자동 채움(`<!-- count:components -->`).
+
+### 390px에서 달라지는 것
+
+| 부품 | 390px에서 |
+| --- | --- |
+| 글자 | 본문 16px, 표 칸 14px |
+| `FilterBar` | 첫 줄에 검색 칸·「필터 N」·동작 아이콘. `data-narrow="sheet"` 묶음은 시트로 |
+| `DataTable` | 행이 두 줄 목록(1행 제목·끝 칸, 2행 meta). 행 최소 높이 44px, 가로 스크롤과 고정 열은 꺼짐 |
+| `Table` | 기본은 지금처럼 가로 스크롤. `ui-table--stack`을 달면 `DataTable`처럼 쌓임 |
+| `ActionBar` | 스크롤 상자 바닥에 붙음. 단추 높이 48px, 폭을 반씩 |
+| `AppShell` | 767px 이하에서 사이드가 숨고 서랍으로 열림(전과 같음). 서랍 안 지금 항목은 `accent-soft` |
+| `ui-stat-group--joined` | 2열, 칸 사이에만 1px 선 |
+| `ui-heading--display-lg` | `display` 크기(36/40)로 내려감 |
+| 손가락 화면 전체 | hover 모양이 누른 뒤 남지 않음. 기본 단추·입력 칸 44px |
+
+### 알려진 한계
+
+- `Combobox`·`MultiSelect`·`TagInput`의 입력 틀 테두리(`src/css/listbox.css`)는 이번 판 작업 중 `control-border`로 옮기는 일이 남아 있다. 판을 내기 전에 확인한다.
+- `Tag` 지우기 단추(16px)와 `Slider` 손잡이(18px)는 누름 범위를 44px로 넓히지 않았다. 이웃 요소와 누름 범위가 겹친다.
+- `DataTable` 쌓기에서는 열 머리를 화면에서 숨기므로 정렬 단추가 보이지 않는다. 좁은 폭용 정렬 선택은 아직 없다.
+- 샘플 사이트 상품 사진은 바꾸지 않았다(`README.md`의 「사진」).
+
+## 1 — 2026-12-06
+
+이 기록을 시작한 판이다. `origin/main`을 병합한 시점(커밋 `45264e0`)의 상태이고, 그 전 변경은 `git log`에 있다.

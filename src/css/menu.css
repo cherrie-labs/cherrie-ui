@@ -17,7 +17,8 @@
   border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text);
   font: 400 var(--type-label-size)/var(--type-label-line) var(--font-sans); text-align: left; text-decoration: none; cursor: pointer;
 }
-.ui-menu__item:hover, .ui-menu__item:focus-visible { background: var(--surface-hover); }
+@media (hover: hover) { .ui-menu__item:hover { background: var(--surface-hover); } }
+.ui-menu__item:focus-visible { background: var(--surface-hover); }
 .ui-menu__item:active { background: var(--surface-pressed); }
 .ui-menu__item:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
 .ui-menu__item svg { flex: none; width: var(--icon-sm); height: var(--icon-sm); color: var(--text-2); }

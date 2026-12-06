@@ -54,6 +54,30 @@
       <li class="ui-progress-steps__step"><span class="ui-sr-only">알림 설정 전</span></li>
     </ol>
   </section>
+  <section>
+    <div class="pv-cap">기준 눈금 — 이번 달 예산, 오늘은 60% 지점(72% 썼으니 기준보다 많이 씀)</div>
+    <div class="pv-col">
+      <div class="ui-progress-field">
+        <div class="ui-progress-field__head">
+          <span class="ui-progress-field__label" id="pv-food">식비</span>
+          <span class="ui-progress-field__value">432,000원 / 600,000원</span>
+        </div>
+        <div class="ui-progress-track">
+          <div class="ui-progress ui-progress--warning" role="progressbar" aria-labelledby="pv-food" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" style="--_v:.72"><div class="ui-progress__bar"></div></div>
+          <span class="ui-progress__mark" style="--_at:60" aria-hidden="true"><span class="ui-progress__mark-label">오늘</span></span>
+        </div>
+      </div>
+      <div class="ui-progress-field">
+        <div class="ui-progress-field__head">
+          <span class="ui-progress-field__label" id="pv-early">달 초 — 눈금이 왼쪽 끝 가까이</span>
+        </div>
+        <div class="ui-progress-track">
+          <div class="ui-progress" role="progressbar" aria-labelledby="pv-early" aria-valuemin="0" aria-valuemax="100" aria-valuenow="4" style="--_v:.04"><div class="ui-progress__bar"></div></div>
+          <span class="ui-progress__mark" style="--_at:3" aria-hidden="true"><span class="ui-progress__mark-label">오늘(2일)</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
 </div>
 <script>
   (() => {

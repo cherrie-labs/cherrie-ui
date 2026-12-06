@@ -9,7 +9,7 @@
 | 파일 | 화면 | 쓰는 컴포넌트 |
 | --- | --- | --- |
 | `index.html` | 내 할 일. 오늘·이번 주 마감(지난 것부터), 마감 지남 알림, 요약 숫자, 나에게 배정된 이슈, 알림(읽지 않은 수, 모두 읽음), 프로젝트 진행률, 팀 최근 활동. 위 막대의 알림 단추(모든 쪽)는 같은 알림을 Popover로 연다 | AppShell, SidebarNav, Menu(팀 바꾸기), Popover(알림), Drawer(휴대폰 메뉴), Heading, Alert, Stat, Grid, Section, List, Table, Badge, Progress, Timeline, Avatar, EmptyState, Skeleton, Toast |
-| `issues.html` | 이슈. 목록(정렬·검색·상태 거르기·쪽 넘김·여러 건 고르기)과 상태별 보드를 SegmentedControl로 바꾼다. 라벨·담당자는 MultiSelect로 거른다. 목록의 라벨 칸은 세 개까지만 한 줄에 두고 나머지를 「+N」으로 접는다. 행·카드를 누르면 서랍에 상세가 열리고, 상태·담당자·마감일을 바꾸면 알림에 「되돌리기」가 붙는다. 행·카드에서 오른쪽 클릭(길게 누르기, 메뉴 키)으로 상태 바꾸기·담당자 지정·주소와 번호 복사·삭제를 한다(서랍에도 같은 동작이 있다). `?project=`로 열면 프로젝트 표지 자리가 생긴다 | DataTable, SegmentedControl, MultiSelect, Tag, OverflowList(라벨 칸), ContextMenu(행·카드), Card(눌리는 카드), ScrollArea(가로), Drawer, Select, Combobox, DateInput, Markdown(`ui-prose`), Checkbox, Progress, TextField, Timeline, Dialog, FormLayout, FieldValidate, AspectRatio, Toast |
+| `issues.html` | 이슈. 목록(정렬·검색·상태 거르기·쪽 넘김·여러 건 고르기)과 상태별 보드를 SegmentedControl로 바꾼다. 라벨·담당자는 MultiSelect로 거른다. 목록의 라벨 칸은 세 개까지만 한 줄에 두고 나머지를 「+N」으로 접는다. 행·카드를 누르면 1024px 이상에서는 앱 틀 상세 칸(480px, 비모달)에, 그보다 좁으면 서랍에 상세가 열린다. 상세 칸이 열린 동안 목록에서 ↑↓로 행을 옮기면 상세가 따라 바뀐다. 표는 `ui-table--compact`이고, 600px보다 좁으면 행이 목록 모양(1행 제목·상태, 2행 번호·우선순위·담당자·마감일)으로 쌓인다. 상태·담당자·마감일을 바꾸면 알림에 「되돌리기」가 붙는다. 행·카드에서 오른쪽 클릭(길게 누르기, 메뉴 키)으로 상태 바꾸기·담당자 지정·주소와 번호 복사·삭제를 한다(서랍에도 같은 동작이 있다). `?project=`로 열면 프로젝트 표지 자리가 생긴다 | DataTable(`th[data-narrow]`, `setCurrent`), AppShell 상세 칸, SegmentedControl, MultiSelect, Tag, OverflowList(라벨 칸), ContextMenu(행·카드), Card(눌리는 카드), ScrollArea(가로), Drawer, Select, Combobox, DateInput, Markdown(`ui-prose`), Checkbox, Progress, TextField, Timeline, Dialog, FormLayout, FieldValidate, AspectRatio, Toast |
 | `calendar.html` | 일정. 달력에서 날을 고르면 그날 마감인 이슈가 보이고, 아래 표에 이달 마감이 날짜별로 모인다. 이슈를 누르면 같은 서랍이 열린다 | Calendar(`Armatura.calendar.mount`), Card, List, Table, Badge, Drawer와 위 서랍 부품 |
 | `team.html` | 팀원(TemplateSettings 참고). 접속 상태(접속 중·자리 비움·오프라인, 마지막 활동 기준), 역할 바꾸기(바로 적용, 되돌리기), 마지막 관리자 지키기, 현지 시각과 서울과의 시차, 초대 대기(만료·다시 보내기·취소), 팀원 초대 폼, 내보내기 확인 대화상자 | Table, StatusDot, Select, Avatar, List, Badge, FormLayout, TextField, FieldValidate, Dialog, EmptyState, Toast |
 
@@ -21,8 +21,8 @@
 | `assets/data/catalog.js` | 손으로 적은 값. 상태 4개와 색, 우선순위 4단계, 라벨 14개, 팀 2개와 프로젝트, 이슈 제목 틀 20개 × 화면 이름, 설명(마크다운) 틀 3개, 하위 작업, 댓글, 일부러 넣는 긴 값 |
 | `assets/data/generate.js` | 팀원·초대와 이슈를 만들고, 이슈마다 만든 날 → 배정 → 상태 변화 → 댓글 순서로 활동 기록을 만든다. 나에게 배정된 오늘·이번 주 마감, 마감 지남, 긴 제목, 라벨 많은 이슈, 담당자 없는 긴급 이슈는 늘 생기게 채운다 |
 | `assets/app.js` | 네 쪽이 함께 쓰는 조각: 알림 목록과 읽음 상태(`App.notifications`, 탭을 닫을 때까지 sessionStorage에 둔다. 내 할 일의 알림 절과 위 막대의 Popover가 같이 쓴다), 시나리오·팀 주소 값 유지, 불러오는 중·오류·다시 시도, 사이드바 개수, 상태·우선순위·담당자·마감일·라벨 그리기, 「로/으로」 고르기, 사진 고르기 |
-| `assets/shell.js` | 사이드바(팀 바꾸기 메뉴, 쪽, 프로젝트와 열린 이슈 수, 샘플 모음 링크), 상단 막대(알림 단추와 Popover), 휴대폰 메뉴 서랍 |
-| `assets/issue-detail.js` | 이슈 상세 서랍의 내용과 바꾸기·되돌리기 배선 |
+| `assets/shell.js` | 사이드바(팀 바꾸기 메뉴, 쪽, 프로젝트와 열린 이슈 수, 샘플 모음 링크), 상단 막대(알림 단추와 Popover), 휴대폰 메뉴 서랍, 767px 이하의 아래 탭 막대(네 화면과 서랍을 여는 「더 보기」, `../shared/tab-bar.js`) |
+| `assets/issue-detail.js` | 이슈 상세의 내용과 바꾸기·되돌리기 배선. `controller(data, store, host)`에 `../shared/detail-host.js`의 그릇을 주면 화면 폭에 따라 칸이나 서랍에 연다(이슈 쪽). 일정 쪽은 그릇 없이 서랍만 쓴다 |
 
 faker 한국어판의 사용자 이름 생성기는 깨진 문자열을 내서 메일 주소는 직접 조합한다(`…@hanmadang.example`). 이슈 제목과 설명은 faker가 영어나 무의미한 문장을 내서 `catalog.js`에 손으로 적었다.
 
@@ -48,7 +48,7 @@ faker 한국어판의 사용자 이름 생성기는 깨진 문자열을 내서 �
 | `issues.html?view=board` | 보드 보기 |
 | `issues.html?project=checkout` | 그 프로젝트만. 표지 자리가 생긴다(`migration`은 표지 없음) |
 | `issues.html?assignee=me` · `?label=접근성` | 거르기를 걸고 연다. 여러 값은 쉼표로 잇는다 |
-| `issues.html?open=APP-12` | 그 이슈의 서랍을 연다. `open=long`은 긴 제목 이슈, `open=status:검토 중`은 그 상태의 첫 이슈 |
+| `issues.html?open=APP-12` | 그 이슈의 상세를 연다(1024px 이상은 상세 칸, 그 아래는 서랍). `open=long`은 긴 제목 이슈, `open=status:검토 중`은 그 상태의 첫 이슈 |
 | `issues.html?act=menu` | 첫 행(`&view=board`면 첫 카드)의 오른쪽 클릭 메뉴를 연 채로 연다 |
 | `?act=noti` | 어느 쪽이든 위 막대의 알림 팝오버를 연 채로 연다 |
 | `issues.html?act=new` | 새 이슈 대화상자. `&invalid=1`이면 지난 마감일을 넣고 빈 제목으로 제출한다 |
@@ -97,3 +97,5 @@ faker 한국어판의 사용자 이름 생성기는 깨진 문자열을 내서 �
 고친 기록(2026-12-06): 이슈 목록 768–1024px에서 라벨 태그가 세로로 쌓여 행 높이가 들쭉날쭉하던 것은 라벨 칸을 OverflowList(한 줄, 세 개까지)로 바꾸면서 사라졌다. 표가 가로로 스크롤되는 것(1440px에서 약 50px)은 그대로다.
 
 고친 기록(2026-12-06, 샘플 화면 검토): 일정 쪽 달력과 표를 두 칸(1023px 아래 한 칸)으로 나눴다. 보드 열은 화면 높이 안에서 따로 스크롤하고, 카드 바닥에 우선순위·짧은 마감(「3일 지남」, 날짜는 title로)·아바타를 둔다. 서랍 바닥은 삭제(위험 글자 단추)를 왼쪽에 떼어 두고 닫기를 주 단추로 했다. 팀 역할 칸 폭을 넓히고, 알림 팝오버 폭을 384px로 고정해 시간을 메타 줄로 옮겼다. 390px 표(내 할 일·이슈·팀)는 상태 칸을 감추고 첫 칸 아래 줄에 상태 배지를 보인다. 휴대폰 서랍에서 브랜드가 두 번 나오던 것을 뺐다.
+
+고친 기록(2026-12-06, 모바일 CSS 작업): 이슈 목록 표를 compact로 바꾸고 열마다 좁은 폭 자리(`th[data-narrow]`)를 정했다. 전에 쓰던 샘플 전용 좁은 폭 줄(`app-narrow`, `app-wide`)은 이슈 목록에서 걷었다. 넓은 화면의 상세를 모달 서랍 대신 앱 틀 상세 칸으로 열고, 목록의 위치 안내 문장(「오른쪽에 상세가 열립니다」)을 지웠다. 767px 이하에서는 상단 막대의 메뉴 단추 대신 아래 탭 막대(MobileNav)를 쓴다. 팀 바꾸기와 프로젝트 목록은 탭 막대의 「더 보기」가 여는 서랍에 남는다.

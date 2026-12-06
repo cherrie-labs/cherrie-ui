@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
 <link rel="stylesheet" href="../../../tokens.css">
 <link rel="stylesheet" href="../../../components/bundle.css">
+<link rel="stylesheet" href="../shared/tab-bar.css">
 <link rel="stylesheet" href="assets/app.css">
 </head>
 <body class="ui-root">
@@ -22,7 +23,7 @@
             <h2 class="ui-heading ui-heading--1">거래 내역</h2>
             <div class="ui-heading-row__actions"><button type="button" class="ui-btn ui-btn--primary" id="open-add"><i class="ui-icon" data-icon="plus"></i>거래 추가</button></div>
           </div>
-          <p class="ui-heading__desc">행을 누르면 오른쪽에서 분류와 메모를 고치고 한 거래를 여러 분류로 나눕니다. 왼쪽 상자로 여러 건을 골라 분류를 한꺼번에 바꿉니다.</p>
+          <p class="ui-heading__desc">거래를 고르면 분류와 메모를 고치고 한 거래를 여러 분류로 나눕니다. 여러 건을 골라 분류를 한꺼번에 바꿀 수도 있습니다.</p>
         </div>
         <div id="view">
           <div class="ui-stack ui-stack--16" aria-hidden="true">
@@ -170,6 +171,7 @@
 </dialog>
 
 <script src="../shared/sample-link.js"></script>
+<script src="../shared/tab-bar.js"></script>
 <script src="assets/shell.js"></script>
 <script src="../../../components/bundle.js"></script>
 <script src="../shared/lib/faker-ko-10.6.0.min.js"></script>

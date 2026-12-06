@@ -43,6 +43,9 @@
   drawer.innerHTML = `<section class="ui-drawer ui-drawer--left"><div class="ui-drawer__head"><h2 class="ui-drawer__title">한마당</h2><button type="button" class="ui-drawer__close" data-ui-close aria-label="메뉴 닫기"><i class="ui-icon" data-icon="x"></i></button></div><div class="ui-drawer__body"><nav class="ui-sidebar" data-ui="sidebar" aria-label="주 메뉴">${nav("-m")}</nav></div></section>`;
   shell.appendChild(drawer);
 
+  /* 767px 이하: 메뉴 단추 대신 아래 탭 막대. 네 화면 뒤 「더 보기」가 팀 전환·프로젝트가 있는 서랍을 연다 */
+  SampleTabBar.mount(NAV.concat([{ open: "nav", icon: "dots-three", label: "더 보기" }]), project ? "" : page);
+
   /* 팀을 고르면 같은 쪽을 그 팀으로 다시 연다 */
   document.addEventListener("ui-menu:select", e => {
     const item = e.detail && e.detail.item;

@@ -1,6 +1,7 @@
 """JS 는 ES2022 문법으로 쓴다(README 「행동(스크립트)」). 다시 var 가 들어오면 종료 코드 1.
 검사 대상: src/js/*.js, components/standalone.js, components/*/preview.html 의 인라인 <script>,
-examples/sample-site 의 JS 와 HTML 인라인 <script>(외부 묶음 shared/lib 와 생성물 system/assets/data.js 는 뺀다)."""
+examples/sample-site 의 JS 와 HTML 인라인 <script>(외부 묶음 shared/lib 와 생성물 system/assets/data.js 는 뺀다).
+src/ 아래 낯선 파일도 막는다: src/css 에는 .css, src/js 에는 .js 만 둔다(sed -i 백업 *-E 같은 파일이 묶음에 섞이지 않게)."""
 import re
 import sys
 
@@ -28,8 +29,24 @@ def sources():
             yield f, m.group(1)
 
 
+# src/ 아래 폴더별로 둘 수 있는 확장자. 여기 없는 폴더나 확장자는 낯선 파일이다.
+SRC_ALLOWED = {"css": ".css", "js": ".js"}
+
+
+def stray_src_files():
+    out = []
+    for f in sorted((ROOT / "src").rglob("*")):
+        if f.is_dir() or f.name == ".DS_Store":
+            continue
+        rel = f.relative_to(ROOT / "src")
+        allowed = SRC_ALLOWED.get(rel.parts[0]) if len(rel.parts) > 1 else None
+        if allowed is None or f.suffix != allowed:
+            out.append(f"{f.relative_to(ROOT)}: src/ 에 둘 수 없는 파일 — src/css 는 .css, src/js 는 .js 만 둔다")
+    return out
+
+
 def main():
-    bad = []
+    bad = stray_src_files()
     for f, text in sources():
         for m in VAR.finditer(text):
             line = text.count("\n", 0, m.start()) + 1
@@ -37,7 +54,7 @@ def main():
     if bad:
         print("\n".join(bad))
         sys.exit(1)
-    print("var 없음")
+    print("var 없음, src/ 에 낯선 파일 없음")
 
 
 if __name__ == "__main__":

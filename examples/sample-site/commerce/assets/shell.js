@@ -31,18 +31,7 @@
   drawer.setAttribute("aria-label", "주 메뉴");
   drawer.innerHTML = `<section class="ui-drawer ui-drawer--left"><div class="ui-drawer__head"><h2 class="ui-drawer__title">소담 공방</h2><button type="button" class="ui-drawer__close" data-ui-close aria-label="메뉴 닫기"><i class="ui-icon" data-icon="x"></i></button></div><div class="ui-drawer__body"><nav class="ui-sidebar" data-ui="sidebar" aria-label="주 메뉴">${list()}${SampleLink.sidebarGroup()}</nav></div></section>`;
   shell.appendChild(drawer);
-})();
 
-/* 운영자 사진. shared/images.js 는 이 파일보다 뒤에 불리므로 문서가 다 읽힌 뒤에 붙인다.
-   사진이 없거나 못 받으면 글자 아바타(김) 그대로 둔다. */
-window.addEventListener("DOMContentLoaded", () => {
-  const src = window.SampleImages?.people?.[0]?.src;
-  const avatar = document.querySelector(".ui-app-shell__actions .ui-avatar");
-  if (!src || !avatar) return;
-  const letter = avatar.textContent;
-  const img = new Image();
-  img.alt = "";
-  img.addEventListener("load", () => { avatar.replaceChildren(img); });
-  img.addEventListener("error", () => { avatar.textContent = letter; });
-  img.src = src;
-});
+  /* 767px 이하: 메뉴 단추 대신 아래 탭 막대로 네 화면을 오간다 */
+  SampleTabBar.mount(NAV, page);
+})();

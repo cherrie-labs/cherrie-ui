@@ -11,8 +11,20 @@
   grid-template-rows: var(--_top) minmax(0, 1fr);
   grid-template-areas: "side top" "side main";
 }
-.ui-app-shell__side { grid-area: side; min-height: 0; overflow-y: auto; overflow-x: hidden; background: var(--bg-subtle); }
-.ui-app-shell__side .ui-sidebar { min-height: 100%; padding-top: 0; }
+/* 사이드 영역만 회색(bg-side)이고 본문(__main)은 흰 bg 다. 두 영역 사이에는 선을 긋지 않는다 — 바탕 차이가 경계다 */
+.ui-app-shell__side { grid-area: side; min-height: 0; overflow-y: auto; overflow-x: hidden; background: var(--bg-side); }
+.ui-app-shell__side .ui-sidebar { min-height: 100%; padding-top: 0; background: none; border-right: 0; }
+/* 회색 사이드 위의 항목: hover 는 bg-side-hover(surface-hover 는 회색 위에서 거의 안 보인다), 눌림은 surface-pressed.
+   현재 위치는 흰 면(surface) + 옅은 그림자 + 1px 테두리 고리다. 아이콘은 key, 개수는 text-2.
+   사이드바를 앱 틀 밖에서 단독으로 쓸 때와 서랍 안에서는 sidebar.css 의 accent-soft 규칙이 그대로 간다 */
+@media (hover: hover) {
+  .ui-app-shell__side :is(.ui-sidebar__item, .ui-sidebar__sublink):hover { background: var(--bg-side-hover); }
+}
+.ui-app-shell__side :is(.ui-sidebar__item, .ui-sidebar__sublink):active { background: var(--surface-pressed); }
+.ui-app-shell__side :is(.ui-sidebar__item, .ui-sidebar__sublink)[aria-current="page"] {
+  background: var(--surface); color: var(--text); box-shadow: var(--shadow-xs), 0 0 0 1px var(--border);
+}
+.ui-app-shell__side .ui-sidebar__item[aria-current="page"] .ui-sidebar__count { color: var(--text-2); }
 /* 사이드바 이름 줄은 상단 막대와 같은 높이·같은 아래 선 — 화면을 가로지르는 선 하나가 된다 */
 .ui-app-shell__side .ui-sidebar__brand { min-height: var(--_top); margin-inline: calc(-1 * var(--space-12)); padding: 0 var(--space-20); border-bottom: 1px solid var(--border); }
 .ui-app-shell__top {
@@ -75,7 +87,7 @@
 @container ui-app-shell (min-width: 768px) and (max-width: 1023px) {
   .ui-app-shell--rail .ui-app-shell__grid { --_side: 64px; }
   .ui-app-shell--rail .ui-app-shell__side .ui-sidebar { width: 64px; padding-inline: var(--space-8); align-items: center; }
-  .ui-app-shell--rail .ui-app-shell__side .ui-sidebar__brand { margin-inline: calc(-1 * var(--space-8)); padding-inline: 0; display: block; text-align: center; align-content: center; font-size: 0; line-height: 24px; }
+  .ui-app-shell--rail .ui-app-shell__side .ui-sidebar__brand { margin-inline: calc(-1 * var(--space-8)); padding-inline: 0; display: block; text-align: center; align-content: center; font-size: 0; line-height: var(--type-heading-3-line); }
   .ui-app-shell--rail .ui-app-shell__side .ui-sidebar__brand::first-letter { font-size: var(--type-heading-3-size); }
   .ui-app-shell--rail .ui-app-shell__side .ui-sidebar__group { width: 100%; }
   .ui-app-shell--rail .ui-app-shell__side .ui-sidebar__item { justify-content: center; padding: 0; }

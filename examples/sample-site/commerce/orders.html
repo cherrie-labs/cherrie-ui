@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
 <link rel="stylesheet" href="../../../tokens.css">
 <link rel="stylesheet" href="../../../components/bundle.css">
+<link rel="stylesheet" href="../shared/tab-bar.css">
 <link rel="stylesheet" href="assets/app.css">
 </head>
 <body class="ui-root">
@@ -20,7 +21,7 @@
         <div id="banner"></div>
         <div class="ui-heading-group">
           <h2 class="ui-heading ui-heading--1">주문</h2>
-          <p class="ui-heading__desc">행을 누르면 오른쪽에 주문 내용과 처리 기록이 열립니다. 왼쪽 상자로 여러 건을 골라 한 번에 처리할 수 있습니다.</p>
+          <p class="ui-heading__desc">주문을 고르면 상품·결제·배송지와 처리 기록을 봅니다. 여러 건을 골라 한 번에 출고할 수 있습니다.</p>
         </div>
         <div id="view">
           <div class="ui-stack ui-stack--16" aria-hidden="true">
@@ -32,6 +33,13 @@
         </div>
       </div>
     </main>
+    <aside class="ui-app-shell__detail app-pane" id="detail-pane" aria-labelledby="detail-pane-title" hidden>
+      <div class="ui-app-shell__detail-head">
+        <h2 class="ui-app-shell__detail-title" id="detail-pane-title">주문</h2>
+        <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-ui-close aria-label="상세 닫기"><i class="ui-icon" data-icon="x"></i></button>
+      </div>
+      <div class="app-pane__slot" data-detail-slot></div>
+    </aside>
   </div>
 </div>
 
@@ -74,6 +82,7 @@
 </dialog>
 
 <script src="../shared/sample-link.js"></script>
+<script src="../shared/tab-bar.js"></script>
 <script src="assets/shell.js"></script>
 <script src="../../../components/bundle.js"></script>
 <script src="../shared/lib/faker-ko-10.6.0.min.js"></script>
@@ -81,6 +90,7 @@
 <script src="assets/data/catalog.js"></script>
 <script src="assets/data/generate.js"></script>
 <script src="assets/app.js"></script>
+<script src="../shared/detail-host.js"></script>
 <script src="assets/order-detail.js"></script>
 <script>
 App.boot((data, view) => {
@@ -102,32 +112,38 @@ App.boot((data, view) => {
     return `<label class="ui-check"><input type="checkbox" aria-label="${esc(label)}"><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></label>`;
   }
   function row(o) {
-    return `<tr data-key="${o.key}"><td class="ui-table__select">${check(`${o.key} 고르기`)}</td><td data-col="no" data-value="${o.key} ${esc(o.recipient)} ${esc(o.customer.name)}"><span class="ui-table__primary ui-table__nowrap">${o.key}</span><span class="ui-table__sub ui-table__truncate">${esc(o.recipient)}${o.gift ? " · 선물" : ""}</span><span class="app-narrow">${App.badge(o.status)}<span class="ui-table__sub">${App.won(o.amounts.total)}</span></span></td><td data-col="product" data-value="${esc(o.lines.map(l => l.name).join(" "))}"><span class="ui-table__truncate">${esc(o.summary)}</span><span class="ui-table__sub">${o.itemCount}개</span></td><td data-col="status" data-value="${o.status}" class="app-wide">${App.badge(o.status)}</td><td data-col="pay" data-value="${o.payment}">${esc(o.payment)}</td><td class="ui-table__num" data-col="amount" data-value="${o.amounts.total}">${App.won(o.amounts.total)}${o.refund ? `<span class="ui-table__sub">환불 ${App.won(o.refund)}</span>` : ""}</td><td data-col="at" data-value="${o.ts}">${F.date(o.ts)}</td></tr>`;
+    return `<tr data-key="${o.key}"><td class="ui-table__select">${check(`${o.key} 고르기`)}</td><td data-col="no" data-value="${o.key} ${esc(o.recipient)} ${esc(o.customer.name)}"><span class="ui-table__primary ui-table__nowrap">${o.key}</span><span class="ui-table__sub ui-table__truncate">${esc(o.recipient)}${o.gift ? " · 선물" : ""}</span></td><td data-col="product" data-value="${esc(o.lines.map(l => l.name).join(" "))}"><span class="ui-table__truncate">${esc(o.summary)}</span><span class="ui-table__sub">${o.itemCount}개</span></td><td data-col="status" data-value="${o.status}">${App.badge(o.status)}</td><td data-col="pay" data-value="${o.payment}" data-collapse>${esc(o.payment)}</td><td class="ui-table__num" data-col="amount" data-value="${o.amounts.total}">${App.won(o.amounts.total)}${o.refund ? `<span class="ui-table__sub">환불 ${App.won(o.refund)}</span>` : ""}</td><td data-col="at" data-value="${o.ts}">${F.date(o.ts)}</td></tr>`;
   }
+  /* 상태 칩은 화면 코드가 직접 거른다. 좁은 폭에서 칩 묶음이 「필터 N」 시트(body 아래)로 옮겨 가므로
+     데이터 표의 위임 거르기(data-dt-filter) 대신 묶음에 붙인 click 으로 받는다 */
+  let picked = new Set();
+  function inStatus(o) { return !picked.size || picked.has(o.status); }
   function statusTags() {
     return Object.keys(C.STATUS).filter(s => (group === "all" || C.STATUS[s].group === group) && orders.some(o => o.status === s))
-      .map(s => `<button type="button" class="ui-tag ui-tag--filter" aria-pressed="false" data-dt-filter data-col="status" data-value="${s}"><span class="app-tone-dot${C.STATUS[s].tone ? ` app-tone-dot--${C.STATUS[s].tone}` : ""}" aria-hidden="true"></span>${s}</button>`).join("");
+      .map(s => `<button type="button" class="ui-tag ui-tag--filter" aria-pressed="${picked.has(s)}" data-status="${s}"><span class="app-tone-dot${C.STATUS[s].tone ? ` app-tone-dot--${C.STATUS[s].tone}` : ""}" aria-hidden="true"></span>${s}</button>`).join("");
   }
   function segment() {
     return C.GROUPS.map(g => `<label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="grp" value="${g.key}"${g.key === group ? " checked" : ""}><span>${g.label} ${F.number(count(g.key))}</span></label>`).join("");
   }
 
   view.innerHTML =
-    `<div class="ui-stack ui-stack--16"><div class="ui-segmented" data-ui="segmented" role="radiogroup" aria-label="주문 묶음" id="groups"><span class="ui-segmented__thumb" aria-hidden="true"></span>${segment()}</div><div class="ui-datatable" id="orders" data-ui="datatable" data-size="20" data-row-open><div class="ui-datatable__head"><div class="ui-datatable__toolbar"><div class="ui-input-wrap ui-datatable__search"><i class="ui-icon" data-icon="magnifying-glass"></i><input class="ui-input ui-input--sm" type="search" data-dt="search" placeholder="주문 번호·이름·상품으로 찾기" aria-label="주문 검색"></div><span class="ui-tooltip-anchor" data-ui="tooltip"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" id="reload" aria-label="목록 새로고침" aria-describedby="tip-reload"><i class="ui-icon" data-icon="arrow-clockwise"></i></button><span class="ui-tooltip ui-tooltip--bottom" id="tip-reload" role="tooltip">새로고침</span></span><div class="ui-datatable__filters" role="group" aria-label="상태로 거르기" id="status-tags">${statusTags()}</div></div><div class="ui-datatable__bulk" role="group" aria-label="고른 주문 일괄 동작"><span class="ui-datatable__count"><span data-dt="count">0</span>건 고름</span><div class="ui-datatable__bulk-actions"><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-action="ship">송장 자동 발급하고 출고</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-action="export">엑셀로 받기</button></div><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-datatable__bulk-end" data-dt="clear">고르기 해제</button></div></div><div class="ui-table-wrap ui-table-wrap--scroll" style="--_max: 64vh"><table class="ui-table"><caption class="ui-sr-only">주문 목록</caption><thead><tr><th scope="col" class="ui-table__select">${check("이 쪽의 주문 모두 고르기")}</th><th scope="col" data-col="no" data-type="text" aria-sort="none">주문</th><th scope="col" data-col="product" data-type="text" aria-sort="none">상품</th><th scope="col" data-col="status" data-type="text" aria-sort="none" class="app-wide">상태</th><th scope="col" data-col="pay" data-type="text" aria-sort="none">결제 수단</th><th scope="col" class="ui-table__num" data-col="amount" data-type="number" aria-sort="none">결제 금액</th><th scope="col" data-col="at" data-type="date" aria-sort="descending">주문 일시</th></tr></thead><tbody></tbody></table></div><div class="ui-datatable__foot"><span class="ui-datatable__range" data-dt="range"></span><div class="ui-datatable__foot-end"><label class="ui-datatable__size">쪽당 <span class="ui-select-wrap"><select class="ui-select ui-select--sm" data-dt="size" aria-label="쪽당 개수"><option value="20" selected>20개</option><option value="50">50개</option><option value="100">100개</option></select><i class="ui-icon" data-icon="caret-down"></i></span></label><nav class="ui-pagination" data-dt="pagination" aria-label="쪽 넘김"></nav></div></div><div class="ui-sr-only" role="status" aria-live="polite" data-dt="live"></div></div></div>`;
+    `<div class="ui-stack ui-stack--16"><div class="ui-segmented" data-ui="segmented" role="radiogroup" aria-label="주문 묶음" id="groups"><span class="ui-segmented__thumb" aria-hidden="true"></span>${segment()}</div><div class="ui-datatable" id="orders" data-ui="datatable" data-size="20" data-row-open><div class="ui-datatable__head"><div class="ui-datatable__toolbar"><div class="ui-filter-bar app-toolbar-bar" data-ui="filter-bar" role="group" aria-label="주문 도구"><div class="ui-input-wrap ui-filter-bar__search"><i class="ui-icon" data-icon="magnifying-glass"></i><input class="ui-input ui-input--sm" type="search" data-dt="search" placeholder="주문 번호·이름·상품으로 찾기" aria-label="주문 검색"></div><div class="ui-tag-group ui-filter-bar__group" role="group" aria-label="상태" data-narrow="sheet" id="status-tags">${statusTags()}</div><div class="ui-filter-bar__actions"><span class="ui-tooltip-anchor" data-ui="tooltip"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" id="reload" aria-label="목록 새로고침" aria-describedby="tip-reload"><i class="ui-icon" data-icon="arrow-clockwise"></i></button><span class="ui-tooltip ui-tooltip--bottom" id="tip-reload" role="tooltip">새로고침</span></span></div></div></div><div class="ui-datatable__bulk" role="group" aria-label="고른 주문 일괄 동작"><span class="ui-datatable__count"><span data-dt="count">0</span>건 고름</span><div class="ui-datatable__bulk-actions"><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-action="ship">송장 자동 발급하고 출고</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-action="export">엑셀로 받기</button></div><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-datatable__bulk-end" data-dt="clear">고르기 해제</button></div></div><div class="ui-table-wrap ui-table-wrap--scroll" style="--_max: 64vh"><table class="ui-table ui-table--compact"><caption class="ui-sr-only">주문 목록</caption><thead><tr><th scope="col" class="ui-table__select">${check("이 쪽의 주문 모두 고르기")}</th><th scope="col" data-col="no" data-type="text" aria-sort="none" data-narrow="title">주문</th><th scope="col" data-col="product" data-type="text" aria-sort="none" data-narrow="meta">상품</th><th scope="col" data-col="status" data-type="text" aria-sort="none" data-narrow="end">상태</th><th scope="col" data-col="pay" data-type="text" aria-sort="none" data-narrow="hide" data-collapse>결제 수단</th><th scope="col" class="ui-table__num" data-col="amount" data-type="number" aria-sort="none" data-narrow="end">결제 금액</th><th scope="col" data-col="at" data-type="date" aria-sort="descending" data-narrow="meta">주문 일시</th></tr></thead><tbody></tbody></table></div><div class="ui-datatable__foot"><span class="ui-datatable__range" data-dt="range"></span><div class="ui-datatable__foot-end"><label class="ui-datatable__size">쪽당 <span class="ui-select-wrap"><select class="ui-select ui-select--sm" data-dt="size" aria-label="쪽당 개수"><option value="20" selected>20개</option><option value="50">50개</option><option value="100">100개</option></select><i class="ui-icon" data-icon="caret-down"></i></span></label><nav class="ui-pagination" data-dt="pagination" aria-label="쪽 넘김"></nav></div></div><div class="ui-sr-only" role="status" aria-live="polite" data-dt="live"></div></div></div>`;
 
   const table = document.getElementById("orders");
+  /* 1024px 이상은 앱 틀의 상세 칸(비모달, ↑↓ 로 행을 옮기면 따라 바뀜), 그보다 좁으면 서랍 */
+  const detail = SampleDetail.create({ drawer: "detail", pane: "detail-pane", table, title: "detail-title", parts: ["detail-body", "detail-foot"] });
   function byKey(k) { for (let i = 0; i < orders.length; i++) if (orders[i].key === k) return orders[i]; return null; }
   function refresh() {
-    Armatura.datatable.setRows(table, orders.filter(inGroup).map(row).join(""));
-    document.querySelectorAll('[data-count="action"]').forEach(el => { el.textContent = F.number(orders.filter(o => o.group === "action").length); });
+    Armatura.datatable.setRows(table, orders.filter(o => inGroup(o) && inStatus(o)).map(row).join(""));
+    App.sidebarCounts({ orders });
   }
-  function replace(o) { orders = orders.map(x => x.key === o.key ? o : x); refresh(); if (current === o.key) open(o.key); }
+  function replace(o) { orders = orders.map(x => x.key === o.key ? o : x); refresh(); if (current === o.key && detail.isOpen()) open(o.key); }
 
   /* 데이터 표가 자기 행동을 붙인 뒤에 행을 넣는다 */
   requestAnimationFrame(() => {
     refresh();
     if (App.params.get("act") === "tip") document.getElementById("tip-reload").setAttribute("data-open", "true");
-    if (wantStatus) { const f = table.querySelector(`[data-dt-filter][data-value="${wantStatus}"]`); if (f) f.click(); }
+    if (wantStatus) { const f = document.querySelector(`[data-status="${wantStatus}"]`); if (f) f.click(); }
     const want = App.params.get("open");
     if (want) {
       const o = /^status:/.test(want) ? orders.filter(x => x.status === want.slice(7))[0] : byKey(want);
@@ -138,22 +154,29 @@ App.boot((data, view) => {
 
   document.getElementById("groups").addEventListener("ui-segmented:change", e => {
     group = e.detail.value;
-    table.querySelectorAll('[data-dt-filter][aria-pressed="true"]').forEach(b => { b.click(); });
+    picked = new Set();
     document.getElementById("status-tags").innerHTML = statusTags();
     refresh();
   });
+  document.getElementById("status-tags").addEventListener("click", e => {
+    const b = e.target.closest("[data-status]");
+    if (!b) return;
+    const s = b.getAttribute("data-status"), on = !picked.has(s);
+    picked = new Set(on ? [...picked, s] : [...picked].filter(x => x !== s));
+    b.setAttribute("aria-pressed", String(on));
+    refresh();
+  });
 
-  function open(key) {
+  function open(key, opener) {
     const o = byKey(key);
     if (!o) return;
     current = key;
-    document.getElementById("detail-title").textContent = o.key;
+    detail.titleText(o.key);
     document.getElementById("detail-body").innerHTML = OrderDetail.render(o, NOW);
     document.getElementById("detail-foot").innerHTML = OrderDetail.footer(o);
-    const overlay = document.getElementById("detail");
-    if (!overlay.open) Armatura.drawer.open("detail");
+    detail.open(key, opener);
   }
-  table.addEventListener("ui-datatable:open", e => { open(e.detail.key); });
+  table.addEventListener("ui-datatable:open", e => { open(e.detail.key, table.querySelector(`tr[data-key="${e.detail.key}"]`)); });
 
   /* 새로고침: 예시 데이터라 달라지는 주문은 없다. 불러온 시각만 알린다. */
   document.getElementById("reload").addEventListener("click", () => {
@@ -165,7 +188,7 @@ App.boot((data, view) => {
     if (b) Armatura.toast.show({ tone: "info", title: "예시 화면이라 인쇄하지 않습니다", text: `실제 제품에서는 ${current} ${b.getAttribute("data-print")} 인쇄 창이 열립니다.` });
   });
 
-  /* 서랍의 동작 단추 */
+  /* 상세(칸·서랍)의 동작 단추 */
   function act(id) {
     const o = byKey(current);
     if (!o) return;
@@ -182,7 +205,7 @@ App.boot((data, view) => {
     if (id === "cancel" || id === "approve-cancel") {
       const before = o;
       replace(OrderDetail.next(o, NOW, "취소됨", id === "cancel" ? "운영자 취소" : "취소 승인", `전액 환불 ${App.won(o.amounts.total)}`, { refund: o.deposit && o.status !== "취소 요청" ? 0 : o.amounts.total }));
-      Armatura.drawer.close("detail");
+      detail.close();
       Armatura.toast.show({ tone: "success", title: `${o.key} 주문을 취소했습니다`, action: { label: "되돌리기", onClick() { replace(before); } } });
       return;
     }
