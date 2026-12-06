@@ -1,0 +1,237 @@
+#!/usr/bin/env python3
+"""간격 정적 검사 — 샘플 사이트(또는 제품 폴더)의 마크업·CSS 글자를 읽어 밀도 규칙을 어긴 자리를 센다.
+
+판정 여섯(명세 7절 「정적 검사」).
+  밀도 속성      사이트의 <html> 에 data-density 가 없거나 값이 compact·regular·spacious 밖이다
+  원시 간격      gap·padding·margin 에 px 숫자가 있다. 0, ±1px(선 겹침), 44·48·56px(누를 영역)는 뺀다
+  역할 건너뛰기  gap·padding·margin 이 --space-16 이상을 직접 읽는다. 줄에 /* spacing: 이유 */ 가 있으면 뺀다
+  숫자 변형      마크업이 ui-stack--16 이상, ui-grid--gap-16 이상을 쓴다. ui-cluster 의 숫자 변형은 뺀다
+  역할 토큰 덮기 CSS·style 속성·setProperty 가 밀도 역할(tokens.json density.roles)과 measure·content-max 를 다시 선언한다
+  작은 변형      compact 사이트의 마크업에 ui-btn--sm·ui-table--compact·ui-card--compact 가 있다
+
+「역할 토큰 덮기」만 샘플 사이트에서 실패(종료 코드 1)이고, 나머지는 경고다. 제품 폴더(--root)를 볼 때는 모두 경고다.
+
+  python3 scripts/check_spacing.py                 # 샘플 사이트 열 곳 + 포털
+  python3 scripts/check_spacing.py --verbose       # 자리마다 한 줄
+  python3 scripts/check_spacing.py --json          # 사이트별 수(PR 본문의 기준값)
+  python3 scripts/check_spacing.py --root ../my-app/src   # 제품 폴더. 모두 경고
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SAMPLES = ROOT / "examples" / "sample-site"
+LEVELS = ("compact", "regular", "spacious")
+CHECKS = ("밀도 속성", "원시 간격", "역할 건너뛰기", "숫자 변형", "역할 토큰 덮기", "작은 변형")
+FAIL_IN_SAMPLES = {"역할 토큰 덮기"}
+# 샘플 폴더에서 보지 않는 것: 바깥 라이브러리, 빌드가 만든 데이터
+SKIP_PARTS = {"lib", "node_modules"}
+SKIP_FILES = {SAMPLES / "system" / "assets" / "data.js"}
+
+SPACE_PROP = re.compile(r"(?<![-\w])((?:row-|column-)?gap|padding(?:-[a-z]+)*|margin(?:-[a-z]+)*)\s*:\s*([^;{}\"'`]+)")
+PX = re.compile(r"(-?\d*\.?\d+)px")
+SPACE_VAR = re.compile(r"var\(\s*--space-(\d+)\s*[,)]")
+NUM_VARIANT = re.compile(r"\bui-(stack--|grid--gap-)(\d+)\b")
+SMALL_VARIANT = re.compile(r"\bui-(?:btn--sm|table--compact|card--compact)\b")
+HTML_TAG = re.compile(r"<html\b([^>]*)>", re.I)
+DENSITY_ATTR = re.compile(r"\bdata-density\s*=\s*[\"']?([\w-]*)")
+STYLE_BLOCK = re.compile(r"<style\b[^>]*>(.*?)</style>", re.S | re.I)
+SPACING_NOTE = re.compile(r"/\*\s*spacing:\s*\S")
+ALLOWED_PX = {0.0, 1.0, 44.0, 48.0, 56.0}
+
+
+def role_names() -> list[str]:
+    """덮으면 안 되는 이름. 밀도 역할 전부와 폭 원시 토큰 둘. 글자 역할은 -size·-line·-tracking, 쪽 여백은 -narrow 를 함께 낸다"""
+    tokens = json.loads((ROOT / "tokens.json").read_text(encoding="utf-8"))
+    names = [r["name"] for r in tokens["density"]["roles"]]
+    return names + ["measure", "content-max"]
+
+
+def role_decl_pattern(names: list[str]) -> re.Pattern:
+    alt = "|".join(sorted((re.escape(n) for n in names), key=len, reverse=True))
+    suffix = r"(?:-narrow|-size|-line|-tracking)?"
+    # CSS 선언(--x:), style 속성 안 선언, JS 의 setProperty("--x", …)
+    return re.compile(rf"(?:(?<![-\w])--({alt}){suffix}\s*:(?!:))|(?:setProperty\(\s*[\"'`]--({alt}){suffix}[\"'`])")
+
+
+def line_of(text: str, pos: int) -> int:
+    return text.count("\n", 0, pos) + 1
+
+
+def css_regions(path: Path, text: str):
+    """CSS 로 읽을 글자 조각과 그 시작 위치. .css 는 통째로, .html 은 <style> 안과 style 속성, .js 는 문자열 속 style 조각"""
+    if path.suffix == ".css":
+        yield 0, text
+        return
+    if path.suffix == ".html":
+        for m in STYLE_BLOCK.finditer(text):
+            yield m.start(1), m.group(1)
+    for m in re.finditer(r"\bstyle\s*=\s*(\"[^\"]*\"|'[^']*')", text):
+        yield m.start(1), m.group(1)[1:-1]
+    if path.suffix == ".js":
+        for m in re.finditer(r"\.style\.(gap|padding\w*|margin\w*)\s*=\s*([\"'`][^\"'`]*[\"'`])", text):
+            prop = re.sub(r"([A-Z])", lambda c: "-" + c.group(1).lower(), m.group(1))
+            yield m.start(), f"{prop}: {m.group(2)[1:-1]}"
+
+
+def rel_path(path: Path) -> str:
+    try:
+        return str(path.relative_to(ROOT))
+    except ValueError:
+        return str(path)
+
+
+def scan_file(path: Path, text: str, roles: re.Pattern, site_density: str | None, out: list[dict]):
+    rel = rel_path(path)
+    lines = text.split("\n")
+
+    def add(check: str, pos: int, what: str):
+        n = line_of(text, pos)
+        out.append({"check": check, "file": rel, "line": n, "what": what.strip()[:120]})
+
+    # 역할 토큰 덮기: CSS 선언·style 속성·setProperty
+    for m in roles.finditer(text):
+        add("역할 토큰 덮기", m.start(), m.group(0))
+
+    # gap·padding·margin 값
+    for start, chunk in css_regions(path, text):
+        for m in SPACE_PROP.finditer(chunk):
+            pos = start + m.start()
+            value = m.group(2)
+            line = lines[line_of(text, pos) - 1]
+            for px in PX.finditer(value):
+                if abs(float(px.group(1))) not in ALLOWED_PX:
+                    add("원시 간격", pos, f"{m.group(1)}: {value}")
+                    break
+            if SPACING_NOTE.search(line):
+                continue
+            for sv in SPACE_VAR.finditer(value):
+                if int(sv.group(1)) >= 16:
+                    add("역할 건너뛰기", pos, f"{m.group(1)}: {value}")
+                    break
+
+    if path.suffix in (".html", ".js"):
+        for m in NUM_VARIANT.finditer(text):
+            if int(m.group(2)) >= 16:
+                add("숫자 변형", m.start(), m.group(0))
+        if site_density == "compact":
+            for m in SMALL_VARIANT.finditer(text):
+                add("작은 변형", m.start(), m.group(0))
+
+
+def site_files(folder: Path, recursive: bool = True):
+    pattern = "**/*" if recursive else "*"
+    for p in sorted(folder.glob(pattern)):
+        if not p.is_file() or p.suffix not in (".html", ".css", ".js"):
+            continue
+        if SKIP_PARTS & set(p.relative_to(folder).parts) or p in SKIP_FILES:
+            continue
+        yield p
+
+
+def site_density(folder: Path) -> str | None:
+    """사이트 밀도: index.html 의 <html data-density>. 없으면 None(regular 로 그려진다)"""
+    index = folder / "index.html"
+    if not index.exists():
+        return None
+    m = HTML_TAG.search(index.read_text(encoding="utf-8"))
+    d = DENSITY_ATTR.search(m.group(1)) if m else None
+    return d.group(1) if d else None
+
+
+def check_html_density(path: Path, text: str, out: list[dict]):
+    m = HTML_TAG.search(text)
+    if not m:
+        return
+    d = DENSITY_ATTR.search(m.group(1))
+    rel = rel_path(path)
+    if not d:
+        out.append({"check": "밀도 속성", "file": rel, "line": line_of(text, m.start()), "what": "<html> 에 data-density 가 없다"})
+    elif d.group(1) not in LEVELS:
+        out.append({"check": "밀도 속성", "file": rel, "line": line_of(text, m.start()), "what": f"data-density=\"{d.group(1)}\" 는 세 단계 밖이다"})
+
+
+def scan_samples(roles: re.Pattern) -> dict[str, list[dict]]:
+    """사이트 이름 → 판정 목록. 포털(샘플 폴더 바로 아래 파일)과 공용(shared)도 따로 센다"""
+    result: dict[str, list[dict]] = {}
+    sites = sorted(p for p in SAMPLES.iterdir() if p.is_dir() and p.name != "shared" and (p / "index.html").exists())
+    for folder in sites:
+        found: list[dict] = []
+        density = site_density(folder)
+        for p in site_files(folder):
+            text = p.read_text(encoding="utf-8")
+            if p.suffix == ".html":
+                check_html_density(p, text, found)
+            scan_file(p, text, roles, density, found)
+        result[folder.name] = found
+    portal: list[dict] = []
+    for p in site_files(SAMPLES, recursive=False):
+        text = p.read_text(encoding="utf-8")
+        if p.suffix == ".html":
+            check_html_density(p, text, portal)
+        scan_file(p, text, roles, site_density(SAMPLES), portal)
+    result["portal"] = portal
+    shared: list[dict] = []
+    for p in site_files(SAMPLES / "shared"):
+        scan_file(p, p.read_text(encoding="utf-8"), roles, None, shared)
+    result["shared"] = shared
+    return result
+
+
+def scan_root(root: Path, roles: re.Pattern) -> dict[str, list[dict]]:
+    found: list[dict] = []
+    density = site_density(root)
+    for p in site_files(root):
+        text = p.read_text(encoding="utf-8")
+        if p.suffix == ".html":
+            check_html_density(p, text, found)
+        scan_file(p, text, roles, density, found)
+    return {root.name: found}
+
+
+def counts(found: list[dict]) -> dict[str, int]:
+    return {c: sum(1 for f in found if f["check"] == c) for c in CHECKS}
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--root", type=Path, help="샘플 대신 볼 제품 폴더. 모든 판정이 경고다")
+    ap.add_argument("--verbose", action="store_true", help="자리마다 한 줄")
+    ap.add_argument("--json", action="store_true", help="사이트별 판정 수를 JSON 으로")
+    args = ap.parse_args(argv)
+
+    roles = role_decl_pattern(role_names())
+    product = args.root is not None
+    result = scan_root(args.root.resolve(), roles) if product else scan_samples(roles)
+
+    failures = 0 if product else sum(1 for found in result.values() for f in found if f["check"] in FAIL_IN_SAMPLES)
+    if args.json:
+        print(json.dumps({site: counts(found) for site, found in result.items()}, ensure_ascii=False, indent=2))
+        return 1 if failures else 0
+
+    width = max(len(s) for s in result)
+    print(f"{'사이트'.ljust(width)}  " + "  ".join(CHECKS))
+    for site, found in result.items():
+        c = counts(found)
+        print(f"{site.ljust(width)}  " + "  ".join(str(c[k]).rjust(len(k)) for k in CHECKS))
+        if args.verbose:
+            for f in found:
+                level = "실패" if (not product and f["check"] in FAIL_IN_SAMPLES) else "경고"
+                print(f"  {level} {f['check']}: {f['file']}:{f['line']}  {f['what']}")
+    warn = sum(len(found) for found in result.values()) - failures
+    print(f"실패 {failures} · 경고 {warn}" + (" (제품 폴더: 모두 경고)" if product else " (실패는 샘플의 「역할 토큰 덮기」만)"))
+    if failures and not args.verbose:
+        for found in result.values():
+            for f in found:
+                if f["check"] in FAIL_IN_SAMPLES:
+                    print(f"  실패 {f['check']}: {f['file']}:{f['line']}  {f['what']}")
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
