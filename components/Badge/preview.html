@@ -15,7 +15,8 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
 .pv-set { display: grid; gap: var(--space-8); }
 .pv-bell { position: relative; display: inline-grid; place-items: center; width: var(--control-md); height: var(--control-md); color: var(--text-2); }
 .pv-bell svg { width: var(--icon-lg); height: var(--icon-lg); }
-.pv-bell__n { position: absolute; top: 0; right: 0; }
+/* 배지가 종 윤곽의 오른쪽 위 모서리에만 겹친다(아이콘 단추 위 건수와 같은 규칙). 24px 아이콘 상자 안 여백 3px 를 더해 7px 겹친다 */
+.pv-bell__n { position: absolute; top: calc(50% - var(--icon-lg) / 2 + 7px - 20px); left: calc(50% + var(--icon-lg) / 2 - 7px); box-shadow: 0 0 0 2px var(--bg); }
 </style>
 </head>
 <body class="ui-root">
