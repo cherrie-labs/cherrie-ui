@@ -33,17 +33,17 @@
     const compact = st.count != null;
     const prev = `<button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-pg="prev"${st.page <= 1 ? " disabled" : ""}>${CHEV_L}이전</button>`;
     const next = `<button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-pg="next"${st.page >= st.total ? " disabled" : ""}>다음${CHEV_R}</button>`;
+    // 「3 / 60」 위치는 좁은 폭에서 쪽 번호 목록(또는 건수 요약) 대신 보인다
+    const position = `<span class="ui-pagination__summary ui-pagination__position"><span class="ui-sr-only">${st.total}쪽 중 </span>${st.page}<span aria-hidden="true"> / ${fmt(st.total)}</span><span class="ui-sr-only">쪽</span></span>`;
     if (compact) {
       const from = (st.page - 1) * st.size + 1;
       const to = Math.min(st.page * st.size, st.count);
-      el.innerHTML = `<span class="ui-pagination__summary">${fmt(from)}–${fmt(to)} / ${fmt(st.count)}건</span><span class="ui-pagination__nav">${prev}${next}</span>`;
+      el.innerHTML = `<span class="ui-pagination__summary ui-pagination__range">${fmt(from)}–${fmt(to)} / ${fmt(st.count)}건</span><span class="ui-pagination__nav">${prev}${position}${next}</span>`;
     } else {
       const items = pageItems(st.total, st.page).map(p => {
         if (p === null) return '<li><span class="ui-pagination__gap" aria-hidden="true">…</span></li>';
         return `<li><button type="button" class="ui-pagination__page" data-pg="${p}" aria-label="${p}쪽"${p === st.page ? ' aria-current="page"' : ""}>${p}</button></li>`;
       }).join("");
-      // 「3 / 60」 위치는 좁은 폭에서 쪽 번호 목록 대신 보인다(CSS 컨테이너 쿼리)
-      const position = `<span class="ui-pagination__summary ui-pagination__position"><span class="ui-sr-only">${st.total}쪽 중 </span>${st.page}<span aria-hidden="true"> / ${fmt(st.total)}</span><span class="ui-sr-only">쪽</span></span>`;
       el.innerHTML = `${prev}<ul class="ui-pagination__list">${items}</ul>${position}${next}`;
     }
     // 쪽이 하나뿐이면 넘길 곳이 없으니 숨긴다(건수 요약이 있는 compact 형은 요약을 위해 남긴다)

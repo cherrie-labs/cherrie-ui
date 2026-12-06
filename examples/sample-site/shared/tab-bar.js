@@ -5,7 +5,7 @@
    각 사이트의 shell.js 가 bundle.js 보다 먼저 부른다. */
 (() => {
   function icon(name) {
-    return `<span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="${name}"></i><i class="ui-icon" data-icon="${name}" data-weight="fill"></i></span>`;
+    return `<span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="${name}"></i></span>`;
   }
   function item(n, page) {
     const label = `<span class="ui-mobile-nav__label">${n.label}</span>`;

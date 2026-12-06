@@ -21,6 +21,7 @@
 .ui-badge--ring .ui-badge__dot { background: transparent; box-shadow: inset 0 0 0 1.5px var(--_dot); }
 /* 이번 범위 밖: 중립 바탕에 빗금 점. 새 색을 만들지 않고 모양을 더한다 */
 .ui-badge--later .ui-badge__dot { background: repeating-linear-gradient(135deg, var(--text-3) 0 1.5px, transparent 1.5px 3px); box-shadow: inset 0 0 0 1px var(--text-3); }
+/* 건수 배지: 숫자는 key 바탕 원이다 */
 .ui-badge--count { border-radius: var(--radius-full); min-width: 20px; height: 20px; padding: 0 6px; justify-content: center; background: var(--key-solid); color: var(--text-on-key); font-variant-numeric: tabular-nums; }
 .ui-badge--count[data-pop], .ui-badge--count.is-popping { animation: ui-badge-pop var(--duration-very-slow) var(--ease-bounce) both; }
 @keyframes ui-badge-pop { from { opacity: 0; scale: 0; } }
@@ -30,3 +31,17 @@
 .ui-badge.ui-badge--subtle { --_soft: var(--surface-sunken); --_ink: var(--text-2); }
 /* 펼친 행처럼 바탕이 이미 sunken 인 자리에서는 흰 면으로 띄운다 */
 .ui-table__detail .ui-badge.ui-badge--subtle { --_soft: var(--surface); }
+/* 아이콘 단추 위 건수(알림·장바구니): 단추 안 마지막에 넣으면 아이콘 오른쪽 위 모서리에 겹쳐 붙는다.
+   단추의 누를 자리는 그대로다(넓은 화면 40px, 손가락 화면·좁은 폭 44px — button.css). 배지는 누름을 가로채지 않는다 */
+.ui-btn--icon > .ui-badge--count {
+  position: absolute; top: calc(50% - 15px); left: calc(50% + 1px);
+  min-width: 18px; height: 18px; padding: 0 5px; font: 600 11px/18px var(--font-sans);
+  box-shadow: 0 0 0 2px var(--bg); pointer-events: none;
+}
+/* 어두운 테마: 중립 배지 바탕(surface-sunken)이 페이지 바탕(bg)과 거의 같아 모양이 사라진다. 한 단계 밝은 surface-raised 로 띄운다 */
+[data-theme="dark"] .ui-badge:not(.ui-badge--success, .ui-badge--warning, .ui-badge--danger, .ui-badge--info, .ui-badge--accent, .ui-badge--count, .ui-badge--ring),
+[data-theme="dark"] .ui-badge.ui-badge--subtle { --_soft: var(--surface-raised); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .ui-badge:not(.ui-badge--success, .ui-badge--warning, .ui-badge--danger, .ui-badge--info, .ui-badge--accent, .ui-badge--count, .ui-badge--ring),
+  :root:not([data-theme]) .ui-badge.ui-badge--subtle { --_soft: var(--surface-raised); }
+}

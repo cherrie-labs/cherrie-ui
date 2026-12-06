@@ -24,5 +24,16 @@
 .ui-pagination .ui-btn:disabled, .ui-pagination .ui-btn[aria-disabled="true"] { background: transparent; border-color: var(--border); color: var(--text-disabled); }
 @container (max-width: 419.98px) {
   .ui-pagination__list { display: none; }
+  .ui-pagination > .ui-pagination__position { display: inline-block; }
+}
+/* 600px 미만: 건수 글자를 빼고 「이전 · 1 / 7 · 다음」만 가운데 둔다. 위치 글자가 쪽 수를 알린다 */
+@media (max-width: 599.98px) {
+  .ui-pagination, .ui-pagination--compact { justify-content: center; }
+  .ui-pagination__range { display: none; }
+  .ui-pagination__list { display: none; }
   .ui-pagination__position { display: inline-block; }
+}
+/* 손가락 화면·좁은 폭: 이전·다음과 쪽 번호 단추의 높이(누를 자리)는 44px 다 */
+@media (pointer: coarse), (max-width: 599.98px) {
+  .ui-pagination { --control-sm: 44px; }
 }

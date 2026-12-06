@@ -17,7 +17,7 @@
 /* 머리 */
 .ui-chart__head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--space-8) var(--space-12); }
 .ui-chart__titles { display: grid; gap: var(--space-2); min-width: 0; flex: 1 1 160px; }
-.ui-chart__title { font: 600 15px/24px var(--font-sans); color: var(--text); }
+.ui-chart__title { font: var(--type-section-title); color: var(--text); }
 .ui-chart__subtitle { font: 400 12px/16px var(--font-sans); color: var(--text-3); }
 .ui-chart__switch { flex: none; }
 
@@ -51,14 +51,20 @@
 .ui-chart--spark { display: block; }
 .ui-chart--spark .ui-chart__plot { border-radius: 0; }
 
-/* 격자·축 — 한 단계만 옅은 실선 */
-.ui-chart__gridline { stroke: var(--border); stroke-width: 1; shape-rendering: crispEdges; }
+/* 격자·축 — 격자선은 판 안의 선이라 옅은 border-subtle, 기준선(0)만 border-strong 이다 */
+.ui-chart__gridline { stroke: var(--border-subtle); stroke-width: 1; shape-rendering: crispEdges; }
 .ui-chart__gridline--base { stroke: var(--border-strong); }
 .ui-chart__tick { fill: var(--text-3); font: 500 11px/12px var(--font-sans); font-variant-numeric: tabular-nums; }
 .ui-chart__tick--cat { font-size: 12px; }
 /* 값 글자가 눈금선 위에 놓여도 읽히게, 바탕색 테두리로 선을 끊는다 */
 .ui-chart__label { fill: var(--text-2); font: 500 12px/16px var(--font-sans); font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--_surface); stroke-width: 4px; stroke-linejoin: round; }
 .ui-chart__empty { fill: var(--text-3); font: 400 13px/20px var(--font-sans); }
+/* 값 라벨 뒤 상태 글자(행의 note·tone): 「 · 예산 넘음」. 막대 색은 그대로 두고 글자로 알린다 */
+.ui-chart__note { font-weight: 600; }
+.ui-chart__note--danger { fill: var(--danger-text); }
+.ui-chart__note--warning { fill: var(--warning-text); }
+.ui-chart__note--success { fill: var(--success-text); }
+.ui-chart__note--info { fill: var(--info-text); }
 
 /* 표시 */
 .ui-chart__bar { fill: var(--_c); transition: filter var(--duration-quick) var(--ease-smooth-out); }
@@ -69,8 +75,11 @@
 .ui-chart__cross { stroke: var(--border-strong); stroke-width: 1; shape-rendering: crispEdges; pointer-events: none; }
 .ui-chart__hit { cursor: default; }
 .ui-chart__pattern-bg { fill: var(--_c); }
-/* 끝나지 않은 구간(집계 중): 막대는 옅게, 선은 점선, 점은 속이 빈 고리. 좁은 폭에서도 같은 모양이다 */
-.ui-chart__bar.ui-chart__mark--partial { fill-opacity: 0.45; }
+/* 끝나지 않은 구간(집계 중): 막대는 계열색 30% 채움 + 계열색 1.5px 테두리, 선은 점선, 점은 속이 빈 고리. 좁은 폭에서도 같은 모양이다.
+   막대 폭이 8px 미만(is-thin)이면 테두리가 막대를 다 덮으므로 테두리 없이 55% 채움이다.
+   key(체리)는 그 막대가 highlight 일 때만 계열색이 되어 나온다 */
+.ui-chart__bar.ui-chart__mark--partial { fill: color-mix(in oklch, var(--_c) 30%, var(--_surface)); stroke: var(--_c); stroke-width: 1.5px; }
+.ui-chart__bar.ui-chart__mark--partial.is-thin { fill: color-mix(in oklch, var(--_c) 55%, var(--_surface)); stroke: none; }
 .ui-chart__line.ui-chart__mark--partial { stroke-dasharray: 4 3; }
 .ui-chart__dot.ui-chart__mark--partial { fill: var(--_surface); stroke: var(--_c); }
 .ui-chart__pattern-ink { stroke: color-mix(in srgb, var(--_c) 55%, black); stroke-width: 2; }

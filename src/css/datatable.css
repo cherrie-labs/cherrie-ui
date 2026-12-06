@@ -33,19 +33,28 @@
 .ui-datatable__tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); margin-left: auto; }
 .ui-datatable__tools .ui-tabs--segmented .ui-tabs__list { vertical-align: middle; }
 
-/* 도구 줄 한 높이: 입력·선택 상자·단추·분할 단추를 control-sm 으로 맞춘다(손가락 화면은 토큰이 36px 로 올린다) */
+/* 도구 줄 한 높이·한 글자: 입력·선택 상자·단추·분할 선택을 control-sm 높이와 body-sm 글자로 맞춘다.
+   손가락 화면(pointer: coarse)과 좁은 폭(600px 미만)에서는 도구 줄·일괄 동작 줄의 control-sm 을 44px 로 올린다 */
 .ui-datatable__toolbar :is(.ui-input, .ui-select) { height: var(--control-sm); font-size: var(--type-body-sm-size); }
 .ui-datatable__toolbar .ui-btn { --_h: var(--control-sm); }
-.ui-datatable__toolbar .ui-segmented { --_h: calc(var(--control-sm) - var(--space-4)); }
+.ui-datatable__toolbar .ui-segmented { --_size: var(--control-sm); }
 .ui-datatable__toolbar .ui-tabs--segmented .ui-tabs__tab { height: calc(var(--control-sm) - var(--space-4)); }
+@media (pointer: coarse), (max-width: 599.98px) {
+  .ui-datatable__toolbar, .ui-datatable__bulk, .ui-datatable__foot { --control-sm: 44px; }
+}
 /* 좁은 폭(표 600px 미만): 검색 칸이 줄 전체를 쓰고, 도구(__tools)는 다음 줄 오른쪽에 붙는다 */
 @container ui-datatable (max-width: 599.98px) {
   .ui-datatable__search { flex: 1 1 100%; max-width: none; min-width: 0; }
   .ui-datatable__search .ui-input { font-size: var(--type-body-size); }
   .ui-datatable__head { min-height: var(--control-sm); }
   .ui-datatable__tools { max-width: 100%; justify-content: flex-end; }
-  /* 일괄 동작 중이거나 고르기를 켠 동안(data-narrow-select)은 선택 칸이 1행 맨 앞에 나온다 */
-  .ui-datatable:is([data-bulk="true"], [data-narrow-select]) .ui-table--stack > tbody > tr > .ui-table__select { display: block; order: 0; flex: none; margin-right: var(--space-12); }
+  /* 일괄 동작 중이거나 고르기를 켠 동안(data-narrow-select)은 선택 칸이 1행 맨 앞에 나온다.
+     칸은 44×44px 누를 자리이고 체크 상자(18px)는 그 가운데다. 행 왼쪽 여백(쪽 여백 16)만큼 밖으로 내어 체크 상자 왼쪽이 글자 시작선 가까이에 온다 */
+  .ui-datatable:is([data-bulk="true"], [data-narrow-select]) .ui-table--stack > tbody > tr > .ui-table__select {
+    display: grid; place-items: center; order: 0; flex: none; width: 44px; height: 44px; margin: -12px var(--space-4) -12px -13px; padding: 0;
+  }
+  .ui-datatable:is([data-bulk="true"], [data-narrow-select]) .ui-table--stack > tbody > tr > .ui-table__select > .ui-check { display: grid; place-items: center; width: 44px; height: 44px; }
+  .ui-datatable:is([data-bulk="true"], [data-narrow-select]) .ui-table--stack > tbody > tr > .ui-table__select .ui-check__box { margin-top: 0; }
 }
 
 .ui-datatable__count { font: var(--type-label); color: var(--text); }
@@ -66,6 +75,13 @@
   .ui-datatable__size { display: none; }
   .ui-datatable .ui-pagination__list { display: none; }
   .ui-datatable .ui-pagination__position { display: inline-block; }
+}
+/* 600px 미만: 건수 글자(「1–20 / 140건」)를 빼고 「이전 · 1 / 7 · 다음」만 가운데 둔다. 건수는 위치 글자가 이미 알린다 */
+@media (max-width: 599.98px) {
+  .ui-datatable__foot { justify-content: center; }
+  .ui-datatable__range { display: none; }
+  .ui-datatable__foot-end { flex: 1 1 auto; justify-content: center; }
+  .ui-datatable .ui-pagination { justify-content: center; }
 }
 
 /* 줄 안 행 동작 메뉴는 스크롤 상자에 잘리지 않게 화면 기준으로 띄운다(자리는 스크립트가 준다) */

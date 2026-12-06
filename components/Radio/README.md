@@ -50,5 +50,6 @@
 ## 좁은 폭·손가락 화면
 
 - 점은 18px 이지만 누름 범위는 `label` 전체다. 390px 화면에서 선택지는 세로로 쌓는다(`ui-choice-group`).
+- 고른 원은 잉크 짝이다: 바탕 `check-fill`, 가운데 점 `check-mark`. consumer 프리셋에서도 체리가 아니다. hover는 `check-fill` 86% 섞음이다.
 - 테두리는 `control-border`(바탕과 3:1 이상)다. hover 때 진해지는 테두리는 마우스가 있는 화면에만 생긴다.
 - 고대비 모드(`forced-colors: active`)에서 테두리는 `CanvasText`, 고른 점은 `Highlight` 면에 `HighlightText` 가운데 점이다.

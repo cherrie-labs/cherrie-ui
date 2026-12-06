@@ -47,7 +47,7 @@
 
 ## 좁은 폭·손가락 화면
 
-- 필터 칩(`ui-tag--filter`)은 `control-sm` 높이라 손가락 화면(`pointer: coarse`)에서 36px 이다. 누르는 동안 97%(`scale-medium`)로 줄어들고, 움직임 줄이기 설정에서는 줄지 않는다.
+- 필터 칩(`ui-tag--filter`)은 `control-sm` 높이라 손가락 화면(`pointer: coarse`)에서 36px 이다. 거르기 줄(`FilterBar`) 안에서는 손가락 화면과 600px 미만 화면에서 44px다. 줄 끝 +N 단추(`OverflowList`)는 칩 줄에서 칩과 같은 높이·모서리·글자다. 누르는 동안 97%(`scale-medium`)로 줄어들고, 움직임 줄이기 설정에서는 줄지 않는다.
 - hover 바탕은 마우스가 있는 화면에만 생긴다. 고른 칩(`aria-pressed="true"`)은 고대비 모드에서 `SelectedItem` 윤곽으로 보인다.
 - 칩 안 개수(`ui-tag__n`)는 본문 글꼴에 고정 폭 숫자(`tabular-nums`)다.
 - 지우기 단추(`ui-tag__remove`)는 16px 이라 손가락으로 누르기 어렵다. 손가락 화면에서 지우는 일이 잦으면 태그를 누르면 지우기 확인이 뜨게 한다.

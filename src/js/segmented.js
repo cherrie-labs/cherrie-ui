@@ -25,21 +25,42 @@
       root.style.setProperty("--_i", String(idx));
       const item = list[idx] && list[idx].closest(".ui-segmented__item");
       if (!item || !item.offsetWidth) return;
-      root.style.setProperty("--_x", `${item.offsetLeft}px`);
-      root.style.setProperty("--_w", `${item.offsetWidth}px`);
+      /* 소수점 폭까지 잰다(offsetWidth 는 정수로 반올림해 알약이 칸보다 0.5px 넓거나 좁아진다).
+         누르는 동안 칸이 97% 로 줄어 있으면(scale) 화면 상자가 작으니 offset 값을 쓴다 */
+      const ir = item.getBoundingClientRect(), rr = root.getBoundingClientRect();
+      const exact = Math.abs(ir.width - item.offsetWidth) <= 1;
+      root.style.setProperty("--_x", `${exact ? ir.left - rr.left - root.clientLeft + root.scrollLeft : item.offsetLeft}px`);
+      root.style.setProperty("--_w", `${exact ? ir.width : item.offsetWidth}px`);
       if (reveal && root.scrollWidth > root.clientWidth) {
+        /* 고른 칸을 틀의 안쪽 여백 안으로 들인다. 화면 끝까지 밀린 줄은 안쪽 여백이 쪽 여백(16)·흐림(24)이라 그만큼 비켜 둔다 */
+        const cs = getComputedStyle(root);
+        const padStart = Math.max(8, parseFloat(cs.paddingInlineStart) || 0);
+        const padEnd = Math.max(8, parseFloat(cs.paddingInlineEnd) || 0);
         const left = item.offsetLeft, right = left + item.offsetWidth;
-        if (left < root.scrollLeft) root.scrollLeft = left - 8;
-        else if (right > root.scrollLeft + root.clientWidth) root.scrollLeft = right - root.clientWidth + 8;
+        if (left - padStart < root.scrollLeft) root.scrollLeft = left - padStart;
+        else if (right + padEnd > root.scrollLeft + root.clientWidth) root.scrollLeft = right + padEnd - root.clientWidth;
       }
     }
     /* 처음 자리는 움직임 없이 잡고, 그다음 변화부터 미끄러지게 한다 */
     place(true);
     requestAnimationFrame(() => { requestAnimationFrame(() => { place(true); root.setAttribute("data-ready", ""); }); });
-    /* 글꼴이 늦게 들어오거나 폭이 바뀌면 칸 폭도 바뀌므로 다시 잰다 */
+    /* 글꼴이 늦게 들어오거나, 고른 칸이 굵어지거나, 건수 글자가 바뀌면 칸 폭도 바뀌므로 다시 잰다.
+       ResizeObserver 는 틀과 지금 있는 칸을 본다. 칸이 다시 그려지거나 새로 들어오면 MutationObserver 가 새 칸을 관찰에 넣는다 */
     const ro = window.ResizeObserver ? new ResizeObserver(() => { place(false); }) : null;
-    if (ro) { ro.observe(root); inputs().forEach(i => { const it = i.closest(".ui-segmented__item"); if (it) ro.observe(it); }); }
+    const observed = new Set();
+    function observeItems() {
+      if (!ro) return;
+      Array.prototype.forEach.call(root.querySelectorAll(".ui-segmented__item"), it => {
+        if (!observed.has(it)) { observed.add(it); ro.observe(it); }
+      });
+      observed.forEach(it => { if (!root.contains(it)) { observed.delete(it); ro.unobserve(it); } });
+    }
+    if (ro) { ro.observe(root); observeItems(); }
+    const mo = window.MutationObserver ? new MutationObserver(() => { observeItems(); place(false); }) : null;
+    if (mo) mo.observe(root, { childList: true, subtree: true, characterData: true });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { place(false); });
+    if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", onFonts);
+    function onFonts() { place(false); }
 
     function onChange(e) {
       if (!e.target.matches || !e.target.matches(".ui-segmented__input")) return;
@@ -52,7 +73,13 @@
       value() { const c = inputs().filter(i => i.checked)[0]; return c ? c.value : null; },
       set(v) { inputs().forEach(i => { i.checked = i.value === v; }); place(true); }
     });
-    return function cleanup() { root.removeEventListener("change", onChange); if (ro) ro.disconnect(); inst.delete(root); };
+    return function cleanup() {
+      root.removeEventListener("change", onChange);
+      if (ro) ro.disconnect();
+      if (mo) mo.disconnect();
+      if (document.fonts && document.fonts.removeEventListener) document.fonts.removeEventListener("loadingdone", onFonts);
+      inst.delete(root);
+    };
   }
 
   function get(idOrEl) {
