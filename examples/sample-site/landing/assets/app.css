@@ -80,8 +80,8 @@
     .app-shot--hero .app-sms { border-radius: 0 0 var(--radius-lg) var(--radius-lg); border-top: 1px solid var(--border-subtle); }
   }
 
-  /* 대기 번호: 카드 제목 선에 맞춰 왼쪽 정렬 */
-  .app-ticket { width: 28px; min-width: 0; color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; text-align: start; }
+  /* 대기 번호: 카드 제목 선에 맞춰 왼쪽 정렬. ui-list__leading 이 grid 가운데 정렬(place-items:center)이라 가로 정렬은 justify-items 로 덮는다 */
+  .app-ticket { width: 28px; min-width: 0; justify-items: start; color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; text-align: start; }
 
   /* 기능 소개: 글과 화면을 번갈아 놓는다 */
   .app-feature { align-items: center; }

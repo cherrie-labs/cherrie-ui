@@ -135,6 +135,12 @@
     .app-thumb[aria-pressed="true"] { box-shadow: none; }
     .app-thumb[aria-pressed="true"]::before { background: var(--check-fill); }
   }
+  /* 고대비(forced-colors): 점과 분류 밑줄은 바탕색만으로 그려 사라진다. 시스템 색으로 다시 칠한다 */
+  @media (forced-colors: active) {
+    .app-thumb::before { forced-color-adjust: none; background: CanvasText; }
+    .app-thumb[aria-pressed="true"]::before { background: Highlight; }
+    .app-cat-row__link[aria-current="page"]::after { forced-color-adjust: none; background: Highlight; }
+  }
 
   /* 장바구니 줄 */
   .app-lines { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }

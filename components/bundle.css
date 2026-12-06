@@ -2873,6 +2873,10 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
 .ui-prose :is(th, td)[align="center"] { text-align: center; }
 .ui-prose thead tr:first-child > th:first-child { border-top-left-radius: calc(var(--radius-lg) - 1px); }
 .ui-prose thead tr:first-child > th:last-child { border-top-right-radius: calc(var(--radius-lg) - 1px); }
+/* 감싸개(ui-table-wrap) 안의 표는 틀을 감싸개에 맡긴다. 표가 테두리·모서리를 또 그리면 선이 두 겹이 되고,
+   600px 미만에서 감싸개가 화면 끝까지 붙을 때 표의 왼쪽 선과 둥근 모서리가 화면 끝에 남아 첫 칸 글자가 1px 밀린다 */
+.ui-prose .ui-table-wrap > table { border: 0; border-radius: 0; }
+.ui-prose .ui-table-wrap > table > thead tr:first-child > th { border-radius: 0; }
 
 /* 그림 */
 .ui-prose img { display: block; max-width: 100%; height: auto; border-radius: var(--radius-lg); }
