@@ -21,11 +21,12 @@
   p.app-price { margin: 0; }
 
   /* 상품 목록 */
-  /* 분류 줄(767px 이하): 상단 막대 아래 44px 가로 스크롤 줄. 끝 24px 을 흐려 더 있음을 알린다. 고른 분류는 key 밑줄(이 화면의 체리 한 자리) */
+  /* 분류 줄(767px 이하): 상단 막대 아래 가로 스크롤 줄. 끝 24px 을 흐려 더 있음을 알린다. 고른 분류는 key 밑줄(이 화면의 체리 한 자리)
+     줄 높이 45px 은 링크 44px 에 아래 선 1px 을 더한 값이다. 선이 줄 안에 그어지므로 44px 로 두면 링크가 43px 가 된다 */
   .app-cat-row { display: none; }
   @media (max-width: 767.98px) {
     .app-cat-row {
-      display: flex; gap: var(--space-20); height: 44px; padding: 0 var(--space-24) 0 var(--space-16); overflow-x: auto; scrollbar-width: none;
+      display: flex; gap: var(--space-20); height: calc(44px + 1px); padding: 0 var(--space-24) 0 var(--space-16); overflow-x: auto; scrollbar-width: none;
       border-bottom: 1px solid var(--border); background: var(--bg);
       /* 흐림은 줄 안쪽(분류 글자)에만 건다. 둘째·셋째 층이 아래 1px 선(border-box 빼기 padding-box)을 늘 남겨,
          선이 오른쪽 끝까지 머리 막대 선과 같은 길이로 그어진다 */

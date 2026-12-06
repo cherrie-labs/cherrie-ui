@@ -31,7 +31,7 @@
       const button = more.cloneNode(true); button.hidden = false; button.textContent = `+${items.length}`; measure.appendChild(button);
       [].forEach.call(measure.querySelectorAll("[id]"), i => { i.removeAttribute("id"); }); [].forEach.call(measure.querySelectorAll("[data-ui]"), i => { i.removeAttribute("data-ui"); }); root.appendChild(measure);
       const widths = clones.map(c => c.getBoundingClientRect().width);
-      const buttonWidth = button.getBoundingClientRect().width, gap = parseFloat(getComputedStyle(track).columnGap) || 0, available = track.clientWidth;
+      const trackStyle = getComputedStyle(track), buttonWidth = button.getBoundingClientRect().width, gap = parseFloat(trackStyle.columnGap) || 0, available = track.clientWidth - (parseFloat(trackStyle.paddingLeft) || 0) - (parseFloat(trackStyle.paddingRight) || 0);
       measure.remove();
       let max = Number(root.getAttribute("data-max")); if (!root.hasAttribute("data-max") || !isFinite(max)) max = items.length; max = Math.max(0, Math.floor(max));
       let count = 0, used = 0;

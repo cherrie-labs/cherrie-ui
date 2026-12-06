@@ -722,7 +722,8 @@ html:has(dialog:modal:is(.ui-overlay, .ui-bottom-sheet, .ui-command-palette, .ui
 /* 제목은 절 제목과 같은 section-title 이다(15/24 600, 599px 이하 17/24) */
 .ui-alert__title { font: var(--type-section-title); color: var(--_ink); }
 .ui-alert__text { font: var(--type-body); color: var(--text); }
-/* 본문 안 목록(오류 요약 등): 점이 제목 글자 시작선에 오고 글은 그 뒤에 온다 */
+/* 본문 안 목록(오류 요약 등): 넓은 폭에서는 점이 제목 글자 시작선에 오고 글은 그 뒤에 온다.
+   600px 미만에서는 본문 글과 같은 상자 안쪽 여백 선(16)에 점이 온다(아래 휴대폰 폭 규칙) */
 .ui-alert__body :is(ul, ol) { margin: 0; padding-inline-start: 1.1em; }
 .ui-alert__actions { display: flex; flex-wrap: wrap; gap: var(--space-8); margin-top: var(--space-4); }
 /* 첫 단추가 글자 단추(ghost)면 안쪽 여백만큼 왼쪽으로 내어, 단추 글자가 본문 시작선에 선다 */
@@ -734,20 +735,24 @@ html:has(dialog:modal:is(.ui-overlay, .ui-bottom-sheet, .ui-command-palette, .ui
    상태 수식어와 함께 쓴다. 왼쪽 색 막대는 쓰지 않는다 */
 .ui-alert.ui-alert--outline { background: var(--surface); border: 1px solid var(--border); }
 .ui-alert--outline .ui-alert__title { color: var(--text); }
-/* 휴대폰 폭(599.98px 미만)의 테두리 변형: 화면 여백 16 · 상자 여백 16 · 아이콘 칸 32 가 겹쳐 본문이 65px 에서 시작하던 것을 푼다.
-   - 아이콘은 제목 옆에 두고, 본문 글·목록·단추는 아이콘 칸 아래까지 넓혀 상자 안쪽 여백(16)에서 시작한다.
-   - 카드·대화상자·서랍·시트 밖이면 테두리와 모서리를 빼고 옅은 상태색 띠로 화면 끝까지 붙는다. 안쪽 여백은 쪽 여백(--page-gutter)과 같다.
+/* 휴대폰 폭(599.98px 미만): 화면 여백 16 · 상자 여백 16 · 아이콘 칸 32 가 겹쳐 본문이 64px 에서 시작하던 것을 푼다.
+   - 모든 알림(옅은 바탕·테두리 변형): 아이콘은 제목 옆에 두고, 본문 글·목록·단추는 아이콘 칸 아래까지 넓혀 상자 안쪽 여백(16)에서 시작한다.
+     첫 글자 단추(ghost)는 위 규칙대로 안쪽 여백만큼 내어 본문과 같은 선에 선다.
+   - 옅은 바탕 알림은 상자(모서리·바탕) 그대로다. 상자 자체가 알림이라는 뜻이다.
+   - 테두리 변형만 카드·대화상자·서랍·시트 밖이면 테두리와 모서리를 빼고 옅은 상태색 띠로 화면 끝까지 붙는다. 안쪽 여백은 쪽 여백(--page-gutter)과 같다.
      그래서 본문 글자가 쪽 제목과 같은 선에서 시작하고, 띠 색이 알림이라는 뜻을 남긴다. 알림 자신이나 조상에 data-bleed="off" 를 달면 상자 그대로다 */
 @media (max-width: 599.98px) {
-  .ui-alert--outline { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: var(--space-8); }
-  .ui-alert--outline > .ui-alert__body { display: contents; }
+  .ui-alert { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: var(--space-8); }
+  /* 닫기 단추 같은 3열 칸이 없으면 열을 둘로 둔다. 빈 3열에도 열 간격 8 이 남아 제목이 본문보다 8px 좁아지던 것을 막는다 */
+  .ui-alert:not(:has(> :not(svg, .ui-icon, .ui-alert__body))) { grid-template-columns: auto minmax(0, 1fr); }
+  .ui-alert > .ui-alert__body { display: contents; }
   /* 아이콘은 bundle.js 가 바꾸기 전의 <i class="ui-icon"> 이어도 1열에 둔다 */
-  .ui-alert--outline > :is(svg, .ui-icon) { grid-column: 1; grid-row: 1; }
-  .ui-alert--outline .ui-alert__title { grid-column: 2; grid-row: 1; }
+  .ui-alert > :is(svg, .ui-icon) { grid-column: 1; grid-row: 1; }
+  .ui-alert .ui-alert__title { grid-column: 2; grid-row: 1; }
   /* 아이콘이 없으면 1열 폭은 0 이어도 열 간격 8 이 남는다. 제목을 1열부터 걸쳐 본문과 같은 선에서 시작하게 한다 */
-  .ui-alert--outline:not(:has(> svg, > .ui-icon)) .ui-alert__title { grid-column: 1 / 3; }
-  .ui-alert--outline > .ui-alert__body > :not(.ui-alert__title) { grid-column: 1 / -1; }
-  .ui-alert--outline > :not(svg, .ui-icon, .ui-alert__body) { grid-column: 3; grid-row: 1; }
+  .ui-alert:not(:has(> svg, > .ui-icon)) .ui-alert__title { grid-column: 1 / 3; }
+  .ui-alert > .ui-alert__body > :not(.ui-alert__title) { grid-column: 1 / -1; }
+  .ui-alert > :not(svg, .ui-icon, .ui-alert__body) { grid-column: 3; grid-row: 1; }
   .ui-alert.ui-alert--outline:not(:is(.ui-card, .ui-dialog, .ui-drawer, .ui-bottom-sheet, .ui-popover, .ui-app-shell__detail, [data-bleed="off"]) *, [data-bleed="off"]) {
     margin-inline: calc(-1 * var(--page-gutter)); padding-inline: var(--page-gutter);
     border: 0; border-radius: 0; background: var(--_soft);
@@ -958,10 +963,13 @@ a.ui-avatar { text-decoration: none; }
 /* 펼친 행처럼 바탕이 이미 sunken 인 자리에서는 흰 면으로 띄운다 */
 .ui-table__detail .ui-badge.ui-badge--subtle { --_soft: var(--surface); }
 /* 아이콘 단추 위 건수(알림·장바구니): 단추 안 마지막에 넣으면 아이콘 오른쪽 위 모서리에 겹쳐 붙는다.
-   단추의 누를 자리는 그대로다(넓은 화면 40px, 손가락 화면·좁은 폭 44px — button.css). 배지는 누름을 가로채지 않는다 */
+   배지(16px)의 왼쪽 아래 4×4px 만 아이콘(16px, 단추 가운데) 오른쪽 위 모서리에 들어간다. 바탕색 2px 고리까지 쳐도 6px 이다.
+   그래서 종·장바구니 윤곽은 대부분 보인다. 단추의 누를 자리는 그대로다(넓은 화면 40px, 손가락 화면·좁은 폭 44px — button.css). 배지는 누름을 가로채지 않는다 */
 .ui-btn--icon > .ui-badge--count {
-  position: absolute; top: calc(50% - 15px); left: calc(50% + 1px);
-  min-width: 18px; height: 18px; padding: 0 5px; font: 600 11px/18px var(--font-sans);
+  --_overlap: 4px;
+  position: absolute;
+  top: calc(50% - var(--icon-sm) / 2 + var(--_overlap) - 16px); left: calc(50% + var(--icon-sm) / 2 - var(--_overlap));
+  min-width: 16px; height: 16px; padding: 0 4px; font: 600 11px/16px var(--font-sans);
   box-shadow: 0 0 0 2px var(--bg); pointer-events: none;
 }
 /* 어두운 테마: 중립 배지 바탕(surface-sunken)이 페이지 바탕(bg)과 거의 같아 모양이 사라진다. 한 단계 밝은 surface-raised 로 띄운다.
@@ -3267,6 +3275,21 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
 /* 아바타 줄: 원 — 높이와 같은 폭, 모서리 끝까지 */
 .ui-overflow:has(.ui-overflow__item.ui-avatar, .ui-overflow__item .ui-avatar) .ui-overflow__more { --_s: 32px; align-self: center; width: var(--_s); height: var(--_s); min-height: 0; padding: 0; border-radius: var(--radius-full); justify-content: center; }
 .ui-overflow:has(.ui-overflow__item.ui-avatar--sm, .ui-overflow__item .ui-avatar--sm) .ui-overflow__more { --_s: 24px; font-size: 11px; }
+/* 손가락 화면과 좁은 폭(600px 미만): +N 의 보이는 모양(태그 22px, 아바타 32·24px 원)은 그대로 두고 ::after 로 누를 영역만 넓힌다.
+   줄(track)은 overflow: hidden 이라 줄 밖으로 나간 누를 영역이 잘린다. overflow-clip-margin 은 Safari 가 몰라 쓰지 않는다.
+   대신 줄에 사방 11px(22px → 44px 에 필요한 한쪽 몫) 안쪽 여백을 주고 같은 크기의 음수 바깥 여백을 줘, 보이는 자리는 그대로 둔 채
+   자르는 상자만 넓힌다. 스크립트는 줄 폭을 잴 때 이 안쪽 여백을 뺀다.
+   세로는 44px 까지 넓힌다. 가로는 44px 와 「보이는 폭(테두리 포함) + 양쪽 줄 간격」 중 작은 쪽까지만 넓혀, 넓힌 영역이 앞 항목을 덮지 않는다.
+   작은 아바타 줄(24px)은 줄 간격을 10px 로 둬 가로도 44px 가 된다 */
+@media (pointer: coarse), (max-width: 599.98px) {
+  .ui-overflow__track:not(.ui-overflow__measure) { --_gap: var(--space-8); gap: var(--_gap); padding: 11px; margin: -11px; }
+  .ui-overflow:has(.ui-overflow__item.ui-avatar--sm, .ui-overflow__item .ui-avatar--sm) .ui-overflow__track:not(.ui-overflow__measure) { --_gap: var(--space-10); }
+  .ui-overflow .ui-overflow__more { position: relative; }
+  .ui-overflow .ui-overflow__more::after {
+    content: ""; position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+    width: max(100% + 2px, min(44px, 100% + 2px + 2 * var(--_gap, var(--space-8)))); height: max(100% + 2px, 44px);
+  }
+}
 
 /* ── pagination.css ── */
 /* Pagination */

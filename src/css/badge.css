@@ -32,10 +32,13 @@
 /* 펼친 행처럼 바탕이 이미 sunken 인 자리에서는 흰 면으로 띄운다 */
 .ui-table__detail .ui-badge.ui-badge--subtle { --_soft: var(--surface); }
 /* 아이콘 단추 위 건수(알림·장바구니): 단추 안 마지막에 넣으면 아이콘 오른쪽 위 모서리에 겹쳐 붙는다.
-   단추의 누를 자리는 그대로다(넓은 화면 40px, 손가락 화면·좁은 폭 44px — button.css). 배지는 누름을 가로채지 않는다 */
+   배지(16px)의 왼쪽 아래 4×4px 만 아이콘(16px, 단추 가운데) 오른쪽 위 모서리에 들어간다. 바탕색 2px 고리까지 쳐도 6px 이다.
+   그래서 종·장바구니 윤곽은 대부분 보인다. 단추의 누를 자리는 그대로다(넓은 화면 40px, 손가락 화면·좁은 폭 44px — button.css). 배지는 누름을 가로채지 않는다 */
 .ui-btn--icon > .ui-badge--count {
-  position: absolute; top: calc(50% - 15px); left: calc(50% + 1px);
-  min-width: 18px; height: 18px; padding: 0 5px; font: 600 11px/18px var(--font-sans);
+  --_overlap: 4px;
+  position: absolute;
+  top: calc(50% - var(--icon-sm) / 2 + var(--_overlap) - 16px); left: calc(50% + var(--icon-sm) / 2 - var(--_overlap));
+  min-width: 16px; height: 16px; padding: 0 4px; font: 600 11px/16px var(--font-sans);
   box-shadow: 0 0 0 2px var(--bg); pointer-events: none;
 }
 /* 어두운 테마: 중립 배지 바탕(surface-sunken)이 페이지 바탕(bg)과 거의 같아 모양이 사라진다. 한 단계 밝은 surface-raised 로 띄운다.
