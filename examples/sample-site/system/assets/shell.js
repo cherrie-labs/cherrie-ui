@@ -38,4 +38,8 @@
   /* 미리보기에 넘길 테마: 자동이면 지금 시스템 설정을 읽는다 */
   window.SystemTheme = () => theme !== "system" ? theme
     : (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  /* 자동일 때 운영체제 테마가 바뀌면 미리보기도 다시 열도록 같은 알림을 보낸다 */
+  if (window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+    if (theme === "system") document.dispatchEvent(new CustomEvent("docs:theme", { detail: { theme } }));
+  });
 })();

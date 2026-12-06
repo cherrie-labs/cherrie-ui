@@ -71,12 +71,12 @@ SystemApp.boot((data, view) => {
     if (!c2) return "<span></span>";
     const cross = c2.group !== c.group ? `${esc(groupLabel[c2.group] || c2.group)} · ` : "";
     const caret = `<i class="ui-icon" data-icon="${icon}"></i>`;
-    return `<a class="ui-btn ui-btn--secondary" href="component.html?name=${encodeURIComponent(c2.name)}" aria-label="${label} 컴포넌트: ${esc(c2.name)}">${icon === "caret-left" ? caret : ""}<span>${cross}${esc(c2.name)}</span>${icon === "caret-right" ? caret : ""}</a>`;
+    return `<a class="ui-btn ui-btn--secondary" href="component.html?name=${encodeURIComponent(c2.name)}" aria-label="${label} 컴포넌트: ${cross}${esc(c2.name)}">${icon === "caret-left" ? caret : ""}<span>${cross}${esc(c2.name)}</span>${icon === "caret-right" ? caret : ""}</a>`;
   }
   function previewSrc() { return `${preview}?theme=${SystemApp.theme()}`; }
 
   view.innerHTML =
-    `<div class="ui-stack ui-stack--32"><div class="ui-stack ui-stack--16">${crumb(c.name)}<div class="ui-heading-group"><div class="ui-heading-row"><h1 class="ui-heading ui-heading--1">${esc(c.name)}</h1><span class="ui-tag">${esc(groupLabel[c.group] || c.group)}</span></div><p class="ui-heading__desc">${inline(c.summary)}</p></div></div><section class="ui-stack ui-stack--12" aria-labelledby="t-preview"><div class="ui-cluster ui-cluster--12 ui-cluster--between"><h2 class="ui-heading ui-heading--2" id="t-preview">미리보기</h2><a class="ui-link" href="${preview}" target="_blank" rel="noopener">미리보기만 따로 열기</a></div><iframe class="app-preview" src="${previewSrc()}" title="${esc(c.name)} 미리보기" style="--_h: ${c.previewHeight}px" loading="lazy"></iframe></section><div class="ui-grid ui-grid--12 ui-grid--gap-32 ui-grid--top"><section class="ui-grid__span-8 ui-stack ui-stack--12" aria-labelledby="t-readme"><h2 class="ui-heading ui-heading--2" id="t-readme">설명</h2><div class="ui-prose" id="readme"></div></section><section class="ui-grid__span-4 ui-stack ui-stack--12" aria-labelledby="t-used"><h2 class="ui-heading ui-heading--2" id="t-used">샘플 사이트에서 쓴 곳</h2>${usage()}</section></div><nav class="ui-cluster ui-cluster--8 ui-cluster--between app-neighbours" aria-label="이전·다음 컴포넌트">${neighbour(prev, "이전", "caret-left")}${neighbour(next, "다음", "caret-right")}</nav></div>`;
+    `<div class="ui-stack ui-stack--32"><div class="ui-stack ui-stack--16">${crumb(c.name)}<div class="ui-heading-group"><div class="ui-heading-row"><h1 class="ui-heading ui-heading--1">${esc(c.name)}</h1><span class="ui-tag">${esc(groupLabel[c.group] || c.group)}</span></div><p class="ui-heading__desc">${inline(c.summary)}</p></div></div><section class="ui-stack ui-stack--12" aria-labelledby="t-preview"><div class="ui-cluster ui-cluster--12 ui-cluster--between"><h2 class="ui-heading ui-heading--2" id="t-preview">미리보기</h2><a class="ui-link" data-preview-link href="${previewSrc()}" target="_blank" rel="noopener">미리보기만 따로 열기</a></div><iframe class="app-preview" src="${previewSrc()}" title="${esc(c.name)} 미리보기" style="--_h: ${c.previewHeight}px" loading="lazy"></iframe></section><div class="ui-grid ui-grid--12 ui-grid--gap-32 ui-grid--top"><section class="ui-grid__span-8 ui-stack ui-stack--12" aria-labelledby="t-readme"><h2 class="ui-heading ui-heading--2" id="t-readme">설명</h2><div class="ui-prose" id="readme"></div></section><section class="ui-grid__span-4 ui-stack ui-stack--12" aria-labelledby="t-used"><h2 class="ui-heading ui-heading--2" id="t-used">샘플 사이트에서 쓴 곳</h2>${usage()}</section></div><nav class="ui-cluster ui-cluster--8 ui-cluster--between app-neighbours" aria-label="이전·다음 컴포넌트">${neighbour(prev, "이전", "caret-left")}${neighbour(next, "다음", "caret-right")}</nav></div>`;
 
   const readme = document.getElementById("readme");
   /* README 첫 문단은 제목 아래 설명으로 이미 보였으므로 본문에서는 뺀다 */
@@ -95,7 +95,8 @@ SystemApp.boot((data, view) => {
     const h = Math.ceil(Number(e.data.height));
     if (h > 0) frame.style.setProperty("--_h", `${h}px`);
   });
-  document.addEventListener("docs:theme", () => { frame.src = previewSrc(); });
+  const previewLink = view.querySelector("[data-preview-link]");
+  document.addEventListener("docs:theme", () => { frame.src = previewSrc(); previewLink.href = previewSrc(); });
 });
 </script>
 </body>
