@@ -16220,6 +16220,7 @@ window.SystemData = {
      ],
      "components": [
       "Skeleton",
+      "Spinner",
       "EmptyState",
       "Alert"
      ],
@@ -16578,7 +16579,9 @@ window.SystemData = {
        ]
       }
      ],
-     "components": [],
+     "components": [
+      "Section"
+     ],
      "templates": [],
      "samples": [],
      "citedBy": [
@@ -16659,7 +16662,9 @@ window.SystemData = {
        ]
       }
      ],
-     "components": [],
+     "components": [
+      "Tag"
+     ],
      "templates": [],
      "samples": [],
      "citedBy": []
@@ -16698,7 +16703,9 @@ window.SystemData = {
        ]
       }
      ],
-     "components": [],
+     "components": [
+      "Tag"
+     ],
      "templates": [],
      "samples": [],
      "citedBy": []
@@ -16782,7 +16789,9 @@ window.SystemData = {
        ]
       }
      ],
-     "components": [],
+     "components": [
+      "Badge"
+     ],
      "templates": [],
      "samples": [],
      "citedBy": []
@@ -16852,6 +16861,7 @@ window.SystemData = {
      ],
      "components": [
       "AppShell",
+      "Stack",
       "MobileNav",
       "ActionBar"
      ],
@@ -17071,7 +17081,8 @@ window.SystemData = {
       "DataTable",
       "ActionBar",
       "MobileNav",
-      "Table"
+      "Table",
+      "Badge"
      ],
      "templates": [],
      "samples": [],
@@ -17135,7 +17146,9 @@ window.SystemData = {
        ]
       }
      ],
-     "components": [],
+     "components": [
+      "Table"
+     ],
      "templates": [
       {
        "name": "TemplateListDetail",
@@ -18461,7 +18474,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "**Table:** 열 묶음 머리(`th[scope=\"colgroup\"]`)가 13px 600 글자에 `bg-subtle` 바탕이다. 여러 칸을 덮는(colspan) 고정 열 칸에는 세로선을 긋지 않는다. 고대비 모드에서 쌓인 행 사이 선을 `CanvasText` 아래 테두리로 긋는다."
+             "text": "**Table:** 열 묶음 머리(`th[scope=\"colgroup\"]`)가 13px 600 글자에 `bg-subtle` 바탕이다. 여러 칸을 덮는(colspan) 고정 열 칸에는 세로선을 긋지 않는다. 고대비 모드에서 쌓인 행 사이 선을 `CanvasText` 아래 테두리로 긋는다. 쌓인 표(`ui-table--stack`)에 칸 종류 `data-narrow=\"block\"`이 생겼다. 설명 문장·견본처럼 긴 칸이 1행 아래에서 한 줄을 다 쓰고, 「·」로 잇지 않는다. `data-label=\"쓰임\"`을 달면 그 글자가 칸 위 작은 이름표가 된다(열 머리가 숨으므로)."
             }
            ]
           },
@@ -18555,7 +18568,7 @@ window.SystemData = {
           ],
           [
            "`Table`",
-           "기본은 지금처럼 가로 스크롤. `ui-table--stack`을 달면 `DataTable`처럼 쌓임"
+           "기본은 지금처럼 가로 스크롤. `ui-table--stack`을 달면 `DataTable`처럼 쌓임. 1행 끝 칸(`end`)이 없는 쌓인 행에서 제목 칸이 폭 0으로 줄던 것을 고쳤다(제목 칸 최소 폭 1px)"
           ],
           [
            "`ActionBar`",
@@ -18748,7 +18761,36 @@ window.SystemData = {
           "blocks": [
            {
             "t": "p",
-            "text": "`tokens.json`을 바꿨으면 `python3 scripts/build_tokens.py`로 `tokens.css`를 다시 만든다."
+            "text": "바꾼 원본에 따라 만든 파일을 다시 만든다."
+           },
+           {
+            "t": "ul",
+            "items": [
+             {
+              "blocks": [
+               {
+                "t": "p",
+                "text": "`tokens.json`을 바꿨으면 `python3 scripts/build_tokens.py`로 `tokens.css`를 다시 만든다."
+               }
+              ]
+             },
+             {
+              "blocks": [
+               {
+                "t": "p",
+                "text": "`src/`를 바꿨으면 `python3 scripts/build_bundle.py`로 `components/bundle.css`·`bundle.js`를 다시 만든다. 이 두 파일은 직접 고치지 않는다."
+               }
+              ]
+             },
+             {
+              "blocks": [
+               {
+                "t": "p",
+                "text": "JS를 바꿨으면 `python3 scripts/check_js_syntax.py`로 `var`가 없는지 본다(ES2022 문법). 있으면 종료 코드가 1이다."
+               }
+              ]
+             }
+            ]
            }
           ],
           "num": 1
@@ -18757,52 +18799,44 @@ window.SystemData = {
           "blocks": [
            {
             "t": "p",
-            "text": "`src/`를 바꿨으면 `python3 scripts/build_bundle.py`로 `components/bundle.css`·`bundle.js`를 다시 만든다. 이 두 파일은 직접 고치지 않는다."
-           }
-          ],
-          "num": 1
-         },
-         {
-          "blocks": [
+            "text": "검사하고, 화면이 바뀌었으면 찍어 본다."
+           },
            {
-            "t": "p",
-            "text": "JS를 바꿨으면 `python3 scripts/check_js_syntax.py`로 `var`가 없는지 본다(ES2022 문법). 있으면 종료 코드가 1이다."
-           }
-          ],
-          "num": 1
-         },
-         {
-          "blocks": [
-           {
-            "t": "p",
-            "text": "`python3 scripts/check_contrast.py`로 두 테마의 대비를 잰다. 미달이 있으면 종료 코드가 1이다."
-           }
-          ],
-          "num": 2
-         },
-         {
-          "blocks": [
-           {
-            "t": "p",
-            "text": "화면을 바꿨으면 `node tools/capture/capture.mjs`(처음 한 번 `npm ci --prefix tools/capture`)로 모든 미리보기를 밝음·어두움 × 1200·390px로 찍어 검사한다. 실패가 있으면 종료 코드가 1이고, 결과는 `out/capture/<시각>/index.html`에서 본다. 지난 결과와 견주려면 `--compare <이전 폴더>`."
-           }
-          ],
-          "num": 2
-         },
-         {
-          "blocks": [
-           {
-            "t": "p",
-            "text": "화면을 바꿨으면 `examples/sample-site/index.html`도 열어 컴포넌트끼리 맞물린 화면을 본다. 점검 순서는 그 폴더의 `README.md`에 있다."
-           }
-          ],
-          "num": 2
-         },
-         {
-          "blocks": [
-           {
-            "t": "p",
-            "text": "미리보기가 바뀌었거나 컴포넌트를 더했으면 `node tools/capture/thumbs.mjs --only <이름,…>`(전체는 인자 없이)로 목록 카드 썸네일을 다시 찍고 `python3 scripts/build_bundle.py`로 목록 카드를 다시 만든다."
+            "t": "ul",
+            "items": [
+             {
+              "blocks": [
+               {
+                "t": "p",
+                "text": "`python3 scripts/check_contrast.py`로 두 테마의 대비를 잰다. 미달이 있으면 종료 코드가 1이다."
+               }
+              ]
+             },
+             {
+              "blocks": [
+               {
+                "t": "p",
+                "text": "화면을 바꿨으면 `node tools/capture/capture.mjs`(처음 한 번 `npm ci --prefix tools/capture`)로 모든 미리보기를 밝음·어두움 × 1200·390px로 찍어 검사한다. 실패가 있으면 종료 코드가 1이고, 결과는 `out/capture/<시각>/index.html`에서 본다. 지난 결과와 견주려면 `--compare <이전 폴더>`."
+               }
+              ]
+             },
+             {
+              "blocks": [
+               {
+                "t": "p",
+                "text": "화면을 바꿨으면 `examples/sample-site/index.html`도 열어 컴포넌트끼리 맞물린 화면을 본다. 점검 순서는 그 폴더의 `README.md`에 있다."
+               }
+              ]
+             },
+             {
+              "blocks": [
+               {
+                "t": "p",
+                "text": "미리보기가 바뀌었거나 컴포넌트를 더했으면 `node tools/capture/thumbs.mjs --only <이름,…>`(전체는 인자 없이)로 목록 카드 썸네일을 다시 찍고 `python3 scripts/build_bundle.py`로 목록 카드를 다시 만든다."
+               }
+              ]
+             }
+            ]
            }
           ],
           "num": 2
@@ -18855,6 +18889,104 @@ window.SystemData = {
      }
     ]
    },
+   "addSteps": [
+    {
+     "lines": [
+      {
+       "text": "**새 컴포넌트 만들기:** 이름은 `ui-<이름>`, 부분은 `__<부분>`, 변형은 `--<변형>`이다. 값은 의미 토큰에서만 가져오고, 상태는 클래스가 아니라 `aria-*`·`data-*`·`:disabled`로 건다. 포커스는 아래 「상태 표시」의 링을 그대로 쓴다.",
+       "source": "README.md 「변형하고 확장하는 법」",
+       "anchor": ""
+      }
+     ],
+     "commands": []
+    },
+    {
+     "lines": [
+      {
+       "text": "`src/css`·`src/js`: 컴포넌트 원본",
+       "source": "README.md 「저장소 지도」",
+       "anchor": ""
+      },
+      {
+       "text": "`src/css/*.css`, `src/js/*.js`: `bundle.css`·`bundle.js`의 원본. 컴포넌트마다 한 파일",
+       "source": "SYNC.md 「파일이 놓이는 자리」",
+       "anchor": "y-1"
+      }
+     ],
+     "commands": []
+    },
+    {
+     "lines": [
+      {
+       "text": "컴포넌트마다 `components/<이름>/README.md`(언제 쓰나·마크업·하지 말 것)와 `preview.html`(그대로 옮겨 쓰는 예시)이 있다.",
+       "source": "README.md 「빨리 시작하기」",
+       "anchor": "k-readme"
+      }
+     ],
+     "commands": []
+    },
+    {
+     "lines": [
+      {
+       "text": "`src/`를 바꿨으면 `python3 scripts/build_bundle.py`로 `components/bundle.css`·`bundle.js`를 다시 만든다. 이 두 파일은 직접 고치지 않는다.",
+       "source": "SYNC.md 「바꾼 뒤 할 일」",
+       "anchor": "y-2"
+      }
+     ],
+     "commands": [
+      "python3 scripts/build_bundle.py"
+     ]
+    },
+    {
+     "lines": [
+      {
+       "text": "JS를 바꿨으면 `python3 scripts/check_js_syntax.py`로 `var`가 없는지 본다(ES2022 문법). 있으면 종료 코드가 1이다.",
+       "source": "SYNC.md 「바꾼 뒤 할 일」",
+       "anchor": "y-2"
+      }
+     ],
+     "commands": [
+      "python3 scripts/check_js_syntax.py"
+     ]
+    },
+    {
+     "lines": [
+      {
+       "text": "`python3 scripts/check_contrast.py`로 두 테마의 대비를 잰다. 미달이 있으면 종료 코드가 1이다.",
+       "source": "SYNC.md 「바꾼 뒤 할 일」",
+       "anchor": "y-2"
+      }
+     ],
+     "commands": [
+      "python3 scripts/check_contrast.py"
+     ]
+    },
+    {
+     "lines": [
+      {
+       "text": "화면을 바꿨으면 `node tools/capture/capture.mjs`(처음 한 번 `npm ci --prefix tools/capture`)로 모든 미리보기를 밝음·어두움 × 1200·390px로 찍어 검사한다. 실패가 있으면 종료 코드가 1이고, 결과는 `out/capture/<시각>/index.html`에서 본다. 지난 결과와 견주려면 `--compare <이전 폴더>`.",
+       "source": "SYNC.md 「바꾼 뒤 할 일」",
+       "anchor": "y-2"
+      }
+     ],
+     "commands": [
+      "node tools/capture/capture.mjs"
+     ]
+    },
+    {
+     "lines": [
+      {
+       "text": "미리보기가 바뀌었거나 컴포넌트를 더했으면 `node tools/capture/thumbs.mjs --only <이름,…>`(전체는 인자 없이)로 목록 카드 썸네일을 다시 찍고 `python3 scripts/build_bundle.py`로 목록 카드를 다시 만든다.",
+       "source": "SYNC.md 「바꾼 뒤 할 일」",
+       "anchor": "y-2"
+      }
+     ],
+     "commands": [
+      "node tools/capture/thumbs.mjs --only <이름,…>",
+      "python3 scripts/build_bundle.py"
+     ]
+    }
+   ],
    "map": [
     {
      "t": "table",
@@ -19014,19 +19146,19 @@ window.SystemData = {
      "count": 15
     },
     {
-     "title": "푸는 문제",
-     "count": 7
-    },
-    {
      "title": "바꿔 쓸 때 지킬 것",
      "count": 7
     },
     {
-     "title": "쓰는 컴포넌트",
-     "count": 6
+     "title": "푸는 문제",
+     "count": 7
     },
     {
      "title": "반응형",
+     "count": 6
+    },
+    {
+     "title": "쓰는 컴포넌트",
      "count": 6
     }
    ],
@@ -19940,6 +20072,48 @@ window.SystemData = {
         ]
        }
       ]
+     },
+     {
+      "title": "사진",
+      "blocks": [
+       {
+        "t": "ul",
+        "items": [
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "사람은 머리글자 아바타가 기본이다(`Avatar`의 머리글자 변형). 얼굴 사진은 그 사람이 직접 올린 사진이 있을 때만 쓴다. 지어낸 인물 사진이나 남의 얼굴 사진을 자리 채우기로 넣지 않는다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "상품 사진은 실제 상품과 맞는 것만 쓴다. 이름은 「가죽 지갑」인데 사진이 다른 물건이면 손님은 사진을 믿고, 화면 전체를 믿지 않게 된다. 맞는 사진이 없으면 중립 자리표시를 쓴다. 자리표시는 `ui-aspect`(1:1) 상자에 `surface-sunken` 바탕과 회색 아이콘 하나다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "사진에는 무엇이 찍혔는지 `alt`를 단다. 장식 사진만 `alt=\"\"`다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "현재 상태: 샘플 사이트의 상품 사진은 아직 바꾸지 않았다. `examples/sample-site/shared/images.js`가 picsum.photos 사진을 번호로 고정해 쓰는데, 일부는 상품과 다르다(예: 「분청 접시」 자리에 샐러드 그릇 사진). 사진이 저장소 밖에 있어 인터넷이 없으면 빈다. 맞는 사진 원천을 구하면 저장소 안 사진으로 바꾼다."
+           }
+          ]
+         }
+        ]
+       }
+      ]
      }
     ],
     "motion": [
@@ -20257,6 +20431,60 @@ window.SystemData = {
            {
             "t": "p",
             "text": "좁은 폭 규칙은 부품 기본값에 들어 있다. 부품 안의 배치는 컨테이너 쿼리로 자기 폭을 보고 바뀌고, `:root` 토큰처럼 컨테이너로 바꿀 수 없는 것만 화면 폭 `@media`를 쓴다. 좁은 폭에서 모양이 바뀌는 부품은 390px에서 무엇이 바뀌는지를 자기 README에 적었다. 목록 화면을 390px에서 짜는 법은 `patterns.md`의 「390px 목록 화면」이다."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "title": "덜 그리기 — 업무용 대시보드",
+      "blocks": [
+       {
+        "t": "p",
+        "text": "회색 화면이 깔끔하게 읽히는 것은 토큰보다 **화면에 그리는 요소의 개수**에서 온다. 정보가 많은 업무용 화면(상황판·관리 콘솔)은 아래를 기본으로 한다."
+       },
+       {
+        "t": "ul",
+        "items": [
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "큰 막대는 화면 맨 위에 하나만 둔다(`StatusBar --lg` 또는 `Progress`). 표에는 진행 열의 작은 막대만, 요약 타일에는 숫자만 둔다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "단추·변화량 글자 옆에 덧붙이는 장식 아이콘은 뺀다. 아이콘은 글자를 대신할 때(아이콘만 있는 단추, 상태 아이콘)와 사이드바 메뉴처럼 훑을 때 자리를 잡아 주는 곳에 쓴다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "표는 테두리 하나로 감싼다. 행마다 테두리를 두르지 않는다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "묶음은 간격(12/32)과 절 제목으로 나눈다. 구분선은 화면 머리·사이드바처럼 영역이 바뀌는 곳에만 긋는다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "접지 않는다. 아코디언·더보기 뒤에 내용을 숨기지 않고, 훑기 좋게 하려면 절 제목과 개요 목록을 쓴다."
            }
           ]
          }
@@ -21992,6 +22220,1904 @@ window.SystemData = {
        "DoDont",
        "Icon"
       ]
+     }
+    ]
+   },
+   "contrast": {
+    "presets": [
+     {
+      "id": "",
+      "name": "기본",
+      "usage": "",
+      "pairs": [
+       {
+        "fg": "text",
+        "on": "bg",
+        "need": 4.5,
+        "light": 17.31,
+        "dark": 18.64
+       },
+       {
+        "fg": "text",
+        "on": "bg-subtle",
+        "need": 4.5,
+        "light": 16.63,
+        "dark": 16.63
+       },
+       {
+        "fg": "text",
+        "on": "bg-side",
+        "need": 4.5,
+        "light": 15.69,
+        "dark": 17.9
+       },
+       {
+        "fg": "text",
+        "on": "bg-side-hover",
+        "need": 4.5,
+        "light": 14.3,
+        "dark": 16.22
+       },
+       {
+        "fg": "text",
+        "on": "surface",
+        "need": 4.5,
+        "light": 17.31,
+        "dark": 15.59
+       },
+       {
+        "fg": "text",
+        "on": "surface-raised",
+        "need": 4.5,
+        "light": 17.31,
+        "dark": 13.56
+       },
+       {
+        "fg": "text",
+        "on": "surface-sunken",
+        "need": 4.5,
+        "light": 15.97,
+        "dark": 16.63
+       },
+       {
+        "fg": "text",
+        "on": "surface-hover",
+        "need": 4.5,
+        "light": 15.97,
+        "dark": 11.73
+       },
+       {
+        "fg": "text-2",
+        "on": "bg",
+        "need": 4.5,
+        "light": 10.86,
+        "dark": 12.68
+       },
+       {
+        "fg": "text-2",
+        "on": "bg-subtle",
+        "need": 4.5,
+        "light": 10.43,
+        "dark": 11.31
+       },
+       {
+        "fg": "text-2",
+        "on": "bg-side",
+        "need": 4.5,
+        "light": 9.84,
+        "dark": 12.18
+       },
+       {
+        "fg": "text-2",
+        "on": "bg-side-hover",
+        "need": 4.5,
+        "light": 8.97,
+        "dark": 11.04
+       },
+       {
+        "fg": "text-2",
+        "on": "surface",
+        "need": 4.5,
+        "light": 10.86,
+        "dark": 10.6
+       },
+       {
+        "fg": "text-2",
+        "on": "surface-raised",
+        "need": 4.5,
+        "light": 10.86,
+        "dark": 9.22
+       },
+       {
+        "fg": "text-2",
+        "on": "surface-sunken",
+        "need": 4.5,
+        "light": 10.02,
+        "dark": 11.31
+       },
+       {
+        "fg": "text-2",
+        "on": "surface-hover",
+        "need": 4.5,
+        "light": 10.02,
+        "dark": 7.98
+       },
+       {
+        "fg": "text-3",
+        "on": "bg",
+        "need": 4.5,
+        "light": 5.75,
+        "dark": 7.83
+       },
+       {
+        "fg": "text-3",
+        "on": "bg-subtle",
+        "need": 4.5,
+        "light": 5.52,
+        "dark": 6.98
+       },
+       {
+        "fg": "text-3",
+        "on": "bg-side",
+        "need": 4.5,
+        "light": 5.21,
+        "dark": 7.52
+       },
+       {
+        "fg": "text-3",
+        "on": "bg-side-hover",
+        "need": 4.5,
+        "light": 4.75,
+        "dark": 6.81
+       },
+       {
+        "fg": "text-3",
+        "on": "surface",
+        "need": 4.5,
+        "light": 5.75,
+        "dark": 6.55
+       },
+       {
+        "fg": "text-3",
+        "on": "surface-raised",
+        "need": 4.5,
+        "light": 5.75,
+        "dark": 5.69
+       },
+       {
+        "fg": "text-3",
+        "on": "surface-sunken",
+        "need": 4.5,
+        "light": 5.3,
+        "dark": 6.98
+       },
+       {
+        "fg": "text-3",
+        "on": "surface-hover",
+        "need": 4.5,
+        "light": 5.3,
+        "dark": 4.93
+       },
+       {
+        "fg": "text",
+        "on": "accent-soft",
+        "need": 4.5,
+        "light": 15.97,
+        "dark": 13.56
+       },
+       {
+        "fg": "accent-text",
+        "on": "bg",
+        "need": 4.5,
+        "light": 17.31,
+        "dark": 18.64
+       },
+       {
+        "fg": "accent-text",
+        "on": "surface",
+        "need": 4.5,
+        "light": 17.31,
+        "dark": 15.59
+       },
+       {
+        "fg": "accent-text",
+        "on": "surface-raised",
+        "need": 4.5,
+        "light": 17.31,
+        "dark": 13.56
+       },
+       {
+        "fg": "accent-text",
+        "on": "accent-soft",
+        "need": 4.5,
+        "light": 15.97,
+        "dark": 13.56
+       },
+       {
+        "fg": "text-on-accent",
+        "on": "accent",
+        "need": 4.5,
+        "light": 17.31,
+        "dark": 18.64
+       },
+       {
+        "fg": "text-on-accent",
+        "on": "accent-hover",
+        "need": 4.5,
+        "light": 14.11,
+        "dark": 15.56
+       },
+       {
+        "fg": "text-on-accent",
+        "on": "accent-pressed",
+        "need": 4.5,
+        "light": 8.46,
+        "dark": 12.68
+       },
+       {
+        "fg": "text-on-danger",
+        "on": "danger",
+        "need": 4.5,
+        "light": 5.14,
+        "dark": 6.77
+       },
+       {
+        "fg": "text-on-danger",
+        "on": "danger-hover",
+        "need": 4.5,
+        "light": 6.34,
+        "dark": 5.79
+       },
+       {
+        "fg": "text-on-danger",
+        "on": "danger-pressed",
+        "need": 4.5,
+        "light": 7.82,
+        "dark": 4.95
+       },
+       {
+        "fg": "tooltip-text",
+        "on": "tooltip-bg",
+        "need": 4.5,
+        "light": 18.64,
+        "dark": 18.64
+       },
+       {
+        "fg": "accent-text",
+        "on": "accent-soft",
+        "need": 4.5,
+        "light": 15.97,
+        "dark": 13.56
+       },
+       {
+        "fg": "text-2",
+        "on": "surface-sunken",
+        "need": 4.5,
+        "light": 10.02,
+        "dark": 11.31
+       },
+       {
+        "fg": "text-on-key",
+        "on": "key-solid",
+        "need": 4.5,
+        "light": 4.61,
+        "dark": 4.61
+       },
+       {
+        "fg": "text-on-key",
+        "on": "key-solid-hover",
+        "need": 4.5,
+        "light": 6.4,
+        "dark": 6.4
+       },
+       {
+        "fg": "text-on-key",
+        "on": "key-solid-pressed",
+        "need": 4.5,
+        "light": 8.52,
+        "dark": 8.52
+       },
+       {
+        "fg": "key-text",
+        "on": "bg",
+        "need": 4.5,
+        "light": 6.4,
+        "dark": 8.8
+       },
+       {
+        "fg": "key-text",
+        "on": "surface",
+        "need": 4.5,
+        "light": 6.4,
+        "dark": 7.36
+       },
+       {
+        "fg": "key",
+        "on": "bg",
+        "need": 3,
+        "light": 3.73,
+        "dark": 5.2
+       },
+       {
+        "fg": "key",
+        "on": "surface",
+        "need": 3,
+        "light": 3.73,
+        "dark": 4.35
+       },
+       {
+        "fg": "key",
+        "on": "surface-raised",
+        "need": 3,
+        "light": 3.73,
+        "dark": 3.78
+       },
+       {
+        "fg": "key",
+        "on": "surface-sunken",
+        "need": 3,
+        "light": 3.44,
+        "dark": 4.64
+       },
+       {
+        "fg": "key",
+        "on": "accent-soft",
+        "need": 3,
+        "light": 3.44,
+        "dark": 3.78
+       },
+       {
+        "fg": "focus-ring",
+        "on": "bg",
+        "need": 3,
+        "light": 17.31,
+        "dark": 18.64
+       },
+       {
+        "fg": "accent",
+        "on": "bg",
+        "need": 3,
+        "light": 17.31,
+        "dark": 18.64
+       },
+       {
+        "fg": "focus-ring",
+        "on": "bg-subtle",
+        "need": 3,
+        "light": 16.63,
+        "dark": 16.63
+       },
+       {
+        "fg": "accent",
+        "on": "bg-subtle",
+        "need": 3,
+        "light": 16.63,
+        "dark": 16.63
+       },
+       {
+        "fg": "focus-ring",
+        "on": "bg-side",
+        "need": 3,
+        "light": 15.69,
+        "dark": 17.9
+       },
+       {
+        "fg": "accent",
+        "on": "bg-side",
+        "need": 3,
+        "light": 15.69,
+        "dark": 17.9
+       },
+       {
+        "fg": "focus-ring",
+        "on": "bg-side-hover",
+        "need": 3,
+        "light": 14.3,
+        "dark": 16.22
+       },
+       {
+        "fg": "focus-ring",
+        "on": "surface",
+        "need": 3,
+        "light": 17.31,
+        "dark": 15.59
+       },
+       {
+        "fg": "accent",
+        "on": "surface",
+        "need": 3,
+        "light": 17.31,
+        "dark": 15.59
+       },
+       {
+        "fg": "focus-ring",
+        "on": "surface-raised",
+        "need": 3,
+        "light": 17.31,
+        "dark": 13.56
+       },
+       {
+        "fg": "accent",
+        "on": "surface-raised",
+        "need": 3,
+        "light": 17.31,
+        "dark": 13.56
+       },
+       {
+        "fg": "focus-ring",
+        "on": "surface-sunken",
+        "need": 3,
+        "light": 15.97,
+        "dark": 16.63
+       },
+       {
+        "fg": "accent",
+        "on": "surface-sunken",
+        "need": 3,
+        "light": 15.97,
+        "dark": 16.63
+       },
+       {
+        "fg": "focus-ring",
+        "on": "surface-hover",
+        "need": 3,
+        "light": 15.97,
+        "dark": 11.73
+       },
+       {
+        "fg": "check-border",
+        "on": "bg",
+        "need": 3,
+        "light": 3.5,
+        "dark": 4.53
+       },
+       {
+        "fg": "check-border",
+        "on": "surface",
+        "need": 3,
+        "light": 3.5,
+        "dark": 3.79
+       },
+       {
+        "fg": "check-border",
+        "on": "surface-raised",
+        "need": 3,
+        "light": 3.5,
+        "dark": 3.3
+       },
+       {
+        "fg": "check-border",
+        "on": "surface-sunken",
+        "need": 3,
+        "light": 3.23,
+        "dark": 4.04
+       },
+       {
+        "fg": "check-border",
+        "on": "bg-side",
+        "need": 3,
+        "light": 3.17,
+        "dark": 4.35
+       },
+       {
+        "fg": "check-mark",
+        "on": "check-fill",
+        "need": 3,
+        "light": 17.31,
+        "dark": 18.64
+       },
+       {
+        "fg": "check-fill",
+        "on": "bg",
+        "need": 3,
+        "light": 17.31,
+        "dark": 18.64
+       },
+       {
+        "fg": "success-text",
+        "on": "success-soft",
+        "need": 4.5,
+        "light": 6.27,
+        "dark": 9.48
+       },
+       {
+        "fg": "success-text",
+        "on": "surface",
+        "need": 4.5,
+        "light": 6.95,
+        "dark": 10.74
+       },
+       {
+        "fg": "success-text",
+        "on": "bg",
+        "need": 4.5,
+        "light": 6.95,
+        "dark": 12.85
+       },
+       {
+        "fg": "success",
+        "on": "surface",
+        "need": 3,
+        "light": 4.12,
+        "dark": 7.51
+       },
+       {
+        "fg": "success-fill",
+        "on": "surface",
+        "need": 3,
+        "light": 3.24,
+        "dark": 5.44
+       },
+       {
+        "fg": "success-fill",
+        "on": "bg",
+        "need": 3,
+        "light": 3.24,
+        "dark": 6.51
+       },
+       {
+        "fg": "warning-text",
+        "on": "warning-soft",
+        "need": 4.5,
+        "light": 5.6,
+        "dark": 9.52
+       },
+       {
+        "fg": "warning-text",
+        "on": "surface",
+        "need": 4.5,
+        "light": 6.27,
+        "dark": 10.84
+       },
+       {
+        "fg": "warning-text",
+        "on": "bg",
+        "need": 4.5,
+        "light": 6.27,
+        "dark": 12.97
+       },
+       {
+        "fg": "warning",
+        "on": "surface",
+        "need": 3,
+        "light": 3.0,
+        "dark": 8.48
+       },
+       {
+        "fg": "warning-fill",
+        "on": "surface",
+        "need": 3,
+        "light": 3.2,
+        "dark": 6.91
+       },
+       {
+        "fg": "warning-fill",
+        "on": "bg",
+        "need": 3,
+        "light": 3.2,
+        "dark": 8.26
+       },
+       {
+        "fg": "danger-text",
+        "on": "danger-soft",
+        "need": 4.5,
+        "light": 5.8,
+        "dark": 8.69
+       },
+       {
+        "fg": "danger-text",
+        "on": "surface",
+        "need": 4.5,
+        "light": 6.6,
+        "dark": 9.42
+       },
+       {
+        "fg": "danger-text",
+        "on": "bg",
+        "need": 4.5,
+        "light": 6.6,
+        "dark": 11.27
+       },
+       {
+        "fg": "danger",
+        "on": "surface",
+        "need": 3,
+        "light": 5.14,
+        "dark": 5.66
+       },
+       {
+        "fg": "danger-fill",
+        "on": "surface",
+        "need": 3,
+        "light": 4.03,
+        "dark": 4.56
+       },
+       {
+        "fg": "danger-fill",
+        "on": "bg",
+        "need": 3,
+        "light": 4.03,
+        "dark": 5.46
+       },
+       {
+        "fg": "info-text",
+        "on": "info-soft",
+        "need": 4.5,
+        "light": 6.19,
+        "dark": 9.21
+       },
+       {
+        "fg": "info-text",
+        "on": "surface",
+        "need": 4.5,
+        "light": 6.99,
+        "dark": 10.15
+       },
+       {
+        "fg": "info-text",
+        "on": "bg",
+        "need": 4.5,
+        "light": 6.99,
+        "dark": 12.14
+       },
+       {
+        "fg": "info",
+        "on": "surface",
+        "need": 3,
+        "light": 4.69,
+        "dark": 6.4
+       },
+       {
+        "fg": "info-fill",
+        "on": "surface",
+        "need": 3,
+        "light": 3.35,
+        "dark": 5.24
+       },
+       {
+        "fg": "info-fill",
+        "on": "bg",
+        "need": 3,
+        "light": 3.35,
+        "dark": 6.27
+       },
+       {
+        "fg": "code-text",
+        "on": "code-bg",
+        "need": 4.5,
+        "light": 15.97,
+        "dark": 16.63
+       },
+       {
+        "fg": "code-text",
+        "on": "code-line-highlight",
+        "need": 4.5,
+        "light": 14.92,
+        "dark": 13.12
+       },
+       {
+        "fg": "code-text",
+        "on": "code-added-bg",
+        "need": 4.5,
+        "light": 15.17,
+        "dark": 12.83
+       },
+       {
+        "fg": "code-text",
+        "on": "code-removed-bg",
+        "need": 4.5,
+        "light": 14.71,
+        "dark": 13.42
+       },
+       {
+        "fg": "code-comment",
+        "on": "code-bg",
+        "need": 4.5,
+        "light": 5.53,
+        "dark": 6.48
+       },
+       {
+        "fg": "code-comment",
+        "on": "code-line-highlight",
+        "need": 4.5,
+        "light": 5.17,
+        "dark": 5.12
+       },
+       {
+        "fg": "code-comment",
+        "on": "code-added-bg",
+        "need": 4.5,
+        "light": 5.26,
+        "dark": 5.0
+       },
+       {
+        "fg": "code-comment",
+        "on": "code-removed-bg",
+        "need": 4.5,
+        "light": 5.1,
+        "dark": 5.23
+       },
+       {
+        "fg": "code-keyword",
+        "on": "code-bg",
+        "need": 4.5,
+        "light": 6.55,
+        "dark": 8.33
+       },
+       {
+        "fg": "code-keyword",
+        "on": "code-line-highlight",
+        "need": 4.5,
+        "light": 6.12,
+        "dark": 6.57
+       },
+       {
+        "fg": "code-keyword",
+        "on": "code-added-bg",
+        "need": 4.5,
+        "light": 6.22,
+        "dark": 6.43
+       },
+       {
+        "fg": "code-keyword",
+        "on": "code-removed-bg",
+        "need": 4.5,
+        "light": 6.03,
+        "dark": 6.72
+       },
+       {
+        "fg": "code-string",
+        "on": "code-bg",
+        "need": 4.5,
+        "light": 6.01,
+        "dark": 9.7
+       },
+       {
+        "fg": "code-string",
+        "on": "code-line-highlight",
+        "need": 4.5,
+        "light": 5.61,
+        "dark": 7.65
+       },
+       {
+        "fg": "code-string",
+        "on": "code-added-bg",
+        "need": 4.5,
+        "light": 5.71,
+        "dark": 7.48
+       },
+       {
+        "fg": "code-string",
+        "on": "code-removed-bg",
+        "need": 4.5,
+        "light": 5.53,
+        "dark": 7.83
+       },
+       {
+        "fg": "code-number",
+        "on": "code-bg",
+        "need": 4.5,
+        "light": 5.82,
+        "dark": 9.04
+       },
+       {
+        "fg": "code-number",
+        "on": "code-line-highlight",
+        "need": 4.5,
+        "light": 5.44,
+        "dark": 7.14
+       },
+       {
+        "fg": "code-number",
+        "on": "code-added-bg",
+        "need": 4.5,
+        "light": 5.53,
+        "dark": 6.98
+       },
+       {
+        "fg": "code-number",
+        "on": "code-removed-bg",
+        "need": 4.5,
+        "light": 5.36,
+        "dark": 7.3
+       },
+       {
+        "fg": "code-function",
+        "on": "code-bg",
+        "need": 4.5,
+        "light": 6.38,
+        "dark": 8.7
+       },
+       {
+        "fg": "code-function",
+        "on": "code-line-highlight",
+        "need": 4.5,
+        "light": 5.96,
+        "dark": 6.87
+       },
+       {
+        "fg": "code-function",
+        "on": "code-added-bg",
+        "need": 4.5,
+        "light": 6.06,
+        "dark": 6.71
+       },
+       {
+        "fg": "code-function",
+        "on": "code-removed-bg",
+        "need": 4.5,
+        "light": 5.87,
+        "dark": 7.02
+       },
+       {
+        "fg": "code-type",
+        "on": "code-bg",
+        "need": 4.5,
+        "light": 6.06,
+        "dark": 9.6
+       },
+       {
+        "fg": "code-type",
+        "on": "code-line-highlight",
+        "need": 4.5,
+        "light": 5.67,
+        "dark": 7.58
+       },
+       {
+        "fg": "code-type",
+        "on": "code-added-bg",
+        "need": 4.5,
+        "light": 5.76,
+        "dark": 7.41
+       },
+       {
+        "fg": "code-type",
+        "on": "code-removed-bg",
+        "need": 4.5,
+        "light": 5.58,
+        "dark": 7.75
+       }
+      ]
+     },
+     {
+      "id": "consumer",
+      "name": "소비자 화면",
+      "usage": "상점·가입처럼 손님이 보는 화면. 주 단추를 검정 대신 키 컬러 면(`key-solid`)으로 칠한다. `accent-soft`·`accent-text`·`focus-ring`은 회색·잉크 그대로 둔다.",
+      "pairs": [
+       {
+        "fg": "text",
+        "on": "bg",
+        "need": 4.5,
+        "light": 17.31,
+        "dark": 18.64
+       },
+       {
+        "fg": "text",
+        "on": "bg-subtle",
+        "need": 4.5,
+        "light": 16.63,
+        "dark": 16.63
+       },
+       {
+        "fg": "text",
+        "on": "bg-side",
+        "need": 4.5,
+        "light": 15.69,
+        "dark": 17.9
+       },
+       {
+        "fg": "text",
+        "on": "bg-side-hover",
+        "need": 4.5,
+        "light": 14.3,
+        "dark": 16.22
+       },
+       {
+        "fg": "text",
+        "on": "surface",
+        "need": 4.5,
+        "light": 17.31,
+        "dark": 15.59
+       },
+       {
+        "fg": "text",
+        "on": "surface-raised",
+        "need": 4.5,
+        "light": 17.31,
+        "dark": 13.56
+       },
+       {
+        "fg": "text",
+        "on": "surface-sunken",
+        "need": 4.5,
+        "light": 15.97,
+        "dark": 16.63
+       },
+       {
+        "fg": "text",
+        "on": "surface-hover",
+        "need": 4.5,
+        "light": 15.97,
+        "dark": 11.73
+       },
+       {
+        "fg": "text-2",
+        "on": "bg",
+        "need": 4.5,
+        "light": 10.86,
+        "dark": 12.68
+       },
+       {
+        "fg": "text-2",
+        "on": "bg-subtle",
+        "need": 4.5,
+        "light": 10.43,
+        "dark": 11.31
+       },
+       {
+        "fg": "text-2",
+        "on": "bg-side",
+        "need": 4.5,
+        "light": 9.84,
+        "dark": 12.18
+       },
+       {
+        "fg": "text-2",
+        "on": "bg-side-hover",
+        "need": 4.5,
+        "light": 8.97,
+        "dark": 11.04
+       },
+       {
+        "fg": "text-2",
+        "on": "surface",
+        "need": 4.5,
+        "light": 10.86,
+        "dark": 10.6
+       },
+       {
+        "fg": "text-2",
+        "on": "surface-raised",
+        "need": 4.5,
+        "light": 10.86,
+        "dark": 9.22
+       },
+       {
+        "fg": "text-2",
+        "on": "surface-sunken",
+        "need": 4.5,
+        "light": 10.02,
+        "dark": 11.31
+       },
+       {
+        "fg": "text-2",
+        "on": "surface-hover",
+        "need": 4.5,
+        "light": 10.02,
+        "dark": 7.98
+       },
+       {
+        "fg": "text-3",
+        "on": "bg",
+        "need": 4.5,
+        "light": 5.75,
+        "dark": 7.83
+       },
+       {
+        "fg": "text-3",
+        "on": "bg-subtle",
+        "need": 4.5,
+        "light": 5.52,
+        "dark": 6.98
+       },
+       {
+        "fg": "text-3",
+        "on": "bg-side",
+        "need": 4.5,
+        "light": 5.21,
+        "dark": 7.52
+       },
+       {
+        "fg": "text-3",
+        "on": "bg-side-hover",
+        "need": 4.5,
+        "light": 4.75,
+        "dark": 6.81
+       },
+       {
+        "fg": "text-3",
+        "on": "surface",
+        "need": 4.5,
+        "light": 5.75,
+        "dark": 6.55
+       },
+       {
+        "fg": "text-3",
+        "on": "surface-raised",
+        "need": 4.5,
+        "light": 5.75,
+        "dark": 5.69
+       },
+       {
+        "fg": "text-3",
+        "on": "surface-sunken",
+        "need": 4.5,
+        "light": 5.3,
+        "dark": 6.98
+       },
+       {
+        "fg": "text-3",
+        "on": "surface-hover",
+        "need": 4.5,
+        "light": 5.3,
+        "dark": 4.93
+       },
+       {
+        "fg": "text",
+        "on": "accent-soft",
+        "need": 4.5,
+        "light": 15.97,
+        "dark": 13.56
+       },
+       {
+        "fg": "accent-text",
+        "on": "bg",
+        "need": 4.5,
+        "light": 17.31,
+        "dark": 18.64
+       },
+       {
+        "fg": "accent-text",
+        "on": "surface",
+        "need": 4.5,
+        "light": 17.31,
+        "dark": 15.59
+       },
+       {
+        "fg": "accent-text",
+        "on": "surface-raised",
+        "need": 4.5,
+        "light": 17.31,
+        "dark": 13.56
+       },
+       {
+        "fg": "accent-text",
+        "on": "accent-soft",
+        "need": 4.5,
+        "light": 15.97,
+        "dark": 13.56
+       },
+       {
+        "fg": "text-on-accent",
+        "on": "accent",
+        "need": 4.5,
+        "light": 4.61,
+        "dark": 4.61,
+        "changed": true
+       },
+       {
+        "fg": "text-on-accent",
+        "on": "accent-hover",
+        "need": 4.5,
+        "light": 6.4,
+        "dark": 6.4,
+        "changed": true
+       },
+       {
+        "fg": "text-on-accent",
+        "on": "accent-pressed",
+        "need": 4.5,
+        "light": 8.52,
+        "dark": 8.52,
+        "changed": true
+       },
+       {
+        "fg": "text-on-danger",
+        "on": "danger",
+        "need": 4.5,
+        "light": 5.14,
+        "dark": 6.77
+       },
+       {
+        "fg": "text-on-danger",
+        "on": "danger-hover",
+        "need": 4.5,
+        "light": 6.34,
+        "dark": 5.79
+       },
+       {
+        "fg": "text-on-danger",
+        "on": "danger-pressed",
+        "need": 4.5,
+        "light": 7.82,
+        "dark": 4.95
+       },
+       {
+        "fg": "tooltip-text",
+        "on": "tooltip-bg",
+        "need": 4.5,
+        "light": 18.64,
+        "dark": 18.64
+       },
+       {
+        "fg": "accent-text",
+        "on": "accent-soft",
+        "need": 4.5,
+        "light": 15.97,
+        "dark": 13.56
+       },
+       {
+        "fg": "text-2",
+        "on": "surface-sunken",
+        "need": 4.5,
+        "light": 10.02,
+        "dark": 11.31
+       },
+       {
+        "fg": "text-on-key",
+        "on": "key-solid",
+        "need": 4.5,
+        "light": 4.61,
+        "dark": 4.61
+       },
+       {
+        "fg": "text-on-key",
+        "on": "key-solid-hover",
+        "need": 4.5,
+        "light": 6.4,
+        "dark": 6.4
+       },
+       {
+        "fg": "text-on-key",
+        "on": "key-solid-pressed",
+        "need": 4.5,
+        "light": 8.52,
+        "dark": 8.52
+       },
+       {
+        "fg": "key-text",
+        "on": "bg",
+        "need": 4.5,
+        "light": 6.4,
+        "dark": 8.8
+       },
+       {
+        "fg": "key-text",
+        "on": "surface",
+        "need": 4.5,
+        "light": 6.4,
+        "dark": 7.36
+       },
+       {
+        "fg": "key",
+        "on": "bg",
+        "need": 3,
+        "light": 3.73,
+        "dark": 5.2
+       },
+       {
+        "fg": "key",
+        "on": "surface",
+        "need": 3,
+        "light": 3.73,
+        "dark": 4.35
+       },
+       {
+        "fg": "key",
+        "on": "surface-raised",
+        "need": 3,
+        "light": 3.73,
+        "dark": 3.78
+       },
+       {
+        "fg": "key",
+        "on": "surface-sunken",
+        "need": 3,
+        "light": 3.44,
+        "dark": 4.64
+       },
+       {
+        "fg": "key",
+        "on": "accent-soft",
+        "need": 3,
+        "light": 3.44,
+        "dark": 3.78
+       },
+       {
+        "fg": "focus-ring",
+        "on": "bg",
+        "need": 3,
+        "light": 17.31,
+        "dark": 18.64
+       },
+       {
+        "fg": "accent",
+        "on": "bg",
+        "need": 3,
+        "light": 4.61,
+        "dark": 4.21,
+        "changed": true
+       },
+       {
+        "fg": "focus-ring",
+        "on": "bg-subtle",
+        "need": 3,
+        "light": 16.63,
+        "dark": 16.63
+       },
+       {
+        "fg": "accent",
+        "on": "bg-subtle",
+        "need": 3,
+        "light": 4.43,
+        "dark": 3.76,
+        "changed": true
+       },
+       {
+        "fg": "focus-ring",
+        "on": "bg-side",
+        "need": 3,
+        "light": 15.69,
+        "dark": 17.9
+       },
+       {
+        "fg": "accent",
+        "on": "bg-side",
+        "need": 3,
+        "light": 4.18,
+        "dark": 4.04,
+        "changed": true
+       },
+       {
+        "fg": "focus-ring",
+        "on": "bg-side-hover",
+        "need": 3,
+        "light": 14.3,
+        "dark": 16.22
+       },
+       {
+        "fg": "focus-ring",
+        "on": "surface",
+        "need": 3,
+        "light": 17.31,
+        "dark": 15.59
+       },
+       {
+        "fg": "accent",
+        "on": "surface",
+        "need": 3,
+        "light": 4.61,
+        "dark": 3.52,
+        "changed": true
+       },
+       {
+        "fg": "focus-ring",
+        "on": "surface-raised",
+        "need": 3,
+        "light": 17.31,
+        "dark": 13.56
+       },
+       {
+        "fg": "accent",
+        "on": "surface-raised",
+        "need": 3,
+        "light": 4.61,
+        "dark": 3.06,
+        "changed": true
+       },
+       {
+        "fg": "focus-ring",
+        "on": "surface-sunken",
+        "need": 3,
+        "light": 15.97,
+        "dark": 16.63
+       },
+       {
+        "fg": "accent",
+        "on": "surface-sunken",
+        "need": 3,
+        "light": 4.25,
+        "dark": 3.76,
+        "changed": true
+       },
+       {
+        "fg": "focus-ring",
+        "on": "surface-hover",
+        "need": 3,
+        "light": 15.97,
+        "dark": 11.73
+       },
+       {
+        "fg": "check-border",
+        "on": "bg",
+        "need": 3,
+        "light": 3.5,
+        "dark": 4.53
+       },
+       {
+        "fg": "check-border",
+        "on": "surface",
+        "need": 3,
+        "light": 3.5,
+        "dark": 3.79
+       },
+       {
+        "fg": "check-border",
+        "on": "surface-raised",
+        "need": 3,
+        "light": 3.5,
+        "dark": 3.3
+       },
+       {
+        "fg": "check-border",
+        "on": "surface-sunken",
+        "need": 3,
+        "light": 3.23,
+        "dark": 4.04
+       },
+       {
+        "fg": "check-border",
+        "on": "bg-side",
+        "need": 3,
+        "light": 3.17,
+        "dark": 4.35
+       },
+       {
+        "fg": "check-mark",
+        "on": "check-fill",
+        "need": 3,
+        "light": 17.31,
+        "dark": 18.64
+       },
+       {
+        "fg": "check-fill",
+        "on": "bg",
+        "need": 3,
+        "light": 17.31,
+        "dark": 18.64
+       },
+       {
+        "fg": "success-text",
+        "on": "success-soft",
+        "need": 4.5,
+        "light": 6.27,
+        "dark": 9.48
+       },
+       {
+        "fg": "success-text",
+        "on": "surface",
+        "need": 4.5,
+        "light": 6.95,
+        "dark": 10.74
+       },
+       {
+        "fg": "success-text",
+        "on": "bg",
+        "need": 4.5,
+        "light": 6.95,
+        "dark": 12.85
+       },
+       {
+        "fg": "success",
+        "on": "surface",
+        "need": 3,
+        "light": 4.12,
+        "dark": 7.51
+       },
+       {
+        "fg": "success-fill",
+        "on": "surface",
+        "need": 3,
+        "light": 3.24,
+        "dark": 5.44
+       },
+       {
+        "fg": "success-fill",
+        "on": "bg",
+        "need": 3,
+        "light": 3.24,
+        "dark": 6.51
+       },
+       {
+        "fg": "warning-text",
+        "on": "warning-soft",
+        "need": 4.5,
+        "light": 5.6,
+        "dark": 9.52
+       },
+       {
+        "fg": "warning-text",
+        "on": "surface",
+        "need": 4.5,
+        "light": 6.27,
+        "dark": 10.84
+       },
+       {
+        "fg": "warning-text",
+        "on": "bg",
+        "need": 4.5,
+        "light": 6.27,
+        "dark": 12.97
+       },
+       {
+        "fg": "warning",
+        "on": "surface",
+        "need": 3,
+        "light": 3.0,
+        "dark": 8.48
+       },
+       {
+        "fg": "warning-fill",
+        "on": "surface",
+        "need": 3,
+        "light": 3.2,
+        "dark": 6.91
+       },
+       {
+        "fg": "warning-fill",
+        "on": "bg",
+        "need": 3,
+        "light": 3.2,
+        "dark": 8.26
+       },
+       {
+        "fg": "danger-text",
+        "on": "danger-soft",
+        "need": 4.5,
+        "light": 5.8,
+        "dark": 8.69
+       },
+       {
+        "fg": "danger-text",
+        "on": "surface",
+        "need": 4.5,
+        "light": 6.6,
+        "dark": 9.42
+       },
+       {
+        "fg": "danger-text",
+        "on": "bg",
+        "need": 4.5,
+        "light": 6.6,
+        "dark": 11.27
+       },
+       {
+        "fg": "danger",
+        "on": "surface",
+        "need": 3,
+        "light": 5.14,
+        "dark": 5.66
+       },
+       {
+        "fg": "danger-fill",
+        "on": "surface",
+        "need": 3,
+        "light": 4.03,
+        "dark": 4.56
+       },
+       {
+        "fg": "danger-fill",
+        "on": "bg",
+        "need": 3,
+        "light": 4.03,
+        "dark": 5.46
+       },
+       {
+        "fg": "info-text",
+        "on": "info-soft",
+        "need": 4.5,
+        "light": 6.19,
+        "dark": 9.21
+       },
+       {
+        "fg": "info-text",
+        "on": "surface",
+        "need": 4.5,
+        "light": 6.99,
+        "dark": 10.15
+       },
+       {
+        "fg": "info-text",
+        "on": "bg",
+        "need": 4.5,
+        "light": 6.99,
+        "dark": 12.14
+       },
+       {
+        "fg": "info",
+        "on": "surface",
+        "need": 3,
+        "light": 4.69,
+        "dark": 6.4
+       },
+       {
+        "fg": "info-fill",
+        "on": "surface",
+        "need": 3,
+        "light": 3.35,
+        "dark": 5.24
+       },
+       {
+        "fg": "info-fill",
+        "on": "bg",
+        "need": 3,
+        "light": 3.35,
+        "dark": 6.27
+       },
+       {
+        "fg": "code-text",
+        "on": "code-bg",
+        "need": 4.5,
+        "light": 15.97,
+        "dark": 16.63
+       },
+       {
+        "fg": "code-text",
+        "on": "code-line-highlight",
+        "need": 4.5,
+        "light": 14.92,
+        "dark": 13.12
+       },
+       {
+        "fg": "code-text",
+        "on": "code-added-bg",
+        "need": 4.5,
+        "light": 15.17,
+        "dark": 12.83
+       },
+       {
+        "fg": "code-text",
+        "on": "code-removed-bg",
+        "need": 4.5,
+        "light": 14.71,
+        "dark": 13.42
+       },
+       {
+        "fg": "code-comment",
+        "on": "code-bg",
+        "need": 4.5,
+        "light": 5.53,
+        "dark": 6.48
+       },
+       {
+        "fg": "code-comment",
+        "on": "code-line-highlight",
+        "need": 4.5,
+        "light": 5.17,
+        "dark": 5.12
+       },
+       {
+        "fg": "code-comment",
+        "on": "code-added-bg",
+        "need": 4.5,
+        "light": 5.26,
+        "dark": 5.0
+       },
+       {
+        "fg": "code-comment",
+        "on": "code-removed-bg",
+        "need": 4.5,
+        "light": 5.1,
+        "dark": 5.23
+       },
+       {
+        "fg": "code-keyword",
+        "on": "code-bg",
+        "need": 4.5,
+        "light": 6.55,
+        "dark": 8.33
+       },
+       {
+        "fg": "code-keyword",
+        "on": "code-line-highlight",
+        "need": 4.5,
+        "light": 6.12,
+        "dark": 6.57
+       },
+       {
+        "fg": "code-keyword",
+        "on": "code-added-bg",
+        "need": 4.5,
+        "light": 6.22,
+        "dark": 6.43
+       },
+       {
+        "fg": "code-keyword",
+        "on": "code-removed-bg",
+        "need": 4.5,
+        "light": 6.03,
+        "dark": 6.72
+       },
+       {
+        "fg": "code-string",
+        "on": "code-bg",
+        "need": 4.5,
+        "light": 6.01,
+        "dark": 9.7
+       },
+       {
+        "fg": "code-string",
+        "on": "code-line-highlight",
+        "need": 4.5,
+        "light": 5.61,
+        "dark": 7.65
+       },
+       {
+        "fg": "code-string",
+        "on": "code-added-bg",
+        "need": 4.5,
+        "light": 5.71,
+        "dark": 7.48
+       },
+       {
+        "fg": "code-string",
+        "on": "code-removed-bg",
+        "need": 4.5,
+        "light": 5.53,
+        "dark": 7.83
+       },
+       {
+        "fg": "code-number",
+        "on": "code-bg",
+        "need": 4.5,
+        "light": 5.82,
+        "dark": 9.04
+       },
+       {
+        "fg": "code-number",
+        "on": "code-line-highlight",
+        "need": 4.5,
+        "light": 5.44,
+        "dark": 7.14
+       },
+       {
+        "fg": "code-number",
+        "on": "code-added-bg",
+        "need": 4.5,
+        "light": 5.53,
+        "dark": 6.98
+       },
+       {
+        "fg": "code-number",
+        "on": "code-removed-bg",
+        "need": 4.5,
+        "light": 5.36,
+        "dark": 7.3
+       },
+       {
+        "fg": "code-function",
+        "on": "code-bg",
+        "need": 4.5,
+        "light": 6.38,
+        "dark": 8.7
+       },
+       {
+        "fg": "code-function",
+        "on": "code-line-highlight",
+        "need": 4.5,
+        "light": 5.96,
+        "dark": 6.87
+       },
+       {
+        "fg": "code-function",
+        "on": "code-added-bg",
+        "need": 4.5,
+        "light": 6.06,
+        "dark": 6.71
+       },
+       {
+        "fg": "code-function",
+        "on": "code-removed-bg",
+        "need": 4.5,
+        "light": 5.87,
+        "dark": 7.02
+       },
+       {
+        "fg": "code-type",
+        "on": "code-bg",
+        "need": 4.5,
+        "light": 6.06,
+        "dark": 9.6
+       },
+       {
+        "fg": "code-type",
+        "on": "code-line-highlight",
+        "need": 4.5,
+        "light": 5.67,
+        "dark": 7.58
+       },
+       {
+        "fg": "code-type",
+        "on": "code-added-bg",
+        "need": 4.5,
+        "light": 5.76,
+        "dark": 7.41
+       },
+       {
+        "fg": "code-type",
+        "on": "code-removed-bg",
+        "need": 4.5,
+        "light": 5.58,
+        "dark": 7.75
+       }
+      ]
+     }
+    ],
+    "states": [
+     {
+      "names": [
+       "border-subtle",
+       "border"
+      ],
+      "values": {
+       "light": [
+        "oklch(94.8% 0.003 260)",
+        "oklch(92.5% 0.004 260)"
+       ],
+       "dark": [
+        "oklch(33% 0.013 260)",
+        "oklch(36% 0.013 260)"
+       ]
+      },
+      "ok": {
+       "light": true,
+       "dark": true
+      }
+     },
+     {
+      "names": [
+       "border",
+       "border-strong"
+      ],
+      "values": {
+       "light": [
+        "oklch(92.5% 0.004 260)",
+        "oklch(86% 0.005 260)"
+       ],
+       "dark": [
+        "oklch(36% 0.013 260)",
+        "oklch(46% 0.012 260)"
+       ]
+      },
+      "ok": {
+       "light": true,
+       "dark": true
+      }
+     },
+     {
+      "names": [
+       "accent",
+       "accent-hover",
+       "accent-pressed"
+      ],
+      "values": {
+       "light": [
+        "oklch(22% 0.012 260)",
+        "oklch(29% 0.014 260)",
+        "oklch(42% 0.012 260)"
+       ],
+       "dark": [
+        "oklch(98.6% 0.002 260)",
+        "oklch(92.5% 0.004 260)",
+        "oklch(86% 0.005 260)"
+       ]
+      },
+      "ok": {
+       "light": true,
+       "dark": true
+      }
+     },
+     {
+      "names": [
+       "key-solid",
+       "key-solid-hover",
+       "key-solid-pressed"
+      ],
+      "values": {
+       "light": [
+        "oklch(59.0% 0.211 1)",
+        "oklch(51.0% 0.189 1)",
+        "oklch(44.0% 0.165 1)"
+       ],
+       "dark": [
+        "oklch(59.0% 0.211 1)",
+        "oklch(51.0% 0.189 1)",
+        "oklch(44.0% 0.165 1)"
+       ]
+      },
+      "ok": {
+       "light": true,
+       "dark": true
+      }
+     },
+     {
+      "names": [
+       "danger",
+       "danger-hover",
+       "danger-pressed"
+      ],
+      "values": {
+       "light": [
+        "oklch(56% 0.205 33)",
+        "oklch(51% 0.2 33)",
+        "oklch(46% 0.19 33)"
+       ],
+       "dark": [
+        "oklch(70% 0.17 33)",
+        "oklch(66% 0.17 33)",
+        "oklch(62% 0.165 33)"
+       ]
+      },
+      "ok": {
+       "light": true,
+       "dark": true
+      }
+     },
+     {
+      "names": [
+       "surface-hover",
+       "surface-pressed"
+      ],
+      "values": {
+       "light": [
+        "oklch(97.2% 0.003 260)",
+        "oklch(92.5% 0.004 260)"
+       ],
+       "dark": [
+        "oklch(33% 0.014 260)",
+        "oklch(37% 0.014 260)"
+       ]
+      },
+      "ok": {
+       "light": true,
+       "dark": true
+      }
+     },
+     {
+      "names": [
+       "bg-side",
+       "bg-side-hover"
+      ],
+      "values": {
+       "light": [
+        "oklch(96.6% 0.004 260)",
+        "oklch(93.5% 0.005 260)"
+       ],
+       "dark": [
+        "oklch(18.5% 0.011 260)",
+        "oklch(23% 0.012 260)"
+       ]
+      },
+      "ok": {
+       "light": true,
+       "dark": true
+      }
+     }
+    ],
+    "hue": [
+     {
+      "theme": "light",
+      "gap": 32.0,
+      "min": 30
+     },
+     {
+      "theme": "dark",
+      "gap": 32.0,
+      "min": 30
+     }
+    ],
+    "presetFixed": [
+     {
+      "preset": "consumer",
+      "name": "소비자 화면",
+      "token": "check-fill",
+      "ok": true
+     },
+     {
+      "preset": "consumer",
+      "name": "소비자 화면",
+      "token": "check-mark",
+      "ok": true
      }
     ]
    },

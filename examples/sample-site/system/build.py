@@ -297,6 +297,7 @@ def build():
     doc = load()
     comps, marks, docs = components()
     used = {c["group"] for c in comps}
+    search = search_index(doc, comps, marks)
     data = {
         "source": "tokens.json, components/*/README.md, components/*/preview.html 1행, examples/sample-site/<사이트>/",
         "themes": doc["color"]["themes"],
@@ -311,9 +312,9 @@ def build():
         "components": comps,
         "principles": principles(),
         "nav": nav(),
-        "search": search_index(doc, comps, marks),
+        "search": search,
         # 안내 쪽(시작하기·기초·패턴·문구·변경 기록·기여)의 글과 원천에서 뽑은 사실(guides.py)
-        "guides": guides(doc, comps, [{"id": g, "label": GROUP_KO.get(g, g)} for g in GROUP_ORDER]),
+        "guides": guides(doc, comps, [{"id": g, "label": GROUP_KO.get(g, g)} for g in GROUP_ORDER], search["classes"]),
     }
     body = json.dumps(data, ensure_ascii=False, indent=1)
     target = HERE / "assets" / "data.js"

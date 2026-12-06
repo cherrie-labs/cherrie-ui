@@ -24,7 +24,7 @@
   function patterns(data, view) {
     const p = data.guides.patterns;
     const head = S.pageHead("패턴", inline(S.firstText(p.intro)));
-    const index = `<ul class="ui-list ui-list--divided ui-list--card" aria-label="패턴 ${p.sections.length}개">${p.sections.map(s => `<li><a class="ui-list__row" href="#${esc(s.id)}"><span class="ui-list__body"><span class="ui-list__title">${esc(s.title)}</span>${S.firstText(s.blocks) ? `<span class="ui-list__description ui-text--clamp-2">${inline(S.firstText(s.blocks))}</span>` : ""}</span></a></li>`).join("")}</ul>`;
+    const index = `<ul class="ui-list ui-list--divided ui-list--card" aria-label="패턴 ${p.sections.length}개">${p.sections.map(s => `<li><a class="ui-list__row" href="#${esc(s.id)}"><span class="ui-list__body"><span class="ui-list__title">${esc(s.title)}</span>${S.firstText(s.blocks) ? `<span class="ui-list__description ui-text--clamp-2">${S.plain(S.firstText(s.blocks))}</span>` : ""}</span></a></li>`).join("")}</ul>`;
     function meta(s) {
       const rows = [];
       if (s.components.length) rows.push(["나오는 부품", S.compLinks(s.components)]);
@@ -36,10 +36,10 @@
     }
     const secs = p.sections.map(s => S.section(s.id, s.title, `${S.blocks(s.blocks, { headings: true })}${meta(s)}`)).join("");
     const counts = {
-      comps: p.sections.filter(s => s.components.length).length,
-      samples: p.sections.filter(s => s.samples.length || s.templates.length).length
+      templates: p.sections.filter(s => s.templates.length).length,
+      samples: p.sections.filter(s => s.samples.length).length
     };
-    view.innerHTML = wrap(head, `${S.blocks(rest(p.intro))}<p class="ui-text ui-text--sm ui-text--muted">${inline(`절 끝의 부품·화면 견본·샘플 화면은 그 절의 글에 이름이 나온 것만 모았다. 샘플 화면은 ${counts.samples}개 절에 있다. 샘플 사이트는 쓴 패턴을 따로 적지 않는다.`)}</p>${index}${secs}`);
+    view.innerHTML = wrap(head, `${S.blocks(rest(p.intro))}<p class="ui-text ui-text--sm ui-text--muted">${inline(`절 끝의 부품·화면 견본·샘플 화면은 그 절의 글에 이름이나 \`ui-\` 클래스가 나온 것만 모았다. 화면 견본은 ${counts.templates}개 절, 샘플 화면은 ${counts.samples}개 절에 있다. 샘플 사이트는 쓴 패턴을 따로 적지 않는다.`)}</p>${index}${secs}`);
   }
 
   /* ── 문구: README 「내용 원칙」 + copy.md. 「쓴다」「쓰지 않는다」「대신」 열이 있는 표만 DoDont 짝으로 그린다 ── */
@@ -82,7 +82,10 @@
     const groups = S.table(["group", "목록의 분류 이름"], c.groups.map(g => [{ html: S.copyName(g.id, g.id) }, g.label]),
       { caption: "미리보기 첫 줄의 group 값", cls: "app-small" });
     const preview = `<div class="ui-prose"><p>${inline("미리보기 `components/<이름>/preview.html`의 첫 줄은 목록 카드의 분류(`group`)와 문서 사이트 미리보기 높이(`height`)다. `Button`의 첫 줄:")}</p>${S.codeBlock(c.previewHead, "html", "components/Button/preview.html")}</div>${groups}`;
+    /* 부품을 더하는 순서: 단계마다 원천 문장(README.md·SYNC.md)과 그 위치, 문장 속 명령 */
+    const steps = `<div class="ui-prose"><ol>${c.addSteps.map(st => `<li>${st.lines.map(l => `<p>${inline(l.text)}</p><p class="ui-text ui-text--caption ui-text--subtle">원천: ${l.anchor ? `<a class="ui-link" href="#${esc(l.anchor)}">${esc(l.source)}</a>` : esc(l.source)}</p>`).join("")}${st.commands.length ? S.codeBlock(st.commands.join("\n"), "sh") : ""}</li>`).join("")}</ol></div>`;
     const secs = [
+      S.section("k-add", "부품을 더하는 순서", `<p class="ui-text ui-text--sm ui-text--muted">${inline("`README.md`와 `SYNC.md`에서 부품을 더할 때 따르는 문장을 순서대로 옮겼다. 명령은 그 문장에 든 것이다.")}</p>${steps}`, { count: c.addSteps.length }),
       S.section("k-map", "저장소 지도", S.blocks(c.map)),
       S.section("k-extend", "변형하고 확장하는 법", S.blocks(c.extend)),
       S.section("k-readme", "부품 README의 절", `<p class="ui-text ui-text--prose">${inline(`부품 README ${c.readmeTotal}개에서 \`## \` 절 이름을 셌다. 부품 셋 이상이 쓰는 이름만 많은 순으로 둔다.`)}</p>${heads}`),

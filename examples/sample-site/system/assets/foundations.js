@@ -28,7 +28,8 @@
     const t = NEW[name];
     if (!t) return "";
     const m = /\(([^)]+)\)/.exec(t.line);
-    return ` <a class="ui-badge ui-badge--info ui-badge--subtle app-new" href="${esc(A.frame.href(`changelog.html#${t.releaseId}`))}" title="${esc(t.release)}"><span class="ui-badge__dot"></span>${esc(m ? m[1] : "새로 생긴 것")}</a>`;
+    /* 배지는 표시만 한다(누르는 요소가 아니다). 판으로 가는 링크는 「더한 판」 칸·줄이 맡는다 */
+    return ` <span class="ui-badge ui-badge--info ui-badge--subtle app-new"><span class="ui-badge__dot"></span>${esc(m ? m[1] : "새로 생긴 것")}</span>`;
   }
   /* 이름 칸: 복사 단추 + 새 토큰 표시. id 는 검색이 오는 자리 */
   function nameCell(n, id, copy, sub) {
@@ -45,11 +46,12 @@
 
   /* README 의 절: 쪽 머리 설명은 첫 절의 첫 문단, 「규칙」 절은 나머지 글 전부 */
   function rules(kind) { return D.guides.foundations.rules[kind]; }
-  function headDesc(kind) { return inline(S.firstText(rules(kind)[0].blocks)); }
+  function headDesc(kind) { return inline(S.leadText(rules(kind)[0].blocks)); }
   function rulesSections(kind, prefix) {
     return rules(kind).map((r, i) => {
       let list = r.blocks;
-      if (i === 0) { const k = list.findIndex(b => b.t === "p"); if (k >= 0) list = list.slice(0, k).concat(list.slice(k + 1)); }
+      /* 첫 절이 문단으로 열리면 그 문단은 쪽 머리 설명이라 뺀다. 목록으로 열리면 목록을 그대로 둔다 */
+      if (i === 0 && list[0] && list[0].t === "p") list = list.slice(1);
       return S.section(`${prefix}-rule-${i}`, r.title, `${muted(inline(`저장소 \`README.md\`의 「${r.title}」 절이다.`))}${S.blocks(list, { headings: true })}`);
     }).join("");
   }
@@ -77,10 +79,16 @@
   }
 
   /* 새 토큰 견본: 그 토큰을 읽는 부품의 실제 마크업(글자는 그 부품 README 마크업 예시의 글자) */
-  const CHECKS = '<div class="ui-cluster ui-cluster--16"><label class="ui-check"><input type="checkbox" checked aria-label="체크박스 견본"><span class="ui-check__box"></span></label><label class="ui-radio"><input type="radio" checked aria-label="라디오 견본"><span class="ui-radio__dot"></span></label><label class="ui-switch"><input type="checkbox" role="switch" checked aria-label="스위치 견본"><span class="ui-switch__track"></span></label></div>';
+  /* 체크박스 마크업은 components/Checkbox/README.md 「마크업」(체크·가로선 svg 포함) 그대로다 */
+  const TICK = '<svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg>';
+  const checkbox = (label, checked) => `<label class="ui-check"><input type="checkbox"${checked ? " checked" : ""}><span class="ui-check__box">${TICK}</span><span>${label}</span></label>`;
+  const radio = (label, checked) => `<label class="ui-radio"><input type="radio" name="demo-radio-${checked ? 1 : 0}-${label.length}"${checked ? " checked" : ""}><span class="ui-radio__dot"></span><span>${label}</span></label>`;
+  /* check-fill: 고른 상자·원의 바탕. check-mark: 그 위의 체크 선·라디오 점 — 크게 키운 판으로 표시만 보인다 */
+  const CHECKS_FILL = `<div class="ui-cluster ui-cluster--24">${checkbox("체크박스", true)}${radio("라디오", true)}<label class="ui-switch"><input type="checkbox" role="switch" checked><span class="ui-switch__track"></span><span>스위치</span></label></div>`;
+  const CHECKS_MARK = `<div class="ui-cluster ui-cluster--32 app-check-zoom">${checkbox("체크 선", true)}${radio("라디오 점", true)}${checkbox("일부 선택 가로선", false).replace('type="checkbox"', 'type="checkbox" data-indeterminate')}</div>`;
   const DEMO = {
-    "check-fill": CHECKS,
-    "check-mark": CHECKS,
+    "check-fill": CHECKS_FILL,
+    "check-mark": CHECKS_MARK,
     "border-subtle": '<div class="ui-table-wrap" data-bleed="off"><table class="ui-table"><caption class="ui-sr-only">border-subtle 견본</caption><thead><tr><th scope="col">주문 번호</th><th scope="col">받는 사람</th></tr></thead><tbody><tr><td>A-20418</td><td>김하늘</td></tr><tr><td>A-20417</td><td>김하늘</td></tr></tbody></table></div>',
     "section-title": '<section class="ui-section" aria-labelledby="demo-s-open"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h4 class="ui-section__title" id="demo-s-open">열린 항목</h4><span class="ui-section__count">3</span></div><p class="ui-section__desc">아직 끝나지 않은 일을 보여 줍니다.</p></div></div></section>',
     "stat": '<div class="ui-stat-group"><div class="ui-stat"><div class="ui-stat__label">방문자</div><div class="ui-stat__value"><span class="ui-stat__number">1,284</span><span class="ui-stat__unit">명</span></div><div class="ui-stat__delta ui-stat__delta--success"><i class="ui-icon" data-icon="arrow-up"></i><span>12.4%</span><span class="ui-stat__vs">지난주보다</span></div></div></div>',
@@ -91,7 +99,7 @@
   function aliasText(raw) { const m = /^\{(.+)\}$/.exec(raw); return m ? m[1] : raw; }
   function colorCell(c, theme, short) {
     const v = c.values[theme], alias = v.raw !== v.resolved;
-    if (short) return `<div class="app-color" title="${esc(v.resolved)}"><span class="app-swatch" data-theme="${theme}" style="--_c: var(--${esc(c.name)})" aria-hidden="true"></span><span class="app-color__val"><span class="ui-text ui-text--caption ui-text--subtle">${THEME_KO[theme]}</span><span class="app-mono">${esc(aliasText(v.raw))}</span></span></div>`;
+    if (short) return `<div class="app-color" title="${esc(`${THEME_KO[theme]} ${v.resolved}`)}"><span class="app-swatch" data-theme="${theme}" style="--_c: var(--${esc(c.name)})" aria-hidden="true"></span><span class="app-mono"><span class="ui-sr-only">${THEME_KO[theme]} </span>${esc(aliasText(v.raw))}</span></div>`;
     return `<div class="app-color"><span class="app-swatch" data-theme="${theme}" style="--_c: var(--${esc(c.name)})" aria-hidden="true"></span><span class="app-color__val"><span class="app-mono">${esc(aliasText(v.raw))}</span>${alias ? `<span class="ui-table__sub app-mono">${esc(v.resolved)}</span>` : ""}</span></div>`;
   }
   function ratio(r) { return `${r.toFixed(2)}:1`; }
@@ -101,7 +109,7 @@
     if (!list.length) return '<span class="ui-text ui-text--sm ui-text--subtle">검사 안 함</span>';
     const mins = D.themes.map(th => th.id).map(t => ({ t, min: list.reduce((a, b) => b[t] < a[t] ? b : a) }));
     const others = Array.from(new Set(mins.map(m => m.min.other)));
-    return `<div class="ui-stack ui-stack--4">${mins.map(({ t, min }) => `<span class="app-contrast"><span class="ui-text ui-text--caption ui-text--subtle">${THEME_KO[t]}</span> <span class="app-mono">${ratio(min[t])}</span>${min[t] < min.need ? ' <span class="ui-badge ui-badge--danger"><span class="ui-badge__dot"></span>미달</span>' : ""}</span>`).join("")}<span class="ui-table__sub">${others.map(esc).join(" · ")} ${c.contrast.length ? "위" : "글자"} · 기준 ${mins[0].min.need}</span></div>`;
+    return `<div class="ui-stack ui-stack--4"><span class="ui-cluster ui-cluster--12">${mins.map(({ t, min }) => `<span class="app-contrast"><span class="ui-text ui-text--caption ui-text--subtle">${THEME_KO[t]}</span> <span class="app-mono">${ratio(min[t])}</span>${min[t] < min.need ? ' <span class="ui-badge ui-badge--danger"><span class="ui-badge__dot"></span>미달</span>' : ""}</span>`).join("")}</span><span class="ui-table__sub">${others.map(esc).join(" · ")} ${c.contrast.length ? "위" : "글자"} · 기준 ${mins[0].min.need}</span></div>`;
   }
   function reverseMap() {
     const r = {};
@@ -116,8 +124,8 @@
     const groupSec = g => {
       const list = data.colors.filter(c => c.group === g.id);
       if (!list.length) return "";
-      return S.section(`s-${g.id}`, g.label, tokenTable(`${g.label} 색 토큰`, ["토큰", "밝음 · 어두움", "쓰임", "대비(가장 낮은 쌍)"],
-        list.map(c => [H(nameCell(c.name, null, null, c.themed ? "" : "두 테마 같음")), H(`<div class="ui-stack ui-stack--8">${colorCell(c, "light", true)}${colorCell(c, "dark", true)}</div>`), c.usage, H(contrastCell(c, rev))]),
+      return S.section(`s-${g.id}`, g.label, tokenTable(`${g.label} 색 토큰`, ["토큰", "밝음 · 어두움", "쓰임", { html: "대비(가장 낮은 쌍)" }],
+        list.map(c => [H(nameCell(c.name, null, null, c.themed ? "" : "두 테마 같음")), H(`<div class="ui-cluster ui-cluster--12">${colorCell(c, "light", true)}${colorCell(c, "dark", true)}</div>`), c.usage, H(contrastCell(c, rev))]),
         { cls: "app-color-table" }), { raw: true, count: list.length });
     };
     const palette = palettes.map(g => {
@@ -128,8 +136,9 @@
     view.innerHTML = wrap(S.pageHead("색", headDesc("color"), `<p class="ui-text ui-text--sm ui-text--subtle">${inline(`색 토큰 ${total}개. 견본은 \`tokens.css\`의 CSS 변수로 칠했고, 대비는 \`scripts/check_contrast.py\`가 재는 쌍 가운데 가장 낮은 값이다.`)}</p>`),
       newTokens(["border-subtle", "check-fill", "check-mark", "bg-side", "bg-side-hover", "key-solid-pressed", "danger-hover", "danger-pressed", "text-on-danger"], { id: "s-new", demo: DEMO }) +
       semantic.map(groupSec).join("") +
-      S.section("s-palette", "원시 팔레트", `${muted("화면 코드에서 직접 쓰지 않습니다. 의미 토큰이 이 값을 가리킵니다.")}<div class="ui-stack ui-stack--32">${palette}</div>`, { count: palettes.reduce((n, g) => n + data.colors.filter(c => c.group === g.id).length, 0) }) +
+      S.section("s-palette", "원시 팔레트", `${muted("화면 코드에서 직접 쓰지 않는다. 의미 토큰이 이 값을 가리킨다.")}<div class="ui-stack ui-stack--32">${palette}</div>`, { count: palettes.reduce((n, g) => n + data.colors.filter(c => c.group === g.id).length, 0) }) +
       rulesSections("color", "c"));
+    view.querySelectorAll("input[data-indeterminate]").forEach(i => { i.indeterminate = true; });
   }
 
   /* ── 글자 ── */
@@ -146,7 +155,7 @@
       }), { cls: "app-type-table" }), { raw: true, count: g.styles.length })).join("");
     view.innerHTML = wrap(S.pageHead("글자", headDesc("type")),
       newTokens(["section-title", "stat"], { id: "s-new", demo: DEMO }) +
-      S.section("s-family", "글꼴", `${muted("견본은 실제 글꼴로 그립니다. 글꼴을 불러오지 못하면 묶음의 다음 글꼴로 보입니다.")}${fam}`, { count: Object.keys(data.type.families).length }) +
+      S.section("s-family", "글꼴", `${muted("견본은 실제 글꼴로 그렸다. 글꼴을 불러오지 못하면 묶음의 다음 글꼴로 보인다.")}${fam}`, { count: Object.keys(data.type.families).length }) +
       groups + rulesSections("type", "t"));
   }
 
@@ -159,11 +168,19 @@
     const screen = (label, bleed) => `<figure class="app-gutter${bleed ? " app-gutter--bleed" : ""}"><div class="app-gutter__screen" aria-hidden="true"><span class="app-gutter__side"></span><div class="app-gutter__body"><span class="app-gutter__title"></span><span class="app-gutter__line"></span><span class="app-gutter__line app-gutter__line--short"></span><div class="app-gutter__table"><span class="app-gutter__row"></span><span class="app-gutter__row"></span><span class="app-gutter__row"></span></div></div><span class="app-gutter__side"></span></div><figcaption class="ui-text ui-text--sm ui-text--muted">${label}</figcaption></figure>`;
     return `<div class="ui-stack ui-stack--12"><div class="app-gutter-pair">${screen("600px 이상: 표는 쪽 여백 안의 상자", false)}${screen(`600px 미만: 표가 쪽 여백만큼 밖으로 나가 화면 끝까지 붙고, 행 글자는 쪽 제목과 같은 선`, true)}</div>${muted(inline(`파랗게 칠한 띠가 \`page-gutter\`(기본 ${esc(px || t.value)})다. 그림의 두 문장은 \`README.md\` 「배치」의 「600px 미만에서 목록·표·요약 묶음은 화면 끝까지 붙는다」를 줄였다.`))}</div>`;
   }
+  /* 값 칸: 별칭(var(--space-16))은 가리키는 토큰 이름을 보이고 실제 값을 아랫줄에 둔다(색 표와 같은 꼴) */
+  const KINDS = ["spacing", "radius", "size", "duration", "easing", "distance", "scale", "blur", "zIndex", "breakpoint"];
+  function valueCell(value) {
+    const m = /^var\(--([a-z0-9-]+)\)$/.exec(String(value));
+    const base = m && KINDS.reduce((a, k) => a.concat(D[k] ? D[k].tokens : []), []).find(x => x.name === m[1]);
+    if (!base) return `<span class="app-mono app-value">${esc(value)}</span>`;
+    return `<span class="app-value"><span class="app-mono">${esc(m[1])}</span><span class="ui-table__sub app-mono">${esc(base.value)}</span></span>`;
+  }
   function space(data, view) {
     setup(data);
     const rows = data.spacing.tokens.map(t => {
       const w = /^var\(/.test(t.value) ? t.value : `var(--${t.name})`;
-      return [H(nameCell(t.name)), H(`<span class="app-mono">${esc(t.value)}</span>`), H(`<span class="app-bar" style="--_w: ${esc(w)}" aria-hidden="true"></span>`), t.usage];
+      return [H(nameCell(t.name)), H(valueCell(t.value)), H(`<span class="app-bar" style="--_w: ${esc(w)}" aria-hidden="true"></span>`), t.usage];
     });
     view.innerHTML = wrap(S.pageHead("간격", headDesc("space")),
       newTokens(["page-gutter"], { id: "s-new", demo: { "page-gutter": gutterFigure() } }) +
@@ -175,8 +192,8 @@
   /* ── 모서리 ── */
   function radius(data, view) {
     setup(data);
-    const boxes = `<ul class="ui-grid ui-grid--auto ui-grid--gap-16 app-palette" style="--_min: 160px">${data.radius.tokens.map(t => `<li class="ui-stack ui-stack--8"><span class="app-radius" style="--_r: var(--${esc(t.name)})" aria-hidden="true"></span><span class="ui-cluster ui-cluster--8 ui-cluster--between">${S.copyName(t.name, `--${t.name}`)}<span class="ui-text ui-text--sm ui-text--subtle app-mono">${esc(t.value)}</span></span></li>`).join("")}</ul>`;
-    const rows = data.radius.tokens.map(t => [H(nameCell(t.name)), H(`<span class="app-mono">${esc(t.value)}</span>`), t.usage]);
+    const boxes = `<ul class="ui-grid ui-grid--auto ui-grid--gap-16 app-palette" style="--_min: 160px">${data.radius.tokens.map(t => `<li class="ui-stack ui-stack--8"><span class="app-radius" style="--_r: var(--${esc(t.name)})" aria-hidden="true"></span><span class="ui-stack ui-stack--4">${S.copyName(t.name, `--${t.name}`)}<span class="ui-text ui-text--caption ui-text--subtle app-mono">${esc(t.value)}</span></span></li>`).join("")}</ul>`;
+    const rows = data.radius.tokens.map(t => [H(nameCell(t.name)), H(valueCell(t.value)), t.usage]);
     view.innerHTML = wrap(S.pageHead("모서리", headDesc("radius")),
       S.section("s-boxes", "단계", `${boxes}${tokenTable("모서리", ["토큰", "값", "쓰임"], rows, { narrow: i => i === 0 ? "title" : i === 1 ? "end" : "block" })}`, { count: data.radius.tokens.length }) +
       rulesSections("radius", "r"));
@@ -190,7 +207,7 @@
     const rows = data.shadow.tokens.map(t => [H(nameCell(t.name)), t.usage]);
     view.innerHTML = wrap(S.pageHead("그림자", headDesc("shadow")),
       newTokens(["photo-ring", "shadow-xs"], { id: "s-new", demo: DEMO }) +
-      S.section("s-panels", "두 테마의 그림자", `${muted("어두운 테마는 그림자 대신 한 단계 밝은 면으로 띄웁니다. 두 판을 나란히 놓았습니다.")}${panels}${tokenTable("그림자 쓰임", ["토큰", "쓰임"], rows)}`, { count: data.shadow.tokens.length }) +
+      S.section("s-panels", "두 테마의 그림자", `${muted("어두운 테마는 그림자 대신 한 단계 밝은 면으로 띄운다. 두 판을 나란히 놓았다.")}${panels}${tokenTable("그림자 쓰임", ["토큰", "쓰임"], rows)}`, { count: data.shadow.tokens.length }) +
       rulesSections("shadow", "sh"));
   }
 
@@ -202,17 +219,17 @@
   function motion(data, view) {
     setup(data);
     const nn = i => i === 0 ? "title" : i === 1 ? "end" : "block";
-    const dur = tokenTable("움직임 길이", ["토큰", "값", "재생", "쓰임"], data.duration.tokens.map(t => [H(nameCell(t.name)), H(`<span class="app-mono">${esc(t.value)}</span>`), H(demo("track", `--_d: var(--${t.name}); --_e: var(--ease-smooth-out)`, t.name)), t.usage]), { narrow: nn });
+    const dur = tokenTable("움직임 길이", ["토큰", "값", "재생", "쓰임"], data.duration.tokens.map(t => [H(nameCell(t.name)), H(valueCell(t.value)), H(demo("track", `--_d: var(--${t.name}); --_e: var(--ease-smooth-out)`, t.name)), t.usage]), { narrow: nn });
     const ease = tokenTable("움직임 곡선", ["토큰", "값", "재생", "쓰임"], data.easing.tokens.map(t => [H(nameCell(t.name)), H(`<span class="app-mono app-usage">${esc(t.value)}</span>`), H(demo("track", `--_d: var(--duration-very-slow); --_e: var(--${t.name})`, t.name)), t.usage]), { narrow: i => i === 0 ? "title" : "block" });
     const kindDemo = { distance: "rise", scale: "grow", blur: "focus" };
     const small = ["distance", "scale", "blur"].map(k => {
       const label = { distance: "거리", scale: "크기 비율", blur: "흐림" }[k];
       return S.section(`s-${k}`, label, (data[k].note ? muted(inline(data[k].note)) : "") + `<div>${playAll(`${label} 모두 재생`)}</div>` +
-        tokenTable(label, ["토큰", "값", "재생", "쓰임"], data[k].tokens.map(t => [H(nameCell(t.name)), H(`<span class="app-mono">${esc(t.value)}</span>`), H(demo(kindDemo[k], `--_v: var(--${t.name})`, t.name)), t.usage]), { narrow: nn }), { count: data[k].tokens.length });
+        tokenTable(label, ["토큰", "값", "재생", "쓰임"], data[k].tokens.map(t => [H(nameCell(t.name)), H(valueCell(t.value)), H(demo(kindDemo[k], `--_v: var(--${t.name})`, t.name)), t.usage]), { narrow: nn }), { count: data[k].tokens.length });
     }).join("");
-    view.innerHTML = wrap(S.pageHead("움직임", headDesc("motion"), `<p class="ui-text ui-text--sm ui-text--subtle">재생 단추를 누르면 견본이 그 토큰으로 움직입니다. 움직임 줄이기 설정에서는 거리·배율·흐림이 0과 1로 덮여 제자리에 머뭅니다.</p>`),
+    view.innerHTML = wrap(S.pageHead("움직임", headDesc("motion"), `<p class="ui-text ui-text--sm ui-text--subtle">재생 단추를 누르면 견본이 그 토큰으로 움직인다. 움직임 줄이기 설정에서는 거리·배율·흐림이 0과 1로 덮여 제자리에 머문다.</p>`),
       S.section("s-duration", "길이", (data.duration.note ? muted(inline(data.duration.note)) : "") + `<div>${playAll("길이 모두 재생")}</div>${dur}`, { count: data.duration.tokens.length }) +
-      S.section("s-easing", "곡선", `${muted(`재생은 모두 ${code("duration-very-slow")}로 움직입니다.`)}${data.easing.note ? muted(inline(data.easing.note)) : ""}<div>${playAll("곡선 모두 재생")}</div>${ease}`, { count: data.easing.tokens.length }) +
+      S.section("s-easing", "곡선", `${muted(`재생은 모두 ${code("duration-very-slow")}로 움직인다.`)}${data.easing.note ? muted(inline(data.easing.note)) : ""}<div>${playAll("곡선 모두 재생")}</div>${ease}`, { count: data.easing.tokens.length }) +
       small + rulesSections("motion", "m"));
     view.addEventListener("click", e => {
       const one = e.target.closest("[data-play]");
@@ -240,7 +257,7 @@
     const controls = `<div class="ui-cluster ui-cluster--12 app-icon-controls"><div class="ui-field app-icon-search"><label class="ui-field__label ui-sr-only" for="icon-q">아이콘 이름</label><input class="ui-input" id="icon-q" type="search" placeholder="이름으로 찾기" autocomplete="off"></div>${seg("icon-weight", "굵기", ["regular", "fill", "bold"].filter(w => I.weights.indexOf(w) >= 0).concat(I.weights.filter(w => ["regular", "fill", "bold"].indexOf(w) < 0)).map(w => [w, w]), "regular")}${seg("icon-size", "크기", sizes.map(t => [t.name, `${t.name} ${t.value}`]), "icon-lg")}</div>`;
     view.innerHTML = wrap(S.pageHead("아이콘", headDesc("icons"), `<p class="ui-text ui-text--sm ui-text--subtle">${inline(`저장소 \`vendor/phosphor/\`에 든 아이콘 ${I.items.length}개, 굵기 ${I.weights.length}가지다. ${used}개는 부품 미리보기나 스크립트가 쓴다(\`dist/components.json\` 색인).`)}</p>`),
       S.section("s-grid", "아이콘 목록", `${controls}<p class="ui-text ui-text--sm ui-text--muted" id="icon-count" role="status"></p><div id="icon-grid"></div>`, { count: I.items.length }) +
-      S.section("s-size", "크기", tokenTable("아이콘 크기", ["토큰", "값", "견본", "쓰임"], sizes.map(t => [H(`<span class="ui-table__primary">${S.copyName(t.name, `--${t.name}`)}</span>`), H(`<span class="app-mono">${esc(t.value)}</span>`), H(`<i class="ui-icon ${sizeCls[t.name] || ""}" data-icon="gear"></i>`), t.usage]), { narrow: i => i === 0 ? "title" : i === 1 ? "end" : "block" }), { count: sizes.length }) +
+      S.section("s-size", "크기", tokenTable("아이콘 크기", ["토큰", "값", "견본", "쓰임"], sizes.map(t => [H(`<span class="ui-table__primary">${S.copyName(t.name, `--${t.name}`)}</span>`), H(valueCell(t.value)), H(`<i class="ui-icon ${sizeCls[t.name] || ""}" data-icon="gear"></i>`), t.usage]), { narrow: i => i === 0 ? "title" : i === 1 ? "end" : "block" }), { count: sizes.length }) +
       rulesSections("icons", "i"));
     const grid = view.querySelector("#icon-grid"), status = view.querySelector("#icon-count"), q = view.querySelector("#icon-q");
     let weight = "regular", size = "icon-lg";
@@ -249,12 +266,12 @@
       const list = I.items.filter(i => !term || i.name.indexOf(term) >= 0);
       status.textContent = term ? `「${q.value.trim()}」 ${list.length}개` : `${list.length}개`;
       if (!list.length) {
-        grid.innerHTML = A.emptyState({ compact: true, icon: "magnifying-glass", title: `「${q.value.trim()}」와 맞는 결과가 없습니다`, text: "검색어를 바꿔 보세요.", action: '<button type="button" class="ui-btn ui-btn--secondary" data-clear>검색어 지우기</button>' });
+        grid.innerHTML = A.emptyState({ compact: true, icon: "magnifying-glass", title: `「${q.value.trim()}」와 맞는 결과가 없다`, text: "검색어를 바꿔 본다.", action: '<button type="button" class="ui-btn ui-btn--secondary" data-clear>검색어 지우기</button>' });
         return;
       }
       grid.innerHTML = `<ul class="ui-grid ui-grid--auto ui-grid--gap-12 app-icon-grid" style="--_min: 152px">${list.map(i => {
         const has = i.weights.indexOf(weight) >= 0;
-        return `<li class="app-icon-cell"><span class="app-icon-cell__glyph">${has ? `<i class="ui-icon ${sizeCls[size] || ""}" data-icon="${esc(i.name)}"${weight !== "regular" ? ` data-weight="${weight}"` : ""}></i>` : '<span class="ui-text ui-text--caption ui-text--subtle">이 굵기 없음</span>'}</span>${S.copyName(i.name, i.name)}<span class="ui-text ui-text--caption ui-text--subtle">${i.components.length ? `부품 ${i.components.length}개` : "부품에서 안 씀"}</span></li>`;
+        return `<li class="ui-card ui-card--compact app-icon-cell"><span class="app-icon-cell__glyph">${has ? `<i class="ui-icon ${sizeCls[size] || ""}" data-icon="${esc(i.name)}"${weight !== "regular" ? ` data-weight="${weight}"` : ""}></i>` : '<span class="ui-text ui-text--caption ui-text--subtle">이 굵기 없음</span>'}</span>${S.copyName(i.name, i.name)}<span class="ui-text ui-text--caption ui-text--subtle">${i.components.length ? `부품 ${i.components.length}개` : "부품에서 안 씀"}</span></li>`;
       }).join("")}</ul>`;
     }
     q.addEventListener("input", draw);
@@ -285,19 +302,19 @@
     setup(data);
     const L = data.guides.foundations.layout;
     const nn = i => i === 0 ? "title" : i === 1 ? "end" : "block";
-    const bp = tokenTable("폭 기준", ["토큰", "값", "쓰임"], data.breakpoint.tokens.map(t => [H(nameCell(t.name)), H(`<span class="app-mono">${esc(t.value)}</span>`), t.usage]), { narrow: nn });
+    const bp = tokenTable("폭 기준", ["토큰", "값", "쓰임"], data.breakpoint.tokens.map(t => [H(nameCell(t.name)), H(valueCell(t.value)), t.usage]), { narrow: nn });
     const size = tokenTable("크기", ["토큰", "값", "견본", "쓰임"], data.size.tokens.map(t => {
       let d = SIZE_DEMO[t.name] || "";
       const ruler = /^control|^bar$/.test(t.name) ? `<span class="app-height" style="--_h: var(--${esc(t.name)})" aria-hidden="true"></span>` : "";
       if (t.name === "bar") d = '<span class="app-bar-demo" aria-hidden="true">머리 막대</span>';
       if (/max$/.test(t.name)) d = '<span class="ui-text ui-text--sm ui-text--subtle">폭 제한</span>';
-      return [H(nameCell(t.name)), H(`<span class="app-mono">${esc(t.value)}</span>`), H(`<div class="ui-cluster ui-cluster--8 ui-cluster--nowrap">${ruler}${d}</div>`), t.usage];
+      return [H(nameCell(t.name)), H(valueCell(t.value)), H(`<div class="ui-cluster ui-cluster--8 ui-cluster--nowrap">${ruler}${d}</div>`), t.usage];
     }), { narrow: nn });
-    const z = tokenTable("겹침 순서", ["토큰", "값", "쓰임"], data.zIndex.tokens.map(t => [H(nameCell(t.name)), H(`<span class="app-mono">${esc(t.value)}</span>`), t.usage]), { narrow: nn });
+    const z = tokenTable("겹침 순서", ["토큰", "값", "쓰임"], data.zIndex.tokens.map(t => [H(nameCell(t.name)), H(valueCell(t.value)), t.usage]), { narrow: nn });
     const comp = (name, extra) => `<p class="ui-text ui-text--prose">${inline(L[name].summary)} <a class="ui-link" href="${esc(A.frame.componentHref(name))}">${esc(name)} 문서</a></p>${extra || ""}${S.blocks(L[name].markup)}`;
     view.innerHTML = wrap(S.pageHead("레이아웃", headDesc("layout")),
       S.section("s-breakpoint", "폭 기준", bp, { count: data.breakpoint.tokens.length }) +
-      S.section("s-size", "크기", `${muted("조작 요소·머리 막대·아이콘·본문 폭입니다. 막대 옆 견본은 실제 컴포넌트라, 높이가 막대와 같아야 합니다.")}${size}`, { count: data.size.tokens.length }) +
+      S.section("s-size", "크기", `${muted("조작 요소·머리 막대·아이콘·본문 폭이다. 막대 옆 견본은 실제 컴포넌트라 높이가 막대와 같아야 한다.")}${size}`, { count: data.size.tokens.length }) +
       S.section("s-gutter", "쪽 여백", `<p class="ui-text ui-text--prose">${inline((data.spacing.tokens.find(t => t.name === "page-gutter") || {}).usage || "")}</p>${gutterFigure()}<p class="ui-text ui-text--sm ui-text--muted">${inline("토큰 표는 [간격](foundations-space.html#token-page-gutter) 쪽에 있다.")}</p>`) +
       S.section("s-container", "Container", comp("Container")) +
       S.section("s-grid", "Grid", comp("Grid", gridDemo())) +
@@ -305,39 +322,91 @@
       rulesSections("layout", "l"));
   }
 
-  /* ── 접근성: 대비 검사 결과 · 포커스 링 · 움직임 줄이기 ── */
+  /* ── 접근성: 대비 검사 결과(scripts/check_contrast.py 의 네 검사 전부) · 포커스 링 · 움직임 줄이기 ── */
   function accessibility(data, view) {
     setup(data);
     const themes = data.themes.map(t => t.id);
-    const pairs = [];
-    data.colors.forEach(c => c.contrast.forEach(p => pairs.push(Object.assign({ fg: c.name }, p))));
-    const fails = pairs.filter(p => themes.some(t => p[t] < p.need));
-    const stat = (label, n, unit) => `<div class="ui-stat"><div class="ui-stat__label">${esc(label)}</div><div class="ui-stat__value"><span class="ui-stat__number">${A.esc(Armatura.format ? Armatura.format.number(n) : n)}</span><span class="ui-stat__unit">${unit}</span></div></div>`;
-    const summary = `<div class="ui-stat-group ui-stat-group--joined">${stat("검사한 쌍", pairs.length, "쌍")}${stat("두 테마 통과", pairs.length - fails.length, "쌍")}${stat("미달", fails.length, "쌍")}</div>`;
-    const filter = `<div class="ui-segmented ui-segmented--sm" data-ui="segmented" role="radiogroup" aria-label="대비 결과 거르기"><span class="ui-segmented__thumb" aria-hidden="true"></span><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pair-filter" value="all" checked><span>전체 ${pairs.length}</span></label><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pair-filter" value="3"><span>기준 3:1</span></label><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pair-filter" value="fail"><span>미달 ${fails.length}</span></label></div>`;
-    /* 기준 4.5:1 쌍은 글자라 「가」를, 3:1 쌍은 선·채움(테두리·포커스 링·진행 막대)이라 글자 대신 막대를 그린다 */
-    const sample = (p, th) => `<span class="app-pair${p.need < 4.5 ? " app-pair--mark" : ""}" data-theme="${th}" style="--_fg: var(--${esc(p.fg)}); --_bg: var(--${esc(p.on)})" aria-hidden="true">${p.need < 4.5 ? "" : "가"}</span>`;
-    const cell = (p, th) => { const ok = p[th] >= p.need; return `<span class="ui-cluster ui-cluster--8 ui-cluster--nowrap">${sample(p, th)}<span class="app-mono">${p[th].toFixed(2)}:1</span>${ok ? "" : '<span class="ui-badge ui-badge--danger"><span class="ui-badge__dot"></span>미달</span>'}</span>`; };
-    function rowsFor(f) {
-      const list = f === "fail" ? fails : f === "3" ? pairs.filter(p => p.need === 3) : pairs;
-      return list;
+    const R = data.guides.foundations.contrast;
+    const groupOf = {}, groupLabel = {};
+    data.colors.forEach(c => { groupOf[c.name] = c.group; });
+    data.colorGroups.forEach(g => { groupLabel[g.id] = g.label; });
+    const failed = p => themes.some(t => p[t] < p.need);
+    const all = R.presets.reduce((a, ps) => a.concat(ps.pairs), []);
+    const measured = all.length * themes.length;
+    const fails = all.reduce((n, p) => n + themes.filter(t => p[t] < p.need).length, 0);
+    const stateFails = R.states.reduce((n, st) => n + themes.filter(t => !st.ok[t]).length, 0);
+    const hueFails = R.hue.filter(h => h.gap < h.min).length + R.presetFixed.filter(f => !f.ok).length;
+    const stat = (label, n, unit) => `<div class="ui-stat"><div class="ui-stat__label">${esc(label)}</div><div class="ui-stat__value"><span class="ui-stat__number">${esc(Armatura.format ? Armatura.format.number(n) : n)}</span><span class="ui-stat__unit">${unit}</span></div></div>`;
+    const summary = `<div class="ui-stat-group ui-stat-group--joined">${stat("잰 대비", measured, "번")}${stat("대비 미달", fails, "번")}${stat("상태 짝 미달", stateFails, "묶음")}${stat("색상각·프리셋 미달", hueFails, "건")}</div>`;
+    const seg = (name, label, opts, value) => `<div class="ui-segmented ui-segmented--sm" data-ui="segmented" role="radiogroup" aria-label="${esc(label)}"><span class="ui-segmented__thumb" aria-hidden="true"></span>${opts.map(o => `<label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="${name}" value="${esc(o[0])}"${o[0] === value ? " checked" : ""}><span>${esc(o[1])}</span></label>`).join("")}</div>`;
+    const presetSeg = seg("pair-preset", "프리셋", R.presets.map(ps => [ps.id, ps.name]), "");
+    let preset = "", filter = "all";
+    const current = () => R.presets.find(ps => ps.id === preset);
+    function filterSeg() {
+      const ps = current();
+      const opts = [["all", `전체 ${ps.pairs.length}`], ["3", `기준 3:1 ${ps.pairs.filter(p => p.need === 3).length}`]];
+      if (ps.id) opts.push(["changed", `프리셋이 바꾼 쌍 ${ps.pairs.filter(p => p.changed).length}`]);
+      opts.push(["fail", `미달 ${ps.pairs.filter(failed).length}`]);
+      if (!opts.some(o => o[0] === filter)) filter = "all";
+      return seg("pair-filter", "대비 결과 거르기", opts, filter);
     }
-    function tableHtml(f) {
-      const list = rowsFor(f);
-      if (!list.length) return A.emptyState({ compact: true, icon: "check-circle", title: "미달인 쌍이 없습니다", text: "두 테마 모두 모든 쌍이 기준을 넘습니다." });
-      return S.table(["글자·선", "바탕", "기준", `밝음`, `어두움`], list.map(p => [H(`<code class="ui-code">${esc(p.fg)}</code>`), H(`<code class="ui-code">${esc(p.on)}</code>`), H(`<span class="app-mono">${p.need}:1</span>`), H(cell(p, "light")), H(cell(p, "dark"))]),
-        { caption: "대비 검사 쌍", narrow: i => i === 0 ? "title" : i === 2 ? "end" : "block" });
+    /* 기준 4.5:1 쌍은 글자라 「가」를, 3:1 쌍은 선·채움(테두리·포커스 링·진행 막대)이라 글자 대신 막대를 그린다.
+       견본 칸에 그 테마(data-theme)와 프리셋(data-preset)을 걸어 그 값으로 칠한다 */
+    const sample = (p, th) => `<span class="app-pair${p.need < 4.5 ? " app-pair--mark" : ""}" data-theme="${th}"${preset ? ` data-preset="${esc(preset)}"` : ""} style="--_fg: var(--${esc(p.fg)}); --_bg: var(--${esc(p.on)})" aria-hidden="true">${p.need < 4.5 ? "" : "가"}</span>`;
+    const cell = (p, th) => { const ok = p[th] >= p.need; return `<span class="ui-cluster ui-cluster--8 ui-cluster--nowrap"><span class="ui-text ui-text--caption ui-text--subtle">${THEME_KO[th]}</span>${sample(p, th)}<span class="app-mono">${p[th].toFixed(2)}:1</span>${ok ? "" : '<span class="ui-badge ui-badge--danger"><span class="ui-badge__dot"></span>미달</span>'}</span>`; };
+    function tableHtml() {
+      const ps = current();
+      const list = ps.pairs.filter(p => filter === "fail" ? failed(p) : filter === "3" ? p.need === 3 : filter === "changed" ? p.changed : true);
+      if (!list.length) return A.emptyState({ compact: true, icon: "check-circle", title: "미달인 쌍이 없다", text: `${ps.name} 프리셋은 두 테마 모두 모든 쌍이 기준을 넘는다.` });
+      /* 글자·선 색의 묶음(색 쪽의 묶음과 같다)마다 소제목을 두어 쪽 목차에서 바로 간다 */
+      const groups = [];
+      list.forEach(p => {
+        const g = groupOf[p.fg] || "etc";
+        let hit = groups.find(x => x.id === g);
+        if (!hit) { hit = { id: g, rows: [] }; groups.push(hit); }
+        hit.rows.push(p);
+      });
+      return groups.map(g => sub(`${esc(groupLabel[g.id] || g.id)} ${count(g.rows.length)}`,
+        S.table(["글자·선 / 바탕", "기준", { html: "밝음 · 어두움", label: "" }], g.rows.map(p => [H(`<span class="ui-table__primary"><code class="ui-code">${esc(p.fg)}</code> / <code class="ui-code">${esc(p.on)}</code></span>`), H(`<span class="app-mono">${p.need}:1</span>`), H(`<div class="ui-cluster ui-cluster--16">${themes.map(th => cell(p, th)).join("")}</div>`)]),
+          { caption: `${groupLabel[g.id] || g.id} 대비 검사 쌍`, narrow: i => i === 0 ? "title" : i === 1 ? "end" : "block", cls: "app-pair-table" }), `pair-${g.id}`)).join("");
     }
-    const focus = `<div class="ui-stack ui-stack--16"><p class="ui-text ui-text--prose">${inline("모든 조작 요소가 같은 윤곽선을 쓴다(`src/css/00-base.css`). 아래 단추를 누르면 견본 칸으로 키보드 포커스를 옮겨 링을 보인다.")}</p><div class="ui-cluster ui-cluster--12 app-focus-demo"><button type="button" class="ui-btn ui-btn--primary" data-focus-show>포커스 옮기기</button><button type="button" class="ui-btn ui-btn--secondary" id="focus-target">견본 단추</button><input class="ui-input app-focus-input" aria-label="견본 입력 칸" placeholder="견본 입력 칸"><label class="ui-check"><input type="checkbox"><span class="ui-check__box"></span><span class="ui-check__label">견본 체크</span></label></div>${S.table(["토큰", "밝음", "어두움", "대비(가장 낮은 쌍)"], data.colors.filter(c => /^focus-ring/.test(c.name)).map(c => [H(nameCell(c.name)), H(colorCell(c, "light")), H(colorCell(c, "dark")), H(contrastCell(c, reverseMap()))]), { caption: "포커스 링 색" })}${S.codeBlock(data.guides.foundations.focusCss, "css", "src/css/00-base.css")}</div>`;
+    const ps0 = current();
+    const intro = `<p class="ui-text ui-text--prose">${inline(`\`scripts/check_contrast.py\`의 \`pairs()\`가 정한 ${ps0.pairs.length}쌍을 프리셋 ${R.presets.length}벌(${R.presets.map(p => p.name).join("·")})과 두 테마에서 같은 계산식으로 잰 값이다. 견본은 그 테마·프리셋의 바탕 위에 그 색으로 칠했다. 기준 4.5:1 쌍은 글자 「가」, 기준 3:1 쌍은 선·채움이라 막대다.`)}</p>`;
+    const stateTable = S.table(["상태 짝", "밝음", "어두움"], R.states.map(st => [
+      H(`<span class="ui-cluster ui-cluster--4">${st.names.map(n => `<code class="ui-code">${esc(n)}</code>`).join('<span aria-hidden="true">·</span>')}</span>`),
+      ...themes.map(th => H(`<span class="ui-cluster ui-cluster--8">${st.names.map(n => `<span class="app-swatch" data-theme="${th}" style="--_c: var(--${esc(n)})" title="${esc(n)}" aria-hidden="true"></span>`).join("")}${st.ok[th] ? '<span class="ui-badge ui-badge--success ui-badge--subtle"><span class="ui-badge__dot"></span>모두 다름</span>' : '<span class="ui-badge ui-badge--danger"><span class="ui-badge__dot"></span>값 같음</span>'}</span>`))
+    ]), { caption: "상태 짝 검사", narrow: i => i === 0 ? "title" : "block" });
+    const hue = R.hue.map(h => `${THEME_KO[h.theme]} ${h.gap}도`).join(" · ");
+    const fixed = R.presetFixed.map(f => `${f.name} 프리셋이 \`${f.token}\`을 ${f.ok ? "바꾸지 않는다" : "바꾼다(미달)"}`).join(". ") + (R.presetFixed.length ? "." : "");
+    const others = `<div class="ui-stack ui-stack--16"><p class="ui-text ui-text--prose">${inline("같은 자리의 기본·hover·누름(또는 선 두 단계) 값이 같으면 상태 변화가 보이지 않는다. `STATE_SETS`의 묶음마다 두 테마에서 값이 모두 다른지 본다.")}</p>${stateTable}<h3 class="ui-heading ui-heading--3" id="s-hue">색상각과 프리셋 고정</h3><dl class="ui-metadata ui-metadata--horizontal" data-ui="metadata-list"><div class="ui-metadata__item"><dt>${inline("`key`와 `danger` 색상각")}</dt><dd>${esc(hue)} ${inline(`(기준 ${R.hue[0].min}도 이상)`)}</dd></div><div class="ui-metadata__item"><dt>프리셋 고정 토큰</dt><dd>${inline(fixed || "—")}</dd></div></dl></div>`;
+    const focus = `<div class="ui-stack ui-stack--16"><p class="ui-text ui-text--prose">${inline("모든 조작 요소가 같은 윤곽선을 쓴다(`src/css/00-base.css`). 아래 단추를 누르면 견본 칸으로 키보드 포커스를 옮겨 링을 보인다.")}</p><div class="ui-cluster ui-cluster--12 app-focus-demo"><button type="button" class="ui-btn ui-btn--primary" data-focus-show>포커스 옮기기</button><button type="button" class="ui-btn ui-btn--secondary" id="focus-target">견본 단추</button><input class="ui-input app-focus-input" aria-label="견본 입력 칸" placeholder="견본 입력 칸">${checkbox("견본 체크", false)}</div>${S.table(["토큰", "밝음", "어두움", "대비(가장 낮은 쌍)"], data.colors.filter(c => /^focus-ring/.test(c.name)).map(c => [H(nameCell(c.name)), H(colorCell(c, "light")), H(colorCell(c, "dark")), H(contrastCell(c, reverseMap()))]), { caption: "포커스 링 색" })}${S.codeBlock(data.guides.foundations.focusCss, "css", "src/css/00-base.css")}</div>`;
     const reduce = `<div class="ui-stack ui-stack--16"><p class="ui-text ui-text--prose">${inline("`prefers-reduced-motion: reduce`에서는 `ui-root`가 거리·배율·흐림 토큰을 덮어, 토큰으로 움직이는 부품이 제자리에서 나타나고 사라진다. 아래는 그 규칙 파일 전부다.")} <a class="ui-link" href="${esc(A.frame.href("foundations-motion.html"))}">움직임 쪽에서 재생해 보기</a></p>${S.codeBlock(data.guides.foundations.reducedMotionCss, "css", "src/css/zz-reduced-motion.css")}</div>`;
     view.innerHTML = wrap(S.pageHead("접근성", headDesc("accessibility")),
-      S.section("s-contrast", "대비 검사 결과", `<p class="ui-text ui-text--prose">${inline("`scripts/check_contrast.py`의 `pairs()`가 정한 쌍을 두 테마에서 같은 계산식으로 잰 값이다. 견본은 그 테마의 바탕 위에 그 색으로 칠했다. 기준 4.5:1 쌍은 글자 「가」, 기준 3:1 쌍은 선·채움이라 막대다.")}</p>${summary}${filter}<div id="pair-table">${tableHtml("all")}</div>`, { count: pairs.length }) +
+      S.section("s-contrast", "대비 검사 결과", `${intro}${summary}<div class="ui-cluster ui-cluster--12">${presetSeg}<span id="pair-filter-slot">${filterSeg()}</span></div><p class="ui-text ui-text--sm ui-text--muted" id="pair-preset-usage">${inline(ps0.usage || "")}</p><div class="ui-stack ui-stack--32" id="pair-table">${tableHtml()}</div>`, { count: ps0.pairs.length }) +
+      S.section("s-states", "상태 짝", others, { count: R.states.length }) +
       S.section("s-focus", "포커스 링", focus) +
       S.section("s-reduce", "움직임 줄이기", reduce) +
       rulesSections("accessibility", "a"));
+    function redraw() {
+      view.querySelector("#pair-table").innerHTML = tableHtml();
+      const u = view.querySelector("#pair-preset-usage");
+      u.innerHTML = inline(current().usage || "");
+      u.hidden = !current().usage;
+      if (window.Armatura && Armatura.init) Armatura.init(view.querySelector("#pair-table"));
+      if (A.frame.refresh) A.frame.refresh();
+    }
+    view.querySelector("#pair-preset-usage").hidden = !ps0.usage;
     view.addEventListener("change", e => {
-      if (e.target.name !== "pair-filter") return;
-      view.querySelector("#pair-table").innerHTML = tableHtml(e.target.value);
+      if (e.target.name === "pair-preset") {
+        preset = e.target.value;
+        const slot = view.querySelector("#pair-filter-slot");
+        slot.innerHTML = filterSeg();
+        if (window.Armatura && Armatura.init) Armatura.init(slot);
+        redraw();
+      } else if (e.target.name === "pair-filter") {
+        filter = e.target.value;
+        redraw();
+      }
     });
     view.addEventListener("click", e => {
       if (!e.target.closest("[data-focus-show]")) return;
@@ -358,14 +427,14 @@
       icons: `아이콘 ${data.guides.foundations.icons.items.length}개`, layout: `폭 기준 ${n("breakpoint")} · 크기 ${n("size")} · 겹침 ${n("zIndex")}`,
       accessibility: `대비 검사 ${data.colors.reduce((a, c) => a + c.contrast.length, 0)}쌍`
     };
-    const cards = Object.keys(PAGES).map(k => `<li><a class="ui-card ui-card--interactive app-foundation-card" href="${esc(A.frame.href(PAGES[k].href))}"><span class="ui-card__title">${esc(PAGES[k].title)}</span><span class="ui-card__meta">${esc(counts[k])}</span><span class="ui-text ui-text--sm ui-text--muted ui-text--clamp-3">${inline(S.firstText(rules(k)[0].blocks).replace(/\[([^\]]+)\]\([^)]+\)/g, "$1"))}</span></a></li>`).join("");
+    const cards = Object.keys(PAGES).map(k => `<li><a class="ui-card ui-card--interactive app-foundation-card" href="${esc(A.frame.href(PAGES[k].href))}"><span class="ui-card__title">${esc(PAGES[k].title)}</span><span class="ui-card__meta">${esc(counts[k])}</span>${S.leadText(rules(k)[0].blocks) ? `<span class="ui-text ui-text--sm ui-text--muted ui-text--clamp-3">${S.plain(S.leadText(rules(k)[0].blocks))}</span>` : ""}</a></li>`).join("");
     const all = data.guides.foundations.newTokens;
     const newTable = S.table(["토큰", "묶음", "더한 판", "쓰임"], all.map(t => {
       const page = PAGES[KIND_PAGE[t.kind]];
       const id = t.kind === "type" ? `type-${t.name}` : t.name;
-      return [H(`<span class="ui-table__primary">${S.copyName(t.name, t.kind === "type" ? `--type-${t.name}` : `--${t.name}`)}${newBadge(t.name)}</span>`), H(page ? `<a class="ui-link" href="${esc(A.frame.href(`${page.href}#token-${id}`))}">${esc(page.title)}</a>` : esc(t.kind)), t.release, t.usage];
+      return [H(`<span class="ui-table__primary">${S.copyName(t.name, t.kind === "type" ? `--type-${t.name}` : `--${t.name}`)}${newBadge(t.name)}</span>`), H(page ? `<a class="ui-link" href="${esc(A.frame.href(`${page.href}#token-${id}`))}">${esc(page.title)}</a>` : esc(t.kind)), H(`<a class="ui-link" href="${esc(A.frame.href(`changelog.html#${t.releaseId}`))}">${esc(t.release)}</a>`), t.usage];
     }), { caption: "새로 생긴 토큰", narrow: i => i === 0 ? "title" : i === 1 ? "end" : "block" });
-    view.innerHTML = wrap(S.pageHead("토큰", `${inline("`tokens.json`의 값을 기초 쪽 아홉에 나눠 두었습니다. 색은 두 층(원시 팔레트와 의미 토큰)이고, 화면 코드는 의미 토큰만 씁니다.")}`),
+    view.innerHTML = wrap(S.pageHead("토큰", `${inline("`tokens.json`의 값을 기초 쪽 아홉에 나눠 두었다. 색은 두 층(원시 팔레트와 의미 토큰)이고, 화면 코드는 의미 토큰만 쓴다.")}`),
       S.section("s-pages", "기초 쪽", `<ul class="ui-grid ui-grid--auto ui-grid--gap-16 app-palette" style="--_min: 240px">${cards}</ul>`, { count: Object.keys(PAGES).length }) +
       S.section("s-new", "새로 생긴 토큰", `${muted(inline("`CHANGELOG.md` 「새로 생긴 것」의 토큰 줄에 나온 이름이다."))}${newTable}`, { count: all.length }));
   }

@@ -15,30 +15,52 @@
     "CHANGELOG.md": "changelog.html", "SYNC.md": "contributing.html", "tokens.json": "tokens.html"
   };
 
-  function codeSpan(c) {
-    const raw = c.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/&quot;/g, '"');
-    if (COMP.has(raw)) return `<a class="ui-link" href="${esc(A.frame.componentHref(raw))}"><code class="ui-code">${c}</code></a>`;
-    if (DOC_PAGES[raw]) return `<a class="ui-link" href="${esc(A.frame.href(DOC_PAGES[raw]))}"><code class="ui-code">${c}</code></a>`;
-    return `<code class="ui-code">${c}</code>`;
+  /* ui- 클래스 → 부품(build.py 검색 색인의 클래스 표). 정의된 클래스가 아니면 블록(__·-- 앞)으로 찾는다 */
+  const CLASS_OF = {}, BLOCK_OF = {};
+  ((D.search && D.search.classes) || []).forEach(c => {
+    CLASS_OF[c.name] = c.component;
+    const b = c.name.split(/__|--/)[0];
+    if (!BLOCK_OF[b]) BLOCK_OF[b] = c.component;
+  });
+  function classComponent(raw) {
+    if (!/^\.?ui-[a-z0-9-]+(?:__[a-z0-9-]+)?(?:--[a-z0-9*-]+)?$/.test(raw)) return "";
+    const n = raw.replace(/^\./, "");
+    return CLASS_OF[n] || BLOCK_OF[n.replace(/[-*]+$/, "").split(/__|--/)[0]] || "";
   }
 
-  /* 글 한 줄: `코드` · **굵게** · [글](주소) · 맨 주소. 바깥 주소는 끝에 ↗(README 「아이콘」) */
-  function inline(s) {
+  function codeSpan(c, plain) {
+    const raw = c.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/&quot;/g, '"');
+    const tag = `<code class="ui-code">${c}</code>`;
+    if (plain) return tag;
+    if (COMP.has(raw)) return `<a class="ui-link" href="${esc(A.frame.componentHref(raw))}">${tag}</a>`;
+    if (DOC_PAGES[raw]) return `<a class="ui-link" href="${esc(A.frame.href(DOC_PAGES[raw]))}">${tag}</a>`;
+    const comp = classComponent(raw);
+    if (comp) return `<a class="ui-link" href="${esc(A.frame.componentHref(comp))}" title="${esc(comp)}">${tag}</a>`;
+    return tag;
+  }
+
+  /* 글 한 줄: `코드` · **굵게** · [글](주소) · 맨 주소. 바깥 주소는 끝에 ↗(README 「아이콘」).
+     이 사이트의 쪽(…html, #절)은 그 쪽으로 잇는다. opts.plain 이면 링크를 하나도 만들지 않는다(링크 안에 놓일 글) */
+  function inline(s, opts) {
+    const plain = !!(opts && opts.plain);
     const codes = [], links = [];
     let t = esc(s).replace(/`([^`]+)`/g, (_, c) => { codes.push(c); return `\u0000${codes.length - 1}\u0000`; });
     t = t.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, url) => {
       let html;
-      if (/^https?:/.test(url)) html = `<a class="ui-link" href="${url}">${label} ↗</a>`;
+      if (plain) html = label;
+      else if (/^https?:/.test(url)) html = `<a class="ui-link" href="${url}">${label} ↗</a>`;
       else if (url[0] === "#") html = `<a class="ui-link" href="${url}">${label}</a>`;
       else if (DOC_PAGES[url]) html = `<a class="ui-link" href="${esc(A.frame.href(DOC_PAGES[url]))}">${label}</a>`;
+      else if (/^[a-z0-9-]+\.html(?:[?#][^\s]*)?$/.test(url)) html = `<a class="ui-link" href="${esc(A.frame.href(url))}">${label}</a>`;
       else html = label;
       links.push(html);
       return `\u0001${links.length - 1}\u0001`;
     });
-    t = t.replace(/(^|[\s(])(https?:\/\/[^\s)<]+)/g, (_, pre, url) => { links.push(`<a class="ui-link app-url" href="${url}">${url} ↗</a>`); return `${pre}\u0001${links.length - 1}\u0001`; });
+    if (!plain) t = t.replace(/(^|[\s(])(https?:\/\/[^\s)<]+)/g, (_, pre, url) => { links.push(`<a class="ui-link app-url" href="${url}">${url} ↗</a>`); return `${pre}\u0001${links.length - 1}\u0001`; });
     t = t.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-    return t.replace(/\u0001(\d+)\u0001/g, (_, i) => links[i]).replace(/\u0000(\d+)\u0000/g, (_, i) => codeSpan(codes[i]));
+    return t.replace(/\u0001(\d+)\u0001/g, (_, i) => links[i]).replace(/\u0000(\d+)\u0000/g, (_, i) => codeSpan(codes[i], plain));
   }
+  function plain(s) { return inline(s, { plain: true }); }
 
   function codeBlock(text, lang, file) {
     return `<figure class="ui-code-block ui-code-block--wrap" data-ui="code-block"${lang ? ` data-lang="${esc(lang)}"` : ""}${file ? ` data-file="${esc(file)}"` : ""}><pre><code>${esc(text)}</code></pre></figure>`;
@@ -59,12 +81,13 @@
 
   function listHtml(b) {
     const tag = b.t === "ol" ? "ol" : "ul";
-    return `<${tag}>${b.items.map(it => {
-      const v = tag === "ol" && it.num != null ? ` value="${it.num}"` : "";
+    /* 순서 목록은 첫 번호만 start 로 쓴다(GitHub 처럼 이어 센다) */
+    const first0 = tag === "ol" && b.items[0] && b.items[0].num != null && b.items[0].num !== 1 ? ` start="${b.items[0].num}"` : "";
+    return `<${tag}${first0}>${b.items.map(it => {
       const bl = it.blocks || [];
       const first = bl[0] && bl[0].t === "p" ? inline(bl[0].text) : "";
       const rest = bl[0] && bl[0].t === "p" ? bl.slice(1) : bl;
-      return `<li${v}>${first}${rest.map(x => x.t === "table" ? table(x.head, x.rows) : proseOne(x)).join("")}</li>`;
+      return `<li>${first}${rest.map(x => x.t === "table" ? table(x.head, x.rows) : proseOne(x)).join("")}</li>`;
     }).join("")}</${tag}>`;
   }
 
@@ -103,6 +126,14 @@
     const p = (list || []).find(b => b.t === "p");
     return p ? p.text : "";
   }
+  /* 절의 첫 글: 첫 블록이 문단이면 그 문단, 목록이면 첫 항목의 첫 문단 */
+  function leadText(list) {
+    const b = (list || [])[0];
+    if (!b) return "";
+    if (b.t === "p") return b.text;
+    if ((b.t === "ul" || b.t === "ol") && b.items[0]) return firstText(b.items[0].blocks);
+    return firstText(list);
+  }
 
   function pageHead(title, desc, extra) {
     return `<div class="ui-heading-group"><h1 class="ui-heading ui-heading--1">${esc(title)}</h1>${desc ? `<p class="ui-heading__desc">${desc}</p>` : ""}${extra || ""}</div>`;
@@ -123,5 +154,5 @@
     return `<span class="ui-cluster ui-cluster--4 app-comp-links">${names.map(n => `<a class="ui-link" href="${esc(A.frame.componentHref(n))}">${esc(n)}</a>`).join('<span aria-hidden="true">·</span>')}</span>`;
   }
 
-  window.SystemDoc = { inline, blocks, table, codeBlock, doDont, pageHead, section, copyName, compLinks, firstText, DOC_PAGES };
+  window.SystemDoc = { inline, plain, leadText, blocks, table, codeBlock, doDont, pageHead, section, copyName, compLinks, firstText, DOC_PAGES };
 })();

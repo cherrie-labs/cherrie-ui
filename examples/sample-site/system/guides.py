@@ -23,7 +23,7 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from build_dist import manifest  # noqa: E402
-from usage import own_stems  # noqa: E402
+from usage import block, own_stems  # noqa: E402
 
 LIST_ITEM = re.compile(r"^(\s*)([-*]|(\d+)\.)\s+(.*)$")
 
@@ -265,7 +265,24 @@ def sample_link(word):
     return None
 
 
-def patterns(comp_names):
+UI_CLASS = re.compile(r"ui-[a-z0-9]+(?:-[a-z0-9]+)*(?:__[a-z0-9-]+)?(?:--[a-z0-9*-]+)?")
+
+
+def class_component(code, classes):
+    """글 속 코드의 ui- 클래스 → 부품 이름(build.py 검색 색인의 클래스 표). 정의된 클래스가 아니면 블록으로 찾는다."""
+    exact = {c["name"]: c["component"] for c in classes}
+    by_block = {}
+    for c in classes:
+        by_block.setdefault(block(c["name"]), c["component"])
+    out = []
+    for m in UI_CLASS.findall(code):
+        comp = exact.get(m) or by_block.get(block(m.rstrip("*-")))
+        if comp and comp not in out:
+            out.append(comp)
+    return out
+
+
+def patterns(comp_names, classes):
     doc, anchors = sections((ROOT / "patterns.md").read_text(), prefix="pt")
     # 머리의 차례 목록(절 링크만 있는 목록)은 쪽 목차가 대신한다
     doc["intro"] = [b for b in doc["intro"] if not (b["t"] == "ul" and all(
@@ -278,8 +295,11 @@ def patterns(comp_names):
         names = re.findall(r"`([^`]+)`", text) + re.findall(r"\b(Template[A-Z][A-Za-z]+)\b", text)
         comps, templates, samples = [], [], []
         for n in names:
-            if n in comp_names and n not in comps:
-                comps.append(n)
+            if n in comp_names:
+                if n not in comps:
+                    comps.append(n)
+            elif n.startswith("ui-") or " ui-" in n or '"ui-' in n:
+                comps += [c for c in class_component(n, classes) if c not in comps]
             elif n.startswith("Template") and (ROOT / "components" / n / "preview.html").exists() and n not in templates:
                 templates.append(n)
             else:
@@ -346,6 +366,56 @@ def changelog():
 
 # ── 기여 ─────────────────────────────
 
+def item_text(bl, needle):
+    """블록 목록(목록 안까지)에서 needle 이 든 첫 글 덩어리. 목록 항목이면 그 항목의 첫 문단이다."""
+    for b in bl:
+        if b["t"] == "p" and needle in b["text"]:
+            return b["text"]
+        if b["t"] in ("ul", "ol"):
+            for it in b["items"]:
+                hit = item_text(it["blocks"], needle)
+                if hit:
+                    return hit
+        if b["t"] == "table":
+            for r in b["rows"]:
+                if needle in r[0]:
+                    return f"{r[0]}: {r[-1]}"
+    return ""
+
+
+COMMAND = re.compile(r"`((?:python3|node|npm) [^`]+)`")
+
+
+def add_steps(sync):
+    """부품을 더하는 순서. 단계마다 원천 문장을 그대로 옮기고 원천 위치를 단다. 명령은 그 문장의 백틱 속 명령이다."""
+    readme = blocks((ROOT / "README.md").read_text())
+    extend = readme_section("변형하고 확장하는 법", 2)
+    repo_map = readme_section("저장소 지도", 2)
+    files = next(x for x in sync["sections"] if x["title"] == "파일이 놓이는 자리")
+    after = next(x for x in sync["sections"] if x["title"] == "바꾼 뒤 할 일")
+    plan = [
+        (extend, "**새 컴포넌트 만들기:**", "README.md 「변형하고 확장하는 법」", None),
+        (repo_map, "`src/css`·`src/js`", "README.md 「저장소 지도」", None),
+        (files["blocks"], "`src/css/*.css`", "SYNC.md 「파일이 놓이는 자리」", files["id"]),
+        (readme, "컴포넌트마다 `components/<이름>/README.md`", "README.md 「빨리 시작하기」", "k-readme"),
+        (after["blocks"], "`src/`를 바꿨으면", "SYNC.md 「바꾼 뒤 할 일」", after["id"]),
+        (after["blocks"], "JS를 바꿨으면", "SYNC.md 「바꾼 뒤 할 일」", after["id"]),
+        (after["blocks"], "check_contrast.py", "SYNC.md 「바꾼 뒤 할 일」", after["id"]),
+        (after["blocks"], "capture.mjs", "SYNC.md 「바꾼 뒤 할 일」", after["id"]),
+        (after["blocks"], "thumbs.mjs", "SYNC.md 「바꾼 뒤 할 일」", after["id"]),
+    ]
+    lines = []
+    for bl, needle, source, anchor in plan:
+        text = item_text(bl, needle)
+        if not text:
+            raise SystemExit(f"{source}에 「{needle}」 줄이 없다. guides.py 의 add_steps 를 고친다.")
+        lines.append({"text": text, "source": source, "anchor": anchor or ""})
+    # 저장소 지도·파일 자리 두 줄은 한 단계(원본 파일)다. 나머지는 한 줄이 한 단계
+    steps = [[lines[0]], [lines[1], lines[2]]] + [[x] for x in lines[3:]]
+    return [{"lines": st, "commands": [c for x in st for c in COMMAND.findall(x["text"]) if not c.startswith("npm ")]}
+            for st in steps]
+
+
 def contributing(groups):
     sync, anchors = sections((ROOT / "SYNC.md").read_text(), prefix="y")
     # 부품 README 의 ## 절 이름이 몇 개 부품에 나오는가(많은 순)
@@ -361,11 +431,14 @@ def contributing(groups):
         pv = d / "preview.html"
         if pv.exists():
             first_lines.setdefault(d.name, pv.read_text().split("\n", 1)[0])
+    sync = relink(sync, anchors)
     return {
-        "sync": relink(sync, anchors),
+        "sync": sync,
+        "addSteps": add_steps(sync),
         "map": readme_section("저장소 지도", 2),
         "extend": readme_section("변형하고 확장하는 법", 2),
-        "readmeHeads": [{"title": t, "count": n} for t, n in heads.most_common() if n >= 3],
+        # 건수가 같으면 이름 순(set 순서는 실행마다 달라 data.js 가 재현되지 않는다)
+        "readmeHeads": [{"title": t, "count": n} for t, n in sorted(heads.items(), key=lambda kv: (-kv[1], kv[0])) if n >= 3],
         "readmeTotal": total,
         "previewHead": first_lines.get("Button", ""),
         "groups": groups,
@@ -380,10 +453,10 @@ FOUNDATION_RULES = {
     "type": [("글자", 3)],
     "space": [("간격 — 두 단계 리듬", 3), ("정렬 — 선을 잇는다", 3)],
     "radius": [("모양 — 모양 하나에 뜻 하나", 3)],
-    "shadow": [("면과 그림자", 3)],
+    "shadow": [("면과 그림자", 3), ("사진", 2)],
     "motion": [("움직임", 3)],
     "icons": [("아이콘", 2)],
-    "layout": [("배치", 3)],
+    "layout": [("배치", 3), ("덜 그리기 — 업무용 대시보드", 3)],
     "accessibility": [("접근성", 2), ("상태 표시(조작 요소)", 3)],
 }
 
@@ -482,12 +555,39 @@ def css_rule(path, start_marker, end_marker):
     return text[a:b]
 
 
+def contrast_report(doc):
+    """scripts/check_contrast.py 가 재는 것 전부: 프리셋마다 대비 쌍, 상태 짝, 키·위험 색상각, 프리셋이 고정 토큰을 바꾸는지."""
+    import check_contrast as cc
+    from tokens_lib import contrast, hue_gap, presets, resolve, themes, with_preset
+    ths = themes(doc)
+    items = {p["id"]: p for p in doc.get("presets", {}).get("items", [])}
+    sets = []
+    for pid in (None, *presets(doc)):
+        d = with_preset(doc, pid)
+        over = set(items[pid]["values"]) if pid else set()
+        rows = []
+        for fg, bg, need in cc.pairs():
+            row = {"fg": fg, "on": bg, "need": need, **{t: round(contrast(fg, bg, t, d), 2) for t in ths}}
+            if fg in over or bg in over:
+                row["changed"] = True  # 이 프리셋이 바꾸는 토큰이 든 쌍
+            rows.append(row)
+        sets.append({"id": pid or "", "name": items[pid]["name"] if pid else "기본",
+                     "usage": items[pid].get("usage", "") if pid else "", "pairs": rows})
+    states = [{"names": list(names), "values": {t: [resolve(n, t, doc) for n in names] for t in ths},
+               "ok": {t: len(set(resolve(n, t, doc) for n in names)) == len(names) for t in ths}} for names in cc.STATE_SETS]
+    hue = [{"theme": t, "gap": round(hue_gap("key", "danger", t, doc), 1), "min": cc.MIN_HUE_GAP} for t in ths]
+    fixed = [{"preset": p["id"], "name": p["name"], "token": n, "ok": n not in p["values"]}
+             for p in items.values() for n in cc.PRESET_FIXED]
+    return {"presets": sets, "states": states, "hue": hue, "presetFixed": fixed}
+
+
 def foundations(doc, comp_names):
     rules = {k: [{"title": t, "blocks": readme_section(t, lv)} for t, lv in v] for k, v in FOUNDATION_RULES.items()}
     return {
         "rules": rules,
         "newTokens": new_tokens(doc, comp_names),
         "icons": icons(),
+        "contrast": contrast_report(doc),
         "focusCss": css_rule("00-base.css", "/* 포커스", "outline-offset: 2px;\n}"),
         "reducedMotionCss": (ROOT / "src" / "css" / "zz-reduced-motion.css").read_text().strip(),
         "layout": {n: readme_component(n) for n in ("Container", "Grid")},
@@ -501,11 +601,11 @@ def readme_component(name):
     return {"summary": first, "markup": blocks(m.group(1)) if m else []}
 
 
-def build(doc, comps, groups):
+def build(doc, comps, groups, classes):
     names = [c["name"] for c in comps]
     return {
         "using": using(),
-        "patterns": patterns(set(names)),
+        "patterns": patterns(set(names), classes),
         "copy": copy_doc(),
         "changelog": changelog(),
         "contributing": contributing(groups),

@@ -20,17 +20,17 @@ python3 examples/sample-site/system/build.py
 | `foundations-type.html` 글자 | 새 토큰(`section-title`·`stat`)과 견본, 글꼴, 묶음별 글자 스타일, README 「글자」 | Section, Stat, Table, CopyButton |
 | `foundations-space.html` 간격 | `page-gutter` 카드와 쪽 여백 그림(600px 이상·미만), 간격 막대 표, README 「간격」「정렬」 | Card, Table, CopyButton |
 | `foundations-radius.html` 모서리 | 상자 견본, 표, README 「모양」 | Grid, Table, CopyButton |
-| `foundations-shadow.html` 그림자 | `photo-ring` 견본(사진 자리), 두 테마 판, 표, README 「면과 그림자」 | AspectRatio, Card, Table |
+| `foundations-shadow.html` 그림자 | `photo-ring` 견본(사진 자리), 두 테마 판, 표, README 「면과 그림자」「사진」 | AspectRatio, Card, Table |
 | `foundations-motion.html` 움직임 | 길이·곡선·거리·비율·흐림 표마다 재생 단추와 「모두 재생」, README 「움직임」(부품별 열림·닫힘 표) | Button, Table, CopyButton |
 | `foundations-icons.html` 아이콘 | `vendor/phosphor`의 93개 격자. 이름 검색(결과 없음은 copy.md 「검색만 0개」), 굵기·크기 분할 선택, 이름 복사, 쓰는 부품 수(`dist/components.json`). 크기 토큰 표, README 「아이콘」 | TextField, SegmentedControl, Icon, CopyButton, EmptyState |
-| `foundations-layout.html` 레이아웃 | 폭 기준, 크기(막대 옆 실제 단추·입력 칸), 쪽 여백 그림, Container·Grid(README 마크업과 12열 예시), 겹침 순서, README 「배치」 | Table, Example, Grid, Card, CodeBlock |
-| `foundations-accessibility.html` 접근성 | 대비 검사 115쌍(요약 통계, 전체·3:1·미달 거르기, 테마별 견본), 포커스 링(견본 칸으로 포커스 옮기기, `00-base.css` 규칙), 움직임 줄이기(`zz-reduced-motion.css` 전부), README 「접근성」「상태 표시」 | Stat, SegmentedControl, Table, CodeBlock, Button, TextField, Checkbox |
+| `foundations-layout.html` 레이아웃 | 폭 기준, 크기(막대 옆 실제 단추·입력 칸), 쪽 여백 그림, Container·Grid(README 마크업과 12열 예시), 겹침 순서, README 「배치」「덜 그리기 — 업무용 대시보드」 | Table, Example, Grid, Card, CodeBlock |
+| `foundations-accessibility.html` 접근성 | `check_contrast.py`의 검사 넷 전부: 대비 쌍(프리셋별, 요약 통계, 전체·3:1·프리셋이 바꾼 쌍·미달 거르기, 글자·선 색 묶음별 소제목, 두 테마 견본), 상태 짝, 키·위험 색상각, 프리셋 고정 토큰. 포커스 링(견본 칸으로 포커스 옮기기, `00-base.css` 규칙), 움직임 줄이기(`zz-reduced-motion.css` 전부), README 「접근성」「상태 표시」 | Stat, SegmentedControl, Table, CodeBlock, Button, TextField, Checkbox |
 | `components.html` 컴포넌트 | 분류별 썸네일 카드 격자(화면 견본은 뺐다, 1200px에서 세 줄). 썸네일은 위 막대에서 고른 테마의 판, 이름, README 첫 문단, 샘플에서 쓴 곳 수. 이름·설명 거르기, 분류 칩, 「샘플에서 아직 쓰지 않은 것만」, 결과 없음 상태 | TextField, Tag(필터 칩), Section, Grid, Card(compact), AspectRatio, EmptyState |
 | `component.html?name=<이름>` 상세 | 모든 부품이 같은 차례의 표준 절을 쓴다(아래 「컴포넌트 상세의 표준 절」). 원천이 없는 절은 그리지 않는다 | Breadcrumb, Heading, Tag, Example, DoDont, Table, Kbd, CodeBlock, CopyButton, List, Card, AspectRatio, Accordion, EmptyState, Grid, Icon |
 | `patterns.html` 패턴 | `patterns.md` 15절. 위에 절 목록, 절 끝에 그 절 글에 이름이 나온 부품·화면 견본(`Template*` 미리보기)·샘플 화면과 그 패턴을 「」로 부르는 부품 README | List, Section, MetadataList, CodeBlock, Table |
 | `content.html` 문구 | README 「내용 원칙」 + `copy.md` 11절. 「쓴다」「대신」과 「쓰지 않는다」 열이 있는 표(위치 단어, 짧게 쓰는 문구)만 해야 할 것·하지 말 것 짝으로 그린다 | DoDont, Table, Section |
 | `changelog.html` 변경 기록 | `CHANGELOG.md`의 판마다 Timeline 한 줄(소제목별 건수), 판 절 안에 원문 소제목(고칠 것·새로 생긴 것·390px에서 달라지는 것·알려진 한계) | Timeline, Table, Section |
-| `contributing.html` 기여 | `SYNC.md` 전부, README 「저장소 지도」「변형하고 확장하는 법」, 부품 README 의 `##` 절 이름 통계, `preview.html` 첫 줄과 분류 값 | Table, CodeBlock, CopyButton |
+| `contributing.html` 기여 | 부품을 더하는 순서(README.md·SYNC.md 문장을 단계마다 원천과 함께), `SYNC.md` 전부, README 「저장소 지도」「변형하고 확장하는 법」, 부품 README 의 `##` 절 이름 통계, `preview.html` 첫 줄과 분류 값 | Table, CodeBlock, CopyButton |
 
 `build.py`의 `NAV`가 탐색의 파일 이름을 정한다. 파일이 없으면 `exists: false`로 적어 화면이 거른다. 지금은 열여덟 쪽이 모두 있다.
 
