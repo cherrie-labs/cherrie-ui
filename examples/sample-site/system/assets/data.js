@@ -3181,7 +3181,7 @@ window.SystemData = {
    },
    {
     "name": "measure",
-    "value": "640px",
+    "value": "680px",
     "usage": "읽는 글 한 줄의 최대 폭. 읽는 글·한 열 폼·쪽 머리 설명이 이 폭에서 멈춘다. 밀도와 무관하다."
    },
    {
@@ -20584,7 +20584,7 @@ window.SystemData = {
           "blocks": [
            {
             "t": "p",
-            "text": "한글 본문에는 `word-break: keep-all`(`ui-root`가 건다), 제목에는 `text-wrap: balance`. 읽는 글은 `prose-max`(640px)에서 멈춘다. 줄을 맞추는 숫자는 `tabular-nums`."
+            "text": "한글 본문에는 `word-break: keep-all`(`ui-root`가 건다), 제목에는 `text-wrap: balance`. 읽는 글은 `measure`(680px, 옛 이름 `prose-max`)에서 멈춘다. 16px 글자로 한 줄 약 42자, 줄 번호가 붙은 코드 상자에 약 80자가 들어간다. 줄을 맞추는 숫자는 `tabular-nums`."
            }
           ]
          }
@@ -21524,6 +21524,7 @@ window.SystemData = {
      "releaseId": "next",
      "line": "토큰",
      "components": [
+      "Container",
       "Diagram",
       "Blockquote",
       "EmptyState",
@@ -25048,7 +25049,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "`ui-container--prose`: `prose-max`(640px) 본문에 좌우 여백을 더한 폭이다."
+           "text": "`ui-container--prose`: 본문 최대 폭이 `measure`(680px)다. 좌우 여백은 같은 식으로 더한다."
           }
          ]
         },

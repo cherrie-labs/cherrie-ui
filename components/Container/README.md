@@ -3,7 +3,7 @@
 ## 언제 쓰나
 
 - 페이지 본문이 넓은 화면에서 끝없이 늘어나지 않게 할 때 쓴다.
-- 긴 글(설명·약관·글 본문)은 읽는 글 변형으로 한 줄 길이를 640px 안에 둔다.
+- 긴 글(설명·약관·글 본문)은 읽는 글 변형으로 한 줄 길이를 680px(`measure`) 안에 둔다.
 
 ## 마크업
 
@@ -14,7 +14,7 @@
 ```
 
 - 기본: `content-max`(1200px)에서 멈춘다.
-- `ui-container--prose`: `prose-max`(640px) 본문에 좌우 여백을 더한 폭이다.
+- `ui-container--prose`: 본문 최대 폭이 `measure`(680px)다. 좌우 여백은 같은 식으로 더한다.
 - `ui-container--fluid`: 폭 제한이 없고 좌우 여백만 준다.
 - 쪽 여백은 밀도 역할이다. 768px 이상에서 `regular`·`spacious` 32px, `compact` 24px이고, 768px 미만은 세 밀도 모두 16px이다. 이 상자는 쪽 여백을 다시 선언하지 않는다. `TopNav` 안쪽과 `AppShell` 본문도 같은 식을 쓰므로 상표와 쪽 제목이 같은 세로선에서 시작한다.
 - `ui-container--prose`는 본문 최대 폭을 읽는 폭(`measure`)으로, `ui-container--fluid`는 100%로 바꾼다.

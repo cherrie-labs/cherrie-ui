@@ -352,7 +352,7 @@
   --icon-md: 20px;
   --icon-lg: 24px;
   --content-max: 1200px;
-  --measure: 640px;
+  --measure: 680px;
   --prose-max: var(--measure);
   --side-width: 240px;
   --field-short: 120px;
@@ -2323,13 +2323,13 @@ a.ui-card { color: inherit; text-decoration: none; }
    쪽 여백은 밀도 역할(regular·spacious 32, compact 24, 768px 미만 16)이고 이 상자는 다시 선언하지 않는다.
    안의 부품이 --page-gutter 만큼 음수 여백을 써서 화면 끝까지 붙는다 */
 .ui-container { width: 100%; padding-inline: max(var(--page-gutter), calc((100% - var(--content-max)) / 2)); min-width: 0; }
-.ui-container--prose { --content-max: var(--prose-max); }
+.ui-container--prose { --content-max: var(--measure); }
 .ui-container--fluid { --content-max: 100%; }
 /* 앱 틀 본문(ui-app-shell__main) 안의 상자: 본문이 이미 쪽 여백을 갖는다.
    여백을 한 번 더 얹으면 글은 32 에서 시작하는데 끝까지 붙는 목록은 16 까지만 나가 어느 선에도 닿지 않는다.
    그래서 안쪽 상자는 여백을 0 으로 둔다. 읽는 글 상자의 글 폭은 measure 다 */
 .ui-app-shell__main .ui-container { padding-inline: 0; }
-.ui-app-shell__main .ui-container--prose { max-width: var(--prose-max); }
+.ui-app-shell__main .ui-container--prose { max-width: var(--measure); }
 
 /* ── context-menu.css ── */
 /* ContextMenu — 모양은 Menu(ui-menu, ui-menu__item …)를 그대로 쓰고, 위치만 포인터 자리에 둔다. */
