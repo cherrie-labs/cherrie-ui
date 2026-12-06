@@ -38,6 +38,14 @@ window.SystemData = {
    "label": "강조·포커스·선택"
   },
   {
+   "id": "control",
+   "label": "조작 요소"
+  },
+  {
+   "id": "key",
+   "label": "키 컬러"
+  },
+  {
    "id": "status",
    "label": "상태"
   },
@@ -686,7 +694,7 @@ window.SystemData = {
   },
   {
    "name": "control-track",
-   "group": "other",
+   "group": "control",
    "usage": "조작 요소의 빈 바탕: 슬라이더·진행 막대의 비어 있는 트랙, 꺼진 스위치 바탕, 스켈레톤 블록. `bg`·`surface` 위에서 1.5:1 안팎으로 보인다(어두운 테마에서 `surface-sunken`은 바탕과 거의 같아 쓰지 않는다).",
    "themed": true,
    "values": {
@@ -703,7 +711,7 @@ window.SystemData = {
   },
   {
    "name": "control-knob",
-   "group": "other",
+   "group": "control",
    "usage": "스위치·슬라이더 손잡이. 두 테마 모두 흰색이라 켜진 `accent` 바탕과 빈 `control-track` 위에서 손잡이로 읽힌다.",
    "themed": true,
    "values": {
@@ -720,7 +728,7 @@ window.SystemData = {
   },
   {
    "name": "control-border",
-   "group": "other",
+   "group": "control",
    "usage": "누르거나 입력하는 모든 요소의 테두리: 입력 칸·선택 상자·OTP 칸·숫자 입력 칸·보조 단추·칩·토글·「+N」 더보기·분할 선택 틀, 꺼진 체크박스·라디오·스위치·슬라이더 손잡이·파일 올리기 점선. 묶기만 하는 상자는 `border`·`border-subtle`이다. WCAG 1.4.11 에 맞춰 `bg`·`bg-side`·`surface`·`surface-raised`·`surface-sunken` 위 3:1 이상이다. 밝은 테마는 `neutral-400`(64.5%)이 `bg-side` 위 2.99 라 63%로 내렸다(`bg` 3.50, `bg-side` 3.17, `surface-sunken` 3.23). 어두운 테마는 58%로 올렸다(`surface-raised` 3.30, `surface` 3.79, `bg` 4.53).",
    "themed": true,
    "values": {
@@ -768,7 +776,7 @@ window.SystemData = {
   },
   {
    "name": "control-selected",
-   "group": "other",
+   "group": "control",
    "usage": "세그먼트 컨트롤처럼 같은 틀 안에서 고른 칸의 바탕. 어두운 테마에서는 `surface`보다 두 단계 밝게 두어 틀(`surface-sunken`)과 구분된다.",
    "themed": true,
    "values": {
@@ -1296,7 +1304,7 @@ window.SystemData = {
   },
   {
    "name": "key",
-   "group": "other",
+   "group": "key",
    "usage": "브랜드 키 컬러(체리 캔디). 시선이 가야 할 강조 포인트에 쓴다: 진행 막대·선택된 탭 밑줄·지금 있는 곳의 아이콘·개수 배지·차트에서 지금(강조) 계열·새 소식 점. 넓은 면·제목·본문 글자·주 단추에는 쓰지 않는다. `bg`·`surface`·`surface-sunken`·`accent-soft` 위 3:1 이상.",
    "themed": true,
    "values": {
@@ -1344,7 +1352,7 @@ window.SystemData = {
   },
   {
    "name": "key-solid",
-   "group": "other",
+   "group": "key",
    "usage": "키 단추(`ui-btn--key`)의 바탕. 상세 화면에 하나뿐인 결정적 동작(결제하기·가입하기)에만 쓴다. 목록·설정·폼 등 일반 화면의 주 단추는 `accent`(검정)다. 그 위 글자는 `text-on-key`.",
    "themed": true,
    "values": {
@@ -1361,7 +1369,7 @@ window.SystemData = {
   },
   {
    "name": "key-solid-hover",
-   "group": "other",
+   "group": "key",
    "usage": "`key-solid` 바탕에 포인터가 올라갔을 때.",
    "themed": true,
    "values": {
@@ -1378,7 +1386,7 @@ window.SystemData = {
   },
   {
    "name": "key-solid-pressed",
-   "group": "other",
+   "group": "key",
    "usage": "`key-solid` 바탕을 누르고 있는 동안. hover(`brand-600`)보다 한 단계 어둡다. 그 위 글자는 `text-on-key`.",
    "themed": true,
    "values": {
@@ -1431,7 +1439,7 @@ window.SystemData = {
   },
   {
    "name": "key-text",
-   "group": "other",
+   "group": "key",
    "usage": "키 컬러 글자. 할인율·혜택 숫자처럼 한 화면에 한두 군데 있는 짧은 강조에만. `bg`·`surface` 위에서 4.5:1 이상.",
    "themed": true,
    "values": {
@@ -3297,7 +3305,7 @@ window.SystemData = {
  "componentGroups": [
   {
    "id": "Foundations",
-   "label": "기초",
+   "label": "기본 요소",
    "count": 2
   },
   {
@@ -3308,12 +3316,12 @@ window.SystemData = {
   {
    "id": "Navigation",
    "label": "탐색",
-   "count": 7
+   "count": 8
   },
   {
    "id": "Actions",
    "label": "동작",
-   "count": 7
+   "count": 8
   },
   {
    "id": "Forms",
@@ -3338,7 +3346,7 @@ window.SystemData = {
   {
    "id": "Content",
    "label": "내용",
-   "count": 9
+   "count": 11
   },
   {
    "id": "Identity",
@@ -5295,8 +5303,8 @@ window.SystemData = {
    "group": "Navigation",
    "summary": "휴대폰 아래 탭 막대와, 위쪽 막대의 메뉴 단추로 여는 전체 화면 메뉴다.",
    "readme": true,
-   "readmeSource": "휴대폰 아래 탭 막대와, 위쪽 막대의 메뉴 단추로 여는 전체 화면 메뉴다.\n\n## 언제 쓰나\n\n- 주요 화면이 넷~다섯일 때 아래 탭 막대(`ui-mobile-nav`)를 쓴다. 여섯이 넘으면 전체 화면 메뉴로 보낸다.\n- `TopNav`나 상단 막대의 메뉴 단추가 열 패널은 전체 화면 메뉴(`ui-mobile-menu`)다.\n\n## 마크업\n\n```html\n<nav class=\"ui-mobile-nav ui-mobile-nav--fixed\" data-ui=\"mobile-nav\" data-select aria-label=\"하단 메뉴\">\n  <a class=\"ui-mobile-nav__item\" href=\"/\" aria-current=\"page\">\n    <span class=\"ui-mobile-nav__icon\"><i class=\"ui-icon\" data-icon=\"house\"></i></span>\n    <span class=\"ui-mobile-nav__label\">홈</span>\n  </a>\n  …\n</nav>\n\n<dialog class=\"ui-mobile-menu\" id=\"menu\" data-ui=\"mobile-menu\" aria-label=\"메뉴\">\n  <div class=\"ui-mobile-menu__panel\">\n    <div class=\"ui-mobile-menu__head\"><p class=\"ui-mobile-menu__title\">메뉴</p><button data-ui-close aria-label=\"메뉴 닫기\">…</button></div>\n    <nav class=\"ui-mobile-menu__body\">\n      <ul class=\"ui-mobile-menu__list\"><li><a class=\"ui-mobile-menu__link\" href=\"/\">홈</a></li></ul>\n    </nav>\n    <div class=\"ui-mobile-menu__foot\">…</div>\n  </div>\n</dialog>\n```\n\n- 탭 항목의 아이콘은 선 아이콘 한 벌이다. 선택(`aria-current=\"page\"`)이면 같은 아이콘의 색만 `key`(체리)가 되고 글자는 `accent-text` 600이다. 고른 탭만 채운 아이콘으로 바꾸지 않는다 — 채운 아이콘이 더 넓고 무거워 고른 탭만 다른 모양이 된다. 예전 마크업처럼 아이콘을 두 벌 넣으면 두 번째(채운) 아이콘은 그리지 않는다.\n- 막대 아래는 `env(safe-area-inset-bottom)`만큼 비운다. `--fixed`는 화면 아래에 붙인다.\n- 전체 화면 메뉴는 앱 틀(`AppShell`)의 사이드바 서랍과 한 모양이다. 표면은 두 테마 모두 `surface-raised`, 링크 글자는 15px/24px(높이 `control-lg`), 현재 쪽(`aria-current=\"page\"`)은 `accent-soft` 바탕 + `accent-text` 600이다.\n- 본문(`__body`)의 좌우 여백 16px이 시작선 하나다. 묶음 제목과 입력 칸은 이 선에서 시작하고, 눌리는 행(`__list`, 본문 바로 안의 `ui-tree`·`ui-sidebar__list`)은 안쪽 여백 8px만큼 음수 여백으로 밖으로 나가 글자가 같은 16px 선에 선다.\n- 바닥(`__foot`)은 위 선, 16px 여백, 단추가 폭을 나눠 가지는 구성이다. 앱 틀 서랍에 바닥을 둘 때도 `ui-drawer__foot`(480px 이하에서 같은 구성)을 쓴다.\n\n## 좁은 폭\n\n- 이 부품은 휴대폰 폭(390px 기준)용이다. 넓은 화면에서 탭 막대를 숨기는 일은 제품이 한다. 보통 768px 이상에서 `TopNav`나 `AppShell` 사이드로 바꾼다.\n- 탭은 폭을 똑같이 나눈다. 다섯 개면 390px에서 한 탭이 78px이고, 길면 글자가 말줄임(…)이 된다.\n- 탭을 누르는 동안 바탕이 `surface-pressed`가 되고 아이콘이 `scale-medium`(0.97배)로 줄었다 돌아온다. 탭 막대에는 hover 바탕이 없다. 전체 화면 메뉴 링크의 hover는 마우스가 있는 화면(`@media (hover: hover)`)에서만 칠한다.\n- `--fixed` 탭 막대와 `ActionBar`가 한 화면에 있으면 `ActionBar`가 탭 막대 위(56px + 1px 선 + 안전 영역)에 선다.\n\n## 행동\n\n- 탭 막대: `data-select`가 있으면 누른 탭이 선택되고 `ui-mobile-nav:select`(`detail.item`)가 뜬다.\n- 전체 화면 메뉴: 여는 단추 `data-ui-open=\"id\"`, 닫는 단추 `data-ui-close`. 링크를 누르거나 Esc를 누르면 닫힌다. 메뉴는 `<dialog>`이고 `showModal()`로 열려, 뒤 문서는 브라우저가 비활성으로 두고 닫히면 포커스가 단추로 돌아온다. 이름은 `<dialog>`의 `aria-label`이다. `Armatura.mobileNav.open(id)` · `close(id)`.\n\n## 움직임\n\n전체 화면 메뉴는 옆에서 들어온다. 열림 `duration-slow`, 닫힘 `duration-medium`, `blur-small`, `ease-smooth-out`. 탭 아이콘 색 바뀜은 `duration-quick`.\n\n## 소비자가 주는 것\n\n- 탭 항목(아이콘·글자), 메뉴 링크, 하단 동작 단추.\n\n## 해야 할 것\n\n- 탭 글자는 짧게(두~네 글자) 쓴다. 아이콘만 두지 않는다.\n- 본문 아래가 탭 막대에 가리지 않게 `--fixed`를 쓸 때는 본문에 막대 높이만큼 여백을 둔다.\n\n## 하지 말 것\n\n- 탭이 여섯 개를 넘지 않게 한다.\n- 선택 표시를 색만으로 하지 않는다(글자가 600으로 굵어지고 `aria-current`가 같이 간다).\n",
-   "previewHeight": 720,
+   "readmeSource": "휴대폰 아래 탭 막대와, 위쪽 막대의 메뉴 단추로 여는 전체 화면 메뉴다.\n\n## 언제 쓰나\n\n- 주요 화면이 넷~다섯일 때 아래 탭 막대(`ui-mobile-nav`)를 쓴다. 여섯이 넘으면 전체 화면 메뉴로 보낸다.\n- `TopNav`나 상단 막대의 메뉴 단추가 열 패널은 전체 화면 메뉴(`ui-mobile-menu`)다.\n\n## 마크업\n\n```html\n<nav class=\"ui-mobile-nav ui-mobile-nav--fixed\" data-ui=\"mobile-nav\" data-select aria-label=\"하단 메뉴\">\n  <a class=\"ui-mobile-nav__item\" href=\"/\" aria-current=\"page\">\n    <span class=\"ui-mobile-nav__icon\"><i class=\"ui-icon\" data-icon=\"house\"></i></span>\n    <span class=\"ui-mobile-nav__label\">홈</span>\n  </a>\n  …\n</nav>\n\n<dialog class=\"ui-mobile-menu\" id=\"menu\" data-ui=\"mobile-menu\" aria-label=\"메뉴\">\n  <div class=\"ui-mobile-menu__panel\">\n    <div class=\"ui-mobile-menu__head\"><p class=\"ui-mobile-menu__title\">메뉴</p><button data-ui-close aria-label=\"메뉴 닫기\">…</button></div>\n    <nav class=\"ui-mobile-menu__body\">\n      <ul class=\"ui-mobile-menu__list\"><li><a class=\"ui-mobile-menu__link\" href=\"/\">홈</a></li></ul>\n    </nav>\n    <div class=\"ui-mobile-menu__foot\">…</div>\n  </div>\n</dialog>\n```\n\n- 탭 항목의 아이콘은 선 아이콘 한 벌이다. 선택(`aria-current=\"page\"`)이면 같은 아이콘의 색만 `key`(체리)가 되고 글자는 `accent-text` 600이다. 고른 탭만 채운 아이콘으로 바꾸지 않는다 — 채운 아이콘이 더 넓고 무거워 고른 탭만 다른 모양이 된다. 예전 마크업처럼 아이콘을 두 벌 넣으면 두 번째(채운) 아이콘은 그리지 않는다.\n- 막대 아래는 `env(safe-area-inset-bottom)`만큼 비운다. `--fixed`는 화면 아래에 붙인다.\n- 전체 화면 메뉴는 앱 틀(`AppShell`)의 사이드바 서랍과 한 모양이다. 표면은 두 테마 모두 `surface-raised`, 링크 글자는 15px/24px(높이 `control-lg`), 현재 쪽(`aria-current=\"page\"`)은 `accent-soft` 바탕 + `accent-text` 600이다.\n- 쪽이 많아 묶음과 접히는 하위 목록이 필요하면 본문 안에 `nav.ui-sidebar`(`data-ui=\"sidebar\"`)를 그대로 둔다. 바탕·선·240px 폭이 빠지고, 항목은 15/24 글자에 높이 `control-lg`, 하위 링크는 `control-md`(손가락 화면 44px)가 된다. 앱 틀 서랍 안 사이드바와 같은 모양이다.\n- 본문(`__body`)의 좌우 여백 16px이 시작선 하나다. 묶음 제목과 입력 칸은 이 선에서 시작하고, 눌리는 행(`__list`, 본문 바로 안의 `ui-tree`·`ui-sidebar__list`)은 안쪽 여백 8px만큼 음수 여백으로 밖으로 나가 글자가 같은 16px 선에 선다.\n- 바닥(`__foot`)은 위 선, 16px 여백, 단추가 폭을 나눠 가지는 구성이다. 앱 틀 서랍에 바닥을 둘 때도 `ui-drawer__foot`(480px 이하에서 같은 구성)을 쓴다.\n\n## 좁은 폭\n\n- 이 부품은 휴대폰 폭(390px 기준)용이다. 넓은 화면에서 탭 막대를 숨기는 일은 제품이 한다. 보통 768px 이상에서 `TopNav`나 `AppShell` 사이드로 바꾼다.\n- 탭은 폭을 똑같이 나눈다. 다섯 개면 390px에서 한 탭이 78px이고, 길면 글자가 말줄임(…)이 된다.\n- 탭을 누르는 동안 바탕이 `surface-pressed`가 되고 아이콘이 `scale-medium`(0.97배)로 줄었다 돌아온다. 탭 막대에는 hover 바탕이 없다. 전체 화면 메뉴 링크의 hover는 마우스가 있는 화면(`@media (hover: hover)`)에서만 칠한다.\n- `--fixed` 탭 막대와 `ActionBar`가 한 화면에 있으면 `ActionBar`가 탭 막대 위(56px + 1px 선 + 안전 영역)에 선다.\n\n## 행동\n\n- 탭 막대: `data-select`가 있으면 누른 탭이 선택되고 `ui-mobile-nav:select`(`detail.item`)가 뜬다.\n- 전체 화면 메뉴: 여는 단추 `data-ui-open=\"id\"`, 닫는 단추 `data-ui-close`. 링크를 누르거나 Esc를 누르면 닫힌다. 메뉴는 `<dialog>`이고 `showModal()`로 열려, 뒤 문서는 브라우저가 비활성으로 두고 닫히면 포커스가 단추로 돌아온다. 이름은 `<dialog>`의 `aria-label`이다. `Armatura.mobileNav.open(id)` · `close(id)`.\n\n## 움직임\n\n전체 화면 메뉴는 옆에서 들어온다. 열림 `duration-slow`, 닫힘 `duration-medium`, `blur-small`, `ease-smooth-out`. 탭 아이콘 색 바뀜은 `duration-quick`.\n\n## 소비자가 주는 것\n\n- 탭 항목(아이콘·글자), 메뉴 링크, 하단 동작 단추.\n\n## 해야 할 것\n\n- 탭 글자는 짧게(두~네 글자) 쓴다. 아이콘만 두지 않는다.\n- 본문 아래가 탭 막대에 가리지 않게 `--fixed`를 쓸 때는 본문에 막대 높이만큼 여백을 둔다.\n\n## 하지 말 것\n\n- 탭이 여섯 개를 넘지 않게 한다.\n- 선택 표시를 색만으로 하지 않는다(글자가 600으로 굵어지고 `aria-current`가 같이 간다).\n",
+   "previewHeight": 1300,
    "thumb": true,
    "usedIn": [
     {
@@ -5617,6 +5625,16 @@ window.SystemData = {
      ]
     }
    ]
+  },
+  {
+   "name": "TableOfContents",
+   "group": "Navigation",
+   "summary": "쪽 안의 절로 건너가는 목차다. 넓은 폭에서는 본문 옆에 붙어 따라오며 지금 읽는 절을 표시하고, 좁은 폭에서는 본문 위의 접힌 단추 한 줄이 된다.",
+   "readme": true,
+   "readmeSource": "쪽 안의 절로 건너가는 목차다. 넓은 폭에서는 본문 옆에 붙어 따라오며 지금 읽는 절을 표시하고, 좁은 폭에서는 본문 위의 접힌 단추 한 줄이 된다.\n\n## 언제 쓰나\n\n- 한 쪽이 화면 서너 개보다 길고 `h2` 절이 셋 이상일 때 쓴다. 문서·설정 안내·긴 상세 쪽이 여기에 든다.\n- 쪽 사이를 오가는 탐색은 `SidebarNav`다. 이 목차는 한 쪽 안에서만 움직인다.\n- 절마다 건수를 보이며 그 절로 가는 타일 줄은 `SectionSummary`다. 목차는 글자 목록이다.\n- 같은 자리의 내용을 바꾸는 일은 `Tabs`다. 목차는 스크롤 자리만 옮긴다.\n\n## 마크업\n\n```html\n<nav class=\"ui-toc ui-toc--sticky\" data-ui=\"toc\" data-fold=\"1200\" aria-label=\"이 쪽 목차\">\n  <p class=\"ui-toc__title\">이 쪽 목차</p>\n  <ol class=\"ui-toc__list\">\n    <li><a class=\"ui-toc__link\" href=\"#s-color\">색</a>\n      <ol class=\"ui-toc__list\">\n        <li><a class=\"ui-toc__link\" href=\"#s-color-text\">글자</a></li>\n      </ol>\n    </li>\n    <li><a class=\"ui-toc__link\" href=\"#s-type\">글자</a></li>\n  </ol>\n</nav>\n```\n\n```js\n// 본문 제목(h2[id]·h3[id])으로 목록을 만든다. 만든 항목 수를 돌려준다\nArmatura.toc.fromHeadings(toc, document.getElementById(\"view\"));\n```\n\n- 목록은 왼쪽 1px `border-subtle` 선 위에 선다. 링크는 `body-sm`(14/20) `text-2`이고, 하위 절은 24px 들여 쓴다. 두 단계(`h2`·`h3`)까지만 쓴다.\n- 지금 읽는 절의 링크는 `aria-current=\"location\"`이다. 글자가 `text` 600으로 오르고 왼쪽 선 위에 2px `key` 막대가 선다.\n- `ui-toc--sticky`는 머리 막대(`--bar`) 아래 24px에 붙어 따라온다. 목록이 화면보다 길면 목차 안에서 스크롤하고, 지금 링크가 보이도록 목차만 움직인다. 붙는 높이는 `--_top`으로 바꾼다.\n- 제목(`ui-toc__title`)은 `overline` `text-3`이다. 제목이 없으면 `nav`의 `aria-label`이 이름이다.\n- 제목에 `data-toc-label`을 달면 `fromHeadings`가 그 글자를 목차 이름으로 쓴다. 긴 제목을 목차에서만 줄일 때 쓴다.\n\n## 좁은 폭\n\n- `data-fold=\"1200\"`이면 화면 폭이 1200px보다 좁을 때 접힌다(`data-folded`). `ui-toc--fold`는 폭과 상관없이 늘 접힌다.\n- 접힌 목차는 테두리 상자 안의 단추 한 줄이다. 단추에는 목차 이름, 「·」 뒤에 지금 읽는 절 이름(말줄임), 갈매기가 놓인다. 누르면 목록이 단추 아래로 펼쳐지고 갈매기가 180도 돈다.\n- 펼친 목록에서 링크를 누르면 목록이 닫힌다. Esc도 닫고 포커스를 단추로 돌려준다.\n- 접힌 목록의 지금 링크는 선 막대 대신 `accent-soft` 바탕 + `accent-text`다.\n- 손가락 화면(`pointer: coarse`)에서 접힌 목록의 링크와 단추는 한 줄 44px다.\n\n## 행동\n\n- `data-ui=\"toc\"`가 링크의 `#id`가 가리키는 요소를 찾아, 스크롤할 때마다 기준선을 지난 마지막 절을 지금 절로 고른다. 기준선은 `data-offset`(px), 없으면 문서의 `scroll-padding-top` + 8px다. `TopNav`가 있는 문서는 `scroll-padding-top`이 `--bar`라 따로 줄 것이 없다.\n- 쪽 끝까지 내려오면 화면 안에 들어온 마지막 절을 고른다. 마지막 절이 짧아도 목차의 마지막 항목이 켜진다.\n- 창이 아니라 상자 안에서 스크롤하면 `data-scroll-target=\"상자 id\"`를 단다.\n- 지금 절이 바뀌면 `ui-toc:change`(`detail.id`, `detail.link`)가 오른다.\n- 명령형: `Armatura.toc.build(el, [{ id, label, level }])` · `.fromHeadings(el, root, selector)` · `.refresh(el)`(본문이 바뀐 뒤 다시 찾기) · `.open(el)` · `.close(el)`.\n- 키보드: Tab으로 링크를 옮기고 Enter로 그 절로 간다. 접힌 목차는 단추를 Enter·Space로 펼친다.\n\n## 움직임\n\n- 링크 글자색 전환은 `duration-quick`, `ease-smooth-out`이다. 접힌 단추의 갈매기는 `duration-fast`로 돈다. 목록 높이와 지금 막대 자리는 움직이지 않는다.\n\n## 소비자가 주는 것\n\n- 절 제목의 `id`와 목차에 보일 이름. 또는 `fromHeadings`로 만들 제목들.\n- 쪽 배치 안의 자리. 넓은 폭에서 본문 오른쪽 칸, 좁은 폭에서 본문 위에 두는 일은 제품의 배치가 한다.\n\n## 해야 할 것\n\n- 목차 이름은 절 제목 그대로 쓴다. 다른 말로 바꾸면 눌러서 간 자리에서 같은 글자를 찾지 못한다.\n- 절이 둘 이하인 쪽에는 목차를 두지 않는다. `fromHeadings`가 돌려준 수가 2 이하이면 목차를 숨긴다.\n\n## 하지 말 것\n\n- 세 단계 넘게 겹치지 않는다. `h4`는 목차에 넣지 않는다.\n- 쪽 사이 링크를 섞지 않는다. 목차의 링크는 모두 같은 쪽의 `#id`다.\n- 지금 절 표시를 클래스로 따로 만들지 않는다. `aria-current`가 모양과 읽기를 함께 맡는다.\n",
+   "previewHeight": 620,
+   "thumb": true,
+   "usedIn": []
   },
   {
    "name": "TopNav",
@@ -5995,6 +6013,16 @@ window.SystemData = {
      ]
     }
    ]
+  },
+  {
+   "name": "CopyButton",
+   "group": "Actions",
+   "summary": "이름·값 옆에 붙는 작은 복사 단추다. 누르면 글자를 클립보드에 넣고, 아이콘이 체크로 바뀌며 단추 위에 「복사했습니다」가 잠깐 뜬다.",
+   "readme": true,
+   "readmeSource": "이름·값 옆에 붙는 작은 복사 단추다. 누르면 글자를 클립보드에 넣고, 아이콘이 체크로 바뀌며 단추 위에 「복사했습니다」가 잠깐 뜬다.\n\n## 언제 쓰나\n\n- 토큰 이름, 클래스 이름, 명령 한 줄처럼 그대로 가져다 붙일 짧은 글자 옆에 쓴다.\n- 여러 줄 코드는 `CodeBlock`의 머리줄 복사 단추를 쓴다. 이 단추는 한 줄 글자용이다.\n- 링크 주소를 나누는 「링크 복사」처럼 화면의 주 동작이면 글자가 있는 `Button`을 쓴다.\n\n## 마크업\n\n```html\n<span class=\"ui-copy-text\">\n  <code class=\"ui-code\">--border-subtle</code>\n  <button type=\"button\" class=\"ui-btn ui-btn--ghost ui-btn--icon ui-btn--xs ui-copy\"\n          data-ui=\"copy\" data-copy=\"--border-subtle\" aria-label=\"--border-subtle 복사\"></button>\n</span>\n```\n\n- 단추 모양은 `Button`이다. 이름 옆에서는 `ui-btn--xs`(24px, 아이콘 14px), 머리줄·도구 막대에서는 `ui-btn--sm`(32px)을 쓴다. 손가락 화면에서 누름 범위는 `Button` 규칙대로 44px로 넓어진다.\n- 아이콘(`copy`·`check`)은 스크립트가 넣는다. 단추 안을 비워 둔다.\n- `ui-copy-text`는 이름과 단추를 한 덩어리로 묶는다. 줄이 바뀌어도 단추만 다음 줄로 떨어지지 않는다. 이름과 단추 사이는 2px다.\n- 복사할 글자는 `data-copy`다. 없으면 `data-copy-target=\"id\"`가 가리키는 요소의 글자, 그것도 없으면 단추 바로 앞 형제의 글자다.\n- 단추 이름(`aria-label`)이 없으면 스크립트가 「<글자> 복사」로 단다(40자 넘으면 「복사」).\n- 말풍선 글자는 바꾸지 않는다. 성공은 `copy.md` 「성공 토스트」의 「복사했습니다」, 실패는 「오류 문장」 복사 줄의 「선택했습니다」다.\n\n## 행동\n\n- 누르면 `navigator.clipboard`로 글자를 넣는다. 성공하면 1.5초 동안 `data-copied`가 붙어 아이콘이 `success-text` 체크로 바뀌고, 단추 위에 말풍선이 뜬다. 화면 낭독기에는 「복사했습니다.」가 읽힌다.\n- 권한이 막히거나 1초 안에 답이 없으면 대상 글자를 선택해 두고, 말풍선 「선택했습니다」와 낭독 「복사하지 못했습니다. 선택된 글자를 직접 복사해 주세요.」를 3초 보인다(`copy.md` 「오류 문장」의 복사 줄). `CodeBlock` 복사 실패와 같은 문구다.\n- 말풍선은 최상위 층(`popover`)에 떠서 표 상자·스크롤 영역에 잘리지 않는다. 단추 위에 붙고, 위에 자리가 없으면 아래로 뒤집힌다.\n- 끝나면 `ui-copy:done`(`detail.text`, `detail.ok`)이 오른다.\n- 명령형: `Armatura.copy.write(글자)`(Promise) · `Armatura.copy.text(단추)`(복사할 글자).\n- 키보드: Tab으로 단추에 가서 Enter·Space로 복사한다.\n\n## 움직임\n\n- 아이콘 교체: `duration-quick`, `scale-large`에서 1로, 투명도, `ease-smooth-out`. `CodeBlock` 복사 단추와 같다.\n- 말풍선: 열림 `duration-quick`, `scale-small`에서 1로. 닫힘도 같은 길이다. 움직임 줄이기에서는 바로 나타나고 사라진다.\n\n## 소비자가 주는 것\n\n- 복사할 글자와 단추 이름.\n- 클립보드를 쓸 수 있는 환경. `file://`나 권한이 없는 iframe에서는 실패 쪽(글자 선택)으로 간다.\n\n## 해야 할 것\n\n- 복사되는 글자와 보이는 글자를 같게 둔다. 보이는 이름이 `border-subtle`이면 `--border-subtle`처럼 쓰는 꼴(변수 이름)을 복사해도 되지만, 그 규칙을 쪽 안에서 하나로 맞춘다.\n- 이름 하나에 단추 하나다. 표에서는 이름 칸에만 둔다.\n\n## 하지 말 것\n\n- 복사 뒤에 토스트를 띄우지 않는다. 단추 옆 말풍선이 알린다(`copy.md`의 「복사」).\n- 글자 없는 단추를 이름(`aria-label`) 없이 두지 않는다.\n- 긴 문단을 이 단추로 복사하게 하지 않는다. 여러 줄은 `CodeBlock`이다.\n",
+   "previewHeight": 420,
+   "thumb": true,
+   "usedIn": []
   },
   {
    "name": "SegmentedControl",
@@ -9484,6 +9512,26 @@ window.SystemData = {
    ]
   },
   {
+   "name": "DoDont",
+   "group": "Content",
+   "summary": "해야 할 것과 하지 말 것을 나란히 놓는 두 칸이다. 칸 위의 성공·위험 띠와 판정 이름표가 어느 쪽인지 알리고, 그 아래에 예시와 설명이 온다.",
+   "readme": true,
+   "readmeSource": "해야 할 것과 하지 말 것을 나란히 놓는 두 칸이다. 칸 위의 성공·위험 띠와 판정 이름표가 어느 쪽인지 알리고, 그 아래에 예시와 설명이 온다.\n\n## 언제 쓰나\n\n- 문서에서 같은 상황의 좋은 예와 나쁜 예를 견줘 보일 때 쓴다. 부품 사용 규칙, 문구 규칙, 배치 규칙이 여기에 든다.\n- 화면의 상태를 알리는 일은 `Alert`·`Banner`다. 이 부품은 규칙을 설명하는 문서용이다.\n- 견줄 예시 없이 규칙만 늘어놓을 때도 쓸 수 있다. 예시 자리를 빼고 이름표와 목록만 둔다.\n\n## 마크업\n\n```html\n<div class=\"ui-do-dont\">\n  <figure class=\"ui-do-dont__item ui-do-dont__item--do\">\n    <div class=\"ui-do-dont__example\">…예시 마크업…</div>\n    <figcaption class=\"ui-do-dont__body\">\n      <p class=\"ui-do-dont__verdict\"><i class=\"ui-icon\" data-icon=\"check-circle\" data-weight=\"fill\"></i>해야 할 것</p>\n      <p class=\"ui-do-dont__text\">확인 단추는 동작 이름을 반복한다.</p>\n    </figcaption>\n  </figure>\n  <figure class=\"ui-do-dont__item ui-do-dont__item--dont\">\n    <div class=\"ui-do-dont__example\">…예시 마크업…</div>\n    <figcaption class=\"ui-do-dont__body\">\n      <p class=\"ui-do-dont__verdict\"><i class=\"ui-icon\" data-icon=\"x-circle\" data-weight=\"fill\"></i>하지 말 것</p>\n      <p class=\"ui-do-dont__text\">「확인」「예」처럼 무슨 일인지 알 수 없는 글자를 쓰지 않는다.</p>\n    </figcaption>\n  </figure>\n</div>\n```\n\n- 칸 위 4px 띠는 해야 할 것이 `success`, 하지 말 것이 `danger`다. 판정 이름표는 같은 계열의 글자색(`success-text`·`danger-text`)에 채운 아이콘(`check-circle`·`x-circle`)과 글자를 함께 둔다. 색만으로 구별하지 않는다.\n- 예시 자리(`__example`)는 `bg-subtle` 바탕에 가운데 정렬, 최소 높이 128px, 안쪽 여백 24px다. 예시가 넓으면 칸 안에서 가로로 민다. 예시가 없으면 이 자리를 빼고, 띠 바로 아래에 이름표가 온다.\n- 설명은 한 문장이면 `__text`(`body-sm`, `text-2`), 여러 개면 `__list`(점 목록)다.\n- 칸은 `surface` 면에 1px `border`, `radius-lg` 모서리다. 두 칸 사이는 16px이다.\n- 목록으로 쓸 때는 바깥을 `ul.ui-do-dont`, 칸을 `li.ui-do-dont__item`으로 둬도 된다.\n\n## 좁은 폭\n\n- 칸은 최소 256px이다. 부모 폭이 두 칸에 모자라면 한 줄에 하나씩 쌓이고, 해야 할 것이 위에 온다. 390px 화면에서는 늘 쌓인다.\n- 예시가 칸보다 넓으면 예시 자리 안에서 가로로 민다. 칸이 화면 밖으로 넘치지 않는다.\n\n## 행동\n\n없다. 스크립트가 필요 없다.\n\n## 움직임\n\n없다.\n\n## 소비자가 주는 것\n\n- 판정 이름표 글자. 문서 사이트는 README 절 이름과 같은 「해야 할 것」·「하지 말 것」을 쓴다.\n- 예시 마크업과 설명 글. 예시는 실제 부품으로 짓는다. 그림 파일로 대신하지 않는다.\n\n## 해야 할 것\n\n- 두 칸은 같은 상황을 다룬다. 해야 할 것 칸과 하지 말 것 칸의 예시는 한 곳만 다르게 만든다.\n- 해야 할 것을 먼저(왼쪽·위) 둔다.\n- 설명은 규칙 한 문장으로 쓴다. 왜 그런지는 한 절로 덧붙인다.\n\n## 하지 말 것\n\n- 띠 색만 바꾸고 이름표를 빼지 않는다. 색을 구별하지 못하는 사람에게는 두 칸이 같아 보인다.\n- 한 묶음에 칸을 셋 넘게 두지 않는다. 비교가 흐려진다.\n- 나쁜 예시를 실제 화면처럼 눌리게 두지 않는다. 예시 안 단추는 시연용이다.\n",
+   "previewHeight": 640,
+   "thumb": true,
+   "usedIn": []
+  },
+  {
+   "name": "Example",
+   "group": "Content",
+   "summary": "부품 예시를 보이는 틀이다. 위 막대에서 테마(밝음·어두움)와 폭(넓게·390)을 바꾸고, 예시의 코드를 펼치거나 복사한다.",
+   "readme": true,
+   "readmeSource": "부품 예시를 보이는 틀이다. 위 막대에서 테마(밝음·어두움)와 폭(넓게·390)을 바꾸고, 예시의 코드를 펼치거나 복사한다.\n\n## 언제 쓰나\n\n- 문서에서 부품의 한 쓰임을 실제 마크업으로 보이고, 같은 예시를 어둡게·좁게 바꿔 볼 때 쓴다.\n- 코드만 보일 때는 `CodeBlock`이다. 예시 없이 규칙을 견줄 때는 `DoDont`다.\n- 화면 하나 전체를 보일 때는 `data-src`로 그 화면의 미리보기 문서를 iframe으로 넣는다.\n\n## 마크업\n\n```html\n<figure class=\"ui-example\" data-ui=\"example\">\n  <figcaption class=\"ui-example__bar\"><p class=\"ui-example__title\">확인 대화상자의 단추</p></figcaption>\n  <div class=\"ui-example__stage\">\n    <div class=\"ui-example__canvas\">\n      <div class=\"ui-cluster ui-cluster--8\">\n        <button type=\"button\" class=\"ui-btn ui-btn--secondary\">취소</button>\n        <button type=\"button\" class=\"ui-btn ui-btn--danger\">계정 삭제</button>\n      </div>\n    </div>\n  </div>\n</figure>\n\n<!-- 다른 문서를 iframe 으로: 테마는 주소의 ?theme= 로 넘긴다 -->\n<figure class=\"ui-example\" data-ui=\"example\" data-src=\"components/Button/preview.html\" data-code=\"off\">\n  <figcaption class=\"ui-example__bar\"><p class=\"ui-example__title\">Button 미리보기</p></figcaption>\n</figure>\n```\n\n- 막대 오른쪽의 조작은 스크립트가 만든다. 테마 분할 선택(밝음·어두움), 폭 분할 선택(넓게·390), 「코드」 펼치기 단추, 코드 복사 단추(`CopyButton`) 순서다. 모두 `sm`(32px)이다. 코드를 펼치면 막대의 복사 단추는 숨고 `CodeBlock` 머리줄의 「복사」 단추 하나만 남는다.\n- 무대(`__stage`)는 쪽 테마의 `bg-subtle` 바탕이다. 그 안 캔버스(`__canvas`)에 고른 테마의 `data-theme`이 걸려 `bg` 바탕과 그 테마의 토큰으로 칠해진다. 테마별 부품 규칙(어두운 테마의 중립 `Badge` 바탕, `Mermaid` 색)도 가장 가까운 `data-theme`을 따르므로, 어두운 쪽 안의 밝은 캔버스는 밝은 규칙으로 그려진다. 쪽에 `data-preset`이 걸려 있으면 캔버스에도 그 프리셋이 다시 걸린다. 무대와 캔버스가 갈려 어두운 예시도 쪽 안에서 경계가 보인다.\n- 폭 390을 고르면 루트에 `data-width=\"390\"`이 붙고 캔버스가 390px(무대가 더 좁으면 무대 폭)이 된다.\n- 코드는 `template.ui-example__source`의 글자다. 없으면 캔버스 안 마크업이고, 스크립트가 바꾼 아이콘은 `<i class=\"ui-icon\" data-icon>` 꼴로 되돌려 보인다. 펼친 코드는 `CodeBlock`(`--wrap`, 긴 줄은 상자 폭에서 줄바꿈)이라 머리줄에 언어와 복사 단추가 있다. 언어는 `data-lang`(기본 `html`), 파일 이름은 `data-file`이다.\n- 상자는 `surface` 면, 1px `border`, `radius-lg` 모서리다. 막대·무대·코드는 1px 선으로 나뉜다.\n\n## 좁은 폭\n\n- 상자 폭이 480px보다 좁으면 제목이 한 줄을 차지하고, 조작 묶음은 그 아래 줄에서 왼쪽부터 놓인다.\n- 캔버스 안 예시는 상자 폭을 따른다. 넓은 예시는 무대 안에서 가로로 민다.\n- 인라인 예시의 폭 390은 상자 폭만 줄인다. 화면 폭(`@media`)에 걸린 규칙은 바뀌지 않는다. 컨테이너 쿼리로 짠 부품(표 쌓기, 위 막대 접기 등)은 바뀐다. 휴대폰 모양 전체를 보이려면 `data-src` iframe을 쓴다. iframe은 폭이 실제로 390px이 되어 `@media` 규칙까지 바뀐다.\n\n## 행동\n\n- 테마·폭을 바꾸면 `ui-example:change`(`detail.theme`, `detail.width`)가 오른다. 처음 테마는 `data-theme-value`, 없으면 쪽의 테마다. `data-theme-value`가 없는 예시는 쪽 테마(`html`의 `data-theme`, 없으면 운영체제 설정)가 바뀌면 따라 바뀐다. 사용자가 막대에서 테마를 고르거나 `set({ theme })`을 부르면 그 뒤로는 고른 값에 머문다. `data-src` 예시도 같고, 테마가 바뀌면 iframe을 새 주소로 다시 연다. 처음 폭은 `data-width-value`, 없으면 넓게다.\n- 「코드」 단추는 `aria-expanded`·`aria-controls`로 코드 칸을 펼치고 접는다. 펼치면 글자가 「코드 접기」로 바뀐다.\n- 막대 복사 단추가 실패하면(`CopyButton` 실패 쪽) 코드 칸을 펼치고 그 글자를 선택해 둔다. 말풍선·낭독 문구는 `CopyButton`과 같다.\n- `data-src`: 캔버스에 iframe을 넣고 주소 끝에 `?theme=light|dark`를 붙인다. 테마를 바꾸면 iframe을 새 주소로 다시 연다. iframe 안 문서가 `components/standalone.js`로 내용 높이를 `postMessage`(`armatura:preview-height`)로 알려 오면 그 높이에 맞춘다. 처음 높이는 320px이다.\n- 끄기: `data-themes=\"off\"`(테마 선택 없음) · `data-widths=\"off\"`(폭 선택 없음) · `data-code=\"off\"`(코드 단추·복사 없음).\n- 명령형: `Armatura.example.set(el, { theme, width })` · `.state(el)` · `.source(el)` · `.code(el, open)`.\n- 키보드: 분할 선택은 방향키, 단추는 Enter·Space다.\n\n## 움직임\n\n- 분할 선택의 알약 이동은 `SegmentedControl`과 같다. 코드 단추의 갈매기는 `duration-fast`로 180도 돈다. 코드 칸 높이와 캔버스 폭은 움직이지 않는다.\n\n## 소비자가 주는 것\n\n- 예시 마크업과 제목. 코드로 보일 글자가 캔버스 마크업과 다르면 `template.ui-example__source`.\n- `data-src` 예시의 문서. 그 문서는 `components/standalone.js`를 불러야 테마와 높이가 맞는다.\n\n## 해야 할 것\n\n- 예시 하나에 쓰임 하나를 보인다. 제목은 그 쓰임을 부른다(「확인 대화상자의 단추」).\n- 예시는 실제 부품 마크업으로 짓는다. 코드 칸의 글자를 그대로 붙여 넣으면 같은 모양이 나와야 한다.\n\n## 하지 말 것\n\n- 예시 안에 쪽 전용 CSS를 넣지 않는다. 복사한 코드가 다르게 보인다.\n- 한 상자에 여러 예시를 늘어놓지 않는다. 비교가 필요하면 상자를 나누거나 `DoDont`를 쓴다.\n- 인라인 예시의 폭 390을 휴대폰 화면 확인으로 대신하지 않는다. 화면 폭 규칙은 `data-src` iframe에서 본다.\n",
+   "previewHeight": 1500,
+   "thumb": true,
+   "usedIn": []
+  },
+  {
    "name": "Heading",
    "group": "Content",
    "summary": "화면과 절의 제목. 모양 단계(`display`·1·2·3)와 제목 옆 배지·동작 줄, 위 설명(eyebrow)이 있다.",
@@ -10197,5 +10245,5093 @@ window.SystemData = {
     }
    ]
   }
- ]
+ ],
+ "nav": {
+  "groups": [
+   {
+    "id": "start",
+    "label": "시작하기",
+    "items": [
+     {
+      "key": "index",
+      "href": "index.html",
+      "label": "개요",
+      "exists": true
+     },
+     {
+      "key": "getting-started",
+      "href": "getting-started.html",
+      "label": "시작하기",
+      "exists": false
+     },
+     {
+      "key": "principles",
+      "href": "principles.html",
+      "label": "원칙",
+      "exists": true
+     }
+    ],
+    "components": false
+   },
+   {
+    "id": "foundations",
+    "label": "기초",
+    "items": [
+     {
+      "key": "tokens",
+      "href": "tokens.html",
+      "label": "토큰",
+      "exists": true
+     },
+     {
+      "key": "foundations-color",
+      "href": "foundations-color.html",
+      "label": "색",
+      "exists": false
+     },
+     {
+      "key": "foundations-type",
+      "href": "foundations-type.html",
+      "label": "글자",
+      "exists": false
+     },
+     {
+      "key": "foundations-space",
+      "href": "foundations-space.html",
+      "label": "간격",
+      "exists": false
+     },
+     {
+      "key": "foundations-radius",
+      "href": "foundations-radius.html",
+      "label": "모서리",
+      "exists": false
+     },
+     {
+      "key": "foundations-shadow",
+      "href": "foundations-shadow.html",
+      "label": "그림자",
+      "exists": false
+     },
+     {
+      "key": "foundations-motion",
+      "href": "foundations-motion.html",
+      "label": "움직임",
+      "exists": false
+     },
+     {
+      "key": "foundations-icons",
+      "href": "foundations-icons.html",
+      "label": "아이콘",
+      "exists": false
+     },
+     {
+      "key": "foundations-layout",
+      "href": "foundations-layout.html",
+      "label": "레이아웃",
+      "exists": false
+     },
+     {
+      "key": "foundations-accessibility",
+      "href": "foundations-accessibility.html",
+      "label": "접근성",
+      "exists": false
+     }
+    ],
+    "components": false
+   },
+   {
+    "id": "components",
+    "label": "컴포넌트",
+    "items": [
+     {
+      "key": "components",
+      "href": "components.html",
+      "label": "전체 목록",
+      "exists": true
+     }
+    ],
+    "components": true
+   },
+   {
+    "id": "guides",
+    "label": "",
+    "items": [
+     {
+      "key": "patterns",
+      "href": "patterns.html",
+      "label": "패턴",
+      "exists": false
+     },
+     {
+      "key": "content",
+      "href": "content.html",
+      "label": "문구",
+      "exists": false
+     },
+     {
+      "key": "changelog",
+      "href": "changelog.html",
+      "label": "변경 기록",
+      "exists": false
+     },
+     {
+      "key": "contributing",
+      "href": "contributing.html",
+      "label": "기여",
+      "exists": false
+     }
+    ],
+    "components": false
+   }
+  ]
+ },
+ "search": {
+  "components": [
+   {
+    "name": "Icon",
+    "group": "기본 요소",
+    "hint": "Phosphor 아이콘 한 벌."
+   },
+   {
+    "name": "Typography",
+    "group": "기본 요소",
+    "hint": "글자 스타일 전부를 한글·라틴·숫자로 함께 보는 견본이다."
+   },
+   {
+    "name": "Accordion",
+    "group": "배치",
+    "hint": "머리 단추를 눌러 내용을 접고 펴는 절이다."
+   },
+   {
+    "name": "AppShell",
+    "group": "배치",
+    "hint": "사이드바·상단 막대·본문·오른쪽 상세 패널로 이루어진 앱 바깥 틀이다."
+   },
+   {
+    "name": "AspectRatio",
+    "group": "배치",
+    "hint": "이미지나 동영상이 들어갈 자리를 일정한 비율로 유지하는 상자다."
+   },
+   {
+    "name": "Card",
+    "group": "배치",
+    "hint": "내용을 묶는 면."
+   },
+   {
+    "name": "Cluster",
+    "group": "배치",
+    "hint": "자식을 가로로 놓다가 폭이 모자라면 다음 줄로 내리는 배치 틀이다."
+   },
+   {
+    "name": "Container",
+    "group": "배치",
+    "hint": "본문 폭을 제한하고 가운데에 놓는 상자다."
+   },
+   {
+    "name": "Divider",
+    "group": "배치",
+    "hint": "영역과 항목을 가르는 선이다."
+   },
+   {
+    "name": "FormLayout",
+    "group": "배치",
+    "hint": "폼 칸을 쌓고 묶고 나란히 놓고, 아래 제출 줄과 오류 요약까지 한 틀로 다루는 배치 틀이다."
+   },
+   {
+    "name": "Grid",
+    "group": "배치",
+    "hint": "열 격자다."
+   },
+   {
+    "name": "Link",
+    "group": "배치",
+    "hint": "글 안에서 다른 곳으로 이어 주는 링크."
+   },
+   {
+    "name": "ScrollArea",
+    "group": "배치",
+    "hint": "제한된 높이나 너비 안에서 내용을 스크롤하는 영역이다."
+   },
+   {
+    "name": "Section",
+    "group": "배치",
+    "hint": "화면 안의 절 머리."
+   },
+   {
+    "name": "Stack",
+    "group": "배치",
+    "hint": "자식을 세로로 쌓고 간격을 부모의 gap으로 주는 배치 틀이다."
+   },
+   {
+    "name": "Table",
+    "group": "배치",
+    "hint": "행과 열로 읽는 데이터 표의 마크업 층."
+   },
+   {
+    "name": "Tabs",
+    "group": "배치",
+    "hint": "같은 자리의 내용을 바꾸는 탭."
+   },
+   {
+    "name": "Breadcrumb",
+    "group": "탐색",
+    "hint": "현재 위치까지의 경로를 앞에서부터 보여 주고, 앞 항목으로 돌아가는 링크가 된다."
+   },
+   {
+    "name": "MobileNav",
+    "group": "탐색",
+    "hint": "휴대폰 아래 탭 막대와, 위쪽 막대의 메뉴 단추로 여는 전체 화면 메뉴다."
+   },
+   {
+    "name": "Pagination",
+    "group": "탐색",
+    "hint": "긴 목록을 쪽으로 나눠 넘기는 단추 묶음."
+   },
+   {
+    "name": "SectionSummary",
+    "group": "탐색",
+    "hint": "이 화면의 절마다 몇 건이 있는지 보이고, 누르면 그 절로 가는 목차 타일 줄이다."
+   },
+   {
+    "name": "SidebarNav",
+    "group": "탐색",
+    "hint": "앱 왼쪽에 고정되는 내비게이션."
+   },
+   {
+    "name": "Stepper",
+    "group": "탐색",
+    "hint": "여러 단계로 된 흐름(가입·결제)에서 지금 어디인지 보여 주는 진행 표시."
+   },
+   {
+    "name": "TableOfContents",
+    "group": "탐색",
+    "hint": "쪽 안의 절로 건너가는 목차다."
+   },
+   {
+    "name": "TopNav",
+    "group": "탐색",
+    "hint": "서비스 이름·주요 링크·동작을 가로로 놓은 위쪽 내비게이션 막대다."
+   },
+   {
+    "name": "ActionBar",
+    "group": "동작",
+    "hint": "화면의 주 동작 단추 1~2개를 담는 줄이다."
+   },
+   {
+    "name": "Button",
+    "group": "동작",
+    "hint": "동작을 일으키는 단추."
+   },
+   {
+    "name": "ButtonGroup",
+    "group": "동작",
+    "hint": "이음매를 붙인 단추 묶음."
+   },
+   {
+    "name": "CopyButton",
+    "group": "동작",
+    "hint": "이름·값 옆에 붙는 작은 복사 단추다."
+   },
+   {
+    "name": "SegmentedControl",
+    "group": "동작",
+    "hint": "값 하나를 고르는 알약 선택 칸."
+   },
+   {
+    "name": "ToggleButton",
+    "group": "동작",
+    "hint": "켜고 끄는 단추."
+   },
+   {
+    "name": "ToggleGroup",
+    "group": "동작",
+    "hint": "토글 단추를 묶어 여러 개를 켜거나 하나만 켜게 하는 묶음."
+   },
+   {
+    "name": "Toolbar",
+    "group": "동작",
+    "hint": "편집기 같은 화면의 도구 막대."
+   },
+   {
+    "name": "Calendar",
+    "group": "입력",
+    "hint": "달 단위로 날짜를 보여 주고 하나 또는 기간을 고르게 하는 달력이다."
+   },
+   {
+    "name": "Checkbox",
+    "group": "입력",
+    "hint": "여럿을 켜고 끄는 상자."
+   },
+   {
+    "name": "Combobox",
+    "group": "입력",
+    "hint": "검색되는 선택 상자."
+   },
+   {
+    "name": "Composer",
+    "group": "입력",
+    "hint": "메시지를 쓰고 보내는 칸이다."
+   },
+   {
+    "name": "DateInput",
+    "group": "입력",
+    "hint": "날짜를 직접 쓰거나 달력에서 고르는 한 칸짜리 입력이다."
+   },
+   {
+    "name": "DateRangeInput",
+    "group": "입력",
+    "hint": "시작일과 종료일을 한 칸에서 받는 기간 입력이다."
+   },
+   {
+    "name": "DateTimeInput",
+    "group": "입력",
+    "hint": "날짜 칸과 시각 칸을 한 줄로 묶고, 어느 시간대인지 아래에 보이는 입력이다."
+   },
+   {
+    "name": "FileUpload",
+    "group": "입력",
+    "hint": "파일 올리기 칸."
+   },
+   {
+    "name": "MultiSelect",
+    "group": "입력",
+    "hint": "여러 개를 골라 칸 안 태그로 보이는 선택 상자."
+   },
+   {
+    "name": "NumberInput",
+    "group": "입력",
+    "hint": "숫자 입력 칸과 빼기·더하기 단추."
+   },
+   {
+    "name": "OtpInput",
+    "group": "입력",
+    "hint": "인증번호 칸."
+   },
+   {
+    "name": "Radio",
+    "group": "입력",
+    "hint": "여럿 중 하나를 고르는 동그라미 묶음."
+   },
+   {
+    "name": "Select",
+    "group": "입력",
+    "hint": "정해진 목록에서 하나를 고르는 칸."
+   },
+   {
+    "name": "SelectableCard",
+    "group": "입력",
+    "hint": "카드 전체를 눌러 고르는 선택지."
+   },
+   {
+    "name": "Slider",
+    "group": "입력",
+    "hint": "범위 입력."
+   },
+   {
+    "name": "Switch",
+    "group": "입력",
+    "hint": "바로 적용되는 켜기·끄기."
+   },
+   {
+    "name": "TagInput",
+    "group": "입력",
+    "hint": "자유 입력 태그(Tokenizer)."
+   },
+   {
+    "name": "TextField",
+    "group": "입력",
+    "hint": "한 줄·여러 줄 글자 입력 칸."
+   },
+   {
+    "name": "TimeInput",
+    "group": "입력",
+    "hint": "시각을 직접 쓰거나 간격 목록에서 고르는 입력이다."
+   },
+   {
+    "name": "Alert",
+    "group": "상태",
+    "hint": "화면 안에 계속 남아 상태를 알리는 알림 상자다."
+   },
+   {
+    "name": "Badge",
+    "group": "상태",
+    "hint": "상태를 색·점·낱말로 보이는 작은 칩과, 읽지 않은 개수를 보이는 개수 배지다."
+   },
+   {
+    "name": "Banner",
+    "group": "상태",
+    "hint": "페이지 맨 위에 붙는 띠."
+   },
+   {
+    "name": "EmptyState",
+    "group": "상태",
+    "hint": "내용이 비었거나 불러오지 못했을 때 이유와 첫 동작을 보이는 상자다."
+   },
+   {
+    "name": "InlineConfirm",
+    "group": "상태",
+    "hint": "되돌릴 수 없지만 가벼운 동작을 그 자리에서 한 번 더 묻는 확인이다."
+   },
+   {
+    "name": "Progress",
+    "group": "상태",
+    "hint": "진행 막대."
+   },
+   {
+    "name": "Skeleton",
+    "group": "상태",
+    "hint": "불러오는 동안 자리 모양을 보이는 회색 틀이다."
+   },
+   {
+    "name": "Spinner",
+    "group": "상태",
+    "hint": "독립 스피너."
+   },
+   {
+    "name": "StatusDot",
+    "group": "상태",
+    "hint": "독립된 상태 점."
+   },
+   {
+    "name": "Tag",
+    "group": "상태",
+    "hint": "상태가 아닌 분류를 보이는 태그와, 목록을 거르는 필터 칩이다."
+   },
+   {
+    "name": "Toast",
+    "group": "상태",
+    "hint": "방금 한 동작의 결과를 잠깐 알리고 사라지는 쪽지다."
+   },
+   {
+    "name": "BottomSheet",
+    "group": "겹침",
+    "hint": "휴대폰 아래에서 올라오는 시트이며, 손잡이로 높이 단계를 바꾸고 끌어 내려 닫는다."
+   },
+   {
+    "name": "ChatPanel",
+    "group": "겹침",
+    "hint": "화면 오른쪽 아래에 떠 있는 대화창과 여는 단추다."
+   },
+   {
+    "name": "CommandPalette",
+    "group": "겹침",
+    "hint": "⌘K(Ctrl+K)로 여는 검색 대화상자이며, 페이지 이동과 동작 실행을 키보드만으로 끝내게 한다."
+   },
+   {
+    "name": "ContextMenu",
+    "group": "겹침",
+    "hint": "우클릭·메뉴 키·길게 누르기로 포인터 자리에 여는 메뉴이며, 모양과 항목은 Menu를 그대로 쓴다."
+   },
+   {
+    "name": "Dialog",
+    "group": "겹침",
+    "hint": "화면을 막고 그 위에 뜨는 대화상자이며, 휴대폰에서는 아래에서 올라오는 시트가 된다."
+   },
+   {
+    "name": "Drawer",
+    "group": "겹침",
+    "hint": "화면 오른쪽(기본)·왼쪽·아래에서 들어오는 패널이며, 아래 변형은 휴대폰 시트가 된다."
+   },
+   {
+    "name": "HoverCard",
+    "group": "겹침",
+    "hint": "링크나 아바타에 포인터를 올리면 뜨는 미리보기 카드이며, 안에 링크와 단추를 둘 수 있다."
+   },
+   {
+    "name": "Menu",
+    "group": "겹침",
+    "hint": "단추를 누르면 그 아래에 열리는 동작 목록이다(드롭다운 메뉴)."
+   },
+   {
+    "name": "Popover",
+    "group": "겹침",
+    "hint": "단추 옆에 뜨는 작은 상자이며, 필터 설정이나 짧은 설명을 담는다."
+   },
+   {
+    "name": "Tooltip",
+    "group": "겹침",
+    "hint": "아이콘이나 줄인 글자의 이름을 알려 주는 말풍선이다."
+   },
+   {
+    "name": "Chart",
+    "group": "데이터",
+    "hint": "막대·선·스파크라인 차트."
+   },
+   {
+    "name": "DataTable",
+    "group": "데이터",
+    "hint": "Table에 정렬·검색·선택·쪽 나눔·열 보이기를 얹은 데이터 표."
+   },
+   {
+    "name": "FilterBar",
+    "group": "데이터",
+    "hint": "목록·표 위의 도구 한 줄이다."
+   },
+   {
+    "name": "List",
+    "group": "데이터",
+    "hint": "제목·설명·앞 표시·뒤 동작을 한 행으로 묶는 목록이다."
+   },
+   {
+    "name": "MetadataList",
+    "group": "데이터",
+    "hint": "주문 상세처럼 이름과 값을 짝지어 읽는 목록이다."
+   },
+   {
+    "name": "OverflowList",
+    "group": "데이터",
+    "hint": "한 줄에 들어가는 항목만 표시하고 나머지를 +N 단추로 펼치는 목록이다."
+   },
+   {
+    "name": "RowList",
+    "group": "데이터",
+    "hint": "표처럼 열이 맞는 목록이다."
+   },
+   {
+    "name": "Stat",
+    "group": "데이터",
+    "hint": "요약 타일."
+   },
+   {
+    "name": "StatusBar",
+    "group": "데이터",
+    "hint": "상태별 건수를 한 줄 막대로 잇는 누적 막대다."
+   },
+   {
+    "name": "Timeline",
+    "group": "데이터",
+    "hint": "시간순 기록."
+   },
+   {
+    "name": "Timer",
+    "group": "데이터",
+    "hint": "카운트다운과 스톱워치."
+   },
+   {
+    "name": "Timestamp",
+    "group": "데이터",
+    "hint": "시각을 「3분 전」처럼 읽기 쉬운 글자로 보이고 알아서 새로 고치는 time 요소."
+   },
+   {
+    "name": "TreeList",
+    "group": "데이터",
+    "hint": "프로젝트 폴더처럼 부모와 자식이 있는 자료를 탐색하는 트리다."
+   },
+   {
+    "name": "Blockquote",
+    "group": "내용",
+    "hint": "다른 사람의 말을 따옴표 기호와 출처 줄로 보이는 인용."
+   },
+   {
+    "name": "Chat",
+    "group": "내용",
+    "hint": "대화 목록이다."
+   },
+   {
+    "name": "CodeBlock",
+    "group": "내용",
+    "hint": "머리줄(파일 이름·언어·복사)이 달린 코드 상자와, 글 속에 끼우는 인라인 코드다."
+   },
+   {
+    "name": "Diagram",
+    "group": "내용",
+    "hint": "손으로 자리를 잡아 그리는 편집용 다이어그램이다."
+   },
+   {
+    "name": "DoDont",
+    "group": "내용",
+    "hint": "해야 할 것과 하지 말 것을 나란히 놓는 두 칸이다."
+   },
+   {
+    "name": "Example",
+    "group": "내용",
+    "hint": "부품 예시를 보이는 틀이다."
+   },
+   {
+    "name": "Heading",
+    "group": "내용",
+    "hint": "화면과 절의 제목."
+   },
+   {
+    "name": "Kbd",
+    "group": "내용",
+    "hint": "키보드 키를 글자로 보이는 작은 자판 모양 표시."
+   },
+   {
+    "name": "Markdown",
+    "group": "내용",
+    "hint": "마크다운이 바뀐 HTML 을 시스템 글꼴과 간격으로 읽게 하는 글 스타일 ui-prose 와, 변환·정화·렌더를 한 번에 하는 Armatura…"
+   },
+   {
+    "name": "Mermaid",
+    "group": "내용",
+    "hint": "Mermaid 문법으로 쓴 흐름도·시퀀스·상태도를 그리는 틀이다."
+   },
+   {
+    "name": "Text",
+    "group": "내용",
+    "hint": "본문 글자의 크기·색·굵기와 줄 자르기, 형광 강조."
+   },
+   {
+    "name": "Avatar",
+    "group": "사람",
+    "hint": "사람이나 팀의 얼굴 사진 또는 머리글자를 동그랗게 보이는 표시이며, 겹친 묶음도 있다."
+   }
+  ],
+  "tokens": [
+   {
+    "name": "neutral-0",
+    "kind": "색",
+    "hint": "원시 회색.",
+    "href": "tokens.html#token-neutral-0"
+   },
+   {
+    "name": "neutral-50",
+    "kind": "색",
+    "hint": "원시 회색.",
+    "href": "tokens.html#token-neutral-50"
+   },
+   {
+    "name": "neutral-100",
+    "kind": "색",
+    "hint": "원시 회색.",
+    "href": "tokens.html#token-neutral-100"
+   },
+   {
+    "name": "neutral-200",
+    "kind": "색",
+    "hint": "원시 회색.",
+    "href": "tokens.html#token-neutral-200"
+   },
+   {
+    "name": "neutral-300",
+    "kind": "색",
+    "hint": "원시 회색.",
+    "href": "tokens.html#token-neutral-300"
+   },
+   {
+    "name": "neutral-400",
+    "kind": "색",
+    "hint": "원시 회색.",
+    "href": "tokens.html#token-neutral-400"
+   },
+   {
+    "name": "neutral-500",
+    "kind": "색",
+    "hint": "원시 회색.",
+    "href": "tokens.html#token-neutral-500"
+   },
+   {
+    "name": "neutral-600",
+    "kind": "색",
+    "hint": "원시 회색.",
+    "href": "tokens.html#token-neutral-600"
+   },
+   {
+    "name": "neutral-700",
+    "kind": "색",
+    "hint": "원시 회색.",
+    "href": "tokens.html#token-neutral-700"
+   },
+   {
+    "name": "neutral-750",
+    "kind": "색",
+    "hint": "밝은 테마의 보조 글자(text-2)와 어두운 테마의 border.",
+    "href": "tokens.html#token-neutral-750"
+   },
+   {
+    "name": "neutral-800",
+    "kind": "색",
+    "hint": "원시 회색.",
+    "href": "tokens.html#token-neutral-800"
+   },
+   {
+    "name": "neutral-850",
+    "kind": "색",
+    "hint": "원시 회색.",
+    "href": "tokens.html#token-neutral-850"
+   },
+   {
+    "name": "neutral-900",
+    "kind": "색",
+    "hint": "원시 회색.",
+    "href": "tokens.html#token-neutral-900"
+   },
+   {
+    "name": "neutral-950",
+    "kind": "색",
+    "hint": "원시 회색.",
+    "href": "tokens.html#token-neutral-950"
+   },
+   {
+    "name": "brand-50",
+    "kind": "색",
+    "hint": "원시 브랜드 색(기본 스타일: 체리 캔디).",
+    "href": "tokens.html#token-brand-50"
+   },
+   {
+    "name": "brand-100",
+    "kind": "색",
+    "hint": "원시 브랜드 색(기본 스타일: 체리 캔디).",
+    "href": "tokens.html#token-brand-100"
+   },
+   {
+    "name": "brand-200",
+    "kind": "색",
+    "hint": "원시 브랜드 색(기본 스타일: 체리 캔디).",
+    "href": "tokens.html#token-brand-200"
+   },
+   {
+    "name": "brand-300",
+    "kind": "색",
+    "hint": "원시 브랜드 색(기본 스타일: 체리 캔디).",
+    "href": "tokens.html#token-brand-300"
+   },
+   {
+    "name": "brand-400",
+    "kind": "색",
+    "hint": "원시 브랜드 색(기본 스타일: 체리 캔디).",
+    "href": "tokens.html#token-brand-400"
+   },
+   {
+    "name": "brand-500",
+    "kind": "색",
+    "hint": "원시 브랜드 색(기본 스타일: 체리 캔디).",
+    "href": "tokens.html#token-brand-500"
+   },
+   {
+    "name": "brand-600",
+    "kind": "색",
+    "hint": "원시 브랜드 색(기본 스타일: 체리 캔디).",
+    "href": "tokens.html#token-brand-600"
+   },
+   {
+    "name": "brand-700",
+    "kind": "색",
+    "hint": "원시 브랜드 색(기본 스타일: 체리 캔디).",
+    "href": "tokens.html#token-brand-700"
+   },
+   {
+    "name": "brand-800",
+    "kind": "색",
+    "hint": "원시 브랜드 색(기본 스타일: 체리 캔디).",
+    "href": "tokens.html#token-brand-800"
+   },
+   {
+    "name": "brand-900",
+    "kind": "색",
+    "hint": "원시 브랜드 색(기본 스타일: 체리 캔디).",
+    "href": "tokens.html#token-brand-900"
+   },
+   {
+    "name": "bg",
+    "kind": "색",
+    "hint": "페이지 바탕.",
+    "href": "tokens.html#token-bg"
+   },
+   {
+    "name": "bg-subtle",
+    "kind": "색",
+    "hint": "페이지의 두 번째 바탕(사이드바·설정 화면 바깥).",
+    "href": "tokens.html#token-bg-subtle"
+   },
+   {
+    "name": "bg-side",
+    "kind": "색",
+    "hint": "앱 틀 사이드 영역 바탕.",
+    "href": "tokens.html#token-bg-side"
+   },
+   {
+    "name": "bg-side-hover",
+    "kind": "색",
+    "hint": "bg-side 위 메뉴 항목에 포인터가 올라갔을 때의 바탕.",
+    "href": "tokens.html#token-bg-side-hover"
+   },
+   {
+    "name": "surface",
+    "kind": "색",
+    "hint": "카드·표·입력 칸·패널의 바탕.",
+    "href": "tokens.html#token-surface"
+   },
+   {
+    "name": "surface-raised",
+    "kind": "색",
+    "hint": "떠 있는 면(대화상자·메뉴·토스트)의 바탕.",
+    "href": "tokens.html#token-surface-raised"
+   },
+   {
+    "name": "surface-sunken",
+    "kind": "색",
+    "hint": "움푹한 면(코드 블록·읽기 전용 칸·스켈레톤·꺼진 스위치 바탕).",
+    "href": "tokens.html#token-surface-sunken"
+   },
+   {
+    "name": "surface-hover",
+    "kind": "색",
+    "hint": "누를 수 있는 행·고스트 단추에 포인터가 올라갔을 때의 바탕.",
+    "href": "tokens.html#token-surface-hover"
+   },
+   {
+    "name": "surface-pressed",
+    "kind": "색",
+    "hint": "누를 수 있는 행·고스트 단추를 누르고 있는 동안의 바탕.",
+    "href": "tokens.html#token-surface-pressed"
+   },
+   {
+    "name": "border",
+    "kind": "색",
+    "hint": "카드·입력 묶음 틀·표 바깥 틀·표 머리 아래 선처럼 묶음의 경계인 1px 선.",
+    "href": "tokens.html#token-border"
+   },
+   {
+    "name": "border-subtle",
+    "kind": "색",
+    "hint": "묶음 안의 옅은 선: 표 행 사이·목록 구분선·차트 격자선·요약 칸 사이.",
+    "href": "tokens.html#token-border-subtle"
+   },
+   {
+    "name": "border-strong",
+    "kind": "색",
+    "hint": "border보다 한 단계 진한 구분선.",
+    "href": "tokens.html#token-border-strong"
+   },
+   {
+    "name": "border-hover",
+    "kind": "색",
+    "hint": "조작 요소에 포인터가 올라갔을 때의 테두리.",
+    "href": "tokens.html#token-border-hover"
+   },
+   {
+    "name": "control-track",
+    "kind": "색",
+    "hint": "조작 요소의 빈 바탕: 슬라이더·진행 막대의 비어 있는 트랙, 꺼진 스위치 바탕, 스켈레톤 블록.",
+    "href": "tokens.html#token-control-track"
+   },
+   {
+    "name": "control-knob",
+    "kind": "색",
+    "hint": "스위치·슬라이더 손잡이.",
+    "href": "tokens.html#token-control-knob"
+   },
+   {
+    "name": "control-border",
+    "kind": "색",
+    "hint": "누르거나 입력하는 모든 요소의 테두리: 입력 칸·선택 상자·OTP 칸·숫자 입력 칸·보조 단추·칩·토글·「+N」 더보기·분할 선택 틀, 꺼진 …",
+    "href": "tokens.html#token-control-border"
+   },
+   {
+    "name": "control-selected",
+    "kind": "색",
+    "hint": "세그먼트 컨트롤처럼 같은 틀 안에서 고른 칸의 바탕.",
+    "href": "tokens.html#token-control-selected"
+   },
+   {
+    "name": "text",
+    "kind": "색",
+    "hint": "제목·본문 글자.",
+    "href": "tokens.html#token-text"
+   },
+   {
+    "name": "text-2",
+    "kind": "색",
+    "hint": "보조 본문·설명 글자.",
+    "href": "tokens.html#token-text-2"
+   },
+   {
+    "name": "text-3",
+    "kind": "색",
+    "hint": "메타 정보·자리표시 글자·표 머리.",
+    "href": "tokens.html#token-text-3"
+   },
+   {
+    "name": "text-disabled",
+    "kind": "색",
+    "hint": "꺼진 조작 요소의 글자.",
+    "href": "tokens.html#token-text-disabled"
+   },
+   {
+    "name": "text-on-accent",
+    "kind": "색",
+    "hint": "accent 바탕(주 단추) 위의 글자와 아이콘.",
+    "href": "tokens.html#token-text-on-accent"
+   },
+   {
+    "name": "accent",
+    "kind": "색",
+    "hint": "주 동작 색(기본 스타일: 검정).",
+    "href": "tokens.html#token-accent"
+   },
+   {
+    "name": "accent-hover",
+    "kind": "색",
+    "hint": "accent 바탕에 포인터가 올라갔을 때.",
+    "href": "tokens.html#token-accent-hover"
+   },
+   {
+    "name": "accent-pressed",
+    "kind": "색",
+    "hint": "accent 바탕을 누르고 있는 동안.",
+    "href": "tokens.html#token-accent-pressed"
+   },
+   {
+    "name": "accent-soft",
+    "kind": "색",
+    "hint": "선택된 행·선택된 메뉴 항목·내 말풍선의 옅은 바탕(회색).",
+    "href": "tokens.html#token-accent-soft"
+   },
+   {
+    "name": "accent-soft-hover",
+    "kind": "색",
+    "hint": "accent-soft 바탕에 포인터가 올라갔을 때.",
+    "href": "tokens.html#token-accent-soft-hover"
+   },
+   {
+    "name": "accent-text",
+    "kind": "색",
+    "hint": "링크·선택된 탭 글자·강조 숫자.",
+    "href": "tokens.html#token-accent-text"
+   },
+   {
+    "name": "check-fill",
+    "kind": "색",
+    "hint": "선택 표시의 바탕: 켜진 체크박스·라디오·스위치, 슬라이더 채움, 고른 선택 카드·썸네일 테두리.",
+    "href": "tokens.html#token-check-fill"
+   },
+   {
+    "name": "check-mark",
+    "kind": "색",
+    "hint": "check-fill 위의 체크 모양과 라디오 점.",
+    "href": "tokens.html#token-check-mark"
+   },
+   {
+    "name": "focus-ring",
+    "kind": "색",
+    "hint": "키보드 포커스 윤곽선 2px, 오프셋 2px.",
+    "href": "tokens.html#token-focus-ring"
+   },
+   {
+    "name": "key",
+    "kind": "색",
+    "hint": "브랜드 키 컬러(체리 캔디).",
+    "href": "tokens.html#token-key"
+   },
+   {
+    "name": "key-solid",
+    "kind": "색",
+    "hint": "키 단추(ui-btn--key)의 바탕.",
+    "href": "tokens.html#token-key-solid"
+   },
+   {
+    "name": "key-solid-hover",
+    "kind": "색",
+    "hint": "key-solid 바탕에 포인터가 올라갔을 때.",
+    "href": "tokens.html#token-key-solid-hover"
+   },
+   {
+    "name": "key-solid-pressed",
+    "kind": "색",
+    "hint": "key-solid 바탕을 누르고 있는 동안.",
+    "href": "tokens.html#token-key-solid-pressed"
+   },
+   {
+    "name": "text-on-key",
+    "kind": "색",
+    "hint": "key-solid 바탕 위의 글자와 아이콘.",
+    "href": "tokens.html#token-text-on-key"
+   },
+   {
+    "name": "key-text",
+    "kind": "색",
+    "hint": "키 컬러 글자.",
+    "href": "tokens.html#token-key-text"
+   },
+   {
+    "name": "focus-ring-danger",
+    "kind": "색",
+    "hint": "오류 문맥(aria-invalid=\"true\" 칸, 그 칸을 바로 담은 틀, 오류 알림 상자) 안의 포커스 윤곽선.",
+    "href": "tokens.html#token-focus-ring-danger"
+   },
+   {
+    "name": "success",
+    "kind": "색",
+    "hint": "상태 success(성공·완료·정상)의 진한 색.",
+    "href": "tokens.html#token-success"
+   },
+   {
+    "name": "success-soft",
+    "kind": "색",
+    "hint": "상태 success의 옅은 바탕(배지·알림 상자).",
+    "href": "tokens.html#token-success-soft"
+   },
+   {
+    "name": "success-text",
+    "kind": "색",
+    "hint": "상태 success의 글자.",
+    "href": "tokens.html#token-success-text"
+   },
+   {
+    "name": "warning",
+    "kind": "색",
+    "hint": "상태 warning(주의·기다림·검토 필요)의 진한 색.",
+    "href": "tokens.html#token-warning"
+   },
+   {
+    "name": "warning-soft",
+    "kind": "색",
+    "hint": "상태 warning의 옅은 바탕(배지·알림 상자).",
+    "href": "tokens.html#token-warning-soft"
+   },
+   {
+    "name": "warning-text",
+    "kind": "색",
+    "hint": "상태 warning의 글자.",
+    "href": "tokens.html#token-warning-text"
+   },
+   {
+    "name": "danger",
+    "kind": "색",
+    "hint": "상태 danger(막힘·실패·되돌릴 수 없는 동작)의 진한 색.",
+    "href": "tokens.html#token-danger"
+   },
+   {
+    "name": "danger-hover",
+    "kind": "색",
+    "hint": "위험 단추(danger 바탕)에 포인터가 올라갔을 때.",
+    "href": "tokens.html#token-danger-hover"
+   },
+   {
+    "name": "danger-pressed",
+    "kind": "색",
+    "hint": "위험 단추를 누르고 있는 동안.",
+    "href": "tokens.html#token-danger-pressed"
+   },
+   {
+    "name": "text-on-danger",
+    "kind": "색",
+    "hint": "danger·danger-hover·danger-pressed 바탕(위험 단추) 위의 글자와 아이콘.",
+    "href": "tokens.html#token-text-on-danger"
+   },
+   {
+    "name": "danger-soft",
+    "kind": "색",
+    "hint": "상태 danger의 옅은 바탕(배지·알림 상자).",
+    "href": "tokens.html#token-danger-soft"
+   },
+   {
+    "name": "danger-text",
+    "kind": "색",
+    "hint": "상태 danger의 글자.",
+    "href": "tokens.html#token-danger-text"
+   },
+   {
+    "name": "info",
+    "kind": "색",
+    "hint": "상태 info(진행 중·안내·새 소식)의 진한 색.",
+    "href": "tokens.html#token-info"
+   },
+   {
+    "name": "success-fill",
+    "kind": "색",
+    "hint": "상태 success(끝났다)를 넓게 칠하는 채움 색.",
+    "href": "tokens.html#token-success-fill"
+   },
+   {
+    "name": "info-fill",
+    "kind": "색",
+    "hint": "상태 info(진행 중이다)를 넓게 칠하는 채움 색.",
+    "href": "tokens.html#token-info-fill"
+   },
+   {
+    "name": "warning-fill",
+    "kind": "색",
+    "hint": "상태 warning(답·확인을 기다린다)를 넓게 칠하는 채움 색.",
+    "href": "tokens.html#token-warning-fill"
+   },
+   {
+    "name": "danger-fill",
+    "kind": "색",
+    "hint": "상태 danger(막혔다)를 넓게 칠하는 채움 색.",
+    "href": "tokens.html#token-danger-fill"
+   },
+   {
+    "name": "info-soft",
+    "kind": "색",
+    "hint": "상태 info의 옅은 바탕(배지·알림 상자).",
+    "href": "tokens.html#token-info-soft"
+   },
+   {
+    "name": "info-text",
+    "kind": "색",
+    "hint": "상태 info의 글자.",
+    "href": "tokens.html#token-info-text"
+   },
+   {
+    "name": "overlay",
+    "kind": "색",
+    "hint": "대화상자·서랍 뒤를 덮는 막.",
+    "href": "tokens.html#token-overlay"
+   },
+   {
+    "name": "tooltip-bg",
+    "kind": "색",
+    "hint": "툴팁 바탕.",
+    "href": "tokens.html#token-tooltip-bg"
+   },
+   {
+    "name": "tooltip-text",
+    "kind": "색",
+    "hint": "tooltip-bg 위의 글자.",
+    "href": "tokens.html#token-tooltip-text"
+   },
+   {
+    "name": "data-1",
+    "kind": "색",
+    "hint": "차트 계열 1번(파랑).",
+    "href": "tokens.html#token-data-1"
+   },
+   {
+    "name": "data-2",
+    "kind": "색",
+    "hint": "차트 계열 2번(주황).",
+    "href": "tokens.html#token-data-2"
+   },
+   {
+    "name": "data-3",
+    "kind": "색",
+    "hint": "차트 계열 3번(청록).",
+    "href": "tokens.html#token-data-3"
+   },
+   {
+    "name": "data-4",
+    "kind": "색",
+    "hint": "차트 계열 4번(노랑).",
+    "href": "tokens.html#token-data-4"
+   },
+   {
+    "name": "data-5",
+    "kind": "색",
+    "hint": "차트 계열 5번(자홍).",
+    "href": "tokens.html#token-data-5"
+   },
+   {
+    "name": "data-6",
+    "kind": "색",
+    "hint": "차트 계열 6번(초록).",
+    "href": "tokens.html#token-data-6"
+   },
+   {
+    "name": "data-7",
+    "kind": "색",
+    "hint": "차트 계열 7번(보라).",
+    "href": "tokens.html#token-data-7"
+   },
+   {
+    "name": "data-8",
+    "kind": "색",
+    "hint": "차트 계열 8번(빨강).",
+    "href": "tokens.html#token-data-8"
+   },
+   {
+    "name": "data-other",
+    "kind": "색",
+    "hint": "차트의 「기타」 묶음.",
+    "href": "tokens.html#token-data-other"
+   },
+   {
+    "name": "data-seq-1",
+    "kind": "색",
+    "hint": "순서형(크기) 색 1단계 — 한 색상(파랑) 안에서 옅은 것→진한 것.",
+    "href": "tokens.html#token-data-seq-1"
+   },
+   {
+    "name": "data-seq-2",
+    "kind": "색",
+    "hint": "순서형(크기) 색 2단계 — 한 색상(파랑) 안에서 옅은 것→진한 것.",
+    "href": "tokens.html#token-data-seq-2"
+   },
+   {
+    "name": "data-seq-3",
+    "kind": "색",
+    "hint": "순서형(크기) 색 3단계 — 한 색상(파랑) 안에서 옅은 것→진한 것.",
+    "href": "tokens.html#token-data-seq-3"
+   },
+   {
+    "name": "data-seq-4",
+    "kind": "색",
+    "hint": "순서형(크기) 색 4단계 — 한 색상(파랑) 안에서 옅은 것→진한 것.",
+    "href": "tokens.html#token-data-seq-4"
+   },
+   {
+    "name": "data-seq-5",
+    "kind": "색",
+    "hint": "순서형(크기) 색 5단계 — 한 색상(파랑) 안에서 옅은 것→진한 것.",
+    "href": "tokens.html#token-data-seq-5"
+   },
+   {
+    "name": "data-div-neg",
+    "kind": "색",
+    "hint": "발산형(양·음) 차트의 음의 극(주황).",
+    "href": "tokens.html#token-data-div-neg"
+   },
+   {
+    "name": "data-div-mid",
+    "kind": "색",
+    "hint": "발산형 차트의 가운데(0) 회색.",
+    "href": "tokens.html#token-data-div-mid"
+   },
+   {
+    "name": "data-div-pos",
+    "kind": "색",
+    "hint": "발산형 차트의 양의 극(파랑).",
+    "href": "tokens.html#token-data-div-pos"
+   },
+   {
+    "name": "code-bg",
+    "kind": "색",
+    "hint": "코드 블록 바탕.",
+    "href": "tokens.html#token-code-bg"
+   },
+   {
+    "name": "code-text",
+    "kind": "색",
+    "hint": "코드의 기본 글자(변수·괄호).",
+    "href": "tokens.html#token-code-text"
+   },
+   {
+    "name": "code-comment",
+    "kind": "색",
+    "hint": "주석.",
+    "href": "tokens.html#token-code-comment"
+   },
+   {
+    "name": "code-keyword",
+    "kind": "색",
+    "hint": "예약어(if·return·const).",
+    "href": "tokens.html#token-code-keyword"
+   },
+   {
+    "name": "code-string",
+    "kind": "색",
+    "hint": "문자열.",
+    "href": "tokens.html#token-code-string"
+   },
+   {
+    "name": "code-number",
+    "kind": "색",
+    "hint": "숫자·상수·불리언.",
+    "href": "tokens.html#token-code-number"
+   },
+   {
+    "name": "code-function",
+    "kind": "색",
+    "hint": "함수·메서드 이름.",
+    "href": "tokens.html#token-code-function"
+   },
+   {
+    "name": "code-type",
+    "kind": "색",
+    "hint": "타입·클래스·태그 이름.",
+    "href": "tokens.html#token-code-type"
+   },
+   {
+    "name": "code-line-highlight",
+    "kind": "색",
+    "hint": "강조한 줄의 바탕.",
+    "href": "tokens.html#token-code-line-highlight"
+   },
+   {
+    "name": "code-added-bg",
+    "kind": "색",
+    "hint": "diff 에서 더한 줄 바탕.",
+    "href": "tokens.html#token-code-added-bg"
+   },
+   {
+    "name": "code-removed-bg",
+    "kind": "색",
+    "hint": "diff 에서 지운 줄 바탕.",
+    "href": "tokens.html#token-code-removed-bg"
+   },
+   {
+    "name": "font-sans",
+    "kind": "글꼴",
+    "hint": "",
+    "href": "tokens.html#token-font-sans"
+   },
+   {
+    "name": "font-display",
+    "kind": "글꼴",
+    "hint": "",
+    "href": "tokens.html#token-font-display"
+   },
+   {
+    "name": "font-mono",
+    "kind": "글꼴",
+    "hint": "",
+    "href": "tokens.html#token-font-mono"
+   },
+   {
+    "name": "type-display-lg",
+    "kind": "글자 스타일",
+    "hint": "랜딩 첫 제목.",
+    "href": "tokens.html#token-type-display-lg"
+   },
+   {
+    "name": "type-display",
+    "kind": "글자 스타일",
+    "hint": "답 숫자를 담은 화면 제목(「오늘 출고할 주문 9건」)·첫 화면의 큰 숫자.",
+    "href": "tokens.html#token-type-display"
+   },
+   {
+    "name": "type-heading-1",
+    "kind": "글자 스타일",
+    "hint": "화면 제목 h1.",
+    "href": "tokens.html#token-type-heading-1"
+   },
+   {
+    "name": "type-heading-2",
+    "kind": "글자 스타일",
+    "hint": "대화상자·서랍 제목, 큰 절 제목.",
+    "href": "tokens.html#token-type-heading-2"
+   },
+   {
+    "name": "type-heading-3",
+    "kind": "글자 스타일",
+    "hint": "카드 제목·상단 바 제목.",
+    "href": "tokens.html#token-type-heading-3"
+   },
+   {
+    "name": "type-stat",
+    "kind": "글자 스타일",
+    "hint": "요약 타일 숫자.",
+    "href": "tokens.html#token-type-stat"
+   },
+   {
+    "name": "type-title",
+    "kind": "글자 스타일",
+    "hint": "입력 칸 글자·체크와 스위치 라벨·큰 단추·목록 상자 항목.",
+    "href": "tokens.html#token-type-title"
+   },
+   {
+    "name": "type-section-title",
+    "kind": "글자 스타일",
+    "hint": "절 제목·차트 제목·알림 상자 제목.",
+    "href": "tokens.html#token-type-section-title"
+   },
+   {
+    "name": "type-body-lg",
+    "kind": "글자 스타일",
+    "hint": "읽는 글(도움말·약관·글 본문).",
+    "href": "tokens.html#token-type-body-lg"
+   },
+   {
+    "name": "type-body",
+    "kind": "글자 스타일",
+    "hint": "기본 본문·입력 칸 글자.",
+    "href": "tokens.html#token-type-body"
+   },
+   {
+    "name": "type-body-sm",
+    "kind": "글자 스타일",
+    "hint": "표 셀·도움말·보조 설명.",
+    "href": "tokens.html#token-type-body-sm"
+   },
+   {
+    "name": "type-label",
+    "kind": "글자 스타일",
+    "hint": "입력 칸 이름·단추 글자·탭 글자.",
+    "href": "tokens.html#token-type-label"
+   },
+   {
+    "name": "type-label-sm",
+    "kind": "글자 스타일",
+    "hint": "배지·태그·작은 단추 글자.",
+    "href": "tokens.html#token-type-label-sm"
+   },
+   {
+    "name": "type-caption",
+    "kind": "글자 스타일",
+    "hint": "시각·메타 정보·각주.",
+    "href": "tokens.html#token-type-caption"
+   },
+   {
+    "name": "type-overline",
+    "kind": "글자 스타일",
+    "hint": "요약 타일 라벨·절 머리 위 작은 글자·메뉴 묶음 이름.",
+    "href": "tokens.html#token-type-overline"
+   },
+   {
+    "name": "type-numeric",
+    "kind": "글자 스타일",
+    "hint": "표 안 비율·건수·금액처럼 자릿수를 맞추는 숫자.",
+    "href": "tokens.html#token-type-numeric"
+   },
+   {
+    "name": "type-code",
+    "kind": "글자 스타일",
+    "hint": "인라인 코드·식별자·키 값.",
+    "href": "tokens.html#token-type-code"
+   },
+   {
+    "name": "space-0",
+    "kind": "간격",
+    "hint": "붙여 쌓는 자리(버튼 묶음의 이음매).",
+    "href": "tokens.html#token-space-0"
+   },
+   {
+    "name": "space-2",
+    "kind": "간격",
+    "hint": "아이콘과 배지 숫자 사이처럼 가장 좁은 틈.",
+    "href": "tokens.html#token-space-2"
+   },
+   {
+    "name": "space-4",
+    "kind": "간격",
+    "hint": "아이콘과 글자 사이·배지 안쪽 세로.",
+    "href": "tokens.html#token-space-4"
+   },
+   {
+    "name": "space-6",
+    "kind": "간격",
+    "hint": "칩·배지 안 점과 글자 사이.",
+    "href": "tokens.html#token-space-6"
+   },
+   {
+    "name": "space-8",
+    "kind": "간격",
+    "hint": "단추 사이·칩 사이·작은 카드 안 요소 사이.",
+    "href": "tokens.html#token-space-8"
+   },
+   {
+    "name": "space-10",
+    "kind": "간격",
+    "hint": "목록 행 안 열 사이.",
+    "href": "tokens.html#token-space-10"
+   },
+   {
+    "name": "space-12",
+    "kind": "간격",
+    "hint": "단추 가로 안쪽 여백(sm)·목록 행 세로 여백.",
+    "href": "tokens.html#token-space-12"
+   },
+   {
+    "name": "space-16",
+    "kind": "간격",
+    "hint": "카드·입력 칸의 기본 안쪽 여백, 모바일 화면 가장자리.",
+    "href": "tokens.html#token-space-16"
+   },
+   {
+    "name": "space-20",
+    "kind": "간격",
+    "hint": "단추 가로 안쪽 여백(lg)·묶음 사이.",
+    "href": "tokens.html#token-space-20"
+   },
+   {
+    "name": "space-24",
+    "kind": "간격",
+    "hint": "큰 카드·대화상자 안쪽 여백, 데스크톱 화면 가장자리.",
+    "href": "tokens.html#token-space-24"
+   },
+   {
+    "name": "space-32",
+    "kind": "간격",
+    "hint": "절과 절 사이.",
+    "href": "tokens.html#token-space-32"
+   },
+   {
+    "name": "space-40",
+    "kind": "간격",
+    "hint": "큰 묶음 사이.",
+    "href": "tokens.html#token-space-40"
+   },
+   {
+    "name": "space-48",
+    "kind": "간격",
+    "hint": "빈 상태 상자의 세로 여백.",
+    "href": "tokens.html#token-space-48"
+   },
+   {
+    "name": "space-64",
+    "kind": "간격",
+    "hint": "랜딩·첫 화면의 큰 띠 사이.",
+    "href": "tokens.html#token-space-64"
+   },
+   {
+    "name": "page-gutter",
+    "kind": "간격",
+    "hint": "화면 가장자리와 본문 사이 여백.",
+    "href": "tokens.html#token-page-gutter"
+   },
+   {
+    "name": "radius-none",
+    "kind": "모서리",
+    "hint": "표 안 셀·화면 끝에 붙는 띠.",
+    "href": "tokens.html#token-radius-none"
+   },
+   {
+    "name": "radius-xs",
+    "kind": "모서리",
+    "hint": "체크박스·인라인 코드·키보드 키·툴팁.",
+    "href": "tokens.html#token-radius-xs"
+   },
+   {
+    "name": "radius-sm",
+    "kind": "모서리",
+    "hint": "배지·태그·작은 단추.",
+    "href": "tokens.html#token-radius-sm"
+   },
+   {
+    "name": "radius-md",
+    "kind": "모서리",
+    "hint": "단추·입력 칸·선택 상자·목록 행·메뉴 항목.",
+    "href": "tokens.html#token-radius-md"
+   },
+   {
+    "name": "radius-lg",
+    "kind": "모서리",
+    "hint": "카드·표 바깥틀·알림 상자·토스트.",
+    "href": "tokens.html#token-radius-lg"
+   },
+   {
+    "name": "radius-xl",
+    "kind": "모서리",
+    "hint": "대화상자·떠 있는 패널·바텀시트 윗모서리.",
+    "href": "tokens.html#token-radius-xl"
+   },
+   {
+    "name": "radius-full",
+    "kind": "모서리",
+    "hint": "스위치·아바타·알약 필터·개수 배지.",
+    "href": "tokens.html#token-radius-full"
+   },
+   {
+    "name": "shadow-xs",
+    "kind": "그림자",
+    "hint": "바탕 바로 위 한 단계.",
+    "href": "tokens.html#token-shadow-xs"
+   },
+   {
+    "name": "shadow-sm",
+    "kind": "그림자",
+    "hint": "눌리는 카드가 hover일 때 더한다.",
+    "href": "tokens.html#token-shadow-sm"
+   },
+   {
+    "name": "shadow-md",
+    "kind": "그림자",
+    "hint": "메뉴·선택 목록·툴팁·토스트처럼 화면 위에 잠깐 뜨는 것.",
+    "href": "tokens.html#token-shadow-md"
+   },
+   {
+    "name": "shadow-lg",
+    "kind": "그림자",
+    "hint": "대화상자·서랍처럼 막 위에 뜨는 것.",
+    "href": "tokens.html#token-shadow-lg"
+   },
+   {
+    "name": "photo-ring",
+    "kind": "그림자",
+    "hint": "사진 안쪽 1px 고리.",
+    "href": "tokens.html#token-photo-ring"
+   },
+   {
+    "name": "control-xs",
+    "kind": "크기",
+    "hint": "가장 작은 단추·필터 칩 높이.",
+    "href": "tokens.html#token-control-xs"
+   },
+   {
+    "name": "control-sm",
+    "kind": "크기",
+    "hint": "작은 단추·입력 칸 높이(표 안, 도구 막대).",
+    "href": "tokens.html#token-control-sm"
+   },
+   {
+    "name": "control-md",
+    "kind": "크기",
+    "hint": "기본 단추·입력 칸·선택 상자 높이.",
+    "href": "tokens.html#token-control-md"
+   },
+   {
+    "name": "control-lg",
+    "kind": "크기",
+    "hint": "큰 단추 높이(모바일 주 동작).",
+    "href": "tokens.html#token-control-lg"
+   },
+   {
+    "name": "bar",
+    "kind": "크기",
+    "hint": "머리 막대 높이.",
+    "href": "tokens.html#token-bar"
+   },
+   {
+    "name": "icon-sm",
+    "kind": "크기",
+    "hint": "단추·입력 칸 안 아이콘.",
+    "href": "tokens.html#token-icon-sm"
+   },
+   {
+    "name": "icon-md",
+    "kind": "크기",
+    "hint": "기본 아이콘·알림 상자 아이콘.",
+    "href": "tokens.html#token-icon-md"
+   },
+   {
+    "name": "icon-lg",
+    "kind": "크기",
+    "hint": "헤더·내비게이션 아이콘.",
+    "href": "tokens.html#token-icon-lg"
+   },
+   {
+    "name": "content-max",
+    "kind": "크기",
+    "hint": "본문 영역 최대 폭.",
+    "href": "tokens.html#token-content-max"
+   },
+   {
+    "name": "prose-max",
+    "kind": "크기",
+    "hint": "읽는 글의 최대 폭.",
+    "href": "tokens.html#token-prose-max"
+   },
+   {
+    "name": "duration-stagger",
+    "kind": "움직임 길이",
+    "hint": "목록·글자를 하나씩 들일 때 항목마다 더하는 간격.",
+    "href": "tokens.html#token-duration-stagger"
+   },
+   {
+    "name": "duration-micro",
+    "kind": "움직임 길이",
+    "hint": "툴팁 나타나기 전 지연, 흔들림 한 토막, 큰 목록의 간격.",
+    "href": "tokens.html#token-duration-micro"
+   },
+   {
+    "name": "duration-quick",
+    "kind": "움직임 길이",
+    "hint": "대화상자·메뉴 닫힘, 글자 바꿈, 툴팁 나타남, 색 전환, 체크박스 채움.",
+    "href": "tokens.html#token-duration-quick"
+   },
+   {
+    "name": "duration-fast",
+    "kind": "움직임 길이",
+    "hint": "아이콘 바꿈, 메뉴·대화상자 열림, 탭 표시줄 미끄러짐, 화면 전환, 토스트 닫힘.",
+    "href": "tokens.html#token-duration-fast"
+   },
+   {
+    "name": "duration-medium",
+    "kind": "움직임 길이",
+    "hint": "패널·토스트 닫힘과 토스트 열림, 체크 표시 그리기, 스위치.",
+    "href": "tokens.html#token-duration-medium"
+   },
+   {
+    "name": "duration-slow",
+    "kind": "움직임 길이",
+    "hint": "패널 열림, 스켈레톤 뒤 내용 드러남, 입력 지우기.",
+    "href": "tokens.html#token-duration-slow"
+   },
+   {
+    "name": "duration-very-slow",
+    "kind": "움직임 길이",
+    "hint": "강조 순간: 배지 나타남, 글자 드러남, 성공 체크, 큰 숫자 등장.",
+    "href": "tokens.html#token-duration-very-slow"
+   },
+   {
+    "name": "ease-smooth-out",
+    "kind": "움직임 곡선",
+    "hint": "기본 곡선.",
+    "href": "tokens.html#token-ease-smooth-out"
+   },
+   {
+    "name": "ease-in-out",
+    "kind": "움직임 곡선",
+    "hint": "제자리에서 바뀌는 것: 아이콘 바꿈, 글자 바꿈·드러남, 스켈레톤 뒤 드러남.",
+    "href": "tokens.html#token-ease-in-out"
+   },
+   {
+    "name": "ease-out",
+    "kind": "움직임 곡선",
+    "hint": "툴팁 열고 닫기.",
+    "href": "tokens.html#token-ease-out"
+   },
+   {
+    "name": "ease-linear",
+    "kind": "움직임 곡선",
+    "hint": "되풀이되는 것: 반짝임, 스켈레톤 맥박, 스피너.",
+    "href": "tokens.html#token-ease-linear"
+   },
+   {
+    "name": "ease-bounce",
+    "kind": "움직임 곡선",
+    "hint": "튀어나오는 것 한 번: 개수 배지 나타남, 스위치 손잡이.",
+    "href": "tokens.html#token-ease-bounce"
+   },
+   {
+    "name": "distance-micro",
+    "kind": "움직임 거리",
+    "hint": "글자 바꿈 때 위아래 이동.",
+    "href": "tokens.html#token-distance-micro"
+   },
+   {
+    "name": "distance-small",
+    "kind": "움직임 거리",
+    "hint": "입력 오류 흔들림의 작은 토막.",
+    "href": "tokens.html#token-distance-small"
+   },
+   {
+    "name": "distance-base",
+    "kind": "움직임 거리",
+    "hint": "화면 전환, 배지 나타남, 큰 숫자 등장, 흔들림의 큰 토막.",
+    "href": "tokens.html#token-distance-base"
+   },
+   {
+    "name": "distance-medium",
+    "kind": "움직임 거리",
+    "hint": "글자 드러남.",
+    "href": "tokens.html#token-distance-medium"
+   },
+   {
+    "name": "distance-large",
+    "kind": "움직임 거리",
+    "hint": "성공 체크 배지 나타남.",
+    "href": "tokens.html#token-distance-large"
+   },
+   {
+    "name": "scale-large",
+    "kind": "크기 비율",
+    "hint": "대화상자 열고 닫기.",
+    "href": "tokens.html#token-scale-large"
+   },
+   {
+    "name": "scale-medium",
+    "kind": "크기 비율",
+    "hint": "메뉴 열기, 토스트 열고 닫기.",
+    "href": "tokens.html#token-scale-medium"
+   },
+   {
+    "name": "scale-small",
+    "kind": "크기 비율",
+    "hint": "툴팁 열기.",
+    "href": "tokens.html#token-scale-small"
+   },
+   {
+    "name": "scale-tiny",
+    "kind": "크기 비율",
+    "hint": "메뉴 닫기.",
+    "href": "tokens.html#token-scale-tiny"
+   },
+   {
+    "name": "blur-small",
+    "kind": "흐림",
+    "hint": "패널·토스트 드러남, 아이콘·글자 바꿈, 스켈레톤 뒤 드러남, 숫자 등장.",
+    "href": "tokens.html#token-blur-small"
+   },
+   {
+    "name": "blur-medium",
+    "kind": "흐림",
+    "hint": "화면 전환, 글자 드러남.",
+    "href": "tokens.html#token-blur-medium"
+   },
+   {
+    "name": "blur-large",
+    "kind": "흐림",
+    "hint": "성공 체크 열림.",
+    "href": "tokens.html#token-blur-large"
+   },
+   {
+    "name": "z-sticky",
+    "kind": "겹침 순서",
+    "hint": "붙어 있는 머리 줄·표 머리.",
+    "href": "tokens.html#token-z-sticky"
+   },
+   {
+    "name": "z-dropdown",
+    "kind": "겹침 순서",
+    "hint": "메뉴·선택 목록.",
+    "href": "tokens.html#token-z-dropdown"
+   },
+   {
+    "name": "z-overlay",
+    "kind": "겹침 순서",
+    "hint": "대화상자·서랍 뒤의 막.",
+    "href": "tokens.html#token-z-overlay"
+   },
+   {
+    "name": "z-modal",
+    "kind": "겹침 순서",
+    "hint": "대화상자·서랍.",
+    "href": "tokens.html#token-z-modal"
+   },
+   {
+    "name": "z-toast",
+    "kind": "겹침 순서",
+    "hint": "토스트.",
+    "href": "tokens.html#token-z-toast"
+   },
+   {
+    "name": "z-tooltip",
+    "kind": "겹침 순서",
+    "hint": "툴팁.",
+    "href": "tokens.html#token-z-tooltip"
+   },
+   {
+    "name": "bp-sm",
+    "kind": "폭 기준",
+    "hint": "이보다 좁으면 휴대폰.",
+    "href": "tokens.html#token-bp-sm"
+   },
+   {
+    "name": "bp-md",
+    "kind": "폭 기준",
+    "hint": "태블릿 세로.",
+    "href": "tokens.html#token-bp-md"
+   },
+   {
+    "name": "bp-lg",
+    "kind": "폭 기준",
+    "hint": "데스크톱.",
+    "href": "tokens.html#token-bp-lg"
+   },
+   {
+    "name": "bp-xl",
+    "kind": "폭 기준",
+    "hint": "넓은 화면.",
+    "href": "tokens.html#token-bp-xl"
+   }
+  ],
+  "classes": [
+   {
+    "name": "ui-accordion",
+    "component": "Accordion"
+   },
+   {
+    "name": "ui-accordion__content",
+    "component": "Accordion"
+   },
+   {
+    "name": "ui-accordion__icon",
+    "component": "Accordion"
+   },
+   {
+    "name": "ui-accordion__inner",
+    "component": "Accordion"
+   },
+   {
+    "name": "ui-accordion__item",
+    "component": "Accordion"
+   },
+   {
+    "name": "ui-accordion__title",
+    "component": "Accordion"
+   },
+   {
+    "name": "ui-accordion__trigger",
+    "component": "Accordion"
+   },
+   {
+    "name": "ui-action-bar",
+    "component": "ActionBar"
+   },
+   {
+    "name": "ui-alert",
+    "component": "Alert"
+   },
+   {
+    "name": "ui-alert--danger",
+    "component": "Alert"
+   },
+   {
+    "name": "ui-alert--outline",
+    "component": "Alert"
+   },
+   {
+    "name": "ui-alert--success",
+    "component": "Alert"
+   },
+   {
+    "name": "ui-alert--warning",
+    "component": "Alert"
+   },
+   {
+    "name": "ui-alert__actions",
+    "component": "Alert"
+   },
+   {
+    "name": "ui-alert__body",
+    "component": "Alert"
+   },
+   {
+    "name": "ui-alert__text",
+    "component": "Alert"
+   },
+   {
+    "name": "ui-alert__title",
+    "component": "Alert"
+   },
+   {
+    "name": "ui-app-shell",
+    "component": "AppShell"
+   },
+   {
+    "name": "ui-app-shell--wide-detail",
+    "component": "AppShell"
+   },
+   {
+    "name": "ui-app-shell__actions",
+    "component": "AppShell"
+   },
+   {
+    "name": "ui-app-shell__detail",
+    "component": "AppShell"
+   },
+   {
+    "name": "ui-app-shell__detail-body",
+    "component": "AppShell"
+   },
+   {
+    "name": "ui-app-shell__detail-head",
+    "component": "AppShell"
+   },
+   {
+    "name": "ui-app-shell__detail-title",
+    "component": "AppShell"
+   },
+   {
+    "name": "ui-app-shell__drawer",
+    "component": "AppShell"
+   },
+   {
+    "name": "ui-app-shell__grid",
+    "component": "AppShell"
+   },
+   {
+    "name": "ui-app-shell__main",
+    "component": "AppShell"
+   },
+   {
+    "name": "ui-app-shell__side",
+    "component": "AppShell"
+   },
+   {
+    "name": "ui-app-shell__skip",
+    "component": "AppShell"
+   },
+   {
+    "name": "ui-app-shell__spacer",
+    "component": "AppShell"
+   },
+   {
+    "name": "ui-app-shell__title",
+    "component": "AppShell"
+   },
+   {
+    "name": "ui-app-shell__top",
+    "component": "AppShell"
+   },
+   {
+    "name": "ui-aspect",
+    "component": "AspectRatio"
+   },
+   {
+    "name": "ui-aspect--1-1",
+    "component": "AspectRatio"
+   },
+   {
+    "name": "ui-aspect--16-9",
+    "component": "AspectRatio"
+   },
+   {
+    "name": "ui-aspect--21-9",
+    "component": "AspectRatio"
+   },
+   {
+    "name": "ui-aspect--4-3",
+    "component": "AspectRatio"
+   },
+   {
+    "name": "ui-aspect__placeholder",
+    "component": "AspectRatio"
+   },
+   {
+    "name": "ui-avatar",
+    "component": "Avatar"
+   },
+   {
+    "name": "ui-avatar--lg",
+    "component": "Avatar"
+   },
+   {
+    "name": "ui-avatar--more",
+    "component": "Avatar"
+   },
+   {
+    "name": "ui-avatar--sm",
+    "component": "Avatar"
+   },
+   {
+    "name": "ui-avatar--xl",
+    "component": "Avatar"
+   },
+   {
+    "name": "ui-avatar-stack",
+    "component": "Avatar"
+   },
+   {
+    "name": "ui-avatar__status",
+    "component": "Avatar"
+   },
+   {
+    "name": "ui-avatar__status--away",
+    "component": "Avatar"
+   },
+   {
+    "name": "ui-avatar__status--busy",
+    "component": "Avatar"
+   },
+   {
+    "name": "ui-avatar__status--online",
+    "component": "Avatar"
+   },
+   {
+    "name": "ui-badge",
+    "component": "Badge"
+   },
+   {
+    "name": "ui-badge--accent",
+    "component": "Badge"
+   },
+   {
+    "name": "ui-badge--count",
+    "component": "Badge"
+   },
+   {
+    "name": "ui-badge--danger",
+    "component": "Badge"
+   },
+   {
+    "name": "ui-badge--info",
+    "component": "Badge"
+   },
+   {
+    "name": "ui-badge--ring",
+    "component": "Badge"
+   },
+   {
+    "name": "ui-badge--subtle",
+    "component": "Badge"
+   },
+   {
+    "name": "ui-badge--success",
+    "component": "Badge"
+   },
+   {
+    "name": "ui-badge--warning",
+    "component": "Badge"
+   },
+   {
+    "name": "ui-badge__dot",
+    "component": "Badge"
+   },
+   {
+    "name": "ui-badge__text",
+    "component": "Badge"
+   },
+   {
+    "name": "ui-banner",
+    "component": "Banner"
+   },
+   {
+    "name": "ui-banner--brand",
+    "component": "Banner"
+   },
+   {
+    "name": "ui-banner--danger",
+    "component": "Banner"
+   },
+   {
+    "name": "ui-banner--success",
+    "component": "Banner"
+   },
+   {
+    "name": "ui-banner--warning",
+    "component": "Banner"
+   },
+   {
+    "name": "ui-banner-stack",
+    "component": "Banner"
+   },
+   {
+    "name": "ui-banner__actions",
+    "component": "Banner"
+   },
+   {
+    "name": "ui-banner__close",
+    "component": "Banner"
+   },
+   {
+    "name": "ui-banner__icon",
+    "component": "Banner"
+   },
+   {
+    "name": "ui-banner__link",
+    "component": "Banner"
+   },
+   {
+    "name": "ui-banner__text",
+    "component": "Banner"
+   },
+   {
+    "name": "ui-banner__title",
+    "component": "Banner"
+   },
+   {
+    "name": "ui-blockquote",
+    "component": "Blockquote"
+   },
+   {
+    "name": "ui-blockquote--pull",
+    "component": "Blockquote"
+   },
+   {
+    "name": "ui-blockquote__body",
+    "component": "Blockquote"
+   },
+   {
+    "name": "ui-blockquote__cite",
+    "component": "Blockquote"
+   },
+   {
+    "name": "ui-blockquote__mark",
+    "component": "Blockquote"
+   },
+   {
+    "name": "ui-bottom-sheet",
+    "component": "BottomSheet"
+   },
+   {
+    "name": "ui-bottom-sheet--adaptive",
+    "component": "BottomSheet"
+   },
+   {
+    "name": "ui-bottom-sheet__body",
+    "component": "BottomSheet"
+   },
+   {
+    "name": "ui-bottom-sheet__close",
+    "component": "BottomSheet"
+   },
+   {
+    "name": "ui-bottom-sheet__foot",
+    "component": "BottomSheet"
+   },
+   {
+    "name": "ui-bottom-sheet__grabber",
+    "component": "BottomSheet"
+   },
+   {
+    "name": "ui-bottom-sheet__head",
+    "component": "BottomSheet"
+   },
+   {
+    "name": "ui-bottom-sheet__panel",
+    "component": "BottomSheet"
+   },
+   {
+    "name": "ui-bottom-sheet__title",
+    "component": "BottomSheet"
+   },
+   {
+    "name": "ui-breadcrumb__current",
+    "component": "Breadcrumb"
+   },
+   {
+    "name": "ui-breadcrumb__item",
+    "component": "Breadcrumb"
+   },
+   {
+    "name": "ui-breadcrumb__link",
+    "component": "Breadcrumb"
+   },
+   {
+    "name": "ui-breadcrumb__list",
+    "component": "Breadcrumb"
+   },
+   {
+    "name": "ui-breadcrumb__more",
+    "component": "Breadcrumb"
+   },
+   {
+    "name": "ui-breadcrumb__sep",
+    "component": "Breadcrumb"
+   },
+   {
+    "name": "ui-btn",
+    "component": "Button"
+   },
+   {
+    "name": "ui-btn--block",
+    "component": "Button"
+   },
+   {
+    "name": "ui-btn--danger",
+    "component": "Button"
+   },
+   {
+    "name": "ui-btn--ghost",
+    "component": "Button"
+   },
+   {
+    "name": "ui-btn--icon",
+    "component": "Button"
+   },
+   {
+    "name": "ui-btn--key",
+    "component": "Button"
+   },
+   {
+    "name": "ui-btn--lg",
+    "component": "Button"
+   },
+   {
+    "name": "ui-btn--primary",
+    "component": "Button"
+   },
+   {
+    "name": "ui-btn--secondary",
+    "component": "Button"
+   },
+   {
+    "name": "ui-btn--sm",
+    "component": "Button"
+   },
+   {
+    "name": "ui-btn--xs",
+    "component": "Button"
+   },
+   {
+    "name": "ui-button-group",
+    "component": "ButtonGroup"
+   },
+   {
+    "name": "ui-button-group--vertical",
+    "component": "ButtonGroup"
+   },
+   {
+    "name": "ui-calendar",
+    "component": "Calendar"
+   },
+   {
+    "name": "ui-calendar--fill",
+    "component": "Calendar"
+   },
+   {
+    "name": "ui-calendar--fixed",
+    "component": "Calendar"
+   },
+   {
+    "name": "ui-calendar__body",
+    "component": "Calendar"
+   },
+   {
+    "name": "ui-calendar__day",
+    "component": "Calendar"
+   },
+   {
+    "name": "ui-calendar__enter",
+    "component": "Calendar"
+   },
+   {
+    "name": "ui-calendar__ghost",
+    "component": "Calendar"
+   },
+   {
+    "name": "ui-calendar__grid",
+    "component": "Calendar"
+   },
+   {
+    "name": "ui-calendar__head",
+    "component": "Calendar"
+   },
+   {
+    "name": "ui-calendar__nav",
+    "component": "Calendar"
+   },
+   {
+    "name": "ui-calendar__nav--next",
+    "component": "Calendar"
+   },
+   {
+    "name": "ui-calendar__nav--prev",
+    "component": "Calendar"
+   },
+   {
+    "name": "ui-calendar__panes",
+    "component": "Calendar"
+   },
+   {
+    "name": "ui-calendar__pick",
+    "component": "Calendar"
+   },
+   {
+    "name": "ui-calendar__picker",
+    "component": "Calendar"
+   },
+   {
+    "name": "ui-calendar__title",
+    "component": "Calendar"
+   },
+   {
+    "name": "ui-card",
+    "component": "Card"
+   },
+   {
+    "name": "ui-card--compact",
+    "component": "Card"
+   },
+   {
+    "name": "ui-card--interactive",
+    "component": "Card"
+   },
+   {
+    "name": "ui-card--product",
+    "component": "Card"
+   },
+   {
+    "name": "ui-card--sunken",
+    "component": "Card"
+   },
+   {
+    "name": "ui-card__body",
+    "component": "Card"
+   },
+   {
+    "name": "ui-card__end",
+    "component": "Card"
+   },
+   {
+    "name": "ui-card__foot",
+    "component": "Card"
+   },
+   {
+    "name": "ui-card__head",
+    "component": "Card"
+   },
+   {
+    "name": "ui-card__meta",
+    "component": "Card"
+   },
+   {
+    "name": "ui-card__price",
+    "component": "Card"
+   },
+   {
+    "name": "ui-card__title",
+    "component": "Card"
+   },
+   {
+    "name": "ui-chat",
+    "component": "Chat"
+   },
+   {
+    "name": "ui-chat__actions",
+    "component": "Chat"
+   },
+   {
+    "name": "ui-chat__author",
+    "component": "Chat"
+   },
+   {
+    "name": "ui-chat__avatar",
+    "component": "Chat"
+   },
+   {
+    "name": "ui-chat__caret",
+    "component": "Chat"
+   },
+   {
+    "name": "ui-chat__cite",
+    "component": "Chat"
+   },
+   {
+    "name": "ui-chat__cites",
+    "component": "Chat"
+   },
+   {
+    "name": "ui-chat__day",
+    "component": "Chat"
+   },
+   {
+    "name": "ui-chat__foot",
+    "component": "Chat"
+   },
+   {
+    "name": "ui-chat__head",
+    "component": "Chat"
+   },
+   {
+    "name": "ui-chat__intro",
+    "component": "Chat"
+   },
+   {
+    "name": "ui-chat__jump",
+    "component": "Chat"
+   },
+   {
+    "name": "ui-chat__msg",
+    "component": "Chat"
+   },
+   {
+    "name": "ui-chat__msg--mine",
+    "component": "Chat"
+   },
+   {
+    "name": "ui-chat__note",
+    "component": "Chat"
+   },
+   {
+    "name": "ui-chat__retry",
+    "component": "Chat"
+   },
+   {
+    "name": "ui-chat__status",
+    "component": "Chat"
+   },
+   {
+    "name": "ui-chat__status--failed",
+    "component": "Chat"
+   },
+   {
+    "name": "ui-chat__suggest",
+    "component": "Chat"
+   },
+   {
+    "name": "ui-chat__text",
+    "component": "Chat"
+   },
+   {
+    "name": "ui-chat__time",
+    "component": "Chat"
+   },
+   {
+    "name": "ui-chat__typing",
+    "component": "Chat"
+   },
+   {
+    "name": "ui-check",
+    "component": "Checkbox"
+   },
+   {
+    "name": "ui-check__box",
+    "component": "Checkbox"
+   },
+   {
+    "name": "ui-check__dash",
+    "component": "Checkbox"
+   },
+   {
+    "name": "ui-check__desc",
+    "component": "Checkbox"
+   },
+   {
+    "name": "ui-check__text",
+    "component": "Checkbox"
+   },
+   {
+    "name": "ui-check__tick",
+    "component": "Checkbox"
+   },
+   {
+    "name": "ui-choice-group",
+    "component": "Checkbox"
+   },
+   {
+    "name": "ui-cluster",
+    "component": "Cluster"
+   },
+   {
+    "name": "ui-cluster--12",
+    "component": "Cluster"
+   },
+   {
+    "name": "ui-cluster--16",
+    "component": "Cluster"
+   },
+   {
+    "name": "ui-cluster--2",
+    "component": "Cluster"
+   },
+   {
+    "name": "ui-cluster--24",
+    "component": "Cluster"
+   },
+   {
+    "name": "ui-cluster--32",
+    "component": "Cluster"
+   },
+   {
+    "name": "ui-cluster--4",
+    "component": "Cluster"
+   },
+   {
+    "name": "ui-cluster--8",
+    "component": "Cluster"
+   },
+   {
+    "name": "ui-cluster--baseline",
+    "component": "Cluster"
+   },
+   {
+    "name": "ui-cluster--between",
+    "component": "Cluster"
+   },
+   {
+    "name": "ui-cluster--bottom",
+    "component": "Cluster"
+   },
+   {
+    "name": "ui-cluster--center",
+    "component": "Cluster"
+   },
+   {
+    "name": "ui-cluster--end",
+    "component": "Cluster"
+   },
+   {
+    "name": "ui-cluster--nowrap",
+    "component": "Cluster"
+   },
+   {
+    "name": "ui-cluster--start",
+    "component": "Cluster"
+   },
+   {
+    "name": "ui-cluster--top",
+    "component": "Cluster"
+   },
+   {
+    "name": "ui-code",
+    "component": "CodeBlock"
+   },
+   {
+    "name": "ui-code-block",
+    "component": "CodeBlock"
+   },
+   {
+    "name": "ui-code-block--wrap",
+    "component": "CodeBlock"
+   },
+   {
+    "name": "ui-code-block__body",
+    "component": "CodeBlock"
+   },
+   {
+    "name": "ui-code-block__copy",
+    "component": "CodeBlock"
+   },
+   {
+    "name": "ui-code-block__copy-icon",
+    "component": "CodeBlock"
+   },
+   {
+    "name": "ui-code-block__file",
+    "component": "CodeBlock"
+   },
+   {
+    "name": "ui-code-block__head",
+    "component": "CodeBlock"
+   },
+   {
+    "name": "ui-code-block__lang",
+    "component": "CodeBlock"
+   },
+   {
+    "name": "ui-code-block__line",
+    "component": "CodeBlock"
+   },
+   {
+    "name": "ui-code-block__more",
+    "component": "CodeBlock"
+   },
+   {
+    "name": "ui-code-block__sign",
+    "component": "CodeBlock"
+   },
+   {
+    "name": "ui-code-block__status",
+    "component": "CodeBlock"
+   },
+   {
+    "name": "ui-command-palette",
+    "component": "CommandPalette"
+   },
+   {
+    "name": "ui-command-palette__crumb",
+    "component": "CommandPalette"
+   },
+   {
+    "name": "ui-command-palette__empty",
+    "component": "CommandPalette"
+   },
+   {
+    "name": "ui-command-palette__foot",
+    "component": "CommandPalette"
+   },
+   {
+    "name": "ui-command-palette__group-label",
+    "component": "CommandPalette"
+   },
+   {
+    "name": "ui-command-palette__hint",
+    "component": "CommandPalette"
+   },
+   {
+    "name": "ui-command-palette__icon",
+    "component": "CommandPalette"
+   },
+   {
+    "name": "ui-command-palette__input",
+    "component": "CommandPalette"
+   },
+   {
+    "name": "ui-command-palette__item",
+    "component": "CommandPalette"
+   },
+   {
+    "name": "ui-command-palette__keys",
+    "component": "CommandPalette"
+   },
+   {
+    "name": "ui-command-palette__list",
+    "component": "CommandPalette"
+   },
+   {
+    "name": "ui-command-palette__mark",
+    "component": "CommandPalette"
+   },
+   {
+    "name": "ui-command-palette__name",
+    "component": "CommandPalette"
+   },
+   {
+    "name": "ui-command-palette__next",
+    "component": "CommandPalette"
+   },
+   {
+    "name": "ui-command-palette__panel",
+    "component": "CommandPalette"
+   },
+   {
+    "name": "ui-command-palette__search",
+    "component": "CommandPalette"
+   },
+   {
+    "name": "ui-command-palette__status",
+    "component": "CommandPalette"
+   },
+   {
+    "name": "ui-command-palette__text",
+    "component": "CommandPalette"
+   },
+   {
+    "name": "ui-composer",
+    "component": "Chat"
+   },
+   {
+    "name": "ui-composer__bar",
+    "component": "Chat"
+   },
+   {
+    "name": "ui-composer__hint",
+    "component": "Chat"
+   },
+   {
+    "name": "ui-composer__input",
+    "component": "Chat"
+   },
+   {
+    "name": "ui-composer__send",
+    "component": "Chat"
+   },
+   {
+    "name": "ui-composer__stop",
+    "component": "Chat"
+   },
+   {
+    "name": "ui-composer__tools",
+    "component": "Chat"
+   },
+   {
+    "name": "ui-container",
+    "component": "Container"
+   },
+   {
+    "name": "ui-container--fluid",
+    "component": "Container"
+   },
+   {
+    "name": "ui-container--prose",
+    "component": "Container"
+   },
+   {
+    "name": "ui-context-menu__sub",
+    "component": "ContextMenu"
+   },
+   {
+    "name": "ui-copy",
+    "component": "CopyButton"
+   },
+   {
+    "name": "ui-copy-text",
+    "component": "CopyButton"
+   },
+   {
+    "name": "ui-copy__bubble",
+    "component": "CopyButton"
+   },
+   {
+    "name": "ui-copy__icon",
+    "component": "CopyButton"
+   },
+   {
+    "name": "ui-datatable",
+    "component": "DataTable"
+   },
+   {
+    "name": "ui-datatable__bulk",
+    "component": "DataTable"
+   },
+   {
+    "name": "ui-datatable__bulk-actions",
+    "component": "DataTable"
+   },
+   {
+    "name": "ui-datatable__bulk-end",
+    "component": "DataTable"
+   },
+   {
+    "name": "ui-datatable__count",
+    "component": "DataTable"
+   },
+   {
+    "name": "ui-datatable__filters",
+    "component": "DataTable"
+   },
+   {
+    "name": "ui-datatable__foot",
+    "component": "DataTable"
+   },
+   {
+    "name": "ui-datatable__foot-end",
+    "component": "DataTable"
+   },
+   {
+    "name": "ui-datatable__head",
+    "component": "DataTable"
+   },
+   {
+    "name": "ui-datatable__range",
+    "component": "DataTable"
+   },
+   {
+    "name": "ui-datatable__search",
+    "component": "DataTable"
+   },
+   {
+    "name": "ui-datatable__size",
+    "component": "DataTable"
+   },
+   {
+    "name": "ui-datatable__toolbar",
+    "component": "DataTable"
+   },
+   {
+    "name": "ui-datatable__tools",
+    "component": "DataTable"
+   },
+   {
+    "name": "ui-date-input__clear",
+    "component": "DateInput"
+   },
+   {
+    "name": "ui-date-input__open",
+    "component": "DateInput"
+   },
+   {
+    "name": "ui-date-input__quick",
+    "component": "DateInput"
+   },
+   {
+    "name": "ui-date-range-input__box",
+    "component": "DateRangeInput"
+   },
+   {
+    "name": "ui-date-range-input__clear",
+    "component": "DateRangeInput"
+   },
+   {
+    "name": "ui-date-range-input__field",
+    "component": "DateRangeInput"
+   },
+   {
+    "name": "ui-date-range-input__main",
+    "component": "DateRangeInput"
+   },
+   {
+    "name": "ui-date-range-input__open",
+    "component": "DateRangeInput"
+   },
+   {
+    "name": "ui-date-range-input__presets",
+    "component": "DateRangeInput"
+   },
+   {
+    "name": "ui-date-range-input__sep",
+    "component": "DateRangeInput"
+   },
+   {
+    "name": "ui-date-range-input__status",
+    "component": "DateRangeInput"
+   },
+   {
+    "name": "ui-datetime-input__clear",
+    "component": "DateTimeInput"
+   },
+   {
+    "name": "ui-datetime-input__row",
+    "component": "DateTimeInput"
+   },
+   {
+    "name": "ui-datetime-input__tz",
+    "component": "DateTimeInput"
+   },
+   {
+    "name": "ui-datetime-input__tz-inline",
+    "component": "DateTimeInput"
+   },
+   {
+    "name": "ui-diagram",
+    "component": "Diagram"
+   },
+   {
+    "name": "ui-diagram--bare",
+    "component": "Diagram"
+   },
+   {
+    "name": "ui-diagram__budget",
+    "component": "Diagram"
+   },
+   {
+    "name": "ui-diagram__caption",
+    "component": "Diagram"
+   },
+   {
+    "name": "ui-diagram__dot",
+    "component": "Diagram"
+   },
+   {
+    "name": "ui-diagram__dot--focal",
+    "component": "Diagram"
+   },
+   {
+    "name": "ui-diagram__dot-ring",
+    "component": "Diagram"
+   },
+   {
+    "name": "ui-diagram__dot-ring--focal",
+    "component": "Diagram"
+   },
+   {
+    "name": "ui-diagram__edge",
+    "component": "Diagram"
+   },
+   {
+    "name": "ui-diagram__edge--async",
+    "component": "Diagram"
+   },
+   {
+    "name": "ui-diagram__edge--focal",
+    "component": "Diagram"
+   },
+   {
+    "name": "ui-diagram__edge--link",
+    "component": "Diagram"
+   },
+   {
+    "name": "ui-diagram__frame",
+    "component": "Diagram"
+   },
+   {
+    "name": "ui-diagram__head",
+    "component": "Diagram"
+   },
+   {
+    "name": "ui-diagram__head--focal",
+    "component": "Diagram"
+   },
+   {
+    "name": "ui-diagram__head--link",
+    "component": "Diagram"
+   },
+   {
+    "name": "ui-diagram__label",
+    "component": "Diagram"
+   },
+   {
+    "name": "ui-diagram__label--focal",
+    "component": "Diagram"
+   },
+   {
+    "name": "ui-diagram__label--ko",
+    "component": "Diagram"
+   },
+   {
+    "name": "ui-diagram__label--link",
+    "component": "Diagram"
+   },
+   {
+    "name": "ui-diagram__label-mask",
+    "component": "Diagram"
+   },
+   {
+    "name": "ui-diagram__legend-text",
+    "component": "Diagram"
+   },
+   {
+    "name": "ui-diagram__lifeline",
+    "component": "Diagram"
+   },
+   {
+    "name": "ui-diagram__name",
+    "component": "Diagram"
+   },
+   {
+    "name": "ui-diagram__node",
+    "component": "Diagram"
+   },
+   {
+    "name": "ui-diagram__node--async",
+    "component": "Diagram"
+   },
+   {
+    "name": "ui-diagram__node--external",
+    "component": "Diagram"
+   },
+   {
+    "name": "ui-diagram__node--focal",
+    "component": "Diagram"
+   },
+   {
+    "name": "ui-diagram__node--store",
+    "component": "Diagram"
+   },
+   {
+    "name": "ui-diagram__node-mask",
+    "component": "Diagram"
+   },
+   {
+    "name": "ui-diagram__note-text",
+    "component": "Diagram"
+   },
+   {
+    "name": "ui-diagram__overflow-hint",
+    "component": "Diagram"
+   },
+   {
+    "name": "ui-diagram__row-label",
+    "component": "Diagram"
+   },
+   {
+    "name": "ui-diagram__rule",
+    "component": "Diagram"
+   },
+   {
+    "name": "ui-diagram__scroll",
+    "component": "Diagram"
+   },
+   {
+    "name": "ui-diagram__sub",
+    "component": "Diagram"
+   },
+   {
+    "name": "ui-diagram__svg",
+    "component": "Diagram"
+   },
+   {
+    "name": "ui-diagram__tag",
+    "component": "Diagram"
+   },
+   {
+    "name": "ui-diagram__tag--focal",
+    "component": "Diagram"
+   },
+   {
+    "name": "ui-diagram__tag-text",
+    "component": "Diagram"
+   },
+   {
+    "name": "ui-diagram__tag-text--focal",
+    "component": "Diagram"
+   },
+   {
+    "name": "ui-diagram__zone",
+    "component": "Diagram"
+   },
+   {
+    "name": "ui-diagram__zone-label",
+    "component": "Diagram"
+   },
+   {
+    "name": "ui-dialog",
+    "component": "Dialog"
+   },
+   {
+    "name": "ui-dialog--lg",
+    "component": "Dialog"
+   },
+   {
+    "name": "ui-dialog__body",
+    "component": "Dialog"
+   },
+   {
+    "name": "ui-dialog__close",
+    "component": "Dialog"
+   },
+   {
+    "name": "ui-dialog__foot",
+    "component": "Dialog"
+   },
+   {
+    "name": "ui-dialog__head",
+    "component": "Dialog"
+   },
+   {
+    "name": "ui-dialog__title",
+    "component": "Dialog"
+   },
+   {
+    "name": "ui-divider",
+    "component": "Divider"
+   },
+   {
+    "name": "ui-divider--label",
+    "component": "Divider"
+   },
+   {
+    "name": "ui-divider--strong",
+    "component": "Divider"
+   },
+   {
+    "name": "ui-divider--vertical",
+    "component": "Divider"
+   },
+   {
+    "name": "ui-divider__label",
+    "component": "Divider"
+   },
+   {
+    "name": "ui-do-dont",
+    "component": "DoDont"
+   },
+   {
+    "name": "ui-do-dont__body",
+    "component": "DoDont"
+   },
+   {
+    "name": "ui-do-dont__example",
+    "component": "DoDont"
+   },
+   {
+    "name": "ui-do-dont__item",
+    "component": "DoDont"
+   },
+   {
+    "name": "ui-do-dont__item--dont",
+    "component": "DoDont"
+   },
+   {
+    "name": "ui-do-dont__list",
+    "component": "DoDont"
+   },
+   {
+    "name": "ui-do-dont__text",
+    "component": "DoDont"
+   },
+   {
+    "name": "ui-do-dont__verdict",
+    "component": "DoDont"
+   },
+   {
+    "name": "ui-drawer",
+    "component": "Drawer"
+   },
+   {
+    "name": "ui-drawer--bottom",
+    "component": "Drawer"
+   },
+   {
+    "name": "ui-drawer--left",
+    "component": "Drawer"
+   },
+   {
+    "name": "ui-drawer__back",
+    "component": "Drawer"
+   },
+   {
+    "name": "ui-drawer__body",
+    "component": "Drawer"
+   },
+   {
+    "name": "ui-drawer__close",
+    "component": "Drawer"
+   },
+   {
+    "name": "ui-drawer__foot",
+    "component": "Drawer"
+   },
+   {
+    "name": "ui-drawer__head",
+    "component": "Drawer"
+   },
+   {
+    "name": "ui-drawer__title",
+    "component": "Drawer"
+   },
+   {
+    "name": "ui-empty",
+    "component": "EmptyState"
+   },
+   {
+    "name": "ui-empty--compact",
+    "component": "EmptyState"
+   },
+   {
+    "name": "ui-empty__actions",
+    "component": "EmptyState"
+   },
+   {
+    "name": "ui-empty__mark",
+    "component": "EmptyState"
+   },
+   {
+    "name": "ui-empty__mark--art",
+    "component": "EmptyState"
+   },
+   {
+    "name": "ui-empty__mark--wiggle",
+    "component": "EmptyState"
+   },
+   {
+    "name": "ui-empty__text",
+    "component": "EmptyState"
+   },
+   {
+    "name": "ui-empty__title",
+    "component": "EmptyState"
+   },
+   {
+    "name": "ui-example",
+    "component": "Example"
+   },
+   {
+    "name": "ui-example__bar",
+    "component": "Example"
+   },
+   {
+    "name": "ui-example__canvas",
+    "component": "Example"
+   },
+   {
+    "name": "ui-example__code",
+    "component": "Example"
+   },
+   {
+    "name": "ui-example__controls",
+    "component": "Example"
+   },
+   {
+    "name": "ui-example__frame",
+    "component": "Example"
+   },
+   {
+    "name": "ui-example__stage",
+    "component": "Example"
+   },
+   {
+    "name": "ui-example__title",
+    "component": "Example"
+   },
+   {
+    "name": "ui-example__toggle",
+    "component": "Example"
+   },
+   {
+    "name": "ui-field",
+    "component": "TextField"
+   },
+   {
+    "name": "ui-field__count",
+    "component": "TextField"
+   },
+   {
+    "name": "ui-field__error",
+    "component": "TextField"
+   },
+   {
+    "name": "ui-field__help",
+    "component": "TextField"
+   },
+   {
+    "name": "ui-field__label",
+    "component": "TextField"
+   },
+   {
+    "name": "ui-filter-bar",
+    "component": "FilterBar"
+   },
+   {
+    "name": "ui-filter-bar__action-label",
+    "component": "FilterBar"
+   },
+   {
+    "name": "ui-filter-bar__actions",
+    "component": "FilterBar"
+   },
+   {
+    "name": "ui-filter-bar__group",
+    "component": "FilterBar"
+   },
+   {
+    "name": "ui-filter-bar__label",
+    "component": "FilterBar"
+   },
+   {
+    "name": "ui-filter-bar__search",
+    "component": "FilterBar"
+   },
+   {
+    "name": "ui-filter-bar__sep",
+    "component": "FilterBar"
+   },
+   {
+    "name": "ui-filter-bar__sheet",
+    "component": "FilterBar"
+   },
+   {
+    "name": "ui-filter-bar__sheet-actions",
+    "component": "FilterBar"
+   },
+   {
+    "name": "ui-filter-bar__sheet-toggle",
+    "component": "FilterBar"
+   },
+   {
+    "name": "ui-form-layout",
+    "component": "FormLayout"
+   },
+   {
+    "name": "ui-form-layout__actions",
+    "component": "FormLayout"
+   },
+   {
+    "name": "ui-form-layout__actions--sticky",
+    "component": "FormLayout"
+   },
+   {
+    "name": "ui-form-layout__desc",
+    "component": "FormLayout"
+   },
+   {
+    "name": "ui-form-layout__errors",
+    "component": "FormLayout"
+   },
+   {
+    "name": "ui-form-layout__group",
+    "component": "FormLayout"
+   },
+   {
+    "name": "ui-form-layout__legend",
+    "component": "FormLayout"
+   },
+   {
+    "name": "ui-form-layout__row",
+    "component": "FormLayout"
+   },
+   {
+    "name": "ui-form-layout__row--3",
+    "component": "FormLayout"
+   },
+   {
+    "name": "ui-form-layout__summary",
+    "component": "FormLayout"
+   },
+   {
+    "name": "ui-grid",
+    "component": "Grid"
+   },
+   {
+    "name": "ui-grid--12",
+    "component": "Grid"
+   },
+   {
+    "name": "ui-grid--2",
+    "component": "Grid"
+   },
+   {
+    "name": "ui-grid--3",
+    "component": "Grid"
+   },
+   {
+    "name": "ui-grid--4",
+    "component": "Grid"
+   },
+   {
+    "name": "ui-grid--6",
+    "component": "Grid"
+   },
+   {
+    "name": "ui-grid--auto",
+    "component": "Grid"
+   },
+   {
+    "name": "ui-grid--gap-12",
+    "component": "Grid"
+   },
+   {
+    "name": "ui-grid--gap-16",
+    "component": "Grid"
+   },
+   {
+    "name": "ui-grid--gap-24",
+    "component": "Grid"
+   },
+   {
+    "name": "ui-grid--gap-32",
+    "component": "Grid"
+   },
+   {
+    "name": "ui-grid--gap-8",
+    "component": "Grid"
+   },
+   {
+    "name": "ui-grid--top",
+    "component": "Grid"
+   },
+   {
+    "name": "ui-grid__full",
+    "component": "Grid"
+   },
+   {
+    "name": "ui-grid__span-10",
+    "component": "Grid"
+   },
+   {
+    "name": "ui-grid__span-12",
+    "component": "Grid"
+   },
+   {
+    "name": "ui-grid__span-2",
+    "component": "Grid"
+   },
+   {
+    "name": "ui-grid__span-3",
+    "component": "Grid"
+   },
+   {
+    "name": "ui-grid__span-4",
+    "component": "Grid"
+   },
+   {
+    "name": "ui-grid__span-5",
+    "component": "Grid"
+   },
+   {
+    "name": "ui-grid__span-6",
+    "component": "Grid"
+   },
+   {
+    "name": "ui-grid__span-7",
+    "component": "Grid"
+   },
+   {
+    "name": "ui-grid__span-8",
+    "component": "Grid"
+   },
+   {
+    "name": "ui-grid__span-9",
+    "component": "Grid"
+   },
+   {
+    "name": "ui-heading",
+    "component": "Heading"
+   },
+   {
+    "name": "ui-heading--1",
+    "component": "Heading"
+   },
+   {
+    "name": "ui-heading--2",
+    "component": "Heading"
+   },
+   {
+    "name": "ui-heading--3",
+    "component": "Heading"
+   },
+   {
+    "name": "ui-heading--4",
+    "component": "Heading"
+   },
+   {
+    "name": "ui-heading--display",
+    "component": "Heading"
+   },
+   {
+    "name": "ui-heading--display-lg",
+    "component": "Heading"
+   },
+   {
+    "name": "ui-heading-group",
+    "component": "Heading"
+   },
+   {
+    "name": "ui-heading-row",
+    "component": "Heading"
+   },
+   {
+    "name": "ui-heading-row__actions",
+    "component": "Heading"
+   },
+   {
+    "name": "ui-heading__desc",
+    "component": "Heading"
+   },
+   {
+    "name": "ui-heading__eyebrow",
+    "component": "Heading"
+   },
+   {
+    "name": "ui-hover-card",
+    "component": "HoverCard"
+   },
+   {
+    "name": "ui-hover-card-anchor",
+    "component": "HoverCard"
+   },
+   {
+    "name": "ui-hover-card__body",
+    "component": "HoverCard"
+   },
+   {
+    "name": "ui-hover-card__foot",
+    "component": "HoverCard"
+   },
+   {
+    "name": "ui-hover-card__head",
+    "component": "HoverCard"
+   },
+   {
+    "name": "ui-hover-card__meta",
+    "component": "HoverCard"
+   },
+   {
+    "name": "ui-hover-card__name",
+    "component": "HoverCard"
+   },
+   {
+    "name": "ui-hover-card__who",
+    "component": "HoverCard"
+   },
+   {
+    "name": "ui-icon",
+    "component": "Icon"
+   },
+   {
+    "name": "ui-icon--lg",
+    "component": "Icon"
+   },
+   {
+    "name": "ui-icon--muted",
+    "component": "Icon"
+   },
+   {
+    "name": "ui-icon--sm",
+    "component": "Icon"
+   },
+   {
+    "name": "ui-inline-confirm",
+    "component": "InlineConfirm"
+   },
+   {
+    "name": "ui-inline-confirm__actions",
+    "component": "InlineConfirm"
+   },
+   {
+    "name": "ui-inline-confirm__box",
+    "component": "InlineConfirm"
+   },
+   {
+    "name": "ui-inline-confirm__error",
+    "component": "InlineConfirm"
+   },
+   {
+    "name": "ui-inline-confirm__text",
+    "component": "InlineConfirm"
+   },
+   {
+    "name": "ui-input",
+    "component": "TextField"
+   },
+   {
+    "name": "ui-input--lg",
+    "component": "TextField"
+   },
+   {
+    "name": "ui-input--sm",
+    "component": "TextField"
+   },
+   {
+    "name": "ui-input-wrap",
+    "component": "TextField"
+   },
+   {
+    "name": "ui-input-wrap__end",
+    "component": "TextField"
+   },
+   {
+    "name": "ui-kbd",
+    "component": "Kbd"
+   },
+   {
+    "name": "ui-kbd--lg",
+    "component": "Kbd"
+   },
+   {
+    "name": "ui-kbd--sm",
+    "component": "Kbd"
+   },
+   {
+    "name": "ui-kbd-combo",
+    "component": "Kbd"
+   },
+   {
+    "name": "ui-kbd-combo__sep",
+    "component": "Kbd"
+   },
+   {
+    "name": "ui-link",
+    "component": "Link"
+   },
+   {
+    "name": "ui-link--external",
+    "component": "Link"
+   },
+   {
+    "name": "ui-link--more",
+    "component": "Link"
+   },
+   {
+    "name": "ui-link--subtle",
+    "component": "Link"
+   },
+   {
+    "name": "ui-link__ext",
+    "component": "Link"
+   },
+   {
+    "name": "ui-list",
+    "component": "List"
+   },
+   {
+    "name": "ui-list--card",
+    "component": "List"
+   },
+   {
+    "name": "ui-list--divided",
+    "component": "List"
+   },
+   {
+    "name": "ui-list__actions",
+    "component": "List"
+   },
+   {
+    "name": "ui-list__body",
+    "component": "List"
+   },
+   {
+    "name": "ui-list__description",
+    "component": "List"
+   },
+   {
+    "name": "ui-list__description--truncate",
+    "component": "List"
+   },
+   {
+    "name": "ui-list__heading",
+    "component": "List"
+   },
+   {
+    "name": "ui-list__leading",
+    "component": "List"
+   },
+   {
+    "name": "ui-list__meta",
+    "component": "List"
+   },
+   {
+    "name": "ui-list__row",
+    "component": "List"
+   },
+   {
+    "name": "ui-list__title",
+    "component": "List"
+   },
+   {
+    "name": "ui-list__title--truncate",
+    "component": "List"
+   },
+   {
+    "name": "ui-loading",
+    "component": "Spinner"
+   },
+   {
+    "name": "ui-mark",
+    "component": "Text"
+   },
+   {
+    "name": "ui-menu",
+    "component": "Menu"
+   },
+   {
+    "name": "ui-menu--end",
+    "component": "Menu"
+   },
+   {
+    "name": "ui-menu-anchor",
+    "component": "Menu"
+   },
+   {
+    "name": "ui-menu__check",
+    "component": "Menu"
+   },
+   {
+    "name": "ui-menu__item",
+    "component": "Menu"
+   },
+   {
+    "name": "ui-menu__item--danger",
+    "component": "Menu"
+   },
+   {
+    "name": "ui-menu__label",
+    "component": "Menu"
+   },
+   {
+    "name": "ui-menu__sep",
+    "component": "Menu"
+   },
+   {
+    "name": "ui-menu__text",
+    "component": "Menu"
+   },
+   {
+    "name": "ui-metadata",
+    "component": "MetadataList"
+   },
+   {
+    "name": "ui-metadata--columns",
+    "component": "MetadataList"
+   },
+   {
+    "name": "ui-metadata--horizontal",
+    "component": "MetadataList"
+   },
+   {
+    "name": "ui-metadata__copy",
+    "component": "MetadataList"
+   },
+   {
+    "name": "ui-metadata__empty",
+    "component": "MetadataList"
+   },
+   {
+    "name": "ui-metadata__item",
+    "component": "MetadataList"
+   },
+   {
+    "name": "ui-metadata__value",
+    "component": "MetadataList"
+   },
+   {
+    "name": "ui-mobile-menu",
+    "component": "MobileNav"
+   },
+   {
+    "name": "ui-mobile-menu__body",
+    "component": "MobileNav"
+   },
+   {
+    "name": "ui-mobile-menu__foot",
+    "component": "MobileNav"
+   },
+   {
+    "name": "ui-mobile-menu__group-title",
+    "component": "MobileNav"
+   },
+   {
+    "name": "ui-mobile-menu__head",
+    "component": "MobileNav"
+   },
+   {
+    "name": "ui-mobile-menu__link",
+    "component": "MobileNav"
+   },
+   {
+    "name": "ui-mobile-menu__list",
+    "component": "MobileNav"
+   },
+   {
+    "name": "ui-mobile-menu__panel",
+    "component": "MobileNav"
+   },
+   {
+    "name": "ui-mobile-menu__title",
+    "component": "MobileNav"
+   },
+   {
+    "name": "ui-mobile-nav",
+    "component": "MobileNav"
+   },
+   {
+    "name": "ui-mobile-nav--fixed",
+    "component": "MobileNav"
+   },
+   {
+    "name": "ui-mobile-nav__badge",
+    "component": "MobileNav"
+   },
+   {
+    "name": "ui-mobile-nav__icon",
+    "component": "MobileNav"
+   },
+   {
+    "name": "ui-mobile-nav__item",
+    "component": "MobileNav"
+   },
+   {
+    "name": "ui-mobile-nav__label",
+    "component": "MobileNav"
+   },
+   {
+    "name": "ui-number-input",
+    "component": "NumberInput"
+   },
+   {
+    "name": "ui-number-input--block",
+    "component": "NumberInput"
+   },
+   {
+    "name": "ui-number-input--lg",
+    "component": "NumberInput"
+   },
+   {
+    "name": "ui-number-input--sm",
+    "component": "NumberInput"
+   },
+   {
+    "name": "ui-number-input__btn",
+    "component": "NumberInput"
+   },
+   {
+    "name": "ui-number-input__input",
+    "component": "NumberInput"
+   },
+   {
+    "name": "ui-number-input__minus",
+    "component": "NumberInput"
+   },
+   {
+    "name": "ui-number-input__plus",
+    "component": "NumberInput"
+   },
+   {
+    "name": "ui-number-input__unit",
+    "component": "NumberInput"
+   },
+   {
+    "name": "ui-otp-input",
+    "component": "OtpInput"
+   },
+   {
+    "name": "ui-otp-input__cell",
+    "component": "OtpInput"
+   },
+   {
+    "name": "ui-otp-input__cells",
+    "component": "OtpInput"
+   },
+   {
+    "name": "ui-otp-input__resend",
+    "component": "OtpInput"
+   },
+   {
+    "name": "ui-overflow",
+    "component": "OverflowList"
+   },
+   {
+    "name": "ui-overflow__item",
+    "component": "OverflowList"
+   },
+   {
+    "name": "ui-overflow__measure",
+    "component": "OverflowList"
+   },
+   {
+    "name": "ui-overflow__more",
+    "component": "OverflowList"
+   },
+   {
+    "name": "ui-overflow__panel",
+    "component": "OverflowList"
+   },
+   {
+    "name": "ui-overflow__panel-list",
+    "component": "OverflowList"
+   },
+   {
+    "name": "ui-overflow__track",
+    "component": "OverflowList"
+   },
+   {
+    "name": "ui-pagination",
+    "component": "Pagination"
+   },
+   {
+    "name": "ui-pagination--compact",
+    "component": "Pagination"
+   },
+   {
+    "name": "ui-pagination__gap",
+    "component": "Pagination"
+   },
+   {
+    "name": "ui-pagination__list",
+    "component": "Pagination"
+   },
+   {
+    "name": "ui-pagination__nav",
+    "component": "Pagination"
+   },
+   {
+    "name": "ui-pagination__page",
+    "component": "Pagination"
+   },
+   {
+    "name": "ui-pagination__position",
+    "component": "Pagination"
+   },
+   {
+    "name": "ui-pagination__range",
+    "component": "Pagination"
+   },
+   {
+    "name": "ui-pagination__summary",
+    "component": "Pagination"
+   },
+   {
+    "name": "ui-popover",
+    "component": "Popover"
+   },
+   {
+    "name": "ui-popover--end",
+    "component": "Popover"
+   },
+   {
+    "name": "ui-popover--top",
+    "component": "Popover"
+   },
+   {
+    "name": "ui-popover-anchor",
+    "component": "Popover"
+   },
+   {
+    "name": "ui-popover__body",
+    "component": "Popover"
+   },
+   {
+    "name": "ui-popover__foot",
+    "component": "Popover"
+   },
+   {
+    "name": "ui-popover__title",
+    "component": "Popover"
+   },
+   {
+    "name": "ui-progress",
+    "component": "Progress"
+   },
+   {
+    "name": "ui-progress--danger",
+    "component": "Progress"
+   },
+   {
+    "name": "ui-progress--sm",
+    "component": "Progress"
+   },
+   {
+    "name": "ui-progress--success",
+    "component": "Progress"
+   },
+   {
+    "name": "ui-progress--warning",
+    "component": "Progress"
+   },
+   {
+    "name": "ui-progress-field",
+    "component": "Progress"
+   },
+   {
+    "name": "ui-progress-field__head",
+    "component": "Progress"
+   },
+   {
+    "name": "ui-progress-field__label",
+    "component": "Progress"
+   },
+   {
+    "name": "ui-progress-field__value",
+    "component": "Progress"
+   },
+   {
+    "name": "ui-progress-steps",
+    "component": "Progress"
+   },
+   {
+    "name": "ui-progress-steps__step",
+    "component": "Progress"
+   },
+   {
+    "name": "ui-progress-track",
+    "component": "Progress"
+   },
+   {
+    "name": "ui-progress__bar",
+    "component": "Progress"
+   },
+   {
+    "name": "ui-progress__mark",
+    "component": "Progress"
+   },
+   {
+    "name": "ui-progress__mark-label",
+    "component": "Progress"
+   },
+   {
+    "name": "ui-radio",
+    "component": "Checkbox"
+   },
+   {
+    "name": "ui-radio__dot",
+    "component": "Checkbox"
+   },
+   {
+    "name": "ui-reveal",
+    "component": "Skeleton"
+   },
+   {
+    "name": "ui-row-list",
+    "component": "RowList"
+   },
+   {
+    "name": "ui-row-list__cell",
+    "component": "RowList"
+   },
+   {
+    "name": "ui-row-list__cell--accent",
+    "component": "RowList"
+   },
+   {
+    "name": "ui-row-list__cell--end",
+    "component": "RowList"
+   },
+   {
+    "name": "ui-row-list__cell--strong",
+    "component": "RowList"
+   },
+   {
+    "name": "ui-row-list__head",
+    "component": "RowList"
+   },
+   {
+    "name": "ui-row-list__kind",
+    "component": "RowList"
+   },
+   {
+    "name": "ui-row-list__mark",
+    "component": "RowList"
+   },
+   {
+    "name": "ui-row-list__more",
+    "component": "RowList"
+   },
+   {
+    "name": "ui-row-list__row",
+    "component": "RowList"
+   },
+   {
+    "name": "ui-row-list__rows",
+    "component": "RowList"
+   },
+   {
+    "name": "ui-row-list__title",
+    "component": "RowList"
+   },
+   {
+    "name": "ui-scroll-area",
+    "component": "ScrollArea"
+   },
+   {
+    "name": "ui-scroll-area--horizontal",
+    "component": "ScrollArea"
+   },
+   {
+    "name": "ui-section",
+    "component": "Section"
+   },
+   {
+    "name": "ui-section--divided",
+    "component": "Section"
+   },
+   {
+    "name": "ui-section-summary__count",
+    "component": "SectionSummary"
+   },
+   {
+    "name": "ui-section-summary__item",
+    "component": "SectionSummary"
+   },
+   {
+    "name": "ui-section-summary__item--danger",
+    "component": "SectionSummary"
+   },
+   {
+    "name": "ui-section-summary__item--info",
+    "component": "SectionSummary"
+   },
+   {
+    "name": "ui-section-summary__item--success",
+    "component": "SectionSummary"
+   },
+   {
+    "name": "ui-section-summary__item--warning",
+    "component": "SectionSummary"
+   },
+   {
+    "name": "ui-section-summary__label",
+    "component": "SectionSummary"
+   },
+   {
+    "name": "ui-section-summary__list",
+    "component": "SectionSummary"
+   },
+   {
+    "name": "ui-section__actions",
+    "component": "Section"
+   },
+   {
+    "name": "ui-section__count",
+    "component": "Section"
+   },
+   {
+    "name": "ui-section__desc",
+    "component": "Section"
+   },
+   {
+    "name": "ui-section__eyebrow",
+    "component": "Section"
+   },
+   {
+    "name": "ui-section__header",
+    "component": "Section"
+   },
+   {
+    "name": "ui-section__heading",
+    "component": "Section"
+   },
+   {
+    "name": "ui-section__none",
+    "component": "Section"
+   },
+   {
+    "name": "ui-section__title",
+    "component": "Section"
+   },
+   {
+    "name": "ui-section__titleline",
+    "component": "Section"
+   },
+   {
+    "name": "ui-segmented",
+    "component": "SegmentedControl"
+   },
+   {
+    "name": "ui-segmented--block",
+    "component": "SegmentedControl"
+   },
+   {
+    "name": "ui-segmented--sm",
+    "component": "SegmentedControl"
+   },
+   {
+    "name": "ui-segmented__input",
+    "component": "SegmentedControl"
+   },
+   {
+    "name": "ui-segmented__item",
+    "component": "SegmentedControl"
+   },
+   {
+    "name": "ui-segmented__item--icon",
+    "component": "SegmentedControl"
+   },
+   {
+    "name": "ui-segmented__thumb",
+    "component": "SegmentedControl"
+   },
+   {
+    "name": "ui-select",
+    "component": "Select"
+   },
+   {
+    "name": "ui-select--lg",
+    "component": "Select"
+   },
+   {
+    "name": "ui-select--sm",
+    "component": "Select"
+   },
+   {
+    "name": "ui-select-wrap",
+    "component": "Select"
+   },
+   {
+    "name": "ui-selectable-card",
+    "component": "SelectableCard"
+   },
+   {
+    "name": "ui-selectable-card-group",
+    "component": "SelectableCard"
+   },
+   {
+    "name": "ui-selectable-card__body",
+    "component": "SelectableCard"
+   },
+   {
+    "name": "ui-selectable-card__desc",
+    "component": "SelectableCard"
+   },
+   {
+    "name": "ui-selectable-card__head",
+    "component": "SelectableCard"
+   },
+   {
+    "name": "ui-selectable-card__input",
+    "component": "SelectableCard"
+   },
+   {
+    "name": "ui-selectable-card__list",
+    "component": "SelectableCard"
+   },
+   {
+    "name": "ui-selectable-card__mark",
+    "component": "SelectableCard"
+   },
+   {
+    "name": "ui-selectable-card__price",
+    "component": "SelectableCard"
+   },
+   {
+    "name": "ui-sidebar",
+    "component": "SidebarNav"
+   },
+   {
+    "name": "ui-sidebar__brand",
+    "component": "SidebarNav"
+   },
+   {
+    "name": "ui-sidebar__chevron",
+    "component": "SidebarNav"
+   },
+   {
+    "name": "ui-sidebar__count",
+    "component": "SidebarNav"
+   },
+   {
+    "name": "ui-sidebar__count--danger",
+    "component": "SidebarNav"
+   },
+   {
+    "name": "ui-sidebar__group",
+    "component": "SidebarNav"
+   },
+   {
+    "name": "ui-sidebar__group-title",
+    "component": "SidebarNav"
+   },
+   {
+    "name": "ui-sidebar__item",
+    "component": "SidebarNav"
+   },
+   {
+    "name": "ui-sidebar__label",
+    "component": "SidebarNav"
+   },
+   {
+    "name": "ui-sidebar__list",
+    "component": "SidebarNav"
+   },
+   {
+    "name": "ui-sidebar__logo",
+    "component": "SidebarNav"
+   },
+   {
+    "name": "ui-sidebar__sub",
+    "component": "SidebarNav"
+   },
+   {
+    "name": "ui-sidebar__sublink",
+    "component": "SidebarNav"
+   },
+   {
+    "name": "ui-skeleton",
+    "component": "Skeleton"
+   },
+   {
+    "name": "ui-skeleton--block",
+    "component": "Skeleton"
+   },
+   {
+    "name": "ui-skeleton--circle",
+    "component": "Skeleton"
+   },
+   {
+    "name": "ui-skeleton--text",
+    "component": "Skeleton"
+   },
+   {
+    "name": "ui-skeleton--title",
+    "component": "Skeleton"
+   },
+   {
+    "name": "ui-slider",
+    "component": "Slider"
+   },
+   {
+    "name": "ui-slider__head",
+    "component": "Slider"
+   },
+   {
+    "name": "ui-slider__input",
+    "component": "Slider"
+   },
+   {
+    "name": "ui-slider__label",
+    "component": "Slider"
+   },
+   {
+    "name": "ui-slider__scale",
+    "component": "Slider"
+   },
+   {
+    "name": "ui-slider__value",
+    "component": "Slider"
+   },
+   {
+    "name": "ui-spinner",
+    "component": "Spinner"
+   },
+   {
+    "name": "ui-spinner--accent",
+    "component": "Spinner"
+   },
+   {
+    "name": "ui-spinner--lg",
+    "component": "Spinner"
+   },
+   {
+    "name": "ui-spinner--md",
+    "component": "Spinner"
+   },
+   {
+    "name": "ui-spinner--xl",
+    "component": "Spinner"
+   },
+   {
+    "name": "ui-stack",
+    "component": "Stack"
+   },
+   {
+    "name": "ui-stack--12",
+    "component": "Stack"
+   },
+   {
+    "name": "ui-stack--16",
+    "component": "Stack"
+   },
+   {
+    "name": "ui-stack--2",
+    "component": "Stack"
+   },
+   {
+    "name": "ui-stack--24",
+    "component": "Stack"
+   },
+   {
+    "name": "ui-stack--32",
+    "component": "Stack"
+   },
+   {
+    "name": "ui-stack--4",
+    "component": "Stack"
+   },
+   {
+    "name": "ui-stack--8",
+    "component": "Stack"
+   },
+   {
+    "name": "ui-stack--center",
+    "component": "Stack"
+   },
+   {
+    "name": "ui-stack--end",
+    "component": "Stack"
+   },
+   {
+    "name": "ui-stack--start",
+    "component": "Stack"
+   },
+   {
+    "name": "ui-stack--stretch",
+    "component": "Stack"
+   },
+   {
+    "name": "ui-stat",
+    "component": "Stat"
+   },
+   {
+    "name": "ui-stat--interactive",
+    "component": "Stat"
+   },
+   {
+    "name": "ui-stat-group",
+    "component": "Stat"
+   },
+   {
+    "name": "ui-stat-group--joined",
+    "component": "Stat"
+   },
+   {
+    "name": "ui-stat__delta",
+    "component": "Stat"
+   },
+   {
+    "name": "ui-stat__delta--danger",
+    "component": "Stat"
+   },
+   {
+    "name": "ui-stat__delta--success",
+    "component": "Stat"
+   },
+   {
+    "name": "ui-stat__digit",
+    "component": "Stat"
+   },
+   {
+    "name": "ui-stat__label",
+    "component": "Stat"
+   },
+   {
+    "name": "ui-stat__number",
+    "component": "Stat"
+   },
+   {
+    "name": "ui-stat__spark",
+    "component": "Stat"
+   },
+   {
+    "name": "ui-stat__unit",
+    "component": "Stat"
+   },
+   {
+    "name": "ui-stat__value",
+    "component": "Stat"
+   },
+   {
+    "name": "ui-stat__vs",
+    "component": "Stat"
+   },
+   {
+    "name": "ui-status",
+    "component": "StatusDot"
+   },
+   {
+    "name": "ui-status--sm",
+    "component": "StatusDot"
+   },
+   {
+    "name": "ui-status-bar",
+    "component": "StatusBar"
+   },
+   {
+    "name": "ui-status-bar--lg",
+    "component": "StatusBar"
+   },
+   {
+    "name": "ui-status-bar-field",
+    "component": "StatusBar"
+   },
+   {
+    "name": "ui-status-bar-field__value",
+    "component": "StatusBar"
+   },
+   {
+    "name": "ui-status-bar__key",
+    "component": "StatusBar"
+   },
+   {
+    "name": "ui-status-bar__key--danger",
+    "component": "StatusBar"
+   },
+   {
+    "name": "ui-status-bar__key--info",
+    "component": "StatusBar"
+   },
+   {
+    "name": "ui-status-bar__key--later",
+    "component": "StatusBar"
+   },
+   {
+    "name": "ui-status-bar__key--success",
+    "component": "StatusBar"
+   },
+   {
+    "name": "ui-status-bar__key--warning",
+    "component": "StatusBar"
+   },
+   {
+    "name": "ui-status-bar__legend",
+    "component": "StatusBar"
+   },
+   {
+    "name": "ui-status-bar__n",
+    "component": "StatusBar"
+   },
+   {
+    "name": "ui-status-bar__seg",
+    "component": "StatusBar"
+   },
+   {
+    "name": "ui-status-bar__seg--danger",
+    "component": "StatusBar"
+   },
+   {
+    "name": "ui-status-bar__seg--info",
+    "component": "StatusBar"
+   },
+   {
+    "name": "ui-status-bar__seg--later",
+    "component": "StatusBar"
+   },
+   {
+    "name": "ui-status-bar__seg--success",
+    "component": "StatusBar"
+   },
+   {
+    "name": "ui-status-bar__seg--warning",
+    "component": "StatusBar"
+   },
+   {
+    "name": "ui-status-dot",
+    "component": "StatusDot"
+   },
+   {
+    "name": "ui-status-dot--danger",
+    "component": "StatusDot"
+   },
+   {
+    "name": "ui-status-dot--hollow",
+    "component": "StatusDot"
+   },
+   {
+    "name": "ui-status-dot--info",
+    "component": "StatusDot"
+   },
+   {
+    "name": "ui-status-dot--key",
+    "component": "StatusDot"
+   },
+   {
+    "name": "ui-status-dot--lg",
+    "component": "StatusDot"
+   },
+   {
+    "name": "ui-status-dot--live",
+    "component": "StatusDot"
+   },
+   {
+    "name": "ui-status-dot--neutral",
+    "component": "StatusDot"
+   },
+   {
+    "name": "ui-status-dot--sm",
+    "component": "StatusDot"
+   },
+   {
+    "name": "ui-status-dot--success",
+    "component": "StatusDot"
+   },
+   {
+    "name": "ui-status-dot--warning",
+    "component": "StatusDot"
+   },
+   {
+    "name": "ui-stepper",
+    "component": "Stepper"
+   },
+   {
+    "name": "ui-stepper--vertical",
+    "component": "Stepper"
+   },
+   {
+    "name": "ui-stepper__body",
+    "component": "Stepper"
+   },
+   {
+    "name": "ui-stepper__check",
+    "component": "Stepper"
+   },
+   {
+    "name": "ui-stepper__desc",
+    "component": "Stepper"
+   },
+   {
+    "name": "ui-stepper__marker",
+    "component": "Stepper"
+   },
+   {
+    "name": "ui-stepper__num",
+    "component": "Stepper"
+   },
+   {
+    "name": "ui-stepper__step",
+    "component": "Stepper"
+   },
+   {
+    "name": "ui-stepper__title",
+    "component": "Stepper"
+   },
+   {
+    "name": "ui-switch",
+    "component": "Switch"
+   },
+   {
+    "name": "ui-switch__track",
+    "component": "Switch"
+   },
+   {
+    "name": "ui-table",
+    "component": "Table"
+   },
+   {
+    "name": "ui-table--comfortable",
+    "component": "Table"
+   },
+   {
+    "name": "ui-table--compact",
+    "component": "Table"
+   },
+   {
+    "name": "ui-table--fixed",
+    "component": "Table"
+   },
+   {
+    "name": "ui-table--stack",
+    "component": "Table"
+   },
+   {
+    "name": "ui-table-wrap",
+    "component": "Table"
+   },
+   {
+    "name": "ui-table-wrap--scroll",
+    "component": "Table"
+   },
+   {
+    "name": "ui-table-wrap--stack",
+    "component": "Table"
+   },
+   {
+    "name": "ui-table__expand",
+    "component": "Table"
+   },
+   {
+    "name": "ui-table__group-name",
+    "component": "Table"
+   },
+   {
+    "name": "ui-table__nowrap",
+    "component": "Table"
+   },
+   {
+    "name": "ui-table__num",
+    "component": "Table"
+   },
+   {
+    "name": "ui-table__primary",
+    "component": "Table"
+   },
+   {
+    "name": "ui-table__row--interactive",
+    "component": "Table"
+   },
+   {
+    "name": "ui-table__sort",
+    "component": "Table"
+   },
+   {
+    "name": "ui-table__sort-down",
+    "component": "Table"
+   },
+   {
+    "name": "ui-table__sort-up",
+    "component": "Table"
+   },
+   {
+    "name": "ui-table__sub",
+    "component": "Table"
+   },
+   {
+    "name": "ui-table__truncate",
+    "component": "Table"
+   },
+   {
+    "name": "ui-tabs__indicator",
+    "component": "Tabs"
+   },
+   {
+    "name": "ui-tabs__list",
+    "component": "Tabs"
+   },
+   {
+    "name": "ui-tabs__panel",
+    "component": "Tabs"
+   },
+   {
+    "name": "ui-tabs__tab",
+    "component": "Tabs"
+   },
+   {
+    "name": "ui-tag",
+    "component": "Tag"
+   },
+   {
+    "name": "ui-tag--filter",
+    "component": "Tag"
+   },
+   {
+    "name": "ui-tag-group",
+    "component": "Tag"
+   },
+   {
+    "name": "ui-tag__n",
+    "component": "Tag"
+   },
+   {
+    "name": "ui-tag__remove",
+    "component": "Tag"
+   },
+   {
+    "name": "ui-tag__text",
+    "component": "Tag"
+   },
+   {
+    "name": "ui-text",
+    "component": "Text"
+   },
+   {
+    "name": "ui-text--caption",
+    "component": "Text"
+   },
+   {
+    "name": "ui-text--clamp-2",
+    "component": "Text"
+   },
+   {
+    "name": "ui-text--clamp-3",
+    "component": "Text"
+   },
+   {
+    "name": "ui-text--danger",
+    "component": "Text"
+   },
+   {
+    "name": "ui-text--lg",
+    "component": "Text"
+   },
+   {
+    "name": "ui-text--medium",
+    "component": "Text"
+   },
+   {
+    "name": "ui-text--muted",
+    "component": "Text"
+   },
+   {
+    "name": "ui-text--prose",
+    "component": "Text"
+   },
+   {
+    "name": "ui-text--sm",
+    "component": "Text"
+   },
+   {
+    "name": "ui-text--strong",
+    "component": "Text"
+   },
+   {
+    "name": "ui-text--subtle",
+    "component": "Text"
+   },
+   {
+    "name": "ui-text--success",
+    "component": "Text"
+   },
+   {
+    "name": "ui-text--tabular",
+    "component": "Text"
+   },
+   {
+    "name": "ui-text--truncate",
+    "component": "Text"
+   },
+   {
+    "name": "ui-time-input__list",
+    "component": "TimeInput"
+   },
+   {
+    "name": "ui-time-input__open",
+    "component": "TimeInput"
+   },
+   {
+    "name": "ui-time-input__option",
+    "component": "TimeInput"
+   },
+   {
+    "name": "ui-timeline",
+    "component": "Timeline"
+   },
+   {
+    "name": "ui-timeline__body",
+    "component": "Timeline"
+   },
+   {
+    "name": "ui-timeline__desc",
+    "component": "Timeline"
+   },
+   {
+    "name": "ui-timeline__dot",
+    "component": "Timeline"
+   },
+   {
+    "name": "ui-timeline__item",
+    "component": "Timeline"
+   },
+   {
+    "name": "ui-timeline__item--danger",
+    "component": "Timeline"
+   },
+   {
+    "name": "ui-timeline__item--info",
+    "component": "Timeline"
+   },
+   {
+    "name": "ui-timeline__item--success",
+    "component": "Timeline"
+   },
+   {
+    "name": "ui-timeline__item--warning",
+    "component": "Timeline"
+   },
+   {
+    "name": "ui-timeline__time",
+    "component": "Timeline"
+   },
+   {
+    "name": "ui-timeline__title",
+    "component": "Timeline"
+   },
+   {
+    "name": "ui-timeline__who",
+    "component": "Timeline"
+   },
+   {
+    "name": "ui-timer",
+    "component": "Timer"
+   },
+   {
+    "name": "ui-timer-resend",
+    "component": "Timer"
+   },
+   {
+    "name": "ui-timer-resend__count",
+    "component": "Timer"
+   },
+   {
+    "name": "ui-timer__actions",
+    "component": "Timer"
+   },
+   {
+    "name": "ui-timer__display",
+    "component": "Timer"
+   },
+   {
+    "name": "ui-timestamp",
+    "component": "Timestamp"
+   },
+   {
+    "name": "ui-timestamp--body",
+    "component": "Timestamp"
+   },
+   {
+    "name": "ui-toast",
+    "component": "Toast"
+   },
+   {
+    "name": "ui-toast--danger",
+    "component": "Toast"
+   },
+   {
+    "name": "ui-toast--info",
+    "component": "Toast"
+   },
+   {
+    "name": "ui-toast--success",
+    "component": "Toast"
+   },
+   {
+    "name": "ui-toast--warning",
+    "component": "Toast"
+   },
+   {
+    "name": "ui-toast__action",
+    "component": "Toast"
+   },
+   {
+    "name": "ui-toast__body",
+    "component": "Toast"
+   },
+   {
+    "name": "ui-toast__close",
+    "component": "Toast"
+   },
+   {
+    "name": "ui-toast__text",
+    "component": "Toast"
+   },
+   {
+    "name": "ui-toast__title",
+    "component": "Toast"
+   },
+   {
+    "name": "ui-toc",
+    "component": "TableOfContents"
+   },
+   {
+    "name": "ui-toc--sticky",
+    "component": "TableOfContents"
+   },
+   {
+    "name": "ui-toc__link",
+    "component": "TableOfContents"
+   },
+   {
+    "name": "ui-toc__list",
+    "component": "TableOfContents"
+   },
+   {
+    "name": "ui-toc__title",
+    "component": "TableOfContents"
+   },
+   {
+    "name": "ui-toc__toggle",
+    "component": "TableOfContents"
+   },
+   {
+    "name": "ui-toc__toggle-current",
+    "component": "TableOfContents"
+   },
+   {
+    "name": "ui-toc__toggle-label",
+    "component": "TableOfContents"
+   },
+   {
+    "name": "ui-toggle-button",
+    "component": "ToggleButton"
+   },
+   {
+    "name": "ui-toggle-button--icon",
+    "component": "ToggleButton"
+   },
+   {
+    "name": "ui-toggle-button--outline",
+    "component": "ToggleButton"
+   },
+   {
+    "name": "ui-toggle-button--sm",
+    "component": "ToggleButton"
+   },
+   {
+    "name": "ui-toggle-group",
+    "component": "ToggleGroup"
+   },
+   {
+    "name": "ui-toggle-group--outline",
+    "component": "ToggleGroup"
+   },
+   {
+    "name": "ui-toolbar",
+    "component": "Toolbar"
+   },
+   {
+    "name": "ui-toolbar__group",
+    "component": "Toolbar"
+   },
+   {
+    "name": "ui-toolbar__items",
+    "component": "Toolbar"
+   },
+   {
+    "name": "ui-toolbar__more",
+    "component": "Toolbar"
+   },
+   {
+    "name": "ui-toolbar__sep",
+    "component": "Toolbar"
+   },
+   {
+    "name": "ui-toolbar__spacer",
+    "component": "Toolbar"
+   },
+   {
+    "name": "ui-tooltip",
+    "component": "Tooltip"
+   },
+   {
+    "name": "ui-tooltip--bottom",
+    "component": "Tooltip"
+   },
+   {
+    "name": "ui-tooltip-anchor",
+    "component": "Tooltip"
+   },
+   {
+    "name": "ui-top-nav",
+    "component": "TopNav"
+   },
+   {
+    "name": "ui-top-nav__actions",
+    "component": "TopNav"
+   },
+   {
+    "name": "ui-top-nav__avatar",
+    "component": "TopNav"
+   },
+   {
+    "name": "ui-top-nav__brand",
+    "component": "TopNav"
+   },
+   {
+    "name": "ui-top-nav__inner",
+    "component": "TopNav"
+   },
+   {
+    "name": "ui-top-nav__link",
+    "component": "TopNav"
+   },
+   {
+    "name": "ui-top-nav__links",
+    "component": "TopNav"
+   },
+   {
+    "name": "ui-tree",
+    "component": "TreeList"
+   },
+   {
+    "name": "ui-tree__caret",
+    "component": "TreeList"
+   },
+   {
+    "name": "ui-tree__file",
+    "component": "TreeList"
+   },
+   {
+    "name": "ui-tree__folder",
+    "component": "TreeList"
+   },
+   {
+    "name": "ui-tree__label",
+    "component": "TreeList"
+   },
+   {
+    "name": "ui-tree__row",
+    "component": "TreeList"
+   },
+   {
+    "name": "ui-upload",
+    "component": "FileUpload"
+   },
+   {
+    "name": "ui-upload__drop",
+    "component": "FileUpload"
+   },
+   {
+    "name": "ui-upload__error",
+    "component": "FileUpload"
+   },
+   {
+    "name": "ui-upload__hint",
+    "component": "FileUpload"
+   },
+   {
+    "name": "ui-upload__icon",
+    "component": "FileUpload"
+   },
+   {
+    "name": "ui-upload__info",
+    "component": "FileUpload"
+   },
+   {
+    "name": "ui-upload__input",
+    "component": "FileUpload"
+   },
+   {
+    "name": "ui-upload__item",
+    "component": "FileUpload"
+   },
+   {
+    "name": "ui-upload__list",
+    "component": "FileUpload"
+   },
+   {
+    "name": "ui-upload__name",
+    "component": "FileUpload"
+   },
+   {
+    "name": "ui-upload__size",
+    "component": "FileUpload"
+   },
+   {
+    "name": "ui-upload__title",
+    "component": "FileUpload"
+   }
+  ]
+ }
 };

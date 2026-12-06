@@ -18,7 +18,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from tokens_lib import contrast, load, resolve, themes  # noqa: E402
 from check_contrast import pairs  # noqa: E402
 from build_catalog import GROUP_KO, GROUP_ORDER  # noqa: E402
-from usage import used_in  # noqa: E402
+from usage import block, used_in  # noqa: E402
+from build_dist import subject_classes  # noqa: E402
 
 COMP = ROOT / "components"
 THUMBS = COMP / "Catalog" / "thumbs"
@@ -34,6 +35,9 @@ COLOR_GROUPS = [
     ("text", "글자", lambda n: n.startswith("text")),
     ("border", "선", lambda n: n.startswith("border")),
     ("accent", "강조·포커스·선택", lambda n: n.startswith(("accent", "focus", "check"))),
+    # 묶음 이름은 tokens.json usage 의 말이다(control-track 「조작 요소의 빈 바탕」, key 「브랜드 키 컬러」)
+    ("control", "조작 요소", lambda n: n.startswith("control-")),
+    ("key", "키 컬러", lambda n: n == "key" or n.startswith("key-")),
     ("status", "상태", lambda n: n.split("-")[0] in ("success", "warning", "danger", "info")),
     ("overlay", "겹침", lambda n: n.startswith(("overlay", "tooltip"))),
     ("data", "차트", lambda n: n.startswith("data-")),
@@ -42,10 +46,12 @@ COLOR_GROUPS = [
 
 
 def color_group(name):
+    """tokens.html 은 COLOR_GROUPS 의 묶음만 그린다. 어느 묶음에도 안 맞는 토큰은 쪽에 행이 없어
+    검색에서 골라도 갈 곳이 없으므로, 새 접두어가 생기면 여기서 멈추고 묶음을 더하게 한다."""
     for gid, _, test in COLOR_GROUPS:
         if test(name):
             return gid
-    return "other"
+    raise SystemExit(f"색 토큰 {name} 이 COLOR_GROUPS 어느 묶음에도 맞지 않는다. build.py 의 COLOR_GROUPS 에 묶음을 더한다.")
 
 
 def colors(doc):
@@ -100,10 +106,10 @@ def components():
         })
     rank = {g: i for i, g in enumerate(GROUP_ORDER)}
     out = sorted(out, key=lambda e: (rank.get(e["group"], 99), e["name"]))
-    usage, _ = used_in([e["name"] for e in out])
+    usage, marks = used_in([e["name"] for e in out])
     for e in out:
         e["usedIn"] = usage[e["name"]]  # None 이면 셀 표지(자기 클래스·data-ui·API)가 없는 컴포넌트
-    return out
+    return out, marks
 
 
 PRINCIPLE_SECTIONS = ("내용 원칙", "조립 원칙", "사람이 짠 화면처럼")
@@ -136,9 +142,127 @@ def principles():
     return out
 
 
+# ── 탐색 나무 ──
+# 왼쪽 탐색·휴대폰 메뉴·⌘K 검색·쪽 끝 이전/다음이 같은 순서를 쓴다. 파일 이름은 고정이다.
+# 아직 없는 쪽은 exists: false 로 남겨 두고 화면(app.js)이 거른다 — 쪽 파일을 만들고 build.py 를 다시 돌리면 탐색에 나타난다.
+# 이름은 쪽이 있으면 그 쪽 <title> 의 「 — 」 앞, 없으면 아래 이름이다. label 을 고정한 항목(전체 목록)은 title 을 읽지 않는다.
+NAV = [
+    ("start", "시작하기", [
+        ("index", "index.html", "개요"),
+        ("getting-started", "getting-started.html", "시작하기"),
+        ("principles", "principles.html", "원칙"),
+    ]),
+    ("foundations", "기초", [
+        ("tokens", "tokens.html", "토큰"),
+        ("foundations-color", "foundations-color.html", "색"),
+        ("foundations-type", "foundations-type.html", "글자"),
+        ("foundations-space", "foundations-space.html", "간격"),
+        ("foundations-radius", "foundations-radius.html", "모서리"),
+        ("foundations-shadow", "foundations-shadow.html", "그림자"),
+        ("foundations-motion", "foundations-motion.html", "움직임"),
+        ("foundations-icons", "foundations-icons.html", "아이콘"),
+        ("foundations-layout", "foundations-layout.html", "레이아웃"),
+        ("foundations-accessibility", "foundations-accessibility.html", "접근성"),
+    ]),
+    ("components", "컴포넌트", [
+        ("components", "components.html", {"fixed": "전체 목록"}),
+    ]),
+    # 묶음 이름이 원천에 없어 머리 없이 둔다(맡은 범위가 넷을 따로 불렀다). 탐색은 묶음 제목 없이 네 줄, 이전·다음은 쪽 이름만 적는다
+    ("guides", "", [
+        ("patterns", "patterns.html", "패턴"),
+        ("content", "content.html", "문구"),
+        ("changelog", "changelog.html", "변경 기록"),
+        ("contributing", "contributing.html", "기여"),
+    ]),
+]
+
+
+def page_title(path):
+    m = re.search(r"<title>([^<]+)</title>", path.read_text())
+    return m.group(1).split(" — ")[0].strip() if m else None
+
+
+def nav():
+    groups = []
+    for gid, label, items in NAV:
+        out = []
+        for key, href, name in items:
+            f = HERE / href
+            exists = f.exists()
+            if isinstance(name, dict):
+                text = name["fixed"]
+            else:
+                text = (page_title(f) if exists else None) or name
+            out.append({"key": key, "href": href, "label": text, "exists": exists})
+        groups.append({"id": gid, "label": label, "items": out, "components": gid == "components"})
+    return {"groups": groups}
+
+
+# 토큰 묶음 → 그 값을 자세히 보이는 기초 쪽. 쪽이 아직 없으면 tokens.html 의 같은 행(id="token-<이름>")으로 간다.
+TOKEN_PAGES = {
+    "color": "foundations-color.html", "type": "foundations-type.html", "font": "foundations-type.html",
+    "spacing": "foundations-space.html", "radius": "foundations-radius.html", "shadow": "foundations-shadow.html",
+    "duration": "foundations-motion.html", "easing": "foundations-motion.html", "distance": "foundations-motion.html",
+    "scale": "foundations-motion.html", "blur": "foundations-motion.html",
+    "size": "foundations-layout.html", "breakpoint": "foundations-layout.html", "zIndex": "foundations-layout.html",
+}
+TOKEN_KIND = {
+    "color": "색", "type": "글자 스타일", "font": "글꼴", "spacing": "간격", "radius": "모서리", "shadow": "그림자",
+    "duration": "움직임 길이", "easing": "움직임 곡선", "distance": "움직임 거리", "scale": "크기 비율", "blur": "흐림",
+    "size": "크기", "breakpoint": "폭 기준", "zIndex": "겹침 순서",
+}
+
+
+def first_sentence(text, limit=80):
+    text = re.sub(r"`([^`]*)`", r"\1", re.sub(r"\*\*([^*]+)\*\*", r"\1", text or "")).strip()
+    m = re.match(r"(.+?(?:다\.|\.))(\s|$)", text)
+    s = m.group(1) if m else text
+    return s if len(s) <= limit else s[: limit - 1] + "…"
+
+
+def token_href(kind, name):
+    page = TOKEN_PAGES[kind]
+    target = page if (HERE / page).exists() else "tokens.html"
+    return f"{target}#token-{name}"
+
+
+def search_index(doc, comps, marks):
+    """⌘K 검색 색인. 쪽은 app.js 가 탐색 나무에서 더한다(있는 쪽만). 여기서는 컴포넌트·토큰·클래스를 만든다."""
+    tokens = []
+    for t in doc["color"]["tokens"]:
+        tokens.append({"name": t["name"], "kind": TOKEN_KIND["color"], "hint": first_sentence(t.get("usage", "")),
+                       "href": token_href("color", t["name"])})
+    for fam in doc["type"]["families"]:
+        tokens.append({"name": f"font-{fam}", "kind": TOKEN_KIND["font"], "hint": "", "href": token_href("font", f"font-{fam}")})
+    for g in doc["type"]["groups"]:
+        for st in g["styles"]:
+            tokens.append({"name": f"type-{st['name']}", "kind": TOKEN_KIND["type"], "hint": first_sentence(st.get("usage", "")),
+                           "href": token_href("type", f"type-{st['name']}")})
+    for kind in ("spacing", "radius", "shadow", "size", "duration", "easing", "distance", "scale", "blur", "zIndex", "breakpoint"):
+        for t in doc[kind]["tokens"]:
+            tokens.append({"name": t["name"], "kind": TOKEN_KIND[kind], "hint": first_sentence(t.get("usage", "")),
+                           "href": token_href(kind, t["name"])})
+    # 클래스: src/css 가 정의하는 ui- 클래스 가운데, 블록이 어느 컴포넌트의 자기 블록(usage.py 의 표지)인 것만
+    owner = {}
+    for name, m in marks.items():
+        for b in m["blocks"]:
+            owner.setdefault(b, name)
+    classes = set()
+    for f in sorted((ROOT / "src" / "css").glob("*.css")):
+        own, _ctx = subject_classes(f.read_text())
+        classes |= own
+    cls = [{"name": c, "component": owner[block(c)]} for c in sorted(classes) if block(c) in owner]
+    return {
+        "components": [{"name": c["name"], "group": GROUP_KO.get(c["group"], c["group"]), "hint": first_sentence(c["summary"])}
+                       for c in comps],
+        "tokens": tokens,
+        "classes": cls,
+    }
+
+
 def build():
     doc = load()
-    comps = components()
+    comps, marks = components()
     used = {c["group"] for c in comps}
     data = {
         "source": "tokens.json, components/*/README.md, components/*/preview.html 1행, examples/sample-site/<사이트>/",
@@ -153,6 +277,8 @@ def build():
                             for g in GROUP_ORDER if g in used],
         "components": comps,
         "principles": principles(),
+        "nav": nav(),
+        "search": search_index(doc, comps, marks),
     }
     body = json.dumps(data, ensure_ascii=False, indent=1)
     target = HERE / "assets" / "data.js"
@@ -162,7 +288,11 @@ def build():
         "   python3 examples/sample-site/system/build.py 를 다시 실행한다. */\n"
         f"window.SystemData = {body};\n")
     unused = [c["name"] for c in comps if c["usedIn"] == []]
-    print(f"썼다: {target.relative_to(ROOT)} (색 {len(data['colors'])}개, 컴포넌트 {len(comps)}개, 샘플에서 안 쓴 것 {len(unused)}개)")
+    pages = sum(1 for g in data["nav"]["groups"] for i in g["items"] if i["exists"])
+    planned = sum(1 for g in data["nav"]["groups"] for i in g["items"] if not i["exists"])
+    idx = data["search"]
+    print(f"썼다: {target.relative_to(ROOT)} (색 {len(data['colors'])}개, 컴포넌트 {len(comps)}개, 샘플에서 안 쓴 것 {len(unused)}개, "
+          f"탐색 쪽 {pages}개·아직 없는 쪽 {planned}개, 검색 색인 토큰 {len(idx['tokens'])}개·클래스 {len(idx['classes'])}개)")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # 디자인 시스템
 
-Armatura 자체를 소개하는 사이트다. 개요, 원칙, 토큰, 컴포넌트 목록과 컴포넌트 상세 다섯 종류의 쪽이 있다. 화면의 숫자·원칙·목록은 저장소의 `README.md`·`tokens.json`·`components/`와 샘플 사이트의 마크업에서 만들었고, 지어낸 데이터가 없다. 샘플 모음 포털(`../index.html`)에서 들어오고, 서버 없이 `index.html`을 파일로 연다.
+Armatura 자체를 소개하는 사이트다. 지금은 개요, 원칙, 토큰, 컴포넌트 목록과 컴포넌트 상세 다섯 종류의 쪽이 있고, 모든 쪽이 왼쪽 탐색·이 쪽 목차·⌘K 검색·이전·다음이 있는 한 쪽 틀을 쓴다. 화면의 숫자·원칙·목록은 저장소의 `README.md`·`tokens.json`·`components/`와 샘플 사이트의 마크업에서 만들었고, 지어낸 데이터가 없다. 샘플 모음 포털(`../index.html`)에서 들어오고, 서버 없이 `index.html`을 파일로 연다.
 
 디자인 시스템이나 샘플 사이트를 바꾸면 다음 명령을 다시 실행한다. `assets/data.js`가 새로 만들어진다.
 
@@ -12,13 +12,52 @@ python3 examples/sample-site/system/build.py
 
 | 쪽 | 내용 | 쓰는 컴포넌트 |
 | --- | --- | --- |
-| `index.html` 개요 | Armatura가 무엇인지와 지금 개수, 원칙 세 절의 요약(원칙 쪽으로 가는 행), 쓰는 법 네 단계, 샘플 모음으로 가는 단추 | TopNav, MobileNav, Container, Stack, Heading, List, CodeBlock, Section(구분선), Button |
+| `index.html` 개요 | Armatura가 무엇인지와 지금 개수, 원칙 세 절의 요약(원칙 쪽으로 가는 행), 쓰는 법 네 단계, 샘플 모음으로 가는 단추 | Heading, List, CodeBlock, Section(구분선), Button |
 | `principles.html` 원칙 | 저장소 README의 「내용 원칙」「조립 원칙」「사람이 짠 화면처럼」(위계와 강조·묶음과 배치·장식과 기호·내용·취향) 전문 | Heading, Section(구분선), Link, Text |
-| `tokens.html` 토큰 | 색 88개(쓰임별 표, 밝음·어두움 두 열, 별칭과 실제 값, 대비가 가장 낮은 쌍), 원시 팔레트, 글꼴과 글자 스타일 14개, 간격 막대, 모서리, 두 테마의 그림자, 크기(control·bar 막대 옆에 실제 단추·입력 칸), 움직임 재생, 겹침 순서, 폭 기준 | Heading, Section, Table, Link, Button, TextField, Icon, Text, Grid, Cluster |
-| `components.html` 컴포넌트 | 분류별 카드 85개(화면 견본 6개는 뺐다). 썸네일, 이름, README 첫 문단, 샘플에서 쓴 곳 수. 검색, 분류 거르기, 「샘플에서 아직 쓰지 않은 것만」 | TextField, Tag(필터 칩), Section, Grid, Card, AspectRatio, EmptyState |
-| `component.html?name=<이름>` 상세 | 경로, 미리보기(iframe, 위 막대에서 고른 테마로 열고 내용 높이에 맞춤), README 본문(코드 블록은 글 폭 안에서 줄바꿈), 샘플 사이트에서 쓴 곳(사이트·쪽 링크), 이전·다음 컴포넌트(분류가 바뀌면 분류 이름을 함께 표시) | Breadcrumb, Heading, Tag, Markdown, CodeBlock, List, EmptyState, Grid, Button, Icon |
+| `tokens.html` 토큰 | 색 112개(쓰임별 표, 밝음·어두움 두 열, 별칭과 실제 값, 대비가 가장 낮은 쌍), 원시 팔레트, 글꼴과 글자 스타일, 간격 막대, 모서리, 두 테마의 그림자, 크기(control·bar 막대 옆에 실제 단추·입력 칸), 움직임 재생, 겹침 순서, 폭 기준. 행마다 `id="token-<이름>"`(글자 스타일은 `token-type-<이름>`)이 있어 검색이 그 행으로 온다 | Heading, Section, Table, Link, Button, TextField, Icon, Text, Grid, Cluster |
+| `components.html` 컴포넌트 | 분류별 카드(화면 견본은 뺐다). 썸네일, 이름, README 첫 문단, 샘플에서 쓴 곳 수. 검색, 분류 거르기, 「샘플에서 아직 쓰지 않은 것만」 | TextField, Tag(필터 칩), Section, Grid, Card, AspectRatio, EmptyState |
+| `component.html?name=<이름>` 상세 | 경로, 미리보기(iframe, 위 막대에서 고른 테마로 열고 내용 높이에 맞춤), README 본문(코드 블록은 글 폭 안에서 줄바꿈), 샘플 사이트에서 쓴 곳(사이트·쪽 링크) | Breadcrumb, Heading, Tag, Markdown, CodeBlock, List, EmptyState, Grid, Button, Icon |
 
-공통: `assets/shell.js`가 위 막대와 좁은 폭 메뉴, 테마 전환(SegmentedControl: 밝음·어두움·자동, 고른 값은 localStorage에 둔다)을, `assets/app.js`가 불러오기(불러오는 중·오류·다시 시도)와 짧은 마크다운(`**굵게**`·`코드`·링크)을 맡는다. 쪽 전용 배치는 `assets/app.css`(`@layer product`)에 있고 값은 토큰에서만 가져온다.
+탐색에는 아직 없는 쪽의 자리도 있다. `build.py`의 `NAV`가 파일 이름을 정해 두고, 파일이 없으면 `exists: false`로 적어 화면이 거른다. 파일을 만들고 `build.py`를 다시 돌리면 왼쪽 탐색·휴대폰 메뉴·검색·이전·다음에 함께 나타난다.
+
+| 묶음 | 파일(없으면 숨김) |
+| --- | --- |
+| 시작하기 | `index.html`(개요), `getting-started.html`, `principles.html` |
+| 기초 | `tokens.html`, `foundations-color.html`, `foundations-type.html`, `foundations-space.html`, `foundations-radius.html`, `foundations-shadow.html`, `foundations-motion.html`, `foundations-icons.html`, `foundations-layout.html`, `foundations-accessibility.html` |
+| 컴포넌트 | `components.html`(전체 목록), 분류마다 접히는 묶음 아래 `component.html?name=<이름>` |
+| (묶음 이름 없음) | `patterns.html`(패턴), `content.html`(문구), `changelog.html`(변경 기록), `contributing.html`(기여). 원천에 이 넷을 묶는 이름이 없어 탐색에서 묶음 제목 없이 둔다 |
+
+탐색의 이름은 쪽이 있으면 그 쪽 `<title>`의 「 — 」 앞 글자, 없으면 `NAV`의 이름이다. 「전체 목록」만 이름을 고정했다.
+
+### 쪽 틀
+
+모든 쪽이 `assets/app.js` 한 곳의 쪽 틀을 쓴다. 새 쪽은 아래 뼈대를 그대로 두고 `SystemApp.boot`의 render 안에서 본문만 그린다. 스크립트 순서는 `data.js` → `app.js` → `bundle.js`다. `app.js`가 틀을 `bundle.js`보다 먼저 그려, Armatura가 처음 훑을 때 완성된 마크업을 본다.
+
+```html
+<body class="ui-root" data-page="<NAV 의 key>">
+<a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
+<div data-shell="top"></div>
+<div class="app-frame" data-shell="frame">
+<main id="main" class="app-main" tabindex="-1"><div id="view">…불러오는 중 뼈대…</div></main>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script src="../../../components/bundle.js"></script>
+<script>SystemApp.boot((data, view) => { view.innerHTML = …; });</script>
+```
+
+| 자리 | 무엇 | 컴포넌트 |
+| --- | --- | --- |
+| 위 막대 | 이름, 검색 단추(글자와 ⌘K, 768px 미만은 아이콘 단추), 테마 전환(밝음·어두움·자동, 고른 값은 localStorage), 샘플 모음(768px 미만은 메뉴 안) | TopNav, Button, Kbd, SegmentedControl |
+| 왼쪽 탐색 | 위 표의 나무. 컴포넌트는 분류마다 접히는 묶음(건수 표시)이고, 지금 쪽이 든 묶음만 펼쳐져 있다. 위 막대 아래에 붙어 따라오고 길면 탐색 안에서 스크롤한다. 지금 항목이 보이게 탐색만 처음 한 번 스크롤한다. 768px 미만에서는 숨는다 | SidebarNav |
+| 휴대폰 메뉴 | 768px 미만에서 위 막대의 메뉴 단추로 여는 전체 화면 메뉴. 왼쪽 탐색과 같은 나무와 「샘플 모음」 단추 | MobileNav(본문 안 `ui-sidebar`) |
+| 이 쪽 목차 | 본문의 `h2[id]`로 만든다(쪽의 `body`에 `data-toc-levels="3"`이면 `h3[id]`까지). 1200px 이상에서는 본문 오른쪽 칸에 붙어 따라오며 지금 절을 표시한다(DOM에서는 본문 뒤라 키보드·화면 낭독기가 h1을 먼저 만난다). 그보다 좁으면 쪽 머리(h1과 설명) 바로 뒤의 접힌 단추 한 줄이다. 다른 자리에 두려면 render가 `<div data-toc-slot></div>`를 둔다. 절이 셋 미만이면 숨긴다 | TableOfContents |
+| 쪽 끝 이전·다음 | 왼쪽 탐색과 같은 차례로 앞뒤 쪽. 위에 「이전 · 묶음」을 적고(이름 없는 묶음은 「이전」만), 컴포넌트는 「컴포넌트 · 탐색」처럼 분류까지 적는다. 지금 쪽이 데이터에 없으면(없는 컴포넌트) 이전·다음을 그리지 않는다. 600px 미만에서는 위아래로 쌓인다 | Card(interactive, compact), Icon |
+| 검색(⌘K) | 빈 검색어면 쪽 목록, 글자를 치면 쪽·컴포넌트·토큰·클래스에서 찾는다(이름이 같거나 검색어로 시작하는 것이 앞, 묶음마다 20~30개). 고르면 그 쪽·행으로 간다. 결과가 없으면 `copy.md` 「빈 상태」의 검색 줄(「「<검색어>」와 맞는 결과가 없습니다」·「검색어를 바꿔 보세요.」)과 「검색어 지우기」·「컴포넌트 목록」 | CommandPalette, Kbd, Button |
+
+`app.js`는 이 밖에 불러오기(불러오는 중·오류·다시 시도)와 짧은 마크다운(`**굵게**`·`코드`·링크), 빈 상태 마크업을 맡는다. 본문을 나중에 다시 그리면 `SystemApp.frame.refresh()`로 목차를 다시 만든다. 쪽 전용 배치는 `assets/app.css`(`@layer product`)에 있고 값은 토큰에서만 가져온다.
+
+문서 쪽이 쓸 부품 셋을 이 작업에서 Armatura에 더했다. `Example`(예시 틀: 테마·폭 390 전환과 코드 펼치기·복사), `DoDont`(해야 할 것·하지 말 것 두 칸), `CopyButton`(이름 옆 복사 단추)이다. 지금 쪽들은 아직 이 셋을 쓰지 않는다. 컴포넌트 상세와 기초 쪽을 고칠 때 쓴다. `Example`에 `data-theme-value`를 주지 않으면 위 막대에서 고른 테마를 따라가고, 예시 막대에서 테마를 고른 뒤에는 그 값에 머문다.
 
 화면 견본(`Template*`)을 목록에서 뺀 까닭은 같은 일을 샘플 모음의 사이트가 더 실제에 가깝게 하기 때문이다. `component.html?name=TemplateAuth`처럼 열면 샘플 모음으로 안내한다.
 
@@ -29,6 +68,8 @@ python3 examples/sample-site/system/build.py
 - 원칙: 저장소 `README.md`의 `## 내용 원칙`·`## 조립 원칙`·`## 사람이 짠 화면처럼` 절. 한 줄 전체가 `**굵게**`인 줄을 묶음 제목으로, `- `로 시작하는 줄을 규칙으로 읽는다.
 - 색: `tokens.json`의 `color.tokens`. 별칭은 `scripts/tokens_lib.py`의 `resolve`로 끝까지 따라간다. 대비는 `scripts/check_contrast.py`의 `pairs()`가 정한 쌍을 같은 계산식으로 잰다. 표에는 가장 낮은 값을 보인다. 바탕 토큰에는 그 위 `text*` 글자의 값을 보이고, 검사 쌍에 없는 토큰은 「검사 안 함」이다.
 - 컴포넌트: `components/<이름>/preview.html` 첫 줄의 `group`·`height`, 같은 폴더 `README.md`(첫 문단과 전문). 분류 이름과 순서는 `scripts/build_catalog.py`를 쓴다.
+- 탐색(`nav`): `build.py`의 `NAV` 표. 쪽 파일이 있는지(`exists`)와 그 쪽 `<title>`을 읽는다.
+- 검색 색인(`search`): 컴포넌트(이름·분류·README 첫 문장), 토큰(`tokens.json`의 색·글꼴·글자 스타일·간격·모서리·그림자·크기·움직임·겹침·폭 기준, 쓰임 첫 문장), 클래스(`src/css`가 정의하는 `ui-` 클래스 가운데 블록이 어느 컴포넌트의 자기 블록인 것, 아래 「샘플에서 쓴 곳」과 같은 표지). 토큰은 그 묶음의 기초 쪽(`foundations-*.html`)이 있으면 그 쪽의 `#token-<이름>`으로, 없으면 `tokens.html`의 같은 행으로 간다. 클래스는 그 컴포넌트 상세로 간다. 쪽은 `app.js`가 탐색 나무에서 더한다.
 - 샘플에서 쓴 곳(`usage.py`):
   1. 컴포넌트마다 자기 표지를 정한다. `scripts/build_dist.py`의 색인(`src/css`가 정의하는 `ui-` 클래스, `src/js`의 `Armatura.register` 이름과 `Armatura.<api>` 정의)을 쓰되, 이름이 같은 자기 파일의 것만 고른다. 이름이 다른 것은 `OWN_FILES`(Checkbox → `check`, TextField → `field` 등)로 잇는다.
   2. 클래스는 블록 단위(`ui-btn`, `ui-tag-group`)로 센다. 블록의 정의가 가장 많이 든 파일이 자기 파일일 때만 자기 블록이다. 여러 부품이 함께 쓰는 막 `ui-overlay`는 세지 않는다.
@@ -46,28 +87,34 @@ README 본문은 Markdown 컴포넌트(`Armatura.markdown.render`)가 그린다.
 
 | 주소 | 상태 |
 | --- | --- |
-| `principles.html#p-2` | 「사람이 짠 화면처럼」 절 |
+| `principles.html#p-2` | 「사람이 짠 화면처럼」 절. 목차의 지금 절도 그 절이다 |
 | `tokens.html#s-size` | 크기 절. 막대와 실제 컴포넌트 높이 견주기 |
+| `tokens.html#token-border-subtle` | 검색이 여는 토큰 행 |
 | `components.html?q=날짜` | 검색 |
 | `components.html?group=Forms` | 분류 거르기(`Foundations`·`Layout`·`Navigation`·`Actions`·`Forms`·`Feedback`·`Overlays`·`Data`·`Content`·`Identity`) |
 | `components.html?unused=1` | 샘플에서 아직 쓰지 않은 컴포넌트만 |
 | `components.html?q=없는부품` | 검색 결과 0개 |
 | `component.html?name=DataTable` | 상세. 세 사이트에서 쓴 컴포넌트 |
 | `component.html?name=Toolbar` | 상세. 샘플에서 쓰지 않은 컴포넌트 |
+| `component.html?name=Icon` | 첫 컴포넌트. 이전은 「전체 목록」이고 왼쪽 탐색의 「기본 요소」 묶음이 펼쳐져 있다 |
 | `component.html?name=TemplateAuth` | 목록에서 뺀 화면 견본. 샘플 모음 안내 |
+| `<아무 쪽>?search=border` | ⌘K 검색이 열린 채, 검색어 `border`의 결과 |
+| `<아무 쪽>?search=없는부품` | ⌘K 검색 결과 없음. 「검색어 지우기」·「컴포넌트 목록」 |
 | `<아무 쪽>?scenario=error` | 불러오기 실패. 다시 시도해도 같은 오류가 난다 |
-| `components.html?scenario=empty` | 컴포넌트 0개 |
+| `components.html?scenario=empty` | 컴포넌트 0개. 왼쪽 탐색·휴대폰 메뉴에 컴포넌트 하위 목록이 없고, 검색 색인에서도 컴포넌트·클래스가 빠진다 |
+| `component.html?name=DataTable&scenario=empty` | 없는 컴포넌트. 탐색에 지금 쪽 표시가 없고 이전·다음도 없다 |
 
-`scenario`는 위 막대 링크가 이어 붙인다.
+`scenario`는 위 막대·왼쪽 탐색·이전·다음·검색 결과 링크가 이어 붙인다. 쪽 본문과 틀(탐색·이전·다음·검색)은 `app.js`의 같은 시나리오 변환을 거친 데이터를 쓴다.
 
 ## 점검 순서
 
-1. 1440px 밝음에서 개요·원칙·토큰·컴포넌트 쪽을 연다. 위 막대 아래 선과 제목 줄이 쪽마다 같은 자리인지 본다.
-2. `tokens.html` 크기 절에서 막대와 단추·입력 칸의 높이가 같은지 본다(32·40·48·56px).
-3. `components.html`에서 「샘플에서 아직 쓰지 않은 것만」을 켠다. 남은 컴포넌트가 샘플에 붙일 다음 후보다.
-4. 카드를 눌러 상세로 간다. 미리보기가 잘리지 않는지, 쓴 곳 링크가 그 사이트 쪽을 여는지, 이전·다음이 분류 순서대로 가는지 본다.
-5. 390px로 줄여 메뉴 단추로 전체 화면 메뉴를 열고 Esc로 닫는다. 넓은 표와 코드가 상자 안에서 가로로 밀리는지 본다.
-6. 어두움에서 같은 순서를 되풀이한다. 썸네일과 미리보기가 어두운 판으로 바뀌는지 본다.
+1. 1440px 밝음에서 개요·원칙·토큰·컴포넌트 쪽을 연다. 위 막대 아래 선, 왼쪽 탐색, 제목 줄이 쪽마다 같은 자리인지 본다.
+2. 토큰 쪽을 끝까지 내린다. 오른쪽 목차의 지금 절이 스크롤을 따라 바뀌고, 맨 끝에서 마지막 절이 켜지는지 본다.
+3. ⌘K(Ctrl+K)로 검색을 열어 `border-subtle`을 친다. 고르면 토큰 쪽의 그 행으로 가는지 본다. 없는 이름을 치면 「검색어 지우기」가 나오는지 본다.
+4. `components.html`에서 카드를 눌러 상세로 간다. 왼쪽 탐색에서 그 분류가 펼쳐져 있고 지금 항목이 표시되는지, 쪽 끝 이전·다음이 분류 순서대로 가고 분류가 바뀌면 분류 이름이 바뀌는지 본다.
+5. 1024px로 줄인다. 목차가 본문 위의 접힌 단추가 되고, 눌러 펼친 뒤 링크를 누르면 닫히는지 본다.
+6. 390px로 줄여 메뉴 단추로 전체 화면 메뉴를 연다. 왼쪽 탐색과 같은 나무인지 보고 Esc로 닫는다. 넓은 표와 코드가 상자 안에서 가로로 밀리는지 본다.
+7. 어두움에서 같은 순서를 되풀이한다. 썸네일과 미리보기가 어두운 판으로 바뀌는지 본다.
 
 ## 지금 보이는 결함
 

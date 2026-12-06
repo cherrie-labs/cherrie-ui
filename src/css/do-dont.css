@@ -1,0 +1,22 @@
+/* DoDont — 해야 할 것·하지 말 것을 나란히 놓는 두 칸. 칸 위에 성공·위험 띠, 그 아래 예시(있으면), 판정 이름표와 설명.
+   칸이 256px 아래로 좁아지면 한 줄에 하나씩 쌓인다 */
+.ui-do-dont { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 256px), 1fr)); gap: var(--space-16); margin: 0; padding: 0; list-style: none; }
+.ui-do-dont__item {
+  --_tone: var(--success); --_tone-text: var(--success-text);
+  display: flex; flex-direction: column; min-width: 0; margin: 0; overflow: hidden;
+  border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface);
+}
+.ui-do-dont__item--dont { --_tone: var(--danger); --_tone-text: var(--danger-text); }
+/* 판정 띠: 색만으로 말하지 않게 아래 이름표(아이콘 + 글자)가 늘 함께 있다 */
+.ui-do-dont__item::before { content: ""; flex: none; block-size: var(--space-4); background: var(--_tone); }
+/* 예시 자리: 옅은 바탕 위 가운데. 넓으면 칸 안에서 가로로 민다 */
+.ui-do-dont__example {
+  display: grid; place-items: center; min-block-size: calc(var(--space-64) * 2); padding: var(--space-24);
+  border-bottom: 1px solid var(--border-subtle); background: var(--bg-subtle); overflow-x: auto;
+}
+.ui-do-dont__body { display: grid; align-content: start; gap: var(--space-6); padding: var(--space-16); }
+.ui-do-dont__verdict { display: flex; align-items: center; gap: var(--space-6); margin: 0; color: var(--_tone-text); font: var(--type-label); font-weight: 600; }
+.ui-do-dont__verdict > svg { flex: none; width: var(--icon-sm); height: var(--icon-sm); }
+.ui-do-dont__text { margin: 0; color: var(--text-2); font: var(--type-body-sm); }
+.ui-do-dont__list { display: grid; gap: var(--space-4); margin: 0; padding-inline-start: var(--space-20); color: var(--text-2); font: var(--type-body-sm); }
+.ui-do-dont__list > li::marker { color: var(--text-3); }

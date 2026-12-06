@@ -1,4 +1,4 @@
-<!-- @dsCard group="Navigation" height=720 -->
+<!-- @dsCard group="Navigation" height=1300 -->
 <!doctype html>
 <html lang="ko"><head>
 <script src="../standalone.js"></script><meta charset="utf-8"><title>MobileNav — preview</title><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -51,6 +51,39 @@
         <div class="ui-mobile-menu__foot"><button type="button" class="ui-btn ui-btn--secondary ui-btn--lg" data-ui-close>로그아웃</button></div>
       </div>
     </dialog>
+  </div>
+  <p class="pv-cap">쪽이 많은 메뉴 — 본문 안에 ui-sidebar 나무(묶음 머리 · 접히는 하위 목록 · 지금 쪽)를 그대로 둔다. 메뉴를 연 상태 그대로 보인다</p>
+  <div class="pv-phone">
+    <div class="ui-mobile-menu__panel" role="group" aria-label="전체 메뉴(열린 상태)">
+      <div class="ui-mobile-menu__head"><p class="ui-mobile-menu__title">도움말</p><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="메뉴 닫기"><i class="ui-icon" data-icon="x"></i></button></div>
+      <div class="ui-mobile-menu__body">
+        <nav class="ui-sidebar" data-ui="sidebar" aria-label="도움말 메뉴">
+          <div class="ui-sidebar__group">
+            <p class="ui-sidebar__group-title">시작</p>
+            <ul class="ui-sidebar__list">
+              <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">처음 쓰는 분께</span></a></li>
+              <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">요금 안내</span></a></li>
+            </ul>
+          </div>
+          <div class="ui-sidebar__group">
+            <p class="ui-sidebar__group-title">기능</p>
+            <ul class="ui-sidebar__list">
+              <li><button type="button" class="ui-sidebar__item" aria-expanded="true" aria-controls="mn-sub-book"><span class="ui-sidebar__label">예약</span><span class="ui-sidebar__count">3</span><span class="ui-sidebar__chevron" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span></button>
+                <ul class="ui-sidebar__sub" id="mn-sub-book">
+                  <li><a class="ui-sidebar__sublink" href="#">예약 만들기</a></li>
+                  <li><a class="ui-sidebar__sublink" href="#" aria-current="page">예약 바꾸기</a></li>
+                  <li><a class="ui-sidebar__sublink" href="#">예약 취소</a></li>
+                </ul></li>
+              <li><button type="button" class="ui-sidebar__item" aria-expanded="false" aria-controls="mn-sub-pay"><span class="ui-sidebar__label">결제</span><span class="ui-sidebar__count">2</span><span class="ui-sidebar__chevron" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span></button>
+                <ul class="ui-sidebar__sub" id="mn-sub-pay" hidden>
+                  <li><a class="ui-sidebar__sublink" href="#">결제 수단</a></li>
+                  <li><a class="ui-sidebar__sublink" href="#">영수증</a></li>
+                </ul></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </div>
   </div>
 </div>
 <script>

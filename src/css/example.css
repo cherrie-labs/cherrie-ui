@@ -1,0 +1,24 @@
+/* Example — 예시 틀. 위 막대(제목 · 테마 · 폭 · 코드 단추), 예시 무대, 펼치는 코드(CodeBlock) 세 칸이 한 상자다.
+   테마는 무대 안 캔버스에 data-theme 을 걸어 바꾸고, 폭 390은 캔버스 폭을 줄인다. data-src(iframe) 예시는 iframe 폭이 줄어 @media 규칙까지 바뀐다 */
+.ui-example { container: ui-example / inline-size; display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; margin: 0; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+.ui-example__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8) var(--space-12); padding: var(--space-8) var(--space-8) var(--space-8) var(--space-16); border-bottom: 1px solid var(--border); }
+.ui-example__title { flex: 1 1 auto; min-width: 0; margin: 0; color: var(--text); font: var(--type-label); font-weight: 600; }
+.ui-example__controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); margin-inline-start: auto; }
+/* 무대: 페이지 테마의 옅은 바탕. 그 안 캔버스가 예시의 테마로 칠해진다 */
+.ui-example__stage { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; padding: var(--space-16); background: var(--bg-subtle); overflow-x: auto; }
+.ui-example__canvas { box-sizing: border-box; inline-size: 100%; min-width: 0; padding: var(--space-24); border-radius: var(--radius-md); background: var(--bg); color: var(--text); }
+/* 폭 390: 휴대폰 기준 폭. 무대가 그보다 좁으면 무대 폭까지만 */
+.ui-example[data-width="390"] .ui-example__canvas { inline-size: 390px; max-inline-size: 100%; box-shadow: 0 0 0 1px var(--border); }
+/* iframe 예시: 캔버스 여백 없이 iframe 이 채운다. 높이는 iframe 안 문서가 알려 준 값(--_h) */
+.ui-example__canvas:has(> .ui-example__frame) { padding: 0; overflow: hidden; }
+.ui-example__frame { display: block; inline-size: 100%; block-size: var(--_h, 320px); border: 0; background: var(--bg); }
+.ui-example__code { border-top: 1px solid var(--border); }
+.ui-example__code[hidden] { display: none; }
+.ui-example__code > .ui-code-block { margin: 0; border: 0; border-radius: 0; }
+.ui-example__toggle > svg { transition: rotate var(--duration-fast) var(--ease-smooth-out); }
+.ui-example__toggle[aria-expanded="true"] > svg { rotate: 180deg; }
+/* 좁은 폭: 제목이 한 줄을 차지하고 조작 묶음은 그 아래 줄에서 시작한다 */
+@container ui-example (max-width: 479px) {
+  .ui-example__title { flex-basis: 100%; }
+  .ui-example__controls { margin-inline-start: 0; }
+}

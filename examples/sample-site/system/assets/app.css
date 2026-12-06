@@ -3,10 +3,9 @@
 @layer armatura, product;
 
 @layer product {
-  .app-page { padding-block: var(--space-32) var(--space-64); }
   .app-mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
   .app-usage { color: var(--text-2); }
-  .app-toc, .app-palette, .app-steps { list-style: none; margin: 0; padding: 0; }
+  .app-palette, .app-steps { list-style: none; margin: 0; padding: 0; }
   /* 원칙 목록: 글 폭에서 멈추는 점 목록 */
   .app-rules { display: grid; gap: var(--space-8); max-inline-size: var(--prose-max); margin: 0; padding-inline-start: var(--space-20); }
 
@@ -62,6 +61,47 @@
 }
 
 @layer product {
-  /* 위 막대가 접히는 폭(--bp-md 아래, top-nav.css 와 같은 기준)에서는 「샘플 모음」을 메뉴 안에만 두고 위 막대에는 테마 전환만 남긴다 */
-  @container ui-top-nav (max-width: 767px) { .app-top-samples { display: none; } }
+  /* 위 막대가 접히는 폭(--bp-md 아래, top-nav.css 와 같은 기준)에서는 「샘플 모음」을 메뉴 안에만 두고,
+     검색은 글자·단축키가 있는 단추 대신 아이콘 단추로 바꾼다 */
+  .app-search-icon { display: none; }
+  .app-search-open { min-inline-size: calc(var(--space-64) * 3); justify-content: flex-start; }
+  .app-search-open__keys { margin-inline-start: auto; }
+  @container ui-top-nav (max-width: 767px) {
+    .app-top-samples, .app-search-open { display: none; }
+    .app-search-icon { display: inline-flex; }
+  }
+}
+
+@layer product {
+  /* 쪽 틀(app.js 가 그린다): 왼쪽 탐색 | 본문(목차 · 내용 · 이전/다음). 1200px 이상에서는 목차가 본문 오른쪽 칸으로 간다 */
+  .app-frame { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; }
+  /* 왼쪽 탐색: 위 막대 아래에 붙어 따라오고, 길면 탐색 안에서 스크롤한다 */
+  .app-frame__side { position: sticky; inset-block-start: var(--bar); block-size: calc(100dvh - var(--bar)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .app-main { --page-gutter: var(--space-32); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-24); align-items: start;
+    max-inline-size: calc(var(--content-max) + var(--page-gutter) * 2); padding: var(--space-32) var(--page-gutter) var(--space-64); }
+  .app-main:focus { outline: none; }
+  /* 넓은 표·코드는 줄이지 않고 자기 상자 안에서 민다: 격자 칸이 내용 폭으로 늘어나지 않게 모든 층에 min-width 0 */
+  .app-main, .app-main__content, .app-main__content > * { min-width: 0; }
+  .app-main__content { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-64); }
+  @media (min-width: 1200px) {
+    body[data-toc] .app-main { grid-template-columns: minmax(0, 1fr) calc(var(--space-64) * 3); column-gap: var(--space-48); }
+    body[data-toc] .app-main__toc { grid-column: 2; grid-row: 1; }
+    body[data-toc] .app-main__content { grid-column: 1; grid-row: 1; }
+  }
+  @media (max-width: 767.98px) {
+    .app-frame { grid-template-columns: minmax(0, 1fr); }
+    .app-frame__side { display: none; }
+    .app-main { --page-gutter: var(--space-16); padding-block-start: var(--space-24); }
+  }
+
+  /* 쪽 끝 이전·다음 */
+  .app-pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-16); padding-block-start: var(--space-32); border-block-start: 1px solid var(--border-subtle); }
+  .app-pager__title { display: flex; align-items: center; gap: var(--space-8); min-width: 0; }
+  .app-pager__title > span { min-width: 0; overflow-wrap: anywhere; }
+  .app-pager__link--next { text-align: end; }
+  .app-pager__link--next .app-pager__title { justify-content: flex-end; }
+  @media (max-width: 599.98px) {
+    .app-pager { grid-template-columns: minmax(0, 1fr); }
+    .app-pager > span[aria-hidden] { display: none; }
+  }
 }
