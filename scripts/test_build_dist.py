@@ -8,7 +8,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import build_bundle as bb  # noqa: E402
 import build_dist as bd  # noqa: E402
+import check_vars as cv  # noqa: E402
 
 
 def run(*args):
@@ -64,6 +66,55 @@ class PickTest(unittest.TestCase):
             for a in set(bd.API_USE.findall(text)):
                 if a in aidx:
                     self.assertTrue(aidx[a] & set(need["js"]), f"{comp}: Armatura.{a} 정의 파일 {sorted(aidx[a])} 중 하나도 없음")
+
+
+class VarCheckTest(unittest.TestCase):
+    def test_finds_var_without_declaration_or_fallback(self):
+        css = ":root { --a: 1px; } .x { gap: var(--a); margin: var(--b); padding: var(--c, 4px); } /* var(--d) */"
+        self.assertEqual(cv.undefined_vars(css), ["--b"])
+
+    def test_script_set_names_count_as_declared(self):
+        self.assertEqual(cv.undefined_vars(".x { left: var(--_x); }", {"--_x"}), [])
+
+    def test_role_name_declared_only_in_another_rule(self):
+        # 역할 이름을 한 부품 선택자 안에서만 선언하고 다른 선택자에서 폴백 없이 읽으면 걸린다
+        css = ".a { --role-x: 4px; } .b { gap: var(--role-x); }"
+        self.assertEqual(cv.undefined_vars(css), [])
+        self.assertEqual(cv.local_only_vars(css), [("--role-x", ".b")])
+
+    def test_role_name_global_or_same_rule_is_fine(self):
+        css = (":root { --g: 1px; } [data-density=\"compact\"] { --d: 2px; } .t { --t: 3px; bottom: var(--t); } "
+               "@media (max-width: 600px) { .t { --t: 4px; } .u { gap: var(--g) var(--d); } } .v { left: var(--_local); }")
+        self.assertEqual(cv.local_only_vars(css), [])
+
+    def test_only_set_property_names_count_as_script_vars(self):
+        names = cv.script_vars()
+        self.assertIn("--_y", names)  # bottom-sheet.js 의 setProperty
+        self.assertNotIn("--border-subtle", names)  # copy-button.js 주석 속 예시 글은 세지 않는다
+
+    def test_check_exits_on_missing(self):
+        with self.assertRaises(SystemExit):
+            cv.check(".x { gap: var(--not-a-token-anywhere); }", "시험")
+
+    def test_every_pick_declares_what_it_reads(self):
+        # 부품마다 최소 묶음(tokens.css + 고른 CSS)에서 폴백 없는 var() 가 모두 선언돼 있다
+        extra = cv.script_vars()
+        for comp, need in bd.manifest().items():
+            css, _ = bd.pack(need["css"], need["js"], need["icons"])
+            self.assertEqual(cv.undefined_vars(css, extra), [], comp)
+
+
+class FreshTest(unittest.TestCase):
+    """커밋된 묶음이 src 와 같은지 본다. 어긋나면 build_bundle.py · build_dist.py 를 다시 돌려 함께 커밋한다."""
+
+    def test_bundle_css_matches_src(self):
+        self.assertEqual((bb.OUT / "bundle.css").read_text(), bb.css_text(), "components/bundle.css 가 src/css 와 다르다")
+
+    def test_dist_matches_fresh_build(self):
+        with tempfile.TemporaryDirectory() as d:
+            run("-o", d)
+            for name in ("armatura.css", "armatura.js", "components.json"):
+                self.assertEqual((bd.DIST / name).read_bytes(), (Path(d) / name).read_bytes(), f"dist/{name} 가 새로 묶은 결과와 다르다")
 
 
 class OutTest(unittest.TestCase):

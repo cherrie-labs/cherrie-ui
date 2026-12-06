@@ -27,13 +27,13 @@
 
 /* 앱 틀 안: 본문(__main)이 스크롤 상자이므로 그 바닥에 붙는다. 앱 틀이 좁으면(767px 이하) 화면이 넓어도 같은 모양이 된다 */
 @container ui-app-shell (max-width: 767px) {
-  /* 브라우저는 sticky 의 바닥을 스크롤 상자의 안쪽 여백만큼 올려 잡는다. 본문 아래 여백(32px)만큼 bottom 을 내려 본문 맨 아래에 붙인다 */
+  /* 브라우저는 sticky 의 바닥을 스크롤 상자의 안쪽 여백만큼 올려 잡는다. 본문 아래 여백(--page-pad-bottom)만큼 bottom 을 내려 본문 맨 아래에 붙인다 */
   .ui-app-shell__main .ui-action-bar {
-    position: sticky; bottom: calc(-1 * var(--space-32)); z-index: var(--z-sticky); flex-wrap: nowrap;
+    position: sticky; bottom: calc(-1 * var(--page-pad-bottom)); z-index: var(--z-sticky); flex-wrap: nowrap;
     padding: var(--space-12) var(--page-gutter) calc(var(--space-12) + env(safe-area-inset-bottom, 0px));
     background: var(--surface); border-top: 1px solid var(--border);
   }
   .ui-app-shell__main .ui-action-bar > .ui-btn { flex: 1 1 0; min-width: 0; --_h: var(--control-lg); --_px: var(--space-20); font-size: var(--type-title-size); }
-  /* 본문 좌우 여백(--page-gutter)·아래 여백(32px)만큼 음수 여백을 준다. 줄이 본문 가장자리까지 닿고, 끝까지 내렸을 때 아래 여백 위에 떠 있지 않다 */
-  .ui-app-shell__main > .ui-action-bar { margin: var(--space-24) calc(-1 * var(--page-gutter)) calc(-1 * var(--space-32)); }
+  /* 본문 좌우 여백(--page-gutter)·아래 여백(--page-pad-bottom)만큼 음수 여백을 준다. 줄이 본문 가장자리까지 닿고, 끝까지 내렸을 때 아래 여백 위에 떠 있지 않다 */
+  .ui-app-shell__main > .ui-action-bar { margin: var(--space-24) calc(-1 * var(--page-gutter)) calc(-1 * var(--page-pad-bottom)); }
 }

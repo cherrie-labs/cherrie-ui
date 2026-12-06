@@ -102,4 +102,95 @@
     });
   })();
 </script>
+
+<!-- 밀도 세 단계: 상자에 data-density 를 달면 그 안의 부품만 바뀐다. 시연용이라 부품 의존(build_dist --pick)에 넣지 않는다 -->
+<!-- pv-demo -->
+<div class="pv-density" style="display:grid;gap:var(--space-32);padding:var(--space-32) 0 var(--space-24);min-width:0">
+  <p style="margin:0;font:500 var(--type-caption-size)/var(--type-caption-line) var(--font-sans);color:var(--text-3)">밀도 세 단계 · 묶음 사이(gap-section)·칸 사이(gap-block)·이름표와 칸 사이(gap-tight)·입력 칸 높이(control-h)가 함께 바뀐다</p>
+  <section data-density="compact" aria-label="폼 compact" style="display:grid;gap:var(--space-8);min-width:0;background:var(--bg)">
+    <p style="margin:0;font:500 var(--type-caption-size)/var(--type-caption-line) var(--font-sans);color:var(--text-3)">compact · 촘촘 — 주문 목록·관리 화면</p>
+    <form class="ui-form-layout" aria-label="프로필 편집 (compact)" onsubmit="return false">
+      <fieldset class="ui-form-layout__group">
+        <legend class="ui-form-layout__legend">기본 정보</legend>
+        <p class="ui-form-layout__desc">이름과 이메일은 다른 멤버에게 보입니다.</p>
+        <div class="ui-field">
+          <label class="ui-field__label" for="dn-name-compact">이름</label>
+          <input class="ui-input" id="dn-name-compact" type="text" autocomplete="off">
+        </div>
+        <div class="ui-field">
+          <label class="ui-field__label" for="dn-mail-compact">이메일</label>
+          <input class="ui-input" id="dn-mail-compact" type="email" autocomplete="off" placeholder="name@example.com" aria-describedby="dn-mail-h-compact">
+          <div class="ui-field__help" id="dn-mail-h-compact">로그인과 알림에 쓰입니다.</div>
+        </div>
+      </fieldset>
+      <fieldset class="ui-form-layout__group">
+        <legend class="ui-form-layout__legend">알림</legend>
+        <p class="ui-form-layout__desc">받을 알림을 고릅니다.</p>
+        <div class="ui-field"><label class="ui-field__label" for="dn-role-compact">역할</label>
+          <div class="ui-select-wrap"><select class="ui-select" id="dn-role-compact"><option>편집자</option><option>관리자</option><option>보기 전용</option></select></div></div>
+      </fieldset>
+      <div class="ui-form-layout__actions">
+        <button type="reset" class="ui-btn ui-btn--ghost">취소</button>
+        <button type="submit" class="ui-btn ui-btn--primary">저장</button>
+      </div>
+    </form>
+  </section>
+  <section data-density="regular" aria-label="폼 regular" style="display:grid;gap:var(--space-8);min-width:0;background:var(--bg)">
+    <p style="margin:0;font:500 var(--type-caption-size)/var(--type-caption-line) var(--font-sans);color:var(--text-3)">regular · 보통 — 속성이 없을 때와 같다</p>
+    <form class="ui-form-layout" aria-label="프로필 편집 (regular)" onsubmit="return false">
+      <fieldset class="ui-form-layout__group">
+        <legend class="ui-form-layout__legend">기본 정보</legend>
+        <p class="ui-form-layout__desc">이름과 이메일은 다른 멤버에게 보입니다.</p>
+        <div class="ui-field">
+          <label class="ui-field__label" for="dn-name-regular">이름</label>
+          <input class="ui-input" id="dn-name-regular" type="text" autocomplete="off">
+        </div>
+        <div class="ui-field">
+          <label class="ui-field__label" for="dn-mail-regular">이메일</label>
+          <input class="ui-input" id="dn-mail-regular" type="email" autocomplete="off" placeholder="name@example.com" aria-describedby="dn-mail-h-regular">
+          <div class="ui-field__help" id="dn-mail-h-regular">로그인과 알림에 쓰입니다.</div>
+        </div>
+      </fieldset>
+      <fieldset class="ui-form-layout__group">
+        <legend class="ui-form-layout__legend">알림</legend>
+        <p class="ui-form-layout__desc">받을 알림을 고릅니다.</p>
+        <div class="ui-field"><label class="ui-field__label" for="dn-role-regular">역할</label>
+          <div class="ui-select-wrap"><select class="ui-select" id="dn-role-regular"><option>편집자</option><option>관리자</option><option>보기 전용</option></select></div></div>
+      </fieldset>
+      <div class="ui-form-layout__actions">
+        <button type="reset" class="ui-btn ui-btn--ghost">취소</button>
+        <button type="submit" class="ui-btn ui-btn--primary">저장</button>
+      </div>
+    </form>
+  </section>
+  <section data-density="spacious" aria-label="폼 spacious" style="display:grid;gap:var(--space-8);min-width:0;background:var(--bg)">
+    <p style="margin:0;font:500 var(--type-caption-size)/var(--type-caption-line) var(--font-sans);color:var(--text-3)">spacious · 여유 — 블로그·랜딩</p>
+    <form class="ui-form-layout" aria-label="프로필 편집 (spacious)" onsubmit="return false">
+      <fieldset class="ui-form-layout__group">
+        <legend class="ui-form-layout__legend">기본 정보</legend>
+        <p class="ui-form-layout__desc">이름과 이메일은 다른 멤버에게 보입니다.</p>
+        <div class="ui-field">
+          <label class="ui-field__label" for="dn-name-spacious">이름</label>
+          <input class="ui-input" id="dn-name-spacious" type="text" autocomplete="off">
+        </div>
+        <div class="ui-field">
+          <label class="ui-field__label" for="dn-mail-spacious">이메일</label>
+          <input class="ui-input" id="dn-mail-spacious" type="email" autocomplete="off" placeholder="name@example.com" aria-describedby="dn-mail-h-spacious">
+          <div class="ui-field__help" id="dn-mail-h-spacious">로그인과 알림에 쓰입니다.</div>
+        </div>
+      </fieldset>
+      <fieldset class="ui-form-layout__group">
+        <legend class="ui-form-layout__legend">알림</legend>
+        <p class="ui-form-layout__desc">받을 알림을 고릅니다.</p>
+        <div class="ui-field"><label class="ui-field__label" for="dn-role-spacious">역할</label>
+          <div class="ui-select-wrap"><select class="ui-select" id="dn-role-spacious"><option>편집자</option><option>관리자</option><option>보기 전용</option></select></div></div>
+      </fieldset>
+      <div class="ui-form-layout__actions">
+        <button type="reset" class="ui-btn ui-btn--ghost">취소</button>
+        <button type="submit" class="ui-btn ui-btn--primary">저장</button>
+      </div>
+    </form>
+  </section>
+</div>
+<!-- /pv-demo -->
 </body></html>

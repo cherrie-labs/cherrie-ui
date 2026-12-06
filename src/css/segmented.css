@@ -3,7 +3,7 @@
    틀 바탕이 놓인 바탕과 같아지면 틀이 사라진다. 옆 띠(bg-side)·옅은 면(bg-subtle·surface-sunken) 위에서는 한 단계 진한 surface-pressed 를 쓴다(check_contrast 의 FRAMES). */
 .ui-segmented {
   /* --_size 는 틀 바깥 높이다. 칸 높이(--_h)는 틀 안쪽 여백(2+2)을 뺀 값이다 */
-  --_size: var(--control-md);
+  --_size: var(--control-h);
   --_h: calc(var(--_size) - var(--space-4));
   --_n: 1; --_i: 0;
   /* 칸 좌우 여백. 끝까지 밀린 띠는 이 값을 빼고 시작 여백을 잡아 첫 칸 글자를 쪽 여백선에 맞춘다 */
@@ -67,9 +67,9 @@
 /* 스크립트가 아직 알약을 못 놓았을 때(또는 없을 때)도 고른 칸이 보이게 한다 */
 .ui-segmented:not([data-ready]) .ui-segmented__item:has(input:checked) { background: var(--control-selected); box-shadow: var(--shadow-sm); }
 
-/* 손가락 화면·좁은 폭(600px 미만): 틀 높이 44px. 작은 변형(--sm)과 도구 줄 안의 분할 선택도 같다 */
+/* 손가락 화면·좁은 폭(600px 미만): 틀 높이 44px. 기본은 control-h 가 이미 44px 이고, 작은 변형(--sm)과 도구 줄 안의 분할 선택은 여기서 control-sm 을 올린다 */
 @media (pointer: coarse), (max-width: 599.98px) {
-  .ui-segmented { --control-sm: 44px; --control-md: 44px; }
+  .ui-segmented { --control-sm: 44px; }
 }
 /* 좁은 폭(600px 미만): 쪽 안 거르기(세로 쌓기 바로 안)가 넘치거나, 목록·표 바로 위에 놓이면 화면 끝까지 밀린 띠가 된다.
    쪽 여백(--page-gutter)만큼 밖으로 나가고, 안쪽 시작 여백은 쪽 여백에서 칸 여백(--_pad-x, 기본 12)을 뺀 값이다.

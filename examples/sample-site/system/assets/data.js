@@ -3181,7 +3181,7 @@ window.SystemData = {
    },
    {
     "name": "measure",
-    "value": "640px",
+    "value": "680px",
     "usage": "읽는 글 한 줄의 최대 폭. 읽는 글·한 열 폼·쪽 머리 설명이 이 폭에서 멈춘다. 밀도와 무관하다."
    },
    {
@@ -4687,7 +4687,7 @@ window.SystemData = {
   {
    "name": "Container",
    "group": "Layout",
-   "summary": "본문 폭을 제한하고 가운데에 놓는 상자다. 좌우 여백은 휴대폰에서 16px, 768px 이상에서 24px다.",
+   "summary": "본문 폭을 제한하고 가운데에 놓는 상자다. 좌우 여백은 「쪽 여백(`--page-gutter`)」과 「본문 최대 폭(`content-max`, 1200px)을 넘는 만큼의 절반」 중 큰 값이다. 그래서 안쪽 폭은 넓은 화면에서 1200px이고, 좁은 화면에서는 쪽 여백만 남는다.",
    "readme": true,
    "previewHeight": 520,
    "thumb": true,
@@ -13295,6 +13295,10 @@ window.SystemData = {
     "component": "Cluster"
    },
    {
+    "name": "ui-cluster--block",
+    "component": "Cluster"
+   },
+   {
     "name": "ui-cluster--bottom",
     "component": "Cluster"
    },
@@ -13307,11 +13311,27 @@ window.SystemData = {
     "component": "Cluster"
    },
    {
+    "name": "ui-cluster--group",
+    "component": "Cluster"
+   },
+   {
+    "name": "ui-cluster--item",
+    "component": "Cluster"
+   },
+   {
     "name": "ui-cluster--nowrap",
     "component": "Cluster"
    },
    {
+    "name": "ui-cluster--section",
+    "component": "Cluster"
+   },
+   {
     "name": "ui-cluster--start",
+    "component": "Cluster"
+   },
+   {
+    "name": "ui-cluster--tight",
     "component": "Cluster"
    },
    {
@@ -14120,6 +14140,10 @@ window.SystemData = {
    },
    {
     "name": "ui-grid--gap-8",
+    "component": "Grid"
+   },
+   {
+    "name": "ui-grid--gap-section",
     "component": "Grid"
    },
    {
@@ -15099,6 +15123,10 @@ window.SystemData = {
     "component": "Stack"
    },
    {
+    "name": "ui-stack--block",
+    "component": "Stack"
+   },
+   {
     "name": "ui-stack--center",
     "component": "Stack"
    },
@@ -15107,11 +15135,27 @@ window.SystemData = {
     "component": "Stack"
    },
    {
+    "name": "ui-stack--group",
+    "component": "Stack"
+   },
+   {
+    "name": "ui-stack--item",
+    "component": "Stack"
+   },
+   {
+    "name": "ui-stack--section",
+    "component": "Stack"
+   },
+   {
     "name": "ui-stack--start",
     "component": "Stack"
    },
    {
     "name": "ui-stack--stretch",
+    "component": "Stack"
+   },
+   {
+    "name": "ui-stack--tight",
     "component": "Stack"
    },
    {
@@ -15352,6 +15396,10 @@ window.SystemData = {
    },
    {
     "name": "ui-table--fixed",
+    "component": "Table"
+   },
+   {
+    "name": "ui-table--single",
     "component": "Table"
    },
    {
@@ -18677,7 +18725,7 @@ window.SystemData = {
      "intro": [
       {
        "t": "p",
-       "text": "판 3으로 낼 밀도 체계를 여기에 모은다. 2026-12-07에 사용자 요구 「사이트의 특성에 맞춰서 일관된 간격과 구성으로 보여야해. 예를들어 주문목록같은경우는 밀도있는 구성으로 한다면, api문서같은건 평범한 밀도, 블로그같은건 좀더 여유있는 밀도, 랜딩페이지도 여유있는 밀도 구성으로 해야지.」에 따라 「밀도 토큰은 만들지 않는다(2026-12-06 확인)」를 뒤집었다(`ROADMAP.md`의 「밀도 체계」). 사이트 최상위 요소에 `data-density`(`compact` 촘촘·`regular` 보통·`spacious` 여유)를 달면 간격·쪽 여백·행 높이·조작 높이·글자 역할이 함께 바뀐다. 지금까지 들어온 것은 역할 토큰과 빌드 검사다. 부품은 아직 역할 토큰을 읽지 않으므로 `data-density`를 달아도 화면은 그대로다."
+       "text": "판 3으로 낼 밀도 체계를 여기에 모은다. 2026-12-07에 사용자 요구 「사이트의 특성에 맞춰서 일관된 간격과 구성으로 보여야해. 예를들어 주문목록같은경우는 밀도있는 구성으로 한다면, api문서같은건 평범한 밀도, 블로그같은건 좀더 여유있는 밀도, 랜딩페이지도 여유있는 밀도 구성으로 해야지.」에 따라 「밀도 토큰은 만들지 않는다(2026-12-06 확인)」를 뒤집었다(`ROADMAP.md`의 「밀도 체계」). 사이트 최상위 요소에 `data-density`(`compact` 촘촘·`regular` 보통·`spacious` 여유)를 달면 간격·쪽 여백·행 높이·조작 높이·글자 역할이 함께 바뀐다. 지금까지 들어온 것은 역할 토큰과 빌드 검사, 그리고 부품이 역할 토큰을 읽는 일이다. 속성이 없는 사이트는 `regular`로 그려지고, 아래 「고칠 것」 표의 자리가 움직인다. 쪽 틀(`ui-page`)·쪽 머리·띠 부품은 아직 없다."
       }
      ],
      "parts": [
@@ -18693,21 +18741,65 @@ window.SystemData = {
          ],
          "rows": [
           [
-           "`--page-gutter`가 원시 간격(`spacing`)에서 밀도 역할(`density.roles`)로 옮겼다. `:root`의 값이 768px 이상에서 16에서 32가 된다(`regular`. `compact`는 24). 768px 미만은 세 밀도 모두 16 그대로다. `Container`·`TopNav`·`AppShell` 본문은 자기 안에서 `--page-gutter`를 다시 선언하므로 그 안은 바뀌지 않는다",
+           "`--page-gutter`가 원시 간격(`spacing`)에서 밀도 역할(`density.roles`)로 옮겼다. `:root`의 값이 768px 이상에서 16에서 32가 된다(`regular`. `compact`는 24). 768px 미만은 세 밀도 모두 16 그대로다. `Container`·`TopNav`·`AppShell` 본문은 더 이상 자기 안에서 다시 선언하지 않고 이 값을 읽는다(아래 행)",
            "제품 CSS가 이 세 부품 밖에서 넓은 화면의 `var(--page-gutter)`를 읽어 16을 기대했다면 그 자리를 `var(--space-16)`으로 바꾼다"
           ],
           [
-           "`DataTable` 행 높이 탭의 속성이 `data-density`에서 `data-rows`로, 값 `compact`가 `single`로 바뀌었다. 라벨은 아직 「촘촘 · 기본 · 넉넉」이다. `single`이 보조 줄까지 숨기게 되면 라벨을 「한 줄」로 바꾼다. 판 3 동안은 옛 속성(`data-density`)과 옛 값(`compact`)도 읽는다. 스크립트가 시작할 때 옛 속성을 `data-rows`로 바꿔 쓰고 지운다",
-           "탭 단추의 `data-density=\"compact\"`·`\"default\"`·`\"comfortable\"`을 `data-rows=\"single\"`·`\"default\"`·`\"comfortable\"`로 바꾼다. 스크립트가 돌기 전(또는 스크립트 없이)에는 옛 속성에 밀도 선택자(`[data-density]`)가 걸려, 그 탭 단추 하나에 밀도 역할 토큰이 다시 선언된다"
+           "`DataTable` 행 높이 탭의 속성이 `data-density`에서 `data-rows`로, 값 `compact`가 `single`로 바뀌었다. 라벨은 「한 줄 · 기본 · 넉넉」이다. 「한 줄」은 33px 행에 보조 줄(`ui-table__sub`)을 화면에서만 숨기고(`ui-table--single`, 화면 낭독기는 읽는다), 숨긴 글을 그 칸의 `title`로도 옮긴다. 600px 미만에서 쌓인 표는 보조 줄을 숨기지 않는다. 판 3 동안은 옛 속성(`data-density`)과 옛 값(`compact`)도 읽는다. 스크립트가 시작할 때 옛 속성을 `data-rows`로 바꿔 쓰고 지운다",
+           "탭 단추의 `data-density=\"compact\"`·`\"default\"`·`\"comfortable\"`을 `data-rows=\"single\"`·`\"default\"`·`\"comfortable\"`로 바꾸고 라벨 「촘촘」을 「한 줄」로 바꾼다. 보조 줄의 내용이 행 상세에도 있는지 본다. 스크립트가 돌기 전(또는 스크립트 없이)에는 옛 속성에 밀도 선택자(`[data-density]`)가 걸려, 그 탭 단추 하나에 밀도 역할 토큰이 다시 선언된다"
           ],
           [
            "제목 스타일 넷의 좁은 폭 값이 `heading.css`의 클래스 규칙에서 글자 토큰(`tokens.json`의 `narrow`)으로 올라갔다. 경계도 500px에서 599.98px 하나로 합쳤다. 600px 미만에서 `display` 31/38, `heading-1` 24/32, `heading-2` 18/26 600(자간 -0.01em), `heading-3` 17/24다. 그래서 `ui-heading--*`뿐 아니라 `--type-display*`·`--type-heading-1~3*`을 읽는 모든 자리가 함께 바뀐다. 카드·빈 상태·폼 묶음 제목, 대화상자·서랍·시트 제목, 읽는 글 h1~h3, 클래스 없는 `ui-heading`, 상단 막대 상표, 요약 숫자(`ui-section-summary__count`), 타이머 숫자, OTP 칸이 그렇다. 500~599px에서는 `ui-heading--1`·`--display`도 이제 작은 값이다. 600px 미만의 `ui-heading--display-lg`는 36/44가 아니라 `display`의 좁은 폭 값(31/38)으로 내려간다. 읽는 글(`ui-prose`)의 h2와 h3은 600px 미만에서 18/26 600과 17/24 600이 된다(전에는 20/28 700과 16/24 600). 둘의 크기 차는 1px이고 굵기가 같다. 같은 쪽 절 제목(`ui-section__title`, 17/24 600)과 h3도 같다",
            "제품 CSS가 600px 미만에서 이 변수를 읽어 넓은 폭 크기를 기대했다면 그 자리를 다시 본다. 500px 경계에 맞춰 제목 크기를 따로 적은 규칙은 지운다. 읽는 글 h2와 h3을 600px 미만에서도 갈라 보여야 하면 제품 층에서 `.ui-prose h2`의 굵기를 700으로 둔다"
+          ],
+          [
+           "`Container`·`TopNav` 안쪽의 좌우 여백이 768px 이상에서 24→32, 안쪽 최대 폭이 1152→1200이 됐다. 세 부품(`AppShell` 본문 포함)이 `max(--page-gutter, (100% − content-max) ÷ 2)` 한 식을 쓴다. 1440px에서 상표와 쪽 제목이 x=144에서 x=120으로 옮긴다. 1200px 화면에서는 안쪽 폭이 1152→1136으로 준다. `AppShell`의 `--_gutter`는 없어졌다(`--_content`는 남는다)",
+           "768~1200px에서 줄바꿈이 달라진 자리를 다시 본다. `.ui-app-shell { --_gutter: … }`를 적었다면 지우고 사이트 밀도로 고른다. `.ui-container`·`.ui-top-nav__inner`에 `max-width`를 따로 준 제품 CSS는 지운다"
+          ],
+          [
+           "요약 타일(`ui-stat-group`) 사이 12→16, 구분선 절(`ui-section--divided`) 선 아래 24→32, 폼 묶음(`ui-form-layout`) 사이 24→32. 768px 미만의 카드·요약 타일 안쪽 여백 20→16(480px 이하 타일은 전에도 16)",
+           "이 간격을 제품 CSS로 다시 맞춘 곳이 있으면 지운다"
+          ],
+          [
+           "표 첫 칸 왼쪽·끝 칸 오른쪽 여백이 768px 이상에서 16→20(`pad-box-inline`)이다. 600px 미만에서 쌓인 표(`ui-table--stack`)는 전처럼 0이다. 한 줄 표 행은 높이가 `row-h`(33·45·55)로 고정된다. 글자 칸의 위아래 여백은 전과 같은 12(`regular`)라 줄이 감기는 설명 칸의 여백은 그대로다. 단추·입력 칸·체크 상자·배지·태그·아바타·펼침 단추를 바로 아래 자식으로 둔 칸은 여백이 `(row-h − 1 − control-h-row) ÷ 2`(`regular` 6)로 줄어, 그 행도 45px(`regular`)이다. 행 동작 칸의 위아래 4px 덮기는 없어졌다. 보조 줄(`ui-table__sub`)이 있는 행은 61px(`regular`)이다. 행 안 단추·입력 칸은 `control-h-row`(28·32·32)가 되고, 행 안의 `ui-btn--sm`·`ui-input--sm`·`ui-select--sm`도 이 높이를 따른다(`compact` 표에서 32→28). `ui-table--compact`·`--comfortable`이 `--_py` 대신 `--row-h`·`--pad-row-block`을 다시 선언하고, 손가락 화면·600px 미만에서 `--compact` 행은 45px다",
+           "표 칸에 `--_py`를 적었다면 지우고 `ui-table--compact`·`--comfortable`을 쓴다. 행 안 단추의 `ui-btn--sm`은 지워도 된다(어느 밀도에서나 `control-h-row`다). 표 칸에 높이나 위아래 여백을 따로 준 제품 CSS는 지운다. 조작 요소를 다른 상자로 감싼 칸은 여러 줄 칸으로 보고 여백을 줄이지 않으므로, 한 줄 행으로 맞추려면 요소를 칸의 바로 아래 자식으로 둔다"
+          ],
+          [
+           "목록 행(`ui-list__row`)의 좌우 여백이 768px 이상에서 16→20(`pad-box-inline`), 칸 사이가 12→`gap-item`(`compact`·`regular` 8, `spacious` 12)이다. 한 줄 행의 높이 하한은 `row-h − 1`(32·44·54)이다. 단추·스위치·체크 상자가 든 한 줄 행은 위아래 여백이 줄어 글자 행과 같은 높이다(`regular`에서 크기 변형 없는 글자 단추 행 64→44). 행 안 단추는 `control-h-row`(32)이고 `ui-btn--sm`도 같다. 나눔 없는 카드 목록(`ui-list--card`)은 행 좌우를 4px 덜어 768px 미만에서 행 글자가 x=20→16에서 시작한다(카드와 같다)",
+           "목록 행 높이·여백을 제품 CSS로 맞춘 곳이 있으면 지운다. 단추가 든 목록 행이 낮아진 화면은 단추 누를 영역(`control-h-row`, 손가락 화면 44)을 다시 본다"
+          ],
+          [
+           "`RowList` 행의 높이 하한이 44→45(`row-h`, 아래 선 포함), 좌우 여백이 12/16→16/20(768px 이상, `pad-box-inline`)이다. 768px 미만은 12/16 그대로다. 행 안 단추는 `control-h-row`다",
+           "없음. 행 높이나 여백을 제품 CSS로 맞춘 곳이 있으면 지운다"
+          ],
+          [
+           "`ui-card--compact`의 좌우 여백이 768px 미만에서 20→16(`pad-box-inline`)이다. 보통 카드와 같은 시작선이다",
+           "없음"
+          ],
+          [
+           "절 제목(`ui-section__title`)이 600px 이상에서 15/24→17/24다(밀도 역할 `heading-section`)",
+           "절 제목 크기를 제품 CSS로 올렸다면 지운다"
+          ],
+          [
+           "카드 제목(`ui-card__title`)이 16/24→15/24다(밀도 역할 `heading-card`). 600px 미만에서 17/24로 올리던 규칙도 없어져 390px에서도 15/24다",
+           "카드 제목을 절 제목보다 크게 쓰던 화면은 제목 위계를 다시 본다"
+          ],
+          [
+           "읽는 글(`ui-prose`) h3이 16/24→17/24, h4가 15/24→16/26(본문 크기에 600)이다",
+           "없음. 글 안 제목 크기를 제품 CSS로 고친 곳이 있으면 지운다"
+          ],
+          [
+           "읽는 폭 `measure`(옛 이름 `prose-max`)가 640→680이다. `ui-prose`·쪽 머리 설명(`ui-heading__desc`)·폼 설명·`ui-container--prose`·인용·그림 설명이 함께 넓어진다. 판 1의 「글 폭은 640px에서 멈춘다」는 이제 680이다",
+           "640에 맞춰 둔 그림·표 폭이 있으면 680으로 다시 본다"
+          ],
+          [
+           "크기 변형 없는 글자 단추·입력 칸·선택 상자·숫자 입력·기간 입력·토글 단추·분할 선택·`Combobox`·`MultiSelect`·`TagInput` 틀이 밀도 역할 `control-h`를 읽는다. 마우스를 쓰는 600px 미만 화면에서 입력 칸·선택 상자·숫자 입력·기간 입력·토글 단추가 40→44다(글자 단추는 전에도 44). `button.css`·`segmented.css`가 600px 미만에서 `--control-md`를 44로 바꾸던 규칙은 없어졌다",
+           "600px 미만에서 입력 칸 높이를 40으로 가정한 제품 CSS를 다시 본다. 단추 안에서 `--control-md`를 바꿔 높이를 조절했다면 `--control-h`를 쓴다"
           ]
          ]
         }
        ],
-       "count": 3
+       "count": 14
       },
       {
        "title": "새로 생긴 것",
@@ -18716,6 +18808,54 @@ window.SystemData = {
         {
          "t": "ul",
          "items": [
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**부품이 읽는 역할:** `Stack`·`Cluster`·`Grid`·`Section`·`Heading`·`Card`·`Stat`·`FormLayout`·`Field`·`Markdown`·`Text`·`Table`·`List`·`RowList`·`Container`·`TopNav`·`AppShell`과 조작 요소가 간격·여백·행 높이·조작 높이·글자 역할을 읽는다. 사이트 최상위나 상자에 `data-density`를 달면 이 부품들이 함께 바뀐다. 각 부품 `preview.html`에 세 밀도를 나란히 보이는 절이 있다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**역할 변형:** `ui-stack`·`ui-cluster`의 `--tight`·`--item`·`--group`·`--block`·`--section`, `ui-grid--gap-section`. 숫자 변형은 남는다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**표 변형:** `ui-table--single`(보조 줄을 화면에서만 숨김. 600px 미만 쌓기에서는 보인다)."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**선언 없는 `var()` 검사:** `build_bundle.py`·`build_dist.py`가 묶음을 쓸 때, 폴백 없이 읽는데 묶음 안 어디에도 선언이 없는 `var(--x)`를 찾으면 종료 코드 1로 끝난다(`scripts/check_vars.py`). 최소 묶음(`--pick`)마다도 본다. `--_`로 시작하지 않는 이름(토큰·역할)은 전역 블록(`:root`·`html`·`[data-density]`·`[data-theme]`·`[data-preset]`·`.ui-root`)이나 읽는 규칙과 같은 선택자에서 선언돼 있어야 한다. 스크립트 값은 `style.setProperty(\"--x\", …)`로 넣는 이름만 선언으로 센다. 이 검사는 이름과 선언 자리만 본다. 전역 이름을 어떤 부품이 자기 안에서 다시 선언해 값이 바뀌는지, 선언이 읽는 요소의 조상에 걸리는지(캐스케이드)는 보지 않는다. 부품 CSS의 역할 토큰은 폴백을 적지 않으므로 `tokens.css`를 같은 판으로 함께 복사한다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**묶음 최신 검사:** `scripts/test_build_dist.py`가 커밋된 `components/bundle.css`와 `dist/*`가 `src`에서 새로 묶은 결과와 같은지 본다. `tools/capture/test-density-rows.mjs`가 세 밀도의 표·목록 행 높이, 감기는 칸 여백, 카드·카드 목록·표의 글자 시작선, 쌓인 표의 첫 칸·끝 칸 여백을 잰다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**캡처 폭:** `tools/capture/capture.mjs`가 1200·700·390px를 찍는다. `--widths`로 바꾼다."
+            }
+           ]
+          },
           {
            "blocks": [
             {
@@ -18744,7 +18884,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "**토큰:** `space-96`(`spacious` 띠 여백), `measure`(읽는 글 폭, 이 판에서는 640), `side-width`(240), `field-short`(120), `field-medium`(240). 글자 스타일 `title-lg`(17/24 600)와 `body-xl`(17/28 400)."
+             "text": "**토큰:** `space-96`(`spacious` 띠 여백), `measure`(읽는 글 폭 680), `side-width`(240), `field-short`(120), `field-medium`(240). 글자 스타일 `title-lg`(17/24 600)와 `body-xl`(17/28 400)."
             }
            ]
           },
@@ -18752,7 +18892,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "**옛 이름:** 읽는 글 폭 토큰 `prose-max`는 이제 `var(--measure)`를 가리킨다. 값은 640 그대로이고, 새 CSS는 `--measure`를 읽는다."
+             "text": "**옛 이름:** 읽는 글 폭 토큰 `prose-max`는 이제 `var(--measure)`를 가리킨다. 새 CSS는 `--measure`를 읽는다."
             }
            ]
           },
@@ -18767,7 +18907,7 @@ window.SystemData = {
          ]
         }
        ],
-       "count": 6
+       "count": 12
       }
      ]
     },
@@ -20536,7 +20676,7 @@ window.SystemData = {
           "blocks": [
            {
             "t": "p",
-            "text": "한글 본문에는 `word-break: keep-all`(`ui-root`가 건다), 제목에는 `text-wrap: balance`. 읽는 글은 `prose-max`(640px)에서 멈춘다. 줄을 맞추는 숫자는 `tabular-nums`."
+            "text": "한글 본문에는 `word-break: keep-all`(`ui-root`가 건다), 제목에는 `text-wrap: balance`. 읽는 글은 `measure`(680px, 옛 이름 `prose-max`)에서 멈춘다. 16px 글자로 한 줄 약 42자, 줄 번호가 붙은 코드 상자에 약 80자가 들어간다. 줄을 맞추는 숫자는 `tabular-nums`."
            }
           ]
          }
@@ -21475,7 +21615,16 @@ window.SystemData = {
      "release": "판 3(미출시)",
      "releaseId": "next",
      "line": "토큰",
-     "components": [],
+     "components": [
+      "Container",
+      "Diagram",
+      "Blockquote",
+      "EmptyState",
+      "FormLayout",
+      "Heading",
+      "Markdown",
+      "Text"
+     ],
      "files": []
     },
     {
@@ -21486,7 +21635,10 @@ window.SystemData = {
      "release": "판 3(미출시)",
      "releaseId": "next",
      "line": "토큰",
-     "components": [],
+     "components": [
+      "AppShell",
+      "SidebarNav"
+     ],
      "files": []
     },
     {
@@ -21700,13 +21852,13 @@ window.SystemData = {
      "line": "토큰(개편안 2)",
      "components": [
       "Table",
+      "AppShell",
       "ActionBar",
       "Alert",
-      "AppShell",
-      "Container",
       "List",
       "SegmentedControl",
       "Stat",
+      "Container",
       "TopNav"
      ],
      "files": []
@@ -21721,8 +21873,7 @@ window.SystemData = {
      "line": "토큰(개편안 2)",
      "components": [
       "Alert",
-      "Chart",
-      "Section"
+      "Chart"
      ],
      "files": []
     },
@@ -24968,7 +25119,7 @@ window.SystemData = {
    "reducedMotionCss": "/* 움직임 줄이기 — 미끄러짐·확대·흐림은 없애고 투명도·색 전환만 짧게 남긴다.\n   움직임 토큰(거리·배율·흐림)을 .ui-root 에서 덮어, 토큰으로 움직이는 부품은 따로 손대지 않아도 제자리에서 나타나고 사라진다.\n   토큰은 :root 에 층 밖으로 선언되어 있어 :root 에서는 덮지 못한다. 그래서 ui-root 를 단 요소(보통 body)에서 덮는다 */\n@media (prefers-reduced-motion: reduce) {\n  .ui-root {\n    --distance-micro: 0px; --distance-small: 0px; --distance-base: 0px; --distance-medium: 0px; --distance-large: 0px;\n    --scale-large: 1; --scale-medium: 1; --scale-small: 1; --scale-tiny: 1;\n    --blur-small: 0px; --blur-medium: 0px; --blur-large: 0px;\n  }\n  /* 전환은 duration-quick(150ms) 하나로 맞춘다. 움직임이 빠진 뒤라 남는 것은 투명도·색 변화다 */\n  .ui-root *, .ui-root *::before, .ui-root *::after { transition-duration: var(--duration-quick) !important; transition-delay: 0s !important; }\n  /* 키프레임 움직임은 바로 끝낸다. 불러오는 중 표시(ui-spinner)는 멈추면 「멈춘 화면」으로 읽혀 계속 돈다 */\n  .ui-root :not(.ui-spinner), .ui-root ::before, .ui-root ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }\n  .ui-skeleton::after { display: none; }\n  /* 토큰을 쓰지 않고 자리를 옮기는 전환: 미끄러지지 않고 바로 옮긴다 */\n  .ui-switch__track::after { transition-property: background-color; }\n  .ui-segmented[data-ready] > .ui-segmented__thumb { transition: none; }\n  .ui-slider__input:active::-webkit-slider-thumb { transform: none; }\n  .ui-slider__input:active::-moz-range-thumb { transform: none; }\n  /* 눌림 줄어듦도 없앤다. 토큰이 1이 되어 이미 줄지 않지만, 제품 CSS 가 배율을 숫자로 덮어도 줄지 않게 !important 로 둔다 */\n  .ui-btn:active, .ui-toggle-button:active, .ui-segmented__item:active, .ui-tag--filter:active { scale: 1 !important; }\n}",
    "layout": {
     "Container": {
-     "summary": "본문 폭을 제한하고 가운데에 놓는 상자다. 좌우 여백은 휴대폰에서 16px, 768px 이상에서 24px다.",
+     "summary": "본문 폭을 제한하고 가운데에 놓는 상자다. 좌우 여백은 「쪽 여백(`--page-gutter`)」과 「본문 최대 폭(`content-max`, 1200px)을 넘는 만큼의 절반」 중 큰 값이다. 그래서 안쪽 폭은 넓은 화면에서 1200px이고, 좁은 화면에서는 쪽 여백만 남는다.",
      "markup": [
       {
        "t": "code",
@@ -24990,7 +25141,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "`ui-container--prose`: `prose-max`(640px) 본문에 좌우 여백을 더한 폭이다."
+           "text": "`ui-container--prose`: 본문 최대 폭이 `measure`(680px)다. 좌우 여백은 같은 식으로 더한다."
           }
          ]
         },
@@ -25006,7 +25157,15 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "여백이 바뀌는 기준은 화면 폭 768px이다. 그보다 좁으면 16px(`space-16`), 같거나 넓으면 24px(`space-24`)다."
+           "text": "쪽 여백은 밀도 역할이다. 768px 이상에서 `regular`·`spacious` 32px, `compact` 24px이고, 768px 미만은 세 밀도 모두 16px이다. 이 상자는 쪽 여백을 다시 선언하지 않는다. `TopNav` 안쪽과 `AppShell` 본문도 같은 식을 쓰므로 상표와 쪽 제목이 같은 세로선에서 시작한다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "`ui-container--prose`는 본문 최대 폭을 읽는 폭(`measure`)으로, `ui-container--fluid`는 100%로 바꾼다."
           }
          ]
         },
@@ -25022,7 +25181,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "앱 틀 본문(`ui-app-shell__main`) 안에 둔 `ui-container`는 좌우 여백이 0이고 본문의 `--page-gutter`를 그대로 물려받는다. 본문이 이미 쪽 여백(767px 이하 16, 넓은 화면 32)을 준다. 안쪽 상자가 여백을 한 번 더 얹고 `--page-gutter`를 16으로 다시 정하면, 글은 32에서 시작하는데 끝까지 붙는 목록은 16까지만 나가 화면 끝에도 글 시작선에도 닿지 않는다. `ui-container--prose`는 이때 글 폭 640px에서 멈춘다."
+           "text": "앱 틀 본문(`ui-app-shell__main`) 안에 둔 `ui-container`는 좌우 여백이 0이고 본문의 `--page-gutter`를 그대로 물려받는다. 본문이 이미 쪽 여백을 준다. 안쪽 상자가 여백을 한 번 더 얹으면 글은 32에서 시작하는데 끝까지 붙는 목록은 16까지만 나가 화면 끝에도 글 시작선에도 닿지 않는다. `ui-container--prose`는 이때 글 폭 `measure`에서 멈춘다."
           }
          ]
         },
@@ -25077,7 +25236,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "간격: `ui-grid--gap-8|12|16|24|32`. 없으면 `space-16`이다. 맞춤은 `ui-grid--top`."
+           "text": "간격: 없으면 절 안 덩어리 사이(`gap-block`, `regular` 16 · `compact` 12 · `spacious` 24)다. 큰 열 사이는 `ui-grid--gap-section`(`regular` 32)이다. 숫자 변형 `ui-grid--gap-8|12|16|24|32`는 밀도가 바뀌어도 그대로다. 맞춤은 `ui-grid--top`."
           }
          ]
         }

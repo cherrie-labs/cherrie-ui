@@ -4,7 +4,7 @@
   margin: 0; padding: 0;
 }
 .ui-blockquote__mark { grid-column: 1; grid-row: 1; width: var(--icon-lg); height: var(--icon-lg); color: var(--text-3); }
-.ui-blockquote__body { grid-column: 2; grid-row: 1; margin: 0; max-width: var(--prose-max); color: var(--text); font: var(--type-body-lg); }
+.ui-blockquote__body { grid-column: 2; grid-row: 1; margin: 0; max-width: var(--measure); color: var(--text); font: var(--type-body-lg); }
 .ui-blockquote__body > p { margin: 0; }
 .ui-blockquote__body > p + p { margin-top: var(--space-8); }
 .ui-blockquote__cite { grid-column: 2; grid-row: 2; margin: 0; font: var(--type-caption); color: var(--text-3); font-style: normal; }

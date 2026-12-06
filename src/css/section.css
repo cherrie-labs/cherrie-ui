@@ -1,13 +1,14 @@
-/* Section */
+/* Section — 절 머리와 본문, 본문 안 덩어리 사이는 gap-block, 제목과 설명 사이는 gap-tight 다.
+   구분선 절(--divided)의 선 아래는 절 사이(gap-section)와 같아 선 위아래가 같은 간격이다 */
 /* 칸 폭을 부모 폭으로 못 박는다: 안의 긴 설명이 있어도 절이 부모보다 넓어지지 않는다 */
-.ui-section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-16); }
-.ui-section--divided { border-top: 1px solid var(--border); padding-top: var(--space-24); }
+.ui-section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-block); }
+.ui-section--divided { border-top: 1px solid var(--border); padding-top: var(--gap-section); }
 .ui-section__header { display: flex; min-width: 0; align-items: flex-start; justify-content: space-between; gap: var(--space-16); }
-.ui-section__heading { display: grid; gap: var(--space-4); min-width: 0; }
+.ui-section__heading { display: grid; gap: var(--gap-tight); min-width: 0; }
 .ui-section__eyebrow { margin: 0; font: var(--type-overline); color: var(--text-3); }
 .ui-section__titleline { display: flex; align-items: baseline; gap: var(--space-8); min-width: 0; }
-/* 절 제목은 section-title 글자 스타일이다(15/24 600, 599px 이하 17/24) */
-.ui-section__title { margin: 0; font: var(--type-section-title); color: var(--text); }
+/* 절 제목은 밀도 역할 heading-section 이다(compact 15/24 · regular 17/24 · spacious 20/28). 카드 제목(heading-card)보다 크다 */
+.ui-section__title { margin: 0; font: var(--heading-section); letter-spacing: var(--heading-section-tracking); color: var(--text); }
 .ui-section__count { font: 500 var(--type-body-sm-size)/var(--type-body-sm-line) var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-3); }
 .ui-section__desc { margin: 0; font: var(--type-body-sm); color: var(--text-3); }
 .ui-section__actions { display: flex; flex: none; align-items: center; gap: var(--space-8); margin-block: calc(var(--space-4) * -1); font: var(--type-label); }

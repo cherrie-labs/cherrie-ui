@@ -1,5 +1,6 @@
 /* Text */
-.ui-text { margin: 0; color: var(--text); font: var(--type-body); }
+/* 기본 글자는 밀도 역할 copy-body(compact·regular 14/22, spacious 16/26)다. 크기 변형은 밀도와 무관하다 */
+.ui-text { margin: 0; color: var(--text); font: var(--copy-body); }
 .ui-text--lg { font: var(--type-body-lg); }
 .ui-text--sm { font: var(--type-body-sm); }
 .ui-text--caption { font: var(--type-caption); }
@@ -24,7 +25,7 @@
 .ui-text--tabular { font-variant-numeric: tabular-nums; }
 
 /* 읽는 글 폭 */
-.ui-text--prose { max-width: var(--prose-max); }
+.ui-text--prose { max-width: var(--measure); }
 
 /* 형광 강조 */
 .ui-mark { padding: 0 var(--space-2); border-radius: var(--radius-xs); background: var(--accent-soft-hover); color: inherit; }

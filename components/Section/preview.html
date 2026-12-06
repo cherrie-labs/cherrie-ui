@@ -67,5 +67,78 @@
     document.getElementById('open-count').textContent = String(n);
   });
 </script>
+
+<!-- 밀도 세 단계: 상자에 data-density 를 달면 그 안의 부품만 바뀐다. 시연용이라 부품 의존(build_dist --pick)에 넣지 않는다 -->
+<!-- pv-demo -->
+<div class="pv-density" style="display:grid;gap:var(--space-32);padding:var(--space-32) 0 var(--space-24);min-width:0">
+  <p style="margin:0;font:500 var(--type-caption-size)/var(--type-caption-line) var(--font-sans);color:var(--text-3)">밀도 세 단계 · 절 제목(heading-section 15 · 17 · 20)이 카드 제목(heading-card 14 · 15 · 17)보다 크고, 머리와 본문 사이(gap-block)와 구분선 절의 선 아래 여백(gap-section)이 함께 바뀐다</p>
+  <section data-density="compact" aria-label="절 compact" style="display:grid;gap:var(--space-8);min-width:0;background:var(--bg)">
+    <p style="margin:0;font:500 var(--type-caption-size)/var(--type-caption-line) var(--font-sans);color:var(--text-3)">compact · 촘촘 — 주문 목록·관리 화면</p>
+    <section class="ui-section" aria-labelledby="dn-compact">
+      <div class="ui-section__header">
+        <div class="ui-section__heading">
+          <div class="ui-section__titleline">
+            <h2 class="ui-section__title" id="dn-compact">열린 항목</h2>
+            <span class="ui-section__count">3</span>
+          </div>
+          <p class="ui-section__desc">아직 끝나지 않은 일을 마감이 가까운 순서로 보여 줍니다.</p>
+        </div>
+        <div class="ui-section__actions">
+          <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">항목 추가</button>
+        </div>
+      </div>
+      <article class="ui-card"><div class="ui-card__head"><h3 class="ui-card__title">디자인 검토</h3></div><div class="ui-card__body">10-17</div></article>
+    </section>
+    <section class="ui-section ui-section--divided" aria-labelledby="dn2-compact">
+      <div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h2 class="ui-section__title" id="dn2-compact">완료한 항목</h2><span class="ui-section__count">12</span></div></div></div>
+      <article class="ui-card"><div class="ui-card__head"><h3 class="ui-card__title">요구사항 정리</h3></div><div class="ui-card__body">10-12</div></article>
+    </section>
+  </section>
+  <section data-density="regular" aria-label="절 regular" style="display:grid;gap:var(--space-8);min-width:0;background:var(--bg)">
+    <p style="margin:0;font:500 var(--type-caption-size)/var(--type-caption-line) var(--font-sans);color:var(--text-3)">regular · 보통 — 속성이 없을 때와 같다</p>
+    <section class="ui-section" aria-labelledby="dn-regular">
+      <div class="ui-section__header">
+        <div class="ui-section__heading">
+          <div class="ui-section__titleline">
+            <h2 class="ui-section__title" id="dn-regular">열린 항목</h2>
+            <span class="ui-section__count">3</span>
+          </div>
+          <p class="ui-section__desc">아직 끝나지 않은 일을 마감이 가까운 순서로 보여 줍니다.</p>
+        </div>
+        <div class="ui-section__actions">
+          <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">항목 추가</button>
+        </div>
+      </div>
+      <article class="ui-card"><div class="ui-card__head"><h3 class="ui-card__title">디자인 검토</h3></div><div class="ui-card__body">10-17</div></article>
+    </section>
+    <section class="ui-section ui-section--divided" aria-labelledby="dn2-regular">
+      <div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h2 class="ui-section__title" id="dn2-regular">완료한 항목</h2><span class="ui-section__count">12</span></div></div></div>
+      <article class="ui-card"><div class="ui-card__head"><h3 class="ui-card__title">요구사항 정리</h3></div><div class="ui-card__body">10-12</div></article>
+    </section>
+  </section>
+  <section data-density="spacious" aria-label="절 spacious" style="display:grid;gap:var(--space-8);min-width:0;background:var(--bg)">
+    <p style="margin:0;font:500 var(--type-caption-size)/var(--type-caption-line) var(--font-sans);color:var(--text-3)">spacious · 여유 — 블로그·랜딩</p>
+    <section class="ui-section" aria-labelledby="dn-spacious">
+      <div class="ui-section__header">
+        <div class="ui-section__heading">
+          <div class="ui-section__titleline">
+            <h2 class="ui-section__title" id="dn-spacious">열린 항목</h2>
+            <span class="ui-section__count">3</span>
+          </div>
+          <p class="ui-section__desc">아직 끝나지 않은 일을 마감이 가까운 순서로 보여 줍니다.</p>
+        </div>
+        <div class="ui-section__actions">
+          <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">항목 추가</button>
+        </div>
+      </div>
+      <article class="ui-card"><div class="ui-card__head"><h3 class="ui-card__title">디자인 검토</h3></div><div class="ui-card__body">10-17</div></article>
+    </section>
+    <section class="ui-section ui-section--divided" aria-labelledby="dn2-spacious">
+      <div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h2 class="ui-section__title" id="dn2-spacious">완료한 항목</h2><span class="ui-section__count">12</span></div></div></div>
+      <article class="ui-card"><div class="ui-card__head"><h3 class="ui-card__title">요구사항 정리</h3></div><div class="ui-card__body">10-12</div></article>
+    </section>
+  </section>
+</div>
+<!-- /pv-demo -->
 </body>
 </html>

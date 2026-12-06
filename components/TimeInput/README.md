@@ -46,7 +46,7 @@
 
 ## 좁은 폭·손가락 화면
 
-- 손가락 화면(`pointer: coarse`)에서 기본 칸은 44px(`control-md`), `--sm` 칸은 36px(`control-sm`)이다. 입력 글자는 16px 이상이라 iOS 가 포커스 때 화면을 확대하지 않는다(00-base.css).
+- 손가락 화면(`pointer: coarse`)에서 기본 칸은 44px(밀도 역할 `control-h`), `--sm` 칸은 36px(`control-sm`)이다. 입력 글자는 16px 이상이라 iOS 가 포커스 때 화면을 확대하지 않는다(00-base.css).
 - 테두리는 `control-border`다. 옅은 회색이라 바탕과 3:1 이 되지 않는다. 칸 경계는 칸 바탕(`surface`)과 이름표가 함께 알린다(README 「색」 절). 마우스를 올렸을 때 진해지는 테두리(`border-hover`)는 마우스가 있는 화면에만 생긴다.
 - 시각 목록 항목의 hover 바탕은 마우스가 있는 화면에만 생긴다. 고른 항목은 고대비 모드에서 `SelectedItem` 윤곽으로 보인다.
 - 고대비 모드(`forced-colors: active`)에서는 포커스 윤곽을 시스템 강조색(`Highlight`)으로 그린다.

@@ -9,9 +9,10 @@
   const SEARCH = '<i class="ui-icon" data-icon="magnifying-glass"></i>';
   const INBOX = '<i class="ui-icon" data-icon="tray"></i>';
   const INTERACTIVE = "a,button,input,select,textarea,label,summary,[role=menuitem],[role=menuitemcheckbox],[role=menuitemradio],.ui-menu-anchor";
-  /* 행 높이 탭(data-rows): single · default · comfortable. 기본은 변형 없이 사이트 밀도를 따른다.
-     single 은 아직 ui-table--compact 만 건다. 보조 줄까지 숨기면 라벨을 「촘촘」에서 「한 줄」로 바꾼다 */
-  const ROW_HEIGHT = { single: "ui-table--compact", comfortable: "ui-table--comfortable" };
+  /* 행 높이 탭(data-rows): single(한 줄) · default(기본) · comfortable(넉넉). 기본은 변형 없이 사이트 밀도를 따른다.
+     single 은 compact 세로 값(ui-table--compact)에 보조 줄 숨김(ui-table--single, 화면에서만 숨기고 600px 미만 쌓기에서는 보인다)을 더한다.
+     숨긴 보조 줄 글은 그 칸의 title 로도 옮긴다 */
+  const ROW_HEIGHT = { single: ["ui-table--compact", "ui-table--single"], comfortable: ["ui-table--comfortable"] };
   /* 판 2까지의 탭 속성 data-density 와 값 compact 도 읽는다. 판 3 뒤 지운다.
      옛 속성은 시작할 때 data-rows 로 바꿔 쓰고 지운다. 탭 단추에 data-density 가 남으면 밀도 선택자([data-density])가
      그 단추 하나에 밀도 역할 토큰을 다시 선언한다. 새 속성에 옛 값(data-rows="compact")을 적은 경우도 같은 값으로 읽는다 */
@@ -348,6 +349,7 @@
       updateSelectState();
       syncAllDetails();
       syncRoving();
+      syncSubTitles();
       restore();
     }
 
@@ -680,8 +682,25 @@
       setRowHeight(migrateRowTab(tab));
     }
     function setRowHeight(r) {
-      table.classList.remove("ui-table--compact", "ui-table--comfortable");
-      if (ROW_HEIGHT[r]) table.classList.add(ROW_HEIGHT[r]);
+      table.classList.remove("ui-table--compact", "ui-table--comfortable", "ui-table--single");
+      if (ROW_HEIGHT[r]) ROW_HEIGHT[r].forEach(c => table.classList.add(c));
+      syncSubTitles();
+    }
+    /* 「한 줄」에서 숨긴 보조 줄 글을 그 칸의 title 로 옮기고, 다른 탭으로 돌아오면 원래 title 을 되돌린다.
+       전체 내용은 행을 열면 나오는 상세에도 있어야 한다(README). 새로 그린 행도 render 끝에서 다시 맞춘다 */
+    function syncSubTitles() {
+      const single = table.classList.contains("ui-table--single");
+      Array.prototype.forEach.call(tbody.querySelectorAll("td, th"), cell => {
+        const subs = cell.querySelectorAll(".ui-table__sub");
+        if (single && subs.length) {
+          if (!cell.hasAttribute("data-dt-title")) cell.setAttribute("data-dt-title", cell.getAttribute("title") || "");
+          cell.title = Array.prototype.map.call(subs, s => clean(s.textContent)).filter(Boolean).join(" · ");
+        } else if (cell.hasAttribute("data-dt-title")) {
+          const was = cell.getAttribute("data-dt-title");
+          if (was) cell.title = was; else cell.removeAttribute("title");
+          cell.removeAttribute("data-dt-title");
+        }
+      });
     }
 
     /* ── 시작 ── */

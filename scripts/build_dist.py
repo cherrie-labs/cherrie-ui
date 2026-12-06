@@ -12,6 +12,7 @@ import re
 import sys
 from pathlib import Path
 
+from check_vars import check as check_vars
 from build_icons import TEMPLATE as ICON_TEMPLATE, VENDOR, WEIGHTS, inner
 from tokens_lib import ROOT
 
@@ -219,6 +220,7 @@ def main():
         out = Path(a.out) if a.out else DIST / "pick"
         out.mkdir(parents=True, exist_ok=True)
         c, j = pack(css, js, icons)
+        check_vars(c, f"{out}/armatura.css")
         (out / "armatura.css").write_text(c)
         (out / "armatura.js").write_text(j)
         (out / "USED.md").write_text(
@@ -229,7 +231,9 @@ def main():
         return
     out = Path(a.out) if a.out else DIST
     out.mkdir(parents=True, exist_ok=True)
-    (out / "armatura.css").write_text((ROOT / "tokens.css").read_text() + "\n" + (COMP / "bundle.css").read_text())
+    full = (ROOT / "tokens.css").read_text() + "\n" + (COMP / "bundle.css").read_text()
+    check_vars(full, f"{out}/armatura.css")
+    (out / "armatura.css").write_text(full)
     (out / "armatura.js").write_text((COMP / "bundle.js").read_text())
     (out / "components.json").write_text(json.dumps(man, ensure_ascii=False, indent=2) + "\n")
     print(f"썼다: {out}/armatura.css · armatura.js · components.json ({len(man)}개 컴포넌트)")

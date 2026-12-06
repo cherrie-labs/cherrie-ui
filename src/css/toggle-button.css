@@ -1,6 +1,6 @@
 /* ToggleButton */
 .ui-toggle-button {
-  --_h: var(--control-md);
+  --_h: var(--control-h);
   display: inline-flex; align-items: center; justify-content: center; gap: var(--space-8);
   height: var(--_h); min-width: var(--_h); padding: 0 var(--space-12);
   border: 1px solid transparent; border-radius: var(--radius-md);

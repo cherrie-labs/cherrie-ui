@@ -36,7 +36,8 @@
 
 | 클래스 | 뜻 |
 | --- | --- |
-| `ui-table--compact` · `--comfortable` | 셀 세로 `space-6` · `space-16`(기본 `space-12`) |
+| `ui-table--compact` · `--comfortable` | 이 표 하나만 행 높이를 33px · 55px로 바꾼다(기본은 사이트 밀도의 `row-h`). 손가락 화면·600px 미만에서 `--compact`는 45px다 |
+| `ui-table--single` | 보조 줄(`ui-table__sub`)을 숨겨 모든 행을 한 줄 행 높이로 둔다. `DataTable`의 「한 줄」 탭이 단다 |
 | `ui-table--fixed` | 고정 배치. 열 너비는 `col`로 준다 |
 | `ui-table-wrap--scroll` | 세로 스크롤. 높이는 `--_max`(기본 480px), 머리는 위에 붙는다 |
 | `ui-table__sticky` | 첫 열 고정. 오른쪽 구분선은 같은 칸의 안쪽 그림자(`inset -1px 0 var(--border)`)라 아래 선과 끊기지 않는다 |
@@ -53,6 +54,10 @@
 | `ui-table__primary` · `ui-table__num` · `ui-table__row--interactive` | 첫 열 주된 글자 · 숫자 열 · 눌리는 행. 눌리는 행은 포인터를 올리면(`hover: hover` 화면만) `surface-hover`, 누르는 동안 `surface-pressed`다 |
 | `ui-table--stack` + `ui-table-wrap--stack` | 감싸개가 600px 미만이면 행을 2~3줄 목록 모양으로 쌓는다. 칸 자리는 `data-narrow`(아래 「좁은 폭」) |
 
+- 행 높이는 밀도 역할 `row-h`다. 한 줄 행은 `compact` 33px · `regular` 45px · `spacious` 55px(아래 선 1px 포함)이고, 손가락 화면·600px 미만에서는 45 · 45 · 55px다. 글자 칸의 위아래 여백은 `pad-row-block`(6 · 12 · 16px, 손가락 화면·600px 미만 12 · 12 · 16px)이다. 한 줄 글자는 행 높이에 꼭 맞고, 줄이 감기는 칸(긴 설명 열)은 여백을 그대로 두고 행이 늘어난다. 행 안 단추·입력 칸·선택 상자·체크 상자·스위치·배지·태그·아바타·펼침 단추(와 그 묶음 `ui-tag-group`·`ui-menu-anchor` 등)를 칸의 바로 아래 자식으로 둔 칸은 위아래 여백을 `(row-h − 1 − control-h-row) ÷ 2`(2 · 6 · 11px, 손가락 화면·600px 미만 0 · 0 · 5px)로 줄인다. 그래서 높이가 `control-h-row` 이하인 요소가 든 행도 한 줄 행과 같은 높이다. 요소를 제목·설명과 함께 다른 상자 안에 넣은 칸은 여러 줄 칸으로 보고 `pad-row-block`을 지킨다. 행 안 단추·입력 칸은 `control-h-row`(28 · 32 · 32px)가 되고, `ui-btn--sm`·`ui-input--sm`·`ui-select--sm`을 적어도 같은 높이다. 빈 상태·상세 행 안의 단추는 제 크기 그대로다.
+- 보조 줄(`ui-table__sub`)이 있는 두 줄 행은 위아래 여백 `pad-row-block`을 둔다. 보조 줄과 조작 요소가 한 칸에 함께 있어도 여백을 줄이지 않는다. 행 높이는 `compact` 49 · `regular` 61 · `spacious` 71px다.
+- `ui-table--single`은 보조 줄을 화면에서만 숨긴다(`ui-sr-only`와 같은 방식). 화면 낭독기는 보조 줄을 그대로 읽는다. 600px 미만에서 쌓인 표(`ui-table--stack`)는 보조 줄을 숨기지 않는다.
+- 첫 칸 왼쪽과 끝 칸 오른쪽 여백은 상자 안쪽 여백 `pad-box-inline`(768px 이상 20px, 미만 16px)이라 같은 열의 카드 글자와 시작선이 맞는다. 칸과 칸 사이는 16px다. 600px 미만에서 쌓인 표는 이 여백을 0으로 되돌리고 행 여백에서 시작한다.
 - 머리 칸은 둘로 갈린다. `thead`·`scope="col"`은 옅은 바탕에 위에 붙는 열 머리이고, `tbody`의 `<th scope="row">`는 칸처럼 읽히는 행 머리(본문 글자색, 12px 아닌 13px, 붙지 않음)다.
 - 열 머리는 낱말 단위로 줄을 바꾼다. 긴 머리가 열을 넓히지 않는다. 숫자 열 머리(`ui-table__num`)와 동작 열만 한 줄이다.
 

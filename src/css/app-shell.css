@@ -1,8 +1,7 @@
 /* AppShell */
 .ui-app-shell {
-  --_side: 240px; --_top: var(--bar); --_detail: 320px;
+  --_side: var(--side-width); --_top: var(--bar); --_detail: 320px;
   --_content: var(--content-max); /* 본문 최대 폭. 넓은 화면에서 표·카드가 늘어지지 않게 가운데에 둔다. 끝까지 쓰려면 100% */
-  --_gutter: var(--space-32);
   container: ui-app-shell / inline-size; contain: layout; position: relative; height: 100%; min-height: 0; background: var(--bg); color: var(--text);
 }
 .ui-app-shell__grid {
@@ -28,7 +27,7 @@
 /* 사이드바 이름 줄은 상단 막대와 같은 높이·같은 아래 선 — 화면을 가로지르는 선 하나가 된다 */
 .ui-app-shell__side .ui-sidebar__brand { min-height: var(--_top); margin-inline: calc(-1 * var(--space-12)); padding: 0 var(--space-20); border-bottom: 1px solid var(--border); }
 .ui-app-shell__top {
-  grid-area: top; display: flex; align-items: center; gap: var(--space-12); min-width: 0; padding: 0 max(var(--_gutter), calc((100% - var(--_content)) / 2));
+  grid-area: top; display: flex; align-items: center; gap: var(--space-12); min-width: 0; padding: 0 max(var(--page-gutter), calc((100% - var(--_content)) / 2));
   /* 바탕은 본문과 같은 bg 다. 어두운 테마에서도 막대가 따로 밝은 띠가 되지 않고, 구역은 아래 선으로만 나뉜다 */
   background: var(--bg); border-bottom: 1px solid var(--border);
 }
@@ -44,11 +43,11 @@
 /* 아이콘(16px)이 쪽 여백선에 닿도록 누를 영역만큼 왼쪽으로 낸다: (아이콘 폭 − 단추 폭) ÷ 2 */
 .ui-app-shell .ui-app-shell__menu { display: none; flex: none; margin-left: calc((var(--icon-sm) - var(--control-md)) / 2); }
 .ui-app-shell__top .ui-btn.ui-app-shell__menu { --_h: var(--control-md); width: var(--control-md); height: var(--control-md); }
-/* 좌우 여백은 「최소 거터」와 「최대 폭을 넘는 만큼의 절반」 중 큰 값 — 상단 막대도 같은 식이라 제목과 본문이 한 세로선에서 시작한다.
-   최소 거터를 --page-gutter 로 내려 준다. 안의 부품(끝까지 붙는 표·목록·ActionBar)이 이 값만큼 음수 여백을 써서 본문 가장자리에 닿는다 */
+/* 좌우 여백은 「쪽 여백(--page-gutter)」과 「최대 폭을 넘는 만큼의 절반」 중 큰 값 — 상단 막대도 같은 식이라 제목과 본문이 한 세로선에서 시작한다.
+   쪽 위·아래·좌우 여백은 밀도 역할(--page-pad-top · --page-pad-bottom · --page-gutter)이다.
+   안의 부품(끝까지 붙는 표·목록·ActionBar)이 --page-gutter 만큼 음수 여백을 써서 본문 가장자리에 닿는다 */
 .ui-app-shell__main {
-  --page-gutter: var(--_gutter);
-  grid-area: main; min-width: 0; min-height: 0; overflow: auto; padding: var(--space-32) max(var(--page-gutter), calc((100% - var(--_content)) / 2)) var(--space-48); background: var(--bg); outline: 0;
+  grid-area: main; min-width: 0; min-height: 0; overflow: auto; padding: var(--page-pad-top) max(var(--page-gutter), calc((100% - var(--_content)) / 2)) var(--page-pad-bottom); background: var(--bg); outline: 0;
 }
 .ui-app-shell__detail {
   grid-area: detail; min-height: 0; overflow-y: auto; background: var(--surface); border-left: 1px solid var(--border);
@@ -69,7 +68,7 @@
   grid-template-areas: "side top top" "side main detail";
 }
 /* 상세 패널이 열리면 상단 막대가 본문보다 넓다 — 왼쪽 여백은 본문 폭 기준으로 계산해 세로선을 지킨다 */
-.ui-app-shell__grid:has(> .ui-app-shell__detail:not([hidden])) > .ui-app-shell__top { padding-left: max(var(--_gutter), calc((100% - var(--_detail) - var(--_content)) / 2)); }
+.ui-app-shell__grid:has(> .ui-app-shell__detail:not([hidden])) > .ui-app-shell__top { padding-left: max(var(--page-gutter), calc((100% - var(--_detail) - var(--_content)) / 2)); }
 .ui-app-shell__skip {
   position: absolute; z-index: var(--z-modal); left: var(--space-8); top: var(--space-8); padding: var(--space-8) var(--space-16);
   background: var(--surface-raised); color: var(--text); border: 1px solid var(--border-strong); border-radius: var(--radius-md); box-shadow: var(--shadow-md);
@@ -111,9 +110,9 @@
   .ui-app-shell__grid, .ui-app-shell__grid:has(> .ui-app-shell__detail:not([hidden])) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "main"; }
   .ui-app-shell__side { display: none; }
   .ui-app-shell .ui-app-shell__menu { display: inline-flex; }
-  .ui-app-shell__top { padding: 0 var(--space-16); }
-  /* 위 여백 24: 머리 막대 선과 화면 제목 사이를 휴대폰에서도 한 호흡 띄운다(넓은 화면 32) */
-  .ui-app-shell__main { --page-gutter: var(--space-16); padding: var(--space-24) var(--page-gutter) var(--space-32); }
+  /* 앱 틀이 좁으면 화면이 넓어도 쪽 여백 셋을 좁은 값(-narrow)으로 바꿔 끼운다 */
+  .ui-app-shell__top { padding: 0 var(--page-gutter-narrow); }
+  .ui-app-shell__main { --page-gutter: var(--page-gutter-narrow); --page-pad-top: var(--page-pad-top-narrow); --page-pad-bottom: var(--page-pad-bottom-narrow); padding: var(--page-pad-top) var(--page-gutter) var(--page-pad-bottom); }
   .ui-app-shell .ui-app-shell__search { display: none; }
   .ui-app-shell .ui-app-shell__search-icon { display: inline-flex; }
 }

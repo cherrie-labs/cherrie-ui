@@ -12,9 +12,9 @@ import { eagerImagesInit, loadImages } from './images.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const args = process.argv.slice(2), options = {};
 for (let i = 0; i < args.length; i++) {
-  if (args[i] === '--help') { console.log('node tools/capture/capture.mjs [--only A,B,Sample-*] [--out folder] [--compare previous-folder] [--layout-strict]'); process.exit(0); }
+  if (args[i] === '--help') { console.log('node tools/capture/capture.mjs [--only A,B,Sample-*] [--out folder] [--compare previous-folder] [--widths 1200,700,390] [--layout-strict]'); process.exit(0); }
   if (args[i] === '--layout-strict') { options.layoutStrict = true; continue; }
-  if (!['--only', '--out', '--compare'].includes(args[i]) || !args[i + 1] || args[i + 1].startsWith('--')) throw new Error('알 수 없거나 값이 없는 옵션: ' + args[i]);
+  if (!['--only', '--out', '--compare', '--widths'].includes(args[i]) || !args[i + 1] || args[i + 1].startsWith('--')) throw new Error('알 수 없거나 값이 없는 옵션: ' + args[i]);
   options[args[i].slice(2)] = args[++i];
 }
 const now = new Date();
@@ -50,7 +50,10 @@ if (!names.length || names.some(n => !available.includes(n))) throw new Error('�
 await fs.mkdir(out, { recursive: true });
 const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'armatura-capture-'));
 const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
-const conditions = [1200, 390].flatMap(width => ['light', 'dark'].map(theme => ({ width, theme, id: `${theme}-${width}` })));
+// 폭은 1200·700·390 이 기본이다. 700 은 사이드바가 서랍으로 접혔지만 600px 미만 규칙(44px 조작·끝까지 붙기)은 아직 걸리지 않는 폭이다
+const widths = (options.widths || '1200,700,390').split(',').map(w => Number(w.trim()));
+if (!widths.length || widths.some(w => !Number.isInteger(w) || w < 320)) throw new Error('--widths 는 320 이상 정수를 쉼표로 잇는다: ' + options.widths);
+const conditions = widths.flatMap(width => ['light', 'dark'].map(theme => ({ width, theme, id: `${theme}-${width}` })));
 const report = { version: 1, startedAt: now.toISOString(), root, output: out, compare, conditions, components: names, samples: Object.fromEntries(names.filter(n => samples.has(n)).map(n => [n, samples.get(n)])), captures: [], notes: ['정지 화면만 검사하며 닫힌 메뉴·대화상자와 상호작용 이후 상태는 열지 않습니다.', '배경 이미지·그라데이션·겹친 형제 요소·가상 요소의 글자는 대비 계산에서 완전히 재현하지 못합니다. unsupported 항목과 캡처를 함께 확인하세요.', '반복 애니메이션은 끄지 않으며 2초 뒤의 프레임을 찍습니다. 픽셀 비교는 글꼴·브라우저·시간 의존 콘텐츠의 영향도 받습니다.'] };
 // Read source tokens once; the fallback supports isolated fixture repositories.
 let layoutTokens = { controlHeights: [32,40,48], spacing: [0,2,4,6,8,10,12,16,20,24,32,40,48,64] };
@@ -136,7 +139,8 @@ try {
         // 데이터를 받은 뒤 그린 사진·iframe 까지 모두 불러온 다음 검사하고 찍는다. 스크롤하지 않으므로 기다릴 것은 decode 와 load 뿐이다
         item.images = await loadImages(page);
         item.audit = await page.evaluate(audit);
-        if (job.theme === 'light') item.layout = await page.evaluate(auditLayout, { ...layoutTokens, heightOnly: job.width === 390 });
+        // 간격·정렬은 밝음 1200(다섯 판정)과 밝음 390(조작 높이만)에서만 잰다. 다른 폭은 화면 검사만 한다
+        if (job.theme === 'light' && (job.width === 1200 || job.width === 390)) item.layout = await page.evaluate(auditLayout, { ...layoutTokens, heightOnly: job.width === 390 });
         // 아주 긴 쪽(Catalog 390 은 약 27,000px)은 Chrome 이 한 장으로 못 찍을 때가 있다. 전체 실행 중 부하가 클 때는 19,000px 쪽도 가끔 실패한다.
         // 1초 쉬고 한 번 더 찍고, 그래도 안 되면 위 12,000px, 다시 안 되면 6,000px 만 찍고 표시한다.
         // 검사(audit·layout)는 이미 쪽 전체 DOM 에서 끝났으므로 그림만 잘린다.
@@ -188,7 +192,7 @@ try {
       if (options.layoutStrict && item.layout?.warnings.length) item.failures.push('layout');
       item.passed = !item.failures.length;
       report.captures.push(item);
-      console.log(`${report.captures.length}/${names.length * 4} ${job.name} ${job.id}: ${item.passed ? 'PASS' : item.failures.join(', ')}${item.comparison?.changed ? ' 바뀜' : ''}${item.layout?.warnings.length ? ' · 간격/정렬 경고 '+item.layout.warnings.length : ''}`);
+      console.log(`${report.captures.length}/${names.length * conditions.length} ${job.name} ${job.id}: ${item.passed ? 'PASS' : item.failures.join(', ')}${item.comparison?.changed ? ' 바뀜' : ''}${item.layout?.warnings.length ? ' · 간격/정렬 경고 '+item.layout.warnings.length : ''}`);
     }
   }
   await Promise.all(Array.from({ length: 4 }, run));
