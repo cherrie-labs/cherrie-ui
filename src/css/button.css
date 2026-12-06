@@ -1,6 +1,7 @@
-/* Button */
+/* Button — 크기 변형이 없으면 높이는 밀도 역할 control-h(compact 32 · regular·spacious 40, 손가락 화면·600px 미만 44)다.
+   아이콘 단추는 control-icon 이다. --xs·--sm·--lg 는 밀도와 무관한 28·32·48 이다 */
 .ui-btn {
-  --_h: var(--control-md);
+  --_h: var(--control-h);
   --_px: var(--space-16);
   display: inline-flex; align-items: center; justify-content: center; gap: var(--space-8);
   height: var(--_h); padding: 0 var(--_px);
@@ -10,6 +11,8 @@
   transition: background-color var(--duration-quick) var(--ease-smooth-out), border-color var(--duration-quick) var(--ease-smooth-out), color var(--duration-quick) var(--ease-smooth-out), scale var(--duration-quick) var(--ease-smooth-out);
 }
 a.ui-btn { text-decoration: none; }
+/* 크기 변형보다 앞에 둬, ui-btn--icon ui-btn--sm 같은 조합에서는 크기 변형이 이긴다 */
+.ui-btn--icon { --_h: var(--control-icon); }
 .ui-btn svg { width: var(--icon-sm); height: var(--icon-sm); flex: none; }
 .ui-btn--sm { --_h: var(--control-sm); --_px: var(--space-12); font-size: var(--type-body-sm-size); }
 .ui-btn--xs { --_h: var(--control-xs); --_px: var(--space-10); border-radius: var(--radius-sm); font-size: var(--type-caption-size); gap: var(--space-4); }
@@ -57,11 +60,10 @@ a.ui-btn { text-decoration: none; }
 .ui-btn[aria-busy="true"] { cursor: progress; pointer-events: none; }
 
 /* 손가락 화면(pointer: coarse)과 좁은 폭(600px 미만): 기본 단추와 작은 단추(--sm)가 모두 높이 44px 이다.
-   한 화면의 글자 단추가 40·44 두 높이로 갈리지 않게 한다. 단추 안의 control-md·control-sm 을 44px 로 바꿔 --_h 가 따라온다.
-   손가락 화면은 tokens.css 가 control-md 를 이미 44px 로 두고, 마우스를 쓰는 좁은 화면은 여기서 올린다.
+   한 화면의 글자 단추가 40·44 두 높이로 갈리지 않게 한다. 기본 단추는 tokens.css 의 control-h 가 이미 44px 이고,
+   작은 단추는 여기서 control-sm 을 44px 로 바꿔 --_h 가 따라온다.
    아이콘 단추는 보이는 크기를 두고 아래 ::after 로 누름 범위만 넓힌다 */
 @media (pointer: coarse), (max-width: 599.98px) {
-  .ui-btn:not(.ui-btn--icon) { --control-md: 44px; }
   .ui-btn--sm { --control-sm: 44px; }
 }
 /* 아이콘 단추와 xs 단추는 보이는 크기를 그대로 두고 누름 범위만 44×44px 로 넓힌다.

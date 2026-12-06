@@ -1,7 +1,7 @@
 /* DateRangeInput */
 .ui-date-range-input__box {
   position: relative; display: flex; align-items: center; gap: var(--space-4);
-  height: var(--control-md); padding: 0 var(--space-4) 0 var(--space-12);
+  height: var(--control-h); padding: 0 var(--space-4) 0 var(--space-12);
   background: var(--surface); color: var(--text);
   border: 1px solid var(--control-border); border-radius: var(--radius-md);
   transition: border-color var(--duration-quick) var(--ease-smooth-out);

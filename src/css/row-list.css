@@ -11,6 +11,7 @@
   min-height: 44px; padding: var(--space-10) var(--space-16) var(--space-10) var(--space-12); border-bottom: 1px solid var(--border);
   font: var(--type-body); color: var(--text); text-decoration: none;
 }
+.ui-row-list__row { --control-h: var(--control-h-row); --control-icon: var(--control-h-row); }
 .ui-row-list__row:last-child { border-bottom: 0; }
 .ui-row-list__row[role="button"], a.ui-row-list__row { cursor: pointer; transition: background-color var(--duration-quick) var(--ease-smooth-out); }
 @media (hover: hover) {

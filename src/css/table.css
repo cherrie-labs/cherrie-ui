@@ -38,12 +38,17 @@
 }
 .ui-table > :last-child > tr:last-child th { border-bottom: 0; } /* 표 전체의 마지막 행만. 묶음(tbody)이 여럿이면 묶음 사이 선은 남긴다 */
 /* 좁아져도 한글을 글자 단위로 꺾지 않고 낱말 단위로 꺾는다. 그래도 모자라면 표가 가로로 밀린다 */
+.ui-table :is(td, tbody th) { --control-h: var(--control-h-row); --control-icon: var(--control-h-row); }
 .ui-table td { padding: var(--_py, var(--space-12)) var(--space-16); border-bottom: 1px solid var(--border-subtle); background: var(--_cell-bg, var(--surface)); vertical-align: middle; word-break: keep-all; overflow-wrap: break-word; }
 .ui-table > :last-child > tr:last-child td { border-bottom: 0; }
 
 /* 행 높이: 촘촘 · 기본 · 넉넉 */
 .ui-table--compact { --_py: var(--space-6); }
 .ui-table--comfortable { --_py: var(--space-16); }
+/* 손가락 화면·600px 미만: 촘촘한 표도 행 안 조작 요소(44px)가 들어가게 위아래 여백을 12로 올린다 */
+@media (pointer: coarse), (max-width: 599.98px) {
+  .ui-table--compact { --_py: var(--space-12); }
+}
 
 /* 고정 배치: 열 너비는 colgroup 의 col 로 준다 */
 .ui-table--fixed { table-layout: fixed; }

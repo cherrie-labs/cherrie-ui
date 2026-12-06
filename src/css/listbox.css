@@ -40,14 +40,14 @@
 /* 입력 상자 틀 — ui-input 과 같은 모양. 안에 태그·입력·단추가 놓인다 */
 .ui-combobox, .ui-multi-select, .ui-tag-input { position: relative; min-width: 0; }
 .ui-combobox__control, .ui-multi-select__control, .ui-tag-input__control {
-  display: flex; align-items: center; gap: var(--space-4); width: 100%; min-height: var(--control-md);
+  display: flex; align-items: center; gap: var(--space-4); width: 100%; min-height: var(--control-h);
   padding: 0 var(--space-8) 0 var(--space-12);
   background: var(--surface); color: var(--text);
   border: 1px solid var(--control-border); border-radius: var(--radius-md);
   cursor: text;
   transition: border-color var(--duration-quick) var(--ease-smooth-out);
 }
-.ui-multi-select__control, .ui-tag-input__control { align-items: flex-start; padding-top: calc((var(--control-md) - 26px) / 2); padding-bottom: calc((var(--control-md) - 26px) / 2); }
+.ui-multi-select__control, .ui-tag-input__control { align-items: flex-start; padding-top: calc((var(--control-h) - 26px) / 2); padding-bottom: calc((var(--control-h) - 26px) / 2); }
 @media (hover: hover) { .ui-combobox__control:hover, .ui-multi-select__control:hover, .ui-tag-input__control:hover { border-color: var(--border-hover); } }
 .ui-combobox__control:focus-within, .ui-multi-select__control:focus-within, .ui-tag-input__control:focus-within { border-color: var(--accent); }
 .ui-combobox__control:has(.ui-combobox__input:focus-visible),
@@ -61,8 +61,8 @@
   flex: 1; min-width: 0; height: 24px; margin: 0; padding: 0; border: 0; outline: 0; background: transparent; color: inherit;
   font: 400 var(--type-title-size)/var(--type-title-line) var(--font-sans);
 }
-.ui-combobox__control { min-height: var(--control-md); }
-.ui-combobox__input { height: calc(var(--control-md) - 2px); }
+.ui-combobox__control { min-height: var(--control-h); }
+.ui-combobox__input { height: calc(var(--control-h) - 2px); }
 .ui-combobox__input::placeholder, .ui-multi-select__input::placeholder, .ui-tag-input__input::placeholder { color: var(--text-3); }
 .ui-combobox__input:disabled, .ui-multi-select__input:disabled, .ui-tag-input__input:disabled { color: var(--text-disabled); cursor: not-allowed; }
 

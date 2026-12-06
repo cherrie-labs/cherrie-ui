@@ -2,7 +2,7 @@
 /* 폭은 내용 폭이다: 단추 둘 + 숫자 칸(--_chars, 기본 8ch = 「000,000」) + 단위 글자. 넓은 칸에서도 늘지 않고,
    좁은 칸에서도 이 폭 밑으로 줄지 않아 값이 잘리지 않는다. 놓인 칸을 다 채우려면 .ui-number-input--block */
 .ui-number-input {
-  --_h: var(--control-md);
+  --_h: var(--control-h);
   --_chars: 8ch;
   display: flex; align-items: stretch; width: fit-content; max-width: 100%; min-width: min-content; height: var(--_h); overflow: hidden;
   background: var(--surface); color: var(--text);
