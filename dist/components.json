@@ -1106,14 +1106,12 @@
       "filter-bar.css",
       "overflow-list.css",
       "popover.css",
-      "slider.css",
       "tag.css",
       "time-input.css",
       "zz-reduced-motion.css"
     ],
     "js": [
-      "overflow-list.js",
-      "slider.js"
+      "overflow-list.js"
     ],
     "icons": []
   },

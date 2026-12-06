@@ -1,6 +1,5 @@
 """build_dist.py 시험: python3 scripts/test_build_dist.py (임시 폴더에만 쓴다. 저장소 dist/ 는 건드리지 않는다)."""
 import hashlib
-import re
 import subprocess
 import sys
 import tempfile
@@ -48,11 +47,17 @@ class PickTest(unittest.TestCase):
         css = set(bd.manifest()["Button"]["css"])
         self.assertEqual(css - set(bd.ALWAYS_CSS), {"button.css", "spinner.css"})
 
+    def test_preview_demo_controls_are_not_dependencies(self):
+        # OverflowList 미리보기의 「목록 너비」 막대는 ui-slider 지만 <!-- pv-demo --> 안의 시연용이다. 부품 의존이 아니다
+        need = bd.manifest()["OverflowList"]
+        self.assertNotIn("slider.css", need["css"])
+        self.assertNotIn("slider.js", need["js"])
+
     def test_every_used_class_and_api_has_its_definition(self):
         cidx, aidx = bd.css_index(), bd.api_index()
         man = bd.manifest()
         for comp, need in man.items():
-            text = re.sub(r"<style>.*?</style>", "", (bd.COMP / comp / "preview.html").read_text(), flags=re.S)
+            text = bd.preview_text(comp)
             for c in set(bd.CLASS_USE.findall(text)):
                 if c in cidx:
                     self.assertTrue(cidx[c] & set(need["css"]), f"{comp}: .{c} 정의 파일 {sorted(cidx[c])} 중 하나도 없음")
