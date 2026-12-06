@@ -25,7 +25,7 @@ a.ui-btn { text-decoration: none; }
 /* 키 단추: 화면에 하나뿐인 결정적 동작(결제하기·가입하기)에만. 브랜드 체리 */
 .ui-btn--key { background: var(--key-solid); color: var(--text-on-key); font-weight: 600; }
 
-/* 누르거나 입력하는 요소의 테두리는 control-border 하나다(입력 칸·선택 상자·칩·토글·+N·분할 선택 틀과 같다) */
+/* 누르거나 입력하는 요소의 테두리는 옅은 control-border 하나다(입력 칸·선택 상자·칩·토글·+N 과 같다). 마우스를 올리면 border-hover */
 .ui-btn--secondary { background: var(--surface); color: var(--text); border-color: var(--control-border); }
 
 .ui-btn--ghost { background: transparent; color: var(--text); }
@@ -38,6 +38,7 @@ a.ui-btn { text-decoration: none; }
   .ui-btn--primary:hover { background: var(--accent-hover); }
   .ui-btn--key:hover { background: var(--key-solid-hover); }
   .ui-btn--secondary:hover, .ui-btn--ghost:hover { background: var(--surface-hover); }
+  .ui-btn--secondary:not(:disabled, [aria-disabled="true"]):hover { border-color: var(--border-hover); }
   .ui-btn--danger:hover { background: var(--danger-hover); }
 }
 /* 눌림 색은 hover 뒤에 둬야 누르는 동안 이긴다. 모든 변형이 hover 보다 한 단계 더 진하다 */

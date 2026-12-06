@@ -11,7 +11,7 @@ MIN_HUE_GAP = 30  # key 와 danger 사이 최소 색상각(도). brand.py 와 �
 STATE_SETS = (
     ("border-subtle", "border"),  # 선 두 단계: 묶음 안 행 선과 묶음 틀 선이 같으면 한 단계로 무너진다
     ("border", "border-strong"),
-    ("control-border", "border-hover"),
+    ("control-border", "border-hover"),  # 옅은 평소 선과 마우스를 올린 선이 같으면 hover 가 보이지 않는다
     ("accent", "accent-hover", "accent-pressed"),
     ("key-solid", "key-solid-hover", "key-solid-pressed"),
     ("danger", "danger-hover", "danger-pressed"),
@@ -44,9 +44,14 @@ def pairs():
     for bg in ("bg", "surface", "surface-raised", "surface-sunken"):
         yield "focus-ring", bg, 3
         yield "accent", bg, 3
-    # 입력 칸·선택 상자·체크박스의 꺼진 윤곽(WCAG 1.4.11). border-strong 은 장식 선이라 3:1 을 요구하지 않는다
+    # 입력 칸·선택 상자·보조 단추의 평소 테두리(control-border)는 일부러 옅어 3:1 을 요구하지 않는다(README 「색」 절).
+    # 대신 그 칸에 마우스를 올린 테두리(border-hover)와 포커스 때 테두리(accent)·윤곽(focus-ring)이 3:1 이상이어야 한다.
+    # 체크박스·라디오·스위치처럼 테두리가 곧 모양인 표식(check-border)은 평소에도 3:1 이다(WCAG 1.4.11)
     for bg in ("bg", "surface", "surface-raised", "surface-sunken", "bg-side"):
-        yield "control-border", bg, 3
+        yield "border-hover", bg, 3
+        yield "check-border", bg, 3
+    yield "focus-ring", "bg-side", 3
+    yield "accent", "bg-side", 3
     # 선택 표시(체크박스·라디오·스위치·선택 카드). 프리셋이 accent 를 바꿔도 이 짝은 그대로여야 한다
     yield "check-mark", "check-fill", 3
     yield "check-fill", "bg", 3

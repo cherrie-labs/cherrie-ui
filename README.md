@@ -45,7 +45,7 @@
 | 하는 일 | 쓰는 기능 | 컴포넌트 |
 | --- | --- | --- |
 | 화면을 막는 층, 뒤 문서 비활성, 포커스 가두기·복귀, Esc | `<dialog>` + `showModal()`, `::backdrop`, `html:has(dialog:modal)` 스크롤 잠금 | Dialog, Drawer, BottomSheet, CommandPalette, MobileNav 메뉴 |
-| 떠 있는 상자, 바깥 누르기·Esc로 닫기 | `popover` 속성(`popovertarget`, `auto`·`manual`) | Popover, Menu, ContextMenu, HoverCard, OverflowList, 목록 상자, 날짜·시각 상자 |
+| 떠 있는 상자, 바깥 누르기·Esc로 닫기 | `popover` 속성(`popovertarget`, `auto`·`manual`) | Popover, Menu, ContextMenu, HoverCard, OverflowList, Select 목록, 목록 상자, 날짜·시각 상자 |
 | 기준 요소에 붙이기, 자리가 없으면 뒤집기 | CSS anchor positioning(`anchor-name`, `position-anchor`, `position-area`, `position-try-fallbacks`, `anchor-size()`) | 위와 같음 |
 | 열림·닫힘 움직임 | `@starting-style`, `transition-behavior: allow-discrete`(`display`·`overlay`) | 떠 있는 층 전부 |
 | 접고 펴기, 하나만 열기 | `<details name>`, `::details-content` | Accordion |
@@ -195,17 +195,19 @@ python3 scripts/brand.py "#E64885"  # 대표색 하나로 brand 열 단계 만�
 - `key`와 `danger`는 색상각(oklch hue)이 30도 이상 떨어져야 한다. 더 가까우면 개수 배지·진행 막대 같은 키 컬러 표시가 오류로 읽힌다. `python3 scripts/brand.py`가 두 테마에서 이 간격을 재고, 30도 미만이면 `tokens.json`을 고치지 않고 종료 코드 1로 끝낸다(`--force`로만 넘긴다). `check_contrast.py`도 같은 간격을 잰다. 기본 스타일은 두 테마 모두 32도 떨어져 있다.
 - **소비자 화면 프리셋.** 상점·가입처럼 손님이 보는 화면 묶음은 최상위 요소에 `data-preset="consumer"`를 달 수 있다. 그 안에서만 `accent`·`accent-hover`·`accent-pressed`가 `key-solid` 계열로, `text-on-accent`가 `text-on-key`로 바뀌어 주 단추가 체리 면이 된다. `accent-soft`·`accent-text`·`focus-ring`은 회색·잉크 그대로다. 선택 표시 짝 `check-fill`·`check-mark`도 바꾸지 않는다. 그래서 프리셋 안에서도 켜진 체크박스·라디오·스위치와 고른 선택 카드는 잉크다. 기본값은 여전히 검정 주 단추이고, 프리셋은 고객 화면 묶음에만 건다. 업무 화면·설정·폼에 걸면 체리가 화면 곳곳의 주 단추를 칠해 위의 「작은 표시」 규칙이 깨진다. 샘플에서는 `examples/sample-site/store`만 이 프리셋을 쓴다.
 - **선은 두 단계다.** 묶기만 하는 상자(표·카드·목록)는 바깥 틀에 `border`, 그 안의 행 사이에 한 단계 옅은 `border-subtle`을 쓴다. 회색 사이드(`bg-side`)와 떠 있는 면(`surface-raised`: 팝오버·메뉴·대화상자·서랍·시트) 위에서는 `border-subtle`이 바탕에 묻히므로 안쪽 선도 `border`다. 언제나 들어가는 바탕 CSS(`00-base.css`)가 그 안에서 `--border-subtle`을 `--border`로 덮어 둔다. 그래서 `--pick`으로 `AppShell` 없이 만든 묶음에도 이 덮기가 들어간다.
-- **누르거나 입력하는 요소의 테두리는 `control-border` 하나다.** 입력 칸·선택 상자·보조 단추·거르기 칩·토글·「+N」·분할 선택 틀이 같은 선을 쓴다. 한 줄에 입력 칸과 단추가 나란히 있을 때 테두리 색이 갈리지 않는다.
+- **누르거나 입력하는 요소의 테두리는 옅은 `control-border` 하나다.** 입력 칸·선택 상자·보조 단추·거르기 칩·토글·「+N」이 같은 선을 쓴다. 한 줄에 입력 칸과 단추가 나란히 있을 때 테두리 색이 갈리지 않는다. 마우스를 올리면 한 단계 진한 `border-hover`, 포커스는 포커스 윤곽이다. 분할 선택(`SegmentedControl`) 틀은 선 없이 옅은 바탕(`surface-sunken`)으로만 묶는다.
+- **조작 요소 테두리를 3:1 로 진하게 두지 않는다(2026-12-06 결정).** 전에는 `control-border`가 바탕과 3:1(WCAG 1.4.11)이 되는 63% 회색이었다. 사용자가 「분할 선택에 검정 테두리가 생긴 것이 별로이고, 검정 테두리를 단 조작 요소들이 이질감이 든다」고 해 `border-strong`과 같은 옅은 회색(밝은 테마 86%, 어두운 테마 46%)으로 내렸다. 그래서 입력 칸의 평소 경계는 3:1 이 되지 않는다. 칸이 어디 있는지는 이름표·칸 안 글자·칸 바탕(`surface`)이 함께 알리고, 마우스를 올린 테두리(`border-hover`)와 포커스 때 테두리(`accent`)·윤곽(`focus-ring`)이 3:1 이상이다. 체크박스·라디오·스위치·슬라이더 손잡이처럼 테두리가 곧 모양인 표식은 `check-border`로 3:1 을 지킨다.
 
   | 토큰 | 쓰는 곳 | 대비 |
   | --- | --- | --- |
   | `border-subtle` | 묶음 안의 선: 표 행 사이·목록 구분선·차트 격자선·요약 칸 사이. `bg-side`·`surface-raised` 위에서는 `border`를 쓴다 | 요구 없음. `border`와 값이 같으면 `check_contrast.py`가 실패한다 |
   | `border` | 묶음의 경계: 카드·표 바깥 틀·표 머리 아래 선 | 요구 없음 |
   | `border-strong` | `border`보다 진한 구분선 | 요구 없음(장식에 가까운 선) |
-  | `control-border` | 누르거나 입력하는 모든 요소: 입력 칸·선택 상자·OTP·숫자 입력 칸·보조 단추·칩·토글·「+N」·분할 선택 틀, 꺼진 체크박스·라디오·스위치·슬라이더 손잡이 | `bg`·`bg-side`·`surface`·`surface-raised`·`surface-sunken` 위 3:1 이상(WCAG 1.4.11) |
-  | `border-hover` | 포인터가 올라간 조작 요소 | `control-border`보다 한 단계 진하다 |
+  | `control-border` | 누르거나 입력하는 모든 요소: 입력 칸·선택 상자·OTP·숫자 입력 칸·보조 단추·칩·토글·「+N」·파일 올리기 점선 | 요구 없음(일부러 옅다). `border-hover`와 값이 같으면 `check_contrast.py`가 실패한다 |
+  | `border-hover` | 포인터가 올라간 조작 요소 | `bg`·`bg-side`·`surface`·`surface-raised`·`surface-sunken` 위 3:1 이상 |
+  | `check-border` | 꺼진 체크박스·라디오·스위치 트랙·슬라이더 손잡이 | `bg`·`bg-side`·`surface`·`surface-raised`·`surface-sunken` 위 3:1 이상(WCAG 1.4.11) |
 
-  조작 요소 테두리를 `border-strong`으로 칠하지 않는다. `check_contrast.py`는 `control-border`의 3:1을 검사하고, `border-strong`은 검사하지 않는다.
+  조작 요소 테두리를 `border-strong`으로 칠하지 않는다. 지금은 두 값이 같지만 하는 일이 다르다. `check_contrast.py`는 `border-hover`·`check-border`의 3:1과, 포커스 때 테두리(`accent`)·윤곽(`focus-ring`)의 3:1을 검사한다.
 - 선택 표시(켜진 체크박스·라디오·스위치, 고른 선택 카드)는 `check-fill` 바탕에 `check-mark` 모양이다. 두 테마 모두 잉크(밝은 테마 검정, 어두운 테마 흰색)이고 프리셋이 바꾸지 않는다. 그래서 `consumer` 프리셋에서 주 단추가 체리가 되어도 선택 표시는 잉크로 남는다. `check_contrast.py`가 모든 테마·프리셋에서 `check-mark`/`check-fill`과 `check-fill`/`bg` 3:1을 재고, 프리셋이 이 둘을 바꾸면 실패한다.
 - 차트 색은 하는 일로 고른다. 계열 구분은 `data-1`~`data-8`을 이 순서대로 고정해 쓰고(필터로 계열이 줄어도 남은 계열의 색은 바뀌지 않는다), 아홉째부터는 `data-other`(회색 「기타」)로 묶는다. 크기는 한 색상의 `data-seq-1`~`5`, 양·음은 `data-div-neg`·`data-div-mid`·`data-div-pos`. 상태 색(`success` 등)을 차트 계열로 쓰지 않는다. 이 팔레트는 dataviz 스킬의 검증된 기본값이며, 색만으로 계열을 구분하지 않도록 범례와 직접 라벨을 함께 둔다(자세히는 `Chart`).
 - **차트 막대는 가볍게 그린다.** `Chart`의 그리기 상수는 끝 모서리 R 2px, 막대 폭 상한 CAP 20px, 칸 대비 막대 비율 band 0.6이다. 그렇게 잰 막대가 8px보다 가늘면 band 0.7, R 0으로 그리고 막대에 `is-thin`을 단다. 390px에서 30일 막대도 모두 그린다. 격자선은 `border-subtle`이다.
@@ -378,7 +380,8 @@ python3 scripts/brand.py "#E64885"  # 대표색 하나로 brand 열 단계 만�
 ## 접근성
 
 - 글자 대비는 두 테마 모두 4.5:1 이상(24px 이상 제목은 3:1), 포커스 링·뜻을 가진 아이콘은 3:1 이상이다.
-- 입력 칸·선택 상자·체크박스·라디오·스위치의 꺼진 윤곽은 `control-border`이고, 두 테마의 모든 바탕(`bg`·`bg-side`·`surface`·`surface-raised`·`surface-sunken`) 위 3:1 이상이다(WCAG 1.4.11). `check_contrast.py`가 이 쌍을 검사하고 예외를 두지 않는다. 값을 바꾸거나 테마를 더하면 같은 검사를 다시 돌린다.
+- 체크박스·라디오·스위치·슬라이더 손잡이의 꺼진 윤곽은 `check-border`이고, 두 테마의 모든 바탕(`bg`·`bg-side`·`surface`·`surface-raised`·`surface-sunken`) 위 3:1 이상이다(WCAG 1.4.11).
+- 입력 칸·선택 상자·보조 단추의 평소 테두리(`control-border`)는 3:1 이 되지 않는다. 사용자 의견으로 정한 예외다(「색」 절의 2026-12-06 결정). 대신 같은 칸에 마우스를 올린 테두리(`border-hover`), 포커스 때 테두리(`accent`)와 윤곽(`focus-ring`)이 모든 바탕 위 3:1 이상이다. `check_contrast.py`가 이 쌍을 검사한다. 값을 바꾸거나 테마를 더하면 같은 검사를 다시 돌린다.
 - 고대비 모드(`forced-colors: active`)를 지원한다. 선택·켜짐 상태는 시스템 색 `SelectedItem` 윤곽으로, 포커스는 `Highlight`로 보인다. 바탕색에만 기댄 상태 표시가 사라지지 않게 한다.
 - 손가락 화면(`pointer: coarse`)과 600px 미만 화면에서 기본 단추·입력 칸과 작은 컨트롤(`--sm` 단추·입력 칸·선택 상자, 분할 선택, 도구 줄·쪽 넘김 안 컨트롤)은 44px이다. 아이콘 단추와 `xs` 단추는 보이는 크기를 두고 누름 범위만 44×44px로 넓힌다. 남은 한계: 태그 지우기 단추(16px)와 슬라이더 손잡이(18px)는 이웃 요소와 겹쳐 누름 범위를 넓히지 않았다(각 부품 README).
 - 움직임 줄이기(`prefers-reduced-motion: reduce`)에서는 투명도·색 변화만 남는다(「움직임」).

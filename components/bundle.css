@@ -686,7 +686,7 @@ a.ui-btn { text-decoration: none; }
 /* 키 단추: 화면에 하나뿐인 결정적 동작(결제하기·가입하기)에만. 브랜드 체리 */
 .ui-btn--key { background: var(--key-solid); color: var(--text-on-key); font-weight: 600; }
 
-/* 누르거나 입력하는 요소의 테두리는 control-border 하나다(입력 칸·선택 상자·칩·토글·+N·분할 선택 틀과 같다) */
+/* 누르거나 입력하는 요소의 테두리는 옅은 control-border 하나다(입력 칸·선택 상자·칩·토글·+N 과 같다). 마우스를 올리면 border-hover */
 .ui-btn--secondary { background: var(--surface); color: var(--text); border-color: var(--control-border); }
 
 .ui-btn--ghost { background: transparent; color: var(--text); }
@@ -699,6 +699,7 @@ a.ui-btn { text-decoration: none; }
   .ui-btn--primary:hover { background: var(--accent-hover); }
   .ui-btn--key:hover { background: var(--key-solid-hover); }
   .ui-btn--secondary:hover, .ui-btn--ghost:hover { background: var(--surface-hover); }
+  .ui-btn--secondary:not(:disabled, [aria-disabled="true"]):hover { border-color: var(--border-hover); }
   .ui-btn--danger:hover { background: var(--danger-hover); }
 }
 /* 눌림 색은 hover 뒤에 둬야 누르는 동안 이긴다. 모든 변형이 hover 보다 한 단계 더 진하다 */
@@ -1082,7 +1083,7 @@ a.ui-card { color: inherit; text-decoration: none; }
 
 /* 근거: 답 안에서 누르는 작은 단추. 글줄 안에 놓여 24px 이지만 테두리로 누를 수 있음을 알린다 */
 .ui-chat__cites { grid-column: 2; display: flex; flex-wrap: wrap; gap: var(--space-4); }
-.ui-chat__cite { display: inline-flex; align-items: center; gap: var(--space-4); max-width: 220px; height: 24px; padding: 0 var(--space-8); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--text-2); font: var(--type-caption); text-decoration: none; cursor: pointer; transition: border-color var(--duration-quick) var(--ease-smooth-out), color var(--duration-quick) var(--ease-smooth-out); }
+.ui-chat__cite { display: inline-flex; align-items: center; gap: var(--space-4); max-width: 220px; height: 24px; padding: 0 var(--space-8); border: 1px solid var(--control-border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text-2); font: var(--type-caption); text-decoration: none; cursor: pointer; transition: border-color var(--duration-quick) var(--ease-smooth-out), color var(--duration-quick) var(--ease-smooth-out); }
 .ui-chat__cite > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-chat__cite b { font: var(--type-overline); letter-spacing: var(--type-overline-tracking); color: var(--text-3); }
 @media (hover: hover) { .ui-chat__cite:hover { border-color: var(--border-hover); color: var(--text); } }
@@ -1113,7 +1114,7 @@ a.ui-card { color: inherit; text-decoration: none; }
 .ui-chat__suggest { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-8); }
 .ui-chat__suggest .ui-btn { height: auto; min-height: var(--control-sm); padding-block: var(--space-6); white-space: normal; text-align: left; justify-content: flex-start; }
 
-/* ── Composer — 쓰고 보내는 칸. 입력 칸 모양(사각 8·border-strong)을 따른다 ── */
+/* ── Composer — 쓰고 보내는 칸. 입력 칸 모양(사각 8·control-border)을 따른다 ── */
 .ui-composer { display: grid; gap: var(--space-4); padding: var(--space-8); border: 1px solid var(--control-border); border-radius: var(--radius-md); background: var(--surface); transition: border-color var(--duration-quick) var(--ease-smooth-out); }
 @media (hover: hover) { .ui-composer:hover { border-color: var(--border-hover); } }
 .ui-composer:focus-within { border-color: var(--accent); }
@@ -1133,7 +1134,7 @@ a.ui-card { color: inherit; text-decoration: none; }
 .ui-chat-launcher {
   position: fixed; z-index: var(--z-dropdown); right: max(var(--space-20), env(safe-area-inset-right, 0px)); bottom: max(var(--space-20), env(safe-area-inset-bottom, 0px));
   display: inline-flex; align-items: center; gap: var(--space-8); height: var(--control-lg); padding: 0 var(--space-20) 0 var(--space-12);
-  border: 1px solid var(--border-strong); border-radius: var(--radius-full); background: var(--surface-raised); color: var(--text); box-shadow: var(--shadow-md);
+  border: 1px solid var(--control-border); border-radius: var(--radius-full); background: var(--surface-raised); color: var(--text); box-shadow: var(--shadow-md);
   font: 600 var(--type-label-size)/var(--type-label-line) var(--font-sans); cursor: pointer; transition: border-color var(--duration-quick) var(--ease-smooth-out), translate var(--duration-quick) var(--ease-smooth-out);
 }
 @media (hover: hover) { .ui-chat-launcher:hover { border-color: var(--border-hover); translate: 0 -1px; } }
@@ -1169,7 +1170,7 @@ a.ui-card { color: inherit; text-decoration: none; }
 .ui-check__box, .ui-radio__dot {
   flex: none; width: 18px; height: 18px; margin-top: 3px;
   display: grid; place-items: center;
-  background: transparent; border: 1.5px solid var(--control-border);
+  background: transparent; border: 1.5px solid var(--check-border);
   transition: background-color var(--duration-quick) var(--ease-smooth-out), border-color var(--duration-quick) var(--ease-smooth-out);
 }
 /* 선택 표시는 잉크 짝(check-fill 바탕 · check-mark 표시)이다. accent 와 달리 consumer 프리셋이 체리로 바꾸지 않는다 */
@@ -1922,7 +1923,7 @@ a.ui-card { color: inherit; text-decoration: none; }
 .ui-input, .ui-select {
   width: 100%; height: var(--control-md); padding: 0 var(--space-12);
   background: var(--surface); color: var(--text);
-  /* 테두리는 바탕과 3:1 이상인 control-border 다(WCAG 1.4.11). border-strong 은 카드·구분선용이라 입력 칸에 쓰지 않는다 */
+  /* 테두리는 다른 조작 요소와 같은 옅은 control-border 다. 바탕과 3:1 이 되지 않는 대신 hover(border-hover)와 포커스가 3:1 을 넘는다 */
   border: 1px solid var(--control-border); border-radius: var(--radius-md);
   font: 400 var(--type-title-size)/var(--type-title-line) var(--font-sans);
   transition: border-color var(--duration-quick) var(--ease-smooth-out);
@@ -3159,17 +3160,17 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
 
 /* ── segmented.css ── */
 /* SegmentedControl — 값 고르기(radiogroup). 흰 알약이 고른 칸으로 미끄러진다.
-   바깥 틀은 다른 조작 요소(입력 칸·보조 단추·칩)와 같은 control-border 1px 선과 radius-md 모서리다. */
+   바깥 틀은 선 없이 옅은 바탕(surface-sunken)과 radius-md 모서리로만 묶는다. 고른 칸은 그 위에 뜬 알약이다. */
 .ui-segmented {
-  /* --_size 는 틀 바깥 높이다. 칸 높이(--_h)는 틀 안쪽 여백(2+2)과 테두리(1+1)를 뺀 값이다 */
+  /* --_size 는 틀 바깥 높이다. 칸 높이(--_h)는 틀 안쪽 여백(2+2)을 뺀 값이다 */
   --_size: var(--control-md);
-  --_h: calc(var(--_size) - var(--space-4) - 2px);
+  --_h: calc(var(--_size) - var(--space-4));
   --_n: 1; --_i: 0;
   /* 칸 좌우 여백. 끝까지 밀린 띠는 이 값을 빼고 시작 여백을 잡아 첫 칸 글자를 쪽 여백선에 맞춘다 */
   --_pad-x: var(--space-12);
   position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: max-content; align-items: stretch;
   /* 칸은 글자 폭 + 같은 좌우 여백이다(긴 칸만 넓어지고 짧은 칸에 여백이 몰리지 않는다). 같은 폭이 필요하면 --block */
-  padding: var(--space-2); border: 1px solid var(--control-border); border-radius: var(--radius-md); background: var(--surface-sunken);
+  padding: var(--space-2); border: 0; border-radius: var(--radius-md); background: var(--surface-sunken);
   isolation: isolate;
   /* 칸이 다 안 들어가면 자르지 않고 가로로 민다. 고른 칸은 스크립트가 보이는 자리로 옮긴다 */
   max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
@@ -3240,10 +3241,47 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
     align-self: stretch; width: auto; max-width: none;
     margin-inline: calc(-1 * var(--page-gutter));
     padding-inline: var(--_bleed-start) var(--space-24);
-    /* 화면 끝까지 밀린 줄은 상자가 아니라 띠다. 위아래 선은 그리지 않는다(높이는 그대로 44) */
-    border-inline: 0; border-block-color: transparent; border-radius: 0;
+    /* 화면 끝까지 밀린 줄은 상자가 아니라 띠다. 모서리를 둥글리지 않는다(높이는 그대로 44) */
+    border-radius: 0;
     scroll-padding-inline: var(--_bleed-start) var(--space-24);
   }
+}
+
+/* ── select.css ── */
+/* Select — 스크립트가 원본 select 옆에 만든 트리거 단추와 목록(select.js).
+   트리거는 원본과 같은 ui-select(·--sm·--lg) 클래스를 받아 모양·높이·테두리·포커스가 그대로다.
+   원본 select 는 트리거 아래에 투명하게 겹쳐 남는다(폼 검사 말풍선·자동 채우기의 자리). */
+.ui-select-wrap[data-enhanced] > select.ui-select { position: absolute; inset: 0; z-index: -1; opacity: 0; pointer-events: none; }
+.ui-select__trigger { display: flex; align-items: center; text-align: start; }
+.ui-select__value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 값이 빈 첫 항목(「선택해 주세요」)이 골라져 있으면 자리 글자처럼 옅게 */
+.ui-select__value[data-placeholder] { color: var(--text-3); }
+.ui-select__trigger:disabled .ui-select__value { color: inherit; }
+.ui-select__trigger[aria-expanded="true"] { border-color: var(--border-hover); }
+.ui-select-wrap:has(> .ui-select__trigger:disabled) > svg { color: var(--text-disabled); }
+
+/* 목록 — Menu 와 같은 면·그림자·모서리·항목 높이(ui-menu · ui-menu__item). 폭은 트리거보다 좁지 않다(스크립트가 min-width 를 준다) */
+.ui-menu.ui-select__list { min-width: 0; max-width: max(320px, 100vw - var(--space-32)); max-height: min(320px, 50vh); overflow-y: auto; overscroll-behavior: contain; }
+.ui-select__group { display: grid; gap: 1px; }
+.ui-select__group + .ui-select__group, .ui-select__option + .ui-select__group { margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--border); }
+.ui-select__option { cursor: pointer; user-select: none; }
+/* 키보드·마우스가 가리키는 항목. 포커스는 트리거에 남고 aria-activedescendant 가 이 항목을 가리킨다 */
+.ui-select__option[data-active] { background: var(--surface-hover); }
+.ui-select__option[data-active]:active { background: var(--surface-pressed); }
+.ui-select__option[aria-selected="true"] { font-weight: 500; }
+.ui-select__option[aria-selected="true"] .ui-menu__check svg { visibility: visible; }
+.ui-select__option[aria-disabled="true"] { cursor: not-allowed; }
+/* 마우스로 가리킨 항목과 키보드 항목이 둘 다 칠해지지 않게, 목록 안의 hover 바탕은 data-active 하나로 그린다 */
+@media (hover: hover) { .ui-select__list .ui-select__option:not([data-active]):hover { background: transparent; } }
+
+/* 휴대폰(600px 미만 손가락 화면): 같은 목록을 바닥 시트로 연다. 항목은 손가락 높이(control-lg) */
+.ui-select__sheet-list { display: grid; gap: 1px; outline: none; }
+.ui-select__sheet-list .ui-select__option { min-height: var(--control-lg); padding: 0 var(--space-12); font: 400 var(--type-title-size)/var(--type-title-line) var(--font-sans); }
+.ui-select__sheet-list:focus-visible .ui-select__option[data-active] { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+
+/* 고대비 모드: 바탕색이 사라지므로 활성 항목은 Highlight 윤곽으로 그린다(고른 항목의 SelectedItem 윤곽은 00-base.css) */
+@media (forced-colors: active) {
+  .ui-select__option[data-active] { outline: 2px solid Highlight; outline-offset: -2px; }
 }
 
 /* ── selectable-card.css ── */
@@ -3376,12 +3414,12 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
 .ui-slider__input::-webkit-slider-thumb {
   -webkit-appearance: none; appearance: none; box-sizing: border-box;
   width: var(--_thumb); height: var(--_thumb); margin-top: calc((4px - var(--_thumb)) / 2);
-  border: 2px solid var(--control-border); border-radius: var(--radius-full); background: var(--control-knob);
+  border: 2px solid var(--check-border); border-radius: var(--radius-full); background: var(--control-knob);
   transition: border-color var(--duration-quick) var(--ease-smooth-out), transform var(--duration-quick) var(--ease-smooth-out);
 }
 .ui-slider__input::-moz-range-thumb {
   box-sizing: border-box; width: var(--_thumb); height: var(--_thumb);
-  border: 2px solid var(--control-border); border-radius: var(--radius-full); background: var(--control-knob);
+  border: 2px solid var(--check-border); border-radius: var(--radius-full); background: var(--control-knob);
   transition: border-color var(--duration-quick) var(--ease-smooth-out), transform var(--duration-quick) var(--ease-smooth-out);
 }
 .ui-slider__input:active::-webkit-slider-thumb { border-color: var(--check-fill); transform: scale(1.1); }
@@ -3623,7 +3661,7 @@ svg.ui-stat__spark path { fill: none; stroke: var(--key); stroke-width: 1.5; str
 .ui-switch { display: inline-flex; align-items: center; gap: var(--space-12); cursor: pointer; font: 400 var(--type-title-size)/var(--type-title-line) var(--font-sans); color: var(--text); }
 .ui-switch__track {
   position: relative; flex: none; width: 40px; height: 24px; border-radius: var(--radius-full);
-  background: var(--control-track); border: 1.5px solid var(--control-border);
+  background: var(--control-track); border: 1.5px solid var(--check-border);
   transition: background-color var(--duration-quick) var(--ease-smooth-out), border-color var(--duration-quick) var(--ease-smooth-out);
 }
 .ui-switch__track::after {
@@ -4014,6 +4052,7 @@ svg.ui-stat__spark path { fill: none; stroke: var(--key); stroke-width: 1.5; str
 .ui-tag--filter { height: var(--control-sm); padding: 0 var(--space-12); border-radius: var(--radius-md); border-color: var(--control-border); background: var(--surface); color: var(--text-2); font-size: var(--type-body-sm-size); font-weight: 400; cursor: pointer; transition: background-color var(--duration-quick) var(--ease-smooth-out), color var(--duration-quick) var(--ease-smooth-out), scale var(--duration-quick) var(--ease-smooth-out); }
 @media (hover: hover) {
   .ui-tag--filter:hover { background: var(--surface-hover); color: var(--text); }
+  .ui-tag--filter:not([aria-pressed="true"]):hover { border-color: var(--border-hover); }
 }
 .ui-tag--filter[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-text); font-weight: 500; }
 /* 칩 묶음은 촘촘하게 — 한 벌의 선택지로 읽힌다 */
@@ -4198,6 +4237,7 @@ html:has(.ui-overlay--drawer[open]:not([data-state="closing"]), .ui-bottom-sheet
 .ui-toggle-button--outline { border-color: var(--control-border); background: var(--surface); }
 @media (hover: hover) {
   .ui-toggle-button:hover { background: var(--surface-hover); color: var(--text); }
+  .ui-toggle-button--outline:not([aria-pressed="true"], [aria-checked="true"], :disabled):hover { border-color: var(--border-hover); }
 }
 .ui-toggle-button:active { background: var(--surface-pressed); }
 /* 눌림: 단추와 같은 scale-medium(97%). 움직임 줄이기에서는 토큰이 1이 된다 */

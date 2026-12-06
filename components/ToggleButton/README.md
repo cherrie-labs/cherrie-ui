@@ -53,7 +53,7 @@
 ## 좁은 폭·손가락 화면
 
 - 손가락 화면(`pointer: coarse`)에서 기본은 44px(`control-md`), `--sm`은 36px 이다. 도구 줄(`FilterBar`·DataTable 도구 줄) 안에서는 손가락 화면과 600px 미만 화면에서 44px다.
-- `--outline` 테두리는 `control-border`다. 입력 칸·보조 단추·칩·+N·분할 선택 틀과 같은 선이다.
+- `--outline` 테두리는 `control-border`다. 입력 칸·보조 단추·칩·+N과 같은 선이다.
 - 누르는 동안 97%(`scale-medium`)로 줄어든다. 꺼진 토글은 줄지 않고, 움직임 줄이기 설정에서도 줄지 않는다.
 - hover 바탕은 마우스가 있는 화면에만 생긴다.
 - 고대비 모드(`forced-colors: active`)에서 눌린 토글(`aria-pressed`·`aria-checked`)은 `SelectedItem` 윤곽, 꺼진 토글은 `GrayText`다.

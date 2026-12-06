@@ -22,8 +22,8 @@
 ```
 
 - 아이콘만: 라벨에 `ui-segmented__item--icon`, 이름은 `input`의 `aria-label`. 아이콘과 글자를 같이 넣어도 된다.
-- 크기: 기본(`control-md`) · `ui-segmented--sm`(`control-sm`). 높이는 틀 바깥(테두리 포함) 높이다. 한 줄을 채우려면 `ui-segmented--block`.
-- 바깥 틀은 `control-border` 1px 선과 `radius-md` 모서리다. 옆에 놓이는 입력 칸·보조 단추·칩과 같은 계열로 보인다.
+- 크기: 기본(`control-md`) · `ui-segmented--sm`(`control-sm`). 높이는 틀 바깥 높이다. 한 줄을 채우려면 `ui-segmented--block`.
+- 바깥 틀은 선이 없다. 옅은 바탕(`surface-sunken`)과 `radius-md` 모서리로만 묶고, 고른 칸은 그 위에 그림자(`shadow-sm`)를 단 알약으로 뜬다. 진한 틀 선이 다른 면과 따로 논다는 사용자 의견으로 선을 뺐다(2026-12-06).
 - 고른 칸은 `text` 글자에 600, 안 고른 칸은 `text-2`다. 굵기가 바뀌어 칸 폭이 늘면 스크립트가 알약을 다시 잰다.
 - 쪽 안 거르기(세로 쌓기 `ui-stack` 바로 안)는 내용 폭이다. 줄 폭으로 늘어나지 않는다.
 - 알약 바탕은 `control-selected`다. 밝은 테마에서는 흰색, 어두운 테마에서는 틀(`surface-sunken`)보다 밝은 `neutral-700`이라 어느 테마에서나 고른 칸이 틀과 갈린다.

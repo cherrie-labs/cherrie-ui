@@ -1,4 +1,4 @@
-<!-- @dsCard group="Forms" height=300 -->
+<!-- @dsCard group="Forms" height=620 -->
 <!doctype html>
 <html lang="ko">
 <head>
@@ -10,10 +10,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-stack { display: grid; gap: var(--space-24); }
-  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); }
   .pv-col { display: grid; gap: var(--space-16); max-width: var(--bp-sm); }
   .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-8); }
+  .pv-open { padding-bottom: 260px; }
 </style>
 </head>
 <body class="ui-root">
@@ -56,6 +55,31 @@
     </div>
     <div class="ui-field__help" id="sel-c-d">조직 설정을 따릅니다.</div>
   </div>
+
+  <div class="ui-field pv-open">
+    <p class="pv-cap">열린 목록: 묶음(optgroup)·꺼진 항목·고른 표시</p>
+    <label class="ui-field__label" for="sel-d">배송 지역</label>
+    <div class="ui-select-wrap">
+      <select class="ui-select" id="sel-d" data-preview-open>
+        <optgroup label="수도권">
+          <option>서울</option>
+          <option selected>경기</option>
+          <option>인천</option>
+        </optgroup>
+        <optgroup label="그 밖">
+          <option>부산</option>
+          <option disabled>제주(준비 중)</option>
+        </optgroup>
+      </select>
+      <i class="ui-icon" data-icon="caret-down"></i>
+    </div>
+  </div>
 </div>
+<script>
+  // 미리보기 전용: 열린 모습을 보여 준다. 포커스는 옮기지 않는다
+  window.addEventListener("load", () => {
+    document.querySelectorAll("[data-preview-open]").forEach(s => { Armatura.select.open(s, { focus: false, sheet: false }); });
+  });
+</script>
 </body>
 </html>
