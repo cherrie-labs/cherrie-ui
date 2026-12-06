@@ -916,7 +916,18 @@ a.ui-card { color: inherit; text-decoration: none; }
 
 /* ── chart.css ── */
 /* Chart — 막대·선·스파크라인. 색은 data-N 토큰이라 테마가 바뀌어도 다시 그리지 않는다. */
-.ui-chart { --_surface: var(--surface); display: grid; gap: var(--space-12); min-width: 0; margin: 0; color: var(--text-2); font: 400 13px/20px var(--font-sans); }
+/* --_surface 는 차트가 놓인 바탕색이다. 이름표 글자 둘레선·점 둘레선·집계 중 막대 섞임색이 이 값을 쓴다.
+   기본은 본문 바탕(bg)이다. 한 단계 밝은 면은 떠 있는 층에만 있으므로 카드·통계 칸·앱 틀 상세(surface), 대화상자·서랍·시트·팝오버(surface-raised) 안에서만 그 값을 쓴다 */
+.ui-chart { --_surface: var(--bg); display: grid; gap: var(--space-12); min-width: 0; margin: 0; color: var(--text-2); font: 400 13px/20px var(--font-sans); }
+
+/* 떠 있는 면은 자기 바탕을 내려 준다. 대화상자 안 카드처럼 겹치면 뒤에 적은 카드가 이긴다(같은 우선순위) */
+:is(.ui-dialog, .ui-drawer, .ui-bottom-sheet__panel, .ui-popover, .ui-hover-card) .ui-chart { --_surface: var(--surface-raised); }
+.ui-app-shell__detail .ui-chart { --_surface: var(--surface); }
+.ui-card .ui-chart { --_surface: var(--surface); }
+.ui-card--sunken .ui-chart { --_surface: var(--surface-sunken); }
+.ui-card--product .ui-chart { --_surface: var(--bg); }
+/* 통계 칸(ui-stat)도 자기 바탕을 칠한 면이다. 600px 미만 이어 붙인 통계 띠에서는 칸 바탕(--_cell-bg)이 bg 다 */
+.ui-stat .ui-chart { --_surface: var(--_cell-bg, var(--surface)); }
 
 /* 계열 색 — 색은 개체를 따른다(필터로 계열이 줄어도 번호가 안 바뀐다) */
 .ui-chart [data-c="1"] { --_c: var(--data-1); }
@@ -3064,6 +3075,8 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
   --_size: var(--control-md);
   --_h: calc(var(--_size) - var(--space-4) - 2px);
   --_n: 1; --_i: 0;
+  /* 칸 좌우 여백. 끝까지 밀린 띠는 이 값을 빼고 시작 여백을 잡아 첫 칸 글자를 쪽 여백선에 맞춘다 */
+  --_pad-x: var(--space-12);
   position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: max-content; align-items: stretch;
   /* 칸은 글자 폭 + 같은 좌우 여백이다(긴 칸만 넓어지고 짧은 칸에 여백이 몰리지 않는다). 같은 폭이 필요하면 --block */
   padding: var(--space-2); border: 1px solid var(--control-border); border-radius: var(--radius-md); background: var(--surface-sunken);
@@ -3079,7 +3092,7 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
 }
 .ui-segmented[data-overflow-start] { --_fade-s: var(--space-24); }
 .ui-segmented[data-overflow-end] { --_fade-e: var(--space-24); }
-.ui-segmented--sm { --_size: var(--control-sm); }
+.ui-segmented--sm { --_size: var(--control-sm); --_pad-x: var(--space-8); }
 .ui-segmented--block { display: grid; grid-auto-columns: minmax(max-content, 1fr); width: 100%; }
 /* 쪽 안 거르기(제목 아래·목록 위)는 내용 폭이다. 세로 쌓기 안에서도 줄 폭으로 늘어나지 않는다 */
 .ui-stack > .ui-segmented:not(.ui-segmented--block) { align-self: flex-start; width: fit-content; }
@@ -3093,12 +3106,14 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
 .ui-segmented[data-ready] > .ui-segmented__thumb { transition: translate var(--duration-fast) var(--ease-smooth-out), width var(--duration-fast) var(--ease-smooth-out); }
 .ui-segmented__item {
   position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-6);
-  min-width: var(--_h); height: var(--_h); padding: 0 var(--space-12); border-radius: var(--radius-sm);
+  min-width: var(--_h); height: var(--_h); padding: 0 var(--_pad-x); border-radius: var(--radius-sm);
   color: var(--text-2); font: var(--type-label); white-space: nowrap; cursor: pointer; user-select: none;
   transition: color var(--duration-quick) var(--ease-smooth-out), scale var(--duration-quick) var(--ease-smooth-out);
 }
-.ui-segmented--sm .ui-segmented__item { padding: 0 var(--space-8); font-size: var(--type-body-sm-size); }
+.ui-segmented--sm .ui-segmented__item { font-size: var(--type-body-sm-size); }
 .ui-segmented__item--icon { padding: 0; }
+/* 작은 분할 선택의 아이콘 칸은 정사각이 아니라 좌우 여백(8)을 둔다(42×26) */
+.ui-segmented--sm .ui-segmented__item--icon { padding: 0 var(--_pad-x); }
 .ui-segmented__item svg { width: var(--icon-sm); height: var(--icon-sm); flex: none; }
 .ui-segmented__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
 @media (hover: hover) {
@@ -3117,18 +3132,21 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
 @media (pointer: coarse), (max-width: 599.98px) {
   .ui-segmented { --control-sm: 44px; --control-md: 44px; }
 }
-/* 좁은 폭(600px 미만): 쪽 안 거르기(세로 쌓기 바로 안)가 넘치면 화면 끝까지 밀린다.
-   쪽 여백(--page-gutter)만큼 밖으로 나가고 같은 값을 안쪽 여백으로 둬, 첫 칸이 쪽 제목과 같은 선에서 시작한다.
-   끝 여백은 흐림(24px)만큼 둔다 — 마지막 칸이 흐림 밖으로 나올 수 있고, 끝까지 밀어도 다시 넘쳐 줄이 흔들리지 않는다.
+/* 좁은 폭(600px 미만): 쪽 안 거르기(세로 쌓기 바로 안)가 넘치거나, 목록·표 바로 위에 놓이면 화면 끝까지 밀린 띠가 된다.
+   쪽 여백(--page-gutter)만큼 밖으로 나가고, 안쪽 시작 여백은 쪽 여백에서 칸 여백(--_pad-x, 기본 12)을 뺀 값이다.
+   그래서 첫 칸 글자가 쪽 제목·목록 행 글자와 같은 선(16)에서 시작한다.
+   끝 여백은 흐림(24)만큼 둔다 — 마지막 칸이 흐림 밖으로 나올 수 있고, 끝까지 밀어도 다시 넘쳐 줄이 흔들리지 않는다.
+   제목 줄·도구 줄에 놓인 작은 분할 선택(차트/표, 목록/보드)은 세로 쌓기 바로 안이 아니라 상자 그대로다.
    카드·대화상자·서랍·시트·팝오버·앱 틀 상세 안, 그리고 자신이나 조상에 data-bleed="off" 를 단 줄은 밀리지 않는다 */
 @media (max-width: 599.98px) {
-  .ui-stack > .ui-segmented:not(.ui-segmented--block, :is(.ui-card, .ui-dialog, .ui-drawer, .ui-bottom-sheet, .ui-popover, .ui-app-shell__detail, [data-bleed="off"]) *, [data-bleed="off"]):is([data-overflow-start], [data-overflow-end]) {
+  .ui-stack > .ui-segmented:not(.ui-segmented--block, :is(.ui-card, .ui-dialog, .ui-drawer, .ui-bottom-sheet, .ui-popover, .ui-app-shell__detail, [data-bleed="off"]) *, [data-bleed="off"]):is([data-overflow-start], [data-overflow-end], :has(+ :is(.ui-datatable, .ui-table-wrap, .ui-list, .ui-row-list))) {
+    --_bleed-start: max(0px, calc(var(--page-gutter) - var(--_pad-x)));
     align-self: stretch; width: auto; max-width: none;
     margin-inline: calc(-1 * var(--page-gutter));
-    padding-inline: var(--page-gutter) var(--space-24);
+    padding-inline: var(--_bleed-start) var(--space-24);
     /* 화면 끝까지 밀린 줄은 상자가 아니라 띠다. 위아래 선은 그리지 않는다(높이는 그대로 44) */
     border-inline: 0; border-block-color: transparent; border-radius: 0;
-    scroll-padding-inline: var(--page-gutter) var(--space-24);
+    scroll-padding-inline: var(--_bleed-start) var(--space-24);
   }
 }
 

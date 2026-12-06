@@ -9958,10 +9958,15 @@ window.Armatura = Armatura;
       root.style.setProperty("--_x", `${exact ? ir.left - rr.left - root.clientLeft + root.scrollLeft : item.offsetLeft}px`);
       root.style.setProperty("--_w", `${exact ? ir.width : item.offsetWidth}px`);
       if (reveal && root.scrollWidth > root.clientWidth) {
-        /* 고른 칸을 틀의 안쪽 여백 안으로 들인다. 화면 끝까지 밀린 줄은 안쪽 여백이 쪽 여백(16)·흐림(24)이라 그만큼 비켜 둔다 */
+        /* 고른 칸을 틀의 안쪽 여백 안으로 들인다. 상자는 최소 8px 비켜 둔다.
+           화면 끝까지 밀린 띠는 CSS 가 scroll-padding 으로 준 값(시작 = 쪽 여백 − 칸 여백, 끝 = 흐림 24)을 그대로 써서 고른 칸 글자가 쪽 여백선에 온다 */
         const cs = getComputedStyle(root);
-        const padStart = Math.max(8, parseFloat(cs.paddingInlineStart) || 0);
-        const padEnd = Math.max(8, parseFloat(cs.paddingInlineEnd) || 0);
+        const edge = (scrollPad, pad) => {
+          const sp = parseFloat(scrollPad);
+          return Number.isFinite(sp) ? sp : Math.max(8, parseFloat(pad) || 0);
+        };
+        const padStart = edge(cs.scrollPaddingInlineStart, cs.paddingInlineStart);
+        const padEnd = edge(cs.scrollPaddingInlineEnd, cs.paddingInlineEnd);
         const left = item.offsetLeft, right = left + item.offsetWidth;
         if (left - padStart < root.scrollLeft) root.scrollLeft = left - padStart;
         else if (right + padEnd > root.scrollLeft + root.clientWidth) root.scrollLeft = right + padEnd - root.clientWidth;
