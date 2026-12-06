@@ -1578,8 +1578,8 @@ window.Armatura = Armatura;
     el.innerHTML =
       '<div class="ui-calendar__head">' +
         '<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm ui-calendar__nav ui-calendar__nav--prev"><i class="ui-icon" data-icon="caret-left"></i></button>' +
-        '<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-calendar__title" data-i="0" aria-live="polite"></button>' +
-        '<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-calendar__title" data-i="1" aria-live="polite"></button>' +
+        '<button type="button" class="ui-btn ui-btn--text ui-btn--sm ui-calendar__title" data-i="0" aria-live="polite"></button>' +
+        '<button type="button" class="ui-btn ui-btn--text ui-btn--sm ui-calendar__title" data-i="1" aria-live="polite"></button>' +
         '<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm ui-calendar__nav ui-calendar__nav--next"><i class="ui-icon" data-icon="caret-right"></i></button>' +
       '</div>' +
       '<div class="ui-calendar__body"><div class="ui-calendar__panes"></div></div>';
@@ -3606,7 +3606,7 @@ window.Armatura = Armatura;
       if (root.getAttribute("data-copy") !== "false") {
         copyBtn = document.createElement("button");
         copyBtn.type = "button";
-        copyBtn.className = "ui-btn ui-btn--ghost ui-btn--sm ui-code-block__copy";
+        copyBtn.className = "ui-btn ui-btn--text ui-btn--sm ui-code-block__copy";
         const ic = document.createElement("span"); ic.className = "ui-code-block__copy-icon";
         ic.appendChild(Armatura.icon("copy")); ic.appendChild(Armatura.icon("check"));
         const tx = document.createElement("span"); tx.className = "ui-code-block__copy-label"; tx.textContent = "복사";
@@ -3657,7 +3657,7 @@ window.Armatura = Armatura;
       if (!pre.id) pre.id = `ui-code-${++uid}`;
       more = document.createElement("div"); more.className = "ui-code-block__more";
       const b = document.createElement("button");
-      b.type = "button"; b.className = "ui-btn ui-btn--ghost ui-btn--sm";
+      b.type = "button"; b.className = "ui-btn ui-btn--text ui-btn--sm";
       b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", pre.id);
       const t = document.createElement("span"); t.textContent = "펼치기";
       b.appendChild(t); b.appendChild(Armatura.icon("caret-down"));
@@ -5487,7 +5487,7 @@ window.Armatura = Armatura;
       quickBox.className = "ui-date-input__quick";
       quickKeys.forEach(k => {
         const b = document.createElement("button");
-        b.type = "button"; b.className = "ui-btn ui-btn--ghost ui-btn--sm"; b.setAttribute("data-pick", k);
+        b.type = "button"; b.className = "ui-btn ui-btn--text ui-btn--sm"; b.setAttribute("data-pick", k);
         b.textContent = QUICK[k].label;
         quickBox.appendChild(b);
       });
@@ -5796,7 +5796,7 @@ window.Armatura = Armatura;
       presetBox.setAttribute("role", "group"); presetBox.setAttribute("aria-label", "빠른 범위");
       presetKeys.forEach(k => {
         const b = document.createElement("button");
-        b.type = "button"; b.className = "ui-btn ui-btn--ghost ui-btn--sm"; b.setAttribute("data-preset", k);
+        b.type = "button"; b.className = "ui-toggle-button ui-toggle-button--sm"; b.setAttribute("data-preset", k);
         b.setAttribute("aria-pressed", "false");
         b.textContent = PRESETS[k].label;
         presetBox.appendChild(b);
@@ -7923,7 +7923,7 @@ window.Armatura = Armatura;
     if (withThemes) parts.push(segmented(`${id}-theme`, `${name} 테마`, THEMES, theme));
     if (withWidths) parts.push(segmented(`${id}-width`, `${name} 폭`, WIDTHS, width));
     if (withCode) {
-      parts.push(`<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-example__toggle" aria-expanded="false" aria-controls="${id}-code"><span>코드</span><i class="ui-icon" data-icon="caret-down"></i></button>`);
+      parts.push(`<button type="button" class="ui-btn ui-btn--text ui-btn--sm ui-example__toggle" aria-expanded="false" aria-controls="${id}-code"><span>코드</span><i class="ui-icon" data-icon="caret-down"></i></button>`);
       parts.push(`<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm ui-copy ui-example__copy" data-ui="copy" data-copy-target="${id}-source" aria-label="${attr(name)} 코드 복사"></button>`);
     }
     controls.innerHTML = parts.join("");
@@ -8512,7 +8512,7 @@ window.Armatura = Armatura;
      <div class="ui-inline-confirm__box" role="group" aria-label="연결 해제 확인" hidden>
        <p class="ui-inline-confirm__text">…결과 한 문장…</p>
        <div class="ui-inline-confirm__actions"><button class="ui-btn ui-btn--danger ui-btn--sm" data-confirm-ok data-busy-label="해제하는 중…">연결 해제</button>
-         <button class="ui-btn ui-btn--ghost ui-btn--sm" data-confirm-cancel>취소</button></div></div></div>
+         <button class="ui-btn ui-btn--text ui-btn--sm" data-confirm-cancel>취소</button></div></div></div>
    상태: idle → confirm → busy → (성공) idle · (실패) confirm + 오류 문장.
    확인을 누르면 ui-inline-confirm:confirm 이 난다. detail.done() 으로 끝내고, detail.fail("문장") 으로 실패를 알린다. */
 (() => {

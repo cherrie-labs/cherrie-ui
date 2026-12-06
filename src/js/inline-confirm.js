@@ -4,7 +4,7 @@
      <div class="ui-inline-confirm__box" role="group" aria-label="연결 해제 확인" hidden>
        <p class="ui-inline-confirm__text">…결과 한 문장…</p>
        <div class="ui-inline-confirm__actions"><button class="ui-btn ui-btn--danger ui-btn--sm" data-confirm-ok data-busy-label="해제하는 중…">연결 해제</button>
-         <button class="ui-btn ui-btn--ghost ui-btn--sm" data-confirm-cancel>취소</button></div></div></div>
+         <button class="ui-btn ui-btn--text ui-btn--sm" data-confirm-cancel>취소</button></div></div></div>
    상태: idle → confirm → busy → (성공) idle · (실패) confirm + 오류 문장.
    확인을 누르면 ui-inline-confirm:confirm 이 난다. detail.done() 으로 끝내고, detail.fail("문장") 으로 실패를 알린다. */
 (() => {

@@ -83,7 +83,7 @@
     if (withThemes) parts.push(segmented(`${id}-theme`, `${name} 테마`, THEMES, theme));
     if (withWidths) parts.push(segmented(`${id}-width`, `${name} 폭`, WIDTHS, width));
     if (withCode) {
-      parts.push(`<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-example__toggle" aria-expanded="false" aria-controls="${id}-code"><span>코드</span><i class="ui-icon" data-icon="caret-down"></i></button>`);
+      parts.push(`<button type="button" class="ui-btn ui-btn--text ui-btn--sm ui-example__toggle" aria-expanded="false" aria-controls="${id}-code"><span>코드</span><i class="ui-icon" data-icon="caret-down"></i></button>`);
       parts.push(`<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm ui-copy ui-example__copy" data-ui="copy" data-copy-target="${id}-source" aria-label="${attr(name)} 코드 복사"></button>`);
     }
     controls.innerHTML = parts.join("");

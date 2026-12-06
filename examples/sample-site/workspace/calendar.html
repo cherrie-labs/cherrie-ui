@@ -106,7 +106,7 @@ App.boot((data, view) => {
     document.getElementById("month-list").innerHTML = keys.length ? `<div class="ui-table-wrap"><table class="ui-table ui-table--compact"><caption class="ui-sr-only">날짜별 마감 이슈 수</caption><thead><tr><th scope="col">날짜</th><th scope="col" class="ui-table__num">마감</th><th scope="col" class="ui-table__num">열림</th><th scope="col">상태</th></tr></thead><tbody>${keys.map(d => {
   const l = days[d], open = l.filter(App.isOpen).length;
   const note = d < today && open ? `<span class="ui-badge ui-badge--warning"><i class="ui-icon" data-icon="warning"></i>${open}건 마감 지남</span>` : d === today ? '<span class="ui-badge ui-badge--info"><span class="ui-badge__dot"></span>오늘</span>' : !open ? '<span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>모두 끝냄</span>' : "";
-  return `<tr${d === picked ? ' aria-current="date"' : ""}><td><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-date="${d}">${longDay(d)}</button></td><td class="ui-table__num">${l.length}</td><td class="ui-table__num">${open}</td><td>${note}</td></tr>`;
+  return `<tr${d === picked ? ' aria-current="date"' : ""}><td><button type="button" class="ui-btn ui-btn--text ui-btn--sm" data-date="${d}">${longDay(d)}</button></td><td class="ui-table__num">${l.length}</td><td class="ui-table__num">${open}</td><td>${note}</td></tr>`;
 }).join("")}</tbody></table></div>`
       : App.emptyState({ compact: true, icon: "calendar-blank", title: "이달에는 마감일이 있는 이슈가 없습니다", text: data.issues.length ? "다른 달로 넘겨 보세요." : "이슈를 만들고 마감일을 정하면 여기에 모입니다." });
   }

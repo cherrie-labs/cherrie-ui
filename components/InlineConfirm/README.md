@@ -19,7 +19,7 @@
     <p class="ui-inline-confirm__text">연결을 해제하면 <b>새 대화는 더 이상 정리되지 않습니다.</b> 이미 정리된 결과는 남습니다.</p>
     <div class="ui-inline-confirm__actions">
       <button type="button" class="ui-btn ui-btn--danger ui-btn--sm" data-confirm-ok data-busy-label="해제하는 중…">연결 해제</button>
-      <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-confirm-cancel>취소</button>
+      <button type="button" class="ui-btn ui-btn--text ui-btn--sm" data-confirm-cancel>취소</button>
     </div>
   </div>
 </div>

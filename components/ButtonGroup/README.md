@@ -27,7 +27,7 @@
 
 - 이음매는 모서리를 없애고 테두리를 1px 겹친다. 바깥 모서리만 `radius-md`다.
 - 세로로 붙이려면 `ui-button-group--vertical`.
-- `ui-btn--secondary`·`ui-btn--primary`와 쓴다. 테두리 없는 `ui-btn--ghost`는 붙일 이음매가 없어 맞지 않는다.
+- `ui-btn--secondary`·`ui-btn--primary`와 쓴다. 테두리 없는 글자 단추(`ui-btn--text`)와 아이콘 도구 단추(`ui-btn--ghost`)는 붙일 이음매가 없어 맞지 않는다.
 
 ## 행동
 

@@ -23,7 +23,7 @@
     <div class="ui-form-layout__row"><div class="ui-field">…</div><div class="ui-field">…</div></div>
   </fieldset>
   <div class="ui-form-layout__actions">
-    <button type="reset" class="ui-btn ui-btn--ghost">취소</button>
+    <button type="reset" class="ui-btn ui-btn--text">취소</button>
     <button type="submit" class="ui-btn ui-btn--primary">저장</button>
   </div>
 </form>

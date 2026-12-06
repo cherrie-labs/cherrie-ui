@@ -34,10 +34,10 @@
 
 .ui-popover.ui-date-range-input__pop { width: max-content; display: grid; gap: var(--space-12); padding: var(--space-16); }
 .ui-date-range-input__presets { display: flex; flex-wrap: wrap; gap: var(--space-4); }
-.ui-date-range-input__presets .ui-btn[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-text); }
+/* 미리 정한 기간은 눌림 상태(aria-pressed)가 있는 토글 단추(ui-toggle-button--sm)다. 고른 기간은 accent-soft 면이다(toggle-button.css) */
 .ui-date-range-input__main { display: grid; gap: var(--space-8); min-width: 0; }
 .ui-date-range-input__status { margin: 0; min-height: 20px; font: var(--type-body-sm); color: var(--text-2); font-variant-numeric: tabular-nums; }
 .ui-date-range-input__status [data-hover] { color: var(--text-3); }
 .ui-popover.ui-date-range-input__pop[data-layout="wide"] { grid-template-columns: auto auto; gap: var(--space-16); align-items: start; }
 .ui-popover.ui-date-range-input__pop[data-layout="wide"] .ui-date-range-input__presets { flex-direction: column; flex-wrap: nowrap; padding-right: var(--space-16); border-right: 1px solid var(--border); min-width: calc(var(--control-lg) * 2.5); }
-.ui-popover.ui-date-range-input__pop[data-layout="wide"] .ui-date-range-input__presets .ui-btn { justify-content: flex-start; }
+.ui-popover.ui-date-range-input__pop[data-layout="wide"] .ui-date-range-input__presets .ui-toggle-button { justify-content: flex-start; }

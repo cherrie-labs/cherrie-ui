@@ -68,7 +68,7 @@
       quickBox.className = "ui-date-input__quick";
       quickKeys.forEach(k => {
         const b = document.createElement("button");
-        b.type = "button"; b.className = "ui-btn ui-btn--ghost ui-btn--sm"; b.setAttribute("data-pick", k);
+        b.type = "button"; b.className = "ui-btn ui-btn--text ui-btn--sm"; b.setAttribute("data-pick", k);
         b.textContent = QUICK[k].label;
         quickBox.appendChild(b);
       });

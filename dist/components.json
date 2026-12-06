@@ -200,6 +200,7 @@
     ],
     "js": [],
     "icons": [
+      "dots-three-vertical",
       "magnifying-glass",
       "plus",
       "trash"
@@ -616,6 +617,7 @@
       "table.css",
       "tabs.css",
       "time-input.css",
+      "toggle-button.css",
       "zz-reduced-motion.css"
     ],
     "js": [

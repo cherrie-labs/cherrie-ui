@@ -13,7 +13,7 @@
   <div class="ui-otp-input" data-ui="otp-input" data-length="6" data-name="code" data-timer="180" role="group" aria-labelledby="code-l">
     <div class="ui-otp-input__resend">
       <span>남은 시간 <span class="ui-type-numeric" data-otp-timer>03:00</span></span>
-      <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-otp-resend disabled>다시 보내기</button>
+      <button type="button" class="ui-btn ui-btn--text ui-btn--sm" data-otp-resend disabled>다시 보내기</button>
     </div>
   </div>
 </div>

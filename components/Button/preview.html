@@ -14,6 +14,7 @@
   .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); }
   .pv-col { display: grid; gap: var(--space-16); max-width: var(--bp-sm); }
   .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-8); }
+  .pv-lead { margin: 0; font: var(--type-body); color: var(--text); }
 </style>
 </head>
 <body class="ui-root">
@@ -24,8 +25,22 @@
       <button type="button" class="ui-btn ui-btn--primary">저장</button>
       <button type="button" class="ui-btn ui-btn--key">결제하기</button>
       <button type="button" class="ui-btn ui-btn--secondary">초대 보내기</button>
-      <button type="button" class="ui-btn ui-btn--ghost">취소</button>
+      <button type="button" class="ui-btn ui-btn--text">취소</button>
       <button type="button" class="ui-btn ui-btn--danger">계정 삭제</button>
+    </div>
+  </section>
+  <section>
+    <div class="pv-cap">단추 줄 — 글자 단추는 좌우 여백이 없어 글자가 시작선에 선다</div>
+    <div class="pv-col" id="pv-btn-row">
+      <p class="pv-lead">바꾼 내용은 저장해야 팀에 보입니다.</p>
+      <div class="pv-row">
+        <button type="button" class="ui-btn ui-btn--text">취소</button>
+        <button type="button" class="ui-btn ui-btn--primary">저장</button>
+      </div>
+      <div class="pv-row">
+        <button type="button" class="ui-btn ui-btn--ghost" aria-label="더보기"><i class="ui-icon" data-icon="dots-three-vertical"></i></button>
+        <button type="button" class="ui-btn ui-btn--secondary">초대 보내기</button>
+      </div>
     </div>
   </section>
   <section>
@@ -43,7 +58,7 @@
     </div>
   </section>
   <section>
-    <div class="pv-cap">아이콘</div>
+    <div class="pv-cap">아이콘 — 아이콘 도구 단추(ghost)는 바탕·테두리 없는 정사각이고 마우스를 올리면 면이 생긴다</div>
     <div class="pv-row">
       <button type="button" class="ui-btn ui-btn--primary">
         <i class="ui-icon" data-icon="plus"></i>
@@ -52,8 +67,12 @@
       <button type="button" class="ui-btn ui-btn--secondary ui-btn--icon" aria-label="검색">
         <i class="ui-icon" data-icon="magnifying-glass"></i>
       </button>
-      <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="항목 삭제">
+      <button type="button" class="ui-btn ui-btn--ghost" aria-label="항목 삭제">
         <i class="ui-icon" data-icon="trash"></i>
+      </button>
+      <button type="button" class="ui-btn ui-btn--text">
+        <i class="ui-icon" data-icon="plus"></i>
+        줄 더하기
       </button>
     </div>
   </section>
@@ -66,7 +85,8 @@
       </button>
       <button type="button" class="ui-btn ui-btn--primary" disabled>저장</button>
       <button type="button" class="ui-btn ui-btn--secondary" disabled>초대 보내기</button>
-      <button type="button" class="ui-btn ui-btn--ghost" disabled>취소</button>
+      <button type="button" class="ui-btn ui-btn--text" disabled>취소</button>
+      <button type="button" class="ui-btn ui-btn--ghost" disabled aria-label="항목 삭제"><i class="ui-icon" data-icon="trash"></i></button>
     </div>
   </section>
 </div>
@@ -74,14 +94,14 @@
 <!-- 밀도 세 단계: 상자에 data-density 를 달면 그 안의 부품만 바뀐다. 시연용이라 부품 의존(build_dist --pick)에 넣지 않는다 -->
 <!-- pv-demo -->
 <div class="pv-density" style="display:grid;gap:var(--space-32);padding:var(--space-32) 0 var(--space-24);min-width:0">
-  <p style="margin:0;font:500 var(--type-caption-size)/var(--type-caption-line) var(--font-sans);color:var(--text-3)">밀도 세 단계 · 크기 변형이 없는 단추는 control-h(32 · 40 · 40), 아이콘 단추는 control-icon(32 · 40 · 40)을 읽는다. ui-btn--sm·--lg 는 밀도와 무관하다. 손가락 화면·600px 미만에서는 크기 변형이 없는 글자 단추가 세 밀도 모두 44px다</p>
+  <p style="margin:0;font:500 var(--type-caption-size)/var(--type-caption-line) var(--font-sans);color:var(--text-3)">밀도 세 단계 · 크기 변형이 없는 단추와 글자 단추는 control-h(32 · 40 · 40), 아이콘 단추와 아이콘 도구 단추는 control-icon(32 · 40 · 40)을 읽는다. ui-btn--sm·--lg 는 밀도와 무관하다. 손가락 화면·600px 미만에서는 크기 변형이 없는 글자가 든 단추가 세 밀도 모두 44px다</p>
   <section data-density="compact" aria-label="단추 compact" style="display:grid;gap:var(--space-8);min-width:0;background:var(--bg)">
     <p style="margin:0;font:500 var(--type-caption-size)/var(--type-caption-line) var(--font-sans);color:var(--text-3)">compact · 촘촘 — 주문 목록·관리 화면</p>
     <div class="ui-cluster">
       <button type="button" class="ui-btn ui-btn--primary">저장</button>
       <button type="button" class="ui-btn ui-btn--secondary">초대 보내기</button>
-      <button type="button" class="ui-btn ui-btn--ghost">취소</button>
-      <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="더보기 (compact)"><i class="ui-icon" data-icon="dots-three-vertical"></i></button>
+      <button type="button" class="ui-btn ui-btn--text">취소</button>
+      <button type="button" class="ui-btn ui-btn--ghost" aria-label="더보기 (compact)"><i class="ui-icon" data-icon="dots-three-vertical"></i></button>
       <button type="button" class="ui-btn ui-btn--primary ui-btn--sm">작게 — 밀도와 무관</button>
     </div>
   </section>
@@ -90,8 +110,8 @@
     <div class="ui-cluster">
       <button type="button" class="ui-btn ui-btn--primary">저장</button>
       <button type="button" class="ui-btn ui-btn--secondary">초대 보내기</button>
-      <button type="button" class="ui-btn ui-btn--ghost">취소</button>
-      <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="더보기 (regular)"><i class="ui-icon" data-icon="dots-three-vertical"></i></button>
+      <button type="button" class="ui-btn ui-btn--text">취소</button>
+      <button type="button" class="ui-btn ui-btn--ghost" aria-label="더보기 (regular)"><i class="ui-icon" data-icon="dots-three-vertical"></i></button>
       <button type="button" class="ui-btn ui-btn--primary ui-btn--sm">작게 — 밀도와 무관</button>
     </div>
   </section>
@@ -100,8 +120,8 @@
     <div class="ui-cluster">
       <button type="button" class="ui-btn ui-btn--primary">저장</button>
       <button type="button" class="ui-btn ui-btn--secondary">초대 보내기</button>
-      <button type="button" class="ui-btn ui-btn--ghost">취소</button>
-      <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="더보기 (spacious)"><i class="ui-icon" data-icon="dots-three-vertical"></i></button>
+      <button type="button" class="ui-btn ui-btn--text">취소</button>
+      <button type="button" class="ui-btn ui-btn--ghost" aria-label="더보기 (spacious)"><i class="ui-icon" data-icon="dots-three-vertical"></i></button>
       <button type="button" class="ui-btn ui-btn--primary ui-btn--sm">작게 — 밀도와 무관</button>
     </div>
   </section>

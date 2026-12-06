@@ -22,7 +22,7 @@
 </div>
 ```
 
-- 묶음 사이는 세로선(`ui-toolbar__sep`, 1px `border`)이다. 묶음 안에 `ToggleButton`·`ToggleGroup`·`ui-btn--ghost` 단추를 넣는다.
+- 묶음 사이는 세로선(`ui-toolbar__sep`, 1px `border`)이다. 묶음 안에 `ToggleButton`·`ToggleGroup`·아이콘 도구 단추(`ui-btn--ghost`)를 넣는다. 아이콘 도구 단추는 `text-2`이고 마우스를 올리면 `text`가 된다.
 - 세로 막대는 `aria-orientation="vertical"`을 단다.
 
 ## 행동
