@@ -248,15 +248,26 @@
     const t = Armatura.byId(btn.getAttribute("data-ui-open"));
     if (t && /(^|\s)command-palette(\s|$)/.test(t.getAttribute("data-ui") || "")) { e.preventDefault(); const a = get(t); if (a) a.open(); }
   });
+  function shortcutTarget() {
+    for (let i = 0; i < all.length; i++) {
+      if (all[i].getAttribute("data-shortcut") !== "off") return inst.get(all[i]);
+    }
+    return null;
+  }
   document.addEventListener("keydown", e => {
     if (!(e.metaKey || e.ctrlKey) || e.altKey || e.shiftKey || e.isComposing || String(e.key).toLowerCase() !== "k") return;
-    let target = null;
-    for (let i = 0; i < all.length; i++) {
-      if (all[i].getAttribute("data-shortcut") !== "off") { target = inst.get(all[i]); break; }
-    }
+    const target = shortcutTarget();
     if (!target) return;
     e.preventDefault();
     target.toggle();
+  });
+  /* 초점이 쪽 안 iframe(미리보기 문서) 안에 있으면 키가 이 문서까지 오지 않는다.
+     그 문서의 components/standalone.js 가 ⌘K 를 armatura:shortcut 메시지로 넘겨 주면 같은 일을 한다. 이 문서 안 iframe 이 보낸 것만 받는다. */
+  window.addEventListener("message", e => {
+    if (!e.data || e.data.type !== "armatura:shortcut" || e.data.key !== "k") return;
+    if (!Array.prototype.some.call(document.querySelectorAll("iframe"), f => f.contentWindow === e.source)) return;
+    const target = shortcutTarget();
+    if (target) target.toggle();
   });
 
   Armatura.register("command-palette", setup);

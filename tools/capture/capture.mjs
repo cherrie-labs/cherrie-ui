@@ -48,17 +48,28 @@ const names = options.only ? [...new Set(options.only.split(',').map(n => n.trim
 if (!names.length || names.some(n => !available.includes(n))) throw new Error('컴포넌트·샘플 이름을 확인하세요: ' + (options.only || names.join(',')));
 await fs.mkdir(out, { recursive: true });
 const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'armatura-capture-'));
-// loading="lazy" 이미지는 화면 밖에서는 안 불러오므로 eager 로 바꾸고, 모두 decode 될 때까지(최대 10초) 기다린다.
-// 못 불러온 이미지는 건너뛰고 item.images.pending 에 적는다.
+// loading="lazy" 이미지·iframe 은 화면 밖에서는 안 불러오므로 eager 로 바꾸고, 이미지는 decode, iframe 은 load 될 때까지(합쳐 최대 10초) 기다린다.
+// 문서 사이트의 예시 틀(Example data-src)이 lazy iframe 이라, 바꾸지 않으면 전체 쪽 캡처에서 화면 밖 예시가 빈 상자로 찍힌다.
+// 못 불러온 이미지는 건너뛰고 item.images.pending 에, 못 불러온 iframe 은 item.images.framesPending 에 적는다.
 async function loadLazyImages(page) {
   return page.evaluate(async () => {
     const imgs = [...document.images];
     for (const img of imgs) if (img.loading === 'lazy') img.loading = 'eager';
+    const loaded = frame => { try { const d = frame.contentDocument; return !!d && d.readyState === 'complete' && d.URL !== 'about:blank'; } catch { return false; } };
+    const frames = [...document.querySelectorAll('iframe')];
+    const waits = frames.map(frame => {
+      const done = new Promise(resolve => frame.addEventListener('load', resolve, { once: true }));
+      if (frame.loading === 'lazy') frame.loading = 'eager';
+      return loaded(frame) ? null : done;
+    }).filter(Boolean);
     await Promise.race([
-      Promise.all(imgs.map(img => img.decode().catch(() => {}))),
+      Promise.all([...imgs.map(img => img.decode().catch(() => {})), ...waits]),
       new Promise(resolve => setTimeout(resolve, 10000)),
     ]);
-    return { total: imgs.length, pending: imgs.filter(i => !i.complete || !i.naturalWidth).map(i => i.currentSrc || i.src) };
+    return {
+      total: imgs.length, pending: imgs.filter(i => !i.complete || !i.naturalWidth).map(i => i.currentSrc || i.src),
+      frames: frames.length, framesPending: frames.filter(f => !loaded(f)).map(f => f.src),
+    };
   });
 }
 const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
@@ -136,6 +147,9 @@ try {
         });
         item.images = await loadLazyImages(page);
         await page.waitForTimeout(2000);
+        // 스크립트가 늦게 그린 쪽(문서 사이트 상세의 예시 틀)은 2초 뒤에야 iframe 이 생긴다. 한 번 더 eager 로 바꾸고 기다린 뒤 높이 알림을 받는다
+        const late = await loadLazyImages(page);
+        if (late.frames) { item.images = late; await page.waitForTimeout(1500); }
         if (sample) {
           // The app shell scrolls inside its main area; grow the viewport so the whole main area is drawn.
           const height = await page.evaluate(() => { const m = document.querySelector('.ui-app-shell__main'); return m ? Math.ceil(m.getBoundingClientRect().top + m.scrollHeight) : 0; });

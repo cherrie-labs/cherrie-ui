@@ -44,7 +44,7 @@
 - 테마·폭을 바꾸면 `ui-example:change`(`detail.theme`, `detail.width`)가 오른다. 처음 테마는 `data-theme-value`, 없으면 쪽의 테마다. `data-theme-value`가 없는 예시는 쪽 테마(`html`의 `data-theme`, 없으면 운영체제 설정)가 바뀌면 따라 바뀐다. 사용자가 막대에서 테마를 고르거나 `set({ theme })`을 부르면 그 뒤로는 고른 값에 머문다. `data-src` 예시도 같고, 테마가 바뀌면 iframe을 새 주소로 다시 연다. 처음 폭은 `data-width-value`, 없으면 넓게다.
 - 「코드」 단추는 `aria-expanded`·`aria-controls`로 코드 칸을 펼치고 접는다. 펼치면 글자가 「코드 접기」로 바뀐다.
 - 막대 복사 단추가 실패하면(`CopyButton` 실패 쪽) 코드 칸을 펼치고 그 글자를 선택해 둔다. 말풍선·낭독 문구는 `CopyButton`과 같다.
-- `data-src`: 캔버스에 iframe을 넣고 주소 끝에 `?theme=light|dark`를 붙인다. 테마를 바꾸면 iframe을 새 주소로 다시 연다. iframe 안 문서가 `components/standalone.js`로 내용 높이를 `postMessage`(`armatura:preview-height`)로 알려 오면 그 높이에 맞춘다. 처음 높이는 320px이다. 미리보기 문서(`preview.html`) 주소에 `?section=<번호>`를 붙이면 `standalone.js`가 그 번째 이름표(`pv-cap`) 절만 남기고 이름표 글은 숨긴다. 부품의 변형 하나만 예시 틀에 담을 때 쓴다.
+- `data-src`: 캔버스에 iframe을 넣고 주소 끝에 `?theme=light|dark`를 붙인다. 테마를 바꾸면 iframe을 새 주소로 다시 연다. iframe 안 문서가 `components/standalone.js`로 내용 높이를 `postMessage`(`armatura:preview-height`)로 알려 오면 그 높이에 맞춘다. 처음 높이는 320px이다. 미리보기 문서(`preview.html`) 주소에 `?section=<번호>`를 붙이면 `standalone.js`가 그 번째 이름표(`pv-cap`) 절만 남기고 이름표 글은 숨긴다. `<caption>`과 앞 절 안에 든 `pv-cap`(그림 아래 이름표, 줄 안 이름표)은 절로 세지 않는다. iframe 안에서 누른 ⌘K·Ctrl+K는 `standalone.js`가 부모 문서로 넘긴다(`CommandPalette`). 부품의 변형 하나만 예시 틀에 담을 때 쓴다.
 - 끄기: `data-themes="off"`(테마 선택 없음) · `data-widths="off"`(폭 선택 없음) · `data-code="off"`(코드 단추·복사 없음).
 - 명령형: `Armatura.example.set(el, { theme, width })` · `.state(el)` · `.source(el)` · `.code(el, open)`.
 - 키보드: 분할 선택은 방향키, 단추는 Enter·Space다.

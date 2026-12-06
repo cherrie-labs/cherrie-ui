@@ -77,6 +77,9 @@ def parse_blocks(text):
                 if m and not m.group(1):
                     items.append({"text": m.group(3).strip(), "sub": []})
                 elif m and items:
+                    # 하위 목록의 모양(- 글머리표·1. 번호)은 첫 하위 항목이 정한다
+                    if not items[-1]["sub"]:
+                        items[-1]["subOrdered"] = m.group(2)[0].isdigit()
                     items[-1]["sub"].append(m.group(3).strip())
                 elif lines[i].strip() and lines[i].startswith((" ", "\t")) and items:
                     if items[-1]["sub"]:
@@ -126,40 +129,45 @@ def sentences(text):
     return [s for s in re.split(r"(?<=다\.)\s+|(?<=\.)\s+(?=[가-힣`(「A-Z])", text) if s.strip()]
 
 
-# ── 언제 쓰나: 쓸 때 / 다른 길 ──
-AVOID = re.compile(r"않는다|않을 때|아니라|아니다|대신|낫다|별도|다른 컴포넌트")
-
-
-def split_when(blocks, names, self_name):
-    use, avoid, other = [], [], []
-    comp = re.compile(r"`(" + "|".join(re.escape(n) for n in names if n != self_name) + r")`")
-    for b in blocks:
-        if b["t"] not in ("ul", "ol"):
-            other.append(b)
-            continue
-        for it in b["items"]:
-            (avoid if AVOID.search(it["text"]) or comp.search(it["text"]) else use).append(it)
-    return use, avoid, other
-
-
 # ── 키보드 ──
-KEY = re.compile(r"(?<![A-Za-z])(⌘K|Ctrl\+K|Shift\+F10|Shift\+Tab|PageUp|PageDown|Backspace|Delete|Enter|Space|Esc|Tab|Home|End|Shift)(?![A-Za-z])"
+# Shift+방향키·Enter 같은 조합은 한 키로 먼저 잡는다(「Shift+↑·↓」는 Shift+↑ 와 Shift+↓ 둘이다).
+COMBO = re.compile(r"Shift\+(↑|↓|←|→|Enter|Tab|F10|PageUp|PageDown|Home|End)((?:·(?:↑|↓|←|→))*)")
+KEY = re.compile(r"(?<![A-Za-z])(⌘K|Ctrl\+K|Shift\+F10|Shift\+Tab|PageUp|PageDown|Backspace|Delete|Enter|Space|Esc|Tab|Home|End|Shift)(?![A-Za-z+])"
                  r"|메뉴 키|방향키|화살표|[↑↓←→]")
+# 「15px → 17px」「제목 → 설명」처럼 앞뒤가 공백이고 양옆이 글인 화살표는 흐름 표시다
+FLOW_ARROW = re.compile(r"(?<=[\w가-힣)」\]%'\"] )[↑↓←→](?= [\w가-힣(「])")
+# 「화살표」는 아이콘을 부를 때도 쓴다. 같은 조각에 키·방향·누르기·옮기기가 있거나 「화살표로」일 때만 키로 센다
+ARROW_WORD_OK = re.compile(r"키|방향|누르|누른|좌우|옮기|옮긴|화살표로")
+NAMED_KEY = re.compile(r"^(⌘K|Ctrl\+K|Shift\+.+|PageUp|PageDown|Backspace|Delete|Enter|Space|Esc|Tab|Home|End|Shift|메뉴 키)$")
 
 
-def keys_in(text):
+def keys_in(text, keyboard=False):
+    """글 조각에 나오는 키를 나온 차례대로(같은 키는 한 번). keyboard 는 「키보드:」 문장의 조각이라 화살표가 늘 키라는 뜻이다."""
     plain = re.sub(r"`[^`]*`", "", text)
-    out = []
+    found, spans = [], []
+    for m in COMBO.finditer(plain):
+        spans.append(m.span())
+        found.append((m.start(), "Shift+" + m.group(1)))
+        for extra in re.finditer(r"[↑↓←→]", m.group(2)):
+            found.append((m.start(2) + extra.start(), "Shift+" + extra.group(0)))
+    flow = {m.start() for m in FLOW_ARROW.finditer(plain)}
     for m in KEY.finditer(plain):
-        k = m.group(0)
+        if any(a <= m.start() < b for a, b in spans) or m.start() in flow:
+            continue
+        if m.group(0) == "화살표" and not keyboard and not ARROW_WORD_OK.search(plain):
+            continue
+        found.append((m.start(), m.group(0)))
+    out = []
+    for _, k in sorted(found):
         if k not in out:
             out.append(k)
     return out
 
 
-def keyboard_rows(text):
+def keyboard_rows(text, named_only=False):
     """「키보드: A, B. C」 문장은 쉼표·마침표로 나눈 조각마다 한 행이다. 그 밖의 문장은 문장마다 한 행이다.
-    키가 없는 조각은 앞 행에 이어 붙인다."""
+    키가 없는 조각은 앞 행에 이어 붙인다. named_only 는 좁은 폭 절용이다: 이름 있는 키(Esc·Enter 등)가 나오는 문장만 행이 되고,
+    화살표·방향키만 있는 문장과 캡처 점검 메모는 뺀다(화살표 아이콘·화면 흐름 설명이 키로 잡힌다)."""
     rows = []
     m = re.match(r"^\s*키보드\s*[:：]\s*(.*)", text)
     pieces = re.split(r"(?<=[.,])\s+", m.group(1)) if m else sentences(text)
@@ -167,7 +175,9 @@ def keyboard_rows(text):
         p = p.strip()
         if not p:
             continue
-        ks = keys_in(p)
+        ks = keys_in(p, keyboard=bool(m))
+        if named_only and (re.search(r"캡처에서", p) or not any(NAMED_KEY.match(k) for k in ks)):
+            ks = []
         if ks:
             rows.append({"keys": ks, "text": p.rstrip(",")})
         elif rows and m:
@@ -228,33 +238,43 @@ def _walk(n):
         yield from _walk(c)
 
 
-def _has_cap(n):
-    return "pv-cap" in _classes(n) or any("pv-cap" in _classes(d) for d in _walk(n))
+def _is_label(n):
+    """절 이름표 후보: pv-cap 이면서 표 제목(<caption>)이 아닌 것."""
+    return "pv-cap" in _classes(n) and n["tag"] != "caption"
 
 
 def preview_sections(html):
-    """preview.html 의 pv-cap 이름표마다 {caption, source}. components/standalone.js 의 ?section=<번호> 와 같은 규칙으로 절을 고른다:
-    이름표의 부모 안에 이름표가 하나뿐이면 부모 전체, 여럿이면 이름표부터 다음 이름표 앞까지의 형제들.
-    코드(source)는 그 마크업에서 이름표를 빼고, 미리보기 배치용 감싸개(class 가 pv-* 뿐이거나 없는 section·div) 하나만 있으면 벗긴다."""
+    """preview.html 의 절 이름표마다 {caption, source}. components/standalone.js 의 ?section=<번호> 와 같은 규칙으로 절을 고른다:
+    절 이름표는 <caption> 이 아니고, 앞선 이름표의 절 안에 들지 않은 pv-cap 이다(절 안의 그림 이름표·줄 안 이름표는 내용이다).
+    부모의 바로 아래 이름표가 그것 하나뿐이면 부모 전체, 여럿이면 이름표부터 다음 이름표 앞까지의 형제들이 절이다.
+    코드(source)는 그 마크업에서 이름표를 빼고, 미리보기 배치용 감싸개(class 가 pv-* 뿐이거나 없는 section·div) 하나만 있으면 벗긴다.
+    코드가 비는 절은 만들지 않는다."""
     if "<body" not in html:
         return []
     tree = _Tree(html)
     tree.feed(html)
-    caps = [n for n in _walk(tree.root) if "pv-cap" in _classes(n)]
-    out = []
-    for cap in caps:
+    claimed, out = [], []
+    labels = (n for n in _walk(tree.root) if _is_label(n))
+    index = 0
+    for cap in labels:
+        if any(k is cap or _contains(k, cap) for k in claimed):
+            continue
         parent = cap["parent"]
-        if sum(1 for d in _walk(parent) if "pv-cap" in _classes(d)) == 1:
+        sib = parent["children"]
+        if sum(1 for c in sib if _is_label(c)) == 1:
             nodes = [parent]
         else:
-            sib = parent["children"]
-            at = sib.index(cap)
             nodes = [cap]
-            for n in sib[at + 1:]:
-                if _has_cap(n):
+            for n in sib[sib.index(cap) + 1:]:
+                if _is_label(n):
                     break
                 nodes.append(n)
-        out.append({"caption": _caption(html, cap), "source": _source(html, nodes, cap)})
+        claimed += nodes
+        source = _source(html, nodes, cap)
+        # index 는 ?section=<번호> 의 번호다. 코드가 빈 절도 차례는 센다(standalone.js 와 맞춘다)
+        if source.strip():
+            out.append({"caption": _caption(html, cap), "source": source, "index": index})
+        index += 1
     return out
 
 
@@ -419,7 +439,7 @@ def changes_for(name, blocks, entries):
 
 def component_doc(name, source, preview_html, names, marks, stems, helpers):
     intro, sections = split_readme(source)
-    doc = {k: [] for k in ("overview", "when", "whenNot", "whenNotes", "anatomy", "variantNotes", "do", "dont",
+    doc = {k: [] for k in ("overview", "when", "anatomy", "variantNotes", "do", "dont",
                            "keys", "a11y", "narrow", "code", "codeNotes", "consumer", "more")}
     doc["overview"] += intro
     behavior_texts = []
@@ -433,10 +453,8 @@ def component_doc(name, source, preview_html, names, marks, stems, helpers):
         readme_texts += [b["text"] for b in blocks if b["t"] == "p"]
         readme_texts += [" ".join(r) for b in blocks if b["t"] == "table" for r in b["rows"]]
         if title == "언제 쓰나":
-            use, avoid, other = split_when(blocks, names, name)
-            doc["when"] += use
-            doc["whenNot"] += avoid
-            doc["whenNotes"] += other
+            # 「쓸 때」와 「쓰지 않을 때」로 가르지 않는다. 한 항목에 둘이 섞이는 README 가 많아 가르면 추정이 된다. README 차례 그대로 둔다
+            doc["when"] += blocks
         elif title == "마크업" or title == "클래스":
             for b in blocks:
                 if b["t"] in ("ul", "ol"):
@@ -488,9 +506,10 @@ def component_doc(name, source, preview_html, names, marks, stems, helpers):
                     doc["keys"] += keyboard_rows(b["text"])
                     doc["a11y"].append({"text": b["text"], "sub": []})
         elif SECTION_MAP.get(title) == "narrow":
+            # 좁은 폭 절은 화면 모양을 말한다. 이름 있는 키가 나오는 문장만 키 행이 된다(화살표 아이콘·점검 메모는 뺀다)
             doc["narrow"] += blocks
             for it in items_of(blocks):
-                doc["keys"] += keyboard_rows(it["text"])
+                doc["keys"] += keyboard_rows(it["text"], named_only=True)
         elif SECTION_MAP.get(title) == "overview":
             doc["overview"] += blocks
         elif SECTION_MAP.get(title) == "anatomy":

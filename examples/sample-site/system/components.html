@@ -89,7 +89,7 @@ SystemApp.boot((data, view) => {
     results.innerHTML = data.componentGroups.map(g => {
       const list = shown.filter(c => c.group === g.id);
       if (!list.length) return "";
-      return `<section class="ui-section" aria-labelledby="g-${g.id}"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h2 class="ui-section__title" id="g-${g.id}">${esc(g.label)}</h2><span class="ui-section__count">${list.length}</span></div></div></div><div class="ui-grid ui-grid--auto ui-grid--gap-16" style="--_min: 196px">${list.map(card).join("")}</div></section>`;
+      return `<section class="ui-section" aria-labelledby="g-${g.id}"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h2 class="ui-section__title" id="g-${g.id}">${esc(g.label)}</h2><span class="ui-section__count">${list.length}</span></div></div></div><div class="ui-grid ui-grid--auto ui-grid--gap-16" style="--_min: 240px">${list.map(card).join("")}</div></section>`;
     }).join("");
   }
 

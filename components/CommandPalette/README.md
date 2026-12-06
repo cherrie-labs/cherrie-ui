@@ -50,7 +50,7 @@ document.getElementById("cp").addEventListener("ui-command:run", e => run(e.deta
 
 ## 행동
 
-- 여는 법은 `data-ui-open="cp"` 단추, `Armatura.commandPalette.open(el)`, 그리고 문서 전체에서 듣는 ⌘K·Ctrl+K다. 단축키를 끄려면 `data-shortcut="off"`를 단다.
+- 여는 법은 `data-ui-open="cp"` 단추, `Armatura.commandPalette.open(el)`, 그리고 문서 전체에서 듣는 ⌘K·Ctrl+K다. 단축키를 끄려면 `data-shortcut="off"`를 단다. 초점이 쪽 안 iframe 안에 있으면 키가 이 문서까지 오지 않는다. 그 iframe 문서가 `components/standalone.js`를 부르면 ⌘K를 `armatura:shortcut` 메시지로 넘겨 주고, 이 문서 안 iframe이 보낸 메시지만 받아 같은 일을 한다.
 - 항목은 `id`, `name`, `group`(묶음 머리), `hint`(보조), `icon`, `kbd`(문자열 또는 배열), `keywords`, `children`을 가진다. 검색은 이름·보조·`keywords`에서 일치를 찾고 일치한 부분을 굵게 보인다.
 - 키보드: ↑↓로 옮기고(끝에서 돈다) Enter로 실행한다. `children`이 있는 항목은 Enter로 하위 목록에 들어가고, 입력이 비었을 때 Backspace로 돌아온다. Esc는 닫는다.
 - 실행하면 `ui-command:run`(`detail.id`, `detail.item`)이 올라오고 팔레트가 닫힌다. 닫히면 연 요소로 포커스가 돌아간다. 팔레트는 `<dialog>`이고 `showModal()`로 열려 뒤 문서는 브라우저가 비활성으로 둔다. 이름은 `<dialog>`의 `aria-label`이다.

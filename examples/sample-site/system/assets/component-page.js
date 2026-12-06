@@ -45,7 +45,9 @@
     }
     function items(arr, ordered) {
       const tag = ordered ? "ol" : "ul";
-      return `<${tag}>${arr.map(it => `<li>${md(it.text)}${it.sub && it.sub.length ? `<ol>${it.sub.map(s => `<li>${md(s)}</li>`).join("")}</ol>` : ""}</li>`).join("")}</${tag}>`;
+      /* 하위 목록은 README 의 표지(- 글머리표·1. 번호)대로 ul·ol 을 고른다 */
+      const sub = it => { const t2 = it.subOrdered ? "ol" : "ul"; return `<${t2}>${it.sub.map(s => `<li>${md(s)}</li>`).join("")}</${t2}>`; };
+      return `<${tag}>${arr.map(it => `<li>${md(it.text)}${it.sub && it.sub.length ? sub(it) : ""}</li>`).join("")}</${tag}>`;
     }
     function table(head, rows) {
       return `<div class="ui-table-wrap"><table class="ui-table ui-table--compact"><thead><tr>${head.map(h => `<th scope="col">${md(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(x => `<td>${md(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
@@ -85,11 +87,10 @@
       `${doc && doc.overview.length ? prose(blocks(doc.overview)) : ""}${example({ src: preview, title: `${c.name} 미리보기` })}`);
 
     if (doc) {
-      /* 언제 쓰나 */
-      if (doc.when.length || doc.whenNot.length) {
-        const col = (title, arr, icon) => arr.length ? `<div class="ui-stack ui-stack--8"><h3 class="ui-heading ui-heading--4 app-doc-sub"><i class="ui-icon" data-icon="${icon}"></i>${title}</h3>${prose(items(arr))}</div>` : "";
-        add("s-when", "언제 쓰나",
-          `<div class="ui-grid ui-grid--auto ui-grid--gap-24 ui-grid--top" style="--_min: 280px">${col("쓸 때", doc.when, "check")}${col("쓰지 않을 때·대신 쓸 것", doc.whenNot, "arrow-u-up-right")}</div>${prose(blocks(doc.whenNotes))}`);
+      /* 언제 쓰나: README 「언제 쓰나」 절을 차례 그대로. 한 항목에 쓸 때와 다른 부품이 섞이는 README 가 많아 두 칸으로 가르지 않는다.
+         다른 부품 이름은 그 상세로 이어진다 */
+      if (doc.when.length) {
+        add("s-when", "언제 쓰나", prose(blocks(doc.when)));
       }
 
       /* 구성 */
@@ -104,11 +105,18 @@
         }).join("")}</ul>`);
       }
 
-      /* 변형과 상태: README 마크업 절의 변형·상태 문장 + 미리보기의 이름표 절마다 예시 틀 하나 */
+      /* 변형과 상태: README 마크업 절의 변형·상태 문장 + 미리보기의 이름표 절마다 예시 틀 하나.
+         예시 틀은 iframe 이라 Tab 이 그 안 조작 요소를 모두 지난다. 처음 SHOWN 개만 바로 두고 나머지는 접힌 Accordion 안에 둔다
+         (닫힌 details 안 iframe 은 불러오지도, 초점을 받지도 않는다) */
       if (doc.variantNotes.length || doc.sections.length) {
+        const SHOWN = 4;
+        const grid = arr => `<div class="ui-grid ui-grid--auto ui-grid--gap-24 ui-grid--top app-doc-examples" style="--_min: 420px">${arr.map(s => example({ src: `${preview}?section=${s.index}`, title: s.caption, source: s.source })).join("")}</div>`;
+        const head = doc.sections.length > SHOWN + 1 ? doc.sections.slice(0, SHOWN) : doc.sections;
+        const rest = doc.sections.slice(head.length);
+        const more = rest.length ? `<div class="ui-accordion"><details class="ui-accordion__item"><summary class="ui-accordion__trigger"><span class="ui-accordion__title">예시 ${rest.length}개 더 보기</span><i class="ui-icon ui-accordion__icon" data-icon="caret-down"></i></summary><div class="ui-accordion__inner"><div class="ui-accordion__content">${grid(rest)}</div></div></details></div>` : "";
         add("s-variants", "변형과 상태",
-          `${doc.variantNotes.length ? prose(items(doc.variantNotes)) : ""}${doc.sections.length ? `<div class="ui-grid ui-grid--auto ui-grid--gap-24 ui-grid--top app-doc-examples" style="--_min: 420px">${doc.sections.map((s, i) => example({ src: `${preview}?section=${i}`, title: s.caption, source: s.source })).join("")}</div>` : ""}`,
-          doc.sections.length ? `미리보기(${S.code("preview.html")})의 이름표 ${doc.sections.length}개를 하나씩 예시 틀에 담았습니다. 막대에서 테마와 폭 390을 바꾸고 코드를 펼칩니다.` : "");
+          `${doc.variantNotes.length ? prose(items(doc.variantNotes)) : ""}${head.length ? grid(head) : ""}${more}`,
+          doc.sections.length ? `미리보기(${S.code("preview.html")})의 이름표 ${doc.sections.length}개를 하나씩 예시 틀에 담았습니다.${rest.length ? ` 처음 ${head.length}개만 바로 보이고 나머지는 펼쳐 봅니다.` : ""} 막대에서 테마와 폭 390을 바꾸고 코드를 펼칩니다.` : "");
       }
 
       /* 해야 할 것과 하지 말 것 */
@@ -136,11 +144,17 @@
 
       /* 클래스·속성·이벤트·토큰 */
       const api = doc.api;
-      const t2 = (rows, head, nameFn) => `<div class="ui-table-wrap"><table class="ui-table ui-table--compact app-doc-api"><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr><td>${nameFn(r)}</td><td>${r.text ? md(r.text) : '<span class="ui-text ui-text--subtle">README에 설명 문장이 없습니다</span>'}</td></tr>`).join("")}</tbody></table></div>`;
+      /* README 가 설명하는 이름은 표로, 설명 문장이 없는 이름은 표 아래에 이름만 모은다(빈 설명 칸을 줄줄이 두지 않는다) */
+      const t2 = (rows, head, nameFn, what) => {
+        const told = rows.filter(r => r.text), bare = rows.filter(r => !r.text);
+        const tableHtml = told.length ? `<div class="ui-table-wrap"><table class="ui-table ui-table--compact app-doc-api"><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${told.map(r => `<tr><td>${nameFn(r)}</td><td>${md(r.text)}</td></tr>`).join("")}</tbody></table></div>` : "";
+        const bareHtml = bare.length ? `<div class="ui-stack ui-stack--8"><p class="ui-text ui-text--sm ui-text--muted">README에 설명 문장이 없는 ${what} ${bare.length}개</p><span class="app-doc-tokens">${bare.map(nameFn).join("")}</span></div>` : "";
+        return tableHtml + bareHtml;
+      };
       const apiParts = [];
-      if (api.classes.length) apiParts.push(`<h3 class="ui-heading ui-heading--3" id="s-api-classes">클래스 <span class="ui-text ui-text--subtle">${api.classes.length}</span></h3>${t2(api.classes, ["클래스", "README 설명"], r => copyName(r.name))}`);
-      if (api.attributes.length) apiParts.push(`<h3 class="ui-heading ui-heading--3" id="s-api-attrs">속성 <span class="ui-text ui-text--subtle">${api.attributes.length}</span></h3>${t2(api.attributes, ["속성", "README 설명"], r => copyName(r.name))}`);
-      if (api.events.length) apiParts.push(`<h3 class="ui-heading ui-heading--3" id="s-api-events">이벤트 <span class="ui-text ui-text--subtle">${api.events.length}</span></h3>${t2(api.events, ["이벤트", "README 설명"], r => copyName(r.name))}`);
+      if (api.classes.length) apiParts.push(`<h3 class="ui-heading ui-heading--3" id="s-api-classes">클래스 <span class="ui-text ui-text--subtle">${api.classes.length}</span></h3>${t2(api.classes, ["클래스", "README 설명"], r => copyName(r.name), "클래스")}`);
+      if (api.attributes.length) apiParts.push(`<h3 class="ui-heading ui-heading--3" id="s-api-attrs">속성 <span class="ui-text ui-text--subtle">${api.attributes.length}</span></h3>${t2(api.attributes, ["속성", "README 설명"], r => copyName(r.name), "속성")}`);
+      if (api.events.length) apiParts.push(`<h3 class="ui-heading ui-heading--3" id="s-api-events">이벤트 <span class="ui-text ui-text--subtle">${api.events.length}</span></h3>${t2(api.events, ["이벤트", "README 설명"], r => copyName(r.name), "이벤트")}`);
       if (api.methods.length) apiParts.push(`<h3 class="ui-heading ui-heading--3" id="s-api-methods">명령형 <span class="ui-text ui-text--subtle">${api.methods.length}</span></h3><ul class="ui-list ui-list--divided">${api.methods.map(m => `<li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">${copyName(m)}</span></span></div></li>`).join("")}</ul>`);
       if (api.tokens.length) {
         const kinds = [];
@@ -149,7 +163,7 @@
       }
       if (apiParts.length) {
         add("s-api", "클래스·속성·이벤트·토큰", apiParts.join(""),
-          `${api.files.map(f => S.code(f)).join(" · ")}에서 뽑았습니다. 설명 칸은 그 이름을 처음 부르는 README 문장입니다.`);
+          `${api.files.map(f => S.code(f)).join(" · ")}에서 뽑았습니다. 설명 칸은 그 이름을 처음 부르는 README 문장이고, 그런 문장이 없는 이름은 표 아래에 이름만 모았습니다.`);
       }
 
       /* 관련 부품 */
