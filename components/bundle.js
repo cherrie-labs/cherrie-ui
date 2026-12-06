@@ -2791,7 +2791,7 @@ window.Armatura = Armatura;
         const center = bandStart + bandLen * (i + 0.5);
         if (hor) {
           const t = svg("text", { x: left - 10, y: center, "text-anchor": "end", "dominant-baseline": "central", class: "ui-chart__tick ui-chart__tick--cat" }, gAxis);
-          const tt = truncate(c, left - 14, 12); t.textContent = tt;
+          const tt = truncate(c, left - 10, 12); t.textContent = tt;
           if (tt !== c) svg("title", null, t).textContent = c;
         } else {
           const avail = bandLen * every - 6;

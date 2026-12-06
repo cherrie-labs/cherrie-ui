@@ -28,4 +28,4 @@
 }
 /* 아바타 줄: 원 — 높이와 같은 폭, 모서리 끝까지 */
 .ui-overflow:has(.ui-overflow__item.ui-avatar, .ui-overflow__item .ui-avatar) .ui-overflow__more { --_s: 32px; align-self: center; width: var(--_s); height: var(--_s); min-height: 0; padding: 0; border-radius: var(--radius-full); justify-content: center; }
-.ui-overflow:has(.ui-avatar--sm) .ui-overflow__more { --_s: 24px; font-size: 11px; }
+.ui-overflow:has(.ui-overflow__item.ui-avatar--sm, .ui-overflow__item .ui-avatar--sm) .ui-overflow__more { --_s: 24px; font-size: 11px; }

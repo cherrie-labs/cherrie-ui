@@ -16,6 +16,11 @@
   .app-docs__body { display: grid; gap: var(--space-32); max-width: var(--prose-max); margin-inline: auto; }
   .app-docs__toc { position: sticky; top: var(--bar); align-self: start; max-height: calc(100dvh - var(--bar)); overflow-y: auto; padding: var(--space-32) var(--space-24) var(--space-32) 0; }
 
+  /* 함수 목록 표: 600px 미만에서 긴 함수 이름이 표를 넓혀 설명 열을 화면 밖으로 밀지 않게, 이름을 아무 글자에서나 줄바꿈한다 */
+  @media (max-width: 599.98px) {
+    .app-fn-table td:first-child .ui-code { overflow-wrap: anywhere; }
+  }
+
   /* 이 쪽의 목차 — Armatura 에 목차 컴포넌트가 없어 링크 목록으로 짠다 */
   .app-toc { display: grid; gap: var(--space-8); }
   .app-toc__list { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
