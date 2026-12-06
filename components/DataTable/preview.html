@@ -312,5 +312,132 @@
   if (window.Armatura) start(); else window.addEventListener("load", start);
 })();
 </script>
+
+<!-- 밀도 세 단계: 상자에 data-density 를 달면 그 안의 부품만 바뀐다. 시연용이라 부품 의존(build_dist --pick)에 넣지 않는다 -->
+<!-- pv-demo -->
+<div class="pv-density" style="display:grid;gap:var(--space-32);padding:var(--space-32) 0 var(--space-24);min-width:0">
+  <p style="margin:0;font:500 12px/16px var(--font-sans);color:var(--text-3)">밀도 세 단계 · 표 행이 밀도를 따른다(33 · 45 · 55px). 도구 막대의 찾기 칸·거르기 칩·행 높이 탭·단추는 세 밀도 모두 32px이고 손가락 화면·600px 미만에서 44px다. 「한 줄 · 기본 · 넉넉」 탭은 이 표 하나만 바꾼다</p>
+  <section data-density="compact" aria-label="데이터 표 compact" style="display:grid;gap:var(--space-8);min-width:0;background:var(--bg)">
+    <p style="margin:0;font:500 12px/16px var(--font-sans);color:var(--text-3)">compact · 촘촘 — 주문 목록·관리 화면</p>
+    <div class="ui-datatable">
+      <div class="ui-datatable__head">
+        <div class="ui-datatable__toolbar">
+          <div class="ui-input-wrap ui-datatable__search">
+            <i class="ui-icon" data-icon="magnifying-glass"></i>
+            <input class="ui-input ui-input--sm" type="search" placeholder="이름·이메일로 찾기" aria-label="팀원 검색 (compact)">
+          </div>
+          <div class="ui-datatable__filters" role="group" aria-label="역할로 거르기 (compact)">
+            <button type="button" class="ui-tag ui-tag--filter" aria-pressed="true">관리자</button>
+            <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">편집자</button>
+          </div>
+          <div class="ui-datatable__tools">
+          <div class="ui-tabs ui-tabs--segmented">
+            <div class="ui-tabs__list" role="tablist" aria-label="행 높이 (compact)">
+              <button type="button" class="ui-tabs__tab" role="tab" aria-selected="false" tabindex="-1">한 줄</button>
+              <button type="button" class="ui-tabs__tab" role="tab" aria-selected="true">기본</button>
+              <button type="button" class="ui-tabs__tab" role="tab" aria-selected="false" tabindex="-1">넉넉</button>
+            </div>
+          </div>
+          <button type="button" class="ui-btn ui-btn--primary ui-btn--sm">팀원 초대</button>
+          </div>
+        </div>
+      </div>
+      <div class="ui-table-wrap">
+        <table class="ui-table">
+          <caption class="ui-sr-only">팀원 목록 (compact)</caption>
+          <thead><tr><th scope="col">이름</th><th scope="col">역할</th><th scope="col">상태</th><th scope="col" class="ui-table__num">프로젝트</th></tr></thead>
+          <tbody>
+        <tr data-pv-row="text"><td class="ui-table__primary">김하늘</td><td>편집자</td><td>10-17 09:12</td><td class="ui-table__num">12</td></tr>
+        <tr data-pv-row="button"><td class="ui-table__primary">박서준</td><td>편집자</td><td><button type="button" class="ui-btn ui-btn--secondary">초대 다시 보내기</button></td><td class="ui-table__num">3</td></tr>
+        <tr data-pv-row="badge"><td class="ui-table__primary">이도윤</td><td>관리자</td><td><span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>초대 대기</span></td><td class="ui-table__num">7</td></tr>
+        <tr data-pv-row="sub"><td><span class="ui-table__primary">정민호</span><span class="ui-table__sub">minho.jung@example.com</span></td><td>보기 전용</td><td>10-15 11:02</td><td class="ui-table__num">0</td></tr>
+        <tr data-pv-row="avatar"><td class="ui-table__primary">최유진</td><td><span class="ui-avatar ui-avatar--sm" aria-hidden="true">최</span></td><td>10-16 18:40</td><td class="ui-table__num">5</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <section data-density="regular" aria-label="데이터 표 regular" style="display:grid;gap:var(--space-8);min-width:0;background:var(--bg)">
+    <p style="margin:0;font:500 12px/16px var(--font-sans);color:var(--text-3)">regular · 보통 — 속성이 없을 때와 같다</p>
+    <div class="ui-datatable">
+      <div class="ui-datatable__head">
+        <div class="ui-datatable__toolbar">
+          <div class="ui-input-wrap ui-datatable__search">
+            <i class="ui-icon" data-icon="magnifying-glass"></i>
+            <input class="ui-input ui-input--sm" type="search" placeholder="이름·이메일로 찾기" aria-label="팀원 검색 (regular)">
+          </div>
+          <div class="ui-datatable__filters" role="group" aria-label="역할로 거르기 (regular)">
+            <button type="button" class="ui-tag ui-tag--filter" aria-pressed="true">관리자</button>
+            <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">편집자</button>
+          </div>
+          <div class="ui-datatable__tools">
+          <div class="ui-tabs ui-tabs--segmented">
+            <div class="ui-tabs__list" role="tablist" aria-label="행 높이 (regular)">
+              <button type="button" class="ui-tabs__tab" role="tab" aria-selected="false" tabindex="-1">한 줄</button>
+              <button type="button" class="ui-tabs__tab" role="tab" aria-selected="true">기본</button>
+              <button type="button" class="ui-tabs__tab" role="tab" aria-selected="false" tabindex="-1">넉넉</button>
+            </div>
+          </div>
+          <button type="button" class="ui-btn ui-btn--primary ui-btn--sm">팀원 초대</button>
+          </div>
+        </div>
+      </div>
+      <div class="ui-table-wrap">
+        <table class="ui-table">
+          <caption class="ui-sr-only">팀원 목록 (regular)</caption>
+          <thead><tr><th scope="col">이름</th><th scope="col">역할</th><th scope="col">상태</th><th scope="col" class="ui-table__num">프로젝트</th></tr></thead>
+          <tbody>
+        <tr data-pv-row="text"><td class="ui-table__primary">김하늘</td><td>편집자</td><td>10-17 09:12</td><td class="ui-table__num">12</td></tr>
+        <tr data-pv-row="button"><td class="ui-table__primary">박서준</td><td>편집자</td><td><button type="button" class="ui-btn ui-btn--secondary">초대 다시 보내기</button></td><td class="ui-table__num">3</td></tr>
+        <tr data-pv-row="badge"><td class="ui-table__primary">이도윤</td><td>관리자</td><td><span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>초대 대기</span></td><td class="ui-table__num">7</td></tr>
+        <tr data-pv-row="sub"><td><span class="ui-table__primary">정민호</span><span class="ui-table__sub">minho.jung@example.com</span></td><td>보기 전용</td><td>10-15 11:02</td><td class="ui-table__num">0</td></tr>
+        <tr data-pv-row="avatar"><td class="ui-table__primary">최유진</td><td><span class="ui-avatar ui-avatar--sm" aria-hidden="true">최</span></td><td>10-16 18:40</td><td class="ui-table__num">5</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <section data-density="spacious" aria-label="데이터 표 spacious" style="display:grid;gap:var(--space-8);min-width:0;background:var(--bg)">
+    <p style="margin:0;font:500 12px/16px var(--font-sans);color:var(--text-3)">spacious · 여유 — 블로그·랜딩</p>
+    <div class="ui-datatable">
+      <div class="ui-datatable__head">
+        <div class="ui-datatable__toolbar">
+          <div class="ui-input-wrap ui-datatable__search">
+            <i class="ui-icon" data-icon="magnifying-glass"></i>
+            <input class="ui-input ui-input--sm" type="search" placeholder="이름·이메일로 찾기" aria-label="팀원 검색 (spacious)">
+          </div>
+          <div class="ui-datatable__filters" role="group" aria-label="역할로 거르기 (spacious)">
+            <button type="button" class="ui-tag ui-tag--filter" aria-pressed="true">관리자</button>
+            <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">편집자</button>
+          </div>
+          <div class="ui-datatable__tools">
+          <div class="ui-tabs ui-tabs--segmented">
+            <div class="ui-tabs__list" role="tablist" aria-label="행 높이 (spacious)">
+              <button type="button" class="ui-tabs__tab" role="tab" aria-selected="false" tabindex="-1">한 줄</button>
+              <button type="button" class="ui-tabs__tab" role="tab" aria-selected="true">기본</button>
+              <button type="button" class="ui-tabs__tab" role="tab" aria-selected="false" tabindex="-1">넉넉</button>
+            </div>
+          </div>
+          <button type="button" class="ui-btn ui-btn--primary ui-btn--sm">팀원 초대</button>
+          </div>
+        </div>
+      </div>
+      <div class="ui-table-wrap">
+        <table class="ui-table">
+          <caption class="ui-sr-only">팀원 목록 (spacious)</caption>
+          <thead><tr><th scope="col">이름</th><th scope="col">역할</th><th scope="col">상태</th><th scope="col" class="ui-table__num">프로젝트</th></tr></thead>
+          <tbody>
+        <tr data-pv-row="text"><td class="ui-table__primary">김하늘</td><td>편집자</td><td>10-17 09:12</td><td class="ui-table__num">12</td></tr>
+        <tr data-pv-row="button"><td class="ui-table__primary">박서준</td><td>편집자</td><td><button type="button" class="ui-btn ui-btn--secondary">초대 다시 보내기</button></td><td class="ui-table__num">3</td></tr>
+        <tr data-pv-row="badge"><td class="ui-table__primary">이도윤</td><td>관리자</td><td><span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>초대 대기</span></td><td class="ui-table__num">7</td></tr>
+        <tr data-pv-row="sub"><td><span class="ui-table__primary">정민호</span><span class="ui-table__sub">minho.jung@example.com</span></td><td>보기 전용</td><td>10-15 11:02</td><td class="ui-table__num">0</td></tr>
+        <tr data-pv-row="avatar"><td class="ui-table__primary">최유진</td><td><span class="ui-avatar ui-avatar--sm" aria-hidden="true">최</span></td><td>10-16 18:40</td><td class="ui-table__num">5</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+<!-- /pv-demo -->
 </body>
 </html>

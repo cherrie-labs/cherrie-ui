@@ -285,5 +285,60 @@
     });
   })();
 </script>
+
+<!-- 밀도 세 단계: 상자에 data-density 를 달면 그 안의 부품만 바뀐다. 시연용이라 부품 의존(build_dist --pick)에 넣지 않는다 -->
+<!-- pv-demo -->
+<div class="pv-density" style="display:grid;gap:var(--space-32);padding:var(--space-32) 0 var(--space-24);min-width:0">
+  <p style="margin:0;font:500 12px/16px var(--font-sans);color:var(--text-3)">밀도 세 단계 · 한 줄 행은 글자·행 안 단추·배지·아바타가 든 행 모두 row-h(33 · 45 · 55px)이고, 보조 줄이 있는 행은 pad-row-block 여백으로 49 · 61 · 71px다. 첫 칸·끝 칸 여백은 pad-box-inline 이다</p>
+  <section data-density="compact" aria-label="표 compact" style="display:grid;gap:var(--space-8);min-width:0;background:var(--bg)">
+    <p style="margin:0;font:500 12px/16px var(--font-sans);color:var(--text-3)">compact · 촘촘 — 주문 목록·관리 화면</p>
+    <div class="ui-table-wrap">
+      <table class="ui-table">
+        <caption class="ui-sr-only">팀원 (compact)</caption>
+        <thead><tr><th scope="col">이름</th><th scope="col">역할</th><th scope="col">상태</th><th scope="col" class="ui-table__num">프로젝트</th></tr></thead>
+        <tbody>
+        <tr data-pv-row="text"><td class="ui-table__primary">김하늘</td><td>편집자</td><td>10-17 09:12</td><td class="ui-table__num">12</td></tr>
+        <tr data-pv-row="button"><td class="ui-table__primary">박서준</td><td>편집자</td><td><button type="button" class="ui-btn ui-btn--secondary">초대 다시 보내기</button></td><td class="ui-table__num">3</td></tr>
+        <tr data-pv-row="badge"><td class="ui-table__primary">이도윤</td><td>관리자</td><td><span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>초대 대기</span></td><td class="ui-table__num">7</td></tr>
+        <tr data-pv-row="sub"><td><span class="ui-table__primary">정민호</span><span class="ui-table__sub">minho.jung@example.com</span></td><td>보기 전용</td><td>10-15 11:02</td><td class="ui-table__num">0</td></tr>
+        <tr data-pv-row="avatar"><td class="ui-table__primary">최유진</td><td><span class="ui-avatar ui-avatar--sm" aria-hidden="true">최</span></td><td>10-16 18:40</td><td class="ui-table__num">5</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section data-density="regular" aria-label="표 regular" style="display:grid;gap:var(--space-8);min-width:0;background:var(--bg)">
+    <p style="margin:0;font:500 12px/16px var(--font-sans);color:var(--text-3)">regular · 보통 — 속성이 없을 때와 같다</p>
+    <div class="ui-table-wrap">
+      <table class="ui-table">
+        <caption class="ui-sr-only">팀원 (regular)</caption>
+        <thead><tr><th scope="col">이름</th><th scope="col">역할</th><th scope="col">상태</th><th scope="col" class="ui-table__num">프로젝트</th></tr></thead>
+        <tbody>
+        <tr data-pv-row="text"><td class="ui-table__primary">김하늘</td><td>편집자</td><td>10-17 09:12</td><td class="ui-table__num">12</td></tr>
+        <tr data-pv-row="button"><td class="ui-table__primary">박서준</td><td>편집자</td><td><button type="button" class="ui-btn ui-btn--secondary">초대 다시 보내기</button></td><td class="ui-table__num">3</td></tr>
+        <tr data-pv-row="badge"><td class="ui-table__primary">이도윤</td><td>관리자</td><td><span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>초대 대기</span></td><td class="ui-table__num">7</td></tr>
+        <tr data-pv-row="sub"><td><span class="ui-table__primary">정민호</span><span class="ui-table__sub">minho.jung@example.com</span></td><td>보기 전용</td><td>10-15 11:02</td><td class="ui-table__num">0</td></tr>
+        <tr data-pv-row="avatar"><td class="ui-table__primary">최유진</td><td><span class="ui-avatar ui-avatar--sm" aria-hidden="true">최</span></td><td>10-16 18:40</td><td class="ui-table__num">5</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section data-density="spacious" aria-label="표 spacious" style="display:grid;gap:var(--space-8);min-width:0;background:var(--bg)">
+    <p style="margin:0;font:500 12px/16px var(--font-sans);color:var(--text-3)">spacious · 여유 — 블로그·랜딩</p>
+    <div class="ui-table-wrap">
+      <table class="ui-table">
+        <caption class="ui-sr-only">팀원 (spacious)</caption>
+        <thead><tr><th scope="col">이름</th><th scope="col">역할</th><th scope="col">상태</th><th scope="col" class="ui-table__num">프로젝트</th></tr></thead>
+        <tbody>
+        <tr data-pv-row="text"><td class="ui-table__primary">김하늘</td><td>편집자</td><td>10-17 09:12</td><td class="ui-table__num">12</td></tr>
+        <tr data-pv-row="button"><td class="ui-table__primary">박서준</td><td>편집자</td><td><button type="button" class="ui-btn ui-btn--secondary">초대 다시 보내기</button></td><td class="ui-table__num">3</td></tr>
+        <tr data-pv-row="badge"><td class="ui-table__primary">이도윤</td><td>관리자</td><td><span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>초대 대기</span></td><td class="ui-table__num">7</td></tr>
+        <tr data-pv-row="sub"><td><span class="ui-table__primary">정민호</span><span class="ui-table__sub">minho.jung@example.com</span></td><td>보기 전용</td><td>10-15 11:02</td><td class="ui-table__num">0</td></tr>
+        <tr data-pv-row="avatar"><td class="ui-table__primary">최유진</td><td><span class="ui-avatar ui-avatar--sm" aria-hidden="true">최</span></td><td>10-16 18:40</td><td class="ui-table__num">5</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+<!-- /pv-demo -->
 </body>
 </html>
