@@ -124,6 +124,4 @@
 /* 상단 막대의 조작 요소는 모두 control-sm(32px)로 맞춘다 — 검색 칸(ui-input--sm)과 단추 높이가 갈리지 않게 */
 .ui-app-shell__top .ui-btn { --_h: var(--control-sm); }
 
-/* 회색 사이드와 떠 있는 면 위에서는 border-subtle(흰 바탕 기준의 옅은 선)이 바탕과 거의 같아져 사라진다.
-   그 안에서는 안쪽 선도 border 를 쓴다. 부품 파일마다 두지 않고 여기 한 곳에서 덮는다 */
-:is(.ui-app-shell__side, .ui-popover, .ui-menu, .ui-dialog, .ui-drawer, .ui-bottom-sheet__panel, .ui-mobile-menu__panel) { --border-subtle: var(--border); }
+/* 회색 사이드 위 border-subtle 덮기는 00-base.css 에 있다 — 떠 있는 면과 한 규칙으로 묶었다 */

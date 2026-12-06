@@ -96,4 +96,4 @@
 ## 선 두 단계
 
 - 묶음 안의 선(표 행 사이, 목록 구분선, 요약 칸 사이, 카드 발 위 선)은 `border-subtle`, 바깥 틀과 열 머리 아래는 `border`다.
-- `border-subtle`은 흰 바탕 기준의 옅은 선이라 회색 사이드와 떠 있는 면 위에서는 거의 사라진다. 그래서 `__side`·`ui-popover`·`ui-menu`·`ui-dialog`·`ui-drawer`·`ui-bottom-sheet__panel`·`ui-mobile-menu__panel` 안에서는 `--border-subtle`을 `--border`로 덮는다. 이 규칙은 `app-shell.css` 한 곳에 있다.
+- `border-subtle`은 흰 바탕 기준의 옅은 선이라 회색 사이드와 떠 있는 면 위에서는 거의 사라진다. 그래서 `__side`·`ui-popover`·`ui-menu`·`ui-dialog`·`ui-drawer`·`ui-bottom-sheet__panel`·`ui-mobile-menu__panel` 안에서는 `--border-subtle`을 `--border`로 덮는다. 이 규칙은 언제나 들어가는 `00-base.css` 한 곳에 있다. 그래서 `--pick`으로 AppShell 없이 만든 묶음에서도 대화상자·시트 안 선이 `border`다.

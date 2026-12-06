@@ -114,6 +114,10 @@ html:has(dialog:modal:is(.ui-overlay, .ui-bottom-sheet, .ui-command-palette, .ui
   :is(.ui-popover, .ui-menu, .ui-listbox, .ui-hover-card, .ui-overflow__panel):popover-open { opacity: 0; scale: var(--scale-medium); }
 }
 
+/* 회색 사이드와 떠 있는 면 위에서는 border-subtle(흰 바탕 기준의 옅은 선)이 바탕과 거의 같아져 사라진다.
+   그 안에서는 안쪽 선도 border 를 쓴다. 언제나 들어가는 이 파일 한 곳에서 덮는다 — --pick 으로 AppShell 없이 만든 묶음에도 빠지지 않게 */
+:is(.ui-app-shell__side, .ui-popover, .ui-menu, .ui-dialog, .ui-drawer, .ui-bottom-sheet__panel, .ui-mobile-menu__panel) { --border-subtle: var(--border); }
+
 /* ── accordion.css ── */
 /* Accordion — <details class="ui-accordion__item"> 묶음. 열고 닫기·키보드·하나만 열기(같은 name)는 브라우저가 한다 */
 .ui-accordion { border-top: 1px solid var(--border); }
@@ -363,9 +367,7 @@ html:has(dialog:modal:is(.ui-overlay, .ui-bottom-sheet, .ui-command-palette, .ui
 /* 상단 막대의 조작 요소는 모두 control-sm(32px)로 맞춘다 — 검색 칸(ui-input--sm)과 단추 높이가 갈리지 않게 */
 .ui-app-shell__top .ui-btn { --_h: var(--control-sm); }
 
-/* 회색 사이드와 떠 있는 면 위에서는 border-subtle(흰 바탕 기준의 옅은 선)이 바탕과 거의 같아져 사라진다.
-   그 안에서는 안쪽 선도 border 를 쓴다. 부품 파일마다 두지 않고 여기 한 곳에서 덮는다 */
-:is(.ui-app-shell__side, .ui-popover, .ui-menu, .ui-dialog, .ui-drawer, .ui-bottom-sheet__panel, .ui-mobile-menu__panel) { --border-subtle: var(--border); }
+/* 회색 사이드 위 border-subtle 덮기는 00-base.css 에 있다 — 떠 있는 면과 한 규칙으로 묶었다 */
 
 /* ── aspect-ratio.css ── */
 /* AspectRatio */
@@ -3118,9 +3120,9 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
 /* 좁은 폭(600px 미만): 쪽 안 거르기(세로 쌓기 바로 안)가 넘치면 화면 끝까지 밀린다.
    쪽 여백(--page-gutter)만큼 밖으로 나가고 같은 값을 안쪽 여백으로 둬, 첫 칸이 쪽 제목과 같은 선에서 시작한다.
    끝 여백은 흐림(24px)만큼 둔다 — 마지막 칸이 흐림 밖으로 나올 수 있고, 끝까지 밀어도 다시 넘쳐 줄이 흔들리지 않는다.
-   카드·대화상자·서랍·시트 안은 밀리지 않는다 */
+   카드·대화상자·서랍·시트·팝오버·앱 틀 상세 안, 그리고 자신이나 조상에 data-bleed="off" 를 단 줄은 밀리지 않는다 */
 @media (max-width: 599.98px) {
-  .ui-stack > .ui-segmented:not(.ui-segmented--block, :is(.ui-card, .ui-dialog, .ui-drawer, .ui-bottom-sheet, .ui-popover) *):is([data-overflow-start], [data-overflow-end]) {
+  .ui-stack > .ui-segmented:not(.ui-segmented--block, :is(.ui-card, .ui-dialog, .ui-drawer, .ui-bottom-sheet, .ui-popover, .ui-app-shell__detail, [data-bleed="off"]) *, [data-bleed="off"]):is([data-overflow-start], [data-overflow-end]) {
     align-self: stretch; width: auto; max-width: none;
     margin-inline: calc(-1 * var(--page-gutter));
     padding-inline: var(--page-gutter) var(--space-24);
