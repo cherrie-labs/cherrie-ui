@@ -29,18 +29,27 @@
 .ui-app-shell__side .ui-sidebar__brand { min-height: var(--_top); margin-inline: calc(-1 * var(--space-12)); padding: 0 var(--space-20); border-bottom: 1px solid var(--border); }
 .ui-app-shell__top {
   grid-area: top; display: flex; align-items: center; gap: var(--space-12); min-width: 0; padding: 0 max(var(--_gutter), calc((100% - var(--_content)) / 2));
-  background: var(--surface); border-bottom: 1px solid var(--border);
+  /* 바탕은 본문과 같은 bg 다. 어두운 테마에서도 막대가 따로 밝은 띠가 되지 않고, 구역은 아래 선으로만 나뉜다 */
+  background: var(--bg); border-bottom: 1px solid var(--border);
 }
-.ui-app-shell__title { margin: 0; font: var(--type-heading-3); letter-spacing: -0.01em; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* 머리 막대 제목(화면·가게 이름)은 본문 글자색 600 이다. 옆의 보조 링크(ghost 글자 단추)는 text-2 로 한 단계 낮춘다 */
+.ui-app-shell__title { margin: 0; font: var(--type-heading-3); font-weight: 600; letter-spacing: -0.01em; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ui-app-shell__spacer { flex: 1; min-width: 0; }
 .ui-app-shell .ui-app-shell__search { flex: 0 1 280px; min-width: 0; }
 .ui-app-shell .ui-app-shell__search-icon { display: none; }
 .ui-app-shell__actions { display: flex; align-items: center; gap: var(--space-4); flex: none; }
+.ui-app-shell__actions > a.ui-btn--ghost:not(.ui-btn--icon) { color: var(--text-2); }
+@media (hover: hover) { .ui-app-shell__actions > a.ui-btn--ghost:not(.ui-btn--icon):hover { color: var(--text); } }
 /* 햄버거 단추는 위 내비게이션의 메뉴 단추(ui-top-nav__toggle)와 같은 40px(control-md)다 */
-.ui-app-shell .ui-app-shell__menu { display: none; flex: none; margin-left: calc(-1 * var(--space-8)); }
+/* 아이콘(16px)이 쪽 여백선에 닿도록 누를 영역만큼 왼쪽으로 낸다: (아이콘 폭 − 단추 폭) ÷ 2 */
+.ui-app-shell .ui-app-shell__menu { display: none; flex: none; margin-left: calc((var(--icon-sm) - var(--control-md)) / 2); }
 .ui-app-shell__top .ui-btn.ui-app-shell__menu { --_h: var(--control-md); width: var(--control-md); height: var(--control-md); }
-/* 좌우 여백은 「최소 거터」와 「최대 폭을 넘는 만큼의 절반」 중 큰 값 — 상단 막대도 같은 식이라 제목과 본문이 한 세로선에서 시작한다 */
-.ui-app-shell__main { grid-area: main; min-width: 0; min-height: 0; overflow: auto; padding: var(--space-32) max(var(--_gutter), calc((100% - var(--_content)) / 2)) var(--space-48); background: var(--bg); outline: 0; }
+/* 좌우 여백은 「최소 거터」와 「최대 폭을 넘는 만큼의 절반」 중 큰 값 — 상단 막대도 같은 식이라 제목과 본문이 한 세로선에서 시작한다.
+   최소 거터를 --page-gutter 로 내려 준다. 안의 부품(끝까지 붙는 표·목록·ActionBar)이 이 값만큼 음수 여백을 써서 본문 가장자리에 닿는다 */
+.ui-app-shell__main {
+  --page-gutter: var(--_gutter);
+  grid-area: main; min-width: 0; min-height: 0; overflow: auto; padding: var(--space-32) max(var(--page-gutter), calc((100% - var(--_content)) / 2)) var(--space-48); background: var(--bg); outline: 0;
+}
 .ui-app-shell__detail {
   grid-area: detail; min-height: 0; overflow-y: auto; background: var(--surface); border-left: 1px solid var(--border);
 }
@@ -103,7 +112,8 @@
   .ui-app-shell__side { display: none; }
   .ui-app-shell .ui-app-shell__menu { display: inline-flex; }
   .ui-app-shell__top { padding: 0 var(--space-16); }
-  .ui-app-shell__main { padding: var(--space-16) var(--space-16) var(--space-32); }
+  /* 위 여백 24: 머리 막대 선과 화면 제목 사이를 휴대폰에서도 한 호흡 띄운다(넓은 화면 32) */
+  .ui-app-shell__main { --page-gutter: var(--space-16); padding: var(--space-24) var(--page-gutter) var(--space-32); }
   .ui-app-shell .ui-app-shell__search { display: none; }
   .ui-app-shell .ui-app-shell__search-icon { display: inline-flex; }
 }
@@ -113,3 +123,7 @@
 
 /* 상단 막대의 조작 요소는 모두 control-sm(32px)로 맞춘다 — 검색 칸(ui-input--sm)과 단추 높이가 갈리지 않게 */
 .ui-app-shell__top .ui-btn { --_h: var(--control-sm); }
+
+/* 회색 사이드와 떠 있는 면 위에서는 border-subtle(흰 바탕 기준의 옅은 선)이 바탕과 거의 같아져 사라진다.
+   그 안에서는 안쪽 선도 border 를 쓴다. 부품 파일마다 두지 않고 여기 한 곳에서 덮는다 */
+:is(.ui-app-shell__side, .ui-popover, .ui-menu, .ui-dialog, .ui-drawer, .ui-bottom-sheet__panel, .ui-mobile-menu__panel) { --border-subtle: var(--border); }

@@ -6,11 +6,14 @@
 }
 .ui-alert > svg { width: var(--icon-md); height: var(--icon-md); color: var(--_mark); margin-top: 2px; }
 .ui-alert__body { display: grid; gap: var(--space-4); min-width: 0; }
-.ui-alert__title { font: var(--type-title); color: var(--_ink); }
+/* 제목은 절 제목과 같은 section-title 이다(15/24 600, 599px 이하 17/24) */
+.ui-alert__title { font: var(--type-section-title); color: var(--_ink); }
 .ui-alert__text { font: var(--type-body); color: var(--text); }
 /* 본문 안 목록(오류 요약 등): 점이 제목 글자 시작선에 오고 글은 그 뒤에 온다 */
 .ui-alert__body :is(ul, ol) { margin: 0; padding-inline-start: 1.1em; }
 .ui-alert__actions { display: flex; flex-wrap: wrap; gap: var(--space-8); margin-top: var(--space-4); }
+/* 첫 단추가 글자 단추(ghost)면 안쪽 여백만큼 왼쪽으로 내어, 단추 글자가 본문 시작선에 선다 */
+.ui-alert__actions > .ui-btn--ghost:first-child { margin-inline-start: calc(-1 * var(--_px)); }
 .ui-alert--success { --_soft: var(--success-soft); --_ink: var(--success-text); --_mark: var(--success); }
 .ui-alert--warning { --_soft: var(--warning-soft); --_ink: var(--warning-text); --_mark: var(--warning); }
 .ui-alert--danger  { --_soft: var(--danger-soft);  --_ink: var(--danger-text);  --_mark: var(--danger); }
@@ -18,3 +21,19 @@
    상태 수식어와 함께 쓴다. 왼쪽 색 막대는 쓰지 않는다 */
 .ui-alert.ui-alert--outline { background: var(--surface); border: 1px solid var(--border); }
 .ui-alert--outline .ui-alert__title { color: var(--text); }
+/* 휴대폰 폭(599.98px 미만)의 테두리 변형: 화면 여백 16 · 상자 여백 16 · 아이콘 칸 32 가 겹쳐 본문이 65px 에서 시작하던 것을 푼다.
+   - 아이콘은 제목 옆에 두고, 본문 글·목록·단추는 아이콘 칸 아래까지 넓혀 상자 안쪽 여백(16)에서 시작한다.
+   - 카드·대화상자·서랍·시트 밖이면 테두리와 모서리를 빼고 옅은 상태색 띠로 화면 끝까지 붙는다. 안쪽 여백은 쪽 여백(--page-gutter)과 같다.
+     그래서 본문 글자가 쪽 제목과 같은 선에서 시작하고, 띠 색이 알림이라는 뜻을 남긴다 */
+@media (max-width: 599.98px) {
+  .ui-alert--outline { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: var(--space-8); }
+  .ui-alert--outline > .ui-alert__body { display: contents; }
+  .ui-alert--outline > svg { grid-column: 1; grid-row: 1; }
+  .ui-alert--outline .ui-alert__title { grid-column: 2; grid-row: 1; }
+  .ui-alert--outline > .ui-alert__body > :not(.ui-alert__title) { grid-column: 1 / -1; }
+  .ui-alert--outline > :not(svg, .ui-alert__body) { grid-column: 3; grid-row: 1; }
+  .ui-alert.ui-alert--outline:not(:is(.ui-card, .ui-dialog, .ui-drawer, .ui-bottom-sheet, .ui-popover, .ui-app-shell__detail, [data-bleed="off"]) *) {
+    margin-inline: calc(-1 * var(--page-gutter)); padding-inline: var(--page-gutter);
+    border: 0; border-radius: 0; background: var(--_soft);
+  }
+}

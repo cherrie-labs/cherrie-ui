@@ -25,9 +25,12 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
 .ui-list__row:has(> .ui-list__body > .ui-list__description) > .ui-list__leading:not(:has(.ui-avatar)) { align-self: flex-start; }
 .ui-list__actions { display: flex; flex: none; gap: var(--space-4); }
 .ui-list__heading { margin: 0; padding: var(--space-16) var(--space-16) var(--space-8); color: var(--text-3); font: var(--type-overline); }
-.ui-list--divided > li + li, .ui-list--divided > .ui-list__row + .ui-list__row { border-top: 1px solid var(--border); }
+/* 행 사이 구분선은 묶음 안의 선이라 옅은 border-subtle 이다. 카드 목록의 바깥 테두리(border)보다 한 단계 옅다 */
+.ui-list--divided > li + li, .ui-list--divided > .ui-list__row + .ui-list__row { border-top: 1px solid var(--border-subtle); }
 .ui-list--divided .ui-list__row { border-radius: 0; }
 .ui-list--card { padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+/* 구분선 카드 목록은 안쪽 여백 없이 행이 상자 끝까지 닿는다. 선이 상자 가장자리에서 끊기지 않고, 모서리는 상자가 자른다 */
+.ui-list--card.ui-list--divided { padding: 0; overflow: hidden; }
 .ui-list__body .ui-skeleton { width: 100%; }
 @media (max-width: 480px) { .ui-list__row { gap: var(--space-8); padding-inline: var(--space-12); } }
 /* 좁은 행: 앞 표시 | 본문 두 칸 격자로 바꾸고, 메타·동작은 본문 아래 줄에 본문 시작선을 맞춰 놓는다.
@@ -47,4 +50,17 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
   .ui-list__row:has(> .ui-list__meta) > .ui-list__leading { grid-column: 1; grid-row: 1; align-self: start; }
   .ui-list__row:has(> .ui-list__meta) > :not(.ui-list__leading) { grid-column: -2 / -1; }
   .ui-list__row > .ui-list__meta, .ui-list__row:has(> .ui-list__body > .ui-list__description) > .ui-list__meta { justify-self: start; align-self: auto; margin-top: 0; }
+}
+
+/* 휴대폰 끝까지 쓰기: 화면 폭 600px 미만에서 카드 목록은 바깥 상자를 버리고 쪽 여백(--page-gutter)만큼 밖으로 나가 화면 끝까지 붙는다.
+   좌우 테두리·모서리·안쪽 여백을 없애고 위·아래 선만 border-subtle 로 남긴다. 바탕은 페이지 바탕(bg)이다.
+   행의 좌우 여백이 쪽 여백과 같아져 행 글자가 쪽 제목과 같은 선에서 시작한다.
+   카드·대화상자·서랍·시트·팝오버·앱 틀 상세 안, 그리고 data-bleed="off" 안에서는 상자 그대로다 */
+@media (max-width: 599.98px) {
+  .ui-list--card:not(:is(.ui-card, .ui-dialog, .ui-drawer, .ui-bottom-sheet, .ui-popover, .ui-app-shell__detail, [data-bleed="off"]) *, [data-bleed="off"]) {
+    margin-inline: calc(-1 * var(--page-gutter)); padding-inline: 0; border-inline: 0; border-radius: 0; border-block-color: var(--border-subtle); background: var(--bg);
+  }
+  .ui-list--card:not(:is(.ui-card, .ui-dialog, .ui-drawer, .ui-bottom-sheet, .ui-popover, .ui-app-shell__detail, [data-bleed="off"]) *, [data-bleed="off"]) .ui-list__row {
+    padding-inline: var(--page-gutter); border-radius: 0;
+  }
 }

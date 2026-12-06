@@ -1,6 +1,9 @@
 /* Table */
+/* 선은 두 단계다. 바깥 틀·열 머리 아래는 border, 행 사이(행 머리 칸·td·쌓인 행)는 한 단계 옅은 border-subtle.
+   칸 바탕은 --_cell-bg(기본 surface)다. 휴대폰에서 화면 끝까지 붙을 때는 페이지 바탕(bg)으로 바뀐다 */
 .ui-table-wrap {
-  overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface);
+  --_cell-bg: var(--surface); --_row-px: var(--space-16);
+  overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--_cell-bg);
   /* 표와 넘침 그림자를 한 칸에 겹친다. 칸 폭은 「감싸개 폭과 표의 최소 폭 중 큰 값」이라 블록 안의 표와 같게 잡힌다 */
   display: grid; grid-template-columns: minmax(min-content, 1fr);
 }
@@ -30,12 +33,12 @@
 }
 /* 행 머리(tbody th·scope="row"): 그 행의 이름이다. 열 머리 모양을 따르지 않고 칸처럼 읽히며 본문 글자색을 쓴다 */
 .ui-table tbody th, .ui-table tfoot th, .ui-table th[scope="row"], .ui-table th[scope="colgroup"] {
-  padding: var(--_py, var(--space-12)) var(--space-16); background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: var(--_py, var(--space-12)) var(--space-16); background: var(--_cell-bg, var(--surface)); border-bottom: 1px solid var(--border-subtle);
   font: 500 var(--type-body-sm-size)/var(--type-body-sm-line) var(--font-sans); color: var(--text); vertical-align: middle;
 }
 .ui-table > :last-child > tr:last-child th { border-bottom: 0; } /* 표 전체의 마지막 행만. 묶음(tbody)이 여럿이면 묶음 사이 선은 남긴다 */
 /* 좁아져도 한글을 글자 단위로 꺾지 않고 낱말 단위로 꺾는다. 그래도 모자라면 표가 가로로 밀린다 */
-.ui-table td { padding: var(--_py, var(--space-12)) var(--space-16); border-bottom: 1px solid var(--border); background: var(--surface); vertical-align: middle; word-break: keep-all; overflow-wrap: break-word; }
+.ui-table td { padding: var(--_py, var(--space-12)) var(--space-16); border-bottom: 1px solid var(--border-subtle); background: var(--_cell-bg, var(--surface)); vertical-align: middle; word-break: keep-all; overflow-wrap: break-word; }
 .ui-table > :last-child > tr:last-child td { border-bottom: 0; }
 
 /* 행 높이: 촘촘 · 기본 · 넉넉 */
@@ -116,6 +119,11 @@
   .ui-table tr[aria-current="true"] { outline: 2px solid SelectedItem; outline-offset: -2px; }
 }
 
+/* 열 묶음 머리(th[scope="colgroup"]): 아래 행들을 묶는 이름 칸이다. 13px 600 글자에 옅은 바탕을 깔아 항목 행과 갈린다.
+   여러 칸을 덮는(colspan) 칸에는 첫 열 고정의 세로선을 긋지 않는다. 선은 첫 열에만 남는다 */
+.ui-table th[scope="colgroup"] { background: var(--bg-subtle); font: 600 13px/20px var(--font-sans); padding-block: var(--space-8); }
+.ui-table th[colspan].ui-table__sticky, .ui-table td[colspan].ui-table__sticky { box-shadow: none; }
+
 /* 묶음 머리 행: 아래 행들을 묶는 이름 줄. 바탕 한 단계, 이름은 굵게, 오른쪽은 묶음 합계 */
 .ui-table tr.ui-table__group td { background: var(--surface-sunken); color: var(--text-2); padding-top: var(--space-8); padding-bottom: var(--space-8); }
 .ui-table__group-name { display: block; font: 600 var(--type-label-size)/var(--type-label-line) var(--font-sans); color: var(--text); }
@@ -128,6 +136,13 @@
 }
 .ui-table__sort:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: var(--radius-xs); }
 .ui-table th[aria-sort="ascending"], .ui-table th[aria-sort="descending"] { color: var(--text); }
+/* 화살표는 정렬된 열(aria-sort)에만 늘 보인다. 나머지 열은 머리에 올렸을 때·키보드 초점이 왔을 때만 보인다 */
+.ui-table__sort svg { transition: opacity var(--duration-quick) var(--ease-smooth-out); }
+.ui-table th:not([aria-sort="ascending"], [aria-sort="descending"]) .ui-table__sort svg { opacity: 0; }
+.ui-table th .ui-table__sort:focus-visible svg { opacity: 1; }
+@media (hover: hover) {
+  .ui-table th:hover .ui-table__sort svg { opacity: 1; }
+}
 .ui-table__sort-up, .ui-table__sort-down { opacity: 0.45; }
 .ui-table th[aria-sort="ascending"] .ui-table__sort-up, .ui-table th[aria-sort="descending"] .ui-table__sort-down { opacity: 1; }
 .ui-table th[aria-sort="ascending"] .ui-table__sort-down, .ui-table th[aria-sort="descending"] .ui-table__sort-up { opacity: 0; }
@@ -140,7 +155,7 @@
 .ui-table tr.ui-table__loading td.ui-table__num .ui-skeleton { margin-left: auto; width: 40%; }
 
 /* 빈 행 */
-.ui-table tr.ui-table__empty td { padding: 0; text-align: center; background: var(--surface); }
+.ui-table tr.ui-table__empty td { padding: 0; text-align: center; background: var(--_cell-bg, var(--surface)); }
 .ui-table__empty .ui-empty { width: max-content; max-width: 100%; margin-inline: auto; padding: var(--space-32) var(--space-16); }
 .ui-table__empty .ui-empty__actions { grid-column: 2; justify-content: flex-start; margin-top: var(--space-4); }
 
@@ -158,10 +173,13 @@
   .ui-table--stack > thead { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   /* 행이 줄 바꿈 flex 가 되고, 칸은 flex 항목이 된다(표 칸 모양이 풀린다) */
   .ui-table--stack > tbody > tr {
-    display: flex; flex-wrap: wrap; align-items: flex-start; min-height: 44px; padding: var(--space-12) var(--space-16);
-    border-bottom: 1px solid var(--border); background: var(--surface); box-sizing: border-box;
+    display: flex; flex-wrap: wrap; align-items: flex-start; min-height: 44px; padding: var(--space-12) var(--_row-px, var(--space-16));
+    background-color: var(--_cell-bg, var(--surface)); box-sizing: border-box;
+    /* 행 사이 선(border-subtle)은 글자 시작선(--_row-px)에서 오른쪽 끝까지 긋는다. 행 바탕(고름·눌림)이 바뀌어도 선은 남는다 */
+    background-image: linear-gradient(var(--border-subtle), var(--border-subtle));
+    background-repeat: no-repeat; background-size: calc(100% - var(--_row-px, var(--space-16))) 1px; background-position: right bottom;
   }
-  .ui-table--stack > tbody:last-child > tr:last-child { border-bottom: 0; }
+  .ui-table--stack > tbody:last-child > tr:last-child { background-image: none; }
   /* 칸은 여백·선·바탕·고정 없이 행 안에 흐른다. 바탕(눌림·고름·묶음)은 행이 칠한다 */
   .ui-table.ui-table--stack > tbody > tr > :is(td, th) { padding: 0; border: 0; background: transparent; box-shadow: none; position: static; width: auto; min-width: 0; max-width: none; }
   /* 1행 끝 뒤에 줄을 끊는 빈 항목. 메타가 없으면 높이가 0 이라 자리를 차지하지 않는다 */
@@ -180,18 +198,33 @@
   .ui-table--stack .ui-table__truncate { max-width: 100%; }
   /* 한 칸이 줄을 다 쓰는 행: 상세 · 묶음 머리 · 빈 행 */
   .ui-table--stack > tbody > tr:is(.ui-table__detail, .ui-table__group, .ui-table__empty) > td { flex: 1 1 100%; }
-  .ui-table--stack > tbody > tr.ui-table__detail { padding: var(--space-16); background: var(--surface-sunken); color: var(--text-2); }
+  .ui-table--stack > tbody > tr.ui-table__detail { padding: var(--space-16) var(--_row-px, var(--space-16)); background-color: var(--surface-sunken); color: var(--text-2); }
   .ui-table--stack > tbody > tr.ui-table__detail:has(> td > .ui-table) { padding: 0; }
   .ui-table--stack > tbody > tr.ui-table__detail > td { overflow-x: auto; }
-  .ui-table--stack > tbody > tr.ui-table__group { min-height: 0; padding-block: var(--space-8); background: var(--surface-sunken); }
+  .ui-table--stack > tbody > tr.ui-table__group { min-height: 0; padding-block: var(--space-8); background-color: var(--surface-sunken); }
   .ui-table--stack > tbody > tr.ui-table__empty { padding: 0; }
   .ui-table--stack > tbody > tr.ui-table__loading > :not([data-narrow="title"]) .ui-skeleton { width: 64px; }
   /* 눌리는 행 · 고른 행 */
-  .ui-table--stack > tbody > tr[aria-selected="true"] { background: var(--accent-soft); }
-  .ui-table--stack > tbody > tr[aria-current="true"] { background: var(--accent-soft); box-shadow: inset 2px 0 0 var(--accent); }
-  .ui-table--stack > tbody > tr.ui-table__row--interactive:active { background: var(--surface-pressed); }
+  .ui-table--stack > tbody > tr[aria-selected="true"] { background-color: var(--accent-soft); }
+  .ui-table--stack > tbody > tr[aria-current="true"] { background-color: var(--accent-soft); box-shadow: inset 2px 0 0 var(--accent); }
+  .ui-table--stack > tbody > tr.ui-table__row--interactive:active { background-color: var(--surface-pressed); }
   @media (hover: hover) {
-    .ui-table--stack > tbody > tr.ui-table__row--interactive:hover { background: var(--surface-hover); }
-    .ui-table--stack > tbody > tr.ui-table__row--interactive:active { background: var(--surface-pressed); }
+    .ui-table--stack > tbody > tr.ui-table__row--interactive:hover { background-color: var(--surface-hover); }
+    .ui-table--stack > tbody > tr.ui-table__row--interactive:active { background-color: var(--surface-pressed); }
   }
+}
+
+/* 휴대폰 끝까지 쓰기: 화면 폭 600px 미만에서 감싸개는 바깥 상자를 버리고 쪽 여백(--page-gutter)만큼 밖으로 나가 화면 끝까지 붙는다.
+   좌우 테두리·모서리를 없애고 위·아래 선만 border-subtle 로 남긴다. 칸·쌓인 행의 바탕은 페이지 바탕(bg)이라 어두운 테마에서도 띠가 생기지 않는다.
+   첫 칸·끝 칸(쌓인 행은 행 좌우)의 안쪽 여백이 쪽 여백과 같아져 행 글자가 쪽 제목과 같은 선에서 시작한다.
+   카드·대화상자·서랍·시트·팝오버·앱 틀 상세 안, 그리고 data-bleed="off" 안에서는 상자 그대로다 */
+@media (max-width: 599.98px) {
+  .ui-table-wrap:not(:is(.ui-card, .ui-dialog, .ui-drawer, .ui-bottom-sheet, .ui-popover, .ui-app-shell__detail, [data-bleed="off"]) *, [data-bleed="off"]) {
+    --_cell-bg: var(--bg); --_row-px: var(--page-gutter);
+    margin-inline: calc(-1 * var(--page-gutter)); border-inline: 0; border-radius: 0; border-block-color: var(--border-subtle);
+  }
+  .ui-table-wrap:not(:is(.ui-card, .ui-dialog, .ui-drawer, .ui-bottom-sheet, .ui-popover, .ui-app-shell__detail, [data-bleed="off"]) *, [data-bleed="off"], .ui-table-wrap--stack)
+    > .ui-table > * > tr > :is(th, td):first-child:not(.ui-table__select) { padding-left: var(--page-gutter); }
+  .ui-table-wrap:not(:is(.ui-card, .ui-dialog, .ui-drawer, .ui-bottom-sheet, .ui-popover, .ui-app-shell__detail, [data-bleed="off"]) *, [data-bleed="off"], .ui-table-wrap--stack)
+    > .ui-table > * > tr > :is(th, td):last-child:not(.ui-table__select) { padding-right: var(--page-gutter); }
 }

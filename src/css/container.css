@@ -1,8 +1,8 @@
 /* Container */
-.ui-container { width: 100%; max-width: var(--content-max); margin-inline: auto; padding-inline: var(--space-16); min-width: 0; }
-.ui-container--prose { max-width: calc(var(--prose-max) + 2 * var(--space-16)); }
+/* 좌우 여백을 --page-gutter 로 내려 준다(767px 이하 16, 768px 이상 24). 안의 부품이 이 값만큼 음수 여백을 써서 화면 끝까지 붙는다 */
+.ui-container { --page-gutter: var(--space-16); width: 100%; max-width: var(--content-max); margin-inline: auto; padding-inline: var(--page-gutter); min-width: 0; }
+.ui-container--prose { max-width: calc(var(--prose-max) + 2 * var(--page-gutter)); }
 .ui-container--fluid { max-width: none; }
 @media (min-width: 768px) {
-  .ui-container { padding-inline: var(--space-24); }
-  .ui-container--prose { max-width: calc(var(--prose-max) + 2 * var(--space-24)); }
+  .ui-container { --page-gutter: var(--space-24); }
 }
