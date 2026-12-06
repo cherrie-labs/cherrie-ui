@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko" data-ui-now="2026-12-04T14:00:00+09:00">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 할 일 — 한마당</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../tokens.css">
+<link rel="stylesheet" href="../../../components/bundle.css">
+<link rel="stylesheet" href="../shared/tab-bar.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body class="ui-root">
+<div class="ui-app-shell ui-app-shell--rail" data-ui="app-shell" data-page="index" data-title="내 할 일">
+  <a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
+  <div class="ui-app-shell__grid">
+    <div class="ui-app-shell__side" data-shell="side"></div>
+    <header class="ui-app-shell__top" data-shell="top"></header>
+    <main class="ui-app-shell__main" id="main" tabindex="-1">
+      <div id="view">
+        <div class="ui-stack ui-stack--24" aria-hidden="true">
+          <span class="ui-skeleton ui-skeleton--title"></span>
+          <div class="ui-grid ui-grid--4"><span class="ui-skeleton ui-skeleton--block"></span><span class="ui-skeleton ui-skeleton--block"></span><span class="ui-skeleton ui-skeleton--block"></span><span class="ui-skeleton ui-skeleton--block"></span></div>
+          <span class="ui-skeleton ui-skeleton--block"></span>
+        </div>
+        <span class="ui-sr-only">불러오는 중</span>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="assets/data/catalog.js"></script>
+<script src="../shared/tab-bar.js"></script>
+<script src="assets/shell.js"></script>
+<script src="../../../components/bundle.js"></script>
+<script src="../shared/lib/faker-ko-10.6.0.min.js"></script>
+<script src="../shared/images.js"></script>
+<script src="assets/data/generate.js"></script>
+<script src="assets/app.js"></script>
+<script>
+App.boot((data, view) => {
+  const F = Armatura.format, H = data.helpers, esc = App.esc, NOW = data.NOW, today = data.today, me = data.me;
+  const open = data.issues.filter(App.isOpen);
+  const mine = open.filter(i => i.assignee === me.id);
+  const wd = H.weekday(NOW);
+  const weekStart = H.dayOffset(-((wd + 6) % 7)), weekEnd = H.dayOffset((7 - wd) % 7);
+  const dueToday = mine.filter(i => i.due === today);
+  const dueWeek = mine.filter(i => i.due && i.due > today && i.due <= weekEnd);
+  const overdue = mine.filter(i => i.due && i.due < today);
+  const href = k => App.withParams(`issues.html?open=${k}`);
+  const dateTitle = `${new Date(NOW).getMonth() + 1}월 ${new Date(NOW).getDate()}일(${App.WEEK[wd]}) ${F.date(NOW, "time")}`;
+
+  if (!data.issues.length) {
+    view.innerHTML = `<div class="ui-stack ui-stack--24"><div class="ui-heading-group"><h2 class="ui-heading ui-heading--1">${esc(data.team.name)}에 아직 이슈가 없습니다</h2><p class="ui-heading__desc">팀을 만든 지 얼마 안 됐습니다. 이슈를 만들고 팀원을 부르면 이 화면에 내 할 일과 마감이 모입니다. 팀과 이슈는 모두 예시 데이터입니다.</p></div>${App.emptyState({ icon: "tray", title: "첫 이슈를 만들어 보세요", text: "할 일 하나를 이슈로 적으면, 담당자와 마감일을 정하고 진행을 따라갈 수 있습니다.",
+  action: '<a class="ui-btn ui-btn--primary" href="issues.html?act=new"><i class="ui-icon" data-icon="plus"></i>새 이슈</a><a class="ui-btn ui-btn--secondary" href="team.html">팀원 초대</a>' })}</div>`;
+    return;
+  }
+
+  /* 알림: 위 막대의 알림 단추(Popover)와 같은 목록·읽음 상태 — App.notifications (assets/app.js) */
+  const notes = App.notifications.list();
+
+  /* 이번 주 내가 끝낸 이슈 */
+  const weekStartT = H.isoToTime(weekStart);
+  const doneWeek = data.issues.filter(i => i.status === "완료" && i.assignee === me.id && i.events.some(e => e.status === "완료" && e.at >= weekStartT));
+  const review = open.filter(i => i.status === "검토 중" && i.reporter === me.id);
+
+  const title = dueToday.length ? `오늘 마감 <span class="app-num">${dueToday.length}</span>건, 이번 주 <span class="app-num">${dueWeek.length}</span>건 더`
+    : dueWeek.length ? `오늘 마감은 없고, 이번 주에 ${dueWeek.length}건이 남았습니다` : "이번 주 마감이 없습니다";
+
+  function stat(label, value, unit, note) {
+    return `<div class="ui-stat"><div class="ui-stat__label">${label}</div><div class="ui-stat__value"><span class="ui-stat__number">${value}</span><span class="ui-stat__unit">${unit}</span></div>${note ? `<div class="ui-stat__delta"><span class="ui-stat__vs">${note}</span></div>` : ""}</div>`;
+  }
+  function dueRow(i) {
+    const p = App.project(data, i.project);
+    return `<li><a class="ui-list__row" href="${href(i.key)}"><span class="ui-list__body"><span class="ui-list__title">${esc(i.title)}</span><span class="ui-list__description">${i.key} · ${esc(p.name)}</span></span><span class="ui-list__meta">${App.due(i, today)}</span></a></li>`;
+  }
+  const dueList = overdue.concat(dueToday, dueWeek.sort((a, b) => a.due < b.due ? -1 : 1));
+
+  const mineSorted = mine.slice().sort((a, b) => {
+    const ad = a.due || "9999", bd = b.due || "9999";
+    return ad < bd ? -1 : ad > bd ? 1 : SampleCatalog.PRIORITY[a.priority].rank - SampleCatalog.PRIORITY[b.priority].rank;
+  });
+
+  const activity = [];
+  data.issues.forEach(i => { i.events.forEach(e => { if (NOW - e.at < 2 * H.DAY) activity.push(Object.assign({ key: i.key, title: i.title }, e)); }); });
+  activity.sort((a, b) => b.at - a.at);
+
+  view.innerHTML =
+    `<div class="ui-stack ui-stack--32"><div class="ui-heading-group"><p class="ui-heading__eyebrow">${dateTitle} 기준</p><div class="ui-heading-row"><h2 class="ui-heading ui-heading--display">${title}</h2><div class="ui-heading-row__actions"><a class="ui-btn ui-btn--secondary" href="issues.html?assignee=me">내 이슈 모두 보기</a><a class="ui-btn ui-btn--primary" href="issues.html?act=new"><i class="ui-icon" data-icon="plus"></i>새 이슈</a></div></div><p class="ui-heading__desc">${esc(me.name)} 님에게 배정된 열린 이슈는 ${mine.length}건입니다. 팀과 이슈는 모두 예시 데이터입니다.</p></div>${overdue.length ? `<div class="ui-alert ui-alert--warning" role="status"><i class="ui-icon" data-icon="warning"></i><div class="ui-alert__body"><div class="ui-alert__title">마감이 지난 이슈 ${overdue.length}건</div><div class="ui-alert__text">${overdue.map(i => `<a class="ui-link" href="${href(i.key)}">${i.key}</a>`).join(", ")} — 마감일을 다시 정하거나 팀에 알려 주세요.</div></div></div>` : ""}<div class="ui-stat-group">${stat("나에게 배정된 열린 이슈", F.number(mine.length), "건", "할 일·진행 중·검토 중")}${stat("마감 지남", F.number(overdue.length), "건", overdue.length ? `가장 오래된 것 ${App.dayLabel(overdue.map(i => i.due).sort()[0])}` : "모두 기한 안")}${stat("이번 주 끝낸 이슈", F.number(doneWeek.length), "건", `${weekStart.slice(5)}부터`)}${stat("검토를 기다리는 내 이슈", F.number(review.length), "건", "내가 만든 이슈")}</div><div class="ui-grid ui-grid--12 ui-grid--gap-32 ui-grid--top"><div class="ui-grid__span-7 ui-stack ui-stack--32"><section class="ui-section" aria-labelledby="t-due"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h3 class="ui-section__title" id="t-due">오늘·이번 주 마감</h3><span class="ui-section__count">${dueList.length}</span></div><p class="ui-section__desc">마감이 지난 것부터 보입니다. 이번 주는 ${weekEnd.slice(5)}(일)까지입니다.</p></div></div>${dueList.length ? `<ul class="ui-list ui-list--divided ui-list--card">${dueList.map(dueRow).join("")}</ul>`
+          : App.emptyState({ compact: true, icon: "check-circle", title: "이번 주 마감이 없습니다", text: "다음 주 마감은 일정에서 볼 수 있습니다." })}</section><section class="ui-section" aria-labelledby="t-mine"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h3 class="ui-section__title" id="t-mine">나에게 배정된 이슈</h3><span class="ui-section__count">${mine.length}</span></div><p class="ui-section__desc">마감이 가까운 순서, 같으면 우선순위가 높은 순서입니다.</p></div><div class="ui-section__actions"><a class="ui-btn ui-btn--secondary ui-btn--sm" href="issues.html?assignee=me">모두 보기</a></div></div>${mine.length ? `<div class="ui-table-wrap"><table class="ui-table ui-table--compact"><caption class="ui-sr-only">나에게 배정된 이슈</caption><thead><tr><th scope="col">이슈</th><th scope="col" class="app-wide">상태</th><th scope="col">우선순위</th><th scope="col">마감</th></tr></thead><tbody>${mineSorted.slice(0, 10).map(i => `<tr><td><a class="ui-link" href="${href(i.key)}"><span class="ui-table__primary">${i.key}</span></a><span class="ui-table__sub ui-table__truncate">${esc(i.title)}</span><span class="app-narrow">${App.badge(i.status)}</span></td><td class="app-wide">${App.badge(i.status)}</td><td>${App.priority(i.priority)}</td><td class="ui-table__nowrap">${App.due(i, today)}</td></tr>`).join("")}</tbody></table></div>`
+          : App.emptyState({ compact: true, icon: "check-circle", title: "배정된 이슈가 없습니다", text: "담당자 없는 이슈를 맡으면 여기에 보입니다." })}</section></div><div class="ui-grid__span-5 ui-stack ui-stack--32"><section class="ui-section" aria-labelledby="t-noti" id="noti"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h3 class="ui-section__title" id="t-noti">알림</h3><span id="noti-badge"></span></div><p class="ui-section__desc">최근 사흘 동안 나와 관련된 일입니다. 위 막대의 알림 단추에서도 같은 알림을 봅니다.</p></div><div class="ui-section__actions"><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" id="read-all" data-read-all>모두 읽음</button></div></div><div id="noti-list"></div></section><section class="ui-section" aria-labelledby="t-prog"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h3 class="ui-section__title" id="t-prog">프로젝트 진행률</h3></div><p class="ui-section__desc">끝낸 이슈 수 ÷ 전체 이슈 수</p></div></div><div class="ui-stack ui-stack--16">${data.team.projects.map((p, n) => {
+          const all = data.issues.filter(i => i.project === p.id);
+          const done = all.filter(i => i.status === "완료").length;
+          const v = all.length ? done / all.length : 0;
+          return `<div class="ui-progress-field"><div class="ui-progress-field__head"><span class="ui-progress-field__label" id="pg-${n}">${esc(p.name)}</span><span class="ui-progress-field__value">${F.percent(v)} · ${done}/${all.length}</span></div><div class="ui-progress${v === 1 ? " ui-progress--success" : ""}" role="progressbar" aria-labelledby="pg-${n}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(v * 100)}" style="--_v:${v.toFixed(3)}"><div class="ui-progress__bar"></div></div></div>`;
+        }).join("")}</div></section><section class="ui-section" aria-labelledby="t-act"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h3 class="ui-section__title" id="t-act">최근 활동</h3><span class="ui-section__count">${activity.length}</span></div><p class="ui-section__desc">팀 전체, 최근 이틀</p></div></div>${activity.length ? App.timeline(activity.slice(0, 8), data, { withKey: true }) : App.emptyState({ compact: true, icon: "clock", title: "최근 이틀 동안 활동이 없습니다" })}</section></div></div></div>`;
+
+  /* 알림 절은 읽음 상태가 바뀔 때마다 다시 그린다 */
+  function drawNotes(unread) {
+    const r = document.getElementById("noti-list"); if (!r) return;
+    const N = App.notifications;
+    r.innerHTML = notes.length ? `<ul class="ui-list ui-list--divided ui-list--card">${notes.slice(0, 6).map(N.row).join("")}</ul>`
+      : App.emptyState({ compact: true, icon: "bell", title: "새 알림이 없습니다", text: "누가 나를 담당자로 정하거나 내 이슈에 댓글을 남기면 여기에 옵니다." });
+    document.getElementById("noti-badge").innerHTML = unread ? `<span class="ui-badge ui-badge--count" aria-label="읽지 않은 알림 ${unread}개">${unread}</span>` : "";
+    document.getElementById("read-all").hidden = !unread;
+  }
+  App.notifications.onChange(drawNotes);
+  drawNotes(App.notifications.unread().length);
+});
+</script>
+</body>
+</html>

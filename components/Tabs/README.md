@@ -32,7 +32,7 @@
 
 - `data-ui="tabs"`를 단 요소에 붙는다. 탭을 누르면 `aria-selected`, `tabindex`(선택된 것만 0), 패널의 `hidden`을 스크립트가 갱신한다. 분할 단추처럼 패널 하나를 나눠 쓰면 패널의 `aria-labelledby`만 바뀐다.
 - 좌우 화살표는 꺼지지 않은 다음·이전 탭으로 옮기며 바로 선택한다(끝에서 돌아온다). Home·End는 처음·끝이다.
-- 선택이 바뀌면 `ui-tabs-change` 이벤트가 오른다(`detail.tab`).
+- 선택이 바뀌면 `ui-tabs:change` 이벤트가 오른다(옛 이름도 함께 오르지만 다음 큰 판에서 빠진다)(`detail.tab`).
 - 목록이나 탭의 크기가 바뀌면(`ResizeObserver`, 글꼴 로딩 포함) 표시줄 자리를 다시 잡는다.
 
 ## 움직임
@@ -59,3 +59,8 @@
 - 탭 안에 탭을 두지 않는다.
 - 선택 표시를 클래스로 따로 만들지 않는다. `aria-selected`가 스타일을 켠다.
 - 꺼진 탭을 `opacity`로 흐리지 않는다.
+
+## 좁은 폭과 넘침
+
+- hover 때 글자가 진해지는 것은 `(hover: hover)` 기기에서만이다. 손가락 화면에서는 누르는 동안만 눌림 바탕(`surface-pressed`)이 보이고, 손을 떼면 남지 않는다.
+- 탭이 넘치면 마지막 탭 뒤에 16px 여백이 생기고, 더 있는 쪽 끝이 24px 흐려진다. 넘침은 스크립트(`bundle.js` 코어)가 재어 `data-overflow-start`·`data-overflow-end`를 단다.

@@ -1,0 +1,15 @@
+{
+  "about": "가계부(살림) 상태 목록. 경로는 이 폴더 기준이다.",
+  "pages": [
+    { "name": "finance-index", "path": "index.html", "note": "평소: 12월 4일, 예산 넘은 분류 2개(의료, 예산 0원 경조사)" },
+    { "name": "finance-index-noincome", "path": "index.html?scenario=noincome", "note": "이번 달 수입 0원, 저축률 —" },
+    { "name": "finance-index-empty", "path": "index.html?scenario=empty", "note": "가입 첫날, 거래 0건" },
+    { "name": "finance-index-error", "path": "index.html?scenario=error", "note": "불러오기 실패와 다시 시도" },
+    { "name": "finance-transactions", "path": "transactions.html", "note": "11월부터 오늘까지 73건, 환불·0원·나눈 거래" },
+    { "name": "finance-transactions-huge", "path": "transactions.html?scenario=huge&from=2026-01-01", "note": "거래 2,000건" },
+    { "name": "finance-transactions-split", "path": "transactions.html?open=fx&split=1", "note": "서랍: 외화 결제와 나누기 줄" },
+    { "name": "finance-transactions-add-invalid", "path": "transactions.html?add=1&invalid=1", "note": "거래 추가: 빈 내용과 0원 금액 오류" },
+    { "name": "finance-budget-changed", "path": "budget.html?changed=1", "note": "저장 전 바뀐 칸 3개, 넘음·80% 막대" },
+    { "name": "finance-report", "path": "report.html", "note": "월별 막대, 14분류 × 12달 표, 억 단위 이체 안내" }
+  ]
+}

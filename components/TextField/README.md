@@ -28,9 +28,15 @@
 ## 행동
 
 - 폼에 `data-ui="field-validate"`를 달면 제출 때 `required` 칸을 검사한다. 브라우저 기본 말풍선은 끈다(`novalidate`).
-- 비었거나 형식이 틀린 칸에는 `aria-invalid="true"`, 오류 문장(`ui-field__error`, 없으면 칸 뒤에 만들고 `aria-describedby`로 잇는다), 흔들림이 걸리고 첫 칸으로 포커스가 간다. 문장을 바꾸려면 칸에 `data-error`를 단다.
+- 비었거나 형식이 틀린 칸에는 `aria-invalid="true"`, 오류 문장(`ui-field__error`, 없으면 필드 묶음 `ui-field`의 맨 끝, 곧 도움말 아래에 만들고 `aria-describedby`로 잇는다. 묶음이 없으면 칸(체크박스는 `ui-check` 라벨) 바로 뒤), 흔들림이 걸리고 첫 칸으로 포커스가 간다. 문장을 바꾸려면 칸에 `data-error`를 단다. 빈 칸과 틀린 꼴에 다른 문장을 주려면 `data-error-missing`(비었을 때)과 `data-error-invalid`(꼴이 틀렸을 때)를 단다. 둘이 없으면 `data-error`를 쓴다. 필수가 아닌 칸도 값이 있으면 꼴(`type`, `pattern`, `min`, `max`, 길이)을 검사한다.
 - 고쳐 쓰면 오류가 걷힌다. 모두 통과하면 제출을 막지 않는다.
+- 검사는 `document`의 capture 단계에서 `submit`을 먼저 듣는다. 제품이 폼을 `innerHTML`로 넣고 `submit` 듣개를 먼저 달아도 검사가 앞선다. 틀린 칸이 있으면 `preventDefault`와 `stopImmediatePropagation`으로 멈추므로 **제품의 `submit` 처리기는 검사를 통과한 경우에만 불린다.** `formnovalidate` 단추로 낸 제출은 검사하지 않는다.
+- 폼에 결과 이벤트가 올라온다. 틀리면 `ui-field-validate:invalid`(`detail.fields`는 틀린 칸 배열), 맞으면 `ui-field-validate:valid`다. `valid`는 제품의 처리기보다 먼저 올라온다.
+- 다른 부품(`DateInput`의 범위 오류, `NumberInput`의 `data-min` 미만 등)이 칸에 `setCustomValidity`로 건 오류도 틀림으로 본다. 그 부품이 보인 문장을 그대로 쓰고, 제출은 막힌다. 제품이 직접 만든 칸의 서버 검증 오류도 `input.setCustomValidity("문장")`으로 걸면 같은 길로 보인다. 풀 때는 `setCustomValidity("")`다.
 - 다른 곳에서 흔들기만 하려면 `Armatura.motion.replay(el, "ui-shake")`.
+- 도움말과 오류 문장은 `text-wrap: pretty`라 마지막 줄에 낱말 하나만 넘어가지 않는다(2026-12-06).
+- 오류가 보이는 동안 같은 말을 되풀이할 도움말에는 `data-hide-on-error`를 단다. `.ui-field` 바로 아래 오류(`ui-field__error`)가 보이면 숨는다.
+- 오류 칸(`aria-invalid="true"`)과 그 칸을 바로 담은 틀에서는 포커스 링이 `focus-ring-danger`(오류 색)다. 빨간 테두리 밖에 파란 링이 겹치지 않는다. 링은 테두리 위에 겹쳐 그린다(`outline-offset: -1px`). 틈을 두면 빨간 선이 두 겹으로 보이기 때문이다. 숫자 입력·태그 입력 틀도 같다.
 
 ## 움직임
 
@@ -62,3 +68,10 @@
 ## 칸 끝 단추
 
 비밀번호 보이기·지우기처럼 칸 안 오른쪽에 붙는 작은 단추는 `ui-input-wrap` 안에 `ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm ui-input-wrap__end`로 둔다. 칸의 오른쪽 안쪽 여백은 자동으로 늘어난다. 단추에는 `aria-label`을, 보이기 토글에는 `aria-pressed`를 단다.
+
+## 좁은 폭·손가락 화면
+
+- 손가락 화면(`pointer: coarse`)에서 기본 칸은 44px(`control-md`), `--sm` 칸은 36px(`control-sm`)이다. 입력 글자는 16px 이상이라 iOS 가 포커스 때 화면을 확대하지 않는다(00-base.css).
+- 테두리는 `control-border`다. 칸 바탕과 3:1 이상이라 390px 화면에서도 칸 경계가 보인다. 마우스를 올렸을 때 진해지는 테두리(`border-hover`)는 마우스가 있는 화면에만 생긴다.
+- 칸 끝 단추(`ui-btn--icon ui-btn--sm`)는 손가락 화면에서 누름 범위가 44px 로 넓어진다. 보이는 크기와 칸의 오른쪽 여백은 그대로다.
+- 고대비 모드(`forced-colors: active`)에서는 포커스 윤곽을 시스템 강조색(`Highlight`)으로 그린다.

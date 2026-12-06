@@ -2,10 +2,12 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script src="../standalone.js"></script>
 <title>Stepper — preview</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
   .pv-stack { display: grid; gap: var(--space-32); max-width: var(--bp-md); }
@@ -64,11 +66,11 @@
   </div>
 </div>
 <script>
-  var el = document.getElementById('stp');
-  document.getElementById('next').addEventListener('click', function () { Armatura.stepper.set(el, Armatura.stepper.get(el) + 1); sync(); });
-  document.getElementById('prev').addEventListener('click', function () { Armatura.stepper.set(el, Armatura.stepper.get(el) - 1); sync(); });
+  const el = document.getElementById('stp');
+  document.getElementById('next').addEventListener('click', () => { Armatura.stepper.set(el, Armatura.stepper.get(el) + 1); sync(); });
+  document.getElementById('prev').addEventListener('click', () => { Armatura.stepper.set(el, Armatura.stepper.get(el) - 1); sync(); });
   function sync() {
-    var i = Armatura.stepper.get(el);
+    const i = Armatura.stepper.get(el);
     document.getElementById('prev').disabled = i <= 0;
     document.getElementById('next').disabled = i >= 4;
   }

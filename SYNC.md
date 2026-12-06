@@ -13,17 +13,25 @@
 | `src/css/*.css`, `src/js/*.js` | 올리지 않는다 | `bundle.css`·`bundle.js`의 원본. 컴포넌트마다 한 파일 |
 | `artifact/design-system.json` | `design-system.json` | 페이지 목차(제목·이름공간·변경 기록) |
 | `tokens.css` | 올리지 않는다 | 페이지가 스스로 만든다. 저장소의 것은 제품에서 불러 쓰는 용도다 |
-| `scripts/`, `tools/`, `vendor/`, `dist/`, `SYNC.md`, `ROADMAP.md` | 올리지 않는다 | 저장소 전용 |
+| `scripts/`, `tools/`, `vendor/`, `dist/`, `examples/`, `SYNC.md`, `ROADMAP.md` | 올리지 않는다 | 저장소 전용 |
 
 ## 바꾼 뒤 할 일
 
 1. `tokens.json`을 바꿨으면 `python3 scripts/build_tokens.py`로 `tokens.css`를 다시 만든다.
 1. `src/`를 바꿨으면 `python3 scripts/build_bundle.py`로 `components/bundle.css`·`bundle.js`를 다시 만든다. 이 두 파일은 직접 고치지 않는다.
+1. JS를 바꿨으면 `python3 scripts/check_js_syntax.py`로 `var`가 없는지 본다(ES2022 문법). 있으면 종료 코드가 1이다.
 2. `python3 scripts/check_contrast.py`로 두 테마의 대비를 잰다. 미달이 있으면 종료 코드가 1이다.
 2. 화면을 바꿨으면 `node tools/capture/capture.mjs`(처음 한 번 `npm ci --prefix tools/capture`)로 모든 미리보기를 밝음·어두움 × 1200·390px로 찍어 검사한다. 실패가 있으면 종료 코드가 1이고, 결과는 `out/capture/<시각>/index.html`에서 본다. 지난 결과와 견주려면 `--compare <이전 폴더>`.
+2. 화면을 바꿨으면 `examples/sample-site/index.html`도 열어 컴포넌트끼리 맞물린 화면을 본다. 점검 순서는 그 폴더의 `README.md`에 있다.
 2. 미리보기가 바뀌었거나 컴포넌트를 더했으면 `node tools/capture/thumbs.mjs --only <이름,…>`(전체는 인자 없이)로 목록 카드 썸네일을 다시 찍고 `python3 scripts/build_bundle.py`로 목록 카드를 다시 만든다.
 3. 커밋하고 푸시한다.
 4. Claude Code에서 「Armatura 페이지를 저장소 기준으로 동기화해줘」라고 하면 바뀐 파일만 페이지에 올린다.
+
+## 판 번호와 따라잡기
+
+바뀐 내용은 `CHANGELOG.md`에 판마다 적는다. 기본값이 바뀌어 복사해 간 제품이 고쳐야 하는 것이 있으면, 그 항목을 「복사해 간 제품이 고칠 것」에 쓴다. 판 번호는 `tokens.json`의 `version`이고, git tag는 아직 달지 않는다.
+
+가져갈 때 `CHANGELOG.md` 맨 위 판 번호를 제품 쪽에 적고, 다음에는 그 판 이후 항목만 읽어 따라잡는다.
 
 ## 페이지에서 고친 경우
 

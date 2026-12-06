@@ -21,6 +21,7 @@
 
 - 올린 행은 `ui-upload__item`: 이름(`__name`)·크기(`__size`)·지우기 단추·진행 막대(`ui-progress ui-progress--sm`). 오류 행은 `data-state="error"`와 `ui-upload__error` 문장이다.
 - 끌고 있는 동안 `__drop`에 `data-dragging`이 붙는다.
+- 올린 파일이 없어 목록이 비어 있으면 목록 자리(간격 12px)도 없어진다.
 
 ## 행동
 
@@ -28,6 +29,9 @@
 - 실제 올리기는 소비자 몫이다. 행을 더한 뒤 `ui-upload:files` 이벤트로 `detail.files`(File 목록)·`rows`·`rejected`를 넘긴다. 지우면 `ui-upload:remove`가 간다.
 - 명령형: `Armatura.upload.progress(row, 0~1)`, `Armatura.upload.fail(row, 문장)`.
 - 키보드: 숨긴 input이 포커스를 받고 Enter·Space로 파일 창이 열린다.
+- **필수와 오류(2026-12-06).** 파일 칸에 `required`를 달거나 `.ui-upload`에 `data-required`를 달면, 올린 파일(오류 행 제외)이 없을 때 칸에 `setCustomValidity`를 건다(문장은 `data-error-missing`, 기본 「파일을 하나 이상 올려 주세요.」). 파일 칸은 고를 때마다 값을 비우므로 브라우저의 `required`는 떼고 이 검사로 바꾼다. `data-ui="field-validate"` 폼이 제출 때 칸에 `aria-invalid`와 `ui-field__error` 문장을 잇고, 파일이 들어오면 스크립트가 떼어 낸다.
+- 칸에 `aria-invalid="true"`가 붙으면 점선과 아이콘이 `danger`, 포커스 링이 `focus-ring-danger`가 된다. 서버 오류도 칸에 `aria-invalid`를 달아 같은 모양을 쓴다.
+- 점선 기본 색은 `control-border`(바탕 대비 3:1)다. 빈 목록은 감춰져 상자 아래 빈 띠가 생기지 않는다.
 
 ## 움직임
 

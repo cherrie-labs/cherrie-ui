@@ -1,0 +1,121 @@
+/* 네 쪽이 같이 쓰는 틀(위 막대·문서 트리·좁은 폭 서랍·검색 팔레트·경로)을 채운다.
+   bundle.js 보다 먼저 실행돼, Armatura 가 처음 훑을 때 완성된 마크업을 본다.
+   주소의 ?scenario= 와 ?v= 는 화면 안 링크가 이어 붙인다(app.js keepParams). */
+(() => {
+  const S = window.DocsSite;
+  const root = document.querySelector(".app-docs");
+  const page = root.getAttribute("data-page");
+  const params = new URLSearchParams(location.search);
+  const version = params.get("v") || S.LATEST;
+  const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, c => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;"
+    })[c]);
+  }
+  function icon(name, fill) { return `<i class="ui-icon" data-icon="${name}"${fill ? ' data-weight="fill"' : ""}></i>`; }
+
+  /* 위 막대 링크. 「문서」는 시작하기·안내서 두 쪽을 묶는다. */
+  const LINKS = [
+    { label: "문서", href: "index.html", on: page === "index" || page === "guide" },
+    { label: "API", href: "api.html", on: page === "api" },
+    { label: "변경 기록", href: "changelog.html", on: page === "changelog" }
+  ];
+
+  /* 문서 트리(TreeList). 묶음 > 쪽 > 쪽 안의 절 세 단계다. 지금 쪽이 든 묶음과 지금 쪽만 펼치고, 지금 보는 곳은 aria-selected 로 표시한다.
+     쪽 주소(#절 없는)가 같은 쪽의 절 항목들을 자식으로 거느린다. 주소가 #절 로 끝나 있으면 그 절 항목이 선택돼 있다. */
+  const hash = location.hash.slice(1);
+  function treeItem(it, kids, open, selected) {
+    const hasKids = kids.length > 0;
+    return `<li role="treeitem" data-value="${esc(it.href)}"${hasKids ? ` aria-expanded="${open}"` : ""} aria-selected="${selected}"><div class="ui-tree__row">${hasKids ? icon("caret-right").replace('class="ui-icon"', 'class="ui-icon ui-tree__caret"') : ""}${icon(it.anchor ? "link-simple" : "file-text").replace('class="ui-icon"', 'class="ui-icon ui-tree__file"')}<span class="ui-tree__label">${esc(it.label)}</span></div>${hasKids ? `<ul role="group"${open ? "" : " hidden"}>${kids.join("")}</ul>` : ""}</li>`;
+  }
+  function tree(prefix) {
+    const label = `${prefix}-tree-label`;
+    return `<div class="ui-sidebar__group"><p class="ui-sidebar__group-title" id="${label}">문서 목차</p><ul class="ui-tree" data-ui="tree-list" role="tree" aria-labelledby="${label}" data-docs-tree>${S.TREE.map(g => {
+    const onPage = g.items.some(it => it.page === page);
+    const pages = g.items.filter(it => !it.anchor);
+    const rows = pages.map(pg => {
+      const anchors = g.items.filter(it => it.anchor && it.page === pg.page);
+      const here = pg.page === page;
+      const anchorOn = here && anchors.some(a => a.anchor === hash);
+      return treeItem(pg, anchors.map(a => treeItem(a, [], false, here && a.anchor === hash)), here, here && !anchorOn);
+    });
+    return `<li role="treeitem" aria-expanded="${onPage}" aria-selected="false"><div class="ui-tree__row">${icon("caret-right").replace('class="ui-icon"', 'class="ui-icon ui-tree__caret"')}${icon(onPage ? "folder-open" : "folder", true).replace('class="ui-icon"', 'class="ui-icon ui-tree__folder"')}<span class="ui-tree__label">${esc(g.label)}</span></div><ul role="group"${onPage ? "" : " hidden"}>${rows.join("")}</ul></li>`;
+  }).join("")}</ul></div><div class="ui-sidebar__group"><ul class="ui-sidebar__list"><li><a class="ui-sidebar__item" href="../index.html">${icon("arrow-left")}<span class="ui-sidebar__label">샘플 모음</span></a></li></ul></div>`;
+  }
+
+  /* 항목을 고르면(클릭·Enter·Space) 그 쪽이나 절로 간다. 같은 쪽이면 주소의 #절 만 바꾼다. 서랍 안이면 닫는다. */
+  let syncing = false;
+  document.addEventListener("ui-tree:select", e => {
+    const tr = e.target.closest("[data-docs-tree]");
+    if (!tr || syncing) return;
+    const href = e.detail.value, file = href.split(/[?#]/)[0], h = href.includes("#") ? href.slice(href.indexOf("#")) : "";
+    if (e.target.closest("#nav") && window.Armatura) Armatura.drawer.close("nav");
+    if (file === `${page}.html`) {
+      if (h) {
+        const item = e.detail.item;
+        location.hash = h;
+        /* 주소의 #절 로 옮기면 브라우저가 포커스를 문서로 돌려, 방향키로 이어서 옮기려면 항목에 다시 돌려 놓는다 */
+        setTimeout(() => { if (document.activeElement === document.body) item.focus({ preventScroll: true }); }, 0);
+      } else { history.replaceState(null, "", location.pathname + location.search); window.scrollTo(0, 0); }
+    } else location.href = window.Docs ? Docs.withParams(href) : href;
+  });
+  /* 주소의 #절 이 바뀌면(목차 링크, 뒤로 가기) 그 절 항목을 고른 상태로 맞춘다. 맞는 항목이 없으면 그대로 둔다. */
+  window.addEventListener("hashchange", () => {
+    const h = location.hash;
+    document.querySelectorAll("[data-docs-tree]").forEach(tr => {
+      const item = tr.querySelector(`[role="treeitem"][data-value="${page}.html${h}"]`);
+      if (!item || !h || item.getAttribute("aria-selected") === "true") return;
+      syncing = true; Armatura.treeList.select(item); syncing = false;
+    });
+  });
+
+  function versionSelect(id) {
+    return `<div class="app-version"><label class="ui-text ui-text--sm ui-text--muted" for="${id}">버전</label><div class="ui-select-wrap"><select class="ui-select ui-select--sm" id="${id}" data-version-select>${S.VERSIONS.map(v => `<option value="${v.id}"${v.id === version ? " selected" : ""}>${esc(v.label)}</option>`).join("")}</select><i class="ui-icon" data-icon="caret-down" aria-hidden="true"></i></div></div>`;
+  }
+
+  const combo = `<span class="ui-kbd-combo app-search__keys"><kbd class="ui-kbd ui-kbd--sm">${isMac ? "⌘" : "Ctrl"}</kbd><span class="ui-kbd-combo__sep" aria-hidden="true">+</span><kbd class="ui-kbd ui-kbd--sm">K</kbd></span>`;
+
+  /* 자리표시 div 를 막대로 바꿔 끼운다. 감싼 채 두면 sticky 가 그 div 높이 안에 갇혀 스크롤과 함께 사라진다. */
+  document.querySelector('[data-shell="top"]').outerHTML =
+    `<header class="ui-top-nav ui-top-nav--full" data-ui="top-nav"><div class="ui-top-nav__inner"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-top-nav__toggle" data-ui-open="nav" aria-label="문서 목차 열기" aria-haspopup="dialog">${icon("list")}</button><a class="ui-top-nav__brand" href="index.html">잇다</a><nav class="ui-top-nav__links" aria-label="주요 메뉴">${LINKS.map(l => `<a class="ui-top-nav__link" href="${l.href}"${l.on ? ' aria-current="page"' : ""}>${l.label}</a>`).join("")}</nav><div class="ui-top-nav__actions"><button type="button" class="ui-btn ui-btn--secondary ui-btn--sm app-search" data-ui-open="search" aria-label="문서 검색 (${isMac ? "⌘K" : "Ctrl+K"})">${icon("magnifying-glass")}<span class="app-search__text">문서 검색</span>${combo}</button>${versionSelect("version")}</div></div></header>`;
+
+  /* 좁은 폭(767px 아래)에서는 검색 단추가 글자 없이 아이콘만 남아, 정사각형 아이콘 단추(ui-btn--icon)로 바꾼다 */
+  const narrowTop = window.matchMedia("(max-width: 767px)");
+  function fitSearch() { document.querySelectorAll(".app-search").forEach(b => { b.classList.toggle("ui-btn--icon", narrowTop.matches); }); }
+  narrowTop.addEventListener("change", fitSearch);
+  fitSearch();
+
+  document.querySelector('[data-shell="side"]').innerHTML =
+    `<nav class="ui-sidebar" data-ui="sidebar" aria-label="문서 목차">${tree("tree")}</nav>`;
+
+  /* 좁은 폭: 위 막대 메뉴 단추가 문서 트리를 왼쪽 서랍으로 연다 */
+  const drawer = document.createElement("dialog");
+  drawer.className = "ui-overlay ui-overlay--drawer ui-app-shell__drawer";
+  drawer.id = "nav";
+  drawer.setAttribute("data-ui", "drawer");
+  drawer.setAttribute("aria-labelledby", "nav-t");
+  drawer.innerHTML = `<section class="ui-drawer ui-drawer--left"><div class="ui-drawer__head"><h2 class="ui-drawer__title" id="nav-t">잇다 문서</h2><button type="button" class="ui-drawer__close" data-ui-close aria-label="목차 닫기">${icon("x")}</button></div><div class="ui-drawer__body"><nav class="ui-sidebar" data-ui="sidebar" aria-label="문서 목차(서랍)"><div class="ui-sidebar__group"><ul class="ui-sidebar__list">${LINKS.map(l => `<li><a class="ui-sidebar__item" href="${l.href}"${l.on ? ' aria-current="page"' : ""}><span class="ui-sidebar__label">${l.label}</span></a></li>`).join("")}</ul></div>${tree("drawer")}</nav></div></section>`;
+  root.appendChild(drawer);
+
+  /* 검색 팔레트. 항목은 app.js 가 DocsSite.SEARCH 로 채운다. */
+  const palette = document.createElement("dialog");
+  palette.className = "ui-command-palette";
+  palette.id = "search";
+  palette.setAttribute("data-ui", "command-palette");
+  palette.setAttribute("aria-label", "문서 검색");
+  palette.innerHTML = `<div class="ui-command-palette__panel"><div class="ui-command-palette__search">${icon("magnifying-glass")}<span class="ui-command-palette__crumb" hidden></span><input class="ui-command-palette__input" type="text" placeholder="쪽, 절, 함수 이름 검색" aria-label="쪽, 절, 함수 이름 검색"></div><div class="ui-command-palette__list"></div><div class="ui-command-palette__empty" hidden></div><div class="ui-command-palette__foot"><span><kbd class="ui-kbd">↑</kbd><kbd class="ui-kbd">↓</kbd> 이동</span><span><kbd class="ui-kbd">↵</kbd> 열기</span><span><kbd class="ui-kbd">esc</kbd> 닫기</span></div></div>`;
+  root.appendChild(palette);
+
+  /* 경로: 샘플 모음 › 잇다 문서 › 지금 쪽 */
+  const me = S.PAGES.filter(p => p.page === page)[0];
+  const sep = `<span class="ui-breadcrumb__sep" aria-hidden="true">${icon("caret-right")}</span>`;
+  const crumb = document.querySelector('[data-shell="crumb"]');
+  if (crumb) crumb.innerHTML = `<nav class="ui-breadcrumb" aria-label="경로"><ol class="ui-breadcrumb__list"><li class="ui-breadcrumb__item"><a class="ui-breadcrumb__link" href="../index.html">샘플 모음</a>${sep}</li><li class="ui-breadcrumb__item"><a class="ui-breadcrumb__link" href="index.html">잇다 문서</a>${sep}</li><li class="ui-breadcrumb__item"><span class="ui-breadcrumb__current" aria-current="page">${esc(me.title)}</span></li></ol></nav>`;
+
+  window.DocsShell = { page, version, params, esc, icon };
+})();

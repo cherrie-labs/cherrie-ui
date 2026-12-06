@@ -9,8 +9,18 @@
   border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--_paper);
 }
 .ui-diagram__scroll:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-/* 캔버스는 읽을 수 있는 폭(viewBox 폭)을 지킨다. 좁은 화면에서는 줄어들지 않고 가로로 스크롤한다 */
-.ui-diagram__svg { display: block; width: 100%; height: auto; min-width: var(--_w, 0); overflow: visible; }
+/* 그림이 칸보다 넓으면: 더 있는 쪽 끝을 흐리고, 아래에 「옆으로 넘겨 보세요」 안내를 보인다(Mermaid 와 같은 문구).
+   넘침 표시와 안내 문단(__overflow-hint)은 스크립트가 붙인다 */
+.ui-diagram__scroll[data-overflow-start] { --_fade-s: var(--space-24); }
+.ui-diagram__scroll[data-overflow-end] { --_fade-e: var(--space-24); }
+.ui-diagram__scroll:is([data-overflow-start], [data-overflow-end]) {
+  mask-image: linear-gradient(to right, transparent, #000 var(--_fade-s, 0px), #000 calc(100% - var(--_fade-e, 0px)), transparent);
+}
+.ui-diagram__overflow-hint { display: none; margin: 0; font: 400 12px/16px var(--font-sans); color: var(--text-3); }
+.ui-diagram:has(> .ui-diagram__scroll:is([data-overflow-start], [data-overflow-end])) > .ui-diagram__overflow-hint { display: block; }
+/* 캔버스는 읽을 수 있는 폭을 지킨다. 칸이 조금 좁으면(viewBox 폭의 90%까지) 줄여 넣고, 그보다 좁으면 줄어들지 않고 가로로 스크롤한다.
+   그래서 글 폭(prose-max)에 딱 맞춰 그린 그림이 안쪽 여백 몇 px 때문에 넘김 안내를 달지 않는다 */
+.ui-diagram__svg { display: block; width: 100%; height: auto; min-width: calc(var(--_w, 0px) * 0.9); overflow: visible; }
 .ui-diagram__caption { max-width: var(--prose-max); font: 400 14px/22px var(--font-sans); color: var(--text-2); }
 
 /* 영역(신뢰 경계) */
@@ -28,10 +38,10 @@
 .ui-diagram__node--focal { fill: var(--accent-soft); stroke: var(--accent); } /* 초점: 한 그림에 1~2개 */
 .ui-diagram__tag { fill: none; stroke: var(--border-strong); stroke-width: .8; }
 .ui-diagram__tag--focal { stroke: var(--accent); }
-.ui-diagram__tag-text { font: 500 8px var(--font-mono); letter-spacing: .08em; fill: var(--text-2); }
+.ui-diagram__tag-text { font: 500 11px var(--font-mono); fill: var(--text-2); }
 .ui-diagram__tag-text--focal { fill: var(--accent-text); }
 .ui-diagram__name { font: 600 12px var(--font-sans); fill: var(--text); }
-.ui-diagram__sub { font: 400 9px var(--font-mono); fill: var(--text-2); }
+.ui-diagram__sub { font: 400 11px var(--font-mono); fill: var(--text-2); }
 
 /* 화살표 */
 .ui-diagram__edge { fill: none; stroke: var(--text-2); stroke-width: 1.2; stroke-linejoin: round; }
@@ -42,9 +52,9 @@
 .ui-diagram__head--focal { fill: var(--accent); }
 .ui-diagram__head--link { fill: var(--info); }
 
-/* 화살표 라벨: 라틴은 mono 대문자, 한글은 12px sans 500(대문자·자간 없음). 마스크가 선을 가린다 */
+/* 화살표 라벨: 라틴은 mono 12px 원문 그대로, 한글은 12px sans 500. 대문자·자간 없음. 마스크가 선을 가린다 */
 .ui-diagram__label-mask { fill: var(--_paper); }
-.ui-diagram__label { font: 400 8px var(--font-mono); letter-spacing: .06em; fill: var(--text-3); }
+.ui-diagram__label { font: 400 12px var(--font-mono); fill: var(--text-2); }
 .ui-diagram__label--ko { font: 500 12px var(--font-sans); letter-spacing: 0; fill: var(--text-2); }
 .ui-diagram__label--focal { fill: var(--accent-text); }
 .ui-diagram__label--link { fill: var(--info-text); }

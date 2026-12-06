@@ -24,7 +24,8 @@
 .ui-command-palette__list { flex: 1 1 auto; min-height: 0; max-height: min(360px, 50vh); overflow-y: auto; padding: var(--space-8); overscroll-behavior: contain; }
 .ui-command-palette__list:empty { display: none; }
 .ui-command-palette__group + .ui-command-palette__group { margin-top: var(--space-4); }
-.ui-command-palette__group-label { padding: var(--space-8) var(--space-8) var(--space-4); font: var(--type-overline); letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-3); }
+/* 묶음 이름은 한글 라벨이라 고정폭 글꼴·대문자 변환을 쓰지 않는다(낱말 사이가 벌어진다) */
+.ui-command-palette__group-label { padding: var(--space-8) var(--space-8) var(--space-4); font: var(--type-caption); color: var(--text-3); }
 .ui-command-palette__item {
   display: flex; align-items: center; gap: var(--space-12); min-height: var(--control-lg); padding: 0 var(--space-8);
   border-radius: var(--radius-md); color: var(--text); cursor: pointer; scroll-margin: var(--space-8);
@@ -39,6 +40,8 @@
 .ui-command-palette__keys { flex: none; display: inline-flex; gap: var(--space-4); }
 .ui-command-palette__next { flex: none; width: var(--icon-sm); height: var(--icon-sm); color: var(--text-3); }
 .ui-command-palette__empty { padding: var(--space-32) var(--space-16); text-align: center; font: 400 var(--type-label-size)/var(--type-label-line) var(--font-sans); color: var(--text-2); overflow-wrap: anywhere; }
+/* 빈 상태에 ui-empty 가 붙어도 팔레트 안에서는 여백을 32px 로 둔다 */
+.ui-command-palette__empty.ui-empty { padding: var(--space-32) var(--space-16); }
 .ui-command-palette__empty[hidden] { display: none; }
 .ui-command-palette__foot { flex: none; display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-16); padding: var(--space-8) var(--space-16); border-top: 1px solid var(--border); background: var(--surface-sunken); font: 400 var(--type-caption-size)/var(--type-caption-line) var(--font-sans); color: var(--text-3); }
 .ui-command-palette__foot span { display: inline-flex; align-items: center; gap: var(--space-4); }

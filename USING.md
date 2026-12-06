@@ -5,6 +5,8 @@
 - 원본: https://github.com/yjun1806/armatura (비공개) · 로컬 `~/Documents/projects/armatura`
 - 둘러보기: 디자인 시스템 페이지 https://claude.ai/artifact/6L1xX31NxuPSCBpfvx3yZb (컴포넌트를 눌러 볼 수 있다)
 
+- 브라우저 하한: Chrome 105·Safari 16·Firefox 121 이상. CSS가 `:has()`·`@container`를 쓰고, JS는 그에 맞춰 ES2022 문법이다. 복사해 가는 프로젝트가 더 낮은 브라우저를 지원해야 하면 그 프로젝트에서 따로 바꾼다.
+
 ## 먼저 읽을 것
 
 1. `README.md` — 규칙 전부(뼈대와 살, 문구, 색·상태, 글자, 간격, 움직임, 접근성, 아이콘, 컴포넌트 목록). 화면을 만들기 전에 끝까지 읽는다.
@@ -44,8 +46,8 @@ python3 scripts/build_dist.py --pick AppShell,DataTable,Dialog,FormLayout -o /tm
 - 복사해 온 `armatura.css`·`armatura.js`는 고치지 않는다. 바꿀 것은 제품 층에서 덮어쓴다. 파일 첫 줄에 원본 커밋을 적어 둔다(`/* Armatura @<git sha> */`).
 - 제품에만 있는 컴포넌트는 `ui-` 대신 제품 접두(`app-`)를 쓰고, 값은 Armatura 토큰(`var(--surface)` 등)에서만 가져온다. 새 색·px를 만들지 않는다.
 - 아이콘은 Phosphor 한 벌. 손으로 그리지 않는다.
-- 글꼴은 Google Fonts 링크 하나로 불러온다:
-  `https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap`
+- 글꼴은 링크 두 개로 불러온다. 본문·제목은 Pretendard(쓰는 글자만 받는 분할판), 코드는 IBM Plex Mono:
+  `https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css` 와 `https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap`
 
 ### 4. 화면을 짠다
 - 바깥은 `AppShell`(사이드바·상단 막대·본문), 화면 안은 `Container`·`Stack`·`Grid`·`Section`으로 배치한다. 요소마다 margin을 주지 않는다.

@@ -3,20 +3,44 @@
     "css": [
       "00-base.css",
       "accordion.css",
-      "icon.css"
+      "icon.css",
+      "zz-reduced-motion.css"
     ],
     "js": [],
     "icons": [
       "caret-down"
     ]
   },
+  "ActionBar": {
+    "css": [
+      "00-base.css",
+      "action-bar.css",
+      "app-shell.css",
+      "button.css",
+      "dialog.css",
+      "drawer.css",
+      "icon.css",
+      "section-summary.css",
+      "sidebar.css",
+      "zz-reduced-motion.css"
+    ],
+    "js": [
+      "01-icons.js",
+      "app-shell.js",
+      "drawer.js"
+    ],
+    "icons": [
+      "arrow-left",
+      "trash"
+    ]
+  },
   "Alert": {
     "css": [
       "00-base.css",
       "alert.css",
-      "button-group.css",
       "button.css",
-      "icon.css"
+      "icon.css",
+      "zz-reduced-motion.css"
     ],
     "js": [],
     "icons": [
@@ -29,19 +53,21 @@
   "AppShell": {
     "css": [
       "00-base.css",
+      "action-bar.css",
       "app-shell.css",
       "avatar.css",
       "badge.css",
-      "button-group.css",
       "button.css",
       "dialog.css",
       "drawer.css",
       "field.css",
       "icon.css",
+      "section-summary.css",
       "section.css",
       "sidebar.css",
       "stack.css",
-      "stat.css"
+      "stat.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "01-icons.js",
@@ -69,9 +95,9 @@
     "css": [
       "00-base.css",
       "aspect-ratio.css",
-      "button-group.css",
       "button.css",
-      "icon.css"
+      "icon.css",
+      "zz-reduced-motion.css"
     ],
     "js": [],
     "icons": [
@@ -81,7 +107,8 @@
   "Avatar": {
     "css": [
       "00-base.css",
-      "avatar.css"
+      "avatar.css",
+      "zz-reduced-motion.css"
     ],
     "js": [],
     "icons": []
@@ -90,8 +117,9 @@
     "css": [
       "00-base.css",
       "badge.css",
-      "button-group.css",
-      "icon.css"
+      "button.css",
+      "icon.css",
+      "zz-reduced-motion.css"
     ],
     "js": [],
     "icons": [
@@ -102,9 +130,9 @@
     "css": [
       "00-base.css",
       "banner.css",
-      "button-group.css",
       "button.css",
-      "icon.css"
+      "icon.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "banner.js"
@@ -123,7 +151,8 @@
       "00-base.css",
       "blockquote.css",
       "icon.css",
-      "link.css"
+      "link.css",
+      "zz-reduced-motion.css"
     ],
     "js": [],
     "icons": [
@@ -135,8 +164,9 @@
       "00-base.css",
       "avatar.css",
       "bottom-sheet.css",
-      "button-group.css",
-      "icon.css"
+      "button.css",
+      "icon.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "bottom-sheet.js"
@@ -150,7 +180,8 @@
     "css": [
       "00-base.css",
       "breadcrumb.css",
-      "icon.css"
+      "icon.css",
+      "zz-reduced-motion.css"
     ],
     "js": [],
     "icons": [
@@ -161,10 +192,10 @@
   "Button": {
     "css": [
       "00-base.css",
-      "button-group.css",
       "button.css",
       "icon.css",
-      "spinner.css"
+      "spinner.css",
+      "zz-reduced-motion.css"
     ],
     "js": [],
     "icons": [
@@ -178,8 +209,10 @@
       "00-base.css",
       "button-group.css",
       "button.css",
+      "context-menu.css",
       "icon.css",
-      "menu.css"
+      "menu.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "menu.js"
@@ -191,12 +224,21 @@
   "Calendar": {
     "css": [
       "00-base.css",
+      "badge.css",
       "button.css",
       "calendar.css",
+      "code-block.css",
+      "diagram.css",
       "field.css",
-      "icon.css"
+      "icon.css",
+      "mermaid.css",
+      "segmented.css",
+      "table.css",
+      "tabs.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
+      "00-core.js",
       "04-date-util.js",
       "calendar.js"
     ],
@@ -208,25 +250,29 @@
   "Card": {
     "css": [
       "00-base.css",
+      "aspect-ratio.css",
       "badge.css",
-      "button-group.css",
       "button.css",
-      "card.css"
+      "card.css",
+      "icon.css",
+      "zz-reduced-motion.css"
     ],
     "js": [],
-    "icons": []
+    "icons": [
+      "image"
+    ]
   },
   "Chart": {
     "css": [
       "00-base.css",
-      "button-group.css",
       "button.css",
       "card.css",
       "chart.css",
       "icon.css",
       "segmented.css",
       "stat.css",
-      "table.css"
+      "table.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "02-format.js",
@@ -241,10 +287,10 @@
     "css": [
       "00-base.css",
       "avatar.css",
-      "button-group.css",
       "button.css",
       "chat.css",
-      "icon.css"
+      "icon.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "01-icons.js",
@@ -265,10 +311,10 @@
     "css": [
       "00-base.css",
       "avatar.css",
-      "button-group.css",
       "button.css",
       "chat.css",
-      "icon.css"
+      "icon.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "01-icons.js",
@@ -288,7 +334,8 @@
   "Checkbox": {
     "css": [
       "00-base.css",
-      "check.css"
+      "check.css",
+      "zz-reduced-motion.css"
     ],
     "js": [],
     "icons": []
@@ -296,12 +343,11 @@
   "Cluster": {
     "css": [
       "00-base.css",
-      "button-group.css",
       "button.css",
       "cluster.css",
-      "datatable.css",
       "field.css",
-      "tag.css"
+      "tag.css",
+      "zz-reduced-motion.css"
     ],
     "js": [],
     "icons": []
@@ -311,7 +357,8 @@
       "00-base.css",
       "button.css",
       "code-block.css",
-      "icon.css"
+      "icon.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "01-icons.js",
@@ -327,11 +374,13 @@
   "Combobox": {
     "css": [
       "00-base.css",
+      "button.css",
       "combobox.css",
       "field.css",
       "icon.css",
       "listbox.css",
-      "spinner.css"
+      "spinner.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "01-icons.js",
@@ -350,10 +399,13 @@
   "CommandPalette": {
     "css": [
       "00-base.css",
-      "button-group.css",
+      "button.css",
       "command-palette.css",
+      "empty.css",
       "icon.css",
-      "kbd.css"
+      "kbd.css",
+      "tooltip.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "01-icons.js",
@@ -369,10 +421,10 @@
     "css": [
       "00-base.css",
       "avatar.css",
-      "button-group.css",
       "button.css",
       "chat.css",
-      "icon.css"
+      "icon.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "01-icons.js",
@@ -391,9 +443,9 @@
   "Container": {
     "css": [
       "00-base.css",
-      "button-group.css",
       "button.css",
-      "container.css"
+      "container.css",
+      "zz-reduced-motion.css"
     ],
     "js": [],
     "icons": []
@@ -404,7 +456,9 @@
       "context-menu.css",
       "icon.css",
       "kbd.css",
-      "menu.css"
+      "menu.css",
+      "tooltip.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "01-icons.js",
@@ -424,10 +478,9 @@
     "css": [
       "00-base.css",
       "badge.css",
-      "button-group.css",
       "button.css",
-      "chart.css",
       "check.css",
+      "context-menu.css",
       "datatable.css",
       "empty.css",
       "field.css",
@@ -437,7 +490,8 @@
       "skeleton.css",
       "table.css",
       "tabs.css",
-      "tag.css"
+      "tag.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "datatable.js",
@@ -451,6 +505,7 @@
       "check",
       "columns",
       "dots-three-vertical",
+      "export",
       "magnifying-glass",
       "tray"
     ]
@@ -458,14 +513,26 @@
   "DateInput": {
     "css": [
       "00-base.css",
+      "badge.css",
       "button.css",
       "calendar.css",
+      "code-block.css",
       "date-input.css",
+      "date-range-input.css",
+      "datetime-input.css",
+      "diagram.css",
       "field.css",
       "icon.css",
-      "popover.css"
+      "mermaid.css",
+      "popover.css",
+      "segmented.css",
+      "table.css",
+      "tabs.css",
+      "time-input.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
+      "00-core.js",
       "04-date-util.js",
       "calendar.js",
       "date-input.js"
@@ -478,14 +545,25 @@
   "DateRangeInput": {
     "css": [
       "00-base.css",
+      "badge.css",
       "button.css",
       "calendar.css",
+      "code-block.css",
+      "date-input.css",
       "date-range-input.css",
+      "diagram.css",
       "field.css",
       "icon.css",
-      "popover.css"
+      "mermaid.css",
+      "popover.css",
+      "segmented.css",
+      "table.css",
+      "tabs.css",
+      "time-input.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
+      "00-core.js",
       "04-date-util.js",
       "calendar.js",
       "date-range-input.js"
@@ -498,16 +576,26 @@
   "DateTimeInput": {
     "css": [
       "00-base.css",
+      "badge.css",
       "button.css",
       "calendar.css",
+      "code-block.css",
       "date-input.css",
+      "date-range-input.css",
       "datetime-input.css",
+      "diagram.css",
       "field.css",
       "icon.css",
+      "mermaid.css",
       "popover.css",
-      "time-input.css"
+      "segmented.css",
+      "table.css",
+      "tabs.css",
+      "time-input.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
+      "00-core.js",
       "04-date-util.js",
       "calendar.js",
       "date-input.js",
@@ -524,7 +612,8 @@
     "css": [
       "00-base.css",
       "diagram.css",
-      "text.css"
+      "text.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "diagram-render.js"
@@ -534,10 +623,11 @@
   "Dialog": {
     "css": [
       "00-base.css",
-      "app-shell.css",
-      "button-group.css",
+      "button.css",
       "dialog.css",
-      "icon.css"
+      "drawer.css",
+      "icon.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "dialog.js"
@@ -549,12 +639,12 @@
   "Divider": {
     "css": [
       "00-base.css",
-      "button-group.css",
       "button.css",
       "cluster.css",
       "divider.css",
       "field.css",
-      "stack.css"
+      "stack.css",
+      "zz-reduced-motion.css"
     ],
     "js": [],
     "icons": []
@@ -562,12 +652,12 @@
   "Drawer": {
     "css": [
       "00-base.css",
-      "app-shell.css",
-      "button-group.css",
+      "button.css",
       "dialog.css",
       "drawer.css",
       "field.css",
-      "icon.css"
+      "icon.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "01-icons.js",
@@ -582,9 +672,10 @@
   "EmptyState": {
     "css": [
       "00-base.css",
-      "button-group.css",
+      "button.css",
       "empty.css",
-      "icon.css"
+      "icon.css",
+      "zz-reduced-motion.css"
     ],
     "js": [],
     "icons": [
@@ -598,9 +689,11 @@
     "css": [
       "00-base.css",
       "button.css",
+      "field.css",
       "icon.css",
       "progress.css",
-      "upload.css"
+      "upload.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "upload.js"
@@ -613,29 +706,45 @@
   "FilterBar": {
     "css": [
       "00-base.css",
-      "button-group.css",
+      "bottom-sheet.css",
       "button.css",
       "field.css",
       "filter-bar.css",
       "icon.css",
-      "tag.css"
+      "listbox.css",
+      "multi-select.css",
+      "spinner.css",
+      "tag.css",
+      "zz-reduced-motion.css"
     ],
-    "js": [],
+    "js": [
+      "01-icons.js",
+      "03-listbox.js",
+      "bottom-sheet.js",
+      "filter-bar.js",
+      "multi-select.js"
+    ],
     "icons": [
-      "magnifying-glass"
+      "caret-down",
+      "check",
+      "export",
+      "funnel",
+      "magnifying-glass",
+      "plus",
+      "trash",
+      "x"
     ]
   },
   "FormLayout": {
     "css": [
       "00-base.css",
       "alert.css",
-      "button-group.css",
       "button.css",
       "check.css",
-      "datatable.css",
       "field.css",
       "form-layout.css",
-      "icon.css"
+      "icon.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "form-layout.js"
@@ -647,9 +756,9 @@
   "Grid": {
     "css": [
       "00-base.css",
-      "datatable.css",
       "field.css",
-      "grid.css"
+      "grid.css",
+      "zz-reduced-motion.css"
     ],
     "js": [],
     "icons": []
@@ -658,9 +767,9 @@
     "css": [
       "00-base.css",
       "badge.css",
-      "button-group.css",
       "button.css",
-      "heading.css"
+      "heading.css",
+      "zz-reduced-motion.css"
     ],
     "js": [],
     "icons": []
@@ -669,10 +778,10 @@
     "css": [
       "00-base.css",
       "avatar.css",
-      "button-group.css",
       "button.css",
       "hover-card.css",
-      "link.css"
+      "link.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "hover-card.js"
@@ -682,7 +791,8 @@
   "Icon": {
     "css": [
       "00-base.css",
-      "icon.css"
+      "icon.css",
+      "zz-reduced-motion.css"
     ],
     "js": [],
     "icons": [
@@ -744,13 +854,13 @@
     "css": [
       "00-base.css",
       "badge.css",
-      "button-group.css",
       "button.css",
       "card.css",
       "icon.css",
       "inline-confirm.css",
       "metadata-list.css",
-      "section.css"
+      "section.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "01-icons.js",
@@ -765,7 +875,9 @@
     "css": [
       "00-base.css",
       "kbd.css",
-      "text.css"
+      "text.css",
+      "tooltip.css",
+      "zz-reduced-motion.css"
     ],
     "js": [],
     "icons": []
@@ -773,7 +885,8 @@
   "Link": {
     "css": [
       "00-base.css",
-      "link.css"
+      "link.css",
+      "zz-reduced-motion.css"
     ],
     "js": [],
     "icons": []
@@ -786,7 +899,8 @@
       "empty.css",
       "icon.css",
       "list.css",
-      "skeleton.css"
+      "skeleton.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "list.js"
@@ -805,13 +919,15 @@
       "button.css",
       "code-block.css",
       "diagram.css",
+      "field.css",
       "icon.css",
       "mermaid.css",
       "prose.css",
       "skeleton.css",
       "tabs.css",
       "text.css",
-      "tooltip.css"
+      "tooltip.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "01-icons.js",
@@ -829,11 +945,13 @@
   "Menu": {
     "css": [
       "00-base.css",
-      "button-group.css",
       "button.css",
+      "context-menu.css",
       "icon.css",
       "kbd.css",
-      "menu.css"
+      "menu.css",
+      "tooltip.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "menu.js"
@@ -859,7 +977,8 @@
       "skeleton.css",
       "tabs.css",
       "text.css",
-      "tooltip.css"
+      "tooltip.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "01-icons.js",
@@ -880,7 +999,8 @@
       "button.css",
       "icon.css",
       "link.css",
-      "metadata-list.css"
+      "metadata-list.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "01-icons.js",
@@ -895,10 +1015,10 @@
   "MobileNav": {
     "css": [
       "00-base.css",
-      "button-group.css",
       "button.css",
       "icon.css",
-      "mobile-nav.css"
+      "mobile-nav.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "mobile-nav.js"
@@ -917,12 +1037,14 @@
   "MultiSelect": {
     "css": [
       "00-base.css",
+      "button.css",
       "field.css",
       "icon.css",
       "listbox.css",
       "multi-select.css",
       "spinner.css",
-      "tag.css"
+      "tag.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "01-icons.js",
@@ -943,7 +1065,8 @@
       "00-base.css",
       "field.css",
       "icon.css",
-      "number-input.css"
+      "number-input.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "01-icons.js",
@@ -957,11 +1080,11 @@
   "OtpInput": {
     "css": [
       "00-base.css",
-      "button-group.css",
       "button.css",
       "field.css",
       "icon.css",
-      "otp-input.css"
+      "otp-input.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "01-icons.js",
@@ -976,11 +1099,14 @@
     "css": [
       "00-base.css",
       "avatar.css",
-      "button-group.css",
       "button.css",
+      "date-input.css",
+      "date-range-input.css",
       "overflow-list.css",
       "popover.css",
-      "tag.css"
+      "tag.css",
+      "time-input.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "overflow-list.js"
@@ -990,10 +1116,10 @@
   "Pagination": {
     "css": [
       "00-base.css",
-      "button-group.css",
       "button.css",
       "icon.css",
-      "pagination.css"
+      "pagination.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "pagination.js"
@@ -1006,11 +1132,14 @@
   "Popover": {
     "css": [
       "00-base.css",
-      "button-group.css",
       "button.css",
       "check.css",
+      "date-input.css",
+      "date-range-input.css",
       "icon.css",
-      "popover.css"
+      "popover.css",
+      "time-input.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "popover.js"
@@ -1022,9 +1151,9 @@
   "Progress": {
     "css": [
       "00-base.css",
-      "button-group.css",
       "button.css",
-      "progress.css"
+      "progress.css",
+      "zz-reduced-motion.css"
     ],
     "js": [],
     "icons": []
@@ -1032,7 +1161,8 @@
   "Radio": {
     "css": [
       "00-base.css",
-      "check.css"
+      "check.css",
+      "zz-reduced-motion.css"
     ],
     "js": [],
     "icons": []
@@ -1041,7 +1171,8 @@
     "css": [
       "00-base.css",
       "link.css",
-      "row-list.css"
+      "row-list.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "row-list.js"
@@ -1052,10 +1183,10 @@
     "css": [
       "00-base.css",
       "badge.css",
-      "button-group.css",
       "button.css",
       "list.css",
-      "scroll-area.css"
+      "scroll-area.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "scroll-area.js"
@@ -1065,9 +1196,10 @@
   "Section": {
     "css": [
       "00-base.css",
-      "button-group.css",
       "button.css",
-      "section.css"
+      "section-summary.css",
+      "section.css",
+      "zz-reduced-motion.css"
     ],
     "js": [],
     "icons": []
@@ -1077,7 +1209,8 @@
       "00-base.css",
       "list.css",
       "section-summary.css",
-      "section.css"
+      "section.css",
+      "zz-reduced-motion.css"
     ],
     "js": [],
     "icons": []
@@ -1086,7 +1219,8 @@
     "css": [
       "00-base.css",
       "icon.css",
-      "segmented.css"
+      "segmented.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "segmented.js"
@@ -1105,9 +1239,9 @@
   "Select": {
     "css": [
       "00-base.css",
-      "datatable.css",
       "field.css",
-      "icon.css"
+      "icon.css",
+      "zz-reduced-motion.css"
     ],
     "js": [],
     "icons": [
@@ -1120,7 +1254,8 @@
       "00-base.css",
       "badge.css",
       "icon.css",
-      "selectable-card.css"
+      "selectable-card.css",
+      "zz-reduced-motion.css"
     ],
     "js": [],
     "icons": [
@@ -1133,7 +1268,8 @@
       "00-base.css",
       "badge.css",
       "icon.css",
-      "sidebar.css"
+      "sidebar.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "sidebar.js"
@@ -1151,9 +1287,10 @@
   "Skeleton": {
     "css": [
       "00-base.css",
-      "button-group.css",
+      "button.css",
       "card.css",
-      "skeleton.css"
+      "skeleton.css",
+      "zz-reduced-motion.css"
     ],
     "js": [],
     "icons": []
@@ -1161,7 +1298,8 @@
   "Slider": {
     "css": [
       "00-base.css",
-      "slider.css"
+      "slider.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "slider.js"
@@ -1171,7 +1309,9 @@
   "Spinner": {
     "css": [
       "00-base.css",
-      "spinner.css"
+      "button.css",
+      "spinner.css",
+      "zz-reduced-motion.css"
     ],
     "js": [],
     "icons": []
@@ -1180,9 +1320,9 @@
     "css": [
       "00-base.css",
       "check.css",
-      "datatable.css",
       "field.css",
-      "stack.css"
+      "stack.css",
+      "zz-reduced-motion.css"
     ],
     "js": [],
     "icons": []
@@ -1190,13 +1330,13 @@
   "Stat": {
     "css": [
       "00-base.css",
-      "button-group.css",
       "button.css",
       "chart.css",
       "icon.css",
       "segmented.css",
       "stat.css",
-      "table.css"
+      "table.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "02-format.js",
@@ -1211,7 +1351,8 @@
   "StatusBar": {
     "css": [
       "00-base.css",
-      "status-bar.css"
+      "status-bar.css",
+      "zz-reduced-motion.css"
     ],
     "js": [],
     "icons": []
@@ -1219,9 +1360,9 @@
   "StatusDot": {
     "css": [
       "00-base.css",
-      "button-group.css",
       "button.css",
-      "status-dot.css"
+      "status-dot.css",
+      "zz-reduced-motion.css"
     ],
     "js": [],
     "icons": []
@@ -1229,9 +1370,9 @@
   "Stepper": {
     "css": [
       "00-base.css",
-      "button-group.css",
       "button.css",
-      "stepper.css"
+      "stepper.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "stepper.js"
@@ -1241,7 +1382,9 @@
   "Switch": {
     "css": [
       "00-base.css",
-      "switch.css"
+      "check.css",
+      "switch.css",
+      "zz-reduced-motion.css"
     ],
     "js": [],
     "icons": []
@@ -1250,14 +1393,14 @@
     "css": [
       "00-base.css",
       "badge.css",
-      "button-group.css",
       "button.css",
-      "chart.css",
       "check.css",
+      "datatable.css",
       "empty.css",
       "icon.css",
       "skeleton.css",
-      "table.css"
+      "table.css",
+      "zz-reduced-motion.css"
     ],
     "js": [],
     "icons": [
@@ -1270,7 +1413,8 @@
     "css": [
       "00-base.css",
       "badge.css",
-      "tabs.css"
+      "tabs.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "tabs.js"
@@ -1281,7 +1425,8 @@
     "css": [
       "00-base.css",
       "icon.css",
-      "tag.css"
+      "tag.css",
+      "zz-reduced-motion.css"
     ],
     "js": [],
     "icons": [
@@ -1291,14 +1436,14 @@
   "TagInput": {
     "css": [
       "00-base.css",
-      "button-group.css",
       "button.css",
       "field.css",
       "icon.css",
       "listbox.css",
       "spinner.css",
       "tag-input.css",
-      "tag.css"
+      "tag.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "01-icons.js",
@@ -1317,10 +1462,8 @@
     "css": [
       "00-base.css",
       "alert.css",
-      "button-group.css",
       "button.css",
       "check.css",
-      "datatable.css",
       "divider.css",
       "field.css",
       "heading.css",
@@ -1328,7 +1471,8 @@
       "link.css",
       "spinner.css",
       "text.css",
-      "toast.css"
+      "toast.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "01-icons.js",
@@ -1347,7 +1491,6 @@
       "app-shell.css",
       "avatar.css",
       "badge.css",
-      "button-group.css",
       "button.css",
       "card.css",
       "chart.css",
@@ -1358,12 +1501,14 @@
       "icon.css",
       "link.css",
       "list.css",
+      "section-summary.css",
       "section.css",
       "segmented.css",
       "sidebar.css",
       "stat.css",
       "status-bar.css",
-      "table.css"
+      "table.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "01-icons.js",
@@ -1396,7 +1541,6 @@
       "00-base.css",
       "app-shell.css",
       "avatar.css",
-      "button-group.css",
       "button.css",
       "check.css",
       "dialog.css",
@@ -1407,10 +1551,12 @@
       "link.css",
       "list.css",
       "progress.css",
+      "section-summary.css",
       "section.css",
       "sidebar.css",
       "stack.css",
-      "toast.css"
+      "toast.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "01-icons.js",
@@ -1436,14 +1582,15 @@
   "TemplateError": {
     "css": [
       "00-base.css",
-      "button-group.css",
+      "button.css",
       "heading.css",
       "icon.css",
       "link.css",
       "spinner.css",
       "tabs.css",
       "text.css",
-      "toast.css"
+      "toast.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "tabs.js",
@@ -1456,17 +1603,16 @@
       "00-base.css",
       "alert.css",
       "breadcrumb.css",
-      "button-group.css",
       "button.css",
       "check.css",
       "container.css",
-      "datatable.css",
       "field.css",
       "form-layout.css",
       "heading.css",
       "icon.css",
       "spinner.css",
-      "toast.css"
+      "toast.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "form-layout.js",
@@ -1485,9 +1631,8 @@
       "avatar.css",
       "badge.css",
       "breadcrumb.css",
-      "button-group.css",
       "button.css",
-      "chart.css",
+      "context-menu.css",
       "datatable.css",
       "dialog.css",
       "drawer.css",
@@ -1500,13 +1645,15 @@
       "menu.css",
       "metadata-list.css",
       "pagination.css",
+      "section-summary.css",
       "section.css",
       "sidebar.css",
       "skeleton.css",
       "stack.css",
       "table.css",
       "tag.css",
-      "toast.css"
+      "toast.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "01-icons.js",
@@ -1542,21 +1689,22 @@
       "00-base.css",
       "app-shell.css",
       "avatar.css",
-      "button-group.css",
       "button.css",
-      "datatable.css",
+      "check.css",
       "dialog.css",
       "drawer.css",
       "field.css",
       "form-layout.css",
       "icon.css",
       "list.css",
+      "section-summary.css",
       "section.css",
       "sidebar.css",
       "spinner.css",
       "switch.css",
       "text.css",
-      "toast.css"
+      "toast.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "01-icons.js",
@@ -1582,7 +1730,9 @@
   "Text": {
     "css": [
       "00-base.css",
-      "text.css"
+      "field.css",
+      "text.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "02-format.js"
@@ -1592,10 +1742,11 @@
   "TextField": {
     "css": [
       "00-base.css",
-      "button-group.css",
-      "datatable.css",
+      "button.css",
+      "check.css",
       "field.css",
-      "icon.css"
+      "icon.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "field.js"
@@ -1608,25 +1759,42 @@
   "TimeInput": {
     "css": [
       "00-base.css",
+      "badge.css",
       "button.css",
+      "calendar.css",
+      "code-block.css",
+      "date-input.css",
+      "date-range-input.css",
+      "datetime-input.css",
+      "diagram.css",
       "field.css",
       "icon.css",
+      "mermaid.css",
       "popover.css",
-      "time-input.css"
+      "segmented.css",
+      "table.css",
+      "tabs.css",
+      "time-input.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
+      "00-core.js",
       "04-date-util.js",
+      "calendar.js",
       "time-input.js"
     ],
-    "icons": []
+    "icons": [
+      "caret-left",
+      "caret-right"
+    ]
   },
   "Timeline": {
     "css": [
       "00-base.css",
       "avatar.css",
-      "button-group.css",
       "button.css",
-      "timeline.css"
+      "timeline.css",
+      "zz-reduced-motion.css"
     ],
     "js": [],
     "icons": []
@@ -1634,11 +1802,11 @@
   "Timer": {
     "css": [
       "00-base.css",
-      "button-group.css",
       "button.css",
       "icon.css",
       "text.css",
-      "timer.css"
+      "timer.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "timer.js"
@@ -1652,10 +1820,10 @@
   "Timestamp": {
     "css": [
       "00-base.css",
-      "button-group.css",
       "button.css",
       "text.css",
-      "timestamp.css"
+      "timestamp.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "02-format.js",
@@ -1666,9 +1834,10 @@
   "Toast": {
     "css": [
       "00-base.css",
-      "button-group.css",
+      "button.css",
       "icon.css",
-      "toast.css"
+      "toast.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "toast.js"
@@ -1679,7 +1848,8 @@
     "css": [
       "00-base.css",
       "icon.css",
-      "toggle-button.css"
+      "toggle-button.css",
+      "zz-reduced-motion.css"
     ],
     "js": [],
     "icons": [
@@ -1696,7 +1866,8 @@
       "00-base.css",
       "icon.css",
       "toggle-button.css",
-      "toggle-group.css"
+      "toggle-group.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "01-icons.js",
@@ -1714,14 +1885,15 @@
   "Toolbar": {
     "css": [
       "00-base.css",
-      "button-group.css",
       "button.css",
+      "context-menu.css",
       "icon.css",
       "menu.css",
       "segmented.css",
       "toggle-button.css",
       "toggle-group.css",
-      "toolbar.css"
+      "toolbar.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "01-icons.js",
@@ -1753,7 +1925,8 @@
       "button.css",
       "icon.css",
       "kbd.css",
-      "tooltip.css"
+      "tooltip.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "tooltip.js"
@@ -1768,12 +1941,13 @@
     "css": [
       "00-base.css",
       "avatar.css",
-      "button-group.css",
       "button.css",
+      "context-menu.css",
       "icon.css",
       "menu.css",
       "mobile-nav.css",
-      "top-nav.css"
+      "top-nav.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "menu.js",
@@ -1800,7 +1974,8 @@
       "00-base.css",
       "check.css",
       "icon.css",
-      "tree-list.css"
+      "tree-list.css",
+      "zz-reduced-motion.css"
     ],
     "js": [
       "01-icons.js",

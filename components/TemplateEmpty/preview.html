@@ -1,7 +1,9 @@
 <!-- @dsCard group="Templates" height=780 page -->
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><title>TemplateEmpty — preview</title><meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<html lang="ko"><head>
+<script src="../standalone.js"></script><meta charset="utf-8"><title>TemplateEmpty — preview</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
   .pv-device { height: calc(100vh - 2 * var(--space-16)); min-height: 480px; border: 1px solid var(--border-strong); border-radius: var(--radius-lg); overflow: hidden; }
@@ -84,22 +86,22 @@
 </div>
 
 <script>
-(function () {
+(() => {
   function start() {
-    var boxes = [].slice.call(document.querySelectorAll("[data-step]"));
-    var bar = document.getElementById("em-bar"), val = document.getElementById("em-pv"), count = document.getElementById("em-count");
-    var done = false;
+    const boxes = [].slice.call(document.querySelectorAll("[data-step]"));
+    const bar = document.getElementById("em-bar"), val = document.getElementById("em-pv"), count = document.getElementById("em-count");
+    let done = false;
     function update() {
-      var n = boxes.filter(function (b) { return b.checked; }).length;
-      var pct = Math.round(n / boxes.length * 100);
+      const n = boxes.filter(b => b.checked).length;
+      const pct = Math.round(n / boxes.length * 100);
       bar.setAttribute("aria-valuenow", pct); bar.style.setProperty("--_v", n / boxes.length);
       val.textContent = Armatura.format.percent(n / boxes.length);
-      count.textContent = n + " / " + boxes.length;
+      count.textContent = `${n} / ${boxes.length}`;
       if (n === boxes.length && !done) { done = true; Armatura.toast.show({ tone: "success", title: "준비를 마쳤습니다", text: "이제 첫 프로젝트를 시작해 보세요." }); }
       if (n < boxes.length) done = false;
     }
-    boxes.forEach(function (b) { b.addEventListener("change", update); });
-    document.getElementById("em-new").addEventListener("click", function () {
+    boxes.forEach(b => { b.addEventListener("change", update); });
+    document.getElementById("em-new").addEventListener("click", () => {
       Armatura.toast.show({ tone: "info", title: "새 프로젝트 화면은 이 견본에 없습니다" });
     });
     update();

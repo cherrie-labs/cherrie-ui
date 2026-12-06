@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko" data-ui-now="2026-12-04T14:00:00+09:00">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>변경 기록 — 잇다 문서</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../tokens.css">
+<link rel="stylesheet" href="../../../components/bundle.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body class="ui-root">
+<div class="app-docs" data-page="changelog">
+  <a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
+  <div data-shell="top"></div>
+  <div id="banner"></div>
+  <div class="app-docs__grid">
+    <aside class="app-docs__side" data-shell="side"></aside>
+    <main class="app-docs__main" id="main" tabindex="-1">
+      <div class="app-docs__body">
+        <div data-shell="crumb"></div>
+        <div id="view" class="ui-stack ui-stack--24">
+          <div class="ui-stack ui-stack--16" aria-hidden="true">
+            <span class="ui-skeleton ui-skeleton--title"></span>
+            <span class="ui-skeleton ui-skeleton--text"></span>
+            <span class="ui-skeleton ui-skeleton--text"></span>
+            <span class="ui-skeleton ui-skeleton--block"></span>
+          </div>
+          <span class="ui-sr-only">불러오는 중</span>
+        </div>
+        <div id="pager"></div>
+      </div>
+    </main>
+    <aside class="app-docs__toc" id="toc"></aside>
+  </div>
+</div>
+
+<template id="doc">
+  <div class="ui-heading-group">
+    <p class="ui-heading__eyebrow">변경 기록</p>
+    <h1 class="ui-heading ui-heading--1">변경 기록</h1>
+    <p class="ui-heading__desc" id="cl-desc">버전마다 더한 것, 바꾼 것, 고친 것을 적습니다. 위가 최신입니다.</p>
+  </div>
+
+  <article class="ui-prose">
+    <h2 id="versions">버전 기록</h2>
+    <ol class="ui-timeline" id="releases"></ol>
+
+    <h2 id="migrate">2.x에서 3.0으로 옮기기</h2>
+    <p>3.0은 콜백 인자를 없애고 모든 함수가 Promise를 돌려주게 바꿨습니다. 대부분은 아래 두 줄처럼 고치면 됩니다.</p>
+    <figure class="ui-code-block ui-code-block--numbered" data-ui="code-block" data-file="migrate.js" data-lang="javascript" data-diff><pre><code>- remind({ at, message }, function (err, reminder) {
+-   if (err) return handle(err);
+-   save(reminder.id);
+- });
++ const reminder = await createReminder({ at, message });
++ save(reminder.id);</code></pre></figure>
+  </article>
+</template>
+
+<script src="assets/data/site.js"></script>
+<script src="assets/shell.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/highlight.min.js"></script>
+<script src="../../../components/bundle.js"></script>
+<script src="../shared/lib/faker-ko-10.6.0.min.js"></script>
+<script src="../shared/images.js"></script>
+<script src="assets/data/generate.js"></script>
+<script src="assets/app.js"></script>
+<script>
+/* 변경 기록: 손으로 적은 버전·변경에, faker 로 흩뿌린 기여한 사람과 PR 번호를 붙여 그린다 */
+Docs.boot((data, view) => {
+  const F = Armatura.format, esc = Docs.esc;
+  const KIND = { added: "추가", changed: "바뀜", fixed: "고침", deprecated: "쓰지 않음", removed: "없앰" };
+
+  /* 기여한 사람 아바타. shared/images.js(SampleImages.people)가 있으면 사진, 없으면 성 한 글자 */
+  const personIndex = {};
+
+  let nextPerson = 0;
+  function photo(name) {
+    const list = window.SampleImages && window.SampleImages.people;
+    if (!list || !list.length) return null;
+    if (!(name in personIndex)) personIndex[name] = nextPerson++;
+    const p = list[personIndex[name] % list.length];
+    return typeof p === "string" ? p : p && (p.src || p.url);
+  }
+  function avatars(names) {
+    const shown = names.slice(0, 3), rest = names.length - shown.length;
+    return `<span class="ui-avatar-stack" role="group" aria-label="${esc(`${names.length}명`)}">${shown.map(n => {
+  const src = photo(n);
+  return `<span class="ui-avatar ui-avatar--sm" role="img" aria-label="${esc(n)}">${src ? `<img src="${esc(src)}" alt="">` : esc(n.charAt(0))}</span>`;
+}).join("")}${rest > 0 ? `<span class="ui-avatar ui-avatar--sm ui-avatar--more" role="img" aria-label="외 ${rest}명">+${rest}</span>` : ""}</span>`;
+  }
+  const latest = data.releases.filter(r => !r.next)[0];
+  view.querySelector("#cl-desc").textContent = `버전마다 더한 것, 바꾼 것, 고친 것을 적습니다. 위가 최신입니다. 최신 ${latest.version} 버전이 ${F.date(latest.at, "long")}에 나왔습니다(${Math.round((data.NOW - latest.at) / 864e5)}일 전).`;
+  view.querySelector("#releases").innerHTML = data.releases.map(r => {
+    const tone = r.next ? "info" : r.breaking ? "warning" : "";
+    const people = r.people.slice(0, 2).join(", ") + (r.people.length > 2 ? ` 외 ${r.people.length - 2}명` : "");
+    return `<li class="ui-timeline__item${tone ? ` ui-timeline__item--${tone}` : ""}"${r.next ? ' aria-current="step"' : ""}><span class="ui-timeline__dot"></span><div class="ui-timeline__body">${r.at ? `<time class="ui-timeline__time" datetime="${new Date(r.at).toISOString()}">${F.date(r.at, "long")}</time>` : '<span class="ui-timeline__time">날짜 미정</span>'}<p class="ui-timeline__title">${esc(r.next ? `${r.version} · ${r.title}` : r.version)}${r.breaking ? ' <span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>호환 깨짐</span>' : ""}</p><ul class="app-changes">${r.changes.map(c => `<li><span class="ui-tag">${KIND[c.kind]}</span><span class="ui-text ui-text--sm">${esc(c.text)}${c.pr ? ` <span class="ui-text--muted">#${c.pr}</span>` : ""}</span></li>`).join("")}</ul><span class="ui-timeline__who">${avatars(r.people)}${r.next ? "만드는 사람 " : "기여한 사람 "}${esc(people)}</span></div></li>`;
+  }).join("");
+});
+</script>
+</body>
+</html>

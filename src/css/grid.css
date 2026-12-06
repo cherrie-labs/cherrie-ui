@@ -18,8 +18,10 @@
 .ui-grid__span-4 { grid-column: span 4; }
 .ui-grid__span-5 { grid-column: span 5; }
 .ui-grid__span-6 { grid-column: span 6; }
+.ui-grid__span-7 { grid-column: span 7; }
 .ui-grid__span-8 { grid-column: span 8; }
 .ui-grid__span-9 { grid-column: span 9; }
+.ui-grid__span-10 { grid-column: span 10; }
 .ui-grid__span-12 { grid-column: 1 / -1; }
 .ui-grid__full { grid-column: 1 / -1; }
 /* 휴대폰(768px 미만)에서는 고정 열이 모두 한 열이 되고, 칸 걸치기는 풀린다 */

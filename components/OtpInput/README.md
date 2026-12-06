@@ -12,7 +12,7 @@
   <span class="ui-field__label" id="code-l">인증번호 6자리</span>
   <div class="ui-otp-input" data-ui="otp-input" data-length="6" data-name="code" data-timer="180" role="group" aria-labelledby="code-l">
     <div class="ui-otp-input__resend">
-      <span>남은 시간 <span class="numeric" data-otp-timer>03:00</span></span>
+      <span>남은 시간 <span class="ui-type-numeric" data-otp-timer>03:00</span></span>
       <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-otp-resend disabled>다시 보내기</button>
     </div>
   </div>
@@ -31,6 +31,7 @@
 - 틀리면 `Armatura.otpInput.setError(el, 문장)`: 칸이 `danger` 테두리가 되고 좌우로 흔들리며(`ui-shake`) 오류 문장이 뜬다. 다시 치면 오류가 걷힌다.
 - 다시 보내기: `ui-otp:resend`를 받아 소비자가 발송하고 `startTimer(el, 초)`를 부른다. 만료 때 `ui-otp:expire`.
 - 명령형: `getValue·setError·clearError·reset·focus·startTimer·refresh`.
+- 칸에 포커스가 오면 값을 고르지만 선택 강조는 그리지 않는다(`::selection` 투명). 오류 칸의 포커스 링은 `focus-ring-danger`라 오류 테두리와 같은 색이고, 테두리 위에 겹쳐 그려 칸이 두 겹 선으로 보이지 않는다(2026-12-06).
 
 ## 움직임
 
@@ -51,3 +52,9 @@
 - 칸을 영문·기호 입력에 쓰지 않는다.
 - 붙여넣기를 막지 않는다. 비밀번호 관리자와 문자 자동 채움이 쓴다.
 - 틀렸을 때 말없이 칸만 비우지 않는다. 이유를 문장으로 쓴다.
+
+## 좁은 폭·손가락 화면
+
+- 480px 이하(390px 포함)에서 칸 폭은 `control-md`, 높이는 `control-lg`, 칸 사이는 `space-4`로 줄어든다. 여섯 칸이 손가락 화면(44px)에서도 288px 안에 들어간다.
+- 칸 테두리는 `control-border`(바탕과 3:1 이상)다. hover 때 진해지는 테두리는 마우스가 있는 화면에만 생긴다.
+- 고대비 모드(`forced-colors: active`)에서는 포커스 윤곽을 시스템 강조색(`Highlight`)으로 그린다.

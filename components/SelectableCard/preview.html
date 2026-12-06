@@ -2,10 +2,12 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script src="../standalone.js"></script>
 <meta charset="utf-8">
 <title>SelectableCard — preview</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
   .pv-stack { display: grid; gap: var(--space-24); }
@@ -46,9 +48,9 @@
 </div>
 <script>
   function report() {
-    var plan = document.querySelector('input[name="pv-plan"]:checked');
-    var ship = Array.prototype.map.call(document.querySelectorAll('input[name="pv-ship"]:checked'), function (i) { return i.value; });
-    document.getElementById("pv-out").textContent = "요금제 " + (plan ? plan.value : "—") + " · 배송 " + (ship.join(", ") || "—");
+    const plan = document.querySelector('input[name="pv-plan"]:checked');
+    const ship = Array.prototype.map.call(document.querySelectorAll('input[name="pv-ship"]:checked'), i => i.value);
+    document.getElementById("pv-out").textContent = `요금제 ${plan ? plan.value : "—"} · 배송 ${ship.join(", ") || "—"}`;
   }
   document.addEventListener("change", report);
   report();

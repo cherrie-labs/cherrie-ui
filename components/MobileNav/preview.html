@@ -1,12 +1,14 @@
 <!-- @dsCard group="Navigation" height=720 -->
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><title>MobileNav — preview</title><meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<html lang="ko"><head>
+<script src="../standalone.js"></script><meta charset="utf-8"><title>MobileNav — preview</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-page { display: grid; gap: var(--space-16); justify-items: start; }
+  .pv-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-16); justify-items: start; }
   .pv-cap { margin: 0; font: 500 12px/16px var(--font-sans); color: var(--text-3); }
-  .pv-phone { position: relative; display: flex; flex-direction: column; width: 360px; max-width: 100%; height: 520px; border: 1px solid var(--border-strong); border-radius: var(--radius-xl); overflow: hidden; container-type: inline-size; contain: layout; background: var(--bg); }
+  .pv-phone { position: relative; display: flex; flex-direction: column; width: 390px; max-width: 100%; height: 520px; border: 1px solid var(--border-strong); border-radius: var(--radius-xl); overflow: hidden; container-type: inline-size; contain: layout; background: var(--bg); }
   .pv-top { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); height: 56px; padding: 0 var(--space-16); background: var(--surface); border-bottom: 1px solid var(--border); }
   .pv-top h1 { margin: 0; font: 600 16px/24px var(--font-display); color: var(--text); }
   .pv-screen { flex: 1; min-height: 0; overflow-y: auto; padding: var(--space-16); }
@@ -52,13 +54,13 @@
   </div>
 </div>
 <script>
-  (function () {
-    var texts = { "홈": "아래 탭에서 화면을 고릅니다. 선택한 탭은 아이콘이 채워지고 글자가 강조색이 됩니다.", "검색": "찾을 말을 입력하는 화면입니다.", "메시지": "받은 메시지가 모이는 화면입니다.", "알림": "새 소식이 모이는 화면입니다.", "내 정보": "계정과 설정을 바꾸는 화면입니다." };
-    document.querySelector(".pv-phone").addEventListener("ui-mobile-nav:select", function (e) {
-      var name = e.detail.item.querySelector(".ui-mobile-nav__label").textContent;
+  (() => {
+    const texts = { "홈": "아래 탭에서 화면을 고릅니다. 선택한 탭은 아이콘이 채워지고 글자가 강조색이 됩니다.", "검색": "찾을 말을 입력하는 화면입니다.", "메시지": "받은 메시지가 모이는 화면입니다.", "알림": "새 소식이 모이는 화면입니다.", "내 정보": "계정과 설정을 바꾸는 화면입니다." };
+    document.querySelector(".pv-phone").addEventListener("ui-mobile-nav:select", e => {
+      const name = e.detail.item.querySelector(".ui-mobile-nav__label").textContent;
       document.getElementById("mn-title").textContent = name; document.getElementById("mn-head").textContent = name; document.getElementById("mn-text").textContent = texts[name];
     });
-    document.addEventListener("click", function (e) { if (e.target.closest("a[href='#']")) e.preventDefault(); });
+    document.addEventListener("click", e => { if (e.target.closest("a[href='#']")) e.preventDefault(); });
   })();
 </script>
 </body></html>

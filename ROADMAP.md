@@ -46,3 +46,9 @@
 
 ## 하지 않는 것
 Rich Text Editor, Power Search, Carousel, Lightbox, Resize Handle, 가상 스크롤, 열 너비 끌기, 5차 전부.
+
+밀도 토큰(화면 전체를 촘촘하게 바꾸는 스위치)도 만들지 않는다(2026-12-06 확인). 데이터 화면은 `ui-table--compact`를 기본으로 고른다(`patterns.md`의 「데이터 화면의 밀도」).
+
+## 미룬 것
+- [ ] 판 태그(git tag). 지금은 `CHANGELOG.md`만 둔다. 태그는 사용자가 정할 때 단다.
+- [ ] 샘플 사이트 상품 사진 교체. 맞는 사진 원천이 없다(`README.md`의 「사진」).

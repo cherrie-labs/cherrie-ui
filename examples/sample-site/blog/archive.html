@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko" data-ui-now="2026-12-04T14:00:00+09:00">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>보관함 — 느린 기록</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../tokens.css">
+<link rel="stylesheet" href="../../../components/bundle.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body class="ui-root" data-page="archive">
+<div data-shell="top"></div>
+<main class="ui-container app-main" id="main">
+  <div id="view">
+    <div class="ui-stack ui-stack--24" aria-hidden="true">
+      <span class="ui-skeleton ui-skeleton--title"></span>
+      <span class="ui-skeleton ui-skeleton--block"></span>
+      <span class="ui-skeleton ui-skeleton--block"></span>
+    </div>
+    <span class="ui-sr-only">불러오는 중</span>
+  </div>
+</main>
+<footer class="app-footer" data-shell="foot"></footer>
+
+<script src="../shared/sample-link.js"></script>
+<script src="assets/shell.js"></script>
+<script src="../../../components/bundle.js"></script>
+<script src="../shared/lib/faker-ko-10.6.0.min.js"></script>
+<script src="../shared/images.js"></script>
+<script src="assets/data/posts.js"></script>
+<script src="assets/data/comments.js"></script>
+<script src="assets/data/generate.js"></script>
+<script src="assets/app.js"></script>
+<script>
+App.boot((data, view) => {
+  const F = Armatura.format, esc = App.esc;
+  const posts = data.posts;
+
+  if (!posts.length) {
+    view.innerHTML = `<div class="ui-stack ui-stack--32"><div class="ui-heading-group"><h1 class="ui-heading ui-heading--1">보관함</h1></div><div class="app-state">${App.emptyState({ icon: "archive", title: "보관할 글이 아직 없습니다", text: "글이 올라오면 연도와 달별로 여기에 모입니다.", action: '<a class="ui-btn ui-btn--secondary" href="index.html">글 목록으로</a>' })}</div></div>`;
+    return;
+  }
+
+  /* 연도 → 달 → 글. 글은 이미 새 글부터 놓여 있다. */
+  const years = [];
+  posts.forEach(p => {
+    const d = new Date(p.ts), y = d.getFullYear(), m = d.getMonth() + 1;
+    let Y = years[years.length - 1];
+    if (!Y || Y.year !== y) years.push(Y = { year: y, months: [] });
+    let M = Y.months[Y.months.length - 1];
+    if (!M || M.month !== m) Y.months.push(M = { month: m, posts: [] });
+    M.posts.push(p);
+  });
+  const untagged = posts.filter(p => !p.tags.length);
+  const first = posts[posts.length - 1], last = posts[0];
+  function ym(t) { const d = new Date(t); return `${d.getFullYear()}년 ${d.getMonth() + 1}월`; }
+
+  view.innerHTML =
+    `<div class="ui-stack ui-stack--32"><div class="ui-heading-group"><h1 class="ui-heading ui-heading--1">보관함</h1><p class="ui-heading__desc">${ym(first.ts)}부터 ${ym(last.ts)}까지 쓴 글 ${F.number(posts.length)}편입니다. 연도와 달별로 모았습니다.</p></div><div class="ui-grid ui-grid--12 ui-grid--gap-32 ui-grid--top"><div class="ui-grid__span-8 ui-stack ui-stack--48">${years.map(Y => {
+  const n = Y.months.reduce((s, M) => s + M.posts.length, 0);
+  return `<section class="ui-section" id="y${Y.year}" aria-labelledby="t-y${Y.year}"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h2 class="ui-section__title" id="t-y${Y.year}">${Y.year}년</h2><span class="ui-section__count">${n}</span></div></div></div><div class="ui-stack ui-stack--24">${Y.months.map(M => `<div class="ui-stack ui-stack--8"><h3 class="ui-heading ui-heading--3">${M.month}월</h3><ul class="ui-list ui-list--divided ui-list--card">${M.posts.map(p => `<li><a class="ui-list__row" href="post.html?id=${encodeURIComponent(p.id)}"><span class="ui-list__body"><span class="ui-list__title">${esc(p.title)}</span><span class="ui-list__description">${p.tags.length ? esc(p.tags.join(" · ")) : "태그 없음"} · ${p.minutes}분 읽기 · 댓글 ${F.number(p.commentCount)}</span></span><span class="ui-list__meta"><time datetime="${App.iso(p.ts)}">${F.date(p.ts, "short")}</time></span></a></li>`).join("")}</ul></div>`).join("")}</div></section>`;
+}).join("")}</div><aside class="ui-grid__span-4 ui-stack ui-stack--32 app-aside" aria-label="연도와 태그"><section class="ui-section" aria-labelledby="t-years"><div class="ui-section__header"><div class="ui-section__heading"><h2 class="ui-section__title" id="t-years">연도</h2></div></div><ul class="ui-list ui-list--divided ui-list--card">${years.map(Y => {
+          const n = Y.months.reduce((s, M) => s + M.posts.length, 0);
+          return `<li><a class="ui-list__row" href="#y${Y.year}"><span class="ui-list__body"><span class="ui-list__title">${Y.year}년</span></span><span class="ui-list__meta">${n}편</span></a></li>`;
+        }).join("")}</ul></section><section class="ui-section" aria-labelledby="t-tagcount"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h2 class="ui-section__title" id="t-tagcount">태그별 글 수</h2><span class="ui-section__count">${data.tags.length}</span></div><p class="ui-section__desc">글 하나에 태그가 여럿이면 태그마다 셉니다.</p></div></div><ul class="ui-list ui-list--divided ui-list--card">${data.tags.map(t => `<li><a class="ui-list__row" href="index.html?tag=${encodeURIComponent(t.name)}"><span class="ui-list__body"><span class="ui-list__title">${esc(t.name)}</span></span><span class="ui-list__meta">${t.count}편</span></a></li>`).join("")}${untagged.length ? `<li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">태그 없음</span><span class="ui-list__description">${untagged.map(p => esc(p.title)).join(", ")}</span></span><span class="ui-list__meta">${untagged.length}편</span></div></li>` : ""}</ul></section></aside></div></div>`;
+  if (location.hash) { const h = document.getElementById(location.hash.slice(1)); if (h) h.scrollIntoView(); }
+}, { errorTitle: "보관함을 불러오지 못했습니다" });
+</script>
+</body>
+</html>

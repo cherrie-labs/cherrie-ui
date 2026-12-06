@@ -2,10 +2,12 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script src="../standalone.js"></script>
 <title>Timestamp — preview</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
   .pv-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-24); max-width: 640px; }
@@ -53,32 +55,32 @@
   </section>
 </div>
 <script>
-  var offset = 0; // 시연용으로 앞당긴 시간(ms)
+  const offset = 0; // 시연용으로 앞당긴 시간(ms)
   function stamp(el) {
-    var ago = el.getAttribute("data-ago"), fixed = el.getAttribute("data-fixed");
-    var t = ago !== null ? Date.now() - Number(ago) : Date.now() + Number(fixed);
+    const ago = el.getAttribute("data-ago"), fixed = el.getAttribute("data-fixed");
+    const t = ago !== null ? Date.now() - Number(ago) : Date.now() + Number(fixed);
     el.setAttribute("datetime", new Date(t).toISOString());
     return t;
   }
-  document.querySelectorAll("time[data-ui=timestamp]").forEach(function (el) { stamp(el); });
+  document.querySelectorAll("time[data-ui=timestamp]").forEach(el => { stamp(el); });
   Armatura.init(document);
   document.querySelectorAll("time[data-ui=timestamp]").forEach(Armatura.timestamp.refresh);
-  var list = document.getElementById("pv-list");
-  document.getElementById("pv-new").addEventListener("click", function () {
-    var li = document.createElement("li");
+  const list = document.getElementById("pv-list");
+  document.getElementById("pv-new").addEventListener("click", () => {
+    const li = document.createElement("li");
     li.innerHTML = '<span class="ui-text">새 알림이 도착했습니다</span><time class="ui-timestamp" data-ui="timestamp" data-ago="0" datetime=""></time>';
     stamp(li.querySelector("time"));
     list.insertBefore(li, list.firstChild);
   });
-  document.getElementById("pv-skip").addEventListener("click", function () {
+  document.getElementById("pv-skip").addEventListener("click", () => {
     // 모든 시각을 1분 과거로 옮겨 글자가 바뀌는 움직임을 본다
-    list.querySelectorAll("time").forEach(function (el) {
+    list.querySelectorAll("time").forEach(el => {
       el.setAttribute("datetime", new Date(new Date(el.getAttribute("datetime")).getTime() - 60000).toISOString());
       Armatura.timestamp.refresh(el);
     });
   });
-  var f = Armatura.format, v = new Date(Date.now() - 3 * 3600000 - 20 * 60000);
-  var rows = [
+  const f = Armatura.format, v = new Date(Date.now() - 3 * 3600000 - 20 * 60000);
+  const rows = [
     ["date(v, \"short\")", f.date(v, "short")], ["date(v, \"datetime\")", f.date(v, "datetime")],
     ["date(v, \"full\")", f.date(v, "full")], ["date(v, \"long\")", f.date(v, "long")], ["date(v, \"time\")", f.date(v, "time")],
     ["relative(v)", f.relative(v)], ["relative(v, now)", f.relative(v, new Date(v.getTime() - 120000))],
@@ -88,9 +90,7 @@
     ["bytes(1258291)", f.bytes(1258291)], ["duration(3900000)", f.duration(3900000)], ["duration(200000)", f.duration(200000)],
     ["date(\"잘못된 값\")", f.date("잘못된 값")]
   ];
-  document.getElementById("pv-out").innerHTML = rows.map(function (r) {
-    return "<tr><td>" + r[0].replace(/&/g, "&amp;") + "</td><td>" + r[1] + "</td></tr>";
-  }).join("");
+  document.getElementById("pv-out").innerHTML = rows.map(r => `<tr><td>${r[0].replace(/&/g, "&amp;")}</td><td>${r[1]}</td></tr>`).join("");
 </script>
 </body>
 </html>

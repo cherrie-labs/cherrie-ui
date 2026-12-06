@@ -2,10 +2,12 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script src="../standalone.js"></script>
 <meta charset="utf-8">
 <title>Combobox — preview</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
   .pv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-24) var(--space-24); align-items: start; }
@@ -94,17 +96,21 @@
 </div>
 <div class="pv-pad"></div>
 <script>
-(function () {
-  var C = [
+(() => {
+  const C = [
     ["kr", "대한민국", "아시아"], ["jp", "일본", "아시아"], ["cn", "중국", "아시아"], ["tw", "대만", "아시아"], ["vn", "베트남", "아시아"],
     ["th", "태국", "아시아"], ["sg", "싱가포르", "아시아"], ["in", "인도", "아시아"], ["id", "인도네시아", "아시아"], ["ph", "필리핀", "아시아"],
     ["au", "호주", "오세아니아"], ["nz", "뉴질랜드", "오세아니아"], ["us", "미국", "북아메리카"], ["ca", "캐나다", "북아메리카"], ["mx", "멕시코", "북아메리카"],
     ["br", "브라질", "남아메리카"], ["ar", "아르헨티나", "남아메리카"], ["cl", "칠레", "남아메리카"], ["gb", "영국", "유럽"], ["fr", "프랑스", "유럽"],
     ["de", "독일", "유럽"], ["es", "스페인", "유럽"], ["it", "이탈리아", "유럽"], ["nl", "네덜란드", "유럽"], ["se", "스웨덴", "유럽"],
     ["no", "노르웨이", "유럽"], ["tr", "튀르키예", "유럽"], ["eg", "이집트", "아프리카"], ["za", "남아프리카공화국", "아프리카"], ["ke", "케냐", "아프리카"]
-  ].map(function (c) { return { value: c[0], label: c[1], meta: c[2] }; });
+  ].map(c => ({
+    value: c[0],
+    label: c[1],
+    meta: c[2]
+  }));
 
-  var CITIES = [
+  const CITIES = [
     { value: "seoul", label: "서울", group: "한국", icon: "map-pin", meta: "본사" },
     { value: "busan", label: "부산", group: "한국", icon: "map-pin" },
     { value: "jeju", label: "제주", group: "한국", icon: "map-pin", disabled: true, meta: "준비 중" },
@@ -116,7 +122,7 @@
     { value: "berlin", label: "베를린", group: "유럽", icon: "globe-simple" }
   ];
 
-  var out = function (id, t) { document.getElementById(id).textContent = t; };
+  const out = (id, t) => { document.getElementById(id).textContent = t; };
   Armatura.combobox.setOptions("cb-country-root", C);
   Armatura.combobox.setOptions("cb-city-root", CITIES);
   Armatura.combobox.setOptions("cb-sel-root", C);
@@ -124,26 +130,26 @@
   Armatura.combobox.setValue("cb-sel-root", "kr");
   Armatura.combobox.setValue("cb-ro-root", "jp", "일본");
 
-  document.getElementById("cb-country-root").addEventListener("ui-combobox:select", function (e) {
-    out("out-country", e.detail.value ? "고른 값: " + e.detail.label + " (" + e.detail.value + ")" : "고른 값이 없습니다.");
+  document.getElementById("cb-country-root").addEventListener("ui-combobox:select", e => {
+    out("out-country", e.detail.value ? `고른 값: ${e.detail.label} (${e.detail.value})` : "고른 값이 없습니다.");
   });
-  document.getElementById("cb-city-root").addEventListener("ui-combobox:select", function (e) {
+  document.getElementById("cb-city-root").addEventListener("ui-combobox:select", e => {
     out("out-city", e.detail.value ? (e.detail.created ? "새로 만든 도시: " : "고른 도시: ") + e.detail.label : "");
   });
 
   // 가짜 서버: 400ms 뒤에 포함 검색 결과를 돌려준다. 늦게 온 옛 답은 버린다.
-  var latest = 0;
-  var asyncRoot = document.getElementById("cb-async-root");
-  asyncRoot.addEventListener("ui-combobox:query", function (e) {
-    var q = e.detail.q.trim(), mine = ++latest;
-    setTimeout(function () {
+  let latest = 0;
+  const asyncRoot = document.getElementById("cb-async-root");
+  asyncRoot.addEventListener("ui-combobox:query", e => {
+    const q = e.detail.q.trim(), mine = ++latest;
+    setTimeout(() => {
       if (mine !== latest) return;
-      var hit = C.filter(function (c) { return !q || c.label.indexOf(q) >= 0; }).slice(0, 8);
+      const hit = C.filter(c => !q || c.label.includes(q)).slice(0, 8);
       Armatura.combobox.setOptions(asyncRoot, hit);
     }, 400);
   });
-  asyncRoot.addEventListener("ui-combobox:select", function (e) {
-    out("out-async", e.detail.value ? "고른 값: " + e.detail.label : "");
+  asyncRoot.addEventListener("ui-combobox:select", e => {
+    out("out-async", e.detail.value ? `고른 값: ${e.detail.label}` : "");
   });
 })();
 </script>

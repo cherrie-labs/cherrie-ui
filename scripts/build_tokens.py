@@ -5,6 +5,8 @@ from tokens_lib import ROOT, load, themes
 
 OUT = ROOT / "tokens.css"
 LENGTH_KEYS = ("fontSize", "lineHeight", "letterSpacing")
+NARROW_MEDIA = "(max-width: 599.98px)"  # :root 토큰은 컨테이너 쿼리로 바꿀 수 없어 화면 폭으로 나눈다
+COARSE_MEDIA = "(pointer: coarse)"
 
 
 def css_value(v):
@@ -28,6 +30,24 @@ def per_theme(doc, families):
     return out
 
 
+def preset_blocks(doc):
+    """프리셋마다 [data-preset] 블록 하나. 값이 토큰 참조라 테마가 바뀌어도 같은 블록이 맞다."""
+    out = []
+    for item in doc.get("presets", {}).get("items", []):
+        # :root[...] 를 함께 써서 시스템 어두운 테마 블록(:root:not([data-theme]))보다 우선한다
+        out.append(f':root[data-preset="{item["id"]}"], [data-preset="{item["id"]}"] {{')
+        out += [f"  --{n}: {css_value(v)};" for n, v in item["values"].items()]
+        out += ["}", ""]
+    return out
+
+
+def media_block(query, decls):
+    """@media 안 :root 한 블록. 선언이 없으면 아무것도 내지 않는다."""
+    if not decls:
+        return []
+    return [f"@media {query} {{", "  :root {"] + [f"    {d};" for d in decls] + ["  }", "}", ""]
+
+
 def main():
     doc = load()
     ids = themes(doc)
@@ -44,7 +64,7 @@ def main():
             lines += ["  " + b for b in block] + ["  }", "}", ""]
     lines.append(":root {")
     for fam, body in doc.items():
-        if fam in ("name", "version", "color", "type", "shadow") or not isinstance(body, dict):
+        if fam in ("name", "version", "color", "presets", "type", "shadow") or not isinstance(body, dict):
             continue
         lines += [f"  --{t['name']}: {t['value']};" for t in body.get("tokens", [])]
     for key, stack in doc["type"]["families"].items():
@@ -63,13 +83,25 @@ def main():
             lines.append(f"  --type-{n}-tracking: {st['letterSpacing']};")
         lines.append(f"  --type-{n}: var(--type-{n}-weight) var(--type-{n}-size)/var(--type-{n}-line) var(--font-{fam});")
     lines += ["}", ""]
+    lines += preset_blocks(doc)
+    lines += media_block(NARROW_MEDIA, [
+        decl for st, _ in styles if "narrow" in st
+        for decl in (f"--type-{st['name']}-size: {st['narrow']['fontSize']}", f"--type-{st['name']}-line: {st['narrow']['lineHeight']}")])
+    lines += media_block(COARSE_MEDIA, [
+        f"--{t['name']}: {t['coarse']}" for body in doc.values() if isinstance(body, dict)
+        for t in body.get("tokens", []) if "coarse" in t])
+    # 글자 클래스는 ui-type- 접두를 달고 @layer armatura 안에 둔다. 제품의 .title·.label 같은 이름과 부딪치지 않고, 제품 CSS 가 늘 이긴다
+    lines.append("@layer armatura {")
     for st, fam in styles:
         n = st["name"]
         decl = [f"font-family: var(--font-{fam})" if fam in fams else ""]
         decl += [f"font-size: var(--type-{n}-size)", f"line-height: var(--type-{n}-line)", f"font-weight: var(--type-{n}-weight)"]
         if "letterSpacing" in st:
             decl.append(f"letter-spacing: var(--type-{n}-tracking)")
-        lines.append(f".{n} {{ " + "; ".join(d for d in decl if d) + "; }")
+        if "fontVariantNumeric" in st:
+            decl.append(f"font-variant-numeric: {st['fontVariantNumeric']}")
+        lines.append(f"  .ui-type-{n} {{ " + "; ".join(d for d in decl if d) + "; }")
+    lines.append("}")
     OUT.write_text("\n".join(l for l in lines if l is not None) + "\n")
     print(f"썼다: {OUT.relative_to(ROOT)}")
 

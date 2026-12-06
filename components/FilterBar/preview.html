@@ -1,36 +1,40 @@
-<!-- @dsCard group="Data" height=300 -->
+<!-- @dsCard group="Data" height=460 -->
 <!doctype html>
 <html lang="ko">
 <head>
+<script src="../standalone.js"></script>
 <title>FilterBar — preview</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-stack { display: grid; gap: var(--space-32); max-width: 880px; }
+  .pv-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-32); max-width: 880px; }
   .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-12); }
+  /* 390px 휴대폰 화면 폭(본문 358px)을 흉내 내는 틀. 바는 자기 폭으로 좁은 모양을 고른다 */
+  .pv-narrow { width: 390px; max-width: 100%; padding: var(--space-16); border: 1px dashed var(--border-strong); border-radius: var(--radius-lg); box-sizing: border-box; }
 </style>
 </head>
 <body class="ui-root">
 <div class="pv-stack">
   <section>
     <div class="pv-cap">찾기 · 거르기 ←16→ … 동작은 오른쪽 끝</div>
-    <div class="ui-filter-bar" role="group" aria-label="할 일 도구">
+    <div class="ui-filter-bar" role="group" aria-label="할 일 도구" data-ui="filter-bar">
       <div class="ui-input-wrap ui-filter-bar__search"><i class="ui-icon" data-icon="magnifying-glass"></i><input class="ui-input ui-input--sm" type="search" placeholder="제목으로 찾기" aria-label="할 일 찾기"></div>
-      <div class="ui-tag-group ui-filter-bar__group" role="group" aria-label="상태로 거르기">
-        <button type="button" class="ui-tag ui-tag--filter" aria-pressed="true">전체 <span class="ui-tag__n">83</span></button>
+      <div class="ui-tag-group ui-filter-bar__group" role="group" aria-label="상태로 거르기" data-narrow="sheet">
+        <button type="button" class="ui-tag ui-tag--filter" aria-pressed="true" data-default>전체 <span class="ui-tag__n">83</span></button>
         <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">진행 중 <span class="ui-tag__n">12</span></button>
         <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">막힘 <span class="ui-tag__n">29</span></button>
       </div>
-      <div class="ui-filter-bar__actions"><button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">내보내기</button></div>
+      <div class="ui-filter-bar__actions"><button type="button" class="ui-btn ui-btn--secondary ui-btn--sm"><i class="ui-icon" data-icon="export"></i><span class="ui-filter-bar__action-label">내보내기</span></button></div>
     </div>
   </section>
   <section>
     <div class="pv-cap">거르기와 정렬을 세로선으로 더 가른다</div>
     <div class="ui-filter-bar" role="group" aria-label="기획서 도구">
       <div class="ui-tag-group ui-filter-bar__group" role="group" aria-label="거르기">
-        <button type="button" class="ui-tag ui-tag--filter" aria-pressed="true">전체</button>
+        <button type="button" class="ui-tag ui-tag--filter" aria-pressed="true" data-default>전체</button>
         <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">막힘 있음</button>
         <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">P0 있음</button>
       </div>
@@ -43,12 +47,39 @@
       <div class="ui-filter-bar__actions"><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm">조건 지우기</button><button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">내보내기</button></div>
     </div>
   </section>
+  <section>
+    <div class="pv-cap">390px 틀 — 첫 줄에 [검색 칸][필터 N][동작 아이콘]만 남는다. 「필터」를 누르면 칩이 아래 시트로 옮겨 간다</div>
+    <div class="pv-narrow">
+      <div class="ui-filter-bar" role="group" aria-label="주문 도구" data-ui="filter-bar">
+        <div class="ui-input-wrap ui-filter-bar__search"><i class="ui-icon" data-icon="magnifying-glass"></i><input class="ui-input ui-input--sm" type="search" placeholder="주문 번호·이름으로 찾기" aria-label="주문 찾기"></div>
+        <div class="ui-tag-group ui-filter-bar__group" role="group" aria-label="상태" data-narrow="sheet">
+          <button type="button" class="ui-tag ui-tag--filter" aria-pressed="true" data-default>전체 <span class="ui-tag__n">412</span></button>
+          <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">결제 완료 <span class="ui-tag__n">38</span></button>
+          <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">배송 준비 <span class="ui-tag__n">21</span></button>
+          <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">배송 중 <span class="ui-tag__n">57</span></button>
+          <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">배송 완료 <span class="ui-tag__n">270</span></button>
+          <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">취소 <span class="ui-tag__n">14</span></button>
+          <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">반품 <span class="ui-tag__n">12</span></button>
+        </div>
+        <div class="ui-tag-group ui-filter-bar__group" role="group" aria-label="결제 수단" data-narrow="sheet">
+          <span class="ui-filter-bar__label">결제 수단</span>
+          <button type="button" class="ui-tag ui-tag--filter" aria-pressed="true" data-default>전체</button>
+          <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">카드</button>
+          <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">계좌 이체</button>
+          <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">간편 결제</button>
+        </div>
+        <div class="ui-filter-bar__actions">
+          <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm"><i class="ui-icon" data-icon="export"></i><span class="ui-filter-bar__action-label">내보내기</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
 </div>
 <script>
-document.querySelectorAll('.ui-filter-bar__group').forEach(function (g) {
-  g.addEventListener('click', function (e) {
-    var b = e.target.closest('.ui-tag--filter'); if (!b) return;
-    g.querySelectorAll('.ui-tag--filter').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+document.querySelectorAll('.ui-filter-bar__group').forEach(g => {
+  g.addEventListener('click', e => {
+    const b = e.target.closest('.ui-tag--filter'); if (!b) return;
+    g.querySelectorAll('.ui-tag--filter').forEach(x => { x.setAttribute('aria-pressed', String(x === b)); });
   });
 });
 </script>

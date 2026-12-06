@@ -1,0 +1,44 @@
+/* 제품 층. 이 샘플에만 있는 배치만 둔다. 값은 토큰에서만 가져온다.
+   Armatura 의 결함을 여기서 덮어 가리지 않는다 — 이 샘플은 결함을 찾는 기준 화면이다. */
+@layer armatura, product;
+
+@layer product {
+  body { margin: 0; background: var(--bg); }
+
+  /* 쪽 본문: 위아래 여백만 준다. 폭은 ui-container 가 정한다. */
+  .app-page { display: grid; gap: var(--space-32); padding-block: var(--space-24) var(--space-48); }
+
+  /* 찾기: 조건 칸 묶음 */
+  .app-filters { display: grid; gap: var(--space-16); padding: var(--space-16); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+
+  /* 찾기: 결과 카드 안의 사진은 카드 안쪽 여백까지 채우지 않고 그대로 둔다 */
+  .app-result { display: grid; gap: var(--space-12); align-content: start; color: inherit; text-decoration: none; }
+  .app-result__price { font-variant-numeric: tabular-nums; }
+
+  /* 상세: 예약 칸은 넓은 화면에서 따라 내려온다 */
+  .app-book { position: sticky; top: var(--space-16); }
+  .app-host { display: flex; gap: var(--space-12); align-items: center; }
+
+  /* 예약: 단계 본문 */
+  .app-hold { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-8) var(--space-12); }
+  .app-step { display: grid; gap: var(--space-24); }
+
+  /* 내 예약: 사진 칸과 글 칸 */
+  /* 내 예약 카드: 사진 | 이름·시간·장소 | 상태·금액·단추(오른쪽 끝). 넓은 화면에서 카드 폭을 다 쓴다.
+     767px 아래에서는 오른쪽 묶음이 글 칸 아래로 내려간다. */
+  .app-booking { display: grid; grid-template-columns: calc(var(--space-48) * 2) minmax(0, 1fr) auto; gap: var(--space-16); align-items: start; }
+  .app-booking__aside { display: grid; gap: var(--space-8); justify-items: end; text-align: end; }
+  .app-booking__aside > .ui-cluster { justify-content: flex-end; }
+  .app-booking__aside > p { margin: 0; }
+  @media (max-width: 767px) {
+    .app-booking { grid-template-columns: calc(var(--space-48) * 2) minmax(0, 1fr); }
+    .app-booking__aside { grid-column: 2; justify-items: start; text-align: start; }
+    .app-booking__aside > .ui-cluster { justify-content: flex-start; }
+  }
+
+  /* 상세: 시간대 카드는 한 줄에 하나씩(셋을 2열에 두면 셋째가 혼자 남는다) */
+  .app-slots { grid-template-columns: minmax(0, 1fr); }
+
+  /* 바닥 글 */
+  .app-foot { border-top: 1px solid var(--border); padding-block: var(--space-24); }
+}

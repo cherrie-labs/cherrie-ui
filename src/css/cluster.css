@@ -1,5 +1,7 @@
 /* Cluster */
 .ui-cluster { --_gap: var(--space-8); display: flex; flex-wrap: wrap; align-items: center; gap: var(--_gap); min-width: 0; }
+/* 긴 낱말 하나가 자식을 줄 폭 밖으로 밀지 않게 한다 */
+.ui-cluster > * { min-width: 0; }
 .ui-cluster--2 { --_gap: var(--space-2); }
 .ui-cluster--4 { --_gap: var(--space-4); }
 .ui-cluster--8 { --_gap: var(--space-8); }

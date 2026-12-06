@@ -1,4 +1,8 @@
+/* 위에 붙는 막대(TopNav)가 앵커로 이동한 제목을 가리지 않게 한다. 막대 높이는 --bar. AppShell 은 본문이 따로 스크롤하므로 막대가 본문 밖에 있어 해당 없다 */
+html:has(.ui-top-nav) { scroll-padding-top: var(--bar); }
 .ui-root, .ui-root * { box-sizing: border-box; }
+/* body 에 달면 브라우저 기본 여백(8px)을 지운다: 막대·선이 화면 끝까지 닿게 */
+body.ui-root { margin: 0; }
 .ui-root {
   font-family: var(--font-sans);
   color: var(--text);
@@ -6,6 +10,20 @@
   word-break: keep-all;
   -webkit-font-smoothing: antialiased;
 }
+
+/* hidden 속성은 부품이 display 를 정해 둔 곳에서도 늘 감춘다. 층 안의 !important 는 층 밖 제품 CSS 의 평범한 display 보다 앞서고,
+   until-found 는 브라우저 찾기에 열려야 하므로 뺀다 */
+.ui-root [hidden]:not([hidden="until-found"]), [class*="ui-"][hidden]:not([hidden="until-found"]) { display: none !important; }
+
+/* 전각 낫표(「」)·괄호가 가진 반 칸 여백을 줄인다. 줄 첫머리는 늘 덜어 내고(trim-start), 제목·라벨·값처럼
+   한 줄로 읽히는 글은 앞뒤와 낫표 안쪽까지 반각으로 둔다(halt). 지원하지 않는 브라우저와 halt 가 없는 글꼴에서는 그대로이니, 줄 첫머리·제목 첫 글자에 낫표를 두지 않는다 */
+.ui-root { text-spacing-trim: trim-start; }
+.ui-root :is(.ui-heading, .ui-section__title, .ui-empty__title, .ui-metadata__value, .ui-field__label, .ui-alert__title, .ui-card__title) {
+  text-spacing-trim: trim-both; font-feature-settings: "halt";
+}
+
+/* 긴 낱말·주소가 좁은 화면 밖으로 밀지 않게 한다. 한글은 낱말 단위(keep-all)를 지키다가 정 모자랄 때만 꺾는다 */
+.ui-root { overflow-wrap: break-word; }
 
 /* 화면 낭독기에만 읽히는 글자 */
 .ui-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -27,10 +45,40 @@
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
+/* 오류 문맥에서는 링도 오류 색이다: 빨간 테두리 밖에 파란 링이 한 겹 더 생기지 않게 한다.
+   오류 칸 자신, 오류 칸을 바로 담은 틀(입력 묶음·OTP·숫자 입력), 오류 알림 상자 안이 해당한다 */
+:where([aria-invalid="true"], :has(> [aria-invalid="true"]), .ui-alert--danger) { --focus-ring: var(--focus-ring-danger); }
+/* 오류 칸에 초점이 오면 링을 빨간 테두리 위에 겹쳐 그린다. 바깥에 2px 틈을 두고 그리면 빨간 선이 두 겹으로 보인다 */
+:is(.ui-input, .ui-select, .ui-otp-input__cell)[aria-invalid="true"]:focus-visible,
+.ui-number-input:has(.ui-number-input__input[aria-invalid="true"]:focus-visible),
+.ui-tag-input__control:has(.ui-tag-input__input[aria-invalid="true"]:focus-visible) { outline-offset: -1px; }
 
 /* 터치 기기에서 16px 보다 작은 입력 칸은 iOS 가 포커스 때 화면을 확대한다 */
 @media (hover: none) and (pointer: coarse) {
   .ui-root :is(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea) { font-size: max(16px, 1em); }
+}
+
+/* 고대비 모드(Windows 대비 테마 등) — 브라우저가 색을 시스템 색으로 바꾸면 바탕색으로만 그린 차이가 사라진다.
+   포커스는 Highlight 윤곽으로, 선택 상태는 SelectedItem 윤곽으로 다시 그려 바탕 없이도 읽히게 한다 */
+@media (forced-colors: active) {
+  /* 선택 상태: 고른 탭·목록 항목·지금 쪽·눌린 토글·고른 세그먼트 칸 */
+  [class*="ui-"]:is([aria-selected="true"], [aria-current="page"], [aria-pressed="true"], [aria-checked="true"]),
+  .ui-segmented__item:has(input:checked) { outline: 2px solid SelectedItem; outline-offset: -2px; }
+  /* 포커스: 선택 윤곽보다 뒤에 둬 초점이 온 칸은 Highlight 로 그린다 */
+  [class*="ui-"]:focus-visible,
+  [class*="ui-"]:has(input:focus-visible),
+  :is(.ui-check, .ui-radio, .ui-switch) input:focus-visible + * { outline-color: Highlight; }
+  /* 체크박스·라디오·스위치 표식: 테두리는 CanvasText, 켜진 표식은 Highlight 면에 HighlightText 표시.
+     켜진 표식만 forced-color-adjust: none 으로 시스템 색을 직접 칠한다(브랜드 색은 쓰지 않는다) */
+  .ui-check__box, .ui-radio__dot, .ui-switch__track { border-color: CanvasText; }
+  .ui-check input:is(:checked, :indeterminate) + .ui-check__box,
+  .ui-radio input:checked + .ui-radio__dot,
+  .ui-switch input:checked + .ui-switch__track { forced-color-adjust: none; background: Highlight; border-color: Highlight; color: HighlightText; }
+  .ui-radio__dot::after, .ui-switch__track::after { forced-color-adjust: none; background: CanvasText; }
+  .ui-radio input:checked + .ui-radio__dot::after, .ui-switch input:checked + .ui-switch__track::after { background: HighlightText; }
+  /* 꺼진 조작 요소는 GrayText 로 흐린다(바탕 회색이 사라지므로) */
+  :is(.ui-btn, .ui-input, .ui-select, .ui-toggle-button):is(:disabled, [aria-disabled="true"]),
+  :is(.ui-check, .ui-radio, .ui-switch) input:disabled + * { color: GrayText; border-color: GrayText; }
 }
 
 /* 모달 층 — <dialog> 를 화면 전체를 덮는 막으로 쓴다. 브라우저 기본 상자 모양을 걷어 내고, 막 색은 각 컴포넌트가 칠한다 */

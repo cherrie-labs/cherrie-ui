@@ -2,10 +2,12 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script src="../standalone.js"></script>
 <title>Heading — preview</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
   .pv-stack { display: grid; gap: var(--space-24); max-width: 720px; }
@@ -17,6 +19,12 @@
 </head>
 <body class="ui-root">
 <div class="pv-stack">
+  <section>
+    <div class="pv-cap">랜딩 히어로 (display-lg, 600px 미만에서 display 크기)</div>
+    <div class="pv-card">
+      <p class="ui-heading ui-heading--display-lg">작은 가게의 장부를 한 화면에서</p>
+    </div>
+  </section>
   <section>
     <div class="pv-cap">모양 단계 (display · 1 · 2 · 3)</div>
     <div class="pv-card">
@@ -54,6 +62,7 @@
     <div class="pv-cap">직접 바꿔 보기 — 모양 단계를 고른다</div>
     <div class="pv-card">
       <div class="pv-row" role="group" aria-label="모양 단계">
+        <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-lv="display-lg">display-lg</button>
         <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-lv="display">display</button>
         <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-lv="1">1</button>
         <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-lv="2">2</button>
@@ -65,10 +74,10 @@
   </section>
 </div>
 <script>
-  document.querySelectorAll("[data-lv]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var h = document.getElementById("pv-demo");
-      h.className = "ui-heading ui-heading--" + b.getAttribute("data-lv");
+  document.querySelectorAll("[data-lv]").forEach(b => {
+    b.addEventListener("click", () => {
+      const h = document.getElementById("pv-demo");
+      h.className = `ui-heading ui-heading--${b.getAttribute("data-lv")}`;
       document.getElementById("pv-lv").textContent = h.className.replace("ui-heading ", "");
     });
   });

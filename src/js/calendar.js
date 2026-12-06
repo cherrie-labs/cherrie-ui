@@ -2,24 +2,28 @@
    <div class="ui-calendar" data-ui="calendar" data-value="2026-10-17"></div>
    data-value · data-min · data-max (YYYY-MM-DD) · data-mode="single|range" · data-start/data-end(범위) · data-week-start="0|1"
    data-months="1|2" · data-disable-weekends · data-name(숨은 입력 이름) · data-name-start/data-name-end(범위)
-   명령형: Armatura.calendar.mount(el, opts) → 제어기. DateInput·DateRangeInput 이 이것을 쓴다. */
-(function () {
-  var inst = new WeakMap();
-  var seq = 0;
-  var U;
+   data-month="YYYY-MM"(값이 없을 때 처음 보이는 달. 없으면 이번 달)
+   data-today="YYYY-MM-DD"(「오늘」 표시의 기준일. 없으면 Armatura.config({now}) · <html data-ui-now>, 그것도 없으면 기기 시계)
+   data-marks='{"2026-12-05":3}' · data-mark-label="일정 {n}건"(날마다 점·개수 표시와 낭독 문구)
+   명령형: Armatura.calendar.mount(el, opts) → 제어기. DateInput·DateRangeInput 이 이것을 쓴다.
+          Armatura.calendar.mark(el, { "2026-12-05": 3 }, { label: "일정 {n}건" }) → 날마다 표시. */
+(() => {
+  const inst = new WeakMap();
+  let seq = 0;
+  let U;
 
   function mount(el, userOpts) {
     U = Armatura.dateUtil;
-    var o = {
+    const o = {
       mode: "single", weekStart: 0, months: 1, min: "", max: "", isDisabled: null,
       value: "", start: "", end: "", name: "", nameStart: "", nameEnd: "",
-      onChange: null, onHover: null, onView: null
+      onChange: null, onHover: null, onView: null, marks: null, markLabel: "", month: ""
     };
-    Object.keys(userOpts || {}).forEach(function (k) { if (userOpts[k] !== undefined) o[k] = userOpts[k]; });
+    Object.keys(userOpts || {}).forEach(k => { if (userOpts[k] !== undefined) o[k] = userOpts[k]; });
 
-    var uid = "ui-cal-" + (++seq);
-    var todayISO = U.toISO(U.today());
-    var st = {
+    const uid = `ui-cal-${++seq}`;
+    const todayISO = U.toISO(U.today(el));
+    const st = {
       mode: "days",                 /* days | months | years */
       value: o.value || "",         /* 단일 선택 */
       start: o.start || "", end: o.end || "",
@@ -41,13 +45,14 @@
       '</div>' +
       '<div class="ui-calendar__body"><div class="ui-calendar__panes"></div></div>';
     Armatura.init(el.querySelector(".ui-calendar__head"));
-    var head = el.querySelector(".ui-calendar__head");
-    var prevBtn = el.querySelector(".ui-calendar__nav--prev");
-    var nextBtn = el.querySelector(".ui-calendar__nav--next");
-    var titles = [].slice.call(el.querySelectorAll(".ui-calendar__title"));
-    var body = el.querySelector(".ui-calendar__body");
-    var panes = el.querySelector(".ui-calendar__panes");
-    var hiddenA = null, hiddenB = null;
+    const head = el.querySelector(".ui-calendar__head");
+    const prevBtn = el.querySelector(".ui-calendar__nav--prev");
+    const nextBtn = el.querySelector(".ui-calendar__nav--next");
+    const titles = [].slice.call(el.querySelectorAll(".ui-calendar__title"));
+    const body = el.querySelector(".ui-calendar__body");
+    const panes = el.querySelector(".ui-calendar__panes");
+    let hiddenA = null, hiddenB = null;
+    let marks = {};
 
     /* ── 날짜 판정 ── */
     function disabledISO(iso) {
@@ -57,101 +62,98 @@
     function isRange() { return o.mode === "range"; }
     function viewFirst() { return new Date(st.vy, st.vm, 1); }
     function inView(d) {
-      var idx = (d.getFullYear() - st.vy) * 12 + d.getMonth() - st.vm;
+      const idx = (d.getFullYear() - st.vy) * 12 + d.getMonth() - st.vm;
       return idx >= 0 && idx < o.months;
     }
     function setView(d) { st.vy = d.getFullYear(); st.vm = d.getMonth(); }
     function clampFocus(d) {
-      var iso = U.toISO(d);
-      var c = U.clampISO(iso, o.min, o.max);
+      const iso = U.toISO(d);
+      const c = U.clampISO(iso, o.min, o.max);
       return c === iso ? d : U.parseISO(c);
     }
     function initFocus() {
-      var base = st.value || st.start || (st.focus) || todayISO;
-      var d = clampFocus(U.parseISO(base) || U.today());
-      /* 시작 날이 꺼져 있으면 가까운 앞날 중 고를 수 있는 날로 */
-      for (var i = 0; i < 62 && disabledISO(U.toISO(d)); i++) {
-        var nx = U.addDays(d, 1);
+      const base = st.value || st.start || (st.focus) || (o.month ? `${o.month}-01` : todayISO);
+      const raw = U.parseISO(base) || U.today(el);
+      let d = clampFocus(raw);
+      /* 시작 날이 꺼져 있으면 가까운 앞날 중 고를 수 있는 날로. 62일 안에 없으면 처음 날(이번 달)에 둔다 */
+      let found = !disabledISO(U.toISO(d));
+      for (let i = 0; i < 62 && !found; i++) {
+        const nx = U.addDays(d, 1);
         if (o.max && U.toISO(nx) > o.max) break;
         d = nx;
+        found = !disabledISO(U.toISO(d));
       }
+      if (!found) d = raw; /* 고를 수 있는 날이 없으면 마지막 달이 아니라 이번 달(data-month)을 보인다 */
       st.focus = U.toISO(d);
       setView(d);
     }
 
     /* ── 그리기 ── */
     function daysHTML(y, m, paneIdx) {
-      var first = new Date(y, m, 1);
-      var from = U.startOfWeek(first, o.weekStart);
-      var h = '<div class="ui-calendar__pane"><table class="ui-calendar__grid" role="grid" aria-labelledby="' + uid + '-t' + paneIdx + '"><thead><tr>';
-      for (var i = 0; i < 7; i++) {
-        var wd = (o.weekStart + i) % 7;
-        h += '<th scope="col" abbr="' + U.weekdayLong(wd) + '"' + '>' + U.weekdayShort(wd) + '</th>';
+      const first = new Date(y, m, 1);
+      const from = U.startOfWeek(first, o.weekStart);
+      let h = `<div class="ui-calendar__pane"><table class="ui-calendar__grid" role="grid" aria-labelledby="${uid}-t${paneIdx}" data-pane-month="${y}-${U.pad(m + 1)}"><thead><tr>`;
+      for (let i = 0; i < 7; i++) {
+        const wd = (o.weekStart + i) % 7;
+        h += `<th scope="col" abbr="${U.weekdayLong(wd)}">${U.weekdayShort(wd)}</th>`;
       }
       h += '</tr></thead><tbody>';
-      for (var r = 0; r < 6; r++) {
+      for (let r = 0; r < 6; r++) {
         h += '<tr>';
-        for (var c = 0; c < 7; c++) {
-          var d = U.addDays(from, r * 7 + c);
-          var iso = U.toISO(d);
-          h += '<td role="gridcell" data-date="' + iso + '"' + (d.getMonth() !== m ? ' data-outside' : '') + '>' +
-            '<button type="button" class="ui-calendar__day" tabindex="-1" data-date="' + iso + '" aria-label="' + U.fullName(d) + '">' + d.getDate() + '</button></td>';
+        for (let c = 0; c < 7; c++) {
+          const d = U.addDays(from, r * 7 + c);
+          const iso = U.toISO(d);
+          h += `<td role="gridcell" data-date="${iso}"${d.getMonth() !== m ? ' data-outside' : ''}><button type="button" class="ui-calendar__day" tabindex="-1" data-date="${iso}" aria-label="${U.fullName(d)}">${d.getDate()}</button></td>`;
         }
         h += '</tr>';
       }
-      return h + '</tbody></table></div>';
+      return `${h}</tbody></table></div>`;
     }
     function monthsHTML() {
-      var h = '<div class="ui-calendar__picker" role="group" aria-label="' + st.py + '년의 월">';
-      for (var m = 0; m < 12; m++) {
-        var dis = o.max && st.py + "-" + U.pad(m + 1) > o.max.slice(0, 7) || o.min && st.py + "-" + U.pad(m + 1) < o.min.slice(0, 7);
-        h += '<button type="button" class="ui-calendar__pick" data-month="' + m + '"' +
-          (st.py === st.vy && m === st.vm ? ' aria-pressed="true"' : ' aria-pressed="false"') +
-          (st.py + "-" + U.pad(m + 1) === todayISO.slice(0, 7) ? ' aria-current="date"' : '') +
-          (dis ? ' aria-disabled="true"' : '') + '>' + (m + 1) + '월</button>';
+      let h = `<div class="ui-calendar__picker" role="group" aria-label="${st.py}년의 월">`;
+      for (let m = 0; m < 12; m++) {
+        const dis = o.max && `${st.py}-${U.pad(m + 1)}` > o.max.slice(0, 7) || o.min && `${st.py}-${U.pad(m + 1)}` < o.min.slice(0, 7);
+        h += `<button type="button" class="ui-calendar__pick" data-month="${m}"${st.py === st.vy && m === st.vm ? ' aria-pressed="true"' : ' aria-pressed="false"'}${`${st.py}-${U.pad(m + 1)}` === todayISO.slice(0, 7) ? ' aria-current="date"' : ''}${dis ? ' aria-disabled="true"' : ''}>${m + 1}월</button>`;
       }
-      return h + '</div>';
+      return `${h}</div>`;
     }
     function yearsHTML() {
-      var h = '<div class="ui-calendar__picker" role="group" aria-label="연도">';
-      for (var i = 0; i < 12; i++) {
-        var y = st.ys + i;
-        var dis = o.max && y > +o.max.slice(0, 4) || o.min && y < +o.min.slice(0, 4);
-        h += '<button type="button" class="ui-calendar__pick" data-year="' + y + '"' +
-          (y === st.vy ? ' aria-pressed="true"' : ' aria-pressed="false"') +
-          (y === +todayISO.slice(0, 4) ? ' aria-current="date"' : '') +
-          (dis ? ' aria-disabled="true"' : '') + '>' + y + '년</button>';
+      let h = '<div class="ui-calendar__picker" role="group" aria-label="연도">';
+      for (let i = 0; i < 12; i++) {
+        const y = st.ys + i;
+        const dis = o.max && y > +o.max.slice(0, 4) || o.min && y < +o.min.slice(0, 4);
+        h += `<button type="button" class="ui-calendar__pick" data-year="${y}"${y === st.vy ? ' aria-pressed="true"' : ' aria-pressed="false"'}${y === +todayISO.slice(0, 4) ? ' aria-current="date"' : ''}${dis ? ' aria-disabled="true"' : ''}>${y}년</button>`;
       }
-      return h + '</div>';
+      return `${h}</div>`;
     }
 
     function renderHead() {
       el.setAttribute("data-mode", st.mode);
       el.setAttribute("data-months", String(o.months));
-      var n = st.mode === "days" ? o.months : 1;
-      titles.forEach(function (t, i) {
+      const n = st.mode === "days" ? o.months : 1;
+      titles.forEach((t, i) => {
         t.hidden = i >= n;
-        t.id = uid + "-t" + i;
+        t.id = `${uid}-t${i}`;
         if (i >= n) return;
         if (st.mode === "days") {
-          var d = new Date(st.vy, st.vm + i, 1);
-          t.textContent = d.getFullYear() + "년 " + (d.getMonth() + 1) + "월";
-          t.setAttribute("aria-label", "연·월 고르기, 현재 " + d.getFullYear() + "년 " + (d.getMonth() + 1) + "월");
+          const d = new Date(st.vy, st.vm + i, 1);
+          t.textContent = `${d.getFullYear()}년 ${d.getMonth() + 1}월`;
+          t.setAttribute("aria-label", `연·월 고르기, 현재 ${d.getFullYear()}년 ${d.getMonth() + 1}월`);
           t.setAttribute("aria-expanded", "false");
         } else if (st.mode === "months") {
-          t.textContent = st.py + "년";
-          t.setAttribute("aria-label", "연도 고르기, 현재 " + st.py + "년");
+          t.textContent = `${st.py}년`;
+          t.setAttribute("aria-label", `연도 고르기, 현재 ${st.py}년`);
           t.setAttribute("aria-expanded", "true");
         } else {
-          t.textContent = st.ys + "년 – " + (st.ys + 11) + "년";
+          t.textContent = `${st.ys}년 – ${st.ys + 11}년`;
           t.setAttribute("aria-label", "달력으로 돌아가기");
           t.setAttribute("aria-expanded", "true");
         }
       });
-      var unit = st.mode === "days" ? "달" : st.mode === "months" ? "해" : "12년";
-      prevBtn.setAttribute("aria-label", "이전 " + unit);
-      nextBtn.setAttribute("aria-label", "다음 " + unit);
-      var pm, nm;
+      const unit = st.mode === "days" ? "달" : st.mode === "months" ? "해" : "12년";
+      prevBtn.setAttribute("aria-label", `이전 ${unit}`);
+      nextBtn.setAttribute("aria-label", `다음 ${unit}`);
+      let pm, nm;
       if (st.mode === "days") {
         pm = o.min && U.toISO(viewFirst()).slice(0, 7) <= o.min.slice(0, 7);
         nm = o.max && U.toISO(new Date(st.vy, st.vm + o.months - 1, 1)).slice(0, 7) >= o.max.slice(0, 7);
@@ -168,22 +170,22 @@
 
     /* dir: "next" | "prev" | "none" | null(움직임 없음). 바뀐 쪽에서 들어오고 이전 쪽은 반대로 나간다. */
     function renderBody(dir) {
-      var ghost = null;
+      let ghost = null;
       if (dir && dir !== "none" && panes.firstChild && !Armatura.motion.reduced()) {
         ghost = document.createElement("div");
         ghost.className = "ui-calendar__ghost";
         ghost.setAttribute("aria-hidden", "true");
         ghost.setAttribute("data-dir", dir);
         ghost.innerHTML = panes.innerHTML;
-        [].forEach.call(ghost.querySelectorAll("[tabindex],[id],[aria-labelledby]"), function (n) {
+        [].forEach.call(ghost.querySelectorAll("[tabindex],[id],[aria-labelledby]"), n => {
           n.removeAttribute("id"); n.removeAttribute("aria-labelledby"); n.setAttribute("tabindex", "-1");
         });
         ghost.inert = true;
       }
       if (st.mode === "days") {
-        var h = "";
-        for (var i = 0; i < o.months; i++) {
-          var d = new Date(st.vy, st.vm + i, 1);
+        let h = "";
+        for (let i = 0; i < o.months; i++) {
+          const d = new Date(st.vy, st.vm + i, 1);
           h += daysHTML(d.getFullYear(), d.getMonth(), i);
         }
         panes.innerHTML = h;
@@ -198,58 +200,99 @@
       }
       if (ghost) {
         body.appendChild(ghost);
-        var gone = function () { if (ghost.parentNode) ghost.parentNode.removeChild(ghost); };
+        const gone = () => { if (ghost.parentNode) ghost.parentNode.removeChild(ghost); };
         ghost.addEventListener("animationend", gone);
         setTimeout(gone, 600);
       }
     }
 
     function rangeKind(iso) {
-      var s = st.start, e = st.end, preview = false;
+      const s = st.start;
+      let e = st.end;
+      let preview = false;
       if (!s) return null;
       if (!e) {
         if (!st.hover) return iso === s ? { kind: "single" } : null;
         e = st.hover; preview = true;
       }
-      var lo = s < e ? s : e, hi = s < e ? e : s;
+      const lo = s < e ? s : e, hi = s < e ? e : s;
       if (iso < lo || iso > hi) return null;
-      var kind = lo === hi ? "single" : iso === lo ? "start" : iso === hi ? "end" : "middle";
-      return { kind: kind, preview: preview && iso !== s };
+      const kind = lo === hi ? "single" : iso === lo ? "start" : iso === hi ? "end" : "middle";
+      return { kind, preview: preview && iso !== s };
     }
 
     function refresh() {
       if (st.mode !== "days") return;
-      var cells = panes.querySelectorAll("td[data-date]");
-      for (var i = 0; i < cells.length; i++) {
-        var td = cells[i], btn = td.firstChild, iso = td.getAttribute("data-date");
-        var sel = false, kind = null, pv = false;
+      const cells = panes.querySelectorAll("td[data-date]");
+
+      for (const td of cells) {
+        const btn = td.firstChild, iso = td.getAttribute("data-date");
+        /* 다른 달 날짜 표시는 그릴 때뿐 아니라 갱신 때마다 표의 달(data-pane-month)과 견줘 다시 붙인다 */
+        const paneMonth = td.closest("table")?.getAttribute("data-pane-month");
+        if (paneMonth) iso.slice(0, 7) !== paneMonth ? td.setAttribute("data-outside", "") : td.removeAttribute("data-outside");
+        let sel = false, kind = null, pv = false;
         if (isRange()) {
-          var rk = rangeKind(iso);
+          const rk = rangeKind(iso);
           if (rk) { kind = rk.kind; pv = !!rk.preview; sel = kind !== "middle" && !pv; }
         } else sel = iso === st.value;
-        var ariaSel = isRange() ? !!(kind && !pv) : sel;
+        const ariaSel = isRange() ? !!(kind && !pv) : sel;
         td.setAttribute("aria-selected", ariaSel ? "true" : "false");
         sel ? td.setAttribute("data-selected", "") : td.removeAttribute("data-selected");
         kind ? td.setAttribute("data-range", kind) : td.removeAttribute("data-range");
         pv ? td.setAttribute("data-preview", "") : td.removeAttribute("data-preview");
-        var dis = disabledISO(iso);
+        const dis = disabledISO(iso);
         dis ? btn.setAttribute("aria-disabled", "true") : btn.removeAttribute("aria-disabled");
         iso === todayISO ? btn.setAttribute("aria-current", "date") : btn.removeAttribute("aria-current");
+        markCell(td, btn, iso);
         btn.setAttribute("tabindex", iso === st.focus && !td.hasAttribute("data-outside") ? "0" : "-1");
       }
+
       /* 포커스 날이 이 화면에 없으면(2달 보기의 바깥 날 등) 첫 날이 받는다 */
       if (!panes.querySelector('.ui-calendar__day[tabindex="0"]')) {
-        var first = panes.querySelector("td:not([data-outside]) .ui-calendar__day:not([aria-disabled])") || panes.querySelector(".ui-calendar__day");
+        const first = panes.querySelector("td:not([data-outside]) .ui-calendar__day:not([aria-disabled])") || panes.querySelector(".ui-calendar__day");
         if (first) first.setAttribute("tabindex", "0");
       }
     }
 
+    /* ── 날마다 표시 ── */
+    function markCount(v) {
+      if (v && typeof v === "object") v = v.count;
+      if (v === true) return 1;
+      v = Number(v);
+      return v > 0 ? Math.floor(v) : 0;
+    }
+    function markText(iso) {
+      const v = marks[iso], n = markCount(v);
+      if (!n) return "";
+      if (v && typeof v === "object" && v.label) return String(v.label).replace("{n}", n);
+      if (v === true) return o.markLabel ? o.markLabel.replace("{n}", 1) : "표시 있음";
+      return (o.markLabel || "{n}건").replace("{n}", n);
+    }
+    function markCell(td, btn, iso) {
+      const n = markCount(marks[iso]);
+      const base = btn.getAttribute("data-label") || btn.getAttribute("aria-label");
+      if (!btn.hasAttribute("data-label")) btn.setAttribute("data-label", base);
+      if (n) {
+        td.setAttribute("data-mark", String(Math.min(n, 3)));
+        btn.setAttribute("aria-label", `${base}, ${markText(iso)}`);
+      } else {
+        td.removeAttribute("data-mark");
+        btn.setAttribute("aria-label", base);
+      }
+    }
+    function setMarks(map, opts) {
+      marks = {};
+      Object.keys(map || {}).forEach(k => { if (U.parseISO(k)) marks[k] = map[k]; });
+      if (opts && opts.label !== undefined) o.markLabel = opts.label || "";
+      if (st.mode === "days") refresh();
+    }
+
     function focusDay() {
-      var b = panes.querySelector('.ui-calendar__day[tabindex="0"]');
+      const b = panes.querySelector('.ui-calendar__day[tabindex="0"]');
       if (b) b.focus();
     }
     function focusPick() {
-      var b = panes.querySelector('.ui-calendar__pick[aria-pressed="true"]') || panes.querySelector(".ui-calendar__pick");
+      const b = panes.querySelector('.ui-calendar__pick[aria-pressed="true"]') || panes.querySelector(".ui-calendar__pick");
       if (b) b.focus();
     }
 
@@ -268,10 +311,10 @@
     }
     function emit(extra) {
       syncHidden();
-      var detail = isRange() ? { start: st.start, end: st.end, complete: !!(st.start && st.end) } : { value: st.value };
-      if (extra) for (var k in extra) detail[k] = extra[k];
+      const detail = isRange() ? { start: st.start, end: st.end, complete: !!(st.start && st.end) } : { value: st.value };
+      if (extra) for (const k in extra) detail[k] = extra[k];
       o.onChange && o.onChange(detail);
-      el.dispatchEvent(new CustomEvent("calendar:change", { bubbles: true, detail: detail }));
+      el.dispatchEvent(new CustomEvent("ui-calendar:change", { bubbles: true, detail })); /* 옛 이름도 보낸다(다음 큰 판에서 뺀다) */ el.dispatchEvent(new CustomEvent("calendar:change", { bubbles: true, detail }));
     }
 
     function goToMonth(d, dir) {
@@ -280,7 +323,7 @@
     }
     function choose(iso) {
       if (disabledISO(iso)) return;
-      var d = U.parseISO(iso);
+      const d = U.parseISO(iso);
       st.focus = iso;
       if (isRange()) {
         if (!st.start || st.end) { st.start = iso; st.end = ""; st.hover = ""; }
@@ -298,12 +341,12 @@
 
     function moveFocus(d) {
       d = clampFocus(d);
-      var iso = U.toISO(d);
+      const iso = U.toISO(d);
       st.focus = iso;
       if (isRange() && st.start && !st.end) { st.hover = iso; o.onHover && o.onHover(iso); }
       if (!inView(d)) {
-        var after = iso > U.toISO(new Date(st.vy, st.vm + o.months, 0));
-        var target = after ? new Date(d.getFullYear(), d.getMonth() - (o.months - 1), 1) : new Date(d.getFullYear(), d.getMonth(), 1);
+        const after = iso > U.toISO(new Date(st.vy, st.vm + o.months, 0));
+        const target = after ? new Date(d.getFullYear(), d.getMonth() - (o.months - 1), 1) : new Date(d.getFullYear(), d.getMonth(), 1);
         setView(target);
         renderBody(after ? "next" : "prev");
       } else refresh();
@@ -338,16 +381,16 @@
 
     /* ── 이벤트 ── */
     function onClick(e) {
-      var t = e.target;
-      var day = t.closest && t.closest(".ui-calendar__day");
+      const t = e.target;
+      const day = t.closest && t.closest(".ui-calendar__day");
       if (day && panes.contains(day)) { choose(day.getAttribute("data-date")); return; }
-      var pick = t.closest && t.closest(".ui-calendar__pick");
+      const pick = t.closest && t.closest(".ui-calendar__pick");
       if (pick && panes.contains(pick)) {
         if (pick.getAttribute("aria-disabled") === "true") return;
         if (pick.hasAttribute("data-month")) {
-          var m = +pick.getAttribute("data-month");
-          var f = U.parseISO(st.focus) || new Date(st.py, m, 1);
-          var nf = clampFocus(new Date(st.py, m, Math.min(f.getDate(), U.daysInMonth(st.py, m))));
+          const m = +pick.getAttribute("data-month");
+          const f = U.parseISO(st.focus) || new Date(st.py, m, 1);
+          const nf = clampFocus(new Date(st.py, m, Math.min(f.getDate(), U.daysInMonth(st.py, m))));
           st.focus = U.toISO(nf);
           setView(nf);
           st.mode = "days";
@@ -364,30 +407,30 @@
       }
       if (t.closest(".ui-calendar__nav--prev")) { shift(-1); return; }
       if (t.closest(".ui-calendar__nav--next")) { shift(1); return; }
-      var title = t.closest(".ui-calendar__title");
+      const title = t.closest(".ui-calendar__title");
       if (title) openPicker(+title.getAttribute("data-i"));
     }
 
     function onKeyDown(e) {
-      var t = e.target;
+      const t = e.target;
       if (e.key === "Escape" && st.mode !== "days") { e.stopPropagation(); e.preventDefault(); backToDays(false); return; }
       if (t.closest && t.closest(".ui-calendar__pick")) {
-        var picks = [].slice.call(panes.querySelectorAll(".ui-calendar__pick"));
-        var i = picks.indexOf(t.closest(".ui-calendar__pick"));
-        var cols = o.months === 2 ? 4 : 3;
-        var step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -cols, ArrowDown: cols }[e.key];
+        const picks = [].slice.call(panes.querySelectorAll(".ui-calendar__pick"));
+        const i = picks.indexOf(t.closest(".ui-calendar__pick"));
+        const cols = o.months === 2 ? 4 : 3;
+        let step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -cols, ArrowDown: cols }[e.key];
         if (e.key === "Home") step = -i;
         if (e.key === "End") step = picks.length - 1 - i;
         if (step == null) return;
         e.preventDefault();
-        var j = Math.max(0, Math.min(picks.length - 1, i + step));
+        const j = Math.max(0, Math.min(picks.length - 1, i + step));
         picks[j].focus();
         return;
       }
-      var btn = t.closest && t.closest(".ui-calendar__day");
+      const btn = t.closest && t.closest(".ui-calendar__day");
       if (!btn) return;
-      var d = U.parseISO(btn.getAttribute("data-date"));
-      var n = null;
+      const d = U.parseISO(btn.getAttribute("data-date"));
+      let n = null;
       switch (e.key) {
         case "ArrowLeft": n = U.addDays(d, -1); break;
         case "ArrowRight": n = U.addDays(d, 1); break;
@@ -405,8 +448,8 @@
 
     function onOver(e) {
       if (!isRange() || !st.start || st.end) return;
-      var b = e.target.closest && e.target.closest(".ui-calendar__day");
-      var iso = b ? b.getAttribute("data-date") : "";
+      const b = e.target.closest && e.target.closest(".ui-calendar__day");
+      const iso = b ? b.getAttribute("data-date") : "";
       if (!iso || iso === st.hover) return;
       st.hover = iso; refresh();
       o.onHover && o.onHover(iso);
@@ -417,11 +460,11 @@
       o.onHover && o.onHover("");
     }
     function onFocusIn(e) {
-      var b = e.target.closest && e.target.closest(".ui-calendar__day");
+      const b = e.target.closest && e.target.closest(".ui-calendar__day");
       if (!b) return;
-      var iso = b.getAttribute("data-date");
+      const iso = b.getAttribute("data-date");
       if (iso !== st.focus) {
-        var old = panes.querySelector('.ui-calendar__day[tabindex="0"]');
+        const old = panes.querySelector('.ui-calendar__day[tabindex="0"]');
         if (old) old.setAttribute("tabindex", "-1");
         b.setAttribute("tabindex", "0");
         st.focus = iso;
@@ -436,38 +479,39 @@
 
     /* ── 제어기 ── */
     function focusStart() {
-      var d = U.parseISO(st.focus) || U.today();
+      const d = U.parseISO(st.focus) || U.today(el);
       if (!inView(d)) { setView(d); renderBody(null); }
       focusDay();
     }
     function reset() {
       st.mode = "days"; st.hover = "";
       initFocus();
-      var f = U.parseISO(st.focus);
+      const f = U.parseISO(st.focus);
       /* 범위 보기에서는 시작 달이 첫 달이 되게 */
       setView(f);
       renderBody(null);
     }
-    var api = {
-      el: el,
-      getValue: function () { return st.value; },
-      getRange: function () { return { start: st.start, end: st.end }; },
-      setValue: function (iso) { st.value = iso || ""; if (iso) st.focus = iso; st.mode = "days"; var d = U.parseISO(st.focus); if (d && !inView(d)) setView(d); renderBody(null); syncHidden(); },
-      setRange: function (s, e2) {
+    const api = {
+      el,
+      getValue() { return st.value; },
+      getRange() { return { start: st.start, end: st.end }; },
+      setValue(iso) { st.value = iso || ""; if (iso) st.focus = iso; st.mode = "days"; const d = U.parseISO(st.focus); if (d && !inView(d)) setView(d); renderBody(null); syncHidden(); },
+      setRange(s, e2) {
         st.start = s || ""; st.end = e2 || ""; st.hover = ""; st.mode = "days";
         if (s) st.focus = s;
-        var d = U.parseISO(st.focus);
+        const d = U.parseISO(st.focus);
         if (d && !inView(d)) setView(d);
         renderBody(null); syncHidden();
       },
-      setView: function (y, m) { st.mode = "days"; setView(new Date(y, m - 1, 1)); renderBody(null); },
-      setOptions: function (patch) {
-        Object.keys(patch).forEach(function (k) { o[k] = patch[k]; });
+      setMarks,
+      setView(y, m) { st.mode = "days"; setView(new Date(y, m - 1, 1)); renderBody(null); },
+      setOptions(patch) {
+        Object.keys(patch).forEach(k => { o[k] = patch[k]; });
         renderBody(null); syncHidden();
       },
-      reset: reset,
+      reset,
       focus: focusStart,
-      destroy: function () {
+      destroy() {
         el.removeEventListener("click", onClick);
         el.removeEventListener("keydown", onKeyDown);
         body.removeEventListener("pointerover", onOver);
@@ -477,6 +521,7 @@
       }
     };
     inst.set(el, api);
+    if (o.marks) setMarks(o.marks);
     initFocus();
     renderBody(null);
     syncHidden();
@@ -484,8 +529,8 @@
   }
 
   function fromData(el) {
-    var d = el.dataset;
-    var opts = {
+    const d = el.dataset;
+    const opts = {
       mode: d.mode === "range" ? "range" : "single",
       weekStart: d.weekStart === "1" ? 1 : 0,
       months: d.months === "2" ? 2 : 1,
@@ -493,21 +538,30 @@
       value: d.value || "", start: d.start || "", end: d.end || "",
       name: d.name || "", nameStart: d.nameStart || "", nameEnd: d.nameEnd || ""
     };
-    if (d.disableWeekends !== undefined) opts.isDisabled = function (dt) { var w = dt.getDay(); return w === 0 || w === 6; };
+    if (d.disableWeekends !== undefined) opts.isDisabled = dt => { const w = dt.getDay(); return w === 0 || w === 6; };
+    if (d.marks) { try { opts.marks = JSON.parse(d.marks); } catch (e) { /* 깨진 JSON 은 무시 */ } }
+    if (d.markLabel) opts.markLabel = d.markLabel;
+    if (/^\d{4}-\d{2}$/.test(d.month || "")) opts.month = d.month;
     return opts;
   }
 
   function get(idOrEl) {
-    var el = Armatura.byId(idOrEl);
+    const el = Armatura.byId(idOrEl);
     return el && inst.get(el);
   }
 
   Armatura.dateUtil ? boot() : Promise.resolve().then(boot);
   function boot() {
-    Armatura.register("calendar", function (el) {
-      var api = mount(el, fromData(el));
+    Armatura.register("calendar", el => {
+      const api = mount(el, fromData(el));
       return function cleanup() { api.destroy(); };
     });
   }
-  Armatura.calendar = { mount: mount, get: get };
+  /* 날마다 표시를 건다. map: { "YYYY-MM-DD": 개수 | true | { count, label } }. 이전 표시는 모두 바뀐다. */
+  function mark(idOrEl, map, opts) {
+    const api = get(idOrEl);
+    if (api) api.setMarks(map, opts);
+    return api;
+  }
+  Armatura.calendar = { mount, get, mark };
 })();

@@ -1,6 +1,6 @@
 """참조 복사용 묶음을 만든다.
 
-  python3 scripts/build_dist.py                         # dist/ 전체 묶음 + dist/components.json
+  python3 scripts/build_dist.py [-o <폴더>]                # 전체 묶음 + components.json (기본 dist/)
   python3 scripts/build_dist.py --pick Button,DataTable -o <폴더>   # 고른 컴포넌트와 그 의존만 담은 최소 묶음
 
 전체 묶음: dist/armatura.css(tokens.css + bundle.css), dist/armatura.js(bundle.js).
@@ -26,69 +26,122 @@ DATA_UI = re.compile(r'data-ui="([^"]+)"')
 REGISTER = re.compile(r'Armatura\.register\(\s*"([a-z0-9-]+)"')
 API_DEF = re.compile(r'Armatura\.([a-zA-Z]+)\s*=')
 API_USE = re.compile(r'Armatura\.([a-zA-Z]+)\b')
+DATA_UI_ATTR = re.compile(r'\b(data-ui-[a-z]+)')
+SHARED_ATTRS = {"data-ui-open", "data-ui-close", "data-ui-toggle"}
 ICON = re.compile(r'data-icon="([a-z0-9-]+)"')
 JS_ICON = re.compile(r'icon\(\s*["\']([a-z0-9-]+)["\']')
 
 
-def css_index():
+def _index(folder, pattern):
+    """이름 -> 그 이름을 정의한 파일 전부(정렬 순서 첫 파일만 잡으면 다른 파일의 정의를 놓친다)."""
     owner = {}
+    for f in sorted((SRC / folder).glob("*." + folder)):
+        for n in set(pattern.findall(f.read_text())):
+            owner.setdefault(n, set()).add(f.name)
+    return owner
+
+
+def _block(c):
+    """ui-tree__caret → ui-tree, ui-btn--sm → ui-btn"""
+    return c.split("__")[0].split("--")[0]
+
+
+def subject_classes(css):
+    """파일이 정의하는 ui- 클래스를 (소유, 문맥) 두 묶음으로 돌려준다.
+
+    주어 조각은 ui- 클래스가 있는 가장 오른쪽 복합 선택자다(`.ui-switch input` 이면 `.ui-switch`).
+    소유: 주어 조각의 클래스이고, 그 앞 조각에 다른 ui- 클래스가 없을 때다(`.ui-btn`, `.ui-btn:hover`).
+    문맥: 앞 조각에 ui- 클래스가 있으면(`.ui-chat__actions .ui-btn`, `.ui-code-block__more .ui-btn svg`)
+    다른 부품 안에서 꾸미는 규칙이라 주어 클래스는 이 파일의 소유가 아니다 — 소유로 세면 Button 이 chat.css 까지 끌고 온다.
+    주어 조각에 블록이 다른 클래스가 붙어 있으면(`.ui-tree__caret.ui-icon`) 첫 클래스의 블록만 소유이고 나머지는 문맥이다."""
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    own, context = set(), set()
+    for m in re.finditer(r"([^{}]+)\{", css):
+        prelude = m.group(1).strip()
+        if prelude.startswith("@"):
+            continue
+        prelude = re.sub(r"\([^()]*(?:\([^()]*\)[^()]*)*\)", "", prelude)  # :has(...) :not(...) 안은 주어가 아니다
+        for sel in prelude.split(","):
+            parts = [x for x in re.split(r"[\s>+~]+", sel.strip()) if x]
+            if not parts:
+                continue
+            at = next((i for i in range(len(parts) - 1, -1, -1) if CLASS_DEF.search(parts[i])), None)
+            if at is None:
+                continue
+            subject = CLASS_DEF.findall(parts[at])
+            before = set(CLASS_DEF.findall(" ".join(parts[:at])))
+            if before:
+                context |= set(subject)
+                continue
+            block = _block(subject[0])
+            own |= {c for c in subject if _block(c) == block}
+            context |= {c for c in subject if _block(c) != block}
+    return own, context
+
+
+def css_index():
+    owner, context = {}, {}
     for f in sorted((SRC / "css").glob("*.css")):
-        text = f.read_text()
-        if f.name in ALWAYS_CSS:
-            # 늘 담는 파일의 공용 규칙은 :is()·:where() 안에서 컴포넌트 클래스를 이름만 부른다. 그 클래스의 주인은 컴포넌트 CSS 다
-            text = re.sub(r":(?:is|where)\([^)]*\)", "", text)
-        for c in set(CLASS_DEF.findall(text)):
-            owner.setdefault(c, f.name)
-    # 다른 CSS 가 조합 선택자로 먼저 부른 클래스도 이름이 같은 파일이 주인이다(.ui-popover → popover.css)
-    for c in owner:
-        same = SRC / "css" / (c[3:].split("__")[0].split("--")[0] + ".css")
+        own, ctx = subject_classes(f.read_text())
+        for c in own:
+            owner.setdefault(c, set()).add(f.name)
+        for c in ctx:
+            context.setdefault(c, set()).add(f.name)
+    # 문맥 규칙으로만 나오는 클래스는(혼자 선 정의가 어디에도 없으면) 그 문맥 파일을 정의로 본다
+    for c, files in context.items():
+        if c not in owner:
+            owner[c] = set(files)
+    # 다른 CSS 가 조합 선택자로만 부른 클래스도 이름이 같은 파일을 늘 담는다(.ui-popover → popover.css)
+    for c, files in owner.items():
+        same = SRC / "css" / (_block(c)[3:] + ".css")
         if same.exists():
-            owner[c] = same.name
+            files.add(same.name)
     return owner
 
 
 def js_index():
-    owner = {}
-    for f in sorted((SRC / "js").glob("*.js")):
-        for n in REGISTER.findall(f.read_text()):
-            owner.setdefault(n, f.name)
-    return owner
+    return _index("js", REGISTER)
+
+
+def api_index():
+    return _index("js", API_DEF)
+
+
+def attr_index():
+    """data-ui-toast 처럼 이름 하나가 행동 하나를 가리키는 속성 -> 그것을 읽는 JS. open/close/toggle 은 여러 행동이 공유하므로 뺀다."""
+    return {n: fs for n, fs in _index("js", DATA_UI_ATTR).items() if n not in SHARED_ATTRS}
+
+
+def union(index, names):
+    return set().union(*(index[n] for n in names if n in index))
 
 
 def needs(comp, cidx, jidx):
     text = (COMP / comp / "preview.html").read_text()
     text = re.sub(r"<style>.*?</style>", "", text, flags=re.S)  # 미리보기 배치용 스타일은 빼고 본다
-    css = {cidx[c] for c in CLASS_USE.findall(text) if c in cidx}
+    css = union(cidx, CLASS_USE.findall(text))
     names = {n for v in DATA_UI.findall(text) for n in v.split()}
-    js = {jidx[n] for n in names if n in jidx}
-    # data-ui 없이 API 로만 쓰는 컴포넌트(Armatura.toast.show 등)도 그 API 를 정의한 JS 를 담는다
-    aidx = api_index()
-    js |= {aidx[n] for n in API_USE.findall(text) if n in aidx}
+    js = union(jidx, names)
+    js |= union(attr_index(), DATA_UI_ATTR.findall(text))
+    # data-ui 없이 API 로만 쓰는 컴포넌트(<script> 안의 Armatura.toast.show 등)도 그 API 를 정의한 JS 를 담는다
+    js |= union(api_index(), API_USE.findall(text))
     icons = set(ICON.findall(text))
     return css, js, icons
 
 
-def api_index():
-    owner = {}
-    for f in sorted((SRC / "js").glob("*.js")):
-        for n in API_DEF.findall(f.read_text()):
-            owner.setdefault(n, f.name)
-    return owner
-
-
 def close_js(js, cidx):
     """JS 가 쓰는 아이콘·클래스·다른 행동·다른 API(Armatura.listbox 등)를 따라간다(더 늘지 않을 때까지)."""
-    jidx = js_index()
-    aidx = api_index()
+    jidx, aidx, xidx = js_index(), api_index(), attr_index()
     icons, css = set(), set()
     while True:
         more = set()
         for f in list(js):
             t = (SRC / "js" / f).read_text()
             icons |= set(JS_ICON.findall(t)) | set(ICON.findall(t))
-            css |= {cidx[c] for c in CLASS_USE.findall(t) if c in cidx}
-            more |= {jidx[n] for v in DATA_UI.findall(t) for n in v.split() if n in jidx}
-            more |= {aidx[n] for n in API_USE.findall(t) if n in aidx and aidx[n] != f}
+            css |= union(cidx, CLASS_USE.findall(t))
+            more |= union(jidx, [n for v in DATA_UI.findall(t) for n in v.split()])
+            more |= union(xidx, DATA_UI_ATTR.findall(t))
+            more |= union(aidx, API_USE.findall(t))
         if more <= js:
             return js, icons, css
         js = js | more
@@ -151,11 +204,12 @@ def main():
             + f"- 아이콘: {', '.join(sorted(icons)) or '없음'}\n")
         print(f"썼다: {out} (css {len(c)//1024}KB, js {len(j)//1024}KB)")
         return
-    DIST.mkdir(exist_ok=True)
-    (DIST / "armatura.css").write_text((ROOT / "tokens.css").read_text() + "\n" + (COMP / "bundle.css").read_text())
-    (DIST / "armatura.js").write_text((COMP / "bundle.js").read_text())
-    (DIST / "components.json").write_text(json.dumps(man, ensure_ascii=False, indent=2) + "\n")
-    print(f"썼다: dist/armatura.css · armatura.js · components.json ({len(man)}개 컴포넌트)")
+    out = Path(a.out) if a.out else DIST
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "armatura.css").write_text((ROOT / "tokens.css").read_text() + "\n" + (COMP / "bundle.css").read_text())
+    (out / "armatura.js").write_text((COMP / "bundle.js").read_text())
+    (out / "components.json").write_text(json.dumps(man, ensure_ascii=False, indent=2) + "\n")
+    print(f"썼다: {out}/armatura.css · armatura.js · components.json ({len(man)}개 컴포넌트)")
 
 
 if __name__ == "__main__":

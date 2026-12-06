@@ -2,10 +2,12 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script src="../standalone.js"></script>
 <meta charset="utf-8">
 <title>Card — preview</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
   .pv-stack { display: grid; gap: var(--space-24); }
@@ -44,6 +46,22 @@
   <div class="ui-card ui-card--sunken">
     <div class="ui-card__head"><h3 class="ui-card__title">참고</h3></div>
     <div class="ui-card__body">초대한 사람은 7일 안에 가입해야 합니다.</div>
+  </div>
+
+  <div class="pv-cap">상품 카드(--product) — 2열 격자, 사진 자리는 AspectRatio 빈 칸</div>
+  <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:var(--space-16)">
+    <a class="ui-card ui-card--product ui-card--interactive" href="#">
+      <div class="ui-aspect ui-aspect--1-1" role="img" aria-label="상품 사진 자리"><span class="ui-aspect__placeholder"><i class="ui-icon" data-icon="image"></i></span></div>
+      <h3 class="ui-card__title">린넨 셔츠 아이보리 오버핏</h3>
+      <p class="ui-card__body">통기성 좋은 여름 린넨, 세탁기 사용 가능</p>
+      <span class="ui-card__price">39,000원</span>
+    </a>
+    <a class="ui-card ui-card--product ui-card--interactive" href="#">
+      <div class="ui-aspect ui-aspect--1-1" role="img" aria-label="상품 사진 자리"><span class="ui-aspect__placeholder"><i class="ui-icon" data-icon="image"></i></span></div>
+      <h3 class="ui-card__title">코튼 토트백</h3>
+      <p class="ui-card__body">두꺼운 캔버스, 노트북 수납</p>
+      <span class="ui-card__price">24,000원</span>
+    </a>
   </div>
 </div>
 </body>

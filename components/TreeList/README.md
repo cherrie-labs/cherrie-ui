@@ -26,6 +26,10 @@
 </ul>
 ```
 
+이름은 한 줄 말줄임이 기본이다. 잘린 이름에는 포인터가 오거나 포커스가 올 때 스크립트가 `title`로 전체 이름을 단다. `scheduleRecurringReminderWithTimezoneAwareness` 같은 긴 코드 이름이 좁은 사이드바에서 여러 줄로 쪼개지지 않는다. 여러 줄로 보여야 하는 트리는 루트에 `ui-tree--wrap`을 더한다(낱말 단위로 꺾고, 정 모자랄 때만 낱말 안에서 꺾는다).
+
+들여쓰기 한 단계는 갈매기 칸 폭(`icon-sm`, 16px) 하나다. 갈매기는 16px이고 아이콘과 4px 떨어진다. 자식이 없는 항목은 갈매기 칸(16px + 4px)만큼만 비워 형제 폴더와 아이콘·이름의 시작선을 맞춘다. 트리 자체는 `min-width: 0`이라 격자·flex 부모를 이름 폭으로 밀어 넓히지 않는다.
+
 체크 트리는 루트에 `data-checkable`, 각 항목에 `aria-checked`를 준다. 행 안에 `ui-check`의 숨긴 input과 상자·체크·가로줄을 넣는다. input은 `tabindex="-1"`, 바깥 표시는 `aria-hidden="true"`로 두고 treeitem이 선택을 알린다. 자세한 마크업은 preview를 따른다.
 
 ## 행동
@@ -33,6 +37,8 @@
 위아래·Home·End는 보이는 노드 사이를 이동한다. 오른쪽은 펼치거나 첫 자식으로, 왼쪽은 접거나 부모로 간다. Enter·Space·행 클릭은 선택한다. 갈매기 클릭은 펼침만 바꾼다. 첫 글자 입력과 연속 입력으로 이름을 찾는다. 같은 글자를 반복하면 해당 글자로 시작하는 다음 항목으로 간다.
 
 일반 트리는 `aria-selected` 하나를, 체크 트리는 `aria-checked`를 쓴다. 부모 체크는 자손에 전파되고 자식 일부만 체크하면 부모는 `mixed`, input은 `indeterminate`가 된다. `Armatura.treeList.expand(itemOrId, boolean)`과 `.select(itemOrId)`를 제공한다. `ui-tree:select`·`:check`·`:toggle` 이벤트의 detail은 `item`·`value`·`checked`다.
+
+행 hover 바탕(`surface-hover`)은 `(hover: hover)` 기기에서만 칠한다. 손가락 화면에서는 누르는 동안만 눌림 바탕(`surface-pressed`)이 보이고, 손을 떼면 남지 않는다.
 
 ## 움직임
 

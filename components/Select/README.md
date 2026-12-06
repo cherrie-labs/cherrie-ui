@@ -44,3 +44,9 @@
 - 동작을 일으키는 용도로 쓰지 않는다. 고르자마자 화면이 바뀌면 사용자가 놀란다. 그런 일은 `Button`이나 `Tabs`가 맡는다.
 - 화살표 SVG에 `aria-hidden="true"`를 빼먹지 않는다.
 - 꺼진 칸을 `opacity`로 흐리지 않는다.
+
+## 좁은 폭·손가락 화면
+
+- 손가락 화면(`pointer: coarse`)에서 기본 칸은 44px(`control-md`), `--sm` 칸은 36px(`control-sm`)이다. 입력 글자는 16px 이상이라 iOS 가 포커스 때 화면을 확대하지 않는다(00-base.css).
+- 테두리는 `control-border`다. 칸 바탕과 3:1 이상이라 390px 화면에서도 칸 경계가 보인다. 마우스를 올렸을 때 진해지는 테두리(`border-hover`)는 마우스가 있는 화면에만 생긴다.
+- 고대비 모드(`forced-colors: active`)에서는 포커스 윤곽을 시스템 강조색(`Highlight`)으로 그린다.

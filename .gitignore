@@ -2,3 +2,6 @@ __pycache__/
 .DS_Store
 out/
 tools/capture/node_modules/
+
+# macOS sed -i -E 실수로 생기는 백업
+*-E

@@ -7,7 +7,7 @@
          <button class="ui-btn ui-btn--ghost ui-btn--sm" data-confirm-cancel>취소</button></div></div></div>
    상태: idle → confirm → busy → (성공) idle · (실패) confirm + 오류 문장.
    확인을 누르면 ui-inline-confirm:confirm 이 난다. detail.done() 으로 끝내고, detail.fail("문장") 으로 실패를 알린다. */
-(function () {
+(() => {
   function parts(root) {
     return {
       start: root.querySelector("[data-confirm-start]"),
@@ -18,22 +18,22 @@
   }
 
   function errorBox(box) {
-    var e = box.querySelector(".ui-inline-confirm__error");
+    let e = box.querySelector(".ui-inline-confirm__error");
     if (e) return e;
     e = document.createElement("p");
     e.className = "ui-inline-confirm__error"; e.setAttribute("role", "alert"); e.hidden = true;
     e.appendChild(Armatura.icon("warning-circle"));
     e.appendChild(document.createElement("span"));
-    var acts = box.querySelector(".ui-inline-confirm__actions");
+    const acts = box.querySelector(".ui-inline-confirm__actions");
     box.insertBefore(e, acts);
     return e;
   }
 
   function setState(root, state, message) {
-    var p = parts(root);
+    const p = parts(root);
     if (!p.box) return;
     root.setAttribute("data-state", state);
-    var err = errorBox(p.box);
+    const err = errorBox(p.box);
     if (state === "idle") {
       p.box.hidden = true; err.hidden = true;
       if (p.start) { p.start.hidden = false; p.start.focus(); }
@@ -41,8 +41,8 @@
       if (p.start) p.start.hidden = true;
       p.box.hidden = false;
     }
-    var busy = state === "busy";
-    [p.ok, p.cancel].forEach(function (b) { if (b) b.disabled = busy; });
+    const busy = state === "busy";
+    [p.ok, p.cancel].forEach((b) => { if (b) b.disabled = busy; });
     if (p.ok) {
       if (!p.ok.hasAttribute("data-idle-label")) p.ok.setAttribute("data-idle-label", p.ok.textContent.trim());
       p.ok.textContent = busy ? (p.ok.getAttribute("data-busy-label") || p.ok.getAttribute("data-idle-label")) : p.ok.getAttribute("data-idle-label");
@@ -55,18 +55,18 @@
     }
   }
 
-  Armatura.register("inline-confirm", function (root) {
+  Armatura.register("inline-confirm", root => {
     function onClick(e) {
-      var t = e.target.closest && e.target.closest("[data-confirm-start],[data-confirm-ok],[data-confirm-cancel]");
+      const t = e.target.closest && e.target.closest("[data-confirm-start],[data-confirm-ok],[data-confirm-cancel]");
       if (!t || !root.contains(t) || t.disabled) return;
       if (t.hasAttribute("data-confirm-start")) setState(root, "confirm");
       else if (t.hasAttribute("data-confirm-cancel")) setState(root, "idle");
       else {
         setState(root, "busy");
-        var settled = false;
-        var ev = new CustomEvent("ui-inline-confirm:confirm", { bubbles: true, cancelable: true, detail: {
-          done: function () { if (!settled) { settled = true; setState(root, "idle"); } },
-          fail: function (msg) { if (!settled) { settled = true; setState(root, "confirm", msg || "하지 못했습니다. 잠시 뒤 다시 시도해 주세요."); } }
+        let settled = false;
+        const ev = new CustomEvent("ui-inline-confirm:confirm", { bubbles: true, cancelable: true, detail: {
+          done: () => { if (!settled) { settled = true; setState(root, "idle"); } },
+          fail(msg) { if (!settled) { settled = true; setState(root, "confirm", msg || "하지 못했습니다. 잠시 뒤 다시 시도해 주세요."); } }
         } });
         // 아무도 받지 않으면(소비자가 없음) 바로 끝낸다
         if (root.dispatchEvent(ev) && !root.hasAttribute("data-async")) ev.detail.done();
@@ -82,7 +82,7 @@
   });
 
   Armatura.inlineConfirm = {
-    open: function (el) { el = Armatura.byId(el); if (el) setState(el, "confirm"); },
-    close: function (el) { el = Armatura.byId(el); if (el) setState(el, "idle"); }
+    open(el) { el = Armatura.byId(el); if (el) setState(el, "confirm"); },
+    close(el) { el = Armatura.byId(el); if (el) setState(el, "idle"); }
   };
 })();

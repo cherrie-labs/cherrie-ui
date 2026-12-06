@@ -33,6 +33,8 @@
 
 - 스크립트는 없다. 누르면 브라우저가 `checked`를 바꾸고 CSS가 모양을 따라간다.
 - 상위·하위 연동이 필요하면 하위 상태를 세어 상위의 `checked`·`indeterminate`를 제품이 정한다(미리보기 참고).
+- 빈 상자·빈 원은 속이 비어 있고(`transparent`) 윤곽은 `control-border`(바탕 대비 3:1)다. 어두운 테마에서도 꺼진 것으로 읽히지 않는다(2026-12-06).
+- 체크박스 한 개 바로 뒤의 오류(`.ui-check + .ui-field__error`)는 묶음 간격을 되돌려 상자 바로 아래(`space-4`)에 붙고, 글 시작선(상자 18px + `space-8`)에 맞춘다. 되돌리는 간격은 `ui-form-layout` 24px, `ui-form-layout__group`·`ui-stack--16` 16px, `ui-choice-group` 8px이다.
 
 ## 움직임
 
@@ -60,3 +62,9 @@
 - 하나만 고르는 목록에 쓰지 않는다.
 - 꺼짐을 `opacity`로 흐리지 않는다.
 - 상자 크기(18px)를 늘려 맞추지 않는다. 누를 면은 label 전체가 넓혀 준다.
+
+## 좁은 폭·손가락 화면
+
+- 상자는 18px 이지만 누름 범위는 `label` 전체다. 390px 화면에서도 글자까지 한 줄로 누를 수 있게 라벨을 상자와 함께 `ui-check`로 감싼다.
+- 상자 테두리는 `control-border`(바탕과 3:1 이상)다. hover 때 진해지는 테두리는 마우스가 있는 화면에만 생긴다.
+- 고대비 모드(`forced-colors: active`)에서 상자 테두리는 `CanvasText`, 켜진 상자는 `Highlight` 면에 `HighlightText` 표시, 꺼진 상자는 `GrayText`다. 바탕색이 사라져도 켜짐을 읽을 수 있다.

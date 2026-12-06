@@ -1,52 +1,52 @@
 /* Combobox — 검색되는 선택 상자 (WAI-ARIA combobox + listbox, 목록 자동 완성).
    마크업: <div class="ui-combobox" data-ui="combobox" data-name="폼이름"> 안에 .ui-combobox__control > input.ui-combobox__input,
    그리고 옵션 원천 <select class="ui-combobox__source" hidden>. 목록 상자는 listbox.js 가 준다. */
-(function () {
-  var inst = new WeakMap();
+(() => {
+  const inst = new WeakMap();
 
   function setup(root) {
-    var LB = Armatura.listbox;
-    var control = root.querySelector(".ui-combobox__control");
-    var input = root.querySelector(".ui-combobox__input");
+    const LB = Armatura.listbox;
+    const control = root.querySelector(".ui-combobox__control");
+    const input = root.querySelector(".ui-combobox__input");
     if (!control || !input) return null;
-    var src = root.querySelector(".ui-combobox__source");
-    var isAsync = root.hasAttribute("data-async");
-    var creatable = root.hasAttribute("data-creatable");
-    var debounceMs = parseInt(root.getAttribute("data-debounce") || "150", 10);
-    var options = LB.parseSource(src);
-    var sel = null;
-    options.forEach(function (o) { if (o.selected && !sel) sel = o; });
-    var dirty = false;      // 사용자가 글자를 쳐서 걸러 보는 중
-    var loading = false;
-    var timer = 0;
+    const src = root.querySelector(".ui-combobox__source");
+    const isAsync = root.hasAttribute("data-async");
+    const creatable = root.hasAttribute("data-creatable");
+    const debounceMs = parseInt(root.getAttribute("data-debounce") || "150", 10);
+    let options = LB.parseSource(src);
+    let sel = null;
+    options.forEach(o => { if (o.selected && !sel) sel = o; });
+    let dirty = false;      // 사용자가 글자를 쳐서 걸러 보는 중
+    let loading = false;
+    let timer = 0;
 
     input.setAttribute("role", "combobox");
     input.setAttribute("autocomplete", "off");
     input.setAttribute("spellcheck", "false");
 
-    var hidden = root.querySelector('input[type="hidden"]');
+    let hidden = root.querySelector('input[type="hidden"]');
     if (!hidden) {
       hidden = document.createElement("input");
       hidden.type = "hidden";
       root.insertBefore(hidden, control.nextSibling);
     }
-    var name = root.getAttribute("data-name") || input.getAttribute("name");
+    const name = root.getAttribute("data-name") || input.getAttribute("name");
     if (name) { hidden.name = name; input.removeAttribute("name"); }
 
-    var clear = document.createElement("button");
+    const clear = document.createElement("button");
     clear.type = "button"; clear.className = "ui-combobox__clear"; clear.tabIndex = -1; clear.hidden = true;
     clear.setAttribute("aria-label", "선택 지우기");
     clear.appendChild(Armatura.icon("x", { weight: "bold" }));
-    var toggle = document.createElement("button");
+    const toggle = document.createElement("button");
     toggle.type = "button"; toggle.className = "ui-combobox__toggle"; toggle.tabIndex = -1;
     toggle.setAttribute("aria-label", "목록 열기");
     toggle.appendChild(Armatura.icon("caret-down", { weight: "bold" }));
     control.appendChild(clear);
     control.appendChild(toggle);
 
-    var lb = LB.create({
-      input: input, anchor: root, id: (input.id || "ui-cb-" + Math.random().toString(36).slice(2, 7)) + "-list",
-      onOpen: function () { if (isAsync && !options.length && !loading) request(); renderList(); },
+    const lb = LB.create({
+      input, anchor: root, id: `${input.id || `ui-cb-${Math.random().toString(36).slice(2, 7)}`}-list`,
+      onOpen() { if (isAsync && !options.length && !loading) request(); renderList(); },
       onSelect: choose
     });
 
@@ -54,17 +54,17 @@
     function inactive() { return input.disabled || input.readOnly; }
 
     function createText() {
-      var q = query().trim();
+      const q = query().trim();
       if (!creatable || !q) return "";
-      var same = options.some(function (o) { return o.label.toLowerCase() === q.toLowerCase(); });
+      const same = options.some(o => o.label.toLowerCase() === q.toLowerCase());
       return same ? "" : q;
     }
 
     function renderList() {
-      var q = query();
-      var items = isAsync ? options : LB.filter(options, q);
+      const q = query();
+      const items = isAsync ? options : LB.filter(options, q);
       lb.render(items, {
-        query: q, loading: loading, create: loading ? "" : createText(),
+        query: q, loading, create: loading ? "" : createText(),
         emptyText: root.getAttribute("data-empty") || "결과가 없습니다",
         loadingText: root.getAttribute("data-loading-text") || "검색하는 중"
       });
@@ -87,9 +87,9 @@
     }
 
     function choose(opt, meta) {
-      var o = opt;
+      let o = opt;
       if (meta && meta.create) {
-        var ev = new CustomEvent("ui-combobox:create", { bubbles: true, cancelable: true, detail: { value: opt.value, label: opt.label } });
+        const ev = new CustomEvent("ui-combobox:create", { bubbles: true, cancelable: true, detail: { value: opt.value, label: opt.label } });
         if (!root.dispatchEvent(ev)) { dirty = false; lb.close(); return; }
         o = { value: opt.value, label: opt.label, created: true };
         if (!isAsync) options.push(o);
@@ -110,7 +110,7 @@
     }
 
     function clearAll() {
-      var had = !!sel;
+      const had = !!sel;
       sel = null; dirty = false; input.value = "";
       sync();
       if (had) {
@@ -181,31 +181,31 @@
     if (sel) input.value = sel.label;
     sync();
 
-    var api = {
-      setOptions: function (list) {
+    const api = {
+      setOptions(list) {
         options = (list || []).slice();
         loading = false;
         root.removeAttribute("data-loading");
         root.removeAttribute("aria-busy");
         if (lb.isOpen()) renderList();
       },
-      setLoading: function (on) {
+      setLoading(on) {
         loading = !!on;
         if (on) { root.setAttribute("data-loading", ""); root.setAttribute("aria-busy", "true"); }
         else { root.removeAttribute("data-loading"); root.removeAttribute("aria-busy"); }
         if (lb.isOpen()) renderList();
       },
-      setValue: function (value, label) {
-        var found = null;
-        options.forEach(function (o) { if (String(o.value) === String(value)) found = o; });
-        sel = value === "" || value == null ? null : (found || { value: value, label: label || String(value) });
+      setValue(value, label) {
+        let found = null;
+        options.forEach(o => { if (String(o.value) === String(value)) found = o; });
+        sel = value === "" || value == null ? null : (found || { value, label: label || String(value) });
         dirty = false;
         input.value = sel ? sel.label : "";
         sync();
       },
-      getValue: function () { return hidden.value; },
-      open: function () { if (!inactive()) { input.focus(); lb.open(); } },
-      close: function () { lb.close(); },
+      getValue() { return hidden.value; },
+      open() { if (!inactive()) { input.focus(); lb.open(); } },
+      close() { lb.close(); },
       clear: clearAll
     };
     inst.set(root, api);
@@ -228,27 +228,27 @@
   }
 
   function get(idOrEl) {
-    var t = Armatura.byId(idOrEl);
+    let t = Armatura.byId(idOrEl);
     if (t && t.closest && !inst.get(t)) t = t.closest(".ui-combobox") || t;
     if (t && !inst.get(t)) Armatura.init(t.parentNode || document);
     return t && inst.get(t);
   }
 
   /* 번들에서 이 파일이 listbox.js 보다 앞이라, 목록 상자가 준비된 뒤에 붙인다. */
-  Armatura.register("combobox", function (root) {
+  Armatura.register("combobox", root => {
     if (Armatura.listbox) return setup(root);
-    var cleanup = null, dead = false;
-    Promise.resolve().then(function () { if (!dead) cleanup = setup(root); });
-    return function () { dead = true; if (cleanup) cleanup(); };
+    let cleanup = null, dead = false;
+    Promise.resolve().then(() => { if (!dead) cleanup = setup(root); });
+    return () => { dead = true; if (cleanup) cleanup(); };
   });
 
   Armatura.combobox = {
-    setOptions: function (el, list) { var a = get(el); if (a) a.setOptions(list); },
-    setLoading: function (el, on) { var a = get(el); if (a) a.setLoading(on); },
-    setValue: function (el, v, label) { var a = get(el); if (a) a.setValue(v, label); },
-    getValue: function (el) { var a = get(el); return a ? a.getValue() : ""; },
-    open: function (el) { var a = get(el); if (a) a.open(); },
-    close: function (el) { var a = get(el); if (a) a.close(); },
-    clear: function (el) { var a = get(el); if (a) a.clear(); }
+    setOptions(el, list) { const a = get(el); if (a) a.setOptions(list); },
+    setLoading(el, on) { const a = get(el); if (a) a.setLoading(on); },
+    setValue(el, v, label) { const a = get(el); if (a) a.setValue(v, label); },
+    getValue(el) { const a = get(el); return a ? a.getValue() : ""; },
+    open(el) { const a = get(el); if (a) a.open(); },
+    close(el) { const a = get(el); if (a) a.close(); },
+    clear(el) { const a = get(el); if (a) a.clear(); }
   };
 })();

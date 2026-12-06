@@ -2,26 +2,34 @@
 .ui-field { display: grid; gap: var(--space-4); min-width: 0; }
 .ui-field__label { font: var(--type-label); color: var(--text); }
 .ui-field__label .ui-field__opt { font-weight: 400; color: var(--text-3); margin-left: var(--space-4); }
-.ui-field__help { font: var(--type-body-sm); color: var(--text-3); }
-.ui-field__error { display: flex; gap: var(--space-4); align-items: flex-start; font: var(--type-body-sm); color: var(--danger-text); }
+.ui-field__help { font: var(--type-body-sm); color: var(--text-3); text-wrap: pretty; }
+.ui-field__error { display: flex; gap: var(--space-4); align-items: flex-start; font: var(--type-body-sm); color: var(--danger-text); text-wrap: pretty; }
+/* 오류가 보이는 동안 같은 말을 되풀이할 도움말은 숨긴다. 도움말에 data-hide-on-error 를 달거나,
+   오류 문구가 도움말을 대신하는 날짜 입력(DateInput·DateRangeInput)은 기본으로 숨긴다 */
+.ui-field:has(> .ui-field__error:not([hidden])) > .ui-field__help[data-hide-on-error],
+:is(.ui-date-input, .ui-date-range-input):has(.ui-field__error:not([hidden])) .ui-field__help:not([data-keep-on-error]) { display: none; }
 .ui-field__error svg { width: var(--icon-sm); height: var(--icon-sm); flex: none; margin-top: 2px; }
 .ui-field__count { font: 400 var(--type-caption-size)/var(--type-caption-line) var(--font-sans); color: var(--text-3); justify-self: end; font-variant-numeric: tabular-nums; }
 
 .ui-input, .ui-select {
   width: 100%; height: var(--control-md); padding: 0 var(--space-12);
   background: var(--surface); color: var(--text);
-  border: 1px solid var(--border-strong); border-radius: var(--radius-md);
+  /* 테두리는 바탕과 3:1 이상인 control-border 다(WCAG 1.4.11). border-strong 은 카드·구분선용이라 입력 칸에 쓰지 않는다 */
+  border: 1px solid var(--control-border); border-radius: var(--radius-md);
   font: 400 var(--type-title-size)/var(--type-title-line) var(--font-sans);
   transition: border-color var(--duration-quick) var(--ease-smooth-out);
 }
 .ui-input::placeholder { color: var(--text-3); }
-.ui-input:hover, .ui-select:hover { border-color: var(--border-hover); }
+@media (hover: hover) {
+  .ui-input:hover, .ui-select:hover { border-color: var(--border-hover); }
+}
 .ui-input:focus-visible, .ui-select:focus-visible { border-color: var(--accent); }
 textarea.ui-input { height: auto; min-height: 96px; padding: var(--space-8) var(--space-12); resize: vertical; }
 .ui-input[aria-invalid="true"], .ui-select[aria-invalid="true"] { border-color: var(--danger); }
 .ui-input:disabled, .ui-select:disabled { background: var(--surface-sunken); color: var(--text-disabled); border-color: var(--border); cursor: not-allowed; }
 .ui-input[readonly] { background: var(--surface-sunken); border-color: var(--border); }
 .ui-input--sm, .ui-select--sm { height: var(--control-sm); font-size: var(--type-body-sm-size); }
+.ui-input--lg, .ui-select--lg { height: var(--control-lg); }
 
 .ui-input-wrap { position: relative; display: flex; align-items: center; }
 .ui-input-wrap > svg { position: absolute; left: var(--space-12); width: var(--icon-sm); height: var(--icon-sm); color: var(--text-3); pointer-events: none; }

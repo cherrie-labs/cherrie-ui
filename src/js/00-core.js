@@ -1,9 +1,9 @@
 /* Armatura 코어 — 행동 등록, 자동 연결, 움직임 도우미.
    컴포넌트 행동은 마크업의 data-ui="<이름>" 에 붙는다. 문서에 새 요소가 들어와도 자동으로 붙는다. */
-var Armatura = (function () {
-  var behaviors = {};
-  var bound = new WeakMap();
-  var selectorBehaviors = []; // {selector, fn, seen}
+const Armatura = (() => {
+  const behaviors = {};
+  const bound = new WeakMap();
+  const selectorBehaviors = []; // {selector, fn, seen}
 
   function reducedMotion() {
     return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -12,16 +12,16 @@ var Armatura = (function () {
   /* 이름 하나에 행동 하나를 등록한다. fn(el) 은 정리 함수를 돌려줄 수 있다.
      opts.selector 를 주면 data-ui 대신 그 선택자에 맞는 요소마다 한 번 붙는다(예: 아이콘 i[data-icon]). */
   function register(name, fn, opts) {
-    if (opts && opts.selector) selectorBehaviors.push({ selector: opts.selector, fn: fn, seen: new WeakSet() });
+    if (opts && opts.selector) selectorBehaviors.push({ selector: opts.selector, fn, seen: new WeakSet() });
     else behaviors[name] = fn;
     if (document.readyState !== "loading") init(document);
   }
 
   function bind(el) {
-    var names = (el.getAttribute("data-ui") || "").split(/\s+/);
-    var done = bound.get(el) || {};
+    const names = (el.getAttribute("data-ui") || "").split(/\s+/);
+    const done = bound.get(el) || {};
     bound.set(el, done); // 행동 안에서 init(el) 을 다시 불러도 두 번 붙지 않게 먼저 기록한다
-    names.forEach(function (n) {
+    names.forEach(n => {
       if (!n || done[n] || !behaviors[n]) return;
       done[n] = true;
       done[n] = behaviors[n](el) || true;
@@ -29,16 +29,16 @@ var Armatura = (function () {
   }
 
   function init(root) {
-    root = root || document;
-    selectorBehaviors.forEach(function (b) {
-      var hits = [];
+    root ??= document;
+    selectorBehaviors.forEach(b => {
+      let hits = [];
       if (root.nodeType === 1 && root.matches(b.selector)) hits.push(root);
       if (root.querySelectorAll) hits = hits.concat([].slice.call(root.querySelectorAll(b.selector)));
-      hits.forEach(function (el) { if (!b.seen.has(el)) { b.seen.add(el); b.fn(el); } });
+      hits.forEach(el => { if (!b.seen.has(el)) { b.seen.add(el); b.fn(el); } });
     });
     if (root.nodeType === 1 && root.hasAttribute("data-ui")) bind(root);
-    var list = (root.querySelectorAll ? root.querySelectorAll("[data-ui]") : []);
-    for (var i = 0; i < list.length; i++) bind(list[i]);
+    const list = (root.querySelectorAll ? root.querySelectorAll("[data-ui]") : []);
+    for (let i = 0; i < list.length; i++) bind(list[i]);
   }
 
   /* 나가는 움직임을 끝까지 보여 준 뒤 done 을 부른다.
@@ -46,7 +46,7 @@ var Armatura = (function () {
   function leave(el, done) {
     if (reducedMotion()) { done && done(); return; }
     el.setAttribute("data-state", "closing");
-    var finished = false;
+    let finished = false;
     function end() {
       if (finished) return;
       finished = true;
@@ -69,11 +69,11 @@ var Armatura = (function () {
     });
   }
 
-  var FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+  const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
 
   /* 모달 층 — <dialog> 의 showModal() 을 쓴다. 최상위 층·바깥 비활성·Tab 가두기·Esc·연 요소로 포커스 복귀는 브라우저가 한다.
      여기서는 나가는 움직임과 막 누르기만 더한다. 층 요소 자체가 화면을 덮는 막이고 패널은 그 안에 있다. */
-  var modals = []; // 열린 모달, 아래부터(최상위 층의 쌓임 순서)
+  const modals = []; // 열린 모달, 아래부터(최상위 층의 쌓임 순서)
   function modalOpen(dlg) {
     if (!dlg || dlg.open) return false;
     dlg.removeAttribute("data-state");
@@ -81,7 +81,7 @@ var Armatura = (function () {
     modals.push(dlg);
     dlg.addEventListener("close", function off() {
       dlg.removeEventListener("close", off);
-      var i = modals.indexOf(dlg);
+      const i = modals.indexOf(dlg);
       if (i >= 0) modals.splice(i, 1);
     });
     return true;
@@ -90,19 +90,19 @@ var Armatura = (function () {
   function modalTop() { return modals[modals.length - 1] || null; }
   function modalClose(dlg, done) {
     if (!dlg || !dlg.open || dlg.getAttribute("data-state") === "closing") return false;
-    leave(dlg, function () { if (dlg.open) dlg.close(); done && done(); });
+    leave(dlg, () => { if (dlg.open) dlg.close(); done && done(); });
     return true;
   }
   /* request() 는 닫아 달라는 요청(Esc·막 누르기)이 올 때 불린다. 막은 누르기와 떼기가 둘 다 막 위여야 한다(글자 끌어 고르기 보호). */
   function modalBind(dlg, request) {
-    var downOnBackdrop = false;
+    let downOnBackdrop = false;
     function onCancel(e) { e.preventDefault(); request(e); }
     function onDown(e) { downOnBackdrop = e.target === dlg; }
     function onClick(e) { if (downOnBackdrop && e.target === dlg) request(e); downOnBackdrop = false; }
     dlg.addEventListener("cancel", onCancel);
     dlg.addEventListener("pointerdown", onDown);
     dlg.addEventListener("click", onClick);
-    return function () {
+    return () => {
       dlg.removeEventListener("cancel", onCancel);
       dlg.removeEventListener("pointerdown", onDown);
       dlg.removeEventListener("click", onClick);
@@ -112,24 +112,24 @@ var Armatura = (function () {
   /* 떠 있는 층 — popover 속성으로 최상위 층(top layer)에 띄우고 CSS anchor positioning 으로 기준 요소에 붙인다.
      부모의 overflow·z-index 에 잘리거나 가려지지 않는다. 자리 잡기(아래에 자리가 없으면 위로 뒤집기 등)는 CSS 가 한다.
      mode "auto"(기본): 바깥 누르기·Esc 로 브라우저가 닫는다. "manual": 닫기는 부른 쪽이 맡는다. */
-  var anchorSeq = 0;
-  var hasAnchor = !!(window.CSS && CSS.supports && CSS.supports("anchor-name: --a"));
-  var fallbacks = new WeakSet();
+  let anchorSeq = 0;
+  const hasAnchor = !!(window.CSS && CSS.supports && CSS.supports("anchor-name: --a"));
+  const fallbacks = new WeakSet();
   function floatTo(pop, ref, mode) {
     if (!pop.hasAttribute("popover")) pop.setAttribute("popover", mode || "auto");
     pop.removeAttribute("hidden");
-    var name = ref.style.getPropertyValue("anchor-name");
+    let name = ref.style.getPropertyValue("anchor-name");
     if (!name) { name = "--ui-anchor-" + (++anchorSeq); ref.style.setProperty("anchor-name", name); }
     pop.style.setProperty("position-anchor", name);
     if (!hasAnchor && !fallbacks.has(pop)) {
       fallbacks.add(pop);
-      pop.addEventListener("toggle", function (e) { if (e.newState === "open") fallbackPlace(pop, ref); });
+      pop.addEventListener("toggle", e => { if (e.newState === "open") fallbackPlace(pop, ref); });
     }
   }
   /* anchor positioning 이 없는 브라우저: 열릴 때 한 번 기준 요소 아래(자리가 없으면 위)에 둔다 */
   function fallbackPlace(pop, ref) {
-    var r = ref.getBoundingClientRect(), p = pop.getBoundingClientRect(), vw = document.documentElement.clientWidth;
-    var top = r.bottom + 4;
+    const r = ref.getBoundingClientRect(), p = pop.getBoundingClientRect(), vw = document.documentElement.clientWidth;
+    let top = r.bottom + 4;
     if (top + p.height > window.innerHeight && r.top - p.height - 4 > 0) top = r.top - p.height - 4;
     pop.style.top = top + "px";
     pop.style.left = Math.max(8, Math.min(r.left, vw - p.width - 8)) + "px";
@@ -142,11 +142,126 @@ var Armatura = (function () {
     return typeof idOrEl === "string" ? document.getElementById(idOrEl) : idOrEl;
   }
 
+  /* ── 기준 시각 ──
+     Calendar·DateInput·DateRangeInput 의 「오늘」과 Timestamp 의 상대 시각은 이 시각을 기준으로 센다.
+     값은 Date·밀리초·ISO 글자·시각을 돌려주는 함수 중 하나다. 기본(설정 없음)은 기기의 실제 시계다.
+     <html data-ui-now="2026-12-04T14:00:00+09:00"> 속성으로도 정한다(config 가 우선). 고정된 시각이라 흐르지 않는다. */
+  const cfg = { now: null };
+  function toDateValue(v) {
+    if (v == null || v === "") return null;
+    if (typeof v === "function") v = v();
+    const d = v instanceof Date ? new Date(v.getTime()) : new Date(v);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function config(opts) {
+    if (opts && "now" in opts) cfg.now = opts.now == null ? null : opts.now;
+    return { now: cfg.now };
+  }
+  function now() {
+    let d = toDateValue(cfg.now);
+    if (!d && document.documentElement) d = toDateValue(document.documentElement.getAttribute("data-ui-now"));
+    return d || new Date();
+  }
+  /* 요소(또는 조상)의 data-now 로 기준 시각을 덮어쓴다. 없으면 전역 기준 시각 */
+  function nowFor(el) {
+    const host = el && el.closest ? el.closest("[data-now]") : null;
+    return (host && toDateValue(host.getAttribute("data-now"))) || now();
+  }
+
+  /* ── 오류 문장 자리 ──
+     모든 부품이 같은 자리에 오류 문장을 붙인다: 필드 묶음(.ui-field)의 맨 끝, 도움말(.ui-field__help) 아래.
+     묶음이 없으면 fallback 요소 바로 뒤. 이미 있는 칸도 도움말 위에 있으면 끝으로 옮긴다. */
+  function placeError(box, field, fallback) {
+    if (field) {
+      let misplaced = box.parentNode !== field;
+      if (!misplaced) {
+        const helps = field.querySelectorAll(":scope > .ui-field__help");
+        for (let i = 0; i < helps.length; i++) {
+          if (box.compareDocumentPosition(helps[i]) & Node.DOCUMENT_POSITION_FOLLOWING) { misplaced = true; break; }
+        }
+      }
+      if (misplaced) field.appendChild(box);
+    } else if (fallback && fallback.insertAdjacentElement && box.previousElementSibling !== fallback) {
+      fallback.insertAdjacentElement("afterend", box);
+    }
+    return box;
+  }
+
+
+  /* ── 가로 넘침 표시 ──
+     가로로 스크롤되는 칸에 앞·뒤로 더 있는지를 [data-overflow-start]·[data-overflow-end] 로 알린다.
+     CSS 가 그 끝을 흐리게 하거나(탭·분할 단추·코드) 그림자를 그린다(표). 크기·내용이 바뀌거나 스크롤하면 다시 잰다.
+     아래 OVERFLOW_SCROLLERS 에 맞는 칸에는 자동으로 붙는다. 다른 칸은 Armatura.overflow.watch(el) 로 붙인다. */
+  const OVERFLOW_SCROLLERS = ".ui-tabs__list, .ui-segmented, .ui-table-wrap, .ui-code-block pre, .ui-diagram__scroll";
+  const OVERFLOW_HINT = "그림이 넓어 옆으로 넘겨 보아야 합니다(가로 스크롤).";
+  const overflowWatched = new WeakSet();
+  let overflowRO = null;
+  function measureOverflow(el) {
+    const max = el.scrollWidth - el.clientWidth;
+    const x = Math.abs(el.scrollLeft); // 오른쪽에서 왼쪽으로 쓰는 문서에서는 scrollLeft 가 음수다
+    const start = max > 1 && x > 1;
+    const end = max > 1 && x < max - 1;
+    if (start !== el.hasAttribute("data-overflow-start")) el.toggleAttribute("data-overflow-start", start);
+    if (end !== el.hasAttribute("data-overflow-end")) el.toggleAttribute("data-overflow-end", end);
+  }
+  function watchOverflow(el) {
+    if (!el || overflowWatched.has(el)) return;
+    overflowWatched.add(el);
+    if (el.matches(".ui-diagram__scroll") && !el.closest(".ui-mermaid")) {
+      const fig = el.parentElement;
+      if (fig && !fig.querySelector(":scope > .ui-diagram__overflow-hint")) {
+        const hint = document.createElement("p");
+        hint.className = "ui-diagram__overflow-hint";
+        hint.textContent = OVERFLOW_HINT;
+        el.insertAdjacentElement("afterend", hint);
+      }
+    }
+    el.addEventListener("scroll", () => { measureOverflow(el); }, { passive: true });
+    if (typeof ResizeObserver === "function") {
+      overflowRO ??= new ResizeObserver(entries => {
+        entries.forEach(en => {
+          const t = overflowWatched.has(en.target) ? en.target : en.target.parentElement;
+          if (t && overflowWatched.has(t)) measureOverflow(t);
+        });
+      });
+      overflowRO.observe(el);
+      // 칸 크기는 그대로인데 안의 내용만 넓어지는 경우(표 행이 바뀜, 코드가 들어옴)도 잰다
+      Array.prototype.forEach.call(el.children, c => { overflowRO.observe(c); });
+    }
+    measureOverflow(el);
+  }
+  register("overflow", watchOverflow, { selector: OVERFLOW_SCROLLERS });
+
+  /* 배지 글자 칸: 배지는 줄어들지 않지만, 칸 자체가 배지보다 좁으면 글자가 말줄임표로 끝나야 한다.
+     flex 안의 맨 글자에는 말줄임표가 붙지 않으므로 글자를 .ui-badge__text 로 감싼다. 이미 감쌌으면 두지 않는다 */
+  function wrapBadgeText(el) {
+    if (el.querySelector(":scope > .ui-badge__text")) return;
+    const texts = Array.prototype.filter.call(el.childNodes, n => n.nodeType === 3 && n.nodeValue.trim());
+    if (texts.length !== 1) return; // 글자가 요소 사이에 흩어져 있으면 순서를 바꾸지 않게 그대로 둔다
+    const span = document.createElement("span");
+    span.className = "ui-badge__text";
+    texts[0].before(span);
+    span.appendChild(texts[0]);
+  }
+  register("badge-text", wrapBadgeText, { selector: ".ui-badge:not(.ui-badge--count)" });
+
+  /* 불러오는 중(aria-busy="true")인 단추는 다시 눌리지 않는다. CSS 의 pointer-events: none 은 포인터만 막으므로,
+     키보드(Enter·Space)와 스크립트 클릭(el.click()), 폼 안 Enter 로 생기는 제출 클릭은 문서 캡처 단계에서 끊는다 */
+  const BUSY_BUTTON = '.ui-btn[aria-busy="true"]';
+  function blockBusy(e) {
+    if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return;
+    if (!(e.target instanceof Element) || !e.target.closest(BUSY_BUTTON)) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+  }
+  document.addEventListener("click", blockBusy, true);
+  document.addEventListener("keydown", blockBusy, true);
+
   function start() {
     // 감시를 먼저 건다 — 첫 init 안에서 행동이 그린 마크업(아이콘 등)도 놓치지 않게
-    new MutationObserver(function (records) {
-      records.forEach(function (r) {
-        r.addedNodes.forEach(function (n) { if (n.nodeType === 1) init(n); });
+    new MutationObserver(records => {
+      records.forEach(r => {
+        r.addedNodes.forEach(n => { if (n.nodeType === 1) init(n); });
       });
     }).observe(document.documentElement, { childList: true, subtree: true });
     init(document);
@@ -156,13 +271,18 @@ var Armatura = (function () {
 
   return {
     version: "0.2.0",
-    register: register,
-    init: init,
-    motion: { leave: leave, replay: replay, reduced: reducedMotion },
+    register,
+    init,
+    motion: { leave, replay, reduced: reducedMotion },
     focus: { selector: FOCUSABLE },
     modal: { open: modalOpen, close: modalClose, bind: modalBind, top: modalTop },
-    float: { to: floatTo, show: show, hide: hide, isOpen: isShown },
-    byId: byId
+    float: { to: floatTo, show, hide, isOpen: isShown },
+    byId,
+    config,
+    now,
+    nowFor,
+    fieldError: { place: placeError },
+    overflow: { watch: watchOverflow, update: measureOverflow }
   };
 })();
 window.Armatura = Armatura;

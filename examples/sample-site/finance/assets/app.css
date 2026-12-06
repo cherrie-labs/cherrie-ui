@@ -1,0 +1,49 @@
+/* 제품 층. 이 샘플에만 있는 배치만 둔다. 값은 토큰에서만 가져온다.
+   Armatura 의 결함을 여기서 덮어 가리지 않는다 — 이 샘플은 결함을 찾는 기준 화면이다. */
+@layer armatura, product;
+
+@layer product {
+  html, body { height: 100%; margin: 0; }
+  .ui-app-shell { height: 100vh; height: 100dvh; }
+
+  /* 제목 속 숫자 */
+  .app-num { font-variant-numeric: tabular-nums; }
+
+  /* 거래 내역: 기간·분류 거르기 줄 */
+  .app-filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-16); align-items: start; }
+  @media (max-width: 767px) { .app-filters { grid-template-columns: minmax(0, 1fr); } }
+
+  /* 서랍 안 절 간격, 나누기 줄 */
+  .app-detail { display: grid; gap: var(--space-24); }
+  /* 나누기 줄: 분류 | 금액 두 칸만 둔다. 셋째 줄 지우기 단추는 줄 밖(「줄 더하기」 자리)에 둔다.
+     전에는 단추 자리(auto 칸)와 그 앞 gap(8px)을 늘 비워 둬 금액 칸이 위아래 입력보다 짧게 끝났다.
+     금액 NumberInput 은 글자 폭(fit-content)이 기본이라 ui-number-input--block 으로 칸을 채운다. */
+  .app-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-8); align-items: end; }
+  .app-split[hidden] { display: none; }
+
+  /* 예산 표의 사용률 칸 */
+  .app-usage { min-width: 160px; }
+
+  /* 거래 검색 칸: 위 거르기 줄(기간·분류) 한 칸과 같은 폭 */
+  #txs .ui-datatable__search { flex: 0 1 calc(50% - var(--space-8)); max-width: none; }
+
+  /* 좁은 화면(767px 아래): 표의 분류를 내용 칸 둘째 줄로 옮기고, 예산 표는 분류마다 한 덩어리로 쌓는다 */
+  .app-narrow { display: none; }
+  @media (max-width: 767px) {
+    #txs .ui-datatable__search { flex: 1 1 auto; }
+    .app-narrow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); margin-top: var(--space-4); }
+    .app-narrow__amount { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
+    /* 내용 칸 한 줄 줄임 폭(기본 240px)을 줄여 표가 390px 화면 폭 안에 들어오게 한다. 금액이 가로 스크롤 밖으로 밀리지 않는다. */
+    #txs .ui-table__truncate { --_w: calc(var(--space-64) * 2.5); }
+    .ui-table .app-wide { display: none; }
+    .app-budget thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .app-budget, .app-budget tbody { display: block; }
+    .app-budget tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-12) var(--space-16); padding: var(--space-16); border-bottom: 1px solid var(--border); }
+    .app-budget tbody tr:last-child { border-bottom: 0; }
+    .app-budget tr > th, .app-budget tr > td { display: block; padding: 0; border: 0; }
+    .app-budget tr > td:nth-child(3), .app-budget tr > td:nth-child(4) { grid-column: 1 / -1; }
+    .app-budget .app-usage { min-width: 0; }
+  }
+  /* 저장 줄: 바뀐 칸 안내는 왼쪽, 단추는 오른쪽 */
+  .app-dirty { align-self: center; margin-right: auto; }
+}

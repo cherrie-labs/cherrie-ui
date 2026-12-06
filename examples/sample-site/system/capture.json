@@ -1,0 +1,55 @@
+{
+  "about": "디자인 시스템(Armatura 소개) 상태 목록. 경로는 이 폴더 기준이다.",
+  "pages": [
+    {
+      "name": "system-index",
+      "path": "index.html",
+      "note": "개요: 원칙 요약·쓰는 법·샘플 모음으로 가는 길"
+    },
+    {
+      "name": "system-principles",
+      "path": "principles.html",
+      "note": "README 의 내용·조립·「사람이 짠 화면처럼」 원칙 전문"
+    },
+    {
+      "name": "system-tokens",
+      "path": "tokens.html",
+      "note": "토큰 전체. 색 표는 밝음·어두움 두 열, 아주 긴 쪽"
+    },
+    {
+      "name": "system-tokens-size",
+      "path": "tokens.html#s-size",
+      "note": "크기: control·bar 막대와 실제 단추·입력 칸 높이 견주기"
+    },
+    {
+      "name": "system-tokens-error",
+      "path": "tokens.html?scenario=error",
+      "note": "불러오기 실패, 다시 시도"
+    },
+    {
+      "name": "system-components",
+      "path": "components.html",
+      "note": "컴포넌트 85개(화면 견본 제외), 썸네일 카드와 쓰인 곳 줄"
+    },
+    {
+      "name": "system-components-unused",
+      "path": "components.html?unused=1",
+      "note": "샘플에서 아직 쓰지 않은 컴포넌트만"
+    },
+    {
+      "name": "system-components-noresult",
+      "path": "components.html?q=없는부품",
+      "note": "검색 결과 0개: 칸 안 빈 상태와 검색 지우기 단추"
+    },
+    {
+      "name": "system-component-datatable",
+      "path": "component.html?name=DataTable",
+      "note": "상세: 큰 미리보기, README 본문, 쓴 곳 세 사이트"
+    },
+    {
+      "name": "system-component-unused",
+      "path": "component.html?name=Toolbar",
+      "note": "상세: 샘플에서 쓰지 않은 컴포넌트"
+    }
+  ]
+}

@@ -9,8 +9,21 @@
 .ui-metadata dd .ui-badge, .ui-metadata dd .ui-tag { margin-block: -1px; }
 .ui-metadata__value > span { min-width: 0; overflow-wrap: anywhere; }
 .ui-metadata__empty { color: var(--text-3); }
-/* 키와 값은 첫 글자의 기준선으로 맞춘다. 값 칸에 단추·배지가 들어와도 「키 · 값」이 한 선에 놓인다 */
-.ui-metadata--horizontal .ui-metadata__item { grid-template-columns: var(--_key-width, 8em) minmax(0, 1fr); gap: var(--space-16); align-items: baseline; }
+/* 가로형: 라벨 열은 모든 항목이 같은 폭(가장 긴 라벨, 최대 40%)이어야 값의 시작선이 맞는다.
+   그래서 목록 자체를 두 열 격자로 두고 항목은 subgrid 로 그 열을 함께 쓴다. --_key-width 를 주면 그 폭으로 고정한다.
+   키와 값은 첫 글자의 기준선으로 맞춘다. 값 칸에 단추·배지가 들어와도 「키 · 값」이 한 선에 놓인다 */
+.ui-metadata--horizontal { grid-template-columns: var(--_key-width, fit-content(40%)) minmax(0, 1fr); column-gap: var(--space-16); container-type: inline-size; }
+.ui-metadata--horizontal .ui-metadata__item { grid-column: 1 / -1; grid-template-columns: subgrid; gap: var(--space-16); align-items: baseline; }
+.ui-metadata--horizontal.ui-metadata--columns { grid-template-columns: repeat(2, var(--_key-width, fit-content(40%)) minmax(0, 1fr)); }
+.ui-metadata--horizontal.ui-metadata--columns .ui-metadata__item { grid-column: span 2; }
 .ui-metadata--columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .ui-metadata__copy[data-copied="true"] { color: var(--success-text); }
-@media (max-width: 480px) { .ui-metadata--horizontal .ui-metadata__item { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); } .ui-metadata--columns { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) { .ui-metadata--columns { grid-template-columns: minmax(0, 1fr); } }
+/* 좁은 목록(360px 미만)에서는 라벨을 값 위로 쌓는다 */
+@container (max-width: 359.98px) {
+  .ui-metadata--horizontal > .ui-metadata__item { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+}
+@media (max-width: 480px) {
+  .ui-metadata--horizontal, .ui-metadata--horizontal.ui-metadata--columns { grid-template-columns: minmax(0, 1fr); }
+  .ui-metadata--horizontal .ui-metadata__item, .ui-metadata--horizontal.ui-metadata--columns .ui-metadata__item { grid-column: auto; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+}

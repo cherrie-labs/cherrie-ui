@@ -14,15 +14,22 @@
      data-start="2026-10-12" data-end="2026-10-20"></div>
 ```
 
+- 「오늘」 표시는 기기 시계가 아니라 기준 시각을 따른다. 전역은 `Armatura.config({ now })` 또는 `<html data-ui-now="2026-12-04T14:00:00+09:00">`, 이 달력(과 그 안의 `DateInput`·`DateRangeInput`)만이면 `data-today="2026-12-05"`다. 설정이 없으면 실제 시계다.
+- 처음 보이는 달은 값(`data-value`·`data-start`) → `data-month="2026-12"` → 오늘이 있는 달 순이다. 고를 수 있는 날이 하나도 없으면(모든 날이 `data-min`·`data-max`·`isDisabled`로 꺼짐) 마지막 달이 아니라 이 달을 연다.
 - 속성: `data-mode`(`single`·`range`), `data-months`(1·2), `data-min`·`data-max`(`YYYY-MM-DD`), `data-week-start`(0 일요일, 1 월요일), `data-name`·`data-name-start`·`data-name-end`(숨은 입력).
 - 안은 스크립트가 그린다. 표는 `role="grid"`, 날은 단추다.
+- **달력은 최대 폭에서 멈춘다(2026-12-06).** 날짜 칸 하나는 `--_cell + space-16`(56 × 40px)을 넘지 않아 선택 표시가 정사각형에 가깝다. 달력 전체는 7 × 56px + 좌우 안쪽 여백 `space-4` = 400px(두 달은 두 배 + `space-24`)에서 멈추고 놓인 칸의 왼쪽에 붙는다. 넓은 칸이나 격자의 `auto` 열에 넣어도 늘어나 옆 칸을 누르지 않고, 넘김 단추는 이 폭의 양 끝이라 제목과 가깝다. 좌우 `space-4` 여백 덕분에 토요일·일요일을 골라도 선택 바탕이 테두리에 붙지 않는다. 400px보다 좁은 칸에서는 열이 같이 줄어든다.
+- 일정 보기처럼 놓인 칸을 다 채우려면 `ui-calendar--fill`을 단다. 이때만 날짜 칸이 칸 폭을 따라 가로로 늘어난다.
+- 날짜 글자는 세 상태로 갈린다: 이번 달 고를 수 있음 `text`, 다른 달이지만 고를 수 있음 `text-3`, 고를 수 없음 `text-disabled` + 옅은 가로줄. 다른 달 표시(`td[data-outside]`)는 처음 그릴 때뿐 아니라 값·옵션이 바뀌어 다시 칠할 때도 표의 달(`table[data-pane-month]`)과 견줘 다시 붙인다.
+- 옛 고정 크기(7 × 40px = 280px)는 `ui-calendar--fixed`와 팝오버(`DateInput`·`DateRangeInput`) 안의 달력이 지킨다. 칸이 넓어도 작게 두고 싶으면 `ui-calendar--fixed`를 단다.
 
 ## 행동
 
-- 날을 누르면 `calendar:change`가 올라온다(`detail.value`, 기간은 `start`·`end`·`complete`).
+- 날을 누르면 `ui-calendar:change`가 올라온다(옛 이름도 함께 오르지만 다음 큰 판에서 빠진다)(`detail.value`, 기간은 `start`·`end`·`complete`).
 - 기간은 시작을 고르고 마우스를 옮기면 범위가 미리 보인다. 끝이 시작보다 앞이면 자리를 바꾼다.
 - 키보드: 화살표 하루·일주, PageUp·PageDown 달, Shift와 함께 연, Home·End 주의 처음·끝, Enter 선택, Esc 연·월 보기에서 나오기.
 - 머리의 「2026년 10월」을 누르면 월 고르기, 다시 누르면 연 고르기가 열린다.
+- 날마다 표시: `Armatura.calendar.mark(el, { "2026-12-05": 3, "2026-12-09": true }, { label: "일정 {n}건" })` 또는 `data-marks='{"2026-12-05":3}'`·`data-mark-label="일정 {n}건"`. 값은 개수(점 1~3개로 보인다)·`true`(점 1개)·`{ count, label }`이다. 날 단추의 낭독 이름 뒤에 「, 일정 3건」이 붙는다(`label`을 안 주면 「3건」, `true`는 「표시 있음」). 부르면 이전 표시는 모두 바뀌고, 빈 객체면 지운다.
 - 명령형: `Armatura.calendar.mount(el, opts)`가 `setValue`·`setRange`·`setOptions({ isDisabled(date) })`를 가진 제어기를 준다.
 
 ## 움직임

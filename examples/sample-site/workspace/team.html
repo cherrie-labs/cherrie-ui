@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ko" data-ui-now="2026-12-04T14:00:00+09:00">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>팀원 — 한마당</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../tokens.css">
+<link rel="stylesheet" href="../../../components/bundle.css">
+<link rel="stylesheet" href="../shared/tab-bar.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body class="ui-root">
+<div class="ui-app-shell ui-app-shell--rail" data-ui="app-shell" data-page="team" data-title="팀원">
+  <a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
+  <div class="ui-app-shell__grid">
+    <div class="ui-app-shell__side" data-shell="side"></div>
+    <header class="ui-app-shell__top" data-shell="top"></header>
+    <main class="ui-app-shell__main" id="main" tabindex="-1">
+      <div id="view">
+        <div class="ui-stack ui-stack--16" aria-hidden="true">
+          <span class="ui-skeleton ui-skeleton--title"></span>
+          <span class="ui-skeleton ui-skeleton--block"></span>
+          <span class="ui-skeleton ui-skeleton--block"></span>
+        </div>
+        <span class="ui-sr-only">불러오는 중</span>
+      </div>
+    </main>
+  </div>
+</div>
+
+<dialog class="ui-overlay ui-overlay--sheet" id="kick" data-ui="dialog" aria-labelledby="kick-t" aria-describedby="kick-d">
+  <div class="ui-dialog">
+    <div class="ui-dialog__head">
+      <h2 class="ui-dialog__title" id="kick-t">팀에서 내보낼까요?</h2>
+      <button type="button" class="ui-dialog__close" aria-label="닫기" data-ui-close><i class="ui-icon" data-icon="x"></i></button>
+    </div>
+    <div class="ui-dialog__body"><p class="ui-text" id="kick-d"></p></div>
+    <div class="ui-dialog__foot">
+      <button type="button" class="ui-btn ui-btn--secondary" data-ui-close data-autofocus>취소</button>
+      <button type="button" class="ui-btn ui-btn--danger" id="kick-ok">내보내기</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="assets/data/catalog.js"></script>
+<script src="../shared/tab-bar.js"></script>
+<script src="assets/shell.js"></script>
+<script src="../../../components/bundle.js"></script>
+<script src="../shared/lib/faker-ko-10.6.0.min.js"></script>
+<script src="../shared/images.js"></script>
+<script src="assets/data/generate.js"></script>
+<script src="assets/app.js"></script>
+<script>
+App.boot((data, view) => {
+  const F = Armatura.format, esc = App.esc, NOW = data.NOW, me = data.me;
+  let members = data.members.slice(), invites = data.invites.slice();
+  const ROLES = [
+    { name: "관리자", hint: "팀원 초대·내보내기, 프로젝트 만들기" },
+    { name: "멤버", hint: "이슈 만들기·고치기·댓글" },
+    { name: "게스트", hint: "배정된 이슈만 보기·댓글" }
+  ];
+  const INVITE_DAYS = 7;
+  let kickTarget = null;
+
+  /* 현지 시각과 서울과의 차이(시간) */
+  function localParts(tz) {
+    const p = {};
+    new Intl.DateTimeFormat("ko-KR", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+      .formatToParts(new Date(NOW)).forEach(x => { p[x.type] = x.value; });
+    return p;
+  }
+  function localTime(m) {
+    if (m.tz === "Asia/Seoul") return `<span class="app-num">${F.date(NOW, "time")}</span><span class="ui-table__sub">서울</span>`;
+    const p = localParts(m.tz), s = localParts("Asia/Seoul");
+    const diff = Math.round((Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute) - Date.UTC(+s.year, +s.month - 1, +s.day, +s.hour, +s.minute)) / 3600000);
+    const dayNote = p.day !== s.day ? `${p.month}-${p.day} ` : "";
+    const off = +p.hour < 9 || +p.hour >= 19;
+    return `<span class="app-num">${dayNote}${p.hour}:${p.minute}</span><span class="ui-table__sub">${esc(m.place)} · 서울보다 ${Math.abs(diff)}시간 ${diff < 0 ? "늦음" : "빠름"}${off ? " · 업무 시간 밖" : ""}</span>`;
+  }
+
+  /* 접속 상태: 마지막 활동에서 5분 안이면 접속 중, 3시간 안이면 자리 비움, 그보다 오래되면 오프라인 */
+  function presence(m) {
+    const min = (NOW - m.lastActive) / 60000;
+    if (min < 5) return { tone: "success", label: "접속 중" };
+    if (min < 180) return { tone: "warning", label: "자리 비움" };
+    return { tone: "neutral", label: "오프라인" };
+  }
+  /* 좁은 화면: 접속 상태 점을 이름 옆에 둔다(접속 상태 칸은 가로 스크롤 밖이라 숨긴다) */
+  function narrowPresence(m) {
+    const p = presence(m);
+    return `<span class="app-narrow app-narrow--inline"><span class="ui-status-dot ui-status-dot--${p.tone}${p.tone === "neutral" ? " ui-status-dot--hollow" : ""}" role="img" aria-label="${p.label}"></span></span>`;
+  }
+  function presenceCell(m) {
+    const p = presence(m);
+    return `<span class="ui-status"><span class="ui-status-dot ui-status-dot--${p.tone}${p.tone === "neutral" ? " ui-status-dot--hollow" : ""}" aria-hidden="true"></span>${p.label}</span><span class="ui-table__sub">${p.label === "접속 중" ? "지금 활동 중" : `${F.relative(m.lastActive, NOW)} 마지막 활동`}</span>`;
+  }
+
+  function openCount(id) { return data.issues.filter(i => i.assignee === id && App.isOpen(i)).length; }
+  function admins() { return members.filter(m => m.role === "관리자").length; }
+
+  function roleSelect(m) {
+    const locked = m.me;
+    return `<div class="ui-select-wrap app-role"><select class="ui-select ui-select--sm" data-role="${m.id}" aria-label="${esc(m.name)} 역할"${locked ? " disabled" : ""}>${ROLES.map(r => `<option${r.name === m.role ? " selected" : ""}>${r.name}</option>`).join("")}</select><i class="ui-icon" data-icon="caret-down"></i></div>${locked ? '<span class="ui-table__sub">내 역할은 다른 관리자가 바꿉니다</span>' : ""}`;
+  }
+
+  function memberRow(m) {
+    return `<tr><td><span class="app-who">${App.avatar(m, "", true)}<span class="ui-stack ui-stack--2"><span class="app-name-line"><span class="ui-table__primary ui-table__truncate">${esc(m.name)}${m.me ? " (나)" : ""}</span>${narrowPresence(m)}</span><span class="ui-table__sub ui-table__truncate">${esc(m.email)}</span></span></span></td><td>${roleSelect(m)}</td><td class="ui-table__nowrap">${localTime(m)}</td><td class="ui-table__num">${openCount(m.id)}</td><td class="ui-table__nowrap app-wide">${presenceCell(m)}</td><td class="ui-table__actions">${m.me ? "" : `<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-kick="${m.id}">내보내기…</button>`}</td></tr>`;
+  }
+
+  function inviteRow(v, i) {
+    const age = NOW - v.invitedAt, expired = age > INVITE_DAYS * data.helpers.DAY;
+    return `<li><div class="ui-list__row"><span class="ui-list__leading"><span class="ui-avatar" role="img" aria-label="초대받은 사람"><i class="ui-icon" data-icon="user"></i></span></span><span class="ui-list__body"><span class="ui-list__title">${esc(v.email)}</span><span class="ui-list__description">${v.role} · ${F.relative(v.invitedAt, NOW)} 보냄</span></span><span class="ui-list__meta">${expired ? '<span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>만료됨</span>' : '<span class="ui-badge"><span class="ui-badge__dot"></span>수락 기다림</span>'}</span><span class="ui-list__actions"><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-resend="${i}">${expired ? "다시 보내기" : "다시 보내기"}</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-cancel="${i}">취소</button></span></div></li>`;
+  }
+
+  function draw() {
+    document.getElementById("summary").textContent = `${data.team.name} · 팀원 ${members.length}명, 초대 대기 ${invites.length}명. 관리자만 역할을 바꾸고 팀원을 내보낼 수 있습니다.`;
+    document.getElementById("member-count").textContent = members.length;
+    document.getElementById("members").innerHTML = members.map(memberRow).join("");
+    document.getElementById("invite-count").textContent = invites.length;
+    document.getElementById("invites").innerHTML = invites.length ? `<ul class="ui-list ui-list--divided ui-list--card">${invites.map(inviteRow).join("")}</ul>`
+      : App.emptyState({ compact: true, icon: "users", title: "기다리는 초대가 없습니다", text: "아래에서 메일 주소로 팀원을 초대합니다." });
+  }
+
+  view.innerHTML = `<div class="ui-stack ui-stack--32"><div class="ui-heading-group"><h2 class="ui-heading ui-heading--1">팀원</h2><p class="ui-heading__desc" id="summary"></p></div><section class="ui-section" aria-labelledby="t-mem"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h3 class="ui-section__title" id="t-mem">팀원</h3><span class="ui-section__count" id="member-count"></span></div><p class="ui-section__desc">역할을 바꾸면 바로 적용됩니다. 현지 시각은 지금 이 시각을 그 사람의 시간대로 바꾼 것입니다.</p></div><div class="ui-section__actions"><a class="ui-btn ui-btn--secondary ui-btn--sm" href="#t-inv-form">팀원 초대</a></div></div><div class="ui-table-wrap"><table class="ui-table"><caption class="ui-sr-only">팀원 목록</caption><thead><tr><th scope="col">이름</th><th scope="col">역할</th><th scope="col">현지 시각</th><th scope="col" class="ui-table__num">열린 이슈</th><th scope="col" class="app-wide">접속 상태</th><th scope="col"><span class="ui-sr-only">동작</span></th></tr></thead><tbody id="members"></tbody></table></div></section><section class="ui-section" aria-labelledby="t-inv"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h3 class="ui-section__title" id="t-inv">초대 대기</h3><span class="ui-section__count" id="invite-count"></span></div><p class="ui-section__desc">초대는 ${INVITE_DAYS}일 동안 유효합니다.</p></div></div><div id="invites"></div></section><section class="ui-section" aria-labelledby="t-inv-form"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h3 class="ui-section__title" id="t-inv-form">팀원 초대</h3></div><p class="ui-section__desc">초대 메일의 링크로 들어오면 팀원이 됩니다.</p></div></div><form class="ui-form-layout" id="invite-form" data-ui="field-validate" novalidate style="max-width: var(--prose-max)"><div class="ui-form-layout__row"><div class="ui-field"><label class="ui-field__label" for="inv-mail">메일 주소</label><input class="ui-input" id="inv-mail" type="email" required autocomplete="off" placeholder="name@${SampleCatalog.EMAIL_DOMAIN}" data-error="메일 주소를 name@example.com 꼴로 입력해 주세요."></div><div class="ui-field"><label class="ui-field__label" for="inv-role">역할</label><div class="ui-select-wrap"><select class="ui-select" id="inv-role" aria-describedby="inv-role-help">${ROLES.map(r => `<option${r.name === "멤버" ? " selected" : ""}>${r.name}</option>`).join("")}</select><i class="ui-icon" data-icon="caret-down"></i></div><div class="ui-field__help" id="inv-role-help">${ROLES[1].hint}</div></div></div><div class="ui-form-layout__actions"><button type="submit" class="ui-btn ui-btn--primary">초대 보내기</button></div></form></section></div>`;
+  /* field-validate 가 먼저 submit 을 받게, 우리 듣개를 달기 전에 행동을 붙인다 */
+  Armatura.init(view);
+  draw();
+
+  document.getElementById("inv-role").addEventListener("change", e => {
+    document.getElementById("inv-role-help").textContent = ROLES.filter(r => r.name === e.target.value)[0].hint;
+  });
+
+  view.addEventListener("change", e => {
+    const id = e.target.getAttribute("data-role");
+    if (!id) return;
+    const before = members, m = members.filter(x => x.id === id)[0], role = e.target.value;
+    if (m.role === "관리자" && role !== "관리자" && admins() === 1) {
+      e.target.value = m.role;
+      Armatura.toast.show({ tone: "warning", title: "관리자가 한 명은 있어야 합니다", text: "다른 팀원을 먼저 관리자로 바꿔 주세요." });
+      return;
+    }
+    members = members.map(x => x.id === id ? Object.assign({}, x, { role }) : x);
+    draw();
+    Armatura.toast.show({ tone: "success", title: `${m.name} 님의 역할을 「${role}」${App.ro(role)} 바꿨습니다`, action: { label: "되돌리기", onClick() { members = before; draw(); } } });
+  });
+
+  view.addEventListener("click", e => {
+    const k = e.target.closest("[data-kick]");
+    if (k) {
+      kickTarget = members.filter(x => x.id === k.getAttribute("data-kick"))[0];
+      const n = openCount(kickTarget.id);
+      document.getElementById("kick-t").textContent = `${kickTarget.name} 님을 팀에서 내보낼까요?`;
+      document.getElementById("kick-d").textContent = `${n ? `배정된 열린 이슈 ${n}건은 담당자 없음이 됩니다. ` : "배정된 열린 이슈는 없습니다. "}다시 함께하려면 초대를 새로 보내야 합니다.`;
+      Armatura.dialog.open("kick");
+      return;
+    }
+    const r = e.target.closest("[data-resend]");
+    if (r) {
+      const i = +r.getAttribute("data-resend"), v = invites[i];
+      invites = invites.map((x, j) => j === i ? Object.assign({}, x, { invitedAt: NOW }) : x);
+      draw();
+      Armatura.toast.show({ tone: "success", title: `${v.email}에 초대를 다시 보냈습니다` });
+      return;
+    }
+    const c = e.target.closest("[data-cancel]");
+    if (c) {
+      const before = invites, gone = invites[+c.getAttribute("data-cancel")];
+      invites = invites.filter(x => x !== gone);
+      draw();
+      Armatura.toast.show({ tone: "success", title: `${gone.email} 초대를 취소했습니다`, action: { label: "되돌리기", onClick() { invites = before; draw(); } } });
+    }
+  });
+
+  document.getElementById("kick-ok").addEventListener("click", () => {
+    const before = members, who = kickTarget;
+    members = members.filter(x => x.id !== who.id);
+    Armatura.dialog.close("kick");
+    draw();
+    Armatura.toast.show({ tone: "success", title: `${who.name} 님을 팀에서 내보냈습니다`, action: { label: "되돌리기", onClick() { members = before; draw(); } } });
+  });
+
+  document.getElementById("invite-form").addEventListener("submit", e => {
+    if (e.defaultPrevented) return;
+    e.preventDefault();
+    const input = document.getElementById("inv-mail"), mail = input.value.trim().toLowerCase();
+    const dup = members.some(m => m.email === mail) ? "이미 팀원인 주소입니다." : invites.some(v => v.email === mail) ? "이미 초대를 보낸 주소입니다. 초대 대기에서 다시 보내기를 누르세요." : "";
+    if (dup) {
+      input.setAttribute("aria-invalid", "true");
+      let box = input.closest(".ui-field").querySelector(".ui-field__error");
+      if (!box) { box = document.createElement("div"); box.className = "ui-field__error"; box.id = "inv-mail-err"; box.innerHTML = '<i class="ui-icon" data-icon="warning-circle"></i><span></span>'; input.insertAdjacentElement("afterend", box); input.setAttribute("aria-describedby", "inv-mail-err"); }
+      box.querySelector("span").textContent = dup; box.hidden = false;
+      input.focus();
+      return;
+    }
+    invites = [{ email: mail, role: document.getElementById("inv-role").value, invitedAt: NOW }].concat(invites);
+    input.value = "";
+    draw();
+    Armatura.toast.show({ tone: "success", title: `${mail}에 초대를 보냈습니다` });
+  });
+
+  if (App.params.get("act") === "kick") { const t = view.querySelector("[data-kick]"); if (t) t.click(); }
+  if (App.params.get("invalid")) { document.getElementById("inv-mail").value = "dahye.kim@"; document.getElementById("invite-form").requestSubmit(); }
+}, { errorTitle: "팀원을 불러오지 못했습니다" });
+</script>
+</body>
+</html>

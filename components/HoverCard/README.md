@@ -11,7 +11,7 @@
 ```html
 <span class="ui-hover-card-anchor" data-ui="hover-card">
   <a class="ui-link" href="/u/jiwon">@이지원</a>
-  <span class="ui-hover-card" role="dialog" aria-label="이지원 프로필 미리보기" popover>
+  <span class="ui-hover-card" role="dialog" aria-label="이지원 프로필 미리보기" popover="manual">
     <span class="ui-hover-card__head"><span class="ui-avatar ui-avatar--xl">이</span>
       <span class="ui-hover-card__who"><span class="ui-hover-card__name">이지원</span><span class="ui-hover-card__meta">프로덕트 디자이너</span></span></span>
     <span class="ui-hover-card__body">디자인 시스템을 맡고 있습니다.</span>

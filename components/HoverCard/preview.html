@@ -2,10 +2,12 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script src="../standalone.js"></script>
 <meta charset="utf-8">
 <title>HoverCard — preview</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
 body { margin: 0; padding: var(--space-16); background: var(--bg); }
 .pv-col { display: grid; gap: var(--space-16); }
@@ -20,7 +22,7 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
   <p class="pv-text">이번 분기 일정은
     <span class="ui-hover-card-anchor" data-ui="hover-card">
       <a class="ui-link" href="#profile-jiwon">@이지원</a>
-      <span class="ui-hover-card" role="dialog" aria-label="이지원 프로필 미리보기" popover>
+      <span class="ui-hover-card" role="dialog" aria-label="이지원 프로필 미리보기" popover="manual">
         <span class="ui-hover-card__head">
           <span class="ui-avatar ui-avatar--xl" aria-hidden="true">이</span>
           <span class="ui-hover-card__who"><span class="ui-hover-card__name">이지원</span><span class="ui-hover-card__meta">프로덕트 디자이너</span></span>
@@ -34,7 +36,7 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
     <span>검토 담당</span>
     <span class="ui-hover-card-anchor" data-ui="hover-card">
       <a class="ui-avatar ui-avatar--lg" href="#profile-seojun" aria-label="박서준 프로필">박</a>
-      <span class="ui-hover-card" role="dialog" aria-label="박서준 프로필 미리보기" popover>
+      <span class="ui-hover-card" role="dialog" aria-label="박서준 프로필 미리보기" popover="manual">
         <span class="ui-hover-card__head">
           <span class="ui-avatar ui-avatar--xl" aria-hidden="true">박</span>
           <span class="ui-hover-card__who"><span class="ui-hover-card__name">박서준</span><span class="ui-hover-card__meta">프론트엔드 엔지니어</span></span>

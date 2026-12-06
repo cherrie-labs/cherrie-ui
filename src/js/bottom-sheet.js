@@ -3,25 +3,25 @@
              <section class="ui-bottom-sheet__panel"> 손잡이(button.__grabber) · __head · __body </section></dialog>
    <dialog> 의 showModal() 로 열린다. 바깥 비활성·포커스 가두기·연 요소로 복귀는 브라우저가 한다.
    여는 단추 data-ui-open="id", 닫는 단추 data-ui-close. ui-bottom-sheet--adaptive 는 768px 이상에서 가운데 상자로 보인다. */
-(function () {
-  var TOP_GAP = 32;          // CSS 의 --space-32 (full 일 때 위에 남는 틈)
-  var DRAG_START = 6;
+(() => {
+  const TOP_GAP = 32;          // CSS 의 --space-32 (full 일 때 위에 남는 틈)
+  const DRAG_START = 6;
 
   function isSheet(el) { return !!el && el.nodeType === 1 && /(^|\s)bottom-sheet(\s|$)/.test(el.getAttribute("data-ui") || ""); }
   function modalMode(root) {
     return root.classList.contains("ui-bottom-sheet--adaptive") && window.matchMedia("(min-width: 768px)").matches;
   }
-  function dispatch(root, name, detail) { root.dispatchEvent(new CustomEvent("ui-bottom-sheet:" + name, { bubbles: true, detail: detail || {} })); }
+  function dispatch(root, name, detail) { root.dispatchEvent(new CustomEvent(`ui-bottom-sheet:${name}`, { bubbles: true, detail: detail || {} })); }
 
   function setup(root) {
-    var panel = root.querySelector(".ui-bottom-sheet__panel");
-    var body = root.querySelector(".ui-bottom-sheet__body");
-    var grabber = root.querySelector(".ui-bottom-sheet__grabber");
+    const panel = root.querySelector(".ui-bottom-sheet__panel");
+    const body = root.querySelector(".ui-bottom-sheet__body");
+    const grabber = root.querySelector(".ui-bottom-sheet__grabber");
     if (root.tagName !== "DIALOG" || !panel) return null;
-    var isOpen = false;
-    var drag = null;       // 진행 중인 포인터 제스처
-    var swallowClick = false;
-    var dismissible = root.getAttribute("data-dismissible") !== "false";
+    let isOpen = false;
+    let drag = null;       // 진행 중인 포인터 제스처
+    let swallowClick = false;
+    const dismissible = root.getAttribute("data-dismissible") !== "false";
 
     if (!panel.hasAttribute("tabindex")) panel.tabIndex = -1;
     if (grabber) {
@@ -32,13 +32,13 @@
 
     function snapName() { return root.getAttribute("data-snap") === "full" ? "full" : "half"; }
     function heights() {
-      var O = root.clientHeight, H = panel.offsetHeight;
-      return { O: O, H: H, full: 0, half: Math.max(0, H - Math.round(O * 0.5)), closed: H };
+      const O = root.clientHeight, H = panel.offsetHeight;
+      return { O, H, full: 0, half: Math.max(0, H - Math.round(O * 0.5)), closed: H };
     }
-    function yFor(name) { var h = heights(); return name === "full" ? h.full : h.half; }
+    function yFor(name) { const h = heights(); return name === "full" ? h.full : h.half; }
     function applySnap() {
       if (modalMode(root)) { panel.style.removeProperty("--_y"); return; }
-      panel.style.setProperty("--_y", yFor(snapName()) + "px");
+      panel.style.setProperty("--_y", `${yFor(snapName())}px`);
     }
     function setSnap(name, silent) {
       name = name === "full" ? "full" : "half";
@@ -52,8 +52,8 @@
     function onDown(e) {
       if (!isOpen || modalMode(root) || e.button > 0) return;
       if (e.target.closest && e.target.closest("input,textarea,select,[contenteditable],[data-no-drag]")) return;
-      var fromBody = !!(body && body.contains(e.target));
-      drag = { id: e.pointerId, y0: e.clientY, t0: performance.now(), last: e.clientY, lastT: performance.now(), v: 0, base: yFor(snapName()), fromBody: fromBody, scroll0: body ? body.scrollTop : 0, active: false, touch: e.pointerType === "touch" };
+      const fromBody = !!(body && body.contains(e.target));
+      drag = { id: e.pointerId, y0: e.clientY, t0: performance.now(), last: e.clientY, lastT: performance.now(), v: 0, base: yFor(snapName()), fromBody, scroll0: body ? body.scrollTop : 0, active: false, touch: e.pointerType === "touch" };
     }
     function startDrag() {
       drag.active = true;
@@ -62,8 +62,8 @@
     }
     function onMove(e) {
       if (!drag || e.pointerId !== drag.id) return;
-      var dy = e.clientY - drag.y0;
-      var now = performance.now();
+      const dy = e.clientY - drag.y0;
+      const now = performance.now();
       if (now - drag.lastT > 0) { drag.v = (e.clientY - drag.last) / (now - drag.lastT); }
       drag.last = e.clientY; drag.lastT = now;
       if (!drag.active) {
@@ -80,28 +80,28 @@
         startDrag();
       }
       e.preventDefault();
-      var y = drag.base + dy;
-      var h = heights();
+      let y = drag.base + dy;
+      const h = heights();
       if (y < 0) y = 0;
       if (y > h.closed) y = h.closed;
       if (!dismissible && y > h.half) y = h.half;
-      panel.style.setProperty("--_y", y + "px");
+      panel.style.setProperty("--_y", `${y}px`);
       drag.y = y;
     }
     function onUp(e) {
       if (!drag || e.pointerId !== drag.id) return;
-      var d = drag; drag = null;
+      const d = drag; drag = null;
       if (!d.active) return;
       root.removeAttribute("data-dragging");
       try { panel.releasePointerCapture(d.id); } catch (err) { /* 무시 */ }
-      swallowClick = true; setTimeout(function () { swallowClick = false; }, 0);
-      var h = heights();
-      var y = d.y != null ? d.y : d.base;
-      var proj = y + d.v * 200; // 지금 속도가 200ms 더 이어졌을 때의 자리
-      var targets = [{ n: "full", y: h.full }, { n: "half", y: h.half }];
+      swallowClick = true; setTimeout(() => { swallowClick = false; }, 0);
+      const h = heights();
+      const y = d.y != null ? d.y : d.base;
+      const proj = y + d.v * 200; // 지금 속도가 200ms 더 이어졌을 때의 자리
+      const targets = [{ n: "full", y: h.full }, { n: "half", y: h.half }];
       if (dismissible) targets.push({ n: "close", y: h.closed });
-      var best = targets[0];
-      targets.forEach(function (t) { if (Math.abs(t.y - proj) < Math.abs(best.y - proj)) best = t; });
+      let best = targets[0];
+      targets.forEach(t => { if (Math.abs(t.y - proj) < Math.abs(best.y - proj)) best = t; });
       // 전체에서 한 번 휙 내린다고 바로 닫히지는 않는다: 실제 자리가 절반 아래 중간을 넘어야 닫힌다
       if (best.n === "close" && d.base === h.full && y < h.half + (h.closed - h.half) / 2) best = targets[1];
       if (best.n === "close") { close(true); return; }
@@ -119,7 +119,7 @@
 
     /* ---- 열고 닫기 ---- */
     function onRootClick(e) {
-      var c = e.target.closest && e.target.closest("[data-ui-close]");
+      const c = e.target.closest && e.target.closest("[data-ui-close]");
       if (c && root.contains(c) && c.closest('[data-ui~="bottom-sheet"]') === root) close(true);
     }
     function onResize() { if (isOpen) applySnap(); }
@@ -131,7 +131,7 @@
       Armatura.modal.open(root);
       applySnap();
       updateTop();
-      var first = panel.querySelector("[data-autofocus],[autofocus]") ||
+      const first = panel.querySelector("[data-autofocus],[autofocus]") ||
         (body && body.querySelector(Armatura.focus.selector)) || panel;
       first.focus({ preventScroll: true });
       dispatch(root, "open");
@@ -155,7 +155,7 @@
     root.addEventListener("click", onRootClick);
     root.addEventListener("close", onClose);
     root.addEventListener("keydown", onKey);
-    var unbind = Armatura.modal.bind(root, function () { if (dismissible) close(); });
+    const unbind = Armatura.modal.bind(root, () => { if (dismissible) close(); });
     panel.addEventListener("pointerdown", onDown);
     panel.addEventListener("pointermove", onMove);
     panel.addEventListener("pointerup", onUp);
@@ -165,10 +165,10 @@
     if (body) body.addEventListener("scroll", updateTop, { passive: true });
     window.addEventListener("resize", onResize);
 
-    var api = {
-      open: open, close: close,
-      snap: function (n) { if (n) setSnap(n); return snapName(); },
-      isOpen: function () { return isOpen; }
+    const api = {
+      open, close,
+      snap(n) { if (n) setSnap(n); return snapName(); },
+      isOpen() { return isOpen; }
     };
     inst.set(root, api);
     return function cleanup() {
@@ -186,24 +186,24 @@
     };
   }
 
-  var inst = new WeakMap();
+  const inst = new WeakMap();
   function get(idOrEl) {
-    var t = Armatura.byId(idOrEl);
+    const t = Armatura.byId(idOrEl);
     if (t && !inst.get(t)) Armatura.init(t.parentNode || document);
     return t && inst.get(t);
   }
 
-  document.addEventListener("click", function (e) {
-    var btn = e.target.closest && e.target.closest("[data-ui-open]");
+  document.addEventListener("click", e => {
+    const btn = e.target.closest && e.target.closest("[data-ui-open]");
     if (!btn) return;
-    var t = Armatura.byId(btn.getAttribute("data-ui-open"));
-    if (isSheet(t)) { e.preventDefault(); var a = get(t); if (a) a.open(); }
+    const t = Armatura.byId(btn.getAttribute("data-ui-open"));
+    if (isSheet(t)) { e.preventDefault(); const a = get(t); if (a) a.open(); }
   });
 
   Armatura.register("bottom-sheet", setup);
   Armatura.bottomSheet = {
-    open: function (idOrEl) { var a = get(idOrEl); if (a) a.open(); },
-    close: function (idOrEl) { var a = get(idOrEl); if (a) a.close(); },
-    snap: function (idOrEl, name) { var a = get(idOrEl); return a ? a.snap(name) : undefined; }
+    open(idOrEl) { const a = get(idOrEl); if (a) a.open(); },
+    close(idOrEl) { const a = get(idOrEl); if (a) a.close(); },
+    snap(idOrEl, name) { const a = get(idOrEl); return a ? a.snap(name) : undefined; }
   };
 })();

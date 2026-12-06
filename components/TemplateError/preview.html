@@ -1,7 +1,9 @@
 <!-- @dsCard group="Templates" height=680 page -->
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><title>TemplateError — preview</title><meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<html lang="ko"><head>
+<script src="../standalone.js"></script><meta charset="utf-8"><title>TemplateError — preview</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
   .pv-center { min-height: calc(100vh - 2 * var(--space-16)); display: grid; place-items: center; align-content: center; gap: var(--space-24); }
@@ -54,18 +56,18 @@
 </div>
 
 <script>
-(function () {
+(() => {
   function start() {
-    var retry = document.getElementById("er-retry");
-    retry.addEventListener("click", function () {
+    const retry = document.getElementById("er-retry");
+    retry.addEventListener("click", () => {
       retry.setAttribute("aria-busy", "true"); retry.disabled = true;
       retry.innerHTML = '<span class="ui-spinner" aria-hidden="true"></span><span class="ui-btn__label">다시 시도하는 중</span>';
-      setTimeout(function () {
+      setTimeout(() => {
         retry.removeAttribute("aria-busy"); retry.disabled = false; retry.textContent = "다시 시도";
         Armatura.toast.show({ tone: "danger", title: "아직 연결하지 못했습니다", text: "잠시 뒤에 다시 시도해 주세요." });
       }, 1100);
     });
-    document.querySelector("[data-back]").addEventListener("click", function () {
+    document.querySelector("[data-back]").addEventListener("click", () => {
       Armatura.toast.show({ tone: "info", title: "이전 페이지로 이동합니다" });
     });
   }

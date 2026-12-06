@@ -24,12 +24,16 @@
 
 - 변형: `ui-drawer--left`, `ui-drawer--bottom`. 폭은 `--_w`(기본 480px)로 바꾼다. 480px 이하에서는 전체 폭이다.
 - 부분: `__head`, `__title`, `__close`, `__body`(세로 스크롤), `__foot`.
+- 제목은 한 줄 말줄임이라 머리 높이가 늘 `--bar`(56px)다. 긴 제목의 전체 글은 `title`에 둔다. 상단 막대와 선이 어긋나지 않는다.
+- 서랍도 `form`으로 감쌀 수 있다(`.ui-drawer > form`은 `display: contents`).
+- 서랍 몸 안의 `ui-heading--3`은 14px로 내려가 서랍 제목(16px)보다 커지지 않는다.
 
 ## 행동
 
 - 여는 단추 `data-ui-open="id"`, 닫는 단추 `data-ui-close`. 막을 누르거나 Esc를 눌러도 닫힌다.
-- 막은 `<dialog>`이고 `showModal()`로 열린다. 이름(`aria-labelledby`·`aria-label`)은 `<dialog>`에 단다.
-- 열리면 본문의 첫 조작 요소(`data-autofocus`가 있으면 그것)로 포커스가 간다. 뒤 문서는 브라우저가 비활성으로 만든다. 닫히면 연 요소로 돌아온다.
+- 막은 `<dialog>`이고 `showModal()`로 열린다. 이름(`aria-labelledby`·`aria-label`)은 `<dialog>`에 단다. 뒤 문서는 브라우저가 비활성으로 만들고, 닫히면 연 요소로 포커스가 돌아온다.
+- 열리면 `data-autofocus`(또는 `autofocus`)가 달린 요소로 포커스가 간다. 없으면 패널(`ui-drawer`, `tabindex="-1"`) 자체가 포커스를 받고(`preventScroll`, 패널에는 윤곽을 그리지 않는다), 본문(`__body`)은 늘 맨 위(`scrollTop = 0`)에서 시작한다. 본문 아래쪽 조작부로 포커스를 보내 본문이 스크롤된 채 열리거나 그 단추에 포커스 윤곽이 남지 않게 하기 위해서다. Tab 한 번이면 머리의 닫기 단추부터 차례로 간다.
+- 열자마자 입력을 받아야 하는 서랍(편집 폼)은 첫 입력 칸에 `data-autofocus`를 단다.
 - 열린 동안 뒤 화면 스크롤이 막힌다(CSS `html:has(dialog:modal)`).
 - 서랍 위에 서랍은 최대 3단이다. 아래 단은 흐려지고 브라우저가 비활성으로 두며, 위 단이 닫히면 돌아온다.
 - 명령형: `Armatura.drawer.open(id)`, `Armatura.drawer.close(id)`.

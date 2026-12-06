@@ -1,0 +1,55 @@
+{
+  "about": "상점(소담 공방 고객용 상점) 상태 목록. 경로는 이 폴더 기준이다. cart= 는 예시 장바구니를 채운다.",
+  "pages": [
+    {
+      "name": "store-index",
+      "path": "index.html",
+      "note": "상품 13개 격자, 품절·일부 품절·주문 제작·할인 표시"
+    },
+    {
+      "name": "store-index-noresult",
+      "path": "index.html?cat=deco&price=10000",
+      "note": "분류 화병과 소품 + 가격 상한 10,000원, 결과 0개와 조건 지우기"
+    },
+    {
+      "name": "store-index-error",
+      "path": "index.html?scenario=error",
+      "note": "불러오기 실패와 다시 시도"
+    },
+    {
+      "name": "store-product",
+      "path": "product.html?id=P02",
+      "note": "옵션 셋 중 품절 하나, 긴 포장 옵션 이름"
+    },
+    {
+      "name": "store-product-engrave",
+      "path": "product.html?id=P09",
+      "note": "주문 제작, 각인 글자 칸과 글자 수"
+    },
+    {
+      "name": "store-cart",
+      "path": "cart.html?cart=demo",
+      "note": "품절 줄 경고, 할인 줄, 각인 줄, 무료 배송 달성"
+    },
+    {
+      "name": "store-cart-empty",
+      "path": "cart.html?scenario=empty",
+      "note": "빈 장바구니"
+    },
+    {
+      "name": "store-checkout-invalid",
+      "path": "checkout.html?cart=demo&invalid=1",
+      "note": "배송지 빈 칸 오류 다섯과 오류 요약"
+    },
+    {
+      "name": "store-checkout-pay",
+      "path": "checkout.html?cart=demo&fill=jeju&step=2&pay=deposit&coupon=WINTER10",
+      "note": "무통장입금 기한, 쿠폰, 제주 추가 배송비가 겹친 합계"
+    },
+    {
+      "name": "store-checkout-done",
+      "path": "checkout.html?cart=demo&fill=jeju&step=3&pay=deposit&coupon=WINTER10&done=1",
+      "note": "주문 완료, 입금 대기"
+    }
+  ]
+}

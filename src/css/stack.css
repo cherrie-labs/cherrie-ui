@@ -12,3 +12,6 @@
 .ui-stack--end { align-items: flex-end; }
 .ui-stack--stretch { align-items: stretch; }
 .ui-stack > * { min-width: 0; }
+/* 높이가 묶인 칸(스크롤 본문 등)에서 넘치면 자식이 눌리지 않고 부모가 스크롤한다.
+   :where 로 세기를 0 으로 두어, 자식 부품이 스스로 정한 flex 값(flex: 1 등)이 늘 이긴다 */
+:where(.ui-stack) > :where(*) { flex-shrink: 0; }

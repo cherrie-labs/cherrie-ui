@@ -25,9 +25,17 @@
 ```
 
 - 서비스 이름은 글자만 쓴다. 로고는 제품이 넣는다.
-- 현재 페이지 링크는 `aria-current="page"`이고 `accent` 밑줄이 붙는다.
+- 현재 페이지 링크는 `aria-current="page"`다. 글자가 `text` 600으로 올라가고, `accent` 밑줄(2px)이 항목의 안쪽 여백까지 포함한 폭으로 붙는다. 「글」처럼 한 글자 메뉴도 밑줄이 38px(글자 + 좌우 12px) 이상이라 점처럼 짧아지지 않는다.
+- 메뉴 단추(`__toggle`)는 앱 틀의 메뉴 단추와 같은 40px(`control-md`)다.
 - 드롭다운은 `Menu`를 그대로 쓴다. 오른쪽 끝 메뉴는 `ui-menu--end`.
 - `ui-top-nav--full`은 `content-max` 제한을 푼다.
+- `ui-top-nav`가 있는 문서는 `html`에 `scroll-padding-top: var(--bar)`가 걸려, 주소의 `#앵커`로 이동한 제목이 위에 붙은 막대 밑에 가리지 않는다.
+
+## 좁은 폭
+
+- 기준은 `ui-top-nav` 상자의 폭이다(`@container ui-top-nav`). 767px 이하(390px 휴대폰 포함)에서 링크 줄이 숨고, 메뉴 단추(`__toggle`, 40px)가 이름 앞에 나온다. 좌우 여백은 24px에서 16px로 줄고 항목 사이 간격은 12px이 된다.
+- 메뉴 단추는 `MobileNav`의 전체 화면 메뉴를 연다. 현재 쪽 표시는 그 메뉴 안에서 `accent-soft` 바탕 + `accent-text`로 바뀐다.
+- 링크의 hover 바탕은 마우스가 있는 화면(`@media (hover: hover)`)에서만 칠한다. 손가락 화면에서는 누르는 동안의 `surface-pressed`만 보인다.
 
 ## 행동
 

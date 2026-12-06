@@ -1,0 +1,10 @@
+{
+  "about": "tools/capture/capture.mjs 가 찍는 상태 목록. 이 파일은 포털만, 각 사이트는 자기 폴더의 capture.json 에 적는다. 이름 앞에 Sample- 이 붙는다.",
+  "pages": [
+    {
+      "name": "portal",
+      "path": "index.html",
+      "note": "샘플 모음 포털"
+    }
+  ]
+}

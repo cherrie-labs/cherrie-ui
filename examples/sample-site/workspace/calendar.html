@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko" data-ui-now="2026-12-04T14:00:00+09:00">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>일정 — 한마당</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../tokens.css">
+<link rel="stylesheet" href="../../../components/bundle.css">
+<link rel="stylesheet" href="../shared/tab-bar.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body class="ui-root">
+<div class="ui-app-shell ui-app-shell--rail" data-ui="app-shell" data-page="calendar" data-title="일정">
+  <a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
+  <div class="ui-app-shell__grid">
+    <div class="ui-app-shell__side" data-shell="side"></div>
+    <header class="ui-app-shell__top" data-shell="top"></header>
+    <main class="ui-app-shell__main" id="main" tabindex="-1">
+      <div id="view">
+        <div class="ui-stack ui-stack--24" aria-hidden="true">
+          <span class="ui-skeleton ui-skeleton--title"></span>
+          <div class="ui-grid ui-grid--2"><span class="ui-skeleton ui-skeleton--block"></span><span class="ui-skeleton ui-skeleton--block"></span></div>
+        </div>
+        <span class="ui-sr-only">불러오는 중</span>
+      </div>
+    </main>
+  </div>
+</div>
+
+<dialog class="ui-overlay ui-overlay--drawer" id="detail" data-ui="drawer" aria-labelledby="detail-title">
+  <section class="ui-drawer" style="--_w: 560px">
+    <div class="ui-drawer__head">
+      <h2 class="ui-drawer__title" id="detail-title">이슈</h2>
+      <button type="button" class="ui-drawer__close" data-ui-close aria-label="닫기"><i class="ui-icon" data-icon="x"></i></button>
+    </div>
+    <div class="ui-drawer__body" id="detail-body"></div>
+    <div class="ui-drawer__foot"><button type="button" class="ui-btn ui-btn--secondary" data-ui-close>닫기</button></div>
+  </section>
+</dialog>
+
+<script src="assets/data/catalog.js"></script>
+<script src="../shared/tab-bar.js"></script>
+<script src="assets/shell.js"></script>
+<script src="../../../components/bundle.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+<script src="../shared/lib/faker-ko-10.6.0.min.js"></script>
+<script src="../shared/images.js"></script>
+<script src="assets/data/generate.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/issue-detail.js"></script>
+<script>
+App.boot((data, view) => {
+  const F = Armatura.format, esc = App.esc, today = data.today;
+  let issues = data.issues.slice();
+  let picked = App.params.get("date") || today;
+  let month = picked.slice(0, 7);
+  function byKey(k) { for (let i = 0; i < issues.length; i++) if (issues[i].key === k) return issues[i]; return null; }
+  const store = { get: byKey, set(iss) { issues = issues.map(x => x.key === iss.key ? iss : x); App.sidebarCounts(Object.assign({}, data, { issues })); draw(); } };
+
+  function withDue() { return issues.filter(i => i.due); }
+  function weekdayOf(iso) { return App.WEEK[new Date(`${iso}T12:00:00+09:00`).getUTCDay()]; }
+  function longDay(iso) { return `${Number(iso.slice(5, 7))}월 ${Number(iso.slice(8))}일(${weekdayOf(iso)})`; }
+
+  view.innerHTML = '<div class="ui-stack ui-stack--24">' +
+    '<div class="ui-heading-group"><h2 class="ui-heading ui-heading--1">일정</h2><p class="ui-heading__desc" id="summary"></p></div>' +
+    '<div class="app-cal">' +
+      '<div class="ui-stack ui-stack--16"><article class="ui-card"><div class="ui-card__body"><div id="cal" aria-label="마감일 달력"></div></div></article>' +
+        '<p class="ui-text ui-text--sm ui-text--muted" id="cal-note"></p></div>' +
+      '<div class="ui-stack ui-stack--32">' +
+        '<section class="ui-section" aria-labelledby="t-day"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h3 class="ui-section__title" id="t-day"></h3><span class="ui-section__count" id="day-count"></span></div><p class="ui-section__desc" id="day-desc"></p></div></div><div id="day-list"></div></section>' +
+        '<section class="ui-section" aria-labelledby="t-month"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h3 class="ui-section__title" id="t-month"></h3><span class="ui-section__count" id="month-count"></span></div><p class="ui-section__desc">마감일이 있는 날만 보입니다. 날짜를 누르면 위에 그날 목록이 열립니다.</p></div></div><div id="month-list"></div></section>' +
+      "</div>" +
+    "</div></div>";
+
+  const cal = Armatura.calendar.mount(document.getElementById("cal"), {
+    value: picked, weekStart: 0,
+    onChange(d) { picked = d.value; month = picked.slice(0, 7); draw(); },
+    onView(v) { month = `${v.year}-${String(v.month).padStart(2, "0")}`; drawMonth(); }
+  });
+
+  function row(i) {
+    const m = App.member(data, i.assignee);
+    return `<li><button type="button" class="ui-list__row" data-open="${i.key}"><span class="ui-list__leading">${App.avatar(m, "sm")}</span><span class="ui-list__body"><span class="ui-list__title">${esc(i.title)}</span><span class="ui-list__description">${i.key} · ${m ? esc(m.name) : "담당자 없음"} · ${esc(App.project(data, i.project).name)}</span></span><span class="ui-list__meta">${App.badge(i.status)}</span></button></li>`;
+  }
+
+  function drawDay() {
+    const list = withDue().filter(i => i.due === picked).sort((a, b) => SampleCatalog.PRIORITY[a.priority].rank - SampleCatalog.PRIORITY[b.priority].rank);
+    const open = list.filter(App.isOpen);
+    document.getElementById("t-day").textContent = `${longDay(picked)} 마감${picked === today ? " · 오늘" : ""}`;
+    document.getElementById("day-count").textContent = list.length;
+    document.getElementById("day-desc").textContent = list.length ? `열린 이슈 ${open.length}건, 끝낸 이슈 ${list.length - open.length}건${picked < today && open.length ? ". 마감일이 지났는데 열려 있습니다." : ""}` : "";
+    document.getElementById("day-list").innerHTML = list.length ? `<ul class="ui-list ui-list--divided ui-list--card">${list.map(row).join("")}</ul>`
+      : App.emptyState({ compact: true, icon: "calendar-blank", title: "이날 마감인 이슈가 없습니다", text: "달력에서 다른 날을 고르거나 아래 표에서 마감이 있는 날을 고르세요." });
+  }
+
+  function drawMonth() {
+    const list = withDue().filter(i => i.due.slice(0, 7) === month);
+    const days = {};
+    list.forEach(i => { (days[i.due] = days[i.due] || []).push(i); });
+    const keys = Object.keys(days).sort();
+    document.getElementById("t-month").textContent = `${Number(month.slice(0, 4))}년 ${Number(month.slice(5))}월 마감`;
+    document.getElementById("month-count").textContent = list.length;
+    document.getElementById("month-list").innerHTML = keys.length ? `<div class="ui-table-wrap"><table class="ui-table ui-table--compact"><caption class="ui-sr-only">날짜별 마감 이슈 수</caption><thead><tr><th scope="col">날짜</th><th scope="col" class="ui-table__num">마감</th><th scope="col" class="ui-table__num">열림</th><th scope="col">상태</th></tr></thead><tbody>${keys.map(d => {
+  const l = days[d], open = l.filter(App.isOpen).length;
+  const note = d < today && open ? `<span class="ui-badge ui-badge--warning"><i class="ui-icon" data-icon="warning"></i>${open}건 마감 지남</span>` : d === today ? '<span class="ui-badge ui-badge--info"><span class="ui-badge__dot"></span>오늘</span>' : !open ? '<span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>모두 끝냄</span>' : "";
+  return `<tr${d === picked ? ' aria-current="date"' : ""}><td><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-date="${d}">${longDay(d)}</button></td><td class="ui-table__num">${l.length}</td><td class="ui-table__num">${open}</td><td>${note}</td></tr>`;
+}).join("")}</tbody></table></div>`
+      : App.emptyState({ compact: true, icon: "calendar-blank", title: "이달에는 마감일이 있는 이슈가 없습니다", text: data.issues.length ? "다른 달로 넘겨 보세요." : "이슈를 만들고 마감일을 정하면 여기에 모입니다." });
+  }
+
+  function draw() {
+    const due = withDue(), open = due.filter(App.isOpen);
+    const overdue = open.filter(i => i.due < today);
+    document.getElementById("summary").textContent = data.issues.length
+      ? `마감일이 있는 열린 이슈 ${F.number(open.length)}건, 그중 마감 지남 ${F.number(overdue.length)}건. ${data.team.name} 전체이며, 날짜는 서울 시간 기준입니다.`
+      : `${data.team.name}에 아직 이슈가 없습니다.`;
+    document.getElementById("cal-note").textContent = "날짜를 누르면 그날 마감인 이슈가 보입니다.";
+    drawDay(); drawMonth();
+  }
+  draw();
+
+  const detail = IssueDetail.controller(data, store);
+  view.addEventListener("click", e => {
+    const o = e.target.closest("[data-open]");
+    if (o) { detail.open(o.getAttribute("data-open")); return; }
+    const d = e.target.closest("[data-date]");
+    if (d && d.tagName === "BUTTON" && !d.classList.contains("ui-calendar__day")) { picked = d.getAttribute("data-date"); cal.setValue(picked); draw(); document.getElementById("t-day").scrollIntoView({ block: "nearest" }); }
+  });
+}, { errorTitle: "일정을 불러오지 못했습니다" });
+</script>
+</body>
+</html>

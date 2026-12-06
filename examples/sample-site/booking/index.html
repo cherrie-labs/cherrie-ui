@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko" data-ui-now="2026-12-04T14:00:00+09:00">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공방 수업과 작업실 찾기 — 자리</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../tokens.css">
+<link rel="stylesheet" href="../../../components/bundle.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body class="ui-root" data-page="index">
+<a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
+<div data-shell="top"></div>
+
+<main id="main" tabindex="-1" class="ui-container">
+  <div class="app-page">
+    <div class="ui-heading-group">
+      <h1 class="ui-heading ui-heading--1">공방 수업과 작업실 찾기</h1>
+      <p class="ui-heading__desc" id="intro">동네 공방의 원데이 수업과 작업실 시간을 한 자리부터 예약합니다. 공방·진행자·예약은 모두 예시 데이터입니다.</p>
+    </div>
+
+    <form class="app-filters" id="filters" aria-label="찾는 조건" onsubmit="return false">
+      <div class="ui-grid ui-grid--3 ui-grid--top">
+        <div class="ui-field">
+          <label class="ui-field__label" for="f-area">지역</label>
+          <div class="ui-combobox" data-ui="combobox" data-name="area" id="f-area-root" data-empty="그 이름의 지역이 없습니다">
+            <div class="ui-combobox__control"><input class="ui-combobox__input" id="f-area" type="text" placeholder="동네 이름으로 찾기" aria-describedby="f-area-help"></div>
+          </div>
+          <div class="ui-field__help" id="f-area-help">비워 두면 모든 지역입니다.</div>
+        </div>
+        <div class="ui-field ui-date-range-input" data-ui="date-range-input" id="f-dates" data-name-start="from" data-name-end="to" data-presets="">
+          <span class="ui-field__label">날짜</span>
+          <div class="ui-field__help">오늘부터 4주 안에서 고릅니다. 하루만 고르면 그날만 찾습니다.</div>
+        </div>
+        <div class="ui-field">
+          <label class="ui-field__label" for="f-people">인원</label>
+          <div class="ui-number-input" data-ui="number-input" data-min="1" data-max="10" data-step="1" data-unit="명" data-name="people" id="f-people-root">
+            <input class="ui-number-input__input" id="f-people" type="text" value="2" aria-describedby="f-people-help">
+          </div>
+          <div class="ui-field__help" id="f-people-help">1명에서 10명까지, 남은 자리가 인원보다 많은 시간만 보입니다.</div>
+        </div>
+      </div>
+      <div class="ui-cluster ui-cluster--24 ui-cluster--top">
+        <div class="ui-stack ui-stack--8 ui-stack--start">
+          <span class="ui-field__label" id="f-kind-label">종류</span>
+          <!-- 종류(하나)와 분류(여럿)는 같은 거르기 줄이라 같은 부품·같은 크기(ToggleButton outline sm, 32px)로 둔다 -->
+          <div class="ui-toggle-group" data-ui="toggle-group" data-mode="single" aria-labelledby="f-kind-label" id="f-kind">
+            <button type="button" class="ui-toggle-button ui-toggle-button--outline ui-toggle-button--sm" data-value="all" aria-checked="true">전체</button>
+            <button type="button" class="ui-toggle-button ui-toggle-button--outline ui-toggle-button--sm" data-value="class" aria-checked="false">원데이 수업</button>
+            <button type="button" class="ui-toggle-button ui-toggle-button--outline ui-toggle-button--sm" data-value="studio" aria-checked="false">작업실 대여</button>
+          </div>
+        </div>
+        <div class="ui-stack ui-stack--8 ui-stack--start">
+          <span class="ui-field__label" id="f-cat-label">분류 <span class="ui-field__opt">(여럿 고를 수 있음)</span></span>
+          <div class="ui-toggle-group" data-ui="toggle-group" data-mode="multiple" aria-labelledby="f-cat-label" id="f-cat">
+            <button type="button" class="ui-toggle-button ui-toggle-button--outline ui-toggle-button--sm" data-value="도예" aria-pressed="false">도예</button>
+            <button type="button" class="ui-toggle-button ui-toggle-button--outline ui-toggle-button--sm" data-value="목공" aria-pressed="false">목공</button>
+            <button type="button" class="ui-toggle-button ui-toggle-button--outline ui-toggle-button--sm" data-value="향·초" aria-pressed="false">향·초</button>
+            <button type="button" class="ui-toggle-button ui-toggle-button--outline ui-toggle-button--sm" data-value="가죽" aria-pressed="false">가죽</button>
+            <button type="button" class="ui-toggle-button ui-toggle-button--outline ui-toggle-button--sm" data-value="꽃" aria-pressed="false">꽃</button>
+            <button type="button" class="ui-toggle-button ui-toggle-button--outline ui-toggle-button--sm" data-value="금속" aria-pressed="false">금속</button>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <div id="view">
+      <div class="ui-stack ui-stack--16" aria-hidden="true">
+        <span class="ui-skeleton ui-skeleton--title"></span>
+        <div class="ui-grid ui-grid--3"><span class="ui-skeleton ui-skeleton--block"></span><span class="ui-skeleton ui-skeleton--block"></span><span class="ui-skeleton ui-skeleton--block"></span></div>
+      </div>
+      <span class="ui-sr-only">불러오는 중</span>
+    </div>
+  </div>
+</main>
+<div data-shell="foot"></div>
+
+<script src="../shared/sample-link.js"></script>
+<script src="assets/shell.js"></script>
+<script src="../../../components/bundle.js"></script>
+<script src="../shared/lib/faker-ko-10.6.0.min.js"></script>
+<script src="../shared/images.js"></script>
+<script src="assets/data/catalog.js"></script>
+<script src="assets/data/generate.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/search.js"></script>
+</body>
+</html>

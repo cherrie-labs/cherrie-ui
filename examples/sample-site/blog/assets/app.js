@@ -1,0 +1,161 @@
+/* 네 쪽이 함께 쓰는 조각: 시나리오, 데이터 불러오기(불러오는 중·오류), 글 본문 그리기, 글 한 줄 그리기.
+   날짜·숫자 꼴은 Armatura.format 에서만 만든다. */
+(() => {
+  const params = new URLSearchParams(location.search);
+  const scenario = params.get("scenario") || "default";
+
+  function F() { return window.Armatura.format; }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, c => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;"
+    })[c]);
+  }
+
+  /* 글 날짜는 한 꼴로: 2026년 11월 28일 */
+  function day(t) { return F().date(t, "long"); }
+  function iso(t) { return new Date(t).toISOString(); }
+
+  /* 화면 안 링크가 시나리오를 잃지 않게 한다 */
+  function withScenario(href) {
+    if (scenario === "default" || !/\.html(\?|#|$)/.test(href) || /^https?:/.test(href) || /^\.\.\//.test(href)) return href;
+    let hash = "";
+    const i = href.indexOf("#");
+    if (i >= 0) { hash = href.slice(i); href = href.slice(0, i); }
+    return `${href + (!href.includes("?") ? "?" : "&")}scenario=${encodeURIComponent(scenario)}${hash}`;
+  }
+  function keepScenario(root) {
+    (root || document).querySelectorAll("a[href]").forEach(a => {
+      const h = a.getAttribute("href");
+      if (h && !h.includes("scenario=")) a.setAttribute("href", withScenario(h));
+    });
+  }
+
+  /* 공용 사진(../shared/images.js 의 전역 SampleImages). 없으면 null 을 돌려주고, 부르는 쪽은 글자 아바타와 빈 그림 자리를 그린다.
+     항목은 문자열(주소)이나 { src, alt } 둘 다 받는다. 같은 열쇠는 늘 같은 사진이 되게 열쇠의 해시로 고른다. */
+  function hash(s) { let h = 0; s = String(s); for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h); }
+  function image(kind, key) {
+    const I = window.SampleImages, list = I && I[kind];
+    if (!list || !list.length) return null;
+    let it = list[typeof key === "number" ? key % list.length : hash(key) % list.length];
+    if (typeof it === "string") it = { src: it };
+    let src = it && (it.src || it.url);
+    if (!src) return null;
+    if (/^shared\//.test(src)) src = `../${src}`;
+    else if (!/^(https?:|data:|\.\.\/|\/|file:)/.test(src)) src = `../shared/${src.replace(/^\.\//, "")}`;
+    return { src, alt: it.alt || "" };
+  }
+  /* 아바타: 사진이 있으면 사진(장식이면 alt=""), 없으면 성 한 글자 */
+  function avatar(name, opts = {}) {
+    /* 글자 아바타도 시험하려고 이름 해시가 3의 배수인 사람은 사진 없이 둔다(글쓴이는 늘 사진) */
+    const img = opts.key != null || hash(name) % 3 ? image("people", opts.key != null ? opts.key : name) : null;
+    const cls = `ui-avatar${opts.size ? ` ui-avatar--${opts.size}` : ""}`;
+    const label = opts.decorative ? ' aria-hidden="true"' : ` role="img" aria-label="${esc(name)}"`;
+    return `<span class="${cls}"${label}>${img ? `<img src="${esc(img.src)}" alt="">` : esc(String(name).charAt(0))}</span>`;
+  }
+  /* 사진 자리: 사진이 있으면 사진과 그 alt, 없으면 AspectRatio 빈 자리 */
+  function picture(kind, key, ratio, emptyLabel) {
+    const img = image(kind, key);
+    if (img) return `<div class="ui-aspect ui-aspect--${ratio}"><img src="${esc(img.src)}" alt="${esc(img.alt)}"></div>`;
+    return `<div class="ui-aspect ui-aspect--${ratio}" role="img" aria-label="${esc(emptyLabel)}"><span class="ui-aspect__placeholder"><i class="ui-icon" data-icon="image" aria-hidden="true"></i><span>사진 자리</span></span></div>`;
+  }
+
+  function emptyState(o) {
+    return `<section class="ui-empty${o.tone ? ` ui-empty--${o.tone}` : ""}${o.compact ? " ui-empty--compact" : ""}"${o.tone === "danger" ? ' role="alert"' : ""}><div class="ui-empty__mark"><i class="ui-icon" data-icon="${o.icon}" aria-hidden="true"></i></div><h3 class="ui-empty__title">${esc(o.title)}</h3>${o.text ? `<p class="ui-empty__text">${esc(o.text)}</p>` : ""}${o.action ? `<div class="ui-empty__actions">${o.action}</div>` : ""}</section>`;
+  }
+
+  /* 본문 글 안 꾸밈: `코드`, **굵게**, [글](주소), [^n] 각주. 먼저 이스케이프한 뒤 바꾼다. */
+  function inline(s, postId) {
+    return esc(s)
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/\[\^(\d+)\]/g, (_, n) => `<sup id="fnref-${n}"><a href="#fn-${n}" aria-label="각주 ${n}">${n}</a></sup>`)
+      .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, href) => `<a href="${withScenario(href.replace(/&amp;/g, "&"))}">${t}</a>`);
+  }
+
+  /* 본문 블록 → ui-prose 안의 HTML. 제목에는 목차용 id 를 단다. */
+  function renderBody(post) {
+    let hn = 0;
+    let figN = 0;
+    const toc = [];
+    let html = post.body.map(b => {
+      const t = b[0];
+      if (t === "h2" || t === "h3") {
+        const id = `s-${++hn}`;
+        toc.push({ id, level: t === "h2" ? 2 : 3, text: b[1] });
+        return `<${t} id="${id}">${inline(b[1])}<a class="ui-prose__anchor" href="#${id}" aria-label="이 절의 주소">#</a></${t}>`;
+      }
+      if (t === "p") return `<p>${inline(b[1])}</p>`;
+      if (t === "ul" || t === "ol") return `<${t}>${b[1].map(x => `<li>${inline(x)}</li>`).join("")}</${t}>`;
+      if (t === "quote") return `<blockquote><p>${inline(b[1])}</p></blockquote>`;
+      if (t === "cite") {
+        return `<figure class="ui-blockquote"><i class="ui-icon ui-blockquote__mark" data-icon="quotes" data-weight="fill"></i><blockquote class="ui-blockquote__body"><p>${inline(b[1])}</p></blockquote><figcaption class="ui-blockquote__cite">— ${inline(b[2])}</figcaption></figure>`;
+      }
+      if (t === "hr") return "<hr>";
+      if (t === "code") {
+        return `<figure class="ui-code-block" data-ui="code-block" data-lang="${esc(b[1])}"${b[2] ? ` data-file="${esc(b[2])}"` : ""}><pre><code>${esc(b[3])}</code></pre></figure>`;
+      }
+      if (t === "table") {
+        const right = b[3] || [];
+        function cell(tag, v, i) { return `<${tag}${right.includes(i) ? ' align="right"' : ""}${tag === "th" ? ' scope="col"' : ""}>${inline(v)}</${tag}>`; }
+        return `<div class="ui-prose__scroll"><table><thead><tr>${b[1].map((h, i) => cell("th", h, i)).join("")}</tr></thead><tbody>${b[2].map(r => `<tr>${r.map((v, i) => cell("td", v, i)).join("")}</tr>`).join("")}</tbody></table></div>`;
+      }
+      if (t === "img") {
+        figN++;
+        return `<figure>${picture("covers", `${post.id}-fig${figN}`, b[1], b[2])}${b[3] ? `<figcaption>${inline(b[3])}</figcaption>` : ""}</figure>`;
+      }
+      return "";
+    }).join("");
+    if (post.notes && post.notes.length) {
+      html += `<section class="footnotes" aria-label="각주"><ol>${post.notes.map((n, i) => `<li id="fn-${i + 1}">${inline(n)} <a href="#fnref-${i + 1}" aria-label="본문 ${i + 1}번 자리로">본문으로</a></li>`).join("")}</ol></section>`;
+    }
+    return { html, toc };
+  }
+
+  function tags(list) {
+    if (!list.length) return "";
+    return `<span class="ui-tag-group">${list.map(t => `<span class="ui-tag">${esc(t)}</span>`).join("")}</span>`;
+  }
+
+  /* 글 메타 줄: 날짜 · n분 · 댓글 n */
+  function meta(p, opts = {}) {
+    const parts = [`<time datetime="${iso(p.ts)}">${day(p.ts)}</time>`, `${p.minutes}분 읽기`];
+    if (!opts.noComments) parts.push(`댓글 ${F().number(p.commentCount)}`);
+    return `<p class="ui-text ui-text--sm ui-text--subtle app-meta">${parts.join('<span aria-hidden="true">·</span>')}</p>`;
+  }
+
+  /* 화면을 띄우는 순서: 뼈대(불러오는 중) → 데이터 → render. 실패하면 오류 상자와 다시 시도 단추. */
+  function boot(render, opts = {}) {
+    function ready(fn) {
+      if (window.Armatura && document.readyState !== "loading") fn(); else window.addEventListener("DOMContentLoaded", fn);
+    }
+    ready(() => {
+      const slot = document.getElementById("view");
+      const loading = slot.innerHTML;
+      keepScenario();
+      function attempt() {
+        slot.setAttribute("aria-busy", "true");
+        slot.innerHTML = loading;
+        window.BlogData.load(scenario).then(data => {
+          slot.removeAttribute("aria-busy");
+          render(data, slot);
+          keepScenario(slot);
+        }, err => {
+          slot.removeAttribute("aria-busy");
+          slot.innerHTML = `<div class="app-state">${emptyState({ tone: "danger", icon: "warning-circle", title: opts.errorTitle || "글을 불러오지 못했습니다",
+  text: `${err.message} 잠시 뒤 다시 시도해 주세요.`,
+  action: '<button type="button" class="ui-btn ui-btn--secondary" data-retry>다시 시도</button>' })}</div>`;
+          slot.querySelector("[data-retry]").addEventListener("click", attempt);
+        });
+      }
+      attempt();
+    });
+  }
+
+  window.App = {
+    scenario, params, esc, day, iso, inline, renderBody,
+    tags, meta, image, avatar, picture, emptyState, boot, withScenario, keepScenario
+  };
+})();

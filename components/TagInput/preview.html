@@ -2,10 +2,12 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script src="../standalone.js"></script>
 <meta charset="utf-8">
 <title>TagInput — preview</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
   .pv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-24); align-items: start; }
@@ -67,17 +69,17 @@
 </div>
 <div class="pv-pad"></div>
 <script>
-(function () {
-  var out = function (id, t) { document.getElementById(id).textContent = t; };
-  var mail = document.getElementById("ti-mail").closest(".ui-tag-input");
-  mail.addEventListener("ui-tag-input:change", function (e) {
-    out("out-mail", "저장될 주소 " + e.detail.values.length + "개" + (e.detail.invalid.length ? " · 형식 오류 " + e.detail.invalid.length + "개" : ""));
+(() => {
+  const out = (id, t) => { document.getElementById(id).textContent = t; };
+  const mail = document.getElementById("ti-mail").closest(".ui-tag-input");
+  mail.addEventListener("ui-tag-input:change", e => {
+    out("out-mail", `저장될 주소 ${e.detail.values.length}개${e.detail.invalid.length ? ` · 형식 오류 ${e.detail.invalid.length}개` : ""}`);
   });
-  document.getElementById("ti-kw-root").addEventListener("ui-tag-input:change", function (e) {
-    out("out-kw", e.detail.values.length ? "키워드 " + e.detail.values.length + "개: " + e.detail.values.join(", ") : "");
+  document.getElementById("ti-kw-root").addEventListener("ui-tag-input:change", e => {
+    out("out-kw", e.detail.values.length ? `키워드 ${e.detail.values.length}개: ${e.detail.values.join(", ")}` : "");
   });
-  document.getElementById("ti-paste").addEventListener("click", function () {
-    var input = document.getElementById("ti-mail");
+  document.getElementById("ti-paste").addEventListener("click", () => {
+    const input = document.getElementById("ti-mail");
     input.focus();
     Armatura.tagInput.add(mail, "choi@example.com, jung@example.com, han@example.com".split(","));
   });

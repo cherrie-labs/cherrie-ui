@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko" data-ui-now="2026-12-04T14:00:00+09:00">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>설정 — 소담 공방 주문 관리</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../tokens.css">
+<link rel="stylesheet" href="../../../components/bundle.css">
+<link rel="stylesheet" href="../shared/tab-bar.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body class="ui-root">
+<div class="ui-app-shell ui-app-shell--rail" data-ui="app-shell" data-page="settings" data-title="설정">
+  <a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
+  <div class="ui-app-shell__grid">
+    <div class="ui-app-shell__side" data-shell="side"></div>
+    <header class="ui-app-shell__top" data-shell="top"></header>
+    <main class="ui-app-shell__main" id="main" tabindex="-1">
+      <div class="ui-container ui-container--prose">
+      <div class="ui-stack ui-stack--32">
+        <div id="banner"></div>
+
+        <form class="ui-form-layout" id="store-form" data-ui="field-validate" novalidate>
+          <fieldset class="ui-form-layout__group">
+            <legend class="ui-form-layout__legend">상점과 출고</legend>
+            <p class="ui-form-layout__desc">주문 메일과 송장에 이 정보가 들어갑니다.</p>
+            <div class="ui-field">
+              <label class="ui-field__label" for="f-name">상점 이름</label>
+              <input class="ui-input" id="f-name" name="name" value="소담 공방" required maxlength="30" data-error-missing="상점 이름을 입력해 주세요. 주문 메일 제목에 들어갑니다.">
+            </div>
+            <div class="ui-field">
+              <label class="ui-field__label" for="f-mail">고객 문의 받을 메일</label>
+              <input class="ui-input" id="f-mail" name="mail" type="email" value="hello@example.com" required inputmode="email" aria-describedby="f-mail-help" data-error-missing="문의 받을 메일을 입력해 주세요." data-error-invalid="메일 주소 꼴이 아닙니다. 예: hello@example.com">
+              <div class="ui-field__help" id="f-mail-help">주문 확인 메일의 답장이 이 주소로 갑니다.</div>
+            </div>
+            <div class="ui-form-layout__row">
+              <div class="ui-field">
+                <label class="ui-field__label" for="f-carrier">기본 택배사</label>
+                <div class="ui-select-wrap"><select class="ui-select" id="f-carrier"><option selected>CJ대한통운</option><option>우체국택배</option><option>한진택배</option></select><i class="ui-icon" data-icon="caret-down"></i></div>
+              </div>
+              <div class="ui-field">
+                <label class="ui-field__label" for="f-cutoff">하루 출고 마감</label>
+                <div class="ui-select-wrap"><select class="ui-select" id="f-cutoff" aria-describedby="f-cutoff-help"><option>14:00</option><option selected>16:00</option><option>18:00</option></select><i class="ui-icon" data-icon="caret-down"></i></div>
+                <div class="ui-field__help" id="f-cutoff-help">이 시각 뒤에 결제된 주문은 다음 출고일에 보냅니다.</div>
+              </div>
+            </div>
+            <div class="ui-field">
+              <label class="ui-field__label" for="f-free">무료 배송 기준 금액</label>
+              <div class="ui-input-wrap"><input class="ui-input" id="f-free" type="number" inputmode="numeric" min="0" step="1000" value="50000" required aria-describedby="f-free-help" data-error-missing="금액을 입력해 주세요. 무료 배송을 하지 않으려면 0을 넣습니다." data-error-invalid="0원 이상, 1,000원 단위로 입력해 주세요."></div>
+              <div class="ui-field__help" id="f-free-help">이 금액 이상이면 기본 배송비 3,000원을 받지 않습니다. 제주·도서산간 추가 배송비는 따로 받습니다.</div>
+            </div>
+          </fieldset>
+          <div class="ui-form-layout__actions">
+            <button type="reset" class="ui-btn ui-btn--ghost">되돌리기</button>
+            <button type="submit" class="ui-btn ui-btn--primary" id="save">저장</button>
+          </div>
+        </form>
+
+        <section class="ui-section" aria-labelledby="t-notify">
+          <div class="ui-section__header"><div class="ui-section__heading">
+            <div class="ui-section__titleline"><h2 class="ui-section__title" id="t-notify">알림</h2></div>
+            <p class="ui-section__desc">켜고 끄면 바로 적용됩니다.</p>
+          </div></div>
+          <ul class="ui-list ui-list--divided ui-list--card">
+            <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title" id="n1">새 주문</span><span class="ui-list__description">결제가 끝난 주문이 들어오면 알립니다.</span></span><label class="ui-switch"><input type="checkbox" role="switch" aria-labelledby="n1" checked data-label="새 주문 알림"><span class="ui-switch__track"></span></label></div></li>
+            <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title" id="n2">출고 마감 1시간 전</span><span class="ui-list__description">출고 준비 주문이 남아 있을 때만 알립니다.</span></span><label class="ui-switch"><input type="checkbox" role="switch" aria-labelledby="n2" checked data-label="출고 마감 알림"><span class="ui-switch__track"></span></label></div></li>
+            <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title" id="n3">취소·반품 요청</span><span class="ui-list__description">고객이 취소나 반품을 요청하면 바로 알립니다. 24시간 안에 답해야 합니다.</span></span><label class="ui-switch"><input type="checkbox" role="switch" aria-labelledby="n3" checked data-label="취소·반품 알림"><span class="ui-switch__track"></span></label></div></li>
+            <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title" id="n4">주간 매출 메일</span><span class="ui-list__description">매주 월요일 오전 9시에 지난주 합계를 보냅니다.</span></span><label class="ui-switch"><input type="checkbox" role="switch" aria-labelledby="n4" data-label="주간 매출 메일"><span class="ui-switch__track"></span></label></div></li>
+          </ul>
+        </section>
+
+        <section class="ui-section" aria-labelledby="t-store">
+          <div class="ui-section__header"><div class="ui-section__heading">
+            <div class="ui-section__titleline"><h2 class="ui-section__title" id="t-store">상점 열고 닫기</h2></div>
+            <p class="ui-section__desc">닫는 동안 새 주문을 받지 않습니다. 들어온 주문은 그대로 출고합니다.</p>
+          </div></div>
+          <div class="app-danger" id="store-state"></div>
+        </section>
+
+      </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<dialog class="ui-overlay ui-overlay--sheet" id="close-dlg" data-ui="dialog" aria-labelledby="close-t" aria-describedby="close-d">
+  <div class="ui-dialog">
+    <div class="ui-dialog__head">
+      <h2 class="ui-dialog__title" id="close-t">상점을 닫을까요?</h2>
+      <button type="button" class="ui-dialog__close" aria-label="닫기" data-ui-close><i class="ui-icon" data-icon="x"></i></button>
+    </div>
+    <div class="ui-dialog__body">
+      <p class="ui-text" id="close-d"></p>
+    </div>
+    <div class="ui-dialog__foot">
+      <button type="button" class="ui-btn ui-btn--secondary" data-ui-close>취소</button>
+      <button type="button" class="ui-btn ui-btn--danger" id="close-store">상점 닫기</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="../shared/sample-link.js"></script>
+<script src="../shared/tab-bar.js"></script>
+<script src="assets/shell.js"></script>
+<script src="../../../components/bundle.js"></script>
+<script src="../shared/lib/faker-ko-10.6.0.min.js"></script>
+<script src="../shared/images.js"></script>
+<script src="assets/data/catalog.js"></script>
+<script src="assets/data/generate.js"></script>
+<script src="assets/app.js"></script>
+<script>
+/* 설정 폼은 데이터 없이도 그려진다. 데이터는 상점 열림 상태와 남은 주문 수에만 쓴다. */
+App.boot(data => {
+  let closed = data.store.closed;
+  const pending = data.orders.filter(o => o.group !== "done").length;
+  function paint() {
+    const box = document.getElementById("store-state");
+    box.innerHTML = closed
+      ? '<p class="ui-text">지금 닫혀 있습니다. 열면 바로 주문을 받습니다.</p><button type="button" class="ui-btn ui-btn--primary" id="open-store">상점 열기</button>'
+      : '<p class="ui-text">휴가나 재고 정리 때 씁니다. 언제든 다시 열 수 있습니다.</p><button type="button" class="ui-btn ui-btn--danger" data-ui-open="close-dlg" aria-haspopup="dialog">상점 닫기</button>';
+    const b = document.getElementById("open-store");
+    if (b) b.addEventListener("click", () => {
+      closed = false; paint(); document.getElementById("banner").innerHTML = "";
+      Armatura.toast.show({ tone: "success", title: "상점을 열었습니다", text: "예시 화면이라 실제로 바뀐 것은 없습니다." });
+    });
+  }
+  paint();
+  document.getElementById("close-d").textContent = `닫으면 상점 페이지에 「잠시 쉬어 갑니다」가 보이고 새 주문을 받지 않습니다. 끝나지 않은 주문 ${pending}건은 그대로 처리합니다.`;
+  document.getElementById("close-store").addEventListener("click", () => {
+    Armatura.dialog.close("close-dlg");
+    closed = true; paint();
+    Armatura.toast.show({ tone: "success", title: "상점을 닫았습니다", text: "예시 화면이라 실제로 바뀐 것은 없습니다." });
+  });
+
+  const form = document.getElementById("store-form"), save = document.getElementById("save");
+  form.addEventListener("submit", e => {
+    if (e.defaultPrevented) return;
+    e.preventDefault();
+    save.setAttribute("aria-busy", "true");
+    save.innerHTML = '<span class="ui-spinner" aria-hidden="true"></span><span class="ui-btn__label">저장 중</span>';
+    setTimeout(() => { save.removeAttribute("aria-busy"); save.textContent = "저장"; Armatura.toast.show({ tone: "success", title: "저장했습니다" }); }, 600);
+  });
+  document.querySelectorAll(".ui-switch input").forEach(sw => {
+    sw.addEventListener("change", () => { Armatura.toast.show({ tone: "success", title: sw.dataset.label + (sw.checked ? "을 켰습니다" : "을 껐습니다") }); });
+  });
+
+  if (App.params.get("invalid")) {
+    document.getElementById("f-name").value = "";
+    document.getElementById("f-mail").value = "hello@";
+    document.getElementById("f-free").value = "-500";
+    form.requestSubmit();
+  }
+  if (App.params.get("act") === "close" && !closed) Armatura.dialog.open("close-dlg");
+}, { errorTitle: "상점 상태를 불러오지 못했습니다" });
+</script>
+</body>
+</html>

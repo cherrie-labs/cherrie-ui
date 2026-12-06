@@ -2,13 +2,20 @@
 .ui-accordion { border-top: 1px solid var(--border); }
 .ui-accordion__item { border-bottom: 1px solid var(--border); }
 .ui-accordion__trigger {
-  display: flex; align-items: center; gap: var(--space-12); width: 100%; min-height: var(--control-lg); padding: var(--space-8) var(--space-4);
+  /* 글자는 절 제목과 같은 왼쪽 선에서 시작한다. 누름 면만 4px 바깥으로 나온다 */
+  display: flex; align-items: center; gap: var(--space-12); width: calc(100% + var(--space-8)); min-height: var(--control-lg); margin-inline: calc(var(--space-4) * -1); padding: var(--space-8) var(--space-4);
   border: 0; border-radius: var(--radius-md); background: transparent; color: var(--text);
   font: 500 var(--type-title-size)/var(--type-title-line) var(--font-sans); text-align: left; cursor: pointer; list-style: none;
 }
 .ui-accordion__trigger::-webkit-details-marker { display: none; }
-.ui-accordion__trigger:hover { background: var(--surface-hover); }
-.ui-accordion__trigger:active { background: var(--surface-pressed); }
+/* 구분선 사이에 둥근 면이 뜨면 어색하다. 면을 칠하지 않고 제목 밑줄과 아이콘 색으로 누를 수 있음을 보인다 */
+@media (hover: hover) {
+@media (hover: hover) { .ui-accordion__trigger:hover .ui-accordion__title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; } }
+@media (hover: hover) { .ui-accordion__trigger:hover .ui-accordion__icon { color: var(--text); } }
+}
+/* 누름: 손가락 화면에도 보이게 hover 와 같은 밑줄·아이콘 색을 :active 에 준다. 면은 칠하지 않는다(위 주석) */
+.ui-accordion__trigger:active .ui-accordion__title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.ui-accordion__trigger:active .ui-accordion__icon { color: var(--text); }
 .ui-accordion__trigger:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .ui-accordion__title { flex: 1; min-width: 0; }
 .ui-accordion__icon {
@@ -24,4 +31,5 @@
 .ui-accordion__item[open]::details-content { grid-template-rows: 1fr; }
 .ui-accordion__inner { min-height: 0; overflow: hidden; opacity: 0; transition: opacity var(--duration-fast) var(--ease-smooth-out); }
 .ui-accordion__item[open] > .ui-accordion__inner { opacity: 1; }
-.ui-accordion__content { padding: var(--space-4) var(--space-4) var(--space-16); font: 400 var(--type-title-size)/var(--type-title-line) var(--font-sans); color: var(--text-2); }
+/* 내용 글자는 제목 글자와 같은 왼쪽 선에서 시작한다 */
+.ui-accordion__content { padding: var(--space-4) 0 var(--space-16); font: 400 var(--type-title-size)/var(--type-title-line) var(--font-sans); color: var(--text-2); }

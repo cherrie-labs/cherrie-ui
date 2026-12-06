@@ -32,7 +32,23 @@
 - 카드에서 이동하는 길은 하나다. 카드 전체가 눌리거나(`ui-card--interactive`), 눌리지 않는 카드의 머리 오른쪽 끝에 더 보기 링크(`ui-link--more`)를 둔다. 둘을 함께 두지 않는다.
 - `ui-card--compact`: 대시보드처럼 작은 카드가 여럿 놓이는 자리. 여백 위아래 16·좌우 20, 제목 15px, 본문 13px/20px. 기본 카드는 문서처럼 넉넉한 자리에 쓴다.
 - 선택된 눌리는 카드는 `aria-current="true"`(또는 `aria-selected="true"`)로 건다.
-- 평소 면은 그림자 없이 `border`로 가른다. 눌리는 카드만 hover에서 테두리가 `border-strong`으로 바뀌고 `shadow-sm`이 붙는다.
+- 평소 면은 그림자 없이 `border`로 가른다. 눌리는 카드만 hover에서 테두리가 `border-strong`으로 바뀌고 `shadow-sm`이 붙는다. hover는 마우스가 있는 기기에서만 걸린다(`(hover: hover)`). 누르는 순간에는 99%로 살짝 줄고 그림자가 빠진다.
+
+### 상품 카드
+
+```html
+<a class="ui-card ui-card--product ui-card--interactive" href="/goods/12">
+  <div class="ui-aspect ui-aspect--1-1"><img src="/goods/12.jpg" alt="린넨 셔츠 아이보리"></div>
+  <h3 class="ui-card__title">린넨 셔츠</h3>
+  <p class="ui-card__body">통기성 좋은 여름 린넨, 아이보리</p>
+  <span class="ui-card__price">39,000원</span>
+</a>
+```
+
+- `ui-card--product`는 테두리·여백·바탕이 없다. 사진은 폭 전체의 1:1 정사각이고 모서리는 `radius-lg`다. `img`를 바로 두거나 `AspectRatio`로 감싼다.
+- 이름은 `title` 한 줄, 설명은 `body-sm` 한 줄이며 넘치면 말줄임표다. 가격(`ui-card__price`)은 `title`에 `tabular-nums`다.
+- 눌리는 상품 카드는 hover에서 사진만 살짝 어두워진다.
+- 열 수는 카드가 아니라 감싸는 격자가 정한다. 권하는 열 수는 1200px 이상 4열, 768px 이상 3열, 그 아래 2열이다. 390px 2열(간격 16px, 화면 여백 16px)에서 사진은 약 170px 정사각이다.
 
 ## 소비자가 주는 것
 

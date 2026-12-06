@@ -3,7 +3,12 @@
 .ui-stepper__step {
   --_line: var(--border-strong);
   flex: 1 1 0; min-width: 0; display: grid; grid-template-columns: auto 1fr; grid-template-areas: "marker line" "body body"; align-items: center; row-gap: var(--space-8);
+  /* 이웃 단계의 설명이 길어 줄이 늘어도 원·연결선 줄은 위에 붙어 있다 */
+  align-content: start;
 }
+/* 마지막 단계는 연결선이 없으니 내용 폭만 쓴다. 앞 단계들이 남은 폭을 나눠 가져 단계 막대가 오른쪽 끝까지 찬다 */
+.ui-stepper:not(.ui-stepper--vertical) > .ui-stepper__step:last-child { flex: 0 1 auto; }
+.ui-stepper:not(.ui-stepper--vertical) > .ui-stepper__step:last-child .ui-stepper__body { padding-right: 0; }
 .ui-stepper__marker {
   grid-area: marker; position: relative; display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--radius-full);
   background: var(--surface); border: 1.5px solid var(--border-strong); color: var(--text-3); font: 600 var(--type-body-sm-size)/var(--type-body-sm-line) var(--font-sans); font-variant-numeric: tabular-nums;

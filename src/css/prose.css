@@ -21,13 +21,14 @@
   margin-left: var(--space-8); border-radius: var(--radius-xs); color: var(--text-3); font-weight: 400; text-decoration: none;
   opacity: 0; transition: opacity var(--duration-quick) var(--ease-smooth-out), color var(--duration-quick) var(--ease-smooth-out);
 }
-.ui-prose :is(h1, h2, h3, h4):hover > .ui-prose__anchor, .ui-prose__anchor:focus-visible { opacity: 1; }
-.ui-prose__anchor:hover { color: var(--accent-text); }
+@media (hover: hover) { .ui-prose :is(h1, h2, h3, h4):hover > .ui-prose__anchor { opacity: 1; } }
+.ui-prose__anchor:focus-visible { opacity: 1; }
+@media (hover: hover) { .ui-prose__anchor:hover { color: var(--accent-text); } }
 .ui-prose__anchor:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 @media (hover: none) { .ui-prose__anchor { opacity: 0.6; } }
 
 .ui-prose a:not(.ui-prose__anchor) { color: var(--accent-text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; border-radius: var(--radius-xs); }
-.ui-prose a:not(.ui-prose__anchor):hover { text-decoration-thickness: 2px; }
+@media (hover: hover) { .ui-prose a:not(.ui-prose__anchor):hover { text-decoration-thickness: 2px; } }
 .ui-prose a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
 /* 목록 */
@@ -50,12 +51,20 @@
   border: solid var(--text-on-accent); border-width: 0 2px 2px 0; rotate: 45deg;
 }
 
-.ui-prose blockquote { margin-left: 0; margin-right: 0; padding: var(--space-12) var(--space-16); border-radius: var(--radius-lg); background: var(--surface-sunken); color: var(--text-2); }
-.ui-prose blockquote > * + * { margin-top: var(--space-8); }
+/* 마크다운 인용은 Blockquote 부품과 한 모양이다: 배경 없이 본문 글자(--text), 왼쪽에 따옴표 기호(quotes fill, text-3), 본문은 기호 폭 + 12px 들여 쓴다.
+   Blockquote 부품(.ui-blockquote) 안의 blockquote 에는 걸지 않는다 — 부품이 제 모양을 가진다 */
+:where(.ui-prose) blockquote:not(.ui-blockquote *) {
+  position: relative; margin-inline: 0; padding: 0 0 0 calc(var(--icon-lg) + var(--space-12)); color: var(--text);
+}
+:where(.ui-prose) blockquote:not(.ui-blockquote *)::before {
+  content: ""; position: absolute; left: 0; top: 0; width: var(--icon-lg); height: var(--icon-lg); background: var(--text-3);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M116,72v88a48.05,48.05,0,0,1-48,48,8,8,0,0,1,0-16,32,32,0,0,0,32-32v-8H40a16,16,0,0,1-16-16V72A16,16,0,0,1,40,56h60A16,16,0,0,1,116,72ZM216,56H156a16,16,0,0,0-16,16v64a16,16,0,0,0,16,16h60v8a32,32,0,0,1-32,32,8,8,0,0,0,0,16,48.05,48.05,0,0,0,48-48V72A16,16,0,0,0,216,56Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M116,72v88a48.05,48.05,0,0,1-48,48,8,8,0,0,1,0-16,32,32,0,0,0,32-32v-8H40a16,16,0,0,1-16-16V72A16,16,0,0,1,40,56h60A16,16,0,0,1,116,72ZM216,56H156a16,16,0,0,0-16,16v64a16,16,0,0,0,16,16h60v8a32,32,0,0,1-32,32,8,8,0,0,0,0,16,48.05,48.05,0,0,0,48-48V72A16,16,0,0,0,216,56Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+:where(.ui-prose) blockquote:not(.ui-blockquote *) > * + * { margin-top: var(--space-8); }
 .ui-prose hr { height: 0; border: 0; border-top: 1px solid var(--border); margin-block: var(--space-24); }
 
 /* 코드 — 인라인은 ui-code 모양, 블록은 CodeBlock 모양(감싸지 않은 pre 도 같은 얼굴) */
-.ui-prose :not(pre) > code { padding: 1px var(--space-4); border-radius: var(--radius-xs); background: var(--code-bg); color: var(--code-text); font: var(--type-code); word-break: break-all; }
+.ui-prose :not(pre) > code { padding: 1px var(--space-4); border-radius: var(--radius-xs); background: var(--code-bg); color: var(--code-text); font: var(--type-code); overflow-wrap: break-word; }
 .ui-prose pre:not(.ui-code-block *, .ui-mermaid *) {
   margin-block: 0; padding: var(--space-12) var(--space-16); overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-lg);
   background: var(--code-bg); color: var(--code-text); font: var(--type-code); tab-size: 2;
@@ -80,8 +89,8 @@
 
 /* 그림 */
 .ui-prose img { display: block; max-width: 100%; height: auto; border-radius: var(--radius-lg); }
-.ui-prose figure:not(.ui-code-block, .ui-mermaid) { margin: 0; }
-.ui-prose figure:not(.ui-code-block, .ui-mermaid) > figcaption { margin-top: var(--space-8); font: var(--type-caption); color: var(--text-3); }
+/* 간격은 위의 흐름 규칙(> * + *)이 준다. 여기서 margin 을 0 으로 두면 그 간격이 지워진다 */
+.ui-prose figure:not(.ui-code-block, .ui-mermaid, .ui-blockquote) > figcaption { margin-top: var(--space-8); font: var(--type-caption); color: var(--text-3); }
 
 /* 접는 상자 */
 .ui-prose details { border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
@@ -101,3 +110,13 @@
 
 /* 정화 거부 — 원문을 글자로 보인다 */
 .ui-prose--raw { white-space: pre-wrap; font: var(--type-code); color: var(--text-2); }
+
+/* 작은 크기 — 서랍·패널·카드 안의 글. 제목이 그 서랍·절의 제목(16px 이하)보다 커지지 않는다 */
+.ui-prose--sm { font: var(--type-body); }
+.ui-prose--sm > * + * { margin-top: var(--space-12); }
+.ui-prose--sm > :is(h1, h2, h3, h4) { margin-top: var(--space-24); }
+.ui-prose--sm > :is(h1, h2, h3, h4) + * { margin-top: var(--space-8); }
+.ui-prose--sm :is(h1, h2) { font: 600 var(--type-title-size)/var(--type-title-line) var(--font-display); letter-spacing: -0.01em; }
+.ui-prose--sm :is(h3, h4) { font: 600 var(--type-label-size)/var(--type-label-line) var(--font-sans); letter-spacing: 0; }
+.ui-prose--sm :not(pre) > code, .ui-prose--sm pre:not(.ui-code-block *, .ui-mermaid *) { font-size: var(--type-caption-size); }
+.ui-prose--sm table { font-size: var(--type-caption-size); }

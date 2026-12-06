@@ -2,10 +2,12 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script src="../standalone.js"></script>
 <meta charset="utf-8">
 <title>Calendar — preview</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
   .pv-stack { display: grid; gap: var(--space-32); }
@@ -56,17 +58,17 @@
 
 </div>
 <script>
-  window.addEventListener("load", function () {
-    var iso = Armatura.dateUtil.toISO;
-    var book = Armatura.calendar.get("cal-book");
+  window.addEventListener("load", () => {
+    const iso = Armatura.dateUtil.toISO;
+    const book = Armatura.calendar.get("cal-book");
     book.setOptions({ min: iso(Armatura.dateUtil.today()) });
-    document.getElementById("cal-book").addEventListener("calendar:change", function (e) {
-      var d = Armatura.dateUtil.parseISO(e.detail.value);
+    document.getElementById("cal-book").addEventListener("ui-calendar:change", e => {
+      const d = Armatura.dateUtil.parseISO(e.detail.value);
       document.querySelector("#out-book strong").textContent = Armatura.dateUtil.fullName(d);
     });
-    document.getElementById("cal-range").addEventListener("calendar:change", function (e) {
-      var s = e.detail;
-      document.querySelector("#out-range strong").textContent = s.complete ? s.start + " ~ " + s.end : s.start + " ~ 종료일을 고르세요";
+    document.getElementById("cal-range").addEventListener("ui-calendar:change", e => {
+      const s = e.detail;
+      document.querySelector("#out-range strong").textContent = s.complete ? `${s.start} ~ ${s.end}` : `${s.start} ~ 종료일을 고르세요`;
     });
   });
 </script>

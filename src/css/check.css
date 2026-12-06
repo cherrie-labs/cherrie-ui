@@ -4,7 +4,7 @@
 .ui-check__box, .ui-radio__dot {
   flex: none; width: 18px; height: 18px; margin-top: 3px;
   display: grid; place-items: center;
-  background: var(--surface); border: 1.5px solid var(--border-hover);
+  background: transparent; border: 1.5px solid var(--control-border);
   transition: background-color var(--duration-quick) var(--ease-smooth-out), border-color var(--duration-quick) var(--ease-smooth-out);
 }
 .ui-check__box { border-radius: var(--radius-xs); color: var(--text-on-accent); }
@@ -21,13 +21,21 @@
 .ui-radio__dot::after { content: ""; width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--text-on-accent); scale: 0; transition: scale var(--duration-quick) var(--ease-smooth-out); }
 .ui-radio input:checked + .ui-radio__dot { background: var(--accent); border-color: var(--accent); }
 .ui-radio input:checked + .ui-radio__dot::after { scale: 1; }
-.ui-check:hover .ui-check__box, .ui-radio:hover .ui-radio__dot { border-color: var(--border-hover); }
-.ui-check input:checked:hover + .ui-check__box, .ui-radio input:checked:hover + .ui-radio__dot { background: var(--accent-hover); border-color: var(--accent-hover); }
+@media (hover: hover) {
+  .ui-check:hover .ui-check__box, .ui-radio:hover .ui-radio__dot { border-color: var(--text-3); }
+  .ui-check input:checked:hover + .ui-check__box, .ui-radio input:checked:hover + .ui-radio__dot { background: var(--accent-hover); border-color: var(--accent-hover); }
+}
 .ui-check input[aria-invalid="true"] + .ui-check__box { border-color: var(--danger); }
 .ui-check:has(input:disabled), .ui-radio:has(input:disabled) { color: var(--text-disabled); cursor: not-allowed; }
 .ui-check input:disabled + .ui-check__box, .ui-radio input:disabled + .ui-radio__dot { background: var(--surface-sunken); border-color: var(--border); }
 .ui-check input:disabled:checked + .ui-check__box, .ui-radio input:disabled:checked + .ui-radio__dot { background: var(--border-strong); border-color: var(--border-strong); }
 .ui-check__text { display: grid; }
+/* 체크박스 한 개 바로 뒤의 오류: 묶음 간격(form-layout 24·group 16)을 되돌려 상자 바로 아래(space-4)에 붙이고,
+   글 시작선(상자 18px + gap)에 맞춘다 */
+.ui-check + .ui-field__error { --_gap: 0px; margin-top: calc(var(--space-4) - var(--_gap)); padding-inline-start: calc(18px + var(--space-8)); }
+.ui-form-layout > .ui-check + .ui-field__error { --_gap: var(--space-24); }
+:is(.ui-form-layout__group, .ui-stack--16) > .ui-check + .ui-field__error { --_gap: var(--space-16); }
+.ui-choice-group > .ui-check + .ui-field__error { --_gap: var(--space-8); }
 .ui-check__desc { font: var(--type-body-sm); color: var(--text-3); }
 .ui-choice-group { border: 0; margin: 0; padding: 0; display: grid; gap: var(--space-8); min-width: 0; }
 .ui-choice-group > legend { padding: 0; margin-bottom: var(--space-8); font: var(--type-label); color: var(--text); }

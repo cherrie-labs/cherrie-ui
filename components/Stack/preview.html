@@ -1,7 +1,9 @@
 <!-- @dsCard group="Layout" height=520 -->
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><title>Stack — preview</title><meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<html lang="ko"><head>
+<script src="../standalone.js"></script><meta charset="utf-8"><title>Stack — preview</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
   .pv-page { display: grid; gap: var(--space-24); max-width: var(--bp-md); }
@@ -51,11 +53,11 @@
   </section>
 </div>
 <script>
-  (function () {
-    var demo = document.getElementById("stk-demo"), gap = document.getElementById("stk-gap"), al = document.getElementById("stk-align"), code = document.getElementById("stk-code");
+  (() => {
+    const demo = document.getElementById("stk-demo"), gap = document.getElementById("stk-gap"), al = document.getElementById("stk-align"), code = document.getElementById("stk-code");
     function apply() {
-      demo.className = "ui-stack ui-stack--" + gap.value + (al.value ? " ui-stack--" + al.value : "");
-      code.textContent = 'class="' + demo.className + '"';
+      demo.className = `ui-stack ui-stack--${gap.value}${al.value ? ` ui-stack--${al.value}` : ""}`;
+      code.textContent = `class="${demo.className}"`;
     }
     gap.addEventListener("change", apply); al.addEventListener("change", apply);
   })();

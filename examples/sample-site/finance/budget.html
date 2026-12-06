@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko" data-ui-now="2026-12-04T14:00:00+09:00">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>예산 — 살림 가계부</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../tokens.css">
+<link rel="stylesheet" href="../../../components/bundle.css">
+<link rel="stylesheet" href="../shared/tab-bar.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body class="ui-root">
+<div class="ui-app-shell ui-app-shell--rail" data-ui="app-shell" data-page="budget" data-title="예산">
+  <a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
+  <div class="ui-app-shell__grid">
+    <div class="ui-app-shell__side" data-shell="side"></div>
+    <header class="ui-app-shell__top" data-shell="top"></header>
+    <main class="ui-app-shell__main" id="main" tabindex="-1">
+      <div id="view">
+        <div class="ui-stack ui-stack--24" aria-hidden="true">
+          <span class="ui-skeleton ui-skeleton--title"></span>
+          <div class="ui-grid ui-grid--3"><span class="ui-skeleton ui-skeleton--block"></span><span class="ui-skeleton ui-skeleton--block"></span><span class="ui-skeleton ui-skeleton--block"></span></div>
+          <span class="ui-skeleton ui-skeleton--block"></span>
+          <span class="ui-skeleton ui-skeleton--block"></span>
+        </div>
+        <span class="ui-sr-only">불러오는 중</span>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="../shared/sample-link.js"></script>
+<script src="../shared/tab-bar.js"></script>
+<script src="assets/shell.js"></script>
+<script src="../../../components/bundle.js"></script>
+<script src="../shared/lib/faker-ko-10.6.0.min.js"></script>
+<script src="../shared/images.js"></script>
+<script src="assets/data/catalog.js"></script>
+<script src="assets/data/generate.js"></script>
+<script src="assets/app.js"></script>
+<script>
+App.boot((data, view, m) => {
+  const F = Armatura.format, H = FinanceData.helpers, esc = App.esc;
+  const cats = Object.keys(data.budgets);
+  let saved = Object.assign({}, data.budgets);           // 저장된 값
+  let draft = Object.assign({}, data.budgets);           // 칸에 들어 있는 값
+  const spent = m.totals.byCat;
+
+  /* 지난 3달 평균(9~11월) */
+  const avg = {};
+  const from = H.at(m.m <= 3 ? m.y - 1 : m.y, ((m.m + 8) % 12) + 1, 1);
+  const past = H.totals(H.between(data.transactions, from, m.start)).byCat;
+  cats.forEach(c => { avg[c] = Math.round((past[c] || 0) / 3 / 100) * 100; });
+
+  function usage(c) {
+    const b = draft[c], s = spent[c] || 0;
+    if (b == null) return { pct: null, tone: "", label: s ? `${App.won(s)} 씀` : "예산 없음", value: "예산을 정하지 않음" };
+    if (b === 0) return { pct: s ? 1 : 0, tone: s ? "danger" : "", label: s ? `예산 0원에 ${App.won(s)} 씀` : "0원 예산", value: s ? `${App.won(s)} 넘음` : "쓴 돈 없음" };
+    const p = s / b;
+    return { pct: p, tone: p > 1 ? "danger" : p >= 0.8 ? "warning" : "", label: `${F.percent(p)} 씀`, value: s > b ? `${App.won(s - b)} 넘음` : `${App.won(b - s)} 남음` };
+  }
+  function bar(c) {
+    const u = usage(c), id = `u-${cats.indexOf(c)}`;
+    const v = u.pct == null ? 0 : Math.min(1, u.pct);
+    return `<div class="ui-progress-field"><div class="ui-progress-field__head"><span class="ui-progress-field__label" id="${id}">${esc(u.label)}</span><span class="ui-progress-field__value">${esc(u.value)}</span></div><div class="ui-progress ui-progress--sm${u.tone ? ` ui-progress--${u.tone}` : ""}" role="progressbar" aria-label="${esc(c)} 예산 사용률: ${esc(u.label)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(v * 100)}" style="--_v:${v.toFixed(3)}"><div class="ui-progress__bar"></div></div></div>`;
+  }
+  function changed() { return cats.filter(c => draft[c] !== saved[c]); }
+
+  let fresh = !m.budgetSet;
+  view.innerHTML =
+    `<form class="ui-stack ui-stack--32" id="budget-form" novalidate><div class="ui-heading-group"><h2 class="ui-heading ui-heading--1">${m.m}월 예산</h2><p class="ui-heading__desc">분류마다 한 달에 쓸 돈을 정합니다. 바꾼 칸에는 「바뀜」이 붙고, 저장하기 전에는 다른 화면에 반영하지 않습니다.</p></div><div class="ui-stat-group" id="stats"></div><div id="alerts-box" hidden><div class="ui-stack ui-stack--12" id="alerts"></div></div><section class="ui-section" aria-labelledby="t-cats"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h3 class="ui-section__title" id="t-cats">분류별 예산</h3><span class="ui-section__count">${cats.length}</span></div><p class="ui-section__desc">사용률은 ${m.m}월 1일부터 오늘까지 쓴 돈입니다. 80%를 넘으면 노란 막대, 예산을 넘으면 빨간 막대가 됩니다.</p></div></div><div class="ui-table-wrap"><table class="ui-table app-budget"><caption class="ui-sr-only">분류별 예산과 사용률</caption><thead><tr><th scope="col">분류</th><th scope="col" class="ui-table__num">이번 달 쓴 돈</th><th scope="col">예산</th><th scope="col">사용률</th></tr></thead><tbody>${cats.map((c, i) => `<tr data-cat="${esc(c)}"><th scope="row"><span class="ui-table__primary">${esc(c)}</span><span class="ui-table__sub" data-mark></span></th><td class="ui-table__num"><span class="ui-table__nowrap">${App.won(spent[c] || 0)}</span><span class="ui-table__sub">3달 평균 ${App.won(avg[c])}</span></td><td><div class="ui-field"><label class="ui-sr-only" for="b-${i}">${esc(c)} 예산</label><div class="ui-number-input ui-number-input--sm" data-ui="number-input" data-min="0" data-max="100000000" data-step="10000" data-unit="원" data-cat="${esc(c)}" data-range-error="0원 이상 1억 원 이하로 입력해 주세요."><input class="ui-number-input__input" id="b-${i}" type="text" value="${draft[c] == null ? "" : draft[c]}" placeholder="정하지 않음"></div></div></td><td><div class="app-usage" data-usage>${bar(c)}</div></td></tr>`).join("")}</tbody></table></div></section><div class="ui-form-layout__actions"><span class="ui-text ui-text--sm app-dirty" id="dirty" role="status"></span><button type="button" class="ui-btn ui-btn--ghost" id="revert">되돌리기</button><button type="submit" class="ui-btn ui-btn--primary" id="save">저장</button></div></form>`;
+
+  function paint() {
+    const total = cats.reduce((s, c) => s + (draft[c] || 0), 0), used = m.totals.expense, left = total - used;
+    document.getElementById("stats").innerHTML =
+      stat("예산 합계", total, saved && total !== cats.reduce((s, c) => s + (saved[c] || 0), 0) ? "저장 전 값" : `분류 ${cats.filter(c => draft[c] != null).length}개`) +
+      stat("쓴 돈", used, `${m.d}일 동안`) +
+      stat(left >= 0 ? "남은 돈" : "넘은 돈", Math.abs(left), `남은 ${m.left}일`);
+    const over = cats.filter(c => draft[c] != null && (spent[c] || 0) > draft[c]);
+    document.getElementById("alerts").innerHTML =
+      (fresh ? '<div class="ui-alert" role="status"><i class="ui-icon" data-icon="info"></i><div class="ui-alert__body"><div class="ui-alert__title">아직 예산을 정하지 않았습니다</div><div class="ui-alert__text">쓸 만큼만 칸에 넣고 저장합니다. 비워 둔 분류는 사용률을 계산하지 않습니다.</div></div></div>' : "") +
+      (over.length ? `<div class="ui-alert ui-alert--danger" role="status"><i class="ui-icon" data-icon="warning-circle"></i><div class="ui-alert__body"><div class="ui-alert__title">${over.length}개 분류가 예산을 넘었습니다</div><div class="ui-alert__text">${over.map(c => `${esc(c)} ${App.won((spent[c] || 0) - draft[c])} 넘음${draft[c] === 0 ? "(예산 0원)" : ""}`).join(" · ")}. 예산을 올리거나 남은 날 지출을 줄입니다.</div></div></div>` : "");
+    document.getElementById("alerts-box").hidden = !document.getElementById("alerts").innerHTML;
+    const ch = changed();
+    document.getElementById("dirty").textContent = ch.length ? `바뀐 칸 ${ch.length}개: ${ch.join(", ")}` : "바뀐 칸 없음";
+    document.getElementById("save").disabled = !ch.length;
+    document.getElementById("revert").disabled = !ch.length;
+    document.querySelectorAll("tr[data-cat]").forEach(tr => {
+      const c = tr.getAttribute("data-cat");
+      tr.querySelector("[data-usage]").innerHTML = bar(c);
+      const mark = tr.querySelector("[data-mark]");
+      mark.innerHTML = draft[c] !== saved[c] ? `<span class="ui-badge ui-badge--info"><span class="ui-badge__dot"></span>바뀜</span> ${saved[c] == null ? "처음 정함" : `저장된 값 ${App.won(saved[c])}`}` : "";
+    });
+  }
+  function stat(label, n, vs) {
+    return `<div class="ui-stat"><div class="ui-stat__label">${label}</div><div class="ui-stat__value"><span class="ui-stat__number">${F.number(n)}</span><span class="ui-stat__unit">원</span></div><div class="ui-stat__delta"><span class="ui-stat__vs">${vs}</span></div></div>`;
+  }
+  paint();
+
+  const form = document.getElementById("budget-form");
+  form.addEventListener("ui-number-input:change", e => {
+    const c = e.target.closest("[data-cat]").getAttribute("data-cat");
+    draft = Object.assign(
+      {},
+      draft,
+      (() => { const o = {}; o[c] = e.detail.value == null ? (saved[c] == null ? null : 0) : e.detail.value; return o; })()
+    );
+    paint();
+  });
+  document.getElementById("revert").addEventListener("click", () => {
+    draft = Object.assign({}, saved);
+    document.querySelectorAll(".ui-number-input[data-cat]").forEach(el => { Armatura.numberInput.setValue(el, draft[el.getAttribute("data-cat")]); });
+    paint();
+    Armatura.toast.show({ tone: "info", title: "저장된 예산으로 되돌렸습니다" });
+  });
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const bad = Array.prototype.filter.call(document.querySelectorAll(".ui-number-input[data-cat] input.ui-number-input__input"), i => i.getAttribute("aria-invalid") === "true");
+    if (bad.length) {
+      bad[0].focus();
+      Armatura.toast.show({ tone: "danger", title: "저장하지 못했습니다", text: `빨간 칸 ${bad.length}개를 0원 이상 1억 원 이하로 고쳐 주세요.` });
+      return;
+    }
+    const ch = changed();
+    saved = Object.assign({}, draft);
+    fresh = fresh && !cats.some(c => saved[c] != null);
+    paint();
+    Armatura.toast.show({ tone: "success", title: `예산 ${ch.length}개를 저장했습니다`, text: "예시 화면이라 이 창을 닫으면 처음 값으로 돌아갑니다." });
+  });
+
+  /* 주소로 여는 상태: ?changed=1 세 칸을 바꿔 둠, ?invalid=1 틀린 값 */
+  requestAnimationFrame(() => {
+    function set(c, v) {
+      const el = document.querySelector(`.ui-number-input[data-cat="${c}"]`);
+      Armatura.numberInput.setValue(el, v);
+      draft = Object.assign({}, draft, (() => { const o = {}; o[c] = v; return o; })());
+    }
+    if (App.params.get("changed")) { set("식비", 700000); set("의료", 400000); set("경조사", 100000); paint(); }
+    if (App.params.get("invalid")) {
+      const el = document.querySelector('.ui-number-input[data-cat="외식"]');
+      Armatura.numberInput.setValue(el, -50000);
+      paint();
+      form.requestSubmit();
+    }
+  });
+}, { errorTitle: "예산을 불러오지 못했습니다" });
+</script>
+</body>
+</html>

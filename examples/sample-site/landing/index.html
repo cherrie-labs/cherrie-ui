@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="ko" data-ui-now="2026-12-04T14:00:00+09:00">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모아 — 대기·예약 손님에게 차례를 문자로 알립니다</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../tokens.css">
+<link rel="stylesheet" href="../../../components/bundle.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body class="ui-root">
+<a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
+
+<div class="ui-banner" role="status">
+  <i class="ui-icon ui-banner__icon" data-icon="info"></i>
+  <p class="ui-banner__text"><span class="ui-banner__title">예시 화면입니다.</span> 모아는 Armatura 샘플을 위해 지어낸 서비스이고, 가게·손님·요금은 모두 예시 데이터입니다. <a class="ui-banner__link" href="../index.html">샘플 모음</a></p>
+</div>
+
+<header class="ui-top-nav" data-ui="top-nav">
+  <div class="ui-top-nav__inner">
+    <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-top-nav__toggle" data-ui-open="site-menu" aria-label="메뉴 열기" aria-haspopup="dialog" aria-expanded="false"><i class="ui-icon" data-icon="list"></i></button>
+    <a class="ui-top-nav__brand" href="index.html">모아</a>
+    <nav class="ui-top-nav__links" aria-label="주요 메뉴">
+      <a class="ui-top-nav__link" href="#how">쓰는 순서</a>
+      <a class="ui-top-nav__link" href="#features">기능</a>
+      <a class="ui-top-nav__link" href="#pricing">요금</a>
+      <a class="ui-top-nav__link" href="#faq">자주 묻는 질문</a>
+    </nav>
+    <div class="ui-top-nav__actions">
+      <!-- 「샘플 모음」 링크는 모든 샘플이 같은 모양·자리다(../shared/sample-link.js 머리 주석) -->
+      <a class="ui-btn ui-btn--ghost ui-btn--sm" href="../index.html">샘플 모음</a>
+      <a class="ui-btn ui-btn--ghost app-hide-narrow" href="#contact">도입 문의</a>
+      <a class="ui-btn ui-btn--primary" href="signup.html?plan=free">무료로 시작</a>
+    </div>
+  </div>
+</header>
+
+<dialog class="ui-mobile-menu" id="site-menu" data-ui="mobile-menu" aria-label="메뉴">
+  <div class="ui-mobile-menu__panel">
+    <div class="ui-mobile-menu__head"><p class="ui-mobile-menu__title">모아</p><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="메뉴 닫기"><i class="ui-icon" data-icon="x"></i></button></div>
+    <nav class="ui-mobile-menu__body" aria-label="전체 메뉴">
+      <ul class="ui-mobile-menu__list">
+        <li><a class="ui-mobile-menu__link" href="#how">쓰는 순서<i class="ui-icon" data-icon="caret-right"></i></a></li>
+        <li><a class="ui-mobile-menu__link" href="#features">기능<i class="ui-icon" data-icon="caret-right"></i></a></li>
+        <li><a class="ui-mobile-menu__link" href="#pricing">요금<i class="ui-icon" data-icon="caret-right"></i></a></li>
+        <li><a class="ui-mobile-menu__link" href="#faq">자주 묻는 질문<i class="ui-icon" data-icon="caret-right"></i></a></li>
+        <li><a class="ui-mobile-menu__link" href="#contact">도입 문의<i class="ui-icon" data-icon="caret-right"></i></a></li>
+        <li><a class="ui-mobile-menu__link" href="../index.html">샘플 모음<i class="ui-icon" data-icon="caret-right"></i></a></li>
+      </ul>
+    </nav>
+    <div class="ui-mobile-menu__foot"><a class="ui-btn ui-btn--primary ui-btn--lg" href="signup.html?plan=free">무료로 시작</a></div>
+  </div>
+</dialog>
+
+<main id="main" tabindex="-1">
+
+  <!-- 첫 화면 -->
+  <section class="app-band app-hero" aria-labelledby="hero-title">
+    <div class="ui-container">
+      <div class="ui-grid ui-grid--12 ui-grid--gap-32 app-hero__grid">
+        <div class="ui-grid__span-5 ui-stack ui-stack--24 app-hero__copy">
+          <div class="ui-stack ui-stack--16">
+            <h1 class="ui-heading ui-heading--display-lg" id="hero-title">손님 차례가 되면 문자로 부릅니다</h1>
+            <p class="ui-text ui-text--lg ui-text--muted">모아는 대기 손님에게 차례를, 예약 손님에게 방문 시간을 문자로 알립니다. 손님은 가게 앞에 줄 서지 않고, 직원은 이름을 부르러 문밖에 나가지 않습니다.</p>
+          </div>
+          <div class="ui-cluster ui-cluster--8">
+            <a class="ui-btn ui-btn--primary ui-btn--lg" href="signup.html?plan=free">무료로 시작</a>
+            <a class="ui-btn ui-btn--secondary ui-btn--lg" href="#pricing">요금 보기</a>
+          </div>
+          <p class="ui-text ui-text--sm ui-text--subtle" id="hero-note"></p>
+        </div>
+        <figure class="ui-grid__span-7 app-shot app-shot--hero" aria-labelledby="hero-shot-cap">
+          <div class="app-shot__screen" inert id="hero-shot"></div>
+          <figcaption class="ui-text ui-text--sm ui-text--subtle" id="hero-shot-cap">대기 명단은 직원이 카운터 태블릿에서 보는 화면이고, 문자 상자는 맨 앞 손님이 받은 호출 문자입니다.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 쓰는 순서 -->
+  <section class="app-band" id="how" aria-labelledby="how-title">
+    <div class="ui-container ui-stack ui-stack--32">
+      <div class="ui-heading-group">
+        <h2 class="ui-heading ui-heading--1" id="how-title">세 단계로 씁니다</h2>
+        <p class="ui-heading__desc">가게를 등록하는 데 5분, 손님을 받는 데는 손님 한 명당 전화번호 한 번이면 됩니다. 단계를 넘기면 그 단계의 실제 화면이 함께 바뀝니다.</p>
+      </div>
+      <div class="ui-grid ui-grid--12 ui-grid--gap-32 ui-grid--top">
+        <div class="ui-grid__span-5 ui-stack ui-stack--24">
+          <ol class="ui-stepper ui-stepper--vertical" data-ui="stepper" id="how-stepper" aria-label="쓰는 순서">
+            <li class="ui-stepper__step" aria-current="step">
+              <span class="ui-stepper__marker"><span class="ui-stepper__num" aria-hidden="true">1</span><svg class="ui-stepper__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
+              <span class="ui-stepper__body"><span class="ui-stepper__title">가게 등록<span class="ui-sr-only ui-stepper__status"> (보는 중)</span></span><span class="ui-stepper__desc">가게 이름과 문자에 보일 이름을 적습니다. 호출 문구는 기본 문구로 시작해 나중에 고칩니다.</span></span>
+            </li>
+            <li class="ui-stepper__step">
+              <span class="ui-stepper__marker"><span class="ui-stepper__num" aria-hidden="true">2</span><svg class="ui-stepper__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
+              <span class="ui-stepper__body"><span class="ui-stepper__title">손님 받기<span class="ui-sr-only ui-stepper__status"> (예정)</span></span><span class="ui-stepper__desc">손님이 카운터 태블릿에 전화번호와 인원을 넣습니다. 태블릿이 없으면 직원 휴대폰으로 받아 적습니다.</span></span>
+            </li>
+            <li class="ui-stepper__step">
+              <span class="ui-stepper__marker"><span class="ui-stepper__num" aria-hidden="true">3</span><svg class="ui-stepper__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
+              <span class="ui-stepper__body"><span class="ui-stepper__title">문자로 부르기<span class="ui-sr-only ui-stepper__status"> (예정)</span></span><span class="ui-stepper__desc">자리가 나면 「부르기」를 누릅니다. 10분 안에 오지 않으면 다음 팀을 부를지 묻습니다.</span></span>
+            </li>
+          </ol>
+          <div class="ui-cluster ui-cluster--8">
+            <button type="button" class="ui-btn ui-btn--secondary" id="how-prev">이전 단계</button>
+            <button type="button" class="ui-btn ui-btn--primary" id="how-next">다음 단계</button>
+            <span class="ui-text ui-text--sm ui-text--subtle" id="how-pos" aria-live="polite">1 / 3단계</span>
+          </div>
+        </div>
+        <figure class="ui-grid__span-7 app-shot" aria-labelledby="how-cap">
+          <!-- 회색 판(app-shot__screen) 안에 흰 카드를 또 두면 상자 안 상자가 된다. 이 절은 카드 하나만 둔다. -->
+          <div class="app-shot__screen app-shot__screen--bare" inert id="how-screens">
+            <!-- 1. 가게 등록 -->
+            <div data-step="0"><div class="ui-card app-shot__card">
+              <div class="ui-card__head"><div><p class="ui-card__title">가게 등록</p><div class="ui-card__meta">처음 한 번만 합니다</div></div></div>
+              <div class="ui-form-layout">
+                <div class="ui-field"><label class="ui-field__label" for="m1-name">가게 이름</label><input class="ui-input" id="m1-name" value="소반 국수"></div>
+                <div class="ui-form-layout__row">
+                  <div class="ui-field"><label class="ui-field__label" for="m1-sms">문자에 보일 이름</label><input class="ui-input" id="m1-sms" value="소반국수" aria-describedby="m1-sms-h"><div class="ui-field__help" id="m1-sms-h">12자까지 씁니다.</div></div>
+                  <div class="ui-field"><label class="ui-field__label" for="m1-kind">업종</label><div class="ui-select-wrap"><select class="ui-select" id="m1-kind"><option selected>식당</option></select><i class="ui-icon" data-icon="caret-down"></i></div></div>
+                </div>
+                <div class="ui-form-layout__actions"><button type="button" class="ui-btn ui-btn--primary">가게 만들기</button></div>
+              </div>
+            </div></div>
+            <!-- 2. 손님 받기 -->
+            <div data-step="1" hidden><div class="ui-card app-shot__card">
+              <div class="ui-card__head"><div><p class="ui-card__title">줄 서기</p><div class="ui-card__meta">카운터 태블릿 화면 · 손님이 직접 넣습니다</div></div><span class="ui-badge"><span class="ui-badge__dot"></span>앞에 6팀</span></div>
+              <div class="ui-form-layout">
+              <p class="ui-text ui-text--muted">전화번호를 남기면 차례가 됐을 때 문자로 알려 드립니다. 가게 앞에서 기다리지 않아도 됩니다.</p>
+              <div class="ui-field"><label class="ui-field__label" for="m2-tel">전화번호</label><input class="ui-input" id="m2-tel" type="tel" value="010-1234-5678"></div>
+              <div class="ui-field"><span class="ui-field__label" id="m2-party-l">인원</span>
+                <div class="ui-segmented ui-segmented--block" data-ui="segmented" role="radiogroup" aria-labelledby="m2-party-l">
+                  <span class="ui-segmented__thumb" aria-hidden="true"></span>
+                  <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="m2-party" value="1"><span>1명</span></label>
+                  <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="m2-party" value="2" checked><span>2명</span></label>
+                  <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="m2-party" value="3"><span>3명</span></label>
+                  <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="m2-party" value="4"><span>4명 이상</span></label>
+                </div>
+              </div>
+              <button type="button" class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block">대기 등록</button>
+              </div>
+            </div></div>
+            <!-- 3. 문자로 부르기 -->
+            <div data-step="2" hidden><div class="ui-card app-shot__card" id="how-call"></div></div>
+          </div>
+          <figcaption class="ui-text ui-text--sm ui-text--subtle" id="how-cap" aria-live="polite">1단계 화면: 직원이 가게를 처음 등록하는 화면입니다.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 기능 -->
+  <section class="app-band app-band--subtle" id="features" aria-labelledby="features-title">
+    <div class="ui-container ui-stack ui-stack--32">
+      <div class="ui-heading-group">
+        <h2 class="ui-heading ui-heading--1" id="features-title">부르는 일 말고도 문자가 할 일</h2>
+        <p class="ui-heading__desc">예약 알림, 가게 말투의 문구, 오지 않은 손님 기록. 세 가지 모두 대기 명단과 같은 화면에서 씁니다.</p>
+      </div>
+      <figure class="app-shot">
+        <div class="ui-aspect ui-aspect--21-9" id="photo-features" role="img" aria-label="가게 장면 사진 자리">
+          <span class="ui-aspect__placeholder"><i class="ui-icon" data-icon="image"></i><span>가게 사진 자리</span></span>
+        </div>
+        <figcaption class="ui-text ui-text--sm ui-text--subtle">손님이 줄 서는 가게 앞. 사진은 예시입니다.</figcaption>
+      </figure>
+
+      <div class="ui-grid ui-grid--12 ui-grid--gap-32 app-feature">
+        <div class="ui-grid__span-5 ui-stack ui-stack--16 app-feature__copy">
+          <h3 class="ui-heading ui-heading--2">예약 손님에게 전날과 1시간 전에 알립니다</h3>
+          <p class="ui-text ui-text--lg ui-text--muted">예약을 등록하면 전날 18시와 방문 1시간 전에 문자가 나갑니다. 손님이 답장으로 「취소」를 보내면 예약이 풀리고, 빈자리를 대기 손님에게 먼저 알립니다.</p>
+          <ul class="app-points">
+            <li><i class="ui-icon" data-icon="check"></i>보내는 시각은 가게마다 바꿉니다(전날 12~20시).</li>
+            <li><i class="ui-icon" data-icon="check"></i>답장 문자는 무료이고 문자 건수에서 빠지지 않습니다.</li>
+          </ul>
+        </div>
+        <figure class="ui-grid__span-7 app-shot" aria-labelledby="f1-cap">
+          <div class="app-shot__screen" inert>
+            <div class="ui-card app-shot__card">
+              <div class="ui-card__head"><div><p class="ui-card__title" id="f1-who"></p><div class="ui-card__meta" id="f1-when"></div></div><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>도착</span></div>
+              <ol class="ui-timeline" id="f1-timeline"></ol>
+            </div>
+          </div>
+          <figcaption class="ui-text ui-text--sm ui-text--subtle" id="f1-cap">예약 한 건의 문자 기록. 손님이 도착하면 직원이 「도착」을 누릅니다.</figcaption>
+        </figure>
+      </div>
+
+      <div class="ui-grid ui-grid--12 ui-grid--gap-32 app-feature app-feature--flip">
+        <div class="ui-grid__span-5 ui-stack ui-stack--16 app-feature__copy">
+          <h3 class="ui-heading ui-heading--2">문자 문구를 가게 말투로 씁니다</h3>
+          <p class="ui-text ui-text--lg ui-text--muted">호출·예약·취소 문자의 문구를 직접 고칩니다. 손님 이름과 대기 번호는 칸 이름을 넣어 두면 보낼 때 채워집니다.</p>
+          <ul class="app-points">
+            <li><i class="ui-icon" data-icon="check"></i>90바이트(한글 45자)를 넘으면 장문으로 바뀌는 것을 글자 수로 미리 보입니다.</li>
+            <li><i class="ui-icon" data-icon="check"></i>「가볍게」 요금제는 기본 문구만 씁니다.</li>
+          </ul>
+        </div>
+        <figure class="ui-grid__span-7 app-shot" aria-labelledby="f2-cap">
+          <div class="app-shot__screen" inert>
+            <div class="ui-card app-shot__card">
+              <div class="ui-card__head"><div><p class="ui-card__title">호출 문구</p><div class="ui-card__meta">대기 손님을 부를 때 보냅니다</div></div></div>
+              <div class="ui-field">
+                <label class="ui-field__label" for="f2-text">문구</label>
+                <textarea class="ui-input" id="f2-text" rows="3" aria-describedby="f2-count"></textarea>
+                <div class="ui-field__count" id="f2-count"></div>
+              </div>
+              <div class="ui-cluster ui-cluster--8"><span class="ui-tag">{이름}</span><span class="ui-tag">{대기번호}</span><span class="ui-tag">{가게}</span></div>
+              <div class="ui-card ui-card--sunken app-sms">
+                <div class="ui-card__meta">손님에게 가는 문자</div>
+                <p class="ui-text" id="f2-preview"></p>
+              </div>
+            </div>
+          </div>
+          <figcaption class="ui-text ui-text--sm ui-text--subtle" id="f2-cap">문구 편집 화면. 아래 상자가 실제로 나가는 글자입니다.</figcaption>
+        </figure>
+      </div>
+
+      <div class="ui-grid ui-grid--12 ui-grid--gap-32 app-feature">
+        <div class="ui-grid__span-5 ui-stack ui-stack--16 app-feature__copy">
+          <h3 class="ui-heading ui-heading--2">오지 않은 손님을 기록합니다</h3>
+          <p class="ui-text ui-text--lg ui-text--muted">호출 뒤 10분 안에 오지 않은 손님은 「오지 않음」으로 남습니다. 같은 번호가 예약하거나 줄을 서면 몇 번 오지 않았는지 직원 화면에 보입니다.</p>
+          <ul class="app-points">
+            <li><i class="ui-icon" data-icon="check"></i>기다리는 시간(5~30분)은 가게마다 정합니다.</li>
+            <li><i class="ui-icon" data-icon="check"></i>기록은 90일이 지나면 지웁니다.</li>
+          </ul>
+        </div>
+        <figure class="ui-grid__span-7 app-shot" aria-labelledby="f3-cap">
+          <div class="app-shot__screen" inert>
+            <div class="ui-table-wrap" id="f3-table"></div>
+          </div>
+          <figcaption class="ui-text ui-text--sm ui-text--subtle" id="f3-cap">최근 30일 동안 오지 않은 손님. 전화번호는 뒷자리만 보입니다.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 요금 -->
+  <section class="app-band" id="pricing" aria-labelledby="pricing-title">
+    <div class="ui-container ui-stack ui-stack--32">
+      <div class="ui-heading-group">
+        <div class="ui-heading-row">
+          <h2 class="ui-heading ui-heading--1" id="pricing-title">요금</h2>
+          <div class="ui-heading-row__actions">
+            <div class="ui-segmented" data-ui="segmented" role="radiogroup" aria-label="결제 주기" id="billing">
+              <span class="ui-segmented__thumb" aria-hidden="true"></span>
+              <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="billing" value="month" checked><span>월간</span></label>
+              <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="billing" value="year"><span>연간</span></label>
+            </div>
+          </div>
+        </div>
+        <p class="ui-heading__desc" id="pricing-desc"></p>
+      </div>
+      <div class="ui-grid ui-grid--3 ui-grid--gap-24" id="plans"></div>
+      <p class="ui-text ui-text--sm ui-text--subtle" id="pricing-foot"></p>
+
+      <section class="ui-section" aria-labelledby="compare-title">
+        <div class="ui-section__header"><div class="ui-section__heading">
+          <div class="ui-section__titleline"><h3 class="ui-section__title" id="compare-title">요금제별 기능 비교</h3></div>
+          <p class="ui-section__desc">좁은 화면에서는 표를 옆으로 밀어 봅니다. 첫 열은 제자리에 남습니다.</p>
+        </div></div>
+        <div class="ui-table-wrap" id="compare" tabindex="0" role="region" aria-labelledby="compare-title"></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- 자주 묻는 질문 -->
+  <section class="app-band app-band--subtle" id="faq" aria-labelledby="faq-title">
+    <div class="ui-container">
+      <div class="ui-grid ui-grid--12 ui-grid--gap-32 ui-grid--top">
+        <div class="ui-grid__span-4 ui-heading-group">
+          <h2 class="ui-heading ui-heading--1" id="faq-title">자주 묻는 질문</h2>
+          <p class="ui-heading__desc">여기 없는 질문은 아래 도입 문의로 남겨 주세요.</p>
+        </div>
+        <div class="ui-grid__span-8">
+          <div class="ui-accordion">
+            <details class="ui-accordion__item" open>
+              <summary class="ui-accordion__trigger"><span class="ui-accordion__title">손님 전화번호는 어디에 쓰나요?</span><i class="ui-icon ui-accordion__icon" data-icon="caret-down"></i></summary>
+              <div class="ui-accordion__inner"><div class="ui-accordion__content">차례 알림과 예약 알림을 보내는 데만 씁니다. 대기 손님의 번호는 방문한 날로부터 30일, 오지 않은 손님 기록은 90일이 지나면 지웁니다. 광고 문자는 보낼 수 없습니다.</div></div>
+            </details>
+            <details class="ui-accordion__item">
+              <summary class="ui-accordion__trigger"><span class="ui-accordion__title">남은 문자는 다음 달로 넘어가나요?</span><i class="ui-icon ui-accordion__icon" data-icon="caret-down"></i></summary>
+              <div class="ui-accordion__inner"><div class="ui-accordion__content" id="q2-text"></div></div>
+            </details>
+            <details class="ui-accordion__item">
+              <summary class="ui-accordion__trigger"><span class="ui-accordion__title">손님이 문자를 받지 못하면 어떻게 되나요?</span><i class="ui-icon ui-accordion__icon" data-icon="caret-down"></i></summary>
+              <div class="ui-accordion__inner"><div class="ui-accordion__content">통신사가 실패를 알려 오면 대기 명단의 그 손님 줄에 「못 받음」이 뜹니다. 실패한 문자는 건수에서 빠집니다. 그때는 직원이 직접 이름을 부릅니다.</div></div>
+            </details>
+            <details class="ui-accordion__item">
+              <summary class="ui-accordion__trigger"><span class="ui-accordion__title">카운터 태블릿이 꼭 있어야 하나요?</span><i class="ui-icon ui-accordion__icon" data-icon="caret-down"></i></summary>
+              <div class="ui-accordion__inner"><div class="ui-accordion__content">없어도 됩니다. 직원 휴대폰의 웹 브라우저에서 모아를 열고 손님의 전화번호를 받아 적으면 같은 명단에 들어갑니다.</div></div>
+            </details>
+            <details class="ui-accordion__item">
+              <summary class="ui-accordion__trigger"><span class="ui-accordion__title">요금제를 중간에 바꿀 수 있나요?</span><i class="ui-icon ui-accordion__icon" data-icon="caret-down"></i></summary>
+              <div class="ui-accordion__inner"><div class="ui-accordion__content">언제든 바꿉니다. 올리면 남은 날짜만큼 차액을 그날 결제하고, 내리면 다음 결제일부터 낮은 요금이 적용됩니다.</div></div>
+            </details>
+            <details class="ui-accordion__item">
+              <summary class="ui-accordion__trigger"><span class="ui-accordion__title">해지하면 기록은 어떻게 되나요?</span><i class="ui-icon ui-accordion__icon" data-icon="caret-down"></i></summary>
+              <div class="ui-accordion__inner"><div class="ui-accordion__content">해지한 날부터 30일 동안 설정의 「내려받기」에서 예약·대기 기록을 CSV 파일로 받습니다. 30일이 지나면 모두 지웁니다.</div></div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 도입 문의 -->
+  <section class="app-band" id="contact" aria-labelledby="contact-title">
+    <div class="ui-container">
+      <div class="ui-grid ui-grid--12 ui-grid--gap-32 ui-grid--top">
+        <div class="ui-grid__span-5 ui-stack ui-stack--24">
+          <div class="ui-heading-group">
+            <h2 class="ui-heading ui-heading--1" id="contact-title">도입 문의</h2>
+            <p class="ui-heading__desc">가게가 여럿이거나 쓰는 POS와 이어야 하면 남겨 주세요. 담당자가 영업일 하루 안에 전화드립니다.</p>
+          </div>
+          <dl class="ui-metadata ui-metadata--horizontal">
+            <div class="ui-metadata__item"><dt>전화 드리는 시간</dt><dd>평일 10:00~18:00</dd></div>
+            <div class="ui-metadata__item"><dt>미리 알려 주시면 좋은 것</dt><dd>가게 수, 하루 대기 손님 수, 쓰는 POS 이름</dd></div>
+            <div class="ui-metadata__item"><dt>바로 써 보려면</dt><dd><a class="ui-link" href="signup.html?plan=free">무료 요금제(가볍게)로 가입</a></dd></div>
+          </dl>
+          <figure class="app-shot">
+        <div class="ui-aspect ui-aspect--4-3" id="photo-contact" role="img" aria-label="가게 장면 사진 자리">
+          <span class="ui-aspect__placeholder"><i class="ui-icon" data-icon="image"></i><span>가게 사진 자리</span></span>
+        </div>
+        <figcaption class="ui-text ui-text--sm ui-text--subtle">도입 상담은 가게 상황을 듣는 것부터 시작합니다. 사진은 예시입니다.</figcaption>
+      </figure>
+        </div>
+        <div class="ui-grid__span-7" id="contact-slot">
+          <div id="contact-form-wrap"><form class="ui-form-layout" id="contact-form" data-ui="form-layout" novalidate aria-labelledby="contact-title">
+            <div class="ui-alert ui-alert--danger ui-form-layout__summary" role="alert" tabindex="-1" hidden>
+              <i class="ui-icon" data-icon="warning-circle"></i>
+              <div class="ui-alert__body">
+                <div class="ui-alert__title">입력을 확인해 주세요</div>
+                <ul class="ui-form-layout__errors"></ul>
+              </div>
+            </div>
+            <div class="ui-form-layout__row">
+              <div class="ui-field">
+                <label class="ui-field__label" for="c-name">이름</label>
+                <input class="ui-input" id="c-name" name="name" autocomplete="name" maxlength="30">
+              </div>
+              <div class="ui-field">
+                <label class="ui-field__label" for="c-store">가게 이름</label>
+                <input class="ui-input" id="c-store" name="store" autocomplete="organization" maxlength="40">
+              </div>
+            </div>
+            <div class="ui-form-layout__row">
+              <div class="ui-field">
+                <label class="ui-field__label" for="c-tel">전화번호</label>
+                <input class="ui-input" id="c-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="010-1234-5678" aria-describedby="c-tel-h">
+                <div class="ui-field__help" id="c-tel-h">이 번호로 전화드립니다.</div>
+              </div>
+              <div class="ui-field">
+                <label class="ui-field__label" for="c-kind">업종</label>
+                <div class="ui-select-wrap"><select class="ui-select" id="c-kind" name="kind"><option value="" selected>선택해 주세요</option></select><i class="ui-icon" data-icon="caret-down"></i></div>
+              </div>
+            </div>
+            <div class="ui-field">
+              <label class="ui-field__label" for="c-msg">문의 내용 <span class="ui-field__opt">(선택)</span></label>
+              <textarea class="ui-input" id="c-msg" name="message" rows="4" maxlength="500" placeholder="예: 가게 3곳, 주말 점심에 대기 손님이 40팀쯤 됩니다." aria-describedby="c-msg-c"></textarea>
+              <div class="ui-field__count" id="c-msg-c">0 / 500</div>
+            </div>
+            <div class="ui-field"><label class="ui-check"><input type="checkbox" id="c-agree"><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span class="ui-check__text"><span>이름과 전화번호를 문의 답변에만 쓰는 데 동의합니다</span><span class="ui-check__desc">답변을 마치고 90일 뒤에 지웁니다.</span></span></label></div>
+            <div id="c-fail" hidden><div class="ui-alert ui-alert--danger" role="alert" id="c-fail-alert" tabindex="-1">
+              <i class="ui-icon" data-icon="warning-circle"></i>
+              <div class="ui-alert__body">
+                <div class="ui-alert__title">문의를 보내지 못했습니다</div>
+                <div class="ui-alert__text" id="c-fail-text"></div>
+                <div class="ui-alert__actions"><button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="c-retry">다시 보내기</button></div>
+              </div>
+            </div></div>
+            <div class="ui-form-layout__actions">
+              <button type="submit" class="ui-btn ui-btn--primary ui-btn--lg" id="c-submit">문의 보내기</button>
+            </div>
+          </form></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="app-footer">
+  <div class="ui-container ui-stack ui-stack--24">
+    <div class="ui-grid ui-grid--12 ui-grid--gap-24">
+      <div class="ui-grid__span-6 ui-stack ui-stack--8">
+        <p class="ui-heading ui-heading--3">모아</p>
+        <p class="ui-text ui-text--sm ui-text--muted">작은 가게의 대기·예약 손님에게 차례를 문자로 알리는 서비스(가상)</p>
+      </div>
+      <nav class="ui-grid__span-3" aria-label="바닥글 메뉴: 제품">
+        <ul class="app-footer__links">
+          <li><a class="ui-link ui-link--subtle" href="#how">쓰는 순서</a></li>
+          <li><a class="ui-link ui-link--subtle" href="#features">기능</a></li>
+          <li><a class="ui-link ui-link--subtle" href="#pricing">요금</a></li>
+        </ul>
+      </nav>
+      <nav class="ui-grid__span-3" aria-label="바닥글 메뉴: 도움">
+        <ul class="app-footer__links">
+          <li><a class="ui-link ui-link--subtle" href="#faq">자주 묻는 질문</a></li>
+          <li><a class="ui-link ui-link--subtle" href="#contact">도입 문의</a></li>
+          <li><a class="ui-link ui-link--subtle" href="../index.html">샘플 모음</a></li>
+        </ul>
+      </nav>
+    </div>
+    <hr class="ui-divider">
+    <p class="ui-text ui-text--sm ui-text--subtle">모아는 Armatura 디자인 시스템의 샘플 화면입니다. 회사·가게·요금은 지어낸 것이고, 이 화면에서 보낸 문의와 가입은 어디에도 저장되지 않습니다.</p>
+  </div>
+</footer>
+
+<script src="../../../components/bundle.js"></script>
+<script src="../shared/lib/faker-ko-10.6.0.min.js"></script>
+<script src="../shared/images.js"></script>
+<script src="assets/data/plans.js"></script>
+<script src="assets/data/waitlist.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/index.js"></script>
+</body>
+</html>

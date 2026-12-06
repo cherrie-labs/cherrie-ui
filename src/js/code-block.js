@@ -1,48 +1,50 @@
 /* CodeBlock — 머리줄(파일·언어·복사), 줄 나누기(번호·강조·diff), 펼치기.
    window.hljs 가 있으면 칠하고, 없으면 칠하지 않은 채로 둔다. 뼈대는 라이브러리에 기대지 않는다. */
-(function () {
-  var NAMES = {
+(() => {
+  const NAMES = {
     js: "JavaScript", javascript: "JavaScript", jsx: "JSX", ts: "TypeScript", typescript: "TypeScript", tsx: "TSX",
     css: "CSS", html: "HTML", xml: "XML", json: "JSON", py: "Python", python: "Python",
     sh: "Bash", bash: "Bash", shell: "Bash", zsh: "Bash", diff: "Diff", sql: "SQL", yaml: "YAML", yml: "YAML",
     md: "Markdown", markdown: "Markdown", plaintext: "텍스트", text: "텍스트", txt: "텍스트"
   };
-  var uid = 0;
+  let uid = 0;
 
   /* 복사: 권한 창이 열린 채 답이 없는 환경에서도 1초 뒤엔 글자 선택으로 넘어간다 */
   function writeClip(text) {
     if (!(navigator.clipboard && navigator.clipboard.writeText)) return Promise.reject(new Error("no clipboard"));
     return Promise.race([
       navigator.clipboard.writeText(text),
-      new Promise(function (_, no) { setTimeout(function () { no(new Error("timeout")); }, 1000); })
+      new Promise((_, no) => { setTimeout(() => { no(new Error("timeout")); }, 1000); })
     ]);
   }
 
   function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 
   function langOf(el, code) {
-    var l = el.getAttribute("data-lang");
+    const l = el.getAttribute("data-lang");
     if (l) return l.toLowerCase();
-    var m = /(?:^|\s)(?:language|lang)-([\w+#-]+)/.exec((code && code.className) || "");
+    const m = /(?:^|\s)(?:language|lang)-([\w+#-]+)/.exec((code && code.className) || "");
     return m ? m[1].toLowerCase() : "";
   }
 
   function parseRanges(spec) {
-    var set = {};
-    String(spec || "").split(",").forEach(function (part) {
-      var m = /^\s*(\d+)(?:\s*-\s*(\d+))?\s*$/.exec(part);
+    const set = {};
+    String(spec || "").split(",").forEach(part => {
+      const m = /^\s*(\d+)(?:\s*-\s*(\d+))?\s*$/.exec(part);
       if (!m) return;
-      var a = +m[1], b = m[2] ? +m[2] : a;
-      for (var i = a; i <= b && i - a < 5000; i++) set[i] = true;
+      const a = +m[1], b = m[2] ? +m[2] : a;
+      for (let i = a; i <= b && i - a < 5000; i++) set[i] = true;
     });
     return set;
   }
 
   /* 칠한 HTML 을 줄로 나눈다. 줄을 넘어 열려 있는 span 은 줄마다 닫고 다시 연다. */
   function splitHtml(html) {
-    var lines = [], cur = "", stack = [];
-    html.split(/(<span[^>]*>|<\/span>|\n)/).forEach(function (t) {
-      if (t === "\n") { lines.push(cur + stack.map(function () { return "</span>"; }).join("")); cur = stack.join(""); }
+    const lines = [];
+    let cur = "";
+    const stack = [];
+    html.split(/(<span[^>]*>|<\/span>|\n)/).forEach(t => {
+      if (t === "\n") { lines.push(cur + stack.map(() => "</span>").join("")); cur = stack.join(""); }
       else if (t === "</span>") { stack.pop(); cur += t; }
       else if (t.slice(0, 5) === "<span") { stack.push(t); cur += t; }
       else cur += t;
@@ -57,47 +59,48 @@
   }
 
   function highlight(text, lang) {
-    var h = window.hljs;
+    const h = window.hljs;
     if (h && lang && h.getLanguage && h.getLanguage(lang)) {
       try { return h.highlight(text, { language: lang, ignoreIllegals: true }).value; } catch (e) { /* 칠하지 않고 둔다 */ }
     }
     return esc(text);
   }
 
-  Armatura.register("code-block", function (root) {
-    var pre = root.querySelector("pre");
+  Armatura.register("code-block", root => {
+    const pre = root.querySelector("pre");
     if (!pre) return;
-    var code = pre.querySelector("code") || pre;
-    var source = trimText(code.textContent || "");
-    var lang = langOf(root, code);
-    var diff = root.hasAttribute("data-diff") || lang === "diff";
-    var paintLang = lang === "diff" ? (root.getAttribute("data-diff-lang") || "") : lang;
-    var hl = parseRanges(root.getAttribute("data-highlight"));
+    const code = pre.querySelector("code") || pre;
+    const source = trimText(code.textContent || "");
+    const lang = langOf(root, code);
+    const diff = root.hasAttribute("data-diff") || lang === "diff";
+    const paintLang = lang === "diff" ? (root.getAttribute("data-diff-lang") || "") : lang;
+    const hl = parseRanges(root.getAttribute("data-highlight"));
 
     /* 줄 나누기 */
-    var rows = source.split("\n"), signs = [];
-    var text = source;
+    const rows = source.split("\n"), signs = [];
+    let text = source;
     if (diff) {
-      var stripped = rows.map(function (r) {
-        var c = r.charAt(0), kind = "ctx";
+      const stripped = rows.map(r => {
+        const c = r.charAt(0);
+        let kind = "ctx";
         if (/^(\+\+\+|---) /.test(r) || /^@@/.test(r) || /^diff /.test(r) || /^index /.test(r)) { signs.push({ kind: "hunk", sign: "" }); return r; }
         if (c === "+") kind = "add"; else if (c === "-") kind = "del"; else if (c !== " ") { signs.push({ kind: "ctx", sign: " " }); return r; }
-        signs.push({ kind: kind, sign: c === "+" || c === "-" ? c : " " });
+        signs.push({ kind, sign: c === "+" || c === "-" ? c : " " });
         return r.slice(1);
       });
       text = stripped.join("\n");
     }
-    var lines = splitHtml(highlight(text, paintLang));
+    const lines = splitHtml(highlight(text, paintLang));
 
-    var frag = document.createDocumentFragment();
-    lines.forEach(function (html, i) {
-      var s = document.createElement("span");
+    const frag = document.createDocumentFragment();
+    lines.forEach((html, i) => {
+      const s = document.createElement("span");
       s.className = "ui-code-block__line";
-      var prefix = "";
+      let prefix = "";
       if (diff) {
-        var d = signs[i] || { kind: "ctx", sign: " " };
+        const d = signs[i] || { kind: "ctx", sign: " " };
         s.setAttribute("data-diff", d.kind);
-        if (d.kind !== "hunk") prefix = '<span class="ui-code-block__sign" aria-hidden="true">' + (d.sign === " " ? " " : d.sign) + "</span>";
+        if (d.kind !== "hunk") prefix = `<span class="ui-code-block__sign" aria-hidden="true">${d.sign === " " ? " " : d.sign}</span>`;
       }
       if (hl[i + 1]) s.setAttribute("data-hl", "");
       s.innerHTML = prefix + html;
@@ -106,33 +109,33 @@
     /* 줄은 display:block 이라 줄바꿈 글자를 따로 넣지 않는다(넣으면 빈 줄이 생긴다). 복사 단추는 원문을 쓴다 */
     code.textContent = "";
     code.appendChild(frag);
-    if (lang && !/\blanguage-/.test(code.className)) code.classList.add("language-" + lang);
+    if (lang && !/\blanguage-/.test(code.className)) code.classList.add(`language-${lang}`);
     root.style.setProperty("--_digits", String(Math.max(2, String(lines.length).length)));
     if (root.hasAttribute("data-numbered")) root.classList.add("ui-code-block--numbered");
     if (root.hasAttribute("data-wrap")) root.classList.add("ui-code-block--wrap");
 
     /* 뼈대: 머리줄 + 본문 */
-    var body = root.querySelector(".ui-code-block__body");
+    let body = root.querySelector(".ui-code-block__body");
     if (!body) { body = document.createElement("div"); body.className = "ui-code-block__body"; pre.parentNode.insertBefore(body, pre); body.appendChild(pre); }
     pre.tabIndex = 0;
     pre.setAttribute("role", "region");
-    var file = root.getAttribute("data-file");
-    var label = root.getAttribute("data-lang-label") || NAMES[lang] || (lang ? lang.toUpperCase() : "");
-    pre.setAttribute("aria-label", (file || label || "코드") + " 코드");
+    const file = root.getAttribute("data-file");
+    const label = root.getAttribute("data-lang-label") || NAMES[lang] || (lang ? lang.toUpperCase() : "");
+    pre.setAttribute("aria-label", `${file || label || "코드"} 코드`);
 
-    var copyBtn = null, status = null;
+    let copyBtn = null, status = null;
     if (!root.querySelector(".ui-code-block__head") && root.getAttribute("data-head") !== "false") {
-      var head = document.createElement("figcaption");
+      const head = document.createElement("figcaption");
       head.className = "ui-code-block__head";
-      if (file) { var f = document.createElement("span"); f.className = "ui-code-block__file"; f.textContent = file; head.appendChild(f); }
-      if (label) { var l = document.createElement("span"); l.className = "ui-code-block__lang"; l.textContent = label; head.appendChild(l); }
+      if (file) { const f = document.createElement("span"); f.className = "ui-code-block__file"; f.textContent = file; head.appendChild(f); }
+      if (label) { const l = document.createElement("span"); l.className = "ui-code-block__lang"; l.textContent = label; head.appendChild(l); }
       if (root.getAttribute("data-copy") !== "false") {
         copyBtn = document.createElement("button");
         copyBtn.type = "button";
         copyBtn.className = "ui-btn ui-btn--ghost ui-btn--sm ui-code-block__copy";
-        var ic = document.createElement("span"); ic.className = "ui-code-block__copy-icon";
+        const ic = document.createElement("span"); ic.className = "ui-code-block__copy-icon";
         ic.appendChild(Armatura.icon("copy")); ic.appendChild(Armatura.icon("check"));
-        var tx = document.createElement("span"); tx.className = "ui-code-block__copy-label"; tx.textContent = "복사";
+        const tx = document.createElement("span"); tx.className = "ui-code-block__copy-label"; tx.textContent = "복사";
         copyBtn.appendChild(ic); copyBtn.appendChild(tx);
         head.appendChild(copyBtn);
       }
@@ -144,48 +147,48 @@
     status.className = "ui-code-block__status"; status.setAttribute("role", "status");
     root.appendChild(status);
 
-    var timer = 0;
+    let timer = 0;
     function flash(msg, labelText, ok) {
       if (!copyBtn) { status.textContent = msg; return; }
-      var tx = copyBtn.querySelector(".ui-code-block__copy-label");
+      const tx = copyBtn.querySelector(".ui-code-block__copy-label");
       if (ok) copyBtn.setAttribute("data-copied", "");
       if (tx) tx.textContent = labelText;
       status.textContent = msg;
       clearTimeout(timer);
-      timer = setTimeout(function () {
+      timer = setTimeout(() => {
         copyBtn.removeAttribute("data-copied");
         if (tx) tx.textContent = "복사";
         status.textContent = "";
       }, 1500);
     }
     function selectAll() {
-      var r = document.createRange(); r.selectNodeContents(code);
-      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      const r = document.createRange(); r.selectNodeContents(code);
+      const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
     }
     function copy() {
-      var done = function () { flash("코드를 복사했습니다.", "복사했습니다", true); };
-      var fail = function () { selectAll(); flash("복사하지 못했습니다. 선택된 글자를 직접 복사해 주세요.", "선택했습니다"); };
+      const done = () => { flash("코드를 복사했습니다.", "복사했습니다", true); };
+      const fail = () => { selectAll(); flash("복사하지 못했습니다. 선택된 글자를 직접 복사해 주세요.", "선택했습니다"); };
       writeClip(source).then(done, fail);
     }
     if (copyBtn) copyBtn.addEventListener("click", copy);
 
     /* 펼치기 */
-    var maxAttr = parseInt(root.getAttribute("data-max-height"), 10);
-    var more = null;
+    const maxAttr = parseInt(root.getAttribute("data-max-height"), 10);
+    let more = null;
     function setupCollapse() {
       if (!maxAttr) return;
-      root.style.setProperty("--_max", maxAttr + "px");
+      root.style.setProperty("--_max", `${maxAttr}px`);
       if (pre.scrollHeight <= maxAttr + 2) return;
       root.setAttribute("data-collapsible", ""); root.setAttribute("data-collapsed", "");
-      if (!pre.id) pre.id = "ui-code-" + (++uid);
+      if (!pre.id) pre.id = `ui-code-${++uid}`;
       more = document.createElement("div"); more.className = "ui-code-block__more";
-      var b = document.createElement("button");
+      const b = document.createElement("button");
       b.type = "button"; b.className = "ui-btn ui-btn--ghost ui-btn--sm";
       b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", pre.id);
-      var t = document.createElement("span"); t.textContent = "펼치기";
+      const t = document.createElement("span"); t.textContent = "펼치기";
       b.appendChild(t); b.appendChild(Armatura.icon("caret-down"));
-      b.addEventListener("click", function () {
-        var open = b.getAttribute("aria-expanded") !== "true";
+      b.addEventListener("click", () => {
+        const open = b.getAttribute("aria-expanded") !== "true";
         b.setAttribute("aria-expanded", String(open));
         if (open) root.removeAttribute("data-collapsed"); else root.setAttribute("data-collapsed", "");
         t.textContent = open ? "접기" : "펼치기";

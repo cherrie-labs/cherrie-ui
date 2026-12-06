@@ -2,10 +2,12 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script src="../standalone.js"></script>
 <meta charset="utf-8">
 <title>MultiSelect — preview</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
   .pv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-24); align-items: start; }
@@ -74,12 +76,17 @@
 </div>
 <div class="pv-pad"></div>
 <script>
-(function () {
-  var SKILLS = ["TypeScript", "JavaScript", "Python", "Go", "Rust", "Java", "Kotlin", "Swift", "SQL", "GraphQL", "Docker", "Kubernetes"].map(function (s) {
-    return { value: s.toLowerCase(), label: s, meta: /^(TypeScript|JavaScript)$/.test(s) ? "웹" : /^(Docker|Kubernetes)$/.test(s) ? "인프라" : "" };
-  });
-  var TEAMS = ["디자인", "프론트엔드", "백엔드", "데이터", "제품", "운영", "보안", "고객 지원"].map(function (s, i) { return { value: "t" + i, label: s }; });
-  var out = function (id, t) { document.getElementById(id).textContent = t; };
+(() => {
+  const SKILLS = ["TypeScript", "JavaScript", "Python", "Go", "Rust", "Java", "Kotlin", "Swift", "SQL", "GraphQL", "Docker", "Kubernetes"].map(s => ({
+    value: s.toLowerCase(),
+    label: s,
+    meta: /^(TypeScript|JavaScript)$/.test(s) ? "웹" : /^(Docker|Kubernetes)$/.test(s) ? "인프라" : ""
+  }));
+  const TEAMS = ["디자인", "프론트엔드", "백엔드", "데이터", "제품", "운영", "보안", "고객 지원"].map((s, i) => ({
+    value: `t${i}`,
+    label: s
+  }));
+  const out = (id, t) => { document.getElementById(id).textContent = t; };
 
   Armatura.multiSelect.setOptions("ms-skill-root", SKILLS);
   Armatura.multiSelect.setValue("ms-skill-root", ["typescript", "python", "go", "sql", "docker"]);
@@ -90,11 +97,11 @@
   Armatura.multiSelect.setOptions("ms-ro-root", TEAMS);
   Armatura.multiSelect.setValue("ms-ro-root", ["t1", "t3", "t5", "t6"]);
 
-  document.getElementById("ms-skill-root").addEventListener("ui-multi-select:change", function (e) {
-    out("out-skill", "고른 값 " + e.detail.values.length + "개: " + e.detail.options.map(function (o) { return o.label; }).join(", "));
+  document.getElementById("ms-skill-root").addEventListener("ui-multi-select:change", e => {
+    out("out-skill", `고른 값 ${e.detail.values.length}개: ${e.detail.options.map(o => o.label).join(", ")}`);
   });
-  document.getElementById("ms-team-root").addEventListener("ui-multi-select:change", function (e) {
-    out("out-team", e.detail.values.length ? "고른 팀 " + e.detail.values.length + "곳" : "");
+  document.getElementById("ms-team-root").addEventListener("ui-multi-select:change", e => {
+    out("out-team", e.detail.values.length ? `고른 팀 ${e.detail.values.length}곳` : "");
   });
 })();
 </script>

@@ -1,5 +1,5 @@
-/* DataTable */
-.ui-datatable { display: grid; gap: var(--space-12); min-width: 0; font: 400 var(--type-label-size)/var(--type-label-line) var(--font-sans); color: var(--text-2); }
+/* DataTable — 표의 쌓기(600px 미만 목록 모양)는 table.css 의 ui-table--stack 이 그린다. 스크립트가 표와 감싸개에 수식어를 단다 */
+.ui-datatable { container: ui-datatable / inline-size; display: grid; gap: var(--space-12); min-width: 0; font: 400 var(--type-label-size)/var(--type-label-line) var(--font-sans); color: var(--text-2); }
 
 /* 도구 막대와 일괄 동작 막대는 같은 자리에 겹쳐 있고, 글자 바꿈처럼 서로 바뀐다 */
 .ui-datatable__head { display: grid; min-height: var(--control-md); }
@@ -16,6 +16,9 @@
   opacity: 0; translate: 0 var(--distance-micro); filter: blur(var(--blur-small)); visibility: hidden; pointer-events: none;
   transition-delay: 0s, 0s, 0s, var(--duration-quick);
 }
+/* 숨은 일괄 동작 막대는 자리 높이를 정하지 않는다. 좁은 폭에서 일괄 단추가 두 줄로 감기면
+   도구 줄이 한 줄이어도 머리가 72px 이 되어 표 위에 빈 줄이 생기기 때문이다. 나타날 때만 제 높이를 낸다 */
+.ui-datatable:not([data-bulk="true"]) .ui-datatable__bulk { contain: size; }
 .ui-datatable[data-bulk="true"] .ui-datatable__toolbar {
   opacity: 0; translate: 0 calc(var(--distance-micro) * -1); filter: blur(var(--blur-small)); visibility: hidden; pointer-events: none;
   transition-delay: 0s, 0s, 0s, var(--duration-quick);
@@ -30,17 +33,40 @@
 .ui-datatable__tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); margin-left: auto; }
 .ui-datatable__tools .ui-tabs--segmented .ui-tabs__list { vertical-align: middle; }
 
+/* 도구 줄 한 높이: 입력·선택 상자·단추·분할 단추를 control-sm 으로 맞춘다(손가락 화면은 토큰이 36px 로 올린다) */
+.ui-datatable__toolbar :is(.ui-input, .ui-select) { height: var(--control-sm); font-size: var(--type-body-sm-size); }
+.ui-datatable__toolbar .ui-btn { --_h: var(--control-sm); }
+.ui-datatable__toolbar .ui-segmented { --_h: calc(var(--control-sm) - var(--space-4)); }
+.ui-datatable__toolbar .ui-tabs--segmented .ui-tabs__tab { height: calc(var(--control-sm) - var(--space-4)); }
+/* 좁은 폭(표 600px 미만): 검색 칸이 줄 전체를 쓰고, 도구(__tools)는 다음 줄 오른쪽에 붙는다 */
+@container ui-datatable (max-width: 599.98px) {
+  .ui-datatable__search { flex: 1 1 100%; max-width: none; min-width: 0; }
+  .ui-datatable__search .ui-input { font-size: var(--type-body-size); }
+  .ui-datatable__head { min-height: var(--control-sm); }
+  .ui-datatable__tools { max-width: 100%; justify-content: flex-end; }
+  /* 일괄 동작 중이거나 고르기를 켠 동안(data-narrow-select)은 선택 칸이 1행 맨 앞에 나온다 */
+  .ui-datatable:is([data-bulk="true"], [data-narrow-select]) .ui-table--stack > tbody > tr > .ui-table__select { display: block; order: 0; flex: none; margin-right: var(--space-12); }
+}
+
 .ui-datatable__count { font: var(--type-label); color: var(--text); }
-.ui-datatable__count [data-dt="count"] { font: 500 var(--type-body-sm-size)/var(--type-body-sm-line) var(--font-mono); font-variant-numeric: tabular-nums; }
+.ui-datatable__count [data-dt="count"] { font: 500 var(--type-body-sm-size)/var(--type-body-sm-line) var(--font-sans); font-variant-numeric: tabular-nums; }
 .ui-datatable__bulk-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); margin-left: var(--space-8); }
 .ui-datatable__bulk-end { margin-left: auto; }
 
 .ui-datatable__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-12); }
-.ui-datatable__range { font: 500 var(--type-body-sm-size)/var(--type-body-sm-line) var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text-2); }
+.ui-datatable__range { font: 500 var(--type-body-sm-size)/var(--type-body-sm-line) var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-2); }
 .ui-datatable__foot-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-16); }
 .ui-datatable__size { display: inline-flex; align-items: center; gap: var(--space-8); font: var(--type-body-sm); color: var(--text-2); }
 .ui-datatable__size .ui-select-wrap { width: 88px; }
-.ui-datatable .ui-pagination { justify-content: flex-end; }
+/* 바닥 줄은 「건수 요약」과 「쪽당 개수 + 쪽 넘김」 두 덩어리다. 폭은 바닥 줄이 잰다(쪽 넘김은 내용 폭이라 스스로 재지 않는다) */
+.ui-datatable__foot { container: ui-dt-foot / inline-size; }
+.ui-datatable .ui-pagination { justify-content: flex-end; container-type: normal; }
+/* 좁은 폭(바닥 줄 560px 미만): 쪽당 개수를 숨기고, 쪽 번호 목록 대신 「3 / 60」 위치와 이전·다음만 한 줄로 둔다 */
+@container ui-dt-foot (max-width: 559.98px) {
+  .ui-datatable__size { display: none; }
+  .ui-datatable .ui-pagination__list { display: none; }
+  .ui-datatable .ui-pagination__position { display: inline-block; }
+}
 
 /* 줄 안 행 동작 메뉴는 스크롤 상자에 잘리지 않게 화면 기준으로 띄운다(자리는 스크립트가 준다) */
 .ui-datatable .ui-table__row--interactive:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }

@@ -27,7 +27,7 @@
 
 - 트리거는 `data-ui="menu"`와 `aria-controls`, 메뉴는 `popover` 속성을 가진다. 스크립트가 트리거에 `popovertarget`을 달고 `aria-haspopup`·`aria-expanded`를 맞춘다. 열고 닫기와 바깥 누르기·Esc는 브라우저가 한다.
 - 키보드: 트리거에서 ↓·↑로 열고 첫·끝 항목으로 간다. 열린 뒤 ↑↓·Home·End로 옮기고, Esc는 닫고 트리거로 포커스를 돌린다. Tab은 닫는다.
-- 바깥을 누르면 닫힌다. 항목을 고르면 닫히고 트리거에서 `ui-menu:select`가 올라온다(`detail.item`, `detail.value`, `detail.checked`).
+- 바깥을 누르면 닫힌다. 항목을 고르면 닫히고 트리거에서 `ui-menu:select`가 올라온다(`detail.item`, `detail.value`, `detail.checked`). 닫힐 때 포커스는 트리거로 돌아가지만, 선택 처리기가 대화상자를 여는 등 포커스를 다른 곳으로 옮겼으면 되돌리지 않는다.
 - 메뉴는 최상위 층에 떠 표·스크롤 상자에 잘리지 않고, CSS anchor positioning으로 트리거에 붙어 스크롤을 따라간다. 아래·오른쪽 자리가 모자라면 CSS가 위·끝 맞춤으로 뒤집는다. 처음부터 끝에 맞추려면 `ui-menu--end`.
 - 명령형: `Armatura.menu.open(트리거)`, `Armatura.menu.close(트리거)`.
 

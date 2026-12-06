@@ -14,7 +14,7 @@
 
 | | |
 | --- | --- |
-| 컴포넌트 | 92개. 기초·배치·탐색·동작·입력·상태·겹침·데이터·내용·사람, 그리고 화면 견본 7종 |
+| 컴포넌트 | <!-- count:components -->101<!-- /count -->개. 기초·배치·탐색·동작·입력·상태·겹침·데이터·내용·사람, 그리고 화면 견본 7종 |
 | 토큰 | 색·글자·간격·모서리·그림자·움직임을 `tokens.json` 하나에서 CSS 변수로 |
 | 테마 | 라이트·다크. 글자와 바탕의 대비는 `check_contrast.py`가 모든 쌍을 검사한다 |
 | 의존 | 없다. HTML 마크업 + `ui-` 클래스 + 프레임워크 없는 스크립트 하나 |
@@ -73,7 +73,7 @@ python3 scripts/build_tokens.py     # tokens.json → tokens.css
 python3 scripts/build_bundle.py     # src → components/bundle.*, 전체 목록
 python3 scripts/build_dist.py       # dist/ 합본
 python3 scripts/check_contrast.py   # 글자·바탕 대비 검사
-python3 scripts/brand.py "#EB4766"  # 대표색 하나로 brand 열 단계 만들기
+python3 scripts/brand.py "#E64885"  # 대표색 하나로 brand 열 단계 만들기
 ```
 
 ## 뼈대와 살
@@ -82,7 +82,7 @@ python3 scripts/brand.py "#EB4766"  # 대표색 하나로 brand 열 단계 만�
 | --- | --- | --- |
 | 뼈대 | 의미 토큰의 **이름**(`bg`·`surface`·`text`·`accent`·`success-text` …), 클래스 규약(`ui-<이름>`, `--<변형>`, `__<부분>`), 상태를 거는 속성(`aria-*`·`data-*`), 상태 색의 뜻, 접근성 규칙 | 바꾸지 않는다. 이것이 같아야 컴포넌트가 어느 제품에서나 그대로 맞는다 |
 | 살 | 토큰의 **값**(원시 팔레트·글꼴·모서리·그림자·움직임), 컴포넌트의 생김새 | 마음대로 바꾼다 |
-| 기본 스타일(Base) | 살의 첫 벌. 흰 바탕·회색 화면·검정 주 단추·체리 캔디 키 컬러·IBM Plex 글꼴·옅은 선으로 가르는 업무용 화면 | 그대로 써도 되고 통째로 갈아도 된다 |
+| 기본 스타일(Base) | 살의 첫 벌. 흰 바탕·회색 화면·검정 주 단추·체리 캔디 키 컬러·Pretendard 글꼴·옅은 선으로 가르는 업무용 화면 | 그대로 써도 되고 통째로 갈아도 된다 |
 
 - 스타일시트는 전부 `@layer armatura` 안에 있다. 제품 CSS를 이 층 밖에 쓰면 선택자 세기와 상관없이 제품 쪽이 이긴다. `!important`나 선택자 겹치기로 싸우지 않는다.
 - shadcn처럼 **가져가서 내 것으로 만든다.** `bundle.css`와 컴포넌트 마크업을 제품 저장소에 복사해 직접 고치는 것이 정상적인 사용법이다. 고칠 때도 뼈대 층의 이름은 지킨다.
@@ -95,8 +95,8 @@ python3 scripts/brand.py "#EB4766"  # 대표색 하나로 brand 열 단계 만�
 
 ## 변형하고 확장하는 법
 
-- **브랜드 색 바꾸기:** `brand-50`~`brand-900` 열 단계만 갈아 끼운다(`python3 scripts/brand.py "#대표색"`). `key`·`key-solid`·`key-text` 같은 의미 토큰은 이 단계를 가리키는 별칭이라 그대로 따라온다. 대표색이 `brand-400`이 되고, 세 조건을 지킨다: `brand-400`이 `neutral-950` 위 4.5:1 이상, `brand-500`이 흰 글자와 4.5:1 이상, `brand-600`이 흰 바탕 위 4.5:1 이상. 주 단추를 브랜드 색으로 칠하려면 `accent` 묶음을 `brand-*`로 다시 가리킨다.
-- **글꼴 바꾸기:** `type.families`의 `sans`(본문)·`display`(제목·큰 숫자)·`mono`(표지·코드·숫자) 세 줄만 바꾼다. 스타일 이름(`heading-1`, `body` …)은 그대로 둔다.
+- **브랜드 색 바꾸기:** `brand-50`~`brand-900` 열 단계만 갈아 끼운다(`python3 scripts/brand.py "#대표색"`). `key`·`key-solid`·`key-text` 같은 의미 토큰은 이 단계를 가리키는 별칭이라 그대로 따라온다. 대표색이 `brand-400`이 되고, 세 조건을 지킨다: `brand-400`이 `neutral-950` 위 4.5:1 이상, `brand-500`이 흰 글자와 4.5:1 이상, `brand-600`이 흰 바탕 위 4.5:1 이상. 대표색의 색상각은 `danger`와 30도 이상 떨어져야 한다. 더 가까우면 `brand.py`가 값을 쓰지 않고 종료 코드 1로 멈춘다(「색 — 두 층」). 주 단추를 브랜드 색으로 칠하려면 `accent` 묶음을 `brand-*`로 다시 가리킨다.
+- **글꼴 바꾸기:** `type.families`의 `sans`(본문·표지)·`display`(제목·큰 숫자)·`mono`(코드) 세 줄만 바꾼다. 스타일 이름(`heading-1`, `body` …)은 그대로 둔다. 화면에서 쓰는 클래스는 `ui-type-heading-1`, `ui-type-body`처럼 `ui-type-` 접두가 붙는다.
 - **모양 바꾸기:** 모서리를 더 둥글게, 그림자를 더 깊게 하려면 `radius-*`·`shadow-*` 값을 바꾼다. 컴포넌트 CSS는 손대지 않아도 따라온다.
 - **테마 더하기:** 새 테마는 의미 토큰만 다시 정의하는 블록 하나다. 원시 팔레트는 건드리지 않는다.
 
@@ -130,6 +130,49 @@ python3 scripts/brand.py "#EB4766"  # 대표색 하나로 brand 열 단계 만�
 - 날짜·시각은 한 제품 안에서 한 꼴로 통일하고, 한 함수에서 만든다. 기본 스타일의 꼴은 `10-15 16:46`(월-일 시:분), 연도가 필요한 기록에서만 `2026-10-15 16:46`이다.
 - 제품 이름은 공식 표기 그대로 쓴다(GitHub, Slack). 이모지를 장식으로 쓰지 않는다.
 
+## 조립 원칙
+
+- **기본값만으로 맞는다.** 부품을 어디에 붙여도 덮어쓰기 없이 높이·간격·글자 위계가 맞아야 한다. 예를 들어 머리 막대는 앱 틀 상단, 위 내비게이션, 서랍 머리, 휴대폰 메뉴 머리, 사이드바 이름 줄이 모두 `bar`(56px) 하나를 쓴다. 그래서 나란히 놓여도 구분선이 한 줄로 이어진다. 제품에서 어긋나 보이면 제품 CSS로 덮지 않고 이 저장소를 고친다.
+- **같은 역할은 같은 값이다.** 같은 관계의 요소 사이 간격은 같은 단계, 같은 역할의 글자는 같은 크기와 굵기다. 1~3px 어긋난 「거의 맞는」 정렬을 남기지 않는다.
+- **어려운 내용에서 깨지지 않는다.** 긴 이름, 0건, 수천 건, 오류, 390px 폭, 어두운 테마에서도 잘리거나 넘치거나 겹치지 않아야 한다. `examples/sample-site/`의 사이트들이 이 상황을 일부러 담고 있다.
+
+## 사람이 짠 화면처럼
+
+모델이 만든 화면에 유독 자주 나오고 사람 디자이너의 작업에는 드문 습관들이 있다. 하나하나가 틀린 것은 아니지만, 여럿이 겹치면 화면이 기계로 찍어 낸 것처럼 읽힌다. 근거는 전문 디자이너가 사람과 AI의 결과물을 블라인드로 고른 평가(Contra Labs Frontier Design, 2026-11)다. 이 평가에서는 규칙 점수가 높아도 이런 습관이 많은 쪽이 졌다. Armatura의 부품은 이 습관을 기본값으로 갖지 않는다. 화면을 조립할 때도 아래를 지킨다.
+
+**위계와 강조**
+
+- 제목 하나로 말한다. 제목 위의 작은 라벨(`overline`)은 제목에 없는 정보(날짜, 분류)가 있을 때만 쓰고, 제목을 되풀이하지 않는다. 제목 아래 작은 라벨·태그를 세 층 이상 쌓지 않는다. 위계는 제목과 본문 두 단계로 끝낸다.
+- 강조는 크기와 굵기의 위계로 한다. 제목 속 한 단어만 기울이거나 다른 색으로 칠하지 않는다.
+- 글자 크기는 정해진 단계(`type`)에서 고른다. 제목이 본문의 네 배를 넘는 것은 첫 화면의 결과 숫자나 이름 하나뿐이다.
+- 첫 화면에는 시선을 받을 것 하나(큰 숫자, 그림, 제목)에 힘을 준다. 모든 요소를 같은 무게로 늘어놓지 않는다.
+
+**묶음과 배치**
+
+- 모든 내용을 카드에 담지 않는다. 구역은 제목, 여백, 구분선으로 나눈다. `ui-card`는 눌리는 것이나 서로 바꿀 수 있는 항목(상품, 글, 요금제)에만 쓴다.
+- 구역에 01·02·03 번호를 붙이지 않는다. 번호는 실제 순서가 있는 절차(`ui-stepper`, 설치 단계)에만 쓴다.
+- 구역 제목은 왼쪽 정렬이 기본이다. 가운데 정렬은 첫 화면 한 구역이나 빈 상태처럼 홀로 선 블록에만 쓴다.
+- 똑같은 크기의 카드 세 개를 가로로 나란히 두는 배치를 습관으로 쓰지 않는다. 항목 수와 무게가 다르면 배치도 달라야 한다.
+- 장식으로 기울이지 않는다. 카드, 휴대폰 목업, 스티커를 비스듬히 놓는 것은 기울임에 뜻이 있을 때만 쓴다.
+
+**장식과 기호**
+
+- 단추와 링크 끝에 `→`·`↗`를 붙이지 않는다. 동사로 된 단추 글자로 충분하다. 바깥 사이트로 나가는 링크만 표시한다.
+- 독자가 쓰지 않는 기술 수치(상태 표시, 버전 번호, 좌표)를 장식으로 붙이지 않는다.
+- 곳곳에 작은 보조 문구를 달지 않는다. 보조 문구 없이 읽히게 본문을 고친다.
+- 보라·파랑 그라데이션 배경, 네온 강조색, 카드 왼쪽의 색 막대, 아이콘 대신 쓴 이모지를 쓰지 않는다. 색은 「색 — 두 층」의 역할대로 쓰고, 강조색은 한 화면에 한두 곳이다.
+
+**내용**
+
+- 제목은 무엇을 주는지 한 문장으로 쓴다. 「빠르게. 쉽게. 함께.」처럼 짧은 구절을 늘어놓은 슬로건으로 쓰지 않는다. 구역 라벨은 구역의 이름을 그대로 쓴다.
+- 혜택만 말하고 멈추지 않는다. 어떻게, 얼마나, 무엇으로 증명되는지까지 쓴다. 주장 하나에 근거 하나를 붙인다.
+- 지어낸 후기, 실적 숫자, 인증, 고객 로고를 넣지 않는다. 보기용 예시 내용이면 그렇다고 한 번 밝힌다.
+
+**취향**
+
+- 주제에서 출발한다. 색, 사진, 글꼴 변형은 그 제품의 세계에서 가져온다. 주제에 고유한 모양이 없으면(업무, 돈, 데이터) 분명한 시각 규칙 하나를 정해 끝까지 지킨다.
+- 대담함보다 마감이 먼저다. 눌림, 포커스, 꺼짐, 빈 상태, 오류, 바닥글까지 빈 데 없이 채운 화면이 반쯤 만든 대담한 화면을 이긴다.
+
 ## 시각 원칙(기본 스타일)
 
 ### 색 — 두 층
@@ -137,17 +180,29 @@ python3 scripts/brand.py "#EB4766"  # 대표색 하나로 brand 열 단계 만�
 토큰은 두 층이다. 원시 팔레트(`neutral-*`, `brand-*`)는 값을 담고, 의미 토큰(`bg`, `surface`, `text`, `accent` …)은 쓰임을 담는다. **화면 코드는 의미 토큰만 쓴다.** 원시 팔레트를 직접 쓰면 테마를 바꿀 때 그 자리만 따라오지 않는다.
 
 - 바탕은 흰색 한 장이 기본이다. 페이지 `bg`, 카드·표·입력 칸 `surface`, 대화상자·메뉴처럼 뜨는 것 `surface-raised`, 움푹한 자리(코드·읽기 전용 칸·스켈레톤) `surface-sunken`. 넓은 면에 색을 깔지 않는다.
+- 앱 틀(`AppShell`)의 사이드 영역만 회색 `bg-side`다. 본문은 흰 `bg` 그대로이고, 두 영역 사이에 선을 긋지 않는다. 사이드에서 지금 있는 메뉴 항목은 흰 면(`surface`)에 `shadow-xs`와 1px `border` 고리를 둔다. 회색 사이드 위의 hover 바탕은 `bg-side-hover`다(`surface-hover`는 회색 위에서 거의 보이지 않는다). 사이드바를 앱 틀 밖에 따로 쓰거나 휴대폰 서랍 안에 둘 때는 지금 항목이 회색 `accent-soft` 바탕이다. 서랍 면이 흰 `surface-raised`라 흰 면 강조가 보이지 않기 때문이다.
 - 글자는 세 단계다. 제목·본문 `text`, 보조 `text-2`, 메타·자리표시 `text-3`. 표 칸·목록 행처럼 읽어야 하는 값은 `text`이고, `text-2`는 설명 문장에만 쓴다. 옅은 글자가 많아지면 화면 전체가 흐려 보인다. 세 단계 모두 `bg`·`surface`·`surface-sunken` 위에서 4.5:1 이상이다. 꺼진 요소만 `text-disabled`를 쓴다.
 - 화면의 대부분은 회색이다. 바탕·면·선·글자가 모두 `neutral-*`에서 오고, 색은 상태와 브랜드 표시에만 남긴다.
 - `accent`(검정)는 주 동작 색이다. 주 단추·선택된 체크박스·켜진 스위치·탭 밑줄·진행 막대에 쓴다. 링크와 선택된 탭 글자는 `accent-text`(본문과 같은 잉크)이고, 글 안의 링크는 밑줄로 구분한다. 메뉴 항목·목록 행·사이드바·카드·타일처럼 덩어리째 눌리는 링크는 `<a>`여도 밑줄을 긋지 않는다. 생김새(바탕·테두리·올렸을 때 바뀜)가 이미 눌린다고 말하기 때문이다. 선택된 행·메뉴 항목의 바탕은 회색 `accent-soft`다.
-- `key`(체리 캔디 #EB4766)는 브랜드 키 컬러다. 면을 칠하지 않고, 회색 화면에서 **시선이 가야 할 강조 포인트**에만 켠다:
+- `key`(체리 캔디 #E64885, `oklch(64% 0.199 1)`)는 브랜드 키 컬러다. 면을 칠하지 않고, 회색 화면에서 **시선이 가야 할 강조 포인트**에만 켠다:
   - 진행 막대(`ui-progress`), 선택된 탭·상단 메뉴의 밑줄, 사이드바·하단 메뉴에서 지금 있는 곳의 아이콘
-  - 개수 배지(`ui-badge--count`), 새 소식 점(`ui-status-dot--key`), 스파크라인
-  - 차트에서 지금·강조 계열 하나(이번 달 선, 현재 막대). 비교 계열은 회색으로 둔다
+  - 개수 배지(`ui-badge--count`), 새 소식 점(`ui-status-dot--key`)
+  - 차트 하나에 한 곳. 비교 계열이 함께 있을 때의 지금 계열(가계부의 이번 달 선, 비교 계열은 회색), 또는 막대 하나(오늘·선택된 막대, `Chart`의 `highlight`)다. 계열이 하나뿐인 막대·선 차트와 스파크라인은 `data-1`로 그린다. 막대 30개나 선 전체를 체리로 칠하면 화면이 진해진다
   - 할인율·혜택 숫자 같은 한두 글자 강조(`key-text`)
   - 상세 화면에 하나뿐인 결정적 동작의 키 단추(`ui-btn--key`) — 「결제하기」「가입하기」 정도. 목록·설정·폼의 주 단추는 검정이다.
 - 체리를 넓은 면·제목·본문 글자·카드 바탕·주 단추·장식에 칠하지 않는다. 한 화면에서 키 컬러가 여러 곳에 보여도 하나하나는 작은 표시여야 한다.
-- 선은 세 단계다. 면을 가르는 장식 선은 `border`, 입력 칸·선택 상자·보조 단추의 테두리는 조금 더 진한 `border-strong`, 포인터가 올라가거나 작은 조작 요소(체크박스·라디오·스위치)처럼 옅으면 안 보이는 곳은 `border-hover`다. 기본 스타일은 테두리를 옅게 두고 상태가 바뀔 때만 진해진다.
+- `key`와 `danger`는 색상각(oklch hue)이 30도 이상 떨어져야 한다. 더 가까우면 개수 배지·진행 막대 같은 키 컬러 표시가 오류로 읽힌다. `python3 scripts/brand.py`가 두 테마에서 이 간격을 재고, 30도 미만이면 `tokens.json`을 고치지 않고 종료 코드 1로 끝낸다(`--force`로만 넘긴다). `check_contrast.py`도 같은 간격을 잰다. 기본 스타일은 두 테마 모두 32도 떨어져 있다.
+- **소비자 화면 프리셋.** 상점·가입처럼 손님이 보는 화면 묶음은 최상위 요소에 `data-preset="consumer"`를 달 수 있다. 그 안에서만 `accent`·`accent-hover`·`accent-pressed`가 `key-solid` 계열로, `text-on-accent`가 `text-on-key`로 바뀌어 주 단추가 체리 면이 된다. `accent-soft`·`accent-text`·`focus-ring`은 회색·잉크 그대로다. 기본값은 여전히 검정 주 단추이고, 프리셋은 고객 화면 묶음에만 건다. 업무 화면·설정·폼에 걸면 체리가 화면 곳곳의 주 단추를 칠해 위의 「작은 표시」 규칙이 깨진다. 샘플에서는 `examples/sample-site/store`만 이 프리셋을 쓴다.
+- 선은 네 단계다.
+
+  | 토큰 | 쓰는 곳 | 대비 |
+  | --- | --- | --- |
+  | `border` | 면을 가르는 장식 선 | 요구 없음 |
+  | `border-strong` | 보조 단추·태그·칩 테두리, `border`보다 진한 구분선 | 요구 없음(장식에 가까운 선) |
+  | `control-border` | 입력 칸·선택 상자·OTP·숫자 입력 칸, 체크박스·라디오·스위치·슬라이더 손잡이의 꺼진 윤곽 | `bg`·`bg-side`·`surface`·`surface-raised`·`surface-sunken` 위 3:1 이상(WCAG 1.4.11) |
+  | `border-hover` | 포인터가 올라간 조작 요소 | `control-border`보다 한 단계 진하다 |
+
+  입력 칸 테두리를 `border-strong`으로 칠하지 않는다. `check_contrast.py`는 `control-border`의 3:1을 검사하고, `border-strong`은 검사하지 않는다.
 - 차트 색은 하는 일로 고른다. 계열 구분은 `data-1`~`data-8`을 이 순서대로 고정해 쓰고(필터로 계열이 줄어도 남은 계열의 색은 바뀌지 않는다), 아홉째부터는 `data-other`(회색 「기타」)로 묶는다. 크기는 한 색상의 `data-seq-1`~`5`, 양·음은 `data-div-neg`·`data-div-mid`·`data-div-pos`. 상태 색(`success` 등)을 차트 계열로 쓰지 않는다. 이 팔레트는 dataviz 스킬의 검증된 기본값이며, 색만으로 계열을 구분하지 않도록 범례와 직접 라벨을 함께 둔다(자세히는 `Chart`).
 
 ### 상태 색 — 색 하나에 뜻 하나
@@ -169,9 +224,12 @@ python3 scripts/brand.py "#EB4766"  # 대표색 하나로 brand 열 단계 만�
 
 ### 글자
 
-- 세 역할이다. 제목·큰 숫자는 `font-display`(`display-lg`, `display`, `heading-*`), 본문은 `font-sans`(IBM Plex Sans KR), 표지·코드·자릿수 숫자는 `font-mono`(IBM Plex Mono, `overline`·`code`·`numeric`).
+- 세 역할이다. 제목·큰 숫자는 `font-display`(`display-lg`, `display`, `heading-*`), 본문은 `font-sans`(Pretendard), 코드는 `font-mono`(IBM Plex Mono, `code`)다. 자릿수를 맞추는 숫자(`numeric`)는 고정폭 글꼴이 아니라 본문 글꼴에 `tabular-nums`를 켠 것이다. `ui-type-numeric` 클래스는 `tabular-nums`까지 입히지만, `font: var(--type-numeric)` 축약은 `font-variant-numeric`을 담지 못한다. 그래서 부품·제품 CSS에서 축약을 쓰면 `font-variant-numeric: tabular-nums`를 따로 단다. 표지 글자(`overline`)는 한글이므로 본문 글꼴로 쓴다. 고정폭 글꼴에는 한글이 없어 한글 문장에 쓰면 낱말 사이가 벌어진다. 그래서 `mono` 스택은 한글이 나오면 Pretendard → Apple SD Gothic Neo → Malgun Gothic 순으로 받는다.
 - 스타일은 정해진 것에서 고른다: `display-lg`(56/60, 대시보드 맨 위 핵심 수치 하나), `display`, `heading-1`~`heading-3`, `title`, `body-lg`·`body`·`body-sm`, `label`·`label-sm`, `caption`, `overline`, `code`, `numeric`. 새 크기를 만들지 않는다.
-- 제품 CSS 는 글자 크기·줄 높이를 숫자로 쓰지 않고 변수로 쓴다. 스타일마다 `--type-<이름>-size`·`-line`·`-weight`, 자간이 있는 것(`display-lg`·`display`·`heading-1`~`3`·`overline`)은 `-tracking`, 그리고 한 줄로 쓰는 `--type-<이름>`(`<굵기> <크기>/<줄 높이> <글꼴>`)이 있다. 이름은 위 15개 스타일과 같다. `font: var(--type-body-sm)` 또는 `font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line)`. `font` 축약은 자간을 건드리지 않으니 자간이 있으면 `letter-spacing: var(--type-heading-2-tracking)`을 따로 쓴다. 크기와 줄 높이를 서로 다른 스타일에서 섞지 않는다(`-size`는 `body`, `-line`은 `body-sm` 같은 조합 금지). 값은 테마·폭에 따라 바뀌지 않아 `:root`에 한 번만 있다.
+- 제품 CSS 는 글자 크기·줄 높이를 숫자로 쓰지 않고 변수로 쓴다. 스타일마다 `--type-<이름>-size`·`-line`·`-weight`, 자간이 있는 것(`display-lg`·`display`·`heading-1`~`3`)은 `-tracking`, 그리고 한 줄로 쓰는 `--type-<이름>`(`<굵기> <크기>/<줄 높이> <글꼴>`)이 있다. 이름은 위 15개 스타일과 같다. `font: var(--type-body-sm)` 또는 `font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line)`. `font` 축약은 자간을 건드리지 않으니 자간이 있으면 `letter-spacing: var(--type-heading-2-tracking)`을 따로 쓴다. 크기와 줄 높이를 서로 다른 스타일에서 섞지 않는다(`-size`는 `body`, `-line`은 `body-sm` 같은 조합 금지). 값은 테마에 따라 바뀌지 않고 `:root`에 있다.
+- **좁은 화면(599px 이하)에서는 본문 두 단계만 커진다.** `body`가 14/22에서 16/24로, `body-sm`이 13/20에서 14/20으로 바뀐다. 390px 휴대폰에서 본문은 16px, 표 칸 글자는 14px이다. `:root` 변수는 컨테이너 쿼리로 바꿀 수 없어 화면 폭 `@media (max-width: 599.98px)`로 나눈다. 그래서 넓은 화면 안의 좁은 상자에서는 커지지 않는다. 변수를 읽는 부품은 따로 고치지 않아도 따라온다. 다른 스타일(`label`·`caption`·`heading-*`)은 폭과 상관없이 같다.
+- 마크업에서 스타일을 통째로 입히는 클래스는 `ui-type-display`, `ui-type-heading-1`, `ui-type-body`, `ui-type-label`, `ui-type-code` …처럼 `ui-type-` 접두가 붙고 `@layer armatura` 안에 있다. 값은 위 변수를 읽는다. 제품의 `.title`·`.label`·`.code` 같은 이름과 부딪치지 않는다. 접두 없는 옛 이름(`.title`, `.body` …)은 없앴다. 옛 이름을 쓰던 제품은 마크업을 `ui-type-*`로 바꾸거나, 바꾸는 동안 제품 CSS에 `.title { font: var(--type-title); }`처럼 필요한 줄만 둔다.
+- `hidden` 속성은 부품이 `display`를 정해 둔 곳(`ui-alert`·`ui-card`·`ui-btn`·`ui-stack` …)에서도 늘 감춘다(`00-base`의 전역 규칙, 층 안 `!important`). 보이려면 `hidden`을 뗀다. 브라우저 찾기에 열리는 `hidden="until-found"`는 뺀다.
 - 한글 본문에는 `word-break: keep-all`(`ui-root`가 건다), 제목에는 `text-wrap: balance`. 읽는 글은 `prose-max`(640px)에서 멈춘다. 줄을 맞추는 숫자는 `tabular-nums`.
 
 ### 간격 — 두 단계 리듬
@@ -208,11 +266,12 @@ python3 scripts/brand.py "#EB4766"  # 대표색 하나로 brand 열 단계 만�
 - **표식 줄 안의 조작 요소**(태그 줄 끝의 `+N`, 답 안의 근거 칩)는 단추 크기를 쓰지 않고 그 줄의 표식 높이·모서리를 따른다. 누를 수 있다는 것은 바탕 없는 테두리로만 알린다. 한 줄에 크기가 다른 상자가 섞이지 않게 한다.
 - 표식은 조작보다 진해 보이지 않는다. 배지·태그 글자는 500이고, 꺼진 단추도 테두리를 남겨 회색 배지와 헷갈리지 않게 한다.
 - 손가락으로 누르는 화면의 주 동작은 `control-lg`다.
+- **손가락 화면(`pointer: coarse`)에서는 높이 토큰 둘이 커진다.** `control-md`가 40에서 44px, `control-sm`이 32에서 36px이 된다. `control-xs`(28)와 `control-lg`(48)는 그대로다. 폭과 상관없이 기기의 포인터로 가른다. 아이콘 단추(`ui-btn--icon`)와 `ui-btn--xs`는 보이는 크기를 두고 누름 범위만 44px로 넓힌다.
 
 ### 면과 그림자
 
 - 평소 면은 그림자 없이 `border`로 가른다. 누르지 않는 묶음은 카드로 감싸기보다 절 제목과 구분선으로 나누고, 카드 모양은 눌리는 것에 우선 쓴다. 옆줄 강조(왼쪽 색 막대)는 쓰지 않는다.
-- 그림자는 떠 있는 것에만 한 겹이다: 메뉴·툴팁·토스트 `shadow-md`, 대화상자·서랍 `shadow-lg`. 눌리는 카드의 hover만 `shadow-sm`을 더한다.
+- 그림자는 떠 있는 것에만 한 겹이다: 메뉴·툴팁·토스트 `shadow-md`, 대화상자·서랍 `shadow-lg`. 눌리는 카드의 hover만 `shadow-sm`을 더한다. 예외는 회색 `bg-side` 위에서 지금 항목을 띄우는 `shadow-xs` 하나다. 이 그림자를 흰 바탕 위의 평소 면(카드·표·목록)에 쓰지 않는다.
 - 어두운 테마에서는 뜨는 면을 한 단계 밝은 바탕(`surface-raised`)으로 띄운다. 토큰이 이미 그렇게 짜여 있다.
 - 겹침 순서는 `z-sticky` < `z-dropdown` < `z-overlay` < `z-modal` < `z-toast` < `z-tooltip`이다.
 
@@ -228,7 +287,17 @@ python3 scripts/brand.py "#EB4766"  # 대표색 하나로 brand 열 단계 만�
 
 ### 상태 표시(조작 요소)
 
-- hover는 바탕을 한 단계(`surface-hover`), 누름은 두 단계(`surface-pressed`) 바꾼다. 주 단추는 `accent-hover`·`accent-pressed`다. 카드는 바탕 대신 테두리(`border` → `border-strong`)로 알린다.
+- hover는 바탕을 한 단계(`surface-hover`), 누름은 두 단계(`surface-pressed`) 바꾼다. 칠한 단추는 바탕 토큰마다 hover·누름 짝이 있다.
+
+  | 단추 | 바탕 | hover | 누름 | 글자 |
+  | --- | --- | --- | --- | --- |
+  | 주(`--primary`) | `accent` | `accent-hover` | `accent-pressed` | `text-on-accent` |
+  | 키(`--key`) | `key-solid` | `key-solid-hover` | `key-solid-pressed` | `text-on-key` |
+  | 위험(`--danger`) | `danger` | `danger-hover` | `danger-pressed` | `text-on-danger` |
+
+  카드는 바탕 대신 테두리(`border` → `border-strong`)로 알린다.
+- **hover는 hover가 되는 기기에서만 그린다.** hover 바탕·테두리·밑줄은 `@media (hover: hover)` 안에 둔다. 손가락 화면은 누른 뒤에도 `:hover`가 남아, 감싸지 않으면 방금 누른 행이 계속 칠해져 보인다. 대신 손가락 화면에서도 누르는 동안(`:active`)의 모양은 보인다. 행·메뉴 항목·탭·날짜 칸은 누르는 동안 `surface-pressed`를 칠한다.
+- **누름은 작게 줄어든다.** 단추(`ui-btn`)·토글 단추·분할 선택 칸·필터 칩은 `:active`에서 `scale: var(--scale-medium)`(0.97)이다. 꺼진 단추와 `aria-busy="true"` 단추는 줄지 않는다.
 - 키보드 포커스는 모든 요소가 같다: `focus-ring` 2px 실선, 오프셋 2px. `:focus-visible`에만 그리고, 지우지 않는다.
 - 꺼짐은 `surface-sunken` 바탕과 `text-disabled` 글자다. 흐리게(opacity) 만들지 않는다.
 - 오류는 `aria-invalid="true"`로 걸고, 테두리 `danger`와 그 아래 `danger-text` 문장이 같이 간다.
@@ -258,7 +327,7 @@ python3 scripts/brand.py "#EB4766"  # 대표색 하나로 brand 열 단계 만�
 
 - 닫을 때가 열 때보다 빠르다. 사람은 닫은 뒤를 기다리지 않는다.
 - `opacity`·`transform`·`filter`만 움직인다. 너비·높이·위치(레이아웃)를 직접 움직이지 않고, `transition: all`을 쓰지 않는다.
-- 움직이는 것은 상태가 바뀐 것뿐이다. 데이터를 읽는 그림(차트·흐름도·표)은 움직이지 않는다. `prefers-reduced-motion: reduce`에서는 전부 끈다(`ui-root`가 건다).
+- 움직이는 것은 상태가 바뀐 것뿐이다. 데이터를 읽는 그림(차트·흐름도·표)은 움직이지 않는다. `prefers-reduced-motion: reduce`에서는 옮김·커짐·흐림을 끄고 투명도·색 변화만 남긴다. `ui-root`가 `distance-*`를 0, `scale-*`를 1, `blur-*`를 0으로 덮고 전환 길이를 `duration-quick` 하나로 맞춘다. 이 토큰을 읽는 부품은 따로 고치지 않아도 따라온다.
 - 나가는 움직임은 `data-state="closing"`으로 건다. 스크립트는 `Armatura.motion.leave(el, done)`으로 그 움직임이 끝난 뒤 요소를 치운다.
 
 ### 배치
@@ -267,11 +336,15 @@ python3 scripts/brand.py "#EB4766"  # 대표색 하나로 brand 열 단계 만�
 - 본문 영역은 `content-max`(1200px)에서 멈춘다. `AppShell`이 기본으로 그렇게 둔다. 480px 이하에서 대화상자는 아래에서 올라오는 시트(`ui-overlay--sheet`)가 된다.
 - 내용을 접어 숨기지 않는 것이 기본이다. 훑기 좋게 하려면 소제목과 개요 목록을 쓴다.
 - 묶음 간격은 요소마다 margin을 주지 않고 부모의 `gap`으로 준다.
+- 좁은 폭 규칙은 부품 기본값에 들어 있다. 부품 안의 배치는 컨테이너 쿼리로 자기 폭을 보고 바뀌고, `:root` 토큰처럼 컨테이너로 바꿀 수 없는 것만 화면 폭 `@media`를 쓴다. 좁은 폭에서 모양이 바뀌는 부품은 390px에서 무엇이 바뀌는지를 자기 README에 적었다. 목록 화면을 390px에서 짜는 법은 `patterns.md`의 「390px 목록 화면」이다.
 
 ## 접근성
 
 - 글자 대비는 두 테마 모두 4.5:1 이상(24px 이상 제목은 3:1), 포커스 링·뜻을 가진 아이콘은 3:1 이상이다.
-- **알고 넘어가는 예외:** 입력 칸·선택 상자 테두리(`border-strong`)는 옅게 두어 흰 바탕 위 약 1.5:1이라 WCAG 1.4.11(조작 경계 3:1)에 못 미친다. 대신 모든 입력 칸에 보이는 라벨이 있고, hover에 `border-hover`, 포커스에 `focus-ring`으로 진해진다. 공공·접근성 인증이 필요한 제품은 `border-strong`을 `neutral-400` 이상으로 올린다. 기본 스타일 값은 이 기준으로 검사해 두었다. 값을 바꾸거나 테마를 더하면 같은 쌍을 다시 잰다.
+- 입력 칸·선택 상자·체크박스·라디오·스위치의 꺼진 윤곽은 `control-border`이고, 두 테마의 모든 바탕(`bg`·`bg-side`·`surface`·`surface-raised`·`surface-sunken`) 위 3:1 이상이다(WCAG 1.4.11). `check_contrast.py`가 이 쌍을 검사하고 예외를 두지 않는다. 값을 바꾸거나 테마를 더하면 같은 검사를 다시 돌린다.
+- 고대비 모드(`forced-colors: active`)를 지원한다. 선택·켜짐 상태는 시스템 색 `SelectedItem` 윤곽으로, 포커스는 `Highlight`로 보인다. 바탕색에만 기댄 상태 표시가 사라지지 않게 한다.
+- 손가락 화면(`pointer: coarse`)에서 기본 단추·입력 칸은 `control-md` 44px이다. 아이콘 단추와 `xs` 단추는 보이는 크기를 두고 누름 범위만 44px로 넓힌다. 남은 한계: 태그 지우기 단추(16px)와 슬라이더 손잡이(18px)는 이웃 요소와 겹쳐 누름 범위를 넓히지 않았다(각 부품 README).
+- 움직임 줄이기(`prefers-reduced-motion: reduce`)에서는 투명도·색 변화만 남는다(「움직임」).
 - 누르는 것은 실제 `button`·`a`·`input`으로 만든다. `div`에 클릭을 달아야 하면 `role`, `tabindex="0"`, Enter·Space 처리를 함께 단다.
 - 모든 입력 칸에는 보이는 `label`이 있다. 도움말과 오류는 `aria-describedby`로 칸에 잇는다. 화면 낭독기에만 읽힐 글자는 `ui-sr-only`로 단다.
 - 대화상자·서랍·시트는 `<dialog>`를 `showModal()`로 열고 `aria-labelledby`(또는 `aria-label`)를 `<dialog>`에 단다. 뒤 문서 비활성, 포커스 가두기와 복귀, Esc는 브라우저가 한다.
@@ -289,9 +362,16 @@ python3 scripts/brand.py "#EB4766"  # 대표색 하나로 brand 열 단계 만�
 - 글자 없는 아이콘 단추(`ui-btn--icon`)에는 `aria-label`을 달고 툴팁으로 이름을 보인다. 장식 아이콘은 `aria-hidden="true"`다.
 - 로고와 마스코트는 뼈대에 없다. 제품이 자기 파일로 넣는다.
 
+## 사진
+
+- 사람은 머리글자 아바타가 기본이다(`Avatar`의 머리글자 변형). 얼굴 사진은 그 사람이 직접 올린 사진이 있을 때만 쓴다. 지어낸 인물 사진이나 남의 얼굴 사진을 자리 채우기로 넣지 않는다.
+- 상품 사진은 실제 상품과 맞는 것만 쓴다. 이름은 「가죽 지갑」인데 사진이 다른 물건이면 손님은 사진을 믿고, 화면 전체를 믿지 않게 된다. 맞는 사진이 없으면 중립 자리표시를 쓴다. 자리표시는 `ui-aspect`(1:1) 상자에 `surface-sunken` 바탕과 회색 아이콘 하나다.
+- 사진에는 무엇이 찍혔는지 `alt`를 단다. 장식 사진만 `alt=""`다.
+- 현재 상태: 샘플 사이트의 상품 사진은 아직 바꾸지 않았다. `examples/sample-site/shared/images.js`가 picsum.photos 사진을 번호로 고정해 쓰는데, 일부는 상품과 다르다(예: 「분청 접시」 자리에 샐러드 그릇 사진). 사진이 저장소 밖에 있어 인터넷이 없으면 빈다. 맞는 사진 원천을 구하면 저장소 안 사진으로 바꾼다.
+
 ## 컴포넌트
 
-모두 92개다(맨 앞의 전체 목록 카드 `Catalog` 제외). 묶음은 디자인 시스템 페이지의 분류와 같다.
+모두 <!-- count:components -->101<!-- /count -->개다(맨 앞의 전체 목록 카드 `Catalog` 제외). 이 숫자는 `scripts/build_catalog.py`가 `components/` 폴더를 세어 채운다. 묶음은 디자인 시스템 페이지의 분류와 같다.
 
 ### 기초
 
@@ -336,6 +416,7 @@ python3 scripts/brand.py "#EB4766"  # 대표색 하나로 brand 열 단계 만�
 
 | 이름 | 한 줄 |
 | --- | --- |
+| `ActionBar` | 화면의 주 동작 단추 1~2개를 담는 줄이다. 768px 미만에서는 화면 바닥에 붙는다. |
 | `Button` | 동작을 일으키는 단추. |
 | `ButtonGroup` | 이음매를 붙인 단추 묶음. |
 | `SegmentedControl` | 값 하나를 고르는 알약 선택 칸. |
@@ -448,13 +529,17 @@ python3 scripts/brand.py "#EB4766"  # 대표색 하나로 brand 열 단계 만�
 | --- | --- |
 | `Avatar` | 사람이나 팀의 얼굴 사진 또는 머리글자를 동그랗게 보이는 표시이며, 겹친 묶음도 있다. |
 
-각 컴포넌트의 마크업은 `components/<이름>/preview.html`이 보여 주고, 언제 쓰고 무엇을 넘기는지는 같은 폴더의 `README.md`가 말한다. 반복 문제의 해법은 `patterns.md`, 표준 문구는 `copy.md`, 다른 프로젝트·아티팩트에서 가져다 쓰는 법은 `USING.md`에 있다.
+각 컴포넌트의 마크업은 `components/<이름>/preview.html`이 보여 주고(브라우저로 바로 열어도 된다. 파일로 열면 `components/standalone.js`가 `tokens.css`·`bundle.*`를 불러온다), 언제 쓰고 무엇을 넘기는지는 같은 폴더의 `README.md`가 말한다. 반복 문제의 해법은 `patterns.md`, 표준 문구는 `copy.md`, 다른 프로젝트·아티팩트에서 가져다 쓰는 법은 `USING.md`에 있다.
 
 ## 행동(스크립트)
 
 `components/bundle.js`는 프레임워크 없는 스크립트 하나이고, `window.Armatura`를 만든다. 생김새는 CSS만으로 되고, 열고 닫기·키보드·포커스 같은 행동만 이 스크립트가 맡는다.
 
 - 마크업에 `data-ui="<이름>"`을 달면 행동이 자동으로 붙는다. 나중에 들어온 요소에도 붙는다. 여는 단추는 `data-ui-open="<대상 id>"`, 닫는 단추는 `data-ui-close`다.
+- 컴포넌트가 올리는 이벤트 이름은 `ui-<부품>:<사건>`이다(예: `ui-tabs:change`, `ui-dialog:open`, `ui-datatable:bulk`). 2026-12-05 전의 붙임표 이름(`ui-tabs-change`, `ui-dialog-open`, `date-input:change` 등)은 한동안 함께 오르지만 다음 큰 판에서 뺀다.
+- **기준 시각.** 「오늘」(Calendar·DateInput·DateRangeInput)과 상대 시각(Timestamp)은 기기 시계가 기본이다. 샘플·스크린샷처럼 시각을 고정하려면 `Armatura.config({ now: "2026-12-04T14:00:00+09:00" })`(Date·밀리초·ISO 글자·함수) 또는 `<html data-ui-now="…">`를 준다. 부품 하나만이면 날짜 부품에 `data-today="2026-12-05"`, Timestamp에 `data-now="…"`(요소나 조상)를 단다. `Armatura.now()`가 지금 쓰는 기준 시각을 돌려준다.
+- **오류 문장 자리.** 모든 부품의 오류 문장(`ui-field__error`)은 필드 묶음 `ui-field`의 맨 끝, 도움말 아래에 붙는다. 부품이 입력 칸에 `setCustomValidity`로 오류를 걸면 `data-ui="field-validate"` 폼이 제출 때 그 오류를 알아본다.
 - 명령형으로도 부른다: `Armatura.dialog.open('id')`, `Armatura.toast.show({ tone: 'success', title: '저장했습니다' })`.
 - React·Vue 같은 프레임워크를 쓰면 이 스크립트 대신 그 프레임워크의 접근성 라이브러리(Radix 등)를 쓰고, 클래스와 토큰만 가져가도 된다. 뼈대는 클래스와 토큰이고, 스크립트는 기본 살이다.
 - 새 행동은 `Armatura.register('<이름>', el => { … return cleanup })`로 더한다.
+- **문법과 묶음.** JS는 ES2022 문법으로 쓴다(`var` 대신 `let`·`const`, 화살표 함수, 템플릿 문자열, `??`·`?.`). 근거: CSS가 요구하는 브라우저 하한(`:has()`·`@container` — Chrome 105·Safari 16·Firefox 121 이상)과 같다. 모듈이 아니라 전역 스크립트(IIFE)로 묶는 것은 `file://`로 열기 위해서다. `python3 scripts/check_js_syntax.py`가 `var`가 다시 들어오면 실패시킨다.

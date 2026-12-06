@@ -1,0 +1,59 @@
+/* 제품 층. 이 샘플에만 있는 배치만 둔다. 값은 토큰에서만 가져온다.
+   Armatura 의 결함을 여기서 덮어 가리지 않는다 — 이 샘플은 결함을 찾는 기준 화면이다. */
+@layer armatura, product;
+
+@layer product {
+  html, body { height: 100%; margin: 0; }
+  .ui-app-shell { height: 100vh; height: 100dvh; }
+
+  /* 제목 속 숫자 */
+  .app-num { font-variant-numeric: tabular-nums; }
+
+  /* 주문 상세 서랍: 절 간격, 맨 위 상태 줄 */
+  .app-detail { display: grid; gap: var(--space-24); }
+  .app-detail__status { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); color: var(--text-2); }
+
+  /* 상품 썸네일: AspectRatio 1:1 을 40px 로 줄인다. 이름 옆 장식이라 줄어들지 않게 고정 */
+  .app-thumb { width: var(--space-40); flex: none; border-radius: var(--radius-md); }
+  .app-thumb .ui-aspect__placeholder > .ui-icon { width: var(--icon-md); height: var(--icon-md); }
+  .app-product { display: flex; align-items: center; gap: var(--space-12); min-width: 0; }
+  .app-product__text { display: grid; min-width: 0; }
+
+  /* 상태 거르기 태그 앞의 색 점: 표의 상태 Badge 와 같은 색으로 상태를 알아보게 한다 */
+  .app-tone-dot { width: var(--space-6); height: var(--space-6); flex: none; border-radius: var(--radius-full); background: var(--text-3); }
+  .app-tone-dot--info { background: var(--info); }
+  .app-tone-dot--warning { background: var(--warning); }
+  .app-tone-dot--danger { background: var(--danger); }
+  .app-tone-dot--success { background: var(--success); }
+
+  /* 주문 목록 도구 줄: 데이터 표 도구 줄 안의 FilterBar 가 한 줄을 다 쓴다. 좁은 폭 접기는 FilterBar 가 자기 폭(600px 미만)으로 정한다 */
+  .app-toolbar-bar { flex: 1 1 100%; min-width: 0; }
+
+  /* 주문 상세 칸(1024px 이상, 앱 틀 __detail): 머리 아래를 본문(스크롤)과 바닥 단추 줄로 나눈다.
+     상세 내용 노드는 서랍과 같은 것을 옮겨 쓰므로(shared/detail-host.js) 서랍의 본문·바닥 클래스가 그대로 붙어 온다 */
+  .app-pane:not([hidden]) { display: flex; flex-direction: column; overflow: hidden; }
+  .app-pane__slot { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  /* 칸 폭(320px)에서는 주문 상품을 표 대신 목록으로 보인다 */
+  .app-pane .app-lines { display: block; }
+  .app-pane .app-lines-table { display: none; }
+
+  /* 좁은 화면(767px 아래): 주문 일시는 상대 시간만, 서랍의 주문 상품은 목록으로 */
+  .app-lines { display: none; }
+  .app-line__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-8); font-variant-numeric: tabular-nums; }
+  @media (max-width: 767px) {
+    .app-wide-line { display: none; }
+    .app-lines { display: block; }
+    .app-lines-table { display: none; }
+  }
+
+  /* 오늘 현황의 주 동작: 넓은 화면은 제목 줄 오른쪽, 앱 틀 767px 이하에서는 본문 바닥의 ActionBar */
+  .app-narrow-bar { display: none; }
+  @container ui-app-shell (max-width: 767px) {
+    .app-narrow-bar { display: flex; }
+    .app-wide-actions { display: none; }
+  }
+
+  /* 위험 구역 줄 */
+  .app-danger { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-16);
+    padding: var(--space-16); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+}

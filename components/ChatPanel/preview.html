@@ -2,10 +2,12 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script src="../standalone.js"></script>
 <title>ChatPanel — preview</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
   body { margin: 0; min-height: 100vh; padding: var(--space-16); background: var(--bg); }
   .pv-page { max-width: 520px; display: grid; gap: var(--space-8); font: 400 14px/22px var(--font-sans); color: var(--text-2); }
@@ -43,15 +45,16 @@
   </div>
 </section>
 <script>
-document.addEventListener("ui-composer:send", function (e) {
-  var list = document.getElementById("pv-ask-log"), comp = e.target;
-  var intro = list.querySelector(".ui-chat__intro"); if (intro) intro.remove();
+document.addEventListener("ui-composer:send", e => {
+  const list = document.getElementById("pv-ask-log"), comp = e.target;
+  const intro = list.querySelector(".ui-chat__intro"); if (intro) intro.remove();
   Armatura.chat.append(list, { mine: true, text: e.detail.text, time: "14:25" });
   Armatura.composer.setStreaming(comp, true);
-  var m = Armatura.chat.append(list, { author: "도우미", time: "14:25", text: "" });
-  var t = m.querySelector(".ui-chat__text"), words = "미리보기라 실제 자료를 읽지는 않습니다. 답은 이렇게 한 글자씩 흘러나옵니다.".split(" "), i = 0;
-  var caret = document.createElement("span"); caret.className = "ui-chat__caret"; t.appendChild(caret);
-  var timer = setInterval(function () {
+  const m = Armatura.chat.append(list, { author: "도우미", time: "14:25", text: "" });
+  const t = m.querySelector(".ui-chat__text"), words = "미리보기라 실제 자료를 읽지는 않습니다. 답은 이렇게 한 글자씩 흘러나옵니다.".split(" ");
+  let i = 0;
+  const caret = document.createElement("span"); caret.className = "ui-chat__caret"; t.appendChild(caret);
+  const timer = setInterval(() => {
     if (i >= words.length) { clearInterval(timer); caret.remove(); Armatura.composer.setStreaming(comp, false); return; }
     caret.before(document.createTextNode((i ? " " : "") + words[i++]));
   }, 140);

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko" data-ui-now="2026-12-04T14:00:00+09:00">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이번 달 — 살림 가계부</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../tokens.css">
+<link rel="stylesheet" href="../../../components/bundle.css">
+<link rel="stylesheet" href="../shared/tab-bar.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body class="ui-root">
+<div class="ui-app-shell ui-app-shell--rail" data-ui="app-shell" data-page="index" data-title="이번 달">
+  <a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
+  <div class="ui-app-shell__grid">
+    <div class="ui-app-shell__side" data-shell="side"></div>
+    <header class="ui-app-shell__top" data-shell="top"></header>
+    <main class="ui-app-shell__main" id="main" tabindex="-1">
+      <div id="view">
+        <div class="ui-stack ui-stack--24" aria-hidden="true">
+          <span class="ui-skeleton ui-skeleton--title"></span>
+          <span class="ui-skeleton ui-skeleton--text"></span>
+          <div class="ui-grid ui-grid--3"><span class="ui-skeleton ui-skeleton--block"></span><span class="ui-skeleton ui-skeleton--block"></span><span class="ui-skeleton ui-skeleton--block"></span></div>
+          <span class="ui-skeleton ui-skeleton--block"></span>
+        </div>
+        <span class="ui-sr-only">불러오는 중</span>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="../shared/sample-link.js"></script>
+<script src="../shared/tab-bar.js"></script>
+<script src="assets/shell.js"></script>
+<script src="../../../components/bundle.js"></script>
+<script src="../shared/lib/faker-ko-10.6.0.min.js"></script>
+<script src="../shared/images.js"></script>
+<script src="assets/data/catalog.js"></script>
+<script src="assets/data/generate.js"></script>
+<script src="assets/app.js"></script>
+<script>
+App.boot((data, view, m) => {
+  const F = Armatura.format, H = FinanceData.helpers, esc = App.esc, NOW = data.NOW;
+
+  if (!data.transactions.length) {
+    view.innerHTML = `<div class="ui-stack ui-stack--24"><div class="ui-heading-group"><h2 class="ui-heading ui-heading--1">가계부를 시작합니다</h2><p class="ui-heading__desc">${m.m}월 거래가 아직 없습니다. 거래를 적고 분류별 예산을 정하면 이 화면에 남은 예산과 지출 흐름이 보입니다. 가구와 거래는 모두 예시 데이터입니다.</p></div>${App.emptyState({ icon: "receipt", title: "아직 적은 거래가 없습니다", text: "오늘 쓴 돈부터 적어 보세요. 카드 문자를 보고 금액과 가게 이름만 넣으면 됩니다.",
+  action: '<a class="ui-btn ui-btn--primary" href="transactions.html?add=1"><i class="ui-icon" data-icon="plus"></i>첫 거래 추가</a><a class="ui-btn ui-btn--secondary" href="budget.html">예산 정하기</a>' })}</div>`;
+    return;
+  }
+
+  const T = m.totals, P = m.prev;
+  const spent = T.expense, left = m.budgetTotal - spent;
+  const usedPct = m.budgetTotal ? spent / m.budgetTotal : 0;
+  const monthPct = (m.d - 1 + (NOW - H.dayStart(NOW)) / H.DAY) / m.days;
+
+  const title = left >= 0
+    ? `남은 예산 <span class="app-num">${F.number(left)}</span>원`
+    : `예산을 <span class="app-num">${F.number(-left)}</span>원 넘었습니다`;
+  const desc = `${m.m}월 예산 ${App.won(m.budgetTotal)} 가운데 ${App.won(spent)}을 썼습니다. ${left > 0 ? `남은 ${m.left}일 동안 하루 ${App.won(Math.floor(left / m.left / 10) * 10)}씩 쓸 수 있습니다.` : `남은 ${m.left}일은 꼭 필요한 지출만 적어 둡니다.`} 가구와 거래는 모두 예시 데이터입니다.`;
+
+  function delta(now, before, goodWhenUp) {
+    if (before === 0 && now === 0) return '<div class="ui-stat__delta"><span>변화 없음</span><span class="ui-stat__vs">지난달 같은 기간과</span></div>';
+    if (before === 0) return '<div class="ui-stat__delta"><span class="ui-stat__vs">지난달 같은 기간에는 0원</span></div>';
+    const d = (now - before) / before;
+    if (d === 0) return '<div class="ui-stat__delta"><span>같음</span><span class="ui-stat__vs">지난달 같은 기간과</span></div>';
+    const good = (d > 0) === goodWhenUp;
+    return `<div class="ui-stat__delta ui-stat__delta--${good ? "success" : "danger"}"><i class="ui-icon" data-icon="${d > 0 ? "arrow-up" : "arrow-down"}"></i><span>${F.percent(Math.abs(d), { decimals: 1 })}</span><span class="ui-stat__vs">지난달 같은 기간보다</span></div>`;
+  }
+  function stat(label, n, extra) {
+    return `<div class="ui-stat"><div class="ui-stat__label">${label}</div><div class="ui-stat__value"><span class="ui-stat__number">${F.number(n)}</span><span class="ui-stat__unit">원</span></div>${extra}</div>`;
+  }
+  const saveRate = T.income ? T.saving / T.income : null;
+
+  const overAlert = m.over.length ? `<div class="ui-alert ui-alert--warning ui-alert--outline" role="status"><i class="ui-icon" data-icon="warning"></i><div class="ui-alert__body"><div class="ui-alert__title">예산을 넘은 분류가 ${m.over.length}개 있습니다</div><div class="ui-alert__text">${m.over.map(o => `${esc(o.cat)} ${App.won(o.spent)}(예산 ${App.won(o.budget)}${o.budget ? `, ${App.won(o.over)} 넘음` : ""})`).join(" · ")}</div><div class="ui-alert__actions"><a class="ui-btn ui-btn--secondary ui-btn--sm" href="budget.html">예산 고치기</a><a class="ui-btn ui-btn--ghost ui-btn--sm" href="transactions.html?cat=${encodeURIComponent(m.over.map(o => o.cat).join(","))}&from=${H.isoDay(m.start + 12 * H.HOUR)}">거래 보기</a></div></div></div>` : "";
+  const incomeAlert = T.income === 0 ? `<div class="ui-alert" role="status"><i class="ui-icon" data-icon="info"></i><div class="ui-alert__body"><div class="ui-alert__title">${m.m}월에 들어온 돈이 아직 없습니다</div><div class="ui-alert__text">지난달 이맘때는 ${App.won(P.income)}이 들어왔습니다. 수입이 없으면 저축률은 계산하지 않습니다.</div></div></div>` : "";
+
+  const upcoming = H.upcoming(NOW, 14);
+  /* 고정 지출은 시각이 아니라 날짜로 센다: 내일, 3일 뒤 */
+  function daysAway(t) { const n = Math.round((H.dayStart(t) - H.dayStart(NOW)) / H.DAY); return n === 1 ? "내일" : `${n}일 뒤`; }
+  const upSum = upcoming.reduce((s, u) => s + u.amount, 0);
+  const recent = data.transactions.slice(0, 6);
+
+  view.innerHTML =
+    `<div class="ui-stack ui-stack--32"><div class="ui-stack ui-stack--16"><div class="ui-heading-group"><div class="ui-heading-row"><h2 class="ui-heading ui-heading--display">${title}</h2><div class="ui-heading-row__actions"><a class="ui-btn ui-btn--secondary" href="budget.html">예산 고치기</a><a class="ui-btn ui-btn--primary" href="transactions.html?add=1"><i class="ui-icon" data-icon="plus"></i>거래 추가</a></div></div><p class="ui-heading__desc">${desc}</p></div><div class="ui-progress-field"><div class="ui-progress-field__head"><span class="ui-progress-field__label" id="p-used">예산 사용(달은 ${F.percent(monthPct)} 지남)</span><span class="ui-progress-field__value">${F.percent(usedPct, { decimals: 1 })}</span></div><div class="ui-progress-track"><div class="ui-progress${usedPct > 1 ? " ui-progress--danger" : usedPct > monthPct ? " ui-progress--warning" : ""}" role="progressbar" aria-labelledby="p-used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(Math.min(1, usedPct) * 100)}" style="--_v:${Math.min(1, usedPct).toFixed(3)}"><div class="ui-progress__bar"></div></div><span class="ui-progress__mark" style="--_at:${(monthPct * 100).toFixed(1)}" aria-hidden="true"><span class="ui-progress__mark-label">오늘</span></span></div></div></div><div class="ui-stat-group ui-stat-group--joined" data-format="exact">${stat("수입", T.income, delta(T.income, P.income, true))}${stat("지출", T.expense, delta(T.expense, P.expense, false))}${stat("저축", T.saving, delta(T.saving, P.saving, true))}<div class="ui-stat"><div class="ui-stat__label">저축률</div><div class="ui-stat__value"><span class="ui-stat__number">${saveRate == null ? "—" : F.percent(saveRate, { decimals: 1 })}</span></div><div class="ui-stat__delta"><span class="ui-stat__vs">${saveRate == null ? "수입이 없어 계산하지 않음" : "수입 가운데 저축한 몫"}</span></div></div></div>${overAlert || incomeAlert ? `<div class="ui-stack ui-stack--12">${overAlert}${incomeAlert}</div>` : ""}<div class="ui-grid ui-grid--12 ui-grid--gap-24 ui-grid--top"><div class="ui-grid__span-7" id="chart-trend" data-ui="chart"></div><div class="ui-grid__span-5" id="chart-cat" data-ui="chart"></div></div><div class="ui-grid ui-grid--12 ui-grid--gap-24 ui-grid--top"><section class="ui-grid__span-5 ui-section" aria-labelledby="t-up"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h3 class="ui-section__title" id="t-up">다가오는 고정 지출</h3><span class="ui-section__count">${upcoming.length}</span></div><p class="ui-section__desc">앞으로 2주 동안 약 ${App.won(upSum)}이 나갑니다.</p></div></div>${upcoming.length ? `<ul class="ui-list ui-list--divided ui-list--card">${upcoming.map(u => `<li><div class="ui-list__row"><span class="ui-list__leading"><i class="ui-icon" data-icon="calendar-blank"></i></span><span class="ui-list__body"><span class="ui-list__title">${esc(u.name)}</span><span class="ui-list__description">${App.dayLabel(u.ts)}(${daysAway(u.ts)}) · ${esc(u.pay)} · ${esc(u.cat)}</span></span><span class="ui-list__meta">${u.approx ? "약 " : ""}${App.won(u.amount)}</span></div></li>`).join("")}</ul>` : App.emptyState({ compact: true, icon: "check-circle", title: "2주 안에 나갈 고정 지출이 없습니다" })}</section><section class="ui-grid__span-7 ui-section" aria-labelledby="t-recent"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h3 class="ui-section__title" id="t-recent">최근 거래</h3></div></div><div class="ui-section__actions"><a class="ui-btn ui-btn--secondary ui-btn--sm" href="transactions.html">모두 보기</a></div></div><div class="ui-table-wrap"><table class="ui-table"><caption class="ui-sr-only">최근 거래 6건</caption><thead><tr><th scope="col">날짜</th><th scope="col">내용</th><th scope="col">분류</th><th scope="col" class="ui-table__num">금액</th></tr></thead><tbody>${recent.map(t => `<tr><td><span class="ui-table__nowrap">${F.date(t.ts, "short")}</span><span class="ui-table__sub">${F.date(t.ts, "time")}</span></td><td><a class="ui-link" href="transactions.html?open=${t.id}">${esc(t.name)}</a>${t.memo ? `<span class="ui-table__sub ui-table__truncate">${esc(t.memo)}</span>` : ""}</td><td>${t.splits ? t.splits.map(s => App.tag(s.cat)).join(" ") : App.tag(t.cat)}</td><td class="ui-table__num"><span class="ui-table__nowrap">${App.signed(t.flow)}</span><span class="ui-table__sub">${App.flowWord(t)}</span></td></tr>`).join("")}</tbody></table></div></section></div></div>`;
+
+  /* 날짜별 누적 지출: 이번 달(오늘까지)과 지난달 전체 */
+  const prevDays = H.daysIn(m.m === 1 ? m.y - 1 : m.y, m.m === 1 ? 12 : m.m - 1);
+  function cumulative(from, days, until) {
+    const byDay = {};
+    H.between(data.transactions, from, from + days * H.DAY).forEach(t => {
+      if (t.kind !== "expense" || t.ts > until) return;
+      const d = H.ymd(t.ts).d;
+      byDay[d] = (byDay[d] || 0) - t.flow;
+    });
+    let acc = 0;
+    const out = [];
+    for (let d = 1; d <= days; d++) { acc += byDay[d] || 0; out.push(acc); }
+    return out;
+  }
+  const curCum = cumulative(m.start, m.days, NOW), prevCum = cumulative(m.prevStart, prevDays, m.start);
+  const trend = [];
+  for (let d = 1; d <= Math.max(m.days, prevDays); d++) {
+    trend.push({ day: `${d}일`, cur: d <= m.d ? curCum[d - 1] : null, prev: d <= prevDays ? prevCum[d - 1] : null });
+  }
+  const diff = curCum[m.d - 1] - prevCum[Math.min(m.d, prevDays) - 1];
+  Armatura.chart.render(document.getElementById("chart-trend"), {
+    type: "line", title: "날짜별 누적 지출", locale: "ko-KR",
+    subtitle: `지난달 ${m.d}일까지보다 ${App.won(Math.abs(diff))}${diff >= 0 ? " 더" : " 덜"} 썼습니다 · 단위: 원`,
+    x: { key: "day", type: "category" }, y: { format: "currency" },
+    /* 이번 달은 지금 계열(key 색), 지난달은 비교 계열(회색). 오늘 점은 아직 하루가 끝나지 않아 집계 중으로 그린다 */
+    series: [{ key: "cur", label: `${m.m}월`, role: "current" }, { key: "prev", label: `${m.m === 1 ? 12 : m.m - 1}월`, role: "comparison" }],
+    partialFrom: `${m.d}일`, data: trend
+  });
+  let cats = Object.keys(T.byCat).map(c => ({
+    cat: c,
+    amount: T.byCat[c]
+  })).filter(x => x.amount > 0)
+    .sort((a, b) => b.amount - a.amount);
+  if (cats.length > 8) {
+    const rest = cats.slice(7).reduce((s, x) => s + x.amount, 0);
+    cats = cats.slice(0, 7).concat([{ cat: `나머지 ${cats.length - 7}개`, amount: rest }]);
+  }
+  Armatura.chart.render(document.getElementById("chart-cat"), {
+    type: "bar", horizontal: true, title: "분류별 지출", subtitle: `${m.m}월 1일부터 오늘까지 · 나눈 거래는 나눈 대로`, locale: "ko-KR",
+    x: { key: "cat", type: "category" }, series: [{ key: "amount", label: "지출" }], y: { format: "currency" }, data: cats
+  });
+}, { errorTitle: "이번 달 가계부를 불러오지 못했습니다" });
+</script>
+</body>
+</html>

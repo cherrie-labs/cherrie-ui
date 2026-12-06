@@ -4,6 +4,7 @@
 .ui-aspect--4-3 { --_ratio: 4 / 3; }
 .ui-aspect--16-9 { --_ratio: 16 / 9; }
 .ui-aspect--21-9 { --_ratio: 21 / 9; }
-.ui-aspect > img, .ui-aspect > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ui-aspect > img, .ui-aspect > video, .ui-aspect > picture { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ui-aspect > picture > img { display: block; width: 100%; height: 100%; border-radius: 0; object-fit: cover; }
 .ui-aspect__placeholder { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: var(--space-8); font: var(--type-body-sm); }
 .ui-aspect__placeholder > .ui-icon { width: var(--icon-lg); height: var(--icon-lg); }

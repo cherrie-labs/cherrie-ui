@@ -1,7 +1,9 @@
 <!-- @dsCard group="Templates" height=760 page -->
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><title>TemplateAuth — preview</title><meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<html lang="ko"><head>
+<script src="../standalone.js"></script><meta charset="utf-8"><title>TemplateAuth — preview</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
   .pv-center { min-height: calc(100vh - 2 * var(--space-16)); display: grid; place-items: center; align-content: center; gap: var(--space-16); }
@@ -63,24 +65,24 @@
 </div>
 
 <script>
-(function () {
+(() => {
   function start() {
-    var form = document.getElementById("au-form"), btn = document.getElementById("au-submit");
-    var pw = document.getElementById("au-pw"), eye = document.getElementById("au-eye"), alertEl = document.getElementById("au-alert");
-    eye.addEventListener("click", function () {
-      var show = pw.type === "password";
+    const form = document.getElementById("au-form"), btn = document.getElementById("au-submit");
+    const pw = document.getElementById("au-pw"), eye = document.getElementById("au-eye"), alertEl = document.getElementById("au-alert");
+    eye.addEventListener("click", () => {
+      const show = pw.type === "password";
       pw.type = show ? "text" : "password";
       eye.setAttribute("aria-pressed", String(show));
       eye.setAttribute("aria-label", show ? "비밀번호 숨기기" : "비밀번호 보이기");
       eye.replaceChildren(Armatura.icon(show ? "eye-slash" : "eye"));
     });
-    form.addEventListener("submit", function (e) {
+    form.addEventListener("submit", e => {
       if (e.defaultPrevented) return;
       e.preventDefault();
       alertEl.hidden = true;
       btn.setAttribute("aria-busy", "true"); btn.disabled = true;
       btn.innerHTML = '<span class="ui-spinner" aria-hidden="true"></span><span class="ui-btn__label">로그인 중</span>';
-      setTimeout(function () {
+      setTimeout(() => {
         btn.removeAttribute("aria-busy"); btn.disabled = false; btn.textContent = "로그인";
         if (pw.value === "armatura") Armatura.toast.show({ tone: "success", title: "로그인했습니다" });
         else { alertEl.hidden = false; pw.focus(); }

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>원칙 — Armatura 디자인 시스템</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../tokens.css">
+<link rel="stylesheet" href="../../../components/bundle.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body class="ui-root" data-page="principles">
+<a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
+<div data-shell="top"></div>
+<main id="main" class="ui-container app-page" tabindex="-1">
+  <div id="view">
+    <div class="ui-stack ui-stack--24" aria-hidden="true">
+      <span class="ui-skeleton ui-skeleton--title"></span>
+      <span class="ui-skeleton ui-skeleton--text"></span>
+      <span class="ui-skeleton ui-skeleton--text"></span>
+      <span class="ui-skeleton ui-skeleton--text"></span>
+    </div>
+    <span class="ui-sr-only">불러오는 중</span>
+  </div>
+</main>
+
+<script src="assets/shell.js"></script>
+<script src="../../../components/bundle.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+SystemApp.boot((data, view) => {
+  const esc = SystemApp.esc, inline = SystemApp.inline, code = SystemApp.code;
+  function rules(items) {
+    return `<ul class="app-rules">${items.map(i => `<li class="ui-text">${inline(i)}</li>`).join("")}</ul>`;
+  }
+  view.innerHTML =
+    `<div class="ui-stack ui-stack--32"><div class="ui-heading-group"><h1 class="ui-heading ui-heading--1">원칙</h1><p class="ui-heading__desc">저장소 ${code("README.md")}의 세 절을 그대로 옮겼습니다. README를 고치고 ${code("build.py")}를 다시 실행하면 이 쪽도 바뀝니다. 색·글자·간격 같은 시각 규칙은 토큰 쪽에 있습니다.</p></div><nav aria-label="이 쪽의 절"><ul class="ui-cluster ui-cluster--16 app-toc">${data.principles.map((p, i) => `<li><a class="ui-link" href="#p-${i}">${esc(p.title)}</a></li>`).join("")}</ul></nav>${data.principles.map((p, i) => `<section class="ui-section ui-section--divided ui-stack ui-stack--24" aria-labelledby="p-${i}"><h2 class="ui-heading ui-heading--2" id="p-${i}">${esc(p.title)}</h2>${p.intro.map(t => `<p class="ui-text ui-text--prose">${inline(t)}</p>`).join("")}${p.groups.map(g => g.title ? `<div class="ui-stack ui-stack--12"><h3 class="ui-heading ui-heading--3">${esc(g.title)}</h3>${rules(g.items)}</div>` : rules(g.items)).join("")}</section>`).join("")}</div>`;
+  if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+});
+</script>
+</body>
+</html>

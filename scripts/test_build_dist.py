@@ -1,0 +1,74 @@
+"""build_dist.py 시험: python3 scripts/test_build_dist.py (임시 폴더에만 쓴다. 저장소 dist/ 는 건드리지 않는다)."""
+import hashlib
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import build_dist as bd  # noqa: E402
+
+
+def run(*args):
+    return subprocess.run([sys.executable, str(HERE / "build_dist.py"), *args], capture_output=True, text=True, check=True)
+
+
+def dist_fingerprint():
+    return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(bd.DIST.glob("*"))} if bd.DIST.exists() else None
+
+
+class PickTest(unittest.TestCase):
+    def pick(self, names):
+        with tempfile.TemporaryDirectory() as d:
+            run("--pick", names, "-o", d)
+            return (Path(d) / "USED.md").read_text(), (Path(d) / "armatura.css").read_text(), (Path(d) / "armatura.js").read_text()
+
+    def test_switch_keeps_every_file_that_defines_it(self):
+        used, css, _ = self.pick("Switch")
+        for f in ("switch.css", "check.css"):  # check.css 는 .ui-switch input 의 숨김 규칙을 가진다
+            self.assertIn(f"/* ── {f} ── */", css)
+
+    def test_toast_keeps_js_api_and_attribute_trigger(self):
+        _, css, js = self.pick("Toast")
+        self.assertIn("/* ── toast.js ── */", js)
+        self.assertIn("Armatura.toast =", js)
+        self.assertIn("/* ── toast.css ── */", css)
+
+    def test_script_api_call_pulls_its_js(self):
+        # TemplateError 의 미리보기는 <script> 에서 Armatura.toast.show 만 부른다
+        _, _, js = self.pick("TemplateError")
+        self.assertIn("/* ── toast.js ── */", js)
+
+    def test_context_selector_is_not_ownership(self):
+        # chat.css 의 `.ui-chat__actions .ui-btn` 처럼 다른 부품 안에서 단추를 꾸미는 규칙은 Button 의 의존이 아니다.
+        # 고치기 전에는 Button 의 css 가 27개 파일이었다. spinner.css 는 미리보기의 불러오는 단추(.ui-spinner)가 쓴다.
+        css = set(bd.manifest()["Button"]["css"])
+        self.assertEqual(css - set(bd.ALWAYS_CSS), {"button.css", "spinner.css"})
+
+    def test_every_used_class_and_api_has_its_definition(self):
+        cidx, aidx = bd.css_index(), bd.api_index()
+        man = bd.manifest()
+        for comp, need in man.items():
+            text = re.sub(r"<style>.*?</style>", "", (bd.COMP / comp / "preview.html").read_text(), flags=re.S)
+            for c in set(bd.CLASS_USE.findall(text)):
+                if c in cidx:
+                    self.assertTrue(cidx[c] & set(need["css"]), f"{comp}: .{c} 정의 파일 {sorted(cidx[c])} 중 하나도 없음")
+            for a in set(bd.API_USE.findall(text)):
+                if a in aidx:
+                    self.assertTrue(aidx[a] & set(need["js"]), f"{comp}: Armatura.{a} 정의 파일 {sorted(aidx[a])} 중 하나도 없음")
+
+
+class OutTest(unittest.TestCase):
+    def test_full_build_respects_out(self):
+        before = dist_fingerprint()
+        with tempfile.TemporaryDirectory() as d:
+            run("-o", d)
+            self.assertEqual({p.name for p in Path(d).iterdir()}, {"armatura.css", "armatura.js", "components.json"})
+        self.assertEqual(before, dist_fingerprint(), "저장소 dist/ 가 바뀌었다")
+
+
+if __name__ == "__main__":
+    unittest.main()

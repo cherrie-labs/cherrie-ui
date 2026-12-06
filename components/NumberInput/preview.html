@@ -2,10 +2,12 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script src="../standalone.js"></script>
 <meta charset="utf-8">
 <title>NumberInput — preview</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
   .pv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-24); align-items: start; }
@@ -92,13 +94,13 @@
   </section>
 </div>
 <script>
-(function () {
-  var fmt = function (n) { return n == null ? "비어 있음" : String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); };
-  document.getElementById("ni-qty").closest(".ui-number-input").addEventListener("ui-number-input:change", function (e) {
-    document.getElementById("out-qty").textContent = "값: " + fmt(e.detail.value) + "개";
+(() => {
+  const fmt = n => n == null ? "비어 있음" : String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  document.getElementById("ni-qty").closest(".ui-number-input").addEventListener("ui-number-input:change", e => {
+    document.getElementById("out-qty").textContent = `값: ${fmt(e.detail.value)}개`;
   });
-  document.getElementById("ni-price").closest(".ui-number-input").addEventListener("ui-number-input:change", function (e) {
-    document.getElementById("out-price").textContent = "값: " + fmt(e.detail.value) + (e.detail.valid ? "" : " (범위 밖)");
+  document.getElementById("ni-price").closest(".ui-number-input").addEventListener("ui-number-input:change", e => {
+    document.getElementById("out-price").textContent = `값: ${fmt(e.detail.value)}${e.detail.valid ? "" : " (범위 밖)"}`;
   });
 })();
 </script>

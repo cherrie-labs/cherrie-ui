@@ -2,10 +2,12 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script src="../standalone.js"></script>
 <title>InlineConfirm — preview</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
   .pv-box { max-width: 520px; display: grid; gap: var(--space-16); }
@@ -34,11 +36,11 @@
   <p class="pv-cap">미리보기: 처음 누르면 실패(서버에 닿지 못함), 다시 누르면 성공한다.</p>
 </div>
 <script>
-var tries = 0;
-document.getElementById("pv-ic").addEventListener("ui-inline-confirm:confirm", function (e) {
+let tries = 0;
+document.getElementById("pv-ic").addEventListener("ui-inline-confirm:confirm", e => {
   e.preventDefault();
-  var d = e.detail;
-  setTimeout(function () { if (tries++ === 0) d.fail("연결을 해제하지 못했습니다. 서버에 닿지 못했습니다 — 잠시 뒤 다시 눌러 주세요."); else d.done(); }, 900);
+  const d = e.detail;
+  setTimeout(() => { if (tries++ === 0) d.fail("연결을 해제하지 못했습니다. 서버에 닿지 못했습니다 — 잠시 뒤 다시 눌러 주세요."); else d.done(); }, 900);
 });
 </script>
 </body>

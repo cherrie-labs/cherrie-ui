@@ -46,10 +46,11 @@
 | `ui-datatable:open` | `{ key, row, href }`(`data-href`가 있고 취소하지 않으면 이동) |
 | `ui-datatable:sort` · `search` · `page` · `filter` | 서버 모드만. `{ key, dir }` · `{ q }` · `{ page, size }` · `{ filters }` |
 
-- API: `Armatura.datatable.setRows(el, html, { total })`, `setLoading(el, on)`, `getSelection(el)`, `clearSelection(el)`, `refresh(el)`. 클라이언트 모드에서도 `setRows`는 데이터를 통째로 바꾼다.
+- API: `Armatura.datatable.setRows(el, html, { total })`, `setLoading(el, on)`, `getSelection(el)`, `clearSelection(el)`, `setCurrent(el, key)`, `refresh(el)`. 클라이언트 모드에서도 `setRows`는 데이터를 통째로 바꾼다.
 - 서버 모드는 정렬·검색·쪽당 개수가 바뀌면 쪽이 1로 돌아간다고 본다. 기다리는 동안 소비자가 `setLoading(el, true)`를 부르고, 결과를 `setRows`로 넣으면 풀린다.
 - 선택은 쪽을 넘어도 `key`로 유지된다. 머리의 전체 선택은 현재 쪽 기준이고 일부면 `indeterminate`다.
-- 키보드: 정렬 머리는 Enter·Space, 열 수 있는 행은 `tabindex="0"`에 Enter. 다시 그린 뒤에도 포커스는 같은 컨트롤에 남는다.
+- 키보드: 정렬 머리는 Enter·Space다. 열 수 있는 행은 roving tabindex로 하나만 탭 순서에 든다(`tabindex="0"`, 나머지 `-1`). 행에 초점이 있을 때 ↑↓는 이전·다음 행, Home·End는 처음·끝 행으로 옮기고, Enter는 연다. 행 안의 입력 칸·단추에서 누른 화살표는 가로채지 않는다. 다시 그린 뒤에도 포커스는 같은 컨트롤에 남는다.
+- 상세를 따라 바꾸기: 열린 행을 `Armatura.datatable.setCurrent(el, key)`로 표시하면 그 행에 `aria-current="true"`가 붙는다. 표시가 있는 동안 ↑↓로 초점을 옮기면 옮겨 간 행으로 `ui-datatable:open`이 다시 난다. 상세를 닫으면 `setCurrent(el, null)`로 지운다. 모달 서랍처럼 닫힌 뒤 다시 뜨면 안 되는 상세는 서랍이 열린 동안만 표시하고 닫을 때 지운다. 표시된 행은 고른 행과 같은 옅은 바탕(`--accent-soft`)에 첫 칸 왼쪽 2px 막대(`--accent`)가 붙는다. 쌓기 모드에서는 행 왼쪽에 같은 막대가 붙는다.
 - 화면 낭독: `aria-live` 영역이 「이메일 오름차순 정렬」「37건 중 3개 선택됨」「검색 결과 4건」을 읽는다.
 
 ## 움직임
@@ -73,3 +74,35 @@
 - 가상 스크롤과 열 너비 끌기는 이 시스템에 없다. 필요하면 TanStack Table 같은 라이브러리에 `ui-table` 클래스만 입혀 쓴다.
 - 행이 수천 개를 넘는데 클라이언트 모드로 쓰지 않는다.
 - 일괄 막대를 따로 띄우지 않는다. 선택하면 도구 막대 자리에서 바뀐다.
+
+## 좁은 폭
+
+표 감싸개(`ui-table-wrap`) 폭이 600px보다 좁으면 행을 2~3줄 목록 모양으로 쌓는다(기본 `data-narrow-layout="stack"`). 스크립트가 표에 `ui-table--stack`, 감싸개에 `ui-table-wrap--stack`을 달고, 모양은 `Table`의 쌓기 규칙이 그린다. 390px 휴대폰에서는 1행에 이름과 상태·금액, 2행에 나머지 값이 「 · 」로 이어진다. 가로 스크롤과 고정 열은 이 폭에서 꺼진다.
+
+열마다 자리는 열 머리 `th[data-narrow]`로 고른다. 스크립트가 같은 열의 칸(`td`)에 값을 옮겨 단다. 칸에 직접 단 `data-narrow`가 머리 값보다 먼저다.
+
+| 값 | 자리 | 머리에 값이 없을 때 고르는 열 |
+| --- | --- | --- |
+| `title` | 1행 왼쪽, 남은 폭을 다 쓴다 | 첫 글자 열(`data-col`이 있고 `ui-table__num`이 아닌 열) |
+| `end` | 1행 오른쪽, 한 줄 | 숫자 열(`ui-table__num`), 동작 열, `data-col`이 없는 열(펼침) |
+| `meta` | 2행, 「 · 」로 이은 한 줄(`type-body-sm`, `text-2`) | 나머지 열 |
+| `hide` | 숨김 | — |
+
+- 열 머리는 화면에서만 숨고(`sr-only` 방식) 화면 낭독기에는 남는다. 이 폭에서 정렬 단추는 보이지 않는다.
+- 행 여백은 `space-12` `space-16`, 행 최소 높이는 44px다. `[data-collapse]` 칸은 숨는다.
+- 선택 열은 평소 숨고, 일괄 동작 중(`data-bulk="true"`)이거나 바깥 요소(`ui-datatable`)에 `data-narrow-select`를 단 동안만 1행 맨 앞에 나온다. 좁은 폭에서 고르기를 쓰는 화면은 「고르기」 단추로 `data-narrow-select`를 켠다.
+- 상태와 금액을 1행에 함께 두려면 상태 열 머리에 `data-narrow="end"`를 단다. 기본값으로는 상태가 2행 meta로 간다.
+- 이전 동작(표를 가로로 밂)이 필요하면 바깥 요소(`ui-datatable`)에 `data-narrow-layout="scroll"`을 단다. 스크립트가 `ui-datatable--scroll`을 달고 쌓기 수식어를 달지 않는다.
+- 도구 줄은 같은 폭에서 검색 칸이 한 줄을 다 쓰고, 도구(`__tools`)는 다음 줄 오른쪽에 붙는다. 검색 글자는 16px라 초점이 가도 휴대폰 화면이 확대되지 않는다.
+- 390px 캡처에서 볼 것: 가로 스크롤 막대가 없는가, 1행 오른쪽 값이 한 줄인가, 2행 첫 값 앞에 「·」가 붙지 않았는가, 행에 초점을 두고 ↑↓로 옮길 때 초점 링이 행 안쪽에 그려지는가.
+
+## 도구 줄
+
+- 도구 줄(`__toolbar`) 안의 입력·선택 상자·단추·분할 단추는 모두 `control-sm`(32px)이다. 손가락 화면에서는 토큰이 36px로 올린다.
+
+## 좁은 폭과 넘침
+
+- 펼친 상세 행 안의 하위 표(`tr.ui-table__detail > td > .ui-table`)는 부모 표의 열 폭을 쓴다. 하위 표의 열을 부모의 보이는 열에 끝에서부터 하나씩 맞추고, 남은 앞쪽 부모 열은 하위 표 첫 열로 합친다. 첫 칸 글자는 부모 이름 열 시작선만큼 들여 쓴다. 부모 열 폭이 바뀌면(창 크기, 열 숨김) 다시 맞춘다.
+- `aria-sort`가 달린 머리에 정렬 단추가 없으면 스크립트가 `ui-table__sort` 단추와 위·아래 화살표를 만든다. 정렬 중인 머리는 화살표 하나가 늘 보이고 글자 굵기는 다른 머리와 같다.
+- 바닥 줄은 「건수 요약」과 「쪽당 개수 + 쪽 넘김」 두 덩어리다. 바닥 줄이 560px보다 좁으면 쪽당 개수를 숨기고, 쪽 넘김은 쪽 번호 목록 대신 「3 / 60」 위치와 이전·다음만 한 줄로 보인다.
+- 쪽이 하나뿐이면 쪽 넘김을 숨긴다(`hidden`). 건수 요약은 남는다.
