@@ -150,15 +150,19 @@ App.boot((data, view) => {
   narrowMq.addEventListener("change", fitPlaceholder);
 
   /* 쌓인 표(좁은 폭)는 선택 칸을 숨겨 행 글자가 쪽 여백선에서 시작한다. 「고르기」를 누르면 data-narrow-select 로 선택 칸(44px)을 꺼내
-     여러 건을 골라 일괄 출고할 수 있다. 넓은 표는 선택 칸이 늘 있어 이 단추를 숨긴다(app.css) */
+     여러 건을 골라 일괄 출고할 수 있다. 넓은 표는 선택 칸이 늘 있어 이 단추를 숨긴다(app.css).
+     단추 이름은 「고르기」로 두고 켜짐은 aria-pressed 로만 알린다(이름까지 바꾸면 낭독기가 상태를 두 번 읽는다).
+     고르는 동안 도구 줄 대신 보이는 일괄 동작 막대의 「고르기 해제」는 고른 것을 비우고 고르기도 끈다 */
   const pickBtn = document.getElementById("pick-mode");
+  const clearBtn = table.querySelector('[data-dt="clear"]');
   function setPickMode(on) {
+    if (on === table.hasAttribute("data-narrow-select")) return;
     table.toggleAttribute("data-narrow-select", on);
     pickBtn.setAttribute("aria-pressed", String(on));
-    pickBtn.textContent = on ? "고르기 끝" : "고르기";
-    if (!on) { const clear = table.querySelector('[data-dt="clear"]'); if (clear) clear.click(); }
+    if (!on && clearBtn) clearBtn.click();
   }
   pickBtn.addEventListener("click", () => { setPickMode(!table.hasAttribute("data-narrow-select")); });
+  if (clearBtn) clearBtn.addEventListener("click", () => { setPickMode(false); });
   /* 1024px 이상은 앱 틀의 상세 칸(비모달, ↑↓ 로 행을 옮기면 따라 바뀜), 그보다 좁으면 서랍 */
   const detail = SampleDetail.create({ drawer: "detail", pane: "detail-pane", table, title: "detail-title", parts: ["detail-body", "detail-foot"] });
   function byKey(k) { for (let i = 0; i < orders.length; i++) if (orders[i].key === k) return orders[i]; return null; }

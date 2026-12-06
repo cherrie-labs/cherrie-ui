@@ -145,6 +145,16 @@
     .app-ready > tbody > tr > td.ui-table__num .ui-table__sub:not(.app-ago--late) { color: var(--text-2); }
     @media (hover: hover) { .app-ready > tbody > tr:hover { background-color: var(--surface-hover); } }
   }
+  /* 받는 사람 이름은 표 모양(600px 이상)에서는 「주문」 칸 둘째 줄에 있다. 쌓인 행에서는 480px 미만(휴대폰)일 때만 뺀다 —
+     넓은 화면의 span-7 칸(512px 안팎)은 쌓인 행이어도 받는 사람과 주문 일시(「12-04 11:58 · 2일 전」)를 보인다 */
+  .app-ready__who { display: none; }
+  @container ui-table-stack (min-width: 480px) and (max-width: 599.98px) {
+    .app-ready__who { display: inline; }
+    .app-ready__who::after { content: "·"; margin-inline: var(--space-6); color: var(--text-3); }
+    .app-ready > tbody > tr > td > .app-ready__date { display: inline; font: var(--type-body-sm); color: var(--text-2); }
+    .app-ready > tbody > tr > td > .app-ready__date::after { content: "·"; margin-inline: var(--space-6); color: var(--text-3); }
+    .app-ready > tbody > tr > td.ui-table__num .app-ago { display: inline; }
+  }
 
   /* 위험 구역 줄 */
   .app-danger { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-16);
