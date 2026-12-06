@@ -335,7 +335,7 @@
   --space-40: 40px;
   --space-48: 48px;
   --space-64: 64px;
-  --page-gutter: var(--space-16);
+  --space-96: 96px;
   --radius-none: 0px;
   --radius-xs: 4px;
   --radius-sm: 6px;
@@ -352,7 +352,11 @@
   --icon-md: 20px;
   --icon-lg: 24px;
   --content-max: 1200px;
-  --prose-max: 640px;
+  --measure: 640px;
+  --prose-max: var(--measure);
+  --side-width: 240px;
+  --field-short: 120px;
+  --field-medium: 240px;
   --duration-stagger: 40ms;
   --duration-micro: 80ms;
   --duration-quick: 150ms;
@@ -428,6 +432,14 @@
   --type-section-title-line: 24px;
   --type-section-title-weight: 600;
   --type-section-title: var(--type-section-title-weight) var(--type-section-title-size)/var(--type-section-title-line) var(--font-sans);
+  --type-title-lg-size: 17px;
+  --type-title-lg-line: 24px;
+  --type-title-lg-weight: 600;
+  --type-title-lg: var(--type-title-lg-weight) var(--type-title-lg-size)/var(--type-title-lg-line) var(--font-sans);
+  --type-body-xl-size: 17px;
+  --type-body-xl-line: 28px;
+  --type-body-xl-weight: 400;
+  --type-body-xl: var(--type-body-xl-weight) var(--type-body-xl-size)/var(--type-body-xl-line) var(--font-sans);
   --type-body-lg-size: 16px;
   --type-body-lg-line: 26px;
   --type-body-lg-weight: 400;
@@ -491,6 +503,365 @@
   }
 }
 
+/* 밀도 — 역할 토큰. tokens.json 의 density 에서 만든다. 사이트 최상위 요소에 data-density 를 단다(없으면 regular). 안쪽 상자에 달면 그 상자만 바뀌는 섬이다. 쪽 여백 역할(page-gutter · page-pad-*)은 :root · html · .ui-page 의 data-density 만 따른다 */
+:root,
+[data-density="regular"],
+[data-density="spacious"] :is(.ui-dialog, .ui-drawer, .ui-overlay, .ui-bottom-sheet, .ui-popover, .ui-menu, .ui-listbox, .ui-command-palette, .ui-toast, .ui-hover-card, .ui-tooltip, .ui-context-menu, .ui-mobile-menu, .ui-overflow__panel):not([data-density]):not([data-density="spacious"] [data-density]:not([data-density="spacious"]) *) {
+  --gap-tight: var(--space-4);
+  --gap-item: var(--space-8);
+  --gap-group: var(--space-12);
+  --gap-block: var(--space-16);
+  --gap-section: var(--space-32);
+  --gap-aside: var(--space-48);
+  --band-pad: var(--space-64);
+  --pad-box-block: var(--space-20);
+  --pad-box-inline: var(--space-20);
+  --pad-row-block: var(--space-12);
+  --control-h: var(--control-md);
+  --control-icon: var(--control-md);
+  --control-h-row: var(--control-sm);
+  --row-h: 45px;
+  --copy-body: var(--type-body);
+  --copy-body-size: var(--type-body-size);
+  --copy-body-line: var(--type-body-line);
+  --copy-body-tracking: 0;
+  --copy-prose: var(--type-body-lg);
+  --copy-prose-size: var(--type-body-lg-size);
+  --copy-prose-line: var(--type-body-lg-line);
+  --copy-prose-tracking: 0;
+  --copy-lead: var(--type-body);
+  --copy-lead-size: var(--type-body-size);
+  --copy-lead-line: var(--type-body-line);
+  --copy-lead-tracking: 0;
+  --copy-cell: var(--type-body-sm);
+  --copy-cell-size: var(--type-body-sm-size);
+  --copy-cell-line: var(--type-body-sm-line);
+  --copy-cell-tracking: 0;
+  --copy-card: 400 var(--type-title-size)/var(--type-title-line) var(--font-sans);
+  --copy-card-size: var(--type-title-size);
+  --copy-card-line: var(--type-title-line);
+  --copy-card-tracking: 0;
+  --heading-page: var(--type-heading-1);
+  --heading-page-size: var(--type-heading-1-size);
+  --heading-page-line: var(--type-heading-1-line);
+  --heading-page-tracking: var(--type-heading-1-tracking);
+  --heading-section: var(--type-title-lg);
+  --heading-section-size: var(--type-title-lg-size);
+  --heading-section-line: var(--type-title-lg-line);
+  --heading-section-tracking: 0;
+  --heading-card: var(--type-title);
+  --heading-card-size: var(--type-title-size);
+  --heading-card-line: var(--type-title-line);
+  --heading-card-tracking: 0;
+  --heading-prose-2: var(--type-heading-2);
+  --heading-prose-2-size: var(--type-heading-2-size);
+  --heading-prose-2-line: var(--type-heading-2-line);
+  --heading-prose-2-tracking: var(--type-heading-2-tracking);
+  --heading-prose-3: var(--type-title-lg);
+  --heading-prose-3-size: var(--type-title-lg-size);
+  --heading-prose-3-line: var(--type-title-lg-line);
+  --heading-prose-3-tracking: 0;
+  --read-max: calc(var(--measure) + var(--gap-aside) + var(--side-width));
+  --read-copy-lead: var(--copy-prose);
+  --read-copy-lead-size: var(--copy-prose-size);
+  --read-copy-lead-line: var(--copy-prose-line);
+  --read-copy-lead-tracking: var(--copy-prose-tracking);
+  --read-copy-cell: var(--type-body);
+  --read-copy-cell-size: var(--type-body-size);
+  --read-copy-cell-line: var(--type-body-line);
+  --read-copy-cell-tracking: 0;
+  --read-heading-section: var(--heading-prose-2);
+  --read-heading-section-size: var(--heading-prose-2-size);
+  --read-heading-section-line: var(--heading-prose-2-line);
+  --read-heading-section-tracking: var(--heading-prose-2-tracking);
+}
+[data-density="compact"] {
+  --gap-tight: var(--space-4);
+  --gap-item: var(--space-8);
+  --gap-group: var(--space-8);
+  --gap-block: var(--space-12);
+  --gap-section: var(--space-24);
+  --gap-aside: var(--space-32);
+  --band-pad: var(--space-48);
+  --pad-box-block: var(--space-16);
+  --pad-box-inline: var(--space-20);
+  --pad-row-block: var(--space-6);
+  --control-h: var(--control-sm);
+  --control-icon: var(--control-sm);
+  --control-h-row: var(--control-xs);
+  --row-h: 33px;
+  --copy-body: var(--type-body);
+  --copy-body-size: var(--type-body-size);
+  --copy-body-line: var(--type-body-line);
+  --copy-body-tracking: 0;
+  --copy-prose: var(--type-body);
+  --copy-prose-size: var(--type-body-size);
+  --copy-prose-line: var(--type-body-line);
+  --copy-prose-tracking: 0;
+  --copy-lead: var(--type-body);
+  --copy-lead-size: var(--type-body-size);
+  --copy-lead-line: var(--type-body-line);
+  --copy-lead-tracking: 0;
+  --copy-cell: var(--type-body-sm);
+  --copy-cell-size: var(--type-body-sm-size);
+  --copy-cell-line: var(--type-body-sm-line);
+  --copy-cell-tracking: 0;
+  --copy-card: var(--type-body-sm);
+  --copy-card-size: var(--type-body-sm-size);
+  --copy-card-line: var(--type-body-sm-line);
+  --copy-card-tracking: 0;
+  --heading-page: var(--type-heading-2);
+  --heading-page-size: var(--type-heading-2-size);
+  --heading-page-line: var(--type-heading-2-line);
+  --heading-page-tracking: var(--type-heading-2-tracking);
+  --heading-section: var(--type-section-title);
+  --heading-section-size: var(--type-section-title-size);
+  --heading-section-line: var(--type-section-title-line);
+  --heading-section-tracking: 0;
+  --heading-card: 600 var(--type-label-size)/var(--type-label-line) var(--font-sans);
+  --heading-card-size: var(--type-label-size);
+  --heading-card-line: var(--type-label-line);
+  --heading-card-tracking: 0;
+  --heading-prose-2: var(--type-heading-2);
+  --heading-prose-2-size: var(--type-heading-2-size);
+  --heading-prose-2-line: var(--type-heading-2-line);
+  --heading-prose-2-tracking: var(--type-heading-2-tracking);
+  --heading-prose-3: var(--type-heading-3);
+  --heading-prose-3-size: var(--type-heading-3-size);
+  --heading-prose-3-line: var(--type-heading-3-line);
+  --heading-prose-3-tracking: var(--type-heading-3-tracking);
+  --read-max: calc(var(--measure) + var(--gap-aside) + var(--side-width));
+  --read-copy-lead: var(--copy-prose);
+  --read-copy-lead-size: var(--copy-prose-size);
+  --read-copy-lead-line: var(--copy-prose-line);
+  --read-copy-lead-tracking: var(--copy-prose-tracking);
+  --read-copy-cell: var(--type-body-sm);
+  --read-copy-cell-size: var(--type-body-sm-size);
+  --read-copy-cell-line: var(--type-body-sm-line);
+  --read-copy-cell-tracking: 0;
+  --read-heading-section: var(--heading-section);
+  --read-heading-section-size: var(--heading-section-size);
+  --read-heading-section-line: var(--heading-section-line);
+  --read-heading-section-tracking: var(--heading-section-tracking);
+}
+[data-density="spacious"] {
+  --gap-tight: var(--space-8);
+  --gap-item: var(--space-12);
+  --gap-group: var(--space-16);
+  --gap-block: var(--space-24);
+  --gap-section: var(--space-48);
+  --gap-aside: var(--space-64);
+  --band-pad: var(--space-96);
+  --pad-box-block: var(--space-24);
+  --pad-box-inline: var(--space-24);
+  --pad-row-block: var(--space-16);
+  --control-h: var(--control-md);
+  --control-icon: var(--control-md);
+  --control-h-row: var(--control-sm);
+  --row-h: 55px;
+  --copy-body: var(--type-body-lg);
+  --copy-body-size: var(--type-body-lg-size);
+  --copy-body-line: var(--type-body-lg-line);
+  --copy-body-tracking: 0;
+  --copy-prose: var(--type-body-xl);
+  --copy-prose-size: var(--type-body-xl-size);
+  --copy-prose-line: var(--type-body-xl-line);
+  --copy-prose-tracking: 0;
+  --copy-lead: var(--type-body-xl);
+  --copy-lead-size: var(--type-body-xl-size);
+  --copy-lead-line: var(--type-body-xl-line);
+  --copy-lead-tracking: 0;
+  --copy-cell: var(--type-body);
+  --copy-cell-size: var(--type-body-size);
+  --copy-cell-line: var(--type-body-line);
+  --copy-cell-tracking: 0;
+  --copy-card: var(--type-body-lg);
+  --copy-card-size: var(--type-body-lg-size);
+  --copy-card-line: var(--type-body-lg-line);
+  --copy-card-tracking: 0;
+  --heading-page: var(--type-display);
+  --heading-page-size: var(--type-display-size);
+  --heading-page-line: var(--type-display-line);
+  --heading-page-tracking: var(--type-display-tracking);
+  --heading-section: var(--type-heading-2);
+  --heading-section-size: var(--type-heading-2-size);
+  --heading-section-line: var(--type-heading-2-line);
+  --heading-section-tracking: var(--type-heading-2-tracking);
+  --heading-card: var(--type-title-lg);
+  --heading-card-size: var(--type-title-lg-size);
+  --heading-card-line: var(--type-title-lg-line);
+  --heading-card-tracking: 0;
+  --heading-prose-2: var(--type-heading-1);
+  --heading-prose-2-size: var(--type-heading-1-size);
+  --heading-prose-2-line: var(--type-heading-1-line);
+  --heading-prose-2-tracking: var(--type-heading-1-tracking);
+  --heading-prose-3: var(--type-heading-2);
+  --heading-prose-3-size: var(--type-heading-2-size);
+  --heading-prose-3-line: var(--type-heading-2-line);
+  --heading-prose-3-tracking: var(--type-heading-2-tracking);
+  --read-max: calc(var(--measure) + var(--gap-aside) + var(--side-width));
+  --read-copy-lead: var(--copy-prose);
+  --read-copy-lead-size: var(--copy-prose-size);
+  --read-copy-lead-line: var(--copy-prose-line);
+  --read-copy-lead-tracking: var(--copy-prose-tracking);
+  --read-copy-cell: var(--type-body);
+  --read-copy-cell-size: var(--type-body-size);
+  --read-copy-cell-line: var(--type-body-line);
+  --read-copy-cell-tracking: 0;
+  --read-heading-section: var(--heading-prose-2);
+  --read-heading-section-size: var(--heading-prose-2-size);
+  --read-heading-section-line: var(--heading-prose-2-line);
+  --read-heading-section-tracking: var(--heading-prose-2-tracking);
+}
+:root,
+html[data-density="regular"],
+.ui-page[data-density="regular"] {
+  --page-pad-top: var(--space-32);
+  --page-pad-top-narrow: var(--space-24);
+  --page-pad-bottom: var(--space-48);
+  --page-pad-bottom-narrow: var(--space-32);
+  --page-gutter: var(--space-32);
+  --page-gutter-narrow: var(--space-16);
+}
+html[data-density="compact"],
+.ui-page[data-density="compact"] {
+  --page-pad-top: var(--space-24);
+  --page-pad-top-narrow: var(--space-24);
+  --page-pad-bottom: var(--space-32);
+  --page-pad-bottom-narrow: var(--space-32);
+  --page-gutter: var(--space-24);
+  --page-gutter-narrow: var(--space-16);
+}
+html[data-density="spacious"],
+.ui-page[data-density="spacious"] {
+  --page-pad-top: var(--space-48);
+  --page-pad-top-narrow: var(--space-32);
+  --page-pad-bottom: var(--space-64);
+  --page-pad-bottom-narrow: var(--space-48);
+  --page-gutter: var(--space-32);
+  --page-gutter-narrow: var(--space-16);
+}
+
+/* 쪽과 상자의 여백이 모이는 폭(`bp-md` 미만). 역할의 `narrow` 값을 쓴다. */
+@media (max-width: 767.98px) {
+  :root,
+  [data-density="regular"],
+  [data-density="spacious"] :is(.ui-dialog, .ui-drawer, .ui-overlay, .ui-bottom-sheet, .ui-popover, .ui-menu, .ui-listbox, .ui-command-palette, .ui-toast, .ui-hover-card, .ui-tooltip, .ui-context-menu, .ui-mobile-menu, .ui-overflow__panel):not([data-density]):not([data-density="spacious"] [data-density]:not([data-density="spacious"]) *) {
+    --band-pad: var(--space-48);
+    --pad-box-block: var(--space-16);
+    --pad-box-inline: var(--space-16);
+  }
+  [data-density="compact"] {
+    --band-pad: var(--space-32);
+    --pad-box-block: var(--space-16);
+    --pad-box-inline: var(--space-16);
+  }
+  [data-density="spacious"] {
+    --band-pad: var(--space-64);
+    --pad-box-block: var(--space-16);
+    --pad-box-inline: var(--space-16);
+  }
+  :root,
+  html[data-density="regular"],
+  .ui-page[data-density="regular"] {
+    --page-pad-top: var(--page-pad-top-narrow);
+    --page-pad-bottom: var(--page-pad-bottom-narrow);
+    --page-gutter: var(--page-gutter-narrow);
+  }
+  html[data-density="compact"],
+  .ui-page[data-density="compact"] {
+    --page-pad-top: var(--page-pad-top-narrow);
+    --page-pad-bottom: var(--page-pad-bottom-narrow);
+    --page-gutter: var(--page-gutter-narrow);
+  }
+  html[data-density="spacious"],
+  .ui-page[data-density="spacious"] {
+    --page-pad-top: var(--page-pad-top-narrow);
+    --page-pad-bottom: var(--page-pad-bottom-narrow);
+    --page-gutter: var(--page-gutter-narrow);
+  }
+}
+
+/* 손가락 화면과 600px 미만. 역할의 `touch` 값을 쓴다. */
+@media (pointer: coarse), (max-width: 599.98px) {
+  :root,
+  [data-density="regular"],
+  [data-density="spacious"] :is(.ui-dialog, .ui-drawer, .ui-overlay, .ui-bottom-sheet, .ui-popover, .ui-menu, .ui-listbox, .ui-command-palette, .ui-toast, .ui-hover-card, .ui-tooltip, .ui-context-menu, .ui-mobile-menu, .ui-overflow__panel):not([data-density]):not([data-density="spacious"] [data-density]:not([data-density="spacious"]) *) {
+    --pad-row-block: var(--space-12);
+    --control-h: 44px;
+    --control-h-row: 44px;
+    --row-h: 45px;
+  }
+  [data-density="compact"] {
+    --pad-row-block: var(--space-12);
+    --control-h: 44px;
+    --control-h-row: 44px;
+    --row-h: 45px;
+  }
+  [data-density="spacious"] {
+    --pad-row-block: var(--space-16);
+    --control-h: 44px;
+    --control-h-row: 44px;
+    --row-h: 55px;
+  }
+}
+
+/* 글자 토큰의 좁은 폭. 글자 역할의 `narrow` 스타일로 바꿔 낀다. */
+@media (max-width: 599.98px) {
+  :root,
+  [data-density="regular"],
+  [data-density="spacious"] :is(.ui-dialog, .ui-drawer, .ui-overlay, .ui-bottom-sheet, .ui-popover, .ui-menu, .ui-listbox, .ui-command-palette, .ui-toast, .ui-hover-card, .ui-tooltip, .ui-context-menu, .ui-mobile-menu, .ui-overflow__panel):not([data-density]):not([data-density="spacious"] [data-density]:not([data-density="spacious"]) *) {
+    --heading-page: var(--type-heading-1);
+    --heading-page-size: var(--type-heading-1-size);
+    --heading-page-line: var(--type-heading-1-line);
+    --heading-page-tracking: var(--type-heading-1-tracking);
+    --heading-card: var(--type-title);
+    --heading-card-size: var(--type-title-size);
+    --heading-card-line: var(--type-title-line);
+    --heading-card-tracking: 0;
+  }
+  [data-density="compact"] {
+    --heading-page: var(--type-heading-1);
+    --heading-page-size: var(--type-heading-1-size);
+    --heading-page-line: var(--type-heading-1-line);
+    --heading-page-tracking: var(--type-heading-1-tracking);
+    --heading-card: var(--type-title);
+    --heading-card-size: var(--type-title-size);
+    --heading-card-line: var(--type-title-line);
+    --heading-card-tracking: 0;
+  }
+  [data-density="spacious"] {
+    --heading-page: var(--type-display);
+    --heading-page-size: var(--type-display-size);
+    --heading-page-line: var(--type-display-line);
+    --heading-page-tracking: var(--type-display-tracking);
+    --heading-card: var(--type-title-lg);
+    --heading-card-size: var(--type-title-lg-size);
+    --heading-card-line: var(--type-title-lg-line);
+    --heading-card-tracking: 0;
+  }
+}
+
+/* 틀 — data-frame="read" 안에서 다시 선언하는 글자 역할. tokens.json 의 density.frames.read 에서 만든다. 단계마다 다른 값은 밀도 블록의 --read-<역할> 이 준다 */
+.ui-page[data-frame="read"] {
+  --copy-lead: var(--read-copy-lead);
+  --copy-lead-size: var(--read-copy-lead-size);
+  --copy-lead-line: var(--read-copy-lead-line);
+  --copy-lead-tracking: var(--read-copy-lead-tracking);
+  --copy-cell: var(--read-copy-cell);
+  --copy-cell-size: var(--read-copy-cell-size);
+  --copy-cell-line: var(--read-copy-cell-line);
+  --copy-cell-tracking: var(--read-copy-cell-tracking);
+  --heading-section: var(--read-heading-section);
+  --heading-section-size: var(--read-heading-section-size);
+  --heading-section-line: var(--read-heading-section-line);
+  --heading-section-tracking: var(--read-heading-section-tracking);
+}
+
+/* 폭 — data-width. 밀도 블록 뒤에 둔다 */
+:root[data-width="read"] { --content-max: var(--read-max); }
+.ui-page[data-width="full"] { --content-max: 100%; }
+
 @layer armatura {
   .ui-type-display-lg { font-family: var(--font-display); font-size: var(--type-display-lg-size); line-height: var(--type-display-lg-line); font-weight: var(--type-display-lg-weight); letter-spacing: var(--type-display-lg-tracking); }
   .ui-type-display { font-family: var(--font-display); font-size: var(--type-display-size); line-height: var(--type-display-line); font-weight: var(--type-display-weight); letter-spacing: var(--type-display-tracking); }
@@ -500,6 +871,8 @@
   .ui-type-stat { font-family: var(--font-display); font-size: var(--type-stat-size); line-height: var(--type-stat-line); font-weight: var(--type-stat-weight); letter-spacing: var(--type-stat-tracking); font-variant-numeric: tabular-nums; }
   .ui-type-title { font-family: var(--font-sans); font-size: var(--type-title-size); line-height: var(--type-title-line); font-weight: var(--type-title-weight); }
   .ui-type-section-title { font-family: var(--font-sans); font-size: var(--type-section-title-size); line-height: var(--type-section-title-line); font-weight: var(--type-section-title-weight); }
+  .ui-type-title-lg { font-family: var(--font-sans); font-size: var(--type-title-lg-size); line-height: var(--type-title-lg-line); font-weight: var(--type-title-lg-weight); }
+  .ui-type-body-xl { font-family: var(--font-sans); font-size: var(--type-body-xl-size); line-height: var(--type-body-xl-line); font-weight: var(--type-body-xl-weight); }
   .ui-type-body-lg { font-family: var(--font-sans); font-size: var(--type-body-lg-size); line-height: var(--type-body-lg-line); font-weight: var(--type-body-lg-weight); }
   .ui-type-body { font-family: var(--font-sans); font-size: var(--type-body-size); line-height: var(--type-body-line); font-weight: var(--type-body-weight); }
   .ui-type-body-sm { font-family: var(--font-sans); font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line); font-weight: var(--type-body-sm-weight); }

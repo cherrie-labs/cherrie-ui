@@ -24,6 +24,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from build_dist import manifest  # noqa: E402
 from usage import block, own_stems  # noqa: E402
+from density import role_tokens  # noqa: E402
 
 LIST_ITEM = re.compile(r"^(\s*)([-*]|(\d+)\.)\s+(.*)$")
 
@@ -497,6 +498,8 @@ def new_tokens(doc, comp_names):
     color = {t["name"]: t for t in doc["color"]["tokens"]}
     styles = {s["name"]: s for g in doc["type"]["groups"] for s in g["styles"]}
     others = {t["name"]: (k, t) for k in ("spacing", "radius", "shadow", "size") for t in doc[k]["tokens"]}
+    # 밀도 역할(page-gutter 등)은 tokens.json density 에 있다. 종류는 역할이 가리키는 원시 토큰 묶음이다
+    others.update({t["name"]: (k, t) for k, t in role_tokens(doc) if t["name"] not in others})
     owners = stem_owners(comp_names)
     out = []
     for v in log["sections"]:

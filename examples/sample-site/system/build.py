@@ -22,6 +22,7 @@ from usage import block, used_in, own_stems  # noqa: E402
 from build_dist import subject_classes  # noqa: E402
 from component_doc import api_tables, changelog_entries, component_doc  # noqa: E402
 from guides import build as guides  # noqa: E402
+from density import role_tokens  # noqa: E402
 
 COMP = ROOT / "components"
 THUMBS = COMP / "Catalog" / "thumbs"
@@ -142,6 +143,9 @@ def token_table(doc):
     for kind in ("spacing", "radius", "shadow", "size", "duration", "easing", "distance", "scale", "blur", "zIndex", "breakpoint"):
         for t in doc[kind]["tokens"]:
             out[t["name"]] = {"kind": TOKEN_KIND[kind], "href": token_href(kind, t["name"])}
+    # 밀도 역할(tokens.json density): 부품이 읽는 --page-gutter 등. 종류와 쪽은 역할이 가리키는 원시 토큰 묶음을 따른다
+    for kind, t in role_tokens(doc):
+        out[t["name"]] = {"kind": TOKEN_KIND[kind], "href": token_href(kind, t["name"])}
     return out
 
 
@@ -231,6 +235,9 @@ def nav():
     return {"groups": groups}
 
 
+# 기초 쪽에 행이 있는 밀도 역할. 검색 색인은 이 역할만 담는다. 다른 역할은 기초 쪽에 행이 생길 때 더한다
+DOC_ROLES = {"page-gutter"}
+
 # 토큰 묶음 → 그 값을 자세히 보이는 기초 쪽. 쪽이 아직 없으면 tokens.html 의 같은 행(id="token-<이름>")으로 간다.
 TOKEN_PAGES = {
     "color": "foundations-color.html", "type": "foundations-type.html", "font": "foundations-type.html",
@@ -275,6 +282,10 @@ def search_index(doc, comps, marks):
         for t in doc[kind]["tokens"]:
             tokens.append({"name": t["name"], "kind": TOKEN_KIND[kind], "hint": first_sentence(t.get("usage", "")),
                            "href": token_href(kind, t["name"])})
+    for kind, t in role_tokens(doc):
+        if t["name"] in DOC_ROLES:
+            tokens.append({"name": t["name"], "kind": TOKEN_KIND[kind], "hint": first_sentence(t["usage"]),
+                           "href": token_href(kind, t["name"])})
     # 클래스: src/css 가 정의하는 ui- 클래스 가운데, 블록이 어느 컴포넌트의 자기 블록(usage.py 의 표지)인 것만
     owner = {}
     for name, m in marks.items():
@@ -306,6 +317,7 @@ def build():
         "type": doc["type"],
         **{k: doc[k] for k in ("spacing", "radius", "shadow", "size", "duration", "easing",
                                "distance", "scale", "blur", "zIndex", "breakpoint")},
+        "density": doc.get("density"),
         "componentGroups": [{"id": g, "label": GROUP_KO.get(g, g),
                              "count": sum(1 for c in comps if c["group"] == g)}
                             for g in GROUP_ORDER if g in used],
