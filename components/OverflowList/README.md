@@ -36,6 +36,8 @@ ResizeObserver로 너비가 바뀌면 다시 잰다. 항목과 +N 단추의 폭,
 | 거르기 칩(`ui-tag--filter`) | `control-sm` 높이, 모서리 `radius-md`(8), 13px(`body-sm`) 글자, `surface` 바탕. 칩과 한 모양이다 |
 | 아바타(`ui-avatar`) | 아바타와 같은 크기의 원(32px, `--sm`이면 24px) |
 
+손가락 화면과 600px 미만에서는 보이는 모양을 그대로 두고 `::after`로 누를 영역만 44×44px로 넓힌다. 이 폭에서 줄(`__track`)은 `overflow: hidden` 대신 `overflow: clip`이고 자르는 선을 사방 11px 바깥으로 밀어(`overflow-clip-margin`), 넓힌 영역이 잘리지 않는다. `overflow-clip-margin`을 모르는 브라우저(Safari)에서는 줄 끝에 붙은 +N의 바깥쪽 누를 영역이 줄 끝에서 잘린다.
+
 테두리는 어느 줄에서나 `control-border`다. 입력 칸·보조 단추·칩과 같은 선이라 「눌러서 펼치는 것」으로 읽힌다. 펼친 동안은 hover와 같은 바탕이다. 거르기 줄이 좁은 폭에서 「필터 N」 시트로 접히면 칩이 시트 안에 모두 펼쳐지고 +N은 숨는다.
 
 +N을 누르면 이름 있는 비모달 dialog가 열리고 패널로 포커스가 간다. 패널은 +N 단추의 `popover`(`popovertarget`)라 최상위 층에 떠 잘리지 않고, 단추 끝에 맞춰 붙는다(자리가 없으면 CSS가 뒤집는다). Esc는 닫고 단추로 돌아온다. 바깥 누르기나 목록 밖으로의 포커스 이동도 닫는다. Tab을 가두지 않는다. `Armatura.overflowList.open(rootOrId)`·`.close(rootOrId)`·`.refresh(rootOrId)`를 제공한다. 동적으로 항목을 추가하거나 제거한 뒤에는 refresh를 부른다.

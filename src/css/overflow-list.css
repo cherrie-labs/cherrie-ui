@@ -29,3 +29,15 @@
 /* 아바타 줄: 원 — 높이와 같은 폭, 모서리 끝까지 */
 .ui-overflow:has(.ui-overflow__item.ui-avatar, .ui-overflow__item .ui-avatar) .ui-overflow__more { --_s: 32px; align-self: center; width: var(--_s); height: var(--_s); min-height: 0; padding: 0; border-radius: var(--radius-full); justify-content: center; }
 .ui-overflow:has(.ui-overflow__item.ui-avatar--sm, .ui-overflow__item .ui-avatar--sm) .ui-overflow__more { --_s: 24px; font-size: 11px; }
+/* 손가락 화면과 좁은 폭(600px 미만): +N 의 보이는 모양(태그 22px, 아바타 32·24px 원)은 그대로 두고 ::after 로 누를 영역만 44×44px 로 넓힌다.
+   줄(track)이 overflow: hidden 이면 줄 밖으로 나간 누를 영역이 잘린다. 줄은 스크립트가 넘치는 항목을 펼침 상자로 옮겨 늘 맞으므로,
+   hidden 대신 clip 으로 자르고 자르는 선을 사방 11px 바깥으로 민다(22px → 44px 에 필요한 한쪽 몫).
+   overflow-clip-margin 은 두 축이 모두 clip 일 때만 듣는다. 이 속성을 모르는 브라우저(Safari)는 줄 끝에서 자른다 */
+@media (pointer: coarse), (max-width: 599.98px) {
+  .ui-overflow__track { overflow: clip; overflow-clip-margin: 11px; }
+  .ui-overflow .ui-overflow__more { position: relative; }
+  .ui-overflow .ui-overflow__more::after {
+    content: ""; position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+    width: max(100% + 2px, 44px); height: max(100% + 2px, 44px);
+  }
+}
