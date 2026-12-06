@@ -213,6 +213,7 @@
       "context-menu.css",
       "icon.css",
       "menu.css",
+      "select.css",
       "zz-reduced-motion.css"
     ],
     "js": [
@@ -344,14 +345,30 @@
   "Cluster": {
     "css": [
       "00-base.css",
+      "bottom-sheet.css",
       "button.css",
       "cluster.css",
+      "context-menu.css",
+      "dialog.css",
+      "drawer.css",
       "field.css",
+      "icon.css",
+      "menu.css",
+      "mobile-nav.css",
+      "select.css",
       "tag.css",
       "zz-reduced-motion.css"
     ],
-    "js": [],
-    "icons": []
+    "js": [
+      "01-icons.js",
+      "bottom-sheet.js",
+      "select.js"
+    ],
+    "icons": [
+      "check",
+      "trash",
+      "x"
+    ]
   },
   "CodeBlock": {
     "css": [
@@ -458,6 +475,7 @@
       "icon.css",
       "kbd.css",
       "menu.css",
+      "select.css",
       "tooltip.css",
       "zz-reduced-motion.css"
     ],
@@ -499,15 +517,20 @@
     "css": [
       "00-base.css",
       "badge.css",
+      "bottom-sheet.css",
       "button.css",
       "check.css",
       "context-menu.css",
       "datatable.css",
+      "dialog.css",
+      "drawer.css",
       "empty.css",
       "field.css",
       "icon.css",
       "menu.css",
+      "mobile-nav.css",
       "pagination.css",
+      "select.css",
       "skeleton.css",
       "table.css",
       "tabs.css",
@@ -515,8 +538,11 @@
       "zz-reduced-motion.css"
     ],
     "js": [
+      "01-icons.js",
+      "bottom-sheet.js",
       "datatable.js",
       "menu.js",
+      "select.js",
       "tabs.js"
     ],
     "icons": [
@@ -528,7 +554,9 @@
       "dots-three-vertical",
       "export",
       "magnifying-glass",
-      "tray"
+      "trash",
+      "tray",
+      "x"
     ]
   },
   "DateInput": {
@@ -812,29 +840,58 @@
     "css": [
       "00-base.css",
       "alert.css",
+      "bottom-sheet.css",
       "button.css",
       "check.css",
+      "context-menu.css",
+      "dialog.css",
+      "drawer.css",
       "field.css",
       "form-layout.css",
       "icon.css",
+      "menu.css",
+      "mobile-nav.css",
+      "select.css",
       "zz-reduced-motion.css"
     ],
     "js": [
-      "form-layout.js"
+      "01-icons.js",
+      "bottom-sheet.js",
+      "form-layout.js",
+      "select.js"
     ],
     "icons": [
-      "warning-circle"
+      "check",
+      "trash",
+      "warning-circle",
+      "x"
     ]
   },
   "Grid": {
     "css": [
       "00-base.css",
+      "bottom-sheet.css",
+      "context-menu.css",
+      "dialog.css",
+      "drawer.css",
       "field.css",
       "grid.css",
+      "icon.css",
+      "menu.css",
+      "mobile-nav.css",
+      "select.css",
       "zz-reduced-motion.css"
     ],
-    "js": [],
-    "icons": []
+    "js": [
+      "01-icons.js",
+      "bottom-sheet.js",
+      "select.js"
+    ],
+    "icons": [
+      "check",
+      "trash",
+      "x"
+    ]
   },
   "Heading": {
     "css": [
@@ -1023,6 +1080,7 @@
       "icon.css",
       "kbd.css",
       "menu.css",
+      "select.css",
       "tooltip.css",
       "zz-reduced-motion.css"
     ],
@@ -1315,14 +1373,28 @@
   "Select": {
     "css": [
       "00-base.css",
+      "bottom-sheet.css",
+      "context-menu.css",
+      "dialog.css",
+      "drawer.css",
       "field.css",
       "icon.css",
+      "menu.css",
+      "mobile-nav.css",
+      "select.css",
       "zz-reduced-motion.css"
     ],
-    "js": [],
+    "js": [
+      "01-icons.js",
+      "bottom-sheet.js",
+      "select.js"
+    ],
     "icons": [
       "caret-down",
-      "warning-circle"
+      "check",
+      "trash",
+      "warning-circle",
+      "x"
     ]
   },
   "SelectableCard": {
@@ -1395,13 +1467,29 @@
   "Stack": {
     "css": [
       "00-base.css",
+      "bottom-sheet.css",
       "check.css",
+      "context-menu.css",
+      "dialog.css",
+      "drawer.css",
       "field.css",
+      "icon.css",
+      "menu.css",
+      "mobile-nav.css",
+      "select.css",
       "stack.css",
       "zz-reduced-motion.css"
     ],
-    "js": [],
-    "icons": []
+    "js": [
+      "01-icons.js",
+      "bottom-sheet.js",
+      "select.js"
+    ],
+    "icons": [
+      "check",
+      "trash",
+      "x"
+    ]
   },
   "Stat": {
     "css": [
@@ -1566,6 +1654,7 @@
       "heading.css",
       "icon.css",
       "link.css",
+      "select.css",
       "spinner.css",
       "text.css",
       "toast.css",
@@ -1699,26 +1788,39 @@
     "css": [
       "00-base.css",
       "alert.css",
+      "bottom-sheet.css",
       "breadcrumb.css",
       "button.css",
       "check.css",
       "container.css",
+      "context-menu.css",
+      "dialog.css",
+      "drawer.css",
       "field.css",
       "form-layout.css",
       "heading.css",
       "icon.css",
+      "menu.css",
+      "mobile-nav.css",
+      "select.css",
       "spinner.css",
       "toast.css",
       "zz-reduced-motion.css"
     ],
     "js": [
+      "01-icons.js",
+      "bottom-sheet.js",
       "form-layout.js",
+      "select.js",
       "toast.js"
     ],
     "icons": [
       "caret-down",
       "caret-right",
-      "warning-circle"
+      "check",
+      "trash",
+      "warning-circle",
+      "x"
     ]
   },
   "TemplateListDetail": {
@@ -1744,6 +1846,7 @@
       "pagination.css",
       "section-summary.css",
       "section.css",
+      "select.css",
       "sidebar.css",
       "skeleton.css",
       "stack.css",
@@ -1786,16 +1889,21 @@
       "00-base.css",
       "app-shell.css",
       "avatar.css",
+      "bottom-sheet.css",
       "button.css",
       "check.css",
+      "context-menu.css",
       "dialog.css",
       "drawer.css",
       "field.css",
       "form-layout.css",
       "icon.css",
       "list.css",
+      "menu.css",
+      "mobile-nav.css",
       "section-summary.css",
       "section.css",
+      "select.css",
       "sidebar.css",
       "spinner.css",
       "switch.css",
@@ -1806,9 +1914,11 @@
     "js": [
       "01-icons.js",
       "app-shell.js",
+      "bottom-sheet.js",
       "dialog.js",
       "drawer.js",
       "field.js",
+      "select.js",
       "sidebar.js",
       "toast.js"
     ],
@@ -1816,6 +1926,7 @@
       "arrow-left",
       "bell",
       "caret-down",
+      "check",
       "list",
       "shield-check",
       "trash",
@@ -1843,6 +1954,7 @@
       "check.css",
       "field.css",
       "icon.css",
+      "select.css",
       "zz-reduced-motion.css"
     ],
     "js": [
@@ -1987,6 +2099,7 @@
       "icon.css",
       "menu.css",
       "segmented.css",
+      "select.css",
       "toggle-button.css",
       "toggle-group.css",
       "toolbar.css",
@@ -2043,6 +2156,7 @@
       "icon.css",
       "menu.css",
       "mobile-nav.css",
+      "select.css",
       "top-nav.css",
       "zz-reduced-motion.css"
     ],

@@ -14,7 +14,7 @@
 .ui-input, .ui-select {
   width: 100%; height: var(--control-md); padding: 0 var(--space-12);
   background: var(--surface); color: var(--text);
-  /* 테두리는 바탕과 3:1 이상인 control-border 다(WCAG 1.4.11). border-strong 은 카드·구분선용이라 입력 칸에 쓰지 않는다 */
+  /* 테두리는 다른 조작 요소와 같은 옅은 control-border 다. 바탕과 3:1 이 되지 않는 대신 hover(border-hover)와 포커스가 3:1 을 넘는다 */
   border: 1px solid var(--control-border); border-radius: var(--radius-md);
   font: 400 var(--type-title-size)/var(--type-title-line) var(--font-sans);
   transition: border-color var(--duration-quick) var(--ease-smooth-out);

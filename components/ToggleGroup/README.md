@@ -19,7 +19,7 @@
 ```
 
 - `multiple`이면 단추는 `aria-pressed`, `single`이면 `aria-checked`를 쓴다. 역할(`group`·`radiogroup`, `radio`)은 스크립트가 단다.
-- `ui-toggle-group--outline`은 묶음 전체를 `control-border` 테두리 상자로 감싼다. 누르는 요소의 테두리는 모두 이 선 하나라(입력 칸·보조 단추·칩·+N·분할 선택 틀) 한 줄에 놓여도 선 색이 섞이지 않는다.
+- `ui-toggle-group--outline`은 묶음 전체를 `control-border` 테두리 상자로 감싼다. 누르는 요소의 테두리는 모두 이 선 하나라(입력 칸·보조 단추·칩·+N) 한 줄에 놓여도 선 색이 섞이지 않는다.
 
 ## 행동
 

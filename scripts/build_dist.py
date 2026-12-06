@@ -24,6 +24,8 @@ CLASS_DEF = re.compile(r"\.(ui-[a-z0-9-]+(?:__[a-z0-9-]+)?(?:--[a-z0-9-]+)?)")
 CLASS_USE = re.compile(r"\b(ui-[a-z0-9-]+(?:__[a-z0-9-]+)?(?:--[a-z0-9-]+)?)")
 DATA_UI = re.compile(r'data-ui="([^"]+)"')
 REGISTER = re.compile(r'Armatura\.register\(\s*"([a-z0-9-]+)"')
+# data-ui 없이 선택자로 붙는 행동: Armatura.register("select", setup, { selector: "select.ui-select" }) → ui-select 를 쓰면 담는다
+REGISTER_SELECTOR = re.compile(r'Armatura\.register\([^;]*?selector:\s*"([^"]+)"')
 API_DEF = re.compile(r'Armatura\.([a-zA-Z]+)\s*=')
 API_USE = re.compile(r'Armatura\.([a-zA-Z]+)\b')
 DATA_UI_ATTR = re.compile(r'\b(data-ui-[a-z]+)')
@@ -103,6 +105,18 @@ def js_index():
     return _index("js", REGISTER)
 
 
+def selector_index():
+    """선택자로 붙는 행동의 ui- 클래스 -> 그 행동을 등록한 JS(00-core.js 는 늘 들어가므로 뺀다)."""
+    owner = {}
+    for f in sorted((SRC / "js").glob("*.js")):
+        if f.name in ALWAYS_JS:
+            continue
+        for sel in REGISTER_SELECTOR.findall(f.read_text()):
+            for c in CLASS_USE.findall(sel):
+                owner.setdefault(c, set()).add(f.name)
+    return owner
+
+
 def api_index():
     return _index("js", API_DEF)
 
@@ -129,6 +143,7 @@ def needs(comp, cidx, jidx):
     css = union(cidx, CLASS_USE.findall(text))
     names = {n for v in DATA_UI.findall(text) for n in v.split()}
     js = union(jidx, names)
+    js |= union(selector_index(), CLASS_USE.findall(text))
     js |= union(attr_index(), DATA_UI_ATTR.findall(text))
     # data-ui 없이 API 로만 쓰는 컴포넌트(<script> 안의 Armatura.toast.show 등)도 그 API 를 정의한 JS 를 담는다
     js |= union(api_index(), API_USE.findall(text))
@@ -138,7 +153,7 @@ def needs(comp, cidx, jidx):
 
 def close_js(js, cidx):
     """JS 가 쓰는 아이콘·클래스·다른 행동·다른 API(Armatura.listbox 등)를 따라간다(더 늘지 않을 때까지)."""
-    jidx, aidx, xidx = js_index(), api_index(), attr_index()
+    jidx, aidx, xidx, sidx = js_index(), api_index(), attr_index(), selector_index()
     icons, css = set(), set()
     while True:
         more = set()
@@ -149,6 +164,7 @@ def close_js(js, cidx):
             more |= union(jidx, [n for v in DATA_UI.findall(t) for n in v.split()])
             more |= union(xidx, DATA_UI_ATTR.findall(t))
             more |= union(aidx, API_USE.findall(t))
+            more |= union(sidx, CLASS_USE.findall(t))  # 다른 행동이 만든 마크업(ui-select)도 그 행동을 부른다
         if more <= js:
             return js, icons, css
         js = js | more

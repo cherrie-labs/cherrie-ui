@@ -4,7 +4,7 @@
 .ui-check__box, .ui-radio__dot {
   flex: none; width: 18px; height: 18px; margin-top: 3px;
   display: grid; place-items: center;
-  background: transparent; border: 1.5px solid var(--control-border);
+  background: transparent; border: 1.5px solid var(--check-border);
   transition: background-color var(--duration-quick) var(--ease-smooth-out), border-color var(--duration-quick) var(--ease-smooth-out);
 }
 /* 선택 표시는 잉크 짝(check-fill 바탕 · check-mark 표시)이다. accent 와 달리 consumer 프리셋이 체리로 바꾸지 않는다 */

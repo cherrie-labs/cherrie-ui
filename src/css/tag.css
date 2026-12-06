@@ -13,6 +13,7 @@
 .ui-tag--filter { height: var(--control-sm); padding: 0 var(--space-12); border-radius: var(--radius-md); border-color: var(--control-border); background: var(--surface); color: var(--text-2); font-size: var(--type-body-sm-size); font-weight: 400; cursor: pointer; transition: background-color var(--duration-quick) var(--ease-smooth-out), color var(--duration-quick) var(--ease-smooth-out), scale var(--duration-quick) var(--ease-smooth-out); }
 @media (hover: hover) {
   .ui-tag--filter:hover { background: var(--surface-hover); color: var(--text); }
+  .ui-tag--filter:not([aria-pressed="true"]):hover { border-color: var(--border-hover); }
 }
 .ui-tag--filter[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-text); font-weight: 500; }
 /* 칩 묶음은 촘촘하게 — 한 벌의 선택지로 읽힌다 */

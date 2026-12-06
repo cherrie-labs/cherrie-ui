@@ -4,7 +4,7 @@
   position: absolute; z-index: var(--z-dropdown); top: calc(100% + var(--space-8)); left: 0;
   display: grid; gap: var(--space-12); width: 320px; max-width: calc(100vw - var(--space-32)); padding: var(--space-16);
   background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
-  --_gap: var(--space-8); transform-origin: top left;
+  --_float-gap: var(--space-8); transform-origin: top left;
   animation: ui-popover-in var(--duration-fast) var(--ease-smooth-out);
 }
 .ui-popover[hidden] { display: none; }

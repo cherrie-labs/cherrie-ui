@@ -22,7 +22,7 @@
 ## 행동
 
 - 스크립트는 없다. 체크박스 입력이 상태를 갖고 CSS가 모양을 따라간다.
-- 꺼진 바탕은 `control-track`, 윤곽은 `control-border`다. 켜진 트랙은 `check-fill`, 켜진 손잡이는 `check-mark`다(잉크 짝). consumer 프리셋에서도 체리가 되지 않는다. 마우스를 올리면 켜진 트랙이 `check-fill` 86% 섞음이 된다.
+- 꺼진 바탕은 `control-track`, 윤곽은 `check-border`(바탕 대비 3:1)다. 켜진 트랙은 `check-fill`, 켜진 손잡이는 `check-mark`다(잉크 짝). consumer 프리셋에서도 체리가 되지 않는다. 마우스를 올리면 켜진 트랙이 `check-fill` 86% 섞음이 된다.
 
 ## 움직임
 
@@ -52,5 +52,5 @@
 ## 좁은 폭·손가락 화면
 
 - 트랙은 40×24px 이지만 누름 범위는 `label` 전체다. 390px 화면의 설정 목록에서는 줄 전체를 라벨로 감싼다.
-- 트랙 테두리는 `control-border`(바탕과 3:1 이상)다. 움직임 줄이기 설정에서는 손잡이가 미끄러지지 않고 바로 옮겨 간다.
+- 트랙 테두리는 `check-border`(바탕과 3:1 이상)다. 움직임 줄이기 설정에서는 손잡이가 미끄러지지 않고 바로 옮겨 간다.
 - 고대비 모드(`forced-colors: active`)에서 트랙 테두리는 `CanvasText`, 켜진 트랙은 `Highlight` 면이다. 손잡이는 꺼짐에서 `CanvasText`, 켜짐에서 `HighlightText`다.

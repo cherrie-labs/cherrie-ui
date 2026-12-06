@@ -24,7 +24,7 @@
 - `data-unit`은 값 뒤에 붙일 단위, `data-format="comma"`는 천 단위 쉼표다.
 - 명령형: `Armatura.slider.set(el, value)`.
 - 키보드는 네이티브 그대로다. 화살표 키·Home·End·PageUp·PageDown이 먹는다.
-- 채운 트랙은 `check-fill`(선택 표시와 같은 잉크), 빈 트랙은 `control-track`, 손잡이는 `control-knob`(흰색) + `control-border` 윤곽이다. 현재값(`ui-slider__value`)은 아래 최소·최대와 같은 본문 글꼴 + `tabular-nums`다(2026-12-06).
+- 채운 트랙은 `check-fill`(선택 표시와 같은 잉크), 빈 트랙은 `control-track`, 손잡이는 `control-knob`(흰색) + `check-border` 윤곽이다. 현재값(`ui-slider__value`)은 아래 최소·최대와 같은 본문 글꼴 + `tabular-nums`다(2026-12-06).
 
 ## 움직임
 
@@ -50,5 +50,5 @@
 ## 좁은 폭·손가락 화면
 
 - 손잡이는 18px, 입력 높이도 18px 이라 손가락으로 잡기에는 작다. 390px 화면에서는 값 칸(NumberInput)을 함께 두어 정확한 값을 넣을 수 있게 한다.
-- 손잡이 테두리는 `control-border`(바탕과 3:1 이상)다. 움직임 줄이기 설정에서는 누를 때 손잡이가 커지지 않는다.
+- 손잡이 테두리는 `check-border`(바탕과 3:1 이상)다. 움직임 줄이기 설정에서는 누를 때 손잡이가 커지지 않는다.
 - 고대비 모드(`forced-colors: active`)에서는 포커스 윤곽을 시스템 강조색(`Highlight`)으로 그린다.

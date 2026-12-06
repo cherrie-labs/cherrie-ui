@@ -20,8 +20,8 @@
 .ui-row-list__row[aria-selected="true"] { background: var(--accent-soft); }
 .ui-row-list__row:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
 
-/* 앞 표식: 열린 일은 빈 원, 끝난 일은 채움 원 + 체크 */
-.ui-row-list__mark { position: relative; justify-self: center; width: 18px; height: 18px; border: 1.5px solid var(--border-strong); border-radius: var(--radius-full); }
+/* 앞 표식: 열린 일은 빈 원, 끝난 일은 채움 원 + 체크. 빈 원은 테두리가 곧 모양이라 Checkbox·Radio 와 같은 check-border(바탕과 3:1)다 */
+.ui-row-list__mark { position: relative; justify-self: center; width: 18px; height: 18px; border: 1.5px solid var(--check-border); border-radius: var(--radius-full); }
 .ui-row-list__row[data-state="done"] .ui-row-list__mark { border-color: var(--success-fill); background: var(--success-fill); }
 .ui-row-list__row[data-state="done"] .ui-row-list__mark::after {
   content: ""; position: absolute; inset: 3px; background: var(--text-on-accent, #fff);

@@ -14,6 +14,7 @@
 .ui-toggle-button--outline { border-color: var(--control-border); background: var(--surface); }
 @media (hover: hover) {
   .ui-toggle-button:hover { background: var(--surface-hover); color: var(--text); }
+  .ui-toggle-button--outline:not([aria-pressed="true"], [aria-checked="true"], :disabled):hover { border-color: var(--border-hover); }
 }
 .ui-toggle-button:active { background: var(--surface-pressed); }
 /* 눌림: 단추와 같은 scale-medium(97%). 움직임 줄이기에서는 토큰이 1이 된다 */

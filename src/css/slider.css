@@ -28,12 +28,12 @@
 .ui-slider__input::-webkit-slider-thumb {
   -webkit-appearance: none; appearance: none; box-sizing: border-box;
   width: var(--_thumb); height: var(--_thumb); margin-top: calc((4px - var(--_thumb)) / 2);
-  border: 2px solid var(--control-border); border-radius: var(--radius-full); background: var(--control-knob);
+  border: 2px solid var(--check-border); border-radius: var(--radius-full); background: var(--control-knob);
   transition: border-color var(--duration-quick) var(--ease-smooth-out), transform var(--duration-quick) var(--ease-smooth-out);
 }
 .ui-slider__input::-moz-range-thumb {
   box-sizing: border-box; width: var(--_thumb); height: var(--_thumb);
-  border: 2px solid var(--control-border); border-radius: var(--radius-full); background: var(--control-knob);
+  border: 2px solid var(--check-border); border-radius: var(--radius-full); background: var(--control-knob);
   transition: border-color var(--duration-quick) var(--ease-smooth-out), transform var(--duration-quick) var(--ease-smooth-out);
 }
 .ui-slider__input:active::-webkit-slider-thumb { border-color: var(--check-fill); transform: scale(1.1); }

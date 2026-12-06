@@ -11,13 +11,24 @@ MIN_HUE_GAP = 30  # key 와 danger 사이 최소 색상각(도). brand.py 와 �
 STATE_SETS = (
     ("border-subtle", "border"),  # 선 두 단계: 묶음 안 행 선과 묶음 틀 선이 같으면 한 단계로 무너진다
     ("border", "border-strong"),
-    ("control-border", "border-hover"),
     ("accent", "accent-hover", "accent-pressed"),
     ("key-solid", "key-solid-hover", "key-solid-pressed"),
     ("danger", "danger-hover", "danger-pressed"),
     ("surface-hover", "surface-pressed"),
     ("bg-side", "bg-side-hover"),
 )
+
+
+# hover 가 보이는지: 평소 선과 마우스를 올린 선의 대비 하한. 경계 대비(3:1)가 아니라 「바뀐 것이 보이는가」만 본다
+HOVER_STEPS = (
+    ("border-hover", "control-border", 1.4),
+)
+# 분할 선택처럼 선 없이 바탕만으로 묶는 틀. 틀 바탕이 놓인 바탕과 같아지면 틀이 사라진다(대비 하한은 「다른 색인가」 수준)
+FRAMES = (
+    ("surface-sunken", ("bg", "surface", "surface-raised")),
+    ("surface-pressed", ("bg-side", "bg-subtle", "surface-sunken")),
+)
+FRAME_MIN = 1.05
 
 
 def pairs():
@@ -41,12 +52,17 @@ def pairs():
         yield "key-text", bg, 4.5
     for bg in ("bg", "surface", "surface-raised", "surface-sunken", "accent-soft"):
         yield "key", bg, 3  # 진행 막대·선택 밑줄·현재 위치 아이콘
-    for bg in ("bg", "surface", "surface-raised", "surface-sunken"):
+    # 포커스 윤곽(focus-ring)은 모든 바탕 위에서 3:1 이다(hover 바탕 위 행·탭도 포커스를 받는다).
+    # 포커스 때 입력 칸 테두리(accent)는 칸이 놓이는 바탕 위에서 3:1 이다. hover 바탕(surface-hover·bg-side-hover)에는 입력 칸이 놓이지 않는다
+    for bg in SURFACES:
         yield "focus-ring", bg, 3
-        yield "accent", bg, 3
-    # 입력 칸·선택 상자·체크박스의 꺼진 윤곽(WCAG 1.4.11). border-strong 은 장식 선이라 3:1 을 요구하지 않는다
+        if not bg.endswith("-hover"):
+            yield "accent", bg, 3
+    # 입력 칸·선택 상자·보조 단추의 평소 테두리(control-border)는 일부러 옅어 WCAG 1.4.11 을 채우지 않는다.
+    # 사용자 결정에 따른 예외다(README 「색」 절). hover 선은 경계 대비를 대신하지 못하므로 여기서 재지 않고 HOVER_STEPS 로 「보이는가」만 본다.
+    # 체크박스·라디오·스위치·선택 카드 표식처럼 테두리가 곧 모양인 표식(check-border)은 평소에도 3:1 이다
     for bg in ("bg", "surface", "surface-raised", "surface-sunken", "bg-side"):
-        yield "control-border", bg, 3
+        yield "check-border", bg, 3
     # 선택 표시(체크박스·라디오·스위치·선택 카드). 프리셋이 accent 를 바꿔도 이 짝은 그대로여야 한다
     yield "check-mark", "check-fill", 3
     yield "check-fill", "bg", 3
@@ -85,6 +101,24 @@ def check_states(doc):
     return fails
 
 
+def check_steps(doc):
+    """hover 선이 평소 선과 구별되는지, 바탕만으로 묶는 틀이 놓인 바탕과 구별되는지 본다(3:1 경계 대비와는 다른 검사)."""
+    fails = 0
+    for theme in themes(doc):
+        for a, b, need in HOVER_STEPS:
+            r = contrast(a, b, theme, doc)
+            if r < need:
+                fails += 1
+                print(f"hover 안 보임 {theme:6} {a} / {b} {r:4.2f} < {need}")
+        for frame, bgs in FRAMES:
+            for bg in bgs:
+                r = contrast(frame, bg, theme, doc)
+                if r < FRAME_MIN:
+                    fails += 1
+                    print(f"틀 사라짐 {theme:6} {frame} / {bg} {r:5.3f} < {FRAME_MIN}")
+    return fails
+
+
 PRESET_FIXED = ("check-fill", "check-mark")  # 프리셋이 바꾸면 선택 표시가 주 단추 색을 따라간다
 
 
@@ -115,7 +149,7 @@ def main():
         f, t = check_contrast(with_preset(doc, preset), preset or "기본")
         fails, total = fails + f, total + t
     print(f"대비 {total}쌍 중 미달 {fails}")
-    state_fails = check_states(doc)
+    state_fails = check_states(doc) + check_steps(doc)
     hue_fails = check_hue(doc) + check_preset_fixed(doc)
     print(f"상태 짝 미달 {state_fails}, 색상각·프리셋 미달 {hue_fails}")
     return 1 if fails + state_fails + hue_fails else 0

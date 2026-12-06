@@ -4,6 +4,8 @@ const Armatura = (() => {
   const behaviors = {};
   const bound = new WeakMap();
   const selectorBehaviors = []; // {selector, fn, seen}
+  /* 선택자 행동이 돌려준 정리 함수. 요소가 문서에서 빠지면 부른다(Select 의 시트·감시 듣개 정리) */
+  const selectorCleanups = new Map(); // el → { b, fn }
 
   function reducedMotion() {
     return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -34,7 +36,12 @@ const Armatura = (() => {
       let hits = [];
       if (root.nodeType === 1 && root.matches(b.selector)) hits.push(root);
       if (root.querySelectorAll) hits = hits.concat([].slice.call(root.querySelectorAll(b.selector)));
-      hits.forEach(el => { if (!b.seen.has(el)) { b.seen.add(el); b.fn(el); } });
+      hits.forEach(el => {
+        if (b.seen.has(el)) return;
+        b.seen.add(el);
+        const off = b.fn(el);
+        if (typeof off === "function") selectorCleanups.set(el, { b, fn: off });
+      });
     });
     if (root.nodeType === 1 && root.hasAttribute("data-ui")) bind(root);
     const list = (root.querySelectorAll ? root.querySelectorAll("[data-ui]") : []);
@@ -260,9 +267,20 @@ const Armatura = (() => {
   function start() {
     // 감시를 먼저 건다 — 첫 init 안에서 행동이 그린 마크업(아이콘 등)도 놓치지 않게
     new MutationObserver(records => {
+      let removed = false;
       records.forEach(r => {
+        if (r.removedNodes.length) removed = true;
         r.addedNodes.forEach(n => { if (n.nodeType === 1) init(n); });
       });
+      // 옮겨진 요소는 이 시점에 다시 문서 안이다. 정말 빠진 요소만 정리하고, 다시 들어오면 새로 붙게 seen 에서 지운다
+      if (removed && selectorCleanups.size) {
+        selectorCleanups.forEach((c, el) => {
+          if (el.isConnected) return;
+          selectorCleanups.delete(el);
+          c.b.seen.delete(el);
+          c.fn();
+        });
+      }
     }).observe(document.documentElement, { childList: true, subtree: true });
     init(document);
   }
