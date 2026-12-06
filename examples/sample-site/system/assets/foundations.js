@@ -78,7 +78,7 @@
       const copy = t.kind === "type" ? `--type-${t.name}` : `--${t.name}`;
       return `<article class="ui-card" aria-labelledby="new-${esc(t.name)}"><div class="ui-card__head"><h3 class="ui-card__title" id="new-${esc(t.name)}">${S.copyName(t.name, copy)}</h3>${newBadge(t.name)}</div><div class="ui-card__body ui-stack ui-stack--16">${demo}<dl class="ui-metadata ui-metadata--horizontal" data-ui="metadata-list">${rows.map(r => `<div class="ui-metadata__item"><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl></div></article>`;
     });
-    const rest = small.length ? S.table(["토큰", RELEASE_HEAD, "읽는 부품", "쓰임"], small.map(t => [H(`<span class="ui-table__primary">${S.copyName(t.name, `--${t.name}`)}</span>`), H(releaseLink(t)), H(t.components.length ? S.compLinks(t.components) : "—"), t.usage]), { caption: "같은 판에 더한 다른 토큰" }) : "";
+    const rest = small.length ? S.table(["토큰", RELEASE_HEAD, "읽는 부품", "쓰임"], small.map(t => [H(`<span class="ui-table__primary">${S.copyName(t.name, `--${t.name}`)}</span>`), H(`<span class="ui-table__nowrap">${releaseLink(t)}</span>`), H(t.components.length ? S.compLinks(t.components) : "—"), t.usage]), { caption: "같은 판에 더한 다른 토큰" }) : "";
     return S.section(o.id || "new", "새로 생긴 토큰", `${muted(inline("`CHANGELOG.md` 「새로 생긴 것」의 토큰 줄에 나온 이름이다. 읽는 부품은 `src/css`에서 이 변수를 읽는 부품이고, 많이 읽는 순이다."))}<div class="ui-stack ui-stack--16">${cards.join("")}${rest}</div>`, { count: list.length });
   }
 
@@ -466,7 +466,7 @@
     const newTable = S.table(["토큰", "묶음", RELEASE_HEAD, "쓰임"], all.map(t => {
       const page = PAGES[KIND_PAGE[t.kind]];
       const id = t.kind === "type" ? `type-${t.name}` : t.name;
-      return [H(`<span class="ui-table__primary">${S.copyName(t.name, t.kind === "type" ? `--type-${t.name}` : `--${t.name}`)}${newBadge(t.name)}</span>`), H(page ? `<a class="ui-link" href="${esc(A.frame.href(`${page.href}#token-${id}`))}">${esc(page.title)}</a>` : esc(t.kind)), H(`<a class="ui-link" href="${esc(A.frame.href(`changelog.html#${t.releaseId}`))}">${esc(t.release)}</a>`), t.usage];
+      return [H(`<span class="ui-table__primary">${S.copyName(t.name, t.kind === "type" ? `--type-${t.name}` : `--${t.name}`)}${newBadge(t.name)}</span>`), H(page ? `<a class="ui-link" href="${esc(A.frame.href(`${page.href}#token-${id}`))}">${esc(page.title)}</a>` : esc(t.kind)), H(`<span class="ui-table__nowrap"><a class="ui-link" href="${esc(A.frame.href(`changelog.html#${t.releaseId}`))}">${esc(t.release)}</a></span>`), t.usage];
     }), { caption: "새로 생긴 토큰", narrow: i => i === 0 ? "title" : i === 1 ? "end" : "block" });
     view.innerHTML = wrap(S.pageHead("토큰", `${inline("`tokens.json`의 값을 기초 쪽 아홉에 나눠 두었다. 색은 두 층(원시 팔레트와 의미 토큰)이고, 화면 코드는 의미 토큰만 쓴다.")}`),
       S.section("s-pages", "기초 쪽", `<ul class="ui-grid ui-grid--auto ui-grid--gap-16 app-palette" style="--_min: 240px">${cards}</ul>`, { count: Object.keys(PAGES).length }) +
