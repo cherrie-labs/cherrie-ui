@@ -501,6 +501,8 @@ def new_tokens(doc, comp_names):
     # 밀도 역할(page-gutter 등)은 tokens.json density 에 있다. 종류는 역할이 가리키는 원시 토큰 묶음이다
     others.update({t["name"]: (k, t) for k, t in role_tokens(doc) if t["name"] not in others})
     owners = stem_owners(comp_names)
+    # 아직 내지 않은 「다음 판(미출시)」 절은 tokens.json version 다음 번호로 부른다(판 3(미출시))
+    unreleased = f"판 {int(doc['version']) + 1}(미출시)"
     out = []
     for v in log["sections"]:
         for p in v["parts"]:
@@ -528,7 +530,7 @@ def new_tokens(doc, comp_names):
                             comps += [c for c in more if c not in comps]
                             files += [f for f in mf if f not in files]
                         out.append({"name": name, "kind": kind, "var": var, "usage": usage,
-                                    "release": f"판 {v['version']}" if v["date"] else v["version"], "releaseId": v["id"], "line": m.group(1),
+                                    "release": f"판 {v['version']}" if v["date"] else unreleased, "releaseId": v["id"], "line": m.group(1),
                                     "components": comps, "files": files})
     return out
 
