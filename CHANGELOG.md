@@ -53,7 +53,9 @@ git tag는 아직 달지 않는다. 판을 내면 `tokens.json`의 `version`을 
 | 「+N」(`ui-overflow__more`)이 옆 항목 모양을 따른다. 거르기 칩 줄에서는 칩 모양(`control-sm`·`radius-md`·13px·`surface` 바탕), 아바타 줄에서는 원(기본 32px, 작은 아바타 줄 24px), 태그 줄에서는 지금처럼 22px 태그다. 테두리는 `control-border`다 | +N 모양을 제품 CSS로 맞춰 뒀다면 지운다 |
 | 체크박스·라디오·스위치·슬라이더 채움·`SelectableCard`의 선택 표시가 `accent`·`text-on-accent`에서 `check-fill`·`check-mark`로 바뀌었다. consumer 프리셋에서도 체리가 아니라 잉크다. `SelectableCard`의 고른 바탕은 `accent-soft`에서 `surface`다 | 제품이 `--accent`를 바꿔 선택 표시 색을 맞췄다면 `--check-fill`·`--check-mark`를 같은 짝으로 바꾼다. 두 값의 대비가 3:1 아래로 내려가면 `check_contrast.py`가 실패한다 |
 | `MobileNav`의 고른 탭이 채운 아이콘으로 바뀌지 않는다. 같은 선 아이콘에 색만 `key`다. 두 번째(`data-weight="fill"`) 아이콘은 그리지 않는다 | 탭마다 넣은 두 번째 아이콘은 지워도 된다 |
-| `Pagination`·DataTable 바닥 줄이 600px 미만에서 건수 글자를 빼고 「이전 · 1 / 7 · 다음」만 가운데 둔다. `--compact` 쪽 넘김에도 위치 글자(`ui-pagination__position`)가 생겼고, 건수 글자에 `ui-pagination__range`가 붙었다 | 건수를 390px에서도 보여야 하면 쪽 넘김 밖 제품 글로 둔다 |
+| `Pagination`·DataTable 바닥 줄이 600px 미만에서 건수 글자를 빼고 「이전 · 1 / 7 · 다음」만 가운데 둔다. `--compact` 쪽 넘김에도 위치 글자(`ui-pagination__position`)가 생겼고, 건수 글자에 `ui-pagination__range`가 붙었다. 예외로 쪽이 하나뿐인 `--compact`는 스크립트가 `data-single`을 달아, 600px 미만에서도 건수 글자를 남기고 넘길 곳 없는 이전·다음을 숨긴다 | 건수를 390px에서도 보여야 하면 쪽 넘김 밖 제품 글로 둔다 |
+| 아이콘 단추와 `--xs` 단추의 누를 영역(`::after`)이 손가락 화면과 600px 미만에서 44×44px다. 전에는 테두리 1px만큼 모자란 42×42px였다 | 이 차이를 메우려고 제품 CSS에 단추마다 `::after` 누를 영역을 따로 뒀다면 지운다 |
+| 넘치는 분할 선택·탭 줄·다이어그램(`ui-diagram__scroll`)의 끝 흐림(`mask-image`)이 테두리 자리를 비켜 간다. 분할 선택 틀과 다이어그램 상자의 위·아래·끝 선과 모서리, 탭 줄 아래 선이 흐림 쪽 끝에서 더는 사라지지 않는다. 흐림은 `mask-image` 세 층과 `mask-clip`·`mask-composite`로 테두리 고리만 남긴다 | 이 세 부품의 `mask-image`를 제품 CSS에서 한 층으로 덮어썼다면 `mask-clip`·`mask-composite`도 같은 세 층으로 맞춘다. 제품이 만든 가로 스크롤 줄에 테두리와 흐림이 함께 있으면 같은 방법을 쓴다(상점 샘플 분류 줄이 그 예) |
 | 차트 막대가 가늘어졌다(칸의 60%, 최대 20px, 끝 모서리 2px). 전에는 칸의 72%, 최대 24px, 모서리 4px였다. 8px보다 가늘면 칸의 70%·모서리 0에 `is-thin`이다. 집계 중(partial) 막대는 45% 옅은 채움에서 30% 채움 + 계열색 1.5px 테두리가 됐고, `is-thin` 막대는 테두리 없이 55% 채움이다. 채움은 `color-mix(in oklab, …)`로 섞어 계열색의 색상각을 지킨다. 격자선이 `border-subtle`, 제목이 `type-section-title`이고, 그림 영역의 좌우 안쪽 여백이 없어졌다 | 차트 옆에 그림 영역 왼쪽 여백(28px)을 기대어 맞춘 글·범례가 있으면 다시 본다. 그림 폭이 400px 미만이면 x축 눈금이 5개 이하로 솎인다 |
 
 ### 새로 생긴 것

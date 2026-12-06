@@ -67,7 +67,8 @@ a.ui-btn { text-decoration: none; }
    :where 로 감싸 position 을 약하게 건다 — 칸 끝에 절대 위치로 붙은 단추(DateInput 달력 단추 등)를 밀어내지 않는다 */
 @media (pointer: coarse), (max-width: 599.98px) {
   :where(.ui-btn--icon, .ui-btn--xs) { position: relative; }
-  .ui-btn:is(.ui-btn--icon, .ui-btn--xs)::after { content: ""; position: absolute; inset: min(0px, calc((var(--_h) - 44px) / 2)); }
+  /* 절대 위치의 기준은 테두리 안쪽이다. 모든 단추에 1px 테두리가 있으니 1px 더 빼야 테두리 바깥 기준 44px 다(32 - 2 + 7 × 2 = 44) */
+  .ui-btn:is(.ui-btn--icon, .ui-btn--xs)::after { content: ""; position: absolute; inset: calc(min(0px, (var(--_h) - 44px) / 2) - 1px); }
 }
 
 .ui-spinner {

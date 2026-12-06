@@ -116,9 +116,16 @@ def union(index, names):
     return set().union(*(index[n] for n in names if n in index))
 
 
-def needs(comp, cidx, jidx):
+def preview_text(comp):
+    """의존을 거둘 미리보기 마크업. 미리보기 배치용 <style> 과
+    <!-- pv-demo --> … <!-- /pv-demo --> 사이의 시연용 조작부(OverflowList 의 너비 막대 등)는 부품이 쓰는 것이 아니므로 뺀다."""
     text = (COMP / comp / "preview.html").read_text()
-    text = re.sub(r"<style>.*?</style>", "", text, flags=re.S)  # 미리보기 배치용 스타일은 빼고 본다
+    text = re.sub(r"<style>.*?</style>", "", text, flags=re.S)
+    return re.sub(r"<!--\s*pv-demo\s*-->.*?<!--\s*/pv-demo\s*-->", "", text, flags=re.S)
+
+
+def needs(comp, cidx, jidx):
+    text = preview_text(comp)
     css = union(cidx, CLASS_USE.findall(text))
     names = {n for v in DATA_UI.findall(text) for n in v.split()}
     js = union(jidx, names)

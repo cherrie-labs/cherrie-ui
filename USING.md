@@ -27,7 +27,7 @@ python3 scripts/build_bundle.py
 대표색이 없으면 기본 스타일(검정 주 단추·체리 캔디 키 컬러)을 그대로 쓴다. 글꼴을 바꾸려면 `tokens.json`의 `type.families` 세 줄만 바꾸고 `python3 scripts/build_tokens.py`.
 
 ### 2. 필요한 만큼 고른다
-`dist/components.json`에 컴포넌트마다 필요한 CSS·JS·아이콘이 적혀 있다.
+`dist/components.json`에 컴포넌트마다 필요한 CSS·JS·아이콘이 적혀 있다. 미리보기에서 `<!-- pv-demo -->`로 감싼 시연용 조작부(OverflowList의 너비 막대 등)는 의존에 넣지 않는다.
 
 ```bash
 python3 scripts/build_dist.py --pick AppShell,DataTable,Dialog,FormLayout -o /tmp/armatura-kit

@@ -27,7 +27,11 @@
     .app-cat-row {
       display: flex; gap: var(--space-20); height: 44px; padding: 0 var(--space-24) 0 var(--space-16); overflow-x: auto; scrollbar-width: none;
       border-bottom: 1px solid var(--border); background: var(--bg);
-      mask-image: linear-gradient(to right, #000 calc(100% - var(--space-24)), transparent);
+      /* 흐림은 줄 안쪽(분류 글자)에만 건다. 둘째·셋째 층이 아래 1px 선(border-box 빼기 padding-box)을 늘 남겨,
+         선이 오른쪽 끝까지 머리 막대 선과 같은 길이로 그어진다 */
+      mask-image: linear-gradient(to right, #000 calc(100% - var(--space-24)), transparent), linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+      mask-clip: border-box, border-box, padding-box;
+      mask-composite: add, exclude, add;
     }
     .app-cat-row::-webkit-scrollbar { display: none; }
     .app-cat-row__link { position: relative; display: inline-flex; align-items: center; flex: none; color: var(--text-2); font: var(--type-label); text-decoration: none; white-space: nowrap; }
