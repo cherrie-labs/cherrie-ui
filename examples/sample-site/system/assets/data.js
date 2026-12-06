@@ -13295,6 +13295,10 @@ window.SystemData = {
     "component": "Cluster"
    },
    {
+    "name": "ui-cluster--block",
+    "component": "Cluster"
+   },
+   {
     "name": "ui-cluster--bottom",
     "component": "Cluster"
    },
@@ -13307,11 +13311,27 @@ window.SystemData = {
     "component": "Cluster"
    },
    {
+    "name": "ui-cluster--group",
+    "component": "Cluster"
+   },
+   {
+    "name": "ui-cluster--item",
+    "component": "Cluster"
+   },
+   {
     "name": "ui-cluster--nowrap",
     "component": "Cluster"
    },
    {
+    "name": "ui-cluster--section",
+    "component": "Cluster"
+   },
+   {
     "name": "ui-cluster--start",
+    "component": "Cluster"
+   },
+   {
+    "name": "ui-cluster--tight",
     "component": "Cluster"
    },
    {
@@ -14120,6 +14140,10 @@ window.SystemData = {
    },
    {
     "name": "ui-grid--gap-8",
+    "component": "Grid"
+   },
+   {
+    "name": "ui-grid--gap-section",
     "component": "Grid"
    },
    {
@@ -15099,6 +15123,10 @@ window.SystemData = {
     "component": "Stack"
    },
    {
+    "name": "ui-stack--block",
+    "component": "Stack"
+   },
+   {
     "name": "ui-stack--center",
     "component": "Stack"
    },
@@ -15107,11 +15135,27 @@ window.SystemData = {
     "component": "Stack"
    },
    {
+    "name": "ui-stack--group",
+    "component": "Stack"
+   },
+   {
+    "name": "ui-stack--item",
+    "component": "Stack"
+   },
+   {
+    "name": "ui-stack--section",
+    "component": "Stack"
+   },
+   {
     "name": "ui-stack--start",
     "component": "Stack"
    },
    {
     "name": "ui-stack--stretch",
+    "component": "Stack"
+   },
+   {
+    "name": "ui-stack--tight",
     "component": "Stack"
    },
    {
@@ -21475,7 +21519,15 @@ window.SystemData = {
      "release": "판 3(미출시)",
      "releaseId": "next",
      "line": "토큰",
-     "components": [],
+     "components": [
+      "Diagram",
+      "Blockquote",
+      "EmptyState",
+      "FormLayout",
+      "Heading",
+      "Markdown",
+      "Text"
+     ],
      "files": []
     },
     {
@@ -21486,7 +21538,10 @@ window.SystemData = {
      "release": "판 3(미출시)",
      "releaseId": "next",
      "line": "토큰",
-     "components": [],
+     "components": [
+      "AppShell",
+      "SidebarNav"
+     ],
      "files": []
     },
     {
@@ -25077,7 +25132,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "간격: `ui-grid--gap-8|12|16|24|32`. 없으면 `space-16`이다. 맞춤은 `ui-grid--top`."
+           "text": "간격: 없으면 절 안 덩어리 사이(`gap-block`, `regular` 16 · `compact` 12 · `spacious` 24)다. 큰 열 사이는 `ui-grid--gap-section`(`regular` 32)이다. 숫자 변형 `ui-grid--gap-8|12|16|24|32`는 밀도가 바뀌어도 그대로다. 맞춤은 `ui-grid--top`."
           }
          ]
         }

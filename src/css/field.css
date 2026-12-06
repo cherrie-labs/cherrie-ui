@@ -1,5 +1,5 @@
 /* Field (TextField · Select 공통 틀) */
-.ui-field { display: grid; gap: var(--space-4); min-width: 0; }
+.ui-field { display: grid; gap: var(--gap-tight); min-width: 0; }
 .ui-field__label { font: var(--type-label); color: var(--text); }
 .ui-field__label .ui-field__opt { font-weight: 400; color: var(--text-3); margin-left: var(--space-4); }
 .ui-field__help { font: var(--type-body-sm); color: var(--text-3); text-wrap: pretty; }

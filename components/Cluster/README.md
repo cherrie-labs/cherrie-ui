@@ -20,7 +20,8 @@
 </div>
 ```
 
-- 간격: `ui-cluster--2|4|8|12|16|24|32`. 없으면 `space-8`이다.
+- 간격(역할): `ui-cluster--tight` · `--item` · `--group` · `--block` · `--section`. 뜻과 값은 `Stack`의 역할 변형과 같고 밀도(`data-density`)를 따른다. 없으면 `--item`과 같다(`regular` 8).
+- 간격(숫자): `ui-cluster--2|4|8|12|16|24|32`. 밀도가 바뀌어도 그대로다.
 - 가로 정렬: `--start` · `--center` · `--end` · `--between`.
 - 세로 정렬: 기본은 가운데, `--top` · `--bottom` · `--baseline`.
 - `--nowrap`은 줄바꿈을 끈다. 넘치는 것을 자식이 스스로 줄일 때만 쓴다.

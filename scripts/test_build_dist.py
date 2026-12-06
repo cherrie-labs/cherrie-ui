@@ -9,6 +9,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import build_dist as bd  # noqa: E402
+import check_vars as cv  # noqa: E402
 
 
 def run(*args):
@@ -64,6 +65,26 @@ class PickTest(unittest.TestCase):
             for a in set(bd.API_USE.findall(text)):
                 if a in aidx:
                     self.assertTrue(aidx[a] & set(need["js"]), f"{comp}: Armatura.{a} 정의 파일 {sorted(aidx[a])} 중 하나도 없음")
+
+
+class VarCheckTest(unittest.TestCase):
+    def test_finds_var_without_declaration_or_fallback(self):
+        css = ":root { --a: 1px; } .x { gap: var(--a); margin: var(--b); padding: var(--c, 4px); } /* var(--d) */"
+        self.assertEqual(cv.undefined_vars(css), ["--b"])
+
+    def test_script_set_names_count_as_declared(self):
+        self.assertEqual(cv.undefined_vars(".x { left: var(--_x); }", {"--_x"}), [])
+
+    def test_check_exits_on_missing(self):
+        with self.assertRaises(SystemExit):
+            cv.check(".x { gap: var(--not-a-token-anywhere); }", "시험")
+
+    def test_every_pick_declares_what_it_reads(self):
+        # 부품마다 최소 묶음(tokens.css + 고른 CSS)에서 폴백 없는 var() 가 모두 선언돼 있다
+        extra = cv.script_vars()
+        for comp, need in bd.manifest().items():
+            css, _ = bd.pack(need["css"], need["js"], need["icons"])
+            self.assertEqual(cv.undefined_vars(css, extra), [], comp)
 
 
 class OutTest(unittest.TestCase):

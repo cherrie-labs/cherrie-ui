@@ -1,5 +1,5 @@
 /* Cluster */
-.ui-cluster { --_gap: var(--space-8); display: flex; flex-wrap: wrap; align-items: center; gap: var(--_gap); min-width: 0; }
+.ui-cluster { --_gap: var(--gap-item); display: flex; flex-wrap: wrap; align-items: center; gap: var(--_gap); min-width: 0; }
 /* 긴 낱말 하나가 자식을 줄 폭 밖으로 밀지 않게 한다 */
 .ui-cluster > * { min-width: 0; }
 .ui-cluster--2 { --_gap: var(--space-2); }
@@ -9,6 +9,13 @@
 .ui-cluster--16 { --_gap: var(--space-16); }
 .ui-cluster--24 { --_gap: var(--space-24); }
 .ui-cluster--32 { --_gap: var(--space-32); }
+/* 역할 변형: 숫자 대신 「어디 안의 간격인가」로 고른다. 값은 밀도(data-density)를 따른다 — README 「간격」
+   --tight 한 항목의 두 줄 · --item 한 줄에 나란한 요소 · --group 상자 안 · --block 절 안 덩어리 · --section 쪽 안 큰 덩어리 */
+.ui-cluster--tight { --_gap: var(--gap-tight); }
+.ui-cluster--item { --_gap: var(--gap-item); }
+.ui-cluster--group { --_gap: var(--gap-group); }
+.ui-cluster--block { --_gap: var(--gap-block); }
+.ui-cluster--section { --_gap: var(--gap-section); }
 .ui-cluster--start { justify-content: flex-start; }
 .ui-cluster--center { justify-content: center; }
 .ui-cluster--end { justify-content: flex-end; }

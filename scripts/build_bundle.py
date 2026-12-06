@@ -7,6 +7,7 @@ import sys
 from build_catalog import build as build_catalog, ordered_names
 from build_icons import generate as build_icons
 from build_type_specimen import build as build_type_specimen
+from check_vars import check as check_vars
 from tokens_lib import ROOT
 
 SRC = ROOT / "src"
@@ -27,6 +28,8 @@ def build_css():
     text = head + "@layer armatura {\n\n" + body + "\n\n} /* @layer armatura */\n"
     if re.search(r"</style", text, re.I):
         sys.exit("bundle.css 에 </style 이 있다")
+    # 부품은 tokens.css 와 함께 쓴다(USING.md). 둘을 이은 글에서 선언 없는 var() 를 찾는다
+    check_vars((ROOT / "tokens.css").read_text() + "\n" + text, "bundle.css")
     (OUT / "bundle.css").write_text(text)
 
 

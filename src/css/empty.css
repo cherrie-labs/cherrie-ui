@@ -19,4 +19,4 @@
 .ui-empty--compact .ui-empty__mark { grid-row: span 2; width: 32px; height: 32px; margin: 0; }
 .ui-empty--compact .ui-empty__mark svg { width: var(--icon-sm); height: var(--icon-sm); }
 .ui-empty--compact .ui-empty__title { font-size: var(--type-label-size); line-height: var(--type-label-line); }
-.ui-empty--compact .ui-empty__text { max-width: var(--prose-max); font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line); text-wrap: pretty; }
+.ui-empty--compact .ui-empty__text { max-width: var(--measure); font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line); text-wrap: pretty; }
