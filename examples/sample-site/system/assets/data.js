@@ -18745,7 +18745,7 @@ window.SystemData = {
            "제품 CSS가 이 세 부품 밖에서 넓은 화면의 `var(--page-gutter)`를 읽어 16을 기대했다면 그 자리를 `var(--space-16)`으로 바꾼다"
           ],
           [
-           "`DataTable` 행 높이 탭의 속성이 `data-density`에서 `data-rows`로, 값 `compact`가 `single`로 바뀌었다. 라벨은 「한 줄 · 기본 · 넉넉」이다. 「한 줄」은 33px 행에 보조 줄(`ui-table__sub`)을 숨기고(`ui-table--single`), 숨긴 글을 그 칸의 `title`로 옮긴다. 판 3 동안은 옛 속성(`data-density`)과 옛 값(`compact`)도 읽는다. 스크립트가 시작할 때 옛 속성을 `data-rows`로 바꿔 쓰고 지운다",
+           "`DataTable` 행 높이 탭의 속성이 `data-density`에서 `data-rows`로, 값 `compact`가 `single`로 바뀌었다. 라벨은 「한 줄 · 기본 · 넉넉」이다. 「한 줄」은 33px 행에 보조 줄(`ui-table__sub`)을 화면에서만 숨기고(`ui-table--single`, 화면 낭독기는 읽는다), 숨긴 글을 그 칸의 `title`로도 옮긴다. 600px 미만에서 쌓인 표는 보조 줄을 숨기지 않는다. 판 3 동안은 옛 속성(`data-density`)과 옛 값(`compact`)도 읽는다. 스크립트가 시작할 때 옛 속성을 `data-rows`로 바꿔 쓰고 지운다",
            "탭 단추의 `data-density=\"compact\"`·`\"default\"`·`\"comfortable\"`을 `data-rows=\"single\"`·`\"default\"`·`\"comfortable\"`로 바꾸고 라벨 「촘촘」을 「한 줄」로 바꾼다. 보조 줄의 내용이 행 상세에도 있는지 본다. 스크립트가 돌기 전(또는 스크립트 없이)에는 옛 속성에 밀도 선택자(`[data-density]`)가 걸려, 그 탭 단추 하나에 밀도 역할 토큰이 다시 선언된다"
           ],
           [
@@ -18761,8 +18761,20 @@ window.SystemData = {
            "이 간격을 제품 CSS로 다시 맞춘 곳이 있으면 지운다"
           ],
           [
-           "표 첫 칸 왼쪽·끝 칸 오른쪽과 목록 행(`ui-list__row`) 좌우 여백이 768px 이상에서 16→20(`pad-box-inline`)이다. 한 줄 표 행은 높이가 `row-h`(33·45·55)로 고정된다. 행 안 단추가 있던 행도 45px(`regular`)이고, 행 동작 칸의 위아래 4px 덮기는 없어졌다. 보조 줄(`ui-table__sub`)이 있는 행은 61px(`regular`)이다. 행 안 단추·입력 칸은 크기 변형 없이 `control-h-row`(`regular` 32)가 된다. `ui-table--compact`·`--comfortable`이 `--_py` 대신 `--row-h`·`--pad-row-block`을 다시 선언하고, 손가락 화면·600px 미만에서 `--compact` 행은 45px다",
-           "표 칸에 `--_py`를 적었다면 지우고 `ui-table--compact`·`--comfortable`을 쓴다. 행 안 단추의 `ui-btn--sm`은 지워도 같은 높이(32)다. 표 칸에 높이나 위아래 여백을 따로 준 제품 CSS는 지운다"
+           "표 첫 칸 왼쪽·끝 칸 오른쪽 여백이 768px 이상에서 16→20(`pad-box-inline`)이다. 600px 미만에서 쌓인 표(`ui-table--stack`)는 전처럼 0이다. 한 줄 표 행은 높이가 `row-h`(33·45·55)로 고정된다. 글자 칸의 위아래 여백은 전과 같은 12(`regular`)라 줄이 감기는 설명 칸의 여백은 그대로다. 단추·입력 칸·체크 상자·배지·태그·아바타·펼침 단추를 바로 아래 자식으로 둔 칸은 여백이 `(row-h − 1 − control-h-row) ÷ 2`(`regular` 6)로 줄어, 그 행도 45px(`regular`)이다. 행 동작 칸의 위아래 4px 덮기는 없어졌다. 보조 줄(`ui-table__sub`)이 있는 행은 61px(`regular`)이다. 행 안 단추·입력 칸은 `control-h-row`(28·32·32)가 되고, 행 안의 `ui-btn--sm`·`ui-input--sm`·`ui-select--sm`도 이 높이를 따른다(`compact` 표에서 32→28). `ui-table--compact`·`--comfortable`이 `--_py` 대신 `--row-h`·`--pad-row-block`을 다시 선언하고, 손가락 화면·600px 미만에서 `--compact` 행은 45px다",
+           "표 칸에 `--_py`를 적었다면 지우고 `ui-table--compact`·`--comfortable`을 쓴다. 행 안 단추의 `ui-btn--sm`은 지워도 된다(어느 밀도에서나 `control-h-row`다). 표 칸에 높이나 위아래 여백을 따로 준 제품 CSS는 지운다. 조작 요소를 다른 상자로 감싼 칸은 여러 줄 칸으로 보고 여백을 줄이지 않으므로, 한 줄 행으로 맞추려면 요소를 칸의 바로 아래 자식으로 둔다"
+          ],
+          [
+           "목록 행(`ui-list__row`)의 좌우 여백이 768px 이상에서 16→20(`pad-box-inline`), 칸 사이가 12→`gap-item`(`compact`·`regular` 8, `spacious` 12)이다. 한 줄 행의 높이 하한은 `row-h − 1`(32·44·54)이다. 단추·스위치·체크 상자가 든 한 줄 행은 위아래 여백이 줄어 글자 행과 같은 높이다(`regular`에서 크기 변형 없는 글자 단추 행 64→44). 행 안 단추는 `control-h-row`(32)이고 `ui-btn--sm`도 같다. 나눔 없는 카드 목록(`ui-list--card`)은 행 좌우를 4px 덜어 768px 미만에서 행 글자가 x=20→16에서 시작한다(카드와 같다)",
+           "목록 행 높이·여백을 제품 CSS로 맞춘 곳이 있으면 지운다. 단추가 든 목록 행이 낮아진 화면은 단추 누를 영역(`control-h-row`, 손가락 화면 44)을 다시 본다"
+          ],
+          [
+           "`RowList` 행의 높이 하한이 44→45(`row-h`, 아래 선 포함), 좌우 여백이 12/16→16/20(768px 이상, `pad-box-inline`)이다. 768px 미만은 12/16 그대로다. 행 안 단추는 `control-h-row`다",
+           "없음. 행 높이나 여백을 제품 CSS로 맞춘 곳이 있으면 지운다"
+          ],
+          [
+           "`ui-card--compact`의 좌우 여백이 768px 미만에서 20→16(`pad-box-inline`)이다. 보통 카드와 같은 시작선이다",
+           "없음"
           ],
           [
            "절 제목(`ui-section__title`)이 600px 이상에서 15/24→17/24다(밀도 역할 `heading-section`)",
@@ -18787,7 +18799,7 @@ window.SystemData = {
          ]
         }
        ],
-       "count": 11
+       "count": 14
       },
       {
        "title": "새로 생긴 것",
@@ -18816,7 +18828,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "**표 변형:** `ui-table--single`(보조 줄 숨김)."
+             "text": "**표 변형:** `ui-table--single`(보조 줄을 화면에서만 숨김. 600px 미만 쌓기에서는 보인다)."
             }
            ]
           },
@@ -18824,7 +18836,15 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "**선언 없는 `var()` 검사:** `build_bundle.py`·`build_dist.py`가 묶음을 쓸 때, 폴백 없이 읽는데 묶음 안 어디에도 선언이 없는 `var(--x)`를 찾으면 종료 코드 1로 끝난다(`scripts/check_vars.py`). 최소 묶음(`--pick`)마다도 본다. 부품 CSS의 역할 토큰은 폴백을 적지 않으므로 `tokens.css`를 같은 판으로 함께 복사한다."
+             "text": "**선언 없는 `var()` 검사:** `build_bundle.py`·`build_dist.py`가 묶음을 쓸 때, 폴백 없이 읽는데 묶음 안 어디에도 선언이 없는 `var(--x)`를 찾으면 종료 코드 1로 끝난다(`scripts/check_vars.py`). 최소 묶음(`--pick`)마다도 본다. `--_`로 시작하지 않는 이름(토큰·역할)은 전역 블록(`:root`·`html`·`[data-density]`·`[data-theme]`·`[data-preset]`·`.ui-root`)이나 읽는 규칙과 같은 선택자에서 선언돼 있어야 한다. 스크립트 값은 `style.setProperty(\"--x\", …)`로 넣는 이름만 선언으로 센다. 이 검사는 이름과 선언 자리만 본다. 전역 이름을 어떤 부품이 자기 안에서 다시 선언해 값이 바뀌는지, 선언이 읽는 요소의 조상에 걸리는지(캐스케이드)는 보지 않는다. 부품 CSS의 역할 토큰은 폴백을 적지 않으므로 `tokens.css`를 같은 판으로 함께 복사한다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**묶음 최신 검사:** `scripts/test_build_dist.py`가 커밋된 `components/bundle.css`와 `dist/*`가 `src`에서 새로 묶은 결과와 같은지 본다. `tools/capture/test-density-rows.mjs`가 세 밀도의 표·목록 행 높이, 감기는 칸 여백, 카드·카드 목록·표의 글자 시작선, 쌓인 표의 첫 칸·끝 칸 여백을 잰다."
             }
            ]
           },
@@ -18887,7 +18907,7 @@ window.SystemData = {
          ]
         }
        ],
-       "count": 11
+       "count": 12
       }
      ]
     },

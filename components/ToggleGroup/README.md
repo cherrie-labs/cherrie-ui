@@ -51,6 +51,6 @@
 
 ## 좁은 폭·손가락 화면
 
-- 손가락 화면(`pointer: coarse`)에서 안의 토글은 44px(`control-md`)이다. 390px 화면에서 넘치면 줄바꿈된다(`flex-wrap`).
+- 손가락 화면(`pointer: coarse`)에서 안의 토글은 44px(밀도 역할 `control-h`)이다. 390px 화면에서 넘치면 줄바꿈된다(`flex-wrap`).
 - 토글마다 누르는 동안 97%로 줄어든다(ToggleButton 참고).
 - 고대비 모드(`forced-colors: active`)에서 고른 토글은 `SelectedItem` 윤곽이다.

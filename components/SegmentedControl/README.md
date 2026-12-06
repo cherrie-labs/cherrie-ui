@@ -22,7 +22,7 @@
 ```
 
 - 아이콘만: 라벨에 `ui-segmented__item--icon`, 이름은 `input`의 `aria-label`. 아이콘과 글자를 같이 넣어도 된다.
-- 크기: 기본(`control-md`) · `ui-segmented--sm`(`control-sm`). 높이는 틀 바깥 높이다. 한 줄을 채우려면 `ui-segmented--block`.
+- 크기: 기본(밀도 역할 `control-h`. `compact` 32 · `regular`·`spacious` 40) · `ui-segmented--sm`(`control-sm`). 높이는 틀 바깥 높이다. 한 줄을 채우려면 `ui-segmented--block`.
 - 바깥 틀은 선이 없다. 옅은 바탕(`surface-sunken`)과 `radius-md` 모서리로만 묶고, 고른 칸은 그 위에 그림자(`shadow-sm`)를 단 알약으로 뜬다. 진한 틀 선이 다른 면과 따로 논다는 사용자 의견으로 선을 뺐다(2026-12-06).
 - 틀 바탕이 놓인 바탕과 같으면 틀이 사라진다. 앱 틀 옆 띠(`bg-side`)·`ui-sidebar`·`ui-card--sunken`·표 펼친 행 안에서는 틀이 한 단계 진한 `surface-pressed`가 된다. 그 밖의 옅은 바탕(`bg-subtle`·`surface-sunken`) 위에 둘 때는 `ui-segmented--on-sunken`을 단다. `check_contrast.py`가 틀과 바탕이 같아지는 조합을 막는다.
 - 고른 칸은 `text` 글자에 600, 안 고른 칸은 `text-2`다. 굵기가 바뀌어 칸 폭이 늘면 스크립트가 알약을 다시 잰다.
