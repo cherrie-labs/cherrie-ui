@@ -66,12 +66,17 @@ SystemApp.boot((data, view) => {
       text: "샘플 사이트 아홉 곳 어디에도 이 컴포넌트의 클래스·행동·API가 나오지 않습니다. 붙여 볼 자리를 찾아야 합니다." });
     return `<ul class="ui-list ui-list--divided">${c.usedIn.map(s => `<li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title"><a class="ui-link" href="../${s.site}/index.html">${esc(s.name)}</a></span><span class="ui-list__description app-page-links">${s.pages.map(p => `<a class="ui-link" href="../${s.site}/${p.file}">${esc(p.title)}</a>`).join("")}</span></span></div></li>`).join("")}</ul>`;
   }
-  function neighbour(c2, label) {
-    return c2 ? `<a class="ui-btn ui-btn--secondary" href="component.html?name=${encodeURIComponent(c2.name)}">${label} ${esc(c2.name)}</a>` : "";
+  /* 이전·다음: 묶음이 바뀌면 묶음 이름을 함께 보여 경계를 넘는다는 것을 알린다 */
+  function neighbour(c2, label, icon) {
+    if (!c2) return "<span></span>";
+    const cross = c2.group !== c.group ? `${esc(groupLabel[c2.group] || c2.group)} · ` : "";
+    const caret = `<i class="ui-icon" data-icon="${icon}"></i>`;
+    return `<a class="ui-btn ui-btn--secondary" href="component.html?name=${encodeURIComponent(c2.name)}" aria-label="${label} 컴포넌트: ${cross}${esc(c2.name)}">${icon === "caret-left" ? caret : ""}<span>${cross}${esc(c2.name)}</span>${icon === "caret-right" ? caret : ""}</a>`;
   }
+  function previewSrc() { return `${preview}?theme=${SystemApp.theme()}`; }
 
   view.innerHTML =
-    `<div class="ui-stack ui-stack--32"><div class="ui-stack ui-stack--16">${crumb(c.name)}<div class="ui-heading-group"><div class="ui-heading-row"><h1 class="ui-heading ui-heading--1">${esc(c.name)}</h1><span class="ui-tag">${esc(groupLabel[c.group] || c.group)}</span></div><p class="ui-heading__desc">${inline(c.summary)}</p></div></div><section class="ui-stack ui-stack--12" aria-labelledby="t-preview"><div class="ui-cluster ui-cluster--12 ui-cluster--between"><h2 class="ui-heading ui-heading--2" id="t-preview">미리보기</h2><a class="ui-link" href="${preview}" target="_blank" rel="noopener">미리보기만 따로 열기</a></div><iframe class="app-preview" src="${preview}" title="${esc(c.name)} 미리보기" style="--_h: ${c.previewHeight}px" loading="lazy"></iframe></section><div class="ui-grid ui-grid--12 ui-grid--gap-32 ui-grid--top"><section class="ui-grid__span-8 ui-stack ui-stack--12" aria-labelledby="t-readme"><h2 class="ui-heading ui-heading--2" id="t-readme">설명</h2><div class="ui-prose" id="readme"></div></section><section class="ui-grid__span-4 ui-stack ui-stack--12" aria-labelledby="t-used"><h2 class="ui-heading ui-heading--2" id="t-used">샘플 사이트에서 쓴 곳</h2>${usage()}</section></div><nav class="ui-cluster ui-cluster--8 ui-cluster--between app-neighbours" aria-label="이전·다음 컴포넌트">${neighbour(prev, "이전")}<span></span>${neighbour(next, "다음")}</nav></div>`;
+    `<div class="ui-stack ui-stack--32"><div class="ui-stack ui-stack--16">${crumb(c.name)}<div class="ui-heading-group"><div class="ui-heading-row"><h1 class="ui-heading ui-heading--1">${esc(c.name)}</h1><span class="ui-tag">${esc(groupLabel[c.group] || c.group)}</span></div><p class="ui-heading__desc">${inline(c.summary)}</p></div></div><section class="ui-stack ui-stack--12" aria-labelledby="t-preview"><div class="ui-cluster ui-cluster--12 ui-cluster--between"><h2 class="ui-heading ui-heading--2" id="t-preview">미리보기</h2><a class="ui-link" data-preview-link href="${previewSrc()}" target="_blank" rel="noopener">미리보기만 따로 열기</a></div><iframe class="app-preview" src="${previewSrc()}" title="${esc(c.name)} 미리보기" style="--_h: ${c.previewHeight}px" loading="lazy"></iframe></section><div class="ui-grid ui-grid--12 ui-grid--gap-32 ui-grid--top"><section class="ui-grid__span-8 ui-stack ui-stack--12" aria-labelledby="t-readme"><h2 class="ui-heading ui-heading--2" id="t-readme">설명</h2><div class="ui-prose" id="readme"></div></section><section class="ui-grid__span-4 ui-stack ui-stack--12" aria-labelledby="t-used"><h2 class="ui-heading ui-heading--2" id="t-used">샘플 사이트에서 쓴 곳</h2>${usage()}</section></div><nav class="ui-cluster ui-cluster--8 ui-cluster--between app-neighbours" aria-label="이전·다음 컴포넌트">${neighbour(prev, "이전", "caret-left")}${neighbour(next, "다음", "caret-right")}</nav></div>`;
 
   const readme = document.getElementById("readme");
   /* README 첫 문단은 제목 아래 설명으로 이미 보였으므로 본문에서는 뺀다 */
@@ -79,18 +84,19 @@ SystemApp.boot((data, view) => {
   if (window.marked && window.DOMPurify) Armatura.markdown.render(readme, source);
   else readme.innerHTML = `<p>README를 그리는 라이브러리(marked·DOMPurify)를 불러오지 못했습니다. 인터넷 연결을 확인하거나 <a class="ui-link" href="${ROOT}${c.name}/README.md">README.md 원문</a>을 엽니다.</p>`;
 
-  /* 같은 출처로 열리면(서버로 띄운 경우) 미리보기 높이를 내용에 맞추고 사이트 테마를 넘긴다.
-     file:// 에서는 브라우저가 iframe 안을 막아 preview.html 1행의 높이를 그대로 쓴다. */
+  /* README 코드 블록은 글 폭 안에서 줄을 바꿔 오른쪽이 잘리지 않게 한다 */
+  readme.querySelectorAll(".ui-code-block").forEach(b => b.classList.add("ui-code-block--wrap"));
+
+  /* 미리보기 높이: preview.html 이 standalone.js 로 내용 높이를 postMessage 로 알려 온다(file:// 에서도 닿는다).
+     테마: 위 막대에서 바꾸면 같은 미리보기를 ?theme= 만 바꿔 다시 연다. */
   const frame = view.querySelector(".app-preview");
-  frame.addEventListener("load", () => {
-    try {
-      const doc = frame.contentDocument;
-      if (!doc) return;
-      const theme = document.documentElement.getAttribute("data-theme");
-      if (theme) doc.documentElement.setAttribute("data-theme", theme);
-      frame.style.setProperty("--_h", `${doc.documentElement.scrollHeight}px`);
-    } catch (e) { /* 다른 출처: 그대로 둔다 */ }
+  window.addEventListener("message", e => {
+    if (e.source !== frame.contentWindow || !e.data || e.data.type !== "armatura:preview-height") return;
+    const h = Math.ceil(Number(e.data.height));
+    if (h > 0) frame.style.setProperty("--_h", `${h}px`);
   });
+  const previewLink = view.querySelector("[data-preview-link]");
+  document.addEventListener("docs:theme", () => { frame.src = previewSrc(); previewLink.href = previewSrc(); });
 });
 </script>
 </body>

@@ -16,9 +16,9 @@ python3 examples/sample-site/system/build.py
 | `principles.html` 원칙 | 저장소 README의 「내용 원칙」「조립 원칙」「사람이 짠 화면처럼」(위계와 강조·묶음과 배치·장식과 기호·내용·취향) 전문 | Heading, Section(구분선), Link, Text |
 | `tokens.html` 토큰 | 색 88개(쓰임별 표, 밝음·어두움 두 열, 별칭과 실제 값, 대비가 가장 낮은 쌍), 원시 팔레트, 글꼴과 글자 스타일 14개, 간격 막대, 모서리, 두 테마의 그림자, 크기(control·bar 막대 옆에 실제 단추·입력 칸), 움직임 재생, 겹침 순서, 폭 기준 | Heading, Section, Table, Link, Button, TextField, Icon, Text, Grid, Cluster |
 | `components.html` 컴포넌트 | 분류별 카드 85개(화면 견본 6개는 뺐다). 썸네일, 이름, README 첫 문단, 샘플에서 쓴 곳 수. 검색, 분류 거르기, 「샘플에서 아직 쓰지 않은 것만」 | TextField, Tag(필터 칩), Section, Grid, Card, AspectRatio, EmptyState |
-| `component.html?name=<이름>` 상세 | 경로, 미리보기(iframe), README 본문, 샘플 사이트에서 쓴 곳(사이트·쪽 링크), 이전·다음 컴포넌트 | Breadcrumb, Heading, Tag, Markdown, List, EmptyState, Grid, Button |
+| `component.html?name=<이름>` 상세 | 경로, 미리보기(iframe, 위 막대에서 고른 테마로 열고 내용 높이에 맞춤), README 본문(코드 블록은 글 폭 안에서 줄바꿈), 샘플 사이트에서 쓴 곳(사이트·쪽 링크), 이전·다음 컴포넌트(분류가 바뀌면 분류 이름을 함께 표시) | Breadcrumb, Heading, Tag, Markdown, CodeBlock, List, EmptyState, Grid, Button, Icon |
 
-공통: `assets/shell.js`가 위 막대와 좁은 폭 메뉴를, `assets/app.js`가 불러오기(불러오는 중·오류·다시 시도)와 짧은 마크다운(`**굵게**`·`코드`·링크)을 맡는다. 쪽 전용 배치는 `assets/app.css`(`@layer product`)에 있고 값은 토큰에서만 가져온다.
+공통: `assets/shell.js`가 위 막대와 좁은 폭 메뉴, 테마 전환(SegmentedControl: 밝음·어두움·자동, 고른 값은 localStorage에 둔다)을, `assets/app.js`가 불러오기(불러오는 중·오류·다시 시도)와 짧은 마크다운(`**굵게**`·`코드`·링크)을 맡는다. 쪽 전용 배치는 `assets/app.css`(`@layer product`)에 있고 값은 토큰에서만 가져온다.
 
 화면 견본(`Template*`)을 목록에서 뺀 까닭은 같은 일을 샘플 모음의 사이트가 더 실제에 가깝게 하기 때문이다. `component.html?name=TemplateAuth`처럼 열면 샘플 모음으로 안내한다.
 
@@ -40,7 +40,7 @@ python3 examples/sample-site/system/build.py
 
 README 본문은 Markdown 컴포넌트(`Armatura.markdown.render`)가 그린다. 이 컴포넌트가 요구하는 marked·DOMPurify는 `components/Markdown/preview.html`과 같은 판을 CDN에서 불러온다. 인터넷이 없으면 README.md 원문 링크를 대신 보인다.
 
-미리보기 iframe의 높이는 `preview.html` 첫 줄의 `height`다. 파일로 열면 브라우저가 iframe 안을 막아 내용 높이를 잴 수도, `data-theme`을 넘길 수도 없다. 미리보기도 이 사이트도 시스템 설정을 따르므로 테마는 같게 보인다. 같은 출처로 띄우면 내용 높이에 맞추고 테마를 넘긴다.
+미리보기 iframe은 처음에 `preview.html` 첫 줄의 `height`로 열린다. 열린 뒤에는 `components/standalone.js`가 내용 높이를 `postMessage`로 알려 와 그 높이에 맞춘다. 파일로 열어 부모가 iframe 안을 읽지 못해도 이 메시지는 닿는다. 테마는 주소의 `?theme=light|dark`로 넘기고, `standalone.js`가 그 값을 `html[data-theme]`에 건다. 위 막대에서 테마를 바꾸면 미리보기를 새 주소로 다시 연다.
 
 ## 주소로 여는 상태
 
