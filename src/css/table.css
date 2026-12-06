@@ -212,6 +212,11 @@
     .ui-table--stack > tbody > tr.ui-table__row--interactive:hover { background-color: var(--surface-hover); }
     .ui-table--stack > tbody > tr.ui-table__row--interactive:active { background-color: var(--surface-pressed); }
   }
+  /* 강제 색상 모드는 배경 그림(그라디언트)을 지운다. 행 사이 선이 사라지지 않게 그때만 아래 테두리로 긋는다 */
+  @media (forced-colors: active) {
+    .ui-table--stack > tbody > tr { border-bottom: 1px solid CanvasText; }
+    .ui-table--stack > tbody:last-child > tr:last-child { border-bottom: 0; }
+  }
 }
 
 /* 휴대폰 끝까지 쓰기: 화면 폭 600px 미만에서 감싸개는 바깥 상자를 버리고 쪽 여백(--page-gutter)만큼 밖으로 나가 화면 끝까지 붙는다.

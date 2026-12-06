@@ -6,3 +6,8 @@
 @media (min-width: 768px) {
   .ui-container { --page-gutter: var(--space-24); }
 }
+/* 앱 틀 본문(ui-app-shell__main) 안의 상자: 본문이 이미 쪽 여백을 갖고 --page-gutter 를 내려 준다.
+   여백을 한 번 더 얹으면 글은 32 에서 시작하는데 끝까지 붙는 목록은 16 까지만 나가 어느 선에도 닿지 않는다.
+   그래서 안쪽 상자는 여백을 0 으로 두고 본문의 --page-gutter 를 그대로 물려받는다. 읽는 글 상자의 글 폭은 그대로 640 이다 */
+.ui-app-shell__main .ui-container { --page-gutter: inherit; padding-inline: 0; }
+.ui-app-shell__main .ui-container--prose { max-width: var(--prose-max); }

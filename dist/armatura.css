@@ -729,15 +729,18 @@ html:has(dialog:modal:is(.ui-overlay, .ui-bottom-sheet, .ui-command-palette, .ui
 /* 휴대폰 폭(599.98px 미만)의 테두리 변형: 화면 여백 16 · 상자 여백 16 · 아이콘 칸 32 가 겹쳐 본문이 65px 에서 시작하던 것을 푼다.
    - 아이콘은 제목 옆에 두고, 본문 글·목록·단추는 아이콘 칸 아래까지 넓혀 상자 안쪽 여백(16)에서 시작한다.
    - 카드·대화상자·서랍·시트 밖이면 테두리와 모서리를 빼고 옅은 상태색 띠로 화면 끝까지 붙는다. 안쪽 여백은 쪽 여백(--page-gutter)과 같다.
-     그래서 본문 글자가 쪽 제목과 같은 선에서 시작하고, 띠 색이 알림이라는 뜻을 남긴다 */
+     그래서 본문 글자가 쪽 제목과 같은 선에서 시작하고, 띠 색이 알림이라는 뜻을 남긴다. 알림 자신이나 조상에 data-bleed="off" 를 달면 상자 그대로다 */
 @media (max-width: 599.98px) {
   .ui-alert--outline { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: var(--space-8); }
   .ui-alert--outline > .ui-alert__body { display: contents; }
-  .ui-alert--outline > svg { grid-column: 1; grid-row: 1; }
+  /* 아이콘은 bundle.js 가 바꾸기 전의 <i class="ui-icon"> 이어도 1열에 둔다 */
+  .ui-alert--outline > :is(svg, .ui-icon) { grid-column: 1; grid-row: 1; }
   .ui-alert--outline .ui-alert__title { grid-column: 2; grid-row: 1; }
+  /* 아이콘이 없으면 1열 폭은 0 이어도 열 간격 8 이 남는다. 제목을 1열부터 걸쳐 본문과 같은 선에서 시작하게 한다 */
+  .ui-alert--outline:not(:has(> svg, > .ui-icon)) .ui-alert__title { grid-column: 1 / 3; }
   .ui-alert--outline > .ui-alert__body > :not(.ui-alert__title) { grid-column: 1 / -1; }
-  .ui-alert--outline > :not(svg, .ui-alert__body) { grid-column: 3; grid-row: 1; }
-  .ui-alert.ui-alert--outline:not(:is(.ui-card, .ui-dialog, .ui-drawer, .ui-bottom-sheet, .ui-popover, .ui-app-shell__detail, [data-bleed="off"]) *) {
+  .ui-alert--outline > :not(svg, .ui-icon, .ui-alert__body) { grid-column: 3; grid-row: 1; }
+  .ui-alert.ui-alert--outline:not(:is(.ui-card, .ui-dialog, .ui-drawer, .ui-bottom-sheet, .ui-popover, .ui-app-shell__detail, [data-bleed="off"]) *, [data-bleed="off"]) {
     margin-inline: calc(-1 * var(--page-gutter)); padding-inline: var(--page-gutter);
     border: 0; border-radius: 0; background: var(--_soft);
   }
@@ -1856,6 +1859,11 @@ a.ui-card { color: inherit; text-decoration: none; }
 @media (min-width: 768px) {
   .ui-container { --page-gutter: var(--space-24); }
 }
+/* 앱 틀 본문(ui-app-shell__main) 안의 상자: 본문이 이미 쪽 여백을 갖고 --page-gutter 를 내려 준다.
+   여백을 한 번 더 얹으면 글은 32 에서 시작하는데 끝까지 붙는 목록은 16 까지만 나가 어느 선에도 닿지 않는다.
+   그래서 안쪽 상자는 여백을 0 으로 두고 본문의 --page-gutter 를 그대로 물려받는다. 읽는 글 상자의 글 폭은 그대로 640 이다 */
+.ui-app-shell__main .ui-container { --page-gutter: inherit; padding-inline: 0; }
+.ui-app-shell__main .ui-container--prose { max-width: var(--prose-max); }
 
 /* ── context-menu.css ── */
 /* ContextMenu — 모양은 Menu(ui-menu, ui-menu__item …)를 그대로 쓰고, 위치만 포인터 자리에 둔다. */
@@ -2459,19 +2467,19 @@ textarea.ui-input { height: auto; min-height: 96px; padding: var(--space-8) var(
 .ui-heading--3 { font: var(--type-heading-3); letter-spacing: var(--type-heading-3-tracking); }
 /* 4단: 절·서랍 안의 소제목. 절 제목(15px)과 서랍 제목(16px)보다 커지지 않도록 3단을 한 단계 내려 쓴다 */
 .ui-heading--4, .ui-section .ui-heading--3, .ui-drawer__body .ui-heading--3 { font: 600 var(--type-label-size)/var(--type-label-line) var(--font-sans); letter-spacing: 0; }
-/* 좁은 폭: 1단은 22/28, display 는 1단과 display 의 가운데 크기(31/38)로 줄인다 */
+/* 좁은 폭: 1단은 24/32(휴대폰 2단 18 과 6px 벌린다), display 는 1단과 display 의 가운데 크기(31/38)로 줄인다 */
 @media (max-width: 500px) {
-  .ui-heading--1 { font-size: 22px; line-height: 28px; }
+  .ui-heading--1 { font-size: 24px; line-height: 32px; }
   .ui-heading--display { font-size: calc((var(--type-display-size) + var(--type-heading-1-size)) / 2); line-height: calc((var(--type-display-line) + var(--type-heading-1-line)) / 2); }
 }
 /* 휴대폰 폭(599.98px 이하):
    - display-lg(56px)는 한 줄에 네댓 글자만 들어가므로 display(36/44)로 내린다.
-   - 2단은 17/24 600 으로 낮춘다. 1단(26, 500px 이하 22)과 크기·굵기 모두 벌어져 구역 제목과 그 아래 기능 제목이 같은 단계로 읽히지 않는다.
+   - 2단은 18/26 600 으로 낮춘다. 1단(26, 500px 이하 24)과 6px 이상, 3단(17)보다 한 단계 크고, 굵기도 1단(700)과 갈린다.
    - 3단은 카드 제목과 같은 17/24 다(절 제목 section-title 과 같은 크기).
    - 절·서랍 안 4단 소제목은 16/24 600 이다. 본문(좁은 폭 16px)보다 작지 않게 한다 */
 @media (max-width: 599.98px) {
   .ui-heading--display-lg { font-size: var(--type-display-size); line-height: var(--type-display-line); letter-spacing: var(--type-display-tracking); }
-  .ui-heading--2 { font-size: 17px; line-height: 24px; font-weight: 600; letter-spacing: -0.01em; }
+  .ui-heading--2 { font-size: 18px; line-height: 26px; font-weight: 600; letter-spacing: -0.01em; }
   .ui-heading--3 { font-size: 17px; line-height: 24px; }
   .ui-heading--4, .ui-section .ui-heading--3, .ui-drawer__body .ui-heading--3 { font: 600 16px/24px var(--font-sans); }
 }
@@ -3756,13 +3764,14 @@ svg.ui-stat__spark path { fill: none; stroke: var(--key); stroke-width: 1.5; str
 
 /* 휴대폰 끝까지 쓰기: 화면 폭 600px 미만에서 한 면 묶음은 바깥 상자를 버리고 쪽 여백(--page-gutter)만큼 밖으로 나가 화면 끝까지 붙는다.
    좌우 테두리·모서리를 없애고 위·아래 선만 border-subtle 로 남긴다. 칸 바탕은 페이지 바탕(bg)이다.
-   480px 이하에서 칸 안쪽 여백이 16 이라 1열 숫자가 쪽 제목과 같은 선(16)에서 시작한다.
+   칸의 좌우 안쪽 여백을 쪽 여백(--page-gutter)으로 둬, 481~599px 에서도 1열 글자가 쪽 제목과 같은 선(16)에서 시작한다.
    카드·대화상자·서랍·시트·팝오버·앱 틀 상세 안, 그리고 data-bleed="off" 안에서는 상자 그대로다 */
 @media (max-width: 599.98px) {
   .ui-stat-group--joined:not(:is(.ui-card, .ui-dialog, .ui-drawer, .ui-bottom-sheet, .ui-popover, .ui-app-shell__detail, [data-bleed="off"]) *, [data-bleed="off"]) {
     --_cell-bg: var(--bg);
     margin-inline: calc(-1 * var(--page-gutter)); border-inline: 0; border-radius: 0; border-block-color: var(--border-subtle); background: var(--bg);
   }
+  .ui-stat-group--joined:not(:is(.ui-card, .ui-dialog, .ui-drawer, .ui-bottom-sheet, .ui-popover, .ui-app-shell__detail, [data-bleed="off"]) *, [data-bleed="off"]) > .ui-stat { padding-inline: var(--page-gutter); }
 }
 
 /* ── status-bar.css ── */
@@ -4102,6 +4111,11 @@ svg.ui-stat__spark path { fill: none; stroke: var(--key); stroke-width: 1.5; str
   @media (hover: hover) {
     .ui-table--stack > tbody > tr.ui-table__row--interactive:hover { background-color: var(--surface-hover); }
     .ui-table--stack > tbody > tr.ui-table__row--interactive:active { background-color: var(--surface-pressed); }
+  }
+  /* 강제 색상 모드는 배경 그림(그라디언트)을 지운다. 행 사이 선이 사라지지 않게 그때만 아래 테두리로 긋는다 */
+  @media (forced-colors: active) {
+    .ui-table--stack > tbody > tr { border-bottom: 1px solid CanvasText; }
+    .ui-table--stack > tbody:last-child > tr:last-child { border-bottom: 0; }
   }
 }
 
