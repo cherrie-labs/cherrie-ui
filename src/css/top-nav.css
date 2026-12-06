@@ -1,7 +1,9 @@
 /* TopNav */
 .ui-top-nav {
+  /* 좌우 여백을 --page-gutter 로 둔다(768px 이상 24, 미만 16). 바탕은 페이지와 같은 bg 이고 구역은 아래 선으로만 나눈다 */
+  --page-gutter: var(--space-24);
   container: ui-top-nav / inline-size; position: sticky; top: 0; z-index: var(--z-sticky);
-  background: var(--surface); border-bottom: 1px solid var(--border);
+  background: var(--bg); border-bottom: 1px solid var(--border);
 }
 .ui-top-nav::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; pointer-events: none;
@@ -9,7 +11,7 @@
 }
 .ui-top-nav[data-scrolled]::after { opacity: 1; }
 /* 선(1px)이 바깥 상자에 있으므로 안쪽은 1px 뺀다: 선까지 합쳐 --bar */
-.ui-top-nav__inner { display: flex; align-items: center; gap: var(--space-24); height: calc(var(--bar) - 1px); padding-inline: var(--space-24); max-width: var(--content-max); margin-inline: auto; }
+.ui-top-nav__inner { display: flex; align-items: center; gap: var(--space-24); height: calc(var(--bar) - 1px); padding-inline: var(--page-gutter); max-width: var(--content-max); margin-inline: auto; }
 .ui-top-nav--full .ui-top-nav__inner { max-width: none; }
 .ui-top-nav__brand { flex: none; font: 600 var(--type-heading-3-size)/var(--type-heading-3-line) var(--font-display); letter-spacing: -0.01em; color: var(--text); text-decoration: none; border-radius: var(--radius-sm); }
 .ui-top-nav__brand:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
@@ -40,7 +42,12 @@
 .ui-top-nav .ui-top-nav__toggle { display: none; --_h: var(--control-md); width: var(--control-md); height: var(--control-md); }
 /* 폭이 768px 미만이면 링크가 접히고 메뉴 단추가 보인다 */
 @container ui-top-nav (max-width: 767px) {
-  .ui-top-nav__inner { gap: var(--space-12); padding-inline: var(--space-16); }
+  .ui-top-nav__inner { --page-gutter: var(--space-16); gap: var(--space-12); }
   .ui-top-nav__links { display: none; }
-  .ui-top-nav .ui-top-nav__toggle { display: inline-flex; order: -1; margin-left: calc(-1 * var(--space-8)); }
+  /* 양 끝 단추는 누를 영역만큼 바깥으로 내어, 아이콘·글자 모양이 쪽 여백선(16)에 닿게 한다.
+     아이콘 단추는 (아이콘 폭 − 단추 폭) ÷ 2, 글자 단추는 안쪽 여백(--_px)만큼이다 */
+  .ui-top-nav .ui-top-nav__toggle { display: inline-flex; order: -1; margin-inline-start: calc((var(--icon-sm) - var(--_h)) / 2); }
+  /* 바탕이 없는 ghost 단추만 낸다. 바탕·테두리가 있는 단추(주 단추 등)는 모양이 곧 경계라 여백선 안에 둔다 */
+  .ui-top-nav__actions > .ui-btn--ghost:last-child { margin-inline-end: calc(-1 * var(--_px)); }
+  .ui-top-nav__actions > .ui-btn--ghost.ui-btn--icon:last-child { margin-inline-end: calc((var(--icon-sm) - var(--_h)) / 2); }
 }

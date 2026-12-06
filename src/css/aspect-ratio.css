@@ -8,3 +8,6 @@
 .ui-aspect > picture > img { display: block; width: 100%; height: 100%; border-radius: 0; object-fit: cover; }
 .ui-aspect__placeholder { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: var(--space-8); font: var(--type-body-sm); }
 .ui-aspect__placeholder > .ui-icon { width: var(--icon-lg); height: var(--icon-lg); }
+/* 사진 고리: 사진 칸 안쪽에 1px 고리(photo-ring)를 그려, 흰 바탕 사진이 페이지 바탕에 녹아 사라지지 않게 한다.
+   고리는 z-index 1 이다. 사진 위에 얹는 배지·단추는 z-index 2 로 두어 고리 위에 온다 */
+.ui-aspect::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: var(--photo-ring); pointer-events: none; z-index: 1; }
