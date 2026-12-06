@@ -14,7 +14,7 @@
 .ui-overflow .ui-overflow__more {
   --_h: auto;
   align-self: stretch; min-height: 22px; height: auto; padding: 0 var(--space-8);
-  border: 1px solid var(--border-strong); border-radius: var(--radius-xs); background: transparent;
+  border: 1px solid var(--control-border); border-radius: var(--radius-xs); background: transparent;
   color: var(--text-2); font: var(--type-caption); font-variant-numeric: tabular-nums;
 }
 @media (hover: hover) { .ui-overflow .ui-overflow__more:hover { background: var(--surface-hover); border-color: var(--border-hover); color: var(--text); } }

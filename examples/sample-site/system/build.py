@@ -33,7 +33,7 @@ COLOR_GROUPS = [
     ("surface", "바탕", lambda n: n.startswith(("bg", "surface"))),
     ("text", "글자", lambda n: n.startswith("text")),
     ("border", "선", lambda n: n.startswith("border")),
-    ("accent", "강조·포커스", lambda n: n.startswith(("accent", "focus"))),
+    ("accent", "강조·포커스·선택", lambda n: n.startswith(("accent", "focus", "check"))),
     ("status", "상태", lambda n: n.split("-")[0] in ("success", "warning", "danger", "info")),
     ("overlay", "겹침", lambda n: n.startswith(("overlay", "tooltip"))),
     ("data", "차트", lambda n: n.startswith("data-")),

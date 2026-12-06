@@ -11,12 +11,12 @@
 .ui-heading--3 { font: var(--type-heading-3); letter-spacing: var(--type-heading-3-tracking); }
 /* 4단: 절·서랍 안의 소제목. 절 제목(15px)과 서랍 제목(16px)보다 커지지 않도록 3단을 한 단계 내려 쓴다 */
 .ui-heading--4, .ui-section .ui-heading--3, .ui-drawer__body .ui-heading--3 { font: 600 var(--type-label-size)/var(--type-label-line) var(--font-sans); letter-spacing: 0; }
-/* 좁은 폭: 1단은 22/28, display 는 1단과 display 의 가운데 크기(31/36)로 줄인다 */
+/* 좁은 폭: 1단은 22/28, display 는 1단과 display 의 가운데 크기(31/38)로 줄인다 */
 @media (max-width: 500px) {
   .ui-heading--1 { font-size: 22px; line-height: 28px; }
   .ui-heading--display { font-size: calc((var(--type-display-size) + var(--type-heading-1-size)) / 2); line-height: calc((var(--type-display-line) + var(--type-heading-1-line)) / 2); }
 }
-/* 휴대폰 폭에서 display-lg(56px)는 한 줄에 네댓 글자만 들어가므로 display(36/40)로 내린다 */
+/* 휴대폰 폭에서 display-lg(56px)는 한 줄에 네댓 글자만 들어가므로 display(36/44)로 내린다 */
 @media (max-width: 599.98px) {
   .ui-heading--display-lg { font-size: var(--type-display-size); line-height: var(--type-display-line); letter-spacing: var(--type-display-tracking); }
 }

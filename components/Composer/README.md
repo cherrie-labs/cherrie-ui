@@ -21,7 +21,7 @@
 </form>
 ```
 
-- 바깥 모양은 입력 칸과 같다: 모서리 `radius-md`, 테두리 `border-strong`, 포커스에서 `accent`.
+- 바깥 모양은 입력 칸과 같다: 모서리 `radius-md`, 테두리 `control-border`, 포커스에서 `accent`.
 - 도구(`__tools`)는 왼쪽, 안내(`__hint`)와 보내기는 오른쪽이다. 도구가 없으면 `__tools`를 비워 둔다.
 
 ## 행동
