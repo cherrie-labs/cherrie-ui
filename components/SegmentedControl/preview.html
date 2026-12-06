@@ -68,6 +68,7 @@
     </div>
   </section>
 </div>
+<div class="pv-v2-wrap" style="padding:0 0 var(--space-24)"><section class="pv-v2" style="display:grid;gap:var(--space-8);margin-top:var(--space-24);min-width:0"><p class="pv-cap" style="margin:0">넘침 · 항목이 칸보다 넓으면 옆으로 밀리고, 더 있는 쪽 끝 24px 을 흐린다. 고른 칸 표시는 글꼴이 바뀌어도 칸에 맞는다(ResizeObserver)</p><div style="width:300px;max-width:100%"><div class="ui-segmented" data-ui="segmented" role="radiogroup" aria-label="주문 단계"><span class="ui-segmented__thumb" aria-hidden="true"></span><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pv-seg-over" value="0" checked><span>전체 1,240</span></label><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pv-seg-over" value="1"><span>결제 완료 32</span></label><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pv-seg-over" value="2"><span>출고 준비 18</span></label><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pv-seg-over" value="3"><span>배송 중 54</span></label><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pv-seg-over" value="4"><span>배송 완료 1,130</span></label><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pv-seg-over" value="5"><span>취소 6</span></label></div></div></section></div><!-- /pv-v2 -->
 <script>
   document.addEventListener("ui-segmented:change", e => {
     if (e.target.id === "pv-seg1") document.getElementById("pv-seg1-out").textContent = e.detail.value;

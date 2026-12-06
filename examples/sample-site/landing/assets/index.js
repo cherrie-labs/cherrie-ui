@@ -10,7 +10,8 @@ App.ready(() => {
   function hm(t) { return F.date(t, "time"); }
   /* 문자 길이: 한글 2바이트, 그 밖 1바이트로 센다(단문 90바이트 기준) */
   function bytes(s) { let n = 0; for (let i = 0; i < s.length; i++) n += s.charCodeAt(i) > 127 ? 2 : 1; return n; }
-  const TEMPLATE = "[{가게}] {이름}님, {대기번호}번 차례입니다. 5분 안에 가게 앞으로 와 주세요.";
+  /* 호출 문구의 원천은 HTML 의 textarea 값이다. 스크립트 없이도 입력 칸·글자 수·미리보기가 같은 문장을 보인다 */
+  const TEMPLATE = document.getElementById("f2-text").defaultValue;
   function fill(tpl, w) { return tpl.replace("{가게}", W.store.smsName).replace("{이름}", w.name).replace("{대기번호}", w.no); }
   const sample = W.waiting[0] || { no: 31, name: "김*연", party: 2, phone: "1234", at: W.now - 600000 };
 
@@ -21,12 +22,15 @@ App.ready(() => {
   }
   /* 근무 직원 둘: 첫째는 공용 사진이 있으면 사진, 둘째는 늘 머리글자 아바타 */
   const staff = (() => { const f = window.SampleFaker.faker; f.seed(404); return [0, 1].map(() => f.person.lastName() + f.person.firstName()); })();
+  /* 넓은 화면은 다섯 팀, 600px 미만은 세 팀만 보인다(app.css). 「외 N팀」도 두 폭의 수를 따로 적는다 */
   const shown = W.waiting.slice(0, 5);
   const rest = W.waiting.length - shown.length;
+  const restNarrow = W.waiting.length - Math.min(3, W.waiting.length);
+  const restText = n => `외 ${F.number(n)}팀이 더 기다립니다`;
   $("hero-shot").innerHTML =
     `<div class="ui-card app-shot__card app-hero__list"><div class="ui-card__head"><div><p class="ui-card__title">오늘 대기</p><div class="ui-card__meta">${esc(W.store.name)} · ${F.date(W.now)}</div></div>${W.waiting.length ? badge("info", `대기 ${F.number(W.waiting.length)}팀`) : badge("", "대기 없음")}</div>${W.waiting.length
-    ? `<ul class="ui-list ui-list--divided">${shown.map(waitRow).join("")}${rest > 0 ? `<li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__description">외 ${F.number(rest)}팀이 더 기다립니다</span></span></div></li>` : ""}</ul><div class="ui-card__foot app-hero__foot"><span class="ui-cluster ui-cluster--8"><span class="ui-avatar-stack" role="group" aria-label="근무 중인 직원 2명"><span class="ui-avatar ui-avatar--sm" role="img" aria-label="직원 ${esc(staff[0])}" id="staff-0">${esc(staff[0].charAt(0))}</span><span class="ui-avatar ui-avatar--sm" role="img" aria-label="직원 ${esc(staff[1])}">${esc(staff[1].charAt(0))}</span></span><span class="ui-text ui-text--sm ui-text--muted">예상 대기 약 ${F.number(W.waitMinutes)}분</span></span><span class="ui-btn ui-btn--primary">다음 팀 부르기</span></div>`
-    : '<section class="ui-empty ui-empty--compact"><div class="ui-empty__mark"><i class="ui-icon" data-icon="users"></i></div><p class="ui-empty__title">아직 대기 손님이 없습니다</p><p class="ui-empty__text">손님이 카운터 태블릿에 전화번호를 넣으면 여기에 차례대로 쌓입니다.</p></section>'}</div><div class="ui-card app-shot__card app-sms"><div class="ui-card__meta">${W.waiting.length ? `뒷자리 ${sample.phone} 손님이 받은 문자 · ${hm(W.now - 2 * 60000)}` : "손님이 받게 될 문자"}</div><p class="ui-text">${esc(fill(TEMPLATE, sample))}</p><p class="ui-text ui-text--sm ui-text--subtle">대기 취소: moa.example/c/${sample.no}</p></div>`;
+    ? `<ul class="ui-list ui-list--divided">${shown.map(waitRow).join("")}${restNarrow > 0 ? `<li class="app-hero__rest${rest > 0 ? "" : " app-narrow"}"><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__description">${rest > 0 ? `<span class="app-wide">${restText(rest)}</span>` : ""}<span class="app-narrow">${restText(restNarrow)}</span></span></span></div></li>` : ""}</ul><div class="ui-card__foot app-hero__foot"><span class="ui-cluster ui-cluster--8"><span class="ui-avatar-stack" role="group" aria-label="근무 중인 직원 2명"><span class="ui-avatar ui-avatar--sm" role="img" aria-label="직원 ${esc(staff[0])}" id="staff-0">${esc(staff[0].charAt(0))}</span><span class="ui-avatar ui-avatar--sm" role="img" aria-label="직원 ${esc(staff[1])}">${esc(staff[1].charAt(0))}</span></span><span class="ui-text ui-text--sm ui-text--muted">예상 대기 약 ${F.number(W.waitMinutes)}분</span></span><span class="ui-btn ui-btn--primary">다음 팀 부르기</span></div>`
+    : '<section class="ui-empty ui-empty--compact"><div class="ui-empty__mark"><i class="ui-icon" data-icon="users"></i></div><p class="ui-empty__title">아직 대기 손님이 없습니다</p><p class="ui-empty__text">손님이 카운터 태블릿에 전화번호를 넣으면 여기에 차례대로 쌓입니다.</p></section>'}</div><div class="ui-card app-shot__card app-sms">${W.waiting.length ? `<p class="app-sms__no">${sample.no}<small>번 차례</small></p>` : ""}<div class="ui-card__meta">${W.waiting.length ? `뒷자리 ${sample.phone} 손님이 받은 문자 · ${hm(W.now - 2 * 60000)}` : "손님이 받게 될 문자"}</div><p class="ui-text">${esc(fill(TEMPLATE, sample))}</p><p class="ui-text ui-text--sm ui-text--subtle">대기 취소: moa.example/c/${sample.no}</p></div>`;
   $("hero-note").textContent = `「${plans[0].name}」 요금제는 카드 등록 없이 문자 월 ${F.number(plans[0].sms)}건까지 씁니다.`;
 
   /* ── 쓰는 순서: 단계를 넘기면 오른쪽 화면이 바뀐다 ── */
@@ -99,7 +103,21 @@ App.ready(() => {
     if (v === false) return '<span aria-hidden="true">—</span><span class="ui-sr-only">없음</span>';
     return esc(v);
   }
+  /* 표 밀기 안내는 표가 칸보다 넓을 때만 보인다 */
+  const compareHint = () => { const w = $("compare"); $("compare-hint").hidden = w.scrollWidth <= w.clientWidth + 1; };
   $("compare").innerHTML = `<table class="ui-table"><caption class="ui-sr-only">요금제별 기능 비교</caption><thead><tr><th scope="col" class="ui-table__sticky">기능</th>${plans.map(p => `<th scope="col">${esc(p.name)}</th>`).join("")}</tr></thead>${P.compare.map(g => `<tbody><tr><th scope="colgroup" colspan="${plans.length + 1}" class="ui-table__sticky">${esc(g.group)}</th></tr>${g.rows.map(r => `<tr><th scope="row" class="ui-table__sticky">${esc(r.label)}</th>${plans.map(p => `<td class="ui-table__nowrap">${cell(r.value(p))}</td>`).join("")}</tr>`).join("")}</tbody>`).join("")}</table>`;
+
+  compareHint();
+  new ResizeObserver(compareHint).observe($("compare"));
+
+  /* 767px 이하에서 히어로의 「무료로 시작」이 보이는 동안 상단 막대의 같은 단추를 숨긴다. 한 화면에 같은 단추가 둘 서지 않는다 */
+  const topStart = document.querySelector(".app-top-start");
+  const heroCta = document.querySelector(".app-hero__copy .ui-btn--primary");
+  if (topStart && heroCta && "IntersectionObserver" in window) {
+    new IntersectionObserver(entries => {
+      entries.forEach(e => { topStart.toggleAttribute("data-hero-visible", e.isIntersecting); });
+    }).observe(heroCta);
+  }
 
   /* ── 도입 문의 ── */
   const form = $("contact-form"), submit = $("c-submit"), fail = $("c-fail");

@@ -14,7 +14,7 @@
 
 | 파일 | 화면 | 쓰는 컴포넌트 |
 | --- | --- | --- |
-| `index.html` | 상품 목록. 분류 거르기(개수 포함), 가격 상한 슬라이더, 품절 상품 빼기, 정렬, 상품 카드 격자(1200px 이상 4열, 768px 이상 3열, 그 아래 2열, 열 사이 16px·줄 사이 40px, 품절·일부 품절·주문 제작·겨울 할인 표시), 결과 없음 | TopNav, MobileNav(전체 화면 메뉴), Container, Heading, Tag(거르기), Slider(가격 상한), Checkbox, Select, Card(`ui-card--product`), AspectRatio, Badge, EmptyState, Skeleton |
+| `index.html` | 상품 목록. 분류는 상단 메뉴(767px 이하는 막대 아래 분류 줄)가 맡는다. 도구 줄 한 줄(왼쪽 「상품 13개」, 오른쪽 「가격」 팝오버·「품절 빼기」·정렬, 모두 32px), 상품 카드 격자(1200px 이상 4열, 768px 이상 3열, 그 아래 2열, 열 사이 16px·줄 사이 32px, 600px 미만 12·24px), 사진 위 배지 하나(품절·일부 품절만 상태색 점), 결과 없음 | TopNav, Container, Heading, FilterBar, Popover, Slider(가격 상한), Checkbox, Select, Card(`ui-card--product`), AspectRatio, Badge, EmptyState, Skeleton |
 | `product.html?id=P02` | 상품 상세. 사진 세 장과 작은 사진 고르기, 옵션(품절 옵션은 꺼짐), 각인 글자(P09, 12자, 글자 수와 오류), 포장(긴 이름), 수량, 합계, 장바구니 담기와 바로 주문(ActionBar. 휴대폰 폭 768px 미만에서는 화면 바닥에 붙고, 두 단추가 옵션·수량을 고르는 아래 시트를 연다), 배송 안내(출고 마감·제주·도서산간), 상세 정보 | Breadcrumb, AspectRatio, ActionBar, BottomSheet(휴대폰 폭에서 옵션·수량), SelectableCard, TextField(글자 수·오류·흔들림), Radio, NumberInput, Button, Alert, Section, MetadataList, Accordion, Toast(동작 단추) |
 | `cart.html` | 장바구니. 수량 바꾸기, 빼기와 되돌리기, 품절된 줄 경고와 한 번에 빼기, 무료 배송까지 남은 금액, 빈 장바구니 | Heading, Badge, Alert, NumberInput(작게), Button, Progress(필드), Toast(되돌리기), EmptyState |
 | `checkout.html` | 단계형 주문. 배송지 폼 검사(오류 요약), 결제 수단과 무통장입금 기한, 쿠폰(없는 번호·끝난 쿠폰·최소 금액), 확인과 동의, 결제 거절, 주문 완료 | Stepper, FormLayout(오류 요약), TextField, Select, SelectableCard, Alert, Badge, Checkbox, MetadataList(복사 단추), List, Spinner |
@@ -72,7 +72,7 @@
 
 2. 찍은 화면을 390px과 1440px, 밝음과 어두움에서 눈으로 본다.
 3. 직접 눌러 본다.
-   - 목록: 분류 칩, 가격 상한(슬라이더를 끌고 방향키·Home·End로 옮긴다), 품절 상품 빼기, 정렬. `화병과 소품` + 가격 상한 10,000원이면 결과 없음과 「조건 지우기」
+   - 목록: 분류(상단 메뉴·분류 줄 링크), 가격 상한(「가격」 단추를 눌러 팝오버의 슬라이더를 끌거나 방향키·Home·End로 옮긴다), 품절 빼기, 정렬. `화병과 소품` + 가격 상한 10,000원이면 결과 없음과 「조건 지우기」
    - 상세(휴대폰 폭 390px): 「장바구니에 담기」가 옵션·수량 시트를 연다. P09는 시트 안에서 빈 각인으로 담으면 시트가 열린 채 오류가 나고, 바르게 쓰면 시트가 닫히고 담기 알림이 뜬다. 창을 768px 이상으로 넓히면 칸이 쪽 안으로 돌아간다
    - 상세(P09): 빈 각인으로 담기 → 오류와 흔들림, 「!」를 넣으면 다른 오류, 바르게 쓰면 담기 알림과 위쪽 개수 배지가 튄다
    - 상세(P04): 「중」을 담은 뒤 한 번 더 담으면 남은 수량 알림
@@ -90,7 +90,6 @@
 | 위쪽 내비게이션의 장바구니 개수(`ui-badge--count`) | 0개일 때 `hidden`을 달아도 「0」 배지가 보인다. 이 샘플은 0개면 배지를 그리지 않는 것으로 피했다(`app.js` `updateCount`) | `bundle.css`에 전역 `[hidden] { display: none }`이 없고 컴포넌트마다 따로 둔다. `.ui-badge { display: inline-flex }`가 브라우저 기본 `[hidden]`을 이긴다. Badge 말고도 `[hidden]` 규칙이 없는 부품은 같을 것으로 추정 |
 | `cart.html?cart=demo` 주문 금액의 무료 배송 막대 값(`ui-progress-field__value`) | 「329,400원 / 50,000원」의 「원」이 고정폭 글꼴 대체 글자로 그려져 글자 사이가 벌어진다 | 값 자리가 `font-mono`다. README 「글자」는 한글 문장에 고정폭 글꼴을 쓰지 말라고 하는데, 값에 단위가 붙으면 한글이 들어간다 |
 | `checkout.html?…&done=1` 주문 번호 줄(`ui-metadata--horizontal` + `ui-metadata__copy`) | 키 「주문 번호」가 값 글자보다 약 7px 위에 놓인다 | 값 칸 안의 32px 복사 단추가 줄 높이를 키우는데 키는 위쪽에 맞춘다(추정) |
-| 상품 상세 「자세한 정보」(`ui-section__title` 아래 `ui-accordion`) | 아코디언 제목이 절 제목보다 4px 안쪽에서 시작한다 | 아코디언 머리 단추의 좌우 안쪽 여백. 의도한 것인지 확인이 필요하다 |
 
 결함은 아니지만 알아 둘 것: Phosphor 묶음(`vendor/phosphor/`)에 장바구니·가방·트럭 아이콘이 없어 장바구니 단추는 글자로만 둔다.
 

@@ -142,6 +142,15 @@
     if (!TONE[state]) return "";
     return `<span class="ui-badge ui-badge--${TONE[state]}"><span class="ui-badge__dot"></span>${esc(state)}</span>`;
   }
+  /* 사진 위 배지: 하나만, surface 바탕·text 글자 한 모양이다. 품절·일부 품절만 상태색 점을 남겨 글자를 읽기 전에 갈린다.
+     품절 > 일부 품절 > 할인 > 주문 제작 순으로 하나를 고른다 */
+  function photoBadge(p) {
+    const DOT = { "품절": "danger", "일부 품절": "warning" };
+    if (DOT[p.state]) return `<span class="ui-badge ui-badge--${DOT[p.state]} app-photo-badge"><span class="ui-badge__dot"></span>${esc(p.state)}</span>`;
+    if (p.saleRate) return `<span class="ui-badge app-photo-badge">겨울 할인 ${F().percent(p.saleRate)}</span>`;
+    if (p.state === "주문 제작") return `<span class="ui-badge app-photo-badge">주문 제작</span>`;
+    return "";
+  }
   function priceHtml(o, cls) {
     return `<span class="${cls || "app-price"}">${o.sale < o.price ? `<del class="app-price__was">${won(o.price)}</del> ` : ""}<span class="app-price__now">${won(o.sale)}</span></span>`;
   }
@@ -197,7 +206,7 @@
     scenario, params, esc, won, boot, emptyState,
     readCart, writeCart, addLine, cartQty, updateCount,
     find, lineInfo, totals, checkCoupon,
-    dateLabel, timeLabel, shipNote, photo, stateBadge, priceHtml,
+    dateLabel, timeLabel, shipNote, photo, stateBadge, photoBadge, priceHtml,
     withScenario, keepScenario, go
   };
 })();

@@ -25,7 +25,7 @@
 ```
 
 - 분할 단추는 바깥 요소에 `ui-tabs--segmented`를 더한다.
-- 개수는 탭 안의 `ui-badge ui-badge--count`다.
+- 개수는 탭 안의 `ui-badge ui-badge--count`다. 탭 안에서는 체리 원이 아니라 중립 회색 원(`surface-sunken` 바탕, `text-2` 글자)이고, 고른 탭의 개수 글자만 `text`다. 체리는 한 화면 세 자리까지라 탭 개수가 그 자리를 다 쓰지 않게 한다.
 - 표시줄(`ui-tabs__indicator`)은 스크립트가 목록 맨 앞에 만든다. 표시줄이 생기면 탭의 `::after` 밑줄은 숨는다.
 
 ## 행동

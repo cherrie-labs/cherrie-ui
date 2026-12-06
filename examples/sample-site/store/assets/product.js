@@ -1,5 +1,5 @@
 /* 상품 상세(product.html?id=P02): 사진 여러 장, 옵션(품절 옵션은 못 고름), 각인 글자(P09), 포장, 수량,
-   장바구니 담기와 바로 주문, 배송 안내, 상세 정보 접기. */
+   장바구니 담기와 바로 주문, 배송 안내와 상세 정보를 한 아코디언에 접기. */
 App.boot((data, view) => {
   const esc = App.esc, won = App.won, F = Armatura.format;
   const id = (App.params.get("id") || "P02").toUpperCase();
@@ -38,9 +38,20 @@ App.boot((data, view) => {
   const shipHtml = `<dl class="ui-metadata ui-metadata--horizontal">${meta("출고", esc(App.shipNote(data, p)))}${meta("배송비", `${won(data.shipping.fee)}. 상품 금액이 ${won(data.shipping.freeFrom)} 이상이면 무료입니다.`)}${meta("추가 배송비", `${data.regions.filter(r => r.extra).map(r => `${esc(r.sido === "제주특별자치도" ? "제주" : `도서산간(${r.sigungu.join("·")})`)} ${won(r.extra)}`).join(", ")}. 무료 배송이어도 붙습니다.`)}</dl>`;
 
   const micro = p.micro ? "전자레인지와 식기세척기에 써도 됩니다." : "전자레인지와 식기세척기에 넣지 마세요.";
-  const accordion = `<div class="ui-accordion">${acc("info", "상품 정보", `<dl class="ui-metadata ui-metadata--horizontal">${meta("흙", esc(p.clay))}${meta("크기", esc(p.size))}${meta("무게", esc(p.weight))}${meta("만든 곳", "소담 공방(예시)에서 손으로 빚고 1,250℃에서 두 번 굽습니다")}</dl>`, true)}${acc("care", "쓰는 법과 관리", `<p>${micro} 처음 쓰기 전에 쌀뜨물에 한 번 끓이면 물이 덜 뱁니다. 손으로 빚어 크기와 무늬가 사진과 조금씩 다릅니다.</p>`)}${acc("return", "교환과 반품", `<p>받은 날부터 7일 안에 신청합니다. 깨지거나 이가 나간 채 도착하면 사진을 보내 주세요. 새 상품을 보내고 왕복 배송비는 공방이 냅니다. 마음이 바뀐 반품은 왕복 배송비 ${won(data.shipping.fee * 2)}을 빼고 환불합니다.${p.engrave ? " 글자를 새긴 상품은 마음이 바뀐 반품을 받지 않습니다." : ""}</p>`)}</div>`;
+  /* 배송 안내·상품 정보·쓰는 법과 관리·교환과 반품은 같은 이름–값 정보라 한 아코디언의 네 항목으로 둔다. 앞의 둘은 펼쳐 둔다 */
+  const accordion = `<div class="ui-accordion app-details">${acc("ship", "배송 안내", shipHtml, true)}${acc("info", "상품 정보", `<dl class="ui-metadata ui-metadata--horizontal">${meta("흙", esc(p.clay))}${meta("크기", esc(p.size))}${meta("무게", esc(p.weight))}${meta("만든 곳", "소담 공방(예시)에서 손으로 빚고 1,250℃에서 두 번 굽습니다")}</dl>`, true)}${acc("care", "쓰는 법과 관리", `<p>${micro} 처음 쓰기 전에 쌀뜨물에 한 번 끓이면 물이 덜 뱁니다. 손으로 빚어 크기와 무늬가 사진과 조금씩 다릅니다.</p>`)}${acc("return", "교환과 반품", `<p>받은 날부터 7일 안에 신청합니다. 깨지거나 이가 나간 채 도착하면 사진을 보내 주세요. 새 상품을 보내고 왕복 배송비는 공방이 냅니다. 마음이 바뀐 반품은 왕복 배송비 ${won(data.shipping.fee * 2)}을 빼고 환불합니다.${p.engrave ? " 글자를 새긴 상품은 마음이 바뀐 반품을 받지 않습니다." : ""}</p>`)}</div>`;
 
-  view.innerHTML = `<div class="ui-stack ui-stack--24"><nav class="ui-breadcrumb" aria-label="경로"><ol class="ui-breadcrumb__list"><li class="ui-breadcrumb__item"><a class="ui-breadcrumb__link" href="index.html">전체 상품</a><span class="ui-breadcrumb__sep" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span></li>${cat ? `<li class="ui-breadcrumb__item"><a class="ui-breadcrumb__link" href="index.html?cat=${cat.key}">${esc(cat.label)}</a><span class="ui-breadcrumb__sep" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span></li>` : ""}<li class="ui-breadcrumb__item"><span class="ui-breadcrumb__current" aria-current="page">${esc(p.name)}</span></li></ol></nav><div class="ui-grid ui-grid--12 ui-grid--gap-32 ui-grid--top"><section class="ui-grid__span-7 app-gallery" aria-label="상품 사진"><div id="main-photo">${App.photo(p)}</div><div class="app-thumbs" role="group" aria-label="사진 고르기">${VIEWS.map((v, i) => `<button type="button" class="app-thumb" data-view="${v.key}" aria-pressed="${i === 0}" aria-label="사진 ${i + 1}: ${v.label}">${App.photo(p, { decorative: true, small: true, cls: `app-view-${v.key}` })}</button>`).join("")}</div></section><div class="ui-grid__span-5 app-buy"><div class="ui-stack ui-stack--12">${App.stateBadge(p.state) || p.saleRate ? `<div class="app-product__badges">${App.stateBadge(p.state)}${p.saleRate ? `<span class="ui-badge ui-badge--accent">겨울 할인 ${F.percent(p.saleRate)}</span>` : ""}</div>` : ""}<h1 class="ui-heading ui-heading--1">${esc(p.name)}</h1><p class="ui-heading ui-heading--2" id="price"></p><p class="ui-text ui-text--lg ui-text--muted">${esc(p.desc)}</p></div><form class="ui-stack ui-stack--24" id="buy" novalidate><div class="ui-stack ui-stack--24" id="buy-fields">${optionsHtml}${engraveHtml}${wrapHtml}${soldOut ? "" : `<div class="ui-field"><label class="ui-field__label" for="qty">수량</label><div class="ui-number-input" data-ui="number-input" data-min="1" data-max="${maxQty(pick)}" data-step="1" data-unit="개" id="qty-box"><input class="ui-number-input__input" id="qty" type="text" value="1" aria-describedby="qty-help"></div><div class="ui-field__help" id="qty-help"></div></div>`}<div class="app-total-line"><span class="ui-text ui-text--muted">합계</span><span class="ui-heading ui-heading--2 app-price" id="sum" aria-live="polite"></span></div></div>${soldOut
+  /* 대표 가격: 가장 싼 옵션 값에 「부터」. 고른 옵션의 값은 합계 줄이 말한다 */
+  const low = p.options.filter(o => o.sale === p.minPrice)[0] || pick;
+  const leadPrice = `${low.sale < low.price ? `<del class="app-price__was">${won(low.price)}</del>` : ""}<span class="app-price__now">${won(low.sale)}</span>${p.minPrice !== p.maxPrice ? '<span class="app-price__from">부터</span>' : ""}`;
+  /* 옵션 요약 줄(767px 이하): 옵션 칸이 시트로 옮겨 가므로 「크기 18·24·30cm · 30cm 품절」을 보이고, 누르면 시트가 열린다 */
+  const labels = p.options.map(o => o.label);
+  const cm = labels.every(l => /cm$/.test(l));
+  const outs = p.options.filter(o => o.stock === 0).map(o => o.label);
+  const optText = cm ? `크기 ${labels.map(l => l.replace(/cm$/, "")).join("·")}cm` : `옵션 ${labels.join("·")}`;
+  const summary = showOptions && !soldOut ? `<button type="button" class="app-opt-summary" data-open-sheet aria-haspopup="dialog" aria-controls="buy-sheet"><span class="app-opt-summary__text">${esc(optText)}${outs.length ? ` · <span class="app-opt-summary__out">${esc(outs.join("·"))} 품절</span>` : ""}</span><i class="ui-icon" data-icon="caret-right" aria-hidden="true"></i></button>` : "";
+
+  view.innerHTML = `<div class="ui-stack ui-stack--24"><nav class="ui-breadcrumb" aria-label="경로"><ol class="ui-breadcrumb__list"><li class="ui-breadcrumb__item"><a class="ui-breadcrumb__link" href="index.html">전체 상품</a><span class="ui-breadcrumb__sep" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span></li>${cat ? `<li class="ui-breadcrumb__item"><a class="ui-breadcrumb__link" href="index.html?cat=${cat.key}">${esc(cat.label)}</a><span class="ui-breadcrumb__sep" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span></li>` : ""}<li class="ui-breadcrumb__item"><span class="ui-breadcrumb__current" aria-current="page">${esc(p.name)}</span></li></ol></nav><div class="ui-grid ui-grid--12 ui-grid--gap-32 ui-grid--top"><section class="ui-grid__span-7 app-gallery" aria-label="상품 사진"><div id="main-photo">${App.photo(p)}</div><div class="app-thumbs" role="group" aria-label="사진 고르기">${VIEWS.map((v, i) => `<button type="button" class="app-thumb" data-view="${v.key}" aria-pressed="${i === 0}" aria-label="사진 ${i + 1}: ${v.label}">${App.photo(p, { decorative: true, small: true, cls: `app-view-${v.key}` })}</button>`).join("")}</div></section><div class="ui-grid__span-5 app-buy"><div class="ui-stack ui-stack--12">${App.stateBadge(p.state) || p.saleRate ? `<div class="app-product__badges">${App.stateBadge(p.state)}${p.saleRate ? `<span class="ui-badge ui-badge--accent">겨울 할인 ${F.percent(p.saleRate)}</span>` : ""}</div>` : ""}<h1 class="ui-heading ui-heading--1">${esc(p.name)}</h1><p class="app-price app-price-lead" id="price">${leadPrice}</p><p class="ui-text ui-text--lg ui-text--muted">${esc(p.desc)}</p>${summary}</div><form class="ui-stack ui-stack--24" id="buy" novalidate><div class="ui-stack ui-stack--24" id="buy-fields">${optionsHtml}${engraveHtml}${wrapHtml}${soldOut ? "" : `<div class="ui-field"><label class="ui-field__label" for="qty">수량</label><div class="ui-number-input" data-ui="number-input" data-min="1" data-max="${maxQty(pick)}" data-step="1" data-unit="개" id="qty-box"><input class="ui-number-input__input" id="qty" type="text" value="1" aria-describedby="qty-help"></div><div class="ui-field__help" id="qty-help"></div></div>`}<div class="app-total-line"><span class="ui-text ui-text--muted">합계</span><span class="app-price app-price-lead" id="sum" aria-live="polite"></span></div></div>${soldOut
           ? '<div class="ui-alert ui-alert--warning" role="status"><i class="ui-icon" data-icon="warning"></i><div class="ui-alert__body"><div class="ui-alert__title">모든 옵션이 품절입니다</div><div class="ui-alert__text">다시 굽는 날을 정하면 이 쪽에 적습니다.</div></div></div>' +
             '<div class="ui-action-bar app-buy__actions" data-sticky-bottom><button type="button" class="ui-btn ui-btn--primary" disabled>품절</button></div>'
           : '<div class="ui-action-bar app-buy__actions" data-sticky-bottom><button type="submit" class="ui-btn ui-btn--secondary" data-act="cart">장바구니에 담기</button><button type="submit" class="ui-btn ui-btn--primary" data-act="buy">바로 주문하기</button></div>' +
@@ -53,7 +64,7 @@ App.boot((data, view) => {
                 '<div class="ui-bottom-sheet__body ui-stack ui-stack--24" id="buy-sheet-body"></div>' +
                 /* 주 동작은 패널 바닥(__foot)에 둔다. 본문만 스크롤하고 단추는 늘 보인다 */
                 '<div class="ui-bottom-sheet__foot"><button type="submit" class="ui-btn ui-btn--primary ui-btn--lg app-sheet-go" id="buy-sheet-go"></button></div>' +
-              "</section></dialog>"}</form><section class="ui-section" aria-labelledby="ship-t"><div class="ui-section__header"><div class="ui-section__heading"><h2 class="ui-section__title" id="ship-t">배송 안내</h2></div></div>${shipHtml}</section></div></div><section class="ui-section ui-section--divided" aria-labelledby="detail-t"><div class="ui-section__header"><div class="ui-section__heading"><h2 class="ui-section__title" id="detail-t">자세한 정보</h2></div></div>${accordion}</section></div>`;
+              "</section></dialog>"}</form>${accordion}</div></div></div>`;
 
   /* 위 내비게이션·휴대폰 메뉴에서 이 상품의 분류(예: 식기)를 지금 자리로 표시한다. shell.js 는 데이터보다 먼저 돌아 분류를 모른다. */
   if (cat) document.querySelectorAll(".ui-top-nav__link, .ui-mobile-menu__link").forEach(a => {
@@ -86,7 +97,6 @@ App.boot((data, view) => {
   function inCart(sku) { return App.readCart().filter(l => l.sku === sku).reduce((s, l) => s + l.qty, 0); }
   function refresh() {
     const o = current(), w = wrap();
-    document.getElementById("price").innerHTML = App.priceHtml(o);
     if (qtyBox) {
       const max = maxQty(o);
       qtyBox.setAttribute("data-max", max);
@@ -165,6 +175,11 @@ App.boot((data, view) => {
       document.getElementById("buy-sheet-go").textContent = ACT_LABEL[lastAct];
       Armatura.bottomSheet.open(sheet);
     });
+  });
+  const sum = view.querySelector("[data-open-sheet]");
+  if (sum) sum.addEventListener("click", () => {
+    document.getElementById("buy-sheet-go").textContent = ACT_LABEL[lastAct];
+    Armatura.bottomSheet.open(sheet);
   });
   if (narrow.addEventListener) narrow.addEventListener("change", layout);
   layout();

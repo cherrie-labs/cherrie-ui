@@ -13,42 +13,128 @@
   .app-foot__inner { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--space-16); }
   .app-foot .ui-text { margin: 0; max-width: var(--prose-max); }
 
-  /* 가격: 할인 전 값은 지우고 옆에 둔다 */
-  .app-price { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-6); font-variant-numeric: tabular-nums; }
+  /* 가격: 할인 전 값은 지우고 옆에 둔다. 숫자는 고정폭이다 */
+  .app-price { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-4) var(--space-6); font-variant-numeric: tabular-nums; }
   .app-price__was { color: var(--text-3); font-weight: 400; }
   .app-price__now { font-weight: 600; color: var(--text); }
-  .app-price__from { color: var(--text-2); }
+  .app-price__from { font: var(--type-body-sm); color: var(--text-3); }
   p.app-price { margin: 0; }
 
   /* 상품 목록 */
-  /* 거르기 줄(FilterBar): 정렬은 오른쪽 끝. 가격 슬라이더와 품절 체크는 한 묶음이라 사이를 16 띄운다.
-     줄은 가운데 정렬이라 칩·체크·정렬이 슬라이더 막대 높이에 맞는다 */
-  .app-shop-filters__stock { gap: var(--space-8) var(--space-16); }
-  .app-shop-filters__sort { margin-left: auto; }
+  /* 분류 줄(767px 이하): 상단 막대 아래 44px 가로 스크롤 줄. 끝 24px 을 흐려 더 있음을 알린다. 고른 분류는 key 밑줄(이 화면의 체리 한 자리) */
+  .app-cat-row { display: none; }
+  @media (max-width: 767.98px) {
+    .app-cat-row {
+      display: flex; gap: var(--space-20); height: 44px; padding: 0 var(--space-24) 0 var(--space-16); overflow-x: auto; scrollbar-width: none;
+      border-bottom: 1px solid var(--border); background: var(--bg);
+      mask-image: linear-gradient(to right, #000 calc(100% - var(--space-24)), transparent);
+    }
+    .app-cat-row::-webkit-scrollbar { display: none; }
+    .app-cat-row__link { position: relative; display: inline-flex; align-items: center; flex: none; color: var(--text-2); font: var(--type-label); text-decoration: none; white-space: nowrap; }
+    .app-cat-row__link[aria-current="page"] { color: var(--text); font-weight: 600; }
+    .app-cat-row__link[aria-current="page"]::after { content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 2px; background: var(--key); }
+    .app-cat-row__link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+  }
+  /* 쪽 설명: 600px 미만은 두 줄 안의 짧은 문장만 */
+  .app-desc-narrow { display: none; }
+  @media (max-width: 599.98px) {
+    .app-desc-wide { display: none; }
+    .app-desc-narrow { display: inline; }
+  }
+  /* 도구 줄 한 줄: 왼쪽 「상품 N개」, 오른쪽 가격·품절 빼기·정렬. 「필터 N」 단추(좁은 폭)도 개수 뒤 오른쪽에 선다 */
+  .app-shop-filters { flex-wrap: nowrap; column-gap: var(--space-8); }
+  .app-shop-filters > .app-count { order: -1; margin: 0 auto 0 0; font: var(--type-body-sm); color: var(--text-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .app-shop-filters__stock { gap: var(--space-8); flex-wrap: nowrap; }
+  /* 「품절 빼기」: 체크 상자를 단추와 같은 32px 틀(control-border)에 담는다 */
+  .app-chip-check { align-items: center; height: var(--control-sm); padding: 0 var(--space-12); border: 1px solid var(--control-border); border-radius: var(--radius-md); background: var(--surface); font: 500 var(--type-body-sm-size)/var(--type-body-sm-line) var(--font-sans); white-space: nowrap; cursor: pointer; }
+  .app-chip-check .ui-check__box { margin-top: 0; }
+  .app-price-btn .ui-icon { width: var(--icon-sm); height: var(--icon-sm); }
   .app-price-slider { width: calc(var(--space-64) * 4); max-width: 100%; }
-  /* 상품 격자: 열 수는 격자가 정한다(Card README). 1200px 이상 4열, 768px 이상 3열, 그 아래 2열. 열 사이 16px, 줄 사이 40px.
-     390px(여백 16px)에서 사진은 약 170px 정사각이다 */
-  .app-products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-40) var(--space-16); }
+  /* 시트(좁은 폭)로 옮겨 간 묶음: 가격 단추와 품절 빼기를 한 줄씩 전폭으로 */
+  .ui-filter-bar__sheet .app-shop-filters__stock { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .ui-filter-bar__sheet .app-price-btn { width: 100%; justify-content: space-between; }
+  /* 상품 격자: 열 수는 격자가 정한다(Card README). 1200px 이상 4열, 768px 이상 3열, 그 아래 2열. 열 사이 16px, 줄 사이 32px.
+     600px 미만은 열 사이 12, 줄 사이 24 이고 카드 설명 한 줄을 숨긴다 */
+  .app-products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-32) var(--space-16); }
   @media (min-width: 768px) { .app-products { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (min-width: 1200px) { .app-products { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 599.98px) {
+    .app-products { gap: var(--space-24) var(--space-12); }
+    .app-products .ui-card__body { display: none; }
+  }
+  /* 카드 글자: 이름 label 14/20 500, 가격 16/24 700, 「부터」 body-sm text-3. 완전 품절 상품은 가격을 흐린 글자로 */
+  .app-products .ui-card__title { font: 500 var(--type-label-size)/var(--type-label-line) var(--font-sans); }
+  .app-products .app-price { gap: var(--space-4); }
+  .app-products .app-price__now { font: 700 16px/24px var(--font-sans); font-variant-numeric: tabular-nums; }
+  .app-product--soldout .app-price__now { color: var(--text-3); }
   .app-product__badges { display: flex; flex-wrap: wrap; gap: var(--space-6); }
-  /* 목록 카드: 배지를 사진 왼쪽 위에 얹는다(사진 칸 안, AspectRatio 가 위치 기준) */
-  .app-product__photo { position: relative; }
-  .app-product__photo > .app-product__badges { position: absolute; inset: var(--space-8) var(--space-8) auto var(--space-8); }
+  /* 사진 모서리 10과 사진 고리(photo-ring): 흰 대리석 사진도 흰 바탕과 갈린다 */
+  .app-product__photo, #main-photo > .ui-aspect { position: relative; border-radius: var(--radius-lg); }
+  .app-product__photo::after, #main-photo > .ui-aspect::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: var(--photo-ring); pointer-events: none; z-index: 1; }
+  /* 사진 위 배지: 왼쪽 위 하나, surface 바탕·text 글자, 고리 위(z-index 2). 품절·일부 품절만 상태색 점이 남는다 */
+  .app-product__photo > .app-product__badges { position: absolute; inset: var(--space-8) var(--space-8) auto var(--space-8); z-index: 2; }
+  .app-photo-badge { --_soft: var(--surface); --_ink: var(--text); box-shadow: 0 0 0 1px var(--border-subtle); }
 
   /* 상품 상세 */
   .app-gallery { display: grid; gap: var(--space-12); align-content: start; }
   .app-thumbs { display: flex; flex-wrap: wrap; gap: var(--space-8); }
   .app-thumb { width: var(--space-64); padding: 0; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); overflow: hidden; cursor: pointer; }
-  .app-thumb[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  /* 고른 썸네일: 2px 잉크(check-fill) 테두리. 선택 표시는 체리가 아니다 */
+  .app-thumb[aria-pressed="true"] { border-color: var(--check-fill); box-shadow: 0 0 0 1px var(--check-fill); }
   .app-thumb:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
   .app-view-near img { transform: scale(1.8); }
   .app-view-top img { object-position: top; transform: scale(1.3); }
   .app-buy { display: grid; gap: var(--space-24); align-content: start; }
+  /* 대표 가격 22/28 600 고정폭 숫자(600px 미만 20/28). 이름(heading-1 700)보다 작고 가벼워 제목과 다투지 않는다 */
+  .app-price-lead { margin: 0; gap: var(--space-4) var(--space-6); }
+  .app-price-lead .app-price__now { font: 600 22px/28px var(--font-sans); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  @media (max-width: 599.98px) { .app-price-lead .app-price__now { font-size: 20px; } }
+  /* 옵션: 세로 한 열 56px 행 목록(「18cm · 32,000원 · 바로 출고」). 품절 행은 바탕 없이 흐린 글자 */
+  .app-options { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .app-options > .ui-selectable-card { display: flex; align-items: center; min-height: 56px; padding: 0 var(--space-16); border-radius: 0; margin-top: -1px; }
+  .app-options > .ui-selectable-card:first-of-type { margin-top: 0; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+  .app-options > .ui-selectable-card:last-of-type { border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+  .app-options > .ui-selectable-card:has(input:checked) { position: relative; z-index: 1; }
+  .app-options .ui-selectable-card__body { display: flex; align-items: baseline; gap: 0; min-width: 0; padding-inline-end: var(--space-32); }
+  .app-options .ui-selectable-card__head { flex: none; font: 600 var(--type-label-size)/var(--type-label-line) var(--font-sans); }
+  .app-options .ui-selectable-card__price { flex: none; margin: 0; font: 500 var(--type-body-sm-size)/var(--type-body-sm-line) var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text); }
+  .app-options .ui-selectable-card__desc { min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-3); }
+  .app-options :is(.ui-selectable-card__price, .ui-selectable-card__desc)::before { content: "·"; margin-inline: var(--space-8); color: var(--text-3); }
+  .app-options .ui-selectable-card__mark { top: 50%; translate: 0 -50%; }
+  .app-options > .ui-selectable-card:has(input:disabled) { background: var(--surface); }
+  .app-options > .ui-selectable-card:has(input:disabled) :is(.ui-selectable-card__head, .ui-selectable-card__price, .ui-selectable-card__desc) { color: var(--text-disabled); }
+  .app-options > .ui-selectable-card:has(input:disabled) .ui-selectable-card__mark { background: var(--surface); }
+  /* 옵션 요약 줄: 옵션 칸이 시트로 옮겨 가는 767px 이하에서만 보인다. 누르면 옵션 시트가 열린다 */
+  .app-opt-summary { display: none; }
+  @media (max-width: 767.98px) {
+    .app-opt-summary {
+      display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); width: 100%; min-height: 48px; padding: 0 var(--space-16);
+      border: 1px solid var(--control-border); border-radius: var(--radius-md); background: var(--surface); color: var(--text);
+      font: var(--type-body); text-align: start; cursor: pointer;
+    }
+    .app-opt-summary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+    .app-opt-summary__out { color: var(--text-3); }
+    .app-opt-summary .ui-icon { width: var(--icon-sm); height: var(--icon-sm); flex: none; color: var(--text-2); }
+  }
   /* 구매 단추 줄은 ActionBar(ui-action-bar)다. 767px 이하에서 화면 바닥에 붙는 일은 부품이 한다(product.js 가 줄을 본문 끝으로 옮긴다) */
   @media (min-width: 768px) { :root { --sticky-bottom-h: 0px; } }
   .app-sheet-go { width: 100%; }
-  .app-total-line { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-12); }
+  .app-total-line { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-12); padding-top: var(--space-16); border-top: 1px solid var(--border-subtle); }
+  .ui-bottom-sheet__foot .app-total-line { padding-top: 0; border-top: 0; }
+  /* 600px 미만: 본문 위 여백 16, 경로는 분류(식기)까지만, 첫 사진은 모서리 없이 화면 끝까지, 썸네일 줄은 사진 아래 점 표시 */
+  @media (max-width: 599.98px) {
+    .app-page[data-page="product"] .app-main { padding-top: var(--space-16); }
+    .app-page[data-page="product"] .ui-breadcrumb__item:last-child { display: none; }
+    .app-page[data-page="product"] .ui-breadcrumb__item:nth-last-child(2) .ui-breadcrumb__sep { display: none; }
+    #main-photo > .ui-aspect { width: calc(100% + 2 * var(--page-gutter)); max-width: none; margin-inline: calc(-1 * var(--page-gutter)); border-radius: 0; }
+    /* 점은 8px 로 보이고 누를 영역은 44×44 다 */
+    .app-thumbs { justify-content: center; gap: 0; margin-top: calc(-1 * var(--space-8)); }
+    .app-thumb { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: var(--radius-full); background: transparent; box-shadow: none; overflow: visible; }
+    .app-thumb > * { display: none; }
+    .app-thumb::before { content: ""; width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--border-strong); }
+    .app-thumb[aria-pressed="true"] { box-shadow: none; }
+    .app-thumb[aria-pressed="true"]::before { background: var(--check-fill); }
+  }
 
   /* 장바구니 줄 */
   .app-lines { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }

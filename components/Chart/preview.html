@@ -174,6 +174,7 @@
     </div>
   </section>
 </div>
+<div class="pv-v2-wrap" style="padding:0 0 var(--space-24)"><section class="pv-v2" style="display:grid;gap:var(--space-8);margin-top:var(--space-24);min-width:0"><p class="pv-cap" style="margin:0">상태 글자(data[].note·tone) · 막대 색은 그대로 두고 값 라벨 뒤에 「 · 예산 넘음」을 상태 글자색으로 붙인다. 이번 달은 집계 중(partial)이라 옅다</p><div class="ui-card"><div data-ui="chart" id="pv-note-bar"><script type="application/json" data-chart-spec>{"type":"bar","horizontal":true,"title":"분류별 지출","subtitle":"단위: 원","locale":"ko-KR","x":{"key":"cat","type":"category"},"series":[{"key":"amount","label":"지출"}],"y":{"format":"number","unit":"원"},"data":[{"cat":"식비","amount":212000},{"cat":"의료","amount":238000,"note":"예산 넘음","tone":"danger"},{"cat":"교통","amount":96000},{"cat":"선물","amount":50000,"note":"예산 넘음","tone":"danger","partial":true}]}</script></div></div></section></div><!-- /pv-v2 -->
 <script>
   /* 30일 활성 사용자 — 영어 화면. 값은 결정적 식으로 만든다 */
   (() => {

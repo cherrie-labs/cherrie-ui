@@ -38,6 +38,7 @@ git tag는 아직 달지 않는다. 판을 내면 `tokens.json`의 `version`을 
 | 앱 틀 본문(`ui-app-shell__main`) 안의 `ui-container`가 좌우 여백을 0으로 두고 본문의 `--page-gutter`를 물려받는다. `ui-container--prose`는 그 자리에서 640px에서 멈춘다. 넓은 화면의 글 위치는 그대로이고, 767px 이하에서 글이 32에서 16으로 당겨진다 | 앱 틀 안 `ui-container`에 여백을 기대어 배치를 맞춘 자리가 있으면 390px에서 다시 본다 |
 | 767px 이하 앱 틀 본문 위 여백이 16에서 24px로 늘었다 | 첫 화면 높이를 px로 맞춘 배치가 있으면 다시 본다 |
 | 정렬 화살표(`ui-table__sort`)가 정렬되지 않은 열에서는 hover·초점일 때만 보인다 | 바꿀 것은 없다 |
+| 탭(`ui-tabs__tab`) 안 개수 배지(`ui-badge--count`)가 체리 원에서 중립 회색 원(`surface-sunken` 바탕, `text-2` 글자, 고른 탭은 `text`)으로 바뀌었다. 탭 밖 개수 배지(아이콘 단추 위 건수 등)는 체리 그대로다 | 탭 개수를 체리로 두어 강조하던 화면은 강조가 정말 필요한지 본다. 체리는 한 화면 세 자리까지다 |
 | 600px 미만에서 `ui-heading--2`가 18/26·600, `ui-heading--3`·`ui-card__title`이 17/24, 500px 이하 `ui-heading--1`이 22/28에서 24/32가 되고, 절·서랍 안 4단 소제목이 16/24·600이 된다. 절 제목(`ui-section__title`)과 알림 제목(`ui-alert__title`)은 `section-title`을 쓴다 | 제목 높이를 px로 못 박은 자리가 있으면 390px에서 다시 본다 |
 | 사진 칸(`ui-aspect`)에 `::after` 사진 고리(`photo-ring`, `z-index: 1`)가 생겼다 | 사진 위에 얹은 배지·단추는 `z-index: 2` 이상으로 둔다. `ui-aspect::after`를 제품이 따로 쓰고 있었다면 다른 요소로 옮긴다 |
 | 앱 틀 밖 `main`의 마지막 자식인 `ActionBar`가 767px 이하에서 `main` 아래 여백만큼 내려가 바닥에 붙는다 | `main`의 아래 여백을 `--page-bottom`으로 둔다(예: `--page-bottom: var(--space-64); padding-bottom: var(--page-bottom)`). 안 두면 지금처럼 여백 위에 멈춘다 |

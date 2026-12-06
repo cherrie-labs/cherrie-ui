@@ -3158,7 +3158,7 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
 }
 /* 아바타 줄: 원 — 높이와 같은 폭, 모서리 끝까지 */
 .ui-overflow:has(.ui-overflow__item.ui-avatar, .ui-overflow__item .ui-avatar) .ui-overflow__more { --_s: 32px; align-self: center; width: var(--_s); height: var(--_s); min-height: 0; padding: 0; border-radius: var(--radius-full); justify-content: center; }
-.ui-overflow:has(.ui-avatar--sm) .ui-overflow__more { --_s: 24px; font-size: 11px; }
+.ui-overflow:has(.ui-overflow__item.ui-avatar--sm, .ui-overflow__item .ui-avatar--sm) .ui-overflow__more { --_s: 24px; font-size: 11px; }
 
 /* ── pagination.css ── */
 /* Pagination */
@@ -4309,6 +4309,10 @@ svg.ui-stat__spark path { fill: none; stroke: var(--key); stroke-width: 1.5; str
 .ui-tabs--segmented .ui-tabs__list > .ui-tabs__indicator { top: 2px; bottom: 2px; height: auto; width: var(--_px, 0); scale: none; border-radius: var(--radius-sm); background: var(--surface); box-shadow: var(--shadow-sm); }
 .ui-tabs--segmented .ui-tabs__list[data-ready] > .ui-tabs__indicator { transition: translate var(--duration-fast) var(--ease-smooth-out), width var(--duration-fast) var(--ease-smooth-out); }
 .ui-tabs--segmented .ui-tabs__list:has(> .ui-tabs__indicator) .ui-tabs__tab[aria-selected="true"] { background: transparent; box-shadow: none; }
+/* 탭 안 개수는 중립 회색 원이다. 체리는 한 화면 세 자리까지라(지금 위치·차트 한 점·결정 단추 또는 개수 배지)
+   탭 넷의 개수가 모두 체리면 밑줄과 합쳐 다섯 자리가 된다. 고른 탭의 개수만 글자를 본문 색으로 올린다 */
+.ui-tabs__tab > .ui-badge--count { background: var(--surface-sunken); color: var(--text-2); }
+.ui-tabs__tab[aria-selected="true"] > .ui-badge--count { color: var(--text); }
 
 /* ── tag-input.css ── */
 /* TagInput — 자유 입력 태그. 틀과 제안 목록은 listbox.css */

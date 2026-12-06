@@ -6,29 +6,82 @@
   body { margin: 0; background: var(--bg); }
   main:focus { outline: none; }
 
-  /* 쪽을 가로로 나누는 띠. 띠 사이 간격은 띠 안쪽 여백이 준다 */
+  /* 안내 띠: 정보 색 대신 bg-subtle 바탕과 caption text-2 한 줄. 600px 미만은 「예시 화면입니다 · 샘플 모음」만 */
+  .app-note-band { --_bg: var(--bg-subtle); grid-template-columns: minmax(0, 1fr); border-bottom-color: var(--border-subtle); }
+  .app-note-band .ui-banner__text { font: var(--type-caption); color: var(--text-2); }
+  .app-note-band .ui-banner__title { color: var(--text); font-weight: 600; }
+  .app-note-band .ui-banner__link { color: var(--text-2); }
+  .app-band-sep { display: none; }
+  @media (max-width: 599.98px) {
+    .app-note-band .ui-banner__text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .app-band-more { display: none; }
+    .app-band-sep { display: inline; }
+  }
+  /* 폭에 따라 하나만 보이는 글(600px 기준) */
+  .app-narrow { display: none; }
+  @media (max-width: 599.98px) {
+    .app-wide { display: none; }
+    .app-narrow { display: revert; }
+  }
+
+  /* 쪽을 가로로 나누는 띠. 띠 사이 간격은 띠 안쪽 여백이 준다. 600px 미만은 위아래 48 */
   .app-band { padding-block: var(--space-64); }
   .app-band--subtle { background: var(--bg-subtle); border-block: 1px solid var(--border); }
   /* 위에 붙은 TopNav 높이만큼 앵커 이동 자리를 비운다 */
   .app-band[id] { scroll-margin-top: var(--bar); }
-
-  /* 첫 화면 */
-  .app-hero { padding-block: var(--space-64) var(--space-48); }
-  .app-hero__grid { align-items: center; }
-
-  /* 제품 화면 예시: 움푹한 판 위에 Armatura 컴포넌트로 만든 화면을 얹는다 */
-  .app-shot { display: grid; gap: var(--space-8); margin: 0; min-width: 0; }
-  .app-shot__screen { display: grid; gap: var(--space-16); padding: var(--space-24); background: var(--surface-sunken); border-radius: var(--radius-xl); min-width: 0; }
-  .app-shot--hero .app-shot__screen { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: end; padding: var(--space-32); }
-  .app-hero__foot { align-items: center; justify-content: space-between; }
-  .app-shot__screen--bare { padding: 0; background: none; border-radius: 0; }
-  .app-sms { align-content: start; }
-  @media (max-width: 767px) {
-    .app-shot__screen, .app-shot--hero .app-shot__screen { grid-template-columns: minmax(0, 1fr); padding: var(--space-16); }
+  @media (max-width: 599.98px) {
+    .app-band { padding-block: var(--space-48); }
+    /* 회색 구역 안의 회색 판은 두 겹 회색이 된다. 좁은 폭에서는 구역 바탕을 흰색으로 두고 선으로만 나눈다 */
+    .app-band--subtle { background: var(--bg); border-color: var(--border-subtle); }
   }
 
-  /* 대기 번호 */
-  .app-ticket { min-width: var(--space-32); color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+  /* 첫 화면: 글은 위쪽 정렬, 시연 판 윗선에서 64 내린다 */
+  .app-hero { padding-block: var(--space-64) var(--space-48); }
+  .app-hero__grid { align-items: start; }
+  .app-hero__copy { padding-top: var(--space-64); }
+  @media (max-width: 767.98px) { .app-hero__copy { padding-top: 0; } }
+  /* 600px 미만: 히어로 단추 둘은 세로 전폭. 폭을 다 쓰는 주 단추는 48px(ui-btn--lg) 하나다 */
+  @media (max-width: 599.98px) {
+    .app-hero { padding-block: var(--space-40) var(--space-48); }
+    .app-hero__copy .ui-cluster { display: grid; grid-template-columns: minmax(0, 1fr); }
+    .app-hero__copy .ui-cluster > .ui-btn { justify-content: center; }
+  }
+
+  /* 제품 화면 예시: 움푹한 판 위에 Armatura 컴포넌트로 만든 화면을 얹는다. 판 안 카드는 테두리·그림자 없이 흰 면만 */
+  .app-shot { display: grid; gap: var(--space-8); margin: 0; min-width: 0; }
+  .app-shot__screen { display: grid; gap: var(--space-16); padding: var(--space-24); background: var(--surface-sunken); border-radius: var(--radius-xl); min-width: 0; }
+  .app-shot__screen .ui-card { border-color: transparent; box-shadow: none; }
+  /* 첫 화면 판: 두 열(3:2) 격자, 대기 카드와 문자 카드가 같은 윗선 */
+  .app-shot--hero .app-shot__screen { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; }
+  .app-hero__foot { align-items: center; justify-content: space-between; }
+  /* 판 없는 시연(쓰는 순서): 카드도 여백·테두리 없이 글자가 본문 선에서 시작한다 */
+  .app-shot__screen--bare { padding: 0; background: none; border-radius: 0; }
+  .app-shot__screen--bare .app-shot__card { padding: 0; border: 0; background: none; }
+  .app-sms { align-content: start; }
+  /* 문자 카드의 대기 번호: 31번 행과 같은 번호를 key-text 로 적는다(이 화면의 체리 한 점) */
+  .app-sms__no { margin: 0; font: 700 32px/36px var(--font-display); letter-spacing: -0.02em; color: var(--key-text); font-variant-numeric: tabular-nums; }
+  .app-sms__no small { margin-left: var(--space-4); font: 500 var(--type-label-size)/var(--type-label-line) var(--font-sans); letter-spacing: 0; color: var(--text-2); }
+  /* 문구 미리보기: 상자 없이 위쪽 선 하나로 나눈다 */
+  .app-sms--preview { display: grid; gap: var(--space-4); padding-top: var(--space-16); border-top: 1px solid var(--border-subtle); }
+  /* 첫 화면 대기 목록: 행은 두 줄(이름·등록 시각)과 오른쪽 상태 */
+  .app-hero__list .ui-list__row { display: flex; padding-block: var(--space-8); padding-inline: 0; }
+  .app-hero__list .ui-list__row > .ui-list__actions { margin: 0; }
+  @media (max-width: 767px) {
+    .app-shot__screen:not(.app-shot__screen--bare), .app-shot--hero .app-shot__screen { grid-template-columns: minmax(0, 1fr); padding: var(--space-16); }
+  }
+  /* 600px 미만: 판은 화면 끝까지, 안쪽 카드 여백 16. 대기 행은 셋만, 문자 카드는 대기 목록 아래에 옅은 선으로 이어 붙는다 */
+  @media (max-width: 599.98px) {
+    .app-shot__screen:not(.app-shot__screen--bare) { margin-inline: calc(-1 * var(--page-gutter)); border-radius: 0; }
+    .app-shot__card { padding: var(--space-16); }
+    .app-shot__screen--bare .app-shot__card { padding: 0; }
+    .app-shot--hero .app-shot__screen { gap: 0; }
+    .app-hero__list li:nth-child(n+4):not(.app-hero__rest) { display: none; }
+    .app-shot--hero .app-hero__list { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+    .app-shot--hero .app-sms { border-radius: 0 0 var(--radius-lg) var(--radius-lg); border-top: 1px solid var(--border-subtle); }
+  }
+
+  /* 대기 번호: 카드 제목 선에 맞춰 왼쪽 정렬 */
+  .app-ticket { width: 28px; min-width: 0; color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; text-align: start; }
 
   /* 기능 소개: 글과 화면을 번갈아 놓는다 */
   .app-feature { align-items: center; }
@@ -46,15 +99,22 @@
   .app-plan--recommended { border-color: var(--accent); }
   .app-plan__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-4); margin: 0; }
   .app-plan__note { min-height: var(--space-40); }
+  @media (max-width: 599.98px) { .app-plan__note { min-height: 0; } }
   .app-num { font-variant-numeric: tabular-nums; }
 
   /* 바닥글 */
   .app-footer { padding-block: var(--space-48); background: var(--bg-subtle); border-top: 1px solid var(--border); }
-  .app-footer__links { display: grid; gap: var(--space-8); margin: 0; padding: 0; list-style: none; }
+  /* 바닥글 링크: 누를 자리 44px, 밑줄 대신 글자색으로 구분한다 */
+  .app-footer__links { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+  .app-footer__links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-2); text-decoration: none; }
+  @media (hover: hover) { .app-footer__links a:hover { color: var(--text); } }
 
   /* TopNav 가 접히는 폭에서는 「도입 문의」를 메뉴로만 보낸다 */
+  /* TopNav 가 접히는 폭에서는 「샘플 모음」·「도입 문의」를 메뉴로만 보낸다. 상단 막대에는 로고와 「무료로 시작」만 남고,
+     그 단추도 히어로의 같은 단추가 보이는 동안 숨는다(index.js 가 data-hero-visible 을 단다) */
   @container ui-top-nav (max-width: 767px) {
     .app-hide-narrow { display: none; }
+    .app-top-start[data-hero-visible] { visibility: hidden; }
   }
 
   /* 가입 쪽 */
