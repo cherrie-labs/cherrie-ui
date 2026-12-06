@@ -22,7 +22,7 @@ body.ui-root { margin: 0; }
 .ui-root [hidden]:not([hidden="until-found"]), [class*="ui-"][hidden]:not([hidden="until-found"]) { display: none !important; }
 
 /* 전각 낫표(「」)·괄호가 가진 반 칸 여백을 줄인다. 줄 첫머리는 늘 덜어 내고(trim-start), 제목·라벨·값처럼
-   한 줄로 읽히는 글은 앞뒤와 낫표 안쪽까지 반각으로 둔다(halt). 지원하지 않는 브라우저와 halt 가 없는 글꼴(기본 IBM Plex Sans KR)에서는 그대로이니, 줄 첫머리·제목 첫 글자에 낫표를 두지 않는다 */
+   한 줄로 읽히는 글은 앞뒤와 낫표 안쪽까지 반각으로 둔다(halt). 지원하지 않는 브라우저와 halt 가 없는 글꼴에서는 그대로이니, 줄 첫머리·제목 첫 글자에 낫표를 두지 않는다 */
 .ui-root { text-spacing-trim: trim-start; }
 .ui-root :is(.ui-heading, .ui-section__title, .ui-empty__title, .ui-metadata__value, .ui-field__label, .ui-alert__title, .ui-card__title) {
   text-spacing-trim: trim-both; font-feature-settings: "halt";

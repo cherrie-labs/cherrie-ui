@@ -82,7 +82,7 @@ python3 scripts/brand.py "#E64885"  # 대표색 하나로 brand 열 단계 만�
 | --- | --- | --- |
 | 뼈대 | 의미 토큰의 **이름**(`bg`·`surface`·`text`·`accent`·`success-text` …), 클래스 규약(`ui-<이름>`, `--<변형>`, `__<부분>`), 상태를 거는 속성(`aria-*`·`data-*`), 상태 색의 뜻, 접근성 규칙 | 바꾸지 않는다. 이것이 같아야 컴포넌트가 어느 제품에서나 그대로 맞는다 |
 | 살 | 토큰의 **값**(원시 팔레트·글꼴·모서리·그림자·움직임), 컴포넌트의 생김새 | 마음대로 바꾼다 |
-| 기본 스타일(Base) | 살의 첫 벌. 흰 바탕·회색 화면·검정 주 단추·체리 캔디 키 컬러·IBM Plex 글꼴·옅은 선으로 가르는 업무용 화면 | 그대로 써도 되고 통째로 갈아도 된다 |
+| 기본 스타일(Base) | 살의 첫 벌. 흰 바탕·회색 화면·검정 주 단추·체리 캔디 키 컬러·Pretendard 글꼴·옅은 선으로 가르는 업무용 화면 | 그대로 써도 되고 통째로 갈아도 된다 |
 
 - 스타일시트는 전부 `@layer armatura` 안에 있다. 제품 CSS를 이 층 밖에 쓰면 선택자 세기와 상관없이 제품 쪽이 이긴다. `!important`나 선택자 겹치기로 싸우지 않는다.
 - shadcn처럼 **가져가서 내 것으로 만든다.** `bundle.css`와 컴포넌트 마크업을 제품 저장소에 복사해 직접 고치는 것이 정상적인 사용법이다. 고칠 때도 뼈대 층의 이름은 지킨다.
@@ -224,7 +224,7 @@ python3 scripts/brand.py "#E64885"  # 대표색 하나로 brand 열 단계 만�
 
 ### 글자
 
-- 세 역할이다. 제목·큰 숫자는 `font-display`(`display-lg`, `display`, `heading-*`), 본문은 `font-sans`(IBM Plex Sans KR), 코드는 `font-mono`(IBM Plex Mono, `code`)다. 자릿수를 맞추는 숫자(`numeric`)는 고정폭 글꼴이 아니라 본문 글꼴에 `tabular-nums`를 켠 것이다. `ui-type-numeric` 클래스는 `tabular-nums`까지 입히지만, `font: var(--type-numeric)` 축약은 `font-variant-numeric`을 담지 못한다. 그래서 부품·제품 CSS에서 축약을 쓰면 `font-variant-numeric: tabular-nums`를 따로 단다. 표지 글자(`overline`)는 한글이므로 본문 글꼴로 쓴다. 고정폭 글꼴에는 한글이 없어 한글 문장에 쓰면 낱말 사이가 벌어진다. 그래서 `mono` 스택은 한글이 나오면 IBM Plex Sans KR → Apple SD Gothic Neo → Malgun Gothic 순으로 받는다.
+- 세 역할이다. 제목·큰 숫자는 `font-display`(`display-lg`, `display`, `heading-*`), 본문은 `font-sans`(Pretendard), 코드는 `font-mono`(IBM Plex Mono, `code`)다. 자릿수를 맞추는 숫자(`numeric`)는 고정폭 글꼴이 아니라 본문 글꼴에 `tabular-nums`를 켠 것이다. `ui-type-numeric` 클래스는 `tabular-nums`까지 입히지만, `font: var(--type-numeric)` 축약은 `font-variant-numeric`을 담지 못한다. 그래서 부품·제품 CSS에서 축약을 쓰면 `font-variant-numeric: tabular-nums`를 따로 단다. 표지 글자(`overline`)는 한글이므로 본문 글꼴로 쓴다. 고정폭 글꼴에는 한글이 없어 한글 문장에 쓰면 낱말 사이가 벌어진다. 그래서 `mono` 스택은 한글이 나오면 Pretendard → Apple SD Gothic Neo → Malgun Gothic 순으로 받는다.
 - 스타일은 정해진 것에서 고른다: `display-lg`(56/60, 대시보드 맨 위 핵심 수치 하나), `display`, `heading-1`~`heading-3`, `title`, `body-lg`·`body`·`body-sm`, `label`·`label-sm`, `caption`, `overline`, `code`, `numeric`. 새 크기를 만들지 않는다.
 - 제품 CSS 는 글자 크기·줄 높이를 숫자로 쓰지 않고 변수로 쓴다. 스타일마다 `--type-<이름>-size`·`-line`·`-weight`, 자간이 있는 것(`display-lg`·`display`·`heading-1`~`3`)은 `-tracking`, 그리고 한 줄로 쓰는 `--type-<이름>`(`<굵기> <크기>/<줄 높이> <글꼴>`)이 있다. 이름은 위 15개 스타일과 같다. `font: var(--type-body-sm)` 또는 `font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line)`. `font` 축약은 자간을 건드리지 않으니 자간이 있으면 `letter-spacing: var(--type-heading-2-tracking)`을 따로 쓴다. 크기와 줄 높이를 서로 다른 스타일에서 섞지 않는다(`-size`는 `body`, `-line`은 `body-sm` 같은 조합 금지). 값은 테마에 따라 바뀌지 않고 `:root`에 있다.
 - **좁은 화면(599px 이하)에서는 본문 두 단계만 커진다.** `body`가 14/22에서 16/24로, `body-sm`이 13/20에서 14/20으로 바뀐다. 390px 휴대폰에서 본문은 16px, 표 칸 글자는 14px이다. `:root` 변수는 컨테이너 쿼리로 바꿀 수 없어 화면 폭 `@media (max-width: 599.98px)`로 나눈다. 그래서 넓은 화면 안의 좁은 상자에서는 커지지 않는다. 변수를 읽는 부품은 따로 고치지 않아도 따라온다. 다른 스타일(`label`·`caption`·`heading-*`)은 폭과 상관없이 같다.

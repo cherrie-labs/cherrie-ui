@@ -2622,15 +2622,15 @@ window.SystemData = {
  "type": {
   "fonts": [],
   "families": {
-   "sans": "\"IBM Plex Sans KR\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", system-ui, sans-serif",
-   "display": "\"IBM Plex Sans KR\", \"Space Grotesk\", system-ui, sans-serif",
-   "mono": "\"IBM Plex Mono\", \"IBM Plex Sans KR\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", ui-monospace, Menlo, monospace"
+   "sans": "\"Pretendard Variable\", Pretendard, \"Apple SD Gothic Neo\", \"Malgun Gothic\", system-ui, sans-serif",
+   "display": "\"Pretendard Variable\", Pretendard, \"Apple SD Gothic Neo\", \"Malgun Gothic\", system-ui, sans-serif",
+   "mono": "\"IBM Plex Mono\", \"Pretendard Variable\", Pretendard, \"Apple SD Gothic Neo\", \"Malgun Gothic\", ui-monospace, Menlo, monospace"
   },
   "groups": [
    {
     "name": "Display",
     "family": "display",
-    "note": "기본 스타일은 IBM Plex Sans KR 을 Space Grotesk 앞에 둔다. Space Grotesk 의 숫자 1이 세로 막대처럼 읽혀 숫자를 한글과 같은 글꼴로 그리기 위해서다. 제목 글꼴을 바꾸려면 `display` 가족 한 줄만 바꾼다.",
+    "note": "본문과 제목은 Pretendard 하나로 쓰고 굵기로 위계를 만든다(가변 글꼴, 쓰는 글자만 받는 분할판). 코드는 IBM Plex Mono 다. 제목 글꼴을 바꾸려면 `display` 가족 한 줄만 바꾼다.",
     "styles": [
      {
       "name": "display-lg",
@@ -7326,7 +7326,7 @@ window.SystemData = {
    "group": "Feedback",
    "summary": "내용이 비었거나 불러오지 못했을 때 이유와 첫 동작을 보이는 상자다.",
    "readme": true,
-   "readmeSource": "내용이 비었거나 불러오지 못했을 때 이유와 첫 동작을 보이는 상자다.\n\n## 언제 쓰나\n\n- 목록·검색 결과·화면이 비어 있을 때, 무엇이 비었는지와 다음에 할 일을 알린다.\n- 불러오기에 실패해 내용을 보일 수 없을 때 `ui-empty--danger`로 알린다.\n- 불러오는 중에는 쓰지 않는다. 그때는 `Skeleton`이다. Skeleton은 곧 채워질 자리를 보이고, EmptyState는 채워질 것이 없다고 말한다.\n\n## 마크업\n\n```html\n<section class=\"ui-empty\">\n  <div class=\"ui-empty__mark\"><i class=\"ui-icon\" data-icon=\"tray\"></i></div>\n  <h3 class=\"ui-empty__title\">아직 프로젝트가 없습니다</h3>\n  <p class=\"ui-empty__text\">프로젝트를 만들면 작업과 파일을 한곳에 모아 볼 수 있습니다.</p>\n  <div class=\"ui-empty__actions\"><button class=\"ui-btn ui-btn--primary\">새 프로젝트</button></div>\n</section>\n```\n\n- 변형: 기본, `ui-empty--danger`(마크가 `danger` 색), `ui-empty--compact`(카드나 패널 안에 들어가는 가로 배치).\n- 부분: `__mark`, `__title`, `__text`, `__actions`.\n- `ui-empty--compact`의 동작 줄(`ui-empty__actions`)은 표 안이 아니어도 아이콘 오른쪽(두 번째 열)에서 왼쪽 정렬로 시작한다.\n- 그림 자리: 제품의 캐릭터·일러스트를 아이콘 대신 넣으려면 `ui-empty__mark--art` 안에 `<img alt=\"\">`를 둔다(48px, compact는 24px). 원 바탕이 빠진다. 그림은 장식이라 뜻은 제목이 말한다. 상태마다 그림을 하나씩 정해 겹치지 않게 쓴다(예: 비었음·오류·불러오는 중).\n- 자리 모양을 모르는 곳의 불러오는 중에만 `ui-empty__mark--wiggle`을 더해 그림이 제자리에서 흔들리게 한다. 자리 모양을 알면 `Skeleton`이다. 움직임 줄이기에서는 멈춘다.\n\n## 소비자가 주는 것\n\n- 제목: 무엇이 비었는지. 본문: 왜 비었고 어떻게 채우는지 한두 문장.\n- 아이콘 하나(`icon-lg`, compact는 `icon-sm`). 장식이면 `aria-hidden=\"true\"`.\n- 동작 단추: 비었음은 주 단추 하나, 오류는 「다시 시도」 보조 단추. 동작 이름은 동사로 쓴다.\n- 오류 상태에는 `role=\"alert\"`를 달아 낭독기가 읽게 한다.\n\n## 해야 할 것\n\n- 첫 동작이 있으면 반드시 단추로 준다.\n- 검색 결과가 없을 때는 검색어를 바꿔 보라고 알린다.\n\n## 하지 말 것\n\n- 「데이터가 없습니다」처럼 이유도 다음 동작도 없는 문구로 끝내지 않는다.\n- 오류를 비었음과 같은 모양으로 그리지 않는다. 오류는 `--danger`와 다시 시도 동작을 쓴다.\n- 일러스트나 이모지로 마크를 대신하지 않는다.\n- 제목을 낫표(「」)로 시작하거나 낫표 뒤에 조사를 붙여 끝내지 않는다. 기본 글꼴(IBM Plex Sans KR)에는 반각 낫표(`halt`)가 없어 `text-spacing-trim`이 듣지 않고, 가운데 정렬 제목이 반 칸 밀리거나 「」 뒤에 빈 칸이 생긴다. 사용자가 입력한 검색어는 제목 대신 본문에 넣는다.\n\n## 좁은 폭과 넘침\n\n- 설명 폭은 글자 단위다. 가운데 정렬형은 최대 36em에 두 줄 길이가 비슷하게(`text-wrap: balance`), 왼쪽 정렬 작은 형(`--compact`)은 읽기 폭(`prose-max`)까지 넓게(`text-wrap: pretty`) 잡는다. 짧은 낱말 하나만 다음 줄로 넘어가지 않는다.\n",
+   "readmeSource": "내용이 비었거나 불러오지 못했을 때 이유와 첫 동작을 보이는 상자다.\n\n## 언제 쓰나\n\n- 목록·검색 결과·화면이 비어 있을 때, 무엇이 비었는지와 다음에 할 일을 알린다.\n- 불러오기에 실패해 내용을 보일 수 없을 때 `ui-empty--danger`로 알린다.\n- 불러오는 중에는 쓰지 않는다. 그때는 `Skeleton`이다. Skeleton은 곧 채워질 자리를 보이고, EmptyState는 채워질 것이 없다고 말한다.\n\n## 마크업\n\n```html\n<section class=\"ui-empty\">\n  <div class=\"ui-empty__mark\"><i class=\"ui-icon\" data-icon=\"tray\"></i></div>\n  <h3 class=\"ui-empty__title\">아직 프로젝트가 없습니다</h3>\n  <p class=\"ui-empty__text\">프로젝트를 만들면 작업과 파일을 한곳에 모아 볼 수 있습니다.</p>\n  <div class=\"ui-empty__actions\"><button class=\"ui-btn ui-btn--primary\">새 프로젝트</button></div>\n</section>\n```\n\n- 변형: 기본, `ui-empty--danger`(마크가 `danger` 색), `ui-empty--compact`(카드나 패널 안에 들어가는 가로 배치).\n- 부분: `__mark`, `__title`, `__text`, `__actions`.\n- `ui-empty--compact`의 동작 줄(`ui-empty__actions`)은 표 안이 아니어도 아이콘 오른쪽(두 번째 열)에서 왼쪽 정렬로 시작한다.\n- 그림 자리: 제품의 캐릭터·일러스트를 아이콘 대신 넣으려면 `ui-empty__mark--art` 안에 `<img alt=\"\">`를 둔다(48px, compact는 24px). 원 바탕이 빠진다. 그림은 장식이라 뜻은 제목이 말한다. 상태마다 그림을 하나씩 정해 겹치지 않게 쓴다(예: 비었음·오류·불러오는 중).\n- 자리 모양을 모르는 곳의 불러오는 중에만 `ui-empty__mark--wiggle`을 더해 그림이 제자리에서 흔들리게 한다. 자리 모양을 알면 `Skeleton`이다. 움직임 줄이기에서는 멈춘다.\n\n## 소비자가 주는 것\n\n- 제목: 무엇이 비었는지. 본문: 왜 비었고 어떻게 채우는지 한두 문장.\n- 아이콘 하나(`icon-lg`, compact는 `icon-sm`). 장식이면 `aria-hidden=\"true\"`.\n- 동작 단추: 비었음은 주 단추 하나, 오류는 「다시 시도」 보조 단추. 동작 이름은 동사로 쓴다.\n- 오류 상태에는 `role=\"alert\"`를 달아 낭독기가 읽게 한다.\n\n## 해야 할 것\n\n- 첫 동작이 있으면 반드시 단추로 준다.\n- 검색 결과가 없을 때는 검색어를 바꿔 보라고 알린다.\n\n## 하지 말 것\n\n- 「데이터가 없습니다」처럼 이유도 다음 동작도 없는 문구로 끝내지 않는다.\n- 오류를 비었음과 같은 모양으로 그리지 않는다. 오류는 `--danger`와 다시 시도 동작을 쓴다.\n- 일러스트나 이모지로 마크를 대신하지 않는다.\n- 제목을 낫표(「」)로 시작하거나 낫표 뒤에 조사를 붙여 끝내지 않는다. 반각 낫표(`halt`)가 없는 글꼴과 브라우저에서는 `text-spacing-trim`이 듣지 않고, 가운데 정렬 제목이 반 칸 밀리거나 「」 뒤에 빈 칸이 생긴다. 사용자가 입력한 검색어는 제목 대신 본문에 넣는다.\n\n## 좁은 폭과 넘침\n\n- 설명 폭은 글자 단위다. 가운데 정렬형은 최대 36em에 두 줄 길이가 비슷하게(`text-wrap: balance`), 왼쪽 정렬 작은 형(`--compact`)은 읽기 폭(`prose-max`)까지 넓게(`text-wrap: pretty`) 잡는다. 짧은 낱말 하나만 다음 줄로 넘어가지 않는다.\n",
    "previewHeight": 620,
    "thumb": true,
    "usedIn": [
