@@ -1,6 +1,6 @@
 # 디자인 시스템
 
-Armatura 자체를 소개하는 사이트다. 지금은 개요, 원칙, 토큰, 컴포넌트 목록과 컴포넌트 상세 다섯 종류의 쪽이 있고, 모든 쪽이 왼쪽 탐색·이 쪽 목차·⌘K 검색·이전·다음이 있는 한 쪽 틀을 쓴다. 화면의 숫자·원칙·목록은 저장소의 `README.md`·`tokens.json`·`components/`와 샘플 사이트의 마크업에서 만들었고, 지어낸 데이터가 없다. 샘플 모음 포털(`../index.html`)에서 들어오고, 서버 없이 `index.html`을 파일로 연다.
+Armatura 자체를 소개하는 사이트다. 지금은 개요·시작하기·원칙, 토큰 개요와 기초 쪽 아홉(색·글자·간격·모서리·그림자·움직임·아이콘·레이아웃·접근성), 컴포넌트 목록과 상세, 패턴·문구·변경 기록·기여 쪽이 있고, 모든 쪽이 왼쪽 탐색·이 쪽 목차·⌘K 검색·이전·다음이 있는 한 쪽 틀을 쓴다. 화면의 숫자·원칙·목록·안내 글은 저장소의 `README.md`·`USING.md`·`patterns.md`·`copy.md`·`CHANGELOG.md`·`SYNC.md`·`tokens.json`·`components/`와 샘플 사이트의 마크업에서 만들었고, 지어낸 데이터가 없다. 샘플 모음 포털(`../index.html`)에서 들어오고, 서버 없이 `index.html`을 파일로 연다.
 
 디자인 시스템이나 샘플 사이트를 바꾸면 다음 명령을 다시 실행한다. `assets/data.js`가 새로 만들어진다.
 
@@ -14,11 +14,25 @@ python3 examples/sample-site/system/build.py
 | --- | --- | --- |
 | `index.html` 개요 | Armatura가 무엇인지와 지금 개수, 원칙 세 절의 요약(원칙 쪽으로 가는 행), 쓰는 법 네 단계, 샘플 모음으로 가는 단추 | Heading, List, CodeBlock, Section(구분선), Button |
 | `principles.html` 원칙 | 저장소 README의 「내용 원칙」「조립 원칙」「사람이 짠 화면처럼」(위계와 강조·묶음과 배치·장식과 기호·내용·취향) 전문 | Heading, Section(구분선), Link, Text |
-| `tokens.html` 토큰 | 색 112개(쓰임별 표, 밝음·어두움 두 열, 별칭과 실제 값, 대비가 가장 낮은 쌍), 원시 팔레트, 글꼴과 글자 스타일, 간격 막대, 모서리, 두 테마의 그림자, 크기(control·bar 막대 옆에 실제 단추·입력 칸), 움직임 재생, 겹침 순서, 폭 기준. 행마다 `id="token-<이름>"`(글자 스타일은 `token-type-<이름>`)이 있어 검색이 그 행으로 온다 | Heading, Section, Table, Link, Button, TextField, Icon, Text, Grid, Cluster |
+| `getting-started.html` 시작하기 | `USING.md` 전부(먼저 읽을 것·절차 1~4단계·아티팩트에서·하지 말 것). 코드 블록마다 머리줄 복사. 글 속 `patterns.md`·`copy.md`와 부품 이름은 이 사이트의 쪽으로 잇는다 | Heading, Section, Markdown(Prose), CodeBlock, Table, Link |
+| `tokens.html` 토큰 | 기초 쪽 아홉으로 가는 카드(묶음별 개수, README 첫 문단)와 새로 생긴 토큰 표. 토큰이 한 쪽이던 때의 주소(`#s-color`·`#s-size`·`#token-<이름>`)는 그 값이 옮겨 간 기초 쪽으로 보낸다 | Card(interactive), Grid, Table, CopyButton, Badge |
+| `foundations-color.html` 색 | 새로 생긴 토큰 카드(쓰임·더한 판·읽는 부품·실제 부품 견본), 쓰임별 표(밝음·어두움 값을 한 칸에, 대비가 가장 낮은 쌍), 원시 팔레트, README 「색 — 두 층」「상태 색」 | Card, MetadataList, Table, CopyButton, Badge, Checkbox, Radio, Switch |
+| `foundations-type.html` 글자 | 새 토큰(`section-title`·`stat`)과 견본, 글꼴, 묶음별 글자 스타일, README 「글자」 | Section, Stat, Table, CopyButton |
+| `foundations-space.html` 간격 | `page-gutter` 카드와 쪽 여백 그림(600px 이상·미만), 간격 막대 표, README 「간격」「정렬」 | Card, Table, CopyButton |
+| `foundations-radius.html` 모서리 | 상자 견본, 표, README 「모양」 | Grid, Table, CopyButton |
+| `foundations-shadow.html` 그림자 | `photo-ring` 견본(사진 자리), 두 테마 판, 표, README 「면과 그림자」 | AspectRatio, Card, Table |
+| `foundations-motion.html` 움직임 | 길이·곡선·거리·비율·흐림 표마다 재생 단추와 「모두 재생」, README 「움직임」(부품별 열림·닫힘 표) | Button, Table, CopyButton |
+| `foundations-icons.html` 아이콘 | `vendor/phosphor`의 93개 격자. 이름 검색(결과 없음은 copy.md 「검색만 0개」), 굵기·크기 분할 선택, 이름 복사, 쓰는 부품 수(`dist/components.json`). 크기 토큰 표, README 「아이콘」 | TextField, SegmentedControl, Icon, CopyButton, EmptyState |
+| `foundations-layout.html` 레이아웃 | 폭 기준, 크기(막대 옆 실제 단추·입력 칸), 쪽 여백 그림, Container·Grid(README 마크업과 12열 예시), 겹침 순서, README 「배치」 | Table, Example, Grid, Card, CodeBlock |
+| `foundations-accessibility.html` 접근성 | 대비 검사 115쌍(요약 통계, 전체·3:1·미달 거르기, 테마별 견본), 포커스 링(견본 칸으로 포커스 옮기기, `00-base.css` 규칙), 움직임 줄이기(`zz-reduced-motion.css` 전부), README 「접근성」「상태 표시」 | Stat, SegmentedControl, Table, CodeBlock, Button, TextField, Checkbox |
 | `components.html` 컴포넌트 | 분류별 썸네일 카드 격자(화면 견본은 뺐다, 1200px에서 세 줄). 썸네일은 위 막대에서 고른 테마의 판, 이름, README 첫 문단, 샘플에서 쓴 곳 수. 이름·설명 거르기, 분류 칩, 「샘플에서 아직 쓰지 않은 것만」, 결과 없음 상태 | TextField, Tag(필터 칩), Section, Grid, Card(compact), AspectRatio, EmptyState |
 | `component.html?name=<이름>` 상세 | 모든 부품이 같은 차례의 표준 절을 쓴다(아래 「컴포넌트 상세의 표준 절」). 원천이 없는 절은 그리지 않는다 | Breadcrumb, Heading, Tag, Example, DoDont, Table, Kbd, CodeBlock, CopyButton, List, Card, AspectRatio, Accordion, EmptyState, Grid, Icon |
+| `patterns.html` 패턴 | `patterns.md` 15절. 위에 절 목록, 절 끝에 그 절 글에 이름이 나온 부품·화면 견본(`Template*` 미리보기)·샘플 화면과 그 패턴을 「」로 부르는 부품 README | List, Section, MetadataList, CodeBlock, Table |
+| `content.html` 문구 | README 「내용 원칙」 + `copy.md` 11절. 「쓴다」「대신」과 「쓰지 않는다」 열이 있는 표(위치 단어, 짧게 쓰는 문구)만 해야 할 것·하지 말 것 짝으로 그린다 | DoDont, Table, Section |
+| `changelog.html` 변경 기록 | `CHANGELOG.md`의 판마다 Timeline 한 줄(소제목별 건수), 판 절 안에 원문 소제목(고칠 것·새로 생긴 것·390px에서 달라지는 것·알려진 한계) | Timeline, Table, Section |
+| `contributing.html` 기여 | `SYNC.md` 전부, README 「저장소 지도」「변형하고 확장하는 법」, 부품 README 의 `##` 절 이름 통계, `preview.html` 첫 줄과 분류 값 | Table, CodeBlock, CopyButton |
 
-탐색에는 아직 없는 쪽의 자리도 있다. `build.py`의 `NAV`가 파일 이름을 정해 두고, 파일이 없으면 `exists: false`로 적어 화면이 거른다. 파일을 만들고 `build.py`를 다시 돌리면 왼쪽 탐색·휴대폰 메뉴·검색·이전·다음에 함께 나타난다.
+`build.py`의 `NAV`가 탐색의 파일 이름을 정한다. 파일이 없으면 `exists: false`로 적어 화면이 거른다. 지금은 열여덟 쪽이 모두 있다.
 
 | 묶음 | 파일(없으면 숨김) |
 | --- | --- |
@@ -57,7 +71,7 @@ python3 examples/sample-site/system/build.py
 
 `app.js`는 이 밖에 불러오기(불러오는 중·오류·다시 시도)와 짧은 마크다운(`**굵게**`·`코드`·링크), 빈 상태 마크업을 맡는다. 본문을 나중에 다시 그리면 `SystemApp.frame.refresh()`로 목차를 다시 만든다. 쪽 전용 배치는 `assets/app.css`(`@layer product`)에 있고 값은 토큰에서만 가져온다.
 
-문서 쪽이 쓸 부품 셋은 `Example`(예시 틀: 테마·폭 390 전환과 코드 펼치기·복사), `DoDont`(해야 할 것·하지 말 것 두 칸), `CopyButton`(이름 옆 복사 단추)이다. 컴포넌트 상세가 셋을 모두 쓴다. `Example`에 `data-theme-value`를 주지 않으면 위 막대에서 고른 테마를 따라가고, 예시 막대에서 테마를 고른 뒤에는 그 값에 머문다.
+문서 쪽이 쓸 부품 셋을 Armatura에 더했다. `Example`(예시 틀: 테마·폭 390 전환과 코드 펼치기·복사), `DoDont`(해야 할 것·하지 말 것 두 칸), `CopyButton`(이름 옆 복사 단추)이다. 컴포넌트 상세가 셋을 모두 쓰고, 기초·안내 쪽은 표 이름 칸마다 `CopyButton`을, 문구 쪽은 `DoDont`를, 레이아웃 쪽 Grid 예시는 `Example`을 쓴다. `Example`에 `data-theme-value`를 주지 않으면 위 막대에서 고른 테마를 따라가고, 예시 막대에서 테마를 고른 뒤에는 그 값에 머문다.
 
 화면 견본(`Template*`)을 목록에서 뺀 까닭은 같은 일을 샘플 모음의 사이트가 더 실제에 가깝게 하기 때문이다. `component.html?name=TemplateAuth`처럼 열면 샘플 모음으로 안내한다.
 
@@ -85,6 +99,7 @@ python3 examples/sample-site/system/build.py
 
 `build.py`와 `usage.py`(표준 라이브러리만)가 만든다.
 
+- 안내 쪽(`guides.py`): `USING.md`·`patterns.md`·`copy.md`·`CHANGELOG.md`·`SYNC.md`를 블록 목록(제목·문단·목록·표·코드·인용)으로 바꿔 `data.js`의 `guides`에 둔다. 화면은 `assets/doc.js`가 Prose·CodeBlock·Table(쌓기)·DoDont로 그린다. 기초 쪽 글은 README 「시각 원칙」의 절과 「접근성」「아이콘」이다. 새로 생긴 토큰은 `CHANGELOG.md` 「새로 생긴 것」의 `**토큰…:**` 줄에서 괄호 밖 이름만 뽑고, 읽는 부품은 `src/css`에서 `var(--이름)`을 읽는 파일의 부품(많이 읽는 순)이다. 아이콘은 `vendor/phosphor/`의 파일과 `build_dist.py`의 부품별 아이콘 색인이다.
 - 원칙: 저장소 `README.md`의 `## 내용 원칙`·`## 조립 원칙`·`## 사람이 짠 화면처럼` 절. 한 줄 전체가 `**굵게**`인 줄을 묶음 제목으로, `- `로 시작하는 줄을 규칙으로 읽는다.
 - 색: `tokens.json`의 `color.tokens`. 별칭은 `scripts/tokens_lib.py`의 `resolve`로 끝까지 따라간다. 대비는 `scripts/check_contrast.py`의 `pairs()`가 정한 쌍을 같은 계산식으로 잰다. 표에는 가장 낮은 값을 보인다. 바탕 토큰에는 그 위 `text*` 글자의 값을 보이고, 검사 쌍에 없는 토큰은 「검사 안 함」이다.
 - 컴포넌트: `components/<이름>/preview.html` 첫 줄의 `group`·`height`, 같은 폴더 `README.md` 첫 문단. 분류 이름과 순서는 `scripts/build_catalog.py`를 쓴다.
@@ -109,8 +124,11 @@ README 글은 `build.py`가 블록(문단·목록·표·코드)으로 미리 나
 | 주소 | 상태 |
 | --- | --- |
 | `principles.html#p-2` | 「사람이 짠 화면처럼」 절. 목차의 지금 절도 그 절이다 |
-| `tokens.html#s-size` | 크기 절. 막대와 실제 컴포넌트 높이 견주기 |
-| `tokens.html#token-border-subtle` | 검색이 여는 토큰 행 |
+| `tokens.html#s-size` | 옛 주소. 레이아웃 쪽 크기 절(`foundations-layout.html#s-size`)로 간다 |
+| `tokens.html#token-border-subtle` | 옛 주소. 색 쪽의 그 행으로 간다 |
+| `foundations-color.html#token-border-subtle` | 검색이 여는 토큰 행 |
+| `foundations-accessibility.html` | 거르기 「미달」을 고르면 빈 상태 「미달인 쌍이 없습니다」 |
+| `foundations-icons.html` | 이름 칸에 없는 이름을 치면 빈 상태와 「검색어 지우기」 |
 | `components.html?q=날짜` | 이름·설명 거르기 |
 | `components.html?group=Forms` | 분류 거르기(`Foundations`·`Layout`·`Navigation`·`Actions`·`Forms`·`Feedback`·`Overlays`·`Data`·`Content`·`Identity`) |
 | `components.html?unused=1` | 샘플에서 아직 쓰지 않은 컴포넌트만 |
@@ -134,8 +152,8 @@ README 글은 `build.py`가 블록(문단·목록·표·코드)으로 미리 나
 ## 점검 순서
 
 1. 1440px 밝음에서 개요·원칙·토큰·컴포넌트 쪽을 연다. 위 막대 아래 선, 왼쪽 탐색, 제목 줄이 쪽마다 같은 자리인지 본다.
-2. 토큰 쪽을 끝까지 내린다. 오른쪽 목차의 지금 절이 스크롤을 따라 바뀌고, 맨 끝에서 마지막 절이 켜지는지 본다.
-3. ⌘K(Ctrl+K)로 검색을 열어 `border-subtle`을 친다. 고르면 토큰 쪽의 그 행으로 가는지 본다. 없는 이름을 치면 「검색어 지우기」가 나오는지 본다.
+2. 색 쪽을 끝까지 내린다. 오른쪽 목차의 지금 절이 스크롤을 따라 바뀌고, 맨 끝에서 마지막 절이 켜지는지 본다.
+3. ⌘K(Ctrl+K)로 검색을 열어 `border-subtle`을 친다. 고르면 색 쪽의 그 행으로 가는지 본다. 없는 이름을 치면 「검색어 지우기」가 나오는지 본다.
 4. `components.html`에서 카드를 눌러 상세로 간다. 왼쪽 탐색에서 그 분류가 펼쳐져 있고 지금 항목이 표시되는지, 쪽 끝 이전·다음이 분류 순서대로 가고 분류가 바뀌면 분류 이름이 바뀌는지 본다.
 5. 1024px로 줄인다. 목차가 본문 위의 접힌 단추가 되고, 눌러 펼친 뒤 링크를 누르면 닫히는지 본다.
 6. 390px로 줄여 메뉴 단추로 전체 화면 메뉴를 연다. 왼쪽 탐색과 같은 나무인지 보고 Esc로 닫는다. 넓은 표와 코드가 상자 안에서 가로로 밀리는지 본다.

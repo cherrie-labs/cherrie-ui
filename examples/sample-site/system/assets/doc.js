@@ -1,0 +1,127 @@
+/* 안내 쪽(시작하기·기초·패턴·문구·변경 기록·기여)이 함께 쓰는 그리기 조각.
+   build.py(guides.py)가 마크다운을 블록 목록으로 바꿔 data.js 의 guides 에 둔다. 여기서는 그 블록을 Armatura 부품 마크업으로 그린다.
+     글 덩어리 → Prose(ui-prose) · 코드 → CodeBlock(머리줄 복사) · 표 → Table(600px 미만 감싸개 폭에서 쌓기) · 짝 표 → DoDont
+     이름 복사 → CopyButton · 절 → Section(구분선) + Heading
+   글 속 `부품이름` 은 그 부품 상세로, `patterns.md` 같은 저장소 문서는 이 사이트의 쪽으로 잇는다.
+   스크립트 순서: data.js → app.js → doc.js → bundle.js */
+(() => {
+  const A = window.SystemApp;
+  const esc = A.esc;
+  const D = window.SystemData || {};
+  const COMP = new Set((D.components || []).map(c => c.name));
+  /* 저장소 문서 → 이 사이트에서 그 문서를 보이는 쪽 */
+  const DOC_PAGES = {
+    "USING.md": "getting-started.html", "patterns.md": "patterns.html", "copy.md": "content.html",
+    "CHANGELOG.md": "changelog.html", "SYNC.md": "contributing.html", "tokens.json": "tokens.html"
+  };
+
+  function codeSpan(c) {
+    const raw = c.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/&quot;/g, '"');
+    if (COMP.has(raw)) return `<a class="ui-link" href="${esc(A.frame.componentHref(raw))}"><code class="ui-code">${c}</code></a>`;
+    if (DOC_PAGES[raw]) return `<a class="ui-link" href="${esc(A.frame.href(DOC_PAGES[raw]))}"><code class="ui-code">${c}</code></a>`;
+    return `<code class="ui-code">${c}</code>`;
+  }
+
+  /* 글 한 줄: `코드` · **굵게** · [글](주소) · 맨 주소. 바깥 주소는 끝에 ↗(README 「아이콘」) */
+  function inline(s) {
+    const codes = [], links = [];
+    let t = esc(s).replace(/`([^`]+)`/g, (_, c) => { codes.push(c); return `\u0000${codes.length - 1}\u0000`; });
+    t = t.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, url) => {
+      let html;
+      if (/^https?:/.test(url)) html = `<a class="ui-link" href="${url}">${label} ↗</a>`;
+      else if (url[0] === "#") html = `<a class="ui-link" href="${url}">${label}</a>`;
+      else if (DOC_PAGES[url]) html = `<a class="ui-link" href="${esc(A.frame.href(DOC_PAGES[url]))}">${label}</a>`;
+      else html = label;
+      links.push(html);
+      return `\u0001${links.length - 1}\u0001`;
+    });
+    t = t.replace(/(^|[\s(])(https?:\/\/[^\s)<]+)/g, (_, pre, url) => { links.push(`<a class="ui-link app-url" href="${url}">${url} ↗</a>`); return `${pre}\u0001${links.length - 1}\u0001`; });
+    t = t.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    return t.replace(/\u0001(\d+)\u0001/g, (_, i) => links[i]).replace(/\u0000(\d+)\u0000/g, (_, i) => codeSpan(codes[i]));
+  }
+
+  function codeBlock(text, lang, file) {
+    return `<figure class="ui-code-block ui-code-block--wrap" data-ui="code-block"${lang ? ` data-lang="${esc(lang)}"` : ""}${file ? ` data-file="${esc(file)}"` : ""}><pre><code>${esc(text)}</code></pre></figure>`;
+  }
+
+  /* 표: 첫 칸은 600px 미만 감싸개 폭에서 1행 제목, 나머지는 2행 이하 meta 로 쌓인다 */
+  function table(head, rows, opts) {
+    const o = opts || {};
+    const narrow = o.narrow || (i => i === 0 ? "title" : "block");
+    const label = i => { const h = head[i]; return h && h.html == null && typeof h === "string" ? h.replace(/`/g, "") : (h && h.label) || ""; };
+    return `<div class="ui-table-wrap ui-table-wrap--stack${o.wrapClass ? ` ${o.wrapClass}` : ""}"><table class="ui-table ui-table--stack app-doc-table${o.cls ? ` ${o.cls}` : ""}">${o.caption ? `<caption class="ui-sr-only">${esc(o.caption)}</caption>` : ""}<thead><tr>${head.map((h, i) => `<th scope="col"${o.num && o.num(i) ? ' class="ui-table__num"' : ""}>${h.html != null ? h.html : (h ? inline(h) : '<span class="ui-sr-only">항목</span>')}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr${r.attrs || ""}>${(r.cells || r).map((c, i) => `<td data-narrow="${narrow(i)}"${narrow(i) === "block" && label(i) ? ` data-label="${esc(label(i))}"` : ""}${o.num && o.num(i) ? ' class="ui-table__num"' : ""}>${c && c.html != null ? c.html : inline(c || "")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  }
+
+  function doDont(b) {
+    const item = (kind, label, text) => `<figure class="ui-do-dont__item ui-do-dont__item--${kind}"><figcaption class="ui-do-dont__body"><p class="ui-do-dont__verdict"><i class="ui-icon" data-icon="${kind === "do" ? "check-circle" : "x-circle"}" data-weight="fill"></i>${esc(label)}</p><p class="ui-do-dont__text">${inline(text)}</p></figcaption></figure>`;
+    return `<div class="ui-stack ui-stack--24">${b.rows.map(r => `<div class="ui-stack ui-stack--8">${r.context ? `<p class="ui-text ui-text--sm ui-text--muted">${esc(b.context)} · ${inline(r.context)}</p>` : ""}<div class="ui-do-dont">${item("do", b.doLabel, r.do)}${item("dont", b.dontLabel, r.dont)}</div></div>`).join("")}</div>`;
+  }
+
+  function listHtml(b) {
+    const tag = b.t === "ol" ? "ol" : "ul";
+    return `<${tag}>${b.items.map(it => {
+      const v = tag === "ol" && it.num != null ? ` value="${it.num}"` : "";
+      const bl = it.blocks || [];
+      const first = bl[0] && bl[0].t === "p" ? inline(bl[0].text) : "";
+      const rest = bl[0] && bl[0].t === "p" ? bl.slice(1) : bl;
+      return `<li${v}>${first}${rest.map(x => x.t === "table" ? table(x.head, x.rows) : proseOne(x)).join("")}</li>`;
+    }).join("")}</${tag}>`;
+  }
+
+  /* 글 덩어리 안 블록 하나 */
+  function proseOne(b) {
+    switch (b.t) {
+      case "p": return `<p>${inline(b.text)}</p>`;
+      case "h": {
+        const lv = Math.min(Math.max(b.level, 3), 4);
+        return `<h${lv}${b.id ? ` id="${esc(b.id)}"` : ""}>${inline(b.text)}</h${lv}>`;
+      }
+      case "ul": case "ol": return listHtml(b);
+      case "code": return codeBlock(b.text, b.lang);
+      case "quote": return `<blockquote>${b.blocks.map(proseOne).join("")}</blockquote>`;
+      default: return "";
+    }
+  }
+
+  /* 블록 목록: 글 덩어리는 ui-prose 로 묶고, 표·짝 표는 글 폭 밖(본문 폭)으로 꺼낸다 */
+  function blocks(list, opts) {
+    const o = opts || {};
+    const out = [];
+    let buf = [];
+    const flush = () => { if (buf.length) out.push(`<div class="ui-prose${o.small ? " ui-prose--sm" : ""}">${buf.join("")}</div>`); buf = []; };
+    (list || []).forEach(b => {
+      if (b.t === "table") { flush(); out.push(table(b.head, b.rows)); }
+      else if (b.t === "dodont") { flush(); out.push(doDont(b)); }
+      else if (b.t === "h" && b.level <= 3 && o.headings) { flush(); out.push(`<h3 class="ui-heading ui-heading--3"${b.id ? ` id="${esc(b.id)}"` : ""}>${inline(b.text)}</h3>`); }
+      else buf.push(proseOne(b));
+    });
+    flush();
+    return out.join("");
+  }
+
+  function firstText(list) {
+    const p = (list || []).find(b => b.t === "p");
+    return p ? p.text : "";
+  }
+
+  function pageHead(title, desc, extra) {
+    return `<div class="ui-heading-group"><h1 class="ui-heading ui-heading--1">${esc(title)}</h1>${desc ? `<p class="ui-heading__desc">${desc}</p>` : ""}${extra || ""}</div>`;
+  }
+
+  function section(id, title, body, opts) {
+    const o = opts || {};
+    return `<section class="ui-section ui-section--divided ui-stack ui-stack--24" aria-labelledby="${esc(id)}"><div class="ui-heading-group"><div class="ui-heading-row"><h2 class="ui-heading ui-heading--2" id="${esc(id)}">${o.raw ? title : inline(title)}</h2>${o.count != null ? `<span class="ui-text ui-text--sm ui-text--subtle ui-text--tabular">${o.count}개</span>` : ""}</div>${o.desc ? `<p class="ui-heading__desc">${o.desc}</p>` : ""}</div>${body}</section>`;
+  }
+
+  /* 이름 옆 복사 단추(CopyButton). 보이는 글자와 복사되는 글자의 꼴은 쪽 안에서 하나로 맞춘다 */
+  function copyName(display, copy, opts) {
+    const o = opts || {};
+    return `<span class="ui-copy-text"${o.id ? ` id="${esc(o.id)}"` : ""}><code class="ui-code">${esc(display)}</code><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--xs ui-copy" data-ui="copy" data-copy="${esc(copy)}" aria-label="${esc(copy)} 복사"></button></span>`;
+  }
+
+  function compLinks(names) {
+    return `<span class="ui-cluster ui-cluster--4 app-comp-links">${names.map(n => `<a class="ui-link" href="${esc(A.frame.componentHref(n))}">${esc(n)}</a>`).join('<span aria-hidden="true">·</span>')}</span>`;
+  }
+
+  window.SystemDoc = { inline, blocks, table, codeBlock, doDont, pageHead, section, copyName, compLinks, firstText, DOC_PAGES };
+})();

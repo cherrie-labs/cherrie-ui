@@ -29,116 +29,13 @@
 
 <script src="assets/data.js"></script>
 <script src="assets/app.js"></script>
+<script src="assets/doc.js"></script>
+<script src="assets/foundations.js"></script>
 <script src="../../../components/bundle.js"></script>
 <script>
-SystemApp.boot((data, view) => {
-  const esc = SystemApp.esc, inline = SystemApp.inline, code = SystemApp.code;
-  const THEMES = data.themes.map(t => t.id);
-  const THEME_KO = { light: "밝음", dark: "어두움" };
-
-  function section(id, title, desc, body, count) {
-    return `<section class="ui-section ui-section--divided ui-stack ui-stack--24" aria-labelledby="${id}"><div class="ui-heading-group"><div class="ui-heading-row"><h2 class="ui-heading ui-heading--2" id="${id}">${title}</h2>${count != null ? `<span class="ui-text ui-text--sm ui-text--subtle ui-text--tabular">${count}개</span>` : ""}</div>${desc ? `<p class="ui-heading__desc">${desc}</p>` : ""}</div>${body}</section>`;
-  }
-  function sub(title, body) { return `<div class="ui-stack ui-stack--12"><h3 class="ui-heading ui-heading--3">${title}</h3>${body}</div>`; }
-  function table(caption, heads, rows, cls) {
-    return `<div class="ui-table-wrap"><table class="ui-table app-table${cls ? ` ${cls}` : ""}"><caption class="ui-sr-only">${esc(caption)}</caption><thead><tr>${heads.map(h => `<th scope="col"${h.num ? ' class="ui-table__num"' : ""}>${h.label || h}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
-  }
-  /* 행마다 id="token-<이름>" 을 단다. ⌘K 검색(build.py 의 search.tokens)이 이 자리로 온다 */
-  function name(n, id) { return `<span class="ui-table__primary" id="token-${esc(id || n)}"><code class="ui-code">${esc(n)}</code></span>`; }
-  function ratio(r) { return `${r.toFixed(2)}:1`; }
-
-  /* ── 색 ───────────────────────────── */
-  function aliasText(raw) { const m = /^\{(.+)\}$/.exec(raw); return m ? m[1] : raw; }
-  function colorCell(c, theme) {
-    const v = c.values[theme], alias = v.raw !== v.resolved;
-    return `<div class="app-color"><span class="app-swatch" data-theme="${theme}" style="--_c: var(--${c.name})" aria-hidden="true"></span><span class="app-color__val"><span class="app-mono">${esc(aliasText(v.raw))}</span>${alias ? `<span class="ui-table__sub app-mono">${esc(v.resolved)}</span>` : ""}</span></div>`;
-  }
-  const reverse = {};
-  data.colors.forEach(c => {
-    c.contrast.forEach(p => { (reverse[p.on] = reverse[p.on] || []).push(Object.assign({ fg: c.name }, p)); });
-  });
-  function contrastCell(c) {
-    const list = c.contrast.length ? c.contrast.map(p => Object.assign({ other: p.on }, p))
-      : (reverse[c.name] || []).filter(p => /^text/.test(p.fg)).map(p => Object.assign({ other: p.fg }, p));
-    if (!list.length) return '<span class="ui-text ui-text--sm ui-text--subtle">검사 안 함</span>';
-    const lines = THEMES.map(t => {
-      const min = list.reduce((a, b) => b[t] < a[t] ? b : a);
-      const fail = min[t] < min.need;
-      return `<span class="app-contrast">${THEME_KO[t]} <span class="app-mono">${ratio(min[t])}</span>${fail ? ' <span class="ui-badge ui-badge--danger"><span class="ui-badge__dot"></span>미달</span>' : ""}</span><span class="ui-table__sub">${c.contrast.length ? `${esc(min.other)} 위` : `${esc(min.other)} 글자`} · 기준 ${min.need}</span>`;
-    });
-    return `<div class="ui-stack ui-stack--4">${lines.join("")}</div>`;
-  }
-  function colorTable(group) {
-    const list = data.colors.filter(c => c.group === group.id);
-    if (!list.length) return "";
-    if (group.id.indexOf("palette") === 0) {
-      return sub(`${group.label} <span class="ui-text ui-text--sm ui-text--subtle ui-text--tabular">${list.length}</span>`,
-        `<p class="ui-text ui-text--sm ui-text--muted">화면 코드에서 직접 쓰지 않습니다. 의미 토큰이 이 값을 가리킵니다.</p><ul class="ui-grid ui-grid--auto ui-grid--gap-12 app-palette" style="--_min: 112px">${list.map(c => `<li class="ui-stack ui-stack--4" id="token-${esc(c.name)}"><span class="app-swatch app-swatch--tile" style="--_c: var(--${c.name})" aria-hidden="true"></span><code class="ui-code">${esc(c.name)}</code><span class="ui-text ui-text--caption ui-text--subtle app-mono">${esc(c.values.light.resolved)}</span></li>`).join("")}</ul>`);
-    }
-    return sub(`${group.label} <span class="ui-text ui-text--sm ui-text--subtle ui-text--tabular">${list.length}</span>`,
-      table(`${group.label} 색 토큰`, ["토큰", "밝음", "어두움", "쓰임", "대비(가장 낮은 쌍)"], list.map(c => `<tr><td>${name(c.name)}${c.themed ? "" : '<span class="ui-table__sub">두 테마 같음</span>'}</td><td>${colorCell(c, "light")}</td><td>${colorCell(c, "dark")}</td><td class="app-usage">${inline(c.usage)}</td><td>${contrastCell(c)}</td></tr>`), "app-color-table"));
-  }
-  const semanticGroups = data.colorGroups.filter(g => g.id.indexOf("palette") !== 0);
-  const paletteGroups = data.colorGroups.filter(g => g.id.indexOf("palette") === 0);
-  const colorsHtml = `<div class="ui-stack ui-stack--32">${semanticGroups.map(colorTable).join("")}${paletteGroups.map(colorTable).join("")}</div>`;
-
-  /* ── 글자 ───────────────────────────── */
-  const FAMILY_KO = { sans: "본문", display: "제목·큰 숫자", mono: "코드·숫자" };
-  const familyRows = Object.keys(data.type.families).map(k => `<tr><td>${name(`font-${k}`)}<span class="ui-table__sub">${FAMILY_KO[k]}</span></td><td class="app-usage app-mono">${esc(data.type.families[k])}</td><td><span class="ui-text ui-text--lg" style="font-family: var(--font-${k})">가나다 한글 Armatura 0123456789</span></td></tr>`);
-  const typeHtml = `<div class="ui-stack ui-stack--32">${sub("글꼴", table("글꼴", ["역할", "글꼴 묶음", "견본"], familyRows, "app-type-table"))}${data.type.groups.map(g => sub(`${esc(g.name)} <span class="ui-text ui-text--sm ui-text--subtle ui-text--tabular">${g.styles.length}</span>`,
-  (g.note ? `<p class="ui-text ui-text--sm ui-text--muted">${inline(g.note)}</p>` : "") +
-  table(`${g.name} 글자 스타일`, ["스타일", "견본", "쓰임"], g.styles.map(s => {
-    const spec = `${s.fontSize}/${s.lineHeight} · ${s.fontWeight}${s.letterSpacing ? ` · ${s.letterSpacing}` : ""}`;
-    const style = `font-family: var(--font-${g.family}); font-size: ${s.fontSize}; line-height: ${s.lineHeight}; font-weight: ${s.fontWeight}${s.letterSpacing ? `; letter-spacing: ${s.letterSpacing}` : ""}`;
-    return `<tr><td>${name(s.name, `type-${s.name}`)}<span class="ui-table__sub app-mono">${esc(spec)}</span></td><td><span class="app-specimen" style="${style}">${esc(s.sample)}</span></td><td class="app-usage">${inline(s.usage)}</td></tr>`;
-  }), "app-type-table"))).join("")}</div>`;
-
-  /* ── 간격·모서리·그림자·크기 ───────────────────────────── */
-  const spacingHtml = (data.spacing.note ? `<p class="ui-text ui-text--sm ui-text--muted">${inline(data.spacing.note)}</p>` : "") +
-    table("간격 단계", ["토큰", { label: "값", num: true }, "막대", "쓰임"], data.spacing.tokens.map(t => `<tr><td>${name(t.name)}</td><td class="ui-table__num app-mono">${esc(t.value)}</td><td><span class="app-bar" style="--_w: var(--${t.name})" aria-hidden="true"></span></td><td class="app-usage">${inline(t.usage)}</td></tr>`));
-
-  const radiusHtml = `<ul class="ui-grid ui-grid--auto ui-grid--gap-16 app-palette" style="--_min: 160px">${data.radius.tokens.map(t => `<li class="ui-stack ui-stack--8" id="token-${esc(t.name)}"><span class="app-radius" style="--_r: var(--${t.name})" aria-hidden="true"></span><span class="ui-cluster ui-cluster--8 ui-cluster--between"><code class="ui-code">${esc(t.name)}</code><span class="ui-text ui-text--sm ui-text--subtle app-mono">${esc(t.value)}</span></span><span class="ui-text ui-text--sm ui-text--muted">${inline(t.usage)}</span></li>`).join("")}</ul>`;
-
-  const shadowHtml = `<div class="ui-grid ui-grid--2 ui-grid--gap-16">${THEMES.map(th => `<div class="app-theme-panel" data-theme="${th}"><p class="ui-text ui-text--sm ui-text--muted">${THEME_KO[th]}</p><div class="ui-stack ui-stack--16">${data.shadow.tokens.map(t => `<div class="app-shadow" style="--_s: var(--${t.name})"><code class="ui-code">${esc(t.name)}</code><span class="ui-text ui-text--caption ui-text--subtle app-mono">${esc(t.value[th])}</span></div>`).join("")}</div></div>`).join("")}</div>${table("그림자 쓰임", ["토큰", "쓰임"], data.shadow.tokens.map(t => `<tr><td>${name(t.name)}</td><td class="app-usage">${inline(t.usage)}</td></tr>`))}`;
-
-  const SIZE_DEMO = {
-    "control-sm": '<button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">단추</button><input class="ui-input ui-input--sm" aria-label="작은 입력 칸 견본" placeholder="입력 칸">',
-    "control-md": '<button type="button" class="ui-btn ui-btn--secondary">단추</button><input class="ui-input" aria-label="기본 입력 칸 견본" placeholder="입력 칸">',
-    "control-lg": '<button type="button" class="ui-btn ui-btn--primary ui-btn--lg">단추</button><input class="ui-input ui-input--lg" aria-label="큰 입력 칸 견본" placeholder="입력 칸">',
-    "icon-sm": '<i class="ui-icon ui-icon--sm" data-icon="gear"></i>',
-    "icon-md": '<i class="ui-icon" data-icon="gear"></i>',
-    "icon-lg": '<i class="ui-icon ui-icon--lg" data-icon="gear"></i>'
-  };
-  const sizeHtml = table("크기", ["토큰", { label: "값", num: true }, "견본", "쓰임"], data.size.tokens.map(t => {
-    let demo = SIZE_DEMO[t.name] || "";
-    const ruler = /^control|^bar$/.test(t.name) ? `<span class="app-height" style="--_h: var(--${t.name})" aria-hidden="true"></span>` : "";
-    if (t.name === "bar") demo = '<span class="app-bar-demo" aria-hidden="true">머리 막대</span>';
-    if (/max$/.test(t.name)) demo = '<span class="ui-text ui-text--sm ui-text--subtle">폭 제한</span>';
-    return `<tr><td>${name(t.name)}</td><td class="ui-table__num app-mono">${esc(t.value)}</td><td><div class="ui-cluster ui-cluster--8 ui-cluster--nowrap">${ruler}${demo}</div></td><td class="app-usage">${inline(t.usage)}</td></tr>`;
-  }));
-
-  /* ── 움직임 ───────────────────────────── */
-  function track(style, label) {
-    return `<div class="ui-cluster ui-cluster--12 ui-cluster--nowrap"><button type="button" class="ui-btn ui-btn--secondary ui-btn--sm ui-btn--icon" data-play aria-label="${esc(label)} 재생"><i class="ui-icon ui-icon--sm" data-icon="play"></i></button><span class="app-track" style="${style}"><span class="app-track__dot"></span></span></div>`;
-  }
-  const motionHtml = `<div class="ui-stack ui-stack--32">${sub("길이", (data.duration.note ? `<p class="ui-text ui-text--sm ui-text--muted">${inline(data.duration.note)}</p>` : "") +
-  table("움직임 길이", ["토큰", { label: "값", num: true }, "재생", "쓰임"], data.duration.tokens.map(t => `<tr><td>${name(t.name)}</td><td class="ui-table__num app-mono">${esc(t.value)}</td><td>${track(`--_d: var(--${t.name}); --_e: var(--ease-smooth-out)`, t.name)}</td><td class="app-usage">${inline(t.usage)}</td></tr>`)))}${sub("곡선", `<p class="ui-text ui-text--sm ui-text--muted">재생은 모두 ${code("duration-very-slow")}로 움직입니다.</p>${table("움직임 곡선", ["토큰", "값", "재생", "쓰임"], data.easing.tokens.map(t => `<tr><td>${name(t.name)}</td><td class="app-mono app-usage">${esc(t.value)}</td><td>${track(`--_d: var(--duration-very-slow); --_e: var(--${t.name})`, t.name)}</td><td class="app-usage">${inline(t.usage)}</td></tr>`))}`)}<div class="ui-grid ui-grid--3 ui-grid--gap-24 ui-grid--top">${["distance", "scale", "blur"].map(k => {
-    const label = { distance: "거리", scale: "크기 비율", blur: "흐림" }[k];
-    return sub(label, table(label, ["토큰", { label: "값", num: true }], data[k].tokens.map(t => `<tr title="${esc(t.usage)}"><td>${name(t.name)}<span class="ui-table__sub">${inline(t.usage)}</span></td><td class="ui-table__num app-mono">${esc(t.value)}</td></tr>`), "app-small"));
-  }).join("")}</div></div>`;
-
-  const layerHtml = `<div class="ui-grid ui-grid--2 ui-grid--gap-24 ui-grid--top">${sub("겹침 순서", table("겹침 순서", ["토큰", { label: "값", num: true }, "쓰임"], data.zIndex.tokens.map(t => `<tr><td>${name(t.name)}</td><td class="ui-table__num app-mono">${esc(t.value)}</td><td class="app-usage">${inline(t.usage)}</td></tr>`), "app-small"))}${sub("폭 기준", table("폭 기준", ["토큰", { label: "값", num: true }, "쓰임"], data.breakpoint.tokens.map(t => `<tr><td>${name(t.name)}</td><td class="ui-table__num app-mono">${esc(t.value)}</td><td class="app-usage">${inline(t.usage)}</td></tr>`), "app-small"))}</div>`;
-
-  view.innerHTML =
-    `<div class="ui-stack ui-stack--32"><div class="ui-heading-group"><h1 class="ui-heading ui-heading--1">토큰</h1><p class="ui-heading__desc">${code("tokens.json")}의 값 전부입니다. 색은 밝음과 어두움을 나란히 놓았고, 견본은 ${code("tokens.css")}의 CSS 변수로 칠했습니다. 대비는 ${code("scripts/check_contrast.py")}가 재는 쌍 가운데 가장 낮은 값입니다.</p></div>${section("s-color", "색", "의미 토큰은 쓰임별로, 원시 팔레트는 맨 아래에 둡니다. 「두 테마 같음」 표시가 붙은 토큰은 두 열의 값이 같습니다.", colorsHtml, data.colors.filter(c => data.colorGroups.some(g => g.id === c.group)).length)}${section("s-type", "글자", "견본은 실제 글꼴로 그립니다. 글꼴을 불러오지 못하면 묶음의 다음 글꼴로 보입니다.", typeHtml)}${section("s-space", "간격", "", spacingHtml, data.spacing.tokens.length)}${section("s-radius", "모서리", "모서리는 요소 크기를 따라 커집니다.", radiusHtml, data.radius.tokens.length)}${section("s-shadow", "그림자", "그림자는 떠 있는 것에만 한 겹입니다. 어두운 테마는 그림자 대신 한 단계 밝은 면으로 띄웁니다.", shadowHtml, data.shadow.tokens.length)}${section("s-size", "크기", "조작 요소·머리 막대·아이콘·본문 폭입니다. 막대 옆 견본은 실제 컴포넌트라, 높이가 막대와 같아야 합니다.", sizeHtml, data.size.tokens.length)}${section("s-motion", "움직임", "재생 단추를 누르면 점이 그 길이와 곡선으로 움직입니다. 움직임 줄이기 설정에서는 움직이지 않습니다.", motionHtml)}${section("s-layer", "겹침 순서와 폭 기준", "", layerHtml)}</div>`;
-
-  view.addEventListener("click", e => {
-    const b = e.target.closest("[data-play]");
-    if (!b) return;
-    const t = b.parentNode.querySelector(".app-track");
-    if (t.hasAttribute("data-on")) t.removeAttribute("data-on"); else t.setAttribute("data-on", "");
-  });
-});
+/* 토큰이 한 쪽이던 때의 주소(tokens.html#s-color, #token-border-subtle …)는 그 값이 옮겨 간 기초 쪽으로 보낸다 */
+{ const to = SystemFoundations.legacyTarget(location.hash, window.SystemData); if (to) location.replace(SystemApp.frame.href(to)); }
+SystemApp.boot((data, view) => SystemFoundations.overview(data, view));
 </script>
 </body>
 </html>
