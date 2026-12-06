@@ -6,7 +6,24 @@ git tag는 아직 달지 않는다. 새 변경은 맨 위 「다음 판(미출�
 
 ## 다음 판(미출시)
 
-판 2 뒤에 들어온 변경을 여기에 적는다. 아직 없다.
+판 3으로 낼 밀도 체계를 여기에 모은다. 2026-12-07에 사용자 요구 「사이트의 특성에 맞춰서 일관된 간격과 구성으로 보여야해. 예를들어 주문목록같은경우는 밀도있는 구성으로 한다면, api문서같은건 평범한 밀도, 블로그같은건 좀더 여유있는 밀도, 랜딩페이지도 여유있는 밀도 구성으로 해야지.」에 따라 「밀도 토큰은 만들지 않는다(2026-12-06 확인)」를 뒤집었다(`ROADMAP.md`의 「밀도 체계」). 사이트 최상위 요소에 `data-density`(`compact` 촘촘·`regular` 보통·`spacious` 여유)를 달면 간격·쪽 여백·행 높이·조작 높이·글자 역할이 함께 바뀐다. 지금까지 들어온 것은 역할 토큰과 빌드 검사다. 부품은 아직 역할 토큰을 읽지 않으므로 `data-density`를 달아도 화면은 그대로다.
+
+### 복사해 간 제품이 고칠 것
+
+| 무엇이 바뀌었나 | 제품이 할 일 |
+| --- | --- |
+| `--page-gutter`가 원시 간격(`spacing`)에서 밀도 역할(`density.roles`)로 옮겼다. `:root`의 값이 768px 이상에서 16에서 32가 된다(`regular`. `compact`는 24). 768px 미만은 세 밀도 모두 16 그대로다. `Container`·`TopNav`·`AppShell` 본문은 자기 안에서 `--page-gutter`를 다시 선언하므로 그 안은 바뀌지 않는다 | 제품 CSS가 이 세 부품 밖에서 넓은 화면의 `var(--page-gutter)`를 읽어 16을 기대했다면 그 자리를 `var(--space-16)`으로 바꾼다 |
+| `DataTable` 행 높이 탭의 속성이 `data-density`에서 `data-rows`로, 값 `compact`가 `single`로 바뀌었다. 라벨은 아직 「촘촘 · 기본 · 넉넉」이다. `single`이 보조 줄까지 숨기게 되면 라벨을 「한 줄」로 바꾼다. 판 3 동안은 옛 속성(`data-density`)과 옛 값(`compact`)도 읽는다. 스크립트가 시작할 때 옛 속성을 `data-rows`로 바꿔 쓰고 지운다 | 탭 단추의 `data-density="compact"`·`"default"`·`"comfortable"`을 `data-rows="single"`·`"default"`·`"comfortable"`로 바꾼다. 스크립트가 돌기 전(또는 스크립트 없이)에는 옛 속성에 밀도 선택자(`[data-density]`)가 걸려, 그 탭 단추 하나에 밀도 역할 토큰이 다시 선언된다 |
+| 제목 스타일 넷의 좁은 폭 값이 `heading.css`의 클래스 규칙에서 글자 토큰(`tokens.json`의 `narrow`)으로 올라갔다. 경계도 500px에서 599.98px 하나로 합쳤다. 600px 미만에서 `display` 31/38, `heading-1` 24/32, `heading-2` 18/26 600(자간 -0.01em), `heading-3` 17/24다. 그래서 `ui-heading--*`뿐 아니라 `--type-display*`·`--type-heading-1~3*`을 읽는 모든 자리가 함께 바뀐다. 카드·빈 상태·폼 묶음 제목, 대화상자·서랍·시트 제목, 읽는 글 h1~h3, 클래스 없는 `ui-heading`, 상단 막대 상표, 요약 숫자(`ui-section-summary__count`), 타이머 숫자, OTP 칸이 그렇다. 500~599px에서는 `ui-heading--1`·`--display`도 이제 작은 값이다. 600px 미만의 `ui-heading--display-lg`는 36/44가 아니라 `display`의 좁은 폭 값(31/38)으로 내려간다. 읽는 글(`ui-prose`)의 h2와 h3은 600px 미만에서 18/26 600과 17/24 600이 된다(전에는 20/28 700과 16/24 600). 둘의 크기 차는 1px이고 굵기가 같다. 같은 쪽 절 제목(`ui-section__title`, 17/24 600)과 h3도 같다 | 제품 CSS가 600px 미만에서 이 변수를 읽어 넓은 폭 크기를 기대했다면 그 자리를 다시 본다. 500px 경계에 맞춰 제목 크기를 따로 적은 규칙은 지운다. 읽는 글 h2와 h3을 600px 미만에서도 갈라 보여야 하면 제품 층에서 `.ui-prose h2`의 굵기를 700으로 둔다 |
+
+### 새로 생긴 것
+
+- **밀도 역할(`tokens.json`의 `density`):** 단계 셋(`compact`·`regular`·`spacious`, 속성이 없으면 `regular`)과 역할 토큰. 간격 `gap-tight`·`gap-item`·`gap-group`·`gap-block`·`gap-section`·`gap-aside`, 쪽 여백 `page-pad-top`·`page-pad-bottom`·`page-gutter`(좁은 값 `-narrow`), 띠 `band-pad`, 안쪽 여백 `pad-box-block`·`pad-box-inline`·`pad-row-block`, 조작 높이 `control-h`·`control-icon`·`control-h-row`, 행 높이 `row-h`(33·45·55, 손가락 화면과 600px 미만 45·45·55), 글자 `copy-body`·`copy-prose`·`copy-lead`·`copy-cell`·`copy-card`·`heading-page`·`heading-section`·`heading-card`·`heading-prose-2`·`heading-prose-3`, 폭 `read-max`. 글자 역할은 축약값과 `-size`·`-line`·`-tracking`을 낸다. 안쪽 상자에 `data-density`를 달면 그 상자만 바뀐다(섬). 섬은 쪽 여백 역할(`page-gutter`·`page-pad-*`)을 다시 선언하지 않고 바깥 값을 물려받는다. 그 역할은 `<html>`과 `.ui-page`의 `data-density`만 따른다. 뜨는 면(대화상자·서랍·팝오버·메뉴 등)은 가장 가까운 `data-density` 조상이 `spacious`이면 `regular` 값이고, 자기 `data-density`를 달면 그 값이다.
+- **읽는 쪽 틀 블록:** `.ui-page[data-frame="read"]` 안에서 쪽 머리 설명(`copy-lead`)은 본문(`copy-prose`) 크기, `regular`의 표 칸(`copy-cell`)은 `body`(14/22), 절 제목(`heading-section`)은 읽는 글 h2(`heading-prose-2`)가 된다. `compact`의 절 제목은 쪽 제목(`heading-2`)과 같아지지 않게 그대로 둔다. `ui-page`를 쓰는 부품이 생기기 전이라 지금은 이 블록에 맞는 요소가 없다.
+- **폭 속성:** `<html data-width="read">`는 `content-max`를 `read-max`로 줄이고, `.ui-page[data-width="full"]`은 그 쪽의 `content-max`를 없앤다.
+- **토큰:** `space-96`(`spacious` 띠 여백), `measure`(읽는 글 폭, 이 판에서는 640), `side-width`(240), `field-short`(120), `field-medium`(240). 글자 스타일 `title-lg`(17/24 600)와 `body-xl`(17/28 400).
+- **옛 이름:** 읽는 글 폭 토큰 `prose-max`는 이제 `var(--measure)`를 가리킨다. 값은 640 그대로이고, 새 CSS는 `--measure`를 읽는다.
+- **빌드 검사:** `build_tokens.py`가 밀도 역할을 `tokens.css`에 낼 때 일곱 가지를 본다. 세 밀도의 변수 집합이 같은지, 블록 순서, 참조하는 토큰과 간격 눈금, 모든 밀도·폭에서 `gap-section` = 2 × `gap-block`, 제목 순서, 뜨는 면 목록과 `00-base.css`(목록 밖 뜨는 면은 `floating.outsideBase`에 따로 적는다), 읽는 쪽 틀 안의 `copy-lead` ≥ `copy-prose`다. 제목 순서와 읽는 쪽 검사는 `tokens.css`에 낸 블록의 선언을 따라가 크기를 구하고, 읽는 쪽 틀에서도 제목 순서를 본다. 어기면 `tokens.css`를 쓰지 않고 종료 코드 1로 끝난다. `scripts/test_density.py`가 일곱 검사를 하나씩 어겨 본다. `tools/capture/test-datatable-rows.mjs`가 `DataTable` 행 높이 탭의 새·옛 속성을 시험하고, `tools/capture/test-density-css.mjs`가 뜨는 면·섬·읽는 쪽 틀의 계산값을 잰다.
 
 ## 2 — 2026-12-07
 

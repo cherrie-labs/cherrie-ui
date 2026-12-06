@@ -2774,7 +2774,11 @@ window.SystemData = {
       "fontWeight": 700,
       "letterSpacing": "-0.03em",
       "sample": "1,284건 · 98.2%",
-      "usage": "답 숫자를 담은 화면 제목(「오늘 출고할 주문 9건」)·첫 화면의 큰 숫자. 숫자에는 tabular-nums 를 켠다."
+      "usage": "답 숫자를 담은 화면 제목(「오늘 출고할 주문 9건」)·첫 화면의 큰 숫자. 숫자에는 tabular-nums 를 켠다. 599px 이하 화면에서는 31px / 38px.",
+      "narrow": {
+       "fontSize": "31px",
+       "lineHeight": "38px"
+      }
      },
      {
       "name": "heading-1",
@@ -2783,7 +2787,11 @@ window.SystemData = {
       "fontWeight": 700,
       "letterSpacing": "-0.02em",
       "sample": "결제 수단 관리",
-      "usage": "화면 제목 h1. 500px 이하 화면의 `ui-heading--1`은 24px / 32px."
+      "usage": "화면 제목 h1. 599px 이하 화면에서는 24px / 32px.",
+      "narrow": {
+       "fontSize": "24px",
+       "lineHeight": "32px"
+      }
      },
      {
       "name": "heading-2",
@@ -2792,7 +2800,13 @@ window.SystemData = {
       "fontWeight": 700,
       "letterSpacing": "-0.02em",
       "sample": "최근 주문 12건",
-      "usage": "대화상자·서랍 제목, 큰 절 제목."
+      "usage": "대화상자·서랍 제목, 큰 절 제목. 599px 이하 화면에서는 18px / 26px, 굵기 600, 자간 -0.01em.",
+      "narrow": {
+       "fontSize": "18px",
+       "lineHeight": "26px",
+       "fontWeight": 600,
+       "letterSpacing": "-0.01em"
+      }
      },
      {
       "name": "heading-3",
@@ -2801,7 +2815,11 @@ window.SystemData = {
       "fontWeight": 600,
       "letterSpacing": "-0.01em",
       "sample": "배송지 · Seoul",
-      "usage": "카드 제목·상단 바 제목."
+      "usage": "카드 제목·상단 바 제목. 599px 이하 화면에서는 17px / 24px(좁은 폭 본문 16px보다 크다).",
+      "narrow": {
+       "fontSize": "17px",
+       "lineHeight": "24px"
+      }
      },
      {
       "name": "stat",
@@ -2839,6 +2857,22 @@ window.SystemData = {
        "fontSize": "17px",
        "lineHeight": "24px"
       }
+     },
+     {
+      "name": "title-lg",
+      "fontSize": "17px",
+      "lineHeight": "24px",
+      "fontWeight": 600,
+      "sample": "최근 주문 12건",
+      "usage": "`regular` 밀도의 절 제목·읽는 글 h3, `spacious` 밀도의 카드 제목(밀도 역할 `heading-section`·`heading-prose-3`·`heading-card`)."
+     },
+     {
+      "name": "body-xl",
+      "fontSize": "17px",
+      "lineHeight": "28px",
+      "fontWeight": 400,
+      "sample": "주문하신 상품이 오늘 출발합니다. 도착 예정은 10월 19일입니다.",
+      "usage": "`spacious` 밀도의 읽는 글과 쪽 머리 설명(밀도 역할 `copy-prose`·`copy-lead`)."
      },
      {
       "name": "body-lg",
@@ -3007,9 +3041,9 @@ window.SystemData = {
     "usage": "랜딩·첫 화면의 큰 띠 사이."
    },
    {
-    "name": "page-gutter",
-    "value": "var(--space-16)",
-    "usage": "화면 가장자리와 본문 사이 여백. 600px 미만에서 표·목록·통계 묶음이 화면 끝까지 붙을 때 행 안쪽 여백을 이 값으로 맞춰 행 글자가 쪽 제목과 같은 선에 선다. 기본값은 `space-16`이고 `:root`에서 내려 준다."
+    "name": "space-96",
+    "value": "96px",
+    "usage": "`spacious` 밀도의 띠 안쪽 위아래 여백(`band-pad`)."
    }
   ]
  },
@@ -3146,9 +3180,29 @@ window.SystemData = {
     "usage": "본문 영역 최대 폭."
    },
    {
-    "name": "prose-max",
+    "name": "measure",
     "value": "640px",
-    "usage": "읽는 글의 최대 폭."
+    "usage": "읽는 글 한 줄의 최대 폭. 읽는 글·한 열 폼·쪽 머리 설명이 이 폭에서 멈춘다. 밀도와 무관하다."
+   },
+   {
+    "name": "prose-max",
+    "value": "var(--measure)",
+    "usage": "`measure`의 옛 이름. 새 CSS는 `measure`를 읽는다."
+   },
+   {
+    "name": "side-width",
+    "value": "240px",
+    "usage": "왼쪽 탐색, 오른쪽 목차·옆 칸의 폭."
+   },
+   {
+    "name": "field-short",
+    "value": "120px",
+    "usage": "내용이 짧은 입력 칸의 폭. 우편번호·수량·연도."
+   },
+   {
+    "name": "field-medium",
+    "value": "240px",
+    "usage": "중간 길이 입력 칸의 폭. 전화번호·날짜·금액."
    }
   ]
  },
@@ -3352,6 +3406,459 @@ window.SystemData = {
     "name": "bp-xl",
     "value": "1440px",
     "usage": "넓은 화면. 본문은 `content-max`에서 멈춘다."
+   }
+  ]
+ },
+ "density": {
+  "note": "사이트 최상위 요소(`<html>`)에 `data-density=\"<id>\"`를 단다. 속성이 없으면 `default` 단계다. 안쪽 상자에 다시 달면 그 상자 안만 바뀐다(섬). 섬은 쪽 여백 역할(`scope: page`인 `page-gutter`·`page-pad-*`)을 다시 선언하지 않고 바깥 값을 물려받는다. 그 역할은 `<html>`과 `.ui-page`에 단 `data-density`만 따른다. 역할 토큰은 원시 토큰을 가리키고, 부품과 제품 CSS는 역할 토큰을 읽는다. 제품 CSS는 역할 토큰 값을 다시 선언하지 않는다.",
+  "attribute": "data-density",
+  "default": "regular",
+  "levels": [
+   {
+    "id": "compact",
+    "name": "촘촘",
+    "usage": "행 수십~수백 개를 훑고 견주고 고치는 업무 화면. 주문·재고 관리, 이슈 목록, 관리 콘솔."
+   },
+   {
+    "id": "regular",
+    "name": "보통",
+    "usage": "찾아 읽고 조금 조작하는 화면. 문서, 소비자 앱, 설정. 기본값."
+   },
+   {
+    "id": "spacious",
+    "name": "여유",
+    "usage": "처음부터 끝까지 읽거나 한 가지를 결정하는 화면. 읽는 글, 랜딩."
+   }
+  ],
+  "media": {
+   "narrow": {
+    "query": "(max-width: 767.98px)",
+    "usage": "쪽과 상자의 여백이 모이는 폭(`bp-md` 미만). 역할의 `narrow` 값을 쓴다."
+   },
+   "touch": {
+    "query": "(pointer: coarse), (max-width: 599.98px)",
+    "usage": "손가락 화면과 600px 미만. 역할의 `touch` 값을 쓴다."
+   },
+   "typeNarrow": {
+    "query": "(max-width: 599.98px)",
+    "usage": "글자 토큰의 좁은 폭. 글자 역할의 `narrow` 스타일로 바꿔 낀다."
+   }
+  },
+  "floating": {
+   "level": "regular",
+   "inside": [
+    "spacious"
+   ],
+   "usage": "뜨는 면은 `spacious` 안에서도 `regular` 값으로 그린다. 가장 가까운 `data-density` 조상이 `spacious`일 때만 그렇고, `compact` 사이트·`compact` 섬 안에서는 `compact`, `compact` 사이트 안 `spacious` 섬에서는 `regular`다. 뜨는 면 자신에 `data-density`를 달면 그 값을 따른다. `selectors`는 `src/css/00-base.css`의 모달 층·떠 있는 층 목록 전부에 `outsideBase`를 더한 것이다. 빌드가 두 집합이 같은지 검사한다.",
+   "selectors": [
+    ".ui-dialog",
+    ".ui-drawer",
+    ".ui-overlay",
+    ".ui-bottom-sheet",
+    ".ui-popover",
+    ".ui-menu",
+    ".ui-listbox",
+    ".ui-command-palette",
+    ".ui-toast",
+    ".ui-hover-card",
+    ".ui-tooltip",
+    ".ui-context-menu",
+    ".ui-mobile-menu",
+    ".ui-overflow__panel"
+   ],
+   "outsideBase": [
+    ".ui-dialog",
+    ".ui-drawer",
+    ".ui-toast",
+    ".ui-tooltip",
+    ".ui-context-menu"
+   ],
+   "outsideBaseUsage": "00-base.css 목록 밖에서 뜨는 면. `ui-dialog`·`ui-drawer`는 `dialog.ui-overlay` 안의 상자이고, 토스트·툴팁·컨텍스트 메뉴는 자기 CSS로 띄운다."
+  },
+  "frames": {
+   "read": {
+    "usage": "읽는 쪽 틀(`.ui-page[data-frame=\"read\"]`) 안에서 다시 선언하는 글자 역할. 값이 역할 이름이면 그 역할을 가리키고, 글자 스타일 이름이면 그 스타일이다. 쪽 머리 설명은 본문(`copy-prose`)과 같은 크기로 둔다. `regular`의 표 칸은 `body`로 올려 본문 아래 두 단계로 내려가지 않게 한다. 절 제목은 읽는 글 h2(`heading-prose-2`)와 같게 두어, `Section`으로 짠 절과 마크다운 절의 제목이 같은 크기가 된다. `compact`는 쪽 제목(`heading-2`)과 같아지므로 자기 절 제목을 그대로 쓴다. `build_tokens.py`가 이 값으로 `.ui-page[data-frame=\"read\"]` 블록과 도움 변수 `--read-<역할>`을 내고, 검사 5·7이 그 블록을 따라가 본다.",
+    "roles": {
+     "copy-lead": "copy-prose",
+     "copy-cell": {
+      "compact": "body-sm",
+      "regular": "body",
+      "spacious": "body"
+     },
+     "heading-section": {
+      "compact": "heading-section",
+      "regular": "heading-prose-2",
+      "spacious": "heading-prose-2"
+     }
+    }
+   }
+  },
+  "width": {
+   "attribute": "data-width",
+   "usage": "폭을 바꾸는 속성. `<html data-width=\"read\">`는 사이트 전체를 읽는 사이트로 만들어 `content-max`를 `read-max`로 줄인다. `ui-page`에 단 `data-width=\"full\"`은 그 쪽만 `content-max`를 없앤다.",
+   "rules": [
+    {
+     "selector": ":root[data-width=\"read\"]",
+     "values": {
+      "content-max": "var(--read-max)"
+     }
+    },
+    {
+     "selector": ".ui-page[data-width=\"full\"]",
+     "values": {
+      "content-max": "100%"
+     }
+    }
+   ]
+  },
+  "roles": [
+   {
+    "name": "gap-tight",
+    "kind": "space",
+    "usage": "한 항목을 이루는 두 줄 사이. 제목과 설명, 이름표와 입력 칸, 목록 행의 제목과 메타.",
+    "values": {
+     "compact": "{space-4}",
+     "regular": "{space-4}",
+     "spacious": "{space-8}"
+    }
+   },
+   {
+    "name": "gap-item",
+    "kind": "space",
+    "usage": "한 줄에 나란한 요소 사이. 단추와 단추, 칩과 칩.",
+    "values": {
+     "compact": "{space-8}",
+     "regular": "{space-8}",
+     "spacious": "{space-12}"
+    }
+   },
+   {
+    "name": "gap-group",
+    "kind": "space",
+    "usage": "테두리나 면으로 묶인 상자 안의 세로 줄 사이. 카드 안 머리·본문·발, 글 제목과 그 아래 첫 문단.",
+    "values": {
+     "compact": "{space-8}",
+     "regular": "{space-12}",
+     "spacious": "{space-16}"
+    }
+   },
+   {
+    "name": "gap-block",
+    "kind": "space",
+    "usage": "절 안의 덩어리 사이. 절 머리와 본문, 도구 줄과 표, 카드와 카드, 폼 칸과 칸, 문단과 문단.",
+    "values": {
+     "compact": "{space-12}",
+     "regular": "{space-16}",
+     "spacious": "{space-24}"
+    }
+   },
+   {
+    "name": "gap-section",
+    "kind": "space",
+    "usage": "쪽 안의 큰 덩어리 사이. 쪽 머리와 첫 덩어리, 절과 절, 폼 묶음과 묶음, 큰 열과 큰 열. 모든 밀도와 폭에서 `gap-block`의 2배다.",
+    "values": {
+     "compact": "{space-24}",
+     "regular": "{space-32}",
+     "spacious": "{space-48}"
+    }
+   },
+   {
+    "name": "gap-aside",
+    "kind": "space",
+    "usage": "읽는 본문과 옆 칸(목차·요약 칸) 사이.",
+    "values": {
+     "compact": "{space-32}",
+     "regular": "{space-48}",
+     "spacious": "{space-64}"
+    }
+   },
+   {
+    "name": "page-pad-top",
+    "kind": "space",
+    "exposeNarrow": true,
+    "usage": "쪽 위 여백. 상단 막대 아래에서 쪽 머리까지.",
+    "values": {
+     "compact": "{space-24}",
+     "regular": "{space-32}",
+     "spacious": "{space-48}"
+    },
+    "narrow": {
+     "compact": "{space-24}",
+     "regular": "{space-24}",
+     "spacious": "{space-32}"
+    },
+    "scope": "page"
+   },
+   {
+    "name": "page-pad-bottom",
+    "kind": "space",
+    "exposeNarrow": true,
+    "usage": "쪽 아래 여백. 마지막 덩어리 아래에서 쪽 끝까지.",
+    "values": {
+     "compact": "{space-32}",
+     "regular": "{space-48}",
+     "spacious": "{space-64}"
+    },
+    "narrow": {
+     "compact": "{space-32}",
+     "regular": "{space-32}",
+     "spacious": "{space-48}"
+    },
+    "scope": "page"
+   },
+   {
+    "name": "page-gutter",
+    "kind": "space",
+    "exposeNarrow": true,
+    "usage": "쪽 좌우 여백. 시작선과 쪽 끝선을 정한다. 600px 미만에서 표·목록·요약 묶음이 화면 끝까지 붙을 때 이 값만큼 음수 여백을 쓰고, 행 글자가 쪽 제목과 같은 선에 선다.",
+    "values": {
+     "compact": "{space-24}",
+     "regular": "{space-32}",
+     "spacious": "{space-32}"
+    },
+    "narrow": {
+     "compact": "{space-16}",
+     "regular": "{space-16}",
+     "spacious": "{space-16}"
+    },
+    "scope": "page"
+   },
+   {
+    "name": "band-pad",
+    "kind": "space",
+    "usage": "화면 폭 띠(랜딩의 구역)의 안쪽 위아래 여백.",
+    "values": {
+     "compact": "{space-48}",
+     "regular": "{space-64}",
+     "spacious": "{space-96}"
+    },
+    "narrow": {
+     "compact": "{space-32}",
+     "regular": "{space-48}",
+     "spacious": "{space-64}"
+    }
+   },
+   {
+    "name": "pad-box-block",
+    "kind": "space",
+    "usage": "카드·요약 타일·판·알림 상자의 안쪽 위아래 여백.",
+    "values": {
+     "compact": "{space-16}",
+     "regular": "{space-20}",
+     "spacious": "{space-24}"
+    },
+    "narrow": {
+     "compact": "{space-16}",
+     "regular": "{space-16}",
+     "spacious": "{space-16}"
+    }
+   },
+   {
+    "name": "pad-box-inline",
+    "kind": "space",
+    "usage": "카드·요약 타일·판·알림 상자의 안쪽 좌우 여백. 표 첫 칸 왼쪽·끝 칸 오른쪽과 목록 행 좌우도 이 값이라 카드 안 글자와 표 안 글자가 같은 선에서 시작한다.",
+    "values": {
+     "compact": "{space-20}",
+     "regular": "{space-20}",
+     "spacious": "{space-24}"
+    },
+    "narrow": {
+     "compact": "{space-16}",
+     "regular": "{space-16}",
+     "spacious": "{space-16}"
+    }
+   },
+   {
+    "name": "pad-row-block",
+    "kind": "space",
+    "usage": "표·목록 행의 위아래 여백. 보조 줄이 있는 두 줄 행이 이 값을 쓴다.",
+    "values": {
+     "compact": "{space-6}",
+     "regular": "{space-12}",
+     "spacious": "{space-16}"
+    },
+    "touch": {
+     "compact": "{space-12}",
+     "regular": "{space-12}",
+     "spacious": "{space-16}"
+    }
+   },
+   {
+    "name": "control-h",
+    "kind": "size",
+    "usage": "크기 변형을 적지 않은 글자 단추·입력 칸·선택 상자·분할 선택·토글 단추의 높이.",
+    "values": {
+     "compact": "{control-sm}",
+     "regular": "{control-md}",
+     "spacious": "{control-md}"
+    },
+    "touch": {
+     "compact": "44px",
+     "regular": "44px",
+     "spacious": "44px"
+    }
+   },
+   {
+    "name": "control-icon",
+    "kind": "size",
+    "usage": "크기 변형을 적지 않은 아이콘 단추의 보이는 크기. 누를 영역은 `::after`로 44px까지 넓힌다.",
+    "values": {
+     "compact": "{control-sm}",
+     "regular": "{control-md}",
+     "spacious": "{control-md}"
+    }
+   },
+   {
+    "name": "control-h-row",
+    "kind": "size",
+    "usage": "표·목록 행 안에 놓인 조작 요소의 높이. 행 높이(`row-h`)를 넘지 않는다.",
+    "values": {
+     "compact": "{control-xs}",
+     "regular": "{control-sm}",
+     "spacious": "{control-sm}"
+    },
+    "touch": {
+     "compact": "44px",
+     "regular": "44px",
+     "spacious": "44px"
+    }
+   },
+   {
+    "name": "row-h",
+    "kind": "size",
+    "usage": "한 줄 표·목록 행의 높이(아래 선 1px 포함). 글자만 있는 행과 행 안에 조작 요소가 있는 행이 같은 높이다.",
+    "values": {
+     "compact": "33px",
+     "regular": "45px",
+     "spacious": "55px"
+    },
+    "touch": {
+     "compact": "45px",
+     "regular": "45px",
+     "spacious": "55px"
+    }
+   },
+   {
+    "name": "copy-body",
+    "kind": "type",
+    "usage": "화면 기본 본문(`ui-text`, 폼 설명).",
+    "values": {
+     "compact": "body",
+     "regular": "body",
+     "spacious": "body-lg"
+    }
+   },
+   {
+    "name": "copy-prose",
+    "kind": "type",
+    "usage": "읽는 글(`ui-prose`).",
+    "values": {
+     "compact": "body",
+     "regular": "body-lg",
+     "spacious": "body-xl"
+    }
+   },
+   {
+    "name": "copy-lead",
+    "kind": "type",
+    "usage": "쪽 머리 설명(`ui-heading__desc`), 띠 소개 문단.",
+    "values": {
+     "compact": "body",
+     "regular": "body",
+     "spacious": "body-xl"
+    }
+   },
+   {
+    "name": "copy-cell",
+    "kind": "type",
+    "usage": "표 칸, 목록 메타.",
+    "values": {
+     "compact": "body-sm",
+     "regular": "body-sm",
+     "spacious": "body"
+    }
+   },
+   {
+    "name": "copy-card",
+    "kind": "type",
+    "usage": "카드 본문(`ui-card__body`).",
+    "values": {
+     "compact": "body-sm",
+     "regular": {
+      "style": "title",
+      "weight": 400
+     },
+     "spacious": "body-lg"
+    }
+   },
+   {
+    "name": "heading-page",
+    "kind": "type",
+    "usage": "쪽 제목 h1, 띠 제목.",
+    "values": {
+     "compact": "heading-2",
+     "regular": "heading-1",
+     "spacious": "display"
+    },
+    "narrow": {
+     "compact": "heading-1"
+    }
+   },
+   {
+    "name": "heading-section",
+    "kind": "type",
+    "usage": "절 제목(`ui-section__title`).",
+    "values": {
+     "compact": "section-title",
+     "regular": "title-lg",
+     "spacious": "heading-2"
+    }
+   },
+   {
+    "name": "heading-card",
+    "kind": "type",
+    "usage": "카드 제목(`ui-card__title`).",
+    "values": {
+     "compact": {
+      "style": "label",
+      "weight": 600
+     },
+     "regular": "title",
+     "spacious": "title-lg"
+    },
+    "narrow": {
+     "compact": "title"
+    }
+   },
+   {
+    "name": "heading-prose-2",
+    "kind": "type",
+    "usage": "읽는 글 h2.",
+    "values": {
+     "compact": "heading-2",
+     "regular": "heading-2",
+     "spacious": "heading-1"
+    }
+   },
+   {
+    "name": "heading-prose-3",
+    "kind": "type",
+    "usage": "읽는 글 h3.",
+    "values": {
+     "compact": "heading-3",
+     "regular": "title-lg",
+     "spacious": "heading-2"
+    }
+   },
+   {
+    "name": "read-max",
+    "kind": "sum",
+    "usage": "읽는 사이트의 본문 폭. `<html data-width=\"read\">`가 `content-max`로 쓴다.",
+    "of": [
+     "{measure}",
+     "gap-aside",
+     "{side-width}"
+    ]
    }
   ]
  },
@@ -3613,7 +4120,7 @@ window.SystemData = {
    "group": "Foundations",
    "summary": "글자 스타일 전부를 한글·라틴·숫자로 함께 보는 견본이다. 디자인 시스템 페이지의 Typography 보기는 영어 문장만 보여 주므로 한글 확인은 이 카드로 한다.",
    "readme": true,
-   "previewHeight": 2690,
+   "previewHeight": 2990,
    "thumb": true,
    "usedIn": null
   },
@@ -11580,6 +12087,18 @@ window.SystemData = {
     "href": "foundations-type.html#token-type-section-title"
    },
    {
+    "name": "type-title-lg",
+    "kind": "글자 스타일",
+    "hint": "regular 밀도의 절 제목·읽는 글 h3, spacious 밀도의 카드 제목(밀도 역할 heading-section·heading-pros…",
+    "href": "foundations-type.html#token-type-title-lg"
+   },
+   {
+    "name": "type-body-xl",
+    "kind": "글자 스타일",
+    "hint": "spacious 밀도의 읽는 글과 쪽 머리 설명(밀도 역할 copy-prose·copy-lead).",
+    "href": "foundations-type.html#token-type-body-xl"
+   },
+   {
     "name": "type-body-lg",
     "kind": "글자 스타일",
     "hint": "읽는 글(도움말·약관·글 본문).",
@@ -11718,10 +12237,10 @@ window.SystemData = {
     "href": "foundations-space.html#token-space-64"
    },
    {
-    "name": "page-gutter",
+    "name": "space-96",
     "kind": "간격",
-    "hint": "화면 가장자리와 본문 사이 여백.",
-    "href": "foundations-space.html#token-page-gutter"
+    "hint": "spacious 밀도의 띠 안쪽 위아래 여백(band-pad).",
+    "href": "foundations-space.html#token-space-96"
    },
    {
     "name": "radius-none",
@@ -11850,10 +12369,34 @@ window.SystemData = {
     "href": "foundations-layout.html#token-content-max"
    },
    {
+    "name": "measure",
+    "kind": "크기",
+    "hint": "읽는 글 한 줄의 최대 폭.",
+    "href": "foundations-layout.html#token-measure"
+   },
+   {
     "name": "prose-max",
     "kind": "크기",
-    "hint": "읽는 글의 최대 폭.",
+    "hint": "measure의 옛 이름.",
     "href": "foundations-layout.html#token-prose-max"
+   },
+   {
+    "name": "side-width",
+    "kind": "크기",
+    "hint": "왼쪽 탐색, 오른쪽 목차·옆 칸의 폭.",
+    "href": "foundations-layout.html#token-side-width"
+   },
+   {
+    "name": "field-short",
+    "kind": "크기",
+    "hint": "내용이 짧은 입력 칸의 폭.",
+    "href": "foundations-layout.html#token-field-short"
+   },
+   {
+    "name": "field-medium",
+    "kind": "크기",
+    "hint": "중간 길이 입력 칸의 폭.",
+    "href": "foundations-layout.html#token-field-medium"
    },
    {
     "name": "duration-stagger",
@@ -12058,6 +12601,12 @@ window.SystemData = {
     "kind": "폭 기준",
     "hint": "넓은 화면.",
     "href": "foundations-layout.html#token-bp-xl"
+   },
+   {
+    "name": "page-gutter",
+    "kind": "간격",
+    "hint": "쪽 좌우 여백.",
+    "href": "foundations-space.html#token-page-gutter"
    }
   ],
   "classes": [
@@ -17094,7 +17643,7 @@ window.SystemData = {
      "blocks": [
       {
        "t": "p",
-       "text": "밀도 토큰(화면 전체를 촘촘하게 바꾸는 스위치)은 두지 않는다. 대신 화면의 성격에 따라 표의 변형을 고른다."
+       "text": "판 3부터는 사이트 최상위 요소의 `data-density`(`compact` 촘촘·`regular` 보통·`spacious` 여유)가 화면 전체의 간격·행 높이·조작 높이·글자를 정한다. 「밀도 토큰은 두지 않는다(2026-12-06)」를 2026-12-07에 뒤집었다(`ROADMAP.md`의 「밀도 체계」). 역할 토큰은 `tokens.json`의 `density`에 있고, 부품이 이 토큰을 읽기 전까지는 아래처럼 화면의 성격에 따라 표의 변형을 고른다."
       },
       {
        "t": "table",
@@ -18128,10 +18677,99 @@ window.SystemData = {
      "intro": [
       {
        "t": "p",
-       "text": "판 2 뒤에 들어온 변경을 여기에 적는다. 아직 없다."
+       "text": "판 3으로 낼 밀도 체계를 여기에 모은다. 2026-12-07에 사용자 요구 「사이트의 특성에 맞춰서 일관된 간격과 구성으로 보여야해. 예를들어 주문목록같은경우는 밀도있는 구성으로 한다면, api문서같은건 평범한 밀도, 블로그같은건 좀더 여유있는 밀도, 랜딩페이지도 여유있는 밀도 구성으로 해야지.」에 따라 「밀도 토큰은 만들지 않는다(2026-12-06 확인)」를 뒤집었다(`ROADMAP.md`의 「밀도 체계」). 사이트 최상위 요소에 `data-density`(`compact` 촘촘·`regular` 보통·`spacious` 여유)를 달면 간격·쪽 여백·행 높이·조작 높이·글자 역할이 함께 바뀐다. 지금까지 들어온 것은 역할 토큰과 빌드 검사다. 부품은 아직 역할 토큰을 읽지 않으므로 `data-density`를 달아도 화면은 그대로다."
       }
      ],
-     "parts": []
+     "parts": [
+      {
+       "title": "복사해 간 제품이 고칠 것",
+       "id": "next-1",
+       "blocks": [
+        {
+         "t": "table",
+         "head": [
+          "무엇이 바뀌었나",
+          "제품이 할 일"
+         ],
+         "rows": [
+          [
+           "`--page-gutter`가 원시 간격(`spacing`)에서 밀도 역할(`density.roles`)로 옮겼다. `:root`의 값이 768px 이상에서 16에서 32가 된다(`regular`. `compact`는 24). 768px 미만은 세 밀도 모두 16 그대로다. `Container`·`TopNav`·`AppShell` 본문은 자기 안에서 `--page-gutter`를 다시 선언하므로 그 안은 바뀌지 않는다",
+           "제품 CSS가 이 세 부품 밖에서 넓은 화면의 `var(--page-gutter)`를 읽어 16을 기대했다면 그 자리를 `var(--space-16)`으로 바꾼다"
+          ],
+          [
+           "`DataTable` 행 높이 탭의 속성이 `data-density`에서 `data-rows`로, 값 `compact`가 `single`로 바뀌었다. 라벨은 아직 「촘촘 · 기본 · 넉넉」이다. `single`이 보조 줄까지 숨기게 되면 라벨을 「한 줄」로 바꾼다. 판 3 동안은 옛 속성(`data-density`)과 옛 값(`compact`)도 읽는다. 스크립트가 시작할 때 옛 속성을 `data-rows`로 바꿔 쓰고 지운다",
+           "탭 단추의 `data-density=\"compact\"`·`\"default\"`·`\"comfortable\"`을 `data-rows=\"single\"`·`\"default\"`·`\"comfortable\"`로 바꾼다. 스크립트가 돌기 전(또는 스크립트 없이)에는 옛 속성에 밀도 선택자(`[data-density]`)가 걸려, 그 탭 단추 하나에 밀도 역할 토큰이 다시 선언된다"
+          ],
+          [
+           "제목 스타일 넷의 좁은 폭 값이 `heading.css`의 클래스 규칙에서 글자 토큰(`tokens.json`의 `narrow`)으로 올라갔다. 경계도 500px에서 599.98px 하나로 합쳤다. 600px 미만에서 `display` 31/38, `heading-1` 24/32, `heading-2` 18/26 600(자간 -0.01em), `heading-3` 17/24다. 그래서 `ui-heading--*`뿐 아니라 `--type-display*`·`--type-heading-1~3*`을 읽는 모든 자리가 함께 바뀐다. 카드·빈 상태·폼 묶음 제목, 대화상자·서랍·시트 제목, 읽는 글 h1~h3, 클래스 없는 `ui-heading`, 상단 막대 상표, 요약 숫자(`ui-section-summary__count`), 타이머 숫자, OTP 칸이 그렇다. 500~599px에서는 `ui-heading--1`·`--display`도 이제 작은 값이다. 600px 미만의 `ui-heading--display-lg`는 36/44가 아니라 `display`의 좁은 폭 값(31/38)으로 내려간다. 읽는 글(`ui-prose`)의 h2와 h3은 600px 미만에서 18/26 600과 17/24 600이 된다(전에는 20/28 700과 16/24 600). 둘의 크기 차는 1px이고 굵기가 같다. 같은 쪽 절 제목(`ui-section__title`, 17/24 600)과 h3도 같다",
+           "제품 CSS가 600px 미만에서 이 변수를 읽어 넓은 폭 크기를 기대했다면 그 자리를 다시 본다. 500px 경계에 맞춰 제목 크기를 따로 적은 규칙은 지운다. 읽는 글 h2와 h3을 600px 미만에서도 갈라 보여야 하면 제품 층에서 `.ui-prose h2`의 굵기를 700으로 둔다"
+          ]
+         ]
+        }
+       ],
+       "count": 3
+      },
+      {
+       "title": "새로 생긴 것",
+       "id": "next-2",
+       "blocks": [
+        {
+         "t": "ul",
+         "items": [
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**밀도 역할(`tokens.json`의 `density`):** 단계 셋(`compact`·`regular`·`spacious`, 속성이 없으면 `regular`)과 역할 토큰. 간격 `gap-tight`·`gap-item`·`gap-group`·`gap-block`·`gap-section`·`gap-aside`, 쪽 여백 `page-pad-top`·`page-pad-bottom`·`page-gutter`(좁은 값 `-narrow`), 띠 `band-pad`, 안쪽 여백 `pad-box-block`·`pad-box-inline`·`pad-row-block`, 조작 높이 `control-h`·`control-icon`·`control-h-row`, 행 높이 `row-h`(33·45·55, 손가락 화면과 600px 미만 45·45·55), 글자 `copy-body`·`copy-prose`·`copy-lead`·`copy-cell`·`copy-card`·`heading-page`·`heading-section`·`heading-card`·`heading-prose-2`·`heading-prose-3`, 폭 `read-max`. 글자 역할은 축약값과 `-size`·`-line`·`-tracking`을 낸다. 안쪽 상자에 `data-density`를 달면 그 상자만 바뀐다(섬). 섬은 쪽 여백 역할(`page-gutter`·`page-pad-*`)을 다시 선언하지 않고 바깥 값을 물려받는다. 그 역할은 `<html>`과 `.ui-page`의 `data-density`만 따른다. 뜨는 면(대화상자·서랍·팝오버·메뉴 등)은 가장 가까운 `data-density` 조상이 `spacious`이면 `regular` 값이고, 자기 `data-density`를 달면 그 값이다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**읽는 쪽 틀 블록:** `.ui-page[data-frame=\"read\"]` 안에서 쪽 머리 설명(`copy-lead`)은 본문(`copy-prose`) 크기, `regular`의 표 칸(`copy-cell`)은 `body`(14/22), 절 제목(`heading-section`)은 읽는 글 h2(`heading-prose-2`)가 된다. `compact`의 절 제목은 쪽 제목(`heading-2`)과 같아지지 않게 그대로 둔다. `ui-page`를 쓰는 부품이 생기기 전이라 지금은 이 블록에 맞는 요소가 없다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**폭 속성:** `<html data-width=\"read\">`는 `content-max`를 `read-max`로 줄이고, `.ui-page[data-width=\"full\"]`은 그 쪽의 `content-max`를 없앤다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**토큰:** `space-96`(`spacious` 띠 여백), `measure`(읽는 글 폭, 이 판에서는 640), `side-width`(240), `field-short`(120), `field-medium`(240). 글자 스타일 `title-lg`(17/24 600)와 `body-xl`(17/28 400)."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**옛 이름:** 읽는 글 폭 토큰 `prose-max`는 이제 `var(--measure)`를 가리킨다. 값은 640 그대로이고, 새 CSS는 `--measure`를 읽는다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**빌드 검사:** `build_tokens.py`가 밀도 역할을 `tokens.css`에 낼 때 일곱 가지를 본다. 세 밀도의 변수 집합이 같은지, 블록 순서, 참조하는 토큰과 간격 눈금, 모든 밀도·폭에서 `gap-section` = 2 × `gap-block`, 제목 순서, 뜨는 면 목록과 `00-base.css`(목록 밖 뜨는 면은 `floating.outsideBase`에 따로 적는다), 읽는 쪽 틀 안의 `copy-lead` ≥ `copy-prose`다. 제목 순서와 읽는 쪽 검사는 `tokens.css`에 낸 블록의 선언을 따라가 크기를 구하고, 읽는 쪽 틀에서도 제목 순서를 본다. 어기면 `tokens.css`를 쓰지 않고 종료 코드 1로 끝난다. `scripts/test_density.py`가 일곱 검사를 하나씩 어겨 본다. `tools/capture/test-datatable-rows.mjs`가 `DataTable` 행 높이 탭의 새·옛 속성을 시험하고, `tools/capture/test-density-css.mjs`가 뜨는 면·섬·읽는 쪽 틀의 계산값을 잰다."
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "count": 6
+      }
+     ]
     },
     {
      "title": "2 — 2026-12-07",
@@ -19704,7 +20342,7 @@ window.SystemData = {
           "blocks": [
            {
             "t": "p",
-            "text": "스타일은 아래 표에서 고른다. 새 크기를 만들지 않는다. 크기·줄 높이는 px이다. 「좁은 폭」은 599px 이하 화면이고, `ui-heading--1`·`ui-heading--display`만 500px 이하다. 「…만」이라고 적은 칸은 토큰 값은 그대로이고 그 클래스만 바뀐다."
+            "text": "스타일은 아래 표에서 고른다. 새 크기는 밀도 역할 표(`tokens.json`의 `density.roles`)에 그 크기가 들어갈 자리가 있을 때만 더한다. `title-lg`·`body-xl`이 그렇게 더한 것이다(2026-12-07). 크기·줄 높이는 px이다. 「좁은 폭」은 599px 이하 화면이다. 「…만」이라고 적은 칸은 토큰 값은 그대로이고 그 클래스만 바뀐다."
            },
            {
             "t": "table",
@@ -19720,35 +20358,35 @@ window.SystemData = {
               "`display-lg`",
               "56/64",
               "700",
-              "`ui-heading--display-lg`만 36/44",
+              "`ui-heading--display-lg`만 `display`의 좁은 폭 값(31/38)",
               "랜딩 첫 제목. 한 화면에 하나"
              ],
              [
               "`display`",
               "36/44",
               "700",
-              "`ui-heading--display`만 31/38",
+              "31/38",
               "답 숫자를 담은 화면 제목(「오늘 출고할 주문 9건」)"
              ],
              [
               "`heading-1`",
               "26/32",
               "700",
-              "`ui-heading--1`만 24/32",
+              "24/32",
               "화면 제목 h1, 상품 이름"
              ],
              [
               "`heading-2`",
               "20/28",
               "700",
-              "`ui-heading--2`만 18/26 600",
+              "18/26 600, 자간 -0.01em",
               "대화상자·서랍·시트 제목, 랜딩 절 제목"
              ],
              [
               "`heading-3`",
               "16/24",
               "600",
-              "`ui-heading--3`·`ui-card__title`만 17/24",
+              "17/24",
               "카드 제목, 상단 막대 제목"
              ],
              [
@@ -19766,11 +20404,25 @@ window.SystemData = {
               "절 제목(`ui-section__title`), 차트 제목, 알림 제목"
              ],
              [
+              "`title-lg`",
+              "17/24",
+              "600",
+              "그대로",
+              "밀도 역할용. `regular`의 절 제목·읽는 글 h3, `spacious`의 카드 제목"
+             ],
+             [
               "`stat`",
               "`clamp(20px, 13cqi, 28px)`/1.2",
               "600",
               "같은 식(390px 2열에서 20)",
               "요약 타일 숫자. `tabular-nums`"
+             ],
+             [
+              "`body-xl`",
+              "17/28",
+              "400",
+              "그대로",
+              "밀도 역할용. `spacious`의 읽는 글과 쪽 머리 설명"
              ],
              [
               "`body-lg`",
@@ -19836,7 +20488,7 @@ window.SystemData = {
           "blocks": [
            {
             "t": "p",
-            "text": "**요약 숫자는 제목보다 한 단계 가볍다.** `stat`은 600이고 상한 28px이다. 화면 제목 `display` 36px의 78%라, 요약 타일 숫자가 화면 제목과 겨루지 않는다. 상품 상세의 대표 가격도 이름보다 작게 둔다. 샘플 상점은 가격 22/28 600(좁은 폭 20), 이름 `heading-1` 26(500px 이하 24)이다."
+            "text": "**요약 숫자는 제목보다 한 단계 가볍다.** `stat`은 600이고 상한 28px이다. 화면 제목 `display` 36px의 78%라, 요약 타일 숫자가 화면 제목과 겨루지 않는다. 상품 상세의 대표 가격도 이름보다 작게 둔다. 샘플 상점은 가격 22/28 600(좁은 폭 20), 이름 `heading-1` 26(599px 이하 24)이다."
            }
           ]
          },
@@ -19852,7 +20504,7 @@ window.SystemData = {
           "blocks": [
            {
             "t": "p",
-            "text": "제품 CSS 는 글자 크기·줄 높이를 숫자로 쓰지 않고 변수로 쓴다. 스타일마다 `--type-<이름>-size`·`-line`·`-weight`, 자간이 있는 것(`display-lg`·`display`·`heading-1`~`3`·`stat`)은 `-tracking`, 그리고 한 줄로 쓰는 `--type-<이름>`(`<굵기> <크기>/<줄 높이> <글꼴>`)이 있다. 이름은 위 17개 스타일과 같다. `font: var(--type-body-sm)` 또는 `font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line)`. `font` 축약은 자간을 건드리지 않으니 자간이 있으면 `letter-spacing: var(--type-heading-2-tracking)`을 따로 쓴다. 크기와 줄 높이를 서로 다른 스타일에서 섞지 않는다(`-size`는 `body`, `-line`은 `body-sm` 같은 조합 금지). 값은 테마에 따라 바뀌지 않고 `:root`에 있다."
+            "text": "제품 CSS 는 글자 크기·줄 높이를 숫자로 쓰지 않고 변수로 쓴다. 스타일마다 `--type-<이름>-size`·`-line`·`-weight`, 자간이 있는 것(`display-lg`·`display`·`heading-1`~`3`·`stat`)은 `-tracking`, 그리고 한 줄로 쓰는 `--type-<이름>`(`<굵기> <크기>/<줄 높이> <글꼴>`)이 있다. 이름은 위 19개 스타일과 같다. `font: var(--type-body-sm)` 또는 `font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line)`. `font` 축약은 자간을 건드리지 않으니 자간이 있으면 `letter-spacing: var(--type-heading-2-tracking)`을 따로 쓴다. 크기와 줄 높이를 서로 다른 스타일에서 섞지 않는다(`-size`는 `body`, `-line`은 `body-sm` 같은 조합 금지). 값은 테마에 따라 바뀌지 않고 `:root`에 있다."
            }
           ]
          },
@@ -19860,7 +20512,7 @@ window.SystemData = {
           "blocks": [
            {
             "t": "p",
-            "text": "**좁은 화면(599px 이하)에서는 본문 두 단계와 절 제목(`section-title`)이 커진다.** `body`가 14/22에서 16/24로, `body-sm`이 13/20에서 14/20으로, `section-title`이 15/24에서 17/24로 바뀐다. 390px 휴대폰에서 본문은 16px, 표 칸 글자는 14px이다. `:root` 변수는 컨테이너 쿼리로 바꿀 수 없어 화면 폭 `@media (max-width: 599.98px)`로 나눈다. 그래서 넓은 화면 안의 좁은 상자에서는 커지지 않는다. 변수를 읽는 부품은 따로 고치지 않아도 따라온다. 이 셋 밖의 스타일(`label`·`caption`·`heading-*`·`stat` 등)은 미디어 쿼리로 바뀌지 않는다."
+            "text": "**좁은 화면(599px 이하)에서는 본문 두 단계와 절 제목(`section-title`)이 커지고, 큰 제목 넷의 값이 바뀐다.** `body`가 14/22에서 16/24로, `body-sm`이 13/20에서 14/20으로, `section-title`이 15/24에서 17/24로 바뀐다. `display`는 31/38, `heading-1`은 24/32, `heading-2`는 18/26 600(자간 -0.01em), `heading-3`은 17/24다(2026-12-07에 `heading.css`의 클래스 규칙에서 토큰으로 올렸다. 경계도 500px에서 599px 하나로 합쳤다). 390px 휴대폰에서 본문은 16px, 표 칸 글자는 14px이다. `:root` 변수는 컨테이너 쿼리로 바꿀 수 없어 화면 폭 `@media (max-width: 599.98px)`로 나눈다. 그래서 넓은 화면 안의 좁은 상자에서는 커지지 않는다. 변수를 읽는 부품은 따로 고치지 않아도 따라온다. 이 일곱 밖의 스타일(`label`·`caption`·`stat` 등)은 미디어 쿼리로 바뀌지 않는다."
            }
           ]
          },
@@ -20805,6 +21457,83 @@ window.SystemData = {
    },
    "newTokens": [
     {
+     "name": "space-96",
+     "kind": "spacing",
+     "var": "space-96",
+     "usage": "`spacious` 밀도의 띠 안쪽 위아래 여백(`band-pad`).",
+     "release": "판 3(미출시)",
+     "releaseId": "next",
+     "line": "토큰",
+     "components": [],
+     "files": []
+    },
+    {
+     "name": "measure",
+     "kind": "size",
+     "var": "measure",
+     "usage": "읽는 글 한 줄의 최대 폭. 읽는 글·한 열 폼·쪽 머리 설명이 이 폭에서 멈춘다. 밀도와 무관하다.",
+     "release": "판 3(미출시)",
+     "releaseId": "next",
+     "line": "토큰",
+     "components": [],
+     "files": []
+    },
+    {
+     "name": "side-width",
+     "kind": "size",
+     "var": "side-width",
+     "usage": "왼쪽 탐색, 오른쪽 목차·옆 칸의 폭.",
+     "release": "판 3(미출시)",
+     "releaseId": "next",
+     "line": "토큰",
+     "components": [],
+     "files": []
+    },
+    {
+     "name": "field-short",
+     "kind": "size",
+     "var": "field-short",
+     "usage": "내용이 짧은 입력 칸의 폭. 우편번호·수량·연도.",
+     "release": "판 3(미출시)",
+     "releaseId": "next",
+     "line": "토큰",
+     "components": [],
+     "files": []
+    },
+    {
+     "name": "field-medium",
+     "kind": "size",
+     "var": "field-medium",
+     "usage": "중간 길이 입력 칸의 폭. 전화번호·날짜·금액.",
+     "release": "판 3(미출시)",
+     "releaseId": "next",
+     "line": "토큰",
+     "components": [],
+     "files": []
+    },
+    {
+     "name": "title-lg",
+     "kind": "type",
+     "var": "type-title-lg",
+     "usage": "`regular` 밀도의 절 제목·읽는 글 h3, `spacious` 밀도의 카드 제목(밀도 역할 `heading-section`·`heading-prose-3`·`heading-card`).",
+     "release": "판 3(미출시)",
+     "releaseId": "next",
+     "line": "토큰",
+     "components": [],
+     "files": []
+    },
+    {
+     "name": "body-xl",
+     "kind": "type",
+     "var": "type-body-xl",
+     "usage": "`spacious` 밀도의 읽는 글과 쪽 머리 설명(밀도 역할 `copy-prose`·`copy-lead`).",
+     "release": "판 3(미출시)",
+     "releaseId": "next",
+     "line": "토큰",
+     "components": [],
+     "files": []
+    },
+    {
      "name": "bg-side",
      "kind": "color",
      "var": "bg-side",
@@ -20965,7 +21694,7 @@ window.SystemData = {
      "name": "page-gutter",
      "kind": "spacing",
      "var": "page-gutter",
-     "usage": "화면 가장자리와 본문 사이 여백. 600px 미만에서 표·목록·통계 묶음이 화면 끝까지 붙을 때 행 안쪽 여백을 이 값으로 맞춰 행 글자가 쪽 제목과 같은 선에 선다. 기본값은 `space-16`이고 `:root`에서 내려 준다.",
+     "usage": "쪽 좌우 여백. 시작선과 쪽 끝선을 정한다. 600px 미만에서 표·목록·요약 묶음이 화면 끝까지 붙을 때 이 값만큼 음수 여백을 쓰고, 행 글자가 쪽 제목과 같은 선에 선다.",
      "release": "판 2",
      "releaseId": "v2",
      "line": "토큰(개편안 2)",

@@ -29,7 +29,8 @@
     if (!t) return "";
     const m = /\(([^)]+)\)/.exec(t.line);
     /* 배지는 표시만 한다(누르는 요소가 아니다). 판으로 가는 링크는 「더한 판」 칸·줄이 맡는다 */
-    return ` <span class="ui-badge ui-badge--info ui-badge--subtle app-new"><span class="ui-badge__dot"></span>${esc(m ? m[1] : "새로 생긴 것")}</span>`;
+    /* 괄호 표지(「개편안 2」)가 없으면, 아직 내지 않은 판의 토큰은 판 이름(「판 3(미출시)」)을 보인다 */
+    return ` <span class="ui-badge ui-badge--info ui-badge--subtle app-new"><span class="ui-badge__dot"></span>${esc(m ? m[1] : t.releaseId === "next" ? t.release : "새로 생긴 것")}</span>`;
   }
   /* 이름 칸: 복사 단추 + 새 토큰 표시. id 는 검색이 오는 자리 */
   function nameCell(n, id, copy, sub) {
@@ -58,10 +59,11 @@
     }).join("");
   }
 
-  /* 새 토큰 카드: 쓰임(tokens.json) · 이 토큰을 읽는 부품(src/css) · 더한 판(CHANGELOG.md) · 가장 많이 읽는 부품의 미리보기 */
-  function newTokens(names, opts) {
+  /* 새 토큰 카드: 쓰임(tokens.json) · 이 토큰을 읽는 부품(src/css) · 더한 판(CHANGELOG.md) · 가장 많이 읽는 부품의 미리보기.
+     목록은 CHANGELOG.md 「새로 생긴 것」의 토큰 줄에서 이 기초 쪽(KIND_PAGE)에 속한 이름을 모은다 */
+  function newTokens(page, opts) {
     const o = opts || {};
-    const list = D.guides.foundations.newTokens.filter(t => names.indexOf(t.name) >= 0);
+    const list = D.guides.foundations.newTokens.filter(t => KIND_PAGE[t.kind] === page);
     if (!list.length) return "";
     const big = list.filter(t => /개편안 2/.test(t.line)), small = list.filter(t => !/개편안 2/.test(t.line));
     const releaseLink = t => `<a class="ui-link" href="${esc(A.frame.href(`changelog.html#${t.releaseId}`))}">${esc(t.release)}</a>`;
@@ -76,7 +78,7 @@
       const copy = t.kind === "type" ? `--type-${t.name}` : `--${t.name}`;
       return `<article class="ui-card" aria-labelledby="new-${esc(t.name)}"><div class="ui-card__head"><h3 class="ui-card__title" id="new-${esc(t.name)}">${S.copyName(t.name, copy)}</h3>${newBadge(t.name)}</div><div class="ui-card__body ui-stack ui-stack--16">${demo}<dl class="ui-metadata ui-metadata--horizontal" data-ui="metadata-list">${rows.map(r => `<div class="ui-metadata__item"><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl></div></article>`;
     });
-    const rest = small.length ? S.table(["토큰", RELEASE_HEAD, "읽는 부품", "쓰임"], small.map(t => [H(`<span class="ui-table__primary">${S.copyName(t.name, `--${t.name}`)}</span>`), H(releaseLink(t)), H(t.components.length ? S.compLinks(t.components) : "—"), t.usage]), { caption: "같은 판에 더한 다른 토큰" }) : "";
+    const rest = small.length ? S.table(["토큰", RELEASE_HEAD, "읽는 부품", "쓰임"], small.map(t => [H(`<span class="ui-table__primary">${S.copyName(t.name, `--${t.name}`)}</span>`), H(`<span class="ui-table__nowrap">${releaseLink(t)}</span>`), H(t.components.length ? S.compLinks(t.components) : "—"), t.usage]), { caption: "같은 판에 더한 다른 토큰" }) : "";
     return S.section(o.id || "new", "새로 생긴 토큰", `${muted(inline("`CHANGELOG.md` 「새로 생긴 것」의 토큰 줄에 나온 이름이다. 읽는 부품은 `src/css`에서 이 변수를 읽는 부품이고, 많이 읽는 순이다."))}<div class="ui-stack ui-stack--16">${cards.join("")}${rest}</div>`, { count: list.length });
   }
 
@@ -136,7 +138,7 @@
     }).join("");
     const total = data.colors.length;
     view.innerHTML = wrap(S.pageHead("색", headDesc("color"), `<p class="ui-text ui-text--sm ui-text--subtle">${inline(`색 토큰 ${total}개. 견본은 \`tokens.css\`의 CSS 변수로 칠했고, 대비는 \`scripts/check_contrast.py\`가 재는 쌍 가운데 가장 낮은 값이다.`)}</p>`),
-      newTokens(["border-subtle", "check-fill", "check-mark", "bg-side", "bg-side-hover", "key-solid-pressed", "danger-hover", "danger-pressed", "text-on-danger"], { id: "s-new", demo: DEMO }) +
+      newTokens("color", { id: "s-new", demo: DEMO }) +
       semantic.map(groupSec).join("") +
       S.section("s-palette", "원시 팔레트", `${muted("화면 코드에서 직접 쓰지 않는다. 의미 토큰이 이 값을 가리킨다.")}<div class="ui-stack ui-stack--32">${palette}</div>`, { count: palettes.reduce((n, g) => n + data.colors.filter(c => c.group === g.id).length, 0) }) +
       rulesSections("color", "c"));
@@ -156,19 +158,45 @@
         return [H(nameCell(s.name, `type-${s.name}`, `--type-${s.name}`, `<span class="app-mono">${esc(spec)}</span>`)), H(`<span class="app-specimen" style="${esc(style)}">${esc(s.sample)}</span>`), s.usage];
       }), { cls: "app-type-table" }), { raw: true, count: g.styles.length })).join("");
     view.innerHTML = wrap(S.pageHead("글자", headDesc("type")),
-      newTokens(["section-title", "stat"], { id: "s-new", demo: DEMO }) +
+      newTokens("type", { id: "s-new", demo: DEMO }) +
       S.section("s-family", "글꼴", `${muted("견본은 실제 글꼴로 그렸다. 글꼴을 불러오지 못하면 묶음의 다음 글꼴로 보인다.")}${fam}`, { count: Object.keys(data.type.families).length }) +
       groups + rulesSections("type", "t"));
   }
 
   /* ── 간격 ── */
+  /* 밀도 역할(tokens.json density.roles). page-gutter 는 판 3부터 원시 간격(spacing)이 아니라 여기에 있다.
+     역할이 없으면(옛 data.js) null 이라 그림·행을 그리지 않고 넘어간다 */
+  function densityRole(name) {
+    const den = D.density;
+    return den && Array.isArray(den.roles) ? den.roles.find(r => r.name === name) || null : null;
+  }
+  /* 역할 값 {space-32} → 원시 토큰 이름과 px */
+  function rolePx(v) {
+    const m = /^\{([a-z0-9-]+)\}$/.exec(String(v || ""));
+    const base = m && D.spacing.tokens.find(x => x.name === m[1]);
+    return { name: m ? m[1] : "", px: base ? base.value : String(v || "") };
+  }
+  /* 쪽 여백 역할 표: 밀도 단계마다 768px 이상 · 미만 값. 원시 간격 눈금과 섞지 않는다 */
+  function gutterTable() {
+    const r = densityRole("page-gutter");
+    if (!r) return "";
+    const cell = v => { const x = rolePx(v); return H(valueCell(x.name ? `var(--${x.name})` : x.px)); };
+    const rows = D.density.levels.map(lv => [
+      H(`<span class="ui-table__primary">${esc(lv.name)}${lv.id === D.density.default ? ' <span class="ui-text ui-text--sm ui-text--subtle">기본</span>' : ""}</span>`),
+      H(`<code class="ui-code">${esc(lv.id)}</code>`),
+      cell(r.values[lv.id]), cell((r.narrow || r.values)[lv.id])
+    ]);
+    const name = `<div class="ui-cluster ui-cluster--8" id="token-${esc(r.name)}">${S.copyName(r.name, `--${r.name}`)}${newBadge(r.name)}</div>`;
+    return name + tokenTable("page-gutter 밀도별 값", ["밀도", "data-density", "768px 이상", "768px 미만"], rows, { narrow: i => i === 0 ? "title" : i === 1 ? "end" : "block" });
+  }
   function gutterFigure() {
-    const t = D.spacing.tokens.find(x => x.name === "page-gutter");
-    if (!t) return "";
-    const base = /var\(--([a-z0-9-]+)\)/.exec(t.value);
-    const px = base ? (D.spacing.tokens.find(x => x.name === base[1]) || {}).value : t.value;
+    const r = densityRole("page-gutter");
+    if (!r) return "";
+    const lv = D.density.default;
+    const wide = rolePx(r.values[lv]).px, narrow = rolePx((r.narrow || r.values)[lv]).px;
+    const levelName = (D.density.levels.find(x => x.id === lv) || {}).name || lv;
     const screen = (label, bleed) => `<figure class="app-gutter${bleed ? " app-gutter--bleed" : ""}"><div class="app-gutter__screen" aria-hidden="true"><span class="app-gutter__side"></span><div class="app-gutter__body"><span class="app-gutter__title"></span><span class="app-gutter__line"></span><span class="app-gutter__line app-gutter__line--short"></span><div class="app-gutter__table"><span class="app-gutter__row"></span><span class="app-gutter__row"></span><span class="app-gutter__row"></span></div></div><span class="app-gutter__side"></span></div><figcaption class="ui-text ui-text--sm ui-text--muted">${label}</figcaption></figure>`;
-    return `<div class="ui-stack ui-stack--12"><div class="app-gutter-pair">${screen("600px 이상: 표는 쪽 여백 안의 상자", false)}${screen(`600px 미만: 표가 쪽 여백만큼 밖으로 나가 화면 끝까지 붙고, 행 글자는 쪽 제목과 같은 선`, true)}</div>${muted(inline(`파랗게 칠한 띠가 \`page-gutter\`(기본 ${esc(px || t.value)})다. 그림의 두 문장은 \`README.md\` 「배치」의 「600px 미만에서 목록·표·요약 묶음은 화면 끝까지 붙는다」를 줄였다.`))}</div>`;
+    return `<div class="ui-stack ui-stack--12"><div class="app-gutter-pair">${screen("600px 이상: 표는 쪽 여백 안의 상자", false)}${screen(`600px 미만: 표가 쪽 여백만큼 밖으로 나가 화면 끝까지 붙고, 행 글자는 쪽 제목과 같은 선`, true)}</div>${muted(inline(`파랗게 칠한 띠가 \`page-gutter\`다. ${esc(levelName)} 밀도의 \`:root\` 값은 768px 이상 ${esc(wide)}, 미만 ${esc(narrow)}다. \`Container\`·\`TopNav\`는 지금 자기 안에서 \`page-gutter\`를 다시 선언해, 768px 이상에서 24px(\`space-24\`)를 쓴다. 그림의 두 문장은 \`README.md\` 「배치」의 「600px 미만에서 목록·표·요약 묶음은 화면 끝까지 붙는다」를 줄였다.`))}</div>`;
   }
   /* 값 칸: 별칭(var(--space-16))은 가리키는 토큰 이름을 보이고 실제 값을 아랫줄에 둔다(색 표와 같은 꼴) */
   const KINDS = ["spacing", "radius", "size", "duration", "easing", "distance", "scale", "blur", "zIndex", "breakpoint"];
@@ -185,9 +213,10 @@
       return [H(nameCell(t.name)), H(valueCell(t.value)), H(`<span class="app-bar" style="--_w: ${esc(w)}" aria-hidden="true"></span>`), t.usage];
     });
     view.innerHTML = wrap(S.pageHead("간격", headDesc("space")),
-      newTokens(["page-gutter"], { id: "s-new", demo: { "page-gutter": gutterFigure() } }) +
+      newTokens("space", { id: "s-new", demo: { "page-gutter": gutterFigure() } }) +
       S.section("s-scale", "간격 단계", (data.spacing.note ? muted(inline(data.spacing.note)) : "") +
         tokenTable("간격 단계", ["토큰", "값", "막대", "쓰임"], rows, { narrow: i => i === 0 ? "title" : i === 1 ? "end" : "block" }), { count: data.spacing.tokens.length }) +
+      (densityRole("page-gutter") ? S.section("s-gutter", "쪽 여백 역할", `${muted(inline("`page-gutter`는 원시 간격 눈금이 아니라 밀도 역할이다(`tokens.json`의 `density.roles`). 사이트 최상위 요소의 `data-density`와 화면 폭에 따라 값이 바뀐다."))}${gutterTable()}`) : "") +
       rulesSections("space", "sp"));
   }
 
@@ -208,7 +237,7 @@
     const panels = `<div class="ui-grid ui-grid--2 ui-grid--gap-16">${themes.map(th => `<div class="app-theme-panel" data-theme="${th}"><p class="ui-text ui-text--sm ui-text--muted">${THEME_KO[th]}</p><div class="ui-stack ui-stack--16">${data.shadow.tokens.map(t => `<div class="app-shadow" style="--_s: var(--${esc(t.name)})"><code class="ui-code">${esc(t.name)}</code><span class="ui-text ui-text--caption ui-text--subtle app-mono">${esc(typeof t.value === "object" ? t.value[th] : t.value)}</span></div>`).join("")}</div></div>`).join("")}</div>`;
     const rows = data.shadow.tokens.map(t => [H(nameCell(t.name)), t.usage]);
     view.innerHTML = wrap(S.pageHead("그림자", headDesc("shadow")),
-      newTokens(["photo-ring", "shadow-xs"], { id: "s-new", demo: DEMO }) +
+      newTokens("shadow", { id: "s-new", demo: DEMO }) +
       S.section("s-panels", "두 테마의 그림자", `${muted("어두운 테마는 그림자 대신 한 단계 밝은 면으로 띄운다. 두 판을 나란히 놓았다.")}${panels}${tokenTable("그림자 쓰임", ["토큰", "쓰임"], rows)}`, { count: data.shadow.tokens.length }) +
       rulesSections("shadow", "sh"));
   }
@@ -309,15 +338,18 @@
       let d = SIZE_DEMO[t.name] || "";
       const ruler = /^control|^bar$/.test(t.name) ? `<span class="app-height" style="--_h: var(--${esc(t.name)})" aria-hidden="true"></span>` : "";
       if (t.name === "bar") d = '<span class="app-bar-demo" aria-hidden="true">머리 막대</span>';
-      if (/max$/.test(t.name)) d = '<span class="ui-text ui-text--sm ui-text--subtle">폭 제한</span>';
+      if (/max$/.test(t.name) || t.name === "measure") d = '<span class="ui-text ui-text--sm ui-text--subtle">폭 제한</span>';
+      if (t.name === "side-width") d = `<span class="app-bar" style="--_w: var(--${esc(t.name)})" aria-hidden="true"></span>`;
+      if (/^field-/.test(t.name)) d = `<input class="ui-input" style="inline-size: var(--${esc(t.name)})" aria-label="${esc(t.name)} 폭 입력 칸 견본" placeholder="입력 칸">`;
       return [H(nameCell(t.name)), H(valueCell(t.value)), H(`<div class="ui-cluster ui-cluster--8 ui-cluster--nowrap">${ruler}${d}</div>`), t.usage];
     }), { narrow: nn });
     const z = tokenTable("겹침 순서", ["토큰", "값", "쓰임"], data.zIndex.tokens.map(t => [H(nameCell(t.name)), H(valueCell(t.value)), t.usage]), { narrow: nn });
     const comp = (name, extra) => `<p class="ui-text ui-text--prose">${inline(L[name].summary)} <a class="ui-link" href="${esc(A.frame.componentHref(name))}">${esc(name)} 문서</a></p>${extra || ""}${S.blocks(L[name].markup)}`;
     view.innerHTML = wrap(S.pageHead("레이아웃", headDesc("layout")),
+      newTokens("layout", { id: "s-new" }) +
       S.section("s-breakpoint", "폭 기준", bp, { count: data.breakpoint.tokens.length }) +
       S.section("s-size", "크기", `${muted("조작 요소·머리 막대·아이콘·본문 폭이다. 막대 옆 견본은 실제 컴포넌트라 높이가 막대와 같아야 한다.")}${size}`, { count: data.size.tokens.length }) +
-      S.section("s-gutter", "쪽 여백", `<p class="ui-text ui-text--prose">${inline((data.spacing.tokens.find(t => t.name === "page-gutter") || {}).usage || "")}</p>${gutterFigure()}<p class="ui-text ui-text--sm ui-text--muted">${inline("토큰 표는 [간격](foundations-space.html#token-page-gutter) 쪽에 있다.")}</p>`) +
+      S.section("s-gutter", "쪽 여백", `<p class="ui-text ui-text--prose">${inline((densityRole("page-gutter") || {}).usage || "")}</p>${gutterFigure()}<p class="ui-text ui-text--sm ui-text--muted">${inline("밀도마다 값을 적은 표는 [간격](foundations-space.html#token-page-gutter) 쪽에 있다.")}</p>`) +
       S.section("s-container", "Container", comp("Container")) +
       S.section("s-grid", "Grid", comp("Grid", gridDemo())) +
       S.section("s-layer", "겹침 순서", z, { count: data.zIndex.tokens.length }) +
@@ -434,7 +466,7 @@
     const newTable = S.table(["토큰", "묶음", RELEASE_HEAD, "쓰임"], all.map(t => {
       const page = PAGES[KIND_PAGE[t.kind]];
       const id = t.kind === "type" ? `type-${t.name}` : t.name;
-      return [H(`<span class="ui-table__primary">${S.copyName(t.name, t.kind === "type" ? `--type-${t.name}` : `--${t.name}`)}${newBadge(t.name)}</span>`), H(page ? `<a class="ui-link" href="${esc(A.frame.href(`${page.href}#token-${id}`))}">${esc(page.title)}</a>` : esc(t.kind)), H(`<a class="ui-link" href="${esc(A.frame.href(`changelog.html#${t.releaseId}`))}">${esc(t.release)}</a>`), t.usage];
+      return [H(`<span class="ui-table__primary">${S.copyName(t.name, t.kind === "type" ? `--type-${t.name}` : `--${t.name}`)}${newBadge(t.name)}</span>`), H(page ? `<a class="ui-link" href="${esc(A.frame.href(`${page.href}#token-${id}`))}">${esc(page.title)}</a>` : esc(t.kind)), H(`<span class="ui-table__nowrap"><a class="ui-link" href="${esc(A.frame.href(`changelog.html#${t.releaseId}`))}">${esc(t.release)}</a></span>`), t.usage];
     }), { caption: "새로 생긴 토큰", narrow: i => i === 0 ? "title" : i === 1 ? "end" : "block" });
     view.innerHTML = wrap(S.pageHead("토큰", `${inline("`tokens.json`의 값을 기초 쪽 아홉에 나눠 두었다. 색은 두 층(원시 팔레트와 의미 토큰)이고, 화면 코드는 의미 토큰만 쓴다.")}`),
       S.section("s-pages", "기초 쪽", `<ul class="ui-grid ui-grid--auto ui-grid--gap-16 app-palette" style="--_min: 240px">${cards}</ul>`, { count: Object.keys(PAGES).length }) +

@@ -1,6 +1,8 @@
 """tokens.json → tokens.css. 디자인 시스템 페이지가 만드는 tokens.css 와 같은 모양으로 쓴다."""
 import re
+import sys
 
+import density
 from tokens_lib import ROOT, load, themes
 
 OUT = ROOT / "tokens.css"
@@ -43,6 +45,17 @@ def preset_blocks(doc):
     return out
 
 
+def narrow_decls(st):
+    """글자 스타일의 좁은 폭 값. 크기·줄 높이에 더해 굵기·자간도 받는다(heading-2 는 600, -0.01em)."""
+    n, nw = st["name"], st["narrow"]
+    out = [f"--type-{n}-size: {nw['fontSize']}", f"--type-{n}-line: {nw['lineHeight']}"]
+    if "fontWeight" in nw:
+        out.append(f"--type-{n}-weight: {nw['fontWeight']}")
+    if "letterSpacing" in nw:
+        out.append(f"--type-{n}-tracking: {nw['letterSpacing']}")
+    return out
+
+
 def media_block(query, decls):
     """@media 안 :root 한 블록. 선언이 없으면 아무것도 내지 않는다."""
     if not decls:
@@ -66,7 +79,7 @@ def main():
             lines += ["  " + b for b in block] + ["  }", "}", ""]
     lines.append(":root {")
     for fam, body in doc.items():
-        if fam in ("name", "version", "color", "presets", "type", "shadow") or not isinstance(body, dict):
+        if fam in ("name", "version", "color", "presets", "type", "shadow", "density") or not isinstance(body, dict):
             continue
         lines += [f"  --{t['name']}: {t['value']};" for t in body.get("tokens", [])]
     for key, stack in doc["type"]["families"].items():
@@ -86,12 +99,18 @@ def main():
         lines.append(f"  --type-{n}: var(--type-{n}-weight) var(--type-{n}-size)/var(--type-{n}-line) var(--font-{fam});")
     lines += ["}", ""]
     lines += preset_blocks(doc)
-    lines += media_block(NARROW_MEDIA, [
-        decl for st, _ in styles if "narrow" in st
-        for decl in (f"--type-{st['name']}-size: {st['narrow']['fontSize']}", f"--type-{st['name']}-line: {st['narrow']['lineHeight']}")])
+    lines += media_block(NARROW_MEDIA, [decl for st, _ in styles if "narrow" in st for decl in narrow_decls(st)])
     lines += media_block(COARSE_MEDIA, [
         f"--{t['name']}: {t['coarse']}" for body in doc.values() if isinstance(body, dict)
         for t in body.get("tokens", []) if "coarse" in t])
+    # 밀도 역할 토큰과 폭 규칙. 검사 일곱 가운데 하나라도 어기면 tokens.css 를 쓰지 않고 멈춘다
+    den_lines, errors = density.run(doc)
+    if errors:
+        print("밀도 검사 실패:", file=sys.stderr)
+        for e in errors:
+            print("  " + e, file=sys.stderr)
+        sys.exit(1)
+    lines += den_lines
     # 글자 클래스는 ui-type- 접두를 달고 @layer armatura 안에 둔다. 제품의 .title·.label 같은 이름과 부딪치지 않고, 제품 CSS 가 늘 이긴다
     lines.append("@layer armatura {")
     for st, fam in styles:
@@ -105,7 +124,7 @@ def main():
         lines.append(f"  .ui-type-{n} {{ " + "; ".join(d for d in decl if d) + "; }")
     lines.append("}")
     OUT.write_text("\n".join(l for l in lines if l is not None) + "\n")
-    print(f"썼다: {OUT.relative_to(ROOT)}")
+    print(f"썼다: {OUT.relative_to(ROOT)} (밀도 {len(doc['density']['levels'])}단계 · 역할 {len(doc['density']['roles'])}개, 검사 일곱 통과)")
 
 
 if __name__ == "__main__":
