@@ -109,13 +109,13 @@ App.boot((data, view) => {
 
   Armatura.chart.render(document.getElementById("spark-orders"), {
     type: "sparkline", title: "하루 주문 수(최근 14일)", locale: "ko-KR", x: { key: "day", type: "time" },
-    series: [{ key: "orders", label: "주문", role: "current" }], y: { format: "number", unit: "건" }, data: data.daily.slice(-14)
+    series: [{ key: "orders", label: "주문" }], y: { format: "number", unit: "건" }, data: data.daily.slice(-14)
   });
   Armatura.chart.render(document.getElementById("chart-daily"), {
     type: "bar", title: "하루 주문 수", subtitle: `최근 30일 · 취소 제외 · 오늘은 ${F.date(NOW, "time")}까지`, locale: "ko-KR",
-    x: { key: "day", type: "time" }, series: [{ key: "orders", label: "주문", role: "current" }], y: { format: "number", unit: "건" },
-    /* 오늘 막대는 아직 집계 중이라 옅게 그린다(partial) */
-    partialFrom: data.daily[data.daily.length - 1].day, data: data.daily
+    x: { key: "day", type: "time" }, series: [{ key: "orders", label: "주문" }], y: { format: "number", unit: "건" },
+    /* 계열이 하나라 막대는 data-1 이다. 오늘 막대 하나만 key(highlight)이고, 아직 집계 중이라 옅게 그린다(partial) */
+    partialFrom: data.daily[data.daily.length - 1].day, highlight: data.daily[data.daily.length - 1].day, data: data.daily
   });
 
   /* 앱 틀이 767px 이하일 때 주 동작을 본문 바닥 ActionBar 에 둔다. sticky 가 본문 바닥에 붙도록 본문(__main)의 마지막 자식으로 넣는다 */

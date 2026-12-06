@@ -67,12 +67,12 @@
   </section>
 
   <section>
-    <div class="pv-cap">한 계열 막대 · 이번 달만 집계 중(행의 partial: true) · 막대가 옅다</div>
+    <div class="pv-cap">한 계열 막대(data-1) · 이번 달만 집계 중(행의 partial: true)이라 옅고, highlight 로 그 막대 하나만 key</div>
     <div class="ui-card">
       <div data-ui="chart" id="pv-partial-bar"><script type="application/json" data-chart-spec>
         {"type":"bar","title":"월별 주문 수","subtitle":"단위: 건","locale":"ko-KR",
          "x":{"key":"m","type":"time","format":"month"},
-         "series":[{"key":"n","label":"주문 수","role":"current"}],
+         "series":[{"key":"n","label":"주문 수"}],"highlight":"2026-12",
          "y":{"format":"number","unit":"건"},
          "data":[{"m":"2026-07","n":1820},{"m":"2026-08","n":1960},{"m":"2026-09","n":2140},
                  {"m":"2026-10","n":2310},{"m":"2026-11","n":2480},{"m":"2026-12","n":640,"partial":true}]}

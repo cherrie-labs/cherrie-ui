@@ -57,6 +57,30 @@
 - 동작 단추를 거르기 칩 바로 옆에 같은 간격으로 붙이지 않는다. 칩 하나처럼 읽힌다.
 - 주 단추(검정)를 이 줄에 두지 않는다. 화면의 주 동작은 화면 머리(`ui-heading-row__actions`)에 둔다.
 
+## 칩이 많은 묶음
+
+칩이 한 줄에 들지 않을 만큼 많으면(주문 상태 14개) 묶음 안에 `OverflowList`를 넣는다. 넓은 폭에서는 검색 칸 옆 남은 폭에 드는 칩만 보이고, 나머지는 +N 단추 뒤 펼친 상자에 접힌다. 칩이 두 줄로 늘어 목록이 아래로 밀리지 않는다.
+
+```html
+<div class="ui-tag-group ui-filter-bar__group" role="group" aria-label="상태" data-narrow="sheet">
+  <div class="ui-overflow" data-ui="overflow-list">
+    <div class="ui-overflow__track">
+      <span class="ui-overflow__item"><button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">입금 대기</button></span>
+      …
+      <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm ui-overflow__more" hidden>더 보기</button>
+    </div>
+    <div class="ui-popover ui-overflow__panel" popover><div class="ui-overflow__panel-list"></div></div>
+  </div>
+</div>
+```
+
+- 자주 쓰는 묶음(전체·처리 필요·진행 중처럼 칩 여럿을 한 번에 고르는 것)은 칩 줄 밖의 `SegmentedControl`이나 탭에 둔다. 접히는 것은 개별 칩뿐이어야 자주 쓰는 거르기가 +N 뒤에 숨지 않는다.
+- 바가 `OverflowList`를 담은 묶음의 기본 폭을 160px로 잡는다. 칩 전체 폭을 기본 폭으로 두면 묶음이 통째로 다음 줄로 내려간다.
+- 고른 칩이 +N 뒤에 있으면 +N이 고른 칩과 같은 모양(`accent-soft` 바탕, `accent` 테두리)이 된다. 줄만 봐도 거르기가 걸려 있다는 것을 안다.
+- 칩 처리는 묶음에 위임한다. 펼친 상자도 묶음 안에 있어 상자 안 칩의 클릭이 묶음까지 올라온다.
+- 칩을 갈아 끼우면 `Armatura.overflowList.refresh(루트)`를 부른다.
+- 600px 미만의 「필터 N」 시트 안에서는 바가 `OverflowList`를 풀어 칩을 모두 줄바꿈해 펼치고 +N을 숨긴다(CSS `display: contents`).
+
 ## 좁은 폭
 
 바 자신의 폭이 600px보다 좁으면(컨테이너 쿼리 `ui-filter-bar`) 거르기 묶음을 「필터 N」 단추 뒤 BottomSheet로 접는다. 390px 휴대폰(본문 358px)에서는 첫 줄에 [검색 칸][필터 N][동작 아이콘]만 남는다. 칩 14개가 네 줄을 차지하던 목록 위 공간이 한 줄(32px)로 줄어든다.

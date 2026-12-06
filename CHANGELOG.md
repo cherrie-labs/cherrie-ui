@@ -34,7 +34,7 @@ git tag는 아직 달지 않는다. 판을 내면 `tokens.json`의 `version`을 
 - **프리셋:** `data-preset="consumer"`. 상점·가입처럼 손님이 보는 화면 묶음의 최상위 요소에 달면 주 단추가 검정 대신 체리 면이 된다. 기본값은 여전히 검정이다(`README.md`의 「색 — 두 층」).
 - **부품:** `ActionBar`(화면 주 동작 1~2개, 768px 미만에서 바닥에 붙음).
 - **변형:** `ui-badge--subtle`(회색 바탕, 점만 상태색), `ui-alert--outline`(흰 바탕, 테두리, 아이콘만 상태색), `ui-stat-group--joined`(통계 타일을 한 면으로), `ui-stat-group[data-format="exact|compact"]`, `ui-card--product`와 `ui-card__price`(상품 격자 카드), `ui-progress-track`과 `ui-progress__mark`(진행 막대 위 「오늘」 눈금), `ui-heading--display-lg`(랜딩 첫 제목), `ui-table-wrap--stack`·`ui-table--stack`(마크업 표 쌓기).
-- **차트:** `series[].role = "current" | "comparison"`(지금 계열은 키 색, 비교 계열은 회색), `spec.partialFrom` 또는 행의 `partial: true`(집계가 끝나지 않은 구간을 옅은 막대·점선으로).
+- **차트:** `series[].role = "current" | "comparison"`(비교 계열이 함께 있을 때 지금 계열은 키 색, 비교 계열은 회색. 계열이 하나뿐이면 `data-1`), `spec.highlight`(한 계열 막대 차트에서 막대 하나만 키 색), `spec.partialFrom` 또는 행의 `partial: true`(집계가 끝나지 않은 구간을 옅은 막대·점선으로).
 - **FilterBar:** 거르기 묶음에 `data-narrow="sheet"`를 달면 600px 미만에서 「필터 N」 단추 뒤 시트로 접힌다.
 - **DataTable:** `th[data-narrow="title|end|meta|hide"]`, `data-narrow-select`, `Armatura.datatable.setCurrent(표, 키 | null)`(상세를 연 행에 `aria-current="true"`, 표시가 있는 동안 ↑↓가 옆 행 상세를 연다). 행 키보드 이동(↑↓ Home End Enter).
 - **누름 표시:** 단추·토글 단추·분할 선택 칸·필터 칩은 누르는 동안 `scale-medium`(0.97)으로 줄어든다. 행·메뉴 항목·탭·날짜 칸·트리 항목은 누르는 동안 `surface-pressed`를 칠한다.

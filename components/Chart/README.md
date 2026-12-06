@@ -43,8 +43,9 @@
 | `title` · `subtitle` | 글자 | 제목은 차트의 이름이다. 계열이 하나면 범례 대신 제목이 이름을 말한다 |
 | `data` | 객체 배열 | 한 행이 x 한 칸이다. 값이 없으면 `null`(선은 끊긴다) |
 | `x` | `{ key, type, format, label }` | `type`은 `"time"`(날짜 문자열 `2026-01`·`2026-01-31`·밀리초) · `"category"` · `"linear"`. `format`은 time에서 `"month"`(1월·Jan) · `"ym"` · `"year"` · `"long"`, 기본은 `10-15`. 함수도 된다 |
-| `series` | `[{ key, label, other, role }]` | 순서가 곧 색이다(1번 `data-1`). `other: true`와 아홉째부터는 `data-other`. `role: "current"`는 지금 계열이라 `key` 색, `role: "comparison"`은 비교 계열이라 `data-other`(회색)다. 빼면 첫 행의 숫자 열로 만든다 |
+| `series` | `[{ key, label, other, role }]` | 순서가 곧 색이다(1번 `data-1`). `other: true`와 아홉째부터는 `data-other`. `role: "current"`는 지금 계열이라 `key` 색, `role: "comparison"`은 비교 계열이라 `data-other`(회색)다. 계열이 하나뿐이면 `role: "current"`여도 `data-1`이다. 빼면 첫 행의 숫자 열로 만든다 |
 | `partialFrom` | x 값 | 이 x 값부터 끝까지를 끝나지 않은 구간(집계 중)으로 그린다. 행마다 `partial: true`를 달아도 된다 |
+| `highlight` | x 값 | 계열이 하나인 막대 차트에서 이 x 값의 막대 하나만 `key` 색으로 칠한다(오늘·선택된 막대). 계열이 여럿이거나 누적·선 차트에서는 무시한다 |
 | `y` | `{ format, min, max, currency, unit }` | `format`은 `"number"` · `"compact"` · `"percent"`(값은 0.256 꼴 비율) · `"currency"`. 줄임은 `Armatura.format.compact`다 |
 | `stacked` | `true` · `"percent"` | 누적. `"percent"`는 한 칸을 100%로 맞춘다 |
 | `horizontal` | `true` | 가로 막대 |
@@ -71,7 +72,7 @@
 
 ## 지금 계열과 비교 계열
 
-지금·강조 계열 하나만 `key`(체리) 색으로 두고 비교 계열은 회색으로 둔다(저장소 README의 `key` 규칙). 「이번 달 대 지난달」, 「올해 대 작년」처럼 두 계열을 겹칠 때 쓴다.
+`key`(체리) 색은 차트 하나에 한 곳만 쓴다. 비교 계열이 함께 있을 때의 지금 계열 하나, 또는 막대 하나다(저장소 README의 `key` 규칙). 「이번 달 대 지난달」, 「올해 대 작년」처럼 두 계열을 겹칠 때 지금 계열에 `role: "current"`를, 기준 계열에 `role: "comparison"`을 단다.
 
 ```json
 { "type": "line", "title": "일별 매출", "partialFrom": "2026-12-06",
@@ -82,6 +83,16 @@
 ```
 
 - `role: "current"`는 한 차트에 하나만 둔다. 둘 이상이면 무엇이 지금인지 다시 모호해진다.
+- 계열이 하나뿐인 막대·선·스파크라인은 `role: "current"`를 달아도 `data-1`로 그린다. 견줄 계열이 없으면 「지금」을 따로 드러낼 까닭이 없고, 막대 30개나 선 전체가 체리로 칠해지면 화면이 진해진다.
+- 한 계열 막대 차트에서 오늘·선택된 칸 하나를 짚으려면 `highlight`에 그 x 값을 준다. 그 막대만 `key`이고 나머지는 `data-1`이다. 아직 집계 중인 오늘이면 `partialFrom`과 함께 써서 옅은 체리 막대가 된다.
+
+```json
+{ "type": "bar", "title": "하루 주문 수", "x": { "key": "day", "type": "time" },
+  "series": [{ "key": "orders", "label": "주문" }],
+  "partialFrom": "2026-12-06", "highlight": "2026-12-06",
+  "data": [{ "day": "2026-12-05", "orders": 42 }, { "day": "2026-12-06", "orders": 17 }] }
+```
+
 - 기존 `other: true`도 그대로 회색이다. 「기타」로 합친 꼬리는 `other`, 비교 기준선은 `role: "comparison"`으로 써서 뜻을 나눈다.
 
 ## 읽는 법
@@ -109,7 +120,7 @@
 
 ## 스파크라인
 
-`type: "sparkline"`은 축·격자·범례·제목이 없는 선 하나다. 첫 계열만 그리고 마지막 점에 점을 찍는다. `Stat` 안에서는 `ui-stat__spark` 요소에 달아 쓴다. 마우스를 올리거나 방향키로 옮기면 그 시점의 값이 위로 뜬다. `title`은 화면에 보이지 않고 낭독용 이름이 된다.
+`type: "sparkline"`은 축·격자·범례·제목이 없는 선 하나다. 첫 계열만 그리고 마지막 점에 점을 찍는다. `Stat` 안에서는 `ui-stat__spark` 요소에 달아 쓴다. 마우스를 올리거나 방향키로 옮기면 그 시점의 값이 위로 뜬다. `title`은 화면에 보이지 않고 낭독용 이름이 된다. 선 색은 `data-1`이다. 계열이 하나라 `role: "current"`를 달아도 `key`가 되지 않는다.
 
 ## 소비자가 주는 것
 

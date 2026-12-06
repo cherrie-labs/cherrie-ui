@@ -1999,9 +1999,11 @@ window.Armatura = Armatura;
    색은 전부 CSS 변수(data-1~8, data-other)라 테마가 바뀌어도 다시 그리지 않는다. 데이터를 읽는 그림이라 움직이지 않는다.
    spec: { type: "bar"|"line"|"sparkline"|"share", title, subtitle, data: [...],
            x: { key, type: "time"|"category"|"linear", format, label },
-           series: [{ key, label, other, role: "current"|"comparison" }], partialFrom, y: { format: "number"|"compact"|"percent"|"currency", min, max, currency, unit },
+           series: [{ key, label, other, role: "current"|"comparison" }], partialFrom, highlight, y: { format: "number"|"compact"|"percent"|"currency", min, max, currency, unit },
            stacked: true|"percent", horizontal, area, texture, table, hover, locale, height, summary }
    지금 계열은 role: "current" 로 key 색, 비교 계열은 role: "comparison"(또는 other: true)으로 회색이다.
+   role: "current" 는 견줄 계열이 함께 있을 때만 key 다. 계열이 하나뿐이면 data-1 로 그린다.
+   계열 하나인 막대 차트는 spec.highlight(x 값)로 막대 하나만 key 로 칠할 수 있다(오늘·선택된 막대).
    끝나지 않은 구간은 spec.partialFrom(이 x 값부터) 또는 행의 partial: true 로 표시한다. 막대는 옅게, 선은 점선이다.
    비교 계열(지난해 등)은 이미 끝난 값이라 그 구간에서도 실선이다. */
 (() => {
@@ -2179,30 +2181,34 @@ window.Armatura = Armatura;
       return { raw: o, x: r[xkey], xv, i };
     });
     if (xtype !== "category") rows.sort((a, b) => a.xv - b.xv);
-    const from = partialStart(spec.partialFrom, rows, xtype, xkey);
-    const marked = rows.map(r => ({ ...r, partial: r.raw.partial === true || (from !== null && (xtype === "category" ? r.i >= from : r.xv >= from)) }));
+    const from = xPos(spec.partialFrom, rows, xtype, xkey);
+    const hl = xPos(spec.highlight, rows, xtype, xkey);
+    const at = r => (xtype === "category" ? r.i : r.xv);
+    const marked = rows.map(r => ({ ...r, partial: r.raw.partial === true || (from !== null && at(r) >= from), highlight: hl !== null && at(r) === hl }));
     let series = spec.series;
     if (!series || !series.length) {
       series = [];
       if (rows.length) Object.keys(rows[0].raw).forEach(k => { if (k !== xkey && num(rows[0].raw[k]) !== null) series.push({ key: k }); });
     }
+    const lone = series.length === 1;
     series = series.map((s, i) => ({
       key: s.key,
       label: s.label || s.key,
-      color: seriesColor(s, i),
+      color: seriesColor(s, i, lone),
       role: s.role,
       idx: i
     }));
     return { rows: marked, series, xtype };
   }
-  /* 계열 색: 지금 계열은 key, 비교 계열·기타는 회색(data-other), 나머지는 순서대로 data-1~8 */
-  function seriesColor(s, i) {
-    if (s.role === "current") return "key";
+  /* 계열 색: 지금 계열은 key, 비교 계열·기타는 회색(data-other), 나머지는 순서대로 data-1~8.
+     계열이 하나뿐이면(lone) 견줄 것이 없어 role: "current" 여도 data-1 이다. 차트 전체가 key 로 칠해지지 않게 한다 */
+  function seriesColor(s, i, lone) {
+    if (s.role === "current" && !lone) return "key";
     if (s.role === "comparison" || s.other || i >= 8) return "other";
     return String(i + 1);
   }
-  /* partialFrom 을 비교할 값으로 바꾼다. 범주 축은 그 범주의 순서, 시간·수 축은 그 값이다. 못 찾으면 null */
-  function partialStart(v, rows, xtype, xkey) {
+  /* partialFrom·highlight 를 비교할 값으로 바꾼다. 범주 축은 그 범주의 순서, 시간·수 축은 그 값이다. 못 찾으면 null */
+  function xPos(v, rows, xtype, xkey) {
     if (v === undefined || v === null) return null;
     if (xtype === "time") { const d = parseDate(v); return d ? d.getTime() : null; }
     if (xtype === "linear") return num(v);
@@ -2768,8 +2774,8 @@ window.Armatura = Armatura;
         return hor ? { x: Math.min(a, b), y: bandPos, w: Math.abs(b - a), h: thick } : { x: bandPos, y: Math.min(a, b), w: thick, h: Math.abs(b - a) };
       }
       function endSide(pos) { return hor ? (pos ? "right" : "left") : (pos ? "top" : "bottom"); }
-      function mkBar(parent, rc, s, end, partial) {
-        const p = svg("path", { d: barPath(r1(rc.x), r1(rc.y), r1(rc.w), r1(rc.h), R, end), class: `ui-chart__bar${partial ? " ui-chart__mark--partial" : ""}`, "data-c": s.color }, parent);
+      function mkBar(parent, rc, s, end, partial, color) {
+        const p = svg("path", { d: barPath(r1(rc.x), r1(rc.y), r1(rc.w), r1(rc.h), R, end), class: `ui-chart__bar${partial ? " ui-chart__mark--partial" : ""}`, "data-c": color || s.color }, parent);
         const f = fillFor(s); if (f) p.style.fill = f;
         return p;
       }
@@ -2789,11 +2795,13 @@ window.Armatura = Armatura;
           const x0 = bandStart + bandLen * bi + (bandLen - cluster) / 2;
           vis.forEach((s, si) => {
             const v = val(r, s);
-            const entry = { band: bi, si, s, v, nodes: [] };
+            /* highlight 는 계열이 하나일 때만 그 막대를 key 로 칠한다. 계열이 여럿이면 한 칸에 key 가 여럿 생겨 무시한다 */
+            const color = r.highlight && data.series.length === 1 ? "key" : s.color;
+            const entry = { band: bi, si, s, v, color, nodes: [] };
             const pos = bandStart + bandLen * bi + (bandLen - cluster) / 2 + si * (bw + GAP);
             if (v !== null && v !== 0) {
               const rc = rectFor(pos, bw, 0, v);
-              entry.nodes.push(mkBar(gMarks, rc, s, endSide(v > 0), r.partial && s.role !== "comparison"));
+              entry.nodes.push(mkBar(gMarks, rc, s, endSide(v > 0), r.partial && s.role !== "comparison", color));
               entry.rc = rc;
               entry.tip = { x: hor ? (v > 0 ? rc.x + rc.w : rc.x) : rc.x + rc.w / 2, y: hor ? rc.y + rc.h / 2 : (v > 0 ? rc.y : rc.y + rc.h) };
             } else entry.tip = { x: hor ? vpx(0) : pos + bw / 2, y: hor ? pos + bw / 2 : vpx(0) };
@@ -2873,7 +2881,7 @@ window.Armatura = Armatura;
         describe(i) {
           const en = ents[i], row = rows[en.band];
           if (!stackMode) {
-            return { title: tipTitle(row), rows: [{ label: en.s.label, color: en.s.color, short: fmt.short(en.v), exact: fmt.exact(en.v) }] };
+            return { title: tipTitle(row), rows: [{ label: en.s.label, color: en.color, short: fmt.short(en.v), exact: fmt.exact(en.v) }] };
           }
           const out = [], t = totals[en.band];
           vis.forEach(s => {

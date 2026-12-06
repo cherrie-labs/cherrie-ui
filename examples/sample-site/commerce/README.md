@@ -15,8 +15,8 @@
 
 | 파일 | 화면 | 쓰는 컴포넌트 |
 | --- | --- | --- |
-| `index.html` | 오늘 현황. 출고 마감 기준의 제목(마감 전·후, 주말을 건너뛴 다음 출고일), 어제 같은 시각과 견준 요약 숫자(한 면 묶음, 줄인 꼴), 확인이 필요한 주문, 30일 주문 차트(오늘 막대는 집계 중), 많이 팔린 상품(상품 사진이 붙은 순위 목록), 오래 기다린 출고 준비 주문. 767px 이하에서는 「송장 목록 받기」·「출고 처리 시작」이 본문 바닥 ActionBar로 내려간다 | AppShell, SidebarNav, MobileNav, Drawer, Heading, Button, ActionBar, Stat(`--joined`, `data-format="compact"`), Chart(막대·스파크라인, `role: "current"`, `partialFrom`), AspectRatio(상품 사진), Avatar(머리글자), Grid, Section, List, Badge, Table, EmptyState, Banner, Skeleton, Toast |
-| `orders.html` | 주문 목록. 묶음(전체·처리 필요·진행 중·끝난 주문), 상태 거르기, 검색, 정렬, 쪽 넘김이 있다. 표는 `ui-table--compact`다. 행을 누르면 1024px 이상에서는 앱 틀 상세 칸(비모달)에, 그보다 좁으면 서랍에 상세와 처리 기록이 열린다. 상세 칸이 열린 동안 ↑↓로 행을 옮기면 상세가 따라 바뀐다. 600px보다 좁은 표는 2~3줄 목록 행으로 쌓이고(1행 주문 번호·상태·금액, 2행 상품·주문 일시), 상태 칩은 「필터 N」 단추 뒤 BottomSheet로 접힌다. 상태마다 다른 동작(송장 등록, 입금 확인, 취소 승인과 되돌리기 등)이 있고, 여러 건을 골라 한 번에 출고한다. 검색 옆의 새로고침 단추는 아이콘뿐이라 Tooltip으로 이름을 보이고, 서랍의 배송지 머리에는 명세서·라벨 출력을 ButtonGroup으로 붙였으며, 송장 번호 복사 단추에도 Tooltip이 붙는다 | DataTable(`th[data-narrow]`, `setCurrent`), FilterBar(`data-narrow="sheet"`), BottomSheet, AppShell 상세 칸, SegmentedControl, Tag(거르기), Checkbox, Pagination, Tooltip, ButtonGroup, Drawer, Alert, MetadataList, Table, Timeline, Dialog, Select, TextField, FieldValidate, Toast |
+| `index.html` | 오늘 현황. 출고 마감 기준의 제목(마감 전·후, 주말을 건너뛴 다음 출고일), 어제 같은 시각과 견준 요약 숫자(한 면 묶음, 줄인 꼴), 확인이 필요한 주문, 30일 주문 차트(오늘 막대는 집계 중), 많이 팔린 상품(상품 사진이 붙은 순위 목록), 오래 기다린 출고 준비 주문. 767px 이하에서는 「송장 목록 받기」·「출고 처리 시작」이 본문 바닥 ActionBar로 내려간다 | AppShell, SidebarNav, MobileNav, Drawer, Heading, Button, ActionBar, Stat(`--joined`, `data-format="compact"`), Chart(막대·스파크라인, `highlight`, `partialFrom`), AspectRatio(상품 사진), Avatar(머리글자), Grid, Section, List, Badge, Table, EmptyState, Banner, Skeleton, Toast |
+| `orders.html` | 주문 목록. 묶음(전체·처리 필요·진행 중·끝난 주문), 상태 거르기, 검색, 정렬, 쪽 넘김이 있다. 표는 `ui-table--compact`다. 행을 누르면 1024px 이상에서는 앱 틀 상세 칸(비모달)에, 그보다 좁으면 서랍에 상세와 처리 기록이 열린다. 상세 칸이 열린 동안 ↑↓로 행을 옮기면 상세가 따라 바뀐다. 600px보다 좁은 표는 2~3줄 목록 행으로 쌓이고(1행 주문 번호·상태·금액, 2행 상품·주문 일시), 상태 칩은 「필터 N」 단추 뒤 BottomSheet로 접힌다. 넓은 폭에서는 상태 칩이 검색 칸 옆 한 줄에 드는 만큼만 보이고 나머지는 +N 뒤에 접힌다(OverflowList). 상태마다 다른 동작(송장 등록, 입금 확인, 취소 승인과 되돌리기 등)이 있고, 여러 건을 골라 한 번에 출고한다. 검색 옆의 새로고침 단추는 아이콘뿐이라 Tooltip으로 이름을 보이고, 서랍의 배송지 머리에는 명세서·라벨 출력을 ButtonGroup으로 붙였으며, 송장 번호 복사 단추에도 Tooltip이 붙는다 | DataTable(`th[data-narrow]`, `setCurrent`), FilterBar(`data-narrow="sheet"`), OverflowList(상태 칩), BottomSheet, AppShell 상세 칸, SegmentedControl, Tag(거르기), Checkbox, Pagination, Tooltip, ButtonGroup, Drawer, Alert, MetadataList, Table, Timeline, Dialog, Select, TextField, FieldValidate, Toast |
 | `products.html` | 상품과 재고. 옵션별 재고를 행 펼치기로 본다. 품절·일부 품절·재고 부족·주문 제작·판매 중지 상태가 있다 | DataTable(펼침 행), Alert, Badge, Table(겹친 표), Code |
 | `settings.html` | 상점 정보 폼, 알림 스위치, 상점 닫기와 열기 | Container, FormLayout, TextField, Select, FieldValidate, Switch, List, Dialog, Spinner, Banner, Toast |
 
@@ -120,7 +120,7 @@ npx esbuild entry.mjs --bundle --format=iife --global-name=SampleFaker --minify 
 - 주문 상태 배지를 뜻에 맞췄다. 입금 대기·재고 대기(외부를 기다림)는 중립, 출고 준비·제작 중·부분 출고·배송 중은 info, 취소 요청·반품 요청·배송 지연(운영자 조치)은 warning, 입금 기한 지남·주소 확인 필요(막힘)는 danger, 배송 완료는 success다. 상세의 경고 상자도 warning·danger 상태에만 뜬다.
 - 사이드바 「주문 24」와 오늘 현황 「확인이 필요한 주문 26」이 달랐다. 앞은 「처리 필요」 묶음만, 뒤는 거기에 배송 지연을 더해 셌기 때문이다. 배송 지연을 「처리 필요」 묶음으로 옮기고 세 곳이 모두 `App.needsAction`으로 센다.
 - 오늘 현황 숫자를 한 면 묶음(`ui-stat-group--joined`)으로 묶고 정밀도를 `data-format="compact"` 하나로 맞췄다. 전에는 「이번 달 매출」만 줄인 꼴이고 나머지는 천 단위 쉼표였다. 정확한 값은 숫자의 `title`에 남는다. 390px에서는 두 열이다.
-- 30일 주문 차트와 스파크라인을 지금 계열(`role: "current"`, key 색)로 그리고, 오늘 막대는 집계 중(`partialFrom`)으로 옅게 그린다.
+- 30일 주문 차트와 스파크라인은 계열이 하나라 `data-1`로 그린다. 오늘 막대 하나만 `highlight`로 key 색이고, 집계 중(`partialFrom`)이라 옅다.
 - 주문 목록 제목 아래의 위치 안내(「오른쪽에 열립니다」, 「왼쪽 상자로」)를 지웠다. 상세는 화면 폭에 따라 칸이나 서랍으로 열려 위치 낱말이 맞지 않는다.
 - 767px 이하에서 상단 막대의 메뉴 단추 대신 아래 탭 막대(MobileNav) 네 칸으로 화면을 오간다.
 - 운영자 아바타의 인물 사진을 걷고 머리글자(「김」)만 둔다.
