@@ -8432,6 +8432,16 @@ window.Armatura = Armatura;
       fig.appendChild(img); fig.appendChild(cap);
       p.parentNode.replaceChild(fig, p);
     });
+    /* 글 사이 그림과 링크의 제목(title)은 말풍선에만 보여 휴대폰에서 읽을 수 없다.
+       제목을 지우고 요소 바로 뒤에 「(설명)」 글자로 붙인다. 링크 글자와 같은 제목은 그냥 지운다 */
+    [].forEach.call(el.querySelectorAll("img[title], a[title]"), node => {
+      const t = node.getAttribute("title").trim();
+      node.removeAttribute("title");
+      if (!t || t === node.textContent.trim()) return;
+      const note = mk("span", "ui-prose__title-note");
+      note.textContent = ` (${t})`;
+      node.parentNode.insertBefore(note, node.nextSibling);
+    });
     /* 코드 블록: mermaid 는 뷰어로, 나머지는 CodeBlock 으로 */
     [].forEach.call(el.querySelectorAll("pre > code"), code => {
       const pre = code.parentNode;

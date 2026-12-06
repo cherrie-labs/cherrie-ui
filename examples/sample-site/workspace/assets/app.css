@@ -83,8 +83,11 @@
     #issues .ui-table--stack > tbody > tr > [data-col="prio"] { order: 6; }
     #issues .ui-table--stack > tbody > tr > [data-col="due"] { order: 7; }
     #issues .ui-table--stack > tbody > tr > :is([data-col="no"], [data-col="prio"], [data-col="due"], [data-col="who"]) { margin-top: 0; font: var(--type-body-sm); color: var(--text-2); }
-    #issues .ui-table--stack > tbody > tr > :is([data-col="prio"], [data-col="due"], [data-col="who"])::before,
-    #issues .ui-table--stack > tbody > tr > [data-col="title"] > .ui-table__sub::before { content: "·"; margin-inline: var(--space-6); color: var(--text-3); }
+    /* 구분점은 앞 칸 끝(::after)에 붙인다. 뒤 칸이 다음 줄로 넘어가도 점이 줄 머리에 혼자 오지 않고 앞 줄 끝에 남는다.
+       Table 이 칸 앞(::before)에 붙이는 점은 끈다. 그대로 두면 점이 두 번 찍힌다 */
+    #issues .ui-table--stack > tbody > tr > :is([data-col="prio"], [data-col="due"], [data-col="who"])::before { content: none; }
+    #issues .ui-table--stack > tbody > tr > :is([data-col="no"], [data-col="prio"], [data-col="due"])::after,
+    #issues .ui-table--stack > tbody > tr > [data-col="title"] > .ui-table__sub::after { content: "·"; margin-inline: var(--space-6); color: var(--text-3); }
     #issues .ui-table--stack > tbody > tr > [data-col="prio"] .ui-icon { display: none; }
     #issues .ui-table--stack > tbody > tr > [data-col="due"] .ui-badge { height: auto; padding: 0; background: none; box-shadow: none; font: inherit; }
     #issues .ui-table--stack > tbody > tr > [data-col="due"] .ui-badge :is(.ui-badge__dot, .ui-icon) { display: none; }
@@ -114,9 +117,9 @@
   .app-board__cards { display: grid; gap: var(--space-8); list-style: none; margin: 0; padding: var(--space-2); min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
   .app-board__col > .ui-btn { flex: none; }
   .app-card { display: grid; gap: var(--space-8); text-decoration: none; color: inherit; }
-  /* 카드 바닥: 우선순위 · 마감 배지 · 아바타(늘 오른쪽 끝) */
+  /* 카드 바닥 한 줄: 우선순위 · 마감 배지 · 아바타(늘 오른쪽 끝). 담당자 이름은 메타 줄(「APP-25 · 프로젝트 · 담당 이름」)에 글자로 둔다 */
   .app-card__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); }
-  .app-card__foot > .app-who { margin-inline-start: auto; }
+  .app-card__foot > .ui-avatar { margin-inline-start: auto; }
 
   /* 이슈 상세 서랍 */
   .app-detail { display: grid; gap: var(--space-24); }

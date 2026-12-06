@@ -14,8 +14,11 @@
     })[c]);
   }
 
-  /* 글 날짜는 한 꼴로: 2026년 11월 28일 */
-  function day(t) { return F().date(t, "long"); }
+  /* 날짜는 쪽마다 한 꼴로: 같은 해면 「11월 28일」, 해가 다르면 「2025년 11월 28일」(Armatura.format.day).
+     댓글 시각(relative)이 하루가 넘으면 같은 꼴이 되어, 글 날짜와 댓글 날짜가 한 쪽에서 갈리지 않는다.
+     「지금」은 데이터의 NOW 다(boot 가 채운다) */
+  let NOW = null;
+  function day(t) { return F().day(t, NOW); }
   function iso(t) { return new Date(t).toISOString(); }
 
   /* 화면 안 링크가 시나리오를 잃지 않게 한다 */
@@ -139,6 +142,7 @@
         slot.setAttribute("aria-busy", "true");
         slot.innerHTML = loading;
         window.BlogData.load(scenario).then(data => {
+          NOW = data.NOW;
           slot.removeAttribute("aria-busy");
           render(data, slot);
           keepScenario(slot);

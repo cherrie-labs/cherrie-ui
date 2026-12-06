@@ -121,13 +121,15 @@
     if (iss.due === today) return "today";
     return "";
   }
-  /* form "short": 보드 카드처럼 좁은 자리. 지난 마감도 날짜를 보이는 글자로 쓴다(「12-03(수) 마감 · 2일 지남」) */
+  /* 지난 마감은 「12-02(수) · 2일 지남」이다.
+     form "short"(보드 카드처럼 좁은 자리)는 기본 꼴보다 짧게 「오늘」「2일 지남」만 둔다. 카드 바닥이 한 줄(우선순위 · 마감 · 아바타)에 들어간다.
+     줄인 날짜는 title 말풍선에 두지 않는다. 카드를 누르면 열리는 상세의 마감일 칸에 글자로 보이고, 낭독기에는 배지 안 숨은 글자로 읽힌다 */
   function due(iss, today, form) {
     if (!iss.due) return '<span class="ui-text ui-text--muted">없음</span>';
     const st = dueState(iss, today);
     if (st === "overdue") {
       const days = Math.round((Date.parse(today) - Date.parse(iss.due)) / 86400000);
-      if (form === "short") return `<span class="ui-badge ui-badge--danger"><i class="ui-icon" data-icon="warning"></i>${dayLabel(iss.due)} 마감 · ${days}일 지남</span>`;
+      if (form === "short") return `<span class="ui-badge ui-badge--danger"><i class="ui-icon" data-icon="warning"></i>${days}일 지남<span class="ui-sr-only">, 마감 ${dayLabel(iss.due)}</span></span>`;
       return `<span class="ui-badge ui-badge--danger"><i class="ui-icon" data-icon="warning"></i>${dayLabel(iss.due)} · ${days}일 지남</span>`;
     }
     if (st === "today") return `<span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>${form === "short" ? "오늘" : "오늘 마감"}</span>`;
