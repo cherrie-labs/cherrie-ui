@@ -72,6 +72,16 @@
       <input class="ui-input" id="tf-search" type="search" placeholder="프로젝트 이름으로 찾기">
     </div>
   </div>
+
+  <div class="ui-field ui-field--short">
+    <label class="ui-field__label" for="tf-zip">우편번호</label>
+    <input class="ui-input" id="tf-zip" inputmode="numeric" autocomplete="postal-code">
+  </div>
+
+  <div class="ui-field ui-field--medium">
+    <label class="ui-field__label" for="tf-tel">휴대폰 번호</label>
+    <input class="ui-input" id="tf-tel" type="tel" autocomplete="tel">
+  </div>
 </div>
 <script>
 document.getElementById('pv-form').addEventListener('submit', e => {

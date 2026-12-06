@@ -16,6 +16,10 @@
   /* 앱 틀 밖에서 main 의 마지막 자식이면 main 의 아래 여백을 음수 여백으로 지워, 끝까지 내렸을 때도 바닥(다음 구역의 윗선)에 붙는다.
      main 은 자기 아래 여백을 --page-bottom 으로 알려 준다(없으면 0). 위로 1px 겹쳐, 바로 위 목록·아코디언의 아랫선과 막대 윗선이 두 줄로 보이지 않게 한다 */
   main:not(.ui-app-shell__main) > .ui-action-bar:last-child { margin-top: -1px; margin-bottom: calc(-1 * var(--page-bottom, 0px)); }
+  /* 쪽 틀(ui-page)의 마지막 자식이면 쪽의 아래 여백(--page-pad-bottom)과 좌우 여백(--page-gutter)만큼 음수 여백을 준다.
+     줄이 화면 가장자리까지 닿고, 끝까지 내렸을 때 바닥(다음 구역의 윗선)에 붙는다. 위 main 규칙보다 먼저다(main 이 ui-page 여도).
+     앱 틀 본문 안의 ui-page 는 아래 여백이 없어 이 규칙을 걸지 않는다(아래 @container 규칙) */
+  :not(.ui-app-shell__main) > .ui-page > .ui-action-bar:last-child { margin: -1px calc(-1 * var(--page-gutter)) calc(-1 * var(--page-pad-bottom)); }
   .ui-action-bar > .ui-btn { flex: 1 1 0; min-width: 0; --_h: var(--control-lg); --_px: var(--space-20); font-size: var(--type-title-size); }
   /* 화면 아래에 고정된 탭 막대(MobileNav --fixed)가 있으면 그 위에 선다. 탭 막대 높이 = bar(56px) + 위 선 1px + 안전 영역.
      안전 영역은 탭 막대가 이미 비우므로 이 줄의 아래 여백에서는 뺀다 */
@@ -36,4 +40,6 @@
   .ui-app-shell__main .ui-action-bar > .ui-btn { flex: 1 1 0; min-width: 0; --_h: var(--control-lg); --_px: var(--space-20); font-size: var(--type-title-size); }
   /* 본문 좌우 여백(--page-gutter)·아래 여백(--page-pad-bottom)만큼 음수 여백을 준다. 줄이 본문 가장자리까지 닿고, 끝까지 내렸을 때 아래 여백 위에 떠 있지 않다 */
   .ui-app-shell__main > .ui-action-bar { margin: var(--space-24) calc(-1 * var(--page-gutter)) calc(-1 * var(--page-pad-bottom)); }
+  /* 앱 틀 본문 안 쪽 틀의 마지막 자식: 위 간격은 쪽 틀의 gap 이 주고, 좌우·아래는 본문 여백만큼 낸다 */
+  .ui-app-shell__main > .ui-page > .ui-action-bar:last-child { margin: 0 calc(-1 * var(--page-gutter)) calc(-1 * var(--page-pad-bottom)); }
 }

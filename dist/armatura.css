@@ -1071,6 +1071,10 @@ html:has(dialog:modal:is(.ui-overlay, .ui-bottom-sheet, .ui-command-palette, .ui
   /* 앱 틀 밖에서 main 의 마지막 자식이면 main 의 아래 여백을 음수 여백으로 지워, 끝까지 내렸을 때도 바닥(다음 구역의 윗선)에 붙는다.
      main 은 자기 아래 여백을 --page-bottom 으로 알려 준다(없으면 0). 위로 1px 겹쳐, 바로 위 목록·아코디언의 아랫선과 막대 윗선이 두 줄로 보이지 않게 한다 */
   main:not(.ui-app-shell__main) > .ui-action-bar:last-child { margin-top: -1px; margin-bottom: calc(-1 * var(--page-bottom, 0px)); }
+  /* 쪽 틀(ui-page)의 마지막 자식이면 쪽의 아래 여백(--page-pad-bottom)과 좌우 여백(--page-gutter)만큼 음수 여백을 준다.
+     줄이 화면 가장자리까지 닿고, 끝까지 내렸을 때 바닥(다음 구역의 윗선)에 붙는다. 위 main 규칙보다 먼저다(main 이 ui-page 여도).
+     앱 틀 본문 안의 ui-page 는 아래 여백이 없어 이 규칙을 걸지 않는다(아래 @container 규칙) */
+  :not(.ui-app-shell__main) > .ui-page > .ui-action-bar:last-child { margin: -1px calc(-1 * var(--page-gutter)) calc(-1 * var(--page-pad-bottom)); }
   .ui-action-bar > .ui-btn { flex: 1 1 0; min-width: 0; --_h: var(--control-lg); --_px: var(--space-20); font-size: var(--type-title-size); }
   /* 화면 아래에 고정된 탭 막대(MobileNav --fixed)가 있으면 그 위에 선다. 탭 막대 높이 = bar(56px) + 위 선 1px + 안전 영역.
      안전 영역은 탭 막대가 이미 비우므로 이 줄의 아래 여백에서는 뺀다 */
@@ -1091,6 +1095,8 @@ html:has(dialog:modal:is(.ui-overlay, .ui-bottom-sheet, .ui-command-palette, .ui
   .ui-app-shell__main .ui-action-bar > .ui-btn { flex: 1 1 0; min-width: 0; --_h: var(--control-lg); --_px: var(--space-20); font-size: var(--type-title-size); }
   /* 본문 좌우 여백(--page-gutter)·아래 여백(--page-pad-bottom)만큼 음수 여백을 준다. 줄이 본문 가장자리까지 닿고, 끝까지 내렸을 때 아래 여백 위에 떠 있지 않다 */
   .ui-app-shell__main > .ui-action-bar { margin: var(--space-24) calc(-1 * var(--page-gutter)) calc(-1 * var(--page-pad-bottom)); }
+  /* 앱 틀 본문 안 쪽 틀의 마지막 자식: 위 간격은 쪽 틀의 gap 이 주고, 좌우·아래는 본문 여백만큼 낸다 */
+  .ui-app-shell__main > .ui-page > .ui-action-bar:last-child { margin: 0 calc(-1 * var(--page-gutter)) calc(-1 * var(--page-pad-bottom)); }
 }
 
 /* ── alert.css ── */
@@ -2844,6 +2850,10 @@ a.ui-card { color: inherit; text-decoration: none; }
 /* ── field.css ── */
 /* Field (TextField · Select 공통 틀) */
 .ui-field { display: grid; gap: var(--gap-tight); min-width: 0; }
+/* 내용이 짧은 칸: 입력 칸 자리만 줄인다. 이름표·도움말·오류는 폼 폭을 그대로 쓴다.
+   --short(field-short 120): 우편번호·수량·연도. --medium(field-medium 240): 전화번호·날짜·금액. 이름·주소·제목은 변형 없이 폼 폭을 다 쓴다 */
+.ui-field--short > :not(.ui-field__label, .ui-field__help, .ui-field__error, .ui-field__count) { width: 100%; max-width: var(--field-short); }
+.ui-field--medium > :not(.ui-field__label, .ui-field__help, .ui-field__error, .ui-field__count) { width: 100%; max-width: var(--field-medium); }
 .ui-field__label { font: var(--type-label); color: var(--text); }
 .ui-field__label .ui-field__opt { font-weight: 400; color: var(--text-3); margin-left: var(--space-4); }
 .ui-field__help { font: var(--type-body-sm); color: var(--text-3); text-wrap: pretty; }
@@ -3715,6 +3725,119 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
     content: ""; position: absolute; left: 50%; top: 50%; translate: -50% -50%;
     width: max(100% + 2px, min(44px, 100% + 2px + 2 * var(--_gap, var(--space-8)))); height: max(100% + 2px, 44px);
   }
+}
+
+/* ── page.css ── */
+/* Page — 쪽 틀(ui-page)·쪽 머리(ui-page-header)·띠(ui-band)·왼쪽 탐색 틀(ui-page-shell).
+   쪽 틀은 쪽의 위·아래·좌우 여백과 큰 덩어리 사이(gap-section)를 준다. 제품 CSS 는 app-main 같은 감싸개를 두지 않는다.
+   data-frame 은 본문 배치만 뜻한다: content(한 열, 기본값) · read(글 본문 measure + 옆 칸) · bands(화면 폭 띠).
+   겉 틀(AppShell · TopNav · ui-page-shell)은 data-frame 이 아니라 어떤 부품을 쓰느냐로 정한다 */
+
+/* 좌우 여백은 Container · TopNav · AppShell 본문과 같은 식이다. 1440px TopNav 사이트에서 상표와 쪽 제목이 x=120 에서 만난다.
+   ui-page 자신이 컨테이너(ui-page)라, 안쪽 배치가 화면이 아니라 쪽 폭으로 접힌다 */
+.ui-page {
+  container: ui-page / inline-size;
+  display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--gap-section); min-width: 0;
+  padding: var(--page-pad-top) max(var(--page-gutter), calc((100% - var(--content-max)) / 2)) var(--page-pad-bottom);
+}
+.ui-page__body { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--gap-section); min-width: 0; }
+.ui-page__aside { min-width: 0; }
+/* 앱 틀 본문 안: 본문(ui-app-shell__main)이 이미 같은 식으로 여백을 준다. 여백을 두 번 얹지 않고 배치만 준다 */
+.ui-app-shell__main > .ui-page { padding: 0; }
+/* 쪽 하나만 본문 폭 제한을 푼다(data-width="full"). 열이 많은 업무 표가 넓은 화면을 끝까지 쓴다.
+   앱 틀 안에서는 본문의 여백 식이 앱 틀의 본문 폭(--_content)을 읽으므로, 본문 여백을 쪽 여백 하나로 바꾼다. 상단 막대는 그대로다 */
+.ui-app-shell__main:has(> .ui-page[data-width="full"]) { padding-inline: var(--page-gutter); }
+
+/* 읽는 쪽(read): 본문(measure)과 옆 칸(side-width)을 한 묶음으로 시작선에 붙인다. 옆 칸은 본문 오른쪽 끝에서 gap-aside 떨어진다.
+   쪽 안쪽 폭이 measure 최소(608) + gap-aside + side-width 이상이면 옆 칸을 두고, 본문은 608~680 사이에서 남는 폭을 갖는다.
+   첫 두 줄(쪽 머리 · 본문)을 옆 칸이 함께 차지해, 목차가 쪽 머리 높이에서 시작해 본문 끝까지 따라온다 */
+.ui-page[data-frame="read"] {
+  grid-template-columns: minmax(0, var(--measure)) var(--side-width); grid-template-rows: auto auto;
+  justify-content: start; column-gap: var(--gap-aside);
+}
+.ui-page[data-frame="read"]:not(:has(> .ui-page-header)) { grid-template-rows: auto; }
+.ui-page[data-frame="read"] > * { grid-column: 1; }
+.ui-page[data-frame="read"] > .ui-page__aside { grid-column: 2; grid-row: 1 / -1; --_folded: 0; }
+/* 쪽 안쪽 폭 896px 미만: 옆 칸이 쪽 머리 바로 아래, 본문 위로 온다. 목차는 접힌 한 줄이 된다(TableOfContents 스크립트가 --_folded 를 읽는다) */
+@container ui-page (max-width: 895.98px) {
+  .ui-page[data-frame="read"] > * { grid-column: 1 / -1; }
+  .ui-page[data-frame="read"] > .ui-page-header { order: -2; }
+  .ui-page[data-frame="read"] > .ui-page__aside { grid-column: 1 / -1; grid-row: auto; order: -1; --_folded: 1; }
+}
+/* 앱 틀 본문은 상단 막대 아래에서 스크롤하는 상자다. 목차는 본문 위 여백(page-pad-top) 높이에 멈춘다 */
+.ui-app-shell__main .ui-page__aside .ui-toc--sticky { --_top: var(--page-pad-top); max-height: calc(100dvh - var(--bar) - var(--page-pad-top) - var(--page-pad-bottom)); }
+
+/* 한 열 폼(FormLayout)은 쪽 틀 안에서 글 끝선(measure)에서 멈춘다. 쪽 틀 밖의 폼은 놓인 상자 폭을 그대로 쓴다 */
+.ui-page .ui-form-layout { max-width: var(--measure); }
+
+/* 띠 쪽(bands): 쪽 틀은 여백과 간격을 두지 않는다. 띠 사이 간격은 띠의 안쪽 위아래 여백(band-pad)이 준다 */
+.ui-page[data-frame="bands"] { padding: 0; gap: 0; }
+
+/* 띠(ui-band): 화면 폭 전체를 쓰는 가로 구역. 띠 안의 내용은 content-max 안에 놓인다.
+   띠 제목 묶음 ↔ 띠 내용은 gap-section 이다. 띠 제목 묶음은 ui-page-header 를 쓴다 */
+.ui-band {
+  display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--gap-section); min-width: 0;
+  padding: var(--band-pad) max(var(--page-gutter), calc((100% - var(--content-max)) / 2));
+}
+/* 바탕이 바뀌는 띠. 바탕이 바뀌는 곳에서만 위아래 여백을 모두 둔다 */
+.ui-band--subtle { background: var(--bg-subtle); }
+/* 바탕이 같은 띠가 이어지면 둘째 띠의 위 여백을 접는다. 내용 사이가 band-pad 한 번이다 */
+.ui-band:not(.ui-band--subtle) + .ui-band:not(.ui-band--subtle),
+.ui-band--subtle + .ui-band--subtle { padding-top: 0; }
+
+/* 쪽 머리(ui-page-header): 자리 넷.
+   1 경로(Breadcrumb) 또는 작은 라벨(__label) — 아래로 gap-item
+   2 제목 줄(__row): 제목(__title, heading-page) + 배지, 오른쪽 끝에 동작(__actions). 제목 ↔ 배지 ↔ 동작 gap-item
+   3 설명(__desc, copy-lead, text-2, measure 에서 멈춘다) — 제목에서 gap-tight
+   4 메타 줄(__meta) 또는 쪽 사이 탭 — 위로 gap-group
+   아래 여백은 없다. 쪽 머리와 첫 덩어리 사이는 ui-page 의 gap 이 준다.
+   넓을 때는 자리마다 한 줄이다. 520px 미만이면 제목 줄을 풀어(display: contents) 동작 단추만 설명 뒤 줄로 보낸다 */
+.ui-page-header {
+  container: ui-page-header / inline-size;
+  display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--gap-item); min-width: 0;
+}
+.ui-page-header > * { flex: 0 0 100%; min-width: 0; margin: 0; }
+.ui-page-header__label { font: var(--type-caption); color: var(--text-2); }
+.ui-page-header__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap-item); min-width: 0; }
+.ui-page-header > .ui-page-header__row:not(:first-child) { margin-top: var(--gap-item); }
+.ui-page-header__title { margin: 0; min-width: 0; font: var(--heading-page); letter-spacing: var(--heading-page-tracking); color: var(--text); text-wrap: balance; }
+/* 동작 단추 자리의 글자 크기를 정해 둔다: 혼자 놓인 링크가 바깥 글자 크기를 받지 않게 */
+.ui-page-header__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap-item); margin-inline-start: auto; font: var(--type-label); }
+.ui-page-header__desc { margin-top: var(--gap-tight); max-width: var(--measure); font: var(--copy-lead); color: var(--text-2); }
+.ui-page-header__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--gap-item); margin-top: var(--gap-group); font: var(--type-body-sm); color: var(--text-2); }
+/* 동작을 설명 아래 줄에 두는 모양(spacious 쪽 머리, 띠 제목 묶음): __actions 를 제목 줄 밖, 설명 뒤에 둔다 */
+.ui-page-header > .ui-page-header__actions { margin-top: var(--gap-group); margin-inline-start: 0; }
+@container ui-page-header (max-width: 519.98px) {
+  .ui-page-header > .ui-page-header__row { display: contents; }
+  .ui-page-header > .ui-page-header__row > * { flex: 0 1 auto; }
+  .ui-page-header > .ui-page-header__row:not(:first-child) > :not(.ui-page-header__actions) { margin-top: var(--gap-item); }
+  .ui-page-header > .ui-page-header__row > .ui-page-header__actions { order: 1; flex: 0 0 100%; margin-inline-start: 0; margin-top: var(--gap-group); }
+  .ui-page-header > .ui-page-header__meta { order: 2; }
+}
+
+/* 왼쪽 탐색 틀(ui-page-shell): TopNav --full 아래에 왼쪽 탐색(side-width) + 쪽 틀을 놓는다(공개 문서 사이트).
+   탐색은 상단 막대 아래에 붙어 따라오고, 길면 탐색 안에서 스크롤한다. 바탕은 AppShell 사이드와 같은 bg-side 다.
+   탐색 항목 글자가 상단 막대 상표와 같은 x(page-gutter)에서 시작한다: 사이드바 좌우 여백 = 쪽 여백 − 항목 안쪽 여백(8).
+   768px 미만에서는 탐색이 서랍으로 간다: 탐색 칸을 숨기고, 상단 막대 메뉴 단추가 여는 왼쪽 서랍(Drawer)이 같은 나무를 보인다 */
+.ui-page-shell { display: grid; grid-template-columns: var(--side-width) minmax(0, 1fr); align-items: start; min-width: 0; }
+.ui-page-shell__nav {
+  position: sticky; top: var(--bar); height: calc(100dvh - var(--bar)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+  background: var(--bg-side);
+}
+.ui-page-shell__nav .ui-sidebar { width: auto; min-height: 100%; padding-inline: calc(var(--page-gutter) - var(--space-8)); background: none; border-right: 0; }
+/* 회색 바탕 위 항목은 AppShell 사이드와 같은 모양이다. hover 는 bg-side-hover, 현재 위치는 흰 면 + 옅은 그림자 + 1px 고리 */
+@media (hover: hover) {
+  .ui-page-shell__nav :is(.ui-sidebar__item, .ui-sidebar__sublink):hover { background: var(--bg-side-hover); }
+}
+.ui-page-shell__nav :is(.ui-sidebar__item, .ui-sidebar__sublink):active { background: var(--surface-pressed); }
+.ui-page-shell__nav :is(.ui-sidebar__item, .ui-sidebar__sublink)[aria-current="page"] {
+  background: var(--surface); color: var(--text); box-shadow: var(--shadow-xs), 0 0 0 1px var(--border);
+}
+.ui-page-shell__nav .ui-sidebar__item[aria-current="page"] .ui-sidebar__count { color: var(--text-2); }
+.ui-page-shell > .ui-page { min-width: 0; }
+@media (max-width: 767.98px) {
+  .ui-page-shell { grid-template-columns: minmax(0, 1fr); }
+  .ui-page-shell__nav { display: none; }
 }
 
 /* ── pagination.css ── */

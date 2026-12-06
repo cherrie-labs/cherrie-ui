@@ -20,6 +20,7 @@
       "dialog.css",
       "drawer.css",
       "icon.css",
+      "page.css",
       "section-summary.css",
       "sidebar.css",
       "zz-reduced-motion.css"
@@ -62,6 +63,7 @@
       "drawer.css",
       "field.css",
       "icon.css",
+      "page.css",
       "section-summary.css",
       "section.css",
       "sidebar.css",
@@ -1260,6 +1262,50 @@
     ],
     "icons": []
   },
+  "Page": {
+    "css": [
+      "00-base.css",
+      "action-bar.css",
+      "app-shell.css",
+      "badge.css",
+      "breadcrumb.css",
+      "button.css",
+      "card.css",
+      "dialog.css",
+      "drawer.css",
+      "field.css",
+      "grid.css",
+      "icon.css",
+      "mobile-nav.css",
+      "page.css",
+      "prose.css",
+      "section-summary.css",
+      "section.css",
+      "sidebar.css",
+      "table-of-contents.css",
+      "table.css",
+      "top-nav.css",
+      "zz-reduced-motion.css"
+    ],
+    "js": [
+      "01-icons.js",
+      "app-shell.js",
+      "drawer.js",
+      "mobile-nav.js",
+      "sidebar.js",
+      "table-of-contents.js",
+      "top-nav.js"
+    ],
+    "icons": [
+      "arrow-left",
+      "caret-down",
+      "caret-right",
+      "list",
+      "plus",
+      "trash",
+      "x"
+    ]
+  },
   "Pagination": {
     "css": [
       "00-base.css",
@@ -1590,10 +1636,13 @@
   "TableOfContents": {
     "css": [
       "00-base.css",
+      "app-shell.css",
       "code-block.css",
       "heading.css",
       "icon.css",
+      "page.css",
       "prose.css",
+      "section-summary.css",
       "table-of-contents.css",
       "text.css",
       "zz-reduced-motion.css"
@@ -1700,6 +1749,7 @@
       "icon.css",
       "link.css",
       "list.css",
+      "page.css",
       "section-summary.css",
       "section.css",
       "segmented.css",
@@ -1749,6 +1799,7 @@
       "icon.css",
       "link.css",
       "list.css",
+      "page.css",
       "progress.css",
       "section-summary.css",
       "section.css",
@@ -1856,6 +1907,7 @@
       "link.css",
       "menu.css",
       "metadata-list.css",
+      "page.css",
       "pagination.css",
       "section-summary.css",
       "section.css",
@@ -1914,6 +1966,7 @@
       "list.css",
       "menu.css",
       "mobile-nav.css",
+      "page.css",
       "section-summary.css",
       "section.css",
       "select.css",

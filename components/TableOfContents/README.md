@@ -37,6 +37,7 @@ Armatura.toc.fromHeadings(toc, document.getElementById("view"));
 ## 좁은 폭
 
 - `data-fold="1200"`이면 화면 폭이 1200px보다 좁을 때 접힌다(`data-folded`). `ui-toc--fold`는 폭과 상관없이 늘 접힌다.
+- 읽는 쪽 틀의 옆 칸(`.ui-page[data-frame="read"] > .ui-page__aside`) 안에 두면 `data-fold` 없이 쪽 틀이 접힘을 정한다. 쪽 안쪽 폭이 896px보다 좁으면 접혀 본문 위로 오고, 쪽 틀 폭이 바뀔 때마다 다시 본다(`Page`). 앱 틀 본문 안에서는 목차가 본문 위 여백(`page-pad-top`) 높이에 멈춘다.
 - 접힌 목차는 테두리 상자 안의 단추 한 줄이다. 단추에는 목차 이름, 「·」 뒤에 지금 읽는 절 이름(말줄임), 갈매기가 놓인다. 누르면 목록이 단추 아래로 펼쳐지고 갈매기가 180도 돈다.
 - 펼친 목록에서 링크를 누르면 목록이 닫힌다. Esc도 닫고 포커스를 단추로 돌려준다.
 - 접힌 목록의 지금 링크는 선 막대 대신 `accent-soft` 바탕 + `accent-text`다.
@@ -46,7 +47,7 @@ Armatura.toc.fromHeadings(toc, document.getElementById("view"));
 
 - `data-ui="toc"`가 링크의 `#id`가 가리키는 요소를 찾아, 스크롤할 때마다 기준선을 지난 마지막 절을 지금 절로 고른다. 기준선은 `data-offset`(px), 없으면 문서의 `scroll-padding-top` + 8px다. `TopNav`가 있는 문서는 `scroll-padding-top`이 `--bar`라 따로 줄 것이 없다.
 - 쪽 끝까지 내려오면 화면 안에 들어온 마지막 절을 고른다. 마지막 절이 짧아도 목차의 마지막 항목이 켜진다.
-- 창이 아니라 상자 안에서 스크롤하면 `data-scroll-target="상자 id"`를 단다.
+- 창이 아니라 상자 안에서 스크롤하면 `data-scroll-target="상자 id"`를 단다. 앱 틀 본문(`ui-app-shell__main`) 안의 목차는 따로 달지 않아도 본문을 스크롤 상자로 쓴다.
 - 지금 절이 바뀌면 `ui-toc:change`(`detail.id`, `detail.link`)가 오른다.
 - 명령형: `Armatura.toc.build(el, [{ id, label, level }])` · `.fromHeadings(el, root, selector)` · `.refresh(el)`(본문이 바뀐 뒤 다시 찾기) · `.open(el)` · `.close(el)`.
 - 키보드: Tab으로 링크를 옮기고 Enter로 그 절로 간다. 접힌 목차는 단추를 Enter·Space로 펼친다.

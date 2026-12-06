@@ -1,0 +1,142 @@
+// 쪽 틀(components/Page)의 좌표를 잰다. 빌드된 tokens.css · components/bundle.css · components/bundle.js 를 쓴다.
+//   node tools/capture/test-page-frame.mjs
+// 1440px AppShell 안 읽는 쪽: 쪽 제목 272, 본문 272~952, 목차 1000~1240. 1200px: 본문 608. 896px 미만 쪽: 목차가 접혀 본문 위로 온다.
+// TopNav 사이트: 상표 x = 쪽 제목 x. ui-page-shell: 상표 x = 탐색 항목 글자 x. 띠: 바탕이 같은 띠의 위 여백 접기.
+// 390px: 쪽 틀 마지막 ActionBar 가 화면 끝까지 닿고, 끝까지 내리면 바닥글 윗선에 붙는다.
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import http from 'node:http';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright-core';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const tokens = await fs.readFile(path.join(root, 'tokens.css'), 'utf8');
+const css = await fs.readFile(path.join(root, 'components/bundle.css'), 'utf8');
+const js = await fs.readFile(path.join(root, 'components/bundle.js'), 'utf8');
+const preview = await fs.readFile(path.join(root, 'components/Page/preview.html'), 'utf8');
+// 미리보기를 그대로 띄운다. CDN 글꼴은 막고, standalone.js 대신 빌드 파일을 넣는다
+const html = preview.replace('<script src="../standalone.js"></script>', '')
+  .replace(/<head\b[^>]*>/i, m => `${m}<style>${tokens}\n${css}</style><script>${js.replace(/<\/script/gi, '<\\/script')}</script>`);
+const server = http.createServer((req, res) => { res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); res.end(req.url.startsWith('/fixture') ? fixtureHtml : html); });
+let fixtureHtml = '';
+await new Promise(r => server.listen(0, '127.0.0.1', r));
+const origin = `http://127.0.0.1:${server.address().port}`;
+const doc = body => `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${tokens}\n${css}\nbody{margin:0}</style><script>${js.replace(/<\/script/gi, '<\\/script')}</script></head><body class="ui-root">${body}</body></html>`;
+
+const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const context = await browser.newContext({ locale: 'ko-KR' });
+await context.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => r.abort());
+const near = (a, b, msg) => assert(Math.abs(a - b) <= 0.5, `${msg}: ${a} ≠ ${b}`);
+async function open(width, url = origin + '/') {
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  await page.setViewportSize({ width, height: 900 });
+  await page.goto(url, { waitUntil: 'load' });
+  await page.waitForTimeout(300);
+  page.errors = errors;
+  return page;
+}
+const box = (page, sel) => page.evaluate(s => { const r = document.querySelector(s).getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width }; }, sel);
+const padLeft = (page, sel) => page.evaluate(s => parseFloat(getComputedStyle(document.querySelector(s)).paddingLeft), sel);
+
+try {
+  // 1440px: 앱 틀 안 읽는 쪽
+  let page = await open(1440);
+  let title = await box(page, '#pf-read .ui-page-header__title');
+  let body = await box(page, '#pf-read .ui-page__body');
+  let aside = await box(page, '#pf-read .ui-page__aside');
+  near(title.left, 272, '1440 쪽 제목 x');
+  near(body.left, 272, '1440 본문 왼쪽'); near(body.right, 952, '1440 본문 오른쪽');
+  near(aside.left, 1000, '1440 목차 왼쪽'); near(aside.right, 1240, '1440 목차 오른쪽');
+  assert(!(await page.$eval('#pf-read .ui-toc', n => n.hasAttribute('data-folded'))), '1440 목차는 접히지 않는다');
+  // TopNav 사이트: 상표 x = 쪽 제목 x = 120
+  const brand = await box(page, '#pf-content .ui-top-nav__brand');
+  title = await box(page, '#pf-content .ui-page-header__title');
+  near(brand.left, 120, '1440 TopNav 상표 x'); near(title.left, brand.left, 'TopNav 쪽 제목 x = 상표 x');
+  // ui-page-shell: 상표 x = 탐색 항목 글자 x(항목 왼쪽 + 안쪽 여백), 쪽 제목 272
+  const shellBrand = await box(page, '#pf-shell .ui-top-nav__brand');
+  const item = await box(page, '#pf-shell .ui-page-shell__nav .ui-sidebar__item');
+  const itemPad = await padLeft(page, '#pf-shell .ui-page-shell__nav .ui-sidebar__item');
+  near(item.left + itemPad, shellBrand.left, 'page-shell 탐색 항목 글자 x = 상표 x');
+  near((await box(page, '#pf-shell .ui-page-header__title')).left, 272, 'page-shell 쪽 제목 x');
+  // 띠: 첫 띠 위 64(regular), 바탕이 같은 둘째 띠 위 0, 바탕이 바뀌는 셋째 띠 위 64
+  const pads = await page.$$eval('#pf-bands .ui-band', bands => bands.map(b => parseFloat(getComputedStyle(b).paddingTop)));
+  assert.deepEqual(pads, [64, 0, 64], `띠 위 여백 ${pads}`);
+  // 짧은 칸·중간 칸
+  near((await box(page, '#pf-ab-name')).width, 240, 'ui-field--medium 입력 칸 폭');
+  near((await box(page, '#pf-ab-year')).width, 120, 'ui-field--short 입력 칸 폭');
+  assert.deepEqual(page.errors, []);
+  await page.close();
+
+  // 1200px: 본문 608, 목차 남는다
+  page = await open(1200);
+  body = await box(page, '#pf-read .ui-page__body');
+  near(body.left, 272, '1200 본문 왼쪽'); near(body.right - body.left, 608, '1200 본문 폭');
+  near((await box(page, '#pf-read .ui-page__aside')).left, 928, '1200 목차 왼쪽');
+  assert(!(await page.$eval('#pf-read .ui-toc', n => n.hasAttribute('data-folded'))), '1200 목차는 접히지 않는다');
+  await page.close();
+
+  // 1000px: 쪽 안쪽 896 미만 → 목차가 접혀 쪽 머리 아래·본문 위에 온다
+  page = await open(1000);
+  aside = await box(page, '#pf-read .ui-page__aside');
+  body = await box(page, '#pf-read .ui-page__body');
+  const head = await box(page, '#pf-read .ui-page-header');
+  assert(await page.$eval('#pf-read .ui-toc', n => n.hasAttribute('data-folded')), '1000 목차가 접힌다');
+  assert(aside.top > head.bottom && aside.bottom < body.top, '접힌 목차는 쪽 머리와 본문 사이');
+  near(aside.left, body.left, '접힌 목차 왼쪽 = 본문 왼쪽'); near(aside.right, body.right, '접힌 목차 오른쪽 = 본문 오른쪽');
+  // 창 폭을 늘리면 다시 펼친다(쪽 틀 폭을 보는 ResizeObserver)
+  await page.setViewportSize({ width: 1440, height: 900 }); await page.waitForTimeout(200);
+  assert(!(await page.$eval('#pf-read .ui-toc', n => n.hasAttribute('data-folded'))), '1440 으로 넓히면 목차가 펼쳐진다');
+  await page.close();
+
+  // 390px: 쪽 머리 동작이 설명 아래로, 쪽 틀 마지막 ActionBar 가 바닥글을 덮지 않는다
+  page = await open(390);
+  const desc = await box(page, '#pf-content .ui-page-header__desc');
+  const actions = await box(page, '#pf-content .ui-page-header__actions');
+  assert(actions.top >= desc.bottom, '520px 미만 쪽 머리: 동작이 설명 아래 줄');
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await page.waitForTimeout(200);
+  const bar = await box(page, '#pf-actionbar .ui-action-bar');
+  const foot = await box(page, '#pf-ab-foot');
+  near(bar.left, 0, '390 ActionBar 왼쪽'); near(bar.right, 390, '390 ActionBar 오른쪽');
+  near(bar.bottom, foot.top, '390 끝까지 내리면 ActionBar 아래 = 바닥글 위');
+  // ui-page-shell: 768px 미만에서 탐색 칸을 숨기고, 상단 막대 메뉴 단추가 왼쪽 서랍을 연다
+  assert.equal(await page.$eval('#pf-shell .ui-page-shell__nav', n => getComputedStyle(n).display), 'none', '390 page-shell 탐색 칸은 숨는다');
+  near((await box(page, '#pf-shell .ui-page-header__title')).left, 16, '390 page-shell 쪽 제목 x');
+  await page.click('#pf-shell .ui-top-nav__toggle');
+  await page.waitForTimeout(400);
+  assert(await page.$eval('#pf-shell-menu', d => d.open), '메뉴 단추가 서랍을 연다');
+  assert(await page.$eval('#pf-shell-menu .ui-sidebar__item[aria-current="page"]', n => n.getBoundingClientRect().width > 0), '서랍 안에 탐색 나무가 보인다');
+  await page.close();
+
+  // 고정 HTML: TopNav 사이트의 읽는 쪽(1440px 본문 120~800, 옆 칸 848~1088), 앱 틀 안 data-width="full"(1920px), 앱 틀 안 ActionBar(700px)
+  fixtureHtml = doc(`
+    <header class="ui-top-nav"><div class="ui-top-nav__inner"><a class="ui-top-nav__brand" id="fx-brand" href="#">상표</a></div></header>
+    <main class="ui-page" data-frame="read" id="fx-read">
+      <header class="ui-page-header"><div class="ui-page-header__row"><h1 class="ui-page-header__title" id="fx-title">제목</h1></div></header>
+      <div class="ui-page__body" id="fx-body"><p>본문</p></div>
+      <aside class="ui-page__aside" id="fx-aside">옆 칸</aside>
+    </main>
+    <div style="height:600px"><div class="ui-app-shell" data-ui="app-shell"><div class="ui-app-shell__grid">
+      <div class="ui-app-shell__side"></div><header class="ui-app-shell__top"></header>
+      <main class="ui-app-shell__main" id="fx-main"><div class="ui-page" data-width="full" id="fx-full"><p>표</p><div class="ui-action-bar" id="fx-bar"><button class="ui-btn ui-btn--primary" type="button">저장</button></div></div></main>
+    </div></div></div>`);
+  page = await open(1440, origin + '/fixture');
+  near((await box(page, '#fx-title')).left, (await box(page, '#fx-brand')).left, 'TopNav 읽는 쪽 제목 x = 상표 x');
+  body = await box(page, '#fx-body'); aside = await box(page, '#fx-aside');
+  near(body.left, 120, 'TopNav 읽는 쪽 본문 왼쪽'); near(body.right, 800, 'TopNav 읽는 쪽 본문 오른쪽');
+  near(aside.left, 848, 'TopNav 읽는 쪽 옆 칸 왼쪽'); near(aside.right, 1088, 'TopNav 읽는 쪽 옆 칸 오른쪽');
+  await page.setViewportSize({ width: 1920, height: 900 }); await page.waitForTimeout(100);
+  const full = await box(page, '#fx-full');
+  near(full.left, 240 + 32, '1920 data-width="full" 쪽 왼쪽'); near(full.right, 1920 - 32, '1920 data-width="full" 쪽 오른쪽');
+  await page.setViewportSize({ width: 700, height: 900 }); await page.waitForTimeout(100);
+  const m = await page.$eval('#fx-bar', el => { const s = getComputedStyle(el); return [s.marginLeft, s.marginRight, s.marginBottom, s.marginTop].map(parseFloat); });
+  assert.deepEqual(m, [-16, -16, -32, 0], `앱 틀 안 쪽 틀의 ActionBar 여백 ${m}`);
+  await page.close();
+  console.log('PASS: 읽는 쪽 좌표 1440·1200 · 896 미만 접힘 · 상표 = 쪽 제목(TopNav·page-shell) · 띠 위 여백 접기 · 짧은 칸 · 390 ActionBar · page-shell 서랍 · data-width="full"');
+} finally {
+  await browser.close();
+  server.close();
+}

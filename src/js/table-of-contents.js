@@ -3,7 +3,9 @@
              <ol class="ui-toc__list"><li><a class="ui-toc__link" href="#절-id">절 이름</a></li></ol></nav>
    링크의 #id 가 가리키는 절을 보고, 화면 위쪽 기준선을 지난 마지막 절의 링크에 aria-current="location" 을 단다.
    data-fold="1200" 이면 화면 폭이 그 값보다 좁을 때 접힌다(data-folded). ui-toc--fold 는 늘 접힌다.
-   기준선은 data-offset(px), 없으면 html 의 scroll-padding-top + 8px. 스크롤 상자는 data-scroll-target(id), 없으면 창. */
+   읽는 쪽 틀의 옆 칸(.ui-page__aside) 안에 있으면 쪽 틀이 정한 대로 접힌다: 쪽 안쪽 폭이 896px 미만이면 옆 칸의 --_folded 가 1 이다(page.css).
+   기준선은 data-offset(px), 없으면 스크롤 상자의 scroll-padding-top + 8px.
+   스크롤 상자는 data-scroll-target(id), 없으면 감싸는 앱 틀 본문(.ui-app-shell__main), 그것도 없으면 창. */
 (() => {
   let uid = 0;
   const inst = new WeakMap();
@@ -52,7 +54,11 @@
 
     const foldAt = parseFloat(nav.getAttribute("data-fold"));
     const mq = foldAt > 0 && window.matchMedia ? window.matchMedia(`(max-width: ${foldAt - 0.02}px)`) : null;
-    function folded() { return nav.classList.contains("ui-toc--fold") || !!(mq && mq.matches); }
+    /* 읽는 쪽 틀의 옆 칸: 접힘은 CSS 컨테이너 쿼리가 정하고, 스크립트는 쪽 틀의 폭이 바뀔 때 그 값을 읽는다 */
+    const aside = nav.closest(".ui-page__aside");
+    const page = aside && aside.closest(".ui-page");
+    function pageFolded() { return !!aside && getComputedStyle(aside).getPropertyValue("--_folded").trim() === "1"; }
+    function folded() { return nav.classList.contains("ui-toc--fold") || !!(mq && mq.matches) || pageFolded(); }
     function setOpen(open) {
       nav.toggleAttribute("data-open", open);
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
@@ -64,7 +70,7 @@
     }
 
     const scrollTarget = nav.getAttribute("data-scroll-target");
-    const scroller = scrollTarget ? document.getElementById(scrollTarget) : null;
+    const scroller = scrollTarget ? document.getElementById(scrollTarget) : nav.closest(".ui-app-shell__main");
     let links = [], targets = [], current = null, frame = 0;
 
     function collect() {
@@ -135,6 +141,11 @@
     nav.addEventListener("click", onClick);
     nav.addEventListener("keydown", onKey);
     if (mq) (mq.addEventListener ? mq.addEventListener("change", applyFold) : mq.addListener(applyFold));
+    let ro = null, lastFold = folded();
+    if (page && window.ResizeObserver) {
+      ro = new ResizeObserver(() => { const f = folded(); if (f !== lastFold) { lastFold = f; applyFold(); } });
+      ro.observe(page);
+    }
 
     const api = {
       refresh() { current = null; collect(); applyFold(); update(); },
@@ -149,6 +160,7 @@
       nav.removeEventListener("click", onClick);
       nav.removeEventListener("keydown", onKey);
       if (mq && mq.removeEventListener) mq.removeEventListener("change", applyFold);
+      if (ro) ro.disconnect();
       if (frame) cancelAnimationFrame(frame);
       inst.delete(nav);
     };
