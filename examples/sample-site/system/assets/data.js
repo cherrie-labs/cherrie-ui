@@ -4687,7 +4687,7 @@ window.SystemData = {
   {
    "name": "Container",
    "group": "Layout",
-   "summary": "본문 폭을 제한하고 가운데에 놓는 상자다. 좌우 여백은 휴대폰에서 16px, 768px 이상에서 24px다.",
+   "summary": "본문 폭을 제한하고 가운데에 놓는 상자다. 좌우 여백은 「쪽 여백(`--page-gutter`)」과 「본문 최대 폭(`content-max`, 1200px)을 넘는 만큼의 절반」 중 큰 값이다. 그래서 안쪽 폭은 넓은 화면에서 1200px이고, 좁은 화면에서는 쪽 여백만 남는다.",
    "readme": true,
    "previewHeight": 520,
    "thumb": true,
@@ -21755,13 +21755,13 @@ window.SystemData = {
      "line": "토큰(개편안 2)",
      "components": [
       "Table",
+      "AppShell",
       "ActionBar",
       "Alert",
-      "AppShell",
-      "Container",
       "List",
       "SegmentedControl",
       "Stat",
+      "Container",
       "TopNav"
      ],
      "files": []
@@ -25023,7 +25023,7 @@ window.SystemData = {
    "reducedMotionCss": "/* 움직임 줄이기 — 미끄러짐·확대·흐림은 없애고 투명도·색 전환만 짧게 남긴다.\n   움직임 토큰(거리·배율·흐림)을 .ui-root 에서 덮어, 토큰으로 움직이는 부품은 따로 손대지 않아도 제자리에서 나타나고 사라진다.\n   토큰은 :root 에 층 밖으로 선언되어 있어 :root 에서는 덮지 못한다. 그래서 ui-root 를 단 요소(보통 body)에서 덮는다 */\n@media (prefers-reduced-motion: reduce) {\n  .ui-root {\n    --distance-micro: 0px; --distance-small: 0px; --distance-base: 0px; --distance-medium: 0px; --distance-large: 0px;\n    --scale-large: 1; --scale-medium: 1; --scale-small: 1; --scale-tiny: 1;\n    --blur-small: 0px; --blur-medium: 0px; --blur-large: 0px;\n  }\n  /* 전환은 duration-quick(150ms) 하나로 맞춘다. 움직임이 빠진 뒤라 남는 것은 투명도·색 변화다 */\n  .ui-root *, .ui-root *::before, .ui-root *::after { transition-duration: var(--duration-quick) !important; transition-delay: 0s !important; }\n  /* 키프레임 움직임은 바로 끝낸다. 불러오는 중 표시(ui-spinner)는 멈추면 「멈춘 화면」으로 읽혀 계속 돈다 */\n  .ui-root :not(.ui-spinner), .ui-root ::before, .ui-root ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }\n  .ui-skeleton::after { display: none; }\n  /* 토큰을 쓰지 않고 자리를 옮기는 전환: 미끄러지지 않고 바로 옮긴다 */\n  .ui-switch__track::after { transition-property: background-color; }\n  .ui-segmented[data-ready] > .ui-segmented__thumb { transition: none; }\n  .ui-slider__input:active::-webkit-slider-thumb { transform: none; }\n  .ui-slider__input:active::-moz-range-thumb { transform: none; }\n  /* 눌림 줄어듦도 없앤다. 토큰이 1이 되어 이미 줄지 않지만, 제품 CSS 가 배율을 숫자로 덮어도 줄지 않게 !important 로 둔다 */\n  .ui-btn:active, .ui-toggle-button:active, .ui-segmented__item:active, .ui-tag--filter:active { scale: 1 !important; }\n}",
    "layout": {
     "Container": {
-     "summary": "본문 폭을 제한하고 가운데에 놓는 상자다. 좌우 여백은 휴대폰에서 16px, 768px 이상에서 24px다.",
+     "summary": "본문 폭을 제한하고 가운데에 놓는 상자다. 좌우 여백은 「쪽 여백(`--page-gutter`)」과 「본문 최대 폭(`content-max`, 1200px)을 넘는 만큼의 절반」 중 큰 값이다. 그래서 안쪽 폭은 넓은 화면에서 1200px이고, 좁은 화면에서는 쪽 여백만 남는다.",
      "markup": [
       {
        "t": "code",
@@ -25061,7 +25061,15 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "여백이 바뀌는 기준은 화면 폭 768px이다. 그보다 좁으면 16px(`space-16`), 같거나 넓으면 24px(`space-24`)다."
+           "text": "쪽 여백은 밀도 역할이다. 768px 이상에서 `regular`·`spacious` 32px, `compact` 24px이고, 768px 미만은 세 밀도 모두 16px이다. 이 상자는 쪽 여백을 다시 선언하지 않는다. `TopNav` 안쪽과 `AppShell` 본문도 같은 식을 쓰므로 상표와 쪽 제목이 같은 세로선에서 시작한다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "`ui-container--prose`는 본문 최대 폭을 읽는 폭(`measure`)으로, `ui-container--fluid`는 100%로 바꾼다."
           }
          ]
         },
@@ -25077,7 +25085,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "앱 틀 본문(`ui-app-shell__main`) 안에 둔 `ui-container`는 좌우 여백이 0이고 본문의 `--page-gutter`를 그대로 물려받는다. 본문이 이미 쪽 여백(767px 이하 16, 넓은 화면 32)을 준다. 안쪽 상자가 여백을 한 번 더 얹고 `--page-gutter`를 16으로 다시 정하면, 글은 32에서 시작하는데 끝까지 붙는 목록은 16까지만 나가 화면 끝에도 글 시작선에도 닿지 않는다. `ui-container--prose`는 이때 글 폭 640px에서 멈춘다."
+           "text": "앱 틀 본문(`ui-app-shell__main`) 안에 둔 `ui-container`는 좌우 여백이 0이고 본문의 `--page-gutter`를 그대로 물려받는다. 본문이 이미 쪽 여백을 준다. 안쪽 상자가 여백을 한 번 더 얹으면 글은 32에서 시작하는데 끝까지 붙는 목록은 16까지만 나가 화면 끝에도 글 시작선에도 닿지 않는다. `ui-container--prose`는 이때 글 폭 `measure`에서 멈춘다."
           }
          ]
         },

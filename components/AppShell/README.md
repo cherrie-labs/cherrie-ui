@@ -45,7 +45,7 @@
 
 - 1024px 이상: 사이드 240px 고정. 상세(`__detail`)는 본문 오른쪽 320px 열로 열리고 본문이 그만큼 좁아진다. 목록 화면은 행을 누르면 `Armatura.appShell.openDetail("detail", 누른 행)`을 부르고, 상세 안의 닫기 단추에 `data-ui-close`를 단다. 본문의 `[data-collapse]` 열은 상세가 열린 동안 접힌다.
 - 768px 이상 1024px 미만: 상세는 본문 위에 그림자(`shadow-lg`)를 두고 뜬다. 본문 폭은 그대로다.
-- 767px 이하(390px 휴대폰 포함): 사이드가 숨고 상단 막대의 `__menu` 단추가 서랍을 연다. 상단 막대·본문 좌우 여백은 16px, 본문 위 여백은 24px(넓은 화면 32px), 아래 여백은 32px이다. `__menu`의 아이콘은 누를 영역만큼 왼쪽으로 나가 16px 선에 닿는다. 검색 칸은 돋보기 단추(`__search-icon`)로 바뀐다. 상세는 화면 폭 전체(`min(320px, 100%)`)를 덮는다.
+- 767px 이하(390px 휴대폰 포함): 사이드가 숨고 상단 막대의 `__menu` 단추가 서랍을 연다. 상단 막대·본문의 쪽 여백 셋(`--page-gutter`·`--page-pad-top`·`--page-pad-bottom`)이 좁은 값(`-narrow`)으로 바뀐다. `regular`에서 좌우 16px, 위 24px(넓은 화면 32px), 아래 32px(넓은 화면 48px)이다. `__menu`의 아이콘은 누를 영역만큼 왼쪽으로 나가 16px 선에 닿는다. 검색 칸은 돋보기 단추(`__search-icon`)로 바뀐다. 상세는 화면 폭 전체(`min(320px, 100%)`)를 덮는다.
 - 서랍 안 현재 항목은 흰 면이 아니라 `accent-soft` 바탕 + `accent-text`다. 서랍의 면이 `surface-raised`(흰색)라 흰 면 강조가 보이지 않기 때문이다. 휴대폰 메뉴(`MobileNav`의 전체 화면 메뉴)와 같은 표시다.
 - 본문 바닥에 주 동작 단추를 붙이려면 `__main`의 마지막 자식으로 `ActionBar`(`ui-action-bar`)를 둔다. 767px 이하에서 본문 스크롤 바닥에 붙고, 본문 여백만큼 음수 여백을 써서 좌우 가장자리까지 닿는다.
 
@@ -66,7 +66,7 @@
 ## 해야 할 것
 
 - landmark를 지킨다: `nav`·`header`·`main`·`aside`. 건너뛰기 링크가 `main`을 가리키게 한다.
-- 본문은 `content-max`(1200px)에서 멈추고 가운데에 놓인다. 좌우 여백은 「최소 32px」과 「최대 폭을 넘는 만큼의 절반」 중 큰 값이고, 상단 막대도 같은 식이라 상단 막대의 제목과 본문의 제목이 한 세로선에서 시작한다. 끝까지 쓰려면 `.ui-app-shell { --_content: 100%; }`.
+- 본문은 `content-max`(1200px)에서 멈추고 가운데에 놓인다. 좌우 여백은 「쪽 여백(`--page-gutter`, `regular` 32px)」과 「최대 폭을 넘는 만큼의 절반」 중 큰 값이고, 상단 막대도 같은 식이라 상단 막대의 제목과 본문의 제목이 한 세로선에서 시작한다. 끝까지 쓰려면 `.ui-app-shell { --_content: 100%; }`.
 - 상세 칸은 **목록을 떠나지 않는 상세**다(`patterns.md`). 막이 없고 본문은 계속 눌린다. `Armatura.appShell.openDetail(id, opener)`로 열면 옆에서 미끄러져 들어오고 머리(`ui-app-shell__detail-head`, 56px: `__detail-title`·닫기)로 포커스가 간다. Esc·닫기(`data-ui-close`)는 opener 로 포커스를 돌려준다. `closeDetail(id)`·`toggleDetail(id)`도 있다.
 - 상세가 열리면 본문 안의 `[data-collapse]` 요소(표의 덜 중요한 열)가 접힌다. 접히는 값은 상세가 갖는다.
 - 행 하나를 읽는 넓은 상세는 `ui-app-shell--wide-detail`(480px)이다. 기본은 320px.
@@ -83,7 +83,7 @@
 
 ## 쪽 여백 전달(`--page-gutter`)
 
-- `__main`은 자기 좌우 최소 여백을 `--page-gutter`로 내려 준다. 넓은 화면은 `--_gutter`(32px), 767px 이하는 16px다.
+- `__main`의 좌우 최소 여백은 밀도 역할 `--page-gutter`다(넓은 화면 `regular` 32px · `compact` 24px, 앱 틀이 767px 이하이면 `--page-gutter-narrow` 16px). 위·아래 여백은 `--page-pad-top`·`--page-pad-bottom`이다.
 - 안의 부품은 이 값을 읽는다. 600px 미만에서 표(`ui-table-wrap`)·카드 목록(`ui-list--card`)·한 면 요약 묶음(`ui-stat-group--joined`)·테두리 알림(`ui-alert--outline`)은 이 값만큼 음수 여백을 써서 화면 끝까지 붙고, 행 글자는 쪽 제목과 같은 선(16px)에서 시작한다. 바닥 `ActionBar`도 이 값으로 가장자리까지 닿는다.
 - 본문 안에 좌우 여백이 다른 상자를 새로 만들면 그 상자에서 `--page-gutter`를 다시 정한다.
 
