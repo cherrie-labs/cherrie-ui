@@ -19,11 +19,11 @@
     const meta = window.SampleCatalog.STATUS[status] || { tone: "" };
     return `<span class="ui-badge${meta.tone ? ` ui-badge--${meta.tone}` : ""}"><span class="ui-badge__dot"></span>${esc(status)}</span>`;
   }
-  /* 상대 시간. Armatura.format.relative 는 7일이 넘으면 날짜(「11-20」)를 돌려줘, 날짜 줄 아래에 두면 같은 날짜가 두 번 찍힌다.
-     그래서 7일이 넘어도 「N일 전」으로 센다. */
+  /* 지난 시간. Armatura.format.relative 는 하루가 넘으면 날짜(「11월 20일」)를 돌려줘, 날짜 줄 아래에 두면 같은 날짜가 두 번 찍힌다.
+     그래서 하루가 넘으면 「N일 전」으로 센다. */
   function ago(ts, now) {
     const days = Math.floor((now - ts) / 86400000);
-    return days > 7 ? `${days}일 전` : F().relative(ts, now);
+    return days >= 1 ? `${days}일 전` : F().relative(ts, now);
   }
   function metaItem(k, v) { return `<div class="ui-metadata__item"><dt>${esc(k)}</dt><dd>${v}</dd></div>`; }
   function emptyValue() { return '<span class="ui-metadata__empty" aria-label="없음">—</span>'; }

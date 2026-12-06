@@ -15,7 +15,7 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
 .ui-list__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); flex: 1; min-width: 0; overflow-wrap: break-word; }
 .ui-list__title { font-weight: 500; }
 .ui-list__description { color: var(--text-2); font-size: var(--type-body-sm-size); }
-/* 한 줄 말줄임 변형: 다 못 보여도 되는 제목·설명에만. title 속성으로 전체를 준다 */
+/* 한 줄 말줄임 변형: 다 못 보여도 되는 제목·설명에만(전체가 누르면 열리는 화면에 있을 때). 전체를 title 말풍선에만 두지 않는다 */
 .ui-list__title--truncate, .ui-list__description--truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* 오른쪽 메타(시간·수·배지)는 한 덩어리다. 줄어들거나 줄을 바꾸지 않는다 */
 .ui-list__meta { display: inline-flex; flex: none; align-items: center; gap: var(--space-4); white-space: nowrap; color: var(--text-3); font: 400 var(--type-caption-size)/var(--type-caption-line) var(--font-sans); font-variant-numeric: tabular-nums; }

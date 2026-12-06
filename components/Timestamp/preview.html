@@ -26,7 +26,7 @@
 <body class="ui-root">
 <div class="pv-stack">
   <section>
-    <div class="pv-cap">상대 시각 목록 — 방금 · 3분 전 · 어제 · 10일 전을 섞었다</div>
+    <div class="pv-cap">상대 시각 목록 — 하루 안은 방금 · 3분 전 · 2시간 전, 하루가 넘으면 날짜(12월 3일)</div>
     <ul class="pv-list" id="pv-list">
       <li><span class="ui-text">새 주문이 들어왔습니다</span><time class="ui-timestamp" data-ui="timestamp" data-ago="0" datetime=""></time></li>
       <li><span class="ui-text">결제가 완료됐습니다</span><time class="ui-timestamp" data-ui="timestamp" data-ago="180000" datetime=""></time></li>
@@ -37,7 +37,6 @@
     <div class="pv-row" style="margin-top:var(--space-12)">
       <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="pv-new">방금 일 추가</button>
       <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" id="pv-skip">시간을 1분 앞으로</button>
-      <span class="ui-text ui-text--sm ui-text--subtle">마우스를 올리면 전체 시각이 나옵니다</span>
     </div>
   </section>
   <section>
@@ -84,6 +83,7 @@
     ["date(v, \"short\")", f.date(v, "short")], ["date(v, \"datetime\")", f.date(v, "datetime")],
     ["date(v, \"full\")", f.date(v, "full")], ["date(v, \"long\")", f.date(v, "long")], ["date(v, \"time\")", f.date(v, "time")],
     ["relative(v)", f.relative(v)], ["relative(v, now)", f.relative(v, new Date(v.getTime() - 120000))],
+    ["relative(2일 전)", f.relative(Date.now() - 2 * 86400000)], ["relative(400일 전)", f.relative(Date.now() - 400 * 86400000)],
     ["number(1234567.891, {decimals: 1})", f.number(1234567.891, { decimals: 1 })],
     ["percent(0.256, {decimals: 1})", f.percent(0.256, { decimals: 1 })],
     ["currency(12000, \"KRW\")", f.currency(12000, "KRW")], ["currency(12.5, \"USD\")", f.currency(12.5, "USD")],

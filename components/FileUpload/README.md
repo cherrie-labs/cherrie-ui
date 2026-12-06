@@ -19,7 +19,7 @@
 </div>
 ```
 
-- 올린 행은 `ui-upload__item`: 이름(`__name`)·크기(`__size`)·지우기 단추·진행 막대(`ui-progress ui-progress--sm`). 오류 행은 `data-state="error"`와 `ui-upload__error` 문장이다.
+- 올린 행은 `ui-upload__item`: 이름(`__name`)·크기(`__size`)·지우기 단추·진행 막대(`ui-progress ui-progress--sm`). 이름은 자르지 않고, 긴 이름은 글자 단위로 꺾어 여러 줄로 보인다. 오류 행은 `data-state="error"`와 `ui-upload__error` 문장이다.
 - 끌고 있는 동안 `__drop`에 `data-dragging`이 붙는다.
 - 올린 파일이 없어 목록이 비어 있으면 목록 자리(간격 12px)도 없어진다.
 

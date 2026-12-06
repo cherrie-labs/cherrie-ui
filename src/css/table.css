@@ -64,7 +64,8 @@
 .ui-table tbody th.ui-table__num { color: var(--text); }
 .ui-table th.ui-table__num[aria-sort="ascending"], .ui-table th.ui-table__num[aria-sort="descending"] { color: var(--text); }
 
-/* 긴 글자: 안쪽 요소에 달고 title 로 전체를 보인다. 폭은 --_w (기본 240px) */
+/* 긴 글자: 안쪽 요소에 달아 한 줄로 줄인다. 폭은 --_w (기본 240px).
+   전체 글은 펼친 행·상세처럼 화면에 보이는 자리에 둔다. title 말풍선에만 두지 않는다 */
 .ui-table__truncate { display: block; max-width: var(--_w, 240px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* 보조 줄: 칸 안의 두 번째 줄 */
 .ui-table__sub { display: block; font: 400 var(--type-caption-size)/var(--type-caption-line) var(--font-sans); color: var(--text-3); }

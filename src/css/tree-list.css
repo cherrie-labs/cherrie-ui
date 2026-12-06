@@ -16,7 +16,8 @@
 /* 자식이 없는 항목은 갈매기 칸만큼(16px + 4px)만 비워 형제 폴더와 아이콘·이름의 시작선을 맞춘다 */
 .ui-tree [role="treeitem"]:not([aria-expanded]) > .ui-tree__row::before { content: ""; width: var(--icon-sm); flex: none; margin-inline-end: calc(var(--space-4) - var(--space-8)); }
 .ui-tree__folder, .ui-tree__file { flex: none; color: var(--text-3); }
-/* 이름은 한 줄 말줄임이 기본이다. 잘린 항목에는 스크립트가 title 로 전체 이름을 단다. 여러 줄로 보이려면 .ui-tree--wrap */
+/* 이름은 한 줄 말줄임이 기본이다. 잘린 이름을 title 말풍선으로 보이지 않는다(손가락 화면에는 마우스 올림이 없다).
+   고르면 본문 제목처럼 다른 자리에 전체 이름이 보이는 트리에만 이 기본을 쓰고, 그런 자리가 없으면 .ui-tree--wrap 으로 여러 줄로 보인다 */
 .ui-tree__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-tree--wrap .ui-tree__label { overflow: visible; white-space: normal; overflow-wrap: break-word; }
 .ui-tree__row .ui-check { pointer-events: none; }

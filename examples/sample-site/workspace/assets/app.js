@@ -92,9 +92,9 @@
     if (!m) return `<span class="ui-avatar${size ? ` ui-avatar--${size}` : ""}" role="img" aria-label="담당자 없음"><i class="ui-icon" data-icon="user"></i></span>`;
     return `<span class="ui-avatar${size ? ` ui-avatar--${size}` : ""}"${hideName ? ' aria-hidden="true"' : ` role="img" aria-label="${esc(m.name)}"`}>${initial(m.name)}</span>`;
   }
-  /* 담당자: 아바타 + 이름. 없으면 「담당자 없음」 */
+  /* 담당자: 아바타 + 이름. 없으면 「담당자 없음」. 이름은 자르지 않는다(긴 이름은 낱말 단위로 꺾는다) */
   function who(m) {
-    return `<span class="app-who">${avatar(m, "sm", true)}<span class="app-who__name"${m ? ` title="${esc(m.name)}"` : ""}>${m ? esc(m.name) : '<span class="ui-text ui-text--muted">담당자 없음</span>'}</span></span>`;
+    return `<span class="app-who">${avatar(m, "sm", true)}<span class="app-who__name">${m ? esc(m.name) : '<span class="ui-text ui-text--muted">담당자 없음</span>'}</span></span>`;
   }
   function labels(list, max) {
     if (!list.length) return "";
@@ -121,13 +121,13 @@
     if (iss.due === today) return "today";
     return "";
   }
-  /* form "short": 보드 카드처럼 좁은 자리. 지난 마감은 날짜 없이 「2일 지남」만, 날짜는 aria-label 로 남긴다. */
+  /* form "short": 보드 카드처럼 좁은 자리. 지난 마감도 날짜를 보이는 글자로 쓴다(「12-03(수) 마감 · 2일 지남」) */
   function due(iss, today, form) {
     if (!iss.due) return '<span class="ui-text ui-text--muted">없음</span>';
     const st = dueState(iss, today);
     if (st === "overdue") {
       const days = Math.round((Date.parse(today) - Date.parse(iss.due)) / 86400000);
-      if (form === "short") return `<span class="ui-badge ui-badge--danger" title="마감 ${dayLabel(iss.due)}"><i class="ui-icon" data-icon="warning"></i>${days}일 지남<span class="ui-sr-only">, 마감 ${dayLabel(iss.due)}</span></span>`;
+      if (form === "short") return `<span class="ui-badge ui-badge--danger"><i class="ui-icon" data-icon="warning"></i>${dayLabel(iss.due)} 마감 · ${days}일 지남</span>`;
       return `<span class="ui-badge ui-badge--danger"><i class="ui-icon" data-icon="warning"></i>${dayLabel(iss.due)} · ${days}일 지남</span>`;
     }
     if (st === "today") return `<span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>${form === "short" ? "오늘" : "오늘 마감"}</span>`;

@@ -20,7 +20,6 @@
     const name = document.createElement("span");
     name.className = "ui-upload__name";
     name.textContent = file.name;
-    name.title = file.name;
     const size = document.createElement("span");
     size.className = "ui-upload__size";
     size.textContent = sizeText(file.size);

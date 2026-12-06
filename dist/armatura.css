@@ -2818,7 +2818,7 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
 .ui-list__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); flex: 1; min-width: 0; overflow-wrap: break-word; }
 .ui-list__title { font-weight: 500; }
 .ui-list__description { color: var(--text-2); font-size: var(--type-body-sm-size); }
-/* 한 줄 말줄임 변형: 다 못 보여도 되는 제목·설명에만. title 속성으로 전체를 준다 */
+/* 한 줄 말줄임 변형: 다 못 보여도 되는 제목·설명에만(전체가 누르면 열리는 화면에 있을 때). 전체를 title 말풍선에만 두지 않는다 */
 .ui-list__title--truncate, .ui-list__description--truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* 오른쪽 메타(시간·수·배지)는 한 덩어리다. 줄어들거나 줄을 바꾸지 않는다 */
 .ui-list__meta { display: inline-flex; flex: none; align-items: center; gap: var(--space-4); white-space: nowrap; color: var(--text-3); font: 400 var(--type-caption-size)/var(--type-caption-line) var(--font-sans); font-variant-numeric: tabular-nums; }
@@ -3586,7 +3586,7 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
 }
 .ui-row-list__row[data-state="blocked"] .ui-row-list__mark { border-color: var(--danger-fill); }
 
-/* 제목: 두 줄까지, 넘치면 자르고 전체는 title 에. 끝난 일은 한 단계 옅게 */
+/* 제목: 두 줄까지, 넘치면 자른다. 전체 제목은 행을 열면 나오는 상세에 둔다(title 말풍선에 두지 않는다). 끝난 일은 한 단계 옅게 */
 .ui-row-list__title { min-width: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
 .ui-row-list__title small { display: block; font: var(--type-body-sm); color: var(--text-3); }
 .ui-row-list__row[data-state="done"] .ui-row-list__title { color: var(--text-2); }
@@ -4349,7 +4349,8 @@ svg.ui-stat__spark path { fill: none; stroke: var(--key); stroke-width: 1.5; str
 .ui-table tbody th.ui-table__num { color: var(--text); }
 .ui-table th.ui-table__num[aria-sort="ascending"], .ui-table th.ui-table__num[aria-sort="descending"] { color: var(--text); }
 
-/* 긴 글자: 안쪽 요소에 달고 title 로 전체를 보인다. 폭은 --_w (기본 240px) */
+/* 긴 글자: 안쪽 요소에 달아 한 줄로 줄인다. 폭은 --_w (기본 240px).
+   전체 글은 펼친 행·상세처럼 화면에 보이는 자리에 둔다. title 말풍선에만 두지 않는다 */
 .ui-table__truncate { display: block; max-width: var(--_w, 240px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* 보조 줄: 칸 안의 두 번째 줄 */
 .ui-table__sub { display: block; font: 400 var(--type-caption-size)/var(--type-caption-line) var(--font-sans); color: var(--text-3); }
@@ -4934,7 +4935,8 @@ html:has(.ui-overlay--drawer[open]:not([data-state="closing"]), .ui-bottom-sheet
 /* 자식이 없는 항목은 갈매기 칸만큼(16px + 4px)만 비워 형제 폴더와 아이콘·이름의 시작선을 맞춘다 */
 .ui-tree [role="treeitem"]:not([aria-expanded]) > .ui-tree__row::before { content: ""; width: var(--icon-sm); flex: none; margin-inline-end: calc(var(--space-4) - var(--space-8)); }
 .ui-tree__folder, .ui-tree__file { flex: none; color: var(--text-3); }
-/* 이름은 한 줄 말줄임이 기본이다. 잘린 항목에는 스크립트가 title 로 전체 이름을 단다. 여러 줄로 보이려면 .ui-tree--wrap */
+/* 이름은 한 줄 말줄임이 기본이다. 잘린 이름을 title 말풍선으로 보이지 않는다(손가락 화면에는 마우스 올림이 없다).
+   고르면 본문 제목처럼 다른 자리에 전체 이름이 보이는 트리에만 이 기본을 쓰고, 그런 자리가 없으면 .ui-tree--wrap 으로 여러 줄로 보인다 */
 .ui-tree__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-tree--wrap .ui-tree__label { overflow: visible; white-space: normal; overflow-wrap: break-word; }
 .ui-tree__row .ui-check { pointer-events: none; }
@@ -4978,7 +4980,8 @@ html:has(.ui-overlay--drawer[open]:not([data-state="closing"]), .ui-bottom-sheet
 .ui-upload__item[data-state="closing"] { animation: ui-upload-out var(--duration-quick) var(--ease-smooth-out) forwards; }
 .ui-upload__item[data-state="error"] { border-color: var(--danger); }
 .ui-upload__info { display: flex; align-items: baseline; gap: var(--space-8); min-width: 0; }
-.ui-upload__name { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--type-label); color: var(--text); }
+/* 파일 이름은 자르지 않는다. 긴 이름은 글자 단위로 꺾어 전체가 보인다(손가락 화면에는 title 말풍선이 없다) */
+.ui-upload__name { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; font: var(--type-label); color: var(--text); }
 .ui-upload__size { flex: none; font: 500 var(--type-caption-size)/var(--type-caption-line) var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text-3); }
 .ui-upload__item > .ui-btn { grid-column: 2; grid-row: 1; }
 .ui-upload__item > .ui-progress, .ui-upload__error { grid-column: 1 / -1; }

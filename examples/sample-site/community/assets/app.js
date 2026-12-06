@@ -75,7 +75,7 @@
 
   let DATA = null;
   function ago(t, opts = {}) {
-    return `<time class="ui-timestamp${opts.body ? " ui-timestamp--body" : ""}" datetime="${iso(t)}" title="${F().date(t, "full")}">${F().relative(t, NOW)}</time>`;
+    return `<time class="ui-timestamp${opts.body ? " ui-timestamp--body" : ""}" datetime="${iso(t)}">${F().relative(t, NOW)}</time>`;
   }
   function count(n) { return n >= 10000 ? F().compact(n) : F().number(n); }
 
