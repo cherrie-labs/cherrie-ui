@@ -13,6 +13,6 @@
 .ui-toolbar .ui-btn { flex: none; }
 .ui-toolbar .ui-btn--ghost { color: var(--text-2); }
 @media (hover: hover) { .ui-toolbar .ui-btn--ghost:hover { color: var(--text); } }
-.ui-toolbar .ui-btn--ghost:disabled { color: var(--text-disabled); background: transparent; }
+.ui-toolbar .ui-btn--ghost:disabled { color: var(--text-disabled); }
 .ui-toolbar .ui-toggle-button:disabled { background: transparent; }
 .ui-toolbar .ui-btn:focus-visible, .ui-toolbar .ui-toggle-button:focus-visible { outline-offset: -2px; }

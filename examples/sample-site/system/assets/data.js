@@ -4681,6 +4681,16 @@ window.SystemData = {
        "title": "예약하기"
       }
      ]
+    },
+    {
+     "site": "finance",
+     "name": "살림",
+     "pages": [
+      {
+       "file": "transactions.html",
+       "title": "거래 내역"
+      }
+     ]
     }
    ]
   },
@@ -6329,7 +6339,7 @@ window.SystemData = {
   {
    "name": "Button",
    "group": "Actions",
-   "summary": "동작을 일으키는 단추. 주·키·보조·고스트·위험 다섯 변형과 세 크기, 아이콘 단추, 불러오는 중 상태가 있다.",
+   "summary": "동작을 일으키는 단추. 주·키·보조·글자·아이콘 도구·위험 여섯 변형과 세 크기, 아이콘 단추, 불러오는 중 상태가 있다.",
    "readme": true,
    "previewHeight": 400,
    "thumb": true,
@@ -13015,6 +13025,10 @@ window.SystemData = {
     "component": "Button"
    },
    {
+    "name": "ui-btn--text",
+    "component": "Button"
+   },
+   {
     "name": "ui-btn--xs",
     "component": "Button"
    },
@@ -18765,7 +18779,7 @@ window.SystemData = {
            "표 칸에 `--_py`를 적었다면 지우고 `ui-table--compact`·`--comfortable`을 쓴다. 행 안 단추의 `ui-btn--sm`은 지워도 된다(어느 밀도에서나 `control-h-row`다). 표 칸에 높이나 위아래 여백을 따로 준 제품 CSS는 지운다. 조작 요소를 다른 상자로 감싼 칸은 여러 줄 칸으로 보고 여백을 줄이지 않으므로, 한 줄 행으로 맞추려면 요소를 칸의 바로 아래 자식으로 둔다"
           ],
           [
-           "목록 행(`ui-list__row`)의 좌우 여백이 768px 이상에서 16→20(`pad-box-inline`), 칸 사이가 12→`gap-item`(`compact`·`regular` 8, `spacious` 12)이다. 한 줄 행의 높이 하한은 `row-h − 1`(32·44·54)이다. 단추·스위치·체크 상자가 든 한 줄 행은 위아래 여백이 줄어 글자 행과 같은 높이다(`regular`에서 크기 변형 없는 글자 단추 행 64→44). 행 안 단추는 `control-h-row`(32)이고 `ui-btn--sm`도 같다. 나눔 없는 카드 목록(`ui-list--card`)은 행 좌우를 4px 덜어 768px 미만에서 행 글자가 x=20→16에서 시작한다(카드와 같다)",
+           "목록 행(`ui-list__row`)의 좌우 여백이 768px 이상에서 16→20(`pad-box-inline`), 칸 사이가 12→`gap-item`(`compact`·`regular` 8, `spacious` 12)이다. 한 줄 행의 높이 하한은 `row-h − 1`(32·44·54)이다. 단추·스위치·체크 상자가 든 한 줄 행은 위아래 여백이 줄어 글자 행과 같은 높이다(`regular`에서 크기 변형 없는 글자가 든 단추의 행 64→44). 행 안 단추는 `control-h-row`(32)이고 `ui-btn--sm`도 같다. 나눔 없는 카드 목록(`ui-list--card`)은 행 좌우를 4px 덜어 768px 미만에서 행 글자가 x=20→16에서 시작한다(카드와 같다)",
            "목록 행 높이·여백을 제품 CSS로 맞춘 곳이 있으면 지운다. 단추가 든 목록 행이 낮아진 화면은 단추 누를 영역(`control-h-row`, 손가락 화면 44)을 다시 본다"
           ],
           [
@@ -18793,13 +18807,17 @@ window.SystemData = {
            "640에 맞춰 둔 그림·표 폭이 있으면 680으로 다시 본다"
           ],
           [
-           "크기 변형 없는 글자 단추·입력 칸·선택 상자·숫자 입력·기간 입력·토글 단추·분할 선택·`Combobox`·`MultiSelect`·`TagInput` 틀이 밀도 역할 `control-h`를 읽는다. 마우스를 쓰는 600px 미만 화면에서 입력 칸·선택 상자·숫자 입력·기간 입력·토글 단추가 40→44다(글자 단추는 전에도 44). `button.css`·`segmented.css`가 600px 미만에서 `--control-md`를 44로 바꾸던 규칙은 없어졌다",
+           "크기 변형 없는 글자가 든 단추·입력 칸·선택 상자·숫자 입력·기간 입력·토글 단추·분할 선택·`Combobox`·`MultiSelect`·`TagInput` 틀이 밀도 역할 `control-h`를 읽는다. 마우스를 쓰는 600px 미만 화면에서 입력 칸·선택 상자·숫자 입력·기간 입력·토글 단추가 40→44다(글자가 든 단추는 전에도 44). `button.css`·`segmented.css`가 600px 미만에서 `--control-md`를 44로 바꾸던 규칙은 없어졌다",
            "600px 미만에서 입력 칸 높이를 40으로 가정한 제품 CSS를 다시 본다. 단추 안에서 `--control-md`를 바꿔 높이를 조절했다면 `--control-h`를 쓴다"
+          ],
+          [
+           "**글자 단추와 아이콘 도구 단추를 나눴다.** 새 변형 `ui-btn--text`(글자 단추)는 좌우 여백·바탕·테두리가 없고 높이만 다른 단추와 같다(`control-h`, 크기 변형이면 그 높이). hover는 밑줄이다. `ui-btn--ghost`는 이제 아이콘 도구 단추다. `ui-btn--icon` 없이도 `control-icon` 정사각이고 테두리 두께가 0이다. 그래서 글자가 든 `ui-btn--ghost`는 40px 정사각에 갇혀 글자가 넘친다. 두 변형의 꺼짐은 회색 상자(`surface-sunken`·`border`) 없이 글자색(`text-disabled`)만 바뀐다. 회색 상자는 바탕·테두리가 있는 단추(주·키·보조·위험)에만 남는다. 부품 안 글자 단추도 바꿨다. `CodeBlock` 복사·펼치기, `Calendar` 달·해 제목, `DateInput` 빠른 고르기, `Example` 코드 열기, `InlineConfirm` 취소가 `--text`다. `DateRangeInput`의 미리 정한 기간은 눌림 상태가 있어 `ui-toggle-button--sm` 모양이 됐다. 눌림 상태(`aria-pressed`)는 `DateRangeInput`이 고른 기간에 맞춰 정하고, `ToggleButton` 스크립트는 이 단추를 붙잡지 않는다(`ui-toggle:change`를 보내지 않는다). 글자 단추는 여백이 없어, 부품의 단추 묶음에서 글자 단추 옆의 가로 간격(`column-gap`)을 16으로 넓혔다. 이름을 적은 묶음에만 건다. `ui-btn-group`, 카드·대화상자·서랍·팝오버·호버 카드 바닥, 폼·알림·띠 알림·절·쪽 머리·목록·빈 상태·인라인 확인·거르기 막대·타이머 단추 줄, 모바일 메뉴 바닥은 8→16, `DataTable` 일괄 동작·`DateInput` 빠른 고르기는 4→16이다. 배치 부품(`ui-cluster`·`ui-grid`)과 다른 부품의 내부 상자(`Calendar` 머리 등), 제품이 만든 상자는 간격을 바꾸지 않는다. `DataTable` 일괄 동작은 「N건 고름」에서 24 떨어지고, 막대의 좌우 여백은 12·8에서 12·12가 됐다(끝의 「선택 해제」 글자가 오른쪽 끝에서 12). `CodeBlock` 머리줄의 좌우 여백은 16·8에서 16·16이 됐다. 600px 미만 폼 바닥(`ui-form-layout__actions`)의 글자 단추는 반 폭으로 늘지 않고 글자 폭 그대로 시작선에 선다. 600px 미만·손가락 화면에서 글자 단추의 누를 영역은 높이만 44px로 넓고 폭은 글자 폭이다. `TopNav`·`AppShell` 머리 막대 동작 묶음에서 글자 단추 옆은 16(간격 4 + `margin` 12)이다. 첫 글자 단추를 안쪽 여백만큼 왼쪽으로 내던 규칙(`Alert` 단추 묶음, 600px 미만 `DataTable` 일괄 동작, 767px 이하 `TopNav` 마지막 글자 단추)은 없어졌다. `AppShell` 머리 막대의 흐린 보조 링크(`text-2`)는 `a.ui-btn--text`에 걸린다",
+           "글자가 든 `ui-btn--ghost`(아이콘만 든 `ui-btn--ghost ui-btn--icon`을 뺀 전부)를 `ui-btn--text`로 바꾼다. 아이콘만 든 단추는 그대로 둔다. 글자 단추를 간격 없는 블록 상자에 늘어놓았다면 `ui-cluster ui-cluster--16`으로 묶는다. `ui-cluster`에서 글자 단추를 다른 글자 단추나 상자 단추(주·보조) 옆에 두었다면 `ui-cluster--16`을 단다. 제품이 만든 상자(`ui-stack`·제품 grid 등)에 글자 단추를 늘어놓았다면 제품 CSS에서 가로 간격을 16으로 준다. `ui-form-layout__actions` 안 글자 단추에 600px 미만에서 `flex`를 따로 준 제품 CSS는 지운다. 꺼진 ghost 단추의 회색 상자를 기대한 화면이나, ghost 단추에 hover 면·좌우 여백을 따로 준 제품 CSS는 지운다. `.ui-date-range-input__presets .ui-btn`을 꾸몄다면 `.ui-toggle-button`으로 옮긴다"
           ]
          ]
         }
        ],
-       "count": 14
+       "count": 15
       },
       {
        "title": "새로 생긴 것",
@@ -18808,6 +18826,14 @@ window.SystemData = {
         {
          "t": "ul",
          "items": [
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**글자 단추·아이콘 도구 단추:** `ui-btn--text`(좌우 여백 0, 높이 `control-h`, hover 밑줄, 600px 미만·손가락 화면 누를 영역 44px)와 정사각 아이콘 도구 단추로 뜻을 좁힌 `ui-btn--ghost`. `tools/capture/test-button-text.mjs`가 세 밀도 × 1200·390px에서 단추 줄 시작선·세로 가운데·꺼짐 모양·누를 영역을 잰다."
+            }
+           ]
+          },
           {
            "blocks": [
             {
@@ -18907,7 +18933,7 @@ window.SystemData = {
          ]
         }
        ],
-       "count": 12
+       "count": 13
       }
      ]
     },
@@ -20911,7 +20937,7 @@ window.SystemData = {
           "blocks": [
            {
             "t": "p",
-            "text": "**손가락 화면과 600px 미만 화면에서 작은 컨트롤도 44px다.** 작은 단추(`ui-btn--sm`)·작은 입력 칸·작은 선택 상자·분할 선택, 그리고 `FilterBar`·DataTable 도구 줄·일괄 동작 줄·바닥 줄·`Pagination` 안의 컨트롤이 44px로 선다. 한 화면의 글자 단추가 36·44 두 높이로 갈리지 않게 하려는 것이다. 아이콘 단추(`ui-btn--icon`)와 `ui-btn--xs`는 보이는 크기를 두고 누름 범위만 44×44px로 넓힌다."
+            "text": "**손가락 화면과 600px 미만 화면에서 작은 컨트롤도 44px다.** 작은 단추(`ui-btn--sm`)·작은 입력 칸·작은 선택 상자·분할 선택, 그리고 `FilterBar`·DataTable 도구 줄·일괄 동작 줄·바닥 줄·`Pagination` 안의 컨트롤이 44px로 선다. 한 화면의 글자가 든 단추가 36·44 두 높이로 갈리지 않게 하려는 것이다. 아이콘 단추(`ui-btn--icon`)와 `ui-btn--xs`는 보이는 크기를 두고 누름 범위만 44×44px로 넓힌다."
            }
           ]
          }

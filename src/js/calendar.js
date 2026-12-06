@@ -40,8 +40,8 @@
     el.innerHTML =
       '<div class="ui-calendar__head">' +
         '<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm ui-calendar__nav ui-calendar__nav--prev"><i class="ui-icon" data-icon="caret-left"></i></button>' +
-        '<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-calendar__title" data-i="0" aria-live="polite"></button>' +
-        '<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-calendar__title" data-i="1" aria-live="polite"></button>' +
+        '<button type="button" class="ui-btn ui-btn--text ui-btn--sm ui-calendar__title" data-i="0" aria-live="polite"></button>' +
+        '<button type="button" class="ui-btn ui-btn--text ui-btn--sm ui-calendar__title" data-i="1" aria-live="polite"></button>' +
         '<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm ui-calendar__nav ui-calendar__nav--next"><i class="ui-icon" data-icon="caret-right"></i></button>' +
       '</div>' +
       '<div class="ui-calendar__body"><div class="ui-calendar__panes"></div></div>';

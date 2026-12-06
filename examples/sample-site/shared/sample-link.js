@@ -10,7 +10,7 @@
   window.SampleLink = {
     href: HREF,
     label: LABEL,
-    top() { return `<a class="ui-btn ui-btn--ghost ui-btn--sm" href="${HREF}">${LABEL}</a>`; },
+    top() { return `<a class="ui-btn ui-btn--text ui-btn--sm" href="${HREF}">${LABEL}</a>`; },
     menuItem() { return `<li><a class="ui-mobile-menu__link" href="${HREF}">${LABEL}<i class="ui-icon" data-icon="caret-right"></i></a></li>`; },
     sidebarGroup() { return `<div class="ui-sidebar__group"><ul class="ui-sidebar__list"><li><a class="ui-sidebar__item" href="${HREF}"><i class="ui-icon" data-icon="squares-four"></i><span class="ui-sidebar__label">${LABEL}</span></a></li></ul></div>`; }
   };

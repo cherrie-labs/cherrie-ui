@@ -5,4 +5,5 @@
 .ui-date-input__clear { right: calc(var(--space-4) + var(--control-sm)); }
 .ui-date-input__clear[hidden] { display: none; }
 .ui-popover.ui-date-input__pop { width: max-content; gap: var(--space-8); padding: var(--space-16); }
-.ui-date-input__quick { display: flex; gap: var(--space-4); padding-top: var(--space-8); border-top: 1px solid var(--border); }
+/* 빠른 고르기(오늘·내일…)는 글자 단추(ui-btn--text)라 좌우 여백이 없다. 단추 사이 16 은 button.css 의 글자 단추 묶음 규칙이다 */
+.ui-date-input__quick { display: flex; flex-wrap: wrap; gap: var(--space-4); padding-top: var(--space-8); border-top: 1px solid var(--border); }

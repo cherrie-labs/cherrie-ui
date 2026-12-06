@@ -86,7 +86,7 @@
       presetBox.setAttribute("role", "group"); presetBox.setAttribute("aria-label", "빠른 범위");
       presetKeys.forEach(k => {
         const b = document.createElement("button");
-        b.type = "button"; b.className = "ui-btn ui-btn--ghost ui-btn--sm"; b.setAttribute("data-preset", k);
+        b.type = "button"; b.className = "ui-toggle-button ui-toggle-button--sm"; b.setAttribute("data-preset", k);
         b.setAttribute("aria-pressed", "false");
         b.textContent = PRESETS[k].label;
         presetBox.appendChild(b);

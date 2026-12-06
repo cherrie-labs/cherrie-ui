@@ -23,7 +23,7 @@
     <div class="ui-form-layout__row"><div class="ui-field">…</div><div class="ui-field">…</div></div>
   </fieldset>
   <div class="ui-form-layout__actions">
-    <button type="reset" class="ui-btn ui-btn--ghost">취소</button>
+    <button type="reset" class="ui-btn ui-btn--text">취소</button>
     <button type="submit" class="ui-btn ui-btn--primary">저장</button>
   </div>
 </form>
@@ -32,7 +32,7 @@
 - 기본은 세로 쌓기다. `ui-form-layout--horizontal`은 라벨을 왼쪽 두 열로 놓고, 폼 상자가 600px 미만이면 세로로 접힌다. 라벨 폭은 `--_label`(200px)이다.
 - `__row`는 두 칸 나란히(`__row--3`은 세 칸), 폼 상자가 480px 미만이면 한 칸씩이다.
 - `__group`은 fieldset 묶음이다. 제목 `__legend`, 설명 `__desc`.
-- `__actions`는 오른쪽 정렬이고 480px 미만에서는 단추가 폭을 나눠 가진다.
+- `__actions`는 오른쪽 정렬이고 480px 미만에서는 상자 단추가 폭을 나눠 가진다. 글자 단추(`ui-btn--text`, 「취소」)는 늘지 않고 글자 폭 그대로 시작선에 서며, 남은 폭은 옆 상자 단추가 채운다.
 
 ## 행동
 

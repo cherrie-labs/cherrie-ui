@@ -616,6 +616,7 @@
       "table.css",
       "tabs.css",
       "time-input.css",
+      "toggle-button.css",
       "zz-reduced-motion.css"
     ],
     "js": [

@@ -31,14 +31,16 @@
   /* 바탕은 본문과 같은 bg 다. 어두운 테마에서도 막대가 따로 밝은 띠가 되지 않고, 구역은 아래 선으로만 나뉜다 */
   background: var(--bg); border-bottom: 1px solid var(--border);
 }
-/* 머리 막대 제목(화면·가게 이름)은 본문 글자색 600 이다. 옆의 보조 링크(ghost 글자 단추)는 text-2 로 한 단계 낮춘다 */
+/* 머리 막대 제목(화면·가게 이름)은 본문 글자색 600 이다. 옆의 보조 링크(글자 단추 ui-btn--text)는 text-2 로 한 단계 낮춘다 */
 .ui-app-shell__title { margin: 0; font: var(--type-heading-3); font-weight: 600; letter-spacing: -0.01em; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ui-app-shell__spacer { flex: 1; min-width: 0; }
 .ui-app-shell .ui-app-shell__search { flex: 0 1 280px; min-width: 0; }
 .ui-app-shell .ui-app-shell__search-icon { display: none; }
 .ui-app-shell__actions { display: flex; align-items: center; gap: var(--space-4); flex: none; }
-.ui-app-shell__actions > a.ui-btn--ghost:not(.ui-btn--icon) { color: var(--text-2); }
-@media (hover: hover) { .ui-app-shell__actions > a.ui-btn--ghost:not(.ui-btn--icon):hover { color: var(--text); } }
+.ui-app-shell__actions > a.ui-btn--text { color: var(--text-2); }
+@media (hover: hover) { .ui-app-shell__actions > a.ui-btn--text:hover { color: var(--text); } }
+/* 글자 단추는 좌우 여백이 없어, 옆 단추와의 사이를 16(4 + 12)으로 벌린다 */
+.ui-app-shell__actions > .ui-btn--text + *, .ui-app-shell__actions > * + .ui-btn--text { margin-inline-start: var(--space-12); }
 /* 햄버거 단추는 위 내비게이션의 메뉴 단추(ui-top-nav__toggle)와 같은 40px(control-md)다 */
 /* 아이콘(16px)이 쪽 여백선에 닿도록 누를 영역만큼 왼쪽으로 낸다: (아이콘 폭 − 단추 폭) ÷ 2 */
 .ui-app-shell .ui-app-shell__menu { display: none; flex: none; margin-left: calc((var(--icon-sm) - var(--control-md)) / 2); }

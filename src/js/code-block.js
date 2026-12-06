@@ -132,7 +132,7 @@
       if (root.getAttribute("data-copy") !== "false") {
         copyBtn = document.createElement("button");
         copyBtn.type = "button";
-        copyBtn.className = "ui-btn ui-btn--ghost ui-btn--sm ui-code-block__copy";
+        copyBtn.className = "ui-btn ui-btn--text ui-btn--sm ui-code-block__copy";
         const ic = document.createElement("span"); ic.className = "ui-code-block__copy-icon";
         ic.appendChild(Armatura.icon("copy")); ic.appendChild(Armatura.icon("check"));
         const tx = document.createElement("span"); tx.className = "ui-code-block__copy-label"; tx.textContent = "복사";
@@ -183,7 +183,7 @@
       if (!pre.id) pre.id = `ui-code-${++uid}`;
       more = document.createElement("div"); more.className = "ui-code-block__more";
       const b = document.createElement("button");
-      b.type = "button"; b.className = "ui-btn ui-btn--ghost ui-btn--sm";
+      b.type = "button"; b.className = "ui-btn ui-btn--text ui-btn--sm";
       b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", pre.id);
       const t = document.createElement("span"); t.textContent = "펼치기";
       b.appendChild(t); b.appendChild(Armatura.icon("caret-down"));

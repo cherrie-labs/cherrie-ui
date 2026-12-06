@@ -12,7 +12,7 @@
     visibility 0s linear 0s;
 }
 .ui-datatable__bulk {
-  padding: 0 var(--space-8) 0 var(--space-12); border-radius: var(--radius-md); background: var(--accent-soft); color: var(--text);
+  padding: 0 var(--space-12); border-radius: var(--radius-md); background: var(--accent-soft); color: var(--text);
   opacity: 0; translate: 0 var(--distance-micro); filter: blur(var(--blur-small)); visibility: hidden; pointer-events: none;
   transition-delay: 0s, 0s, 0s, var(--duration-quick);
 }
@@ -59,15 +59,16 @@
 
 .ui-datatable__count { font: var(--type-label); color: var(--text); }
 .ui-datatable__count [data-dt="count"] { font: 500 var(--type-body-sm-size)/var(--type-body-sm-line) var(--font-sans); font-variant-numeric: tabular-nums; }
-.ui-datatable__bulk-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); margin-left: var(--space-8); }
+/* 일괄 동작 막대의 좌우 여백은 12·12 다. 끝의 「선택 해제」가 여백 없는 글자 단추라, 「N건 고름」과 「선택 해제」 글자가 양 끝에서 같은 12 에 선다.
+   일괄 동작은 글자 단추(ui-btn--text)다. 좌우 여백이 없어 「N건 고름」과의 사이를 24 로 둔다(단추 사이 16 은 button.css) */
+.ui-datatable__bulk-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); margin-left: var(--space-24); }
 .ui-datatable__bulk-end { margin-left: auto; }
 /* 좁은 폭(표 600px 미만)의 일괄 동작 막대: 1행은 「N건 고름」과 오른쪽 끝 「고르기 해제」, 2행은 일괄 동작 단추다.
    단추가 그때그때 감겨 「고르기 해제」만 홀로 둘째 줄 끝에 떨어지지 않게 자리를 정해 둔다.
-   2행 첫 글자 단추(ghost)는 안쪽 여백만큼 왼쪽으로 내어 「N건 고름」 글자와 같은 선에서 시작한다 */
+   2행 첫 글자 단추(ui-btn--text)는 좌우 여백이 없어 「N건 고름」 글자와 같은 선에서 시작한다 */
 @container ui-datatable (max-width: 599.98px) {
   .ui-datatable__bulk { row-gap: 0; }
   .ui-datatable__bulk-actions { order: 1; flex: 1 1 100%; margin-left: 0; }
-  .ui-datatable__bulk-actions > .ui-btn--ghost:first-child { margin-inline-start: calc(-1 * var(--_px)); }
 }
 
 .ui-datatable__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-12); }

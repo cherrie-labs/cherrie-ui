@@ -35,4 +35,6 @@
   .ui-form-layout__row, .ui-form-layout__row--3 { grid-template-columns: minmax(0, 1fr); }
   .ui-form-layout__actions { flex-wrap: nowrap; padding-bottom: env(safe-area-inset-bottom, 0px); }
   .ui-form-layout__actions > .ui-btn { flex: 1; min-width: 0; }
+  /* 글자 단추(취소)는 늘이지 않는다. 늘이면 보이지 않는 반 폭 상자 가운데에 글자가 떠 시작선에 서지 않는다. 남은 폭은 옆 상자 단추가 채운다 */
+  .ui-form-layout__actions > .ui-btn--text { flex: none; }
 }

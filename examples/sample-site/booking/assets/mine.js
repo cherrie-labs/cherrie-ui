@@ -45,7 +45,7 @@ App.boot((data, view) => {
 
   function item(m, extra, actions) {
     const l = m.item;
-    return `<article class="ui-card" aria-labelledby="h-${m.rid}"><div class="app-booking">${App.photo(l.photo, l.name, "1-1")}<div class="ui-stack ui-stack--8"><h3 class="ui-card__title" id="h-${m.rid}"><a class="ui-link" href="detail.html?id=${l.id}&date=${m.date}">${esc(l.name)}</a></h3><p class="ui-text ui-text--tabular">${App.span(m.slot)} · ${m.people}명</p><p class="ui-text ui-text--sm ui-text--muted">${esc(l.place)} · 예약 번호 ${m.rid}</p></div><div class="app-booking__aside">${extra ? `<div class="ui-cluster ui-cluster--8">${extra}</div>` : ""}<p class="ui-text ui-text--strong ui-text--tabular">${App.won(m.amount.total)}</p>${actions ? `<div class="ui-cluster ui-cluster--8">${actions}</div>` : ""}</div></div></article>`;
+    return `<article class="ui-card" aria-labelledby="h-${m.rid}"><div class="app-booking">${App.photo(l.photo, l.name, "1-1")}<div class="ui-stack ui-stack--8"><h3 class="ui-card__title" id="h-${m.rid}"><a class="ui-link" href="detail.html?id=${l.id}&date=${m.date}">${esc(l.name)}</a></h3><p class="ui-text ui-text--tabular">${App.span(m.slot)} · ${m.people}명</p><p class="ui-text ui-text--sm ui-text--muted">${esc(l.place)} · 예약 번호 ${m.rid}</p></div><div class="app-booking__aside">${extra ? `<div class="ui-cluster ui-cluster--8">${extra}</div>` : ""}<p class="ui-text ui-text--strong ui-text--tabular">${App.won(m.amount.total)}</p>${actions ? `<div class="ui-cluster ui-cluster--16">${actions}</div>` : ""}</div></div></article>`;
   }
 
   function upcomingPanel(up) {
@@ -56,7 +56,7 @@ App.boot((data, view) => {
     return `<div class="ui-stack ui-stack--16">${pairs.map(p => `<div class="ui-alert ui-alert--warning" role="status"><i class="ui-icon" data-icon="warning"></i><div class="ui-alert__body"><div class="ui-alert__title">${App.day(p[0].date)} 예약 두 건의 시간이 겹칩니다</div><div class="ui-alert__text">「${esc(p[0].item.name)}」 ${App.hours(p[0].slot)}와 「${esc(p[1].item.name)}」 ${App.hours(p[1].slot)}. 한 건의 시간을 바꾸거나 취소해 주세요.</div></div></div>`).join("")}${up.map(m => {
   const d = H.diffDays(data.TODAY, m.date);
   const badges = `${App.badge("success", "예약 확정") + (overlapsOf(m).length ? App.badge("warning", "시간 겹침") : "")}<span class="ui-text ui-text--sm ui-text--muted">${App.dayWord(m.date, data.TODAY)}</span>`;
-  const acts = `<button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-act="change" data-rid="${m.rid}"${m.changed ? " disabled" : ""}>시간 바꾸기</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-act="cancel" data-rid="${m.rid}">예약 취소</button>${m.changed ? '<span class="ui-text ui-text--sm ui-text--subtle">시간은 한 번만 바꿀 수 있습니다</span>' : ""}`;
+  const acts = `<button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-act="change" data-rid="${m.rid}"${m.changed ? " disabled" : ""}>시간 바꾸기</button><button type="button" class="ui-btn ui-btn--text ui-btn--sm" data-act="cancel" data-rid="${m.rid}">예약 취소</button>${m.changed ? '<span class="ui-text ui-text--sm ui-text--subtle">시간은 한 번만 바꿀 수 있습니다</span>' : ""}`;
   void d;
   return item(m, badges, acts);
 }).join("")}</div>`;

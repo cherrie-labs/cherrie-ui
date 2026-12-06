@@ -8,10 +8,8 @@
 
   .app-num { font-variant-numeric: tabular-nums; }
 
-  /* 사이드바 팀 전환 단추: 목록 항목과 같은 폭 */
+  /* 사이드바 팀 전환 단추: 사이드바 항목(ui-sidebar__item)이라 아이콘·글자가 아래 목록 항목과 같은 선에 선다 */
   .app-team { display: block; }
-  .app-team > .ui-btn { width: 100%; }
-  .app-team__name { flex: 1; min-width: 0; text-align: start; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
   /* 표의 라벨 칸: 칸 폭을 채워야 OverflowList 가 그 폭을 잴 수 있다. 칸이 라벨 수만큼 늘지 않게 폭을 묶어, 넘치는 라벨은 「+N」으로 접힌다 */
   .app-label-fit { width: 100%; max-width: calc(var(--control-lg) * 3); }
@@ -128,7 +126,7 @@
   .app-detail__fields > .ui-date-input { grid-column: 1 / -1; }
   /* 서랍 바닥: 삭제는 위험 글자 단추로 낮춰 왼쪽에 떼어 둔다. 주 동작(닫기·주소 복사)은 오른쪽. */
   .app-btn-danger-text { color: var(--danger-text); }
-  .app-btn-danger-text:hover { color: var(--danger-text); background: var(--danger-soft); }
+  .app-btn-danger-text:hover { color: var(--danger-text); }
   .ui-drawer__foot > .app-foot-start { margin-inline-end: auto; }
 
   /* 이슈 상세 칸(1024px 이상, 앱 틀 __detail 480px): 머리 아래를 본문(스크롤)과 바닥 단추 줄로 나눈다.
