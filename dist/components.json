@@ -727,7 +727,9 @@
   "Example": {
     "css": [
       "00-base.css",
+      "badge.css",
       "button.css",
+      "chart.css",
       "cluster.css",
       "code-block.css",
       "copy-button.css",
@@ -736,11 +738,15 @@
       "icon.css",
       "kbd.css",
       "segmented.css",
+      "stack.css",
+      "table.css",
       "tooltip.css",
       "zz-reduced-motion.css"
     ],
     "js": [
       "01-icons.js",
+      "02-format.js",
+      "chart.js",
       "copy-button.js",
       "example.js",
       "segmented.js"
@@ -1085,10 +1091,12 @@
       "button.css",
       "icon.css",
       "mobile-nav.css",
+      "sidebar.css",
       "zz-reduced-motion.css"
     ],
     "js": [
-      "mobile-nav.js"
+      "mobile-nav.js",
+      "sidebar.js"
     ],
     "icons": [
       "bell",

@@ -463,7 +463,7 @@
   --type-code: var(--type-code-weight) var(--type-code-size)/var(--type-code-line) var(--font-mono);
 }
 
-:root[data-preset="consumer"], [data-preset="consumer"] {
+:root[data-preset="consumer"], [data-preset="consumer"], [data-preset="consumer"] [data-theme] {
   --accent: var(--key-solid);
   --accent-hover: var(--key-solid-hover);
   --accent-pressed: var(--key-solid-pressed);

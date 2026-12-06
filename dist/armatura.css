@@ -463,7 +463,7 @@
   --type-code: var(--type-code-weight) var(--type-code-size)/var(--type-code-line) var(--font-mono);
 }
 
-:root[data-preset="consumer"], [data-preset="consumer"] {
+:root[data-preset="consumer"], [data-preset="consumer"], [data-preset="consumer"] [data-theme] {
   --accent: var(--key-solid);
   --accent-hover: var(--key-solid-hover);
   --accent-pressed: var(--key-solid-pressed);
@@ -960,19 +960,21 @@ a.ui-avatar { text-decoration: none; }
   min-width: 18px; height: 18px; padding: 0 5px; font: 600 11px/18px var(--font-sans);
   box-shadow: 0 0 0 2px var(--bg); pointer-events: none;
 }
-/* 어두운 테마: 중립 배지 바탕(surface-sunken)이 페이지 바탕(bg)과 거의 같아 모양이 사라진다. 한 단계 밝은 surface-raised 로 띄운다 */
-[data-theme="dark"] .ui-badge:not(.ui-badge--success, .ui-badge--warning, .ui-badge--danger, .ui-badge--info, .ui-badge--accent, .ui-badge--count, .ui-badge--ring),
-[data-theme="dark"] .ui-badge.ui-badge--subtle { --_soft: var(--surface-raised); }
+/* 어두운 테마: 중립 배지 바탕(surface-sunken)이 페이지 바탕(bg)과 거의 같아 모양이 사라진다. 한 단계 밝은 surface-raised 로 띄운다.
+   테마는 가장 가까운 data-theme 이 정한다. 어두운 쪽 안에 밝은 data-theme 상자(Example 캔버스 등)가 있으면 그 안 배지는 밝은 규칙을 따른다.
+   :where() 로 감싸 우선순위는 그대로 둔다 */
+[data-theme="dark"] .ui-badge:not(:where([data-theme="dark"] [data-theme="light"] *)):not(.ui-badge--success, .ui-badge--warning, .ui-badge--danger, .ui-badge--info, .ui-badge--accent, .ui-badge--count, .ui-badge--ring),
+[data-theme="dark"] .ui-badge.ui-badge--subtle:not(:where([data-theme="dark"] [data-theme="light"] *)) { --_soft: var(--surface-raised); }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) .ui-badge:not(.ui-badge--success, .ui-badge--warning, .ui-badge--danger, .ui-badge--info, .ui-badge--accent, .ui-badge--count, .ui-badge--ring),
-  :root:not([data-theme]) .ui-badge.ui-badge--subtle { --_soft: var(--surface-raised); }
+  :root:not([data-theme]) .ui-badge:not(:where([data-theme="light"] *)):not(.ui-badge--success, .ui-badge--warning, .ui-badge--danger, .ui-badge--info, .ui-badge--accent, .ui-badge--count, .ui-badge--ring),
+  :root:not([data-theme]) .ui-badge.ui-badge--subtle:not(:where([data-theme="light"] *)) { --_soft: var(--surface-raised); }
 }
 /* 고른 행·지금 행의 바탕(accent-soft)은 어두운 테마에서 surface-raised 와 같은 단계다. 그 안의 중립 배지는 한 단계 더 밝은 control-selected 로 띄운다 */
-[data-theme="dark"] :is([aria-selected="true"], [aria-current="true"], [aria-current="page"]) .ui-badge:not(.ui-badge--success, .ui-badge--warning, .ui-badge--danger, .ui-badge--info, .ui-badge--accent, .ui-badge--count, .ui-badge--ring),
-[data-theme="dark"] :is([aria-selected="true"], [aria-current="true"], [aria-current="page"]) .ui-badge.ui-badge--subtle { --_soft: var(--control-selected); }
+[data-theme="dark"] :is([aria-selected="true"], [aria-current="true"], [aria-current="page"]) .ui-badge:not(:where([data-theme="dark"] [data-theme="light"] *)):not(.ui-badge--success, .ui-badge--warning, .ui-badge--danger, .ui-badge--info, .ui-badge--accent, .ui-badge--count, .ui-badge--ring),
+[data-theme="dark"] :is([aria-selected="true"], [aria-current="true"], [aria-current="page"]) .ui-badge.ui-badge--subtle:not(:where([data-theme="dark"] [data-theme="light"] *)) { --_soft: var(--control-selected); }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) :is([aria-selected="true"], [aria-current="true"], [aria-current="page"]) .ui-badge:not(.ui-badge--success, .ui-badge--warning, .ui-badge--danger, .ui-badge--info, .ui-badge--accent, .ui-badge--count, .ui-badge--ring),
-  :root:not([data-theme]) :is([aria-selected="true"], [aria-current="true"], [aria-current="page"]) .ui-badge.ui-badge--subtle { --_soft: var(--control-selected); }
+  :root:not([data-theme]) :is([aria-selected="true"], [aria-current="true"], [aria-current="page"]) .ui-badge:not(:where([data-theme="light"] *)):not(.ui-badge--success, .ui-badge--warning, .ui-badge--danger, .ui-badge--info, .ui-badge--accent, .ui-badge--count, .ui-badge--ring),
+  :root:not([data-theme]) :is([aria-selected="true"], [aria-current="true"], [aria-current="page"]) .ui-badge.ui-badge--subtle:not(:where([data-theme="light"] *)) { --_soft: var(--control-selected); }
 }
 
 /* ── banner.css ── */

@@ -13,7 +13,7 @@ COMP = ROOT / "components"
 THUMBS = COMP / "Catalog" / "thumbs"
 GROUP_ORDER = ["Overview", "Foundations", "Layout", "Navigation", "Actions", "Forms", "Feedback",
                "Overlays", "Data", "Content", "Identity", "Templates"]
-GROUP_KO = {"Overview": "둘러보기", "Foundations": "기초", "Layout": "배치", "Navigation": "탐색", "Actions": "동작",
+GROUP_KO = {"Overview": "둘러보기", "Foundations": "기본 요소", "Layout": "배치", "Navigation": "탐색", "Actions": "동작",
             "Forms": "입력", "Feedback": "상태", "Overlays": "겹침", "Data": "데이터", "Content": "내용",
             "Identity": "사람", "Templates": "화면 견본"}
 SKIP = {"Cover", "Catalog"}

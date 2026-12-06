@@ -4306,7 +4306,8 @@ window.Armatura = Armatura;
    마크업: <span class="ui-copy-text"><code class="ui-code">--border-subtle</code>
              <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--xs ui-copy" data-ui="copy" data-copy="--border-subtle" aria-label="--border-subtle 복사"></button></span>
    복사할 글자: data-copy, 없으면 data-copy-target(id) 요소의 글자, 없으면 단추 바로 앞 형제의 글자.
-   성공하면 1.5초 동안 체크 아이콘과 「복사했습니다」 말풍선, 실패하면(권한 거절·1초 안에 답 없음) 대상 글자를 선택해 두고 직접 복사하라고 알린다.
+   성공하면 1.5초 동안 체크 아이콘과 「복사했습니다」 말풍선, 실패하면(권한 거절·1초 안에 답 없음) 대상 글자를 선택해 두고 「선택했습니다」 말풍선과
+   「복사하지 못했습니다. 선택된 글자를 직접 복사해 주세요.」 낭독으로 알린다(문구는 copy.md 「성공 토스트」·「오류 문장」의 복사 줄).
    어느 쪽이든 ui-copy:done(detail.text, detail.ok)이 오른다. */
 (() => {
   const SHOW_MS = 1500;
@@ -4375,7 +4376,7 @@ window.Armatura = Armatura;
     function flash(msg, ok) {
       clearTimeout(timer);
       btn.toggleAttribute("data-copied", ok);
-      bubble.textContent = ok ? (btn.getAttribute("data-copied-label") || "복사했습니다") : "직접 복사해 주세요";
+      bubble.textContent = ok ? "복사했습니다" : "선택했습니다";
       Armatura.float.to(bubble, btn, "manual");
       try { Armatura.float.hide(bubble); Armatura.float.show(bubble); } catch (e) { /* popover 가 없는 브라우저: 말풍선 없이 낭독 알림만 */ }
       announce(msg);
@@ -7575,6 +7576,7 @@ window.Armatura = Armatura;
    테마는 캔버스의 data-theme, 폭은 루트의 data-width="390". data-src 를 주면 캔버스에 그 주소의 iframe 을 넣고
    테마를 주소의 ?theme= 로 넘긴다(components/standalone.js 가 받는다). iframe 은 폭이 실제로 390px 이 되어 @media 규칙도 바뀐다.
    끄기: data-themes="off" · data-widths="off" · data-code="off". 처음 값: data-theme-value="light|dark", data-width-value="wide|390".
+   data-theme-value 가 없으면 쪽 테마(html data-theme, 없으면 운영체제 설정)를 따라가다가, 사용자가 막대에서 테마를 고르면 그 값에 머문다.
    바뀌면 ui-example:change(detail.theme, detail.width)가 오른다. */
 (() => {
   let uid = 0;
@@ -7629,7 +7631,11 @@ window.Armatura = Armatura;
       canvas.appendChild(frame);
     }
 
-    let theme = root.getAttribute("data-theme-value") || pageTheme();
+    const fixed = root.getAttribute("data-theme-value");
+    let theme = fixed === "light" || fixed === "dark" ? fixed : pageTheme();
+    /* 고정: data-theme-value 를 줬거나 사용자가 막대에서 테마를 골랐다. 그 전까지는 쪽 테마를 따라간다 */
+    let pinned = theme === fixed;
+    let syncing = false;
     let width = root.getAttribute("data-width-value") === "390" ? "390" : "wide";
     const withThemes = root.getAttribute("data-themes") !== "off";
     const withWidths = root.getAttribute("data-widths") !== "off";
@@ -7642,7 +7648,7 @@ window.Armatura = Armatura;
     if (withWidths) parts.push(segmented(`${id}-width`, `${name} 폭`, WIDTHS, width));
     if (withCode) {
       parts.push(`<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-example__toggle" aria-expanded="false" aria-controls="${id}-code"><span>코드</span><i class="ui-icon" data-icon="caret-down"></i></button>`);
-      parts.push(`<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm ui-copy" data-ui="copy" data-copied-label="코드를 복사했습니다" aria-label="${attr(name)} 코드 복사"></button>`);
+      parts.push(`<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm ui-copy ui-example__copy" data-ui="copy" data-copy-target="${id}-source" aria-label="${attr(name)} 코드 복사"></button>`);
     }
     controls.innerHTML = parts.join("");
     const copyBtn = controls.querySelector(".ui-copy");
@@ -7662,6 +7668,8 @@ window.Armatura = Armatura;
       if (root.getAttribute("data-file")) fig.setAttribute("data-file", root.getAttribute("data-file"));
       const pre = document.createElement("pre"), code = document.createElement("code");
       code.textContent = source;
+      /* 막대 복사가 실패하면 CopyButton 이 이 글자를 선택해 둔다(아래 onCopied 가 코드를 펼친다) */
+      code.id = `${id}-source`;
       pre.appendChild(code); fig.appendChild(pre); codeBox.appendChild(fig);
       stage.insertAdjacentElement("afterend", codeBox);
       toggle = controls.querySelector(".ui-example__toggle");
@@ -7674,17 +7682,19 @@ window.Armatura = Armatura;
       if (frame && frame.getAttribute("src") !== frameSrc()) frame.setAttribute("src", frameSrc());
       if (!silent) root.dispatchEvent(new CustomEvent("ui-example:change", { bubbles: true, detail: { theme, width } }));
     }
+    /* 코드를 펼치면 CodeBlock 머리줄에 복사 단추가 있으므로 막대의 복사 단추는 숨긴다(같은 코드를 복사하는 단추를 둘 두지 않는다) */
     function setCode(open) {
       if (!toggle) return;
       codeBox.hidden = !open;
+      if (copyBtn) copyBtn.hidden = open;
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
       toggle.querySelector("span").textContent = open ? "코드 접기" : "코드";
     }
 
     function onChange(e) {
       const t = e.target;
-      if (!t.matches || !t.matches(".ui-segmented__input")) return;
-      if (t.name === `${id}-theme`) theme = t.value;
+      if (syncing || !t.matches || !t.matches(".ui-segmented__input")) return;
+      if (t.name === `${id}-theme`) { theme = t.value; pinned = true; }
       else if (t.name === `${id}-width`) width = t.value;
       else return;
       apply();
@@ -7698,19 +7708,45 @@ window.Armatura = Armatura;
       const h = Math.ceil(Number(e.data.height));
       if (h > 0) frame.style.setProperty("--_h", `${h}px`);
     }
+    /* 막대 복사가 실패하면 선택된 코드를 보이게 펼친다 */
+    function onCopied(e) {
+      if (e.target === copyBtn && e.detail && e.detail.ok === false) setCode(true);
+    }
+    /* 테마 분할 선택의 고른 칸을 바꾼다. 알약 이동은 change 로 SegmentedControl 이 맡고, 이 change 는 고정으로 치지 않는다 */
+    function check(want, group) {
+      controls.querySelectorAll(".ui-segmented__input").forEach(inp => {
+        if (inp.name === group && inp.value === want && !inp.checked) {
+          inp.checked = true;
+          syncing = true;
+          try { inp.dispatchEvent(new Event("change", { bubbles: true })); } finally { syncing = false; }
+        }
+      });
+    }
+    /* 쪽 테마가 바뀌면(위 막대의 테마 전환, 운영체제 설정) 고정되지 않은 예시는 따라간다 */
+    function follow() {
+      if (pinned) return;
+      const next = pageTheme();
+      if (next === theme) return;
+      theme = next;
+      check(theme, `${id}-theme`);
+      apply();
+    }
+    const mo = window.MutationObserver ? new MutationObserver(follow) : null;
+    if (mo) mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    const mq = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
+    if (mq && mq.addEventListener) mq.addEventListener("change", follow);
     controls.addEventListener("change", onChange);
     controls.addEventListener("click", onClick);
+    controls.addEventListener("ui-copy:done", onCopied);
     if (frame) window.addEventListener("message", onMessage);
     apply(true);
 
     const api = {
       set(o) {
-        if (o && (o.theme === "light" || o.theme === "dark")) theme = o.theme;
+        if (o && (o.theme === "light" || o.theme === "dark")) { theme = o.theme; pinned = true; }
         if (o && (o.width === "wide" || o.width === "390")) width = o.width;
-        controls.querySelectorAll(".ui-segmented__input").forEach(inp => {
-          const want = inp.name === `${id}-theme` ? theme : inp.name === `${id}-width` ? width : null;
-          if (want != null && inp.value === want && !inp.checked) { inp.checked = true; inp.dispatchEvent(new Event("change", { bubbles: true })); }
-        });
+        check(theme, `${id}-theme`);
+        check(width, `${id}-width`);
         apply();
       },
       state() { return { theme, width }; },
@@ -7721,6 +7757,9 @@ window.Armatura = Armatura;
     return function cleanup() {
       controls.removeEventListener("change", onChange);
       controls.removeEventListener("click", onClick);
+      controls.removeEventListener("ui-copy:done", onCopied);
+      if (mo) mo.disconnect();
+      if (mq && mq.removeEventListener) mq.removeEventListener("change", follow);
       window.removeEventListener("message", onMessage);
       inst.delete(root);
     };
@@ -8580,6 +8619,14 @@ window.Armatura = Armatura;
     return `#${[d[0], d[1], d[2]].map(n => (n < 16 ? "0" : "") + n.toString(16)).join("")}`;
   }
 
+  /* 그림에 먹는 테마: 가장 가까운 data-theme, 없으면 운영체제 설정 */
+  function themeOf(el) {
+    const box = el.closest("[data-theme]");
+    const t = box && box.getAttribute("data-theme");
+    if (t === "light" || t === "dark") return t;
+    return window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+
   function themeVariables(host) {
     const probe = document.createElement("span");
     probe.style.cssText = "position:absolute;width:0;height:0;visibility:hidden";
@@ -8930,7 +8977,7 @@ window.Armatura = Armatura;
       if (!source.trim()) { showError(new Error("그릴 내용이 없습니다.")); return; }
       return enqueue(() => {
         const rid = `ui-mmd-svg-${id}-${++uid}`;
-        const key = `${document.documentElement.getAttribute("data-theme") || "light"}\u0000${source}`;
+        const key = `${themeOf(root)}\u0000${source}`;
         if (cache[key]) return Promise.resolve({ svg: cache[key] }).then(onDrawn);
         try {
           window.mermaid.initialize(config(root));
@@ -8988,11 +9035,26 @@ window.Armatura = Armatura;
     };
   });
 
-  /* data-theme 이 바뀌면 이미 그린 것을 새 색으로 다시 그린다 */
-  new MutationObserver(() => {
+  /* data-theme 이 바뀌면 그 상자 안에서 이미 그린 것을 새 색으로 다시 그린다.
+     쪽(html)뿐 아니라 Example 캔버스처럼 안쪽 상자의 테마가 바뀌어도 그 안 그림만 다시 그린다 */
+  function redrawWithin(box) {
     instances = instances.filter(i => i.root.isConnected);
-    instances.slice().forEach(i => { i.redraw(); });
-  }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    instances.slice().forEach(i => { if (!box || box.contains(i.root)) i.redraw(); });
+  }
+  new MutationObserver(records => {
+    const boxes = records.map(r => r.target);
+    if (boxes.includes(document.documentElement)) redrawWithin(null);
+    else boxes.forEach(redrawWithin);
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"], subtree: true });
+  /* 시스템 자동 모드(data-theme 없음)에서 운영체제 테마가 바뀌면 다시 그린다 */
+  if (window.matchMedia) {
+    const mq = matchMedia("(prefers-color-scheme: dark)");
+    const onScheme = () => {
+      instances = instances.filter(i => i.root.isConnected);
+      instances.slice().forEach(i => { if (!i.root.closest("[data-theme]")) i.redraw(); });
+    };
+    if (mq.addEventListener) mq.addEventListener("change", onScheme);
+  }
 
   Armatura.mermaid = {
     /* 코드로 그리는 쪽: 요소를 만들어 붙이면 data-ui 로 자동 연결된다 */

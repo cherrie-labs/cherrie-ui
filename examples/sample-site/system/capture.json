@@ -29,7 +29,7 @@
     {
       "name": "system-components",
       "path": "components.html",
-      "note": "컴포넌트 85개(화면 견본 제외), 썸네일 카드와 쓰인 곳 줄"
+      "note": "컴포넌트 전체(화면 견본 제외), 썸네일 카드와 쓰인 곳 줄"
     },
     {
       "name": "system-components-unused",
@@ -62,9 +62,19 @@
       "note": "검색 결과 없음: 검색어 지우기·컴포넌트 목록 단추"
     },
     {
+      "name": "system-components-empty",
+      "path": "components.html?scenario=empty",
+      "note": "컴포넌트 0개: 본문 빈 상태, 왼쪽 탐색에 컴포넌트 하위 목록 없음, 이전·다음은 토큰까지"
+    },
+    {
+      "name": "system-component-empty",
+      "path": "component.html?name=DataTable&scenario=empty",
+      "note": "없는 컴포넌트: 본문 빈 상태, 탐색에 지금 쪽 표시·이전·다음 없음"
+    },
+    {
       "name": "system-component-first",
       "path": "component.html?name=Icon",
-      "note": "첫 컴포넌트: 이전은 「전체 목록」, 왼쪽 탐색의 기초 묶음이 펼쳐짐"
+      "note": "첫 컴포넌트: 이전은 「전체 목록」, 왼쪽 탐색의 「기본 요소」 묶음이 펼쳐짐"
     }
   ]
 }

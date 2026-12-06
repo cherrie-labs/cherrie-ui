@@ -35,6 +35,9 @@ COLOR_GROUPS = [
     ("text", "글자", lambda n: n.startswith("text")),
     ("border", "선", lambda n: n.startswith("border")),
     ("accent", "강조·포커스·선택", lambda n: n.startswith(("accent", "focus", "check"))),
+    # 묶음 이름은 tokens.json usage 의 말이다(control-track 「조작 요소의 빈 바탕」, key 「브랜드 키 컬러」)
+    ("control", "조작 요소", lambda n: n.startswith("control-")),
+    ("key", "키 컬러", lambda n: n == "key" or n.startswith("key-")),
     ("status", "상태", lambda n: n.split("-")[0] in ("success", "warning", "danger", "info")),
     ("overlay", "겹침", lambda n: n.startswith(("overlay", "tooltip"))),
     ("data", "차트", lambda n: n.startswith("data-")),
@@ -43,10 +46,12 @@ COLOR_GROUPS = [
 
 
 def color_group(name):
+    """tokens.html 은 COLOR_GROUPS 의 묶음만 그린다. 어느 묶음에도 안 맞는 토큰은 쪽에 행이 없어
+    검색에서 골라도 갈 곳이 없으므로, 새 접두어가 생기면 여기서 멈추고 묶음을 더하게 한다."""
     for gid, _, test in COLOR_GROUPS:
         if test(name):
             return gid
-    return "other"
+    raise SystemExit(f"색 토큰 {name} 이 COLOR_GROUPS 어느 묶음에도 맞지 않는다. build.py 의 COLOR_GROUPS 에 묶음을 더한다.")
 
 
 def colors(doc):
@@ -162,7 +167,8 @@ NAV = [
     ("components", "컴포넌트", [
         ("components", "components.html", {"fixed": "전체 목록"}),
     ]),
-    ("guides", "패턴과 기록", [
+    # 묶음 이름이 원천에 없어 머리 없이 둔다(맡은 범위가 넷을 따로 불렀다). 탐색은 묶음 제목 없이 네 줄, 이전·다음은 쪽 이름만 적는다
+    ("guides", "", [
         ("patterns", "patterns.html", "패턴"),
         ("content", "content.html", "문구"),
         ("changelog", "changelog.html", "변경 기록"),

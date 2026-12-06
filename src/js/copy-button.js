@@ -2,7 +2,8 @@
    마크업: <span class="ui-copy-text"><code class="ui-code">--border-subtle</code>
              <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--xs ui-copy" data-ui="copy" data-copy="--border-subtle" aria-label="--border-subtle 복사"></button></span>
    복사할 글자: data-copy, 없으면 data-copy-target(id) 요소의 글자, 없으면 단추 바로 앞 형제의 글자.
-   성공하면 1.5초 동안 체크 아이콘과 「복사했습니다」 말풍선, 실패하면(권한 거절·1초 안에 답 없음) 대상 글자를 선택해 두고 직접 복사하라고 알린다.
+   성공하면 1.5초 동안 체크 아이콘과 「복사했습니다」 말풍선, 실패하면(권한 거절·1초 안에 답 없음) 대상 글자를 선택해 두고 「선택했습니다」 말풍선과
+   「복사하지 못했습니다. 선택된 글자를 직접 복사해 주세요.」 낭독으로 알린다(문구는 copy.md 「성공 토스트」·「오류 문장」의 복사 줄).
    어느 쪽이든 ui-copy:done(detail.text, detail.ok)이 오른다. */
 (() => {
   const SHOW_MS = 1500;
@@ -71,7 +72,7 @@
     function flash(msg, ok) {
       clearTimeout(timer);
       btn.toggleAttribute("data-copied", ok);
-      bubble.textContent = ok ? (btn.getAttribute("data-copied-label") || "복사했습니다") : "직접 복사해 주세요";
+      bubble.textContent = ok ? "복사했습니다" : "선택했습니다";
       Armatura.float.to(bubble, btn, "manual");
       try { Armatura.float.hide(bubble); Armatura.float.show(bubble); } catch (e) { /* popover 가 없는 브라우저: 말풍선 없이 낭독 알림만 */ }
       announce(msg);

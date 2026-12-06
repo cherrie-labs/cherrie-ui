@@ -25,7 +25,7 @@ python3 examples/sample-site/system/build.py
 | 시작하기 | `index.html`(개요), `getting-started.html`, `principles.html` |
 | 기초 | `tokens.html`, `foundations-color.html`, `foundations-type.html`, `foundations-space.html`, `foundations-radius.html`, `foundations-shadow.html`, `foundations-motion.html`, `foundations-icons.html`, `foundations-layout.html`, `foundations-accessibility.html` |
 | 컴포넌트 | `components.html`(전체 목록), 분류마다 접히는 묶음 아래 `component.html?name=<이름>` |
-| 패턴과 기록 | `patterns.html`, `content.html`, `changelog.html`, `contributing.html` |
+| (묶음 이름 없음) | `patterns.html`(패턴), `content.html`(문구), `changelog.html`(변경 기록), `contributing.html`(기여). 원천에 이 넷을 묶는 이름이 없어 탐색에서 묶음 제목 없이 둔다 |
 
 탐색의 이름은 쪽이 있으면 그 쪽 `<title>`의 「 — 」 앞 글자, 없으면 `NAV`의 이름이다. 「전체 목록」만 이름을 고정했다.
 
@@ -51,13 +51,13 @@ python3 examples/sample-site/system/build.py
 | 위 막대 | 이름, 검색 단추(글자와 ⌘K, 768px 미만은 아이콘 단추), 테마 전환(밝음·어두움·자동, 고른 값은 localStorage), 샘플 모음(768px 미만은 메뉴 안) | TopNav, Button, Kbd, SegmentedControl |
 | 왼쪽 탐색 | 위 표의 나무. 컴포넌트는 분류마다 접히는 묶음(건수 표시)이고, 지금 쪽이 든 묶음만 펼쳐져 있다. 위 막대 아래에 붙어 따라오고 길면 탐색 안에서 스크롤한다. 지금 항목이 보이게 탐색만 처음 한 번 스크롤한다. 768px 미만에서는 숨는다 | SidebarNav |
 | 휴대폰 메뉴 | 768px 미만에서 위 막대의 메뉴 단추로 여는 전체 화면 메뉴. 왼쪽 탐색과 같은 나무와 「샘플 모음」 단추 | MobileNav(본문 안 `ui-sidebar`) |
-| 이 쪽 목차 | 본문의 `h2[id]`로 만든다(쪽의 `body`에 `data-toc-levels="3"`이면 `h3[id]`까지). 1200px 이상에서는 본문 오른쪽에 붙어 따라오며 지금 절을 표시하고, 그보다 좁으면 본문 위의 접힌 단추 한 줄이다. 절이 셋 미만이면 숨긴다 | TableOfContents |
-| 쪽 끝 이전·다음 | 왼쪽 탐색과 같은 차례로 앞뒤 쪽. 위에 「이전 · 묶음」을 적고, 컴포넌트는 「컴포넌트 · 탐색」처럼 분류까지 적는다. 600px 미만에서는 위아래로 쌓인다 | Card(interactive, compact), Icon |
-| 검색(⌘K) | 빈 검색어면 쪽 목록, 글자를 치면 쪽·컴포넌트·토큰·클래스에서 찾는다(이름이 같거나 검색어로 시작하는 것이 앞, 묶음마다 20~30개). 고르면 그 쪽·행으로 간다. 결과가 없으면 「검색어 지우기」와 「컴포넌트 목록」 | CommandPalette, Kbd, Button |
+| 이 쪽 목차 | 본문의 `h2[id]`로 만든다(쪽의 `body`에 `data-toc-levels="3"`이면 `h3[id]`까지). 1200px 이상에서는 본문 오른쪽 칸에 붙어 따라오며 지금 절을 표시한다(DOM에서는 본문 뒤라 키보드·화면 낭독기가 h1을 먼저 만난다). 그보다 좁으면 쪽 머리(h1과 설명) 바로 뒤의 접힌 단추 한 줄이다. 다른 자리에 두려면 render가 `<div data-toc-slot></div>`를 둔다. 절이 셋 미만이면 숨긴다 | TableOfContents |
+| 쪽 끝 이전·다음 | 왼쪽 탐색과 같은 차례로 앞뒤 쪽. 위에 「이전 · 묶음」을 적고(이름 없는 묶음은 「이전」만), 컴포넌트는 「컴포넌트 · 탐색」처럼 분류까지 적는다. 지금 쪽이 데이터에 없으면(없는 컴포넌트) 이전·다음을 그리지 않는다. 600px 미만에서는 위아래로 쌓인다 | Card(interactive, compact), Icon |
+| 검색(⌘K) | 빈 검색어면 쪽 목록, 글자를 치면 쪽·컴포넌트·토큰·클래스에서 찾는다(이름이 같거나 검색어로 시작하는 것이 앞, 묶음마다 20~30개). 고르면 그 쪽·행으로 간다. 결과가 없으면 `copy.md` 「빈 상태」의 검색 줄(「「<검색어>」와 맞는 결과가 없습니다」·「검색어를 바꿔 보세요.」)과 「검색어 지우기」·「컴포넌트 목록」 | CommandPalette, Kbd, Button |
 
 `app.js`는 이 밖에 불러오기(불러오는 중·오류·다시 시도)와 짧은 마크다운(`**굵게**`·`코드`·링크), 빈 상태 마크업을 맡는다. 본문을 나중에 다시 그리면 `SystemApp.frame.refresh()`로 목차를 다시 만든다. 쪽 전용 배치는 `assets/app.css`(`@layer product`)에 있고 값은 토큰에서만 가져온다.
 
-문서 쪽이 쓸 부품 셋을 이 작업에서 Armatura에 더했다. `Example`(예시 틀: 테마·폭 390 전환과 코드 펼치기·복사), `DoDont`(해야 할 것·하지 말 것 두 칸), `CopyButton`(이름 옆 복사 단추)이다. 지금 쪽들은 아직 이 셋을 쓰지 않는다. 컴포넌트 상세와 기초 쪽을 고칠 때 쓴다.
+문서 쪽이 쓸 부품 셋을 이 작업에서 Armatura에 더했다. `Example`(예시 틀: 테마·폭 390 전환과 코드 펼치기·복사), `DoDont`(해야 할 것·하지 말 것 두 칸), `CopyButton`(이름 옆 복사 단추)이다. 지금 쪽들은 아직 이 셋을 쓰지 않는다. 컴포넌트 상세와 기초 쪽을 고칠 때 쓴다. `Example`에 `data-theme-value`를 주지 않으면 위 막대에서 고른 테마를 따라가고, 예시 막대에서 테마를 고른 뒤에는 그 값에 머문다.
 
 화면 견본(`Template*`)을 목록에서 뺀 까닭은 같은 일을 샘플 모음의 사이트가 더 실제에 가깝게 하기 때문이다. `component.html?name=TemplateAuth`처럼 열면 샘플 모음으로 안내한다.
 
@@ -96,14 +96,15 @@ README 본문은 Markdown 컴포넌트(`Armatura.markdown.render`)가 그린다.
 | `components.html?q=없는부품` | 검색 결과 0개 |
 | `component.html?name=DataTable` | 상세. 세 사이트에서 쓴 컴포넌트 |
 | `component.html?name=Toolbar` | 상세. 샘플에서 쓰지 않은 컴포넌트 |
-| `component.html?name=Icon` | 첫 컴포넌트. 이전은 「전체 목록」이고 왼쪽 탐색의 기초 묶음이 펼쳐져 있다 |
+| `component.html?name=Icon` | 첫 컴포넌트. 이전은 「전체 목록」이고 왼쪽 탐색의 「기본 요소」 묶음이 펼쳐져 있다 |
 | `component.html?name=TemplateAuth` | 목록에서 뺀 화면 견본. 샘플 모음 안내 |
 | `<아무 쪽>?search=border` | ⌘K 검색이 열린 채, 검색어 `border`의 결과 |
 | `<아무 쪽>?search=없는부품` | ⌘K 검색 결과 없음. 「검색어 지우기」·「컴포넌트 목록」 |
 | `<아무 쪽>?scenario=error` | 불러오기 실패. 다시 시도해도 같은 오류가 난다 |
-| `components.html?scenario=empty` | 컴포넌트 0개 |
+| `components.html?scenario=empty` | 컴포넌트 0개. 왼쪽 탐색·휴대폰 메뉴에 컴포넌트 하위 목록이 없고, 검색 색인에서도 컴포넌트·클래스가 빠진다 |
+| `component.html?name=DataTable&scenario=empty` | 없는 컴포넌트. 탐색에 지금 쪽 표시가 없고 이전·다음도 없다 |
 
-`scenario`는 위 막대·왼쪽 탐색·이전·다음·검색 결과 링크가 이어 붙인다.
+`scenario`는 위 막대·왼쪽 탐색·이전·다음·검색 결과 링크가 이어 붙인다. 쪽 본문과 틀(탐색·이전·다음·검색)은 `app.js`의 같은 시나리오 변환을 거친 데이터를 쓴다.
 
 ## 점검 순서
 

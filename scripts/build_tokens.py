@@ -34,8 +34,10 @@ def preset_blocks(doc):
     """프리셋마다 [data-preset] 블록 하나. 값이 토큰 참조라 테마가 바뀌어도 같은 블록이 맞다."""
     out = []
     for item in doc.get("presets", {}).get("items", []):
-        # :root[...] 를 함께 써서 시스템 어두운 테마 블록(:root:not([data-theme]))보다 우선한다
-        out.append(f':root[data-preset="{item["id"]}"], [data-preset="{item["id"]}"] {{')
+        # :root[...] 를 함께 써서 시스템 어두운 테마 블록(:root:not([data-theme]))보다 우선한다.
+        # 프리셋 안에 data-theme 상자(Example 캔버스 등)가 있으면 그 상자의 테마 블록이 값을 되돌리므로 그 상자에도 다시 건다
+        pid = item["id"]
+        out.append(f':root[data-preset="{pid}"], [data-preset="{pid}"], [data-preset="{pid}"] [data-theme] {{')
         out += [f"  --{n}: {css_value(v)};" for n, v in item["values"].items()]
         out += ["}", ""]
     return out

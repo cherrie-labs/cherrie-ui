@@ -1,4 +1,4 @@
-<!-- @dsCard group="Content" height=760 -->
+<!-- @dsCard group="Content" height=1500 -->
 <!doctype html>
 <html lang="ko">
 <head>
@@ -37,6 +37,42 @@
       <div class="ui-example__stage">
         <div class="ui-example__canvas">
           <label class="ui-field"><span class="ui-field__label">주문 검색</span><input class="ui-input" type="search" placeholder="주문 번호나 이름"></label>
+        </div>
+      </div>
+    </figure>
+  </section>
+  <section>
+    <div class="pv-cap">쪽과 다른 테마 — 밝은 캔버스(배지·분할 선택·차트)</div>
+    <figure class="ui-example" data-ui="example" data-theme-value="light" data-widths="off">
+      <figcaption class="ui-example__bar"><p class="ui-example__title">테마별 규칙이 있는 부품</p></figcaption>
+      <div class="ui-example__stage">
+        <div class="ui-example__canvas">
+          <div class="ui-stack ui-stack--12">
+            <div class="ui-cluster ui-cluster--8"><span class="ui-badge">초안</span><span class="ui-badge ui-badge--subtle ui-badge--warning"><span class="ui-badge__dot"></span>검토 중</span><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>게시됨</span></div>
+            <div class="ui-segmented" data-ui="segmented" role="radiogroup" aria-label="기간"><span class="ui-segmented__thumb" aria-hidden="true"></span><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pv-light-range" value="d" checked><span>일</span></label><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pv-light-range" value="w"><span>주</span></label><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pv-light-range" value="m"><span>월</span></label></div>
+            <div data-ui="chart"><script type="application/json" data-chart-spec>
+              {"type":"bar","title":"월별 주문 수","subtitle":"단위: 건","locale":"ko-KR","x":{"key":"m","type":"time","format":"month"},"series":[{"key":"n","label":"주문 수"}],"y":{"format":"number","unit":"건"},
+               "data":[{"m":"2026-09","n":2140},{"m":"2026-10","n":2310},{"m":"2026-11","n":2480}]}
+            </script></div>
+          </div>
+        </div>
+      </div>
+    </figure>
+  </section>
+  <section>
+    <div class="pv-cap">쪽과 다른 테마 — 어두운 캔버스(배지·분할 선택·차트)</div>
+    <figure class="ui-example" data-ui="example" data-theme-value="dark" data-widths="off">
+      <figcaption class="ui-example__bar"><p class="ui-example__title">테마별 규칙이 있는 부품</p></figcaption>
+      <div class="ui-example__stage">
+        <div class="ui-example__canvas">
+          <div class="ui-stack ui-stack--12">
+            <div class="ui-cluster ui-cluster--8"><span class="ui-badge">초안</span><span class="ui-badge ui-badge--subtle ui-badge--warning"><span class="ui-badge__dot"></span>검토 중</span><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>게시됨</span></div>
+            <div class="ui-segmented" data-ui="segmented" role="radiogroup" aria-label="기간"><span class="ui-segmented__thumb" aria-hidden="true"></span><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pv-dark-range" value="d" checked><span>일</span></label><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pv-dark-range" value="w"><span>주</span></label><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pv-dark-range" value="m"><span>월</span></label></div>
+            <div data-ui="chart"><script type="application/json" data-chart-spec>
+              {"type":"bar","title":"월별 주문 수","subtitle":"단위: 건","locale":"ko-KR","x":{"key":"m","type":"time","format":"month"},"series":[{"key":"n","label":"주문 수"}],"y":{"format":"number","unit":"건"},
+               "data":[{"m":"2026-09","n":2140},{"m":"2026-10","n":2310},{"m":"2026-11","n":2480}]}
+            </script></div>
+          </div>
         </div>
       </div>
     </figure>

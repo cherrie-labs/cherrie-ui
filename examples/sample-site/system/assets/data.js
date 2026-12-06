@@ -38,6 +38,14 @@ window.SystemData = {
    "label": "강조·포커스·선택"
   },
   {
+   "id": "control",
+   "label": "조작 요소"
+  },
+  {
+   "id": "key",
+   "label": "키 컬러"
+  },
+  {
    "id": "status",
    "label": "상태"
   },
@@ -686,7 +694,7 @@ window.SystemData = {
   },
   {
    "name": "control-track",
-   "group": "other",
+   "group": "control",
    "usage": "조작 요소의 빈 바탕: 슬라이더·진행 막대의 비어 있는 트랙, 꺼진 스위치 바탕, 스켈레톤 블록. `bg`·`surface` 위에서 1.5:1 안팎으로 보인다(어두운 테마에서 `surface-sunken`은 바탕과 거의 같아 쓰지 않는다).",
    "themed": true,
    "values": {
@@ -703,7 +711,7 @@ window.SystemData = {
   },
   {
    "name": "control-knob",
-   "group": "other",
+   "group": "control",
    "usage": "스위치·슬라이더 손잡이. 두 테마 모두 흰색이라 켜진 `accent` 바탕과 빈 `control-track` 위에서 손잡이로 읽힌다.",
    "themed": true,
    "values": {
@@ -720,7 +728,7 @@ window.SystemData = {
   },
   {
    "name": "control-border",
-   "group": "other",
+   "group": "control",
    "usage": "누르거나 입력하는 모든 요소의 테두리: 입력 칸·선택 상자·OTP 칸·숫자 입력 칸·보조 단추·칩·토글·「+N」 더보기·분할 선택 틀, 꺼진 체크박스·라디오·스위치·슬라이더 손잡이·파일 올리기 점선. 묶기만 하는 상자는 `border`·`border-subtle`이다. WCAG 1.4.11 에 맞춰 `bg`·`bg-side`·`surface`·`surface-raised`·`surface-sunken` 위 3:1 이상이다. 밝은 테마는 `neutral-400`(64.5%)이 `bg-side` 위 2.99 라 63%로 내렸다(`bg` 3.50, `bg-side` 3.17, `surface-sunken` 3.23). 어두운 테마는 58%로 올렸다(`surface-raised` 3.30, `surface` 3.79, `bg` 4.53).",
    "themed": true,
    "values": {
@@ -768,7 +776,7 @@ window.SystemData = {
   },
   {
    "name": "control-selected",
-   "group": "other",
+   "group": "control",
    "usage": "세그먼트 컨트롤처럼 같은 틀 안에서 고른 칸의 바탕. 어두운 테마에서는 `surface`보다 두 단계 밝게 두어 틀(`surface-sunken`)과 구분된다.",
    "themed": true,
    "values": {
@@ -1296,7 +1304,7 @@ window.SystemData = {
   },
   {
    "name": "key",
-   "group": "other",
+   "group": "key",
    "usage": "브랜드 키 컬러(체리 캔디). 시선이 가야 할 강조 포인트에 쓴다: 진행 막대·선택된 탭 밑줄·지금 있는 곳의 아이콘·개수 배지·차트에서 지금(강조) 계열·새 소식 점. 넓은 면·제목·본문 글자·주 단추에는 쓰지 않는다. `bg`·`surface`·`surface-sunken`·`accent-soft` 위 3:1 이상.",
    "themed": true,
    "values": {
@@ -1344,7 +1352,7 @@ window.SystemData = {
   },
   {
    "name": "key-solid",
-   "group": "other",
+   "group": "key",
    "usage": "키 단추(`ui-btn--key`)의 바탕. 상세 화면에 하나뿐인 결정적 동작(결제하기·가입하기)에만 쓴다. 목록·설정·폼 등 일반 화면의 주 단추는 `accent`(검정)다. 그 위 글자는 `text-on-key`.",
    "themed": true,
    "values": {
@@ -1361,7 +1369,7 @@ window.SystemData = {
   },
   {
    "name": "key-solid-hover",
-   "group": "other",
+   "group": "key",
    "usage": "`key-solid` 바탕에 포인터가 올라갔을 때.",
    "themed": true,
    "values": {
@@ -1378,7 +1386,7 @@ window.SystemData = {
   },
   {
    "name": "key-solid-pressed",
-   "group": "other",
+   "group": "key",
    "usage": "`key-solid` 바탕을 누르고 있는 동안. hover(`brand-600`)보다 한 단계 어둡다. 그 위 글자는 `text-on-key`.",
    "themed": true,
    "values": {
@@ -1431,7 +1439,7 @@ window.SystemData = {
   },
   {
    "name": "key-text",
-   "group": "other",
+   "group": "key",
    "usage": "키 컬러 글자. 할인율·혜택 숫자처럼 한 화면에 한두 군데 있는 짧은 강조에만. `bg`·`surface` 위에서 4.5:1 이상.",
    "themed": true,
    "values": {
@@ -3297,7 +3305,7 @@ window.SystemData = {
  "componentGroups": [
   {
    "id": "Foundations",
-   "label": "기초",
+   "label": "기본 요소",
    "count": 2
   },
   {
@@ -5296,7 +5304,7 @@ window.SystemData = {
    "summary": "휴대폰 아래 탭 막대와, 위쪽 막대의 메뉴 단추로 여는 전체 화면 메뉴다.",
    "readme": true,
    "readmeSource": "휴대폰 아래 탭 막대와, 위쪽 막대의 메뉴 단추로 여는 전체 화면 메뉴다.\n\n## 언제 쓰나\n\n- 주요 화면이 넷~다섯일 때 아래 탭 막대(`ui-mobile-nav`)를 쓴다. 여섯이 넘으면 전체 화면 메뉴로 보낸다.\n- `TopNav`나 상단 막대의 메뉴 단추가 열 패널은 전체 화면 메뉴(`ui-mobile-menu`)다.\n\n## 마크업\n\n```html\n<nav class=\"ui-mobile-nav ui-mobile-nav--fixed\" data-ui=\"mobile-nav\" data-select aria-label=\"하단 메뉴\">\n  <a class=\"ui-mobile-nav__item\" href=\"/\" aria-current=\"page\">\n    <span class=\"ui-mobile-nav__icon\"><i class=\"ui-icon\" data-icon=\"house\"></i></span>\n    <span class=\"ui-mobile-nav__label\">홈</span>\n  </a>\n  …\n</nav>\n\n<dialog class=\"ui-mobile-menu\" id=\"menu\" data-ui=\"mobile-menu\" aria-label=\"메뉴\">\n  <div class=\"ui-mobile-menu__panel\">\n    <div class=\"ui-mobile-menu__head\"><p class=\"ui-mobile-menu__title\">메뉴</p><button data-ui-close aria-label=\"메뉴 닫기\">…</button></div>\n    <nav class=\"ui-mobile-menu__body\">\n      <ul class=\"ui-mobile-menu__list\"><li><a class=\"ui-mobile-menu__link\" href=\"/\">홈</a></li></ul>\n    </nav>\n    <div class=\"ui-mobile-menu__foot\">…</div>\n  </div>\n</dialog>\n```\n\n- 탭 항목의 아이콘은 선 아이콘 한 벌이다. 선택(`aria-current=\"page\"`)이면 같은 아이콘의 색만 `key`(체리)가 되고 글자는 `accent-text` 600이다. 고른 탭만 채운 아이콘으로 바꾸지 않는다 — 채운 아이콘이 더 넓고 무거워 고른 탭만 다른 모양이 된다. 예전 마크업처럼 아이콘을 두 벌 넣으면 두 번째(채운) 아이콘은 그리지 않는다.\n- 막대 아래는 `env(safe-area-inset-bottom)`만큼 비운다. `--fixed`는 화면 아래에 붙인다.\n- 전체 화면 메뉴는 앱 틀(`AppShell`)의 사이드바 서랍과 한 모양이다. 표면은 두 테마 모두 `surface-raised`, 링크 글자는 15px/24px(높이 `control-lg`), 현재 쪽(`aria-current=\"page\"`)은 `accent-soft` 바탕 + `accent-text` 600이다.\n- 쪽이 많아 묶음과 접히는 하위 목록이 필요하면 본문 안에 `nav.ui-sidebar`(`data-ui=\"sidebar\"`)를 그대로 둔다. 바탕·선·240px 폭이 빠지고, 항목은 15/24 글자에 높이 `control-lg`, 하위 링크는 `control-md`(손가락 화면 44px)가 된다. 앱 틀 서랍 안 사이드바와 같은 모양이다.\n- 본문(`__body`)의 좌우 여백 16px이 시작선 하나다. 묶음 제목과 입력 칸은 이 선에서 시작하고, 눌리는 행(`__list`, 본문 바로 안의 `ui-tree`·`ui-sidebar__list`)은 안쪽 여백 8px만큼 음수 여백으로 밖으로 나가 글자가 같은 16px 선에 선다.\n- 바닥(`__foot`)은 위 선, 16px 여백, 단추가 폭을 나눠 가지는 구성이다. 앱 틀 서랍에 바닥을 둘 때도 `ui-drawer__foot`(480px 이하에서 같은 구성)을 쓴다.\n\n## 좁은 폭\n\n- 이 부품은 휴대폰 폭(390px 기준)용이다. 넓은 화면에서 탭 막대를 숨기는 일은 제품이 한다. 보통 768px 이상에서 `TopNav`나 `AppShell` 사이드로 바꾼다.\n- 탭은 폭을 똑같이 나눈다. 다섯 개면 390px에서 한 탭이 78px이고, 길면 글자가 말줄임(…)이 된다.\n- 탭을 누르는 동안 바탕이 `surface-pressed`가 되고 아이콘이 `scale-medium`(0.97배)로 줄었다 돌아온다. 탭 막대에는 hover 바탕이 없다. 전체 화면 메뉴 링크의 hover는 마우스가 있는 화면(`@media (hover: hover)`)에서만 칠한다.\n- `--fixed` 탭 막대와 `ActionBar`가 한 화면에 있으면 `ActionBar`가 탭 막대 위(56px + 1px 선 + 안전 영역)에 선다.\n\n## 행동\n\n- 탭 막대: `data-select`가 있으면 누른 탭이 선택되고 `ui-mobile-nav:select`(`detail.item`)가 뜬다.\n- 전체 화면 메뉴: 여는 단추 `data-ui-open=\"id\"`, 닫는 단추 `data-ui-close`. 링크를 누르거나 Esc를 누르면 닫힌다. 메뉴는 `<dialog>`이고 `showModal()`로 열려, 뒤 문서는 브라우저가 비활성으로 두고 닫히면 포커스가 단추로 돌아온다. 이름은 `<dialog>`의 `aria-label`이다. `Armatura.mobileNav.open(id)` · `close(id)`.\n\n## 움직임\n\n전체 화면 메뉴는 옆에서 들어온다. 열림 `duration-slow`, 닫힘 `duration-medium`, `blur-small`, `ease-smooth-out`. 탭 아이콘 색 바뀜은 `duration-quick`.\n\n## 소비자가 주는 것\n\n- 탭 항목(아이콘·글자), 메뉴 링크, 하단 동작 단추.\n\n## 해야 할 것\n\n- 탭 글자는 짧게(두~네 글자) 쓴다. 아이콘만 두지 않는다.\n- 본문 아래가 탭 막대에 가리지 않게 `--fixed`를 쓸 때는 본문에 막대 높이만큼 여백을 둔다.\n\n## 하지 말 것\n\n- 탭이 여섯 개를 넘지 않게 한다.\n- 선택 표시를 색만으로 하지 않는다(글자가 600으로 굵어지고 `aria-current`가 같이 간다).\n",
-   "previewHeight": 720,
+   "previewHeight": 1300,
    "thumb": true,
    "usedIn": [
     {
@@ -6011,7 +6019,7 @@ window.SystemData = {
    "group": "Actions",
    "summary": "이름·값 옆에 붙는 작은 복사 단추다. 누르면 글자를 클립보드에 넣고, 아이콘이 체크로 바뀌며 단추 위에 「복사했습니다」가 잠깐 뜬다.",
    "readme": true,
-   "readmeSource": "이름·값 옆에 붙는 작은 복사 단추다. 누르면 글자를 클립보드에 넣고, 아이콘이 체크로 바뀌며 단추 위에 「복사했습니다」가 잠깐 뜬다.\n\n## 언제 쓰나\n\n- 토큰 이름, 클래스 이름, 명령 한 줄처럼 그대로 가져다 붙일 짧은 글자 옆에 쓴다.\n- 여러 줄 코드는 `CodeBlock`의 머리줄 복사 단추를 쓴다. 이 단추는 한 줄 글자용이다.\n- 링크 주소를 나누는 「링크 복사」처럼 화면의 주 동작이면 글자가 있는 `Button`을 쓴다.\n\n## 마크업\n\n```html\n<span class=\"ui-copy-text\">\n  <code class=\"ui-code\">--border-subtle</code>\n  <button type=\"button\" class=\"ui-btn ui-btn--ghost ui-btn--icon ui-btn--xs ui-copy\"\n          data-ui=\"copy\" data-copy=\"--border-subtle\" aria-label=\"--border-subtle 복사\"></button>\n</span>\n```\n\n- 단추 모양은 `Button`이다. 이름 옆에서는 `ui-btn--xs`(24px, 아이콘 14px), 머리줄·도구 막대에서는 `ui-btn--sm`(32px)을 쓴다. 손가락 화면에서 누름 범위는 `Button` 규칙대로 44px로 넓어진다.\n- 아이콘(`copy`·`check`)은 스크립트가 넣는다. 단추 안을 비워 둔다.\n- `ui-copy-text`는 이름과 단추를 한 덩어리로 묶는다. 줄이 바뀌어도 단추만 다음 줄로 떨어지지 않는다. 이름과 단추 사이는 2px다.\n- 복사할 글자는 `data-copy`다. 없으면 `data-copy-target=\"id\"`가 가리키는 요소의 글자, 그것도 없으면 단추 바로 앞 형제의 글자다.\n- 단추 이름(`aria-label`)이 없으면 스크립트가 「<글자> 복사」로 단다(40자 넘으면 「복사」).\n- 말풍선 글자는 `data-copied-label`로 바꾼다. 기본은 `copy.md`의 「복사했습니다」다.\n\n## 행동\n\n- 누르면 `navigator.clipboard`로 글자를 넣는다. 성공하면 1.5초 동안 `data-copied`가 붙어 아이콘이 `success-text` 체크로 바뀌고, 단추 위에 말풍선이 뜬다. 화면 낭독기에는 「복사했습니다.」가 읽힌다.\n- 권한이 막히거나 1초 안에 답이 없으면 대상 글자를 선택해 두고, 말풍선 「직접 복사해 주세요」와 낭독 「복사하지 못했습니다. 선택된 글자를 직접 복사해 주세요.」를 3초 보인다.\n- 말풍선은 최상위 층(`popover`)에 떠서 표 상자·스크롤 영역에 잘리지 않는다. 단추 위에 붙고, 위에 자리가 없으면 아래로 뒤집힌다.\n- 끝나면 `ui-copy:done`(`detail.text`, `detail.ok`)이 오른다.\n- 명령형: `Armatura.copy.write(글자)`(Promise) · `Armatura.copy.text(단추)`(복사할 글자).\n- 키보드: Tab으로 단추에 가서 Enter·Space로 복사한다.\n\n## 움직임\n\n- 아이콘 교체: `duration-quick`, `scale-large`에서 1로, 투명도, `ease-smooth-out`. `CodeBlock` 복사 단추와 같다.\n- 말풍선: 열림 `duration-quick`, `scale-small`에서 1로. 닫힘도 같은 길이다. 움직임 줄이기에서는 바로 나타나고 사라진다.\n\n## 소비자가 주는 것\n\n- 복사할 글자와 단추 이름.\n- 클립보드를 쓸 수 있는 환경. `file://`나 권한이 없는 iframe에서는 실패 쪽(글자 선택)으로 간다.\n\n## 해야 할 것\n\n- 복사되는 글자와 보이는 글자를 같게 둔다. 보이는 이름이 `border-subtle`이면 `--border-subtle`처럼 쓰는 꼴(변수 이름)을 복사해도 되지만, 그 규칙을 쪽 안에서 하나로 맞춘다.\n- 이름 하나에 단추 하나다. 표에서는 이름 칸에만 둔다.\n\n## 하지 말 것\n\n- 복사 뒤에 토스트를 띄우지 않는다. 단추 옆 말풍선이 알린다(`copy.md`의 「복사」).\n- 글자 없는 단추를 이름(`aria-label`) 없이 두지 않는다.\n- 긴 문단을 이 단추로 복사하게 하지 않는다. 여러 줄은 `CodeBlock`이다.\n",
+   "readmeSource": "이름·값 옆에 붙는 작은 복사 단추다. 누르면 글자를 클립보드에 넣고, 아이콘이 체크로 바뀌며 단추 위에 「복사했습니다」가 잠깐 뜬다.\n\n## 언제 쓰나\n\n- 토큰 이름, 클래스 이름, 명령 한 줄처럼 그대로 가져다 붙일 짧은 글자 옆에 쓴다.\n- 여러 줄 코드는 `CodeBlock`의 머리줄 복사 단추를 쓴다. 이 단추는 한 줄 글자용이다.\n- 링크 주소를 나누는 「링크 복사」처럼 화면의 주 동작이면 글자가 있는 `Button`을 쓴다.\n\n## 마크업\n\n```html\n<span class=\"ui-copy-text\">\n  <code class=\"ui-code\">--border-subtle</code>\n  <button type=\"button\" class=\"ui-btn ui-btn--ghost ui-btn--icon ui-btn--xs ui-copy\"\n          data-ui=\"copy\" data-copy=\"--border-subtle\" aria-label=\"--border-subtle 복사\"></button>\n</span>\n```\n\n- 단추 모양은 `Button`이다. 이름 옆에서는 `ui-btn--xs`(24px, 아이콘 14px), 머리줄·도구 막대에서는 `ui-btn--sm`(32px)을 쓴다. 손가락 화면에서 누름 범위는 `Button` 규칙대로 44px로 넓어진다.\n- 아이콘(`copy`·`check`)은 스크립트가 넣는다. 단추 안을 비워 둔다.\n- `ui-copy-text`는 이름과 단추를 한 덩어리로 묶는다. 줄이 바뀌어도 단추만 다음 줄로 떨어지지 않는다. 이름과 단추 사이는 2px다.\n- 복사할 글자는 `data-copy`다. 없으면 `data-copy-target=\"id\"`가 가리키는 요소의 글자, 그것도 없으면 단추 바로 앞 형제의 글자다.\n- 단추 이름(`aria-label`)이 없으면 스크립트가 「<글자> 복사」로 단다(40자 넘으면 「복사」).\n- 말풍선 글자는 바꾸지 않는다. 성공은 `copy.md` 「성공 토스트」의 「복사했습니다」, 실패는 「오류 문장」 복사 줄의 「선택했습니다」다.\n\n## 행동\n\n- 누르면 `navigator.clipboard`로 글자를 넣는다. 성공하면 1.5초 동안 `data-copied`가 붙어 아이콘이 `success-text` 체크로 바뀌고, 단추 위에 말풍선이 뜬다. 화면 낭독기에는 「복사했습니다.」가 읽힌다.\n- 권한이 막히거나 1초 안에 답이 없으면 대상 글자를 선택해 두고, 말풍선 「선택했습니다」와 낭독 「복사하지 못했습니다. 선택된 글자를 직접 복사해 주세요.」를 3초 보인다(`copy.md` 「오류 문장」의 복사 줄). `CodeBlock` 복사 실패와 같은 문구다.\n- 말풍선은 최상위 층(`popover`)에 떠서 표 상자·스크롤 영역에 잘리지 않는다. 단추 위에 붙고, 위에 자리가 없으면 아래로 뒤집힌다.\n- 끝나면 `ui-copy:done`(`detail.text`, `detail.ok`)이 오른다.\n- 명령형: `Armatura.copy.write(글자)`(Promise) · `Armatura.copy.text(단추)`(복사할 글자).\n- 키보드: Tab으로 단추에 가서 Enter·Space로 복사한다.\n\n## 움직임\n\n- 아이콘 교체: `duration-quick`, `scale-large`에서 1로, 투명도, `ease-smooth-out`. `CodeBlock` 복사 단추와 같다.\n- 말풍선: 열림 `duration-quick`, `scale-small`에서 1로. 닫힘도 같은 길이다. 움직임 줄이기에서는 바로 나타나고 사라진다.\n\n## 소비자가 주는 것\n\n- 복사할 글자와 단추 이름.\n- 클립보드를 쓸 수 있는 환경. `file://`나 권한이 없는 iframe에서는 실패 쪽(글자 선택)으로 간다.\n\n## 해야 할 것\n\n- 복사되는 글자와 보이는 글자를 같게 둔다. 보이는 이름이 `border-subtle`이면 `--border-subtle`처럼 쓰는 꼴(변수 이름)을 복사해도 되지만, 그 규칙을 쪽 안에서 하나로 맞춘다.\n- 이름 하나에 단추 하나다. 표에서는 이름 칸에만 둔다.\n\n## 하지 말 것\n\n- 복사 뒤에 토스트를 띄우지 않는다. 단추 옆 말풍선이 알린다(`copy.md`의 「복사」).\n- 글자 없는 단추를 이름(`aria-label`) 없이 두지 않는다.\n- 긴 문단을 이 단추로 복사하게 하지 않는다. 여러 줄은 `CodeBlock`이다.\n",
    "previewHeight": 420,
    "thumb": true,
    "usedIn": []
@@ -9518,8 +9526,8 @@ window.SystemData = {
    "group": "Content",
    "summary": "부품 예시를 보이는 틀이다. 위 막대에서 테마(밝음·어두움)와 폭(넓게·390)을 바꾸고, 예시의 코드를 펼치거나 복사한다.",
    "readme": true,
-   "readmeSource": "부품 예시를 보이는 틀이다. 위 막대에서 테마(밝음·어두움)와 폭(넓게·390)을 바꾸고, 예시의 코드를 펼치거나 복사한다.\n\n## 언제 쓰나\n\n- 문서에서 부품의 한 쓰임을 실제 마크업으로 보이고, 같은 예시를 어둡게·좁게 바꿔 볼 때 쓴다.\n- 코드만 보일 때는 `CodeBlock`이다. 예시 없이 규칙을 견줄 때는 `DoDont`다.\n- 화면 하나 전체를 보일 때는 `data-src`로 그 화면의 미리보기 문서를 iframe으로 넣는다.\n\n## 마크업\n\n```html\n<figure class=\"ui-example\" data-ui=\"example\">\n  <figcaption class=\"ui-example__bar\"><p class=\"ui-example__title\">확인 대화상자의 단추</p></figcaption>\n  <div class=\"ui-example__stage\">\n    <div class=\"ui-example__canvas\">\n      <div class=\"ui-cluster ui-cluster--8\">\n        <button type=\"button\" class=\"ui-btn ui-btn--secondary\">취소</button>\n        <button type=\"button\" class=\"ui-btn ui-btn--danger\">계정 삭제</button>\n      </div>\n    </div>\n  </div>\n</figure>\n\n<!-- 다른 문서를 iframe 으로: 테마는 주소의 ?theme= 로 넘긴다 -->\n<figure class=\"ui-example\" data-ui=\"example\" data-src=\"components/Button/preview.html\" data-code=\"off\">\n  <figcaption class=\"ui-example__bar\"><p class=\"ui-example__title\">Button 미리보기</p></figcaption>\n</figure>\n```\n\n- 막대 오른쪽의 조작은 스크립트가 만든다. 테마 분할 선택(밝음·어두움), 폭 분할 선택(넓게·390), 「코드」 펼치기 단추, 코드 복사 단추(`CopyButton`) 순서다. 모두 `sm`(32px)이다.\n- 무대(`__stage`)는 쪽 테마의 `bg-subtle` 바탕이다. 그 안 캔버스(`__canvas`)에 고른 테마의 `data-theme`이 걸려 `bg` 바탕과 그 테마의 토큰으로 칠해진다. 무대와 캔버스가 갈려 어두운 예시도 쪽 안에서 경계가 보인다.\n- 폭 390을 고르면 루트에 `data-width=\"390\"`이 붙고 캔버스가 390px(무대가 더 좁으면 무대 폭)이 된다.\n- 코드는 `template.ui-example__source`의 글자다. 없으면 캔버스 안 마크업이고, 스크립트가 바꾼 아이콘은 `<i class=\"ui-icon\" data-icon>` 꼴로 되돌려 보인다. 펼친 코드는 `CodeBlock`(`--wrap`, 긴 줄은 상자 폭에서 줄바꿈)이라 머리줄에 언어와 복사 단추가 있다. 언어는 `data-lang`(기본 `html`), 파일 이름은 `data-file`이다.\n- 상자는 `surface` 면, 1px `border`, `radius-lg` 모서리다. 막대·무대·코드는 1px 선으로 나뉜다.\n\n## 좁은 폭\n\n- 상자 폭이 480px보다 좁으면 제목이 한 줄을 차지하고, 조작 묶음은 그 아래 줄에서 왼쪽부터 놓인다.\n- 캔버스 안 예시는 상자 폭을 따른다. 넓은 예시는 무대 안에서 가로로 민다.\n- 인라인 예시의 폭 390은 상자 폭만 줄인다. 화면 폭(`@media`)에 걸린 규칙은 바뀌지 않는다. 컨테이너 쿼리로 짠 부품(표 쌓기, 위 막대 접기 등)은 바뀐다. 휴대폰 모양 전체를 보이려면 `data-src` iframe을 쓴다. iframe은 폭이 실제로 390px이 되어 `@media` 규칙까지 바뀐다.\n\n## 행동\n\n- 테마·폭을 바꾸면 `ui-example:change`(`detail.theme`, `detail.width`)가 오른다. 처음 테마는 `data-theme-value`, 없으면 쪽의 테마다. 처음 폭은 `data-width-value`, 없으면 넓게다.\n- 「코드」 단추는 `aria-expanded`·`aria-controls`로 코드 칸을 펼치고 접는다. 펼치면 글자가 「코드 접기」로 바뀐다.\n- `data-src`: 캔버스에 iframe을 넣고 주소 끝에 `?theme=light|dark`를 붙인다. 테마를 바꾸면 iframe을 새 주소로 다시 연다. iframe 안 문서가 `components/standalone.js`로 내용 높이를 `postMessage`(`armatura:preview-height`)로 알려 오면 그 높이에 맞춘다. 처음 높이는 320px이다.\n- 끄기: `data-themes=\"off\"`(테마 선택 없음) · `data-widths=\"off\"`(폭 선택 없음) · `data-code=\"off\"`(코드 단추·복사 없음).\n- 명령형: `Armatura.example.set(el, { theme, width })` · `.state(el)` · `.source(el)` · `.code(el, open)`.\n- 키보드: 분할 선택은 방향키, 단추는 Enter·Space다.\n\n## 움직임\n\n- 분할 선택의 알약 이동은 `SegmentedControl`과 같다. 코드 단추의 갈매기는 `duration-fast`로 180도 돈다. 코드 칸 높이와 캔버스 폭은 움직이지 않는다.\n\n## 소비자가 주는 것\n\n- 예시 마크업과 제목. 코드로 보일 글자가 캔버스 마크업과 다르면 `template.ui-example__source`.\n- `data-src` 예시의 문서. 그 문서는 `components/standalone.js`를 불러야 테마와 높이가 맞는다.\n\n## 해야 할 것\n\n- 예시 하나에 쓰임 하나를 보인다. 제목은 그 쓰임을 부른다(「확인 대화상자의 단추」).\n- 예시는 실제 부품 마크업으로 짓는다. 코드 칸의 글자를 그대로 붙여 넣으면 같은 모양이 나와야 한다.\n\n## 하지 말 것\n\n- 예시 안에 쪽 전용 CSS를 넣지 않는다. 복사한 코드가 다르게 보인다.\n- 한 상자에 여러 예시를 늘어놓지 않는다. 비교가 필요하면 상자를 나누거나 `DoDont`를 쓴다.\n- 인라인 예시의 폭 390을 휴대폰 화면 확인으로 대신하지 않는다. 화면 폭 규칙은 `data-src` iframe에서 본다.\n",
-   "previewHeight": 760,
+   "readmeSource": "부품 예시를 보이는 틀이다. 위 막대에서 테마(밝음·어두움)와 폭(넓게·390)을 바꾸고, 예시의 코드를 펼치거나 복사한다.\n\n## 언제 쓰나\n\n- 문서에서 부품의 한 쓰임을 실제 마크업으로 보이고, 같은 예시를 어둡게·좁게 바꿔 볼 때 쓴다.\n- 코드만 보일 때는 `CodeBlock`이다. 예시 없이 규칙을 견줄 때는 `DoDont`다.\n- 화면 하나 전체를 보일 때는 `data-src`로 그 화면의 미리보기 문서를 iframe으로 넣는다.\n\n## 마크업\n\n```html\n<figure class=\"ui-example\" data-ui=\"example\">\n  <figcaption class=\"ui-example__bar\"><p class=\"ui-example__title\">확인 대화상자의 단추</p></figcaption>\n  <div class=\"ui-example__stage\">\n    <div class=\"ui-example__canvas\">\n      <div class=\"ui-cluster ui-cluster--8\">\n        <button type=\"button\" class=\"ui-btn ui-btn--secondary\">취소</button>\n        <button type=\"button\" class=\"ui-btn ui-btn--danger\">계정 삭제</button>\n      </div>\n    </div>\n  </div>\n</figure>\n\n<!-- 다른 문서를 iframe 으로: 테마는 주소의 ?theme= 로 넘긴다 -->\n<figure class=\"ui-example\" data-ui=\"example\" data-src=\"components/Button/preview.html\" data-code=\"off\">\n  <figcaption class=\"ui-example__bar\"><p class=\"ui-example__title\">Button 미리보기</p></figcaption>\n</figure>\n```\n\n- 막대 오른쪽의 조작은 스크립트가 만든다. 테마 분할 선택(밝음·어두움), 폭 분할 선택(넓게·390), 「코드」 펼치기 단추, 코드 복사 단추(`CopyButton`) 순서다. 모두 `sm`(32px)이다. 코드를 펼치면 막대의 복사 단추는 숨고 `CodeBlock` 머리줄의 「복사」 단추 하나만 남는다.\n- 무대(`__stage`)는 쪽 테마의 `bg-subtle` 바탕이다. 그 안 캔버스(`__canvas`)에 고른 테마의 `data-theme`이 걸려 `bg` 바탕과 그 테마의 토큰으로 칠해진다. 테마별 부품 규칙(어두운 테마의 중립 `Badge` 바탕, `Mermaid` 색)도 가장 가까운 `data-theme`을 따르므로, 어두운 쪽 안의 밝은 캔버스는 밝은 규칙으로 그려진다. 쪽에 `data-preset`이 걸려 있으면 캔버스에도 그 프리셋이 다시 걸린다. 무대와 캔버스가 갈려 어두운 예시도 쪽 안에서 경계가 보인다.\n- 폭 390을 고르면 루트에 `data-width=\"390\"`이 붙고 캔버스가 390px(무대가 더 좁으면 무대 폭)이 된다.\n- 코드는 `template.ui-example__source`의 글자다. 없으면 캔버스 안 마크업이고, 스크립트가 바꾼 아이콘은 `<i class=\"ui-icon\" data-icon>` 꼴로 되돌려 보인다. 펼친 코드는 `CodeBlock`(`--wrap`, 긴 줄은 상자 폭에서 줄바꿈)이라 머리줄에 언어와 복사 단추가 있다. 언어는 `data-lang`(기본 `html`), 파일 이름은 `data-file`이다.\n- 상자는 `surface` 면, 1px `border`, `radius-lg` 모서리다. 막대·무대·코드는 1px 선으로 나뉜다.\n\n## 좁은 폭\n\n- 상자 폭이 480px보다 좁으면 제목이 한 줄을 차지하고, 조작 묶음은 그 아래 줄에서 왼쪽부터 놓인다.\n- 캔버스 안 예시는 상자 폭을 따른다. 넓은 예시는 무대 안에서 가로로 민다.\n- 인라인 예시의 폭 390은 상자 폭만 줄인다. 화면 폭(`@media`)에 걸린 규칙은 바뀌지 않는다. 컨테이너 쿼리로 짠 부품(표 쌓기, 위 막대 접기 등)은 바뀐다. 휴대폰 모양 전체를 보이려면 `data-src` iframe을 쓴다. iframe은 폭이 실제로 390px이 되어 `@media` 규칙까지 바뀐다.\n\n## 행동\n\n- 테마·폭을 바꾸면 `ui-example:change`(`detail.theme`, `detail.width`)가 오른다. 처음 테마는 `data-theme-value`, 없으면 쪽의 테마다. `data-theme-value`가 없는 예시는 쪽 테마(`html`의 `data-theme`, 없으면 운영체제 설정)가 바뀌면 따라 바뀐다. 사용자가 막대에서 테마를 고르거나 `set({ theme })`을 부르면 그 뒤로는 고른 값에 머문다. `data-src` 예시도 같고, 테마가 바뀌면 iframe을 새 주소로 다시 연다. 처음 폭은 `data-width-value`, 없으면 넓게다.\n- 「코드」 단추는 `aria-expanded`·`aria-controls`로 코드 칸을 펼치고 접는다. 펼치면 글자가 「코드 접기」로 바뀐다.\n- 막대 복사 단추가 실패하면(`CopyButton` 실패 쪽) 코드 칸을 펼치고 그 글자를 선택해 둔다. 말풍선·낭독 문구는 `CopyButton`과 같다.\n- `data-src`: 캔버스에 iframe을 넣고 주소 끝에 `?theme=light|dark`를 붙인다. 테마를 바꾸면 iframe을 새 주소로 다시 연다. iframe 안 문서가 `components/standalone.js`로 내용 높이를 `postMessage`(`armatura:preview-height`)로 알려 오면 그 높이에 맞춘다. 처음 높이는 320px이다.\n- 끄기: `data-themes=\"off\"`(테마 선택 없음) · `data-widths=\"off\"`(폭 선택 없음) · `data-code=\"off\"`(코드 단추·복사 없음).\n- 명령형: `Armatura.example.set(el, { theme, width })` · `.state(el)` · `.source(el)` · `.code(el, open)`.\n- 키보드: 분할 선택은 방향키, 단추는 Enter·Space다.\n\n## 움직임\n\n- 분할 선택의 알약 이동은 `SegmentedControl`과 같다. 코드 단추의 갈매기는 `duration-fast`로 180도 돈다. 코드 칸 높이와 캔버스 폭은 움직이지 않는다.\n\n## 소비자가 주는 것\n\n- 예시 마크업과 제목. 코드로 보일 글자가 캔버스 마크업과 다르면 `template.ui-example__source`.\n- `data-src` 예시의 문서. 그 문서는 `components/standalone.js`를 불러야 테마와 높이가 맞는다.\n\n## 해야 할 것\n\n- 예시 하나에 쓰임 하나를 보인다. 제목은 그 쓰임을 부른다(「확인 대화상자의 단추」).\n- 예시는 실제 부품 마크업으로 짓는다. 코드 칸의 글자를 그대로 붙여 넣으면 같은 모양이 나와야 한다.\n\n## 하지 말 것\n\n- 예시 안에 쪽 전용 CSS를 넣지 않는다. 복사한 코드가 다르게 보인다.\n- 한 상자에 여러 예시를 늘어놓지 않는다. 비교가 필요하면 상자를 나누거나 `DoDont`를 쓴다.\n- 인라인 예시의 폭 390을 휴대폰 화면 확인으로 대신하지 않는다. 화면 폭 규칙은 `data-src` iframe에서 본다.\n",
+   "previewHeight": 1500,
    "thumb": true,
    "usedIn": []
   },
@@ -10347,7 +10355,7 @@ window.SystemData = {
    },
    {
     "id": "guides",
-    "label": "패턴과 기록",
+    "label": "",
     "items": [
      {
       "key": "patterns",
@@ -10382,12 +10390,12 @@ window.SystemData = {
   "components": [
    {
     "name": "Icon",
-    "group": "기초",
+    "group": "기본 요소",
     "hint": "Phosphor 아이콘 한 벌."
    },
    {
     "name": "Typography",
-    "group": "기초",
+    "group": "기본 요소",
     "hint": "글자 스타일 전부를 한글·라틴·숫자로 함께 보는 견본이다."
    },
    {

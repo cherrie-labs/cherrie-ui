@@ -36,6 +36,14 @@
     return `#${[d[0], d[1], d[2]].map(n => (n < 16 ? "0" : "") + n.toString(16)).join("")}`;
   }
 
+  /* 그림에 먹는 테마: 가장 가까운 data-theme, 없으면 운영체제 설정 */
+  function themeOf(el) {
+    const box = el.closest("[data-theme]");
+    const t = box && box.getAttribute("data-theme");
+    if (t === "light" || t === "dark") return t;
+    return window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+
   function themeVariables(host) {
     const probe = document.createElement("span");
     probe.style.cssText = "position:absolute;width:0;height:0;visibility:hidden";
@@ -386,7 +394,7 @@
       if (!source.trim()) { showError(new Error("그릴 내용이 없습니다.")); return; }
       return enqueue(() => {
         const rid = `ui-mmd-svg-${id}-${++uid}`;
-        const key = `${document.documentElement.getAttribute("data-theme") || "light"}\u0000${source}`;
+        const key = `${themeOf(root)}\u0000${source}`;
         if (cache[key]) return Promise.resolve({ svg: cache[key] }).then(onDrawn);
         try {
           window.mermaid.initialize(config(root));
@@ -444,11 +452,26 @@
     };
   });
 
-  /* data-theme 이 바뀌면 이미 그린 것을 새 색으로 다시 그린다 */
-  new MutationObserver(() => {
+  /* data-theme 이 바뀌면 그 상자 안에서 이미 그린 것을 새 색으로 다시 그린다.
+     쪽(html)뿐 아니라 Example 캔버스처럼 안쪽 상자의 테마가 바뀌어도 그 안 그림만 다시 그린다 */
+  function redrawWithin(box) {
     instances = instances.filter(i => i.root.isConnected);
-    instances.slice().forEach(i => { i.redraw(); });
-  }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    instances.slice().forEach(i => { if (!box || box.contains(i.root)) i.redraw(); });
+  }
+  new MutationObserver(records => {
+    const boxes = records.map(r => r.target);
+    if (boxes.includes(document.documentElement)) redrawWithin(null);
+    else boxes.forEach(redrawWithin);
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"], subtree: true });
+  /* 시스템 자동 모드(data-theme 없음)에서 운영체제 테마가 바뀌면 다시 그린다 */
+  if (window.matchMedia) {
+    const mq = matchMedia("(prefers-color-scheme: dark)");
+    const onScheme = () => {
+      instances = instances.filter(i => i.root.isConnected);
+      instances.slice().forEach(i => { if (!i.root.closest("[data-theme]")) i.redraw(); });
+    };
+    if (mq.addEventListener) mq.addEventListener("change", onScheme);
+  }
 
   Armatura.mermaid = {
     /* 코드로 그리는 쪽: 요소를 만들어 붙이면 data-ui 로 자동 연결된다 */

@@ -63,6 +63,8 @@ git tag는 아직 달지 않는다. 판을 내면 `tokens.json`의 `version`을 
 - **프리셋:** `data-preset="consumer"`. 상점·가입처럼 손님이 보는 화면 묶음의 최상위 요소에 달면 주 단추가 검정 대신 체리 면이 된다. 기본값은 여전히 검정이다(`README.md`의 「색 — 두 층」).
 - **부품:** `ActionBar`(화면 주 동작 1~2개, 768px 미만에서 바닥에 붙음).
 - **부품(문서용):** `TableOfContents`(쪽 안 목차, 지금 절 표시, 좁은 폭에서 접힘), `DoDont`(해야 할 것·하지 말 것 두 칸), `CopyButton`(이름 옆 복사 단추와 「복사했습니다」 말풍선), `Example`(예시 틀: 테마·폭 390 전환, 코드 펼치기·복사). `MobileNav`의 전체 화면 메뉴 본문에 `ui-sidebar`(묶음·접히는 하위 목록)를 그대로 넣을 수 있다.
+- **테마 경계:** 테마별 부품 규칙(어두운 테마의 중립 `Badge` 바탕, `Mermaid` 색)이 가장 가까운 `data-theme`을 따른다. 어두운 쪽 안에 `data-theme="light"` 상자를 두면 그 안은 밝은 규칙으로 그려진다. `data-preset` 안의 `data-theme` 상자에도 프리셋 값이 다시 걸린다. 쪽 일부만 다른 테마로 보이는 제품은 따로 고칠 것이 없다.
+- **문구(`copy.md`):** 복사 실패(「복사하지 못했습니다」·「선택된 글자를 직접 복사해 주세요.」·단추 옆 「선택했습니다」)와 필터 없는 검색 0개(「「<검색어>」와 맞는 결과가 없습니다」·「검색어를 바꿔 보세요.」) 줄을 더했다. 컴포넌트 분류 `Foundations`의 한국어 이름을 「기초」에서 「기본 요소」로 바꿨다(문서 사이트의 토큰·기초 쪽 묶음과 겹치지 않게).
 - **변형:** `ui-badge--subtle`(회색 바탕, 점만 상태색), `ui-alert--outline`(흰 바탕, 테두리, 아이콘만 상태색), `ui-stat-group--joined`(통계 타일을 한 면으로), `ui-stat-group[data-format="exact|compact"]`, `ui-card--product`와 `ui-card__price`(상품 격자 카드), `ui-progress-track`과 `ui-progress__mark`(진행 막대 위 「오늘」 눈금), `ui-heading--display-lg`(랜딩 첫 제목), `ui-table-wrap--stack`·`ui-table--stack`(마크업 표 쌓기).
 - **차트:** `series[].role = "current" | "comparison"`(비교 계열이 함께 있을 때 지금 계열은 키 색, 비교 계열은 회색. 계열이 하나뿐이면 `data-1`), `spec.highlight`(한 계열 막대 차트에서 막대 하나만 키 색), `spec.partialFrom` 또는 행의 `partial: true`(집계가 끝나지 않은 구간을 옅은 막대·점선으로).
 - **차트:** 행의 `note`·`tone`(상태 글자 「 · 예산 넘음」을 값 라벨 뒤에 tone 글자색으로 붙인다. 막대 색은 그대로). 480px 미만 가로 막대는 이름·값을 막대 위 한 줄로 올린다. 선 끝 이름이 그려지면 범례를 숨긴다.
