@@ -8,8 +8,10 @@
   border: 0; border-radius: var(--radius-md); background: transparent; color: var(--text);
   font: 500 15px/24px var(--font-sans); text-align: left; cursor: pointer;
 }
-.ui-accordion__trigger:hover { background: var(--surface-hover); }
-.ui-accordion__trigger:active { background: var(--surface-pressed); }
+/* 구분선 사이에 둥근 면이 뜨면 어색하다. 면을 칠하지 않고 제목 밑줄과 아이콘 색으로 누를 수 있음을 보인다 */
+.ui-accordion__trigger:hover .ui-accordion__title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.ui-accordion__trigger:hover .ui-accordion__icon,
+.ui-accordion__trigger:active .ui-accordion__icon { color: var(--text); }
 .ui-accordion__trigger:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .ui-accordion__title { flex: 1; min-width: 0; }
 .ui-accordion__icon {
