@@ -19,8 +19,7 @@
 .ui-select__option[data-active]:active { background: var(--surface-pressed); }
 .ui-select__option[aria-selected="true"] { font-weight: 500; }
 .ui-select__option[aria-selected="true"] .ui-menu__check svg { visibility: visible; }
-/* 꺼진 항목은 바탕 없이 글자색(text-disabled)으로만 보인다. Menu 의 꺼진 바탕(surface-sunken)은 밝은 테마에서 활성 바탕(surface-hover)과 같은 색이라,
-   목록을 열면 고른 항목과 꺼진 항목이 함께 칠해져 어느 쪽이 현재 항목인지 가릴 수 없다 */
+/* 꺼진 항목은 Menu 와 같이 바탕 없이 글자색(text-disabled)으로만 보인다. 키보드 활성(data-active)이 닿아도 칠하지 않는다 */
 .ui-select__option[aria-disabled="true"] { background: transparent; cursor: not-allowed; }
 /* 마우스로 가리킨 항목과 키보드 항목이 둘 다 칠해지지 않게, 목록 안의 hover 바탕은 data-active 하나로 그린다 */
 @media (hover: hover) { .ui-select__list .ui-select__option:not([data-active]):hover { background: transparent; } }

@@ -117,21 +117,23 @@
 
     function toggle() { if (inst.state === "running") pause(); else start(); }
 
-    el.addEventListener("click", e => {
+    function onClick(e) {
       const b = e.target.closest("[data-timer-action]");
       if (!b || !el.contains(b) || b.disabled) return;
       const a = b.getAttribute("data-timer-action");
       if (a === "toggle") toggle();
       else if (a === "reset") reset();
       else if (a === "restart") { reset(); start(); }
-    });
+    }
+    el.addEventListener("click", onClick);
 
     inst.start = start; inst.pause = pause; inst.reset = reset; inst.toggle = toggle;
     instances.set(el, inst);
     paint();
     sync();
     if (el.hasAttribute("data-timer-autostart")) start();
-    return function cleanup() { stopLoop(); instances.delete(el); };
+    // 같은 요소가 문서에 다시 붙으면 setup 이 다시 돈다. 듣개와 알림 칸을 걷어 두 번 붙지 않게 한다
+    return function cleanup() { stopLoop(); instances.delete(el); el.removeEventListener("click", onClick); live.remove(); };
   }
 
   function get(idOrEl) {

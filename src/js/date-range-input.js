@@ -327,7 +327,13 @@
     return function cleanup() {
       mo.disconnect(); pv.destroy(); cal.destroy();
       window.removeEventListener("resize", onResize);
+      host.removeEventListener("focusin", onFocusIn);
+      host.removeEventListener("focusout", onFocusOut);
       inst.delete(host);
+      /* 같은 요소가 문서에 다시 붙으면 setup 이 다시 돈다. 지은 칸을 걷고 지금 값은 data-start·data-end 로 넘긴다 */
+      box.remove(); hiddenS.remove(); hiddenE.remove(); live.remove();
+      if (value.start) d.start = value.start; else delete d.start;
+      if (value.end) d.end = value.end; else delete d.end;
     };
   }
 

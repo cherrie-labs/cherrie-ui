@@ -32,7 +32,8 @@
     const label = host.querySelector(".ui-field__label");
     if (label && !label.getAttribute("for")) label.setAttribute("for", input.id);
 
-    const name = d.name || input.name || "";
+    const ownName = input.getAttribute("name");
+    const name = d.name || ownName || "";
     input.removeAttribute("name");
     const hidden = document.createElement("input");
     hidden.type = "hidden"; if (name) hidden.name = name;
@@ -262,7 +263,13 @@
       input.removeEventListener("change", commit);
       input.removeEventListener("keydown", onKey);
       input.removeEventListener("input", onInput);
+      host.removeEventListener("focusout", onFocusOut);
+      host.removeEventListener("focusin", onFocusIn);
       inst.delete(host);
+      /* 같은 요소가 문서에 다시 붙으면 setup 이 다시 돈다. 처음 마크업으로 되돌리고 지금 값은 data-value 로 넘긴다 */
+      box.before(input); box.remove(); hidden.remove();
+      if (ownName !== null) input.setAttribute("name", ownName);
+      if (value) d.value = value; else delete d.value;
     };
   }
 

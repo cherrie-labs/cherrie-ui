@@ -7,6 +7,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 import { audit, auditLayout } from './audit.mjs';
+import { eagerImagesInit, loadImages } from './images.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const args = process.argv.slice(2), options = {};
@@ -48,30 +49,6 @@ const names = options.only ? [...new Set(options.only.split(',').map(n => n.trim
 if (!names.length || names.some(n => !available.includes(n))) throw new Error('컴포넌트·샘플 이름을 확인하세요: ' + (options.only || names.join(',')));
 await fs.mkdir(out, { recursive: true });
 const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'armatura-capture-'));
-// loading="lazy" 이미지·iframe 은 화면 밖에서는 안 불러오므로 eager 로 바꾸고, 이미지는 decode, iframe 은 load 될 때까지(합쳐 최대 10초) 기다린다.
-// 문서 사이트의 예시 틀(Example data-src)이 lazy iframe 이라, 바꾸지 않으면 전체 쪽 캡처에서 화면 밖 예시가 빈 상자로 찍힌다.
-// 못 불러온 이미지는 건너뛰고 item.images.pending 에, 못 불러온 iframe 은 item.images.framesPending 에 적는다.
-async function loadLazyImages(page) {
-  return page.evaluate(async () => {
-    const imgs = [...document.images];
-    for (const img of imgs) if (img.loading === 'lazy') img.loading = 'eager';
-    const loaded = frame => { try { const d = frame.contentDocument; return !!d && d.readyState === 'complete' && d.URL !== 'about:blank'; } catch { return false; } };
-    const frames = [...document.querySelectorAll('iframe')];
-    const waits = frames.map(frame => {
-      const done = new Promise(resolve => frame.addEventListener('load', resolve, { once: true }));
-      if (frame.loading === 'lazy') frame.loading = 'eager';
-      return loaded(frame) ? null : done;
-    }).filter(Boolean);
-    await Promise.race([
-      Promise.all([...imgs.map(img => img.decode().catch(() => {})), ...waits]),
-      new Promise(resolve => setTimeout(resolve, 10000)),
-    ]);
-    return {
-      total: imgs.length, pending: imgs.filter(i => !i.complete || !i.naturalWidth).map(i => i.currentSrc || i.src),
-      frames: frames.length, framesPending: frames.filter(f => !loaded(f)).map(f => f.src),
-    };
-  });
-}
 const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 const conditions = [1200, 390].flatMap(width => ['light', 'dark'].map(theme => ({ width, theme, id: `${theme}-${width}` })));
 const report = { version: 1, startedAt: now.toISOString(), root, output: out, compare, conditions, components: names, samples: Object.fromEntries(names.filter(n => samples.has(n)).map(n => [n, samples.get(n)])), captures: [], notes: ['정지 화면만 검사하며 닫힌 메뉴·대화상자와 상호작용 이후 상태는 열지 않습니다.', '배경 이미지·그라데이션·겹친 형제 요소·가상 요소의 글자는 대비 계산에서 완전히 재현하지 못합니다. unsupported 항목과 캡처를 함께 확인하세요.', '반복 애니메이션은 끄지 않으며 2초 뒤의 프레임을 찍습니다. 픽셀 비교는 글꼴·브라우저·시간 의존 콘텐츠의 영향도 받습니다.'] };
@@ -122,6 +99,8 @@ try {
   browser = await chromium.launch({ channel: 'chrome', headless: true });
   report.browser = browser.version();
   context = await browser.newContext({ viewport: { width: 1200, height: 900 }, reducedMotion: 'no-preference', locale: 'ko-KR', timezoneId: 'Asia/Seoul' });
+  // 지연 로딩 사진: 문서에 들어오는 img 를 그 자리에서 eager 로 바꾼다(데이터를 받은 뒤 그리는 샘플 포함). images.mjs
+  await context.addInitScript(eagerImagesInit);
   // Actually fetch Google Fonts and external CDN resources; bound a stalled network.
   await context.route(/^https?:\/\/(?!127\.0\.0\.1)/, async route => {
     try { await route.fulfill({ response: await route.fetch({ timeout: 15000 }) }); }
@@ -145,16 +124,17 @@ try {
           await Promise.race([document.fonts.ready, new Promise(resolve => setTimeout(resolve, 10000))]);
           return { status: document.fonts.status, faces: [...document.fonts].map(f => ({ family: f.family, status: f.status })) };
         });
-        item.images = await loadLazyImages(page);
         await page.waitForTimeout(2000);
         // 스크립트가 늦게 그린 쪽(문서 사이트 상세의 예시 틀)은 2초 뒤에야 iframe 이 생긴다. 한 번 더 eager 로 바꾸고 기다린 뒤 높이 알림을 받는다
-        const late = await loadLazyImages(page);
-        if (late.frames) { item.images = late; await page.waitForTimeout(1500); }
+        const late = await loadImages(page);
+        if (late.frames) await page.waitForTimeout(1500);
         if (sample) {
           // The app shell scrolls inside its main area; grow the viewport so the whole main area is drawn.
           const height = await page.evaluate(() => { const m = document.querySelector('.ui-app-shell__main'); return m ? Math.ceil(m.getBoundingClientRect().top + m.scrollHeight) : 0; });
           if (height > 900) { item.viewportHeight = Math.min(height, 6000); await page.setViewportSize({ width: job.width, height: item.viewportHeight }); await page.waitForTimeout(400); }
         }
+        // 데이터를 받은 뒤 그린 사진·iframe 까지 모두 불러온 다음 검사하고 찍는다. 스크롤하지 않으므로 기다릴 것은 decode 와 load 뿐이다
+        item.images = await loadImages(page);
         item.audit = await page.evaluate(audit);
         if (job.theme === 'light') item.layout = await page.evaluate(auditLayout, { ...layoutTokens, heightOnly: job.width === 390 });
         // 아주 긴 쪽(Catalog 390 은 약 27,000px)은 Chrome 이 한 장으로 못 찍을 때가 있다. 전체 실행 중 부하가 클 때는 19,000px 쪽도 가끔 실패한다.

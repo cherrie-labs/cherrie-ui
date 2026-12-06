@@ -3,6 +3,7 @@
    .ui-multi-select__control > .ui-multi-select__tags > input.ui-multi-select__input, 옵션 원천 <select class="ui-multi-select__source" hidden multiple>. */
 (() => {
   const inst = new WeakMap();
+  const kept = new WeakMap(); // 문서에서 빠질 때의 옵션·고른 값. 다시 붙으면 이어받는다
 
   function setup(root) {
     const LB = Armatura.listbox;
@@ -10,12 +11,15 @@
     const tagsBox = root.querySelector(".ui-multi-select__tags");
     const input = root.querySelector(".ui-multi-select__input");
     if (!control || !tagsBox || !input) return null;
-    let options = LB.parseSource(root.querySelector(".ui-multi-select__source"));
-    let picked = options.filter(o => o.selected);
+    const was = kept.get(root);
+    kept.delete(root);
+    let options = was ? was.options : LB.parseSource(root.querySelector(".ui-multi-select__source"));
+    let picked = was ? was.picked : options.filter(o => o.selected);
     const maxVisible = parseInt(root.getAttribute("data-max-visible") || "3", 10);
     const max = parseInt(root.getAttribute("data-max") || "0", 10);
     const placeholder = input.getAttribute("placeholder") || "";
-    const name = root.getAttribute("data-name") || input.getAttribute("name");
+    const ownName = input.getAttribute("name");
+    const name = root.getAttribute("data-name") || ownName;
     input.removeAttribute("name");
 
     input.setAttribute("role", "combobox");
@@ -206,7 +210,11 @@
       clear.removeEventListener("click", onClear);
       lb.destroy();
       clear.remove(); toggle.remove(); more.remove(); values.remove();
+      tagsBox.querySelectorAll(".ui-multi-select__tag").forEach(n => { n.remove(); });
       inst.delete(root);
+      kept.set(root, { options, picked });
+      if (placeholder) input.setAttribute("placeholder", placeholder); else input.removeAttribute("placeholder");
+      if (ownName !== null) input.setAttribute("name", ownName);
     };
   }
 

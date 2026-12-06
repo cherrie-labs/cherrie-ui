@@ -29,7 +29,10 @@ Google Fonts와 외부 CDN은 실제 요청한다. 요청은 최대 15초, 글�
 ```sh
 node tools/capture/test.mjs
 node tools/capture/test-cli.mjs
+node tools/capture/test-lifecycle.mjs
 ```
+
+`test-lifecycle.mjs`는 빌드된 `components/bundle.js`로 `data-ui` 행동의 정리와 다시 붙이기를 시험한다. 문서에서 빠진 요소의 정리 함수가 불리는지, 다시 붙은 요소가 한 겹으로 다시 지어지고 값·쪽을 이어받는지, 같은 순간에 옮겨진 요소는 그대로인지, 명령형 차트의 크기 감시가 끊기는지 본다.
 
 ## 간격·높이·세로 정렬 검사
 
@@ -54,4 +57,11 @@ node tools/capture/test-layout.mjs
 
 ## 지연 로딩 이미지
 
-찍기 전에 `loading="lazy"` 이미지를 eager 로 바꾸고 모두 decode 될 때까지 최대 10초 기다린다(`capture.mjs`, `thumbs.mjs`). 못 불러온 이미지는 `report.json` 의 `images.pending` 에 남는다. `capture.mjs` 는 `loading="lazy"` iframe(문서 사이트의 예시 틀)도 eager 로 바꾸고 load 될 때까지 같은 10초 안에서 기다린다. 못 불러온 iframe 주소는 `images.framesPending` 에 남는다.
+샘플은 데이터를 받은 뒤(load 이벤트 뒤) 화면을 그리므로, load 직후에는 사진이 아직 문서에 없다. 그래서 `images.mjs`가 두 단계로 사진과 iframe을 불러온다.
+
+- `eagerImagesInit`: `capture.mjs`·`components.mjs`가 쪽 스크립트보다 먼저 건다. 문서에 들어오는 `img`·`iframe`의 `loading="lazy"`를 그 자리에서 `eager`로 바꾼다.
+- `loadImages`: 남은 lazy 사진·iframe을 eager로 바꾼 뒤, 사진은 `decode()`를, iframe(문서 사이트의 예시 틀)은 load를 합쳐 최대 10초 기다린다. `capture.mjs`는 2초 뒤 한 번(늦게 생기는 예시 틀용), 찍기 직전(화면 높이를 늘린 뒤) 한 번 부른다. `thumbs.mjs`도 이것을 쓴다.
+
+`loadImages`는 쪽을 스크롤하지 않는다. 스크롤하면 목차의 현재 절 표시나 스크롤 때 닫히는 메뉴가 바뀐 채로 찍힌다.
+
+못 불러온 사진은 `report.json`의 `images.pending`에, 못 불러온 iframe은 `images.framesPending`에 주소로 남는다. `node tools/capture/test.mjs`가 load 뒤에 그린 사진·스크롤 칸 안 사진·lazy iframe으로 두 단계를 시험하고, 스크롤 이벤트가 나지 않는지 확인한다.

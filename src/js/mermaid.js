@@ -449,6 +449,10 @@
       if (io) io.disconnect();
       if (ro) ro.disconnect();
       instances = instances.filter(x => x !== entry);
+      /* 같은 요소가 문서에 다시 붙으면 setup 이 다시 돈다. 그린 칸을 걷고 원문 요소를 되돌려 둔다 */
+      root.textContent = "";
+      if (srcEl) root.appendChild(srcEl);
+      delete root.__armaturaMermaid;
     };
   });
 

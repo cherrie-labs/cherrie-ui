@@ -1296,13 +1296,13 @@ a.ui-btn { text-decoration: none; }
 .ui-calendar__nav { position: absolute; top: 50%; translate: 0 -50%; }
 .ui-calendar__nav--prev { left: 0; }
 .ui-calendar__nav--next { right: 0; }
-.ui-calendar[data-months="2"][data-mode="months"] .ui-calendar__title,
-.ui-calendar[data-months="2"][data-mode="years"] .ui-calendar__title { grid-column: 1 / span 2; }
+.ui-calendar[data-months="2"][data-view="months"] .ui-calendar__title,
+.ui-calendar[data-months="2"][data-view="years"] .ui-calendar__title { grid-column: 1 / span 2; }
 
 .ui-calendar__body { position: relative; min-height: calc(var(--control-sm) + var(--_cell) * 6); }
 .ui-calendar__panes { display: grid; grid-auto-flow: column; grid-auto-columns: var(--_col); column-gap: var(--space-24); }
-.ui-calendar[data-months="2"][data-mode="months"] .ui-calendar__panes,
-.ui-calendar[data-months="2"][data-mode="years"] .ui-calendar__panes { grid-auto-columns: var(--_w2); }
+.ui-calendar[data-months="2"][data-view="months"] .ui-calendar__panes,
+.ui-calendar[data-months="2"][data-view="years"] .ui-calendar__panes { grid-auto-columns: var(--_w2); }
 .ui-calendar__ghost { position: absolute; inset: 0; display: grid; grid-auto-flow: column; grid-auto-columns: var(--_col); column-gap: var(--space-24); pointer-events: none; }
 
 .ui-calendar__grid { border-collapse: collapse; table-layout: fixed; width: var(--_gw); }
@@ -2891,7 +2891,8 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
 /* 어두운 테마에서는 surface-hover 가 surface-raised 와 같은 값이라, 활성 행은 글자색을 조금 섞어 낸다 */
 .ui-listbox__option[data-active] { background: var(--surface-hover); }
 .ui-listbox__option:active { background: var(--surface-pressed); }
-.ui-listbox__option[aria-disabled="true"] { background: var(--surface-sunken); color: var(--text-disabled); cursor: not-allowed; }
+/* 꺼진 항목은 바탕 없이 글자색(text-disabled)으로만 보인다. surface-sunken 바탕은 밝은 테마에서 활성 바탕(surface-hover)과 같은 회색이라 현재 항목과 가릴 수 없다(Select 와 같은 규칙) */
+.ui-listbox__option[aria-disabled="true"] { background: transparent; color: var(--text-disabled); cursor: not-allowed; }
 .ui-listbox__icon { flex: none; display: grid; place-items: center; color: var(--text-2); }
 .ui-listbox__icon svg { width: var(--icon-sm); height: var(--icon-sm); }
 .ui-listbox__icon--create { color: var(--accent-text); }
@@ -2982,7 +2983,8 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
 .ui-menu__item svg { flex: none; width: var(--icon-sm); height: var(--icon-sm); color: var(--text-2); }
 .ui-menu__item--danger { color: var(--danger-text); }
 .ui-menu__item--danger svg { color: currentColor; }
-.ui-menu__item:disabled, .ui-menu__item[aria-disabled="true"] { background: var(--surface-sunken); color: var(--text-disabled); cursor: not-allowed; }
+/* 꺼진 항목은 바탕 없이 글자색(text-disabled)으로만 보인다. 가리켜도 칠하지 않는다(surface-sunken 바탕은 밝은 테마에서 surface-hover 와 같은 회색) */
+.ui-menu__item:disabled, .ui-menu__item[aria-disabled="true"] { background: transparent; color: var(--text-disabled); cursor: not-allowed; }
 .ui-menu__item:disabled svg, .ui-menu__item[aria-disabled="true"] svg { color: currentColor; }
 .ui-menu__text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-menu__item .ui-kbd { margin-left: auto; }
@@ -3058,6 +3060,9 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
    키와 값은 첫 글자의 기준선으로 맞춘다. 값 칸에 단추·배지가 들어와도 「키 · 값」이 한 선에 놓인다 */
 .ui-metadata--horizontal { grid-template-columns: var(--_key-width, fit-content(40%)) minmax(0, 1fr); column-gap: var(--space-16); container-type: inline-size; }
 .ui-metadata--horizontal .ui-metadata__item { grid-column: 1 / -1; grid-template-columns: subgrid; gap: var(--space-16); align-items: baseline; }
+/* 키 열의 최소 폭: 한 화면에 가로형 목록을 여럿 이어 두면(아코디언 항목마다 목록 하나) 목록마다 가장 긴 키가 달라 값의 시작선이 어긋난다.
+   키 글자 6자 폭(6em)을 최소로 두어 키가 그보다 짧은 목록끼리는 값이 같은 선에서 시작한다. 더 긴 키가 섞이면 공통 부모에 --_key-width 를 준다(상속된다). --_key-width 가 길이가 아니면(fit-content 등) 이 선언은 무효가 되어 최소 폭이 없다 */
+.ui-metadata--horizontal > .ui-metadata__item > dt { min-width: min(var(--_key-min, 6em), 40cqi, var(--_key-width, 100cqi)); }
 .ui-metadata--horizontal.ui-metadata--columns { grid-template-columns: repeat(2, var(--_key-width, fit-content(40%)) minmax(0, 1fr)); }
 .ui-metadata--horizontal.ui-metadata--columns .ui-metadata__item { grid-column: span 2; }
 .ui-metadata--columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -3809,8 +3814,7 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
 .ui-select__option[data-active]:active { background: var(--surface-pressed); }
 .ui-select__option[aria-selected="true"] { font-weight: 500; }
 .ui-select__option[aria-selected="true"] .ui-menu__check svg { visibility: visible; }
-/* 꺼진 항목은 바탕 없이 글자색(text-disabled)으로만 보인다. Menu 의 꺼진 바탕(surface-sunken)은 밝은 테마에서 활성 바탕(surface-hover)과 같은 색이라,
-   목록을 열면 고른 항목과 꺼진 항목이 함께 칠해져 어느 쪽이 현재 항목인지 가릴 수 없다 */
+/* 꺼진 항목은 Menu 와 같이 바탕 없이 글자색(text-disabled)으로만 보인다. 키보드 활성(data-active)이 닿아도 칠하지 않는다 */
 .ui-select__option[aria-disabled="true"] { background: transparent; cursor: not-allowed; }
 /* 마우스로 가리킨 항목과 키보드 항목이 둘 다 칠해지지 않게, 목록 안의 hover 바탕은 data-active 하나로 그린다 */
 @media (hover: hover) { .ui-select__list .ui-select__option:not([data-active]):hover { background: transparent; } }

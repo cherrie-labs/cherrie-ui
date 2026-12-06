@@ -1004,6 +1004,12 @@
     el.classList.remove("ui-chart--spark", "ui-chart--texture");
     const h = create(el, spec || {});
     inst.set(el, h);
+    /* 명령형으로 그린 차트(data-ui 없음)도 요소가 문서에서 빠지면 크기 감시를 끊는다. data-ui 차트는 등록된 정리 함수가 맡는다 */
+    if (!el.matches('[data-ui~="chart"]') && Armatura.onRemove) {
+      const off = Armatura.onRemove(el, () => { if (inst.get(el) === h) h.destroy(); });
+      const destroy = h.destroy;
+      h.destroy = () => { off(); destroy(); };
+    }
     return h;
   }
   function update(el, patch) {
@@ -1019,8 +1025,8 @@
       try { spec = JSON.parse(node.textContent); }
       catch (e) { if (window.console) console.error("Armatura.chart: spec JSON 을 읽지 못했다", e); }
     }
-    if (!spec) return;
-    render(el, spec);
+    if (spec) render(el, spec);
+    // 원문 없이 data-ui 만 단 차트는 스크립트가 Armatura.chart.render 로 그린다. 그 차트도 요소가 빠지면 여기서 정리한다
     return () => { const h = inst.get(el); if (h) h.destroy(); };
   });
 

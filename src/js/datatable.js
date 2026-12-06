@@ -12,6 +12,7 @@
   const DENSITY = { compact: "ui-table--compact", comfortable: "ui-table--comfortable" };
   const NARROW = ["title", "end", "meta", "hide"];
   const ROW_KEYS = ["ArrowDown", "ArrowUp", "Home", "End"];
+  const kept = new WeakMap(); // 문서에서 빠질 때의 쪽·고른 행 등. 다시 붙으면 이어받는다
 
   function fmt(n) { return n.toLocaleString("en-US"); }
   function num(v, d) { const n = parseInt(v, 10); return isNaN(n) ? d : n; }
@@ -686,6 +687,15 @@
       const c = b.getAttribute("data-col");
       (st.filters[c] || (st.filters[c] = [])).push(b.getAttribute("data-value"));
     });
+    /* 문서에서 빠졌다가 다시 붙은 표: 정렬·검색·거르기는 마크업에 남아 있고, 쪽·불러오는 중·고른 행·펼친 행은 kept 에서 이어받는다 */
+    const was = kept.get(root);
+    kept.delete(root);
+    if (was) {
+      st.page = was.page; st.loading = was.loading;
+      if (st.server) st.total = was.total;
+      was.selected.forEach(k => { if (st.map[k]) st.selected.add(k); });
+      was.expanded.forEach(k => { if (st.map[k]) st.expanded.add(k); });
+    }
     render();
 
     thead.addEventListener("click", onThClick);
@@ -747,6 +757,13 @@
       if (sizeSel) sizeSel.removeEventListener("change", onSizeChange);
       if (colRO) colRO.disconnect();
       root._dt = null;
+      kept.set(root, { page: st.page, loading: st.loading, total: st.total, selected: Array.from(st.selected), expanded: Array.from(st.expanded) });
+      /* 같은 요소가 문서에 다시 붙으면 setup 이 다시 돌며 tbody 의 행을 읽는다. 지금 쪽에 없는 행까지 모든 행과 펼침 행을 처음 순서로 되돌려 둔다 */
+      const all = document.createDocumentFragment();
+      st.rows.slice().sort((a, b) => a.index - b.index).forEach(r => { all.appendChild(r.el); if (r.detail) all.appendChild(r.detail); });
+      while (tbody.firstChild) tbody.removeChild(tbody.firstChild);
+      tbody.appendChild(all);
+      tbody.removeAttribute("aria-busy");
     };
   }
 

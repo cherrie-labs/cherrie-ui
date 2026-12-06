@@ -123,9 +123,9 @@
     const label = root.getAttribute("data-lang-label") || NAMES[lang] || (lang ? lang.toUpperCase() : "");
     pre.setAttribute("aria-label", `${file || label || "코드"} 코드`);
 
-    let copyBtn = null, status = null;
+    let copyBtn = null, status = null, head = null;
     if (!root.querySelector(".ui-code-block__head") && root.getAttribute("data-head") !== "false") {
-      const head = document.createElement("figcaption");
+      head = document.createElement("figcaption");
       head.className = "ui-code-block__head";
       if (file) { const f = document.createElement("span"); f.className = "ui-code-block__file"; f.textContent = file; head.appendChild(f); }
       if (label) { const l = document.createElement("span"); l.className = "ui-code-block__lang"; l.textContent = label; head.appendChild(l); }
@@ -197,6 +197,14 @@
     }
     setupCollapse();
 
-    return function cleanup() { clearTimeout(timer); };
+    /* 같은 요소가 문서에 다시 붙으면 setup 이 다시 돈다. 줄로 나눈 코드를 원문 글자로 되돌리고 지은 칸을 걷는다 */
+    return function cleanup() {
+      clearTimeout(timer);
+      if (copyBtn) copyBtn.removeEventListener("click", copy);
+      code.textContent = source;
+      status.remove();
+      if (head) head.remove();
+      if (more) { more.remove(); root.removeAttribute("data-collapsible"); root.removeAttribute("data-collapsed"); }
+    };
   });
 })();

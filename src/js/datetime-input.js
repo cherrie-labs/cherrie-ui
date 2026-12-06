@@ -53,6 +53,7 @@
 
     /* 시간대: 기본은 칸 아래 도움말 줄. 라벨 안 등에 [data-tz-slot] 이 있으면 그 자리에 보조 글자로 넣는다 */
     const slot = host.querySelector("[data-tz-slot]");
+    const slotWas = slot && { className: slot.className, id: slot.id, html: slot.innerHTML };
     const tz = slot || document.createElement("p");
     tz.className = slot ? `${slot.className} ui-datetime-input__tz-inline`.trim() : "ui-field__help ui-datetime-input__tz";
     tz.id = tz.id || `${idBase}-tz`;
@@ -169,6 +170,11 @@
       timeClear.removeEventListener("click", onTimeClear);
       timeIn.removeEventListener("input", syncTimeClear);
       inst.delete(host);
+      /* 같은 요소가 문서에 다시 붙으면 setup 이 다시 돈다. 지은 칸을 걷고 지금 값은 data-value 로 넘긴다 */
+      row.remove(); hidden.remove();
+      if (slotWas) { slot.className = slotWas.className; slot.innerHTML = slotWas.html; if (slotWas.id) slot.id = slotWas.id; else slot.removeAttribute("id"); }
+      else tz.remove();
+      if (value) d.value = value; else delete d.value;
     };
   }
 

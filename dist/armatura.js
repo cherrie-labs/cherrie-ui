@@ -15,6 +15,8 @@ const Armatura = (() => {
   }
 
   /* 이름 하나에 행동 하나를 등록한다. fn(el) 은 정리 함수를 돌려줄 수 있다.
+     정리 함수는 요소가 문서에서 빠지면 불리고, 같은 요소가 다시 붙으면 fn 이 다시 돈다(teardown·init).
+     그래서 정리 함수는 document·window·body 에 단 것을 떼고, 요소 안에 지은 칸을 걷어 처음 마크업으로 되돌린다.
      opts.selector 를 주면 data-ui 대신 그 선택자에 맞는 요소마다 한 번 붙는다(예: 아이콘 i[data-icon]). */
   function register(name, fn, opts) {
     if (opts && opts.selector) selectorBehaviors.push({ selector: opts.selector, fn, seen: new WeakSet() });
@@ -31,6 +33,52 @@ const Armatura = (() => {
       done[n] = true;
       done[n] = behaviors[n](el) || true;
     });
+  }
+
+  /* 문서에서 빠진 요소의 data-ui 행동을 정리한다. setup 이 돌려준 정리 함수를 부르고, 그 이름의 기록을 지워
+     같은 요소가 다시 문서에 붙으면 init 이 그 행동을 새로 붙이게 한다.
+     정리 함수가 없는 행동은 요소에 직접 단 듣개·상태가 요소와 함께 남으므로 기록을 두어 두 번 붙지 않게 한다. */
+  function teardownOne(el) {
+    if (el.isConnected) return;
+    const done = bound.get(el);
+    if (!done) return;
+    const offs = Object.keys(done).filter(n => typeof done[n] === "function");
+    if (!offs.length) return;
+    bound.set(el, Object.fromEntries(Object.entries(done).filter(([n]) => !offs.includes(n))));
+    offs.forEach(n => {
+      try { done[n](); } catch (err) { setTimeout(() => { throw err; }); } // 한 행동의 정리 실패가 다른 정리를 막지 않게
+    });
+  }
+  /* data-ui 없이 명령형으로 붙인 행동(Armatura.chart.render 등)의 정리. 요소가 문서에서 빠지면 fn 을 한 번 부른다.
+     돌려준 함수를 부르면 등록을 지운다(행동이 먼저 스스로 정리될 때) */
+  const removalHooks = new Map(); // el → Set(fn)
+  function onRemove(el, fn) {
+    if (!removalHooks.has(el)) removalHooks.set(el, new Set());
+    removalHooks.get(el).add(fn);
+    return () => {
+      const set = removalHooks.get(el);
+      if (!set) return;
+      set.delete(fn);
+      if (!set.size) removalHooks.delete(el);
+    };
+  }
+  function runRemovalHooks(node) {
+    removalHooks.forEach((set, el) => {
+      if (el.isConnected || (el !== node && !node.contains(el))) return;
+      removalHooks.delete(el);
+      set.forEach(fn => {
+        try { fn(); } catch (err) { setTimeout(() => { throw err; }); }
+      });
+    });
+  }
+
+  function teardown(node) {
+    if (node.nodeType !== 1 || node.isConnected) return;
+    if (removalHooks.size) runRemovalHooks(node);
+    // 자손 목록을 먼저 모은다. 바깥 행동의 정리 함수가 자기가 지은 자손을 떼어 내도 그 안 행동까지 정리한다
+    const list = [].slice.call(node.querySelectorAll("[data-ui]"));
+    if (node.hasAttribute("data-ui")) list.unshift(node);
+    list.forEach(teardownOne);
   }
 
   function init(root) {
@@ -271,11 +319,17 @@ const Armatura = (() => {
     // 감시를 먼저 건다 — 첫 init 안에서 행동이 그린 마크업(아이콘 등)도 놓치지 않게
     new MutationObserver(records => {
       let removed = false;
+      // 빠진 요소를 먼저 정리한다. 옮겨진 요소는 이 시점에 다시 문서 안이라 teardown 이 건너뛴다.
+      // 빠졌다가 같은 묶음 안에서 다시 붙은 요소도 문서 안이므로 그대로 둔다(정리도 재설정도 없음)
       records.forEach(r => {
-        if (r.removedNodes.length) removed = true;
+        if (!r.removedNodes.length) return;
+        removed = true;
+        r.removedNodes.forEach(teardown);
+      });
+      records.forEach(r => {
         r.addedNodes.forEach(n => { if (n.nodeType === 1) init(n); });
       });
-      // 옮겨진 요소는 이 시점에 다시 문서 안이다. 정말 빠진 요소만 정리하고, 다시 들어오면 새로 붙게 seen 에서 지운다
+      // 선택자 행동도 정말 빠진 요소만 정리하고, 다시 들어오면 새로 붙게 seen 에서 지운다
       if (removed && selectorCleanups.size) {
         selectorCleanups.forEach((c, el) => {
           if (el.isConnected) return;
@@ -303,6 +357,7 @@ const Armatura = (() => {
     now,
     nowFor,
     fieldError: { place: placeError },
+    onRemove,
     overflow: { watch: watchOverflow, update: measureOverflow }
   };
 })();
@@ -1582,7 +1637,7 @@ window.Armatura = Armatura;
     }
 
     function renderHead() {
-      el.setAttribute("data-mode", st.mode);
+      el.setAttribute("data-view", st.mode); // 보는 판(날·달·연). 선택 방식 data-mode(single·range)와 겹치지 않게 이름을 따로 둔다
       el.setAttribute("data-months", String(o.months));
       const n = st.mode === "days" ? o.months : 1;
       titles.forEach((t, i) => {
@@ -2008,7 +2063,13 @@ window.Armatura = Armatura;
   function boot() {
     Armatura.register("calendar", el => {
       const api = mount(el, fromData(el));
-      return function cleanup() { api.destroy(); };
+      return function cleanup() {
+        // 같은 요소가 문서에 다시 붙으면 setup 이 다시 돈다. 고른 값은 data-* 로 넘긴다
+        const d = el.dataset, r = api.getRange(), v = api.getValue();
+        const put = (k, x) => { if (x) d[k] = x; else delete d[k]; };
+        if (d.mode === "range") { put("start", r.start); put("end", r.end); } else put("value", v);
+        api.destroy();
+      };
     });
   }
   /* 날마다 표시를 건다. map: { "YYYY-MM-DD": 개수 | true | { count, label } }. 이전 표시는 모두 바뀐다. */
@@ -3027,6 +3088,12 @@ window.Armatura = Armatura;
     el.classList.remove("ui-chart--spark", "ui-chart--texture");
     const h = create(el, spec || {});
     inst.set(el, h);
+    /* 명령형으로 그린 차트(data-ui 없음)도 요소가 문서에서 빠지면 크기 감시를 끊는다. data-ui 차트는 등록된 정리 함수가 맡는다 */
+    if (!el.matches('[data-ui~="chart"]') && Armatura.onRemove) {
+      const off = Armatura.onRemove(el, () => { if (inst.get(el) === h) h.destroy(); });
+      const destroy = h.destroy;
+      h.destroy = () => { off(); destroy(); };
+    }
     return h;
   }
   function update(el, patch) {
@@ -3042,8 +3109,8 @@ window.Armatura = Armatura;
       try { spec = JSON.parse(node.textContent); }
       catch (e) { if (window.console) console.error("Armatura.chart: spec JSON 을 읽지 못했다", e); }
     }
-    if (!spec) return;
-    render(el, spec);
+    if (spec) render(el, spec);
+    // 원문 없이 data-ui 만 단 차트는 스크립트가 Armatura.chart.render 로 그린다. 그 차트도 요소가 빠지면 여기서 정리한다
     return () => { const h = inst.get(el); if (h) h.destroy(); };
   });
 
@@ -3466,9 +3533,9 @@ window.Armatura = Armatura;
     const label = root.getAttribute("data-lang-label") || NAMES[lang] || (lang ? lang.toUpperCase() : "");
     pre.setAttribute("aria-label", `${file || label || "코드"} 코드`);
 
-    let copyBtn = null, status = null;
+    let copyBtn = null, status = null, head = null;
     if (!root.querySelector(".ui-code-block__head") && root.getAttribute("data-head") !== "false") {
-      const head = document.createElement("figcaption");
+      head = document.createElement("figcaption");
       head.className = "ui-code-block__head";
       if (file) { const f = document.createElement("span"); f.className = "ui-code-block__file"; f.textContent = file; head.appendChild(f); }
       if (label) { const l = document.createElement("span"); l.className = "ui-code-block__lang"; l.textContent = label; head.appendChild(l); }
@@ -3540,7 +3607,15 @@ window.Armatura = Armatura;
     }
     setupCollapse();
 
-    return function cleanup() { clearTimeout(timer); };
+    /* 같은 요소가 문서에 다시 붙으면 setup 이 다시 돈다. 줄로 나눈 코드를 원문 글자로 되돌리고 지은 칸을 걷는다 */
+    return function cleanup() {
+      clearTimeout(timer);
+      if (copyBtn) copyBtn.removeEventListener("click", copy);
+      code.textContent = source;
+      status.remove();
+      if (head) head.remove();
+      if (more) { more.remove(); root.removeAttribute("data-collapsible"); root.removeAttribute("data-collapsed"); }
+    };
   });
 })();
 
@@ -3550,6 +3625,7 @@ window.Armatura = Armatura;
    그리고 옵션 원천 <select class="ui-combobox__source" hidden>. 목록 상자는 listbox.js 가 준다. */
 (() => {
   const inst = new WeakMap();
+  const kept = new WeakMap(); // 문서에서 빠질 때의 옵션(setOptions 로 받은 목록 포함). 다시 붙으면 이어받는다
 
   function setup(root) {
     const LB = Armatura.listbox;
@@ -3560,7 +3636,8 @@ window.Armatura = Armatura;
     const isAsync = root.hasAttribute("data-async");
     const creatable = root.hasAttribute("data-creatable");
     const debounceMs = parseInt(root.getAttribute("data-debounce") || "150", 10);
-    let options = LB.parseSource(src);
+    let options = kept.get(root) || LB.parseSource(src);
+    kept.delete(root);
     let sel = null;
     options.forEach(o => { if (o.selected && !sel) sel = o; });
     let dirty = false;      // 사용자가 글자를 쳐서 걸러 보는 중
@@ -3578,7 +3655,12 @@ window.Armatura = Armatura;
       root.insertBefore(hidden, control.nextSibling);
     }
     const name = root.getAttribute("data-name") || input.getAttribute("name");
+    const ownName = input.getAttribute("name");
     if (name) { hidden.name = name; input.removeAttribute("name"); }
+    /* 숨은 칸에 값이 이미 있으면(문서에서 빠졌다가 다시 붙은 칸, 서버가 채운 값) 그 값을 고른 값으로 이어받는다 */
+    if (!sel && hidden.value) {
+      sel = options.find(o => String(o.value) === hidden.value) || (input.value ? { value: hidden.value, label: input.value } : null);
+    }
 
     const clear = document.createElement("button");
     clear.type = "button"; clear.className = "ui-combobox__clear"; clear.tabIndex = -1; clear.hidden = true;
@@ -3771,6 +3853,8 @@ window.Armatura = Armatura;
       lb.destroy();
       clear.remove(); toggle.remove();
       inst.delete(root);
+      kept.set(root, options);
+      if (ownName !== null) input.setAttribute("name", ownName);
     };
   }
 
@@ -4454,6 +4538,7 @@ window.Armatura = Armatura;
   const DENSITY = { compact: "ui-table--compact", comfortable: "ui-table--comfortable" };
   const NARROW = ["title", "end", "meta", "hide"];
   const ROW_KEYS = ["ArrowDown", "ArrowUp", "Home", "End"];
+  const kept = new WeakMap(); // 문서에서 빠질 때의 쪽·고른 행 등. 다시 붙으면 이어받는다
 
   function fmt(n) { return n.toLocaleString("en-US"); }
   function num(v, d) { const n = parseInt(v, 10); return isNaN(n) ? d : n; }
@@ -5128,6 +5213,15 @@ window.Armatura = Armatura;
       const c = b.getAttribute("data-col");
       (st.filters[c] || (st.filters[c] = [])).push(b.getAttribute("data-value"));
     });
+    /* 문서에서 빠졌다가 다시 붙은 표: 정렬·검색·거르기는 마크업에 남아 있고, 쪽·불러오는 중·고른 행·펼친 행은 kept 에서 이어받는다 */
+    const was = kept.get(root);
+    kept.delete(root);
+    if (was) {
+      st.page = was.page; st.loading = was.loading;
+      if (st.server) st.total = was.total;
+      was.selected.forEach(k => { if (st.map[k]) st.selected.add(k); });
+      was.expanded.forEach(k => { if (st.map[k]) st.expanded.add(k); });
+    }
     render();
 
     thead.addEventListener("click", onThClick);
@@ -5189,6 +5283,13 @@ window.Armatura = Armatura;
       if (sizeSel) sizeSel.removeEventListener("change", onSizeChange);
       if (colRO) colRO.disconnect();
       root._dt = null;
+      kept.set(root, { page: st.page, loading: st.loading, total: st.total, selected: Array.from(st.selected), expanded: Array.from(st.expanded) });
+      /* 같은 요소가 문서에 다시 붙으면 setup 이 다시 돌며 tbody 의 행을 읽는다. 지금 쪽에 없는 행까지 모든 행과 펼침 행을 처음 순서로 되돌려 둔다 */
+      const all = document.createDocumentFragment();
+      st.rows.slice().sort((a, b) => a.index - b.index).forEach(r => { all.appendChild(r.el); if (r.detail) all.appendChild(r.detail); });
+      while (tbody.firstChild) tbody.removeChild(tbody.firstChild);
+      tbody.appendChild(all);
+      tbody.removeAttribute("aria-busy");
     };
   }
 
@@ -5246,7 +5347,8 @@ window.Armatura = Armatura;
     const label = host.querySelector(".ui-field__label");
     if (label && !label.getAttribute("for")) label.setAttribute("for", input.id);
 
-    const name = d.name || input.name || "";
+    const ownName = input.getAttribute("name");
+    const name = d.name || ownName || "";
     input.removeAttribute("name");
     const hidden = document.createElement("input");
     hidden.type = "hidden"; if (name) hidden.name = name;
@@ -5476,7 +5578,13 @@ window.Armatura = Armatura;
       input.removeEventListener("change", commit);
       input.removeEventListener("keydown", onKey);
       input.removeEventListener("input", onInput);
+      host.removeEventListener("focusout", onFocusOut);
+      host.removeEventListener("focusin", onFocusIn);
       inst.delete(host);
+      /* 같은 요소가 문서에 다시 붙으면 setup 이 다시 돈다. 처음 마크업으로 되돌리고 지금 값은 data-value 로 넘긴다 */
+      box.before(input); box.remove(); hidden.remove();
+      if (ownName !== null) input.setAttribute("name", ownName);
+      if (value) d.value = value; else delete d.value;
     };
   }
 
@@ -5825,7 +5933,13 @@ window.Armatura = Armatura;
     return function cleanup() {
       mo.disconnect(); pv.destroy(); cal.destroy();
       window.removeEventListener("resize", onResize);
+      host.removeEventListener("focusin", onFocusIn);
+      host.removeEventListener("focusout", onFocusOut);
       inst.delete(host);
+      /* 같은 요소가 문서에 다시 붙으면 setup 이 다시 돈다. 지은 칸을 걷고 지금 값은 data-start·data-end 로 넘긴다 */
+      box.remove(); hiddenS.remove(); hiddenE.remove(); live.remove();
+      if (value.start) d.start = value.start; else delete d.start;
+      if (value.end) d.end = value.end; else delete d.end;
     };
   }
 
@@ -5899,6 +6013,7 @@ window.Armatura = Armatura;
 
     /* 시간대: 기본은 칸 아래 도움말 줄. 라벨 안 등에 [data-tz-slot] 이 있으면 그 자리에 보조 글자로 넣는다 */
     const slot = host.querySelector("[data-tz-slot]");
+    const slotWas = slot && { className: slot.className, id: slot.id, html: slot.innerHTML };
     const tz = slot || document.createElement("p");
     tz.className = slot ? `${slot.className} ui-datetime-input__tz-inline`.trim() : "ui-field__help ui-datetime-input__tz";
     tz.id = tz.id || `${idBase}-tz`;
@@ -6015,6 +6130,11 @@ window.Armatura = Armatura;
       timeClear.removeEventListener("click", onTimeClear);
       timeIn.removeEventListener("input", syncTimeClear);
       inst.delete(host);
+      /* 같은 요소가 문서에 다시 붙으면 setup 이 다시 돈다. 지은 칸을 걷고 지금 값은 data-value 로 넘긴다 */
+      row.remove(); hidden.remove();
+      if (slotWas) { slot.className = slotWas.className; slot.innerHTML = slotWas.html; if (slotWas.id) slot.id = slotWas.id; else slot.removeAttribute("id"); }
+      else tz.remove();
+      if (value) d.value = value; else delete d.value;
     };
   }
 
@@ -7616,6 +7736,7 @@ window.Armatura = Armatura;
 (() => {
   let uid = 0;
   const inst = new WeakMap();
+  const kept = new WeakMap(); // 문서에서 빠질 때의 원문·테마·폭. 다시 붙으면 이어받는다(캔버스 마크업은 그새 부품이 바꿔 놓았을 수 있다)
   const THEMES = [{ v: "light", label: "밝음" }, { v: "dark", label: "어두움" }];
   const WIDTHS = [{ v: "wide", label: "넓게" }, { v: "390", label: "390" }];
 
@@ -7655,7 +7776,9 @@ window.Armatura = Armatura;
 
     const tpl = root.querySelector(":scope > template.ui-example__source");
     const src = root.getAttribute("data-src");
-    const source = dedent(tpl ? tpl.innerHTML : (src ? "" : unicon(canvas.innerHTML)));
+    const was = kept.get(root);
+    kept.delete(root);
+    const source = was ? was.source : dedent(tpl ? tpl.innerHTML : (src ? "" : unicon(canvas.innerHTML)));
     let frame = null;
     if (src) {
       canvas.textContent = "";
@@ -7672,11 +7795,13 @@ window.Armatura = Armatura;
     let pinned = theme === fixed;
     let syncing = false;
     let width = root.getAttribute("data-width-value") === "390" ? "390" : "wide";
+    if (was) { pinned = was.pinned; if (pinned) theme = was.theme; width = was.width; }
     const withThemes = root.getAttribute("data-themes") !== "off";
     const withWidths = root.getAttribute("data-widths") !== "off";
     const withCode = root.getAttribute("data-code") !== "off" && !!source;
 
     let controls = bar.querySelector(":scope > .ui-example__controls");
+    const madeControls = !controls;
     if (!controls) { controls = document.createElement("div"); controls.className = "ui-example__controls"; bar.appendChild(controls); }
     const parts = [];
     if (withThemes) parts.push(segmented(`${id}-theme`, `${name} 테마`, THEMES, theme));
@@ -7797,6 +7922,11 @@ window.Armatura = Armatura;
       if (mq && mq.removeEventListener) mq.removeEventListener("change", follow);
       window.removeEventListener("message", onMessage);
       inst.delete(root);
+      /* 같은 요소가 문서에 다시 붙으면 setup 이 다시 돈다. 지은 막대 단추·코드 칸·iframe 을 걷고 원문과 고른 값은 kept 로 넘긴다 */
+      kept.set(root, { source, theme, width, pinned });
+      if (madeControls) controls.remove(); else controls.textContent = "";
+      if (codeBox) codeBox.remove();
+      if (frame) frame.remove();
     };
   }
 
@@ -9078,6 +9208,10 @@ window.Armatura = Armatura;
       if (io) io.disconnect();
       if (ro) ro.disconnect();
       instances = instances.filter(x => x !== entry);
+      /* 같은 요소가 문서에 다시 붙으면 setup 이 다시 돈다. 그린 칸을 걷고 원문 요소를 되돌려 둔다 */
+      root.textContent = "";
+      if (srcEl) root.appendChild(srcEl);
+      delete root.__armaturaMermaid;
     };
   });
 
@@ -9231,6 +9365,7 @@ window.Armatura = Armatura;
    .ui-multi-select__control > .ui-multi-select__tags > input.ui-multi-select__input, 옵션 원천 <select class="ui-multi-select__source" hidden multiple>. */
 (() => {
   const inst = new WeakMap();
+  const kept = new WeakMap(); // 문서에서 빠질 때의 옵션·고른 값. 다시 붙으면 이어받는다
 
   function setup(root) {
     const LB = Armatura.listbox;
@@ -9238,12 +9373,15 @@ window.Armatura = Armatura;
     const tagsBox = root.querySelector(".ui-multi-select__tags");
     const input = root.querySelector(".ui-multi-select__input");
     if (!control || !tagsBox || !input) return null;
-    let options = LB.parseSource(root.querySelector(".ui-multi-select__source"));
-    let picked = options.filter(o => o.selected);
+    const was = kept.get(root);
+    kept.delete(root);
+    let options = was ? was.options : LB.parseSource(root.querySelector(".ui-multi-select__source"));
+    let picked = was ? was.picked : options.filter(o => o.selected);
     const maxVisible = parseInt(root.getAttribute("data-max-visible") || "3", 10);
     const max = parseInt(root.getAttribute("data-max") || "0", 10);
     const placeholder = input.getAttribute("placeholder") || "";
-    const name = root.getAttribute("data-name") || input.getAttribute("name");
+    const ownName = input.getAttribute("name");
+    const name = root.getAttribute("data-name") || ownName;
     input.removeAttribute("name");
 
     input.setAttribute("role", "combobox");
@@ -9434,7 +9572,11 @@ window.Armatura = Armatura;
       clear.removeEventListener("click", onClear);
       lb.destroy();
       clear.remove(); toggle.remove(); more.remove(); values.remove();
+      tagsBox.querySelectorAll(".ui-multi-select__tag").forEach(n => { n.remove(); });
       inst.delete(root);
+      kept.set(root, { options, picked });
+      if (placeholder) input.setAttribute("placeholder", placeholder); else input.removeAttribute("placeholder");
+      if (ownName !== null) input.setAttribute("name", ownName);
     };
   }
 
@@ -11601,7 +11743,8 @@ window.Armatura = Armatura;
     const label = host.querySelector(".ui-field__label");
     if (label && !label.getAttribute("for")) label.setAttribute("for", input.id);
 
-    const name = d.name || input.name || "";
+    const ownName = input.getAttribute("name");
+    const name = d.name || ownName || "";
     input.removeAttribute("name");
     const hidden = document.createElement("input");
     hidden.type = "hidden"; if (name) hidden.name = name;
@@ -11830,7 +11973,14 @@ window.Armatura = Armatura;
       input.removeEventListener("keydown", onKey);
       input.removeEventListener("input", onInput);
       input.removeEventListener("click", onInputClick);
+      host.removeEventListener("focusin", onFocusIn);
+      host.removeEventListener("focusout", onFocusOut);
       inst.delete(host);
+      /* 같은 요소가 문서에 다시 붙으면 setup 이 다시 돈다. 처음 마크업으로 되돌리고 지금 값은 data-value 로 넘긴다 */
+      box.before(input); box.remove(); hidden.remove();
+      ["role", "aria-autocomplete", "aria-haspopup", "aria-expanded", "aria-controls", "aria-activedescendant"].forEach(a => { input.removeAttribute(a); });
+      if (ownName !== null) input.setAttribute("name", ownName);
+      if (value) d.value = value; else delete d.value;
     };
   }
 
@@ -11968,21 +12118,23 @@ window.Armatura = Armatura;
 
     function toggle() { if (inst.state === "running") pause(); else start(); }
 
-    el.addEventListener("click", e => {
+    function onClick(e) {
       const b = e.target.closest("[data-timer-action]");
       if (!b || !el.contains(b) || b.disabled) return;
       const a = b.getAttribute("data-timer-action");
       if (a === "toggle") toggle();
       else if (a === "reset") reset();
       else if (a === "restart") { reset(); start(); }
-    });
+    }
+    el.addEventListener("click", onClick);
 
     inst.start = start; inst.pause = pause; inst.reset = reset; inst.toggle = toggle;
     instances.set(el, inst);
     paint();
     sync();
     if (el.hasAttribute("data-timer-autostart")) start();
-    return function cleanup() { stopLoop(); instances.delete(el); };
+    // 같은 요소가 문서에 다시 붙으면 setup 이 다시 돈다. 듣개와 알림 칸을 걷어 두 번 붙지 않게 한다
+    return function cleanup() { stopLoop(); instances.delete(el); el.removeEventListener("click", onClick); live.remove(); };
   }
 
   function get(idOrEl) {

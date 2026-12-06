@@ -20,7 +20,8 @@
 /* 어두운 테마에서는 surface-hover 가 surface-raised 와 같은 값이라, 활성 행은 글자색을 조금 섞어 낸다 */
 .ui-listbox__option[data-active] { background: var(--surface-hover); }
 .ui-listbox__option:active { background: var(--surface-pressed); }
-.ui-listbox__option[aria-disabled="true"] { background: var(--surface-sunken); color: var(--text-disabled); cursor: not-allowed; }
+/* 꺼진 항목은 바탕 없이 글자색(text-disabled)으로만 보인다. surface-sunken 바탕은 밝은 테마에서 활성 바탕(surface-hover)과 같은 회색이라 현재 항목과 가릴 수 없다(Select 와 같은 규칙) */
+.ui-listbox__option[aria-disabled="true"] { background: transparent; color: var(--text-disabled); cursor: not-allowed; }
 .ui-listbox__icon { flex: none; display: grid; place-items: center; color: var(--text-2); }
 .ui-listbox__icon svg { width: var(--icon-sm); height: var(--icon-sm); }
 .ui-listbox__icon--create { color: var(--accent-text); }

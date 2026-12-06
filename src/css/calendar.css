@@ -29,13 +29,13 @@
 .ui-calendar__nav { position: absolute; top: 50%; translate: 0 -50%; }
 .ui-calendar__nav--prev { left: 0; }
 .ui-calendar__nav--next { right: 0; }
-.ui-calendar[data-months="2"][data-mode="months"] .ui-calendar__title,
-.ui-calendar[data-months="2"][data-mode="years"] .ui-calendar__title { grid-column: 1 / span 2; }
+.ui-calendar[data-months="2"][data-view="months"] .ui-calendar__title,
+.ui-calendar[data-months="2"][data-view="years"] .ui-calendar__title { grid-column: 1 / span 2; }
 
 .ui-calendar__body { position: relative; min-height: calc(var(--control-sm) + var(--_cell) * 6); }
 .ui-calendar__panes { display: grid; grid-auto-flow: column; grid-auto-columns: var(--_col); column-gap: var(--space-24); }
-.ui-calendar[data-months="2"][data-mode="months"] .ui-calendar__panes,
-.ui-calendar[data-months="2"][data-mode="years"] .ui-calendar__panes { grid-auto-columns: var(--_w2); }
+.ui-calendar[data-months="2"][data-view="months"] .ui-calendar__panes,
+.ui-calendar[data-months="2"][data-view="years"] .ui-calendar__panes { grid-auto-columns: var(--_w2); }
 .ui-calendar__ghost { position: absolute; inset: 0; display: grid; grid-auto-flow: column; grid-auto-columns: var(--_col); column-gap: var(--space-24); pointer-events: none; }
 
 .ui-calendar__grid { border-collapse: collapse; table-layout: fixed; width: var(--_gw); }

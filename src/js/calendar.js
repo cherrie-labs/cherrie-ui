@@ -128,7 +128,7 @@
     }
 
     function renderHead() {
-      el.setAttribute("data-mode", st.mode);
+      el.setAttribute("data-view", st.mode); // 보는 판(날·달·연). 선택 방식 data-mode(single·range)와 겹치지 않게 이름을 따로 둔다
       el.setAttribute("data-months", String(o.months));
       const n = st.mode === "days" ? o.months : 1;
       titles.forEach((t, i) => {
@@ -554,7 +554,13 @@
   function boot() {
     Armatura.register("calendar", el => {
       const api = mount(el, fromData(el));
-      return function cleanup() { api.destroy(); };
+      return function cleanup() {
+        // 같은 요소가 문서에 다시 붙으면 setup 이 다시 돈다. 고른 값은 data-* 로 넘긴다
+        const d = el.dataset, r = api.getRange(), v = api.getValue();
+        const put = (k, x) => { if (x) d[k] = x; else delete d[k]; };
+        if (d.mode === "range") { put("start", r.start); put("end", r.end); } else put("value", v);
+        api.destroy();
+      };
     });
   }
   /* 날마다 표시를 건다. map: { "YYYY-MM-DD": 개수 | true | { count, label } }. 이전 표시는 모두 바뀐다. */
