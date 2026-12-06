@@ -44,7 +44,7 @@
     {
       "name": "system-component-datatable",
       "path": "component.html?name=DataTable",
-      "note": "상세: 큰 미리보기, README 본문, 쓴 곳 세 사이트"
+      "note": "상세: 표준 절(개요 미리보기·구성·변형 예시 셋·키 표·클래스 표·변경 기록), 쓴 곳 세 사이트"
     },
     {
       "name": "system-component-unused",
@@ -75,6 +75,36 @@
       "name": "system-component-first",
       "path": "component.html?name=Icon",
       "note": "첫 컴포넌트: 이전은 「전체 목록」, 왼쪽 탐색의 「기본 요소」 묶음이 펼쳐짐"
+    },
+    {
+      "name": "system-component-button-variants",
+      "path": "component.html?name=Button#s-variants",
+      "note": "상세 변형과 상태: 미리보기 이름표 다섯 개를 예시 틀 하나씩(테마·390·코드)"
+    },
+    {
+      "name": "system-component-calendar-keys",
+      "path": "component.html?name=Calendar#s-a11y",
+      "note": "상세 접근성과 키보드: README 「키보드:」 문장을 쪼갠 키 표(Kbd)"
+    },
+    {
+      "name": "system-component-dialog-api",
+      "path": "component.html?name=Dialog#s-api",
+      "note": "상세 클래스·속성·이벤트·명령형·토큰 의존 표, 이름마다 복사 단추"
+    },
+    {
+      "name": "system-component-typography-more",
+      "path": "component.html?name=Typography#s-more",
+      "note": "상세 더 읽기: 표준 절에 잇지 못한 README 절(굵기·크기 등)"
+    },
+    {
+      "name": "system-component-template",
+      "path": "component.html?name=TemplateAuth",
+      "note": "목록에서 뺀 화면 견본: 샘플 모음 안내"
+    },
+    {
+      "name": "system-components-group",
+      "path": "components.html?group=Forms",
+      "note": "분류 칩으로 거르기(입력 19)"
     }
   ]
 }

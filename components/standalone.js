@@ -12,8 +12,38 @@ if (!window.Armatura && !getComputedStyle(document.documentElement).getPropertyV
 
 /* 주소의 ?theme=light|dark 를 문서 테마로 건다. 문서 사이트가 고른 테마를 iframe 미리보기에 넘길 때 쓴다(file:// 에서도 된다). */
 (() => {
-  const theme = new URLSearchParams(location.search).get("theme");
+  const params = new URLSearchParams(location.search);
+  const theme = params.get("theme");
   if (theme === "light" || theme === "dark") document.documentElement.setAttribute("data-theme", theme);
+  /* ?section=<번호>: 미리보기의 이름표(.pv-cap) 가운데 그 번째 절만 남긴다. 문서 사이트의 「변형과 상태」 예시가 쓴다.
+     절은 이름표의 부모 안에 이름표가 하나뿐이면 부모 전체, 여럿이면 이름표부터 다음 이름표 앞까지의 형제들이다
+     (examples/sample-site/system/component_doc.py 의 preview_sections 와 같은 규칙). 이름표 글은 예시 틀의 제목이 대신하므로 숨긴다.
+     대화상자·팝오버·스크립트처럼 절 밖에서 절을 돕는 요소는 남긴다. */
+  const section = params.get("section");
+  if (section !== null && /^\d+$/.test(section)) {
+    document.addEventListener("DOMContentLoaded", () => {
+      const caps = Array.prototype.slice.call(document.querySelectorAll(".pv-cap"));
+      const cap = caps[Number(section)];
+      if (!cap) return;
+      const parent = cap.parentElement;
+      let keep;
+      if (parent.querySelectorAll(".pv-cap").length === 1) keep = [parent];
+      else {
+        keep = [cap];
+        for (let n = cap.nextElementSibling; n && !(n.matches(".pv-cap") || n.querySelector(".pv-cap")); n = n.nextElementSibling) keep.push(n);
+      }
+      const ancestors = new Set();
+      keep.forEach(k => { for (let e = k.parentElement; e; e = e.parentElement) ancestors.add(e); });
+      ancestors.forEach(a => {
+        if (a === document.documentElement) return;
+        Array.prototype.forEach.call(a.children, c => {
+          if (keep.indexOf(c) >= 0 || ancestors.has(c) || c.matches("script, style, template, link, meta, dialog, [popover]")) return;
+          c.style.display = "none";
+        });
+      });
+      cap.style.display = "none";
+    });
+  }
   /* iframe 안이면 내용 높이를 부모에게 알린다. 다른 출처(file://)라 부모가 안을 읽지 못해도 postMessage 는 닿는다. */
   if (window.parent === window) return;
   function post() {
