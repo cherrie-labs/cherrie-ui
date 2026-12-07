@@ -19955,7 +19955,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "**목차 기준선:** `TableOfContents`가 지금 절을 고르는 선에 절 제목의 `scroll-margin-top`을 더한다(`data-offset`을 적은 목차는 그대로). 목차 링크로 간 제목은 `scroll-padding-top` + `scroll-margin-top`(상단 막대 56 + `ui-prose` 제목 24 = 80px)에 멈추는데 기준선은 64px이라, 방금 누른 절 대신 바로 앞 절이 지금 절로 표시됐다."
+             "text": "**목차 기준선:** `TableOfContents`가 지금 절을 고르는 선에 절 제목의 `scroll-margin-top`을 더한다(`data-offset`을 적은 목차는 그대로). 목차 링크로 간 제목은 `scroll-padding-top` + `scroll-margin-top`(상단 막대 56 + `ui-prose` 제목 24 = 80px)에 멈추는데 기준선은 64px이라, 방금 누른 절 대신 바로 앞 절이 지금 절로 표시됐다. 목차 격자 칸을 `minmax(0, 1fr)`로 상자 폭에 묶어, 접힌 목차 단추의 지금 절 이름이 길면(`scheduleRecurringReminderWithTimezoneAwareness`) 말줄임으로 줄고 390px 쪽을 가로로 밀지 않는다."
             }
            ]
           },
