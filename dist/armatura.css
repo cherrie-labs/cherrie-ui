@@ -4108,8 +4108,9 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
 
 /* 코드 — 인라인은 ui-code 모양, 블록은 CodeBlock 모양(감싸지 않은 pre 도 같은 얼굴) */
 .ui-prose :not(pre) > code { padding: 1px var(--space-4); border-radius: var(--radius-xs); background: var(--code-bg); color: var(--code-text); font: var(--type-code); overflow-wrap: break-word; }
+/* 바깥 여백은 두지 않는다 — 위 흐름 규칙(> * + *)이 앞 덩어리와의 간격을 준다. 여기서 margin 을 0 으로 두면 표·문단 바로 뒤 코드 상자가 붙는다 */
 .ui-prose pre:not(.ui-code-block *, .ui-mermaid *) {
-  margin-block: 0; padding: var(--space-12) var(--space-16); overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-lg);
+  padding: var(--space-12) var(--space-16); overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-lg);
   background: var(--code-bg); color: var(--code-text); font: var(--type-code); tab-size: 2;
 }
 .ui-prose pre:not(.ui-code-block *, .ui-mermaid *) code { font: inherit; background: transparent; padding: 0; }
