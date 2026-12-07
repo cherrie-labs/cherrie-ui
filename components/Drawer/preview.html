@@ -22,15 +22,15 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
 <body class="ui-root">
 <div class="pv-col">
   <div class="pv-row">
-    <button type="button" class="ui-btn ui-btn--primary" data-ui-open="pv-dr-right" data-example="오른쪽 서랍" data-example-with="pv-dr-right pv-dr-stack" data-example-note="서랍 안 단추가 두 번째 서랍(권한 설정)을 겹쳐 연다">오른쪽 서랍 열기</button>
-    <button type="button" class="ui-btn ui-btn--secondary" data-ui-open="pv-dr-bottom" data-example="아래 시트" data-example-with="pv-dr-bottom">아래 시트 열기</button>
+    <button type="button" class="ui-btn ui-btn--primary" data-ui-open="dr-right" data-example="오른쪽 서랍" data-example-with="dr-right dr-stack" data-example-note="서랍 안 단추가 두 번째 서랍(권한 설정)을 겹쳐 연다">오른쪽 서랍 열기</button>
+    <button type="button" class="ui-btn ui-btn--secondary" data-ui-open="dr-bottom" data-example="아래 시트" data-example-with="dr-bottom">아래 시트 열기</button>
   </div>
   <div class="pv-col" data-example="정적 모양">
   <span class="pv-cap">정적 모양 — 오른쪽 서랍</span>
   <div class="pv-stage">
     <div class="ui-overlay ui-overlay--drawer">
-      <section class="ui-drawer" style="--_w: 320px" role="dialog" aria-labelledby="pv-dr-s-t">
-        <div class="ui-drawer__head"><h2 class="ui-drawer__title" id="pv-dr-s-t">프로젝트 설정</h2><button type="button" class="ui-drawer__close" aria-label="닫기"><i class="ui-icon" data-icon="x"></i></button></div>
+      <section class="ui-drawer" style="--_w: 320px" role="dialog" aria-labelledby="dr-s-t">
+        <div class="ui-drawer__head"><h2 class="ui-drawer__title" id="dr-s-t">프로젝트 설정</h2><button type="button" class="ui-drawer__close" aria-label="닫기"><i class="ui-icon" data-icon="x"></i></button></div>
         <div class="ui-drawer__body">이름, 공개 범위, 알림 같은 설정을 한곳에서 고칩니다.</div>
         <div class="ui-drawer__foot"><button type="button" class="ui-btn ui-btn--secondary">취소</button><button type="button" class="ui-btn ui-btn--primary">저장</button></div>
       </section>
@@ -39,32 +39,32 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
   </div>
 </div>
 
-<dialog class="ui-overlay ui-overlay--drawer" id="pv-dr-right" data-ui="drawer" aria-labelledby="pv-dr-right-t">
+<dialog class="ui-overlay ui-overlay--drawer" id="dr-right" data-ui="drawer" aria-labelledby="dr-right-t">
   <section class="ui-drawer">
-    <div class="ui-drawer__head"><h2 class="ui-drawer__title" id="pv-dr-right-t">프로젝트 설정</h2><button type="button" class="ui-drawer__close" data-ui-close aria-label="닫기"><i class="ui-icon" data-icon="x"></i></button></div>
+    <div class="ui-drawer__head"><h2 class="ui-drawer__title" id="dr-right-t">프로젝트 설정</h2><button type="button" class="ui-drawer__close" data-ui-close aria-label="닫기"><i class="ui-icon" data-icon="x"></i></button></div>
     <div class="ui-drawer__body">
       <div class="pv-fields">
-        <div class="ui-field"><label class="ui-field__label" for="pv-dr-name">프로젝트 이름</label><input class="ui-input" id="pv-dr-name" value="새 프로젝트"></div>
+        <div class="ui-field"><label class="ui-field__label" for="dr-name">프로젝트 이름</label><input class="ui-input" id="dr-name" value="새 프로젝트"></div>
         <p>멤버 12명이 이 프로젝트를 보고 있습니다. 공개 범위를 바꾸면 다음 접속부터 적용됩니다.</p>
         <p>자세한 권한은 별도 화면에서 고칩니다. 아래 단추로 권한 서랍을 겹쳐 열어 볼 수 있습니다.</p>
-        <div><button type="button" class="ui-btn ui-btn--secondary" data-ui-open="pv-dr-stack">권한 설정 열기</button></div>
+        <div><button type="button" class="ui-btn ui-btn--secondary" data-ui-open="dr-stack">권한 설정 열기</button></div>
       </div>
     </div>
     <div class="ui-drawer__foot"><button type="button" class="ui-btn ui-btn--secondary" data-ui-close>취소</button><button type="button" class="ui-btn ui-btn--primary" data-ui-close>저장</button></div>
   </section>
 </dialog>
 
-<dialog class="ui-overlay ui-overlay--drawer" id="pv-dr-stack" data-ui="drawer" aria-labelledby="pv-dr-stack-t">
+<dialog class="ui-overlay ui-overlay--drawer" id="dr-stack" data-ui="drawer" aria-labelledby="dr-stack-t">
   <section class="ui-drawer" style="--_w: 400px">
-    <div class="ui-drawer__head"><h2 class="ui-drawer__title" id="pv-dr-stack-t">권한 설정</h2><button type="button" class="ui-drawer__close" data-ui-close aria-label="닫기"><i class="ui-icon" data-icon="x"></i></button></div>
+    <div class="ui-drawer__head"><h2 class="ui-drawer__title" id="dr-stack-t">권한 설정</h2><button type="button" class="ui-drawer__close" data-ui-close aria-label="닫기"><i class="ui-icon" data-icon="x"></i></button></div>
     <div class="ui-drawer__body">멤버별로 보기, 고치기, 관리 권한을 정합니다. 닫으면 아래 서랍으로 돌아갑니다.</div>
     <div class="ui-drawer__foot"><button type="button" class="ui-btn ui-btn--primary" data-ui-close>완료</button></div>
   </section>
 </dialog>
 
-<dialog class="ui-overlay ui-overlay--drawer" id="pv-dr-bottom" data-ui="drawer" aria-labelledby="pv-dr-bottom-t">
+<dialog class="ui-overlay ui-overlay--drawer" id="dr-bottom" data-ui="drawer" aria-labelledby="dr-bottom-t">
   <section class="ui-drawer ui-drawer--bottom">
-    <div class="ui-drawer__head"><h2 class="ui-drawer__title" id="pv-dr-bottom-t">공유하기</h2><button type="button" class="ui-drawer__close" data-ui-close aria-label="닫기"><i class="ui-icon" data-icon="x"></i></button></div>
+    <div class="ui-drawer__head"><h2 class="ui-drawer__title" id="dr-bottom-t">공유하기</h2><button type="button" class="ui-drawer__close" data-ui-close aria-label="닫기"><i class="ui-icon" data-icon="x"></i></button></div>
     <div class="ui-drawer__body">링크를 복사하거나 멤버에게 바로 보낼 수 있습니다. 링크를 아는 사람은 누구나 읽을 수 있습니다.</div>
     <div class="ui-drawer__foot"><button type="button" class="ui-btn ui-btn--secondary" data-ui-close>닫기</button><button type="button" class="ui-btn ui-btn--primary" data-ui-close>링크 복사</button></div>
   </section>

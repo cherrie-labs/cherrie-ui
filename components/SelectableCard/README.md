@@ -52,7 +52,7 @@
 - 카드 높이는 내용에 맞추되 한 줄의 카드는 같은 구조로 쓴다.
 
 ```html
-<fieldset class="ui-selectable-card-group" style="inline-size: 280px">
+<fieldset class="ui-selectable-card-group" style="inline-size: min(100%, 280px)">
   <legend>요금제</legend>
   <label class="ui-selectable-card">
     <input class="ui-selectable-card__input" type="radio" name="dd-sc-a" checked>
@@ -77,7 +77,7 @@
 - 선택 표시를 색으로만 알리지 않는다. 체크와 테두리가 함께 간다.
 
 ```html
-<fieldset class="ui-selectable-card-group" style="inline-size: 280px">
+<fieldset class="ui-selectable-card-group" style="inline-size: min(100%, 280px)">
   <legend>요금제</legend>
   <label class="ui-selectable-card">
     <input class="ui-selectable-card__input" type="radio" name="dd-sc-b" checked>

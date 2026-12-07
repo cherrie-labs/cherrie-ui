@@ -40,7 +40,7 @@
 - 24시를 `24:00`으로 쓰지 않는다. 하루의 끝은 `23:59`다.
 
 ```html
-<div class="ui-field" style="inline-size: 200px">
+<div class="ui-field" style="inline-size: min(100%, 200px)">
   <label class="ui-field__label" for="dd-tm-a">회의 시각</label>
   <input class="ui-input" id="dd-tm-a" type="text" value="14:30">
 </div>
@@ -52,7 +52,7 @@
 - 목록 간격이 곧 입력 제한인 것처럼 안내하지 않는다.
 
 ```html
-<div class="ui-field" style="inline-size: 200px">
+<div class="ui-field" style="inline-size: min(100%, 200px)">
   <label class="ui-field__label" for="dd-tm-b">회의 시각</label>
   <input class="ui-input" id="dd-tm-b" type="text" value="14:30 KST">
 </div>

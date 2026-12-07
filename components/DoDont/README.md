@@ -59,7 +59,7 @@
 - 설명은 규칙 한 문장으로 쓴다. 왜 그런지는 한 절로 덧붙인다.
 
 ```html
-<div class="ui-do-dont" style="inline-size: 320px; grid-template-columns: 1fr 1fr">
+<div class="ui-do-dont" style="inline-size: min(100%, 320px); grid-template-columns: 1fr 1fr">
   <figure class="ui-do-dont__item ui-do-dont__item--do">
     <figcaption class="ui-do-dont__body"><p class="ui-do-dont__verdict"><i class="ui-icon" data-icon="check-circle" data-weight="fill"></i>해야 할 것</p><p class="ui-do-dont__text">「계정 삭제」</p></figcaption>
   </figure>
@@ -76,7 +76,7 @@
 - 나쁜 예시를 실제 화면처럼 눌리게 두지 않는다. 예시 안 단추는 시연용이다.
 
 ```html
-<div class="ui-do-dont" style="inline-size: 320px; grid-template-columns: 1fr 1fr">
+<div class="ui-do-dont" style="inline-size: min(100%, 320px); grid-template-columns: 1fr 1fr">
   <figure class="ui-do-dont__item ui-do-dont__item--do">
     <figcaption class="ui-do-dont__body"><p class="ui-do-dont__text">「계정 삭제」</p></figcaption>
   </figure>

@@ -60,7 +60,7 @@
 - 칸을 꺼야 하는 이유가 있으면 도움말로 적는다.
 
 ```html
-<div class="ui-field" style="inline-size: 240px">
+<div class="ui-field" style="inline-size: min(100%, 240px)">
   <label class="ui-field__label" for="dd-tf-a">이메일</label>
   <input class="ui-input" id="dd-tf-a" type="email" placeholder="name@example.com">
 </div>
@@ -74,7 +74,7 @@
 - 칸마다 `margin`으로 간격을 주지 않는다. 부모의 `gap`을 쓴다.
 
 ```html
-<div class="ui-field" style="inline-size: 240px">
+<div class="ui-field" style="inline-size: min(100%, 240px)">
   <input class="ui-input" type="email" placeholder="이메일" aria-label="이메일">
 </div>
 ```

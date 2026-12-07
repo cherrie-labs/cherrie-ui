@@ -47,7 +47,7 @@
 - 상한이 있으면 도움말에 적는다.
 
 ```html
-<div class="ui-field" style="inline-size: 280px">
+<div class="ui-field" style="inline-size: min(100%, 280px)">
   <label class="ui-field__label" for="dd-ti-a">초대할 사람</label>
   <input class="ui-input" id="dd-ti-a" type="text" value="kim@" aria-invalid="true">
   <div class="ui-field__error"><i class="ui-icon" data-icon="warning-circle"></i><span>name@example.com 처럼 입력해 주세요.</span></div>
@@ -61,7 +61,7 @@
 - 정해진 후보만 받는 곳에 쓰지 않는다. `MultiSelect`를 쓴다.
 
 ```html
-<div class="ui-cluster ui-cluster--8" style="inline-size: 280px">
+<div class="ui-cluster ui-cluster--8" style="inline-size: min(100%, 280px)">
   <span class="ui-tag">서울시 강남구</span>
   <span class="ui-tag">테헤란로 1</span>
   <span class="ui-text ui-text--sm ui-text--muted">「서울시 강남구, 테헤란로 1」이 둘로 나뉨</span>

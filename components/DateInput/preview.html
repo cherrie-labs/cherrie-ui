@@ -28,6 +28,13 @@
       <div class="ui-field__help" id="di-book-help">오늘부터 90일 뒤까지 예약할 수 있습니다.</div>
     </div>
     <p class="pv-out" id="di-out" role="status">폼 값: (비어 있음)</p>
+    <script data-example-script>
+    window.addEventListener("load", () => {
+      /* 고를 수 있는 날: 오늘부터 90일 뒤까지. 오늘에 따라 바뀌므로 행동이 붙은 뒤 setOptions 로 준다 */
+      const U = Armatura.dateUtil, today = U.today();
+      Armatura.dateInput.get("di-book").setOptions({ min: U.toISO(today), max: U.toISO(U.addDays(today, 90)) });
+    });
+    </script>
   </div>
 
   <div class="pv-grid">
@@ -35,9 +42,14 @@
       <label class="ui-field__label" for="di-long-in">긴 표시 꼴</label>
       <input class="ui-input" id="di-long-in">
     </div>
-    <div class="ui-field ui-date-input" id="di-err" data-ui="date-input" data-example="오류" data-example-note="잘못된 값(2026-13-45)을 넣고 Armatura.dateInput.get(id).validate() 를 부르면 오류 문구가 붙는다">
-      <label class="ui-field__label" for="di-err-in">시작일</label>
-      <input class="ui-input" id="di-err-in" placeholder="YYYY-MM-DD">
+    <div data-example="오류" data-example-note="잘못된 값(2026-13-45)이 든 칸에 Armatura.dateInput.get(id).validate() 를 부르면 오류 문구가 붙는다">
+      <div class="ui-field ui-date-input" id="di-err" data-ui="date-input">
+        <label class="ui-field__label" for="di-err-in">시작일</label>
+        <input class="ui-input" id="di-err-in" placeholder="YYYY-MM-DD" value="2026-13-45">
+      </div>
+      <script data-example-script>
+      window.addEventListener("load", () => Armatura.dateInput.get("di-err").validate());
+      </script>
     </div>
     <div class="ui-field ui-date-input" data-ui="date-input" data-value="2026-10-17" data-example="꺼짐">
       <label class="ui-field__label" for="di-dis-in">꺼짐</label>
@@ -53,15 +65,10 @@
 </form>
 <script>
   window.addEventListener("load", () => {
-    const U = Armatura.dateUtil, today = U.today();
-    const api = Armatura.dateInput.get("di-book");
-    api.setOptions({ min: U.toISO(today), max: U.toISO(U.addDays(today, 90)) });
     const out = document.getElementById("di-out");
     document.getElementById("di-book").addEventListener("ui-date-input:change", e => {
       out.textContent = `폼 값: visit_date=${e.detail.value || "(비어 있음)"}`;
     });
-    document.getElementById("di-err-in").value = "2026-13-45";
-    Armatura.dateInput.get("di-err").validate();
   });
 </script>
 </body>

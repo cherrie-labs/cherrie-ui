@@ -54,7 +54,7 @@
 - 상태는 색뿐 아니라 체크·번호·굵기로도 구분된다. 이 구조를 유지한다.
 
 ```html
-<ol class="ui-stepper" style="inline-size: 320px">
+<ol class="ui-stepper" style="inline-size: min(100%, 320px)">
   <li class="ui-stepper__step" data-state="done">
     <span class="ui-stepper__marker"><span class="ui-stepper__num" aria-hidden="true">1</span><svg class="ui-stepper__check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
     <span class="ui-stepper__body"><span class="ui-stepper__title">계정 만들기</span></span>
@@ -77,7 +77,7 @@
 - 이어지는 선의 색을 상태 색(`success`)으로 바꾸지 않는다.
 
 ```html
-<ol class="ui-stepper" style="inline-size: 320px">
+<ol class="ui-stepper" style="inline-size: min(100%, 320px)">
   <li class="ui-stepper__step" data-state="done">
     <span class="ui-stepper__marker"><span class="ui-stepper__num" aria-hidden="true">1</span><svg class="ui-stepper__check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
     <span class="ui-stepper__body"><span class="ui-stepper__title">약관</span></span>

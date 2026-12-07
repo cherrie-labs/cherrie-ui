@@ -46,7 +46,7 @@
 - 폭 320px 안에서 끝나는 내용만 담는다.
 
 ```html
-<div class="ui-popover" role="dialog" aria-label="필터 설정" style="inline-size: 280px">
+<div class="ui-popover" role="dialog" aria-label="필터 설정" style="inline-size: min(100%, 280px)">
   <h2 class="ui-popover__title">필터 설정</h2>
   <div class="ui-popover__body"><label class="ui-check"><input type="checkbox" checked><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><span>완료한 항목 숨기기</span></label></div>
   <div class="ui-popover__foot"><button type="button" class="ui-btn ui-btn--primary ui-btn--sm">적용</button></div>
@@ -60,7 +60,7 @@
 - 팝오버 위에 팝오버를 겹치지 않는다.
 
 ```html
-<div class="ui-popover" role="dialog" aria-label="결제 안내" style="inline-size: 280px">
+<div class="ui-popover" role="dialog" aria-label="결제 안내" style="inline-size: min(100%, 280px)">
   <h2 class="ui-popover__title">결제 안내</h2>
   <div class="ui-popover__body">카드가 만료되어 내일 결제가 실패합니다.</div>
 </div>

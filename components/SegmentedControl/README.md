@@ -66,7 +66,7 @@
 - 알약을 `width`로 움직이는 코드를 더하지 않는다.
 
 ```html
-<div class="ui-stack ui-stack--12" style="inline-size: 280px">
+<div class="ui-stack ui-stack--12" style="inline-size: min(100%, 280px)">
 <div class="ui-segmented" data-ui="segmented" role="radiogroup" aria-label="보기">
   <span class="ui-segmented__thumb" aria-hidden="true"></span>
   <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="dd-sg-b" checked><span>개요</span></label>

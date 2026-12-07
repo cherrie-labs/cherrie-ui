@@ -46,7 +46,7 @@
 - 로딩이 매우 짧을 수 있으면 약 200ms 뒤에 보인다.
 
 ```html
-<div class="ui-card" aria-busy="true" style="inline-size: 240px">
+<div class="ui-card" aria-busy="true" style="inline-size: min(100%, 240px)">
   <span class="ui-sr-only">불러오는 중</span>
   <div class="ui-stack ui-stack--8" aria-hidden="true">
     <span class="ui-skeleton ui-skeleton--title"></span>
@@ -64,7 +64,7 @@
 - 실패했을 때 틀을 계속 두지 않는다. 오류를 알린다.
 
 ```html
-<div class="ui-card" aria-busy="true" style="inline-size: 240px">
+<div class="ui-card" aria-busy="true" style="inline-size: min(100%, 240px)">
   <span class="ui-sr-only">불러오는 중</span>
   <div class="ui-stack ui-stack--8" aria-hidden="true">
     <span class="ui-skeleton ui-skeleton--title"></span>

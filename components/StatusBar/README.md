@@ -46,7 +46,7 @@
 - 칸 사이는 2px 틈으로 가른다(큰 막대는 4px). 칸 모서리는 2px다.
 
 ```html
-<div class="ui-stack ui-stack--8" style="inline-size: 280px">
+<div class="ui-stack ui-stack--8" style="inline-size: min(100%, 280px)">
   <div class="ui-status-bar ui-status-bar--lg" role="img" aria-label="완료 199, 진행 59, 막힘 29, 시작 전 27">
     <i class="ui-status-bar__seg ui-status-bar__seg--success" style="--_n:199"></i>
     <i class="ui-status-bar__seg ui-status-bar__seg--info" style="--_n:59"></i>
@@ -69,7 +69,7 @@
 - 막대를 움직이지 않는다. 데이터를 읽는 표식이 움직이면 값을 잘못 읽는다.
 
 ```html
-<div class="ui-status-bar ui-status-bar--lg" role="img" aria-label="웹 40, 앱 30, 서버 20" style="inline-size: 280px">
+<div class="ui-status-bar ui-status-bar--lg" role="img" aria-label="웹 40, 앱 30, 서버 20" style="inline-size: min(100%, 280px)">
   <i class="ui-status-bar__seg" style="--_n:40; background: var(--data-1)"></i>
   <i class="ui-status-bar__seg" style="--_n:30; background: var(--data-3)"></i>
   <i class="ui-status-bar__seg" style="--_n:20; background: var(--data-5)"></i>

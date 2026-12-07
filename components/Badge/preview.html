@@ -13,10 +13,6 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
 .pv-col { display: grid; gap: var(--space-16); }
 .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); }
 .pv-set { display: grid; gap: var(--space-8); }
-.pv-bell { position: relative; display: inline-grid; place-items: center; width: var(--control-md); height: var(--control-md); color: var(--text-2); }
-.pv-bell svg { width: var(--icon-lg); height: var(--icon-lg); }
-/* 배지가 종 윤곽의 오른쪽 위 모서리에만 겹친다(아이콘 단추 위 건수와 같은 규칙). 24px 아이콘 상자 안 여백 3px 를 더해 7px 겹친다 */
-.pv-bell__n { position: absolute; top: calc(50% - var(--icon-lg) / 2 + 7px - 20px); left: calc(50% + var(--icon-lg) / 2 - 7px); box-shadow: 0 0 0 2px var(--bg); }
 </style>
 </head>
 <body class="ui-root">
@@ -37,13 +33,23 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
       <span class="ui-badge ui-badge--warning">3일 남음</span>
     </div></div>
   <div class="pv-set" data-example="숫자 바뀜"><span class="pv-cap">눌러 보기 — 숫자가 올라갈 때마다 배지가 튀어나옵니다</span>
-    <div class="pv-row">
-      <button type="button" class="ui-btn ui-btn--secondary" id="pv-notify">알림 받기</button>
-      <span class="pv-bell">
-        <i class="ui-icon" data-icon="bell"></i>
-        <span class="ui-badge ui-badge--count pv-bell__n" id="pv-count" aria-label="읽지 않은 알림 3개">3</span>
-      </span>
-    </div></div>
+    <div class="ui-cluster ui-cluster--12">
+      <button type="button" class="ui-btn ui-btn--secondary" id="notify-more">알림 받기</button>
+      <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" id="notify-bell" aria-label="알림, 읽지 않은 알림 3개"><i class="ui-icon" data-icon="bell"></i><span class="ui-badge ui-badge--count" id="notify-count" aria-hidden="true">3</span></button>
+    </div>
+    <script data-example-script>
+    (() => {
+      /* 건수가 바뀌면 글자·단추 이름을 고치고 Armatura.motion.replay 로 튀어나오는 움직임(is-popping)을 다시 튼다 */
+      let n = 3;
+      const bell = document.getElementById("notify-bell"), count = document.getElementById("notify-count");
+      document.getElementById("notify-more").addEventListener("click", () => {
+        n += 1;
+        count.textContent = n;
+        bell.setAttribute("aria-label", `알림, 읽지 않은 알림 ${n}개`);
+        Armatura.motion.replay(count, "is-popping");
+      });
+    })();
+    </script></div>
   <div class="pv-set" data-example="개수"><span class="pv-cap">개수</span>
     <div class="pv-row">
       <span class="ui-badge ui-badge--count" aria-label="읽지 않은 알림 3개">3</span>
@@ -60,18 +66,7 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
     </div></div>
 </div>
 
-<div class="pv-v2-wrap" style="padding:0 0 var(--space-24)"><section class="pv-v2" style="display:grid;gap:var(--space-8);margin-top:var(--space-24);min-width:0" data-example="아이콘 단추 위 건수"><p class="pv-cap" style="margin:0">아이콘 단추 위 건수 · 단추 안 마지막에 넣으면 16px 배지가 아이콘 오른쪽 위 모서리에만 겹친다. 누를 자리는 단추 그대로(40px, 손가락 화면 44px)</p><div style="display:flex;gap:var(--space-8)"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="알림, 읽지 않은 알림 3개"><i class="ui-icon" data-icon="bell"></i><span class="ui-badge ui-badge--count" aria-hidden="true">3</span></button><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="장바구니, 상품 12개"><i class="ui-icon" data-icon="shopping-bag"></i><span class="ui-badge ui-badge--count" aria-hidden="true">12</span></button></div></section></div><!-- /pv-v2 -->
-<script>
-(() => {
-  let n = 3;
-  const el = document.getElementById('pv-count');
-  document.getElementById('pv-notify').addEventListener('click', () => {
-    n += 1;
-    el.textContent = n;
-    el.setAttribute('aria-label', `읽지 않은 알림 ${n}개`);
-    Armatura.motion.replay(el, 'is-popping');
-  });
-})();
-</script>
+<div class="pv-v2-wrap" style="padding:0 0 var(--space-24)"><section class="pv-v2" style="display:grid;gap:var(--space-8);margin-top:var(--space-24);min-width:0" data-example="아이콘 단추 위 건수"><p class="pv-cap" style="margin:0">아이콘 단추 위 건수 · 단추 안 마지막에 넣으면 16px 배지가 아이콘 오른쪽 위 모서리에만 겹친다. 누를 자리는 단추 그대로(40px, 손가락 화면 44px)</p><div class="ui-cluster ui-cluster--8"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="알림, 읽지 않은 알림 3개"><i class="ui-icon" data-icon="bell"></i><span class="ui-badge ui-badge--count" aria-hidden="true">3</span></button><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="장바구니, 상품 12개"><i class="ui-icon" data-icon="shopping-bag"></i><span class="ui-badge ui-badge--count" aria-hidden="true">12</span></button></div></section></div><!-- /pv-v2 -->
+
 </body>
 </html>

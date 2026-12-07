@@ -50,7 +50,7 @@
 - 오래 걸리는 일에 스피너만 두지 않는다. 진행률을 알면 `Progress`를 쓴다.
 
 ```html
-<div class="ui-grid ui-grid--3 ui-grid--gap-8" style="inline-size: 240px">
+<div class="ui-grid ui-grid--3 ui-grid--gap-8" style="inline-size: min(100%, 240px)">
   <div class="ui-card"><div class="ui-card__body"><span class="ui-spinner" aria-hidden="true"></span></div></div>
   <div class="ui-card"><div class="ui-card__body"><span class="ui-spinner" aria-hidden="true"></span></div></div>
   <div class="ui-card"><div class="ui-card__body"><span class="ui-spinner" aria-hidden="true"></span></div></div>

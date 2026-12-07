@@ -25,6 +25,38 @@
       <label class="ui-field__label" for="cb-country">나라</label>
       <div class="ui-combobox" data-ui="combobox" data-name="country" id="cb-country-root">
         <div class="ui-combobox__control"><input class="ui-combobox__input" id="cb-country" type="text" placeholder="나라 이름을 검색합니다" aria-describedby="cb-country-help"></div>
+        <select class="ui-combobox__source" hidden>
+          <option value="kr" data-meta="아시아">대한민국</option>
+          <option value="jp" data-meta="아시아">일본</option>
+          <option value="cn" data-meta="아시아">중국</option>
+          <option value="tw" data-meta="아시아">대만</option>
+          <option value="vn" data-meta="아시아">베트남</option>
+          <option value="th" data-meta="아시아">태국</option>
+          <option value="sg" data-meta="아시아">싱가포르</option>
+          <option value="in" data-meta="아시아">인도</option>
+          <option value="id" data-meta="아시아">인도네시아</option>
+          <option value="ph" data-meta="아시아">필리핀</option>
+          <option value="au" data-meta="오세아니아">호주</option>
+          <option value="nz" data-meta="오세아니아">뉴질랜드</option>
+          <option value="us" data-meta="북아메리카">미국</option>
+          <option value="ca" data-meta="북아메리카">캐나다</option>
+          <option value="mx" data-meta="북아메리카">멕시코</option>
+          <option value="br" data-meta="남아메리카">브라질</option>
+          <option value="ar" data-meta="남아메리카">아르헨티나</option>
+          <option value="cl" data-meta="남아메리카">칠레</option>
+          <option value="gb" data-meta="유럽">영국</option>
+          <option value="fr" data-meta="유럽">프랑스</option>
+          <option value="de" data-meta="유럽">독일</option>
+          <option value="es" data-meta="유럽">스페인</option>
+          <option value="it" data-meta="유럽">이탈리아</option>
+          <option value="nl" data-meta="유럽">네덜란드</option>
+          <option value="se" data-meta="유럽">스웨덴</option>
+          <option value="no" data-meta="유럽">노르웨이</option>
+          <option value="tr" data-meta="유럽">튀르키예</option>
+          <option value="eg" data-meta="아프리카">이집트</option>
+          <option value="za" data-meta="아프리카">남아프리카공화국</option>
+          <option value="ke" data-meta="아프리카">케냐</option>
+        </select>
       </div>
       <div class="ui-field__help" id="cb-country-help">위아래 화살표로 고르고 Enter로 정합니다. Esc로 닫습니다.</div>
     </div>
@@ -37,6 +69,23 @@
       <label class="ui-field__label" for="cb-city">출장 도시</label>
       <div class="ui-combobox" data-ui="combobox" data-name="city" data-creatable id="cb-city-root">
         <div class="ui-combobox__control"><input class="ui-combobox__input" id="cb-city" type="text" placeholder="도시를 고르거나 직접 추가합니다"></div>
+        <select class="ui-combobox__source" hidden>
+          <optgroup label="한국">
+            <option value="seoul" data-icon="map-pin" data-meta="본사">서울</option>
+            <option value="busan" data-icon="map-pin">부산</option>
+            <option value="jeju" data-icon="map-pin" data-meta="준비 중" disabled>제주</option>
+          </optgroup>
+          <optgroup label="일본">
+            <option value="tokyo" data-icon="map-pin">도쿄</option>
+            <option value="osaka" data-icon="map-pin">오사카</option>
+            <option value="fukuoka" data-icon="map-pin" data-meta="예약 마감" disabled>후쿠오카</option>
+          </optgroup>
+          <optgroup label="유럽">
+            <option value="paris" data-icon="globe-simple">파리</option>
+            <option value="london" data-icon="globe-simple">런던</option>
+            <option value="berlin" data-icon="globe-simple">베를린</option>
+          </optgroup>
+        </select>
       </div>
       <div class="ui-field__help">목록에 없는 도시는 「새로 만들기」 행으로 추가합니다.</div>
     </div>
@@ -53,6 +102,28 @@
       <div class="ui-field__help">치는 동안 목록에 스피너 행이 보입니다. 최대 8개를 보여 줍니다.</div>
     </div>
     <div class="pv-out" id="out-async" role="status"></div>
+    <script data-example-script>
+    (() => {
+      /* 서버 대신 400ms 뒤에 포함 검색 결과를 돌려준다. 입력이 바뀔 때마다 ui-combobox:query 가 오고, 늦게 온 옛 답은 버린다 */
+      const COUNTRIES = [
+        ["kr", "대한민국"], ["jp", "일본"], ["cn", "중국"], ["tw", "대만"], ["vn", "베트남"],
+        ["th", "태국"], ["sg", "싱가포르"], ["in", "인도"], ["id", "인도네시아"], ["ph", "필리핀"],
+        ["au", "호주"], ["nz", "뉴질랜드"], ["us", "미국"], ["ca", "캐나다"], ["mx", "멕시코"],
+        ["br", "브라질"], ["ar", "아르헨티나"], ["cl", "칠레"], ["gb", "영국"], ["fr", "프랑스"],
+        ["de", "독일"], ["es", "스페인"], ["it", "이탈리아"], ["nl", "네덜란드"], ["se", "스웨덴"],
+        ["no", "노르웨이"], ["tr", "튀르키예"], ["eg", "이집트"], ["za", "남아프리카공화국"], ["ke", "케냐"]
+      ].map(([value, label]) => ({ value, label }));
+      const root = document.getElementById("cb-async-root");
+      let latest = 0;
+      root.addEventListener("ui-combobox:query", e => {
+        const q = e.detail.q.trim(), mine = ++latest;
+        setTimeout(() => {
+          if (mine !== latest) return;
+          Armatura.combobox.setOptions(root, COUNTRIES.filter(c => !q || c.label.includes(q)).slice(0, 8));
+        }, 400);
+      });
+    })();
+    </script>
   </section>
 
   <section data-example="처음부터 값이 있는 칸">
@@ -61,6 +132,38 @@
       <label class="ui-field__label" for="cb-sel">거주 국가</label>
       <div class="ui-combobox" data-ui="combobox" data-name="home" id="cb-sel-root">
         <div class="ui-combobox__control"><input class="ui-combobox__input" id="cb-sel" type="text"></div>
+        <select class="ui-combobox__source" hidden>
+          <option value="kr" data-meta="아시아" selected>대한민국</option>
+          <option value="jp" data-meta="아시아">일본</option>
+          <option value="cn" data-meta="아시아">중국</option>
+          <option value="tw" data-meta="아시아">대만</option>
+          <option value="vn" data-meta="아시아">베트남</option>
+          <option value="th" data-meta="아시아">태국</option>
+          <option value="sg" data-meta="아시아">싱가포르</option>
+          <option value="in" data-meta="아시아">인도</option>
+          <option value="id" data-meta="아시아">인도네시아</option>
+          <option value="ph" data-meta="아시아">필리핀</option>
+          <option value="au" data-meta="오세아니아">호주</option>
+          <option value="nz" data-meta="오세아니아">뉴질랜드</option>
+          <option value="us" data-meta="북아메리카">미국</option>
+          <option value="ca" data-meta="북아메리카">캐나다</option>
+          <option value="mx" data-meta="북아메리카">멕시코</option>
+          <option value="br" data-meta="남아메리카">브라질</option>
+          <option value="ar" data-meta="남아메리카">아르헨티나</option>
+          <option value="cl" data-meta="남아메리카">칠레</option>
+          <option value="gb" data-meta="유럽">영국</option>
+          <option value="fr" data-meta="유럽">프랑스</option>
+          <option value="de" data-meta="유럽">독일</option>
+          <option value="es" data-meta="유럽">스페인</option>
+          <option value="it" data-meta="유럽">이탈리아</option>
+          <option value="nl" data-meta="유럽">네덜란드</option>
+          <option value="se" data-meta="유럽">스웨덴</option>
+          <option value="no" data-meta="유럽">노르웨이</option>
+          <option value="tr" data-meta="유럽">튀르키예</option>
+          <option value="eg" data-meta="아프리카">이집트</option>
+          <option value="za" data-meta="아프리카">남아프리카공화국</option>
+          <option value="ke" data-meta="아프리카">케냐</option>
+        </select>
       </div>
     </div>
   </section>
@@ -71,6 +174,38 @@
       <label class="ui-field__label" for="cb-err">배송 국가</label>
       <div class="ui-combobox" data-ui="combobox" id="cb-err-root">
         <div class="ui-combobox__control"><input class="ui-combobox__input" id="cb-err" type="text" aria-invalid="true" aria-describedby="cb-err-msg" placeholder="나라 이름을 검색합니다"></div>
+        <select class="ui-combobox__source" hidden>
+          <option value="kr" data-meta="아시아">대한민국</option>
+          <option value="jp" data-meta="아시아">일본</option>
+          <option value="cn" data-meta="아시아">중국</option>
+          <option value="tw" data-meta="아시아">대만</option>
+          <option value="vn" data-meta="아시아">베트남</option>
+          <option value="th" data-meta="아시아">태국</option>
+          <option value="sg" data-meta="아시아">싱가포르</option>
+          <option value="in" data-meta="아시아">인도</option>
+          <option value="id" data-meta="아시아">인도네시아</option>
+          <option value="ph" data-meta="아시아">필리핀</option>
+          <option value="au" data-meta="오세아니아">호주</option>
+          <option value="nz" data-meta="오세아니아">뉴질랜드</option>
+          <option value="us" data-meta="북아메리카">미국</option>
+          <option value="ca" data-meta="북아메리카">캐나다</option>
+          <option value="mx" data-meta="북아메리카">멕시코</option>
+          <option value="br" data-meta="남아메리카">브라질</option>
+          <option value="ar" data-meta="남아메리카">아르헨티나</option>
+          <option value="cl" data-meta="남아메리카">칠레</option>
+          <option value="gb" data-meta="유럽">영국</option>
+          <option value="fr" data-meta="유럽">프랑스</option>
+          <option value="de" data-meta="유럽">독일</option>
+          <option value="es" data-meta="유럽">스페인</option>
+          <option value="it" data-meta="유럽">이탈리아</option>
+          <option value="nl" data-meta="유럽">네덜란드</option>
+          <option value="se" data-meta="유럽">스웨덴</option>
+          <option value="no" data-meta="유럽">노르웨이</option>
+          <option value="tr" data-meta="유럽">튀르키예</option>
+          <option value="eg" data-meta="아프리카">이집트</option>
+          <option value="za" data-meta="아프리카">남아프리카공화국</option>
+          <option value="ke" data-meta="아프리카">케냐</option>
+        </select>
       </div>
       <div class="ui-field__error" id="cb-err-msg"><i class="ui-icon" data-icon="warning-circle"></i><span>배송 국가를 목록에서 골라 주세요.</span></div>
     </div>
@@ -78,7 +213,7 @@
 
   <section data-example="꺼짐 · 읽기 전용">
     <p class="pv-cap">꺼짐 · 읽기 전용</p>
-    <div style="display:grid; gap: var(--space-16)">
+    <div class="ui-stack ui-stack--16">
       <div class="ui-field">
         <label class="ui-field__label" for="cb-dis">나라</label>
         <div class="ui-combobox" data-ui="combobox" id="cb-dis-root">
@@ -89,6 +224,38 @@
         <label class="ui-field__label" for="cb-ro">나라</label>
         <div class="ui-combobox" data-ui="combobox" id="cb-ro-root">
           <div class="ui-combobox__control"><input class="ui-combobox__input" id="cb-ro" type="text" readonly></div>
+          <select class="ui-combobox__source" hidden>
+            <option value="kr" data-meta="아시아">대한민국</option>
+            <option value="jp" data-meta="아시아" selected>일본</option>
+            <option value="cn" data-meta="아시아">중국</option>
+            <option value="tw" data-meta="아시아">대만</option>
+            <option value="vn" data-meta="아시아">베트남</option>
+            <option value="th" data-meta="아시아">태국</option>
+            <option value="sg" data-meta="아시아">싱가포르</option>
+            <option value="in" data-meta="아시아">인도</option>
+            <option value="id" data-meta="아시아">인도네시아</option>
+            <option value="ph" data-meta="아시아">필리핀</option>
+            <option value="au" data-meta="오세아니아">호주</option>
+            <option value="nz" data-meta="오세아니아">뉴질랜드</option>
+            <option value="us" data-meta="북아메리카">미국</option>
+            <option value="ca" data-meta="북아메리카">캐나다</option>
+            <option value="mx" data-meta="북아메리카">멕시코</option>
+            <option value="br" data-meta="남아메리카">브라질</option>
+            <option value="ar" data-meta="남아메리카">아르헨티나</option>
+            <option value="cl" data-meta="남아메리카">칠레</option>
+            <option value="gb" data-meta="유럽">영국</option>
+            <option value="fr" data-meta="유럽">프랑스</option>
+            <option value="de" data-meta="유럽">독일</option>
+            <option value="es" data-meta="유럽">스페인</option>
+            <option value="it" data-meta="유럽">이탈리아</option>
+            <option value="nl" data-meta="유럽">네덜란드</option>
+            <option value="se" data-meta="유럽">스웨덴</option>
+            <option value="no" data-meta="유럽">노르웨이</option>
+            <option value="tr" data-meta="유럽">튀르키예</option>
+            <option value="eg" data-meta="아프리카">이집트</option>
+            <option value="za" data-meta="아프리카">남아프리카공화국</option>
+            <option value="ke" data-meta="아프리카">케냐</option>
+          </select>
         </div>
       </div>
     </div>
@@ -97,58 +264,15 @@
 <div class="pv-pad"></div>
 <script>
 (() => {
-  const C = [
-    ["kr", "대한민국", "아시아"], ["jp", "일본", "아시아"], ["cn", "중국", "아시아"], ["tw", "대만", "아시아"], ["vn", "베트남", "아시아"],
-    ["th", "태국", "아시아"], ["sg", "싱가포르", "아시아"], ["in", "인도", "아시아"], ["id", "인도네시아", "아시아"], ["ph", "필리핀", "아시아"],
-    ["au", "호주", "오세아니아"], ["nz", "뉴질랜드", "오세아니아"], ["us", "미국", "북아메리카"], ["ca", "캐나다", "북아메리카"], ["mx", "멕시코", "북아메리카"],
-    ["br", "브라질", "남아메리카"], ["ar", "아르헨티나", "남아메리카"], ["cl", "칠레", "남아메리카"], ["gb", "영국", "유럽"], ["fr", "프랑스", "유럽"],
-    ["de", "독일", "유럽"], ["es", "스페인", "유럽"], ["it", "이탈리아", "유럽"], ["nl", "네덜란드", "유럽"], ["se", "스웨덴", "유럽"],
-    ["no", "노르웨이", "유럽"], ["tr", "튀르키예", "유럽"], ["eg", "이집트", "아프리카"], ["za", "남아프리카공화국", "아프리카"], ["ke", "케냐", "아프리카"]
-  ].map(c => ({
-    value: c[0],
-    label: c[1],
-    meta: c[2]
-  }));
-
-  const CITIES = [
-    { value: "seoul", label: "서울", group: "한국", icon: "map-pin", meta: "본사" },
-    { value: "busan", label: "부산", group: "한국", icon: "map-pin" },
-    { value: "jeju", label: "제주", group: "한국", icon: "map-pin", disabled: true, meta: "준비 중" },
-    { value: "tokyo", label: "도쿄", group: "일본", icon: "map-pin" },
-    { value: "osaka", label: "오사카", group: "일본", icon: "map-pin" },
-    { value: "fukuoka", label: "후쿠오카", group: "일본", icon: "map-pin", disabled: true, meta: "예약 마감" },
-    { value: "paris", label: "파리", group: "유럽", icon: "globe-simple" },
-    { value: "london", label: "런던", group: "유럽", icon: "globe-simple" },
-    { value: "berlin", label: "베를린", group: "유럽", icon: "globe-simple" }
-  ];
-
+  /* 미리보기 결과 칸: 고른 값을 적는다 */
   const out = (id, t) => { document.getElementById(id).textContent = t; };
-  Armatura.combobox.setOptions("cb-country-root", C);
-  Armatura.combobox.setOptions("cb-city-root", CITIES);
-  Armatura.combobox.setOptions("cb-sel-root", C);
-  Armatura.combobox.setOptions("cb-err-root", C);
-  Armatura.combobox.setValue("cb-sel-root", "kr");
-  Armatura.combobox.setValue("cb-ro-root", "jp", "일본");
-
   document.getElementById("cb-country-root").addEventListener("ui-combobox:select", e => {
     out("out-country", e.detail.value ? `고른 값: ${e.detail.label} (${e.detail.value})` : "고른 값이 없습니다.");
   });
   document.getElementById("cb-city-root").addEventListener("ui-combobox:select", e => {
     out("out-city", e.detail.value ? (e.detail.created ? "새로 만든 도시: " : "고른 도시: ") + e.detail.label : "");
   });
-
-  // 가짜 서버: 400ms 뒤에 포함 검색 결과를 돌려준다. 늦게 온 옛 답은 버린다.
-  let latest = 0;
-  const asyncRoot = document.getElementById("cb-async-root");
-  asyncRoot.addEventListener("ui-combobox:query", e => {
-    const q = e.detail.q.trim(), mine = ++latest;
-    setTimeout(() => {
-      if (mine !== latest) return;
-      const hit = C.filter(c => !q || c.label.includes(q)).slice(0, 8);
-      Armatura.combobox.setOptions(asyncRoot, hit);
-    }, 400);
-  });
-  asyncRoot.addEventListener("ui-combobox:select", e => {
+  document.getElementById("cb-async-root").addEventListener("ui-combobox:select", e => {
     out("out-async", e.detail.value ? `고른 값: ${e.detail.label}` : "");
   });
 })();

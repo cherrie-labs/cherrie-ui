@@ -70,7 +70,7 @@
 - 예시는 실제 부품 마크업으로 짓는다. 코드 칸의 글자를 그대로 붙여 넣으면 같은 모양이 나와야 한다.
 
 ```html
-<figure class="ui-example" data-ui="example" data-code="off" style="inline-size: 280px">
+<figure class="ui-example" data-ui="example" data-code="off" style="inline-size: min(100%, 280px)">
   <figcaption class="ui-example__bar"><p class="ui-example__title">확인 대화상자의 단추</p></figcaption>
   <div class="ui-example__stage">
     <div class="ui-example__canvas">
@@ -87,7 +87,7 @@
 - 인라인 예시의 폭 390을 휴대폰 화면 확인으로 대신하지 않는다. 화면 폭 규칙은 `data-src` iframe에서 본다.
 
 ```html
-<figure class="ui-example" data-ui="example" data-code="off" style="inline-size: 280px">
+<figure class="ui-example" data-ui="example" data-code="off" style="inline-size: min(100%, 280px)">
   <figcaption class="ui-example__bar"><p class="ui-example__title">단추 모음</p></figcaption>
   <div class="ui-example__stage">
     <div class="ui-example__canvas">

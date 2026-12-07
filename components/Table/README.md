@@ -84,7 +84,7 @@
 - 불러오는 중에는 `aria-busy`와 스켈레톤을, 비면 첫 동작이 있는 빈 행을 둔다.
 
 ```html
-<div class="ui-table-wrap" style="inline-size: 300px"><table class="ui-table">
+<div class="ui-table-wrap" style="inline-size: min(100%, 300px)"><table class="ui-table">
   <thead><tr><th>주문</th><th class="ui-table__num">금액</th><th>상태</th></tr></thead>
   <tbody>
     <tr><td>#1042</td><td class="ui-table__num">12,900원</td><td><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>완료</span></td></tr>
@@ -101,7 +101,7 @@
 - 행 높이 변형이나 `--_max`를 인라인 값으로 새로 만들지 않는다. 정해진 변형 중에서 고른다.
 
 ```html
-<div class="ui-table-wrap" style="inline-size: 300px"><table class="ui-table">
+<div class="ui-table-wrap" style="inline-size: min(100%, 300px)"><table class="ui-table">
   <thead><tr><th>주문</th><th class="ui-table__num">금액</th><th>상태</th></tr></thead>
   <tbody>
     <tr><td>#1042</td><td class="ui-table__num">12,900원</td><td><span class="ui-status-dot ui-status-dot--success" aria-hidden="true"></span></td></tr>

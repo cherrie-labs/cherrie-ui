@@ -43,7 +43,7 @@
 - 포커스 링(손잡이 바깥 2px)을 그대로 둔다.
 
 ```html
-<div class="ui-slider" style="inline-size: 240px">
+<div class="ui-slider" style="inline-size: min(100%, 240px)">
   <div class="ui-slider__head">
     <label class="ui-slider__label" for="dd-sd-a">최대 가격</label>
     <output class="ui-slider__value" for="dd-sd-a">20,000원</output>
@@ -59,7 +59,7 @@
 - 트랙이나 손잡이를 `div`로 새로 그리지 않는다. 키보드와 낭독기 지원이 사라진다.
 
 ```html
-<div class="ui-slider" style="inline-size: 240px">
+<div class="ui-slider" style="inline-size: min(100%, 240px)">
   <div class="ui-slider__head"><label class="ui-slider__label" for="dd-sd-b">사업자 등록 번호 끝자리</label></div>
   <input class="ui-slider__input" id="dd-sd-b" type="range" min="0" max="99999" value="41234">
 </div>

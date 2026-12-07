@@ -19496,7 +19496,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "**미리보기 예시 묶음:** `preview.html`의 예시마다 `data-example=\"<이름>\"`을 단다(`data-example-note` 한 줄 설명, `data-example-with` 묶음 밖 짝 요소, `<template data-example-code>` 코드 글자 직접 주기). 문서 사이트의 「변형과 상태」가 이 묶음마다 예시 틀 하나를 만들고, 코드에서 미리보기 도우미(`pv-*`)를 걷어 내 붙여 넣으면 같은 모양이 나오게 한다. 표시가 빠진 미리보기가 있으면 `examples/sample-site/system/build.py`가 1로 끝난다."
+             "text": "**미리보기 예시 묶음:** `preview.html`의 예시마다 `data-example=\"<이름>\"`을 단다(`data-example-note` 한 줄 설명, `data-example-with` 묶음 밖 짝 요소, `<template data-example-code>` 코드 글자 직접 주기, `<script data-example-script>` 예시를 채우는 스크립트, 머리의 `<script data-example-lib>` 예시마다 앞에 붙일 바깥 라이브러리, `data-example-unwrap` 걷어 낼 미리보기 틀). 문서 사이트의 「변형과 상태」가 이 묶음마다 예시 틀 하나를 만들고, 코드에서 미리보기 도우미(`pv-*`)를 걷어 내 붙여 넣으면 같은 모양이 나오게 한다. 늘어놓는 `pv-*` 틀은 `Stack`·`Cluster`로 바꾸고, 목록·표 태그는 남긴다. `examples/sample-site/system/build.py`는 표시가 빠진 미리보기, Stack·Cluster로 바꿀 수 없는 배치, 코드에 남은 미리보기 고리(`pv-*`·`data-preview-*`), 빈 요소, 줄인 주소, 한 줄 설명이 빈 예시가 있으면 1로 끝난다. `tools/capture/test-example-code.mjs`가 예시 코드를 빈 쪽에 붙여 넣어 미리보기와 부품 요소 수·실행 오류를 견준다."
             }
            ]
           },
@@ -19512,7 +19512,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "**`Example`의 한 줄 설명과 처음 펼친 코드:** 무대와 코드 사이 `p.ui-example__note`, 코드 칸을 처음부터 펼치는 `data-code=\"open\"`."
+             "text": "**`Example`의 한 줄 설명과 처음 펼친 코드:** 무대와 코드 사이 `p.ui-example__note`(안의 `code`는 이름 중간에서 줄을 끊지 않는다), 코드 칸을 처음부터 펼치는 `data-code=\"open\"`. 문서 사이트는 30줄 이하인 코드만 처음부터 펼친다."
             }
            ]
           },
@@ -19520,7 +19520,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "**`DoDont` 그림 칸의 뜨는 부품:** 예시 자리 안의 `Menu`·`Popover`·`HoverCard`·`BottomSheet` 판·`Drawer`는 제자리에, `Tooltip`은 늘 보이게 그린다. 컴포넌트 README의 「해야 할 것」「하지 말 것」 절 끝마다 그 절의 첫 항목을 그린 `html` 예시를 두었다."
+             "text": "**`DoDont` 그림 칸의 뜨는 부품:** 예시 자리 안의 `Menu`·`Popover`·`HoverCard`·`BottomSheet` 판·`Drawer`·`ChatPanel` 단추와 창·`Toast`는 제자리에, `Tooltip`은 늘 보이게 그린다. 예시 자리는 `contain: layout`이라 화면에 붙는 요소도 칸 밖으로 나가지 않고, 그림은 칸 폭을 넘지 않는다. 자기 폭을 재는 부품(`ui-heading-row` 등)은 칸 폭을 채운다. 컴포넌트 README의 「해야 할 것」「하지 말 것」 절 끝마다 그 절의 첫 항목을 그린 `html` 예시를 두었다. 예시 폭은 `min(100%, Npx)`로 적는다."
             }
            ]
           }
@@ -23309,7 +23309,9 @@ window.SystemData = {
        "fill",
        "regular"
       ],
-      "components": []
+      "components": [
+       "Combobox"
+      ]
      },
      {
       "name": "heart",
@@ -23472,7 +23474,9 @@ window.SystemData = {
        "fill",
        "regular"
       ],
-      "components": []
+      "components": [
+       "Combobox"
+      ]
      },
      {
       "name": "minus",

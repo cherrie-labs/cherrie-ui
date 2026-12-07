@@ -161,7 +161,7 @@
 - 열이 7개 이상인 업무 목록 쪽은 `data-width="full"`을 단다.
 
 ```html
-<section class="ui-section" aria-label="최근 주문" style="inline-size: 280px">
+<section class="ui-section" aria-label="최근 주문" style="inline-size: min(100%, 280px)">
   <div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h2 class="ui-section__title">최근 주문</h2></div></div></div>
   <div class="ui-table-wrap"><table class="ui-table"><tbody><tr><td>#1042</td><td class="ui-table__num">12,900원</td></tr></tbody></table></div>
 </section>

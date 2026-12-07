@@ -12,85 +12,97 @@
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
   .pv-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-24); max-width: 640px; }
   .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-8); }
-  .pv-list { margin: 0; padding: 0; list-style: none; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
-  .pv-list li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); padding: var(--space-12) var(--space-16); }
-  .pv-list li + li { border-top: 1px solid var(--border); }
-  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); }
-  .pv-table-wrap { overflow-x: auto; max-width: 100%; }
-  .pv-table { width: 100%; border-collapse: collapse; font: 400 13px/20px var(--font-sans); }
-  .pv-table td { padding: var(--space-8) var(--space-12); border-bottom: 1px solid var(--border); color: var(--text-2); }
-  .pv-table td:first-child { font-family: var(--font-mono); color: var(--text-3); white-space: nowrap; }
-  .pv-table td:last-child { color: var(--text); font-variant-numeric: tabular-nums; }
 </style>
 </head>
 <body class="ui-root">
 <div class="pv-stack">
   <section data-example="상대 시각 목록">
     <div class="pv-cap">상대 시각 목록 — 하루 안은 방금 · 3분 전 · 2시간 전, 하루가 넘으면 날짜(12월 3일)</div>
-    <ul class="pv-list" id="pv-list">
-      <li><span class="ui-text">새 주문이 들어왔습니다</span><time class="ui-timestamp" data-ui="timestamp" data-ago="0" datetime=""></time></li>
-      <li><span class="ui-text">결제가 완료됐습니다</span><time class="ui-timestamp" data-ui="timestamp" data-ago="180000" datetime=""></time></li>
-      <li><span class="ui-text">배송이 시작됐습니다</span><time class="ui-timestamp" data-ui="timestamp" data-ago="7500000" datetime=""></time></li>
-      <li><span class="ui-text">리뷰가 등록됐습니다</span><time class="ui-timestamp" data-ui="timestamp" data-ago="100000000" datetime=""></time></li>
-      <li><span class="ui-text">쿠폰이 만료됐습니다</span><time class="ui-timestamp" data-ui="timestamp" data-ago="864000000" datetime=""></time></li>
+    <ul class="ui-list ui-list--card ui-list--divided" id="activity">
+      <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">새 주문이 들어왔습니다</span></span><span class="ui-list__meta"><time class="ui-timestamp" data-ui="timestamp"></time></span></div></li>
+      <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">결제가 완료됐습니다</span></span><span class="ui-list__meta"><time class="ui-timestamp" data-ui="timestamp"></time></span></div></li>
+      <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">배송이 시작됐습니다</span></span><span class="ui-list__meta"><time class="ui-timestamp" data-ui="timestamp"></time></span></div></li>
+      <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">리뷰가 등록됐습니다</span></span><span class="ui-list__meta"><time class="ui-timestamp" data-ui="timestamp"></time></span></div></li>
+      <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">쿠폰이 만료됐습니다</span></span><span class="ui-list__meta"><time class="ui-timestamp" data-ui="timestamp"></time></span></div></li>
     </ul>
-    <div class="pv-row" style="margin-top:var(--space-12)">
+    <script data-example-script>
+    (() => {
+      /* 예시는 지금에서 뺀 시각(방금 · 3분 · 2시간 5분 · 27시간 47분 · 10일 전)을 datetime 에 넣는다. 제품에서는 서버가 준 ISO 시각을 그대로 적는다 */
+      const ago = [0, 180000, 7500000, 100000000, 864000000];
+      document.querySelectorAll("#activity time").forEach((el, i) => {
+        el.setAttribute("datetime", new Date(Date.now() - ago[i]).toISOString());
+        Armatura.timestamp.refresh(el);
+      });
+    })();
+    </script>
+    <div class="ui-cluster ui-cluster--12 pv-control" style="margin-top: var(--space-12)">
       <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="pv-new">방금 일 추가</button>
       <button type="button" class="ui-btn ui-btn--text ui-btn--sm" id="pv-skip">시간을 1분 앞으로</button>
     </div>
   </section>
   <section data-example="꼴 고르기">
     <div class="pv-cap">꼴 고르기 (data-style)</div>
-    <div class="pv-row">
-      <time class="ui-timestamp ui-timestamp--body" data-ui="timestamp" data-style="relative" data-fixed="-5400000" datetime=""></time>
-      <time class="ui-timestamp ui-timestamp--body" data-ui="timestamp" data-style="short" data-fixed="-5400000" datetime=""></time>
-      <time class="ui-timestamp ui-timestamp--body" data-ui="timestamp" data-style="datetime" data-fixed="-5400000" datetime=""></time>
-      <time class="ui-timestamp ui-timestamp--body" data-ui="timestamp" data-style="full" data-fixed="-5400000" datetime=""></time>
+    <div class="ui-cluster ui-cluster--12" id="styles">
+      <time class="ui-timestamp ui-timestamp--body" data-ui="timestamp" data-style="relative"></time>
+      <time class="ui-timestamp ui-timestamp--body" data-ui="timestamp" data-style="short"></time>
+      <time class="ui-timestamp ui-timestamp--body" data-ui="timestamp" data-style="datetime"></time>
+      <time class="ui-timestamp ui-timestamp--body" data-ui="timestamp" data-style="full"></time>
     </div>
+    <script data-example-script>
+    (() => {
+      /* 네 칸 모두 같은 시각(지금보다 1시간 30분 전)을 꼴만 바꿔 보인다 */
+      const t = new Date(Date.now() - 5400000).toISOString();
+      document.querySelectorAll("#styles time").forEach(el => { el.setAttribute("datetime", t); Armatura.timestamp.refresh(el); });
+    })();
+    </script>
   </section>
   <section data-example="형식 함수 결과표">
     <div class="pv-cap">형식 함수 결과표 (Armatura.format)</div>
-    <div class="pv-table-wrap" tabindex="0" aria-label="형식 함수 결과표"><table class="pv-table"><tbody id="pv-out"></tbody></table></div>
+    <div class="ui-table-wrap">
+      <table class="ui-table ui-table--compact">
+        <caption class="ui-sr-only">형식 함수 결과표</caption>
+        <thead><tr><th scope="col">호출</th><th scope="col">결과</th></tr></thead>
+        <tbody id="format-rows"></tbody>
+      </table>
+    </div>
+    <script data-example-script>
+    (() => {
+      /* v 는 지금보다 3시간 20분 전이다 */
+      const f = Armatura.format, v = new Date(Date.now() - 3 * 3600000 - 20 * 60000);
+      const rows = [
+        ["date(v, \"short\")", f.date(v, "short")], ["date(v, \"datetime\")", f.date(v, "datetime")],
+        ["date(v, \"full\")", f.date(v, "full")], ["date(v, \"long\")", f.date(v, "long")], ["date(v, \"time\")", f.date(v, "time")],
+        ["relative(v)", f.relative(v)], ["relative(v, now)", f.relative(v, new Date(v.getTime() - 120000))],
+        ["relative(2일 전)", f.relative(Date.now() - 2 * 86400000)], ["relative(400일 전)", f.relative(Date.now() - 400 * 86400000)],
+        ["number(1234567.891, {decimals: 1})", f.number(1234567.891, { decimals: 1 })],
+        ["percent(0.256, {decimals: 1})", f.percent(0.256, { decimals: 1 })],
+        ["currency(12000, \"KRW\")", f.currency(12000, "KRW")], ["currency(12.5, \"USD\")", f.currency(12.5, "USD")],
+        ["bytes(1258291)", f.bytes(1258291)], ["duration(3900000)", f.duration(3900000)], ["duration(200000)", f.duration(200000)],
+        ["date(\"잘못된 값\")", f.date("잘못된 값")]
+      ];
+      const esc = x => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      document.getElementById("format-rows").innerHTML = rows.map(r => `<tr><td><code class="ui-code">${esc(r[0])}</code></td><td class="ui-text--tabular">${esc(r[1])}</td></tr>`).join("");
+    })();
+    </script>
   </section>
 </div>
 <script>
-  const offset = 0; // 시연용으로 앞당긴 시간(ms)
-  function stamp(el) {
-    const ago = el.getAttribute("data-ago"), fixed = el.getAttribute("data-fixed");
-    const t = ago !== null ? Date.now() - Number(ago) : Date.now() + Number(fixed);
-    el.setAttribute("datetime", new Date(t).toISOString());
-    return t;
-  }
-  document.querySelectorAll("time[data-ui=timestamp]").forEach(el => { stamp(el); });
-  Armatura.init(document);
-  document.querySelectorAll("time[data-ui=timestamp]").forEach(Armatura.timestamp.refresh);
-  const list = document.getElementById("pv-list");
+  /* 미리보기 조작부: 방금 일을 맨 위에 더하고, 모든 시각을 1분 과거로 옮겨 글자가 바뀌는 움직임을 본다 */
+  const list = document.getElementById("activity");
   document.getElementById("pv-new").addEventListener("click", () => {
     const li = document.createElement("li");
-    li.innerHTML = '<span class="ui-text">새 알림이 도착했습니다</span><time class="ui-timestamp" data-ui="timestamp" data-ago="0" datetime=""></time>';
-    stamp(li.querySelector("time"));
+    li.innerHTML = '<div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">새 알림이 도착했습니다</span></span><span class="ui-list__meta"><time class="ui-timestamp" data-ui="timestamp"></time></span></div>';
+    const el = li.querySelector("time");
+    el.setAttribute("datetime", new Date().toISOString());
     list.insertBefore(li, list.firstChild);
+    Armatura.timestamp.refresh(el);
   });
   document.getElementById("pv-skip").addEventListener("click", () => {
-    // 모든 시각을 1분 과거로 옮겨 글자가 바뀌는 움직임을 본다
     list.querySelectorAll("time").forEach(el => {
       el.setAttribute("datetime", new Date(new Date(el.getAttribute("datetime")).getTime() - 60000).toISOString());
       Armatura.timestamp.refresh(el);
     });
   });
-  const f = Armatura.format, v = new Date(Date.now() - 3 * 3600000 - 20 * 60000);
-  const rows = [
-    ["date(v, \"short\")", f.date(v, "short")], ["date(v, \"datetime\")", f.date(v, "datetime")],
-    ["date(v, \"full\")", f.date(v, "full")], ["date(v, \"long\")", f.date(v, "long")], ["date(v, \"time\")", f.date(v, "time")],
-    ["relative(v)", f.relative(v)], ["relative(v, now)", f.relative(v, new Date(v.getTime() - 120000))],
-    ["relative(2일 전)", f.relative(Date.now() - 2 * 86400000)], ["relative(400일 전)", f.relative(Date.now() - 400 * 86400000)],
-    ["number(1234567.891, {decimals: 1})", f.number(1234567.891, { decimals: 1 })],
-    ["percent(0.256, {decimals: 1})", f.percent(0.256, { decimals: 1 })],
-    ["currency(12000, \"KRW\")", f.currency(12000, "KRW")], ["currency(12.5, \"USD\")", f.currency(12.5, "USD")],
-    ["bytes(1258291)", f.bytes(1258291)], ["duration(3900000)", f.duration(3900000)], ["duration(200000)", f.duration(200000)],
-    ["date(\"잘못된 값\")", f.date("잘못된 값")]
-  ];
-  document.getElementById("pv-out").innerHTML = rows.map(r => `<tr><td>${r[0].replace(/&/g, "&amp;")}</td><td>${r[1]}</td></tr>`).join("");
 </script>
 </body>
 </html>

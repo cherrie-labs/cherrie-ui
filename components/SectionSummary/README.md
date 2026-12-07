@@ -56,7 +56,7 @@
 - 타일 순서를 아래 절 순서와 같게 둔다.
 
 ```html
-<nav class="ui-section-summary" aria-label="이 화면 요약" style="inline-size: 360px">
+<nav class="ui-section-summary" aria-label="이 화면 요약" style="inline-size: min(100%, 360px)">
   <ul class="ui-section-summary__list">
     <li><a class="ui-section-summary__item ui-section-summary__item--danger" href="#">
       <span class="ui-section-summary__count">3</span>
@@ -77,7 +77,7 @@
 - 다른 화면으로 가는 링크로 쓰지 않는다. 그럴 때는 `Stat --interactive`나 `Card --interactive`다.
 
 ```html
-<nav class="ui-section-summary" aria-label="이 화면 요약" style="inline-size: 360px">
+<nav class="ui-section-summary" aria-label="이 화면 요약" style="inline-size: min(100%, 360px)">
   <ul class="ui-section-summary__list">
     <li><a class="ui-section-summary__item ui-section-summary__item--danger" href="#" style="background: var(--danger-soft); border-left: 4px solid var(--danger)">
       <span class="ui-section-summary__count">3</span>

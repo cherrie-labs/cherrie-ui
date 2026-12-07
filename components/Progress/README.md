@@ -63,7 +63,7 @@
 - 끝났으면 `--success`로 바꾸고 글자도 「올렸습니다」처럼 바꾼다.
 
 ```html
-<div class="ui-progress-field" style="inline-size: 240px">
+<div class="ui-progress-field" style="inline-size: min(100%, 240px)">
   <div class="ui-progress-field__head">
     <span class="ui-progress-field__label">보고서.pdf 올리는 중</span>
     <span class="ui-progress-field__value">60%</span>
@@ -81,7 +81,7 @@
 - 채움을 `width`로 움직이지 않는다.
 
 ```html
-<div class="ui-progress-field" style="inline-size: 240px">
+<div class="ui-progress-field" style="inline-size: min(100%, 240px)">
   <div class="ui-progress-field__head">
     <span class="ui-progress-field__label">보고서.pdf</span>
     <span class="ui-progress-field__value">60%</span>

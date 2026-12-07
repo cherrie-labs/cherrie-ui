@@ -66,7 +66,7 @@
 - 데이터가 바뀔 때만 `set`을 부른다.
 
 ```html
-<div class="ui-stat" style="inline-size: 200px">
+<div class="ui-stat" style="inline-size: min(100%, 200px)">
   <div class="ui-stat__label">방문자</div>
   <div class="ui-stat__value"><span class="ui-stat__number">1,284</span><span class="ui-stat__unit">명</span></div>
   <div class="ui-stat__delta ui-stat__delta--success"><i class="ui-icon" data-icon="arrow-up"></i><span>12.4%</span><span class="ui-stat__vs">지난주보다</span></div>
@@ -79,7 +79,7 @@
 - 처음 그릴 때마다 숫자를 튀게 하지 않는다. 움직임은 바뀐 순간만이다.
 
 ```html
-<div class="ui-stat" style="inline-size: 200px">
+<div class="ui-stat" style="inline-size: min(100%, 200px)">
   <div class="ui-stat__label">방문자</div>
   <div class="ui-stat__value"><span class="ui-stat__number">1,284</span><span class="ui-stat__unit">명</span></div>
   <div class="ui-stat__delta ui-stat__delta--success"><span>▲ 12.4%</span></div>

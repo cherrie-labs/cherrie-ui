@@ -42,7 +42,7 @@
 - 최신이 위인지 아래인지 한 목록 안에서 통일한다.
 
 ```html
-<ol class="ui-timeline" style="inline-size: 260px">
+<ol class="ui-timeline" style="inline-size: min(100%, 260px)">
   <li class="ui-timeline__item ui-timeline__item--success">
     <span class="ui-timeline__dot"></span>
     <div class="ui-timeline__body"><time class="ui-timeline__time">10-15 16:46</time><p class="ui-timeline__title">승인 완료</p></div>
@@ -60,7 +60,7 @@
 - 데이터를 읽는 표를 타임라인으로 바꾸지 않는다.
 
 ```html
-<ol class="ui-timeline" style="inline-size: 260px">
+<ol class="ui-timeline" style="inline-size: min(100%, 260px)">
   <li class="ui-timeline__item">
     <span class="ui-timeline__dot"></span>
     <div class="ui-timeline__body"><time class="ui-timeline__time">10-14 09:10</time><p class="ui-timeline__title">주문 접수</p></div>

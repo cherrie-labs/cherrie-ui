@@ -36,7 +36,7 @@
 - 가장 바깥 한 겹으로만 쓴다. 안쪽에 또 겹치지 않는다. 앱 틀 본문 안은 예외로, 폭만 제한하고 여백은 본문 것을 쓴다.
 
 ```html
-<div style="background: var(--bg-subtle); inline-size: 320px">
+<div style="background: var(--bg-subtle); inline-size: min(100%, 320px)">
   <div class="ui-container" style="--content-max: 200px">
     <p style="margin: 0; padding-block: var(--space-12); background: var(--surface)">바탕은 끝까지, 글은 최대 폭 안에</p>
   </div>
@@ -49,7 +49,7 @@
 - 좌우 여백을 따로 주려고 padding을 더 얹지 않는다. 여백을 바꿔야 하면 사이트의 밀도(`data-density`)를 고른다. 그래야 끝까지 붙는 부품이 같은 값을 쓴다.
 
 ```html
-<article class="ui-card" style="inline-size: 240px">
+<article class="ui-card" style="inline-size: min(100%, 240px)">
   <div class="ui-container">
     <div class="ui-card__body">카드 안에 쪽 틀을 또 둔 모양</div>
   </div>

@@ -14,13 +14,13 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
 .pv-col { display: grid; gap: var(--space-16); }
 .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); }
 .pv-set { display: grid; gap: var(--space-8); }
-.pv-tips { display: flex; flex-wrap: wrap; gap: var(--space-48); padding: var(--space-32) var(--space-16) var(--space-48); }
+.pv-tips { padding: var(--space-32) var(--space-16) var(--space-48); }
 </style>
 </head>
 <body class="ui-root">
 <div class="pv-col" data-example="아이콘 도움말">
   <span class="pv-cap">아이콘에 마우스를 올리거나 Tab으로 포커스를 옮겨 보세요. Esc로 닫힙니다.</span>
-<div class="pv-tips">
+<div class="pv-tips"><div class="ui-cluster ui-cluster--32">
   <span class="ui-tooltip-anchor" data-ui="tooltip">
     <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="새 프로젝트"><i class="ui-icon" data-icon="plus"></i></button>
     <span class="ui-tooltip" id="pv-tip1">새 프로젝트</span>
@@ -33,7 +33,7 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
     <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="도움말"><i class="ui-icon" data-icon="question"></i></button>
     <span class="ui-tooltip" id="pv-tip3">도움말 열기</span>
   </span>
-</div>
+</div></div>
 </div>
 
 </body>

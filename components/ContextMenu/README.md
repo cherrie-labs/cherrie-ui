@@ -49,7 +49,7 @@ Menu와 같다. 열림은 `duration-fast`, `scale-medium`에서 1로, 포인터 
 - 영역 안 대상은 키보드로 닿게(`tabindex="0"`) 한다.
 
 ```html
-<div class="ui-menu" role="menu" aria-label="파일 동작" style="inline-size: 200px">
+<div class="ui-menu" role="menu" aria-label="파일 동작" style="inline-size: min(100%, 200px)">
   <button type="button" class="ui-menu__item" role="menuitem"><span class="ui-menu__text">이름 바꾸기</span><kbd class="ui-kbd">F2</kbd></button>
   <button type="button" class="ui-menu__item" role="menuitem"><span class="ui-menu__text">내보내기</span></button>
   <hr class="ui-menu__sep" role="separator">
@@ -63,7 +63,7 @@ Menu와 같다. 열림은 `duration-fast`, `scale-medium`에서 1로, 포인터 
 - 브라우저 기본 메뉴가 필요한 곳(입력 칸, 링크 복사)을 영역에 넣지 않는다.
 
 ```html
-<div class="ui-menu" role="menu" aria-label="파일 동작" style="inline-size: 200px">
+<div class="ui-menu" role="menu" aria-label="파일 동작" style="inline-size: min(100%, 200px)">
   <button type="button" class="ui-menu__item ui-menu__item--danger" role="menuitem"><span class="ui-menu__text">삭제</span></button>
   <button type="button" class="ui-menu__item" role="menuitem"><span class="ui-menu__text">이름 바꾸기</span><kbd class="ui-kbd">F2</kbd></button>
   <button type="button" class="ui-menu__item" role="menuitem"><span class="ui-menu__text">내보내기</span></button>

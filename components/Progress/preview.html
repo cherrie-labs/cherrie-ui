@@ -23,10 +23,10 @@
     <div class="pv-col">
       <div class="ui-progress-field">
         <div class="ui-progress-field__head">
-          <span class="ui-progress-field__label" id="pv-l">보고서.pdf 올리는 중</span>
+          <span class="ui-progress-field__label" id="upload-label">보고서.pdf 올리는 중</span>
           <span class="ui-progress-field__value" id="pv-v">0%</span>
         </div>
-        <div class="ui-progress" id="pv-p" role="progressbar" aria-labelledby="pv-l" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="ui-progress__bar"></div></div>
+        <div class="ui-progress" id="pv-p" role="progressbar" aria-labelledby="upload-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="ui-progress__bar"></div></div>
       </div>
       <div class="pv-row"><button type="button" class="ui-btn ui-btn--primary ui-btn--sm" id="pv-go">올리기 시작</button></div>
     </div>
@@ -60,20 +60,20 @@
     <div class="pv-col">
       <div class="ui-progress-field">
         <div class="ui-progress-field__head">
-          <span class="ui-progress-field__label" id="pv-food">식비</span>
+          <span class="ui-progress-field__label" id="food">식비</span>
           <span class="ui-progress-field__value">432,000원 / 600,000원</span>
         </div>
         <div class="ui-progress-track">
-          <div class="ui-progress ui-progress--warning" role="progressbar" aria-labelledby="pv-food" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" style="--_v:.72"><div class="ui-progress__bar"></div></div>
+          <div class="ui-progress ui-progress--warning" role="progressbar" aria-labelledby="food" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" style="--_v:.72"><div class="ui-progress__bar"></div></div>
           <span class="ui-progress__mark" style="--_at:60" aria-hidden="true"><span class="ui-progress__mark-label">오늘</span></span>
         </div>
       </div>
       <div class="ui-progress-field">
         <div class="ui-progress-field__head">
-          <span class="ui-progress-field__label" id="pv-early">달 초 — 눈금이 왼쪽 끝 가까이</span>
+          <span class="ui-progress-field__label" id="early">달 초 — 눈금이 왼쪽 끝 가까이</span>
         </div>
         <div class="ui-progress-track">
-          <div class="ui-progress" role="progressbar" aria-labelledby="pv-early" aria-valuemin="0" aria-valuemax="100" aria-valuenow="4" style="--_v:.04"><div class="ui-progress__bar"></div></div>
+          <div class="ui-progress" role="progressbar" aria-labelledby="early" aria-valuemin="0" aria-valuemax="100" aria-valuenow="4" style="--_v:.04"><div class="ui-progress__bar"></div></div>
           <span class="ui-progress__mark" style="--_at:3" aria-hidden="true"><span class="ui-progress__mark-label">오늘(2일)</span></span>
         </div>
       </div>
@@ -82,7 +82,7 @@
 </div>
 <script>
   (() => {
-    const bar = document.getElementById("pv-p"), val = document.getElementById("pv-v"), lab = document.getElementById("pv-l"), go = document.getElementById("pv-go");
+    const bar = document.getElementById("pv-p"), val = document.getElementById("pv-v"), lab = document.getElementById("upload-label"), go = document.getElementById("pv-go");
     let timer = null;
     function set(f) {
       bar.style.setProperty("--_v", String(f));

@@ -11,9 +11,6 @@
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
   .pv-page { display: grid; gap: var(--space-32); max-width: var(--bp-md); }
-  .pv-list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
-  .pv-list li { display: flex; justify-content: space-between; padding: var(--space-10) 0; border-bottom: 1px solid var(--border); font: 400 14px/22px var(--font-sans); color: var(--text); }
-  .pv-list li span { color: var(--text-3); font-variant-numeric: tabular-nums; }
   .pv-dcap { margin: 0; font: 500 var(--type-caption-size)/var(--type-caption-line) var(--font-sans); color: var(--text-3); }
   .pv-dset { display: grid; gap: var(--space-8); min-width: 0; background: var(--bg); }
 </style>
@@ -34,10 +31,10 @@
         <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="add">항목 추가</button>
       </div>
     </div>
-    <ul class="pv-list" id="open-list">
-      <li>디자인 검토<span>10-17</span></li>
-      <li>배포 일정 확정<span>10-18</span></li>
-      <li>고객 안내문 작성<span>10-21</span></li>
+    <ul class="ui-list ui-list--divided" id="open-list">
+      <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">디자인 검토</span></span><span class="ui-list__meta">10-17</span></div></li>
+      <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">배포 일정 확정</span></span><span class="ui-list__meta">10-18</span></div></li>
+      <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">고객 안내문 작성</span></span><span class="ui-list__meta">10-21</span></div></li>
     </ul>
   </section>
 
@@ -53,9 +50,9 @@
         <button type="button" class="ui-btn ui-btn--text ui-btn--sm">모두 보기</button>
       </div>
     </div>
-    <ul class="pv-list">
-      <li>요구사항 정리<span>10-12</span></li>
-      <li>초안 공유<span>10-14</span></li>
+    <ul class="ui-list ui-list--divided">
+      <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">요구사항 정리</span></span><span class="ui-list__meta">10-12</span></div></li>
+      <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">초안 공유</span></span><span class="ui-list__meta">10-14</span></div></li>
     </ul>
   </section>
 </div>
@@ -64,7 +61,7 @@
   document.getElementById('add').addEventListener('click', () => {
     n += 1;
     const li = document.createElement('li');
-    li.innerHTML = `새 항목 ${n - 3}<span>10-${21 + n - 3}</span>`;
+    li.innerHTML = `<div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">새 항목 ${n - 3}</span></span><span class="ui-list__meta">10-${21 + n - 3}</span></div>`;
     document.getElementById('open-list').appendChild(li);
     document.getElementById('open-count').textContent = String(n);
   });

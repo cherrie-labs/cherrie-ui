@@ -47,6 +47,10 @@
 ```html
 <div class="ui-heading-row">
   <h2 class="ui-heading ui-heading--2">주문 현황</h2>
+  <span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>정상</span>
+  <div class="ui-heading-row__actions">
+    <button type="button" class="ui-btn ui-btn--primary ui-btn--sm">새 주문</button>
+  </div>
 </div>
 ```
 

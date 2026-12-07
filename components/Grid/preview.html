@@ -9,7 +9,6 @@
   .pv-page { display: grid; gap: var(--space-24); }
   .pv-controls { display: flex; flex-wrap: wrap; gap: var(--space-16); }
   .pv-controls .ui-field { width: 160px; }
-  .pv-cell { padding: var(--space-12); background: var(--surface-sunken); border: 1px solid var(--border); border-radius: var(--radius-md); font: 500 13px/20px var(--font-mono); color: var(--text-2); text-align: center; }
   .pv-cap { margin: 0 0 var(--space-8); font: 500 12px/16px var(--font-sans); color: var(--text-3); }
   .pv-code { margin: var(--space-12) 0; font: 400 13px/20px var(--font-sans); color: var(--text-2); }
 </style></head>
@@ -24,27 +23,29 @@
         <div class="ui-select-wrap"><select class="ui-select" id="gr-gap"><option value="8">space-8</option><option value="16" selected>space-16</option><option value="24">space-24</option><option value="32">space-32</option></select></div></div>
     </div>
     <p class="pv-code" id="gr-code"></p>
-    <div class="ui-grid ui-grid--3 ui-grid--gap-16" id="gr-demo"></div>
+    <div class="ui-grid ui-grid--3 ui-grid--gap-16" id="gr-demo">
+      <div class="ui-card ui-card--compact">1</div><div class="ui-card ui-card--compact">2</div><div class="ui-card ui-card--compact">3</div><div class="ui-card ui-card--compact">4</div><div class="ui-card ui-card--compact">5</div><div class="ui-card ui-card--compact">6</div>
+    </div>
   </section>
   <section data-example="칸 걸치기">
     <p class="pv-cap">칸 걸치기 — 12열 위에서 8칸 + 4칸, 4칸 ×3</p>
     <div class="ui-grid ui-grid--12">
-      <div class="pv-cell ui-grid__span-8">span-8</div><div class="pv-cell ui-grid__span-4">span-4</div>
-      <div class="pv-cell ui-grid__span-4">span-4</div><div class="pv-cell ui-grid__span-4">span-4</div><div class="pv-cell ui-grid__span-4">span-4</div>
-      <div class="pv-cell ui-grid__full">전체 폭</div>
+      <div class="ui-card ui-card--compact ui-grid__span-8">span-8</div><div class="ui-card ui-card--compact ui-grid__span-4">span-4</div>
+      <div class="ui-card ui-card--compact ui-grid__span-4">span-4</div><div class="ui-card ui-card--compact ui-grid__span-4">span-4</div><div class="ui-card ui-card--compact ui-grid__span-4">span-4</div>
+      <div class="ui-card ui-card--compact ui-grid__full">전체 폭</div>
     </div>
   </section>
   <section data-example="자동 열">
     <p class="pv-cap">자동 열 — 칸 너비 최소 160px(<code>--_min</code>), 폭에 맞춰 열 수가 정해진다</p>
     <div class="ui-grid ui-grid--auto" style="--_min: 160px">
-      <div class="pv-cell">1</div><div class="pv-cell">2</div><div class="pv-cell">3</div><div class="pv-cell">4</div><div class="pv-cell">5</div><div class="pv-cell">6</div><div class="pv-cell">7</div>
+      <div class="ui-card ui-card--compact">1</div><div class="ui-card ui-card--compact">2</div><div class="ui-card ui-card--compact">3</div><div class="ui-card ui-card--compact">4</div><div class="ui-card ui-card--compact">5</div><div class="ui-card ui-card--compact">6</div><div class="ui-card ui-card--compact">7</div>
     </div>
   </section>
 </div>
 <script>
   (() => {
     const demo = document.getElementById("gr-demo"), cols = document.getElementById("gr-cols"), gap = document.getElementById("gr-gap"), code = document.getElementById("gr-code");
-    function build(n) { demo.textContent = ""; for (let i = 1; i <= n; i++) { const d = document.createElement("div"); d.className = "pv-cell"; d.textContent = i; demo.appendChild(d); } }
+    function build(n) { demo.textContent = ""; for (let i = 1; i <= n; i++) { const d = document.createElement("div"); d.className = "ui-card ui-card--compact"; d.textContent = i; demo.appendChild(d); } }
     function apply() {
       const auto = cols.value === "auto";
       demo.className = `ui-grid ${auto ? "ui-grid--auto" : `ui-grid--${cols.value}`} ui-grid--gap-${gap.value}`;

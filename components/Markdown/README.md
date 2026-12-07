@@ -58,7 +58,7 @@
 - `render` 를 부르지 않고 `marked.parse` 결과를 직접 붙이지 않는다.
 
 ```html
-<div class="ui-prose" style="max-inline-size: none; inline-size: 520px">
+<div class="ui-prose" style="max-inline-size: none; inline-size: min(100%, 520px)">
   <p>글 폭을 읽기 폭보다 넓히면 한 줄이 길어져 다음 줄의 시작을 찾기 어렵다. 눈이 줄 끝에서 처음으로 돌아올 때 길을 잃는다.</p>
 </div>
 ```

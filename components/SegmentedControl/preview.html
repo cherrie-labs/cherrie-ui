@@ -24,9 +24,9 @@
     <div class="pv-row">
       <div class="ui-segmented" data-ui="segmented" role="radiogroup" aria-label="청구 주기" id="pv-seg1">
         <span class="ui-segmented__thumb" aria-hidden="true"></span>
-        <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pv-cycle" value="월간" checked><span>월간</span></label>
-        <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pv-cycle" value="연간"><span>연간</span></label>
-        <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pv-cycle" value="평생"><span>평생</span></label>
+        <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="cycle" value="월간" checked><span>월간</span></label>
+        <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="cycle" value="연간"><span>연간</span></label>
+        <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="cycle" value="평생"><span>평생</span></label>
       </div>
       <span class="pv-out" id="pv-seg1-out" aria-live="polite">월간</span>
     </div>
@@ -36,14 +36,14 @@
     <div class="pv-row">
       <div class="ui-segmented" data-ui="segmented" role="radiogroup" aria-label="보기 방식">
         <span class="ui-segmented__thumb" aria-hidden="true"></span>
-        <label class="ui-segmented__item ui-segmented__item--icon"><input class="ui-segmented__input" aria-label="목록" type="radio" name="pv-view" value="list" checked><i class="ui-icon" data-icon="list-bullets"></i></label>
-        <label class="ui-segmented__item ui-segmented__item--icon"><input class="ui-segmented__input" aria-label="바둑판" type="radio" name="pv-view" value="grid"><i class="ui-icon" data-icon="squares-four"></i></label>
+        <label class="ui-segmented__item ui-segmented__item--icon"><input class="ui-segmented__input" aria-label="목록" type="radio" name="view" value="list" checked><i class="ui-icon" data-icon="list-bullets"></i></label>
+        <label class="ui-segmented__item ui-segmented__item--icon"><input class="ui-segmented__input" aria-label="바둑판" type="radio" name="view" value="grid"><i class="ui-icon" data-icon="squares-four"></i></label>
       </div>
       <div class="ui-segmented ui-segmented--sm" data-ui="segmented" role="radiogroup" aria-label="글자 정렬">
         <span class="ui-segmented__thumb" aria-hidden="true"></span>
-        <label class="ui-segmented__item ui-segmented__item--icon"><input class="ui-segmented__input" aria-label="왼쪽 정렬" type="radio" name="pv-al" value="left" checked><i class="ui-icon" data-icon="text-align-left"></i></label>
-        <label class="ui-segmented__item ui-segmented__item--icon"><input class="ui-segmented__input" aria-label="가운데 정렬" type="radio" name="pv-al" value="center"><i class="ui-icon" data-icon="text-align-center"></i></label>
-        <label class="ui-segmented__item ui-segmented__item--icon"><input class="ui-segmented__input" aria-label="오른쪽 정렬" type="radio" name="pv-al" value="right"><i class="ui-icon" data-icon="text-align-right"></i></label>
+        <label class="ui-segmented__item ui-segmented__item--icon"><input class="ui-segmented__input" aria-label="왼쪽 정렬" type="radio" name="seg-align" value="left" checked><i class="ui-icon" data-icon="text-align-left"></i></label>
+        <label class="ui-segmented__item ui-segmented__item--icon"><input class="ui-segmented__input" aria-label="가운데 정렬" type="radio" name="seg-align" value="center"><i class="ui-icon" data-icon="text-align-center"></i></label>
+        <label class="ui-segmented__item ui-segmented__item--icon"><input class="ui-segmented__input" aria-label="오른쪽 정렬" type="radio" name="seg-align" value="right"><i class="ui-icon" data-icon="text-align-right"></i></label>
       </div>
     </div>
   </section>
@@ -52,9 +52,9 @@
     <div class="pv-row">
       <div class="ui-segmented" data-ui="segmented" role="radiogroup" aria-label="공개 범위">
         <span class="ui-segmented__thumb" aria-hidden="true"></span>
-        <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pv-scope" value="me" checked><i class="ui-icon" data-icon="lock-simple"></i><span>나만</span></label>
-        <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pv-scope" value="team"><i class="ui-icon" data-icon="users"></i><span>팀</span></label>
-        <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pv-scope" value="all" disabled><i class="ui-icon" data-icon="eye"></i><span>전체</span></label>
+        <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="scope" value="me" checked><i class="ui-icon" data-icon="lock-simple"></i><span>나만</span></label>
+        <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="scope" value="team"><i class="ui-icon" data-icon="users"></i><span>팀</span></label>
+        <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="scope" value="all" disabled><i class="ui-icon" data-icon="eye"></i><span>전체</span></label>
       </div>
     </div>
   </section>
@@ -62,13 +62,13 @@
     <div class="pv-cap">한 줄을 채우는 변형</div>
     <div class="ui-segmented ui-segmented--block" data-ui="segmented" role="radiogroup" aria-label="기간">
       <span class="ui-segmented__thumb" aria-hidden="true"></span>
-      <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pv-term" value="7" checked><span>7일</span></label>
-      <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pv-term" value="30"><span>30일</span></label>
-      <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pv-term" value="90"><span>90일</span></label>
+      <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="term" value="7" checked><span>7일</span></label>
+      <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="term" value="30"><span>30일</span></label>
+      <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="term" value="90"><span>90일</span></label>
     </div>
   </section>
 </div>
-<div class="pv-v2-wrap" style="padding:0 0 var(--space-24)"><section class="pv-v2" style="display:grid;gap:var(--space-8);margin-top:var(--space-24);min-width:0" data-example="넘침"><p class="pv-cap" style="margin:0">넘침 · 항목이 칸보다 넓으면 옆으로 밀리고, 더 있는 쪽 끝 24px 을 흐린다. 고른 칸 표시는 글꼴이 바뀌어도 칸에 맞는다(ResizeObserver)</p><div style="width:300px;max-width:100%"><div class="ui-segmented" data-ui="segmented" role="radiogroup" aria-label="주문 단계"><span class="ui-segmented__thumb" aria-hidden="true"></span><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pv-seg-over" value="0" checked><span>전체 1,240</span></label><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pv-seg-over" value="1"><span>결제 완료 32</span></label><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pv-seg-over" value="2"><span>출고 준비 18</span></label><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pv-seg-over" value="3"><span>배송 중 54</span></label><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pv-seg-over" value="4"><span>배송 완료 1,130</span></label><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pv-seg-over" value="5"><span>취소 6</span></label></div></div></section></div><!-- /pv-v2 -->
+<div class="pv-v2-wrap" style="padding:0 0 var(--space-24)"><section class="pv-v2" style="display:grid;gap:var(--space-8);margin-top:var(--space-24);min-width:0" data-example="넘침"><p class="pv-cap" style="margin:0">넘침 · 항목이 칸보다 넓으면 옆으로 밀리고, 더 있는 쪽 끝 24px 을 흐린다. 고른 칸 표시는 글꼴이 바뀌어도 칸에 맞는다(ResizeObserver)</p><div style="width:300px;max-width:100%"><div class="ui-segmented" data-ui="segmented" role="radiogroup" aria-label="주문 단계"><span class="ui-segmented__thumb" aria-hidden="true"></span><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="seg-over" value="0" checked><span>전체 1,240</span></label><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="seg-over" value="1"><span>결제 완료 32</span></label><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="seg-over" value="2"><span>출고 준비 18</span></label><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="seg-over" value="3"><span>배송 중 54</span></label><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="seg-over" value="4"><span>배송 완료 1,130</span></label><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="seg-over" value="5"><span>취소 6</span></label></div></div></section></div><!-- /pv-v2 -->
 <script>
   document.addEventListener("ui-segmented:change", e => {
     if (e.target.id === "pv-seg1") document.getElementById("pv-seg1-out").textContent = e.detail.value;

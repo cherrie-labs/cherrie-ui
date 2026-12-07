@@ -13,10 +13,6 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
 .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); }
 .pv-stage { position: relative; width: min(100%, 360px); height: 480px; margin: var(--space-12) auto 0; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-xl); background: var(--surface-sunken); }
 .pv-body { display: grid; align-content: center; justify-items: center; gap: var(--space-12); height: 100%; padding: var(--space-16); text-align: center; }
-.pv-list { display: grid; margin: 0; padding: 0; list-style: none; }
-.pv-item { display: flex; align-items: center; gap: var(--space-12); width: 100%; min-height: var(--control-lg); padding: 0 var(--space-8); border: 0; border-radius: var(--radius-md); background: transparent; color: var(--text); font: 400 15px/24px var(--font-sans); text-align: left; cursor: pointer; }
-.pv-item:hover { background: var(--surface-hover); }
-.pv-item:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
 .pv-out { min-height: 20px; font: 400 14px/20px var(--font-sans); color: var(--text-2); }
 .pv-opt { display: grid; gap: var(--space-12); }
 </style>
@@ -25,33 +21,56 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
 <div class="pv-cap pv-control" style="text-align:center">손잡이를 끌어 올리면 전체, 내리면 닫힙니다. 손잡이를 누르면 높이가 바뀝니다. 창을 768px 이상으로 넓히면 「보기 설정」은 가운데 상자가 됩니다.</div>
 <div class="pv-stage">
   <div class="pv-body">
-    <button type="button" class="ui-btn ui-btn--primary" data-ui-open="pv-share" data-example="반 높이 시트" data-example-with="pv-share" data-example-note="data-snap=&quot;half&quot; 로 화면 반 높이에서 열린다. 손잡이를 끌어 올리면 전체, 내리면 닫힌다"><i class="ui-icon" data-icon="export"></i>공유하기</button>
-    <button type="button" class="ui-btn ui-btn--secondary" data-ui-open="pv-view" data-example="넓은 화면은 가운데 상자" data-example-with="pv-view" data-example-note="--adaptive 는 768px 이상에서 가운데 상자로 열린다">보기 설정</button>
+    <button type="button" class="ui-btn ui-btn--primary" data-ui-open="share" data-example="반 높이 시트" data-example-with="share" data-example-note="data-snap=&quot;half&quot; 로 화면 반 높이에서 열린다. 손잡이를 끌어 올리면 전체, 내리면 닫힌다"><i class="ui-icon" data-icon="export"></i>공유하기</button>
+    <button type="button" class="ui-btn ui-btn--secondary" data-ui-open="view" data-example="넓은 화면은 가운데 상자" data-example-with="view" data-example-note="--adaptive 는 768px 이상에서 가운데 상자로 열린다">보기 설정</button>
     <div class="pv-out" id="pv-out" aria-live="polite">고른 곳이 여기에 표시됩니다.</div>
   </div>
 
-  <dialog class="ui-bottom-sheet" id="pv-share" data-ui="bottom-sheet" data-snap="half" aria-labelledby="pv-share-title">
+  <dialog class="ui-bottom-sheet" id="share" data-ui="bottom-sheet" data-snap="half" aria-labelledby="share-title">
     <section class="ui-bottom-sheet__panel">
       <button type="button" class="ui-bottom-sheet__grabber"></button>
       <div class="ui-bottom-sheet__head">
-        <h2 class="ui-bottom-sheet__title" id="pv-share-title">공유하기</h2>
+        <h2 class="ui-bottom-sheet__title" id="share-title">공유하기</h2>
         <button type="button" class="ui-bottom-sheet__close" aria-label="닫기" data-ui-close><i class="ui-icon" data-icon="x"></i></button>
       </div>
-      <div class="ui-bottom-sheet__body"><ul class="pv-list" id="pv-share-list"></ul></div>
+      <div class="ui-bottom-sheet__body">
+        <ul class="ui-list" id="share-list">
+          <li><button type="button" class="ui-list__row"><span class="ui-list__leading"><span class="ui-avatar ui-avatar--sm" aria-hidden="true">링</span></span><span class="ui-list__body"><span class="ui-list__title">링크 복사</span></span></button></li>
+          <li><button type="button" class="ui-list__row"><span class="ui-list__leading"><span class="ui-avatar ui-avatar--sm" aria-hidden="true">메</span></span><span class="ui-list__body"><span class="ui-list__title">메일</span></span></button></li>
+          <li><button type="button" class="ui-list__row"><span class="ui-list__leading"><span class="ui-avatar ui-avatar--sm" aria-hidden="true">메</span></span><span class="ui-list__body"><span class="ui-list__title">메시지</span></span></button></li>
+          <li><button type="button" class="ui-list__row"><span class="ui-list__leading"><span class="ui-avatar ui-avatar--sm" aria-hidden="true">메</span></span><span class="ui-list__body"><span class="ui-list__title">메모</span></span></button></li>
+          <li><button type="button" class="ui-list__row"><span class="ui-list__leading"><span class="ui-avatar ui-avatar--sm" aria-hidden="true">캘</span></span><span class="ui-list__body"><span class="ui-list__title">캘린더</span></span></button></li>
+          <li><button type="button" class="ui-list__row"><span class="ui-list__leading"><span class="ui-avatar ui-avatar--sm" aria-hidden="true">파</span></span><span class="ui-list__body"><span class="ui-list__title">파일로 저장</span></span></button></li>
+          <li><button type="button" class="ui-list__row"><span class="ui-list__leading"><span class="ui-avatar ui-avatar--sm" aria-hidden="true">인</span></span><span class="ui-list__body"><span class="ui-list__title">인쇄</span></span></button></li>
+          <li><button type="button" class="ui-list__row"><span class="ui-list__leading"><span class="ui-avatar ui-avatar--sm" aria-hidden="true">이</span></span><span class="ui-list__body"><span class="ui-list__title">이지원</span></span></button></li>
+          <li><button type="button" class="ui-list__row"><span class="ui-list__leading"><span class="ui-avatar ui-avatar--sm" aria-hidden="true">박</span></span><span class="ui-list__body"><span class="ui-list__title">박서준</span></span></button></li>
+          <li><button type="button" class="ui-list__row"><span class="ui-list__leading"><span class="ui-avatar ui-avatar--sm" aria-hidden="true">김</span></span><span class="ui-list__body"><span class="ui-list__title">김하늘</span></span></button></li>
+          <li><button type="button" class="ui-list__row"><span class="ui-list__leading"><span class="ui-avatar ui-avatar--sm" aria-hidden="true">최</span></span><span class="ui-list__body"><span class="ui-list__title">최민재</span></span></button></li>
+          <li><button type="button" class="ui-list__row"><span class="ui-list__leading"><span class="ui-avatar ui-avatar--sm" aria-hidden="true">정</span></span><span class="ui-list__body"><span class="ui-list__title">정유진</span></span></button></li>
+          <li><button type="button" class="ui-list__row"><span class="ui-list__leading"><span class="ui-avatar ui-avatar--sm" aria-hidden="true">한</span></span><span class="ui-list__body"><span class="ui-list__title">한도윤</span></span></button></li>
+          <li><button type="button" class="ui-list__row"><span class="ui-list__leading"><span class="ui-avatar ui-avatar--sm" aria-hidden="true">오</span></span><span class="ui-list__body"><span class="ui-list__title">오세아</span></span></button></li>
+          <li><button type="button" class="ui-list__row"><span class="ui-list__leading"><span class="ui-avatar ui-avatar--sm" aria-hidden="true">강</span></span><span class="ui-list__body"><span class="ui-list__title">강태양</span></span></button></li>
+          <li><button type="button" class="ui-list__row"><span class="ui-list__leading"><span class="ui-avatar ui-avatar--sm" aria-hidden="true">윤</span></span><span class="ui-list__body"><span class="ui-list__title">윤서아</span></span></button></li>
+          <li><button type="button" class="ui-list__row"><span class="ui-list__leading"><span class="ui-avatar ui-avatar--sm" aria-hidden="true">임</span></span><span class="ui-list__body"><span class="ui-list__title">임주원</span></span></button></li>
+          <li><button type="button" class="ui-list__row"><span class="ui-list__leading"><span class="ui-avatar ui-avatar--sm" aria-hidden="true">송</span></span><span class="ui-list__body"><span class="ui-list__title">송지호</span></span></button></li>
+          <li><button type="button" class="ui-list__row"><span class="ui-list__leading"><span class="ui-avatar ui-avatar--sm" aria-hidden="true">문</span></span><span class="ui-list__body"><span class="ui-list__title">문채원</span></span></button></li>
+          <li><button type="button" class="ui-list__row"><span class="ui-list__leading"><span class="ui-avatar ui-avatar--sm" aria-hidden="true">배</span></span><span class="ui-list__body"><span class="ui-list__title">배현우</span></span></button></li>
+        </ul>
+      </div>
     </section>
   </dialog>
 
-  <dialog class="ui-bottom-sheet ui-bottom-sheet--adaptive" id="pv-view" data-ui="bottom-sheet" data-snap="half" aria-labelledby="pv-view-title">
+  <dialog class="ui-bottom-sheet ui-bottom-sheet--adaptive" id="view" data-ui="bottom-sheet" data-snap="half" aria-labelledby="view-title">
     <section class="ui-bottom-sheet__panel">
       <button type="button" class="ui-bottom-sheet__grabber"></button>
       <div class="ui-bottom-sheet__head">
-        <h2 class="ui-bottom-sheet__title" id="pv-view-title">보기 설정</h2>
+        <h2 class="ui-bottom-sheet__title" id="view-title">보기 설정</h2>
         <button type="button" class="ui-bottom-sheet__close" aria-label="닫기" data-ui-close><i class="ui-icon" data-icon="x"></i></button>
       </div>
       <div class="ui-bottom-sheet__body">
         <div class="pv-opt">
-          <label style="display:flex;gap:var(--space-8);align-items:center"><input type="checkbox" checked> 완료한 항목 보이기</label>
-          <label style="display:flex;gap:var(--space-8);align-items:center"><input type="checkbox"> 담당자 이름 보이기</label>
+          <label class="ui-check"><input type="checkbox" checked><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span>완료한 항목 보이기</span></label>
+          <label class="ui-check"><input type="checkbox"><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span>담당자 이름 보이기</span></label>
           <button type="button" class="ui-btn ui-btn--primary" data-ui-close>적용</button>
         </div>
       </div>
@@ -59,18 +78,11 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
   </dialog>
 </div>
 <script>
-(() => {
-  const names = ["링크 복사", "메일", "메시지", "메모", "캘린더", "파일로 저장", "인쇄", "이지원", "박서준", "김하늘", "최민재", "정유진", "한도윤", "오세아", "강태양", "윤서아", "임주원", "송지호", "문채원", "배현우"];
-  const ul = document.getElementById("pv-share-list"), out = document.getElementById("pv-out");
-  names.forEach(n => {
-    const li = document.createElement("li"), b = document.createElement("button");
-    b.type = "button"; b.className = "pv-item";
-    const a = document.createElement("span"); a.className = "ui-avatar ui-avatar--sm"; a.setAttribute("aria-hidden", "true"); a.textContent = n.charAt(0);
-    b.appendChild(a); b.appendChild(document.createTextNode(n));
-    b.addEventListener("click", () => { out.textContent = `${n}(으)로 공유했습니다.`; Armatura.bottomSheet.close("pv-share"); });
-    li.appendChild(b); ul.appendChild(li);
-  });
-})();
+/* 미리보기 결과 칸: 고른 곳을 적고 시트를 닫는다 */
+document.querySelectorAll("#share-list .ui-list__row").forEach(b => b.addEventListener("click", () => {
+  document.getElementById("pv-out").textContent = `${b.querySelector(".ui-list__title").textContent}(으)로 공유했습니다.`;
+  Armatura.bottomSheet.close("share");
+}));
 </script>
 </body>
 </html>

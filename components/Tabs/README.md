@@ -54,7 +54,7 @@
 - 개수 배지는 숫자만 넣는다.
 
 ```html
-<div class="ui-tabs" style="inline-size: 300px">
+<div class="ui-tabs" style="inline-size: min(100%, 300px)">
   <div class="ui-tabs__list" role="tablist" aria-label="프로젝트 보기">
     <button type="button" class="ui-tabs__tab" role="tab" aria-selected="true">개요</button>
     <button type="button" class="ui-tabs__tab" role="tab" aria-selected="false" tabindex="-1">작업 <span class="ui-badge ui-badge--count">12</span></button>
@@ -71,7 +71,7 @@
 - 꺼진 탭을 `opacity`로 흐리지 않는다.
 
 ```html
-<div class="ui-tabs" style="inline-size: 300px">
+<div class="ui-tabs" style="inline-size: min(100%, 300px)">
   <div class="ui-tabs__list" role="tablist" aria-label="프로젝트 보기">
     <button type="button" class="ui-tabs__tab" role="tab" aria-selected="true">개요</button>
     <button type="button" class="ui-tabs__tab" role="tab" aria-selected="false" tabindex="-1">계정 설정</button>

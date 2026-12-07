@@ -69,7 +69,7 @@
 - 아이콘은 선 아이콘 한 벌에서 고른다. 현재 항목은 색과 굵기가 함께 바뀐다.
 
 ```html
-<nav class="ui-sidebar" aria-label="주 메뉴" style="inline-size: 240px">
+<nav class="ui-sidebar" aria-label="주 메뉴" style="inline-size: min(100%, 240px)">
   <ul class="ui-sidebar__list">
     <li><a class="ui-sidebar__item" href="#" aria-current="page"><i class="ui-icon" data-icon="house" data-weight="fill"></i><span class="ui-sidebar__label">홈</span></a></li>
     <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="folder"></i><span class="ui-sidebar__label">프로젝트</span></a></li>
@@ -85,7 +85,7 @@
 - 선택 표시를 클래스로 따로 만들지 않는다.
 
 ```html
-<nav class="ui-sidebar" aria-label="주 메뉴" style="inline-size: 240px">
+<nav class="ui-sidebar" aria-label="주 메뉴" style="inline-size: min(100%, 240px)">
   <ul class="ui-sidebar__list">
     <li><a class="ui-sidebar__item" href="#" aria-current="page"><i class="ui-icon" data-icon="house" data-weight="fill"></i><span class="ui-sidebar__label">홈</span><span class="ui-badge ui-badge--count">12</span></a></li>
     <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="folder"></i><span class="ui-sidebar__label">프로젝트</span><span class="ui-badge ui-badge--count">8</span></a></li>

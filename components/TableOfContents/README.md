@@ -67,7 +67,7 @@ Armatura.toc.fromHeadings(toc, document.getElementById("view"));
 - 절이 둘 이하인 쪽에는 목차를 두지 않는다. `fromHeadings`가 돌려준 수가 2 이하이면 목차를 숨긴다.
 
 ```html
-<nav class="ui-toc" aria-label="이 쪽 목차" style="inline-size: 200px">
+<nav class="ui-toc" aria-label="이 쪽 목차" style="inline-size: min(100%, 200px)">
   <p class="ui-toc__title">이 쪽 목차</p>
   <ol class="ui-toc__list">
     <li><a class="ui-toc__link" href="#" aria-current="true">결제 수단 바꾸기</a></li>
@@ -83,7 +83,7 @@ Armatura.toc.fromHeadings(toc, document.getElementById("view"));
 - 지금 절 표시를 클래스로 따로 만들지 않는다. `aria-current`가 모양과 읽기를 함께 맡는다.
 
 ```html
-<nav class="ui-toc" aria-label="이 쪽 목차" style="inline-size: 200px">
+<nav class="ui-toc" aria-label="이 쪽 목차" style="inline-size: min(100%, 200px)">
   <p class="ui-toc__title">이 쪽 목차</p>
   <ol class="ui-toc__list">
     <li><a class="ui-toc__link" href="#" aria-current="true">결제 수단 바꾸기</a></li>

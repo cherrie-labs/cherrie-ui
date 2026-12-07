@@ -45,7 +45,7 @@
 - 색은 의미 토큰이 입혀 준다. 낱말이 상태를 말하게 둔다.
 
 ```html
-<div style="inline-size: 200px">
+<div style="inline-size: min(100%, 200px)">
   <p class="ui-text ui-text--clamp-2">주문하신 상품이 오늘 출발합니다. 도착 예정은 내일 오후이고, 받는 분이 없으면 문 앞에 둡니다.</p>
 </div>
 ```

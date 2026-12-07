@@ -60,7 +60,7 @@
 - 본문 아래가 탭 막대에 가리지 않게 `--fixed`를 쓸 때는 본문에 막대 높이만큼 여백을 둔다.
 
 ```html
-<nav class="ui-mobile-nav" aria-label="하단 메뉴" style="inline-size: 320px">
+<nav class="ui-mobile-nav" aria-label="하단 메뉴" style="inline-size: min(100%, 320px)">
   <a class="ui-mobile-nav__item" href="#" aria-current="page"><span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="house"></i></span><span class="ui-mobile-nav__label">홈</span></a>
   <a class="ui-mobile-nav__item" href="#"><span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="magnifying-glass"></i></span><span class="ui-mobile-nav__label">검색</span></a>
   <a class="ui-mobile-nav__item" href="#"><span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="heart"></i></span><span class="ui-mobile-nav__label">찜</span></a>
@@ -74,7 +74,7 @@
 - 선택 표시를 색만으로 하지 않는다(글자가 600으로 굵어지고 `aria-current`가 같이 간다).
 
 ```html
-<nav class="ui-mobile-nav" aria-label="하단 메뉴" style="inline-size: 320px">
+<nav class="ui-mobile-nav" aria-label="하단 메뉴" style="inline-size: min(100%, 320px)">
   <a class="ui-mobile-nav__item" href="#" aria-current="page"><span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="house"></i></span><span class="ui-mobile-nav__label">홈</span></a>
   <a class="ui-mobile-nav__item" href="#"><span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="magnifying-glass"></i></span><span class="ui-mobile-nav__label">검색</span></a>
   <a class="ui-mobile-nav__item" href="#"><span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="heart"></i></span><span class="ui-mobile-nav__label">찜</span></a>

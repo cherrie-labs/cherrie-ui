@@ -64,7 +64,7 @@
 - input을 `display: none`으로 숨기지 않는다. 키보드 포커스가 사라진다.
 
 ```html
-<div class="ui-stack ui-stack--4" style="inline-size: 240px">
+<div class="ui-stack ui-stack--4" style="inline-size: min(100%, 240px)">
   <span>보고서.pdf</span>
   <div class="ui-progress" role="progressbar" aria-label="보고서.pdf 올리는 중" aria-valuenow="73"><div class="ui-progress__bar" style="--_v: 73%"></div></div>
   <span class="ui-text ui-text--sm ui-text--muted">73% (추정)</span>

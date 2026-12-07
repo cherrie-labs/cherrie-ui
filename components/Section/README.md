@@ -73,7 +73,7 @@
 - 화면 제목(`h1`) 아래에서 제목 단계를 건너뛰지 않는다.
 
 ```html
-<section class="ui-section" aria-labelledby="dd-sec-155" style="inline-size: 320px">
+<section class="ui-section" aria-labelledby="dd-sec-155" style="inline-size: min(100%, 320px)">
   <div class="ui-section__header">
     <div class="ui-section__heading">
       <div class="ui-section__titleline">
@@ -93,7 +93,7 @@
 - 보조 문장을 두 줄 넘게 쓰지 않는다.
 
 ```html
-<section class="ui-section" aria-labelledby="dd-sec-b" style="inline-size: 320px">
+<section class="ui-section" aria-labelledby="dd-sec-b" style="inline-size: min(100%, 320px)">
   <div class="ui-section__header">
     <div class="ui-section__heading">
       <div class="ui-section__titleline">

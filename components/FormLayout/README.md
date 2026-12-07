@@ -53,7 +53,7 @@
 - 요약의 문구는 무엇이 잘못됐고 어떻게 고치는지 한 문장이다.
 
 ```html
-<div class="ui-stack ui-stack--12" style="inline-size: 280px">
+<div class="ui-stack ui-stack--12" style="inline-size: min(100%, 280px)">
   <div class="ui-alert ui-alert--danger" role="alert">
     <i class="ui-icon" data-icon="warning-circle"></i>
     <div class="ui-alert__body">

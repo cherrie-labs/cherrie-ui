@@ -57,7 +57,7 @@
 - 우선순위·완료일·PR을 따로 열로 늘리지 않는다. 끝 칸 하나가 상태에 맞는 값을 맡는다.
 
 ```html
-<div class="ui-row-list" style="--_cols: 28px minmax(0, 1fr) max-content max-content; inline-size: 320px">
+<div class="ui-row-list" style="--_cols: 28px minmax(0, 1fr) max-content max-content; inline-size: min(100%, 320px)">
   <ul class="ui-row-list__rows">
     <li class="ui-row-list__row">
       <span class="ui-row-list__mark" aria-label="열림"></span>

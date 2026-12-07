@@ -58,7 +58,7 @@
 - 전체 화면 메뉴는 막대 바깥(형제)에 둔다. 막대 안에 두면 막대 크기에 갇힌다.
 
 ```html
-<div class="ui-menu" role="menu" aria-label="제품" style="inline-size: 200px">
+<div class="ui-menu" role="menu" aria-label="제품" style="inline-size: min(100%, 200px)">
   <a class="ui-menu__item" role="menuitem" href="#"><span class="ui-menu__text">결제</span></a>
   <a class="ui-menu__item" role="menuitem" href="#"><span class="ui-menu__text">정산</span></a>
 </div>
@@ -70,7 +70,7 @@
 - 현재 페이지 표시를 색만으로 하지 않는다.
 
 ```html
-<header class="ui-top-nav" style="inline-size: 420px">
+<header class="ui-top-nav" style="inline-size: min(100%, 420px)">
   <div class="ui-top-nav__inner">
     <a class="ui-top-nav__brand" href="#">서비스 이름</a>
     <nav class="ui-top-nav__links" aria-label="주요 메뉴">

@@ -35,9 +35,14 @@
       <label class="ui-field__label" for="ti-12-in">12시간 표시 · 15분 간격</label>
       <input class="ui-input" id="ti-12-in" placeholder="오후 2:30">
     </div>
-    <div class="ui-field ui-time-input" id="ti-err" data-ui="time-input" data-example="오류" data-example-note="잘못된 값(25:70)을 넣고 Armatura.timeInput.get(id).validate() 를 부르면 오류 문구가 붙는다">
-      <label class="ui-field__label" for="ti-err-in">시작 시각</label>
-      <input class="ui-input" id="ti-err-in">
+    <div data-example="오류" data-example-note="잘못된 값(25:70)이 든 칸에 Armatura.timeInput.get(id).validate() 를 부르면 오류 문구가 붙는다">
+      <div class="ui-field ui-time-input" id="ti-err" data-ui="time-input">
+        <label class="ui-field__label" for="ti-err-in">시작 시각</label>
+        <input class="ui-input" id="ti-err-in" value="25:70">
+      </div>
+      <script data-example-script>
+      window.addEventListener("load", () => Armatura.timeInput.get("ti-err").validate());
+      </script>
     </div>
     <div class="ui-field ui-time-input" data-ui="time-input" data-value="09:00" data-example="꺼짐">
       <label class="ui-field__label" for="ti-dis-in">꺼짐</label>
@@ -56,8 +61,6 @@
     document.getElementById("ti-meet").addEventListener("ui-time-input:change", e => {
       out.textContent = `폼 값: meeting_time=${e.detail.value || "(비어 있음)"}`;
     });
-    document.getElementById("ti-err-in").value = "25:70";
-    Armatura.timeInput.get("ti-err").validate();
   });
 </script>
 </body>
