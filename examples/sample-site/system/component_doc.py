@@ -962,57 +962,117 @@ def api_tables(name, stems, own_blocks, readme_texts, token_names, token_kind, s
 
 # ── 구성 요소 표 ──
 # 원천 둘 가운데 하나에서만 만든다. 지어낸 이름·역할 글은 없다.
-#   1. README 에 부분 클래스(`__부분`)를 행 머리에 둔 표(머리가 「클래스·요소·부분 | 뜻·하는 일·역할·설명」)가 있으면 그 표의 부분 행.
+#   1. README 에 부분 클래스(`__부분`)를 행 머리에 둔 표(머리가 「클래스·요소·부분 | 뜻·하는 일·역할·설명」)가 있으면 그 표의 행.
+#      첫 칸이 클래스 이름(태그를 앞에 붙인 꼴 포함)만으로 된 행만 옮긴다. 속성 선택자가 든 행(상태: `tbody[aria-busy="true"]`)과
+#      첫 칸에 설명 글이 붙은 행(「`td.ui-table__primary`와 같은 행의 …」)은 부분이 아니라 쓰는 법이라 뺀다.
+#      `ui-table__truncate` 같은 도우미 클래스도 BEM 부분(`__`)이라 남긴다.
 #   2. 없으면 「마크업」 절의 html 코드 블록. 자기 블록의 부분 클래스(ui-x__y)를 나온 차례로, 부분 안 부분은 한 단계 들여 적는다.
-#      이름 칸은 README 가 그 부분을 「이름(`__부분`)」 꼴로 부른 낱말, 역할 칸은 그 부분이 주어인 README 문장(「`__foot`은 …」)이다.
-# 이름이나 역할이 있는 부분이 둘 미만이면 표를 만들지 않는다(이름만 늘어놓은 표는 미리보기 코드와 다를 것이 없다).
-# 이름도 역할도 없는 부분은 빈 칸(—)으로 두고 행은 남긴다(안에 든 관계를 보이려고).
+#      코드에 없어도 README 「부분:」 목록에 있거나 README 가 이름·역할을 준 자기 부분은 끝에 더한다(깊이 0, 요소 칸 —).
+#      이름 칸은 README 가 그 부분을 「이름(`__부분`)」·「이름은 `__부분`이다」 꼴로 부른 낱말이다(표 칸·번호 목록의 글에서도 찾는다).
+#      역할 칸은 그 부분이 주어인 문장(「`__foot`은 …」 「발(`__foot`)은 …」)이나 그 부분을 정의하는 문장(「날짜 구분은 `ui-chat__day`」),
+#      없으면 이 부품의 부분 가운데 그 부분 하나만 부르는 문장을 「언급」으로 적는다.
+#      문장 원천은 README 문단과 글머리표 항목뿐이다. 표 칸(좁은 폭 동작 표 등)과 번호 목록(순서를 말한다)의 조각은 쓰지 않는다.
+#   줄인 이름(`__foot`)은 그 접미사를 가진 자기 부분이 하나뿐이고, 부품 블록이 하나이거나 그 부분이 주된 블록(코드에 먼저 나온 블록)의 것일 때 그 부분이다.
+# 이름이나 역할이 있는 부분이 둘 미만이거나, 이름도 역할도 없는 행이 절반을 넘으면 표를 만들지 않는다(구성 메모 목록만 남는다).
 ANATOMY_HEADS = ("클래스", "요소", "부분")
 ANATOMY_ROLE_HEADS = ("뜻", "하는 일", "역할", "설명", "내용")
 ANATOMY_MIN = 2
+ANATOMY_EMPTY_MAX = 0.5
 LISTING = re.compile(r"^\s*부분\s*[:：]")
 # 「서랍 안 사이드바(`…`)」처럼 앞 낱말이 자리를 말하는 꼴은 뒤 낱말만 이름이다
 PLACE_WORDS = {"안", "밖", "위", "아래", "옆", "뒤", "앞", "속", "끝의", "각"}
 PARTICLE_END = re.compile(r"(은|는|이|가|을|를|의|에|와|과|로|도|만|고|며|면|서|다|해|한|된|인|게|어|아|여)$")
+# README 표 첫 칸의 클래스 하나: `ui-table__sub` · `tr.ui-table__detail` · `__node--store` · `--external`
+TABLE_CLASS = re.compile(r"(?:[a-z]+\.)?(?:ui-[a-z0-9-]+)?(?:__|--)[a-z0-9-]+(?:__[a-z0-9-]+)?(?:--[a-z0-9-]+)?|(?:[a-z]+\.)?ui-[a-z0-9-]+")
 
 
-def _part_code(part, short_ok):
+def anatomy_texts(sections, intro):
+    """구성 요소 표의 이름·역할을 찾을 README 문장 원천: 문단, 글머리표 항목과 그 글머리표 하위 항목. 표 칸과 번호 목록은 뺀다."""
+    out = []
+
+    def take(blocks):
+        for b in blocks:
+            if b["t"] == "p":
+                out.append(b["text"])
+            elif b["t"] == "ul":
+                for it in b["items"]:
+                    out.append(it["text"])
+                    if not it.get("subOrdered"):
+                        out.extend(it["sub"])
+    for _title, body in sections:
+        take(parse_blocks(body))
+    take(intro)
+    return out
+
+
+def _short_ok(part, parts, primary=""):
+    """줄인 이름(`__foot`)이 이 부분 하나만 가리키는가. 자기 부분 가운데 그 접미사가 하나뿐이고, 부품의 블록이 하나이거나
+    그 부분이 주된 블록(「마크업」 코드에 먼저 나온 블록, Chat 의 ui-chat)의 것일 때다.
+    블록이 여럿인 부품의 README 는 다른 블록이나 다른 부품의 같은 이름 부분도 줄여 부른다(Page 의 `__row` 는 FormLayout 의 줄이다)."""
+    tail = part.split("__", 1)[1]
+    if sum(1 for p in parts if p.split("__", 1)[1] == tail) != 1:
+        return False
+    return len({p.split("__")[0] for p in parts}) == 1 or part.split("__")[0] == primary
+
+
+def _part_code(part, short_ok, variants=True):
     """README 가 부분 하나만 부르는 `코드` 꼴: `ui-card__foot` · `.ui-card__foot` · `a.ui-list__row` · 변형 붙은 꼴, short_ok 이면 `__foot` 도."""
     names = [re.escape(part)]
     if short_ok:
         names.append(re.escape("__" + part.split("__", 1)[1]))
-    return r"`(?:[a-z]+)?\.?(?:" + "|".join(names) + r")(?:--[a-z0-9-]+)?(?:\[[^\]`]*\])?`"
+    tail = r"(?:--[a-z0-9-]+)?(?:\[[^\]`]*\])?" if variants else ""
+    return r"`(?:[a-z]+)?\.?(?:" + "|".join(names) + r")" + tail + "`"
+
+
+def _name_words(words):
+    words = words.split(" ")
+    if len(words) == 3:  # 「한 줄 설명」: 앞 수 관형사는 낱말과 한 이름이다
+        return " ".join(words) if not PARTICLE_END.search(words[1]) else " ".join(words[2:])
+    if len(words) == 2 and (words[0] in PLACE_WORDS or PARTICLE_END.search(words[0]) or not re.fullmatch(r"[가-힣]+", words[0])):
+        words = words[1:]
+    return " ".join(words)
+
+
+def _define_pat(part, short_ok):
+    """「날짜 구분은 `ui-chat__day`」「근거는 `ui-chat__cite` 단추다」처럼 낱말이 그 부분을 정의하는 꼴. 변형 붙은 꼴(`--success`)은 아니다."""
+    return re.compile(r"(?:^|(?<=[\s(「,]))((?:[가-힣]+ )?[가-힣]+(?:·[가-힣]+)*)(?:은|는) " + _part_code(part, short_ok, variants=False)
+                      + r"(?=(?:이)?다(?:\.|\s|$)|,| [가-힣]+(?:이)?다(?:\.|$))")
 
 
 def part_name(texts, part, short_ok):
-    """「발(`__foot`)」「가격(`ui-card__price`)은」처럼 괄호 안이 이 부분의 코드 하나뿐인 자리의 앞 낱말(둘까지)."""
+    """「발(`__foot`)」「가격(`ui-card__price`)은」처럼 괄호 안이 이 부분의 코드 하나뿐인 자리의 앞 낱말(둘까지),
+    없으면 「날짜 구분은 `ui-chat__day`」처럼 그 부분을 정의하는 낱말."""
     code = _part_code(part, short_ok)
-    pat = re.compile(r"(?:^|(?<=[\s(「,]))((?:[가-힣A-Za-z]+ )?[가-힣]+(?:·[가-힣]+)*)\(" + code + r"(?:,[^)`]*)?\)")
+    pat = re.compile(r"(?:^|(?<=[\s(「,]))((?:(?:한|두|세|네) )?(?:[가-힣A-Za-z]+ )?[가-힣]+(?:·[가-힣]+)*)\(" + code + r"(?:,[^)`]*)?\)")
     for t in texts:
-        for m in pat.finditer(t):
-            words = m.group(1).split(" ")
-            if len(words) == 2 and (words[0] in PLACE_WORDS or PARTICLE_END.search(words[0]) or not re.fullmatch(r"[가-힣]+", words[0])):
-                words = words[1:]
-            return " ".join(words)
+        m = pat.search(t)
+        if m:
+            return _name_words(m.group(1))
+    define = _define_pat(part, short_ok)
+    for t in texts:
+        m = define.search(t)
+        if m:
+            return _name_words(m.group(1))
     return ""
 
 
-def part_role(texts, part, short_ok, parts=()):
-    """그 부분의 역할을 말하는 README 문장. 먼저 그 부분이 주어인 문장(「`__foot`은 …」「발(`__foot`)은 …」),
-    없으면 이 부품의 부분 가운데 그 부분 하나만 부르는 문장이다. 「부분: …」처럼 이름만 늘어놓은 문장은 쓰지 않는다."""
+def part_role(texts, part, short_ok, parts=(), primary=""):
+    """(문장, 종류). 종류 role 은 그 부분이 주어인 문장(「`__foot`은 …」「발(`__foot`)은 …」)이나 정의하는 문장(「날짜 구분은 `ui-chat__day`」),
+    mention 은 이 부품의 부분 가운데 그 부분 하나만 부르는 문장이다. 「부분: …」처럼 이름만 늘어놓은 문장은 쓰지 않는다."""
     code = _part_code(part, short_ok)
     # 「`__foot`은」 「`__foot`(설명)은」 「발(`__foot`)은」
     subject = re.compile(code + r"(?:\([^)]*\))?\)?(?:은|는|이|가)(?=\s|$)")
+    define = _define_pat(part, short_ok)
     plain = re.compile(code)
-    others = [re.compile(_part_code(p, short_ok)) for p in parts if p != part]
+    others = [re.compile(_part_code(p, _short_ok(p, parts, primary))) for p in parts if p != part]
     cands = [s.strip() for t in texts for s in sentences(t) if not LISTING.match(s)]
     for s in cands:
-        if subject.search(s):
-            return s
+        if subject.search(s) or define.search(s):
+            return s, "role"
     for s in cands:
         if plain.search(s) and not any(o.search(s) for o in others):
-            return s
-    return ""
+            return s, "mention"
+    return "", ""
 
 
 def _code_parts(code, parts):
@@ -1036,53 +1096,202 @@ def _code_parts(code, parts):
     return out
 
 
-def anatomy_table(sections, own_classes, texts):
-    """구성 요소 표 {source, rows} 또는 None. README 표면 rows 가 [{cell, text}], 마크업이면 [{part, tag, depth, name, text}]."""
-    parts = {c.split("--")[0] for c in own_classes if "__" in c}
+def _table_row_classes(cell):
+    """README 표 첫 칸이 클래스 이름만으로 되어 있으면 그 이름들, 아니면 None(상태 선택자·설명 글이 든 행)."""
+    codes = re.findall(r"`([^`]+)`", cell)
+    rest = re.sub(r"`[^`]+`", "", cell)
+    if not codes or re.sub(r"[\s·,]", "", rest) or not all(TABLE_CLASS.fullmatch(c) for c in codes):
+        return None
+    if "__" not in codes[0]:
+        return None
+    return codes
+
+
+def _listed_parts(texts, parts, primary=""):
+    """README 「부분: `ui-card__head` · …」 목록에 든 자기 부분, 적힌 차례."""
+    out = []
+    for t in texts:
+        for s in sentences(t):
+            if not LISTING.match(s):
+                continue
+            for code in re.findall(r"`([^`]+)`", s):
+                code = re.sub(r"^[a-z]+\.|^\.", "", code)
+                hit = code if code in parts else next((p for p in parts if code.startswith("__") and p.endswith(code) and _short_ok(p, parts, primary)), None)
+                if hit and hit not in out:
+                    out.append(hit)
+    return out
+
+
+def anatomy_table(sections, own_classes, texts, name_texts=None):
+    """구성 요소 표 {source, rows} 또는 None.
+    README 표면 head 와 rows [{cell, text, classes}], 마크업이면 rows [{part, tag, depth, name, text, kind}](kind 는 role·mention·빈 값)."""
+    parts = sorted({c.split("--")[0] for c in own_classes if "__" in c})
     if not parts:
         return None
     # 1. README 의 부분 표
+    block_name = {p.split("__")[0] for p in parts}
+    one_block = next(iter(block_name)) if len(block_name) == 1 else ""
     for title, body in sections:
         for b in parse_blocks(body):
             if b["t"] != "table" or len(b["head"]) < 2 or b["head"][0].strip() not in ANATOMY_HEADS or b["head"][1].strip() not in ANATOMY_ROLE_HEADS:
                 continue
-            rows = [r for r in b["rows"] if "__" in r[0] and len(r) > 1]
+            rows = []
+            for r in b["rows"]:
+                if len(r) < 2:
+                    continue
+                codes = _table_row_classes(r[0])
+                if codes is None:
+                    continue
+                # 복사 값은 태그를 뗀 클래스 이름. 줄인 이름(`__node`)은 블록이 하나인 부품에서 온 이름으로 채운다
+                copy = []
+                for code in codes:
+                    cls = re.sub(r"^[a-z]+\.", "", code)
+                    if cls.startswith("__") and one_block:
+                        cls = one_block + cls
+                    copy.append({"show": code, "copy": cls})
+                rows.append({"cell": r[0], "text": r[1], "classes": copy})
             if len(rows) >= ANATOMY_MIN:
-                return {"source": f"README 「{title}」 절의 표", "head": b["head"][:2], "rows": [{"cell": r[0], "text": r[1]} for r in rows]}
-    # 2. 마크업 코드 블록. 줄인 이름(`__foot`)은 블록이 하나인 부품에서만 이 부품의 부분이다(Page 의 `__row` 는 여러 블록에 있다)
-    short_ok = len({p.split("__")[0] for p in parts}) == 1
+                return {"source": f"README 「{title}」 절의 표", "head": b["head"][:2], "rows": rows}
+    # 2. 마크업 코드 블록
     found = []
     for title, body in sections:
         if title != "마크업":
             continue
         for b in parse_blocks(body):
             if b["t"] == "code" and b["lang"] == "html":
-                for p, tag, depth in _code_parts(b["text"], parts):
+                for p, tag, depth in _code_parts(b["text"], set(parts)):
                     if p not in [f[0] for f in found]:
                         found.append((p, tag, depth))
-    rows = [{"part": p, "tag": tag, "depth": min(depth, 3), "name": part_name(texts, p, short_ok), "text": part_role(texts, p, short_ok, parts)}
-            for p, tag, depth in found]
+
+    primary = found[0][0].split("__")[0] if found else ""
+
+    def row(p, tag, depth):
+        ok = _short_ok(p, parts, primary)
+        text, kind = part_role(texts, p, ok, parts, primary)
+        return {"part": p, "tag": tag, "depth": min(depth, 3), "name": part_name(name_texts or texts, p, ok), "text": text, "kind": kind}
+    rows = [row(p, tag, depth) for p, tag, depth in found]
+    have = {r["part"] for r in rows}
+    # 코드에 없는 부분: README 「부분:」 목록에 있는 것, 그다음 README 가 이름·역할을 준 것(이름 차례)
+    for p in _listed_parts(texts, parts, primary):
+        if p not in have:
+            rows.append(row(p, "", 0))
+            have.add(p)
+    for p in parts:
+        if p not in have:
+            r = row(p, "", 0)
+            if r["name"] or r["kind"] == "role":
+                rows.append(r)
+                have.add(p)
     told = [r for r in rows if r["name"] or r["text"]]
-    if len(told) < ANATOMY_MIN:
+    if len(told) < ANATOMY_MIN or len(rows) - len(told) > len(rows) * ANATOMY_EMPTY_MAX:
         return None
     # 이름·역할이 없는 부분도 행으로 둔다. 감싸는 부분을 빼면 들여쓰기(안에 든 관계)가 읽히지 않는다
     return {"source": "README 「마크업」 절의 코드와 문장", "rows": rows}
 
 
+def anatomy_notes(items, table):
+    """구성 메모: 표가 있으면 「부분:」 목록 문장과 표의 역할 칸에 들어간 문장을 문장 단위로 뺀다. 남은 글이 없는 항목은 지운다."""
+    if not table:
+        return items
+    used = {(r.get("text") or "").strip() for r in table["rows"]} - {""}
+    out = []
+    for it in items:
+        if LISTING.match(it["text"]):
+            continue
+        whole = sentences(it["text"])
+        kept = [s for s in whole if s.strip() not in used]
+        if not kept and not it.get("sub"):
+            continue
+        if len(kept) == len(whole):
+            out.append(it)
+            continue
+        # 뺀 문장이 부른 부분 이름은 이름표 줄(parts)로 이어 받는다. 남은 문장만으로는 어느 부분 이야기인지 흐려진다
+        gone = " ".join(s for s in whole if s.strip() in used)
+        names = []
+        for code in re.findall(r"`([^`]+)`", gone):
+            for v in re.findall(r"(?:ui-[a-z0-9-]+)?__[a-z0-9-]+", code):
+                if v not in names:
+                    names.append(v)
+        out.append({**it, "text": " ".join(s.strip() for s in kept), "parts": names})
+    return out
+
+
 # ── 색 대비 ──
-# 부품 CSS(자기 파일)가 읽는 색 토큰 가운데 scripts/check_contrast.py 의 pairs() 가 재는 쌍. 글자·선 색과 바탕 색이 모두
-# 그 부품 CSS 에 나오는 쌍만 고른다. 값은 같은 계산식(tokens_lib.contrast)으로 기본 프리셋의 두 테마에서 잰다.
+# 부품의 CSS 규칙이 읽는 색 토큰 가운데 scripts/check_contrast.py 의 pairs() 가 짝으로 재는 조합.
+# 규칙의 몫: 주어 조각의 첫 클래스 블록이 다른 부품의 블록이면 그 부품 몫이다(tooltip.css 의 `.ui-kbd` 는 Kbd).
+# 다른 부품 클래스 안에서 꾸미는 문맥 규칙(`.ui-tooltip .ui-kbd`)과 클래스가 없는 규칙은 그 파일 부품의 몫이다.
+# 글자·선 토큰과 바탕 토큰이 같은 부품 규칙에 나오면 짝으로 넣는다(두 색이 실제로 한 자리에서 겹치는지는 보지 않는다).
+# 글자·선 토큰의 짝 바탕이 그 부품 규칙에 하나도 없으면 쪽 바탕(PAGE_BG) 위에서 잰다(page: true).
+# 값은 같은 계산식(tokens_lib.contrast)으로 기본 프리셋의 두 테마에서 잰다.
 WCAG = {4.5: ("1.4.3", "글자 대비(최소)"), 3: ("1.4.11", "텍스트 아닌 대비")}
+PAGE_BG = ("bg", "surface")
+CSS_RULE = re.compile(r"([^{}]+)\{([^{}]*)\}")
+CLASS_SEL = re.compile(r"\.(ui-[a-z0-9_-]+)")
+
+
+def _block(cls):
+    return re.split(r"__|--", cls.rstrip("-"))[0]
+
+
+def rule_owners(prelude):
+    """규칙 선택자마다 몫: 주어 조각 첫 클래스의 블록, 문맥 규칙·클래스 없는 규칙은 None(파일 몫)."""
+    p = re.sub(r"\([^()]*(?:\([^()]*\)[^()]*)*\)", "", prelude)
+    owners = set()
+    for sel in p.split(","):
+        bits = [x for x in re.split(r"[\s>+~]+", sel.strip()) if x]
+        at = next((i for i in range(len(bits) - 1, -1, -1) if CLASS_SEL.search(bits[i])), None)
+        if at is None or CLASS_SEL.search(" ".join(bits[:at])):
+            owners.add(None)
+        else:
+            owners.add(_block(CLASS_SEL.findall(bits[at])[0]))
+    return owners
+
+
+def css_rule_index(css_dir):
+    """src/css 의 가장 안쪽 규칙마다 (파일 줄기, 몫 집합, 읽는 토큰). @media 안 규칙도 든다."""
+    out = []
+    for f in sorted(Path(css_dir).glob("*.css")):
+        css = re.sub(r"/\*.*?\*/", "", f.read_text(), flags=re.S)
+        for m in CSS_RULE.finditer(css):
+            prelude = m.group(1).strip()
+            if not prelude or prelude.startswith("@"):
+                continue
+            toks = VAR.findall(m.group(2))
+            if toks:
+                out.append((f.stem, rule_owners(prelude), toks))
+    return out
+
+
+def rule_tokens(rules, stems, blocks, claimed, keep):
+    """이 부품 몫 규칙이 읽는 토큰(keep 에 든 것만, 처음 나온 차례). claimed 는 어느 부품이든 미리보기에서 쓴 블록."""
+    used = []
+    for stem, owners, toks in rules:
+        mine = any((o in blocks) if (o is not None and o in claimed) else (stem in stems) for o in owners)
+        if mine:
+            used += [t for t in toks if t in keep and t not in used]
+    return used
 
 
 def contrast_rows(color_tokens, pairs, measure):
     used = set(color_tokens)
     out, seen = [], set()
+
+    def put(fg, bg, need, page):
+        seen.add((fg, bg))
+        sc, title = WCAG.get(need, ("", ""))
+        out.append({"fg": fg, "on": bg, "need": need, "wcag": sc, "wcagTitle": title, "page": page, **measure(fg, bg)})
     for fg, bg, need in pairs:
         if fg in used and bg in used and (fg, bg) not in seen:
-            seen.add((fg, bg))
-            sc, title = WCAG.get(need, ("", ""))
-            out.append({"fg": fg, "on": bg, "need": need, "wcag": sc, "wcagTitle": title, **measure(fg, bg)})
+            put(fg, bg, need, False)
+    partners = {}
+    for fg, bg, need in pairs:
+        partners.setdefault(fg, []).append((bg, need))
+    for fg in [p[0] for p in pairs]:
+        if fg not in used or any(bg in used for bg, _ in partners[fg]):
+            continue
+        for bg, need in partners[fg]:
+            if bg in PAGE_BG and (fg, bg) not in seen:
+                put(fg, bg, need, True)
     return out
 
 
@@ -1240,9 +1449,10 @@ def component_doc(name, source, preview_html, names, marks, stems, helpers):
 
     readme_all = readme_texts + [b["text"] for b in intro if b["t"] == "p"]
     doc["api"] = helpers["api"](name, stems, marks.get("blocks", set()), readme_all)
-    doc["parts"] = anatomy_table(sections, [c["name"] for c in doc["api"]["classes"]], readme_all)
+    doc["parts"] = anatomy_table(sections, [c["name"] for c in doc["api"]["classes"]], anatomy_texts(sections, intro), readme_all)
+    doc["anatomy"] = anatomy_notes(doc["anatomy"], doc["parts"])
     if "contrast" in helpers:
-        doc["contrast"] = helpers["contrast"]([t["name"] for t in doc["api"]["tokens"]])
+        doc["colorTokens"], doc["contrast"] = helpers["contrast"](stems, marks.get("blocks", set()))
     examples, problems = preview_examples(preview_html)
     own_classes = {c["name"] for c in doc["api"]["classes"]}
     own_attrs = {a["name"] for a in doc["api"]["attributes"]}

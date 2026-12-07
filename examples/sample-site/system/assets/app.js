@@ -385,8 +385,20 @@
         empty.textContent = total ? "" : `「${input.value.trim()}」에 맞는 컴포넌트가 없다.`;
         status.textContent = total ? `컴포넌트 ${total}개` : empty.textContent;
       }
-      input.addEventListener("input", apply);
+      /* 휴대폰 메뉴(서랍) 안에서는 칸이 목록 중간쯤에 있다. 칸에 들어가거나 글자를 치면 서랍 본문을 굴려 칸을 맨 위에 둔다.
+         결과는 칸 바로 아래에 붙으므로 첫 결과도 함께 보이고, 가상 키보드가 아래를 가려도 칸이 남는다 */
+      const scroller = box.closest(".ui-drawer__body");
+      function pinTop() {
+        if (!scroller) return;
+        const top = scroller.scrollTop + box.getBoundingClientRect().top - scroller.getBoundingClientRect().top;
+        /* 포커스 윤곽이 서랍 머리에 잘리지 않게 한 칸(8px) 띄운다 */
+        scroller.scrollTop = Math.max(0, top - 8);
+      }
+      input.addEventListener("focus", pinTop);
+      input.addEventListener("input", () => { apply(); pinTop(); });
       input.addEventListener("keydown", e => {
+        /* 한글 입력기의 조합 중 키(조합을 끝내는 Enter 등)는 거르기 칸 단축키로 받지 않는다 */
+        if (e.isComposing || e.keyCode === 229) return;
         const links = visibleLinks();
         if (e.key === "ArrowDown" && active && links.length) { e.preventDefault(); links[0].focus(); }
         else if (e.key === "Enter" && active && links.length) { e.preventDefault(); location.href = links[0].href; }

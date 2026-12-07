@@ -20,7 +20,7 @@ from check_contrast import pairs  # noqa: E402
 from build_catalog import GROUP_KO, GROUP_ORDER  # noqa: E402
 from usage import block, components_in, used_in, own_stems  # noqa: E402
 from build_dist import subject_classes  # noqa: E402
-from component_doc import api_tables, changelog_entries, component_doc, contrast_rows, when_issues  # noqa: E402
+from component_doc import api_tables, changelog_entries, component_doc, contrast_rows, css_rule_index, rule_tokens, when_issues  # noqa: E402
 from guides import build as guides  # noqa: E402
 from density import role_tokens  # noqa: E402
 
@@ -158,14 +158,21 @@ def components():
     base = load()
     tokens = token_table(base)
     pair_list = list(pairs())
+    rule_index = css_rule_index(ROOT / "src" / "css")
+    claimed = set().union(*(m["blocks"] for m in marks.values()))
+    color_names = {n for n, v in tokens.items() if v["kind"] == TOKEN_KIND["color"]}
+
+    def contrast_pack(used):
+        return used, contrast_rows(used, pair_list, lambda fg, bg: {t: round(contrast(fg, bg, t, base), 2) for t in themes(base)})
     entries = changelog_entries()
     docs = {}
     helpers = {
         "api": lambda n, stems, blocks, texts: api_tables(n, stems, blocks, texts, set(tokens), lambda v: tokens[v]["kind"],
                                                           subject_classes, block),
         "changes": entries,
-        # 접근성 절의 대비 표: check_contrast.py 의 pairs() 를 같은 계산식으로 기본 프리셋 두 테마에서 잰다
-        "contrast": lambda used: contrast_rows(used, pair_list, lambda fg, bg: {t: round(contrast(fg, bg, t, base), 2) for t in themes(base)}),
+        # 접근성 절의 대비 표: 부품 몫 CSS 규칙이 읽는 색 토큰(component_doc.rule_tokens)의 조합 가운데 check_contrast.py 의 pairs() 에 든 것.
+        # 같은 계산식으로 기본 프리셋 두 테마에서 잰다. (색 토큰, 대비 행)을 돌려준다
+        "contrast": lambda stems, blocks: contrast_pack(rule_tokens(rule_index, stems, blocks, claimed, color_names)),
     }
     for e in out:
         e["usedIn"] = usage[e["name"]]  # None 이면 셀 표지(자기 클래스·data-ui·API)가 없는 컴포넌트

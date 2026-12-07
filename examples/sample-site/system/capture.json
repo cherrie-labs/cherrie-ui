@@ -82,9 +82,9 @@
       "note": "상세 접근성과 키보드: README 「키보드:」 문장을 쪼갠 키 표(Kbd)"
     },
     {
-      "name": "system-component-card-anatomy",
-      "path": "component.html?name=Card#s-anatomy",
-      "note": "상세 구성 요소: 마크업 차례의 부분 표(요소·이름·역할), 안에 든 부분 들여쓰기"
+      "name": "system-component-chat-anatomy",
+      "path": "component.html?name=Chat#s-anatomy",
+      "note": "상세 구성 요소: 마크업 차례의 부분 표(요소·이름·README 문장, 「언급」 표시), 안에 든 부분 들여쓰기, 코드 밖 부분은 끝에"
     },
     {
       "name": "system-component-table-anatomy",
@@ -94,7 +94,7 @@
     {
       "name": "system-component-button-contrast",
       "path": "component.html?name=Button#s-a11y-contrast",
-      "note": "상세 접근성 색 대비: 부품 CSS가 읽는 색 쌍, check_contrast 와 같은 수치, 기준·WCAG 항목"
+      "note": "상세 접근성 색 대비: 부품 몫 CSS 규칙이 읽는 색 토큰의 조합, check_contrast 와 같은 수치, 기준·WCAG 항목, 본문 폭 안(1200·700)"
     },
     {
       "name": "system-component-dialog-api",
