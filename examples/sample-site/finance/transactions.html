@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-ui-now="2026-12-04T14:00:00+09:00">
+<html lang="ko" data-density="regular" data-ui-now="2026-12-04T14:00:00+09:00">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,16 +18,16 @@
     <div class="ui-app-shell__side" data-shell="side"></div>
     <header class="ui-app-shell__top" data-shell="top"></header>
     <main class="ui-app-shell__main" id="main" tabindex="-1">
-      <div class="ui-stack ui-stack--24">
-        <div class="ui-heading-group">
-          <div class="ui-heading-row">
-            <h2 class="ui-heading ui-heading--1">거래 내역</h2>
-            <div class="ui-heading-row__actions"><button type="button" class="ui-btn ui-btn--primary" id="open-add"><i class="ui-icon" data-icon="plus"></i>거래 추가</button></div>
+      <div class="ui-page">
+        <header class="ui-page-header">
+          <div class="ui-page-header__row">
+            <h2 class="ui-page-header__title">거래 내역</h2>
+            <div class="ui-page-header__actions"><button type="button" class="ui-btn ui-btn--primary" id="open-add"><i class="ui-icon" data-icon="plus"></i>거래 추가</button></div>
           </div>
-          <p class="ui-heading__desc">거래를 고르면 분류와 메모를 고치고 한 거래를 여러 분류로 나눕니다. 여러 건을 골라 분류를 한꺼번에 바꿀 수도 있습니다.</p>
-        </div>
+          <p class="ui-page-header__desc">거래를 고르면 분류와 메모를 고치고 한 거래를 여러 분류로 나눕니다. 여러 건을 골라 분류를 한꺼번에 바꿀 수도 있습니다.</p>
+        </header>
         <div id="view">
-          <div class="ui-stack ui-stack--16" aria-hidden="true">
+          <div class="ui-stack ui-stack--group" aria-hidden="true">
             <div class="ui-grid ui-grid--2"><span class="ui-skeleton ui-skeleton--block"></span><span class="ui-skeleton ui-skeleton--block"></span></div>
             <span class="ui-skeleton ui-skeleton--block"></span>
             <span class="ui-skeleton ui-skeleton--block"></span>
@@ -71,7 +71,7 @@
               <div class="ui-section__titleline"><h3 class="ui-section__title" id="split-t">나누기</h3></div>
               <p class="ui-section__desc" id="split-desc">한 번에 결제한 돈을 여러 분류로 나눕니다. 나눈 금액의 합은 결제 금액과 같아야 합니다.</p>
             </div>
-            <div class="ui-section__actions"><button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="split-toggle">나누기</button></div>
+            <div class="ui-section__actions"><button type="button" class="ui-btn ui-btn--secondary" id="split-toggle">나누기</button></div>
           </div>
           <!-- ui-stack 은 hidden 속성을 이기므로(README 결함 표) 숨김은 바깥 div 가 맡는다 -->
           <div id="split-box" hidden><div class="ui-stack ui-stack--12">
@@ -87,7 +87,7 @@
               <div class="ui-field"><label class="ui-field__label" for="sp2-cat">분류 3</label><div class="ui-select-wrap"><select class="ui-select" id="sp2-cat"></select><i class="ui-icon" data-icon="caret-down"></i></div></div>
               <div class="ui-field"><label class="ui-field__label" for="sp2-amt">금액 3</label><div class="ui-number-input ui-number-input--block" data-ui="number-input" data-min="0" data-step="100" data-unit="원" id="sp2-root"><input class="ui-number-input__input" id="sp2-amt" type="text"></div></div>
             </div>
-            <div class="ui-cluster ui-cluster--16"><button type="button" class="ui-btn ui-btn--text ui-btn--sm" id="split-add"><i class="ui-icon" data-icon="plus"></i>줄 더하기</button><button type="button" class="ui-btn ui-btn--text ui-btn--sm" id="split-remove" hidden><i class="ui-icon" data-icon="trash"></i>셋째 줄 지우기</button></div>
+            <div class="ui-cluster ui-cluster--16"><button type="button" class="ui-btn ui-btn--text" id="split-add"><i class="ui-icon" data-icon="plus"></i>줄 더하기</button><button type="button" class="ui-btn ui-btn--text" id="split-remove" hidden><i class="ui-icon" data-icon="trash"></i>셋째 줄 지우기</button></div>
             <p class="ui-text" id="split-left" role="status"></p>
           </div></div>
         </section>
@@ -108,7 +108,7 @@
       <button type="button" class="ui-dialog__close" aria-label="닫기" data-ui-close><i class="ui-icon" data-icon="x"></i></button>
     </div>
     <div class="ui-dialog__body">
-      <div class="ui-stack ui-stack--16">
+      <div class="ui-stack ui-stack--group">
         <div class="ui-segmented" data-ui="segmented" role="radiogroup" aria-label="거래 종류" id="a-kind">
           <span class="ui-segmented__thumb" aria-hidden="true"></span>
           <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="a-kind" value="expense" checked><span>지출</span></label>
@@ -156,7 +156,7 @@
       <button type="button" class="ui-dialog__close" aria-label="닫기" data-ui-close><i class="ui-icon" data-icon="x"></i></button>
     </div>
     <div class="ui-dialog__body">
-      <div class="ui-stack ui-stack--16">
+      <div class="ui-stack ui-stack--group">
         <p class="ui-text" id="recat-d"></p>
         <div class="ui-field">
           <label class="ui-field__label" for="recat-cat">새 분류</label>
@@ -233,7 +233,7 @@ App.boot((data, view, m) => {
   let counts = { all: 0, expense: 0, income: 0, other: 0 };
 
   view.innerHTML =
-    `<div class="ui-stack ui-stack--16"><div class="app-filters"><div class="ui-field ui-date-range-input" data-ui="date-range-input" id="range" data-name-start="from" data-name-end="to" data-start="${filter.from}" data-end="${filter.to}" data-max="${today}" data-min="2026-01-01"><span class="ui-field__label">기간</span><div class="ui-field__help">2026년 1월 1일부터 오늘까지 볼 수 있습니다.</div></div><div class="ui-field"><label class="ui-field__label" for="f-cat">분류</label><div class="ui-multi-select" data-ui="multi-select" data-name="cat" data-max-visible="3" id="f-cat-root"><div class="ui-multi-select__control"><div class="ui-multi-select__tags"><input class="ui-multi-select__input" id="f-cat" type="text" placeholder="모든 분류" aria-describedby="f-cat-help"></div></div></div><div class="ui-field__help" id="f-cat-help">여럿 고르면 그중 하나에 든 거래를 봅니다.</div></div></div><p class="ui-text ui-text--sm" id="sum" role="status" aria-live="polite"></p><div class="ui-segmented" data-ui="segmented" role="radiogroup" aria-label="거래 종류" id="kinds"><span class="ui-segmented__thumb" aria-hidden="true"></span>${[["all", "전체"], ["expense", "지출"], ["income", "수입"], ["other", "저축·이체"]].map(k => `<label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="kind" value="${k[0]}"${k[0] === filter.kind ? " checked" : ""}><span>${k[1]} <span data-kind-count="${k[0]}"></span></span></label>`).join("")}</div><div class="ui-datatable" id="txs" data-ui="datatable" data-size="50" data-row-open><div class="ui-datatable__head"><div class="ui-datatable__toolbar"><div class="ui-input-wrap ui-datatable__search"><i class="ui-icon" data-icon="magnifying-glass"></i><input class="ui-input ui-input--sm" type="search" data-dt="search" placeholder="내용·메모·결제 수단으로 찾기" aria-label="거래 검색"></div></div><div class="ui-datatable__bulk" role="group" aria-label="고른 거래 일괄 동작"><span class="ui-datatable__count"><span data-dt="count">0</span>건 고름</span><div class="ui-datatable__bulk-actions"><button type="button" class="ui-btn ui-btn--text ui-btn--sm" data-action="recat">분류 바꾸기</button><button type="button" class="ui-btn ui-btn--text ui-btn--sm" data-action="export">CSV로 받기</button></div><button type="button" class="ui-btn ui-btn--text ui-btn--sm ui-datatable__bulk-end" data-dt="clear">고르기 해제</button></div></div><div class="ui-table-wrap ui-table-wrap--scroll" style="--_max: 64vh"><table class="ui-table"><caption class="ui-sr-only">거래 목록</caption><thead><tr><th scope="col" class="ui-table__select">${App.check("이 쪽의 거래 모두 고르기")}</th><th scope="col" data-col="at" data-type="date" aria-sort="descending">날짜</th><th scope="col" data-col="name" data-type="text" aria-sort="none">내용</th><th scope="col" data-col="cat" data-type="text" aria-sort="none" class="app-wide">분류</th><th scope="col" data-col="pay" data-type="text" aria-sort="none" class="app-wide">결제 수단</th><th scope="col" class="ui-table__num app-wide" data-col="amount" data-type="number" aria-sort="none">금액</th></tr></thead><tbody></tbody></table></div><div class="ui-datatable__foot"><span class="ui-datatable__range" data-dt="range"></span><div class="ui-datatable__foot-end"><label class="ui-datatable__size">쪽당 <span class="ui-select-wrap"><select class="ui-select ui-select--sm" data-dt="size" aria-label="쪽당 개수"><option value="20">20개</option><option value="50" selected>50개</option><option value="100">100개</option></select><i class="ui-icon" data-icon="caret-down"></i></span></label><nav class="ui-pagination" data-dt="pagination" aria-label="쪽 넘김"></nav></div></div><div class="ui-sr-only" role="status" aria-live="polite" data-dt="live"></div></div></div>`;
+    `<div class="ui-stack ui-stack--group"><div class="app-filters"><div class="ui-field ui-date-range-input" data-ui="date-range-input" id="range" data-name-start="from" data-name-end="to" data-start="${filter.from}" data-end="${filter.to}" data-max="${today}" data-min="2026-01-01"><span class="ui-field__label">기간</span><div class="ui-field__help">2026년 1월 1일부터 오늘까지 볼 수 있습니다.</div></div><div class="ui-field"><label class="ui-field__label" for="f-cat">분류</label><div class="ui-multi-select" data-ui="multi-select" data-name="cat" data-max-visible="3" id="f-cat-root"><div class="ui-multi-select__control"><div class="ui-multi-select__tags"><input class="ui-multi-select__input" id="f-cat" type="text" placeholder="모든 분류" aria-describedby="f-cat-help"></div></div></div><div class="ui-field__help" id="f-cat-help">여럿 고르면 그중 하나에 든 거래를 봅니다.</div></div></div><p class="ui-text ui-text--sm" id="sum" role="status" aria-live="polite"></p><div class="ui-segmented" data-ui="segmented" role="radiogroup" aria-label="거래 종류" id="kinds"><span class="ui-segmented__thumb" aria-hidden="true"></span>${[["all", "전체"], ["expense", "지출"], ["income", "수입"], ["other", "저축·이체"]].map(k => `<label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="kind" value="${k[0]}"${k[0] === filter.kind ? " checked" : ""}><span>${k[1]} <span data-kind-count="${k[0]}"></span></span></label>`).join("")}</div><div class="ui-datatable" id="txs" data-ui="datatable" data-size="50" data-row-open><div class="ui-datatable__head"><div class="ui-datatable__toolbar"><div class="ui-input-wrap ui-datatable__search"><i class="ui-icon" data-icon="magnifying-glass"></i><input class="ui-input ui-input--sm" type="search" data-dt="search" placeholder="내용·메모·결제 수단으로 찾기" aria-label="거래 검색"></div></div><div class="ui-datatable__bulk" role="group" aria-label="고른 거래 일괄 동작"><span class="ui-datatable__count"><span data-dt="count">0</span>건 고름</span><div class="ui-datatable__bulk-actions"><button type="button" class="ui-btn ui-btn--text" data-action="recat">분류 바꾸기</button><button type="button" class="ui-btn ui-btn--text" data-action="export">CSV로 받기</button></div><button type="button" class="ui-btn ui-btn--text ui-datatable__bulk-end" data-dt="clear">고르기 해제</button></div></div><div class="ui-table-wrap ui-table-wrap--scroll" style="--_max: 64vh"><table class="ui-table ui-table--compact"><caption class="ui-sr-only">거래 목록</caption><thead><tr><th scope="col" class="ui-table__select">${App.check("이 쪽의 거래 모두 고르기")}</th><th scope="col" data-col="at" data-type="date" aria-sort="descending">날짜</th><th scope="col" data-col="name" data-type="text" aria-sort="none">내용</th><th scope="col" data-col="cat" data-type="text" aria-sort="none" class="app-wide">분류</th><th scope="col" data-col="pay" data-type="text" aria-sort="none" class="app-wide">결제 수단</th><th scope="col" class="ui-table__num app-wide" data-col="amount" data-type="number" aria-sort="none">금액</th></tr></thead><tbody></tbody></table></div><div class="ui-datatable__foot"><span class="ui-datatable__range" data-dt="range"></span><div class="ui-datatable__foot-end"><label class="ui-datatable__size">쪽당 <span class="ui-select-wrap"><select class="ui-select ui-select--sm" data-dt="size" aria-label="쪽당 개수"><option value="20">20개</option><option value="50" selected>50개</option><option value="100">100개</option></select><i class="ui-icon" data-icon="caret-down"></i></span></label><nav class="ui-pagination" data-dt="pagination" aria-label="쪽 넘김"></nav></div></div><div class="ui-sr-only" role="status" aria-live="polite" data-dt="live"></div></div></div>`;
 
   const table = document.getElementById("txs");
   function byId(id) { for (let i = 0; i < txs.length; i++) if (txs[i].id === id) return txs[i]; return null; }
