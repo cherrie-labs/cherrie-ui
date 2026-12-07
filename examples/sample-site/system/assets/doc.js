@@ -62,8 +62,9 @@
   }
   function plain(s) { return inline(s, { plain: true }); }
 
-  function codeBlock(text, lang, file) {
-    return `<figure class="ui-code-block ui-code-block--wrap" data-ui="code-block"${lang ? ` data-lang="${esc(lang)}"` : ""}${file ? ` data-file="${esc(file)}"` : ""}><pre><code>${esc(text)}</code></pre></figure>`;
+  /* file: 머리줄의 파일 이름(고정폭) · label: 파일 이름이 아닌 머리줄 글(본문 글꼴, CodeBlock 의 data-lang-label) */
+  function codeBlock(text, lang, file, label) {
+    return `<figure class="ui-code-block ui-code-block--wrap" data-ui="code-block"${lang ? ` data-lang="${esc(lang)}"` : ""}${file ? ` data-file="${esc(file)}"` : ""}${label ? ` data-lang-label="${esc(label)}"` : ""}><pre><code>${esc(text)}</code></pre></figure>`;
   }
 
   /* 표: 첫 칸은 600px 미만 감싸개 폭에서 1행 제목, 나머지는 2행 이하 meta 로 쌓인다.
@@ -134,7 +135,7 @@
         return `<h${lv}${b.id ? ` id="${esc(b.id)}"` : ""}>${inline(b.text)}</h${lv}>`;
       }
       case "ul": case "ol": return listHtml(b);
-      case "code": return codeBlock(b.text, b.lang);
+      case "code": return codeBlock(b.text, b.lang, b.file, b.label);
       case "quote": return `<blockquote>${b.blocks.map(proseOne).join("")}</blockquote>`;
       default: return "";
     }
