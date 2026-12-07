@@ -35,6 +35,9 @@
    옆 칸은 본문 폭 오른쪽 끝에 붙는다. 그래서 넓은 화면에서도 본문 왼쪽 여백과 목차 오른쪽 여백이 같다.
    표·코드·견본이 많은 문서 사이트(system)에 단다. 문단(ui-text--prose · 쪽 머리 설명 · ui-prose)은 여전히 measure 에서 멈춘다 */
 .ui-page[data-frame="read"][data-width="fill"] { grid-template-columns: minmax(0, 1fr) var(--side-width); }
+/* 옆 칸이 없는 읽는 쪽: 빈 옆 칸 자리를 남기지 않고 본문 칸이 쪽 안쪽 폭을 다 받는다(한쪽만 비지 않게 — Page README 「한쪽 빈 상자」).
+   문단(ui-text--prose · 쪽 머리 설명 · ui-prose)은 채우는 읽는 쪽처럼 여전히 measure 에서 멈춘다 */
+.ui-page[data-frame="read"]:not(:has(> .ui-page__aside:not([hidden]))) { grid-template-columns: minmax(0, 1fr); }
 .ui-page[data-frame="read"] > * { grid-column: 1; }
 .ui-page[data-frame="read"] > .ui-page__aside { grid-column: 2; grid-row: 1 / -1; --_folded: 0; }
 /* 쪽 안쪽 폭 896px 미만: 옆 칸이 쪽 머리 바로 아래, 본문 위로 온다. 목차는 접힌 한 줄이 된다(TableOfContents 스크립트가 --_folded 를 읽는다) */
@@ -51,9 +54,8 @@
 .ui-app-shell__main .ui-page__aside .ui-toc--sticky { --_top: 0px; max-height: calc(100dvh - var(--bar) - var(--page-pad-top) - var(--page-pad-bottom)); }
 .ui-app-shell--window .ui-app-shell__main .ui-page__aside .ui-toc--sticky { --_top: calc(var(--bar) + var(--page-pad-top)); }
 
-/* 한 열 폼(FormLayout)은 쪽 틀 안에서 글 끝선(measure)에서 멈춘다. 쪽 틀 밖의 폼은 놓인 상자 폭을 그대로 쓴다.
-   한 열 폼만이다(두 열 줄 __row 는 680 안에 들어간다). 라벨이 왼쪽에 서는 폼(--horizontal), 세 열 줄(__row--3)이 있는 폼, 카드 안 폼은 놓인 폭을 그대로 쓴다 */
-.ui-page .ui-form-layout:not(.ui-form-layout--horizontal):not(:has(.ui-form-layout__row--3)):not(.ui-card .ui-form-layout) { max-width: var(--measure); }
+/* 폼(FormLayout)은 놓인 칸의 폭을 그대로 쓴다. 글 끝선(measure)에서 멈추면 넓은 쪽에서 오른쪽만 빈다(Page README 「한쪽 빈 상자」).
+   칸 하나하나의 폭은 필드가 정한다(ui-field--short · --medium). 폼을 좁게 두려면 옆 칸(read 쪽의 ui-page__aside)을 둔다 */
 
 /* 띠 쪽(bands): 쪽 틀은 여백과 간격을 두지 않는다. 띠 사이 간격은 띠의 안쪽 위아래 여백(band-pad)이 준다 */
 .ui-page[data-frame="bands"] { padding: 0; gap: 0; }

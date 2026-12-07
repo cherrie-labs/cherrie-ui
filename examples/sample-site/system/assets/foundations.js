@@ -844,7 +844,7 @@
   function framesTables() {
     const frames = [
       ["content", "한 열. 표·격자·카드 줄이 쪽 끝선까지 간다. `data-frame`이 없으면 이 틀이다"],
-      ["read", "글 본문(`measure`)과 옆 칸(`side-width`)을 한 묶음으로 시작선에 붙인다. 옆 칸은 본문 끝에서 `gap-aside` 떨어진다"],
+      ["read", "글 본문(`measure`)과 옆 칸(`side-width`)을 한 묶음으로 시작선에 붙인다. 옆 칸은 본문 끝에서 `gap-aside` 떨어진다. 옆 칸이 없으면 본문 칸이 쪽 폭을 받는다(문단은 `measure`에서 멈춘다)"],
       ["bands", "화면 폭 띠(`ui-band`)를 쌓는다. 쪽 틀은 여백과 간격을 두지 않는다"]
     ];
     const shells = [
@@ -909,19 +909,19 @@
   function readCoords() {
     const W = 1440, side = sizePx("side-width"), gap = lv => rv("gap-aside", lv);
     const cases = [
-      { label: "왼쪽 탐색이 있는 사이트", how: "`AppShell` 또는 `TopNav --full` + `ui-page-shell`", side: true, read: false, lv: "regular", test: (p, s) => s.density === "regular" && p.frame === "read" && !p.fill && (p.shell === "AppShell" || p.shell === "page-shell") },
-      { label: "본문 폭을 채우는 문서 사이트", how: "`AppShell` + 쪽 틀 `data-width=\"fill\"`", side: true, read: false, fill: true, lv: "regular", test: (p, s) => s.density === "regular" && p.frame === "read" && p.fill },
-      { label: "섞인 사이트", how: "`TopNav`, 목록 쪽(`content`)과 글 쪽(`read`)이 함께 있다", side: false, read: false, lv: "regular", test: (p, s) => s.density === "regular" && p.frame === "read" && p.shell === "TopNav" && !p.width && s.pages.some(q => q.frame === "content") },
-      { label: "읽는 사이트", how: "`TopNav` + `<html data-width=\"read\">`", side: false, read: true, lv: "spacious", test: (p, s) => s.density === "spacious" && p.width === "read" && p.frame === "read" }
+      { label: "왼쪽 탐색 틀 문서 사이트", how: "`TopNav --full` + `ui-page-shell` + 쪽 틀 `data-width=\"fill\"`", side: true, read: false, fill: true, lv: "regular", test: (p, s) => s.density === "regular" && p.frame === "read" && p.fill && p.shell === "page-shell" },
+      { label: "앱 틀 문서 사이트", how: "`AppShell` + 쪽 틀 `data-width=\"fill\"`", side: true, read: false, fill: true, lv: "regular", test: (p, s) => s.density === "regular" && p.frame === "read" && p.fill && p.shell === "AppShell" },
+      { label: "섞인 사이트의 옆 칸 없는 글 쪽", how: "`TopNav`, 목록 쪽(`content`)과 글 쪽(`read`)이 함께 있고 글 쪽에 옆 칸이 없다. 본문 칸이 쪽 폭을 받는다", side: false, read: false, noAside: true, lv: "regular", test: (p, s) => s.density === "regular" && p.frame === "read" && p.shell === "TopNav" && !p.width && !p.aside && s.pages.some(q => q.frame === "content") },
+      { label: "읽는 사이트", how: "`TopNav` + `<html data-width=\"read\">`", side: false, read: true, lv: "spacious", test: (p, s) => s.density === "spacious" && p.width === "read" && p.frame === "read" && p.aside }
     ];
     const rows = cases.map(c => {
       const avail = W - (c.side ? side : 0);
       const cmax = c.read ? readMax(c.lv) : sizePx("content-max");
       const x = (c.side ? side : 0) + Math.max(rv("page-gutter", c.lv), (avail - cmax) / 2);
       const inner = avail - 2 * (x - (c.side ? side : 0));
-      const body = c.fill ? inner - gap(c.lv) - side : Math.min(sizePx("measure"), inner - gap(c.lv) - side);
+      const body = c.noAside ? inner : c.fill ? inner - gap(c.lv) - side : Math.min(sizePx("measure"), inner - gap(c.lv) - side);
       const a = x + body + gap(c.lv);
-      return [H(`${esc(c.label)}<span class="ui-table__sub">${inline(c.how)} · <code class="ui-code">${esc(c.lv)}</code></span><span class="ui-table__sub">${pagesWhere(c.test, true)}</span>`), mono(String(x)), mono(`${x}~${x + body}`), mono(`${a}~${a + side}`)];
+      return [H(`${esc(c.label)}<span class="ui-table__sub">${inline(c.how)} · <code class="ui-code">${esc(c.lv)}</code></span><span class="ui-table__sub">${pagesWhere(c.test, true)}</span>`), mono(String(x)), mono(`${x}~${x + body}`), c.noAside ? mono("—") : mono(`${a}~${a + side}`)];
     });
     return `${muted(inline(`1440px 화면에서 잰 자리(px)다. 쪽 제목 x는 겉 틀 사이드 폭 + \`max(page-gutter, (남는 폭 − content-max) ÷ 2)\`다. 본문 끝 ↔ 옆 칸은 \`gap-aside\`, 옆 칸은 \`side-width\` ${side}다.`))}` +
       tokenTable("읽는 쪽 1440px 좌표", ["경우", "쪽 제목 x", "본문", "옆 칸"], rows, { primary: 0, narrow: i => i === 0 ? "title" : "block", nowrap: i => i > 0 }) +
