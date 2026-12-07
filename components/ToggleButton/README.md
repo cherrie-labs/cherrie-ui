@@ -24,6 +24,7 @@
 
 - 변형: 기본(투명) · `ui-toggle-button--outline`(`control-border` 테두리). 크기: 기본(밀도 역할 `control-h`. `compact` 32 · `regular`·`spacious` 40) · `ui-toggle-button--sm`(`control-sm`). 글자 없는 정사각은 `ui-toggle-button--icon`.
 - 켜짐은 `accent-soft` 바탕에 `accent-text` 글자다.
+- 줄 맨 앞의 기본(투명) 토글에는 `ui-flush-start`를 단다. 아이콘·글자 앞의 안쪽 여백과 투명한 1px 테두리만큼 음수 여백을 줘, 꺼져 있을 때 보이는 시작이 위 글과 같은 선에 선다(`Button`의 같은 규칙). 켜져서 바탕이 생겨도 여백은 그대로라 누를 때 줄이 움직이지 않는다. 테두리 변형(`--outline`)은 테두리가 곧 시작이라 0이다.
 
 ## 행동
 

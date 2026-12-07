@@ -285,6 +285,138 @@ export function audit() {
 
 // Layout is deliberately separate from the contrast gate: it is advisory unless
 // the caller opts into --layout-strict. No DOM/style mutations are made here.
+// 줄 맨 앞 아이콘 시작선(auditIconStart). 바탕·테두리 없는 단추(아이콘 도구 단추, 테두리 없는 토글)가 줄 맨 앞에 오면
+// 보이는 시작선은 단추 가장자리가 아니라 아이콘(글자)의 왼쪽 끝이다. 그 끝이 줄의 시작선(단추를 감싼 상자들의 안쪽 왼쪽 끝 중 가장 안쪽)보다
+// 0.5px 넘게 들어가 있으면 잡는다. 고치는 법은 단추에 ui-flush-start(--_flush 만큼 음수 여백)다.
+// 거꾸로 더 당겨진 것도 잡는다: 아이콘이 시작선보다 0.5px 넘게 밖에 있거나(이미 맞은 단추에 음수 여백을 또 줌), 음수 여백을 받은 단추가 같은 줄의 앞 요소와 겹친다(줄 맨 앞이 아닌 단추에 ui-flush-start).
+// 빼는 경우: 가운데·오른쪽 정렬 줄(표의 동작 칸), margin-inline-start: auto 로 오른쪽 끝에 민 묶음, 같은 줄에서 아이콘 앞에 다른 글자·요소가 있음, 단추가 상자를 채우는 묶음(Toolbar·ToggleGroup·분할 선택·단추 묶음·쪽 넘김·달력 머리·예시 틀 조작 묶음),
+// 겹쳐 뜨는 층(메뉴·대화상자·말풍선 등)
+export function auditIconStart() {
+  const TOL = .5, warnings = [];
+  let checked = 0;
+  const round = n => Math.round(n * 10) / 10;
+  const style = el => getComputedStyle(el);
+  const rect = el => el.getBoundingClientRect();
+  const clear = c => !c || c === 'transparent' || /^rgba\(.*,\s*0\)$/.test(c);
+  const painted = el => { const s = style(el); return !clear(s.backgroundColor) || s.boxShadow !== 'none' || ['Top', 'Right', 'Bottom', 'Left'].some(k => parseFloat(s['border' + k + 'Width']) > 0 && !clear(s['border' + k + 'Color'])); };
+  const FLOATING = 'dialog, [popover], .ui-overlay, .ui-menu, .ui-tooltip, .ui-popover, .ui-hover-card, .ui-toast, .ui-toast-region, .ui-command-palette, .ui-bottom-sheet, .ui-mobile-menu, .ui-sr-only, template';
+  // 단추가 상자를 채우는 묶음: 첫 단추의 면이 묶음 상자의 가장자리이므로 아이콘을 당기지 않는다
+  // 날짜 칸이 가운데 정렬인 달력 머리, 예시 틀 막대의 조작 묶음도 같은 묶음으로 본다(위아래에 맞출 글자 시작선이 없다)
+  const GROUPS = '.ui-toolbar, [role="toolbar"], .ui-toggle-group, .ui-segmented, .ui-btn-group, .ui-button-group, .ui-pagination, .ui-calendar__head, .ui-example__controls';
+  function visible(el) {
+    const r = rect(el);
+    if (r.width < .5 || r.height < .5) return false;
+    for (let p = el; p && p.nodeType === 1; p = p.parentElement) { const s = style(p); if (s.display === 'none' || s.visibility === 'hidden' || +s.opacity <= .001) return false; }
+    return true;
+  }
+  const contentLeft = el => { const s = style(el); return rect(el).left + parseFloat(s.borderLeftWidth) + parseFloat(s.paddingLeft); };
+  function inkLeft(b) {
+    const xs = [];
+    for (const svg of b.querySelectorAll('svg')) if (visible(svg)) xs.push(rect(svg).left);
+    const walker = document.createTreeWalker(b, NodeFilter.SHOW_TEXT, { acceptNode: n => n.textContent.trim() && !n.parentElement.closest('.ui-sr-only, .ui-badge') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+    const range = document.createRange();
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) { range.selectNodeContents(n); for (const r of range.getClientRects()) if (r.width > .5) xs.push(r.left); }
+    return xs.length ? Math.min(...xs) : null;
+  }
+  const selector = el => { const parts = []; while (el && el !== document.documentElement) { if (el.id) { parts.unshift('#' + CSS.escape(el.id)); break; } parts.unshift(el.localName + [...el.classList].slice(0, 3).map(c => '.' + CSS.escape(c)).join('')); el = el.parentElement; } return parts.join(' > '); };
+  for (const b of document.querySelectorAll('.ui-btn, .ui-toggle-button')) {
+    if (b.closest(FLOATING) || b.closest(GROUPS) || !visible(b) || painted(b)) continue;
+    const r = rect(b), ink = inkLeft(b);
+    if (ink == null) continue;
+    // 음수 여백(ui-flush-start·부품의 --_flush)을 받은 단추가 같은 줄의 앞 요소와 겹치면 줄 맨 앞이 아닌데 당긴 것이다
+    if (parseFloat(style(b).marginLeft) < -TOL) {
+      const row = el => { const s = style(el); return /^inline/.test(s.display) || (/flex/.test(s.display) && !/column/.test(s.flexDirection)); };
+      let x = b, prev = null;
+      while (!prev && x.parentElement && x.parentElement !== document.body) {
+        prev = x.previousElementSibling;
+        while (prev && !visible(prev)) prev = prev.previousElementSibling;
+        if (prev || !row(x.parentElement)) break;
+        x = x.parentElement;
+      }
+      const pr = prev && rect(prev);
+      if (pr && pr.bottom > r.top + 1 && pr.top < r.bottom - 1 && r.left < pr.right - TOL) {
+        warnings.push({ category: '줄 맨 앞 아이콘', message: `음수 여백을 받은 단추가 같은 줄의 앞 요소(x ${round(pr.left)}–${round(pr.right)})와 ${round(pr.right - r.left)}px 겹친다. 줄 맨 앞이 아니면 ui-flush-start 를 떼라`, selector: selector(b), classes: [...b.classList].join(' '), text: (b.getAttribute('aria-label') || b.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40), ink: round(ink), start: round(pr.right), rect: { x: round(r.left + scrollX), y: round(r.top + scrollY), width: round(r.width), height: round(r.height) } });
+        continue;
+      }
+    }
+    const inset = ink - r.left;
+    if (inset <= TOL) continue;
+    // 줄 상자: 가로로 놓인 칸(flex 가로 줄·inline·여러 열 grid의 칸)이면 그 부모로 올라간다. 세로로 쌓는 상자에서 멈춘다.
+    // 올라가며 지난 상자들(말풍선 고정점·도구 줄)의 안쪽 왼쪽 끝 중 가장 안쪽이 줄의 시작선이다
+    const across = el => { const s = style(el); return /^inline/.test(s.display) || (/flex/.test(s.display) && !/column/.test(s.flexDirection)) || (/grid/.test(s.display) && s.gridTemplateColumns.trim().split(/\s+/).length > 1); };
+    let line = b.parentElement, start = contentLeft(line);
+    while (line.parentElement && line.parentElement !== document.body && across(line.parentElement)) { line = line.parentElement; start = Math.max(start, contentLeft(line)); }
+    // 줄 상자를 담은 세로 상자의 안쪽 왼쪽 끝도 본다: 줄에 손으로 준 음수 여백(margin-left: -8px)이 시작선을 따라 옮기지 않게 한다
+    if (line.parentElement && line.parentElement !== document.body) start = Math.max(start, contentLeft(line.parentElement));
+    const ls = style(line);
+    if (/^(center|right|end)$/.test(ls.textAlign) || (/flex/.test(ls.display) && !/column/.test(ls.flexDirection) && /center|end|right|space-around|space-evenly/.test(ls.justifyContent))) continue;
+    if (r.left > start + TOL) continue; // 줄 시작선보다 뒤에서 시작한다(앞에 다른 것이 있거나 가운데·끝 정렬)
+    // flex 가로 줄에서 단추를 담은 칸이 줄 안쪽 왼쪽 끝보다 뒤에 있으면(margin-inline-start: auto 로 오른쪽 끝에 민 도구 묶음이 감긴 줄) 줄 맨 앞이 아니다
+    if (/flex/.test(ls.display) && !/column/.test(ls.flexDirection)) { let item = b; while (item.parentElement !== line) item = item.parentElement; if (item !== b && rect(item).left > contentLeft(line) + TOL) continue; }
+    // 같은 줄에서 아이콘보다 앞에 놓인 글자·요소가 있으면 줄 맨 앞이 아니다
+    const sameRow = q => q.right <= ink + TOL && q.bottom > r.top + 1 && q.top < r.bottom - 1;
+    if ([...line.querySelectorAll('svg, img, input, select, textarea, button, a, .ui-avatar, .ui-badge')].some(el => el !== b && !b.contains(el) && !el.contains(b) && visible(el) && sameRow(rect(el)))) continue;
+    const texts = document.createTreeWalker(line, NodeFilter.SHOW_TEXT, { acceptNode: n => n.textContent.trim() && !b.contains(n) && visible(n.parentElement) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+    let textBefore = false;
+    const range = document.createRange();
+    for (let n = texts.nextNode(); n && !textBefore; n = texts.nextNode()) { range.selectNodeContents(n); textBefore = [...range.getClientRects()].some(q => q.width > .5 && sameRow(q)); }
+    if (textBefore) continue;
+    checked++;
+    if (Math.abs(ink - start) > TOL) warnings.push({ category: '줄 맨 앞 아이콘', message: ink > start ? `바탕 없는 단추의 아이콘·글자가 x ${round(ink)} 에서 시작해 줄 시작선 x ${round(start)} 보다 ${round(ink - start)}px 들어가 있다(ui-flush-start)` : `바탕 없는 단추의 아이콘·글자가 x ${round(ink)} 에서 시작해 줄 시작선 x ${round(start)} 보다 ${round(start - ink)}px 밖으로 나가 있다(이미 시작선에 맞은 단추에 음수 여백을 또 줬다)`, selector: selector(b), classes: [...b.classList].join(' '), text: (b.getAttribute('aria-label') || b.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40), ink: round(ink), start: round(start), rect: { x: round(r.left + scrollX), y: round(r.top + scrollY), width: round(r.width), height: round(r.height) } });
+  }
+  return { checked, warnings };
+}
+
+// 누름 범위 겹침(auditHitOverlap). 좁은 폭·손가락 화면에서 아이콘 단추·글자 단추는 보이는 크기를 두고 ::after 로 누름 범위만 44px 로 넓힌다(button.css).
+// 이웃한 두 단추의 누름 범위(테두리 상자와 ::after 상자를 합친 것)가 0.5px 넘게 겹치면, 앞 단추의 보이는 가장자리를 눌러도 뒤에 그려진 단추가 눌린다.
+// 한 단추가 다른 단추 안에 든 경우(중첩)는 뺀다. 고치는 법은 단추 사이 간격을 (44 − 보이는 크기) + 8 이상으로 벌리는 것이다
+export function auditHitOverlap() {
+  const TOL = .5, warnings = [];
+  const round = n => Math.round(n * 10) / 10;
+  const selector = el => { const parts = []; while (el && el !== document.documentElement) { if (el.id) { parts.unshift('#' + CSS.escape(el.id)); break; } parts.unshift(el.localName + [...el.classList].slice(0, 3).map(c => '.' + CSS.escape(c)).join('')); el = el.parentElement; } return parts.join(' > '); };
+  function visible(el) {
+    const r = el.getBoundingClientRect();
+    if (r.width < .5 || r.height < .5) return false;
+    for (let p = el; p && p.nodeType === 1; p = p.parentElement) { const s = getComputedStyle(p); if (s.display === 'none' || s.visibility === 'hidden' || +s.opacity <= .001 || s.pointerEvents === 'none') return false; }
+    return true;
+  }
+  function hitRect(b) {
+    const r = b.getBoundingClientRect();
+    let box = { left: r.left, right: r.right, top: r.top, bottom: r.bottom };
+    const a = getComputedStyle(b, '::after');
+    if (a.content === 'none' || a.position !== 'absolute' || a.pointerEvents === 'none') return box;
+    const s = getComputedStyle(b);
+    const padLeft = r.left + parseFloat(s.borderLeftWidth), padTop = r.top + parseFloat(s.borderTopWidth);
+    let ty = 0;
+    if (a.translate && a.translate !== 'none') ty = parseFloat(a.translate.split(/\s+/)[1] || '0');
+    const left = padLeft + parseFloat(a.left), top = padTop + parseFloat(a.top) + ty;
+    const width = parseFloat(a.width), height = parseFloat(a.height);
+    if (![left, top, width, height].every(Number.isFinite)) return box;
+    return { left: Math.min(box.left, left), right: Math.max(box.right, left + width), top: Math.min(box.top, top), bottom: Math.max(box.bottom, top + height) };
+  }
+  const depth = (el, top) => { let n = 0; for (let p = el; p && p !== top; p = p.parentElement) n++; return n; };
+  function near(x, y) { let c = x.parentElement; while (c && !c.contains(y)) c = c.parentElement; return c && depth(x, c) <= 3 && depth(y, c) <= 3; }
+  const items = [...document.querySelectorAll('.ui-btn, .ui-toggle-button')].filter(visible).map(el => ({ el, r: el.getBoundingClientRect(), hit: hitRect(el) }));
+  const checked = items.length;
+  for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
+    const a = items[i], b = items[j];
+    if (a.el.contains(b.el) || b.el.contains(a.el)) continue;
+    // 보이는 면끼리 이미 맞닿거나 겹친 단추(ButtonGroup 처럼 테두리를 겹친 묶음)는 이 판정이 아니다. 넓힌 누름 범위가 만든 겹침만 본다
+    if (Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left) > -TOL && Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top) > -TOL) continue;
+    // 같은 줄의 이웃만 견준다: 가장 가까운 공통 조상이 두 단추에서 세 단계 안이어야 한다(다른 층·다른 구역의 단추가 우연히 가까운 경우는 뺀다)
+    if (!near(a.el, b.el)) continue;
+    // 같은 줄(세로 가운데가 1px 안)에 나란히 선 단추만 본다
+    if (Math.abs((a.r.top + a.r.bottom) - (b.r.top + b.r.bottom)) / 2 > 1) continue;
+    const x0 = Math.max(a.hit.left, b.hit.left), x1 = Math.min(a.hit.right, b.hit.right), y0 = Math.max(a.hit.top, b.hit.top), y1 = Math.min(a.hit.bottom, b.hit.bottom);
+    if (x1 - x0 <= TOL || y1 - y0 <= TOL) continue;
+    // 겹친 자리가 한 단추의 보이는 면까지 들어가면, 그 면을 눌러도 옆 단추가 잡힐 수 있다(뒤에 그려진 쪽이 가져간다)
+    const face = q => Math.min(x1, q.right) - Math.max(x0, q.left) > TOL && Math.min(y1, q.bottom) - Math.max(y0, q.top) > TOL;
+    if (!face(a.r) && !face(b.r)) continue; // 두 단추 사이 빈 틈에서만 겹치면 어느 쪽이 잡혀도 보이는 면은 지켜진다
+    warnings.push({ category: '누름 범위 겹침', message: `두 단추의 누름 범위가 ${round(x1 - x0)}×${round(y1 - y0)}px 겹쳐, 한 단추의 보이는 면 안을 눌러도 옆 단추가 잡힐 수 있다`, a: selector(a.el), b: selector(b.el), text: [a.el, b.el].map(el => (el.getAttribute('aria-label') || el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 30)), overlap: { x: round(x1 - x0), y: round(y1 - y0) } });
+  }
+  return { checked, warnings };
+}
+
 export function auditLayout(options = {}) {
   // 눈금은 tokens.json 에서 만든 목록을 받는다(layout-tokens.mjs). 손으로 적은 기본값은 두지 않는다
   if (!Array.isArray(options.controlHeights) || !Array.isArray(options.spacing)) throw new Error('auditLayout: controlHeights·spacing 을 layout-tokens.mjs 로 읽어 넘기세요');
@@ -624,13 +756,18 @@ export function auditPage(options = {}) {
     return out;
   }
   function firstTextX(el) { const rs = textRects(el); return rs.length ? rs[0].left : null; }
-  // 눈에 보이는 시작 x: 첫 글자가 면이 있는 작은 상자(코드 조각·키·배지) 안에 있으면 그 상자의 왼쪽 끝이다(글자는 상자 안쪽 여백만큼 들어가 있다)
+  // 눈에 보이는 시작 x: 첫 글자가 면이 있는 작은 상자(코드 조각·키·배지) 안에 있으면 그 상자의 왼쪽 끝이다(글자는 상자 안쪽 여백만큼 들어가 있다).
+  // 글자보다 아이콘(svg)이 먼저 나오면 아이콘 글리프의 왼쪽 끝이다 — 바탕 없는 아이콘 단추는 단추 가장자리가 아니라 아이콘이 보이는 시작이다
   function firstInkX(el) {
-    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => n.textContent.trim() && visible(n.parentElement) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, { acceptNode: n => {
+      if (n.nodeType === 1) return n.localName === 'svg' ? (visible(n) && !n.closest('.ui-sr-only') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT) : NodeFilter.FILTER_SKIP;
+      return n.textContent.trim() && visible(n.parentElement) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+    } });
     const n = walker.nextNode();
     if (!n) return null;
-    const range = document.createRange(); range.selectNodeContents(n);
-    const r = [...range.getClientRects()].find(x => x.width > .5 && x.height > .5);
+    let r;
+    if (n.nodeType === 1) r = rect(n);
+    else { const range = document.createRange(); range.selectNodeContents(n); r = [...range.getClientRects()].find(x => x.width > .5 && x.height > .5); }
     if (!r) return null;
     let x = r.left;
     for (let p = n.parentElement; p && p !== el; p = p.parentElement) {

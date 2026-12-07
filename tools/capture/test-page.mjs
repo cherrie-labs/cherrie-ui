@@ -235,6 +235,10 @@ try {
   // 상자 안 글자 시작: 첫 글자가 면이 있는 코드 조각 안이면 조각의 왼쪽 끝을 시작으로 본다(flex 안에서 block 이 된 조각도)
   r = await run(`<main class="ui-page"><div class="ui-stack ui-stack--block"><article class="ui-card"><div class="ui-card__head"><h3 class="ui-card__title"><code class="ui-code">border-subtle</code></h3></div></article><article class="ui-card"><div class="ui-card__head"><h3 class="ui-card__title">글자</h3></div></article></div></main>`);
   none(r, '상자 안 글자 시작');
+  // 상자 안 글자 시작: 첫 내용이 바탕 없는 아이콘 단추면 단추 가장자리가 아니라 아이콘 글리프의 왼쪽 끝을 잰다
+  const iconCards = flush => `<main class="ui-page"><div class="ui-stack ui-stack--block"><article class="ui-card"><div style="display:flex"><button class="ui-btn ui-btn--ghost${flush ? ' ui-flush-start' : ''}" aria-label="더보기"><svg viewBox="0 0 16 16"><rect width="16" height="16"/></svg></button></div></article><article class="ui-card"><div class="ui-card__head"><h3 class="ui-card__title">글자</h3></div></article></div></main>`;
+  r = await run(iconCards(false)); assert(has(r, '상자 안 글자 시작'), '아이콘이 12px 들어간 카드는 글자로 시작하는 카드와 시작이 다르다');
+  r = await run(iconCards(true)); none(r, '상자 안 글자 시작');
 
   // 9. 제목 아래 < 제목 위
   r = await run(goodPage); none(r, '제목 아래 < 제목 위');

@@ -479,6 +479,7 @@
       "arrow-up",
       "check",
       "copy",
+      "image",
       "paperclip",
       "trash",
       "warning-circle"
@@ -3040,6 +3041,7 @@
   "ToggleButton": {
     "css": [
       "00-base.css",
+      "button.css",
       "icon.css",
       "toggle-button.css",
       "zz-reduced-motion.css"

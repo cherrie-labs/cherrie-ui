@@ -83,6 +83,8 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
   .ui-list .ui-list__row:has(> .ui-list__actions) > .ui-list__meta { grid-row: 2; justify-self: start; align-self: center; margin-top: 0; }
   .ui-list__row > .ui-list__actions { justify-self: start; flex-wrap: wrap; margin-top: var(--space-4); }
   .ui-list__row:has(> .ui-list__meta) > .ui-list__actions { grid-row: 2; justify-self: end; align-self: center; margin-top: 0; }
+  /* 메타 없이 본문 아래 줄 맨 앞으로 내려간 아이콘 단추는 아이콘의 왼쪽 끝을 행 글자의 시작선에 맞춘다(button.css 의 --_flush). 메타와 함께면 동작은 행 끝이라 당기지 않는다 */
+  .ui-list__row:not(:has(> .ui-list__meta)) > .ui-list__actions > :first-child { margin-inline-start: var(--_flush, 0px); }
   /* 단추가 본문 아래 줄로 내려간 행은 두 줄 행이라 위아래 여백을 pad-row-block 으로 되돌린다 */
   .ui-list__row:has(> .ui-list__actions, > .ui-btn, > .ui-switch, > .ui-check):not(:has(> .ui-list__body > .ui-list__description)) { padding-block: var(--pad-row-block); }
 }
