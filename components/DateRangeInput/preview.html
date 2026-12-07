@@ -16,13 +16,15 @@
   /* 결과 줄은 한글 문장이라 본문 글꼴로 쓴다(고정폭 글꼴의 넓은 빈칸에서 낱말 사이가 벌어진다). 숫자는 자릿수 폭을 맞춘다 */
   .pv-out { margin: 0; font: var(--type-body-sm); font-variant-numeric: tabular-nums; color: var(--text-2); }
   .pv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-16); align-items: start; }
+  /* 견본 묶음 사이는 gap-section 하나다(쪽 바로 아래 견본 틀) */
+  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--gap-section); }
 </style>
 </head>
 <body class="ui-root">
 <form class="pv-stack" onsubmit="return false">
 
   <div class="pv-set" data-example="기간 필터">
-    <span class="pv-cap">눌러 보기 — 기간 필터. 빠른 범위를 누르거나, 달력에서 시작과 종료를 고른다(넓은 화면은 두 달)</span>
+    <div class="pv-cap">눌러 보기 — 기간 필터. 빠른 범위를 누르거나, 달력에서 시작과 종료를 고른다(넓은 화면은 두 달)</div>
     <div class="ui-field ui-date-range-input" id="dr-filter" data-ui="date-range-input" data-name-start="from" data-name-end="to" data-week-start="1">
       <span class="ui-field__label">조회 기간</span>
       <div class="ui-field__help">오늘까지의 기록만 볼 수 있습니다.</div>

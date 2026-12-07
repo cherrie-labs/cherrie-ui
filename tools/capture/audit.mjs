@@ -655,13 +655,13 @@ export function auditLayout(options = {}) {
 // 아래 열(PAGE_GATES)은 관문이다. capture.mjs 가 샘플 사이트에서 관문 경고(gate: true)를 실패로 센다(--page-advisory 면 경고). 나머지(PAGE_WARNINGS)는 끝까지 경고다.
 // 기대값은 탐침으로 읽는다: 재려는 요소 안에 width: var(--역할) 인 보이지 않는 요소를 잠깐 넣고 폭을 잰 뒤 지운다.
 // 요소에 data-audit-skip="<판정>: <이유>" 를 달면 그 요소와 자손을 그 판정에서 뺀다. 이유가 비면 「건너뛰기 이유 없음」이고 관문과 같이 실패다(명세 7절). 뺀 것은 skipped 에 남는다.
-export const PAGE_GATES = ['밀도 속성과 섬', '상표와 쪽 제목', '시작선 수', '절 안 시작선', '같은 관계의 다른 단계', '행 높이', '제목 순서', '390px 수렴', '없는 클래스', '제목 아래 < 제목 위', '열 폭 불균형'];
+export const PAGE_GATES = ['밀도 속성과 섬', '상표와 쪽 제목', '시작선 수', '절 안 시작선', '같은 관계의 다른 단계', '행 높이', '제목 순서', '390px 수렴', '없는 클래스', '제목 아래 < 제목 위', '열 폭 불균형', 'select 화살표 없음'];
 export const PAGE_WARNINGS = ['리듬 밖 값', '가운데 축', '상자 안 글자 시작', '끝선 수', '글 폭', '옆 칸 거리', '막대 안 높이', '칸 빈칸', '긴 짧은 칸', '한쪽 빈 상자', '감긴 마지막 줄', '표 가로 스크롤', '열 머리 정렬선', '제목 되풀이', '바닥글 위치', '그림 틀 빈칸'];
 
 export function auditPage(options = {}) {
   if (!Array.isArray(options.spacing)) throw new Error('auditPage: spacing 을 layout-tokens.mjs 로 읽어 넘기세요');
   // page.evaluate 는 이 함수 글자만 브라우저로 보내므로 판정 이름을 안에 다시 적는다. test-page.mjs 가 PAGE_GATES 와 같은지 본다
-  const PAGE_GATES = ['밀도 속성과 섬', '상표와 쪽 제목', '시작선 수', '절 안 시작선', '같은 관계의 다른 단계', '행 높이', '제목 순서', '390px 수렴', '없는 클래스', '제목 아래 < 제목 위', '열 폭 불균형'];
+  const PAGE_GATES = ['밀도 속성과 섬', '상표와 쪽 제목', '시작선 수', '절 안 시작선', '같은 관계의 다른 단계', '행 높이', '제목 순서', '390px 수렴', '없는 클래스', '제목 아래 < 제목 위', '열 폭 불균형', 'select 화살표 없음'];
   const known = new Set(options.classes || []);
   const TOL = .5;
   const warnings = [], skipped = [], checked = {};
@@ -981,8 +981,27 @@ export function auditPage(options = {}) {
     }
     return out;
   };
+  // 견본 묶음 사이: 견본([data-example])이 둘 넘게 든 그릇(견본 바깥)의 직속 형제 사이 거리는 한 값이어야 한다.
+  // 가장 바깥 그릇은 그 값이 gap-section 이다. 안쪽 그릇(나란한 칸 격자, 한 이름표 아래 묶은 칸들)은 값 하나로만 맞춘다.
+  // 견본은 이름표·조작부·부품을 한 덩어리로 담고, 그 덩어리 사이가 쪽마다 24·30·40·60px 로 흩어지던 것을 잡는다(Combobox·Pagination·Card 밀도 견본)
+  function exampleGaps(name) {
+    const hasExample = el => el.matches('[data-example]') || !!el.querySelector('[data-example]');
+    const holders = [document.body, ...document.body.querySelectorAll('*')].filter(p => !p.closest('[data-example]') && !p.matches('script, style, template') && usable(p) && [...p.children].filter(c => usable(c) && hasExample(c)).length >= 2);
+    for (const parent of holders) {
+      if (skipFor(parent, name)) continue;
+      const outer = !holders.some(h => h !== parent && h.contains(parent));
+      const expected = round(probe(parent, 'gap-section'));
+      const gaps = stackedGaps(parent).filter(g => !skipFor(g.el, name));
+      if (!gaps.length) continue;
+      const values = [...new Set(gaps.map(g => g.gap))];
+      const offStep = outer ? gaps.filter(g => Math.abs(g.gap - expected) > TOL) : [];
+      if (values.length > 1 || offStep.length) warn(name, (offStep[0] || gaps.find(g => g.gap !== gaps[0].gap) || gaps[0]).el, `견본 묶음 사이가 ${values.join(' · ')}px 다(${outer ? `기대 gap-section ${expected}` : '한 값이어야 한다'})`, { relation: outer ? '견본 묶음 사이' : '안쪽 견본 묶음 사이', values, expected: outer ? expected : null });
+    }
+  }
   (() => {
     const name = '같은 관계의 다른 단계'; if (off(name)) return; count(name);
+    // 부품 미리보기(options.previews)는 견본 묶음 사이만 본다. 쪽·절·상자 관계는 견본 안의 부품이 정하고 샘플 사이트에서 잰다
+    if (options.previews) { exampleGaps(name); return; }
     const relations = [
       { kind: '쪽 직속 형제', sel: '.ui-page:not([data-frame="bands"]), .ui-page__body', role: 'gap-section' },
       { kind: '절 직속 형제', sel: '.ui-section', role: 'gap-block' },
@@ -1345,6 +1364,16 @@ export function auditPage(options = {}) {
       if (c.matches('.ui-btn') && !c.textContent.trim()) continue;
       const h = round(rect(c).height);
       if (h < 44 - TOL) warn(name, c, `600px 미만 글자 조작 요소 ${h}px < 44`, { height: h });
+    }
+  })();
+
+  // 16-1. select 화살표 없음 — 선택 상자 감싸개(ui-select-wrap)에 아래 화살표(ui-icon caret-down, 그린 뒤에는 svg)가 없으면 글 입력 칸처럼 보인다.
+  // 클래스는 맞아도 마크업 한 줄이 빠진 것이라 「없는 클래스」처럼 관문이다(Stack·Cluster·Grid·FormLayout 미리보기에서 빠졌었다)
+  (() => {
+    const name = 'select 화살표 없음'; if (off(name)) return; count(name);
+    for (const wrap of document.querySelectorAll('.ui-select-wrap')) {
+      if (wrap.closest('template') || !visible(wrap) || skipFor(wrap, name)) continue;
+      if (![...wrap.children].some(c => c.matches('svg, .ui-icon'))) warn(name, wrap, '선택 상자 감싸개에 아래 화살표(<i class="ui-icon" data-icon="caret-down">)가 없다');
     }
   })();
 

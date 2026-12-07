@@ -10,9 +10,11 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-24); align-items: start; }
-  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin: 0 0 var(--space-8); }
-  .pv-out { font: 400 13px/20px var(--font-sans); color: var(--text-2); min-height: 20px; margin-top: var(--space-8); }
+  /* 견본 칸은 이름표·부품·결과 세 줄을 부모 격자의 행에 맞춘다(subgrid): 이름표 줄 수가 달라도 옆 칸 부품의 윗선이 한 줄에 선다 */
+  .pv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--gap-section) var(--space-24); align-items: start; }
+  .pv-grid > section { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: var(--space-8); align-content: start; align-items: start; min-width: 0; }
+  .pv-cap { margin: 0; font: 500 12px/16px var(--font-sans); color: var(--text-3); }
+  .pv-out { font: 400 13px/20px var(--font-sans); color: var(--text-2); }
   .pv-stack { display: grid; gap: var(--space-16); }
   .pv-pad { height: 160px; }
 </style>
@@ -22,7 +24,7 @@
 <div class="pv-grid">
 
   <section data-example="이메일 초대">
-    <p class="pv-cap">눌러 보기 — 이메일 초대. Enter·쉼표로 추가하고, 쉼표가 든 글을 붙여넣으면 나뉜다. 최대 5명이다.</p>
+    <div class="pv-cap">눌러 보기 — 이메일 초대. Enter·쉼표로 추가하고, 쉼표가 든 글을 붙여넣으면 나뉜다. 최대 5명이다.</div>
     <div class="ui-field">
       <label class="ui-field__label" for="ti-mail">초대할 사람</label>
       <div class="ui-tag-input" data-ui="tag-input" data-name="invitees" data-max="5" data-validate="email" data-initial="kim@example.com,lee@example.com,park@example">
@@ -35,7 +37,7 @@
   </section>
 
   <section data-example="키워드">
-    <p class="pv-cap">눌러 보기 — 제안 목록이 있는 키워드. 중복은 막힌다.</p>
+    <div class="pv-cap">눌러 보기 — 제안 목록이 있는 키워드. 중복은 막힌다.</div>
     <div class="ui-field">
       <label class="ui-field__label" for="ti-kw">키워드</label>
       <div class="ui-tag-input" data-ui="tag-input" data-name="keywords" data-max="8" id="ti-kw-root">
@@ -50,7 +52,7 @@
   </section>
 
   <section data-example="꺼짐 · 읽기 전용">
-    <p class="pv-cap">꺼짐 · 읽기 전용</p>
+    <div class="pv-cap">꺼짐 · 읽기 전용</div>
     <div class="pv-stack">
       <div class="ui-field">
         <label class="ui-field__label" for="ti-dis">키워드</label>

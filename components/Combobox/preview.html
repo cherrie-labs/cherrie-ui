@@ -10,9 +10,11 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-24) var(--space-24); align-items: start; }
-  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin: 0 0 var(--space-8); }
-  .pv-out { font: 400 13px/20px var(--font-sans); color: var(--text-2); min-height: 20px; margin-top: var(--space-8); }
+  /* 견본 칸은 이름표·부품·결과 세 줄을 부모 격자의 행에 맞춘다(subgrid): 이름표 줄 수가 달라도 옆 칸 부품의 윗선이 한 줄에 선다 */
+  .pv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--gap-section) var(--space-24); align-items: start; }
+  .pv-grid > section { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: var(--space-8); align-content: start; align-items: start; min-width: 0; }
+  .pv-cap { margin: 0; font: 500 12px/16px var(--font-sans); color: var(--text-3); }
+  .pv-out { font: 400 13px/20px var(--font-sans); color: var(--text-2); }
   .pv-pad { height: 200px; }
 </style>
 </head>
@@ -20,7 +22,7 @@
 <div class="pv-grid">
 
   <section data-example="글자 맞춤">
-    <p class="pv-cap">눌러 보기 — 나라 30곳. 「일」「아」를 치면 일치한 글자가 굵게 보인다.</p>
+    <div class="pv-cap">눌러 보기 — 나라 30곳. 「일」「아」를 치면 일치한 글자가 굵게 보인다.</div>
     <div class="ui-field">
       <label class="ui-field__label" for="cb-country">나라</label>
       <div class="ui-combobox" data-ui="combobox" data-name="country" id="cb-country-root">
@@ -60,11 +62,11 @@
       </div>
       <div class="ui-field__help" id="cb-country-help">위아래 화살표로 고르고 Enter로 정합니다. Esc로 닫습니다.</div>
     </div>
-    <div class="pv-out" id="out-country" role="status">고른 값이 여기에 나옵니다.</div>
+    <div class="pv-out" id="out-country" role="status"></div>
   </section>
 
   <section data-example="묶음과 아이콘">
-    <p class="pv-cap">눌러 보기 — 묶음 머리·아이콘·꺼진 항목·「새로 만들기」</p>
+    <div class="pv-cap">눌러 보기 — 묶음 머리·아이콘·꺼진 항목·「새로 만들기」</div>
     <div class="ui-field">
       <label class="ui-field__label" for="cb-city">출장 도시</label>
       <div class="ui-combobox" data-ui="combobox" data-name="city" data-creatable id="cb-city-root">
@@ -93,7 +95,7 @@
   </section>
 
   <section data-example="비동기 검색">
-    <p class="pv-cap">눌러 보기 — 비동기 검색. 가짜 서버가 0.4초 뒤에 답한다.</p>
+    <div class="pv-cap">눌러 보기 — 비동기 검색. 가짜 서버가 0.4초 뒤에 답한다.</div>
     <div class="ui-field">
       <label class="ui-field__label" for="cb-async">나라 검색(서버)</label>
       <div class="ui-combobox" data-ui="combobox" data-async data-name="country-remote" id="cb-async-root">
@@ -127,7 +129,7 @@
   </section>
 
   <section data-example="처음부터 값이 있는 칸">
-    <p class="pv-cap">처음부터 값이 있는 칸 — 지우기 단추가 보인다</p>
+    <div class="pv-cap">처음부터 값이 있는 칸 — 지우기 단추가 보인다</div>
     <div class="ui-field">
       <label class="ui-field__label" for="cb-sel">거주 국가</label>
       <div class="ui-combobox" data-ui="combobox" data-name="home" id="cb-sel-root">
@@ -169,7 +171,7 @@
   </section>
 
   <section data-example="오류">
-    <p class="pv-cap">오류</p>
+    <div class="pv-cap">오류</div>
     <div class="ui-field">
       <label class="ui-field__label" for="cb-err">배송 국가</label>
       <div class="ui-combobox" data-ui="combobox" id="cb-err-root">
@@ -212,7 +214,7 @@
   </section>
 
   <section data-example="꺼짐 · 읽기 전용">
-    <p class="pv-cap">꺼짐 · 읽기 전용</p>
+    <div class="pv-cap">꺼짐 · 읽기 전용</div>
     <div class="ui-stack ui-stack--16">
       <div class="ui-field">
         <label class="ui-field__label" for="cb-dis">나라</label>

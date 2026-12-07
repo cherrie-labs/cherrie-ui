@@ -19,13 +19,15 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
 .pv-avatar { display: grid; place-items: center; width: var(--control-md); height: var(--control-md); border-radius: var(--radius-full); background: var(--accent-soft); color: var(--accent-text); font: 600 14px/20px var(--font-sans); }
 .pv-name { font: 600 16px/24px var(--font-sans); color: var(--text); }
 .pv-body { margin: var(--space-12) 0 0; font: 400 15px/24px var(--font-sans); color: var(--text-2); }
+  /* 견본 묶음 사이는 gap-section 하나다(쪽 바로 아래 견본 틀) */
+  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--gap-section); }
 </style>
 </head>
 <body class="ui-root">
 <div class="pv-col">
   <div class="pv-row pv-control">
     <button type="button" class="ui-btn ui-btn--secondary" id="pv-reload">다시 불러오기</button>
-    <span class="pv-cap">틀이 맥박처럼 깜빡이다가 1.5초 뒤 내용이 흐림에서 선명해지며 드러난다.</span>
+    <div class="pv-cap">틀이 맥박처럼 깜빡이다가 1.5초 뒤 내용이 흐림에서 선명해지며 드러난다.</div>
   </div>
   <div class="ui-card pv-card" id="pv-card" data-example="카드 불러오기" data-example-note="틀이 맥박처럼 깜빡이다가 1.5초 뒤 내용이 흐림에서 선명해지며 드러난다. 불러오는 동안 상자에 aria-busy=&quot;true&quot; 를 단다"><template data-example-code>
 <div class="ui-card" aria-busy="true">
@@ -43,7 +45,7 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
   <div class="ui-reveal">…내용…</div>
 </div>
 </template></div>
-  <div class="pv-set" data-example="큰 덩어리"><span class="pv-cap">큰 덩어리</span>
+  <div class="pv-set" data-example="큰 덩어리"><div class="pv-cap">큰 덩어리</div>
   <div aria-busy="true"><span class="ui-sr-only">불러오는 중</span><span class="ui-skeleton ui-skeleton--block" aria-hidden="true"></span></div></div>
 </div>
 <template id="pv-loading">

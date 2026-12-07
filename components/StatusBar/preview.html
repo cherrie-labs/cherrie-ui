@@ -10,8 +10,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-stack { display: grid; gap: var(--space-32); max-width: 640px; margin-inline: auto; }
-  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-12); }
+  .pv-stack { display: grid; gap: var(--gap-section); max-width: 640px; margin-inline: auto; }
+  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-8); }
 </style>
 </head>
 <body class="ui-root">
@@ -32,7 +32,7 @@
     </ul>
   </section>
   <section data-example="표의 진행 열">
-    <div class="pv-cap">표의 진행 열 — 막대 + 완료 / 전체</div>
+    <div class="pv-cap">표의 진행 열 — 막대 + 완료 / 전체, 표 아래 범례가 여섯 상태의 색을 밝힌다</div>
     <div class="ui-table-wrap">
       <table class="ui-table">
         <caption class="ui-sr-only">갈래별 진행</caption>
@@ -45,6 +45,14 @@
         </tbody>
       </table>
     </div>
+    <ul class="ui-status-bar__legend" aria-label="막대 색의 뜻">
+      <li class="ui-status-bar__key ui-status-bar__key--success">완료</li>
+      <li class="ui-status-bar__key ui-status-bar__key--info">진행</li>
+      <li class="ui-status-bar__key ui-status-bar__key--warning">대기</li>
+      <li class="ui-status-bar__key ui-status-bar__key--danger">막힘</li>
+      <li class="ui-status-bar__key ui-status-bar__key--later">범위 밖</li>
+      <li class="ui-status-bar__key">시작 전</li>
+    </ul>
   </section>
 </div>
 </body>

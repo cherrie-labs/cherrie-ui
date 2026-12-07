@@ -16,13 +16,15 @@
   /* 결과 줄은 한글 문장이라 본문 글꼴로 쓴다(고정폭 글꼴의 넓은 빈칸에서 낱말 사이가 벌어진다). 숫자는 자릿수 폭을 맞춘다 */
   .pv-out { margin: 0; font: var(--type-body-sm); font-variant-numeric: tabular-nums; color: var(--text-2); }
   .pv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-16); align-items: start; }
+  /* 견본 묶음 사이는 gap-section 하나다(쪽 바로 아래 견본 틀) */
+  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--gap-section); }
 </style>
 </head>
 <body class="ui-root">
 <form class="pv-stack" onsubmit="return false">
 
   <div class="pv-set" data-example="예약일">
-    <span class="pv-cap">눌러 보기 — 직접 입력(2026. 10. 24. 처럼 써도 됨)하거나 달력 단추로 고른다</span>
+    <div class="pv-cap">눌러 보기 — 직접 입력(2026. 10. 24. 처럼 써도 됨)하거나 달력 단추로 고른다</div>
     <div class="ui-field ui-date-input" id="di-book" data-ui="date-input" data-name="visit_date" data-quick="today,tomorrow" data-required>
       <label class="ui-field__label" for="di-book-in">예약일</label>
       <input class="ui-input" id="di-book-in" placeholder="YYYY-MM-DD" required>

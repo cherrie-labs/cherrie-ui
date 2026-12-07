@@ -15,12 +15,14 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
 .pv-set { display: grid; gap: var(--space-8); }
 /* 열린 모양: 카드를 제자리에 그대로 그린다(실제로는 링크 아래에 뜬다) */
 .pv-static .ui-hover-card { position: relative; top: auto; left: auto; z-index: auto; animation: none; }
+  /* 견본 묶음 사이는 gap-section 하나다(쪽 바로 아래 견본 틀) */
+  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--gap-section); }
 </style>
 </head>
 <body class="ui-root">
 <div class="pv-col">
 <div class="pv-set" data-example="사람 이름 링크">
-  <span class="pv-cap">링크에 포인터를 0.5초 올리거나 Tab 으로 포커스하면 카드가 뜬다. 카드로 옮겨도 유지되고, Esc 로 닫는다.</span>
+  <div class="pv-cap">링크에 포인터를 0.5초 올리거나 Tab 으로 포커스하면 카드가 뜬다. 카드로 옮겨도 유지되고, Esc 로 닫는다.</div>
   <div class="ui-stack ui-stack--16">
   <p class="ui-text">이번 분기 일정은
     <span class="ui-hover-card-anchor" data-ui="hover-card">
@@ -52,7 +54,7 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
   </div>
 </div>
 <div class="pv-set pv-static" data-example="열린 모양" data-example-figure inert aria-hidden="true" data-example-note="뜬 카드를 멈춘 채 그린 그림이다. 따라 쓸 마크업은 「사람 이름 링크」 예시다">
-  <span class="pv-cap">열린 모양 — 사람 카드</span>
+  <div class="pv-cap">열린 모양 — 사람 카드</div>
   <div class="ui-hover-card" role="dialog" aria-label="이지원 프로필 미리보기">
     <span class="ui-hover-card__head">
       <span class="ui-avatar ui-avatar--xl" aria-hidden="true">이</span>

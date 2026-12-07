@@ -10,11 +10,17 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-stack { display: grid; gap: var(--space-24); }
+  .pv-stack { display: grid; gap: var(--gap-section); }
   .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); }
   .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-8); }
   .pv-out { font: 400 13px/20px var(--font-sans); color: var(--text-2); margin: var(--space-8) 0 0; }
   .pv-control { margin-bottom: var(--space-8); }
+  /* 누르기 전 빈 기록 줄은 높이를 차지하지 않는다(견본 사이가 gap-section 하나로 보이게) */
+  .pv-out:empty { margin: 0; }
+  /* 편집기 견본: 막대와 글 칸을 테두리 하나에 담고 사이를 선 하나로 나눈다(TemplateEditor 와 같은 구조) */
+  .pv-editor { border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); overflow: hidden; }
+  .pv-editor > .ui-toolbar { border: 0; border-bottom: 1px solid var(--border); border-radius: 0; }
+  .pv-editor__text { padding: var(--space-16); font: var(--type-body); color: var(--text); }
   .pv-resize { max-width: 100%; width: 100%; transition: width var(--duration-fast) var(--ease-smooth-out); }
 </style>
 </head>
@@ -22,6 +28,7 @@
 <div class="pv-stack">
   <section data-example="편집기 도구 막대">
     <div class="pv-cap">편집기 도구 막대 — 방향키 · Home · End 로 옮기고 Tab 은 막대를 한 번에 지나간다.</div>
+    <div class="pv-editor">
     <div class="ui-toolbar" data-ui="toolbar" role="toolbar" aria-label="글 서식" aria-controls="editor-text">
       <div class="ui-toolbar__items">
         <div class="ui-toolbar__group">
@@ -49,8 +56,9 @@
         </div>
       </div>
     </div>
-    <div class="ui-card ui-card--compact" id="editor-text"><span id="pv-sample">안녕하세요. 이 문장에 서식을 바꿔 보세요.</span></div>
-    <p class="pv-out" id="pv-log" aria-live="polite">&nbsp;</p>
+    <div class="pv-editor__text" id="editor-text"><span id="pv-sample">안녕하세요. 이 문장에 서식을 바꿔 보세요.</span></div>
+    </div>
+    <p class="pv-out" id="pv-log" aria-live="polite"></p>
   </section>
   <section data-example="넘침">
     <div class="pv-cap">넘치면 뒤쪽 묶음이 「더보기」 로 접힌다 — 폭을 줄이면 보인다.</div>

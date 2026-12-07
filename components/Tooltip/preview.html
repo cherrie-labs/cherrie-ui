@@ -18,12 +18,14 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
 .pv-tips { padding: var(--space-48) 0; }
 /* 열린 모양: 말풍선을 켠 채(data-open) 그린다 */
 .pv-static .ui-tooltip { transition: none; }
+  /* 견본 묶음 사이는 gap-section 하나다(쪽 바로 아래 견본 틀) */
+  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--gap-section); }
 </style>
 </head>
 <body class="ui-root">
 <div class="pv-col">
 <div class="pv-set" data-example="아이콘 도움말">
-  <span class="pv-cap">아이콘에 마우스를 올리거나 Tab으로 포커스를 옮기면 말풍선이 뜬다. Esc로 닫힌다.</span>
+  <div class="pv-cap">아이콘에 마우스를 올리거나 Tab으로 포커스를 옮기면 말풍선이 뜬다. Esc로 닫힌다.</div>
 <div class="pv-tips"><div class="ui-cluster ui-cluster--32">
   <span class="ui-tooltip-anchor" data-ui="tooltip">
     <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-flush-start" aria-label="새 프로젝트"><i class="ui-icon" data-icon="plus"></i></button>
@@ -40,7 +42,7 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
 </div></div>
 </div>
 <div class="pv-set pv-static" data-example="열린 모양" data-example-figure inert aria-hidden="true" data-example-note="켠 말풍선을 멈춘 채 그린 그림이다. 따라 쓸 마크업은 「아이콘 도움말」 예시다">
-  <span class="pv-cap">열린 모양 — 위(시작 맞춤) · 아래(단축키 포함)</span>
+  <div class="pv-cap">열린 모양 — 위(시작 맞춤) · 아래(단축키 포함)</div>
   <div class="pv-tips"><div class="ui-cluster ui-cluster--32">
     <span class="ui-tooltip-anchor">
       <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-flush-start" aria-label="새 프로젝트" aria-describedby="tip-new-project"><i class="ui-icon" data-icon="plus"></i></button>

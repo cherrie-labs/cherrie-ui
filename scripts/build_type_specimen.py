@@ -87,7 +87,7 @@ def build():
   @media (max-width: 600px) {{ .pv-row {{ grid-template-columns: minmax(0, 1fr); }} .pv-usage {{ grid-column: 1; }} }}
 </style>
 </head>
-<body class="ui-root">
+<body class="ui-root" data-audit-skip="같은 관계의 다른 단계: 글자 단계 견본표다. 행은 선으로 이어 붙이고 묶음 머리만 띄운다">
 {"".join(rows)}
 </body>
 </html>

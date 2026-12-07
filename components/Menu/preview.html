@@ -15,13 +15,15 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
 .pv-set { display: grid; gap: var(--space-8); }
 .pv-static .ui-menu { position: static; z-index: auto; animation: none; }
 .pv-out { font: 400 13px/20px var(--font-sans); color: var(--text-2); min-height: 20px; }
+  /* 견본 묶음 사이는 gap-section 하나다(쪽 바로 아래 견본 틀) */
+  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--gap-section); }
 </style>
 </head>
 <body class="ui-root">
 <div class="pv-col">
   <div class="pv-row">
     <div class="pv-set" data-example="아이콘 단추">
-      <span class="pv-cap">눌러 보기 — 아이콘 단추</span>
+      <div class="pv-cap">눌러 보기 — 아이콘 단추</div>
       <div class="ui-menu-anchor">
         <button type="button" class="ui-btn ui-btn--secondary ui-btn--icon" data-ui="menu" aria-controls="menu-1" aria-label="더보기"><i class="ui-icon" data-icon="dots-three"></i></button>
         <div class="ui-menu" id="menu-1" popover>
@@ -34,7 +36,7 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
       </div>
     </div>
     <div class="pv-set" data-example="묶음 머리와 체크 항목">
-      <span class="pv-cap">눌러 보기 — 묶음 머리와 체크 항목</span>
+      <div class="pv-cap">눌러 보기 — 묶음 머리와 체크 항목</div>
       <div class="ui-menu-anchor">
         <button type="button" class="ui-btn ui-btn--secondary" data-ui="menu" aria-controls="menu-2"><span class="ui-btn__label">정렬</span><i class="ui-icon" data-icon="caret-down"></i></button>
         <div class="ui-menu" id="menu-2" popover>
@@ -50,7 +52,7 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
   </div>
   <div class="pv-out" id="pv-menu-out" role="status">선택한 항목이 여기에 나옵니다.</div>
   <div class="pv-set pv-static" data-example="열린 모양">
-    <span class="pv-cap">열린 모양</span>
+    <div class="pv-cap">열린 모양</div>
     <div class="ui-menu" role="menu" style="width: 220px">
       <div class="ui-menu__label" role="presentation">계정</div>
       <button type="button" class="ui-menu__item" role="menuitem"><span class="ui-menu__text">프로필</span><kbd class="ui-kbd">G P</kbd></button>

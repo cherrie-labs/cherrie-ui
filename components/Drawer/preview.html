@@ -17,6 +17,8 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
 .pv-stage .ui-overlay::before { animation: none; }
 .pv-stage .ui-drawer { animation: none; }
 .pv-fields { display: grid; gap: var(--space-12); }
+  /* 견본 묶음 사이는 gap-section 하나다(쪽 바로 아래 견본 틀) */
+  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--gap-section); }
 </style>
 </head>
 <body class="ui-root">
@@ -26,7 +28,7 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
     <button type="button" class="ui-btn ui-btn--secondary" data-ui-open="dr-bottom" data-example="아래 시트" data-example-with="dr-bottom">아래 시트 열기</button>
   </div>
   <div class="pv-col" data-example="정적 모양">
-  <span class="pv-cap">정적 모양 — 오른쪽 서랍</span>
+  <div class="pv-cap">정적 모양 — 오른쪽 서랍</div>
   <div class="pv-stage">
     <div class="ui-overlay ui-overlay--drawer">
       <section class="ui-drawer" style="--_w: 320px" role="dialog" aria-labelledby="dr-s-t">

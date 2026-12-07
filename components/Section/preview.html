@@ -13,6 +13,8 @@
   .pv-page { display: grid; gap: var(--space-32); max-width: var(--bp-md); margin-inline: auto; }
   .pv-dcap { margin: 0; font: 500 var(--type-caption-size)/var(--type-caption-line) var(--font-sans); color: var(--text-3); }
   .pv-dset { display: grid; gap: var(--space-8); min-width: 0; background: var(--bg); }
+  /* 견본 묶음 사이는 gap-section 하나다(쪽 바로 아래 견본 틀) */
+  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--gap-section); }
 </style>
 </head>
 <body class="ui-root">
@@ -69,7 +71,7 @@
 
 <!-- 밀도 세 단계: 상자에 data-density 를 달면 그 안의 부품만 바뀐다. 시연용이라 부품 의존(build_dist --pick)에 넣지 않는다 -->
 <!-- pv-demo -->
-<div class="pv-density" data-example="밀도 세 단계" style="display:grid;gap:var(--space-32);padding:var(--space-32) 0 var(--space-24);min-width:0">
+<div class="pv-density" data-example="밀도 세 단계" style="display:grid;gap:var(--space-32);margin-top:var(--gap-section);padding:0 0 var(--space-24);min-width:0">
   <p class="pv-cap pv-dcap">밀도 세 단계 · 절 제목(heading-section 15 · 17 · 20)이 카드 제목(heading-card 14 · 15 · 17)보다 크고, 머리와 본문 사이(gap-block)와 구분선 절의 선 아래 여백(gap-section)이 함께 바뀐다</p>
   <section data-density="compact" aria-label="절 compact" class="pv-dset">
     <p class="pv-cap pv-dcap">compact · 촘촘 — 주문 목록·관리 화면</p>
