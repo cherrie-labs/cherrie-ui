@@ -25,10 +25,18 @@ from guides import build as guides  # noqa: E402
 from density import role_tokens  # noqa: E402
 
 COMP = ROOT / "components"
-THUMBS = COMP / "Catalog" / "thumbs"
 SKIP = {"Cover", "Catalog"}
-# 화면 견본(Template*)은 목록에서 뺀다. 화면 단위 예시는 샘플 모음의 사이트가 맡는다.
-SKIP_GROUPS = {"Templates"}
+# 화면 견본(미리보기 1행 group="Templates")은 컴포넌트 목록에서 빼고 템플릿 쪽(templates.html)에 따로 싣는다.
+TEMPLATE_GROUP = "Templates"
+# 템플릿 분류: README 첫 줄 바로 아래 「<!-- template: category=<값> -->」 한 줄. 차례는 템플릿 쪽 분류 탭과 왼쪽 탐색의 차례다.
+# 새 템플릿은 이 값 가운데 하나를 고른다. 목록 파일을 따로 두지 않고 README 주석을 읽어, 폴더를 더하면 build.py 재실행만으로 쪽에 나타난다
+TEMPLATE_CATEGORIES = [
+    ("dashboard", "대시보드"), ("table", "표"), ("form", "입력 폼"), ("settings", "설정"), ("auth", "로그인"),
+    ("tools", "도구"), ("content", "콘텐츠"), ("ai", "AI"), ("gallery", "갤러리"), ("shell", "앱 틀"), ("state", "상태 화면"),
+]
+TEMPLATE_MARK = re.compile(r"^<!-- template: category=([a-z]+) -->$")
+# <html data-density> 값 → 화면 이름. 속성이 없으면 regular(README 「밀도」)
+DENSITY_KO = {"compact": "촘촘", "regular": "보통", "spacious": "여유"}
 
 # 의미 토큰을 쓰임별로 묶는다. 앞에서부터 맞는 첫 묶음에 들어간다.
 COLOR_GROUPS = [
@@ -79,34 +87,70 @@ def first_paragraph(text):
     for line in text.strip().split("\n"):
         if not line.strip():
             break
-        if line.startswith("#"):
+        # 제목 줄과 한 줄짜리 HTML 주석(템플릿 분류 표시)은 요약 글이 아니다
+        if line.startswith("#") or re.fullmatch(r"\s*<!--.*-->\s*", line):
             continue
         lines.append(line.strip())
     return " ".join(lines)
 
 
-def components():
-    out = []
-    for d in sorted(p for p in COMP.iterdir() if p.is_dir() and p.name not in SKIP):
+def template_meta(name, source, preview):
+    """템플릿 README 의 분류 주석과 미리보기 <html> 의 밀도. 분류 주석이 없거나 모르는 값이면 멈춘다 — 템플릿 쪽에서 갈 곳이 없다."""
+    lines = source.split("\n")
+    m = TEMPLATE_MARK.match(lines[1].strip()) if len(lines) > 1 else None
+    known = [c for c, _ in TEMPLATE_CATEGORIES]
+    if not m:
+        raise SystemExit(f"components/{name}/README.md 둘째 줄(첫 줄 바로 아래)에 「<!-- template: category=<값> -->」이 없다. "
+                         f"값은 {' · '.join(known)} 가운데 하나다.")
+    if m.group(1) not in known:
+        raise SystemExit(f"components/{name}/README.md 의 분류 「{m.group(1)}」을 모른다. 값은 {' · '.join(known)} 가운데 하나다.")
+    html_tag = re.search(r"<html\b[^>]*>", preview)
+    d = re.search(r'data-density="([a-z]+)"', html_tag.group(0)) if html_tag else None
+    return {"category": m.group(1), "density": d.group(1) if d else "regular", "densitySet": bool(d)}
+
+
+def folder_entries(comp_dir=None):
+    """components/ 의 폴더 → (컴포넌트, 템플릿) 항목. 템플릿은 미리보기 1행 group="Templates" 인 폴더다."""
+    comp_dir = comp_dir or COMP
+    thumbs = comp_dir / "Catalog" / "thumbs"
+    comps, templates = [], []
+    for d in sorted(p for p in comp_dir.iterdir() if p.is_dir() and p.name not in SKIP):
         pv = d / "preview.html"
         if not pv.exists():
             continue
-        head = pv.read_text().split("\n", 1)[0]
+        preview = pv.read_text()
+        head = preview.split("\n", 1)[0]
         m = re.search(r'group="([^"]+)"', head)
         group = m.group(1) if m else "Content"
-        if group in SKIP_GROUPS:
-            continue
         h = re.search(r"height=(\d+)", head)
         rd = d / "README.md"
         source = rd.read_text() if rd.exists() else ""
-        out.append({
+        e = {
             "name": d.name, "group": group,
             "summary": first_paragraph(source),
             "readme": rd.exists(),
             "readmeSource": source,
             "previewHeight": int(h.group(1)) if h else 480,
-            "thumb": (THUMBS / f"{d.name}-light.jpg").exists() and (THUMBS / f"{d.name}-dark.jpg").exists(),
-        })
+            "thumb": (thumbs / f"{d.name}-light.jpg").exists() and (thumbs / f"{d.name}-dark.jpg").exists(),
+        }
+        if group == TEMPLATE_GROUP:
+            e.update(template_meta(d.name, source, preview))
+            e["densityLabel"] = DENSITY_KO.get(e["density"], e["density"])
+            templates.append(e)
+        else:
+            comps.append(e)
+    rank = {c: i for i, (c, _) in enumerate(TEMPLATE_CATEGORIES)}
+    return comps, sorted(templates, key=lambda e: (rank[e["category"]], e["name"]))
+
+
+def template_categories(templates):
+    """분류 탭: 견본이 있는 분류만, TEMPLATE_CATEGORIES 차례로."""
+    return [{"id": c, "label": label, "count": sum(1 for t in templates if t["category"] == c)}
+            for c, label in TEMPLATE_CATEGORIES if any(t["category"] == c for t in templates)]
+
+
+def components():
+    out, templates = folder_entries()
     rank = {g: i for i, g in enumerate(GROUP_ORDER)}
     out = sorted(out, key=lambda e: (rank.get(e["group"], 99), e["name"]))
     names = [e["name"] for e in out]
@@ -126,7 +170,16 @@ def components():
         for t in docs[e["name"]]["api"]["tokens"]:
             t["href"] = tokens[t["name"]]["href"]
         del e["readmeSource"]
-    return out, marks, docs
+    # 템플릿 상세도 같은 표준 절(component.html)을 쓴다. 자기 클래스·스크립트가 없어 쓰임·API 는 빈다.
+    # 미리보기는 묶음(data-example)으로 나누지 않은 한 화면이고, 「하지 말 것」은 그림 칸 없는 목록으로 보이므로(component-page.js)
+    # 예시 묶음 표시 검사와 DoDont 그림 칸 검사는 템플릿에 걸지 않는다
+    for e in templates:
+        d = component_doc(e["name"], e["readmeSource"], (COMP / e["name"] / "preview.html").read_text(),
+                          names, {}, set(), helpers)
+        d["problems"] = []
+        docs[e["name"]] = d
+        del e["readmeSource"]
+    return out, templates, marks, docs
 
 
 def token_table(doc):
@@ -204,6 +257,10 @@ NAV = [
     ("components", "컴포넌트", [
         ("components", "components.html", {"fixed": "전체 목록"}),
     ]),
+    # 템플릿: 전체 목록(templates.html) 뒤에 분류마다 접히는 묶음(app.js 가 data.templates 로 그린다)
+    ("templates", "템플릿", [
+        ("templates", "templates.html", {"fixed": "전체 목록"}),
+    ]),
     # 묶음 이름이 원천에 없어 머리 없이 둔다(맡은 범위가 넷을 따로 불렀다). 탐색은 묶음 제목 없이 네 줄, 이전·다음은 쪽 이름만 적는다
     ("guides", "", [
         ("patterns", "patterns.html", "패턴"),
@@ -231,7 +288,7 @@ def nav():
             else:
                 text = (page_title(f) if exists else None) or name
             out.append({"key": key, "href": href, "label": text, "exists": exists})
-        groups.append({"id": gid, "label": label, "items": out, "components": gid == "components"})
+        groups.append({"id": gid, "label": label, "items": out, "components": gid == "components", "templates": gid == "templates"})
     return {"groups": groups}
 
 
@@ -272,7 +329,7 @@ def token_href(kind, name):
     return f"{target}#token-{name}"
 
 
-def search_index(doc, comps, marks):
+def search_index(doc, comps, marks, templates=()):
     """⌘K 검색 색인. 쪽은 app.js 가 탐색 나무에서 더한다(있는 쪽만). 여기서는 컴포넌트·토큰·클래스를 만든다."""
     tokens = []
     for t in doc["color"]["tokens"]:
@@ -303,6 +360,8 @@ def search_index(doc, comps, marks):
     return {
         "components": [{"name": c["name"], "group": GROUP_KO.get(c["group"], c["group"]), "hint": first_sentence(c["summary"])}
                        for c in comps],
+        "templates": [{"name": t["name"], "category": dict(TEMPLATE_CATEGORIES)[t["category"]], "hint": first_sentence(t["summary"])}
+                      for t in templates],
         "tokens": tokens,
         "classes": cls,
     }
@@ -328,11 +387,11 @@ def foundation_examples(docs):
 
 def build():
     doc = load()
-    comps, marks, docs = components()
+    comps, templates, marks, docs = components()
     used = {c["group"] for c in comps}
-    search = search_index(doc, comps, marks)
+    search = search_index(doc, comps, marks, templates)
     data = {
-        "source": "tokens.json, components/*/README.md, components/*/preview.html 1행, examples/sample-site/<사이트>/",
+        "source": "tokens.json, components/*/README.md(템플릿은 둘째 줄 분류 주석), components/*/preview.html 1행·<html data-density>, examples/sample-site/<사이트>/",
         "themes": doc["color"]["themes"],
         "colorGroups": [{"id": g, "label": label} for g, label, _ in COLOR_GROUPS],
         "colors": colors(doc),
@@ -344,6 +403,8 @@ def build():
                              "count": sum(1 for c in comps if c["group"] == g)}
                             for g in GROUP_ORDER if g in used],
         "components": comps,
+        "templateCategories": template_categories(templates),
+        "templates": templates,
         "principles": principles(),
         "nav": nav(),
         "search": search,
@@ -372,7 +433,7 @@ def build():
     planned = sum(1 for g in data["nav"]["groups"] for i in g["items"] if not i["exists"])
     idx = data["search"]
     print(f"썼다: {target.relative_to(ROOT)} (색 {len(data['colors'])}개, 컴포넌트 {len(comps)}개, 샘플에서 안 쓴 것 {len(unused)}개, "
-          f"상세 절 {doc_target.name}, 탐색 쪽 {pages}개·아직 없는 쪽 {planned}개, 검색 색인 토큰 {len(idx['tokens'])}개·클래스 {len(idx['classes'])}개)")
+          f"템플릿 {len(templates)}개(분류 {len(data['templateCategories'])}), 상세 절 {doc_target.name}, 탐색 쪽 {pages}개·아직 없는 쪽 {planned}개, 검색 색인 토큰 {len(idx['tokens'])}개·클래스 {len(idx['classes'])}개)")
     print(f"미리보기 예시 묶음 {examples}개, 표시 누락 {len(problems)}건")
     # README 「언제 쓰나」 규약(쓸 때·쓰지 않을 때를 소제목으로 가른다)은 경고만 한다. 복사해 간 제품의 README 가 어겨도 빌드는 된다
     when = [(n, p) for n in sorted(p.name for p in COMP.iterdir() if (p / "README.md").exists())

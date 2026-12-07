@@ -18,6 +18,7 @@ SECTION_MAP = {
     "푸는 문제": "overview",
     "언제 쓰나": None,
     "쓰는 컴포넌트": "anatomy",
+    "쓰는 부품": "anatomy",  # 템플릿 README 규약(푸는 문제 · 화면 순서 · 쓰는 부품 · 하지 말 것)의 이름
     "마크업": None,
     "클래스": "code",
     "해야 할 것": "do",

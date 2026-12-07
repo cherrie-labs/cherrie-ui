@@ -27,7 +27,9 @@
     return Object.assign({}, d, {
       components: [],
       componentGroups: d.componentGroups.map(g => Object.assign({}, g, { count: 0 })),
-      search: d.search ? Object.assign({}, d.search, { components: [], classes: [] }) : d.search
+      templates: [],
+      templateCategories: [],
+      search: d.search ? Object.assign({}, d.search, { components: [], templates: [], classes: [] }) : d.search
     });
   }
   const D = forScenario(window.SystemData || null);
@@ -85,6 +87,11 @@
   function componentHref(n) { return href(`component.html?name=${encodeURIComponent(n)}`); }
   const groupKo = {};
   if (D) D.componentGroups.forEach(g => { groupKo[g.id] = g.label; });
+  /* 템플릿(화면 견본): 분류 탭·왼쪽 탐색 묶음의 차례는 build.py 의 TEMPLATE_CATEGORIES 다. 상세는 컴포넌트와 같은 component.html 이다 */
+  const TEMPLATES = (D && D.templates) || [];
+  const TEMPLATE_CATS = (D && D.templateCategories) || [];
+  const catKo = {};
+  TEMPLATE_CATS.forEach(g => { catKo[g.id] = g.label; });
 
   /* 차례: 왼쪽 탐색과 같은 순서로 편 목록. 컴포넌트는 「전체 목록」 뒤에 묶음 순서대로 끼운다 */
   function order() {
@@ -93,6 +100,7 @@
     D.nav.groups.forEach(g => {
       g.items.filter(i => i.exists).forEach(i => out.push({ key: i.key, href: href(i.href), label: i.label, group: g.label }));
       if (g.components) D.components.forEach(c => out.push({ key: `component:${c.name}`, href: componentHref(c.name), label: c.name, group: `${g.label} · ${groupKo[c.group] || c.group}` }));
+      if (g.templates) TEMPLATES.forEach(t => out.push({ key: `component:${t.name}`, href: componentHref(t.name), label: t.name, group: `${g.label} · ${catKo[t.category] || t.category}` }));
     });
     return out;
   }
@@ -105,7 +113,7 @@
     "tokens": icon("brackets-curly"), "foundations-color": icon("palette"), "foundations-type": icon("text-aa"),
     "foundations-space": icon("ruler"), "foundations-radius": icon("bounding-box"), "foundations-shadow": icon("cards"),
     "foundations-motion": icon("wave-sine"), "foundations-icons": icon("shapes"), "foundations-layout": icon("layout"),
-    "foundations-accessibility": icon("person-arms-spread"), "components": icon("squares-four"),
+    "foundations-accessibility": icon("person-arms-spread"), "components": icon("squares-four"), "templates": icon("sidebar-simple"),
     "patterns": icon("puzzle-piece"), "content": icon("chat-text"), "changelog": icon("clock-counter-clockwise"),
     "contributing": icon("git-pull-request"),
   };
@@ -114,21 +122,36 @@
     Forms: icon("textbox"), Feedback: icon("bell"), Overlays: icon("stack"), Data: icon("table"),
     Content: icon("article"), Identity: icon("user-circle"),
   };
+  const CATEGORY_ICON = {
+    dashboard: icon("chart-bar"), table: icon("table"), form: icon("textbox"), settings: icon("gear"), auth: icon("lock-simple"),
+    tools: icon("pencil-simple"), content: icon("article"), ai: icon("sparkle"), gallery: icon("image"), shell: icon("columns"), state: icon("tray"),
+  };
 
   /* 왼쪽 탐색과 휴대폰 메뉴가 같은 마크업을 쓴다. 접히는 묶음의 id 가 겹치지 않게 prefix 를 붙인다 */
   function tree(prefix) {
     if (!D || !D.nav) return "";
     const cur = k => k === currentKey ? ' aria-current="page"' : "";
     const curComp = D.components.find(c => `component:${c.name}` === currentKey) || null;
+    const curTpl = TEMPLATES.find(t => `component:${t.name}` === currentKey) || null;
+    /* 접히는 묶음 한 줄: 지금 쪽이 든 묶음만 펼친다 */
+    function fold(id, iconHtml, label, list, open) {
+      return `<li><button type="button" class="ui-sidebar__item" aria-expanded="${open}" aria-controls="${id}">${iconHtml || ""}<span class="ui-sidebar__label">${esc(label)}</span><span class="ui-sidebar__count">${list.length}</span><span class="ui-sidebar__chevron" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span></button><ul class="ui-sidebar__sub" id="${id}"${open ? "" : " hidden"}>${list.map(c => `<li><a class="ui-sidebar__sublink" href="${esc(componentHref(c.name))}"${cur(`component:${c.name}`)}>${esc(c.name)}</a></li>`).join("")}</ul></li>`;
+    }
     return D.nav.groups.map(g => {
       const items = g.items.filter(i => i.exists).map(i => `<li><a class="ui-sidebar__item" href="${esc(href(i.href))}"${cur(i.key)}>${NAV_ICON[i.key] || ""}<span class="ui-sidebar__label">${esc(i.label)}</span></a></li>`);
       if (g.components) {
         D.componentGroups.forEach(cg => {
           const list = D.components.filter(c => c.group === cg.id);
           if (!list.length) return;
-          const id = `${prefix}-cg-${cg.id}`;
-          const open = !!(curComp && curComp.group === cg.id);
-          items.push(`<li><button type="button" class="ui-sidebar__item" aria-expanded="${open}" aria-controls="${id}">${GROUP_ICON[cg.id] || ""}<span class="ui-sidebar__label">${esc(cg.label)}</span><span class="ui-sidebar__count">${list.length}</span><span class="ui-sidebar__chevron" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span></button><ul class="ui-sidebar__sub" id="${id}"${open ? "" : " hidden"}>${list.map(c => `<li><a class="ui-sidebar__sublink" href="${esc(componentHref(c.name))}"${cur(`component:${c.name}`)}>${esc(c.name)}</a></li>`).join("")}</ul></li>`);
+          items.push(fold(`${prefix}-cg-${cg.id}`, GROUP_ICON[cg.id], cg.label, list, !!(curComp && curComp.group === cg.id)));
+        });
+      }
+      /* 템플릿 쪽이 아직 없으면(exists: false) 분류 묶음도 그리지 않는다 */
+      if (g.templates && items.length) {
+        TEMPLATE_CATS.forEach(tc => {
+          const list = TEMPLATES.filter(t => t.category === tc.id);
+          if (!list.length) return;
+          items.push(fold(`${prefix}-tc-${tc.id}`, CATEGORY_ICON[tc.id], tc.label, list, !!(curTpl && curTpl.category === tc.id)));
         });
       }
       if (!items.length) return "";
@@ -218,8 +241,8 @@
   }
 
   /* ── ⌘K 검색: 빈 검색어면 쪽 목록, 글자를 치면 쪽·컴포넌트·토큰·클래스에서 찾는다 ── */
-  const GROUPS = ["쪽", "컴포넌트", "토큰", "클래스"];
-  const LIMIT = { "쪽": 20, "컴포넌트": 20, "토큰": 30, "클래스": 30 };
+  const GROUPS = ["쪽", "컴포넌트", "템플릿", "토큰", "클래스"];
+  const LIMIT = { "쪽": 20, "컴포넌트": 20, "템플릿": 20, "토큰": 30, "클래스": 30 };
   const targets = {};
   function pageItems() {
     return ORDER.filter(o => o.key.indexOf("component:") !== 0).map(o => ({ id: `p:${o.key}`, group: "쪽", name: o.label, hint: o.group, icon: "file-text", href: o.href }));
@@ -229,6 +252,7 @@
     const s = D.search;
     return pageItems()
       .concat(s.components.map(c => ({ id: `c:${c.name}`, group: "컴포넌트", name: c.name, hint: `${c.group} · ${c.hint}`, icon: "squares-four", href: componentHref(c.name) })))
+      .concat((s.templates || []).map(t => ({ id: `tp:${t.name}`, group: "템플릿", name: t.name, hint: `${t.category} · ${t.hint}`, icon: "sidebar-simple", href: componentHref(t.name) })))
       .concat(s.tokens.map(t => ({ id: `t:${t.name}`, group: "토큰", name: t.name, hint: `${t.kind}${t.hint ? ` · ${t.hint}` : ""}`, icon: "palette", href: href(t.href) })))
       .concat(s.classes.map(c => ({ id: `k:${c.name}`, group: "클래스", name: c.name, hint: c.component, icon: "link-simple", href: componentHref(c.component) })));
   }
@@ -369,12 +393,18 @@
     if (!c.thumb) return '<span class="ui-aspect__placeholder"><i class="ui-icon" data-icon="image"></i><span>미리보기 그림이 없다</span></span>';
     return `<img src="${THUMBS}${esc(c.name)}-${theme()}.jpg" data-thumb="${esc(c.name)}" alt="" loading="lazy" width="440" height="275">`;
   }
+  /* 템플릿 썸네일: 미리 찍은 880×550 그림(tools/capture/thumbs.mjs 의 템플릿 판, 1200px 화면 위쪽). 격자의 그림이 처음 화면부터 보이도록
+     늦게 불러오지 않는다(loading="eager") — 내려 보다가 회색 빈 칸이 남지 않게 한다 */
+  function templateThumb(t) {
+    if (!t.thumb) return '<span class="ui-aspect__placeholder"><i class="ui-icon" data-icon="image"></i><span>미리보기 그림이 없다</span></span>';
+    return `<img src="${THUMBS}${esc(t.name)}-${theme()}.jpg" data-thumb="${esc(t.name)}" alt="" loading="eager" decoding="async" width="880" height="550">`;
+  }
   document.addEventListener("docs:theme", () => {
     document.querySelectorAll("img[data-thumb]").forEach(img => { img.src = `${THUMBS}${img.getAttribute("data-thumb")}-${theme()}.jpg`; });
   });
 
   window.SystemApp = {
-    theme, usageLine, thumb, scenario, params, esc, inline, code, emptyState, boot, byName,
+    theme, usageLine, thumb, templateThumb, scenario, params, esc, inline, code, emptyState, boot, byName,
     frame: { refresh: refreshToc, order: () => ORDER.slice(), href, componentHref }
   };
 })();

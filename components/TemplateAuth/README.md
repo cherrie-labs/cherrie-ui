@@ -1,4 +1,5 @@
 가운데 카드 하나로 이루어진 로그인 화면 견본이다. 화면 전체가 쪽 틀(`ui-page`)이고, 카드 안 제목과 설명은 쪽 머리(`ui-page-header`)다.
+<!-- template: category=auth -->
 
 ## 푸는 문제
 

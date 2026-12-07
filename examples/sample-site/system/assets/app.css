@@ -78,6 +78,13 @@
   .app-comp__link { color: inherit; text-decoration: none; }
   .app-comp__link::after { content: ""; position: absolute; inset: 0; }
   .app-search { max-inline-size: calc(var(--prose-max) * 0.75); }
+  /* 템플릿 카드: 큰 썸네일(16:10, 위쪽 화면) 격자. 칸 최소 폭은 1440px 세 줄 · 1200px 두 줄 · 390px 한 줄이 되는 값이다.
+     썸네일 링크는 제목 링크와 같은 곳(상세)으로 가는 큰 누를 자리이고, 키보드·낭독기는 제목 링크 하나만 만난다 */
+  .app-tpl-grid { --_min: calc(var(--space-64) * 5); }
+  .app-tpl__thumb { display: block; }
+  /* 카드 전체가 눌리지 않는다(발에 README·크게 열기가 따로 있다). 제목 링크는 글자색 그대로, 가리키면 밑줄 */
+  .app-tpl__link { color: inherit; text-decoration: none; }
+  .app-tpl__link:hover { text-decoration: underline; }
 }
 
 @layer product {

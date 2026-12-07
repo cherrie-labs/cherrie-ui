@@ -93,13 +93,33 @@
     },
     {
       "name": "system-component-template",
-      "path": "component.html?name=TemplateAuth",
-      "note": "목록에서 뺀 화면 견본: 샘플 모음 안내"
+      "path": "component.html?name=TemplateDashboard",
+      "note": "템플릿 상세: 경로 「템플릿」, 분류 태그(템플릿 쪽 그 분류로), 밀도, 크게 열기. 클래스 표·샘플에서 쓴 곳은 없고 하지 말 것은 목록"
     },
     {
       "name": "system-components-group",
       "path": "components.html?group=Forms",
       "note": "분류 칩으로 거르기(입력 19)"
+    },
+    {
+      "name": "system-templates",
+      "path": "templates.html",
+      "note": "템플릿 쪽: 분류 탭(전체 + 견본이 있는 분류), 미리 찍은 큰 썸네일 카드(이름·한 줄 설명·분류·밀도·README·크게 열기)"
+    },
+    {
+      "name": "system-templates-category",
+      "path": "templates.html?category=state",
+      "note": "분류 탭으로 거르기(상태 화면 2)"
+    },
+    {
+      "name": "system-templates-empty",
+      "path": "templates.html?scenario=empty",
+      "note": "템플릿 0개: 본문 빈 상태, 왼쪽 탐색에 분류 묶음 없음"
+    },
+    {
+      "name": "system-template-missing",
+      "path": "component.html?name=TemplateNone",
+      "note": "없는 템플릿: 경로 「템플릿」과 템플릿 목록 단추"
     },
     {
       "name": "system-getting-started",
