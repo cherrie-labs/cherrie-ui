@@ -66,7 +66,7 @@
     const act = DATA && DATA.activity[m.id];
     if (!act) return link;
     const meta = `글 ${F().number(act.posts.length)} · 댓글 ${F().number(act.comments.length)}`;
-    return `<span class="ui-hover-card-anchor" data-ui="hover-card">${link}<span class="ui-hover-card" role="dialog" aria-label="${esc(m.nick)} 프로필 미리보기" popover="manual"><span class="ui-hover-card__head">${avatar(m, { size: "lg", decorative: true })}<span class="ui-hover-card__who"><span class="ui-hover-card__name"><span class="ui-type-heading-3">${esc(m.nick)}</span>${m.staff ? " · 운영진" : ""}</span><span class="ui-hover-card__meta">${meta}</span></span></span><span class="ui-hover-card__body">${m.intro ? esc(m.intro) : "아직 소개를 쓰지 않았습니다."}</span><span class="ui-hover-card__foot"><a class="ui-btn ui-btn--secondary ui-btn--sm" href="${href}">프로필 보기</a></span></span></span>`;
+    return `<span class="ui-hover-card-anchor" data-ui="hover-card">${link}<span class="ui-hover-card" role="dialog" aria-label="${esc(m.nick)} 프로필 미리보기" popover="manual"><span class="ui-hover-card__head">${avatar(m, { size: "lg", decorative: true })}<span class="ui-hover-card__who"><span class="ui-hover-card__name">${esc(m.nick)}${m.staff ? " · 운영진" : ""}</span><span class="ui-hover-card__meta">${meta}</span></span></span><span class="ui-hover-card__body">${m.intro ? esc(m.intro) : "아직 소개를 쓰지 않았습니다."}</span><span class="ui-hover-card__foot"><a class="ui-btn ui-btn--secondary" href="${href}">프로필 보기</a></span></span></span>`;
   }
 
   /* 시각: Timestamp 마크업을 쓰되 data-ui 를 달지 않는다. 기준 시각을 고정해야 하는데

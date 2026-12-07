@@ -6,10 +6,9 @@
 @layer product {
   body { margin: 0; background: var(--bg); }
 
-  /* 쪽 바깥 여백과 바닥글 */
-  .app-main { padding-block: var(--space-32) var(--space-64); }
-  .app-footer { padding-block: var(--space-24); border-top: 1px solid var(--border); }
-  .app-state { padding-block: var(--space-48); }
+  /* 쪽 여백은 쪽 틀(main.ui-page)이 준다. 바닥글과 빈 상태 자리만 둔다 */
+  .app-footer { padding-block: var(--gap-block); border-top: 1px solid var(--border); }
+  .app-state { padding-block: var(--gap-section); }
 
   /* 게시판 도구 줄: 검색 칸이 남는 폭을 차지한다 */
   .app-search { flex: 1 1 calc(var(--bp-sm) / 2); min-width: 0; }
@@ -47,20 +46,20 @@
   .app-photos { display: grid; gap: var(--space-12); grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--bp-sm) / 2)), 1fr)); margin: 0; }
 
   /* 댓글: 아바타 | 내용, 답글은 한 단 들여 쓴다 */
-  .app-comments { display: grid; gap: var(--space-24); margin: 0; padding: 0; list-style: none; }
+  .app-comments { display: grid; gap: var(--gap-block); margin: 0; padding: 0; list-style: none; }
   .app-comment { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-12); align-items: start; }
   .app-comment__body { display: grid; gap: var(--space-4); min-width: 0; }
-  .app-comment__actions { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-16); margin-left: calc(var(--space-8) * -1); }
-  .app-replies { display: grid; gap: var(--space-16); margin: var(--space-12) 0 0; padding: 0; list-style: none; }
+  .app-comment__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--gap-group); margin-left: calc(var(--space-8) * -1); }
+  .app-replies { display: grid; gap: var(--gap-block); margin: var(--gap-item) 0 0; padding: 0; list-style: none; }
   .app-replies[hidden] { display: none; }
   /* 댓글이 없을 때 빈 목록과 빈 「더 보기」 자리가 묶음 간격을 차지하지 않게 */
   .app-comments:empty, .app-more:empty { display: none; }
   .app-reply-form { margin-top: var(--space-8); }
 
   /* 프로필 머리: 아바타 | 이름·소개 */
-  .app-profile { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-20); align-items: start; }
+  .app-profile { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--gap-block); align-items: start; }
   /* 좁은 폭에서 동작 단추가 아래 줄로 내려가면 아바타 열이 아니라 글 열 시작선(아바타 64px + 간격 20px)에 맞춘다 */
   @container (max-width: 520px) {
-    .app-profile-row > .ui-heading-row__actions { padding-inline-start: calc(var(--space-64) + var(--space-20)); }
+    .app-profile-row > .ui-heading-row__actions { padding-inline-start: calc(var(--space-64) + var(--gap-block)); } /* spacing: 아바타 폭(64) + 아바타 옆 간격 */
   }
 }
