@@ -117,7 +117,9 @@
 }
 
 /* 그림 */
-.ui-prose img { display: block; max-width: 100%; height: auto; border-radius: var(--radius-lg); }
+/* 그림 틀(AspectRatio) 안의 사진은 틀을 채운다(height 100% · object-fit: cover). 여기의 height: auto 가 그것을 덮으면 사진이 틀 위쪽만 채우고 아래가 빈다.
+   쪽 검사 「그림 틀 빈칸」이 잰다 */
+.ui-prose img:not(.ui-aspect img) { display: block; max-width: 100%; height: auto; border-radius: var(--radius-lg); }
 /* 간격은 위의 흐름 규칙(> * + *)이 준다. 여기서 margin 을 0 으로 두면 그 간격이 지워진다 */
 .ui-prose figure:not(.ui-code-block, .ui-mermaid, .ui-blockquote) > figcaption { margin-top: var(--space-8); font: var(--type-caption); color: var(--text-3); }
 

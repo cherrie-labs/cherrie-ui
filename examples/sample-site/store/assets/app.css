@@ -4,9 +4,7 @@
 
 @layer product {
   html, body { margin: 0; }
-  /* 쪽은 세로 flex 줄이다. 본문(쪽 틀 ui-page)이 남는 높이를 받아(flex: 1 1 auto) 바닥 안내 줄이 짧은 쪽에서도 화면 아래에 붙는다.
-     위아래·좌우 여백은 쪽 틀이 주고, 본문 끝의 ActionBar 는 쪽 아래 여백(page-pad-bottom)만큼 내려가 바닥에 붙는다 */
-  body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+  /* 쪽을 세로 flex 줄로 두어 바닥 안내 줄을 화면 아래에 붙이는 규칙은 공용 쪽 틀(page.css)이 준다 */
 
   /* 아래 안내 줄 */
   .app-foot { border-top: 1px solid var(--border); padding-block: var(--gap-block); }

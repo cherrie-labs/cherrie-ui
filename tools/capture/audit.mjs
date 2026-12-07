@@ -656,7 +656,7 @@ export function auditLayout(options = {}) {
 // 기대값은 탐침으로 읽는다: 재려는 요소 안에 width: var(--역할) 인 보이지 않는 요소를 잠깐 넣고 폭을 잰 뒤 지운다.
 // 요소에 data-audit-skip="<판정>: <이유>" 를 달면 그 요소와 자손을 그 판정에서 뺀다. 이유가 비면 「건너뛰기 이유 없음」이고 관문과 같이 실패다(명세 7절). 뺀 것은 skipped 에 남는다.
 export const PAGE_GATES = ['밀도 속성과 섬', '상표와 쪽 제목', '시작선 수', '절 안 시작선', '같은 관계의 다른 단계', '행 높이', '제목 순서', '390px 수렴', '없는 클래스', '제목 아래 < 제목 위', '열 폭 불균형'];
-export const PAGE_WARNINGS = ['리듬 밖 값', '가운데 축', '상자 안 글자 시작', '끝선 수', '글 폭', '옆 칸 거리', '막대 안 높이', '칸 빈칸', '긴 짧은 칸', '한쪽 빈 상자', '감긴 마지막 줄', '표 가로 스크롤', '열 머리 정렬선'];
+export const PAGE_WARNINGS = ['리듬 밖 값', '가운데 축', '상자 안 글자 시작', '끝선 수', '글 폭', '옆 칸 거리', '막대 안 높이', '칸 빈칸', '긴 짧은 칸', '한쪽 빈 상자', '감긴 마지막 줄', '표 가로 스크롤', '열 머리 정렬선', '제목 되풀이', '바닥글 위치', '그림 틀 빈칸'];
 
 export function auditPage(options = {}) {
   if (!Array.isArray(options.spacing)) throw new Error('auditPage: spacing 을 layout-tokens.mjs 로 읽어 넘기세요');
@@ -838,6 +838,15 @@ export function auditPage(options = {}) {
     }
     const h1 = [...document.querySelectorAll('h1')].find(h => usable(h) && !h.closest('.ui-top-nav'));
     if (!h1 || centered(h1) || skipFor(h1, name)) return;
+    // 가운데 한 열 쪽(data-width="narrow"): 한 열 폼처럼 좁은 쪽은 상표 시작선 대신 쪽 안쪽 폭 가운데에 선다. 좌우 여백이 같은지 잰다
+    const narrowPage = h1.closest('.ui-page[data-width="narrow"]');
+    if (narrowPage) {
+      const col = [...narrowPage.children].find(c => c.contains(h1));
+      const pr = rect(narrowPage), ps = style(narrowPage), cr = rect(col);
+      const lg = cr.left - (pr.left + parseFloat(ps.paddingLeft)), rg = pr.right - parseFloat(ps.paddingRight) - cr.right;
+      if (Math.abs(lg - rg) > 1) warn(name, h1, `가운데 한 열: 왼쪽 여백 ${round(lg)} ≠ 오른쪽 여백 ${round(rg)}`, { leftGap: round(lg), rightGap: round(rg), shell: 'TopNav', frame: 'narrow' });
+      return;
+    }
     // 제목이 배지·태그(공지·말머리)로 시작하면 그 상자의 왼쪽 끝이 제목의 시작선이다
     const lead = h1.firstElementChild && h1.firstElementChild.matches('.ui-badge, .ui-tag') && visible(h1.firstElementChild) ? rect(h1.firstElementChild).left : null;
     const textX = firstTextX(h1) ?? rect(h1).left;
@@ -1369,6 +1378,102 @@ export function auditPage(options = {}) {
       const down = below(h), up = above(h.matches('.ui-section__header') ? h.parentElement : h);
       if (down == null || up == null) continue;
       if (down >= up - TOL) warn(name, h, `제목 아래 ${round(down)}px 가 제목 위 ${round(up)}px 보다 작지 않다`, { below: round(down), above: round(up) });
+    }
+  })();
+
+  // 20. 제목 되풀이(경고) — 상태 화면 규칙: 쪽 머리는 정상 화면과 같게 두고 목록 자리에만 빈 상태·오류를 넣는다.
+  // 절 제목 없이 목록 자리에 놓인 빈 상태(ui-empty)가 보이는 쪽에서 (1) 쪽 제목(h1)이 상태 문장(「~습니다」)이거나, (2) 쪽 제목이 빈 상태와 함께 「없다」를 말하거나
+  // 쪽 머리 설명이 빈 상태 제목과 핵심 낱말 둘 이상(또는 「없다」)을 나누거나, (3) 쪽 제목이 아예 없으면 걸린다. 절 제목(h2·h3) 아래 빈 상태는 절 제목이 상태 문장이면서 빈 상태와 낱말을 나눌 때만 걸린다. 머리(쪽 머리·상세 머리)의 배지·태그와 알림 제목이 같은 말을 해도 걸린다.
+  // 쪽 전체가 상태인 화면(h1 이 빈 상태 안에 있는 404 등)은 뺀다
+  (() => {
+    const name = '제목 되풀이'; if (off(name)) return; count(name);
+    const STOP = new Set(['아직', '첫', '수', '것', '더', '이', '그', '저', '모든', '새', '지금', '여기', '합니다', '입니다', '있습니다', '있어요', '주세요', '보세요', '하세요', '해']);
+    const words = t => new Set((t || '').split(/[^가-힣A-Za-z0-9]+/)
+      .map(w => w.replace(/(으로|에서|까지|부터|에게|이|가|을|를|은|는|에|의|로|과|와|도|만)$/, (m, _, i) => i > 0 ? '' : m))
+      .map(w => /^없/.test(w) ? '없음' : w).filter(w => w && !STOP.has(w)));
+    const shared = (a, b) => { const B = words(b); return [...words(a)].filter(w => B.has(w)); };
+    const sentence = t => /(습니다|니다|어요|아요|해요|세요|까요)[.!?]?$/.test((t || '').trim());
+    const text = el => (el && el.textContent || '').replace(/\s+/g, ' ').trim();
+    const h1 = [...document.querySelectorAll('h1')].find(h => usable(h) && !h.closest('.ui-top-nav'));
+    const desc = h1 && h1.closest('.ui-page-header') ? h1.closest('.ui-page-header').querySelector('.ui-page-header__desc') : null;
+    const empties = main ? [...main.querySelectorAll('.ui-empty')].filter(e => usable(e) && !skipFor(e, name)) : [];
+    let pageDone = false;
+    for (const empty of empties) {
+      if (h1 && empty.contains(h1)) continue;
+      const et = text(empty.querySelector('.ui-empty__title')) || text(empty.querySelector('.ui-empty__text'));
+      if (!et) continue;
+      // 바로 위 절 제목: 빈 상태와 그 조상의 앞 형제 가운데 가장 가까운 h2·h3. 절 제목이 있으면 빈 상태는 그 절(댓글·하위 목록)의 상태다
+      let head = null;
+      for (let n = empty; n && n !== main && !head; n = n.parentElement) {
+        for (let sib = n.previousElementSibling; sib && !head; sib = sib.previousElementSibling) {
+          if (!visible(sib) || sib.matches('.ui-page-header')) continue;
+          head = sib.matches('h2, h3') ? sib : [...sib.querySelectorAll('h2, h3')].filter(visible).pop() || null;
+        }
+      }
+      if (head && !empty.contains(head)) {
+        // 절 제목은 이름(「결과」·「오래 기다린 출고 준비 주문」)이면 통과다. 상태 문장이면서 빈 상태와 낱말(「없다」 포함)을 나누면 같은 말을 두 번 한다
+        const st = text(head), both = shared(st, et);
+        if (!skipFor(head, name) && sentence(st) && both.length >= 1) warn(name, head, `절 제목 「${st}」과 빈 상태 제목 「${et}」이 같은 말을 한다(${both.join('·')}) — 절 제목은 이름으로 둔다`, { sectionTitle: st, emptyTitle: et, words: both });
+        continue;
+      }
+      // 절 제목 없이 쪽 머리 바로 아래 목록 자리에 놓인 빈 상태: 쪽 머리와 견준다.
+      // 카드·패널(테두리나 바탕이 있는 상자) 안이나 작은 빈 상태(--compact)는 그 상자의 상태라 쪽 머리와 견주지 않는다(랜딩의 제품 화면 견본 등)
+      let boxed = empty.matches('.ui-empty--compact');
+      for (let p = empty.parentElement; p && p !== main && !boxed; p = p.parentElement) {
+        const ps = style(p);
+        boxed = ['Top', 'Right', 'Bottom', 'Left'].some(k => parseFloat(ps['border' + k + 'Width']) > 0) || (ps.backgroundColor !== 'rgba(0, 0, 0, 0)' && ps.backgroundColor !== 'transparent' && ps.backgroundColor !== style(main).backgroundColor);
+      }
+      if (boxed) continue;
+      if (!h1 && !pageDone) { pageDone = true; warn(name, empty, `빈 상태·오류를 보이는 쪽에 쪽 제목(h1)이 없다 — 쪽 머리는 정상 화면과 같게 둔다`, { emptyTitle: et }); }
+      if (h1 && !pageDone && !skipFor(h1, name)) {
+        const ht = text(h1), both = shared(ht, et), withDesc = desc && visible(desc) ? shared(text(desc), et) : [];
+        if (sentence(ht)) { pageDone = true; warn(name, h1, `빈 상태를 보이는 쪽의 제목이 상태 문장이다(「${ht}」) — 쪽 제목은 정상 화면과 같게 두고 빈 상태(「${et}」)만 상태를 말한다`, { pageTitle: ht, emptyTitle: et }); }
+        else if (both.includes('없음')) { pageDone = true; warn(name, h1, `쪽 제목 「${ht}」과 빈 상태 제목 「${et}」이 둘 다 「없다」를 말한다`, { pageTitle: ht, emptyTitle: et, words: both }); }
+        else if (withDesc.length >= 2 || withDesc.includes('없음')) { pageDone = true; warn(name, desc, `쪽 머리 설명과 빈 상태 제목 「${et}」이 같은 말을 한다(${withDesc.join('·')})`, { emptyTitle: et, words: withDesc }); }
+      }
+    }
+    // 머리의 배지·태그와 알림 제목: 상태를 배지와 알림이 두 번 말한다(서랍 안 상세 머리도 본다)
+    const shown = el => { const r = el.getBoundingClientRect(); if (r.width < .5 || r.height < .5) return false; for (let p = el; p; p = p.parentElement) { const s = style(p); if (s.display === 'none' || s.visibility === 'hidden') return false; } return true; };
+    const badges = [...document.querySelectorAll('.ui-badge, .ui-tag')].filter(b => shown(b) && b.closest('header, .ui-page-header, [class*="__head"]') && text(b).length >= 2);
+    for (const at of document.querySelectorAll('.ui-alert__title')) {
+      if (!shown(at) || skipFor(at, name)) continue;
+      const t = text(at), flat = t.replace(/\s+/g, '');
+      const hit = badges.find(b => { const bt = text(b).replace(/\s+/g, ''); return !at.closest('.ui-alert').contains(b) && (flat.includes(bt) && bt.length >= 4 || shared(t, text(b)).length >= 2); });
+      if (hit) warn(name, at, `알림 제목 「${t}」이 머리 배지 「${text(hit)}」와 같은 말을 한다 — 알림 제목은 다음 할 일을 말한다`, { alertTitle: t, badge: text(hit) });
+    }
+  })();
+
+  // 21. 바닥글 위치(경고) — 쪽이 창보다 짧은데 바닥글이 화면 중간에 떠 아래가 100px 넘게 빈다. 쪽 틀(body 에 바로 둔 ui-page · ui-page-shell)은
+  // 세로 flex(min-height 100dvh)라 바닥글이 화면 아래에 붙는다(page.css). 앱 틀은 본문 칸이 스크롤하므로 뺀다
+  (() => {
+    const name = '바닥글 위치'; if (off(name)) return; count(name);
+    if (appShell) return;
+    const kids = [...document.body.children];
+    const mi = kids.findIndex(el => el.matches('main, .ui-page, .ui-page-shell') || el.querySelector('main, .ui-page'));
+    if (mi < 0) return;
+    const after = kids.slice(mi + 1).filter(el => visible(el) && !/^(fixed|absolute|sticky)$/.test(style(el).position));
+    const foot = after[after.length - 1];
+    if (!foot || skipFor(foot, name)) return;
+    if (document.documentElement.scrollHeight > innerHeight + 1) return;
+    const gap = innerHeight - foot.getBoundingClientRect().bottom;
+    if (gap > 100) warn(name, foot, `쪽이 창(${innerHeight}px)보다 짧은데 바닥글 아래가 ${round(gap)}px 빈다 — 쪽 틀을 세로 flex(min-height: 100dvh)로 둔다`, { gap: round(gap), viewport: innerHeight });
+  })();
+
+  // 22. 그림 틀 빈칸(경고) — 비율 틀(ui-aspect 또는 aspect-ratio 를 정한 상자) 안 사진이 틀을 다 채우지 못해 한쪽에 빈 띠가 남는다(사진 높이 < 틀 높이 − 2px).
+  // 틀을 채웠어도 object-fit 이 contain·scale-down 이면 비율이 다를 때 띠가 남고, fill 이면 사진이 늘어난다
+  (() => {
+    const name = '그림 틀 빈칸'; if (off(name)) return; count(name);
+    for (const img of document.querySelectorAll('img')) {
+      if (!usable(img) || skipFor(img, name)) continue;
+      const frame = img.parentElement && img.parentElement.matches('picture') ? img.parentElement.parentElement : img.parentElement;
+      if (!frame || (!frame.matches('.ui-aspect') && style(frame).aspectRatio === 'auto')) continue;
+      const ir = img.getBoundingClientRect(), fw = frame.clientWidth, fh = frame.clientHeight;
+      if (fw < 40 || fh < 40) continue;
+      if (ir.height < fh - 2 || ir.width < fw - 2) { warn(name, img, `사진(${round(ir.width)}×${round(ir.height)})이 그림 틀(${fw}×${fh})을 다 채우지 못한다 — 틀 안 사진은 width·height 100%와 object-fit: cover`, { image: [round(ir.width), round(ir.height)], frame: [fw, fh] }); continue; }
+      const fit = style(img).objectFit, nw = img.naturalWidth, nh = img.naturalHeight;
+      if (!nw || !nh) continue;
+      const off2 = Math.abs((nw / nh) / (ir.width / ir.height) - 1);
+      if (off2 > .02 && /^(contain|scale-down|none|fill)$/.test(fit)) warn(name, img, fit === 'fill' ? `사진 비율(${nw}×${nh})과 틀 비율이 달라 사진이 늘어난다(object-fit: fill)` : `사진 비율(${nw}×${nh})과 틀 비율이 달라 틀 안에 빈 띠가 남는다(object-fit: ${fit})`, { objectFit: fit, natural: [nw, nh], frame: [fw, fh] });
     }
   })();
 
