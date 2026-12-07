@@ -31,7 +31,7 @@
 
 - 탭 항목의 아이콘은 선 아이콘 한 벌이다. 선택(`aria-current="page"`)이면 같은 아이콘의 색만 `key`(체리)가 되고 글자는 `accent-text` 600이다. 고른 탭만 채운 아이콘으로 바꾸지 않는다 — 채운 아이콘이 더 넓고 무거워 고른 탭만 다른 모양이 된다. 예전 마크업처럼 아이콘을 두 벌 넣으면 두 번째(채운) 아이콘은 그리지 않는다.
 - 막대 아래는 `env(safe-area-inset-bottom)`만큼 비운다. `--fixed`는 화면 아래에 붙인다.
-- 전체 화면 메뉴는 앱 틀(`AppShell`)의 사이드바 서랍과 한 모양이다. 표면은 두 테마 모두 `surface-raised`, 링크 글자는 15px/24px(높이 `control-lg`), 현재 쪽(`aria-current="page"`)은 `accent-soft` 바탕 + `accent-text` 600이다.
+- 전체 화면 메뉴는 앱 틀(`AppShell`)의 사이드바 서랍과 한 모양이다. 표면은 두 테마 모두 `surface-raised`, 링크 글자는 15px/24px(높이 `control-lg`), 현재 쪽(`aria-current="page"`)은 `accent-soft` 바탕 + `accent-text` 600에 1px `border` 고리다. 어두운 테마의 `accent-soft`는 메뉴 면(`surface-raised`)과 같은 단계라 바탕만으로는 현재 쪽이 보이지 않는다.
 - 쪽이 많아 묶음과 접히는 하위 목록이 필요하면 본문 안에 `nav.ui-sidebar`(`data-ui="sidebar"`)를 그대로 둔다. 바탕·선·240px 폭이 빠지고, 항목은 15/24 글자에 높이 `control-lg`, 하위 링크는 `control-md`(손가락 화면 44px)가 된다. 앱 틀 서랍 안 사이드바와 같은 모양이다.
 - 본문(`__body`)의 좌우 여백 16px이 시작선 하나다. 묶음 제목과 입력 칸은 이 선에서 시작하고, 눌리는 행(`__list`, 본문 바로 안의 `ui-tree`·`ui-sidebar__list`)은 안쪽 여백 8px만큼 음수 여백으로 밖으로 나가 글자가 같은 16px 선에 선다.
 - 바닥(`__foot`)은 위 선, 16px 여백, 단추가 폭을 나눠 가지는 구성이다. 앱 틀 서랍에 바닥을 둘 때도 `ui-drawer__foot`(480px 이하에서 같은 구성)을 쓴다.

@@ -1,5 +1,5 @@
 /* Skeleton */
-.ui-skeleton { display: block; height: 16px; border-radius: var(--radius-xs); background: var(--control-track); animation: ui-pulse 1000ms var(--ease-linear) infinite alternate; }
+.ui-skeleton { display: block; height: 16px; border-radius: var(--radius-xs); background: var(--surface-skeleton); animation: ui-pulse 1000ms var(--ease-linear) infinite alternate; }
 .ui-skeleton--text { height: 12px; margin: 4px 0; }
 .ui-skeleton--title { height: 20px; width: 40%; }
 .ui-skeleton--circle { width: var(--control-md); height: var(--control-md); flex: none; border-radius: var(--radius-full); }

@@ -296,6 +296,8 @@ try {
       if (item.audit?.programFocusRing) item.failures.push('program-focus-ring');
       if (item.audit?.floatAnchors?.length) item.failures.push('float-anchor');
       if (item.audit?.footCover?.length) item.failures.push('foot-cover');
+      // 상태 면 대비(audit.stateSurface): 고른 면·꺼진 칸·그 안 태그가 이웃 면과 1.1:1 미만이고 1px 고리도 없으면 실패. 두 테마 모두 잰다
+      if (item.audit?.stateSurface?.length) item.failures.push('state-surface');
       if (options.layoutStrict && item.layout?.warnings.length) item.failures.push('layout');
       if (!options.pageAdvisory && item.page?.warnings.some(w => w.gate)) item.failures.push('page');
       if (item.narrow?.warnings.length) item.failures.push('narrow');

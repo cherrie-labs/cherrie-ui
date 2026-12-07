@@ -4,7 +4,7 @@
   color-scheme: light;
   --neutral-0: oklch(100% 0 0);
   --neutral-50: oklch(98.6% 0.002 260);
-  --neutral-100: oklch(97.2% 0.003 260);
+  --neutral-100: oklch(96% 0.003 260);
   --neutral-200: oklch(92.5% 0.004 260);
   --neutral-300: oklch(86% 0.005 260);
   --neutral-400: oklch(64.5% 0.01 260);
@@ -44,6 +44,8 @@
   --control-border: var(--neutral-300);
   --check-border: oklch(63% 0.01 260);
   --control-selected: var(--neutral-0);
+  --control-disabled: var(--neutral-100);
+  --surface-skeleton: var(--neutral-200);
   --text: var(--neutral-900);
   --text-2: var(--neutral-750);
   --text-3: var(--neutral-500);
@@ -126,8 +128,8 @@
   color-scheme: dark;
   --bg: var(--neutral-950);
   --bg-subtle: var(--neutral-900);
-  --bg-side: oklch(18.5% 0.011 260);
-  --bg-side-hover: oklch(23% 0.012 260);
+  --bg-side: var(--neutral-900);
+  --bg-side-hover: var(--neutral-850);
   --surface: var(--neutral-850);
   --surface-raised: var(--neutral-800);
   --surface-sunken: var(--neutral-900);
@@ -142,6 +144,8 @@
   --control-border: var(--neutral-600);
   --check-border: oklch(58% 0.012 260);
   --control-selected: var(--neutral-700);
+  --control-disabled: var(--neutral-950);
+  --surface-skeleton: var(--neutral-750);
   --text: var(--neutral-50);
   --text-2: var(--neutral-300);
   --text-3: oklch(72% 0.011 255);
@@ -225,8 +229,8 @@
     color-scheme: dark;
     --bg: var(--neutral-950);
     --bg-subtle: var(--neutral-900);
-    --bg-side: oklch(18.5% 0.011 260);
-    --bg-side-hover: oklch(23% 0.012 260);
+    --bg-side: var(--neutral-900);
+    --bg-side-hover: var(--neutral-850);
     --surface: var(--neutral-850);
     --surface-raised: var(--neutral-800);
     --surface-sunken: var(--neutral-900);
@@ -241,6 +245,8 @@
     --control-border: var(--neutral-600);
     --check-border: oklch(58% 0.012 260);
     --control-selected: var(--neutral-700);
+    --control-disabled: var(--neutral-950);
+    --surface-skeleton: var(--neutral-750);
     --text: var(--neutral-50);
     --text-2: var(--neutral-300);
     --text-3: oklch(72% 0.011 255);

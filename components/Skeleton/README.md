@@ -29,7 +29,7 @@
 ## 행동
 
 - 스크립트는 없다. 내용이 오면 소비자가 틀을 내용으로 바꾸고 `aria-busy`를 지운다(미리보기는 「다시 불러오기」로 1.5초 뒤 바꾼다).
-- 블록 색은 `control-track`이다. 어두운 테마에서 `surface-sunken`은 바탕과 거의 같아 쓰지 않는다(2026-12-06).
+- 블록 색은 `surface-skeleton`이다. 두 테마 모두 `border`와 같은 회색 단계다(밝은 테마 `neutral-200`, 어두운 테마 `neutral-750`). `bg`·`surface`·`surface-raised` 위 1.1:1 이상이되 내용보다 튀지 않는다(어두운 테마 `surface` 위 1.49, 대화상자 `surface-raised` 위 1.30). 한 단계 낮은 `neutral-800`은 대화상자 면과 같은 값이라 쓰지 않는다. 어두운 테마에서 `control-track`(42%)은 `surface` 위 1.92:1 로 밝은 테마(1.25)보다 훨씬 튀었고, `surface-sunken`은 바탕과 거의 같다.
 
 ## 움직임
 

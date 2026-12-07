@@ -44,9 +44,10 @@
    바탕·선·고정 폭을 벗고, 항목은 title 글자(15/24)·높이 control-lg, 하위 링크는 control-md(손가락 화면 44px) */
 .ui-mobile-menu__body > .ui-sidebar { width: auto; min-height: 0; padding: 0; background: none; }
 /* 휴대폰 메뉴는 상단 막대 사이트(TopNav)의 전체 화면 메뉴다. 면이 surface-raised 라 사이드바의 흰 알약이 보이지 않는다(어두운 테마에서는 면보다 어둡다).
-   이 메뉴 안의 현재 위치는 메뉴 링크(__link)와 같은 accent-soft 바탕 + accent-text 로 둔다 */
+   이 메뉴 안의 현재 위치는 메뉴 링크(__link)와 같은 accent-soft 바탕 + accent-text 에 1px border 고리를 둔다.
+   어두운 테마의 accent-soft 는 surface-raised 와 같은 단계라 바탕만으로는 현재 위치가 보이지 않는다 */
 .ui-mobile-menu__body > .ui-sidebar :is(.ui-sidebar__item, .ui-sidebar__sublink)[aria-current="page"],
-.ui-mobile-menu__body > .ui-sidebar .ui-tree [aria-selected="true"] > .ui-tree__row { background: var(--accent-soft); color: var(--accent-text); box-shadow: none; }
+.ui-mobile-menu__body > .ui-sidebar .ui-tree [aria-selected="true"] > .ui-tree__row { background: var(--accent-soft); color: var(--accent-text); box-shadow: inset 0 0 0 1px var(--border); }
 @media (hover: hover) {
   .ui-mobile-menu__body > .ui-sidebar :is(.ui-sidebar__item, .ui-sidebar__sublink, .ui-tree__row):hover { background: var(--surface-hover); }
 }
@@ -63,8 +64,8 @@
 }
 .ui-mobile-menu__link:active { background: var(--surface-pressed); }
 .ui-mobile-menu__link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-/* 현재 위치: 사이드바(SidebarNav)와 같은 표시 — 옅은 강조 바탕 + 강조 글자 */
-.ui-mobile-menu__link[aria-current="page"] { background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
+/* 현재 위치: 사이드바(SidebarNav)와 같은 표시 — 옅은 강조 바탕 + 강조 글자 + 1px border 고리(어두운 테마에서 accent-soft 가 메뉴 면 surface-raised 와 같다) */
+.ui-mobile-menu__link[aria-current="page"] { background: var(--accent-soft); color: var(--accent-text); font-weight: 600; box-shadow: inset 0 0 0 1px var(--border); }
 .ui-mobile-menu__link[aria-current="page"] svg { color: currentColor; }
 .ui-mobile-menu__link svg { width: var(--icon-md); height: var(--icon-md); color: var(--text-3); flex: none; }
 /* 바닥 영역: 앱 틀 서랍 바닥(ui-drawer__foot)과 같은 구성 — 위 선, 16px 여백, 단추가 폭을 나눠 가진다 */

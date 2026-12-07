@@ -181,10 +181,101 @@ export function audit() {
       if (r.height > 0 && r.bottom > f.top + 1) { footCover.push({ selector: selector(foot), covered: selector(sib), overlap: Math.round(r.bottom - f.top) }); break; }
     }
   }
+  // 상태 면 대비: 고른·지금·눌린 요소, 꺼지거나 읽기 전용인 입력 칸, 그 안의 태그·배지가 면으로 상태를 보일 때
+  // 이웃 면과 바탕 대비가 1.1:1 이상인지 잰다(두 테마 모두). 1px 고리(테두리·퍼짐 그림자)가 이웃 면과 1.1:1 이상이면 고리로 통과한다.
+  // 글자 대비만 재던 contrast 는 어두운 테마에서 고른 알약이 틀과 1.07:1 이어도 통과시켰다.
+  const STATE_MIN = 1.1;
+  const ratioOf = (x, y) => { const a = luminance(x), b = luminance(y); return (Math.max(a, b) + .05) / (Math.min(a, b) + .05); };
+  const ownBg = el => rgba(getComputedStyle(el).backgroundColor);
+  function splitShadows(value) {
+    const out = []; let depth = 0, cur = '';
+    for (const ch of value) { if (ch === '(') depth++; if (ch === ')') depth--; if (ch === ',' && !depth) { out.push(cur); cur = ''; } else cur += ch; }
+    if (cur.trim()) out.push(cur); return out.map(s => s.trim());
+  }
+  // 고리 색: 테두리(1px 이상)와 번짐 없는 퍼짐 그림자(0 0 0 1px)의 색을 놓인 면 위에 칠해 둔다
+  function rings(el, base) {
+    const s = getComputedStyle(el), out = [];
+    for (const side of ['Top', 'Right', 'Bottom', 'Left']) {
+      if (parseFloat(s['border' + side + 'Width']) >= 1 && !['none', 'hidden'].includes(s['border' + side + 'Style'])) out.push(over(rgba(s['border' + side + 'Color']), base));
+    }
+    if (s.boxShadow !== 'none') for (const part of splitShadows(s.boxShadow)) {
+      const color = part.match(/(rgba?|oklch|oklab|lab|lch|hsla?|color)\([^)]*\)|#[0-9a-f]{3,8}/i);
+      const nums = part.replace(color ? color[0] : '', '').replace('inset', '').trim().split(/\s+/).map(parseFloat);
+      if (color && nums.length >= 4 && nums[0] === 0 && nums[1] === 0 && nums[2] === 0 && nums[3] >= 1) out.push(over(rgba(color[0]), base));
+    }
+    return out;
+  }
+  const stateSurface = [], stateSeen = new Set();
+  let stateChecked = 0;
+  // 꺼진 칸의 테두리는 보통 칸에도 있으므로 상태 표시가 아니다(allowRing=false). 고른 면·태그는 1px 고리로도 통과한다
+  function judge(kind, el, against, againstLabel, allowRing = true) {
+    if (stateSeen.has(el)) return; stateSeen.add(el);
+    if (ownBg(el)[3] < .5) return; // 면으로 상태를 보이지 않는 요소(밑줄 탭·글자만 바뀌는 링크)는 이 판정 밖이다
+    stateChecked++;
+    const face = paint(el), ratio = ratioOf(face, against);
+    // 상태색 배지처럼 색이 있는 면은 밝기가 같아도 색으로 갈린다. 회색끼리만 밝기 대비로 잰다
+    const chroma = c => Math.max(c[0], c[1], c[2]) - Math.min(c[0], c[1], c[2]);
+    if (chroma(face) > 12 && Math.abs(chroma(face) - chroma(against)) > 12) return;
+    const ring = allowRing ? Math.max(1, ...rings(el, against).map(c => ratioOf(c, against))) : 1;
+    if (ratio < STATE_MIN && ring < STATE_MIN) stateSurface.push({ kind, selector: selector(el), ratio: +ratio.toFixed(3), ring: +ring.toFixed(3), face: face.slice(0, 3).map(Math.round), against: against.slice(0, 3).map(Math.round), againstLabel, threshold: STATE_MIN });
+  }
+  const stateShown = el => isVisible(el, el.getClientRects());
+  const contexts = [];
+  // 1) 고른·지금·눌린 요소: 놓인 면(부모)과 견준다. 표 행은 칸(td)이 면을 칠하므로 표 바깥 면과 견준다
+  for (const el of document.querySelectorAll('[aria-selected="true"], [aria-current]:not([aria-current="false"]), [aria-pressed="true"], [aria-checked="true"]:not(input), .ui-tabs__indicator, .ui-segmented__thumb')) {
+    if (!el.parentElement || !stateShown(el)) continue;
+    contexts.push(el);
+    const row = el.tagName === 'TR', faceEl = row ? el.querySelector(':scope > td, :scope > th') : el;
+    if (!faceEl) continue;
+    judge('고른 면', faceEl, paint(row ? (el.closest('table')?.parentElement || el.parentElement) : el.parentElement), '놓인 면');
+    // 상태 세기 순서: 사이드바의 지금 항목은 같은 목록의 hover 바탕(--bg-side-hover)보다 옆 띠와 더 갈려야 한다.
+    // hover 는 캡처에 찍히지 않으므로 토큰 값을 옆 띠에 칠해 견준다. 고리가 있어도 면이 hover 보다 약하면 마우스를 올린 항목이 더 눈에 띈다
+    if (!row && faceEl.closest('.ui-sidebar') && ownBg(faceEl)[3] >= .5) {
+      // 옆 띠(bg-side) 위에 놓인 사이드바만 본다. 휴대폰 메뉴처럼 다른 면에 둔 사이드바는 hover 규칙도 다르다
+      const cs = getComputedStyle(faceEl), hoverCss = cs.getPropertyValue('--bg-side-hover').trim(), sideCss = cs.getPropertyValue('--bg-side').trim();
+      const side = paint(el.parentElement);
+      if (hoverCss && sideCss && ratioOf(side, over(rgba(sideCss), [255, 255, 255, 1])) < 1.01) {
+        stateChecked++;
+        const face = paint(faceEl), hover = over(rgba(hoverCss), side);
+        const rc = ratioOf(face, side), rh = ratioOf(hover, side);
+        // 0.02 는 rgb 반올림 여유다(밝은 테마는 알약 1.103·hover 1.097 로 거의 같다)
+        if (rc + .02 < rh) stateSurface.push({ kind: '지금과 hover 순서', selector: selector(faceEl), ratio: +rc.toFixed(3), ring: 1, hover: +rh.toFixed(3), face: face.slice(0, 3).map(Math.round), against: side.slice(0, 3).map(Math.round), againstLabel: '옆 띠(hover ' + rh.toFixed(3) + ')', threshold: +rh.toFixed(3) });
+      }
+    }
+    // 같은 묶음의 꺼진 형제가 고른 면과 같은 바탕이면 꺼짐이 고름처럼 보인다
+    if (ownBg(faceEl)[3] < .5) continue;
+    for (const sib of el.parentElement.children) {
+      // 켜진 채 꺼진 형제는 고름 바탕을 남기는 것이 맞다(켜져 있으나 바꿀 수 없음). 고르지 않은 꺼진 형제만 견준다
+      if (sib === el || !sib.matches(':disabled, [aria-disabled="true"]') || sib.matches('[aria-pressed="true"], [aria-checked="true"], [aria-selected="true"]') || ownBg(sib)[3] < .5 || !stateShown(sib)) continue;
+      stateChecked++;
+      const a = paint(sib), b = paint(faceEl), r = ratioOf(a, b);
+      if (r < STATE_MIN) stateSurface.push({ kind: '꺼짐과 고름', selector: selector(sib), ratio: +r.toFixed(3), ring: 1, face: a.slice(0, 3).map(Math.round), against: b.slice(0, 3).map(Math.round), againstLabel: selector(faceEl), threshold: STATE_MIN });
+    }
+  }
+  // 2) 꺼지거나 읽기 전용인 입력 칸: 테두리와 바탕이 있는 가장 가까운 틀을 같은 테마의 보통 칸 바탕(--surface)과 견준다
+  for (const input of document.querySelectorAll('input:not([type="hidden"], [type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"]):is(:disabled, [readonly]), textarea:is(:disabled, [readonly]), select:disabled')) {
+    let box = null;
+    for (let p = input, depth = 0; p && depth < 4; p = p.parentElement, depth++) {
+      if (parseFloat(getComputedStyle(p).borderTopWidth) >= 1 && ownBg(p)[3] >= .5) { box = p; break; }
+    }
+    if (!box || !stateShown(box)) continue;
+    contexts.push(box);
+    const normal = over(rgba(getComputedStyle(box).getPropertyValue('--surface').trim() || 'transparent'), [255, 255, 255, 1]);
+    judge('꺼진 칸', box, normal, '보통 칸(--surface)', false);
+  }
+  // 3) 상태 면 안의 태그·배지: 놓인 면과 같은 바탕이면 태그인지 알 수 없다
+  for (const ctx of contexts) for (const chip of ctx.querySelectorAll('.ui-tag, .ui-badge:not(.ui-badge--count)')) {
+    if (chip.parentElement && stateShown(chip)) judge('상태 면 위 태그', chip, paint(chip.parentElement), '놓인 면');
+  }
+  // 4) 중립 개수 원(탭 안 개수 등): 놓인 면과 같은 회색이면 원 모양이 사라지고 숫자만 뜬다. 색 있는 개수 원은 judge 가 색으로 통과시킨다
+  for (const chip of document.querySelectorAll('.ui-badge--count')) {
+    if (chip.parentElement && stateShown(chip)) judge('개수 원', chip, paint(chip.parentElement), '놓인 면');
+  }
   const width = Math.max(document.documentElement.scrollWidth, document.body.scrollWidth);
   const height = document.body.getBoundingClientRect().height;
   return {
     filledIcons, linkLeaks, programFocusRing, floatAnchors, footCover,
+    stateSurface, stateChecked,
     overflow: width > innerWidth ? { scrollWidth: width, viewportWidth: innerWidth } : null,
     blank: height < 40 || visibleCharacters === 0 ? { bodyHeight: height, visibleCharacters } : null,
     icons: [...document.querySelectorAll('i[data-icon]')].map(el => ({ selector: selector(el), icon: el.dataset.icon })),

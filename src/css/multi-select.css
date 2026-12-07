@@ -10,5 +10,7 @@
 .ui-multi-select:focus-within .ui-multi-select__more { display: none; }
 .ui-multi-select:not(:focus-within) .ui-multi-select__input { flex-basis: 0; min-width: 0; }
 .ui-multi-select__control:has(input:disabled) .ui-tag, .ui-multi-select__control:has(input[readonly]) .ui-tag { color: var(--text-3); }
-.ui-multi-select__control:has(input:disabled) .ui-tag { background: var(--surface-sunken); color: var(--text-disabled); }
+/* 꺼진·읽기 전용 칸 안 태그·「+N」은 흰 면(surface)으로 띄운다(TagInput 과 같다) */
+.ui-multi-select__control:has(input:is(:disabled, [readonly])) :is(.ui-tag, .ui-multi-select__more) { background: var(--surface); }
+.ui-multi-select__control:has(input:disabled) .ui-tag { color: var(--text-disabled); }
 .ui-multi-select__control:has(input:disabled) .ui-tag__remove, .ui-multi-select__control:has(input[readonly]) .ui-tag__remove { display: none; }

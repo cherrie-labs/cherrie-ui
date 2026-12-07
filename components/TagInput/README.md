@@ -33,6 +33,7 @@
 - 중복과 `data-max` 초과는 막고 칸을 흔든다. 이유는 오류 줄에 쓰고, 다음 입력에서 사라진다.
 - 검증: `data-validate="email"` 또는 `data-pattern="정규식"`, 문구는 `data-invalid-text`. 코드에서는 `Armatura.tagInput.setValidator(el, text => 오류문장 또는 "")`. 실패한 태그는 `danger` 테두리로 남고 오류 줄에 이유가 나온다.
 - `ui-tag-input:change`(`detail.values`·`invalid`). 명령형: `getValue·setValue·add·clear·setSuggestions`.
+- 꺼짐(`disabled`)과 읽기 전용(`readonly`)에서 칸은 `control-disabled` 바탕이고, 칸 안 태그는 바탕을 지우지 않고 흰 면(`surface`)으로 띄운다. 칸과 태그가 같은 회색이면 태그 모양이 사라진다. 지우기(×) 단추는 숨는다.
 - Backspace는 입력 칸이 비었을 때 마지막 태그를 지운다. 제안 목록의 키보드는 `Combobox`와 같다.
 
 ## 움직임

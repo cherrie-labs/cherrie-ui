@@ -18,8 +18,8 @@
 .ui-number-input:focus-within { border-color: var(--accent); }
 .ui-number-input:has(.ui-number-input__input:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .ui-number-input:has(.ui-number-input__input[aria-invalid="true"]) { border-color: var(--danger); }
-.ui-number-input:has(.ui-number-input__input[readonly]) { background: var(--surface-sunken); border-color: var(--border); }
-.ui-number-input:has(.ui-number-input__input:disabled) { background: var(--surface-sunken); color: var(--text-disabled); border-color: var(--border); cursor: not-allowed; }
+.ui-number-input:has(.ui-number-input__input[readonly]) { background: var(--control-disabled); border-color: var(--border); }
+.ui-number-input:has(.ui-number-input__input:disabled) { background: var(--control-disabled); color: var(--text-disabled); border-color: var(--border); cursor: not-allowed; }
 
 .ui-number-input__input {
   flex: 1 1 auto; width: calc(var(--_chars) + var(--space-12) * 2); min-width: 0; margin: 0; padding: 0 var(--space-12); border: 0; outline: 0; background: transparent; color: inherit;

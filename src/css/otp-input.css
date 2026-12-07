@@ -15,8 +15,8 @@
 .ui-otp-input__cell[aria-invalid="true"] { border-color: var(--danger); }
 /* 포커스 때 값 전체를 고르지만 선택 강조는 그리지 않는다: 오류 테두리·링과 세 겹으로 겹치지 않게 */
 .ui-otp-input__cell::selection { background: transparent; }
-.ui-otp-input__cell:disabled { background: var(--surface-sunken); color: var(--text-disabled); border-color: var(--border); cursor: not-allowed; }
-.ui-otp-input__cell[readonly] { background: var(--surface-sunken); border-color: var(--border); }
+.ui-otp-input__cell:disabled { background: var(--control-disabled); color: var(--text-disabled); border-color: var(--border); cursor: not-allowed; }
+.ui-otp-input__cell[readonly] { background: var(--control-disabled); border-color: var(--border); }
 /* 가운데 한 칸 띄우기: 여섯 자리는 3·3으로 읽힌다 */
 .ui-otp-input[data-length="6"] .ui-otp-input__cell:nth-child(3) { margin-right: var(--space-8); }
 

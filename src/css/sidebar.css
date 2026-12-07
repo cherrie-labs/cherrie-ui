@@ -24,11 +24,13 @@
   .ui-sidebar__item:hover, .ui-sidebar__sublink:hover, .ui-sidebar .ui-tree__row:hover { background: var(--bg-side-hover); color: var(--text); }
 }
 .ui-sidebar__item:active, .ui-sidebar__sublink:active, .ui-sidebar .ui-tree__row:active { background: var(--surface-pressed); }
-/* 현재 위치는 어디서나 흰 알약 하나다: 흰 면(surface) + shadow-sm + 1px border 고리, 글자 text 600, 아이콘 key, 개수 text-2.
+/* 현재 위치는 어디서나 흰 알약 하나다: 뜬 면(surface-raised) + shadow-sm + 1px border 고리, 글자 text 600, 아이콘 key, 개수 text-2.
+   밝은 테마에서는 흰 면이고, 어두운 테마에서는 neutral-800 으로 옆 띠(neutral-900)와 1.23:1 이다. surface(24.5%)는 옆 띠와 1.07:1 이라 고리 하나로만 갈렸고,
+   hover(bg-side-hover)보다 어두워 마우스를 올린 항목이 지금 항목보다 눈에 띄었다. 알약은 hover 보다 옆 띠와 더 갈려야 한다(check_contrast 의 SIDE_ORDER).
    사이드바 안 트리(TreeList)의 고른 행도 같은 알약이다 */
 .ui-sidebar :is(.ui-sidebar__item, .ui-sidebar__sublink)[aria-current="page"],
 .ui-sidebar .ui-tree [aria-selected="true"] > .ui-tree__row {
-  background: var(--surface); color: var(--text); font-weight: 600; box-shadow: var(--shadow-sm), 0 0 0 1px var(--border);
+  background: var(--surface-raised); color: var(--text); font-weight: 600; box-shadow: var(--shadow-sm), 0 0 0 1px var(--border);
 }
 /* 사이드바 안 트리 행은 사이드바 항목과 같은 높이(36)·같은 안쪽 여백(0 8)이다. 현재 위치 알약의 크기가 사이트마다 갈리지 않는다 */
 .ui-sidebar .ui-tree__row { min-height: 36px; padding-block: 0; padding-inline: var(--space-8); }

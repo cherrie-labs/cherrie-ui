@@ -34,18 +34,24 @@
 .ui-tabs__list[data-ready] > .ui-tabs__indicator { transition: translate var(--duration-fast) var(--ease-smooth-out), scale var(--duration-fast) var(--ease-smooth-out); }
 .ui-tabs__list:has(> .ui-tabs__indicator) .ui-tabs__tab::after { display: none; }
 .ui-tabs__panel { padding-top: var(--space-16); }
+/* 고른 알약은 SegmentedControl 과 같은 control-selected 다. surface 는 어두운 테마에서 틀(surface-sunken)과 1.07:1 이라 고른 칸이 보이지 않았다 */
 .ui-tabs--segmented .ui-tabs__list { display: inline-flex; gap: 2px; padding: 2px; border: 0; border-radius: var(--radius-md); background: var(--surface-sunken); }
 .ui-tabs--segmented .ui-tabs__tab { height: 32px; border-radius: var(--radius-sm); }
 .ui-tabs--segmented .ui-tabs__tab::after { display: none; }
-.ui-tabs--segmented .ui-tabs__tab[aria-selected="true"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm); }
-.ui-tabs--segmented .ui-tabs__list > .ui-tabs__indicator { top: 2px; bottom: 2px; height: auto; width: var(--_px, 0); scale: none; border-radius: var(--radius-sm); background: var(--surface); box-shadow: var(--shadow-sm); }
+.ui-tabs--segmented .ui-tabs__tab[aria-selected="true"] { background: var(--control-selected); color: var(--text); box-shadow: var(--shadow-sm); }
+.ui-tabs--segmented .ui-tabs__list > .ui-tabs__indicator { top: 2px; bottom: 2px; height: auto; width: var(--_px, 0); scale: none; border-radius: var(--radius-sm); background: var(--control-selected); box-shadow: var(--shadow-sm); }
 .ui-tabs--segmented .ui-tabs__list[data-ready] > .ui-tabs__indicator { transition: translate var(--duration-fast) var(--ease-smooth-out), width var(--duration-fast) var(--ease-smooth-out); }
 .ui-tabs--segmented .ui-tabs__list:has(> .ui-tabs__indicator) .ui-tabs__tab[aria-selected="true"] { background: transparent; box-shadow: none; }
 /* 탭 안 개수는 중립 회색 원이다. 체리는 한 화면 세 자리까지라(지금 위치·차트 한 점·결정 단추 또는 개수 배지)
-   탭 넷의 개수가 모두 체리면 밑줄과 합쳐 다섯 자리가 된다. 고른 탭의 개수만 글자를 본문 색으로 올린다 */
-.ui-tabs__tab > .ui-badge--count { background: var(--surface-sunken); color: var(--text-2); }
+   탭 넷의 개수가 모두 체리면 밑줄과 합쳐 다섯 자리가 된다. 고른 탭의 개수만 글자를 본문 색으로 올린다.
+   원 바탕은 surface-hover 다. 밝은 테마는 surface-sunken 과 같은 neutral-100 이고, 어두운 테마는 33%로 bg·카드(surface)·대화상자(surface-raised) 위 모두 1.1:1 을 넘는다.
+   surface-sunken 은 어두운 테마 카드 위에서 1.07:1 이라 카드 안 탭의 개수 원이 사라졌다 */
+.ui-tabs__tab > .ui-badge--count { background: var(--surface-hover); color: var(--text-2); }
 .ui-tabs__tab[aria-selected="true"] > .ui-badge--count { color: var(--text); }
 /* 손가락 화면·좁은 폭(600px 미만): 분할 탭의 틀 높이를 44px 로 둔다(칸 40 + 틀 안쪽 여백 2 × 2). 분할 선택(SegmentedControl)과 같은 누를 자리다 */
 @media (pointer: coarse), (max-width: 599.98px) {
   .ui-tabs--segmented .ui-tabs__tab { height: calc(44px - var(--space-4)); }
 }
+/* 분할 탭은 틀이 surface-sunken 이라 밝은 테마에서 고르지 않은 탭의 개수 원(neutral-100)이 틀과 같은 값이 되어 사라진다. 틀 위에서는 한 단계 진한 surface-pressed 로 띄운다
+   (check_contrast 의 FRAMES 와 같은 짝). 고른 알약(control-selected) 위에서는 위의 surface-hover 그대로다 */
+.ui-tabs--segmented .ui-tabs__tab:not([aria-selected="true"]) > .ui-badge--count { background: var(--surface-pressed); }

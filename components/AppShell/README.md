@@ -39,10 +39,10 @@
 ## 사이드와 본문의 바탕
 
 - 사이드 영역(`__side`)은 회색 `bg-side`, 본문(`__main`)은 흰 `bg`다. 두 영역 사이에는 선이 없다. 바탕 차이가 경계다.
-- 사이드 안 현재 항목(`aria-current="page"`)은 흰 알약이다. 흰 면(`surface`)에 `shadow-sm`과 1px `border` 고리를 두고, 글자 `text` 600, 아이콘 `key`(마크업에서 `data-weight="fill"`), 개수 `text-2`다. 아이콘 막대(`--rail`, 768px 이상 1024px 미만)와 서랍의 현재 항목도 같은 알약이다.
+- 사이드 안 현재 항목(`aria-current="page"`)은 흰 알약이다. 뜬 면(`surface-raised`, 밝은 테마는 흰 면)에 `shadow-sm`과 1px `border` 고리를 두고, 글자 `text` 600, 아이콘 `key`(마크업에서 `data-weight="fill"`), 개수 `text-2`다. 아이콘 막대(`--rail`, 768px 이상 1024px 미만)와 서랍의 현재 항목도 같은 알약이다.
 - 알약·hover·눌림은 사이드바(`SidebarNav`)가 정한다. 앱 틀은 따로 덮지 않는다. 그래서 앱 틀 사이드, 왼쪽 탐색 틀(`ui-page-shell`), 단독 사이드바의 현재 위치가 같은 계산 스타일이다.
 - 사이드 안 hover는 `bg-side-hover`, 눌림은 `surface-pressed`다. `surface-hover`는 회색 사이드 위에서 거의 보이지 않아 쓰지 않는다. hover는 마우스가 있는 화면(`@media (hover: hover)`)에서만 칠한다.
-- 어두운 테마에서는 본문 `bg`(16%)보다 사이드 `bg-side`(18.5%)가 조금 밝고, 현재 항목 `surface`(24.5%)가 그보다 밝다.
+- 어두운 테마에서는 본문 `bg`(16%)보다 사이드 `bg-side`(`neutral-900`, 22%)가 밝아 1.12:1 로 갈린다. 18.5%일 때는 1.04:1 이라 사이드와 본문이 한 면으로 보였다. 현재 항목은 `surface-raised`(`neutral-800`, 옆 띠와 1.23:1)에 1px `border` 고리이고, hover는 그보다 옅은 `neutral-850`(1.07:1)이다. 알약을 `surface`(24.5%)로 두면 옆 띠와 1.07:1 이라 고리로만 갈리고 hover보다 어두웠다.
 
 ## 좁은 폭
 
