@@ -510,7 +510,10 @@ export function auditPage(options = {}) {
     }
     const h1 = [...document.querySelectorAll('h1')].find(h => usable(h) && !h.closest('.ui-top-nav'));
     if (!h1 || centered(h1) || skipFor(h1, name)) return;
-    const hx = firstTextX(h1) ?? rect(h1).left;
+    // 제목이 배지·태그(공지·말머리)로 시작하면 그 상자의 왼쪽 끝이 제목의 시작선이다
+    const lead = h1.firstElementChild && h1.firstElementChild.matches('.ui-badge, .ui-tag') && visible(h1.firstElementChild) ? rect(h1.firstElementChild).left : null;
+    const textX = firstTextX(h1) ?? rect(h1).left;
+    const hx = lead != null ? Math.min(lead, textX) : textX;
     // 좁은 폭에서 메뉴 단추가 상표 앞에 서면 막대의 시작선은 그 단추의 왼쪽 끝이다(상표는 단추 뒤로 밀린다)
     const toggle = topNav.querySelector('.ui-top-nav__toggle');
     if (toggle && visible(toggle) && rect(toggle).right <= rect(brand).left + TOL) {

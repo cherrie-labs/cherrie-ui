@@ -161,9 +161,13 @@ try {
   r = await run(`<main class="ui-page"><span class="ui-filter-bar__sheet-label">필터</span><span class="ui-nope" id="nope">x</span></main>`);
   assert(has(r, '없는 클래스', 'nope') && !hits(r, '없는 클래스').some(w => /sheet-label/.test(w.message)), '스크립트 클래스는 빼고 오타는 잡는다');
 
+  // 제목이 배지(공지·말머리)로 시작하면 배지 상자의 왼쪽 끝이 제목 시작선이다
+  r = await run(goodPage.replace('id="title">주문', 'id="title"><span class="ui-badge">공지</span> 주문'));
+  none(r, '상표와 쪽 제목');
+
   // 경고 행은 관문 여부와 위치를 갖는다
   assert(r.warnings.every(w => typeof w.gate === 'boolean' && w.selector && w.rect));
-  console.log('PASS: 관문 아홉(밀도 속성과 섬 · 상표와 쪽 제목 3틀 + 좁은 폭 메뉴 단추 · 시작선 수 · 같은 관계의 다른 단계 · 행 높이 · 제목 순서 · 390px 수렴 · 없는 클래스 · 제목 아래 < 제목 위) · data-audit-skip · 스크롤된 쪽 · 접힌 옆 칸 순서 · 글 폭의 코드 · Cluster 안 글 줄 · 띠 쪽 머리 · 표 묶음 머리 행과 마지막 행 · 스크립트가 다는 클래스');
+  console.log('PASS: 관문 아홉(밀도 속성과 섬 · 상표와 쪽 제목 3틀 + 좁은 폭 메뉴 단추 · 시작선 수 · 같은 관계의 다른 단계 · 행 높이 · 제목 순서 · 390px 수렴 · 없는 클래스 · 제목 아래 < 제목 위) · data-audit-skip · 스크롤된 쪽 · 접힌 옆 칸 순서 · 글 폭의 코드 · Cluster 안 글 줄 · 띠 쪽 머리 · 표 묶음 머리 행과 마지막 행 · 스크립트가 다는 클래스 · 배지로 시작하는 제목');
 } finally {
   await browser.close();
 }
