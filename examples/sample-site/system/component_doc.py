@@ -41,7 +41,8 @@ def parse_blocks(text):
     out, i = [], 0
     while i < len(lines):
         line = lines[i]
-        if not line.strip():
+        if not line.strip() or re.fullmatch(r"\s*<!--.*-->\s*", line):
+            # 빈 줄과 한 줄짜리 HTML 주석(「언제 쓰나」의 `<!-- 쓰지 않을 때: 없음 -->` 표시 등)은 화면에 내지 않는다
             i += 1
             continue
         fence = re.match(r"^\s*```(\w*)", line)
@@ -119,6 +120,22 @@ def split_readme(source):
     intro = parse_blocks(rest[1]) if len(rest) > 1 else []
     intro = [b for b in intro if not (b["t"] == "h3" and b["text"].startswith("#"))]
     return intro, sections
+
+
+WHEN_NONE = "<!-- 쓰지 않을 때: 없음 -->"
+
+
+def when_issues(source):
+    """README 「언제 쓰나」 규약을 본다. 목록 항목이 있는데 「### 쓰지 않을 때」 소제목도, 없다는 표시(WHEN_NONE)도 없으면 한 건이다.
+    소제목이 없으면 상세 쪽이 항목을 차례대로 보이므로 「쓰지 않을 때」 성격의 문장이 「쓸 때」와 섞여도 드러나지 않는다."""
+    for title, body in split_readme(source)[1]:
+        if title != "언제 쓰나":
+            continue
+        has_items = any(b["t"] in ("ul", "ol") for b in parse_blocks(body))
+        has_sub = re.search(r"^### 쓰지 않을 때\s*$", body, flags=re.M)
+        if has_items and not has_sub and WHEN_NONE not in body:
+            return [f"「언제 쓰나」에 목록이 있는데 「### 쓰지 않을 때」 소제목도 `{WHEN_NONE}` 표시도 없다"]
+    return []
 
 
 def items_of(blocks):

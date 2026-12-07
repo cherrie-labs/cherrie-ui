@@ -85,7 +85,7 @@ SystemApp.boot((data, view) => {
     count.textContent = `${F.number(data.components.length)}개 중 ${F.number(shown.length)}개`;
     if (!shown.length) {
       results.innerHTML = SystemApp.emptyState({ compact: true, icon: "magnifying-glass", title: state.q ? `「${state.q}」에 맞는 컴포넌트가 없다` : "조건에 맞는 컴포넌트가 없다",
-        text: state.group !== "all" ? `${groupLabel[state.group]} 분류 안에서 찾았다. 분류를 「전체」로 바꾸거나 다른 낱말로 찾아 본다.` : "영어 이름(Dialog)이나 한글 설명(날짜)으로 찾아 본다.",
+        text: state.group !== "all" ? `${groupLabel[state.group]} 분류 안에서 찾았다. 분류를 「전체」로 바꾸거나 다른 낱말로 찾는다.` : "영어 이름(Dialog)이나 한글 설명(날짜)으로 찾는다.",
         action: '<button type="button" class="ui-btn ui-btn--secondary" data-clear>검색 지우기</button>' });
       return;
     }

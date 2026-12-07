@@ -98,9 +98,19 @@
          소제목이 없는 README(표·문단 하나)는 차례 그대로 둔다. 다른 부품 이름은 그 상세로 이어진다 */
       if (doc.when.length || doc.whenNot.length) {
         const part = (id, title, bs) => `<div class="ui-stack ui-stack--item"><h3 class="ui-heading ui-heading--3" id="${id}">${title}</h3>${prose(blocks(bs))}</div>`;
+        /* README 의 다른 「###」 소제목(Diagram 「그리기 전에」)도 「쓸 때」「쓰지 않을 때」와 같은 층의 h3 으로 그린다 */
+        const rest = () => {
+          const groups = [];
+          for (const b of doc.whenRest) {
+            if (b.t === "h3") groups.push({ title: b.text, items: [] });
+            else if (groups.length) groups[groups.length - 1].items.push(b);
+            else groups.push({ title: "", items: [b] });
+          }
+          return groups.map((g, i) => g.title ? part(`s-when-${i + 1}`, esc(g.title), g.items) : prose(blocks(g.items))).join("");
+        };
         add("s-when", "언제 쓰나", doc.whenNot.length
-          ? `${part("s-when-use", "쓸 때", doc.when)}${part("s-when-not", "쓰지 않을 때", doc.whenNot)}${prose(blocks(doc.whenRest))}`
-          : prose(blocks(doc.when.concat(doc.whenRest))));
+          ? `${part("s-when-use", "쓸 때", doc.when)}${part("s-when-not", "쓰지 않을 때", doc.whenNot)}${rest()}`
+          : `${prose(blocks(doc.when))}${rest()}`);
       }
 
       /* 구성 */
@@ -127,7 +137,7 @@
         const more = rest.length ? `<div class="ui-accordion"><details class="ui-accordion__item"><summary class="ui-accordion__trigger"><span class="ui-accordion__title">예시 ${rest.length}개 더 보기</span><i class="ui-icon ui-accordion__icon" data-icon="caret-down"></i></summary><div class="ui-accordion__inner"><div class="ui-accordion__content">${grid(rest)}</div></div></details></div>` : "";
         add("s-variants", "변형과 상태",
           `${doc.variantNotes.length ? prose(items(doc.variantNotes)) : ""}${head.length ? grid(head) : ""}${more}`,
-          doc.examples.length ? `미리보기(${S.code("preview.html")})의 예시 묶음 ${doc.examples.length}개를 하나씩 예시 틀에 담았다. 틀마다 그 묶음의 마크업과, 모양을 만드는 클래스·속성을 붙였다.${rest.length ? ` 처음 ${head.length}개만 바로 보이고 나머지는 펼쳐 본다.` : ""} 막대에서 테마와 폭 390을 바꾼다.` : "");
+          doc.examples.length ? `미리보기(${S.code("preview.html")})의 예시 묶음 ${doc.examples.length}개를 하나씩 예시 틀에 담았다. 틀마다 그 묶음의 마크업과, 모양을 만드는 클래스·속성을 붙였다.${rest.length ? ` 처음 ${head.length}개만 바로 보이고 나머지는 펼치면 보인다.` : ""} 막대에서 테마와 폭 390을 바꾼다.` : "");
       }
 
       /* 해야 할 것과 하지 말 것 */

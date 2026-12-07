@@ -20,7 +20,7 @@ from check_contrast import pairs  # noqa: E402
 from build_catalog import GROUP_KO, GROUP_ORDER  # noqa: E402
 from usage import block, used_in, own_stems  # noqa: E402
 from build_dist import subject_classes  # noqa: E402
-from component_doc import api_tables, changelog_entries, component_doc  # noqa: E402
+from component_doc import api_tables, changelog_entries, component_doc, when_issues  # noqa: E402
 from guides import build as guides  # noqa: E402
 from density import role_tokens  # noqa: E402
 
@@ -374,6 +374,12 @@ def build():
     print(f"썼다: {target.relative_to(ROOT)} (색 {len(data['colors'])}개, 컴포넌트 {len(comps)}개, 샘플에서 안 쓴 것 {len(unused)}개, "
           f"상세 절 {doc_target.name}, 탐색 쪽 {pages}개·아직 없는 쪽 {planned}개, 검색 색인 토큰 {len(idx['tokens'])}개·클래스 {len(idx['classes'])}개)")
     print(f"미리보기 예시 묶음 {examples}개, 표시 누락 {len(problems)}건")
+    # README 「언제 쓰나」 규약(쓸 때·쓰지 않을 때를 소제목으로 가른다)은 경고만 한다. 복사해 간 제품의 README 가 어겨도 빌드는 된다
+    when = [(n, p) for n in sorted(p.name for p in COMP.iterdir() if (p / "README.md").exists())
+            for p in when_issues((COMP / n / "README.md").read_text())]
+    print(f"「언제 쓰나」 소제목 규약 경고 {len(when)}건")
+    for n, p in when:
+        print(f"  components/{n}/README.md: {p}", file=sys.stderr)
     if problems:
         for n, p in problems:
             print(f"  components/{n}: {p}", file=sys.stderr)

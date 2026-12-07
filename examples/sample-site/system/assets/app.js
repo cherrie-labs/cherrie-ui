@@ -147,7 +147,8 @@
     palette.id = "docs-search";
     palette.setAttribute("data-ui", "command-palette");
     palette.setAttribute("aria-label", "문서 검색");
-    palette.setAttribute("data-empty-text", "검색어를 바꿔 본다.");
+    palette.setAttribute("data-empty-title", "「{q}」에 맞는 결과가 없다");
+    palette.setAttribute("data-empty-text", "검색어를 바꾼다.");
     palette.innerHTML = `<div class="ui-command-palette__panel"><div class="ui-command-palette__search"><i class="ui-icon" data-icon="magnifying-glass"></i><span class="ui-command-palette__crumb" hidden></span><input class="ui-command-palette__input" type="text" placeholder="부품·토큰·클래스·쪽 검색" aria-label="부품·토큰·클래스·쪽 검색"></div><div class="ui-command-palette__list"></div><div class="ui-command-palette__empty" hidden><div class="ui-command-palette__empty-actions ui-empty__actions"><button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-search-clear>검색어 지우기</button><a class="ui-btn ui-btn--text ui-btn--sm" href="${esc(href("components.html"))}">컴포넌트 목록</a></div></div><div class="ui-command-palette__foot"><span><kbd class="ui-kbd">↑</kbd><kbd class="ui-kbd">↓</kbd> 이동</span><span><kbd class="ui-kbd">↵</kbd> 열기</span><span><kbd class="ui-kbd">esc</kbd> 닫기</span></div></div>`;
     shell.appendChild(palette);
   }
