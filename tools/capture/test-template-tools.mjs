@@ -17,7 +17,7 @@
 //               600px 미만 서랍 닫기 단추 누름 범위 44px
 //      달력 — 설명 글에 방향 없음, 두 칸일 때 카드·옆 칸 바닥이 맞고 날을 바꿔도 카드 높이가 그대로, 새 일정과 제출 검사,
 //               시작 시각 비우면 막힘 · 「하루 종일」, 다른 달(2027-01) 일정 뒤 설명·칩 수, 600px 미만 날 단추 44px · 대화상자 닫기 44px.
-//      달력에서 ui-calendar--fill 을 떼면 균형 검사가 그 달력을 잡는지도 본다(검사기가 실제로 걸리는지)
+//      달력에서 ui-calendar--fill 을 떼고 시작선에 붙이면 균형 검사가 그 달력을 잡는지도 본다(검사기가 실제로 걸리는지)
 // --shots 를 주면 폭·테마마다 앱 틀 본문 전체가 보이게 화면을 늘려 PNG 로 찍는다.
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
@@ -280,13 +280,14 @@ const CASES = {
     const summary = () => page.textContent('#cal-summary');
     // 쪽 머리 설명에 방향을 쓰지 않는다(1024px 미만에서는 목록이 달력 아래다)
     assert.ok(!/오른쪽|왼쪽|아래/.test(await summary()), `설명 글에 방향이 있다: ${await summary()}`);
-    // 균형 검사가 실제로 잡는지: 달력에서 ui-calendar--fill 을 떼면(기본 400px 에서 멈춤) 카드 오른쪽만 비어 걸려야 한다.
+    // 균형 검사가 실제로 잡는지: 달력에서 ui-calendar--fill 을 떼고 시작선에 붙이면(400px 에서 멈춤) 카드 오른쪽만 비어 걸려야 한다.
+    // (fill 만 떼면 달력 기본이 가운데라 한쪽이 비지 않는다)
     // 앱 틀이 1024px 이상일 때만 본다(좁으면 달력 카드 자체가 400px 남짓이라 비는 폭이 기준 밑이다)
     if (two && width >= 1440) {
-      await page.evaluate(() => document.getElementById('cal').classList.remove('ui-calendar--fill'));
+      await page.evaluate(() => { const c = document.getElementById('cal'); c.classList.remove('ui-calendar--fill'); c.style.marginInline = '0'; });
       const caught = await page.evaluate(balance);
       assert.ok(caught.some(m => m.includes('#cal')), `fill 을 뗀 달력을 균형 검사가 잡지 못했다: ${caught.join(' | ') || '경고 없음'}`);
-      await page.evaluate(() => document.getElementById('cal').classList.add('ui-calendar--fill'));
+      await page.evaluate(() => { const c = document.getElementById('cal'); c.classList.add('ui-calendar--fill'); c.style.marginInline = ''; });
       // 세로도: 카드를 내용 높이로 되돌리면(align-items: start) 옆 칸보다 일찍 끝나 걸려야 한다
       await page.addStyleTag({ content: '.app-cal { align-items: start !important } .app-cal__side { height: auto !important; overflow: visible !important }' });
       const tall = await page.evaluate(balance);
