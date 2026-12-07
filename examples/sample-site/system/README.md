@@ -1,6 +1,6 @@
 # 디자인 시스템
 
-Armatura 자체를 소개하는 사이트다. 지금은 개요·시작하기·원칙, 토큰 개요와 기초 쪽 아홉(색·글자·간격·모서리·그림자·움직임·아이콘·레이아웃·접근성), 컴포넌트 목록과 상세, 패턴·문구·변경 기록·기여 쪽이 있고, 모든 쪽이 왼쪽 탐색·이 쪽 목차·⌘K 검색·이전·다음이 있는 한 쪽 틀을 쓴다. 화면의 숫자·원칙·목록·안내 글은 저장소의 `README.md`·`USING.md`·`patterns.md`·`copy.md`·`CHANGELOG.md`·`SYNC.md`·`tokens.json`·`components/`와 샘플 사이트의 마크업에서 만들었고, 지어낸 데이터가 없다. 샘플 모음 포털(`../index.html`)에서 들어오고, 서버 없이 `index.html`을 파일로 연다.
+Armatura 자체를 소개하는 사이트다. 지금은 개요·시작하기·원칙, 토큰 개요와 기초 쪽 아홉(색·글자·간격·모서리·그림자·움직임·아이콘·레이아웃·접근성), 컴포넌트 목록과 상세, 템플릿 목록과 상세, 패턴·문구·변경 기록·기여 쪽이 있고, 모든 쪽이 왼쪽 탐색·이 쪽 목차·⌘K 검색·이전·다음이 있는 한 쪽 틀을 쓴다. 화면의 숫자·원칙·목록·안내 글은 저장소의 `README.md`·`USING.md`·`patterns.md`·`copy.md`·`CHANGELOG.md`·`SYNC.md`·`tokens.json`·`components/`와 샘플 사이트의 마크업에서 만들었고, 지어낸 데이터가 없다. 샘플 모음 포털(`../index.html`)에서 들어오고, 서버 없이 `index.html`을 파일로 연다.
 
 디자인 시스템이나 샘플 사이트를 바꾸면 다음 명령을 다시 실행한다. `assets/data.js`가 새로 만들어진다.
 
@@ -25,20 +25,22 @@ python3 examples/sample-site/system/build.py
 | `foundations-icons.html` 아이콘 | `vendor/phosphor`의 93개 격자. 이름 검색(결과 없음은 copy.md 「검색만 0개」), 굵기·크기 분할 선택, 이름 복사, 쓰는 부품 수(`dist/components.json`). 크기 토큰 표, README 「아이콘」 | TextField, SegmentedControl, Icon, CopyButton, EmptyState |
 | `foundations-layout.html` 레이아웃 | 폭 토큰과 시작선 하나·끝선 둘 그림, 쪽 틀 셋·겉 틀 셋·폭 속성 둘과 쓰는 샘플(`Page` README 「쪽 틀과 겉 틀」과 예시 셋), 쪽 머리 값, 절 리듬과 제목 순서, 읽는 쪽 1440px 좌표 세 경우, 띠 값, 표와 폼의 폭, 격자와 폭 기준(Grid·Container), 쪽 여백 그림, 크기, 겹침 순서, README 「배치」「정렬」「덜 그리기 — 업무용 대시보드」 | Table, Example, Grid, Card, CodeBlock, DoDont |
 | `foundations-accessibility.html` 접근성 | `check_contrast.py`의 검사 넷 전부: 대비 쌍(프리셋별, 요약 통계, 전체·3:1·프리셋이 바꾼 쌍·미달 거르기, 글자·선 색 묶음별 소제목, 두 테마 견본), 상태 짝, 키·위험 색상각, 프리셋 고정 토큰. 포커스 링(견본 칸으로 포커스 옮기기, `00-base.css` 규칙), 움직임 줄이기(`zz-reduced-motion.css` 전부), README 「접근성」「상태 표시」 | Stat, SegmentedControl, Table, CodeBlock, Button, TextField, Checkbox |
-| `components.html` 컴포넌트 | 분류별 썸네일 카드 격자(화면 견본은 뺐다, 1200px에서 세 줄). 썸네일은 위 막대에서 고른 테마의 판, 이름, README 첫 문단, 샘플에서 쓴 곳 수. 이름·설명 거르기, 분류 칩, 「샘플에서 아직 쓰지 않은 것만」, 결과 없음 상태 | TextField, Tag(필터 칩), Section, Grid, Card(compact), AspectRatio, EmptyState |
+| `components.html` 컴포넌트 | 분류별 썸네일 카드 격자(화면 견본은 템플릿 쪽에 따로 싣는다, 1200px에서 세 줄). 썸네일은 위 막대에서 고른 테마의 판, 이름, README 첫 문단, 샘플에서 쓴 곳 수. 이름·설명 거르기, 분류 칩, 「샘플에서 아직 쓰지 않은 것만」, 결과 없음 상태 | TextField, Tag(필터 칩), Section, Grid, Card(compact), AspectRatio, EmptyState |
 | `component.html?name=<이름>` 상세 | 모든 부품이 같은 차례의 표준 절을 쓴다(아래 「컴포넌트 상세의 표준 절」). 원천이 없는 절은 그리지 않는다 | Breadcrumb, Heading, Tag, Example, DoDont, Table, Kbd, CodeBlock, CopyButton, List, Card, AspectRatio, Accordion, EmptyState, Grid, Icon |
+| `templates.html` 템플릿 | 화면 견본(`Template*`, 미리보기 1행 `group="Templates"`) 카드 격자. 분류 탭(전체 + 견본이 있는 분류, 고른 탭은 주소의 `?category=`), 카드마다 미리 찍은 큰 썸네일(1200px 화면에서 글자가 있는 576×360 창, 880×550, 늦게 불러오지 않는다)·이름(h2, 상세로)·README 첫 문장·분류·밀도·「README」·「크게 열기」(새 탭의 `preview.html`). 1440px 세 줄, 1200·700px 두 줄, 390px 한 줄. 덜 찬 마지막 줄은 가운데로 민다. 주소로 고른 탭이 넘치는 탭 목록 밖이면 목록만 넘겨 보이게 한다. 분류는 README 둘째 줄의 `<!-- template: category=<값> -->` 주석, 밀도는 미리보기 `<html>`의 `data-density`(없으면 보통)에서 읽는다. 공용 목록 파일이 없어 `Template*` 폴더를 더하고 `build.py`를 다시 돌리면 쪽에 나타난다 | Tabs, Badge(개수), Grid, Card, AspectRatio, Button, EmptyState |
 | `patterns.html` 패턴 | `patterns.md` 15절. 위에 절 목록, 절 끝에 그 절 글에 이름이 나온 부품·화면 견본(`Template*` 미리보기)·샘플 화면과 그 패턴을 「」로 부르는 부품 README | List, Section, MetadataList, CodeBlock, Table |
 | `content.html` 문구 | README 「내용 원칙」 + `copy.md` 11절. 「쓴다」「대신」과 「쓰지 않는다」 열이 있는 표(위치 단어, 짧게 쓰는 문구)만 해야 할 것·하지 말 것 짝으로 그린다 | DoDont, Table, Section |
 | `changelog.html` 변경 기록 | `CHANGELOG.md`의 판마다 Timeline 한 줄(소제목별 건수), 판 절 안에 원문 소제목(고칠 것·새로 생긴 것·390px에서 달라지는 것·알려진 한계) | Timeline, Table, Section |
 | `contributing.html` 기여 | 부품을 더하는 순서(README.md·SYNC.md 문장을 단계마다 원천과 함께), `SYNC.md` 전부, README 「저장소 지도」「변형하고 확장하는 법」, 부품 README 의 `##` 절 이름 통계, `preview.html` 첫 줄과 분류 값 | Table, CodeBlock, CopyButton |
 
-`build.py`의 `NAV`가 탐색의 파일 이름을 정한다. 파일이 없으면 `exists: false`로 적어 화면이 거른다. 지금은 열여덟 쪽이 모두 있다.
+`build.py`의 `NAV`가 탐색의 파일 이름을 정한다. 파일이 없으면 `exists: false`로 적어 화면이 거른다. 지금은 열아홉 쪽이 모두 있다.
 
 | 묶음 | 파일(없으면 숨김) |
 | --- | --- |
 | 시작하기 | `index.html`(개요), `getting-started.html`, `principles.html` |
 | 기초 | `tokens.html`, `foundations-color.html`, `foundations-type.html`, `foundations-space.html`, `foundations-radius.html`, `foundations-shadow.html`, `foundations-motion.html`, `foundations-icons.html`, `foundations-layout.html`, `foundations-accessibility.html` |
 | 컴포넌트 | `components.html`(전체 목록), 분류마다 접히는 묶음 아래 `component.html?name=<이름>` |
+| 템플릿 | `templates.html`(전체 목록), 템플릿 분류(`build.py`의 `TEMPLATE_CATEGORIES` 차례, 견본이 있는 분류만)마다 접히는 묶음 아래 `component.html?name=<Template 이름>` |
 | (묶음 이름 없음) | `patterns.html`(패턴), `content.html`(문구), `changelog.html`(변경 기록), `contributing.html`(기여). 원천에 이 넷을 묶는 이름이 없어 탐색에서 묶음 제목 없이 둔다 |
 
 탐색의 이름은 쪽이 있으면 그 쪽 `<title>`의 「 — 」 앞 글자, 없으면 `NAV`의 이름이다. 「전체 목록」만 이름을 고정했다.
@@ -73,7 +75,7 @@ python3 examples/sample-site/system/build.py
 
 문서 쪽이 쓸 부품 셋을 Armatura에 더했다. `Example`(예시 틀: 테마·폭 390 전환과 코드 펼치기·복사), `DoDont`(해야 할 것·하지 말 것 두 칸), `CopyButton`(이름 옆 복사 단추)이다. 컴포넌트 상세가 셋을 모두 쓰고, 기초·안내 쪽은 표 이름 칸마다 `CopyButton`을, 문구 쪽은 `DoDont`를, 레이아웃 쪽 Grid 예시는 `Example`을 쓴다. `Example`에 `data-theme-value`를 주지 않으면 위 막대에서 고른 테마를 따라가고, 예시 막대에서 테마를 고른 뒤에는 그 값에 머문다.
 
-화면 견본(`Template*`)을 목록에서 뺀 까닭은 같은 일을 샘플 모음의 사이트가 더 실제에 가깝게 하기 때문이다. `component.html?name=TemplateAuth`처럼 열면 샘플 모음으로 안내한다.
+화면 견본(`Template*`)은 컴포넌트 목록에서 빼고 템플릿 쪽(`templates.html`)에 싣는다. 상세는 같은 `component.html?name=<이름>`이다. 템플릿은 자기 클래스·스크립트가 없어 「클래스·속성·이벤트·토큰」과 「샘플에서 쓴 곳」을 그리지 않고, 「해야 할 것」「하지 말 것」은 그림 칸 없는 목록 절이며, 「관련 부품」은 「쓰는 부품」이다. 경로는 「템플릿」, 분류 태그는 템플릿 쪽의 그 분류 탭으로 가고, 메타 줄 첫 칸은 밀도다. README 절 「쓰는 부품」은 「쓰는 컴포넌트」처럼 「구성」 절로 간다. 분류 값은 dashboard(대시보드) · table(표) · form(입력 폼) · settings(설정) · auth(로그인) · tools(도구) · content(콘텐츠) · ai(AI) · gallery(갤러리) · shell(앱 틀) · state(상태 화면)이고, 주석이 없거나 모르는 값이면 `build.py`가 멈춘다. `python3 examples/sample-site/system/test_templates.py`가 새 폴더를 더했을 때 목록에 드는지 시험하고, `node tools/capture/test-templates-page.mjs`가 쪽을 1440·700·390px 두 테마로 시험한다.
 
 ### 컴포넌트 상세의 표준 절
 
@@ -159,7 +161,10 @@ README의 「해야 할 것」「하지 말 것」 절 끝에 `html` 코드 블�
 | `component.html?name=Typography#s-more` | 더 읽기. 표준 절에 잇지 못한 README 절 |
 | `component.html?name=Toolbar` | 상세. 샘플에서 쓰지 않은 컴포넌트 |
 | `component.html?name=Icon` | 첫 컴포넌트. 이전은 「전체 목록」이고 왼쪽 탐색의 「기본 요소」 묶음이 펼쳐져 있다 |
-| `component.html?name=TemplateAuth` | 목록에서 뺀 화면 견본. 샘플 모음 안내 |
+| `templates.html?category=state` | 템플릿 분류 거르기(상태 화면 2) |
+| `templates.html?scenario=empty` | 템플릿 0개. 본문 빈 상태, 왼쪽 탐색에 분류 묶음이 없다 |
+| `component.html?name=TemplateDashboard` | 템플릿 상세. 경로 「템플릿」, 분류 태그, 밀도, 크게 열기 |
+| `component.html?name=TemplateNone` | 없는 템플릿. 템플릿 목록 안내 |
 | `<아무 쪽>?search=border` | ⌘K 검색이 열린 채, 검색어 `border`의 결과 |
 | `<아무 쪽>?search=없는부품` | ⌘K 검색 결과 없음. 「검색어 지우기」·「컴포넌트 목록」 |
 | `<아무 쪽>?scenario=error` | 불러오기 실패. 다시 시도해도 같은 오류가 난다 |

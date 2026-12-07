@@ -3,6 +3,10 @@
    원천에 없는 절은 그리지 않는다(「개요」·「샘플에서 쓴 곳」만 늘 있다).
      개요 → 언제 쓰나 → 구성 → 변형과 상태 → 해야 할 것과 하지 말 것 → 접근성과 키보드 → 휴대폰 모양 → 코드
      → 클래스·속성·이벤트·토큰 → 관련 부품 → 샘플에서 쓴 곳 → 변경 기록 → 더 읽기
+   템플릿(화면 견본, data.templates)도 이 쪽을 쓴다. 자기 클래스·스크립트가 없어 「클래스·속성·이벤트·토큰」「샘플에서 쓴 곳」을 그리지 않고,
+   README 「바꿔 쓸 때 지킬 것」과 「하지 말 것」은 그림 칸 없는 목록으로 나란히 두고, 「화면 순서」는 「구성」이다.
+   「관련 부품」 자리는 「쓰는 부품」 표다. 미리보기에 실제로 나오는 부품(build.py 가 클래스·data-ui·API 로 찾았다)이고 썸네일을 두지 않는다.
+   경로와 분류 태그는 템플릿 쪽을 가리킨다.
    쓰는 부품: Breadcrumb, PageHeader, Section, Tag, Example, DoDont, Table, Kbd, CodeBlock, CopyButton, List, Card, AspectRatio, Accordion, EmptyState. */
 (() => {
   const ROOT = "../../../components/";
@@ -12,22 +16,28 @@
     const S = SystemApp, esc = S.esc;
     const name = S.params.get("name") || "";
     const list = data.components;
-    const c = list.find(x => x.name === name);
+    const templates = data.templates || [];
+    const tpl = templates.find(x => x.name === name) || null;
+    const c = list.find(x => x.name === name) || tpl;
     const byName = {};
     list.forEach(x => { byName[x.name] = x; });
     const groupLabel = {};
     data.componentGroups.forEach(g => { groupLabel[g.id] = g.label; });
+    const catLabel = {};
+    (data.templateCategories || []).forEach(g => { catLabel[g.id] = g.label; });
+    /* 이름이 Template 로 시작하면(없는 견본 포함) 경로와 안내가 템플릿 쪽을 가리킨다 */
+    const templateLike = !!tpl || /^Template/.test(name);
+    const parent = templateLike ? { href: "templates.html", label: "템플릿" } : { href: "components.html", label: "컴포넌트" };
 
     function crumb(current) {
-      return `<nav class="ui-breadcrumb" aria-label="경로"><ol class="ui-breadcrumb__list"><li class="ui-breadcrumb__item"><a class="ui-breadcrumb__link" href="${esc(S.frame.href("components.html"))}">컴포넌트</a><span class="ui-breadcrumb__sep" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span></li><li class="ui-breadcrumb__item"><span class="ui-breadcrumb__current" aria-current="page">${esc(current)}</span></li></ol></nav>`;
+      return `<nav class="ui-breadcrumb" aria-label="경로"><ol class="ui-breadcrumb__list"><li class="ui-breadcrumb__item"><a class="ui-breadcrumb__link" href="${esc(S.frame.href(parent.href))}">${parent.label}</a><span class="ui-breadcrumb__sep" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span></li><li class="ui-breadcrumb__item"><span class="ui-breadcrumb__current" aria-current="page">${esc(current)}</span></li></ol></nav>`;
     }
 
     if (!c) {
-      const template = /^Template/.test(name);
-      view.innerHTML = `${crumb(name || "없음")}${S.emptyState({ icon: "squares-four",
-        title: template ? `화면 견본(${name})은 이 목록에 없다` : name ? `「${name}」 컴포넌트가 없다` : "컴포넌트 이름이 주소에 없다",
-        text: template ? "화면 견본은 이 목록에서 뺐다. 화면 단위 예시는 샘플 모음의 사이트에서 본다." : "이름의 대소문자를 확인하거나 목록에서 고른다.",
-        action: `${template ? '<a class="ui-btn ui-btn--secondary" href="../index.html">샘플 모음</a>' : ""}<a class="ui-btn ui-btn--secondary" href="${esc(S.frame.href("components.html"))}">컴포넌트 목록</a>` })}`;
+      view.innerHTML = `${crumb(name || "없음")}${S.emptyState({ icon: templateLike ? "sidebar-simple" : "squares-four",
+        title: templateLike ? `「${name}」 템플릿이 없다` : name ? `「${name}」 컴포넌트가 없다` : "컴포넌트 이름이 주소에 없다",
+        text: "이름의 대소문자를 확인하거나 목록에서 고른다.",
+        action: `<a class="ui-btn ui-btn--secondary" href="${esc(S.frame.href(parent.href))}">${templateLike ? "템플릿 목록" : "컴포넌트 목록"}</a>` })}`;
       return;
     }
 
@@ -35,6 +45,11 @@
     document.title = `${c.name} — Armatura 디자인 시스템`;
     const preview = `${ROOT}${c.name}/preview.html`;
 
+    /* README 첫 문단의 첫 문장 */
+    function firstSentence(s) {
+      const m = /^(.+?다\.)(\s|$)/.exec(s || "");
+      return m ? m[1] : (s || "");
+    }
     /* 글 조각: `코드` 가운데 부품 이름은 그 상세로 잇는다 */
     function md(s) {
       return S.inline(s).replace(/<code class="ui-code">([A-Za-z]+)<\/code>/g, (m, n) =>
@@ -141,7 +156,12 @@
       }
 
       /* 해야 할 것과 하지 말 것 */
-      if (doc.do.length || doc.dont.length) {
+      if (tpl && (doc.do.length || doc.dont.length)) {
+        /* 템플릿 README 의 「바꿔 쓸 때 지킬 것」「하지 말 것」은 그림 칸 없는 목록이다. 두 칸 틀(DoDont)에 한 칸만 두면 옆이 비므로 절마다 목록으로 둔다.
+           절 이름은 README 그대로다 */
+        if (doc.do.length) add("s-do", doc.doTitle || "해야 할 것", prose(items(doc.do)));
+        if (doc.dont.length) add("s-dont", "하지 말 것", prose(items(doc.dont)));
+      } else if (doc.do.length || doc.dont.length) {
         /* 그림 칸(__example)은 README 절의 ```html 예시 마크업이다. 목록 첫 항목을 그린다 */
         const cell = (kind, arr) => arr.length ? `<figure class="ui-do-dont__item ui-do-dont__item--${kind}">${doc[kind + "Example"] ? `<div class="ui-do-dont__example">${doc[kind + "Example"]}</div>` : ""}<figcaption class="ui-do-dont__body"><p class="ui-do-dont__verdict"><i class="ui-icon" data-icon="${kind === "do" ? "check-circle" : "x-circle"}" data-weight="fill"></i>${kind === "do" ? "해야 할 것" : "하지 말 것"}</p><ul class="ui-do-dont__list">${arr.map(it => `<li>${md(it.text)}</li>`).join("")}</ul></figcaption></figure>` : "";
         add("s-dodont", "해야 할 것과 하지 말 것", `<div class="ui-do-dont">${cell("do", doc.do)}${cell("dont", doc.dont)}</div>`);
@@ -185,14 +205,18 @@
         api.tokens.forEach(t => { let k = kinds.find(x => x.kind === t.kind); if (!k) kinds.push(k = { kind: t.kind, list: [] }); k.list.push(t); });
         apiParts.push(`<h3 class="ui-heading ui-heading--3" id="s-api-tokens">토큰 의존 <span class="ui-text ui-text--subtle">${api.tokens.length}</span></h3><div class="ui-table-wrap"><table class="ui-table app-doc-api"><thead><tr><th scope="col">종류</th><th scope="col">토큰(누르면 값으로 간다)</th></tr></thead><tbody>${kinds.map(k => `<tr><th scope="row" class="ui-table__nowrap">${esc(k.kind)} <span class="ui-text ui-text--subtle">${k.list.length}</span></th><td class="ui-table__primary"><span class="ui-cluster ui-cluster--12 app-doc-tokens">${k.list.map(t => `<span class="ui-copy-text"><a class="ui-link" href="${esc(S.frame.href(t.href))}"><code class="ui-code">--${esc(t.name)}</code></a><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--xs ui-copy" data-ui="copy" data-copy="--${esc(t.name)}" aria-label="--${esc(t.name)} 복사"></button></span>`).join("")}</span></td></tr>`).join("")}</tbody></table></div>`);
       }
-      if (apiParts.length) {
+      if (apiParts.length && !tpl) {
         add("s-api", "클래스·속성·이벤트·토큰", apiParts.map(part => `<div class="ui-stack ui-stack--item">${part}</div>`).join(""),
           `${api.files.map(f => S.code(f)).join(" · ")}에서 뽑았다. 설명 칸은 그 이름을 처음 부르는 README 문장이고, 그런 문장이 없는 이름은 표 아래에 이름만 모았다.`);
       }
 
       /* 관련 부품 */
       const rel = doc.related.map(n => byName[n]).filter(Boolean);
-      if (rel.length) {
+      if (rel.length && tpl) {
+        /* 템플릿은 부품이 열 개 넘게 나온다. 썸네일 카드 대신 표 한 장이 절 폭을 채운다(마지막 줄에 카드 한 장만 남지 않는다) */
+        add("s-related", "쓰는 부품", `<div class="ui-table-wrap"><table class="ui-table"><thead><tr><th scope="col">부품</th><th scope="col">묶음</th><th scope="col">하는 일</th></tr></thead><tbody>${rel.map(r => `<tr><td class="ui-table__nowrap"><a class="ui-link" href="${esc(S.frame.componentHref(r.name))}">${esc(r.name)}</a></td><td class="ui-table__nowrap">${esc(groupLabel[r.group] || r.group)}</td><td class="ui-table__primary">${S.inline(firstSentence(r.summary))}</td></tr>`).join("")}</tbody></table></div>`,
+          `미리보기(${S.code("preview.html")})에 클래스·${S.code("data-ui")}·스크립트 API가 나오는 부품 ${rel.length}개, 미리보기에 처음 나온 차례다. 하는 일은 그 부품 README 첫 문장이다.`);
+      } else if (rel.length) {
         add("s-related", "관련 부품", `<div class="ui-grid ui-grid--auto" style="--_min: 220px" data-audit-skip="리듬 밖 값: 같은 줄 카드가 높이를 맞춰 발(ui-card__foot)이 바닥에 붙는다(Card 세로 흐름)">${rel.map(r => `<article class="ui-card ui-card--interactive app-comp" aria-labelledby="rel-${esc(r.name)}"><div class="ui-aspect app-comp__thumb" style="--_ratio: 440 / 275">${S.thumb(r)}</div><div class="ui-card__head"><h3 class="ui-card__title" id="rel-${esc(r.name)}"><a class="app-comp__link" href="${esc(S.frame.componentHref(r.name))}">${esc(r.name)}</a></h3><span class="ui-card__meta">${esc(groupLabel[r.group] || r.group)}</span></div><div class="ui-card__body"><p class="ui-text ui-text--sm ui-text--muted ui-text--clamp-2">${S.inline(r.summary)}</p></div></article>`).join("")}</div>`,
           `README에 이름이 나오는 다른 부품 ${rel.length}개, 처음 나온 차례다.`);
       }
@@ -206,7 +230,7 @@
       const rows = `<ul class="ui-list ui-list--divided">${c.usedIn.map(s => `<li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title"><a class="ui-link" href="../${s.site}/index.html">${esc(s.name)}</a></span><span class="ui-list__description app-page-links">${s.pages.map(p => `<a class="ui-link" href="../${s.site}/${p.file}">${esc(p.title)}</a>`).join("")}</span></span></div></li>`).join("")}</ul>`;
       return `<div class="ui-accordion"><details class="ui-accordion__item" data-usage${NARROW && NARROW.matches ? "" : " open"}><summary class="ui-accordion__trigger"><span class="ui-accordion__title">${esc(S.usageLine(c))}</span><i class="ui-icon ui-accordion__icon" data-icon="caret-down"></i></summary><div class="ui-accordion__inner"><div class="ui-accordion__content">${rows}</div></div></details></div>`;
     }
-    add("s-usage", "샘플에서 쓴 곳", usage(), c.usedIn && c.usedIn.length ? "샘플 사이트 쪽의 HTML과 그 쪽이 부르는 스크립트에서 이 부품의 클래스·행동·API를 글자로 찾았다. 주석 속 이름도 걸리므로 수는 추정치다." : "");
+    if (!tpl) add("s-usage", "샘플에서 쓴 곳", usage(), c.usedIn && c.usedIn.length ? "샘플 사이트 쪽의 HTML과 그 쪽이 부르는 스크립트에서 이 부품의 클래스·행동·API를 글자로 찾았다. 주석 속 이름도 걸리므로 수는 추정치다." : "");
 
     if (doc) {
       /* 변경 기록: CHANGELOG.md 가운데 이 부품 이름이나 클래스가 나오는 항목 */
@@ -229,9 +253,14 @@
     }
 
     const readmeLink = c.readme ? `<a class="ui-link" href="${ROOT}${esc(c.name)}/README.md">README.md 원문</a>` : "";
-    /* 쪽 머리(PageHeader): 1번 자리 경로 · 제목 + 분류 태그 · 설명 · 메타 줄. 절은 구분선 절(Section)이다 */
+    /* 쪽 머리(PageHeader): 1번 자리 경로 · 제목 + 분류 태그 · 설명 · 메타 줄. 절은 구분선 절(Section)이다.
+       템플릿은 분류 태그가 템플릿 쪽의 그 분류 탭으로 가고, 메타 줄 첫 칸이 쓰임 대신 밀도다 */
+    const tag = tpl
+      ? `<a class="ui-tag" href="${esc(S.frame.href(`templates.html?category=${encodeURIComponent(tpl.category)}`))}">${esc(catLabel[tpl.category] || tpl.category)}</a>`
+      : `<span class="ui-tag">${esc(groupLabel[c.group] || c.group)}</span>`;
+    const first = tpl ? `밀도 ${esc(tpl.densityLabel)} · ${tpl.densitySet ? S.code(`data-density="${tpl.density}"`) : `${S.code("data-density")} 없음(기본값)`}` : esc(S.usageLine(c));
     view.innerHTML =
-      `<header class="ui-page-header">${crumb(c.name)}<div class="ui-page-header__row"><h1 class="ui-page-header__title">${esc(c.name)}</h1><span class="ui-tag">${esc(groupLabel[c.group] || c.group)}</span></div><p class="ui-page-header__desc">${c.summary ? md(c.summary) : "README.md 가 없다."}</p><p class="ui-page-header__meta app-doc-meta"><span>${esc(S.usageLine(c))}</span>${readmeLink}<a class="ui-link" href="${esc(preview)}" target="_blank" rel="noopener">미리보기만 따로 열기</a></p></header>` +
+      `<header class="ui-page-header">${crumb(c.name)}<div class="ui-page-header__row"><h1 class="ui-page-header__title">${esc(c.name)}</h1>${tag}</div><p class="ui-page-header__desc">${c.summary ? md(c.summary) : "README.md 가 없다."}</p><p class="ui-page-header__meta app-doc-meta"><span>${first}</span>${readmeLink}<a class="ui-link" href="${esc(preview)}" target="_blank" rel="noopener">${tpl ? "크게 열기" : "미리보기만 따로 열기"}</a></p></header>` +
       (doc ? "" : S.emptyState({ compact: true, icon: "file-text", title: "README.md 가 없어 표준 절을 만들지 못했다", text: `components/${c.name}/README.md 를 쓰고 build.py 를 다시 실행한다.` })) +
       sections.map((s, i) => `<section class="ui-section${i ? " ui-section--divided" : ""}" aria-labelledby="${s.id}"><div class="ui-section__header"><div class="ui-section__heading"><h2 class="ui-section__title" id="${s.id}">${esc(s.title)}</h2>${s.lead ? `<p class="ui-section__desc">${s.lead}</p>` : ""}</div></div>${s.body}</section>`).join("");
 

@@ -1,4 +1,5 @@
 왼쪽 탐색, 읽는 본문, 오른쪽 목차로 이루어진 문서 쪽 견본이다. 겉 틀은 앱 틀(`ui-app-shell`)이고, 본문은 읽는 쪽 틀(`ui-page data-frame="read"`)이다.
+<!-- template: category=shell -->
 
 ## 푸는 문제
 

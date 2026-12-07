@@ -132,3 +132,28 @@ def used_in(names):
                 hits.setdefault((d, label), []).append({"file": html.name, "title": title_of(html)})
         out[name] = [{"site": d, "name": label, "pages": ps} for (d, label), ps in hits.items()]
     return out, mk
+
+
+def components_in(html, mk):
+    """한 쪽(템플릿 미리보기) HTML 에 자기 표지(블록 클래스·data-ui·Armatura API)가 나오는 컴포넌트 → 처음 나온 차례의 이름 목록.
+    <style> 안 제품 CSS 는 세지 않는다. 주석 속 이름도 걸릴 수 있다(추정치)."""
+    text = re.sub(r"<style>.*?</style>", "", html, flags=re.S)
+    blocks, ui, api = scan(text)
+    found = []
+    for name, m in mk.items():
+        marks = [re.compile(r"(?<![a-z0-9-])" + re.escape(b) + r"(?![a-z0-9])") for b in m["blocks"] & blocks]
+        marks += [re.compile(r"data-ui=[\"'][^\"']*(?<![a-z0-9-])" + re.escape(u) + r"(?![a-z0-9-])") for u in m["dataUi"] & ui]
+        marks += [re.compile(r"Armatura\." + re.escape(a) + r"\b") for a in m["api"] & api]
+        at = [x.start() for x in (r.search(text) for r in marks) if x]
+        if at:
+            found.append((min(at), name, frozenset(r.pattern for r in marks)))
+    # 한 파일을 나눠 쓰는 컴포넌트(Checkbox·Radio 의 ui-check)는 같은 표지로 함께 걸린다.
+    # 그때는 이름이 쪽 글자에 나오는 쪽(type="checkbox" · type="radio")만 남기고, 아무도 안 나오면 둘 다 둔다
+    lower = text.lower()
+    keep = []
+    for at, name, key in found:
+        same = [n for _, n, k in found if k == key]
+        named = [n for n in same if norm(n) in lower]
+        if len(same) == 1 or not named or name in named:
+            keep.append((at, name))
+    return [n for _, n in sorted(keep)]
