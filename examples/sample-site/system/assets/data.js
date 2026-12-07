@@ -16225,7 +16225,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "쪽 여백은 `--page-gutter` 하나로 맞춘다. 600px 미만에서 표 감싸개(`ui-table-wrap`)·카드 목록(`ui-list--card`)·한 면 요약 묶음(`ui-stat-group--joined`)·테두리 알림(`ui-alert--outline`)은 바깥 상자를 버리고 화면 끝까지 붙는다. 이것이 기본값이다. 부품은 `--page-gutter`만큼 음수 여백을 써서 화면 끝에 닿고, 행 글자는 쪽 제목과 같은 선에서 시작한다. `AppShell` 본문과 `Container`는 이 값을 스스로 내려 준다. `TopNav`는 자기 막대 안에만 `--page-gutter`를 둔다. TopNav 아래 본문은 TopNav의 자손이 아니라 이 값을 물려받지 않는다. 그래서 TopNav 아래 본문은 `ui-container`로 감싸거나 `--page-gutter`를 직접 둔다. 이 틀 밖에서 제품 CSS로 쪽 여백을 주는 화면은 그 요소에 `--page-gutter`를 같은 값으로 둔다(예: `main { --page-gutter: 20px; padding-inline: var(--page-gutter); }`). 안 두면 기본값 16px만큼만 밀려 화면 끝과 어긋난다. 카드·대화상자·서랍·시트·팝오버 안은 붙지 않는다. 상자를 남겨야 하는 자리에는 그 요소나 조상에 `data-bleed=\"off\"`를 단다. 넘쳐서 끝까지 밀리는 쪽 안 분할 선택(`ui-segmented`)도 이 표시를 따른다."
+           "text": "쪽 여백은 `--page-gutter` 하나로 맞춘다. 600px 미만에서 표 감싸개(`ui-table-wrap`)·카드 목록(`ui-list--card`)·한 면 요약 묶음(`ui-stat-group--joined`)·테두리 알림(`ui-alert--outline`)은 바깥 상자를 버리고 화면 끝까지 붙는다. 이것이 기본값이다. 부품은 `--page-gutter`만큼 음수 여백을 써서 화면 끝에 닿고, 행 글자는 쪽 제목과 같은 선에서 시작한다. `--page-gutter`는 밀도 역할이라 `<html data-density>`가 값을 정한다(768px 이상 `compact` 24 · `regular`·`spacious` 32, 미만 16). 쪽 본문은 쪽 틀 `<main class=\"ui-page\">`로 감싼다. 쪽 틀이 이 값으로 좌우 여백을 주고 위·아래 여백(`page-pad-top`·`page-pad-bottom`)과 덩어리 사이(`gap-section`)도 준다(`components/Page`). 제품 CSS에서 `--page-gutter`를 다시 선언하지 않는다. 여백을 바꾸려면 사이트 밀도를 고른다. 카드·대화상자·서랍·시트·팝오버 안은 붙지 않는다. 상자를 남겨야 하는 자리에는 그 요소나 조상에 `data-bleed=\"off\"`를 단다. 넘쳐서 끝까지 밀리는 쪽 안 분할 선택(`ui-segmented`)도 이 표시를 따른다."
           }
          ]
         },
@@ -17783,25 +17783,30 @@ window.SystemData = {
      "blocks": [
       {
        "t": "p",
-       "text": "판 3부터는 사이트 최상위 요소의 `data-density`(`compact` 촘촘·`regular` 보통·`spacious` 여유)가 화면 전체의 간격·행 높이·조작 높이·글자를 정한다. 「밀도 토큰은 두지 않는다(2026-12-06)」를 2026-12-07에 뒤집었다(`ROADMAP.md`의 「밀도 체계」). 역할 토큰은 `tokens.json`의 `density`에 있고, 부품이 이 토큰을 읽기 전까지는 아래처럼 화면의 성격에 따라 표의 변형을 고른다."
+       "text": "판 3부터는 사이트 최상위 요소의 `data-density`(`compact` 촘촘·`regular` 보통·`spacious` 여유)가 화면 전체의 간격·행 높이·조작 높이·글자를 정한다. 「밀도 토큰은 두지 않는다(2026-12-06)」를 2026-12-07에 뒤집었다(`ROADMAP.md`의 「밀도 체계」). 표의 변형이 아니라 사이트 밀도로 고른다."
       },
       {
        "t": "table",
        "head": [
         "화면",
-        "표",
+        "고를 것",
         "이유"
        ],
        "rows": [
         [
          "데이터 화면(주문 관리, 업무 목록, 거래 내역처럼 행 수십~수백 개를 훑는 화면)",
-         "`ui-table--compact`",
+         "`<html data-density=\"compact\">`. 표 행 33px, 조작 요소 32px",
          "한 화면에 행이 더 많이 보여야 견주고 고른다"
         ],
         [
          "그 밖(설정, 대시보드의 짧은 표, 고객 화면)",
-         "기본 `ui-table`",
+         "`regular`(속성 없음과 같다). 표 행 45px",
          "행이 열 개 안팎이면 촘촘할 이유가 없다"
+        ],
+        [
+         "`regular` 쪽에 긴 데이터 표 하나",
+         "그 표에만 `ui-table--compact`",
+         "사이트 밀도를 바꾸지 않고 표 하나만 촘촘하게 한다"
         ]
        ]
       },
@@ -17812,7 +17817,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "`TemplateListDetail` 견본과 샘플 사이트의 주문 관리(`orders`)·업무(`workspace`)는 `ui-table--compact`가 기본이다."
+           "text": "`TemplateListDetail` 견본은 `compact` 사이트다. 표에 `ui-table--compact`를 따로 달지 않는다. `compact` 사이트에서 `ui-btn--sm`·`ui-table--compact`를 적으면 `scripts/check_spacing.py`가 경고한다."
           }
          ]
         },
@@ -17820,7 +17825,23 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "촘촘한 표에서도 도구 줄은 `control-sm`(32px), 손가락 화면과 600px 미만에서는 44px이다. 행 높이를 줄이려고 글자 크기를 낮추지 않는다. 표 칸 글자는 `body-sm`이고 390px에서 14px이다."
+           "text": "샘플 사이트의 주문 관리(`commerce/orders`)·업무(`workspace`)는 아직 `ui-table--compact`를 쓴다. 샘플에 밀도를 다는 단계에서 사이트 밀도로 옮긴다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "열이 7개 이상인 업무 목록 쪽은 `.ui-page[data-width=\"full\"]`로 그 쪽만 본문 폭 제한(1200)을 푼다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "촘촘한 화면에서도 손가락 화면과 600px 미만에서는 조작 요소와 행이 44px이다. 행 높이를 줄이려고 글자 크기를 낮추지 않는다."
           }
          ]
         },
@@ -17836,7 +17857,8 @@ window.SystemData = {
       }
      ],
      "components": [
-      "Table"
+      "Table",
+      "Button"
      ],
      "templates": [
       {
@@ -17845,10 +17867,6 @@ window.SystemData = {
       }
      ],
      "samples": [
-      {
-       "href": "../commerce/orders.html",
-       "label": "commerce/orders.html"
-      },
       {
        "href": "../workspace/index.html",
        "label": "workspace/"
@@ -18928,6 +18946,22 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
+             "text": "**간격 정적 검사:** `scripts/check_spacing.py`가 샘플 사이트의 마크업·CSS 글자를 읽어 판정 여섯을 센다. 밀도 속성 누락, 원시 px 간격, 역할 건너뛰기(`--space-16` 이상을 `gap`·`padding`·`margin`에 직접 씀, 줄 끝 `/* spacing: 이유 */`로 뺀다), 숫자 변형(`ui-stack--16`·`ui-grid--gap-16` 이상), 역할 토큰 덮기, `compact` 사이트의 작은 변형(`ui-btn--sm`·`ui-table--compact`·`ui-card--compact`)이다. 샘플에서 역할 토큰을 다시 선언하면 종료 코드 1이고 나머지는 경고다. `--root 제품 폴더`로 제품 코드를 보면 모두 경고다. `scripts/test_check_spacing.py`가 판정마다 고정 글자로 시험한다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**쪽 단위 검사:** `tools/capture/capture.mjs`가 샘플 사이트의 밝음 1200·700·390px에서 `auditPage`를 돌린다. 관문 아홉(밀도 속성과 섬, 상표와 쪽 제목, 시작선 수, 같은 관계의 다른 단계, 행 높이, 제목 순서, 390px 수렴, 없는 클래스, 제목 아래 < 제목 위)과 끝까지 경고인 아홉을 본다. 지금은 모두 경고다. 기대값은 그 자리의 역할 값을 탐침으로 읽고, `data-audit-skip=\"판정: 이유\"`로 요소를 뺀다. `tools/capture/test-page.mjs`가 관문 아홉을 고정 HTML로 시험한다. 간격 눈금은 `tools/capture/layout-tokens.mjs`가 `tokens.json`에서 읽는다. `audit.mjs`에 손으로 적던 목록은 없어졌다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
              "text": "**짧은 칸·중간 칸:** `ui-field--short`(`field-short` 120, 우편번호·연도·수량)와 `ui-field--medium`(`field-medium` 240, 전화번호·날짜·금액). 라벨·도움말은 묶음 폭을 그대로 쓴다."
             }
            ]
@@ -19039,7 +19073,7 @@ window.SystemData = {
          ]
         }
        ],
-       "count": 15
+       "count": 17
       }
      ]
     },
@@ -20819,7 +20853,7 @@ window.SystemData = {
     ],
     "space": [
      {
-      "title": "간격 — 두 단계 리듬",
+      "title": "간격 — 그릇이 정한다",
       "blocks": [
        {
         "t": "ul",
@@ -20828,7 +20862,7 @@ window.SystemData = {
           "blocks": [
            {
             "t": "p",
-            "text": "간격은 `space-*`에서 고른다. 원시 px를 새로 만들지 않는다."
+            "text": "간격은 원시 값(`space-*`)이 아니라 역할 토큰에서 고른다. 역할은 요소가 어느 그릇 안에 있느냐로 정해진다. 항목 안 낱말과 아이콘 사이는 `space-4`, 한 항목의 두 줄 사이 `gap-tight`, 줄 안 `gap-item`, 상자 안 `gap-group`, 절 안 `gap-block`, 쪽 안 `gap-section`이다."
            }
           ]
          },
@@ -20836,7 +20870,7 @@ window.SystemData = {
           "blocks": [
            {
             "t": "p",
-            "text": "**묶음 안은 가깝게, 묶음 사이는 멀게.** 같은 묶음의 형제(카드 줄·요약 타일·칩)는 `space-12`, 화면의 큰 덩어리 사이(제목 → 본문, 표 ↔ 옆 칸, 절과 절)는 `space-32`다. 두 값이 비슷하면 모든 것이 고르게 떠서 답답해 보인다."
+            "text": "**묶음 안은 가깝게, 묶음 사이는 멀게.** 절 안 덩어리 사이(`gap-block`)와 쪽 안 덩어리 사이(`gap-section`)는 모든 밀도와 모든 폭에서 1:2다. 두 값이 비슷하면 모든 것이 고르게 떠서 답답해 보인다. 그래서 절 제목 아래(`gap-block`)는 절 위(`gap-section`)보다 좁다."
            }
           ]
          },
@@ -20844,7 +20878,7 @@ window.SystemData = {
           "blocks": [
            {
             "t": "p",
-            "text": "덩어리 안의 작은 간격은 `space-4`(낱말과 아이콘)·`space-8`(제목과 설명, 행 안 요소)이다. 이 넷(4·8·12·32)이 화면 간격의 대부분이다."
+            "text": "한 그릇 안의 형제 사이는 한 값이다. 요소마다 margin을 주지 않고 부모의 `gap`으로 준다. 쪽의 위·아래·좌우 여백과 큰 덩어리 사이는 쪽 틀(`ui-page`)이 준다(`Page`)."
            }
           ]
          },
@@ -20852,7 +20886,160 @@ window.SystemData = {
           "blocks": [
            {
             "t": "p",
-            "text": "카드 안쪽은 기본 `space-20`, 작은 카드가 여럿 놓이는 자리는 `ui-card--compact`(위아래 16·좌우 20)다. 위아래를 좌우보다 작게 두면 같은 상자에서도 글이 숨을 쉰다."
+            "text": "카드·타일 안쪽은 `pad-box-block`·`pad-box-inline`, 표·목록 행의 위아래는 `pad-row-block`이다. 행의 첫 칸 왼쪽과 끝 칸 오른쪽은 `pad-box-inline`이라 카드 안 글자와 표 안 글자가 같은 선에서 시작한다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "부품 안쪽의 고정 치수(배지 안쪽, 메뉴 항목 높이)만 `space-*`를 직접 쓴다. 화면을 조립하는 CSS는 `space-16` 이상을 직접 쓰지 않는다. `scripts/check_spacing.py`가 샘플 사이트에서 이 자리를 센다."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "title": "밀도 — 사이트 성격에 맞춘다",
+      "blocks": [
+       {
+        "t": "ul",
+        "items": [
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "사이트 최상위 요소에 `data-density`를 단다. 값은 `compact`(촘촘)·`regular`(보통, 기본값)·`spacious`(여유) 셋이다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "행을 훑고 고치는 업무 화면은 `compact`, 문서와 소비자 앱은 `regular`, 읽는 글과 랜딩은 `spacious`다."
+           },
+           {
+            "t": "table",
+            "head": [
+             "",
+             "`compact`",
+             "`regular`",
+             "`spacious`"
+            ],
+            "rows": [
+             [
+              "절 안 / 쪽 안 간격",
+              "12 / 24",
+              "16 / 32",
+              "24 / 48"
+             ],
+             [
+              "쪽 위 여백(`page-pad-top`)",
+              "24",
+              "32",
+              "48"
+             ],
+             [
+              "쪽 좌우 여백(`page-gutter`)",
+              "24",
+              "32",
+              "32"
+             ],
+             [
+              "카드 안쪽(위아래 · 좌우)",
+              "16 · 20",
+              "20 · 20",
+              "24 · 24"
+             ],
+             [
+              "표 행 높이(`row-h`)",
+              "33",
+              "45",
+              "55"
+             ],
+             [
+              "조작 요소 기본 높이 / 행 안",
+              "32 / 28",
+              "40 / 32",
+              "40 / 32"
+             ],
+             [
+              "기본 본문 / 읽는 글",
+              "14 / 14",
+              "14 / 16",
+              "16 / 17"
+             ],
+             [
+              "쪽 / 절 / 카드 제목",
+              "20 / 15 / 14",
+              "26 / 17 / 15",
+              "36 / 20 / 17"
+             ],
+             [
+              "본문 ↔ 옆 칸(`gap-aside`)",
+              "32",
+              "48",
+              "64"
+             ],
+             [
+              "띠 위아래(`band-pad`)",
+              "48",
+              "64",
+              "96"
+             ]
+            ]
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "본문 폭(`content-max` 1200)과 읽는 폭(`measure` 680)은 밀도와 무관하다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "사이트 하나에 밀도 하나다. 다른 밀도는 네 경우에만 둔다. `spacious` 쪽 안의 폼·표·가격 견줌표는 `regular` 섬, 제품 화면을 보여 주는 판은 그 제품의 밀도, `regular` 쪽의 긴 데이터 표 하나는 `ui-table--compact`, 사용자가 행 높이를 고르는 표는 고른 변형이다. 섬은 테두리나 바탕이 있는 상자에 단다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "`compact` 사이트에서는 `ui-btn--sm`·`ui-table--compact`를 적지 않는다. 행 안의 단추에도 크기 변형을 적지 않는다. 행이 조작 요소 크기를 정한다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "768px 미만에서는 쪽 좌우 16, 카드 안쪽 16으로 모인다. 손가락 화면과 600px 미만에서는 글자 조작 요소와 행이 44px 이상이 된다. 44px 규칙은 밀도보다 먼저다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "제품 CSS가 역할 토큰 값을 다시 선언하지 않는다. 맞는 단계가 없으면 이 저장소의 `tokens.json`을 고친다. 샘플 사이트에서 다시 선언하면 `scripts/check_spacing.py`가 실패한다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "띄운 화면은 `tools/capture/capture.mjs`의 쪽 단위 검사(`auditPage`)가 잰다. 밀도 속성과 섬, 시작선, 같은 관계의 간격, 행 높이, 제목 순서, 390px 수렴 들을 샘플 사이트의 1200·700·390px에서 본다. 지금은 경고만 남긴다."
            }
           ]
          }
@@ -20871,6 +21058,30 @@ window.SystemData = {
            {
             "t": "p",
             "text": "**세로선:** 상단 막대의 제목과 본문의 제목은 같은 세로선에서 시작한다. `AppShell`의 상단 막대와 본문은 같은 좌우 여백 식을 쓴다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**한 사이트의 시작선은 하나다.** 상단 막대 상표와 모든 쪽의 제목이 같은 x에서 시작한다. `TopNav`·`Container`·`AppShell`·`ui-page`가 같은 식(`max(page-gutter, (100% − content-max) ÷ 2)`)으로 좌우 여백을 준다. 1440px `TopNav` 사이트에서는 x=120이다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**끝선은 둘까지다.** 끝선은 글 끝선(`measure`)과 쪽 끝선뿐이다. 읽는 글·한 열 폼·쪽 머리 설명은 글 끝선에서, 표·격자·도구 줄은 쪽 끝선에서 멈춘다. 표에서 남는 폭을 가질 열은 하나다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**옆 칸은 본문에 붙인다.** 목차·요약 칸은 본문 오른쪽 끝에서 `gap-aside`만큼 떨어진 자리에 둔다(`.ui-page[data-frame=\"read\"]`). 묶음은 시작선에 붙이고, 읽는 사이트는 `data-width=\"read\"`로 사이트 폭을 묶음 폭까지 줄인다."
            }
           ]
          },
@@ -20910,7 +21121,7 @@ window.SystemData = {
           "blocks": [
            {
             "t": "p",
-            "text": "**최대 폭:** 본문은 `content-max`에서 멈추고 가운데에 놓인다. 넓은 화면에서 표의 열 사이가 벌어지지 않는다."
+            "text": "**최대 폭:** 본문은 `content-max`에서 멈추고 가운데에 놓인다. 넓은 화면에서 표의 열 사이가 벌어지지 않는다. 열이 7개 이상인 업무 목록 쪽은 `.ui-page[data-width=\"full\"]`로 그 쪽만 폭 제한을 푼다."
            }
           ]
          },
@@ -21448,7 +21659,7 @@ window.SystemData = {
               "blocks": [
                {
                 "t": "p",
-                "text": "`AppShell` 본문과 `Container`가 `--page-gutter`를 내려 준다. `TopNav`는 막대 안에만 이 값을 두므로, TopNav 아래 본문은 `ui-container`로 감싼다. 이 틀 밖에서 쪽 여백을 따로 주면 같은 값으로 `--page-gutter`를 둔다(`USING.md`)."
+                "text": "쪽 여백(`--page-gutter`)은 사이트 밀도가 정한다. `AppShell` 본문·`Container`·쪽 틀(`ui-page`)이 이 값을 읽는다. TopNav 아래 본문은 `<main class=\"ui-page\">`로 감싼다. 제품 CSS에서 `--page-gutter`를 다시 선언하지 않는다."
                }
               ]
              }

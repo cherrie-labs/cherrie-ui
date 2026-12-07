@@ -10,7 +10,8 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const fixture = await fs.mkdtemp(path.join(os.tmpdir(), 'armatura-capture-test-'));
 async function run(args) {
   return await new Promise((resolve, reject) => {
-    const child = spawn(process.execPath, [path.join(fixture,'tools/capture/capture.mjs'), ...args]);
+    // 이 시험의 수(8장 = 컴포넌트 둘 × 1200·390 × 밝음·어두움)는 폭 둘을 기준으로 센다. 기본 폭(1200·700·390)과 따로 둔다
+    const child = spawn(process.execPath, [path.join(fixture,'tools/capture/capture.mjs'), ...(args.includes('--widths') ? [] : ['--widths','1200,390']), ...args]);
     let output = '';
     child.stdout.on('data', b => output += b); child.stderr.on('data', b => output += b);
     child.on('error', reject); child.on('exit', code => resolve({ code, output }));
@@ -20,10 +21,12 @@ try {
   await fs.mkdir(path.join(fixture, 'tools/capture'), {recursive:true});
   await fs.mkdir(path.join(fixture, 'components/Good'), {recursive:true});
   await fs.mkdir(path.join(fixture, 'components/Bad'), {recursive:true});
-  for (const name of ['capture.mjs','audit.mjs','images.mjs']) await fs.copyFile(path.join(here,name),path.join(fixture,'tools/capture',name));
+  for (const name of ['capture.mjs','audit.mjs','images.mjs','layout-tokens.mjs']) await fs.copyFile(path.join(here,name),path.join(fixture,'tools/capture',name));
   await fs.symlink(path.join(here,'node_modules'),path.join(fixture,'tools/capture/node_modules'));
   await fs.writeFile(path.join(fixture,'tokens.css'),'html{--bg:white;--text:black}');
   await fs.writeFile(path.join(fixture,'components/bundle.css'),'body{margin:0;min-height:100px}');
+  // 간격·조작 높이 눈금은 tokens.json 에서만 읽는다(layout-tokens.mjs). 시험 저장소에도 최소한의 토큰을 둔다
+  await fs.writeFile(path.join(fixture,'tokens.json'),JSON.stringify({ size:{ tokens:[{name:'control-sm',value:'32px'},{name:'control-md',value:'40px'},{name:'control-lg',value:'48px'}] }, spacing:{ tokens:[0,2,4,6,8,10,12,16,20,24,32,40,48,64].map(n=>({name:'space-'+n,value:n+'px'})) } }));
   await fs.writeFile(path.join(fixture,'components/bundle.js'),'window.bundleReady=true;');
   await fs.writeFile(path.join(fixture,'components/Good/head.js'),'if(!window.bundleReady)throw Error("bundle order");window.headReady=true;');
   await fs.writeFile(path.join(fixture,'components/Good/preview.html'),`<!doctype html><html><head><style>.ok{height:100px;background:white;color:black}</style><script src="head.js"></script></head><body class="ok"><p>정상 글자</p><script>if(!window.headReady||!document.body.classList.contains('ok'))throw Error('preservation');</script></body></html>`);
