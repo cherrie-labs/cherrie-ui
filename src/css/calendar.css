@@ -127,3 +127,8 @@ td[data-preview][data-range="end"] > .ui-calendar__day { background: var(--accen
 @keyframes ui-calendar-out-prev { to { opacity: 0; translate: var(--distance-base) 0; filter: blur(var(--blur-medium)); } }
 .ui-calendar__nav:disabled { background: transparent; color: var(--text-disabled); }
 td[data-range="middle"] > .ui-calendar__day[aria-current="date"] { border-radius: var(--radius-md); }
+/* 손가락 화면(pointer: coarse)과 좁은 폭(600px 미만): 날 칸 높이를 44px 로 올려 누를 자리 44px 를 지킨다(밀도와 상관없이).
+   팝오버 안 달력도 7 × 44 = 308px 이라 390px 화면에 들어간다 */
+@media (pointer: coarse), (max-width: 599.98px) {
+  .ui-calendar { --_cell: max(var(--control-md), 44px); }
+}

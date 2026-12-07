@@ -1,0 +1,344 @@
+<!-- @dsCard group="Templates" height=820 page -->
+<!doctype html>
+<html lang="ko" data-density="compact"><head>
+<script src="../standalone.js"></script><meta charset="utf-8"><title>TemplateEditor — preview</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  /* 배치만 둔다. 앱 틀이 창 높이를 채우고, 본문은 폭 제한 없이 캔버스가 된다 */
+  body { margin: 0; height: 100dvh; background: var(--bg); }
+  .app-editor { --_content: 100%; }
+  /* 캔버스: 위 도구 막대(가운데) + 판(가운데). 판 둘레는 본문 여백(page-gutter)이 준다 */
+  .app-canvas { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: var(--gap-block); background: var(--bg-subtle); }
+  .app-canvas__bar { display: flex; justify-content: center; min-width: 0; }
+  .app-canvas__bar .ui-toolbar { min-width: 0; max-width: 100%; }
+  /* 앱 틀이 1024px 미만이면 속성 패널(320px)이 캔버스 오른쪽 위에 뜬다. 열린 동안 도구 막대를 왼쪽에 두고 패널 폭만큼 비켜,
+     배율 단추가 패널 밑에 깔리지 않게 한다. 자리가 모자라면 막대 뒤쪽 묶음이 「더보기」로 접힌다(Toolbar 규칙) */
+  @container ui-app-shell (min-width: 768px) and (max-width: 1023px) {
+    .app-editor .ui-app-shell__grid:has(> .ui-app-shell__detail:not([hidden])) .app-canvas__bar { justify-content: flex-start; padding-inline-end: calc(var(--_detail) - var(--page-gutter) + var(--space-16)); }
+  }
+  /* 768px 미만: 속성 패널은 열면 화면 폭 전체를 덮는다(판이 패널 옆에 띠로 비치지 않게). 닫기 단추로 판에 돌아온다 */
+  @container ui-app-shell (max-width: 767px) {
+    .app-editor .ui-app-shell__detail { width: 100%; }
+  }
+  /* 무대: 판을 가운데에 둔다. 가운데 맞춤은 판의 auto 여백이 한다 — 판이 무대보다 커지면(확대) 여백이 0 이 되어
+     위·왼쪽부터 스크롤된다. place-items: center 는 넘친 위쪽을 스크롤 범위 밖으로 밀어 판 윗부분에 닿을 수 없다 */
+  .app-canvas__stage { display: grid; min-height: 0; overflow: auto; }
+  /* 판: A 판 비율(1 : 1.414). 판 안 요소의 자리·크기는 판 단위(폭 420)로 적고 판 폭에 맞춰 줄인다.
+     판은 사용자가 만든 문서라 화면 테마를 따르지 않는다: data-theme="light" 를 고정해 어두운 테마에서도 같은 색으로 보인다 */
+  .app-board { --_unit: calc(100cqw / 420); position: relative; container-type: inline-size; width: var(--_w, min(100%, 420px)); aspect-ratio: 420 / 594; margin: auto; background: var(--surface); box-shadow: var(--shadow-md); overflow: hidden; }
+  .app-layer { position: absolute; left: calc(var(--x) * var(--_unit)); top: calc(var(--y) * var(--_unit)); width: calc(var(--w) * var(--_unit)); height: calc(var(--h) * var(--_unit)); margin: 0; box-sizing: border-box; opacity: var(--o, 1); }
+  .app-layer[data-kind="text"] { font-family: var(--font-sans); font-size: calc(var(--fs) * var(--_unit)); font-weight: var(--fw); line-height: 1.25; color: var(--text); text-align: var(--ta, left); overflow-wrap: break-word; }
+  .app-layer[data-kind="image"] img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .app-layer[data-kind="image"] { background: var(--surface-sunken); }
+  .app-layer[hidden] { display: none; }
+  /* 고른 레이어 윤곽: 나무에서 고른 레이어 아이콘과 같은 키 색(key) 2px 선 */
+  .app-layer[aria-current="true"] { outline: 2px solid var(--key); outline-offset: 2px; }
+  /* 속성 칸: 두 열을 꽉 채운다(한쪽만 비지 않게) */
+  /* 칸 하나에 오류 문장이 붙어 키가 커져도 옆 칸의 이름표·입력이 위에 붙어 있게 한다(align-items: start) */
+  .app-props { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--gap-group); }
+  .app-props > .app-props__full { grid-column: 1 / -1; }
+</style></head>
+<body class="ui-root">
+<div class="ui-app-shell app-editor" data-ui="app-shell">
+  <a class="ui-app-shell__skip" href="#ed-canvas">캔버스로 건너뛰기</a>
+  <div class="ui-app-shell__grid">
+    <div class="ui-app-shell__side">
+      <div class="ui-sidebar" id="ed-side">
+        <p class="ui-sidebar__brand">포스터 편집기</p>
+        <nav class="ui-sidebar__group" aria-labelledby="ed-pages-t">
+          <p class="ui-sidebar__group-title" id="ed-pages-t">판</p>
+          <ul class="ui-sidebar__list">
+            <li><a class="ui-sidebar__item" href="#" aria-current="page"><i class="ui-icon" data-icon="file" data-weight="fill"></i><span class="ui-sidebar__label">포스터 A3</span></a></li>
+            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="file"></i><span class="ui-sidebar__label">정사각 게시물</span></a></li>
+            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="file"></i><span class="ui-sidebar__label">가로 현수막</span></a></li>
+          </ul>
+        </nav>
+        <section class="ui-sidebar__group" aria-labelledby="ed-layers-t">
+          <p class="ui-sidebar__group-title" id="ed-layers-t">레이어</p>
+          <ul class="ui-tree" data-ui="tree-list" role="tree" aria-labelledby="ed-layers-t" data-layer-tree>
+            <li role="treeitem" aria-expanded="true" aria-selected="false" data-value="board">
+              <div class="ui-tree__row"><i class="ui-icon ui-tree__caret" data-icon="caret-right"></i><i class="ui-icon ui-tree__folder" data-icon="bounding-box"></i><span class="ui-tree__label">포스터 A3</span></div>
+              <ul role="group">
+                <li role="treeitem" aria-expanded="true" aria-selected="false" data-value="head">
+                  <div class="ui-tree__row"><i class="ui-icon ui-tree__caret" data-icon="caret-right"></i><i class="ui-icon ui-tree__folder" data-icon="stack"></i><span class="ui-tree__label">머리</span></div>
+                  <ul role="group">
+                    <li role="treeitem" aria-selected="true" data-value="title"><div class="ui-tree__row"><i class="ui-icon ui-tree__file" data-icon="text-aa"></i><span class="ui-tree__label">제목</span></div></li>
+                    <li role="treeitem" aria-selected="false" data-value="date"><div class="ui-tree__row"><i class="ui-icon ui-tree__file" data-icon="text-aa"></i><span class="ui-tree__label">날짜</span></div></li>
+                  </ul>
+                </li>
+                <li role="treeitem" aria-selected="false" data-value="photo"><div class="ui-tree__row"><i class="ui-icon ui-tree__file" data-icon="image"></i><span class="ui-tree__label">사진</span></div></li>
+                <li role="treeitem" aria-expanded="true" aria-selected="false" data-value="info">
+                  <div class="ui-tree__row"><i class="ui-icon ui-tree__caret" data-icon="caret-right"></i><i class="ui-icon ui-tree__folder" data-icon="stack"></i><span class="ui-tree__label">안내</span></div>
+                  <ul role="group">
+                    <li role="treeitem" aria-selected="false" data-value="body"><div class="ui-tree__row"><i class="ui-icon ui-tree__file" data-icon="text-aa"></i><span class="ui-tree__label">소개 문장</span></div></li>
+                    <li role="treeitem" aria-selected="false" data-value="place"><div class="ui-tree__row"><i class="ui-icon ui-tree__file" data-icon="text-aa"></i><span class="ui-tree__label">장소</span></div></li>
+                  </ul>
+                </li>
+                <li role="treeitem" aria-selected="false" data-value="bg"><div class="ui-tree__row"><i class="ui-icon ui-tree__file" data-icon="shapes"></i><span class="ui-tree__label">바탕</span></div></li>
+              </ul>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </div>
+    <header class="ui-app-shell__top">
+      <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-app-shell__menu" data-ui-open="ed-nav" aria-label="판과 레이어 열기" aria-haspopup="dialog"><i class="ui-icon" data-icon="list"></i></button>
+      <h1 class="ui-app-shell__title">겨울 장터 포스터</h1>
+      <div class="ui-app-shell__spacer"></div>
+      <div class="ui-app-shell__actions">
+        <div class="ui-avatar-stack" role="group" aria-label="함께 편집 중 2명">
+          <span class="ui-avatar ui-avatar--sm" role="img" aria-label="김하늘">김</span>
+          <span class="ui-avatar ui-avatar--sm" role="img" aria-label="이서준">이</span>
+        </div>
+        <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" id="ed-props-toggle" data-ui-toggle="ed-props" aria-expanded="true" aria-controls="ed-props" aria-label="속성 패널"><i class="ui-icon" data-icon="sidebar-simple"></i></button>
+        <button type="button" class="ui-btn ui-btn--primary" id="ed-export"><i class="ui-icon" data-icon="export"></i><span id="ed-export-l">내보내기</span></button>
+      </div>
+    </header>
+    <main class="ui-app-shell__main app-canvas" id="ed-canvas" tabindex="-1" aria-label="캔버스">
+      <div class="app-canvas__bar">
+        <div class="ui-toolbar" data-ui="toolbar" role="toolbar" aria-label="편집 도구">
+          <div class="ui-toolbar__items">
+            <div class="ui-toolbar__group">
+              <div class="ui-toggle-group" data-ui="toggle-group" data-mode="single" aria-label="그리기 도구">
+                <button type="button" class="ui-toggle-button ui-toggle-button--icon" data-value="select" aria-checked="true" aria-label="고르기"><i class="ui-icon" data-icon="cursor-click"></i></button>
+                <button type="button" class="ui-toggle-button ui-toggle-button--icon" data-value="text" aria-checked="false" aria-label="글자"><i class="ui-icon" data-icon="text-aa"></i></button>
+                <button type="button" class="ui-toggle-button ui-toggle-button--icon" data-value="shape" aria-checked="false" aria-label="도형"><i class="ui-icon" data-icon="shapes"></i></button>
+                <button type="button" class="ui-toggle-button ui-toggle-button--icon" data-value="image" aria-checked="false" aria-label="그림"><i class="ui-icon" data-icon="image"></i></button>
+              </div>
+            </div>
+            <hr class="ui-toolbar__sep" role="separator" aria-orientation="vertical">
+            <div class="ui-toolbar__group">
+              <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" id="ed-undo" aria-label="되돌리기" disabled><i class="ui-icon" data-icon="arrow-counter-clockwise"></i></button>
+              <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" id="ed-redo" aria-label="다시 하기" disabled><i class="ui-icon" data-icon="arrow-clockwise"></i></button>
+            </div>
+            <hr class="ui-toolbar__sep" role="separator" aria-orientation="vertical">
+            <div class="ui-toolbar__group">
+              <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-zoom="-1" aria-label="축소"><i class="ui-icon" data-icon="magnifying-glass-minus"></i></button>
+              <button type="button" class="ui-btn ui-btn--ghost" data-zoom="0" aria-label="화면에 맞추기" id="ed-zoom">100%</button>
+              <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-zoom="1" aria-label="확대"><i class="ui-icon" data-icon="magnifying-glass-plus"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="app-canvas__stage">
+        <figure class="app-board" id="ed-board" data-theme="light" aria-label="포스터 A3 판"></figure>
+      </div>
+    </main>
+    <aside class="ui-app-shell__detail" id="ed-props" aria-labelledby="ed-props-t">
+      <div class="ui-app-shell__detail-head">
+        <h2 class="ui-app-shell__detail-title" id="ed-props-t">제목</h2>
+        <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="속성 패널 닫기"><i class="ui-icon" data-icon="x"></i></button>
+      </div>
+      <form class="ui-app-shell__detail-body" id="ed-form" aria-label="고른 레이어의 속성">
+        <section class="ui-section" aria-labelledby="ed-s-pos">
+          <div class="ui-section__header"><h3 class="ui-section__title" id="ed-s-pos">자리와 크기</h3></div>
+          <div class="app-props">
+            <div class="ui-field"><label class="ui-field__label" for="ed-x">가로 위치</label><input class="ui-input" id="ed-x" name="x" inputmode="numeric" autocomplete="off" aria-describedby="ed-x-err"><div class="ui-field__error" id="ed-x-err" hidden><i class="ui-icon" data-icon="warning-circle"></i><span></span></div></div>
+            <div class="ui-field"><label class="ui-field__label" for="ed-y">세로 위치</label><input class="ui-input" id="ed-y" name="y" inputmode="numeric" autocomplete="off" aria-describedby="ed-y-err"><div class="ui-field__error" id="ed-y-err" hidden><i class="ui-icon" data-icon="warning-circle"></i><span></span></div></div>
+            <div class="ui-field"><label class="ui-field__label" for="ed-w">너비</label><input class="ui-input" id="ed-w" name="w" inputmode="numeric" autocomplete="off" aria-describedby="ed-w-err"><div class="ui-field__error" id="ed-w-err" hidden><i class="ui-icon" data-icon="warning-circle"></i><span></span></div></div>
+            <div class="ui-field"><label class="ui-field__label" for="ed-h">높이</label><input class="ui-input" id="ed-h" name="h" inputmode="numeric" autocomplete="off" aria-describedby="ed-h-err"><div class="ui-field__error" id="ed-h-err" hidden><i class="ui-icon" data-icon="warning-circle"></i><span></span></div></div>
+            <p class="ui-text ui-text--sm ui-text--muted app-props__full" id="ed-unit">판 폭 420 기준 단위입니다.</p>
+          </div>
+        </section>
+        <section class="ui-section" aria-labelledby="ed-s-text" id="ed-text">
+          <div class="ui-section__header"><h3 class="ui-section__title" id="ed-s-text">글자</h3></div>
+          <div class="app-props">
+            <div class="ui-field app-props__full"><label class="ui-field__label" for="ed-content">내용</label><textarea class="ui-input" id="ed-content" name="text" rows="2"></textarea></div>
+            <div class="ui-field"><label class="ui-field__label" for="ed-fw">굵기</label><div class="ui-select-wrap"><select class="ui-select" id="ed-fw" name="fw"><option value="400">보통</option><option value="500">중간</option><option value="600">약간 굵게</option><option value="700">굵게</option></select><i class="ui-icon" data-icon="caret-down"></i></div></div>
+            <div class="ui-field"><label class="ui-field__label" for="ed-fs">크기</label><input class="ui-input" id="ed-fs" name="fs" inputmode="numeric" autocomplete="off" aria-describedby="ed-fs-err"><div class="ui-field__error" id="ed-fs-err" hidden><i class="ui-icon" data-icon="warning-circle"></i><span></span></div></div>
+            <div class="ui-field app-props__full">
+              <span class="ui-field__label" id="ed-ta-l">정렬</span>
+              <div class="ui-segmented ui-segmented--block" data-ui="segmented" role="radiogroup" aria-labelledby="ed-ta-l">
+                <span class="ui-segmented__thumb" aria-hidden="true"></span>
+                <label class="ui-segmented__item ui-segmented__item--icon"><input class="ui-segmented__input" type="radio" name="ta" value="left" aria-label="왼쪽" checked><i class="ui-icon" data-icon="text-align-left"></i></label>
+                <label class="ui-segmented__item ui-segmented__item--icon"><input class="ui-segmented__input" type="radio" name="ta" value="center" aria-label="가운데"><i class="ui-icon" data-icon="text-align-center"></i></label>
+                <label class="ui-segmented__item ui-segmented__item--icon"><input class="ui-segmented__input" type="radio" name="ta" value="right" aria-label="오른쪽"><i class="ui-icon" data-icon="text-align-right"></i></label>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="ui-section" aria-labelledby="ed-s-look">
+          <div class="ui-section__header"><h3 class="ui-section__title" id="ed-s-look">보이기</h3></div>
+          <div class="ui-slider" data-ui="slider" data-unit="%">
+            <div class="ui-slider__head"><label class="ui-slider__label" for="ed-o">불투명도</label><output class="ui-slider__value" for="ed-o">100%</output></div>
+            <input class="ui-slider__input" id="ed-o" name="o" type="range" min="0" max="100" step="5" value="100">
+          </div>
+          <label class="ui-switch"><input type="checkbox" role="switch" name="hidden"><span class="ui-switch__track"></span><span>판에서 숨기기</span></label>
+          <label class="ui-switch"><input type="checkbox" role="switch" name="locked"><span class="ui-switch__track"></span><span>잠그기</span></label>
+        </section>
+      </form>
+    </aside>
+  </div>
+
+  <dialog class="ui-overlay ui-overlay--drawer ui-app-shell__drawer" id="ed-nav" data-ui="drawer" aria-label="판과 레이어">
+    <section class="ui-drawer ui-drawer--left">
+      <div class="ui-drawer__head"><h2 class="ui-drawer__title">포스터 편집기</h2><button type="button" class="ui-drawer__close" data-ui-close aria-label="닫기"><i class="ui-icon" data-icon="x"></i></button></div>
+      <div class="ui-drawer__body" id="ed-drawer-body"></div>
+    </section>
+  </dialog>
+</div>
+
+<script src="../../examples/sample-site/shared/images.js"></script>
+<script>
+(() => {
+  // 판 위 레이어. 자리·크기는 판 단위(폭 420, 높이 594)다. 화면 코드는 이 목록 하나로 판·나무·속성 칸을 그린다
+  const LAYERS = [
+    { id: "bg", name: "바탕", kind: "shape", x: 0, y: 0, w: 420, h: 594, locked: true },
+    { id: "photo", name: "사진", kind: "image", x: 24, y: 24, w: 372, h: 296 },
+    { id: "title", name: "제목", kind: "text", x: 24, y: 344, w: 372, h: 72, text: "겨울 장터", fs: 60, fw: 700 },
+    { id: "date", name: "날짜", kind: "text", x: 24, y: 420, w: 372, h: 28, text: "12월 20일 토요일 11:00–17:00", fs: 20, fw: 500 },
+    { id: "body", name: "소개 문장", kind: "text", x: 24, y: 468, w: 300, h: 56, text: "손으로 만든 그릇과 차, 빵을 파는 가게 열두 곳이 모입니다.", fs: 16, fw: 400 },
+    { id: "place", name: "장소", kind: "text", x: 24, y: 548, w: 372, h: 22, text: "공방 골목 앞 광장 · 비가 오면 2층 강당", fs: 13, fw: 500 },
+  ];
+  const byId = Object.fromEntries(LAYERS.map(l => [l.id, l]));
+  let current = "title";
+  let zoom = 0; // 0 은 「화면에 맞추기」, 그 밖은 배율(0.5·0.75·1·1.25·1.5)
+  const STEPS = [0.5, 0.75, 1, 1.25, 1.5];
+
+  function layerEl(l) {
+    const el = document.createElement(l.kind === "text" ? "p" : "div");
+    el.className = "app-layer"; el.dataset.kind = l.kind; el.dataset.layer = l.id;
+    if (l.kind === "image") {
+      const pic = window.SampleImages && SampleImages.places[5];
+      if (pic) { const img = document.createElement("img"); img.src = pic.src; img.alt = pic.alt; el.appendChild(img); }
+      else el.setAttribute("aria-hidden", "true");
+    }
+    return el;
+  }
+  function paint(l) {
+    const el = document.querySelector(`#ed-board [data-layer="${l.id}"]`);
+    ["x", "y", "w", "h"].forEach(k => { el.style.setProperty(`--${k}`, l[k]); });
+    el.style.setProperty("--o", (l.o ?? 100) / 100);
+    if (l.kind === "text") { el.textContent = l.text; el.style.setProperty("--fs", l.fs); el.style.setProperty("--fw", l.fw); el.style.setProperty("--ta", l.ta || "left"); }
+    el.hidden = Boolean(l.hidden);
+    el.setAttribute("aria-current", l.id === current ? "true" : "false");
+  }
+  // 숫자 칸의 허용 범위(판 단위). 자리와 크기를 합쳐 판(420 × 594) 밖으로 나가지 않게 한다
+  const BOARD = { w: 420, h: 594 };
+  function range(l, n) {
+    if (n === "x") return [0, BOARD.w - l.w];
+    if (n === "y") return [0, BOARD.h - l.h];
+    if (n === "w") return [1, BOARD.w - l.x];
+    if (n === "h") return [1, BOARD.h - l.y];
+    return [8, 120]; // 글자 크기
+  }
+  function setError(input, text) {
+    const box = document.getElementById(`${input.id}-err`);
+    box.querySelector("span").textContent = text || "";
+    box.hidden = !text;
+    if (text) input.setAttribute("aria-invalid", "true"); else input.removeAttribute("aria-invalid");
+  }
+  function fill() {
+    const l = byId[current], f = document.getElementById("ed-form");
+    ["x", "y", "w", "h", "fs"].forEach(k => { setError(f.elements[k], ""); });
+    document.getElementById("ed-props-t").textContent = l.name;
+    ["x", "y", "w", "h"].forEach(k => { f.elements[k].value = Armatura.format.number(l[k]); f.elements[k].readOnly = Boolean(l.locked); });
+    const text = l.kind === "text";
+    document.getElementById("ed-text").hidden = !text;
+    if (text) {
+      f.elements.text.value = l.text; f.elements.fs.value = l.fs;
+      f.elements.fw.value = String(l.fw); f.elements.fw.dispatchEvent(new Event("change"));
+      f.querySelector(`input[name="ta"][value="${l.ta || "left"}"]`).click();
+    }
+    const o = f.elements.o; o.value = l.o ?? 100; o.dispatchEvent(new Event("input"));
+    f.elements.hidden.checked = Boolean(l.hidden); f.elements.locked.checked = Boolean(l.locked);
+  }
+  function select(id) {
+    if (!byId[id]) return;
+    current = id;
+    LAYERS.forEach(paint); fill();
+    document.querySelectorAll("[data-layer-tree]").forEach(t => {
+      const item = t.querySelector(`[data-value="${id}"]`);
+      if (item && item.getAttribute("aria-selected") !== "true") Armatura.treeList.select(item);
+    });
+  }
+  // 판 크기: 「맞추기」는 무대(stage)에 판 전체가 들어오는 폭, 배율은 판 단위 420 × 배율이다. 막대 글자는 실제 폭 ÷ 420 으로 센다
+  function size() {
+    const stage = document.querySelector(".app-canvas__stage"), board = document.getElementById("ed-board");
+    const fit = Math.min(stage.clientWidth, stage.clientHeight * 420 / 594);
+    const w = zoom ? 420 * zoom : fit;
+    board.style.setProperty("--_w", `${Math.floor(w)}px`);
+    document.getElementById("ed-zoom").textContent = `${Math.round(w / 420 * 100)}%`;
+  }
+
+  function start() {
+    const board = document.getElementById("ed-board");
+    LAYERS.forEach(l => { board.appendChild(layerEl(l)); });
+    // 서랍 안 사이드는 넓은 화면 사이드를 그대로 한 벌 더 둔다(AppShell 규칙). id 만 바꾼다
+    const copy = document.getElementById("ed-side").cloneNode(true);
+    copy.removeAttribute("id");
+    copy.querySelector(".ui-sidebar__brand").remove();
+    copy.querySelectorAll("[id]").forEach(el => { el.id = `d-${el.id}`; });
+    copy.querySelectorAll("[aria-labelledby]").forEach(el => { el.setAttribute("aria-labelledby", `d-${el.getAttribute("aria-labelledby")}`); });
+    document.getElementById("ed-drawer-body").appendChild(copy);
+
+    // 묶음 행(포스터 A3 · 머리 · 안내)은 레이어가 아니다. 누르면 펼치고 접기만 하고, 나무 선택은 지금 고른 레이어로 되돌린다.
+    // 그래야 나무에 골라진 것과 판 윤곽 · 속성 패널이 늘 같은 레이어다
+    document.addEventListener("ui-tree:select", e => {
+      const item = e.detail.item, v = e.detail.value || (item && item.dataset.value);
+      if (byId[v]) { if (v !== current) select(v); return; }
+      if (item) Armatura.treeList.expand(item, item.getAttribute("aria-expanded") !== "true");
+      const back = item && item.closest("[data-layer-tree]").querySelector(`[data-value="${current}"]`);
+      if (back) Armatura.treeList.select(back);
+    });
+    board.addEventListener("click", e => { const el = e.target.closest("[data-layer]"); if (el && !byId[el.dataset.layer].locked) select(el.dataset.layer); });
+
+    const f = document.getElementById("ed-form");
+    f.addEventListener("submit", e => { e.preventDefault(); });
+    f.addEventListener("input", e => {
+      const l = byId[current], t = e.target, n = t.name;
+      // 숫자 칸: 정수이고 범위 안일 때만 판에 반영한다. 아니면 칸 아래에 오류를 띄우고 판은 앞 값에 둔다(칸과 판이 말없이 어긋나지 않게)
+      if (["x", "y", "w", "h", "fs"].includes(n)) {
+        const [lo, hi] = range(l, n), raw = t.value.trim();
+        const v = /^-?\d+$/.test(raw) ? Number(raw) : NaN;
+        if (!Number.isInteger(v)) { setError(t, raw ? "숫자만 넣을 수 있습니다." : `${lo}부터 ${hi}까지 넣어 주세요.`); return; }
+        if (v < lo || v > hi) { setError(t, `${lo}부터 ${hi}까지 넣을 수 있습니다.`); return; }
+        setError(t, ""); l[n] = v;
+      }
+      else if (n === "text") l.text = t.value;
+      else if (n === "o") l.o = Number(t.value);
+      paint(l);
+    });
+    f.addEventListener("change", e => {
+      const l = byId[current], t = e.target;
+      // 맞는 값으로 칸을 떠나면 반영한 값으로 다시 써 둔다(「030」 → 「30」). 틀린 값은 오류와 함께 그대로 남긴다
+      if (["x", "y", "w", "h", "fs"].includes(t.name)) { if (t.getAttribute("aria-invalid") !== "true") t.value = Armatura.format.number(l[t.name]); return; }
+      if (t.name === "fw") l.fw = Number(t.value);
+      else if (t.name === "ta") l.ta = t.value;
+      else if (t.name === "hidden") l.hidden = t.checked;
+      else if (t.name === "locked") { l.locked = t.checked; fill(); }
+      paint(l);
+    });
+
+    document.querySelectorAll("[data-zoom]").forEach(b => {
+      b.addEventListener("click", () => {
+        const d = Number(b.dataset.zoom);
+        // 지금 배율은 실제 판 폭 ÷ 420 이다(「맞추기」 중이면 맞춘 배율). 확대는 그보다 큰 첫 단계, 축소는 그보다 작은 첫 단계로 옮긴다
+        if (!d) zoom = 0;
+        else {
+          const now = document.getElementById("ed-board").getBoundingClientRect().width / 420;
+          const next = d > 0 ? STEPS.find(s => s > now + 0.005) : [...STEPS].reverse().find(s => s < now - 0.005);
+          if (next) zoom = next;
+        }
+        size();
+      });
+    });
+    new ResizeObserver(size).observe(document.querySelector(".app-canvas__stage"));
+
+    // 속성 패널: 앱 틀이 1024px 이상이면 열고, 그보다 좁으면 판을 가리지 않게 닫고 시작한다. 막대의 단추로 연다
+    const shell = document.querySelector(".app-editor");
+    // 600px 미만에서는 상단 막대의 「내보내기」가 아이콘 단추가 된다. 막대의 아이콘 단추는 그 폭에서 44px 이고, 글자 단추는 32px 에 머물기 때문이다
+    const exp = document.getElementById("ed-export"), expL = document.getElementById("ed-export-l");
+    new ResizeObserver(() => {
+      const narrow = shell.getBoundingClientRect().width < 600;
+      exp.classList.toggle("ui-btn--icon", narrow); expL.classList.toggle("ui-sr-only", narrow);
+    }).observe(shell);
+    if (shell.getBoundingClientRect().width < 1024) { document.getElementById("ed-props").hidden = true; document.getElementById("ed-props-toggle").setAttribute("aria-expanded", "false"); }
+    document.getElementById("ed-export").addEventListener("click", () => { Armatura.toast.show({ tone: "info", title: "내보내기 화면은 이 견본에 없습니다" }); });
+    select(current); size();
+  }
+  if (window.Armatura && document.readyState !== "loading") start(); else window.addEventListener("DOMContentLoaded", start);
+})();
+</script>
+</body></html>

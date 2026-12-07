@@ -18,7 +18,7 @@ GROUP_KO = {"Overview": "둘러보기", "Foundations": "기본 요소", "Layout"
             "Identity": "사람", "Templates": "화면 견본"}
 SKIP = {"Cover", "Catalog"}
 README = ROOT / "README.md"
-COUNT_MARK = re.compile(r"(<!-- count:components -->)\d*(<!-- /count -->)")
+COUNT_MARK = re.compile(r"(<!-- count:(components|templates) -->)\d*(<!-- /count -->)")
 
 
 def component_count():
@@ -27,18 +27,23 @@ def component_count():
     return sum(1 for d in COMP.iterdir() if d.is_dir() and d.name != "Catalog" and (d / "README.md").exists())
 
 
+def template_count():
+    """화면 견본 수: components/Template* 가운데 README.md 가 있는 폴더 수. 여러 단계가 견본을 더해도 손으로 고치지 않게 센다."""
+    return sum(1 for d in COMP.iterdir() if d.is_dir() and d.name.startswith("Template") and (d / "README.md").exists())
+
+
 def update_readme_count():
-    """README.md 의 <!-- count:components -->N<!-- /count --> 표식 안 숫자를 실제 부품 수로 채운다.
-    표식이 없으면 경고만 내고 README 는 고치지 않는다(표식은 문서 쪽에서 넣는다)."""
+    """README.md 의 <!-- count:components -->N<!-- /count -->(부품 수)와 <!-- count:templates -->N<!-- /count -->(화면 견본 수)
+    표식 안 숫자를 실제 수로 채운다. 부품 수 표식이 없으면 경고만 내고 README 는 고치지 않는다(표식은 문서 쪽에서 넣는다)."""
     text = README.read_text()
-    n = component_count()
-    if not COUNT_MARK.search(text):
+    counts = {"components": component_count(), "templates": template_count()}
+    if "<!-- count:components -->" not in text:
         print("경고: README.md 에 <!-- count:components --> 표식이 없어 부품 수를 채우지 않았다")
         return
-    new = COUNT_MARK.sub(lambda m: f"{m.group(1)}{n}{m.group(2)}", text)
+    new = COUNT_MARK.sub(lambda m: f"{m.group(1)}{counts[m.group(2)]}{m.group(3)}", text)
     if new != text:
         README.write_text(new)
-        print(f"썼다: README.md 부품 수 {n}")
+        print(f"썼다: README.md 부품 수 {counts['components']} · 화면 견본 수 {counts['templates']}")
 
 
 def entries():
