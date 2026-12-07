@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-ui-now="2026-12-04T14:00:00+09:00">
+<html lang="ko" data-density="compact" data-ui-now="2026-12-04T14:00:00+09:00">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,8 +18,8 @@
     <div class="ui-app-shell__side" data-shell="side"></div>
     <header class="ui-app-shell__top" data-shell="top"></header>
     <main class="ui-app-shell__main" id="main" tabindex="-1">
-      <div id="view">
-        <div class="ui-stack ui-stack--24" aria-hidden="true">
+      <div id="view" class="ui-page">
+        <div class="ui-stack ui-stack--block" aria-hidden="true">
           <span class="ui-skeleton ui-skeleton--title"></span>
           <div class="ui-grid ui-grid--2"><span class="ui-skeleton ui-skeleton--block"></span><span class="ui-skeleton ui-skeleton--block"></span></div>
         </div>
@@ -64,12 +64,12 @@ App.boot((data, view) => {
   function weekdayOf(iso) { return App.WEEK[new Date(`${iso}T12:00:00+09:00`).getUTCDay()]; }
   function longDay(iso) { return `${Number(iso.slice(5, 7))}월 ${Number(iso.slice(8))}일(${weekdayOf(iso)})`; }
 
-  view.innerHTML = '<div class="ui-stack ui-stack--24">' +
+  view.innerHTML = '<div class="ui-stack ui-stack--block">' +
     '<div class="ui-heading-group"><h2 class="ui-heading ui-heading--1">일정</h2><p class="ui-heading__desc" id="summary"></p></div>' +
     '<div class="app-cal">' +
-      '<div class="ui-stack ui-stack--16"><article class="ui-card"><div class="ui-card__body"><div id="cal" aria-label="마감일 달력"></div></div></article>' +
+      '<div class="ui-stack ui-stack--group"><article class="ui-card" data-audit-skip="상자 안 글자 시작: 달력 머리의 달 이름은 앞뒤 넘김 단추 사이 가운데에 선다"><div class="ui-card__body"><div id="cal" aria-label="마감일 달력"></div></div></article>' +
         '<p class="ui-text ui-text--sm ui-text--muted" id="cal-note"></p></div>' +
-      '<div class="ui-stack ui-stack--32">' +
+      '<div class="ui-stack ui-stack--section">' +
         '<section class="ui-section" aria-labelledby="t-day"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h3 class="ui-section__title" id="t-day"></h3><span class="ui-section__count" id="day-count"></span></div><p class="ui-section__desc" id="day-desc"></p></div></div><div id="day-list"></div></section>' +
         '<section class="ui-section" aria-labelledby="t-month"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h3 class="ui-section__title" id="t-month"></h3><span class="ui-section__count" id="month-count"></span></div><p class="ui-section__desc">마감일이 있는 날만 보입니다. 날짜를 누르면 위에 그날 목록이 열립니다.</p></div></div><div id="month-list"></div></section>' +
       "</div>" +
@@ -103,10 +103,10 @@ App.boot((data, view) => {
     const keys = Object.keys(days).sort();
     document.getElementById("t-month").textContent = `${Number(month.slice(0, 4))}년 ${Number(month.slice(5))}월 마감`;
     document.getElementById("month-count").textContent = list.length;
-    document.getElementById("month-list").innerHTML = keys.length ? `<div class="ui-table-wrap"><table class="ui-table ui-table--compact"><caption class="ui-sr-only">날짜별 마감 이슈 수</caption><thead><tr><th scope="col">날짜</th><th scope="col" class="ui-table__num">마감</th><th scope="col" class="ui-table__num">열림</th><th scope="col">상태</th></tr></thead><tbody>${keys.map(d => {
+    document.getElementById("month-list").innerHTML = keys.length ? `<div class="ui-table-wrap"><table class="ui-table"><caption class="ui-sr-only">날짜별 마감 이슈 수</caption><thead><tr><th scope="col">날짜</th><th scope="col" class="ui-table__num">마감</th><th scope="col" class="ui-table__num">열림</th><th scope="col">상태</th></tr></thead><tbody>${keys.map(d => {
   const l = days[d], open = l.filter(App.isOpen).length;
   const note = d < today && open ? `<span class="ui-badge ui-badge--warning"><i class="ui-icon" data-icon="warning"></i>${open}건 마감 지남</span>` : d === today ? '<span class="ui-badge ui-badge--info"><span class="ui-badge__dot"></span>오늘</span>' : !open ? '<span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>모두 끝냄</span>' : "";
-  return `<tr${d === picked ? ' aria-current="date"' : ""}><td><button type="button" class="ui-btn ui-btn--text ui-btn--sm" data-date="${d}">${longDay(d)}</button></td><td class="ui-table__num">${l.length}</td><td class="ui-table__num">${open}</td><td>${note}</td></tr>`;
+  return `<tr${d === picked ? ' aria-current="date"' : ""}><td class="ui-table__primary"><button type="button" class="ui-btn ui-btn--text" data-date="${d}">${longDay(d)}</button></td><td class="ui-table__num">${l.length}</td><td class="ui-table__num">${open}</td><td>${note}</td></tr>`;
 }).join("")}</tbody></table></div>`
       : App.emptyState({ compact: true, icon: "calendar-blank", title: "이달에는 마감일이 있는 이슈가 없습니다", text: data.issues.length ? "다른 달로 넘겨 보세요." : "이슈를 만들고 마감일을 정하면 여기에 모입니다." });
   }

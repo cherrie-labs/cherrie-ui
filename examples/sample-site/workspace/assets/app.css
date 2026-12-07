@@ -95,6 +95,7 @@
 
   /* 담당자: 아바타 + 이름 */
   .app-who { display: inline-flex; align-items: center; gap: var(--space-8); min-width: 0; }
+  .app-who__text { display: grid; min-width: 0; }
   /* 긴 이름은 자르지 않고 96px 폭에서 낱말 단위로 꺾는다. 말줄임 + title 말풍선은 휴대폰에서 이름을 볼 길이 없다.
      폭을 묶어 담당자 칸이 가장 긴 이름만큼 넓어져 표를 밀지 않게 한다 */
   .app-who__name { min-width: 0; max-width: calc(var(--control-lg) * 2); overflow-wrap: break-word; }
@@ -107,7 +108,7 @@
   /* 보드: 상태별 열을 가로로 놓는다. 좁은 폭에서는 ScrollArea 가 가로로 스크롤한다. */
   /* 보드: 상태별 열을 가로로 놓는다. 좁은 폭에서는 ScrollArea 가 가로로 스크롤한다.
      열 높이는 화면(위 막대 아래)에 묶고, 카드가 넘치면 열마다 세로로 스크롤한다. */
-  .app-board { display: grid; grid-template-columns: repeat(4, minmax(calc(var(--control-lg) * 5), 1fr)); gap: var(--space-16); align-items: start; min-width: min-content; }
+  .app-board { display: grid; grid-template-columns: repeat(4, minmax(calc(var(--control-lg) * 5), 1fr)); gap: var(--gap-block); align-items: start; min-width: min-content; }
   .app-board__col { display: flex; flex-direction: column; gap: var(--space-8); max-height: calc(100dvh - var(--bar) - var(--space-48)); padding: var(--space-8); border-radius: var(--radius-lg); background: var(--surface-sunken); }
   .app-board__head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); padding: var(--space-4) var(--space-8); }
   /* 「할 일」처럼 색 없는 배지는 바탕이 열 바탕(surface-sunken)과 같아 모양이 사라진다. 다른 열처럼 칸이 보이게 한다. */
@@ -120,8 +121,8 @@
   .app-card__foot > .ui-avatar { margin-inline-start: auto; }
 
   /* 이슈 상세 서랍 */
-  .app-detail { display: grid; gap: var(--space-24); }
-  .app-detail__fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(calc(var(--control-lg) * 4), 1fr)); gap: var(--space-16); }
+  .app-detail { display: grid; gap: var(--gap-section); }
+  .app-detail__fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(calc(var(--control-lg) * 4), 1fr)); gap: var(--gap-block); }
   /* 마감일은 달력 단추와 빠른 고르기가 붙어 반 칸에 혼자 두면 어색하다. 늘 한 줄을 다 쓴다. */
   .app-detail__fields > .ui-date-input { grid-column: 1 / -1; }
   /* 서랍 바닥: 삭제는 위험 글자 단추로 낮춰 왼쪽에 떼어 둔다. 주 동작(닫기·주소 복사)은 오른쪽. */
@@ -135,11 +136,11 @@
   .app-pane__slot { flex: 1; min-height: 0; display: flex; flex-direction: column; }
   .app-comment { display: grid; grid-template-columns: auto 1fr; gap: var(--space-4) var(--space-12); }
   .app-comment__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-8); }
-  .app-comments { display: grid; gap: var(--space-16); list-style: none; margin: 0; padding: 0; }
+  .app-comments { display: grid; gap: var(--gap-block); list-style: none; margin: 0; padding: 0; }
 
   /* 일정: 달력과 그날 목록 */
   /* 일정: 달력과 그날 목록. 달력 칸이 늘어나도 목록 칸이 320px 아래로 눌리지 않는다. 1024px 아래는 한 열. */
-  .app-cal { display: grid; gap: var(--space-24); grid-template-columns: minmax(0, 1fr) minmax(320px, 1fr); align-items: start; }
+  .app-cal { display: grid; gap: var(--gap-section); grid-template-columns: minmax(0, 1fr) minmax(320px, 1fr); align-items: start; }
   @media (max-width: 1023px) { .app-cal { grid-template-columns: minmax(0, 1fr); } }
 
   /* 역할 고르기: 역할명(관리자·게스트)이 다 보이는 폭 */
@@ -147,7 +148,7 @@
 
   /* 알림 팝오버: 이슈 제목이 두 줄 안에 들어오는 폭(408px). 안쪽 목록이 360px 이상이라 시간이 제목 첫 줄 오른쪽에 선다
      (List 는 360px 미만에서만 메타를 본문 아래로 내린다). 좁은 화면에서는 Popover 의 max-width 가 화면 폭에 맞춘다 */
-  #noti-pop { width: calc(var(--control-lg) * 8 + var(--space-24)); }
+  #noti-pop { width: calc(var(--control-lg) * 8 + var(--space-24)); } /* spacing: 팝오버 폭 계산이지 간격이 아니다 */
   /* 상단 막대 알림 종: 보이는 크기는 막대의 다른 단추와 같은 32px 이다. 손가락 화면과 600px 미만에서는 Button 이 누를 영역을 44×44px 로 넓힌다.
      종과 아바타 사이를 8px 띄워 넓힌 누를 영역(양옆 6px)이 아바타에 겹치지 않게 한다. 건수 배지는 단추 오른쪽 위에 겹친다(badge.css) */
   .ui-app-shell__actions:has([data-noti-btn]) { gap: var(--space-8); }
@@ -162,6 +163,5 @@
   .app-name-line { display: flex; align-items: center; gap: var(--space-6); min-width: 0; }
 
   /* 위험 구역 줄 */
-  .app-danger { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-16);
-    padding: var(--space-16); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+  .ui-card.app-danger { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--gap-group); }
 }
