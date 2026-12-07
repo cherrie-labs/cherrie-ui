@@ -11,23 +11,16 @@
   .pv-cap { margin: 0; font: 500 12px/16px var(--font-sans); color: var(--text-3); }
   .pv-bar .ui-btn[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); }
   .pv-device { width: 100%; max-width: 100%; height: 560px; border: 1px solid var(--border-strong); border-radius: var(--radius-lg); overflow: hidden; }
-  .pv-lines { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
-  .pv-lines li { display: flex; justify-content: space-between; gap: var(--space-12); padding: var(--space-10) 0; border-bottom: 1px solid var(--border); font: 400 14px/22px var(--font-sans); color: var(--text); }
-  .pv-lines li span { color: var(--text-3); font-variant-numeric: tabular-nums; }
-  .pv-detail { display: grid; gap: var(--space-12); padding: var(--space-16); }
-  .pv-detail h2 { margin: 0; font: 600 16px/24px var(--font-sans); color: var(--text); }
-  .pv-detail p { margin: 0; font: 400 14px/22px var(--font-sans); color: var(--text-2); }
-  .pv-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); }
 </style></head>
 <body class="ui-root">
 <div class="pv-page">
-  <div class="pv-bar" role="group" aria-label="미리보기 폭">
+  <div class="pv-bar pv-control" role="group" aria-label="미리보기 폭">
     <p class="pv-cap">눌러 보기 — 앱 폭</p>
     <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-w="100%" aria-pressed="true">넓게</button>
     <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-w="860px" aria-pressed="false">중간(아이콘 사이드바)</button>
     <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-w="390px" aria-pressed="false">휴대폰(서랍)</button>
   </div>
-  <div class="pv-device" id="as-device">
+  <div class="pv-device" id="as-device" data-example="레일 사이드바와 서랍" data-example-note="상자 폭 1024px 이상은 사이드바, 768px 이상 1024px 미만은 아이콘 막대(--rail), 그보다 좁으면 메뉴 단추가 여는 서랍이다">
     <div class="ui-app-shell ui-app-shell--rail" data-ui="app-shell">
       <a class="ui-app-shell__skip" href="#as-main">본문으로 건너뛰기</a>
       <div class="ui-app-shell__grid">
@@ -76,9 +69,13 @@
             </div>
             <section class="ui-section" aria-labelledby="as-s2">
               <div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h2 class="ui-section__title" id="as-s2">최근 작업</h2><span class="ui-section__count">6</span></div></div></div>
-              <ul class="pv-lines">
-                <li>디자인 검토<span>10-17</span></li><li>배포 일정 확정<span>10-18</span></li><li>고객 안내문 작성<span>10-21</span></li>
-                <li>분기 보고서 정리<span>10-22</span></li><li>접근성 점검<span>10-24</span></li><li>팀 회고 준비<span>10-25</span></li>
+              <ul class="ui-list ui-list--divided">
+                <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">디자인 검토</span></span><span class="ui-list__meta">10-17</span></div></li>
+                <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">배포 일정 확정</span></span><span class="ui-list__meta">10-18</span></div></li>
+                <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">고객 안내문 작성</span></span><span class="ui-list__meta">10-21</span></div></li>
+                <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">분기 보고서 정리</span></span><span class="ui-list__meta">10-22</span></div></li>
+                <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">접근성 점검</span></span><span class="ui-list__meta">10-24</span></div></li>
+                <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">팀 회고 준비</span></span><span class="ui-list__meta">10-25</span></div></li>
               </ul>
             </section>
           </div>
@@ -88,9 +85,9 @@
           </div>
         </main>
         <aside class="ui-app-shell__detail" id="as-detail" aria-label="상세" hidden>
-          <div class="pv-detail">
-            <div class="pv-head"><h2>디자인 검토</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-close aria-label="상세 닫기"><i class="ui-icon" data-icon="x"></i></button></div>
-            <p>마감 10-17. 담당 김하늘. 시안 열두 장 가운데 아홉 장을 확인했습니다.</p>
+          <div class="ui-app-shell__detail-head"><h2 class="ui-app-shell__detail-title" tabindex="-1">디자인 검토</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-close aria-label="상세 닫기"><i class="ui-icon" data-icon="x"></i></button></div>
+          <div class="ui-app-shell__detail-body">
+            <p class="ui-text ui-text--sm ui-text--muted">마감 10-17. 담당 김하늘. 시안 열두 장 가운데 아홉 장을 확인했습니다.</p>
           </div>
         </aside>
       </div>

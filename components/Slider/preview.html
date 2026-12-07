@@ -16,35 +16,35 @@
 </head>
 <body class="ui-root">
 <div class="pv-stack">
-  <section>
+  <section data-example="끌어서 값이 바뀐다">
     <div class="pv-cap">끌어서 값이 바뀐다</div>
-    <div class="pv-stack">
+    <div class="ui-stack ui-stack--24">
       <div class="ui-slider" data-ui="slider" data-unit="%">
         <div class="ui-slider__head">
-          <label class="ui-slider__label" for="pv-vol">볼륨</label>
-          <output class="ui-slider__value" for="pv-vol">40%</output>
+          <label class="ui-slider__label" for="vol">볼륨</label>
+          <output class="ui-slider__value" for="vol">40%</output>
         </div>
-        <input class="ui-slider__input" id="pv-vol" type="range" min="0" max="100" value="40">
+        <input class="ui-slider__input" id="vol" type="range" min="0" max="100" value="40">
         <div class="ui-slider__scale"><span>0</span><span>100</span></div>
       </div>
       <div class="ui-slider" data-ui="slider" data-unit="원" data-format="comma">
         <div class="ui-slider__head">
-          <label class="ui-slider__label" for="pv-price">최대 가격</label>
-          <output class="ui-slider__value" for="pv-price">20,000원</output>
+          <label class="ui-slider__label" for="price">최대 가격</label>
+          <output class="ui-slider__value" for="price">20,000원</output>
         </div>
-        <input class="ui-slider__input" id="pv-price" type="range" min="1000" max="50000" step="1000" value="20000">
+        <input class="ui-slider__input" id="price" type="range" min="1000" max="50000" step="1000" value="20000">
         <div class="ui-slider__scale"><span>1,000원</span><span>50,000원</span></div>
       </div>
     </div>
   </section>
-  <section>
+  <section data-example="꺼짐">
     <div class="pv-cap">꺼짐</div>
     <div class="ui-slider" data-ui="slider" data-unit="%">
       <div class="ui-slider__head">
-        <label class="ui-slider__label" for="pv-off">밝기</label>
-        <output class="ui-slider__value" for="pv-off">70%</output>
+        <label class="ui-slider__label" for="off">밝기</label>
+        <output class="ui-slider__value" for="off">70%</output>
       </div>
-      <input class="ui-slider__input" id="pv-off" type="range" min="0" max="100" value="70" disabled>
+      <input class="ui-slider__input" id="off" type="range" min="0" max="100" value="70" disabled>
       <div class="ui-slider__scale"><span>0</span><span>100</span></div>
     </div>
   </section>

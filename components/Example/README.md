@@ -34,6 +34,7 @@
 - 「넓게」 칸은 읽는 쪽 틀 안의 예시에만 생긴다. 쪽 틀 밖이나 `content` 틀에서는 놓인 상자 폭이 이미 전체라 눌러도 바뀌는 것이 없으므로, 폭 선택이 「기본 · 390」 둘이다. 이런 예시에 `data-width-value="full"`을 주면 기본으로 연다.
 - `data-width`는 쪽 틀의 `.ui-page[data-width="full"]`, 읽는 사이트의 `:root[data-width="read"]`와 같은 이름이다. 선택자가 각각 `.ui-page`·`:root`·`.ui-example`로 좁혀 있어 서로 걸리지 않는다.
 - 코드는 `template.ui-example__source`의 글자다. 없으면 캔버스 안 마크업이고, 스크립트가 바꾼 아이콘은 `<i class="ui-icon" data-icon>` 꼴로 되돌려 보인다. 펼친 코드는 `CodeBlock`(`--wrap`, 긴 줄은 상자 폭에서 줄바꿈)이라 머리줄에 언어와 복사 단추가 있다. 언어는 `data-lang`(기본 `html`), 파일 이름은 `data-file`이다.
+- 무대와 코드 사이에 한 줄 설명 `p.ui-example__note`를 둘 수 있다. 이 모양을 만드는 클래스·속성을 적는 자리다. `body-sm`, `text-2` 글자에 위 1px `border` 선이다. 코드 칸은 설명 아래에 붙는다.
 - 상자는 `surface` 면, 1px `border`, `radius-lg` 모서리다. 막대·무대·코드는 1px 선으로 나뉜다.
 
 ## 좁은 폭
@@ -47,8 +48,9 @@
 - 테마·폭을 바꾸면 `ui-example:change`(`detail.theme`, `detail.width`)가 오른다. 처음 테마는 `data-theme-value`, 없으면 쪽의 테마다. `data-theme-value`가 없는 예시는 쪽 테마(`html`의 `data-theme`, 없으면 운영체제 설정)가 바뀌면 따라 바뀐다. 사용자가 막대에서 테마를 고르거나 `set({ theme })`을 부르면 그 뒤로는 고른 값에 머문다. `data-src` 예시도 같고, 테마가 바뀌면 iframe을 새 주소로 다시 연다. 처음 폭은 `data-width-value`(`wide`·`full`·`390`), 없으면 기본(`wide`)이다.
 - 「코드」 단추는 `aria-expanded`·`aria-controls`로 코드 칸을 펼치고 접는다. 펼치면 글자가 「코드 접기」로 바뀐다.
 - 막대 복사 단추가 실패하면(`CopyButton` 실패 쪽) 코드 칸을 펼치고 그 글자를 선택해 둔다. 말풍선·낭독 문구는 `CopyButton`과 같다.
-- `data-src`: 캔버스에 iframe을 넣고 주소 끝에 `?theme=light|dark`를 붙인다. 테마를 바꾸면 iframe을 새 주소로 다시 연다. iframe 안 문서가 `components/standalone.js`로 내용 높이를 `postMessage`(`armatura:preview-height`)로 알려 오면 그 높이에 맞춘다. 처음 높이는 320px이다. 미리보기 문서(`preview.html`) 주소에 `?section=<번호>`를 붙이면 `standalone.js`가 그 번째 이름표(`pv-cap`) 절만 남기고 이름표 글은 숨긴다. `<caption>`과 앞 절 안에 든 `pv-cap`(그림 아래 이름표, 줄 안 이름표)은 절로 세지 않는다. iframe 안에서 누른 ⌘K·Ctrl+K는 `standalone.js`가 부모 문서로 넘긴다(`CommandPalette`). 부품의 변형 하나만 예시 틀에 담을 때 쓴다.
+- `data-src`: 캔버스에 iframe을 넣고 주소 끝에 `?theme=light|dark`를 붙인다. 테마를 바꾸면 iframe을 새 주소로 다시 연다. iframe 안 문서가 `components/standalone.js`로 내용 높이를 `postMessage`(`armatura:preview-height`)로 알려 오면 그 높이에 맞춘다. 처음 높이는 320px이다. 미리보기 문서(`preview.html`) 주소에 `?example=<이름>`을 붙이면 `standalone.js`가 `data-example="<이름>"` 묶음 하나와 그 묶음의 `data-example-with`가 가리키는 짝 요소(대화상자·서랍 등)만 남기고, 묶음 이름표(`pv-cap`) 글은 숨긴다. 예전 주소 `?section=<번호>`(그 번째 이름표 절)도 그대로 열린다. iframe 안에서 누른 ⌘K·Ctrl+K는 `standalone.js`가 부모 문서로 넘긴다(`CommandPalette`). 부품의 변형 하나만 예시 틀에 담을 때 쓴다.
 - 끄기: `data-themes="off"`(테마 선택 없음) · `data-widths="off"`(폭 선택 없음) · `data-code="off"`(코드 단추·복사 없음).
+- 코드 칸을 처음부터 펼쳐 두려면 `data-code="open"`이다. 「코드」 단추는 「코드 접기」로 시작한다.
 - 명령형: `Armatura.example.set(el, { theme, width })` · `.state(el)` · `.source(el)` · `.code(el, open)`.
 - 키보드: 분할 선택은 방향키, 단추는 Enter·Space다.
 
@@ -59,6 +61,7 @@
 ## 소비자가 주는 것
 
 - 예시 마크업과 제목. 코드로 보일 글자가 캔버스 마크업과 다르면 `template.ui-example__source`.
+- 한 줄 설명(`__note`). 없으면 자리를 빼고 무대 아래에 바로 코드가 온다.
 - `data-src` 예시의 문서. 그 문서는 `components/standalone.js`를 불러야 테마와 높이가 맞는다.
 
 ## 해야 할 것
@@ -66,8 +69,31 @@
 - 예시 하나에 쓰임 하나를 보인다. 제목은 그 쓰임을 부른다(「확인 대화상자의 단추」).
 - 예시는 실제 부품 마크업으로 짓는다. 코드 칸의 글자를 그대로 붙여 넣으면 같은 모양이 나와야 한다.
 
+```html
+<figure class="ui-example" data-ui="example" data-code="off" style="inline-size: min(100%, 280px)">
+  <figcaption class="ui-example__bar"><p class="ui-example__title">확인 대화상자의 단추</p></figcaption>
+  <div class="ui-example__stage">
+    <div class="ui-example__canvas">
+      <div class="ui-cluster ui-cluster--8"><button type="button" class="ui-btn ui-btn--secondary">취소</button><button type="button" class="ui-btn ui-btn--danger">계정 삭제</button></div>
+    </div>
+  </div>
+</figure>
+```
+
 ## 하지 말 것
 
-- 예시 안에 쪽 전용 CSS를 넣지 않는다. 복사한 코드가 다르게 보인다.
 - 한 상자에 여러 예시를 늘어놓지 않는다. 비교가 필요하면 상자를 나누거나 `DoDont`를 쓴다.
+- 예시 안에 쪽 전용 CSS를 넣지 않는다. 복사한 코드가 다르게 보인다.
 - 인라인 예시의 폭 390을 휴대폰 화면 확인으로 대신하지 않는다. 화면 폭 규칙은 `data-src` iframe에서 본다.
+
+```html
+<figure class="ui-example" data-ui="example" data-code="off" style="inline-size: min(100%, 280px)">
+  <figcaption class="ui-example__bar"><p class="ui-example__title">단추 모음</p></figcaption>
+  <div class="ui-example__stage">
+    <div class="ui-example__canvas">
+      <div class="ui-cluster ui-cluster--8"><button type="button" class="ui-btn ui-btn--primary">저장</button><span class="ui-badge">초안</span><input class="ui-input ui-input--sm" aria-label="이름" value="이름"></div>
+    </div>
+  </div>
+</figure>
+```
+

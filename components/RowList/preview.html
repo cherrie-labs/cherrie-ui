@@ -18,59 +18,185 @@
 </style>
 </head>
 <body class="ui-root">
-<div class="pv-box">
-  <div class="ui-row-list" data-ui="row-list" id="pv-rl" style="--_cols: 28px minmax(0, 1fr) max-content max-content max-content">
+<div class="pv-box" data-example="할 일 행" data-example-note="행을 누르거나 Enter 를 치면 ui-row-list:open 이 온다(detail.key 로 행을 찾는다). 두 줄을 넘는 제목과 +n 으로 접힌 PR 번호는 상세에서 전부 보인다">
+  <div class="ui-row-list" data-ui="row-list" id="todo-rows" style="--_cols: 28px minmax(0, 1fr) max-content max-content max-content">
     <p class="ui-row-list__head">할 일 11개 · 완료 9</p>
-    <ul class="ui-row-list__rows" id="pv-rows"></ul>
+    <ul class="ui-row-list__rows">
+      <li class="ui-row-list__row" role="button" tabindex="0" data-key="t-0">
+        <span class="ui-row-list__mark" aria-label="열림"></span>
+        <span class="ui-row-list__title">큐 조회 응답에 스냅샷 결합</span>
+        <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-5)">API</span></span>
+        <span class="ui-row-list__cell ui-row-list__cell--end ui-row-list__cell--accent">P0</span>
+        <span class="ui-row-list__cell ui-row-list__more"></span>
+      </li>
+      <li class="ui-row-list__row" role="button" tabindex="0" data-key="t-1">
+        <span class="ui-row-list__mark" aria-label="열림"></span>
+        <span class="ui-row-list__title">지원된 최근 수정 시각·제한 상태 표시.</span>
+        <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-1)">웹</span></span>
+        <span class="ui-row-list__cell ui-row-list__cell--end ui-row-list__cell--strong">P1</span>
+        <span class="ui-row-list__cell ui-row-list__more"></span>
+      </li>
+      <li class="ui-row-list__row" role="button" tabindex="0" data-key="t-2" data-state="done">
+        <span class="ui-row-list__mark" aria-label="완료"></span>
+        <span class="ui-row-list__title">판정·위반 없음 아지트 Command 호출</span>
+        <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-5)">API</span></span>
+        <span class="ui-row-list__cell ui-row-list__cell--end">10-13 · <a class="ui-link" href="#" target="_blank" rel="noopener">#234<span aria-hidden="true">↗</span></a></span>
+        <span class="ui-row-list__cell ui-row-list__more"></span>
+      </li>
+      <li class="ui-row-list__row" role="button" tabindex="0" data-key="t-3" data-state="done">
+        <span class="ui-row-list__mark" aria-label="완료"></span>
+        <span class="ui-row-list__title">임시 대기 기준을 직전 신고 단위 하나로</span>
+        <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-5)">API</span></span>
+        <span class="ui-row-list__cell ui-row-list__cell--end">10-13 · <a class="ui-link" href="#" target="_blank" rel="noopener">#236<span aria-hidden="true">↗</span></a></span>
+        <span class="ui-row-list__cell ui-row-list__more"></span>
+      </li>
+      <li class="ui-row-list__row" role="button" tabindex="0" data-key="t-4" data-state="done">
+        <span class="ui-row-list__mark" aria-label="완료"></span>
+        <span class="ui-row-list__title">신고 단위 판정·위반 없음의 아지트 Command 연결</span>
+        <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-5)">API</span></span>
+        <span class="ui-row-list__cell ui-row-list__cell--end">10-13 · <a class="ui-link" href="#" target="_blank" rel="noopener">#234<span aria-hidden="true">↗</span></a></span>
+        <span class="ui-row-list__cell ui-row-list__more"></span>
+      </li>
+      <li class="ui-row-list__row" role="button" tabindex="0" data-key="t-5" data-state="done">
+        <span class="ui-row-list__mark" aria-label="완료"></span>
+        <span class="ui-row-list__title">큐별 처리 대기 건수</span>
+        <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-5)">API</span></span>
+        <span class="ui-row-list__cell ui-row-list__cell--end">10-12 · <a class="ui-link" href="#" target="_blank" rel="noopener">#227<span aria-hidden="true">↗</span></a></span>
+        <span class="ui-row-list__cell ui-row-list__more"></span>
+      </li>
+      <li class="ui-row-list__row" role="button" tabindex="0" data-key="t-6" data-state="done">
+        <span class="ui-row-list__mark" aria-label="완료"></span>
+        <span class="ui-row-list__title">사이드바 처리 대기 건수</span>
+        <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-1)">웹</span></span>
+        <span class="ui-row-list__cell ui-row-list__cell--end">10-12 · <a class="ui-link" href="#" target="_blank" rel="noopener">#227<span aria-hidden="true">↗</span></a></span>
+        <span class="ui-row-list__cell ui-row-list__more"></span>
+      </li>
+      <li class="ui-row-list__row" role="button" tabindex="0" data-key="t-7" data-state="done">
+        <span class="ui-row-list__mark" aria-label="완료"></span>
+        <span class="ui-row-list__title">콘텐츠 세 목록 실데이터 연결</span>
+        <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-1)">웹</span></span>
+        <span class="ui-row-list__cell ui-row-list__cell--end">10-12 · <a class="ui-link" href="#" target="_blank" rel="noopener">#224<span aria-hidden="true">↗</span></a></span>
+        <span class="ui-row-list__cell ui-row-list__more"></span>
+      </li>
+      <li class="ui-row-list__row" role="button" tabindex="0" data-key="t-8" data-state="done">
+        <span class="ui-row-list__mark" aria-label="완료"></span>
+        <span class="ui-row-list__title">신고 큐 API 연결</span>
+        <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-1)">웹</span></span>
+        <span class="ui-row-list__cell ui-row-list__cell--end">10-08 · <a class="ui-link" href="#" target="_blank" rel="noopener">#199<span aria-hidden="true">↗</span></a></span>
+        <span class="ui-row-list__cell ui-row-list__more"></span>
+      </li>
+      <li class="ui-row-list__row" role="button" tabindex="0" data-key="t-9" data-state="done">
+        <span class="ui-row-list__mark" aria-label="완료"></span>
+        <span class="ui-row-list__title">신고 큐 조회·판정 연산</span>
+        <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-5)">API</span></span>
+        <span class="ui-row-list__cell ui-row-list__cell--end">10-08 · <a class="ui-link" href="#" target="_blank" rel="noopener">#199<span aria-hidden="true">↗</span></a></span>
+        <span class="ui-row-list__cell ui-row-list__more"></span>
+      </li>
+      <li class="ui-row-list__row" role="button" tabindex="0" data-key="t-10" data-state="done">
+        <span class="ui-row-list__mark" aria-label="완료"></span>
+        <span class="ui-row-list__title">신고 검토 화면</span>
+        <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-1)">웹</span></span>
+        <span class="ui-row-list__cell ui-row-list__cell--end">10-07 · <a class="ui-link" href="#" target="_blank" rel="noopener">#191<span aria-hidden="true">↗</span></a></span>
+        <span class="ui-row-list__cell ui-row-list__more">+3<span class="ui-sr-only"> PR 더 있음</span></span>
+      </li>
+    </ul>
   </div>
   <p class="pv-result" id="pv-out" role="status">행을 누르면 상세가 열린다. PR 번호는 행보다 먼저 받는다.</p>
 </div>
-<div class="pv-phone">
+<div class="pv-phone" data-example="390px 틀">
   <p class="pv-cap">390px 틀 — 열은 그대로 한 줄이고, 제목은 두 줄까지 꺾인다</p>
   <div class="ui-row-list" style="--_cols: 28px minmax(0, 1fr) max-content max-content max-content">
     <p class="ui-row-list__head">할 일 11개 · 완료 9</p>
-    <ul class="ui-row-list__rows" id="pv-rows-n"></ul>
+    <ul class="ui-row-list__rows">
+      <li class="ui-row-list__row" role="button" tabindex="-1" data-key="t-0">
+        <span class="ui-row-list__mark" aria-label="열림"></span>
+        <span class="ui-row-list__title">큐 조회 응답에 스냅샷 결합</span>
+        <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-5)">API</span></span>
+        <span class="ui-row-list__cell ui-row-list__cell--end ui-row-list__cell--accent">P0</span>
+        <span class="ui-row-list__cell ui-row-list__more"></span>
+      </li>
+      <li class="ui-row-list__row" role="button" tabindex="-1" data-key="t-1">
+        <span class="ui-row-list__mark" aria-label="열림"></span>
+        <span class="ui-row-list__title">지원된 최근 수정 시각·제한 상태 표시.</span>
+        <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-1)">웹</span></span>
+        <span class="ui-row-list__cell ui-row-list__cell--end ui-row-list__cell--strong">P1</span>
+        <span class="ui-row-list__cell ui-row-list__more"></span>
+      </li>
+      <li class="ui-row-list__row" role="button" tabindex="-1" data-key="t-2" data-state="done">
+        <span class="ui-row-list__mark" aria-label="완료"></span>
+        <span class="ui-row-list__title">판정·위반 없음 아지트 Command 호출</span>
+        <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-5)">API</span></span>
+        <span class="ui-row-list__cell ui-row-list__cell--end">10-13 · <a class="ui-link" href="#" target="_blank" rel="noopener">#234<span aria-hidden="true">↗</span></a></span>
+        <span class="ui-row-list__cell ui-row-list__more"></span>
+      </li>
+      <li class="ui-row-list__row" role="button" tabindex="-1" data-key="t-3" data-state="done">
+        <span class="ui-row-list__mark" aria-label="완료"></span>
+        <span class="ui-row-list__title">임시 대기 기준을 직전 신고 단위 하나로</span>
+        <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-5)">API</span></span>
+        <span class="ui-row-list__cell ui-row-list__cell--end">10-13 · <a class="ui-link" href="#" target="_blank" rel="noopener">#236<span aria-hidden="true">↗</span></a></span>
+        <span class="ui-row-list__cell ui-row-list__more"></span>
+      </li>
+      <li class="ui-row-list__row" role="button" tabindex="-1" data-key="t-4" data-state="done">
+        <span class="ui-row-list__mark" aria-label="완료"></span>
+        <span class="ui-row-list__title">신고 단위 판정·위반 없음의 아지트 Command 연결</span>
+        <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-5)">API</span></span>
+        <span class="ui-row-list__cell ui-row-list__cell--end">10-13 · <a class="ui-link" href="#" target="_blank" rel="noopener">#234<span aria-hidden="true">↗</span></a></span>
+        <span class="ui-row-list__cell ui-row-list__more"></span>
+      </li>
+      <li class="ui-row-list__row" role="button" tabindex="-1" data-key="t-5" data-state="done">
+        <span class="ui-row-list__mark" aria-label="완료"></span>
+        <span class="ui-row-list__title">큐별 처리 대기 건수</span>
+        <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-5)">API</span></span>
+        <span class="ui-row-list__cell ui-row-list__cell--end">10-12 · <a class="ui-link" href="#" target="_blank" rel="noopener">#227<span aria-hidden="true">↗</span></a></span>
+        <span class="ui-row-list__cell ui-row-list__more"></span>
+      </li>
+      <li class="ui-row-list__row" role="button" tabindex="-1" data-key="t-6" data-state="done">
+        <span class="ui-row-list__mark" aria-label="완료"></span>
+        <span class="ui-row-list__title">사이드바 처리 대기 건수</span>
+        <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-1)">웹</span></span>
+        <span class="ui-row-list__cell ui-row-list__cell--end">10-12 · <a class="ui-link" href="#" target="_blank" rel="noopener">#227<span aria-hidden="true">↗</span></a></span>
+        <span class="ui-row-list__cell ui-row-list__more"></span>
+      </li>
+      <li class="ui-row-list__row" role="button" tabindex="-1" data-key="t-7" data-state="done">
+        <span class="ui-row-list__mark" aria-label="완료"></span>
+        <span class="ui-row-list__title">콘텐츠 세 목록 실데이터 연결</span>
+        <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-1)">웹</span></span>
+        <span class="ui-row-list__cell ui-row-list__cell--end">10-12 · <a class="ui-link" href="#" target="_blank" rel="noopener">#224<span aria-hidden="true">↗</span></a></span>
+        <span class="ui-row-list__cell ui-row-list__more"></span>
+      </li>
+      <li class="ui-row-list__row" role="button" tabindex="-1" data-key="t-8" data-state="done">
+        <span class="ui-row-list__mark" aria-label="완료"></span>
+        <span class="ui-row-list__title">신고 큐 API 연결</span>
+        <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-1)">웹</span></span>
+        <span class="ui-row-list__cell ui-row-list__cell--end">10-08 · <a class="ui-link" href="#" target="_blank" rel="noopener">#199<span aria-hidden="true">↗</span></a></span>
+        <span class="ui-row-list__cell ui-row-list__more"></span>
+      </li>
+      <li class="ui-row-list__row" role="button" tabindex="-1" data-key="t-9" data-state="done">
+        <span class="ui-row-list__mark" aria-label="완료"></span>
+        <span class="ui-row-list__title">신고 큐 조회·판정 연산</span>
+        <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-5)">API</span></span>
+        <span class="ui-row-list__cell ui-row-list__cell--end">10-08 · <a class="ui-link" href="#" target="_blank" rel="noopener">#199<span aria-hidden="true">↗</span></a></span>
+        <span class="ui-row-list__cell ui-row-list__more"></span>
+      </li>
+      <li class="ui-row-list__row" role="button" tabindex="-1" data-key="t-10" data-state="done">
+        <span class="ui-row-list__mark" aria-label="완료"></span>
+        <span class="ui-row-list__title">신고 검토 화면</span>
+        <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--data-1)">웹</span></span>
+        <span class="ui-row-list__cell ui-row-list__cell--end">10-07 · <a class="ui-link" href="#" target="_blank" rel="noopener">#191<span aria-hidden="true">↗</span></a></span>
+        <span class="ui-row-list__cell ui-row-list__more">+3<span class="ui-sr-only"> PR 더 있음</span></span>
+      </li>
+    </ul>
   </div>
 </div>
 <script>
 (() => {
-  const API = "--_c: var(--data-5)", WEB = "--_c: var(--data-1)";
-  const rows = [
-    { t: "큐 조회 응답에 스냅샷 결합", k: ["API", API], p: "P0" },
-    { t: "지원된 최근 수정 시각·제한 상태 표시.", k: ["웹", WEB], p: "P1" },
-    { t: "판정·위반 없음 아지트 Command 호출", k: ["API", API], d: "10-13", pr: [234] },
-    { t: "임시 대기 기준을 직전 신고 단위 하나로", k: ["API", API], d: "10-13", pr: [236] },
-    { t: "신고 단위 판정·위반 없음의 아지트 Command 연결", k: ["API", API], d: "10-13", pr: [234] },
-    { t: "큐별 처리 대기 건수", k: ["API", API], d: "10-12", pr: [227] },
-    { t: "사이드바 처리 대기 건수", k: ["웹", WEB], d: "10-12", pr: [227] },
-    { t: "콘텐츠 세 목록 실데이터 연결", k: ["웹", WEB], d: "10-12", pr: [224] },
-    { t: "신고 큐 API 연결", k: ["웹", WEB], d: "10-08", pr: [199] },
-    { t: "신고 큐 조회·판정 연산", k: ["API", API], d: "10-08", pr: [199] },
-    { t: "신고 검토 화면", k: ["웹", WEB], d: "10-07", pr: [191, 188, 186, 185] }
-  ];
-  function esc(s) { return String(s).replace(/[&<>"]/g, c => { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  document.getElementById("pv-rows").innerHTML = rows.map((r, i) => {
-    const done = !!r.d;
-    let end;
-    if (done) {
-      end = '<span class="ui-row-list__cell ui-row-list__cell--end">' + r.d + ' · <a class="ui-link" href="#" target="_blank" rel="noopener">#' + r.pr[0] + '<span aria-hidden="true">↗</span></a>' +
-        '</span>';
-    } else {
-      end = '<span class="ui-row-list__cell ui-row-list__cell--end ' + (r.p === "P0" ? "ui-row-list__cell--accent" : "ui-row-list__cell--strong") + '">' + r.p + '</span>';
-    }
-    return '<li class="ui-row-list__row" role="button" tabindex="0" data-key="t-' + i + '"' + (done ? ' data-state="done"' : "") + '>' +
-      '<span class="ui-row-list__mark" aria-label="' + (done ? "완료" : "열림") + '"></span>' +
-      '<span class="ui-row-list__title">' + esc(r.t) + '</span>' +
-      '<span class="ui-row-list__cell"><span class="ui-row-list__kind" style="' + r.k[1] + '">' + r.k[0] + '</span></span>' + end +
-      '<span class="ui-row-list__cell ui-row-list__more"' + (r.pr && r.pr.length > 1 ? '>+' + (r.pr.length - 1) + '<span class="ui-sr-only"> PR 더 있음</span>' : '>') + '</span></li>';
-  }).join("");
-  document.getElementById("pv-rows-n").innerHTML = document.getElementById("pv-rows").innerHTML.replace(/ tabindex="0"/g, ' tabindex="-1"');
-  document.getElementById("pv-rl").addEventListener("ui-row-list:open", e => {
+  /* 미리보기 결과 줄: 연 행의 제목과 PR 번호를 모두 적는다 */
+  const PR = { "t-2": [234], "t-3": [236], "t-4": [234], "t-5": [227], "t-6": [227], "t-7": [224], "t-8": [199], "t-9": [199], "t-10": [191, 188, 186, 185] };
+  document.getElementById("todo-rows").addEventListener("ui-row-list:open", e => {
     document.querySelectorAll(".ui-row-list__row[aria-selected]").forEach(r => { r.removeAttribute("aria-selected"); });
     e.detail.row.setAttribute("aria-selected", "true");
-    /* 두 줄을 넘어 잘린 제목과 +n 으로 접힌 PR 번호는 상세(여기서는 결과 줄)에 전체를 보인다 */
-    const r = rows[Number(String(e.detail.key).slice(2))];
-    document.getElementById("pv-out").textContent = "열린 행: " + r.t + (r.pr ? " · PR " + r.pr.map(n => "#" + n).join(" ") : "");
+    const pr = PR[e.detail.key];
+    document.getElementById("pv-out").textContent = "열린 행: " + e.detail.row.querySelector(".ui-row-list__title").textContent + (pr ? " · PR " + pr.map(n => "#" + n).join(" ") : "");
   });
 })();
 </script>

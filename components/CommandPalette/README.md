@@ -69,8 +69,27 @@ Dialog와 같다. 열림은 `duration-fast`, `scale-large`에서 1로, `ease-smo
 - 항목 이름은 동사로 시작하는 짧은 말로 쓴다.
 - 자주 쓰는 동작에는 `kbd`로 단축키를 알린다.
 
+```html
+<div class="ui-command-palette__panel">
+  <div class="ui-command-palette__list" role="listbox" aria-label="명령">
+    <div class="ui-command-palette__item" role="option"><i class="ui-icon ui-command-palette__icon" data-icon="plus"></i><span class="ui-command-palette__text"><span class="ui-command-palette__name">프로젝트 만들기</span></span><span class="ui-command-palette__keys"><kbd class="ui-kbd">N</kbd></span></div>
+    <div class="ui-command-palette__item" role="option"><i class="ui-icon ui-command-palette__icon" data-icon="gear"></i><span class="ui-command-palette__text"><span class="ui-command-palette__name">설정 열기</span></span></div>
+    <div class="ui-command-palette__item" role="option"><i class="ui-icon ui-command-palette__icon" data-icon="sign-out"></i><span class="ui-command-palette__text"><span class="ui-command-palette__name">로그아웃</span></span></div>
+  </div>
+</div>
+```
+
 ## 하지 말 것
 
-- 단축키만 여는 길로 두지 않는다. 단추도 함께 둔다.
 - 폼 입력이나 긴 설명을 항목에 넣지 않는다.
+- 단축키만 여는 길로 두지 않는다. 단추도 함께 둔다.
 - 하위 목록을 두 단계보다 깊게 만들지 않는다.
+
+```html
+<div class="ui-command-palette__panel">
+  <div class="ui-command-palette__list" role="listbox" aria-label="명령">
+    <div class="ui-command-palette__item" role="option"><i class="ui-icon ui-command-palette__icon" data-icon="plus"></i><span class="ui-command-palette__text"><span class="ui-command-palette__name">새 프로젝트를 만들려면 이름과 공개 범위를 입력한 뒤 저장을 누르세요</span></span></div>
+  </div>
+</div>
+```
+

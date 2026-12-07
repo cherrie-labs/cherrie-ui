@@ -47,11 +47,25 @@
 - 오류 문장은 무엇이 틀렸고 어떻게 하면 되는지 쓴다.
 - 만료 뒤에는 다시 보내기만 켜 둔다.
 
+```html
+<div class="ui-field">
+  <span class="ui-field__label">인증번호 6자리</span>
+  <div class="ui-field__error"><i class="ui-icon" data-icon="warning-circle"></i><span>인증번호가 맞지 않습니다. 문자로 받은 6자리를 다시 입력해 주세요.</span></div>
+</div>
+```
+
 ## 하지 말 것
 
+- 틀렸을 때 말없이 칸만 비우지 않는다. 이유를 문장으로 쓴다.
 - 칸을 영문·기호 입력에 쓰지 않는다.
 - 붙여넣기를 막지 않는다. 비밀번호 관리자와 문자 자동 채움이 쓴다.
-- 틀렸을 때 말없이 칸만 비우지 않는다. 이유를 문장으로 쓴다.
+
+```html
+<div class="ui-field">
+  <span class="ui-field__label">인증번호 6자리</span>
+  <div class="ui-field__error"><i class="ui-icon" data-icon="warning-circle"></i><span>오류</span></div>
+</div>
+```
 
 ## 좁은 폭·손가락 화면
 

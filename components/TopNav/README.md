@@ -57,7 +57,33 @@
 - 메뉴 항목이 링크이면 `a`에 `role="menuitem"`을 단다.
 - 전체 화면 메뉴는 막대 바깥(형제)에 둔다. 막대 안에 두면 막대 크기에 갇힌다.
 
+```html
+<div class="ui-menu" role="menu" aria-label="제품" style="inline-size: min(100%, 200px)">
+  <a class="ui-menu__item" role="menuitem" href="#"><span class="ui-menu__text">결제</span></a>
+  <a class="ui-menu__item" role="menuitem" href="#"><span class="ui-menu__text">정산</span></a>
+</div>
+```
+
 ## 하지 말 것
 
 - 링크를 여섯 개 넘게 늘어놓지 않는다. 넘치면 드롭다운으로 묶는다.
 - 현재 페이지 표시를 색만으로 하지 않는다.
+
+```html
+<header class="ui-top-nav" style="inline-size: min(100%, 420px)">
+  <div class="ui-top-nav__inner">
+    <a class="ui-top-nav__brand" href="#">서비스 이름</a>
+    <nav class="ui-top-nav__links" aria-label="주요 메뉴">
+      <a class="ui-top-nav__link" href="#" aria-current="page">홈</a>
+      <a class="ui-top-nav__link" href="#">제품</a>
+      <a class="ui-top-nav__link" href="#">요금</a>
+      <a class="ui-top-nav__link" href="#">문서</a>
+      <a class="ui-top-nav__link" href="#">고객 사례</a>
+      <a class="ui-top-nav__link" href="#">블로그</a>
+      <a class="ui-top-nav__link" href="#">채용</a>
+      <a class="ui-top-nav__link" href="#">고객 지원</a>
+    </nav>
+  </div>
+</header>
+```
+

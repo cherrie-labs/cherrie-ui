@@ -156,13 +156,29 @@
 
 ## 해야 할 것
 
-- 한 쪽에 `ui-page` 하나만 둔다. 쪽 틀 안에 쪽 틀을 겹치지 않는다.
 - 절 제목과 그 아래 표·미리보기를 한 `Section` 안에 둔다. 절 제목 아래 간격(`gap-block`)이 절 위 간격(`gap-section`)보다 작아야 제목이 아래 내용에 붙어 읽힌다.
+- 한 쪽에 `ui-page` 하나만 둔다. 쪽 틀 안에 쪽 틀을 겹치지 않는다.
 - 열이 7개 이상인 업무 목록 쪽은 `data-width="full"`을 단다.
+
+```html
+<section class="ui-section" aria-label="최근 주문" style="inline-size: min(100%, 280px)">
+  <div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h2 class="ui-section__title">최근 주문</h2></div></div></div>
+  <div class="ui-table-wrap"><table class="ui-table"><tbody><tr><td>#1042</td><td class="ui-table__num">12,900원</td></tr></tbody></table></div>
+</section>
+```
 
 ## 하지 말 것
 
+- 쪽 머리 1번 자리에 경로와 분류 라벨을 함께 두지 않는다. 둘 중 하나만 둔다.
 - 제품 CSS로 쪽 틀의 여백이나 `--page-gutter`·`--page-pad-*`를 다시 선언하지 않는다. 여백을 바꿔야 하면 사이트 밀도를 고른다(`scripts/check_spacing.py`가 샘플에서 실패로 잡는다).
 - `read` 묶음을 가운데에 놓지 않는다. 목록 쪽에서 글 쪽으로 넘어갈 때 쪽 제목의 시작선이 옮겨 간다.
 - 옆 칸으로 튀어나오는 넓은 덩어리를 두지 않는다. 넓은 표는 자기 상자 안에서 가로로 스크롤한다(`ui-table-wrap`).
-- 쪽 머리 1번 자리에 경로와 분류 라벨을 함께 두지 않는다. 둘 중 하나만 둔다.
+
+```html
+<div class="ui-stack ui-stack--4">
+  <nav class="ui-breadcrumb" aria-label="경로"><ol class="ui-breadcrumb__list"><li class="ui-breadcrumb__item"><a class="ui-breadcrumb__link" href="#">설정</a></li></ol></nav>
+  <span class="ui-badge">관리</span>
+  <h1 class="ui-heading ui-heading--1" style="margin: 0">알림</h1>
+</div>
+```
+

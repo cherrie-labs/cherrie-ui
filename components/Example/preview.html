@@ -16,7 +16,7 @@
 </head>
 <body class="ui-root">
 <div class="pv-stack">
-  <section>
+  <section data-example="기본">
     <div class="pv-cap">기본 — 테마·폭을 바꾸고 「코드」로 펼친다</div>
     <figure class="ui-example" data-ui="example" data-theme-value="light">
       <figcaption class="ui-example__bar"><p class="ui-example__title">확인 대화상자의 단추</p></figcaption>
@@ -30,9 +30,9 @@
       </div>
     </figure>
   </section>
-  <section>
+  <section data-example="어두움 · 390 · 코드 펼침">
     <div class="pv-cap">어두움 · 390 · 코드 펼침</div>
-    <figure class="ui-example" data-ui="example" id="pv-open" data-theme-value="dark" data-width-value="390">
+    <figure class="ui-example" data-ui="example" id="pv-open" data-theme-value="dark" data-width-value="390" data-code="open">
       <figcaption class="ui-example__bar"><p class="ui-example__title">검색 칸</p></figcaption>
       <div class="ui-example__stage">
         <div class="ui-example__canvas">
@@ -41,15 +41,15 @@
       </div>
     </figure>
   </section>
-  <section>
-    <div class="pv-cap">쪽과 다른 테마 — 밝은 캔버스(배지·분할 선택·차트)</div>
+  <section data-example="밝은 캔버스">
+    <div class="pv-cap">밝은 캔버스 — 쪽과 다른 테마(배지·분할 선택·차트)</div>
     <figure class="ui-example" data-ui="example" data-theme-value="light" data-widths="off">
       <figcaption class="ui-example__bar"><p class="ui-example__title">테마별 규칙이 있는 부품</p></figcaption>
       <div class="ui-example__stage">
         <div class="ui-example__canvas">
           <div class="ui-stack ui-stack--12">
             <div class="ui-cluster ui-cluster--8"><span class="ui-badge">초안</span><span class="ui-badge ui-badge--subtle ui-badge--warning"><span class="ui-badge__dot"></span>검토 중</span><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>게시됨</span></div>
-            <div class="ui-segmented" data-ui="segmented" role="radiogroup" aria-label="기간"><span class="ui-segmented__thumb" aria-hidden="true"></span><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pv-light-range" value="d" checked><span>일</span></label><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pv-light-range" value="w"><span>주</span></label><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pv-light-range" value="m"><span>월</span></label></div>
+            <div class="ui-segmented" data-ui="segmented" role="radiogroup" aria-label="기간"><span class="ui-segmented__thumb" aria-hidden="true"></span><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="light-range" value="d" checked><span>일</span></label><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="light-range" value="w"><span>주</span></label><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="light-range" value="m"><span>월</span></label></div>
             <div data-ui="chart"><script type="application/json" data-chart-spec>
               {"type":"bar","title":"월별 주문 수","subtitle":"단위: 건","locale":"ko-KR","x":{"key":"m","type":"time","format":"month"},"series":[{"key":"n","label":"주문 수"}],"y":{"format":"number","unit":"건"},
                "data":[{"m":"2026-09","n":2140},{"m":"2026-10","n":2310},{"m":"2026-11","n":2480}]}
@@ -59,15 +59,15 @@
       </div>
     </figure>
   </section>
-  <section>
-    <div class="pv-cap">쪽과 다른 테마 — 어두운 캔버스(배지·분할 선택·차트)</div>
+  <section data-example="어두운 캔버스">
+    <div class="pv-cap">어두운 캔버스 — 쪽과 다른 테마(배지·분할 선택·차트)</div>
     <figure class="ui-example" data-ui="example" data-theme-value="dark" data-widths="off">
       <figcaption class="ui-example__bar"><p class="ui-example__title">테마별 규칙이 있는 부품</p></figcaption>
       <div class="ui-example__stage">
         <div class="ui-example__canvas">
           <div class="ui-stack ui-stack--12">
             <div class="ui-cluster ui-cluster--8"><span class="ui-badge">초안</span><span class="ui-badge ui-badge--subtle ui-badge--warning"><span class="ui-badge__dot"></span>검토 중</span><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>게시됨</span></div>
-            <div class="ui-segmented" data-ui="segmented" role="radiogroup" aria-label="기간"><span class="ui-segmented__thumb" aria-hidden="true"></span><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pv-dark-range" value="d" checked><span>일</span></label><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pv-dark-range" value="w"><span>주</span></label><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pv-dark-range" value="m"><span>월</span></label></div>
+            <div class="ui-segmented" data-ui="segmented" role="radiogroup" aria-label="기간"><span class="ui-segmented__thumb" aria-hidden="true"></span><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="dark-range" value="d" checked><span>일</span></label><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="dark-range" value="w"><span>주</span></label><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="dark-range" value="m"><span>월</span></label></div>
             <div data-ui="chart"><script type="application/json" data-chart-spec>
               {"type":"bar","title":"월별 주문 수","subtitle":"단위: 건","locale":"ko-KR","x":{"key":"m","type":"time","format":"month"},"series":[{"key":"n","label":"주문 수"}],"y":{"format":"number","unit":"건"},
                "data":[{"m":"2026-09","n":2140},{"m":"2026-10","n":2310},{"m":"2026-11","n":2480}]}
@@ -77,7 +77,19 @@
       </div>
     </figure>
   </section>
-  <section>
+  <section data-example="한 줄 설명">
+    <div class="pv-cap">한 줄 설명 — 무대 아래 __note, 코드 칸은 그 아래</div>
+    <figure class="ui-example" data-ui="example" data-theme-value="light" data-widths="off" data-code="open">
+      <figcaption class="ui-example__bar"><p class="ui-example__title">글자 단추</p></figcaption>
+      <div class="ui-example__stage">
+        <div class="ui-example__canvas">
+          <button type="button" class="ui-btn ui-btn--text">취소</button>
+        </div>
+      </div>
+      <p class="ui-example__note">ui-btn 에 ui-btn--text 를 더하면 좌우 여백과 바탕이 없는 글자 단추가 된다.</p>
+    </figure>
+  </section>
+  <section data-example="조작을 줄인 모양">
     <div class="pv-cap">조작을 줄인 모양 — data-widths="off"</div>
     <figure class="ui-example" data-ui="example" data-widths="off" data-theme-value="light">
       <figcaption class="ui-example__bar"><p class="ui-example__title">키 조합</p></figcaption>
@@ -89,8 +101,5 @@
     </figure>
   </section>
 </div>
-<script>
-  window.addEventListener("load", () => { Armatura.example.code("pv-open", true); });
-</script>
 </body>
 </html>

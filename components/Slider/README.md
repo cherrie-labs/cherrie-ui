@@ -42,10 +42,28 @@
 - 눈금 글자는 최소·최대를 같은 단위로 쓴다.
 - 포커스 링(손잡이 바깥 2px)을 그대로 둔다.
 
+```html
+<div class="ui-slider" style="inline-size: min(100%, 240px)">
+  <div class="ui-slider__head">
+    <label class="ui-slider__label" for="dd-sd-a">최대 가격</label>
+    <output class="ui-slider__value" for="dd-sd-a">20,000원</output>
+  </div>
+  <input class="ui-slider__input" id="dd-sd-a" type="range" min="1000" max="50000" step="1000" value="20000">
+  <div class="ui-slider__scale"><span>1,000원</span><span>50,000원</span></div>
+</div>
+```
+
 ## 하지 말 것
 
 - 값 하나를 정확히 입력해야 하는 곳에 슬라이더만 두지 않는다.
 - 트랙이나 손잡이를 `div`로 새로 그리지 않는다. 키보드와 낭독기 지원이 사라진다.
+
+```html
+<div class="ui-slider" style="inline-size: min(100%, 240px)">
+  <div class="ui-slider__head"><label class="ui-slider__label" for="dd-sd-b">사업자 등록 번호 끝자리</label></div>
+  <input class="ui-slider__input" id="dd-sd-b" type="range" min="0" max="99999" value="41234">
+</div>
+```
 
 ## 좁은 폭·손가락 화면
 

@@ -40,11 +40,27 @@
 - 한 항목에 상태 배지를 하나만 둔다.
 - 같은 뜻에는 늘 같은 색을 쓴다.
 
+```html
+<div class="ui-cluster ui-cluster--8">
+  <span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>완료</span>
+  <span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>대기</span>
+  <span class="ui-badge ui-badge--danger"><span class="ui-badge__dot"></span>실패</span>
+</div>
+```
+
 ## 하지 말 것
 
 - 분류를 상태 색으로 칠하지 않는다.
 - 배지를 눌러 동작하게 만들지 않는다. 눌러야 하면 `Button`이나 필터 칩을 쓴다.
 - 색만 다르고 글자가 같은 배지를 나란히 두지 않는다.
+
+```html
+<div class="ui-cluster ui-cluster--8">
+  <span class="ui-badge ui-badge--success">디자인</span>
+  <span class="ui-badge ui-badge--danger">개발</span>
+  <span class="ui-badge ui-badge--warning">기획</span>
+</div>
+```
 
 ## 아이콘 단추 위 건수
 

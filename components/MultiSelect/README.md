@@ -49,14 +49,50 @@
 
 ## 해야 할 것
 
-- 태그 글자는 짧게 둔다. 길면 줄임표로 잘린다.
 - 상한이 있으면 도움말에 숫자를 적는다.
+- 태그 글자는 짧게 둔다. 길면 줄임표로 잘린다.
+
+```html
+<div class="ui-field">
+  <label class="ui-field__label" for="dd-ms-a">기술 스택</label>
+  <div class="ui-multi-select" data-ui="multi-select" data-name="skills" data-max="3">
+    <div class="ui-multi-select__control">
+      <div class="ui-multi-select__tags">
+        <input class="ui-multi-select__input" id="dd-ms-a" type="text" placeholder="기술을 검색합니다">
+      </div>
+    </div>
+    <select class="ui-multi-select__source" hidden multiple>
+      <option value="ts" selected>TypeScript</option>
+      <option value="py" selected>Python</option>
+      <option value="go">Go</option>
+    </select>
+  </div>
+  <div class="ui-field__help">세 개까지 고를 수 있습니다.</div>
+</div>
+```
 
 ## 하지 말 것
 
 - 선택 수가 한두 개로 정해져 있으면 쓰지 않는다.
 - 태그 안에 다른 동작 단추를 넣지 않는다. 태그에는 지우기 단추뿐이다.
 - 「+3」을 눌러서 펼치는 동작으로 만들지 않는다. 포커스가 들어오면 이미 펼쳐진다.
+
+```html
+<div class="ui-field">
+  <label class="ui-field__label" for="dd-ms-b">성별</label>
+  <div class="ui-multi-select" data-ui="multi-select" data-name="gender">
+    <div class="ui-multi-select__control">
+      <div class="ui-multi-select__tags">
+        <input class="ui-multi-select__input" id="dd-ms-b" type="text">
+      </div>
+    </div>
+    <select class="ui-multi-select__source" hidden multiple>
+      <option value="f" selected>여성</option>
+      <option value="m">남성</option>
+    </select>
+  </div>
+</div>
+```
 
 ## 좁은 폭·손가락 화면
 

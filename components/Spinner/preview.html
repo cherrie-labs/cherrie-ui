@@ -12,29 +12,28 @@
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
   .pv-stack { display: grid; gap: var(--space-24); }
   .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-8); }
-  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-24); color: var(--text-2); }
   .pv-fill { display: grid; place-items: center; height: 96px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
 </style>
 </head>
 <body class="ui-root">
 <div class="pv-stack">
-  <section>
+  <section data-example="크기">
     <div class="pv-cap">크기 — 16 · 20 · 24 · 32</div>
-    <div class="pv-row">
+    <div class="ui-cluster ui-cluster--24 ui-text--muted">
       <span role="status"><span class="ui-spinner" aria-hidden="true"></span><span class="ui-sr-only">불러오는 중</span></span>
       <span role="status"><span class="ui-spinner ui-spinner--md" aria-hidden="true"></span><span class="ui-sr-only">불러오는 중</span></span>
       <span role="status"><span class="ui-spinner ui-spinner--lg" aria-hidden="true"></span><span class="ui-sr-only">불러오는 중</span></span>
       <span role="status"><span class="ui-spinner ui-spinner--xl" aria-hidden="true"></span><span class="ui-sr-only">불러오는 중</span></span>
     </div>
   </section>
-  <section>
+  <section data-example="강조색">
     <div class="pv-cap">강조색</div>
-    <div class="pv-row">
+    <div class="ui-cluster ui-cluster--24 ui-text--muted">
       <span role="status"><span class="ui-spinner ui-spinner--lg ui-spinner--accent" aria-hidden="true"></span><span class="ui-sr-only">불러오는 중</span></span>
       <span role="status"><span class="ui-spinner ui-spinner--xl ui-spinner--accent" aria-hidden="true"></span><span class="ui-sr-only">불러오는 중</span></span>
     </div>
   </section>
-  <section>
+  <section data-example="글자와 함께">
     <div class="pv-cap">글자와 함께</div>
     <div class="pv-fill">
       <span class="ui-loading" role="status"><span class="ui-spinner ui-spinner--md ui-spinner--accent" aria-hidden="true"></span>불러오는 중</span>

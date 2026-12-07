@@ -45,11 +45,25 @@
 - 파일 이름이 있으면 머리줄에 적어 어디에 넣을 코드인지 알린다.
 - diff 의 기호 색은 `success-text`·`danger-text` 다. 색만으로 말하지 않게 `+`·`-` 글자를 그대로 둔다.
 
+```html
+<figure class="ui-code-block" data-file="cart.js">
+  <pre><code>function total(items) {
+  return items.reduce((s, i) => s + i.price, 0);
+}</code></pre>
+</figure>
+```
+
 ## 하지 말 것
 
-- highlight.js 기본 테마 CSS 를 함께 불러오지 않는다. 두 테마와 토큰이 어긋난다.
 - 코드에 리터럴 색을 직접 입히지 않는다. 문법 색은 `code-*` 토큰만 쓴다.
+- highlight.js 기본 테마 CSS 를 함께 불러오지 않는다. 두 테마와 토큰이 어긋난다.
 - 사용자 입력을 이스케이프 없이 `pre > code` 안에 넣지 않는다.
+
+```html
+<figure class="ui-code-block">
+  <pre><code><span style="color: #c678dd">function</span> total(items) { … }</code></pre>
+</figure>
+```
 
 ## 좁은 폭과 넘침
 

@@ -58,11 +58,18 @@
 
 ## 해야 할 것
 
-- 주 단추는 화면에 하나만 둔다. 키 단추는 그보다 드물게, 앱 전체에서 손꼽을 만큼만 쓴다.
 - 확인 단추는 동작 이름을 반복한다. 삭제 대화상자의 단추는 「계정 삭제」다.
+- 주 단추는 화면에 하나만 둔다. 키 단추는 그보다 드물게, 앱 전체에서 손꼽을 만큼만 쓴다.
 - 단추 안 아이콘은 `aria-hidden="true"`로 숨기고 글자가 이름을 맡게 한다.
 - 꺼진 이유가 궁금할 만한 곳에는 옆에 도움말이나 툴팁을 둔다.
 - 포커스 링을 그대로 둔다.
+
+```html
+<div class="ui-cluster ui-cluster--16">
+  <button type="button" class="ui-btn ui-btn--text">취소</button>
+  <button type="button" class="ui-btn ui-btn--danger">계정 삭제</button>
+</div>
+```
 
 ## 하지 말 것
 
@@ -74,6 +81,13 @@
 - 키 단추를 목록의 행마다 두거나 한 화면에 둘 이상 두지 않는다. 체리가 흔해지면 포인트가 사라진다.
 - `div`나 `span`에 클릭을 달아 단추를 흉내 내지 않는다.
 - 글자 없는 단추에 `aria-label`을 빼먹지 않는다.
+
+```html
+<div class="ui-cluster ui-cluster--16">
+  <button type="button" class="ui-btn ui-btn--text">아니요</button>
+  <button type="button" class="ui-btn ui-btn--danger">확인</button>
+</div>
+```
 
 ## 좁은 폭·손가락 화면
 

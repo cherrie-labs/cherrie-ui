@@ -15,15 +15,13 @@
   .pv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: var(--space-8); }
   .pv-cell { display: grid; justify-items: center; gap: var(--space-8); padding: var(--space-12) var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); color: var(--text); }
   .pv-name { font: 400 11px/14px var(--font-mono); color: var(--text-3); text-align: center; overflow-wrap: anywhere; }
-  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-24); color: var(--text); }
-  .pv-item { display: flex; align-items: center; gap: var(--space-8); font: 400 13px/18px var(--font-sans); color: var(--text-2); }
 </style>
 </head>
 <body class="ui-root">
 <div class="pv-stack">
-  <section>
+  <section data-example="들인 아이콘">
     <div class="pv-cap">들인 아이콘 52개</div>
-    <div class="pv-grid">
+    <div class="pv-grid" data-example-unwrap>
     <div class="pv-cell"><i class="ui-icon" data-icon="archive"></i><span class="pv-name">archive</span></div>
     <div class="pv-cell"><i class="ui-icon" data-icon="arrow-clockwise"></i><span class="pv-name">arrow-clockwise</span></div>
     <div class="pv-cell"><i class="ui-icon" data-icon="arrow-down"></i><span class="pv-name">arrow-down</span></div>
@@ -78,35 +76,35 @@
     <div class="pv-cell"><i class="ui-icon" data-icon="x-circle"></i><span class="pv-name">x-circle</span></div>
     </div>
   </section>
-  <section>
+  <section data-example="굵기">
     <div class="pv-cap">굵기 (regular · bold · fill)</div>
-    <div class="pv-row">
-      <span class="pv-item"><i class="ui-icon ui-icon--lg" data-icon="bell"></i>regular</span>
-      <span class="pv-item"><i class="ui-icon ui-icon--lg" data-icon="bell" data-weight="bold"></i>bold</span>
-      <span class="pv-item"><i class="ui-icon ui-icon--lg" data-icon="bell" data-weight="fill"></i>fill</span>
-      <span class="pv-item"><i class="ui-icon ui-icon--lg" data-icon="house"></i>regular</span>
-      <span class="pv-item"><i class="ui-icon ui-icon--lg" data-icon="house" data-weight="bold"></i>bold</span>
-      <span class="pv-item"><i class="ui-icon ui-icon--lg" data-icon="house" data-weight="fill"></i>fill</span>
+    <div class="ui-cluster ui-cluster--24">
+      <span class="ui-cluster ui-cluster--8 ui-cluster--nowrap ui-text ui-text--sm"><i class="ui-icon ui-icon--lg" data-icon="bell"></i>regular</span>
+      <span class="ui-cluster ui-cluster--8 ui-cluster--nowrap ui-text ui-text--sm"><i class="ui-icon ui-icon--lg" data-icon="bell" data-weight="bold"></i>bold</span>
+      <span class="ui-cluster ui-cluster--8 ui-cluster--nowrap ui-text ui-text--sm"><i class="ui-icon ui-icon--lg" data-icon="bell" data-weight="fill"></i>fill</span>
+      <span class="ui-cluster ui-cluster--8 ui-cluster--nowrap ui-text ui-text--sm"><i class="ui-icon ui-icon--lg" data-icon="house"></i>regular</span>
+      <span class="ui-cluster ui-cluster--8 ui-cluster--nowrap ui-text ui-text--sm"><i class="ui-icon ui-icon--lg" data-icon="house" data-weight="bold"></i>bold</span>
+      <span class="ui-cluster ui-cluster--8 ui-cluster--nowrap ui-text ui-text--sm"><i class="ui-icon ui-icon--lg" data-icon="house" data-weight="fill"></i>fill</span>
     </div>
   </section>
-  <section>
+  <section data-example="크기">
     <div class="pv-cap">크기 (sm 16 · md 20 · lg 24)</div>
-    <div class="pv-row">
-      <span class="pv-item"><i class="ui-icon ui-icon--sm" data-icon="folder"></i>sm</span>
-      <span class="pv-item"><i class="ui-icon" data-icon="folder"></i>md</span>
-      <span class="pv-item"><i class="ui-icon ui-icon--lg" data-icon="folder"></i>lg</span>
+    <div class="ui-cluster ui-cluster--24">
+      <span class="ui-cluster ui-cluster--8 ui-cluster--nowrap ui-text ui-text--sm"><i class="ui-icon ui-icon--sm" data-icon="folder"></i>sm</span>
+      <span class="ui-cluster ui-cluster--8 ui-cluster--nowrap ui-text ui-text--sm"><i class="ui-icon" data-icon="folder"></i>md</span>
+      <span class="ui-cluster ui-cluster--8 ui-cluster--nowrap ui-text ui-text--sm"><i class="ui-icon ui-icon--lg" data-icon="folder"></i>lg</span>
     </div>
   </section>
-  <section>
+  <section data-example="색">
     <div class="pv-cap">색 (글자색을 따른다)</div>
-    <div class="pv-row">
-      <span class="pv-item" style="color: var(--text)"><i class="ui-icon" data-icon="info"></i>text</span>
-      <span class="pv-item" style="color: var(--text-2)"><i class="ui-icon" data-icon="info"></i>text-2</span>
-      <span class="pv-item" style="color: var(--text-3)"><i class="ui-icon" data-icon="info"></i>text-3</span>
-      <span class="pv-item" style="color: var(--accent-text)"><i class="ui-icon" data-icon="info"></i>accent-text</span>
-      <span class="pv-item" style="color: var(--success-text)"><i class="ui-icon" data-icon="check-circle"></i>success</span>
-      <span class="pv-item" style="color: var(--warning-text)"><i class="ui-icon" data-icon="warning"></i>warning</span>
-      <span class="pv-item" style="color: var(--danger)"><i class="ui-icon" data-icon="warning-circle"></i>danger</span>
+    <div class="ui-cluster ui-cluster--24">
+      <span class="ui-cluster ui-cluster--8 ui-cluster--nowrap ui-text ui-text--sm" style="color: var(--text)"><i class="ui-icon" data-icon="info"></i>text</span>
+      <span class="ui-cluster ui-cluster--8 ui-cluster--nowrap ui-text ui-text--sm" style="color: var(--text-2)"><i class="ui-icon" data-icon="info"></i>text-2</span>
+      <span class="ui-cluster ui-cluster--8 ui-cluster--nowrap ui-text ui-text--sm" style="color: var(--text-3)"><i class="ui-icon" data-icon="info"></i>text-3</span>
+      <span class="ui-cluster ui-cluster--8 ui-cluster--nowrap ui-text ui-text--sm" style="color: var(--accent-text)"><i class="ui-icon" data-icon="info"></i>accent-text</span>
+      <span class="ui-cluster ui-cluster--8 ui-cluster--nowrap ui-text ui-text--sm" style="color: var(--success-text)"><i class="ui-icon" data-icon="check-circle"></i>success</span>
+      <span class="ui-cluster ui-cluster--8 ui-cluster--nowrap ui-text ui-text--sm" style="color: var(--warning-text)"><i class="ui-icon" data-icon="warning"></i>warning</span>
+      <span class="ui-cluster ui-cluster--8 ui-cluster--nowrap ui-text ui-text--sm" style="color: var(--danger)"><i class="ui-icon" data-icon="warning-circle"></i>danger</span>
     </div>
   </section>
 </div>

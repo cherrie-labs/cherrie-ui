@@ -47,7 +47,27 @@
 - 조건(형식·크기)을 칸 안에 미리 적는다.
 - 오류는 무엇이 잘못됐고 어떻게 고치는지 쓴다.
 
+```html
+<div class="ui-upload">
+  <label class="ui-upload__drop">
+    <input class="ui-upload__input" type="file" multiple>
+    <i class="ui-icon ui-upload__icon" data-icon="upload-simple"></i>
+    <span class="ui-upload__title">파일을 끌어다 놓거나 고르세요</span>
+    <span class="ui-upload__hint">PNG, JPG, PDF · 파일당 최대 10MB</span>
+  </label>
+</div>
+```
+
 ## 하지 말 것
 
 - 진행률을 모르는데 막대를 지어내지 않는다.
 - input을 `display: none`으로 숨기지 않는다. 키보드 포커스가 사라진다.
+
+```html
+<div class="ui-stack ui-stack--4" style="inline-size: min(100%, 240px)">
+  <span>보고서.pdf</span>
+  <div class="ui-progress" role="progressbar" aria-label="보고서.pdf 올리는 중" aria-valuenow="73"><div class="ui-progress__bar" style="--_v: 73%"></div></div>
+  <span class="ui-text ui-text--sm ui-text--muted">73% (추정)</span>
+</div>
+```
+

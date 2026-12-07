@@ -20,7 +20,7 @@
 <body class="ui-root">
 <form class="pv-stack" onsubmit="return false">
 
-  <div class="pv-set">
+  <div class="pv-set" data-example="기간 필터">
     <span class="pv-cap">눌러 보기 — 기간 필터. 빠른 범위를 누르거나, 달력에서 시작과 종료를 고른다(넓은 화면은 두 달)</span>
     <div class="ui-field ui-date-range-input" id="dr-filter" data-ui="date-range-input" data-name-start="from" data-name-end="to" data-week-start="1">
       <span class="ui-field__label">조회 기간</span>
@@ -30,14 +30,14 @@
   </div>
 
   <div class="pv-grid">
-    <div class="ui-field ui-date-range-input" id="dr-err" data-ui="date-range-input" data-start="2026-10-01" data-end="2026-10-17" data-presets="">
+    <div class="ui-field ui-date-range-input" id="dr-err" data-ui="date-range-input" data-start="2026-10-01" data-end="2026-10-17" data-presets="" data-example="오류" data-example-note="종료일에 잘못된 값(2026-10-32)을 넣고 Armatura.dateRangeInput.get(el).validate() 를 부르면 오류 문구가 붙는다">
       <span class="ui-field__label">이용 기간</span>
     </div>
-    <div class="ui-field ui-date-range-input" data-ui="date-range-input" data-start="2026-10-01" data-end="2026-10-17" data-disabled>
+    <div class="ui-field ui-date-range-input" data-ui="date-range-input" data-start="2026-10-01" data-end="2026-10-17" data-disabled data-example="꺼짐">
       <span class="ui-field__label">꺼짐</span>
       <div class="ui-field__help">정산이 끝난 기간은 바꿀 수 없습니다.</div>
     </div>
-    <div class="ui-field ui-date-range-input" data-ui="date-range-input" data-start="2026-10-01" data-end="2026-10-17" data-readonly>
+    <div class="ui-field ui-date-range-input" data-ui="date-range-input" data-start="2026-10-01" data-end="2026-10-17" data-readonly data-example="읽기 전용">
       <span class="ui-field__label">읽기 전용</span>
     </div>
   </div>

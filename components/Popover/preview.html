@@ -20,12 +20,12 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
 </head>
 <body class="ui-root">
 <div class="pv-col">
-  <div class="pv-set">
+  <div class="pv-set" data-example="필터 설정">
     <span class="pv-cap">눌러 보기 — 필터 설정</span>
     <div class="ui-popover-anchor">
-      <button type="button" class="ui-btn ui-btn--secondary" data-ui="popover" aria-controls="pv-pop-1"><i class="ui-icon" data-icon="funnel"></i><span class="ui-btn__label">필터</span></button>
-      <div class="ui-popover" id="pv-pop-1" aria-labelledby="pv-pop-1-t" popover>
-        <h2 class="ui-popover__title" id="pv-pop-1-t">필터 설정</h2>
+      <button type="button" class="ui-btn ui-btn--secondary" data-ui="popover" aria-controls="pop-1"><i class="ui-icon" data-icon="funnel"></i><span class="ui-btn__label">필터</span></button>
+      <div class="ui-popover" id="pop-1" aria-labelledby="pop-1-t" popover>
+        <h2 class="ui-popover__title" id="pop-1-t">필터 설정</h2>
         <div class="ui-popover__body">
           <div class="pv-checks">
             <label class="ui-check"><input type="checkbox" checked><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><span>진행 중인 프로젝트</span></label>
@@ -40,10 +40,10 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
       </div>
     </div>
   </div>
-  <div class="pv-set pv-static">
+  <div class="pv-set pv-static" data-example="열린 모양">
     <span class="pv-cap">열린 모양 — 설명만 있는 팝오버</span>
-    <div class="ui-popover" role="dialog" aria-labelledby="pv-pop-s-t" style="width: 280px">
-      <h2 class="ui-popover__title" id="pv-pop-s-t">보관이란?</h2>
+    <div class="ui-popover" role="dialog" aria-labelledby="pop-s-t" style="width: 280px">
+      <h2 class="ui-popover__title" id="pop-s-t">보관이란?</h2>
       <div class="ui-popover__body">보관한 프로젝트는 목록에서 숨겨지고 읽기만 할 수 있습니다. 언제든 다시 꺼낼 수 있습니다.</div>
     </div>
   </div>

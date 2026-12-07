@@ -45,8 +45,34 @@
 - 화면 맨 위의 큰 막대에는 범례를 붙인다. 표·카드 안의 작은 막대는 옆의 `완료 / 전체` 숫자가 범례를 대신한다.
 - 칸 사이는 2px 틈으로 가른다(큰 막대는 4px). 칸 모서리는 2px다.
 
+```html
+<div class="ui-stack ui-stack--8" style="inline-size: min(100%, 280px)">
+  <div class="ui-status-bar ui-status-bar--lg" role="img" aria-label="완료 199, 진행 59, 막힘 29, 시작 전 27">
+    <i class="ui-status-bar__seg ui-status-bar__seg--success" style="--_n:199"></i>
+    <i class="ui-status-bar__seg ui-status-bar__seg--info" style="--_n:59"></i>
+    <i class="ui-status-bar__seg ui-status-bar__seg--danger" style="--_n:29"></i>
+    <i class="ui-status-bar__seg" style="--_n:27"></i>
+  </div>
+  <ul class="ui-status-bar__legend">
+    <li class="ui-status-bar__key ui-status-bar__key--success">완료 <span class="ui-status-bar__n">199</span></li>
+    <li class="ui-status-bar__key ui-status-bar__key--info">진행 <span class="ui-status-bar__n">59</span></li>
+    <li class="ui-status-bar__key ui-status-bar__key--danger">막힘 <span class="ui-status-bar__n">29</span></li>
+    <li class="ui-status-bar__key">시작 전 <span class="ui-status-bar__n">27</span></li>
+  </ul>
+</div>
+```
+
 ## 하지 말 것
 
-- 한 화면에 큰 막대를 둘 이상 두지 않는다. 요약 타일·사이드바에는 막대 대신 숫자만 둔다.
 - 칸에 상태 색이 아닌 색(브랜드·차트 색)을 쓰지 않는다.
+- 한 화면에 큰 막대를 둘 이상 두지 않는다. 요약 타일·사이드바에는 막대 대신 숫자만 둔다.
 - 막대를 움직이지 않는다. 데이터를 읽는 표식이 움직이면 값을 잘못 읽는다.
+
+```html
+<div class="ui-status-bar ui-status-bar--lg" role="img" aria-label="웹 40, 앱 30, 서버 20" style="inline-size: min(100%, 280px)">
+  <i class="ui-status-bar__seg" style="--_n:40; background: var(--data-1)"></i>
+  <i class="ui-status-bar__seg" style="--_n:30; background: var(--data-3)"></i>
+  <i class="ui-status-bar__seg" style="--_n:20; background: var(--data-5)"></i>
+</div>
+```
+

@@ -18,7 +18,7 @@
 </head>
 <body class="ui-root">
 <div class="pv-col">
-  <form class="pv-col" id="pv-form" data-ui="field-validate" novalidate>
+  <form class="ui-stack ui-stack--16" id="pv-form" data-ui="field-validate" novalidate data-example="가입 폼 검사">
     <div class="pv-cap">비워 두고 「가입하기」를 누르면 오류가 흔들리며 나타납니다.</div>
     <div class="ui-field">
       <label class="ui-field__label" for="su-name">이름</label>
@@ -33,18 +33,18 @@
       <span class="pv-cap" id="pv-done" role="status"></span>
     </div>
   </form>
-  <div class="ui-field">
+  <div class="ui-field" data-example="기본">
     <label class="ui-field__label" for="tf-name">이름</label>
     <input class="ui-input" id="tf-name" type="text" placeholder="홍길동">
   </div>
 
-  <div class="ui-field">
+  <div class="ui-field" data-example="선택 항목과 도움말">
     <label class="ui-field__label" for="tf-help">이메일 <span class="ui-field__opt">(선택)</span></label>
     <input class="ui-input" id="tf-help" type="email" placeholder="name@example.com" aria-describedby="tf-help-d">
     <div class="ui-field__help" id="tf-help-d">결제 영수증을 받을 주소입니다.</div>
   </div>
 
-  <div class="ui-field">
+  <div class="ui-field" data-example="오류">
     <label class="ui-field__label" for="tf-err">이메일</label>
     <input class="ui-input" id="tf-err" type="email" value="name@" aria-invalid="true" aria-describedby="tf-err-d">
     <div class="ui-field__error" id="tf-err-d">
@@ -53,19 +53,19 @@
     </div>
   </div>
 
-  <div class="ui-field">
+  <div class="ui-field" data-example="꺼짐">
     <label class="ui-field__label" for="tf-dis">조직 이름</label>
     <input class="ui-input" id="tf-dis" type="text" value="디자인팀" disabled aria-describedby="tf-dis-d">
     <div class="ui-field__help" id="tf-dis-d">관리자만 바꿀 수 있습니다.</div>
   </div>
 
-  <div class="ui-field">
+  <div class="ui-field" data-example="여러 줄과 글자 수">
     <label class="ui-field__label" for="tf-area">메모</label>
     <textarea class="ui-input" id="tf-area" rows="3" maxlength="200" aria-describedby="tf-area-c">회의 전에 자료를 먼저 공유합니다.</textarea>
     <div class="ui-field__count" id="tf-area-c">17 / 200</div>
   </div>
 
-  <div class="ui-field">
+  <div class="ui-field" data-example="아이콘 든 칸">
     <label class="ui-field__label" for="tf-search">검색</label>
     <div class="ui-input-wrap">
       <i class="ui-icon" data-icon="magnifying-glass"></i>
@@ -73,12 +73,12 @@
     </div>
   </div>
 
-  <div class="ui-field ui-field--short">
+  <div class="ui-field ui-field--short" data-example="짧은 칸(--short)">
     <label class="ui-field__label" for="tf-zip">우편번호</label>
     <input class="ui-input" id="tf-zip" inputmode="numeric" autocomplete="postal-code">
   </div>
 
-  <div class="ui-field ui-field--medium">
+  <div class="ui-field ui-field--medium" data-example="중간 칸(--medium)">
     <label class="ui-field__label" for="tf-tel">휴대폰 번호</label>
     <input class="ui-input" id="tf-tel" type="tel" autocomplete="tel">
   </div>

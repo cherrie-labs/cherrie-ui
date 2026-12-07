@@ -11,19 +11,45 @@
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
   .pv-stack { display: grid; gap: var(--space-24); }
-  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); }
   .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-8); }
   .pv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--space-16); }
 </style>
 </head>
 <body class="ui-root">
 <div class="pv-stack">
-  <div class="pv-row">
-    <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="pv-texture" aria-pressed="false">질감 켜기</button>
-    <span class="pv-cap" style="margin:0">범례를 누르면 계열이 꺼집니다(Shift+누름은 그 계열만 보기). 차트 위에서 좌우 방향키로도 값을 읽습니다.</span>
-  </div>
+  <section data-example="질감과 범례" data-example-note="범례를 누르면 계열이 꺼지고, Shift+누름은 그 계열만 남긴다. 차트 위에서 좌우 방향키로 값을 읽는다. Armatura.chart.update(차트, { texture: true })는 45°·135° 빗금으로도 계열을 가른다">
+    <div class="pv-cap">질감과 범례 — 눌러 보기</div>
+    <div class="ui-stack ui-stack--12">
+      <div><button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="texture-toggle" aria-pressed="false">질감 켜기</button></div>
+      <div class="ui-card">
+        <div data-ui="chart" id="texture-chart"><script type="application/json" data-chart-spec>
+          {"type":"bar","title":"분기별 매출","subtitle":"단위: 원","locale":"ko-KR",
+           "x":{"key":"q","type":"category"},
+           "series":[{"key":"sub","label":"구독"},{"key":"ads","label":"광고"},{"key":"fee","label":"수수료"}],
+           "y":{"format":"currency"},
+           "data":[
+            {"q":"1분기","sub":563000000,"ads":296000000,"fee":185000000},
+            {"q":"2분기","sub":706000000,"ads":358000000,"fee":221000000},
+            {"q":"3분기","sub":801000000,"ads":387000000,"fee":265000000},
+            {"q":"4분기","sub":956000000,"ads":480000000,"fee":313000000}]}
+        </script></div>
+      </div>
+    </div>
+    <script data-example-script>
+    (() => {
+      /* 단추가 질감을 켜고 끈다. Armatura.chart.update 는 바꿀 값만 받아 다시 그린다 */
+      const toggle = document.getElementById("texture-toggle");
+      toggle.addEventListener("click", () => {
+        const on = toggle.getAttribute("aria-pressed") !== "true";
+        toggle.setAttribute("aria-pressed", String(on));
+        toggle.textContent = on ? "질감 끄기" : "질감 켜기";
+        Armatura.chart.update(document.getElementById("texture-chart"), { texture: on });
+      });
+    })();
+    </script>
+  </section>
 
-  <section>
+  <section data-example="묶음 막대">
     <div class="pv-cap">묶음 막대 · 세 계열 · 한국어 줄임(만·억)</div>
     <div class="ui-card">
       <div data-ui="chart" id="pv-revenue"><script type="application/json" data-chart-spec>
@@ -48,7 +74,7 @@
     </div>
   </section>
 
-  <section>
+  <section data-example="지금과 비교">
     <div class="pv-cap">지금 계열(key)과 비교 계열(회색) · 끝나지 않은 구간은 점선(partialFrom)</div>
     <div class="ui-card">
       <div data-ui="chart" id="pv-current"><script type="application/json" data-chart-spec>
@@ -66,7 +92,7 @@
     </div>
   </section>
 
-  <section>
+  <section data-example="한 계열 막대">
     <div class="pv-cap">한 계열 막대(data-1) · 이번 달만 집계 중(행의 partial: true)이라 옅고, highlight 로 그 막대 하나만 key</div>
     <div class="ui-card">
       <div data-ui="chart" id="pv-partial-bar"><script type="application/json" data-chart-spec>
@@ -80,12 +106,31 @@
     </div>
   </section>
 
-  <section>
+  <section data-example="선">
     <div class="pv-cap">선 · 두 계열 · 30일 · 영어 줄임(K) · 끝 라벨은 자리가 있을 때만</div>
-    <div class="ui-card"><div id="pv-dau"></div></div>
+    <div class="ui-card"><div id="dau-chart"></div></div>
+    <script data-example-script>
+    (() => {
+      /* 30일 활성 사용자 — 영어 화면. 값은 날짜에서 정해지는 식으로 만든다(주말은 0.82배) */
+      const rows = [];
+      for (let i = 0; i < 30; i++) {
+        const d = new Date(2026, 8, 17 + i);
+        const wk = d.getDay() === 0 || d.getDay() === 6 ? 0.82 : 1;
+        const web = Math.round((7200 + i * 95 + Math.sin(i * 0.9) * 420) * wk);
+        const app = Math.round((3900 + i * 120 + Math.cos(i * 0.7) * 300) * wk);
+        rows.push({ day: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`, web, app });
+      }
+      Armatura.chart.render(document.getElementById("dau-chart"), {
+        type: "line", title: "Daily active users", subtitle: "Last 30 days", locale: "en-US",
+        x: { key: "day", type: "time" },
+        series: [{ key: "web", label: "Web" }, { key: "app", label: "App" }],
+        y: { format: "number" }, data: rows
+      });
+    })();
+    </script>
   </section>
 
-  <section>
+  <section data-example="가로 막대 순위">
     <div class="pv-cap">가로 막대 순위 · 한 계열(범례 없음, 제목이 이름) · 값은 끝에</div>
     <div class="ui-card">
       <div data-ui="chart" id="pv-rank"><script type="application/json" data-chart-spec>
@@ -102,7 +147,7 @@
     </div>
   </section>
 
-  <section>
+  <section data-example="누적 막대">
     <div class="pv-cap">누적 막대 · 다섯 계열 + 「기타」(회색)</div>
     <div class="ui-card">
       <div data-ui="chart" id="pv-stack"><script type="application/json" data-chart-spec>
@@ -122,7 +167,7 @@
     </div>
   </section>
 
-  <section>
+  <section data-example="누적 비율 막대">
     <div class="pv-cap">누적 비율 막대 · 부분과 전체 · 가로 · 네 계열</div>
     <div class="ui-card">
       <div data-ui="chart" id="pv-share"><script type="application/json" data-chart-spec>
@@ -138,7 +183,7 @@
     </div>
   </section>
 
-  <section>
+  <section data-example="스파크라인">
     <div class="pv-cap">스파크라인 · Stat 타일 안 (축 없이 선 하나, 마지막 점)</div>
     <div class="ui-stat-group">
       <div class="ui-stat">
@@ -174,36 +219,7 @@
     </div>
   </section>
 </div>
-<div class="pv-v2-wrap" style="padding:0 0 var(--space-24)"><section class="pv-v2" style="display:grid;gap:var(--space-8);margin-top:var(--space-24);min-width:0"><p class="pv-cap" style="margin:0">상태 글자(data[].note·tone) · 막대 색은 그대로 두고 값 라벨 뒤에 「 · 예산 넘음」을 상태 글자색으로 붙인다. 이번 달은 집계 중(partial)이라 옅다</p><div class="ui-card"><div data-ui="chart" id="pv-note-bar"><script type="application/json" data-chart-spec>{"type":"bar","horizontal":true,"title":"분류별 지출","subtitle":"단위: 원","locale":"ko-KR","x":{"key":"cat","type":"category"},"series":[{"key":"amount","label":"지출"}],"y":{"format":"number","unit":"원"},"data":[{"cat":"식비","amount":212000},{"cat":"의료","amount":238000,"note":"예산 넘음","tone":"danger"},{"cat":"교통","amount":96000},{"cat":"선물","amount":50000,"note":"예산 넘음","tone":"danger","partial":true}]}</script></div></div></section></div><!-- /pv-v2 -->
-<script>
-  /* 30일 활성 사용자 — 영어 화면. 값은 결정적 식으로 만든다 */
-  (() => {
-    const rows = [];
-    for (let i = 0; i < 30; i++) {
-      const d = new Date(2026, 8, 17 + i);
-      const wk = d.getDay() === 0 || d.getDay() === 6 ? 0.82 : 1;
-      const web = Math.round((7200 + i * 95 + Math.sin(i * 0.9) * 420) * wk);
-      const app = Math.round((3900 + i * 120 + Math.cos(i * 0.7) * 300) * wk);
-      rows.push({ day: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`, web, app });
-    }
-    const spec = {
-      type: "line", title: "Daily active users", subtitle: "Last 30 days", locale: "en-US",
-      x: { key: "day", type: "time" },
-      series: [{ key: "web", label: "Web" }, { key: "app", label: "App" }],
-      y: { format: "number" }, data: rows
-    };
-    Armatura.chart.render(document.getElementById("pv-dau"), spec);
-  })();
+<div class="pv-v2-wrap" style="padding:0 0 var(--space-24)"><section class="pv-v2" style="display:grid;gap:var(--space-8);margin-top:var(--space-24);min-width:0" data-example="상태 글자"><p class="pv-cap" style="margin:0">상태 글자(data[].note·tone) · 막대 색은 그대로 두고 값 라벨 뒤에 「 · 예산 넘음」을 상태 글자색으로 붙인다. 이번 달은 집계 중(partial)이라 옅다</p><div class="ui-card"><div data-ui="chart" id="pv-note-bar"><script type="application/json" data-chart-spec>{"type":"bar","horizontal":true,"title":"분류별 지출","subtitle":"단위: 원","locale":"ko-KR","x":{"key":"cat","type":"category"},"series":[{"key":"amount","label":"지출"}],"y":{"format":"number","unit":"원"},"data":[{"cat":"식비","amount":212000},{"cat":"의료","amount":238000,"note":"예산 넘음","tone":"danger"},{"cat":"교통","amount":96000},{"cat":"선물","amount":50000,"note":"예산 넘음","tone":"danger","partial":true}]}</script></div></div></section></div><!-- /pv-v2 -->
 
-  const tx = document.getElementById("pv-texture");
-  tx.addEventListener("click", () => {
-    const on = tx.getAttribute("aria-pressed") !== "true";
-    tx.setAttribute("aria-pressed", String(on));
-    tx.textContent = on ? "질감 끄기" : "질감 켜기";
-    ["pv-revenue", "pv-dau", "pv-rank", "pv-stack", "pv-share"].forEach(id => {
-      Armatura.chart.update(document.getElementById(id), { texture: on });
-    });
-  });
-</script>
 </body>
 </html>

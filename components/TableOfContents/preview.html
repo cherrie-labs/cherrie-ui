@@ -24,56 +24,56 @@
 </head>
 <body class="ui-root">
 <div class="pv-stack">
-  <section>
+  <section data-example="넓은 폭" data-example-note="본문 옆에 붙이는 배치는 쪽 틀(ui-page[data-frame=&quot;read&quot;])이 준다. 미리보기는 높이 320px 스크롤 상자 안에 본문과 목차를 두 열로 놓았다">
     <div class="pv-cap">넓은 폭 — 본문 옆에 붙어 따라온다. 상자 안을 스크롤하면 지금 절이 바뀐다</div>
-    <div class="pv-page" id="pv-scroll">
-      <article class="pv-article">
-        <section><h2 class="ui-heading ui-heading--2" id="pv-color">색 — 두 층</h2><p class="ui-text">토큰은 두 층이다. 원시 팔레트(<code class="ui-code">neutral-*</code>, <code class="ui-code">brand-*</code>)는 값을 담고, 의미 토큰(<code class="ui-code">bg</code>, <code class="ui-code">surface</code>, <code class="ui-code">text</code>)은 쓰임을 담는다.</p>
-          <h3 class="ui-heading ui-heading--3" id="pv-status">상태 색</h3><p class="ui-text">색 하나에 뜻 하나다.</p></section>
-        <section><h2 class="ui-heading ui-heading--2" id="pv-type">글자</h2><p class="ui-text">세 역할이다. 제목·큰 숫자는 <code class="ui-code">font-display</code>, 본문은 <code class="ui-code">font-sans</code>, 코드는 <code class="ui-code">font-mono</code>다.</p></section>
-        <section><h2 class="ui-heading ui-heading--2" id="pv-space">간격 — 두 단계 리듬</h2><p class="ui-text">간격은 <code class="ui-code">space-*</code>에서 고른다. 원시 px를 새로 만들지 않는다.</p></section>
-        <section><h2 class="ui-heading ui-heading--2" id="pv-align">정렬 — 선을 잇는다</h2><p class="ui-text">상단 막대의 제목과 본문의 제목은 같은 세로선에서 시작한다.</p></section>
-        <section><h2 class="ui-heading ui-heading--2" id="pv-shape">모양 — 모양 하나에 뜻 하나</h2><p class="ui-text">모서리·높이·테두리가 그 요소가 누르는 것인지 읽는 것인지를 말한다.</p></section>
+    <div class="pv-page" id="toc-scroll" data-example-unwrap>
+      <article class="pv-article ui-stack ui-stack--24">
+        <section><h2 class="ui-heading ui-heading--2" id="toc-color">색 — 두 층</h2><p class="ui-text">토큰은 두 층이다. 원시 팔레트(<code class="ui-code">neutral-*</code>, <code class="ui-code">brand-*</code>)는 값을 담고, 의미 토큰(<code class="ui-code">bg</code>, <code class="ui-code">surface</code>, <code class="ui-code">text</code>)은 쓰임을 담는다.</p>
+          <h3 class="ui-heading ui-heading--3" id="toc-status">상태 색</h3><p class="ui-text">색 하나에 뜻 하나다.</p></section>
+        <section><h2 class="ui-heading ui-heading--2" id="toc-type">글자</h2><p class="ui-text">세 역할이다. 제목·큰 숫자는 <code class="ui-code">font-display</code>, 본문은 <code class="ui-code">font-sans</code>, 코드는 <code class="ui-code">font-mono</code>다.</p></section>
+        <section><h2 class="ui-heading ui-heading--2" id="toc-space">간격 — 두 단계 리듬</h2><p class="ui-text">간격은 <code class="ui-code">space-*</code>에서 고른다. 원시 px를 새로 만들지 않는다.</p></section>
+        <section><h2 class="ui-heading ui-heading--2" id="toc-align">정렬 — 선을 잇는다</h2><p class="ui-text">상단 막대의 제목과 본문의 제목은 같은 세로선에서 시작한다.</p></section>
+        <section><h2 class="ui-heading ui-heading--2" id="toc-shape">모양 — 모양 하나에 뜻 하나</h2><p class="ui-text">모서리·높이·테두리가 그 요소가 누르는 것인지 읽는 것인지를 말한다.</p></section>
       </article>
-      <nav class="ui-toc ui-toc--sticky" data-ui="toc" data-scroll-target="pv-scroll" data-offset="24" aria-label="이 쪽 목차">
+      <nav class="ui-toc ui-toc--sticky" data-ui="toc" data-scroll-target="toc-scroll" data-offset="24" aria-label="이 쪽 목차">
         <p class="ui-toc__title">이 쪽 목차</p>
         <ol class="ui-toc__list">
-          <li><a class="ui-toc__link" href="#pv-color">색 — 두 층</a>
-            <ol class="ui-toc__list"><li><a class="ui-toc__link" href="#pv-status">상태 색</a></li></ol></li>
-          <li><a class="ui-toc__link" href="#pv-type">글자</a></li>
-          <li><a class="ui-toc__link" href="#pv-space">간격 — 두 단계 리듬</a></li>
-          <li><a class="ui-toc__link" href="#pv-align">정렬 — 선을 잇는다</a></li>
-          <li><a class="ui-toc__link" href="#pv-shape">모양 — 모양 하나에 뜻 하나</a></li>
+          <li><a class="ui-toc__link" href="#toc-color">색 — 두 층</a>
+            <ol class="ui-toc__list"><li><a class="ui-toc__link" href="#toc-status">상태 색</a></li></ol></li>
+          <li><a class="ui-toc__link" href="#toc-type">글자</a></li>
+          <li><a class="ui-toc__link" href="#toc-space">간격 — 두 단계 리듬</a></li>
+          <li><a class="ui-toc__link" href="#toc-align">정렬 — 선을 잇는다</a></li>
+          <li><a class="ui-toc__link" href="#toc-shape">모양 — 모양 하나에 뜻 하나</a></li>
         </ol>
       </nav>
     </div>
   </section>
-  <section class="pv-narrow">
+  <section class="pv-narrow" data-example="좁은 폭 · 접힘">
     <div class="pv-cap">좁은 폭 — 본문 위의 접힌 단추(ui-toc--fold). 누르면 펼쳐진다</div>
     <nav class="ui-toc ui-toc--fold" data-ui="toc" aria-label="이 쪽 목차 (접힘)">
       <p class="ui-toc__title">이 쪽 목차</p>
       <ol class="ui-toc__list">
-        <li><a class="ui-toc__link" href="#pv-color">색 — 두 층</a></li>
-        <li><a class="ui-toc__link" href="#pv-type">글자</a></li>
-        <li><a class="ui-toc__link" href="#pv-space">간격 — 두 단계 리듬</a></li>
+        <li><a class="ui-toc__link" href="#toc-color">색 — 두 층</a></li>
+        <li><a class="ui-toc__link" href="#toc-type">글자</a></li>
+        <li><a class="ui-toc__link" href="#toc-space">간격 — 두 단계 리듬</a></li>
       </ol>
     </nav>
   </section>
-  <section class="pv-narrow">
+  <section class="pv-narrow" data-example="좁은 폭 · 펼침">
     <div class="pv-cap">좁은 폭 — 펼친 모습</div>
-    <nav class="ui-toc ui-toc--fold" data-ui="toc" id="pv-open" aria-label="이 쪽 목차 (펼침)">
+    <nav class="ui-toc ui-toc--fold" data-ui="toc" id="toc-open" aria-label="이 쪽 목차 (펼침)">
       <p class="ui-toc__title">이 쪽 목차</p>
       <ol class="ui-toc__list">
-        <li><a class="ui-toc__link" href="#pv-color">색 — 두 층</a></li>
-        <li><a class="ui-toc__link" href="#pv-type">글자</a></li>
-        <li><a class="ui-toc__link" href="#pv-space">간격 — 두 단계 리듬</a></li>
+        <li><a class="ui-toc__link" href="#toc-color">색 — 두 층</a></li>
+        <li><a class="ui-toc__link" href="#toc-type">글자</a></li>
+        <li><a class="ui-toc__link" href="#toc-space">간격 — 두 단계 리듬</a></li>
       </ol>
     </nav>
+    <script data-example-script>
+    /* 좁은 폭에서 목차를 펼친 채로 보인다. 행동이 붙은 뒤(load) 연다 */
+    window.addEventListener("load", () => Armatura.toc.open("toc-open"));
+    </script>
   </section>
 </div>
-<script>
-  /* 펼친 모습 견본: 행동이 붙은 뒤 연다 */
-  window.addEventListener("load", () => { Armatura.toc.open("pv-open"); });
-</script>
 </body>
 </html>

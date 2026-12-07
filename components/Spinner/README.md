@@ -37,7 +37,23 @@
 - 글자 없이 스피너만 둘 때는 `ui-sr-only` 글자를 함께 둔다.
 - 스피너 아이콘에는 `aria-hidden="true"`를 단다.
 
+```html
+<span role="status">
+  <span class="ui-spinner ui-spinner--lg" aria-hidden="true"></span>
+  <span class="ui-sr-only">불러오는 중</span>
+</span>
+```
+
 ## 하지 말 것
 
-- 오래 걸리는 일에 스피너만 두지 않는다. 진행률을 알면 `Progress`를 쓴다.
 - 한 화면에 스피너를 여러 개 흩뿌리지 않는다.
+- 오래 걸리는 일에 스피너만 두지 않는다. 진행률을 알면 `Progress`를 쓴다.
+
+```html
+<div class="ui-grid ui-grid--3 ui-grid--gap-8" style="inline-size: min(100%, 240px)">
+  <div class="ui-card"><div class="ui-card__body"><span class="ui-spinner" aria-hidden="true"></span></div></div>
+  <div class="ui-card"><div class="ui-card__body"><span class="ui-spinner" aria-hidden="true"></span></div></div>
+  <div class="ui-card"><div class="ui-card__body"><span class="ui-spinner" aria-hidden="true"></span></div></div>
+</div>
+```
+

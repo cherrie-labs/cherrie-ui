@@ -21,54 +21,108 @@
 <body class="ui-root">
 <div class="pv-grid">
 
-  <section>
+  <section data-example="많이 고른 칸">
     <p class="pv-cap">눌러 보기 — 다섯 개를 골라 두었습니다. 칸을 벗어나면 「+2」로 줄어듭니다.</p>
     <div class="ui-field">
       <label class="ui-field__label" for="ms-skill">기술 스택</label>
       <div class="ui-multi-select" data-ui="multi-select" data-name="skills" data-max-visible="3" id="ms-skill-root">
         <div class="ui-multi-select__control"><div class="ui-multi-select__tags"><input class="ui-multi-select__input" id="ms-skill" type="text" placeholder="기술을 검색합니다" aria-describedby="ms-skill-help"></div></div>
+        <select class="ui-multi-select__source" hidden multiple>
+          <option value="typescript" data-meta="웹" selected>TypeScript</option>
+          <option value="javascript" data-meta="웹">JavaScript</option>
+          <option value="python" selected>Python</option>
+          <option value="go" selected>Go</option>
+          <option value="rust">Rust</option>
+          <option value="java">Java</option>
+          <option value="kotlin">Kotlin</option>
+          <option value="swift">Swift</option>
+          <option value="sql" selected>SQL</option>
+          <option value="graphql">GraphQL</option>
+          <option value="docker" data-meta="인프라" selected>Docker</option>
+          <option value="kubernetes" data-meta="인프라">Kubernetes</option>
+        </select>
       </div>
       <div class="ui-field__help" id="ms-skill-help">입력 칸이 비었을 때 Backspace로 마지막 태그를 지웁니다.</div>
     </div>
     <div class="pv-out" id="out-skill" role="status"></div>
   </section>
 
-  <section>
+  <section data-example="최대 개수">
     <p class="pv-cap">눌러 보기 — 최대 3개. 다 고르면 나머지는 꺼집니다.</p>
     <div class="ui-field">
       <label class="ui-field__label" for="ms-team">참여 팀</label>
       <div class="ui-multi-select" data-ui="multi-select" data-name="teams" data-max="3" id="ms-team-root">
         <div class="ui-multi-select__control"><div class="ui-multi-select__tags"><input class="ui-multi-select__input" id="ms-team" type="text" placeholder="팀을 고릅니다" aria-describedby="ms-team-help"></div></div>
+        <select class="ui-multi-select__source" hidden multiple>
+          <option value="t0">디자인</option>
+          <option value="t1">프론트엔드</option>
+          <option value="t2">백엔드</option>
+          <option value="t3">데이터</option>
+          <option value="t4">제품</option>
+          <option value="t5">운영</option>
+          <option value="t6">보안</option>
+          <option value="t7">고객 지원</option>
+        </select>
       </div>
       <div class="ui-field__help" id="ms-team-help">최대 3개까지 고를 수 있습니다.</div>
     </div>
     <div class="pv-out" id="out-team" role="status"></div>
   </section>
 
-  <section>
+  <section data-example="오류">
     <p class="pv-cap">오류</p>
     <div class="ui-field">
       <label class="ui-field__label" for="ms-err">알림 받을 팀</label>
       <div class="ui-multi-select" data-ui="multi-select" id="ms-err-root">
         <div class="ui-multi-select__control"><div class="ui-multi-select__tags"><input class="ui-multi-select__input" id="ms-err" type="text" placeholder="팀을 고릅니다" aria-invalid="true" aria-describedby="ms-err-msg"></div></div>
+        <select class="ui-multi-select__source" hidden multiple>
+          <option value="t0">디자인</option>
+          <option value="t1">프론트엔드</option>
+          <option value="t2">백엔드</option>
+          <option value="t3">데이터</option>
+          <option value="t4">제품</option>
+          <option value="t5">운영</option>
+          <option value="t6">보안</option>
+          <option value="t7">고객 지원</option>
+        </select>
       </div>
       <div class="ui-field__error" id="ms-err-msg"><i class="ui-icon" data-icon="warning-circle"></i><span>알림 받을 팀을 한 곳 이상 골라 주세요.</span></div>
     </div>
   </section>
 
-  <section>
+  <section data-example="꺼짐 · 읽기 전용">
     <p class="pv-cap">꺼짐 · 읽기 전용</p>
     <div class="pv-stack">
       <div class="ui-field">
         <label class="ui-field__label" for="ms-dis">참여 팀</label>
         <div class="ui-multi-select" data-ui="multi-select" id="ms-dis-root">
           <div class="ui-multi-select__control"><div class="ui-multi-select__tags"><input class="ui-multi-select__input" id="ms-dis" type="text" disabled placeholder="지금은 고를 수 없습니다"></div></div>
+          <select class="ui-multi-select__source" hidden multiple>
+            <option value="t0" selected>디자인</option>
+            <option value="t1">프론트엔드</option>
+            <option value="t2" selected>백엔드</option>
+            <option value="t3">데이터</option>
+            <option value="t4">제품</option>
+            <option value="t5">운영</option>
+            <option value="t6">보안</option>
+            <option value="t7">고객 지원</option>
+          </select>
         </div>
       </div>
       <div class="ui-field">
         <label class="ui-field__label" for="ms-ro">참여 팀</label>
         <div class="ui-multi-select" data-ui="multi-select" id="ms-ro-root">
           <div class="ui-multi-select__control"><div class="ui-multi-select__tags"><input class="ui-multi-select__input" id="ms-ro" type="text" readonly></div></div>
+          <select class="ui-multi-select__source" hidden multiple>
+            <option value="t0">디자인</option>
+            <option value="t1" selected>프론트엔드</option>
+            <option value="t2">백엔드</option>
+            <option value="t3" selected>데이터</option>
+            <option value="t4">제품</option>
+            <option value="t5" selected>운영</option>
+            <option value="t6" selected>보안</option>
+            <option value="t7">고객 지원</option>
+          </select>
         </div>
       </div>
     </div>
@@ -77,26 +131,8 @@
 <div class="pv-pad"></div>
 <script>
 (() => {
-  const SKILLS = ["TypeScript", "JavaScript", "Python", "Go", "Rust", "Java", "Kotlin", "Swift", "SQL", "GraphQL", "Docker", "Kubernetes"].map(s => ({
-    value: s.toLowerCase(),
-    label: s,
-    meta: /^(TypeScript|JavaScript)$/.test(s) ? "웹" : /^(Docker|Kubernetes)$/.test(s) ? "인프라" : ""
-  }));
-  const TEAMS = ["디자인", "프론트엔드", "백엔드", "데이터", "제품", "운영", "보안", "고객 지원"].map((s, i) => ({
-    value: `t${i}`,
-    label: s
-  }));
+  /* 미리보기 결과 칸: 고른 값을 적는다 */
   const out = (id, t) => { document.getElementById(id).textContent = t; };
-
-  Armatura.multiSelect.setOptions("ms-skill-root", SKILLS);
-  Armatura.multiSelect.setValue("ms-skill-root", ["typescript", "python", "go", "sql", "docker"]);
-  Armatura.multiSelect.setOptions("ms-team-root", TEAMS);
-  Armatura.multiSelect.setOptions("ms-err-root", TEAMS);
-  Armatura.multiSelect.setOptions("ms-dis-root", TEAMS);
-  Armatura.multiSelect.setValue("ms-dis-root", ["t0", "t2"]);
-  Armatura.multiSelect.setOptions("ms-ro-root", TEAMS);
-  Armatura.multiSelect.setValue("ms-ro-root", ["t1", "t3", "t5", "t6"]);
-
   document.getElementById("ms-skill-root").addEventListener("ui-multi-select:change", e => {
     out("out-skill", `고른 값 ${e.detail.values.length}개: ${e.detail.options.map(o => o.label).join(", ")}`);
   });

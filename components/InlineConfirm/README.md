@@ -43,6 +43,18 @@
 
 ## 하지 말 것
 
-- 무거운 삭제(계정·데이터 파기)를 이 상자로 묻지 않는다. 그것은 `Dialog`다.
 - 확인 상자 안에 입력 칸을 넣지 않는다. 입력이 필요하면 폼이나 `Dialog`다.
+- 무거운 삭제(계정·데이터 파기)를 이 상자로 묻지 않는다. 그것은 `Dialog`다.
 - 같은 화면에서 확인 상자를 둘 이상 동시에 열어 두지 않는다.
+
+```html
+<div class="ui-inline-confirm__box" role="group" aria-label="연결 해제 확인">
+  <p class="ui-inline-confirm__text">해제 이유를 적어 주세요.</p>
+  <input class="ui-input ui-input--sm" type="text" aria-label="해제 이유">
+  <div class="ui-inline-confirm__actions">
+    <button type="button" class="ui-btn ui-btn--danger ui-btn--sm">연결 해제</button>
+    <button type="button" class="ui-btn ui-btn--text ui-btn--sm">취소</button>
+  </div>
+</div>
+```
+

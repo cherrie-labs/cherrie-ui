@@ -17,13 +17,15 @@
   .pv-title { margin: 0; font: 600 17px/24px var(--font-sans); color: var(--text); }
   /* 390px 휴대폰 화면 폭을 흉내 내는 틀. 표는 자기 폭(600px 미만)으로 쌓기 모양을 고른다 */
   .pv-narrow { width: 390px; max-width: 100%; padding: var(--space-16); border: 1px dashed var(--border-strong); border-radius: var(--radius-lg); box-sizing: border-box; }
+  .pv-dcap { margin: 0; font: 500 var(--type-caption-size)/var(--type-caption-line) var(--font-sans); color: var(--text-3); }
+  .pv-dset { display: grid; gap: var(--space-8); min-width: 0; background: var(--bg); }
 </style>
 </head>
 <body class="ui-root">
 <div class="pv-stack">
 
 <!-- 1. 클라이언트 모드 -->
-<section class="pv-set" aria-labelledby="pv-t1">
+<section class="pv-set" aria-labelledby="pv-t1" data-example="클라이언트 모드">
   <h2 class="pv-title" id="pv-t1">클라이언트 모드 — 팀원 37명</h2>
   <span class="pv-cap">머리를 눌러 정렬하고, 검색·필터·체크·열 보이기·행 높이·쪽 넘기기를 모두 눌러 볼 수 있습니다. 행을 누르면 아래 칸에 이벤트가 찍힙니다.</span>
   <div class="ui-datatable" id="dt-client" data-ui="datatable" data-size="10" data-row-open>
@@ -110,10 +112,70 @@
     <div class="ui-sr-only" role="status" aria-live="polite" data-dt="live"></div>
   </div>
   <p class="pv-out" id="dt-out" role="log" aria-label="이벤트 기록">이벤트가 여기에 찍힙니다.</p>
+  <script data-example-script>
+  (() => {
+    /* 고정 데이터(난수 없음) — 이름, 메일 아이디 */
+    const PEOPLE = "김하늘 haneul.kim|박서준 seojun.park|이도윤 doyun.lee|최유진 yujin.choi|정민재 minjae.jung|강서연 seoyeon.kang|조현우 hyunwoo.cho|윤지아 jia.yoon|장예준 yejun.jang|임수빈 subin.lim|한지호 jiho.han|오채원 chaewon.oh|서민준 minjun.seo|신하은 haeun.shin|권태양 taeyang.kwon|황소율 soyul.hwang|안주원 juwon.ahn|송다인 dain.song|류시우 siwoo.ryu|전아린 arin.jeon|홍지훈 jihoon.hong|문서아 seoa.moon|양준혁 junhyeok.yang|배나윤 nayoon.bae|백도현 dohyun.baek|허은서 eunseo.heo|남건우 geonwoo.nam|심하린 harin.sim|노지안 jian.no|하준서 junseo.ha|곽수아 sua.kwak|성민석 minseok.seong|차예린 yerin.cha|주태오 taeo.joo|우서진 seojin.woo|구하윤 hayoon.koo|민재희 jaehee.min".split("|");
+    const ROLES = ["관리자", "편집자", "보기 전용"];
+    const BASE = Date.UTC(2026, 9, 17, 7, 46); /* 10-17 16:46 (KST) */
+    const S = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+
+    function build() {
+      return PEOPLE.map((s, i) => {
+        const p = s.split(" ");
+        const status = i % 7 === 3 ? "초대 대기" : i % 11 === 5 ? "정지" : "활성";
+        const ts = status === "초대 대기" ? 0 : BASE - ((i * i * 37 + i * 911) % 20000) * 60000;
+        return { key: `u${i + 1}`, name: p[0], email: `${p[1]}@example.com`, role: ROLES[(i * 7 + 1) % 5 % 3], status, ts, projects: status === "초대 대기" ? 0 : (i * 5 + 3) % 19 };
+      });
+    }
+    function two(n) { return n < 10 ? `0${n}` : String(n); }
+    function when(ts) {
+      if (!ts) return "—";
+      const d = new Date(ts + 9 * 3600000);
+      return `${two(d.getUTCMonth() + 1)}-${two(d.getUTCDate())} ${two(d.getUTCHours())}:${two(d.getUTCMinutes())}`;
+    }
+    const BADGE = { "활성": "success", "초대 대기": "warning", "정지": "danger" };
+    function check(label) {
+      return `<label class="ui-check"><input type="checkbox" aria-label="${label} 선택"><span class="ui-check__box"><svg class="ui-check__tick" ${S}><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" ${S}><line x1="5" y1="12" x2="19" y2="12"/></svg></span></label>`;
+    }
+    function fullRow(p) {
+      const id = `m-${p.key}`;
+      return `<tr data-key="${p.key}"><td class="ui-table__select">${check(p.name)}</td><td><button type="button" class="ui-table__expand" aria-expanded="false" aria-controls="d-${p.key}" aria-label="${p.name} 자세히 보기"><i class="ui-icon" data-icon="caret-right"></i></button></td><td data-col="name" data-value="${p.name}"><span class="ui-table__primary">${p.name}</span><span class="ui-table__sub">${p.email}</span></td><td data-col="role" data-value="${p.role}"><span class="ui-tag">${p.role}</span></td><td data-col="status" data-value="${p.status}"><span class="ui-badge ui-badge--${BADGE[p.status]}"><span class="ui-badge__dot"></span>${p.status}</span></td><td data-col="seen" data-value="${p.ts}">${when(p.ts)}</td><td class="ui-table__num" data-col="projects" data-value="${p.projects}">${p.projects}</td><td class="ui-table__actions"><div class="ui-menu-anchor"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui="menu" aria-controls="${id}" aria-label="${p.name} 동작"><i class="ui-icon" data-icon="dots-three-vertical"></i></button><div class="ui-menu ui-menu--end" id="${id}" popover><button type="button" class="ui-menu__item" role="menuitem" data-value="edit"><span class="ui-menu__text">역할 바꾸기</span></button><button type="button" class="ui-menu__item" role="menuitem" data-value="resend"><span class="ui-menu__text">초대 다시 보내기</span></button><hr class="ui-menu__sep" role="separator"><button type="button" class="ui-menu__item ui-menu__item--danger" role="menuitem" data-value="remove"><span class="ui-menu__text">팀에서 내보내기</span></button></div></div></td></tr><tr class="ui-table__detail" data-detail-for="${p.key}" id="d-${p.key}"><td colspan="8">${p.name}님은 ${p.projects}개 프로젝트에 참여하고 있습니다. 초대 메일: ${p.email}</td></tr>`;
+    }
+    /* 기록 칸(id 로 찾는다)이 있으면 이벤트를 찍는다. 제품 코드에서는 이 자리에 화면 동작을 둔다 */
+    function log(id, text) { const out = document.getElementById(id); if (out) out.textContent = text; }
+    const client = document.getElementById("dt-client");
+    let all = build();
+    function load(list) { Armatura.datatable.setRows(client, list.map(fullRow).join("")); }
+    load(all);
+    ["select", "bulk", "open", "sort", "search", "page"].forEach(n => {
+      client.addEventListener(`ui-datatable:${n}`, e => {
+        const d = e.detail || {};
+        const txt = n === "open" ? d.key : JSON.stringify(d.keys || d);
+        log("dt-out", `ui-datatable:${n} ${txt}`);
+      });
+    });
+    client.addEventListener("ui-datatable:bulk", e => {
+      if (e.detail.action !== "remove") return;
+      const gone = {};
+      e.detail.keys.forEach(k => { gone[k] = 1; });
+      all = all.filter(p => !gone[p.key]);
+      Armatura.datatable.clearSelection(client);
+      load(all);
+      log("dt-out", `삭제한 뒤 ${all.length}명 남았습니다.`);
+    });
+    client.addEventListener("ui-menu:select", e => {
+      if (e.target.hasAttribute("data-dt-columns")) return;
+      const tr = e.target.closest("tr");
+      log("dt-out", `행 동작 ${e.detail.value} — ${tr ? tr.getAttribute("data-key") : ""}`);
+    });
+    document.getElementById("dt-invite").addEventListener("click", () => { log("dt-out", "팀원 초대 단추를 눌렀습니다."); });
+  })();
+  </script>
 </section>
 
 <!-- 2. 서버 모드 -->
-<section class="pv-set" aria-labelledby="pv-t2">
+<section class="pv-set" aria-labelledby="pv-t2" data-example="서버 모드">
   <h2 class="pv-title" id="pv-t2">서버 모드 — 가짜 서버 응답 600ms</h2>
   <span class="pv-cap">정렬·검색·쪽 이동을 표가 직접 하지 않고 이벤트만 냅니다. 이 시연은 이벤트마다 600ms 스켈레톤을 보이고 결과를 넣습니다.</span>
   <div class="ui-datatable" id="dt-server" data-ui="datatable" data-mode="server" data-size="5" data-total="37">
@@ -164,10 +226,68 @@
     <div class="ui-sr-only" role="status" aria-live="polite" data-dt="live"></div>
   </div>
   <p class="pv-out" id="dt-out-s" role="log" aria-label="서버 요청 기록">요청이 여기에 찍힙니다.</p>
+  <script data-example-script>
+  (() => {
+    /* 고정 데이터(난수 없음) — 이름, 메일 아이디 */
+    const PEOPLE = "김하늘 haneul.kim|박서준 seojun.park|이도윤 doyun.lee|최유진 yujin.choi|정민재 minjae.jung|강서연 seoyeon.kang|조현우 hyunwoo.cho|윤지아 jia.yoon|장예준 yejun.jang|임수빈 subin.lim|한지호 jiho.han|오채원 chaewon.oh|서민준 minjun.seo|신하은 haeun.shin|권태양 taeyang.kwon|황소율 soyul.hwang|안주원 juwon.ahn|송다인 dain.song|류시우 siwoo.ryu|전아린 arin.jeon|홍지훈 jihoon.hong|문서아 seoa.moon|양준혁 junhyeok.yang|배나윤 nayoon.bae|백도현 dohyun.baek|허은서 eunseo.heo|남건우 geonwoo.nam|심하린 harin.sim|노지안 jian.no|하준서 junseo.ha|곽수아 sua.kwak|성민석 minseok.seong|차예린 yerin.cha|주태오 taeo.joo|우서진 seojin.woo|구하윤 hayoon.koo|민재희 jaehee.min".split("|");
+    const ROLES = ["관리자", "편집자", "보기 전용"];
+    const BASE = Date.UTC(2026, 9, 17, 7, 46); /* 10-17 16:46 (KST) */
+    const S = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+
+    function build() {
+      return PEOPLE.map((s, i) => {
+        const p = s.split(" ");
+        const status = i % 7 === 3 ? "초대 대기" : i % 11 === 5 ? "정지" : "활성";
+        const ts = status === "초대 대기" ? 0 : BASE - ((i * i * 37 + i * 911) % 20000) * 60000;
+        return { key: `u${i + 1}`, name: p[0], email: `${p[1]}@example.com`, role: ROLES[(i * 7 + 1) % 5 % 3], status, ts, projects: status === "초대 대기" ? 0 : (i * 5 + 3) % 19 };
+      });
+    }
+    function two(n) { return n < 10 ? `0${n}` : String(n); }
+    function when(ts) {
+      if (!ts) return "—";
+      const d = new Date(ts + 9 * 3600000);
+      return `${two(d.getUTCMonth() + 1)}-${two(d.getUTCDate())} ${two(d.getUTCHours())}:${two(d.getUTCMinutes())}`;
+    }
+    const BADGE = { "활성": "success", "초대 대기": "warning", "정지": "danger" };
+    function check(label) {
+      return `<label class="ui-check"><input type="checkbox" aria-label="${label} 선택"><span class="ui-check__box"><svg class="ui-check__tick" ${S}><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" ${S}><line x1="5" y1="12" x2="19" y2="12"/></svg></span></label>`;
+    }
+    function serverRow(p) {
+      return `<tr data-key="${p.key}"><td class="ui-table__select">${check(p.name)}</td><td data-col="name"><span class="ui-table__primary">${p.name}</span><span class="ui-table__sub">${p.email}</span></td><td data-col="role"><span class="ui-tag">${p.role}</span></td><td class="ui-table__num" data-col="projects">${p.projects}</td></tr>`;
+    }
+    /* 기록 칸(id 로 찾는다)이 있으면 이벤트를 찍는다. 제품 코드에서는 이 자리에 화면 동작을 둔다 */
+    function log(id, text) { const out = document.getElementById(id); if (out) out.textContent = text; }
+    const server = document.getElementById("dt-server");
+    const all = build();
+    /* 가짜 서버: 정렬·검색·쪽 상태를 들고 있다가 600ms 뒤 결과를 돌려준다 */
+    const q = { key: "", dir: "none", q: "", page: 1, size: 5 };
+    function fetchRows() {
+      Armatura.datatable.setLoading(server, true);
+      log("dt-out-s", `요청 ${JSON.stringify(q)}`);
+      setTimeout(() => {
+        let list = all.filter(p => !q.q || (p.name + p.email).includes(q.q));
+        if (q.key && q.dir !== "none") {
+          const s = q.dir === "asc" ? 1 : -1;
+          list = list.slice().sort((a, b) => {
+            const r = q.key === "name" ? a.name.localeCompare(b.name, "ko") : a.projects - b.projects;
+            return r * s;
+          });
+        }
+        const rows = list.slice((q.page - 1) * q.size, q.page * q.size);
+        Armatura.datatable.setRows(server, rows.map(serverRow).join(""), { total: list.length, page: q.page });
+        log("dt-out-s", `응답 ${rows.length}행 / 전체 ${list.length}건`);
+      }, 600);
+    }
+    server.addEventListener("ui-datatable:sort", e => { q.key = e.detail.key; q.dir = e.detail.dir; q.page = 1; fetchRows(); });
+    server.addEventListener("ui-datatable:search", e => { q.q = e.detail.q; q.page = 1; fetchRows(); });
+    server.addEventListener("ui-datatable:page", e => { q.page = e.detail.page; q.size = e.detail.size; fetchRows(); });
+    fetchRows();
+  })();
+  </script>
 </section>
 
 <!-- 3. 좁은 폭 -->
-<section class="pv-set" aria-labelledby="pv-t3">
+<section class="pv-set" aria-labelledby="pv-t3" data-example="390px 틀">
   <h2 class="pv-title" id="pv-t3">390px 틀 — 행을 목록 모양으로 쌓는다</h2>
   <span class="pv-cap">1행은 이름(title)과 상태(end), 2행은 역할 · 마지막 접속(meta)입니다. 행에 초점을 두고 ↑↓ Home End로 옮기고, Enter로 엽니다. 한 번 열면 ↑↓이 연 행을 따라 바꿉니다.</span>
   <div class="pv-narrow">
@@ -206,124 +326,60 @@
     </div>
     <p class="pv-out" id="dt-out-n" role="log" aria-label="좁은 폭 이벤트 기록">연 행이 여기에 찍힙니다.</p>
   </div>
-</section>
+  <script data-example-script>
+  (() => {
+    /* 고정 데이터(난수 없음) — 이름, 메일 아이디 */
+    const PEOPLE = "김하늘 haneul.kim|박서준 seojun.park|이도윤 doyun.lee|최유진 yujin.choi|정민재 minjae.jung|강서연 seoyeon.kang|조현우 hyunwoo.cho|윤지아 jia.yoon|장예준 yejun.jang|임수빈 subin.lim|한지호 jiho.han|오채원 chaewon.oh|서민준 minjun.seo|신하은 haeun.shin|권태양 taeyang.kwon|황소율 soyul.hwang|안주원 juwon.ahn|송다인 dain.song|류시우 siwoo.ryu|전아린 arin.jeon|홍지훈 jihoon.hong|문서아 seoa.moon|양준혁 junhyeok.yang|배나윤 nayoon.bae|백도현 dohyun.baek|허은서 eunseo.heo|남건우 geonwoo.nam|심하린 harin.sim|노지안 jian.no|하준서 junseo.ha|곽수아 sua.kwak|성민석 minseok.seong|차예린 yerin.cha|주태오 taeo.joo|우서진 seojin.woo|구하윤 hayoon.koo|민재희 jaehee.min".split("|");
+    const ROLES = ["관리자", "편집자", "보기 전용"];
+    const BASE = Date.UTC(2026, 9, 17, 7, 46); /* 10-17 16:46 (KST) */
+    const S = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
 
-</div>
-<script>
-(() => {
-  /* 고정 데이터(난수 없음) — 이름, 메일 아이디 */
-  const PEOPLE = "김하늘 haneul.kim|박서준 seojun.park|이도윤 doyun.lee|최유진 yujin.choi|정민재 minjae.jung|강서연 seoyeon.kang|조현우 hyunwoo.cho|윤지아 jia.yoon|장예준 yejun.jang|임수빈 subin.lim|한지호 jiho.han|오채원 chaewon.oh|서민준 minjun.seo|신하은 haeun.shin|권태양 taeyang.kwon|황소율 soyul.hwang|안주원 juwon.ahn|송다인 dain.song|류시우 siwoo.ryu|전아린 arin.jeon|홍지훈 jihoon.hong|문서아 seoa.moon|양준혁 junhyeok.yang|배나윤 nayoon.bae|백도현 dohyun.baek|허은서 eunseo.heo|남건우 geonwoo.nam|심하린 harin.sim|노지안 jian.no|하준서 junseo.ha|곽수아 sua.kwak|성민석 minseok.seong|차예린 yerin.cha|주태오 taeo.joo|우서진 seojin.woo|구하윤 hayoon.koo|민재희 jaehee.min".split("|");
-  const ROLES = ["관리자", "편집자", "보기 전용"];
-  const BASE = Date.UTC(2026, 9, 17, 7, 46); /* 10-17 16:46 (KST) */
-  const S = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
-
-  function build() {
-    return PEOPLE.map((s, i) => {
-      const p = s.split(" ");
-      const status = i % 7 === 3 ? "초대 대기" : i % 11 === 5 ? "정지" : "활성";
-      const ts = status === "초대 대기" ? 0 : BASE - ((i * i * 37 + i * 911) % 20000) * 60000;
-      return { key: `u${i + 1}`, name: p[0], email: `${p[1]}@example.com`, role: ROLES[(i * 7 + 1) % 5 % 3], status, ts, projects: status === "초대 대기" ? 0 : (i * 5 + 3) % 19 };
-    });
-  }
-  function two(n) { return n < 10 ? `0${n}` : String(n); }
-  function when(ts) {
-    if (!ts) return "—";
-    const d = new Date(ts + 9 * 3600000);
-    return `${two(d.getUTCMonth() + 1)}-${two(d.getUTCDate())} ${two(d.getUTCHours())}:${two(d.getUTCMinutes())}`;
-  }
-  const BADGE = { "활성": "success", "초대 대기": "warning", "정지": "danger" };
-  function check(label) {
-    return `<label class="ui-check"><input type="checkbox" aria-label="${label} 선택"><span class="ui-check__box"><svg class="ui-check__tick" ${S}><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" ${S}><line x1="5" y1="12" x2="19" y2="12"/></svg></span></label>`;
-  }
-  function fullRow(p) {
-    const id = `m-${p.key}`;
-    return `<tr data-key="${p.key}"><td class="ui-table__select">${check(p.name)}</td><td><button type="button" class="ui-table__expand" aria-expanded="false" aria-controls="d-${p.key}" aria-label="${p.name} 자세히 보기"><i class="ui-icon" data-icon="caret-right"></i></button></td><td data-col="name" data-value="${p.name}"><span class="ui-table__primary">${p.name}</span><span class="ui-table__sub">${p.email}</span></td><td data-col="role" data-value="${p.role}"><span class="ui-tag">${p.role}</span></td><td data-col="status" data-value="${p.status}"><span class="ui-badge ui-badge--${BADGE[p.status]}"><span class="ui-badge__dot"></span>${p.status}</span></td><td data-col="seen" data-value="${p.ts}">${when(p.ts)}</td><td class="ui-table__num" data-col="projects" data-value="${p.projects}">${p.projects}</td><td class="ui-table__actions"><div class="ui-menu-anchor"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui="menu" aria-controls="${id}" aria-label="${p.name} 동작"><i class="ui-icon" data-icon="dots-three-vertical"></i></button><div class="ui-menu ui-menu--end" id="${id}" popover><button type="button" class="ui-menu__item" role="menuitem" data-value="edit"><span class="ui-menu__text">역할 바꾸기</span></button><button type="button" class="ui-menu__item" role="menuitem" data-value="resend"><span class="ui-menu__text">초대 다시 보내기</span></button><hr class="ui-menu__sep" role="separator"><button type="button" class="ui-menu__item ui-menu__item--danger" role="menuitem" data-value="remove"><span class="ui-menu__text">팀에서 내보내기</span></button></div></div></td></tr><tr class="ui-table__detail" data-detail-for="${p.key}" id="d-${p.key}"><td colspan="8">${p.name}님은 ${p.projects}개 프로젝트에 참여하고 있습니다. 초대 메일: ${p.email}</td></tr>`;
-  }
-  function serverRow(p) {
-    return `<tr data-key="${p.key}"><td class="ui-table__select">${check(p.name)}</td><td data-col="name"><span class="ui-table__primary">${p.name}</span><span class="ui-table__sub">${p.email}</span></td><td data-col="role"><span class="ui-tag">${p.role}</span></td><td class="ui-table__num" data-col="projects">${p.projects}</td></tr>`;
-  }
-  function narrowRow(p) {
-    return `<tr data-key="${p.key}"><td data-col="name" data-value="${p.name}"><span class="ui-table__primary">${p.name}</span><span class="ui-table__sub">${p.email}</span></td><td data-col="role" data-value="${p.role}">${p.role}</td><td data-col="status" data-value="${p.status}"><span class="ui-badge ui-badge--${BADGE[p.status]}"><span class="ui-badge__dot"></span>${p.status}</span></td><td data-col="seen" data-value="${p.ts}">${when(p.ts)}</td><td class="ui-table__num" data-col="projects" data-value="${p.projects}">${p.projects}</td></tr>`;
-  }
-  function log(id, text) { document.getElementById(id).textContent = text; }
-
-  function start() {
-    let all = build();
-    const client = document.getElementById("dt-client");
-    const server = document.getElementById("dt-server");
-
-    function load(list) { Armatura.datatable.setRows(client, list.map(fullRow).join("")); }
-    load(all);
-    ["select", "bulk", "open", "sort", "search", "page"].forEach(n => {
-      client.addEventListener(`ui-datatable:${n}`, e => {
-        const d = e.detail || {};
-        const txt = n === "open" ? d.key : JSON.stringify(d.keys || d);
-        log("dt-out", `ui-datatable:${n} ${txt}`);
+    function build() {
+      return PEOPLE.map((s, i) => {
+        const p = s.split(" ");
+        const status = i % 7 === 3 ? "초대 대기" : i % 11 === 5 ? "정지" : "활성";
+        const ts = status === "초대 대기" ? 0 : BASE - ((i * i * 37 + i * 911) % 20000) * 60000;
+        return { key: `u${i + 1}`, name: p[0], email: `${p[1]}@example.com`, role: ROLES[(i * 7 + 1) % 5 % 3], status, ts, projects: status === "초대 대기" ? 0 : (i * 5 + 3) % 19 };
       });
-    });
-    client.addEventListener("ui-datatable:bulk", e => {
-      if (e.detail.action !== "remove") return;
-      const gone = {};
-      e.detail.keys.forEach(k => { gone[k] = 1; });
-      all = all.filter(p => !gone[p.key]);
-      Armatura.datatable.clearSelection(client);
-      load(all);
-      log("dt-out", `삭제한 뒤 ${all.length}명 남았습니다.`);
-    });
-    client.addEventListener("ui-menu:select", e => {
-      if (e.target.hasAttribute("data-dt-columns")) return;
-      const tr = e.target.closest("tr");
-      log("dt-out", `행 동작 ${e.detail.value} — ${tr ? tr.getAttribute("data-key") : ""}`);
-    });
-    document.getElementById("dt-invite").addEventListener("click", () => { log("dt-out", "팀원 초대 단추를 눌렀습니다."); });
-
-    /* 가짜 서버: 정렬·검색·쪽 상태를 들고 있다가 600ms 뒤 결과를 돌려준다 */
-    const q = { key: "", dir: "none", q: "", page: 1, size: 5 };
-    function fetchRows() {
-      Armatura.datatable.setLoading(server, true);
-      log("dt-out-s", `요청 ${JSON.stringify(q)}`);
-      setTimeout(() => {
-        let list = all.filter(p => !q.q || (p.name + p.email).includes(q.q));
-        if (q.key && q.dir !== "none") {
-          const s = q.dir === "asc" ? 1 : -1;
-          list = list.slice().sort((a, b) => {
-            const r = q.key === "name" ? a.name.localeCompare(b.name, "ko") : a.projects - b.projects;
-            return r * s;
-          });
-        }
-        const rows = list.slice((q.page - 1) * q.size, q.page * q.size);
-        Armatura.datatable.setRows(server, rows.map(serverRow).join(""), { total: list.length, page: q.page });
-        log("dt-out-s", `응답 ${rows.length}행 / 전체 ${list.length}건`);
-      }, 600);
     }
-    server.addEventListener("ui-datatable:sort", e => { q.key = e.detail.key; q.dir = e.detail.dir; q.page = 1; fetchRows(); });
-    server.addEventListener("ui-datatable:search", e => { q.q = e.detail.q; q.page = 1; fetchRows(); });
-    server.addEventListener("ui-datatable:page", e => { q.page = e.detail.page; q.size = e.detail.size; fetchRows(); });
-    fetchRows();
-
+    function two(n) { return n < 10 ? `0${n}` : String(n); }
+    function when(ts) {
+      if (!ts) return "—";
+      const d = new Date(ts + 9 * 3600000);
+      return `${two(d.getUTCMonth() + 1)}-${two(d.getUTCDate())} ${two(d.getUTCHours())}:${two(d.getUTCMinutes())}`;
+    }
+    const BADGE = { "활성": "success", "초대 대기": "warning", "정지": "danger" };
+    function check(label) {
+      return `<label class="ui-check"><input type="checkbox" aria-label="${label} 선택"><span class="ui-check__box"><svg class="ui-check__tick" ${S}><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" ${S}><line x1="5" y1="12" x2="19" y2="12"/></svg></span></label>`;
+    }
+    function narrowRow(p) {
+      return `<tr data-key="${p.key}"><td data-col="name" data-value="${p.name}"><span class="ui-table__primary">${p.name}</span><span class="ui-table__sub">${p.email}</span></td><td data-col="role" data-value="${p.role}">${p.role}</td><td data-col="status" data-value="${p.status}"><span class="ui-badge ui-badge--${BADGE[p.status]}"><span class="ui-badge__dot"></span>${p.status}</span></td><td data-col="seen" data-value="${p.ts}">${when(p.ts)}</td><td class="ui-table__num" data-col="projects" data-value="${p.projects}">${p.projects}</td></tr>`;
+    }
+    /* 기록 칸(id 로 찾는다)이 있으면 이벤트를 찍는다. 제품 코드에서는 이 자리에 화면 동작을 둔다 */
+    function log(id, text) { const out = document.getElementById(id); if (out) out.textContent = text; }
     /* 좁은 폭: 연 행을 setCurrent 로 표시한다. 표시가 있는 동안 ↑↓ 이 연 행을 따라 바꾼다 */
     const narrow = document.getElementById("dt-narrow");
-    Armatura.datatable.setRows(narrow, all.map(narrowRow).join(""));
+    Armatura.datatable.setRows(narrow, build().map(narrowRow).join(""));
     narrow.addEventListener("ui-datatable:open", e => {
       Armatura.datatable.setCurrent(narrow, e.detail.key);
       log("dt-out-n", `연 행: ${e.detail.key}`);
     });
-  }
-  if (window.Armatura) start(); else window.addEventListener("load", start);
-})();
-</script>
+  })();
+  </script>
+</section>
 
+</div>
 <!-- 밀도 세 단계: 상자에 data-density 를 달면 그 안의 부품만 바뀐다. 시연용이라 부품 의존(build_dist --pick)에 넣지 않는다 -->
 <!-- pv-demo -->
-<div class="pv-density" style="display:grid;gap:var(--space-32);padding:var(--space-32) 0 var(--space-24);min-width:0">
-  <p style="margin:0;font:500 var(--type-caption-size)/var(--type-caption-line) var(--font-sans);color:var(--text-3)">밀도 세 단계 · 표 행이 밀도를 따른다(33 · 45 · 55px). 도구 막대의 찾기 칸·거르기 칩·행 높이 탭·단추는 크기 변형 없이도 세 밀도 모두 32px이고, 손가락 화면·600px 미만에서 44px다. 도구 막대 밖의 분할 선택(ui-segmented)은 control-h(32 · 40 · 40)를 따른다. 「한 줄 · 기본 · 넉넉」 탭은 그 탭이 든 표 하나만 바꾼다</p>
-  <section data-density="compact" aria-label="데이터 표 compact" style="display:grid;gap:var(--space-8);min-width:0;background:var(--bg)">
-    <p style="margin:0;font:500 var(--type-caption-size)/var(--type-caption-line) var(--font-sans);color:var(--text-3)">compact · 촘촘 — 주문 목록·관리 화면</p>
+<div class="pv-density" data-example="밀도 세 단계" style="display:grid;gap:var(--space-32);padding:var(--space-32) 0 var(--space-24);min-width:0">
+  <p class="pv-cap pv-dcap">밀도 세 단계 · 표 행이 밀도를 따른다(33 · 45 · 55px). 도구 막대의 찾기 칸·거르기 칩·행 높이 탭·단추는 크기 변형 없이도 세 밀도 모두 32px이고, 손가락 화면·600px 미만에서 44px다. 도구 막대 밖의 분할 선택(ui-segmented)은 control-h(32 · 40 · 40)를 따른다. 「한 줄 · 기본 · 넉넉」 탭은 그 탭이 든 표 하나만 바꾼다</p>
+  <section data-density="compact" aria-label="데이터 표 compact" class="pv-dset">
+    <p class="pv-cap pv-dcap">compact · 촘촘 — 주문 목록·관리 화면</p>
     <div class="ui-segmented" data-ui="segmented" style="justify-self:start" role="radiogroup" aria-label="상태로 보기 (compact)" data-pv-seg>
       <span class="ui-segmented__thumb" aria-hidden="true"></span>
-      <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pv-dt-status-compact" value="모두" checked><span>모두</span></label>
-      <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pv-dt-status-compact" value="활성"><span>활성</span></label>
-      <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pv-dt-status-compact" value="초대 대기"><span>초대 대기</span></label>
+      <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="dt-status-compact" value="모두" checked><span>모두</span></label>
+      <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="dt-status-compact" value="활성"><span>활성</span></label>
+      <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="dt-status-compact" value="초대 대기"><span>초대 대기</span></label>
     </div>
     <div class="ui-datatable" data-ui="datatable">
       <div class="ui-datatable__head">
@@ -353,23 +409,23 @@
           <caption class="ui-sr-only">팀원 목록 (compact)</caption>
           <thead><tr><th scope="col" data-narrow="title">이름</th><th scope="col" data-narrow="meta">역할</th><th scope="col" data-narrow="meta">상태</th><th scope="col" class="ui-table__num" data-narrow="end">프로젝트</th></tr></thead>
           <tbody>
-        <tr data-key="pv-1" data-pv-row="text"><td class="ui-table__primary">김하늘</td><td data-col="role" data-value="편집자">편집자</td><td>10-17 09:12</td><td class="ui-table__num">12</td></tr>
-        <tr data-key="pv-2" data-pv-row="button"><td class="ui-table__primary">박서준</td><td data-col="role" data-value="편집자">편집자</td><td><button type="button" class="ui-btn ui-btn--secondary">초대 다시 보내기</button></td><td class="ui-table__num">3</td></tr>
-        <tr data-key="pv-3" data-pv-row="badge"><td class="ui-table__primary">이도윤</td><td data-col="role" data-value="관리자">관리자</td><td><span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>초대 대기</span></td><td class="ui-table__num">7</td></tr>
-        <tr data-key="pv-4" data-pv-row="sub"><td><span class="ui-table__primary">정민호</span><span class="ui-table__sub">minho.jung@example.com</span></td><td data-col="role" data-value="보기 전용">보기 전용</td><td>10-15 11:02</td><td class="ui-table__num">0</td></tr>
-        <tr data-key="pv-5" data-pv-row="avatar"><td class="ui-table__primary">최유진</td><td><span class="ui-avatar ui-avatar--sm" aria-hidden="true">최</span></td><td>10-16 18:40</td><td class="ui-table__num">5</td></tr>
+        <tr data-key="member-1" data-pv-row="text"><td class="ui-table__primary">김하늘</td><td data-col="role" data-value="편집자">편집자</td><td>10-17 09:12</td><td class="ui-table__num">12</td></tr>
+        <tr data-key="member-2" data-pv-row="button"><td class="ui-table__primary">박서준</td><td data-col="role" data-value="편집자">편집자</td><td><button type="button" class="ui-btn ui-btn--secondary">초대 다시 보내기</button></td><td class="ui-table__num">3</td></tr>
+        <tr data-key="member-3" data-pv-row="badge"><td class="ui-table__primary">이도윤</td><td data-col="role" data-value="관리자">관리자</td><td><span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>초대 대기</span></td><td class="ui-table__num">7</td></tr>
+        <tr data-key="member-4" data-pv-row="sub"><td><span class="ui-table__primary">정민호</span><span class="ui-table__sub">minho.jung@example.com</span></td><td data-col="role" data-value="보기 전용">보기 전용</td><td>10-15 11:02</td><td class="ui-table__num">0</td></tr>
+        <tr data-key="member-5" data-pv-row="avatar"><td class="ui-table__primary">최유진</td><td><span class="ui-avatar ui-avatar--sm" aria-hidden="true">최</span></td><td>10-16 18:40</td><td class="ui-table__num">5</td></tr>
           </tbody>
         </table>
       </div>
     </div>
   </section>
-  <section data-density="regular" aria-label="데이터 표 regular" style="display:grid;gap:var(--space-8);min-width:0;background:var(--bg)">
-    <p style="margin:0;font:500 var(--type-caption-size)/var(--type-caption-line) var(--font-sans);color:var(--text-3)">regular · 보통 — 속성이 없을 때와 같다</p>
+  <section data-density="regular" aria-label="데이터 표 regular" class="pv-dset">
+    <p class="pv-cap pv-dcap">regular · 보통 — 속성이 없을 때와 같다</p>
     <div class="ui-segmented" data-ui="segmented" style="justify-self:start" role="radiogroup" aria-label="상태로 보기 (regular)" data-pv-seg>
       <span class="ui-segmented__thumb" aria-hidden="true"></span>
-      <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pv-dt-status-regular" value="모두" checked><span>모두</span></label>
-      <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pv-dt-status-regular" value="활성"><span>활성</span></label>
-      <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pv-dt-status-regular" value="초대 대기"><span>초대 대기</span></label>
+      <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="dt-status-regular" value="모두" checked><span>모두</span></label>
+      <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="dt-status-regular" value="활성"><span>활성</span></label>
+      <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="dt-status-regular" value="초대 대기"><span>초대 대기</span></label>
     </div>
     <div class="ui-datatable" data-ui="datatable">
       <div class="ui-datatable__head">
@@ -399,23 +455,23 @@
           <caption class="ui-sr-only">팀원 목록 (regular)</caption>
           <thead><tr><th scope="col" data-narrow="title">이름</th><th scope="col" data-narrow="meta">역할</th><th scope="col" data-narrow="meta">상태</th><th scope="col" class="ui-table__num" data-narrow="end">프로젝트</th></tr></thead>
           <tbody>
-        <tr data-key="pv-6" data-pv-row="text"><td class="ui-table__primary">김하늘</td><td data-col="role" data-value="편집자">편집자</td><td>10-17 09:12</td><td class="ui-table__num">12</td></tr>
-        <tr data-key="pv-7" data-pv-row="button"><td class="ui-table__primary">박서준</td><td data-col="role" data-value="편집자">편집자</td><td><button type="button" class="ui-btn ui-btn--secondary">초대 다시 보내기</button></td><td class="ui-table__num">3</td></tr>
-        <tr data-key="pv-8" data-pv-row="badge"><td class="ui-table__primary">이도윤</td><td data-col="role" data-value="관리자">관리자</td><td><span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>초대 대기</span></td><td class="ui-table__num">7</td></tr>
-        <tr data-key="pv-9" data-pv-row="sub"><td><span class="ui-table__primary">정민호</span><span class="ui-table__sub">minho.jung@example.com</span></td><td data-col="role" data-value="보기 전용">보기 전용</td><td>10-15 11:02</td><td class="ui-table__num">0</td></tr>
-        <tr data-key="pv-10" data-pv-row="avatar"><td class="ui-table__primary">최유진</td><td><span class="ui-avatar ui-avatar--sm" aria-hidden="true">최</span></td><td>10-16 18:40</td><td class="ui-table__num">5</td></tr>
+        <tr data-key="member-6" data-pv-row="text"><td class="ui-table__primary">김하늘</td><td data-col="role" data-value="편집자">편집자</td><td>10-17 09:12</td><td class="ui-table__num">12</td></tr>
+        <tr data-key="member-7" data-pv-row="button"><td class="ui-table__primary">박서준</td><td data-col="role" data-value="편집자">편집자</td><td><button type="button" class="ui-btn ui-btn--secondary">초대 다시 보내기</button></td><td class="ui-table__num">3</td></tr>
+        <tr data-key="member-8" data-pv-row="badge"><td class="ui-table__primary">이도윤</td><td data-col="role" data-value="관리자">관리자</td><td><span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>초대 대기</span></td><td class="ui-table__num">7</td></tr>
+        <tr data-key="member-9" data-pv-row="sub"><td><span class="ui-table__primary">정민호</span><span class="ui-table__sub">minho.jung@example.com</span></td><td data-col="role" data-value="보기 전용">보기 전용</td><td>10-15 11:02</td><td class="ui-table__num">0</td></tr>
+        <tr data-key="member-10" data-pv-row="avatar"><td class="ui-table__primary">최유진</td><td><span class="ui-avatar ui-avatar--sm" aria-hidden="true">최</span></td><td>10-16 18:40</td><td class="ui-table__num">5</td></tr>
           </tbody>
         </table>
       </div>
     </div>
   </section>
-  <section data-density="spacious" aria-label="데이터 표 spacious" style="display:grid;gap:var(--space-8);min-width:0;background:var(--bg)">
-    <p style="margin:0;font:500 var(--type-caption-size)/var(--type-caption-line) var(--font-sans);color:var(--text-3)">spacious · 여유 — 블로그·랜딩</p>
+  <section data-density="spacious" aria-label="데이터 표 spacious" class="pv-dset">
+    <p class="pv-cap pv-dcap">spacious · 여유 — 블로그·랜딩</p>
     <div class="ui-segmented" data-ui="segmented" style="justify-self:start" role="radiogroup" aria-label="상태로 보기 (spacious)" data-pv-seg>
       <span class="ui-segmented__thumb" aria-hidden="true"></span>
-      <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pv-dt-status-spacious" value="모두" checked><span>모두</span></label>
-      <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pv-dt-status-spacious" value="활성"><span>활성</span></label>
-      <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pv-dt-status-spacious" value="초대 대기"><span>초대 대기</span></label>
+      <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="dt-status-spacious" value="모두" checked><span>모두</span></label>
+      <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="dt-status-spacious" value="활성"><span>활성</span></label>
+      <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="dt-status-spacious" value="초대 대기"><span>초대 대기</span></label>
     </div>
     <div class="ui-datatable" data-ui="datatable">
       <div class="ui-datatable__head">
@@ -445,11 +501,11 @@
           <caption class="ui-sr-only">팀원 목록 (spacious)</caption>
           <thead><tr><th scope="col" data-narrow="title">이름</th><th scope="col" data-narrow="meta">역할</th><th scope="col" data-narrow="meta">상태</th><th scope="col" class="ui-table__num" data-narrow="end">프로젝트</th></tr></thead>
           <tbody>
-        <tr data-key="pv-11" data-pv-row="text"><td class="ui-table__primary">김하늘</td><td data-col="role" data-value="편집자">편집자</td><td>10-17 09:12</td><td class="ui-table__num">12</td></tr>
-        <tr data-key="pv-12" data-pv-row="button"><td class="ui-table__primary">박서준</td><td data-col="role" data-value="편집자">편집자</td><td><button type="button" class="ui-btn ui-btn--secondary">초대 다시 보내기</button></td><td class="ui-table__num">3</td></tr>
-        <tr data-key="pv-13" data-pv-row="badge"><td class="ui-table__primary">이도윤</td><td data-col="role" data-value="관리자">관리자</td><td><span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>초대 대기</span></td><td class="ui-table__num">7</td></tr>
-        <tr data-key="pv-14" data-pv-row="sub"><td><span class="ui-table__primary">정민호</span><span class="ui-table__sub">minho.jung@example.com</span></td><td data-col="role" data-value="보기 전용">보기 전용</td><td>10-15 11:02</td><td class="ui-table__num">0</td></tr>
-        <tr data-key="pv-15" data-pv-row="avatar"><td class="ui-table__primary">최유진</td><td><span class="ui-avatar ui-avatar--sm" aria-hidden="true">최</span></td><td>10-16 18:40</td><td class="ui-table__num">5</td></tr>
+        <tr data-key="member-11" data-pv-row="text"><td class="ui-table__primary">김하늘</td><td data-col="role" data-value="편집자">편집자</td><td>10-17 09:12</td><td class="ui-table__num">12</td></tr>
+        <tr data-key="member-12" data-pv-row="button"><td class="ui-table__primary">박서준</td><td data-col="role" data-value="편집자">편집자</td><td><button type="button" class="ui-btn ui-btn--secondary">초대 다시 보내기</button></td><td class="ui-table__num">3</td></tr>
+        <tr data-key="member-13" data-pv-row="badge"><td class="ui-table__primary">이도윤</td><td data-col="role" data-value="관리자">관리자</td><td><span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>초대 대기</span></td><td class="ui-table__num">7</td></tr>
+        <tr data-key="member-14" data-pv-row="sub"><td><span class="ui-table__primary">정민호</span><span class="ui-table__sub">minho.jung@example.com</span></td><td data-col="role" data-value="보기 전용">보기 전용</td><td>10-15 11:02</td><td class="ui-table__num">0</td></tr>
+        <tr data-key="member-15" data-pv-row="avatar"><td class="ui-table__primary">최유진</td><td><span class="ui-avatar ui-avatar--sm" aria-hidden="true">최</span></td><td>10-16 18:40</td><td class="ui-table__num">5</td></tr>
           </tbody>
         </table>
       </div>

@@ -51,10 +51,43 @@
 - 꺼진 카드는 왜 꺼졌는지 설명 한 줄을 카드 안에 쓴다.
 - 카드 높이는 내용에 맞추되 한 줄의 카드는 같은 구조로 쓴다.
 
+```html
+<fieldset class="ui-selectable-card-group" style="inline-size: min(100%, 280px)">
+  <legend>요금제</legend>
+  <label class="ui-selectable-card">
+    <input class="ui-selectable-card__input" type="radio" name="dd-sc-a" checked>
+    <span class="ui-selectable-card__body">
+      <span class="ui-selectable-card__head">팀</span>
+      <span class="ui-selectable-card__desc">여럿이 함께 일하는 팀용</span>
+    </span>
+  </label>
+  <label class="ui-selectable-card">
+    <input class="ui-selectable-card__input" type="radio" name="dd-sc-a" disabled>
+    <span class="ui-selectable-card__body">
+      <span class="ui-selectable-card__head">기업</span>
+      <span class="ui-selectable-card__desc">준비 중이라 아직 고를 수 없습니다</span>
+    </span>
+  </label>
+</fieldset>
+```
+
 ## 하지 말 것
 
 - 카드 안에 링크나 단추를 넣지 않는다. 라벨 안에서 누름이 겹친다.
 - 선택 표시를 색으로만 알리지 않는다. 체크와 테두리가 함께 간다.
+
+```html
+<fieldset class="ui-selectable-card-group" style="inline-size: min(100%, 280px)">
+  <legend>요금제</legend>
+  <label class="ui-selectable-card">
+    <input class="ui-selectable-card__input" type="radio" name="dd-sc-b" checked>
+    <span class="ui-selectable-card__body">
+      <span class="ui-selectable-card__head">팀</span>
+      <span class="ui-selectable-card__desc">여럿이 함께 일하는 팀용</span><a class="ui-link" href="#">자세히 보기</a>
+    </span>
+  </label>
+</fieldset>
+```
 
 ## 좁은 폭
 

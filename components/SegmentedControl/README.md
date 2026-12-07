@@ -50,11 +50,32 @@
 - 칸 글자는 한두 낱말로 짧게 쓴다.
 - 아이콘만 쓸 때는 `aria-label`을 단다.
 
+```html
+<div class="ui-segmented" data-ui="segmented" role="radiogroup" aria-label="보기">
+  <span class="ui-segmented__thumb" aria-hidden="true"></span>
+  <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="dd-sg-a" checked><span>목록</span></label>
+  <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="dd-sg-a"><span>보드</span></label>
+  <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="dd-sg-a"><span>달력</span></label>
+</div>
+```
+
 ## 하지 말 것
 
 - 칸마다 내용 패널을 달지 않는다. 그건 `Tabs`다.
 - 아무것도 고르지 않은 상태를 만들지 않는다.
 - 알약을 `width`로 움직이는 코드를 더하지 않는다.
+
+```html
+<div class="ui-stack ui-stack--12" style="inline-size: min(100%, 280px)">
+<div class="ui-segmented" data-ui="segmented" role="radiogroup" aria-label="보기">
+  <span class="ui-segmented__thumb" aria-hidden="true"></span>
+  <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="dd-sg-b" checked><span>개요</span></label>
+  <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="dd-sg-b"><span>멤버</span></label>
+  <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="dd-sg-b"><span>설정</span></label>
+</div>
+  <div class="ui-card"><div class="ui-card__body">프로젝트 개요 내용 …</div></div>
+</div>
+```
 
 ## 좁은 폭과 넘침
 

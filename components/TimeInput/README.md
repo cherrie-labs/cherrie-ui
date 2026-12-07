@@ -39,10 +39,24 @@
 - 표시 꼴은 제품에서 한 가지만 쓴다. 업무 도구는 24시간(`14:30`), 고객 화면은 12시간(`오후 2:30`)이 기본이다.
 - 24시를 `24:00`으로 쓰지 않는다. 하루의 끝은 `23:59`다.
 
+```html
+<div class="ui-field" style="inline-size: min(100%, 200px)">
+  <label class="ui-field__label" for="dd-tm-a">회의 시각</label>
+  <input class="ui-input" id="dd-tm-a" type="text" value="14:30">
+</div>
+```
+
 ## 하지 말 것
 
 - 시각에 시간대를 붙이지 않는다. 날짜가 없어 서머타임·자정 넘김을 판단할 수 없다.
 - 목록 간격이 곧 입력 제한인 것처럼 안내하지 않는다.
+
+```html
+<div class="ui-field" style="inline-size: min(100%, 200px)">
+  <label class="ui-field__label" for="dd-tm-b">회의 시각</label>
+  <input class="ui-input" id="dd-tm-b" type="text" value="14:30 KST">
+</div>
+```
 
 ## 좁은 폭·손가락 화면
 

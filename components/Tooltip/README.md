@@ -42,8 +42,23 @@
 - 앵커는 키보드로 닿을 수 있는 요소로 한다.
 - 같은 화면에서 툴팁 문체를 통일한다.
 
+```html
+<span class="ui-tooltip-anchor">
+  <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="검색"><i class="ui-icon" data-icon="magnifying-glass"></i></button>
+  <span class="ui-tooltip" role="tooltip">검색 <kbd class="ui-kbd">K</kbd></span>
+</span>
+```
+
 ## 하지 말 것
 
 - 툴팁 안에 단추·링크·입력 칸을 넣지 않는다.
 - 꺼진 단추의 이유를 툴팁에만 두지 않는다. 꺼진 단추는 포커스를 못 받을 수 있다.
 - 눈에 띄게 하려고 오래 띄워 두지 않는다.
+
+```html
+<span class="ui-tooltip-anchor">
+  <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="공유"><i class="ui-icon" data-icon="export"></i></button>
+  <span class="ui-tooltip" role="tooltip">공유 <a class="ui-link" href="#">설정</a></span>
+</span>
+```
+

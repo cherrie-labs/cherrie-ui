@@ -14,15 +14,15 @@
   .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); }
   .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-8); }
   .pv-out { font: 400 13px/20px var(--font-sans); color: var(--text-2); margin: var(--space-8) 0 0; }
+  .pv-control { margin-bottom: var(--space-8); }
   .pv-resize { max-width: 100%; width: 100%; transition: width var(--duration-fast) var(--ease-smooth-out); }
-  .pv-page { min-height: 72px; margin-top: var(--space-8); padding: var(--space-12) var(--space-16); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); font: 400 15px/24px var(--font-sans); color: var(--text); }
 </style>
 </head>
 <body class="ui-root">
 <div class="pv-stack">
-  <section>
+  <section data-example="편집기 도구 막대">
     <div class="pv-cap">편집기 도구 막대 — 눌러 보세요. 방향키 · Home · End 로 옮기고 Tab 은 막대를 한 번에 지나갑니다.</div>
-    <div class="ui-toolbar" data-ui="toolbar" role="toolbar" aria-label="글 서식" aria-controls="pv-page">
+    <div class="ui-toolbar" data-ui="toolbar" role="toolbar" aria-label="글 서식" aria-controls="editor-text">
       <div class="ui-toolbar__items">
         <div class="ui-toolbar__group">
           <button type="button" class="ui-toggle-button ui-toggle-button--sm ui-toggle-button--icon" data-demo="b" aria-pressed="false" aria-label="굵게"><i class="ui-icon" data-icon="text-b"></i></button>
@@ -39,26 +39,28 @@
         </div>
         <hr class="ui-toolbar__sep" role="separator" aria-orientation="vertical">
         <div class="ui-toolbar__group">
-          <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-act="링크를 넣었습니다." aria-label="링크"><i class="ui-icon" data-icon="link-simple"></i></button>
-          <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-act="이미지를 넣었습니다." aria-label="이미지"><i class="ui-icon" data-icon="image"></i></button>
+          <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-preview-act="링크를 넣었습니다." aria-label="링크"><i class="ui-icon" data-icon="link-simple"></i></button>
+          <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-preview-act="이미지를 넣었습니다." aria-label="이미지"><i class="ui-icon" data-icon="image"></i></button>
         </div>
         <hr class="ui-toolbar__sep" role="separator" aria-orientation="vertical">
         <div class="ui-toolbar__group">
-          <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-act="실행을 취소했습니다." aria-label="실행 취소"><i class="ui-icon" data-icon="arrow-u-up-left"></i></button>
-          <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-act="다시 실행했습니다." aria-label="다시 실행"><i class="ui-icon" data-icon="arrow-u-up-right"></i></button>
+          <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-preview-act="실행을 취소했습니다." aria-label="실행 취소"><i class="ui-icon" data-icon="arrow-u-up-left"></i></button>
+          <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-preview-act="다시 실행했습니다." aria-label="다시 실행"><i class="ui-icon" data-icon="arrow-u-up-right"></i></button>
         </div>
       </div>
     </div>
-    <div class="pv-page" id="pv-page" style="text-align:left"><span id="pv-sample">안녕하세요. 이 문장에 서식을 바꿔 보세요.</span></div>
+    <div class="ui-card ui-card--compact" id="editor-text"><span id="pv-sample">안녕하세요. 이 문장에 서식을 바꿔 보세요.</span></div>
     <p class="pv-out" id="pv-log" aria-live="polite">&nbsp;</p>
   </section>
-  <section>
+  <section data-example="넘침">
     <div class="pv-cap">넘치면 뒤쪽 묶음이 「더보기」 로 접힙니다 — 폭을 줄여 보세요.</div>
-    <div class="ui-segmented ui-segmented--sm" data-ui="segmented" role="radiogroup" aria-label="막대 폭" style="margin-bottom:var(--space-8)">
-      <span class="ui-segmented__thumb" aria-hidden="true"></span>
-      <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pv-w" value="100%" checked><span>넓게</span></label>
-      <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pv-w" value="300px"><span>보통</span></label>
-      <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pv-w" value="240px"><span>좁게</span></label>
+    <div class="pv-control">
+      <div class="ui-segmented ui-segmented--sm" data-ui="segmented" role="radiogroup" aria-label="막대 폭">
+        <span class="ui-segmented__thumb" aria-hidden="true"></span>
+        <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="toolbar-width" value="100%" checked><span>넓게</span></label>
+        <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="toolbar-width" value="300px"><span>보통</span></label>
+        <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="toolbar-width" value="240px"><span>좁게</span></label>
+      </div>
     </div>
     <div class="pv-resize" id="pv-resize">
       <div class="ui-toolbar" data-ui="toolbar" role="toolbar" aria-label="글 서식 (좁은 폭 시연)">
@@ -104,14 +106,14 @@
     if (k) { st[k] = e.detail.pressed; paint(); }
   });
   document.addEventListener("ui-toggle-group:change", e => {
-    if (e.target.id === "pv-align") document.getElementById("pv-page").style.textAlign = e.detail.value;
+    if (e.target.id === "pv-align") document.getElementById("editor-text").style.textAlign = e.detail.value;
   });
   document.addEventListener("ui-segmented:change", e => {
     document.getElementById("pv-resize").style.width = e.detail.value;
   });
   document.addEventListener("click", e => {
-    const b = e.target.closest && e.target.closest("[data-act]");
-    if (b) document.getElementById("pv-log").textContent = b.dataset.act;
+    const b = e.target.closest && e.target.closest("[data-preview-act]");
+    if (b) document.getElementById("pv-log").textContent = b.dataset.previewAct;
   });
 </script>
 </body>

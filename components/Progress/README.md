@@ -62,11 +62,35 @@
 - 퍼센트는 데이터에서 센 값을 쓴다.
 - 끝났으면 `--success`로 바꾸고 글자도 「올렸습니다」처럼 바꾼다.
 
+```html
+<div class="ui-progress-field" style="inline-size: min(100%, 240px)">
+  <div class="ui-progress-field__head">
+    <span class="ui-progress-field__label">보고서.pdf 올리는 중</span>
+    <span class="ui-progress-field__value">60%</span>
+  </div>
+  <div class="ui-progress" role="progressbar" aria-label="보고서.pdf 올리는 중" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" style="--_v:.6">
+    <div class="ui-progress__bar"></div>
+  </div>
+</div>
+```
+
 ## 하지 말 것
 
-- 값을 모르는데 가짜 퍼센트를 보이지 않는다.
 - 색만으로 실패를 알리지 않는다.
+- 값을 모르는데 가짜 퍼센트를 보이지 않는다.
 - 채움을 `width`로 움직이지 않는다.
+
+```html
+<div class="ui-progress-field" style="inline-size: min(100%, 240px)">
+  <div class="ui-progress-field__head">
+    <span class="ui-progress-field__label">보고서.pdf</span>
+    <span class="ui-progress-field__value">60%</span>
+  </div>
+  <div class="ui-progress ui-progress--danger" role="progressbar" aria-label="보고서.pdf" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" style="--_v:.6">
+    <div class="ui-progress__bar"></div>
+  </div>
+</div>
+```
 
 ## 좁은 폭
 

@@ -44,11 +44,25 @@
 - 한 화면에 모양 단계를 세 개 넘게 쓰지 않는다.
 - 제목에는 `text-wrap: balance`가 걸려 있다. 줄바꿈을 직접 넣지 않는다.
 
+```html
+<div class="ui-heading-row">
+  <h2 class="ui-heading ui-heading--2">주문 현황</h2>
+  <span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>정상</span>
+  <div class="ui-heading-row__actions">
+    <button type="button" class="ui-btn ui-btn--primary ui-btn--sm">새 주문</button>
+  </div>
+</div>
+```
+
 ## 하지 말 것
 
-- 모양이 마음에 든다는 이유로 태그 단계를 바꾸지 않는다. 낭독기 사용자가 구조를 잃는다.
 - `ui-heading` 안에 배지·단추를 넣지 않는다. `ui-heading-row`에 나란히 둔다.
+- 모양이 마음에 든다는 이유로 태그 단계를 바꾸지 않는다. 낭독기 사용자가 구조를 잃는다.
 - `display`·`display-lg`를 절 제목에 쓰지 않는다. `display-lg`는 앱 화면(대시보드·목록)에 쓰지 않는다.
+
+```html
+<h2 class="ui-heading ui-heading--2">주문 현황 <span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>정상</span> <button type="button" class="ui-btn ui-btn--primary ui-btn--sm">새 주문</button></h2>
+```
 
 ## 좁은 폭과 넘침
 

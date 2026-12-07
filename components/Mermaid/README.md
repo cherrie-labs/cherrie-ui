@@ -79,18 +79,33 @@ flowchart LR
 
 ## 해야 할 것
 
-- 원문에 `accTitle`·`accDescr` 를 적는다. 화면 낭독기가 그림의 제목과 설명을 읽고, 그림 밑 설명도 된다.
 - 선택지·조건에는 화살표 라벨을 단다(`A -- 예 --> B`). 라벨 없는 분기는 읽는 사람이 추측해야 한다.
+- 원문에 `accTitle`·`accDescr` 를 적는다. 화면 낭독기가 그림의 제목과 설명을 읽고, 그림 밑 설명도 된다.
 - 노드는 9개 안팎으로 둔다. 넘으면 그림을 나눈다.
 - mermaid 는 3MB 가량이라 무겁다. 다이어그램이 있는 화면에서만 스크립트를 늦게 불러온다.
 - 엄격 모드(strict)를 유지한다.
 
+```html
+<figure class="ui-code-block"><pre><code>flowchart LR
+  accTitle: 주문 승인 흐름
+  A[주문] --> B{재고 있음?}
+  B -- 예 --> C[출고]
+  B -- 아니요 --> D[입고 대기]</code></pre></figure>
+```
+
 ## 하지 말 것
 
-- `securityLevel` 을 `loose` 로 풀지 않는다. 원문 속 HTML 과 클릭 동작이 열린다.
 - 색을 원문 `style` 줄로 하나씩 박지 않는다. 테마가 바뀔 때 따라오지 않는다.
+- `securityLevel` 을 `loose` 로 풀지 않는다. 원문 속 HTML 과 클릭 동작이 열린다.
 - 사용자가 쓴 원문을 검증 없이 믿지 않는다. 오류는 이 컴포넌트가 상자로 받는다.
 - 발표·문서의 대표 그림을 머메이드로 두지 않는다. Diagram 으로 다시 그린다.
+
+```html
+<figure class="ui-code-block"><pre><code>flowchart LR
+  A[주문] --> B[출고]
+  style A fill:#ffd400
+  style B fill:#00b3a4</code></pre></figure>
+```
 
 ## 크기
 

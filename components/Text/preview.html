@@ -12,22 +12,13 @@
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
   .pv-stack { display: grid; gap: var(--space-24); max-width: 720px; }
   .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-8); }
-  .pv-card { padding: var(--space-16); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); display: grid; gap: var(--space-8); }
-  .pv-narrow { max-width: 320px; }
-  .pv-row { display: flex; flex-wrap: wrap; gap: var(--space-8); align-items: center; }
-  .pv-table-wrap { overflow-x: auto; max-width: 100%; }
-  .pv-table { width: 100%; border-collapse: collapse; font: 400 13px/20px var(--font-sans); }
-  .pv-table th { text-align: left; padding: var(--space-8) var(--space-12); font: 600 12px/16px var(--font-sans); color: var(--text-3); border-bottom: 1px solid var(--border); }
-  .pv-table td { padding: var(--space-8) var(--space-12); border-bottom: 1px solid var(--border); color: var(--text-2); }
-  .pv-table td:first-child { font-family: var(--font-mono); color: var(--text-3); white-space: nowrap; }
-  .pv-table td:last-child { color: var(--text); font-variant-numeric: tabular-nums; }
 </style>
 </head>
 <body class="ui-root">
 <div class="pv-stack">
-  <section>
+  <section data-example="크기와 색">
     <div class="pv-cap">크기와 색</div>
-    <div class="pv-card">
+    <div class="ui-card ui-card--compact">
       <p class="ui-text ui-text--lg">읽는 글은 큰 본문입니다. 주문하신 상품이 오늘 출발합니다.</p>
       <p class="ui-text">기본 본문입니다. 변경 사항은 저장하면 바로 반영됩니다.</p>
       <p class="ui-text ui-text--sm ui-text--muted">보조 설명입니다. 최대 10MB까지 올릴 수 있습니다.</p>
@@ -37,58 +28,70 @@
       <p class="ui-text"><span class="ui-text--medium">중간 굵기</span> · <span class="ui-text--strong">진한 글씨</span> · 검색어 <mark class="ui-mark">결제</mark> 강조</p>
     </div>
   </section>
-  <section>
+  <section data-example="줄 수 자르기">
     <div class="pv-cap">줄 수 자르기 — 폭 320px</div>
-    <div class="pv-card pv-narrow">
+    <div class="ui-card ui-card--compact" style="max-inline-size: 320px">
       <p class="ui-text ui-text--truncate">한 줄만 보이고 넘치면 끝에 말줄임표가 붙는 긴 제목입니다</p>
       <p class="ui-text ui-text--clamp-2">두 줄까지만 보입니다. 배송이 늦어질 때는 알림으로 안내하며, 도착 예정일은 주문 상세에서 바뀐 날짜로 다시 확인할 수 있습니다.</p>
       <p class="ui-text ui-text--clamp-3">세 줄까지만 보입니다. 배송이 늦어질 때는 알림으로 안내하며, 도착 예정일은 주문 상세에서 바뀐 날짜로 다시 확인할 수 있습니다. 문의가 필요하면 고객센터로 연락해 주세요. 영업일 기준 하루 안에 답변합니다.</p>
     </div>
   </section>
-  <section>
+  <section data-example="숫자 정렬 (tabular)">
     <div class="pv-cap">숫자 정렬 (tabular)</div>
-    <div class="pv-card">
+    <div class="ui-card ui-card--compact">
       <p class="ui-text ui-text--tabular" style="text-align:right;max-width:160px">1,111<br>8,888<br>12,000</p>
     </div>
   </section>
-  <section>
+  <section data-example="Armatura.format 결과표">
     <div class="pv-cap">Armatura.format 결과표 — 입력을 바꿔 보세요</div>
-    <div class="pv-card">
-      <div class="pv-row">
-        <label class="ui-text ui-text--sm ui-text--muted" for="pv-n">숫자</label>
-        <input id="pv-n" class="ui-input" type="number" value="1234567.891" style="width:160px">
-        <label class="ui-text ui-text--sm ui-text--muted" for="pv-d">시각</label>
-        <input id="pv-d" class="ui-input" type="datetime-local" style="width:240px">
+    <div class="ui-card ui-card--compact">
+      <div class="ui-cluster ui-cluster--16 ui-cluster--bottom">
+        <div class="ui-field ui-field--short">
+          <label class="ui-field__label" for="format-n">숫자</label>
+          <input id="format-n" class="ui-input" type="number" value="1234567.891">
+        </div>
+        <div class="ui-field ui-field--medium">
+          <label class="ui-field__label" for="format-d">시각</label>
+          <input id="format-d" class="ui-input" type="datetime-local">
+        </div>
       </div>
-      <div class="pv-table-wrap" tabindex="0" aria-label="형식 함수 결과표"><table class="pv-table">
-        <thead><tr><th>호출</th><th>결과</th></tr></thead>
-        <tbody id="pv-out"></tbody>
-      </table></div>
+      <div class="ui-table-wrap">
+        <table class="ui-table ui-table--compact">
+          <caption class="ui-sr-only">형식 함수 결과표</caption>
+          <thead><tr><th scope="col">호출</th><th scope="col">결과</th></tr></thead>
+          <tbody id="format-out"></tbody>
+        </table>
+      </div>
     </div>
+    <script data-example-script>
+    (() => {
+      const n = document.getElementById("format-n"), d = document.getElementById("format-d");
+      /* 시각 칸의 처음 값: 지금보다 3시간 20분 전(상대 시각 결과가 「3시간 전」으로 보인다) */
+      const t = new Date(Date.now() - 3 * 3600 * 1000 - 20 * 60 * 1000);
+      t.setSeconds(0, 0);
+      d.value = new Date(t.getTime() - t.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+      const esc = v => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      function rows() {
+        const f = Armatura.format, x = Number(n.value), v = d.value;
+        const list = [
+          ["number(n)", f.number(x)], ["number(n, {decimals: 2})", f.number(x, { decimals: 2 })],
+          ["percent(0.256, {decimals: 1})", f.percent(0.256, { decimals: 1 })],
+          ["currency(n, \"KRW\")", f.currency(x, "KRW")], ["currency(n, \"USD\")", f.currency(x, "USD")],
+          ["bytes(n)", f.bytes(x)], ["duration(n)", f.duration(x)],
+          ["compact(n)", f.compact(x)], ["compact(n, {locale:\"en\"})", f.compact(x, { locale: "en" })], ["compact(n, {style:\"latin\", trim:true})", f.compact(x, { style: "latin", trim: true })],
+          ["date(v, \"short\")", f.date(v, "short")], ["date(v, \"datetime\")", f.date(v, "datetime")],
+          ["date(v, \"full\")", f.date(v, "full")], ["date(v, \"long\")", f.date(v, "long")],
+          ["date(v, \"time\")", f.date(v, "time")], ["relative(v)", f.relative(v)], ["number(\"abc\")", f.number("abc")]
+        ];
+        document.getElementById("format-out").innerHTML = list.map(r => `<tr><td><code class="ui-code">${esc(r[0])}</code></td><td class="ui-text--tabular">${esc(r[1])}</td></tr>`).join("");
+      }
+      n.addEventListener("input", rows);
+      d.addEventListener("input", rows);
+      rows();
+    })();
+    </script>
   </section>
 </div>
-<script>
-  const d = document.getElementById("pv-d");
-  const t = new Date(Date.now() - 3 * 3600 * 1000 - 20 * 60 * 1000);
-  t.setSeconds(0, 0);
-  d.value = new Date(t.getTime() - t.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
-  function rows() {
-    const f = Armatura.format, n = Number(document.getElementById("pv-n").value), v = d.value;
-    const list = [
-      ["number(n)", f.number(n)], ["number(n, {decimals: 2})", f.number(n, { decimals: 2 })],
-      ["percent(0.256, {decimals: 1})", f.percent(0.256, { decimals: 1 })],
-      ["currency(n, \"KRW\")", f.currency(n, "KRW")], ["currency(n, \"USD\")", f.currency(n, "USD")],
-      ["bytes(n)", f.bytes(n)], ["duration(n)", f.duration(n)],
-      ["compact(n)", f.compact(n)], ["compact(n, {locale:\"en\"})", f.compact(n, { locale: "en" })], ["compact(n, {style:\"latin\", trim:true})", f.compact(n, { style: "latin", trim: true })],
-      ["date(v, \"short\")", f.date(v, "short")], ["date(v, \"datetime\")", f.date(v, "datetime")],
-      ["date(v, \"full\")", f.date(v, "full")], ["date(v, \"long\")", f.date(v, "long")],
-      ["date(v, \"time\")", f.date(v, "time")], ["relative(v)", f.relative(v)], ["number(\"abc\")", f.number("abc")]
-    ];
-    document.getElementById("pv-out").innerHTML = list.map(r => `<tr><td>${r[0].replace(/&/g, "&amp;").replace(/</g, "&lt;")}</td><td>${r[1]}</td></tr>`).join("");
-  }
-  document.getElementById("pv-n").addEventListener("input", rows);
-  d.addEventListener("input", rows);
-  rows();
-</script>
+
 </body>
 </html>

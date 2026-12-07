@@ -19,13 +19,13 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
 </style>
 </head>
 <body class="ui-root">
-<div class="pv-stage">
+<div class="pv-stage" data-example="단추와 ⌘K로 열기">
   <div class="pv-body">
     <span class="pv-cap">단추를 누르거나 이 프레임을 한 번 누른 뒤 ⌘K (Ctrl+K)를 눌러 보세요.</span>
-    <button type="button" class="ui-btn ui-btn--secondary" data-ui-open="pv-cp"><i class="ui-icon" data-icon="magnifying-glass"></i>명령 검색 <kbd class="ui-kbd">⌘K</kbd></button>
+    <button type="button" class="ui-btn ui-btn--secondary" data-ui-open="command-palette"><i class="ui-icon" data-icon="magnifying-glass"></i>명령 검색 <kbd class="ui-kbd">⌘K</kbd></button>
     <div class="pv-out" id="pv-out" aria-live="polite">실행한 명령이 여기에 표시됩니다.</div>
   </div>
-  <dialog class="ui-command-palette" id="pv-cp" data-ui="command-palette" aria-label="명령 팔레트">
+  <dialog class="ui-command-palette" id="command-palette" data-ui="command-palette" aria-label="명령 팔레트">
     <div class="ui-command-palette__panel">
       <div class="ui-command-palette__search">
         <i class="ui-icon" data-icon="magnifying-glass"></i>
@@ -49,7 +49,7 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
 </div>
 <script>
 (() => {
-  const cp = document.getElementById("pv-cp"), out = document.getElementById("pv-out");
+  const cp = document.getElementById("command-palette"), out = document.getElementById("pv-out");
   document.getElementById("pv-cp-clear").addEventListener("click", () => {
     const inp = cp.querySelector(".ui-command-palette__input");
     inp.value = ""; inp.dispatchEvent(new Event("input")); inp.focus();

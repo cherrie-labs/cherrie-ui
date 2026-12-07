@@ -83,10 +83,24 @@
 - 행 하나를 읽는 넓은 상세는 `ui-app-shell--wide-detail`(480px)이다. 기본은 320px.
 - 사이드바 이름 줄(`ui-sidebar__brand`)은 상단 막대와 같은 높이(56px)에 같은 아래 선을 둔다. 두 선이 한 줄로 이어진다.
 
+```html
+<div class="ui-stack ui-stack--4">
+  <a class="ui-link" href="#main">본문으로 건너뛰기</a>
+  <code class="ui-code">&lt;nav&gt;</code> 주 메뉴 · <code class="ui-code">&lt;header&gt;</code> 상단 막대 · <code class="ui-code">&lt;main id="main"&gt;</code> 본문 · <code class="ui-code">&lt;aside&gt;</code> 상세
+</div>
+```
+
 ## 하지 말 것
 
 - 본문 말고 `body`가 스크롤하게 하지 않는다.
 - 서랍 안 사이드바에 데스크톱과 다른 항목을 두지 않는다.
+
+```html
+<div class="ui-stack ui-stack--4">
+  <code class="ui-code">body { overflow: auto }</code>
+  <span class="ui-text ui-text--sm ui-text--muted">본문 대신 문서 전체가 밀려 상단 막대와 사이드바가 함께 사라진다</span>
+</div>
+```
 
 ## 상단 막대 높이
 

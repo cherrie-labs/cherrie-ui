@@ -44,10 +44,26 @@
 - 표시 꼴은 제품에서 한 가지만 쓴다. 기본은 `2026-10-17`이고, 요일이 필요하면 `long`(`2026년 10월 17일 (토)`)이다.
 - 날짜에 시간대를 붙이지 않는다. 서버가 필요한 시간대로 해석한다.
 
+```html
+<div class="ui-field">
+  <label class="ui-field__label" for="dd-di-a">예약일</label>
+  <input class="ui-input" id="dd-di-a" type="text" value="2026-10-17">
+  <div class="ui-field__help">오늘부터 예약할 수 있습니다.</div>
+</div>
+```
+
 ## 하지 말 것
 
-- 서버 검증을 이 칸의 검증으로 갈음하지 않는다.
 - 입력 칸을 읽기 전용으로 막고 달력만 쓰게 하지 않는다.
+- 서버 검증을 이 칸의 검증으로 갈음하지 않는다.
+
+```html
+<div class="ui-field">
+  <label class="ui-field__label" for="dd-di-b">예약일</label>
+  <input class="ui-input" id="dd-di-b" type="text" value="2026-10-17" readonly>
+  <div class="ui-field__help">달력에서만 고를 수 있습니다.</div>
+</div>
+```
 
 ## 좁은 폭·손가락 화면
 

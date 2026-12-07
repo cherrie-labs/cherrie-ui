@@ -341,12 +341,20 @@ def build():
         "/* build.py(component_doc.py)가 만든 파일. 손으로 고치지 않는다 — README·preview·src·CHANGELOG 를 바꾸면\n"
         "   python3 examples/sample-site/system/build.py 를 다시 실행한다. */\n"
         f"window.SystemComponentDocs = {json.dumps(docs, ensure_ascii=False, separators=(',', ':'))};\n")
+    # 미리보기 예시 묶음(data-example) 표시 검사: 빠진 부품이 하나라도 있으면 쓴 뒤 종료 코드 1로 끝낸다
+    problems = [(n, p) for n, d in docs.items() for p in d.pop("problems")]
+    examples = sum(len(d["examples"]) for d in docs.values())
     unused = [c["name"] for c in comps if c["usedIn"] == []]
     pages = sum(1 for g in data["nav"]["groups"] for i in g["items"] if i["exists"])
     planned = sum(1 for g in data["nav"]["groups"] for i in g["items"] if not i["exists"])
     idx = data["search"]
     print(f"썼다: {target.relative_to(ROOT)} (색 {len(data['colors'])}개, 컴포넌트 {len(comps)}개, 샘플에서 안 쓴 것 {len(unused)}개, "
           f"상세 절 {doc_target.name}, 탐색 쪽 {pages}개·아직 없는 쪽 {planned}개, 검색 색인 토큰 {len(idx['tokens'])}개·클래스 {len(idx['classes'])}개)")
+    print(f"미리보기 예시 묶음 {examples}개, 표시 누락 {len(problems)}건")
+    if problems:
+        for n, p in problems:
+            print(f"  components/{n}: {p}", file=sys.stderr)
+        sys.exit(1)
 
 
 if __name__ == "__main__":

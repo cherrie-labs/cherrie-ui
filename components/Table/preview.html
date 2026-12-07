@@ -17,12 +17,14 @@
   .pv-narrow { max-width: 520px; }
   /* 390px 휴대폰 화면 폭을 흉내 내는 틀 */
   .pv-phone { width: 390px; max-width: 100%; padding: var(--space-16); border: 1px dashed var(--border-strong); border-radius: var(--radius-lg); box-sizing: border-box; }
+  .pv-dcap { margin: 0; font: 500 var(--type-caption-size)/var(--type-caption-line) var(--font-sans); color: var(--text-3); }
+  .pv-dset { display: grid; gap: var(--space-8); min-width: 0; background: var(--bg); }
 </style>
 </head>
 <body class="ui-root">
 <div class="pv-stack">
 
-  <div class="pv-set">
+  <div class="pv-set" data-example="기본 행 높이">
     <span class="pv-cap">기본 행 높이 — 셀 세로 12px</span>
 <div class="ui-table-wrap">
   <table class="ui-table">
@@ -45,7 +47,7 @@
 </div>
   </div>
 
-  <div class="pv-set">
+  <div class="pv-set" data-example="촘촘">
     <span class="pv-cap">촘촘 <code>ui-table--compact</code> — 셀 세로 6px</span>
 <div class="ui-table-wrap">
   <table class="ui-table ui-table--compact">
@@ -68,7 +70,7 @@
 </div>
   </div>
 
-  <div class="pv-set">
+  <div class="pv-set" data-example="넉넉">
     <span class="pv-cap">넉넉 <code>ui-table--comfortable</code> — 셀 세로 16px</span>
 <div class="ui-table-wrap">
   <table class="ui-table ui-table--comfortable">
@@ -91,7 +93,7 @@
 </div>
   </div>
 
-  <div class="pv-set">
+  <div class="pv-set" data-example="선택 열과 펼침">
     <span class="pv-cap">선택 열 · 펼침 · 보조 줄 · 말줄임 · 행 동작 — 체크하고 갈매기를 눌러 보세요</span>
     <div class="ui-table-wrap">
       <table class="ui-table" id="pv-rich">
@@ -109,46 +111,46 @@
         <tbody>
         <tr data-r>
           <td class="ui-table__select"><label class="ui-check"><input type="checkbox" aria-label="김하늘 선택"><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></label></td>
-          <td><button type="button" class="ui-table__expand" aria-expanded="true" aria-controls="pv-detail-0" aria-label="자세히 보기"><i class="ui-icon" data-icon="caret-right"></i></button></td>
+          <td><button type="button" class="ui-table__expand" aria-expanded="true" aria-controls="detail-0" aria-label="자세히 보기"><i class="ui-icon" data-icon="caret-right"></i></button></td>
           <td><span class="ui-table__primary">김하늘</span><span class="ui-table__sub">haneul.kim@example.com</span></td>
           <td><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>활성</span></td>
           <td><span class="ui-table__truncate" style="--_w:180px">김하늘님이 지난 분기 결제 흐름 개선 작업을 이어받았습니다</span></td>
           <td class="ui-table__actions"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" aria-label="김하늘 더보기"><i class="ui-icon" data-icon="dots-three-vertical"></i></button></td>
         </tr>
-        <tr class="ui-table__detail" id="pv-detail-0"><td colspan="6">김하늘님이 지난 분기 결제 흐름 개선 작업을 이어받았습니다. 김하늘님은 12개 프로젝트에 참여하고 있고, 마지막으로 바꾼 설정은 알림 수신 방식입니다.</td></tr>
+        <tr class="ui-table__detail" id="detail-0"><td colspan="6">김하늘님이 지난 분기 결제 흐름 개선 작업을 이어받았습니다. 김하늘님은 12개 프로젝트에 참여하고 있고, 마지막으로 바꾼 설정은 알림 수신 방식입니다.</td></tr>
         <tr data-r aria-selected="true">
           <td class="ui-table__select"><label class="ui-check"><input type="checkbox" aria-label="박서준 선택" checked><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></label></td>
-          <td><button type="button" class="ui-table__expand" aria-expanded="false" aria-controls="pv-detail-1" aria-label="자세히 보기"><i class="ui-icon" data-icon="caret-right"></i></button></td>
+          <td><button type="button" class="ui-table__expand" aria-expanded="false" aria-controls="detail-1" aria-label="자세히 보기"><i class="ui-icon" data-icon="caret-right"></i></button></td>
           <td><span class="ui-table__primary">박서준</span><span class="ui-table__sub">seojun.park@example.com</span></td>
           <td><span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>초대 대기</span></td>
           <td><span class="ui-table__truncate" style="--_w:180px">박서준님이 지난 분기 결제 흐름 개선 작업을 이어받았습니다</span></td>
           <td class="ui-table__actions"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" aria-label="박서준 더보기"><i class="ui-icon" data-icon="dots-three-vertical"></i></button></td>
         </tr>
-        <tr class="ui-table__detail" id="pv-detail-1" hidden><td colspan="6">박서준님이 지난 분기 결제 흐름 개선 작업을 이어받았습니다. 박서준님은 3개 프로젝트에 참여하고 있고, 마지막으로 바꾼 설정은 알림 수신 방식입니다.</td></tr>
+        <tr class="ui-table__detail" id="detail-1" hidden><td colspan="6">박서준님이 지난 분기 결제 흐름 개선 작업을 이어받았습니다. 박서준님은 3개 프로젝트에 참여하고 있고, 마지막으로 바꾼 설정은 알림 수신 방식입니다.</td></tr>
         <tr data-r>
           <td class="ui-table__select"><label class="ui-check"><input type="checkbox" aria-label="이도윤 선택"><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></label></td>
-          <td><button type="button" class="ui-table__expand" aria-expanded="false" aria-controls="pv-detail-2" aria-label="자세히 보기"><i class="ui-icon" data-icon="caret-right"></i></button></td>
+          <td><button type="button" class="ui-table__expand" aria-expanded="false" aria-controls="detail-2" aria-label="자세히 보기"><i class="ui-icon" data-icon="caret-right"></i></button></td>
           <td><span class="ui-table__primary">이도윤</span><span class="ui-table__sub">doyun.lee@example.com</span></td>
           <td><span class="ui-badge ui-badge--danger"><span class="ui-badge__dot"></span>정지</span></td>
           <td><span class="ui-table__truncate" style="--_w:180px">이도윤님이 지난 분기 결제 흐름 개선 작업을 이어받았습니다</span></td>
           <td class="ui-table__actions"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" aria-label="이도윤 더보기"><i class="ui-icon" data-icon="dots-three-vertical"></i></button></td>
         </tr>
-        <tr class="ui-table__detail" id="pv-detail-2" hidden><td colspan="6">이도윤님이 지난 분기 결제 흐름 개선 작업을 이어받았습니다. 이도윤님은 0개 프로젝트에 참여하고 있고, 마지막으로 바꾼 설정은 알림 수신 방식입니다.</td></tr>
+        <tr class="ui-table__detail" id="detail-2" hidden><td colspan="6">이도윤님이 지난 분기 결제 흐름 개선 작업을 이어받았습니다. 이도윤님은 0개 프로젝트에 참여하고 있고, 마지막으로 바꾼 설정은 알림 수신 방식입니다.</td></tr>
         <tr data-r>
           <td class="ui-table__select"><label class="ui-check"><input type="checkbox" aria-label="최유진 선택"><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></label></td>
-          <td><button type="button" class="ui-table__expand" aria-expanded="false" aria-controls="pv-detail-3" aria-label="자세히 보기"><i class="ui-icon" data-icon="caret-right"></i></button></td>
+          <td><button type="button" class="ui-table__expand" aria-expanded="false" aria-controls="detail-3" aria-label="자세히 보기"><i class="ui-icon" data-icon="caret-right"></i></button></td>
           <td><span class="ui-table__primary">최유진</span><span class="ui-table__sub">yujin.choi@example.com</span></td>
           <td><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>활성</span></td>
           <td><span class="ui-table__truncate" style="--_w:180px">최유진님이 지난 분기 결제 흐름 개선 작업을 이어받았습니다</span></td>
           <td class="ui-table__actions"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" aria-label="최유진 더보기"><i class="ui-icon" data-icon="dots-three-vertical"></i></button></td>
         </tr>
-        <tr class="ui-table__detail" id="pv-detail-3" hidden><td colspan="6">최유진님이 지난 분기 결제 흐름 개선 작업을 이어받았습니다. 최유진님은 27개 프로젝트에 참여하고 있고, 마지막으로 바꾼 설정은 알림 수신 방식입니다.</td></tr>
+        <tr class="ui-table__detail" id="detail-3" hidden><td colspan="6">최유진님이 지난 분기 결제 흐름 개선 작업을 이어받았습니다. 최유진님은 27개 프로젝트에 참여하고 있고, 마지막으로 바꾼 설정은 알림 수신 방식입니다.</td></tr>
         </tbody>
       </table>
     </div>
   </div>
 
-  <div class="pv-set pv-narrow">
+  <div class="pv-set pv-narrow" data-example="불러오는 중">
     <span class="pv-cap">불러오는 중 — <code>tbody[aria-busy="true"]</code> 안 스켈레톤 행</span>
     <div class="ui-table-wrap">
       <table class="ui-table">
@@ -163,7 +165,7 @@
     </div>
   </div>
 
-  <div class="pv-set pv-narrow">
+  <div class="pv-set pv-narrow" data-example="빈 상태">
     <span class="pv-cap">빈 상태 — <code>tr.ui-table__empty</code></span>
     <div class="ui-table-wrap">
       <table class="ui-table">
@@ -183,7 +185,7 @@
     </div>
   </div>
 
-  <div class="pv-set">
+  <div class="pv-set" data-example="넓은 표">
     <span class="pv-cap">넓은 표 — 첫 열 고정(<code>ui-table__sticky</code>), 가로·세로로 밀어 보세요</span>
     <div class="ui-table-wrap ui-table-wrap--scroll" style="--_max:200px">
       <table class="ui-table" style="min-width: 1100px">
@@ -203,7 +205,7 @@
     </div>
   </div>
 
-  <div class="pv-set">
+  <div class="pv-set" data-example="390px 틀 · 쌓기">
     <span class="pv-cap">390px 틀 — <code>ui-table--stack</code>. 600px 미만에서 1행은 주문(title)과 금액·상태(end), 2행은 고객 · 결제 수단(meta)이다</span>
     <div class="pv-phone">
 <div class="ui-table-wrap ui-table-wrap--stack">
@@ -226,7 +228,7 @@
     </div>
   </div>
 
-  <div class="pv-set">
+  <div class="pv-set" data-example="390px 틀 · 한 줄 칸">
     <span class="pv-cap">390px 틀 — <code>data-narrow="block"</code>. 긴 설명 칸은 「·」로 잇지 않고 한 줄을 다 쓴다. <code>data-label</code>은 칸 위 이름표다</span>
     <div class="pv-phone">
 <div class="ui-table-wrap ui-table-wrap--stack">
@@ -246,7 +248,7 @@
     </div>
   </div>
 
-  <div class="pv-set">
+  <div class="pv-set" data-example="390px 틀 · 끝 칸 없는 행">
     <span class="pv-cap">390px 틀 — 1행 끝 칸이 없는 쌓인 행. 제목 칸은 최소 폭이 있어 줄 끊는 빈 항목과 한 줄에 서지 않고 1행을 다 쓴다</span>
     <div class="pv-phone">
 <div class="ui-table-wrap ui-table-wrap--stack">
@@ -266,7 +268,7 @@
   </div>
 
 </div>
-<div class="pv-v2-wrap" style="padding:0 0 var(--space-24)"><section class="pv-v2" style="display:grid;gap:var(--space-8);margin-top:var(--space-24);min-width:0"><p class="pv-cap" style="margin:0">600px 미만 끝까지 붙기 · 감싸개가 쪽 여백(--page-gutter)만큼 밖으로 나가 상자 없이 화면 끝까지 붙고, 첫 칸 글자는 쪽 제목과 같은 선에서 시작한다. 카드 안은 상자 그대로</p><div class="ui-table-wrap"><table class="ui-table"><caption class="ui-sr-only">끝까지 붙는 표</caption><thead><tr><th scope="col">주문</th><th scope="col">받는 사람</th><th scope="col" class="ui-table__num">금액</th></tr></thead><tbody><tr><td>A-1042</td><td>김서연</td><td class="ui-table__num">32,000원</td></tr><tr><td>A-1041</td><td>박도윤</td><td class="ui-table__num">58,000원</td></tr></tbody></table></div><div class="ui-card"><p class="ui-card__title">카드 안 표</p><div class="ui-table-wrap"><table class="ui-table"><caption class="ui-sr-only">카드 안 표</caption><thead><tr><th scope="col">주문</th><th scope="col">받는 사람</th><th scope="col" class="ui-table__num">금액</th></tr></thead><tbody><tr><td>A-1042</td><td>김서연</td><td class="ui-table__num">32,000원</td></tr><tr><td>A-1041</td><td>박도윤</td><td class="ui-table__num">58,000원</td></tr></tbody></table></div></div></section></div><!-- /pv-v2 -->
+<div class="pv-v2-wrap" style="padding:0 0 var(--space-24)"><section class="pv-v2" style="display:grid;gap:var(--space-8);margin-top:var(--space-24);min-width:0" data-example="600px 미만 끝까지 붙기"><p class="pv-cap" style="margin:0">600px 미만 끝까지 붙기 · 감싸개가 쪽 여백(--page-gutter)만큼 밖으로 나가 상자 없이 화면 끝까지 붙고, 첫 칸 글자는 쪽 제목과 같은 선에서 시작한다. 카드 안은 상자 그대로</p><div class="ui-table-wrap"><table class="ui-table"><caption class="ui-sr-only">끝까지 붙는 표</caption><thead><tr><th scope="col">주문</th><th scope="col">받는 사람</th><th scope="col" class="ui-table__num">금액</th></tr></thead><tbody><tr><td>A-1042</td><td>김서연</td><td class="ui-table__num">32,000원</td></tr><tr><td>A-1041</td><td>박도윤</td><td class="ui-table__num">58,000원</td></tr></tbody></table></div><div class="ui-card"><p class="ui-card__title">카드 안 표</p><div class="ui-table-wrap"><table class="ui-table"><caption class="ui-sr-only">카드 안 표</caption><thead><tr><th scope="col">주문</th><th scope="col">받는 사람</th><th scope="col" class="ui-table__num">금액</th></tr></thead><tbody><tr><td>A-1042</td><td>김서연</td><td class="ui-table__num">32,000원</td></tr><tr><td>A-1041</td><td>박도윤</td><td class="ui-table__num">58,000원</td></tr></tbody></table></div></div></section></div><!-- /pv-v2 -->
 <script>
   /* 시연: 체크하면 행이 선택되고, 갈매기는 상세 행을 접고 폅니다 */
   (() => {
@@ -288,10 +290,10 @@
 
 <!-- 밀도 세 단계: 상자에 data-density 를 달면 그 안의 부품만 바뀐다. 시연용이라 부품 의존(build_dist --pick)에 넣지 않는다 -->
 <!-- pv-demo -->
-<div class="pv-density" style="display:grid;gap:var(--space-32);padding:var(--space-32) 0 var(--space-24);min-width:0">
-  <p style="margin:0;font:500 var(--type-caption-size)/var(--type-caption-line) var(--font-sans);color:var(--text-3)">밀도 세 단계 · 한 줄 행은 글자·행 안 단추·배지·아바타·선택 칸·작은 아이콘 단추(ui-btn--sm)가 든 행 모두 row-h(33 · 45 · 55px)다. 보조 줄이 있는 행은 pad-row-block 여백으로 49 · 61 · 71px다. 줄이 감기는 설명 칸도 pad-row-block 여백을 지켜 글자가 행 선에 닿지 않는다. 첫 칸·끝 칸 여백은 pad-box-inline 이다</p>
-  <section data-density="compact" aria-label="표 compact" style="display:grid;gap:var(--space-8);min-width:0;background:var(--bg)">
-    <p style="margin:0;font:500 var(--type-caption-size)/var(--type-caption-line) var(--font-sans);color:var(--text-3)">compact · 촘촘 — 주문 목록·관리 화면</p>
+<div class="pv-density" data-example="밀도 세 단계" style="display:grid;gap:var(--space-32);padding:var(--space-32) 0 var(--space-24);min-width:0">
+  <p class="pv-cap pv-dcap">밀도 세 단계 · 한 줄 행은 글자·행 안 단추·배지·아바타·선택 칸·작은 아이콘 단추(ui-btn--sm)가 든 행 모두 row-h(33 · 45 · 55px)다. 보조 줄이 있는 행은 pad-row-block 여백으로 49 · 61 · 71px다. 줄이 감기는 설명 칸도 pad-row-block 여백을 지켜 글자가 행 선에 닿지 않는다. 첫 칸·끝 칸 여백은 pad-box-inline 이다</p>
+  <section data-density="compact" aria-label="표 compact" class="pv-dset">
+    <p class="pv-cap pv-dcap">compact · 촘촘 — 주문 목록·관리 화면</p>
     <div class="ui-table-wrap">
       <table class="ui-table">
         <caption class="ui-sr-only">팀원 (compact)</caption>
@@ -326,8 +328,8 @@
       </table>
     </div>
   </section>
-  <section data-density="regular" aria-label="표 regular" style="display:grid;gap:var(--space-8);min-width:0;background:var(--bg)">
-    <p style="margin:0;font:500 var(--type-caption-size)/var(--type-caption-line) var(--font-sans);color:var(--text-3)">regular · 보통 — 속성이 없을 때와 같다</p>
+  <section data-density="regular" aria-label="표 regular" class="pv-dset">
+    <p class="pv-cap pv-dcap">regular · 보통 — 속성이 없을 때와 같다</p>
     <div class="ui-table-wrap">
       <table class="ui-table">
         <caption class="ui-sr-only">팀원 (regular)</caption>
@@ -362,8 +364,8 @@
       </table>
     </div>
   </section>
-  <section data-density="spacious" aria-label="표 spacious" style="display:grid;gap:var(--space-8);min-width:0;background:var(--bg)">
-    <p style="margin:0;font:500 var(--type-caption-size)/var(--type-caption-line) var(--font-sans);color:var(--text-3)">spacious · 여유 — 블로그·랜딩</p>
+  <section data-density="spacious" aria-label="표 spacious" class="pv-dset">
+    <p class="pv-cap pv-dcap">spacious · 여유 — 블로그·랜딩</p>
     <div class="ui-table-wrap">
       <table class="ui-table">
         <caption class="ui-sr-only">팀원 (spacious)</caption>

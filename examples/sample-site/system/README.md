@@ -84,8 +84,8 @@ python3 examples/sample-site/system/build.py
 | 1 | 개요 | README 첫 문단(쪽 머리 설명), 그 뒤 머리글 문단과 「푸는 문제」, `preview.html` 전체를 담은 `Example` |
 | 2 | 언제 쓰나 | 「언제 쓰나」 절을 README 차례 그대로. 한 항목에 쓸 때와 다른 부품 안내가 섞인 README가 많아 「쓸 때」「쓰지 않을 때」로 가르지 않는다. 다른 부품 이름은 그 상세로 잇는다 |
 | 3 | 구성 | 「마크업」·「클래스」 항목 가운데 `__부분` 이름이 든 것, 「쓰는 컴포넌트」. 부분 이름을 이름표로 앞에 둔다 |
-| 4 | 변형과 상태 | 「마크업」 항목 가운데 `--변형`·`aria-`·`disabled`·「변형」「상태」가 든 것, `preview.html`의 절 이름표마다 `Example` 하나(`?section=<번호>`, 코드는 그 절 마크업). 절 이름표는 `<caption>`이 아니고 앞 절 안에 들지 않은 `pv-cap`이다. 코드가 빈 절은 만들지 않는다. 처음 넷만 바로 보이고, 여섯 개 이상이면 나머지는 접힌 `Accordion` 안에 둔다(iframe 수와 Tab 횟수를 줄인다) |
-| 5 | 해야 할 것과 하지 말 것 | 같은 이름의 절. `DoDont` 두 칸. README에 예시 마크업이 있는 항목이 없어 그림 칸은 지금 비어 있다 |
+| 4 | 변형과 상태 | 「마크업」 항목 가운데 `--변형`·`aria-`·`disabled`·「변형」「상태」가 든 것, `preview.html`의 예시 묶음(`data-example`)마다 `Example` 하나(`?example=<이름>`). 30줄 이하인 코드는 처음부터 펼쳐져 있고(`data-code="open"`, 더 긴 코드는 「코드」 단추로 연다), 무대와 코드 사이 한 줄 설명(`__note`)에 묶음의 설명과 「이 모양을 만드는 클래스·속성」(그 부품의 API 표에 든 클래스·속성 가운데 코드에 쓰인 것)을 적는다. 처음 넷만 바로 보이고, 여섯 개 이상이면 나머지는 접힌 `Accordion` 안에 둔다(iframe 수와 Tab 횟수를 줄인다) |
+| 5 | 해야 할 것과 하지 말 것 | 같은 이름의 절. `DoDont` 두 칸. 칸마다 README 절 끝의 `html` 코드 블록을 그림 칸(`__example`)에 그린다 |
 | 6 | 접근성과 키보드 | 「행동」·「접근성」 문장 가운데 키 이름(Tab·Enter·Space·Esc·방향키·Home·End·Shift+↑ 등)이 든 조각으로 만든 `Kbd` 표. 「키보드:」 문장은 쉼표마다 한 행이다. 좁은 폭 절은 이름 있는 키(Esc·Enter 등)가 든 문장만 쓰고 「캡처에서 볼 것」 메모는 뺀다. 앞뒤가 띄어 쓰인 「→」(「15px → 17px」)는 흐름 표시로 보고, 「화살표」는 같은 조각에 키·방향·누르기·옮기기가 있을 때만 키로 센다. 「행동」의 접근성 항목(aria·포커스·낭독 등) |
 | 7 | 휴대폰 모양 | 폭 390으로 연 `Example`, 「좁은 폭」·「좁은 폭·손가락 화면」·「좁은 폭과 넘침」·「반응형」 |
 | 8 | 코드 | 「마크업」의 코드 블록(`CodeBlock`, 복사), 나머지 문장, 「소비자가 주는 것」 |
@@ -117,7 +117,26 @@ python3 examples/sample-site/system/build.py
 
 README 글은 `build.py`가 블록(문단·목록·표·코드)으로 미리 나눠 두고, 상세 쪽이 `ui-prose`·`CodeBlock`·`Table`로 그린다. 그래서 CDN의 marked·DOMPurify가 없어도 상세 쪽이 그려진다.
 
-미리보기는 `Example`의 `data-src` iframe이다. 처음 높이는 320px이고, 열린 뒤에는 `components/standalone.js`가 내용 높이를 `postMessage`로 알려 와 그 높이에 맞춘다. 파일로 열어 부모가 iframe 안을 읽지 못해도 이 메시지는 닿는다. 테마는 주소의 `?theme=light|dark`로 넘기고, `standalone.js`가 그 값을 `html[data-theme]`에 건다. 위 막대에서 테마를 바꾸면 막대에서 테마를 고르지 않은 예시가 따라 바뀌고 iframe을 새 주소로 다시 연다. `?section=<번호>`를 붙이면 `standalone.js`가 그 번째 이름표 절만 남긴다.
+미리보기는 `Example`의 `data-src` iframe이다. 처음 높이는 320px이고, 열린 뒤에는 `components/standalone.js`가 내용 높이를 `postMessage`로 알려 와 그 높이에 맞춘다. 파일로 열어 부모가 iframe 안을 읽지 못해도 이 메시지는 닿는다. 테마는 주소의 `?theme=light|dark`로 넘기고, `standalone.js`가 그 값을 `html[data-theme]`에 건다. 위 막대에서 테마를 바꾸면 막대에서 테마를 고르지 않은 예시가 따라 바뀌고 iframe을 새 주소로 다시 연다. `?example=<이름>`을 붙이면 `standalone.js`가 그 예시 묶음만 남긴다(예전 `?section=<번호>`도 열린다).
+
+### 미리보기 예시 묶음(`data-example`)
+
+`preview.html`의 예시마다 묶음 경계를 단다. `build.py`가 이 묶음으로 미리보기를 나눠 「변형과 상태」의 예시 틀을 만들고, 표시가 빠진 미리보기가 있으면 문제를 찍고 1로 끝난다.
+
+| 속성·클래스 | 뜻 |
+|---|---|
+| `data-example="<이름>"` | 예시 묶음 하나. 이름은 쪽 안에서 겹치지 않는다. 묶음 안에 묶음을 두지 않는다 |
+| `data-example-note="<글>"` | 한 줄 설명. 없으면 묶음 이름표(`pv-cap`)의 「이름 — 설명」에서 설명을 따온다 |
+| `data-example-with="<id> <id>"` | 묶음 밖에 둔 짝 요소(여는 단추가 가리키는 `dialog`·서랍)를 코드와 `?example=` 화면에 함께 넣는다 |
+| `<template data-example-code>` | 스크립트가 채우는 부품처럼 화면 마크업을 그대로 옮길 수 없을 때 코드 글자를 직접 준다 |
+| `<script data-example-script>` | 묶음 안에서 그 예시를 채우는 스크립트(표에 행을 넣는 `setRows` 등). 다른 스크립트와 달리 코드에 남아, 붙여 넣으면 같은 행이 그려진다 |
+| `pv-control`·`pv-controls`·`pv-out`·`pv-result`·`pv-filler` | 미리보기 조작부(폭 바꾸기 단추 등), 결과 칸, 스크롤을 만드는 채움 글. 코드에서 빠지고 묶음 밖에 있어도 된다 |
+
+코드는 묶음 마크업에서 미리보기 도우미(`pv-*`)를 걷어 낸 것이다. 이름표(`pv-cap` 등)는 빠지고, 묶음 상자는 풀리고, 줄 배치 도우미는 같은 간격의 `ui-cluster`·`ui-stack`으로 바뀐다. 그대로 빈 문서에 붙여 넣으면 미리보기와 같게 그려진다.
+
+### 해야 할 것·하지 말 것 그림 칸
+
+README의 「해야 할 것」「하지 말 것」 절 끝에 `html` 코드 블록을 하나씩 둔다. 그 절의 첫 항목을 그린 예시이고, 상세 쪽의 `DoDont` 그림 칸(`__example`)이 된다. 목록이 있는데 그림이 없으면 `build.py`가 문제로 찍는다.
 
 ## 주소로 여는 상태
 

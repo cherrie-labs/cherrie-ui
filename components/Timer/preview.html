@@ -12,15 +12,14 @@
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
   .pv-stack { display: grid; gap: var(--space-24); max-width: 640px; }
   .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-8); }
-  .pv-card { padding: var(--space-16); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); display: grid; gap: var(--space-12); justify-items: start; }
   .pv-row { display: flex; flex-wrap: wrap; gap: var(--space-24); align-items: flex-start; }
 </style>
 </head>
 <body class="ui-root">
 <div class="pv-stack">
-  <section>
+  <section data-example="카운트다운">
     <div class="pv-cap">카운트다운 — 1분 남으면 주의색, 끝나면 위험색 (70초짜리, 눌러 보기)</div>
-    <div class="pv-card">
+    <div class="ui-card ui-card--compact">
       <div class="ui-timer" id="pv-cd" data-ui="timer" data-mode="countdown" data-duration="70">
         <output class="ui-timer__display" role="timer" data-timer-display></output>
         <div class="ui-timer__actions">
@@ -39,10 +38,10 @@
       <span class="ui-text ui-text--sm ui-text--muted" id="pv-log">이벤트가 오면 여기에 적힙니다</span>
     </div>
   </section>
-  <section>
+  <section data-example="스톱워치 · 긴 카운트다운 · 작은 크기">
     <div class="pv-cap">스톱워치 · 한 시간 넘는 카운트다운(hh:mm:ss) · 작은 크기</div>
     <div class="pv-row">
-      <div class="pv-card">
+      <div class="ui-card ui-card--compact">
         <div class="ui-timer" data-ui="timer" data-mode="stopwatch">
           <output class="ui-timer__display" role="timer" data-timer-display></output>
           <div class="ui-timer__actions">
@@ -57,7 +56,7 @@
           </div>
         </div>
       </div>
-      <div class="pv-card">
+      <div class="ui-card ui-card--compact">
         <div class="ui-timer ui-timer--sm" data-ui="timer" data-mode="countdown" data-duration="5400" data-timer-autostart>
           <output class="ui-timer__display" role="timer" data-timer-display></output>
           <span class="ui-text ui-text--sm ui-text--muted">남은 시간</span>
@@ -65,9 +64,9 @@
       </div>
     </div>
   </section>
-  <section>
+  <section data-example="N초 뒤 다시">
     <div class="pv-cap">N초 뒤 다시 — 인증번호 다시 보내기 (10초짜리)</div>
-    <div class="pv-card">
+    <div class="ui-card ui-card--compact">
       <div class="ui-timer-resend" data-ui="timer" data-mode="countdown" data-duration="10" data-timer-autostart>
         <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="pv-resend" data-timer-action="restart" disabled>
           인증번호 다시 보내기

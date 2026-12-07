@@ -20,18 +20,18 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
 </head>
 <body class="ui-root">
 <div class="pv-col">
-  <div class="pv-stage">
+  <div class="pv-stage" data-example="삭제 확인" data-example-note="단추의 data-ui-open 이 같은 id 의 대화상자를 연다. Esc · 바깥 · 취소로 닫는다">
     <div class="pv-stage-body">
       <span class="pv-cap">단추를 누르면 열립니다. Esc · 바깥 · 취소로 닫습니다.</span>
-      <button type="button" class="ui-btn ui-btn--danger" data-ui-open="pv-dlg">프로젝트 삭제</button>
+      <button type="button" class="ui-btn ui-btn--danger" data-ui-open="dlg">프로젝트 삭제</button>
     </div>
-    <dialog class="ui-overlay" id="pv-dlg" data-ui="dialog" aria-labelledby="pv-dlg-title" aria-describedby="pv-dlg-desc">
+    <dialog class="ui-overlay" id="dlg" data-ui="dialog" aria-labelledby="dlg-title" aria-describedby="dlg-desc">
       <div class="ui-dialog">
         <div class="ui-dialog__head">
-          <h2 class="ui-dialog__title" id="pv-dlg-title">프로젝트를 삭제할까요?</h2>
+          <h2 class="ui-dialog__title" id="dlg-title">프로젝트를 삭제할까요?</h2>
           <button type="button" class="ui-dialog__close" aria-label="닫기" data-ui-close><i class="ui-icon" data-icon="x"></i></button>
         </div>
-        <div class="ui-dialog__body" id="pv-dlg-desc">삭제하면 프로젝트와 안에 있는 파일 42개가 모두 사라지고 되돌릴 수 없습니다.</div>
+        <div class="ui-dialog__body" id="dlg-desc">삭제하면 프로젝트와 안에 있는 파일 42개가 모두 사라지고 되돌릴 수 없습니다.</div>
         <div class="ui-dialog__foot">
           <button type="button" class="ui-btn ui-btn--secondary" data-ui-close data-autofocus>취소</button>
           <button type="button" class="ui-btn ui-btn--danger" data-ui-close>프로젝트 삭제</button>

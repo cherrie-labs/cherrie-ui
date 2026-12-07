@@ -52,9 +52,28 @@
 
 ## 하지 말 것
 
+- 분류에 상태 색(초록·빨강)을 쓰지 않는다.
 - 행마다 칸 수를 다르게 두지 않는다. 열이 어긋난다. 값이 없는 칸은 빈 `<span>`으로 자리를 지킨다.
 - 우선순위·완료일·PR을 따로 열로 늘리지 않는다. 끝 칸 하나가 상태에 맞는 값을 맡는다.
-- 분류에 상태 색(초록·빨강)을 쓰지 않는다.
+
+```html
+<div class="ui-row-list" style="--_cols: 28px minmax(0, 1fr) max-content max-content; inline-size: min(100%, 320px)">
+  <ul class="ui-row-list__rows">
+    <li class="ui-row-list__row">
+      <span class="ui-row-list__mark" aria-label="열림"></span>
+      <span class="ui-row-list__title">큐 조회 응답에 스냅샷 결합</span>
+      <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--success)">API</span></span>
+      <span class="ui-row-list__cell ui-row-list__cell--end">P0</span>
+    </li>
+    <li class="ui-row-list__row">
+      <span class="ui-row-list__mark" aria-label="열림"></span>
+      <span class="ui-row-list__title">최근 수정 시각 표시</span>
+      <span class="ui-row-list__cell"><span class="ui-row-list__kind" style="--_c: var(--danger)">웹</span></span>
+      <span class="ui-row-list__cell ui-row-list__cell--end">P1</span>
+    </li>
+  </ul>
+</div>
+```
 
 ## 좁은 폭
 

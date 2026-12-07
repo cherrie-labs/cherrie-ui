@@ -46,8 +46,31 @@
 - 머리 글자는 내용을 짐작할 수 있는 질문이나 이름으로 쓴다.
 - 머리 단추 한 줄 전체를 눌리게 한다.
 
+```html
+<div class="ui-accordion">
+  <details class="ui-accordion__item">
+    <summary class="ui-accordion__trigger"><span class="ui-accordion__title">요금은 언제 청구되나요?</span><i class="ui-icon ui-accordion__icon" data-icon="caret-down"></i></summary>
+    <div class="ui-accordion__inner"><div class="ui-accordion__content">매월 가입한 날짜에 청구됩니다.</div></div>
+  </details>
+  <details class="ui-accordion__item">
+    <summary class="ui-accordion__trigger"><span class="ui-accordion__title">해지하면 남은 기간은 어떻게 되나요?</span><i class="ui-icon ui-accordion__icon" data-icon="caret-down"></i></summary>
+    <div class="ui-accordion__inner"><div class="ui-accordion__content">남은 기간이 끝날 때까지 쓸 수 있습니다.</div></div>
+  </details>
+</div>
+```
+
 ## 하지 말 것
 
-- 기본 스타일은 내용을 접어 숨기지 않는 것이 원칙이다(README 「배치」). 아코디언은 자주 안 보는 보조 정보(FAQ·고급 설정)에만 쓴다.
 - 꼭 읽어야 하는 안내나 오류를 접어 두지 않는다.
+- 기본 스타일은 내용을 접어 숨기지 않는 것이 원칙이다(README 「배치」). 아코디언은 자주 안 보는 보조 정보(FAQ·고급 설정)에만 쓴다.
 - 절 안에 아코디언을 또 넣지 않는다.
+
+```html
+<div class="ui-accordion">
+  <details class="ui-accordion__item">
+    <summary class="ui-accordion__trigger"><span class="ui-accordion__title">결제 안내</span><i class="ui-icon ui-accordion__icon" data-icon="caret-down"></i></summary>
+    <div class="ui-accordion__inner"><div class="ui-accordion__content">카드가 만료되어 다음 결제가 실패합니다. 카드를 바꿔 주세요.</div></div>
+  </details>
+</div>
+```
+

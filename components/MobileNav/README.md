@@ -59,7 +59,29 @@
 - 탭 글자는 짧게(두~네 글자) 쓴다. 아이콘만 두지 않는다.
 - 본문 아래가 탭 막대에 가리지 않게 `--fixed`를 쓸 때는 본문에 막대 높이만큼 여백을 둔다.
 
+```html
+<nav class="ui-mobile-nav" aria-label="하단 메뉴" style="inline-size: min(100%, 320px)">
+  <a class="ui-mobile-nav__item" href="#" aria-current="page"><span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="house"></i></span><span class="ui-mobile-nav__label">홈</span></a>
+  <a class="ui-mobile-nav__item" href="#"><span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="magnifying-glass"></i></span><span class="ui-mobile-nav__label">검색</span></a>
+  <a class="ui-mobile-nav__item" href="#"><span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="heart"></i></span><span class="ui-mobile-nav__label">찜</span></a>
+  <a class="ui-mobile-nav__item" href="#"><span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="user"></i></span><span class="ui-mobile-nav__label">내 정보</span></a>
+</nav>
+```
+
 ## 하지 말 것
 
 - 탭이 여섯 개를 넘지 않게 한다.
 - 선택 표시를 색만으로 하지 않는다(글자가 600으로 굵어지고 `aria-current`가 같이 간다).
+
+```html
+<nav class="ui-mobile-nav" aria-label="하단 메뉴" style="inline-size: min(100%, 320px)">
+  <a class="ui-mobile-nav__item" href="#" aria-current="page"><span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="house"></i></span><span class="ui-mobile-nav__label">홈</span></a>
+  <a class="ui-mobile-nav__item" href="#"><span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="magnifying-glass"></i></span><span class="ui-mobile-nav__label">검색</span></a>
+  <a class="ui-mobile-nav__item" href="#"><span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="heart"></i></span><span class="ui-mobile-nav__label">찜</span></a>
+  <a class="ui-mobile-nav__item" href="#"><span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="bell"></i></span><span class="ui-mobile-nav__label">알림</span></a>
+  <a class="ui-mobile-nav__item" href="#"><span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="chat-circle"></i></span><span class="ui-mobile-nav__label">채팅</span></a>
+  <a class="ui-mobile-nav__item" href="#"><span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="receipt"></i></span><span class="ui-mobile-nav__label">주문</span></a>
+  <a class="ui-mobile-nav__item" href="#"><span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="user"></i></span><span class="ui-mobile-nav__label">내 정보</span></a>
+</nav>
+```
+

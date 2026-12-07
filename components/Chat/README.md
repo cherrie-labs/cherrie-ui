@@ -63,3 +63,15 @@
 - 내 말을 키 컬러나 진한 색으로 칠하지 않는다. 회색 말풍선 하나로 충분하다.
 - 위를 읽는 사람을 새 메시지 때문에 바닥으로 끌어내리지 않는다.
 - 오류를 토스트로만 알리지 않는다. 보내지 못한 메시지 아래에 그 자리에서 알린다.
+
+```html
+<div class="ui-chat" role="log" aria-label="대화">
+  <div class="ui-chat__msg ui-chat__msg--mine">
+    <div class="ui-chat__text">막힌 요구는 몇 개야?</div>
+  </div>
+  <div class="ui-chat__msg ui-chat__msg--mine">
+    <div class="ui-chat__text">4개입니다. 인증 알림 보내기, 서류 인증 취소 위치, 반려 사유 문구, 재신청 기한입니다.</div>
+  </div>
+</div>
+```
+

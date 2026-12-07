@@ -20,7 +20,7 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
 <body class="ui-root">
 <div class="pv-col">
 
-  <div class="pv-set">
+  <div class="pv-set" data-example="줄 번호와 줄 강조">
     <div class="pv-cap">줄 번호 + 줄 강조(3, 5-7) · 복사 단추를 눌러 보세요</div>
     <figure class="ui-code-block ui-code-block--numbered" data-ui="code-block" data-file="cart.js" data-lang="javascript" data-highlight="3,5-7">
 <pre><code>// 장바구니 합계를 구한다
@@ -36,7 +36,7 @@ console.log(total([{ price: 12900, qty: 2 }], { rate: 0.1 }));</code></pre>
     </figure>
   </div>
 
-  <div class="pv-set">
+  <div class="pv-set" data-example="언어별 칠하기">
     <div class="pv-cap">CSS · Python · Bash · JSON</div>
     <figure class="ui-code-block" data-ui="code-block" data-file="button.css" data-lang="css">
 <pre><code>.ui-btn:focus-visible {
@@ -75,7 +75,7 @@ npm run dev -- --port "$PORT"</code></pre>
     </figure>
   </div>
 
-  <div class="pv-set">
+  <div class="pv-set" data-example="diff">
     <div class="pv-cap">diff — 줄 앞 + / - 에 따라 바탕이 칠해진다</div>
     <figure class="ui-code-block ui-code-block--numbered" data-ui="code-block" data-file="cart.js" data-lang="javascript" data-diff>
 <pre><code>@@ -1,5 +1,6 @@
@@ -89,7 +89,7 @@ npm run dev -- --port "$PORT"</code></pre>
     </figure>
   </div>
 
-  <div class="pv-set">
+  <div class="pv-set" data-example="긴 줄">
     <div class="pv-cap">긴 줄 — 기본은 가로 스크롤, <code class="ui-code">ui-code-block--wrap</code> 은 줄바꿈</div>
     <figure class="ui-code-block ui-code-block--numbered" data-ui="code-block" data-file="deploy.sh" data-lang="bash">
 <pre><code>curl --fail --silent --show-error --location --header "Authorization: Bearer $TOKEN" --header "Content-Type: application/json" --data '{"ref":"main","environment":"staging"}' https://api.example.com/v1/deployments
@@ -101,7 +101,7 @@ echo "배포 요청을 보냈습니다"</code></pre>
     </figure>
   </div>
 
-  <div class="pv-set">
+  <div class="pv-set" data-example="최대 높이">
     <div class="pv-cap">최대 높이(160px)를 넘으면 「펼치기」</div>
     <figure class="ui-code-block ui-code-block--numbered" data-ui="code-block" data-file="routes.js" data-lang="javascript" data-max-height="160">
 <pre><code>const routes = [
@@ -122,12 +122,12 @@ export default routes;</code></pre>
     </figure>
   </div>
 
-  <div class="pv-set">
+  <div class="pv-set" data-example="인라인 코드">
     <div class="pv-cap">인라인 코드</div>
     <p class="pv-text">주문 번호는 <code class="ui-code">order_id</code> 로 넘기고, 실패하면 <code class="ui-code">retry()</code> 를 한 번만 부릅니다.</p>
   </div>
 
-  <div class="pv-set">
+  <div class="pv-set" data-example="라이브러리 없이">
     <div class="pv-cap">라이브러리 없이(칠하지 않음) — 번호·복사는 그대로</div>
     <figure class="ui-code-block ui-code-block--numbered" data-ui="code-block" data-file="memo.txt" data-lang="nohighlight">
 <pre><code>highlight.js 가 없거나 언어를 모르면

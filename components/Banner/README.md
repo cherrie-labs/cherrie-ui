@@ -46,8 +46,29 @@
 - 아이콘과 글이 늘 함께 가게 한다. 색만으로 알리지 않는다.
 - 쌓을 때는 급한 것(`danger`)을 위에 둔다.
 
+```html
+<div class="ui-banner ui-banner--warning" role="alert">
+  <i class="ui-icon ui-banner__icon" data-icon="warning"></i>
+  <p class="ui-banner__text">
+    <span class="ui-banner__title">10월 20일 02:00~04:00 점검이 있습니다.</span>
+    이 시간에는 저장이 되지 않습니다.
+  </p>
+</div>
+```
+
 ## 하지 말 것
 
 - 화면 한 부분에 관한 알림에 쓰지 않는다. 그건 `Alert`다.
 - 닫을 수 없는 띠를 길게 두지 않는다. 계속 알려야 하면 닫기를 뺀 채 문장을 짧게 한다.
 - 세 개 넘게 쌓지 않는다.
+
+```html
+<div class="ui-card">
+  <div class="ui-banner ui-banner--warning" role="alert">
+    <i class="ui-icon ui-banner__icon" data-icon="warning"></i>
+    <p class="ui-banner__text">이 카드의 주소가 비었습니다.</p>
+  </div>
+  <div class="ui-card__body">배송지</div>
+</div>
+```
+

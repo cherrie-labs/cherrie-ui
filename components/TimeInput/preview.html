@@ -20,7 +20,7 @@
 <body class="ui-root">
 <form class="pv-stack" onsubmit="return false">
 
-  <div class="pv-set">
+  <div class="pv-set" data-example="회의 시각">
     <span class="pv-cap">눌러 보기 — 회의 시각. 목록(30분 간격)에서 고르거나 14:30 · 오후 2:30 처럼 직접 입력한다</span>
     <div class="ui-field ui-time-input" id="ti-meet" data-ui="time-input" data-name="meeting_time" data-step="30" data-min="09:00" data-max="18:00" data-value="14:00">
       <label class="ui-field__label" for="ti-meet-in">회의 시각</label>
@@ -31,19 +31,24 @@
   </div>
 
   <div class="pv-grid">
-    <div class="ui-field ui-time-input" data-ui="time-input" data-hour12 data-step="15" data-value="14:30">
+    <div class="ui-field ui-time-input" data-ui="time-input" data-hour12 data-step="15" data-value="14:30" data-example="12시간 표시 · 15분 간격">
       <label class="ui-field__label" for="ti-12-in">12시간 표시 · 15분 간격</label>
       <input class="ui-input" id="ti-12-in" placeholder="오후 2:30">
     </div>
-    <div class="ui-field ui-time-input" id="ti-err" data-ui="time-input">
-      <label class="ui-field__label" for="ti-err-in">시작 시각</label>
-      <input class="ui-input" id="ti-err-in">
+    <div data-example="오류" data-example-note="잘못된 값(25:70)이 든 칸에 Armatura.timeInput.get(id).validate() 를 부르면 오류 문구가 붙는다">
+      <div class="ui-field ui-time-input" id="ti-err" data-ui="time-input">
+        <label class="ui-field__label" for="ti-err-in">시작 시각</label>
+        <input class="ui-input" id="ti-err-in" value="25:70">
+      </div>
+      <script data-example-script>
+      window.addEventListener("load", () => Armatura.timeInput.get("ti-err").validate());
+      </script>
     </div>
-    <div class="ui-field ui-time-input" data-ui="time-input" data-value="09:00">
+    <div class="ui-field ui-time-input" data-ui="time-input" data-value="09:00" data-example="꺼짐">
       <label class="ui-field__label" for="ti-dis-in">꺼짐</label>
       <input class="ui-input" id="ti-dis-in" disabled>
     </div>
-    <div class="ui-field ui-time-input" data-ui="time-input" data-value="09:00">
+    <div class="ui-field ui-time-input" data-ui="time-input" data-value="09:00" data-example="읽기 전용">
       <label class="ui-field__label" for="ti-ro-in">읽기 전용</label>
       <input class="ui-input" id="ti-ro-in" readonly>
     </div>
@@ -56,8 +61,6 @@
     document.getElementById("ti-meet").addEventListener("ui-time-input:change", e => {
       out.textContent = `폼 값: meeting_time=${e.detail.value || "(비어 있음)"}`;
     });
-    document.getElementById("ti-err-in").value = "25:70";
-    Armatura.timeInput.get("ti-err").validate();
   });
 </script>
 </body>

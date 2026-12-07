@@ -21,7 +21,7 @@
 <body class="ui-root">
 <div class="pv-grid">
 
-  <section>
+  <section data-example="6자리">
     <p class="pv-cap">눌러 보기 — 6자리. 숫자를 치면 다음 칸으로 넘어가고, 붙여넣으면 한 번에 채워집니다. 맞는 번호는 123456입니다.</p>
     <div class="ui-field">
       <span class="ui-field__label" id="otp6-l">인증번호 6자리</span>
@@ -37,7 +37,7 @@
     <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="otp-fake-paste">「123456」 붙여넣기 흉내</button>
   </section>
 
-  <section>
+  <section data-example="4자리">
     <p class="pv-cap">눌러 보기 — 4자리. 번호는 4829입니다.</p>
     <div class="ui-field">
       <span class="ui-field__label" id="otp4-l">확인 번호 4자리</span>
@@ -46,7 +46,7 @@
     <div class="pv-out" id="out-otp4" role="status"></div>
   </section>
 
-  <section>
+  <section data-example="오류">
     <p class="pv-cap">오류</p>
     <div class="ui-field">
       <span class="ui-field__label" id="otp-err-l">인증번호 6자리</span>
@@ -54,7 +54,7 @@
     </div>
   </section>
 
-  <section>
+  <section data-example="꺼짐 · 읽기 전용">
     <p class="pv-cap">꺼짐 · 읽기 전용</p>
     <div class="pv-stack">
       <div class="ui-field">

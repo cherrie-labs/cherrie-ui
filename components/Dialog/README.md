@@ -61,8 +61,31 @@
 - 단추는 오른쪽 정렬, 주 동작을 맨 오른쪽에 둔다.
 - 제목은 질문이나 동작 이름으로 쓴다.
 
+```html
+<div class="ui-dialog" role="dialog" aria-label="프로젝트를 삭제할까요?">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">프로젝트를 삭제할까요?</h2></div>
+  <div class="ui-dialog__body">삭제하면 되돌릴 수 없습니다.</div>
+  <div class="ui-dialog__foot">
+    <button type="button" class="ui-btn ui-btn--secondary">취소</button>
+    <button type="button" class="ui-btn ui-btn--danger">프로젝트 삭제</button>
+  </div>
+</div>
+```
+
 ## 하지 말 것
 
-- 대화상자 위에 대화상자를 겹치지 않는다.
 - 「확인」「예」 같은 단추 글자를 쓰지 않는다.
+- 대화상자 위에 대화상자를 겹치지 않는다.
 - 긴 폼이나 여러 단계 흐름을 담지 않는다. 그럴 때는 화면 하나를 쓴다.
+
+```html
+<div class="ui-dialog" role="dialog" aria-label="프로젝트를 삭제할까요?">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">프로젝트를 삭제할까요?</h2></div>
+  <div class="ui-dialog__body">삭제하면 되돌릴 수 없습니다.</div>
+  <div class="ui-dialog__foot">
+    <button type="button" class="ui-btn ui-btn--secondary">아니요</button>
+    <button type="button" class="ui-btn ui-btn--danger">예</button>
+  </div>
+</div>
+```
+

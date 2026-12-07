@@ -56,7 +56,19 @@
 - 끝나면 색만 바꾸지 말고 문구나 단추 상태도 같이 바꾼다.
 - 인증 시간은 서버가 최종 판정하고, 화면 시계는 안내일 뿐임을 지킨다.
 
+```html
+<div class="ui-cluster ui-cluster--8">
+  <span class="ui-text ui-text--sm ui-text--danger">인증 시간이 끝났습니다</span>
+  <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">다시 보내기</button>
+</div>
+```
+
 ## 하지 말 것
 
 - 매초 낭독기가 읽게 `aria-live`를 켜지 않는다.
 - 다시 보내기 제한을 화면 시계에만 맡기지 않는다. 서버도 막는다.
+
+```html
+<output class="ui-type-numeric" aria-live="polite">02:59</output>
+```
+

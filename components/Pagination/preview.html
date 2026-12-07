@@ -18,20 +18,20 @@
 </head>
 <body class="ui-root">
 <div class="pv-stack pv-box">
-  <div>
+  <div data-example="쪽 번호">
     <div class="pv-cap">쪽 번호 — 눌러서 넘겨 보세요 (12쪽 중)</div>
     <nav class="ui-pagination" data-ui="pagination" data-total="12" data-page="5" aria-label="쪽 넘김" id="pg-main"></nav>
     <div class="pv-out" id="pg-out" aria-live="polite">5쪽을 보고 있습니다.</div>
   </div>
-  <div>
+  <div data-example="첫 쪽">
     <div class="pv-cap">첫 쪽 — 「이전」이 꺼집니다</div>
     <nav class="ui-pagination" data-ui="pagination" data-total="12" data-page="1" aria-label="쪽 넘김"></nav>
   </div>
-  <div>
+  <div data-example="작은 변형">
     <div class="pv-cap">작은 변형 — 건수 글자와 이전·다음만</div>
     <nav class="ui-pagination ui-pagination--compact" data-ui="pagination" data-count="1284" data-size="20" aria-label="쪽 넘김"></nav>
   </div>
-  <div>
+  <div data-example="고정 마크업">
     <div class="pv-cap">고정 마크업(스크립트 없이)</div>
     <nav class="ui-pagination" aria-label="쪽 넘김">
       <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" disabled><i class="ui-icon" data-icon="caret-left"></i>이전</button>
@@ -44,16 +44,21 @@
     </nav>
   </div>
 </div>
-<div class="pv-stage"><div class="pv-body">
+<div class="pv-stage"><div class="pv-body" data-example="전체 쪽 수 바꾸기">
   <span class="pv-cap">전체 쪽 수 바꾸기: 거르기로 12쪽이 3쪽이 되면 현재 5쪽이 마지막 쪽으로 당겨집니다.</span>
-  <div style="display:flex;gap:8px">
-    <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="pg-filter">거르기 적용(3쪽)</button>
-    <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="pg-reset">되돌리기(12쪽)</button>
+  <div class="ui-stack ui-stack--12">
+    <nav class="ui-pagination" data-ui="pagination" data-total="12" data-page="5" aria-label="쪽 넘김(거르기)" id="pg-filtered"></nav>
+    <div class="ui-cluster ui-cluster--8">
+      <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="pg-filter">거르기 적용(3쪽)</button>
+      <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="pg-reset">되돌리기(12쪽)</button>
+    </div>
   </div>
+  <script data-example-script>
+  document.getElementById("pg-filter").addEventListener("click", () => Armatura.pagination.set("pg-filtered", { total: 3 }));
+  document.getElementById("pg-reset").addEventListener("click", () => Armatura.pagination.set("pg-filtered", { total: 12 }));
+  </script>
 </div></div>
 <script>
-  document.getElementById('pg-filter').addEventListener('click', () => { Armatura.pagination.set('pg-main', { total: 3 }); });
-  document.getElementById('pg-reset').addEventListener('click', () => { Armatura.pagination.set('pg-main', { total: 12 }); });
   document.getElementById('pg-main').addEventListener('ui-pagination:change', e => {
     document.getElementById('pg-out').textContent = `${e.detail.page}쪽을 보고 있습니다.`;
   });

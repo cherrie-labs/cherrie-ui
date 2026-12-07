@@ -45,8 +45,25 @@
 - 위험한 항목은 `--danger`로 따로 칠하고 구분선 아래에 둔다.
 - 아이콘 단추가 트리거면 `aria-label`을 단다.
 
+```html
+<div class="ui-menu" role="menu" aria-label="파일 동작" style="inline-size: min(100%, 200px)">
+  <button type="button" class="ui-menu__item" role="menuitem"><span class="ui-menu__text">이름 바꾸기</span></button>
+  <button type="button" class="ui-menu__item" role="menuitem"><span class="ui-menu__text">복제</span></button>
+  <hr class="ui-menu__sep" role="separator">
+  <button type="button" class="ui-menu__item ui-menu__item--danger" role="menuitem"><span class="ui-menu__text">삭제</span></button>
+</div>
+```
+
 ## 하지 말 것
 
-- 메뉴 안에 메뉴를 겹치지 않는다.
 - 항목 글자를 「확인」처럼 모호하게 쓰지 않는다.
+- 메뉴 안에 메뉴를 겹치지 않는다.
 - 항목을 흐리게 만들어 꺼짐을 나타내지 않는다. `disabled`를 쓴다.
+
+```html
+<div class="ui-menu" role="menu" aria-label="파일 동작" style="inline-size: min(100%, 200px)">
+  <button type="button" class="ui-menu__item" role="menuitem"><span class="ui-menu__text">확인</span></button>
+  <button type="button" class="ui-menu__item" role="menuitem"><span class="ui-menu__text">처리</span></button>
+</div>
+```
+

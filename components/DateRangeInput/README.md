@@ -38,13 +38,27 @@
 
 ## 해야 할 것
 
-- 종료일은 그날을 포함한다. 서버에서 「종료일 다음 날 0시 미만」으로 바꿀 때는 그렇게 적는다.
 - 표시 꼴은 제품에서 한 가지로 통일한다(`2026-10-01 ~ 2026-10-17`).
+- 종료일은 그날을 포함한다. 서버에서 「종료일 다음 날 0시 미만」으로 바꿀 때는 그렇게 적는다.
+
+```html
+<div class="ui-field">
+  <label class="ui-field__label" for="dd-dr-a">조회 기간</label>
+  <input class="ui-input" id="dd-dr-a" type="text" value="2026-10-01 ~ 2026-10-17">
+</div>
+```
 
 ## 하지 말 것
 
-- 빠른 범위 이름을 날짜 계산 규칙 없이 바꾸지 않는다. 「지난 7일」은 오늘 포함 7일이다.
 - 한쪽만 있는 기간을 완성된 값으로 서버에 보내지 않는다.
+- 빠른 범위 이름을 날짜 계산 규칙 없이 바꾸지 않는다. 「지난 7일」은 오늘 포함 7일이다.
+
+```html
+<div class="ui-stack ui-stack--8">
+  <code class="ui-code">from=2026-10-01&amp;to=</code>
+  <span class="ui-text ui-text--sm ui-text--muted">끝 날짜 없이 보낸 기간</span>
+</div>
+```
 
 ## 좁은 폭·손가락 화면
 

@@ -5,6 +5,7 @@
   → 클래스·속성·이벤트·토큰 → 관련 부품 → 샘플에서 쓴 곳 → 변경 기록 → 더 읽기
 글은 모두 원천(README.md·preview.html·src/css·src/js·tokens.json·CHANGELOG.md)에서 뽑는다. 원천이 없는 절은 비워 두고 화면이 숨긴다.
 README 절 → 표준 절 이어 붙이기는 SECTION_MAP 이고, 여기에 없는 절은 「더 읽기」에 남는다."""
+import json
 import re
 from html.parser import HTMLParser
 from pathlib import Path
@@ -187,7 +188,14 @@ def keyboard_rows(text, named_only=False):
 
 A11Y = re.compile(r"aria-|낭독|포커스|초점|role=|inert|고대비|forced-colors|움직임 줄이기|reduced-motion|대비")
 
-# ── 미리보기의 절(pv-cap) ──
+# ── 미리보기의 예시 묶음(data-example) ──
+# preview.html 의 예시 묶음마다 경계 요소에 data-example="<제목>" 을 단다. 묶음 하나가 상세 쪽의 Example 틀 하나다.
+# 틀에는 그 묶음만 남긴 미리보기(preview.html?example=<제목>, components/standalone.js), 마크업 코드, 한 줄 설명이 든다.
+# 단추가 여는 대화상자처럼 묶음 밖에 둔 짝 요소는 data-example-with="<id> …" 로 이어 코드에 함께 적는다.
+# 마크업이 아니라 스크립트로 그리는 예시는 묶음 안 <template data-example-code> 에 코드를 직접 적는다.
+# 한 줄 설명은 data-example-note, 없으면 묶음 이름표(pv-cap)의 「제목 — 」 뒤 글이다. 그 뒤에 코드에서 뽑은 부품 클래스·속성이 붙는다.
+# 코드에서 거르는 것: 이름표, 실행 스크립트, 이름표·설명 글 pv-* 요소(LABELS), pv-control(미리보기 조작부)·pv-out·pv-result(결과 칸).
+# 부품을 감싼 pv-* 요소는 벗기고, 미리보기 <style> 의 규칙이 Cluster·Stack 과 같으면 그 클래스로 바꿔 적는다.
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 
 
@@ -198,7 +206,8 @@ class _Tree(HTMLParser):
         self.line_at = [0]
         for ln in text.split("\n"):
             self.line_at.append(self.line_at[-1] + len(ln) + 1)
-        self.root = {"tag": "#root", "attrs": {}, "children": [], "parent": None, "start": 0, "end": len(text)}
+        self.root = {"tag": "#root", "attrs": {}, "children": [], "parent": None, "start": 0, "end": len(text),
+                     "open_end": 0, "close_start": len(text)}
         self.cur = self.root
 
     def _pos(self):
@@ -208,7 +217,8 @@ class _Tree(HTMLParser):
     def handle_starttag(self, tag, attrs):
         start = self._pos()
         end = self.text.index(">", start) + 1
-        node = {"tag": tag, "attrs": dict(attrs), "children": [], "parent": self.cur, "start": start, "end": end}
+        node = {"tag": tag, "attrs": dict(attrs), "children": [], "parent": self.cur, "start": start, "end": end,
+                "open_end": end, "close_start": end}
         self.cur["children"].append(node)
         if tag not in VOID:
             self.cur = node
@@ -216,7 +226,8 @@ class _Tree(HTMLParser):
     def handle_startendtag(self, tag, attrs):
         start = self._pos()
         end = self.text.index(">", start) + 1
-        self.cur["children"].append({"tag": tag, "attrs": dict(attrs), "children": [], "parent": self.cur, "start": start, "end": end})
+        self.cur["children"].append({"tag": tag, "attrs": dict(attrs), "children": [], "parent": self.cur,
+                                     "start": start, "end": end, "open_end": end, "close_start": end})
 
     def handle_endtag(self, tag):
         node = self.cur
@@ -224,7 +235,8 @@ class _Tree(HTMLParser):
             node = node["parent"]
         if node is self.root:
             return
-        node["end"] = self.text.index(">", self._pos()) + 1
+        node["close_start"] = self._pos()
+        node["end"] = self.text.index(">", node["close_start"]) + 1
         self.cur = node["parent"]
 
 
@@ -238,80 +250,614 @@ def _walk(n):
         yield from _walk(c)
 
 
+def _contains(n, target):
+    return any(d is target for d in _walk(n))
+
+
 def _is_label(n):
-    """절 이름표 후보: pv-cap 이면서 표 제목(<caption>)이 아닌 것."""
+    """이름표: pv-cap 이면서 표 제목(<caption>)이 아닌 것."""
     return "pv-cap" in _classes(n) and n["tag"] != "caption"
 
 
-def preview_sections(html):
-    """preview.html 의 절 이름표마다 {caption, source}. components/standalone.js 의 ?section=<번호> 와 같은 규칙으로 절을 고른다:
-    절 이름표는 <caption> 이 아니고, 앞선 이름표의 절 안에 들지 않은 pv-cap 이다(절 안의 그림 이름표·줄 안 이름표는 내용이다).
-    부모의 바로 아래 이름표가 그것 하나뿐이면 부모 전체, 여럿이면 이름표부터 다음 이름표 앞까지의 형제들이 절이다.
-    코드(source)는 그 마크업에서 이름표를 빼고, 미리보기 배치용 감싸개(class 가 pv-* 뿐이거나 없는 section·div) 하나만 있으면 벗긴다.
-    코드가 비는 절은 만들지 않는다."""
-    if "<body" not in html:
-        return []
-    tree = _Tree(html)
-    tree.feed(html)
-    claimed, out = [], []
-    labels = (n for n in _walk(tree.root) if _is_label(n))
-    index = 0
-    for cap in labels:
-        if any(k is cap or _contains(k, cap) for k in claimed):
-            continue
-        parent = cap["parent"]
-        sib = parent["children"]
-        if sum(1 for c in sib if _is_label(c)) == 1:
-            nodes = [parent]
-        else:
-            nodes = [cap]
-            for n in sib[sib.index(cap) + 1:]:
-                if _is_label(n):
-                    break
-                nodes.append(n)
-        claimed += nodes
-        source = _source(html, nodes, cap)
-        # index 는 ?section=<번호> 의 번호다. 코드가 빈 절도 차례는 센다(standalone.js 와 맞춘다)
-        if source.strip():
-            out.append({"caption": _caption(html, cap), "source": source, "index": index})
-        index += 1
+def _is_ui(n):
+    """부품 마크업: ui- 클래스나 data-ui 가 있거나, 사람이 조작하는 요소."""
+    return any(c.startswith("ui-") for c in _classes(n)) or "data-ui" in n["attrs"] or n["tag"] in ("button", "input", "select", "textarea")
+
+
+def _text(html, n):
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", html[n["start"]:n["end"]])).strip()
+
+
+def example_label(ex):
+    """예시의 이름표: 예시 안에서 부품 마크업보다 먼저 나오는 첫 이름표. standalone.js 가 같은 규칙으로 숨긴다."""
+    for n in _walk(ex):
+        if _is_label(n):
+            return n
+        if _is_ui(n):
+            return None
+    return None
+
+
+# 미리보기 <style> 의 pv-* 배치 규칙 가운데 Armatura 배치 부품과 같은 것. 코드에는 그 부품 클래스로 바꿔 적는다(붙여 그려도 같은 배치)
+STEPS = {"2", "4", "8", "12", "16", "24", "32"}
+
+
+def _decls(text):
+    out = {}
+    for d in text.split(";"):
+        if ":" in d:
+            k, v = d.split(":", 1)
+            out[k.strip().lower()] = re.sub(r"\s+", " ", v.strip())
     return out
 
 
-def _caption(html, cap):
-    inner = html[cap["start"]:cap["end"]]
-    inner = re.sub(r"<[^>]+>", "", inner)
-    return re.sub(r"\s+", " ", inner).strip()
+# 미리보기 상자의 숨 쉴 여백(padding·min-width)은 배치가 아니므로 견줄 때 뺀다
+LOOSE = {"padding", "min-width", "margin", "margin-top", "margin-bottom", "margin-block", "margin-block-start", "margin-block-end"}
 
 
-def _layout_only(n):
-    cls = _classes(n)
-    return n["tag"] in ("section", "div") and all(c.startswith("pv-") for c in cls) and not any(k != "class" for k in n["attrs"])
+def _layout_of(decls, loose=False):
+    """선언이 Cluster·Stack 의 한 간격 단계와 같은 배치이면 그 클래스를 돌려준다"""
+    if loose:
+        decls = {k: v for k, v in decls.items() if k not in LOOSE}
+    # 쪽 바탕과 같은 바탕(밀도 상자가 다시 까는 bg)은 보이지 않으므로 배치 판단에서 뺀다
+    if decls.get("background") == "var(--bg)":
+        decls = {k: v for k, v in decls.items() if k != "background"}
+    gap = re.fullmatch(r"var\(--space-(\d+)\)", decls.get("gap", ""))
+    if not gap or gap.group(1) not in STEPS:
+        return None
+    n = gap.group(1)
+    rest = {k: v for k, v in decls.items() if k not in ("display", "gap", "flex-wrap", "align-items", "justify-content", "flex-direction",
+                                                        "grid-template-columns", "justify-items")}
+    if rest:
+        return None
+    d = decls.get("display")
+    if d == "flex" and decls.get("flex-direction", "row") == "row" and "justify-items" not in decls and "grid-template-columns" not in decls:
+        out = ["ui-cluster", f"ui-cluster--{n}"]
+        if decls.get("flex-wrap", "nowrap") != "wrap":
+            out.append("ui-cluster--nowrap")
+        align = {"center": None, "flex-start": "top", "start": "top", "flex-end": "bottom", "end": "bottom", "baseline": "baseline"}
+        if decls.get("align-items", "center") not in align:
+            return None
+        if align[decls.get("align-items", "center")]:
+            out.append("ui-cluster--" + align[decls.get("align-items", "center")])
+        justify = {"flex-start": None, "start": None, "center": "center", "flex-end": "end", "end": "end", "space-between": "between"}
+        if decls.get("justify-content", "flex-start") not in justify:
+            return None
+        if justify[decls.get("justify-content", "flex-start")]:
+            out.append("ui-cluster--" + justify[decls.get("justify-content", "flex-start")])
+        return " ".join(out)
+    column = d == "flex" and decls.get("flex-direction") == "column" and "flex-wrap" not in decls
+    grid = d == "grid" and decls.get("grid-template-columns", "minmax(0, 1fr)") == "minmax(0, 1fr)" and "flex-wrap" not in decls and "flex-direction" not in decls
+    if column or grid:
+        out = ["ui-stack", f"ui-stack--{n}"]
+        cross = decls.get("align-items" if column else "justify-items", "stretch")
+        side = {"stretch": None, "start": "start", "flex-start": "start", "center": "center", "end": "end", "flex-end": "end"}
+        if cross not in side or "justify-content" in decls or (grid and "align-items" in decls):
+            return None
+        if side[cross]:
+            out.append("ui-stack--" + side[cross])
+        return " ".join(out)
+    return None
 
 
-def _source(html, nodes, cap):
-    # 감싸개 하나뿐이면 벗긴다(이름표는 빼고 센다)
-    while len(nodes) == 1 and _layout_only(nodes[0]):
-        kids = [c for c in nodes[0]["children"] if c is not cap and c["tag"] not in ("script", "style")]
-        if not kids:
-            break
-        nodes = kids
+def _pv_rules(html):
+    """미리보기 <style> 의 한 클래스 규칙(.pv-x { … })마다 선언 사전. 같은 클래스 규칙이 여럿이면 차례대로 합친다."""
+    out = {}
+    for m in re.finditer(r"(?m)^\s*\.(pv-[a-z0-9-]+)\s*\{([^}]*)\}", "\n".join(re.findall(r"<style[^>]*>(.*?)</style>", html, flags=re.S))):
+        out[m.group(1)] = {**out.get(m.group(1), {}), **_decls(m.group(2))}
+    return out
+
+
+def layout_map(html):
+    out = {}
+    for cls, decls in _pv_rules(html).items():
+        mapped = _layout_of({k: v for k, v in decls.items() if k != "min-width"})
+        if mapped:
+            out[cls] = mapped
+    return out
+
+
+def arranged(html):
+    """자식을 줄·격자로 늘어놓는 pv-* 클래스(display: flex·grid). 벗기면 배치가 사라진다"""
+    return {c for c, d in _pv_rules(html).items() if re.match(r"(inline-)?(flex|grid)$", d.get("display", ""))}
+
+
+LABELS = {"pv-cap", "pv-dcap", "pv-name", "pv-code", "pv-title", "pv-hint", "pv-note", "pv-lead", "pv-status"}
+PV_CONTROL = {"pv-control", "pv-controls", "pv-out", "pv-result", "pv-filler"}
+ATTR = re.compile(r"""\s([^\s=/>"']+)(?:\s*=\s*("[^"]*"|'[^']*'|[^\s>]+))?""")
+PLAIN_ATTRS = {"class", "style", "id"}
+# 미리보기 스크립트만 읽는 고리 속성. 부품은 읽지 않는다(data-pv-*·data-preview-* 는 접두어로 거른다)
+PREVIEW_HOOKS = {"data-example", "data-example-note", "data-example-with", "data-example-lib", "data-example-unwrap", "data-demo", "data-ago"}
+# 벗기면 구조가 깨지는 태그: 목록·표·정의 목록과 그 칸. pv-* 클래스만 걷고 태그는 남긴다
+STRUCTURAL = {"ul", "ol", "li", "dl", "dt", "dd", "table", "thead", "tbody", "tfoot", "tr", "td", "th", "caption", "colgroup", "col"}
+# 실행하지 않는 <script type>(자료): 부품이 읽는 원문(Mermaid text/plain, JSON 등)이라 코드에 남는다
+RUN_TYPES = {"", "text/javascript", "application/javascript", "module"}
+
+
+def _hook(name):
+    return name in PREVIEW_HOOKS or name.startswith(("data-pv-", "data-preview-"))
+
+
+def _runs(n):
+    return (n["attrs"].get("type") or "").strip().lower() in RUN_TYPES
+
+
+def _rewrite(raw, drop, classes=None):
+    """시작 태그 글자에서 drop 속성을 빼고, classes 가 있으면 class 값을 바꾼다. 남은 속성의 원래 글자는 그대로 둔다."""
+    m = re.match(r"<([a-zA-Z0-9-]+)", raw)
+    head, rest = m.group(0), raw[m.end():]
+    tail = re.search(r"\s*/?>$", rest)
+    body, close = rest[:tail.start()], rest[tail.start():].strip()
     parts = []
-    for n in nodes:
-        if n is cap or n["tag"] in ("script", "style"):
+    for a in ATTR.finditer(body):
+        name = a.group(1).lower()
+        if name in drop:
             continue
-        piece = html[n["start"]:n["end"]]
-        if _contains(n, cap):
-            piece = html[n["start"]:cap["start"]] + html[cap["end"]:n["end"]]
-        lead = html.rfind("\n", 0, n["start"]) + 1
-        parts.append(html[lead:n["start"]].replace(html[lead:n["start"]].lstrip(), "") + piece)
-    text = "\n".join(parts)
-    text = re.sub(r"\n[ \t]*\n", "\n", text)
-    return dedent(text)
+        if name == "class" and classes is not None:
+            if classes:
+                parts.append(f' class="{" ".join(classes)}"')
+            continue
+        parts.append(a.group(0) if a.group(0)[0] == " " else " " + a.group(0).lstrip())
+    return head + "".join(" " + p.strip() for p in parts) + close
 
 
-def _contains(n, target):
-    return any(d is target for d in _walk(n))
+class _Emit:
+    def __init__(self, html, root, label):
+        self.html, self.root, self.label = html, root, label
+        self.layout = layout_map(html)
+        self.arranged = arranged(html)
+        self.rules = _pv_rules(html)
+        # 미리보기 <style> 이 꾸미는 pv-* 클래스(자손 선택자 포함)
+        self.styled = set(re.findall(r"\.(pv-[a-z0-9-]+)", "\n".join(re.findall(r"<style[^>]*>(.*?)</style>", html, flags=re.S))))
+        self.problems = []
+
+    def unwrap(self, n, pv, kids):
+        """부품을 품은 pv-* 상자를 벗긴다. 자식을 줄·격자로 늘어놓던 상자(flex·grid)를 벗기면 붙여 그린 배치가 달라지므로 문제로 센다"""
+        style = _decls(n["attrs"].get("style") or "")
+        lays = [c for c in pv if c in self.arranged] or (["style"] if re.match(r"(inline-)?(flex|grid)$", style.get("display", "")) else [])
+        # data-example-unwrap: 늘어놓기가 미리보기의 보여 주기(아이콘 목록 격자, 대화 칸 높이를 주는 상자)라 코드에는 부품만 적는다고 미리보기가 밝힌 상자
+        if lays and len(kids) > 1 and "data-example-unwrap" not in n["attrs"]:
+            self.problems.append(f"<{n['tag']} class=\"{' '.join(pv)}\"> 가 자식 {len(kids)}개를 늘어놓는 배치({lays[0]})인데 Stack·Cluster 로 바꿀 수 없다")
+        return self.inner(n)
+
+    def text(self, a, b):
+        return re.sub(r"<!--.*?-->", "", self.html[a:b], flags=re.S)
+
+    def inner(self, n):
+        out, pos = [], n["open_end"]
+        for c in n["children"]:
+            out.append(self.text(pos, c["start"]))
+            out.append(self.node(c))
+            pos = c["end"]
+        out.append(self.text(pos, n["close_start"]))
+        return "".join(out)
+
+    def keep(self, n, drop, classes=None):
+        start = _rewrite(self.html[n["start"]:n["open_end"]], drop, classes)
+        if n["tag"] in VOID or n["open_end"] == n["end"]:
+            return start
+        return start + self.inner(n) + self.html[n["close_start"]:n["end"]]
+
+    def has_ui(self, n):
+        return _is_ui(n) or any(_is_ui(d) for d in _walk(n))
+
+    def node(self, n):
+        # 실행하는 스크립트와 미리보기 스타일은 코드가 아니다. 부품이 읽는 자료(<script type="application/json">·
+        # Mermaid 원문 <script type="text/plain"> 처럼 실행하지 않는 스크립트)와 그 예시를 채우는 스크립트
+        # (<script data-example-script>: 표에 행을 넣는 setRows, 차트를 그리는 Armatura.chart 등)는 코드다
+        if n["tag"] == "script" and ("data-example-script" in n["attrs"] or "data-example-lib" in n["attrs"]):
+            return self.keep(n, {"data-example-script", "data-example-lib"})
+        if n["tag"] == "script" and not _runs(n):
+            return self.keep(n, set())
+        if n is self.label or n["tag"] in ("style", "script") or (n["tag"] == "template" and "data-example-code" in n["attrs"]):
+            return ""
+        # 미리보기 조작부(pv-control: 폭 바꾸기 단추 등), 결과 칸(pv-out·pv-result: 이벤트·값을 찍는 줄), 채움 글(pv-filler: 스크롤을 만드는 본문)은 부품 마크업이 아니다
+        if PV_CONTROL & set(_classes(n)):
+            return ""
+        cls = _classes(n)
+        pv = [c for c in cls if c.startswith("pv-")]
+        other = [c for c in cls if not c.startswith("pv-")]
+        # 미리보기 스크립트가 잡는 고리(data-pv-*·data-preview-*·data-demo·data-ago)는 부품이 읽지 않는다
+        drop = {k for k in n["attrs"] if _hook(k)}
+        # 미리보기 이름표(pv- id)를 가리키는 고리만 있는 상자는 배치용이다
+        meaningful = [k for k, v in n["attrs"].items() if k not in PLAIN_ATTRS | drop
+                      and not (k in ("aria-labelledby", "aria-describedby") and (v or "").startswith("pv-"))]
+        if n is self.root and not other and not meaningful and n["tag"] in ("div", "section"):
+            # 묶음 상자가 자식 여럿을 한 간격으로 쌓는 배치(인라인 style 포함)이면 같은 간격의 Stack·Cluster 로 남긴다
+            kids = [c for c in n["children"] if self.node(c).strip()]
+            mapped = next((self.layout[c] for c in pv if c in self.layout), None) or _layout_of(_decls(n["attrs"].get("style") or ""), loose=True)
+            if mapped and len(kids) > 1:
+                return self.keep(n, drop | {"style"}, classes=mapped.split())
+            return self.unwrap(n, pv, kids)
+        if pv and not other:
+            if n["tag"] in STRUCTURAL:
+                # 목록·표(<ul class="pv-list">·<caption class="pv-cap">)는 벗기면 틀린 HTML 이 되거나 표 이름이 사라진다. 클래스만 걷는다.
+                # 다만 미리보기 클래스가 꾸미던 목록(점 없음·줄 배치)은 클래스를 걷으면 점 목록이 되므로 List 같은 부품으로 바꿔야 한다
+                if n["tag"] in ("ul", "ol", "dl") and any(c in self.styled for c in pv):
+                    self.problems.append(f"<{n['tag']} class=\"{' '.join(pv)}\"> 는 미리보기 클래스가 꾸민 목록이다. List·MetadataList 같은 부품 클래스로 바꾼다")
+                return self.keep(n, drop | {"style"}, classes=[])
+            kids = [c for c in n["children"] if self.node(c).strip()]
+            mapped = next((self.layout[c] for c in pv if c in self.layout), None)
+            if meaningful:
+                # 속성이 뜻을 가진 상자(data-density 를 단 밀도 상자 등)도 자식 여럿을 쌓는 배치면 같은 간격의 Stack·Cluster 로 남긴다
+                if mapped and len(kids) > 1:
+                    return self.keep(n, drop | {"style"}, classes=mapped.split())
+                if [c for c in pv if c in self.arranged] and len(kids) > 1:
+                    self.unwrap(n, pv, kids)
+                return self.keep(n, drop | {"style"}, classes=[])
+            if not self.has_ui(n):
+                # 이름표·설명 글(pv-cap·pv-name 등)은 뺀다. 그 밖의 부품 없는 pv-* 요소는 내용 자리(파일 이름 등)라 클래스만 걷고 남긴다
+                if LABELS & set(pv):
+                    return ""
+                # 바탕·테두리를 칠하던 칸(격자 칸 등)은 클래스를 걷으면 맨 글자가 된다. Card 같은 부품으로 바꿔야 한다
+                if any(k.startswith(("background", "border")) and v not in ("0", "none") for c in pv for k, v in self.rules.get(c, {}).items()):
+                    self.problems.append(f"<{n['tag']} class=\"{' '.join(pv)}\"> 는 미리보기 클래스가 바탕·테두리를 칠한 칸이다. Card 같은 부품 클래스로 바꾼다")
+                return self.keep(n, drop | {"style"}, classes=[])
+            if mapped and len(kids) > 1:
+                return self.keep(n, drop, classes=mapped.split())
+            # 글자를 직접 품은 상자(<p class="pv-text">글 <a>링크</a> 글</p>)는 벗기면 문단이 사라진다. 클래스만 걷는다
+            if self.text(n["open_end"], n["close_start"]) and re.sub(r"<[^>]*>", "", self.direct_text(n)).strip():
+                return self.keep(n, drop | {"style"}, classes=[])
+            return self.unwrap(n, pv, kids)
+        return self.keep(n, drop, classes=other if pv else None)
+
+    def direct_text(self, n):
+        out, pos = [], n["open_end"]
+        for c in n["children"]:
+            out.append(self.html[pos:c["start"]])
+            pos = c["end"]
+        out.append(self.html[pos:n["close_start"]])
+        return re.sub(r"<!--.*?-->", "", "".join(out), flags=re.S)
+
+
+# 빈 줄과 들여쓰기가 뜻을 갖는 글: pre·textarea 와 마크다운 원문. 줄을 고치지 않고 그대로 둔다
+VERBATIM = re.compile(r"<(pre|textarea)\b.*?</\1>|<script\b[^>]*type=\"text/markdown\"[^>]*>.*?</script>", re.S)
+
+
+def _verbatim(start):
+    return start.startswith(("<pre", "<textarea")) or (start.startswith("<script") and 'type="text/markdown"' in start)
+
+
+def _tidy(code):
+    kept = []
+
+    def hold(m):
+        kept.append(m.group(0))
+        return f"\0{len(kept) - 1}\0"
+    code = VERBATIM.sub(hold, code)
+    code = re.sub(r"\n[ \t]*(?=\n)", "\n", code)
+    code = re.sub(r"\n{2,}", "\n", code).strip("\n")
+    code = re.sub(r"\0(\d+)\0", lambda m: kept[int(m.group(1))], code)
+    # 코드 안에 없는 id 를 가리키는 이름표 고리(aria-labelledby·aria-describedby)는 뺀다(이름표 요소를 걸렀다)
+    ids = set(re.findall(r'\sid="([^"]+)"', code))
+    code = re.sub(r'\s(?:aria-labelledby|aria-describedby)="([^"]+)"',
+                  lambda m: m.group(0) if all(i in ids for i in m.group(1).split()) else "", code)
+    # 쓰는 곳이 없는 pv- id 는 미리보기 전용이다
+    for m in set(re.findall(r'\sid="(pv-[^"]+)"', code)):
+        if len(re.findall(r'(?<![\w-])' + re.escape(m) + r'(?![\w-])', code)) == 1:
+            code = code.replace(f' id="{m}"', "")
+    return dedent(code)
+
+
+def code_problems(source):
+    """붙여 넣어도 돌지 않는 코드의 흔적: 미리보기 고리(pv-·data-preview-*·data-demo·data-ago)가 남음,
+    스크립트가 채우던 빈 자리만 남음(속성도 내용도 없는 요소), 줄인 주소(…·...)"""
+    out = []
+    leaks = sorted(set(re.findall(r"(?<![\w-])(pv-[a-z0-9-]+|data-preview-[a-z-]+|data-demo|data-ago)(?![\w-])", source)))
+    if leaks:
+        out.append("미리보기 고리가 코드에 남았다: " + ", ".join(leaks))
+    tree = _Tree(source)
+    tree.feed(source)
+    scripts = " ".join(source[n["open_end"]:n["close_start"]] for n in _walk(tree.root) if n["tag"] == "script")
+    # 코드 안 스크립트가 행·내용을 채우는 예시(setRows 로 채우는 빈 <tbody> 등)는 빈 자리가 정상이다
+    filled = any(n["tag"] == "script" and _runs(n) and "src" not in n["attrs"] for n in _walk(tree.root))
+    for n in ([] if filled else _walk(tree.root)):
+        if n["tag"] not in ("div", "section", "article", "figure", "ul", "ol", "dl", "table", "tbody", "p", "main", "nav", "aside"):
+            continue
+        if set(n["attrs"]) - {"id", "style"} or n["children"] or source[n["open_end"]:n["close_start"]].strip():
+            continue
+        if n["attrs"].get("id") and re.search(r"(?<![\w-])" + re.escape(n["attrs"]["id"]) + r"(?![\w-])", scripts):
+            continue
+        out.append(f"속성도 내용도 없는 빈 <{n['tag']}> 가 있다(스크립트가 채우던 자리라면 그 스크립트를 data-example-script 로 묶음 안에 둔다)")
+        break
+    if re.search(r"""\ssrc=["'][^"']*(\.\.\.|…)""", source):
+        out.append("줄인 주소(...)가 있다")
+    return out
+
+
+def _lead_label(ex):
+    """묶음 바로 앞 형제가 이름표면 그 묶음의 이름표다(「이름표 + 틀」을 나란히 둔 미리보기)."""
+    sib = ex["parent"]["children"]
+    i = next(k for k, c in enumerate(sib) if c is ex)
+    return sib[i - 1] if i and _is_label(sib[i - 1]) else None
+
+
+def _note(cap, name):
+    """이름표 글 → 한 줄 설명. 제목과 겹치는 앞부분(「제목 — 」「눌러 보기 — 제목 (」)과 괄호를 걷는다."""
+    t = cap
+    if " — " in t and not t.startswith(name):
+        t = t.split(" — ", 1)[1]
+    # 제목 바로 뒤가 띄어쓰기·구분표·괄호일 때만 제목을 걷는다(「간격과 정렬을 바꾸고」는 문장 그대로 둔다)
+    if t.startswith(name) and re.match(r"(\s|[—·:(.,]|$)", t[len(name):]):
+        t = t[len(name):]
+    t = re.sub(r"^\([^)]*\)\s*[—·]\s*", "", t.strip(" —-·:.,"))
+    if t.startswith("(") and t.endswith(")"):
+        t = t[1:-1]
+    return "" if t.strip() == name else t.strip()
+
+
+def preview_examples(html):
+    """preview.html 의 data-example 묶음마다 {name, title, note, source}. 두 번째 값은 표시 문제 목록이다.
+    문제: 묶음이 하나도 없음, 이름이 비거나 겹침, 묶음 안 묶음, 코드가 빔, 묶음 밖에 남은 부품 마크업·이름표."""
+    problems = []
+    if "<body" not in html:
+        return [], ["<body> 가 없다"]
+    tree = _Tree(html)
+    tree.feed(html)
+    body = next((n for n in _walk(tree.root) if n["tag"] == "body"), tree.root)
+    exs = [n for n in _walk(body) if "data-example" in n["attrs"]]
+    if not exs:
+        problems.append("data-example 묶음이 하나도 없다")
+    out, names, partners = [], set(), []
+    libs = [_rewrite(html[n["start"]:n["open_end"]], {"data-example-lib"}) + "</script>"
+            for n in _walk(tree.root) if n["tag"] == "script" and "data-example-lib" in n["attrs"]]
+    for ex in exs:
+        name = (ex["attrs"].get("data-example") or "").strip()
+        if not name:
+            problems.append(f"{ex['start']}번째 글자의 data-example 값이 비었다")
+            continue
+        if name in names:
+            problems.append(f"data-example=\"{name}\" 이 둘 이상이다")
+        names.add(name)
+        if any(e is not ex and _contains(e, ex) for e in exs):
+            problems.append(f"data-example=\"{name}\" 이 다른 묶음 안에 있다")
+            continue
+        label = example_label(ex)
+        lead = _lead_label(ex)
+        note = (ex["attrs"].get("data-example-note") or "").strip()
+        if not note and (label or lead) is not None:
+            note = _note(_text(html, label or lead), name)
+        # data-example-with="<id> …": 묶음 밖에 둔 짝 요소(단추가 여는 대화상자·서랍·메뉴)도 이 예시의 코드다
+        withs = []
+        for wid in (ex["attrs"].get("data-example-with") or "").split():
+            w = next((n for n in _walk(body) if n["attrs"].get("id") == wid), None)
+            if w is None:
+                problems.append(f"data-example=\"{name}\" 의 data-example-with 가 가리키는 id={wid} 가 없다")
+            else:
+                withs.append(w)
+        partners.extend(withs)
+        # <template data-example-code> 가 있으면 그 글이 코드다(스크립트로 그리는 부품: 원문을 Armatura.markdown.render 로 넣는 글 등)
+        given = next((n for n in _walk(ex) if n["tag"] == "template" and "data-example-code" in n["attrs"]), None)
+        if given is not None:
+            source = dedent(html[given["open_end"]:given["close_start"]])
+        else:
+            emit = _Emit(html, ex, label)
+            source = format_html(_tidy("\n".join(emit.node(n) for n in [ex] + withs)))
+            for p in dict.fromkeys(emit.problems):
+                problems.append(f"data-example=\"{name}\": {p}")
+        if not source.strip():
+            problems.append(f"data-example=\"{name}\" 의 코드가 비었다")
+            continue
+        # 부품이 기대는 바깥 라이브러리(<head> 의 <script src data-example-lib>: mermaid·marked)는 코드 맨 앞에 둔다. 없으면 붙여 넣어도 그려지지 않는다
+        if libs and not all(l in source for l in libs):
+            source = "\n".join(libs) + "\n" + source
+        problems += [f"data-example=\"{name}\": {p}" for p in code_problems(source)]
+        out.append({"name": name, "title": name, "note": note, "source": source})
+    inside = lambda n: any(e is n or _contains(e, n) for e in exs + partners)
+    skip = {"script", "style", "template", "head"}
+
+    def loose(n):
+        for c in n["children"]:
+            if c["tag"] in skip or inside(c) or PV_CONTROL & set(_classes(c)):
+                continue
+            if _is_ui(c) or _is_label(c):
+                yield c
+                continue
+            yield from loose(c)
+    leads = [l for l in (_lead_label(e) for e in exs) if l is not None]
+    for n in loose(body):
+        if any(n is l for l in leads):
+            continue
+        what = "이름표" if _is_label(n) else "부품 마크업"
+        problems.append(f"묶음 밖 {what}: {_text(html, n)[:40] or html[n['start']:n['open_end']][:60]}")
+    return out, problems
+
+
+# ── 예시 코드 줄 맞춤 ──
+# 미리보기 원문은 한 줄로 이어 쓴 곳도 있고 들여쓰기가 제각각이다. 코드 칸에는 덩어리 요소마다 한 줄, 두 칸 들여쓰기로 다시 적는다.
+# 글자 사이 공백은 있고 없음만 지킨다(여러 칸·줄바꿈은 한 칸). pre·textarea·script 안은 원문 그대로다.
+BLOCK = {"address", "article", "aside", "blockquote", "body", "caption", "colgroup", "col", "dd", "details", "dialog", "div", "dl", "dt",
+         "fieldset", "figcaption", "figure", "footer", "form", "h1", "h2", "h3", "h4", "h5", "h6", "header", "hr", "legend", "li",
+         "main", "menu", "nav", "ol", "optgroup", "option", "p", "pre", "section", "select", "summary", "table", "tbody", "td",
+         "template", "textarea", "tfoot", "th", "thead", "tr", "ul", "button", "input", "label", "img", "svg", "script", "progress", "meter",
+         "picture", "video", "audio", "iframe", "canvas", "output"}
+RAW = {"pre", "textarea", "script", "svg"}
+
+
+class _Fmt(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=False)
+        self.root = {"tag": "#root", "kids": [], "raw": ""}
+        self.stack = [self.root]
+        self.raw_depth = 0
+
+    def _add(self, item):
+        self.stack[-1]["kids"].append(item)
+
+    def handle_starttag(self, tag, attrs):
+        text = self.get_starttag_text()
+        if self.raw_depth:
+            self._add(text)
+            if tag == self.stack[-1]["tag"] and tag in RAW:
+                self.raw_depth += 1
+            return
+        node = {"tag": tag, "start": text, "kids": []}
+        self._add(node)
+        if tag not in VOID:
+            self.stack.append(node)
+            if tag in RAW:
+                self.raw_depth = 1
+
+    def handle_startendtag(self, tag, attrs):
+        text = self.get_starttag_text()
+        self._add(text if self.raw_depth else {"tag": tag, "start": text, "kids": []})
+
+    def handle_endtag(self, tag):
+        if self.raw_depth:
+            if tag == self.stack[-1]["tag"]:
+                self.raw_depth -= 1
+                if not self.raw_depth:
+                    self.stack.pop()
+                    return
+            self._add(f"</{tag}>")
+            return
+        for i in range(len(self.stack) - 1, 0, -1):
+            if self.stack[i]["tag"] == tag:
+                del self.stack[i:]
+                return
+
+    def handle_data(self, data):
+        self._add(data)
+
+    def handle_entityref(self, name):
+        self._add(f"&{name};")
+
+    def handle_charref(self, name):
+        self._add(f"&#{name};")
+
+
+def _is_block(k):
+    return isinstance(k, dict) and (k["tag"] in BLOCK or any(_is_block(c) for c in k["kids"]))
+
+
+def _inline(k):
+    if isinstance(k, str):
+        return k
+    if k["tag"] in VOID:
+        return k["start"]
+    return k["start"] + "".join(_inline(c) for c in k["kids"]) + f"</{k['tag']}>"
+
+
+def _squash(s):
+    return re.sub(r"\s+", " ", s)
+
+
+def _lines(k, depth, out):
+    pad = "  " * depth
+    if k["tag"] in RAW:
+        body = "".join(c if isinstance(c, str) else _inline(c) for c in k["kids"])
+        if _verbatim(k["start"]) or "\n" not in body.strip():
+            out.append(pad + k["start"] + body + f"</{k['tag']}>")
+        else:
+            out.append(pad + k["start"])
+            out += [pad + "  " + ln for ln in dedent(body).split("\n")]
+            out.append(pad + f"</{k['tag']}>")
+        return
+    if k["tag"] in VOID:
+        out.append(pad + k["start"])
+        return
+    elems = [c for c in k["kids"] if isinstance(c, dict)]
+    bare = "".join(c for c in k["kids"] if isinstance(c, str))
+    if not any(_is_block(c) for c in k["kids"]) and k["tag"] in BLOCK and len(elems) > 1 and "\n" in bare and not bare.strip():
+        # 원문에서 줄을 나눠 적은 글자 요소들(배지 줄 등)은 요소마다 한 줄로 둔다
+        out.append(pad + _squash(k["start"]))
+        out += [pad + "  " + _squash(_inline(c)) for c in elems]
+        out.append(pad + f"</{k['tag']}>")
+        return
+    if not any(_is_block(c) for c in k["kids"]):
+        inner = _squash("".join(_inline(c) for c in k["kids"]))
+        if k["tag"] in BLOCK:  # 덩어리·단추 안 앞뒤 공백은 그려지지 않는다
+            inner = inner.strip()
+        out.append(pad + _squash(k["start"]) + inner + f"</{k['tag']}>")
+        return
+    out.append(pad + _squash(k["start"]))
+    _children(k["kids"], depth + 1, out)
+    out.append(pad + f"</{k['tag']}>")
+
+
+def _children(kids, depth, out):
+    run = []
+
+    def flush():
+        text = _squash("".join(_inline(c) for c in run)).strip()
+        if text:
+            out.append("  " * depth + text)
+        run.clear()
+    for c in kids:
+        if isinstance(c, dict) and _is_block(c):
+            flush()
+            _lines(c, depth, out)
+        else:
+            run.append(c)
+    flush()
+
+
+def format_html(code):
+    p = _Fmt()
+    p.feed(code)
+    p.close()
+    out = []
+    _children(p.root["kids"], 0, out)
+    return "\n".join(out)
+
+
+SHAPE_NATIVE = ("disabled", "checked", "readonly", "required", "open", "selected", "multiple", "hidden")
+
+
+def example_shape(source, own_classes, own_attrs):
+    """예시 코드에서 모양을 정하는 이름: 부품 자기 클래스(블록·변형)와 부품이 읽는 속성. 나온 차례대로."""
+    classes, attrs = [], []
+    # API 표에 요소 클래스(ui-tabs__list)만 있고 블록·변형(ui-tabs·ui-tabs--segmented)이 빠진 부품도 있다. 요소 클래스의 앞 이름을 블록으로 본다
+    stems = {c.split("__")[0] for c in own_classes}
+    for m in re.finditer(r'\sclass="([^"]*)"', source):
+        for c in m.group(1).split():
+            if (c in own_classes or c.split("--")[0] in stems) and c not in classes and "__" not in c:
+                classes.append(c)
+    # 스크립트 안 템플릿 글(행을 그리는 문자열)은 마크업이 아니다
+    tags = re.sub(r"<script\b[^>]*>.*?</script>", "", source, flags=re.S)
+    values = {}
+    for m in re.finditer(r"""\s([a-z][a-z0-9-]*)(?:\s*=\s*("[^"]*"|'[^']*'))?""", " ".join(re.findall(r"<[a-z][^>]*>", tags))):
+        a, v = m.group(1), m.group(2)
+        if a in ("class", "id", "style", "type") or not (a in own_attrs or a in SHAPE_NATIVE):
+            continue
+        if a not in values:
+            values[a] = []
+            attrs.append(a)
+        # 값은 모양을 고르는 짧은 낱말(compact·open 등)일 때만 보인다. 행마다 다른 자료 값(data-value·data-key 등)은 이름만 둔다
+        if v and re.fullmatch(r"""["'][a-z0-9-]{1,16}["']""", v) and a not in SHAPE_CONTENT and v not in values[a]:
+            values[a].append(v)
+    attrs = [a if not values[a] or len(values[a]) > 3 else " · ".join(f"{a}={v}" for v in values[a]) for a in attrs]
+    # data-ui 값은 어떤 행동이 붙는지 말한다(API 표의 속성 목록에 data-ui 가 없는 부품도 있다)
+    for v in re.findall(r'\sdata-ui="([a-z0-9-]+)"', tags):
+        if f"data-ui={v}" not in attrs:
+            attrs.append(f"data-ui={v}")
+    if any(a.startswith("data-ui=") for a in attrs):
+        attrs = [a for a in attrs if a != "data-ui" and not a.startswith("data-ui · ")]
+    # 차트 명세(<script type="application/json" data-chart-spec>)의 맨 위 type 이 그림 종류다
+    for m in re.finditer(r"<script\b[^>]*data-chart-spec[^>]*>(.*?)</script>", source, flags=re.S):
+        try:
+            kind = json.loads(m.group(1)).get("type")
+        except (ValueError, AttributeError):
+            kind = None
+        if kind and f"type: {kind}" not in attrs:
+            attrs.append(f"type: {kind}")
+    # 부품 자기 이름이 하나도 없으면(다른 부품을 엮은 예시) 코드에 나온 부품 블록 클래스와 요소 클래스를 보인다. 배치 부품은 뺀다
+    if not classes:
+        for m in re.finditer(r'\sclass="([^"]*)"', tags):
+            for c in m.group(1).split():
+                block = c.split("__")[0].split("--")[0]
+                if c.startswith("ui-") and block not in LAYOUT_BLOCKS and c not in classes and ("__" not in c or block in stems):
+                    classes.append(c)
+    return {"classes": classes, "attrs": attrs}
+
+
+# 모양을 말하지 않는 배치·글자 부품. 다른 이름이 없을 때 끌어오는 클래스에서 뺀다
+LAYOUT_BLOCKS = {"ui-stack", "ui-cluster", "ui-grid", "ui-text", "ui-icon", "ui-sr-only", "ui-root"}
+
+
+# 행·칸마다 다른 자료를 담는 속성. 모양이 아니므로 값을 보이지 않는다
+SHAPE_CONTENT = {"data-value", "data-key", "data-ui-open", "data-action", "data-col", "data-label", "data-detail-for", "data-for", "data-copy", "data-name",
+                 "aria-label", "aria-labelledby", "aria-describedby", "aria-controls"}
 
 
 # ── src/css·src/js 에서 뽑는 표 ──
@@ -441,6 +987,7 @@ def component_doc(name, source, preview_html, names, marks, stems, helpers):
     intro, sections = split_readme(source)
     doc = {k: [] for k in ("overview", "when", "anatomy", "variantNotes", "do", "dont",
                            "keys", "a11y", "narrow", "code", "codeNotes", "consumer", "more")}
+    doc["doExample"] = doc["dontExample"] = ""
     doc["overview"] += intro
     behavior_texts = []
     readme_texts = []
@@ -493,8 +1040,13 @@ def component_doc(name, source, preview_html, names, marks, stems, helpers):
             if rest:
                 doc["more"].append({"title": "행동", "blocks": rest})
         elif SECTION_MAP.get(title) in ("do", "dont"):
-            doc[SECTION_MAP[title]] += items_of(blocks)
-            extra = [b for b in blocks if b["t"] not in ("ul", "ol")]
+            kind = SECTION_MAP[title]
+            doc[kind] += items_of(blocks)
+            # 절 안의 ```html 덩어리는 DoDont 그림 칸(__example)에 그릴 예시 마크업이다. 목록 첫 항목을 그린다
+            figs = [b for b in blocks if b["t"] == "code" and b["lang"] == "html"]
+            if figs:
+                doc[kind + "Example"] = figs[0]["text"]
+            extra = [b for b in blocks if b["t"] not in ("ul", "ol") and b not in figs[:1]]
             if extra:
                 doc["more"].append({"title": title, "blocks": extra})
         elif SECTION_MAP.get(title) == "a11y":
@@ -528,9 +1080,22 @@ def component_doc(name, source, preview_html, names, marks, stems, helpers):
             keys.append(r)
     doc["keys"] = keys
 
-    doc["sections"] = preview_sections(preview_html)
     readme_all = readme_texts + [b["text"] for b in intro if b["t"] == "p"]
     doc["api"] = helpers["api"](name, stems, marks.get("blocks", set()), readme_all)
+    examples, problems = preview_examples(preview_html)
+    own_classes = {c["name"] for c in doc["api"]["classes"]}
+    own_attrs = {a["name"] for a in doc["api"]["attributes"]}
+    for e in examples:
+        e["shape"] = example_shape(e["source"], own_classes, own_attrs)
+        # 예시 틀의 한 줄 설명은 이름표 설명이나 모양 이름 중 하나는 있어야 한다
+        if not e.get("note") and not e["shape"]["classes"] and not e["shape"]["attrs"]:
+            problems.append(f'data-example="{e["name"]}": 한 줄 설명이 비었다. data-example-note 를 달거나 부품 클래스·속성이 코드에 보이게 한다')
+    doc["examples"] = examples
+    # DoDont 그림 칸: 목록이 있는 칸은 예시 마크업도 있어야 한다
+    for kind, title in (("do", "해야 할 것"), ("dont", "하지 말 것")):
+        if doc[kind] and not doc[kind + "Example"]:
+            problems.append(f"README 「{title}」 절에 그림 칸 예시 마크업(```html)이 없다")
+    doc["problems"] = problems
 
     # 관련 부품: README 글(코드 블록 밖)에 나오는 다른 부품 이름, 처음 나온 차례
     plain = re.sub(r"```.*?```", "", source, flags=re.S)

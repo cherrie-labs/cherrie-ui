@@ -45,10 +45,28 @@ Menu와 같다. 열림은 `duration-fast`, `scale-medium`에서 1로, 포인터 
 
 ## 해야 할 것
 
-- 영역 안 대상은 키보드로 닿게(`tabindex="0"`) 한다.
 - 위험한 동작은 `ui-menu__item--danger`로 맨 아래에 구분선 뒤에 둔다.
+- 영역 안 대상은 키보드로 닿게(`tabindex="0"`) 한다.
+
+```html
+<div class="ui-menu" role="menu" aria-label="파일 동작" style="inline-size: min(100%, 200px)">
+  <button type="button" class="ui-menu__item" role="menuitem"><span class="ui-menu__text">이름 바꾸기</span><kbd class="ui-kbd">F2</kbd></button>
+  <button type="button" class="ui-menu__item" role="menuitem"><span class="ui-menu__text">내보내기</span></button>
+  <hr class="ui-menu__sep" role="separator">
+  <button type="button" class="ui-menu__item ui-menu__item--danger" role="menuitem"><span class="ui-menu__text">삭제</span></button>
+</div>
+```
 
 ## 하지 말 것
 
-- 브라우저 기본 메뉴가 필요한 곳(입력 칸, 링크 복사)을 영역에 넣지 않는다.
 - 하위 메뉴를 두 단계보다 깊게 만들지 않는다.
+- 브라우저 기본 메뉴가 필요한 곳(입력 칸, 링크 복사)을 영역에 넣지 않는다.
+
+```html
+<div class="ui-menu" role="menu" aria-label="파일 동작" style="inline-size: min(100%, 200px)">
+  <button type="button" class="ui-menu__item ui-menu__item--danger" role="menuitem"><span class="ui-menu__text">삭제</span></button>
+  <button type="button" class="ui-menu__item" role="menuitem"><span class="ui-menu__text">이름 바꾸기</span><kbd class="ui-kbd">F2</kbd></button>
+  <button type="button" class="ui-menu__item" role="menuitem"><span class="ui-menu__text">내보내기</span></button>
+</div>
+```
+

@@ -68,12 +68,40 @@
 
 ## 해야 할 것
 
-- `section`에 `aria-labelledby`로 제목을 잇는다.
 - 한 절에 동작 단추는 많아야 둘이다. 주 동작은 `secondary`, 덜 중요한 것은 글자 단추(`ui-btn--text`)다.
+- `section`에 `aria-labelledby`로 제목을 잇는다.
 - 화면 제목(`h1`) 아래에서 제목 단계를 건너뛰지 않는다.
+
+```html
+<section class="ui-section" aria-labelledby="dd-sec-155" style="inline-size: min(100%, 320px)">
+  <div class="ui-section__header">
+    <div class="ui-section__heading">
+      <div class="ui-section__titleline">
+        <h2 class="ui-section__title" id="dd-sec-155">열린 항목</h2>
+        <span class="ui-section__count">3</span>
+      </div>
+    </div>
+    <div class="ui-section__actions"><button type="button" class="ui-btn ui-btn--text ui-btn--sm">모두 보기</button><button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">항목 추가</button></div>
+  </div>
+</section>
+```
 
 ## 하지 말 것
 
-- 누르지 않는 묶음을 카드로 감싸지 않는다.
 - 제목 옆에 상태 색 배지를 건수 대신 쓰지 않는다.
+- 누르지 않는 묶음을 카드로 감싸지 않는다.
 - 보조 문장을 두 줄 넘게 쓰지 않는다.
+
+```html
+<section class="ui-section" aria-labelledby="dd-sec-b" style="inline-size: min(100%, 320px)">
+  <div class="ui-section__header">
+    <div class="ui-section__heading">
+      <div class="ui-section__titleline">
+        <h2 class="ui-section__title" id="dd-sec-b">열린 항목</h2>
+        <span class="ui-badge ui-badge--danger"><span class="ui-badge__dot"></span>많음</span>
+      </div>
+    </div>
+  </div>
+</section>
+```
+

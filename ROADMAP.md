@@ -55,6 +55,7 @@
 - [ ] 문서 두 사이트를 앱 틀과 읽는 쪽 틀로 다시 짜기
 - [x] 샘플 사이트에 밀도와 쪽 틀 적용(문서 사이트·디자인 시스템 사이트는 「문서 두 사이트」 항목에서)
 - [ ] 쪽 단위 검사를 실패로 올리고 간격·레이아웃 문서 쪽을 고쳐 쓰기, 판 3 내기
+- [x] 컴포넌트 미리보기 예시마다 마크업 코드와 한 줄 설명 붙이기(`data-example`), README 해야 할 것·하지 말 것 그림 칸 채우기
 
 ## 하지 않는 것
 Rich Text Editor, Power Search, Carousel, Lightbox, Resize Handle, 가상 스크롤, 열 너비 끌기, 5차의 테마 모음·Tailwind·Figma·npm.

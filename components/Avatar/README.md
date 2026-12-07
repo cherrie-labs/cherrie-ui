@@ -38,11 +38,25 @@
 - 한 화면에서 아바타 크기를 목록마다 통일한다.
 - 겹친 묶음은 보이는 수를 제한하고 나머지를 `ui-avatar--more`로 묶는다.
 
+```html
+<div class="ui-stack ui-stack--8">
+  <div class="ui-cluster ui-cluster--8"><span class="ui-avatar" role="img" aria-label="김지원">김</span><span>김지원</span></div>
+  <div class="ui-cluster ui-cluster--8"><span class="ui-avatar" role="img" aria-label="이서준">이</span><span>이서준</span></div>
+  <div class="ui-cluster ui-cluster--8"><span class="ui-avatar" role="img" aria-label="박하늘">박</span><span>박하늘</span></div>
+</div>
+```
+
 ## 하지 말 것
 
 - 머리글자를 세 글자 이상 넣지 않는다.
 - 상태 점을 장식으로 쓰지 않는다.
 - 아바타를 눌러 동작하게 하려면 `button`으로 감싼다. `span`에 클릭을 달지 않는다.
+
+```html
+<div class="ui-cluster ui-cluster--8">
+  <span class="ui-avatar ui-avatar--lg" role="img" aria-label="김지원">김지원</span>
+</div>
+```
 
 ## 좁은 폭
 

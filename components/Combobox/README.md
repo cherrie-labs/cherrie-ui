@@ -50,14 +50,34 @@
 
 ## 해야 할 것
 
-- 목록에 없는 값을 받으려면 `data-creatable`을 켜고 새 항목의 저장은 소비자가 맡는다.
 - 항목 이름은 고르는 사람이 아는 말로 쓴다. 보조 글자는 짧게 둔다.
+- 목록에 없는 값을 받으려면 `data-creatable`을 켜고 새 항목의 저장은 소비자가 맡는다.
+
+```html
+<div class="ui-combobox" data-ui="combobox" data-name="country">
+  <div class="ui-combobox__control">
+    <input class="ui-combobox__input" type="text" aria-label="나라" placeholder="나라 이름을 검색합니다">
+  </div>
+  <select class="ui-combobox__source" hidden>
+    <option value="kr" selected>대한민국</option>
+    <option value="fr" data-meta="프랑스어">프랑스</option>
+    <option value="de" data-meta="독일어">독일</option>
+  </select>
+</div>
+```
 
 ## 하지 말 것
 
 - 열 개 이하의 고정 목록에 쓰지 않는다. `Select`가 더 빠르다.
 - 입력 칸 대신 `div`로 흉내 내지 않는다. 낭독기가 `combobox`로 읽을 수 있어야 한다.
 - 비동기에서 로딩 중에 옛 목록을 계속 보이지 않는다. 스피너 행으로 바꾼다.
+
+```html
+<div class="ui-field">
+  <label class="ui-field__label" for="dd-f4">성별</label>
+  <input class="ui-input" id="dd-f4" type="text" placeholder="검색해서 고르세요">
+</div>
+```
 
 ## 좁은 폭·손가락 화면
 
