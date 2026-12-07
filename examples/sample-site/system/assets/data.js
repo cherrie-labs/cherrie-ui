@@ -20083,6 +20083,14 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
+             "text": "**바뀐 것만 찍기(`capture.mjs --changed`):** `origin/main`과 견줘 바뀐 파일이 닿는 화면만 찍는다. 부품 폴더는 그 부품, 공용 CSS 한 파일은 그 클래스를 쓰는 부품·샘플, 샘플 사이트 폴더는 그 사이트, 토큰·핵심 스크립트·검사기는 전체다. 예: `src/css/calendar.css`만 바꾸면 1,600여 장 대신 27개 화면(× 6조건)을 찍는다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
              "text": "**토큰 이름 옆 판 배지 없앰:** 기초·토큰 쪽 표의 토큰 이름 옆 「판 3」 배지를 지웠다. 어느 판에 더한 토큰인지는 「새로 생긴 토큰」 절의 「더한 판」 칸에 있다."
             }
            ]
@@ -20116,6 +20124,14 @@ window.SystemData = {
             {
              "t": "p",
              "text": "**다른 프로젝트 폴더 간격 검사:** `check_spacing.py --root <폴더>`가 제품 폴더에서 `.scss`·`.jsx`·`.ts`·`.tsx`·`.vue`·`.svelte`도 읽는다. 스크립트의 style 객체(`style={{ padding: 16 }}`, Vue `:style`, `{ gap: '24px' }`), styled-components·emotion 템플릿 글자, Svelte `style:` 도 읽고, `.scss`의 `//` 주석은 읽지 않는다. `node_modules`·`vendor`·`dist`·`build`·`.git`·`.next`·`.nuxt`·`.svelte-kit`은 건너뛰고 `src/lib`는 본다. 복사해 온 Armatura는 이름(`armatura.css`·`armatura.js`), 첫 세 줄의 원본 머리(`/* Armatura @`·`/* Armatura —`·`/* @ds-bundle`), CSS의 `@layer armatura {` 블록으로 알아보고 건너뛴다. 밀도는 `--density`로 주거나 `--root`에서 위로 올라가며 `index.html`·`public/index.html`·`src/app.html`·`app.html`에서 찾고, 못 찾으면 출력에 알린다. 파일 이름은 그 폴더에서 센 상대 경로로 나온다. `--strict`는 경고가 하나라도 있으면 종료 코드 1이고, 없는 폴더는 종료 코드 2다. 샘플 검사 결과는 그대로다. 시작하기 쪽 「내 코드가 규칙을 지키나」(`getting-started.html#u-check`) 절이 쓰는 법과 판정 표를 보인다. 새 두 절은 고정 id(`u-paste`·`u-check`)라 전부터 있던 절 id(`u-1`~`u-4`)는 그대로다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**부품 상세 구성 요소·색 대비·거르기 칸:** 문서 사이트 부품 상세의 「구성」 절이 「구성 요소」 표가 됐다. 원천이 있는 부품만 만든다(지금 25개). README에 부분 클래스를 행 머리에 둔 표(「클래스 | 뜻」 등)가 있으면 그 표를 옮긴다. 없으면 「마크업」 코드의 부분 클래스를 나온 차례로 적고, 안에 든 부분은 들여 쓴다. 이름 칸은 README가 부분을 「이름(`__부분`)」으로 부른 낱말이고, 역할 칸은 그 부분을 부르는 README 문장이다. 이름이나 역할이 있는 부분이 둘 미만이면 표를 만들지 않는다. 「접근성과 키보드」 절에는 「색 대비」 표를 더했다. 그 부품 CSS가 읽는 색 토큰끼리의 쌍 가운데 `check_contrast.py`가 재는 쌍을 같은 계산식으로 두 테마에서 잰 값이고(지금 69개 부품), 기준(4.5:1 · 3:1)과 WCAG 항목(1.4.3 · 1.4.11)을 함께 보인다. 왼쪽 탐색과 휴대폰 메뉴의 컴포넌트 묶음 위에는 이름 거르기 칸이 있다. ↓는 첫 결과로, Enter는 첫 결과를 열고, Esc는 지운다. `tools/capture/test-component-docs.mjs`가 셋을 본다."
             }
            ]
           },
@@ -20170,7 +20186,7 @@ window.SystemData = {
          ]
         }
        ],
-       "count": 20
+       "count": 22
       }
      ]
     },

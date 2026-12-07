@@ -155,8 +155,10 @@
         });
       }
       if (!items.length) return "";
+      /* 컴포넌트 묶음 위에는 이름 거르기 칸을 둔다(컴포넌트가 하나도 없으면 두지 않는다). 동작은 setupSideFilter */
+      const filter = g.components && D.components.length ? `<div class="app-side-filter" data-comp-filter-box><div class="ui-input-wrap"><i class="ui-icon" data-icon="magnifying-glass"></i><input class="ui-input ui-input--sm" type="search" id="${prefix}-comp-filter" data-comp-filter placeholder="컴포넌트 거르기" aria-label="컴포넌트 이름 거르기" aria-describedby="${prefix}-comp-filter-status" autocomplete="off" spellcheck="false"></div><p class="ui-text ui-text--sm ui-text--subtle app-side-filter__empty" data-comp-filter-empty hidden></p><p class="ui-sr-only" id="${prefix}-comp-filter-status" role="status" data-comp-filter-status></p></div>` : "";
       /* 원천에 묶음 이름이 없는 묶음(label 빈 값)은 제목 없이 목록만 둔다 */
-      return `<div class="ui-sidebar__group">${g.label ? `<p class="ui-sidebar__group-title">${esc(g.label)}</p>` : ""}<ul class="ui-sidebar__list">${items.join("")}</ul></div>`;
+      return `<div class="ui-sidebar__group">${g.label ? `<p class="ui-sidebar__group-title">${esc(g.label)}</p>` : ""}${filter}<ul class="ui-sidebar__list">${items.join("")}</ul></div>`;
     }).join("");
   }
 
@@ -330,10 +332,83 @@
     if (themeChoice === "system") document.dispatchEvent(new CustomEvent("docs:theme", { detail: { theme: themeChoice } }));
   });
 
+  /* ── 왼쪽 탐색의 컴포넌트 거르기 칸 ──
+     글자를 치면 분류 묶음마다 이름에 그 글자가 든 컴포넌트만 남기고, 남은 묶음은 펼치고 빈 묶음은 숨긴다. 묶음 옆 건수는 남은 수다.
+     ↓ 는 첫 결과로, Enter 는 첫 결과를 연다. 결과 안에서 ↑·↓ 로 옮기고 첫 결과에서 ↑ 는 칸으로 돌아온다. Esc 는 글자를 지운다.
+     글자를 지우면 처음 상태(지금 쪽이 든 묶음만 펼침)로 돌아간다 */
+  function setupSideFilter() {
+    document.querySelectorAll("[data-comp-filter-box]").forEach(box => {
+      const input = box.querySelector("[data-comp-filter]");
+      const empty = box.querySelector("[data-comp-filter-empty]");
+      const status = box.querySelector("[data-comp-filter-status]");
+      const list = box.nextElementSibling;
+      const cats = [...list.querySelectorAll(":scope > li")].filter(li => li.querySelector(".ui-sidebar__sub"));
+      const saved = cats.map(li => {
+        const btn = li.querySelector(":scope > .ui-sidebar__item"), sub = li.querySelector(".ui-sidebar__sub"), count = li.querySelector(".ui-sidebar__count");
+        return { li, btn, sub, count, open: btn.getAttribute("aria-expanded"), countText: count ? count.textContent : "" };
+      });
+      let active = false;
+      const visibleLinks = () => [...list.querySelectorAll(".ui-sidebar__sub:not([hidden]) > li:not([hidden]) > .ui-sidebar__sublink")];
+      function restore() {
+        saved.forEach(o => {
+          o.li.hidden = false;
+          o.btn.setAttribute("aria-expanded", o.open);
+          o.sub.hidden = o.open !== "true";
+          o.sub.querySelectorAll(":scope > li").forEach(li => { li.hidden = false; });
+          if (o.count) o.count.textContent = o.countText;
+        });
+        empty.hidden = true;
+        status.textContent = "";
+        active = false;
+      }
+      function apply() {
+        const q = input.value.trim().toLowerCase();
+        if (!q) { restore(); return; }
+        /* 처음 거를 때 지금 펼침 상태를 다시 적어 둔다(사람이 묶음을 열고 닫았을 수 있다) */
+        if (!active) saved.forEach(o => { o.open = o.btn.getAttribute("aria-expanded"); });
+        active = true;
+        let total = 0;
+        saved.forEach(o => {
+          let n = 0;
+          o.sub.querySelectorAll(":scope > li").forEach(li => {
+            const hit = li.textContent.trim().toLowerCase().indexOf(q) >= 0;
+            li.hidden = !hit;
+            if (hit) n++;
+          });
+          total += n;
+          o.li.hidden = n === 0;
+          o.btn.setAttribute("aria-expanded", n ? "true" : "false");
+          o.sub.hidden = n === 0;
+          if (o.count) o.count.textContent = String(n);
+        });
+        empty.hidden = total > 0;
+        empty.textContent = total ? "" : `「${input.value.trim()}」에 맞는 컴포넌트가 없다.`;
+        status.textContent = total ? `컴포넌트 ${total}개` : empty.textContent;
+      }
+      input.addEventListener("input", apply);
+      input.addEventListener("keydown", e => {
+        const links = visibleLinks();
+        if (e.key === "ArrowDown" && active && links.length) { e.preventDefault(); links[0].focus(); }
+        else if (e.key === "Enter" && active && links.length) { e.preventDefault(); location.href = links[0].href; }
+        else if (e.key === "Escape" && input.value) { e.preventDefault(); e.stopPropagation(); input.value = ""; restore(); }
+      });
+      list.addEventListener("keydown", e => {
+        if (!active || (e.key !== "ArrowDown" && e.key !== "ArrowUp")) return;
+        const links = visibleLinks();
+        const i = links.indexOf(document.activeElement);
+        if (i < 0) return;
+        e.preventDefault();
+        if (e.key === "ArrowDown") (links[i + 1] || links[i]).focus();
+        else if (i === 0) input.focus();
+        else links[i - 1].focus();
+      });
+    });
+  }
+
   function whenReady(fn) {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn); else fn();
   }
-  whenReady(() => { setupSearch(); revealCurrent(); });
+  whenReady(() => { setupSearch(); setupSideFilter(); revealCurrent(); });
 
   /* data.js 는 스크립트 태그로 이미 들어와 있다. 실제 제품의 요청처럼 잠깐 기다렸다 돌려준다. */
   function load() {

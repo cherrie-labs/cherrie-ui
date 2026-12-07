@@ -1,7 +1,7 @@
 """컴포넌트 상세 쪽(component.html)의 표준 절을 만든다(build.py 가 부른다). 표준 라이브러리만 쓴다.
 
 부품마다 README 절 이름이 달라도 상세 쪽은 같은 차례로 보인다.
-  개요 → 언제 쓰나 → 구성 → 변형과 상태 → 해야 할 것과 하지 말 것 → 접근성과 키보드 → 휴대폰 모양 → 코드
+  개요 → 언제 쓰나 → 구성 요소 → 변형과 상태 → 해야 할 것과 하지 말 것 → 접근성과 키보드 → 휴대폰 모양 → 코드
   → 클래스·속성·이벤트·토큰 → 관련 부품 → 샘플에서 쓴 곳 → 변경 기록 → 더 읽기
 글은 모두 원천(README.md·preview.html·src/css·src/js·tokens.json·CHANGELOG.md)에서 뽑는다. 원천이 없는 절은 비워 두고 화면이 숨긴다.
 README 절 → 표준 절 이어 붙이기는 SECTION_MAP 이고, 여기에 없는 절은 「더 읽기」에 남는다."""
@@ -960,6 +960,132 @@ def api_tables(name, stems, own_blocks, readme_texts, token_names, token_kind, s
             "files": [f"src/css/{f.name}" for f in css_files] + [f"src/js/{f.name}" for f in js_files]}
 
 
+# ── 구성 요소 표 ──
+# 원천 둘 가운데 하나에서만 만든다. 지어낸 이름·역할 글은 없다.
+#   1. README 에 부분 클래스(`__부분`)를 행 머리에 둔 표(머리가 「클래스·요소·부분 | 뜻·하는 일·역할·설명」)가 있으면 그 표의 부분 행.
+#   2. 없으면 「마크업」 절의 html 코드 블록. 자기 블록의 부분 클래스(ui-x__y)를 나온 차례로, 부분 안 부분은 한 단계 들여 적는다.
+#      이름 칸은 README 가 그 부분을 「이름(`__부분`)」 꼴로 부른 낱말, 역할 칸은 그 부분이 주어인 README 문장(「`__foot`은 …」)이다.
+# 이름이나 역할이 있는 부분이 둘 미만이면 표를 만들지 않는다(이름만 늘어놓은 표는 미리보기 코드와 다를 것이 없다).
+# 이름도 역할도 없는 부분은 빈 칸(—)으로 두고 행은 남긴다(안에 든 관계를 보이려고).
+ANATOMY_HEADS = ("클래스", "요소", "부분")
+ANATOMY_ROLE_HEADS = ("뜻", "하는 일", "역할", "설명", "내용")
+ANATOMY_MIN = 2
+LISTING = re.compile(r"^\s*부분\s*[:：]")
+# 「서랍 안 사이드바(`…`)」처럼 앞 낱말이 자리를 말하는 꼴은 뒤 낱말만 이름이다
+PLACE_WORDS = {"안", "밖", "위", "아래", "옆", "뒤", "앞", "속", "끝의", "각"}
+PARTICLE_END = re.compile(r"(은|는|이|가|을|를|의|에|와|과|로|도|만|고|며|면|서|다|해|한|된|인|게|어|아|여)$")
+
+
+def _part_code(part, short_ok):
+    """README 가 부분 하나만 부르는 `코드` 꼴: `ui-card__foot` · `.ui-card__foot` · `a.ui-list__row` · 변형 붙은 꼴, short_ok 이면 `__foot` 도."""
+    names = [re.escape(part)]
+    if short_ok:
+        names.append(re.escape("__" + part.split("__", 1)[1]))
+    return r"`(?:[a-z]+)?\.?(?:" + "|".join(names) + r")(?:--[a-z0-9-]+)?(?:\[[^\]`]*\])?`"
+
+
+def part_name(texts, part, short_ok):
+    """「발(`__foot`)」「가격(`ui-card__price`)은」처럼 괄호 안이 이 부분의 코드 하나뿐인 자리의 앞 낱말(둘까지)."""
+    code = _part_code(part, short_ok)
+    pat = re.compile(r"(?:^|(?<=[\s(「,]))((?:[가-힣A-Za-z]+ )?[가-힣]+(?:·[가-힣]+)*)\(" + code + r"(?:,[^)`]*)?\)")
+    for t in texts:
+        for m in pat.finditer(t):
+            words = m.group(1).split(" ")
+            if len(words) == 2 and (words[0] in PLACE_WORDS or PARTICLE_END.search(words[0]) or not re.fullmatch(r"[가-힣]+", words[0])):
+                words = words[1:]
+            return " ".join(words)
+    return ""
+
+
+def part_role(texts, part, short_ok, parts=()):
+    """그 부분의 역할을 말하는 README 문장. 먼저 그 부분이 주어인 문장(「`__foot`은 …」「발(`__foot`)은 …」),
+    없으면 이 부품의 부분 가운데 그 부분 하나만 부르는 문장이다. 「부분: …」처럼 이름만 늘어놓은 문장은 쓰지 않는다."""
+    code = _part_code(part, short_ok)
+    # 「`__foot`은」 「`__foot`(설명)은」 「발(`__foot`)은」
+    subject = re.compile(code + r"(?:\([^)]*\))?\)?(?:은|는|이|가)(?=\s|$)")
+    plain = re.compile(code)
+    others = [re.compile(_part_code(p, short_ok)) for p in parts if p != part]
+    cands = [s.strip() for t in texts for s in sentences(t) if not LISTING.match(s)]
+    for s in cands:
+        if subject.search(s):
+            return s
+    for s in cands:
+        if plain.search(s) and not any(o.search(s) for o in others):
+            return s
+    return ""
+
+
+def _code_parts(code, parts):
+    """html 코드 블록에서 parts(자기 부분 클래스)를 나온 차례로 [(부분, 태그, 깊이)]. 깊이는 감싼 부분의 수다."""
+    tree = _Tree(code)
+    try:
+        tree.feed(code)
+    except (AssertionError, ValueError):
+        return []
+    out, seen = [], set()
+
+    def visit(n, depth):
+        mine = [c.split("--")[0] for c in _classes(n) if c.split("--")[0] in parts]
+        for p in mine:
+            if p not in seen:
+                seen.add(p)
+                out.append((p, n["tag"], depth))
+        for c in n["children"]:
+            visit(c, depth + 1 if mine else depth)
+    visit(tree.root, 0)
+    return out
+
+
+def anatomy_table(sections, own_classes, texts):
+    """구성 요소 표 {source, rows} 또는 None. README 표면 rows 가 [{cell, text}], 마크업이면 [{part, tag, depth, name, text}]."""
+    parts = {c.split("--")[0] for c in own_classes if "__" in c}
+    if not parts:
+        return None
+    # 1. README 의 부분 표
+    for title, body in sections:
+        for b in parse_blocks(body):
+            if b["t"] != "table" or len(b["head"]) < 2 or b["head"][0].strip() not in ANATOMY_HEADS or b["head"][1].strip() not in ANATOMY_ROLE_HEADS:
+                continue
+            rows = [r for r in b["rows"] if "__" in r[0] and len(r) > 1]
+            if len(rows) >= ANATOMY_MIN:
+                return {"source": f"README 「{title}」 절의 표", "head": b["head"][:2], "rows": [{"cell": r[0], "text": r[1]} for r in rows]}
+    # 2. 마크업 코드 블록. 줄인 이름(`__foot`)은 블록이 하나인 부품에서만 이 부품의 부분이다(Page 의 `__row` 는 여러 블록에 있다)
+    short_ok = len({p.split("__")[0] for p in parts}) == 1
+    found = []
+    for title, body in sections:
+        if title != "마크업":
+            continue
+        for b in parse_blocks(body):
+            if b["t"] == "code" and b["lang"] == "html":
+                for p, tag, depth in _code_parts(b["text"], parts):
+                    if p not in [f[0] for f in found]:
+                        found.append((p, tag, depth))
+    rows = [{"part": p, "tag": tag, "depth": min(depth, 3), "name": part_name(texts, p, short_ok), "text": part_role(texts, p, short_ok, parts)}
+            for p, tag, depth in found]
+    told = [r for r in rows if r["name"] or r["text"]]
+    if len(told) < ANATOMY_MIN:
+        return None
+    # 이름·역할이 없는 부분도 행으로 둔다. 감싸는 부분을 빼면 들여쓰기(안에 든 관계)가 읽히지 않는다
+    return {"source": "README 「마크업」 절의 코드와 문장", "rows": rows}
+
+
+# ── 색 대비 ──
+# 부품 CSS(자기 파일)가 읽는 색 토큰 가운데 scripts/check_contrast.py 의 pairs() 가 재는 쌍. 글자·선 색과 바탕 색이 모두
+# 그 부품 CSS 에 나오는 쌍만 고른다. 값은 같은 계산식(tokens_lib.contrast)으로 기본 프리셋의 두 테마에서 잰다.
+WCAG = {4.5: ("1.4.3", "글자 대비(최소)"), 3: ("1.4.11", "텍스트 아닌 대비")}
+
+
+def contrast_rows(color_tokens, pairs, measure):
+    used = set(color_tokens)
+    out, seen = [], set()
+    for fg, bg, need in pairs:
+        if fg in used and bg in used and (fg, bg) not in seen:
+            seen.add((fg, bg))
+            sc, title = WCAG.get(need, ("", ""))
+            out.append({"fg": fg, "on": bg, "need": need, "wcag": sc, "wcagTitle": title, **measure(fg, bg)})
+    return out
+
+
 # ── CHANGELOG ──
 
 
@@ -1114,6 +1240,9 @@ def component_doc(name, source, preview_html, names, marks, stems, helpers):
 
     readme_all = readme_texts + [b["text"] for b in intro if b["t"] == "p"]
     doc["api"] = helpers["api"](name, stems, marks.get("blocks", set()), readme_all)
+    doc["parts"] = anatomy_table(sections, [c["name"] for c in doc["api"]["classes"]], readme_all)
+    if "contrast" in helpers:
+        doc["contrast"] = helpers["contrast"]([t["name"] for t in doc["api"]["tokens"]])
     examples, problems = preview_examples(preview_html)
     own_classes = {c["name"] for c in doc["api"]["classes"]}
     own_attrs = {a["name"] for a in doc["api"]["attributes"]}

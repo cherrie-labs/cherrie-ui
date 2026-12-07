@@ -1,7 +1,7 @@
 /* 컴포넌트 상세 쪽(component.html?name=<이름>)의 본문.
    모든 부품이 같은 차례의 표준 절을 쓴다. 글은 build.py(component_doc.py)가 만든 window.SystemComponentDocs 에서만 온다.
    원천에 없는 절은 그리지 않는다(「개요」·「샘플에서 쓴 곳」만 늘 있다).
-     개요 → 언제 쓰나 → 구성 → 변형과 상태 → 해야 할 것과 하지 말 것 → 접근성과 키보드 → 휴대폰 모양 → 코드
+     개요 → 언제 쓰나 → 구성 요소 → 변형과 상태 → 해야 할 것과 하지 말 것 → 접근성과 키보드 → 휴대폰 모양 → 코드
      → 클래스·속성·이벤트·토큰 → 관련 부품 → 샘플에서 쓴 곳 → 변경 기록 → 더 읽기
    템플릿(화면 견본, data.templates)도 이 쪽을 쓴다. 자기 클래스·스크립트가 없어 「클래스·속성·이벤트·토큰」「샘플에서 쓴 곳」을 그리지 않고,
    README 「바꿔 쓸 때 지킬 것」과 「하지 말 것」은 그림 칸 없는 목록으로 나란히 두고, 「화면 순서」는 「구성」이다.
@@ -128,16 +128,31 @@
           : `${prose(blocks(doc.when))}${rest()}`);
       }
 
-      /* 구성 */
-      if (doc.anatomy.length) {
-        add("s-anatomy", "구성", `<ul class="ui-list ui-list--divided">${doc.anatomy.map(it => {
+      /* 구성 요소: 부분 표(component_doc.py anatomy_table) + README 「마크업」·「쓰는 컴포넌트」의 구성 문장.
+         표의 원천은 README 의 부분 표, 없으면 「마크업」 코드의 부분 클래스(나온 차례, 감싼 부분만큼 들여 쓴다)와 그 부분을 부르는 README 문장이다 */
+      const P = doc.parts;
+      /* 「부분:」 목록 문장과, 표의 역할 칸에 이미 그대로 들어간 문장은 메모에서 뺀다 */
+      const roleTexts = P ? P.rows.map(r => (r.text || "").trim()) : [];
+      const partNotes = doc.anatomy.filter(it => !(P && (/^\s*부분\s*[:：]/.test(it.text) || roleTexts.indexOf(it.text.trim()) >= 0)));
+      if (P || partNotes.length) {
+        let partHtml = "";
+        if (P && P.head) {
+          partHtml = `<div class="ui-table-wrap ui-table-wrap--stack"><table class="ui-table ui-table--stack app-doc-parts-table"><caption class="ui-sr-only">${esc(c.name)} 구성 요소</caption><thead><tr><th scope="col">${md(P.head[0])}</th><th scope="col">${md(P.head[1])}</th></tr></thead><tbody>${P.rows.map(r => `<tr><td data-narrow="title">${md(r.cell)}</td><td class="ui-table__primary" data-narrow="block">${md(r.text)}</td></tr>`).join("")}</tbody></table></div>`;
+        } else if (P) {
+          partHtml = `<div class="ui-table-wrap ui-table-wrap--stack"><table class="ui-table ui-table--stack app-doc-parts-table"><caption class="ui-sr-only">${esc(c.name)} 구성 요소</caption><thead><tr><th scope="col">부분</th><th scope="col">요소</th><th scope="col">이름</th><th scope="col">역할(README 문장)</th></tr></thead><tbody>${P.rows.map(r => `<tr data-part="${esc(r.part)}"><td class="ui-table__nowrap" data-narrow="title">${copyName(r.part).replace('class="ui-copy-text"', `class="ui-copy-text app-part app-part--d${r.depth}"`)}</td><td class="ui-table__nowrap" data-narrow="end"><code class="ui-code">${esc(r.tag)}</code></td><td class="ui-table__nowrap" data-narrow="meta"${r.name ? "" : " data-part-empty"}>${r.name ? esc(r.name) : '<span class="ui-table__muted">—</span>'}</td><td class="ui-table__primary" data-narrow="block"${r.text ? "" : " data-part-empty"}>${r.text ? md(r.text) : '<span class="ui-table__muted">—</span>'}</td></tr>`).join("")}</tbody></table></div>`;
+        }
+        const notes = partNotes.length ? `<ul class="ui-list ui-list--divided">${partNotes.map(it => {
           const parts = [];
           /* README 문장이 「부분:」으로 시작하면 문장이 곧 목록이므로 이름표 줄을 따로 두지 않는다 */
           if (!/^\s*부분\s*[:：]/.test(it.text)) (it.text.match(/`([^`]+)`/g) || []).forEach(m => {
             (m.match(/(?:ui-[a-z0-9-]+)?__[a-z0-9-]+/g) || []).forEach(v => { if (parts.indexOf(v) < 0) parts.push(v); });
           });
           return `<li><div class="ui-list__row"><span class="ui-list__body">${parts.length ? `<span class="ui-list__title app-doc-parts">${parts.map(p => `<code class="ui-code">${esc(p)}</code>`).join("")}</span>` : ""}<span class="ui-list__description app-doc-text">${md(it.text)}${it.sub && it.sub.length ? items(it.sub.map(s => ({ text: s }))) : ""}</span></span></div></li>`;
-        }).join("")}</ul>`);
+        }).join("")}</ul>` : "";
+        const lead = !P ? "" : P.head
+          ? `${esc(P.source)}에서 부분 클래스가 든 행 ${P.rows.length}개를 옮겼다.`
+          : `README 「마크업」 코드에 나오는 부분 클래스를 나온 차례로 적고, 다른 부분 안에 든 부분은 들여 썼다. 이름은 README가 그 부분을 「이름(${S.code("__부분")})」 꼴로 부른 낱말, 역할은 그 부분을 부르는 README 문장 그대로다.`;
+        add("s-anatomy", "구성 요소", (partHtml && notes) ? `${partHtml}<div class="ui-stack ui-stack--item"><h3 class="ui-heading ui-heading--3" id="s-anatomy-notes">구성 메모</h3>${notes}</div>` : partHtml + notes, lead);
       }
 
       /* 변형과 상태: README 마크업 절의 변형·상태 문장 + 미리보기의 예시 묶음(data-example)마다 예시 틀 하나.
@@ -167,10 +182,24 @@
         add("s-dodont", "해야 할 것과 하지 말 것", `<div class="ui-do-dont">${cell("do", doc.do)}${cell("dont", doc.dont)}</div>`);
       }
 
-      /* 접근성과 키보드 */
-      if (doc.keys.length || doc.a11y.length) {
+      /* 접근성과 키보드: 키 표 · 접근성 문장 · 색 대비 표.
+         대비 표는 이 부품 CSS 가 읽는 색 토큰끼리의 쌍 가운데 scripts/check_contrast.py 의 pairs() 가 재는 것이다(build.py 가 같은 계산식으로 쟀다).
+         기준 4.5:1 은 글자(WCAG 1.4.3), 3:1 은 선·채움·포커스 링(WCAG 1.4.11)이다 */
+      const C = doc.contrast || [];
+      const themeIds = data.themes.map(t => t.id);
+      const themeKo = { light: "밝음", dark: "어두움" };
+      const pairSample = (p, th) => `<span class="app-pair${p.need < 4.5 ? " app-pair--mark" : ""}" data-theme="${th}" style="--_fg: var(--${esc(p.fg)}); --_bg: var(--${esc(p.on)})" aria-hidden="true">${p.need < 4.5 ? "" : "가"}</span>`;
+      const pairCell = (p, th) => `<span class="ui-cluster ui-cluster--8 ui-cluster--nowrap"><span class="ui-text ui-text--caption ui-text--subtle">${esc(themeKo[th] || th)}</span>${pairSample(p, th)}<span class="app-mono" data-ratio="${p[th]}">${p[th].toFixed(2)}:1</span>${p[th] >= p.need ? '<span class="ui-badge ui-badge--success ui-badge--subtle"><span class="ui-badge__dot"></span>통과</span>' : '<span class="ui-badge ui-badge--danger"><span class="ui-badge__dot"></span>미달</span>'}</span>`;
+      const contrastHtml = !C.length ? "" : (() => {
+        const fails = C.filter(p => themeIds.some(t => p[t] < p.need)).length;
+        const table = `<div class="ui-table-wrap ui-table-wrap--stack"><table class="ui-table ui-table--stack app-doc-contrast"><caption class="ui-sr-only">${esc(c.name)} 색 대비</caption><thead><tr><th scope="col">글자·선 / 바탕</th><th scope="col">기준</th>${themeIds.map(t => `<th scope="col">${esc(themeKo[t])}</th>`).join("")}</tr></thead><tbody>${C.map(p => `<tr data-pair="${esc(p.fg)}/${esc(p.on)}"><td class="ui-table__nowrap" data-narrow="title"><code class="ui-code">${esc(p.fg)}</code> / <code class="ui-code">${esc(p.on)}</code></td><td data-narrow="meta"><span class="app-mono">${p.need}:1</span><span class="ui-table__sub">WCAG ${esc(p.wcag)} ${esc(p.wcagTitle)}</span></td>${themeIds.map(t => `<td data-narrow="block">${pairCell(p, t)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+        const SHOW = 16;
+        const body = C.length > SHOW ? `<div class="ui-accordion"><details class="ui-accordion__item"><summary class="ui-accordion__trigger"><span class="ui-accordion__title">대비 쌍 ${C.length}개 펼치기</span><i class="ui-icon ui-accordion__icon" data-icon="caret-down"></i></summary><div class="ui-accordion__inner"><div class="ui-accordion__content">${table}</div></div></details></div>` : table;
+        return `<div class="ui-stack ui-stack--item"><h3 class="ui-heading ui-heading--3" id="s-a11y-contrast">색 대비 <span class="ui-text ui-text--subtle">${C.length}</span></h3><p class="ui-text ui-text--sm ui-text--muted">${S.inline(`이 부품 CSS가 읽는 색 토큰끼리의 쌍 가운데 \`scripts/check_contrast.py\`가 재는 ${C.length}쌍이다. 기본 프리셋의 두 테마에서 같은 계산식으로 쟀고, 미달 ${fails}쌍. 글자는 4.5:1(WCAG 1.4.3), 선·채움·포커스 링은 3:1(WCAG 1.4.11)이 기준이다.`)} <a class="ui-link" href="${esc(S.frame.href("foundations-accessibility.html"))}">프리셋별 전체 결과</a></p>${body}</div>`;
+      })();
+      if (doc.keys.length || doc.a11y.length || C.length) {
         add("s-a11y", "접근성과 키보드",
-          `${doc.keys.length ? `<div class="ui-table-wrap"><table class="ui-table app-doc-keys"><caption class="ui-sr-only">키보드 조작</caption><thead><tr><th scope="col">키</th><th scope="col">동작</th></tr></thead><tbody>${doc.keys.map(r => `<tr><td class="ui-table__nowrap"><span class="app-doc-kbds">${r.keys.map(kbd).join("")}</span></td><td class="ui-table__primary">${md(r.text)}</td></tr>`).join("")}</tbody></table></div>` : ""}${doc.a11y.length ? prose(items(doc.a11y)) : ""}`,
+          `${doc.keys.length ? `<div class="ui-table-wrap"><table class="ui-table app-doc-keys"><caption class="ui-sr-only">키보드 조작</caption><thead><tr><th scope="col">키</th><th scope="col">동작</th></tr></thead><tbody>${doc.keys.map(r => `<tr><td class="ui-table__nowrap"><span class="app-doc-kbds">${r.keys.map(kbd).join("")}</span></td><td class="ui-table__primary">${md(r.text)}</td></tr>`).join("")}</tbody></table></div>` : ""}${doc.a11y.length ? prose(items(doc.a11y)) : ""}${contrastHtml}`,
           doc.keys.length ? "키 표는 README 문장에서 키 이름이 나오는 조각을 뽑았다. 동작 칸은 README 글 그대로다." : "");
       }
 

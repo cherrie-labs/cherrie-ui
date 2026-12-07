@@ -254,6 +254,15 @@
   .app-pair { display: inline-grid; place-items: center; inline-size: var(--control-sm); block-size: var(--control-sm); flex: none;
     border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--_bg); color: var(--_fg); font-weight: 600; }
   .app-pair--mark::before { content: ""; inline-size: 60%; block-size: var(--space-4); border-radius: var(--radius-full); background: var(--_fg); }
+  /* 왼쪽 탐색의 컴포넌트 거르기 칸: 항목 글자와 같은 안쪽 선(space-8)에 결과 없음 글을 세운다 */
+  .app-side-filter { display: grid; gap: var(--space-4); }
+  .app-side-filter__empty { margin: 0; padding-inline: var(--space-8); }
+  /* 컴포넌트 상세 「구성 요소」 표: 다른 부분 안에 든 부분을 한 단계마다 들여 쓴다 */
+  .app-part--d1 { margin-inline-start: var(--space-16); }
+  .app-part--d2 { margin-inline-start: var(--space-32); }
+  .app-part--d3 { margin-inline-start: var(--space-48); }
+  /* 쌓인 표(600px 미만)에서는 빈 이름·역할 칸(—)을 줄로 남기지 않는다 */
+  @media (max-width: 599.98px) { .app-doc-parts-table [data-part-empty] { display: none; } }
   .app-focus-input { inline-size: calc(var(--space-64) * 3); }
 
   /* 기초 쪽 카드·패턴 절 끝 */
