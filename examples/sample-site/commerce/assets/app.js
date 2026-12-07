@@ -51,7 +51,7 @@
     return '<div class="ui-banner-stack"><div class="ui-banner ui-banner--warning" role="status">' +
       '<i class="ui-icon ui-banner__icon" data-icon="warning"></i>' +
       '<p class="ui-banner__text"><span class="ui-banner__title">상점을 닫아 두었습니다.</span> 새 주문을 받지 않고, 들어온 주문은 그대로 출고합니다.</p>' +
-      '<div class="ui-banner__actions"><a class="ui-btn ui-btn--secondary ui-btn--sm" href="settings.html">상점 열기</a></div></div></div>';
+      '<div class="ui-banner__actions"><a class="ui-btn ui-btn--secondary" href="settings.html">상점 열기</a></div></div></div>';
   }
 
   /* 띠 자리(#banner): 비어 있으면 hidden 으로 접어, 쌓기 간격이 제목 위에 한 칸 더 생기지 않게 한다.

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-ui-now="2026-12-04T14:00:00+09:00">
+<html lang="ko" data-density="compact" data-ui-now="2026-12-04T14:00:00+09:00">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,8 +18,7 @@
     <div class="ui-app-shell__side" data-shell="side"></div>
     <header class="ui-app-shell__top" data-shell="top"></header>
     <main class="ui-app-shell__main" id="main" tabindex="-1">
-      <div class="ui-container ui-container--prose">
-      <div class="ui-stack ui-stack--32">
+      <div class="ui-page" data-frame="read">
         <div id="banner" hidden></div>
 
         <form class="ui-form-layout" id="store-form" data-ui="field-validate" novalidate>
@@ -46,7 +45,7 @@
                 <div class="ui-field__help" id="f-cutoff-help">이 시각 뒤에 결제된 주문은 다음 출고일에 보냅니다.</div>
               </div>
             </div>
-            <div class="ui-field">
+            <div class="ui-field ui-field--medium">
               <label class="ui-field__label" for="f-free">무료 배송 기준 금액</label>
               <div class="ui-input-wrap"><input class="ui-input" id="f-free" type="number" inputmode="numeric" min="0" step="1000" value="50000" required aria-describedby="f-free-help" data-error-missing="금액을 입력해 주세요. 무료 배송을 하지 않으려면 0을 넣습니다." data-error-invalid="0원 이상, 1,000원 단위로 입력해 주세요."></div>
               <div class="ui-field__help" id="f-free-help">이 금액 이상이면 기본 배송비 3,000원을 받지 않습니다. 제주·도서산간 추가 배송비는 따로 받습니다.</div>
@@ -76,10 +75,9 @@
             <div class="ui-section__titleline"><h2 class="ui-section__title" id="t-store">상점 열고 닫기</h2></div>
             <p class="ui-section__desc">닫는 동안 새 주문을 받지 않습니다. 들어온 주문은 그대로 출고합니다.</p>
           </div></div>
-          <div class="app-danger" id="store-state"></div>
+          <div class="ui-card app-danger" id="store-state"></div>
         </section>
 
-      </div>
       </div>
     </main>
   </div>
