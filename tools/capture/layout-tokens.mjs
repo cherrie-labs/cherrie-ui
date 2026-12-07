@@ -16,6 +16,9 @@ export async function loadLayoutTokens(root) {
 }
 
 // 묶음 CSS 의 선택자에 나오는 ui- 클래스 전부. auditPage 의 「없는 클래스」 판정이 쓴다
-export function bundleClasses(css) {
-  return [...new Set([...css.matchAll(/\.(ui-[A-Za-z0-9_-]+)/g)].map(m => m[1].replace(/\\/g, '')))].sort();
+// 부품이 아는 클래스: bundle.css 의 선택자 + bundle.js 가 만들어 다는 클래스(그림표 축 묶음·FilterBar 단추 글자처럼 스크립트가 고르거나 묶는 이름)
+export function bundleClasses(css, js = '') {
+  const fromCss = [...css.matchAll(/\.(ui-[A-Za-z0-9_-]+)/g)].map(m => m[1].replace(/\\/g, ''));
+  const fromJs = [...js.matchAll(/\b(ui-[a-z0-9]+(?:-[a-z0-9]+)*(?:__[a-z0-9]+(?:-[a-z0-9]+)*)?(?:--[a-z0-9]+(?:-[a-z0-9]+)*)?)\b/g)].map(m => m[1]);
+  return [...new Set([...fromCss, ...fromJs])].sort();
 }

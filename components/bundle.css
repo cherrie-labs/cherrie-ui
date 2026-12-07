@@ -4105,9 +4105,9 @@ svg.ui-stat__spark path { fill: none; stroke: var(--key); stroke-width: 1.5; str
 }
 .ui-table__expand svg { width: var(--icon-sm); height: var(--icon-sm); transition: rotate var(--duration-fast) var(--ease-smooth-out); }
 .ui-table__expand[aria-expanded="true"] svg { rotate: 90deg; }
-.ui-table tr.ui-table__detail td { background: var(--surface-sunken); padding: var(--space-16); color: var(--text-2); }
+.ui-table tr.ui-table__detail > td { background: var(--surface-sunken); padding: var(--space-16); color: var(--text-2); }
 /* 상세 행 안의 하위 표(DataTable 이 부모 열 폭을 복사한다): 안쪽 여백 없이 부모 열 격자에 붙고, 첫 칸은 부모 이름 열 시작선만큼 들여 쓴다 */
-.ui-table tr.ui-table__detail td:has(> .ui-table) { padding: 0; }
+.ui-table tr.ui-table__detail > td:has(> .ui-table) { padding: 0; }
 .ui-table__detail .ui-table :is(th, td):first-child { padding-left: calc(var(--pad-box-inline) + var(--_indent, 0px)); }
 .ui-table__detail .ui-table thead th { position: static; }
 .ui-table__detail .ui-table td, .ui-table__detail .ui-table tbody th { background: var(--surface-sunken); }

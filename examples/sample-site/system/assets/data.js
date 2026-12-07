@@ -4469,6 +4469,16 @@ window.SystemData = {
    "thumb": true,
    "usedIn": [
     {
+     "site": "commerce",
+     "name": "소담 공방 주문 관리",
+     "pages": [
+      {
+       "file": "settings.html",
+       "title": "설정"
+      }
+     ]
+    },
+    {
      "site": "blog",
      "name": "느린 기록",
      "pages": [
@@ -4710,16 +4720,6 @@ window.SystemData = {
    "previewHeight": 520,
    "thumb": true,
    "usedIn": [
-    {
-     "site": "commerce",
-     "name": "소담 공방 주문 관리",
-     "pages": [
-      {
-       "file": "settings.html",
-       "title": "설정"
-      }
-     ]
-    },
     {
      "site": "blog",
      "name": "느린 기록",
@@ -5287,6 +5287,28 @@ window.SystemData = {
    "thumb": true,
    "usedIn": [
     {
+     "site": "commerce",
+     "name": "소담 공방 주문 관리",
+     "pages": [
+      {
+       "file": "index.html",
+       "title": "오늘 현황"
+      },
+      {
+       "file": "orders.html",
+       "title": "주문"
+      },
+      {
+       "file": "products.html",
+       "title": "상품"
+      },
+      {
+       "file": "settings.html",
+       "title": "설정"
+      }
+     ]
+    },
+    {
      "site": "blog",
      "name": "느린 기록",
      "pages": [
@@ -5507,10 +5529,6 @@ window.SystemData = {
       {
        "file": "products.html",
        "title": "상품"
-      },
-      {
-       "file": "settings.html",
-       "title": "설정"
       }
      ]
     },
@@ -5784,6 +5802,16 @@ window.SystemData = {
    "previewHeight": 340,
    "thumb": true,
    "usedIn": [
+    {
+     "site": "commerce",
+     "name": "소담 공방 주문 관리",
+     "pages": [
+      {
+       "file": "orders.html",
+       "title": "주문"
+      }
+     ]
+    },
     {
      "site": "docs",
      "name": "잇다 문서",
@@ -10077,14 +10105,6 @@ window.SystemData = {
       {
        "file": "index.html",
        "title": "오늘 현황"
-      },
-      {
-       "file": "orders.html",
-       "title": "주문"
-      },
-      {
-       "file": "products.html",
-       "title": "상품"
       }
      ]
     },
@@ -10341,10 +10361,6 @@ window.SystemData = {
       {
        "file": "orders.html",
        "title": "주문"
-      },
-      {
-       "file": "products.html",
-       "title": "상품"
       },
       {
        "file": "settings.html",
@@ -19002,7 +19018,23 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "**쪽 단위 검사 보정:** 샘플을 쪽 틀로 옮기며 드러난 잘못 잰 자리 다섯을 고쳤다. 주소의 `#절`로 내려온 쪽은 창과 앱 틀 본문을 맨 위로 올려 재고 되돌린다(붙어 따라오는 막대 아래 ↔ 쪽 머리가 음수로 나왔다). 좁은 폭에서 메뉴 단추가 상표 앞에 서면 「상표와 쪽 제목」은 메뉴 아이콘의 왼쪽 끝과 쪽 제목을 견준다. 형제 사이는 화면에 놓인 차례(위→아래)로 잰다(접힌 옆 칸이 `order`로 본문 위에 온다). 「글 폭」은 가로로 스크롤하는 코드·표·그림 안 글자를 세지 않는다. 「끝선 수」는 가로 flex 줄(`Cluster`)의 늘지 않는 자식을 내용 폭 요소로 본다. `tools/capture/test-page.mjs`에 다섯 경우를 더했다. `Breadcrumb` 감싸개(`ui-breadcrumb`)와 `CodeBlock` 복사 단추 글자(`ui-code-block__copy-label`)에 규칙이 없어 「없는 클래스」로 잡히던 것은 규칙을 더해 고쳤다(감싸개가 flex 줄 안에서 줄어들고, 「복사함」이 줄을 바꾸지 않는다)."
+             "text": "**쪽 단위 검사 보정:** 샘플을 쪽 틀로 옮기며 드러난 잘못 잰 자리 다섯을 고쳤다. 주소의 `#절`로 내려온 쪽은 창과 앱 틀 본문을 맨 위로 올려 재고 되돌린다(붙어 따라오는 막대 아래 ↔ 쪽 머리가 음수로 나왔다). 좁은 폭에서 메뉴 단추가 상표 앞에 서면 「상표와 쪽 제목」은 메뉴 아이콘의 왼쪽 끝과 쪽 제목을 견준다. 형제 사이는 화면에 놓인 차례(위→아래)로 잰다(접힌 옆 칸이 `order`로 본문 위에 온다). 「글 폭」은 가로로 스크롤하는 코드·표·그림 안 글자를 세지 않는다. 「끝선 수」는 가로 flex 줄(`Cluster`)의 늘지 않는 자식을 내용 폭 요소로 본다. 띠 쪽(`data-frame=\"bands\"`)의 막대 아래 ↔ 첫 띠 제목은 쪽 위 여백이 아니라 띠 안쪽 여백(`band-pad`)으로 잰다. 「행 높이」는 열 묶음 머리 행(`th[scope=\"colgroup\"]`)을 항목 행에서 빼고, 아래 선이 없는 표 마지막 행을 선 두께만큼 보정해 잰다. `tools/capture/test-page.mjs`에 이 여덟 경우를 더했다. `Breadcrumb` 감싸개(`ui-breadcrumb`)와 `CodeBlock` 복사 단추 글자(`ui-code-block__copy-label`), `Stepper` 상태 글자(`ui-stepper__status`)에 규칙이 없어 「없는 클래스」로 잡히던 것은 규칙을 더해 고쳤다(감싸개가 flex 줄 안에서 줄어들고, 「복사함」이 줄을 바꾸지 않는다)."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**표 감싸개 넘침:** `ui-table-wrap`에 `position: relative`를 더했다. 칸 안의 화면 낭독기용 글자(`ui-sr-only`)가 감싸개 스크롤 밖에 놓여, 표를 옆으로 미는 폭에서 쪽 전체가 가로로 넘쳤다(소개 샘플 요금제 견줌표, 390px에서 508px)."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**OtpInput 남은 시간 숫자:** README 마크업은 `ui-type-numeric`인데 CSS는 `.numeric`을 골라 숫자 폭이 맞지 않았다. CSS를 README에 맞췄다."
             }
            ]
           },
@@ -19137,7 +19169,7 @@ window.SystemData = {
          ]
         }
        ],
-       "count": 19
+       "count": 21
       }
      ]
     },

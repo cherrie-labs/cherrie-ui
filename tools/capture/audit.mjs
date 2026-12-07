@@ -525,7 +525,7 @@ export function auditPage(options = {}) {
 
   // ── 본문 영역의 덩어리(시작선·끝선·390px 수렴이 함께 쓴다) ──
   const BLOCK = 'h1, h2, h3, .ui-page-header, .ui-heading-group, .ui-heading-row, .ui-section__header, .ui-prose, p, .ui-table-wrap, .ui-datatable, .ui-card, .ui-grid, figure, .ui-alert, .ui-form-layout, .ui-list, .ui-stat-group, .ui-tabs__list, .ui-filter-bar, .ui-breadcrumb, .ui-empty, .ui-callout, .ui-row-list';
-  const BOXES = '.ui-card, .ui-table-wrap, .ui-datatable, .ui-list, .ui-grid, .ui-alert, .ui-form-layout, .ui-stat-group, .ui-empty, .ui-prose, .ui-page-header, .ui-heading-group, .ui-heading-row, .ui-section__header, figure, .ui-filter-bar, .ui-tabs__list, .ui-callout, .ui-row-list, p, h1, h2, h3, .ui-breadcrumb';
+  const BOXES = '.ui-banner, .ui-card, .ui-table-wrap, .ui-datatable, .ui-list, .ui-grid, .ui-alert, .ui-form-layout, .ui-stat-group, .ui-empty, .ui-prose, .ui-page-header, .ui-heading-group, .ui-heading-row, .ui-section__header, figure, .ui-filter-bar, .ui-tabs__list, .ui-callout, .ui-row-list, p, h1, h2, h3, .ui-breadcrumb';
   const blocks = main ? [...main.querySelectorAll(BLOCK)].filter(el => usable(el) && !centered(el) && !el.parentElement.closest(BOXES) && !el.closest('.ui-page__aside, .ui-app-shell__detail, aside, nav:not(.ui-breadcrumb), .ui-top-nav, .ui-page-shell__nav')) : [];
   // 첫 열: 왼쪽에 세로로 겹치는 다른 덩어리가 없는 덩어리
   const firstColumn = blocks.filter(el => { const r = rect(el); return !blocks.some(o => o !== el && rect(o).right <= r.left + 1 && rect(o).bottom > r.top + 1 && rect(o).top < r.bottom - 1); });
@@ -586,7 +586,9 @@ export function auditPage(options = {}) {
     // 막대 아래 ↔ 쪽 머리: 앱 틀 본문 안이면 본문 윗선부터, 아니면 상단 막대 아랫선부터.
     // 띠 쪽(bands)은 쪽 틀이 위 여백을 두지 않고 첫 띠의 안쪽 여백(band-pad)이 준다
     const header = main && [...main.querySelectorAll('.ui-page-header, .ui-heading-group, h1')].find(usable);
-    if (bar && header && !skipFor(header, name) && !centered(header)) {
+    // 쪽 머리 위에 다른 내용(상점 닫힘 알림 띠 같은 것)이 먼저 오면 이 관계가 아니다
+    const above = header && [...main.querySelectorAll('*')].some(el => !el.contains(header) && !header.contains(el) && usable(el) && rect(el).height > 0 && rect(el).bottom <= rect(header).top + TOL && !el.closest('.ui-page-header, .ui-heading-group'));
+    if (bar && header && !above && !skipFor(header, name) && !centered(header)) {
       const scroller = header.closest('.ui-app-shell__main');
       const gap = round(rect(header).top - (scroller ? rect(scroller).top : rect(bar).bottom));
       const band = header.closest('.ui-page[data-frame="bands"] > .ui-band');
@@ -679,7 +681,8 @@ export function auditPage(options = {}) {
     for (const tbody of document.querySelectorAll('.ui-table tbody')) {
       if (!usable(tbody) || skipFor(tbody, name)) continue;
       const table = tbody.closest('.ui-table');
-      if (table.matches('.ui-table--stack') && narrow) continue;
+      // 쌓인 표: 좁은 화면이거나, 넓은 화면이어도 칸이 좁아 행이 쌓였으면(컨테이너 쿼리) 행 높이를 재지 않는다
+      if (table.matches('.ui-table--stack') && (narrow || (tbody.rows[0] && style(tbody.rows[0]).display !== 'table-row'))) continue;
       const rows = [...tbody.rows].filter(r => usable(r) && !r.matches('.ui-table__group, .ui-table__detail, .ui-table__empty') && !r.querySelector('th[scope="rowgroup"], th[scope="colgroup"], td[colspan]'));
       const single = [], double = [];
       for (const r of rows) {
