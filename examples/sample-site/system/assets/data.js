@@ -11013,6 +11013,11 @@ window.SystemData = {
    "count": 3
   },
   {
+   "id": "ai",
+   "label": "AI",
+   "count": 3
+  },
+  {
    "id": "gallery",
    "label": "갤러리",
    "count": 1
@@ -11181,6 +11186,42 @@ window.SystemData = {
    "previewHeight": 860,
    "thumb": true,
    "category": "content",
+   "density": "regular",
+   "densitySet": true,
+   "densityLabel": "보통"
+  },
+  {
+   "name": "TemplateAgentWork",
+   "group": "Templates",
+   "summary": "AI가 한 일의 기록을 가운데에, 그 일로 만든 문서를 오른쪽 칸에 나란히 두는 에이전트 작업 화면 견본이다.",
+   "readme": true,
+   "previewHeight": 860,
+   "thumb": true,
+   "category": "ai",
+   "density": "regular",
+   "densitySet": true,
+   "densityLabel": "보통"
+  },
+  {
+   "name": "TemplateAiStart",
+   "group": "Templates",
+   "summary": "「무엇부터 시작할까요?」 제목 아래 큰 입력 칸과 추천 작업을 두는 AI 첫 화면 견본이다.",
+   "readme": true,
+   "previewHeight": 820,
+   "thumb": true,
+   "category": "ai",
+   "density": "regular",
+   "densitySet": true,
+   "densityLabel": "보통"
+  },
+  {
+   "name": "TemplateChat",
+   "group": "Templates",
+   "summary": "왼쪽에 대화 목록, 가운데에 메시지와 입력 칸을 두는 AI 대화 화면 견본이다.",
+   "readme": true,
+   "previewHeight": 860,
+   "thumb": true,
+   "category": "ai",
    "density": "regular",
    "densitySet": true,
    "densityLabel": "보통"
@@ -12267,6 +12308,21 @@ window.SystemData = {
     "name": "TemplateProfile",
     "category": "콘텐츠",
     "hint": "사람 한 명의 이름·역할·상태를 쪽 머리에 두고, 아래에 활동·맡은 일·소개 탭과 옆 칸의 팀·연락 카드를 두는 소개 쪽 견본이다."
+   },
+   {
+    "name": "TemplateAgentWork",
+    "category": "AI",
+    "hint": "AI가 한 일의 기록을 가운데에, 그 일로 만든 문서를 오른쪽 칸에 나란히 두는 에이전트 작업 화면 견본이다."
+   },
+   {
+    "name": "TemplateAiStart",
+    "category": "AI",
+    "hint": "「무엇부터 시작할까요?」 제목 아래 큰 입력 칸과 추천 작업을 두는 AI 첫 화면 견본이다."
+   },
+   {
+    "name": "TemplateChat",
+    "category": "AI",
+    "hint": "왼쪽에 대화 목록, 가운데에 메시지와 입력 칸을 두는 AI 대화 화면 견본이다."
    },
    {
     "name": "TemplateGallery",
@@ -20422,6 +20478,14 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
+             "text": "**AI 화면 견본 셋(분류 `ai`):** `TemplateChat`(대화 목록 · 메시지 · 입력 칸, 접힌 도구 호출과 코드 상자), `TemplateAgentWork`(작업 기록 옆 넓은 상세 칸에 만든 문서), `TemplateAiStart`(「무엇부터 시작할까요?」 제목 · 첨부 칩이 있는 큰 입력 칸 · 추천 작업 카드). README 첫 줄 아래에 `<!-- template: category=ai -->`를 단다. 이 견본을 맞추며 부품 넷을 고쳤다. `Chat`: `ui-prose`를 함께 단 답 글은 줄바꿈 글자를 그리지 않는다(전에는 문단 사이에 빈 줄이 생겼다). 600px 미만에서 상대 메시지의 글·근거·발이 얼굴 칸 아래로 내려와 쪽 시작선 16에서 시작한다(전에는 54). 근거 단추의 누를 영역이 손가락 화면에서 44다(보이는 높이 24 그대로). `Tag`: 지우기 단추의 누를 영역이 손가락 화면에서 44다(보이는 16 그대로). `Card`: `button.ui-card`가 단추 글꼴·가운데 정렬을 카드 글로 되돌린다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
              "text": "**부품 상세 변경 기록의 판 이름:** 「2 — 2026-12-07」 대신 변경 기록 쪽과 같은 「판 2 · 2026-12-07」로 보인다."
             }
            ]
@@ -20493,7 +20557,7 @@ window.SystemData = {
          ]
         }
        ],
-       "count": 26
+       "count": 27
       }
      ]
     },
@@ -22079,7 +22143,7 @@ window.SystemData = {
    "readmeHeads": [
     {
      "title": "하지 말 것",
-     "count": 115
+     "count": 118
     },
     {
      "title": "마크업",
@@ -22099,7 +22163,7 @@ window.SystemData = {
     },
     {
      "title": "행동",
-     "count": 84
+     "count": 87
     },
     {
      "title": "움직임",
@@ -22107,19 +22171,19 @@ window.SystemData = {
     },
     {
      "title": "좁은 폭",
-     "count": 22
+     "count": 23
+    },
+    {
+     "title": "바꿔 쓸 때 지킬 것",
+     "count": 21
     },
     {
      "title": "좁은 폭·손가락 화면",
      "count": 21
     },
     {
-     "title": "바꿔 쓸 때 지킬 것",
-     "count": 18
-    },
-    {
      "title": "푸는 문제",
-     "count": 18
+     "count": 21
     },
     {
      "title": "좁은 폭과 넘침",
@@ -22127,11 +22191,11 @@ window.SystemData = {
     },
     {
      "title": "쓰는 컴포넌트",
-     "count": 11
+     "count": 14
     },
     {
      "title": "반응형",
-     "count": 10
+     "count": 13
     },
     {
      "title": "화면 순서 (위에서 아래로)",
@@ -22143,10 +22207,10 @@ window.SystemData = {
     },
     {
      "title": "화면 순서",
-     "count": 3
+     "count": 6
     }
    ],
-   "readmeTotal": 117,
+   "readmeTotal": 120,
    "previewHead": "<!-- @dsCard group=\"Actions\" height=400 -->",
    "groups": [
     {
@@ -24705,6 +24769,9 @@ window.SystemData = {
        "Composer",
        "Icon",
        "Stat",
+       "TemplateAgentWork",
+       "TemplateAiStart",
+       "TemplateChat",
        "TemplateDashboard"
       ]
      },
@@ -24721,10 +24788,13 @@ window.SystemData = {
        "Drawer",
        "Icon",
        "Page",
+       "TemplateAgentWork",
+       "TemplateAiStart",
        "TemplateAnalytics",
        "TemplateArticle",
        "TemplateBoard",
        "TemplateCalendar",
+       "TemplateChat",
        "TemplateDashboard",
        "TemplateDocs",
        "TemplateEditor",
@@ -24788,6 +24858,9 @@ window.SystemData = {
        "Composer",
        "Icon",
        "Stat",
+       "TemplateAgentWork",
+       "TemplateAiStart",
+       "TemplateChat",
        "TemplateDashboard"
       ]
      },
@@ -24841,7 +24914,9 @@ window.SystemData = {
        "fill",
        "regular"
       ],
-      "components": []
+      "components": [
+       "TemplateAiStart"
+      ]
      },
      {
       "name": "calendar-blank",
@@ -24906,9 +24981,12 @@ window.SystemData = {
        "Page",
        "Select",
        "TableOfContents",
+       "TemplateAgentWork",
+       "TemplateAiStart",
        "TemplateArticle",
        "TemplateBoard",
        "TemplateCalendar",
+       "TemplateChat",
        "TemplateDocs",
        "TemplateEditor",
        "TemplateForm",
@@ -25060,8 +25138,11 @@ window.SystemData = {
        "Select",
        "Stack",
        "TagInput",
+       "TemplateAgentWork",
+       "TemplateAiStart",
        "TemplateBoard",
        "TemplateCalendar",
+       "TemplateChat",
        "TemplateDashboard",
        "TemplateDocs",
        "TemplateEditor",
@@ -25167,6 +25248,9 @@ window.SystemData = {
        "Menu",
        "Mermaid",
        "MetadataList",
+       "TemplateAgentWork",
+       "TemplateAiStart",
+       "TemplateChat",
        "TemplateDashboard",
        "TemplateDocs",
        "TemplateProfile"
@@ -25214,6 +25298,7 @@ window.SystemData = {
        "Breadcrumb",
        "Icon",
        "Menu",
+       "TemplateChat",
        "TemplateEditor",
        "Toolbar"
       ]
@@ -25256,6 +25341,7 @@ window.SystemData = {
        "ContextMenu",
        "DataTable",
        "FilterBar",
+       "TemplateChat",
        "TemplateEditor"
       ]
      },
@@ -25307,6 +25393,7 @@ window.SystemData = {
       ],
       "components": [
        "ContextMenu",
+       "TemplateAgentWork",
        "TemplateDocs"
       ]
      },
@@ -25503,10 +25590,13 @@ window.SystemData = {
        "Icon",
        "MobileNav",
        "Page",
+       "TemplateAgentWork",
+       "TemplateAiStart",
        "TemplateAnalytics",
        "TemplateArticle",
        "TemplateBoard",
        "TemplateCalendar",
+       "TemplateChat",
        "TemplateDocs",
        "TemplateEditor",
        "TemplateEmpty",
@@ -25528,7 +25618,8 @@ window.SystemData = {
        "regular"
       ],
       "components": [
-       "SegmentedControl"
+       "SegmentedControl",
+       "TemplateAiStart"
       ]
      },
      {
@@ -25560,8 +25651,10 @@ window.SystemData = {
        "Icon",
        "MobileNav",
        "Table",
+       "TemplateAiStart",
        "TemplateArticle",
        "TemplateBoard",
+       "TemplateChat",
        "TemplateDashboard",
        "TemplateDocs",
        "TemplateInbox",
@@ -25646,6 +25739,9 @@ window.SystemData = {
        "Chat",
        "Composer",
        "Icon",
+       "TemplateAgentWork",
+       "TemplateAiStart",
+       "TemplateChat",
        "TemplateInbox"
       ]
      },
@@ -25671,6 +25767,9 @@ window.SystemData = {
        "ContextMenu",
        "Icon",
        "Menu",
+       "TemplateAgentWork",
+       "TemplateAiStart",
+       "TemplateChat",
        "TemplateInbox"
       ]
      },
@@ -25828,6 +25927,7 @@ window.SystemData = {
       ],
       "components": [
        "Icon",
+       "TemplateAgentWork",
        "TemplateDocs",
        "TemplateEditor"
       ]
@@ -25875,6 +25975,8 @@ window.SystemData = {
        "Banner",
        "Chat",
        "ChatPanel",
+       "TemplateAgentWork",
+       "TemplateChat",
        "TemplateDashboard"
       ]
      },
@@ -25950,7 +26052,9 @@ window.SystemData = {
        "fill",
        "regular"
       ],
-      "components": []
+      "components": [
+       "TemplateAiStart"
+      ]
      },
      {
       "name": "text-aa",
@@ -26102,11 +26206,14 @@ window.SystemData = {
        "Stack",
        "TableOfContents",
        "TagInput",
+       "TemplateAgentWork",
+       "TemplateAiStart",
        "TemplateAnalytics",
        "TemplateArticle",
        "TemplateAuth",
        "TemplateBoard",
        "TemplateCalendar",
+       "TemplateChat",
        "TemplateDashboard",
        "TemplateDocs",
        "TemplateEditor",
@@ -26252,8 +26359,11 @@ window.SystemData = {
        "OtpInput",
        "Select",
        "TagInput",
+       "TemplateAgentWork",
+       "TemplateAiStart",
        "TemplateAuth",
        "TemplateCalendar",
+       "TemplateChat",
        "TemplateDashboard",
        "TemplateEditor",
        "TemplateForm",
@@ -26311,10 +26421,13 @@ window.SystemData = {
        "Stack",
        "Tag",
        "TagInput",
+       "TemplateAgentWork",
+       "TemplateAiStart",
        "TemplateAnalytics",
        "TemplateArticle",
        "TemplateBoard",
        "TemplateCalendar",
+       "TemplateChat",
        "TemplateDashboard",
        "TemplateDocs",
        "TemplateEditor",

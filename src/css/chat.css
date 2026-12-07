@@ -16,6 +16,14 @@
 .ui-chat__text { min-width: 0; font: var(--type-body); color: var(--text); overflow-wrap: anywhere; white-space: pre-wrap; }
 .ui-chat__text > :first-child { margin-top: 0; }
 .ui-chat__text > :last-child { margin-bottom: 0; }
+/* 서식 있는 답(ui-prose 를 함께 단 글): 문단·목록·코드 상자 사이의 줄바꿈 글자를 그리지 않는다. 사이 간격은 글 스타일(gap-block)이 정한다 */
+.ui-chat__text:where(.ui-prose) { white-space: normal; }
+
+/* 600px 미만: 상대 메시지의 글·근거·발이 얼굴 칸 아래로 내려와 쪽 시작선(16)에서 시작한다. 얼굴은 이름 줄 앞에 남는다 */
+@media (max-width: 599.98px) {
+  .ui-chat__msg:not(.ui-chat__msg--mine) > :is(.ui-chat__text, .ui-chat__cites, .ui-chat__foot) { grid-column: 1 / -1; }
+  .ui-chat__avatar { grid-row: auto; align-self: center; }
+}
 
 /* 내 말: 오른쪽 말풍선. 얼굴·이름 없이 시각만 아래에 */
 .ui-chat__msg--mine { grid-template-columns: minmax(0, 1fr); justify-items: end; padding-left: 15%; }
@@ -47,6 +55,11 @@
 .ui-chat__cite > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-chat__cite b { font: var(--type-overline); color: var(--text-3); }
 @media (hover: hover) { .ui-chat__cite:hover { border-color: var(--border-hover); color: var(--text); } }
+/* 손가락 화면: 보이는 높이는 24 그대로 두고 누를 영역을 위아래로 넓혀 44 로 맞춘다 */
+@media (pointer: coarse), (max-width: 599.98px) {
+  .ui-chat__cite { position: relative; }
+  .ui-chat__cite::after { content: ""; position: absolute; inset: calc((24px - 44px) / 2 - 1px) -1px; }
+}
 .ui-chat__cite:focus-visible, .ui-chat__retry:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
 /* 답이 흘러나오는 중: 글 끝의 막대 */

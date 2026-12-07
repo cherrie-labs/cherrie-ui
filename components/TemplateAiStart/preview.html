@@ -1,0 +1,167 @@
+<!-- @dsCard group="Templates" height=820 page -->
+<!doctype html>
+<html lang="ko" data-density="regular"><head>
+<script src="../standalone.js"></script><meta charset="utf-8"><title>TemplateAiStart — preview</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  body { margin: 0; padding: var(--space-16); background: var(--bg); } /* spacing: 견본 틀 바깥 여백 */
+  .pv-device { height: calc(100vh - 2 * var(--space-16)); min-height: 560px; border: 1px solid var(--border-strong); border-radius: var(--radius-lg); overflow: hidden; }
+  /* 화면 배치: 제목 · 입력 칸 · 추천 작업 세 덩어리를 한 열(measure)로 본문 가운데에 세운다. 본문이 높으면 세로로도 가운데다.
+     열은 가운데에 서므로 좌우 여백이 같다. 덩어리 사이는 gap-section 이다 */
+  .as-main.ui-app-shell__main { display: grid; align-content: center; }
+  .as-start { display: grid; gap: var(--gap-section); inline-size: min(100%, var(--measure)); margin-inline: auto; }
+  .as-start .ui-heading-group { text-align: center; }
+  .as-composer .ui-composer__input { min-height: calc(3 * var(--type-body-line)); }
+  .as-files { display: flex; flex-wrap: wrap; gap: var(--gap-tight); }
+  .as-tasks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-block); }
+  .as-task .ui-card__head { justify-content: flex-start; align-items: center; }
+  .as-task .ui-card__head > .ui-icon { flex: none; }
+  @container ui-app-shell (max-width: 599px) { .as-tasks { grid-template-columns: minmax(0, 1fr); } }
+</style></head>
+<body class="ui-root">
+<div class="pv-device">
+<div class="ui-app-shell" data-ui="app-shell">
+  <a class="ui-app-shell__skip" href="#as-main">본문으로 건너뛰기</a>
+  <div class="ui-app-shell__grid">
+    <div class="ui-app-shell__side">
+      <nav class="ui-sidebar" data-ui="sidebar" data-select aria-label="대화 목록">
+        <p class="ui-sidebar__brand">AI 도우미</p>
+        <div class="ui-sidebar__group">
+          <ul class="ui-sidebar__list">
+            <li><a class="ui-sidebar__item" href="#" aria-current="page"><i class="ui-icon" data-icon="pencil-simple" data-weight="fill"></i><span class="ui-sidebar__label">새 대화</span></a></li>
+            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="magnifying-glass"></i><span class="ui-sidebar__label">대화 찾기</span></a></li>
+          </ul>
+        </div>
+        <div class="ui-sidebar__group">
+          <p class="ui-sidebar__group-title">오늘</p>
+          <ul class="ui-sidebar__list">
+            <li><a class="ui-sidebar__item" href="../TemplateChat/preview.html"><span class="ui-sidebar__label">주문 목록에 상태 거르기 붙이기</span></a></li>
+            <li><a class="ui-sidebar__item" href="../TemplateAgentWork/preview.html"><span class="ui-sidebar__label">예약 취소 수수료 계산 고치기</span></a></li>
+          </ul>
+        </div>
+        <div class="ui-sidebar__group">
+          <p class="ui-sidebar__group-title">지난 7일</p>
+          <ul class="ui-sidebar__list">
+            <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">예약 달력 좁은 폭 정리</span></a></li>
+            <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">가입 환영 메일 초안</span></a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <header class="ui-app-shell__top">
+      <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-app-shell__menu" data-ui-open="as-nav" aria-label="메뉴 열기" aria-haspopup="dialog"><i class="ui-icon" data-icon="list"></i></button>
+      <div class="ui-app-shell__spacer"></div>
+      <div class="ui-app-shell__actions">
+        <span class="ui-avatar ui-avatar--sm" role="img" aria-label="김하늘">김</span>
+      </div>
+    </header>
+    <main class="ui-app-shell__main as-main" id="as-main" tabindex="-1">
+      <div class="as-start">
+        <div class="ui-heading-group">
+          <h1 class="ui-heading ui-heading--display">무엇부터 시작할까요?</h1>
+          <p class="ui-heading__desc">할 일을 적거나 파일을 붙이면 대화가 시작됩니다.</p>
+        </div>
+
+        <form class="ui-composer as-composer" id="as-composer" data-ui="composer">
+          <div class="as-files" id="as-files" role="list" aria-label="붙인 파일">
+            <span class="ui-tag" role="listitem">회의록_1204.pdf<button type="button" class="ui-tag__remove" aria-label="회의록_1204.pdf 빼기"><i class="ui-icon" data-icon="x"></i></button></span>
+            <span class="ui-tag" role="listitem">요구사항_v2.docx<button type="button" class="ui-tag__remove" aria-label="요구사항_v2.docx 빼기"><i class="ui-icon" data-icon="x"></i></button></span>
+          </div>
+          <textarea class="ui-composer__input" rows="3" placeholder="무엇이든 적으세요" aria-label="할 일"></textarea>
+          <div class="ui-composer__bar">
+            <div class="ui-composer__tools">
+              <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" id="as-attach" aria-label="파일 붙이기"><i class="ui-icon" data-icon="paperclip"></i></button>
+              <div class="ui-select-wrap">
+                <select class="ui-select ui-select--sm" aria-label="답하는 방식">
+                  <option selected>자동</option>
+                  <option>빠르게</option>
+                  <option>자세히</option>
+                </select>
+                <i class="ui-icon" data-icon="caret-down"></i>
+              </div>
+            </div>
+            <button type="submit" class="ui-btn ui-btn--primary ui-btn--sm ui-btn--icon ui-composer__send" aria-label="보내기"><i class="ui-icon" data-icon="arrow-up"></i></button>
+          </div>
+        </form>
+
+        <section class="ui-section" aria-labelledby="as-tasks-title">
+          <div class="ui-section__header"><h2 class="ui-section__title" id="as-tasks-title">추천 작업</h2></div>
+          <div class="as-tasks">
+            <button type="button" class="ui-card ui-card--interactive as-task" data-prompt="붙인 회의록에서 정한 것과 할 일을 나눠 정리해 줘.">
+              <div class="ui-card__head"><i class="ui-icon" data-icon="list-bullets"></i><h3 class="ui-card__title">회의록 정리</h3></div>
+              <div class="ui-card__body">붙인 회의록에서 정한 것과 할 일을 나눕니다.</div>
+            </button>
+            <button type="button" class="ui-card ui-card--interactive as-task" data-prompt="이 글의 긴 문장을 나누고 같은 말을 덜어 줘.">
+              <div class="ui-card__head"><i class="ui-icon" data-icon="pencil-simple"></i><h3 class="ui-card__title">글 다듬기</h3></div>
+              <div class="ui-card__body">긴 문장을 나누고 같은 말을 덜어 냅니다.</div>
+            </button>
+            <button type="button" class="ui-card ui-card--interactive as-task" data-prompt="붙인 코드가 하는 일을 줄 단위로 설명해 줘.">
+              <div class="ui-card__head"><i class="ui-icon" data-icon="brackets-curly"></i><h3 class="ui-card__title">코드 설명</h3></div>
+              <div class="ui-card__body">붙인 코드가 하는 일을 줄 단위로 풉니다.</div>
+            </button>
+            <button type="button" class="ui-card ui-card--interactive as-task" data-prompt="흩어진 숫자를 항목별 열로 묶은 표로 만들어 줘.">
+              <div class="ui-card__head"><i class="ui-icon" data-icon="table"></i><h3 class="ui-card__title">표로 묶기</h3></div>
+              <div class="ui-card__body">흩어진 숫자를 항목별 열로 묶습니다.</div>
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="ui-overlay ui-overlay--drawer ui-app-shell__drawer" id="as-nav" data-ui="drawer" aria-label="대화 목록">
+    <section class="ui-drawer ui-drawer--left">
+      <div class="ui-drawer__head"><h2 class="ui-drawer__title">AI 도우미</h2><button type="button" class="ui-drawer__close" data-ui-close aria-label="메뉴 닫기"><i class="ui-icon" data-icon="x"></i></button></div>
+      <div class="ui-drawer__body">
+        <nav class="ui-sidebar" data-ui="sidebar" data-select aria-label="대화 목록">
+          <div class="ui-sidebar__group"><ul class="ui-sidebar__list">
+            <li><a class="ui-sidebar__item" href="#" aria-current="page"><i class="ui-icon" data-icon="pencil-simple" data-weight="fill"></i><span class="ui-sidebar__label">새 대화</span></a></li>
+            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="magnifying-glass"></i><span class="ui-sidebar__label">대화 찾기</span></a></li>
+          </ul></div>
+          <div class="ui-sidebar__group"><p class="ui-sidebar__group-title">오늘</p><ul class="ui-sidebar__list">
+            <li><a class="ui-sidebar__item" href="../TemplateChat/preview.html"><span class="ui-sidebar__label">주문 목록에 상태 거르기 붙이기</span></a></li>
+            <li><a class="ui-sidebar__item" href="../TemplateAgentWork/preview.html"><span class="ui-sidebar__label">예약 취소 수수료 계산 고치기</span></a></li>
+          </ul></div>
+          <div class="ui-sidebar__group"><p class="ui-sidebar__group-title">지난 7일</p><ul class="ui-sidebar__list">
+            <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">예약 달력 좁은 폭 정리</span></a></li>
+            <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">가입 환영 메일 초안</span></a></li>
+          </ul></div>
+        </nav>
+      </div>
+    </section>
+  </dialog>
+</div>
+</div>
+
+<script>
+(() => {
+  function start() {
+    const composer = document.getElementById("as-composer");
+    const files = document.getElementById("as-files");
+    // 추천 작업을 누르면 그 작업의 첫 문장을 입력 칸에 넣는다. 보내기는 사람이 누른다
+    document.querySelectorAll("[data-prompt]").forEach(card => {
+      card.addEventListener("click", () => Armatura.composer.setValue(composer, card.getAttribute("data-prompt")));
+    });
+    // 붙인 파일 빼기: 칩을 지우고 포커스를 이웃 칩의 빼기 단추나 입력 칸으로 옮긴다. 칩이 없으면 칩 줄을 숨긴다
+    files.addEventListener("click", e => {
+      const btn = e.target.closest(".ui-tag__remove");
+      if (!btn) return;
+      const chip = btn.closest(".ui-tag");
+      const next = chip.nextElementSibling || chip.previousElementSibling;
+      chip.remove();
+      files.hidden = !files.children.length;
+      (next ? next.querySelector(".ui-tag__remove") : composer.querySelector(".ui-composer__input")).focus();
+    });
+    document.getElementById("as-attach").addEventListener("click", () => {
+      Armatura.toast.show({ tone: "info", title: "파일 고르기 창은 이 견본에 없습니다" });
+    });
+    composer.addEventListener("ui-composer:send", e => {
+      e.preventDefault();
+      Armatura.toast.show({ tone: "info", title: "보내면 대화 화면(TemplateChat)으로 넘어갑니다" });
+    });
+  }
+  if (window.Armatura && document.readyState !== "loading") start(); else window.addEventListener("DOMContentLoaded", start);
+})();
+</script>
+</body></html>

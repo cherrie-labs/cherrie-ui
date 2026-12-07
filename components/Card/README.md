@@ -38,6 +38,7 @@
 - 카드에서 이동하는 길은 하나다. 카드 전체가 눌리거나(`ui-card--interactive`), 눌리지 않는 카드의 머리 오른쪽 끝에 더 보기 링크(`ui-link--more`)를 둔다. 둘을 함께 두지 않는다.
 - `ui-card--compact`: 대시보드처럼 작은 카드가 여럿 놓이는 자리. 여백 위아래 16·좌우 `pad-box-inline`(768px 이상 20, 미만 16. 보통 카드와 같은 시작선), 제목 15px, 본문 13px/20px. 기본 카드는 문서처럼 넉넉한 자리에 쓴다.
 - 선택된 눌리는 카드는 `aria-current="true"`(또는 `aria-selected="true"`)로 건다.
+- 누르면 이동하지 않고 그 자리에서 동작하는 카드(추천 작업을 입력 칸에 넣기)는 `<button class="ui-card ui-card--interactive">`다. 단추의 기본 글꼴·가운데 정렬을 카드 글로 되돌리고 폭을 칸에 채운다. 안에는 제목을 `h3`, 본문을 `div.ui-card__body`로 둔다(`p`의 기본 여백이 줄 사이를 벌린다). 견본: `TemplateAiStart`.
 - 평소 면은 그림자 없이 `border`로 가른다. 눌리는 카드만 hover에서 테두리가 `border-strong`으로 바뀌고 `shadow-sm`이 붙는다. hover는 마우스가 있는 기기에서만 걸린다(`(hover: hover)`). 누르는 순간에는 99%로 살짝 줄고 그림자가 빠진다.
 
 ### 상품 카드

@@ -10,6 +10,11 @@
   .ui-tag__remove:hover { background: var(--surface-hover); color: var(--text); }
 }
 .ui-tag__remove svg { width: 12px; height: 12px; }
+/* 손가락 화면: 보이는 16px 은 그대로 두고 누를 영역만 44px 로 넓힌다 */
+@media (pointer: coarse), (max-width: 599.98px) {
+  .ui-tag__remove { position: relative; }
+  .ui-tag__remove::after { content: ""; position: absolute; inset: calc((16px - 44px) / 2); }
+}
 .ui-tag--filter { height: var(--control-sm); padding: 0 var(--space-12); border-radius: var(--radius-md); border-color: var(--control-border); background: var(--surface); color: var(--text-2); font-size: var(--type-body-sm-size); font-weight: 400; cursor: pointer; transition: background-color var(--duration-quick) var(--ease-smooth-out), color var(--duration-quick) var(--ease-smooth-out), scale var(--duration-quick) var(--ease-smooth-out); }
 @media (hover: hover) {
   .ui-tag--filter:hover { background: var(--surface-hover); color: var(--text); }
