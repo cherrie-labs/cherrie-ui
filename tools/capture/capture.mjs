@@ -21,8 +21,8 @@ const now = new Date();
 const stamp = `${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}-${String(now.getHours()).padStart(2,'0')}${String(now.getMinutes()).padStart(2,'0')}`;
 const out = path.resolve(options.out || path.join(root, 'out/capture', stamp));
 const compare = options.compare ? path.resolve(options.compare) : null;
-// 동시에 찍을 쪽 수. 기본은 코어 수에서 둘을 뺀 값(4~12).
-const jobs = options.jobs ? Number(options.jobs) : Math.min(12, Math.max(4, os.cpus().length - 2));
+// 동시에 찍을 쪽 수. 기본은 코어 수에서 넷을 뺀 값(2~8). 12코어에서 잰 결과 8을 넘기면 빨라지지 않고 다른 작업의 CPU 를 다 가져갔다.
+const jobs = options.jobs ? Number(options.jobs) : Math.min(8, Math.max(2, os.cpus().length - 4));
 if (!Number.isInteger(jobs) || jobs < 1) throw new Error('--jobs 는 1 이상의 정수여야 합니다.');
 if (compare === out) throw new Error('--compare 와 --out 은 다른 폴더여야 합니다.');
 const available = [];
