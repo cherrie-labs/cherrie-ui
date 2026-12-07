@@ -145,9 +145,19 @@ try {
   r = await run(`<main class="ui-page"><p>문단 하나가 끝선까지 가는 긴 글입니다.</p><div class="ui-card">카드</div><div class="ui-cluster"><p>짧은 메타</p><span>태그</span></div><div class="ui-cluster"><p>다른 길이의 메타 줄</p></div></main>`);
   none(r, '끝선 수');
 
+  // 띠 쪽(bands): 막대 아래 ↔ 첫 띠의 제목은 쪽 위 여백이 아니라 띠 안쪽 여백(band-pad)이다
+  const bandsPage = `${topNav}<main class="ui-page" data-frame="bands"><section class="ui-band"><header class="ui-page-header" id="bhead"><div class="ui-page-header__row"><h2 class="ui-page-header__title" id="btitle">띠 제목</h2></div></header><p>내용</p></section></main>`;
+  r = await run(bandsPage); none(r, '같은 관계의 다른 단계');
+  r = await run(bandsPage, { css: "#bhead{margin-top:24px}" }); assert(has(r, "같은 관계의 다른 단계", "bhead"), '띠 제목이 band-pad 에서 어긋나면 잡는다');
+
+  // 표: 열 묶음 머리 행(th scope=colgroup)은 항목 행 높이에 넣지 않는다. 표 마지막 행은 아래 선이 없어도 같은 높이로 본다
+  const tbl = rows => `<main class="ui-page"><div class="ui-table-wrap"><table class="ui-table" id="tb"><thead><tr><th>이름</th><th>값</th></tr></thead><tbody>${rows}</tbody></table></div></main>`;
+  r = await run(tbl(`<tr><th scope="colgroup" colspan="2">묶음</th></tr>${'<tr><td>가</td><td>1</td></tr>'.repeat(3)}`)); none(r, '행 높이'); none(r, '390px 수렴');
+  r = await run(tbl('<tr><td>가<span class="ui-table__sub">보조</span></td><td>1</td></tr>'.repeat(3))); none(r, '행 높이');
+
   // 경고 행은 관문 여부와 위치를 갖는다
   assert(r.warnings.every(w => typeof w.gate === 'boolean' && w.selector && w.rect));
-  console.log('PASS: 관문 아홉(밀도 속성과 섬 · 상표와 쪽 제목 3틀 + 좁은 폭 메뉴 단추 · 시작선 수 · 같은 관계의 다른 단계 · 행 높이 · 제목 순서 · 390px 수렴 · 없는 클래스 · 제목 아래 < 제목 위) · data-audit-skip · 스크롤된 쪽 · 접힌 옆 칸 순서 · 글 폭의 코드 · Cluster 안 글 줄');
+  console.log('PASS: 관문 아홉(밀도 속성과 섬 · 상표와 쪽 제목 3틀 + 좁은 폭 메뉴 단추 · 시작선 수 · 같은 관계의 다른 단계 · 행 높이 · 제목 순서 · 390px 수렴 · 없는 클래스 · 제목 아래 < 제목 위) · data-audit-skip · 스크롤된 쪽 · 접힌 옆 칸 순서 · 글 폭의 코드 · Cluster 안 글 줄 · 띠 쪽 머리 · 표 묶음 머리 행과 마지막 행');
 } finally {
   await browser.close();
 }

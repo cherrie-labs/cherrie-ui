@@ -2777,8 +2777,8 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
 
 /* 다시 보내기 줄 */
 .ui-otp-input__resend { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); font: var(--type-body-sm); color: var(--text-2); }
-.ui-otp-input__resend .numeric { color: var(--text); font-variant-numeric: tabular-nums; }
-.ui-otp-input[data-expired] .ui-otp-input__resend .numeric { color: var(--text-3); }
+.ui-otp-input__resend .ui-type-numeric { color: var(--text); font-variant-numeric: tabular-nums; }
+.ui-otp-input[data-expired] .ui-otp-input__resend .ui-type-numeric { color: var(--text-3); }
 [data-otp-hint][hidden] { display: none; }
 
 @media (max-width: 480px) {
@@ -3881,6 +3881,8 @@ svg.ui-stat__spark path { fill: none; stroke: var(--key); stroke-width: 1.5; str
 .ui-stepper--vertical .ui-stepper__step::after { width: 2px; height: auto; min-height: var(--space-16); margin: var(--space-4) 0; justify-self: center; align-self: stretch; }
 .ui-stepper--vertical .ui-stepper__body { padding: 4px 0 var(--space-24); }
 .ui-stepper--vertical .ui-stepper__step:last-child .ui-stepper__body { padding-bottom: 0; }
+/* 단계 이름 곁의 상태 글자(보는 중·완료·예정). 화면 낭독기에만 읽히고(ui-sr-only) 스크립트가 갈아 끼운다. 이름과 한 덩어리로 읽히게 줄을 바꾸지 않는다 */
+.ui-stepper__status { white-space: nowrap; }
 
 /* ── switch.css ── */
 /* Switch */
@@ -3975,6 +3977,8 @@ svg.ui-stat__spark path { fill: none; stroke: var(--key); stroke-width: 1.5; str
   overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--_cell-bg);
   /* 표와 넘침 그림자를 한 칸에 겹친다. 칸 폭은 「감싸개 폭과 표의 최소 폭 중 큰 값」이라 블록 안의 표와 같게 잡힌다 */
   display: grid; grid-template-columns: minmax(min-content, 1fr);
+  /* 칸 안의 화면 낭독기용 글자(ui-sr-only, position: absolute)가 감싸개 스크롤 안에 머문다. 없으면 표를 옆으로 미는 폭에서 쪽 전체가 가로로 넘친다 */
+  position: relative;
 }
 .ui-table-wrap > .ui-table { grid-area: 1 / 1; }
 /* 가로로 넘치면 더 있는 쪽 끝에 안쪽 그림자를 그린다. 그림자는 칸 끝에 붙어(sticky) 스크롤해도 보이는 끝에 머문다.

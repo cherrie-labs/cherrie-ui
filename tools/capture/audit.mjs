@@ -583,13 +583,15 @@ export function auditPage(options = {}) {
         if (values.length > 1 || off.length) warn(name, (off[0] || list[0]).el, `${rel.kind} 사이가 ${values.join(' · ')}px 다(기대 ${rel.role} ${list[0].expected})`, { relation: rel.kind, values, expected: list[0].expected });
       }
     }
-    // 막대 아래 ↔ 쪽 머리: 앱 틀 본문 안이면 본문 윗선부터, 아니면 상단 막대 아랫선부터
+    // 막대 아래 ↔ 쪽 머리: 앱 틀 본문 안이면 본문 윗선부터, 아니면 상단 막대 아랫선부터.
+    // 띠 쪽(bands)은 쪽 틀이 위 여백을 두지 않고 첫 띠의 안쪽 여백(band-pad)이 준다
     const header = main && [...main.querySelectorAll('.ui-page-header, .ui-heading-group, h1')].find(usable);
     if (bar && header && !skipFor(header, name) && !centered(header)) {
       const scroller = header.closest('.ui-app-shell__main');
       const gap = round(rect(header).top - (scroller ? rect(scroller).top : rect(bar).bottom));
-      const expected = round(probe(header.closest('.ui-page') || main, 'page-pad-top'));
-      if (Math.abs(gap - expected) > TOL) warn(name, header, `막대 아래 ↔ 쪽 머리가 ${gap}px 다(기대 page-pad-top ${expected})`, { relation: '막대 아래 ↔ 쪽 머리', values: [gap], expected });
+      const band = header.closest('.ui-page[data-frame="bands"] > .ui-band');
+      const expected = band ? round(probe(band, 'band-pad')) : round(probe(header.closest('.ui-page') || main, 'page-pad-top'));
+      if (Math.abs(gap - expected) > TOL) warn(name, header, `막대 아래 ↔ 쪽 머리가 ${gap}px 다(기대 ${band ? 'band-pad' : 'page-pad-top'} ${expected})`, { relation: '막대 아래 ↔ 쪽 머리', values: [gap], expected });
     }
   })();
   (() => {
@@ -678,7 +680,7 @@ export function auditPage(options = {}) {
       if (!usable(tbody) || skipFor(tbody, name)) continue;
       const table = tbody.closest('.ui-table');
       if (table.matches('.ui-table--stack') && narrow) continue;
-      const rows = [...tbody.rows].filter(r => usable(r) && !r.matches('.ui-table__group, .ui-table__detail, .ui-table__empty') && !r.querySelector('th[scope="rowgroup"], td[colspan]'));
+      const rows = [...tbody.rows].filter(r => usable(r) && !r.matches('.ui-table__group, .ui-table__detail, .ui-table__empty') && !r.querySelector('th[scope="rowgroup"], th[scope="colgroup"], td[colspan]'));
       const single = [], double = [];
       for (const r of rows) {
         const sub = r.querySelector('.ui-table__sub');
@@ -698,7 +700,13 @@ export function auditPage(options = {}) {
     for (const g of groups) {
       if (g.rows.length < 2 && g.expected == null) continue;
       if (!g.rows.length) continue;
-      const hs = g.rows.map(r => round(rect(r).height));
+      // 표 전체의 마지막 행은 아래 선이 없다. 높이가 내용으로 정해지는 행(보조 줄)은 선 두께만큼 낮아진다.
+      // 그 행은 선을 더한 값이 다른 행과 같으면 같은 높이로 본다(높이가 고정된 행은 선이 없어도 그대로다)
+      const line = r => r.cells ? Math.max(0, ...[...r.cells].map(c => parseFloat(style(c).borderBottomWidth) || 0)) : 0;
+      const maxLine = Math.max(0, ...g.rows.map(line));
+      const raw = g.rows.map(r => round(rect(r).height));
+      const lined = new Set(raw.filter((h, i) => line(g.rows[i]) === maxLine));
+      const hs = raw.map((h, i) => line(g.rows[i]) < maxLine && !lined.has(h) && lined.has(round(h + maxLine - line(g.rows[i]))) ? round(h + maxLine - line(g.rows[i])) : h);
       const distinct = [...new Set(hs)];
       if (Math.max(...hs) - Math.min(...hs) > TOL) warn(name, g.el, `${g.label} 높이가 ${distinct.join(' · ')}px 다`, { values: distinct });
       else if (g.expected != null && !narrow && Math.abs(hs[0] - g.expected) > TOL) warn(name, g.el, `${g.label} 높이 ${hs[0]}px ≠ row-h ${g.expected}px`, { values: distinct, expected: g.expected });
@@ -783,7 +791,7 @@ export function auditPage(options = {}) {
       if (Math.abs(x - 16) > TOL) warn(name, el, `600px 미만 시작선 x=${x} (기대 16)`, { x });
     }
     for (const r of document.querySelectorAll('.ui-table tbody tr, .ui-list__row')) {
-      if (!usable(r) || skipFor(r, name) || r.matches('.ui-table__group, .ui-table__detail, .ui-table__empty')) continue;
+      if (!usable(r) || skipFor(r, name) || r.matches('.ui-table__group, .ui-table__detail, .ui-table__empty') || r.querySelector('th[scope="colgroup"]')) continue;
       const h = round(rect(r).height);
       if (h < 44 - TOL) warn(name, r, `600px 미만 행 높이 ${h}px < 44`, { height: h });
     }

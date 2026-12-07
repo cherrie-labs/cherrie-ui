@@ -6,6 +6,8 @@
   overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--_cell-bg);
   /* 표와 넘침 그림자를 한 칸에 겹친다. 칸 폭은 「감싸개 폭과 표의 최소 폭 중 큰 값」이라 블록 안의 표와 같게 잡힌다 */
   display: grid; grid-template-columns: minmax(min-content, 1fr);
+  /* 칸 안의 화면 낭독기용 글자(ui-sr-only, position: absolute)가 감싸개 스크롤 안에 머문다. 없으면 표를 옆으로 미는 폭에서 쪽 전체가 가로로 넘친다 */
+  position: relative;
 }
 .ui-table-wrap > .ui-table { grid-area: 1 / 1; }
 /* 가로로 넘치면 더 있는 쪽 끝에 안쪽 그림자를 그린다. 그림자는 칸 끝에 붙어(sticky) 스크롤해도 보이는 끝에 머문다.

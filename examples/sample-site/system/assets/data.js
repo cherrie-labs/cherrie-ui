@@ -4493,6 +4493,10 @@ window.SystemData = {
       {
        "file": "index.html",
        "title": "모아"
+      },
+      {
+       "file": "signup.html",
+       "title": "가입"
       }
      ]
     },
@@ -4745,10 +4749,6 @@ window.SystemData = {
       {
        "file": "index.html",
        "title": "모아"
-      },
-      {
-       "file": "signup.html",
-       "title": "가입"
       }
      ]
     },
@@ -5305,6 +5305,20 @@ window.SystemData = {
       {
        "file": "post.html",
        "title": "글"
+      }
+     ]
+    },
+    {
+     "site": "landing",
+     "name": "모아",
+     "pages": [
+      {
+       "file": "index.html",
+       "title": "모아"
+      },
+      {
+       "file": "signup.html",
+       "title": "가입"
       }
      ]
     }
@@ -15489,6 +15503,10 @@ window.SystemData = {
     "component": "Stepper"
    },
    {
+    "name": "ui-stepper__status",
+    "component": "Stepper"
+   },
+   {
     "name": "ui-stepper__step",
     "component": "Stepper"
    },
@@ -18976,6 +18994,22 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
+             "text": "**읽는 쪽의 뒤 옆 칸:** `ui-page__aside--end`. 목차가 아닌 옆 칸(글쓴이 소개·태그·관련 글)은 쪽 안쪽 폭 896px 미만에서 본문 위가 아니라 본문 뒤로 간다. 목차 옆 칸은 전처럼 본문 위의 접힌 한 줄이다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**쪽 단위 검사 보정:** 샘플을 쪽 틀로 옮기며 드러난 잘못 잰 자리 다섯을 고쳤다. 주소의 `#절`로 내려온 쪽은 창과 앱 틀 본문을 맨 위로 올려 재고 되돌린다(붙어 따라오는 막대 아래 ↔ 쪽 머리가 음수로 나왔다). 좁은 폭에서 메뉴 단추가 상표 앞에 서면 「상표와 쪽 제목」은 메뉴 아이콘의 왼쪽 끝과 쪽 제목을 견준다. 형제 사이는 화면에 놓인 차례(위→아래)로 잰다(접힌 옆 칸이 `order`로 본문 위에 온다). 「글 폭」은 가로로 스크롤하는 코드·표·그림 안 글자를 세지 않는다. 「끝선 수」는 가로 flex 줄(`Cluster`)의 늘지 않는 자식을 내용 폭 요소로 본다. `tools/capture/test-page.mjs`에 다섯 경우를 더했다. `Breadcrumb` 감싸개(`ui-breadcrumb`)와 `CodeBlock` 복사 단추 글자(`ui-code-block__copy-label`)에 규칙이 없어 「없는 클래스」로 잡히던 것은 규칙을 더해 고쳤다(감싸개가 flex 줄 안에서 줄어들고, 「복사함」이 줄을 바꾸지 않는다)."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
              "text": "**간격 정적 검사:** `scripts/check_spacing.py`가 샘플 사이트의 마크업·CSS 글자를 읽어 판정 일곱을 센다. 밀도 속성 누락, 원시 px 간격, 역할 건너뛰기(`--space-16` 이상을 `gap`·`padding`·`margin`에 직접 씀, 줄 끝 `/* spacing: 이유 */`로 뺀다), 숫자 변형(`ui-stack--16`·`ui-grid--gap-16` 이상), 역할 토큰 덮기, `compact` 사이트의 작은 변형(`ui-btn--sm`·`ui-table--compact`·`ui-card--compact`), 쪽 틀 이전의 옛 이름 `--page-bottom` 선언(「옛 쪽 여백」, 샘플을 쪽 틀로 옮기는 단계에서 실패로 올린다)이다. 샘플에서 역할 토큰을 다시 선언하면 종료 코드 1이고 나머지는 경고다. `--root 제품 폴더`로 제품 코드를 보면 모두 경고다. `scripts/test_check_spacing.py`가 판정마다 고정 글자로 시험한다."
             }
            ]
@@ -19103,7 +19137,7 @@ window.SystemData = {
          ]
         }
        ],
-       "count": 17
+       "count": 19
       }
      ]
     },
