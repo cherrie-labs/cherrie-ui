@@ -9,9 +9,9 @@
   역할 토큰 덮기 CSS·style 속성·setProperty 가 밀도 역할(tokens.json density.roles)과 measure·content-max 를 다시 선언한다
   작은 변형      compact 사이트의 마크업에 ui-btn--sm·ui-table--compact·ui-card--compact 가 있다
   옛 쪽 여백     쪽 틀(ui-page) 이전의 이름 --page-bottom 을 선언한다. 쪽 틀로 옮긴 뒤 지울 선언이다
-                 (샘플을 쪽 틀로 옮기는 단계부터 실패로 올린다)
+                 (샘플을 쪽 틀로 옮긴 2026-12-07부터 샘플에서 실패다)
 
-「역할 토큰 덮기」만 샘플 사이트에서 실패(종료 코드 1)이고, 나머지는 경고다. 제품 폴더(--root)를 볼 때는 모두 경고다.
+「역할 토큰 덮기」와 「옛 쪽 여백」은 샘플 사이트에서 실패(종료 코드 1)이고, 나머지는 경고다. 제품 폴더(--root)를 볼 때는 모두 경고다.
 
   python3 scripts/check_spacing.py                 # 샘플 사이트 열 곳 + 포털
   python3 scripts/check_spacing.py --verbose       # 자리마다 한 줄
@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SAMPLES = ROOT / "examples" / "sample-site"
 LEVELS = ("compact", "regular", "spacious")
 CHECKS = ("밀도 속성", "원시 간격", "역할 건너뛰기", "숫자 변형", "역할 토큰 덮기", "작은 변형", "옛 쪽 여백")
-FAIL_IN_SAMPLES = {"역할 토큰 덮기"}
+FAIL_IN_SAMPLES = {"역할 토큰 덮기", "옛 쪽 여백"}
 # 샘플 폴더에서 보지 않는 것: 바깥 라이브러리, 빌드가 만든 파일(머리에 「손으로 고치지 않는다」가 있는 system 의 data.js·component-docs.js)
 SKIP_PARTS = {"lib", "node_modules"}
 GENERATED = "손으로 고치지 않는다"
@@ -232,7 +232,7 @@ def main(argv: list[str] | None = None) -> int:
                 level = "실패" if (not product and f["check"] in FAIL_IN_SAMPLES) else "경고"
                 print(f"  {level} {f['check']}: {f['file']}:{f['line']}  {f['what']}")
     warn = sum(len(found) for found in result.values()) - failures
-    print(f"실패 {failures} · 경고 {warn}" + (" (제품 폴더: 모두 경고)" if product else " (실패는 샘플의 「역할 토큰 덮기」만)"))
+    print(f"실패 {failures} · 경고 {warn}" + (" (제품 폴더: 모두 경고)" if product else " (실패는 샘플의 「역할 토큰 덮기」·「옛 쪽 여백」만)"))
     if failures and not args.verbose:
         for found in result.values():
             for f in found:

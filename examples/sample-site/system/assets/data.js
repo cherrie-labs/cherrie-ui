@@ -5343,6 +5343,116 @@ window.SystemData = {
        "title": "가입"
       }
      ]
+    },
+    {
+     "site": "workspace",
+     "name": "한마당",
+     "pages": [
+      {
+       "file": "calendar.html",
+       "title": "일정"
+      },
+      {
+       "file": "index.html",
+       "title": "내 할 일"
+      },
+      {
+       "file": "issues.html",
+       "title": "이슈"
+      },
+      {
+       "file": "team.html",
+       "title": "팀원"
+      }
+     ]
+    },
+    {
+     "site": "store",
+     "name": "소담 공방 상점",
+     "pages": [
+      {
+       "file": "cart.html",
+       "title": "장바구니"
+      },
+      {
+       "file": "checkout.html",
+       "title": "주문하기"
+      },
+      {
+       "file": "index.html",
+       "title": "상품"
+      },
+      {
+       "file": "product.html",
+       "title": "상품 상세"
+      }
+     ]
+    },
+    {
+     "site": "community",
+     "name": "마실",
+     "pages": [
+      {
+       "file": "index.html",
+       "title": "게시판"
+      },
+      {
+       "file": "profile.html",
+       "title": "프로필"
+      },
+      {
+       "file": "thread.html",
+       "title": "글"
+      },
+      {
+       "file": "write.html",
+       "title": "글쓰기"
+      }
+     ]
+    },
+    {
+     "site": "booking",
+     "name": "자리",
+     "pages": [
+      {
+       "file": "detail.html",
+       "title": "수업 상세"
+      },
+      {
+       "file": "index.html",
+       "title": "공방 수업과 작업실 찾기"
+      },
+      {
+       "file": "mine.html",
+       "title": "내 예약"
+      },
+      {
+       "file": "reserve.html",
+       "title": "예약하기"
+      }
+     ]
+    },
+    {
+     "site": "finance",
+     "name": "살림",
+     "pages": [
+      {
+       "file": "budget.html",
+       "title": "예산"
+      },
+      {
+       "file": "index.html",
+       "title": "이번 달"
+      },
+      {
+       "file": "report.html",
+       "title": "연간 보고"
+      },
+      {
+       "file": "transactions.html",
+       "title": "거래 내역"
+      }
+     ]
     }
    ]
   },
@@ -10261,10 +10371,6 @@ window.SystemData = {
       {
        "file": "report.html",
        "title": "연간 보고"
-      },
-      {
-       "file": "transactions.html",
-       "title": "거래 내역"
       }
      ]
     }
@@ -18899,7 +19005,7 @@ window.SystemData = {
      "intro": [
       {
        "t": "p",
-       "text": "판 3으로 낼 밀도 체계를 여기에 모은다. 2026-12-07에 사용자 요구 「사이트의 특성에 맞춰서 일관된 간격과 구성으로 보여야해. 예를들어 주문목록같은경우는 밀도있는 구성으로 한다면, api문서같은건 평범한 밀도, 블로그같은건 좀더 여유있는 밀도, 랜딩페이지도 여유있는 밀도 구성으로 해야지.」에 따라 「밀도 토큰은 만들지 않는다(2026-12-06 확인)」를 뒤집었다(`ROADMAP.md`의 「밀도 체계」). 사이트 최상위 요소에 `data-density`(`compact` 촘촘·`regular` 보통·`spacious` 여유)를 달면 간격·쪽 여백·행 높이·조작 높이·글자 역할이 함께 바뀐다. 지금까지 들어온 것은 역할 토큰과 빌드 검사, 부품이 역할 토큰을 읽는 일, 그리고 쪽 틀(`ui-page`)·쪽 머리(`ui-page-header`)·띠(`ui-band`)·왼쪽 탐색 틀(`ui-page-shell`) 부품이다. 속성이 없는 사이트는 `regular`로 그려지고, 아래 「고칠 것」 표의 자리가 움직인다. 샘플 사이트는 아직 쪽 틀로 옮기지 않았다."
+       "text": "판 3으로 낼 밀도 체계를 여기에 모은다. 2026-12-07에 사용자 요구 「사이트의 특성에 맞춰서 일관된 간격과 구성으로 보여야해. 예를들어 주문목록같은경우는 밀도있는 구성으로 한다면, api문서같은건 평범한 밀도, 블로그같은건 좀더 여유있는 밀도, 랜딩페이지도 여유있는 밀도 구성으로 해야지.」에 따라 「밀도 토큰은 만들지 않는다(2026-12-06 확인)」를 뒤집었다(`ROADMAP.md`의 「밀도 체계」). 사이트 최상위 요소에 `data-density`(`compact` 촘촘·`regular` 보통·`spacious` 여유)를 달면 간격·쪽 여백·행 높이·조작 높이·글자 역할이 함께 바뀐다. 지금까지 들어온 것은 역할 토큰과 빌드 검사, 부품이 역할 토큰을 읽는 일, 그리고 쪽 틀(`ui-page`)·쪽 머리(`ui-page-header`)·띠(`ui-band`)·왼쪽 탐색 틀(`ui-page-shell`) 부품이다. 속성이 없는 사이트는 `regular`로 그려지고, 아래 「고칠 것」 표의 자리가 움직인다. 샘플 사이트 여덟 곳과 샘플 모음 쪽은 쪽 틀로 옮겼다(문서 사이트·디자인 시스템 사이트는 아직이다)."
       }
      ],
      "parts": [
@@ -19042,7 +19148,31 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "**간격 정적 검사:** `scripts/check_spacing.py`가 샘플 사이트의 마크업·CSS 글자를 읽어 판정 일곱을 센다. 밀도 속성 누락, 원시 px 간격, 역할 건너뛰기(`--space-16` 이상을 `gap`·`padding`·`margin`에 직접 씀, 줄 끝 `/* spacing: 이유 */`로 뺀다), 숫자 변형(`ui-stack--16`·`ui-grid--gap-16` 이상), 역할 토큰 덮기, `compact` 사이트의 작은 변형(`ui-btn--sm`·`ui-table--compact`·`ui-card--compact`), 쪽 틀 이전의 옛 이름 `--page-bottom` 선언(「옛 쪽 여백」, 샘플을 쪽 틀로 옮기는 단계에서 실패로 올린다)이다. 샘플에서 역할 토큰을 다시 선언하면 종료 코드 1이고 나머지는 경고다. `--root 제품 폴더`로 제품 코드를 보면 모두 경고다. `scripts/test_check_spacing.py`가 판정마다 고정 글자로 시험한다."
+             "text": "**샘플을 쪽 틀로 옮김:** 주문·업무 화면(`commerce`·`workspace`)은 `compact`, 가계부·상점·예약·커뮤니티와 샘플 모음 쪽은 `regular`, 블로그(읽는 쪽 틀)·소개(띠 쪽 틀)는 `spacious`다. 각 사이트가 `<html data-density>`를 달고, 본문 감싸개(`ui-container`·`app-main`·`app-page`)를 쪽 틀(`ui-page`)로 바꿨다. 주문 목록·이슈 목록은 `data-width=\"full\"`이다. 숫자 변형과 `--space-16` 이상을 직접 읽던 간격은 역할(`gap-*`·`pad-box-*`)로, 옛 `--page-gutter`·`--page-bottom` 선언은 지웠다. `compact` 사이트의 작은 변형(`ui-btn--sm`·`ui-table--compact`·`ui-card--compact`)을 지웠고, 가계부는 거래 내역 표에만 `ui-table--compact`를 단다. 주문 표에는 행 높이 탭(`data-rows`)을 달았다. 샘플 제품 CSS에는 직접 적은 바탕색이 없다. 사이드는 `AppShell`의 `bg-side`, 본문은 `bg`를 그대로 쓴다. 사이트마다 바뀐 것은 각 README의 「고친 기록(2026-12-07, 밀도 적용)」에 있다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**상세 행 여백 범위:** `Table` 펼친 상세 행의 칸 여백 규칙을 `tr.ui-table__detail > td`로 좁혔다. 상세 행 안에 든 하위 표의 칸까지 같은 여백을 받아 행이 53px로 늘었다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**쪽 단위 검사 보정(이어서):** 「없는 클래스」는 `bundle.css`에 더해 `bundle.js`가 다는 `ui-` 클래스도 있는 클래스로 본다(`layout-tokens.mjs`의 `bundleClasses(css, js)`). 알림 띠(`ui-banner`)를 상자로 본다. 칸이 좁아 행이 쌓인 표는 행 높이를 재지 않는다. 쪽 머리 위에 보이는 내용(경로 줄 밖의 알림 등)이 있으면 막대 아래 ↔ 쪽 머리를 재지 않는다. 테두리·여백이 없는 상품 카드(`ui-card--product`)는 「상자 안 글자 시작」에서 뺀다. 제목이 배지·태그(공지·말머리)로 시작하면 배지 상자의 왼쪽 끝을 제목 시작선으로 잰다. `tools/capture/test-page.mjs`에 시험을 더했다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**간격 정적 검사:** `scripts/check_spacing.py`가 샘플 사이트의 마크업·CSS 글자를 읽어 판정 일곱을 센다. 밀도 속성 누락, 원시 px 간격, 역할 건너뛰기(`--space-16` 이상을 `gap`·`padding`·`margin`에 직접 씀, 줄 끝 `/* spacing: 이유 */`로 뺀다), 숫자 변형(`ui-stack--16`·`ui-grid--gap-16` 이상), 역할 토큰 덮기, `compact` 사이트의 작은 변형(`ui-btn--sm`·`ui-table--compact`·`ui-card--compact`), 쪽 틀 이전의 옛 이름 `--page-bottom` 선언(「옛 쪽 여백」)이다. 샘플에서 역할 토큰을 다시 선언하거나 `--page-bottom`을 선언하면 종료 코드 1이고(샘플을 쪽 틀로 옮긴 뒤 「옛 쪽 여백」도 실패로 올렸다) 나머지는 경고다. `--root 제품 폴더`로 제품 코드를 보면 모두 경고다. `scripts/test_check_spacing.py`가 판정마다 고정 글자로 시험한다."
             }
            ]
           },
@@ -19169,7 +19299,7 @@ window.SystemData = {
          ]
         }
        ],
-       "count": 21
+       "count": 24
       }
      ]
     },
