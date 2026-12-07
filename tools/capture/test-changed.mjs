@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { selectChanged } from './changed.mjs';
+import { selectChanged, changedFiles } from './changed.mjs';
+import { execFileSync } from 'node:child_process';
+import os from 'node:os';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const components = [];
@@ -34,4 +36,14 @@ assert.ok(r.names.length < components.length + samples.size, '전체보다 적�
 // 6. ui-card 변경이 ui-cards 같은 다른 이름만 쓰는 화면을 고르지 않는다(이름 경계)
 r = await pick(['src/css/card.css']);
 assert.ok(r.names.includes('Card'));
+// 7. 커밋 안 된 변경의 경로를 자르지 않는다(「 M src/css/x.css」의 앞 공백). 임시 저장소에서 확인
+{
+  const tmp = await fs.mkdtemp(path.join(os.tmpdir(), 'changed-'));
+  const g = (...a) => execFileSync('git', ['-C', tmp, ...a], { stdio: 'pipe' });
+  g('init', '-q', '-b', 'main'); await fs.mkdir(path.join(tmp, 'src/css'), { recursive: true });
+  await fs.writeFile(path.join(tmp, 'src/css/list.css'), 'a'); g('add', '.'); g('-c', 'user.email=t@t', '-c', 'user.name=t', 'commit', '-qm', 'a');
+  await fs.writeFile(path.join(tmp, 'src/css/list.css'), 'b'); await fs.writeFile(path.join(tmp, 'new.css'), 'c');
+  assert.deepEqual(changedFiles(tmp, 'HEAD'), ['new.css', 'src/css/list.css']);
+  await fs.rm(tmp, { recursive: true, force: true });
+}
 console.log(`--changed 선택 규칙 시험 통과 (calendar.css → ${(await pick(['src/css/calendar.css'])).names.length}개 화면)`);
