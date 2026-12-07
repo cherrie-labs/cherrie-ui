@@ -331,6 +331,8 @@
   .app-pg__editor > pre, .app-pg__input { grid-area: 1 / 1; min-inline-size: 0; min-block-size: 0; margin: 0;
     padding: var(--space-12) var(--space-16); /* spacing: CodeBlock 코드 줄과 같은 안쪽 여백 */ font: inherit; letter-spacing: inherit; tab-size: 2; white-space: pre; overflow-wrap: normal; }
   .app-pg__editor > pre { overflow: hidden; pointer-events: none; }
+  /* 코드 블록의 가로 넘침 흐림(code-block.css mask-image)은 편집 칸에서 끈다. 긴 줄 끝에서 치는 글자와 캐럿이 흐려진다 */
+  .app-pg__editor > pre { -webkit-mask-image: none; mask-image: none; }
   /* 글자 색은 코드 글자(code-text)지만 칠하지 않는다(text-fill 투명). 보이는 글자는 밑의 pre 가 문법 색으로 그린 같은 글이다 */
   .app-pg__input { resize: none; border: 0; border-radius: 0; background: transparent; color: var(--code-text); -webkit-text-fill-color: transparent; caret-color: var(--code-text); overflow: auto; }
   .app-pg__input::selection { background: var(--code-line-highlight); -webkit-text-fill-color: transparent; }
@@ -339,10 +341,14 @@
   @media (hover: none) and (pointer: coarse) {
     .app-pg__editor { font-size: var(--type-body-lg-size); line-height: var(--type-body-lg-line); }
   }
-  /* 미리보기 무대: 넓게는 iframe 이 칸을 채운다. 390 은 옅은 바탕 가운데에 390px 화면을 둔다(양옆 여백이 같다) */
+  .app-pg__scale { font: var(--type-caption); color: var(--text-2); }
+  /* 미리보기 무대: 고른 폭(1280·390)의 화면(__screen)을 옅은 바탕 가운데에 둔다(양옆 여백이 같다).
+     iframe 은 고른 폭 그대로이고, 무대가 좁으면 playground.js 가 --pg-scale 로 줄인다. __screen 은 줄인 크기만 차지한다 */
   .app-pg__stage { display: grid; justify-items: center; block-size: calc(var(--space-64) * 10); background: var(--bg-subtle); }
   .app-pg__stage[data-width="390"] { padding-block: var(--space-16); /* spacing: 예시 틀(Example) 무대와 같은 여백 */ }
-  .app-pg__frame { display: block; inline-size: 100%; block-size: 100%; border: 0; background: var(--bg); }
-  .app-pg__stage[data-width="390"] .app-pg__frame { inline-size: 390px; max-inline-size: 100%; box-shadow: 0 0 0 1px var(--border); }
+  .app-pg__screen { --pg-w: 100%; --pg-scale: 1; position: relative; overflow: hidden; inline-size: calc(var(--pg-w) * var(--pg-scale)); block-size: 100%; }
+  .app-pg__frame { position: absolute; inset-block-start: 0; inset-inline-start: 0; display: block; inline-size: var(--pg-w); block-size: calc(100% / var(--pg-scale));
+    transform: scale(var(--pg-scale)); transform-origin: 0 0; border: 0; background: var(--bg); }
+  .app-pg__stage[data-width="390"] .app-pg__screen { box-shadow: 0 0 0 1px var(--border); }
   @container app-pg (min-width: 960px) { .app-pg__editor, .app-pg__stage { block-size: calc(var(--space-64) * 10); } }
 }
