@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-ui-now="2026-12-04T14:00:00+09:00">
+<html lang="ko" data-density="spacious" data-width="read" data-ui-now="2026-12-04T14:00:00+09:00">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,18 +22,18 @@
   <div class="ui-top-nav__inner">
     <a class="ui-top-nav__brand" href="index.html">모아</a>
     <div class="ui-top-nav__actions">
-      <a class="ui-btn ui-btn--text ui-btn--sm" href="../index.html">샘플 모음</a>
-      <a class="ui-btn ui-btn--text ui-btn--sm" href="index.html#pricing">요금 다시 보기</a>
+      <a class="ui-btn ui-btn--text" href="../index.html">샘플 모음</a>
+      <a class="ui-btn ui-btn--text" href="index.html#pricing">요금 다시 보기</a>
     </div>
   </div>
 </header>
 
-<main id="main" tabindex="-1" class="app-signup">
-  <div class="ui-container ui-container--prose ui-stack ui-stack--32">
-    <div class="ui-heading-group">
-      <h1 class="ui-heading ui-heading--1">모아 가입</h1>
-      <p class="ui-heading__desc">가게 정보, 번호 인증, 요금제, 약관 동의 네 단계입니다. 「가볍게」 요금제는 카드를 등록하지 않습니다.</p>
-    </div>
+<main id="main" tabindex="-1" class="ui-page" data-frame="read">
+  <header class="ui-page-header">
+    <div class="ui-page-header__row"><h1 class="ui-page-header__title">모아 가입</h1></div>
+    <p class="ui-page-header__desc">가게 정보, 번호 인증, 요금제, 약관 동의 네 단계입니다. 「가볍게」 요금제는 카드를 등록하지 않습니다.</p>
+  </header>
+  <div class="ui-page__body">
 
     <ol class="ui-stepper" data-ui="stepper" id="su-stepper" aria-label="가입 단계">
       <li class="ui-stepper__step" aria-current="step">
@@ -54,7 +54,7 @@
       </li>
     </ol>
 
-    <div id="su-form-wrap">
+    <div id="su-form-wrap" class="ui-card" data-density="regular">
       <form class="ui-form-layout" id="su-form" data-ui="form-layout" novalidate aria-label="모아 가입">
         <div class="ui-alert ui-alert--danger ui-form-layout__summary" role="alert" tabindex="-1" hidden>
           <i class="ui-icon" data-icon="warning-circle"></i>
@@ -65,7 +65,7 @@
         </div>
 
         <!-- 1. 가게 정보 -->
-        <div data-panel="0"><div class="ui-stack ui-stack--24">
+        <div data-panel="0"><div class="ui-stack ui-stack--block">
           <h2 class="ui-heading ui-heading--2" tabindex="-1">가게 정보</h2>
           <div class="ui-field">
             <label class="ui-field__label" for="s-store">가게 이름</label>
@@ -82,7 +82,7 @@
               <div class="ui-field__help" id="s-tel-h">가입 안내 문자를 이 번호로 보냅니다.</div>
             </div>
           </div>
-          <div class="ui-field">
+          <div class="ui-field ui-field--medium">
             <label class="ui-field__label" for="s-mobile">담당자 휴대폰 번호</label>
             <input class="ui-input" id="s-mobile" name="mobile" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="010-1234-5678" aria-describedby="s-mobile-h">
             <div class="ui-field__help" id="s-mobile-h">다음 단계에서 이 번호로 인증번호를 문자로 보냅니다.</div>
@@ -96,7 +96,7 @@
         </div></div>
 
         <!-- 2. 번호 인증 -->
-        <div data-panel="1" hidden><div class="ui-stack ui-stack--24">
+        <div data-panel="1" hidden><div class="ui-stack ui-stack--block">
           <h2 class="ui-heading ui-heading--2" tabindex="-1">번호 인증</h2>
           <p class="ui-text ui-text--muted" id="s-otp-sent" aria-live="polite"></p>
           <div class="ui-field" id="s-otp-field">
@@ -112,7 +112,7 @@
         </div></div>
 
         <!-- 3. 요금제 -->
-        <div data-panel="2" hidden><div class="ui-stack ui-stack--24">
+        <div data-panel="2" hidden><div class="ui-stack ui-stack--block">
           <div class="ui-heading-row">
             <h2 class="ui-heading ui-heading--2" tabindex="-1">요금제</h2>
             <div class="ui-heading-row__actions">
@@ -128,7 +128,7 @@
         </div></div>
 
         <!-- 4. 약관 동의 -->
-        <div data-panel="3" hidden><div class="ui-stack ui-stack--24">
+        <div data-panel="3" hidden><div class="ui-stack ui-stack--block">
           <h2 class="ui-heading ui-heading--2" tabindex="-1">약관 동의</h2>
           <label class="ui-check"><input type="checkbox" id="s-all"><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span class="ui-text ui-text--strong">모두 동의</span></label>
           <hr class="ui-divider">

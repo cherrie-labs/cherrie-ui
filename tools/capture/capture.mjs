@@ -75,8 +75,8 @@ try {
     const target = path.join(temporary,path.basename(relative));
     await fs.writeFile(target,bytes); files.set('/'+relative,target);
     report.resources[relative] = { sha256: createHash('sha256').update(bytes).digest('hex'), bytes: bytes.length };
-    if (relative === 'components/bundle.css') pageOptions.classes = bundleClasses(bytes.toString('utf8'));
   }
+  pageOptions.classes = bundleClasses(await fs.readFile(files.get('/components/bundle.css'), 'utf8'), await fs.readFile(files.get('/components/bundle.js'), 'utf8'));
   for (const name of names.filter(n => !samples.has(n))) {
     const preview = await fs.readFile(path.join(root, 'components', name, 'preview.html'), 'utf8');
     for (const condition of conditions) {

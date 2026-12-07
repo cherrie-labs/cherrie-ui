@@ -8,8 +8,8 @@
 
 | 파일 | 화면 | 쓰는 컴포넌트 |
 | --- | --- | --- |
-| `index.html` | 글 목록. 대표 글 카드, 최신 글(제목·요약·날짜·읽는 시간·댓글 수·태그), 검색(일치한 낱말 표시), 태그 거르기, 쪽 넘김(8편씩). 넓은 폭에서는 옆에 글쓴이 소개와 태그 구름 | TopNav, MobileNav(전체 화면 메뉴), Container, Grid, Heading, Section, Card(눌리는), AspectRatio, TextField(검색), Tag(필터 칩·분류), Text(`ui-mark`·줄 자르기), Divider, Pagination, Avatar, Link, EmptyState, Skeleton |
-| `post.html?id=…` | 긴 글 하나. 경로, 태그·제목·부제·글쓴이·날짜·읽는 시간, 표지, 목차(넓은 폭에서 오른쪽에 붙고 지금 읽는 절을 표시), 본문, 이전·다음 글, 같은 태그의 글, 댓글(답글 한 단, 20개씩 더 보기), 댓글 쓰기 폼(검증 오류·오류 요약·답글 대상 알림) | Breadcrumb, Heading, Tag, Avatar, AspectRatio, Markdown(`ui-prose`: 제목 단계·목록·인용·표·각주·그림), Blockquote(출처 있는 인용), CodeBlock(Bash·YAML·SQL·Python·JSON·JavaScript·HTML), Card, List, Section, EmptyState, FormLayout, TextField, Checkbox, FieldValidate, Alert, Button, Spinner, Toast |
+| `index.html` | 글 목록. 대표 글 카드, 최신 글(제목·요약·날짜·읽는 시간·댓글 수·태그), 검색(일치한 낱말 표시), 태그 거르기, 쪽 넘김(8편씩). 옆 칸에 글쓴이 소개와 태그 구름(쪽 안쪽 896px 미만에서는 목록 뒤) | TopNav, MobileNav(전체 화면 메뉴), Page(`ui-page` 읽는 쪽 · `ui-page-header`), Heading, Section, Card(눌리는), AspectRatio, TextField(검색), Tag(필터 칩·분류), Text(`ui-mark`·줄 자르기), Divider, Pagination, Avatar, Link, EmptyState, Skeleton |
+| `post.html?id=…` | 긴 글 하나. 경로, 태그·제목·부제·글쓴이·날짜·읽는 시간, 표지, 목차(옆 칸에 붙어 따라오며 지금 읽는 절을 표시하고, 좁으면 본문 위 접힌 한 줄. 절이 셋 미만인 글은 옆 칸에 글쓴이·태그), 본문, 이전·다음 글, 같은 태그의 글, 댓글(답글 한 단, 20개씩 더 보기), 댓글 쓰기 폼(검증 오류·오류 요약·답글 대상 알림) | Page(읽는 쪽), Breadcrumb, TableOfContents, Tag, Avatar, AspectRatio, Markdown(`ui-prose`: 제목 단계·목록·인용·표·각주·그림), Blockquote(출처 있는 인용), CodeBlock(Bash·YAML·SQL·Python·JSON·JavaScript·HTML), Card, List, Section, EmptyState, FormLayout(`regular` 섬 카드), TextField, Checkbox, FieldValidate, Alert, Button, Spinner, Toast |
 | `archive.html` | 연도·달별 보관함, 연도로 건너뛰기, 태그별 글 수와 「태그 없음」 | Heading, Grid, Section, List, Link |
 | `about.html` | 글쓴이 소개와 새 글 메일 구독 폼(성공하면 성공 알림으로 바뀜) | Container(읽는 글), Avatar, Markdown(`ui-prose`), FormLayout, TextField, Radio, Checkbox, FieldValidate, Alert, Spinner |
 
@@ -54,7 +54,7 @@ faker(`../shared/lib/faker-ko-10.6.0.min.js`)는 이름과 시각에만 쓴다. 
 
 ## 점검 순서
 
-1. 캡처 검사를 돌린다. `capture.json`의 11개 상태를 밝음·어두움 × 넓은 폭·390px로 찍는다.
+1. 캡처 검사를 돌린다. `capture.json`의 13개 상태를 밝음·어두움 × 넓은 폭·390px로 찍는다.
 2. 찍은 결과를 눈으로 본다. 특히 긴 글의 코드 블록, 표, 각주, 390px의 경로와 긴 제목.
 3. 직접 눌러 본다.
    - 목록: 2쪽으로 넘기기(대표 글이 사라진다), 옆 태그 구름에서 「빵」 누르기, 「스타터」 검색(일치한 낱말 표시), 「거르기 풀기」
@@ -63,7 +63,7 @@ faker(`../shared/lib/faker-ko-10.6.0.min.js`)는 이름과 시각에만 쓴다. 
    - 폼: 빈 칸 제출로 오류 보기, 고친 뒤 제출
    - 390px: 메뉴 열고 Esc로 닫기
 
-`assets/app.css`에는 이 샘플에만 있는 배치(목차 붙이기, 댓글 두 칸, 글 목록 줄)만 둔다. Armatura 결함은 여기서 덮지 않는다.
+`assets/app.css`에는 이 샘플에만 있는 배치(옆 칸 따라오기, 댓글 두 칸, 글 목록 줄)만 둔다. 쪽 여백·본문 680·옆 칸 240·사이 64는 쪽 틀(`ui-page data-frame="read"`)이, 사이트 폭 984는 `<html data-width="read">`가, 간격·글자는 `data-density="spacious"`가 정한다. Armatura 결함은 여기서 덮지 않는다.
 
 ## 지금 보이는 결함(2026-12-05 검토)
 
@@ -76,6 +76,8 @@ faker(`../shared/lib/faker-ko-10.6.0.min.js`)는 이름과 시각에만 쓴다. 
 | 코드 블록 속 한글 주석 | 「운영 배포만 골라」처럼 낱말 사이가 넓다 | 고정폭 글꼴(IBM Plex Mono)에 한글이 없어 대체 글꼴로 그려지고 공백만 고정폭 너비로 남는다(커머스 샘플에서 본 문제와 같다) |
 | 코드 블록 | 언어 이름은 나오지만 문법 색이 없다 | highlight.js를 불러오지 않았다(file://에서 외부 스크립트 없이 열려고). 결함이 아니라 이 샘플의 선택이다 |
 | `post.html?id=sourdough-90days` 「첫 빵은 납작했다」 절의 인용(Blockquote) | 인용 글이 회색 상자(안쪽 여백·둥근 모서리)에 담겨 따옴표 기호 옆에 떠 있고, 출처 줄이 상자 밑에서 8px 더 떨어진다. Blockquote README가 그리는 「기호 + 들여 쓴 글 + 출처 줄」이 아니다 | `.ui-prose blockquote`(`padding`·`background: surface-sunken`·`border-radius`)가 `figure.ui-blockquote` 안의 `blockquote.ui-blockquote__body`에도 걸리고, `.ui-prose figure > figcaption { margin-top: 8px }`가 출처 줄에 겹쳐 걸린다. Blockquote 쪽은 이 둘을 막는 규칙이 없다 |
+
+고친 기록(2026-12-07, 밀도 적용): 모든 쪽을 `spacious` 밀도와 읽는 쪽 틀로 옮겼다. 상표와 쪽 제목이 x=228에서 만나고, 소개·보관함에도 옆 칸(태그)을 채웠다. 없는 클래스 `ui-stack--48`(간격이 8px로 그려졌다)을 지웠다. 댓글 쓰기와 구독 폼은 `regular` 섬 카드다. 소개 쪽 상태 둘을 캡처에 더했다. 바닥글의 글자 링크 줄만 `ui-cluster--16`을 남긴다. 여백 없는 글자 링크 사이는 부품 바닥의 글자 단추 사이처럼 밀도와 관계없이 16이다(CHANGELOG 「글자 단추와 아이콘 도구 단추를 나눴다」). 바닥글 바깥 줄은 `ui-cluster--group`이다.
 
 고친 기록(2026-12-06, 샘플 화면 검토): 글 표지 사진 폭을 본문 폭(`--prose-max`)에 맞췄다. 「다음 글」 카드를 오른쪽 정렬했다. 글 쪽에서도 「글」이 지금 자리로 보인다. 머리에 「샘플 모음」 링크를 두고 메뉴 바닥 단추는 뺐다.
 

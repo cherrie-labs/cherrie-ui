@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-ui-now="2026-12-04T14:00:00+09:00">
+<html lang="ko" data-density="regular" data-ui-now="2026-12-04T14:00:00+09:00">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,14 +14,14 @@
 <a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
 <div data-shell="top"></div>
 
-<main id="main" tabindex="-1" class="ui-container">
-  <div class="app-page">
+<main id="main" tabindex="-1" class="ui-page">
+  <div class="ui-stack ui-stack--section">
     <div class="ui-heading-group">
       <h1 class="ui-heading ui-heading--1">공방 수업과 작업실 찾기</h1>
       <p class="ui-heading__desc" id="intro">동네 공방의 원데이 수업과 작업실 시간을 한 자리부터 예약합니다. 공방·진행자·예약은 모두 예시 데이터입니다.</p>
     </div>
 
-    <form class="app-filters" id="filters" aria-label="찾는 조건" onsubmit="return false">
+    <form class="ui-card app-filters" id="filters" aria-label="찾는 조건" onsubmit="return false">
       <div class="ui-grid ui-grid--3 ui-grid--top">
         <div class="ui-field">
           <label class="ui-field__label" for="f-area">지역</label>
@@ -42,8 +42,8 @@
           <div class="ui-field__help" id="f-people-help">1명에서 10명까지, 남은 자리가 인원보다 많은 시간만 보입니다.</div>
         </div>
       </div>
-      <div class="ui-cluster ui-cluster--24 ui-cluster--top">
-        <div class="ui-stack ui-stack--8 ui-stack--start">
+      <div class="ui-cluster ui-cluster--block ui-cluster--top">
+        <div class="ui-stack ui-stack--item ui-stack--start">
           <span class="ui-field__label" id="f-kind-label">종류</span>
           <!-- 종류(하나)와 분류(여럿)는 같은 거르기 줄이라 같은 부품·같은 크기(ToggleButton outline sm, 32px)로 둔다 -->
           <div class="ui-toggle-group" data-ui="toggle-group" data-mode="single" aria-labelledby="f-kind-label" id="f-kind">
@@ -52,7 +52,7 @@
             <button type="button" class="ui-toggle-button ui-toggle-button--outline ui-toggle-button--sm" data-value="studio" aria-checked="false">작업실 대여</button>
           </div>
         </div>
-        <div class="ui-stack ui-stack--8 ui-stack--start">
+        <div class="ui-stack ui-stack--item ui-stack--start">
           <span class="ui-field__label" id="f-cat-label">분류 <span class="ui-field__opt">(여럿 고를 수 있음)</span></span>
           <div class="ui-toggle-group" data-ui="toggle-group" data-mode="multiple" aria-labelledby="f-cat-label" id="f-cat">
             <button type="button" class="ui-toggle-button ui-toggle-button--outline ui-toggle-button--sm" data-value="도예" aria-pressed="false">도예</button>
@@ -67,7 +67,7 @@
     </form>
 
     <div id="view">
-      <div class="ui-stack ui-stack--16" aria-hidden="true">
+      <div class="ui-stack ui-stack--group" aria-hidden="true">
         <span class="ui-skeleton ui-skeleton--title"></span>
         <div class="ui-grid ui-grid--3"><span class="ui-skeleton ui-skeleton--block"></span><span class="ui-skeleton ui-skeleton--block"></span><span class="ui-skeleton ui-skeleton--block"></span></div>
       </div>

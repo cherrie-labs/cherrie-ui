@@ -22,8 +22,8 @@
 
 /* 다시 보내기 줄 */
 .ui-otp-input__resend { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); font: var(--type-body-sm); color: var(--text-2); }
-.ui-otp-input__resend .numeric { color: var(--text); font-variant-numeric: tabular-nums; }
-.ui-otp-input[data-expired] .ui-otp-input__resend .numeric { color: var(--text-3); }
+.ui-otp-input__resend .ui-type-numeric { color: var(--text); font-variant-numeric: tabular-nums; }
+.ui-otp-input[data-expired] .ui-otp-input__resend .ui-type-numeric { color: var(--text-3); }
 [data-otp-hint][hidden] { display: none; }
 
 @media (max-width: 480px) {

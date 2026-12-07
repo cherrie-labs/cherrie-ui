@@ -18,5 +18,5 @@
 
   const foot = document.querySelector('[data-shell="foot"]');
   if (foot) foot.innerHTML =
-    `<div class="ui-container"><div class="ui-cluster ui-cluster--16 ui-cluster--between"><p class="ui-text ui-text--sm ui-text--muted">마실 · 자전거·사진·텃밭·걷기 모임이 함께 쓰는 동네 게시판(예시)</p><p class="ui-text ui-text--sm ui-cluster ui-cluster--16">${NAV.map(n => `<a class="ui-link ui-link--subtle" href="${n.href}">${n.label}</a>`).join("")}<a class="ui-link ui-link--subtle" href="../index.html">샘플 모음</a></p></div></div>`;
+    `<div class="ui-container"><div class="ui-cluster ui-cluster--block ui-cluster--between"><p class="ui-text ui-text--sm ui-text--muted">마실 · 자전거·사진·텃밭·걷기 모임이 함께 쓰는 동네 게시판(예시)</p><p class="ui-text ui-text--sm ui-cluster ui-cluster--16">${NAV.map(n => `<a class="ui-link ui-link--subtle" href="${n.href}">${n.label}</a>`).join("")}<a class="ui-link ui-link--subtle" href="../index.html">샘플 모음</a></p></div></div>`;
 })();

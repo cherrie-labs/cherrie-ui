@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-ui-now="2026-12-04T14:00:00+09:00" data-preset="consumer">
+<html lang="ko" data-density="regular" data-ui-now="2026-12-04T14:00:00+09:00" data-preset="consumer">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,23 +10,19 @@
 <link rel="stylesheet" href="../../../components/bundle.css">
 <link rel="stylesheet" href="assets/app.css">
 </head>
-<body class="ui-root">
-<div class="app-page" data-page="product">
+<body class="ui-root" data-page="product">
   <a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
   <div data-shell="top"></div>
-  <main class="app-main" id="main" tabindex="-1">
-    <div class="ui-container">
+  <main class="ui-page" id="main" tabindex="-1">
       <div id="view">
-        <div class="ui-grid ui-grid--12 ui-grid--gap-32 ui-grid--top" aria-hidden="true">
-          <div class="ui-grid__span-7 ui-stack ui-stack--16"><span class="ui-skeleton ui-skeleton--title"></span><span class="ui-skeleton ui-skeleton--block"></span><span class="ui-skeleton ui-skeleton--block"></span></div>
-          <div class="ui-grid__span-5 ui-stack ui-stack--16"><span class="ui-skeleton ui-skeleton--text"></span><span class="ui-skeleton ui-skeleton--text"></span><span class="ui-skeleton ui-skeleton--block"></span></div>
+        <div class="ui-grid ui-grid--12 ui-grid--gap-section ui-grid--top" aria-hidden="true">
+          <div class="ui-grid__span-7 ui-stack ui-stack--group"><span class="ui-skeleton ui-skeleton--title"></span><span class="ui-skeleton ui-skeleton--block"></span><span class="ui-skeleton ui-skeleton--block"></span></div>
+          <div class="ui-grid__span-5 ui-stack ui-stack--group"><span class="ui-skeleton ui-skeleton--text"></span><span class="ui-skeleton ui-skeleton--text"></span><span class="ui-skeleton ui-skeleton--block"></span></div>
         </div>
         <span class="ui-sr-only">불러오는 중</span>
       </div>
-    </div>
   </main>
   <div data-shell="foot"></div>
-</div>
 
 <script src="../shared/sample-link.js"></script>
 <script src="assets/shell.js"></script>

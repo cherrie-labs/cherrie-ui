@@ -18,6 +18,8 @@
 .ui-code-block__file + .ui-code-block__lang { margin-right: auto; }
 .ui-code-block__file:only-child { margin-right: auto; }
 .ui-code-block__copy { margin-left: auto; flex: none; }
+/* 「복사」↔「복사함」이 바뀌어도 단추 글자가 줄을 바꾸지 않는다 */
+.ui-code-block__copy-label { white-space: nowrap; }
 .ui-code-block__copy-icon { position: relative; display: inline-block; width: var(--icon-sm); height: var(--icon-sm); flex: none; }
 .ui-code-block__copy-icon > svg { position: absolute; inset: 0; transition: opacity var(--duration-quick) var(--ease-smooth-out), scale var(--duration-quick) var(--ease-smooth-out); }
 .ui-code-block__copy-icon > svg:last-child { opacity: 0; scale: var(--scale-large); color: var(--success-text); }

@@ -122,7 +122,9 @@
   .ui-app-shell__drawer.ui-overlay--drawer { display: none; }
 }
 
-/* 상단 막대의 조작 요소는 모두 control-sm(32px)로 맞춘다 — 검색 칸(ui-input--sm)과 단추 높이가 갈리지 않게 */
-.ui-app-shell__top .ui-btn { --_h: var(--control-sm); }
+/* 상단 막대의 조작 요소는 모두 control-sm(32px)로 맞춘다 — 검색 칸(ui-input--sm)과 단추 높이가 갈리지 않게.
+   막대에서 열리는 떠 있는 층(팝오버·메뉴·대화상자) 안의 단추는 막대가 아니라 그 층의 단추라 빼고 제 높이를 둔다.
+   빼지 않으면 600px 미만에서 「모두 읽음」 같은 팝오버 바닥 단추가 44px 가 아니라 32px 가 된다. :where 로 감싸 특이도를 올리지 않는다 */
+.ui-app-shell__top .ui-btn:where(:not(:is(.ui-popover, .ui-menu, .ui-overlay, .ui-hover-card, [popover], dialog) *)) { --_h: var(--control-sm); }
 
 /* 회색 사이드 위 border-subtle 덮기는 00-base.css 에 있다 — 떠 있는 면과 한 규칙으로 묶었다 */

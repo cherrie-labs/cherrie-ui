@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-ui-now="2026-12-04T14:00:00+09:00">
+<html lang="ko" data-density="spacious" data-width="read" data-ui-now="2026-12-04T14:00:00+09:00">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,15 +12,13 @@
 </head>
 <body class="ui-root" data-page="about">
 <div data-shell="top"></div>
-<main class="ui-container ui-container--prose app-main" id="main">
-  <div id="view">
-    <div class="ui-stack ui-stack--24" aria-hidden="true">
-      <span class="ui-skeleton ui-skeleton--title"></span>
-      <span class="ui-skeleton ui-skeleton--text"></span>
-      <span class="ui-skeleton ui-skeleton--block"></span>
-    </div>
-    <span class="ui-sr-only">불러오는 중</span>
+<main class="ui-page" data-frame="read" id="main">
+  <div class="ui-stack ui-stack--block" aria-hidden="true">
+    <span class="ui-skeleton ui-skeleton--title"></span>
+    <span class="ui-skeleton ui-skeleton--text"></span>
+    <span class="ui-skeleton ui-skeleton--block"></span>
   </div>
+  <span class="ui-sr-only">불러오는 중</span>
 </main>
 <footer class="app-footer" data-shell="foot"></footer>
 
@@ -42,7 +40,7 @@ App.boot((data, view) => {
   const bread = posts.filter(p => p.tags.includes("빵")).length;
 
   view.innerHTML =
-    `<div class="ui-stack ui-stack--48"><div class="ui-stack ui-stack--16">${App.avatar(A.name, { size: "xl", key: 0 })}<div class="ui-heading-group"><h1 class="ui-heading ui-heading--1">${esc(A.name)}의 블로그 「${esc(data.blog.name)}」</h1><p class="ui-heading__desc">${esc(A.role)} · ${App.day(Date.parse(`${A.since}T00:00:00+09:00`))}에 열었습니다</p></div></div><div class="ui-prose"><p>${esc(A.intro)}</p><p>여기에는 두 가지를 씁니다. 일하면서 겪은 개발 이야기${dev ? `(지금 ${dev}편)` : ""}와, 주말에 빵을 구우며 남긴 기록${bread ? `(${bread}편)` : ""}입니다. 둘이 섞여 있어서 태그로 골라 읽으면 편합니다.</p><h2>글 쓰는 방식</h2><ul><li>한 달에 한 편을 목표로 합니다. 짧은 글도 한 편으로 셉니다.</li><li>다 쓴 글은 일주일 묵혔다가 올립니다.</li><li>올린 뒤에 고친 곳은 글 끝에 「덧붙임」으로 적습니다.</li></ul><h2>이 블로그에 대해</h2><p>이 블로그는 디자인 시스템 점검용 예시입니다. 글쓴이와 글, 댓글은 모두 지어낸 것이고, 실제 사람이나 회사와 관계가 없습니다.</p></div><section class="ui-section ui-section--divided" id="subscribe" aria-labelledby="t-sub"><div class="ui-section__header"><div class="ui-section__heading"><h2 class="ui-section__title" id="t-sub">새 글 메일로 받기</h2><p class="ui-section__desc">새 글이 올라오면 제목과 첫 문단을 보냅니다. 언제든 메일 맨 아래 링크로 그만 받을 수 있습니다.</p></div></div><div id="sub-done" hidden></div><div id="sub-box"><form class="ui-form-layout" id="sub-form" data-ui="field-validate" novalidate><div class="ui-field"><label class="ui-field__label" for="s-mail">메일 주소</label><input class="ui-input" id="s-mail" type="email" required autocomplete="email" placeholder="name@example.com" data-error-missing="받을 메일 주소를 적어 주세요." data-error-invalid="메일 주소 꼴이 아닙니다. @ 뒤의 주소까지 적어 주세요."></div><fieldset class="ui-choice-group"><legend>받는 주기</legend><label class="ui-radio"><input type="radio" name="cycle" value="each" checked><span class="ui-radio__dot"></span><span class="ui-check__text">새 글마다<span class="ui-check__desc">한 달에 한두 통입니다.</span></span></label><label class="ui-radio"><input type="radio" name="cycle" value="month"><span class="ui-radio__dot"></span><span class="ui-check__text">한 달에 한 번 모아서<span class="ui-check__desc">매달 첫째 월요일 오전에 보냅니다.</span></span></label></fieldset><div class="ui-field"><label class="ui-check"><input type="checkbox" id="s-agree" required data-error-missing="메일을 보내려면 주소 보관에 동의해 주세요.">${check}<span>메일 주소를 구독이 끝날 때까지 보관하는 데 동의합니다</span></label><div class="ui-field__error" id="s-agree-err" hidden><i class="ui-icon" data-icon="warning-circle"></i><span></span></div></div><div class="ui-form-layout__actions"><button type="submit" class="ui-btn ui-btn--primary" id="s-submit">구독하기</button></div></form></div></section></div>`;
+    `<header class="ui-page-header"><div class="ui-page-header__label">${App.avatar(A.name, { size: "xl", key: 0 })}</div><div class="ui-page-header__row"><h1 class="ui-page-header__title">${esc(A.name)}의 블로그 「${esc(data.blog.name)}」</h1></div><p class="ui-page-header__desc">${esc(A.role)} · ${App.day(Date.parse(`${A.since}T00:00:00+09:00`))}에 열었습니다</p></header><div class="ui-page__body"><div class="ui-prose"><p>${esc(A.intro)}</p><p>여기에는 두 가지를 씁니다. 일하면서 겪은 개발 이야기${dev ? `(지금 ${dev}편)` : ""}와, 주말에 빵을 구우며 남긴 기록${bread ? `(${bread}편)` : ""}입니다. 둘이 섞여 있어서 태그로 골라 읽으면 편합니다.</p><h2>글 쓰는 방식</h2><ul><li>한 달에 한 편을 목표로 합니다. 짧은 글도 한 편으로 셉니다.</li><li>다 쓴 글은 일주일 묵혔다가 올립니다.</li><li>올린 뒤에 고친 곳은 글 끝에 「덧붙임」으로 적습니다.</li></ul><h2>이 블로그에 대해</h2><p>이 블로그는 디자인 시스템 점검용 예시입니다. 글쓴이와 글, 댓글은 모두 지어낸 것이고, 실제 사람이나 회사와 관계가 없습니다.</p></div><section class="ui-section ui-section--divided" id="subscribe" aria-labelledby="t-sub"><div class="ui-section__header"><div class="ui-section__heading"><h2 class="ui-section__title" id="t-sub">새 글 메일로 받기</h2><p class="ui-section__desc">새 글이 올라오면 제목과 첫 문단을 보냅니다. 언제든 메일 맨 아래 링크로 그만 받을 수 있습니다.</p></div></div><div id="sub-done" hidden></div><div id="sub-box" class="ui-card" data-density="regular"><form class="ui-form-layout" id="sub-form" data-ui="field-validate" novalidate><div class="ui-field"><label class="ui-field__label" for="s-mail">메일 주소</label><input class="ui-input" id="s-mail" type="email" required autocomplete="email" placeholder="name@example.com" data-error-missing="받을 메일 주소를 적어 주세요." data-error-invalid="메일 주소 꼴이 아닙니다. @ 뒤의 주소까지 적어 주세요."></div><fieldset class="ui-choice-group"><legend>받는 주기</legend><label class="ui-radio"><input type="radio" name="cycle" value="each" checked><span class="ui-radio__dot"></span><span class="ui-check__text">새 글마다<span class="ui-check__desc">한 달에 한두 통입니다.</span></span></label><label class="ui-radio"><input type="radio" name="cycle" value="month"><span class="ui-radio__dot"></span><span class="ui-check__text">한 달에 한 번 모아서<span class="ui-check__desc">매달 첫째 월요일 오전에 보냅니다.</span></span></label></fieldset><div class="ui-field"><label class="ui-check"><input type="checkbox" id="s-agree" required data-error-missing="메일을 보내려면 주소 보관에 동의해 주세요.">${check}<span>메일 주소를 구독이 끝날 때까지 보관하는 데 동의합니다</span></label><div class="ui-field__error" id="s-agree-err" hidden><i class="ui-icon" data-icon="warning-circle"></i><span></span></div></div><div class="ui-form-layout__actions"><button type="submit" class="ui-btn ui-btn--primary" id="s-submit">구독하기</button></div></form></div></section></div><aside class="ui-page__aside ui-page__aside--end" aria-label="글과 태그"><div class="ui-stack ui-stack--section app-aside">${App.siteAside(data, { noAuthor: true })}</div></aside>`;
 
   const form = document.getElementById("sub-form"), submit = document.getElementById("s-submit");
   document.addEventListener("submit", e => {

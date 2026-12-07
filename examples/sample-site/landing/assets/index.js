@@ -17,7 +17,7 @@ App.ready(() => {
 
   /* ── 첫 화면: 대기 명단 모형과 호출 문자 ── */
   function waitRow(w, i) {
-    const state = w.called ? badge("info", "문자 보냄") : (i === 1 ? '<span class="ui-btn ui-btn--secondary ui-btn--sm">부르기</span>' : badge("", "대기"));
+    const state = w.called ? badge("info", "문자 보냄") : (i === 1 ? '<span class="ui-btn ui-btn--secondary">부르기</span>' : badge("", "대기"));
     return `<li><div class="ui-list__row"><span class="ui-list__leading app-ticket">${w.no}</span><span class="ui-list__body"><span class="ui-list__title">${esc(w.name)} · ${w.party}명</span><span class="ui-list__description">${hm(w.at)} 등록 · 뒷자리 ${w.phone}</span></span><span class="ui-list__actions">${state}</span></div></li>`;
   }
   /* 근무 직원 둘: 첫째는 공용 사진이 있으면 사진, 둘째는 늘 머리글자 아바타 */
@@ -29,14 +29,14 @@ App.ready(() => {
   const restText = n => `외 ${F.number(n)}팀이 더 기다립니다`;
   $("hero-shot").innerHTML =
     `<div class="ui-card app-shot__card app-hero__list"><div class="ui-card__head"><div><p class="ui-card__title">오늘 대기</p><div class="ui-card__meta">${esc(W.store.name)} · ${F.date(W.now)}</div></div>${W.waiting.length ? badge("info", `대기 ${F.number(W.waiting.length)}팀`) : badge("", "대기 없음")}</div>${W.waiting.length
-    ? `<ul class="ui-list ui-list--divided">${shown.map(waitRow).join("")}${restNarrow > 0 ? `<li class="app-hero__rest${rest > 0 ? "" : " app-narrow"}"><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__description">${rest > 0 ? `<span class="app-wide">${restText(rest)}</span>` : ""}<span class="app-narrow">${restText(restNarrow)}</span></span></span></div></li>` : ""}</ul><div class="ui-card__foot app-hero__foot"><span class="ui-cluster ui-cluster--8"><span class="ui-avatar-stack" role="group" aria-label="근무 중인 직원 2명"><span class="ui-avatar ui-avatar--sm" role="img" aria-label="직원 ${esc(staff[0])}" id="staff-0">${esc(staff[0].charAt(0))}</span><span class="ui-avatar ui-avatar--sm" role="img" aria-label="직원 ${esc(staff[1])}">${esc(staff[1].charAt(0))}</span></span><span class="ui-text ui-text--sm ui-text--muted">예상 대기 약 ${F.number(W.waitMinutes)}분</span></span><span class="ui-btn ui-btn--primary">다음 팀 부르기</span></div>`
+    ? `<ul class="ui-list ui-list--divided">${shown.map(waitRow).join("")}${restNarrow > 0 ? `<li class="app-hero__rest${rest > 0 ? "" : " app-narrow"}"><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__description">${rest > 0 ? `<span class="app-wide">${restText(rest)}</span>` : ""}<span class="app-narrow">${restText(restNarrow)}</span></span></span></div></li>` : ""}</ul><div class="ui-card__foot app-hero__foot"><span class="ui-cluster ui-cluster--item"><span class="ui-avatar-stack" role="group" aria-label="근무 중인 직원 2명"><span class="ui-avatar ui-avatar--sm" role="img" aria-label="직원 ${esc(staff[0])}" id="staff-0">${esc(staff[0].charAt(0))}</span><span class="ui-avatar ui-avatar--sm" role="img" aria-label="직원 ${esc(staff[1])}">${esc(staff[1].charAt(0))}</span></span><span class="ui-text ui-text--sm ui-text--muted">예상 대기 약 ${F.number(W.waitMinutes)}분</span></span><span class="ui-btn ui-btn--primary">다음 팀 부르기</span></div>`
     : '<section class="ui-empty ui-empty--compact"><div class="ui-empty__mark"><i class="ui-icon" data-icon="users"></i></div><p class="ui-empty__title">아직 대기 손님이 없습니다</p><p class="ui-empty__text">손님이 카운터 태블릿에 전화번호를 넣으면 여기에 차례대로 쌓입니다.</p></section>'}</div><div class="ui-card app-shot__card app-sms">${W.waiting.length ? `<p class="app-sms__no">${sample.no}<small>번 차례</small></p>` : ""}<div class="ui-card__meta">${W.waiting.length ? `뒷자리 ${sample.phone} 손님이 받은 문자 · ${hm(W.now - 2 * 60000)}` : "손님이 받게 될 문자"}</div><p class="ui-text">${esc(fill(TEMPLATE, sample))}</p><p class="ui-text ui-text--sm ui-text--subtle">대기 취소: moa.example/c/${sample.no}</p></div>`;
   $("hero-note").textContent = `「${plans[0].name}」 요금제는 카드 등록 없이 문자 월 ${F.number(plans[0].sms)}건까지 씁니다.`;
 
   /* ── 쓰는 순서: 단계를 넘기면 오른쪽 화면이 바뀐다 ── */
   const STEP_CAPS = ["1단계 화면: 직원이 가게를 처음 등록하는 화면입니다.", "2단계 화면: 손님이 카운터 태블릿에서 줄을 서는 화면입니다.", "3단계 화면: 직원이 손님을 부르는 대기 명단입니다."];
   $("how-call").innerHTML =
-    `<div class="ui-card__head"><div><p class="ui-card__title">대기 명단</p><div class="ui-card__meta">${esc(W.store.name)}</div></div></div><ul class="ui-list ui-list--divided">${[sample].concat(W.waiting.slice(1, 3)).map((w, i) => `<li><div class="ui-list__row"><span class="ui-list__leading app-ticket">${w.no}</span><span class="ui-list__body"><span class="ui-list__title">${esc(w.name)} · ${w.party}명</span></span><span class="ui-list__actions">${i === 0 ? badge("info", "문자 보냄") : '<span class="ui-btn ui-btn--secondary ui-btn--sm">부르기</span>'}</span></div></li>`).join("")}</ul><div class="ui-alert ui-alert--success"><i class="ui-icon" data-icon="check-circle"></i><div class="ui-alert__body"><div class="ui-alert__title">${esc(sample.name)}님에게 호출 문자를 보냈습니다</div><div class="ui-alert__text">10분 안에 오지 않으면 다음 팀을 부를지 묻습니다.</div></div></div>`;
+    `<div class="ui-card__head"><div><p class="ui-card__title">대기 명단</p><div class="ui-card__meta">${esc(W.store.name)}</div></div></div><ul class="ui-list ui-list--divided">${[sample].concat(W.waiting.slice(1, 3)).map((w, i) => `<li><div class="ui-list__row"><span class="ui-list__leading app-ticket">${w.no}</span><span class="ui-list__body"><span class="ui-list__title">${esc(w.name)} · ${w.party}명</span></span><span class="ui-list__actions">${i === 0 ? badge("info", "문자 보냄") : '<span class="ui-btn ui-btn--secondary">부르기</span>'}</span></div></li>`).join("")}</ul><div class="ui-alert ui-alert--success"><i class="ui-icon" data-icon="check-circle"></i><div class="ui-alert__body"><div class="ui-alert__title">${esc(sample.name)}님에게 호출 문자를 보냈습니다</div><div class="ui-alert__text">10분 안에 오지 않으면 다음 팀을 부를지 묻습니다.</div></div></div>`;
 
   const stepper = $("how-stepper"), prev = $("how-prev"), next = $("how-next");
   function showStep(i) {
@@ -99,13 +99,13 @@ App.ready(() => {
   renderPlans();
 
   function cell(v) {
-    if (v === true) return '<i class="ui-icon" data-icon="check"></i><span class="ui-sr-only">포함</span>';
+    if (v === true) return '<i class="ui-icon ui-icon--sm" data-icon="check"></i><span class="ui-sr-only">포함</span>';
     if (v === false) return '<span aria-hidden="true">—</span><span class="ui-sr-only">없음</span>';
     return esc(v);
   }
   /* 표 밀기 안내는 표가 칸보다 넓을 때만 보인다 */
   const compareHint = () => { const w = $("compare"); $("compare-hint").hidden = w.scrollWidth <= w.clientWidth + 1; };
-  $("compare").innerHTML = `<table class="ui-table"><caption class="ui-sr-only">요금제별 기능 비교</caption><thead><tr><th scope="col" class="ui-table__sticky">기능</th>${plans.map(p => `<th scope="col">${esc(p.name)}</th>`).join("")}</tr></thead>${P.compare.map(g => `<tbody><tr><th scope="colgroup" colspan="${plans.length + 1}" class="ui-table__sticky">${esc(g.group)}</th></tr>${g.rows.map(r => `<tr><th scope="row" class="ui-table__sticky">${esc(r.label)}</th>${plans.map(p => `<td class="ui-table__nowrap">${cell(r.value(p))}</td>`).join("")}</tr>`).join("")}</tbody>`).join("")}</table>`;
+  $("compare").innerHTML = `<table class="ui-table ui-table--fixed app-compare"><caption class="ui-sr-only">요금제별 기능 비교</caption><colgroup><col class="app-compare__label">${plans.map(() => "<col>").join("")}</colgroup><thead><tr><th scope="col" class="ui-table__sticky">기능</th>${plans.map(p => `<th scope="col">${esc(p.name)}</th>`).join("")}</tr></thead>${P.compare.map(g => `<tbody><tr><th scope="colgroup" colspan="${plans.length + 1}" class="ui-table__sticky">${esc(g.group)}</th></tr>${g.rows.map(r => `<tr><th scope="row" class="ui-table__sticky">${esc(r.label)}</th>${plans.map(p => `<td class="ui-table__nowrap">${cell(r.value(p))}</td>`).join("")}</tr>`).join("")}</tbody>`).join("")}</table>`;
 
   compareHint();
   new ResizeObserver(compareHint).observe($("compare"));
@@ -157,7 +157,7 @@ App.ready(() => {
   function done() {
     const v = id => $(id).value.trim();
     const panel = document.createElement("div");
-    panel.className = "ui-stack ui-stack--24";
+    panel.className = "ui-stack ui-stack--block";
     panel.id = "contact-done";
     panel.innerHTML =
       `<div class="ui-alert ui-alert--success" role="status" tabindex="-1" id="c-done-alert"><i class="ui-icon" data-icon="check-circle"></i><div class="ui-alert__body"><div class="ui-alert__title">문의를 받았습니다</div><div class="ui-alert__text">담당자가 영업일 하루 안에 ${esc(v("c-tel"))}로 전화드립니다. 예시 화면이라 실제로 전화가 가지는 않습니다.</div></div></div><dl class="ui-metadata ui-metadata--horizontal"><div class="ui-metadata__item"><dt>이름</dt><dd>${esc(v("c-name"))}</dd></div><div class="ui-metadata__item"><dt>가게 이름</dt><dd>${esc(v("c-store"))}</dd></div><div class="ui-metadata__item"><dt>업종</dt><dd>${esc(v("c-kind"))}</dd></div><div class="ui-metadata__item"><dt>문의 내용</dt><dd>${v("c-msg") ? esc(v("c-msg")) : '<span class="ui-metadata__empty" aria-label="없음">—</span>'}</dd></div></dl><div><button type="button" class="ui-btn ui-btn--secondary" id="c-again">새 문의 쓰기</button></div>`;

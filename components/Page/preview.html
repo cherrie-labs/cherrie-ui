@@ -226,6 +226,39 @@
   </dialog>
 </div>
 
+<p class="pv-cap">본문 뒤로 가는 옆 칸 — ui-page[data-frame="read"] + ui-page__aside--end. 넓을 때는 본문 오른쪽, 896px 보다 좁으면 목차와 달리 본문 뒤로 간다</p>
+<div class="pv-frame" id="pf-aside-end">
+  <header class="ui-top-nav" data-ui="top-nav">
+    <div class="ui-top-nav__inner"><a class="ui-top-nav__brand" href="#">Armatura</a></div>
+  </header>
+  <main class="ui-page" data-frame="read">
+    <header class="ui-page-header">
+      <p class="ui-page-header__label">Layout</p>
+      <div class="ui-page-header__row"><h1 class="ui-page-header__title">Page</h1></div>
+      <p class="ui-page-header__desc">쪽의 위·아래·좌우 여백과 큰 덩어리 사이 간격을 주는 쪽 틀이다.</p>
+    </header>
+    <div class="ui-page__body">
+      <section class="ui-section" aria-labelledby="pf-e1">
+        <div class="ui-section__header"><h2 class="ui-section__title" id="pf-e1">옆 칸의 자리</h2></div>
+        <div class="ui-prose">
+          <p>목차 옆 칸은 좁은 폭에서 본문 위로 와 접힌 한 줄이 된다. 읽기 전에 훑을 것이라서다.</p>
+          <p>글쓴이 소개·태그·관련 글처럼 다 읽은 뒤 이어 갈 곳은 <code>ui-page__aside--end</code>를 달아 본문 뒤로 보낸다. 본문 앞에 두면 글이 화면 아래로 밀린다.</p>
+        </div>
+      </section>
+    </div>
+    <aside class="ui-page__aside ui-page__aside--end" aria-labelledby="pf-e2">
+      <section class="ui-section">
+        <div class="ui-section__header"><h2 class="ui-section__title" id="pf-e2">같은 폴더의 부품</h2></div>
+        <div class="ui-stack ui-stack--tight ui-stack--start">
+          <a class="ui-link" href="#">ui-page-header</a>
+          <a class="ui-link" href="#">ui-band</a>
+          <a class="ui-link" href="#">ui-page-shell</a>
+        </div>
+      </section>
+    </aside>
+  </main>
+</div>
+
 <p class="pv-cap">띠 쪽 — ui-page[data-frame="bands"] + ui-band. 바탕이 같은 띠가 이어지면 둘째 띠의 위 여백을 접는다</p>
 <div class="pv-frame" id="pf-bands">
   <main class="ui-page" data-frame="bands">

@@ -54,7 +54,8 @@ class CheckSpacing(unittest.TestCase):
         self.assertEqual(scan("a.css", ".app-main { --page-bottom: var(--space-64); padding-bottom: var(--page-bottom); }")["옛 쪽 여백"], 1)
         self.assertEqual(scan("a.js", 'el.style.setProperty("--page-bottom", "64px")')["옛 쪽 여백"], 1)
         self.assertEqual(scan("a.css", ".a { margin-bottom: calc(-1 * var(--page-bottom, 0px)); --page-pad-bottom-x: 1; }")["옛 쪽 여백"], 0)
-        self.assertNotIn("옛 쪽 여백", cs.FAIL_IN_SAMPLES)
+        # 샘플을 쪽 틀로 옮긴 뒤로는 샘플에서 실패다
+        self.assertIn("옛 쪽 여백", cs.FAIL_IN_SAMPLES)
 
     def test_small_variant(self):
         html = '<button class="ui-btn ui-btn--sm"><table class="ui-table ui-table--compact">'

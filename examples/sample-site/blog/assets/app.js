@@ -129,13 +129,25 @@
     return `<p class="ui-text ui-text--sm ui-text--subtle app-meta">${parts.join('<span aria-hidden="true">·</span>')}</p>`;
   }
 
-  /* 화면을 띄우는 순서: 뼈대(불러오는 중) → 데이터 → render. 실패하면 오류 상자와 다시 시도 단추. */
+  /* 사이트 공통 옆 칸: 글쓴이 · 태그. 읽는 사이트(data-width="read")의 모든 쪽은 옆 칸을 채운다.
+     목록 쪽(filter)은 태그 단추로 그 자리에서 거르고, 다른 쪽은 목록 쪽의 태그 거르기로 건너간다 */
+  function siteAside(data, opts = {}) {
+    const A = data.author;
+    const tag = t => opts.filter
+      ? `<button type="button" class="ui-tag ui-tag--filter" data-tag="${esc(t.name)}" aria-pressed="false">${esc(t.name)} <span class="app-tag-count">${t.count}</span></button>`
+      : `<a class="ui-link ui-link--subtle" href="index.html?tag=${encodeURIComponent(t.name)}">${esc(t.name)} <span class="app-tag-count">${t.count}</span></a>`;
+    const author = opts.noAuthor ? "" : `<section class="ui-section" aria-labelledby="t-author"><div class="ui-section__header"><div class="ui-section__heading"><h2 class="ui-section__title" id="t-author">글쓴이</h2></div></div><div class="ui-stack ui-stack--group"><div class="ui-cluster ui-cluster--item">${avatar(A.name, { size: "lg", decorative: true, key: 0 })}<div><p class="ui-text ui-text--strong">${esc(A.name)}</p><p class="ui-text ui-text--sm ui-text--muted">${esc(A.role)}</p></div></div><p class="ui-text ui-text--muted">${esc(A.intro)}</p><p class="ui-text"><a class="ui-link" href="about.html">소개와 구독</a></p></div></section>`;
+    return `${author}<section class="ui-section" aria-labelledby="t-tags"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h2 class="ui-section__title" id="t-tags">태그</h2><span class="ui-section__count">${data.tags.length}</span></div><p class="ui-section__desc">${opts.filter ? "눌러서 그 태그의 글만 봅니다." : "눌러서 그 태그의 글 목록으로 갑니다."} 숫자는 글 수입니다.</p></div></div>${opts.filter ? `<div class="ui-tag-group" role="group" aria-labelledby="t-tags">${data.tags.map(tag).join("")}</div>` : `<p class="ui-text ui-cluster ui-cluster--item">${data.tags.map(tag).join("")}</p>`}</section>`;
+  }
+
+  /* 화면을 띄우는 순서: 뼈대(불러오는 중) → 데이터 → render. 실패하면 오류 상자와 다시 시도 단추.
+     자리는 쪽 틀(main.ui-page) 자신이다. 그린 쪽 머리·본문·옆 칸이 쪽 틀의 격자 칸에 바로 들어간다 */
   function boot(render, opts = {}) {
     function ready(fn) {
       if (window.Armatura && document.readyState !== "loading") fn(); else window.addEventListener("DOMContentLoaded", fn);
     }
     ready(() => {
-      const slot = document.getElementById("view");
+      const slot = document.getElementById("main");
       const loading = slot.innerHTML;
       keepScenario();
       function attempt() {
@@ -148,9 +160,9 @@
           keepScenario(slot);
         }, err => {
           slot.removeAttribute("aria-busy");
-          slot.innerHTML = `<div class="app-state">${emptyState({ tone: "danger", icon: "warning-circle", title: opts.errorTitle || "글을 불러오지 못했습니다",
+          slot.innerHTML = `<div class="ui-page__body">${emptyState({ tone: "danger", icon: "warning-circle", title: opts.errorTitle || "글을 불러오지 못했습니다",
   text: `${err.message} 잠시 뒤 다시 시도해 주세요.`,
-  action: '<button type="button" class="ui-btn ui-btn--secondary" data-retry>다시 시도</button>' })}</div>`;
+  action: '<button type="button" class="ui-btn ui-btn--secondary" data-retry>다시 시도</button>' })}</div><aside class="ui-page__aside ui-page__aside--end" aria-label="글쓴이"><div class="ui-stack ui-stack--section app-aside"><section class="ui-section"><div class="ui-section__header"><div class="ui-section__heading"><h2 class="ui-section__title">느린 기록</h2></div></div><p class="ui-text ui-text--muted">한 달에 한 편씩 쓰는 개발과 빵 굽기 기록입니다.</p><p class="ui-text"><a class="ui-link" href="about.html">소개와 구독</a></p></section></div></aside>`;
           slot.querySelector("[data-retry]").addEventListener("click", attempt);
         });
       }
@@ -160,6 +172,6 @@
 
   window.App = {
     scenario, params, esc, day, iso, inline, renderBody,
-    tags, meta, image, avatar, picture, emptyState, boot, withScenario, keepScenario
+    tags, meta, image, avatar, picture, emptyState, siteAside, boot, withScenario, keepScenario
   };
 })();

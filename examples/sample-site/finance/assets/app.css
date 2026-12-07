@@ -61,11 +61,11 @@
   }
 
   /* 거래 내역: 기간·분류 거르기 줄 */
-  .app-filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-16); align-items: start; }
+  .app-filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap-block); align-items: start; }
   @media (max-width: 767px) { .app-filters { grid-template-columns: minmax(0, 1fr); } }
 
   /* 서랍 안 절 간격, 나누기 줄 */
-  .app-detail { display: grid; gap: var(--space-24); }
+  .app-detail { display: grid; gap: var(--gap-section); }
   /* 나누기 줄: 분류 | 금액 두 칸만 둔다. 셋째 줄 지우기 단추는 줄 밖(「줄 더하기」 자리)에 둔다.
      전에는 단추 자리(auto 칸)와 그 앞 gap(8px)을 늘 비워 둬 금액 칸이 위아래 입력보다 짧게 끝났다.
      금액 NumberInput 은 글자 폭(fit-content)이 기본이라 ui-number-input--block 으로 칸을 채운다. */
@@ -89,7 +89,7 @@
     .ui-table .app-wide { display: none; }
     .app-budget thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .app-budget, .app-budget tbody { display: block; }
-    .app-budget tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-12) var(--space-16); padding: var(--space-16); border-bottom: 1px solid var(--border); }
+    .app-budget tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--gap-item) var(--gap-block); padding: var(--pad-box-block) var(--pad-box-inline); border-bottom: 1px solid var(--border); }
     .app-budget tbody tr:last-child { border-bottom: 0; }
     .app-budget tr > th, .app-budget tr > td { display: block; padding: 0; border: 0; }
     .app-budget tr > td:nth-child(3), .app-budget tr > td:nth-child(4) { grid-column: 1 / -1; }

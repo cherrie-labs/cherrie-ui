@@ -33,7 +33,7 @@
 
   function itemsTable(o) {
     const esc = A().esc, won = A().won;
-    return `${itemsList(o)}<div class="ui-table-wrap app-lines-table"><table class="ui-table ui-table--compact"><caption class="ui-sr-only">주문 상품</caption><thead><tr><th scope="col">상품</th><th scope="col" class="ui-table__num">수량</th><th scope="col" class="ui-table__num">금액</th><th scope="col">상태</th></tr></thead><tbody>${o.lines.map(l => {
+    return `${itemsList(o)}<div class="ui-table-wrap app-lines-table"><table class="ui-table"><caption class="ui-sr-only">주문 상품</caption><thead><tr><th scope="col">상품</th><th scope="col" class="ui-table__num">수량</th><th scope="col" class="ui-table__num">금액</th><th scope="col">상태</th></tr></thead><tbody>${o.lines.map(l => {
         const sub = [l.option !== "기본" ? l.option : "", l.engraving ? `각인 「${l.engraving}」` : ""].filter(Boolean).join(" · ");
         const name = `<span class="ui-table__primary">${esc(l.name)}</span>${sub ? `<span class="ui-table__sub">${esc(sub)}</span>` : ""}`;
         return `<tr><td><div class="app-product">${A().thumb({ id: l.productId, name: l.name }, { eager: true })}<span class="app-product__text">${name}</span></div></td><td class="ui-table__num">${l.qty}</td><td class="ui-table__num">${won(l.total)}</td><td>${lineBadge(l.state)}</td></tr>`;
@@ -67,7 +67,7 @@
     if (!o.tracking) return "";
     const mi = A().metaItem;
     return mi("택배사", A().esc(o.carrier)) +
-      mi("송장 번호", `<span class="ui-metadata__value"><span>${o.tracking}</span><span class="ui-tooltip-anchor" data-ui="tooltip"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm ui-metadata__copy" data-copy="${o.tracking}" aria-label="송장 번호 복사" aria-describedby="tip-copy-tracking"><i class="ui-icon" data-icon="copy"></i></button><span class="ui-tooltip" id="tip-copy-tracking" role="tooltip">송장 번호 복사</span></span></span>`) +
+      mi("송장 번호", `<span class="ui-metadata__value"><span>${o.tracking}</span><span class="ui-tooltip-anchor" data-ui="tooltip"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-metadata__copy" data-copy="${o.tracking}" aria-label="송장 번호 복사" aria-describedby="tip-copy-tracking"><i class="ui-icon" data-icon="copy"></i></button><span class="ui-tooltip" id="tip-copy-tracking" role="tooltip">송장 번호 복사</span></span></span>`) +
       mi("출고", Armatura.format.date(o.shipAt)) +
       (o.deliverAt && o.deliverAt <= now ? mi("배송 완료", Armatura.format.date(o.deliverAt)) : "");
   }
@@ -79,8 +79,8 @@
   /* 같은 종류의 출력 동작 둘을 붙인다(ButtonGroup). 예시 화면이라 실제로 인쇄하지 않는다. */
   function printGroup() {
     return '<div class="ui-button-group" role="group" aria-label="출력">' +
-      '<button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-print="명세서">명세서 출력</button>' +
-      '<button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-print="라벨">라벨 출력</button></div>';
+      '<button type="button" class="ui-btn ui-btn--secondary" data-print="명세서">명세서 출력</button>' +
+      '<button type="button" class="ui-btn ui-btn--secondary" data-print="라벨">라벨 출력</button></div>';
   }
 
   function render(o, now) {

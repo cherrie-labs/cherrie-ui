@@ -100,14 +100,14 @@
     if (!list.length) return "";
     const shown = max ? list.slice(0, max) : list;
     const more = list.length - shown.length;
-    return `<span class="ui-cluster ui-cluster--4">${shown.map(l => `<span class="ui-tag">${esc(l)}</span>`).join("")}${more ? `<span class="ui-tag" aria-label="라벨 ${more}개 더">+${more}</span>` : ""}</span>`;
+    return `<span class="ui-cluster ui-cluster--tight">${shown.map(l => `<span class="ui-tag">${esc(l)}</span>`).join("")}${more ? `<span class="ui-tag" aria-label="라벨 ${more}개 더">+${more}</span>` : ""}</span>`;
   }
 
   /* 라벨 한 줄: 들어가는 만큼만 보이고 나머지는 +N 으로 접는다(OverflowList). 숨긴 개수는 컴포넌트가 센다.
      같은 칸의 id 는 이슈 번호로 만든다. */
   function labelsFit(list, id, max) {
     if (!list.length) return "";
-    return `<div class="ui-overflow app-label-fit" data-ui="overflow-list" id="ov-${esc(id)}"${max ? ` data-max="${max}"` : ""}><div class="ui-overflow__track">${list.map(l => `<span class="ui-overflow__item"><span class="ui-tag">${esc(l)}</span></span>`).join("")}<button type="button" class="ui-btn ui-btn--secondary ui-btn--sm ui-overflow__more" hidden>더 보기</button></div><div class="ui-popover ui-overflow__panel" popover><div class="ui-overflow__panel-list"></div></div></div>`;
+    return `<div class="ui-overflow app-label-fit" data-ui="overflow-list" id="ov-${esc(id)}"${max ? ` data-max="${max}"` : ""}><div class="ui-overflow__track">${list.map(l => `<span class="ui-overflow__item"><span class="ui-tag">${esc(l)}</span></span>`).join("")}<button type="button" class="ui-btn ui-btn--secondary ui-overflow__more" hidden>더 보기</button></div><div class="ui-popover ui-overflow__panel" popover><div class="ui-overflow__panel-list"></div></div></div>`;
   }
 
   /* 마감일: 「12-05(토)」 글자. 오늘이면 warning 배지, 지났으면 danger 배지 */

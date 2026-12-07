@@ -376,8 +376,10 @@ html:has(dialog:modal:is(.ui-overlay, .ui-bottom-sheet, .ui-command-palette, .ui
   .ui-app-shell__drawer.ui-overlay--drawer { display: none; }
 }
 
-/* 상단 막대의 조작 요소는 모두 control-sm(32px)로 맞춘다 — 검색 칸(ui-input--sm)과 단추 높이가 갈리지 않게 */
-.ui-app-shell__top .ui-btn { --_h: var(--control-sm); }
+/* 상단 막대의 조작 요소는 모두 control-sm(32px)로 맞춘다 — 검색 칸(ui-input--sm)과 단추 높이가 갈리지 않게.
+   막대에서 열리는 떠 있는 층(팝오버·메뉴·대화상자) 안의 단추는 막대가 아니라 그 층의 단추라 빼고 제 높이를 둔다.
+   빼지 않으면 600px 미만에서 「모두 읽음」 같은 팝오버 바닥 단추가 44px 가 아니라 32px 가 된다. :where 로 감싸 특이도를 올리지 않는다 */
+.ui-app-shell__top .ui-btn:where(:not(:is(.ui-popover, .ui-menu, .ui-overlay, .ui-hover-card, [popover], dialog) *)) { --_h: var(--control-sm); }
 
 /* 회색 사이드 위 border-subtle 덮기는 00-base.css 에 있다 — 떠 있는 면과 한 규칙으로 묶었다 */
 
@@ -619,7 +621,9 @@ a.ui-avatar { text-decoration: none; }
 
 /* ── breadcrumb.css ── */
 /* Breadcrumb */
-/* 경로는 한 줄이다. 줄을 바꾸면 꺾쇠만 첫 줄 끝에 남으므로, 대신 마지막 항목(현재 화면)이 말줄임표로 줄어든다 */
+/* 경로는 한 줄이다. 줄을 바꾸면 꺾쇠만 첫 줄 끝에 남으므로, 대신 마지막 항목(현재 화면)이 말줄임표로 줄어든다.
+   감싸개(nav)도 flex 줄 안에서 내용 폭 아래로 줄어야 말줄임이 걸린다 */
+.ui-breadcrumb { min-width: 0; }
 .ui-breadcrumb__list { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--space-4); min-width: 0; margin: 0; padding: 0; list-style: none; font: 400 var(--type-label-size)/var(--type-label-line) var(--font-sans); }
 .ui-breadcrumb__item { display: inline-flex; flex: none; align-items: center; gap: var(--space-4); min-width: 0; white-space: nowrap; }
 .ui-breadcrumb__item:last-child { flex: 0 1 auto; }
@@ -1294,6 +1298,8 @@ a.ui-card { color: inherit; text-decoration: none; }
 .ui-code-block__file + .ui-code-block__lang { margin-right: auto; }
 .ui-code-block__file:only-child { margin-right: auto; }
 .ui-code-block__copy { margin-left: auto; flex: none; }
+/* 「복사」↔「복사함」이 바뀌어도 단추 글자가 줄을 바꾸지 않는다 */
+.ui-code-block__copy-label { white-space: nowrap; }
 .ui-code-block__copy-icon { position: relative; display: inline-block; width: var(--icon-sm); height: var(--icon-sm); flex: none; }
 .ui-code-block__copy-icon > svg { position: absolute; inset: 0; transition: opacity var(--duration-quick) var(--ease-smooth-out), scale var(--duration-quick) var(--ease-smooth-out); }
 .ui-code-block__copy-icon > svg:last-child { opacity: 0; scale: var(--scale-large); color: var(--success-text); }
@@ -2773,8 +2779,8 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
 
 /* 다시 보내기 줄 */
 .ui-otp-input__resend { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); font: var(--type-body-sm); color: var(--text-2); }
-.ui-otp-input__resend .numeric { color: var(--text); font-variant-numeric: tabular-nums; }
-.ui-otp-input[data-expired] .ui-otp-input__resend .numeric { color: var(--text-3); }
+.ui-otp-input__resend .ui-type-numeric { color: var(--text); font-variant-numeric: tabular-nums; }
+.ui-otp-input[data-expired] .ui-otp-input__resend .ui-type-numeric { color: var(--text-3); }
 [data-otp-hint][hidden] { display: none; }
 
 @media (max-width: 480px) {
@@ -2872,6 +2878,8 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
   .ui-page[data-frame="read"] > * { grid-column: 1 / -1; }
   .ui-page[data-frame="read"] > .ui-page-header { order: -2; }
   .ui-page[data-frame="read"] > .ui-page__aside { grid-column: 1 / -1; grid-row: auto; order: -1; --_folded: 1; }
+  /* 목차가 아닌 옆 칸(글쓴이·태그·관련 글)은 본문 뒤로 간다. 읽기 전에 훑을 것이 아니라 다 읽은 뒤 이어 갈 곳이다 */
+  .ui-page[data-frame="read"] > .ui-page__aside--end { order: 1; }
 }
 /* 앱 틀 본문은 상단 막대 아래에서 스크롤하는 상자다. 목차는 본문 위 여백(page-pad-top) 높이에 멈춘다 */
 .ui-app-shell__main .ui-page__aside .ui-toc--sticky { --_top: var(--page-pad-top); max-height: calc(100dvh - var(--bar) - var(--page-pad-top) - var(--page-pad-bottom)); }
@@ -2889,11 +2897,18 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
   display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--gap-section); min-width: 0;
   padding: var(--band-pad) max(var(--page-gutter), calc((100% - var(--content-max)) / 2));
 }
-/* 바탕이 바뀌는 띠. 바탕이 바뀌는 곳에서만 위아래 여백을 모두 둔다 */
-.ui-band--subtle { background: var(--bg-subtle); }
-/* 바탕이 같은 띠가 이어지면 둘째 띠의 위 여백을 접는다. 내용 사이가 band-pad 한 번이다 */
+/* 바탕이 바뀌는 띠. 바탕이 바뀌는 곳에서만 위아래 여백을 모두 둔다.
+   bg 와 bg-subtle 의 차이는 밝음에서 옅어, 위아래 선(border)으로도 나눈다 */
+.ui-band--subtle { background: var(--bg-subtle); border-block: 1px solid var(--border); }
+/* 바탕이 같은 띠가 이어지면 둘째 띠의 위 여백을 접는다. 내용 사이가 band-pad 한 번이다. 이어진 회색 띠 사이에는 선을 한 번만 긋는다 */
 .ui-band:not(.ui-band--subtle) + .ui-band:not(.ui-band--subtle),
 .ui-band--subtle + .ui-band--subtle { padding-top: 0; }
+.ui-band--subtle + .ui-band--subtle { border-top: 0; }
+/* 600px 미만에서 바탕을 바꾸지 않는 회색 띠(ui-band--plain-narrow). 띠 안의 움푹한 판(surface-sunken)이 화면 끝까지 붙는 좁은 폭에서는
+   회색 띠 위의 회색 판이 두 겹 회색이 된다. 이 변형은 600px 미만에서 띠 바탕을 bg 로 두고 위아래 선(border-subtle)으로만 나눈다 */
+@media (max-width: 599.98px) {
+  .ui-band--subtle.ui-band--plain-narrow { background: var(--bg); border-color: var(--border-subtle); }
+}
 
 /* 쪽 머리(ui-page-header): 자리 넷.
    1 경로(Breadcrumb) 또는 작은 라벨(__label) — 아래로 gap-item
@@ -3875,6 +3890,8 @@ svg.ui-stat__spark path { fill: none; stroke: var(--key); stroke-width: 1.5; str
 .ui-stepper--vertical .ui-stepper__step::after { width: 2px; height: auto; min-height: var(--space-16); margin: var(--space-4) 0; justify-self: center; align-self: stretch; }
 .ui-stepper--vertical .ui-stepper__body { padding: 4px 0 var(--space-24); }
 .ui-stepper--vertical .ui-stepper__step:last-child .ui-stepper__body { padding-bottom: 0; }
+/* 단계 이름 곁의 상태 글자(보는 중·완료·예정). 화면 낭독기에만 읽히고(ui-sr-only) 스크립트가 갈아 끼운다. 이름과 한 덩어리로 읽히게 줄을 바꾸지 않는다 */
+.ui-stepper__status { white-space: nowrap; }
 
 /* ── switch.css ── */
 /* Switch */
@@ -3969,6 +3986,8 @@ svg.ui-stat__spark path { fill: none; stroke: var(--key); stroke-width: 1.5; str
   overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--_cell-bg);
   /* 표와 넘침 그림자를 한 칸에 겹친다. 칸 폭은 「감싸개 폭과 표의 최소 폭 중 큰 값」이라 블록 안의 표와 같게 잡힌다 */
   display: grid; grid-template-columns: minmax(min-content, 1fr);
+  /* 칸 안의 화면 낭독기용 글자(ui-sr-only, position: absolute)가 감싸개 스크롤 안에 머문다. 없으면 표를 옆으로 미는 폭에서 쪽 전체가 가로로 넘친다 */
+  position: relative;
 }
 .ui-table-wrap > .ui-table { grid-area: 1 / 1; }
 /* 가로로 넘치면 더 있는 쪽 끝에 안쪽 그림자를 그린다. 그림자는 칸 끝에 붙어(sticky) 스크롤해도 보이는 끝에 머문다.
@@ -4054,8 +4073,22 @@ svg.ui-stat__spark path { fill: none; stroke: var(--key); stroke-width: 1.5; str
 .ui-table tbody th.ui-table__sticky, .ui-table th[scope="row"].ui-table__sticky { z-index: 1; }
 
 .ui-table__primary { color: var(--text); font-weight: 500; }
+/* 남는 폭을 가질 열: 열 머리(thead th·th[scope="col"]) 또는 col 에 ui-table__primary 를 단다. 표 하나에 한 열이다.
+   이 열이 표의 남는 폭을 모두 갖고(width: 100%), 다른 열은 내용 폭으로 준다. 다른 열의 머리는 줄을 바꾸지 않는다.
+   다른 열의 칸에 띄어쓰기가 있는 짧은 값(날짜·결제 수단)이 있으면 ui-table__nowrap 을 단다. 달지 않으면 그 열은 낱말 폭까지 줄어 줄이 감긴다.
+   그 열의 칸(td.ui-table__primary) 안 말줄임 글(ui-table__truncate)은 240px 에서 멈추지 않고 열 폭을 다 쓰며, 최소 폭을 표에 보태지 않는다.
+   그래서 좁은 화면에서는 이 열이 먼저 줄고(--_min, 기본 160px 까지) 그다음에 표가 가로로 밀린다 */
+.ui-table :is(thead th, th[scope="col"], col).ui-table__primary { width: 100%; min-width: var(--_min, 160px); }
+.ui-table:has(> thead > tr > th.ui-table__primary, > colgroup > col.ui-table__primary) :is(thead th, th[scope="col"]):not(.ui-table__primary) { white-space: nowrap; }
+.ui-table td.ui-table__primary .ui-table__truncate { width: 0; min-width: 100%; max-width: none; }
 /* 꺾지 않는 칸 글자: 주문 번호·코드처럼 붙임표에서 꺾이면 안 되는 값 */
 .ui-table__nowrap { white-space: nowrap; }
+/* 꺾지 않는 칸 안의 태그 묶음도 한 줄로 둔다. 남는 폭을 가질 열이 있는 표에서 이 열은 내용 폭으로 줄어, 줄바꿈을 허용하면 태그가 세로로 쌓인다 */
+.ui-table__nowrap .ui-tag-group, .ui-table__nowrap.ui-tag-group { flex-wrap: nowrap; }
+/* 칸 안 글자 색: 상태를 글자색으로만 알리는 짧은 값(「주문 제작」·재고 0). ui-text--muted·--danger 는 본문 글자(copy-body)를 다시 정해
+   칸 글자(copy-cell)와 크기가 갈리므로, 칸 안에서는 글자 크기를 두고 색만 바꾼다. 위험 값은 색만으로 알리지 않도록 600 으로 굵게 둔다 */
+.ui-table__muted { color: var(--text-2); }
+.ui-table__danger { color: var(--danger-text); font-weight: 600; }
 /* 숫자 칸: 같은 화면의 다른 금액과 같은 본문 글꼴에 자릿수 폭만 고르게(tabular-nums) 맞춘다 */
 .ui-table__num, .ui-table th.ui-table__num { text-align: right; font-variant-numeric: tabular-nums; color: var(--text); }
 .ui-table th.ui-table__num { color: var(--text-3); white-space: nowrap; }
@@ -4095,9 +4128,9 @@ svg.ui-stat__spark path { fill: none; stroke: var(--key); stroke-width: 1.5; str
 }
 .ui-table__expand svg { width: var(--icon-sm); height: var(--icon-sm); transition: rotate var(--duration-fast) var(--ease-smooth-out); }
 .ui-table__expand[aria-expanded="true"] svg { rotate: 90deg; }
-.ui-table tr.ui-table__detail td { background: var(--surface-sunken); padding: var(--space-16); color: var(--text-2); }
+.ui-table tr.ui-table__detail > td { background: var(--surface-sunken); padding: var(--space-16); color: var(--text-2); }
 /* 상세 행 안의 하위 표(DataTable 이 부모 열 폭을 복사한다): 안쪽 여백 없이 부모 열 격자에 붙고, 첫 칸은 부모 이름 열 시작선만큼 들여 쓴다 */
-.ui-table tr.ui-table__detail td:has(> .ui-table) { padding: 0; }
+.ui-table tr.ui-table__detail > td:has(> .ui-table) { padding: 0; }
 .ui-table__detail .ui-table :is(th, td):first-child { padding-left: calc(var(--pad-box-inline) + var(--_indent, 0px)); }
 .ui-table__detail .ui-table thead th { position: static; }
 .ui-table__detail .ui-table td, .ui-table__detail .ui-table tbody th { background: var(--surface-sunken); }
@@ -4204,6 +4237,8 @@ svg.ui-stat__spark path { fill: none; stroke: var(--key); stroke-width: 1.5; str
   /* 32px 동작 단추가 행 높이를 밀어 올리지 않게 위아래로 6씩 겹친다 */
   .ui-table--stack .ui-table__actions .ui-btn { margin-block: calc(var(--space-6) * -1); }
   .ui-table--stack .ui-table__truncate { max-width: 100%; }
+  /* 쌓인 행에는 열이 없다. 남는 폭을 가질 열의 말줄임 글도 다른 칸처럼 제 글 폭이다 */
+  .ui-table--stack td.ui-table__primary .ui-table__truncate { width: auto; min-width: 0; }
   /* 한 칸이 줄을 다 쓰는 행: 상세 · 묶음 머리 · 빈 행 */
   .ui-table--stack > tbody > tr:is(.ui-table__detail, .ui-table__group, .ui-table__empty) > td { flex: 1 1 100%; }
   .ui-table--stack > tbody > tr.ui-table__detail { padding: var(--space-16) var(--_row-px, var(--space-16)); background-color: var(--surface-sunken); color: var(--text-2); }

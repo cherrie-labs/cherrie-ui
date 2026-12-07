@@ -55,6 +55,16 @@
       "name": "blog-archive",
       "path": "archive.html",
       "note": "연도·월별 보관함, 태그별 글 수, 태그 없음"
+    },
+    {
+      "name": "blog-about",
+      "path": "about.html",
+      "note": "글쓴이 소개 글, 구독 폼(regular 섬), 태그 옆 칸"
+    },
+    {
+      "name": "blog-about-invalid",
+      "path": "about.html?invalid=1",
+      "note": "구독 폼 오류(메일 꼴 틀림, 동의 빠짐)"
     }
   ]
 }

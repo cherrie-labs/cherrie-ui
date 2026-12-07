@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-density="regular">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,13 +15,13 @@
   <div class="ui-top-nav__inner">
     <a class="ui-top-nav__brand" href="index.html">Armatura 샘플 모음</a>
     <div class="ui-top-nav__actions">
-      <a class="ui-btn ui-btn--text ui-btn--sm" href="#check">점검 순서</a>
+      <a class="ui-btn ui-btn--text" href="#check">점검 순서</a>
     </div>
   </div>
 </header>
 
-<main id="main" class="ui-container">
-  <div class="ui-stack ui-stack--32 portal">
+<main id="main" class="ui-page">
+  <div class="ui-stack ui-stack--section portal">
     <div class="ui-heading-group">
       <h1 class="ui-heading ui-heading--display">분야가 다른 아홉 사이트에 같은 부품을 붙여 봅니다</h1>
       <p class="ui-heading__desc">각 사이트는 Armatura 빌드 파일(<code class="ui-code">tokens.css</code>, <code class="ui-code">bundle.css</code>, <code class="ui-code">bundle.js</code>)만 불러옵니다. 부품을 어디에 붙여도 기본값만으로 간격·높이·글자 위계가 맞아야 합니다. 어긋나 보이면 사이트가 아니라 디자인 시스템을 고칩니다. 가게·사람·글은 모두 예시 데이터입니다.</p>
@@ -32,7 +32,7 @@
         <div class="ui-section__titleline"><h2 class="ui-section__title" id="t-sites">사이트</h2><span class="ui-section__count" id="site-count"></span></div>
         <p class="ui-section__desc">카드의 「어려운 상태」는 그 사이트에서 깨지기 쉬운 화면을 바로 엽니다.</p>
       </div></div>
-      <div class="ui-grid ui-grid--auto ui-grid--gap-24 portal__sites" id="sites" style="--_min: 340px"></div>
+      <div class="ui-grid ui-grid--auto portal__sites" id="sites" style="--_min: 340px"></div>
     </section>
 
     <section class="ui-section" aria-labelledby="check">
@@ -113,7 +113,7 @@ const SITES = [
   })[c]); }
   function href(site, path) { return `${site.dir}/${path.replace(/ /g, "%20")}`; }
   document.getElementById("site-count").textContent = SITES.length;
-  document.getElementById("sites").innerHTML = SITES.map(s => `<article class="ui-card portal__site" aria-labelledby="s-${s.dir}"><div class="ui-card__head"><div class="ui-stack ui-stack--4"><span class="ui-tag">${esc(s.kind)}</span><h3 class="ui-card__title" id="s-${s.dir}">${esc(s.name)}</h3><div class="ui-card__meta">${esc(s.parts)}</div></div></div><div class="ui-card__body ui-stack ui-stack--16"><p class="ui-text">${esc(s.desc)}</p><nav aria-label="${esc(s.name)} 쪽"><ul class="portal__pages">${s.pages.map(p => `<li><a class="ui-link" href="${href(s, p[0])}">${esc(p[1])}</a></li>`).join("")}</ul></nav>${s.hard.length ? `<div class="ui-stack ui-stack--8"><span class="ui-text ui-text--sm ui-text--muted">어려운 상태</span><div class="ui-cluster ui-cluster--8">${s.hard.map(h => `<a class="ui-btn ui-btn--secondary ui-btn--sm" href="${href(s, h[0])}">${esc(h[1])}</a>`).join("")}</div></div>` : ""}</div><div class="ui-card__foot"><a class="ui-btn ui-btn--primary" href="${href(s, s.pages[0][0])}">${esc(s.name)} 열기</a></div></article>`).join("");
+  document.getElementById("sites").innerHTML = SITES.map(s => `<article class="ui-card portal__site" aria-labelledby="s-${s.dir}"><div class="ui-card__head"><div class="ui-stack ui-stack--tight"><span class="ui-tag">${esc(s.kind)}</span><h3 class="ui-card__title" id="s-${s.dir}">${esc(s.name)}</h3><div class="ui-card__meta">${esc(s.parts)}</div></div></div><div class="ui-card__body ui-stack ui-stack--group"><p class="ui-text">${esc(s.desc)}</p><nav aria-label="${esc(s.name)} 쪽"><ul class="portal__pages">${s.pages.map(p => `<li><a class="ui-link" href="${href(s, p[0])}">${esc(p[1])}</a></li>`).join("")}</ul></nav>${s.hard.length ? `<div class="ui-stack ui-stack--item"><span class="ui-text ui-text--sm ui-text--muted">어려운 상태</span><div class="ui-cluster ui-cluster--item">${s.hard.map(h => `<a class="ui-btn ui-btn--secondary" href="${href(s, h[0])}">${esc(h[1])}</a>`).join("")}</div></div>` : ""}</div><div class="ui-card__foot"><a class="ui-btn ui-btn--primary" href="${href(s, s.pages[0][0])}">${esc(s.name)} 열기</a></div></article>`).join("");
 })();
 </script>
 </body>

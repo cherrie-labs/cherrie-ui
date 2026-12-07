@@ -51,7 +51,10 @@
 | `ui-table__sort` | 정렬 머리 단추. 모양이 `aria-sort`를 따른다(위아래 → 위 → 아래) |
 | `tbody[aria-busy="true"]` · `tr.ui-table__loading` | 스켈레톤 행 |
 | `tr.ui-table__empty` | 빈 행. 안에 `ui-empty ui-empty--compact` |
-| `ui-table__primary` · `ui-table__num` · `ui-table__row--interactive` | 첫 열 주된 글자 · 숫자 열 · 눌리는 행. 눌리는 행은 포인터를 올리면(`hover: hover` 화면만) `surface-hover`, 누르는 동안 `surface-pressed`다 |
+| `ui-table__primary` · `ui-table__num` · `ui-table__row--interactive` | 주된 글자 · 숫자 열 · 눌리는 행. 눌리는 행은 포인터를 올리면(`hover: hover` 화면만) `surface-hover`, 누르는 동안 `surface-pressed`다 |
+| `th.ui-table__primary`(열 머리) · `col.ui-table__primary` | 남는 폭을 가질 열. 표 하나에 한 열이다. 이 열이 표의 남는 폭을 모두 갖고(`width: 100%`, 최소 `--_min` 기본 160px), 다른 열은 내용 폭으로 준다. 다른 열 머리는 줄을 바꾸지 않는다. 이름·제목·상품 같은 글 열에 단다 |
+| `td.ui-table__primary` | 남는 폭을 가질 열의 칸. 칸 안 말줄임 글(`ui-table__truncate`)이 240px에서 멈추지 않고 열 폭을 다 쓰며, 표의 최소 폭을 늘리지 않는다. 칸 글자는 주된 글자(굵기 500, 본문 색)다 |
+| `ui-table__muted` · `ui-table__danger` | 칸 안 짧은 상태 값의 글자색(`text-2` · `danger-text` 600). 칸 글자 크기를 그대로 둔다. `ui-text--*`는 본문 글자를 다시 정해 칸 글자와 크기가 갈린다 |
 | `ui-table--stack` + `ui-table-wrap--stack` | 감싸개가 600px 미만이면 행을 2~3줄 목록 모양으로 쌓는다. 칸 자리는 `data-narrow`(아래 「좁은 폭」) |
 
 - 행 높이는 밀도 역할 `row-h`다. 한 줄 행은 `compact` 33px · `regular` 45px · `spacious` 55px(아래 선 1px 포함)이고, 손가락 화면·600px 미만에서는 45 · 45 · 55px다. 글자 칸의 위아래 여백은 `pad-row-block`(6 · 12 · 16px, 손가락 화면·600px 미만 12 · 12 · 16px)이다. 한 줄 글자는 행 높이에 꼭 맞고, 줄이 감기는 칸(긴 설명 열)은 여백을 그대로 두고 행이 늘어난다. 행 안 단추·입력 칸·선택 상자·체크 상자·스위치·배지·태그·아바타·펼침 단추(와 그 묶음 `ui-tag-group`·`ui-menu-anchor` 등)를 칸의 바로 아래 자식으로 둔 칸은 위아래 여백을 `(row-h − 1 − control-h-row) ÷ 2`(2 · 6 · 11px, 손가락 화면·600px 미만 0 · 0 · 5px)로 줄인다. 그래서 높이가 `control-h-row` 이하인 요소가 든 행도 한 줄 행과 같은 높이다. 요소를 제목·설명과 함께 다른 상자 안에 넣은 칸은 여러 줄 칸으로 보고 `pad-row-block`을 지킨다. 행 안 단추·입력 칸은 `control-h-row`(28 · 32 · 32px)가 되고, `ui-btn--sm`·`ui-input--sm`·`ui-select--sm`을 적어도 같은 높이다. 빈 상태·상세 행 안의 단추는 제 크기 그대로다.
@@ -59,7 +62,8 @@
 - `ui-table--single`은 보조 줄을 화면에서만 숨긴다(`ui-sr-only`와 같은 방식). 화면 낭독기는 보조 줄을 그대로 읽는다. 600px 미만에서 쌓인 표(`ui-table--stack`)는 보조 줄을 숨기지 않는다.
 - 첫 칸 왼쪽과 끝 칸 오른쪽 여백은 상자 안쪽 여백 `pad-box-inline`(768px 이상 20px, 미만 16px)이라 같은 열의 카드 글자와 시작선이 맞는다. 칸과 칸 사이는 16px다. 600px 미만에서 쌓인 표는 이 여백을 0으로 되돌리고 행 여백에서 시작한다.
 - 머리 칸은 둘로 갈린다. `thead`·`scope="col"`은 옅은 바탕에 위에 붙는 열 머리이고, `tbody`의 `<th scope="row">`는 칸처럼 읽히는 행 머리(본문 글자색, 12px 아닌 13px, 붙지 않음)다.
-- 열 머리는 낱말 단위로 줄을 바꾼다. 긴 머리가 열을 넓히지 않는다. 숫자 열 머리(`ui-table__num`)와 동작 열만 한 줄이다.
+- 열 머리는 낱말 단위로 줄을 바꾼다. 긴 머리가 열을 넓히지 않는다. 숫자 열 머리(`ui-table__num`)와 동작 열만 한 줄이다. 남는 폭을 가질 열(`th.ui-table__primary`)이 있는 표에서는 그 열을 뺀 모든 열 머리가 한 줄이다.
+- 남는 폭을 가질 열이 있는 표에서 다른 열은 내용 폭까지 준다. 띄어쓰기가 있는 짧은 값(날짜·결제 수단·금액 보조 줄)의 칸에는 `ui-table__nowrap`을 단다. 달지 않으면 그 열이 낱말 폭까지 줄어 줄이 감긴다. 꺾지 않는 칸 안의 태그 묶음(`ui-tag-group`)도 한 줄이다. 좁은 화면에서는 남는 폭을 가질 열이 먼저 `--_min`까지 줄고, 그래도 모자라면 표가 가로로 밀린다.
 
 ## 움직임
 
