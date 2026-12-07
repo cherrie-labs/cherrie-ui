@@ -1,7 +1,7 @@
 /* build.py 가 만든 파일. 손으로 고치지 않는다 — 디자인 시스템을 바꾸면
    python3 examples/sample-site/system/build.py 를 다시 실행한다. */
 window.SystemData = {
- "source": "tokens.json, components/*/README.md(템플릿은 둘째 줄 분류 주석), components/*/preview.html 1행·<html data-density>, examples/sample-site/<사이트>/",
+ "source": "tokens.json, components/*/README.md(템플릿은 둘째 줄 분류 주석), components/*/preview.html 1행·<html data-density>, themes/themes.json·themes/*.css, examples/sample-site/<사이트>/",
  "themes": [
   {
    "id": "light",
@@ -11296,6 +11296,192 @@ window.SystemData = {
    ]
   }
  ],
+ "sampleThemes": [
+  {
+   "id": "base",
+   "name": "기본 스타일",
+   "summary": "살의 첫 벌. 흰 바탕·회색 화면·검정 주 단추·체리 캔디 키 컬러·Pretendard 글꼴·옅은 선으로 가르는 업무용 화면",
+   "file": null,
+   "css": "",
+   "brandHex": null,
+   "brand": {
+    "50": "oklch(97.5% 0.016 1)",
+    "100": "oklch(94.0% 0.036 1)",
+    "200": "oklch(87.0% 0.080 1)",
+    "300": "oklch(77.0% 0.135 1)",
+    "400": "oklch(64.0% 0.199 1)",
+    "500": "oklch(59.0% 0.211 1)",
+    "600": "oklch(51.0% 0.189 1)",
+    "700": "oklch(44.0% 0.165 1)",
+    "800": "oklch(36.0% 0.130 1)",
+    "900": "oklch(28.0% 0.095 1)"
+   },
+   "fonts": {
+    "sans": "\"Pretendard Variable\", Pretendard, \"Apple SD Gothic Neo\", \"Malgun Gothic\", system-ui, sans-serif",
+    "display": "\"Pretendard Variable\", Pretendard, \"Apple SD Gothic Neo\", \"Malgun Gothic\", system-ui, sans-serif",
+    "mono": "\"IBM Plex Mono\", \"Pretendard Variable\", Pretendard, \"Apple SD Gothic Neo\", \"Malgun Gothic\", ui-monospace, Menlo, monospace"
+   },
+   "import": null,
+   "radius": {
+    "radius-xs": "4px",
+    "radius-sm": "6px",
+    "radius-md": "8px",
+    "radius-lg": "10px",
+    "radius-xl": "14px"
+   },
+   "contrast": {
+    "pairs": 484,
+    "fails": 0,
+    "lowest": {
+     "fg": "warning",
+     "bg": "surface",
+     "theme": "light",
+     "preset": null,
+     "ratio": 3.0,
+     "need": 3,
+     "margin": 1.0010875294147374
+    }
+   }
+  },
+  {
+   "id": "ink",
+   "name": "먹",
+   "summary": "남색 키 컬러에 명조 제목, 각진 모서리, 얕고 또렷한 그림자다. 글을 오래 읽는 문서·잡지 화면에 맞춘다.",
+   "file": "themes/ink.css",
+   "css": "@import url(\"https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600;700&display=swap\");\n\n/* Armatura 견본 테마 「먹」(ink) — themes/themes.json 에서 scripts/build_themes.py 가 만들었다. 손으로 고치지 않는다.\n   남색 키 컬러에 명조 제목, 각진 모서리, 얕고 또렷한 그림자다. 글을 오래 읽는 문서·잡지 화면에 맞춘다.\n   대표색 #3b5bdb → brand-50~900. tokens.css 다음에 불러온다. 바꾸는 값: 브랜드 색 · 글꼴 · 모서리 · 그림자. */\n\n:root, [data-theme=\"light\"] {\n  --brand-50: oklch(97.5% 0.016 268);\n  --brand-100: oklch(94.0% 0.036 268);\n  --brand-200: oklch(87.0% 0.080 268);\n  --brand-300: oklch(77.0% 0.134 268);\n  --brand-400: oklch(59.1% 0.199 268);\n  --brand-500: oklch(58.0% 0.211 268);\n  --brand-600: oklch(51.0% 0.189 268);\n  --brand-700: oklch(44.0% 0.164 268);\n  --brand-800: oklch(36.0% 0.129 268);\n  --brand-900: oklch(28.0% 0.094 268);\n  --shadow-xs: 0 1px 0 oklch(22% 0.02 268 / 0.08);\n  --shadow-sm: 0 1px 2px oklch(22% 0.02 268 / 0.12);\n  --shadow-md: 0 2px 6px oklch(22% 0.02 268 / 0.12), 0 0 0 1px oklch(22% 0.02 268 / 0.06);\n  --shadow-lg: 0 6px 16px oklch(22% 0.02 268 / 0.16), 0 0 0 1px oklch(22% 0.02 268 / 0.06);\n}\n\n[data-theme=\"dark\"] {\n  --shadow-xs: 0 1px 0 oklch(0% 0 0 / 0.5);\n  --shadow-sm: 0 1px 2px oklch(0% 0 0 / 0.5);\n  --shadow-md: 0 2px 6px oklch(0% 0 0 / 0.55), 0 0 0 1px oklch(100% 0 0 / 0.08);\n  --shadow-lg: 0 6px 16px oklch(0% 0 0 / 0.6), 0 0 0 1px oklch(100% 0 0 / 0.1);\n}\n\n@media (prefers-color-scheme: dark) {\n  :root:not([data-theme]) {\n    --shadow-xs: 0 1px 0 oklch(0% 0 0 / 0.5);\n    --shadow-sm: 0 1px 2px oklch(0% 0 0 / 0.5);\n    --shadow-md: 0 2px 6px oklch(0% 0 0 / 0.55), 0 0 0 1px oklch(100% 0 0 / 0.08);\n    --shadow-lg: 0 6px 16px oklch(0% 0 0 / 0.6), 0 0 0 1px oklch(100% 0 0 / 0.1);\n  }\n}\n\n:root {\n  --font-display: Hahmlet, \"Pretendard Variable\", Pretendard, \"Apple SD Gothic Neo\", \"Malgun Gothic\", serif;\n  --radius-xs: 2px;\n  --radius-sm: 3px;\n  --radius-md: 4px;\n  --radius-lg: 6px;\n  --radius-xl: 8px;\n}\n",
+   "brandHex": "#3b5bdb",
+   "brand": {
+    "50": "oklch(97.5% 0.016 268)",
+    "100": "oklch(94.0% 0.036 268)",
+    "200": "oklch(87.0% 0.080 268)",
+    "300": "oklch(77.0% 0.134 268)",
+    "400": "oklch(59.1% 0.199 268)",
+    "500": "oklch(58.0% 0.211 268)",
+    "600": "oklch(51.0% 0.189 268)",
+    "700": "oklch(44.0% 0.164 268)",
+    "800": "oklch(36.0% 0.129 268)",
+    "900": "oklch(28.0% 0.094 268)"
+   },
+   "fonts": {
+    "sans": "\"Pretendard Variable\", Pretendard, \"Apple SD Gothic Neo\", \"Malgun Gothic\", system-ui, sans-serif",
+    "display": "Hahmlet, \"Pretendard Variable\", Pretendard, \"Apple SD Gothic Neo\", \"Malgun Gothic\", serif",
+    "mono": "\"IBM Plex Mono\", \"Pretendard Variable\", Pretendard, \"Apple SD Gothic Neo\", \"Malgun Gothic\", ui-monospace, Menlo, monospace"
+   },
+   "import": "https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600;700&display=swap",
+   "radius": {
+    "radius-xs": "2px",
+    "radius-sm": "3px",
+    "radius-md": "4px",
+    "radius-lg": "6px",
+    "radius-xl": "8px"
+   },
+   "contrast": {
+    "pairs": 484,
+    "fails": 0,
+    "lowest": {
+     "fg": "warning",
+     "bg": "surface",
+     "theme": "light",
+     "preset": null,
+     "ratio": 3.0,
+     "need": 3,
+     "margin": 1.0010875294147374
+    }
+   }
+  },
+  {
+   "id": "forest",
+   "name": "숲",
+   "summary": "초록 키 컬러에 IBM Plex Sans KR, 둥근 모서리, 넓게 퍼지는 그림자다. 손님이 보는 상점·예약 화면에 맞춘다.",
+   "file": "themes/forest.css",
+   "css": "@import url(\"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap\");\n\n/* Armatura 견본 테마 「숲」(forest) — themes/themes.json 에서 scripts/build_themes.py 가 만들었다. 손으로 고치지 않는다.\n   초록 키 컬러에 IBM Plex Sans KR, 둥근 모서리, 넓게 퍼지는 그림자다. 손님이 보는 상점·예약 화면에 맞춘다.\n   대표색 #2f9e44 → brand-50~900. tokens.css 다음에 불러온다. 바꾸는 값: 브랜드 색 · 글꼴 · 모서리 · 그림자. */\n\n:root, [data-theme=\"light\"] {\n  --brand-50: oklch(97.5% 0.013 146);\n  --brand-100: oklch(94.0% 0.029 146);\n  --brand-200: oklch(87.0% 0.065 146);\n  --brand-300: oklch(77.0% 0.110 146);\n  --brand-400: oklch(61.7% 0.162 146);\n  --brand-500: oklch(54.5% 0.172 146);\n  --brand-600: oklch(51.0% 0.154 146);\n  --brand-700: oklch(44.0% 0.134 146);\n  --brand-800: oklch(36.0% 0.106 146);\n  --brand-900: oklch(28.0% 0.077 146);\n  --shadow-xs: 0 1px 3px oklch(30% 0.04 146 / 0.08);\n  --shadow-sm: 0 2px 8px oklch(30% 0.04 146 / 0.1);\n  --shadow-md: 0 12px 32px oklch(30% 0.04 146 / 0.12);\n  --shadow-lg: 0 24px 56px oklch(30% 0.04 146 / 0.18), 0 4px 12px oklch(30% 0.04 146 / 0.08);\n}\n\n[data-theme=\"dark\"] {\n  --shadow-xs: 0 1px 3px oklch(0% 0 0 / 0.45);\n  --shadow-sm: 0 2px 8px oklch(0% 0 0 / 0.45);\n  --shadow-md: 0 12px 32px oklch(0% 0 0 / 0.55), 0 0 0 1px oklch(100% 0 0 / 0.06);\n  --shadow-lg: 0 24px 56px oklch(0% 0 0 / 0.65), 0 0 0 1px oklch(100% 0 0 / 0.08);\n}\n\n@media (prefers-color-scheme: dark) {\n  :root:not([data-theme]) {\n    --shadow-xs: 0 1px 3px oklch(0% 0 0 / 0.45);\n    --shadow-sm: 0 2px 8px oklch(0% 0 0 / 0.45);\n    --shadow-md: 0 12px 32px oklch(0% 0 0 / 0.55), 0 0 0 1px oklch(100% 0 0 / 0.06);\n    --shadow-lg: 0 24px 56px oklch(0% 0 0 / 0.65), 0 0 0 1px oklch(100% 0 0 / 0.08);\n  }\n}\n\n:root {\n  --font-sans: \"IBM Plex Sans KR\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", system-ui, sans-serif;\n  --font-display: \"IBM Plex Sans KR\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", system-ui, sans-serif;\n  --radius-xs: 6px;\n  --radius-sm: 8px;\n  --radius-md: 12px;\n  --radius-lg: 16px;\n  --radius-xl: 20px;\n}\n",
+   "brandHex": "#2f9e44",
+   "brand": {
+    "50": "oklch(97.5% 0.013 146)",
+    "100": "oklch(94.0% 0.029 146)",
+    "200": "oklch(87.0% 0.065 146)",
+    "300": "oklch(77.0% 0.110 146)",
+    "400": "oklch(61.7% 0.162 146)",
+    "500": "oklch(54.5% 0.172 146)",
+    "600": "oklch(51.0% 0.154 146)",
+    "700": "oklch(44.0% 0.134 146)",
+    "800": "oklch(36.0% 0.106 146)",
+    "900": "oklch(28.0% 0.077 146)"
+   },
+   "fonts": {
+    "sans": "\"IBM Plex Sans KR\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", system-ui, sans-serif",
+    "display": "\"IBM Plex Sans KR\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", system-ui, sans-serif",
+    "mono": "\"IBM Plex Mono\", \"Pretendard Variable\", Pretendard, \"Apple SD Gothic Neo\", \"Malgun Gothic\", ui-monospace, Menlo, monospace"
+   },
+   "import": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap",
+   "radius": {
+    "radius-xs": "6px",
+    "radius-sm": "8px",
+    "radius-md": "12px",
+    "radius-lg": "16px",
+    "radius-xl": "20px"
+   },
+   "contrast": {
+    "pairs": 484,
+    "fails": 0,
+    "lowest": {
+     "fg": "warning",
+     "bg": "surface",
+     "theme": "light",
+     "preset": null,
+     "ratio": 3.0,
+     "need": 3,
+     "margin": 1.0010875294147374
+    }
+   }
+  },
+  {
+   "id": "plum",
+   "name": "자두",
+   "summary": "자주 키 컬러에 운영체제 글꼴, 조금 좁힌 모서리, 그림자 대신 1px 고리다. 글꼴을 내려받지 않는 업무 도구에 맞춘다.",
+   "file": "themes/plum.css",
+   "css": "/* Armatura 견본 테마 「자두」(plum) — themes/themes.json 에서 scripts/build_themes.py 가 만들었다. 손으로 고치지 않는다.\n   자주 키 컬러에 운영체제 글꼴, 조금 좁힌 모서리, 그림자 대신 1px 고리다. 글꼴을 내려받지 않는 업무 도구에 맞춘다.\n   대표색 #ae3ec9 → brand-50~900. tokens.css 다음에 불러온다. 바꾸는 값: 브랜드 색 · 글꼴 · 모서리 · 그림자. */\n\n:root, [data-theme=\"light\"] {\n  --brand-50: oklch(97.5% 0.017 319);\n  --brand-100: oklch(94.0% 0.039 319);\n  --brand-200: oklch(87.0% 0.087 319);\n  --brand-300: oklch(77.0% 0.148 319);\n  --brand-400: oklch(60.8% 0.219 319);\n  --brand-500: oklch(59.0% 0.232 319);\n  --brand-600: oklch(51.0% 0.208 319);\n  --brand-700: oklch(44.0% 0.180 319);\n  --brand-800: oklch(36.0% 0.142 319);\n  --brand-900: oklch(28.0% 0.104 319);\n  --shadow-xs: 0 0 0 1px oklch(22% 0.01 319 / 0.08);\n  --shadow-sm: 0 0 0 1px oklch(22% 0.01 319 / 0.1);\n  --shadow-md: 0 0 0 1px oklch(22% 0.01 319 / 0.14), 0 2px 4px oklch(22% 0.01 319 / 0.06);\n  --shadow-lg: 0 0 0 1px oklch(22% 0.01 319 / 0.16), 0 4px 8px oklch(22% 0.01 319 / 0.08);\n}\n\n[data-theme=\"dark\"] {\n  --shadow-xs: 0 0 0 1px oklch(100% 0 0 / 0.08);\n  --shadow-sm: 0 0 0 1px oklch(100% 0 0 / 0.1);\n  --shadow-md: 0 0 0 1px oklch(100% 0 0 / 0.14), 0 2px 4px oklch(0% 0 0 / 0.4);\n  --shadow-lg: 0 0 0 1px oklch(100% 0 0 / 0.16), 0 4px 8px oklch(0% 0 0 / 0.5);\n}\n\n@media (prefers-color-scheme: dark) {\n  :root:not([data-theme]) {\n    --shadow-xs: 0 0 0 1px oklch(100% 0 0 / 0.08);\n    --shadow-sm: 0 0 0 1px oklch(100% 0 0 / 0.1);\n    --shadow-md: 0 0 0 1px oklch(100% 0 0 / 0.14), 0 2px 4px oklch(0% 0 0 / 0.4);\n    --shadow-lg: 0 0 0 1px oklch(100% 0 0 / 0.16), 0 4px 8px oklch(0% 0 0 / 0.5);\n  }\n}\n\n:root {\n  --font-sans: system-ui, -apple-system, \"Apple SD Gothic Neo\", \"Malgun Gothic\", \"Noto Sans KR\", sans-serif;\n  --font-display: system-ui, -apple-system, \"Apple SD Gothic Neo\", \"Malgun Gothic\", \"Noto Sans KR\", sans-serif;\n  --font-mono: ui-monospace, Menlo, Consolas, \"Apple SD Gothic Neo\", \"Malgun Gothic\", monospace;\n  --radius-xs: 3px;\n  --radius-sm: 5px;\n  --radius-md: 6px;\n  --radius-lg: 8px;\n  --radius-xl: 10px;\n}\n",
+   "brandHex": "#ae3ec9",
+   "brand": {
+    "50": "oklch(97.5% 0.017 319)",
+    "100": "oklch(94.0% 0.039 319)",
+    "200": "oklch(87.0% 0.087 319)",
+    "300": "oklch(77.0% 0.148 319)",
+    "400": "oklch(60.8% 0.219 319)",
+    "500": "oklch(59.0% 0.232 319)",
+    "600": "oklch(51.0% 0.208 319)",
+    "700": "oklch(44.0% 0.180 319)",
+    "800": "oklch(36.0% 0.142 319)",
+    "900": "oklch(28.0% 0.104 319)"
+   },
+   "fonts": {
+    "sans": "system-ui, -apple-system, \"Apple SD Gothic Neo\", \"Malgun Gothic\", \"Noto Sans KR\", sans-serif",
+    "display": "system-ui, -apple-system, \"Apple SD Gothic Neo\", \"Malgun Gothic\", \"Noto Sans KR\", sans-serif",
+    "mono": "ui-monospace, Menlo, Consolas, \"Apple SD Gothic Neo\", \"Malgun Gothic\", monospace"
+   },
+   "import": null,
+   "radius": {
+    "radius-xs": "3px",
+    "radius-sm": "5px",
+    "radius-md": "6px",
+    "radius-lg": "8px",
+    "radius-xl": "10px"
+   },
+   "contrast": {
+    "pairs": 484,
+    "fails": 0,
+    "lowest": {
+     "fg": "warning",
+     "bg": "surface",
+     "theme": "light",
+     "preset": null,
+     "ratio": 3.0,
+     "need": 3,
+     "margin": 1.0010875294147374
+    }
+   }
+  }
+ ],
  "nav": {
   "groups": [
    {
@@ -11419,6 +11605,20 @@ window.SystemData = {
     ],
     "components": false,
     "templates": true
+   },
+   {
+    "id": "themes",
+    "label": "테마",
+    "items": [
+     {
+      "key": "themes",
+      "href": "themes.html",
+      "label": "견본 테마",
+      "exists": true
+     }
+    ],
+    "components": false,
+    "templates": false
    },
    {
     "id": "guides",
@@ -20083,6 +20283,14 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
+             "text": "**상자 밖 구분선 목록 정렬:** 카드·패널 밖에 바로 놓인 `ui-list--divided`는 행 좌우 안쪽 여백이 0이라 행 글자가 절 제목·구분선과 같은 x에서 시작한다. 첫 행 위·끝 행 아래 여백도 빠져, 목록 위아래가 절의 다른 덩어리와 같은 간격이다. 카드·패널·팝오버·서랍·대화상자 안 목록과 `ui-list--card`는 그대로다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
              "text": "**바뀐 것만 찍기(`capture.mjs --changed`):** `origin/main`과 견줘 바뀐 파일이 닿는 화면만 찍는다. 부품 폴더는 그 부품, 공용 CSS 한 파일은 그 클래스를 쓰는 부품·샘플, 샘플 사이트 폴더는 그 사이트, 토큰·핵심 스크립트·검사기는 전체다. 예: `src/css/calendar.css`만 바꾸면 1,600여 장 대신 27개 화면(× 6조건)을 찍는다."
             }
            ]
@@ -20182,11 +20390,19 @@ window.SystemData = {
              "text": "**한쪽 빈 상자 검사:** 쪽 검사(`auditPage`)에 「한쪽 빈 상자」·「감긴 마지막 줄」 경고를 더했다. 덩어리가 놓인 칸(부모 안쪽 폭, 그리드 칸)보다 좁아 좌우 빈 폭 차가 max(24px, 칸 안쪽 폭 8%) 이상이면 걸린다. 어떤 CSS로 좁아졌는지는 따지지 않고 결과 좌표로 본다. 칸을 다 쓰지 않는 그리드(빈 옆 칸, 열 합 < 그릇 폭)와 앞으로 모은 상자 줄, 테두리 상자로 묶인 칸 줄의 덜 찬 마지막 줄(3 + 1)도 잡는다(읽는 폭의 글 요소·폼 조작 칸·작은 요소·가로 줄의 칸·600px 미만의 시작선 정렬은 뺀다). 폼(`FormLayout`)은 글이 아니라 `measure`에서 멈추면 걸린다. `tools/capture/check-balance.mjs`가 샘플 사이트 모든 쪽과 부품 미리보기를 1440·1200·700·390px에서 돌린다. 예약·업무 달력, 쪽 틀 폼 폭, 옆 칸 없는 읽는 쪽, 문서 샘플(docs) 쪽의 `fill`, 커뮤니티 글 머리·상점 주문 완료·팀 초대 폼, 지표 묶음의 감긴 줄, 부품 미리보기의 견본 묶음·견본 줄·휴대폰 틀(600px 이상에서만 가운데), 문서 사이트 그림 두 곳을 고치고, 폭 자체가 보여 줄 대상인 견본 둘(Cover·Stack)은 이유를 달아 빼서 0건이다. 기준과 고친 목록은 `components/Page/README.md` 「한쪽 빈 상자」."
             }
            ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**견본 테마와 문서 사이트 테마 쪽(`themes.html`):** `themes/`에 견본 테마 세 벌(먹·숲·자두)을 더했다. 원천 `themes/themes.json`에서 `scripts/build_themes.py`(`build_tokens.py`가 함께 부른다)가 `themes/<id>.css`를 만든다. 테마는 브랜드 색 열 단계(대표색 하나에서 `brand.py`와 같은 계산)·글꼴·모서리·그림자만 바꾸고, 다른 토큰을 적으면 빌드가 멈춘다. `check_contrast.py`가 견본 테마마다 두 테마 × 기본·consumer 프리셋 대비(1,452쌍)와 키·위험 색상각을 재고, 미달이면 종료 코드 1이다. 문서 사이트 「테마」 쪽은 왼쪽 목록(기본 스타일 + 세 벌, 브랜드 색 띠·글꼴·모서리)과 오른쪽 견본 화면(`theme-preview.html`: 소담 공방 데이터로 그린 상품 카드·주문 폼·상담 대화·재고 표)을 두고, 고른 테마로 견본 화면 전체가 바뀐다(주소 `?id=`). 「이 테마 CSS 복사」가 파일 글 그대로를 클립보드에 넣는다. 왼쪽 탐색에 「테마 · 견본 테마」 항목과 아이콘 `swatches`를 더했다. 쪽 시험은 `tools/capture/test-themes-page.mjs`, 원천 시험은 `scripts/test_build_themes.py`다."
+            }
+           ]
           }
          ]
         }
        ],
-       "count": 22
+       "count": 24
       }
      ]
     },
@@ -21649,6 +21865,10 @@ window.SystemData = {
        "토큰 원본과 만들어진 CSS 변수"
       ],
       [
+       "`themes/`",
+       "견본 테마 세 벌의 원천 `themes.json`과 덮어쓰기 CSS(`<id>.css`, `tokens.css` 다음에 불러온다)"
+      ],
+      [
        "`src/css`·`src/js`",
        "컴포넌트 원본"
       ],
@@ -21677,7 +21897,7 @@ window.SystemData = {
     {
      "t": "code",
      "lang": "bash",
-     "text": "python3 scripts/build_tokens.py     # tokens.json → tokens.css\npython3 scripts/build_bundle.py     # src → components/bundle.*, 전체 목록\npython3 scripts/build_dist.py       # dist/ 합본과 규칙 요약 파일\npython3 scripts/build_rules.py --check   # dist/AGENTS.armatura.md 가 README.md·USING.md 와 맞는지\npython3 scripts/check_contrast.py   # 글자·바탕 대비 검사\npython3 scripts/brand.py \"#E64885\"  # 대표색 하나로 brand 열 단계 만들기"
+     "text": "python3 scripts/build_tokens.py     # tokens.json → tokens.css, themes/themes.json → themes/*.css\npython3 scripts/build_bundle.py     # src → components/bundle.*, 전체 목록\npython3 scripts/build_dist.py       # dist/ 합본과 규칙 요약 파일\npython3 scripts/build_rules.py --check   # dist/AGENTS.armatura.md 가 README.md·USING.md 와 맞는지\npython3 scripts/check_contrast.py   # 글자·바탕 대비 검사\npython3 scripts/brand.py \"#E64885\"  # 대표색 하나로 brand 열 단계 만들기"
     },
     {
      "t": "p",
@@ -21709,6 +21929,14 @@ window.SystemData = {
         {
          "t": "p",
          "text": "**모양 바꾸기:** 모서리를 더 둥글게, 그림자를 더 깊게 하려면 `radius-*`·`shadow-*` 값을 바꾼다. 컴포넌트 CSS는 손대지 않아도 따라온다."
+        }
+       ]
+      },
+      {
+       "blocks": [
+        {
+         "t": "p",
+         "text": "**견본 테마에서 시작하기:** `themes/<id>.css`(먹·숲·자두)를 `tokens.css` 바로 다음에 불러오면 브랜드 색·글꼴·모서리·그림자가 한꺼번에 바뀐다. 내 테마는 `themes/themes.json`에 대표색 하나와 글꼴·모서리·그림자 값을 적고 `python3 scripts/build_tokens.py`로 만든다. 이 네 묶음 밖의 토큰(의미 토큰·간격·밀도)을 적으면 `build_themes.py`가 멈추고, `check_contrast.py`가 견본 테마마다 두 테마 × 프리셋 대비와 키·위험 색상각을 다시 잰다."
         }
        ]
       },
@@ -25575,6 +25803,15 @@ window.SystemData = {
       "components": []
      },
      {
+      "name": "swatches",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": []
+     },
+     {
       "name": "table",
       "weights": [
        "bold",
@@ -28480,6 +28717,28 @@ window.SystemData = {
       {
        "file": "templates.html",
        "title": "템플릿",
+       "density": "regular",
+       "width": "",
+       "frame": "content",
+       "full": false,
+       "fill": false,
+       "shell": "AppShell",
+       "aside": false
+      },
+      {
+       "file": "theme-preview.html",
+       "title": "테마 견본 화면",
+       "density": "regular",
+       "width": "",
+       "frame": "content",
+       "full": false,
+       "fill": false,
+       "shell": "TopNav",
+       "aside": false
+      },
+      {
+       "file": "themes.html",
+       "title": "테마",
        "density": "regular",
        "width": "",
        "frame": "content",

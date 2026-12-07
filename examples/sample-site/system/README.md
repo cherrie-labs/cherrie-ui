@@ -1,6 +1,6 @@
 # 디자인 시스템
 
-Armatura 자체를 소개하는 사이트다. 지금은 개요·시작하기·원칙, 토큰 개요와 기초 쪽 아홉(색·글자·간격·모서리·그림자·움직임·아이콘·레이아웃·접근성), 컴포넌트 목록과 상세, 템플릿 목록과 상세, 패턴·문구·변경 기록·기여 쪽이 있고, 모든 쪽이 왼쪽 탐색·이 쪽 목차·⌘K 검색·이전·다음이 있는 한 쪽 틀을 쓴다. 화면의 숫자·원칙·목록·안내 글은 저장소의 `README.md`·`USING.md`·`patterns.md`·`copy.md`·`CHANGELOG.md`·`SYNC.md`·`tokens.json`·`components/`와 샘플 사이트의 마크업에서 만들었고, 지어낸 데이터가 없다. 샘플 모음 포털(`../index.html`)에서 들어오고, 서버 없이 `index.html`을 파일로 연다.
+Armatura 자체를 소개하는 사이트다. 지금은 개요·시작하기·원칙, 토큰 개요와 기초 쪽 아홉(색·글자·간격·모서리·그림자·움직임·아이콘·레이아웃·접근성), 컴포넌트 목록과 상세, 템플릿 목록과 상세, 견본 테마 비교, 패턴·문구·변경 기록·기여 쪽이 있고, 모든 쪽이 왼쪽 탐색·이 쪽 목차·⌘K 검색·이전·다음이 있는 한 쪽 틀을 쓴다. 화면의 숫자·원칙·목록·안내 글은 저장소의 `README.md`·`USING.md`·`patterns.md`·`copy.md`·`CHANGELOG.md`·`SYNC.md`·`tokens.json`·`components/`와 샘플 사이트의 마크업에서 만들었고, 지어낸 데이터가 없다. 샘플 모음 포털(`../index.html`)에서 들어오고, 서버 없이 `index.html`을 파일로 연다.
 
 디자인 시스템이나 샘플 사이트를 바꾸면 다음 명령을 다시 실행한다. `assets/data.js`가 새로 만들어진다.
 
@@ -28,12 +28,14 @@ python3 examples/sample-site/system/build.py
 | `components.html` 컴포넌트 | 분류별 썸네일 카드 격자(화면 견본은 템플릿 쪽에 따로 싣는다, 1200px에서 세 줄). 썸네일은 위 막대에서 고른 테마의 판, 이름, README 첫 문단, 샘플에서 쓴 곳 수. 이름·설명 거르기, 분류 칩, 「샘플에서 아직 쓰지 않은 것만」, 결과 없음 상태 | TextField, Tag(필터 칩), Section, Grid, Card(compact), AspectRatio, EmptyState |
 | `component.html?name=<이름>` 상세 | 모든 부품이 같은 차례의 표준 절을 쓴다(아래 「컴포넌트 상세의 표준 절」). 원천이 없는 절은 그리지 않는다 | Breadcrumb, Heading, Tag, Example, DoDont, Table, Kbd, CodeBlock, CopyButton, List, Card, AspectRatio, Accordion, EmptyState, Grid, Icon |
 | `templates.html` 템플릿 | 화면 견본(`Template*`, 미리보기 1행 `group="Templates"`) 카드 격자. 분류 탭(전체 + 견본이 있는 분류, 고른 탭은 주소의 `?category=`), 카드마다 미리 찍은 큰 썸네일(1200px 화면에서 글자가 있는 576×360 창, 880×550, 늦게 불러오지 않는다)·이름(h2, 상세로)·README 첫 문장·분류·밀도·「README」·「크게 열기」(새 탭의 `preview.html`). 1440px 세 줄, 1200·700px 두 줄, 390px 한 줄. 덜 찬 마지막 줄은 가운데로 민다. 주소로 고른 탭이 넘치는 탭 목록 밖이면 목록만 넘겨 보이게 한다. 분류는 README 둘째 줄의 `<!-- template: category=<값> -->` 주석, 밀도는 미리보기 `<html>`의 `data-density`(없으면 보통)에서 읽는다. 공용 목록 파일이 없어 `Template*` 폴더를 더하고 `build.py`를 다시 돌리면 쪽에 나타난다 | Tabs, Badge(개수), Grid, Card, AspectRatio, Button, EmptyState |
+| `themes.html` 테마 | 견본 테마(`themes/themes.json`) 비교. 왼쪽 목록(기본 스타일 + 세 벌, 라디오 카드: 이름은 그 테마의 제목 글꼴, 한 줄 설명, 브랜드 열 단계 띠, 본문·제목 글꼴과 `radius-md`), 「이 테마 CSS 복사」(파일 글 그대로, 기본 스타일은 꺼짐)와 옆 글 「복사했습니다」·「선택했습니다」, 오른쪽 견본 화면 iframe(`theme-preview.html`, 견본 쪽 높이만큼 늘어난다). 고른 테마는 주소의 `?id=`, 견본 화면의 밝음·어두움은 위 막대를 따른다(다시 열지 않고 메시지로 바꾼다). 아래 「이 테마 CSS」(파일·대표색·글꼴·모서리·대비 쌍 수와 가장 여유가 적은 쌍, CSS 코드 블록)와 「쓰는 법」. 앱 틀 1100px 이상은 목록 300 · 견본 나머지, 그 아래는 위아래(목록 카드 두 칸, 600px 미만 한 칸) | SelectableCard, Button, MetadataList, CodeBlock, Section, EmptyState |
+| `theme-preview.html` 테마 견본 화면 | 테마 쪽 iframe 이 여는 한 쪽(탐색에 없다). `?id=<견본 테마>`로 `themes/<id>.css`를 `tokens.css` 뒤에 건다. 샘플 상점 「소담 공방」 데이터(`../commerce/assets/data/catalog.js`·`../store/assets/data/store-data.js`)로 그린 상점 머리 막대(분류 링크, 768px 미만은 메뉴 단추가 여는 서랍), 상품 카드 넷(900px 미만 두 칸 두 줄), 주문 폼과 상담 대화창(나란히 같은 높이, 768px 미만 위아래), 재고 표(상태 탭으로 거르기, 600px 미만 쌓기). 손님 화면 셋은 `data-preset="consumer"`, 재고 표는 프리셋 없이 둔다 | TopNav, Drawer, SidebarNav, Card(product), Badge, Button, TextField, SelectableCard, Progress, MetadataList, Checkbox, ChatPanel, Chat, Composer, Avatar, Tabs, Table |
 | `patterns.html` 패턴 | `patterns.md` 15절. 위에 절 목록, 절 끝에 그 절 글에 이름이 나온 부품·화면 견본(`Template*` 미리보기)·샘플 화면과 그 패턴을 「」로 부르는 부품 README | List, Section, MetadataList, CodeBlock, Table |
 | `content.html` 문구 | README 「내용 원칙」 + `copy.md` 11절. 「쓴다」「대신」과 「쓰지 않는다」 열이 있는 표(위치 단어, 짧게 쓰는 문구)만 해야 할 것·하지 말 것 짝으로 그린다 | DoDont, Table, Section |
 | `changelog.html` 변경 기록 | `CHANGELOG.md`의 판마다 Timeline 한 줄(소제목별 건수), 판 절 안에 원문 소제목(고칠 것·새로 생긴 것·390px에서 달라지는 것·알려진 한계) | Timeline, Table, Section |
 | `contributing.html` 기여 | 부품을 더하는 순서(README.md·SYNC.md 문장을 단계마다 원천과 함께), `SYNC.md` 전부, README 「저장소 지도」「변형하고 확장하는 법」, 부품 README 의 `##` 절 이름 통계, `preview.html` 첫 줄과 분류 값 | Table, CodeBlock, CopyButton |
 
-`build.py`의 `NAV`가 탐색의 파일 이름을 정한다. 파일이 없으면 `exists: false`로 적어 화면이 거른다. 지금은 열아홉 쪽이 모두 있다.
+`build.py`의 `NAV`가 탐색의 파일 이름을 정한다. 파일이 없으면 `exists: false`로 적어 화면이 거른다. 지금은 스무 쪽이 모두 있다.
 
 | 묶음 | 파일(없으면 숨김) |
 | --- | --- |
@@ -41,6 +43,7 @@ python3 examples/sample-site/system/build.py
 | 기초 | `tokens.html`, `foundations-color.html`, `foundations-type.html`, `foundations-space.html`, `foundations-radius.html`, `foundations-shadow.html`, `foundations-motion.html`, `foundations-icons.html`, `foundations-layout.html`, `foundations-accessibility.html` |
 | 컴포넌트 | `components.html`(전체 목록), 분류마다 접히는 묶음 아래 `component.html?name=<이름>` |
 | 템플릿 | `templates.html`(전체 목록), 템플릿 분류(`build.py`의 `TEMPLATE_CATEGORIES` 차례, 견본이 있는 분류만)마다 접히는 묶음 아래 `component.html?name=<Template 이름>` |
+| 테마 | `themes.html`(견본 테마) |
 | (묶음 이름 없음) | `patterns.html`(패턴), `content.html`(문구), `changelog.html`(변경 기록), `contributing.html`(기여). 원천에 이 넷을 묶는 이름이 없어 탐색에서 묶음 제목 없이 둔다 |
 
 탐색의 이름은 쪽이 있으면 그 쪽 `<title>`의 「 — 」 앞 글자, 없으면 `NAV`의 이름이다. 「전체 목록」만 이름을 고정했다.

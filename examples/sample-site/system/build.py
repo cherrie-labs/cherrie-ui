@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from tokens_lib import contrast, load, resolve, themes  # noqa: E402
+from tokens_lib import contrast, load, presets, resolve, themes, with_preset  # noqa: E402
 from check_contrast import pairs  # noqa: E402
 from build_catalog import GROUP_KO, GROUP_ORDER  # noqa: E402
 from usage import block, components_in, used_in, own_stems  # noqa: E402
@@ -23,6 +23,7 @@ from build_dist import subject_classes  # noqa: E402
 from component_doc import api_tables, changelog_entries, component_doc, contrast_rows, css_rule_index, rule_tokens, when_issues  # noqa: E402
 from guides import build as guides  # noqa: E402
 from density import role_tokens  # noqa: E402
+import build_themes  # noqa: E402
 
 COMP = ROOT / "components"
 SKIP = {"Cover", "Catalog"}
@@ -274,6 +275,10 @@ NAV = [
     ("templates", "템플릿", [
         ("templates", "templates.html", {"fixed": "전체 목록"}),
     ]),
+    # 견본 테마: 왼쪽 테마 목록 · 오른쪽 같은 견본 화면(theme-preview.html)이 고른 테마로 바뀐다
+    ("themes", "테마", [
+        ("themes", "themes.html", {"fixed": "견본 테마"}),
+    ]),
     # 묶음 이름이 원천에 없어 머리 없이 둔다(맡은 범위가 넷을 따로 불렀다). 탐색은 묶음 제목 없이 네 줄, 이전·다음은 쪽 이름만 적는다
     ("guides", "", [
         ("patterns", "patterns.html", "패턴"),
@@ -398,13 +403,56 @@ def foundation_examples(docs):
     return out
 
 
+def base_style_summary():
+    """README 「뼈대와 살」 표의 기본 스타일(Base) 행 둘째 칸. 테마 쪽 목록의 첫 항목 설명이다."""
+    m = re.search(r"^\| 기본 스타일\(Base\) \| (.+?) \|", (ROOT / "README.md").read_text(), flags=re.M)
+    if not m:
+        sys.exit("build.py: README.md 「뼈대와 살」 표에 「기본 스타일(Base)」 행이 없다(테마 쪽 첫 항목 설명)")
+    return m.group(1).strip()
+
+
+def theme_contrast(doc):
+    """대비 검사(check_contrast.pairs)를 두 테마 × (기본 + 프리셋)으로 잰 쌍 수·미달 수·가장 낮은 여유."""
+    total, fails, low = 0, 0, None
+    for preset in (None, *presets(doc)):
+        d = with_preset(doc, preset)
+        for theme in themes(d):
+            for fg, bg, need in pairs():
+                r = contrast(fg, bg, theme, d)
+                total += 1
+                fails += r < need
+                if low is None or r / need < low["margin"]:
+                    low = {"fg": fg, "bg": bg, "theme": theme, "preset": preset, "ratio": round(r, 2), "need": need, "margin": r / need}
+    return {"pairs": total, "fails": fails, "lowest": low}
+
+
+def sample_themes(doc):
+    """테마 쪽 데이터: 기본 스타일 + themes/themes.json 의 견본 테마. CSS 글은 themes/<id>.css 그대로다(복사 단추가 쓴다)."""
+    fam = doc["type"]["families"]
+    radius = {t["name"]: t["value"] for t in doc["radius"]["tokens"]}
+    brand = lambda d: {t["name"][6:]: t["value"] for t in d["color"]["tokens"] if t["name"].startswith("brand-")}
+    out = [{"id": "base", "name": "기본 스타일", "summary": base_style_summary(), "file": None, "css": "", "brandHex": None,
+            "brand": brand(doc), "fonts": fam, "import": None,
+            "radius": {k: radius[k] for k in build_themes.RADIUS}, "contrast": theme_contrast(doc)}]
+    for it in build_themes.items():
+        tdoc = build_themes.with_theme(doc, it)
+        f = build_themes.DIR / f"{it['id']}.css"
+        if not f.exists():
+            sys.exit(f"build.py: {f.relative_to(ROOT)} 이 없다. python3 scripts/build_themes.py 를 먼저 실행한다")
+        out.append({"id": it["id"], "name": it["name"], "summary": it["summary"], "file": str(f.relative_to(ROOT)), "css": f.read_text(),
+                    "brandHex": it["brand"], "brand": brand(tdoc), "fonts": {**fam, **it.get("fonts", {})}, "import": it.get("import"),
+                    "radius": {k: it.get("radius", {}).get(k, radius[k]) for k in build_themes.RADIUS},
+                    "contrast": theme_contrast(tdoc)})
+    return out
+
+
 def build():
     doc = load()
     comps, templates, marks, docs = components()
     used = {c["group"] for c in comps}
     search = search_index(doc, comps, marks, templates)
     data = {
-        "source": "tokens.json, components/*/README.md(템플릿은 둘째 줄 분류 주석), components/*/preview.html 1행·<html data-density>, examples/sample-site/<사이트>/",
+        "source": "tokens.json, components/*/README.md(템플릿은 둘째 줄 분류 주석), components/*/preview.html 1행·<html data-density>, themes/themes.json·themes/*.css, examples/sample-site/<사이트>/",
         "themes": doc["color"]["themes"],
         "colorGroups": [{"id": g, "label": label} for g, label, _ in COLOR_GROUPS],
         "colors": colors(doc),
@@ -419,6 +467,7 @@ def build():
         "templateCategories": template_categories(templates),
         "templates": templates,
         "principles": principles(),
+        "sampleThemes": sample_themes(doc),
         "nav": nav(),
         "search": search,
         # 안내 쪽(시작하기·기초·패턴·문구·변경 기록·기여)의 글과 원천에서 뽑은 사실(guides.py)

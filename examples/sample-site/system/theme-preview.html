@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko" data-density="regular" data-ui-now="2026-12-04T14:00:00+09:00">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>테마 견본 화면 — Armatura 디자인 시스템</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../tokens.css">
+<script>
+/* 테마 쪽(themes.html)의 iframe 이 여는 견본 화면. 주소의 ?theme=light|dark 로 밝음·어두움을, ?id=<견본 테마 id> 로
+   themes/<id>.css 를 tokens.css 바로 뒤에 건다(id 가 없거나 base 면 기본 스타일 그대로). 바꾸는 것은 이 두 가지뿐이다.
+   열린 뒤에는 부모 쪽이 보내는 메시지(armatura:sample-theme)로 다시 열지 않고 바꾼다 */
+(() => {
+  const p = new URLSearchParams(location.search);
+  const theme = p.get("theme");
+  if (theme === "light" || theme === "dark") document.documentElement.setAttribute("data-theme", theme);
+  const id = p.get("id");
+  if (id && id !== "base" && /^[a-z][a-z0-9-]*$/.test(id)) document.write(`<link rel="stylesheet" id="sample-theme" href="../../../themes/${id}.css">`);
+})();
+</script>
+<link rel="stylesheet" href="../../../components/bundle.css">
+<link rel="stylesheet" href="assets/theme-preview.css">
+</head>
+<body class="ui-root">
+<main class="ui-page tp" data-frame="content" id="tp" aria-busy="true">
+  <div class="ui-page__body">
+    <div class="ui-stack ui-stack--block" aria-hidden="true">
+      <span class="ui-skeleton ui-skeleton--title"></span>
+      <span class="ui-skeleton ui-skeleton--text"></span>
+    </div>
+    <span class="ui-sr-only">불러오는 중</span>
+  </div>
+</main>
+<script src="../../../components/bundle.js"></script>
+<script src="../shared/lib/faker-ko-10.6.0.min.js"></script>
+<script src="../shared/images.js"></script>
+<script src="../commerce/assets/data/catalog.js"></script>
+<script src="../store/assets/data/store-data.js"></script>
+<script src="assets/theme-preview.js"></script>
+</body>
+</html>

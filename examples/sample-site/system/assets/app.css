@@ -91,6 +91,22 @@
   @media (max-width: 599.98px), (pointer: coarse) {
     .app-tpl__link { display: inline-flex; align-items: center; min-block-size: var(--control-h); }
   }
+
+  /* 테마 쪽(themes.html): 앱 틀이 1100px 이상이면 왼쪽 목록(side-width) · 오른쪽 견본 화면, 그보다 좁으면 목록 위 · 견본 아래.
+     목록 칸 폭은 옆 칸 폭(side-width)의 1.25배다 — 카드 안 설명이 세 줄 안에 든다 */
+  .app-themes { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-block); align-items: start; }
+  @container ui-app-shell (min-width: 1100px) {
+    .app-themes { grid-template-columns: calc(var(--side-width) * 1.25) minmax(0, 1fr); }
+  }
+  /* 좁을 때 목록 카드: 두 칸이면 네 벌이 두 줄로 꽉 찬다(덜 찬 줄이 없다). 넓은 화면의 옆 칸에서는 한 열 */
+  .app-theme-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @container ui-app-shell (min-width: 1100px) { .app-theme-list { grid-template-columns: minmax(0, 1fr); } }
+  @container ui-app-shell (max-width: 599.98px) { .app-theme-list { grid-template-columns: minmax(0, 1fr); } }
+  /* 브랜드 열 단계 띠: 카드 안 설명 아래 한 줄(원시 팔레트 띠와 같은 모양, 높이만 낮춘다) */
+  .app-theme-ramp { margin-block-start: var(--space-4); }
+  .app-theme-ramp .app-ramp__chip { block-size: var(--space-12); }
+  /* 견본 화면 틀: 견본 쪽의 높이만큼 늘어나(iframe 안에서 스크롤하지 않는다) 쪽과 함께 스크롤한다. 높이는 견본이 알려 준다 */
+  .app-theme-frame { display: block; inline-size: 100%; block-size: calc(var(--control-lg) * 20); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg); }
 }
 
 @layer product {
