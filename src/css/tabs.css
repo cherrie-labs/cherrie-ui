@@ -19,6 +19,9 @@
   height: 44px; padding: 0 var(--space-12); border: 0; background: transparent; cursor: pointer;
   font: var(--type-label); color: var(--text-2); white-space: nowrap;
 }
+/* 밑줄 탭의 첫 탭은 앞 여백이 없다: 첫 글자와 밑줄이 탭 줄 위의 제목·아래 본문과 같은 x 에서 시작한다(분할 단추는 상자라 그대로) */
+.ui-tabs__list > .ui-tabs__tab:first-of-type:not(.ui-tabs--segmented *) { padding-inline-start: 0; }
+.ui-tabs__list > .ui-tabs__tab:first-of-type:not(.ui-tabs--segmented *)::after { left: 0; }
 @media (hover: hover) { .ui-tabs__tab:hover { color: var(--text); } }
 /* 누름: 손가락 화면에서도 눌렸음이 보이게 면을 잠깐 칠한다 */
 .ui-tabs__tab:active:not(:disabled) { background: var(--surface-pressed); border-radius: var(--radius-sm); }

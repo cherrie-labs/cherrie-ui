@@ -100,12 +100,12 @@ node tools/capture/test-layout.mjs
 
 ## 쪽 단위 검사(auditPage)
 
-샘플 사이트(`Sample-*`)의 **밝음 1200·700·390px**에서 띄운 쪽 전체를 잰다(`audit.mjs`의 `auditPage`). 관문 아홉에 걸린 경고(`gate: true`)가 하나라도 있으면 그 캡처는 실패(`failures`의 `page`)이고 종료 코드가 1이다. 나머지 열 판정은 경고로만 남는다. 쪽 틀로 옮기는 중인 사이트를 볼 때는 `--page-advisory`를 붙인다. 그러면 관문도 경고로만 남고 종료 코드에 영향을 주지 않는다. `report.json`의 최상위 `page`에 실패 판정 여부(`strict`), 판정별·사이트별 경고 수(`byCategory`·`bySite`), 관문 경고 수(`gateWarnings`)가 남는다. 각 캡처의 `page`에는 경고 목록·뺀 요소(`skipped`)·돈 판정(`checked`)이 남는다. `index.html`의 캡처 카드에 「쪽 경고」가 펼쳐진다.
+샘플 사이트(`Sample-*`)의 **밝음 1200·700·390px**에서 띄운 쪽 전체를 잰다(`audit.mjs`의 `auditPage`). 관문 열에 걸린 경고(`gate: true`)가 하나라도 있으면 그 캡처는 실패(`failures`의 `page`)이고 종료 코드가 1이다. 나머지 열한 판정은 경고로만 남는다. 부품 미리보기는 **밝음 1200·390px**에서 「절 안 시작선」(관문, 실패)과 「시작선 수」(경고)만 잰다(`previews: true`로 `pv-*` 틀 안도 잰다. 미리보기 틀은 견본을 휴대폰 틀·좁은 틀에 놓아 덩어리 x가 일부러 여럿이라 「시작선 수」는 경고다). 쪽 틀로 옮기는 중인 사이트를 볼 때는 `--page-advisory`를 붙인다. 그러면 관문도 경고로만 남고 종료 코드에 영향을 주지 않는다. `report.json`의 최상위 `page`에 실패 판정 여부(`strict`), 판정별·사이트별 경고 수(`byCategory`·`bySite`), 관문 경고 수(`gateWarnings`)가 남는다. 각 캡처의 `page`에는 경고 목록·뺀 요소(`skipped`)·돈 판정(`checked`)이 남는다. `index.html`의 캡처 카드에 「쪽 경고」가 펼쳐진다.
 
 ```bash
 node tools/capture/capture.mjs --only 'Sample-*' --out out/capture/page
 node tools/capture/capture.mjs --only 'Sample-blog-*' --page-advisory --out out/capture/page-wip   # 관문을 경고로만
-node tools/capture/test-page.mjs       # 관문 아홉·한쪽 빈 상자·감긴 마지막 줄의 고정 HTML 시험
+node tools/capture/test-page.mjs       # 관문 열·한쪽 빈 상자·감긴 마지막 줄의 고정 HTML 시험
 node tools/capture/test-page-frame.mjs # 쪽 틀(components/Page) 좌표
 node tools/capture/test-docs-sites.mjs # 문서 두 사이트·TemplateDocs 좌표(목차 y, 넓게 끝, 알약 크기, 390 표)
 node tools/capture/test-template-tools.mjs # 도구 견본 셋(Editor·Board·Calendar): 1440·1200·700·390 × 두 테마 auditPage 경고 0·넘침 0·대비·상자 안 한쪽만 빈 덩어리 0(가로)·옆 칸보다 일찍 끝난 카드 0(세로), 견본별 행동(밝음 1440·1200·1000·390, 어두움 1440·390: 거른 채 끌어 놓기, 묶음 행, 맞추기 배율 한 단계, 150% 판 잘림, 숫자 칸 범위 오류, 다른 달 새 일정, 하루 종일, 600px 미만 누를 자리 44px). --shots <폴더> 로 찍는다
@@ -115,7 +115,7 @@ node tools/capture/test-foundation-pages.mjs # system 「간격과 밀도」·�
 ```
 
 - 기대값은 탐침으로 읽는다. 재려는 요소 안에 `width: var(--역할)`인 보이지 않는 요소를 잠깐 넣어 폭을 재고 지운다. 섬(`data-density`를 단 상자) 안에서는 섬의 값이다. 허용 오차는 0.5px다. 간격 눈금은 `layout-tokens.mjs`로 `tokens.json`에서 읽고, 「없는 클래스」의 클래스 목록은 `components/bundle.css`의 선택자에서 만든다.
-- **관문 아홉**(`PAGE_GATES`, 샘플에서 실패): 밀도 속성과 섬 · 상표와 쪽 제목(겉 틀 셋: `TopNav`는 상표 x = 쪽 제목 x, `AppShell`은 상표 x = 사이드 항목 안쪽 x, `ui-page-shell`은 상표 x = 탐색 항목 안쪽 x. 트리 행이면 첫 펼침 화살표가 이 x에 선다) · 시작선 수(1~7px 어긋남, 16·24 배수 밖 들여쓰기) · 같은 관계의 다른 단계(쪽·절·상자 직속 형제 사이, 막대 아래 ↔ 쪽 머리. 작은 카드 `--compact`는 따로 견주고, 카드 아래 줄처럼 `margin-top: auto`로 밀어 내린 줄은 세지 않는다) · 행 높이(한 표·한 목록 안. 글자가 접힌 행, 글자 없는 견본 묶음이 두 줄로 감긴 행, 묶음 머리 행은 빼고, 보조 줄 행끼리는 따로 견준다) · 제목 순서(쪽 > 절 > 카드, 읽는 글 소제목 ≥ 본문, 읽는 쪽 `copy-lead` ≥ `copy-prose`) · 390px 수렴(600px 미만에서 시작선 16, 좁은 폭 display(31px)보다 큰 글자 없음, 행·글자 조작 요소 44 이상) · 없는 클래스 · 제목 아래 < 제목 위.
+- **관문 열**(`PAGE_GATES`, 샘플에서 실패): 밀도 속성과 섬 · 상표와 쪽 제목(겉 틀 셋: `TopNav`는 상표 x = 쪽 제목 x, `AppShell`은 상표 x = 사이드 항목 안쪽 x, `ui-page-shell`은 상표 x = 탐색 항목 안쪽 x. 트리 행이면 첫 펼침 화살표가 이 x에 선다) · 시작선 수(1~7px 어긋남, 16·24 배수 밖 들여쓰기) · 절 안 시작선(테두리·바탕 없는 덩어리 — 상자 밖 목록의 행·묶음 머리·목록 안 빈 상태, 작은 빈 상태, 밑줄 탭 첫 탭 — 의 첫 잉크 x = 덩어리 왼쪽 끝, 허용 0.5px. 첫 잉크는 글자·아이콘·아바타, 면이 있는 배지·코드 조각 안 글자면 그 면의 왼쪽. 앞 표시 없는 행이 다른 행의 제목 열에 맞춘 것은 통과. 카드 목록·카드·팝오버·메뉴 안 목록은 뺀다. 단 목록 안 제목 열 — 앞 표시 있는 행끼리 제목 x 하나, 앞 표시 없는 행 본문 x = 그 제목 x 또는 앞 표시 x, 아래 줄 메타·동작 x = 본문 x — 은 상자 안 목록에서도 잰다) · 같은 관계의 다른 단계(쪽·절·상자 직속 형제 사이, 막대 아래 ↔ 쪽 머리. 작은 카드 `--compact`는 따로 견주고, 카드 아래 줄처럼 `margin-top: auto`로 밀어 내린 줄은 세지 않는다) · 행 높이(한 표·한 목록 안. 글자가 접힌 행, 글자 없는 견본 묶음이 두 줄로 감긴 행, 묶음 머리 행은 빼고, 보조 줄 행끼리는 따로 견준다) · 제목 순서(쪽 > 절 > 카드, 읽는 글 소제목 ≥ 본문, 읽는 쪽 `copy-lead` ≥ `copy-prose`) · 390px 수렴(600px 미만에서 시작선 16, 좁은 폭 display(31px)보다 큰 글자 없음, 행·글자 조작 요소 44 이상) · 없는 클래스 · 제목 아래 < 제목 위.
 - **끝까지 경고**(`PAGE_WARNINGS`): 리듬 밖 값 · 가운데 축 · 상자 안 글자 시작 · 끝선 수 · 글 폭 · 옆 칸 거리 · 막대 안 높이 · 칸 빈칸 · 긴 짧은 칸 · 한쪽 빈 상자 · 감긴 마지막 줄(아래 「한쪽 빈 상자 검사」).
 - **빼는 곳**: 뜨는 면(대화상자·팝오버·메뉴·토스트·질문창), 미리보기 전용 `.pv-*`, 고정 위치 막대, 숨김 요소. 요소에 `data-audit-skip="<판정 이름>: <이유>"`를 달면 그 요소와 자손을 그 판정에서 뺀다. 이유가 비면 「건너뛰기 이유 없음」이고 관문과 같이 실패다. 뺀 요소와 이유는 캡처의 `page.skipped`에 남는다.
 

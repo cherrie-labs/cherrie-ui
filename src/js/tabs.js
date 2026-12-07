@@ -19,12 +19,15 @@
     function place(animate) {
       const tab = current();
       if (!tab) return;
-      const inset = segmented ? 0 : 8; // 밑줄은 ::after 와 같은 안쪽 여백
+      // 밑줄은 ::after 와 같은 안쪽 여백(탭 좌우 여백 − 4, 글자 양쪽으로 4px 나온다). 앞 여백이 없는 첫 탭은 글자 x 에서 시작한다
+      const pad = segmented ? null : getComputedStyle(tab);
+      const start = segmented ? 0 : Math.max(0, parseFloat(pad.paddingLeft) - 4);
+      const end = segmented ? 0 : Math.max(0, parseFloat(pad.paddingRight) - 4);
       if (!animate) list.removeAttribute("data-ready");
       else if (!list.hasAttribute("data-ready")) { list.setAttribute("data-ready", ""); void list.offsetWidth; }
-      list.style.setProperty("--_x", `${tab.offsetLeft + inset}px`);
-      list.style.setProperty("--_w", String(tab.offsetWidth - inset * 2));
-      list.style.setProperty("--_px", `${tab.offsetWidth - inset * 2}px`);
+      list.style.setProperty("--_x", `${tab.offsetLeft + start}px`);
+      list.style.setProperty("--_w", String(tab.offsetWidth - start - end));
+      list.style.setProperty("--_px", `${tab.offsetWidth - start - end}px`);
     }
 
     function select(tab, focus) {

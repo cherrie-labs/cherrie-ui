@@ -429,16 +429,16 @@ export function auditLayout(options = {}) {
 
 // ─────────────────────────────────────────────────────────────────────────────
 // 쪽 단위 검사(auditPage). 샘플 사이트를 띄운 화면 전체를 재서 밀도·쪽 틀 규칙을 본다(명세 7절 「쪽 단위 검사」).
-// 아래 아홉(PAGE_GATES)은 관문이다. capture.mjs 가 샘플 사이트에서 관문 경고(gate: true)를 실패로 센다(--page-advisory 면 경고). 나머지(PAGE_WARNINGS)는 끝까지 경고다.
+// 아래 열(PAGE_GATES)은 관문이다. capture.mjs 가 샘플 사이트에서 관문 경고(gate: true)를 실패로 센다(--page-advisory 면 경고). 나머지(PAGE_WARNINGS)는 끝까지 경고다.
 // 기대값은 탐침으로 읽는다: 재려는 요소 안에 width: var(--역할) 인 보이지 않는 요소를 잠깐 넣고 폭을 잰 뒤 지운다.
 // 요소에 data-audit-skip="<판정>: <이유>" 를 달면 그 요소와 자손을 그 판정에서 뺀다. 이유가 비면 「건너뛰기 이유 없음」이고 관문과 같이 실패다(명세 7절). 뺀 것은 skipped 에 남는다.
-export const PAGE_GATES = ['밀도 속성과 섬', '상표와 쪽 제목', '시작선 수', '같은 관계의 다른 단계', '행 높이', '제목 순서', '390px 수렴', '없는 클래스', '제목 아래 < 제목 위'];
+export const PAGE_GATES = ['밀도 속성과 섬', '상표와 쪽 제목', '시작선 수', '절 안 시작선', '같은 관계의 다른 단계', '행 높이', '제목 순서', '390px 수렴', '없는 클래스', '제목 아래 < 제목 위'];
 export const PAGE_WARNINGS = ['리듬 밖 값', '가운데 축', '상자 안 글자 시작', '끝선 수', '글 폭', '옆 칸 거리', '막대 안 높이', '칸 빈칸', '긴 짧은 칸', '한쪽 빈 상자', '감긴 마지막 줄'];
 
 export function auditPage(options = {}) {
   if (!Array.isArray(options.spacing)) throw new Error('auditPage: spacing 을 layout-tokens.mjs 로 읽어 넘기세요');
   // page.evaluate 는 이 함수 글자만 브라우저로 보내므로 판정 이름을 안에 다시 적는다. test-page.mjs 가 PAGE_GATES 와 같은지 본다
-  const PAGE_GATES = ['밀도 속성과 섬', '상표와 쪽 제목', '시작선 수', '같은 관계의 다른 단계', '행 높이', '제목 순서', '390px 수렴', '없는 클래스', '제목 아래 < 제목 위'];
+  const PAGE_GATES = ['밀도 속성과 섬', '상표와 쪽 제목', '시작선 수', '절 안 시작선', '같은 관계의 다른 단계', '행 높이', '제목 순서', '390px 수렴', '없는 클래스', '제목 아래 < 제목 위'];
   const known = new Set(options.classes || []);
   const TOL = .5;
   const warnings = [], skipped = [], checked = {};
@@ -465,7 +465,8 @@ export function auditPage(options = {}) {
     for (let p = el; p; p = p.parentElement) { const s = style(p); if (s.display === 'none' || s.visibility === 'hidden' || s.contentVisibility === 'hidden' || +s.opacity <= .001) return false; }
     return true;
   }
-  const usable = el => visible(el) && !preview(el) && !fixedBar(el);
+  // options.previews: 부품 미리보기(pv-* 틀 안)도 잰다. capture.mjs 가 미리보기에 「절 안 시작선」만 돌릴 때 켠다
+  const usable = el => visible(el) && (options.previews || !preview(el)) && !fixedBar(el);
   function skipFor(el, name) {
     for (let p = el; p && p !== document.documentElement; p = p.parentElement) {
       const v = p.getAttribute && p.getAttribute('data-audit-skip');
@@ -639,6 +640,87 @@ export function auditPage(options = {}) {
     for (const v of xs.filter(v => v.x - base > TOL && v.x - base < 8)) warn(name, v.el, `시작선이 ${round(v.x - base)}px 어긋났다(${base} · ${v.x})`, { lines });
     const far = odd.filter(v => v.x - base >= 8);
     if (far.length) warn(name, far[0].el, `한 열의 시작선이 ${lines.length}개다: ${lines.join(' · ')}`, { lines, count: far.length });
+  })();
+
+  // 3-2. 절 안 시작선: 테두리·바탕이 없는 덩어리(상자 밖 목록·묶음 머리·작은 빈 상태·밑줄 탭 줄)는 글자·앞 표시가 덩어리의 왼쪽 끝에서 시작한다.
+  //   「시작선 수」는 덩어리 상자의 x 만 재서, 상자는 절 제목에 맞는데 행 안쪽 여백만큼 글자가 들어간 목록을 놓쳤다(허용 0.5px).
+  //   잰 값: 행·묶음 머리·빈 상태·첫 탭마다 첫 잉크의 x — 글자 줄 상자, 아이콘·그림·아바타·체크 상자의 왼쪽, 면이 있는 작은 상자(배지·코드 조각) 안 글자면 그 상자의 왼쪽.
+  //   빼는 곳: 안쪽 여백이 행 여백을 대신하지 않는 테두리 상자(카드 목록·카드·팝오버·메뉴) 안의 목록·묶음 머리, 떠 있는 층, 가운데 정렬 덩어리.
+//   단 목록 안 제목 열(앞 표시 없는 행·아래 줄 메타·동작)은 상자 안 목록에서도 잰다
+  (() => {
+    const name = '절 안 시작선'; if (off(name)) return; count(name);
+    const BOXED = '.ui-list--card, .ui-card, .ui-popover, .ui-menu';
+    const MEDIA = 'svg, img, .ui-icon, .ui-aspect, .ui-avatar, .ui-empty__mark, .ui-skeleton, .ui-check, .ui-switch, input, select, textarea';
+    const paintedBox = el => { const s = style(el); return (s.backgroundColor !== 'rgba(0, 0, 0, 0)' && s.backgroundColor !== 'transparent') || ['Left', 'Top'].some(k => parseFloat(s['border' + k + 'Width']) > 0 && s['border' + k + 'Style'] !== 'none'); };
+    function inkLeft(el) {
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, { acceptNode: n => n.nodeType === 3 ? (n.textContent.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP) : (n.matches(MEDIA) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP) });
+      let best = null;
+      for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+        const host = n.nodeType === 3 ? n.parentElement : n;
+        if (!visible(host) || host.closest('.ui-sr-only')) continue;
+        let x;
+        if (n.nodeType === 3) { const range = document.createRange(); range.selectNodeContents(n); const r = [...range.getClientRects()].find(q => q.width > .5 && q.height > .5); if (!r) continue; x = r.left; }
+        else { const r = rect(n); if (r.width < .5 || r.height < .5) continue; x = r.left; }
+        // 면이 있는 상자(코드 조각·배지·키·태그) 안 글자는 그 면의 왼쪽이 보이는 시작이다. 줄이 꺾인 줄 안 상자는 첫 줄 상자의 왼쪽
+        for (let p = host; p && p !== el; p = p.parentElement) if (paintedBox(p)) x = Math.min(x, (p.getClientRects()[0] || rect(p)).left);
+        best = best == null ? x : Math.min(best, x);
+      }
+      return best;
+    }
+    const targets = [];
+    for (const list of document.querySelectorAll('.ui-list')) {
+      if (list.matches('.ui-list--card') || list.closest(BOXED.replace('.ui-list--card, ', '')) || !usable(list) || centered(list) || paintedBox(list) || skipFor(list, name)) continue;
+      // 앞 표시가 있는 행의 본문 x: 앞 표시 없는 행은 이 x(제목 열)에서 시작해도 된다(List 가 본문을 앞 칸 폭만큼 민다)
+      const LEAD = ':scope > :is(.ui-list__leading, .ui-avatar)';
+      const titleXs = [...list.querySelectorAll('.ui-list__row')].filter(r => r.querySelector(LEAD) && r.querySelector(':scope > .ui-list__body')).map(r => rect(r.querySelector(':scope > .ui-list__body')).left);
+      for (const row of list.querySelectorAll(':scope > .ui-list__row, :scope > li > .ui-list__row, :scope > .ui-list__heading, :scope > li > .ui-list__heading, :scope > .ui-empty, :scope > li > .ui-empty')) targets.push({ el: row, edge: list, what: row.matches('.ui-list__heading') ? '묶음 머리' : row.matches('.ui-empty') ? '목록 안 빈 상태' : '목록 행', also: row.matches('.ui-list__row') && !row.querySelector(LEAD) ? titleXs : [] });
+    }
+    for (const h of document.querySelectorAll('.ui-list__heading')) if (!h.closest('.ui-list') && !h.closest(BOXED)) targets.push({ el: h, edge: h, what: '묶음 머리' });
+    for (const e of document.querySelectorAll('.ui-empty--compact')) if (!e.closest('.ui-list')) targets.push({ el: e, edge: e.parentElement.closest('td, th') || e, what: '작은 빈 상태' });
+    for (const t of document.querySelectorAll('.ui-tabs__list')) if (!t.closest('.ui-tabs--segmented') && !paintedBox(t.parentElement || t)) { const first = t.querySelector(':scope > [role="tab"], :scope > .ui-tabs__tab'); if (first) targets.push({ el: first, edge: t, what: '밑줄 탭 첫 탭' }); }
+    for (const t of targets) {
+      // 가운데 정렬은 덩어리(목록·탭 줄)에서 본다. 단추로 된 탭·행은 글자 가운데 정렬이 기본값이다
+      if (!usable(t.el) || centered(t.edge.matches('td, th') ? t.el : t.edge) || skipFor(t.el, name) || t.el.closest(FLOATING)) continue;
+      // 바탕·테두리를 스스로 칠한 행(고른 행 바탕은 빼고)과 덩어리는 상자다
+      if (t.el !== t.edge && t.el.matches('.ui-empty') && paintedBox(t.el)) continue;
+      // 고른 탭으로 가로 스크롤된 탭 줄은 처음 자리로 돌려 재고 되돌린다
+      const scrolled = t.edge.scrollLeft;
+      if (scrolled) t.edge.scrollLeft = 0;
+      const x = inkLeft(t.el);
+      if (scrolled) t.edge.scrollLeft = scrolled;
+      if (x == null) continue;
+      const es = style(t.edge), er = rect(t.edge);
+      const edgeX = er.left + parseFloat(es.borderLeftWidth) + (t.edge.matches('td, th') ? parseFloat(es.paddingLeft) : 0);
+      const d = round(x - edgeX);
+      if (Math.abs(d) > TOL && !(t.also || []).some(v => Math.abs(x - v) <= TOL)) warn(name, t.el, `${t.what} 글자가 덩어리 왼쪽 끝(${round(edgeX)})보다 ${d}px ${d > 0 ? '들어갔다' : '나갔다'}(${round(x)})`, { edgeX: round(edgeX), inkX: round(x), offset: d, part: t.what });
+    }
+    // 목록 안 제목 열: 테두리 상자(카드·카드 목록) 안 목록도 본다. 위 판정은 상자 안 목록을 통째로 빼서, 앞 칸 폭을 잘못 알고 민 행을 놓쳤다.
+    //   ① 앞 표시 있는 행끼리 제목 x 가 같다. ② 앞 표시 없는 행의 본문 x 는 그 제목 x 나 앞 표시 x(행 시작선) 둘 중 하나다 — 그 사이 어중간한 x 가 아니다.
+    //   ③ 본문 아래 줄로 내려간 메타·동작은 본문과 같은 x 에서 시작한다(본문만 밀고 동작은 안 밀면 한 행 안 시작선이 둘이다).
+//      메타와 한 줄에 선 동작은 본문 오른쪽 끝에 맞으면 된다
+    for (const list of document.querySelectorAll('.ui-list')) {
+      if (!usable(list) || centered(list) || skipFor(list, name) || list.closest(FLOATING)) continue;
+      const LEAD = ':scope > :is(.ui-list__leading, .ui-avatar)', BODY = ':scope > .ui-list__body';
+      const rowsIn = [...list.querySelectorAll(':scope > .ui-list__row, :scope > li > .ui-list__row')].filter(r => usable(r) && !skipFor(r, name) && r.querySelector(BODY));
+      const led = rowsIn.filter(r => r.querySelector(LEAD)).map(r => ({ row: r, title: inkLeft(r.querySelector(BODY)), lead: inkLeft(r.querySelector(LEAD)) })).filter(v => v.title != null);
+      const titles = led.map(v => v.title), leads = led.map(v => v.lead).filter(v => v != null);
+      if (titles.length > 1 && Math.max(...titles) - Math.min(...titles) > TOL) warn(name, led.find(v => Math.abs(v.title - Math.min(...titles)) > TOL)?.row || led[0].row, `앞 표시 있는 행의 제목 x 가 여럿이다: ${[...new Set(titles.map(round))].join(' · ')}`, { titleXs: titles.map(round), part: '목록 제목 열' });
+      if (titles.length) for (const row of rowsIn.filter(r => !r.querySelector(LEAD))) {
+        const x = inkLeft(row.querySelector(BODY)); if (x == null) continue;
+        if (![...titles, ...leads].some(v => Math.abs(x - v) <= TOL)) warn(name, row, `앞 표시 없는 행의 본문(${round(x)})이 다른 행의 제목(${round(titles[0])})에도 앞 표시(${leads.length ? round(leads[0]) : '-'})에도 맞지 않는다`, { inkX: round(x), titleX: round(titles[0]), leadX: leads.length ? round(leads[0]) : null, part: '앞 표시 없는 행' });
+      }
+      for (const row of rowsIn) {
+        const br = rect(row.querySelector(BODY));
+        for (const side of row.querySelectorAll(':scope > :is(.ui-list__meta, .ui-list__actions)')) {
+          if (!usable(side)) continue;
+          const sr = rect(side); if (sr.width < .5 || sr.top < br.bottom - TOL) continue;
+          const d = round(sr.left - br.left);
+          // 메타와 한 줄을 나눠 쓰는 동작은 행 끝(본문 오른쪽 끝)에 선다. 그 경우는 오른쪽 끝선으로 본다
+          if (side.matches('.ui-list__actions') && Math.abs(sr.right - br.right) <= TOL && row.querySelector(':scope > .ui-list__meta')) continue;
+          if (Math.abs(d) > TOL) warn(name, row, `본문 아래 줄로 내려간 ${side.matches('.ui-list__actions') ? '동작' : '메타'}(${round(sr.left)})가 본문(${round(br.left)})과 ${d}px 어긋났다`, { bodyX: round(br.left), sideX: round(sr.left), offset: d, part: '아래 줄 메타·동작' });
+        }
+      }
+    }
   })();
 
   // 4. 같은 관계의 다른 단계 + 리듬 밖 값 — 그릇마다 형제 사이 거리를 모은다
