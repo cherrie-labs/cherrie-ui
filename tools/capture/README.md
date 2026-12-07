@@ -77,6 +77,7 @@ node tools/capture/capture.mjs --only 'Sample-*' --out out/capture/page
 node tools/capture/test-page.mjs       # 관문 아홉의 고정 HTML 시험
 node tools/capture/test-page-frame.mjs # 쪽 틀(components/Page) 좌표
 node tools/capture/test-docs-sites.mjs # 문서 두 사이트·TemplateDocs 좌표(목차 y, 넓게 끝, 알약 크기, 390 표)
+node tools/capture/test-token-pages.mjs # system 기초 쪽 표 폭(끝선·남는 폭 열 하나), 색 쪽 역할 표·팔레트 띠·390 쪽 길이
 ```
 
 - 기대값은 탐침으로 읽는다. 재려는 요소 안에 `width: var(--역할)`인 보이지 않는 요소를 잠깐 넣어 폭을 재고 지운다. 섬(`data-density`를 단 상자) 안에서는 섬의 값이다. 허용 오차는 0.5px다. 간격 눈금은 `layout-tokens.mjs`로 `tokens.json`에서 읽고, 「없는 클래스」의 클래스 목록은 `components/bundle.css`의 선택자에서 만든다.

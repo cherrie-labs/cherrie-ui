@@ -66,12 +66,21 @@
     return `<figure class="ui-code-block ui-code-block--wrap" data-ui="code-block"${lang ? ` data-lang="${esc(lang)}"` : ""}${file ? ` data-file="${esc(file)}"` : ""}><pre><code>${esc(text)}</code></pre></figure>`;
   }
 
-  /* 표: 첫 칸은 600px 미만 감싸개 폭에서 1행 제목, 나머지는 2행 이하 meta 로 쌓인다 */
+  /* 표: 첫 칸은 600px 미만 감싸개 폭에서 1행 제목, 나머지는 2행 이하 meta 로 쌓인다.
+     opts.primary: 남는 폭을 가질 열 번호(열 머리에 ui-table__primary). 표 하나에 한 열이고, 다른 열은 내용 폭이다.
+     opts.nowrap(i): 그 열 칸을 꺾지 않는다(ui-table__nowrap). 띄어쓰기가 있는 짧은 값(글자 스타일 값 등) 열에 단다.
+     행이 { detail, id } 이면 펼침 상세 행(tr.ui-table__detail, 처음에는 hidden)이다. 펼침 단추(ui-table__expand)는 소비자가 칸에 둔다 */
   function table(head, rows, opts) {
     const o = opts || {};
     const narrow = o.narrow || (i => i === 0 ? "title" : "block");
     const label = i => { const h = head[i]; return h && h.html == null && typeof h === "string" ? h.replace(/`/g, "") : (h && h.label) || ""; };
-    return `<div class="ui-table-wrap ui-table-wrap--stack${o.wrapClass ? ` ${o.wrapClass}` : ""}"${o.auditSkip ? ` data-audit-skip="${esc(o.auditSkip)}"` : ""}><table class="ui-table ui-table--stack app-doc-table${o.cls ? ` ${o.cls}` : ""}">${o.caption ? `<caption class="ui-sr-only">${esc(o.caption)}</caption>` : ""}<thead><tr>${head.map((h, i) => `<th scope="col"${o.num && o.num(i) ? ' class="ui-table__num"' : ""}>${h.html != null ? h.html : (h ? inline(h) : '<span class="ui-sr-only">항목</span>')}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr${r.attrs || ""}>${(r.cells || r).map((c, i) => `<td data-narrow="${narrow(i)}"${narrow(i) === "block" && label(i) ? ` data-label="${esc(label(i))}"` : ""}${o.num && o.num(i) ? ' class="ui-table__num"' : ""}>${c && c.html != null ? c.html : inline(c || "")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    const thCls = i => [o.num && o.num(i) ? "ui-table__num" : "", o.primary === i ? "ui-table__primary" : ""].filter(Boolean).join(" ");
+    const tdCls = i => [o.num && o.num(i) ? "ui-table__num" : "", o.nowrap && o.nowrap(i) ? "ui-table__nowrap" : ""].filter(Boolean).join(" ");
+    const cls = c => c ? ` class="${c}"` : "";
+    const row = r => r.detail != null
+      ? `<tr class="ui-table__detail" id="${esc(r.id)}" hidden><td colspan="${head.length}">${r.detail}</td></tr>`
+      : `<tr${r.attrs || ""}>${(r.cells || r).map((c, i) => `<td data-narrow="${narrow(i)}"${narrow(i) === "block" && label(i) ? ` data-label="${esc(label(i))}"` : ""}${cls(tdCls(i))}>${c && c.html != null ? c.html : inline(c || "")}</td>`).join("")}</tr>`;
+    return `<div class="ui-table-wrap ui-table-wrap--stack${o.wrapClass ? ` ${o.wrapClass}` : ""}"${o.auditSkip ? ` data-audit-skip="${esc(o.auditSkip)}"` : ""}><table class="ui-table ui-table--stack app-doc-table${o.cls ? ` ${o.cls}` : ""}">${o.caption ? `<caption class="ui-sr-only">${esc(o.caption)}</caption>` : ""}<thead><tr>${head.map((h, i) => `<th scope="col"${cls(thCls(i))}>${h.html != null ? h.html : (h ? inline(h) : '<span class="ui-sr-only">항목</span>')}</th>`).join("")}</tr></thead><tbody>${rows.map(row).join("")}</tbody></table></div>`;
   }
 
   function doDont(b) {
