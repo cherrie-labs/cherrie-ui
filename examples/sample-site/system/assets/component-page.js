@@ -4,7 +4,9 @@
      개요 → 언제 쓰나 → 구성 → 변형과 상태 → 해야 할 것과 하지 말 것 → 접근성과 키보드 → 휴대폰 모양 → 코드
      → 클래스·속성·이벤트·토큰 → 관련 부품 → 샘플에서 쓴 곳 → 변경 기록 → 더 읽기
    템플릿(화면 견본, data.templates)도 이 쪽을 쓴다. 자기 클래스·스크립트가 없어 「클래스·속성·이벤트·토큰」「샘플에서 쓴 곳」을 그리지 않고,
-   「하지 말 것」은 그림 칸 없는 목록이며, 「관련 부품」은 「쓰는 부품」이다. 경로와 분류 태그는 템플릿 쪽을 가리킨다.
+   README 「바꿔 쓸 때 지킬 것」과 「하지 말 것」은 그림 칸 없는 목록으로 나란히 두고, 「화면 순서」는 「구성」이다.
+   「관련 부품」 자리는 「쓰는 부품」 표다. 미리보기에 실제로 나오는 부품(build.py 가 클래스·data-ui·API 로 찾았다)이고 썸네일을 두지 않는다.
+   경로와 분류 태그는 템플릿 쪽을 가리킨다.
    쓰는 부품: Breadcrumb, PageHeader, Section, Tag, Example, DoDont, Table, Kbd, CodeBlock, CopyButton, List, Card, AspectRatio, Accordion, EmptyState. */
 (() => {
   const ROOT = "../../../components/";
@@ -43,6 +45,11 @@
     document.title = `${c.name} — Armatura 디자인 시스템`;
     const preview = `${ROOT}${c.name}/preview.html`;
 
+    /* README 첫 문단의 첫 문장 */
+    function firstSentence(s) {
+      const m = /^(.+?다\.)(\s|$)/.exec(s || "");
+      return m ? m[1] : (s || "");
+    }
     /* 글 조각: `코드` 가운데 부품 이름은 그 상세로 잇는다 */
     function md(s) {
       return S.inline(s).replace(/<code class="ui-code">([A-Za-z]+)<\/code>/g, (m, n) =>
@@ -150,8 +157,9 @@
 
       /* 해야 할 것과 하지 말 것 */
       if (tpl && (doc.do.length || doc.dont.length)) {
-        /* 템플릿 README 의 「해야 할 것」「하지 말 것」은 그림 칸 없는 목록이다. 두 칸 틀(DoDont)에 한 칸만 두면 옆이 비므로 절마다 목록으로 둔다 */
-        if (doc.do.length) add("s-do", "해야 할 것", prose(items(doc.do)));
+        /* 템플릿 README 의 「바꿔 쓸 때 지킬 것」「하지 말 것」은 그림 칸 없는 목록이다. 두 칸 틀(DoDont)에 한 칸만 두면 옆이 비므로 절마다 목록으로 둔다.
+           절 이름은 README 그대로다 */
+        if (doc.do.length) add("s-do", doc.doTitle || "해야 할 것", prose(items(doc.do)));
         if (doc.dont.length) add("s-dont", "하지 말 것", prose(items(doc.dont)));
       } else if (doc.do.length || doc.dont.length) {
         /* 그림 칸(__example)은 README 절의 ```html 예시 마크업이다. 목록 첫 항목을 그린다 */
@@ -204,8 +212,12 @@
 
       /* 관련 부품 */
       const rel = doc.related.map(n => byName[n]).filter(Boolean);
-      if (rel.length) {
-        add("s-related", tpl ? "쓰는 부품" : "관련 부품", `<div class="ui-grid ui-grid--auto" style="--_min: 220px" data-audit-skip="리듬 밖 값: 같은 줄 카드가 높이를 맞춰 발(ui-card__foot)이 바닥에 붙는다(Card 세로 흐름)">${rel.map(r => `<article class="ui-card ui-card--interactive app-comp" aria-labelledby="rel-${esc(r.name)}"><div class="ui-aspect app-comp__thumb" style="--_ratio: 440 / 275">${S.thumb(r)}</div><div class="ui-card__head"><h3 class="ui-card__title" id="rel-${esc(r.name)}"><a class="app-comp__link" href="${esc(S.frame.componentHref(r.name))}">${esc(r.name)}</a></h3><span class="ui-card__meta">${esc(groupLabel[r.group] || r.group)}</span></div><div class="ui-card__body"><p class="ui-text ui-text--sm ui-text--muted ui-text--clamp-2">${S.inline(r.summary)}</p></div></article>`).join("")}</div>`,
+      if (rel.length && tpl) {
+        /* 템플릿은 부품이 열 개 넘게 나온다. 썸네일 카드 대신 표 한 장이 절 폭을 채운다(마지막 줄에 카드 한 장만 남지 않는다) */
+        add("s-related", "쓰는 부품", `<div class="ui-table-wrap"><table class="ui-table"><thead><tr><th scope="col">부품</th><th scope="col">묶음</th><th scope="col">하는 일</th></tr></thead><tbody>${rel.map(r => `<tr><td class="ui-table__nowrap"><a class="ui-link" href="${esc(S.frame.componentHref(r.name))}">${esc(r.name)}</a></td><td class="ui-table__nowrap">${esc(groupLabel[r.group] || r.group)}</td><td class="ui-table__primary">${S.inline(firstSentence(r.summary))}</td></tr>`).join("")}</tbody></table></div>`,
+          `미리보기(${S.code("preview.html")})에 클래스·${S.code("data-ui")}·스크립트 API가 나오는 부품 ${rel.length}개, 미리보기에 처음 나온 차례다. 하는 일은 그 부품 README 첫 문장이다.`);
+      } else if (rel.length) {
+        add("s-related", "관련 부품", `<div class="ui-grid ui-grid--auto" style="--_min: 220px" data-audit-skip="리듬 밖 값: 같은 줄 카드가 높이를 맞춰 발(ui-card__foot)이 바닥에 붙는다(Card 세로 흐름)">${rel.map(r => `<article class="ui-card ui-card--interactive app-comp" aria-labelledby="rel-${esc(r.name)}"><div class="ui-aspect app-comp__thumb" style="--_ratio: 440 / 275">${S.thumb(r)}</div><div class="ui-card__head"><h3 class="ui-card__title" id="rel-${esc(r.name)}"><a class="app-comp__link" href="${esc(S.frame.componentHref(r.name))}">${esc(r.name)}</a></h3><span class="ui-card__meta">${esc(groupLabel[r.group] || r.group)}</span></div><div class="ui-card__body"><p class="ui-text ui-text--sm ui-text--muted ui-text--clamp-2">${S.inline(r.summary)}</p></div></article>`).join("")}</div>`,
           `README에 이름이 나오는 다른 부품 ${rel.length}개, 처음 나온 차례다.`);
       }
     }

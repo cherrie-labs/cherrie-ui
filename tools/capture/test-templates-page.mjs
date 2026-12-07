@@ -1,8 +1,10 @@
 // 문서 사이트 템플릿 쪽(examples/sample-site/system/templates.html)과 템플릿 상세(component.html?name=Template*)를 시험한다.
 //   node tools/capture/test-templates-page.mjs
 // 빌드된 tokens.css · components/bundle.css · bundle.js 와 system/assets/data.js 를 쓴다(build_tokens · build_bundle · system/build.py 먼저).
-// 1440·700·390px × 밝음·어두움에서: 가로 넘침 0, 카드 수 = data.templates, 썸네일이 모두 늦게 불러오지 않는(eager) 그림이고
-// 실제로 그려졌는지(빈 회색 칸 없음), 분류 탭이 44px 이고 「전체 + 견본이 있는 분류」인지, 390px 에서 한 줄·카드 단추가 44px 인지 본다.
+// 1440·1200·700·390px × 밝음·어두움에서: 가로 넘침 0, 카드 수 = data.templates, 썸네일이 모두 늦게 불러오지 않는(eager) 그림이고
+// 실제로 그려졌는지(빈 회색 칸 없음), 썸네일이 찍은 창(576px)의 0.5배 이상으로 보이는지, 분류 탭이 44px 이고 「전체 + 견본이 있는 분류」인지,
+// 카드 줄 수(1440 세 줄 · 1200·700 두 줄 · 390 한 줄), 덜 찬 마지막 줄이 가운데인지, 카드 제목이 h1 아래 h2 인지, 390px 에서 카드 단추와 제목 링크가 44px 인지 본다.
+// ?category= 로 열면 고른 탭이 넘치는 탭 목록의 보이는 범위 안에 있는지(390·700px) 본다.
 // 분류 탭을 누르면 그 분류 카드만 남고 주소에 ?category= 가 붙는지, 왼쪽 탐색에 아이콘 달린 「템플릿」 항목과 분류 묶음이 있는지,
 // 템플릿 상세의 경로가 「템플릿」이고 클래스 표·샘플에서 쓴 곳 절이 없는지, 없는 템플릿이 템플릿 목록으로 안내하는지 본다.
 import assert from 'node:assert/strict';
@@ -38,7 +40,17 @@ async function open(url, { width = 1440, theme = 'light' } = {}) {
 
 let checks = 0;
 try {
-  for (const width of [1440, 700, 390]) {
+  // 썸네일을 찍은 창의 폭(thumbs.mjs TPL.crop). 카드에서 이 폭의 0.5배 이상이어야 글자가 읽힌다
+  const CROP_W = 576;
+  const COLS = { 1440: 3, 1200: 2, 700: 2, 390: 1 };
+  // 보이는 카드를 줄마다 묶어 줄의 왼쪽·오른쪽 빈 폭을 잰다(덜 찬 줄도 좌우가 같아야 한다)
+  const rowGaps = () => {
+    const grid = document.querySelector('.app-tpl-grid').getBoundingClientRect();
+    const rows = {};
+    [...document.querySelectorAll('.app-tpl:not([hidden])')].forEach(c => { const r = c.getBoundingClientRect(); (rows[Math.round(r.top)] ||= []).push(r); });
+    return Object.values(rows).map(rs => [Math.round(Math.min(...rs.map(r => r.left)) - grid.left), Math.round(grid.right - Math.max(...rs.map(r => r.right)))]);
+  };
+  for (const width of [1440, 1200, 700, 390]) {
     for (const theme of ['light', 'dark']) {
       const page = await open('examples/sample-site/system/templates.html', { width, theme });
       const where = `${width}px ${theme}`;
@@ -59,8 +71,13 @@ try {
           placeholders: document.querySelectorAll('.app-tpl .ui-aspect__placeholder').length,
           tabs: tabs.map(t => t.getAttribute('data-category')), cats: ['all', ...D.templateCategories.map(c => c.id)],
           tabH: Math.min(...tabs.map(t => t.getBoundingClientRect().height)),
-          cols: new Set(cards.map(c => Math.round(c.getBoundingClientRect().left))).size,
+          // 줄 수는 첫 줄 카드 수다(덜 찬 마지막 줄은 가운데로 밀려 왼쪽 자리가 다르다)
+          cols: cards.filter(c => Math.round(c.getBoundingClientRect().top) === Math.round(cards[0].getBoundingClientRect().top)).length,
           foot: Math.min(...foot),
+          link: Math.min(...[...document.querySelectorAll('.app-tpl__link')].map(a => a.getBoundingClientRect().height)),
+          thumbW: Math.min(...[...document.querySelectorAll('.app-tpl__thumb')].map(a => a.getBoundingClientRect().width)),
+          heads: [...document.querySelectorAll('#main :is(h1, h2, h3, h4)')].map(h => +h.tagName[1]),
+          titleTag: [...new Set(cards.map(c => c.querySelector('.ui-card__title').tagName))],
         };
       });
       assert.equal(r.over, 0, `${where} 가로 넘침`);
@@ -74,11 +91,15 @@ try {
       assert(r.theme, `${where} 썸네일이 쪽 테마의 판이 아니다`);
       assert.deepEqual(r.tabs, r.cats, `${where} 분류 탭은 전체 + 견본이 있는 분류`);
       assert(r.tabH >= 44, `${where} 분류 탭 높이 ${r.tabH}`);
+      assert.equal(r.cols, COLS[width], `${where} 카드 줄 수`);
+      assert(r.thumbW / CROP_W >= 0.5, `${where} 썸네일 폭 ${r.thumbW}px 은 찍은 창 ${CROP_W}px 의 0.5배 미만`);
+      assert.deepEqual(r.titleTag, ['H2'], `${where} 카드 제목은 h2`);
+      r.heads.forEach((h, i) => assert(i === 0 ? h === 1 : h <= r.heads[i - 1] + 1, `${where} 제목 차례가 h${r.heads[i - 1]} 다음 h${h} 로 건너뛴다`));
+      for (const [l, rt] of await page.evaluate(rowGaps)) assert(Math.abs(l - rt) <= 2, `${where} 카드 줄 좌우 빈 폭 ${l}·${rt}`);
       if (width === 390) {
-        assert.equal(r.cols, 1, '390px 카드 한 줄');
         assert(r.foot >= 44, `390px 카드 단추 높이 ${r.foot}`);
+        assert(r.link >= 44, `390px 카드 제목 링크 높이 ${r.link}`);
       }
-      if (width === 1440) assert(r.cols >= 2, `1440px 카드 줄 수 ${r.cols}`);
       checks++;
       await page.done();
     }
@@ -112,11 +133,23 @@ try {
   checks++;
   await page.done();
 
-  // ?category= 로 열면 그 탭이 골라져 있다
-  page = await open(`examples/sample-site/system/templates.html?category=${cat.id}`);
-  assert.equal(await page.$eval('.ui-tabs__tab[aria-selected="true"]', t => t.getAttribute('data-category')), cat.id, '주소로 고른 탭');
-  checks++;
-  await page.done();
+  // ?category= 로 열면 그 탭이 골라져 있고, 탭 목록이 넘치는 좁은 화면에서도 고른 탭이 목록의 보이는 범위 안에 있다.
+  // 덜 찬 줄(분류 카드가 열 수보다 적다)도 좌우 빈 폭이 같다
+  for (const width of [1440, 700, 390]) {
+    page = await open(`examples/sample-site/system/templates.html?category=${cat.id}`, { width });
+    const t = await page.evaluate(() => {
+      const list = document.querySelector('.ui-tabs__list').getBoundingClientRect();
+      const tab = document.querySelector('.ui-tabs__tab[aria-selected="true"]');
+      const r = tab.getBoundingClientRect();
+      return { id: tab.getAttribute('data-category'), inside: r.left >= list.left - 0.5 && r.right <= list.right + 0.5, scrollY: window.scrollY };
+    });
+    assert.equal(t.id, cat.id, `${width}px 주소로 고른 탭`);
+    assert(t.inside, `${width}px 고른 탭이 탭 목록 밖에 있다`);
+    assert.equal(t.scrollY, 0, `${width}px 탭을 보이게 하려고 쪽이 움직였다`);
+    for (const [l, rt] of await page.evaluate(rowGaps)) assert(Math.abs(l - rt) <= 2, `${width}px 분류 카드 줄 좌우 빈 폭 ${l}·${rt}`);
+    checks++;
+    await page.done();
+  }
 
   // 템플릿 상세: 경로 「템플릿」, 분류 태그가 템플릿 쪽으로, 클래스 표·샘플에서 쓴 곳 없음, 탐색의 분류 묶음이 펼쳐짐
   const first = await (async () => { const p = await open('examples/sample-site/system/templates.html'); const n = await p.evaluate(() => window.SystemData.templates[0]); await p.done(); return n; })();
@@ -136,6 +169,30 @@ try {
   assert.equal(d.cur, first.name, '탐색의 지금 쪽');
   checks++;
   await page.done();
+
+  // 템플릿 상세 절: 모든 견본에서 「바꿔 쓸 때 지킬 것」이 「하지 말 것」과 붙어 있고(하지 말 것이 있으면), 더 읽기로 밀리지 않는다.
+  // 「쓰는 부품」은 미리보기에서 찾은 부품 표이고 늦게 불러오는 그림이 없다. 제목 차례가 건너뛰지 않는다
+  for (const t of await (async () => { const p = await open('examples/sample-site/system/templates.html'); const l = await p.evaluate(() => window.SystemData.templates.map(x => x.name)); await p.done(); return l; })()) {
+    page = await open(`examples/sample-site/system/component.html?name=${t}`);
+    const s = await page.evaluate(() => ({
+      ids: [...document.querySelectorAll('#view > section')].map(x => x.getAttribute('aria-labelledby')),
+      more: [...document.querySelectorAll('#s-more ~ * h3, section[aria-labelledby="s-more"] h3')].map(h => h.textContent),
+      doTitle: (document.getElementById('s-do') || {}).textContent,
+      uses: document.querySelectorAll('section[aria-labelledby="s-related"] tbody tr').length,
+      lazy: document.querySelectorAll('#view img[loading="lazy"]').length,
+      heads: [...document.querySelectorAll('#main :is(h1, h2, h3, h4)')].map(h => +h.tagName[1]),
+      docUses: (window.SystemComponentDocs[new URLSearchParams(location.search).get('name')] || {}).related.length,
+    }));
+    assert(s.ids.includes('s-do'), `${t} 「바꿔 쓸 때 지킬 것」 절`);
+    assert.equal(s.doTitle, '바꿔 쓸 때 지킬 것', `${t} 지킬 것 절 이름`);
+    if (s.ids.includes('s-dont')) assert.equal(s.ids.indexOf('s-dont'), s.ids.indexOf('s-do') + 1, `${t} 지킬 것과 하지 말 것이 떨어져 있다`);
+    assert(!s.more.includes('바꿔 쓸 때 지킬 것') && !s.more.some(h => h.startsWith('화면 순서')), `${t} 더 읽기로 밀린 규칙 절`);
+    assert(s.uses > 0 && s.uses === s.docUses, `${t} 쓰는 부품 표 ${s.uses}행`);
+    assert.equal(s.lazy, 0, `${t} 늦게 불러오는 그림`);
+    s.heads.forEach((h, i) => assert(i === 0 ? h === 1 : h <= s.heads[i - 1] + 1, `${t} 제목 차례 h${s.heads[i - 1]} → h${h}`));
+    checks++;
+    await page.done();
+  }
 
   // 없는 템플릿: 템플릿 목록으로 안내한다
   page = await open('examples/sample-site/system/component.html?name=TemplateNone');

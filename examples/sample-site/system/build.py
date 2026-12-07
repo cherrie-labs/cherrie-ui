@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from tokens_lib import contrast, load, resolve, themes  # noqa: E402
 from check_contrast import pairs  # noqa: E402
 from build_catalog import GROUP_KO, GROUP_ORDER  # noqa: E402
-from usage import block, used_in, own_stems  # noqa: E402
+from usage import block, components_in, used_in, own_stems  # noqa: E402
 from build_dist import subject_classes  # noqa: E402
 from component_doc import api_tables, changelog_entries, component_doc, when_issues  # noqa: E402
 from guides import build as guides  # noqa: E402
@@ -173,10 +173,12 @@ def components():
     # 템플릿 상세도 같은 표준 절(component.html)을 쓴다. 자기 클래스·스크립트가 없어 쓰임·API 는 빈다.
     # 미리보기는 묶음(data-example)으로 나누지 않은 한 화면이고, 「하지 말 것」은 그림 칸 없는 목록으로 보이므로(component-page.js)
     # 예시 묶음 표시 검사와 DoDont 그림 칸 검사는 템플릿에 걸지 않는다
+    # 템플릿의 「쓰는 부품」은 README 글이 아니라 미리보기에 실제로 나오는 부품 표지(블록 클래스·data-ui·API)에서 찾는다
     for e in templates:
-        d = component_doc(e["name"], e["readmeSource"], (COMP / e["name"] / "preview.html").read_text(),
-                          names, {}, set(), helpers)
+        preview = (COMP / e["name"] / "preview.html").read_text()
+        d = component_doc(e["name"], e["readmeSource"], preview, names, {}, set(), helpers)
         d["problems"] = []
+        d["related"] = components_in(preview, marks)
         docs[e["name"]] = d
         del e["readmeSource"]
     return out, templates, marks, docs

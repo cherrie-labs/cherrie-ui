@@ -11023,7 +11023,7 @@ window.SystemData = {
    "thumb": true,
    "category": "dashboard",
    "density": "regular",
-   "densitySet": false,
+   "densitySet": true,
    "densityLabel": "보통"
   },
   {
@@ -11047,7 +11047,7 @@ window.SystemData = {
    "thumb": true,
    "category": "form",
    "density": "regular",
-   "densitySet": false,
+   "densitySet": true,
    "densityLabel": "보통"
   },
   {
@@ -11059,7 +11059,7 @@ window.SystemData = {
    "thumb": true,
    "category": "settings",
    "density": "regular",
-   "densitySet": false,
+   "densitySet": true,
    "densityLabel": "보통"
   },
   {
@@ -11071,7 +11071,7 @@ window.SystemData = {
    "thumb": true,
    "category": "auth",
    "density": "regular",
-   "densitySet": false,
+   "densitySet": true,
    "densityLabel": "보통"
   },
   {
@@ -11095,7 +11095,7 @@ window.SystemData = {
    "thumb": true,
    "category": "state",
    "density": "regular",
-   "densitySet": false,
+   "densitySet": true,
    "densityLabel": "보통"
   },
   {
@@ -11107,7 +11107,7 @@ window.SystemData = {
    "thumb": true,
    "category": "state",
    "density": "regular",
-   "densitySet": false,
+   "densitySet": true,
    "densityLabel": "보통"
   }
  ],

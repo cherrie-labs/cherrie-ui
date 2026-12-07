@@ -10,8 +10,11 @@
 // 4) 440×275 JPEG 로 찍는다(밝음·어두움). 찍은 그림이 거의 한 색이면(빈 썸네일) 종료 코드 1이고,
 //    원래 파일을 덮어쓰지 않고 <이름>-<테마>.blank.jpg 로 쓴다. 끝에 걸려 잘린 것, 옆 끝에서 잘린 큰 상자,
 //    아무것도 그려지지 않은 칸이 많은 썸네일은 경고로 알린다(종료 코드는 그대로).
-// 템플릿(미리보기 1행 group="Templates")은 한 화면 전체라 영역을 재지 않는다: 1200×750 화면으로 열어 위쪽 그대로를
-//    880×550 JPEG 로 찍는다(문서 사이트 템플릿 쪽의 큰 썸네일. 16:10 은 같다).
+// 템플릿(미리보기 1행 group="Templates")은 한 화면 전체다. 1200×750 화면으로 열고, 그 가운데 576×360(16:10) 창만 880×550 JPEG 로 찍는다.
+//    화면 전체를 줄이면 문서 사이트 템플릿 카드(썸네일 폭 292~398px)에서 원래 크기의 0.27배가 되어 글자가 뭉개진다.
+//    576px 창이면 가장 좁은 카드(700px 화면의 292px)에서도 0.5배 이상이다.
+//    창 자리는 글자·그림이 그려진 범위로 정한다. 앱 틀(AppShell) 견본은 본문 칸(ui-app-shell__main)만, 나머지는 쪽 전체를 잰다. 범위가 창보다 좁으면 범위 가운데에, 넓으면 범위 왼쪽 위에 둔다.
+//    가운데 덩어리 하나인 견본(로그인·오류·빈 화면)도 빈 면이 아니라 그 덩어리가 찍힌다.
 // --check 는 찍지 않고 결과 폴더의 파일만 본다: 컴포넌트마다 두 장이 있는지, 크기가 맞는지, 빈 썸네일이 없는지.
 // 결과: components/Catalog/thumbs/<이름>-light.jpg · <이름>-dark.jpg
 import { chromium } from 'playwright-core';
@@ -28,8 +31,8 @@ const checkOnly = process.argv.includes('--check');
 const only = arg('--only') ? new Set(arg('--only').split(',')) : null;
 const SKIP = new Set(['Cover', 'Catalog']);
 const W = 440, H = 275, RATIO = W / H, LAYOUT = 820, VIEW_H = 900, PAD = 16;
-// 템플릿 판: 화면 1200×750(16:10)의 위쪽을 880×550 으로 줄여 찍는다
-const TPL = { layout: 1200, viewH: 750, w: 880, h: 550 };
+// 템플릿 판: 화면 1200×750 에서 576×360 창(crop)을 골라 880×550 으로 찍는다(배율 880/576 로 그려 흐리지 않다)
+const TPL = { layout: 1200, viewH: 750, crop: [576, 360], pad: 24, w: 880, h: 550 };
 // 썸네일을 찍기 전에 할 일: 열리는 것은 연다. 값은 [누를 선택자, 동작]. hover 는 포인터를 올리고, right 는 오른쪽 단추로 누른다
 const OPEN = {
   Dialog: ['[data-ui-open]'], Drawer: ['[data-ui-open]'], BottomSheet: ['[data-ui-open]'],
@@ -357,6 +360,31 @@ function settleEdges({ crop, layout, ratio, hide, overlay }) {
   return { x, y, w, h, hidden: hidden.size, cut, bigCut };
 }
 
+// 템플릿 썸네일 창: 글자·그림·입력 칸이 그려진 범위(화면 안만)를 재서 창 자리를 고른다. 앱 틀 견본은 옆 탐색이 아니라 본문 칸을 찍는다
+function templateWindow({ layout, viewH, crop: [cw, ch], pad }) {
+  const scope = document.querySelector('.ui-app-shell__main') || document.body;
+  const box = { l: Infinity, t: Infinity, r: -Infinity, b: -Infinity };
+  const take = (r) => {
+    if (r.width < 1 || r.height < 1 || r.right <= 0 || r.bottom <= 0 || r.left >= layout || r.top >= viewH) return;
+    box.l = Math.min(box.l, Math.max(0, r.left)); box.t = Math.min(box.t, Math.max(0, r.top));
+    box.r = Math.max(box.r, Math.min(layout, r.right)); box.b = Math.max(box.b, Math.min(viewH, r.bottom));
+  };
+  const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT);
+  const range = document.createRange();
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    if (!n.data.trim()) continue;
+    range.selectNodeContents(n);
+    for (const r of range.getClientRects()) take(r);
+  }
+  scope.querySelectorAll('img, svg, canvas, input, select, textarea, button, .ui-icon').forEach((el) => take(el.getBoundingClientRect()));
+  if (box.l === Infinity) return { x: 0, y: 0, width: cw, height: ch };
+  const place = (lo, hi, size, limit) => {
+    const at = hi - lo <= size - 2 * pad ? (lo + hi) / 2 - size / 2 : lo - pad;
+    return Math.round(Math.min(Math.max(0, at), limit - size));
+  };
+  return { x: place(box.l, box.r, cw, layout), y: place(box.t, box.b, ch, viewH), width: cw, height: ch };
+}
+
 let made = 0;
 // 빈 썸네일은 원래 파일을 덮어쓰지 않고 <이름>-<테마>.blank.jpg 로 따로 쓴다
 async function save(name, theme, bytes) {
@@ -371,10 +399,11 @@ for (const name of names) {
   // 템플릿: 영역을 재지 않고 화면 위쪽을 그대로 찍는다
   if (templates.has(name)) {
     for (const theme of ['light', 'dark']) {
-      const page = await browser.newPage({ viewport: { width: TPL.layout, height: TPL.viewH }, deviceScaleFactor: TPL.w / TPL.layout });
+      const page = await browser.newPage({ viewport: { width: TPL.layout, height: TPL.viewH }, deviceScaleFactor: TPL.w / TPL.crop[0] });
       const fail = await load(page, name, theme);
       if (fail) problems.push(`${name}-${theme}: ${fail}`);
-      const png = await page.screenshot({ type: 'png', clip: { x: 0, y: 0, width: TPL.layout, height: TPL.viewH } });
+      const clip = await page.evaluate(templateWindow, TPL);
+      const png = await page.screenshot({ type: 'png', clip });
       await page.close();
       const bytes = await toJpeg(png, sizeOf(name));
       judgeShot(`${name}-${theme}`, await inspect(bytes), sizeOf(name));

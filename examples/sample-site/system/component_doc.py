@@ -22,6 +22,8 @@ SECTION_MAP = {
     "마크업": None,
     "클래스": "code",
     "해야 할 것": "do",
+    "바꿔 쓸 때 지킬 것": "do",  # 템플릿 README: 복사해 고칠 때 지킬 규칙. 「하지 말 것」과 나란히 둔다
+    "화면 순서": "anatomy",  # 템플릿 README 규약의 절. 「화면 순서 (위에서 아래로)」처럼 괄호 덧말은 떼고 찾는다
     "하지 말 것": "dont",
     "접근성": "a11y",
     "접근성과 움직임": "a11y",
@@ -1015,6 +1017,7 @@ def component_doc(name, source, preview_html, names, marks, stems, helpers):
 
     for title, body in sections:
         blocks = parse_blocks(body)
+        key = re.sub(r"\s*\([^)]*\)\s*$", "", title)
         for it in items_of(blocks):
             readme_texts.append(it["text"])
             readme_texts += it["sub"]
@@ -1067,9 +1070,10 @@ def component_doc(name, source, preview_html, names, marks, stems, helpers):
                     rest.append({"t": b["t"], "items": kept})
             if rest:
                 doc["more"].append({"title": "행동", "blocks": rest})
-        elif SECTION_MAP.get(title) in ("do", "dont"):
-            kind = SECTION_MAP[title]
+        elif SECTION_MAP.get(key) in ("do", "dont"):
+            kind = SECTION_MAP[key]
             doc[kind] += items_of(blocks)
+            doc.setdefault(kind + "Title", title)
             # 절 안의 ```html 덩어리는 DoDont 그림 칸(__example)에 그릴 예시 마크업이다. 목록 첫 항목을 그린다
             figs = [b for b in blocks if b["t"] == "code" and b["lang"] == "html"]
             if figs:
@@ -1077,7 +1081,7 @@ def component_doc(name, source, preview_html, names, marks, stems, helpers):
             extra = [b for b in blocks if b["t"] not in ("ul", "ol") and b not in figs[:1]]
             if extra:
                 doc["more"].append({"title": title, "blocks": extra})
-        elif SECTION_MAP.get(title) == "a11y":
+        elif SECTION_MAP.get(key) == "a11y":
             for it in items_of(blocks):
                 doc["keys"] += keyboard_rows(it["text"])
                 doc["a11y"].append(it)
@@ -1085,14 +1089,14 @@ def component_doc(name, source, preview_html, names, marks, stems, helpers):
                 if b["t"] == "p":
                     doc["keys"] += keyboard_rows(b["text"])
                     doc["a11y"].append({"text": b["text"], "sub": []})
-        elif SECTION_MAP.get(title) == "narrow":
+        elif SECTION_MAP.get(key) == "narrow":
             # 좁은 폭 절은 화면 모양을 말한다. 이름 있는 키가 나오는 문장만 키 행이 된다(화살표 아이콘·점검 메모는 뺀다)
             doc["narrow"] += blocks
             for it in items_of(blocks):
                 doc["keys"] += keyboard_rows(it["text"], named_only=True)
-        elif SECTION_MAP.get(title) == "overview":
+        elif SECTION_MAP.get(key) == "overview":
             doc["overview"] += blocks
-        elif SECTION_MAP.get(title) == "anatomy":
+        elif SECTION_MAP.get(key) == "anatomy":
             doc["anatomy"] += items_of(blocks) + [{"text": b["text"], "sub": []} for b in blocks if b["t"] == "p"]
         elif title == "소비자가 주는 것":
             doc["consumer"] += blocks
