@@ -117,13 +117,13 @@ App.boot((data, view) => {
         action: '<button type="button" class="ui-btn ui-btn--secondary" id="reset">조건 지우기</button>' });
     } else {
       body = (open.length
-          ? `<div class="ui-grid ui-grid--3 ui-grid--gap-24 ui-grid--top" aria-labelledby="result-title">${open.map(r => card(r.l, r.open)).join("")}</div>`
+          ? `<div class="ui-grid ui-grid--3" aria-labelledby="result-title">${open.map(r => card(r.l, r.open)).join("")}</div>`
           : App.emptyState({ icon: "calendar-blank", title: `${state.people}명이 들어갈 빈자리가 없습니다`, text: `날짜를 넓히거나 인원을 줄여 보세요. 아래 ${full.length}곳은 고른 기간에 모두 찼습니다.`, compact: true })) +
         (full.length
-          ? `<section class="ui-section ui-section--divided" aria-labelledby="full-title"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h2 class="ui-section__title" id="full-title">고른 기간에 모두 찬 곳</h2><span class="ui-section__count">${full.length}</span></div><p class="ui-section__desc">취소가 나오면 자리가 다시 열립니다.</p></div></div><div class="ui-grid ui-grid--3 ui-grid--gap-24 ui-grid--top">${full.map(r => card(r.l, r.open)).join("")}</div></section>`
+          ? `<section class="ui-section ui-section--divided" aria-labelledby="full-title"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h2 class="ui-section__title" id="full-title">고른 기간에 모두 찬 곳</h2><span class="ui-section__count">${full.length}</span></div><p class="ui-section__desc">취소가 나오면 자리가 다시 열립니다.</p></div></div><div class="ui-grid ui-grid--3 ui-grid--top">${full.map(r => card(r.l, r.open)).join("")}</div></section>`
           : "");
     }
-    view.innerHTML = `<div class="ui-stack ui-stack--24">${head}${body}</div>`;
+    view.innerHTML = `<div class="ui-stack ui-stack--section">${head}${body}</div>`;
     App.keepScenario(view);
     document.getElementById("f-sort").addEventListener("change", e => { state.sort = e.target.value; update(); });
     const reset = document.getElementById("reset");
