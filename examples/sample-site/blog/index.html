@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-ui-now="2026-12-04T14:00:00+09:00">
+<html lang="ko" data-density="spacious" data-width="read" data-ui-now="2026-12-04T14:00:00+09:00">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,16 +12,14 @@
 </head>
 <body class="ui-root" data-page="index">
 <div data-shell="top"></div>
-<main class="ui-container app-main" id="main">
-  <div id="view">
-    <div class="ui-stack ui-stack--24" aria-hidden="true">
-      <span class="ui-skeleton ui-skeleton--title"></span>
-      <span class="ui-skeleton ui-skeleton--block"></span>
-      <span class="ui-skeleton ui-skeleton--text"></span>
-      <span class="ui-skeleton ui-skeleton--text"></span>
-    </div>
-    <span class="ui-sr-only">불러오는 중</span>
+<main class="ui-page" data-frame="read" id="main">
+  <div class="ui-stack ui-stack--block" aria-hidden="true">
+    <span class="ui-skeleton ui-skeleton--title"></span>
+    <span class="ui-skeleton ui-skeleton--block"></span>
+    <span class="ui-skeleton ui-skeleton--text"></span>
+    <span class="ui-skeleton ui-skeleton--text"></span>
   </div>
+  <span class="ui-sr-only">불러오는 중</span>
 </main>
 <footer class="app-footer" data-shell="foot"></footer>
 
@@ -50,8 +48,8 @@ App.boot((data, view) => {
 
   /* 글 0편 */
   if (!posts.length) {
-    view.innerHTML = `<div class="ui-stack ui-stack--32"><div class="ui-heading-group"><h1 class="ui-heading ui-heading--1">아직 올린 글이 없습니다</h1><p class="ui-heading__desc">${esc(data.author.name)}의 블로그 「${esc(data.blog.name)}」입니다. 글쓴이와 글은 모두 예시 데이터입니다.</p></div><div class="app-state">${App.emptyState({ icon: "file-text", title: "첫 글을 준비하고 있습니다", text: "한 달에 한 편씩 올립니다. 새 글이 올라오면 메일로 받아 볼 수 있습니다.",
-    action: '<a class="ui-btn ui-btn--primary" href="about.html#subscribe">새 글 메일로 받기</a>' })}</div></div>`;
+    view.innerHTML = `<header class="ui-page-header"><div class="ui-page-header__row"><h1 class="ui-page-header__title">아직 올린 글이 없습니다</h1></div><p class="ui-page-header__desc">${esc(data.author.name)}의 블로그 「${esc(data.blog.name)}」입니다. 글쓴이와 글은 모두 예시 데이터입니다.</p></header><div class="ui-page__body">${App.emptyState({ icon: "file-text", title: "첫 글을 준비하고 있습니다", text: "한 달에 한 편씩 올립니다. 새 글이 올라오면 메일로 받아 볼 수 있습니다.",
+    action: '<a class="ui-btn ui-btn--primary" href="about.html#subscribe">새 글 메일로 받기</a>' })}</div><aside class="ui-page__aside ui-page__aside--end" aria-label="글쓴이와 태그"><div class="ui-stack ui-stack--section app-aside">${App.siteAside(data, { filter: false })}</div></aside>`;
     return;
   }
 
@@ -60,7 +58,7 @@ App.boot((data, view) => {
   if (state.tag && !topTags.includes(state.tag)) topTags.push(state.tag);
 
   view.innerHTML =
-    `<div class="ui-stack ui-stack--32"><div class="ui-heading-group"><h1 class="ui-heading ui-heading--1">${esc(data.blog.desc)}</h1><p class="ui-heading__desc">글 ${F.number(posts.length)}편 · 마지막 글 ${App.day(posts[0].ts)}. 글쓴이와 글, 댓글은 모두 예시 데이터입니다.</p></div><div class="ui-grid ui-grid--12 ui-grid--gap-32 ui-grid--top"><div class="ui-grid__span-8 ui-stack ui-stack--32"><div id="featured"></div><section class="ui-section" aria-labelledby="t-list"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h2 class="ui-section__title" id="t-list">최신 글</h2><span class="ui-section__count" id="count"></span></div><p class="ui-section__desc" id="list-desc"></p></div><div class="ui-section__actions" id="list-actions"></div></div><div class="ui-stack ui-stack--24"><div class="ui-stack ui-stack--16"><form class="ui-field" role="search" id="search-form"><label class="ui-field__label" for="q">글 찾기</label><div class="ui-input-wrap"><i class="ui-icon" data-icon="magnifying-glass" aria-hidden="true"></i><input class="ui-input" id="q" type="search" placeholder="제목·요약·태그로 찾기" autocomplete="off" value="${esc(state.q)}"></div></form><div class="ui-tag-group" role="group" aria-labelledby="t-filter"><span class="ui-sr-only" id="t-filter">태그로 거르기(하나만 고릅니다)</span><button type="button" class="ui-tag ui-tag--filter" data-tag="" aria-pressed="false">전체</button>${topTags.map(t => `<button type="button" class="ui-tag ui-tag--filter" data-tag="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join("")}</div></div><div id="list" aria-live="polite"></div><div id="pager-box"><nav class="ui-pagination" id="pager" aria-label="글 목록 쪽 넘김"></nav></div></div></section></div><aside class="ui-grid__span-4 ui-stack ui-stack--32 app-aside" aria-label="글쓴이와 태그"><section class="ui-section" aria-labelledby="t-author"><div class="ui-section__header"><div class="ui-section__heading"><h2 class="ui-section__title" id="t-author">글쓴이</h2></div></div><div class="ui-stack ui-stack--12"><div class="ui-cluster ui-cluster--12">${App.avatar(data.author.name, { size: "lg", decorative: true, key: 0 })}<div><p class="ui-text ui-text--strong">${esc(data.author.name)}</p><p class="ui-text ui-text--sm ui-text--muted">${esc(data.author.role)}</p></div></div><p class="ui-text ui-text--muted">${esc(data.author.intro)}</p><p class="ui-text"><a class="ui-link" href="about.html">소개와 구독</a></p></div></section><section class="ui-section" aria-labelledby="t-tags"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h2 class="ui-section__title" id="t-tags">태그</h2><span class="ui-section__count">${data.tags.length}</span></div><p class="ui-section__desc">눌러서 그 태그의 글만 봅니다. 숫자는 글 수입니다.</p></div></div><div class="ui-tag-group" role="group" aria-labelledby="t-tags">${data.tags.map(t => `<button type="button" class="ui-tag ui-tag--filter" data-tag="${esc(t.name)}" aria-pressed="false">${esc(t.name)} <span class="app-tag-count">${t.count}</span></button>`).join("")}</div></section></aside></div></div>`;
+    `<header class="ui-page-header"><div class="ui-page-header__row"><h1 class="ui-page-header__title">${esc(data.blog.desc)}</h1></div><p class="ui-page-header__desc">글 ${F.number(posts.length)}편 · 마지막 글 ${App.day(posts[0].ts)}. 글쓴이와 글, 댓글은 모두 예시 데이터입니다.</p></header><div class="ui-page__body"><div id="featured"></div><section class="ui-section" aria-labelledby="t-list"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h2 class="ui-section__title" id="t-list">최신 글</h2><span class="ui-section__count" id="count"></span></div><p class="ui-section__desc" id="list-desc"></p></div><div class="ui-section__actions" id="list-actions"></div></div><div class="ui-stack ui-stack--group"><form class="ui-field" role="search" id="search-form"><label class="ui-field__label" for="q">글 찾기</label><div class="ui-input-wrap"><i class="ui-icon" data-icon="magnifying-glass" aria-hidden="true"></i><input class="ui-input" id="q" type="search" placeholder="제목·요약·태그로 찾기" autocomplete="off" value="${esc(state.q)}"></div></form><div class="ui-tag-group" role="group" aria-labelledby="t-filter"><span class="ui-sr-only" id="t-filter">태그로 거르기(하나만 고릅니다)</span><button type="button" class="ui-tag ui-tag--filter" data-tag="" aria-pressed="false">전체</button>${topTags.map(t => `<button type="button" class="ui-tag ui-tag--filter" data-tag="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join("")}</div></div><div id="list" aria-live="polite"></div><div id="pager-box"><nav class="ui-pagination" id="pager" aria-label="글 목록 쪽 넘김"></nav></div></section></div><aside class="ui-page__aside ui-page__aside--end" aria-label="글쓴이와 태그"><div class="ui-stack ui-stack--section app-aside">${App.siteAside(data, { filter: true })}</div></aside>`;
 
   const listEl = document.getElementById("list");
 
@@ -80,14 +78,14 @@ App.boot((data, view) => {
   function filtering() { return !!(state.q.trim() || state.tag); }
 
   function entry(p) {
-    return `<article class="app-entry" aria-labelledby="e-${p.id}"><h3 class="ui-heading ui-heading--2 app-entry__title" id="e-${p.id}"><a class="app-entry__link" href="post.html?id=${encodeURIComponent(p.id)}">${mark(p.title)}</a></h3><p class="ui-text ui-text--lg ui-text--muted ui-text--clamp-2">${mark(p.excerpt)}</p><div class="ui-cluster ui-cluster--12">${App.meta(p)}${App.tags(p.tags)}</div></article>`;
+    return `<article class="app-entry" aria-labelledby="e-${p.id}"><h3 class="ui-heading ui-heading--2 app-entry__title" id="e-${p.id}"><a class="app-entry__link" href="post.html?id=${encodeURIComponent(p.id)}">${mark(p.title)}</a></h3><p class="ui-text ui-text--lg ui-text--muted ui-text--clamp-2">${mark(p.excerpt)}</p><div class="ui-cluster ui-cluster--item">${App.meta(p)}${App.tags(p.tags)}</div></article>`;
   }
 
   function paintFeatured() {
     const box = document.getElementById("featured");
     if (filtering() || state.page > 1) { box.innerHTML = ""; box.hidden = true; return; }
     box.hidden = false;
-    box.innerHTML = `<a class="ui-card ui-card--interactive app-featured" href="post.html?id=${encodeURIComponent(featured.id)}">${App.picture("covers", featured.id, "21-9", "대표 글 표지 사진 자리")}<div class="ui-stack ui-stack--12"><h2 class="ui-heading ui-heading--1">${esc(featured.title)}</h2>${featured.subtitle ? `<p class="ui-text ui-text--lg ui-text--muted">${esc(featured.subtitle)}</p>` : ""}<p class="ui-text ui-text--lg">${esc(featured.excerpt)}</p><div class="ui-cluster ui-cluster--12">${App.meta(featured)}${App.tags(featured.tags)}</div></div></a>`;
+    box.innerHTML = `<a class="ui-card ui-card--interactive" href="post.html?id=${encodeURIComponent(featured.id)}">${App.picture("covers", featured.id, "21-9", "대표 글 표지 사진 자리")}<div class="ui-stack ui-stack--tight"><h2 class="ui-heading ui-heading--1">${esc(featured.title)}</h2>${featured.subtitle ? `<p class="ui-text ui-text--lg ui-text--muted">${esc(featured.subtitle)}</p>` : ""}<p class="ui-text ui-text--lg">${esc(featured.excerpt)}</p><div class="ui-cluster ui-cluster--item">${App.meta(featured)}${App.tags(featured.tags)}</div></div></a>`;
   }
 
   function paint() {
@@ -117,7 +115,7 @@ App.boot((data, view) => {
         action: '<button type="button" class="ui-btn ui-btn--secondary" id="clear2">검색어 지우기</button>' });
       document.getElementById("clear2").addEventListener("click", () => { state.q = ""; document.getElementById("q").value = ""; state.page = 1; sync(); document.getElementById("q").focus(); });
     } else {
-      listEl.innerHTML = `<div class="ui-stack ui-stack--24">${slice.map(entry).join('<hr class="ui-divider">')}</div>`;
+      listEl.innerHTML = `<div class="ui-stack ui-stack--block">${slice.map(entry).join('<hr class="ui-divider">')}</div>`;
     }
     /* Pagination 은 처음 붙을 때만 data-total 을 읽는다. 쪽 수가 바뀌면 요소를 새로 만든다. */
     const nav = document.createElement("nav");
