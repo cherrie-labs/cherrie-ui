@@ -27394,8 +27394,8 @@ window.SystemData = {
       "t": "table",
       "head": [
        "",
-       "1440px `AppShell`",
-       "1200px `AppShell`",
+       "1440px `AppShell`(`fill`)",
+       "1200px `AppShell`(`fill`)",
        "1440px `TopNav`"
       ],
       "rows": [
@@ -27407,17 +27407,21 @@ window.SystemData = {
        ],
        [
         "본문",
-        "272~952(680)",
+        "272~1120(848)",
         "272~880(608)",
         "120~800"
        ],
        [
         "옆 칸",
-        "1000~1240",
+        "1168~1408",
         "928~1168",
         "848~1088"
        ]
       ]
+     },
+     {
+      "t": "p",
+      "text": "`AppShell` 두 칸은 문서 사이트(system)처럼 `data-width=\"fill\"`을 단 읽는 쪽이다. `fill`이 없으면 1440px `AppShell`에서 본문 272~952(680), 옆 칸 1000~1240이다."
      },
      {
       "t": "ul",
@@ -27466,7 +27470,7 @@ window.SystemData = {
         "blocks": [
          {
           "t": "p",
-          "text": "끝선은 하나다. 글·표·코드 상자·그림이 모두 본문 오른쪽 끝에서 멈춘다. 옆 칸으로 튀어나오는 덩어리는 없다."
+          "text": "끝선은 하나다. 글·표·코드 상자·그림이 모두 본문 오른쪽 끝에서 멈춘다. 옆 칸으로 튀어나오는 덩어리는 없다. `fill` 쪽은 끝선이 둘이다: 문단은 `measure`에서, 표·코드 상자·그림은 본문 칸 끝에서 멈춘다."
          }
         ]
        },
@@ -27551,6 +27555,7 @@ window.SystemData = {
        "width": "",
        "frame": "content",
        "full": false,
+       "fill": false,
        "shell": "TopNav"
       }
      ]
@@ -27568,6 +27573,7 @@ window.SystemData = {
        "width": "",
        "frame": "read",
        "full": false,
+       "fill": true,
        "shell": "AppShell"
       },
       {
@@ -27577,6 +27583,7 @@ window.SystemData = {
        "width": "",
        "frame": "read",
        "full": false,
+       "fill": true,
        "shell": "AppShell"
       },
       {
@@ -27586,6 +27593,7 @@ window.SystemData = {
        "width": "",
        "frame": "content",
        "full": false,
+       "fill": false,
        "shell": "AppShell"
       },
       {
@@ -27595,6 +27603,7 @@ window.SystemData = {
        "width": "",
        "frame": "read",
        "full": false,
+       "fill": true,
        "shell": "AppShell"
       },
       {
@@ -27604,6 +27613,7 @@ window.SystemData = {
        "width": "",
        "frame": "read",
        "full": false,
+       "fill": true,
        "shell": "AppShell"
       },
       {
@@ -27613,6 +27623,7 @@ window.SystemData = {
        "width": "",
        "frame": "read",
        "full": false,
+       "fill": true,
        "shell": "AppShell"
       },
       {
@@ -27622,6 +27633,7 @@ window.SystemData = {
        "width": "",
        "frame": "read",
        "full": false,
+       "fill": true,
        "shell": "AppShell"
       },
       {
@@ -27631,6 +27643,7 @@ window.SystemData = {
        "width": "",
        "frame": "read",
        "full": false,
+       "fill": true,
        "shell": "AppShell"
       },
       {
@@ -27640,6 +27653,7 @@ window.SystemData = {
        "width": "",
        "frame": "read",
        "full": false,
+       "fill": true,
        "shell": "AppShell"
       },
       {
@@ -27649,6 +27663,7 @@ window.SystemData = {
        "width": "",
        "frame": "read",
        "full": false,
+       "fill": true,
        "shell": "AppShell"
       },
       {
@@ -27658,6 +27673,7 @@ window.SystemData = {
        "width": "",
        "frame": "read",
        "full": false,
+       "fill": true,
        "shell": "AppShell"
       },
       {
@@ -27667,6 +27683,7 @@ window.SystemData = {
        "width": "",
        "frame": "read",
        "full": false,
+       "fill": true,
        "shell": "AppShell"
       },
       {
@@ -27676,6 +27693,7 @@ window.SystemData = {
        "width": "",
        "frame": "read",
        "full": false,
+       "fill": true,
        "shell": "AppShell"
       },
       {
@@ -27685,6 +27703,7 @@ window.SystemData = {
        "width": "",
        "frame": "read",
        "full": false,
+       "fill": true,
        "shell": "AppShell"
       },
       {
@@ -27694,6 +27713,7 @@ window.SystemData = {
        "width": "",
        "frame": "read",
        "full": false,
+       "fill": true,
        "shell": "AppShell"
       },
       {
@@ -27703,6 +27723,7 @@ window.SystemData = {
        "width": "",
        "frame": "read",
        "full": false,
+       "fill": true,
        "shell": "AppShell"
       },
       {
@@ -27712,6 +27733,7 @@ window.SystemData = {
        "width": "",
        "frame": "read",
        "full": false,
+       "fill": true,
        "shell": "AppShell"
       },
       {
@@ -27721,6 +27743,7 @@ window.SystemData = {
        "width": "",
        "frame": "read",
        "full": false,
+       "fill": true,
        "shell": "AppShell"
       },
       {
@@ -27730,6 +27753,7 @@ window.SystemData = {
        "width": "",
        "frame": "content",
        "full": false,
+       "fill": false,
        "shell": "AppShell"
       }
      ]
@@ -27747,6 +27771,7 @@ window.SystemData = {
        "width": "",
        "frame": "content",
        "full": false,
+       "fill": false,
        "shell": "AppShell"
       },
       {
@@ -27756,6 +27781,7 @@ window.SystemData = {
        "width": "",
        "frame": "content",
        "full": true,
+       "fill": false,
        "shell": "AppShell"
       },
       {
@@ -27765,6 +27791,7 @@ window.SystemData = {
        "width": "",
        "frame": "content",
        "full": false,
+       "fill": false,
        "shell": "AppShell"
       },
       {
@@ -27774,6 +27801,7 @@ window.SystemData = {
        "width": "",
        "frame": "read",
        "full": false,
+       "fill": false,
        "shell": "AppShell"
       }
      ]
@@ -27791,6 +27819,7 @@ window.SystemData = {
        "width": "read",
        "frame": "read",
        "full": false,
+       "fill": false,
        "shell": "TopNav"
       },
       {
@@ -27800,6 +27829,7 @@ window.SystemData = {
        "width": "read",
        "frame": "read",
        "full": false,
+       "fill": false,
        "shell": "TopNav"
       },
       {
@@ -27809,6 +27839,7 @@ window.SystemData = {
        "width": "read",
        "frame": "read",
        "full": false,
+       "fill": false,
        "shell": "TopNav"
       },
       {
@@ -27818,6 +27849,7 @@ window.SystemData = {
        "width": "read",
        "frame": "read",
        "full": false,
+       "fill": false,
        "shell": "TopNav"
       }
      ]
@@ -27835,6 +27867,7 @@ window.SystemData = {
        "width": "",
        "frame": "bands",
        "full": false,
+       "fill": false,
        "shell": "TopNav"
       },
       {
@@ -27844,6 +27877,7 @@ window.SystemData = {
        "width": "read",
        "frame": "read",
        "full": false,
+       "fill": false,
        "shell": "TopNav"
       }
      ]
@@ -27861,6 +27895,7 @@ window.SystemData = {
        "width": "",
        "frame": "read",
        "full": false,
+       "fill": false,
        "shell": "page-shell"
       },
       {
@@ -27870,6 +27905,7 @@ window.SystemData = {
        "width": "",
        "frame": "read",
        "full": false,
+       "fill": false,
        "shell": "page-shell"
       },
       {
@@ -27879,6 +27915,7 @@ window.SystemData = {
        "width": "",
        "frame": "read",
        "full": false,
+       "fill": false,
        "shell": "page-shell"
       },
       {
@@ -27888,6 +27925,7 @@ window.SystemData = {
        "width": "",
        "frame": "read",
        "full": false,
+       "fill": false,
        "shell": "page-shell"
       }
      ]
@@ -27905,6 +27943,7 @@ window.SystemData = {
        "width": "",
        "frame": "content",
        "full": false,
+       "fill": false,
        "shell": "AppShell"
       },
       {
@@ -27914,6 +27953,7 @@ window.SystemData = {
        "width": "",
        "frame": "content",
        "full": false,
+       "fill": false,
        "shell": "AppShell"
       },
       {
@@ -27923,6 +27963,7 @@ window.SystemData = {
        "width": "",
        "frame": "content",
        "full": true,
+       "fill": false,
        "shell": "AppShell"
       },
       {
@@ -27932,6 +27973,7 @@ window.SystemData = {
        "width": "",
        "frame": "content",
        "full": false,
+       "fill": false,
        "shell": "AppShell"
       }
      ]
@@ -27949,6 +27991,7 @@ window.SystemData = {
        "width": "",
        "frame": "content",
        "full": false,
+       "fill": false,
        "shell": "TopNav"
       },
       {
@@ -27958,6 +28001,7 @@ window.SystemData = {
        "width": "",
        "frame": "content",
        "full": false,
+       "fill": false,
        "shell": "TopNav"
       },
       {
@@ -27967,6 +28011,7 @@ window.SystemData = {
        "width": "",
        "frame": "content",
        "full": false,
+       "fill": false,
        "shell": "TopNav"
       },
       {
@@ -27976,6 +28021,7 @@ window.SystemData = {
        "width": "",
        "frame": "content",
        "full": false,
+       "fill": false,
        "shell": "TopNav"
       }
      ]
@@ -27993,6 +28039,7 @@ window.SystemData = {
        "width": "",
        "frame": "content",
        "full": false,
+       "fill": false,
        "shell": "TopNav"
       },
       {
@@ -28002,6 +28049,7 @@ window.SystemData = {
        "width": "",
        "frame": "content",
        "full": false,
+       "fill": false,
        "shell": "TopNav"
       },
       {
@@ -28011,6 +28059,7 @@ window.SystemData = {
        "width": "",
        "frame": "content",
        "full": false,
+       "fill": false,
        "shell": "TopNav"
       },
       {
@@ -28020,6 +28069,7 @@ window.SystemData = {
        "width": "",
        "frame": "read",
        "full": false,
+       "fill": false,
        "shell": "TopNav"
       }
      ]
@@ -28037,6 +28087,7 @@ window.SystemData = {
        "width": "",
        "frame": "content",
        "full": false,
+       "fill": false,
        "shell": "TopNav"
       },
       {
@@ -28046,6 +28097,7 @@ window.SystemData = {
        "width": "",
        "frame": "content",
        "full": false,
+       "fill": false,
        "shell": "TopNav"
       },
       {
@@ -28055,6 +28107,7 @@ window.SystemData = {
        "width": "",
        "frame": "content",
        "full": false,
+       "fill": false,
        "shell": "TopNav"
       },
       {
@@ -28064,6 +28117,7 @@ window.SystemData = {
        "width": "",
        "frame": "content",
        "full": false,
+       "fill": false,
        "shell": "TopNav"
       }
      ]
@@ -28081,6 +28135,7 @@ window.SystemData = {
        "width": "",
        "frame": "content",
        "full": false,
+       "fill": false,
        "shell": "AppShell"
       },
       {
@@ -28090,6 +28145,7 @@ window.SystemData = {
        "width": "",
        "frame": "content",
        "full": false,
+       "fill": false,
        "shell": "AppShell"
       },
       {
@@ -28099,6 +28155,7 @@ window.SystemData = {
        "width": "",
        "frame": "content",
        "full": false,
+       "fill": false,
        "shell": "AppShell"
       },
       {
@@ -28108,6 +28165,7 @@ window.SystemData = {
        "width": "",
        "frame": "content",
        "full": false,
+       "fill": false,
        "shell": "AppShell"
       }
      ]

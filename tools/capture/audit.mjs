@@ -674,7 +674,8 @@ export function auditPage(options = {}) {
     const items = firstColumn.filter(el => !shrink(el) && !fullBleed(el) && !skipFor(el, name));
     if (items.length < 2) return;
     const rights = [...new Set(items.map(el => round(rect(el).right)))].sort((a, b) => a - b);
-    const readBody = items.every(el => el.closest('.ui-page[data-frame="read"]'));
+    // 읽는 쪽 본문은 measure 끝선 하나다. 채우는 읽는 쪽(data-width="fill")은 본문 칸이 본문 폭을 채워, 한 열 쪽처럼 measure · 칸 끝 둘을 허용한다
+    const readBody = items.every(el => el.closest('.ui-page[data-frame="read"]:not([data-width="fill"])'));
     const limit = readBody ? 1 : 2;
     const close = rights.some((r, i) => i && r - rights[i - 1] > TOL && r - rights[i - 1] < 8);
     if (rights.length > limit || close) warn(name, items[0], `한 열의 끝선이 ${rights.length}개다: ${rights.join(' · ')}${readBody ? '(읽는 쪽 본문)' : ''}`, { values: rights });
