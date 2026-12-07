@@ -11,6 +11,8 @@
   .pv-points .ui-icon { flex: none; }
   .pv-compare { min-width: 640px; }
   .pv-compare__label { width: 34%; }
+  /* 요금제 세 열은 값을 칸 가운데에 둔다. 위 카드 격자(세 칸)와 열 수가 달라 왼쪽 시작선을 맞출 수 없으므로, 「무료」 열이 「팀」 카드 아래에서 시작하는 것처럼 읽히지 않게 한다 */
+  .pv-compare :is(thead th, td):not(:first-child) { text-align: center; }
   /* 묶음 이름은 표를 옆으로 밀어도 첫 열 자리에 남는다 */
   .pv-sticky-name { position: sticky; left: var(--space-16); width: fit-content; }
   /* 세 칸이 한 줄일 때(768px 이상) 카드 다섯 줄(머리·설명·요금·단추·목록)을 카드끼리 맞춘다. 설명이 한 줄인 카드도 요금이 같은 높이에 선다 */

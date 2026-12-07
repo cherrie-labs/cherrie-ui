@@ -18,7 +18,7 @@ Armatura 컴포넌트로 짠 개발 문서 사이트 네 쪽이다. 문서 사�
 | 모든 쪽 | 위 막대(문서·API·변경 기록, 문서 검색 단추, 버전 고르기), 왼쪽 문서 트리(묶음 > 쪽 > 쪽 안의 절, 접고 펴기, 지금 쪽을 흰 알약으로 표시, 방향키 이동), 오른쪽 「이 쪽의 목차」(지금 읽는 절 표시, 좁은 폭에서는 본문 위 접힌 한 줄), 쪽 머리의 경로, 이전·다음 쪽, 768px 미만에서 문서 트리 서랍 | TopNav(`--full`), Page(왼쪽 탐색 틀 `ui-page-shell`, 읽는 쪽 틀 `data-frame="read"`, 쪽 머리), TableOfContents, TreeList(문서 트리), SidebarNav(서랍 위쪽 메뉴·「샘플 모음」 줄과 틀), Drawer, CommandPalette, Select, Kbd, Breadcrumb, Card(눌리는 카드), Grid, Heading, Banner, Alert, Skeleton, EmptyState, Markdown(`ui-prose`) |
 | `index.html` | 설치와 첫 알림. npm·pnpm·yarn 탭으로 설치 명령을 바꾸고, 주의(탭을 닫으면 알림이 안 감)와 팁(시간대 붙이기) 알림 상자, 첫 예제 코드 | Tabs, CodeBlock(줄 번호·줄 강조·복사), Alert |
 | `guide.html` | 반복 알림과 시간대. 긴 설명, 코드 상자 다섯 개, 아주 긴 한 줄 코드, 서머타임 처리 표, 알림 상태도, 알림이 나가는 길 구조도, 단축키 안내 | CodeBlock, Mermaid(상태도, Armatura 렌더), Diagram(구조도, 손배치), `ui-prose` 표, Kbd, Alert |
-| `api.html` | API 참조. 함수 목록 표, 함수별 시그니처·매개변수 표(이름·타입·기본값·설명)·반환값·예외, 「더 이상 쓰지 않음」·새 기능·버전 배지, diff 코드 | Table, Badge, CodeBlock(diff), Link, Alert(고른 버전에 없는 함수) |
+| `api.html` | API 참조. 함수 목록 표, 함수별 시그니처·매개변수 표(이름·타입·설명, 기본값은 설명 아래 보조 줄)·반환값·예외, 「더 이상 쓰지 않음」·새 기능·버전 배지, diff 코드 | Table, Badge, CodeBlock(diff), Link, Alert(고른 버전에 없는 함수) |
 | `changelog.html` | 변경 기록. 버전마다 변경 줄(종류 태그와 PR 번호), 개발 중 버전, 호환 깨짐 배지, 기여한 사람 아바타, 2.x에서 옮기는 diff | Timeline, Tag, Badge, Avatar(겹친 묶음), CodeBlock(diff) |
 
 겉 틀은 TopNav `--full` 아래 왼쪽 탐색 틀(`ui-page-shell`)이고, 본문은 읽는 쪽 틀이다. 탐색 칸은 `side-width`(240) 폭에 `bg-side` 바탕이고, 1440px에서 쪽 제목이 x=272에 선다. 글·표·코드 상자는 `measure`(680)에서 멈추고 「이 쪽의 목차」(TableOfContents)는 그 오른쪽 옆 칸에 붙는다. 쪽 머리에는 경로와 제목·설명만 둔다. 모든 쪽이 `data-density="regular"`다.

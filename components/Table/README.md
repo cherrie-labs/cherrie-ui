@@ -46,7 +46,7 @@
 | `ui-table__sticky` | 첫 열 고정. 오른쪽 구분선은 같은 칸의 안쪽 그림자(`inset -1px 0 var(--border)`)라 아래 선과 끊기지 않는다 |
 | `ui-table__select` | 선택 열(폭 40px, `ui-check`를 가운데). 선택된 행은 `aria-selected="true"` |
 | `ui-table__actions` | 행 동작 열. 포인터에서는 행에 올리거나 포커스가 들어올 때만 진하고, 터치에서는 늘 보인다 |
-| `ui-table__truncate` | 안쪽 요소를 한 줄로 줄인다. 폭은 `--_w`(기본 240px). 전체 글은 펼친 행(`ui-table__detail`)이나 행을 열면 나오는 상세에 둔다. `title` 말풍선에만 두지 않는다 |
+| `ui-table__truncate` | 안쪽 요소를 한 줄로 줄인다. 폭은 `--_w`(기본 240px). 남는 폭을 가질 열의 칸(`td.ui-table__primary`) 안에서는 열 폭을 다 쓴다. 전체 글은 펼친 행(`ui-table__detail`)이나 행을 열면 나오는 상세에 둔다. `title` 말풍선에만 두지 않는다 |
 | `ui-table__sub` | 칸 안의 두 번째 줄(`text-3`) |
 | `[data-collapse]`(th·td) | 상세 칸이 열려 본문이 좁아지면 접히는 열. 같은 열의 머리와 칸에 모두 단다 |
 | `ui-table__group` · `ui-table__group-name` | 묶음 머리 행(`tr`). 아래 행들을 묶는 이름 줄로, 바탕이 `surface-sunken` 한 단계이고 이름은 굵다. 보조 줄은 `ui-table__sub`, 묶음 합계는 오른쪽 `ui-table__num` 칸이다 |
@@ -55,7 +55,7 @@
 | `tbody[aria-busy="true"]` · `tr.ui-table__loading` | 스켈레톤 행 |
 | `tr.ui-table__empty` | 빈 행. 안에 `ui-empty ui-empty--compact` |
 | `ui-table__primary` · `ui-table__num` · `ui-table__row--interactive` | 주된 글자 · 숫자 열 · 눌리는 행. 눌리는 행은 포인터를 올리면(`hover: hover` 화면만) `surface-hover`, 누르는 동안 `surface-pressed`다 |
-| `th.ui-table__primary`(열 머리) · `col.ui-table__primary` | 남는 폭을 가질 열. 표 하나에 한 열이다. 이 열이 표의 남는 폭을 모두 갖고(`width: 100%`, 최소 `--_min` 기본 160px), 다른 열은 내용 폭으로 준다. 다른 열 머리는 줄을 바꾸지 않는다. 이름·제목·상품 같은 글 열에 단다 |
+| `th.ui-table__primary`(열 머리) · `col.ui-table__primary` | 남는 폭을 가질 열. 표 하나에 한 열이다. 이 열이 표의 남는 폭을 모두 갖고(`width: 100%`, 최소 `--_min` 기본 160px. 짧은 이름 열처럼 하한이 커서 좁은 화면에서 표를 미는 열은 `style="--_min: var(--space-96)"`로 내린다), 다른 열은 내용 폭으로 준다. 다른 열 머리는 줄을 바꾸지 않는다. 이름·제목·상품 같은 글 열에 단다 |
 | `td.ui-table__primary` | 남는 폭을 가질 열의 칸. 칸 안 말줄임 글(`ui-table__truncate`)이 240px에서 멈추지 않고 열 폭을 다 쓰며, 표의 최소 폭을 늘리지 않는다. 칸 글자는 주된 글자(굵기 500, 본문 색)다 |
 | `td.ui-table__primary`와 같은 행의 `ui-table__nowrap` 칸 | 식별자 표(API 참조). 식별자 칸에 `ui-table__nowrap`, 설명 칸에 `ui-table__primary`를 단다. 같은 행에 꺾지 않는 칸이 있으면 열 머리에 표시가 없어도 설명 열이 남는 폭을 모두 갖고, 식별자 열은 내용 폭에 맞는다. 좁은 화면에서 식별자 칸의 꺾기를 풀면(`white-space: normal`) 같은 폭 규칙 안에서 설명 칸도 `width: auto`로 돌린다. 그러지 않으면 식별자 열이 최소 폭까지 눌려 두 글자씩 꺾인다 |
 | `ui-table__muted` · `ui-table__danger` | 칸 안 짧은 상태 값의 글자색(`text-2` · `danger-text` 600). 칸 글자 크기를 그대로 둔다. `ui-text--*`는 본문 글자를 다시 정해 칸 글자와 크기가 갈린다 |
@@ -67,6 +67,9 @@
 - 첫 칸 왼쪽과 끝 칸 오른쪽 여백은 상자 안쪽 여백 `pad-box-inline`(768px 이상 20px, 미만 16px)이라 같은 열의 카드 글자와 시작선이 맞는다. 칸과 칸 사이는 16px다. 600px 미만에서 쌓인 표는 이 여백을 0으로 되돌리고 행 여백에서 시작한다.
 - 머리 칸은 둘로 갈린다. `thead`·`scope="col"`은 옅은 바탕에 위에 붙는 열 머리이고, `tbody`의 `<th scope="row">`는 칸처럼 읽히는 행 머리(본문 글자색, 12px 아닌 13px, 붙지 않음)다.
 - 열 머리는 낱말 단위로 줄을 바꾼다. 긴 머리가 열을 넓히지 않는다. 숫자 열 머리(`ui-table__num`)와 동작 열만 한 줄이다. 남는 폭을 가질 열(`th.ui-table__primary`)이 있는 표에서는 그 열을 뺀 모든 열 머리가 한 줄이다.
+- **남는 폭을 가질 열은 하나다.** 짧은 열은 내용 폭(`width: 1%`, 한 줄)이다: 숫자 칸(`ui-table__num`), 꺾지 않는 칸(`td.ui-table__nowrap`), 배지 하나만 든 상태 칸, 펼침 단추만 든 칸, `DataTable`의 숫자·날짜 열 머리(`data-type="number"`·`"date"`, 스크립트가 그 열 칸에 `ui-table__nowrap`을 단다). 그래서 남는 폭은 짧은 열이 아닌 글 열로 간다. 글 열이 둘 이상이면(이름과 역할, 함수와 하는 일) 남는 폭을 가질 열 머리 하나에 `ui-table__primary`를 단다. 말줄임 글(`ui-table__truncate`)이 든 열이 그 열이면 칸에도 `ui-table__primary`를 달아 240px에서 멈추지 않게 한다. 한 열이 절반 넘게(48px 이상) 비는데 다른 열 글이 두 줄로 꺾이거나 말줄임으로 잘리면 쪽 검사 「열 폭 불균형」이 실패다(샘플 사이트와 부품 미리보기).
+- 오른쪽 정렬 숫자 열(`th.ui-table__num`) 머리의 정렬 화살표(`ui-table__sort`)는 글자 왼쪽에 있다. 머리 글자의 오른쪽 끝이 값의 오른쪽 끝과 한 선에 선다. `data-type="number"`만 단 왼쪽 정렬 열(번호·마감일)은 화살표가 글자 뒤에 남아 머리 글자의 시작이 값의 시작과 맞는다.
+- 좁은 칸(600px 안팎)에 넣는 표는 열을 줄이거나(대시보드 「나에게 배정된 이슈」는 우선순위 열을 뺐다), 쌓기 표(`ui-table--stack`)로 둔다. 1200px 화면에서 표가 가로로 밀리면 쪽 검사 「표 가로 스크롤」 경고다(첫 열 고정 표는 뺀다).
 - 남는 폭을 가질 열이 있는 표에서 다른 열은 내용 폭까지 준다. 띄어쓰기가 있는 짧은 값(날짜·결제 수단·금액 보조 줄)의 칸에는 `ui-table__nowrap`을 단다. 달지 않으면 그 열이 낱말 폭까지 줄어 줄이 감긴다. 꺾지 않는 칸 안의 태그 묶음(`ui-tag-group`)도 한 줄이다. 칸 안의 인라인 코드(`code`), 날짜·시각(`<time>`), 숫자 칸(`td.ui-table__num`, 「12 / 24」)은 클래스 없이도 한 줄이다. 날짜는 `<time datetime="…">10-17 09:12</time>`으로 감싼다. 감싸지 않은 「10-17 09:12」는 날짜와 시각 사이에서 꺾인다. 좁은 화면에서는 남는 폭을 가질 열이 먼저 `--_min`까지 줄고, 그래도 모자라면 표가 가로로 밀린다.
 
 ## 움직임
@@ -91,7 +94,7 @@
   <thead><tr><th>주문</th><th class="ui-table__num">금액</th><th>상태</th></tr></thead>
   <tbody>
     <tr><td>#1042</td><td class="ui-table__num">12,900원</td><td><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>완료</span></td></tr>
-    <tr><td>#1041</td><td class="ui-table__num">129,000원</td><td><span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>대기</span></td></tr>
+    <tr><td>#1041</td><td class="ui-table__num">29,000원</td><td><span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>대기</span></td></tr>
   </tbody>
 </table></div>
 ```
@@ -108,7 +111,7 @@
   <thead><tr><th>주문</th><th class="ui-table__num">금액</th><th>상태</th></tr></thead>
   <tbody>
     <tr><td>#1042</td><td class="ui-table__num">12,900원</td><td><span class="ui-status-dot ui-status-dot--success" aria-hidden="true"></span></td></tr>
-    <tr><td>#1041</td><td class="ui-table__num">129,000원</td><td><span class="ui-status-dot ui-status-dot--warning" aria-hidden="true"></span></td></tr>
+    <tr><td>#1041</td><td class="ui-table__num">29,000원</td><td><span class="ui-status-dot ui-status-dot--warning" aria-hidden="true"></span></td></tr>
   </tbody>
 </table></div>
 ```
@@ -153,7 +156,7 @@
 | `title` | 1행 왼쪽. 남은 폭을 다 쓰고, `ui-table__sub`가 그 아래 둘째 줄이 된다 |
 | `end` | 1행 오른쪽, 한 줄. 금액·상태·동작 단추 |
 | `meta` | 2행. 칸끼리 「 · 」로 이어진 한 줄이고 `type-body-sm`·`text-2`다 |
-| `block` | 메타 줄 아래에서 한 줄을 다 쓴다. 칸끼리 「·」로 잇지 않는다. 설명 문장·색 견본처럼 긴 칸에 쓴다. `data-label="쓰임"`을 달면 그 글자가 칸 위에 작은 이름표로 붙는다(열 머리가 숨으므로) |
+| `block` | 메타 줄 아래에서 한 줄을 다 쓴다. 칸끼리 「·」로 잇지 않는다. 설명 문장·색 견본처럼 긴 칸에 쓴다. `data-label="쓰임"`을 달면 그 글자가 칸 위에 작은 이름표로 붙는다(열 머리가 숨으므로). 값이 빈 `block` 칸은 이름표와 함께 숨는다. 1행 제목 칸(`title`)도 문장이라 짝이 필요하면 `data-label`을 달아 같은 이름표를 붙인다 |
 | `hide` | 숨김 |
 | (없음) | `td`는 `meta`, `tbody`의 행 머리 `th`는 `title`로 본다 |
 

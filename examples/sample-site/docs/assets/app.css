@@ -14,7 +14,8 @@
   @media (max-width: 599.98px) {
     .app-fn-table td:first-child { white-space: normal; }
     .app-fn-table td:first-child .ui-code { overflow-wrap: anywhere; }
-    .app-fn-table td.ui-table__primary { width: auto; }
+    /* 짧은 열 규칙(width: 1%)과 남는 폭 열 머리(width: 100%)도 이 폭에서는 자동 배분으로 돌린다 */
+    .app-fn-table.ui-table > * > tr > :is(th, td):is(:first-child, .ui-table__primary) { width: auto; }
   }
 
   /* 위 막대의 버전 고르기와 검색 단추 */
