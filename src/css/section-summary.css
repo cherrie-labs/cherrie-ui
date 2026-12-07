@@ -1,8 +1,46 @@
 /* SectionSummary — 이 화면의 절(ui-section)마다 몇 건인지 보이고, 누르면 그 절로 가는 목차 타일 줄.
    타일은 <a href="#절id"> 라 이동은 브라우저가 한다. 상태 색은 라벨 앞 점 하나에만 켠다(옆줄 강조는 쓰지 않는다). */
+/* 열 수: 타일 수와 놓인 칸의 폭으로 정한다. 어느 폭에서도 마지막 줄에 타일 하나만 외따로 남지 않게 한다.
+   한 칸은 148px 아래로 줄지 않으므로 칸 폭이 열 수의 상한을 정한다(308px 미만 1열 · 468px 미만 2열 · 628px 미만 3열 · 788px 미만 4열 · 그 위 5열).
+   그 상한 안에서 마지막 줄이 하나로 끝나지 않는 열 수를 고르고(8개 → 4 × 2, 5개 → 5 / 3 + 2, 7개 → 4 + 3),
+   어떤 열 수로도 하나가 남으면(두 열의 홀수 개, 세 열의 7·13개 …) 마지막 타일이 그 줄을 다 쓴다 */
+.ui-section-summary { container: ui-section-summary / inline-size; }
 .ui-section-summary__list {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 148px), 1fr)); gap: var(--space-12);
+  --_cols: 4;
+  display: grid; gap: var(--space-12);
+  grid-template-columns: repeat(var(--_cols), minmax(0, 1fr));
   margin: 0; padding: 0; list-style: none;
+}
+/* 넓은 칸(788px 이상, 다섯 열까지): 다섯 개까지 한 줄, 6·9개 세 열, 10개와 4로 나눠 하나 남는 13·17개 … 다섯 열, 나머지 네 열 */
+.ui-section-summary__list:has(> :last-child:nth-child(-n + 5)) { --_cols: 5; }
+.ui-section-summary__list:has(> :last-child:nth-child(4n + 9)) { --_cols: 5; }
+.ui-section-summary__list:has(> :last-child:nth-child(1)) { --_cols: 1; }
+.ui-section-summary__list:has(> :last-child:nth-child(2)) { --_cols: 2; }
+.ui-section-summary__list:has(> :last-child:nth-child(3)) { --_cols: 3; }
+.ui-section-summary__list:has(> :last-child:nth-child(4)) { --_cols: 4; }
+.ui-section-summary__list:has(> :last-child:nth-child(6)) { --_cols: 3; }
+.ui-section-summary__list:has(> :last-child:nth-child(9)) { --_cols: 3; }
+.ui-section-summary__list:has(> :last-child:nth-child(10)) { --_cols: 5; }
+.ui-section-summary__list:has(> :last-child:nth-child(20n + 21)) { --_cols: 3; }
+/* 네 열까지(628~788px): 다섯 열이던 것을 줄인다. 5개 → 3 + 2, 9·17·21개 … → 세 열, 10개 → 4 + 4 + 2. 13·25개 … 는 네 열에 마지막 타일이 줄을 다 쓴다 */
+@container ui-section-summary (max-width: 787.98px) {
+  .ui-section-summary__list:has(> :last-child:nth-child(5)), .ui-section-summary__list:has(> :last-child:nth-child(4n + 9)) { --_cols: 3; }
+  .ui-section-summary__list:has(> :last-child:nth-child(10)), .ui-section-summary__list:has(> :last-child:nth-child(12n + 13)) { --_cols: 4; }
+  .ui-section-summary__list > :last-child:nth-child(12n + 13) { grid-column: 1 / -1; }
+}
+/* 세 열까지(468~628px): 4개 이상은 세 열. 3으로 나눠 하나 남는 짝수 개(4·10·16 …)는 두 열, 홀수 개(7·13 …)는 마지막 타일이 줄을 다 쓴다 */
+@container ui-section-summary (max-width: 627.98px) {
+  .ui-section-summary__list:has(> :last-child:nth-child(n + 4)) { --_cols: 3; }
+  .ui-section-summary__list:has(> :last-child:nth-child(6n + 4)) { --_cols: 2; }
+  .ui-section-summary__list > :last-child:nth-child(6n + 7) { grid-column: 1 / -1; }
+}
+/* 두 열(308~468px, 390px 휴대폰의 칸 358px): 홀수 개면 마지막 타일이 두 칸을 다 쓴다 */
+@container ui-section-summary (max-width: 467.98px) {
+  .ui-section-summary__list:has(> :last-child:nth-child(n + 2)) { --_cols: 2; }
+  .ui-section-summary__list > :last-child:nth-child(2n + 3) { grid-column: 1 / -1; }
+}
+@container ui-section-summary (max-width: 307.98px) {
+  .ui-section-summary__list:has(> :last-child:nth-child(n)) { --_cols: 1; }
 }
 .ui-section-summary__item {
   --_c: var(--text-3);
@@ -17,7 +55,7 @@
 /* 지금 보고 있는 절(제품이 aria-current 를 단다) */
 .ui-section-summary__item[aria-current="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 .ui-section-summary__count { font: 500 var(--type-heading-1-size)/var(--type-heading-1-line) var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--text); }
-.ui-section-summary__label { display: flex; align-items: flex-start; gap: var(--space-8); min-width: 0; font: 400 var(--type-label-size)/var(--type-label-line) var(--font-sans); color: var(--text-2); }
+.ui-section-summary__label { display: flex; align-items: flex-start; gap: var(--space-8); min-width: 0; word-break: keep-all; text-wrap: balance; font: 400 var(--type-label-size)/var(--type-label-line) var(--font-sans); color: var(--text-2); }
 .ui-section-summary__label::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: 6px; border-radius: var(--radius-full); background: var(--_c); } /* 두 줄이 돼도 첫 줄 가운데 */
 .ui-section-summary__item--danger { --_c: var(--danger); }
 .ui-section-summary__item--warning { --_c: var(--warning); }

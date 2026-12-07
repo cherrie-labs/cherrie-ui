@@ -134,3 +134,19 @@ td[data-range="middle"] > .ui-calendar__day[aria-current="date"] { border-radius
 @media (pointer: coarse), (max-width: 599.98px) {
   .ui-calendar { --_cell: max(var(--control-md), 44px); }
 }
+/* 두 달 달력의 좁은 폭(600px 미만): 두 달을 세로로 쌓는다. 나란히 두면 390px 에서 날 칸이 20px 안팎으로 줄어 「10」이 「1/0」으로 꺾인다.
+   머리·몸·판 묶음을 풀어(display: contents) 제목과 달 판이 달력 격자의 행이 되게 하고, 제목 → 그 달 → 다음 제목 → 다음 달 순으로 놓는다.
+   이전·다음 단추는 첫 제목 줄 양끝에 남는다. 둘째 달 제목 위는 gap-block(space-16)을 더 띄워 두 달이 나뉘어 보이게 한다.
+   한 달 판의 최대 폭(--_max)은 한 달 값으로 돌아간다. 쌓인 동안에는 달 넘김의 나가는 판(ghost)을 그리지 않는다 */
+@media (max-width: 599.98px) {
+  .ui-calendar[data-months="2"] { --_max: calc(var(--_day) * 7 + var(--space-4) * 2); position: relative; row-gap: var(--space-8); }
+  .ui-calendar[data-months="2"] :is(.ui-calendar__head, .ui-calendar__body, .ui-calendar__panes) { display: contents; }
+  .ui-calendar[data-months="2"] .ui-calendar__title { justify-self: center; grid-column: auto; height: var(--control-md); }
+  .ui-calendar[data-months="2"] .ui-calendar__title[data-i="0"] { order: 1; }
+  .ui-calendar[data-months="2"] .ui-calendar__pane:nth-child(1), .ui-calendar[data-months="2"] .ui-calendar__picker { order: 2; }
+  .ui-calendar[data-months="2"] .ui-calendar__title[data-i="1"] { order: 3; margin-top: var(--space-16); }
+  .ui-calendar[data-months="2"] .ui-calendar__pane:nth-child(2) { order: 4; }
+  .ui-calendar[data-months="2"] .ui-calendar__nav { top: calc(var(--control-md) / 2); }
+  .ui-calendar[data-months="2"] .ui-calendar__picker { grid-template-columns: repeat(3, 1fr); }
+  .ui-calendar[data-months="2"] .ui-calendar__ghost { display: none; }
+}

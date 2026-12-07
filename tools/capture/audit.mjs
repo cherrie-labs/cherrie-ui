@@ -1037,3 +1037,155 @@ export function auditPage(options = {}) {
   for (const w of warnings) byCategory[w.category] = (byCategory[w.category] || 0) + 1;
   return { mode: 'page', width: innerWidth, density: document.documentElement.getAttribute('data-density'), gates: PAGE_GATES, checked, byCategory, skipped: skipped.map(s => ({ judgment: s.judgment, reason: s.reason, selector: selector(s.el) })), warnings };
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 좁은 폭 검사(auditNarrow). 부품 미리보기와 샘플 사이트 모두에서 돈다(capture.mjs: 밝음 테마의 모든 폭). 세 판정 모두 관문이다(실패로 센다).
+// - 칸 넘침(모든 폭): 입력 칸 안 값이 칸보다 길거나(scrollWidth > clientWidth), 칸 안에 절대 위치로 놓인 단추(지우기·달력)가 값 글자 상자와 겹치거나,
+//   조작 요소(입력·선택·숫자 입력·단추 묶음)가 놓인 칸(부모 안쪽 폭)이나 화면 밖으로 나간다. 가로 스크롤 상자 안은 뺀다.
+// - 누름 높이(600px 미만): 눌리는 요소의 누를 자리 높이가 44px 보다 낮다. 누를 자리는 요소 상자와, 절대 위치로 넓힌 ::before·::after 상자 중 큰 쪽이다.
+// - 390px 수렴(600px 미만, 미리보기 견본 포함): 표 행·목록 행 높이가 44px 보다 낮다. auditPage 의 같은 판정은 pv-* 견본 안을 빼므로 부품 미리보기에서는 이것이 대신 돈다.
+// data-audit-skip="<판정>: <이유>" 로 뺄 수 있다(auditPage 와 같은 규칙. 이유가 없으면 「건너뛰기 이유 없음」으로 실패).
+export const NARROW_GATES = ['칸 넘침', '누름 높이', '390px 수렴'];
+export function auditNarrow(options = {}) {
+  const NARROW_GATES = ['칸 넘침', '누름 높이', '390px 수렴'];
+  const previewMode = options.preview === true;
+  const TOL = .5, TARGET = 44;
+  const warnings = [], skipped = [], checked = {};
+  const round = n => Math.round(n * 10) / 10;
+  const rect = el => el.getBoundingClientRect();
+  const style = (el, pseudo) => getComputedStyle(el, pseudo);
+  const narrow = innerWidth < 600;
+  const count = name => { checked[name] = (checked[name] || 0) + 1; };
+  const scrollers = [document.scrollingElement || document.documentElement, ...document.querySelectorAll('.ui-app-shell__main')].map(el => ({ el, top: el.scrollTop, left: el.scrollLeft }));
+  for (const s of scrollers) { s.el.scrollTop = 0; s.el.scrollLeft = 0; }
+  const FLOATING = 'dialog:not([open]), [popover]:not(:popover-open), template, script, style, .ui-sr-only, [inert]';
+  function visible(el) {
+    if (!el || !el.isConnected || el.closest(FLOATING)) return false;
+    const r = rect(el);
+    if (r.width < .5 || r.height < .5) return false;
+    for (let p = el; p; p = p.parentElement) { const s = style(p); if (s.display === 'none' || s.visibility === 'hidden' || s.contentVisibility === 'hidden' || +s.opacity <= .001) return false; }
+    return true;
+  }
+  function selector(el) {
+    const parts = [];
+    while (el && el !== document.documentElement) {
+      if (el.id) { parts.unshift('#' + CSS.escape(el.id)); break; }
+      let p = el.localName + [...el.classList].slice(0, 3).map(c => '.' + CSS.escape(c)).join('');
+      const peers = el.parentElement ? [...el.parentElement.children].filter(c => c.localName === el.localName) : [];
+      if (peers.length > 1) p += `:nth-of-type(${peers.indexOf(el) + 1})`;
+      parts.unshift(p); el = el.parentElement;
+    }
+    return parts.join(' > ');
+  }
+  const box = r => ({ x: round(r.left + scrollX), y: round(r.top + scrollY), width: round(r.width), height: round(r.height) });
+  function warn(category, el, message, data = {}) {
+    warnings.push({ category, gate: true, message, selector: selector(el), classes: [...(el.classList || [])].join(' '), tag: el.localName, text: (el.value || el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80), rect: box(rect(el)), ...data });
+  }
+  function skipFor(el, name) {
+    for (let p = el; p && p !== document.documentElement; p = p.parentElement) {
+      const v = p.getAttribute && p.getAttribute('data-audit-skip');
+      if (!v) continue;
+      for (const part of v.split(/\s*;\s*/)) {
+        const [judgment, ...rest] = part.split(':');
+        if (judgment.trim() !== name) continue;
+        const reason = rest.join(':').trim();
+        if (!reason) { warn('건너뛰기 이유 없음', p, `data-audit-skip="${v}" 에 이유가 없다`); return false; }
+        if (!skipped.some(s => s.el === p && s.judgment === name)) skipped.push({ el: p, judgment: name, reason });
+        return true;
+      }
+    }
+    return false;
+  }
+  // 가로로 미는 상자 안인가: 표 감싸개이거나, 가로로 밀 수 있고(overflow-x auto·scroll) 세로로는 밀리지 않는 상자(내용 높이 ≤ 상자 높이).
+  // overflow-x 만 적어도 계산값은 overflow-y 도 auto 라 값으로는 가를 수 없어 실제로 세로로 밀리는지를 본다.
+  // 세로로 미는 서랍·대화상자 본문은 넘친 칸을 가리므로 빼지 않는다
+  const scrollsX = el => {
+    for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+      const s = style(p);
+      if (p.matches('.ui-table-wrap')) return true;
+      if (/(auto|scroll)/.test(s.overflowX) && p.scrollHeight <= p.clientHeight + 1) return true;
+    }
+    return false;
+  };
+  const disabled = el => el.matches(':disabled, [aria-disabled="true"]') || !!el.closest('fieldset:disabled, [aria-disabled="true"]');
+
+  // 1. 칸 넘침
+  (() => {
+    const name = '칸 넘침'; count(name);
+    const ctx = document.createElement('canvas').getContext('2d');
+    const TEXT = 'input:not([type=checkbox], [type=radio], [type=range], [type=color], [type=file], [type=hidden], [type=submit], [type=button])';
+    for (const input of document.querySelectorAll(TEXT)) {
+      if (!visible(input) || skipFor(input, name) || scrollsX(input) && input.closest('.ui-table-wrap')) continue;
+      const shown = input.value || input.placeholder || '';
+      if (!shown.trim()) continue;
+      const s = style(input);
+      if (input.value && input.scrollWidth > input.clientWidth + 1) { warn(name, input, `입력 칸 값이 칸보다 길다(값 폭 ${input.scrollWidth}px > 칸 안쪽 ${input.clientWidth}px)`, { scrollWidth: input.scrollWidth, clientWidth: input.clientWidth }); continue; }
+      // 값 글자 상자: 왼쪽 안쪽 여백에서 글자 폭만큼(가운데·오른쪽 정렬은 글자가 놓인 자리)
+      ctx.font = `${s.fontStyle} ${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
+      const r = rect(input), pl = parseFloat(s.paddingLeft) + parseFloat(s.borderLeftWidth), pr = parseFloat(s.paddingRight) + parseFloat(s.borderRightWidth);
+      const inner = r.width - pl - pr, w = Math.min(ctx.measureText(shown).width, inner);
+      const left = s.textAlign === 'center' ? r.left + pl + (inner - w) / 2 : /right|end/.test(s.textAlign) ? r.right - pr - w : r.left + pl;
+      const text = { left, right: left + w, top: r.top, bottom: r.bottom };
+      const host = input.parentElement;
+      for (const b of host ? host.querySelectorAll(':scope > .ui-btn, :scope > button') : []) {
+        if (b === input || !visible(b) || !['absolute', 'fixed'].includes(style(b).position)) continue;
+        const br = rect(b);
+        if (br.left < text.right - TOL && br.right > text.left + TOL && br.top < text.bottom && br.bottom > text.top) warn(name, input, `칸 안 단추(${b.getAttribute('aria-label') || b.className})가 값 글자 상자와 겹친다(글자 끝 x ${round(text.right)} > 단추 x ${round(br.left)})`, { textRight: round(text.right), buttonLeft: round(br.left) });
+      }
+    }
+    const CONTROLS = '.ui-number-input, .ui-input-wrap, .ui-select-wrap, .ui-date-input__box, .ui-time-input__box, .ui-date-range-input__box, .ui-button-group, .ui-segmented, input.ui-input, select.ui-select';
+    const vw = document.documentElement.clientWidth;
+    for (const c of document.querySelectorAll(CONTROLS)) {
+      if (!visible(c) || skipFor(c, name) || scrollsX(c)) continue;
+      // 스스로 가로로 미는 띠(분할 선택이 쪽 여백 밖까지 밀린 것)는 화면 안이면 칸 밖으로 나가도 된다
+      const selfScroll = /(auto|scroll)/.test(style(c).overflowX);
+      if (c.parentElement && c.parentElement.closest(CONTROLS)) continue;
+      const r = rect(c), p = c.parentElement, ps = style(p), pr = rect(p);
+      const right = pr.right - parseFloat(ps.borderRightWidth) - parseFloat(ps.paddingRight);
+      if (r.right > vw + TOL) warn(name, c, `조작 요소가 화면 밖으로 나간다(오른쪽 끝 x ${round(r.right)} > 화면 ${vw})`, { right: round(r.right), viewport: vw });
+      else if (!selfScroll && /^(block|flex|grid|flow-root)$/.test(ps.display) && r.right > right + TOL) warn(name, c, `조작 요소가 놓인 칸 밖으로 나간다(오른쪽 끝 x ${round(r.right)} > 칸 안쪽 끝 ${round(right)})`, { right: round(r.right), slotRight: round(right) });
+    }
+  })();
+
+  // 2. 누름 높이 — 600px 미만
+  (() => {
+    const name = '누름 높이'; count(name);
+    if (!narrow) return;
+    const TARGETS = '.ui-btn, input.ui-input, select.ui-select, .ui-choice-group > .ui-check, .ui-choice-group > .ui-radio, .ui-number-input__btn, .ui-calendar__day, .ui-tabs__tab';
+    // 틀 안에 꽉 찬 칸(숫자 입력의 빼기·더하기, 분할 탭의 칸)은 틀이 누를 자리다(SegmentedControl 「틀 높이 44px」 규칙)
+    const FRAME = { '.ui-number-input__btn': '.ui-number-input', '.ui-tabs--segmented .ui-tabs__tab': '.ui-tabs__list' };
+    const hit = el => {
+      let h = rect(el).height;
+      for (const [sel, frame] of Object.entries(FRAME)) if (el.matches(sel) && el.closest(frame)) h = Math.max(h, rect(el.closest(frame)).height);
+      for (const pseudo of ['::before', '::after']) {
+        const s = style(el, pseudo);
+        if (s.content === 'none' || s.content === 'normal' || !['absolute', 'fixed'].includes(s.position)) continue;
+        const ph = parseFloat(s.height);
+        if (Number.isFinite(ph)) h = Math.max(h, ph);
+      }
+      return h;
+    };
+    for (const el of document.querySelectorAll(TARGETS)) {
+      if (!visible(el) || disabled(el) || skipFor(el, name)) continue;
+      if (el.matches('.ui-calendar__day') && el.closest('td[data-outside]') && el.closest('.ui-calendar[data-months="2"]')) continue;
+      const h = round(hit(el));
+      if (h < TARGET - TOL) warn(name, el, `600px 미만 누를 자리 높이 ${h}px < 44`, { height: h });
+    }
+  })();
+
+  // 3. 390px 수렴(미리보기) — 600px 미만, 표 행·목록 행
+  (() => {
+    const name = '390px 수렴'; count(name);
+    if (!narrow || !previewMode) return;
+    for (const r of document.querySelectorAll('.ui-table tbody tr, .ui-list__row')) {
+      if (!visible(r) || skipFor(r, name) || r.matches('.ui-table__group, .ui-table__detail, .ui-table__empty, .ui-table__loading') || r.querySelector('th[scope="colgroup"]')) continue;
+      const h = round(rect(r).height);
+      if (h < TARGET - TOL) warn(name, r, `600px 미만 행 높이 ${h}px < 44`, { height: h });
+    }
+  })();
+
+  for (const s of scrollers) { s.el.scrollTop = s.top; s.el.scrollLeft = s.left; }
+  const byCategory = {};
+  for (const w of warnings) byCategory[w.category] = (byCategory[w.category] || 0) + 1;
+  return { mode: 'narrow', width: innerWidth, gates: NARROW_GATES, checked, byCategory, skipped: skipped.map(s => ({ judgment: s.judgment, reason: s.reason, selector: selector(s.el) })), warnings };
+}

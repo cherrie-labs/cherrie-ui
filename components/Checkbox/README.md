@@ -85,5 +85,6 @@
 ## 좁은 폭·손가락 화면
 
 - 상자는 18px 이지만 누름 범위는 `label` 전체다. 390px 화면에서도 글자까지 한 줄로 누를 수 있게 라벨을 상자와 함께 `ui-check`로 감싼다.
+- 손가락 화면(`pointer: coarse`)과 600px 미만 폭에서 묶음(`ui-choice-group`) 안 선택지는 한 줄 높이가 44px 이다. 글자 위아래에 `space-10`을 두고 항목끼리 붙인다(2026-12-07). 데스크톱 간격(32px) 그대로면 옆 항목을 잘못 누르기 쉽다.
 - 상자 테두리는 `check-border`(바탕과 3:1 이상)다. hover 때 진해지는 테두리는 마우스가 있는 화면에만 생긴다.
 - 고대비 모드(`forced-colors: active`)에서 상자 테두리는 `CanvasText`, 켜진 상자는 `Highlight` 면에 `HighlightText` 표시, 꺼진 상자는 `GrayText`다. 바탕색이 사라져도 켜짐을 읽을 수 있다.

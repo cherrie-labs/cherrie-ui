@@ -53,8 +53,9 @@
   /* 첫 화면 대기 목록: 행은 두 줄(이름·등록 시각)과 오른쪽 상태 */
   .app-hero__list .ui-list__row { display: flex; padding-block: var(--space-8); padding-inline: 0; }
   .app-hero__list .ui-list__row > .ui-list__actions { margin: 0; }
+  /* 768px 미만: 판 안 카드를 한 열로 쌓는다. 첫 화면 판(.app-shot--hero)의 두 열 규칙이 명시도가 높아 같은 선택자로 되돌린다 */
   @media (max-width: 767px) {
-    .app-shot__screen { grid-template-columns: minmax(0, 1fr); padding: var(--gap-group); }
+    .app-shot__screen, .app-shot--hero .app-shot__screen { grid-template-columns: minmax(0, 1fr); padding: var(--gap-group); }
   }
   /* 600px 미만: 판은 화면 끝까지, 안쪽 카드 여백 16. 대기 행은 셋만, 문자 카드는 대기 목록 아래에 옅은 선으로 이어 붙는다 */
   @media (max-width: 599.98px) {

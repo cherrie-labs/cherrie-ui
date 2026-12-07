@@ -15,6 +15,12 @@
   .pv-main { flex: 1; min-width: 0; padding: var(--space-24); background: var(--bg); }
   .pv-main h1 { margin: 0 0 var(--space-8); font: 600 20px/28px var(--font-display); letter-spacing: -0.02em; color: var(--text); }
   .pv-main p { margin: 0; font: 400 14px/22px var(--font-sans); color: var(--text-2); }
+  /* 600px 미만: 실제 제품에서 사이드바는 서랍(AppShell)으로 간다. 미리보기 틀은 사이드바를 위, 본문을 아래로 쌓아 본문이 100px 칸에 갇히지 않게 한다 */
+  @media (max-width: 599.98px) {
+    .pv-frame { flex-direction: column; height: auto; }
+    .pv-frame .ui-sidebar { width: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+    .pv-main { padding: var(--space-16); }
+  }
 </style>
 </head>
 <body class="ui-root">
