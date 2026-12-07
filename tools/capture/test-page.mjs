@@ -1,4 +1,4 @@
-// auditPage(쪽 단위 검사)의 관문 아홉을 고정 HTML 로 시험한다. 판정마다 걸려야 할 쪽과 걸리지 않아야 할 쪽을 둘 다 띄운다.
+// auditPage(쪽 단위 검사)의 관문 열을 고정 HTML 로 시험한다. 판정마다 걸려야 할 쪽과 걸리지 않아야 할 쪽을 둘 다 띄운다.
 //   node tools/capture/test-page.mjs
 // 빌드된 tokens.css · components/bundle.css 를 쓴다(탐침이 역할 값을 읽어야 하므로).
 import assert from 'node:assert/strict';
@@ -30,7 +30,7 @@ async function run(body, { width = 1200, html = 'lang="ko" data-density="regular
   await page.setViewportSize({ width, height: 900 });
   await page.setContent(`<!doctype html><html ${html}><head><meta charset="utf-8"><style>${tokensCss}\n${bundleCss}\nbody{margin:0;font-family:Arial} main > p, .ui-section > p{margin:0}${css}</style></head><body class="ui-root">${body}</body></html>`);
   const result = await page.evaluate(auditPage, options);
-  // 관문 아홉과 이유 없는 건너뛰기만 gate: true(capture.mjs 가 샘플에서 실패로 센다). 나머지 판정은 끝까지 경고다
+  // 관문 열과 이유 없는 건너뛰기만 gate: true(capture.mjs 가 샘플에서 실패로 센다). 나머지 판정은 끝까지 경고다
   for (const w of result.warnings) assert.equal(w.gate, PAGE_GATES.includes(w.category) || w.category === '건너뛰기 이유 없음', `${w.category} 의 gate`);
   seen.push(...result.warnings.filter(w => w.gate).map(w => w.category));
   return result;
@@ -53,9 +53,9 @@ try {
   // 판정 이름: 브라우저 안 목록과 내보낸 목록이 같다
   let r = await run(goodPage);
   assert.deepEqual(r.gates, PAGE_GATES);
-  assert.equal(PAGE_GATES.length, 9);
+  assert.equal(PAGE_GATES.length, 10);
   for (const name of [...PAGE_GATES, ...PAGE_WARNINGS]) assert(name in r.checked, `판정 ${name} 이 돌지 않았다`);
-  // 바른 쪽은 관문 아홉에 걸리지 않는다
+  // 바른 쪽은 관문 열에 걸리지 않는다
   assert.deepEqual(r.warnings.filter(w => w.gate).map(w => `${w.category}: ${w.message}`), []);
 
   // 1. 밀도 속성과 섬
@@ -86,6 +86,80 @@ try {
   assert(has(r, '시작선 수', 'nudged'));
   r = await run(`${topNav}<main class="ui-page"><h1 class="ui-page-header__title">제목</h1><p>첫 문단</p><p style="margin-left:24px">들여 쓴 문단</p></main>`);
   none(r, '시작선 수');
+
+  // 3-2. 절 안 시작선 — 테두리 없는 덩어리의 글자·앞 표시가 덩어리 왼쪽 끝(= 절 제목 x)에서 시작한다(허용 0.5px)
+  const sec = inner => `${topNav}<main class="ui-page"><h1 class="ui-page-header__title">제목</h1><section class="ui-section"><div class="ui-section__header"><h2 class="ui-section__title">절</h2></div>${inner}</section></main>`;
+  const rows = (cls = '', lead = '') => `<ul class="ui-list ui-list--divided ${cls}" id="lst"><li><div class="ui-list__row">${lead}<span class="ui-list__body"><span class="ui-list__title">디자인 검토</span></span><span class="ui-list__meta">오늘</span></div></li><li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">배포 일정</span></span></div></li></ul>`;
+  // 바른 것: 상자 밖 구분선 목록, 서랍 본문 안 목록, 묶음 머리, 작은 빈 상태, 밑줄 탭, 아바타·아이콘·앞 표시 없는 행이 섞인 목록
+  r = await run(sec(rows()));
+  none(r, '절 안 시작선');
+  r = await run(sec(`<div class="ui-drawer__body">${rows()}</div>`)); none(r, '절 안 시작선');
+  r = await run(sec(`<h3 class="ui-list__heading" id="hd">이전 알림</h3><div class="ui-empty ui-empty--compact" id="emp"><div class="ui-empty__mark">○</div><p class="ui-empty__title">이전 알림이 없습니다</p></div>`)); none(r, '절 안 시작선');
+  const tabs = `<div class="ui-tabs" data-ui="tabs"><div class="ui-tabs__list" role="tablist"><button class="ui-tabs__tab" role="tab" id="t1" aria-selected="true">개요</button><button class="ui-tabs__tab" role="tab" aria-selected="false">활동</button></div></div>`;
+  r = await run(sec(tabs)); none(r, '절 안 시작선');
+  const mixed = `<ul class="ui-list ui-list--divided" id="mix"><li><div class="ui-list__row"><span class="ui-avatar" id="av">서</span><span class="ui-list__body"><span class="ui-list__title" id="t-av">서연</span></span></div></li><li><div class="ui-list__row"><span class="ui-list__leading"><svg width="20" height="20"><rect width="20" height="20"/></svg></span><span class="ui-list__body"><span class="ui-list__title" id="t-ic">새 댓글</span></span></div></li><li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title" id="t-no">입금 대기</span></span></div></li></ul>`;
+  r = await run(sec(mixed)); none(r, '절 안 시작선');
+  // 앞 칸 폭이 목록 단위로 같다: 아바타 행·아이콘 행·앞 표시 없는 행의 제목이 같은 x 다
+  {
+    const xs = await page.evaluate(() => ['t-av', 't-ic', 't-no'].map(id => Math.round(document.getElementById(id).getBoundingClientRect().left)));
+    assert.equal(new Set(xs).size, 1, `앞 칸 폭이 행마다 다르다: ${xs.join(' · ')}`);
+  }
+  // 테두리 상자(카드 목록·카드·팝오버) 안은 행 여백이 있어도 걸리지 않는다
+  r = await run(sec(rows('ui-list--card'))); none(r, '절 안 시작선');
+  r = await run(sec(`<div class="ui-card">${rows()}</div>`)); none(r, '절 안 시작선');
+  // 걸릴 것: 행 안쪽 여백이 남은 상자 밖 목록, 들여 쓴 묶음 머리·작은 빈 상태, 첫 탭 앞 여백, 0.5px 넘게 어긋난 행
+  r = await run(sec(rows()), { css: '#lst .ui-list__row{padding-inline:20px !important}' });
+  assert(has(r, '절 안 시작선', 'lst'), '상자 밖 목록 행 글자가 20px 들어가면 경고');
+  r = await run(sec(`<h3 class="ui-list__heading" id="hd">이전 알림</h3>`), { css: '#hd{padding-inline:16px !important}' });
+  assert(has(r, '절 안 시작선', 'hd'), '묶음 머리가 들여 쓰이면 경고');
+  r = await run(sec(`<div class="ui-empty ui-empty--compact" id="emp"><div class="ui-empty__mark">○</div><p class="ui-empty__title">없습니다</p></div>`), { css: '#emp{padding:16px !important}' });
+  assert(has(r, '절 안 시작선', 'emp'), '작은 빈 상태가 16px 들여 쓰이면 경고');
+  r = await run(sec(tabs), { css: '#t1{padding-inline-start:12px !important}' });
+  assert(has(r, '절 안 시작선', 't1'), '첫 탭 글자가 12px 들어가면 경고');
+  r = await run(sec(rows()), { css: '#lst > li:first-child .ui-list__row{padding-left:1px !important}' });
+  assert(has(r, '절 안 시작선', 'lst'), '1px 어긋남도 경고(허용 0.5px)');
+  r = await run(sec(mixed), { css: '#mix .ui-list__leading{min-width:0 !important} #mix .ui-avatar{margin-left:6px}' });
+  assert(has(r, '절 안 시작선', 'mix'), '아바타가 앞 칸 안에서 밀리면 경고');
+  // 목록 안 제목 열 — 카드·카드 목록 안 목록도 잰다. 앞 표시 없는 행은 다른 행의 제목 x 나 앞 표시 x 에, 아래 줄 메타·동작은 본문 x 에 선다
+  {
+    const card = inner => sec(`<div class="ui-card">${inner}</div>`);
+    // 번호 앞 칸(사이트가 폭 28px 을 준 글자 앞 칸): 앞 칸 폭을 모르니 밀지 않는다 — 「외 N팀」 행은 번호와 같은 x
+    const ticket = `<ul class="ui-list ui-list--divided" id="tk"><li><div class="ui-list__row"><span class="ui-list__leading" style="width:28px;min-width:0">31</span><span class="ui-list__body"><span class="ui-list__title" id="tk-t">김*연 · 2명</span></span></div></li><li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__description" id="tk-r">외 4팀이 더 기다립니다</span></span></div></li></ul>`;
+    for (const w of [1200, 390]) { r = await run(card(ticket), { width: w }); none(r, '절 안 시작선'); }
+    const tk = await page.evaluate(() => Math.round(document.getElementById('tk-r').getBoundingClientRect().left) === Math.round(document.querySelector('#tk .ui-list__leading').getBoundingClientRect().left));
+    assert(tk, '번호 앞 칸 목록의 앞 표시 없는 행은 번호와 같은 x 에 선다(밀지 않는다)');
+    // 걸릴 것: 앞 칸 폭을 20 으로 알고 민 행(28 + 8 이 아닌 20 + 8) — 제목에도 번호에도 맞지 않는다
+    r = await run(card(ticket), { css: '#tk li:last-child .ui-list__body{margin-inline-start:28px !important}' });
+    assert(r.warnings.some(w => w.category === '절 안 시작선' && w.part === '앞 표시 없는 행'), '카드 안 목록의 어중간한 x 도 경고');
+    // 좁은 카드 목록(390): 아바타 행·앞 표시 없는 행·단추가 아래 줄로 내려간 행이 모두 한 제목 x, 단추도 본문 x
+    const dense = `<ul class="ui-list ui-list--divided ui-list--card" id="dn"><li><div class="ui-list__row"><span class="ui-avatar" aria-hidden="true">서</span><span class="ui-list__body"><span class="ui-list__title" id="dn-a">서연님이 문서 검토를 요청했습니다</span></span><time class="ui-list__meta">3분 전</time><span class="ui-list__actions"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="읽음"><i class="ui-icon" data-icon="check"></i></button></span></div></li><li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title" id="dn-n">입금 대기</span></span><span class="ui-list__meta">3건</span></div></li><li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title" id="dn-b">배송 지연</span></span><span class="ui-list__actions" id="dn-act"><button type="button" class="ui-btn ui-btn--secondary">택배사에 확인 요청</button></span></div></li></ul>`;
+    for (const w of [1200, 390]) {
+      r = await run(sec(dense), { width: w }); none(r, '절 안 시작선');
+      const xs = await page.evaluate(() => ['dn-a', 'dn-n', 'dn-b', 'dn-act'].map(id => Math.round(document.getElementById(id).getBoundingClientRect().left)));
+      assert.equal(new Set(w === 390 ? xs : xs.slice(0, 3)).size, 1, `${w}: 제목·아래 줄 단추 x 가 하나가 아니다: ${xs.join(' · ')}`);
+    }
+    // 걸릴 것: 좁은 폭에서 아바타가 위로 쌓여 제목이 앞 표시 없는 행과 갈림, 아래 줄 단추만 본문보다 왼쪽
+    r = await run(sec(dense), { width: 390, css: '#dn .ui-list__row > .ui-avatar{grid-column:-2/-1 !important;grid-row:auto !important}' });
+    assert(r.warnings.some(w => w.category === '절 안 시작선' && w.part === '앞 표시 없는 행'), '아바타가 위로 쌓여 제목 x 가 갈리면 경고');
+    r = await run(sec(dense), { width: 390, css: '#dn-act{margin-inline-start:0 !important}' });
+    assert(r.warnings.some(w => w.category === '절 안 시작선' && w.part === '아래 줄 메타·동작'), '아래 줄 단추가 본문 x 에 안 맞으면 경고');
+    // 걸릴 것: 앞 표시 있는 행끼리 제목 x 가 다르다(앞 칸 폭이 행마다 다름)
+    r = await run(card(mixed), { css: '#mix .ui-list__leading{min-width:0 !important}' });
+    assert(r.warnings.some(w => w.category === '절 안 시작선' && w.part === '목록 제목 열'), '카드 안 목록의 앞 칸 폭이 행마다 다르면 경고');
+    // xl 아바타·크기가 섞인 행에 바로 넣은 아바타: 앞 칸 폭이 가장 큰 아바타 지름이고 제목이 한 x
+    const sizes = `<ul class="ui-list" id="sz"><li><div class="ui-list__row"><span class="ui-avatar ui-avatar--xl">가</span><span class="ui-list__body"><span class="ui-list__title" id="sz-xl">큰 사진</span></span></div></li><li><div class="ui-list__row"><span class="ui-avatar ui-avatar--sm">나</span><span class="ui-list__body"><span class="ui-list__title" id="sz-sm">작은 사진</span></span></div></li><li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title" id="sz-no">사진 없음</span></span></div></li></ul>`;
+    r = await run(card(sizes)); none(r, '절 안 시작선');
+    const sz = await page.evaluate(() => ['sz-xl', 'sz-sm', 'sz-no'].map(id => Math.round(document.getElementById(id).getBoundingClientRect().left)));
+    assert.equal(new Set(sz).size, 1, `xl·sm 아바타와 앞 표시 없는 행의 제목 x: ${sz.join(' · ')}`);
+  }
+  // 미리보기(pv-* 틀) 안은 previews 를 켤 때만 잰다
+  r = await run(`<div class="pv-stack">${rows()}</div>`, { css: '#lst .ui-list__row{padding-inline:20px !important}' }); none(r, '절 안 시작선');
+  {
+    await page.setContent(`<!doctype html><html lang="ko" data-density="regular"><head><style>${tokensCss}\n${bundleCss}\n#lst .ui-list__row{padding-inline:20px !important}</style></head><body class="ui-root"><div class="pv-stack">${rows()}</div></body></html>`);
+    const pv = await page.evaluate(auditPage, { ...options, only: ['절 안 시작선', '시작선 수'], previews: true });
+    assert(pv.warnings.some(w => w.category === '절 안 시작선'), '미리보기에서도 previews 를 켜면 잰다');
+    assert.deepEqual(Object.keys(pv.checked).sort(), ['시작선 수', '절 안 시작선'].sort());
+  }
 
   // 4. 같은 관계의 다른 단계 — 한 쪽에서 절 직속 형제 사이가 두 값이다
   r = await run(goodPage); none(r, '같은 관계의 다른 단계');
@@ -174,7 +248,7 @@ try {
   r = await run(`<main class="ui-page"><div class="ui-card ui-card--imaginary" data-audit-skip="없는 클래스:">카드</div></main>`);
   assert(has(r, '건너뛰기 이유 없음'));
   assert(hits(r, '건너뛰기 이유 없음').every(w => w.gate), '이유 없는 건너뛰기는 관문 경고(실패)다');
-  // 관문 아홉 밖 판정(끝까지 경고)은 gate 가 false 다
+  // 관문 열 밖 판정(끝까지 경고)은 gate 가 false 다
   r = await run(`<main class="ui-page"><p id="wide" class="ui-text" style="max-width:none">${'글 '.repeat(400)}</p><div class="ui-prose" id="wp" style="max-width:none"><p>${'글 '.repeat(400)}</p></div></main>`);
   assert(has(r, '글 폭'), '글 폭 경고가 난다');
   assert(r.warnings.filter(w => PAGE_WARNINGS.includes(w.category)).every(w => w.gate === false), '경고 판정은 gate false');
@@ -326,11 +400,11 @@ try {
   assert.deepEqual(Object.keys(onlyResult.checked).sort(), [B, WRAP].sort(), 'only 는 고른 판정만 돌린다');
   assert.deepEqual(onlyResult.warnings.map(w => w.category), [B]);
 
-  // 관문 아홉이 저마다 한 번 이상 실패(gate: true)로 잡혔다
+  // 관문 열이 저마다 한 번 이상 실패(gate: true)로 잡혔다
   assert.deepEqual(PAGE_GATES.filter(g => !seen.includes(g)), [], '실패로 잡힌 적 없는 관문');
   // 경고 행은 관문 여부와 위치를 갖는다
   assert(r.warnings.every(w => typeof w.gate === 'boolean' && w.selector && w.rect));
-  console.log(`PASS: 관문 아홉(밀도 속성과 섬 · 상표와 쪽 제목 3틀 + 좁은 폭 메뉴 단추 · 시작선 수 · 같은 관계의 다른 단계 · 행 높이 · 제목 순서 · 390px 수렴 · 없는 클래스 · 제목 아래 < 제목 위) · data-audit-skip · 스크롤된 쪽 · 접힌 옆 칸 순서 · 글 폭의 코드 · Cluster 안 글 줄 · 띠 쪽 머리 · 표 묶음 머리 행과 마지막 행 · 스크립트가 다는 클래스 · 배지로 시작하는 제목 · 알림 띠 아래 쪽 머리 · 한쪽 빈 상자 · 감긴 마지막 줄(걸릴 것 ${pos} · 안 걸릴 것 ${neg} · only)`);
+  console.log(`PASS: 관문 열(밀도 속성과 섬 · 상표와 쪽 제목 3틀 + 좁은 폭 메뉴 단추 · 시작선 수 · 절 안 시작선(상자 밖 목록·묶음 머리·작은 빈 상태·밑줄 탭·앞 칸 폭·상자 안 목록 제목 열·아래 줄 동작) · 같은 관계의 다른 단계 · 행 높이 · 제목 순서 · 390px 수렴 · 없는 클래스 · 제목 아래 < 제목 위) · data-audit-skip · 스크롤된 쪽 · 접힌 옆 칸 순서 · 글 폭의 코드 · Cluster 안 글 줄 · 띠 쪽 머리 · 표 묶음 머리 행과 마지막 행 · 스크립트가 다는 클래스 · 배지로 시작하는 제목 · 알림 띠 아래 쪽 머리 · 한쪽 빈 상자 · 감긴 마지막 줄(걸릴 것 ${pos} · 안 걸릴 것 ${neg} · only)`);
 } finally {
   await browser.close();
 }

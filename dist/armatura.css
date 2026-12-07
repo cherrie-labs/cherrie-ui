@@ -2944,7 +2944,11 @@ button.ui-card { inline-size: 100%; font: inherit; text-align: start; }
 /* 설명 폭은 글자 단위로 잡는다. 가운데 정렬형은 두 줄 길이가 비슷하게(balance), 왼쪽 정렬 작은 형은 읽기 폭까지 넓게 */
 .ui-empty__text { margin: 0; max-width: 36em; font: var(--type-body); color: var(--text-2); text-wrap: balance; }
 .ui-empty__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-8); margin-top: var(--space-8); }
-.ui-empty--compact { grid-template-columns: auto 1fr; justify-items: start; text-align: left; padding: var(--space-16); gap: var(--space-4) var(--space-12); }
+/* 작은 빈 상태는 상자가 아니라 놓인 자리의 글 덩어리다: 안쪽 여백 0 으로 아이콘이 절 제목·표 칸 글자와 같은 x 에서 시작하고,
+   위아래 간격은 놓인 절의 간격 하나다. 목록 행 자리에서는 행과 같은 위아래 여백, 안쪽 여백 없는 테두리 상자(카드 목록·메뉴)에서는 행과 같은 좌우 여백을 둔다 */
+.ui-empty--compact { grid-template-columns: auto 1fr; justify-items: start; text-align: left; padding: 0; gap: var(--space-4) var(--space-12); }
+.ui-list .ui-empty--compact { padding-block: var(--pad-row-block); }
+:is(.ui-list--card, .ui-menu) .ui-empty--compact { padding-inline: var(--pad-box-inline); }
 .ui-empty--compact .ui-empty__actions { grid-column: 2; justify-content: flex-start; margin-top: var(--space-4); }
 .ui-empty--compact .ui-empty__mark { grid-row: span 2; width: 32px; height: 32px; margin: 0; }
 .ui-empty--compact .ui-empty__mark svg { width: var(--icon-sm); height: var(--icon-sm); }
@@ -3367,7 +3371,7 @@ button.ui-link { appearance: none; padding: 0; border: 0; background: none; font
 /* 행 폭을 재어 좁으면(동작 단추는 420px, 짧은 메타는 360px 미만) 오른쪽 칸을 본문 아래 줄로 내린다 */
 .ui-list { margin: 0; padding: 0; list-style: none; color: var(--text); container: ui-list / inline-size; }
 /* 행: 위아래 pad-row-block, 좌우 pad-box-inline(표 첫 칸과 같은 시작선), 행 안 사이 gap-item. 한 줄 행의 높이는 row-h − 1(32 · 44 · 54)이다 */
-.ui-list__row { display: flex; align-items: center; gap: var(--gap-item); width: 100%; min-width: 0; min-height: calc(var(--row-h) - 1px); padding: var(--pad-row-block) var(--pad-box-inline); border: 0; border-radius: var(--radius-md); background: transparent; color: inherit; font: 400 var(--type-label-size)/var(--type-label-line) var(--font-sans); text-align: left; text-decoration: none; box-sizing: border-box; }
+.ui-list__row { --_gap: var(--gap-item); display: flex; align-items: center; gap: var(--_gap); width: 100%; min-width: 0; min-height: calc(var(--row-h) - 1px); padding: var(--pad-row-block) var(--pad-box-inline); border: 0; border-radius: var(--radius-md); background: transparent; color: inherit; font: 400 var(--type-label-size)/var(--type-label-line) var(--font-sans); text-align: left; text-decoration: none; box-sizing: border-box; }
 /* 행 안의 단추·입력 칸은 행 안 조작 높이(control-h-row)다. 작은 단추(--sm)도 같다 */
 .ui-list__row { --control-h: var(--control-h-row); --control-icon: var(--control-h-row); }
 .ui-list__row .ui-btn--sm { --_h: var(--control-h-row); }
@@ -3382,7 +3386,23 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
 .ui-list__row[aria-selected="true"] { background: var(--accent-soft); }
 /* 초점 링은 행 안쪽에 그려 이웃 행·구분선에 가려지지 않게 한다 */
 .ui-list__row:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
-.ui-list__leading { display: grid; place-items: center; flex: none; color: var(--text-3); }
+/* 앞 칸 폭은 목록 단위로 같다(--_lead). 목록에 아바타가 하나라도 있으면 가장 큰 아바타 지름이 앞 칸 폭이 되어,
+   아이콘 행·앞 표시 없는 행의 제목도 아바타 행의 제목과 같은 x 에서 시작한다. 앞 표시는 칸 왼쪽에 붙어 행의 시작선이 하나다 */
+.ui-list { --_lead: var(--icon-md); }
+.ui-list:has(:where(.ui-list__row > .ui-avatar--sm, .ui-list__leading > .ui-avatar--sm)) { --_lead: var(--space-24); }
+.ui-list:has(:where(.ui-list__row > .ui-avatar, .ui-list__leading > .ui-avatar):not(:where(.ui-avatar--sm, .ui-avatar--lg, .ui-avatar--xl))) { --_lead: var(--space-32); }
+.ui-list:has(:where(.ui-list__row > .ui-avatar--lg, .ui-list__leading > .ui-avatar--lg)) { --_lead: var(--space-40); }
+.ui-list:has(:where(.ui-list__row > .ui-avatar--xl, .ui-list__leading > .ui-avatar--xl)) { --_lead: var(--space-64); }
+.ui-list__leading { display: grid; place-items: center start; flex: none; min-width: var(--_lead); color: var(--text-3); }
+/* 행에 바로 넣은 아바타도 앞 칸 폭을 채운다(크기가 섞인 목록에서 작은 아바타 뒤에 빈 폭을 둔다) */
+.ui-list__row > .ui-avatar { margin-inline-end: max(0px, calc(var(--_lead) - var(--_s))); }
+/* 앞 표시가 있는 목록 안의 앞 표시 없는 행: 본문(좁은 폭에서 아래 줄로 내려간 메타·동작도)을 앞 칸 폭 + 칸 사이(--_push)만큼 밀어
+   다른 행의 제목과 같은 x 에 둔다. 앞 칸 폭을 아는 목록에서만 민다 — 앞 표시가 모두 아이콘·아바타일 때다.
+   앞 칸에 아이콘·아바타가 아닌 요소(사진·썸네일)가 하나라도 있거나 앞 칸이 글자(번호)뿐이면 앞 칸 폭을 알 수 없어 밀지 않고,
+   앞 표시 없는 행은 행 시작선(앞 표시의 x)에 선다 */
+.ui-list__row { --_push: 0px; }
+.ui-list:has(:where(.ui-list__leading > :is(.ui-icon, svg, .ui-avatar), .ui-list__row > .ui-avatar)):not(:has(:where(.ui-list__leading > :not(.ui-icon, svg, .ui-avatar)))) .ui-list__row:not(:has(> :is(.ui-list__leading, .ui-avatar, .ui-skeleton, .ui-check, .ui-switch))) { --_push: calc(var(--_lead) + var(--_gap)); }
+.ui-list__row > .ui-list__body:first-child { margin-inline-start: var(--_push); }
 /* 긴 낱말(이메일·주소)만 넘칠 때 꺾는다. 한국어 낱말은 글자 단위로 꺾지 않는다 */
 .ui-list__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); flex: 1; min-width: 0; overflow-wrap: break-word; }
 .ui-list__title { font-weight: 500; }
@@ -3397,24 +3417,28 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
 .ui-list__row:has(> .ui-list__body > .ui-list__description) > .ui-list__leading:not(:has(.ui-avatar)) { align-self: flex-start; }
 .ui-list__actions { display: flex; flex: none; gap: var(--space-4); }
 .ui-list__heading { margin: 0; padding: var(--space-16) var(--space-16) var(--space-8); color: var(--text-3); font: var(--type-overline); }
+/* 상자 밖 묶음 머리는 좌우 여백 없이 절 제목·행 글자와 같은 x 에서 시작한다. 테두리 상자(카드 목록·카드·팝오버·메뉴) 안에서만 행 여백과 같은 들여쓰기를 둔다 */
+.ui-list__heading:not(:is(.ui-list--card, .ui-card, .ui-popover, .ui-menu) *) { padding-inline: 0; }
 /* 행 사이 구분선은 묶음 안의 선이라 옅은 border-subtle 이다. 카드 목록의 바깥 테두리(border)보다 한 단계 옅다 */
 .ui-list--divided > li + li, .ui-list--divided > .ui-list__row + .ui-list__row { border-top: 1px solid var(--border-subtle); }
 .ui-list--divided .ui-list__row { border-radius: 0; }
-/* 상자 밖(카드·패널이 아닌 쪽 본문)에 바로 놓인 구분선 목록: 행 글자가 절 제목·구분선과 같은 x 에서 시작한다(좌우 안쪽 여백 0).
+/* 테두리 상자(카드 목록·카드·팝오버·메뉴) 밖에 놓인 구분선 목록: 행 글자가 절 제목·구분선과 같은 x 에서 시작한다(좌우 안쪽 여백 0).
+   쪽 본문뿐 아니라 서랍·대화상자·앱 틀 상세 칸의 본문도 같다(그 틀의 안쪽 여백이 행 여백을 대신한다).
    첫 행 위·끝 행 아래 여백도 빼, 목록 위아래 간격이 절의 다른 덩어리와 같은 간격(gap-block·gap-section) 하나가 되게 한다 */
-.ui-list--divided:not(.ui-list--card):not(.ui-card .ui-list, .ui-panel .ui-list, .ui-popover .ui-list, .ui-drawer .ui-list, .ui-dialog .ui-list) .ui-list__row { padding-inline: 0; }
-.ui-list--divided:not(.ui-list--card):not(.ui-card .ui-list, .ui-panel .ui-list, .ui-popover .ui-list, .ui-drawer .ui-list, .ui-dialog .ui-list) > :first-child > .ui-list__row,
-.ui-list--divided:not(.ui-list--card):not(.ui-card .ui-list, .ui-panel .ui-list, .ui-popover .ui-list, .ui-drawer .ui-list, .ui-dialog .ui-list) > .ui-list__row:first-child { padding-top: 0; }
-.ui-list--divided:not(.ui-list--card):not(.ui-card .ui-list, .ui-panel .ui-list, .ui-popover .ui-list, .ui-drawer .ui-list, .ui-dialog .ui-list) > :last-child > .ui-list__row,
-.ui-list--divided:not(.ui-list--card):not(.ui-card .ui-list, .ui-panel .ui-list, .ui-popover .ui-list, .ui-drawer .ui-list, .ui-dialog .ui-list) > .ui-list__row:last-child { padding-bottom: 0; }
+.ui-list--divided:not(.ui-list--card):not(:is(.ui-card, .ui-popover, .ui-menu) .ui-list) .ui-list__row { padding-inline: 0; }
+.ui-list--divided:not(.ui-list--card):not(:is(.ui-card, .ui-popover, .ui-menu) .ui-list) > :first-child > .ui-list__row,
+.ui-list--divided:not(.ui-list--card):not(:is(.ui-card, .ui-popover, .ui-menu) .ui-list) > .ui-list__row:first-child { padding-top: 0; }
+.ui-list--divided:not(.ui-list--card):not(:is(.ui-card, .ui-popover, .ui-menu) .ui-list) > :last-child > .ui-list__row,
+.ui-list--divided:not(.ui-list--card):not(:is(.ui-card, .ui-popover, .ui-menu) .ui-list) > .ui-list__row:last-child { padding-bottom: 0; }
 .ui-list--card { padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
 /* 구분선 카드 목록은 안쪽 여백 없이 행이 상자 끝까지 닿는다. 선이 상자 가장자리에서 끊기지 않고, 모서리는 상자가 자른다 */
 .ui-list--card.ui-list--divided { padding: 0; overflow: hidden; }
 /* 나눔 없는 카드 목록은 상자 안쪽 4px 만큼 행 좌우 여백을 덜어, 행 글자가 카드 글자와 같은 x(pad-box-inline)에서 시작한다 */
 .ui-list--card:not(.ui-list--divided) .ui-list__row { padding-inline: calc(var(--pad-box-inline) - var(--space-4)); }
 .ui-list__body .ui-skeleton { width: 100%; }
-@media (max-width: 480px) { .ui-list__row { gap: var(--space-8); padding-inline: var(--space-12); } }
-/* 좁은 행: 앞 표시 | 본문 두 칸 격자로 바꾸고, 메타·동작은 본문 아래 줄에 본문 시작선을 맞춰 놓는다.
+@media (max-width: 480px) { .ui-list__row { --_gap: var(--space-8); padding-inline: var(--space-12); } }
+/* 좁은 행: 앞 표시(앞 칸·행에 바로 넣은 아바타) | 본문 두 칸 격자로 바꾸고, 메타·동작은 본문 아래 줄에 본문 시작선을 맞춰 놓는다.
+   앞 표시 없는 행을 미는 목록(--_push)에서는 아래 줄 메타·동작도 본문과 같이 민다.
    동작 단추가 있는 행은 420px 미만에서, 짧은 메타(시간·수)만 있는 행은 360px 미만에서 내린다.
    그래서 팝오버(약 380px) 안 알림 목록은 시간이 제목 첫 줄 옆에 남고, 390px 휴대폰 화면(본문 약 358px)에서는 내려간다.
    앞 표시는 __leading 칸이든 행에 바로 놓인 아바타(> .ui-avatar)든 왼쪽 열에 남는다(아바타가 혼자 한 줄을 차지하지 않는다).
@@ -3423,7 +3447,7 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
   .ui-list__row:has(> .ui-list__actions) { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; row-gap: var(--space-4); }
   .ui-list__row:has(> .ui-list__actions):not(:has(> :is(.ui-list__leading, .ui-avatar))) { grid-template-columns: minmax(0, 1fr); }
   .ui-list__row:has(> .ui-list__actions) > :is(.ui-list__leading, .ui-avatar) { grid-column: 1; grid-row: 1; align-self: start; }
-  .ui-list__row:has(> .ui-list__actions) > :not(.ui-list__leading, .ui-avatar) { grid-column: -2 / -1; }
+  .ui-list__row:has(> .ui-list__actions) > :not(.ui-list__leading, .ui-avatar) { grid-column: -2 / -1; margin-inline-start: var(--_push); }
   .ui-list__row:has(> .ui-list__actions) > .ui-list__body { grid-row: 1; }
   .ui-list .ui-list__row:has(> .ui-list__actions) > .ui-list__meta { grid-row: 2; justify-self: start; align-self: center; margin-top: 0; }
   .ui-list__row > .ui-list__actions { justify-self: start; flex-wrap: wrap; margin-top: var(--space-4); }
@@ -3435,7 +3459,7 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
   .ui-list__row:has(> .ui-list__meta) { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; row-gap: var(--space-4); }
   .ui-list__row:has(> .ui-list__meta):not(:has(> :is(.ui-list__leading, .ui-avatar))) { grid-template-columns: minmax(0, 1fr); }
   .ui-list__row:has(> .ui-list__meta) > :is(.ui-list__leading, .ui-avatar) { grid-column: 1; grid-row: 1; align-self: start; }
-  .ui-list__row:has(> .ui-list__meta) > :not(.ui-list__leading, .ui-avatar) { grid-column: -2 / -1; }
+  .ui-list__row:has(> .ui-list__meta) > :not(.ui-list__leading, .ui-avatar) { grid-column: -2 / -1; margin-inline-start: var(--_push); }
   .ui-list__row > .ui-list__meta, .ui-list__row:has(> .ui-list__body > .ui-list__description) > .ui-list__meta { justify-self: start; align-self: auto; margin-top: 0; }
   /* 동작과 한 줄을 나눠 쓰는 시간은 동작 단추와 가운데를 맞춘다(위로 붙으면 시간과 단추가 다른 높이에 선다) */
   .ui-list .ui-list__row:has(> .ui-list__actions) > .ui-list__meta { align-self: center; }
@@ -5479,6 +5503,9 @@ svg.ui-stat__spark path { fill: none; stroke: var(--key); stroke-width: 1.5; str
   height: 44px; padding: 0 var(--space-12); border: 0; background: transparent; cursor: pointer;
   font: var(--type-label); color: var(--text-2); white-space: nowrap;
 }
+/* 밑줄 탭의 첫 탭은 앞 여백이 없다: 첫 글자와 밑줄이 탭 줄 위의 제목·아래 본문과 같은 x 에서 시작한다(분할 단추는 상자라 그대로) */
+.ui-tabs__list > .ui-tabs__tab:first-of-type:not(.ui-tabs--segmented *) { padding-inline-start: 0; }
+.ui-tabs__list > .ui-tabs__tab:first-of-type:not(.ui-tabs--segmented *)::after { left: 0; }
 @media (hover: hover) { .ui-tabs__tab:hover { color: var(--text); } }
 /* 누름: 손가락 화면에서도 눌렸음이 보이게 면을 잠깐 칠한다 */
 .ui-tabs__tab:active:not(:disabled) { background: var(--surface-pressed); border-radius: var(--radius-sm); }

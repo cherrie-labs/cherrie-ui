@@ -15,7 +15,7 @@ const args = process.argv.slice(2), options = {};
 for (let i = 0; i < args.length; i++) {
   if (args[i] === '--help') { console.log('node tools/capture/capture.mjs [--only A,B,Sample-*] [--changed [base]] [--out folder] [--compare previous-folder] [--widths 1200,700,390] [--jobs N] [--layout-strict] [--page-advisory]'); process.exit(0); }
   if (args[i] === '--layout-strict') { options.layoutStrict = true; continue; }
-  // 쪽 단위 검사의 관문 아홉은 샘플 사이트에서 기본 실패다. --page-advisory 는 경고로만 남긴다(옮기는 중인 사이트를 볼 때)
+  // 쪽 단위 검사의 관문 열은 샘플 사이트에서(부품 미리보기는 「절 안 시작선」만) 기본 실패다. --page-advisory 는 경고로만 남긴다(옮기는 중인 사이트를 볼 때)
   if (args[i] === '--page-advisory') { options.pageAdvisory = true; continue; }
   // --changed [기준]: 기준(기본 origin/main)과 견줘 바뀐 파일(커밋 안 된 변경 포함)이 닿는 화면만 찍는다
   if (args[i] === '--changed') { options.changed = args[i + 1] && !args[i + 1].startsWith('--') ? args[++i] : 'origin/main'; continue; }
@@ -76,11 +76,12 @@ const conditions = widths.flatMap(width => ['light', 'dark'].map(theme => ({ wid
 const report = { version: 1, startedAt: now.toISOString(), root, output: out, compare, conditions, components: names, samples: Object.fromEntries(names.filter(n => samples.has(n)).map(n => [n, samples.get(n)])), captures: [], notes: ['정지 화면만 검사하며 닫힌 메뉴·대화상자와 상호작용 이후 상태는 열지 않습니다.', '배경 이미지·그라데이션·겹친 형제 요소·가상 요소의 글자는 대비 계산에서 완전히 재현하지 못합니다. unsupported 항목과 캡처를 함께 확인하세요.', '반복 애니메이션은 끄지 않으며 2초 뒤의 프레임을 찍습니다. 픽셀 비교는 글꼴·브라우저·시간 의존 콘텐츠의 영향도 받습니다.'] };
 // 간격·조작 높이 눈금은 tokens.json 에서만 읽는다(layout-tokens.mjs). auditLayout·auditPage 가 같은 목록을 쓴다
 const layoutTokens = await loadLayoutTokens(root);
-// 쪽 단위 검사(auditPage): 샘플 사이트의 밝음 1200·700·390. 관문 아홉(PAGE_GATES)과 이유 없는 건너뛰기는 기본 실패(item.failures 의 'page'),
+// 쪽 단위 검사(auditPage): 샘플 사이트의 밝음 1200·700·390. 부품 미리보기는 밝음 1200·390 에서 시작선 판정 둘만(아래 PREVIEW_PAGE_CHECKS). 관문 열(PAGE_GATES)과 이유 없는 건너뛰기는 기본 실패(item.failures 의 'page'),
 // 나머지 판정은 끝까지 경고다. --page-advisory 를 주면 관문도 경고로만 남는다
-report.page = { strict: !options.pageAdvisory, conditions: ['light-1200', 'light-700', 'light-390'], gates: PAGE_GATES, warnings: 0, gateWarnings: 0, byCategory: {}, bySite: {}, skipped: 0, checkedCaptures: 0 };
+report.page = { strict: !options.pageAdvisory, conditions: ['light-1200', 'light-700', 'light-390'], previewConditions: ['light-1200', 'light-390'], previewChecks: ['절 안 시작선(관문)', '시작선 수(경고)'], gates: PAGE_GATES, warnings: 0, gateWarnings: 0, byCategory: {}, bySite: {}, skipped: 0, checkedCaptures: 0 };
 report.layout = { strict: !!options.layoutStrict, conditions: ['light-1200: all five checks', 'light-390: control-height only'], tokens: layoutTokens, warnings: 0, byCategory: {}, checkedCaptures: 0, textMethod: 'Range.getClientRects() first visual line; multi-line list body group box; native input content-box approximation', scope: 'pv-* layout branches excluded; nested ui-* component starts a fresh scope', notes: ['닫힌 상태와 상호작용 뒤 상태는 검사하지 않습니다.', '텍스트 Range 상자는 글꼴 메트릭 상자이며 실제 잉크 윤곽과 다를 수 있습니다.', 'calc/auto 및 토큰에서 1px 차이는 눈금 밖(계산) 후보로 분류합니다. 원인 확정은 CSS 확인이 필요합니다.'] };
 const pageOptions = { spacing: layoutTokens.spacing, classes: [] };
+const PREVIEW_PAGE_CHECKS = ['절 안 시작선', '시작선 수'], PREVIEW_PAGE_GATES = ['절 안 시작선'];
 // 예시 틀(Example) 막대의 조작 묶음(테마·폭 분할 선택, 코드, 복사)이 찍은 그림에 실제로 그려졌는지 본다.
 // DOM 에는 있는데 그림에서 빠지는 일이 있었다: 여러 쪽을 함께 찍을 때 뒤에 있는 탭의 전체 쪽 그림이 예전 화면 조각으로 채워졌다.
 // exampleMarks 는 찍기 직전 조작 묶음의 문서 좌표, inkMissing 은 그 자리에 글자·테두리가 있는지(한 색이 아닌지) 센다.
@@ -216,6 +217,13 @@ try {
         if (job.theme === 'light' && (job.width === 1200 || job.width === 390)) item.layout = await page.evaluate(auditLayout, { ...layoutTokens, heightOnly: job.width === 390 });
         // 쪽 단위 검사는 샘플 사이트의 밝음 1200·700·390 에서만 잰다(탐침을 잠깐 넣었다 지운다. 찍기 전에 끝난다)
         if (sample && job.theme === 'light' && [1200, 700, 390].includes(job.width)) item.page = await page.evaluate(auditPage, pageOptions);
+        // 부품 미리보기(밝음 1200·390)에는 시작선 판정 둘만 돈다. 「절 안 시작선」은 관문(실패), 「시작선 수」는 경고다 —
+        // 미리보기는 견본을 휴대폰 틀·가운데 좁은 틀·나란한 칸에 놓아 덩어리 상자의 x 가 일부러 여럿이다(덩어리 안 글자 시작은 그래도 하나여야 한다)
+        else if (!sample && job.theme === 'light' && (job.width === 1200 || job.width === 390)) {
+          item.page = await page.evaluate(auditPage, { ...pageOptions, only: PREVIEW_PAGE_CHECKS, previews: true });
+          item.page.scope = 'preview';
+          for (const w of item.page.warnings) w.gate = PREVIEW_PAGE_GATES.includes(w.category);
+        }
         // 좁은 폭 검사(칸 넘침·누름 높이·390px 수렴)는 부품 미리보기와 샘플 사이트의 밝음 모든 폭에서 잰다. 셋 모두 관문이라 걸리면 실패다(item.failures 의 'narrow')
         if (job.theme === 'light') item.narrow = await page.evaluate(auditNarrow, { preview: !sample });
         // 아주 긴 쪽(Catalog 390 은 약 27,000px)은 Chrome 이 한 장으로 못 찍을 때가 있다. 전체 실행 중 부하가 클 때는 19,000px 쪽도 가끔 실패한다.
