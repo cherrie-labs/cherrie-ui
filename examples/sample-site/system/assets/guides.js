@@ -14,7 +14,8 @@
 
   /* ── 시작하기: USING.md 전부. 「절차」의 소제목(1~5단계)까지 목차에 넣는다.
      맨 위는 「AI 도구에 붙여 넣기」(안내문 CodeBlock 머리줄의 복사 단추)와 규칙 요약 파일(AGENTS.armatura.md 글 그대로)이다.
-     USING.md 첫 절 앞의 글(원본 주소 · 브라우저 하한)은 그 뒤 절로 둔다. 「내 코드가 규칙을 지키나」 끝에는 정적 검사 판정 표를 붙인다 ── */
+     USING.md 첫 절 앞의 글(원본 주소 · 브라우저 하한)은 그 뒤 절로 둔다. 규칙 요약 파일은 이 목록을 끝 절로 미뤄, 접힌 미리보기가 바로 아래 절과 같은 글을 되풀이하지 않는다.
+     「내 코드가 규칙을 지키나」 끝에는 정적 검사 판정 표(제품용 설명. 샘플 메모는 기초 쪽에만)를 붙인다 ── */
   function gettingStarted(data, view) {
     const u = data.guides.using;
     const r = u.rules;
@@ -22,11 +23,11 @@
     const plainSec = s => S.section(s.id, s.title, S.blocks(s.blocks, { headings: true }));
     const paste = u.sections.find(s => s.role === "paste");
     /* 규칙 요약 파일은 글 그대로 보인다(마크다운 색을 칠하면 파일 이름 속 _ 가 기울임으로 읽힌다). 붙여 넣기 안내문과 같은 글 폭(ui-prose) */
-    const rules = S.section("u-rules", "규칙 요약 파일", `<div class="ui-prose"><p>${inline(`가져다 쓰는 프로젝트 루트에 두는 \`${r.name}\`의 글 그대로다. 원본의 \`${r.file}\`에 있고, 아래 머리줄의 복사 단추로 가져가도 된다. 절은 ${r.sections.map(x => `「${x}」`).join(" ")}이다.`)}</p>` +
+    const rules = S.section("u-rules", "규칙 요약 파일", `<div class="ui-prose"><p>${inline(`가져다 쓰는 프로젝트 루트에 두는 \`${r.name}\`의 글 그대로다. 원본의 \`${r.file}\`에 있고, 아래 머리줄의 복사 단추로 가져가도 된다. 절은 ${r.sections.length}개다.`)}</p>` +
       `<figure class="ui-code-block ui-code-block--wrap" data-ui="code-block" data-file="${esc(r.name)}" data-max-height="360"><pre><code>${esc(r.text)}</code></pre></figure></div>`);
     const origin = S.section("u-origin", "원본과 브라우저 하한", S.blocks(rest(u.intro)));
     const spacing = (data.guides.foundations && data.guides.foundations.checks && data.guides.foundations.checks.spacing) || [];
-    const checkTable = spacing.length ? S.table(["판정", "어기는 경우"], spacing.map(x => [{ html: `<span class="ui-table__nowrap">${esc(x.name)}</span>` }, x.text]),
+    const checkTable = spacing.length ? S.table(["판정", "어기는 경우"], spacing.map(x => [{ html: `<span class="ui-table__nowrap">${esc(x.name)}</span>` }, x.product || x.text]),
       { caption: "정적 검사 판정", primary: 1, narrow: i => i === 0 ? "title" : "block" }) : "";
     const secs = u.sections.filter(s => s !== paste).map(s => s.role === "check"
       ? S.section(s.id, s.title, `${S.blocks(s.blocks, { headings: true })}${checkTable}<p class="ui-text ui-text--sm ui-text--muted">${inline("판정 설명은 `scripts/check_spacing.py` 모듈 설명에서 옮겼다. 샘플에서 실패인 판정과 쪽 단위 검사는 [간격과 밀도](foundations-space.html#s-check) 쪽에 있다.")}</p>`)

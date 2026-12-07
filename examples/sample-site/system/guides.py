@@ -10,7 +10,7 @@
   - 기여: SYNC.md, README.md 「저장소 지도」「변형하고 확장하는 법」, 부품 README 절 이름 통계, preview.html 첫 줄
 
 블록 꼴: {"t": "h", "level", "text", "id"} · {"t": "p", "text"} · {"t": "ul"|"ol", "items": [{"num"?, "blocks"}]}
-        · {"t": "table", "head", "rows"} · {"t": "code", "lang", "text", "file"?} · {"t": "quote", "blocks"}
+        · {"t": "table", "head", "rows"} · {"t": "code", "lang", "text", "file"?, "label"?} · {"t": "quote", "blocks"}
         · {"t": "dodont", "context"?, "rows": [{"context"?, "do", "dont"}]}"""
 import re
 import sys
@@ -178,16 +178,23 @@ def slug(text):
     return s.replace(" ", "-")
 
 
-def sections(text, level=2, prefix="s"):
-    """문서를 {title, intro, sections:[{title, id, blocks}]} 로. 제목 고리 → 절 id 표도 돌려준다."""
+def sections(text, level=2, prefix="s", fixed=None):
+    """문서를 {title, intro, sections:[{title, id, blocks}]} 로. 제목 고리 → 절 id 표도 돌려준다.
+    fixed(제목 → id)에 든 절은 그 id 를 쓰고 번호를 세지 않는다. 문서 중간에 절을 더해도 다른 절의 번호 id 가 밀리지 않는다."""
     bl = blocks(text)
     title = ""
     if bl and bl[0]["t"] == "h" and bl[0]["level"] == 1:
         title = bl.pop(0)["text"]
     intro, secs, anchors = [], [], {}
+    fixed = fixed or {}
+    numbered = 0
     for b in bl:
         if b["t"] == "h" and b["level"] == level:
-            sid = f"{prefix}-{len(secs) + 1}"
+            if b["text"] in fixed:
+                sid = fixed[b["text"]]
+            else:
+                numbered += 1
+                sid = f"{prefix}-{numbered}"
             anchors[slug(b["text"])] = sid
             secs.append({"title": b["text"], "id": sid, "blocks": []})
         elif secs:
@@ -243,15 +250,17 @@ def walk_text(bl):
 
 # ── 시작하기 ─────────────────────────────
 
-# 시작하기 쪽이 맨 위로 올리거나 덧붙이는 USING.md 절. 제목이 바뀌면 빌드가 멈춘다
+# 시작하기 쪽이 맨 위로 올리거나 덧붙이는 USING.md 절. 제목이 바뀌면 빌드가 멈춘다.
+# 두 절은 번호 대신 고정 id 를 써서, 전부터 있던 절의 id(u-1 먼저 읽을 것 · u-2 절차 · u-3 아티팩트에서 · u-4 하지 말 것)가 그대로다
 USING_PASTE = "AI 도구에 붙여 넣기"
 USING_CHECK = "내 코드가 규칙을 지키나"
+USING_FIXED_IDS = {USING_PASTE: "u-paste", USING_CHECK: "u-check"}
 
 
 def using():
     """USING.md 전체 + 절마다 쓰임(role) + 규칙 요약 파일(scripts/build_rules.py 가 만드는 글 그대로)."""
     import build_rules
-    doc, anchors = sections((ROOT / "USING.md").read_text(), prefix="u")
+    doc, anchors = sections((ROOT / "USING.md").read_text(), prefix="u", fixed=USING_FIXED_IDS)
     doc = relink(doc, anchors)
     roles = {USING_PASTE: "paste", USING_CHECK: "check"}
     for sec in doc["sections"]:
@@ -259,15 +268,16 @@ def using():
     for title, role in roles.items():
         if not any(sec["role"] == role for sec in doc["sections"]):
             raise SystemExit(f"USING.md 에 「## {title}」 절이 없다. guides.py 의 USING_PASTE·USING_CHECK 를 고친다.")
-    # 붙여 넣기 절의 안내문(```text)은 언어 이름 대신 무엇인지 적은 머리줄로 보인다
+    # 붙여 넣기 절의 안내문(```text)은 언어 이름 대신 무엇인지 적은 머리줄로 보인다. 파일 이름이 아니라 한글 설명이라
+    # 고정폭 글꼴의 data-file 대신 본문 글꼴의 data-lang-label 로 단다
     paste = next(sec for sec in doc["sections"] if sec["role"] == "paste")
     prompts = [b for b in paste["blocks"] if b["t"] == "code" and b["lang"] == "text"]
     if len(prompts) != 1:
         raise SystemExit(f"USING.md 「{USING_PASTE}」 절에 안내문 코드 블록(```text)이 하나여야 한다. 지금 {len(prompts)}개")
-    prompts[0].update({"lang": "", "file": "AI 도구에 붙여 넣을 안내문"})
+    prompts[0].update({"lang": "", "label": "AI 도구에 붙여 넣을 안내문"})
     text = build_rules.render()
     doc["rules"] = {"file": f"dist/{build_rules.NAME}", "name": build_rules.NAME, "text": text,
-                    "lines": text.count("\n"), "sections": [label for _, _, _, label, _ in build_rules.SOURCES] + ["검사"]}
+                    "lines": text.count("\n"), "sections": re.findall(r"^## (.+)$", text, flags=re.M)}
     return doc
 
 
@@ -709,9 +719,9 @@ def checks():
     if doc3 and not any(b["num"] == 3 for b in build):
         build.append({"num": 3, "text": doc3.group(1).strip()})
     build.sort(key=lambda b: b["num"])
-    # 모듈 설명의 판정 표(check_spacing.check_notes)
-    notes = cs.check_notes()
-    spacing = [{"name": n, "text": notes.get(n, ""), "fail": n in cs.FAIL_IN_SAMPLES} for n in cs.CHECKS]
+    # 모듈 설명의 판정 표(check_spacing.check_notes). text 는 샘플 메모까지(기초 쪽), product 는 제품용 설명만(시작하기 쪽)
+    notes, product = cs.check_notes(samples=True), cs.check_notes()
+    spacing = [{"name": n, "text": notes.get(n, ""), "product": product.get(n, ""), "fail": n in cs.FAIL_IN_SAMPLES} for n in cs.CHECKS]
     audit = (ROOT / "tools" / "capture" / "audit.mjs").read_text()
     def names(const):
         mm = re.search(rf"^export const {const} = \[(.*?)\];", audit, flags=re.M)

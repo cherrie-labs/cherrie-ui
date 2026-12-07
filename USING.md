@@ -21,7 +21,7 @@ Claude Code·Codex 같은 AI 도구에 아래 안내문을 그대로 붙여 넣�
 6. 밝음·어두움 두 테마와 390px 폭에서 화면을 한 번씩 열어 본다.
 ```
 
-`dist/AGENTS.armatura.md`는 이 문서와 `README.md`의 핵심 규칙을 한 파일로 줄인 규칙 요약 파일이다. 이 문서의 절은 그대로, `README.md`의 원칙 절은 항목마다 첫 문장만 옮긴다. `python3 scripts/build_rules.py`가 만들고 `python3 scripts/build_dist.py`도 함께 만든다. 원천을 고친 뒤 다시 만들지 않으면 `python3 scripts/test_build_dist.py`가 실패한다.
+`dist/AGENTS.armatura.md`는 이 문서와 `README.md`의 핵심 규칙을 한 파일로 줄인 규칙 요약 파일이다. 이 문서의 절과 `README.md` 「간격」「상태 색」 절은 그대로 옮긴다. `README.md`의 「글자」와 원칙 절은 항목마다 첫 문장(짧거나 예외를 말하면 둘째 문장까지)만 옮긴다. 제품 루트에 놓이는 파일이라, 원본 경로는 `<Armatura 원본>/README.md`처럼 앞에 원본 표시를 붙인다. `python3 scripts/build_rules.py`가 만들고 `python3 scripts/build_dist.py`도 함께 만든다. 원천을 고친 뒤 다시 만들지 않으면 `python3 scripts/test_build_dist.py`가 실패한다.
 
 ## 먼저 읽을 것
 
@@ -104,9 +104,13 @@ python3 ~/Documents/projects/armatura/scripts/check_spacing.py --root ./src --ve
 python3 ~/Documents/projects/armatura/scripts/check_spacing.py --root ./src --strict
 ```
 
-- 읽는 파일은 `.html`·`.css`·`.scss`·`.js`·`.jsx`·`.ts`·`.tsx`·`.vue`·`.svelte`다. `node_modules`·`vendor`·`dist`·`build`·`.git` 폴더와, 복사해 온 `armatura.css`·`armatura.js`(첫 줄이 `/* Armatura @`인 파일 포함)는 보지 않는다.
+- 읽는 파일은 `.html`·`.css`·`.scss`·`.js`·`.jsx`·`.ts`·`.tsx`·`.vue`·`.svelte`다. `.scss`의 `//` 줄 주석은 읽지 않는다.
+- 스크립트와 `.vue`·`.svelte`에서는 `style="…"` 문자열, `.style.padding =` 대입, 객체 속성(`style={{ padding: 16 }}`, `:style="{ padding: '13px' }"`, `const s = { gap: '24px' }`)을 읽는다. 따옴표 없는 숫자는 px로 본다. styled-components·emotion의 `styled.div`·`css` 뒤 템플릿 글자 안 CSS와 Svelte의 `style:padding="…"`도 읽는다.
+- 읽지 않는 꼴도 있다. 변수나 계산으로 만든 값(`padding: base * 2`), Tailwind 같은 유틸리티 클래스(`p-4`), 실행할 때 만드는 스타일은 세지 않는다. 경고가 0이어도 이런 자리는 직접 본다.
+- 보지 않는 폴더는 `node_modules`·`vendor`·`dist`·`build`·`.git`·`.next`·`.nuxt`·`.svelte-kit`이다. `lib`(`src/lib`)는 화면 코드라 본다.
+- 복사해 온 Armatura 파일은 보지 않는다. 이름이 `armatura.css`·`armatura.js`이거나, 첫 세 줄에 원본 머리(`/* Armatura @<sha> */`, `/* Armatura — …`, `/* @ds-bundle`)가 있거나, CSS가 `@layer armatura {` 블록을 여는 파일이다. 그래서 `tokens.css`·`bundle.css`를 따로 복사했거나 `armatura.min.css`처럼 이름을 바꿔도 빠진다.
 - 판정은 일곱이다(밀도 속성·원시 간격·역할 건너뛰기·숫자 변형·역할 토큰 덮기·작은 변형·옛 쪽 여백). 다른 폴더를 볼 때는 모두 경고이고, `--strict`를 붙이지 않으면 종료 코드는 0이다.
-- `<html data-density>`는 `--root` 폴더 바로 아래 `index.html`에서 읽는다. 그 파일이 없으면 밀도를 모르는 것으로 보고 「작은 변형」을 세지 않는다.
+- 밀도는 `--density compact`처럼 준다. 주지 않으면 검사가 `--root`에서 위로 올라가며 `index.html`·`public/index.html`·`src/app.html`·`app.html`의 `<html data-density>`를 찾는다. `package.json`이나 `.git`이 있는 폴더에서 멈춘다. 못 찾으면 출력 첫 줄에 「밀도: 모른다」를 알리고 「작은 변형」을 세지 않는다.
 - 이 검사는 글자만 읽는다. 브라우저로 띄워 재는 쪽 단위 검사(`tools/capture/audit.mjs`)는 원본의 샘플에만 돈다. 화면은 두 테마와 390px 폭에서 직접 열어 본다.
 
 ## 아티팩트에서
