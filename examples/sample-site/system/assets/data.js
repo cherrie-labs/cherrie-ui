@@ -10980,12 +10980,12 @@ window.SystemData = {
   {
    "id": "dashboard",
    "label": "대시보드",
-   "count": 1
+   "count": 2
   },
   {
    "id": "table",
    "label": "표",
-   "count": 1
+   "count": 2
   },
   {
    "id": "form",
@@ -11020,7 +11020,7 @@ window.SystemData = {
   {
    "id": "shell",
    "label": "앱 틀",
-   "count": 1
+   "count": 2
   },
   {
    "id": "state",
@@ -11029,6 +11029,18 @@ window.SystemData = {
   }
  ],
  "templates": [
+  {
+   "name": "TemplateAnalytics",
+   "group": "Templates",
+   "summary": "고른 기간의 지표를 지난 기간과 견주고, 추이·유입 경로·분포를 차트로 읽는 분석 화면 견본이다.",
+   "readme": true,
+   "previewHeight": 1100,
+   "thumb": true,
+   "category": "dashboard",
+   "density": "compact",
+   "densitySet": true,
+   "densityLabel": "촘촘"
+  },
   {
    "name": "TemplateDashboard",
    "group": "Templates",
@@ -11047,6 +11059,18 @@ window.SystemData = {
    "summary": "목록에서 행을 누르면 오른쪽 상세 칸이 목록을 밀어내며 열리는 업무 화면 견본이다. 목록은 계속 눌려서 행을 넘겨 가며 본다.",
    "readme": true,
    "previewHeight": 800,
+   "thumb": true,
+   "category": "table",
+   "density": "compact",
+   "densitySet": true,
+   "densityLabel": "촘촘"
+  },
+  {
+   "name": "TemplateTable",
+   "group": "Templates",
+   "summary": "행이 수십~수백 개인 데이터를 쪽 전체 폭의 표 하나로 찾고, 거르고, 골라서 한꺼번에 처리하는 화면 견본이다.",
+   "readme": true,
+   "previewHeight": 900,
    "thumb": true,
    "category": "table",
    "density": "compact",
@@ -11184,6 +11208,18 @@ window.SystemData = {
    "density": "regular",
    "densitySet": true,
    "densityLabel": "보통"
+  },
+  {
+   "name": "TemplateInbox",
+   "group": "Templates",
+   "summary": "폴더 · 메일 목록 · 읽기 창이 나란히 놓이는 세 칸 셸 견본이다. 좁은 화면에서는 목록과 읽기 창이 한 칸씩 보인다.",
+   "readme": true,
+   "previewHeight": 800,
+   "thumb": true,
+   "category": "shell",
+   "density": "compact",
+   "densitySet": true,
+   "densityLabel": "촘촘"
   },
   {
    "name": "TemplateEmpty",
@@ -12168,6 +12204,11 @@ window.SystemData = {
   ],
   "templates": [
    {
+    "name": "TemplateAnalytics",
+    "category": "대시보드",
+    "hint": "고른 기간의 지표를 지난 기간과 견주고, 추이·유입 경로·분포를 차트로 읽는 분석 화면 견본이다."
+   },
+   {
     "name": "TemplateDashboard",
     "category": "대시보드",
     "hint": "여러 묶음의 진척을 한 화면에서 훑고, 봐야 할 곳으로 바로 들어가는 요약 화면 견본이다."
@@ -12176,6 +12217,11 @@ window.SystemData = {
     "name": "TemplateListDetail",
     "category": "표",
     "hint": "목록에서 행을 누르면 오른쪽 상세 칸이 목록을 밀어내며 열리는 업무 화면 견본이다."
+   },
+   {
+    "name": "TemplateTable",
+    "category": "표",
+    "hint": "행이 수십~수백 개인 데이터를 쪽 전체 폭의 표 하나로 찾고, 거르고, 골라서 한꺼번에 처리하는 화면 견본이다."
    },
    {
     "name": "TemplateForm",
@@ -12231,6 +12277,11 @@ window.SystemData = {
     "name": "TemplateDocs",
     "category": "앱 틀",
     "hint": "왼쪽 탐색, 읽는 본문, 오른쪽 목차로 이루어진 문서 쪽 견본이다."
+   },
+   {
+    "name": "TemplateInbox",
+    "category": "앱 틀",
+    "hint": "폴더 · 메일 목록 · 읽기 창이 나란히 놓이는 세 칸 셸 견본이다."
    },
    {
     "name": "TemplateEmpty",
@@ -18004,7 +18055,9 @@ window.SystemData = {
      ],
      "templates": [],
      "samples": [],
-     "citedBy": []
+     "citedBy": [
+      "TemplateInbox"
+     ]
     },
     {
      "title": "확인 세 칸 — 삭제·해제·게시",
@@ -20428,11 +20481,19 @@ window.SystemData = {
              "text": "**견본 테마와 문서 사이트 테마 쪽(`themes.html`):** `themes/`에 견본 테마 세 벌(먹·숲·자두)을 더했다. 원천 `themes/themes.json`에서 `scripts/build_themes.py`(`build_tokens.py`가 함께 부른다)가 `themes/<id>.css`를 만든다. 테마는 브랜드 색 열 단계(대표색 하나에서 `brand.py`와 같은 계산)·글꼴·모서리·그림자만 바꾸고, 다른 토큰을 적으면 빌드가 멈춘다. `check_contrast.py`가 견본 테마마다 두 테마 × 기본·consumer 프리셋 대비(1,452쌍)·상태 짝·hover 단계와 키·위험 색상각을 재고, 미달이면 종료 코드 1이다. 문서 사이트 「테마」 쪽은 왼쪽 목록(기본 스타일 + 세 벌, 브랜드 색 띠·글꼴·모서리)과 오른쪽 견본 화면(`theme-preview.html`: 소담 공방 데이터로 그린 상품 카드·주문 폼·상담 대화·재고 표)을 두고, 고른 테마로 견본 화면 전체가 바뀐다(주소 `?id=`). 견본 화면은 「넓은 화면」(1,024px 배치를 줄여 보임)·「휴대폰」(390px)으로 바꿔 보고, 넓은 쪽에서는 목록 칸이 위 막대 아래에 붙으며 600px 미만은 목록이 위에 붙는 Segmented 가 된다. 「이 테마 CSS 복사」가 파일 글 그대로를 클립보드에 넣고, 막히면 코드 상자를 펼쳐 글자를 선택하고 오류 문장을 낭독한다. `dist/armatura.css` 합본과 함께 쓸 때는 테마를 합본 뒤에 불러온다(`themes/README.md`). `build_themes.py`는 머리줄이 있는 낡은 파일만 지우고 손으로 둔 `themes/*.css`는 남긴다. 왼쪽 탐색에 「테마 · 견본 테마」 항목과 아이콘 `swatches`를 더했다. 쪽 시험은 `tools/capture/test-themes-page.mjs`, 원천 시험은 `scripts/test_build_themes.py`다."
             }
            ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**데이터 화면 견본 셋:** `TemplateTable`(쪽 전체 데이터 표: 거르기 막대 · 열 고르기 · 고른 행 일괄 동작 · 쪽 넘김, `data-width=\"full\"`, 분류 `table`), `TemplateAnalytics`(분석: 지표 타일 · 지난 기간과 견주는 선 차트 · 유입 경로와 분포 막대 · 기간 고르기, 분류 `dashboard`), `TemplateInbox`(폴더 · 목록 · 읽기 창 세 칸 셸, 앱 틀 본문이 720px 미만이면 한 칸씩, 분류 `shell`). README 둘째 줄의 `<!-- template: category=… -->`가 분류다. `tools/capture/test-template-data.mjs`가 네 폭 × 두 테마의 넘침·오류와 칸 바꾸기·지표 줄·열 끄기를 시험한다. 함께 `DataTable`의 쌓인 행에서 「고르기」로 선택 칸이 나오면 2행(메타)도 1행 제목과 같은 선(선택 칸 뒤)에서 시작한다. 레이아웃 검사는 390px에서 손가락 화면 높이(44px)를 눈금으로 보고, `align-self`로 가운데를 벗어난 자식(여러 줄 목록 행의 메타)을 세로 중심 비교에서 뺀다. 썸네일 도구는 화면 한 장짜리 미리보기(`@dsCard … page`)의 높이를 끊지 않아, 오른쪽 끝(주 단추·마지막 열)까지 찍는다. 받은편지함 목록 행은 칸 머리와 같은 안쪽 여백을 쓰고(상자 밖 구분선 목록의 0 여백을 되돌림), 세 칸이 본문 끝까지 쓰므로 상단 막대도 본문 폭 제한을 푼다."
+            }
+           ]
           }
          ]
         }
        ],
-       "count": 25
+       "count": 26
       }
      ]
     },
@@ -22018,7 +22079,7 @@ window.SystemData = {
    "readmeHeads": [
     {
      "title": "하지 말 것",
-     "count": 112
+     "count": 115
     },
     {
      "title": "마크업",
@@ -22037,31 +22098,31 @@ window.SystemData = {
      "count": 91
     },
     {
+     "title": "행동",
+     "count": 84
+    },
+    {
      "title": "움직임",
      "count": 82
     },
     {
-     "title": "행동",
-     "count": 81
+     "title": "좁은 폭",
+     "count": 22
     },
     {
      "title": "좁은 폭·손가락 화면",
      "count": 21
     },
     {
-     "title": "좁은 폭",
-     "count": 19
-    },
-    {
      "title": "바꿔 쓸 때 지킬 것",
-     "count": 15
-    },
-    {
-     "title": "좁은 폭과 넘침",
-     "count": 15
+     "count": 18
     },
     {
      "title": "푸는 문제",
+     "count": 18
+    },
+    {
+     "title": "좁은 폭과 넘침",
      "count": 15
     },
     {
@@ -22074,18 +22135,18 @@ window.SystemData = {
     },
     {
      "title": "화면 순서 (위에서 아래로)",
-     "count": 5
+     "count": 7
     },
     {
      "title": "쓰는 부품",
-     "count": 3
+     "count": 6
     },
     {
      "title": "화면 순서",
      "count": 3
     }
    ],
-   "readmeTotal": 114,
+   "readmeTotal": 117,
    "previewHead": "<!-- @dsCard group=\"Actions\" height=400 -->",
    "groups": [
     {
@@ -24602,7 +24663,8 @@ window.SystemData = {
       "components": [
        "Icon",
        "SelectableCard",
-       "SidebarNav"
+       "SidebarNav",
+       "TemplateInbox"
       ]
      },
      {
@@ -24659,6 +24721,7 @@ window.SystemData = {
        "Drawer",
        "Icon",
        "Page",
+       "TemplateAnalytics",
        "TemplateArticle",
        "TemplateBoard",
        "TemplateCalendar",
@@ -24667,8 +24730,10 @@ window.SystemData = {
        "TemplateEditor",
        "TemplateEmpty",
        "TemplateGallery",
+       "TemplateInbox",
        "TemplateListDetail",
-       "TemplateSettings"
+       "TemplateSettings",
+       "TemplateTable"
       ]
      },
      {
@@ -24693,6 +24758,7 @@ window.SystemData = {
        "regular"
       ],
       "components": [
+       "TemplateInbox",
        "Toolbar"
       ]
      },
@@ -24704,6 +24770,7 @@ window.SystemData = {
        "regular"
       ],
       "components": [
+       "TemplateInbox",
        "Toolbar"
       ]
      },
@@ -24746,10 +24813,12 @@ window.SystemData = {
        "Icon",
        "List",
        "MobileNav",
+       "TemplateAnalytics",
        "TemplateBoard",
        "TemplateCalendar",
        "TemplateListDetail",
        "TemplateSettings",
+       "TemplateTable",
        "ToggleButton",
        "TopNav"
       ]
@@ -24845,6 +24914,7 @@ window.SystemData = {
        "TemplateForm",
        "TemplatePricing",
        "TemplateSettings",
+       "TemplateTable",
        "TopNav"
       ]
      },
@@ -24863,9 +24933,12 @@ window.SystemData = {
        "DateTimeInput",
        "Icon",
        "Pagination",
+       "TemplateAnalytics",
        "TemplateBoard",
        "TemplateCalendar",
+       "TemplateInbox",
        "TemplateListDetail",
+       "TemplateTable",
        "TimeInput"
       ]
      },
@@ -24892,6 +24965,7 @@ window.SystemData = {
        "Pagination",
        "SidebarNav",
        "Table",
+       "TemplateAnalytics",
        "TemplateArticle",
        "TemplateBoard",
        "TemplateCalendar",
@@ -24899,9 +24973,11 @@ window.SystemData = {
        "TemplateEditor",
        "TemplateForm",
        "TemplateGallery",
+       "TemplateInbox",
        "TemplateListDetail",
        "TemplatePricing",
        "TemplateProfile",
+       "TemplateTable",
        "TimeInput",
        "TopNav",
        "TreeList"
@@ -24927,6 +25003,7 @@ window.SystemData = {
       ],
       "components": [
        "AppShell",
+       "TemplateAnalytics",
        "TopNav"
       ]
      },
@@ -24991,6 +25068,7 @@ window.SystemData = {
        "TemplateForm",
        "TemplatePricing",
        "TemplateSettings",
+       "TemplateTable",
        "Toolbar"
       ]
      },
@@ -25056,7 +25134,8 @@ window.SystemData = {
        "Icon",
        "TemplateBoard",
        "TemplateCalendar",
-       "TemplateDocs"
+       "TemplateDocs",
+       "TemplateTable"
       ]
      },
      {
@@ -25109,7 +25188,9 @@ window.SystemData = {
        "fill",
        "regular"
       ],
-      "components": []
+      "components": [
+       "TemplateTable"
+      ]
      },
      {
       "name": "cursor-click",
@@ -25158,7 +25239,9 @@ window.SystemData = {
        "regular"
       ],
       "components": [
-       "Icon"
+       "Icon",
+       "TemplateInbox",
+       "TemplateTable"
       ]
      },
      {
@@ -25197,7 +25280,8 @@ window.SystemData = {
        "regular"
       ],
       "components": [
-       "Icon"
+       "Icon",
+       "TemplateInbox"
       ]
      },
      {
@@ -25210,6 +25294,7 @@ window.SystemData = {
       "components": [
        "Icon",
        "TemplateEditor",
+       "TemplateInbox",
        "TreeList"
       ]
      },
@@ -25237,6 +25322,7 @@ window.SystemData = {
        "Icon",
        "SidebarNav",
        "TemplateEmpty",
+       "TemplateInbox",
        "TemplateListDetail",
        "TopNav",
        "TreeList"
@@ -25265,8 +25351,10 @@ window.SystemData = {
        "FilterBar",
        "Icon",
        "Popover",
+       "TemplateAnalytics",
        "TemplateBoard",
-       "TemplateCalendar"
+       "TemplateCalendar",
+       "TemplateTable"
       ]
      },
      {
@@ -25280,8 +25368,10 @@ window.SystemData = {
        "AppShell",
        "Icon",
        "SidebarNav",
+       "TemplateAnalytics",
        "TemplateEmpty",
        "TemplateListDetail",
+       "TemplateTable",
        "TopNav"
       ]
      },
@@ -25313,7 +25403,8 @@ window.SystemData = {
        "regular"
       ],
       "components": [
-       "Combobox"
+       "Combobox",
+       "TemplateAnalytics"
       ]
      },
      {
@@ -25345,7 +25436,8 @@ window.SystemData = {
        "TemplateCalendar",
        "TemplateDocs",
        "TemplateEmpty",
-       "TemplateListDetail"
+       "TemplateListDetail",
+       "TemplateTable"
       ]
      },
      {
@@ -25411,6 +25503,7 @@ window.SystemData = {
        "Icon",
        "MobileNav",
        "Page",
+       "TemplateAnalytics",
        "TemplateArticle",
        "TemplateBoard",
        "TemplateCalendar",
@@ -25418,10 +25511,12 @@ window.SystemData = {
        "TemplateEditor",
        "TemplateEmpty",
        "TemplateGallery",
+       "TemplateInbox",
        "TemplateListDetail",
        "TemplatePricing",
        "TemplateProfile",
        "TemplateSettings",
+       "TemplateTable",
        "TopNav"
       ]
      },
@@ -25469,7 +25564,9 @@ window.SystemData = {
        "TemplateBoard",
        "TemplateDashboard",
        "TemplateDocs",
+       "TemplateInbox",
        "TemplateListDetail",
+       "TemplateTable",
        "TextField",
        "Tooltip",
        "TopNav"
@@ -25548,7 +25645,8 @@ window.SystemData = {
       "components": [
        "Chat",
        "Composer",
-       "Icon"
+       "Icon",
+       "TemplateInbox"
       ]
      },
      {
@@ -25572,7 +25670,8 @@ window.SystemData = {
       "components": [
        "ContextMenu",
        "Icon",
-       "Menu"
+       "Menu",
+       "TemplateInbox"
       ]
      },
      {
@@ -25615,6 +25714,7 @@ window.SystemData = {
        "TemplateCalendar",
        "TemplateEmpty",
        "TemplateListDetail",
+       "TemplateTable",
        "Tooltip"
       ]
      },
@@ -25787,6 +25887,7 @@ window.SystemData = {
       ],
       "components": [
        "SegmentedControl",
+       "TemplateAnalytics",
        "TemplateDashboard",
        "TemplateDocs"
       ]
@@ -25811,6 +25912,7 @@ window.SystemData = {
       ],
       "components": [
        "Icon",
+       "TemplateInbox",
        "ToggleButton"
       ]
      },
@@ -26000,6 +26102,7 @@ window.SystemData = {
        "Stack",
        "TableOfContents",
        "TagInput",
+       "TemplateAnalytics",
        "TemplateArticle",
        "TemplateAuth",
        "TemplateBoard",
@@ -26009,8 +26112,10 @@ window.SystemData = {
        "TemplateEditor",
        "TemplateEmpty",
        "TemplateForm",
+       "TemplateInbox",
        "TemplateListDetail",
        "TemplateSettings",
+       "TemplateTable",
        "ToggleGroup",
        "Toolbar",
        "TreeList"
@@ -26028,7 +26133,9 @@ window.SystemData = {
        "EmptyState",
        "Icon",
        "TemplateEmpty",
-       "TemplateListDetail"
+       "TemplateInbox",
+       "TemplateListDetail",
+       "TemplateTable"
       ]
      },
      {
@@ -26038,7 +26145,9 @@ window.SystemData = {
        "fill",
        "regular"
       ],
-      "components": []
+      "components": [
+       "TemplateTable"
+      ]
      },
      {
       "name": "upload-simple",
@@ -26092,6 +26201,7 @@ window.SystemData = {
        "TemplateCalendar",
        "TemplateEmpty",
        "TemplateListDetail",
+       "TemplateTable",
        "TopNav"
       ]
      },
@@ -26201,6 +26311,7 @@ window.SystemData = {
        "Stack",
        "Tag",
        "TagInput",
+       "TemplateAnalytics",
        "TemplateArticle",
        "TemplateBoard",
        "TemplateCalendar",
@@ -26210,10 +26321,12 @@ window.SystemData = {
        "TemplateEmpty",
        "TemplateForm",
        "TemplateGallery",
+       "TemplateInbox",
        "TemplateListDetail",
        "TemplatePricing",
        "TemplateProfile",
        "TemplateSettings",
+       "TemplateTable",
        "TopNav"
       ]
      },

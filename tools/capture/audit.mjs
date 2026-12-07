@@ -129,9 +129,10 @@ export function audit() {
 export function auditLayout(options = {}) {
   // 눈금은 tokens.json 에서 만든 목록을 받는다(layout-tokens.mjs). 손으로 적은 기본값은 두지 않는다
   if (!Array.isArray(options.controlHeights) || !Array.isArray(options.spacing)) throw new Error('auditLayout: controlHeights·spacing 을 layout-tokens.mjs 로 읽어 넘기세요');
-  const heights = options.controlHeights;
-  const spacing = options.spacing;
   const heightOnly = options.heightOnly === true;
+  // 390px 검사(heightOnly)는 손가락 화면 높이(touchHeights, 44px)도 눈금으로 본다
+  const heights = heightOnly && Array.isArray(options.touchHeights) ? [...new Set([...options.controlHeights, ...options.touchHeights])].sort((a, b) => a - b) : options.controlHeights;
+  const spacing = options.spacing;
   const warnings = [], checked = { controls: 0, rows: 0, alignment: 0, spacingElements: 0, repeatedGroups: 0 };
   const skipped = { previewElements: 0, hiddenElements: 0, multilineRepeated: 0 };
   const round = n => +n.toFixed(3);
@@ -299,6 +300,8 @@ export function auditLayout(options = {}) {
         const r = [...range.getClientRects()].find(r => r.width > .5 && r.height > .5);
         if (r) parts.push({ selector: selector(parent) + '::text', classes: parent.className.baseVal ?? parent.className, text: node.textContent.trim().slice(0,60), rect: box(r), center: round(r.top+r.height/2), method: 'Range-first-line' });
       } else if (node.nodeType === Node.ELEMENT_NODE && visible(node) && !preview(node)) {
+        // align-items:center 줄에서 align-self 로 가운데를 일부러 벗어난 자식(예: 여러 줄 목록 행의 메타·아이콘을 제목 첫 줄에 맞춤)은 견주지 않는다
+        if (!first && row && !/^(auto|normal|center|stretch)$/.test(style(node).alignSelf)) continue;
         const p = part(node, first); if (p) parts.push(p);
       }
     }

@@ -1,0 +1,210 @@
+<!-- @dsCard group="Templates" height=1100 page -->
+<!doctype html>
+<html lang="ko" data-density="compact" data-ui-now="2026-12-07T10:00:00+09:00">
+<head>
+<script src="../standalone.js"></script><meta charset="utf-8"><title>TemplateAnalytics — preview</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  body { margin: 0; padding: var(--space-16); background: var(--bg); }
+  .pv-device { height: calc(100vh - 2 * var(--space-16)); min-height: 560px; border: 1px solid var(--border-strong); border-radius: var(--radius-lg); overflow: hidden; }
+  /* 화면 배치: 지표 타일 한 줄 → 추이(넓게) + 유입 경로 → 머문 시간 분포 + 많이 본 쪽. 덩어리 사이는 쪽 틀(ui-page)의 gap-section, 한 줄의 카드 사이는 gap-block 이다.
+     줄이 한 열로 쌓이면 카드 넷이 같은 위계라, 줄 안 세로 간격도 줄 사이와 같은 gap-section 이다(12 · 24 · 12 로 갈리지 않게) */
+  .pv-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .pv-row { display: grid; column-gap: var(--gap-block); row-gap: var(--gap-section); }
+  .pv-row--wide { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .pv-row--half { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @container ui-app-shell (max-width: 1023px) { .pv-row--wide { grid-template-columns: minmax(0, 1fr); } }
+  @container ui-app-shell (max-width: 767px) {
+    .pv-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pv-row--half { grid-template-columns: minmax(0, 1fr); }
+  }
+</style></head>
+<body class="ui-root">
+<div class="pv-device">
+<div class="ui-app-shell ui-app-shell--rail" data-ui="app-shell">
+  <a class="ui-app-shell__skip" href="#an-main">본문으로 건너뛰기</a>
+  <div class="ui-app-shell__grid">
+    <div class="ui-app-shell__side">
+      <nav class="ui-sidebar" data-ui="sidebar" aria-label="주 메뉴">
+        <p class="ui-sidebar__brand">서비스 분석</p>
+        <div class="ui-sidebar__group">
+          <ul class="ui-sidebar__list">
+            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="squares-four"></i><span class="ui-sidebar__label">요약</span></a></li>
+            <li><a class="ui-sidebar__item" href="#" aria-current="page"><i class="ui-icon" data-icon="chart-bar" data-weight="fill"></i><span class="ui-sidebar__label">방문</span></a></li>
+            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="globe-simple"></i><span class="ui-sidebar__label">유입 경로</span></a></li>
+            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="funnel"></i><span class="ui-sidebar__label">가입 전환</span></a></li>
+            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="gear"></i><span class="ui-sidebar__label">설정</span></a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <header class="ui-app-shell__top">
+      <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-app-shell__menu" data-ui-open="an-nav" aria-label="메뉴 열기" aria-haspopup="dialog"><i class="ui-icon" data-icon="list"></i></button>
+      <h1 class="ui-app-shell__title">방문</h1>
+      <div class="ui-app-shell__spacer"></div>
+      <div class="ui-app-shell__actions">
+        <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="알림"><i class="ui-icon" data-icon="bell"></i></button>
+        <span class="ui-avatar ui-avatar--sm" role="img" aria-label="한유진">한</span>
+      </div>
+    </header>
+    <main class="ui-app-shell__main" id="an-main" tabindex="-1">
+      <div class="ui-page">
+        <header class="ui-page-header">
+          <div class="ui-page-header__row">
+            <h2 class="ui-page-header__title">방문 분석</h2>
+            <div class="ui-page-header__actions">
+              <div class="ui-segmented" data-ui="segmented" role="radiogroup" aria-label="기간" id="an-period">
+                <span class="ui-segmented__thumb" aria-hidden="true"></span>
+                <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="an-period" value="7" checked><span>7일</span></label>
+                <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="an-period" value="30"><span>30일</span></label>
+                <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="an-period" value="90"><span>90일</span></label>
+              </div>
+            </div>
+          </div>
+          <p class="ui-page-header__desc" id="an-range"></p>
+        </header>
+
+        <div class="ui-stat-group ui-stat-group--joined pv-stats" role="group" aria-label="기간 지표" id="an-stats"></div>
+
+        <div class="pv-row pv-row--wide">
+          <section class="ui-card" aria-label="일별 방문자"><div id="an-trend"></div></section>
+          <section class="ui-card" aria-label="유입 경로"><div id="an-source"></div></section>
+        </div>
+
+        <div class="pv-row pv-row--half">
+          <section class="ui-card" aria-label="머문 시간 분포"><div id="an-dwell"></div></section>
+          <section class="ui-card" aria-label="많이 본 쪽"><div id="an-pages"></div></section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="ui-overlay ui-overlay--drawer ui-app-shell__drawer" id="an-nav" data-ui="drawer" aria-label="주 메뉴">
+    <section class="ui-drawer ui-drawer--left">
+      <div class="ui-drawer__head"><h2 class="ui-drawer__title">서비스 분석</h2><button type="button" class="ui-drawer__close" data-ui-close aria-label="메뉴 닫기"><i class="ui-icon" data-icon="x"></i></button></div>
+      <div class="ui-drawer__body">
+        <nav class="ui-sidebar" data-ui="sidebar" aria-label="주 메뉴">
+          <div class="ui-sidebar__group"><ul class="ui-sidebar__list">
+            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="squares-four"></i><span class="ui-sidebar__label">요약</span></a></li>
+            <li><a class="ui-sidebar__item" href="#" aria-current="page"><i class="ui-icon" data-icon="chart-bar" data-weight="fill"></i><span class="ui-sidebar__label">방문</span></a></li>
+            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="globe-simple"></i><span class="ui-sidebar__label">유입 경로</span></a></li>
+            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="funnel"></i><span class="ui-sidebar__label">가입 전환</span></a></li>
+            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="gear"></i><span class="ui-sidebar__label">설정</span></a></li>
+          </ul></div>
+        </nav>
+      </div>
+    </section>
+  </dialog>
+</div>
+</div>
+
+<script>
+(() => {
+  function start() {
+    const F = Armatura.format;
+    const DAY = 86400000;
+    const now = Armatura.now();
+    /* 오늘 0시(현지)와 오늘이 지난 비율. 오늘 칸은 집계 중이라 그만큼만 센다 */
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    const doneShare = (now.getTime() - today) / DAY;
+
+    /* 고정 데이터(난수 없음): 오늘부터 180일 전까지 하루 방문자·조회·가입. 주말에 줄고 천천히 는다 */
+    function dayStats(i) {
+      const t = today - i * DAY;
+      const dow = new Date(t).getDay();
+      const weekend = dow === 0 || dow === 6 ? 0.72 : 1;
+      const base = (2600 - i * 3.2) * weekend * (1 + 0.08 * Math.sin(i / 4.3)) + ((i * 7919) % 211) - 105;
+      const part = i === 0 ? doneShare : 1;
+      const visitors = Math.round(base * part);
+      const views = Math.round(visitors * (2.6 + 0.3 * Math.cos(i / 6)));
+      const signups = Math.round(visitors * (0.021 + 0.004 * Math.sin(i / 5)));
+      return { t, visitors, views, signups };
+    }
+    const DAYS = [];
+    for (let i = 0; i < 180; i++) DAYS.push(dayStats(i));
+
+    /* 유입 경로·머문 시간·쪽의 몫. 기간마다 조금씩 달라지게 기간 길이로 흔든다 */
+    const SOURCES = [["검색", 0.37], ["직접 방문", 0.24], ["SNS", 0.16], ["추천 링크", 0.12], ["이메일", 0.07], ["기타", 0.04]];
+    const DWELL = [["10초 미만", 0.22], ["10~30초", 0.19], ["30초~1분", 0.17], ["1~3분", 0.21], ["3~10분", 0.14], ["10분 넘게", 0.07]];
+    const PAGES = [["/요금제", 0.21], ["/시작하기", 0.17], ["/도움말/결제", 0.11], ["/블로그/12월-소식", 0.08], ["/기능/공유", 0.06], ["/가입", 0.05]];
+    function split(total, parts, n, key) {
+      const w = parts.map((p, i) => p[1] * (1 + 0.06 * Math.sin(n / 7 + i * 1.3)));
+      const sum = w.reduce((a, b) => a + b, 0);
+      return parts.map((p, i) => ({ [key]: p[0], v: Math.round(total * w[i] / sum) }));
+    }
+    function ymd(t) { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
+    function sum(list, k) { return list.reduce((a, d) => a + d[k], 0); }
+    /* 지난 기간은 같은 길이, 같은 시각까지다. 돌려주는 목록의 첫 칸(DAYS[n])이 지난 기간에서 가장 최근 날이고,
+       이번 기간의 오늘과 맞서는 날이라 그날만 오늘이 지난 만큼(doneShare) 센다. 목록은 최근 날부터 오래된 날 순서다 */
+    function previous(n) {
+      const list = DAYS.slice(n, n * 2);
+      const last = list[0];
+      const head = { visitors: Math.round(last.visitors * doneShare), views: Math.round(last.views * doneShare), signups: Math.round(last.signups * doneShare) };
+      return [head].concat(list.slice(1));
+    }
+
+    /* 변화량. 개수는 상대 변화율(%)이고, 비율(전환율)은 두 비율의 차이라 퍼센트포인트(%p)로 쓴다.
+       2.34%가 2.25%로 줄면 「↓3.9%」가 아니라 「↓0.09%p」다 — 같은 % 단위로 읽혀 헷갈리지 않게 */
+    function delta(cur, prev, label, good, points) {
+      const r = points ? cur - prev : prev ? (cur - prev) / prev : 0;
+      const up = r >= 0;
+      const tone = (up === good) ? "success" : "danger";
+      const text = points ? `${F.number(Math.abs(r) * 100, { decimals: 2 })}%p` : F.percent(Math.abs(r), { decimals: 1 });
+      return `<div class="ui-stat__delta ui-stat__delta--${tone}"><i class="ui-icon" data-icon="arrow-${up ? "up" : "down"}"></i><span>${text}</span><span class="ui-stat__vs">${label}</span></div>`;
+    }
+    function tile(label, number, unit, d) {
+      return `<div class="ui-stat"><div class="ui-stat__label">${label}</div><div class="ui-stat__value"><span class="ui-stat__number">${number}</span>${unit ? `<span class="ui-stat__unit">${unit}</span>` : ""}</div>${d}</div>`;
+    }
+
+    const charts = {};
+    function draw(id, spec) {
+      if (charts[id]) Armatura.chart.update(id, spec);
+      else charts[id] = Armatura.chart.render(id, spec);
+    }
+
+    function show(n) {
+      const cur = DAYS.slice(0, n);
+      const prev = previous(n);
+      const vs = "지난 기간보다";
+      const v = sum(cur, "visitors"), pv = sum(prev, "visitors");
+      const pg = sum(cur, "views"), ppg = sum(prev, "views");
+      const s = sum(cur, "signups"), ps = sum(prev, "signups");
+      const rate = v ? s / v : 0, prate = pv ? ps / pv : 0;
+      document.getElementById("an-stats").innerHTML =
+        tile("방문자", F.number(v), "명", delta(v, pv, vs, true))
+        + tile("쪽 조회", F.number(pg), "회", delta(pg, ppg, vs, true))
+        + tile("가입", F.number(s), "명", delta(s, ps, vs, true))
+        + tile("가입 전환율", F.percent(rate, { decimals: 2 }), "", delta(rate, prate, vs, true, true));
+
+      const first = cur[cur.length - 1].t;
+      document.getElementById("an-range").textContent = `${F.date(first, "long")}부터 오늘 ${F.date(now, "time")}까지 센 값이다. 지난 기간은 바로 앞 ${n}일을 같은 시각까지 센다.`;
+
+      /* 선 차트의 지난 기간도 지표 타일과 같은 previous(n) 값이다. 오늘 칸과 맞서는 지난 기간 날은 같은 시각까지만 센 값이라,
+         끝 구간에서 지난 기간 선만 하루치로 솟지 않는다. rows 는 오래된 날부터라 prev 를 거꾸로 짚는다 */
+      const rows = cur.slice().reverse().map((d, i) => ({ d: ymd(d.t), now: d.visitors, prev: prev[n - 1 - i].visitors }));
+      draw("an-trend", { type: "line", title: "일별 방문자", subtitle: "오늘은 집계 중", locale: "ko-KR", height: 300, x: { key: "d", type: "time" },
+        series: [{ key: "now", label: "이번 기간", role: "current" }, { key: "prev", label: "지난 기간", role: "comparison" }],
+        partialFrom: rows[rows.length - 1].d, data: rows });
+      /* 막대 값 표기를 한 차트 안에서 하나로 둔다. 개수를 그대로 쓰면 1만이 넘는 값만 「1.4만」으로 줄고 나머지는 「6,731」이라 섞인다.
+         유입 경로·머문 시간은 전체를 나눈 몫이라 백분율로, 많이 본 쪽은 기간과 상관없이 1만 아래인 하루 평균 조회 수로 쓴다.
+         평균의 날수는 집계 중인 오늘을 지난 몫만큼만 센다(n − 1 + doneShare) */
+      const share = list => { const t = list.reduce((a, x) => a + x.v, 0); return list.map(x => ({ k: x.k, v: t ? x.v / t : 0 })); };
+      draw("an-source", { type: "bar", horizontal: true, title: "유입 경로", subtitle: "방문자 몫", locale: "ko-KR", height: 260,
+        x: { key: "k", type: "category" }, y: { format: "percent" }, series: [{ key: "v", label: "방문자 몫" }], data: share(split(v, SOURCES, n, "k")) });
+      /* 머문 시간 구간은 여섯이고 이름이 길다(「30초~1분」). 세로 막대는 1200px 카드 폭에서 x축 이름을 하나 걸러 빼므로, 이름이 다 보이는 가로 막대로 그린다 */
+      draw("an-dwell", { type: "bar", horizontal: true, title: "머문 시간 분포", subtitle: "방문 몫", locale: "ko-KR", height: 260,
+        x: { key: "k", type: "category" }, y: { format: "percent" }, series: [{ key: "v", label: "방문 몫" }], data: share(split(v, DWELL, n + 3, "k")) });
+      draw("an-pages", { type: "bar", horizontal: true, title: "많이 본 쪽", subtitle: "하루 평균 조회 수", locale: "ko-KR", height: 260,
+        x: { key: "k", type: "category" }, y: { format: "number" }, series: [{ key: "v", label: "하루 평균 조회" }],
+        data: split(pg, PAGES, n + 5, "k").map(x => ({ k: x.k, v: Math.round(x.v / (n - 1 + doneShare)) })).sort((a, b) => b.v - a.v) });
+    }
+
+    const period = document.getElementById("an-period");
+    period.addEventListener("ui-segmented:change", e => { show(Number(e.detail.value)); });
+    show(Number(Armatura.segmented.value(period)) || 7);
+  }
+  if (window.Armatura && document.readyState !== "loading") start(); else window.addEventListener("DOMContentLoaded", start);
+})();
+</script>
+</body></html>

@@ -3,9 +3,14 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
+// touchHeights: 손가락 화면·600px 미만에서 조작 요소 역할(control-h·control-h-row)이 바뀌는 높이(tokens.json density.roles 의 touch, 44px).
+// 390px 검사(heightOnly)만 이 값도 눈금으로 받는다 — 그 폭의 44px 단추는 규칙대로 커진 것이라 경고가 아니다
 export function layoutTokensFrom(tokens) {
+  const roles = (tokens.density && tokens.density.roles) || [];
+  const touch = roles.filter(r => /^control-/.test(r.name) && r.touch).flatMap(r => Object.values(r.touch).map(v => parseFloat(v)));
   return {
     controlHeights: tokens.size.tokens.filter(t => /^control-/.test(t.name)).map(t => parseFloat(t.value)),
+    touchHeights: [...new Set(touch)].filter(n => !Number.isNaN(n)),
     spacing: tokens.spacing.tokens.map(t => parseFloat(t.value)),
   };
 }
