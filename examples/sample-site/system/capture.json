@@ -157,6 +157,21 @@
       "note": "없는 템플릿: 경로 「템플릿」과 템플릿 목록 단추"
     },
     {
+      "name": "system-playground",
+      "path": "playground.html",
+      "note": "놀이터: 왼쪽 HTML 편집(문법 색) · 오른쪽 미리보기, 테마·밀도·폭 고르기, 불러오기, 주소 복사·내려받기. 처음 코드는 Card 첫 예시"
+    },
+    {
+      "name": "system-playground-template",
+      "path": "playground.html?template=TemplateDashboard",
+      "note": "놀이터에 템플릿을 불러온 상태(템플릿 상세의 「놀이터에서 열기」)"
+    },
+    {
+      "name": "system-playground-missing",
+      "path": "playground.html?template=TemplateNone",
+      "note": "없는 템플릿 이름: 경고 토스트와 기본 예시"
+    },
+    {
       "name": "system-getting-started",
       "path": "getting-started.html",
       "note": "시작하기: 맨 위 AI 도구에 붙여 넣기(안내문 복사)와 규칙 요약 파일(접힌 코드 블록), USING.md 전부, 내 코드가 규칙을 지키나(판정 표)"

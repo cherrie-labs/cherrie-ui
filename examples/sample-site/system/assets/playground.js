@@ -1,0 +1,295 @@
+/* 놀이터 쪽(playground.html): 왼쪽 HTML 편집 칸, 오른쪽 미리보기(iframe srcdoc).
+   편집 칸은 HTML 문서 한 벌을 통째로 담는다. 미리보기·내려받기·공유 주소가 모두 이 글에서 나온다.
+   - 편집 칸: textarea 를 코드 블록(CodeBlock 의 ui-code-block 면·문법 색) 위에 겹친다. 글자는 textarea 가 받고, 색은 밑의 pre 가 그린다.
+     highlight.js 가 없으면(바깥 주소가 막힌 곳) 색 없이 글자만 그린다.
+   - 미리보기: 편집 칸 글을 srcdoc 로 넣는다. srcdoc 문서의 기준 주소는 이 쪽이라 ../../../tokens.css 같은 상대 주소가 그대로 맞는다.
+     테마(밝음·어두움)는 미리보기 <html> 에만 data-theme 을 건다(코드에 쓰지 않는다). 폭은 넓게(칸 전체)·390.
+   - 코드를 바꾸는 조작: 밀도(<html data-density>)와 견본 테마(themes/<id>.css <link>)는 편집 칸 글을 고친다. 내려받은 파일에도 남는다.
+   - 불러오기: 템플릿(components/Template* 전부)과 부품 예시(상세 쪽 「변형과 상태」의 예시 묶음 전부). 목록은 build.py(playground.py)가 만든 window.PlaygroundData 다.
+     주소의 ?template=<이름> 또는 ?component=<부품>&example=<묶음 이름> 으로 열면 그것을 불러온다(컴포넌트 상세의 「놀이터에서 열기」).
+   - 공유: 고칠 때마다 주소의 #c= 에 {코드, 테마, 폭}을 deflate-raw(CompressionStream)로 줄여 base64url 로 담는다. 「주소 복사」가 그 주소를 복사한다.
+     다시 열면 #c= 를 먼저 읽는다. CompressionStream 이 없으면 #t= 에 줄이지 않은 글을 담는다.
+   - 내려받기: 편집 칸 글에서 상대 주소(src·href)를 이 쪽 기준 절대 주소로 바꾼 HTML 파일. 같은 곳에서 열면 그대로 보인다.
+   쓰는 부품: PageHeader, Button, SegmentedControl, Select, CodeBlock(면·문법 색), Toast, CopyButton(Armatura.copy). */
+SystemApp.boot((data, view) => {
+  const S = SystemApp, esc = S.esc, code = S.code;
+  const P = window.PlaygroundData || { assets: {}, themes: [], templates: [], examples: [] };
+  const params = S.params;
+
+  /* ── 코드 꼴 ── */
+  const FONTS = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">\n'
+    + '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">';
+  /* 부품 예시를 감싸는 문서. 본문은 쪽 틀(ui-page)이 여백을 준다. 제품 CSS 는 없다 */
+  function exampleDoc(e) {
+    const body = e.source.split("\n").map(l => (l ? `  ${l}` : l)).join("\n");
+    return `<!doctype html>
+<html lang="ko" data-density="regular">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${e.component} · ${e.title}</title>
+${FONTS}
+<link rel="stylesheet" href="${P.assets.tokens}">
+<link rel="stylesheet" href="${P.assets.bundleCss}">
+<script src="${P.assets.bundleJs}"></script>
+</head>
+<body class="ui-root">
+<main class="ui-page">
+${body}
+</main>
+</body>
+</html>
+`;
+  }
+
+  /* 불러올 것: 템플릿 → 부품 예시(부품 이름 차례) */
+  const sources = [];
+  P.templates.forEach(t => sources.push({ id: `template:${t.name}`, kind: "template", label: t.name, file: t.name, code: () => t.code }));
+  P.examples.forEach(e => sources.push({ id: `example:${e.component}:${e.name}`, kind: "example", component: e.component, label: `${e.component} · ${e.title}`,
+    file: `${e.component}-${e.name}`, code: () => exampleDoc(e) }));
+  const byId = {};
+  sources.forEach(s => { byId[s.id] = s; });
+  /* 처음 여는 코드: Card 의 첫 예시. 없으면 첫 예시, 그것도 없으면 첫 템플릿 */
+  const fallback = sources.find(s => s.kind === "example" && s.component === "Card") || sources.find(s => s.kind === "example") || sources[0] || null;
+
+  const themes = P.themes || [];
+  const DENSITY = [{ v: "compact", label: "촘촘" }, { v: "regular", label: "보통" }, { v: "spacious", label: "여유" }];
+  const WIDTHS = [{ v: "wide", label: "넓게" }, { v: "390", label: "390" }];
+  const MODES = [{ v: "light", label: "밝음" }, { v: "dark", label: "어두움" }];
+
+  function segmented(name, label, options, value) {
+    return `<div class="ui-segmented ui-segmented--sm" data-ui="segmented" role="radiogroup" aria-label="${esc(label)}" data-pg="${name}"><span class="ui-segmented__thumb" aria-hidden="true"></span>${options.map(o => `<label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pg-${name}" value="${o.v}"${o.v === value ? " checked" : ""}><span>${o.label}</span></label>`).join("")}</div>`;
+  }
+  function select(id, label, optionsHtml) {
+    return `<div class="ui-select-wrap app-pg__select"><select class="ui-select ui-select--sm" id="${id}" aria-label="${esc(label)}">${optionsHtml}</select><i class="ui-icon" data-icon="caret-down"></i></div>`;
+  }
+  const sourceOptions = (P.templates.length ? `<optgroup label="템플릿 ${P.templates.length}개">${sources.filter(s => s.kind === "template").map(s => `<option value="${esc(s.id)}">${esc(s.label)}</option>`).join("")}</optgroup>` : "")
+    + (() => {
+      const groups = [];
+      sources.filter(s => s.kind === "example").forEach(s => {
+        let g = groups.find(x => x.component === s.component);
+        if (!g) groups.push(g = { component: s.component, list: [] });
+        g.list.push(s);
+      });
+      return groups.map(g => `<optgroup label="${esc(g.component)} 예시">${g.list.map(s => `<option value="${esc(s.id)}">${esc(s.label)}</option>`).join("")}</optgroup>`).join("");
+    })();
+  const themeOptions = `<option value="">기본 스타일</option>${themes.map(t => `<option value="${esc(t.id)}">견본 테마 ${esc(t.name)}</option>`).join("")}`;
+
+  view.innerHTML = `<header class="ui-page-header"><div class="ui-page-header__row"><h1 class="ui-page-header__title">놀이터</h1><div class="ui-page-header__actions"><button type="button" class="ui-btn ui-btn--secondary" id="pg-share"><i class="ui-icon" data-icon="link-simple"></i>주소 복사</button><button type="button" class="ui-btn ui-btn--primary" id="pg-download"><i class="ui-icon" data-icon="download-simple"></i>HTML 내려받기</button></div></div>`
+    + `<p class="ui-page-header__desc">HTML을 고치면 미리보기가 바로 바뀐다. 템플릿이나 부품 예시를 불러와 시작하고, 고친 코드는 주소로 나누거나 HTML 파일로 내려받는다.</p>`
+    + `<p class="ui-page-header__meta">미리보기는 이 저장소의 ${code("tokens.css")} · ${code("bundle.css")} · ${code("bundle.js")}를 불러온다. 밀도와 견본 테마는 코드의 ${code("data-density")}와 ${code("<link>")}를 고치고, 테마와 폭은 미리보기에만 건다.</p></header>`
+    + `<div class="app-pg"><div class="app-pg__split">`
+    + `<figure class="app-pg__pane" aria-labelledby="pg-code-title"><figcaption class="app-pg__bar"><h2 class="app-pg__title" id="pg-code-title">HTML</h2><div class="app-pg__controls">${select("pg-source", "불러올 템플릿이나 예시", sourceOptions)}<button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="pg-load">불러오기</button></div></figcaption>`
+    + `<div class="ui-code-block app-pg__editor"><pre aria-hidden="true"><code class="app-pg__paint"></code></pre><textarea class="app-pg__input" id="pg-code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="HTML 코드" aria-describedby="pg-code-help"></textarea></div>`
+    + `<p class="ui-sr-only" id="pg-code-help">고치면 미리보기가 바로 바뀐다. Tab 키는 다음 조작으로 옮긴다.</p></figure>`
+    + `<figure class="app-pg__pane" aria-labelledby="pg-preview-title"><figcaption class="app-pg__bar"><h2 class="app-pg__title" id="pg-preview-title">미리보기</h2><div class="app-pg__controls">${segmented("mode", "미리보기 테마", MODES, S.theme())}${themes.length ? select("pg-theme", "견본 테마", themeOptions) : ""}${segmented("density", "밀도", DENSITY, "regular")}${segmented("width", "미리보기 폭", WIDTHS, "wide")}</div></figcaption>`
+    + `<div class="app-pg__stage"><iframe class="app-pg__frame" id="pg-frame" title="미리보기"></iframe></div></figure>`
+    + `</div></div><p class="ui-sr-only" role="status" id="pg-status"></p>`;
+
+  const input = view.querySelector("#pg-code");
+  const paint = view.querySelector(".app-pg__paint");
+  const pre = paint.parentNode;
+  const frame = view.querySelector("#pg-frame");
+  const stage = view.querySelector(".app-pg__stage");
+  const status = view.querySelector("#pg-status");
+  const pick = view.querySelector("#pg-source");
+  const themePick = view.querySelector("#pg-theme");
+  let modePinned = false;
+  let mode = S.theme(), width = "wide", file = fallback ? fallback.file : "armatura-playground";
+
+  /* ── 편집 칸: 문법 색 ── */
+  function highlight(text) {
+    const h = window.hljs;
+    if (h && h.highlight) {
+      try { return h.highlight(text, { language: "xml", ignoreIllegals: true }).value; } catch (e) { /* 색 없이 그린다 */ }
+    }
+    return esc(text);
+  }
+  /* 끝 줄바꿈 뒤에 빈 줄이 하나 더 있어야 textarea 와 높이가 같다 */
+  function repaint() {
+    paint.innerHTML = `${highlight(input.value)}\n`;
+    syncScroll();
+  }
+  function syncScroll() { pre.scrollTop = input.scrollTop; pre.scrollLeft = input.scrollLeft; }
+  input.addEventListener("scroll", syncScroll);
+
+  /* ── 코드 고치기: 밀도 · 견본 테마 ── */
+  const HTML_TAG = /<html\b[^>]*>/i;
+  function densityOf(text) {
+    const tag = HTML_TAG.exec(text);
+    const m = tag && /\sdata-density="([a-z]+)"/.exec(tag[0]);
+    return m ? m[1] : "regular";
+  }
+  function withDensity(text, v) {
+    return text.replace(HTML_TAG, tag => (/\sdata-density="[^"]*"/.test(tag) ? tag.replace(/\sdata-density="[^"]*"/, ` data-density="${v}"`) : tag.replace(/^<html\b/i, `<html data-density="${v}"`)));
+  }
+  const THEME_LINK = /<link\b[^>]*href="[^"]*themes\/([a-z0-9-]+)\.css"[^>]*>\n?/i;
+  function themeOf(text) {
+    const m = THEME_LINK.exec(text);
+    return m && themes.some(t => t.id === m[1]) ? m[1] : "";
+  }
+  /* 견본 테마 CSS 는 tokens.css 다음, bundle.css 앞이다(themes/README). bundle.css 줄이 없으면 </head> 앞 */
+  function withTheme(text, id) {
+    let out = text.replace(THEME_LINK, "");
+    const t = themes.find(x => x.id === id);
+    if (!t) return out;
+    const line = `<link rel="stylesheet" href="${t.href}">\n`;
+    const bundle = /<link\b[^>]*href="[^"]*bundle\.css"[^>]*>/i.exec(out);
+    if (bundle) return out.slice(0, bundle.index) + line + out.slice(bundle.index);
+    const head = out.search(/<\/head>/i);
+    return head >= 0 ? out.slice(0, head) + line + out.slice(head) : line + out;
+  }
+  /* 코드가 바뀌면 밀도·견본 테마 고르기를 코드에 맞춘다(SegmentedControl 은 change 로 알약을 옮긴다) */
+  function syncControls() {
+    const d = densityOf(input.value);
+    const r = view.querySelector(`[data-pg="density"] input[value="${d}"]`);
+    if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); }
+    if (themePick) themePick.value = themeOf(input.value);
+  }
+
+  /* ── 미리보기 ── */
+  function previewDoc() {
+    return input.value.replace(/<html\b/i, `<html data-theme="${mode}"`);
+  }
+  function render() {
+    frame.srcdoc = previewDoc();
+    stage.setAttribute("data-width", width);
+  }
+
+  /* ── 공유 주소(#c=) ── */
+  const unb64 = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+  async function pipe(bytes, stream) {
+    const out = await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer();
+    return new Uint8Array(out);
+  }
+  async function encode(state) {
+    const json = JSON.stringify(state);
+    if (!window.CompressionStream) return `t=${encodeURIComponent(json)}`;
+    const z = await pipe(new TextEncoder().encode(json), new CompressionStream("deflate-raw"));
+    let s = "";
+    for (let i = 0; i < z.length; i += 0x8000) s += String.fromCharCode.apply(null, z.subarray(i, i + 0x8000));
+    return `c=${btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "")}`;
+  }
+  async function decode(hash) {
+    const h = hash.replace(/^#/, "");
+    if (h.startsWith("t=")) return JSON.parse(decodeURIComponent(h.slice(2)));
+    if (!h.startsWith("c=") || !window.DecompressionStream) return null;
+    const bytes = await pipe(unb64(h.slice(2)), new DecompressionStream("deflate-raw"));
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+  let saving = 0;
+  async function save() {
+    const n = ++saving;
+    const h = await encode({ v: 1, code: input.value, theme: mode, width, file });
+    if (n !== saving) return;
+    history.replaceState(null, "", `${location.pathname}${location.search}#${h}`);
+  }
+
+  /* 고칠 때마다: 색은 바로, 미리보기와 주소는 잠깐 멈춘 뒤 */
+  let timer = 0;
+  function changed(now) {
+    repaint();
+    syncControls();
+    clearTimeout(timer);
+    const go = () => { render(); save(); };
+    if (now) go(); else timer = setTimeout(go, 250);
+  }
+  input.addEventListener("input", () => changed(false));
+
+  function setCode(text, now) {
+    input.value = text;
+    input.scrollTop = 0;
+    input.scrollLeft = 0;
+    changed(now !== false);
+  }
+  function load(src) {
+    if (!src) return;
+    file = src.file;
+    pick.value = src.id;
+    setCode(src.code());
+    status.textContent = `「${src.label}」 코드를 불러왔다.`;
+  }
+
+  view.querySelector("#pg-load").addEventListener("click", () => load(byId[pick.value]));
+  view.addEventListener("change", e => {
+    const t = e.target;
+    if (themePick && t === themePick) { setCode(withTheme(input.value, themePick.value)); return; }
+    if (!t.matches || !t.matches(".ui-segmented__input")) return;
+    const group = t.closest("[data-pg]").getAttribute("data-pg");
+    if (group === "density") { if (densityOf(input.value) !== t.value) setCode(withDensity(input.value, t.value)); }
+    else if (group === "mode") { if (e.isTrusted) modePinned = true; mode = t.value; render(); save(); }
+    else if (group === "width") { width = t.value; render(); save(); }
+  });
+
+  /* ── 주소 복사 · 내려받기 ── */
+  view.querySelector("#pg-share").addEventListener("click", async () => {
+    clearTimeout(timer);
+    render();
+    await save();
+    const url = location.href;
+    const toast = window.Armatura && Armatura.toast;
+    try {
+      await Armatura.copy.write(url);
+      if (toast) toast.show({ tone: "success", title: "주소를 복사했습니다", text: "이 주소를 열면 지금 코드와 테마·폭이 그대로 열립니다." });
+    } catch (err) {
+      if (toast) toast.show({ tone: "warning", title: "주소를 복사하지 못했습니다", text: "주소 막대의 주소를 직접 복사해 주세요. 지금 코드가 이미 담겨 있습니다." });
+    }
+  });
+  /* 상대 주소를 이 쪽 기준 절대 주소로: 내려받은 파일을 어디에 두어도 같은 Armatura 파일을 부른다 */
+  function absolute(text) {
+    return text.replace(/(\s(?:src|href)=")([^"]*)(")/g, (m, a, url, b) => {
+      if (!url || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#|\$\{)/i.test(url)) return m;
+      try { return a + new URL(url, location.href).href + b; } catch (e) { return m; }
+    });
+  }
+  view.querySelector("#pg-download").addEventListener("click", () => {
+    const blob = new Blob([absolute(input.value)], { type: "text/html;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `${file.replace(/[^\w가-힣-]+/g, "-")}.html`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    status.textContent = `${a.download} 파일을 내려받는다.`;
+  });
+
+  /* ── 처음 코드: #c= → ?template= · ?component=&example= → 기본 ── */
+  function fromParams() {
+    if (params.get("template")) return byId[`template:${params.get("template")}`] || null;
+    if (params.get("component")) return byId[`example:${params.get("component")}:${params.get("example") || ""}`] || null;
+    return null;
+  }
+  async function start() {
+    let state = null;
+    try { state = location.hash ? await decode(location.hash) : null; } catch (e) { state = null; }
+    if (state && typeof state.code === "string") {
+      if (state.theme === "light" || state.theme === "dark") mode = state.theme;
+      if (WIDTHS.some(w => w.v === state.width)) width = state.width;
+      if (state.file) file = state.file;
+      ["mode", "width"].forEach(g => {
+        const r = view.querySelector(`[data-pg="${g}"] input[value="${g === "mode" ? mode : width}"]`);
+        if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); }
+      });
+      setCode(state.code);
+      status.textContent = "주소에 담긴 코드를 열었다.";
+      return;
+    }
+    const asked = fromParams();
+    if ((params.get("template") || params.get("component")) && !asked) {
+      status.textContent = "주소가 가리키는 템플릿이나 예시가 없어 기본 예시를 열었다.";
+      if (window.Armatura && Armatura.toast) Armatura.toast.show({ tone: "warning", title: "불러올 코드를 찾지 못했습니다", text: "주소의 이름을 확인해 주세요. 기본 예시를 열었습니다." });
+    }
+    load(asked || fallback);
+  }
+  /* 사이트 위 막대의 테마를 바꾸면, 미리보기 테마를 직접 고르기 전까지는 따라간다 */
+  document.addEventListener("docs:theme", () => {
+    if (modePinned) return;
+    mode = S.theme();
+    const r = view.querySelector(`[data-pg="mode"] input[value="${mode}"]`);
+    if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); }
+  });
+  /* hljs 는 bundle.js 뒤에 늦게 올 수 있다. 오면 다시 칠한다 */
+  if (!window.hljs) window.addEventListener("load", () => { if (window.hljs) repaint(); }, { once: true });
+  start();
+});

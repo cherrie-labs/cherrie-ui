@@ -115,6 +115,7 @@
     "foundations-motion": icon("wave-sine"), "foundations-icons": icon("shapes"), "foundations-layout": icon("layout"),
     "foundations-accessibility": icon("person-arms-spread"), "components": icon("squares-four"), "templates": icon("sidebar-simple"),
     "themes": icon("swatches"),
+    "playground": icon("play"),
     "patterns": icon("puzzle-piece"), "content": icon("chat-text"), "changelog": icon("clock-counter-clockwise"),
     "contributing": icon("git-pull-request"),
   };

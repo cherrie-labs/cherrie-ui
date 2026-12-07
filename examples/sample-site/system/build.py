@@ -24,6 +24,7 @@ from component_doc import api_tables, changelog_entries, component_doc, contrast
 from guides import build as guides  # noqa: E402
 from density import role_tokens  # noqa: E402
 import build_themes  # noqa: E402
+import playground  # noqa: E402
 
 COMP = ROOT / "components"
 SKIP = {"Cover", "Catalog"}
@@ -279,6 +280,10 @@ NAV = [
     ("themes", "테마", [
         ("themes", "themes.html", {"fixed": "견본 테마"}),
     ]),
+    # 놀이터: 왼쪽 HTML 편집 · 오른쪽 미리보기. 템플릿·예시 불러오기 목록은 playground.py 가 만든다(assets/playground-data.js)
+    ("playground", "놀이터", [
+        ("playground", "playground.html", {"fixed": "HTML 편집과 미리보기"}),
+    ]),
     # 묶음 이름이 원천에 없어 머리 없이 둔다(맡은 범위가 넷을 따로 불렀다). 탐색은 묶음 제목 없이 네 줄, 이전·다음은 쪽 이름만 적는다
     ("guides", "", [
         ("patterns", "patterns.html", "패턴"),
@@ -487,6 +492,13 @@ def build():
         "/* build.py(component_doc.py)가 만든 파일. 손으로 고치지 않는다 — README·preview·src·CHANGELOG 를 바꾸면\n"
         "   python3 examples/sample-site/system/build.py 를 다시 실행한다. */\n"
         f"window.SystemComponentDocs = {json.dumps(docs, ensure_ascii=False, separators=(',', ':'))};\n")
+    # 놀이터만 읽는 코드(템플릿 문서 · 예시 묶음 코드 · 견본 테마). 다른 쪽이 읽지 않게 따로 둔다
+    pg = playground.build(templates, comps, docs, COMP, GROUP_KO)
+    pg_target = HERE / "assets" / "playground-data.js"
+    pg_target.write_text(
+        "/* build.py(playground.py)가 만든 파일. 손으로 고치지 않는다 — components/Template*·preview.html·themes/ 를 바꾸면\n"
+        "   python3 examples/sample-site/system/build.py 를 다시 실행한다. */\n"
+        f"window.PlaygroundData = {json.dumps(pg, ensure_ascii=False, separators=(',', ':'))};\n")
     # 미리보기 예시 묶음(data-example) 표시 검사: 빠진 부품이 하나라도 있으면 쓴 뒤 종료 코드 1로 끝낸다
     problems = [(n, p) for n, d in docs.items() for p in d.pop("problems")]
     examples = sum(len(d["examples"]) for d in docs.values())
@@ -495,7 +507,9 @@ def build():
     planned = sum(1 for g in data["nav"]["groups"] for i in g["items"] if not i["exists"])
     idx = data["search"]
     print(f"썼다: {target.relative_to(ROOT)} (색 {len(data['colors'])}개, 컴포넌트 {len(comps)}개, 샘플에서 안 쓴 것 {len(unused)}개, "
-          f"템플릿 {len(templates)}개(분류 {len(data['templateCategories'])}), 상세 절 {doc_target.name}, 탐색 쪽 {pages}개·아직 없는 쪽 {planned}개, 검색 색인 토큰 {len(idx['tokens'])}개·클래스 {len(idx['classes'])}개)")
+          f"템플릿 {len(templates)}개(분류 {len(data['templateCategories'])}), 상세 절 {doc_target.name}, "
+          f"놀이터 {pg_target.name}(템플릿 {len(pg['templates'])}·예시 {len(pg['examples'])}·견본 테마 {len(pg['themes'])}), "
+          f"탐색 쪽 {pages}개·아직 없는 쪽 {planned}개, 검색 색인 토큰 {len(idx['tokens'])}개·클래스 {len(idx['classes'])}개)")
     print(f"미리보기 예시 묶음 {examples}개, 표시 누락 {len(problems)}건")
     # README 「언제 쓰나」 규약(쓸 때·쓰지 않을 때를 소제목으로 가른다)은 경고만 한다. 복사해 간 제품의 README 가 어겨도 빌드는 된다
     when = [(n, p) for n in sorted(p.name for p in COMP.iterdir() if (p / "README.md").exists())

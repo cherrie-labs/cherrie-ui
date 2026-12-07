@@ -11621,6 +11621,20 @@ window.SystemData = {
     "templates": false
    },
    {
+    "id": "playground",
+    "label": "놀이터",
+    "items": [
+     {
+      "key": "playground",
+      "href": "playground.html",
+      "label": "HTML 편집과 미리보기",
+      "exists": true
+     }
+    ],
+    "components": false,
+    "templates": false
+   },
+   {
     "id": "guides",
     "label": "",
     "items": [
@@ -20363,6 +20377,14 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
+             "text": "**문서 사이트 놀이터(`playground.html`):** 왼쪽 HTML 편집 칸과 오른쪽 미리보기(iframe `srcdoc`)를 두었다. 편집 칸은 textarea를 코드 블록 면 위에 겹쳐, 밑의 칸이 highlight.js 문법 색(`code-*` 토큰)으로 같은 글을 그린다. 빌드 도구는 없다. 미리보기 테마(밝음·어두움)와 폭(넓게·390)은 미리보기에만 걸고, 밀도(`data-density`)와 견본 테마(`themes/themes.json`이 있을 때, `<link>`를 tokens.css와 bundle.css 사이에 넣는다)는 코드를 고친다. 템플릿 전부와 부품 예시 묶음 전부를 불러온다. 목록 파일 없이 `build.py`(새 `playground.py`)가 `Template*` 폴더와 예시 묶음을 읽어 `assets/playground-data.js`를 만든다. 고칠 때마다 주소 `#c=`에 코드·테마·폭을 `CompressionStream`(deflate-raw)으로 줄여 담아, 「주소 복사」로 나눈 주소를 다시 열면 같은 코드가 열린다. 「HTML 내려받기」는 상대 주소를 절대 주소로 바꾼 파일이다. 컴포넌트 상세 「변형과 상태」의 예시 틀마다 막대에 「놀이터에서 열기」를, 템플릿 상세 쪽 머리에 같은 링크를 두었다. 왼쪽 탐색에 「놀이터」 묶음(아이콘 `play`)이 생겼다. 시험은 `examples/sample-site/system/test_playground.py`와 `tools/capture/test-playground.mjs`다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
              "text": "**문서 사이트 템플릿 쪽(`templates.html`):** 화면 견본(`Template*`)을 컴포넌트 목록 대신 템플릿 쪽에 싣는다. 분류 탭(전체 + 견본이 있는 분류)과 큰 썸네일 카드(이름 · 한 줄 설명 · 분류 · 밀도 · README · 크게 열기)를 두고, 왼쪽 탐색에 「템플릿」 묶음(전체 목록 + 분류마다 접히는 묶음)과 ⌘K 검색 「템플릿」 묶음을 더했다. 분류는 템플릿 README 둘째 줄의 `<!-- template: category=<값> -->` 주석에서 읽는다. 값은 dashboard · table · form · settings · auth · tools · content · ai · gallery · shell · state 가운데 하나이고, 주석이 없거나 모르는 값이면 `build.py`가 멈춘다. 기존 여덟 견본에 주석을 달았다(Empty·Error는 state, Docs는 shell, ListDetail은 table). 새 `Template*` 폴더는 `build.py` 재실행만으로 쪽에 나타난다. 템플릿 상세는 컴포넌트 상세(`component.html`)를 그대로 쓰고 클래스 표·샘플에서 쓴 곳은 그리지 않는다. `tools/capture/thumbs.mjs`는 템플릿을 1200×750 화면으로 열고, 글자·그림이 그려진 범위에 맞춘 576×360 창을 880×550으로 찍는다(카드에서 원래 크기의 0.5배 이상, 다른 부품은 440×275 그대로). 덜 찬 마지막 카드 줄은 가운데로 민다. 템플릿 상세는 README 「바꿔 쓸 때 지킬 것」을 「하지 말 것」 바로 앞 절로, 「화면 순서」를 「구성」으로 두고, 「쓰는 부품」은 미리보기에 실제로 나오는 부품의 표다. 견본 여섯 미리보기에 `data-density=\"regular\"`를 적었다. 쪽 검사는 `tools/capture/test-templates-page.mjs`다."
             }
            ]
@@ -20410,7 +20432,7 @@ window.SystemData = {
          ]
         }
        ],
-       "count": 24
+       "count": 25
       }
      ]
     },
@@ -28708,6 +28730,17 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": true,
+       "shell": "AppShell",
+       "aside": false
+      },
+      {
+       "file": "playground.html",
+       "title": "놀이터",
+       "density": "regular",
+       "width": "",
+       "frame": "content",
+       "full": true,
+       "fill": false,
        "shell": "AppShell",
        "aside": false
       },
