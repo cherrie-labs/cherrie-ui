@@ -2,6 +2,8 @@
 
 ## 언제 쓰나
 
+<!-- 쓰지 않을 때: 없음 -->
+
 - 화면 하나의 본문을 감쌀 때 쓴다. 제품 CSS가 `app-main`·`app-page`·`app-band` 같은 감싸개를 두지 않고 이 틀을 쓴다.
 - 쪽 제목·설명·동작 단추를 묶을 때 `ui-page-header`를 쓴다. 화면마다 `ui-heading-group`·`ui-heading-row`를 조립하지 않는다.
 - 랜딩처럼 화면 폭을 가로지르는 구역을 쌓을 때 `ui-band`를 쓴다.

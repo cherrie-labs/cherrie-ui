@@ -773,7 +773,7 @@
       const list = I.items.filter(i => !term || i.name.indexOf(term) >= 0);
       status.textContent = term ? `「${q.value.trim()}」 ${list.length}개` : `${list.length}개`;
       if (!list.length) {
-        grid.innerHTML = A.emptyState({ compact: true, icon: "magnifying-glass", title: `「${q.value.trim()}」와 맞는 결과가 없다`, text: "검색어를 바꿔 본다.", action: '<button type="button" class="ui-btn ui-btn--secondary" data-clear>검색어 지우기</button>' });
+        grid.innerHTML = A.emptyState({ compact: true, icon: "magnifying-glass", title: `「${q.value.trim()}」와 맞는 결과가 없다`, text: "검색어를 바꾼다.", action: '<button type="button" class="ui-btn ui-btn--secondary" data-clear>검색어 지우기</button>' });
         return;
       }
       grid.innerHTML = `<ul class="ui-grid ui-grid--auto ui-grid--gap-12 app-icon-grid" style="--_min: 152px">${list.map(i => {

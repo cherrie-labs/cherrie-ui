@@ -68,6 +68,59 @@ const layoutTokens = await loadLayoutTokens(root);
 report.page = { strict: !options.pageAdvisory, conditions: ['light-1200', 'light-700', 'light-390'], gates: PAGE_GATES, warnings: 0, gateWarnings: 0, byCategory: {}, bySite: {}, skipped: 0, checkedCaptures: 0 };
 report.layout = { strict: !!options.layoutStrict, conditions: ['light-1200: all five checks', 'light-390: control-height only'], tokens: layoutTokens, warnings: 0, byCategory: {}, checkedCaptures: 0, textMethod: 'Range.getClientRects() first visual line; multi-line list body group box; native input content-box approximation', scope: 'pv-* layout branches excluded; nested ui-* component starts a fresh scope', notes: ['닫힌 상태와 상호작용 뒤 상태는 검사하지 않습니다.', '텍스트 Range 상자는 글꼴 메트릭 상자이며 실제 잉크 윤곽과 다를 수 있습니다.', 'calc/auto 및 토큰에서 1px 차이는 눈금 밖(계산) 후보로 분류합니다. 원인 확정은 CSS 확인이 필요합니다.'] };
 const pageOptions = { spacing: layoutTokens.spacing, classes: [] };
+// 예시 틀(Example) 막대의 조작 묶음(테마·폭 분할 선택, 코드, 복사)이 찍은 그림에 실제로 그려졌는지 본다.
+// DOM 에는 있는데 그림에서 빠지는 일이 있었다: 여러 쪽을 함께 찍을 때 뒤에 있는 탭의 전체 쪽 그림이 예전 화면 조각으로 채워졌다.
+// exampleMarks 는 찍기 직전 조작 묶음의 문서 좌표, inkMissing 은 그 자리에 글자·테두리가 있는지(한 색이 아닌지) 센다.
+// 좌표를 못 잰 묶음(접힘·숨김·스크롤 상자 밖)과 그림 밖으로 나간 묶음은 skipped 로 센다(조용히 빠지지 않게).
+// 묶음마다 보이는 조작 수(테마·폭·코드·복사)를 DOM 에서 세어, 예시 틀 설정으로 기대한 수보다 적으면 short 로 센다.
+// 한계: 다른 예시의 막대가 같은 자리에 찍힌 경우는 글자가 있어 잡지 못한다(test-capture-stable.mjs 가 Example 쪽에서 화소로 본다)
+function exampleMarks() {
+  let skipped = 0, short = 0, controls = 0;
+  // 닫힌 접기(details)·넘침을 자르는 조상 밖으로 나간 부분은 그려지지 않으므로 잘린 상자만 본다
+  const marks = [...document.querySelectorAll('.ui-example__controls')].map(el => {
+    const root = el.closest('.ui-example');
+    if (root) {
+      const code = root.querySelector('.ui-example__code');
+      const expected = (root.getAttribute('data-themes') !== 'off') + (root.getAttribute('data-widths') !== 'off') + (code ? (code.hidden ? 2 : 1) : 0);
+      const seen = [...el.children].filter(c => !c.hidden && getComputedStyle(c).display !== 'none').length;
+      controls += seen;
+      if (seen < expected) short++;
+    }
+    if (el.closest('details:not([open]), [hidden], [inert]')) return null;
+    let { left, top, right, bottom } = el.getBoundingClientRect();
+    for (let a = el.parentElement; a && a !== document.documentElement && a !== document.body; a = a.parentElement) {
+      const s = getComputedStyle(a);
+      if (s.visibility === 'hidden' || Number(s.opacity) === 0) return null;
+      if (s.overflowX !== 'visible' || s.overflowY !== 'visible') {
+        const c = a.getBoundingClientRect();
+        left = Math.max(left, c.left); top = Math.max(top, c.top); right = Math.min(right, c.right); bottom = Math.min(bottom, c.bottom);
+      }
+    }
+    return { x: Math.round(left + scrollX), y: Math.round(top + scrollY), w: Math.round(right - left), h: Math.round(bottom - top) };
+  }).filter(r => { const ok = r && r.w > 8 && r.h > 8; if (!ok) skipped++; return ok; });
+  return { marks, skipped, short, controls };
+}
+async function inkMissing({ src, marks }) {
+  const img = new Image(); img.src = src; await img.decode();
+  const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+  const ctx = c.getContext('2d', { willReadFrequently: true }); ctx.drawImage(img, 0, 0);
+  const missing = [], outside = [];
+  for (const m of marks) {
+    if (m.y < 0 || m.x < 0 || m.y + m.h > c.height || m.x + m.w > c.width) { outside.push(m); continue; }
+    const d = ctx.getImageData(m.x, m.y, m.w, m.h).data;
+    let differ = 0;
+    for (let i = 0; i < d.length; i += 4) if (Math.abs(d[i] - d[0]) + Math.abs(d[i + 1] - d[1]) + Math.abs(d[i + 2] - d[2]) > 48) differ++;
+    if (differ / (m.w * m.h) < 0.02) missing.push(m);
+  }
+  return { missing, outside: outside.length };
+}
+// 찍기(screenshot)를 차례로 세운다. 불러오기·기다리기·검사는 그대로 동시에 한다
+let shotQueue = Promise.resolve();
+function shotLock(task) {
+  const run = shotQueue.then(task, task);
+  shotQueue = run.catch(() => {});
+  return run;
+}
 let browser, context, server;
 const files = new Map();
 try {
@@ -153,7 +206,10 @@ try {
         // 아주 긴 쪽(Catalog 390 은 약 27,000px)은 Chrome 이 한 장으로 못 찍을 때가 있다. 전체 실행 중 부하가 클 때는 19,000px 쪽도 가끔 실패한다.
         // 1초 쉬고 한 번 더 찍고, 그래도 안 되면 위 12,000px, 다시 안 되면 6,000px 만 찍고 표시한다.
         // 검사(audit·layout)는 이미 쪽 전체 DOM 에서 끝났으므로 그림만 잘린다.
-        const shoot = options => page.screenshot({ path: path.join(out, item.image), animations: 'allow', timeout: 30000, ...options });
+        const { marks, skipped: marksSkipped, short: controlsShort, controls: controlsSeen } = await page.evaluate(exampleMarks);
+        // 한 번에 한 쪽만 찍는다(shotLock). 여러 탭이 동시에 전체 쪽(fullPage)을 찍으면 Chrome 이 화면 밖 부분을 다른 탭·예전 크기의 조각으로 채운 그림을 돌려줬다.
+        // 위 800px 쯤 되는 띠가 아래로 되풀이되거나 700px 쪽에 1200px 배치의 조각이 섞였고, 그 자리의 예시 틀 막대가 조작 묶음 없이 보이거나 다른 예시 막대로 바뀌었다
+        const shoot = options => shotLock(async () => { await page.bringToFront(); return page.screenshot({ path: path.join(out, item.image), animations: 'allow', timeout: 30000, ...options }); });
         const attempts = [
           { wait: 0, fullPage: true },
           { wait: 1000, fullPage: true },
@@ -171,6 +227,19 @@ try {
           } catch (error) { lastError = error; }
         }
         if (!png) throw lastError;
+        // 예시 틀 조작 묶음이 그림에서 빠졌으면 이 탭을 앞으로 가져와 다시 찍는다(두 번까지). 그래도 빠지면 실패로 남긴다
+        if (marks.length || marksSkipped || controlsShort) {
+          item.exampleControls = { checked: marks.length, missing: 0, retried: 0, skipped: marksSkipped, controls: controlsSeen, short: controlsShort };
+          for (let retry = 0; marks.length; retry++) {
+            const { missing, outside } = await page.evaluate(inkMissing, { src: `${origin}/capture/${item.image}?${retry}`, marks });
+            item.exampleControls.checked = marks.length - outside; item.exampleControls.skipped = marksSkipped + outside;
+            item.exampleControls.missing = missing.length; item.exampleControls.at = missing.map(m => [m.x, m.y, m.w, m.h]);
+            if (!missing.length || retry === 2) break;
+            item.exampleControls.retried = retry + 1;
+            await page.waitForTimeout(1000);
+            png = await shoot({ fullPage: !item.imageTruncated });
+          }
+        }
         item.imageSize = { width: png.readUInt32BE(16), height: png.readUInt32BE(20) };
         if (compare) {
           try {
@@ -191,6 +260,7 @@ try {
       finally { await page.close(); }
       item.failures = [];
       if (item.captureError) item.failures.push('capture');
+      if (item.exampleControls?.missing) item.failures.push('example-controls');
       if (item.consoleErrors.length) item.failures.push('console');
       if (item.pageErrors.length) item.failures.push('pageerror');
       // 표지(Cover)는 960px 고정 그림을 페이지가 줄여 보이는 규약이라 넘침을 보지 않는다
@@ -213,7 +283,9 @@ try {
 }
 report.captures.sort((a,b) => names.indexOf(a.component)-names.indexOf(b.component) || conditions.findIndex(c => c.id===a.condition)-conditions.findIndex(c => c.id===b.condition));
 report.finishedAt = new Date().toISOString();
-report.summary = { total: report.captures.length, passed: report.captures.filter(c => c.passed).length, failed: report.captures.filter(c => !c.passed).length, changed: report.captures.filter(c => c.comparison?.changed).length, byCondition: Object.fromEntries(conditions.map(c => { const rows=report.captures.filter(r=>r.condition===c.id);return [c.id,{passed:rows.filter(r=>r.passed).length,failed:rows.filter(r=>!r.passed).length}]; })) };
+const exampleTotals = { checked: 0, missing: 0, retried: 0, skipped: 0, controls: 0, short: 0 };
+for (const c of report.captures) if (c.exampleControls) for (const k of Object.keys(exampleTotals)) exampleTotals[k] += c.exampleControls[k] || 0;
+report.summary = { elapsedSeconds: Math.round((Date.now() - now.getTime()) / 1000), exampleControls: exampleTotals, total: report.captures.length, passed: report.captures.filter(c => c.passed).length, failed: report.captures.filter(c => !c.passed).length, changed: report.captures.filter(c => c.comparison?.changed).length, byCondition: Object.fromEntries(conditions.map(c => { const rows=report.captures.filter(r=>r.condition===c.id);return [c.id,{passed:rows.filter(r=>r.passed).length,failed:rows.filter(r=>!r.passed).length}]; })) };
 // CSS source locations are candidates: matching rules and variables still need
 // cascade/contents review before attributing a defect to a particular rule.
 const sourceRules = new Map();

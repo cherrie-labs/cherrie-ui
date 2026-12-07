@@ -42,14 +42,14 @@ SystemApp.boot((data, view) => {
   if (state.group !== "all" && !groupLabel[state.group]) state.group = "all";
 
   if (!data.components.length) {
-    view.innerHTML = `${header()}${SystemApp.emptyState({ icon: "squares-four", title: "아직 컴포넌트가 없습니다",
-  text: "components/<이름>/preview.html 을 만들고 build.py 를 다시 실행하면 이 목록에 보입니다.",
+    view.innerHTML = `${header()}${SystemApp.emptyState({ icon: "squares-four", title: "아직 컴포넌트가 없다",
+  text: "components/<이름>/preview.html 을 만들고 build.py 를 다시 실행하면 이 목록에 보인다.",
   action: '<a class="ui-btn ui-btn--secondary" href="tokens.html">토큰 보기</a>' })}`;
     return;
   }
 
   function header() {
-    return `<header class="ui-page-header"><div class="ui-page-header__row"><h1 class="ui-page-header__title">컴포넌트</h1></div><p class="ui-page-header__desc">각 컴포넌트 폴더의 ${code("README.md")} 첫 문단과 ${code("preview.html")}의 분류로 만든 목록입니다. 카드를 누르면 상세 쪽이 열립니다. 상세 쪽은 모든 컴포넌트가 개요부터 변경 기록까지 같은 차례의 절을 씁니다.</p><p class="ui-page-header__meta">화면 단위 예시(로그인·설정·목록과 상세)는 <a class="ui-link" href="../index.html">샘플 모음</a>의 사이트를 보세요.</p></header>`;
+    return `<header class="ui-page-header"><div class="ui-page-header__row"><h1 class="ui-page-header__title">컴포넌트</h1></div><p class="ui-page-header__desc">각 컴포넌트 폴더의 ${code("README.md")} 첫 문단과 ${code("preview.html")}의 분류로 만든 목록이다. 카드를 누르면 상세 쪽이 열린다. 상세 쪽은 모든 컴포넌트가 개요부터 변경 기록까지 같은 차례의 절을 쓴다.</p><p class="ui-page-header__meta">화면 단위 예시(로그인·설정·목록과 상세)는 <a class="ui-link" href="../index.html">샘플 모음</a>의 사이트에서 본다.</p></header>`;
   }
 
   function matches(c) {
@@ -62,7 +62,7 @@ SystemApp.boot((data, view) => {
 
   function card(c) {
     const detail = SystemApp.frame.componentHref(c.name);
-    return `<article class="ui-card ui-card--interactive app-comp" aria-labelledby="c-${c.name}"><div class="ui-aspect app-comp__thumb" style="--_ratio: 440 / 275">${SystemApp.thumb(c)}</div><div class="ui-card__head"><h3 class="ui-card__title" id="c-${c.name}"><a class="app-comp__link" href="${detail}">${esc(c.name)}</a></h3></div><div class="ui-card__body"><p class="ui-text ui-text--sm ui-text--muted ui-text--clamp-3" title="${esc(c.summary)}">${c.summary ? inline(c.summary) : "README.md 가 없습니다."}</p></div><div class="ui-card__foot"><span class="ui-text ui-text--sm ui-text--subtle">${SystemApp.usageLine(c)}</span></div></article>`;
+    return `<article class="ui-card ui-card--interactive app-comp" aria-labelledby="c-${c.name}"><div class="ui-aspect app-comp__thumb" style="--_ratio: 440 / 275">${SystemApp.thumb(c)}</div><div class="ui-card__head"><h3 class="ui-card__title" id="c-${c.name}"><a class="app-comp__link" href="${detail}">${esc(c.name)}</a></h3></div><div class="ui-card__body"><p class="ui-text ui-text--sm ui-text--muted ui-text--clamp-3" title="${esc(c.summary)}">${c.summary ? inline(c.summary) : "README.md 가 없다."}</p></div><div class="ui-card__foot"><span class="ui-text ui-text--sm ui-text--subtle">${SystemApp.usageLine(c)}</span></div></article>`;
   }
 
   view.innerHTML = `${header()}<div class="ui-stack ui-stack--block"><div class="ui-field app-search"><label class="ui-field__label" for="q">이름이나 설명으로 찾기</label><div class="ui-input-wrap"><i class="ui-icon" data-icon="magnifying-glass"></i><input class="ui-input" id="q" type="search" placeholder="예: 날짜, Dialog" autocomplete="off" value="${esc(state.q)}"></div></div><div class="ui-tag-group" role="group" aria-label="분류로 거르기" id="groups"><button type="button" class="ui-tag ui-tag--filter" data-group="all" aria-pressed="false">전체 ${data.components.length}</button>${data.componentGroups.map(g => `<button type="button" class="ui-tag ui-tag--filter" data-group="${g.id}" aria-pressed="false">${esc(g.label)} ${g.count}</button>`).join("")}</div><div class="ui-cluster ui-cluster--12"><button type="button" class="ui-tag ui-tag--filter" data-unused aria-pressed="false">샘플에서 아직 쓰지 않은 것만 ${unusedCount}</button><span class="ui-text ui-text--sm ui-text--subtle" id="count" role="status"></span></div></div><div id="results" class="ui-stack ui-stack--section"></div>`;
@@ -84,8 +84,8 @@ SystemApp.boot((data, view) => {
     const shown = data.components.filter(matches);
     count.textContent = `${F.number(data.components.length)}개 중 ${F.number(shown.length)}개`;
     if (!shown.length) {
-      results.innerHTML = SystemApp.emptyState({ compact: true, icon: "magnifying-glass", title: state.q ? `「${state.q}」에 맞는 컴포넌트가 없습니다` : "조건에 맞는 컴포넌트가 없습니다",
-        text: state.group !== "all" ? `${groupLabel[state.group]} 분류 안에서 찾았습니다. 분류를 「전체」로 바꾸거나 다른 낱말로 찾아 보세요.` : "영어 이름(Dialog)이나 한글 설명(날짜)으로 찾아 보세요.",
+      results.innerHTML = SystemApp.emptyState({ compact: true, icon: "magnifying-glass", title: state.q ? `「${state.q}」에 맞는 컴포넌트가 없다` : "조건에 맞는 컴포넌트가 없다",
+        text: state.group !== "all" ? `${groupLabel[state.group]} 분류 안에서 찾았다. 분류를 「전체」로 바꾸거나 다른 낱말로 찾는다.` : "영어 이름(Dialog)이나 한글 설명(날짜)으로 찾는다.",
         action: '<button type="button" class="ui-btn ui-btn--secondary" data-clear>검색 지우기</button>' });
       return;
     }

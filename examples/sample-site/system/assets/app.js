@@ -147,7 +147,8 @@
     palette.id = "docs-search";
     palette.setAttribute("data-ui", "command-palette");
     palette.setAttribute("aria-label", "문서 검색");
-    palette.setAttribute("data-empty-text", "검색어를 바꿔 보세요.");
+    palette.setAttribute("data-empty-title", "「{q}」에 맞는 결과가 없다");
+    palette.setAttribute("data-empty-text", "검색어를 바꾼다.");
     palette.innerHTML = `<div class="ui-command-palette__panel"><div class="ui-command-palette__search"><i class="ui-icon" data-icon="magnifying-glass"></i><span class="ui-command-palette__crumb" hidden></span><input class="ui-command-palette__input" type="text" placeholder="부품·토큰·클래스·쪽 검색" aria-label="부품·토큰·클래스·쪽 검색"></div><div class="ui-command-palette__list"></div><div class="ui-command-palette__empty" hidden><div class="ui-command-palette__empty-actions ui-empty__actions"><button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-search-clear>검색어 지우기</button><a class="ui-btn ui-btn--text ui-btn--sm" href="${esc(href("components.html"))}">컴포넌트 목록</a></div></div><div class="ui-command-palette__foot"><span><kbd class="ui-kbd">↑</kbd><kbd class="ui-kbd">↓</kbd> 이동</span><span><kbd class="ui-kbd">↵</kbd> 열기</span><span><kbd class="ui-kbd">esc</kbd> 닫기</span></div></div>`;
     shell.appendChild(palette);
   }
@@ -297,8 +298,8 @@
   function load() {
     return new Promise((resolve, reject) => {
       setTimeout(() => {
-        if (scenario === "error") return reject(new Error("assets/data.js 를 읽지 못했습니다."));
-        if (!window.SystemData) return reject(new Error("assets/data.js 가 없습니다. python3 examples/sample-site/system/build.py 를 실행해 주세요."));
+        if (scenario === "error") return reject(new Error("assets/data.js 를 읽지 못했다."));
+        if (!window.SystemData) return reject(new Error("assets/data.js 가 없다. python3 examples/sample-site/system/build.py 를 실행한다."));
         resolve(forScenario(window.SystemData));
       }, 300);
     });
@@ -319,8 +320,8 @@
           refreshToc();
         }, err => {
           slot.removeAttribute("aria-busy");
-          slot.innerHTML = emptyState({ tone: "danger", icon: "warning-circle", title: "디자인 시스템 값을 불러오지 못했습니다",
-            text: `${err.message} 다시 시도해도 같으면 build.py 를 다시 실행합니다.`,
+          slot.innerHTML = emptyState({ tone: "danger", icon: "warning-circle", title: "디자인 시스템 값을 불러오지 못했다",
+            text: `${err.message} 다시 시도해도 같으면 build.py 를 다시 실행한다.`,
             action: '<button type="button" class="ui-btn ui-btn--secondary" data-retry>다시 시도</button>' });
           slot.querySelector("[data-retry]").addEventListener("click", attempt);
           refreshToc();
@@ -339,7 +340,7 @@
 
   /* 컴포넌트가 샘플 사이트에서 쓰인 곳을 한 줄로 */
   function usageLine(c) {
-    if (c.usedIn === null) return "셀 수 있는 클래스·행동이 없습니다";
+    if (c.usedIn === null) return "셀 수 있는 클래스·행동이 없다";
     if (!c.usedIn.length) return "아직 샘플에서 쓰지 않음";
     const pages = c.usedIn.reduce((n, s) => n + s.pages.length, 0);
     return `샘플 사이트 ${c.usedIn.length}곳 · ${pages}쪽에서 씀`;
@@ -348,7 +349,7 @@
   /* 컴포넌트 썸네일(components/Catalog/thumbs). 위 막대에서 고른 테마의 판을 쓰고, 테마가 바뀌면 같은 자리의 그림을 바꾼다 */
   const THUMBS = "../../../components/Catalog/thumbs/";
   function thumb(c) {
-    if (!c.thumb) return '<span class="ui-aspect__placeholder"><i class="ui-icon" data-icon="image"></i><span>미리보기 그림이 없습니다</span></span>';
+    if (!c.thumb) return '<span class="ui-aspect__placeholder"><i class="ui-icon" data-icon="image"></i><span>미리보기 그림이 없다</span></span>';
     return `<img src="${THUMBS}${esc(c.name)}-${theme()}.jpg" data-thumb="${esc(c.name)}" alt="" loading="lazy" width="440" height="275">`;
   }
   document.addEventListener("docs:theme", () => {
