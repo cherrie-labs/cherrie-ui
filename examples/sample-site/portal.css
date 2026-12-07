@@ -1,8 +1,7 @@
 /* 포털 쪽에만 있는 배치. 값은 토큰에서만 가져온다. Armatura 결함을 덮지 않는다. */
 @layer armatura, product;
 @layer product {
-  .portal { padding-block: var(--space-48); }
   .portal__site { display: flex; flex-direction: column; }
   .portal__site .ui-card__body { flex: 1; }
-  .portal__pages { display: flex; flex-wrap: wrap; gap: var(--space-8) var(--space-16); margin: 0; padding: 0; list-style: none; }
+  .portal__pages { display: flex; flex-wrap: wrap; gap: var(--space-8) var(--gap-group); margin: 0; padding: 0; list-style: none; }
 }
