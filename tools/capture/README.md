@@ -38,10 +38,13 @@ Google Fonts와 외부 CDN은 실제 요청한다. 요청은 최대 15초, 글�
 
 대비는 계산된 글자색과 조상 배경색을 투명도와 함께 합성한다. 배경 이미지·그라데이션은 `unsupported`에 표시한다. 겹친 형제 요소·그림자·필터·가상 요소 글자는 완전히 재현하지 못하므로 캡처와 함께 확인한다. 닫힌 메뉴나 대화상자를 열지는 않는다.
 
+모든 캡처에서 다섯 표식도 실패로 센다. `filled-icon`은 켜진 토글(`aria-pressed`·`aria-checked`) 안 `fill` 아이콘이 잉크 상자(칠한 곳을 감싼 직사각형)의 75%를 넘게 칠한 경우다(글자·정렬 아이콘의 `fill`은 꽉 찬 네모다). `link-color`는 `ui-*` 안 글자의 계산된 색이 브라우저 기본 링크 색(`rgb(0,0,238)`·`rgb(85,26,139)`)인 경우다. `program-focus-ring`은 캡처 끝에 포커스가 `tabindex="-1"` 자리(알림·요약·제목·`main`)에 있고 윤곽이 그려진 경우다. `float-anchor`는 열린 떠 있는 층(`position-anchor`로 기준에 붙인 `[popover]`)이 기준 요소를 덮거나(covers), 기준과 가로로 겹치지 않는 칸에 뜨거나(detached), 화면 왼쪽·오른쪽 끝에 붙은(edge) 경우다. `foot-cover`는 스크롤 없는 대화상자에서 발(`ui-dialog__foot`)의 위 끝이 머리·본문 아래 끝보다 위에 있는 경우다.
+
 검사기의 기본 판정은 다음 명령으로 검증한다.
 
 ```sh
 node tools/capture/test.mjs
+node tools/capture/test-audit-marks.mjs # filled-icon·link-color·program-focus-ring·float-anchor·foot-cover 와 390px 수렴의 큰 글자(좁은 폭 display 31px 초과) 양성·음성
 node tools/capture/test-cli.mjs        # 고정 저장소: 실패 종료·비교·layout strict·샘플 쪽 관문 실패와 --page-advisory
 node tools/capture/test-lifecycle.mjs
 node tools/capture/test-datatable-rows.mjs
@@ -112,7 +115,7 @@ node tools/capture/test-foundation-pages.mjs # system 「간격과 밀도」·�
 ```
 
 - 기대값은 탐침으로 읽는다. 재려는 요소 안에 `width: var(--역할)`인 보이지 않는 요소를 잠깐 넣어 폭을 재고 지운다. 섬(`data-density`를 단 상자) 안에서는 섬의 값이다. 허용 오차는 0.5px다. 간격 눈금은 `layout-tokens.mjs`로 `tokens.json`에서 읽고, 「없는 클래스」의 클래스 목록은 `components/bundle.css`의 선택자에서 만든다.
-- **관문 아홉**(`PAGE_GATES`, 샘플에서 실패): 밀도 속성과 섬 · 상표와 쪽 제목(겉 틀 셋: `TopNav`는 상표 x = 쪽 제목 x, `AppShell`은 상표 x = 사이드 항목 안쪽 x, `ui-page-shell`은 상표 x = 탐색 항목 안쪽 x. 트리 행이면 첫 펼침 화살표가 이 x에 선다) · 시작선 수(1~7px 어긋남, 16·24 배수 밖 들여쓰기) · 같은 관계의 다른 단계(쪽·절·상자 직속 형제 사이, 막대 아래 ↔ 쪽 머리. 작은 카드 `--compact`는 따로 견주고, 카드 아래 줄처럼 `margin-top: auto`로 밀어 내린 줄은 세지 않는다) · 행 높이(한 표·한 목록 안. 글자가 접힌 행, 글자 없는 견본 묶음이 두 줄로 감긴 행, 묶음 머리 행은 빼고, 보조 줄 행끼리는 따로 견준다) · 제목 순서(쪽 > 절 > 카드, 읽는 글 소제목 ≥ 본문, 읽는 쪽 `copy-lead` ≥ `copy-prose`) · 390px 수렴(600px 미만에서 시작선 16, 행·글자 조작 요소 44 이상) · 없는 클래스 · 제목 아래 < 제목 위.
+- **관문 아홉**(`PAGE_GATES`, 샘플에서 실패): 밀도 속성과 섬 · 상표와 쪽 제목(겉 틀 셋: `TopNav`는 상표 x = 쪽 제목 x, `AppShell`은 상표 x = 사이드 항목 안쪽 x, `ui-page-shell`은 상표 x = 탐색 항목 안쪽 x. 트리 행이면 첫 펼침 화살표가 이 x에 선다) · 시작선 수(1~7px 어긋남, 16·24 배수 밖 들여쓰기) · 같은 관계의 다른 단계(쪽·절·상자 직속 형제 사이, 막대 아래 ↔ 쪽 머리. 작은 카드 `--compact`는 따로 견주고, 카드 아래 줄처럼 `margin-top: auto`로 밀어 내린 줄은 세지 않는다) · 행 높이(한 표·한 목록 안. 글자가 접힌 행, 글자 없는 견본 묶음이 두 줄로 감긴 행, 묶음 머리 행은 빼고, 보조 줄 행끼리는 따로 견준다) · 제목 순서(쪽 > 절 > 카드, 읽는 글 소제목 ≥ 본문, 읽는 쪽 `copy-lead` ≥ `copy-prose`) · 390px 수렴(600px 미만에서 시작선 16, 좁은 폭 display(31px)보다 큰 글자 없음, 행·글자 조작 요소 44 이상) · 없는 클래스 · 제목 아래 < 제목 위.
 - **끝까지 경고**(`PAGE_WARNINGS`): 리듬 밖 값 · 가운데 축 · 상자 안 글자 시작 · 끝선 수 · 글 폭 · 옆 칸 거리 · 막대 안 높이 · 칸 빈칸 · 긴 짧은 칸 · 한쪽 빈 상자 · 감긴 마지막 줄(아래 「한쪽 빈 상자 검사」).
 - **빼는 곳**: 뜨는 면(대화상자·팝오버·메뉴·토스트·질문창), 미리보기 전용 `.pv-*`, 고정 위치 막대, 숨김 요소. 요소에 `data-audit-skip="<판정 이름>: <이유>"`를 달면 그 요소와 자손을 그 판정에서 뺀다. 이유가 비면 「건너뛰기 이유 없음」이고 관문과 같이 실패다. 뺀 요소와 이유는 캡처의 `page.skipped`에 남는다.
 

@@ -34,7 +34,7 @@
 
 ## 움직임
 
-- 켜짐 색 전환은 `duration-quick`, `ease-smooth-out`이다. 켜진 단추의 아이콘은 `fill` 굵기가 된다.
+- 켜짐 색 전환은 `duration-quick`, `ease-smooth-out`이다. 켜진 단추의 아이콘은 ToggleButton과 같은 규칙을 따른다. 별·하트·종 같은 모양 아이콘만 `fill` 굵기가 되고, 글자·정렬 아이콘은 `regular`로 남는다.
 
 ## 소비자가 주는 것
 

@@ -487,6 +487,8 @@
 
 @media (max-width: 599.98px) {
   :root {
+    --type-display-lg-size: 31px;
+    --type-display-lg-line: 38px;
     --type-display-size: 31px;
     --type-display-line: 38px;
     --type-heading-1-size: 24px;

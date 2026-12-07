@@ -29,7 +29,7 @@
 </dialog>
 ```
 
-- 변형: `ui-dialog--lg`(폭 720px). 480px 이하에서 시트로 만들려면 오버레이에 `ui-overlay--sheet`를 더한다. 이때 단추는 폭을 나눠 가진다.
+- 변형: `ui-dialog--lg`(폭 720px). 480px 이하에서 시트로 만들려면 오버레이에 `ui-overlay--sheet`를 더한다. 이때 단추는 폭을 나눠 가진다. 시트에서 발(`ui-dialog__foot`)은 위에 `border` 1px 선을 두고 시트 아래에 붙는다. 긴 폼을 열어도 취소·제출 단추가 첫 화면에 남는다. 스크롤이 없는 짧은 대화상자에서는 발이 제자리(시트 맨 아래)에 있어 본문 마지막 줄을 덮지 않는다.
 - 부분: `__head`, `__title`, `__close`, `__body`, `__foot`.
 - `form`으로 감싸도 머리·몸·발의 간격이 같다(`.ui-dialog > form`은 `display: contents`). 폼 대화상자는 `<dialog class="ui-overlay" …><div class="ui-dialog"><form method="dialog"><div class="ui-dialog__head">…</div><div class="ui-dialog__body">…</div><div class="ui-dialog__foot">…</div></form></div></dialog>`다. 역할은 `<dialog>`가 갖으므로 `role="dialog"`를 따로 달지 않는다.
 - 제목은 줄이 모자라면 긴 낱말도 꺾어 가로로 넘치지 않는다.

@@ -265,13 +265,16 @@
       zoomOut.button.disabled = z <= 0.25;
       zoomIn.button.disabled = z >= 3;
     }
-    const READABLE = 0.7; // Armatura 로 그린 그림을 저절로 줄이는 한도
+    /* 저절로 줄이는 한도. 두 렌더러(Mermaid·Armatura) 모두 같다. 이보다 더 줄여야 들어가면 줄이지 않고(100%) 가로 스크롤로 보인다.
+       390 폭에서 Mermaid 그림을 61% 로 줄여 13px 상자 글자가 8px 남짓이 되던 것을 막는다(13px × 0.7 ≈ 9px).
+       0.85 로 올리면 700 폭에서 76% 로 다 보이던 그림까지 100% + 가로 스크롤이 된다 */
+    const READABLE = 0.7;
     let fitAll = was ? was.fitAll : false;   // 「화면에 맞추기」를 눌렀으면 한도 없이 맞춘다(창 크기가 바뀌어도)
     function fit(force = fitAll) {
       if (!nat) return;
       const avail = viewport.clientWidth - 2 * parseFloat(getComputedStyle(viewport).paddingLeft || 0);
       z = Math.max(0.25, Math.min(1, avail > 0 ? avail / nat.w : 1));
-      if (!force && own === "armatura" && z < READABLE) z = 1;
+      if (!force && z < READABLE) z = 1;
       apply();
     }
     function zoomBy(d) { auto = false; fitAll = false; z = Math.min(3, Math.max(0.25, Math.round((z + d) * 100) / 100)); apply(); }

@@ -22,7 +22,7 @@
 
 - 코드 속 `<`·`&` 는 `&lt;`·`&amp;` 로 적는다.
 - 변형: `--numbered`(줄 번호, 선택되지 않음) · `--wrap`(긴 줄 줄바꿈, 기본은 가로 스크롤).
-- 머리줄은 스크립트가 `data-file`·`data-lang` 으로 만든다. 언어는 `<code class="language-js">` 에서도 읽는다.
+- 머리줄은 스크립트가 `data-file`·`data-lang` 으로 만든다. 언어는 `<code class="language-js">` 에서도 읽는다. 언어 이름은 아는 값이면 사람이 읽는 이름(`js` → JavaScript)이고, `text`·`plaintext`·`nohighlight`는 「텍스트」, 목록에 없는 값은 첫 글자만 대문자(`rust` → Rust)다. 다른 이름을 보이려면 `data-lang-label`을 준다.
 - 인라인 코드(`ui-code`)는 낱말 경계에서 먼저 줄을 바꾸고 정 모자랄 때만 글자 사이에서 꺾는다(`overflow-wrap: break-word`: 표 칸에서도 낱말이 쪼개지지 않고, 모자라면 표가 가로로 스크롤된다). 고정폭 글꼴 스택에는 한글 대체 글꼴이 뒤따라 코드 속 한글 주석의 자간이 벌어지지 않는다.
 
 ## 행동

@@ -28,7 +28,7 @@
 ## 행동
 
 - `aria-pressed`가 있는 `ui-toggle-button`은 자동으로 붙는다. 누르면 `aria-pressed`가 뒤집히고, 바뀐 값은 `ui-toggle:change` 이벤트(`detail.pressed`)로 알린다.
-- 켜지면 단추 안 아이콘이 `fill` 굵기로 바뀌고, 꺼지면 `regular`로 돌아온다. 스크립트가 `Armatura.icon`으로 다시 그린다.
+- 켜지면 모양 아이콘(`star`·`heart`·`bell`·`eye`·`lock-simple`, 목록은 `Armatura.toggleButton.fillOn`)만 `fill` 굵기로 바뀌고, 꺼지면 `regular`로 돌아온다. 스크립트가 `Armatura.icon`으로 다시 그린다. 글자·정렬 아이콘(`text-b`·`text-italic`·`text-align-left` …)은 켜져도 `regular`다. 이 아이콘의 `fill` 굵기는 속이 찬 네모라 무슨 단추인지 알아볼 수 없기 때문이다. 켜짐은 `accent-soft` 바탕이 보여 준다. 목록 밖 아이콘을 채우려면 아이콘에 `data-fill-on`을 달고, 목록 안 아이콘을 채우지 않으려면 `data-fill-on="false"`를 단다.
 - 명령형: `Armatura.toggleButton.set(el, true)` · `.toggle(el)` · `.isOn(el)`.
 - 키보드는 단추 그대로다. Tab으로 오고 Space·Enter로 켜고 끈다.
 

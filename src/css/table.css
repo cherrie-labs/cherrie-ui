@@ -23,6 +23,18 @@
 .ui-table-wrap[data-overflow-start]:not(:has(.ui-table__sticky))::before { opacity: 1; }
 /* 세로로도 스크롤: 머리(th)가 위에 붙어 따라온다. 높이는 --_max (기본 480px) */
 .ui-table-wrap--scroll { max-height: var(--_max, 480px); overflow: auto; }
+/* 아래에 행이 더 있으면 상자 아래 space-32 의 행을 흐리게 지운다. 상자 밑변에 반쯤 걸린 행이 잘린 것이 아니라 이어진다는 표시다.
+   칸 바탕이 불투명해 그림자를 깔 수 없으므로 mask 로 지운다. 틀(1px 테두리·밑변·둥근 모서리)은 지우지 않도록 그 자리만 덧칠한다 */
+.ui-table-wrap--scroll[data-overflow-bottom] {
+  mask-image:
+    linear-gradient(to bottom, #000 calc(100% - var(--space-32)), transparent),
+    linear-gradient(to right, #000 1px, transparent 1px calc(100% - 1px), #000 calc(100% - 1px)),
+    linear-gradient(#000, #000),
+    linear-gradient(to right, #000 var(--radius-lg), transparent var(--radius-lg) calc(100% - var(--radius-lg)), #000 calc(100% - var(--radius-lg)));
+  mask-size: 100% 100%, 100% 100%, 100% 1px, 100% var(--radius-lg);
+  mask-position: 0 0, 0 0, 0 100%, 0 100%;
+  mask-repeat: no-repeat;
+}
 /* 칸 선이 칸과 함께 움직이도록 separate 로 둔다(머리 고정·첫 열 고정에 필요) */
 .ui-table { width: 100%; border-collapse: separate; border-spacing: 0; font: var(--copy-cell); color: var(--text); }
 /* 열 머리(thead th·scope="col"): 옅은 바탕에 위에 붙는다. 긴 머리는 낱말 단위로 줄을 바꿔 열이 넓어지지 않게 한다(숫자 열 머리만 한 줄) */

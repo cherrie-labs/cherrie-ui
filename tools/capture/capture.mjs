@@ -283,6 +283,11 @@ try {
       if (item.audit?.blank) item.failures.push('blank');
       if (item.audit?.icons.length) item.failures.push('icons');
       if (item.audit?.contrast.length) item.failures.push('contrast');
+      if (item.audit?.filledIcons?.length) item.failures.push('filled-icon');
+      if (item.audit?.linkLeaks?.length) item.failures.push('link-color');
+      if (item.audit?.programFocusRing) item.failures.push('program-focus-ring');
+      if (item.audit?.floatAnchors?.length) item.failures.push('float-anchor');
+      if (item.audit?.footCover?.length) item.failures.push('foot-cover');
       if (options.layoutStrict && item.layout?.warnings.length) item.failures.push('layout');
       if (!options.pageAdvisory && item.page?.warnings.some(w => w.gate)) item.failures.push('page');
       if (item.narrow?.warnings.length) item.failures.push('narrow');

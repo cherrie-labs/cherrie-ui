@@ -37,7 +37,8 @@
 .ui-top-nav__actions { display: flex; align-items: center; gap: var(--space-4); flex: none; margin-left: auto; }
 /* 글자 단추(ui-btn--text)는 좌우 여백이 없어, 옆 단추와의 사이를 16(4 + 12)으로 벌린다. 막대는 감기지 않아 바깥 끝 시작선은 그대로다 */
 .ui-top-nav__actions > .ui-btn--text + *, .ui-top-nav__actions > * + .ui-btn--text { margin-inline-start: var(--space-12); }
-.ui-top-nav__avatar { display: inline-flex; padding: 0; border: 0; border-radius: var(--radius-full); background: none; cursor: pointer; }
+/* <a> 로 감싸도 프로필 원 글자가 기본 링크 색·밑줄을 받지 않게 한다 */
+.ui-top-nav__avatar { display: inline-flex; padding: 0; border: 0; border-radius: var(--radius-full); background: none; color: inherit; text-decoration: none; cursor: pointer; }
 .ui-top-nav__avatar:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 /* 햄버거 단추는 앱 틀의 메뉴 단추(ui-app-shell__menu)와 같은 40px(control-md)다 */
 .ui-top-nav .ui-top-nav__toggle { display: none; --_h: var(--control-md); width: var(--control-md); height: var(--control-md); }

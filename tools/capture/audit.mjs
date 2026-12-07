@@ -114,9 +114,77 @@ export function audit() {
     checkedText++;
     if (ratio < threshold) failures.push({ selector: selector(el), text: text.trim().slice(0, 100), ratio: +ratio.toFixed(3), threshold, color: s.color, foreground: fg.slice(0, 3).map(Math.round), background: bg.slice(0, 3).map(Math.round), fontSize, fontWeight, backgroundImage: images.length > 0 });
   }
+  // 켜진 아이콘 칠 면적: 켜진 토글(aria-pressed·aria-checked) 안 fill 굵기 아이콘을 64px 칸에 칠해, 칠한 픽셀이 잉크 상자(칠한 곳을 감싼 직사각형)의
+  // 몇 %인지 잰다. 75% 를 넘으면 글자 모양을 오려 낸 꽉 찬 네모라 무슨 단추인지 알아볼 수 없다.
+  // 잰 값: text-italic 90%·text-b 81%·text-align-left 78%·list-bullets 82% / star 53%·heart 72%·bell 70%·eye 60%
+  const filledIcons = [];
+  const ic = document.createElement('canvas'); ic.width = ic.height = 64;
+  const ictx = ic.getContext('2d', { willReadFrequently: true });
+  for (const svg of document.querySelectorAll(':is([aria-pressed="true"], [aria-checked="true"]) svg[data-weight="fill"]')) {
+    if (!isVisible(svg, svg.getClientRects())) continue;
+    const vb = svg.viewBox && svg.viewBox.baseVal;
+    ictx.setTransform(1, 0, 0, 1, 0, 0); ictx.clearRect(0, 0, 64, 64);
+    ictx.setTransform(64 / (vb && vb.width || 256), 0, 0, 64 / (vb && vb.height || 256), 0, 0);
+    for (const p of svg.querySelectorAll('path')) { try { ictx.fill(new Path2D(p.getAttribute('d')), p.getAttribute('fill-rule') === 'evenodd' ? 'evenodd' : 'nonzero'); } catch {} }
+    const px = ictx.getImageData(0, 0, 64, 64).data;
+    let inked = 0, x0 = 64, y0 = 64, x1 = -1, y1 = -1;
+    for (let i = 0; i < 4096; i++) if (px[i * 4 + 3] > 127) { inked++; const x = i % 64, y = i >> 6; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    if (!inked) continue;
+    const ratio = inked / ((x1 - x0 + 1) * (y1 - y0 + 1));
+    if (ratio > .75) filledIcons.push({ selector: selector(svg), icon: svg.getAttribute('data-icon'), ratio: +ratio.toFixed(3) });
+  }
+  // ui-* 안 기본 링크 색: 브라우저 기본 링크 색(파랑 rgb(0,0,238)·방문 보라 rgb(85,26,139))이 계산값으로 남은 글자. 부품이 <a> 를 감쌀 때 color 를 이어받지 않은 것이다
+  const linkLeaks = [];
+  for (const [el] of entries) {
+    if (!el.closest('[class*="ui-"]')) continue;
+    const c = getComputedStyle(el).color;
+    if (c === 'rgb(0, 0, 238)' || c === 'rgb(85, 26, 139)') linkLeaks.push({ selector: selector(el), text: (el.textContent || '').trim().slice(0, 40), color: c });
+  }
+  // 프로그램 포커스 링: 스크립트가 포커스를 옮긴 자리(tabindex="-1" 인 알림·요약·제목·main)에 윤곽이 그려져 있다.
+  // Tab 으로 닿지 않는 자리라 링이 뜻을 더하지 않고, 빨강·초록 알림 테두리 밖에 파란 테가 한 겹 더 생긴다
+  let programFocusRing = null;
+  const active = document.activeElement;
+  const focusable = 'a, button, input, select, textarea, summary, [contenteditable], [role="option"], [role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"], [role="tab"], [role="treeitem"], [role="gridcell"], [role="row"], [role="radio"], [role="checkbox"], [role="switch"], [role="button"], [role="link"], [role="slider"], [role="spinbutton"]';
+  if (active && active !== document.body && active.matches('[tabindex="-1"]') && !active.matches(focusable) && isVisible(active, active.getClientRects())) {
+    const s = getComputedStyle(active);
+    if (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0) programFocusRing = { selector: selector(active), outline: `${s.outlineStyle} ${s.outlineWidth} ${s.outlineColor}` };
+  }
+  // 떠 있는 층과 기준 요소: Armatura.float 로 연 층(position-anchor ↔ 기준의 anchor-name)이 기준을 덮거나(covers),
+  // 기준과 가로로 한 점도 겹치지 않는 다른 칸에 뜨거나(detached), 화면 왼쪽·오른쪽 끝에 붙으면(edge) 실패다.
+  // 잡은 결함: 좁은 폭 팝오버 규칙이 시각 목록(ui-time-input__pop)까지 왼쪽 여백선으로 옮긴 것, --top·--end 팝오버가 x=0 에 붙거나 단추를 덮은 것
+  // 최상위 층(top layer)의 요소는 문서 높이 밖에 있을 수 있어 isVisible 대신 상자 크기와 visibility 로 본다
+  const shown = el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility === 'visible' && !el.closest('dialog:not([open]), [hidden]'); };
+  const floatAnchors = [];
+  const anchored = [...document.querySelectorAll('[style*="anchor-name"]')];
+  for (const pop of document.querySelectorAll('[popover]')) {
+    if (!pop.matches(':popover-open') || !shown(pop)) continue;
+    const name = pop.style.getPropertyValue('position-anchor');
+    const ref = name && anchored.find(el => el.style.getPropertyValue('anchor-name') === name);
+    if (!ref || !shown(ref)) continue;
+    const p = pop.getBoundingClientRect(), a = ref.getBoundingClientRect();
+    const ox = Math.min(p.right, a.right) - Math.max(p.left, a.left), oy = Math.min(p.bottom, a.bottom) - Math.max(p.top, a.top);
+    const problems = [];
+    if (ox > 2 && oy > 2) problems.push('covers');
+    if (ox <= 0) problems.push('detached');
+    if (p.left < 1 || p.right > innerWidth - 1) problems.push('edge');
+    if (problems.length) floatAnchors.push({ selector: selector(pop), anchor: selector(ref), problems, float: [p.left, p.top, p.right, p.bottom].map(Math.round), ref: [a.left, a.top, a.right, a.bottom].map(Math.round) });
+  }
+  // 대화상자 발이 본문을 덮음: 스크롤이 없는 대화상자에서 발(ui-dialog__foot)의 위 끝이 앞 형제(머리·본문)의 아래 끝보다 위에 있으면 실패다.
+  // 스크롤되는 긴 시트는 발이 본문 위에 붙는 것이 뜻이라 뺀다. 잡은 결함: 시트 발 sticky 가 안쪽 여백만큼 떠올라 본문 마지막 줄을 덮은 것
+  const footCover = [];
+  for (const foot of document.querySelectorAll('.ui-dialog__foot')) {
+    const dlg = foot.closest('.ui-dialog');
+    if (!dlg || !shown(foot) || dlg.scrollHeight > dlg.clientHeight + 1) continue;
+    const f = foot.getBoundingClientRect();
+    for (let sib = foot.previousElementSibling; sib; sib = sib.previousElementSibling) {
+      const r = sib.getBoundingClientRect();
+      if (r.height > 0 && r.bottom > f.top + 1) { footCover.push({ selector: selector(foot), covered: selector(sib), overlap: Math.round(r.bottom - f.top) }); break; }
+    }
+  }
   const width = Math.max(document.documentElement.scrollWidth, document.body.scrollWidth);
   const height = document.body.getBoundingClientRect().height;
   return {
+    filledIcons, linkLeaks, programFocusRing, floatAnchors, footCover,
     overflow: width > innerWidth ? { scrollWidth: width, viewportWidth: innerWidth } : null,
     blank: height < 40 || visibleCharacters === 0 ? { bodyHeight: height, visibleCharacters } : null,
     icons: [...document.querySelectorAll('i[data-icon]')].map(el => ({ selector: selector(el), icon: el.dataset.icon })),
@@ -831,6 +899,21 @@ export function auditPage(options = {}) {
       if (fullBleed(el) || skipFor(el, name)) continue;
       const x = round(rect(el).left);
       if (Math.abs(x - 16) > TOL) warn(name, el, `600px 미만 시작선 x=${x} (기대 16)`, { x });
+    }
+    // 좁은 폭 가장 큰 글자 단계(display, 31px)보다 큰 글자: 좁은 폭 값이 없는 글자 단계(예: display-lg 56px)가 390 에서도 그대로면
+    // 숫자 하나·낱말 하나가 다음 줄로 밀린다. 밀도마다 쪽 제목(heading-page)은 heading-1·2 일 수 있어, 그보다 큰 display 숫자는 허용하고 display 를 한도로 둔다
+    const pageTitle = probe(document.body, 'type-display-size');
+    if (pageTitle > 0) {
+      const seen = new Set();
+      const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => n.textContent.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+      for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+        const el = n.parentElement;
+        if (!el || seen.has(el) || el.closest('svg, script, style, template')) continue;
+        seen.add(el);
+        if (!usable(el) || skipFor(el, name)) continue;
+        const size = parseFloat(style(el).fontSize);
+        if (size > pageTitle + TOL) warn(name, el, `600px 미만 글자 ${round(size)}px > 좁은 폭 display ${round(pageTitle)}px`, { fontSize: round(size), pageTitle: round(pageTitle) });
+      }
     }
     for (const r of document.querySelectorAll('.ui-table tbody tr, .ui-list__row')) {
       if (!usable(r) || skipFor(r, name) || r.matches('.ui-table__group, .ui-table__detail, .ui-table__empty') || r.querySelector('th[scope="colgroup"]')) continue;

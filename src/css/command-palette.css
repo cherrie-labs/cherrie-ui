@@ -20,7 +20,8 @@
   font: 400 var(--type-heading-3-size)/var(--type-heading-3-line) var(--font-sans); outline: none;
 }
 .ui-command-palette__input::placeholder { color: var(--text-3); }
-.ui-command-palette__search:has(.ui-command-palette__input:focus-visible) { box-shadow: inset 0 -2px 0 var(--focus-ring); }
+/* 입력 아래 선은 평소 border 1px 그대로다. 포커스는 팔레트가 열린 동안 늘 입력에 머물러(깜박이는 커서가 보인다) 2px 링 색 선을 그으면
+   팔레트 안에서 가장 강한 요소가 될 뿐 새 정보를 주지 않는다 */
 .ui-command-palette__list { flex: 1 1 auto; min-height: 0; max-height: min(360px, 50vh); overflow-y: auto; padding: var(--space-8); overscroll-behavior: contain; }
 .ui-command-palette__list:empty { display: none; }
 .ui-command-palette__group + .ui-command-palette__group { margin-top: var(--space-4); }

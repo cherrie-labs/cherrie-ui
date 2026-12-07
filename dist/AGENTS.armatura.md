@@ -107,7 +107,7 @@
 
   | 스타일 | 크기/줄 높이 | 굵기 | 좁은 폭 | 쓰는 곳 |
   | --- | --- | --- | --- | --- |
-  | `display-lg` | 56/64 | 700 | `ui-heading--display-lg`만 `display`의 좁은 폭 값(31/38) | 랜딩 첫 제목. 한 화면에 하나 |
+  | `display-lg` | 56/64 | 700 | 31/38(`display`의 좁은 폭 값과 같다) | 랜딩 첫 제목. 한 화면에 하나 |
   | `display` | 36/44 | 700 | 31/38 | 답 숫자를 담은 화면 제목(「오늘 출고할 주문 9건」) |
   | `heading-1` | 26/32 | 700 | 24/32 | 화면 제목 h1, 상품 이름 |
   | `heading-2` | 20/28 | 700 | 18/26 600, 자간 -0.01em | 대화상자·서랍·시트 제목, 랜딩 절 제목 |
@@ -214,7 +214,7 @@
 
 - 아이콘은 [Phosphor](https://phosphoricons.com)(MIT) 한 벌만 쓴다.
 - 마크업은 `<i class="ui-icon" data-icon="trash"></i>`다.
-- 굵기는 `regular`가 기본이다. 선택·켜짐 상태(선택된 내비 항목 등)는 `data-weight="fill"`, 16px 이하에서 가늘어 보이면 `bold`.
+- 굵기는 `regular`가 기본이다. 선택·켜짐 상태(선택된 내비 항목 등)는 `data-weight="fill"`(글자·정렬 아이콘은 채우면 속이 찬 네모가 되므로 제외), 16px 이하에서 가늘어 보이면 `bold`.
 - 색은 글자색을 따르고(`fill: currentColor`), 상태 아이콘만 상태의 진한 색을 쓴다.
 - 크기는 `icon-sm`(16px)·`icon-md`(20px)·`icon-lg`(24px) 셋이다. 바깥으로 나가는 링크는 아이콘 대신 끝에 ↗를 붙인다.
 - 다른 스택에서는 같은 아이콘을 공식 패키지로 쓴다: React `@phosphor-icons/react`, Vue `@phosphor-icons/vue`.
