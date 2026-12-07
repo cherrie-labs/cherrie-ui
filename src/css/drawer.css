@@ -65,3 +65,8 @@
   .ui-drawer__foot { padding-bottom: calc(var(--space-16) + env(safe-area-inset-bottom, 0px)); }
   .ui-drawer__foot .ui-btn { flex: 1; }
 }
+/* 손가락 화면과 좁은 폭(600px 미만): 닫기 단추는 보이는 크기(control-sm)를 두고 ::after 로 누름 범위만 44×44px 로 넓힌다(Button 의 아이콘 단추와 같은 방법) */
+@media (pointer: coarse), (max-width: 599.98px) {
+  .ui-drawer__close { position: relative; }
+  .ui-drawer__close::after { content: ""; position: absolute; inset: min(0px, (var(--control-sm) - 44px) / 2); }
+}

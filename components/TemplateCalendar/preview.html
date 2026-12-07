@@ -10,8 +10,22 @@
   /* 달력(왼쪽, 넓게)과 그날 일정 목록(오른쪽). 1024px 미만 앱 틀에서는 한 열로 쌓는다.
      달력은 ui-calendar--fill 로 카드 폭을 다 채운다(달력이 최대 폭에서 멈춰 카드 오른쪽만 비지 않게) */
   .app-cal { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--gap-section); align-items: start; }
-  .app-cal__side { display: grid; gap: var(--gap-section); }
+  .app-cal__side { display: grid; align-content: start; gap: var(--gap-section); }
   @container ui-app-shell (max-width: 1023px) { .app-cal { grid-template-columns: minmax(0, 1fr); } }
+  /* 1024px 이상(두 칸): 달력 카드와 옆 칸이 쪽 아래 끝까지 같은 높이로 선다(왼쪽 카드만 일찍 끝나 아래가 비지 않게).
+     높이는 창이 정한다 — 쪽이 본문 높이를 채우고, 두 칸 줄이 남는 높이를 받는다. 달력은 줄(날 칸)을 늘려 카드를 채운다.
+     옆 칸 길이는 고른 날의 일정 수에 따라 바뀌므로 줄 높이를 정하지 않는다(height 0 + min-height 100%). 넘치면 옆 칸만 스크롤한다.
+     옆 칸 길이에 카드를 맞추면 날을 누를 때마다 달력 높이가 출렁인다 */
+  @container ui-app-shell (min-width: 1024px) {
+    .ui-page:has(> .app-cal) { min-height: 100%; grid-template-rows: auto auto minmax(0, 1fr); }
+    .app-cal { align-items: stretch; }
+    .app-cal__side { height: 0; min-height: 100%; overflow: auto; }
+    .app-cal > .ui-card { display: grid; }
+    .app-cal .ui-calendar { height: 100%; grid-template-rows: auto minmax(0, 1fr); }
+    .app-cal :is(.ui-calendar__body, .ui-calendar__panes, .ui-calendar__grid) { height: 100%; }
+    .app-cal .ui-calendar__grid td { height: auto; }
+    .app-cal .ui-calendar__day { height: 100%; min-height: var(--control-md); }
+  }
 </style></head>
 <body class="ui-root">
 <div class="ui-app-shell ui-app-shell--rail" data-ui="app-shell">
@@ -106,14 +120,15 @@
         <label class="ui-field__label" for="cal-f-date">날짜</label>
         <input class="ui-input" id="cal-f-date" placeholder="YYYY-MM-DD" required data-error-missing="날짜를 입력해 주세요.">
       </div>
+      <label class="ui-switch"><input type="checkbox" role="switch" id="cal-f-allday" name="allday"><span class="ui-switch__track"></span><span>하루 종일</span></label>
       <div class="ui-form-layout__row">
         <div class="ui-field ui-time-input" data-ui="time-input" data-name="start" data-step="30" data-value="10:00" id="cal-f-start-host">
           <label class="ui-field__label" for="cal-f-start">시작</label>
-          <input class="ui-input" id="cal-f-start" placeholder="10:00">
+          <input class="ui-input" id="cal-f-start" placeholder="10:00" required data-error-missing="시작 시각을 입력하거나 「하루 종일」을 켜 주세요.">
         </div>
         <div class="ui-field ui-time-input" data-ui="time-input" data-name="end" data-step="30" data-value="11:00" id="cal-f-end-host">
           <label class="ui-field__label" for="cal-f-end">끝</label>
-          <input class="ui-input" id="cal-f-end" placeholder="11:00">
+          <input class="ui-input" id="cal-f-end" placeholder="11:00" required data-error-missing="끝 시각을 입력하거나 「하루 종일」을 켜 주세요.">
         </div>
       </div>
       <div class="ui-form-layout__row">
@@ -181,7 +196,8 @@
     const onDay = list.filter(e => e.date === picked);
     const next = list.filter(e => e.date > picked).slice(0, 4);
     const [y, m] = month.split("-").map(Number);
-    document.getElementById("cal-summary").textContent = `${y}년 ${m}월 일정 ${Armatura.format.number(inMonth.length)}개. 날짜를 누르면 오른쪽에 그날 일정이 보입니다.`;
+    // 방향(오른쪽·아래)을 쓰지 않는다. 1024px 미만에서는 목록이 달력 아래로 쌓인다
+    document.getElementById("cal-summary").textContent = `${y}년 ${m}월 일정 ${Armatura.format.number(inMonth.length)}개. 날짜를 누르면 그날 일정이 보입니다.`;
     document.getElementById("cal-day-t").textContent = `${day(picked)}${picked === todayISO() ? " · 오늘" : ""}`;
     document.getElementById("cal-day-n").textContent = onDay.length;
     document.getElementById("cal-day-list").innerHTML = onDay.length ? `<ul class="ui-list ui-list--divided ui-list--card">${onDay.map(e => row(e, false)).join("")}</ul>` : empty("이날 일정이 없습니다", "새 일정을 만들거나 달력에서 점이 있는 날을 고르세요.");
@@ -208,25 +224,34 @@
     });
     document.getElementById("cal-main").addEventListener("click", e => { if (e.target.closest(".ui-list__row")) e.preventDefault(); });
 
-    // 새 일정: 대화상자를 열 때 날짜 칸을 고른 날로 채운다. 끝 시각이 시작보다 이르면 끝 칸에 오류를 건다
+    // 새 일정: 대화상자를 열 때 날짜 칸을 고른 날로 채운다. 끝 시각이 시작보다 이르면 끝 칸에 오류를 건다.
+    // 시각은 「하루 종일」을 켜야만 비울 수 있다. 켜면 두 시각 칸을 끄고(제출 검사에서 빠진다), 끄면 두 칸 모두 필수다
     const form = document.getElementById("cal-form");
     const endInput = document.getElementById("cal-f-end");
+    const allDay = document.getElementById("cal-f-allday");
     const val = name => (form.querySelector(`input[type="hidden"][name="${name}"]`) || {}).value || "";
-    function checkTimes() { endInput.setCustomValidity(val("start") && val("end") && val("end") <= val("start") ? "끝 시각이 시작 시각보다 늦어야 합니다." : ""); }
+    function checkTimes() { endInput.setCustomValidity(!allDay.checked && val("start") && val("end") && val("end") <= val("start") ? "끝 시각이 시작 시각보다 늦어야 합니다." : ""); }
+    function syncAllDay() {
+      ["cal-f-start-host", "cal-f-end-host"].forEach(id => { Armatura.timeInput.get(id).setDisabled(allDay.checked); });
+      checkTimes();
+    }
     form.addEventListener("ui-time-input:change", checkTimes);
+    allDay.addEventListener("change", syncAllDay);
     document.getElementById("cal-new").addEventListener("click", () => {
       form.reset();
       Armatura.dateInput.get("cal-f-date-host").setValue(picked);
       Armatura.timeInput.get("cal-f-start-host").setValue("10:00");
       Armatura.timeInput.get("cal-f-end-host").setValue("11:00");
-      checkTimes();
+      syncAllDay();
     });
     form.addEventListener("submit", e => {
       e.preventDefault();
-      const ev = { date: val("date"), start: val("start"), end: val("end"), title: form.elements.title.value.trim(), place: form.elements.place.value.trim(), kind: form.elements.kind.value, people: 1 };
+      const timed = !allDay.checked;
+      const ev = { date: val("date"), start: timed ? val("start") : "", end: timed ? val("end") : "", title: form.elements.title.value.trim(), place: form.elements.place.value.trim(), kind: form.elements.kind.value, people: 1 };
       events = [...events, ev];
       off.delete(ev.kind);
-      picked = ev.date; cal.setValue(picked);
+      // 다른 달 날짜로 만들면 달력이 그 달로 넘어간다. setValue 는 onView 를 부르지 않으므로 보고 있는 달(month)도 여기서 바꾼다
+      picked = ev.date; month = ev.date.slice(0, 7); cal.setValue(picked);
       Armatura.dialog.close("cal-dlg");
       draw();
       Armatura.toast.show({ tone: "success", title: "일정을 만들었습니다", text: `${shortDay(ev.date)} ${when(ev)} ${ev.title}` });

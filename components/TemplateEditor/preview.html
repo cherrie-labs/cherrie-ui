@@ -12,9 +12,21 @@
   .app-canvas { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: var(--gap-block); background: var(--bg-subtle); }
   .app-canvas__bar { display: flex; justify-content: center; min-width: 0; }
   .app-canvas__bar .ui-toolbar { min-width: 0; max-width: 100%; }
-  .app-canvas__stage { display: grid; place-items: center; min-height: 0; overflow: auto; }
-  /* 판: A 판 비율(1 : 1.414). 판 안 요소의 자리·크기는 판 단위(폭 420)로 적고 판 폭에 맞춰 줄인다 */
-  .app-board { --_unit: calc(100cqw / 420); position: relative; container-type: inline-size; width: var(--_w, min(100%, 420px)); aspect-ratio: 420 / 594; margin: 0; background: var(--surface); box-shadow: var(--shadow-md); overflow: hidden; }
+  /* 앱 틀이 1024px 미만이면 속성 패널(320px)이 캔버스 오른쪽 위에 뜬다. 열린 동안 도구 막대를 왼쪽에 두고 패널 폭만큼 비켜,
+     배율 단추가 패널 밑에 깔리지 않게 한다. 자리가 모자라면 막대 뒤쪽 묶음이 「더보기」로 접힌다(Toolbar 규칙) */
+  @container ui-app-shell (min-width: 768px) and (max-width: 1023px) {
+    .app-editor .ui-app-shell__grid:has(> .ui-app-shell__detail:not([hidden])) .app-canvas__bar { justify-content: flex-start; padding-inline-end: calc(var(--_detail) - var(--page-gutter) + var(--space-16)); }
+  }
+  /* 768px 미만: 속성 패널은 열면 화면 폭 전체를 덮는다(판이 패널 옆에 띠로 비치지 않게). 닫기 단추로 판에 돌아온다 */
+  @container ui-app-shell (max-width: 767px) {
+    .app-editor .ui-app-shell__detail { width: 100%; }
+  }
+  /* 무대: 판을 가운데에 둔다. 가운데 맞춤은 판의 auto 여백이 한다 — 판이 무대보다 커지면(확대) 여백이 0 이 되어
+     위·왼쪽부터 스크롤된다. place-items: center 는 넘친 위쪽을 스크롤 범위 밖으로 밀어 판 윗부분에 닿을 수 없다 */
+  .app-canvas__stage { display: grid; min-height: 0; overflow: auto; }
+  /* 판: A 판 비율(1 : 1.414). 판 안 요소의 자리·크기는 판 단위(폭 420)로 적고 판 폭에 맞춰 줄인다.
+     판은 사용자가 만든 문서라 화면 테마를 따르지 않는다: data-theme="light" 를 고정해 어두운 테마에서도 같은 색으로 보인다 */
+  .app-board { --_unit: calc(100cqw / 420); position: relative; container-type: inline-size; width: var(--_w, min(100%, 420px)); aspect-ratio: 420 / 594; margin: auto; background: var(--surface); box-shadow: var(--shadow-md); overflow: hidden; }
   .app-layer { position: absolute; left: calc(var(--x) * var(--_unit)); top: calc(var(--y) * var(--_unit)); width: calc(var(--w) * var(--_unit)); height: calc(var(--h) * var(--_unit)); margin: 0; box-sizing: border-box; opacity: var(--o, 1); }
   .app-layer[data-kind="text"] { font-family: var(--font-sans); font-size: calc(var(--fs) * var(--_unit)); font-weight: var(--fw); line-height: 1.25; color: var(--text); text-align: var(--ta, left); overflow-wrap: break-word; }
   .app-layer[data-kind="image"] img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -23,7 +35,8 @@
   /* 고른 레이어 윤곽: 나무에서 고른 레이어 아이콘과 같은 키 색(key) 2px 선 */
   .app-layer[aria-current="true"] { outline: 2px solid var(--key); outline-offset: 2px; }
   /* 속성 칸: 두 열을 꽉 채운다(한쪽만 비지 않게) */
-  .app-props { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-group); }
+  /* 칸 하나에 오류 문장이 붙어 키가 커져도 옆 칸의 이름표·입력이 위에 붙어 있게 한다(align-items: start) */
+  .app-props { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--gap-group); }
   .app-props > .app-props__full { grid-column: 1 / -1; }
 </style></head>
 <body class="ui-root">
@@ -109,7 +122,7 @@
         </div>
       </div>
       <div class="app-canvas__stage">
-        <figure class="app-board" id="ed-board" aria-label="포스터 A3 판"></figure>
+        <figure class="app-board" id="ed-board" data-theme="light" aria-label="포스터 A3 판"></figure>
       </div>
     </main>
     <aside class="ui-app-shell__detail" id="ed-props" aria-labelledby="ed-props-t">
@@ -121,10 +134,10 @@
         <section class="ui-section" aria-labelledby="ed-s-pos">
           <div class="ui-section__header"><h3 class="ui-section__title" id="ed-s-pos">자리와 크기</h3></div>
           <div class="app-props">
-            <div class="ui-field"><label class="ui-field__label" for="ed-x">가로 위치</label><input class="ui-input" id="ed-x" name="x" inputmode="numeric" autocomplete="off"></div>
-            <div class="ui-field"><label class="ui-field__label" for="ed-y">세로 위치</label><input class="ui-input" id="ed-y" name="y" inputmode="numeric" autocomplete="off"></div>
-            <div class="ui-field"><label class="ui-field__label" for="ed-w">너비</label><input class="ui-input" id="ed-w" name="w" inputmode="numeric" autocomplete="off"></div>
-            <div class="ui-field"><label class="ui-field__label" for="ed-h">높이</label><input class="ui-input" id="ed-h" name="h" inputmode="numeric" autocomplete="off"></div>
+            <div class="ui-field"><label class="ui-field__label" for="ed-x">가로 위치</label><input class="ui-input" id="ed-x" name="x" inputmode="numeric" autocomplete="off" aria-describedby="ed-x-err"><div class="ui-field__error" id="ed-x-err" hidden><i class="ui-icon" data-icon="warning-circle"></i><span></span></div></div>
+            <div class="ui-field"><label class="ui-field__label" for="ed-y">세로 위치</label><input class="ui-input" id="ed-y" name="y" inputmode="numeric" autocomplete="off" aria-describedby="ed-y-err"><div class="ui-field__error" id="ed-y-err" hidden><i class="ui-icon" data-icon="warning-circle"></i><span></span></div></div>
+            <div class="ui-field"><label class="ui-field__label" for="ed-w">너비</label><input class="ui-input" id="ed-w" name="w" inputmode="numeric" autocomplete="off" aria-describedby="ed-w-err"><div class="ui-field__error" id="ed-w-err" hidden><i class="ui-icon" data-icon="warning-circle"></i><span></span></div></div>
+            <div class="ui-field"><label class="ui-field__label" for="ed-h">높이</label><input class="ui-input" id="ed-h" name="h" inputmode="numeric" autocomplete="off" aria-describedby="ed-h-err"><div class="ui-field__error" id="ed-h-err" hidden><i class="ui-icon" data-icon="warning-circle"></i><span></span></div></div>
             <p class="ui-text ui-text--sm ui-text--muted app-props__full" id="ed-unit">판 폭 420 기준 단위입니다.</p>
           </div>
         </section>
@@ -133,7 +146,7 @@
           <div class="app-props">
             <div class="ui-field app-props__full"><label class="ui-field__label" for="ed-content">내용</label><textarea class="ui-input" id="ed-content" name="text" rows="2"></textarea></div>
             <div class="ui-field"><label class="ui-field__label" for="ed-fw">굵기</label><div class="ui-select-wrap"><select class="ui-select" id="ed-fw" name="fw"><option value="400">보통</option><option value="500">중간</option><option value="600">약간 굵게</option><option value="700">굵게</option></select><i class="ui-icon" data-icon="caret-down"></i></div></div>
-            <div class="ui-field"><label class="ui-field__label" for="ed-fs">크기</label><input class="ui-input" id="ed-fs" name="fs" inputmode="numeric" autocomplete="off"></div>
+            <div class="ui-field"><label class="ui-field__label" for="ed-fs">크기</label><input class="ui-input" id="ed-fs" name="fs" inputmode="numeric" autocomplete="off" aria-describedby="ed-fs-err"><div class="ui-field__error" id="ed-fs-err" hidden><i class="ui-icon" data-icon="warning-circle"></i><span></span></div></div>
             <div class="ui-field app-props__full">
               <span class="ui-field__label" id="ed-ta-l">정렬</span>
               <div class="ui-segmented ui-segmented--block" data-ui="segmented" role="radiogroup" aria-labelledby="ed-ta-l">
@@ -201,8 +214,24 @@
     el.hidden = Boolean(l.hidden);
     el.setAttribute("aria-current", l.id === current ? "true" : "false");
   }
+  // 숫자 칸의 허용 범위(판 단위). 자리와 크기를 합쳐 판(420 × 594) 밖으로 나가지 않게 한다
+  const BOARD = { w: 420, h: 594 };
+  function range(l, n) {
+    if (n === "x") return [0, BOARD.w - l.w];
+    if (n === "y") return [0, BOARD.h - l.h];
+    if (n === "w") return [1, BOARD.w - l.x];
+    if (n === "h") return [1, BOARD.h - l.y];
+    return [8, 120]; // 글자 크기
+  }
+  function setError(input, text) {
+    const box = document.getElementById(`${input.id}-err`);
+    box.querySelector("span").textContent = text || "";
+    box.hidden = !text;
+    if (text) input.setAttribute("aria-invalid", "true"); else input.removeAttribute("aria-invalid");
+  }
   function fill() {
     const l = byId[current], f = document.getElementById("ed-form");
+    ["x", "y", "w", "h", "fs"].forEach(k => { setError(f.elements[k], ""); });
     document.getElementById("ed-props-t").textContent = l.name;
     ["x", "y", "w", "h"].forEach(k => { f.elements[k].value = Armatura.format.number(l[k]); f.elements[k].readOnly = Boolean(l.locked); });
     const text = l.kind === "text";
@@ -244,20 +273,37 @@
     copy.querySelectorAll("[aria-labelledby]").forEach(el => { el.setAttribute("aria-labelledby", `d-${el.getAttribute("aria-labelledby")}`); });
     document.getElementById("ed-drawer-body").appendChild(copy);
 
-    document.addEventListener("ui-tree:select", e => { const v = e.detail.value || (e.detail.item && e.detail.item.dataset.value); if (byId[v] && v !== current) select(v); });
+    // 묶음 행(포스터 A3 · 머리 · 안내)은 레이어가 아니다. 누르면 펼치고 접기만 하고, 나무 선택은 지금 고른 레이어로 되돌린다.
+    // 그래야 나무에 골라진 것과 판 윤곽 · 속성 패널이 늘 같은 레이어다
+    document.addEventListener("ui-tree:select", e => {
+      const item = e.detail.item, v = e.detail.value || (item && item.dataset.value);
+      if (byId[v]) { if (v !== current) select(v); return; }
+      if (item) Armatura.treeList.expand(item, item.getAttribute("aria-expanded") !== "true");
+      const back = item && item.closest("[data-layer-tree]").querySelector(`[data-value="${current}"]`);
+      if (back) Armatura.treeList.select(back);
+    });
     board.addEventListener("click", e => { const el = e.target.closest("[data-layer]"); if (el && !byId[el.dataset.layer].locked) select(el.dataset.layer); });
 
     const f = document.getElementById("ed-form");
     f.addEventListener("submit", e => { e.preventDefault(); });
     f.addEventListener("input", e => {
       const l = byId[current], t = e.target, n = t.name;
-      if (["x", "y", "w", "h", "fs"].includes(n)) { const v = Number(String(t.value).replace(/[^\d]/g, "")); if (Number.isFinite(v) && t.value !== "") l[n] = v; }
+      // 숫자 칸: 정수이고 범위 안일 때만 판에 반영한다. 아니면 칸 아래에 오류를 띄우고 판은 앞 값에 둔다(칸과 판이 말없이 어긋나지 않게)
+      if (["x", "y", "w", "h", "fs"].includes(n)) {
+        const [lo, hi] = range(l, n), raw = t.value.trim();
+        const v = /^-?\d+$/.test(raw) ? Number(raw) : NaN;
+        if (!Number.isInteger(v)) { setError(t, raw ? "숫자만 넣을 수 있습니다." : `${lo}부터 ${hi}까지 넣어 주세요.`); return; }
+        if (v < lo || v > hi) { setError(t, `${lo}부터 ${hi}까지 넣을 수 있습니다.`); return; }
+        setError(t, ""); l[n] = v;
+      }
       else if (n === "text") l.text = t.value;
       else if (n === "o") l.o = Number(t.value);
       paint(l);
     });
     f.addEventListener("change", e => {
       const l = byId[current], t = e.target;
+      // 맞는 값으로 칸을 떠나면 반영한 값으로 다시 써 둔다(「030」 → 「30」). 틀린 값은 오류와 함께 그대로 남긴다
+      if (["x", "y", "w", "h", "fs"].includes(t.name)) { if (t.getAttribute("aria-invalid") !== "true") t.value = Armatura.format.number(l[t.name]); return; }
       if (t.name === "fw") l.fw = Number(t.value);
       else if (t.name === "ta") l.ta = t.value;
       else if (t.name === "hidden") l.hidden = t.checked;
@@ -268,8 +314,13 @@
     document.querySelectorAll("[data-zoom]").forEach(b => {
       b.addEventListener("click", () => {
         const d = Number(b.dataset.zoom);
+        // 지금 배율은 실제 판 폭 ÷ 420 이다(「맞추기」 중이면 맞춘 배율). 확대는 그보다 큰 첫 단계, 축소는 그보다 작은 첫 단계로 옮긴다
         if (!d) zoom = 0;
-        else { const now = zoom || 1; const i = STEPS.indexOf(now); zoom = STEPS[Math.max(0, Math.min(STEPS.length - 1, (i < 0 ? 2 : i) + d))]; }
+        else {
+          const now = document.getElementById("ed-board").getBoundingClientRect().width / 420;
+          const next = d > 0 ? STEPS.find(s => s > now + 0.005) : [...STEPS].reverse().find(s => s < now - 0.005);
+          if (next) zoom = next;
+        }
         size();
       });
     });

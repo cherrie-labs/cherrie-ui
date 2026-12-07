@@ -20123,14 +20123,30 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "**도구 견본 셋(분류 `tools`):** `TemplateEditor`(레이어 나무 · 캔버스 · 속성 패널 · 도구 막대, 판 단위 자리와 배율), `TemplateBoard`(칸반 열 넷 · 카드 · 담당 · 끌기 자리, Alt+화살표로 옮기기), `TemplateCalendar`(`ui-calendar--fill` 한 달 달력 · 그날 일정 목록 · 새 일정 대화상자). README 둘째 줄에 `<!-- template: category=tools -->`가 있다. 셋 다 `.pv-*` 틀 없이 쪽 전체가 검사 범위이고, `tools/capture/test-template-tools.mjs`가 1440·1200·700·390px × 두 테마에서 쪽 검사(`auditPage`) 경고 0 · 가로 넘침 0 · 대비 미달 0 · 상자 안 한쪽만 빈 덩어리 0과 견본별 행동을 본다. 썸네일 예외 표에 `TemplateCalendar`(달력만 겹침 층으로 잡히지 않게 앱 틀 왼쪽 위)를 더했다."
+             "text": "**도구 견본 셋(분류 `tools`):** `TemplateEditor`(레이어 나무 · 캔버스 · 속성 패널 · 도구 막대, 판 단위 자리와 배율), `TemplateBoard`(칸반 열 넷 · 카드 · 담당 · 끌기 자리, Alt+화살표로 옮기기), `TemplateCalendar`(`ui-calendar--fill` 한 달 달력 · 그날 일정 목록 · 새 일정 대화상자). README 둘째 줄에 `<!-- template: category=tools -->`가 있다. 셋 다 `.pv-*` 틀 없이 쪽 전체가 검사 범위이고, `tools/capture/test-template-tools.mjs`가 1440·1200·700·390px × 두 테마에서 쪽 검사(`auditPage`) 경고 0 · 가로 넘침 0 · 대비 미달 0 · 상자 안 한쪽만 빈 덩어리 0과 견본별 행동을 본다. 편집기 판은 사용자 문서라 테마와 상관없이 밝은 색(`data-theme=\"light\"`)이고, 확대해 판이 캔버스보다 커지면 위 · 왼쪽부터 스크롤된다. 보드는 거르기를 켠 채 끌어 놓아도 화면에서 놓은 자리에 들어간다(자리를 순번이 아니라 「이 카드 앞」으로 넘긴다). 달력은 두 칸일 때 카드와 옆 칸이 본문 아래 끝까지 같은 높이로 서고, 새 일정에 「하루 종일」 스위치가 있다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**600px 미만 누를 자리 44px:** 손가락 화면(`pointer: coarse`)과 600px 미만 폭에서 `Calendar` 날 칸 높이가 밀도와 상관없이 44px 이다. `Dialog`·`Drawer` 닫기 단추는 보이는 크기를 두고 `::after`로 누름 범위만 44 × 44px 로 넓힌다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**README 화면 견본 수 자동:** README 「한눈에」 표의 화면 견본 수를 `<!-- count:templates -->` 표식으로 바꿔 `build_catalog.py`가 `components/Template*` 폴더를 세어 채운다(부품 수 `count:components`와 같은 방법)."
             }
            ]
           }
          ]
         }
        ],
-       "count": 17
+       "count": 19
       }
      ]
     },
@@ -21622,6 +21638,10 @@ window.SystemData = {
      "t": "code",
      "lang": "bash",
      "text": "python3 scripts/build_tokens.py     # tokens.json → tokens.css\npython3 scripts/build_bundle.py     # src → components/bundle.*, 전체 목록\npython3 scripts/build_dist.py       # dist/ 합본과 규칙 요약 파일\npython3 scripts/build_rules.py --check   # dist/AGENTS.armatura.md 가 README.md·USING.md 와 맞는지\npython3 scripts/check_contrast.py   # 글자·바탕 대비 검사\npython3 scripts/brand.py \"#E64885\"  # 대표색 하나로 brand 열 단계 만들기"
+    },
+    {
+     "t": "p",
+     "text": "만든 파일(`tokens.css` · `components/bundle.*` · `components/Catalog/preview.html` · `dist/` · `examples/sample-site/system/assets/data.js`·`component-docs.js`, README 의 `count:` 표식 안 숫자)은 손으로 고치지 않는다. 브랜치를 합칠 때 이 파일들이 충돌하면 원본(`src/` · `components/*/README.md`·`preview.html` · `tokens.json`)만 풀고, main 위에서 위 명령과 `python3 examples/sample-site/system/build.py`를 다시 돌려 만든다."
     }
    ],
    "extend": [
@@ -25818,6 +25838,7 @@ window.SystemData = {
        "TemplateAuth",
        "TemplateCalendar",
        "TemplateDashboard",
+       "TemplateEditor",
        "TemplateForm",
        "TemplateListDetail",
        "TemplateSettings",

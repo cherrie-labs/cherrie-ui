@@ -84,7 +84,7 @@ node tools/capture/capture.mjs --only 'Sample-blog-*' --page-advisory --out out/
 node tools/capture/test-page.mjs       # 관문 아홉의 고정 HTML 시험
 node tools/capture/test-page-frame.mjs # 쪽 틀(components/Page) 좌표
 node tools/capture/test-docs-sites.mjs # 문서 두 사이트·TemplateDocs 좌표(목차 y, 넓게 끝, 알약 크기, 390 표)
-node tools/capture/test-template-tools.mjs # 도구 견본 셋(Editor·Board·Calendar): 1440·1200·700·390 × 두 테마 auditPage 경고 0·넘침 0·대비·상자 안 한쪽만 빈 덩어리 0, 견본별 행동. --shots <폴더> 로 찍는다
+node tools/capture/test-template-tools.mjs # 도구 견본 셋(Editor·Board·Calendar): 1440·1200·700·390 × 두 테마 auditPage 경고 0·넘침 0·대비·상자 안 한쪽만 빈 덩어리 0(가로)·옆 칸보다 일찍 끝난 카드 0(세로), 견본별 행동(밝음 1440·1200·1000·390, 어두움 1440·390: 거른 채 끌어 놓기, 묶음 행, 맞추기 배율 한 단계, 150% 판 잘림, 숫자 칸 범위 오류, 다른 달 새 일정, 하루 종일, 600px 미만 누를 자리 44px). --shots <폴더> 로 찍는다
 node tools/capture/test-token-pages.mjs # system 토큰·기초 쪽 표 폭(끝선·남는 폭 열 하나·감긴 열, 1440·1200·700), 색 쪽 역할 표(열 폭 맞춤·펼침·⌘K·쓰임 요약)·팔레트 띠·390 두 줄 행·누름 범위·쪽 길이
 node tools/capture/test-foundation-pages.mjs # system 「간격과 밀도」·「레이아웃」 쪽: 탐색, 관문 0건·표 가로 넘침 0건(1440·1200·700·390), 390px 쪽 길이 상한, 역할 표·좁은 폭 표 값 = 띄운 쪽에서 잰 값, 밀도 견본 행 높이, 샘플 쪽 틀 표 = 띄운 쪽, 읽는 쪽 1440px 좌표 = 샘플에서 잰 좌표
 ```

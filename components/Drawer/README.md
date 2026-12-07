@@ -40,6 +40,7 @@
 - 열린 동안 뒤 화면 스크롤이 막힌다(CSS `html:has(dialog:modal)`).
 - 서랍 위에 서랍은 최대 3단이다. 아래 단은 흐려지고 브라우저가 비활성으로 두며, 위 단이 닫히면 돌아온다.
 - 명령형: `Armatura.drawer.open(id)`, `Armatura.drawer.close(id)`.
+- 손가락 화면(`pointer: coarse`)과 600px 미만 폭에서 닫기 단추(`ui-drawer__close`)는 보이는 크기(`control-sm`)를 그대로 두고 `::after`로 누름 범위만 44 × 44px 로 넓힌다(`Button` 아이콘 단추와 같은 방법).
 
 ## 움직임
 

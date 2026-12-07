@@ -115,12 +115,15 @@
   const LABELS = ["디자인", "개발", "기획"];
   const filter = { q: "", labels: new Set(), mine: false };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-  const today = () => Armatura.dateUtil.toISO(Armatura.dateUtil.today());
+  const U = () => Armatura.dateUtil;
 
+  // 마감: 날짜 글자(YYYY-MM-DD)를 그 지역 자정으로 읽고(dateUtil.parseISO) 시스템 짧은 꼴(MM-DD)로 쓴다.
+  // 지남 판정도 기준 시각의 오늘(dateUtil.today)과 견준다
   function due(c) {
     if (!c.due) return "";
-    const late = c.col !== "done" && c.due < today();
-    const md = `${Number(c.due.slice(5, 7))}-${c.due.slice(8)}`;
+    const d = U().parseISO(c.due);
+    const late = c.col !== "done" && d < U().today();
+    const md = Armatura.format.date(d, "short");
     return late ? `<span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>${md} 마감 지남</span>` : `<span class="ui-card__meta">${md} 마감</span>`;
   }
   function card(c) {
@@ -142,16 +145,20 @@
   function labels() {
     document.getElementById("bd-labels").innerHTML = LABELS.map(l => `<button type="button" class="ui-tag ui-tag--filter" aria-pressed="${filter.labels.has(l)}" data-label="${l}">${l} <span class="ui-tag__n">${cards.filter(c => c.label === l).length}</span></button>`).join("");
   }
-  // 옮기기: 카드를 목록에서 빼고 열(col)의 index 자리에 넣는다. 열 안 순서는 목록 순서다
-  function move(key, col, index) {
+  // 옮기기: 카드를 목록에서 빼고 before 카드 바로 앞에 넣는다. before 가 없으면 열(col)의 맨 끝이다. 열 안 순서는 목록 순서다.
+  // 자리를 순번이 아니라 「이 카드 앞」으로 받는다. 거르기로 숨은 카드가 있어도 화면에 보이는 자리에 들어간다
+  function move(key, col, before) {
     const c = cards.find(x => x.key === key);
     const rest = cards.filter(x => x !== c);
     const moved = { ...c, col };
     const inCol = rest.filter(x => x.col === col);
-    const at = index >= inCol.length ? (inCol.length ? rest.indexOf(inCol[inCol.length - 1]) + 1 : rest.length) : rest.indexOf(inCol[Math.max(0, index)]);
+    const anchor = before ? rest.find(x => x.key === before && x.col === col) : null;
+    const at = anchor ? rest.indexOf(anchor) : inCol.length ? rest.indexOf(inCol[inCol.length - 1]) + 1 : rest.length;
     cards = [...rest.slice(0, at), moved, ...rest.slice(at)];
+    // 알림 순번은 화면에 보이는(거르기를 통과한) 카드 가운데 몇 번째인지로 센다
+    const n = cards.filter(x => x.col === col && shown(x)).findIndex(x => x.key === key) + 1;
     const name = COLS.find(x => x.id === col).name;
-    document.getElementById("bd-live").textContent = `${key}를 「${name}」 ${index + 1}번째로 옮겼습니다.`;
+    document.getElementById("bd-live").textContent = `${key}를 「${name}」 ${n}번째로 옮겼습니다.`;
   }
 
   function start() {
@@ -171,19 +178,23 @@
     });
     document.getElementById("bd-new").addEventListener("click", () => { Armatura.toast.show({ tone: "info", title: "카드 만들기 화면은 이 견본에 없습니다" }); });
 
-    // 키보드: Alt+←→ 는 옆 열 맨 위로, Alt+↑↓ 는 열 안에서 한 칸. 옮긴 뒤 포커스는 그 카드에 남는다
+    // 키보드: Alt+←→ 는 옆 열 맨 위로, Alt+↑↓ 는 보이는 카드 사이에서 한 칸. 옮긴 뒤 포커스는 그 카드에 남는다.
+    // 위아래 한 칸은 거르기로 숨은 카드를 세지 않는다 — 화면에서 바로 위(아래) 카드와 자리를 바꾼다
     board.addEventListener("keydown", e => {
       const li = e.target.closest(".app-board__card");
       if (!li || !e.altKey || !["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
       e.preventDefault();
       const c = cards.find(x => x.key === li.dataset.key);
       const ci = COLS.findIndex(x => x.id === c.col);
-      const inCol = cards.filter(x => x.col === c.col);
-      const i = inCol.indexOf(c);
-      if (e.key === "ArrowLeft" && ci > 0) move(c.key, COLS[ci - 1].id, 0);
-      else if (e.key === "ArrowRight" && ci < COLS.length - 1) move(c.key, COLS[ci + 1].id, 0);
-      else if (e.key === "ArrowUp" && i > 0) move(c.key, c.col, i - 1);
-      else if (e.key === "ArrowDown" && i < inCol.length - 1) move(c.key, c.col, i + 1);
+      const seen = cards.filter(x => x.col === c.col && shown(x));
+      const i = seen.indexOf(c);
+      const top = id => (cards.find(x => x.col === id) || {}).key || null;
+      // 아래로: 보이는 다음 카드 바로 뒤. 곧 전체 목록에서 그 카드 다음 카드 앞(없으면 열 끝)
+      const afterNext = () => { const all = cards.filter(x => x.col === c.col && x !== c); const j = all.indexOf(seen[i + 1]); return all[j + 1] ? all[j + 1].key : null; };
+      if (e.key === "ArrowLeft" && ci > 0) move(c.key, COLS[ci - 1].id, top(COLS[ci - 1].id));
+      else if (e.key === "ArrowRight" && ci < COLS.length - 1) move(c.key, COLS[ci + 1].id, top(COLS[ci + 1].id));
+      else if (e.key === "ArrowUp" && i > 0) move(c.key, c.col, seen[i - 1].key);
+      else if (e.key === "ArrowDown" && i < seen.length - 1) move(c.key, c.col, afterNext());
       else return;
       draw(c.key);
     });
@@ -213,9 +224,16 @@
       if (!dragKey || !list) return;
       e.preventDefault();
       const col = list.closest(".app-board__col").dataset.col;
-      const index = slot && slot.parentElement === list ? [...list.children].filter(el => el === slot || (el.matches(".app-board__card") && !el.hasAttribute("data-dragging"))).indexOf(slot) : 0;
+      // 놓을 자리: 끌기 자리 바로 다음에 보이는 카드(끄는 카드는 빼고)의 key. 없으면 열 끝이다.
+      // 빈 열(거른 결과가 없는 열 포함)에 놓으면 열 끝에 넣는다
+      let before = null;
+      if (slot && slot.parentElement === list) {
+        let n = slot.nextElementSibling;
+        while (n && !(n.matches(".app-board__card") && !n.hasAttribute("data-dragging"))) n = n.nextElementSibling;
+        before = n ? n.dataset.key : null;
+      }
       const key = dragKey;
-      dragKey = null; clear(); move(key, col, Math.max(0, index)); draw(key);
+      dragKey = null; clear(); move(key, col, before); draw(key);
     });
     board.addEventListener("dragend", () => { dragKey = null; clear(); board.querySelectorAll("[data-dragging]").forEach(el => el.removeAttribute("data-dragging")); });
   }

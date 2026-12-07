@@ -14,7 +14,7 @@
 
 | | |
 | --- | --- |
-| 컴포넌트 | <!-- count:components -->114<!-- /count -->개. 기본 요소·배치·탐색·동작·입력·상태·겹침·데이터·내용·사람, 그리고 화면 견본 |
+| 컴포넌트 | <!-- count:components -->114<!-- /count -->개. 기본 요소·배치·탐색·동작·입력·상태·겹침·데이터·내용·사람, 그리고 화면 견본 <!-- count:templates -->15<!-- /count -->종 |
 | 토큰 | 색·글자·간격·모서리·그림자·움직임을 `tokens.json` 하나에서 CSS 변수로 |
 | 테마 | 라이트·다크. 글자와 바탕의 대비는 `check_contrast.py`가 모든 쌍을 검사한다 |
 | 의존 | 없다. HTML 마크업 + `ui-` 클래스 + 프레임워크 없는 스크립트 하나 |
@@ -76,6 +76,8 @@ python3 scripts/build_rules.py --check   # dist/AGENTS.armatura.md 가 README.md
 python3 scripts/check_contrast.py   # 글자·바탕 대비 검사
 python3 scripts/brand.py "#E64885"  # 대표색 하나로 brand 열 단계 만들기
 ```
+
+만든 파일(`tokens.css` · `components/bundle.*` · `components/Catalog/preview.html` · `dist/` · `examples/sample-site/system/assets/data.js`·`component-docs.js`, README 의 `count:` 표식 안 숫자)은 손으로 고치지 않는다. 브랜치를 합칠 때 이 파일들이 충돌하면 원본(`src/` · `components/*/README.md`·`preview.html` · `tokens.json`)만 풀고, main 위에서 위 명령과 `python3 examples/sample-site/system/build.py`를 다시 돌려 만든다.
 
 ## 뼈대와 살
 

@@ -1937,6 +1937,7 @@
       "select.css",
       "sidebar.css",
       "spinner.css",
+      "switch.css",
       "table.css",
       "tabs.css",
       "tag.css",
@@ -2156,6 +2157,7 @@
       "text-align-right",
       "text-b",
       "trash",
+      "warning-circle",
       "x"
     ]
   },
