@@ -8,6 +8,10 @@ App.ready(() => {
 
   function badge(tone, text) { return `<span class="ui-badge${tone ? ` ui-badge--${tone}` : ""}"><span class="ui-badge__dot"></span>${esc(text)}</span>`; }
   function hm(t) { return F.date(t, "time"); }
+  /* 시각은 <time>으로 한 덩어리다(「12- / 04」로 갈리지 않는다) */
+  function at(t, fmt) { return `<time datetime="${new Date(t).toISOString()}">${F.date(t, fmt)}</time>`; }
+  /* 메타 줄(ui-text--meta): 항목마다 span. 줄 끝에 「·」가 매달리지 않는다 */
+  function meta(parts) { return `<span class="ui-text--meta">${parts.map(p => `<span>${p}</span>`).join("")}</span>`; }
   /* 문자 길이: 한글 2바이트, 그 밖 1바이트로 센다(단문 90바이트 기준) */
   function bytes(s) { let n = 0; for (let i = 0; i < s.length; i++) n += s.charCodeAt(i) > 127 ? 2 : 1; return n; }
   /* 호출 문구의 원천은 HTML 의 textarea 값이다. 스크립트 없이도 입력 칸·글자 수·미리보기가 같은 문장을 보인다 */
@@ -18,7 +22,7 @@ App.ready(() => {
   /* ── 첫 화면: 대기 명단 모형과 호출 문자 ── */
   function waitRow(w, i) {
     const state = w.called ? badge("info", "문자 보냄") : (i === 1 ? '<span class="ui-btn ui-btn--secondary">부르기</span>' : badge("", "대기"));
-    return `<li><div class="ui-list__row"><span class="ui-list__leading app-ticket">${w.no}</span><span class="ui-list__body"><span class="ui-list__title">${esc(w.name)} · ${w.party}명</span><span class="ui-list__description">${hm(w.at)} 등록 · 뒷자리 ${w.phone}</span></span><span class="ui-list__actions">${state}</span></div></li>`;
+    return `<li><div class="ui-list__row"><span class="ui-list__leading app-ticket">${w.no}</span><span class="ui-list__body"><span class="ui-list__title">${esc(w.name)} · ${w.party}명</span><span class="ui-list__description">${meta([`${at(w.at, "time")} 등록`, `뒷자리 ${w.phone}`])}</span></span><span class="ui-list__actions">${state}</span></div></li>`;
   }
   /* 근무 직원 둘: 첫째는 공용 사진이 있으면 사진, 둘째는 늘 머리글자 아바타 */
   const staff = (() => { const f = window.SampleFaker.faker; f.seed(404); return [0, 1].map(() => f.person.lastName() + f.person.firstName()); })();
@@ -28,9 +32,9 @@ App.ready(() => {
   const restNarrow = W.waiting.length - Math.min(3, W.waiting.length);
   const restText = n => `외 ${F.number(n)}팀이 더 기다립니다`;
   $("hero-shot").innerHTML =
-    `<div class="ui-card app-shot__card app-hero__list"><div class="ui-card__head"><div><p class="ui-card__title">오늘 대기</p><div class="ui-card__meta">${esc(W.store.name)} · ${F.date(W.now)}</div></div>${W.waiting.length ? badge("info", `대기 ${F.number(W.waiting.length)}팀`) : badge("", "대기 없음")}</div>${W.waiting.length
+    `<div class="ui-card app-shot__card app-hero__list"><div class="ui-card__head"><div><p class="ui-card__title">오늘 대기</p><div class="ui-card__meta">${meta([esc(W.store.name), at(W.now)])}</div></div>${W.waiting.length ? badge("info", `대기 ${F.number(W.waiting.length)}팀`) : badge("", "대기 없음")}</div>${W.waiting.length
     ? `<ul class="ui-list ui-list--divided">${shown.map(waitRow).join("")}${restNarrow > 0 ? `<li class="app-hero__rest${rest > 0 ? "" : " app-narrow"}"><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__description">${rest > 0 ? `<span class="app-wide">${restText(rest)}</span>` : ""}<span class="app-narrow">${restText(restNarrow)}</span></span></span></div></li>` : ""}</ul><div class="ui-card__foot app-hero__foot"><span class="ui-cluster ui-cluster--item"><span class="ui-avatar-stack" role="group" aria-label="근무 중인 직원 2명"><span class="ui-avatar ui-avatar--sm" role="img" aria-label="직원 ${esc(staff[0])}" id="staff-0">${esc(staff[0].charAt(0))}</span><span class="ui-avatar ui-avatar--sm" role="img" aria-label="직원 ${esc(staff[1])}">${esc(staff[1].charAt(0))}</span></span><span class="ui-text ui-text--sm ui-text--muted">예상 대기 약 ${F.number(W.waitMinutes)}분</span></span><span class="ui-btn ui-btn--primary">다음 팀 부르기</span></div>`
-    : '<section class="ui-empty ui-empty--compact"><div class="ui-empty__mark"><i class="ui-icon" data-icon="users"></i></div><p class="ui-empty__title">아직 대기 손님이 없습니다</p><p class="ui-empty__text">손님이 카운터 태블릿에 전화번호를 넣으면 여기에 차례대로 쌓입니다.</p></section>'}</div><div class="ui-card app-shot__card app-sms">${W.waiting.length ? `<p class="app-sms__no">${sample.no}<small>번 차례</small></p>` : ""}<div class="ui-card__meta">${W.waiting.length ? `뒷자리 ${sample.phone} 손님이 받은 문자 · ${hm(W.now - 2 * 60000)}` : "손님이 받게 될 문자"}</div><p class="ui-text">${esc(fill(TEMPLATE, sample))}</p><p class="ui-text ui-text--sm ui-text--subtle">대기 취소: moa.example/c/${sample.no}</p></div>`;
+    : '<section class="ui-empty ui-empty--compact"><div class="ui-empty__mark"><i class="ui-icon" data-icon="users"></i></div><p class="ui-empty__title">아직 대기 손님이 없습니다</p><p class="ui-empty__text">손님이 카운터 태블릿에 전화번호를 넣으면 여기에 차례대로 쌓입니다.</p></section>'}</div><div class="ui-card app-shot__card app-sms">${W.waiting.length ? `<p class="app-sms__no">${sample.no}<small>번 차례</small></p>` : ""}<div class="ui-card__meta">${W.waiting.length ? meta([`뒷자리 ${sample.phone} 손님이 받은 문자`, at(W.now - 2 * 60000, "time")]) : "손님이 받게 될 문자"}</div><p class="ui-text">${esc(fill(TEMPLATE, sample))}</p><p class="ui-text ui-text--sm ui-text--subtle">대기 취소: moa.example/c/${sample.no}</p></div>`;
   $("hero-note").textContent = `「${plans[0].name}」 요금제는 카드 등록 없이 문자 월 ${F.number(plans[0].sms)}건까지 씁니다.`;
 
   /* ── 쓰는 순서: 단계를 넘기면 오른쪽 화면이 바뀐다 ── */
@@ -58,7 +62,7 @@ App.ready(() => {
     const name = full.charAt(0) + "*".repeat(Math.max(1, full.length - 2)) + full.charAt(full.length - 1);
     const DAY = 86400000, visit = Date.parse("2026-12-04T12:30:00+09:00");
     $("f1-who").textContent = `${name} · 4명 예약`;
-    $("f1-when").textContent = `방문 ${F.date(visit)} · 뒷자리 ${f.number.int({ min: 1000, max: 9999 })}`;
+    $("f1-when").innerHTML = meta([`방문 ${at(visit)}`, `뒷자리 ${f.number.int({ min: 1000, max: 9999 })}`]);
     const ev = [
       { at: visit - 2 * 60000, tone: "success", title: "도착", desc: "직원이 「도착」을 눌렀습니다." },
       { at: visit - 3600000, tone: "success", title: "1시간 전 알림 보냄", desc: "「12:30 예약 잊지 마세요. 늦으면 답장으로 알려 주세요.」" },

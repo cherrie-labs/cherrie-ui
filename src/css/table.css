@@ -122,6 +122,9 @@
 .ui-table tr:has(> .ui-table__nowrap) > :is(td, th).ui-table__primary { width: 100%; }
 /* 꺾지 않는 칸 글자: 주문 번호·코드처럼 붙임표에서 꺾이면 안 되는 값 */
 .ui-table__nowrap { white-space: nowrap; }
+/* 칸 안의 인라인 코드·날짜(time)·숫자 칸은 늘 한 줄이다. 「radius- / md」, 「10-17 / 09:12」, 「12 / 24」로 꺾이지 않는다.
+   열이 그 폭보다 좁아지지 않고, 모자라면 표가 가로로 밀린다 */
+.ui-table :is(td, th) code, .ui-table :is(td, th) time, .ui-table td.ui-table__num { white-space: nowrap; overflow-wrap: normal; }
 /* 꺾지 않는 칸 안의 태그 묶음도 한 줄로 둔다. 남는 폭을 가질 열이 있는 표에서 이 열은 내용 폭으로 줄어, 줄바꿈을 허용하면 태그가 세로로 쌓인다 */
 .ui-table__nowrap .ui-tag-group, .ui-table__nowrap.ui-tag-group { flex-wrap: nowrap; }
 /* 칸 안 글자 색: 상태를 글자색으로만 알리는 짧은 값(「주문 제작」·재고 0). ui-text--muted·--danger 는 본문 글자(copy-body)를 다시 정해

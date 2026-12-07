@@ -394,6 +394,7 @@
       "button.css",
       "code-block.css",
       "icon.css",
+      "prose.css",
       "zz-reduced-motion.css"
     ],
     "js": [
@@ -527,14 +528,17 @@
       "code-block.css",
       "copy-button.css",
       "icon.css",
+      "prose.css",
       "table.css",
       "zz-reduced-motion.css"
     ],
     "js": [
       "01-icons.js",
+      "code-block.js",
       "copy-button.js"
     ],
     "icons": [
+      "caret-down",
       "check",
       "copy",
       "trash"
@@ -745,12 +749,20 @@
       "do-dont.css",
       "icon.css",
       "kbd.css",
+      "prose.css",
       "tooltip.css",
       "zz-reduced-motion.css"
     ],
-    "js": [],
+    "js": [
+      "01-icons.js",
+      "code-block.js"
+    ],
     "icons": [
+      "caret-down",
+      "check",
       "check-circle",
+      "copy",
+      "trash",
       "x-circle"
     ]
   },
@@ -804,6 +816,7 @@
       "icon.css",
       "kbd.css",
       "page.css",
+      "prose.css",
       "segmented.css",
       "stack.css",
       "table.css",
@@ -814,6 +827,7 @@
       "01-icons.js",
       "02-format.js",
       "chart.js",
+      "code-block.js",
       "copy-button.js",
       "example.js",
       "segmented.js"
@@ -1110,11 +1124,13 @@
     ],
     "js": [
       "01-icons.js",
+      "code-block.js",
       "diagram-render.js",
       "markdown.js",
       "mermaid.js"
     ],
     "icons": [
+      "caret-down",
       "check",
       "copy",
       "trash",
@@ -1309,6 +1325,7 @@
       "breadcrumb.css",
       "button.css",
       "card.css",
+      "code-block.css",
       "dialog.css",
       "drawer.css",
       "field.css",
@@ -1331,6 +1348,7 @@
     "js": [
       "01-icons.js",
       "app-shell.js",
+      "code-block.js",
       "drawer.js",
       "mobile-nav.js",
       "sidebar.js",
@@ -1341,6 +1359,8 @@
       "arrow-left",
       "caret-down",
       "caret-right",
+      "check",
+      "copy",
       "list",
       "plus",
       "trash",
@@ -1693,6 +1713,7 @@
     "css": [
       "00-base.css",
       "app-shell.css",
+      "button.css",
       "code-block.css",
       "heading.css",
       "icon.css",
@@ -1706,10 +1727,13 @@
     ],
     "js": [
       "01-icons.js",
+      "code-block.js",
       "table-of-contents.js"
     ],
     "icons": [
       "caret-down",
+      "check",
+      "copy",
       "trash"
     ]
   },
@@ -1943,6 +1967,7 @@
     ],
     "js": [
       "01-icons.js",
+      "code-block.js",
       "mobile-nav.js",
       "table-of-contents.js",
       "top-nav.js"
@@ -1952,6 +1977,8 @@
       "arrow-right",
       "caret-down",
       "caret-right",
+      "check",
+      "copy",
       "image",
       "list",
       "magnifying-glass",
@@ -2219,6 +2246,7 @@
       "stat.css",
       "status-bar.css",
       "table.css",
+      "text.css",
       "zz-reduced-motion.css"
     ],
     "js": [
@@ -2551,6 +2579,7 @@
       "app-shell.js",
       "calendar.js",
       "chart.js",
+      "code-block.js",
       "drawer.js",
       "list.js",
       "segmented.js",
@@ -2563,8 +2592,11 @@
       "arrow-left",
       "arrow-u-up-left",
       "arrow-u-up-right",
+      "caret-down",
       "caret-left",
       "caret-right",
+      "check",
+      "copy",
       "download-simple",
       "eye-slash",
       "file",
@@ -2852,18 +2884,28 @@
   "Text": {
     "css": [
       "00-base.css",
+      "button.css",
       "card.css",
       "cluster.css",
       "code-block.css",
       "field.css",
+      "icon.css",
+      "prose.css",
       "table.css",
       "text.css",
       "zz-reduced-motion.css"
     ],
     "js": [
-      "02-format.js"
+      "01-icons.js",
+      "02-format.js",
+      "code-block.js"
     ],
-    "icons": []
+    "icons": [
+      "caret-down",
+      "check",
+      "copy",
+      "trash"
+    ]
   },
   "TextField": {
     "css": [
@@ -2955,17 +2997,26 @@
       "button.css",
       "cluster.css",
       "code-block.css",
+      "icon.css",
       "list.css",
+      "prose.css",
       "table.css",
       "text.css",
       "timestamp.css",
       "zz-reduced-motion.css"
     ],
     "js": [
+      "01-icons.js",
       "02-format.js",
+      "code-block.js",
       "timestamp.js"
     ],
-    "icons": []
+    "icons": [
+      "caret-down",
+      "check",
+      "copy",
+      "trash"
+    ]
   },
   "Toast": {
     "css": [

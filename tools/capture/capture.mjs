@@ -6,7 +6,7 @@ import http from 'node:http';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
-import { audit, auditLayout, auditPage, auditNarrow, PAGE_GATES, NARROW_GATES } from './audit.mjs';
+import { audit, auditLayout, auditPage, auditNarrow, auditWrap, PAGE_GATES, NARROW_GATES, WRAP_WARNINGS } from './audit.mjs';
 import { loadLayoutTokens, bundleClasses, componentReadmes } from './layout-tokens.mjs';
 import { eagerImagesInit, loadImages } from './images.mjs';
 import { pixelHashes, findRepeat, widthCheck } from './image-check.mjs';
@@ -82,6 +82,8 @@ const layoutTokens = await loadLayoutTokens(root);
 // 나머지 판정은 끝까지 경고다. --page-advisory 를 주면 관문도 경고로만 남는다
 report.page = { strict: !options.pageAdvisory, conditions: ['light-1200', 'light-700', 'light-390'], previewConditions: ['light-1200', 'light-390'], previewChecks: ['절 안 시작선(관문)', '시작선 수(경고)'], gates: PAGE_GATES, warnings: 0, gateWarnings: 0, byCategory: {}, bySite: {}, skipped: 0, checkedCaptures: 0 };
 report.layout = { strict: !!options.layoutStrict, conditions: ['light-1200: all five checks', 'light-390: control-height only'], tokens: layoutTokens, warnings: 0, byCategory: {}, checkedCaptures: 0, textMethod: 'Range.getClientRects() first visual line; multi-line list body group box; native input content-box approximation', scope: 'pv-* layout branches excluded; nested ui-* component starts a fresh scope', notes: ['닫힌 상태와 상호작용 뒤 상태는 검사하지 않습니다.', '텍스트 Range 상자는 글꼴 메트릭 상자이며 실제 잉크 윤곽과 다를 수 있습니다.', 'calc/auto 및 토큰에서 1px 차이는 눈금 밖(계산) 후보로 분류합니다. 원인 확정은 CSS 확인이 필요합니다.'] };
+// 줄바꿈 단위 검사(auditWrap): 모든 화면의 밝음 세 폭. 「낱말 안 줄바꿈」·「감긴 마지막 줄」(글 문단) 둘 다 경고다
+report.wrap = { conditions: ['light-*'], judgments: WRAP_WARNINGS, warnings: 0, byCategory: {}, checkedCaptures: 0 };
 const pageOptions = { spacing: layoutTokens.spacing, classes: [] };
 const PREVIEW_PAGE_CHECKS = ['절 안 시작선', '시작선 수'], PREVIEW_PAGE_GATES = ['절 안 시작선'];
 // 예시 틀(Example) 막대의 조작 묶음(테마·폭 분할 선택, 코드, 복사)이 찍은 그림에 실제로 그려졌는지 본다.
@@ -334,6 +336,7 @@ try {
         }
         // 좁은 폭 검사(칸 넘침·누름 높이·390px 수렴)는 부품 미리보기와 샘플 사이트의 밝음 모든 폭에서 잰다. 셋 모두 관문이라 걸리면 실패다(item.failures 의 'narrow')
         if (job.theme === 'light') item.narrow = await page.evaluate(auditNarrow, { preview: !sample });
+        if (job.theme === 'light') item.wrap = await page.evaluate(auditWrap);
         // 아래 막대 옮기기는 검사가 끝난 뒤에 한다. 먼저 옮기면 sticky 막대가 쪽 흐름의 형제로 바뀌어
         // 쪽 검사가 실제 화면에 없는 간격(막대 위 31px)을 결함으로 잡았다(Sample-store-product 390)
         if (!overlays.length) { await page.evaluate(scrollHome); item.shot.bottomBars = await page.evaluate(dropBottomBars); }
@@ -445,7 +448,7 @@ try {
       if (item.narrow?.warnings.length) item.failures.push('narrow');
       item.passed = !item.failures.length;
       report.captures.push(item);
-      console.log(`${report.captures.length}/${names.length * conditions.length} ${job.name} ${job.id}: ${item.passed ? 'PASS' : item.failures.join(', ')}${item.comparison?.changed ? ' 바뀜' : ''}${item.layout?.warnings.length ? ' · 간격/정렬 경고 '+item.layout.warnings.length : ''}${item.page?.warnings.length ? ' · 쪽 경고 '+item.page.warnings.length+'(관문 '+item.page.warnings.filter(w=>w.gate).length+')' : ''}`);
+      console.log(`${report.captures.length}/${names.length * conditions.length} ${job.name} ${job.id}: ${item.passed ? 'PASS' : item.failures.join(', ')}${item.comparison?.changed ? ' 바뀜' : ''}${item.layout?.warnings.length ? ' · 간격/정렬 경고 '+item.layout.warnings.length : ''}${item.page?.warnings.length ? ' · 쪽 경고 '+item.page.warnings.length+'(관문 '+item.page.warnings.filter(w=>w.gate).length+')' : ''}${item.wrap?.warnings.length ? ' · 줄바꿈 경고 '+item.wrap.warnings.length : ''}`);
     }
   }
   await Promise.all(Array.from({ length: jobs }, run));
@@ -503,6 +506,11 @@ for (const c of report.captures) if (c.narrow) {
   report.narrow.warnings += c.narrow.warnings.length;
   for (const w of c.narrow.warnings) report.narrow.byCategory[w.category] = (report.narrow.byCategory[w.category] || 0) + 1;
 }
+for (const c of report.captures) if (c.wrap) {
+  report.wrap.checkedCaptures++;
+  report.wrap.warnings += c.wrap.warnings.length;
+  for (const w of c.wrap.warnings) report.wrap.byCategory[w.category] = (report.wrap.byCategory[w.category] || 0) + 1;
+}
 for (const c of report.captures) if (c.layout) {
   report.layout.checkedCaptures++;
   report.layout.warnings += c.layout.warnings.length;
@@ -540,12 +548,13 @@ function layoutHTML(c) {
   return narrowHTML + layoutBody(c);
 }
 function layoutBody(c) {
-  const pageHTML = !c.page ? '' : !c.page.warnings.length ? '<p>쪽 경고 0</p>' : `<details><summary>쪽 경고 ${c.page.warnings.length}(관문 ${c.page.warnings.filter(w=>w.gate).length})</summary><ol>${c.page.warnings.map(w=>`<li><strong>${escape(w.category)}</strong>${w.gate?' · 관문':''} · ${escape(w.message)}<br><code>${escape(w.selector)}</code></li>`).join('')}</ol></details>`;
+  const wrapHTML = !c.wrap?.warnings.length ? '' : `<details><summary>줄바꿈 경고 ${c.wrap.warnings.length}</summary><ol>${c.wrap.warnings.map(w=>`<li><strong>${escape(w.category)}</strong> · ${escape(w.message)}<br><code>${escape(w.selector)}</code></li>`).join('')}</ol></details>`;
+  const pageHTML = wrapHTML + (!c.page ? '' : !c.page.warnings.length ? '<p>쪽 경고 0</p>' : `<details><summary>쪽 경고 ${c.page.warnings.length}(관문 ${c.page.warnings.filter(w=>w.gate).length})</summary><ol>${c.page.warnings.map(w=>`<li><strong>${escape(w.category)}</strong>${w.gate?' · 관문':''} · ${escape(w.message)}<br><code>${escape(w.selector)}</code></li>`).join('')}</ol></details>`);
   if (!c.layout) return pageHTML;
   if (!c.layout.warnings.length) return '<p>간격·정렬 경고 0</p>' + pageHTML;
   return pageHTML + `<details><summary>간격·정렬 경고 ${c.layout.warnings.length}</summary><p><a href="${escape(c.layout.annotated)}">빨간 상자 전체 캡처</a></p><ol>${c.layout.warnings.map(w=>`<li><strong>${escape(w.category)}</strong> · ${escape(w.message)}<br><code>${escape(w.classes || w.selector)}</code> · <a href="${escape(w.crop)}" target="_blank">빨간 상자로 확대</a><details><summary>확대 캡처 보기</summary><iframe loading="lazy" title="${escape(w.category+' '+w.classes)}" src="${escape(w.crop)}" width="100%" height="220"></iframe></details><details><summary>위치·실측값</summary><pre>${escape(JSON.stringify(w,null,2))}</pre></details></li>`).join('')}</ol></details>`;
 }
 const cards = names.map(name => `<section><h2>${escape(name)}</h2>${samples.has(name) ? `<p><code>${escape(samples.get(name).url)}</code> ${escape(samples.get(name).note)}</p>` : ''}<div class="grid">${report.captures.filter(c=>c.component===name).map(c=>`<article class="${c.passed?'pass':'fail'}"><h3>${escape(c.condition)} · ${c.passed?'통과':'실패'}</h3><p>${escape(c.failures.join(', '))}${c.comparison ? c.comparison.error ? ' · 비교 불가' : ` · ${c.comparison.percent.toFixed(3)}% ${c.comparison.changed?'바뀜':'동일 범위'}` : ''}</p><a href="${escape(c.image)}"><img loading="lazy" src="${escape(c.image)}" alt="${escape(name+' '+c.condition)}"></a>${layoutHTML(c)}<details><summary>검사 상세</summary><pre>${escape(JSON.stringify({failures:c.failures,consoleErrors:c.consoleErrors,pageErrors:c.pageErrors,captureError:c.captureError,audit:c.audit,narrow:c.narrow,layout:c.layout,comparison:c.comparison,networkFailures:c.networkFailures},null,2))}</pre></details></article>`).join('')}</div></section>`).join('');
 await fs.writeFile(path.join(out,'index.html'), `<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Armatura 화면 캡처 검사</title><style>body{margin:24px;font:14px/1.5 system-ui;background:#eee;color:#222}section{margin:32px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}article{padding:12px;background:white;border:2px solid #398044;min-width:0}.fail{border-color:#b42318}h3,p{margin:4px 0 8px}img{display:block;width:100%;max-height:500px;object-fit:contain;object-position:top;background:#ddd}pre{overflow:auto;max-height:500px;font-size:12px}@media(max-width:600px){body{margin:8px}.grid{gap:6px}article{padding:6px}}</style><h1>Armatura 화면 캡처 검사</h1><p>${escape(report.startedAt)} · Chrome ${escape(report.browser)} · 전체 ${report.summary.total}, 통과 ${report.summary.passed}, 실패 ${report.summary.failed}, 바뀜 ${report.summary.changed} · 간격·정렬 경고 ${report.layout.warnings}${report.layout.strict?' (실패 판정)':' (참고)'} · 쪽 경고 ${report.page.warnings}(관문 ${report.page.gateWarnings}${report.page.strict?', 관문은 실패 판정':', 참고'})</p><p><a href="report.json">report.json</a> · 각 행의 왼쪽은 밝음, 오른쪽은 어두움입니다. 첫 행은 1200px, 둘째 행은 390px입니다.</p><ul>${report.notes.map(n=>`<li>${escape(n)}</li>`).join('')}</ul>${cards}</html>`);
-console.log(JSON.stringify({ output: out, ...report.summary, layout: report.layout, narrow: report.narrow, page: { strict: report.page.strict, warnings: report.page.warnings, gateWarnings: report.page.gateWarnings, byCategory: report.page.byCategory, bySite: Object.fromEntries(Object.entries(report.page.bySite).map(([k,v])=>[k,{ warnings: v.warnings, gateWarnings: v.gateWarnings }])) } }, null, 2));
+console.log(JSON.stringify({ output: out, ...report.summary, layout: report.layout, narrow: report.narrow, wrap: { warnings: report.wrap.warnings, byCategory: report.wrap.byCategory }, page: { strict: report.page.strict, warnings: report.page.warnings, gateWarnings: report.page.gateWarnings, byCategory: report.page.byCategory, bySite: Object.fromEntries(Object.entries(report.page.bySite).map(([k,v])=>[k,{ warnings: v.warnings, gateWarnings: v.gateWarnings }])) } }, null, 2));
 process.exitCode = report.summary.failed ? 1 : 0;

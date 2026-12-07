@@ -34,8 +34,9 @@ App.boot((data, view) => {
       c.textContent = n; c.hidden = !n; c.setAttribute("aria-label", `${n}건`);
     });
     const up = of("upcoming");
-    document.getElementById("desc").textContent = up.length
-      ? `다가오는 예약 ${up.length}건, 가장 가까운 예약은 ${App.dayWord(up[0].date, data.TODAY)} ${App.when(up[0].date, up[0].time)}입니다.`
+    // 날짜·시각은 <time>으로 한 덩어리다(「12- / 05(토)」로 갈리지 않는다)
+    document.getElementById("desc").innerHTML = up.length
+      ? `다가오는 예약 ${up.length}건, 가장 가까운 예약은 ${App.dayWord(up[0].date, data.TODAY)} <time datetime="${up[0].date}T${up[0].time}">${App.when(up[0].date, up[0].time)}</time>입니다.`
       : "다가오는 예약이 없습니다.";
     document.getElementById("panel-upcoming").innerHTML = upcomingPanel(up);
     document.getElementById("panel-past").innerHTML = pastPanel(of("past"));
@@ -45,7 +46,7 @@ App.boot((data, view) => {
 
   function item(m, extra, actions) {
     const l = m.item;
-    return `<article class="ui-card" aria-labelledby="h-${m.rid}"><div class="app-booking">${App.photo(l.photo, l.name, "1-1")}<div class="ui-stack ui-stack--item"><h3 class="ui-card__title" id="h-${m.rid}"><a class="ui-link" href="detail.html?id=${l.id}&date=${m.date}">${esc(l.name)}</a></h3><p class="ui-text ui-text--tabular">${App.span(m.slot)} · ${m.people}명</p><p class="ui-text ui-text--sm ui-text--muted">${esc(l.place)} · 예약 번호 ${m.rid}</p></div><div class="app-booking__aside">${extra ? `<div class="ui-cluster ui-cluster--item">${extra}</div>` : ""}<p class="ui-text ui-text--strong ui-text--tabular">${App.won(m.amount.total)}</p>${actions ? `<div class="ui-cluster ui-cluster--16">${actions}</div>` : ""}</div></div></article>`;
+    return `<article class="ui-card" aria-labelledby="h-${m.rid}"><div class="app-booking">${App.photo(l.photo, l.name, "1-1")}<div class="ui-stack ui-stack--item"><h3 class="ui-card__title" id="h-${m.rid}"><a class="ui-link" href="detail.html?id=${l.id}&date=${m.date}">${esc(l.name)}</a></h3><p class="ui-text ui-text--tabular ui-text--meta"><span>${App.day(m.slot.date)}</span><span>${App.hours(m.slot)}</span><span>${m.people}명</span></p><p class="ui-text ui-text--sm ui-text--muted ui-text--meta"><span>${esc(l.place)}</span><span>예약 번호 ${m.rid}</span></p></div><div class="app-booking__aside">${extra ? `<div class="ui-cluster ui-cluster--item">${extra}</div>` : ""}<p class="ui-text ui-text--strong ui-text--tabular">${App.won(m.amount.total)}</p>${actions ? `<div class="ui-cluster ui-cluster--16">${actions}</div>` : ""}</div></div></article>`;
   }
 
   function upcomingPanel(up) {

@@ -115,7 +115,7 @@
     if (!list.length) return '<span class="ui-text ui-text--sm ui-text--subtle">검사 안 함</span>';
     const mins = D.themes.map(th => th.id).map(t => ({ t, min: list.reduce((a, b) => b[t] < a[t] ? b : a) }));
     const others = Array.from(new Set(mins.map(m => m.min.other)));
-    return `<div class="ui-stack ui-stack--4"><span class="ui-cluster ui-cluster--12">${mins.map(({ t, min }) => `<span class="app-contrast"><span class="ui-text ui-text--caption ui-text--subtle">${THEME_KO[t]}</span> <span class="app-mono">${ratio(min[t])}</span>${min[t] < min.need ? ' <span class="ui-badge ui-badge--danger"><span class="ui-badge__dot"></span>미달</span>' : ""}</span>`).join("")}</span><span class="ui-table__sub">${others.map(esc).join(" · ")} ${c.contrast.length ? "위" : "글자"} · 기준 ${mins[0].min.need}</span></div>`;
+    return `<div class="ui-stack ui-stack--4"><span class="ui-cluster ui-cluster--12">${mins.map(({ t, min }) => `<span class="app-contrast"><span class="ui-text ui-text--caption ui-text--subtle">${THEME_KO[t]}</span> <span class="app-mono">${ratio(min[t])}</span>${min[t] < min.need ? ' <span class="ui-badge ui-badge--danger"><span class="ui-badge__dot"></span>미달</span>' : ""}</span>`).join("")}</span><span class="ui-table__sub">${S.meta([`${others.map(n => `<span class="ui-table__nowrap">${esc(n)}</span>`).join(", ")} ${c.contrast.length ? "위" : "글자"}`, `기준 ${mins[0].min.need}`])}</span></div>`;
   }
   function reverseMap() {
     const r = {};
@@ -355,7 +355,7 @@
         /* 견본은 토큰 변수로 그린다. 599px 이하 화면에서는 토큰의 좁은 폭 값(narrow)으로 줄어, 휴대폰에서 보는 견본이 실제 크기와 같다 */
         const style = `font-family: var(--font-${g.family}); font-size: var(--type-${s.name}-size, ${s.fontSize}); line-height: var(--type-${s.name}-line, ${s.lineHeight}); font-weight: ${s.fontWeight}${s.letterSpacing ? `; letter-spacing: ${s.letterSpacing}` : ""}`;
         /* 견본 아래에 쓰임을 둔다. 스타일 값(띄어쓰기 있음)이 이름 열에서 꺾이지 않게 이름 열은 꺾지 않는다 */
-        return [H(nameCell(s.name, `type-${s.name}`, `--type-${s.name}`, `<span class="app-mono">${esc(spec)}</span>`)), H(`<span class="app-specimen" style="${esc(style)}">${esc(s.sample)}</span><span class="ui-table__sub app-type-usage">${inline(s.usage || "")}</span>`)];
+        return [H(nameCell(s.name, `type-${s.name}`, `--type-${s.name}`, `<span class="app-mono">${esc(spec)}</span>`)), H(`<span class="app-specimen" style="${esc(style)}">${S.dotList(s.sample) ? S.meta(S.dotList(s.sample).map(esc)) : esc(s.sample)}</span><span class="ui-table__sub app-type-usage">${inline(s.usage || "")}</span>`)];
       }), { cls: "app-type-table", nowrap: i => i === 0 }), { raw: true, count: g.styles.length })).join("");
     view.innerHTML = wrap(S.pageHead("글자", headDesc("type")),
       newTokens("type", { id: "s-new", demo: DEMO }) +
@@ -628,7 +628,7 @@
     const fixed = o.width ? ` data-width-value="${esc(o.width)}" data-widths="off"` : "";
     const src = `../../../components/${e.component}/preview.html?example=${encodeURIComponent(e.name)}`;
     const names = e.shape ? e.shape.classes.concat(e.shape.attrs) : [];
-    const note = [e.note ? inline(e.note.replace(/[.。]?$/, ".")) : "", names.length ? `이 모양을 만드는 클래스·속성: ${names.map(n => `<code class="ui-code">${esc(n)}</code>`).join(" · ")}` : ""].filter(Boolean).join(" ");
+    const note = [e.note ? inline(e.note.replace(/[.。]?$/, ".")) : "", names.length ? `이 모양을 만드는 클래스·속성: ${names.map(n => `<code class="ui-code">${esc(n)}</code>`).join(", ")}` : ""].filter(Boolean).join(" ");
     return `<figure class="ui-example" data-ui="example" data-src="${esc(src)}"${fixed}><figcaption class="ui-example__bar"><p class="ui-example__title">${esc(`${e.component} · ${o.title || e.title}`)}</p></figcaption>${(o.note || note) ? `<p class="ui-example__note">${o.note ? inline(o.note) : note}</p>` : ""}${e.source ? `<template class="ui-example__source">${e.source}</template>` : ""}</figure>`;
   }
 
@@ -654,7 +654,7 @@
     const rows = data.spacing.tokens.map(t => {
       const w = /^var\(/.test(t.value) ? t.value : `var(--${t.name})`;
       const roles = pointing(t.name);
-      return [H(nameCell(t.name)), H(valueCell(t.value)), H(`<span class="app-bar" style="--_w: ${esc(w)}" aria-hidden="true"></span>`), H(`${inline(t.usage || "")}${roles.length ? `<span class="ui-table__sub">가리키는 역할: ${roles.map(n => `<a class="ui-link" href="#token-${esc(n)}"><code class="ui-code">${esc(n)}</code></a>`).join(" · ")}</span>` : ""}`)];
+      return [H(nameCell(t.name)), H(valueCell(t.value)), H(`<span class="app-bar" style="--_w: ${esc(w)}" aria-hidden="true"></span>`), H(`${inline(t.usage || "")}${roles.length ? `<span class="ui-table__sub">가리키는 역할: ${roles.map(n => `<a class="ui-link" href="#token-${esc(n)}"><code class="ui-code">${esc(n)}</code></a>`).join(", ")}</span>` : ""}`)];
     });
     const scale = S.section("s-scale", "원시 눈금", `${muted(inline("역할이 가리키는 원시 간격이다. 화면을 조립하는 CSS는 역할을 읽고, 원시 값은 부품 안쪽의 고정 치수(배지 안쪽, 메뉴 항목 높이)에만 직접 쓴다. `space-16` 이상을 직접 쓰면 정적 검사의 「역할 건너뛰기」 경고다. 「쓰임」은 부품 안에서 직접 쓰는 자리이고, 아랫줄은 그 값을 가리키는 밀도 역할이다."))}${data.spacing.note ? muted(inline(data.spacing.note)) : ""}${tokenTable("간격 단계", ["토큰", "값", "막대", "쓰임"], rows, { narrow: i => i === 0 ? "title" : i === 1 ? "end" : i === 2 ? "hide" : "block" })}`, { count: data.spacing.tokens.length });
     if (!data.density || !Array.isArray(data.density.roles)) {
@@ -719,7 +719,7 @@
     /* 재생 칸(단추 + 견본 트랙 128)이 넓어, 1200px 본문(608)에서 쓰임 열 최소 폭(160)을 지키면 표가 가로로 밀린다. 남는 폭 열을 두지 않는다 */
     const free = { primary: null };
     const dur = tokenTable("움직임 길이", ["토큰", "값", "재생", "쓰임"], data.duration.tokens.map(t => [H(nameCell(t.name)), H(valueCell(t.value)), H(demo("track", `--_d: var(--${t.name}); --_e: var(--ease-smooth-out)`, t.name)), t.usage]), Object.assign({ narrow: nn, auditSkip: playSkip }, free));
-    const ease = tokenTable("움직임 곡선", ["토큰", "값", "재생", "쓰임"], data.easing.tokens.map(t => [H(nameCell(t.name)), H(`<span class="app-mono app-usage">${esc(t.value)}</span>`), H(demo("track", `--_d: var(--duration-very-slow); --_e: var(--${t.name})`, t.name)), t.usage]), Object.assign({ narrow: i => i === 0 ? "title" : "block", auditSkip: playSkip }, free));
+    const ease = tokenTable("움직임 곡선", ["토큰", "값", "재생", "쓰임"], data.easing.tokens.map(t => [H(nameCell(t.name)), H(`<span class="app-mono app-usage">${esc(t.value).split(" ").map(p => `<span class="app-nw">${p.replace("(", "<wbr>(")}</span>`).join(" ")}</span>`), H(demo("track", `--_d: var(--duration-very-slow); --_e: var(--${t.name})`, t.name)), t.usage]), Object.assign({ narrow: i => i === 0 ? "title" : "block", auditSkip: playSkip }, free));
     const kindDemo = { distance: "rise", scale: "grow", blur: "focus" };
     const small = ["distance", "scale", "blur"].map(k => {
       const label = { distance: "거리", scale: "크기 비율", blur: "흐림" }[k];
@@ -768,7 +768,7 @@
         grid.innerHTML = A.emptyState({ compact: true, icon: "magnifying-glass", title: `「${q.value.trim()}」와 맞는 결과가 없다`, text: "검색어를 바꾼다.", action: '<button type="button" class="ui-btn ui-btn--secondary" data-clear>검색어 지우기</button>' });
         return;
       }
-      grid.innerHTML = `<ul class="ui-grid ui-grid--auto ui-grid--gap-12 app-icon-grid" style="--_min: 152px">${list.map(i => {
+      grid.innerHTML = `<ul class="ui-grid ui-grid--auto ui-grid--gap-12 app-icon-grid" style="--_min: 152px" data-audit-skip="낱말 안 줄바꿈: 아이콘 이름(magnifying-glass-minus)이 칸 폭보다 길어 붙임표에서 꺾는다. 이름을 자르지 않고 다 보인다">${list.map(i => {
         const has = i.weights.indexOf(weight) >= 0;
         return `<li class="ui-card ui-card--compact app-icon-cell"><span class="app-icon-cell__glyph">${has ? `<i class="ui-icon ${sizeCls[size] || ""}" data-icon="${esc(i.name)}"${weight !== "regular" ? ` data-weight="${weight}"` : ""}></i>` : '<span class="ui-text ui-text--caption ui-text--subtle">이 굵기 없음</span>'}</span>${S.copyName(i.name, i.name)}<span class="ui-text ui-text--caption ui-text--subtle">${i.components.length ? `부품 ${i.components.length}개` : "부품에서 안 씀"}</span></li>`;
       }).join("")}</ul>`;
@@ -839,9 +839,9 @@
       const all = sitesOnly || hit.length === s.pages.length;
       /* 링크는 그 사이트 첫 쪽(index.html)이 경우에 들면 첫 쪽, 아니면 든 쪽 가운데 첫째로 간다 */
       const first = hit.find(p => p.file === "index.html") || hit[0];
-      out.push(`<a class="ui-link" data-sample-link href="${esc(siteLink(s, first.file))}">${esc(s.name)}</a>${all ? "" : ` <span class="ui-text ui-text--subtle">${esc(hit.length > 3 ? `쪽 ${hit.length}개` : hit.map(p => p.file.replace(/\.html$/, "")).join(" · "))}</span>`}`);
+      out.push(`<a class="ui-link" data-sample-link href="${esc(siteLink(s, first.file))}">${esc(s.name)}</a>${all ? "" : ` <span class="ui-text ui-text--subtle">${esc(hit.length > 3 ? `쪽 ${hit.length}개` : hit.map(p => p.file.replace(/\.html$/, "")).join(", "))}</span>`}`);
     });
-    return out.length ? out.join(" · ") : '<span class="ui-text ui-text--subtle">—</span>';
+    return out.length ? S.meta(out) : '<span class="ui-text ui-text--subtle">—</span>';
   }
   function framesTables() {
     const frames = [

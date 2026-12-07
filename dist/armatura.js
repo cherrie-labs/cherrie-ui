@@ -3552,6 +3552,26 @@ window.Armatura = Armatura;
     return esc(text);
   }
 
+  /* 인라인 코드 칩 뒤 글자 묶기: 칩(ui-code, 글 속 code)은 줄 안 상자라 브라우저가 그 앞뒤를 줄바꿈 자리로 본다.
+     그래서 「surface / ,」, 「TopNav / 의」처럼 칩 바로 뒤에 붙은 쉼표·조사가 다음 줄 첫머리로 떨어질 수 있다.
+     칩(칩 하나만 담은 링크면 그 링크)과 바로 뒤에 붙은 글자 조각(다음 빈칸까지)을 .ui-code-glue 로 감싼다. 이미 감쌌으면 두지 않는다 */
+  function glueCode(code) {
+    if (code.closest("pre, .ui-code-glue")) return;
+    const p = code.parentElement;
+    const host = p && p.localName === "a" && p.children.length === 1 && p.textContent.trim() === code.textContent.trim() ? p : code;
+    if (host.parentElement && host.parentElement.classList.contains("ui-code-glue")) return;
+    const next = host.nextSibling;
+    if (!next || next.nodeType !== 3) return;
+    const m = /^\S+/.exec(next.nodeValue);
+    if (!m) return;
+    if (m[0].length < next.nodeValue.length) next.splitText(m[0].length);
+    const span = document.createElement("span");
+    span.className = "ui-code-glue";
+    host.before(span);
+    span.append(host, next);
+  }
+  Armatura.register("code-glue", glueCode, { selector: ".ui-code, .ui-prose :not(pre) > code" });
+
   Armatura.register("code-block", root => {
     const pre = root.querySelector("pre");
     if (!pre) return;

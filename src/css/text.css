@@ -21,6 +21,19 @@
 .ui-text--clamp-2 { -webkit-line-clamp: 2; line-clamp: 2; }
 .ui-text--clamp-3 { -webkit-line-clamp: 3; line-clamp: 3; }
 
+/* 메타 줄: 글쓴이·시각·조회 수처럼 가운뎃점으로 잇는 짧은 항목들. 항목마다 요소 하나(span)로 감싼다.
+   항목은 줄에 남은 폭이 모자라면 통째로 다음 줄로 넘어간다(「담당 / 선이안」으로 갈리지 않는다). 한 줄 폭보다 긴 항목만 그 안에서 낱말 단위로 꺾인다.
+   가운뎃점은 모든 항목 앞(::before)의 --_dot 폭 칸에 그린다. 줄은 그 폭만큼 시작선 왼쪽으로 내밀고(margin) 내민 띠를 잘라(clip-path) 숨기므로,
+   줄 첫머리 항목의 점은 보이지 않고 줄 끝에 「·」가 매달리지도 않는다. 글자는 시작선에서 시작한다. 점은 화면 낭독기가 읽지 않는다 */
+.ui-text--meta {
+  --_dot: var(--space-16);
+  display: flex; flex-wrap: wrap; align-items: baseline; min-width: 0;
+  margin-inline-start: calc(-1 * var(--_dot));
+  clip-path: inset(calc(-1 * var(--space-8)) calc(-1 * var(--space-8)) calc(-1 * var(--space-8)) calc(var(--_dot) - var(--space-4)));
+}
+.ui-text--meta > * { position: relative; min-width: 0; max-width: 100%; padding-inline-start: var(--_dot); }
+.ui-text--meta > *::before { content: "·" / ""; display: inline-block; width: var(--_dot); margin-inline-start: calc(-1 * var(--_dot)); text-align: center; color: var(--text-3); }
+
 /* 숫자 */
 .ui-text--tabular { font-variant-numeric: tabular-nums; }
 

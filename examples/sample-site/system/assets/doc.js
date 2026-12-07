@@ -28,9 +28,11 @@
     return CLASS_OF[n] || BLOCK_OF[n.replace(/[-*]+$/, "").split(/__|--/)[0]] || "";
   }
 
+  /* 빈칸이 든 코드(「<html data-width="read">」)는 빈칸에서만 꺾는다. 표 칸의 코드는 한 줄(table.css)이라 그대로면 표를 민다 */
+  function spaced(c) { return c.includes(" ") ? c.split(" ").map(p => `<span class="app-nw">${p}</span>`).join(" ") : c; }
   function codeSpan(c, plain) {
     const raw = c.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/&quot;/g, '"');
-    const tag = `<code class="ui-code">${c}</code>`;
+    const tag = `<code class="ui-code">${spaced(c)}</code>`;
     if (plain) return tag;
     if (COMP.has(raw)) return `<a class="ui-link" href="${esc(A.frame.componentHref(raw))}">${tag}</a>`;
     if (DOC_PAGES[raw]) return `<a class="ui-link" href="${esc(A.frame.href(DOC_PAGES[raw]))}">${tag}</a>`;
@@ -58,9 +60,17 @@
     });
     if (!plain) t = t.replace(/(^|[\s(])(https?:\/\/[^\s)<]+)/g, (_, pre, url) => { links.push(`<a class="ui-link app-url" href="${url}">${url} ↗</a>`); return `${pre}\u0001${links.length - 1}\u0001`; });
     t = t.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    // 글 속 날짜(2026-12-07)는 <time>으로 한 덩어리다. 붙임표에서 「2026- / 12-07」로 갈리지 않는다
+    // 꼴: 2026-12-07 · 2026-10-17 14:20 · 10-17 14:20 · 10-17(달 01~12). 연도가 있으면 datetime 을 단다
+    t = t.replace(/(^|[^\w/.-])((\d{4})-(\d{2}-\d{2})(?: (\d{2}:\d{2}))?|(?:0[1-9]|1[0-2])-[0-3]\d(?: \d{2}:\d{2})?)(?![\w:-])/g,
+      (m, pre, all, y, md, hm) => `${pre}<time${y ? ` datetime="${y}-${md}${hm ? `T${hm}` : ""}"` : ""}>${all}</time>`);
     return t.replace(/\u0001(\d+)\u0001/g, (_, i) => links[i]).replace(/\u0000(\d+)\u0000/g, (_, i) => codeSpan(codes[i], plain));
   }
   function plain(s) { return inline(s, { plain: true }); }
+
+  const meta = A.meta, dotList = A.dotList;
+  /* 표 칸 글: 항목 목록이면 메타 줄, 아니면 글 한 줄 */
+  function cell(s) { const parts = dotList(s); return parts ? meta(parts.map(p => inline(p))) : inline(s || ""); }
 
   /* file: 머리줄의 파일 이름(고정폭) · label: 파일 이름이 아닌 머리줄 글(본문 글꼴, CodeBlock 의 data-lang-label) */
   function codeBlock(text, lang, file, label) {
@@ -80,7 +90,7 @@
     const cls = c => c ? ` class="${c}"` : "";
     const row = r => r.detail != null
       ? `<tr class="ui-table__detail" id="${esc(r.id)}" hidden><td colspan="${head.length}">${r.detail}</td></tr>`
-      : `<tr${r.attrs || ""}>${(r.cells || r).map((c, i) => `<td data-narrow="${narrow(i)}"${narrow(i) === "block" && label(i) ? ` data-label="${esc(label(i))}"` : ""}${cls(tdCls(i))}>${c && c.html != null ? c.html : inline(c || "")}</td>`).join("")}</tr>`;
+      : `<tr${r.attrs || ""}>${(r.cells || r).map((c, i) => `<td data-narrow="${narrow(i)}"${narrow(i) === "block" && label(i) ? ` data-label="${esc(label(i))}"` : ""}${cls(tdCls(i))}>${c && c.html != null ? c.html : cell(c)}</td>`).join("")}</tr>`;
     return `<div class="ui-table-wrap ui-table-wrap--stack${o.wrapClass ? ` ${o.wrapClass}` : ""}"${o.auditSkip ? ` data-audit-skip="${esc(o.auditSkip)}"` : ""}><table class="ui-table ui-table--stack app-doc-table${o.cls ? ` ${o.cls}` : ""}">${o.caption ? `<caption class="ui-sr-only">${esc(o.caption)}</caption>` : ""}<thead><tr>${head.map((h, i) => `<th scope="col"${cls(thCls(i))}>${h.html != null ? h.html : (h ? inline(h) : '<span class="ui-sr-only">항목</span>')}</th>`).join("")}</tr></thead><tbody>${rows.map(row).join("")}</tbody></table></div>`;
   }
 
@@ -204,5 +214,5 @@
     return `<span class="ui-cluster ui-cluster--4 app-comp-links">${label ? `<span class="ui-text ui-text--caption ui-text--subtle">${esc(label)}</span>` : ""}${names.map(n => `<a class="ui-link" href="${esc(A.frame.componentHref(n))}">${esc(n)}</a>`).join('<span aria-hidden="true">·</span>')}</span>`;
   }
 
-  window.SystemDoc = { inline, plain, leadText, blocks, table, codeBlock, doDont, pageHead, section, lead, copyName, compLinks, firstText, DOC_PAGES };
+  window.SystemDoc = { inline, plain, meta, dotList, leadText, blocks, table, codeBlock, doDont, pageHead, section, lead, copyName, compLinks, firstText, DOC_PAGES };
 })();

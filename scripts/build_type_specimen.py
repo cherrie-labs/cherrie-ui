@@ -56,7 +56,7 @@ def build():
                 f'<div class="pv-row" data-example="{st["name"]}" data-example-note="{html.escape(meta + ". " + st.get("usage", ""), quote=True)}">'
                 f'<template data-example-code><p class="ui-type-{st["name"]}">{html.escape(st.get("sample", "") or KO)}</p></template>'
                 f'<div class="pv-meta"><code class="pv-name">{st["name"]}</code>'
-                f'<span class="pv-spec">{html.escape(meta)}</span></div>'
+                f'<span class="pv-spec ui-text--meta">{"".join(f"<span>{html.escape(x)}</span>" for x in meta.split(" · "))}</span></div>'
                 f'<div class="pv-samples ui-type-{st["name"]}" style="font-family: var(--font-{fam})">'
                 f'<p class="pv-ko">{KO}</p><p class="pv-sample">{html.escape(st.get("sample", ""))}</p>'
                 f'<p class="pv-latin">{LATIN}</p></div>'

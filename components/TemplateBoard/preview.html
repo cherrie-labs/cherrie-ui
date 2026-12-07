@@ -127,7 +127,7 @@
     return late ? `<span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>${md} 마감 지남</span>` : `<span class="ui-card__meta">${md} 마감</span>`;
   }
   function card(c) {
-    return `<li class="app-board__card" draggable="true" data-key="${c.key}"><a class="ui-card ui-card--interactive" href="#"><div class="ui-card__head"><div><h4 class="ui-card__title">${esc(c.title)}</h4><div class="ui-card__meta">${c.key} · 담당 ${esc(c.who)}</div></div><span class="ui-avatar ui-avatar--sm" aria-hidden="true">${esc(c.who[0])}</span></div><div class="app-board__foot"><span class="ui-tag">${esc(c.label)}</span>${due(c)}</div></a></li>`;
+    return `<li class="app-board__card" draggable="true" data-key="${c.key}"><a class="ui-card ui-card--interactive" href="#"><div class="ui-card__head"><div><h4 class="ui-card__title">${esc(c.title)}</h4><div class="ui-card__meta ui-text--meta"><span>${c.key}</span><span>담당 ${esc(c.who)}</span></div></div><span class="ui-avatar ui-avatar--sm" aria-hidden="true">${esc(c.who[0])}</span></div><div class="app-board__foot"><span class="ui-tag">${esc(c.label)}</span>${due(c)}</div></a></li>`;
   }
   function shown(c) {
     const q = filter.q.trim();

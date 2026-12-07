@@ -4,6 +4,11 @@
 
 @layer product {
   .app-mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  /* 표 칸의 토큰 값(「cubic-bezier(…)」, 「neutral-900」)은 한 덩어리다. 붙임표에서 꺾이지 않는다 */
+  .ui-table td .app-mono:not(.ui-table__sub, :has(> .app-nw)) { white-space: nowrap; }
+  /* 빈칸이 든 코드·값(「cubic-bezier(0.22, 1, …)」)은 빈칸에서만 꺾는다(doc.js spaced): 조각은 한 줄, 조각 사이 빈칸은 줄바꿈 자리 */
+  .ui-table td code:has(> .app-nw) { white-space: normal; }
+  .app-nw { white-space: nowrap; }
   .app-usage { color: var(--text-2); }
   .app-palette, .app-steps { list-style: none; margin: 0; padding: 0; }
   /* 원칙 목록: 글 폭에서 멈추는 점 목록. 글머리 들임은 ui-prose 목록과 같은 20 이다 */

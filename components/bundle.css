@@ -30,6 +30,11 @@ body.ui-root { margin: 0; }
 
 /* 긴 낱말·주소가 좁은 화면 밖으로 밀지 않게 한다. 한글은 낱말 단위(keep-all)를 지키다가 정 모자랄 때만 꺾는다 */
 .ui-root { overflow-wrap: break-word; }
+/* 글 문단의 마지막 줄에 한 어절(「주세요.」)만 남지 않게 한다. pretty 는 마지막 몇 줄만 다시 나눠 앞 줄 끝을 조금 당긴다.
+   제목은 각 부품이 balance 로 줄 길이를 고르게 둔다. 지원하지 않는 브라우저에서는 그대로 감긴다 */
+.ui-root { text-wrap-style: pretty; }
+/* 날짜·시각은 한 덩어리다(「10-17 / 09:12」처럼 날짜와 시각 사이에서 꺾지 않는다) */
+.ui-root time { white-space: nowrap; }
 
 /* 화면 낭독기에만 읽히는 글자 */
 .ui-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -1221,7 +1226,12 @@ button.ui-card { inline-size: 100%; font: inherit; text-align: start; }
 .ui-composer__input::placeholder { color: var(--text-3); }
 .ui-composer__bar { display: flex; align-items: center; gap: var(--space-8); }
 .ui-composer__tools { display: flex; align-items: center; gap: 2px; margin-right: auto; }
-.ui-composer__hint { font: 400 var(--type-caption-size)/var(--type-caption-line) var(--font-sans); color: var(--text-3); }
+.ui-composer__hint { min-width: 0; font: 400 var(--type-caption-size)/var(--type-caption-line) var(--font-sans); color: var(--text-3); text-align: end; text-wrap: balance; }
+/* 키 안내(「Enter 보내기 · Shift+Enter 줄바꿈」)는 입력 칸이 좁으면(420px 미만) 숨긴다. 좁은 칸에서는 「줄바꿈」 한 어절만 다음 줄로 떨어지고,
+   손가락 화면에는 Shift 키가 없다. 「답을 받는 중에는 쓸 수 없습니다」 같은 상태 안내는 --keys 를 달지 않아 늘 보인다 */
+.ui-composer { container: ui-composer / inline-size; }
+@container ui-composer (max-width: 419.98px) { .ui-composer__hint--keys { display: none; } }
+@media (pointer: coarse) { .ui-composer__hint--keys { display: none; } }
 .ui-composer__send, .ui-composer__stop { flex: none; }
 .ui-composer__stop { display: none; }
 .ui-composer[data-state="streaming"] .ui-composer__send { display: none; }
@@ -1412,6 +1422,11 @@ button.ui-card { inline-size: 100%; font: inherit; text-align: start; }
 .ui-code-block--wrap code { white-space: pre-wrap; }
 .ui-code-block--wrap pre { overflow-x: hidden; }
 .ui-code-block--wrap .ui-code-block__line { width: auto; min-width: 0; overflow-wrap: anywhere; }
+/* 칠한 낱조각(문자열·속성 이름 등, 안에 다른 조각이 없는 것)은 한 덩어리로 다음 줄로 넘긴다. 「ui-」 / 「field__label」처럼 붙임표에서 꺾이지 않는다.
+   다른 조각을 담은 묶음(태그 전체 hljs-tag 등), 글인 주석, 줄의 첫 조각은 덩어리로 만들지 않는다: 들여쓰기 뒤 첫 덩어리가 통째로 내려가면
+   들여쓰기 빈칸만 남은 줄이 생기고 글이 그 아래 줄 0열에서 시작한다.
+   줄 폭보다 긴 조각만 그 안에서 꺾는다. 칠하지 않은 글자(라이브러리 없음)는 브라우저 기본 줄바꿈을 따른다 */
+.ui-code-block--wrap .ui-code-block__line [class^="hljs-"]:not(:has([class^="hljs-"]), .hljs-comment, .hljs-quote, .ui-code-block__line > :first-child, .ui-code-block__sign + *) { display: inline-block; max-width: 100%; }
 
 /* 펼치기 — 최대 높이를 넘으면 JS 가 data-collapsible 을 걸고 처음엔 data-collapsed 로 둔다 */
 .ui-code-block[data-collapsed] pre { max-height: var(--_max); overflow-y: hidden; }
@@ -1427,7 +1442,15 @@ button.ui-card { inline-size: 100%; font: inherit; text-align: start; }
 .ui-code-block__status { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* 인라인 코드 — 글 속 */
-.ui-code { padding: 1px var(--space-4); border-radius: var(--radius-xs); background: var(--code-bg); color: var(--code-text); font: var(--type-code); overflow-wrap: break-word; }
+/* 한 덩어리로 다음 줄로 넘어간다(붙임표에서 꺾지 않는다). 위아래 1px 여백은 음수 바깥 여백으로 상쇄해 줄 높이(표 행 높이)를 늘리지 않는다. 줄 폭보다 긴 코드만 상자 안에서 꺾는다. 표 칸 안에서는 꺾지 않는다(table.css) */
+.ui-code { display: inline-block; max-width: 100%; padding: 1px var(--space-4); margin-block: -1px; border-radius: var(--radius-xs); background: var(--code-bg); color: var(--code-text); font: var(--type-code); overflow-wrap: anywhere; }
+/* 칩 뒤에 붙은 글자: 줄 안 상자 앞뒤는 브라우저가 줄바꿈 자리로 봐서 「surface / ,」, 「TopNav / 의」처럼 쉼표·조사가 칩과 갈릴 수 있다.
+   칩(또는 칩을 담은 링크)과 바로 뒤에 붙은 글자를 ui-code-glue 로 묶는다. 칩 뒤 줄바꿈 자리는 칩 바깥 요소의 white-space 를 따르므로
+   묶음 안은 꺾지 않고, 줄 폭보다 긴 칩만 칩 안에서 꺾인다 */
+.ui-code-glue { white-space: nowrap; }
+.ui-code-glue :where(code) { white-space: normal; }
+/* 줄 안 상자에는 부모 링크의 밑줄이 내려오지 않는다. 링크 안 코드는 링크의 밑줄 모양을 그대로 받는다(밑줄 있는 링크와 없는 링크가 섞이지 않게) */
+a .ui-code { text-decoration: inherit; }
 
 /* 문법 색 — highlight.js 결과 클래스를 code-* 토큰에 잇는다(라이브러리 기본 테마는 쓰지 않는다) */
 .ui-code-block .hljs-keyword, .ui-code-block .hljs-selector-tag, .ui-code-block .hljs-literal, .ui-code-block .hljs-name,
@@ -3381,7 +3404,12 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
 .ui-prose hr { height: 0; border: 0; border-top: 1px solid var(--border); margin-block: var(--space-24); }
 
 /* 코드 — 인라인은 ui-code 모양, 블록은 CodeBlock 모양(감싸지 않은 pre 도 같은 얼굴) */
-.ui-prose :not(pre) > code { padding: 1px var(--space-4); border-radius: var(--radius-xs); background: var(--code-bg); color: var(--code-text); font: var(--type-code); overflow-wrap: break-word; }
+/* 인라인 코드는 한 덩어리다: 줄 안 상자(inline-block)라 붙임표(「radius-」 / 「md」)에서 꺾이지 않고 통째로 다음 줄로 넘어간다.
+   줄 폭(max-width: 100%)보다 긴 코드만 상자 안에서 꺾는다. 표 칸 안에서는 아예 꺾지 않는다(아래 표 절).
+   위아래 1px 여백은 음수 바깥 여백으로 상쇄해 줄 높이를 늘리지 않는다 */
+.ui-prose :not(pre) > code { display: inline-block; max-width: 100%; padding: 1px var(--space-4); margin-block: -1px; border-radius: var(--radius-xs); background: var(--code-bg); color: var(--code-text); font: var(--type-code); overflow-wrap: anywhere; }
+/* 링크 안 코드: 줄 안 상자라 링크 밑줄이 내려오지 않으므로 링크의 밑줄 모양을 그대로 받는다 */
+.ui-prose a code { text-decoration: inherit; text-decoration-color: var(--accent-text); }
 /* 바깥 여백은 두지 않는다 — 위 흐름 규칙(> * + *)이 앞 덩어리와의 간격을 준다. 여기서 margin 을 0 으로 두면 표·문단 바로 뒤 코드 상자가 붙는다 */
 .ui-prose pre:not(.ui-code-block *, .ui-mermaid *) {
   padding: var(--space-12) var(--space-16); overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-lg);
@@ -3399,6 +3427,8 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
 .ui-prose table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); font: var(--type-body-sm); color: var(--text-2); }
 .ui-prose th { padding: var(--space-8) var(--space-16); text-align: left; white-space: nowrap; background: var(--bg-subtle); border-bottom: 1px solid var(--border); font: 600 var(--type-caption-size)/var(--type-caption-line) var(--font-sans); color: var(--text-3); }
 .ui-prose td { padding: var(--space-12) var(--space-16); border-bottom: 1px solid var(--border); vertical-align: top; }
+/* 표 칸 안의 인라인 코드는 꺾지 않는다. 열이 코드 폭보다 좁아지지 않고, 모자라면 표가 가로로 밀린다(ui-prose__scroll) */
+.ui-prose :is(td, th) code { white-space: nowrap; overflow-wrap: normal; }
 .ui-prose tr:last-child > td { border-bottom: 0; }
 .ui-prose :is(th, td)[align="right"] { text-align: right; }
 .ui-prose :is(th, td)[align="center"] { text-align: center; }
@@ -4389,6 +4419,9 @@ svg.ui-stat__spark path { fill: none; stroke: var(--key); stroke-width: 1.5; str
 .ui-table tr:has(> .ui-table__nowrap) > :is(td, th).ui-table__primary { width: 100%; }
 /* 꺾지 않는 칸 글자: 주문 번호·코드처럼 붙임표에서 꺾이면 안 되는 값 */
 .ui-table__nowrap { white-space: nowrap; }
+/* 칸 안의 인라인 코드·날짜(time)·숫자 칸은 늘 한 줄이다. 「radius- / md」, 「10-17 / 09:12」, 「12 / 24」로 꺾이지 않는다.
+   열이 그 폭보다 좁아지지 않고, 모자라면 표가 가로로 밀린다 */
+.ui-table :is(td, th) code, .ui-table :is(td, th) time, .ui-table td.ui-table__num { white-space: nowrap; overflow-wrap: normal; }
 /* 꺾지 않는 칸 안의 태그 묶음도 한 줄로 둔다. 남는 폭을 가질 열이 있는 표에서 이 열은 내용 폭으로 줄어, 줄바꿈을 허용하면 태그가 세로로 쌓인다 */
 .ui-table__nowrap .ui-tag-group, .ui-table__nowrap.ui-tag-group { flex-wrap: nowrap; }
 /* 칸 안 글자 색: 상태를 글자색으로만 알리는 짧은 값(「주문 제작」·재고 0). ui-text--muted·--danger 는 본문 글자(copy-body)를 다시 정해
@@ -4724,6 +4757,19 @@ svg.ui-stat__spark path { fill: none; stroke: var(--key); stroke-width: 1.5; str
 .ui-text--clamp-2, .ui-text--clamp-3 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
 .ui-text--clamp-2 { -webkit-line-clamp: 2; line-clamp: 2; }
 .ui-text--clamp-3 { -webkit-line-clamp: 3; line-clamp: 3; }
+
+/* 메타 줄: 글쓴이·시각·조회 수처럼 가운뎃점으로 잇는 짧은 항목들. 항목마다 요소 하나(span)로 감싼다.
+   항목은 줄에 남은 폭이 모자라면 통째로 다음 줄로 넘어간다(「담당 / 선이안」으로 갈리지 않는다). 한 줄 폭보다 긴 항목만 그 안에서 낱말 단위로 꺾인다.
+   가운뎃점은 모든 항목 앞(::before)의 --_dot 폭 칸에 그린다. 줄은 그 폭만큼 시작선 왼쪽으로 내밀고(margin) 내민 띠를 잘라(clip-path) 숨기므로,
+   줄 첫머리 항목의 점은 보이지 않고 줄 끝에 「·」가 매달리지도 않는다. 글자는 시작선에서 시작한다. 점은 화면 낭독기가 읽지 않는다 */
+.ui-text--meta {
+  --_dot: var(--space-16);
+  display: flex; flex-wrap: wrap; align-items: baseline; min-width: 0;
+  margin-inline-start: calc(-1 * var(--_dot));
+  clip-path: inset(calc(-1 * var(--space-8)) calc(-1 * var(--space-8)) calc(-1 * var(--space-8)) calc(var(--_dot) - var(--space-4)));
+}
+.ui-text--meta > * { position: relative; min-width: 0; max-width: 100%; padding-inline-start: var(--_dot); }
+.ui-text--meta > *::before { content: "·" / ""; display: inline-block; width: var(--_dot); margin-inline-start: calc(-1 * var(--_dot)); text-align: center; color: var(--text-3); }
 
 /* 숫자 */
 .ui-text--tabular { font-variant-numeric: tabular-nums; }

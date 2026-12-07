@@ -132,6 +132,7 @@ node tools/capture/test-layout.mjs
 node tools/capture/capture.mjs --only 'Sample-*' --out out/capture/page
 node tools/capture/capture.mjs --only 'Sample-blog-*' --page-advisory --out out/capture/page-wip   # 관문을 경고로만
 node tools/capture/test-page.mjs       # 관문 열·한쪽 빈 상자·감긴 마지막 줄의 고정 HTML 시험
+node tools/capture/test-wrap.mjs       # 줄바꿈 단위(낱말 안 줄바꿈·감긴 마지막 줄·줄 끝 가운뎃점·빈 들여쓰기 줄·링크 밑줄 빠짐)의 고정 HTML 시험
 node tools/capture/test-page-frame.mjs # 쪽 틀(components/Page) 좌표
 node tools/capture/test-docs-sites.mjs # 문서 두 사이트·TemplateDocs 좌표(목차 y, 넓게 끝, 알약 크기, 390 표)
 node tools/capture/test-template-tools.mjs # 도구 견본 셋(Editor·Board·Calendar): 1440·1200·700·390 × 두 테마 auditPage 경고 0·넘침 0·대비·상자 안 한쪽만 빈 덩어리 0(가로)·옆 칸보다 일찍 끝난 카드 0(세로), 견본별 행동(밝음 1440·1200·1000·390, 어두움 1440·390: 거른 채 끌어 놓기, 묶음 행, 맞추기 배율 한 단계, 150% 판 잘림, 숫자 칸 범위 오류, 다른 달 새 일정, 하루 종일, 600px 미만 누를 자리 44px). --shots <폴더> 로 찍는다
@@ -176,3 +177,8 @@ node tools/capture/check-balance.mjs --skip-system --json              # 문서 
 `loadImages`는 쪽을 스크롤하지 않는다. 스크롤하면 목차의 현재 절 표시나 스크롤 때 닫히는 메뉴가 바뀐 채로 찍힌다.
 
 못 불러온 사진은 `report.json`의 `images.pending`에, 못 불러온 iframe은 `images.framesPending`에 주소로 남는다. `node tools/capture/test.mjs`가 load 뒤에 그린 사진·스크롤 칸 안 사진·lazy iframe으로 두 단계를 시험하고, 스크롤 이벤트가 나지 않는지 확인한다.
+
+
+## 줄바꿈 단위 검사
+
+`audit.mjs`의 `auditWrap`은 모든 화면(부품 미리보기·샘플 쪽)의 밝음 세 폭에서 돈다. 모두 경고이고 `report.json`의 `report.wrap`에 합계가 남는다. 「낱말 안 줄바꿈」은 인라인 코드·표 칸·`time` 안에서 줄이 공백이 아닌 자리(「radius- / md」), 또는 숫자 묶음 사이(「12 / 24」, 「10-17 / 09:12」)에서 바뀐 것을 잡는다. 글 문단 안에서는 붙임표 뒤가 숫자인 자리(「12- / 05(토)」, 「JR- / 48452」)만 본다. 가운뎃점·빗금 뒤, 여는 괄호 앞, 두 요소의 경계, 줄 폭을 다 채운 긴 코드는 넘긴다. 「감긴 마지막 줄」은 글 문단(줄 안 요소만 담은 블록)의 마지막 줄이 한 어절(한글 4자 이하·라틴 6자 이하)이고 바로 앞 줄은 여러 어절인 것을 잡는다. 표 칸은 열 폭 문제라 넘긴다. 「줄 끝 가운뎃점」은 앞뒤가 빈칸인 글자 「 · 」 뒤에서 줄이 바뀐 메타 줄(「13:25 등록 · / 뒷자리 4508」)을 잡는다. 마침표로 끝나는 문장이 든 덩어리는 넘긴다(문장 속 「 · 」는 쉼표처럼 줄 끝에 와도 된다). 「빈 들여쓰기 줄」은 코드 상자(`ui-code-block`)의 한 줄이 감기면서 들여쓰기 빈칸만 든 줄이 생긴 것을 잡는다. 첫 낱말 하나가 줄 폭보다 긴 줄(빈칸 없는 긴 주소)은 넘긴다. 「링크 밑줄 빠짐」은 밑줄 있는 링크 안 `code`가 줄 안 상자라 밑줄 없이 그려진 것을 잡는다. `inert` 안도 본다(조작만 막을 뿐 화면에 그려진다). 빼려면 `data-audit-skip="<판정>: <이유>"`.

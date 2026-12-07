@@ -22,7 +22,7 @@
 - 인용(`blockquote`)은 `Blockquote` 부품과 한 모양이다. 바탕 없이 본문 글자(`text`), 왼쪽에 따옴표 기호(`quotes` fill, `text-3`, 24px), 본문은 기호 폭 + 12px 들여 쓴다. 글 안에 `ui-blockquote` 부품을 넣으면 이 규칙은 그 안에 걸리지 않는다(`:where(.ui-prose) blockquote:not(.ui-blockquote *)`).
 - 글 폭은 `measure`(680px)에서 멈추고 한글은 `keep-all` 이다.
 - 서랍·패널 안에 두는 글은 `ui-prose ui-prose--sm`(14px, 제목 15px 이하)을 쓴다. 서랍 제목보다 글 제목이 커 보이지 않는다.
-- 문단 뒤의 `figure`도 다른 요소처럼 16px 간격이 생긴다. 인라인 코드는 낱말 경계에서 먼저 줄을 바꾸고(`overflow-wrap: break-word`: 표 칸에서도 낱말이 쪼개지지 않고, 모자라면 표가 가로로 스크롤된다), 정 모자랄 때만 글자 사이에서 꺾는다.
+- 문단 뒤의 `figure`도 다른 요소처럼 16px 간격이 생긴다. 인라인 코드는 한 덩어리로 다음 줄로 넘어가고(붙임표에서 꺾이지 않는다) 줄 폭보다 긴 코드만 안에서 꺾인다. 표 칸 안의 코드는 꺾지 않고, 모자라면 표가 가로로 스크롤된다. 글 문단은 마지막 줄에 한 어절만 남지 않는다(`ui-root`의 `text-wrap-style: pretty`).
 
 ## 행동
 
