@@ -175,7 +175,7 @@
   /* 주문 단계 */
   .app-coupon { display: flex; gap: var(--space-8); align-items: flex-start; }
   .app-coupon .ui-input { flex: 1; min-width: 0; }
-  .app-done { display: grid; gap: var(--gap-block); max-width: var(--prose-max); }
+  .app-done { display: grid; gap: var(--gap-block); }
   /* 장바구니 아이콘 단추: 개수 배지를 단추 오른쪽 위에 겹쳐 단추 폭을 늘리지 않는다 */
   .store-cart { position: relative; }
   .store-cart [data-cart-slot] { position: absolute; top: 0; right: 0; display: flex; pointer-events: none; }

@@ -1,4 +1,4 @@
-// 「한쪽 빈 상자」 판정(audit.mjs auditPage 의 18번)을 샘플 사이트 모든 쪽 · 부품 미리보기(템플릿 포함)에 돌린다.
+// 「한쪽 빈 상자」·「감긴 마지막 줄」 판정(audit.mjs auditPage 의 18·19번)을 샘플 사이트 모든 쪽 · 부품 미리보기(템플릿 포함)에 돌린다.
 // 찍지 않고 검사만 해서 빠르다. 경고가 하나라도 있으면 실패(종료 코드 1)다.
 //   node tools/capture/check-balance.mjs                    # 전부, 1440·1200·700·390
 //   node tools/capture/check-balance.mjs --only Calendar,Sample-booking-*  --widths 1440
@@ -43,7 +43,8 @@ const names = opt.only ? [...new Set(opt.only.split(',').flatMap(n => n.endsWith
 if (!names.length || names.some(n => !targets.has(n))) throw new Error('이름을 확인하세요: ' + opt.only);
 
 const { spacing } = await loadLayoutTokens(root);
-const options = { spacing, only: ['한쪽 빈 상자'] };
+const JUDGMENTS = ['한쪽 빈 상자', '감긴 마지막 줄'];
+const options = { spacing, only: JUDGMENTS };
 const harness = name => fs.readFile(path.join(root, 'components', name, 'preview.html'), 'utf8').then(html => html.replace(/<head\b[^>]*>/i, m => `${m}\n<base href="/components/${encodeURIComponent(name)}/"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><link rel="stylesheet" href="/tokens.css"><link rel="stylesheet" href="/components/bundle.css"><style>html{background:var(--bg);color:var(--text)}</style><script src="/components/bundle.js"></script>`));
 const server = http.createServer(async (req, res) => {
   try {
@@ -86,5 +87,6 @@ results.sort((a, b) => a.target.localeCompare(b.target) || b.width - a.width);
 if (opt.json) console.log(JSON.stringify(results, null, 2));
 else for (const r of results) console.log(r.error ? `오류 ${r.target} @${r.width}: ${r.error}` : `${r.target} @${r.width}: [${r.category}] ${r.message}\n    ${r.selector}\n    그릇 ${r.host || '-'}`);
 const count = results.length;
-console.log(count ? `FAIL: 한쪽 빈 상자 ${results.filter(r => !r.error).length}건, 오류 ${results.filter(r => r.error).length}건 (${names.length}곳 × ${widths.join('·')})` : `PASS: 한쪽 빈 상자 0건 (${names.length}곳 × ${widths.join('·')})`);
+const tally = JUDGMENTS.map(j => `${j} ${results.filter(r => r.category === j).length}건`).join(' · ');
+console.log(count ? `FAIL: ${tally}, 오류 ${results.filter(r => r.error).length}건 (${names.length}곳 × ${widths.join('·')})` : `PASS: ${tally} (${names.length}곳 × ${widths.join('·')})`);
 process.exit(count ? 1 : 0);

@@ -20,7 +20,7 @@
   .pv-dcap { margin: 0; font: 500 var(--type-caption-size)/var(--type-caption-line) var(--font-sans); color: var(--text-3); }
   .pv-dset { display: grid; gap: var(--space-8); min-width: 0; background: var(--bg); }
   /* 좁은 틀 견본은 제목·이름표와 함께 틀 폭(390)으로 묶어 가운데에 둔다(한쪽 빈 상자) */
-  .pv-set:has(> .pv-narrow) { max-width: 390px; margin-inline: auto; }
+  @media (min-width: 600px) { .pv-set:has(> .pv-narrow) { max-width: 390px; margin-inline: auto; } }
 </style>
 </head>
 <body class="ui-root">

@@ -362,7 +362,7 @@ export function auditLayout(options = {}) {
 // 기대값은 탐침으로 읽는다: 재려는 요소 안에 width: var(--역할) 인 보이지 않는 요소를 잠깐 넣고 폭을 잰 뒤 지운다.
 // 요소에 data-audit-skip="<판정>: <이유>" 를 달면 그 요소와 자손을 그 판정에서 뺀다. 이유가 비면 「건너뛰기 이유 없음」이고 관문과 같이 실패다(명세 7절). 뺀 것은 skipped 에 남는다.
 export const PAGE_GATES = ['밀도 속성과 섬', '상표와 쪽 제목', '시작선 수', '같은 관계의 다른 단계', '행 높이', '제목 순서', '390px 수렴', '없는 클래스', '제목 아래 < 제목 위'];
-export const PAGE_WARNINGS = ['리듬 밖 값', '가운데 축', '상자 안 글자 시작', '끝선 수', '글 폭', '옆 칸 거리', '막대 안 높이', '칸 빈칸', '긴 짧은 칸', '한쪽 빈 상자'];
+export const PAGE_WARNINGS = ['리듬 밖 값', '가운데 축', '상자 안 글자 시작', '끝선 수', '글 폭', '옆 칸 거리', '막대 안 높이', '칸 빈칸', '긴 짧은 칸', '한쪽 빈 상자', '감긴 마지막 줄'];
 
 export function auditPage(options = {}) {
   if (!Array.isArray(options.spacing)) throw new Error('auditPage: spacing 을 layout-tokens.mjs 로 읽어 넘기세요');
@@ -875,54 +875,157 @@ export function auditPage(options = {}) {
     }
   })();
 
-  // 18. 한쪽 빈 상자(경고) — 상자(카드·패널·쪽 본문) 안에서 덩어리가 최대 폭(max-width)이나 못 박은 폭(width: 390px)에서 멈춰 한쪽만 빈다.
-  // 기준: 덩어리가 놓인 그릇의 안쪽 폭 W 에서 왼쪽 빈 폭 L 과 오른쪽 빈 폭 R 의 차 |L − R| 가 max(24px, W × 8%) 이상이다.
-  // 그릇은 가장 가까운 「상자」(테두리·바탕·그림자가 있는 요소, 쪽 틀) 또는 옆에 다른 칸이 선 「열」이다.
-  // 빼는 것: 읽는 폭에서 멈춘 글(measure 이거나 measure 절반 이상에서 멈춘 p·제목·ui-prose 같은 글 요소, 말줄임 글, 표 칸 안),
-  // 폼 조작 칸(시작선에 붙는 것이 폼 규칙이다), 작은 요소(폭 120px 미만·높이 32px 미만), 줄 안 요소, 띄운 요소,
-  // 옆에 형제가 나란히 선 덩어리(줄 배치는 정렬 규칙이 맡는다), data-audit-skip="한쪽 빈 상자: <이유>".
+  // 18. 한쪽 빈 상자(경고) — 덩어리가 놓인 칸(부모 안쪽 폭, 그리드 칸)보다 좁아 한쪽에 붙고 반대쪽만 빈다.
+  // 어떤 CSS 로 좁아졌는지(max-width px·%·calc, width, fit-content, 그림의 제 폭)는 따지지 않고 결과 좌표로 본다.
+  // 기준: 칸 안쪽 폭 W 에서 왼쪽 빈 폭 L 과 오른쪽 빈 폭 R 의 차 |L − R| 가 max(24px, W × 8%) 이상이다.
+  // 칸: 블록 흐름이면 부모 안쪽 폭, 세로 flex 면 부모 안쪽 폭(늘리지 않는 정렬이면 폭을 못 박은 덩어리·그림만), 그리드면 그 덩어리의 그리드 칸.
+  // 그리드 자신도 본다: 칸 덩어리들이 차지한 폭(합집합)이 그리드 안쪽 폭보다 좁아 한쪽만 비면 걸린다(열 합 < 그릇 폭, 빈 옆 칸).
+  // 빼는 것: 읽는 폭(measure 절반 이상)에서 멈춘 글 요소(TEXT)와 글만 든 그리드 칸, 읽는 쪽 안에서 measure 에서 멈춘 글 목록·표, 말줄임 글, 표 칸 안, 폼 조작 칸(시작선에 붙는 것이 폼 규칙이다),
+  // 작은 요소(폭 120px 미만·높이 32px 미만), 줄 안 요소, 띄운 요소, 가로 flex 줄의 칸(줄 배치는 정렬 규칙이 맡는다),
+  // 들여쓰기(자동이 아닌 margin 만큼 좁아진 것), 600px 미만에서 시작선에 붙은 것(390px 수렴: 시작선 16),
+  // data-audit-skip="한쪽 빈 상자: <이유>".
+  // 19. 감긴 마지막 줄(경고) — 테두리 상자 하나로 묶인 줄(한 면 묶음 등)이 감겨 마지막 줄이 덜 차 상자 안 한쪽이 빈다(3 + 1).
   // 고치는 법은 그 자리에 맞게 셋 중 하나다: 채우기(최대 폭을 풀거나 --fill) · 가운데(margin-inline: auto) · 상자 폭을 내용에 맞추기
   (() => {
-    const name = '한쪽 빈 상자'; if (off(name)) return; count(name);
+    const name = '한쪽 빈 상자', wrapName = '감긴 마지막 줄';
+    const onMain = !off(name), onWrap = !off(wrapName);
+    if (onMain) count(name);
+    if (onWrap) count(wrapName);
+    if (!onMain && !onWrap) return;
     const measure = probe(document.body, 'measure');
     const TEXT = 'p, h1, h2, h3, h4, h5, h6, li, dt, dd, blockquote, label, figcaption, caption, pre, code, .ui-prose, .ui-text, .ui-heading, .ui-heading__desc, .ui-page-header__desc, .ui-section__desc, .ui-card__desc, .ui-field__help, .ui-field__error, .ui-empty__desc, .ui-empty__text, .ui-alert__text';
-    const CONTROL = 'input, select, textarea, button, .ui-btn, .ui-field, .ui-input, .ui-input-wrap, .ui-select, .ui-number-input, .ui-date-input, .ui-time-input, .ui-datetime-input, .ui-date-range-input, .ui-combobox, .ui-multi-select, .ui-tag-input, .ui-otp, .ui-segmented, .ui-slider, .ui-search, .ui-avatar, .ui-badge, .ui-tag, img, svg, video, canvas, iframe';
-    const FRAME = '.ui-page, .ui-page__body, main, .ui-app-shell__main, .ui-band, .ui-page-shell__main, body';
+    const CONTROL = 'input, select, textarea, button, .ui-btn, .ui-field, .ui-input, .ui-input-wrap, .ui-select, .ui-number-input, .ui-date-input, .ui-time-input, .ui-datetime-input, .ui-date-range-input, .ui-combobox, .ui-multi-select, .ui-tag-input, .ui-otp, .ui-segmented, .ui-slider, .ui-search, .ui-avatar, .ui-badge, .ui-tag, .ui-toggle-group, .ui-button-group, .ui-toolbar';
+    const MEDIA = 'img, video, canvas, iframe, picture, object, embed, svg';
+    const px = v => parseFloat(v) || 0;
     const clear = c => c === 'rgba(0, 0, 0, 0)' || c === 'transparent';
-    const edged = el => { const s = style(el); return parseFloat(s.borderLeftWidth) > 0 && parseFloat(s.borderRightWidth) > 0 || !clear(s.backgroundColor) || s.boxShadow !== 'none'; };
-    const beside = el => { const p = el.parentElement; if (!p) return false; const r = rect(el); return [...p.children].some(o => o !== el && visible(o) && !['absolute', 'fixed'].includes(style(o).position) && rect(o).top < r.bottom - 1 && rect(o).bottom > r.top + 1 && (rect(o).right <= r.left + 1 || rect(o).left >= r.right - 1)); };
-    const inner = el => { const s = style(el), r = rect(el); return { left: r.left + parseFloat(s.borderLeftWidth) + parseFloat(s.paddingLeft), right: r.right - parseFloat(s.borderRightWidth) - parseFloat(s.paddingRight) }; };
-    const flagged = [];
-    for (const el of document.body.querySelectorAll('*')) {
-      if (!visible(el) || fixedBar(el) || el.closest('svg')) continue;
-      const s = style(el);
-      if (/^inline/.test(s.display) || s.display === 'contents' || ['absolute', 'fixed'].includes(s.position) || s.float !== 'none') continue;
-      const r = rect(el);
-      const extra = s.boxSizing === 'border-box' ? 0 : parseFloat(s.paddingLeft) + parseFloat(s.paddingRight) + parseFloat(s.borderLeftWidth) + parseFloat(s.borderRightWidth);
-      // 멈춘 폭: max-width 에 닿았거나, 폭을 px 로 못 박았다(width: 390px). 그릇이 더 좁아 채우는 것은 멈춘 것이 아니다
-      let max = s.maxWidth.endsWith('px') && Math.abs(r.width - (parseFloat(s.maxWidth) + extra)) <= 1 ? parseFloat(s.maxWidth) : null;
-      if (max == null) { try { const w = el.computedStyleMap().get('width'); if (w && w.unit === 'px') max = w.value; } catch {} }
-      if (max == null) continue;
-      // 덩어리만 본다: 점·아이콘·단계 표시 같은 작은 요소(폭 120px 미만 또는 높이 32px 미만)는 줄 안 부품이다
-      if (r.width < 120 || r.height < 32) continue;
-      // 글: 글 요소가 읽는 폭(measure 의 절반 이상)에서 멈춘 것·말줄임(text-overflow: ellipsis)으로 자르는 글 상자·표 칸 안(칸 글은 시작선에 붙는다)
-      if (el.matches(TEXT) && max >= measure / 2 || s.textOverflow === 'ellipsis' || el.closest('td, th') || Math.abs(max - measure) <= 1) continue;
-      if (el.matches(CONTROL) || el.closest('.ui-field, .ui-input-wrap, label')) continue;
-      if (beside(el)) continue;
-      // 그릇: 위로 올라가며 상자·쪽 틀·열을 찾는다. 가는 길에 옆 형제가 있는 조상은 열이다
-      let host = null;
-      for (let p = el.parentElement; p; p = p.parentElement) {
-        if (p.matches(FRAME) || edged(p) || beside(p)) { host = p; break; }
+    const edged = el => { const s = style(el); return px(s.borderLeftWidth) > 0 && px(s.borderRightWidth) > 0 || !clear(s.backgroundColor) || s.boxShadow !== 'none'; };
+    const inner = el => { const s = style(el), r = rect(el); return { left: r.left + px(s.borderLeftWidth) + px(s.paddingLeft), right: r.right - px(s.borderRightWidth) - px(s.paddingRight) }; };
+    const typed = (el, prop) => { try { return String(el.computedStyleMap().get(prop)); } catch { return ''; } };
+    const inFlow = el => { if (!visible(el)) return false; const s = style(el); return !['absolute', 'fixed'].includes(s.position) && s.float === 'none' && s.display !== 'contents'; };
+    const limitOf = W => Math.max(24, W * .08);
+    // 배치 칸이 되는 자식: display: contents 는 그 자식들이 칸이다. 칸이 되는 글 마디(익명 칸)는 글자 상자로 센다
+    const cells = el => {
+      const out = [];
+      for (const n of el.childNodes) {
+        if (n.nodeType === 3 && n.textContent.trim()) { const range = document.createRange(); range.selectNodeContents(n); for (const x of range.getClientRects()) if (x.width > .5) out.push({ rect: x }); }
+        else if (n.nodeType === 1 && style(n).display === 'contents') out.push(...cells(n));
+        else if (n.nodeType === 1 && inFlow(n)) out.push({ el: n, rect: rect(n) });
       }
-      if (!host || flagged.some(f => f.contains(el)) || skipFor(el, name)) continue;
-      const box = inner(host), W = box.right - box.left;
-      if (W <= r.width + 1) continue;
-      const L = r.left - box.left, R = box.right - r.right;
-      if (L < -1 || R < -1) continue; // 그릇 밖으로 넘친 것(가로 스크롤)은 다른 판정이 본다
-      const diff = Math.abs(L - R), limit = Math.max(24, W * .08);
-      if (diff < limit) continue;
+      return out;
+    };
+    // 안에 글·조작 칸만 들었다(자신의 테두리·바탕은 따지지 않는다: 말풍선·배지 같은 글 상자)
+    const textInside = el => [...el.children].filter(visible).every(k => /^inline/.test(style(k).display) && !k.matches(MEDIA) || textual(k));
+    // 상자 덩어리: 글·조작 칸만 든 것이 아니다(카드·그림·표·테두리 상자를 담았다)
+    const boxy = el => !textual(el);
+    // 글만 든 덩어리: 글 요소·조작 칸·줄 안 요소만 담은 테두리 없는 감싸개(쪽 머리, 글 본문)
+    const textual = (el, depth = 0) => {
+      if (el.matches(TEXT) || el.matches(CONTROL) || el.matches('.ui-skeleton--text, .ui-skeleton--title, .ui-skeleton--circle')) return true; // 글 자리 표시(뼈대)도 글이다
+      if (!el.textContent.trim() && !el.matches(MEDIA)) { const b = rect(el); return b.width < 120 || b.height < 32; } // 글 없는 작은 요소(구분선·점)는 줄 안 부품, 큰 빈 상자는 글이 아니다
+      if (depth > 8 || el.matches(MEDIA) || edged(el)) return false;
+      return [...el.children].filter(visible).every(k => /^inline/.test(style(k).display) && !k.matches(MEDIA) || textual(k, depth + 1));
+    };
+    // 폭을 못 박았나(늘리지 않는 정렬 안에서만 쓴다): max-width 에 닿았거나 width 를 길이로 줬다
+    const capped = (el, s, r) => {
+      const extra = s.boxSizing === 'border-box' ? 0 : px(s.paddingLeft) + px(s.paddingRight) + px(s.borderLeftWidth) + px(s.borderRightWidth);
+      if (s.maxWidth !== 'none' && Math.abs(r.width - (px(s.maxWidth) + extra)) <= 1) return true;
+      const w = typed(el, 'width');
+      return w !== '' && w !== 'auto' && !/content/.test(w);
+    };
+    // 그리드 칸: 덩어리를 잠깐 칸 폭(width: 100%)으로 펴서 잰다. 칸 경계와 이미 맞으면 펴지 않는다
+    const gridArea = (el, p, ps, r) => {
+      const box = inner(p), tracks = ps.gridTemplateColumns.split(/\s+/).filter(v => /px$/.test(v)).map(parseFloat), gap = px(ps.columnGap);
+      if (tracks.length && /^(normal|start|stretch|left|flex-start)$/.test(ps.justifyContent)) {
+        const edges = []; let x = box.left;
+        for (const t of tracks) { edges.push([x, x + t]); x += t + gap; }
+        if (edges.some(e => Math.abs(e[0] - r.left) <= 1) && edges.some(e => Math.abs(e[1] - r.right) <= 1)) return { left: r.left, right: r.right };
+      }
+      const saved = el.getAttribute('style');
+      for (const [k, v] of [['width', '100%'], ['max-width', 'none'], ['min-width', '0'], ['margin-left', '0'], ['margin-right', '0'], ['justify-self', 'stretch'], ['box-sizing', 'border-box']]) el.style.setProperty(k, v, 'important');
+      const a = rect(el);
+      if (saved == null) el.removeAttribute('style'); else el.setAttribute('style', saved);
+      return { left: a.left, right: a.right };
+    };
+    const flagged = [];
+    const judge = (el, r, slot, host, why) => {
+      const W = slot.right - slot.left;
+      if (W <= r.width + 1) return;
+      const L = r.left - slot.left, R = slot.right - r.right;
+      if (L < -1 || R < -1) return; // 칸 밖으로 넘친 것(가로 스크롤)은 다른 판정이 본다
+      if (narrow && L <= 1) return; // 600px 미만은 시작선에 붙는 것이 규칙이다(390px 수렴: 시작선 16)
+      const diff = Math.abs(L - R), limit = limitOf(W);
+      if (diff < limit || skipFor(el, name)) return;
       flagged.push(el);
-      warn(name, el, `${L < R ? '오른쪽' : '왼쪽'}만 ${round(Math.max(L, R))}px 빈다(왼쪽 ${round(L)} · 오른쪽 ${round(R)}, 그릇 안쪽 ${round(W)}px, 최대 폭 ${round(max)}px, 기준 ${round(limit)}px)`, { left: round(L), right: round(R), inner: round(W), maxWidth: round(max), limit: round(limit), host: selector(host) });
+      warn(name, el, `${L < R ? '오른쪽' : '왼쪽'}만 ${round(Math.max(L, R))}px 빈다(왼쪽 ${round(L)} · 오른쪽 ${round(R)}, 칸 안쪽 ${round(W)}px, 덩어리 ${round(r.width)}px, ${why}, 기준 ${round(limit)}px)`, { left: round(L), right: round(R), inner: round(W), width: round(r.width), limit: round(limit), why, host: selector(host) });
+    };
+    for (const el of document.body.querySelectorAll('*')) {
+      if (!visible(el) || fixedBar(el) || el.parentElement.closest('svg')) continue;
+      const s = style(el), media = el.matches(MEDIA);
+      if (!media && (/^inline/.test(s.display) || /^(table-|ruby)/.test(s.display)) || s.display === 'contents' || ['absolute', 'fixed'].includes(s.position) || s.float !== 'none') continue;
+      const r = rect(el);
+      if (r.width < 120 || r.height < 32) continue;
+      const p = el.parentElement, ps = style(p);
+      // 19. 감긴 마지막 줄: 테두리 상자인 줄 묶음(가로 flex 감김, 그리드)
+      if (onWrap && edged(el) && (/grid/.test(s.display) || /flex/.test(s.display) && !s.flexDirection.startsWith('column') && s.flexWrap === 'wrap') && !skipFor(el, wrapName)) {
+        const kids = [...el.children].filter(inFlow);
+        const items = kids.length > 1 && kids.every(k => edged(k) && !k.matches(CONTROL)) ? kids.map(rect) : [];
+        const lines = [];
+        for (const ir of items) { const line = lines.find(l => Math.abs(l.top - ir.top) <= 1); if (line) line.items.push(ir); else lines.push({ top: ir.top, items: [ir] }); }
+        if (lines.length > 1) {
+          lines.sort((a, b) => a.top - b.top);
+          const box = inner(el), W = box.right - box.left, right = l => Math.max(...l.items.map(i => i.right));
+          const full = Math.max(...lines.map(right)), last = lines.at(-1), gapRight = full - right(last);
+          if (lines[0].items.length > last.items.length && gapRight >= limitOf(W)) warn(wrapName, el, `${lines.length}줄로 감겨 마지막 줄이 ${last.items.length}칸이다(첫 줄 ${lines[0].items.length}칸). 상자 안 오른쪽 ${round(gapRight)}px 가 빈다`, { lines: lines.map(l => l.items.length), empty: round(gapRight), inner: round(W) });
+        }
+      }
+      if (!onMain || flagged.some(f => f.contains(el))) continue;
+      // 글: 읽는 폭(measure 의 절반 이상)에서 멈춘 글 요소·말줄임(text-overflow: ellipsis)으로 자르는 글 상자·표 칸 안(칸 글은 시작선에 붙는다)
+      if (el.matches(TEXT) && r.width >= measure / 2 - 1 || s.textOverflow === 'ellipsis' || el.closest('td, th')) continue;
+      // 읽는 쪽 글 흐름의 목록·표: 읽는 쪽(read)·읽는 글(ui-prose) 안에서 글만 든 목록(ul·ol·dl)과 표가 글 끝선(measure)에서 멈춘 것은 문단과 같은 읽는 폭이다
+      if (Math.abs(r.width - measure) <= 1 && el.matches('ul, ol, dl, table, .ui-table-wrap') && el.closest('.ui-page[data-frame="read"], .ui-prose') && (el.matches('.ui-table-wrap, table') || textual(el))) continue;
+      // 폼 조작 칸과 폼 안 달력은 라벨 시작선에 붙는다
+      if (el.matches(CONTROL) || el.closest('.ui-field, .ui-input-wrap, label, .ui-toolbar') || el.matches('.ui-form-layout .ui-calendar')) continue;
+      // 그리드 자신: 칸 덩어리들이 차지한 폭이 그리드 안쪽보다 좁다(열 합 < 그릇 폭, 빈 옆 칸). 칸이 모두 글뿐이면 읽는 폭이라 뺀다
+      // 줄 묶음 자신: 칸 덩어리들이 차지한 폭(합집합)이 묶음 안쪽보다 좁다.
+      // 그리드(늘리는 정렬)는 열 합 < 그릇 폭이거나 옆 칸이 빈 것, 가로 flex 줄(앞으로 모으는 정렬)은 상자 덩어리가 줄 폭을 다 쓰지 않는 것.
+      // 같은 폭 열을 되풀이한 격자(카드 격자)의 빈 뒤 칸은 덜 찬 줄이라 여기서 보지 않는다. 칸이 모두 글·조작 칸뿐이면 글 줄이라 뺀다
+      const grid = /grid/.test(s.display) && !/^inline/.test(s.display) && /^(normal|stretch|legacy)$/.test(s.justifyItems);
+      const flexRow = s.display === 'flex' && !s.flexDirection.startsWith('column') && /^(normal|start|flex-start|left)$/.test(s.justifyContent);
+      if (grid || flexRow) {
+        const items = cells(el);
+        const tracks = s.gridTemplateColumns.split(/\s+/).filter(v => /px$/.test(v)).map(parseFloat);
+        const repeated = grid && tracks.length > 1 && tracks.every(t => Math.abs(t - tracks[0]) <= 1);
+        const boxes = items.filter(c => c.el && boxy(c.el));
+        // 그리드에 칸 하나·열 하나면 그 덩어리를 칸 기준으로 잰다(아래). 가로 줄의 칸은 아래에서 재지 않으니 하나여도 여기서 잰다
+        if ((items.length > 1 || tracks.length > 1 || flexRow) && !repeated && (grid ? boxes.length : boxes.length === items.length)) {
+          const rs = items.map(c => c.rect);
+          // 가로 줄은 가장 넓은 한 줄로 잰다(감긴 줄은 감긴 마지막 줄이 본다)
+          const used = { left: Math.min(...rs.map(x => x.left)), right: Math.max(...rs.map(x => x.right)) };
+          const box = inner(el);
+          if (used.right - used.left < box.right - box.left - 1) { judge(el, { left: used.left, right: used.right, width: used.right - used.left }, box, el, grid ? '칸 덩어리가 그리드 폭을 다 쓰지 않는다' : '가로 줄 덩어리가 줄 폭을 다 쓰지 않는다'); if (flagged.includes(el)) continue; }
+        }
+      }
+      // 칸 찾기
+      let slot, why;
+      if (/grid/.test(ps.display)) {
+        const just = s.justifySelf === 'auto' ? ps.justifyItems : s.justifySelf;
+        if (!/^(normal|stretch|legacy)$/.test(just) && !media && (!capped(el, s, r) && !edged(el) || textInside(el))) continue; // 내용 폭으로 줄어드는 정렬(테두리 상자·그림·폭을 못 박은 것만 본다. 글만 든 말풍선은 글이다)
+        slot = gridArea(el, p, ps, r); why = '그리드 칸보다 좁다';
+      }
+      else if (/flex/.test(ps.display)) {
+        if (!ps.flexDirection.startsWith('column')) continue; // 가로 줄의 칸
+        const align = /^(auto|normal)$/.test(s.alignSelf) ? ps.alignItems : s.alignSelf;
+        if (!/^(normal|stretch)$/.test(align) && !media && (!capped(el, s, r) && !edged(el) || textInside(el))) continue; // 내용 폭으로 줄어드는 정렬(테두리 상자·그림·폭을 못 박은 것만 본다. 글만 든 말풍선은 글이다)
+        slot = inner(p); why = '세로 줄 폭보다 좁다';
+      } else {
+        if (/^inline/.test(ps.display) && !media) continue;
+        slot = inner(p); why = media ? '그림이 제 폭에서 멈췄다' : '부모 폭보다 좁다';
+      }
+      // 들여쓰기: 자동이 아닌 좌우 margin 만큼만 좁아졌다
+      if (!media && !/grid/.test(ps.display)) {
+        const ml = typed(el, 'margin-left'), mr = typed(el, 'margin-right');
+        if (ml !== 'auto' && mr !== 'auto' && Math.abs(r.width + px(s.marginLeft) + px(s.marginRight) - (slot.right - slot.left)) <= 1) continue;
+      }
+      judge(el, r, slot, p, why);
     }
   })();
 

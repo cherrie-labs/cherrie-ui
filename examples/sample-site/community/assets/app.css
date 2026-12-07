@@ -41,7 +41,6 @@
   }
 
   /* 글 쪽 */
-  .app-thread-head { max-width: var(--prose-max); }
   .app-byline { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-8); }
   .app-photos { display: grid; gap: var(--space-12); grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--bp-sm) / 2)), 1fr)); margin: 0; }
 

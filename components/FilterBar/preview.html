@@ -15,7 +15,7 @@
   /* 390px 휴대폰 화면 폭(본문 358px)을 흉내 내는 틀. 바는 자기 폭으로 좁은 모양을 고른다 */
   .pv-narrow { width: 390px; max-width: 100%; margin-inline: auto; padding: var(--space-16); border: 1px dashed var(--border-strong); border-radius: var(--radius-lg); box-sizing: border-box; }
   /* 좁은 틀 견본은 이름표와 함께 틀 폭(390)으로 묶어 가운데에 둔다(한쪽 빈 상자) */
-  [data-example]:has(> .pv-narrow) { max-width: 390px; margin-inline: auto; }
+  @media (min-width: 600px) { [data-example]:has(> .pv-narrow) { max-width: 390px; margin-inline: auto; } }
 </style>
 </head>
 <body class="ui-root">

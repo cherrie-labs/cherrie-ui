@@ -230,54 +230,107 @@ try {
   r = await run(goodPage.replace('id="title">주문', 'id="title"><span class="ui-badge">공지</span> 주문'));
   none(r, '상표와 쪽 제목');
 
-  // 한쪽 빈 상자(경고): 상자 안 덩어리가 최대 폭에서 멈춰 한쪽에 붙으면 걸리고, 가운데·채우기·글 문단·폼 칸·줄 배치·좁은 상자는 걸리지 않는다
+  // 한쪽 빈 상자(경고): 덩어리가 놓인 칸보다 좁아 한쪽에 붙으면 걸리고, 가운데·채우기·글 문단·폼 칸·가로 줄 칸·좁은 상자는 걸리지 않는다.
+  // 어떤 CSS 로 좁아졌는지(max-width px·%, width, fit-content, 그림의 제 폭, 그리드 열)는 따지지 않고 결과 좌표로 본다.
   // 시험 카드는 폭을 못 박고 가운데에 둔다(카드 자체가 쪽에서 한쪽에 붙으면 그 카드가 먼저 걸린다)
+  let pos = 0, neg = 0;
+  const B = '한쪽 빈 상자', WRAP = '감긴 마지막 줄';
+  const yes = (r, id, msg, category = B) => { assert(has(r, category, id), msg); pos++; };
+  const no = (r, category = B) => { none(r, category); neg++; };
   const card = (inner, w = 560) => `<main class="ui-page"><div class="ui-card" id="box" style="width:${w}px;margin-inline:auto"><div class="ui-card__body">${inner}</div></div></main>`;
   const block = (id, style) => `<div id="${id}" style="height:40px;background:var(--surface-2);${style}"></div>`;
   r = await run(card(block('stuck', 'max-width:400px')));
-  assert(has(r, '한쪽 빈 상자', 'stuck'), '카드 안 400px 덩어리가 왼쪽에 붙어 오른쪽만 비면 경고');
-  assert(hits(r, '한쪽 빈 상자', 'stuck').every(w => w.gate === false && w.right > w.left), '경고이고 오른쪽 빈 폭이 더 크다');
+  yes(r, 'stuck', '카드 안 400px 덩어리가 왼쪽에 붙어 오른쪽만 비면 경고');
+  assert(hits(r, B, 'stuck').every(w => w.gate === false && w.right > w.left), '경고이고 오른쪽 빈 폭이 더 크다');
   // 달력(400px 에서 멈춤)은 카드 안에서 가운데에 선다. 왼쪽에 붙이면(예약 달력의 옛 모습) 걸린다
   const cal = '<div class="ui-calendar" id="cal"><div style="height:40px"></div></div>';
-  r = await run(card(cal)); none(r, '한쪽 빈 상자');
+  r = await run(card(cal)); no(r);
   r = await run(card(cal), { css: '#cal{margin-inline:0}' });
-  assert(has(r, '한쪽 빈 상자', 'cal'), '왼쪽에 붙은 달력은 경고');
+  yes(r, 'cal', '왼쪽에 붙은 달력은 경고');
   r = await run(card(block('end', 'max-width:400px;margin-left:auto')));
-  assert(has(r, '한쪽 빈 상자', 'end'), '오른쪽에 붙어 왼쪽만 비어도 경고');
-  r = await run(card(block('mid', 'max-width:400px;margin-inline:auto'))); none(r, '한쪽 빈 상자');
-  r = await run(card(block('fill', ''))); none(r, '한쪽 빈 상자');
-  r = await run(card(block('small', 'max-width:500px'))); none(r, '한쪽 빈 상자'); // 빈 폭 차 12px < max(24, 8%)
-  r = await run(card(block('fits', 'max-width:400px'), 420)); none(r, '한쪽 빈 상자'); // 상자가 좁아 덩어리가 채운다
+  yes(r, 'end', '오른쪽에 붙어 왼쪽만 비어도 경고');
+  r = await run(card(block('mid', 'max-width:400px;margin-inline:auto'))); no(r);
+  r = await run(card(block('fill', ''))); no(r);
+  r = await run(card(block('small', 'max-width:500px'))); no(r); // 빈 폭 차 12px < max(24, 8%)
+  r = await run(card(block('fits', 'max-width:400px'), 420)); no(r); // 상자가 좁아 덩어리가 채운다
   // 못 박은 폭(width: 390px 휴대폰 틀)도 멈춘 폭이다. 작은 요소(점·아이콘, 폭 120 미만)와 measure 절반 미만의 짧은 글 상자
   r = await run(card(block('phone', 'width:390px'), 900));
-  assert(has(r, '한쪽 빈 상자', 'phone'), '900px 카드 안 390px 틀이 왼쪽에 붙으면 경고');
-  r = await run(card(block('phone', 'width:390px;margin-inline:auto'), 900)); none(r, '한쪽 빈 상자');
-  r = await run(card(`<div id="dot" style="width:8px;height:8px;background:var(--accent)"></div>`)); none(r, '한쪽 빈 상자');
+  yes(r, 'phone', '900px 카드 안 390px 틀이 왼쪽에 붙으면 경고');
+  r = await run(card(block('phone', 'width:390px;margin-inline:auto'), 900)); no(r);
+  r = await run(card(`<div id="dot" style="width:8px;height:8px;background:var(--accent)"></div>`)); no(r);
   r = await run(card(`<p id="nums" style="max-width:160px;text-align:right">1,111<br>8,888<br>12,000</p>`));
-  assert(has(r, '한쪽 빈 상자', 'nums'), '짧은 폭(160px)에서 멈춘 글 상자는 읽는 폭 예외가 아니다');
-  r = await run(card(`<p id="para" style="max-width:var(--measure)">${'긴 문단 '.repeat(80)}</p><div class="ui-prose" id="prose" style="max-width:480px">${'읽는 글 '.repeat(60)}</div>`, 1000)); none(r, '한쪽 빈 상자'); // 읽는 폭(measure 절반 이상)에서 멈춘 글
-  r = await run(card('<div class="ui-field ui-field--short"><label class="ui-field__label" for="z">우편번호</label><input class="ui-input" id="z"></div>')); none(r, '한쪽 빈 상자');
-  r = await run(card(`<div style="display:flex;gap:16px">${block('row', 'max-width:200px;flex:1')}<button class="ui-btn">찾기</button></div>`)); none(r, '한쪽 빈 상자');
-  r = await run(`<main class="ui-page"><div class="ui-table-wrap"><table class="ui-table"><tbody><tr><td><span class="ui-table__truncate" style="display:block;max-width:180px">말줄임으로 자르는 긴 이름</span></td><td>값</td></tr></tbody></table></div></main>`); none(r, '한쪽 빈 상자');
+  yes(r, 'nums', '짧은 폭(160px)에서 멈춘 글 상자는 읽는 폭 예외가 아니다');
+  r = await run(card(`<p id="para" style="max-width:var(--measure)">${'긴 문단 '.repeat(80)}</p><div class="ui-prose" id="prose" style="max-width:480px">${'읽는 글 '.repeat(60)}</div>`, 1000)); no(r); // 읽는 폭(measure 절반 이상)에서 멈춘 글
+  r = await run(card('<div class="ui-field ui-field--short"><label class="ui-field__label" for="z">우편번호</label><input class="ui-input" id="z"></div>')); no(r);
+  r = await run(card(`<div style="display:flex;gap:16px">${block('row', 'max-width:200px;flex:1')}<button class="ui-btn">찾기</button></div>`)); no(r);
+  r = await run(`<main class="ui-page"><div class="ui-table-wrap"><table class="ui-table"><tbody><tr><td><span class="ui-table__truncate" style="display:block;max-width:180px">말줄임으로 자르는 긴 이름</span></td><td>값</td></tr></tbody></table></div></main>`); no(r);
   // 쪽 본문: 덩어리가 최대 폭에서 멈추고 왼쪽에 붙으면 걸린다(가운데면 통과)
   r = await run(`<div id="wide" style="max-width:800px"><h1>제목</h1><p>본문</p></div>`, { width: 1440 });
-  assert(has(r, '한쪽 빈 상자', 'wide'), '쪽 안 본문 덩어리가 최대 폭에서 멈춰 왼쪽에 붙으면 경고');
-  r = await run(`<div id="wide" style="max-width:800px;margin-inline:auto"><h1>제목</h1><p>본문</p></div>`, { width: 1440 }); none(r, '한쪽 빈 상자');
+  yes(r, 'wide', '쪽 안 본문 덩어리가 최대 폭에서 멈춰 왼쪽에 붙으면 경고');
+  r = await run(`<div id="wide" style="max-width:800px;margin-inline:auto"><h1>제목</h1><p>본문</p></div>`, { width: 1440 }); no(r);
+  // measure 예외는 글 요소에만 건다: 글 끝선(680)에서 멈춘 폼은 넓은 쪽에서 걸린다. 글만 든 목록이 measure 에서 멈춘 것은 문단과 같다
+  r = await run(`<main class="ui-page"><form id="form680" style="max-width:var(--measure)"><div class="ui-field"><label class="ui-field__label" for="fa">이름</label><input class="ui-input" id="fa"></div></form></main>`, { width: 1440 });
+  yes(r, 'form680', 'measure 에서 멈춘 폼은 글 예외가 아니다');
+  r = await run(`<main class="ui-page" data-frame="read" data-width="fill"><div class="ui-page__body"><ul id="ul680" style="max-width:var(--measure)"><li>${'목록 글 '.repeat(40)}</li><li>둘째</li></ul></div><aside class="ui-page__aside"><div style="height:200px">목차</div></aside></main>`, { width: 1440 }); no(r);
+  r = await run(card(`<div class="ui-table-wrap" id="tw680" style="max-width:var(--measure)"><table class="ui-table"><tbody>${'<tr><td>가</td><td>1</td></tr>'.repeat(3)}</tbody></table></div>`, 1100), { width: 1440 });
+  yes(r, 'tw680', '읽는 쪽 밖에서 measure 에서 멈춰 왼쪽에 붙은 표');
+  // % 최대 폭·내용 폭(fit-content)으로 멈춘 덩어리도 같다
+  r = await run(card(`<div id="pct" style="width:max-content;max-width:100%"><div style="width:500px;height:40px;background:var(--surface-2)"></div></div>`, 900));
+  yes(r, 'pct', 'max-width:100% + 내용 폭으로 멈춘 덩어리');
+  // 그리드 열: 열 합이 그릇보다 좁거나 옆 칸이 비면 그리드가 걸린다(옆 칸 없는 옛 읽는 쪽 모습). 칸을 다 채운 카드 격자는 걸리지 않는다
+  r = await run(`<main class="ui-page" data-frame="read" id="rd" style="grid-template-columns:minmax(0,var(--measure)) var(--side-width)"><div class="ui-page__body"><div class="ui-card" style="height:80px">카드</div></div></main>`, { width: 1440 });
+  yes(r, 'rd', '빈 옆 칸 때문에 본문 묶음이 한쪽에 붙은 읽는 쪽');
+  r = await run(`<main class="ui-page" data-frame="read"><div class="ui-page__body"><div class="ui-card" style="height:80px">카드</div></div></main>`, { width: 1440 }); no(r); // 옆 칸이 없으면 본문 칸이 쪽 폭을 받는다
+  r = await run(`<main class="ui-page"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">${'<div class="ui-card" style="height:60px">칸</div>'.repeat(3)}</div></main>`, { width: 1440 }); no(r);
+  // 옆에 형제가 있어도 그 덩어리의 그리드 칸을 그릇으로 잰다. 앞으로 모으는 정렬(justify-items: start) 안의 테두리 상자도 본다
+  r = await run(card(`<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">${block('gcell', 'max-width:300px')}${block('gpeer', '')}</div>`, 1100));
+  yes(r, 'gcell', '그리드 칸 안에서 멈춘 덩어리(옆 칸이 있어도)');
+  r = await run(card(`<div style="display:grid;justify-items:start"><div class="ui-card" id="startcard" style="padding:16px"><div style="width:400px;height:40px"></div></div></div>`, 900));
+  yes(r, 'startcard', '앞으로 모은 그리드 안의 테두리 상자');
+  // 그림·iframe 은 폼 조작 칸이 아니라 덩어리다
+  r = await run(card(`<img id="photo" alt="" width="400" height="200" style="max-width:400px" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200'/%3E">`, 900));
+  yes(r, 'photo', '카드 안 400px 사진이 왼쪽에 붙으면 경고');
+  r = await run(card(`<img id="photo" alt="" width="400" height="200" style="display:block;max-width:400px;margin-inline:auto" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200'/%3E">`, 900)); no(r);
+  // 가로 줄: 상자 덩어리만 든 줄이 줄 폭을 다 쓰지 않으면 줄이 걸린다. 단추 줄(조작 칸)은 뺀다
+  r = await run(card(`<div id="frow" style="display:flex;gap:16px"><div class="ui-card" style="width:200px;height:60px"></div><div class="ui-card" style="width:200px;height:60px"></div></div>`, 900));
+  yes(r, 'frow', '상자 둘이 왼쪽에 모여 줄 오른쪽이 빈 가로 줄');
+  r = await run(card(`<div style="display:flex;gap:8px"><button class="ui-btn">저장</button><button class="ui-btn">취소</button></div>`, 900)); no(r);
+  // 들여쓰기(자동이 아닌 margin 만큼 좁아진 것)는 멈춘 것이 아니다
+  r = await run(card(block('indent', 'margin-left:48px'), 900)); no(r);
+  // 600px 미만은 시작선에 붙는 것이 규칙이다(390px 수렴). 같은 덩어리를 오른쪽에 붙이면 걸린다
+  r = await run(`<main class="ui-page">${block('n390', 'max-width:280px')}</main>`, { width: 390 }); no(r);
+  r = await run(`<main class="ui-page">${block('n390', 'width:280px;margin-left:auto')}</main>`, { width: 390 });
+  yes(r, 'n390', '390 에서 오른쪽에 붙은 좁은 덩어리');
+  // 폼 칸·FormLayout 안 달력은 라벨 시작선에 붙는다(가운데로 가지 않는다)
+  r = await run(`<main class="ui-page"><div class="ui-field" style="width:640px"><label class="ui-field__label" id="flab">날짜</label><div class="ui-calendar" id="fcal"><div style="height:40px"></div></div></div><form class="ui-form-layout"><p id="flp">안내</p><div class="ui-calendar" id="fcal2"><div style="height:40px"></div></div></form></main>`, { width: 1200 });
+  no(r);
+  const calX = await page.evaluate(() => ['flab', 'fcal', 'flp', 'fcal2'].map(id => document.getElementById(id).getBoundingClientRect().left));
+  assert.equal(calX[1], calX[0], `폼 칸 안 달력 x(${calX[1]}) = 라벨 x(${calX[0]})`);
+  assert.equal(calX[3], calX[2], `FormLayout 안 달력 x(${calX[3]}) = 폼 글 x(${calX[2]})`);
+  // 감긴 마지막 줄: 테두리 상자로 묶인 칸 줄이 감겨 마지막 줄이 덜 차면 걸린다. 칸 넷 지표 묶음은 3 + 1 대신 2 + 2 로 감긴다
+  r = await run(`<main class="ui-page"><div id="tiles" style="display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--border)">${'<div style="height:60px;border:1px solid var(--border)">칸</div>'.repeat(4)}</div></main>`, { width: 1200 });
+  yes(r, 'tiles', '3 + 1 로 감긴 테두리 칸 묶음', WRAP);
+  const stat = n => `<div class="ui-stat"><span class="ui-stat__label">지표 ${n}</span><span class="ui-stat__value"><span class="ui-stat__number">1,234</span></span></div>`;
+  r = await run(`<main class="ui-page"><div class="ui-stat-group ui-stat-group--joined" id="sg">${[1, 2, 3, 4].map(stat).join('')}</div></main>`, { width: 700 });
+  no(r, WRAP);
+  assert.equal(await page.$eval('#sg', el => getComputedStyle(el).gridTemplateColumns.split(' ').length), 2, '700 에서 칸 넷 지표 묶음은 2열');
+  r = await run(`<main class="ui-page"><div class="ui-stat-group" id="sg4">${[1, 2, 3, 4].map(stat).join('')}</div></main>`, { width: 1200 });
+  assert.equal(await page.$eval('#sg4', el => getComputedStyle(el).gridTemplateColumns.split(' ').length), 4, '1200 에서 칸 넷 지표 묶음은 4열');
   // 이유를 단 건너뛰기는 뺀다
   r = await run(card(block('skipped', 'max-width:400px" data-audit-skip="한쪽 빈 상자: 견본 폭 그림')));
-  none(r, '한쪽 빈 상자'); assert(r.skipped.some(s => s.judgment === '한쪽 빈 상자'));
+  no(r); assert(r.skipped.some(s => s.judgment === B));
   // only 로 이 판정만 돌릴 수 있다(check-balance.mjs)
   await page.setViewportSize({ width: 1200, height: 900 });
   await page.setContent(`<!doctype html><html lang="ko" data-density="regular"><head><style>${tokensCss}\n${bundleCss}</style></head><body class="ui-root">${card(block('only', 'max-width:400px'))}</body></html>`);
-  const onlyResult = await page.evaluate(auditPage, { ...options, only: ['한쪽 빈 상자'] });
-  assert.deepEqual(Object.keys(onlyResult.checked), ['한쪽 빈 상자'], 'only 는 고른 판정만 돌린다');
-  assert.deepEqual(onlyResult.warnings.map(w => w.category), ['한쪽 빈 상자']);
+  const onlyResult = await page.evaluate(auditPage, { ...options, only: [B, WRAP] });
+  assert.deepEqual(Object.keys(onlyResult.checked).sort(), [B, WRAP].sort(), 'only 는 고른 판정만 돌린다');
+  assert.deepEqual(onlyResult.warnings.map(w => w.category), [B]);
 
   // 관문 아홉이 저마다 한 번 이상 실패(gate: true)로 잡혔다
   assert.deepEqual(PAGE_GATES.filter(g => !seen.includes(g)), [], '실패로 잡힌 적 없는 관문');
   // 경고 행은 관문 여부와 위치를 갖는다
   assert(r.warnings.every(w => typeof w.gate === 'boolean' && w.selector && w.rect));
-  console.log('PASS: 관문 아홉(밀도 속성과 섬 · 상표와 쪽 제목 3틀 + 좁은 폭 메뉴 단추 · 시작선 수 · 같은 관계의 다른 단계 · 행 높이 · 제목 순서 · 390px 수렴 · 없는 클래스 · 제목 아래 < 제목 위) · data-audit-skip · 스크롤된 쪽 · 접힌 옆 칸 순서 · 글 폭의 코드 · Cluster 안 글 줄 · 띠 쪽 머리 · 표 묶음 머리 행과 마지막 행 · 스크립트가 다는 클래스 · 배지로 시작하는 제목 · 알림 띠 아래 쪽 머리 · 한쪽 빈 상자(걸릴 것 6 · 안 걸릴 것 13 · only)');
+  console.log(`PASS: 관문 아홉(밀도 속성과 섬 · 상표와 쪽 제목 3틀 + 좁은 폭 메뉴 단추 · 시작선 수 · 같은 관계의 다른 단계 · 행 높이 · 제목 순서 · 390px 수렴 · 없는 클래스 · 제목 아래 < 제목 위) · data-audit-skip · 스크롤된 쪽 · 접힌 옆 칸 순서 · 글 폭의 코드 · Cluster 안 글 줄 · 띠 쪽 머리 · 표 묶음 머리 행과 마지막 행 · 스크립트가 다는 클래스 · 배지로 시작하는 제목 · 알림 띠 아래 쪽 머리 · 한쪽 빈 상자 · 감긴 마지막 줄(걸릴 것 ${pos} · 안 걸릴 것 ${neg} · only)`);
 } finally {
   await browser.close();
 }

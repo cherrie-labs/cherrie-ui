@@ -19980,13 +19980,25 @@ window.SystemData = {
            "제품 코드가 `Armatura.version`을 읽으면 `undefined`가 된다. 판은 `tokens.json`의 `version`으로 본다"
           ],
           [
-           "달력(`ui-calendar`)이 최대 폭(400px)에서 멈출 때 놓인 칸의 왼쪽이 아니라 가운데에 선다(`margin-inline: auto`). 넓은 카드에서 오른쪽만 비던 모습을 없앴다",
-           "달력을 칸 왼쪽에 붙여야 하는 화면이면 제품 CSS에서 `margin-inline: 0`을 준다. 칸을 다 채우려면 `ui-calendar--fill`"
+           "달력(`ui-calendar`)이 최대 폭(400px)에서 멈출 때 놓인 칸의 왼쪽이 아니라 가운데에 선다(`margin-inline: auto`). 넓은 카드에서 오른쪽만 비던 모습을 없앴다. 폼 칸(`ui-field`)·`FormLayout` 안의 달력은 전처럼 라벨 시작선에 붙는다",
+           "폼 밖에서 달력을 칸 왼쪽에 붙여야 하는 화면이면 제품 CSS에서 `margin-inline: 0`을 준다. 칸을 다 채우려면 `ui-calendar--fill`. 폼 안에 날짜를 바로 고르는 달력을 둔 화면은 할 일이 없다"
+          ],
+          [
+           "쪽 틀 안의 한 열 `FormLayout`이 글 끝선(`measure` 680)에서 멈추지 않고 놓인 칸 폭을 다 쓴다. 넓은 쪽에서 폼 오른쪽만 비던 모습을 없앴다",
+           "쪽 틀에 바로 놓은 폼의 입력 칸이 넓어진다. 짧게 둘 칸은 `ui-field--short`(120)·`ui-field--medium`(240)을 단다. 폼 묶음 자체를 좁게 두려면 읽는 쪽(`read`)의 옆 칸에 도움말·요약을 둔다"
+          ],
+          [
+           "옆 칸(`ui-page__aside`)이 없거나 숨긴(`hidden`) 읽는 쪽(`ui-page[data-frame=\"read\"]`)은 본문 칸이 쪽 안쪽 폭을 다 받는다. 전에는 빈 옆 칸 자리(`gap-aside` + 240)가 남아 오른쪽만 비었다",
+           "옆 칸 없는 읽는 쪽의 카드·폼·표가 쪽 끝선까지 넓어진다. 문단(`ui-text--prose`·`ui-prose`·쪽 머리 설명)은 그대로 `measure`다. 꾸밈 없는 `<p>`를 본문에 바로 둔 쪽은 문단이 넓어지니 `ui-text--prose`를 단다"
+          ],
+          [
+           "지표 묶음(`ui-stat-group`)에 칸이 넷이면 4열이 들어가지 않는 폭에서 3 + 1이 아니라 2 + 2로 감긴다. 한 면 묶음(`--joined`)의 테두리 안 오른쪽만 비던 모습을 없앴다",
+           "할 일이 없다. 칸 넷 묶음의 700px 안팎 화면에서 칸 폭이 넓어진다"
           ]
          ]
         }
        ],
-       "count": 2
+       "count": 5
       },
       {
        "title": "새로 생긴 것",
@@ -20151,7 +20163,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "**한쪽 빈 상자 검사:** 쪽 검사(`auditPage`)에 「한쪽 빈 상자」 경고를 더했다. 상자 안 덩어리가 최대 폭이나 px로 못 박은 폭에서 멈춰 좌우 빈 폭 차가 max(24px, 안쪽 폭 8%) 이상이면 걸린다(읽는 폭의 글·폼 칸·작은 요소·줄 배치는 뺀다). `tools/capture/check-balance.mjs`가 샘플 사이트 모든 쪽과 부품 미리보기를 1440·1200·700·390px에서 돌린다. 예약·업무 달력, 부품 미리보기 52개의 견본 묶음·휴대폰 틀, 문서 사이트 그림 두 곳을 고치고, 폭 자체가 보여 줄 대상인 견본 둘(Cover·Stack)은 이유를 달아 빼서 0건이다. 기준과 고친 목록은 `components/Page/README.md` 「한쪽 빈 상자」."
+             "text": "**한쪽 빈 상자 검사:** 쪽 검사(`auditPage`)에 「한쪽 빈 상자」·「감긴 마지막 줄」 경고를 더했다. 덩어리가 놓인 칸(부모 안쪽 폭, 그리드 칸)보다 좁아 좌우 빈 폭 차가 max(24px, 칸 안쪽 폭 8%) 이상이면 걸린다. 어떤 CSS로 좁아졌는지는 따지지 않고 결과 좌표로 본다. 칸을 다 쓰지 않는 그리드(빈 옆 칸, 열 합 < 그릇 폭)와 앞으로 모은 상자 줄, 테두리 상자로 묶인 칸 줄의 덜 찬 마지막 줄(3 + 1)도 잡는다(읽는 폭의 글 요소·폼 조작 칸·작은 요소·가로 줄의 칸·600px 미만의 시작선 정렬은 뺀다). 폼(`FormLayout`)은 글이 아니라 `measure`에서 멈추면 걸린다. `tools/capture/check-balance.mjs`가 샘플 사이트 모든 쪽과 부품 미리보기를 1440·1200·700·390px에서 돌린다. 예약·업무 달력, 쪽 틀 폼 폭, 옆 칸 없는 읽는 쪽, 문서 샘플(docs) 쪽의 `fill`, 커뮤니티 글 머리·상점 주문 완료·팀 초대 폼, 지표 묶음의 감긴 줄, 부품 미리보기의 견본 묶음·견본 줄·휴대폰 틀(600px 이상에서만 가운데), 문서 사이트 그림 두 곳을 고치고, 폭 자체가 보여 줄 대상인 견본 둘(Cover·Stack)은 이유를 달아 빼서 0건이다. 기준과 고친 목록은 `components/Page/README.md` 「한쪽 빈 상자」."
             }
            ]
           }
@@ -23194,7 +23206,7 @@ window.SystemData = {
           "blocks": [
            {
             "t": "p",
-            "text": "**끝선은 둘까지다.** 끝선은 글 끝선(`measure`)과 쪽 끝선뿐이다. 읽는 글·한 열 폼·쪽 머리 설명은 글 끝선에서, 표·격자·도구 줄은 쪽 끝선에서 멈춘다. 표에서 남는 폭을 가질 열은 하나다."
+            "text": "**끝선은 둘까지다.** 끝선은 글 끝선(`measure`)과 쪽 끝선뿐이다. 읽는 글·쪽 머리 설명은 글 끝선에서, 표·격자·도구 줄·폼은 쪽 끝선(놓인 칸 끝)에서 멈춘다. 표에서 남는 폭을 가질 열은 하나다."
            }
           ]
          },
@@ -23997,9 +24009,9 @@ window.SystemData = {
      "line": "토큰",
      "earlier": [],
      "components": [
-      "Page",
       "Container",
       "Diagram",
+      "Page",
       "Blockquote",
       "EmptyState",
       "Example",
@@ -28054,7 +28066,7 @@ window.SystemData = {
         "blocks": [
          {
           "t": "p",
-          "text": "**폼 폭.** 쪽 틀 안의 한 열 `FormLayout`은 글 끝선(`measure`)에서 멈춘다. 두 열 줄(`__row`)이 섞인 폼도 한 열 폼이다(두 칸이 680 안에 들어간다). 라벨이 왼쪽에 서는 폼(`ui-form-layout--horizontal`), 세 열 줄(`__row--3`)이 있는 폼, 카드 안 폼은 놓인 상자 폭을 그대로 쓴다. 쪽 틀 밖의 폼도 놓인 상자 폭이다."
+          "text": "**폼 폭.** `FormLayout`은 쪽 틀 안이든 밖이든 놓인 칸의 폭을 그대로 쓴다. 글 끝선(`measure`)에서 멈추면 넓은 화면에서 폼 오른쪽만 빈다(아래 「한쪽 빈 상자」). 칸 하나하나의 폭은 필드가 정한다(`ui-field--short` 120 · `ui-field--medium` 240). 폼을 좁게 두려면 읽는 쪽(`read`)의 옆 칸에 도움말·요약을 둔다. 2026-12-07까지는 쪽 틀 안의 한 열 폼이 `measure`에서 멈췄다."
          }
         ]
        },
@@ -28101,7 +28113,11 @@ window.SystemData = {
      },
      {
       "t": "p",
-      "text": "`AppShell` 두 칸은 문서 사이트(system)처럼 `data-width=\"fill\"`을 단 읽는 쪽이다. `fill`이 없으면 1440px `AppShell`에서 본문 272~952(680), 옆 칸 1000~1240이다."
+      "text": "`AppShell` 두 칸은 문서 사이트(system)처럼 `data-width=\"fill\"`을 단 읽는 쪽이다. `fill`이 없으면 1440px `AppShell`에서 본문 272~952(680), 옆 칸 1000~1240이고 옆 칸 오른쪽 168px이 빈다. 쪽 안쪽 폭이 읽는 묶음(본문 680 + `gap-aside` 48 + 옆 칸 240 = 968)보다 넓은 곳(`AppShell`, `ui-page-shell`)에서는 `fill`을 단다. `TopNav` 사이트는 `<html data-width=\"read\">`로 쪽 안쪽 폭을 묶음 폭에 맞춘다."
+     },
+     {
+      "t": "p",
+      "text": "옆 칸이 없는 읽는 쪽은 빈 옆 칸 자리를 남기지 않는다. 본문 칸이 쪽 안쪽 폭을 다 받고, 문단(`ui-text--prose`·쪽 머리 설명·`ui-prose`)은 여전히 `measure`에서 멈춘다. 카드·폼·단계 표시는 쪽 끝선까지 간다."
      },
      {
       "t": "ul",
@@ -28236,7 +28252,8 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
-       "shell": "TopNav"
+       "shell": "TopNav",
+       "aside": false
       }
      ]
     },
@@ -28254,7 +28271,8 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": true,
-       "shell": "AppShell"
+       "shell": "AppShell",
+       "aside": false
       },
       {
        "file": "component.html",
@@ -28264,7 +28282,8 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": true,
-       "shell": "AppShell"
+       "shell": "AppShell",
+       "aside": false
       },
       {
        "file": "components.html",
@@ -28274,7 +28293,8 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
-       "shell": "AppShell"
+       "shell": "AppShell",
+       "aside": false
       },
       {
        "file": "content.html",
@@ -28284,7 +28304,8 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": true,
-       "shell": "AppShell"
+       "shell": "AppShell",
+       "aside": false
       },
       {
        "file": "contributing.html",
@@ -28294,7 +28315,8 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": true,
-       "shell": "AppShell"
+       "shell": "AppShell",
+       "aside": false
       },
       {
        "file": "foundations-accessibility.html",
@@ -28304,7 +28326,8 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": true,
-       "shell": "AppShell"
+       "shell": "AppShell",
+       "aside": false
       },
       {
        "file": "foundations-color.html",
@@ -28314,7 +28337,8 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": true,
-       "shell": "AppShell"
+       "shell": "AppShell",
+       "aside": false
       },
       {
        "file": "foundations-icons.html",
@@ -28324,7 +28348,8 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": true,
-       "shell": "AppShell"
+       "shell": "AppShell",
+       "aside": false
       },
       {
        "file": "foundations-layout.html",
@@ -28334,7 +28359,8 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": true,
-       "shell": "AppShell"
+       "shell": "AppShell",
+       "aside": false
       },
       {
        "file": "foundations-motion.html",
@@ -28344,7 +28370,8 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": true,
-       "shell": "AppShell"
+       "shell": "AppShell",
+       "aside": false
       },
       {
        "file": "foundations-radius.html",
@@ -28354,7 +28381,8 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": true,
-       "shell": "AppShell"
+       "shell": "AppShell",
+       "aside": false
       },
       {
        "file": "foundations-shadow.html",
@@ -28364,7 +28392,8 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": true,
-       "shell": "AppShell"
+       "shell": "AppShell",
+       "aside": false
       },
       {
        "file": "foundations-space.html",
@@ -28374,7 +28403,8 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": true,
-       "shell": "AppShell"
+       "shell": "AppShell",
+       "aside": false
       },
       {
        "file": "foundations-type.html",
@@ -28384,7 +28414,8 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": true,
-       "shell": "AppShell"
+       "shell": "AppShell",
+       "aside": false
       },
       {
        "file": "getting-started.html",
@@ -28394,7 +28425,8 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": true,
-       "shell": "AppShell"
+       "shell": "AppShell",
+       "aside": false
       },
       {
        "file": "index.html",
@@ -28404,7 +28436,8 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": true,
-       "shell": "AppShell"
+       "shell": "AppShell",
+       "aside": false
       },
       {
        "file": "patterns.html",
@@ -28414,7 +28447,8 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": true,
-       "shell": "AppShell"
+       "shell": "AppShell",
+       "aside": false
       },
       {
        "file": "principles.html",
@@ -28424,7 +28458,8 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": true,
-       "shell": "AppShell"
+       "shell": "AppShell",
+       "aside": false
       },
       {
        "file": "templates.html",
@@ -28434,7 +28469,8 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
-       "shell": "AppShell"
+       "shell": "AppShell",
+       "aside": false
       },
       {
        "file": "tokens.html",
@@ -28444,7 +28480,8 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
-       "shell": "AppShell"
+       "shell": "AppShell",
+       "aside": false
       }
      ]
     },
@@ -28462,7 +28499,8 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
-       "shell": "AppShell"
+       "shell": "AppShell",
+       "aside": false
       },
       {
        "file": "orders.html",
@@ -28472,7 +28510,8 @@ window.SystemData = {
        "frame": "content",
        "full": true,
        "fill": false,
-       "shell": "AppShell"
+       "shell": "AppShell",
+       "aside": false
       },
       {
        "file": "products.html",
@@ -28482,7 +28521,8 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
-       "shell": "AppShell"
+       "shell": "AppShell",
+       "aside": false
       },
       {
        "file": "settings.html",
@@ -28492,7 +28532,8 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": false,
-       "shell": "AppShell"
+       "shell": "AppShell",
+       "aside": false
       }
      ]
     },
@@ -28510,7 +28551,8 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": false,
-       "shell": "TopNav"
+       "shell": "TopNav",
+       "aside": true
       },
       {
        "file": "archive.html",
@@ -28520,7 +28562,8 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": false,
-       "shell": "TopNav"
+       "shell": "TopNav",
+       "aside": true
       },
       {
        "file": "index.html",
@@ -28530,7 +28573,8 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": false,
-       "shell": "TopNav"
+       "shell": "TopNav",
+       "aside": true
       },
       {
        "file": "post.html",
@@ -28540,7 +28584,8 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": false,
-       "shell": "TopNav"
+       "shell": "TopNav",
+       "aside": true
       }
      ]
     },
@@ -28558,7 +28603,8 @@ window.SystemData = {
        "frame": "bands",
        "full": false,
        "fill": false,
-       "shell": "TopNav"
+       "shell": "TopNav",
+       "aside": false
       },
       {
        "file": "signup.html",
@@ -28568,7 +28614,8 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": false,
-       "shell": "TopNav"
+       "shell": "TopNav",
+       "aside": false
       }
      ]
     },
@@ -28585,8 +28632,9 @@ window.SystemData = {
        "width": "",
        "frame": "read",
        "full": false,
-       "fill": false,
-       "shell": "page-shell"
+       "fill": true,
+       "shell": "page-shell",
+       "aside": true
       },
       {
        "file": "changelog.html",
@@ -28595,8 +28643,9 @@ window.SystemData = {
        "width": "",
        "frame": "read",
        "full": false,
-       "fill": false,
-       "shell": "page-shell"
+       "fill": true,
+       "shell": "page-shell",
+       "aside": true
       },
       {
        "file": "guide.html",
@@ -28605,8 +28654,9 @@ window.SystemData = {
        "width": "",
        "frame": "read",
        "full": false,
-       "fill": false,
-       "shell": "page-shell"
+       "fill": true,
+       "shell": "page-shell",
+       "aside": true
       },
       {
        "file": "index.html",
@@ -28615,8 +28665,9 @@ window.SystemData = {
        "width": "",
        "frame": "read",
        "full": false,
-       "fill": false,
-       "shell": "page-shell"
+       "fill": true,
+       "shell": "page-shell",
+       "aside": true
       }
      ]
     },
@@ -28634,7 +28685,8 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
-       "shell": "AppShell"
+       "shell": "AppShell",
+       "aside": false
       },
       {
        "file": "index.html",
@@ -28644,7 +28696,8 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
-       "shell": "AppShell"
+       "shell": "AppShell",
+       "aside": false
       },
       {
        "file": "issues.html",
@@ -28654,7 +28707,8 @@ window.SystemData = {
        "frame": "content",
        "full": true,
        "fill": false,
-       "shell": "AppShell"
+       "shell": "AppShell",
+       "aside": false
       },
       {
        "file": "team.html",
@@ -28664,7 +28718,8 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
-       "shell": "AppShell"
+       "shell": "AppShell",
+       "aside": false
       }
      ]
     },
@@ -28682,7 +28737,8 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
-       "shell": "TopNav"
+       "shell": "TopNav",
+       "aside": false
       },
       {
        "file": "checkout.html",
@@ -28692,7 +28748,8 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
-       "shell": "TopNav"
+       "shell": "TopNav",
+       "aside": false
       },
       {
        "file": "index.html",
@@ -28702,7 +28759,8 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
-       "shell": "TopNav"
+       "shell": "TopNav",
+       "aside": false
       },
       {
        "file": "product.html",
@@ -28712,7 +28770,8 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
-       "shell": "TopNav"
+       "shell": "TopNav",
+       "aside": false
       }
      ]
     },
@@ -28730,7 +28789,8 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
-       "shell": "TopNav"
+       "shell": "TopNav",
+       "aside": false
       },
       {
        "file": "profile.html",
@@ -28740,7 +28800,8 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
-       "shell": "TopNav"
+       "shell": "TopNav",
+       "aside": false
       },
       {
        "file": "thread.html",
@@ -28750,7 +28811,8 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
-       "shell": "TopNav"
+       "shell": "TopNav",
+       "aside": false
       },
       {
        "file": "write.html",
@@ -28760,7 +28822,8 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": false,
-       "shell": "TopNav"
+       "shell": "TopNav",
+       "aside": false
       }
      ]
     },
@@ -28778,7 +28841,8 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
-       "shell": "TopNav"
+       "shell": "TopNav",
+       "aside": false
       },
       {
        "file": "index.html",
@@ -28788,7 +28852,8 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
-       "shell": "TopNav"
+       "shell": "TopNav",
+       "aside": false
       },
       {
        "file": "mine.html",
@@ -28798,7 +28863,8 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
-       "shell": "TopNav"
+       "shell": "TopNav",
+       "aside": false
       },
       {
        "file": "reserve.html",
@@ -28808,7 +28874,8 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
-       "shell": "TopNav"
+       "shell": "TopNav",
+       "aside": false
       }
      ]
     },
@@ -28826,7 +28893,8 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
-       "shell": "AppShell"
+       "shell": "AppShell",
+       "aside": false
       },
       {
        "file": "index.html",
@@ -28836,7 +28904,8 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
-       "shell": "AppShell"
+       "shell": "AppShell",
+       "aside": false
       },
       {
        "file": "report.html",
@@ -28846,7 +28915,8 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
-       "shell": "AppShell"
+       "shell": "AppShell",
+       "aside": false
       },
       {
        "file": "transactions.html",
@@ -28856,7 +28926,8 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
-       "shell": "AppShell"
+       "shell": "AppShell",
+       "aside": false
       }
      ]
     }
@@ -28957,7 +29028,8 @@ window.SystemData = {
      "막대 안 높이",
      "칸 빈칸",
      "긴 짧은 칸",
-     "한쪽 빈 상자"
+     "한쪽 빈 상자",
+     "감긴 마지막 줄"
     ]
    },
    "examples": {
@@ -28966,7 +29038,7 @@ window.SystemData = {
      "name": "밀도 세 단계",
      "title": "밀도 세 단계",
      "note": "한 줄 행은 글자·행 안 단추·배지·아바타·선택 칸·작은 아이콘 단추(ui-btn--sm)가 든 행 모두 row-h(33 · 45 · 55px)다. 보조 줄이 있는 행은 pad-row-block 여백으로 49 · 61 · 71px다. 줄이 감기는 설명 칸도 pad-row-block 여백을 지켜 글자가 행 선에 닿지 않는다. 첫 칸·끝 칸 여백은 pad-box-inline 이다",
-     "source": "<div class=\"ui-stack ui-stack--32\">\n  <section data-density=\"compact\" aria-label=\"표 compact\" class=\"ui-stack ui-stack--8\">\n    <div class=\"ui-table-wrap\">\n      <table class=\"ui-table\">\n        <caption class=\"ui-sr-only\">팀원 (compact)</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\">이름</th>\n            <th scope=\"col\">역할</th>\n            <th scope=\"col\">상태</th>\n            <th scope=\"col\" class=\"ui-table__num\">프로젝트</th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td class=\"ui-table__primary\">김하늘</td>\n            <td>편집자</td>\n            <td>10-17 09:12</td>\n            <td class=\"ui-table__num\">12</td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__primary\">박서준</td>\n            <td>편집자</td>\n            <td>\n              <button type=\"button\" class=\"ui-btn ui-btn--secondary\">초대 다시 보내기</button>\n            </td>\n            <td class=\"ui-table__num\">3</td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__primary\">이도윤</td>\n            <td>관리자</td>\n            <td><span class=\"ui-badge ui-badge--warning\"><span class=\"ui-badge__dot\"></span>초대 대기</span></td>\n            <td class=\"ui-table__num\">7</td>\n          </tr>\n          <tr>\n            <td><span class=\"ui-table__primary\">정민호</span><span class=\"ui-table__sub\">minho.jung@example.com</span></td>\n            <td>보기 전용</td>\n            <td>10-15 11:02</td>\n            <td class=\"ui-table__num\">0</td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__primary\">최유진</td>\n            <td><span class=\"ui-avatar ui-avatar--sm\" aria-hidden=\"true\">최</span></td>\n            <td>10-16 18:40</td>\n            <td class=\"ui-table__num\">5</td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n    <div class=\"ui-table-wrap\">\n      <table class=\"ui-table\">\n        <caption class=\"ui-sr-only\">선택 칸과 행 동작 (compact)</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\" class=\"ui-table__select\"><span class=\"ui-sr-only\">선택</span></th>\n            <th scope=\"col\">이름</th>\n            <th scope=\"col\">역할</th>\n            <th scope=\"col\" class=\"ui-table__actions\"><span class=\"ui-sr-only\">동작</span></th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td class=\"ui-table__select\">\n              <label class=\"ui-check\">\n                <input type=\"checkbox\" aria-label=\"김하늘 선택 (compact)\">\n                <span class=\"ui-check__box\">\n                  <svg class=\"ui-check__tick\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"20 6 9 17 4 12\"/></svg>\n                  <svg class=\"ui-check__dash\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg>\n                </span>\n              </label>\n            </td>\n            <td class=\"ui-table__primary\">김하늘</td>\n            <td>편집자</td>\n            <td class=\"ui-table__actions\">\n              <button type=\"button\" class=\"ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm\" aria-label=\"김하늘 더보기 (compact)\"><i class=\"ui-icon\" data-icon=\"dots-three-vertical\"></i></button>\n            </td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__select\">\n              <label class=\"ui-check\">\n                <input type=\"checkbox\" aria-label=\"박서준 선택 (compact)\">\n                <span class=\"ui-check__box\">\n                  <svg class=\"ui-check__tick\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"20 6 9 17 4 12\"/></svg>\n                  <svg class=\"ui-check__dash\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg>\n                </span>\n              </label>\n            </td>\n            <td class=\"ui-table__primary\">박서준</td>\n            <td>편집자</td>\n            <td class=\"ui-table__actions\">\n              <button type=\"button\" class=\"ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm\" aria-label=\"박서준 더보기 (compact)\"><i class=\"ui-icon\" data-icon=\"dots-three-vertical\"></i></button>\n            </td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n    <div class=\"ui-table-wrap\" style=\"max-width:var(--measure)\">\n      <table class=\"ui-table\">\n        <caption class=\"ui-sr-only\">표 변형 (compact)</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\">변형</th>\n            <th scope=\"col\">하는 일</th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td class=\"ui-table__nowrap\"><code>ui-table--single</code></td>\n            <td>보조 줄(ui-table__sub)을 화면에서만 숨겨 모든 행을 한 줄 행 높이로 둔다. 화면 낭독기는 보조 줄을 그대로 읽고, 600px 미만에서 쌓인 표는 보조 줄을 숨기지 않는다.</td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__nowrap\"><code>ui-table--compact</code></td>\n            <td>이 표 하나만 행 높이를 33px로 바꾼다. 손가락 화면과 600px 미만에서는 행 안 조작 요소(44px)가 들어가는 45px 행이다.</td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n  </section>\n  <section data-density=\"regular\" aria-label=\"표 regular\" class=\"ui-stack ui-stack--8\">\n    <div class=\"ui-table-wrap\">\n      <table class=\"ui-table\">\n        <caption class=\"ui-sr-only\">팀원 (regular)</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\">이름</th>\n            <th scope=\"col\">역할</th>\n            <th scope=\"col\">상태</th>\n            <th scope=\"col\" class=\"ui-table__num\">프로젝트</th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td class=\"ui-table__primary\">김하늘</td>\n            <td>편집자</td>\n            <td>10-17 09:12</td>\n            <td class=\"ui-table__num\">12</td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__primary\">박서준</td>\n            <td>편집자</td>\n            <td>\n              <button type=\"button\" class=\"ui-btn ui-btn--secondary\">초대 다시 보내기</button>\n            </td>\n            <td class=\"ui-table__num\">3</td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__primary\">이도윤</td>\n            <td>관리자</td>\n            <td><span class=\"ui-badge ui-badge--warning\"><span class=\"ui-badge__dot\"></span>초대 대기</span></td>\n            <td class=\"ui-table__num\">7</td>\n          </tr>\n          <tr>\n            <td><span class=\"ui-table__primary\">정민호</span><span class=\"ui-table__sub\">minho.jung@example.com</span></td>\n            <td>보기 전용</td>\n            <td>10-15 11:02</td>\n            <td class=\"ui-table__num\">0</td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__primary\">최유진</td>\n            <td><span class=\"ui-avatar ui-avatar--sm\" aria-hidden=\"true\">최</span></td>\n            <td>10-16 18:40</td>\n            <td class=\"ui-table__num\">5</td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n    <div class=\"ui-table-wrap\">\n      <table class=\"ui-table\">\n        <caption class=\"ui-sr-only\">선택 칸과 행 동작 (regular)</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\" class=\"ui-table__select\"><span class=\"ui-sr-only\">선택</span></th>\n            <th scope=\"col\">이름</th>\n            <th scope=\"col\">역할</th>\n            <th scope=\"col\" class=\"ui-table__actions\"><span class=\"ui-sr-only\">동작</span></th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td class=\"ui-table__select\">\n              <label class=\"ui-check\">\n                <input type=\"checkbox\" aria-label=\"김하늘 선택 (regular)\">\n                <span class=\"ui-check__box\">\n                  <svg class=\"ui-check__tick\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"20 6 9 17 4 12\"/></svg>\n                  <svg class=\"ui-check__dash\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg>\n                </span>\n              </label>\n            </td>\n            <td class=\"ui-table__primary\">김하늘</td>\n            <td>편집자</td>\n            <td class=\"ui-table__actions\">\n              <button type=\"button\" class=\"ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm\" aria-label=\"김하늘 더보기 (regular)\"><i class=\"ui-icon\" data-icon=\"dots-three-vertical\"></i></button>\n            </td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__select\">\n              <label class=\"ui-check\">\n                <input type=\"checkbox\" aria-label=\"박서준 선택 (regular)\">\n                <span class=\"ui-check__box\">\n                  <svg class=\"ui-check__tick\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"20 6 9 17 4 12\"/></svg>\n                  <svg class=\"ui-check__dash\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg>\n                </span>\n              </label>\n            </td>\n            <td class=\"ui-table__primary\">박서준</td>\n            <td>편집자</td>\n            <td class=\"ui-table__actions\">\n              <button type=\"button\" class=\"ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm\" aria-label=\"박서준 더보기 (regular)\"><i class=\"ui-icon\" data-icon=\"dots-three-vertical\"></i></button>\n            </td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n    <div class=\"ui-table-wrap\" style=\"max-width:var(--measure)\">\n      <table class=\"ui-table\">\n        <caption class=\"ui-sr-only\">표 변형 (regular)</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\">변형</th>\n            <th scope=\"col\">하는 일</th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td class=\"ui-table__nowrap\"><code>ui-table--single</code></td>\n            <td>보조 줄(ui-table__sub)을 화면에서만 숨겨 모든 행을 한 줄 행 높이로 둔다. 화면 낭독기는 보조 줄을 그대로 읽고, 600px 미만에서 쌓인 표는 보조 줄을 숨기지 않는다.</td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__nowrap\"><code>ui-table--compact</code></td>\n            <td>이 표 하나만 행 높이를 33px로 바꾼다. 손가락 화면과 600px 미만에서는 행 안 조작 요소(44px)가 들어가는 45px 행이다.</td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n  </section>\n  <section data-density=\"spacious\" aria-label=\"표 spacious\" class=\"ui-stack ui-stack--8\">\n    <div class=\"ui-table-wrap\">\n      <table class=\"ui-table\">\n        <caption class=\"ui-sr-only\">팀원 (spacious)</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\">이름</th>\n            <th scope=\"col\">역할</th>\n            <th scope=\"col\">상태</th>\n            <th scope=\"col\" class=\"ui-table__num\">프로젝트</th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td class=\"ui-table__primary\">김하늘</td>\n            <td>편집자</td>\n            <td>10-17 09:12</td>\n            <td class=\"ui-table__num\">12</td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__primary\">박서준</td>\n            <td>편집자</td>\n            <td>\n              <button type=\"button\" class=\"ui-btn ui-btn--secondary\">초대 다시 보내기</button>\n            </td>\n            <td class=\"ui-table__num\">3</td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__primary\">이도윤</td>\n            <td>관리자</td>\n            <td><span class=\"ui-badge ui-badge--warning\"><span class=\"ui-badge__dot\"></span>초대 대기</span></td>\n            <td class=\"ui-table__num\">7</td>\n          </tr>\n          <tr>\n            <td><span class=\"ui-table__primary\">정민호</span><span class=\"ui-table__sub\">minho.jung@example.com</span></td>\n            <td>보기 전용</td>\n            <td>10-15 11:02</td>\n            <td class=\"ui-table__num\">0</td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__primary\">최유진</td>\n            <td><span class=\"ui-avatar ui-avatar--sm\" aria-hidden=\"true\">최</span></td>\n            <td>10-16 18:40</td>\n            <td class=\"ui-table__num\">5</td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n    <div class=\"ui-table-wrap\">\n      <table class=\"ui-table\">\n        <caption class=\"ui-sr-only\">선택 칸과 행 동작 (spacious)</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\" class=\"ui-table__select\"><span class=\"ui-sr-only\">선택</span></th>\n            <th scope=\"col\">이름</th>\n            <th scope=\"col\">역할</th>\n            <th scope=\"col\" class=\"ui-table__actions\"><span class=\"ui-sr-only\">동작</span></th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td class=\"ui-table__select\">\n              <label class=\"ui-check\">\n                <input type=\"checkbox\" aria-label=\"김하늘 선택 (spacious)\">\n                <span class=\"ui-check__box\">\n                  <svg class=\"ui-check__tick\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"20 6 9 17 4 12\"/></svg>\n                  <svg class=\"ui-check__dash\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg>\n                </span>\n              </label>\n            </td>\n            <td class=\"ui-table__primary\">김하늘</td>\n            <td>편집자</td>\n            <td class=\"ui-table__actions\">\n              <button type=\"button\" class=\"ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm\" aria-label=\"김하늘 더보기 (spacious)\"><i class=\"ui-icon\" data-icon=\"dots-three-vertical\"></i></button>\n            </td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__select\">\n              <label class=\"ui-check\">\n                <input type=\"checkbox\" aria-label=\"박서준 선택 (spacious)\">\n                <span class=\"ui-check__box\">\n                  <svg class=\"ui-check__tick\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"20 6 9 17 4 12\"/></svg>\n                  <svg class=\"ui-check__dash\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg>\n                </span>\n              </label>\n            </td>\n            <td class=\"ui-table__primary\">박서준</td>\n            <td>편집자</td>\n            <td class=\"ui-table__actions\">\n              <button type=\"button\" class=\"ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm\" aria-label=\"박서준 더보기 (spacious)\"><i class=\"ui-icon\" data-icon=\"dots-three-vertical\"></i></button>\n            </td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n    <div class=\"ui-table-wrap\" style=\"max-width:var(--measure)\">\n      <table class=\"ui-table\">\n        <caption class=\"ui-sr-only\">표 변형 (spacious)</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\">변형</th>\n            <th scope=\"col\">하는 일</th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td class=\"ui-table__nowrap\"><code>ui-table--single</code></td>\n            <td>보조 줄(ui-table__sub)을 화면에서만 숨겨 모든 행을 한 줄 행 높이로 둔다. 화면 낭독기는 보조 줄을 그대로 읽고, 600px 미만에서 쌓인 표는 보조 줄을 숨기지 않는다.</td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__nowrap\"><code>ui-table--compact</code></td>\n            <td>이 표 하나만 행 높이를 33px로 바꾼다. 손가락 화면과 600px 미만에서는 행 안 조작 요소(44px)가 들어가는 45px 행이다.</td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n  </section>\n</div>",
+     "source": "<div class=\"ui-stack ui-stack--32\">\n  <section data-density=\"compact\" aria-label=\"표 compact\" class=\"ui-stack ui-stack--8\">\n    <div class=\"ui-table-wrap\">\n      <table class=\"ui-table\">\n        <caption class=\"ui-sr-only\">팀원 (compact)</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\">이름</th>\n            <th scope=\"col\">역할</th>\n            <th scope=\"col\">상태</th>\n            <th scope=\"col\" class=\"ui-table__num\">프로젝트</th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td class=\"ui-table__primary\">김하늘</td>\n            <td>편집자</td>\n            <td>10-17 09:12</td>\n            <td class=\"ui-table__num\">12</td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__primary\">박서준</td>\n            <td>편집자</td>\n            <td>\n              <button type=\"button\" class=\"ui-btn ui-btn--secondary\">초대 다시 보내기</button>\n            </td>\n            <td class=\"ui-table__num\">3</td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__primary\">이도윤</td>\n            <td>관리자</td>\n            <td><span class=\"ui-badge ui-badge--warning\"><span class=\"ui-badge__dot\"></span>초대 대기</span></td>\n            <td class=\"ui-table__num\">7</td>\n          </tr>\n          <tr>\n            <td><span class=\"ui-table__primary\">정민호</span><span class=\"ui-table__sub\">minho.jung@example.com</span></td>\n            <td>보기 전용</td>\n            <td>10-15 11:02</td>\n            <td class=\"ui-table__num\">0</td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__primary\">최유진</td>\n            <td><span class=\"ui-avatar ui-avatar--sm\" aria-hidden=\"true\">최</span></td>\n            <td>10-16 18:40</td>\n            <td class=\"ui-table__num\">5</td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n    <div class=\"ui-table-wrap\">\n      <table class=\"ui-table\">\n        <caption class=\"ui-sr-only\">선택 칸과 행 동작 (compact)</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\" class=\"ui-table__select\"><span class=\"ui-sr-only\">선택</span></th>\n            <th scope=\"col\">이름</th>\n            <th scope=\"col\">역할</th>\n            <th scope=\"col\" class=\"ui-table__actions\"><span class=\"ui-sr-only\">동작</span></th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td class=\"ui-table__select\">\n              <label class=\"ui-check\">\n                <input type=\"checkbox\" aria-label=\"김하늘 선택 (compact)\">\n                <span class=\"ui-check__box\">\n                  <svg class=\"ui-check__tick\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"20 6 9 17 4 12\"/></svg>\n                  <svg class=\"ui-check__dash\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg>\n                </span>\n              </label>\n            </td>\n            <td class=\"ui-table__primary\">김하늘</td>\n            <td>편집자</td>\n            <td class=\"ui-table__actions\">\n              <button type=\"button\" class=\"ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm\" aria-label=\"김하늘 더보기 (compact)\"><i class=\"ui-icon\" data-icon=\"dots-three-vertical\"></i></button>\n            </td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__select\">\n              <label class=\"ui-check\">\n                <input type=\"checkbox\" aria-label=\"박서준 선택 (compact)\">\n                <span class=\"ui-check__box\">\n                  <svg class=\"ui-check__tick\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"20 6 9 17 4 12\"/></svg>\n                  <svg class=\"ui-check__dash\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg>\n                </span>\n              </label>\n            </td>\n            <td class=\"ui-table__primary\">박서준</td>\n            <td>편집자</td>\n            <td class=\"ui-table__actions\">\n              <button type=\"button\" class=\"ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm\" aria-label=\"박서준 더보기 (compact)\"><i class=\"ui-icon\" data-icon=\"dots-three-vertical\"></i></button>\n            </td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n    <div class=\"ui-table-wrap\" style=\"max-width:var(--measure);margin-inline:auto\">\n      <table class=\"ui-table\">\n        <caption class=\"ui-sr-only\">표 변형 (compact)</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\">변형</th>\n            <th scope=\"col\">하는 일</th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td class=\"ui-table__nowrap\"><code>ui-table--single</code></td>\n            <td>보조 줄(ui-table__sub)을 화면에서만 숨겨 모든 행을 한 줄 행 높이로 둔다. 화면 낭독기는 보조 줄을 그대로 읽고, 600px 미만에서 쌓인 표는 보조 줄을 숨기지 않는다.</td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__nowrap\"><code>ui-table--compact</code></td>\n            <td>이 표 하나만 행 높이를 33px로 바꾼다. 손가락 화면과 600px 미만에서는 행 안 조작 요소(44px)가 들어가는 45px 행이다.</td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n  </section>\n  <section data-density=\"regular\" aria-label=\"표 regular\" class=\"ui-stack ui-stack--8\">\n    <div class=\"ui-table-wrap\">\n      <table class=\"ui-table\">\n        <caption class=\"ui-sr-only\">팀원 (regular)</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\">이름</th>\n            <th scope=\"col\">역할</th>\n            <th scope=\"col\">상태</th>\n            <th scope=\"col\" class=\"ui-table__num\">프로젝트</th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td class=\"ui-table__primary\">김하늘</td>\n            <td>편집자</td>\n            <td>10-17 09:12</td>\n            <td class=\"ui-table__num\">12</td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__primary\">박서준</td>\n            <td>편집자</td>\n            <td>\n              <button type=\"button\" class=\"ui-btn ui-btn--secondary\">초대 다시 보내기</button>\n            </td>\n            <td class=\"ui-table__num\">3</td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__primary\">이도윤</td>\n            <td>관리자</td>\n            <td><span class=\"ui-badge ui-badge--warning\"><span class=\"ui-badge__dot\"></span>초대 대기</span></td>\n            <td class=\"ui-table__num\">7</td>\n          </tr>\n          <tr>\n            <td><span class=\"ui-table__primary\">정민호</span><span class=\"ui-table__sub\">minho.jung@example.com</span></td>\n            <td>보기 전용</td>\n            <td>10-15 11:02</td>\n            <td class=\"ui-table__num\">0</td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__primary\">최유진</td>\n            <td><span class=\"ui-avatar ui-avatar--sm\" aria-hidden=\"true\">최</span></td>\n            <td>10-16 18:40</td>\n            <td class=\"ui-table__num\">5</td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n    <div class=\"ui-table-wrap\">\n      <table class=\"ui-table\">\n        <caption class=\"ui-sr-only\">선택 칸과 행 동작 (regular)</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\" class=\"ui-table__select\"><span class=\"ui-sr-only\">선택</span></th>\n            <th scope=\"col\">이름</th>\n            <th scope=\"col\">역할</th>\n            <th scope=\"col\" class=\"ui-table__actions\"><span class=\"ui-sr-only\">동작</span></th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td class=\"ui-table__select\">\n              <label class=\"ui-check\">\n                <input type=\"checkbox\" aria-label=\"김하늘 선택 (regular)\">\n                <span class=\"ui-check__box\">\n                  <svg class=\"ui-check__tick\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"20 6 9 17 4 12\"/></svg>\n                  <svg class=\"ui-check__dash\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg>\n                </span>\n              </label>\n            </td>\n            <td class=\"ui-table__primary\">김하늘</td>\n            <td>편집자</td>\n            <td class=\"ui-table__actions\">\n              <button type=\"button\" class=\"ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm\" aria-label=\"김하늘 더보기 (regular)\"><i class=\"ui-icon\" data-icon=\"dots-three-vertical\"></i></button>\n            </td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__select\">\n              <label class=\"ui-check\">\n                <input type=\"checkbox\" aria-label=\"박서준 선택 (regular)\">\n                <span class=\"ui-check__box\">\n                  <svg class=\"ui-check__tick\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"20 6 9 17 4 12\"/></svg>\n                  <svg class=\"ui-check__dash\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg>\n                </span>\n              </label>\n            </td>\n            <td class=\"ui-table__primary\">박서준</td>\n            <td>편집자</td>\n            <td class=\"ui-table__actions\">\n              <button type=\"button\" class=\"ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm\" aria-label=\"박서준 더보기 (regular)\"><i class=\"ui-icon\" data-icon=\"dots-three-vertical\"></i></button>\n            </td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n    <div class=\"ui-table-wrap\" style=\"max-width:var(--measure);margin-inline:auto\">\n      <table class=\"ui-table\">\n        <caption class=\"ui-sr-only\">표 변형 (regular)</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\">변형</th>\n            <th scope=\"col\">하는 일</th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td class=\"ui-table__nowrap\"><code>ui-table--single</code></td>\n            <td>보조 줄(ui-table__sub)을 화면에서만 숨겨 모든 행을 한 줄 행 높이로 둔다. 화면 낭독기는 보조 줄을 그대로 읽고, 600px 미만에서 쌓인 표는 보조 줄을 숨기지 않는다.</td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__nowrap\"><code>ui-table--compact</code></td>\n            <td>이 표 하나만 행 높이를 33px로 바꾼다. 손가락 화면과 600px 미만에서는 행 안 조작 요소(44px)가 들어가는 45px 행이다.</td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n  </section>\n  <section data-density=\"spacious\" aria-label=\"표 spacious\" class=\"ui-stack ui-stack--8\">\n    <div class=\"ui-table-wrap\">\n      <table class=\"ui-table\">\n        <caption class=\"ui-sr-only\">팀원 (spacious)</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\">이름</th>\n            <th scope=\"col\">역할</th>\n            <th scope=\"col\">상태</th>\n            <th scope=\"col\" class=\"ui-table__num\">프로젝트</th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td class=\"ui-table__primary\">김하늘</td>\n            <td>편집자</td>\n            <td>10-17 09:12</td>\n            <td class=\"ui-table__num\">12</td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__primary\">박서준</td>\n            <td>편집자</td>\n            <td>\n              <button type=\"button\" class=\"ui-btn ui-btn--secondary\">초대 다시 보내기</button>\n            </td>\n            <td class=\"ui-table__num\">3</td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__primary\">이도윤</td>\n            <td>관리자</td>\n            <td><span class=\"ui-badge ui-badge--warning\"><span class=\"ui-badge__dot\"></span>초대 대기</span></td>\n            <td class=\"ui-table__num\">7</td>\n          </tr>\n          <tr>\n            <td><span class=\"ui-table__primary\">정민호</span><span class=\"ui-table__sub\">minho.jung@example.com</span></td>\n            <td>보기 전용</td>\n            <td>10-15 11:02</td>\n            <td class=\"ui-table__num\">0</td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__primary\">최유진</td>\n            <td><span class=\"ui-avatar ui-avatar--sm\" aria-hidden=\"true\">최</span></td>\n            <td>10-16 18:40</td>\n            <td class=\"ui-table__num\">5</td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n    <div class=\"ui-table-wrap\">\n      <table class=\"ui-table\">\n        <caption class=\"ui-sr-only\">선택 칸과 행 동작 (spacious)</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\" class=\"ui-table__select\"><span class=\"ui-sr-only\">선택</span></th>\n            <th scope=\"col\">이름</th>\n            <th scope=\"col\">역할</th>\n            <th scope=\"col\" class=\"ui-table__actions\"><span class=\"ui-sr-only\">동작</span></th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td class=\"ui-table__select\">\n              <label class=\"ui-check\">\n                <input type=\"checkbox\" aria-label=\"김하늘 선택 (spacious)\">\n                <span class=\"ui-check__box\">\n                  <svg class=\"ui-check__tick\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"20 6 9 17 4 12\"/></svg>\n                  <svg class=\"ui-check__dash\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg>\n                </span>\n              </label>\n            </td>\n            <td class=\"ui-table__primary\">김하늘</td>\n            <td>편집자</td>\n            <td class=\"ui-table__actions\">\n              <button type=\"button\" class=\"ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm\" aria-label=\"김하늘 더보기 (spacious)\"><i class=\"ui-icon\" data-icon=\"dots-three-vertical\"></i></button>\n            </td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__select\">\n              <label class=\"ui-check\">\n                <input type=\"checkbox\" aria-label=\"박서준 선택 (spacious)\">\n                <span class=\"ui-check__box\">\n                  <svg class=\"ui-check__tick\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"20 6 9 17 4 12\"/></svg>\n                  <svg class=\"ui-check__dash\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg>\n                </span>\n              </label>\n            </td>\n            <td class=\"ui-table__primary\">박서준</td>\n            <td>편집자</td>\n            <td class=\"ui-table__actions\">\n              <button type=\"button\" class=\"ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm\" aria-label=\"박서준 더보기 (spacious)\"><i class=\"ui-icon\" data-icon=\"dots-three-vertical\"></i></button>\n            </td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n    <div class=\"ui-table-wrap\" style=\"max-width:var(--measure);margin-inline:auto\">\n      <table class=\"ui-table\">\n        <caption class=\"ui-sr-only\">표 변형 (spacious)</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\">변형</th>\n            <th scope=\"col\">하는 일</th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td class=\"ui-table__nowrap\"><code>ui-table--single</code></td>\n            <td>보조 줄(ui-table__sub)을 화면에서만 숨겨 모든 행을 한 줄 행 높이로 둔다. 화면 낭독기는 보조 줄을 그대로 읽고, 600px 미만에서 쌓인 표는 보조 줄을 숨기지 않는다.</td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__nowrap\"><code>ui-table--compact</code></td>\n            <td>이 표 하나만 행 높이를 33px로 바꾼다. 손가락 화면과 600px 미만에서는 행 안 조작 요소(44px)가 들어가는 45px 행이다.</td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n  </section>\n</div>",
      "shape": {
       "classes": [
        "ui-table-wrap",
@@ -29062,8 +29134,8 @@ window.SystemData = {
      "component": "Page",
      "name": "앱 틀 안의 읽는 쪽",
      "title": "앱 틀 안의 읽는 쪽",
-     "note": "AppShell + ui-page[data-frame=\"read\"]. 쪽 안쪽 폭이 896px 이상이면 목차가 본문 오른쪽 48px에 붙는다",
-     "source": "<div class=\"ui-app-shell\" data-ui=\"app-shell\">\n  <a class=\"ui-app-shell__skip\" href=\"#pf-read-main\">본문으로 건너뛰기</a>\n  <div class=\"ui-app-shell__grid\">\n    <div class=\"ui-app-shell__side\">\n      <nav class=\"ui-sidebar\" data-ui=\"sidebar\" aria-label=\"문서 탐색\">\n        <p class=\"ui-sidebar__brand\">Armatura</p>\n        <div class=\"ui-sidebar__group\">\n          <p class=\"ui-sidebar__group-title\">기초</p>\n          <ul class=\"ui-sidebar__list\">\n            <li><a class=\"ui-sidebar__item\" href=\"#\"><span class=\"ui-sidebar__label\">색</span></a></li>\n            <li><a class=\"ui-sidebar__item\" href=\"#\"><span class=\"ui-sidebar__label\">글자</span></a></li>\n            <li><a class=\"ui-sidebar__item\" href=\"#\" aria-current=\"page\"><span class=\"ui-sidebar__label\">간격과 밀도</span></a></li>\n            <li><a class=\"ui-sidebar__item\" href=\"#\"><span class=\"ui-sidebar__label\">레이아웃</span></a></li>\n          </ul>\n        </div>\n      </nav>\n    </div>\n    <header class=\"ui-app-shell__top\">\n      <button type=\"button\" class=\"ui-btn ui-btn--ghost ui-btn--icon ui-app-shell__menu\" data-ui-open=\"pf-read-nav\" aria-label=\"메뉴 열기\" aria-haspopup=\"dialog\"><i class=\"ui-icon\" data-icon=\"list\"></i></button>\n      <div class=\"ui-app-shell__spacer\"></div>\n      <div class=\"ui-app-shell__actions\"><a class=\"ui-btn ui-btn--text\" href=\"#\">변경 기록</a></div>\n    </header>\n    <main class=\"ui-app-shell__main\" id=\"pf-read-main\" tabindex=\"-1\">\n      <div class=\"ui-page\" data-frame=\"read\">\n        <header class=\"ui-page-header\">\n          <nav class=\"ui-breadcrumb\" aria-label=\"경로\">\n            <ol class=\"ui-breadcrumb__list\">\n              <li class=\"ui-breadcrumb__item\"><a class=\"ui-breadcrumb__link\" href=\"#\">기초</a><span class=\"ui-breadcrumb__sep\" aria-hidden=\"true\"><i class=\"ui-icon\" data-icon=\"caret-right\"></i></span></li>\n              <li class=\"ui-breadcrumb__item\"><span class=\"ui-breadcrumb__current\" aria-current=\"page\">간격과 밀도</span></li>\n            </ol>\n          </nav>\n          <div class=\"ui-page-header__row\">\n            <h1 class=\"ui-page-header__title\">간격과 밀도</h1>\n          </div>\n          <p class=\"ui-page-header__desc\">간격은 숫자가 아니라 요소가 어느 그릇 안에 있느냐로 고른다. 사이트 최상위 요소에 data-density 하나를 달면 간격·여백·글자·조작 높이가 함께 바뀐다.</p>\n        </header>\n        <div class=\"ui-page__body\">\n          <section class=\"ui-section\" aria-labelledby=\"pf-s1\">\n            <div class=\"ui-section__header\">\n              <h2 class=\"ui-section__title\" id=\"pf-s1\">그릇이 간격을 정한다</h2>\n            </div>\n            <div class=\"ui-prose\">\n              <p>역할은 요소가 어느 그릇 안에 있느냐로 정해진다. 줄 안은 <code>gap-item</code>, 상자 안은 <code>gap-group</code>, 절 안은 <code>gap-block</code>, 쪽 안은 <code>gap-section</code>이다.</p>\n              <p>절 안 덩어리 사이와 쪽 안 덩어리 사이는 모든 밀도와 모든 폭에서 1:2다. 두 값이 비슷하면 모든 것이 고르게 떠서 답답해 보인다.</p>\n            </div>\n          </section>\n          <section class=\"ui-section\" aria-labelledby=\"pf-s2\">\n            <div class=\"ui-section__header\">\n              <h2 class=\"ui-section__title\" id=\"pf-s2\">밀도 셋</h2>\n            </div>\n            <div class=\"ui-table-wrap\">\n              <table class=\"ui-table\">\n                <caption class=\"ui-sr-only\">밀도별 값</caption>\n                <thead>\n                  <tr>\n                    <th scope=\"col\">값</th>\n                    <th scope=\"col\" class=\"ui-table__num\">compact</th>\n                    <th scope=\"col\" class=\"ui-table__num\">regular</th>\n                    <th scope=\"col\" class=\"ui-table__num\">spacious</th>\n                  </tr>\n                </thead>\n                <tbody>\n                  <tr>\n                    <td class=\"ui-table__primary\">절 안 / 쪽 안 간격</td>\n                    <td class=\"ui-table__num\">12 / 24</td>\n                    <td class=\"ui-table__num\">16 / 32</td>\n                    <td class=\"ui-table__num\">24 / 48</td>\n                  </tr>\n                  <tr>\n                    <td class=\"ui-table__primary\">표 행 높이</td>\n                    <td class=\"ui-table__num\">33</td>\n                    <td class=\"ui-table__num\">45</td>\n                    <td class=\"ui-table__num\">55</td>\n                  </tr>\n                  <tr>\n                    <td class=\"ui-table__primary\">본문 ↔ 옆 칸</td>\n                    <td class=\"ui-table__num\">32</td>\n                    <td class=\"ui-table__num\">48</td>\n                    <td class=\"ui-table__num\">64</td>\n                  </tr>\n                </tbody>\n              </table>\n            </div>\n          </section>\n          <section class=\"ui-section\" aria-labelledby=\"pf-s3\">\n            <div class=\"ui-section__header\">\n              <h2 class=\"ui-section__title\" id=\"pf-s3\">읽는 쪽 틀</h2>\n            </div>\n            <div class=\"ui-prose\">\n              <p>본문과 옆 칸을 한 묶음으로 만들어 시작선에 붙인다. 본문은 680px에서 멈추고, 옆 칸은 본문 오른쪽 끝에서 <code>gap-aside</code>만큼 떨어진다.</p>\n              <p>쪽 안쪽 폭이 896px보다 좁으면 옆 칸이 본문 위의 접힌 목차가 된다.</p>\n            </div>\n          </section>\n        </div>\n        <aside class=\"ui-page__aside\">\n          <nav class=\"ui-toc ui-toc--sticky\" data-ui=\"toc\" aria-label=\"이 쪽 목차\">\n            <p class=\"ui-toc__title\">이 쪽 목차</p>\n            <ol class=\"ui-toc__list\">\n              <li><a class=\"ui-toc__link\" href=\"#pf-s1\">그릇이 간격을 정한다</a></li>\n              <li><a class=\"ui-toc__link\" href=\"#pf-s2\">밀도 셋</a></li>\n              <li><a class=\"ui-toc__link\" href=\"#pf-s3\">읽는 쪽 틀</a></li>\n            </ol>\n          </nav>\n        </aside>\n      </div>\n    </main>\n  </div>\n  <dialog class=\"ui-overlay ui-overlay--drawer ui-app-shell__drawer\" id=\"pf-read-nav\" data-ui=\"drawer\" aria-label=\"문서 탐색\">\n    <section class=\"ui-drawer ui-drawer--left\">\n      <div class=\"ui-drawer__head\">\n        <h2 class=\"ui-drawer__title\">Armatura</h2>\n        <button type=\"button\" class=\"ui-drawer__close\" data-ui-close aria-label=\"메뉴 닫기\"><i class=\"ui-icon\" data-icon=\"x\"></i></button>\n      </div>\n      <div class=\"ui-drawer__body\">\n        <nav class=\"ui-sidebar\" data-ui=\"sidebar\" aria-label=\"문서 탐색\">\n          <div class=\"ui-sidebar__group\">\n            <p class=\"ui-sidebar__group-title\">기초</p>\n            <ul class=\"ui-sidebar__list\">\n              <li><a class=\"ui-sidebar__item\" href=\"#\"><span class=\"ui-sidebar__label\">색</span></a></li>\n              <li><a class=\"ui-sidebar__item\" href=\"#\"><span class=\"ui-sidebar__label\">글자</span></a></li>\n              <li><a class=\"ui-sidebar__item\" href=\"#\" aria-current=\"page\"><span class=\"ui-sidebar__label\">간격과 밀도</span></a></li>\n              <li><a class=\"ui-sidebar__item\" href=\"#\"><span class=\"ui-sidebar__label\">레이아웃</span></a></li>\n            </ul>\n          </div>\n        </nav>\n      </div>\n    </section>\n  </dialog>\n</div>",
+     "note": "AppShell + ui-page[data-frame=\"read\"][data-width=\"fill\"]. 쪽 안쪽 폭이 896px 이상이면 목차가 본문 폭 오른쪽 끝에 붙고, 본문 칸이 남는 폭을 받는다(오른쪽만 비지 않게)",
+     "source": "<div class=\"ui-app-shell\" data-ui=\"app-shell\">\n  <a class=\"ui-app-shell__skip\" href=\"#pf-read-main\">본문으로 건너뛰기</a>\n  <div class=\"ui-app-shell__grid\">\n    <div class=\"ui-app-shell__side\">\n      <nav class=\"ui-sidebar\" data-ui=\"sidebar\" aria-label=\"문서 탐색\">\n        <p class=\"ui-sidebar__brand\">Armatura</p>\n        <div class=\"ui-sidebar__group\">\n          <p class=\"ui-sidebar__group-title\">기초</p>\n          <ul class=\"ui-sidebar__list\">\n            <li><a class=\"ui-sidebar__item\" href=\"#\"><span class=\"ui-sidebar__label\">색</span></a></li>\n            <li><a class=\"ui-sidebar__item\" href=\"#\"><span class=\"ui-sidebar__label\">글자</span></a></li>\n            <li><a class=\"ui-sidebar__item\" href=\"#\" aria-current=\"page\"><span class=\"ui-sidebar__label\">간격과 밀도</span></a></li>\n            <li><a class=\"ui-sidebar__item\" href=\"#\"><span class=\"ui-sidebar__label\">레이아웃</span></a></li>\n          </ul>\n        </div>\n      </nav>\n    </div>\n    <header class=\"ui-app-shell__top\">\n      <button type=\"button\" class=\"ui-btn ui-btn--ghost ui-btn--icon ui-app-shell__menu\" data-ui-open=\"pf-read-nav\" aria-label=\"메뉴 열기\" aria-haspopup=\"dialog\"><i class=\"ui-icon\" data-icon=\"list\"></i></button>\n      <div class=\"ui-app-shell__spacer\"></div>\n      <div class=\"ui-app-shell__actions\"><a class=\"ui-btn ui-btn--text\" href=\"#\">변경 기록</a></div>\n    </header>\n    <main class=\"ui-app-shell__main\" id=\"pf-read-main\" tabindex=\"-1\">\n      <div class=\"ui-page\" data-frame=\"read\" data-width=\"fill\">\n        <header class=\"ui-page-header\">\n          <nav class=\"ui-breadcrumb\" aria-label=\"경로\">\n            <ol class=\"ui-breadcrumb__list\">\n              <li class=\"ui-breadcrumb__item\"><a class=\"ui-breadcrumb__link\" href=\"#\">기초</a><span class=\"ui-breadcrumb__sep\" aria-hidden=\"true\"><i class=\"ui-icon\" data-icon=\"caret-right\"></i></span></li>\n              <li class=\"ui-breadcrumb__item\"><span class=\"ui-breadcrumb__current\" aria-current=\"page\">간격과 밀도</span></li>\n            </ol>\n          </nav>\n          <div class=\"ui-page-header__row\">\n            <h1 class=\"ui-page-header__title\">간격과 밀도</h1>\n          </div>\n          <p class=\"ui-page-header__desc\">간격은 숫자가 아니라 요소가 어느 그릇 안에 있느냐로 고른다. 사이트 최상위 요소에 data-density 하나를 달면 간격·여백·글자·조작 높이가 함께 바뀐다.</p>\n        </header>\n        <div class=\"ui-page__body\">\n          <section class=\"ui-section\" aria-labelledby=\"pf-s1\">\n            <div class=\"ui-section__header\">\n              <h2 class=\"ui-section__title\" id=\"pf-s1\">그릇이 간격을 정한다</h2>\n            </div>\n            <div class=\"ui-prose\">\n              <p>역할은 요소가 어느 그릇 안에 있느냐로 정해진다. 줄 안은 <code>gap-item</code>, 상자 안은 <code>gap-group</code>, 절 안은 <code>gap-block</code>, 쪽 안은 <code>gap-section</code>이다.</p>\n              <p>절 안 덩어리 사이와 쪽 안 덩어리 사이는 모든 밀도와 모든 폭에서 1:2다. 두 값이 비슷하면 모든 것이 고르게 떠서 답답해 보인다.</p>\n            </div>\n          </section>\n          <section class=\"ui-section\" aria-labelledby=\"pf-s2\">\n            <div class=\"ui-section__header\">\n              <h2 class=\"ui-section__title\" id=\"pf-s2\">밀도 셋</h2>\n            </div>\n            <div class=\"ui-table-wrap\">\n              <table class=\"ui-table\">\n                <caption class=\"ui-sr-only\">밀도별 값</caption>\n                <thead>\n                  <tr>\n                    <th scope=\"col\">값</th>\n                    <th scope=\"col\" class=\"ui-table__num\">compact</th>\n                    <th scope=\"col\" class=\"ui-table__num\">regular</th>\n                    <th scope=\"col\" class=\"ui-table__num\">spacious</th>\n                  </tr>\n                </thead>\n                <tbody>\n                  <tr>\n                    <td class=\"ui-table__primary\">절 안 / 쪽 안 간격</td>\n                    <td class=\"ui-table__num\">12 / 24</td>\n                    <td class=\"ui-table__num\">16 / 32</td>\n                    <td class=\"ui-table__num\">24 / 48</td>\n                  </tr>\n                  <tr>\n                    <td class=\"ui-table__primary\">표 행 높이</td>\n                    <td class=\"ui-table__num\">33</td>\n                    <td class=\"ui-table__num\">45</td>\n                    <td class=\"ui-table__num\">55</td>\n                  </tr>\n                  <tr>\n                    <td class=\"ui-table__primary\">본문 ↔ 옆 칸</td>\n                    <td class=\"ui-table__num\">32</td>\n                    <td class=\"ui-table__num\">48</td>\n                    <td class=\"ui-table__num\">64</td>\n                  </tr>\n                </tbody>\n              </table>\n            </div>\n          </section>\n          <section class=\"ui-section\" aria-labelledby=\"pf-s3\">\n            <div class=\"ui-section__header\">\n              <h2 class=\"ui-section__title\" id=\"pf-s3\">읽는 쪽 틀</h2>\n            </div>\n            <div class=\"ui-prose\">\n              <p>본문과 옆 칸을 한 묶음으로 만들어 시작선에 붙인다. 본문은 680px에서 멈추고, 옆 칸은 본문 오른쪽 끝에서 <code>gap-aside</code>만큼 떨어진다.</p>\n              <p>쪽 안쪽 폭이 896px보다 좁으면 옆 칸이 본문 위의 접힌 목차가 된다.</p>\n            </div>\n          </section>\n        </div>\n        <aside class=\"ui-page__aside\">\n          <nav class=\"ui-toc ui-toc--sticky\" data-ui=\"toc\" aria-label=\"이 쪽 목차\">\n            <p class=\"ui-toc__title\">이 쪽 목차</p>\n            <ol class=\"ui-toc__list\">\n              <li><a class=\"ui-toc__link\" href=\"#pf-s1\">그릇이 간격을 정한다</a></li>\n              <li><a class=\"ui-toc__link\" href=\"#pf-s2\">밀도 셋</a></li>\n              <li><a class=\"ui-toc__link\" href=\"#pf-s3\">읽는 쪽 틀</a></li>\n            </ol>\n          </nav>\n        </aside>\n      </div>\n    </main>\n  </div>\n  <dialog class=\"ui-overlay ui-overlay--drawer ui-app-shell__drawer\" id=\"pf-read-nav\" data-ui=\"drawer\" aria-label=\"문서 탐색\">\n    <section class=\"ui-drawer ui-drawer--left\">\n      <div class=\"ui-drawer__head\">\n        <h2 class=\"ui-drawer__title\">Armatura</h2>\n        <button type=\"button\" class=\"ui-drawer__close\" data-ui-close aria-label=\"메뉴 닫기\"><i class=\"ui-icon\" data-icon=\"x\"></i></button>\n      </div>\n      <div class=\"ui-drawer__body\">\n        <nav class=\"ui-sidebar\" data-ui=\"sidebar\" aria-label=\"문서 탐색\">\n          <div class=\"ui-sidebar__group\">\n            <p class=\"ui-sidebar__group-title\">기초</p>\n            <ul class=\"ui-sidebar__list\">\n              <li><a class=\"ui-sidebar__item\" href=\"#\"><span class=\"ui-sidebar__label\">색</span></a></li>\n              <li><a class=\"ui-sidebar__item\" href=\"#\"><span class=\"ui-sidebar__label\">글자</span></a></li>\n              <li><a class=\"ui-sidebar__item\" href=\"#\" aria-current=\"page\"><span class=\"ui-sidebar__label\">간격과 밀도</span></a></li>\n              <li><a class=\"ui-sidebar__item\" href=\"#\"><span class=\"ui-sidebar__label\">레이아웃</span></a></li>\n            </ul>\n          </div>\n        </nav>\n      </div>\n    </section>\n  </dialog>\n</div>",
      "shape": {
       "classes": [
        "ui-page",
@@ -29071,6 +29143,7 @@ window.SystemData = {
       ],
       "attrs": [
        "data-frame=\"read\"",
+       "data-width=\"fill\"",
        "data-ui=app-shell",
        "data-ui=sidebar",
        "data-ui=toc",

@@ -19,7 +19,7 @@
 </style></head>
 <body class="ui-root">
 
-<p class="pv-cap">앱 틀 안의 읽는 쪽 — AppShell + ui-page[data-frame="read"]. 쪽 안쪽 폭이 896px 이상이면 목차가 본문 오른쪽 48px에 붙는다</p>
+<p class="pv-cap">앱 틀 안의 읽는 쪽 — AppShell + ui-page[data-frame="read"][data-width="fill"]. 쪽 안쪽 폭이 896px 이상이면 목차가 본문 폭 오른쪽 끝에 붙고, 본문 칸이 남는 폭을 받는다(오른쪽만 비지 않게)</p>
 <div class="pv-device" id="pf-read" data-example="앱 틀 안의 읽는 쪽">
 <div class="ui-app-shell" data-ui="app-shell">
   <a class="ui-app-shell__skip" href="#pf-read-main">본문으로 건너뛰기</a>
@@ -46,7 +46,7 @@
       </div>
     </header>
     <main class="ui-app-shell__main" id="pf-read-main" tabindex="-1">
-      <div class="ui-page" data-frame="read">
+      <div class="ui-page" data-frame="read" data-width="fill">
         <header class="ui-page-header">
           <nav class="ui-breadcrumb" aria-label="경로">
             <ol class="ui-breadcrumb__list">

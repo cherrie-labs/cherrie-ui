@@ -1,6 +1,6 @@
 // 쪽 틀(components/Page)의 좌표를 잰다. 빌드된 tokens.css · components/bundle.css · components/bundle.js 를 쓴다.
 //   node tools/capture/test-page-frame.mjs
-// 1440px AppShell 안 읽는 쪽: 쪽 제목 272, 본문 272~952, 목차 1000~1240. 1200px: 본문 608. 896px 미만 쪽: 목차가 접혀 본문 위로 온다.
+// 1440px AppShell 안 읽는 쪽(fill): 쪽 제목 272, 본문 272~1120, 목차 1168~1408. 1200px: 본문 608. 896px 미만 쪽: 목차가 접혀 본문 위로 온다.
 // TopNav 사이트: 상표 x = 쪽 제목 x. ui-page-shell: 상표 x = 탐색 항목 안쪽 x. 띠: 바탕이 같은 띠의 위 여백 접기.
 // 390px: 쪽 틀 마지막 ActionBar 가 화면 끝까지 닿고, 끝까지 내리면 바닥글 윗선에 붙는다.
 import assert from 'node:assert/strict';
@@ -48,8 +48,8 @@ try {
   let body = await box(page, '#pf-read .ui-page__body');
   let aside = await box(page, '#pf-read .ui-page__aside');
   near(title.left, 272, '1440 쪽 제목 x');
-  near(body.left, 272, '1440 본문 왼쪽'); near(body.right, 952, '1440 본문 오른쪽');
-  near(aside.left, 1000, '1440 목차 왼쪽'); near(aside.right, 1240, '1440 목차 오른쪽');
+  near(body.left, 272, '1440 본문 왼쪽'); near(body.right, 1120, '1440 본문 오른쪽(fill)');
+  near(aside.left, 1168, '1440 목차 왼쪽'); near(aside.right, 1408, '1440 목차 오른쪽(본문 폭 끝)');
   assert(!(await page.$eval('#pf-read .ui-toc', n => n.hasAttribute('data-folded'))), '1440 목차는 접히지 않는다');
   // TopNav 사이트: 상표 x = 쪽 제목 x = 120
   const brand = await box(page, '#pf-content .ui-top-nav__brand');
@@ -152,6 +152,10 @@ try {
       <div class="ui-page__body" id="f2-read-body"><section><p>짧은 글</p></section><section><p>짧은 글</p></section><section><p>짧은 글</p></section></div>
       <aside class="ui-page__aside"><div style="height:840px">목차</div></aside>
     </main></div>
+    <div><main class="ui-page" data-frame="read" id="f2-read-noaside">
+      <header class="ui-page-header"><div class="ui-page-header__row"><h1 class="ui-page-header__title">옆 칸 없는 쪽</h1></div><p class="ui-page-header__desc" id="f2-read-noaside-desc">${'설명이 글 끝선에서 멈추는지 보려고 길게 쓴 문장입니다. '.repeat(4)}</p></header>
+      <div class="ui-page__body" id="f2-read-noaside-body"><div class="ui-card">카드</div></div>
+    </main></div>
     <div><main class="ui-page" id="f2-forms">
       <form class="ui-form-layout" id="f2-form-one"><div class="ui-field"><label class="ui-field__label" for="f2-a">이름</label><input class="ui-input" id="f2-a"></div></form>
       <form class="ui-form-layout" id="f2-form-2"><div class="ui-form-layout__row"><div class="ui-field"><label class="ui-field__label" for="f2-e">이름</label><input class="ui-input" id="f2-e"></div></div></form>
@@ -170,10 +174,13 @@ try {
   const rHead = await box(page, '#f2-read-head'); const rTitle = await box(page, '#f2-read-title'); const rBody = await box(page, '#f2-read-body');
   near(rHead.bottom - rHead.top, rTitle.bottom - rTitle.top, '긴 목차: 쪽 머리 높이 = 제목 높이');
   near(rBody.top - rHead.bottom, 32, '긴 목차: 쪽 머리 ↔ 본문 gap-section');
-  // 한 열 폼만 measure(680)에서 멈춘다
-  near((await box(page, '#f2-form-one')).width, 680, '쪽 틀 안 한 열 폼 폭');
-  near((await box(page, '#f2-form-2')).width, 680, '두 열 줄이 섞인 폼도 680');
+  // 폼은 놓인 칸의 폭을 그대로 쓴다(measure 에서 멈추면 넓은 쪽에서 오른쪽만 빈다 — Page README 「한쪽 빈 상자」)
   const pageInner = (await box(page, '#f2-forms')).width - 2 * 120;
+  near((await box(page, '#f2-form-one')).width, pageInner, '쪽 틀 안 한 열 폼은 쪽 폭');
+  near((await box(page, '#f2-form-2')).width, pageInner, '두 열 줄이 섞인 폼도 쪽 폭');
+  // 옆 칸이 없는 읽는 쪽은 본문 칸이 쪽 안쪽 폭을 다 받는다. 쪽 머리 설명은 measure 에서 멈춘다
+  near((await box(page, '#f2-read-noaside-body')).width, pageInner, '옆 칸 없는 읽는 쪽 본문 폭');
+  near((await box(page, '#f2-read-noaside-desc')).width, 680, '옆 칸 없는 읽는 쪽 설명은 measure');
   near((await box(page, '#f2-form-h')).width, pageInner, '라벨 왼쪽 폼은 쪽 폭');
   near((await box(page, '#f2-form-3')).width, pageInner, '세 열 줄 폼은 쪽 폭');
   assert((await box(page, '#f2-form-card')).width > 680, '카드 안 폼은 measure 에서 멈추지 않는다');
@@ -197,7 +204,7 @@ try {
     }
     await page.close();
   }
-  console.log('PASS: 읽는 쪽 좌표 1440·1200 · 896 미만 접힘 · 상표 = 쪽 제목(TopNav·page-shell) · 띠 위 여백 접기 · 짧은 칸 · 390 ActionBar · page-shell 서랍 · data-width="full"(1920 막대 정렬) · 긴 목차 · 폼 폭 · 띠 쪽 ActionBar · 가로 flex · 제목 ↔ 설명 · 접힌 목차 44');
+  console.log('PASS: 읽는 쪽 좌표 1440·1200 · 896 미만 접힘 · 상표 = 쪽 제목(TopNav·page-shell) · 띠 위 여백 접기 · 짧은 칸 · 390 ActionBar · page-shell 서랍 · data-width="full"(1920 막대 정렬) · 긴 목차 · 폼 폭 · 옆 칸 없는 읽는 쪽 · 띠 쪽 ActionBar · 가로 flex · 제목 ↔ 설명 · 접힌 목차 44');
 } finally {
   await browser.close();
   server.close();

@@ -1,6 +1,12 @@
 /* Stat */
 /* 타일 사이는 절 안 덩어리 사이(gap-block)다. 타일 안쪽 여백은 카드와 같은 pad-box 다 */
-.ui-stat-group { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--gap-block); }
+.ui-stat-group { --_gap: var(--gap-block); display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--_gap); }
+/* 칸이 넷이면 4열 아니면 2열이다. 3 + 1 로 감겨 마지막 줄만 덜 차 한쪽이 비지 않게 한다(Page README 「한쪽 빈 상자」의 감긴 마지막 줄).
+   4열이 들어가는 폭(칸 200px × 4 + 간격 셋) 이상이면 칸 최소 폭이 4분의 1이라 4열, 그보다 좁으면 최소 폭이 절반이 돼 2열이 된다.
+   0.5px 은 나눗셈 반올림으로 한 칸이 다음 줄로 밀리지 않게 덜어 둔 몫이다 */
+.ui-stat-group:has(> .ui-stat:nth-child(4):last-child) {
+  grid-template-columns: repeat(auto-fit, minmax(max(calc((100% - var(--_gap) * 3) / 4 - 0.5px), min(calc((100% - var(--_gap)) / 2 - 0.5px), calc((800px + var(--_gap) * 3 - 100%) * 1000))), 1fr));
+}
 
 .ui-stat {
   display: grid; align-content: start; gap: var(--space-4); min-width: 0;
@@ -34,7 +40,7 @@
    마지막 줄이 덜 찬 넓은 화면에서도 빈 칸이 회색 덩어리로 보이지 않는다(빈 칸은 묶음 바탕 surface 다).
    좁은 폭(480px 이하)에서는 위 규칙대로 2열이고, 홀수 마지막 칸은 두 칸을 쓴다 */
 .ui-stat-group--joined {
-  gap: 1px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); overflow: hidden;
+  --_gap: 1px; gap: 1px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); overflow: hidden;
 }
 /* 칸 사이 선은 묶음 안의 선이라 옅은 border-subtle 이다. 바깥 테두리는 border */
 .ui-stat-group--joined > .ui-stat { border: 0; border-radius: 0; background: var(--_cell-bg, var(--surface)); box-shadow: 0 0 0 1px var(--border-subtle); }

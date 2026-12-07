@@ -18,7 +18,7 @@
   .pv-article { display: grid; gap: var(--space-24); }
   .pv-article section { display: grid; gap: var(--space-8); min-height: 200px; }
   .pv-article h2, .pv-article h3 { margin: 0; }
-  .pv-narrow { max-width: 390px; margin-inline: auto; }
+  @media (min-width: 600px) { .pv-narrow { max-width: 390px; margin-inline: auto; } }
   @media (max-width: 599px) { .pv-page { grid-template-columns: minmax(0, 1fr); } .pv-page .ui-toc { display: none; } }
 </style>
 </head>
