@@ -19,25 +19,15 @@
   /* tokens.json 묶음 → 기초 쪽(build.py 의 TOKEN_PAGES 와 같은 표) */
   const KIND_PAGE = { color: "color", type: "type", spacing: "space", role: "space", radius: "radius", shadow: "shadow", size: "layout" };
 
-  let D, NEW;
+  let D;
   function setup(data) {
     D = data;
-    NEW = {};
-    data.guides.foundations.newTokens.forEach(t => { NEW[t.name] = t; });
   }
 
   /* ── 조각 ── */
-  function newBadge(name) {
-    const t = NEW[name];
-    if (!t) return "";
-    const m = /^토큰\(([^)]+)\)/.exec(t.line);
-    /* 배지는 표시만 한다(누르는 요소가 아니다). 판으로 가는 링크는 「더한 판」 칸·줄이 맡는다 */
-    /* 괄호 표지(「개편안 2」)가 없으면 더한 판 이름(「판 3」, 아직 내지 않았으면 「판 4(미출시)」)을 보인다 */
-    return ` <span class="ui-badge ui-badge--info ui-badge--subtle app-new"><span class="ui-badge__dot"></span>${esc(m ? m[1] : t.release)}</span>`;
-  }
   /* 이름 칸: 복사 단추 + 새 토큰 표시. id 는 검색이 오는 자리 */
   function nameCell(n, id, copy, sub) {
-    return `<span class="ui-table__primary" id="token-${esc(id || n)}">${S.copyName(n, copy || `--${n}`)}${newBadge(n)}</span>${sub ? `<span class="ui-table__sub">${sub}</span>` : ""}`;
+    return `<span class="ui-table__primary" id="token-${esc(id || n)}">${S.copyName(n, copy || `--${n}`)}</span>${sub ? `<span class="ui-table__sub">${sub}</span>` : ""}`;
   }
   function H(s) { return { html: s }; }
   /* 「더한 판」 칸은 「판 2」처럼 짧아 열이 좁다. 열 제목이 두 줄로 꺾이지 않게 한다 */
@@ -82,7 +72,7 @@
       ];
       if (t.files.length) rows.push(["공용 파일", t.files.map(code).join(" ")]);
       const copy = t.kind === "type" ? `--type-${t.name}` : `--${t.name}`;
-      return `<article class="ui-card" aria-labelledby="new-${esc(t.name)}"><div class="ui-card__head"><h3 class="ui-card__title" id="new-${esc(t.name)}">${S.copyName(t.name, copy)}</h3>${newBadge(t.name)}</div><div class="ui-card__body ui-stack ui-stack--block">${demo}<dl class="ui-metadata ui-metadata--horizontal" data-ui="metadata-list">${rows.map(r => `<div class="ui-metadata__item"><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl></div></article>`;
+      return `<article class="ui-card" aria-labelledby="new-${esc(t.name)}"><div class="ui-card__head"><h3 class="ui-card__title" id="new-${esc(t.name)}">${S.copyName(t.name, copy)}</h3></div><div class="ui-card__body ui-stack ui-stack--block">${demo}<dl class="ui-metadata ui-metadata--horizontal" data-ui="metadata-list">${rows.map(r => `<div class="ui-metadata__item"><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl></div></article>`;
     });
     /* 같은 판에 더한 다른 토큰: 토큰 · 더한 판 · 쓰임(남는 폭 열). 읽는 부품 링크는 쓰임 아래 보조 줄이다.
        링크 여러 개를 따로 한 열에 두면 그 열이 남는 폭 열에 눌려 링크가 한 줄에 하나씩 쌓인다 */
@@ -178,7 +168,7 @@
       rows.push([
         H(`<button type="button" class="ui-table__expand" aria-expanded="false" aria-controls="${esc(id)}" aria-label="${esc(c.name)} 값과 대비 보기"><i class="ui-icon" data-icon="caret-right"></i></button>`),
         H(`<span class="ui-table__primary app-color-name" id="token-${esc(c.name)}">${chip(c)}${S.copyName(c.name, `--${c.name}`)}</span>`),
-        H(`<span class="app-color-values ui-text ui-text--caption ui-text--subtle app-mono">${esc(valuesText(c))}</span><span class="app-color-usage">${newBadge(c.name).trim()}${newBadge(c.name) ? " " : ""}${inline(one)}</span>`)
+        H(`<span class="app-color-values ui-text ui-text--caption ui-text--subtle app-mono">${esc(valuesText(c))}</span><span class="app-color-usage">${inline(one)}</span>`)
       ]);
       rows.push({ id, detail: `<dl class="ui-metadata ui-metadata--horizontal" data-ui="metadata-list">${meta.map(r => `<div class="ui-metadata__item"><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl>` });
     });
@@ -919,7 +909,8 @@
   function readCoords() {
     const W = 1440, side = sizePx("side-width"), gap = lv => rv("gap-aside", lv);
     const cases = [
-      { label: "왼쪽 탐색이 있는 사이트", how: "`AppShell` 또는 `TopNav --full` + `ui-page-shell`", side: true, read: false, lv: "regular", test: (p, s) => s.density === "regular" && p.frame === "read" && (p.shell === "AppShell" || p.shell === "page-shell") },
+      { label: "왼쪽 탐색이 있는 사이트", how: "`AppShell` 또는 `TopNav --full` + `ui-page-shell`", side: true, read: false, lv: "regular", test: (p, s) => s.density === "regular" && p.frame === "read" && !p.fill && (p.shell === "AppShell" || p.shell === "page-shell") },
+      { label: "본문 폭을 채우는 문서 사이트", how: "`AppShell` + 쪽 틀 `data-width=\"fill\"`", side: true, read: false, fill: true, lv: "regular", test: (p, s) => s.density === "regular" && p.frame === "read" && p.fill },
       { label: "섞인 사이트", how: "`TopNav`, 목록 쪽(`content`)과 글 쪽(`read`)이 함께 있다", side: false, read: false, lv: "regular", test: (p, s) => s.density === "regular" && p.frame === "read" && p.shell === "TopNav" && !p.width && s.pages.some(q => q.frame === "content") },
       { label: "읽는 사이트", how: "`TopNav` + `<html data-width=\"read\">`", side: false, read: true, lv: "spacious", test: (p, s) => s.density === "spacious" && p.width === "read" && p.frame === "read" }
     ];
@@ -928,7 +919,7 @@
       const cmax = c.read ? readMax(c.lv) : sizePx("content-max");
       const x = (c.side ? side : 0) + Math.max(rv("page-gutter", c.lv), (avail - cmax) / 2);
       const inner = avail - 2 * (x - (c.side ? side : 0));
-      const body = Math.min(sizePx("measure"), inner - gap(c.lv) - side);
+      const body = c.fill ? inner - gap(c.lv) - side : Math.min(sizePx("measure"), inner - gap(c.lv) - side);
       const a = x + body + gap(c.lv);
       return [H(`${esc(c.label)}<span class="ui-table__sub">${inline(c.how)} · <code class="ui-code">${esc(c.lv)}</code></span><span class="ui-table__sub">${pagesWhere(c.test, true)}</span>`), mono(String(x)), mono(`${x}~${x + body}`), mono(`${a}~${a + side}`)];
     });
@@ -1108,7 +1099,7 @@
     const newTable = S.table(["토큰", "묶음", RELEASE_HEAD, "쓰임"], all.map(t => {
       const page = PAGES[KIND_PAGE[t.kind]];
       const id = t.kind === "type" ? `type-${t.name}` : t.name;
-      return [H(`<span class="ui-table__primary">${S.copyName(t.name, t.kind === "type" ? `--type-${t.name}` : `--${t.name}`)}${newBadge(t.name)}</span>`), H(page ? `<span class="ui-table__nowrap"><a class="ui-link" href="${esc(A.frame.href(`${page.href}#token-${id}`))}">${esc(page.title)}</a></span>` : esc(t.kind)), H(`<span class="ui-table__nowrap"><a class="ui-link" href="${esc(A.frame.href(`changelog.html#${t.releaseId}`))}">${esc(t.release)}</a></span>`), t.usage];
+      return [H(`<span class="ui-table__primary">${S.copyName(t.name, t.kind === "type" ? `--type-${t.name}` : `--${t.name}`)}</span>`), H(page ? `<span class="ui-table__nowrap"><a class="ui-link" href="${esc(A.frame.href(`${page.href}#token-${id}`))}">${esc(page.title)}</a></span>` : esc(t.kind)), H(`<span class="ui-table__nowrap"><a class="ui-link" href="${esc(A.frame.href(`changelog.html#${t.releaseId}`))}">${esc(t.release)}</a></span>`), t.usage];
     }), { caption: "새로 생긴 토큰", narrow: i => i === 0 ? "title" : i === 1 ? "end" : "block", primary: 3, nowrap: i => i === 0 });
     view.innerHTML = wrap(S.pageHead("토큰", `${inline("`tokens.json`의 값을 기초 쪽 아홉에 나눠 두었다. 색은 두 층(원시 팔레트와 의미 토큰)이고, 화면 코드는 의미 토큰만 쓴다.")}`),
       S.section("s-pages", "기초 쪽", `<ul class="ui-grid ui-grid--auto app-palette" style="--_min: 240px">${cards}</ul>`, { count: Object.keys(PAGES).length }) +

@@ -639,7 +639,7 @@ PAGE_TAG = re.compile(r'<(?:main|div)\b[^>]*\bclass="(?:[^"]*\s)?ui-page(?:\s[^"
 
 def sample_sites():
     """샘플 모음의 사이트: examples/sample-site/README.md 「사이트」 표(폴더·사이트·분야)와, 쪽 HTML 마다
-    <html> 의 data-density·data-width, 쪽 틀(ui-page 의 data-frame, data-width="full"), 겉 틀. 포털(index.html)이 맨 앞이다."""
+    <html> 의 data-density·data-width, 쪽 틀(ui-page 의 data-frame, data-width="full"·"fill"), 겉 틀. 포털(index.html)이 맨 앞이다."""
     rows = []
     text = (SAMPLES / "README.md").read_text()
     m = re.search(r"^## 사이트\n(.*?)(?=^## )", text, flags=re.S | re.M)
@@ -663,9 +663,10 @@ def site_pages(d, files):
         tag = PAGE_TAG.search(t)
         frame = (re.search(r'data-frame="([a-z]+)"', tag.group(0)) or [None, "content"])[1] if tag else ""
         full = bool(tag and re.search(r'data-width="full"', tag.group(0)))
+        fill = bool(tag and re.search(r'data-width="fill"', tag.group(0)))
         shell = next((n for n, rx in SHELL_MARKS if rx.search(t)), "TopNav")
         pages.append({"file": f, "title": page_title_of(t), "density": attr.get("data-density", ""), "width": attr.get("data-width", ""),
-                      "frame": frame, "full": full, "shell": shell})
+                      "frame": frame, "full": full, "fill": fill, "shell": shell})
     first = pages[0] if pages else {}
     return {"density": first.get("density", ""), "pages": pages}
 

@@ -10,6 +10,9 @@
   .app-rules { display: grid; gap: var(--gap-item); max-inline-size: var(--measure); margin: 0; padding-inline-start: var(--space-20); /* spacing: 목록 글머리 들임(ui-prose 와 같다) */ }
 
   /* 색 칸: data-theme 을 칸 자신에 걸어, 그 테마의 CSS 변수로 칠한다 */
+  /* 남는 폭을 받을 열(ui-table__primary)이 없는 문서 표(README 원문 표 등)는 읽는 폭(measure)에서 멈춘다.
+     채우는 읽는 쪽(fill)에서 짧은 값 열들이 본문 칸 끝까지 벌어지지 않게 */
+  .ui-table-wrap:has(> .app-doc-table):not(:has(thead .ui-table__primary)) { max-inline-size: var(--measure); }
   .app-color { display: flex; align-items: center; gap: var(--space-8); min-width: 0; }
   .app-color__val { display: grid; min-width: 0; overflow-wrap: anywhere; }
   .app-swatch { flex: none; inline-size: var(--control-sm); block-size: var(--control-sm); border-radius: var(--radius-sm);
@@ -132,7 +135,6 @@
   .app-doc-table td .ui-code { overflow-wrap: anywhere; }
   /* 토큰 값 칸은 꺾지 않는다(값 하나가 세 줄로 갈라지지 않게) */
   .app-value { display: grid; white-space: nowrap; }
-  .app-new { margin-inline-start: var(--space-4); text-decoration: none; vertical-align: middle; }
   .app-comp-links { color: var(--text-3); }
   .ui-table__primary:has(> .ui-copy-text) { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
   /* 꺾지 않는 칸(ui-table__nowrap)의 이름은 새 토큰 배지까지 한 줄이다 */

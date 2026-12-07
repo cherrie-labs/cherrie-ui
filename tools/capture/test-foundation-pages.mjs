@@ -215,7 +215,7 @@ try {
       return t ? [...t.tBodies[0].rows].map(r => ({ links: [...r.cells[0].querySelectorAll('a[data-sample-link]')].map(a => a.getAttribute('href')), cells: [...r.cells].slice(1).map(c => c.textContent.trim()) })) : null;
     });
     await page.close();
-    assert.ok(rows && rows.length === 3, '읽는 쪽 좌표 표의 행이 셋이 아니다');
+    assert.ok(rows && rows.length === 4, '읽는 쪽 좌표 표의 행이 넷이 아니다(왼쪽 탐색 · 채우는 문서 · 섞인 · 읽는 사이트)');
     const span = s => s.split('~').map(Number);
     for (const row of rows) {
       assert.ok(row.links.length, `좌표 행(${row.cells.join(' | ')})에 샘플 링크가 없다`);

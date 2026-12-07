@@ -1966,6 +1966,8 @@ a.ui-card { color: inherit; text-decoration: none; }
   --_full: min(100cqi, var(--measure) + var(--gap-aside) + var(--side-width));
   position: relative; z-index: 1; inline-size: var(--_full); max-inline-size: var(--_full); box-shadow: var(--shadow-md);
 }
+/* 채우는 읽는 쪽(data-width="fill"): 본문 칸이 이미 쪽 폭을 채운다. 넓게는 옆 칸 끝(쪽 안쪽 폭 전체)까지다 */
+.ui-page[data-frame="read"][data-width="fill"] .ui-example[data-width="full"] { --_full: 100cqi; }
 /* iframe 예시: 캔버스 여백 없이 iframe 이 채운다. 높이는 iframe 안 문서가 알려 준 값(--_h) */
 .ui-example__canvas:has(> .ui-example__frame) { padding: 0; overflow: hidden; }
 .ui-example__frame { display: block; inline-size: 100%; block-size: var(--_h, 320px); border: 0; background: var(--bg); }

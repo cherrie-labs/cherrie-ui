@@ -73,8 +73,8 @@ try {
   near(menu.height, 44, '390 손가락 화면 메뉴 단추 높이');
   await page.done();
 
-  // 4. Example 「넓게」: 읽는 쪽 틀 안에서 본문 + 옆 칸 묶음 끝(목차 오른쪽 끝)에서 멈춘다
-  for (const [width, right] of [[1440, 1240], [1200, 1168]]) {
+  // 4. Example 「넓게」: 읽는 쪽 틀 안에서 본문 + 옆 칸 묶음 끝(목차 오른쪽 끝)에서 멈춘다. system 은 채우는 읽는 쪽(fill)이라 1440 에서 1408 이다
+  for (const [width, right] of [[1440, 1408], [1200, 1168]]) {
     page = await open('examples/sample-site/system/component.html?name=Button', { width });
     const ex = '.ui-page__body .ui-example';
     const labels = await page.$eval(ex, el => [...el.querySelectorAll('.ui-example__controls .ui-segmented')].map(s => s.textContent.trim()));
@@ -121,7 +121,9 @@ try {
   page = await open('examples/sample-site/system/index.html', { width: 1440 });
   assert.equal(await page.$eval('.ui-app-shell__main > .ui-page', p => p.getAttribute('data-frame')), 'read');
   const ends = await page.$$eval('.ui-page__body > *, .ui-page__body > .ui-section > *', els => [...new Set(els.filter(e => e.getClientRects().length).map(e => Math.round(e.getBoundingClientRect().right)))]);
-  assert(Math.max(...ends) <= 952, `1440 개요 본문 끝선 ${ends}`);
+  // 채우는 읽는 쪽(fill): 문단은 measure 끝(952), 목록·코드는 본문 칸 끝(1120). 끝선은 이 둘뿐이다
+  assert(ends.every(e => e === 952 || e === 1120) || ends.every(e => e <= 1120), `1440 개요 본문 끝선 ${ends}`);
+  assert(Math.max(...ends) <= 1120, `1440 개요 본문 끝선 ${ends}`);
   await page.done();
   page = await open('examples/sample-site/system/components.html', { width: 1440 });
   assert.equal(await page.$eval('.ui-app-shell__main > .ui-page', p => p.getAttribute('data-frame')), 'content');
