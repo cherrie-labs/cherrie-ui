@@ -17,10 +17,11 @@ const ALL = [
 ];
 const GENERATED = [/^components\/bundle\./, /^dist\//, /^examples\/sample-site\/system\/assets\/(data|component-docs)\.js$/, /^components\/[^/]+\/thumb/, /^src\/js\/01-icons\.js$/];
 
-const git = (root, a) => execFileSync('git', ['-C', root, ...a], { encoding: 'utf8' }).split('\n').map(l => l.trim()).filter(Boolean);
+// 줄 앞 공백을 지우지 않는다: status --porcelain 은 「 M 경로」처럼 앞 두 칸이 상태라 지우면 경로 첫 글자가 잘린다
+const git = (root, a) => execFileSync('git', ['-C', root, ...a], { encoding: 'utf8' }).split('\n').filter(l => l.trim());
 
 export function changedFiles(root, base) {
-  const committed = git(root, ['diff', '--name-only', `${base}...HEAD`]);
+  const committed = git(root, ['diff', '--name-only', `${base}...HEAD`]).map(l => l.trim());
   const working = git(root, ['status', '--porcelain', '--untracked-files=all']).map(l => l.slice(3).replace(/^.* -> /, ''));
   return [...new Set([...committed, ...working])].sort();
 }
