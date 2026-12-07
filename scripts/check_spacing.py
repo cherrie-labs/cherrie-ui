@@ -29,9 +29,9 @@ SAMPLES = ROOT / "examples" / "sample-site"
 LEVELS = ("compact", "regular", "spacious")
 CHECKS = ("밀도 속성", "원시 간격", "역할 건너뛰기", "숫자 변형", "역할 토큰 덮기", "작은 변형")
 FAIL_IN_SAMPLES = {"역할 토큰 덮기"}
-# 샘플 폴더에서 보지 않는 것: 바깥 라이브러리, 빌드가 만든 데이터
+# 샘플 폴더에서 보지 않는 것: 바깥 라이브러리, 빌드가 만든 파일(머리에 「손으로 고치지 않는다」가 있는 system 의 data.js·component-docs.js)
 SKIP_PARTS = {"lib", "node_modules"}
-SKIP_FILES = {SAMPLES / "system" / "assets" / "data.js"}
+GENERATED = "손으로 고치지 않는다"
 
 SPACE_PROP = re.compile(r"(?<![-\w])((?:row-|column-)?gap|padding(?:-[a-z]+)*|margin(?:-[a-z]+)*)\s*:\s*([^;{}\"'`]+)")
 PX = re.compile(r"(-?\d*\.?\d+)px")
@@ -129,7 +129,9 @@ def site_files(folder: Path, recursive: bool = True):
     for p in sorted(folder.glob(pattern)):
         if not p.is_file() or p.suffix not in (".html", ".css", ".js"):
             continue
-        if SKIP_PARTS & set(p.relative_to(folder).parts) or p in SKIP_FILES:
+        if SKIP_PARTS & set(p.relative_to(folder).parts):
+            continue
+        if p.suffix == ".js" and GENERATED in p.read_text(encoding="utf-8")[:400]:
             continue
         yield p
 
