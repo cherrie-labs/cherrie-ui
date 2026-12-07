@@ -1,7 +1,7 @@
 /* 컴포넌트 상세 쪽(component.html?name=<이름>)의 본문.
    모든 부품이 같은 차례의 표준 절을 쓴다. 글은 build.py(component_doc.py)가 만든 window.SystemComponentDocs 에서만 온다.
    원천에 없는 절은 그리지 않는다(「개요」·「샘플에서 쓴 곳」만 늘 있다).
-     개요 → 언제 쓰나 → 구성 → 변형과 상태 → 해야 할 것과 하지 말 것 → 접근성과 키보드 → 휴대폰 모양 → 코드
+     개요 → 언제 쓰나 → 구성 요소(템플릿은 「구성」) → 변형과 상태 → 해야 할 것과 하지 말 것 → 접근성과 키보드 → 휴대폰 모양 → 코드
      → 클래스·속성·이벤트·토큰 → 관련 부품 → 샘플에서 쓴 곳 → 변경 기록 → 더 읽기
    템플릿(화면 견본, data.templates)도 이 쪽을 쓴다. 자기 클래스·스크립트가 없어 「클래스·속성·이벤트·토큰」「샘플에서 쓴 곳」을 그리지 않고,
    README 「바꿔 쓸 때 지킬 것」과 「하지 말 것」은 그림 칸 없는 목록으로 나란히 두고, 「화면 순서」는 「구성」이다.
@@ -128,16 +128,38 @@
           : `${prose(blocks(doc.when))}${rest()}`);
       }
 
-      /* 구성 */
-      if (doc.anatomy.length) {
-        add("s-anatomy", "구성", `<ul class="ui-list ui-list--divided">${doc.anatomy.map(it => {
-          const parts = [];
-          /* README 문장이 「부분:」으로 시작하면 문장이 곧 목록이므로 이름표 줄을 따로 두지 않는다 */
+      /* 구성 요소: 부분 표(component_doc.py anatomy_table) + 「구성 메모」(README 「마크업」·「클래스」의 부분 문장과 「쓰는 컴포넌트」).
+         표의 원천은 README 의 부분 표, 없으면 「마크업」 코드의 부분 클래스(나온 차례, 감싼 부분만큼 들여 쓴다)와 그 부분을 부르는 README 문장이다.
+         메모에서 「부분:」 목록과 표에 이미 든 문장은 build.py 가 문장 단위로 뺐다(anatomy_notes). 템플릿은 표가 없고 절 이름이 「구성」이다 */
+      const P = doc.parts;
+      const partNotes = doc.anatomy;
+      if (P || partNotes.length) {
+        let partHtml = "";
+        const wrapTable = (head, body) => `<div class="ui-table-wrap ui-table-wrap--stack"><table class="ui-table ui-table--stack app-doc-parts-table"><caption class="ui-sr-only">${esc(c.name)} 구성 요소</caption><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+        const dash = '<span class="ui-table__muted">—</span>';
+        if (P && P.head) {
+          /* README 표 그대로: 첫 칸의 클래스마다 복사 단추(복사 값은 태그를 뗀 이름), 둘째 칸은 README 글 */
+          partHtml = wrapTable(`<th scope="col">${md(P.head[0])}</th><th scope="col">${md(P.head[1])}</th>`,
+            P.rows.map(r => `<tr data-part="${esc(r.classes[0].copy)}"><td class="ui-table__nowrap" data-narrow="title">${r.classes.length === 1 ? copyName(r.classes[0].show, r.classes[0].copy) : `<span class="ui-cluster ui-cluster--8">${r.classes.map(k => copyName(k.show, k.copy)).join("")}</span>`}</td><td class="ui-table__primary" data-narrow="block">${md(r.text)}</td></tr>`).join(""));
+        } else if (P) {
+          /* 문장 칸: 그 부분이 주어이거나 그 부분을 정의하는 문장은 그대로, 그 부분 하나만 부르는 문장은 「언급」 표시를 붙인다 */
+          const said = r => !r.text ? dash : r.kind === "mention" ? `<span class="ui-text ui-text--caption ui-text--subtle">언급</span> ${md(r.text)}` : md(r.text);
+          partHtml = wrapTable(`<th scope="col">부분</th><th scope="col">요소</th><th scope="col">이름</th><th scope="col">README 문장</th>`,
+            P.rows.map(r => `<tr data-part="${esc(r.part)}"${r.kind ? ` data-kind="${r.kind}"` : ""}><td class="ui-table__nowrap" data-narrow="title">${copyName(r.part).replace('class="ui-copy-text"', `class="ui-copy-text app-part app-part--d${r.depth}"`)}</td><td class="ui-table__nowrap" data-narrow="end">${r.tag ? `<code class="ui-code">${esc(r.tag)}</code>` : dash}</td><td class="ui-table__nowrap" data-narrow="meta"${r.name ? "" : " data-part-empty"}>${r.name ? esc(r.name) : dash}</td><td class="ui-table__primary" data-narrow="block"${r.text ? "" : " data-part-empty"}>${said(r)}</td></tr>`).join(""));
+        }
+        const notes = partNotes.length ? `<ul class="ui-list ui-list--divided">${partNotes.map(it => {
+          /* 이름표 줄: 문장의 부분 이름. 표에 든 문장을 뺀 항목은 뺀 문장의 부분 이름(it.parts)을 이어 받는다.
+             README 문장이 「부분:」으로 시작하면 문장이 곧 목록이므로 이름표 줄을 따로 두지 않는다 */
+          const parts = (it.parts || []).slice();
           if (!/^\s*부분\s*[:：]/.test(it.text)) (it.text.match(/`([^`]+)`/g) || []).forEach(m => {
             (m.match(/(?:ui-[a-z0-9-]+)?__[a-z0-9-]+/g) || []).forEach(v => { if (parts.indexOf(v) < 0) parts.push(v); });
           });
           return `<li><div class="ui-list__row"><span class="ui-list__body">${parts.length ? `<span class="ui-list__title app-doc-parts">${parts.map(p => `<code class="ui-code">${esc(p)}</code>`).join("")}</span>` : ""}<span class="ui-list__description app-doc-text">${md(it.text)}${it.sub && it.sub.length ? items(it.sub.map(s => ({ text: s }))) : ""}</span></span></div></li>`;
-        }).join("")}</ul>`);
+        }).join("")}</ul>` : "";
+        const lead = !P ? "" : P.head
+          ? `${esc(P.source)}에서 첫 칸이 클래스 이름만인 행을 그대로 옮겼다. 상태 선택자(${S.code("tbody[aria-busy]")})나 쓰는 법이 붙은 행은 뺐다.`
+          : `README 「마크업」 코드에 나오는 부분 클래스를 나온 차례로 적고, 다른 부분 안에 든 부분은 들여 썼다. 코드에 없는 부분(요소 칸 —)은 README 「부분:」 목록이나 이름·역할 문장에서 왔다. 이름은 README가 「이름(${S.code("__부분")})」 꼴로 부른 낱말이다. 문장 칸은 그 부분이 주어이거나 그 부분을 정의하는 README 문장이고, 그런 문장이 없으면 그 부분만 부르는 문장을 「언급」으로 적었다.`;
+        add("s-anatomy", tpl ? "구성" : "구성 요소", (partHtml && notes) ? `${partHtml}<div class="ui-stack ui-stack--item"><h3 class="ui-heading ui-heading--3" id="s-anatomy-notes">구성 메모</h3>${notes}</div>` : partHtml + notes, lead);
       }
 
       /* 변형과 상태: README 마크업 절의 변형·상태 문장 + 미리보기의 예시 묶음(data-example)마다 예시 틀 하나.
@@ -167,10 +189,44 @@
         add("s-dodont", "해야 할 것과 하지 말 것", `<div class="ui-do-dont">${cell("do", doc.do)}${cell("dont", doc.dont)}</div>`);
       }
 
-      /* 접근성과 키보드 */
-      if (doc.keys.length || doc.a11y.length) {
+      /* 접근성과 키보드: 키 표 · 접근성 문장 · 색 대비 표.
+         대비 표는 이 부품 몫 CSS 규칙(component_doc.py rule_tokens)이 읽는 색 토큰의 조합 가운데 scripts/check_contrast.py 의 pairs() 가 재는 것이다.
+         바탕 짝이 부품 규칙에 없는 글자·선 토큰은 쪽 바탕(bg·surface) 위에서 잰 행(page)이다. build.py 가 같은 계산식으로 쟀다.
+         기준 4.5:1 은 글자(WCAG 1.4.3), 3:1 은 선·채움·포커스 링(WCAG 1.4.11)이다.
+         테마 칸 이름(밝음·어두움)은 열 머리에 있고, 쌓인 표(표 상자 600px 미만)에서는 칸 위 data-label 로 보인다.
+         칸 안은 줄바꿈되는 묶음이라 넓은 화면에서도 표가 본문 폭을 넘지 않는다. 수치는 고정 폭이라 통과 배지의 시작선이 행마다 같다 */
+      const C = doc.contrast || [];
+      const themeIds = data.themes.map(t => t.id);
+      const themeKo = { light: "밝음", dark: "어두움" };
+      const pairSample = (p, th) => `<span class="app-pair${p.need < 4.5 ? " app-pair--mark" : ""}" data-theme="${th}" style="--_fg: var(--${esc(p.fg)}); --_bg: var(--${esc(p.on)})" aria-hidden="true">${p.need < 4.5 ? "" : "가"}</span>`;
+      const pairCell = (p, th) => `<span class="ui-cluster ui-cluster--8">${pairSample(p, th)}<span class="app-mono app-ratio" data-ratio="${p[th]}">${p[th].toFixed(2)}:1</span>${p[th] >= p.need ? '<span class="ui-badge ui-badge--success ui-badge--subtle"><span class="ui-badge__dot"></span>통과</span>' : '<span class="ui-badge ui-badge--danger"><span class="ui-badge__dot"></span>미달</span>'}</span>`;
+      const contrastHtml = (() => {
+        if (tpl) return "";
+        const head = `<h3 class="ui-heading ui-heading--3" id="s-a11y-contrast">색 대비${C.length ? ` <span class="ui-text ui-text--subtle">${C.length}</span>` : ""}</h3>`;
+        const all = `<a class="ui-link" href="${esc(S.frame.href("foundations-accessibility.html"))}">프리셋별 전체 결과</a>`;
+        if (!C.length) {
+          /* 표가 없는 까닭: 색 토큰을 읽지 않거나, 읽는 색 토큰이 check_contrast.py 의 짝에 없다 */
+          const ct = doc.colorTokens || [];
+          const why = !(doc.api && doc.api.files.length)
+            ? "이 부품은 자기 CSS 파일이 없어 대비 표가 없다."
+            : ct.length
+            ? `이 부품의 CSS 규칙이 읽는 색 토큰(${ct.map(t => `\`${t}\``).join(" · ")})은 \`scripts/check_contrast.py\`가 재는 글자·선과 바탕의 짝에 들지 않아 대비 표가 없다.`
+            : "이 부품의 CSS 규칙은 색 토큰을 읽지 않아 대비 표가 없다.";
+          return `<div class="ui-stack ui-stack--item">${head}<p class="ui-text ui-text--sm ui-text--muted">${S.inline(why)} ${all}</p></div>`;
+        }
+        const fails = C.filter(p => themeIds.some(t => p[t] < p.need)).length;
+        const pages = C.filter(p => p.page).length;
+        const table = `<div class="ui-table-wrap ui-table-wrap--stack"><table class="ui-table ui-table--stack app-doc-contrast"><caption class="ui-sr-only">${esc(c.name)} 색 대비</caption><thead><tr><th scope="col">글자·선 / 바탕</th><th scope="col">기준</th>${themeIds.map(t => `<th scope="col">${esc(themeKo[t])}</th>`).join("")}</tr></thead><tbody>${C.map(p => `<tr data-pair="${esc(p.fg)}/${esc(p.on)}"${p.page ? " data-page" : ""}><td data-narrow="title"><code class="ui-code">${esc(p.fg)}</code> / <code class="ui-code">${esc(p.on)}</code>${p.page ? '<span class="ui-table__sub">쪽 바탕</span>' : ""}</td><td class="ui-table__nowrap" data-narrow="meta"><span class="app-mono">${p.need}:1</span><span class="ui-table__sub"><abbr title="${esc(p.wcagTitle)}">WCAG ${esc(p.wcag)}</abbr></span></td>${themeIds.map(t => `<td data-narrow="block" data-label="${esc(themeKo[t] || t)}">${pairCell(p, t)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+        const SHOW = 16;
+        const body = C.length > SHOW ? `<div class="ui-accordion"><details class="ui-accordion__item"><summary class="ui-accordion__trigger"><span class="ui-accordion__title">대비 쌍 ${C.length}개 펼치기</span><i class="ui-icon ui-accordion__icon" data-icon="caret-down"></i></summary><div class="ui-accordion__inner"><div class="ui-accordion__content">${table}</div></div></details></div>` : table;
+        const what = `이 부품의 CSS 규칙(다른 부품 클래스를 꾸미는 규칙은 그 부품 몫)이 읽는 색 토큰 가운데 \`scripts/check_contrast.py\`가 글자·선과 바탕의 짝으로 재는 조합 ${C.length - pages}쌍이다. 두 색이 실제로 한 자리에서 겹치는지는 보지 않는다.`
+          + (pages ? ` 바탕 짝이 이 부품 규칙에 없는 글자·선 토큰은 쪽 바탕(\`bg\`·\`surface\`) 위에서 쟀다(「쪽 바탕」 ${pages}쌍).` : "")
+          + ` 기본 프리셋의 두 테마에서 같은 계산식으로 쟀고, 미달 ${fails}쌍. 글자는 4.5:1(WCAG 1.4.3 글자 대비(최소)), 선·채움·포커스 링은 3:1(WCAG 1.4.11 텍스트 아닌 대비)이 기준이다.`;
+        return `<div class="ui-stack ui-stack--item">${head}<p class="ui-text ui-text--sm ui-text--muted">${S.inline(what)} ${all}</p>${body}</div>`;
+      })();
+      if (doc.keys.length || doc.a11y.length || contrastHtml) {
         add("s-a11y", "접근성과 키보드",
-          `${doc.keys.length ? `<div class="ui-table-wrap"><table class="ui-table app-doc-keys"><caption class="ui-sr-only">키보드 조작</caption><thead><tr><th scope="col">키</th><th scope="col">동작</th></tr></thead><tbody>${doc.keys.map(r => `<tr><td class="ui-table__nowrap"><span class="app-doc-kbds">${r.keys.map(kbd).join("")}</span></td><td class="ui-table__primary">${md(r.text)}</td></tr>`).join("")}</tbody></table></div>` : ""}${doc.a11y.length ? prose(items(doc.a11y)) : ""}`,
+          `${doc.keys.length ? `<div class="ui-table-wrap"><table class="ui-table app-doc-keys"><caption class="ui-sr-only">키보드 조작</caption><thead><tr><th scope="col">키</th><th scope="col">동작</th></tr></thead><tbody>${doc.keys.map(r => `<tr><td class="ui-table__nowrap"><span class="app-doc-kbds">${r.keys.map(kbd).join("")}</span></td><td class="ui-table__primary">${md(r.text)}</td></tr>`).join("")}</tbody></table></div>` : ""}${doc.a11y.length ? prose(items(doc.a11y)) : ""}${contrastHtml}`,
           doc.keys.length ? "키 표는 README 문장에서 키 이름이 나오는 조각을 뽑았다. 동작 칸은 README 글 그대로다." : "");
       }
 
