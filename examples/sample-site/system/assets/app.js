@@ -42,6 +42,16 @@
       '"': "&quot;"
     })[c]);
   }
+  /* 메타 줄(Text 의 ui-text--meta): 「 · 」로 잇던 짧은 항목들. 항목마다 span 하나이고 점은 CSS 가 항목 앞에 그린다.
+     줄 첫머리 점은 숨겨지므로 줄 끝에 「·」가 매달리지 않는다(README 「메타 줄」). parts 는 이미 그린 HTML 조각이다 */
+  function meta(parts) { return `<span class="ui-text--meta">${parts.map(p => `<span>${p}</span>`).join("")}</span>`; }
+  /* 「 · 」로 이은 짧은 항목 글이면 항목 배열, 아니면 null. 문장(마침표로 끝나는 문장이 든 글)은 나누지 않는다 — 문장 속 「 · 」는 쉼표처럼 줄 끝에 와도 된다.
+     코드(`…`) 안의 「 · 」에서는 나누지 않는다 */
+  function dotList(s) {
+    if (typeof s !== "string" || !s.includes(" · ") || /[^\s\d.][.!?。](\s|$)/.test(s)) return null;
+    const parts = s.split(" · ");
+    return parts.some(p => ((p.match(/`/g) || []).length) % 2) ? null : parts;
+  }
   /* README·tokens.json 문장의 `코드` 를 인라인 코드로 */
   function inline(s) {
     const codes = [];
@@ -49,7 +59,8 @@
       .replace(/`([^`]+)`/g, (_, c) => { codes.push(c); return `\u0000${codes.length - 1}\u0000`; })
       .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
       .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a class="ui-link" href="$2">$1</a>')
-      .replace(/\u0000(\d+)\u0000/g, (_, i) => `<code class="ui-code">${codes[i]}</code>`);
+      .replace(/(^|[^\w/-])(\d{4}-\d{2}-\d{2})(?![\w-])/g, '$1<time datetime="$2">$2</time>') // 글 속 날짜는 한 덩어리
+      .replace(/\u0000(\d+)\u0000/g, (_, i) => `<code class="ui-code">${codes[i].includes(" ") ? codes[i].split(" ").map(p => `<span class="app-nw">${p}</span>`).join(" ") : codes[i]}</code>`);
   }
   function code(s) { return `<code class="ui-code">${esc(s)}</code>`; }
 
@@ -493,7 +504,7 @@
   });
 
   window.SystemApp = {
-    theme, usageLine, thumb, templateThumb, scenario, params, esc, inline, code, emptyState, boot, byName,
+    theme, usageLine, thumb, templateThumb, scenario, params, esc, inline, meta, dotList, code, emptyState, boot, byName,
     frame: { refresh: refreshToc, order: () => ORDER.slice(), href, componentHref }
   };
 })();

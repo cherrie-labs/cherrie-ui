@@ -534,7 +534,13 @@ export function auditPage(options = {}) {
   const TOL = .5;
   const warnings = [], skipped = [], checked = {};
   const round = n => Math.round(n * 10) / 10;
-  const rect = el => el.getBoundingClientRect();
+  // 메타 줄(ui-text--meta)은 줄 첫머리 점 띠만큼 시작선 왼쪽으로 내밀고 그 띠를 잘라 숨긴다. 보이는 시작선은 띠 오른쪽이다
+  const rect = el => {
+    const r = el.getBoundingClientRect();
+    if (!el.matches || !el.matches('.ui-text--meta')) return r;
+    const band = -parseFloat(getComputedStyle(el).marginLeft) || 0;
+    return band > 0 ? new DOMRect(r.left + band, r.top, r.width - band, r.height) : r;
+  };
   const style = el => getComputedStyle(el);
   const narrow = innerWidth < 600;
   const count = name => { checked[name] = (checked[name] || 0) + 1; };
@@ -1444,4 +1450,232 @@ export function auditNarrow(options = {}) {
   const byCategory = {};
   for (const w of warnings) byCategory[w.category] = (byCategory[w.category] || 0) + 1;
   return { mode: 'narrow', width: innerWidth, gates: NARROW_GATES, checked, byCategory, skipped: skipped.map(s => ({ judgment: s.judgment, reason: s.reason, selector: selector(s.el) })), warnings };
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 줄바꿈 단위 검사(auditWrap). 모든 화면(부품 미리보기·샘플 쪽)의 밝음 세 폭에서 잰다. 둘 다 경고다.
+// 「낱말 안 줄바꿈」: 인라인 코드(pre·코드 상자 밖 code), 표 칸(td·th), 시각(time) 안에서 줄이 바뀐 자리가 공백이 아니다
+//   (「radius- / md」, 「JR- / 48452」), 또는 공백이어도 앞뒤가 모두 숫자 조각이다(「12 / 24」, 「10-17 / 09:12」).
+//   글자마다 Range 상자를 재 줄 윗변이 바뀐 자리를 찾는다. 앞뒤 글자의 세로 차가 줄 높이의 절반을 넘으면 줄이 바뀐 것이다.
+//   공백 없이 두 글 마디(요소 경계)가 갈린 자리는 보지 않는다(이름 아래 보조 줄, 이름 옆 배지).
+//   줄 안 상자(코드 칩) 바로 뒤에 붙은 쉼표·조사가 칩과 갈려 줄 첫머리에 온 자리도 본다(「칩 뒤 갈림」).
+//   글 문단 안에서는 붙임표 뒤가 숫자인 자리만 본다(「12- / 05(토)」, 「JR- / 48452」). 번호·날짜는 <time>이나 code 로 감싸 한 덩어리로 둔다.
+// 「감긴 마지막 줄」(글): 글 문단(줄 안 요소만 담은 블록)이 두 줄 이상으로 감겨 마지막 줄이 한 어절(한글 4자 이하·라틴 6자 이하)만 남았다(「주세요.」, 「데스크」). 바로 앞 줄도 한 어절이면 옮길 어절이 없어 넘긴다.
+//   상자 묶음의 감긴 마지막 줄(auditPage 19번)과 이름이 같다. 여기서는 글 줄을 본다.
+//   가운뎃점·빗금·대시·쉼표 뒤와 여는 괄호 앞은 글의 줄바꿈 자리라 보지 않는다(코드 안은 본다). 줄 폭을 다 채운 inline-block 코드(줄보다 긴 코드)는 안에서 꺾는 것이 규칙이라 뺀다.
+//   표 칸(td·th)은 「감긴 마지막 줄」에서 뺀다: 칸의 감김은 열 폭이 정한다(「열 폭 불균형」이 본다).
+// 「줄 끝 가운뎃점」: 메타 줄(글쓴이 · 시각 · 조회 수처럼 짧은 항목을 「 · 」로 이은 줄)에서 「 · 」가 줄 끝에 매달렸다(「13:25 등록 · / 뒷자리 4508」).
+//   메타 줄은 항목을 span 으로 감싸 ui-text--meta 를 단다(점은 항목 앞에 그리고 줄 첫머리 점을 숨긴다). 앞뒤가 빈칸인 글자 「·」만 본다(「값·옵션」은 글이다).
+//   문장으로 된 글(마침표로 끝나는 문장이 든 덩어리)은 보지 않는다: 문장 속 「 · 」는 쉼표처럼 줄 끝에 와도 된다(가운뎃점은 줄 첫머리에 오지 않는 문장 부호다).
+// 「빈 들여쓰기 줄」: 코드 상자(ui-code-block)의 한 줄이 감기면서 들여쓰기 빈칸만 든 줄이 생기고 첫 글자가 그 아래 줄 0열에서 시작한다.
+//   칠한 조각 묶음(태그 전체)이나 줄 첫 조각을 줄 안 상자로 만들면 생긴다(code-block.css 는 줄 첫 조각이 아닌 낱조각만 덩어리로 둔다).
+//   첫 낱말 하나가 줄 폭보다 긴 줄(빈칸 없는 긴 주소)은 들여쓰기 뒤에 둘 방법이 없어 넘긴다.
+// 「링크 밑줄 빠짐」: 밑줄 있는 링크(a) 안 코드(code)가 줄 안 상자(inline-block)라 링크 밑줄을 받지 못하고 밑줄 없이 그려진다. 같은 줄의 링크 글자와 모양이 갈린다.
+// 빼는 것: 화면 낭독기 글자(ui-sr-only), 미리보기 조작부(pv-control)·결과 칸(pv-out), pre·코드 상자 안(「빈 들여쓰기 줄」만 코드 상자를 본다), data-audit-skip="<판정>: <이유>".
+//   inert 는 조작만 막고 화면에는 그려지므로 빼지 않는다(첫 화면 목업).
+export const WRAP_WARNINGS = ['낱말 안 줄바꿈', '감긴 마지막 줄', '줄 끝 가운뎃점', '빈 들여쓰기 줄', '링크 밑줄 빠짐'];
+export function auditWrap() {
+  const warnings = [], checked = { words: 0, paragraphs: 0, dots: 0, codeLines: 0, linkCode: 0 };
+  const style = el => getComputedStyle(el);
+  const round = n => Math.round(n * 10) / 10;
+  function selector(el) {
+    const parts = [];
+    while (el && el !== document.documentElement) {
+      if (el.id) { parts.unshift('#' + CSS.escape(el.id)); break; }
+      let p = el.localName + [...el.classList].slice(0, 3).map(c => '.' + CSS.escape(c)).join('');
+      const peers = el.parentElement ? [...el.parentElement.children].filter(c => c.localName === el.localName) : [];
+      if (peers.length > 1) p += `:nth-of-type(${peers.indexOf(el) + 1})`;
+      parts.unshift(p); el = el.parentElement;
+    }
+    return parts.join(' > ');
+  }
+  function visible(el) {
+    if (!el.isConnected || el.closest('.ui-sr-only, template, script, style, .pv-control, .pv-out, [hidden], details:not([open]) > :not(summary)')) return false;
+    const r = el.getBoundingClientRect();
+    if (r.width < 1 || r.height < 1) return false;
+    for (let p = el; p; p = p.parentElement) { const s = style(p); if (s.display === 'none' || s.visibility === 'hidden' || +s.opacity <= .001) return false; }
+    return true;
+  }
+  function skip(el, name) {
+    for (let p = el; p && p !== document.documentElement; p = p.parentElement) {
+      const v = p.getAttribute && p.getAttribute('data-audit-skip');
+      if (v && v.split(/\s*;\s*/).some(part => part.split(':')[0].trim() === name && part.split(':').slice(1).join(':').trim())) return true;
+    }
+    return false;
+  }
+  const warn = (category, el, message, extra = {}) => { const r = el.getBoundingClientRect(); warnings.push({ category, selector: selector(el), rect: { x: round(r.left + scrollX), y: round(r.top + scrollY), width: round(r.width), height: round(r.height) }, message, ...extra }); };
+  // 글자 하나하나의 상자(빈 상자는 뺀다). 줄은 윗변으로 가른다
+  function chars(el) {
+    const out = [], walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), range = document.createRange();
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      if (!n.parentElement || n.parentElement.closest('.ui-sr-only')) continue;
+      const t = n.textContent;
+      for (let i = 0; i < t.length; i++) {
+        if (/[​­]/.test(t[i])) continue;
+        range.setStart(n, i); range.setEnd(n, i + 1);
+        const rs = [...range.getClientRects()].filter(r => r.width > 0 || /\s/.test(t[i]));
+        if (rs.length) out.push({ ch: t[i], node: n, i, top: rs[0].top, bottom: rs[0].bottom, height: rs[0].height });
+      }
+    }
+    return out;
+  }
+  const numeric = s => /^[\d:.,\-\/~%+()]+$/.test(s) && /\d/.test(s);
+  // 1. 낱말 안 줄바꿈
+  const words = 'code:not(pre code, .ui-code-block code, .ui-mermaid code), td, th, time';
+  for (const el of document.querySelectorAll(words)) {
+    if (!visible(el) || el.closest('pre') || skip(el, '낱말 안 줄바꿈')) continue;
+    if (el.matches('td, th') && el.querySelector('td, th')) continue;
+    // 줄 폭을 다 채운 코드(줄보다 긴 코드)는 안에서 꺾는 것이 규칙이다(prose·ui-code 의 inline-block, max-width: 100%)
+    if (el.matches('code') && /inline-block/.test(style(el).display)) { const host = el.parentElement.closest(':not(a, strong, em, span, b, i, code)') || el.parentElement, hs = style(host); if (el.getBoundingClientRect().width >= host.getBoundingClientRect().width - parseFloat(hs.paddingLeft) - parseFloat(hs.paddingRight) - 2) continue; }
+    const cs = chars(el);
+    if (cs.length < 2) continue;
+    checked.words++;
+    for (let i = 1; i < cs.length; i++) {
+      const a = cs[i - 1], b = cs[i];
+      if (b.top - a.top < Math.min(a.height, b.height) / 2) continue;
+      // 다른 글 마디 사이(이름과 그 아래 보조 줄처럼 블록이 갈린 자리, 요소 경계)는 줄바꿈 단위가 아니다. 한 글 마디 안에서 바뀐 줄만 본다
+      if (a.node !== b.node && !/\s/.test(a.ch) && !/\s/.test(b.ch)) continue;
+      // 줄이 바뀐 자리: a 는 앞 줄 끝, b 는 다음 줄 첫 글자. 앞 줄 끝 두 조각과 다음 줄 첫 조각을 본다(「12 /」 + 「24」)
+      const before = cs.slice(0, i).map(c => c.ch).join('').trim().split(/\s+/), after = cs.slice(i).map(c => c.ch).join('').trim().split(/\s+/);
+      const tail = before.at(-1) || '', head = after[0] || '';
+      // 줄 끝 공백은 상자가 없어 빠질 수 있다: 같은 글 마디면 두 글자 사이 원문에 공백이 있는지 본다
+      const spaced = /\s/.test(a.ch) || /\s/.test(b.ch) || a.node === b.node && /\s/.test(a.node.textContent.slice(a.i + 1, b.i));
+      // 가운뎃점·빗금·대시·쉼표 뒤, 여는 괄호 앞은 글의 줄바꿈 자리다(「값· / 옵션이」)
+      const punct = /[·\/—–,…]/.test(a.ch) || /[(（「『]/.test(b.ch);
+      const left = /^[/~]$/.test(tail) ? before.at(-2) || '' : tail;
+      let kind = '';
+      // 낱말 가운데: 앞뒤가 같은 갈래의 글자(라틴·숫자 식별자끼리, 한글 음절끼리)다. 「)」 뒤 조사(「(row-h) / 를」), 「」」 뒤처럼 갈래가 바뀌는 자리는 글의 줄바꿈 자리다
+      const latin = c => /[A-Za-z0-9_\-.:@#%]/.test(c), hangul = c => /[\uAC00-\uD7A3]/.test(c);
+      const same = latin(a.ch) && latin(b.ch) || hangul(a.ch) && hangul(b.ch);
+      if (!spaced && same && !(punct && !el.matches('code'))) kind = '낱말 가운데';
+      else if (numeric(left.replace(/[/~]$/, '')) && numeric(head.replace(/^[/~]/, '') || head)) kind = '숫자 묶음 사이';
+      if (!kind) continue;
+      // 칸 안의 code·time 에서 꺾였으면 그 요소가 따로 알린다
+      if (el.matches('td, th')) { const inner = el.querySelector('code, time'); if (inner && inner.textContent.includes(tail.slice(-3) + (spaced ? ' ' : '') + head.slice(0, 2))) continue; }
+      warn('낱말 안 줄바꿈', el, `「${tail.slice(-16)} / ${head.slice(0, 16)}」 — ${kind}에서 줄이 바뀐다`, { tail, head, kind });
+      break;
+    }
+  }
+  // 1-2. 글 문단 안 번호·날짜: 붙임표로 이은 숫자 낱말(「12- / 05(토)」, 「JR- / 48452」)이 붙임표에서 갈렸다. 글 낱말의 붙임표는 보지 않는다
+  const prose = 'p, li, dd, dt, figcaption, label, h1, h2, h3, h4, h5, h6, [class*="__desc"], [class*="__text"], [class*="__sub"], [class*="__meta"], [class*="__title"]';
+  for (const el of document.querySelectorAll(prose)) {
+    if (!visible(el) || el.closest('pre, code, svg, .ui-code-block, td, th, time') || skip(el, '낱말 안 줄바꿈')) continue;
+    if ([...el.children].some(k => visible(k) && !/^inline|contents/.test(style(k).display))) continue;
+    const cs = chars(el);
+    for (let i = 1; i < cs.length; i++) {
+      const a = cs[i - 1], b = cs[i];
+      if (b.top - a.top < Math.min(a.height, b.height) / 2 || a.node !== b.node || a.ch !== '-' || !/\d/.test(b.ch)) continue;
+      if (a.node.parentElement.closest(words)) continue; // 코드·시각은 1번이 본다
+      const t = a.node.textContent, tail = (t.slice(0, a.i + 1).match(/\S+$/) || [''])[0], head = (t.slice(b.i).match(/^\S+/) || [''])[0];
+      checked.words++;
+      warn('낱말 안 줄바꿈', el, `「${tail.slice(-16)} / ${head.slice(0, 16)}」 — 번호·날짜 가운데에서 줄이 바뀐다`, { tail, head, kind: '번호·날짜 가운데' });
+      break;
+    }
+  }
+  // 1-3. 줄 안 상자 뒤 갈림: 줄 안 상자(인라인 코드 칩) 바로 뒤에 붙은 글자(쉼표·마침표·조사)가 칩과 갈려 다음 줄 첫머리로 떨어졌다(「surface / ,」, 「TopNav / 의」).
+  //   브라우저는 줄 안 상자 앞뒤를 줄바꿈 자리로 본다. 칩과 붙은 글자를 한 덩어리(white-space: nowrap)로 묶는다.
+  //   칩 없이 쉼표·마침표만 줄 첫머리로 떨어진 자리도 같이 본다. 칩이 「.」으로 시작하는 경우(「.ui-btn」)는 칩 글자라 넘긴다
+  const punctBlocks = 'p, li, dd, dt, figcaption, td, th, [class*="__desc"], [class*="__text"], [class*="__note"], [class*="__sub"], [class*="__meta"]';
+  // 칩은 인라인 코드(code)다. 키 표시(kbd)·배지 같은 다른 줄 안 상자는 이 판정에서 보지 않는다
+  const boxOf = n => { for (let p = n.parentElement; p && p !== document.body; p = p.parentElement) { const d = style(p).display; if (/^inline-(block|flex|grid)$/.test(d)) return p.localName === 'code' ? p : null; if (!/^inline|contents/.test(d)) return null; } return null; };
+  for (const el of document.querySelectorAll(punctBlocks)) {
+    if (!visible(el) || el.closest('pre, code, svg, .ui-code-block') || skip(el, '낱말 안 줄바꿈')) continue;
+    if ([...el.children].some(k => visible(k) && !/^inline|contents/.test(style(k).display))) continue;
+    const cs = chars(el);
+    for (let i = 1; i < cs.length; i++) {
+      const a = cs[i - 1], b = cs[i];
+      if (/\s/.test(a.ch) || /\s/.test(b.ch) || b.top - a.top < Math.min(a.height, b.height) / 2) continue;
+      // 두 글자 사이 원문에 빈칸이 있으면(코드 안 빈칸 「.a .b」, 요소 사이 빈칸) 줄바꿈 자리다
+      const gap = document.createRange(); gap.setStart(a.node, a.i + 1); gap.setEnd(b.node, b.i);
+      if (/\s/.test(gap.toString())) continue;
+      const boxA = boxOf(a.node), boxB = boxOf(b.node);
+      if (boxB && boxB !== boxA) continue; // 다음 칩의 첫 글자(「.ui-btn」)
+      const afterBox = boxA && boxA !== boxB; // 칩 끝 바로 뒤
+      if (!afterBox && !(/[,.]/.test(b.ch) && a.node !== b.node)) continue;
+      checked.words++;
+      warn('낱말 안 줄바꿈', el, `「${a.ch} / ${b.ch}」 — ${afterBox ? '인라인 코드 칩 뒤에 붙은 글자가' : '쉼표·마침표가'} 줄 첫머리로 떨어진다`, { tail: a.ch, head: b.ch, kind: '칩 뒤 갈림' });
+      break;
+    }
+  }
+  // 2. 감긴 마지막 줄(글 문단)
+  // 표 칸(td·th)은 열 폭이 정한다(「열 폭 불균형」이 본다). 여기서는 글 문단만 본다
+  const blocks = 'p, li, dd, dt, figcaption, label, h1, h2, h3, h4, h5, h6, [class*="__desc"], [class*="__text"], [class*="__help"], [class*="__error"], [class*="__note"], [class*="__sub"], [class*="__meta"], [class*="__title"]';
+  for (const el of document.querySelectorAll(blocks)) {
+    if (!visible(el) || el.closest('pre, code, svg, .ui-code-block, td, th') || skip(el, '감긴 마지막 줄')) continue;
+    const s = style(el);
+    if (/^inline/.test(s.display) || s.whiteSpace === 'nowrap' || s.textOverflow === 'ellipsis' || +s.webkitLineClamp > 0) continue;
+    // 줄 안 요소만 담은 글 덩어리
+    if ([...el.children].some(k => visible(k) && !/^inline|contents/.test(style(k).display))) continue;
+    if (![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue;
+    if (el.querySelector('br')) continue; // 줄을 손으로 나눈 글(<br>)은 마지막 줄이 뜻대로다
+    const lh = parseFloat(s.lineHeight) || parseFloat(s.fontSize) * 1.4;
+    if (el.getBoundingClientRect().height < lh * 1.8) continue;
+    checked.paragraphs++;
+    const cs = chars(el).filter(c => !/\s/.test(c.ch));
+    if (cs.length < 6) continue;
+    const lastTop = cs.at(-1).top, h = cs.at(-1).height;
+    const lines = new Set(cs.map(c => Math.round(c.top / (h / 2))));
+    if (lines.size < 2) continue;
+    let start = cs.length - 1;
+    while (start > 0 && Math.abs(cs[start - 1].top - lastTop) < h / 2) start--;
+    if (start === 0) continue;
+    // 마지막 줄 글: 공백까지 넣어 다시 모은다
+    const all = chars(el), firstLast = all.findIndex(c => !/\s/.test(c.ch) && Math.abs(c.top - lastTop) < h / 2);
+    const lastLine = all.slice(firstLast).map(c => c.ch).join('').trim();
+    if (/\s/.test(lastLine)) continue;
+    // 바로 앞 줄도 한 어절이면(「이메일과 / 비밀번호」처럼 칸이 어절 하나 폭) 옮길 어절이 없다
+    const prevLine = all.filter(c => Math.abs(c.top - all[firstLast - 1].top) < c.height / 2).map(c => c.ch).join('').trim();
+    if (!/\s/.test(prevLine)) continue;
+    const hangul = (lastLine.match(/[가-힣]/g) || []).length, latin = (lastLine.match(/[A-Za-z0-9]/g) || []).length;
+    if (hangul > 4 || latin > 6 || hangul + latin === 0) continue;
+    warn('감긴 마지막 줄', el, `마지막 줄에 「${lastLine}」 한 어절만 남는다(${lines.size}줄)`, { lastLine, lines: lines.size });
+  }
+  // 3. 줄 끝 가운뎃점(메타 줄)
+  const blockOf = n => { let p = n.parentElement; while (p && p !== document.body && /^inline|contents/.test(style(p).display)) p = p.parentElement; return p; };
+  const sentence = t => /[^\s\d.][.!?。](\s|$)/.test(t);
+  const dotNodes = [], tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n = tw.nextNode(); n; n = tw.nextNode()) if (/\s·\s/.test(n.textContent) && n.parentElement && !n.parentElement.closest('pre, .ui-code-block, svg')) dotNodes.push(n);
+  const seenBlocks = new Set();
+  for (const n of dotNodes) {
+    const block = blockOf(n);
+    if (!block || seenBlocks.has(block) || !visible(n.parentElement) || skip(n.parentElement, '줄 끝 가운뎃점')) continue;
+    if (sentence(block.textContent.trim())) continue;
+    seenBlocks.add(block);
+    checked.dots++;
+    const cs = chars(block).filter(c => !/\s/.test(c.ch));
+    for (let i = 0; i < cs.length - 1; i++) {
+      const a = cs[i], b = cs[i + 1], t = a.node.textContent;
+      if (a.ch !== '·' || !/\s/.test(t[a.i - 1] || '') || !/\s/.test(t[a.i + 1] || '')) continue;
+      if (b.top - a.top < Math.min(a.height, b.height) / 2 || blockOf(b.node) !== block) continue;
+      const before = t.slice(0, a.i).trim().split(/\s·\s/).at(-1), after = b.node.textContent.slice(b.i).trim().split(/\s·\s/)[0];
+      warn('줄 끝 가운뎃점', block, `「${before.slice(-16)} · / ${after.slice(0, 16)}」 — 줄 끝에 「·」가 매달린다. 항목을 span 으로 감싸 ui-text--meta 를 단다`, { before, after });
+      break;
+    }
+  }
+  // 4. 빈 들여쓰기 줄(코드 상자)
+  for (const line of document.querySelectorAll('.ui-code-block__line')) {
+    if (!visible(line) || skip(line, '빈 들여쓰기 줄')) continue;
+    const cs = chars(line);
+    const first = cs[0], firstInk = cs.find(c => !/\s/.test(c.ch));
+    if (!first || !firstInk || first === firstInk) continue;
+    checked.codeLines++;
+    if (firstInk.top - first.top < Math.min(first.height, firstInk.height) / 2) continue;
+    // 첫 낱말 하나가 줄 폭보다 길면(빈칸 없는 긴 주소) 들여쓰기 뒤에 둘 수 없다. 브라우저 줄바꿈의 한계라 넘긴다
+    const t = firstInk.node.textContent, end = t.slice(firstInk.i).search(/\s/), r = document.createRange();
+    r.setStart(firstInk.node, firstInk.i); r.setEnd(firstInk.node, end < 0 ? t.length : firstInk.i + end);
+    const rects = [...r.getClientRects()], ls = style(line);
+    if (rects.length > 1 || rects[0] && rects[0].width >= line.getBoundingClientRect().width - parseFloat(ls.paddingLeft) - parseFloat(ls.paddingRight) - 2) continue;
+    warn('빈 들여쓰기 줄', line, `「${line.textContent.trim().slice(0, 24)}」 — 들여쓰기 빈칸만 든 줄이 생기고 글이 그 아래 줄 0열에서 시작한다`);
+  }
+  // 5. 링크 밑줄 빠짐
+  for (const code of document.querySelectorAll('a code')) {
+    const a = code.closest('a');
+    if (!visible(code) || skip(code, '링크 밑줄 빠짐') || !/underline/.test(style(a).textDecorationLine)) continue;
+    let inBox = false;
+    for (let p = code; p && p !== a; p = p.parentElement) if (/^inline-(block|flex|grid)$|^(block|flex|grid)$/.test(style(p).display) && !/underline/.test(style(p).textDecorationLine)) { inBox = true; break; }
+    checked.linkCode++;
+    if (!inBox) continue;
+    warn('링크 밑줄 빠짐', code, `링크 안 코드 「${code.textContent.slice(0, 24)}」에 밑줄이 없다 — 줄 안 상자는 링크 밑줄을 받지 못한다(text-decoration: inherit)`);
+  }
+  return { mode: 'wrap', width: innerWidth, checked, warnings };
 }

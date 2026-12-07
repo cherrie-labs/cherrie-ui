@@ -67,7 +67,12 @@
 .ui-prose hr { height: 0; border: 0; border-top: 1px solid var(--border); margin-block: var(--space-24); }
 
 /* 코드 — 인라인은 ui-code 모양, 블록은 CodeBlock 모양(감싸지 않은 pre 도 같은 얼굴) */
-.ui-prose :not(pre) > code { padding: 1px var(--space-4); border-radius: var(--radius-xs); background: var(--code-bg); color: var(--code-text); font: var(--type-code); overflow-wrap: break-word; }
+/* 인라인 코드는 한 덩어리다: 줄 안 상자(inline-block)라 붙임표(「radius-」 / 「md」)에서 꺾이지 않고 통째로 다음 줄로 넘어간다.
+   줄 폭(max-width: 100%)보다 긴 코드만 상자 안에서 꺾는다. 표 칸 안에서는 아예 꺾지 않는다(아래 표 절).
+   위아래 1px 여백은 음수 바깥 여백으로 상쇄해 줄 높이를 늘리지 않는다 */
+.ui-prose :not(pre) > code { display: inline-block; max-width: 100%; padding: 1px var(--space-4); margin-block: -1px; border-radius: var(--radius-xs); background: var(--code-bg); color: var(--code-text); font: var(--type-code); overflow-wrap: anywhere; }
+/* 링크 안 코드: 줄 안 상자라 링크 밑줄이 내려오지 않으므로 링크의 밑줄 모양을 그대로 받는다 */
+.ui-prose a code { text-decoration: inherit; text-decoration-color: var(--accent-text); }
 /* 바깥 여백은 두지 않는다 — 위 흐름 규칙(> * + *)이 앞 덩어리와의 간격을 준다. 여기서 margin 을 0 으로 두면 표·문단 바로 뒤 코드 상자가 붙는다 */
 .ui-prose pre:not(.ui-code-block *, .ui-mermaid *) {
   padding: var(--space-12) var(--space-16); overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-lg);
@@ -85,6 +90,8 @@
 .ui-prose table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); font: var(--type-body-sm); color: var(--text-2); }
 .ui-prose th { padding: var(--space-8) var(--space-16); text-align: left; white-space: nowrap; background: var(--bg-subtle); border-bottom: 1px solid var(--border); font: 600 var(--type-caption-size)/var(--type-caption-line) var(--font-sans); color: var(--text-3); }
 .ui-prose td { padding: var(--space-12) var(--space-16); border-bottom: 1px solid var(--border); vertical-align: top; }
+/* 표 칸 안의 인라인 코드는 꺾지 않는다. 열이 코드 폭보다 좁아지지 않고, 모자라면 표가 가로로 밀린다(ui-prose__scroll) */
+.ui-prose :is(td, th) code { white-space: nowrap; overflow-wrap: normal; }
 .ui-prose tr:last-child > td { border-bottom: 0; }
 .ui-prose :is(th, td)[align="right"] { text-align: right; }
 .ui-prose :is(th, td)[align="center"] { text-align: center; }

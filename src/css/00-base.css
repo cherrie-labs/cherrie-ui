@@ -24,6 +24,11 @@ body.ui-root { margin: 0; }
 
 /* 긴 낱말·주소가 좁은 화면 밖으로 밀지 않게 한다. 한글은 낱말 단위(keep-all)를 지키다가 정 모자랄 때만 꺾는다 */
 .ui-root { overflow-wrap: break-word; }
+/* 글 문단의 마지막 줄에 한 어절(「주세요.」)만 남지 않게 한다. pretty 는 마지막 몇 줄만 다시 나눠 앞 줄 끝을 조금 당긴다.
+   제목은 각 부품이 balance 로 줄 길이를 고르게 둔다. 지원하지 않는 브라우저에서는 그대로 감긴다 */
+.ui-root { text-wrap-style: pretty; }
+/* 날짜·시각은 한 덩어리다(「10-17 / 09:12」처럼 날짜와 시각 사이에서 꺾지 않는다) */
+.ui-root time { white-space: nowrap; }
 
 /* 화면 낭독기에만 읽히는 글자 */
 .ui-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

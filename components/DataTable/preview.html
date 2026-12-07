@@ -13,7 +13,7 @@
   .pv-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-48); }
   .pv-set { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-12); }
   .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); }
-  .pv-out { margin: 0; padding: var(--space-8) var(--space-12); border-radius: var(--radius-md); background: var(--surface-sunken); font: 400 12px/18px var(--font-mono); color: var(--text-2); min-height: 34px; overflow-wrap: anywhere; }
+  .pv-out { margin: 0; padding: var(--space-8) var(--space-12); border-radius: var(--radius-md); background: var(--surface-sunken); font: var(--type-body-sm); font-variant-numeric: tabular-nums; color: var(--text-2); min-height: 36px; overflow-wrap: anywhere; }
   .pv-title { margin: 0; font: 600 17px/24px var(--font-sans); color: var(--text); }
   /* 390px 휴대폰 화면 폭을 흉내 내는 틀. 표는 자기 폭(600px 미만)으로 쌓기 모양을 고른다 */
   .pv-narrow { width: 390px; max-width: 100%; margin-inline: auto; padding: var(--space-16); border: 1px dashed var(--border-strong); border-radius: var(--radius-lg); box-sizing: border-box; }
@@ -142,7 +142,7 @@
     }
     function fullRow(p) {
       const id = `m-${p.key}`;
-      return `<tr data-key="${p.key}"><td class="ui-table__select">${check(p.name)}</td><td><button type="button" class="ui-table__expand" aria-expanded="false" aria-controls="d-${p.key}" aria-label="${p.name} 자세히 보기"><i class="ui-icon" data-icon="caret-right"></i></button></td><td data-col="name" data-value="${p.name}"><span class="ui-table__primary">${p.name}</span><span class="ui-table__sub">${p.email}</span></td><td data-col="role" data-value="${p.role}"><span class="ui-tag">${p.role}</span></td><td data-col="status" data-value="${p.status}"><span class="ui-badge ui-badge--${BADGE[p.status]}"><span class="ui-badge__dot"></span>${p.status}</span></td><td data-col="seen" data-value="${p.ts}">${when(p.ts)}</td><td class="ui-table__num" data-col="projects" data-value="${p.projects}">${p.projects}</td><td class="ui-table__actions"><div class="ui-menu-anchor"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui="menu" aria-controls="${id}" aria-label="${p.name} 동작"><i class="ui-icon" data-icon="dots-three-vertical"></i></button><div class="ui-menu ui-menu--end" id="${id}" popover><button type="button" class="ui-menu__item" role="menuitem" data-value="edit"><span class="ui-menu__text">역할 바꾸기</span></button><button type="button" class="ui-menu__item" role="menuitem" data-value="resend"><span class="ui-menu__text">초대 다시 보내기</span></button><hr class="ui-menu__sep" role="separator"><button type="button" class="ui-menu__item ui-menu__item--danger" role="menuitem" data-value="remove"><span class="ui-menu__text">팀에서 내보내기</span></button></div></div></td></tr><tr class="ui-table__detail" data-detail-for="${p.key}" id="d-${p.key}"><td colspan="8">${p.name}님은 ${p.projects}개 프로젝트에 참여하고 있습니다. 초대 메일: ${p.email}</td></tr>`;
+      return `<tr data-key="${p.key}"><td class="ui-table__select">${check(p.name)}</td><td><button type="button" class="ui-table__expand" aria-expanded="false" aria-controls="d-${p.key}" aria-label="${p.name} 자세히 보기"><i class="ui-icon" data-icon="caret-right"></i></button></td><td data-col="name" data-value="${p.name}"><span class="ui-table__primary">${p.name}</span><span class="ui-table__sub">${p.email}</span></td><td data-col="role" data-value="${p.role}"><span class="ui-tag">${p.role}</span></td><td data-col="status" data-value="${p.status}"><span class="ui-badge ui-badge--${BADGE[p.status]}"><span class="ui-badge__dot"></span>${p.status}</span></td><td data-col="seen" data-value="${p.ts}">${p.ts ? `<time datetime="${new Date(p.ts).toISOString()}">${when(p.ts)}</time>` : when(p.ts)}</td><td class="ui-table__num" data-col="projects" data-value="${p.projects}">${p.projects}</td><td class="ui-table__actions"><div class="ui-menu-anchor"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui="menu" aria-controls="${id}" aria-label="${p.name} 동작"><i class="ui-icon" data-icon="dots-three-vertical"></i></button><div class="ui-menu ui-menu--end" id="${id}" popover><button type="button" class="ui-menu__item" role="menuitem" data-value="edit"><span class="ui-menu__text">역할 바꾸기</span></button><button type="button" class="ui-menu__item" role="menuitem" data-value="resend"><span class="ui-menu__text">초대 다시 보내기</span></button><hr class="ui-menu__sep" role="separator"><button type="button" class="ui-menu__item ui-menu__item--danger" role="menuitem" data-value="remove"><span class="ui-menu__text">팀에서 내보내기</span></button></div></div></td></tr><tr class="ui-table__detail" data-detail-for="${p.key}" id="d-${p.key}"><td colspan="8">${p.name}님은 ${p.projects}개 프로젝트에 참여하고 있습니다. 초대 메일: ${p.email}</td></tr>`;
     }
     /* 기록 칸(id 로 찾는다)이 있으면 이벤트를 찍는다. 제품 코드에서는 이 자리에 화면 동작을 둔다 */
     function log(id, text) { const out = document.getElementById(id); if (out) out.textContent = text; }
@@ -355,7 +355,7 @@
       return `<label class="ui-check"><input type="checkbox" aria-label="${label} 선택"><span class="ui-check__box"><svg class="ui-check__tick" ${S}><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" ${S}><line x1="5" y1="12" x2="19" y2="12"/></svg></span></label>`;
     }
     function narrowRow(p) {
-      return `<tr data-key="${p.key}"><td data-col="name" data-value="${p.name}"><span class="ui-table__primary">${p.name}</span><span class="ui-table__sub">${p.email}</span></td><td data-col="role" data-value="${p.role}">${p.role}</td><td data-col="status" data-value="${p.status}"><span class="ui-badge ui-badge--${BADGE[p.status]}"><span class="ui-badge__dot"></span>${p.status}</span></td><td data-col="seen" data-value="${p.ts}">${when(p.ts)}</td><td class="ui-table__num" data-col="projects" data-value="${p.projects}">${p.projects}</td></tr>`;
+      return `<tr data-key="${p.key}"><td data-col="name" data-value="${p.name}"><span class="ui-table__primary">${p.name}</span><span class="ui-table__sub">${p.email}</span></td><td data-col="role" data-value="${p.role}">${p.role}</td><td data-col="status" data-value="${p.status}"><span class="ui-badge ui-badge--${BADGE[p.status]}"><span class="ui-badge__dot"></span>${p.status}</span></td><td data-col="seen" data-value="${p.ts}">${p.ts ? `<time datetime="${new Date(p.ts).toISOString()}">${when(p.ts)}</time>` : when(p.ts)}</td><td class="ui-table__num" data-col="projects" data-value="${p.projects}">${p.projects}</td></tr>`;
     }
     /* 기록 칸(id 로 찾는다)이 있으면 이벤트를 찍는다. 제품 코드에서는 이 자리에 화면 동작을 둔다 */
     function log(id, text) { const out = document.getElementById(id); if (out) out.textContent = text; }
@@ -411,11 +411,11 @@
           <caption class="ui-sr-only">팀원 목록 (compact)</caption>
           <thead><tr><th scope="col" data-narrow="title">이름</th><th scope="col" data-narrow="meta">역할</th><th scope="col" data-narrow="meta">상태</th><th scope="col" class="ui-table__num" data-col="projects" data-narrow="meta">프로젝트</th></tr></thead>
           <tbody>
-        <tr data-key="member-1" data-pv-row="text"><td class="ui-table__primary">김하늘</td><td data-col="role" data-value="편집자">편집자</td><td>10-17 09:12</td><td class="ui-table__num">12</td></tr>
+        <tr data-key="member-1" data-pv-row="text"><td class="ui-table__primary">김하늘</td><td data-col="role" data-value="편집자">편집자</td><td><time datetime="2026-10-17T09:12">10-17 09:12</time></td><td class="ui-table__num">12</td></tr>
         <tr data-key="member-2" data-pv-row="button"><td class="ui-table__primary">박서준</td><td data-col="role" data-value="편집자">편집자</td><td><button type="button" class="ui-btn ui-btn--secondary">초대 다시 보내기</button></td><td class="ui-table__num">3</td></tr>
         <tr data-key="member-3" data-pv-row="badge"><td class="ui-table__primary">이도윤</td><td data-col="role" data-value="관리자">관리자</td><td><span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>초대 대기</span></td><td class="ui-table__num">7</td></tr>
-        <tr data-key="member-4" data-pv-row="sub"><td><span class="ui-table__primary">정민호</span><span class="ui-table__sub">minho.jung@example.com</span></td><td data-col="role" data-value="보기 전용">보기 전용</td><td>10-15 11:02</td><td class="ui-table__num">0</td></tr>
-        <tr data-key="member-5" data-pv-row="avatar"><td class="ui-table__primary">최유진</td><td><span class="ui-avatar ui-avatar--sm" aria-hidden="true">최</span></td><td>10-16 18:40</td><td class="ui-table__num">5</td></tr>
+        <tr data-key="member-4" data-pv-row="sub"><td><span class="ui-table__primary">정민호</span><span class="ui-table__sub">minho.jung@example.com</span></td><td data-col="role" data-value="보기 전용">보기 전용</td><td><time datetime="2026-10-15T11:02">10-15 11:02</time></td><td class="ui-table__num">0</td></tr>
+        <tr data-key="member-5" data-pv-row="avatar"><td class="ui-table__primary">최유진</td><td><span class="ui-avatar ui-avatar--sm" aria-hidden="true">최</span></td><td><time datetime="2026-10-16T18:40">10-16 18:40</time></td><td class="ui-table__num">5</td></tr>
           </tbody>
         </table>
       </div>
@@ -457,11 +457,11 @@
           <caption class="ui-sr-only">팀원 목록 (regular)</caption>
           <thead><tr><th scope="col" data-narrow="title">이름</th><th scope="col" data-narrow="meta">역할</th><th scope="col" data-narrow="meta">상태</th><th scope="col" class="ui-table__num" data-col="projects" data-narrow="meta">프로젝트</th></tr></thead>
           <tbody>
-        <tr data-key="member-6" data-pv-row="text"><td class="ui-table__primary">김하늘</td><td data-col="role" data-value="편집자">편집자</td><td>10-17 09:12</td><td class="ui-table__num">12</td></tr>
+        <tr data-key="member-6" data-pv-row="text"><td class="ui-table__primary">김하늘</td><td data-col="role" data-value="편집자">편집자</td><td><time datetime="2026-10-17T09:12">10-17 09:12</time></td><td class="ui-table__num">12</td></tr>
         <tr data-key="member-7" data-pv-row="button"><td class="ui-table__primary">박서준</td><td data-col="role" data-value="편집자">편집자</td><td><button type="button" class="ui-btn ui-btn--secondary">초대 다시 보내기</button></td><td class="ui-table__num">3</td></tr>
         <tr data-key="member-8" data-pv-row="badge"><td class="ui-table__primary">이도윤</td><td data-col="role" data-value="관리자">관리자</td><td><span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>초대 대기</span></td><td class="ui-table__num">7</td></tr>
-        <tr data-key="member-9" data-pv-row="sub"><td><span class="ui-table__primary">정민호</span><span class="ui-table__sub">minho.jung@example.com</span></td><td data-col="role" data-value="보기 전용">보기 전용</td><td>10-15 11:02</td><td class="ui-table__num">0</td></tr>
-        <tr data-key="member-10" data-pv-row="avatar"><td class="ui-table__primary">최유진</td><td><span class="ui-avatar ui-avatar--sm" aria-hidden="true">최</span></td><td>10-16 18:40</td><td class="ui-table__num">5</td></tr>
+        <tr data-key="member-9" data-pv-row="sub"><td><span class="ui-table__primary">정민호</span><span class="ui-table__sub">minho.jung@example.com</span></td><td data-col="role" data-value="보기 전용">보기 전용</td><td><time datetime="2026-10-15T11:02">10-15 11:02</time></td><td class="ui-table__num">0</td></tr>
+        <tr data-key="member-10" data-pv-row="avatar"><td class="ui-table__primary">최유진</td><td><span class="ui-avatar ui-avatar--sm" aria-hidden="true">최</span></td><td><time datetime="2026-10-16T18:40">10-16 18:40</time></td><td class="ui-table__num">5</td></tr>
           </tbody>
         </table>
       </div>
@@ -503,11 +503,11 @@
           <caption class="ui-sr-only">팀원 목록 (spacious)</caption>
           <thead><tr><th scope="col" data-narrow="title">이름</th><th scope="col" data-narrow="meta">역할</th><th scope="col" data-narrow="meta">상태</th><th scope="col" class="ui-table__num" data-col="projects" data-narrow="meta">프로젝트</th></tr></thead>
           <tbody>
-        <tr data-key="member-11" data-pv-row="text"><td class="ui-table__primary">김하늘</td><td data-col="role" data-value="편집자">편집자</td><td>10-17 09:12</td><td class="ui-table__num">12</td></tr>
+        <tr data-key="member-11" data-pv-row="text"><td class="ui-table__primary">김하늘</td><td data-col="role" data-value="편집자">편집자</td><td><time datetime="2026-10-17T09:12">10-17 09:12</time></td><td class="ui-table__num">12</td></tr>
         <tr data-key="member-12" data-pv-row="button"><td class="ui-table__primary">박서준</td><td data-col="role" data-value="편집자">편집자</td><td><button type="button" class="ui-btn ui-btn--secondary">초대 다시 보내기</button></td><td class="ui-table__num">3</td></tr>
         <tr data-key="member-13" data-pv-row="badge"><td class="ui-table__primary">이도윤</td><td data-col="role" data-value="관리자">관리자</td><td><span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>초대 대기</span></td><td class="ui-table__num">7</td></tr>
-        <tr data-key="member-14" data-pv-row="sub"><td><span class="ui-table__primary">정민호</span><span class="ui-table__sub">minho.jung@example.com</span></td><td data-col="role" data-value="보기 전용">보기 전용</td><td>10-15 11:02</td><td class="ui-table__num">0</td></tr>
-        <tr data-key="member-15" data-pv-row="avatar"><td class="ui-table__primary">최유진</td><td><span class="ui-avatar ui-avatar--sm" aria-hidden="true">최</span></td><td>10-16 18:40</td><td class="ui-table__num">5</td></tr>
+        <tr data-key="member-14" data-pv-row="sub"><td><span class="ui-table__primary">정민호</span><span class="ui-table__sub">minho.jung@example.com</span></td><td data-col="role" data-value="보기 전용">보기 전용</td><td><time datetime="2026-10-15T11:02">10-15 11:02</time></td><td class="ui-table__num">0</td></tr>
+        <tr data-key="member-15" data-pv-row="avatar"><td class="ui-table__primary">최유진</td><td><span class="ui-avatar ui-avatar--sm" aria-hidden="true">최</span></td><td><time datetime="2026-10-16T18:40">10-16 18:40</time></td><td class="ui-table__num">5</td></tr>
           </tbody>
         </table>
       </div>

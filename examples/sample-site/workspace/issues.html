@@ -206,7 +206,7 @@ App.boot((data, view) => {
 
   function card(i) {
     const m = App.member(data, i.assignee);
-    return `<li><a class="ui-card ui-card--interactive app-card" href="issues.html?open=${i.key}" data-open="${i.key}" data-context-target="${i.key}"><div class="ui-card__head"><div><h4 class="ui-card__title">${esc(i.title)}</h4><div class="ui-card__meta">${i.key} · ${esc(App.project(data, i.project).name)} · ${m ? `담당 ${esc(m.name)}` : "담당자 없음"}</div></div></div>${i.labels.length ? `<div class="ui-card__body">${App.labels(i.labels, 3)}</div>` : ""}<div class="app-card__foot ui-card__meta">${App.priority(i.priority)}${i.due ? App.due(i, today, "short") : ""}${App.avatar(m, "sm", true)}</div></a></li>`;
+    return `<li><a class="ui-card ui-card--interactive app-card" href="issues.html?open=${i.key}" data-open="${i.key}" data-context-target="${i.key}"><div class="ui-card__head"><div><h4 class="ui-card__title">${esc(i.title)}</h4><div class="ui-card__meta ui-text--meta"><span>${i.key}</span><span>${esc(App.project(data, i.project).name)}</span><span>${m ? `담당 ${esc(m.name)}` : "담당자 없음"}</span></div></div></div>${i.labels.length ? `<div class="ui-card__body">${App.labels(i.labels, 3)}</div>` : ""}<div class="app-card__foot ui-card__meta">${App.priority(i.priority)}${i.due ? App.due(i, today, "short") : ""}${App.avatar(m, "sm", true)}</div></a></li>`;
   }
   function board(list) {
     return `<div class="app-board" data-audit-skip="390px 수렴: 칸반 열은 바탕이 있는 상자라 카드가 열 안쪽 여백에서 시작한다; 시작선 수: 칸반 열 안 카드는 열 상자 안쪽 시작선을 쓴다; 끝선 수: 칸반 열은 가로로 놓인 상자라 열 안 카드 글의 끝선은 쪽 끝선이 아니다">${C.STATUS_ORDER.map(s => {

@@ -64,6 +64,11 @@
 .ui-code-block--wrap code { white-space: pre-wrap; }
 .ui-code-block--wrap pre { overflow-x: hidden; }
 .ui-code-block--wrap .ui-code-block__line { width: auto; min-width: 0; overflow-wrap: anywhere; }
+/* 칠한 낱조각(문자열·속성 이름 등, 안에 다른 조각이 없는 것)은 한 덩어리로 다음 줄로 넘긴다. 「ui-」 / 「field__label」처럼 붙임표에서 꺾이지 않는다.
+   다른 조각을 담은 묶음(태그 전체 hljs-tag 등), 글인 주석, 줄의 첫 조각은 덩어리로 만들지 않는다: 들여쓰기 뒤 첫 덩어리가 통째로 내려가면
+   들여쓰기 빈칸만 남은 줄이 생기고 글이 그 아래 줄 0열에서 시작한다.
+   줄 폭보다 긴 조각만 그 안에서 꺾는다. 칠하지 않은 글자(라이브러리 없음)는 브라우저 기본 줄바꿈을 따른다 */
+.ui-code-block--wrap .ui-code-block__line [class^="hljs-"]:not(:has([class^="hljs-"]), .hljs-comment, .hljs-quote, .ui-code-block__line > :first-child, .ui-code-block__sign + *) { display: inline-block; max-width: 100%; }
 
 /* 펼치기 — 최대 높이를 넘으면 JS 가 data-collapsible 을 걸고 처음엔 data-collapsed 로 둔다 */
 .ui-code-block[data-collapsed] pre { max-height: var(--_max); overflow-y: hidden; }
@@ -79,7 +84,15 @@
 .ui-code-block__status { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* 인라인 코드 — 글 속 */
-.ui-code { padding: 1px var(--space-4); border-radius: var(--radius-xs); background: var(--code-bg); color: var(--code-text); font: var(--type-code); overflow-wrap: break-word; }
+/* 한 덩어리로 다음 줄로 넘어간다(붙임표에서 꺾지 않는다). 위아래 1px 여백은 음수 바깥 여백으로 상쇄해 줄 높이(표 행 높이)를 늘리지 않는다. 줄 폭보다 긴 코드만 상자 안에서 꺾는다. 표 칸 안에서는 꺾지 않는다(table.css) */
+.ui-code { display: inline-block; max-width: 100%; padding: 1px var(--space-4); margin-block: -1px; border-radius: var(--radius-xs); background: var(--code-bg); color: var(--code-text); font: var(--type-code); overflow-wrap: anywhere; }
+/* 칩 뒤에 붙은 글자: 줄 안 상자 앞뒤는 브라우저가 줄바꿈 자리로 봐서 「surface / ,」, 「TopNav / 의」처럼 쉼표·조사가 칩과 갈릴 수 있다.
+   칩(또는 칩을 담은 링크)과 바로 뒤에 붙은 글자를 ui-code-glue 로 묶는다. 칩 뒤 줄바꿈 자리는 칩 바깥 요소의 white-space 를 따르므로
+   묶음 안은 꺾지 않고, 줄 폭보다 긴 칩만 칩 안에서 꺾인다 */
+.ui-code-glue { white-space: nowrap; }
+.ui-code-glue :where(code) { white-space: normal; }
+/* 줄 안 상자에는 부모 링크의 밑줄이 내려오지 않는다. 링크 안 코드는 링크의 밑줄 모양을 그대로 받는다(밑줄 있는 링크와 없는 링크가 섞이지 않게) */
+a .ui-code { text-decoration: inherit; }
 
 /* 문법 색 — highlight.js 결과 클래스를 code-* 토큰에 잇는다(라이브러리 기본 테마는 쓰지 않는다) */
 .ui-code-block .hljs-keyword, .ui-code-block .hljs-selector-tag, .ui-code-block .hljs-literal, .ui-code-block .hljs-name,

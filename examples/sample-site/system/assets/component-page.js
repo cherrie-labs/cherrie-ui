@@ -66,7 +66,7 @@
       return `<${tag}>${arr.map(it => `<li>${md(it.text)}${it.sub && it.sub.length ? sub(it) : ""}</li>`).join("")}</${tag}>`;
     }
     function table(head, rows) {
-      return `<div class="ui-table-wrap"><table class="ui-table"><thead><tr>${head.map(h => `<th scope="col">${md(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(x => `<td>${md(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+      return `<div class="ui-table-wrap"><table class="ui-table"><thead><tr>${head.map(h => `<th scope="col">${md(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(x => { const parts = S.dotList(x); return `<td>${parts ? S.meta(parts.map(md)) : md(x)}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div>`;
     }
     function blocks(bs) {
       return bs.map(b => {
@@ -92,7 +92,7 @@
     /* 예시 묶음의 한 줄 설명: 미리보기 이름표의 설명 + 그 모양을 만드는 부품 클래스·속성(코드에서 뽑았다) */
     function exampleNote(e) {
       const names = e.shape.classes.concat(e.shape.attrs);
-      const shape = names.length ? `이 모양을 만드는 클래스·속성: ${names.map(n => `<code class="ui-code">${esc(n)}</code>`).join(" · ")}` : "";
+      const shape = names.length ? `이 모양을 만드는 클래스·속성: ${names.map(n => `<code class="ui-code">${esc(n)}</code>`).join(", ")}` : "";
       return [e.note ? md(e.note.replace(/[.。]?$/, ".")) : "", shape].filter(Boolean).join(" ");
     }
     function kbd(k) {

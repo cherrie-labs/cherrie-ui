@@ -22,10 +22,9 @@
   .app-post__link { color: var(--text); text-decoration: none; border-radius: var(--radius-xs); }
   .app-post__link:hover { text-decoration: underline; text-underline-offset: 4px; }
   .app-post__link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-  .app-post__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-6); min-width: 0; }
-  .app-post__item { display: inline-flex; align-items: center; min-width: 0; max-width: 100%; white-space: nowrap; }
-  /* 「·」는 앞 항목 끝에 붙인다(::after). 항목과 함께 줄을 바꿔 혼자 남지 않고, 다음 줄은 「·」 없이 내용으로 시작한다. */
-  .app-post__item:not(:last-child)::after { content: "·" / ""; margin-inline-start: var(--space-6); color: var(--text-3); }
+  /* 메타 줄은 ui-text--meta 다: 「·」는 항목 앞에 붙고 줄 첫머리 점은 숨는다. 줄 끝에 「·」가 매달리지 않는다 */
+  .app-post__meta { row-gap: var(--space-4); }
+  .app-post__item { display: inline-flex; align-items: center; white-space: nowrap; }
   /* 글쓴이 별명은 한 줄. 줄이 모자랄 때만 말줄임한다(미리보기 카드는 별명 밖에 떠서 잘리지 않는다).
      고정 최대 폭을 두면 말줄임표가 그 폭 끝까지 닿지 못해 뒤 「·」 앞에 빈 틈이 생긴다 */
   .app-post__item--who .ui-hover-card-anchor { min-width: 0; max-width: 100%; }
@@ -42,6 +41,8 @@
 
   /* 글 쪽 */
   .app-byline { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-8); }
+  /* 글쓴이·시각·조회 줄은 ui-text--meta 다. 아바타 옆 남은 폭을 다 쓰고, 감기면 항목째 다음 줄로 넘어간다 */
+  .app-byline__meta { flex: 1; row-gap: var(--space-4); }
   .app-photos { display: grid; gap: var(--space-12); grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--bp-sm) / 2)), 1fr)); margin: 0; }
 
   /* 댓글: 아바타 | 내용, 답글은 한 단 들여 쓴다 */

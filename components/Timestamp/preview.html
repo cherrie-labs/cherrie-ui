@@ -81,7 +81,7 @@
         ["date(\"잘못된 값\")", f.date("잘못된 값")]
       ];
       const esc = x => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;");
-      document.getElementById("format-rows").innerHTML = rows.map(r => `<tr><td><code class="ui-code">${esc(r[0])}</code></td><td class="ui-text--tabular">${esc(r[1])}</td></tr>`).join("");
+      document.getElementById("format-rows").innerHTML = rows.map(r => `<tr><td><code class="ui-code">${esc(r[0])}</code></td><td class="ui-text--tabular">${esc(r[1]).replace(/\d{4}-\d{2}-\d{2}(?: \d{2}:\d{2})?|\d{2}-\d{2} \d{2}:\d{2}/g, "<time>$&</time>")}</td></tr>`).join("");
     })();
     </script>
   </section>

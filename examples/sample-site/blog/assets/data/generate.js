@@ -107,7 +107,7 @@
     const sc = SCENARIOS[name] || SCENARIOS["default"];
     return new Promise((resolve, reject) => {
       setTimeout(() => {
-        if (sc.fail) reject(new Error("글 서버가 응답하지 않습니다(503)."));
+        if (sc.fail) reject(new Error("글 서버가 응답하지 않습니다(오류\u00a0503)."));
         else resolve(build(name));
       }, 300);
     });

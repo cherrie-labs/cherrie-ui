@@ -17,7 +17,7 @@
     <div class="ui-composer__tools">
       <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" aria-label="파일 붙이기"><i class="ui-icon" data-icon="paperclip"></i></button>
     </div>
-    <span class="ui-composer__hint">Enter 보내기 · Shift+Enter 줄바꿈</span>
+    <span class="ui-composer__hint ui-composer__hint--keys">Enter 보내기 · Shift+Enter 줄바꿈</span>
     <button type="submit" class="ui-btn ui-btn--primary ui-btn--sm ui-btn--icon ui-composer__send" aria-label="보내기"><i class="ui-icon" data-icon="arrow-up"></i></button>
     <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm ui-composer__stop">멈추기</button>
   </div>
@@ -26,6 +26,7 @@
 
 - 바깥 모양은 입력 칸과 같다: 모서리 `radius-md`, 테두리 `control-border`, 포커스에서 `accent`.
 - 도구(`__tools`)는 왼쪽, 안내(`__hint`)와 보내기는 오른쪽이다. 도구가 없으면 `__tools`를 비워 둔다.
+- 키 안내(「Enter 보내기 · Shift+Enter 줄바꿈」)에는 `ui-composer__hint--keys`를 단다. 입력 칸 폭이 420px 미만이거나 손가락 화면이면 숨는다. 좁은 칸에서 「줄바꿈」 한 어절만 다음 줄로 떨어지지 않게 하려는 것이다. 상태 안내(「답을 받는 중에는 쓸 수 없습니다」)에는 달지 않는다.
 
 ## 행동
 

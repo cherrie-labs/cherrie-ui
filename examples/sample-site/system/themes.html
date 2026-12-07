@@ -70,7 +70,7 @@ SystemApp.boot((data, view) => {
     return `<label class="ui-selectable-card app-theme-card"><input class="ui-selectable-card__input" type="radio" name="sample-theme" value="${esc(t.id)}"${t.id === current ? " checked" : ""} aria-describedby="th-d-${esc(t.id)}">`
       + `<span class="ui-selectable-card__body"><span class="ui-selectable-card__head"><span class="app-theme-card__name" style="font-family: ${esc(t.fonts.display)}">${esc(t.name)}</span>${t.id === "base" ? '<span class="ui-badge">기본값</span>' : ""}</span>`
       + `<span class="ui-selectable-card__desc" id="th-d-${esc(t.id)}">${inline(t.summary)}</span>${ramp(t)}`
-      + `<span class="ui-selectable-card__desc">${esc(fontName(t.fonts.sans))}${t.fonts.display !== t.fonts.sans ? ` · 제목 ${esc(fontName(t.fonts.display))}` : ""} · 모서리 ${esc(t.radius["radius-md"])}</span></span>${MARK}</label>`;
+      + `<span class="ui-selectable-card__desc">${SystemApp.meta([esc(fontName(t.fonts.sans))].concat(t.fonts.display !== t.fonts.sans ? [`제목 ${esc(fontName(t.fonts.display))}`] : [], [`모서리 ${esc(t.radius["radius-md"])}`]))}</span></span>${MARK}</label>`;
   }
 
   const header = `<header class="ui-page-header"><div class="ui-page-header__row"><h1 class="ui-page-header__title">테마</h1></div>`
@@ -159,8 +159,8 @@ SystemApp.boot((data, view) => {
   function renderDetail() {
     const t = byId[current];
     const meta = (k, v) => `<div class="ui-metadata__item"><dt>${k}</dt><dd>${v}</dd></div>`;
-    const fonts = ["sans", "display", "mono"].map(k => `${k} ${esc(fontName(t.fonts[k]))}`).join(" · ");
-    const radius = Object.entries(t.radius).map(([k, v]) => `${k.replace("radius-", "")} ${esc(v)}`).join(" · ");
+    const fonts = SystemApp.meta(["sans", "display", "mono"].map(k => `${k} ${esc(fontName(t.fonts[k]))}`));
+    const radius = SystemApp.meta(Object.entries(t.radius).map(([k, v]) => `${k.replace("radius-", "")} ${esc(v)}`));
     const dl = `<dl class="ui-metadata ui-metadata--horizontal">${meta("파일", t.file ? code(t.file) : `${code("tokens.css")} 그대로(덮어쓰기 없음)`)}${meta("대표색", t.brandHex ? `${code(t.brandHex)} → ${code("brand-400")}` : `${code("brand-400")} ${code(t.brand["400"])}`)}${meta("글꼴", fonts)}${meta("모서리", radius)}${meta("대비", esc(contrastLine(t.contrast)))}</dl>`;
     const css = t.css ? `<figure class="ui-code-block ui-code-block--wrap" data-ui="code-block" data-file="${esc(t.file)}" data-lang="css" data-max-height="320" id="theme-css"><pre><code>${esc(t.css)}</code></pre></figure>`
       : `<p class="ui-text ui-text--muted">${inline("기본 스타일은 `tokens.css`의 값 그대로라 덮어쓸 CSS가 없다. 다른 테마를 고르면 그 테마의 CSS가 여기 보인다.")}</p>`;
