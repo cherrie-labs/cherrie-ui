@@ -31,6 +31,10 @@
   justify-content: start; column-gap: var(--gap-aside);
 }
 .ui-page[data-frame="read"]:not(:has(> .ui-page-header)) { grid-template-rows: auto; }
+/* 채우는 읽는 쪽(read + data-width="fill"): 본문 폭(content-max)은 그대로 가운데에 두고, 그 안에서 본문 칸이 measure 에서 멈추지 않고 남는 폭을 받는다.
+   옆 칸은 본문 폭 오른쪽 끝에 붙는다. 그래서 넓은 화면에서도 본문 왼쪽 여백과 목차 오른쪽 여백이 같다.
+   표·코드·견본이 많은 문서 사이트(system)에 단다. 문단(ui-text--prose · 쪽 머리 설명 · ui-prose)은 여전히 measure 에서 멈춘다 */
+.ui-page[data-frame="read"][data-width="fill"] { grid-template-columns: minmax(0, 1fr) var(--side-width); }
 .ui-page[data-frame="read"] > * { grid-column: 1; }
 .ui-page[data-frame="read"] > .ui-page__aside { grid-column: 2; grid-row: 1 / -1; --_folded: 0; }
 /* 쪽 안쪽 폭 896px 미만: 옆 칸이 쪽 머리 바로 아래, 본문 위로 온다. 목차는 접힌 한 줄이 된다(TableOfContents 스크립트가 --_folded 를 읽는다) */

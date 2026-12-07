@@ -19557,6 +19557,30 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
+             "text": "**채우는 읽는 쪽(`.ui-page[data-frame=\"read\"][data-width=\"fill\"]`):** 본문 폭(`content-max`)은 가운데에 두고, 그 안에서 본문 칸이 `measure`에서 멈추지 않고 남는 폭을 받는다. 목차가 본문 폭 오른쪽 끝에 붙어, 넓은 화면에서 본문 왼쪽과 목차 오른쪽 여백이 같다(2560px에서 둘 다 560). 문서 사이트(system)의 읽는 쪽이 모두 쓴다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**문서 사이트 왼쪽 탐색 아이콘:** 쪽과 컴포넌트 묶음마다 Phosphor 아이콘을 붙였다. 아이콘 24개를 새로 들였다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**문서 사이트 코드 색:** 시스템 문서 쪽이 highlight.js를 불러와, 코드 블록이 `code-*` 토큰 색으로 칠해진다. 전에는 불러오지 않아 모든 코드가 한 색이었다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
              "text": "**부품 상세 변경 기록의 판 이름:** 「2 — 2026-12-07」 대신 변경 기록 쪽과 같은 「판 2 · 2026-12-07」로 보인다."
             }
            ]
@@ -19564,7 +19588,7 @@ window.SystemData = {
          ]
         }
        ],
-       "count": 4
+       "count": 7
       }
      ]
     },
@@ -23820,6 +23844,15 @@ window.SystemData = {
       ]
      },
      {
+      "name": "article",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": []
+     },
+     {
       "name": "bell",
       "weights": [
        "bold",
@@ -23837,6 +23870,24 @@ window.SystemData = {
        "ToggleButton",
        "TopNav"
       ]
+     },
+     {
+      "name": "bounding-box",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": []
+     },
+     {
+      "name": "brackets-curly",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": []
      },
      {
       "name": "calendar-blank",
@@ -23860,6 +23911,15 @@ window.SystemData = {
      },
      {
       "name": "calendar-x",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": []
+     },
+     {
+      "name": "cards",
       "weights": [
        "bold",
        "fill",
@@ -23981,6 +24041,15 @@ window.SystemData = {
       ]
      },
      {
+      "name": "chat-text",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": []
+     },
+     {
       "name": "check",
       "weights": [
        "bold",
@@ -24059,6 +24128,15 @@ window.SystemData = {
       ]
      },
      {
+      "name": "clock-counter-clockwise",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": []
+     },
+     {
       "name": "columns",
       "weights": [
        "bold",
@@ -24070,6 +24148,15 @@ window.SystemData = {
        "Icon",
        "TemplateDocs"
       ]
+     },
+     {
+      "name": "compass",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": []
      },
      {
       "name": "copy",
@@ -24097,6 +24184,24 @@ window.SystemData = {
      },
      {
       "name": "corners-in",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": []
+     },
+     {
+      "name": "cube",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": []
+     },
+     {
+      "name": "cursor-click",
       "weights": [
        "bold",
        "fill",
@@ -24263,6 +24368,15 @@ window.SystemData = {
       ]
      },
      {
+      "name": "git-pull-request",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": []
+     },
+     {
       "name": "globe-hemisphere-east",
       "weights": [
        "bold",
@@ -24340,6 +24454,15 @@ window.SystemData = {
        "Banner",
        "Icon"
       ]
+     },
+     {
+      "name": "layout",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": []
      },
      {
       "name": "link-simple",
@@ -24516,6 +24639,15 @@ window.SystemData = {
       ]
      },
      {
+      "name": "person-arms-spread",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": []
+     },
+     {
       "name": "play",
       "weights": [
        "bold",
@@ -24548,6 +24680,15 @@ window.SystemData = {
       ]
      },
      {
+      "name": "puzzle-piece",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": []
+     },
+     {
       "name": "question",
       "weights": [
        "bold",
@@ -24572,6 +24713,33 @@ window.SystemData = {
      },
      {
       "name": "receipt",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": []
+     },
+     {
+      "name": "rocket-launch",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": []
+     },
+     {
+      "name": "ruler",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": []
+     },
+     {
+      "name": "shapes",
       "weights": [
        "bold",
        "fill",
@@ -24635,6 +24803,15 @@ window.SystemData = {
       ]
      },
      {
+      "name": "signpost",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": []
+     },
+     {
       "name": "sort-ascending",
       "weights": [
        "bold",
@@ -24673,6 +24850,15 @@ window.SystemData = {
       ]
      },
      {
+      "name": "stack",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": []
+     },
+     {
       "name": "star",
       "weights": [
        "bold",
@@ -24695,6 +24881,24 @@ window.SystemData = {
      },
      {
       "name": "sun",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": []
+     },
+     {
+      "name": "table",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": []
+     },
+     {
+      "name": "text-aa",
       "weights": [
        "bold",
        "fill",
@@ -24778,6 +24982,15 @@ window.SystemData = {
        "ToggleButton",
        "Toolbar"
       ]
+     },
+     {
+      "name": "textbox",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": []
      },
      {
       "name": "timer",
@@ -24891,6 +25104,15 @@ window.SystemData = {
       ]
      },
      {
+      "name": "user-circle",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": []
+     },
+     {
       "name": "users",
       "weights": [
        "bold",
@@ -24961,6 +25183,15 @@ window.SystemData = {
        "TemplateSettings",
        "TextField"
       ]
+     },
+     {
+      "name": "wave-sine",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": []
      },
      {
       "name": "wifi-slash",
@@ -27120,6 +27351,14 @@ window.SystemData = {
          {
           "t": "p",
           "text": "**폭.** `.ui-page[data-width=\"full\"]`은 그 쪽만 `content-max`를 없앤다. 열이 7개 이상인 업무 목록 쪽에 단다. 겉 틀의 막대도 함께 넓어진다. 앱 틀 안에서는 본문과 상단 막대의 좌우 여백이 모두 `page-gutter` 하나가 되고, `TopNav` 사이트에서는 쪽 틀과 같은 부모 아래의 `TopNav` 안쪽 여백이 `page-gutter`가 된다. 그래서 1920px에서도 막대 제목·상표와 쪽 제목이 같은 x에서 시작한다. 사이트 전체가 읽는 사이트면 `<html data-width=\"read\">`를 단다(`content-max`가 `read-max`가 된다)."
+         }
+        ]
+       },
+       {
+        "blocks": [
+         {
+          "t": "p",
+          "text": "**채우는 읽는 쪽.** `.ui-page[data-frame=\"read\"][data-width=\"fill\"]`은 `content-max`를 그대로 가운데에 두고, 그 안에서 본문 칸이 `measure`에서 멈추지 않고 남는 폭을 받는다. 목차는 본문 폭 오른쪽 끝에 붙어 넓은 화면에서도 좌우 여백이 같다. 표·코드·견본이 많은 문서 사이트(system)에 단다. 문단(`ui-text--prose`·쪽 머리 설명·`ui-prose`)은 여전히 `measure`에서 멈춘다."
          }
         ]
        },
