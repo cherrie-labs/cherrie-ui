@@ -1,5 +1,6 @@
 /* DateInput */
-.ui-date-input__box > .ui-input { padding-right: calc(var(--space-4) + var(--control-sm) * 2 + var(--space-4)); font-variant-numeric: tabular-nums; }
+/* 값은 오른쪽 단추 둘(지우기·달력) 앞에서 멈춘다. 칸이 값보다 좁으면 줄임표로 끝내 단추 밑으로 들어가지 않는다 */
+.ui-date-input__box > .ui-input { padding-right: calc(var(--space-4) + var(--control-sm) * 2 + var(--space-4)); font-variant-numeric: tabular-nums; text-overflow: ellipsis; }
 .ui-date-input__open, .ui-date-input__clear { position: absolute; top: 50%; translate: 0 -50%; }
 .ui-date-input__open { right: var(--space-4); }
 .ui-date-input__clear { right: calc(var(--space-4) + var(--control-sm)); }

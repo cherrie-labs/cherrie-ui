@@ -136,6 +136,8 @@
    위 규칙이 단추 높이를 control-sm 으로 덮어 아이콘 단추가 36px 로 줄지 않게 한다 */
 @media (pointer: coarse), (max-width: 599.98px) {
   .ui-app-shell__top .ui-btn:is(.ui-btn--icon, .ui-btn--ghost) { --_h: var(--control-md); width: var(--control-md); height: var(--control-md); }
+  /* 글자가 든 단추(「검색」 등)는 다른 글자 단추처럼 control-h(44px)다. 32px 그대로면 손가락으로 누를 자리가 모자란다 */
+  .ui-app-shell__top .ui-btn:where(:not(:is(.ui-popover, .ui-menu, .ui-overlay, .ui-hover-card, [popover], dialog) *)):not(.ui-btn--icon, .ui-btn--ghost, .ui-btn--text) { --_h: var(--control-h); }
 }
 
 /* 회색 사이드 위 border-subtle 덮기는 00-base.css 에 있다 — 떠 있는 면과 한 규칙으로 묶었다 */

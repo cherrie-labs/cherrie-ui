@@ -51,23 +51,29 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
 @media (max-width: 480px) { .ui-list__row { gap: var(--space-8); padding-inline: var(--space-12); } }
 /* 좁은 행: 앞 표시 | 본문 두 칸 격자로 바꾸고, 메타·동작은 본문 아래 줄에 본문 시작선을 맞춰 놓는다.
    동작 단추가 있는 행은 420px 미만에서, 짧은 메타(시간·수)만 있는 행은 360px 미만에서 내린다.
-   그래서 팝오버(약 380px) 안 알림 목록은 시간이 제목 첫 줄 옆에 남고, 390px 휴대폰 화면(본문 약 358px)에서는 내려간다 */
+   그래서 팝오버(약 380px) 안 알림 목록은 시간이 제목 첫 줄 옆에 남고, 390px 휴대폰 화면(본문 약 358px)에서는 내려간다.
+   앞 표시는 __leading 칸이든 행에 바로 놓인 아바타(> .ui-avatar)든 왼쪽 열에 남는다(아바타가 혼자 한 줄을 차지하지 않는다).
+   메타와 동작이 함께 있으면 둘은 본문 아래 한 줄에 선다: 메타는 본문 시작선, 동작은 행 끝 */
 @container ui-list (max-width: 419.98px) {
   .ui-list__row:has(> .ui-list__actions) { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; row-gap: var(--space-4); }
-  .ui-list__row:has(> .ui-list__actions):not(:has(> .ui-list__leading)) { grid-template-columns: minmax(0, 1fr); }
-  .ui-list__row:has(> .ui-list__actions) > .ui-list__leading { grid-column: 1; grid-row: 1; align-self: start; }
-  .ui-list__row:has(> .ui-list__actions) > :not(.ui-list__leading) { grid-column: -2 / -1; }
-  .ui-list__row:has(> .ui-list__actions) > .ui-list__meta { justify-self: start; align-self: auto; margin-top: 0; }
+  .ui-list__row:has(> .ui-list__actions):not(:has(> :is(.ui-list__leading, .ui-avatar))) { grid-template-columns: minmax(0, 1fr); }
+  .ui-list__row:has(> .ui-list__actions) > :is(.ui-list__leading, .ui-avatar) { grid-column: 1; grid-row: 1; align-self: start; }
+  .ui-list__row:has(> .ui-list__actions) > :not(.ui-list__leading, .ui-avatar) { grid-column: -2 / -1; }
+  .ui-list__row:has(> .ui-list__actions) > .ui-list__body { grid-row: 1; }
+  .ui-list .ui-list__row:has(> .ui-list__actions) > .ui-list__meta { grid-row: 2; justify-self: start; align-self: center; margin-top: 0; }
   .ui-list__row > .ui-list__actions { justify-self: start; flex-wrap: wrap; margin-top: var(--space-4); }
+  .ui-list__row:has(> .ui-list__meta) > .ui-list__actions { grid-row: 2; justify-self: end; align-self: center; margin-top: 0; }
   /* 단추가 본문 아래 줄로 내려간 행은 두 줄 행이라 위아래 여백을 pad-row-block 으로 되돌린다 */
   .ui-list__row:has(> .ui-list__actions, > .ui-btn, > .ui-switch, > .ui-check):not(:has(> .ui-list__body > .ui-list__description)) { padding-block: var(--pad-row-block); }
 }
 @container ui-list (max-width: 359.98px) {
   .ui-list__row:has(> .ui-list__meta) { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; row-gap: var(--space-4); }
-  .ui-list__row:has(> .ui-list__meta):not(:has(> .ui-list__leading)) { grid-template-columns: minmax(0, 1fr); }
-  .ui-list__row:has(> .ui-list__meta) > .ui-list__leading { grid-column: 1; grid-row: 1; align-self: start; }
-  .ui-list__row:has(> .ui-list__meta) > :not(.ui-list__leading) { grid-column: -2 / -1; }
+  .ui-list__row:has(> .ui-list__meta):not(:has(> :is(.ui-list__leading, .ui-avatar))) { grid-template-columns: minmax(0, 1fr); }
+  .ui-list__row:has(> .ui-list__meta) > :is(.ui-list__leading, .ui-avatar) { grid-column: 1; grid-row: 1; align-self: start; }
+  .ui-list__row:has(> .ui-list__meta) > :not(.ui-list__leading, .ui-avatar) { grid-column: -2 / -1; }
   .ui-list__row > .ui-list__meta, .ui-list__row:has(> .ui-list__body > .ui-list__description) > .ui-list__meta { justify-self: start; align-self: auto; margin-top: 0; }
+  /* 동작과 한 줄을 나눠 쓰는 시간은 동작 단추와 가운데를 맞춘다(위로 붙으면 시간과 단추가 다른 높이에 선다) */
+  .ui-list .ui-list__row:has(> .ui-list__actions) > .ui-list__meta { align-self: center; }
 }
 
 /* 휴대폰 끝까지 쓰기: 화면 폭 600px 미만에서 카드 목록은 바깥 상자를 버리고 쪽 여백(--page-gutter)만큼 밖으로 나가 화면 끝까지 붙는다.

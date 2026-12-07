@@ -72,7 +72,7 @@
 
 ## 좁은 폭·손가락 화면
 
-- 손가락 화면(`pointer: coarse`)에서 붙은 단추는 44px(밀도 역할 `control-h`), `--sm`은 36px 이다. 390px 화면에서 묶음이 넘치면 가로 묶음 대신 `ui-button-group--vertical`이나 메뉴로 접는다.
+- 손가락 화면(`pointer: coarse`)과 600px 미만 폭에서 붙은 단추는 44px 이고 `--sm`도 44px 이다(`button.css`). 분할 단추의 아이콘 쪽(▾)도 묶음 안에서는 글자 단추와 같은 `control-h`를 따라, 붙은 단추의 아래 끝이 한 선에 선다(2026-12-07). 390px 화면에서 묶음이 넘치면 가로 묶음 대신 `ui-button-group--vertical`이나 메뉴로 접는다.
 - 붙은 단추도 낱개 단추처럼 누르는 동안 97%로 줄어들고, `aria-busy="true"`인 단추는 다시 눌리지 않는다(Button 참고).
 - hover 때 단추를 앞으로 올리는 규칙은 마우스가 있는 화면에만 걸린다.
 - 고대비 모드(`forced-colors: active`)에서는 포커스 윤곽을 시스템 강조색(`Highlight`)으로 그린다.

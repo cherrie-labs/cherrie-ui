@@ -106,3 +106,23 @@
 /* 줄 안 행 동작 메뉴는 스크롤 상자에 잘리지 않게 화면 기준으로 띄운다(자리는 스크립트가 준다) */
 .ui-datatable .ui-table__row--interactive:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
 .ui-datatable .ui-table tbody[aria-busy="true"] tr { pointer-events: none; }
+
+/* 쌓인 행(표 600px 미만)의 2행 meta 줄. Table 의 기본 쌓기 규칙(칸 앞 「·」)을 DataTable 에서는 다음처럼 바꾼다.
+   - 이름표: 숫자 열 칸은 스크립트가 머리 글자를 data-label 로 붙인다. 값 앞에 text-3 으로 보인다(「프로젝트 3」)
+   - 빈 값: 비었거나 줄표 하나인 칸(data-empty)은 숨긴다. 「초대 대기 · —」처럼 줄표만 남지 않는다
+   - 구분점: 뒤에 보이는 meta 칸이 있는 칸만 제 뒤에 「·」를 붙인다(숨긴 칸·빈 칸은 세지 않는다).
+     칩(배지·태그)·단추·아바타가 든 칸과 그 앞 칸은 점 대신 gap-item 만큼 띄운다. 칩 테두리 옆의 점은 바닥에 떠 보인다 */
+@container ui-table-stack (max-width: 599.98px) {
+  .ui-datatable .ui-table--stack > tbody > tr > [data-narrow="meta"][data-empty] { display: none; }
+  .ui-datatable .ui-table--stack > tbody > tr > :is([data-narrow="meta"], td:not([data-narrow], .ui-table__select)):not([hidden], [data-collapse])
+    ~ :is([data-narrow="meta"], td:not([data-narrow], .ui-table__select)):not([hidden], [data-collapse])::before { content: none; }
+  /* 이름표는 위 「·」 끄기 규칙보다 구체적이어야 하므로 같은 선택자 끝에 [data-label] 을 붙인다(첫 meta 칸은 앞 선택자 없이) */
+  .ui-datatable .ui-table--stack > tbody > tr > [data-narrow="meta"][data-label]::before,
+  .ui-datatable .ui-table--stack > tbody > tr > :is([data-narrow="meta"], td:not([data-narrow], .ui-table__select)):not([hidden], [data-collapse])
+    ~ [data-narrow="meta"][data-label]:not([hidden], [data-collapse])::before { content: attr(data-label); margin-inline: 0 var(--space-4); color: var(--text-3); }
+  .ui-datatable .ui-table--stack > tbody > tr > [data-narrow="meta"]:has(~ [data-narrow="meta"]:not([hidden], [data-collapse], [data-empty]))::after { content: "·"; margin-inline: var(--space-6); color: var(--text-3); }
+  .ui-datatable .ui-table--stack > tbody > tr > [data-narrow="meta"]:is(:has(.ui-badge, .ui-tag, .ui-chip, .ui-btn, .ui-avatar), :has(+ [data-narrow="meta"] :is(.ui-badge, .ui-tag, .ui-chip, .ui-btn, .ui-avatar))):has(~ [data-narrow="meta"]:not([hidden], [data-collapse], [data-empty]))::after { content: ""; margin-inline: 0 var(--gap-item); }
+  /* 1행 끝 칸 순서: 값·동작 칸이 먼저, 펼침 화살표는 행 맨 끝 한 곳. 펼침 칸은 표의 첫 열이라 그대로 두면 이름과 값 사이에서 행마다 다른 x 에 뜬다 */
+  .ui-datatable .ui-table--stack > tbody > tr > [data-narrow="end"]:not(:has(> .ui-table__expand)) { order: 1; }
+  .ui-datatable .ui-table--stack > tbody > tr > [data-narrow="end"]:has(> .ui-table__expand) { order: 2; }
+}

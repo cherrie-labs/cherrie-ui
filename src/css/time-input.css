@@ -1,5 +1,5 @@
 /* TimeInput */
-.ui-time-input__box > .ui-input { padding-right: calc(var(--space-4) + var(--control-sm) + var(--space-4)); font-variant-numeric: tabular-nums; }
+.ui-time-input__box > .ui-input { padding-right: calc(var(--space-4) + var(--control-sm) + var(--space-4)); font-variant-numeric: tabular-nums; text-overflow: ellipsis; }
 .ui-time-input__open { position: absolute; top: 50%; right: var(--space-4); translate: 0 -50%; }
 .ui-popover.ui-time-input__pop { width: anchor-size(width); min-width: calc(var(--control-lg) * 3); padding: var(--space-4); gap: 0; }
 .ui-time-input__list { list-style: none; margin: 0; padding: 0; max-height: calc(var(--control-sm) * 7); overflow-y: auto; overscroll-behavior: contain; }

@@ -1,10 +1,11 @@
 /* NumberInput — 숫자 입력 칸과 빼기·더하기 단추 */
-/* 폭은 내용 폭이다: 단추 둘 + 숫자 칸(--_chars, 기본 8ch = 「000,000」) + 단위 글자. 넓은 칸에서도 늘지 않고,
-   좁은 칸에서도 이 폭 밑으로 줄지 않아 값이 잘리지 않는다. 놓인 칸을 다 채우려면 .ui-number-input--block */
+/* 폭은 내용 폭이다: 단추 둘 + 숫자 칸(--_chars, 기본 8ch = 「000,000」) + 단위 글자. 넓은 칸에서도 늘지 않는다.
+   놓인 칸이 이 폭보다 좁으면(390px 의 두 열 격자 칸 약 175px) 숫자 칸만 줄어 상자가 칸 안에 든다. 더하기 단추가 칸 밖으로 잘리지 않는다.
+   숫자 칸의 여백(--_chars)은 값보다 넉넉해서 6자리 값(「33,215」)은 줄어도 보인다. 놓인 칸을 다 채우려면 .ui-number-input--block */
 .ui-number-input {
   --_h: var(--control-h);
   --_chars: 8ch;
-  display: flex; align-items: stretch; width: fit-content; max-width: 100%; min-width: min-content; height: var(--_h); overflow: hidden;
+  display: flex; align-items: stretch; width: fit-content; max-width: 100%; min-width: 0; height: var(--_h); overflow: hidden;
   background: var(--surface); color: var(--text);
   border: 1px solid var(--control-border); border-radius: var(--radius-md);
   transition: border-color var(--duration-quick) var(--ease-smooth-out);
@@ -21,7 +22,7 @@
 .ui-number-input:has(.ui-number-input__input:disabled) { background: var(--surface-sunken); color: var(--text-disabled); border-color: var(--border); cursor: not-allowed; }
 
 .ui-number-input__input {
-  flex: 1 0 auto; width: calc(var(--_chars) + var(--space-12) * 2); min-width: 0; margin: 0; padding: 0 var(--space-12); border: 0; outline: 0; background: transparent; color: inherit;
+  flex: 1 1 auto; width: calc(var(--_chars) + var(--space-12) * 2); min-width: 0; margin: 0; padding: 0 var(--space-12); border: 0; outline: 0; background: transparent; color: inherit;
   font: 400 var(--type-title-size)/var(--type-title-line) var(--font-sans); font-variant-numeric: tabular-nums; text-align: center;
 }
 .ui-number-input--sm .ui-number-input__input { font-size: var(--type-body-sm-size); }
@@ -47,3 +48,7 @@
 .ui-number-input__btn:active { background: var(--surface-pressed); }
 .ui-number-input__btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
 .ui-number-input__btn:disabled { background: var(--surface-sunken); color: var(--text-disabled); cursor: not-allowed; }
+/* 손가락 화면·좁은 폭(600px 미만): 작은 변형(--sm)도 44px 다. 작은 단추(ui-btn--sm)가 44px 로 커지는 규칙과 같다. 빼기·더하기 단추는 상자 높이를 채운다 */
+@media (pointer: coarse), (max-width: 599.98px) {
+  .ui-number-input--sm { --_h: 44px; }
+}

@@ -158,7 +158,8 @@
   .app-line__meta { margin: 0; }
   .app-line__price { text-align: right; display: grid; gap: var(--space-4); justify-items: end; }
   .app-line__controls { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-8); }
-  .app-line__controls .ui-number-input { width: calc(var(--space-64) * 2); }
+  /* 수량 칸은 두 자리 숫자 폭(--_chars 3ch)이다. 폭을 고정하지 않아 손가락 화면에서 단추가 44px 로 커져도 숫자 칸이 줄지 않는다 */
+  .app-line__controls .ui-number-input { --_chars: 3ch; }
   .app-line[data-soldout] .app-line__name { color: var(--text-2); }
 
   /* 주문 요약(옆 칸) */

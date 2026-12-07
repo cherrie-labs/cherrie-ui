@@ -59,7 +59,7 @@ try {
   assert(diff.captures.every(c=>c.comparison.percent>99));
   assert((await fs.readFile(path.join(fixture,'changed/index.html'),'utf8')).includes('바뀜'));
   // Layout warnings do not change the default exit code; strict mode opts in.
-  await fs.writeFile(path.join(fixture,'components/Good/preview.html'), '<!doctype html><html><head></head><body><button class="ui-btn" style="height:35px;background:white;color:black">Layout fixture</button></body></html>');
+  await fs.writeFile(path.join(fixture,'components/Good/preview.html'), '<!doctype html><html><head></head><body><button class="ui-btn" data-audit-skip="누름 높이: 간격·정렬 경고만 보는 견본" style="height:35px;background:white;color:black">Layout fixture</button></body></html>');
   const advisory = await run(['--only','Good','--out',path.join(fixture,'advisory')]);
   assert.equal(advisory.code,0,advisory.output);
   const advisoryReport=JSON.parse(await fs.readFile(path.join(fixture,'advisory/report.json')));
@@ -68,6 +68,13 @@ try {
   assert.equal(advisoryReport.summary.failed,0);
   const strict = await run(['--only','Good','--layout-strict','--out',path.join(fixture,'strict')]);
   assert.equal(strict.code,1,strict.output);
+  // 좁은 폭 검사(auditNarrow)는 관문이다: 390 에서 35px 단추는 「누름 높이」로 실패하고, 1200 은 통과한다
+  await fs.writeFile(path.join(fixture,'components/Good/preview.html'), '<!doctype html><html><head></head><body><button class="ui-btn" style="height:35px;background:white;color:black">Narrow fixture</button></body></html>');
+  const narrow = await run(['--only','Good','--out',path.join(fixture,'narrow')]);
+  assert.equal(narrow.code,1,narrow.output);
+  const narrowReport=JSON.parse(await fs.readFile(path.join(fixture,'narrow/report.json')));
+  assert.deepEqual(narrowReport.captures.filter(c=>c.failures.includes('narrow')).map(c=>c.condition),['light-390']);
+  assert.equal(narrowReport.narrow.byCategory['누름 높이'],1);
   const strictReport=JSON.parse(await fs.readFile(path.join(fixture,'strict/report.json')));
   assert.equal(strictReport.summary.failed,2);
   assert(strictReport.captures.filter(c=>c.theme==='light').every(c=>c.failures.includes('layout')));

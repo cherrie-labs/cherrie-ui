@@ -68,8 +68,9 @@
   .app-detail { display: grid; gap: var(--gap-section); }
   /* 나누기 줄: 분류 | 금액 두 칸만 둔다. 셋째 줄 지우기 단추는 줄 밖(「줄 더하기」 자리)에 둔다.
      전에는 단추 자리(auto 칸)와 그 앞 gap(8px)을 늘 비워 둬 금액 칸이 위아래 입력보다 짧게 끝났다.
-     금액 NumberInput 은 글자 폭(fit-content)이 기본이라 ui-number-input--block 으로 칸을 채운다. */
-  .app-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-8); align-items: end; }
+     금액 NumberInput 은 글자 폭(fit-content)이 기본이라 ui-number-input--block 으로 칸을 채운다.
+     금액 칸은 ± 단추 둘(44 + 44)과 「원」을 품어야 해 분류 칸보다 넓게(2 : 3) 준다. 반반이면 390 서랍에서 「33,215」 끝 글자가 잘린다 */
+  .app-split { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-8); align-items: end; }
   .app-split[hidden] { display: none; }
 
   /* 예산 표의 사용률 칸 */

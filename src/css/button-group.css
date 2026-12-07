@@ -1,6 +1,9 @@
 /* ButtonGroup — 붙은 단추. 떨어진 묶음은 ui-btn-group(button.css). */
 .ui-button-group { display: inline-flex; align-items: stretch; vertical-align: middle; }
 .ui-button-group > .ui-menu-anchor { display: inline-flex; }
+/* 붙은 묶음 안의 아이콘 단추(분할 단추의 ▾)는 글자 단추와 같은 높이(control-h)다. 넓은 화면에서는 control-icon 과 같은 값이고,
+   손가락 화면·600px 미만에서 글자 단추만 44px 로 커져 붙은 단추 아래 끝이 계단(44/40)이 되던 것을 막는다. 크기 변형(--sm 등)은 그대로 이긴다 */
+.ui-button-group .ui-btn--icon:not(.ui-btn--xs, .ui-btn--sm, .ui-btn--lg) { --_h: var(--control-h); }
 .ui-button-group > .ui-btn, .ui-button-group > .ui-menu-anchor > .ui-btn { border-radius: 0; }
 .ui-button-group > * + * { margin-inline-start: -1px; }
 .ui-button-group > :first-child, .ui-button-group > :first-child > .ui-btn {

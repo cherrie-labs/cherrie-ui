@@ -4688,7 +4688,8 @@ window.Armatura = Armatura;
       root.classList.add("ui-datatable--scroll");
     }
     /* 열마다 좁은 폭에서의 자리. 머리의 data-narrow 가 먼저이고, 없으면 첫 글자 열이 title,
-       숫자 열·동작 열·이름 없는 열(펼침)이 end, 나머지가 meta 다. 선택 열은 CSS 가 따로 다룬다(null) */
+       동작 열·이름 없는 열(펼침)이 end, 나머지(숫자 열 포함)가 meta 다. 선택 열은 CSS 가 따로 다룬다(null).
+       숫자 열은 머리 없이 1행 끝에 「3」만 남으면 무엇인지 알 수 없어, meta 로 보내고 머리 글자를 이름표(data-label)로 붙인다(「프로젝트 3」) */
     const narrowRoles = (() => {
       const list = ths();
       const hasTitle = list.some(th => th.getAttribute("data-narrow") === "title");
@@ -4698,13 +4699,25 @@ window.Armatura = Armatura;
         if (NARROW.includes(given)) return given;
         if (th.classList.contains("ui-table__select")) return null;
         if (i === titleAt) return "title";
-        if (th.classList.contains("ui-table__num") || th.classList.contains("ui-table__actions") || !th.hasAttribute("data-col")) return "end";
+        if (th.classList.contains("ui-table__actions") || !th.hasAttribute("data-col")) return "end";
         return "meta";
       });
     })();
+    /* 숫자 열의 이름표: 머리 글자(정렬 단추·숨은 글자 빼고). 머리에 data-label 을 달면 그 값이 먼저다 */
+    const narrowLabels = ths().map(th => {
+      if (!th.classList.contains("ui-table__num") || !th.hasAttribute("data-col")) return "";
+      if (th.hasAttribute("data-label")) return th.getAttribute("data-label");
+      return (th.textContent || "").replace(/\s+/g, " ").trim();
+    });
+    /* 빈 값(비었거나 줄표 하나)인 meta 칸은 쌓인 행에서 숨긴다(data-empty). 「초대 대기 · —」처럼 줄표만 남지 않는다 */
+    const EMPTY = /^[\s\u2014\u2013\-]*$/;
     function applyNarrow(tr) {
       Array.prototype.forEach.call(tr.cells, (cell, i) => {
         if (narrowRoles[i] && !cell.hasAttribute("data-narrow")) cell.setAttribute("data-narrow", narrowRoles[i]);
+        if (narrowLabels[i] && cell.getAttribute("data-narrow") === "meta" && !cell.hasAttribute("data-label")) cell.setAttribute("data-label", narrowLabels[i]);
+        if (cell.getAttribute("data-narrow") === "meta" && !cell.querySelector("img, svg, .ui-icon, input, button")) {
+          if (EMPTY.test(cell.textContent || "")) cell.setAttribute("data-empty", ""); else cell.removeAttribute("data-empty");
+        }
       });
     }
 
