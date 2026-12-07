@@ -91,6 +91,40 @@
   @media (max-width: 599.98px), (pointer: coarse) {
     .app-tpl__link { display: inline-flex; align-items: center; min-block-size: var(--control-h); }
   }
+
+  /* 테마 쪽(themes.html): 앱 틀이 1100px 이상이면 왼쪽 목록(side-width) · 오른쪽 견본 화면, 그보다 좁으면 목록 위 · 견본 아래.
+     목록 칸 폭은 옆 칸 폭(side-width)의 1.25배다 — 카드 안 설명이 세 줄 안에 든다.
+     넓을 때 목록 칸은 위 막대(--bar) 아래에 붙어, 견본을 끝까지 내려 봐도 옆에 남는다(칸이 화면보다 길면 칸 안에서 스크롤) */
+  .app-themes { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-block); align-items: start; }
+  @container ui-app-shell (min-width: 1100px) {
+    .app-themes { grid-template-columns: calc(var(--side-width) * 1.25) minmax(0, 1fr); }
+    .app-themes__side {
+      position: sticky; top: calc(var(--bar) + var(--space-8));
+      max-block-size: calc(100dvh - var(--bar) - var(--space-16)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+      /* 칸 안 스크롤이 카드의 초점 고리를 자르지 않게 고리 폭만큼 안쪽 여백을 두고 같은 만큼 밖으로 민다 */
+      padding: var(--space-4); margin: calc(-1 * var(--space-4));
+    }
+  }
+  /* 좁을 때 목록 카드: 두 칸이면 네 벌이 두 줄로 꽉 찬다(덜 찬 줄이 없다). 넓은 화면의 옆 칸에서는 한 열 */
+  .app-theme-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @container ui-app-shell (min-width: 1100px) { .app-theme-list { grid-template-columns: minmax(0, 1fr); } }
+  /* 600px 미만: 목록 카드(네 벌이 한 열로 660px) 대신 테마 이름 Segmented 한 줄을 위 막대 아래에 붙인다.
+     목록 칸을 풀어(display: contents) Segmented 가 견본 화면까지 이어지는 바깥 격자 안에서 붙어 있게 하고, 복사 단추보다 앞(order)에 둔다 */
+  .app-theme-pick { display: none; }
+  @container ui-app-shell (max-width: 599.98px) {
+    .app-themes__side { display: contents; }
+    .app-theme-list { display: none; }
+    .app-theme-pick { order: -1; display: block; position: sticky; top: var(--bar); z-index: var(--z-sticky); padding-block: var(--space-8); background: var(--bg); }
+  }
+  /* 견본 화면 위 줄: 폭 고르기 · 지금 보이는 배치 설명 */
+  .app-theme-bar { align-items: flex-start; }
+  /* 브랜드 열 단계 띠: 카드 안 설명 아래 한 줄(원시 팔레트 띠와 같은 모양, 높이만 낮춘다) */
+  .app-theme-ramp { margin-block-start: var(--space-4); }
+  .app-theme-ramp .app-ramp__chip { block-size: var(--space-12); }
+  /* 견본 화면 틀(stage): 선과 모서리를 그리고, 줄여 보인 iframe 의 바깥을 자른다. 폭·높이는 themes.html 이 iframe 배율에 맞춰 준다.
+     가운데에 둬서 휴대폰 폭일 때도 양옆 여백이 같다. iframe 은 견본 쪽 높이만큼 늘어나 안에서 스크롤하지 않는다 */
+  .app-theme-stage { box-sizing: border-box; max-inline-size: 100%; margin-inline: auto; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg); }
+  .app-theme-frame { display: block; inline-size: 100%; block-size: calc(var(--control-lg) * 20); border: 0; transform-origin: 0 0; }
 }
 
 @layer product {

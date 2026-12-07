@@ -132,6 +132,26 @@
       "note": "템플릿 0개: 본문 빈 상태, 왼쪽 탐색에 분류 묶음 없음"
     },
     {
+      "name": "system-themes",
+      "path": "themes.html",
+      "note": "테마: 왼쪽 견본 테마 목록(기본 스타일 + 세 벌), 오른쪽 견본 화면(먹), 이 테마 CSS·쓰는 법"
+    },
+    {
+      "name": "system-themes-forest",
+      "path": "themes.html?id=forest",
+      "note": "테마: 「숲」을 고른 상태(초록 키 컬러·IBM Plex Sans KR·둥근 모서리·넓은 그림자)"
+    },
+    {
+      "name": "system-themes-base",
+      "path": "themes.html?id=base",
+      "note": "테마: 기본 스타일을 고른 상태, 덮어쓸 CSS 가 없어 복사 단추가 꺼짐"
+    },
+    {
+      "name": "system-theme-preview-plum",
+      "path": "theme-preview.html?id=plum",
+      "note": "테마 견본 화면 단독: 「자두」(운영체제 글꼴·1px 고리 그림자), 상품 카드·주문 폼·상담 대화·재고 표"
+    },
+    {
       "name": "system-template-missing",
       "path": "component.html?name=TemplateNone",
       "note": "없는 템플릿: 경로 「템플릿」과 템플릿 목록 단추"

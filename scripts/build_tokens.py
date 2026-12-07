@@ -2,6 +2,7 @@
 import re
 import sys
 
+import build_themes
 import density
 from tokens_lib import ROOT, load, themes
 
@@ -125,6 +126,8 @@ def main():
     lines.append("}")
     OUT.write_text("\n".join(l for l in lines if l is not None) + "\n")
     print(f"썼다: {OUT.relative_to(ROOT)} (밀도 {len(doc['density']['levels'])}단계 · 역할 {len(doc['density']['roles'])}개, 검사 일곱 통과)")
+    # 견본 테마의 브랜드 열 단계는 tokens.json 의 회색 값에 맞춰 계산하므로 토큰을 다시 만들 때 함께 다시 쓴다
+    build_themes.write()
 
 
 if __name__ == "__main__":

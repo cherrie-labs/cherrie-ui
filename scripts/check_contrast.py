@@ -1,7 +1,9 @@
 """모든 테마·프리셋에서 README 가 약속한 글자·경계 대비, 상태 짝 구분, 키 컬러와 위험 색의 색상각을 잰다.
+견본 테마(themes/themes.json)도 브랜드 열 단계를 넣은 값으로 두 테마 × 프리셋 대비와 색상각을 다시 잰다.
 미달이 하나라도 있으면 종료 코드 1."""
 import sys
 
+import build_themes
 from tokens_lib import contrast, hue_gap, load, presets, resolve, themes, with_preset
 
 STATUS = ("success", "warning", "danger", "info")
@@ -90,18 +92,18 @@ def check_contrast(doc, label):
     return fails, total
 
 
-def check_states(doc):
+def check_states(doc, label=""):
     fails = 0
     for theme in themes(doc):
         for names in STATE_SETS:
             vals = [resolve(n, theme, doc) for n in names]
             if len(set(vals)) < len(vals):
                 fails += 1
-                print(f"상태 짝 값 같음 {theme:6} {' / '.join(names)}: {' / '.join(vals)}")
+                print(f"{label}상태 짝 값 같음 {theme:6} {' / '.join(names)}: {' / '.join(vals)}")
     return fails
 
 
-def check_steps(doc):
+def check_steps(doc, label=""):
     """hover 선이 평소 선과 구별되는지, 바탕만으로 묶는 틀이 놓인 바탕과 구별되는지 본다(3:1 경계 대비와는 다른 검사)."""
     fails = 0
     for theme in themes(doc):
@@ -109,13 +111,13 @@ def check_steps(doc):
             r = contrast(a, b, theme, doc)
             if r < need:
                 fails += 1
-                print(f"hover 안 보임 {theme:6} {a} / {b} {r:4.2f} < {need}")
+                print(f"{label}hover 안 보임 {theme:6} {a} / {b} {r:4.2f} < {need}")
         for frame, bgs in FRAMES:
             for bg in bgs:
                 r = contrast(frame, bg, theme, doc)
                 if r < FRAME_MIN:
                     fails += 1
-                    print(f"틀 사라짐 {theme:6} {frame} / {bg} {r:5.3f} < {FRAME_MIN}")
+                    print(f"{label}틀 사라짐 {theme:6} {frame} / {bg} {r:5.3f} < {FRAME_MIN}")
     return fails
 
 
@@ -132,14 +134,31 @@ def check_preset_fixed(doc):
     return fails
 
 
-def check_hue(doc):
+def check_hue(doc, label=""):
     fails = 0
     for theme in themes(doc):
         g = hue_gap("key", "danger", theme, doc)
         if g < MIN_HUE_GAP:
             fails += 1
-            print(f"키 컬러가 위험 빨강과 {g:.0f}도 차이({theme} 테마, {MIN_HUE_GAP}도 이상이어야 한다)")
+            print(f"{label}키 컬러가 위험 빨강과 {g:.0f}도 차이({theme} 테마, {MIN_HUE_GAP}도 이상이어야 한다)")
     return fails
+
+
+def check_sample_themes(doc):
+    """견본 테마마다 기본·프리셋 대비, 상태 짝·hover·틀 단계, 색상각을 다시 잰다.
+    상태 짝도 다시 잰다 — key-solid·hover·pressed 는 프리셋에서 brand-500·600·700 별칭이라, 대표색이 아주 어둡거나 밝으면 세 값이 겹칠 수 있다.
+    반환: (대비 미달, 대비 쌍 수, 상태 짝·단계 미달, 색상각 미달)"""
+    fails, total, state_fails, hue_fails = 0, 0, 0, 0
+    for item in build_themes.items():
+        tdoc = build_themes.with_theme(doc, item)
+        for preset in (None, *presets(doc)):
+            pdoc = with_preset(tdoc, preset)
+            name = f"{item['id']}" + (f"·{preset}" if preset else "")
+            f, t = check_contrast(pdoc, name)
+            fails, total = fails + f, total + t
+            state_fails += check_states(pdoc, f"견본 테마 {name}: ") + check_steps(pdoc, f"견본 테마 {name}: ")
+        hue_fails += check_hue(tdoc, f"견본 테마 {item['id']}: ")
+    return fails, total, state_fails, hue_fails
 
 
 def main():
@@ -152,7 +171,9 @@ def main():
     state_fails = check_states(doc) + check_steps(doc)
     hue_fails = check_hue(doc) + check_preset_fixed(doc)
     print(f"상태 짝 미달 {state_fails}, 색상각·프리셋 미달 {hue_fails}")
-    return 1 if fails + state_fails + hue_fails else 0
+    s_fails, s_total, s_state, s_hue = check_sample_themes(doc)
+    print(f"견본 테마 {len(build_themes.items())}벌 대비 {s_total}쌍 중 미달 {s_fails}, 상태 짝 미달 {s_state}, 색상각 미달 {s_hue}")
+    return 1 if fails + state_fails + hue_fails + s_fails + s_state + s_hue else 0
 
 
 if __name__ == "__main__":

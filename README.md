@@ -61,6 +61,7 @@
 | 자리 | 무엇 |
 | --- | --- |
 | `tokens.json` → `tokens.css` | 토큰 원본과 만들어진 CSS 변수 |
+| `themes/` | 견본 테마 세 벌의 원천 `themes.json`과 덮어쓰기 CSS(`<id>.css`, `tokens.css` 다음에 불러온다) |
 | `src/css`·`src/js` | 컴포넌트 원본 |
 | `components/` | 컴포넌트별 문서·미리보기와 합본 `bundle.css`·`bundle.js` |
 | `dist/` | 한 파일 합본과 컴포넌트 목록 `components.json`, 가져다 쓰는 프로젝트에 두는 규칙 요약 파일 `AGENTS.armatura.md` |
@@ -69,7 +70,7 @@
 | `ROADMAP.md`·`SYNC.md` | 앞으로 할 일, 디자인 시스템 페이지와 맞추는 법 |
 
 ```bash
-python3 scripts/build_tokens.py     # tokens.json → tokens.css
+python3 scripts/build_tokens.py     # tokens.json → tokens.css, themes/themes.json → themes/*.css
 python3 scripts/build_bundle.py     # src → components/bundle.*, 전체 목록
 python3 scripts/build_dist.py       # dist/ 합본과 규칙 요약 파일
 python3 scripts/build_rules.py --check   # dist/AGENTS.armatura.md 가 README.md·USING.md 와 맞는지
@@ -87,6 +88,8 @@ python3 scripts/brand.py "#E64885"  # 대표색 하나로 brand 열 단계 만�
 | 살 | 토큰의 **값**(원시 팔레트·글꼴·모서리·그림자·움직임), 컴포넌트의 생김새 | 마음대로 바꾼다 |
 | 기본 스타일(Base) | 살의 첫 벌. 흰 바탕·회색 화면·검정 주 단추·체리 캔디 키 컬러·Pretendard 글꼴·옅은 선으로 가르는 업무용 화면 | 그대로 써도 되고 통째로 갈아도 된다 |
 
+살만 바꾼 예가 견본 테마 세 벌(`themes/`)이다. 먹·숲·자두가 브랜드 색 열 단계·글꼴·모서리·그림자 값만 덮어쓰고, 같은 부품 화면이 테마마다 달라 보인다. 문서 사이트 「테마」 쪽(`examples/sample-site/system/themes.html`)에서 견본 화면으로 견주고 CSS를 복사한다.
+
 - 스타일시트는 전부 `@layer armatura` 안에 있다. 제품 CSS를 이 층 밖에 쓰면 선택자 세기와 상관없이 제품 쪽이 이긴다. `!important`나 선택자 겹치기로 싸우지 않는다.
 - shadcn처럼 **가져가서 내 것으로 만든다.** `bundle.css`와 컴포넌트 마크업을 제품 저장소에 복사해 직접 고치는 것이 정상적인 사용법이다. 고칠 때도 뼈대 층의 이름은 지킨다.
 
@@ -101,6 +104,7 @@ python3 scripts/brand.py "#E64885"  # 대표색 하나로 brand 열 단계 만�
 - **브랜드 색 바꾸기:** `brand-50`~`brand-900` 열 단계만 갈아 끼운다(`python3 scripts/brand.py "#대표색"`). `key`·`key-solid`·`key-text` 같은 의미 토큰은 이 단계를 가리키는 별칭이라 그대로 따라온다. 대표색이 `brand-400`이 되고, 세 조건을 지킨다: `brand-400`이 `neutral-950` 위 4.5:1 이상, `brand-500`이 흰 글자와 4.5:1 이상, `brand-600`이 흰 바탕 위 4.5:1 이상. 대표색의 색상각은 `danger`와 30도 이상 떨어져야 한다. 더 가까우면 `brand.py`가 값을 쓰지 않고 종료 코드 1로 멈춘다(「색 — 두 층」). 주 단추를 브랜드 색으로 칠하려면 `accent` 묶음을 `brand-*`로 다시 가리킨다.
 - **글꼴 바꾸기:** `type.families`의 `sans`(본문·표지)·`display`(제목·큰 숫자)·`mono`(코드) 세 줄만 바꾼다. 스타일 이름(`heading-1`, `body` …)은 그대로 둔다. 화면에서 쓰는 클래스는 `ui-type-heading-1`, `ui-type-body`처럼 `ui-type-` 접두가 붙는다.
 - **모양 바꾸기:** 모서리를 더 둥글게, 그림자를 더 깊게 하려면 `radius-*`·`shadow-*` 값을 바꾼다. 컴포넌트 CSS는 손대지 않아도 따라온다.
+- **견본 테마에서 시작하기:** `themes/<id>.css`(먹·숲·자두)를 `tokens.css` 바로 다음에 불러오면 브랜드 색·글꼴·모서리·그림자가 한꺼번에 바뀐다. 한 파일 합본 `dist/armatura.css`를 쓰면 테마를 그 뒤에 불러온다. 합본의 토큰이 층 밖 맨 위에 있어 앞에 둔 테마는 지기 때문이다. 합본을 `<style>`에 통째로 넣는 아티팩트는 테마를 별도 `<style>`로 두고 `@import`를 그 맨 위에 둔다(`themes/README.md` 「쓰는 법」). 내 테마는 `themes/themes.json`에 대표색 하나와 글꼴·모서리·그림자 값을 적고 `python3 scripts/build_tokens.py`로 만든다. 이 네 묶음 밖의 토큰(의미 토큰·간격·밀도)을 적으면 `build_themes.py`가 멈추고, `check_contrast.py`가 견본 테마마다 두 테마 × 프리셋 대비와 키·위험 색상각을 다시 잰다.
 - **테마 더하기:** 새 테마는 의미 토큰만 다시 정의하는 블록 하나다. 원시 팔레트는 건드리지 않는다.
 
   ```css

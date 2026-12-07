@@ -1,0 +1,58 @@
+{
+  "note": "견본 테마. 토큰의 값 가운데 브랜드 색 열 단계(brand-50~900)·글꼴(font-sans·display·mono)·모서리(radius-xs~xl)·그림자(shadow-xs~lg)만 바꾼다. 의미 토큰·상태 색·간격·밀도는 건드리지 않는다. 브랜드 열 단계는 대표색 하나에서 scripts/brand.py 와 같은 계산으로 만든다. python3 scripts/build_themes.py 가 themes/<id>.css 를 쓴다.",
+  "items": [
+    {
+      "id": "ink",
+      "name": "먹",
+      "summary": "남색 키 컬러에 명조 제목, 각진 모서리, 얕고 또렷한 그림자다. 글을 오래 읽는 문서·잡지 화면에 맞춘다.",
+      "brand": "#3b5bdb",
+      "import": "https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600;700&display=swap",
+      "fonts": {
+        "display": "Hahmlet, \"Pretendard Variable\", Pretendard, \"Apple SD Gothic Neo\", \"Malgun Gothic\", serif"
+      },
+      "radius": { "radius-xs": "2px", "radius-sm": "3px", "radius-md": "4px", "radius-lg": "6px", "radius-xl": "8px" },
+      "shadow": {
+        "shadow-xs": { "light": "0 1px 0 oklch(22% 0.02 268 / 0.08)", "dark": "0 1px 0 oklch(0% 0 0 / 0.5)" },
+        "shadow-sm": { "light": "0 1px 2px oklch(22% 0.02 268 / 0.12)", "dark": "0 1px 2px oklch(0% 0 0 / 0.5)" },
+        "shadow-md": { "light": "0 2px 6px oklch(22% 0.02 268 / 0.12), 0 0 0 1px oklch(22% 0.02 268 / 0.06)", "dark": "0 2px 6px oklch(0% 0 0 / 0.55), 0 0 0 1px oklch(100% 0 0 / 0.08)" },
+        "shadow-lg": { "light": "0 6px 16px oklch(22% 0.02 268 / 0.16), 0 0 0 1px oklch(22% 0.02 268 / 0.06)", "dark": "0 6px 16px oklch(0% 0 0 / 0.6), 0 0 0 1px oklch(100% 0 0 / 0.1)" }
+      }
+    },
+    {
+      "id": "forest",
+      "name": "숲",
+      "summary": "초록 키 컬러에 IBM Plex Sans KR, 둥근 모서리, 넓게 퍼지는 그림자다. 손님이 보는 상점·예약 화면에 맞춘다.",
+      "brand": "#2f9e44",
+      "import": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap",
+      "fonts": {
+        "sans": "\"IBM Plex Sans KR\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", system-ui, sans-serif",
+        "display": "\"IBM Plex Sans KR\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", system-ui, sans-serif"
+      },
+      "radius": { "radius-xs": "6px", "radius-sm": "8px", "radius-md": "12px", "radius-lg": "16px", "radius-xl": "20px" },
+      "shadow": {
+        "shadow-xs": { "light": "0 1px 3px oklch(30% 0.04 146 / 0.08)", "dark": "0 1px 3px oklch(0% 0 0 / 0.45)" },
+        "shadow-sm": { "light": "0 2px 8px oklch(30% 0.04 146 / 0.1)", "dark": "0 2px 8px oklch(0% 0 0 / 0.45)" },
+        "shadow-md": { "light": "0 12px 32px oklch(30% 0.04 146 / 0.12)", "dark": "0 12px 32px oklch(0% 0 0 / 0.55), 0 0 0 1px oklch(100% 0 0 / 0.06)" },
+        "shadow-lg": { "light": "0 24px 56px oklch(30% 0.04 146 / 0.18), 0 4px 12px oklch(30% 0.04 146 / 0.08)", "dark": "0 24px 56px oklch(0% 0 0 / 0.65), 0 0 0 1px oklch(100% 0 0 / 0.08)" }
+      }
+    },
+    {
+      "id": "plum",
+      "name": "자두",
+      "summary": "자주 키 컬러에 운영체제 글꼴, 조금 좁힌 모서리, 그림자 대신 1px 고리다. 글꼴을 내려받지 않는 업무 도구에 맞춘다.",
+      "brand": "#ae3ec9",
+      "fonts": {
+        "sans": "system-ui, -apple-system, \"Apple SD Gothic Neo\", \"Malgun Gothic\", \"Noto Sans KR\", sans-serif",
+        "display": "system-ui, -apple-system, \"Apple SD Gothic Neo\", \"Malgun Gothic\", \"Noto Sans KR\", sans-serif",
+        "mono": "ui-monospace, Menlo, Consolas, \"Apple SD Gothic Neo\", \"Malgun Gothic\", monospace"
+      },
+      "radius": { "radius-xs": "3px", "radius-sm": "5px", "radius-md": "6px", "radius-lg": "8px", "radius-xl": "10px" },
+      "shadow": {
+        "shadow-xs": { "light": "0 0 0 1px oklch(22% 0.01 319 / 0.08)", "dark": "0 0 0 1px oklch(100% 0 0 / 0.08)" },
+        "shadow-sm": { "light": "0 0 0 1px oklch(22% 0.01 319 / 0.1)", "dark": "0 0 0 1px oklch(100% 0 0 / 0.1)" },
+        "shadow-md": { "light": "0 0 0 1px oklch(22% 0.01 319 / 0.14), 0 2px 4px oklch(22% 0.01 319 / 0.06)", "dark": "0 0 0 1px oklch(100% 0 0 / 0.14), 0 2px 4px oklch(0% 0 0 / 0.4)" },
+        "shadow-lg": { "light": "0 0 0 1px oklch(22% 0.01 319 / 0.16), 0 4px 8px oklch(22% 0.01 319 / 0.08)", "dark": "0 0 0 1px oklch(100% 0 0 / 0.16), 0 4px 8px oklch(0% 0 0 / 0.5)" }
+      }
+    }
+  ]
+}
