@@ -420,6 +420,11 @@
     if (!c) return '<span class="ui-text ui-text--subtle">—</span>';
     return `<span class="app-value"><span class="app-mono">${esc(c.main)}</span>${c.sub ? `<span class="ui-table__sub app-mono">${esc(c.sub)}</span>` : ""}</span>`;
   }
+  /* 세 단계 값 칸: 600px 미만에서 쌓인 표는 이 칸들을 2행 한 줄(meta)로 잇고, 칸 앞에 단계 이름을 보인다(app.css). 넓은 표에서는 열 머리가 단계 이름이다 */
+  const LEVEL_NARROW = "meta";
+  const lvTag = l => `<span class="app-level__name">${esc(l.name)}</span>`;
+  const lvValue = (l, c) => H(`${lvTag(l)}${valueHtml(c)}`);
+  const lvMono = (l, text) => H(`${lvTag(l)}<span class="app-mono">${esc(text)}</span>`);
   /* 역할 표의 묶음. 이름으로 묶고, 모르는 역할은 종류(kind)로 「그 밖」에 둔다 */
   const ROLE_GROUPS = [
     { id: "gap", title: "간격", test: r => /^gap-/.test(r.name) },
@@ -432,8 +437,8 @@
   function densityTable(group, list) {
     const lvs = levelsOf();
     const head = ["역할"].concat(lvs.map(lv => ({ html: `<span class="ui-table__nowrap">${esc(lv.name)} <code class="ui-code">${esc(lv.id)}</code></span>`, label: lv.name })));
-    const rows = list.map(r => [H(nameCell(r.name, null, null, inline(r.usage || "")))].concat(lvs.map(lv => H(valueHtml(roleCell(r, lv.id))))));
-    return tokenTable(`밀도 역할: ${group.title}`, head, rows, { primary: 0, narrow: i => i === 0 ? "title" : "block", nowrap: i => i > 0 });
+    const rows = list.map(r => [H(nameCell(r.name, null, null, inline(r.usage || "")))].concat(lvs.map(lv => lvValue(lv, roleCell(r, lv.id)))));
+    return tokenTable(`밀도 역할: ${group.title}`, head, rows, { primary: 0, narrow: i => i === 0 ? "title" : LEVEL_NARROW, nowrap: i => i > 0 });
   }
   function roleTables() {
     const roles = D.density.roles;
@@ -465,9 +470,10 @@
     inner = `<div class="app-nest__box" style="--_gap: var(--gap-group)">${tag(NEST[2], 2)}${bars("app-nest__bar--title", 1)}${inner}</div>`;
     inner = `<div class="app-nest__box" style="--_gap: var(--gap-block)">${tag(NEST[1], 1)}${bars("app-nest__bar--title", 1)}${inner}</div>`;
     const fig = `<div class="app-nest__box app-nest__box--page" style="--_gap: var(--gap-section)">${tag(NEST[0], 0)}${bars("app-nest__bar--title", 1)}${inner}${bars("app-nest__bar--title", 1)}</div>`;
-    const rows = NEST.map((n, i) => { const r = densityRole(n.role); return [H(`<span class="ui-table__nowrap">${i + 1}. ${esc(n.label)}</span>`), H(`<a class="ui-link" href="#token-${esc(n.role)}"><code class="ui-code">${esc(n.role)}</code></a>`)].concat(levelsOf().map(l => H(valueHtml(roleCell(r, l.id))))).concat([n.what]); });
+    /* 1200px 본문(606)에도 들게 그릇과 역할을 한 칸에 두고, 값 칸은 원시 이름 없이 숫자만 둔다. 남는 폭은 끝 열 「사이에 두는 것」이 갖는다 */
+    const rows = NEST.map((n, i) => { const r = densityRole(n.role); return [H(`<span class="ui-table__nowrap">${i + 1}. ${esc(n.label)}</span><span class="ui-table__sub"><a class="ui-link" href="#token-${esc(n.role)}"><code class="ui-code">${esc(n.role)}</code></a></span>`)].concat(levelsOf().map(l => { const c = roleCell(r, l.id); return lvValue(l, c && { main: c.main, sub: "" }); })).concat([n.what]); });
     return `<figure class="app-nest" aria-label="그릇 다섯 겹 그림">${fig}<figcaption class="ui-text ui-text--sm ui-text--muted">${inline(`상자 안의 형제 사이가 실제로 그 역할 값이다(이 쪽은 \`${lv}\`). 숫자는 px다.`)}</figcaption></figure>` +
-      tokenTable("그릇과 간격 역할", ["그릇", "역할"].concat(levelsOf().map(l => ({ html: `<code class="ui-code">${esc(l.id)}</code>`, label: l.name }))).concat(["사이에 두는 것"]), rows, { narrow: i => i === 0 ? "title" : "block", nowrap: i => i < 5 });
+      tokenTable("그릇과 간격 역할", ["그릇 · 역할"].concat(levelsOf().map(l => ({ html: `<code class="ui-code">${esc(l.id)}</code>`, label: l.name }))).concat(["사이에 두는 것"]), rows, { primary: 4, narrow: i => i === 0 ? "title" : i < 4 ? LEVEL_NARROW : "block", nowrap: i => i < 4 });
   }
 
   /* 3. 밀도 바꿔 보기: 같은 견본(쪽 머리 + 도구 줄 + 행 끝 단추가 있는 표 5행 + 카드 3장)을 섬(data-density)으로 그린다.
@@ -477,9 +483,11 @@
     const comps = D.components.slice(0, 5);
     const groups = D.componentGroups.slice(0, 3);
     const seg = `<div class="ui-segmented" data-ui="segmented" role="radiogroup" aria-label="견본의 밀도"><span class="ui-segmented__thumb" aria-hidden="true"></span>${lvs.map(l => `<label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="density-demo" value="${esc(l.id)}"${l.id === lv ? " checked" : ""}><span>${esc(l.name)}</span></label>`).join("")}</div>`;
-    const table = `<div class="ui-table-wrap" data-bleed="off"><table class="ui-table"><caption class="ui-sr-only">컴포넌트 다섯</caption><thead><tr><th scope="col">이름</th><th scope="col">묶음</th><th scope="col" class="ui-table__primary">한 줄</th><th scope="col"><span class="ui-sr-only">동작</span></th></tr></thead><tbody>${comps.map(c => `<tr><td class="ui-table__nowrap"><code class="ui-code">${esc(c.name)}</code></td><td class="ui-table__nowrap">${esc((D.componentGroups.find(g => g.id === c.group) || {}).label || c.group)}</td><td class="ui-table__primary"><span class="ui-table__truncate" title="${esc(S.plain(c.summary || ""))}">${esc(S.plain(c.summary || ""))}</span></td><td><a class="ui-btn ui-btn--secondary" href="${esc(A.frame.componentHref(c.name))}">문서</a></td></tr>`).join("")}</tbody></table></div>`;
+    /* 견본 표는 쌓지 않는다(카드 안 폭이 600 미만인 1200px 화면에서도 행 높이를 보여야 한다). 600px 미만 화면에서는 묶음·한 줄 열을 접어 이름과 행 끝 단추만 남긴다(app.css) */
+    const table = `<div class="ui-table-wrap app-density-demo__table" data-bleed="off"><table class="ui-table"><caption class="ui-sr-only">컴포넌트 다섯</caption><thead><tr><th scope="col">이름</th><th scope="col">묶음</th><th scope="col" class="ui-table__primary">한 줄</th><th scope="col"><span class="ui-sr-only">동작</span></th></tr></thead><tbody>${comps.map(c => `<tr><td class="ui-table__nowrap"><code class="ui-code">${esc(c.name)}</code></td><td class="ui-table__nowrap">${esc((D.componentGroups.find(g => g.id === c.group) || {}).label || c.group)}</td><td class="ui-table__primary"><span class="ui-table__truncate" title="${esc(S.plain(c.summary || ""))}">${esc(S.plain(c.summary || ""))}</span></td><td><a class="ui-btn ui-btn--secondary" href="${esc(A.frame.componentHref(c.name))}">문서</a></td></tr>`).join("")}</tbody></table></div>`;
     const cards = `<div class="ui-grid ui-grid--3 ui-grid--gap-section">${groups.map(g => `<article class="ui-card"><div class="ui-card__head"><h4 class="ui-card__title">${esc(g.label)}</h4></div><div class="ui-card__body"><p>${esc(`컴포넌트 ${g.count}개`)}</p></div></article>`).join("")}</div>`;
-    const specimen = `<div class="app-density-demo" data-density="${esc(lv)}" data-density-demo data-audit-skip="시작선 수: 밀도 견본 상자 안의 축소 화면이라 상자 안쪽 여백만큼 들어간다; 390px 수렴: 밀도 견본 상자 안의 축소 화면이라 상자 안쪽 여백만큼 들어간다; 끝선 수: 밀도 견본 상자 안의 축소 화면이라 상자 안쪽 여백만큼 일찍 멈춘다"><div class="ui-stack ui-stack--section"><header class="ui-page-header"><div class="ui-page-header__row"><h3 class="ui-page-header__title">컴포넌트</h3><div class="ui-page-header__actions"><a class="ui-btn ui-btn--primary" href="${esc(A.frame.href("components.html"))}">전체 목록</a></div></div><p class="ui-page-header__desc">${esc(`Armatura 컴포넌트 ${D.components.length}개 가운데 앞의 다섯이다.`)}</p></header><div class="ui-stack ui-stack--block"><div class="app-density-demo__tools"><input class="ui-input" type="search" aria-label="견본 찾기 칸" placeholder="컴포넌트 이름"><button type="button" class="ui-btn ui-btn--secondary">찾기</button></div>${table}</div>${cards}</div></div>`;
+    /* 섬은 테두리가 있는 상자(카드)에 단다. 카드가 한 덩어리라 안의 축소 화면은 쪽의 시작선·끝선 판정에 들지 않는다 */
+    const specimen = `<div class="ui-card" data-density="${esc(lv)}" data-density-demo><div class="ui-stack ui-stack--section"><header class="ui-page-header"><div class="ui-page-header__row"><h3 class="ui-page-header__title">컴포넌트</h3><div class="ui-page-header__actions"><a class="ui-btn ui-btn--primary" href="${esc(A.frame.href("components.html"))}">전체 목록</a></div></div><p class="ui-page-header__desc">${esc(`Armatura 컴포넌트 ${D.components.length}개 가운데 앞의 다섯이다.`)}</p></header><div class="ui-stack ui-stack--block"><div class="app-density-demo__tools"><input class="ui-input" type="search" aria-label="견본 찾기 칸" placeholder="컴포넌트 이름"><button type="button" class="ui-btn ui-btn--secondary">찾기</button></div>${table}</div>${cards}</div></div>`;
     return `<div class="ui-stack ui-stack--block">${seg}${specimen}<p class="ui-text ui-text--sm ui-text--muted" data-density-note>${densityNote(lv)}</p></div>`;
   }
   function densityNote(lv) {
@@ -505,7 +513,7 @@
       return [H(`<a class="ui-link" href="${esc(siteLink(s))}">${esc(s.name)}</a>`), H(`<span class="ui-table__nowrap">${esc(s.field)}</span>`), H(`<code class="ui-code">${esc(s.density)}</code>`), H(notes ? inline(notes) : '<span class="ui-text ui-text--subtle">—</span>')];
     });
     return tokenTable("밀도 단계", ["단계", "고르는 화면"], levelRows, { primary: 1, narrow: i => i === 0 ? "title" : "block" }) +
-      sub("샘플 사이트의 밀도", `${muted(inline("각 사이트 쪽의 `<html>`과 쪽 틀(`ui-page`)에 단 속성이다. `build.py`가 HTML에서 읽는다."))}${tokenTable("샘플 사이트의 밀도", ["사이트", "분야", "data-density", "폭"], siteRows, { primary: 3, narrow: i => i === 0 ? "title" : "block", nowrap: i => i < 3 })}`, "pick-sites");
+      sub("샘플 사이트의 밀도", `${muted(inline("각 사이트 쪽의 `<html>`과 쪽 틀(`ui-page`)에 단 속성이다. `build.py`가 HTML에서 읽는다."))}${tokenTable("샘플 사이트의 밀도", ["사이트", "분야", "data-density", "폭"], siteRows, { primary: 3, narrow: i => i === 0 ? "title" : i === 2 ? "end" : "meta", nowrap: i => i < 3 })}`, "pick-sites");
   }
 
   /* 5. 섞는 규칙: README 「밀도」의 네 경우와 짝 둘 */
@@ -539,21 +547,62 @@
       ["한 줄 칸 위아래 여백", r => String((num(roleCell(densityRole("row-h"), r).main) - 1 - num(roleCell(densityRole("control-h-row"), r).main)) / 2)],
       ["두 줄 행(보조 줄 `ui-table__sub`)", r => String(two(r))],
       ["두 줄 행 위아래 여백(`pad-row-block`)", r => roleCell(densityRole("pad-row-block"), r).main]
-    ].map(x => [H(inline(x[0]))].concat(lvs.map(l => H(`<span class="app-mono">${esc(x[1](l.id))}</span>`))));
+    ].map(x => [H(inline(x[0]))].concat(lvs.map(l => lvMono(l, x[1](l.id)))));
     const ex = foundationExample("Table/밀도 세 단계");
-    return tokenTable("행 높이", ["", ].concat(lvs.map(l => ({ html: `<code class="ui-code">${esc(l.id)}</code>`, label: l.name }))), rows, { primary: 0, narrow: i => i === 0 ? "title" : "block", nowrap: i => i > 0 }) +
+    return tokenTable("행 높이", ["", ].concat(lvs.map(l => ({ html: `<code class="ui-code">${esc(l.id)}</code>`, label: l.name }))), rows, { primary: 0, narrow: i => i === 0 ? "title" : LEVEL_NARROW, nowrap: i => i > 0 }) +
       `<div class="ui-prose"><p>${inline("한 줄 칸은 `height: calc(var(--row-h) - 1px)`이고 위아래 여백이 `(row-h − 1 − control-h-row) ÷ 2`다. 그래서 글자 행, 배지 행, 행 안 단추 행, 아바타 행이 모두 `row-h`다. 보조 줄이 있는 칸은 높이 하한 없이 `pad-row-block` 여백을 쓴다. 두 줄 행 값은 여백 × 2 + 칸 줄 높이(`copy-cell`) + 보조 줄 16 + 선 1이다.")}</p><p>${inline("`DataTable`의 행 높이 탭은 「한 줄 · 기본 · 넉넉」이고 속성은 `data-rows=\"single|default|comfortable\"`이다. 「한 줄」은 `compact`의 세로 값(행 33)에 보조 줄을 화면에서만 숨기고, 숨긴 글을 그 칸의 `title`로 옮긴다. 「넉넉」은 `ui-table--comfortable`이다. 세 탭은 사이트 밀도와 상관없이 모두 둔다.")}</p></div>${ex}${foundationExample("DataTable/밀도 세 단계")}`;
   }
 
-  /* 7. 좁은 폭과 손가락 화면: 역할의 narrow(768px 미만)·touch(손가락 화면과 600px 미만) 값 */
+  /* 7. 좁은 폭과 손가락 화면: 역할이 폭과 입력 방식에 따라 바뀌는 값. 조건은 tokens.json density.media 셋이다.
+     narrow(768px 미만): 간격 역할의 narrow. touch(손가락 화면과 600px 미만): 역할의 touch.
+     typeNarrow(600px 미만): 글자 역할은 narrow 스타일로 바꿔 끼고(없으면 넓은 폭 스타일), 그 스타일의 좁은 폭 값(type.groups[].styles[].narrow)을 쓴다 */
+  function narrowType(r, lv) {
+    const raw = (r.narrow && r.narrow[lv]) || r.values[lv];
+    const spec = typeof raw === "string" ? { style: raw } : raw || {};
+    const st = typeStyle(spec.style);
+    if (!st) return null;
+    const n = st.narrow || {};
+    const weight = spec.weight != null ? spec.weight : n.fontWeight != null ? n.fontWeight : st.fontWeight;
+    return { size: num(n.fontSize || st.fontSize), line: num(n.lineHeight || st.lineHeight), weight: Number(weight) };
+  }
+  function wideType(r, lv) {
+    const raw = r.values[lv];
+    const spec = typeof raw === "string" ? { style: raw } : raw || {};
+    const st = typeStyle(spec.style);
+    return st ? { size: num(st.fontSize), line: num(st.lineHeight), weight: Number(spec.weight != null ? spec.weight : st.fontWeight) } : null;
+  }
+  /* 좁은 폭 값 한 줄: [역할, 조건 키, 단계마다 { main } ] */
+  function narrowRows() {
+    const lvs = levelsOf(), out = [];
+    for (const r of D.density.roles) {
+      if (r.kind === "type") {
+        const vals = lvs.map(l => ({ wide: wideType(r, l.id), narrow: narrowType(r, l.id) }));
+        if (!vals.some(v => v.wide && v.narrow && (v.wide.size !== v.narrow.size || v.wide.line !== v.narrow.line || v.wide.weight !== v.narrow.weight))) continue;
+        /* 굵기는 넓은 폭과 달라질 때만 붙인다 */
+        out.push({ role: r, media: "typeNarrow", cells: vals.map(v => v.narrow ? { main: `${v.narrow.size}/${v.narrow.line}${v.wide && v.wide.weight !== v.narrow.weight ? ` ${v.narrow.weight}` : ""}` } : null) });
+        continue;
+      }
+      for (const set of ["narrow", "touch"]) {
+        if (!r[set]) continue;
+        out.push({ role: r, media: set, cells: lvs.map(l => { const c = roleCell(r, l.id, set) || roleCell(r, l.id); return c && { main: c.main }; }) });
+      }
+    }
+    return out;
+  }
+  const MEDIA_LABEL = { narrow: "768px 미만", touch: "손가락 화면과 600px 미만", typeNarrow: "600px 미만(글자)" };
+  /* 조건마다 표 하나. 열은 역할(남는 폭) + 세 단계 값이라 1200px 본문(606)에 든다 */
   function narrowTable() {
-    const lvs = levelsOf(), roles = D.density.roles.filter(r => r.narrow || r.touch);
-    const media = D.density.media || {};
-    const cell = (r, set) => r[set] ? lvs.map(l => roleCell(r, l.id, set)).map(c => c ? c.main : "—").join(" · ") : "—";
-    const head = ["역할", { html: '<span class="ui-table__nowrap">768px 미만</span>', label: "768px 미만" }, { html: '<span class="ui-table__nowrap">손가락 · 600px 미만</span>', label: "손가락 · 600px 미만" }];
-    const rows = roles.map(r => [H(`<a class="ui-link" href="#token-${esc(r.name)}"><code class="ui-code">${esc(r.name)}</code></a>`), H(`<span class="app-mono">${esc(cell(r, "narrow"))}</span>`), H(`<span class="app-mono">${esc(cell(r, "touch"))}</span>`)]);
-    const q = k => media[k] ? `\`${media[k].query}\`` : "";
-    return `${muted(inline(`값은 ${lvs.map(l => `\`${l.id}\``).join(" · ")} 순서다. 768px 미만은 ${q("narrow")}, 손가락 화면과 600px 미만은 ${q("touch")}다. 44px 규칙은 밀도보다 먼저다. 표에 없는 역할은 폭에 따라 바뀌지 않는다.`))}${tokenTable("좁은 폭 값", head, rows, { primary: 0, narrow: i => i === 0 ? "title" : "block", nowrap: i => i > 0 })}<p class="ui-text ui-text--sm ui-text--muted">${inline("쪽 여백이 좁은 폭에서 표를 화면 끝까지 붙이는 그림은 [레이아웃](foundations-layout.html#s-gutter) 쪽에 있다.")}</p>`;
+    const lvs = levelsOf(), media = D.density.media || {}, all = narrowRows();
+    const head = ["역할"].concat(lvs.map(l => ({ html: `<code class="ui-code">${esc(l.id)}</code>`, label: l.name })));
+    const tables = ["narrow", "touch", "typeNarrow"].map(k => {
+      const rows = all.filter(x => x.media === k).map(x => [H(`<a class="ui-link" href="#token-${esc(x.role.name)}" data-media="${esc(k)}"><code class="ui-code">${esc(x.role.name)}</code></a>`)]
+        .concat(lvs.map((l, i) => H(`${lvTag(l)}<span class="app-mono">${esc(x.cells[i] ? x.cells[i].main : "—")}</span>`))));
+      if (!rows.length) return "";
+      return sub(`${esc(MEDIA_LABEL[k])} ${count(`${rows.length}개`)}`, `${muted(inline(`${media[k] ? `\`${media[k].query}\`. ` : ""}${media[k] && media[k].usage ? media[k].usage : ""}`))}${tokenTable(`좁은 폭 값: ${MEDIA_LABEL[k]}`, head, rows, { primary: 0, narrow: i => i === 0 ? "title" : LEVEL_NARROW, nowrap: i => i > 0 })}`, `narrow-${k}`);
+    }).join("");
+    const h1 = typeStyle("heading-1");
+    const example = h1 && h1.narrow ? `(\`heading-1\` ${num(h1.fontSize)}/${num(h1.lineHeight)} → ${num(h1.narrow.fontSize)}/${num(h1.narrow.lineHeight)} 등)` : "";
+    return `${muted(inline(`조건은 셋이다. 글자 역할은 600px 미만에서 글자 토큰의 좁은 폭 값을 쓴다${example}. 값은 px이고, 글자는 크기/줄 높이다. 44px 규칙은 밀도보다 먼저다. 표에 없는 역할은 폭에 따라 바뀌지 않는다.`))}<div class="ui-stack ui-stack--block">${tables}</div><p class="ui-text ui-text--sm ui-text--muted">${inline("쪽 여백이 좁은 폭에서 표를 화면 끝까지 붙이는 그림은 [레이아웃](foundations-layout.html#s-gutter) 쪽에 있다.")}</p>`;
   }
 
   /* 쪽 여백 그림: 레이아웃 쪽 「쪽 여백」 절이 쓴다 */
@@ -579,13 +628,16 @@
   }
 
   /* 미리보기 예시 묶음 하나를 예시 틀(Example)로: 컴포넌트 상세의 「변형과 상태」와 같은 틀·코드다 */
-  function foundationExample(key) {
+  /* opts.width: "390" 이면 폭 고르기 없이 390px iframe 으로 고정한 견본이다. opts.title·opts.note 는 제목과 한 줄 설명을 바꾼다 */
+  function foundationExample(key, opts) {
     const e = (D.guides.foundations.examples || {})[key];
     if (!e) return "";
+    const o = opts || {};
+    const fixed = o.width ? ` data-width-value="${esc(o.width)}" data-widths="off"` : "";
     const src = `../../../components/${e.component}/preview.html?example=${encodeURIComponent(e.name)}`;
     const names = e.shape ? e.shape.classes.concat(e.shape.attrs) : [];
     const note = [e.note ? inline(e.note.replace(/[.。]?$/, ".")) : "", names.length ? `이 모양을 만드는 클래스·속성: ${names.map(n => `<code class="ui-code">${esc(n)}</code>`).join(" · ")}` : ""].filter(Boolean).join(" ");
-    return `<figure class="ui-example" data-ui="example" data-src="${esc(src)}"><figcaption class="ui-example__bar"><p class="ui-example__title">${esc(`${e.component} · ${e.title}`)}</p></figcaption>${note ? `<p class="ui-example__note">${note}</p>` : ""}${e.source ? `<template class="ui-example__source">${e.source}</template>` : ""}</figure>`;
+    return `<figure class="ui-example" data-ui="example" data-src="${esc(src)}"${fixed}><figcaption class="ui-example__bar"><p class="ui-example__title">${esc(`${e.component} · ${o.title || e.title}`)}</p></figcaption>${(o.note || note) ? `<p class="ui-example__note">${o.note ? inline(o.note) : note}</p>` : ""}${e.source ? `<template class="ui-example__source">${e.source}</template>` : ""}</figure>`;
   }
 
   /* 값 칸: 별칭(var(--space-16))은 가리키는 토큰 이름을 보이고 실제 값을 아랫줄에 둔다(색 표와 같은 꼴) */
@@ -604,11 +656,15 @@
   }
   function space(data, view) {
     setup(data);
+    /* 원시 간격을 가리키는 밀도 역할(어느 단계·폭에서든). 쓰임 아랫줄에 둔다 */
+    const pointing = name => (data.density && Array.isArray(data.density.roles) ? data.density.roles : [])
+      .filter(r => ["values", "narrow", "touch"].some(k => r[k] && Object.values(r[k]).includes(`{${name}}`))).map(r => r.name);
     const rows = data.spacing.tokens.map(t => {
       const w = /^var\(/.test(t.value) ? t.value : `var(--${t.name})`;
-      return [H(nameCell(t.name)), H(valueCell(t.value)), H(`<span class="app-bar" style="--_w: ${esc(w)}" aria-hidden="true"></span>`), t.usage];
+      const roles = pointing(t.name);
+      return [H(nameCell(t.name)), H(valueCell(t.value)), H(`<span class="app-bar" style="--_w: ${esc(w)}" aria-hidden="true"></span>`), H(`${inline(t.usage || "")}${roles.length ? `<span class="ui-table__sub">가리키는 역할: ${roles.map(n => `<a class="ui-link" href="#token-${esc(n)}"><code class="ui-code">${esc(n)}</code></a>`).join(" · ")}</span>` : ""}`)];
     });
-    const scale = S.section("s-scale", "원시 눈금", `${muted(inline("역할이 가리키는 원시 간격이다. 화면을 조립하는 CSS는 역할을 읽고, 원시 값은 부품 안쪽의 고정 치수(배지 안쪽, 메뉴 항목 높이)에만 직접 쓴다. `space-16` 이상을 직접 쓰면 정적 검사의 「역할 건너뛰기」 경고다."))}${data.spacing.note ? muted(inline(data.spacing.note)) : ""}${tokenTable("간격 단계", ["토큰", "값", "막대", "쓰임"], rows, { narrow: i => i === 0 ? "title" : i === 1 ? "end" : "block" })}`, { count: data.spacing.tokens.length });
+    const scale = S.section("s-scale", "원시 눈금", `${muted(inline("역할이 가리키는 원시 간격이다. 화면을 조립하는 CSS는 역할을 읽고, 원시 값은 부품 안쪽의 고정 치수(배지 안쪽, 메뉴 항목 높이)에만 직접 쓴다. `space-16` 이상을 직접 쓰면 정적 검사의 「역할 건너뛰기」 경고다. 「쓰임」은 부품 안에서 직접 쓰는 자리이고, 아랫줄은 그 값을 가리키는 밀도 역할이다."))}${data.spacing.note ? muted(inline(data.spacing.note)) : ""}${tokenTable("간격 단계", ["토큰", "값", "막대", "쓰임"], rows, { narrow: i => i === 0 ? "title" : i === 1 ? "end" : i === 2 ? "hide" : "block" })}`, { count: data.spacing.tokens.length });
     if (!data.density || !Array.isArray(data.density.roles)) {
       view.innerHTML = wrap(S.pageHead("간격과 밀도", headDesc("space")), newTokens("space", { id: "s-new" }) + scale + rulesSections("space", "sp"));
       return;
@@ -764,7 +820,9 @@
   /* 1. 시작선 하나 · 끝선 둘: 쪽 그림 위에 세 선을 덧그린다. 글 덩어리는 글 끝선, 표·카드 줄은 쪽 끝선에서 멈춘다 */
   function linesFigure() {
     const bar = (cls, w) => `<span class="app-lines__bar${cls ? ` app-lines__bar--${cls}` : ""}"${w ? ` data-to="${w}"` : ""}></span>`;
-    const page = `<div class="app-lines__page" aria-hidden="true"><span class="app-lines__rule app-lines__rule--start"></span><span class="app-lines__rule app-lines__rule--measure"></span><span class="app-lines__rule app-lines__rule--end"></span>` +
+    /* 글 끝선 자리: 그림 속 쪽 폭(content-max)에 대한 measure 의 비율 */
+    const ratio = (sizePx("measure") / sizePx("content-max")).toFixed(4);
+    const page = `<div class="app-lines__page" style="--_r: ${ratio}" aria-hidden="true"><span class="app-lines__rule app-lines__rule--start"></span><span class="app-lines__rule app-lines__rule--measure"></span><span class="app-lines__rule app-lines__rule--end"></span>` +
       `${bar("title", "measure")}${bar("", "measure")}${bar("", "measure")}<span class="app-lines__table" data-to="end"></span><span class="app-lines__cards" data-to="end"><span></span><span></span><span></span></span>${bar("", "measure")}</div>`;
     const key = [["start", "시작선", "쪽 좌우 여백(`page-gutter`) 안쪽 한 줄. 상표·쪽 제목·절 제목·표 상자·카드가 여기서 시작한다"],
       ["measure", "글 끝선", "시작선 + `measure`(680). 읽는 글·한 열 폼·쪽 머리 설명이 멈춘다"],
@@ -830,15 +888,16 @@
       ["제목 ↔ 설명(`gap-tight`)", lv => rv("gap-tight", lv)],
       ["동작 단추 높이(`control-h`)", lv => rv("control-h", lv)],
       ["쪽 머리 ↔ 첫 덩어리(`gap-section`)", lv => rv("gap-section", lv)]
-    ].map(x => [H(inline(x[0]))].concat(lvs.map(l => mono(String(x[1](l.id))))));
+    ].map(x => [H(inline(x[0]))].concat(lvs.map(l => lvMono(l, String(x[1](l.id))))));
     const slots = [["1", "경로(`Breadcrumb`) 또는 작은 라벨(`__label`). 둘 중 하나만", "아래로 `gap-item`"],
       ["2", "제목(`__title`) + 배지, 오른쪽 끝에 동작 단추(`__actions`)", "제목 ↔ 배지 ↔ 동작 `gap-item`"],
       ["3", "설명(`__desc`). 글 끝선(`measure`)에서 멈춘다", "제목에서 `gap-tight`"],
       ["4", "메타 줄(`__meta`) 또는 쪽 사이 탭", "위로 `gap-group`"]];
     return `${muted(inline("쪽 머리(`ui-page-header`)는 자리 넷이고 1·3·4는 선택이다. 쪽 머리는 아래 여백을 갖지 않고, 쪽 틀이 첫 덩어리까지 `gap-section`을 둔다."))}` +
       tokenTable("쪽 머리 자리", ["자리", "내용", "간격"], slots.map(s => [mono(s[0]), H(inline(s[1])), H(inline(s[2]))]), { primary: 1, narrow: i => i === 0 ? "end" : "block", nowrap: i => i !== 1 }) +
-      tokenTable("쪽 머리 밀도별 값", [""].concat(lvHead()), rows, { primary: 0, narrow: i => i === 0 ? "title" : "block", nowrap: i => i > 0 }) +
-      `<p class="ui-text ui-text--sm ui-text--muted">${inline("쪽 머리 폭이 520px보다 좁으면 동작 단추만 설명 아래 줄로 내려간다. 제목과 배지는 한 줄에 남는다.")}</p>${foundationExample("Page/쪽 머리 자리 넷과 밀도")}`;
+      tokenTable("쪽 머리 밀도별 값", [""].concat(lvHead()), rows, { primary: 0, narrow: i => i === 0 ? "title" : LEVEL_NARROW, nowrap: i => i > 0 }) +
+      `<p class="ui-text ui-text--sm ui-text--muted">${inline("쪽 머리 폭이 520px보다 좁으면 동작 단추만 설명 아래 줄로 내려간다. 제목과 배지는 한 줄에 남는다.")}</p>${foundationExample("Page/쪽 머리 자리 넷과 밀도")}` +
+      foundationExample("Page/쪽 머리 자리 넷과 밀도", { width: "390", title: "390px 화면의 쪽 머리", note: "위 견본을 390px 폭으로 고정해 그렸다. `compact`·`regular` 쪽 머리의 동작 단추가 설명 아래 줄로 내려가고, 제목과 배지는 한 줄에 남는다. 제목 글자는 600px 미만 값(`heading-1` 24/32, `display` 31/38)으로 그려져 견본 글 속 숫자(넓은 폭 값)보다 작거나 크다." });
   }
 
   /* 4. 절 리듬과 제목 순서: 쪽 > 절 > 카드 제목은 모든 밀도에서 크기 순서가 지켜진다(빌드 검사 5) */
@@ -846,13 +905,13 @@
     const lvs = levelsOf();
     const tt = (role, lv) => { const r = densityRole(role); const x = roleType(r.values[lv]); return `${x.size}/${x.line}`; };
     const rel = [["절 ↔ 절", "gap-section"], ["절 머리 ↔ 절 본문", "gap-block"], ["절 제목 ↔ 절 설명", "gap-tight"], ["절 본문 안 덩어리 ↔ 덩어리", "gap-block"], ["카드 ↔ 카드", "gap-block"]]
-      .map(x => [x[0], H(`<code class="ui-code">${esc(x[1])}</code>`)].concat(lvs.map(l => mono(String(rv(x[1], l.id))))));
+      .map(x => [x[0], H(`<code class="ui-code">${esc(x[1])}</code>`)].concat(lvs.map(l => lvMono(l, String(rv(x[1], l.id))))));
     const heads = [["쪽 제목", "heading-page"], ["절 제목", "heading-section"], ["카드 제목", "heading-card"], ["읽는 글 h2", "heading-prose-2"], ["읽는 글 h3", "heading-prose-3"]]
-      .map(x => [x[0], H(`<a class="ui-link" href="${esc(A.frame.href(`foundations-space.html#token-${x[1]}`))}"><code class="ui-code">${esc(x[1])}</code></a>`)].concat(lvs.map(l => mono(tt(x[1], l.id)))));
+      .map(x => [x[0], H(`<a class="ui-link" href="${esc(A.frame.href(`foundations-space.html#token-${x[1]}`))}"><code class="ui-code">${esc(x[1])}</code></a>`)].concat(lvs.map(l => lvMono(l, tt(x[1], l.id)))));
     const head = ["관계", "역할"].concat(lvHead());
-    return tokenTable("절 리듬", head, rel, { primary: 0, narrow: i => i === 0 ? "title" : "block", nowrap: i => i > 0 }) +
+    return tokenTable("절 리듬", head, rel, { primary: 0, narrow: i => i === 0 ? "title" : i === 1 ? "end" : LEVEL_NARROW, nowrap: i => i > 0 }) +
       `<p class="ui-text ui-text--sm ui-text--muted">${inline("읽는 글(`ui-prose`)도 같은 역할을 읽는다. 문단 ↔ 문단은 `gap-block`, 제목 위는 `gap-section`, 제목 아래는 `gap-group`이다. 그래서 제목 아래가 제목 위보다 좁다.")}</p>` +
-      sub("제목 순서", `${muted(inline("값은 글자 크기/줄 높이(px)다. 쪽 > 절 > 카드 순서를 모든 밀도와 좁은 폭에서 지킨다. `build_tokens.py`의 빌드 검사 5가 이 순서를 본다."))}${tokenTable("제목 순서", ["제목", "역할"].concat(lvHead()), heads, { primary: 0, narrow: i => i === 0 ? "title" : "block", nowrap: i => i > 0 })}`, "rhythm-headings") +
+      sub("제목 순서", `${muted(inline("값은 글자 크기/줄 높이(px)다. 쪽 > 절 > 카드 순서를 모든 밀도와 좁은 폭에서 지킨다. `build_tokens.py`의 빌드 검사 5가 이 순서를 본다."))}${tokenTable("제목 순서", ["제목", "역할"].concat(lvHead()), heads, { primary: 0, narrow: i => i === 0 ? "title" : i === 1 ? "end" : LEVEL_NARROW, nowrap: i => i > 0 })}`, "rhythm-headings") +
       foundationExample("Section/밀도 세 단계");
   }
 
@@ -882,8 +941,8 @@
   function bandSection() {
     const lvs = levelsOf();
     const rows = [["띠 위아래(`band-pad`) 768px 이상", lv => rv("band-pad", lv)], ["띠 위아래 768px 미만", lv => rv("band-pad", lv, "narrow")], ["띠 제목(`heading-page`)", lv => rv("heading-page", lv)], ["띠 소개 문단(`copy-lead`)", lv => rv("copy-lead", lv)], ["띠 제목 묶음 ↔ 띠 내용(`gap-section`)", lv => rv("gap-section", lv)]]
-      .map(x => [H(inline(x[0]))].concat(lvs.map(l => mono(String(x[1](l.id))))));
-    return tokenTable("띠 값", [""].concat(lvHead()), rows, { primary: 0, narrow: i => i === 0 ? "title" : "block", nowrap: i => i > 0 }) +
+      .map(x => [H(inline(x[0]))].concat(lvs.map(l => lvMono(l, String(x[1](l.id))))));
+    return tokenTable("띠 값", [""].concat(lvHead()), rows, { primary: 0, narrow: i => i === 0 ? "title" : LEVEL_NARROW, nowrap: i => i > 0 }) +
       `${muted(inline("`components/Page/README.md` 「Band」 절이다."))}${S.blocks(pagePart("Band"))}${foundationExample("Page/띠 쪽")}`;
   }
 
@@ -891,6 +950,7 @@
   function widthRules() {
     const rows = [
       ["표", "놓인 본문 영역의 쪽 끝선까지 간다. `read` 틀 안에서는 `measure` 폭이다"],
+      ["열이 3개 이하인 표", "**아직 없음.** 글 끝선(`measure`)에서 멈춘다고 정했지만 CSS가 아직 없어, 지금은 다른 표처럼 쪽 끝선까지 간다(`ROADMAP.md` 「열이 3개 이하인 표의 폭」)"],
       ["표의 열", "남는 폭을 가질 열은 하나다. 식별자·날짜·금액·상태·동작 열(`ui-table__num`·`__nowrap`·`__actions`·`__select`)은 내용 폭으로 줄고, 글 열(`ui-table__primary`) 하나만 남는 폭을 갖는다"],
       ["도구 줄(`FilterBar`)", "아래 표와 같은 폭. 동작 단추가 표 오른쪽 끝선에 닿는다"],
       ["한 열 폼", "쪽 틀 안에서 글 끝선(`measure`)에서 멈춘다. 두 열 줄(`__row`)이 섞여도 한 열 폼이다. 라벨이 왼쪽에 서는 폼, 세 열 줄이 있는 폼, 카드 안 폼은 놓인 상자 폭이다"],

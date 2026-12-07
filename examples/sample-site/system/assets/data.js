@@ -3081,7 +3081,7 @@ window.SystemData = {
   ]
  },
  "spacing": {
-  "note": "4px 바탕 눈금. 화면 요소 사이는 `space-8`~`space-16`, 절 사이는 `space-32` 이상.",
+  "note": "4px 바탕 눈금. 화면을 조립하는 간격·여백은 밀도 역할(`density.roles`)이 이 눈금을 가리키고, 원시 값은 부품 안쪽의 고정 치수에만 직접 쓴다.",
   "tokens": [
    {
     "name": "space-0",
@@ -3121,37 +3121,37 @@ window.SystemData = {
    {
     "name": "space-16",
     "value": "16px",
-    "usage": "카드·입력 칸의 기본 안쪽 여백, 모바일 화면 가장자리."
+    "usage": "대화상자 안 요소 사이, 서랍 바닥 위아래 여백."
    },
    {
     "name": "space-20",
     "value": "20px",
-    "usage": "단추 가로 안쪽 여백(lg)·묶음 사이."
+    "usage": "단추 가로 안쪽 여백(lg)."
    },
    {
     "name": "space-24",
     "value": "24px",
-    "usage": "큰 카드·대화상자 안쪽 여백, 데스크톱 화면 가장자리."
+    "usage": "대화상자·서랍 본문 안쪽 여백, 빈 상태 좌우 여백."
    },
    {
     "name": "space-32",
     "value": "32px",
-    "usage": "절과 절 사이."
+    "usage": "명령 팔레트 빈 결과 위아래 여백, 대화상자·바닥 시트가 화면 끝과 띄우는 높이."
    },
    {
     "name": "space-40",
     "value": "40px",
-    "usage": "큰 묶음 사이."
+    "usage": "바닥 시트 손잡이 폭."
    },
    {
     "name": "space-48",
     "value": "48px",
-    "usage": "빈 상태 상자의 세로 여백."
+    "usage": "빈 상태 상자의 세로 여백, 명령 팔레트 찾기 줄 높이."
    },
    {
     "name": "space-64",
     "value": "64px",
-    "usage": "랜딩·첫 화면의 큰 띠 사이."
+    "usage": "명령 팔레트 위 여백의 상한, `DoDont` 그림 칸 최소 높이(× 2)."
    },
    {
     "name": "space-96",
@@ -12556,43 +12556,43 @@ window.SystemData = {
    {
     "name": "space-16",
     "kind": "간격",
-    "hint": "카드·입력 칸의 기본 안쪽 여백, 모바일 화면 가장자리.",
+    "hint": "대화상자 안 요소 사이, 서랍 바닥 위아래 여백.",
     "href": "foundations-space.html#token-space-16"
    },
    {
     "name": "space-20",
     "kind": "간격",
-    "hint": "단추 가로 안쪽 여백(lg)·묶음 사이.",
+    "hint": "단추 가로 안쪽 여백(lg).",
     "href": "foundations-space.html#token-space-20"
    },
    {
     "name": "space-24",
     "kind": "간격",
-    "hint": "큰 카드·대화상자 안쪽 여백, 데스크톱 화면 가장자리.",
+    "hint": "대화상자·서랍 본문 안쪽 여백, 빈 상태 좌우 여백.",
     "href": "foundations-space.html#token-space-24"
    },
    {
     "name": "space-32",
     "kind": "간격",
-    "hint": "절과 절 사이.",
+    "hint": "명령 팔레트 빈 결과 위아래 여백, 대화상자·바닥 시트가 화면 끝과 띄우는 높이.",
     "href": "foundations-space.html#token-space-32"
    },
    {
     "name": "space-40",
     "kind": "간격",
-    "hint": "큰 묶음 사이.",
+    "hint": "바닥 시트 손잡이 폭.",
     "href": "foundations-space.html#token-space-40"
    },
    {
     "name": "space-48",
     "kind": "간격",
-    "hint": "빈 상태 상자의 세로 여백.",
+    "hint": "빈 상태 상자의 세로 여백, 명령 팔레트 찾기 줄 높이.",
     "href": "foundations-space.html#token-space-48"
    },
    {
     "name": "space-64",
     "kind": "간격",
-    "hint": "랜딩·첫 화면의 큰 띠 사이.",
+    "hint": "명령 팔레트 위 여백의 상한, DoDont 그림 칸 최소 높이(× 2).",
     "href": "foundations-space.html#token-space-64"
    },
    {
@@ -19794,7 +19794,15 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "**문서 쪽 「간격과 밀도」·「레이아웃」:** system 문서 사이트의 `foundations-space.html`(탐색 이름 「간격」에서 바꿈)이 그릇 다섯 겹 그림, 밀도 역할 표(역할마다 `id=\"token-<이름>\"`, 판 3 표시), 견본의 밀도를 분할 선택으로 바꿔 보는 상자, 샘플 사이트별 밀도, 섞는 규칙, 행 높이, 좁은 폭 값, 원시 눈금, 검사기 셋의 판정 목록을 보인다. `foundations-layout.html`은 폭 토큰과 시작선 하나·끝선 둘 그림, 쪽 틀 셋·겉 틀 셋·폭 속성 둘과 그것을 쓰는 샘플 쪽, 쪽 머리 값, 절 리듬과 제목 순서, 읽는 쪽 1440px 좌표 세 경우, 띠 값, 표와 폼의 폭을 보인다. 값은 `tokens.json`, 샘플 배정은 각 쪽 HTML, 판정 이름은 검사기 원천(`scripts/density.py`·`scripts/check_spacing.py`·`tools/capture/audit.mjs`)에서 `build.py`가 읽는다. 밀도 역할의 ⌘K 검색 결과와 상세 쪽 「토큰 의존」 표는 이 역할 표 행으로 간다. `tools/capture/test-foundation-pages.mjs`가 두 쪽의 관문 0건, 역할 표 값, 견본의 행 높이, 샘플 표와 띄운 쪽의 겉 틀·쪽 틀, 계산한 읽는 쪽 좌표와 샘플에서 잰 좌표가 같은지 본다."
+             "text": "**문서 쪽 「간격과 밀도」·「레이아웃」:** system 문서 사이트의 `foundations-space.html`(탐색 이름 「간격」에서 바꿈)이 그릇 다섯 겹 그림, 밀도 역할 표(역할마다 `id=\"token-<이름>\"`, 판 3 표시), 견본의 밀도를 분할 선택으로 바꿔 보는 상자, 샘플 사이트별 밀도, 섞는 규칙, 행 높이, 좁은 폭 값, 원시 눈금, 검사기 셋의 판정 목록을 보인다. `foundations-layout.html`은 폭 토큰과 시작선 하나·끝선 둘 그림, 쪽 틀 셋·겉 틀 셋·폭 속성 둘과 그것을 쓰는 샘플 쪽, 쪽 머리 값, 절 리듬과 제목 순서, 읽는 쪽 1440px 좌표 세 경우, 띠 값, 표와 폼의 폭을 보인다. 값은 `tokens.json`, 샘플 배정은 각 쪽 HTML, 판정 이름은 검사기 원천(`scripts/density.py`·`scripts/check_spacing.py`·`tools/capture/audit.mjs`)에서 `build.py`가 읽는다. 밀도 역할의 ⌘K 검색 결과와 상세 쪽 「토큰 의존」 표는 이 역할 표 행으로 간다. 600px 미만에서 밀도 값 표는 세 단계 값을 「촘촘 24 · 보통 32 · 여유 48」 한 줄로 잇는다. 좁은 폭 값은 조건(768px 미만 · 손가락 화면과 600px 미만 · 600px 미만 글자)마다 표 하나다. `tools/capture/test-foundation-pages.mjs`가 두 쪽의 관문 0건과 표 감싸개 가로 넘침 0건, 390px 쪽 길이 상한, 역할 표 세 단계 값과 좁은 폭 값이 띄운 쪽에서 잰 값과 같은지, 390px에서 바뀌는 역할이 모두 좁은 폭 표에 있는지, 견본의 행 높이, 샘플 표와 띄운 쪽의 겉 틀·쪽 틀, 계산한 읽는 쪽 좌표와 샘플에서 잰 좌표가 같은지 본다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**원시 간격의 쓰임:** `tokens.json`의 `spacing.note`와 `space-16`~`space-64`의 `usage`를 부품 안에서 직접 쓰는 자리로 고쳤다(전에는 「절 사이는 `space-32`」, 「데스크톱 화면 가장자리 `space-24`」처럼 밀도 역할이 맡은 자리를 적었다). 화면을 조립하는 간격은 밀도 역할을 읽는다. 문서 쪽 원시 눈금 표는 쓰임 아랫줄에 그 값을 가리키는 역할을 보인다."
             }
            ]
           },
@@ -19969,7 +19977,7 @@ window.SystemData = {
          ]
         }
        ],
-       "count": 39
+       "count": 40
       }
      ]
     },

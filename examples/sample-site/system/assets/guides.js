@@ -12,7 +12,7 @@
   /* 쪽 머리 · 첫 절 앞 글 묶음 · 절들. 쪽 틀 본문(ui-page__body)이 덩어리 사이를 gap-section 으로 둔다 */
   function wrap(head, intro, secs) { return `${head}${S.lead(intro)}${secs}`; }
 
-  /* ── 시작하기: USING.md 전부. 「절차」의 소제목(1~4단계)까지 목차에 넣는다 ── */
+  /* ── 시작하기: USING.md 전부. 「절차」의 소제목(1~5단계)까지 목차에 넣는다 ── */
   function gettingStarted(data, view) {
     const u = data.guides.using;
     const head = S.pageHead("시작하기", inline(S.firstText(u.intro)));

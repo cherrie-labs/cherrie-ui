@@ -9,7 +9,8 @@
   body { margin: 0; background: var(--bg); }
   .pv-cap { margin: 0; padding: var(--space-24) var(--space-16) var(--space-8); font: 500 12px/16px var(--font-sans); color: var(--text-3); border-top: 1px solid var(--border-strong); }
   .pv-cap:first-child { border-top: 0; }
-  .pv-device { height: 760px; border-block: 1px solid var(--border); }
+  /* 앱 틀 견본은 높이를 정하지 않는다. 본문이 안에서 스크롤하지 않고 내용 끝까지 보여, 문서 쪽 예시 틀에서 줄 중간이 잘리지 않는다 */
+  .pv-device { border-block: 1px solid var(--border); }
   .pv-frame { border-block: 1px solid var(--border); }
   /* 동작 줄 견본은 높이가 정해진 스크롤 상자다. 768px 미만에서 sticky 막대가 이 상자 바닥에 붙어, 캡처에 쪽 머리가 함께 보인다 */
   .pv-scroll { height: 480px; overflow-y: auto; border-block: 1px solid var(--border); }

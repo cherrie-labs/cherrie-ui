@@ -173,13 +173,25 @@
   .app-nest__bar--title { inline-size: 40%; block-size: var(--space-12); background: var(--text); }
   .app-nest__bar--chip { inline-size: var(--space-64); block-size: var(--control-xs); border-radius: var(--radius-md); background: var(--surface-sunken); border: 1px solid var(--border); }
 
-  /* 밀도 바꿔 보기: 견본 상자가 섬(data-density)이다. 섬은 테두리와 바탕이 있는 상자에 단다 */
+  /* 밀도 바꿔 보기: 견본 상자는 카드(ui-card)이고 섬(data-density)이다. 여기서는 찾기 줄과 견본 표 열의 배치만 준다.
+     600px 미만 화면에서는 견본 표의 묶음·한 줄 열(2·3열)을 접어 이름과 행 끝 단추가 카드 안에 든다 */
   .app-density-demo__tools { display: grid; grid-template-columns: minmax(0, var(--field-medium)) auto; justify-content: start; gap: var(--gap-item); }
-  .app-density-demo { padding: var(--pad-box-block) var(--pad-box-inline); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg); min-inline-size: 0; }
+  @media (max-width: 599.98px) {
+    .app-density-demo__table :is(th, td):is(:nth-child(2), :nth-child(3)) { display: none; }
+  }
+
+  /* 밀도 값 표(세 단계 열): 600px 미만에서 쌓인 표는 세 값을 한 줄(「24 · 32 · 48」)로 잇는다. 원시 토큰 아랫줄은 넓은 표에만 둔다 */
+  .app-level__name { display: none; }
+  @container ui-table-stack (max-width: 599.98px) {
+    .app-doc-table td[data-narrow="meta"] .app-value { display: inline; }
+    .app-doc-table td[data-narrow="meta"] .app-value > .ui-table__sub { display: none; }
+    .app-doc-table td[data-narrow="meta"] .app-level__name { display: inline; margin-inline-end: var(--space-4); }
+  }
 
   /* 시작선 하나 · 끝선 둘 그림(레이아웃 쪽). 글 덩어리는 --_m(글 끝선), 표·카드 줄은 쪽 끝선까지 간다 */
   .app-lines { display: grid; gap: var(--gap-group); margin: 0; }
-  .app-lines__page { --_m: 56%; position: relative; display: grid; gap: var(--space-8); padding: var(--gap-block) var(--gap-block) var(--gap-block) var(--gap-block);
+  /* --_r: 글 끝선 비율(measure ÷ content-max). foundations.js 가 토큰 값으로 계산해 단다 */
+  .app-lines__page { --_m: calc(var(--_r) * 100%); position: relative; display: grid; gap: var(--space-8); padding: var(--gap-block) var(--gap-block) var(--gap-block) var(--gap-block);
     border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg); overflow: hidden; }
   .app-lines__bar { display: block; inline-size: var(--_m); block-size: var(--space-8); border-radius: var(--radius-full); background: var(--text-3); }
   .app-lines__bar--title { block-size: var(--space-12); inline-size: calc(var(--_m) * .6); background: var(--text); }
@@ -189,13 +201,13 @@
   .app-lines__cards > span { display: block; block-size: calc(var(--space-8) * 5); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
   .app-lines__rule { position: absolute; inset-block: 0; inline-size: 0; border-inline-start: 2px dashed; }
   .app-lines__rule--start { inset-inline-start: calc(var(--gap-block) - 1px); color: var(--info); }
-  .app-lines__rule--measure { inset-inline-start: calc(var(--gap-block) + (100% - 2 * var(--gap-block)) * .56 - 1px); color: var(--warning); }
+  .app-lines__rule--measure { inset-inline-start: calc(var(--gap-block) + (100% - 2 * var(--gap-block)) * var(--_r) - 1px); color: var(--warning); }
   .app-lines__rule--end { inset-inline-end: calc(var(--gap-block) - 1px); color: var(--success); }
   .app-lines__rule, .app-lines__swatch { border-color: currentColor; }
   .app-lines__key { display: grid; gap: var(--gap-tight); margin: 0; padding: 0; list-style: none; font: var(--type-body-sm); color: var(--text-2); }
-  .app-lines__key > li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: var(--gap-item); }
+  .app-lines__key > li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--gap-item); }
   .app-lines__key strong { color: var(--text); font-weight: 600; }
-  .app-lines__swatch { display: inline-block; inline-size: var(--space-16); block-size: 0; border-block-start: 2px dashed; transform: translateY(-3px); }
+  .app-lines__swatch { display: inline-block; inline-size: var(--space-16); block-size: 0; border-block-start: 2px dashed; margin-block-start: calc((var(--type-body-sm-line) - 2px) / 2); /* 선 두께(2)를 뺀 첫 줄 가운데 */ }
   .app-lines__swatch--start { color: var(--info); }
   .app-lines__swatch--measure { color: var(--warning); }
   .app-lines__swatch--end { color: var(--success); }
