@@ -7,7 +7,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 import { audit, auditLayout, auditPage, PAGE_GATES } from './audit.mjs';
-import { loadLayoutTokens, bundleClasses } from './layout-tokens.mjs';
+import { loadLayoutTokens, bundleClasses, componentReadmes } from './layout-tokens.mjs';
 import { eagerImagesInit, loadImages } from './images.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -76,7 +76,7 @@ try {
     await fs.writeFile(target,bytes); files.set('/'+relative,target);
     report.resources[relative] = { sha256: createHash('sha256').update(bytes).digest('hex'), bytes: bytes.length };
   }
-  pageOptions.classes = bundleClasses(await fs.readFile(files.get('/components/bundle.css'), 'utf8'), await fs.readFile(files.get('/components/bundle.js'), 'utf8'));
+  pageOptions.classes = bundleClasses(await fs.readFile(files.get('/components/bundle.css'), 'utf8'), await fs.readFile(files.get('/components/bundle.js'), 'utf8'), await componentReadmes(root));
   for (const name of names.filter(n => !samples.has(n))) {
     const preview = await fs.readFile(path.join(root, 'components', name, 'preview.html'), 'utf8');
     for (const condition of conditions) {

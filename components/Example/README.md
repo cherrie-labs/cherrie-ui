@@ -1,4 +1,4 @@
-부품 예시를 보이는 틀이다. 위 막대에서 테마(밝음·어두움)와 폭(넓게·390)을 바꾸고, 예시의 코드를 펼치거나 복사한다.
+부품 예시를 보이는 틀이다. 위 막대에서 테마(밝음·어두움)와 폭(기본·넓게·390)을 바꾸고, 예시의 코드를 펼치거나 복사한다.
 
 ## 언제 쓰나
 
@@ -27,9 +27,11 @@
 </figure>
 ```
 
-- 막대 오른쪽의 조작은 스크립트가 만든다. 테마 분할 선택(밝음·어두움), 폭 분할 선택(넓게·390), 「코드」 펼치기 단추, 코드 복사 단추(`CopyButton`) 순서다. 모두 `sm`(32px)이다. 코드를 펼치면 막대의 복사 단추는 숨고 `CodeBlock` 머리줄의 「복사」 단추 하나만 남는다.
+- 막대 오른쪽의 조작은 스크립트가 만든다. 테마 분할 선택(밝음·어두움), 폭 분할 선택(기본·넓게·390), 「코드」 펼치기 단추, 코드 복사 단추(`CopyButton`) 순서다. 모두 `sm`(32px)이다. 코드를 펼치면 막대의 복사 단추는 숨고 `CodeBlock` 머리줄의 「복사」 단추 하나만 남는다.
 - 무대(`__stage`)는 쪽 테마의 `bg-subtle` 바탕이다. 그 안 캔버스(`__canvas`)에 고른 테마의 `data-theme`이 걸려 `bg` 바탕과 그 테마의 토큰으로 칠해진다. 테마별 부품 규칙(어두운 테마의 중립 `Badge` 바탕, `Mermaid` 색)도 가장 가까운 `data-theme`을 따르므로, 어두운 쪽 안의 밝은 캔버스는 밝은 규칙으로 그려진다. 쪽에 `data-preset`이 걸려 있으면 캔버스에도 그 프리셋이 다시 걸린다. 무대와 캔버스가 갈려 어두운 예시도 쪽 안에서 경계가 보인다.
-- 폭 390을 고르면 루트에 `data-width="390"`이 붙고 캔버스가 390px(무대가 더 좁으면 무대 폭)이 된다.
+- 폭 「기본」은 놓인 상자 폭이다(값 `wide`, 속성 없음). 폭 390을 고르면 루트에 `data-width="390"`이 붙고 캔버스가 390px(무대가 더 좁으면 무대 폭)이 된다.
+- 폭 「넓게」를 고르면 루트에 `data-width="full"`이 붙는다. 읽는 쪽 틀(`ui-page[data-frame="read"]`) 안에서 예시가 본문 칸(680px)을 벗어나 쪽 틀 안쪽 폭 전체로 펴진다. 1440px 앱 틀에서 680px가 1136px가 된다. 옆 칸(목차) 자리를 덮으므로 상자에 `shadow-md`를 두고 위로 올린다. 쪽 틀 밖이나 `content` 틀에서는 이미 놓인 상자 폭 전체라 「기본」과 같다.
+- `data-width`는 쪽 틀의 `.ui-page[data-width="full"]`, 읽는 사이트의 `:root[data-width="read"]`와 같은 이름이다. 선택자가 각각 `.ui-page`·`:root`·`.ui-example`로 좁혀 있어 서로 걸리지 않는다.
 - 코드는 `template.ui-example__source`의 글자다. 없으면 캔버스 안 마크업이고, 스크립트가 바꾼 아이콘은 `<i class="ui-icon" data-icon>` 꼴로 되돌려 보인다. 펼친 코드는 `CodeBlock`(`--wrap`, 긴 줄은 상자 폭에서 줄바꿈)이라 머리줄에 언어와 복사 단추가 있다. 언어는 `data-lang`(기본 `html`), 파일 이름은 `data-file`이다.
 - 상자는 `surface` 면, 1px `border`, `radius-lg` 모서리다. 막대·무대·코드는 1px 선으로 나뉜다.
 
@@ -41,7 +43,7 @@
 
 ## 행동
 
-- 테마·폭을 바꾸면 `ui-example:change`(`detail.theme`, `detail.width`)가 오른다. 처음 테마는 `data-theme-value`, 없으면 쪽의 테마다. `data-theme-value`가 없는 예시는 쪽 테마(`html`의 `data-theme`, 없으면 운영체제 설정)가 바뀌면 따라 바뀐다. 사용자가 막대에서 테마를 고르거나 `set({ theme })`을 부르면 그 뒤로는 고른 값에 머문다. `data-src` 예시도 같고, 테마가 바뀌면 iframe을 새 주소로 다시 연다. 처음 폭은 `data-width-value`, 없으면 넓게다.
+- 테마·폭을 바꾸면 `ui-example:change`(`detail.theme`, `detail.width`)가 오른다. 처음 테마는 `data-theme-value`, 없으면 쪽의 테마다. `data-theme-value`가 없는 예시는 쪽 테마(`html`의 `data-theme`, 없으면 운영체제 설정)가 바뀌면 따라 바뀐다. 사용자가 막대에서 테마를 고르거나 `set({ theme })`을 부르면 그 뒤로는 고른 값에 머문다. `data-src` 예시도 같고, 테마가 바뀌면 iframe을 새 주소로 다시 연다. 처음 폭은 `data-width-value`(`wide`·`full`·`390`), 없으면 기본(`wide`)이다.
 - 「코드」 단추는 `aria-expanded`·`aria-controls`로 코드 칸을 펼치고 접는다. 펼치면 글자가 「코드 접기」로 바뀐다.
 - 막대 복사 단추가 실패하면(`CopyButton` 실패 쪽) 코드 칸을 펼치고 그 글자를 선택해 둔다. 말풍선·낭독 문구는 `CopyButton`과 같다.
 - `data-src`: 캔버스에 iframe을 넣고 주소 끝에 `?theme=light|dark`를 붙인다. 테마를 바꾸면 iframe을 새 주소로 다시 연다. iframe 안 문서가 `components/standalone.js`로 내용 높이를 `postMessage`(`armatura:preview-height`)로 알려 오면 그 높이에 맞춘다. 처음 높이는 320px이다. 미리보기 문서(`preview.html`) 주소에 `?section=<번호>`를 붙이면 `standalone.js`가 그 번째 이름표(`pv-cap`) 절만 남기고 이름표 글은 숨긴다. `<caption>`과 앞 절 안에 든 `pv-cap`(그림 아래 이름표, 줄 안 이름표)은 절로 세지 않는다. iframe 안에서 누른 ⌘K·Ctrl+K는 `standalone.js`가 부모 문서로 넘긴다(`CommandPalette`). 부품의 변형 하나만 예시 틀에 담을 때 쓴다.

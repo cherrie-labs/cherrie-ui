@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-density="regular">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,20 +11,23 @@
 <link rel="stylesheet" href="assets/app.css">
 </head>
 <body class="ui-root" data-page="foundations-radius">
-<a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
-<div data-shell="top"></div>
-<div class="app-frame" data-shell="frame">
-<main id="main" class="app-main" tabindex="-1">
-  <div id="view">
-    <div class="ui-stack ui-stack--24" aria-hidden="true">
-      <span class="ui-skeleton ui-skeleton--title"></span>
-      <span class="ui-skeleton ui-skeleton--text"></span>
-      <span class="ui-skeleton ui-skeleton--block"></span>
-      <span class="ui-skeleton ui-skeleton--block"></span>
-    </div>
-    <span class="ui-sr-only">불러오는 중</span>
+<div class="ui-app-shell ui-app-shell--window" data-ui="app-shell" data-shell="frame">
+  <a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
+  <div class="ui-app-shell__grid">
+    <main id="main" class="ui-app-shell__main" tabindex="-1">
+      <div class="ui-page" data-frame="read">
+        <div id="view" class="ui-page__body">
+          <div class="ui-stack ui-stack--block" aria-hidden="true">
+            <span class="ui-skeleton ui-skeleton--title"></span>
+            <span class="ui-skeleton ui-skeleton--text"></span>
+            <span class="ui-skeleton ui-skeleton--block"></span>
+            <span class="ui-skeleton ui-skeleton--block"></span>
+          </div>
+          <span class="ui-sr-only">불러오는 중</span>
+        </div>
+      </div>
+    </main>
   </div>
-</main>
 </div>
 
 <script src="assets/data.js"></script>

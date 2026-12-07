@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-density="regular">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,19 +11,22 @@
 <link rel="stylesheet" href="assets/app.css">
 </head>
 <body class="ui-root" data-page="index">
-<a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
-<div data-shell="top"></div>
-<div class="app-frame" data-shell="frame">
-<main id="main" class="app-main" tabindex="-1">
-  <div id="view">
-    <div class="ui-stack ui-stack--24" aria-hidden="true">
-      <span class="ui-skeleton ui-skeleton--title"></span>
-      <span class="ui-skeleton ui-skeleton--text"></span>
-      <span class="ui-skeleton ui-skeleton--block"></span>
-    </div>
-    <span class="ui-sr-only">불러오는 중</span>
+<div class="ui-app-shell ui-app-shell--window" data-ui="app-shell" data-shell="frame">
+  <a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
+  <div class="ui-app-shell__grid">
+    <main id="main" class="ui-app-shell__main" tabindex="-1">
+      <div class="ui-page" data-frame="content">
+        <div id="view" class="ui-page__body">
+          <div class="ui-stack ui-stack--block" aria-hidden="true">
+            <span class="ui-skeleton ui-skeleton--title"></span>
+            <span class="ui-skeleton ui-skeleton--text"></span>
+            <span class="ui-skeleton ui-skeleton--block"></span>
+          </div>
+          <span class="ui-sr-only">불러오는 중</span>
+        </div>
+      </div>
+    </main>
   </div>
-</main>
 </div>
 
 <script src="assets/data.js"></script>
@@ -39,7 +42,7 @@ SystemApp.boot((data, view) => {
     return `<figure class="ui-code-block" data-ui="code-block" data-file="${file}" data-lang="${lang}"><pre><code>${esc(text)}</code></pre></figure>`;
   }
   function step(title, body) {
-    return `<li class="ui-stack ui-stack--8"><h3 class="ui-heading ui-heading--3">${title}</h3>${body}</li>`;
+    return `<li class="ui-stack ui-stack--item"><h3 class="ui-heading ui-heading--3">${title}</h3>${body}</li>`;
   }
   /* 원칙 요약: 굵은 머리말이 있으면 그 머리말, 묶음이 있으면 묶음 이름, 둘 다 없으면 규칙 수 */
   function summary(p) {
@@ -52,7 +55,7 @@ SystemApp.boot((data, view) => {
   }
 
   view.innerHTML =
-    `<div class="ui-stack ui-stack--32"><div class="ui-heading-group"><h1 class="ui-heading ui-heading--display">제품마다 다시 쓰는 디자인 시스템 뼈대</h1><p class="ui-heading__desc">Armatura는 토큰 이름, 클래스 규약(${code("ui-<이름>")}), 상태의 뜻을 고정하고 값과 생김새는 제품에 맡깁니다. 흰 본문·회색 사이드·검정 주 단추·체리 키 컬러·Pretendard 글꼴의 기본 스타일 한 벌이 함께 들어 있습니다. 지금 컴포넌트 ${F.number(data.components.length)}개, 색 토큰 ${F.number(data.colors.length)}개, 글자 스타일 ${styles}개가 있습니다. 이 숫자와 아래 원칙은 저장소의 ${code("tokens.json")} · ${code("README.md")} · ${code("components/")}에서 만들었습니다.</p></div><section class="ui-stack ui-stack--16" aria-labelledby="t-rules"><div class="ui-heading-group"><h2 class="ui-heading ui-heading--2" id="t-rules">원칙</h2><p class="ui-heading__desc">저장소 README.md의 세 절입니다. 전문은 <a class="ui-link" href="principles.html">원칙</a> 쪽에 있습니다.</p></div><ul class="ui-list ui-list--divided">${data.principles.map((p, i) => `<li><a class="ui-list__row" href="principles.html#p-${i}"><span class="ui-list__body"><span class="ui-list__title">${esc(p.title)}</span><span class="ui-list__description">${summary(p)}</span></span></a></li>`).join("")}</ul></section><section class="ui-section ui-section--divided ui-stack ui-stack--24" aria-labelledby="t-use"><div class="ui-heading-group"><h2 class="ui-heading ui-heading--2" id="t-use">쓰는 법</h2><p class="ui-heading__desc">저장소 USING.md를 줄였습니다. 다른 프로젝트로 가져갈 때는 원문의 절차를 따릅니다.</p></div><ol class="ui-stack ui-stack--24 app-steps">${step("1. 세 파일을 불러온다", `<p class="ui-text">${code("tokens.css")}와 ${code("components/bundle.css")}를 차례로 불러오고, 바깥 요소에 ${code("class=\"ui-root\"")}를 답니다. 행동은 ${code("components/bundle.js")}가 맡습니다.</p>${codeBlock("index.html", "html", '<link rel="stylesheet" href="tokens.css">\n<link rel="stylesheet" href="components/bundle.css">\n\n<body class="ui-root">\n  …\n  <script src="components/bundle.js"><\/script>\n</body>')}`)}${step("2. 제품 스타일은 product 층에 쓴다", `<p class="ui-text">제품 CSS 맨 앞에서 층 순서를 선언합니다. 값은 토큰에서만 가져옵니다.</p>${codeBlock("app.css", "css", "@layer armatura, product;\n\n@layer product {\n  .app-panel { padding: var(--space-24); border-radius: var(--radius-lg); }\n}")}`)}${step("3. 쓰는 컴포넌트만 골라 간다", `<p class="ui-text">${code("python3 scripts/build_dist.py --pick AppShell,DataTable,Dialog")}가 고른 컴포넌트와 그 의존만 담은 ${code("armatura.css")} · ${code("armatura.js")}를 만듭니다. 마크업은 각 컴포넌트의 ${code("preview.html")}에서 옮깁니다.</p>`)}${step("4. 두 테마와 좁은 폭에서 본다", `<p class="ui-text">테마는 루트의 ${code("data-theme")}(${code("light")} · ${code("dark")})으로 고르고, 없으면 시스템 설정을 따릅니다. 끝나면 390px 폭에서도 한 번 봅니다.</p>`)}</ol></section><section class="ui-section ui-section--divided ui-stack ui-stack--16" aria-labelledby="t-samples"><div class="ui-heading-group"><h2 class="ui-heading ui-heading--2" id="t-samples">샘플 모음</h2></div><p class="ui-text ui-text--prose">같은 부품을 분야가 다른 아홉 사이트에 붙여, 부품끼리 맞물릴 때의 어긋남을 찾습니다. 로그인·설정·목록과 상세 같은 화면 단위 예시도 그 사이트들에 있습니다. 컴포넌트 ${data.components.length}개 가운데 ${unused}개는 아직 어느 샘플에서도 쓰지 않았습니다.</p><div class="ui-cluster ui-cluster--16"><a class="ui-btn ui-btn--secondary" href="../index.html">샘플 모음 열기</a><a class="ui-btn ui-btn--text" href="components.html?unused=1">안 쓴 컴포넌트 보기</a></div></section></div>`;
+    `<header class="ui-page-header"><div class="ui-page-header__row"><h1 class="ui-page-header__title">제품마다 다시 쓰는 디자인 시스템 뼈대</h1></div><p class="ui-page-header__desc">Armatura는 토큰 이름, 클래스 규약(${code("ui-<이름>")}), 상태의 뜻을 고정하고 값과 생김새는 제품에 맡깁니다. 흰 본문·회색 사이드·검정 주 단추·체리 키 컬러·Pretendard 글꼴의 기본 스타일 한 벌이 함께 들어 있습니다. 지금 컴포넌트 ${F.number(data.components.length)}개, 색 토큰 ${F.number(data.colors.length)}개, 글자 스타일 ${styles}개가 있습니다. 이 숫자와 아래 원칙은 저장소의 ${code("tokens.json")} · ${code("README.md")} · ${code("components/")}에서 만들었습니다.</p></header><section class="ui-section" aria-labelledby="t-rules"><div class="ui-section__header"><div class="ui-section__heading"><h2 class="ui-section__title" id="t-rules">원칙</h2><p class="ui-section__desc">저장소 README.md의 세 절입니다. 전문은 <a class="ui-link" href="principles.html">원칙</a> 쪽에 있습니다.</p></div></div><ul class="ui-list ui-list--divided">${data.principles.map((p, i) => `<li><a class="ui-list__row" href="principles.html#p-${i}"><span class="ui-list__body"><span class="ui-list__title">${esc(p.title)}</span><span class="ui-list__description">${summary(p)}</span></span></a></li>`).join("")}</ul></section><section class="ui-section ui-section--divided" aria-labelledby="t-use"><div class="ui-section__header"><div class="ui-section__heading"><h2 class="ui-section__title" id="t-use">쓰는 법</h2><p class="ui-section__desc">저장소 USING.md를 줄였습니다. 다른 프로젝트로 가져갈 때는 원문의 절차를 따릅니다.</p></div></div><ol class="ui-stack ui-stack--block app-steps">${step("1. 세 파일을 불러온다", `<p class="ui-text">${code("tokens.css")}와 ${code("components/bundle.css")}를 차례로 불러오고, 바깥 요소에 ${code("class=\"ui-root\"")}를 답니다. 행동은 ${code("components/bundle.js")}가 맡습니다.</p>${codeBlock("index.html", "html", '<link rel="stylesheet" href="tokens.css">\n<link rel="stylesheet" href="components/bundle.css">\n\n<body class="ui-root">\n  …\n  <script src="components/bundle.js"><\/script>\n</body>')}`)}${step("2. 제품 스타일은 product 층에 쓴다", `<p class="ui-text">제품 CSS 맨 앞에서 층 순서를 선언합니다. 값은 토큰에서만 가져옵니다.</p>${codeBlock("app.css", "css", "@layer armatura, product;\n\n@layer product {\n  .app-panel { padding: var(--space-24); border-radius: var(--radius-lg); }\n}")}`)}${step("3. 쓰는 컴포넌트만 골라 간다", `<p class="ui-text">${code("python3 scripts/build_dist.py --pick AppShell,DataTable,Dialog")}가 고른 컴포넌트와 그 의존만 담은 ${code("armatura.css")} · ${code("armatura.js")}를 만듭니다. 마크업은 각 컴포넌트의 ${code("preview.html")}에서 옮깁니다.</p>`)}${step("4. 두 테마와 좁은 폭에서 본다", `<p class="ui-text">테마는 루트의 ${code("data-theme")}(${code("light")} · ${code("dark")})으로 고르고, 없으면 시스템 설정을 따릅니다. 끝나면 390px 폭에서도 한 번 봅니다.</p>`)}</ol></section><section class="ui-section ui-section--divided" aria-labelledby="t-samples"><div class="ui-section__header"><div class="ui-section__heading"><h2 class="ui-section__title" id="t-samples">샘플 모음</h2></div></div><p class="ui-text ui-text--prose">같은 부품을 분야가 다른 아홉 사이트에 붙여, 부품끼리 맞물릴 때의 어긋남을 찾습니다. 로그인·설정·목록과 상세 같은 화면 단위 예시도 그 사이트들에 있습니다. 컴포넌트 ${data.components.length}개 가운데 ${unused}개는 아직 어느 샘플에서도 쓰지 않았습니다.</p><div class="ui-cluster ui-cluster--16"><a class="ui-btn ui-btn--secondary" href="../index.html">샘플 모음 열기</a><a class="ui-btn ui-btn--text" href="components.html?unused=1">안 쓴 컴포넌트 보기</a></div></section>`;
 });
 </script>
 </body>

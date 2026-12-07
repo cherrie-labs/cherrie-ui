@@ -74,39 +74,38 @@
     if (view) markSince(view);
   }
 
-  /* 이 쪽의 목차: 본문 h2 를 모으고, 화면 위쪽에 걸린 절을 aria-current 로 표시한다 */
-  let spy = null;
+  /* 이 쪽의 목차(TableOfContents): 본문 h2 로 만든다. 지금 읽는 절 표시와 좁은 폭 접힘은 부품이 한다.
+     목차는 읽는 쪽 틀의 옆 칸(ui-page__aside)에 있다. 쪽 안쪽 폭 896px 이상이면 본문 오른쪽, 그보다 좁으면 쪽 머리 아래 접힌 한 줄이다.
+     긴 함수 이름은 목차가 낙타 표기 경계에서 꺾는다. 제목의 data-toc-label 이 있으면 그 글을 목차 이름으로 쓴다 */
+  const HEADS = ".ui-prose > h2[id], .ui-prose section > h2[id]";
   function renderToc(view) {
     const toc = document.getElementById("toc");
-    const heads = Array.prototype.slice.call(view.querySelectorAll(".ui-prose > h2[id], .ui-prose section > h2[id]"));
+    const heads = Array.prototype.slice.call(view.querySelectorAll(HEADS));
     heads.forEach(h => {
       if (h.querySelector(".ui-prose__anchor")) return;
       const a = document.createElement("a");
       a.className = "ui-prose__anchor"; a.href = `#${h.id}`; a.textContent = "#";
-      a.setAttribute("aria-label", `${h.textContent} 절 링크`);
+      a.setAttribute("aria-label", `${h.getAttribute("data-toc-label") || h.textContent} 절 링크`);
       h.appendChild(a);
     });
-    if (!heads.length) { toc.innerHTML = ""; return; }
-    toc.innerHTML = `<nav class="app-toc" aria-labelledby="toc-t"><p class="ui-text ui-text--sm ui-text--strong" id="toc-t">이 쪽의 목차</p><ul class="app-toc__list ui-text ui-text--sm">${heads.map(h => {
-  const label = h.getAttribute("data-toc") || h.firstChild.textContent;
-  return `<li><a class="ui-link ui-link--subtle app-toc__link" href="#${h.id}">${esc(label)}</a></li>`;
-}).join("")}</ul></nav>`;
-    const links = toc.querySelectorAll(".app-toc__link");
-    function mark(id) { links.forEach(l => { if (l.getAttribute("href") === `#${id}`) l.setAttribute("aria-current", "true"); else l.removeAttribute("aria-current"); }); }
-    mark(heads[0].id);
-    if (spy) spy.disconnect();
-    const visible = {};
-    spy = new IntersectionObserver(entries => {
-      entries.forEach(e => { visible[e.target.id] = e.isIntersecting; });
-      const first = heads.filter(h => visible[h.id])[0];
-      if (first) mark(first.id);
-    }, { rootMargin: "-56px 0px -60% 0px" });
-    heads.forEach(h => { spy.observe(h); });
+    const n = Armatura.toc.fromHeadings(toc, view, HEADS);
+    toc.parentNode.hidden = n === 0;
+    Armatura.toc.refresh(toc);
+  }
+
+  /* 본문을 불러온 뒤 쪽 머리를 쪽 틀의 첫 자식으로 옮기고 1번 자리에 경로를 끼운다(읽는 쪽 틀이 쪽 머리 · 본문 · 옆 칸을 놓는다).
+     다시 그릴 때 옮겨 둔 옛 쪽 머리는 지운다 */
+  function placeHead(view) {
+    const page = view.closest(".ui-page");
+    page.querySelectorAll(":scope > .ui-page-header").forEach(h => { h.remove(); });
+    const head = view.querySelector(":scope > .ui-page-header");
+    if (!head) return;
+    head.insertAdjacentHTML("afterbegin", SH.crumb);
+    page.insertBefore(head, page.firstChild);
   }
 
   /* 이전·다음 쪽 */
-  function renderPager() {
-    const slot = document.getElementById("pager");
+  function renderPager(view) {
     const i = S.PAGES.map(p => p.page).indexOf(SH.page);
     const prev = S.PAGES[i - 1], next = S.PAGES[i + 1];
     /* 없는 쪽은 빈 칸을 그리지 않는다. 표기는 블로그와 같다: 「← 이전 쪽」, 「다음 쪽 →」(오른쪽 정렬) */
@@ -115,8 +114,8 @@
       const label = dir === "prev" ? `<i class="ui-icon" data-icon="arrow-left" aria-hidden="true"></i> 이전 쪽` : `다음 쪽 <i class="ui-icon" data-icon="arrow-right" aria-hidden="true"></i>`;
       return `<a class="ui-card ui-card--interactive app-pager__${dir}" href="${p.href}"><div class="ui-card__head"><div><div class="ui-card__meta">${label}</div><h2 class="ui-card__title">${esc(p.title)}</h2></div></div></a>`;
     }
-    if (!prev && !next) { slot.innerHTML = ""; return; }
-    slot.innerHTML = `<nav class="ui-grid ui-grid--2 ui-grid--gap-16 app-pager" aria-label="이전 쪽과 다음 쪽">${card(prev, "prev")}${card(next, "next")}</nav>`;
+    if (!prev && !next) return;
+    view.insertAdjacentHTML("beforeend", `<nav class="ui-grid ui-grid--2 app-pager" aria-label="이전 쪽과 다음 쪽">${card(prev, "prev")}${card(next, "next")}</nav>`);
   }
 
   function setupSearch() {
@@ -155,16 +154,17 @@
       function attempt() {
         view.setAttribute("aria-busy", "true");
         view.innerHTML = loading;
-        document.getElementById("pager").innerHTML = "";
-        document.getElementById("toc").innerHTML = "";
+        document.querySelectorAll(".ui-page > .ui-page-header").forEach(h => { h.remove(); });
+        document.getElementById("toc").parentNode.hidden = true;
         window.DocsData.load(scenario).then(data => {
           view.removeAttribute("aria-busy");
           view.innerHTML = "";
           view.appendChild(document.getElementById("doc").content.cloneNode(true));
           if (render) render(data, view);
           markSince(view);
+          placeHead(view);
+          renderPager(view);
           renderToc(view);
-          renderPager();
           keepParams();
           if (location.hash) {
             const t = document.getElementById(location.hash.slice(1));

@@ -5,18 +5,32 @@
    data-fold="1200" 이면 화면 폭이 그 값보다 좁을 때 접힌다(data-folded). ui-toc--fold 는 늘 접힌다.
    읽는 쪽 틀의 옆 칸(.ui-page__aside) 안에 있으면 쪽 틀이 정한 대로 접힌다: 쪽 안쪽 폭이 896px 미만이면 옆 칸의 --_folded 가 1 이다(page.css).
    기준선은 data-offset(px), 없으면 스크롤 상자의 scroll-padding-top + 8px.
-   스크롤 상자는 data-scroll-target(id), 없으면 감싸는 앱 틀 본문(.ui-app-shell__main), 그것도 없으면 창. */
+   스크롤 상자는 data-scroll-target(id), 없으면 감싸는 앱 틀 본문(.ui-app-shell__main), 그것도 없으면 창.
+   창이 스크롤하는 앱 틀(ui-app-shell--window) 안에서는 창이다.
+   목차 링크 이름의 낙타 표기 경계(소문자 → 대문자)에 <wbr> 을 넣어, 긴 함수 이름이 낱말 경계에서 꺾인다. */
 (() => {
   let uid = 0;
   const inst = new WeakMap();
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]); }
+  /* 낙타 표기 경계(소문자·숫자 → 대문자)에 줄을 꺾을 자리(<wbr>)를 둔다. 240px 칸에서 긴 함수 이름이 낱말 중간이 아니라 낱말 경계에서 꺾인다 */
+  const CAMEL = /([a-z0-9])(?=[A-Z])/g;
+  function breakable(s) { return esc(s).replace(CAMEL, "$1<wbr>"); }
+  /* 마크업에 적어 둔 링크도 글자만 있으면 같은 자리를 넣는다 */
+  function breakLinks(nav) {
+    nav.querySelectorAll(".ui-toc__link").forEach(a => {
+      if (a.children.length || !CAMEL.test(a.textContent)) return;
+      CAMEL.lastIndex = 0;
+      a.innerHTML = breakable(a.textContent);
+    });
+    CAMEL.lastIndex = 0;
+  }
 
   /* items: [{ id, label, level }] — level 2 는 첫 단계, 3 은 바로 앞 2 아래의 하위 목록 */
   function listHtml(items) {
     let html = "", open = false;
     items.forEach((it, i) => {
-      const link = `<a class="ui-toc__link" href="#${encodeURIComponent(it.id)}">${esc(it.label)}</a>`;
+      const link = `<a class="ui-toc__link" href="#${encodeURIComponent(it.id)}">${breakable(it.label)}</a>`;
       const sub = (it.level || 2) > 2 && i > 0;
       if (sub && !open) { html = html.replace(/<\/li>$/, ""); html += `<ol class="ui-toc__list">`; open = true; }
       if (!sub && open) { html += "</ol></li>"; open = false; }
@@ -70,10 +84,11 @@
     }
 
     const scrollTarget = nav.getAttribute("data-scroll-target");
-    const scroller = scrollTarget ? document.getElementById(scrollTarget) : nav.closest(".ui-app-shell__main");
+    const scroller = scrollTarget ? document.getElementById(scrollTarget) : nav.closest(".ui-app-shell:not(.ui-app-shell--window) .ui-app-shell__main");
     let links = [], targets = [], current = null, frame = 0;
 
     function collect() {
+      breakLinks(nav);
       links = Array.prototype.slice.call(nav.querySelectorAll(".ui-toc__link"));
       targets = links.map(a => {
         const h = a.getAttribute("href") || "";

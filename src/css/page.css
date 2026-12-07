@@ -41,8 +41,10 @@
   /* 목차가 아닌 옆 칸(글쓴이·태그·관련 글)은 본문 뒤로 간다. 읽기 전에 훑을 것이 아니라 다 읽은 뒤 이어 갈 곳이다 */
   .ui-page[data-frame="read"] > .ui-page__aside--end { order: 1; }
 }
-/* 앱 틀 본문은 상단 막대 아래에서 스크롤하는 상자다. 목차는 본문 위 여백(page-pad-top) 높이에 멈춘다 */
+/* 앱 틀 본문은 상단 막대 아래에서 스크롤하는 상자다. 목차는 본문 위 여백(page-pad-top) 높이에 멈춘다.
+   창이 스크롤하는 앱 틀(--window)에서는 상단 막대 아래 같은 여백에 멈춘다 */
 .ui-app-shell__main .ui-page__aside .ui-toc--sticky { --_top: var(--page-pad-top); max-height: calc(100dvh - var(--bar) - var(--page-pad-top) - var(--page-pad-bottom)); }
+.ui-app-shell--window .ui-app-shell__main .ui-page__aside .ui-toc--sticky { --_top: calc(var(--bar) + var(--page-pad-top)); }
 
 /* 한 열 폼(FormLayout)은 쪽 틀 안에서 글 끝선(measure)에서 멈춘다. 쪽 틀 밖의 폼은 놓인 상자 폭을 그대로 쓴다.
    한 열 폼만이다(두 열 줄 __row 는 680 안에 들어간다). 라벨이 왼쪽에 서는 폼(--horizontal), 세 열 줄(__row--3)이 있는 폼, 카드 안 폼은 놓인 폭을 그대로 쓴다 */
@@ -107,23 +109,19 @@
    탐색은 상단 막대 아래에 붙어 따라오고, 길면 탐색 안에서 스크롤한다. 바탕은 AppShell 사이드와 같은 bg-side 다.
    탐색 항목 글자가 상단 막대 상표와 같은 x(page-gutter)에서 시작한다: 사이드바 좌우 여백 = 쪽 여백 − 항목 안쪽 여백(8).
    768px 미만에서는 탐색이 서랍으로 간다: 탐색 칸을 숨기고, 상단 막대 메뉴 단추가 여는 왼쪽 서랍(Drawer)이 같은 나무를 보인다 */
-.ui-page-shell { display: grid; grid-template-columns: var(--side-width) minmax(0, 1fr); align-items: start; min-width: 0; }
+/* 탐색 칸의 회색 면은 쪽 끝까지 내려간다(탐색 상자는 화면 높이에서 멈추고 따라오지만, 그 아래 칸도 같은 bg-side 다) */
+.ui-page-shell { display: grid; grid-template-columns: var(--side-width) minmax(0, 1fr); align-items: start; min-width: 0;
+  background: linear-gradient(to right, var(--bg-side) var(--side-width), transparent 0); }
 .ui-page-shell__nav {
   position: sticky; top: var(--bar); height: calc(100dvh - var(--bar)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
   background: var(--bg-side);
 }
-.ui-page-shell__nav .ui-sidebar { width: auto; min-height: 100%; padding-inline: calc(var(--page-gutter) - var(--space-8)); background: none; border-right: 0; }
-/* 회색 바탕 위 항목은 AppShell 사이드와 같은 모양이다. hover 는 bg-side-hover, 현재 위치는 흰 면 + 옅은 그림자 + 1px 고리 */
-@media (hover: hover) {
-  .ui-page-shell__nav :is(.ui-sidebar__item, .ui-sidebar__sublink):hover { background: var(--bg-side-hover); }
-}
-.ui-page-shell__nav :is(.ui-sidebar__item, .ui-sidebar__sublink):active { background: var(--surface-pressed); }
-.ui-page-shell__nav :is(.ui-sidebar__item, .ui-sidebar__sublink)[aria-current="page"] {
-  background: var(--surface); color: var(--text); box-shadow: var(--shadow-xs), 0 0 0 1px var(--border);
-}
-.ui-page-shell__nav .ui-sidebar__item[aria-current="page"] .ui-sidebar__count { color: var(--text-2); }
+.ui-page-shell__nav .ui-sidebar { width: auto; min-height: 100%; padding-inline: calc(var(--page-gutter) - var(--space-8)); background: none; }
+/* 회색 바탕 위 항목의 hover·현재 위치(흰 알약)는 사이드바(sidebar.css)가 정한다. AppShell 사이드와 같은 모양이다 */
 .ui-page-shell > .ui-page { min-width: 0; }
+/* 창이 스크롤한다. 읽는 쪽 옆 칸의 목차는 처음 자리(상단 막대 + 쪽 위 여백)에 그대로 멈춘다 */
+.ui-page-shell .ui-page__aside .ui-toc--sticky { --_top: calc(var(--bar) + var(--page-pad-top)); }
 @media (max-width: 767.98px) {
-  .ui-page-shell { grid-template-columns: minmax(0, 1fr); }
+  .ui-page-shell { grid-template-columns: minmax(0, 1fr); background: none; }
   .ui-page-shell__nav { display: none; }
 }

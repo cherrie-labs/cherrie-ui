@@ -54,6 +54,7 @@
 | `ui-table__primary` · `ui-table__num` · `ui-table__row--interactive` | 주된 글자 · 숫자 열 · 눌리는 행. 눌리는 행은 포인터를 올리면(`hover: hover` 화면만) `surface-hover`, 누르는 동안 `surface-pressed`다 |
 | `th.ui-table__primary`(열 머리) · `col.ui-table__primary` | 남는 폭을 가질 열. 표 하나에 한 열이다. 이 열이 표의 남는 폭을 모두 갖고(`width: 100%`, 최소 `--_min` 기본 160px), 다른 열은 내용 폭으로 준다. 다른 열 머리는 줄을 바꾸지 않는다. 이름·제목·상품 같은 글 열에 단다 |
 | `td.ui-table__primary` | 남는 폭을 가질 열의 칸. 칸 안 말줄임 글(`ui-table__truncate`)이 240px에서 멈추지 않고 열 폭을 다 쓰며, 표의 최소 폭을 늘리지 않는다. 칸 글자는 주된 글자(굵기 500, 본문 색)다 |
+| `td.ui-table__primary`와 같은 행의 `ui-table__nowrap` 칸 | 식별자 표(API 참조). 식별자 칸에 `ui-table__nowrap`, 설명 칸에 `ui-table__primary`를 단다. 같은 행에 꺾지 않는 칸이 있으면 열 머리에 표시가 없어도 설명 열이 남는 폭을 모두 갖고, 식별자 열은 내용 폭에 맞는다 |
 | `ui-table__muted` · `ui-table__danger` | 칸 안 짧은 상태 값의 글자색(`text-2` · `danger-text` 600). 칸 글자 크기를 그대로 둔다. `ui-text--*`는 본문 글자를 다시 정해 칸 글자와 크기가 갈린다 |
 | `ui-table--stack` + `ui-table-wrap--stack` | 감싸개가 600px 미만이면 행을 2~3줄 목록 모양으로 쌓는다. 칸 자리는 `data-narrow`(아래 「좁은 폭」) |
 

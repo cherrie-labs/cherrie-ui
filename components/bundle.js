@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format": 4, "namespace": "Armatura", "components": [{"name": "Catalog"}, {"name": "Icon"}, {"name": "Typography"}, {"name": "Accordion"}, {"name": "AppShell"}, {"name": "AspectRatio"}, {"name": "Card"}, {"name": "Cluster"}, {"name": "Container"}, {"name": "Divider"}, {"name": "FormLayout"}, {"name": "Grid"}, {"name": "Link"}, {"name": "Page"}, {"name": "ScrollArea"}, {"name": "Section"}, {"name": "Stack"}, {"name": "Table"}, {"name": "Tabs"}, {"name": "Breadcrumb"}, {"name": "MobileNav"}, {"name": "Pagination"}, {"name": "SectionSummary"}, {"name": "SidebarNav"}, {"name": "Stepper"}, {"name": "TableOfContents"}, {"name": "TopNav"}, {"name": "ActionBar"}, {"name": "Button"}, {"name": "ButtonGroup"}, {"name": "CopyButton"}, {"name": "SegmentedControl"}, {"name": "ToggleButton"}, {"name": "ToggleGroup"}, {"name": "Toolbar"}, {"name": "Calendar"}, {"name": "Checkbox"}, {"name": "Combobox"}, {"name": "Composer"}, {"name": "DateInput"}, {"name": "DateRangeInput"}, {"name": "DateTimeInput"}, {"name": "FileUpload"}, {"name": "MultiSelect"}, {"name": "NumberInput"}, {"name": "OtpInput"}, {"name": "Radio"}, {"name": "Select"}, {"name": "SelectableCard"}, {"name": "Slider"}, {"name": "Switch"}, {"name": "TagInput"}, {"name": "TextField"}, {"name": "TimeInput"}, {"name": "Alert"}, {"name": "Badge"}, {"name": "Banner"}, {"name": "EmptyState"}, {"name": "InlineConfirm"}, {"name": "Progress"}, {"name": "Skeleton"}, {"name": "Spinner"}, {"name": "StatusDot"}, {"name": "Tag"}, {"name": "Toast"}, {"name": "BottomSheet"}, {"name": "ChatPanel"}, {"name": "CommandPalette"}, {"name": "ContextMenu"}, {"name": "Dialog"}, {"name": "Drawer"}, {"name": "HoverCard"}, {"name": "Menu"}, {"name": "Popover"}, {"name": "Tooltip"}, {"name": "Chart"}, {"name": "DataTable"}, {"name": "FilterBar"}, {"name": "List"}, {"name": "MetadataList"}, {"name": "OverflowList"}, {"name": "RowList"}, {"name": "Stat"}, {"name": "StatusBar"}, {"name": "Timeline"}, {"name": "Timer"}, {"name": "Timestamp"}, {"name": "TreeList"}, {"name": "Blockquote"}, {"name": "Chat"}, {"name": "CodeBlock"}, {"name": "Diagram"}, {"name": "DoDont"}, {"name": "Example"}, {"name": "Heading"}, {"name": "Kbd"}, {"name": "Markdown"}, {"name": "Mermaid"}, {"name": "Text"}, {"name": "Avatar"}, {"name": "TemplateAuth"}, {"name": "TemplateDashboard"}, {"name": "TemplateEmpty"}, {"name": "TemplateError"}, {"name": "TemplateForm"}, {"name": "TemplateListDetail"}, {"name": "TemplateSettings"}]} */
+/* @ds-bundle: {"format": 4, "namespace": "Armatura", "components": [{"name": "Catalog"}, {"name": "Icon"}, {"name": "Typography"}, {"name": "Accordion"}, {"name": "AppShell"}, {"name": "AspectRatio"}, {"name": "Card"}, {"name": "Cluster"}, {"name": "Container"}, {"name": "Divider"}, {"name": "FormLayout"}, {"name": "Grid"}, {"name": "Link"}, {"name": "Page"}, {"name": "ScrollArea"}, {"name": "Section"}, {"name": "Stack"}, {"name": "Table"}, {"name": "Tabs"}, {"name": "Breadcrumb"}, {"name": "MobileNav"}, {"name": "Pagination"}, {"name": "SectionSummary"}, {"name": "SidebarNav"}, {"name": "Stepper"}, {"name": "TableOfContents"}, {"name": "TopNav"}, {"name": "ActionBar"}, {"name": "Button"}, {"name": "ButtonGroup"}, {"name": "CopyButton"}, {"name": "SegmentedControl"}, {"name": "ToggleButton"}, {"name": "ToggleGroup"}, {"name": "Toolbar"}, {"name": "Calendar"}, {"name": "Checkbox"}, {"name": "Combobox"}, {"name": "Composer"}, {"name": "DateInput"}, {"name": "DateRangeInput"}, {"name": "DateTimeInput"}, {"name": "FileUpload"}, {"name": "MultiSelect"}, {"name": "NumberInput"}, {"name": "OtpInput"}, {"name": "Radio"}, {"name": "Select"}, {"name": "SelectableCard"}, {"name": "Slider"}, {"name": "Switch"}, {"name": "TagInput"}, {"name": "TextField"}, {"name": "TimeInput"}, {"name": "Alert"}, {"name": "Badge"}, {"name": "Banner"}, {"name": "EmptyState"}, {"name": "InlineConfirm"}, {"name": "Progress"}, {"name": "Skeleton"}, {"name": "Spinner"}, {"name": "StatusDot"}, {"name": "Tag"}, {"name": "Toast"}, {"name": "BottomSheet"}, {"name": "ChatPanel"}, {"name": "CommandPalette"}, {"name": "ContextMenu"}, {"name": "Dialog"}, {"name": "Drawer"}, {"name": "HoverCard"}, {"name": "Menu"}, {"name": "Popover"}, {"name": "Tooltip"}, {"name": "Chart"}, {"name": "DataTable"}, {"name": "FilterBar"}, {"name": "List"}, {"name": "MetadataList"}, {"name": "OverflowList"}, {"name": "RowList"}, {"name": "Stat"}, {"name": "StatusBar"}, {"name": "Timeline"}, {"name": "Timer"}, {"name": "Timestamp"}, {"name": "TreeList"}, {"name": "Blockquote"}, {"name": "Chat"}, {"name": "CodeBlock"}, {"name": "Diagram"}, {"name": "DoDont"}, {"name": "Example"}, {"name": "Heading"}, {"name": "Kbd"}, {"name": "Markdown"}, {"name": "Mermaid"}, {"name": "Text"}, {"name": "Avatar"}, {"name": "TemplateAuth"}, {"name": "TemplateDashboard"}, {"name": "TemplateDocs"}, {"name": "TemplateEmpty"}, {"name": "TemplateError"}, {"name": "TemplateForm"}, {"name": "TemplateListDetail"}, {"name": "TemplateSettings"}]} */
 /* Armatura — 컴포넌트 행동. src/js 에서 만든다 — 이 파일을 고치지 않는다. */
 /* ── 00-core.js ── */
 /* Armatura 코어 — 행동 등록, 자동 연결, 움직임 도우미.
@@ -7843,10 +7843,11 @@ window.Armatura = Armatura;
              <figcaption class="ui-example__bar"><p class="ui-example__title">주 단추</p></figcaption>
              <div class="ui-example__stage"><div class="ui-example__canvas">…예시 마크업…</div></div>
              <template class="ui-example__source">…코드로 보일 글자(없으면 캔버스 마크업)…</template></figure>
-   막대 오른쪽에 테마(밝음·어두움)와 폭(넓게·390) 분할 선택, 코드 펼치기 단추, 코드 복사 단추를 만든다.
-   테마는 캔버스의 data-theme, 폭은 루트의 data-width="390". data-src 를 주면 캔버스에 그 주소의 iframe 을 넣고
+   막대 오른쪽에 테마(밝음·어두움)와 폭(기본·넓게·390) 분할 선택, 코드 펼치기 단추, 코드 복사 단추를 만든다.
+   테마는 캔버스의 data-theme, 폭은 루트의 data-width="full|390"(기본은 속성 없음).
+   넓게(full)는 읽는 쪽 틀(ui-page[data-frame="read"]) 안에서 본문 칸(680)을 벗어나 쪽 틀 폭 전체를 쓰는 보기다. data-src 를 주면 캔버스에 그 주소의 iframe 을 넣고
    테마를 주소의 ?theme= 로 넘긴다(components/standalone.js 가 받는다). iframe 은 폭이 실제로 390px 이 되어 @media 규칙도 바뀐다.
-   끄기: data-themes="off" · data-widths="off" · data-code="off". 처음 값: data-theme-value="light|dark", data-width-value="wide|390".
+   끄기: data-themes="off" · data-widths="off" · data-code="off". 처음 값: data-theme-value="light|dark", data-width-value="wide|full|390"(wide 가 기본).
    data-theme-value 가 없으면 쪽 테마(html data-theme, 없으면 운영체제 설정)를 따라가다가, 사용자가 막대에서 테마를 고르면 그 값에 머문다.
    바뀌면 ui-example:change(detail.theme, detail.width)가 오른다. */
 (() => {
@@ -7854,7 +7855,9 @@ window.Armatura = Armatura;
   const inst = new WeakMap();
   const kept = new WeakMap(); // 문서에서 빠질 때의 원문·테마·폭·코드 펼침. 다시 붙으면 이어받는다(캔버스 마크업은 그새 부품이 바꿔 놓았을 수 있다)
   const THEMES = [{ v: "light", label: "밝음" }, { v: "dark", label: "어두움" }];
-  const WIDTHS = [{ v: "wide", label: "넓게" }, { v: "390", label: "390" }];
+  /* wide 는 놓인 상자 폭(기본), full 은 쪽 틀 폭 전체(넓게), 390 은 휴대폰 폭이다. 값 wide 는 판 3 앞의 「넓게」와 같은 뜻이라 이름을 그대로 둔다 */
+  const WIDTHS = [{ v: "wide", label: "기본" }, { v: "full", label: "넓게" }, { v: "390", label: "390" }];
+  const WIDTH_VALUES = WIDTHS.map(w => w.v);
 
   function attr(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]); }
   /* 공통 들여쓰기를 걷고 앞뒤 빈 줄을 지운다 */
@@ -7910,7 +7913,7 @@ window.Armatura = Armatura;
     /* 고정: data-theme-value 를 줬거나 사용자가 막대에서 테마를 골랐다. 그 전까지는 쪽 테마를 따라간다 */
     let pinned = theme === fixed;
     let syncing = false;
-    let width = root.getAttribute("data-width-value") === "390" ? "390" : "wide";
+    let width = WIDTH_VALUES.indexOf(root.getAttribute("data-width-value")) >= 0 ? root.getAttribute("data-width-value") : "wide";
     if (was) { pinned = was.pinned; if (pinned) theme = was.theme; width = was.width; }
     const withThemes = root.getAttribute("data-themes") !== "off";
     const withWidths = root.getAttribute("data-widths") !== "off";
@@ -7954,7 +7957,7 @@ window.Armatura = Armatura;
     function frameSrc() { return `${src}${src.indexOf("?") >= 0 ? "&" : "?"}theme=${theme}`; }
     function apply(silent) {
       canvas.setAttribute("data-theme", theme);
-      if (width === "390") root.setAttribute("data-width", "390"); else root.removeAttribute("data-width");
+      if (width === "wide") root.removeAttribute("data-width"); else root.setAttribute("data-width", width);
       if (frame && frame.getAttribute("src") !== frameSrc()) frame.setAttribute("src", frameSrc());
       if (!silent) root.dispatchEvent(new CustomEvent("ui-example:change", { bubbles: true, detail: { theme, width } }));
     }
@@ -8021,7 +8024,7 @@ window.Armatura = Armatura;
     const api = {
       set(o) {
         if (o && (o.theme === "light" || o.theme === "dark")) { theme = o.theme; pinned = true; }
-        if (o && (o.width === "wide" || o.width === "390")) width = o.width;
+        if (o && WIDTH_VALUES.indexOf(o.width) >= 0) width = o.width;
         check(theme, `${id}-theme`);
         check(width, `${id}-width`);
         apply();
@@ -11306,18 +11309,32 @@ window.Armatura = Armatura;
    data-fold="1200" 이면 화면 폭이 그 값보다 좁을 때 접힌다(data-folded). ui-toc--fold 는 늘 접힌다.
    읽는 쪽 틀의 옆 칸(.ui-page__aside) 안에 있으면 쪽 틀이 정한 대로 접힌다: 쪽 안쪽 폭이 896px 미만이면 옆 칸의 --_folded 가 1 이다(page.css).
    기준선은 data-offset(px), 없으면 스크롤 상자의 scroll-padding-top + 8px.
-   스크롤 상자는 data-scroll-target(id), 없으면 감싸는 앱 틀 본문(.ui-app-shell__main), 그것도 없으면 창. */
+   스크롤 상자는 data-scroll-target(id), 없으면 감싸는 앱 틀 본문(.ui-app-shell__main), 그것도 없으면 창.
+   창이 스크롤하는 앱 틀(ui-app-shell--window) 안에서는 창이다.
+   목차 링크 이름의 낙타 표기 경계(소문자 → 대문자)에 <wbr> 을 넣어, 긴 함수 이름이 낱말 경계에서 꺾인다. */
 (() => {
   let uid = 0;
   const inst = new WeakMap();
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]); }
+  /* 낙타 표기 경계(소문자·숫자 → 대문자)에 줄을 꺾을 자리(<wbr>)를 둔다. 240px 칸에서 긴 함수 이름이 낱말 중간이 아니라 낱말 경계에서 꺾인다 */
+  const CAMEL = /([a-z0-9])(?=[A-Z])/g;
+  function breakable(s) { return esc(s).replace(CAMEL, "$1<wbr>"); }
+  /* 마크업에 적어 둔 링크도 글자만 있으면 같은 자리를 넣는다 */
+  function breakLinks(nav) {
+    nav.querySelectorAll(".ui-toc__link").forEach(a => {
+      if (a.children.length || !CAMEL.test(a.textContent)) return;
+      CAMEL.lastIndex = 0;
+      a.innerHTML = breakable(a.textContent);
+    });
+    CAMEL.lastIndex = 0;
+  }
 
   /* items: [{ id, label, level }] — level 2 는 첫 단계, 3 은 바로 앞 2 아래의 하위 목록 */
   function listHtml(items) {
     let html = "", open = false;
     items.forEach((it, i) => {
-      const link = `<a class="ui-toc__link" href="#${encodeURIComponent(it.id)}">${esc(it.label)}</a>`;
+      const link = `<a class="ui-toc__link" href="#${encodeURIComponent(it.id)}">${breakable(it.label)}</a>`;
       const sub = (it.level || 2) > 2 && i > 0;
       if (sub && !open) { html = html.replace(/<\/li>$/, ""); html += `<ol class="ui-toc__list">`; open = true; }
       if (!sub && open) { html += "</ol></li>"; open = false; }
@@ -11371,10 +11388,11 @@ window.Armatura = Armatura;
     }
 
     const scrollTarget = nav.getAttribute("data-scroll-target");
-    const scroller = scrollTarget ? document.getElementById(scrollTarget) : nav.closest(".ui-app-shell__main");
+    const scroller = scrollTarget ? document.getElementById(scrollTarget) : nav.closest(".ui-app-shell:not(.ui-app-shell--window) .ui-app-shell__main");
     let links = [], targets = [], current = null, frame = 0;
 
     function collect() {
+      breakLinks(nav);
       links = Array.prototype.slice.call(nav.querySelectorAll(".ui-toc__link"));
       targets = links.map(a => {
         const h = a.getAttribute("href") || "";

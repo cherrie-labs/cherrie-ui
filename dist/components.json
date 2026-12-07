@@ -780,6 +780,7 @@
       "field.css",
       "icon.css",
       "kbd.css",
+      "page.css",
       "segmented.css",
       "stack.css",
       "table.css",
@@ -1784,6 +1785,53 @@
       "trash",
       "warning",
       "warning-circle",
+      "x"
+    ]
+  },
+  "TemplateDocs": {
+    "css": [
+      "00-base.css",
+      "app-shell.css",
+      "breadcrumb.css",
+      "button.css",
+      "code-block.css",
+      "dialog.css",
+      "drawer.css",
+      "icon.css",
+      "page.css",
+      "prose.css",
+      "section-summary.css",
+      "section.css",
+      "sidebar.css",
+      "table-of-contents.css",
+      "table.css",
+      "text.css",
+      "zz-reduced-motion.css"
+    ],
+    "js": [
+      "01-icons.js",
+      "app-shell.js",
+      "code-block.js",
+      "drawer.js",
+      "sidebar.js",
+      "table-of-contents.js"
+    ],
+    "icons": [
+      "arrow-left",
+      "caret-down",
+      "caret-right",
+      "check",
+      "columns",
+      "copy",
+      "file-text",
+      "house",
+      "list",
+      "magnifying-glass",
+      "palette",
+      "sidebar-simple",
+      "squares-four",
+      "text-b",
+      "trash",
       "x"
     ]
   },

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-ui-now="2026-12-04T14:00:00+09:00">
+<html lang="ko" data-density="regular" data-ui-now="2026-12-04T14:00:00+09:00">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,38 +10,31 @@
 <link rel="stylesheet" href="../../../components/bundle.css">
 <link rel="stylesheet" href="assets/app.css">
 </head>
-<body class="ui-root">
-<div class="app-docs" data-page="changelog">
-  <a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
-  <div data-shell="top"></div>
-  <div id="banner"></div>
-  <div class="app-docs__grid">
-    <aside class="app-docs__side" data-shell="side"></aside>
-    <main class="app-docs__main" id="main" tabindex="-1">
-      <div class="app-docs__body">
-        <div data-shell="crumb"></div>
-        <div id="view" class="ui-stack ui-stack--24">
-          <div class="ui-stack ui-stack--16" aria-hidden="true">
-            <span class="ui-skeleton ui-skeleton--title"></span>
-            <span class="ui-skeleton ui-skeleton--text"></span>
-            <span class="ui-skeleton ui-skeleton--text"></span>
-            <span class="ui-skeleton ui-skeleton--block"></span>
-          </div>
-          <span class="ui-sr-only">불러오는 중</span>
-        </div>
-        <div id="pager"></div>
+<body class="ui-root" data-page="changelog">
+<a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
+<div data-shell="top"></div>
+<div id="banner"></div>
+<div class="ui-page-shell">
+  <div class="ui-page-shell__nav" data-shell="side"></div>
+  <main class="ui-page" data-frame="read" id="main" tabindex="-1">
+    <div id="view" class="ui-page__body">
+      <div class="ui-stack ui-stack--block" aria-hidden="true">
+        <span class="ui-skeleton ui-skeleton--title"></span>
+        <span class="ui-skeleton ui-skeleton--text"></span>
+        <span class="ui-skeleton ui-skeleton--text"></span>
+        <span class="ui-skeleton ui-skeleton--block"></span>
       </div>
-    </main>
-    <aside class="app-docs__toc" id="toc"></aside>
-  </div>
+      <span class="ui-sr-only">불러오는 중</span>
+    </div>
+    <aside class="ui-page__aside" hidden><nav class="ui-toc ui-toc--sticky" id="toc" data-ui="toc" aria-label="이 쪽의 목차"><p class="ui-toc__title">이 쪽의 목차</p><ol class="ui-toc__list"></ol></nav></aside>
+  </main>
 </div>
 
 <template id="doc">
-  <div class="ui-heading-group">
-    <p class="ui-heading__eyebrow">변경 기록</p>
-    <h1 class="ui-heading ui-heading--1">변경 기록</h1>
-    <p class="ui-heading__desc" id="cl-desc">버전마다 더한 것, 바꾼 것, 고친 것을 적습니다. 위가 최신입니다.</p>
-  </div>
+  <header class="ui-page-header">
+    <div class="ui-page-header__row"><h1 class="ui-page-header__title">변경 기록</h1></div>
+    <p class="ui-page-header__desc" id="cl-desc">버전마다 더한 것, 바꾼 것, 고친 것을 적습니다. 위가 최신입니다.</p>
+  </header>
 
   <article class="ui-prose">
     <h2 id="versions">버전 기록</h2>

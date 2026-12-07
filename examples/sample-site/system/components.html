@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-density="regular">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,19 +11,22 @@
 <link rel="stylesheet" href="assets/app.css">
 </head>
 <body class="ui-root" data-page="components">
-<a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
-<div data-shell="top"></div>
-<div class="app-frame" data-shell="frame">
-<main id="main" class="app-main" tabindex="-1">
-  <div id="view">
-    <div class="ui-stack ui-stack--24" aria-hidden="true">
-      <span class="ui-skeleton ui-skeleton--title"></span>
-      <span class="ui-skeleton ui-skeleton--text"></span>
-      <div class="ui-grid ui-grid--3 ui-grid--gap-24"><span class="ui-skeleton ui-skeleton--block"></span><span class="ui-skeleton ui-skeleton--block"></span><span class="ui-skeleton ui-skeleton--block"></span></div>
-    </div>
-    <span class="ui-sr-only">불러오는 중</span>
+<div class="ui-app-shell ui-app-shell--window" data-ui="app-shell" data-shell="frame">
+  <a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
+  <div class="ui-app-shell__grid">
+    <main id="main" class="ui-app-shell__main" tabindex="-1">
+      <div class="ui-page" data-frame="content">
+        <div id="view" class="ui-page__body">
+          <div class="ui-stack ui-stack--block" aria-hidden="true">
+            <span class="ui-skeleton ui-skeleton--title"></span>
+            <span class="ui-skeleton ui-skeleton--text"></span>
+            <div class="ui-grid ui-grid--3"><span class="ui-skeleton ui-skeleton--block"></span><span class="ui-skeleton ui-skeleton--block"></span><span class="ui-skeleton ui-skeleton--block"></span></div>
+          </div>
+          <span class="ui-sr-only">불러오는 중</span>
+        </div>
+      </div>
+    </main>
   </div>
-</main>
 </div>
 
 <script src="assets/data.js"></script>
@@ -39,14 +42,14 @@ SystemApp.boot((data, view) => {
   if (state.group !== "all" && !groupLabel[state.group]) state.group = "all";
 
   if (!data.components.length) {
-    view.innerHTML = `<div class="ui-stack ui-stack--32">${header()}${SystemApp.emptyState({ icon: "squares-four", title: "아직 컴포넌트가 없습니다",
+    view.innerHTML = `${header()}${SystemApp.emptyState({ icon: "squares-four", title: "아직 컴포넌트가 없습니다",
   text: "components/<이름>/preview.html 을 만들고 build.py 를 다시 실행하면 이 목록에 보입니다.",
-  action: '<a class="ui-btn ui-btn--secondary" href="tokens.html">토큰 보기</a>' })}</div>`;
+  action: '<a class="ui-btn ui-btn--secondary" href="tokens.html">토큰 보기</a>' })}`;
     return;
   }
 
   function header() {
-    return `<div class="ui-heading-group"><h1 class="ui-heading ui-heading--1">컴포넌트</h1><p class="ui-heading__desc">각 컴포넌트 폴더의 ${code("README.md")} 첫 문단과 ${code("preview.html")}의 분류로 만든 목록입니다. 카드를 누르면 상세 쪽이 열립니다. 상세 쪽은 모든 컴포넌트가 개요부터 변경 기록까지 같은 차례의 절을 씁니다.</p><p class="ui-heading__desc">화면 단위 예시(로그인·설정·목록과 상세)는 <a class="ui-link" href="../index.html">샘플 모음</a>의 사이트를 보세요.</p></div>`;
+    return `<header class="ui-page-header"><div class="ui-page-header__row"><h1 class="ui-page-header__title">컴포넌트</h1></div><p class="ui-page-header__desc">각 컴포넌트 폴더의 ${code("README.md")} 첫 문단과 ${code("preview.html")}의 분류로 만든 목록입니다. 카드를 누르면 상세 쪽이 열립니다. 상세 쪽은 모든 컴포넌트가 개요부터 변경 기록까지 같은 차례의 절을 씁니다.</p><p class="ui-page-header__meta">화면 단위 예시(로그인·설정·목록과 상세)는 <a class="ui-link" href="../index.html">샘플 모음</a>의 사이트를 보세요.</p></header>`;
   }
 
   function matches(c) {
@@ -59,10 +62,10 @@ SystemApp.boot((data, view) => {
 
   function card(c) {
     const detail = SystemApp.frame.componentHref(c.name);
-    return `<article class="ui-card ui-card--interactive ui-card--compact app-comp" aria-labelledby="c-${c.name}"><div class="ui-aspect app-comp__thumb" style="--_ratio: 440 / 275">${SystemApp.thumb(c)}</div><div class="ui-card__head"><h3 class="ui-card__title" id="c-${c.name}"><a class="app-comp__link" href="${detail}">${esc(c.name)}</a></h3></div><div class="ui-card__body"><p class="ui-text ui-text--sm ui-text--muted ui-text--clamp-3" title="${esc(c.summary)}">${c.summary ? inline(c.summary) : "README.md 가 없습니다."}</p></div><div class="ui-card__foot"><span class="ui-text ui-text--sm ui-text--subtle">${SystemApp.usageLine(c)}</span></div></article>`;
+    return `<article class="ui-card ui-card--interactive app-comp" aria-labelledby="c-${c.name}"><div class="ui-aspect app-comp__thumb" style="--_ratio: 440 / 275">${SystemApp.thumb(c)}</div><div class="ui-card__head"><h3 class="ui-card__title" id="c-${c.name}"><a class="app-comp__link" href="${detail}">${esc(c.name)}</a></h3></div><div class="ui-card__body"><p class="ui-text ui-text--sm ui-text--muted ui-text--clamp-3" title="${esc(c.summary)}">${c.summary ? inline(c.summary) : "README.md 가 없습니다."}</p></div><div class="ui-card__foot"><span class="ui-text ui-text--sm ui-text--subtle">${SystemApp.usageLine(c)}</span></div></article>`;
   }
 
-  view.innerHTML = `<div class="ui-stack ui-stack--32">${header()}<div class="ui-stack ui-stack--16"><div class="ui-field app-search"><label class="ui-field__label" for="q">이름이나 설명으로 찾기</label><div class="ui-input-wrap"><i class="ui-icon" data-icon="magnifying-glass"></i><input class="ui-input" id="q" type="search" placeholder="예: 날짜, Dialog" autocomplete="off" value="${esc(state.q)}"></div></div><div class="ui-tag-group" role="group" aria-label="분류로 거르기" id="groups"><button type="button" class="ui-tag ui-tag--filter" data-group="all" aria-pressed="false">전체 ${data.components.length}</button>${data.componentGroups.map(g => `<button type="button" class="ui-tag ui-tag--filter" data-group="${g.id}" aria-pressed="false">${esc(g.label)} ${g.count}</button>`).join("")}</div><div class="ui-cluster ui-cluster--12"><button type="button" class="ui-tag ui-tag--filter" data-unused aria-pressed="false">샘플에서 아직 쓰지 않은 것만 ${unusedCount}</button><p class="ui-text ui-text--sm ui-text--subtle" id="count" role="status"></p></div></div><div id="results" class="ui-stack ui-stack--32"></div></div>`;
+  view.innerHTML = `${header()}<div class="ui-stack ui-stack--block"><div class="ui-field app-search"><label class="ui-field__label" for="q">이름이나 설명으로 찾기</label><div class="ui-input-wrap"><i class="ui-icon" data-icon="magnifying-glass"></i><input class="ui-input" id="q" type="search" placeholder="예: 날짜, Dialog" autocomplete="off" value="${esc(state.q)}"></div></div><div class="ui-tag-group" role="group" aria-label="분류로 거르기" id="groups"><button type="button" class="ui-tag ui-tag--filter" data-group="all" aria-pressed="false">전체 ${data.components.length}</button>${data.componentGroups.map(g => `<button type="button" class="ui-tag ui-tag--filter" data-group="${g.id}" aria-pressed="false">${esc(g.label)} ${g.count}</button>`).join("")}</div><div class="ui-cluster ui-cluster--12"><button type="button" class="ui-tag ui-tag--filter" data-unused aria-pressed="false">샘플에서 아직 쓰지 않은 것만 ${unusedCount}</button><span class="ui-text ui-text--sm ui-text--subtle" id="count" role="status"></span></div></div><div id="results" class="ui-stack ui-stack--section"></div>`;
 
   const results = view.querySelector("#results"), count = view.querySelector("#count"), input = view.querySelector("#q");
 
@@ -89,7 +92,7 @@ SystemApp.boot((data, view) => {
     results.innerHTML = data.componentGroups.map(g => {
       const list = shown.filter(c => c.group === g.id);
       if (!list.length) return "";
-      return `<section class="ui-section" aria-labelledby="g-${g.id}"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h2 class="ui-section__title" id="g-${g.id}">${esc(g.label)}</h2><span class="ui-section__count">${list.length}</span></div></div></div><div class="ui-grid ui-grid--auto ui-grid--gap-16" style="--_min: 240px">${list.map(card).join("")}</div></section>`;
+      return `<section class="ui-section" aria-labelledby="g-${g.id}"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h2 class="ui-section__title" id="g-${g.id}">${esc(g.label)}</h2><span class="ui-section__count">${list.length}</span></div></div></div><div class="ui-grid ui-grid--auto" style="--_min: 240px" data-audit-skip="리듬 밖 값: 같은 줄 카드가 높이를 맞춰 발(ui-card__foot)이 바닥에 붙는다(Card 세로 흐름)">${list.map(card).join("")}</div></section>`;
     }).join("");
   }
 

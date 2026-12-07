@@ -9,7 +9,8 @@
     const i = list.findIndex(b => b.t === "p");
     return i < 0 ? list : list.slice(0, i).concat(list.slice(i + 1));
   }
-  function wrap(head, body) { return `<div class="ui-stack ui-stack--32">${head}${body}</div>`; }
+  /* 쪽 머리 · 첫 절 앞 글 묶음 · 절들. 쪽 틀 본문(ui-page__body)이 덩어리 사이를 gap-section 으로 둔다 */
+  function wrap(head, intro, secs) { return `${head}${S.lead(intro)}${secs}`; }
 
   /* ── 시작하기: USING.md 전부. 「절차」의 소제목(1~4단계)까지 목차에 넣는다 ── */
   function gettingStarted(data, view) {
@@ -17,7 +18,7 @@
     const head = S.pageHead("시작하기", inline(S.firstText(u.intro)));
     const intro = S.blocks(rest(u.intro));
     const secs = u.sections.map(s => S.section(s.id, s.title, S.blocks(s.blocks, { headings: true }))).join("");
-    view.innerHTML = wrap(head, `<p class="ui-text ui-text--sm ui-text--muted">${inline(`원문은 \`USING.md\`의 「${u.title}」이다.`)}</p>${intro}${secs}`);
+    view.innerHTML = wrap(head, `<p class="ui-text ui-text--sm ui-text--muted">${inline(`원문은 \`USING.md\`의 「${u.title}」이다.`)}</p>${intro}`, secs);
   }
 
   /* ── 패턴: 절마다 글 + 이 절에 나오는 부품·화면 견본·샘플 화면 + 이 패턴을 「」로 부르는 부품 ── */
@@ -39,7 +40,7 @@
       templates: p.sections.filter(s => s.templates.length).length,
       samples: p.sections.filter(s => s.samples.length).length
     };
-    view.innerHTML = wrap(head, `${S.blocks(rest(p.intro))}<p class="ui-text ui-text--sm ui-text--muted">${inline(`절 끝의 부품·화면 견본·샘플 화면은 그 절의 글에 이름이나 \`ui-\` 클래스가 나온 것만 모았다. 화면 견본은 ${counts.templates}개 절, 샘플 화면은 ${counts.samples}개 절에 있다. 샘플 사이트는 쓴 패턴을 따로 적지 않는다.`)}</p>${index}${secs}`);
+    view.innerHTML = wrap(head, `${S.blocks(rest(p.intro))}<p class="ui-text ui-text--sm ui-text--muted">${inline(`절 끝의 부품·화면 견본·샘플 화면은 그 절의 글에 이름이나 \`ui-\` 클래스가 나온 것만 모았다. 화면 견본은 ${counts.templates}개 절, 샘플 화면은 ${counts.samples}개 절에 있다. 샘플 사이트는 쓴 패턴을 따로 적지 않는다.`)}</p>${index}`, secs);
   }
 
   /* ── 문구: README 「내용 원칙」 + copy.md. 「쓴다」「쓰지 않는다」「대신」 열이 있는 표만 DoDont 짝으로 그린다 ── */
@@ -55,7 +56,7 @@
     }
     const pairs = c.sections.reduce((n, s) => n + s.blocks.filter(b => b.t === "dodont").reduce((m, b) => m + b.rows.length, 0), 0);
     const secs = c.sections.map(s => S.section(s.id, s.title, S.blocks(s.blocks, { headings: true }))).join("");
-    view.innerHTML = wrap(head, `${S.blocks(rest(c.intro))}<p class="ui-text ui-text--sm ui-text--muted">${inline(`「쓴다」·「대신」과 「쓰지 않는다」를 견준 표 ${pairs}줄은 해야 할 것·하지 말 것 두 칸으로 그렸다. 나머지 표는 \`copy.md\` 그대로다.`)}</p>${first}${secs}`);
+    view.innerHTML = wrap(head, `${S.blocks(rest(c.intro))}<p class="ui-text ui-text--sm ui-text--muted">${inline(`「쓴다」·「대신」과 「쓰지 않는다」를 견준 표 ${pairs}줄은 해야 할 것·하지 말 것 두 칸으로 그렸다. 나머지 표는 \`copy.md\` 그대로다.`)}</p>`, `${first}${secs}`);
   }
 
   /* ── 변경 기록: 판마다 Timeline 한 줄, 판 절 안에 원문 소제목(고칠 것·새로 생긴 것 …) ── */
@@ -67,10 +68,10 @@
       return `<li class="ui-timeline__item${unreleased ? "" : " ui-timeline__item--success"}"${unreleased ? ' aria-current="step"' : ""}><span class="ui-timeline__dot"></span><div class="ui-timeline__body">${v.date ? `<time class="ui-timeline__time" datetime="${esc(v.date)}">${esc(v.date)}</time>` : ""}<p class="ui-timeline__title"><a class="ui-link" href="#${esc(v.id)}">${esc(v.date ? `판 ${v.version}` : v.version)}</a></p>${v.parts.length ? `<p class="ui-timeline__desc">${v.parts.map(p => `${esc(p.title)} ${p.count}`).join(" · ")}</p>` : (S.firstText(v.intro) ? `<p class="ui-timeline__desc">${inline(S.firstText(v.intro))}</p>` : "")}</div></li>`;
     }).join("")}</ol>`;
     const secs = log.sections.map(v => {
-      const parts = v.parts.map(p => `<div class="ui-stack ui-stack--16"><div class="ui-heading-row"><h3 class="ui-heading ui-heading--3" id="${esc(p.id)}">${esc(p.title)}</h3><span class="ui-text ui-text--sm ui-text--subtle ui-text--tabular">${p.count}</span></div>${S.blocks(p.blocks)}</div>`).join("");
+      const parts = v.parts.map(p => `<div class="ui-stack ui-stack--block"><div class="ui-heading-row"><h3 class="ui-heading ui-heading--3" id="${esc(p.id)}">${esc(p.title)}</h3><span class="ui-text ui-text--sm ui-text--subtle ui-text--tabular">${p.count}</span></div>${S.blocks(p.blocks)}</div>`).join("");
       return S.section(v.id, v.date ? `판 ${v.version} · ${v.date}` : v.version, `${S.blocks(v.intro)}${parts}`, { raw: false });
     }).join("");
-    view.innerHTML = wrap(head, `${S.blocks(rest(log.intro))}${line}${secs}`);
+    view.innerHTML = wrap(head, `${S.blocks(rest(log.intro))}${line}`, secs);
   }
 
   /* ── 기여: 저장소 지도 · 변형하고 확장하는 법(README) · 부품 README 의 절(통계) · 미리보기 첫 줄 · SYNC.md ── */
@@ -91,7 +92,7 @@
       S.section("k-readme", "부품 README의 절", `<p class="ui-text ui-text--prose">${inline(`부품 README ${c.readmeTotal}개에서 \`## \` 절 이름을 셌다. 부품 셋 이상이 쓰는 이름만 많은 순으로 둔다.`)}</p>${heads}`),
       S.section("k-preview", "미리보기 첫 줄", preview)
     ].concat(c.sync.sections.map(s => S.section(s.id, s.title, S.blocks(s.blocks, { headings: true }))));
-    view.innerHTML = wrap(head, `${S.blocks(rest(c.sync.intro))}<p class="ui-text ui-text--sm ui-text--muted">${inline("원천: `SYNC.md`, `README.md`의 「저장소 지도」·「변형하고 확장하는 법」, `components/*/README.md`, `components/*/preview.html` 첫 줄.")}</p>${secs.join("")}`);
+    view.innerHTML = wrap(head, `${S.blocks(rest(c.sync.intro))}<p class="ui-text ui-text--sm ui-text--muted">${inline("원천: `SYNC.md`, `README.md`의 「저장소 지도」·「변형하고 확장하는 법」, `components/*/README.md`, `components/*/preview.html` 첫 줄.")}</p>`, secs.join(""));
   }
 
   window.SystemGuides = { gettingStarted, patterns, content, changelog, contributing };

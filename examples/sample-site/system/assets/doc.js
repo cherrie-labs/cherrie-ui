@@ -1,7 +1,7 @@
 /* 안내 쪽(시작하기·기초·패턴·문구·변경 기록·기여)이 함께 쓰는 그리기 조각.
    build.py(guides.py)가 마크다운을 블록 목록으로 바꿔 data.js 의 guides 에 둔다. 여기서는 그 블록을 Armatura 부품 마크업으로 그린다.
      글 덩어리 → Prose(ui-prose) · 코드 → CodeBlock(머리줄 복사) · 표 → Table(600px 미만 감싸개 폭에서 쌓기) · 짝 표 → DoDont
-     이름 복사 → CopyButton · 절 → Section(구분선) + Heading
+     이름 복사 → CopyButton · 쪽 머리 → PageHeader(ui-page-header) · 절 → Section(구분선 절)
    글 속 `부품이름` 은 그 부품 상세로, `patterns.md` 같은 저장소 문서는 이 사이트의 쪽으로 잇는다.
    스크립트 순서: data.js → app.js → doc.js → bundle.js */
 (() => {
@@ -76,7 +76,7 @@
 
   function doDont(b) {
     const item = (kind, label, text) => `<figure class="ui-do-dont__item ui-do-dont__item--${kind}"><figcaption class="ui-do-dont__body"><p class="ui-do-dont__verdict"><i class="ui-icon" data-icon="${kind === "do" ? "check-circle" : "x-circle"}" data-weight="fill"></i>${esc(label)}</p><p class="ui-do-dont__text">${inline(text)}</p></figcaption></figure>`;
-    return `<div class="ui-stack ui-stack--24">${b.rows.map(r => `<div class="ui-stack ui-stack--8">${r.context ? `<p class="ui-text ui-text--sm ui-text--muted">${esc(b.context)} · ${inline(r.context)}</p>` : ""}<div class="ui-do-dont">${item("do", b.doLabel, r.do)}${item("dont", b.dontLabel, r.dont)}</div></div>`).join("")}</div>`;
+    return `<div class="ui-stack ui-stack--block">${b.rows.map(r => `<div class="ui-stack ui-stack--item">${r.context ? `<p class="ui-text ui-text--sm ui-text--muted">${esc(b.context)} · ${inline(r.context)}</p>` : ""}<div class="ui-do-dont">${item("do", b.doLabel, r.do)}${item("dont", b.dontLabel, r.dont)}</div></div>`).join("")}</div>`;
   }
 
   function listHtml(b) {
@@ -106,19 +106,22 @@
     }
   }
 
-  /* 블록 목록: 글 덩어리는 ui-prose 로 묶고, 표·짝 표는 글 폭 밖(본문 폭)으로 꺼낸다 */
+  /* 블록 목록: 글 덩어리는 ui-prose 로 묶고, 표·짝 표는 글 폭 밖(본문 폭)으로 꺼낸다.
+     opts.headings 면 소제목(h3)마다 그 아래 글과 한 묶음(gap-group)으로 싸, 소제목 아래가 위(gap-block)보다 좁다 */
   function blocks(list, opts) {
     const o = opts || {};
     const out = [];
-    let buf = [];
-    const flush = () => { if (buf.length) out.push(`<div class="ui-prose${o.small ? " ui-prose--sm" : ""}">${buf.join("")}</div>`); buf = []; };
+    let buf = [], group = null;
+    const push = html => { if (group) group.push(html); else out.push(html); };
+    const flush = () => { if (buf.length) push(`<div class="ui-prose${o.small ? " ui-prose--sm" : ""}">${buf.join("")}</div>`); buf = []; };
+    const close = () => { flush(); if (group) out.push(`<div class="ui-stack ui-stack--group">${group.join("")}</div>`); group = null; };
     (list || []).forEach(b => {
-      if (b.t === "table") { flush(); out.push(table(b.head, b.rows)); }
-      else if (b.t === "dodont") { flush(); out.push(doDont(b)); }
-      else if (b.t === "h" && b.level <= 3 && o.headings) { flush(); out.push(`<h3 class="ui-heading ui-heading--3"${b.id ? ` id="${esc(b.id)}"` : ""}>${inline(b.text)}</h3>`); }
+      if (b.t === "table") { flush(); push(table(b.head, b.rows)); }
+      else if (b.t === "dodont") { flush(); push(doDont(b)); }
+      else if (b.t === "h" && b.level <= 3 && o.headings) { close(); group = [`<h3 class="ui-heading ui-heading--3"${b.id ? ` id="${esc(b.id)}"` : ""}>${inline(b.text)}</h3>`]; }
       else buf.push(proseOne(b));
     });
-    flush();
+    close();
     return out.join("");
   }
 
@@ -135,14 +138,21 @@
     return firstText(list);
   }
 
-  function pageHead(title, desc, extra) {
-    return `<div class="ui-heading-group"><h1 class="ui-heading ui-heading--1">${esc(title)}</h1>${desc ? `<p class="ui-heading__desc">${desc}</p>` : ""}${extra || ""}</div>`;
+  /* 쪽 머리(PageHeader): 제목 · 설명(copy-lead) · 메타 줄. 쪽 틀(app.js)이 이 머리를 쪽 틀의 첫 자식으로 옮긴다.
+     opts.label 은 1번 자리(작은 라벨), opts.crumb 는 경로(Breadcrumb) 마크업이다. 둘 중 하나만 둔다 */
+  function pageHead(title, desc, extra, opts) {
+    const o = opts || {};
+    const top = o.crumb || (o.label ? `<p class="ui-page-header__label">${esc(o.label)}</p>` : "");
+    return `<header class="ui-page-header">${top}<div class="ui-page-header__row"><h1 class="ui-page-header__title">${o.rawTitle ? title : esc(title)}</h1>${o.badge || ""}</div>${desc ? `<p class="ui-page-header__desc">${desc}</p>` : ""}${extra ? `<div class="ui-page-header__meta">${extra}</div>` : ""}</header>`;
   }
 
+  /* 절(Section, 구분선 절): 절 제목 + 개수 + 설명, 그 아래 본문 덩어리. 제목 아래는 gap-block, 절 사이는 쪽 틀의 gap-section 이다 */
   function section(id, title, body, opts) {
     const o = opts || {};
-    return `<section class="ui-section ui-section--divided ui-stack ui-stack--24" aria-labelledby="${esc(id)}"><div class="ui-heading-group"><div class="ui-heading-row"><h2 class="ui-heading ui-heading--2" id="${esc(id)}">${o.raw ? title : inline(title)}</h2>${o.count != null ? `<span class="ui-text ui-text--sm ui-text--subtle ui-text--tabular">${o.count}개</span>` : ""}</div>${o.desc ? `<p class="ui-heading__desc">${o.desc}</p>` : ""}</div>${body}</section>`;
+    return `<section class="ui-section ui-section--divided" aria-labelledby="${esc(id)}"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h2 class="ui-section__title" id="${esc(id)}">${o.raw ? title : inline(title)}</h2>${o.count != null ? `<span class="ui-section__count">${o.count}개</span>` : ""}</div>${o.desc ? `<p class="ui-section__desc">${o.desc}</p>` : ""}</div></div>${body}</section>`;
   }
+  /* 쪽 머리 아래, 첫 절 앞의 글 덩어리 묶음(절 안 간격 gap-block) */
+  function lead(html) { return html ? `<div class="ui-stack ui-stack--block">${html}</div>` : ""; }
 
   /* 이름 옆 복사 단추(CopyButton). 보이는 글자와 복사되는 글자의 꼴은 쪽 안에서 하나로 맞춘다 */
   function copyName(display, copy, opts) {
@@ -154,5 +164,5 @@
     return `<span class="ui-cluster ui-cluster--4 app-comp-links">${names.map(n => `<a class="ui-link" href="${esc(A.frame.componentHref(n))}">${esc(n)}</a>`).join('<span aria-hidden="true">·</span>')}</span>`;
   }
 
-  window.SystemDoc = { inline, plain, leadText, blocks, table, codeBlock, doDont, pageHead, section, copyName, compLinks, firstText, DOC_PAGES };
+  window.SystemDoc = { inline, plain, leadText, blocks, table, codeBlock, doDont, pageHead, section, lead, copyName, compLinks, firstText, DOC_PAGES };
 })();
