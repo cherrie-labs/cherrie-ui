@@ -10,7 +10,7 @@
      <div class="ui-app-shell ui-app-shell--window" data-ui="app-shell" data-shell="frame">
        <a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
        <div class="ui-app-shell__grid"><main id="main" class="ui-app-shell__main" tabindex="-1">
-         <div class="ui-page" data-frame="read"><div id="view" class="ui-page__body">…불러오는 중…</div></div>
+         <div class="ui-page" data-frame="read" data-width="fill"><div id="view" class="ui-page__body">…불러오는 중…</div></div>
        </main></div></div>
      <script src="assets/data.js"></script><script src="assets/app.js"></script><script src="../../../components/bundle.js"></script>
      <script>SystemApp.boot((data, view) => { view.innerHTML = …; });</script>
@@ -98,20 +98,37 @@
   }
   const ORDER = order();
 
+  /* 왼쪽 탐색 항목 앞 아이콘(Phosphor). 쪽은 key, 컴포넌트 묶음은 묶음 id 로 고른다. 없는 항목은 아이콘 없이 둔다 */
+  function icon(name) { return `<i class="ui-icon" data-icon="${name}"></i>`; }
+  const NAV_ICON = {
+    "index": icon("house"), "getting-started": icon("rocket-launch"), "principles": icon("compass"),
+    "tokens": icon("brackets-curly"), "foundations-color": icon("palette"), "foundations-type": icon("text-aa"),
+    "foundations-space": icon("ruler"), "foundations-radius": icon("bounding-box"), "foundations-shadow": icon("cards"),
+    "foundations-motion": icon("wave-sine"), "foundations-icons": icon("shapes"), "foundations-layout": icon("layout"),
+    "foundations-accessibility": icon("person-arms-spread"), "components": icon("squares-four"),
+    "patterns": icon("puzzle-piece"), "content": icon("chat-text"), "changelog": icon("clock-counter-clockwise"),
+    "contributing": icon("git-pull-request"),
+  };
+  const GROUP_ICON = {
+    Foundations: icon("cube"), Layout: icon("columns"), Navigation: icon("signpost"), Actions: icon("cursor-click"),
+    Forms: icon("textbox"), Feedback: icon("bell"), Overlays: icon("stack"), Data: icon("table"),
+    Content: icon("article"), Identity: icon("user-circle"),
+  };
+
   /* 왼쪽 탐색과 휴대폰 메뉴가 같은 마크업을 쓴다. 접히는 묶음의 id 가 겹치지 않게 prefix 를 붙인다 */
   function tree(prefix) {
     if (!D || !D.nav) return "";
     const cur = k => k === currentKey ? ' aria-current="page"' : "";
     const curComp = D.components.find(c => `component:${c.name}` === currentKey) || null;
     return D.nav.groups.map(g => {
-      const items = g.items.filter(i => i.exists).map(i => `<li><a class="ui-sidebar__item" href="${esc(href(i.href))}"${cur(i.key)}><span class="ui-sidebar__label">${esc(i.label)}</span></a></li>`);
+      const items = g.items.filter(i => i.exists).map(i => `<li><a class="ui-sidebar__item" href="${esc(href(i.href))}"${cur(i.key)}>${NAV_ICON[i.key] || ""}<span class="ui-sidebar__label">${esc(i.label)}</span></a></li>`);
       if (g.components) {
         D.componentGroups.forEach(cg => {
           const list = D.components.filter(c => c.group === cg.id);
           if (!list.length) return;
           const id = `${prefix}-cg-${cg.id}`;
           const open = !!(curComp && curComp.group === cg.id);
-          items.push(`<li><button type="button" class="ui-sidebar__item" aria-expanded="${open}" aria-controls="${id}"><span class="ui-sidebar__label">${esc(cg.label)}</span><span class="ui-sidebar__count">${list.length}</span><span class="ui-sidebar__chevron" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span></button><ul class="ui-sidebar__sub" id="${id}"${open ? "" : " hidden"}>${list.map(c => `<li><a class="ui-sidebar__sublink" href="${esc(componentHref(c.name))}"${cur(`component:${c.name}`)}>${esc(c.name)}</a></li>`).join("")}</ul></li>`);
+          items.push(`<li><button type="button" class="ui-sidebar__item" aria-expanded="${open}" aria-controls="${id}">${GROUP_ICON[cg.id] || ""}<span class="ui-sidebar__label">${esc(cg.label)}</span><span class="ui-sidebar__count">${list.length}</span><span class="ui-sidebar__chevron" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span></button><ul class="ui-sidebar__sub" id="${id}"${open ? "" : " hidden"}>${list.map(c => `<li><a class="ui-sidebar__sublink" href="${esc(componentHref(c.name))}"${cur(`component:${c.name}`)}>${esc(c.name)}</a></li>`).join("")}</ul></li>`);
         });
       }
       if (!items.length) return "";

@@ -58,6 +58,7 @@
 - **앱 틀 안.** `.ui-app-shell__main > .ui-page`는 여백이 0이다. 앱 틀 본문이 같은 식으로 여백을 이미 준다. 쪽 틀은 배치(`gap-section`, `read` 격자)만 준다.
 - **큰 덩어리 사이.** 쪽 머리 ↔ 첫 덩어리, 절 ↔ 절은 `gap-section`이다. 쪽 머리는 아래 여백을 갖지 않는다. `ui-page__body`도 자식 사이를 `gap-section`으로 둔다.
 - **폭.** `.ui-page[data-width="full"]`은 그 쪽만 `content-max`를 없앤다. 열이 7개 이상인 업무 목록 쪽에 단다. 겉 틀의 막대도 함께 넓어진다. 앱 틀 안에서는 본문과 상단 막대의 좌우 여백이 모두 `page-gutter` 하나가 되고, `TopNav` 사이트에서는 쪽 틀과 같은 부모 아래의 `TopNav` 안쪽 여백이 `page-gutter`가 된다. 그래서 1920px에서도 막대 제목·상표와 쪽 제목이 같은 x에서 시작한다. 사이트 전체가 읽는 사이트면 `<html data-width="read">`를 단다(`content-max`가 `read-max`가 된다).
+- **채우는 읽는 쪽.** `.ui-page[data-frame="read"][data-width="fill"]`은 `content-max`를 그대로 가운데에 두고, 그 안에서 본문 칸이 `measure`에서 멈추지 않고 남는 폭을 받는다. 목차는 본문 폭 오른쪽 끝에 붙어 넓은 화면에서도 좌우 여백이 같다. 표·코드·견본이 많은 문서 사이트(system)에 단다. 문단(`ui-text--prose`·쪽 머리 설명·`ui-prose`)은 여전히 `measure`에서 멈춘다.
 - **밀도.** 쪽 여백(`page-pad-*`·`page-gutter`)은 `<html>`과 `.ui-page`의 `data-density`만 따른다. 쪽 안의 상자에 단 `data-density`(섬)는 쪽 여백을 바꾸지 않는다.
 - **폼 폭.** 쪽 틀 안의 한 열 `FormLayout`은 글 끝선(`measure`)에서 멈춘다. 두 열 줄(`__row`)이 섞인 폼도 한 열 폼이다(두 칸이 680 안에 들어간다). 라벨이 왼쪽에 서는 폼(`ui-form-layout--horizontal`), 세 열 줄(`__row--3`)이 있는 폼, 카드 안 폼은 놓인 상자 폭을 그대로 쓴다. 쪽 틀 밖의 폼도 놓인 상자 폭이다.
 - **가로 flex 안.** 쪽 틀은 `inline-size` 컨테이너라 안 내용으로 폭을 정하지 못한다. 그래서 `flex: 1 1 auto`로 남는 폭을 받는다. 제품이 짠 가로 flex 줄(사이드바 + 쪽)에 `ui-page`를 놓아도 0 폭이 되지 않는다. 세로 flex 줄(바닥글을 아래로 미는 `body`) 안에서는 쪽 틀이 남는 높이를 받아 바닥글이 화면 아래에 붙는다.
