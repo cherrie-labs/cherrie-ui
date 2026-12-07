@@ -623,7 +623,8 @@ export function auditPage(options = {}) {
   // 6. 상자 안 글자 시작
   (() => {
     const name = '상자 안 글자 시작'; count(name);
-    const boxes = firstColumn.filter(el => el.matches('.ui-card, .ui-table-wrap, .ui-datatable') && !skipFor(el, name) && !(narrow && fullBleed(el)));
+    // 상품 카드는 테두리·바탕·여백이 없어 상자가 아니다(글자가 사진 왼쪽 끝에서 시작한다)
+    const boxes = firstColumn.filter(el => el.matches('.ui-card:not(.ui-card--product), .ui-table-wrap, .ui-datatable') && !skipFor(el, name) && !(narrow && fullBleed(el)));
     const groups = new Map();
     for (const el of boxes) { const k = Math.round(rect(el).left); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(el); }
     for (const list of groups.values()) {
