@@ -11,6 +11,11 @@
   @media (max-width: 599.98px) { .pv-photos { --_min: 150px; } }
   /* 크게 보기: 사진 전체가 보이게 잘라 내지 않는다(AspectRatio 「해야 할 것」의 contain) */
   .pv-view img { object-fit: contain; }
+  /* 크게 보기 높이: 화면이 낮으면 사진 칸이 줄어 머리(제목·닫기)와 바닥 단추가 함께 보인다.
+     상자 최대 높이 안에서 몸 줄(1fr)만 줄고, 사진 칸은 4:3 높이에서 줄어든 줄 높이까지 내려간다 */
+  #gl-viewer .ui-dialog { grid-template-rows: auto minmax(0, 1fr) auto; }
+  #gl-viewer .ui-dialog__body { min-height: 0; }
+  .pv-view { flex: 0 1 auto; min-height: var(--space-96); }
 </style></head>
 <body class="ui-root">
 <a class="ui-app-shell__skip" href="#gl-main">본문으로 건너뛰기</a>
@@ -46,7 +51,7 @@
 <main class="ui-page" id="gl-main" tabindex="-1">
   <header class="ui-page-header">
     <div class="ui-page-header__row"><h1 class="ui-page-header__title">사진</h1></div>
-    <p class="ui-page-header__desc" id="gl-desc">샘플 사이트가 함께 쓰는 사진입니다. 사진을 누르면 크게 보고, 화살표 키로 앞뒤 사진을 넘깁니다.</p>
+    <p class="ui-page-header__desc" id="gl-desc">팀이 올린 사진을 분류별로 모았습니다. 사진을 누르면 크게 보고, 화살표 키로 앞뒤 사진을 넘깁니다.</p>
   </header>
 
   <div class="ui-stack ui-stack--block">
@@ -70,12 +75,13 @@
     </div>
     <div class="ui-dialog__foot">
       <button type="button" class="ui-btn ui-btn--secondary" id="gl-prev"><i class="ui-icon" data-icon="arrow-left"></i>이전 사진</button>
-      <button type="button" class="ui-btn ui-btn--secondary" id="gl-next">다음 사진<i class="ui-icon" data-icon="arrow-right"></i></button>
+      <button type="button" class="ui-btn ui-btn--secondary" id="gl-next" data-autofocus>다음 사진<i class="ui-icon" data-icon="arrow-right"></i></button>
     </div>
   </div>
 </dialog>
 
-<!-- 사진 목록은 샘플 사이트 공용 사진(examples/sample-site/shared/images.js)에서 읽는다. 제품은 자기 사진 목록으로 바꾼다 -->
+<!-- 사진 목록은 샘플 사이트 공용 사진(examples/sample-site/shared/images.js)에서 읽는다. 제품은 자기 사진 목록으로 바꾼다.
+     그 파일이 없는 곳에서 열면 사진이 0장이라 「아직 올린 사진이 없습니다」 빈 상태가 보인다 -->
 <script src="../../examples/sample-site/shared/images.js"></script>
 <script>
 (() => {
@@ -117,11 +123,11 @@
 
     function render() {
       if (!all.length) {
-        grid.outerHTML = '<section class="ui-empty"><div class="ui-empty__mark"><i class="ui-icon" data-icon="image" aria-hidden="true"></i></div><h2 class="ui-empty__title">사진을 불러오지 못했습니다</h2><p class="ui-empty__text">사진 목록 파일이 없는 곳에서 열었습니다. 저장소에서 열면 공용 사진이 보입니다.</p></section>';
+        grid.outerHTML = '<section class="ui-empty"><div class="ui-empty__mark"><i class="ui-icon" data-icon="image" aria-hidden="true"></i></div><h2 class="ui-empty__title">아직 올린 사진이 없습니다</h2><p class="ui-empty__text">처음 올린 사진이 이 자리에 보입니다.</p><div class="ui-empty__actions"><button type="button" class="ui-btn ui-btn--primary"><i class="ui-icon" data-icon="upload-simple"></i>사진 올리기</button></div></section>';
         return;
       }
       grid.innerHTML = shown.map((p, i) =>
-        `<li><a class="ui-card ui-card--product ui-card--interactive" href="#${p.id}" data-index="${i}"><span class="ui-aspect"><img src="${esc(p.src)}" alt="" loading="lazy"></span><span class="ui-card__title">${esc(p.alt)}</span><span class="ui-card__body">${esc(p.groupLabel)}</span></a></li>`).join("");
+        `<li><a class="ui-card ui-card--product ui-card--interactive" id="${p.id}" href="#${p.id}" data-index="${i}"><span class="ui-aspect"><img src="${esc(p.src)}" alt="" loading="lazy"></span><span class="ui-card__title">${esc(p.alt)}</span><span class="ui-card__body">${esc(p.groupLabel)}</span></a></li>`).join("");
       $("gl-count").textContent = `사진 ${shown.length}장`;
     }
 
@@ -132,6 +138,24 @@
       $("gl-v-photo").innerHTML = `<img src="${esc(p.src)}" alt="${esc(p.alt)}">`;
       $("gl-v-meta").textContent = `${p.groupLabel} · ${current + 1} / ${shown.length}`;
       $("gl-prev").disabled = $("gl-next").disabled = shown.length < 2;
+      /* 주소를 보는 사진에 맞춘다. 이 주소로 다시 들어오면 같은 사진이 크게 열린다 */
+      history.replaceState(null, "", `#${p.id}`);
+    }
+
+    /* 주소의 사진 id 로 크게 보기를 연다. 지금 거르기에 없는 사진이면 「전체」 목록에서 찾는다 */
+    function openFromHash() {
+      const id = decodeURIComponent(location.hash.slice(1));
+      if (!id || $("gl-viewer").open) return;
+      let i = shown.findIndex(p => p.id === id);
+      if (i < 0 && all.some(p => p.id === id)) {
+        Armatura.segmented.set(filter, "all");
+        shown = all;
+        render();
+        i = shown.findIndex(p => p.id === id);
+      }
+      if (i < 0) return;
+      show(i);
+      Armatura.dialog.open("gl-viewer");
     }
 
     grid.addEventListener("click", e => {
@@ -149,15 +173,18 @@
     });
     /* 닫으면 보던 사진의 칸으로 포커스를 돌려준다(목록이 다시 그려졌을 수 있어 번호로 찾는다) */
     $("gl-viewer").addEventListener("ui-dialog:close", () => {
+      history.replaceState(null, "", location.pathname + location.search);
       const a = grid.querySelector(`a[data-index="${current}"]`);
       if (a) a.focus();
     });
+    window.addEventListener("hashchange", openFromHash);
     filter.addEventListener("ui-segmented:change", e => {
       const key = e.detail.value;
       shown = key === "all" ? all : all.filter(p => p.group === key);
       render();
     });
     render();
+    openFromHash();
   }
   if (window.Armatura && document.readyState !== "loading") start(); else window.addEventListener("DOMContentLoaded", start);
 })();

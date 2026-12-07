@@ -59,7 +59,7 @@
   <div class="ui-page__body">
     <figure class="pv-figure">
       <div class="ui-aspect ui-aspect--16-9" id="ar-cover" role="img" aria-label="표지 사진 자리"><span class="ui-aspect__placeholder"><i class="ui-icon" data-icon="image"></i><span>표지 사진 자리</span></span></div>
-      <figcaption class="ui-text ui-text--sm ui-text--subtle">표지 사진은 샘플 사이트 공용 사진입니다.</figcaption>
+      <figcaption class="ui-text ui-text--sm ui-text--subtle">펼쳐 놓은 두꺼운 책</figcaption>
     </figure>
 
     <article class="ui-prose" aria-labelledby="ar-title">
@@ -122,7 +122,8 @@
     </nav>
   </div>
 
-  <aside class="ui-page__aside" aria-label="이 글 목차">
+  <!-- 랜드마크 이름은 안의 nav 가 갖는다. aside 에도 같은 이름을 달면 랜드마크 목록에 「이 글 목차」가 두 번 나온다 -->
+  <aside class="ui-page__aside">
     <nav class="ui-toc ui-toc--sticky" data-ui="toc" aria-label="이 글 목차">
       <p class="ui-toc__title">목차</p>
       <ol class="ui-toc__list">
@@ -136,7 +137,8 @@
   </aside>
 </main>
 
-<!-- 표지 사진은 샘플 사이트 공용 사진(examples/sample-site/shared/images.js)에서 읽는다. 없으면 자리 표시가 남는다 -->
+<!-- 표지 사진은 샘플 사이트 공용 사진(examples/sample-site/shared/images.js)에서 읽는다. 없으면 자리 표시가 남는다.
+     설명 줄(figcaption)이 사진 내용을 말하므로 사진의 alt 는 비운다. 제품은 사진과 설명 줄을 함께 바꾼다 -->
 <script src="../../examples/sample-site/shared/images.js"></script>
 <script>
 (() => {
@@ -145,7 +147,7 @@
   const box = document.getElementById("ar-cover");
   box.removeAttribute("role"); box.removeAttribute("aria-label");
   const img = document.createElement("img");
-  img.src = pic.src; img.alt = pic.alt;
+  img.src = pic.src; img.alt = "";
   box.replaceChildren(img);
 })();
 </script>

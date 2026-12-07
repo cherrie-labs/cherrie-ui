@@ -66,6 +66,9 @@
         </div>
       </div>
     </header>
+    <!-- 카드 제목(h3) 위 단계: 세 칸은 눈으로는 쪽 머리 아래 바로 오지만, 제목 단계는 h1 → h2 → h3 로 잇는다 -->
+    <h2 class="ui-sr-only" id="pr-plans-title">요금제 세 가지</h2>
+    <p class="ui-sr-only" id="pr-billing-live" aria-live="polite"></p>
     <div class="ui-grid ui-grid--3" id="pr-plans">
       <article class="ui-card" aria-labelledby="pr-free">
         <div class="ui-card__head"><h3 class="ui-card__title" id="pr-free">무료</h3></div>
@@ -124,9 +127,10 @@
   <!-- 3. 자주 묻는 질문: 왼쪽 4칸 제목, 오른쪽 8칸 아코디언 -->
   <section class="ui-band ui-band--subtle" aria-labelledby="pr-faq-title">
     <div class="ui-grid ui-grid--12 ui-grid--gap-section ui-grid--top">
-      <header class="ui-grid__span-4 ui-page-header">
-        <div class="ui-page-header__row"><h2 class="ui-page-header__title" id="pr-faq-title">자주 묻는 질문</h2></div>
-        <p class="ui-page-header__desc">여기 없는 질문은 도움말의 문의하기로 남겨 주세요.</p>
+      <!-- 띠 제목은 비교표 띠와 같은 절 제목(Section)이다. 쪽 제목(h1)만 쪽 머리 크기다 -->
+      <header class="ui-grid__span-4 ui-section__heading">
+        <div class="ui-section__titleline"><h2 class="ui-section__title" id="pr-faq-title">자주 묻는 질문</h2></div>
+        <p class="ui-section__desc">여기 없는 질문은 도움말의 문의하기로 남겨 주세요.</p>
       </header>
       <div class="ui-grid__span-8">
         <div class="ui-accordion">
@@ -160,11 +164,21 @@
 (() => {
   function start() {
     const billing = document.getElementById("pr-billing");
-    /* 결제 주기: 요금 숫자와 그 아래 설명을 data-month·data-year 값으로 바꾼다 */
+    /* 결제 주기: 요금 숫자와 그 아래 설명을 data-month·data-year 값으로 바꾼다.
+       눈으로는 숫자만 바뀌므로, 낭독기에는 바뀐 요금을 「연간 결제: 팀 8,000원(사람당 · 월). 1년 치 …」로 알린다 */
+    const live = document.getElementById("pr-billing-live");
     billing.addEventListener("ui-segmented:change", e => {
       const key = e.detail.value === "year" ? "year" : "month";
       document.querySelectorAll("#pr-plans [data-month]").forEach(el => { el.textContent = el.dataset[key]; });
       document.querySelectorAll("#pr-plans [data-note-month]").forEach(el => { el.textContent = el.dataset[key === "year" ? "noteYear" : "noteMonth"]; });
+      const label = billing.querySelector(".ui-segmented__input:checked + span").textContent;
+      const changed = [...document.querySelectorAll("#pr-plans [data-month]")].map(price => {
+        const card = price.closest(".ui-card");
+        const unit = price.nextElementSibling ? `(${price.nextElementSibling.textContent})` : "";
+        const note = card.querySelector("[data-note-month]");
+        return `${card.querySelector(".ui-card__title").textContent} ${price.textContent}${unit}.${note ? " " + note.textContent : ""}`;
+      });
+      live.textContent = `${label}: ${changed.join(" ")}`;
     });
     /* 표 밀기 안내는 표가 칸보다 넓을 때만 보인다 */
     const wrap = document.getElementById("pr-compare"), hint = document.getElementById("pr-compare-hint");

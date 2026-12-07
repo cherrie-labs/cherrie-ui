@@ -48,7 +48,7 @@ Armatura.toc.fromHeadings(toc, document.getElementById("view"));
 
 ## 행동
 
-- `data-ui="toc"`가 링크의 `#id`가 가리키는 요소를 찾아, 스크롤할 때마다 기준선을 지난 마지막 절을 지금 절로 고른다. 기준선은 `data-offset`(px), 없으면 문서의 `scroll-padding-top` + 8px다. `TopNav`가 있는 문서는 `scroll-padding-top`이 `--bar`라 따로 줄 것이 없다.
+- `data-ui="toc"`가 링크의 `#id`가 가리키는 요소를 찾아, 스크롤할 때마다 기준선을 지난 마지막 절을 지금 절로 고른다. 기준선은 `data-offset`(px), 없으면 문서의 `scroll-padding-top` + 8px에 절 제목의 `scroll-margin-top`을 더한 선이다. 목차 링크로 간 제목이 멈추는 자리와 같아, 누른 절이 곧바로 지금 절이 된다. `TopNav`가 있는 문서는 `scroll-padding-top`이 `--bar`라 따로 줄 것이 없다.
 - 쪽 끝까지 내려오면 화면 안에 들어온 마지막 절을 고른다. 마지막 절이 짧아도 목차의 마지막 항목이 켜진다.
 - 창이 아니라 상자 안에서 스크롤하면 `data-scroll-target="상자 id"`를 단다. 앱 틀 본문(`ui-app-shell__main`) 안의 목차는 따로 달지 않아도 본문을 스크롤 상자로 쓴다.
 - 지금 절이 바뀌면 `ui-toc:change`(`detail.id`, `detail.link`)가 오른다.

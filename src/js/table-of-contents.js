@@ -4,7 +4,8 @@
    링크의 #id 가 가리키는 절을 보고, 화면 위쪽 기준선을 지난 마지막 절의 링크에 aria-current="location" 을 단다.
    data-fold="1200" 이면 화면 폭이 그 값보다 좁을 때 접힌다(data-folded). ui-toc--fold 는 늘 접힌다.
    읽는 쪽 틀의 옆 칸(.ui-page__aside) 안에 있으면 쪽 틀이 정한 대로 접힌다: 쪽 안쪽 폭이 896px 미만이면 옆 칸의 --_folded 가 1 이다(page.css).
-   기준선은 data-offset(px), 없으면 스크롤 상자의 scroll-padding-top + 8px.
+   기준선은 data-offset(px), 없으면 스크롤 상자의 scroll-padding-top + 8px 에 절 제목의 scroll-margin-top 을 더한 선이다.
+   목차 링크로 간 제목은 scroll-padding-top + scroll-margin-top 자리에 멈추므로, 더하지 않으면 방금 간 절이 아직 지나지 않은 절로 읽힌다.
    스크롤 상자는 data-scroll-target(id), 없으면 감싸는 앱 틀 본문(.ui-app-shell__main), 그것도 없으면 창.
    창이 스크롤하는 앱 틀(ui-app-shell--window) 안에서는 창이다.
    목차 링크 이름의 낙타 표기 경계(소문자 → 대문자)에 <wbr> 을 넣어, 긴 함수 이름이 낱말 경계에서 꺾인다. */
@@ -85,7 +86,7 @@
 
     const scrollTarget = nav.getAttribute("data-scroll-target");
     const scroller = scrollTarget ? document.getElementById(scrollTarget) : nav.closest(".ui-app-shell:not(.ui-app-shell--window) .ui-app-shell__main");
-    let links = [], targets = [], current = null, frame = 0;
+    let links = [], targets = [], margins = [], current = null, frame = 0;
 
     function collect() {
       breakLinks(nav);
@@ -94,6 +95,13 @@
         const h = a.getAttribute("href") || "";
         if (h.charAt(0) !== "#") return null;
         try { return document.getElementById(decodeURIComponent(h.slice(1))); } catch (e) { return null; }
+      });
+      /* 제목마다 scroll-margin-top(ui-prose 제목은 24px). data-offset 을 적은 목차는 그 값을 그대로 기준선으로 쓴다 */
+      const fixed = !isNaN(parseFloat(nav.getAttribute("data-offset")));
+      margins = targets.map(t => {
+        if (!t || fixed) return 0;
+        const m = parseFloat(getComputedStyle(t).scrollMarginTop);
+        return isNaN(m) ? 0 : m;
       });
     }
     function offset() {
@@ -130,7 +138,7 @@
         if (!t) return;
         const y = t.getBoundingClientRect().top;
         /* 끝까지 내려왔으면 화면 안에 들어온 마지막 절, 아니면 기준선을 지난 마지막 절 */
-        if (atEnd ? y < top + view : y <= line + 1) pick = i;
+        if (atEnd ? y < top + view : y <= line + margins[i] + 1) pick = i;
       });
       if (pick < 0) pick = targets.findIndex(Boolean);
       setCurrent(pick >= 0 ? links[pick] : null);

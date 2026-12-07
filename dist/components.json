@@ -2051,6 +2051,7 @@
     "js": [
       "dialog.js",
       "mobile-nav.js",
+      "segmented.js",
       "top-nav.js"
     ],
     "icons": [
