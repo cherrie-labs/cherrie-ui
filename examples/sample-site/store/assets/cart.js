@@ -2,7 +2,7 @@
 App.boot((data, view) => {
   const esc = App.esc, won = App.won, F = Armatura.format;
 
-  view.innerHTML = `<div class="ui-stack ui-stack--24"><div class="ui-heading-group"><div class="ui-heading-row"><h1 class="ui-heading ui-heading--1">장바구니</h1><span class="ui-badge" id="head-count"></span></div><p class="ui-heading__desc">${esc(App.shipNote(data))}</p></div><div id="cart-body"></div></div>`;
+  view.innerHTML = `<div class="ui-stack ui-stack--block"><div class="ui-heading-group"><div class="ui-heading-row"><h1 class="ui-heading ui-heading--1">장바구니</h1><span class="ui-badge" id="head-count"></span></div><p class="ui-heading__desc">${esc(App.shipNote(data))}</p></div><div id="cart-body"></div></div>`;
   const body = document.getElementById("cart-body");
 
   function lines() { return App.readCart(); }
@@ -19,7 +19,7 @@ App.boot((data, view) => {
       return;
     }
     const sold = t.infos.filter(i => i.soldOut);
-    body.innerHTML = `<div class="ui-grid ui-grid--12 ui-grid--gap-32 ui-grid--top"><section class="ui-grid__span-8 ui-stack ui-stack--16" aria-labelledby="lines-t"><h2 class="ui-sr-only" id="lines-t">담은 상품</h2>${sold.length ? `<div class="ui-alert ui-alert--warning" role="status"><i class="ui-icon" data-icon="warning"></i><div class="ui-alert__body"><div class="ui-alert__title">품절된 상품 ${sold.length}개는 주문에 넣지 않습니다</div><div class="ui-alert__text">${esc(sold.map(i => i.product.name + (i.product.multi ? ` · ${i.option.label}` : "")).join(", "))}은(는) 담은 뒤에 다 팔렸습니다. 빼거나 그대로 두어도 주문 금액에는 들어가지 않습니다.</div><div class="ui-alert__actions"><button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="drop-sold">품절 상품 빼기</button></div></div></div>` : ""}<ul class="app-lines">${t.infos.map(lineHtml).join("")}</ul><div><a class="ui-btn ui-btn--text" href="index.html"><i class="ui-icon" data-icon="arrow-left"></i>쇼핑 계속하기</a></div></section><aside class="ui-grid__span-4 app-summary" aria-labelledby="sum-t" id="summary"></aside></div>`;
+    body.innerHTML = `<div class="ui-grid ui-grid--12 ui-grid--gap-section ui-grid--top"><section class="ui-grid__span-8 ui-stack ui-stack--group" aria-labelledby="lines-t"><h2 class="ui-sr-only" id="lines-t">담은 상품</h2>${sold.length ? `<div class="ui-alert ui-alert--warning" role="status"><i class="ui-icon" data-icon="warning"></i><div class="ui-alert__body"><div class="ui-alert__title">품절된 상품 ${sold.length}개는 주문에 넣지 않습니다</div><div class="ui-alert__text">${esc(sold.map(i => i.product.name + (i.product.multi ? ` · ${i.option.label}` : "")).join(", "))}은(는) 담은 뒤에 다 팔렸습니다. 빼거나 그대로 두어도 주문 금액에는 들어가지 않습니다.</div><div class="ui-alert__actions"><button type="button" class="ui-btn ui-btn--secondary" id="drop-sold">품절 상품 빼기</button></div></div></div>` : ""}<ul class="app-lines">${t.infos.map(lineHtml).join("")}</ul><div><a class="ui-btn ui-btn--text" href="index.html"><i class="ui-icon" data-icon="arrow-left"></i>쇼핑 계속하기</a></div></section><aside class="ui-grid__span-4 app-summary" aria-labelledby="sum-t" id="summary"></aside></div>`;
     summary();
     App.keepScenario(body);
 
@@ -43,7 +43,7 @@ App.boot((data, view) => {
     const meta = [p.multi ? i.option.label : "", i.wrap.short || i.wrap.label].filter(Boolean).join(" · ");
     const badge = i.soldOut ? App.stateBadge("품절") : p.made ? `<span class="ui-badge ui-badge--info"><span class="ui-badge__dot"></span>주문 제작 · ${p.made}일</span>` : "";
     return `<li class="app-line"${i.soldOut ? " data-soldout" : ""} data-line="${l.key}"><a class="app-line__thumb" href="product.html?id=${p.id}" tabindex="-1" aria-hidden="true">${App.photo(p, { decorative: true, small: true })}</a><div class="app-line__body"><h3 class="ui-text ui-text--medium app-line__name"><a class="ui-link" href="product.html?id=${p.id}">${esc(p.name)}</a></h3><p class="ui-text ui-text--sm ui-text--muted app-line__meta">${esc(meta)}</p>${l.engraving ? `<p class="ui-text ui-text--sm app-line__meta">새길 글자: ${esc(l.engraving)}</p>` : ""}${badge ? `<div>${badge}</div>` : ""}</div><div class="app-line__price" data-price>${priceCell(i)}</div><div class="app-line__controls">${i.soldOut ? `<span class="ui-text ui-text--sm ui-text--muted">수량 ${l.qty}개 · 주문할 수 없습니다</span>`
-      : `<div class="ui-number-input ui-number-input--sm" data-ui="number-input" data-min="1" data-max="${i.maxQty}" data-unit="개" data-qty="${l.key}"><input class="ui-number-input__input" type="text" value="${l.qty}" aria-label="${esc(p.name)} 수량"></div>`}<button type="button" class="ui-btn ui-btn--text ui-btn--sm" data-remove="${l.key}" aria-label="${esc(p.name)} 빼기"><i class="ui-icon" data-icon="trash"></i>빼기</button></div></li>`;
+      : `<div class="ui-number-input ui-number-input--sm" data-ui="number-input" data-min="1" data-max="${i.maxQty}" data-unit="개" data-qty="${l.key}"><input class="ui-number-input__input" type="text" value="${l.qty}" aria-label="${esc(p.name)} 수량"></div>`}<button type="button" class="ui-btn ui-btn--text" data-remove="${l.key}" aria-label="${esc(p.name)} 빼기"><i class="ui-icon" data-icon="trash"></i>빼기</button></div></li>`;
   }
   function priceCell(i) {
     return `<span class="app-price">${i.totalOrig > i.total ? `<del class="app-price__was">${won(i.totalOrig)}</del>` : ""}<span class="app-price__now">${won(i.total)}</span></span>${i.line.qty > 1 ? `<span class="ui-text ui-text--caption ui-text--subtle">개당 ${won(i.unit)}</span>` : ""}`;
