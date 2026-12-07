@@ -8,9 +8,10 @@
   body { margin: 0; padding: var(--space-16); background: var(--bg); } /* spacing: 견본 틀 바깥 여백 */
   .pv-device { height: calc(100vh - 2 * var(--space-16)); min-height: 560px; border: 1px solid var(--border-strong); border-radius: var(--radius-lg); overflow: hidden; }
   /* 화면 배치: 제목 · 입력 칸 · 추천 작업 세 덩어리를 한 열(measure)로 본문 가운데에 세운다. 본문이 높으면 세로로도 가운데다.
+     세로 가운데는 margin-block: auto 로 건다 — 내용이 본문보다 길면 여백이 0 이 되어 위에서부터 붙고, 제목이 스크롤로 닿지 않는 위쪽으로 잘려 나가지 않는다.
      열은 가운데에 서므로 좌우 여백이 같다. 덩어리 사이는 gap-section 이다 */
-  .as-main.ui-app-shell__main { display: grid; align-content: center; }
-  .as-start { display: grid; gap: var(--gap-section); inline-size: min(100%, var(--measure)); margin-inline: auto; }
+  .as-main.ui-app-shell__main { display: grid; }
+  .as-start { display: grid; gap: var(--gap-section); inline-size: min(100%, var(--measure)); margin: auto; }
   .as-start .ui-heading-group { text-align: center; }
   .as-composer .ui-composer__input { min-height: calc(3 * var(--type-body-line)); }
   .as-files { display: flex; flex-wrap: wrap; gap: var(--gap-tight); }

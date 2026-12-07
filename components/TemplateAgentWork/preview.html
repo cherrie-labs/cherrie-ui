@@ -8,8 +8,10 @@
   body { margin: 0; padding: var(--space-16); background: var(--bg); } /* spacing: 견본 틀 바깥 여백 */
   .pv-device { height: calc(100vh - 2 * var(--space-16)); min-height: 560px; border: 1px solid var(--border-strong); border-radius: var(--radius-lg); overflow: hidden; }
   /* 화면 배치: 본문은 작업 기록(스크롤) 위, 입력 칸 아래 두 줄이다. 만든 문서는 앱 틀의 넓은 상세 칸(480)에 열린다.
-     기록 줄과 입력 칸은 같은 폭(--aw-col: 얼굴 칸 28 + 간격 10 + measure)으로 가운데에 서고, 상세가 열려 본문이 좁아지면 쪽 여백까지 줄어든다 */
-  .aw-main.ui-app-shell__main { --aw-col: calc(var(--measure) + 28px + var(--space-10)); --aw-side: max(var(--page-gutter), calc((100% - var(--aw-col)) / 2)); display: grid; grid-template-rows: minmax(0, 1fr) auto; padding: 0; overflow: hidden; }
+     기록 줄과 입력 칸은 같은 폭(얼굴 칸 28 + 간격 10 + measure)으로 가운데에 서고, 상세가 열려 본문이 좁아지면 쪽 여백까지 줄어든다.
+     이 폭을 앱 틀의 본문 폭(--_content)으로 걸어, 상단 막대 제목도 같은 공식으로 기록 열과 한 세로선에서 시작한다(문서 칸을 닫아도) */
+  .aw-shell.ui-app-shell { --_content: calc(var(--measure) + 28px + var(--space-10)); }
+  .aw-main.ui-app-shell__main { --aw-side: max(var(--page-gutter), calc((100% - var(--_content)) / 2)); display: grid; grid-template-rows: minmax(0, 1fr) auto; padding: 0; overflow: hidden; }
   .aw-main > .ui-chat { padding: var(--page-pad-top) var(--aw-side) var(--gap-block); }
   .aw-foot { display: grid; gap: var(--gap-tight); padding: 0 var(--aw-side) var(--gap-block); }
   .aw-foot > p { text-align: center; }
@@ -18,10 +20,15 @@
   .aw-doc .ui-card__head { justify-content: flex-start; align-items: center; }
   .aw-doc .ui-card__head > .ui-icon { flex: none; }
   .aw-detail-meta { margin: 0; }
+  /* 600px 미만: AI 기록의 글·발이 얼굴 칸 아래로 내려와 쪽 시작선에서 시작한다. 얼굴은 이름 줄 앞에 남는다(Chat 부품의 기본 배치는 그대로) */
+  @media (max-width: 599.98px) {
+    .aw-main .ui-chat__msg:not(.ui-chat__msg--mine):has(> .ui-chat__head) > :is(.ui-chat__text, .ui-chat__cites, .ui-chat__foot) { grid-column: 1 / -1; }
+    .aw-main .ui-chat__msg:has(> .ui-chat__head) > .ui-chat__avatar { grid-row: auto; align-self: center; }
+  }
 </style></head>
 <body class="ui-root">
 <div class="pv-device">
-<div class="ui-app-shell ui-app-shell--wide-detail" data-ui="app-shell">
+<div class="ui-app-shell ui-app-shell--wide-detail aw-shell" data-ui="app-shell">
   <a class="ui-app-shell__skip" href="#aw-main">본문으로 건너뛰기</a>
   <div class="ui-app-shell__grid">
     <div class="ui-app-shell__side">
@@ -74,7 +81,7 @@
                 <li><code>docs/policy/refund.md</code></li>
               </ul>
             </details>
-            <p>원인을 찾았습니다. 남은 시간을 시간 단위로 반올림한 뒤 24와 견줘서, 23시간 30분 넘게 남은 취소는 24시간으로 계산되어 수수료가 붙지 않았습니다.</p>
+            <p>원인을 찾았습니다. 남은 시간을 시간 단위로 반올림한 뒤 24와 견줘서, 23시간 30분 이상 24시간 미만 남은 취소가 24시간으로 계산되어 수수료가 붙지 않았습니다.</p>
             <figure class="ui-code-block" data-ui="code-block" data-file="src/booking/cancel.js" data-lang="javascript" data-diff><pre><code>-  const hours = Math.round((startsAt - now) / HOUR);
 -  const late = hours &lt; 24;
 +  const late = startsAt - now &lt; 24 * HOUR;</code></pre></figure>
@@ -150,16 +157,16 @@
       <div class="ui-app-shell__detail-body">
         <p class="ui-text ui-text--sm ui-text--muted aw-detail-meta">문서 · 10:26 고침 · AI 도우미가 씀</p>
         <article class="ui-prose ui-prose--sm" id="aw-doc-body">
-          <h2>개요</h2>
-          <p>예약 시작 24시간 안에 취소하면 결제 금액의 10%를 수수료로 받는다(<code>docs/policy/refund.md</code>). 남은 시간이 23시간 30분을 넘는 취소에서 이 수수료가 빠졌다.</p>
-          <h2>원인</h2>
+          <h3>개요</h3>
+          <p>예약 시작 24시간 안에 취소하면 결제 금액의 10%를 수수료로 받는다(<code>docs/policy/refund.md</code>). 남은 시간이 23시간 30분 이상 24시간 미만인 취소에서 이 수수료가 빠졌다.</p>
+          <h3>원인</h3>
           <p><code>cancel.js</code>가 남은 시간을 시간 단위로 반올림한 뒤 24와 견줬다. 23시간 40분은 24로 반올림되어 「24시간 안」이 아니게 된다.</p>
-          <h2>고친 내용</h2>
+          <h3>고친 내용</h3>
           <ul>
             <li>반올림을 없애고 밀리초끼리 견준다: <code>startsAt - now &lt; 24 * HOUR</code>.</li>
             <li>경계는 그대로다. 정확히 24시간 남은 취소는 수수료가 없다.</li>
           </ul>
-          <h2>시험</h2>
+          <h3>시험</h3>
           <div class="ui-prose__scroll">
             <table>
               <thead><tr><th>남은 시간</th><th>고치기 전</th><th>고친 뒤</th></tr></thead>
@@ -171,7 +178,7 @@
               </tbody>
             </table>
           </div>
-          <h2>배포</h2>
+          <h3>배포</h3>
           <ol>
             <li>고친 계산을 한 번에 내보낸다. 이미 끝난 취소의 수수료는 다시 계산하지 않는다.</li>
             <li>첫 주 동안 수수료가 붙은 취소 건수를 날마다 본다.</li>
@@ -239,11 +246,21 @@
       navigator.clipboard.writeText(text).then(() => Armatura.toast.show({ tone: "success", title: "문서를 복사했습니다" }), () => Armatura.toast.show({ tone: "danger", title: "복사하지 못했습니다" }));
     });
     // 이 견본에는 일을 하는 모델이 없다. 보낸 글을 기록에 넣고 그 사실을 알린다
+    // 답을 기다리는 동안 입력 칸은 「멈추기」를 보이고 다시 보내지 않는다(TemplateChat 과 같다). 타이머는 하나만 둔다
+    let timer = null;
+    function stopReply() {
+      clearTimeout(timer); timer = null;
+      Armatura.chat.typing(log, false);
+      Armatura.composer.setStreaming(composer, false);
+    }
+    composer.addEventListener("ui-composer:stop", stopReply);
     composer.addEventListener("ui-composer:send", e => {
+      if (timer) { e.preventDefault(); return; }
       Armatura.chat.append(log, { mine: true, text: e.detail.text, time: hhmm(new Date()) });
+      Armatura.composer.setStreaming(composer, true);
       face(Armatura.chat.typing(log, true, { author: "AI 도우미" }));
-      setTimeout(() => {
-        Armatura.chat.typing(log, false);
+      timer = setTimeout(() => {
+        stopReply();
         Armatura.chat.append(log, face(Armatura.chat.message({ author: "AI 도우미", time: hhmm(new Date()), text: "이 견본에는 작업을 하는 모델이 연결되어 있지 않습니다. 보낸 글은 기록에 남습니다." })));
       }, 900);
     });

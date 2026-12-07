@@ -1,6 +1,6 @@
 // 컴포넌트 목록 카드(Catalog)에 쓸 썸네일을 만든다.
 //   node tools/capture/thumbs.mjs [--only A,B] [--out 폴더] [--check]
-// 1) 저장소 루트를 띄운 서버에서 미리보기(components/<이름>/preview.html?theme=…)를 820px 폭으로 연다.
+// 1) 저장소 루트를 띄운 서버에서 미리보기(components/<이름>/preview.html?theme=…)를 820px 폭(예외 표 LAYOUT_W 는 그 폭)으로 연다.
 //    standalone.js 가 tokens.css·bundle.css·bundle.js 를 불러오고 테마를 건다. ../standalone.js 같은 상대 주소도 열린다.
 // 2) 준비 단추(PREP)를 누르고, 열리는 컴포넌트는 연다(OPEN). 열린 층이 안 보이면 실패(종료 코드 1)다.
 //    찍을 영역은 예외 표(REGION)가 있으면 그것, 아니면 열린 겹침 요소, 없으면 위에서부터 첫 컴포넌트 예시 몇 개다.
@@ -53,6 +53,8 @@ const REGION = {
   Icon: { sel: '[data-example="들인 아이콘"]', maxW: 560, maxH: 272, pad: 4 },
   // 오른쪽 아래에 뜬 대화창의 머리와 첫 안내만 찍는다(왼쪽 빈 쪽을 뺀다)
   ChatPanel: { sel: '.ui-chat-panel__head, .ui-chat__intro' },
+  // 사이드를 빼고 상단 막대 · 작업 기록 · 문서 칸의 위쪽을 찍는다(1280px 폭에서 셋이 나란하다). 여백 0 — 여백을 두면 영역 왼쪽 끝이 사이드 글자에 걸려 사이드까지 넓어진다
+  TemplateAgentWork: { sel: '.ui-app-shell__top, .ui-app-shell__main, .ui-app-shell__detail', maxH: 600, pad: 0 },
   // 휴대폰 틀 바닥에 붙은 단추 줄과 그 위 몇 줄을 찍는다
   ActionBar: { sel: '[data-example^="390px"] .ui-app-shell', maxH: 250, bottom: true },
   // 단계 이름표 열과 함께 큰 단계 세 개를 견주어 찍는다
@@ -60,6 +62,10 @@ const REGION = {
 };
 // 찍기 전에 누를 단추(겹침 층을 여는 것이 아닌 준비 동작). AspectRatio 는 키가 낮은 21:9 로 바꿔 상자가 영역에 다 들어오게 한다
 const PREP = { AspectRatio: '[data-ratio="21-9"]' };
+// 화면 견본(템플릿)은 화면 위쪽이 읽히게 찍는다. 처음 열 때 대화 바닥으로 내려가는 견본은 대화 목록([data-ui="chat"])을 맨 위로 올린다
+const TOP = new Set(['TemplateChat', 'TemplateAgentWork']);
+// 820px 이 아닌 폭으로 찍을 부품. TemplateAgentWork 는 앱 틀이 1024px 이상일 때만 문서 칸이 기록 옆에 열린다(이 견본의 핵심 구성)
+const LAYOUT_W = { TemplateAgentWork: 1280 };
 // 찍기 전에 더 기다릴 시간(ms). Skeleton 은 1.5초 뒤 내용이 흐림에서 선명해진다
 const WAIT = { Skeleton: 2600 };
 // 빈 썸네일: 왼쪽 위 화소와 세 채널 차이의 합이 48을 넘는 화소가 1% 미만
@@ -155,6 +161,10 @@ async function load(page, name, theme) {
   // loading="lazy" 이미지를 eager 로 바꾸고 모두 decode 될 때까지(최대 10초) 기다린다(images.mjs)
   await loadImages(page);
   if (WAIT[name]) await page.waitForTimeout(WAIT[name]);
+  if (TOP.has(name)) {
+    await page.evaluate(() => { for (const el of document.querySelectorAll('[data-ui="chat"]')) { el.style.scrollBehavior = 'auto'; el.scrollTop = 0; } });
+    await page.waitForTimeout(100);
+  }
   if (PREP[name]) {
     try { await page.locator(PREP[name]).first().click({ timeout: 2000 }); await page.waitForTimeout(300); } catch (err) { return `준비 단추를 누르지 못함(${String(err.message).split('\n')[0]})`; }
   }
@@ -416,7 +426,8 @@ for (const name of names) {
     continue;
   }
   // 1) 잰다(밝음 기준 — 두 테마의 배치는 같다)
-  const probe = await browser.newPage({ viewport: { width: LAYOUT, height: VIEW_H } });
+  const layout = LAYOUT_W[name] || LAYOUT;
+  const probe = await browser.newPage({ viewport: { width: layout, height: VIEW_H } });
   const openFail = await load(probe, name, 'light');
   const b = await probe.evaluate(contentBox, REGION[name] || null);
   const isPage = /^<!--\s*@dsCard\b[^>]*\bpage\b/.test(await fs.readFile(path.join(root, 'components', name, 'preview.html'), 'utf8'));
@@ -427,25 +438,25 @@ for (const name of names) {
   // 16:10 으로 넓히고 여백 16px, 너무 작으면 최소 320px 폭
   const pad = b.pad ?? PAD;
   let cw = Math.max(320, b.w + pad * 2), ch = Math.max(b.h + pad * 2, cw / RATIO);
-  cw = Math.min(Math.max(cw, ch * RATIO), LAYOUT); ch = cw / RATIO;
+  cw = Math.min(Math.max(cw, ch * RATIO), layout); ch = cw / RATIO;
   let cx = Math.max(0, b.x - pad - (cw - (b.w + pad * 2)) / 2);
   // 열린 겹침 요소는 가운데에, 나머지는 위쪽에 맞춘다
   let cy = b.overlay ? Math.max(0, b.y - (ch - b.h) / 2) : Math.max(0, b.y - pad);
   if (b.overlay && cy + ch > VIEW_H) cy = Math.max(0, VIEW_H - ch);
-  if (cx + cw > LAYOUT) cx = Math.max(0, LAYOUT - cw);
+  if (cx + cw > layout) cx = Math.max(0, layout - cw);
   // 토스트는 화면 오른쪽 아래에 쌓이므로 그 모서리를 찍는다
   const toast = name === 'Toast';
-  if (toast) { cw = 420; ch = cw / RATIO; cx = LAYOUT - cw; cy = VIEW_H - ch; }
-  const crop = toast ? { x: cx, y: cy, w: cw, h: ch } : await probe.evaluate(settleEdges, { crop: { x: cx, y: cy, w: cw }, layout: LAYOUT, ratio: RATIO, hide: false, overlay: !!b.overlay, page: isPage });
+  if (toast) { cw = 420; ch = cw / RATIO; cx = layout - cw; cy = VIEW_H - ch; }
+  const crop = toast ? { x: cx, y: cy, w: cw, h: ch } : await probe.evaluate(settleEdges, { crop: { x: cx, y: cy, w: cw }, layout, ratio: RATIO, hide: false, overlay: !!b.overlay, page: isPage });
   if (process.env.THUMB_DEBUG) console.log(name, JSON.stringify(b), JSON.stringify(crop));
   await probe.close();
   // 2) 찍는다. 배율은 영역 폭이 440px 이 되게 한다
   for (const theme of ['light', 'dark']) {
-    const page = await browser.newPage({ viewport: { width: LAYOUT, height: toast ? VIEW_H : Math.max(VIEW_H, Math.ceil(crop.y + crop.h + 40)) }, deviceScaleFactor: W / crop.w });
+    const page = await browser.newPage({ viewport: { width: layout, height: toast ? VIEW_H : Math.max(VIEW_H, Math.ceil(crop.y + crop.h + 40)) }, deviceScaleFactor: W / crop.w });
     const fail = await load(page, name, theme);
     if (fail) problems.push(`${name}-${theme}: ${fail}`);
     // 찍는 쪽에서 다시 정리한다. 배율이 달라 글자 폭이 조금 바뀌면 영역도 따라 넓어진다(그림은 toJpeg 가 440×275 로 맞춘다)
-    const done = toast ? { ...crop, cut: 0 } : await page.evaluate(settleEdges, { crop: { x: crop.x, y: crop.y, w: crop.w }, layout: LAYOUT, ratio: RATIO, hide: true, overlay: !!b.overlay, page: isPage });
+    const done = toast ? { ...crop, cut: 0 } : await page.evaluate(settleEdges, { crop: { x: crop.x, y: crop.y, w: crop.w }, layout, ratio: RATIO, hide: true, overlay: !!b.overlay, page: isPage });
     if (process.env.THUMB_DEBUG) console.log(' ', theme, JSON.stringify(done));
     const png = await page.screenshot({ type: 'png', clip: { x: done.x, y: done.y, width: done.w, height: done.w / RATIO } });
     await page.close();

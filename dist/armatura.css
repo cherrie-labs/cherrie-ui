@@ -2010,12 +2010,6 @@ button.ui-card { inline-size: 100%; font: inherit; text-align: start; }
 /* 서식 있는 답(ui-prose 를 함께 단 글): 문단·목록·코드 상자 사이의 줄바꿈 글자를 그리지 않는다. 사이 간격은 글 스타일(gap-block)이 정한다 */
 .ui-chat__text:where(.ui-prose) { white-space: normal; }
 
-/* 600px 미만: 상대 메시지의 글·근거·발이 얼굴 칸 아래로 내려와 쪽 시작선(16)에서 시작한다. 얼굴은 이름 줄 앞에 남는다 */
-@media (max-width: 599.98px) {
-  .ui-chat__msg:not(.ui-chat__msg--mine) > :is(.ui-chat__text, .ui-chat__cites, .ui-chat__foot) { grid-column: 1 / -1; }
-  .ui-chat__avatar { grid-row: auto; align-self: center; }
-}
-
 /* 내 말: 오른쪽 말풍선. 얼굴·이름 없이 시각만 아래에 */
 .ui-chat__msg--mine { grid-template-columns: minmax(0, 1fr); justify-items: end; padding-left: 15%; }
 .ui-chat__msg--mine .ui-chat__text { padding: var(--space-8) var(--space-12); border-radius: var(--radius-lg) var(--radius-lg) var(--radius-xs) var(--radius-lg); background: var(--surface-sunken); }
@@ -2046,10 +2040,11 @@ button.ui-card { inline-size: 100%; font: inherit; text-align: start; }
 .ui-chat__cite > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-chat__cite b { font: var(--type-overline); color: var(--text-3); }
 @media (hover: hover) { .ui-chat__cite:hover { border-color: var(--border-hover); color: var(--text); } }
-/* 손가락 화면: 보이는 높이는 24 그대로 두고 누를 영역을 위아래로 넓혀 44 로 맞춘다 */
+/* 손가락 화면: 보이는 높이는 24 그대로 두고 누를 영역을 단추 사이 간격(4)의 절반씩 넓혀 28 로 맞춘다.
+   근거가 두 줄로 접혀도 위아래 단추의 누를 영역이 겹치지 않는다(겹치면 뒤 줄 단추가 앞 줄 단추 아래쪽을 가로챈다) */
 @media (pointer: coarse), (max-width: 599.98px) {
   .ui-chat__cite { position: relative; }
-  .ui-chat__cite::after { content: ""; position: absolute; inset: calc((24px - 44px) / 2 - 1px) -1px; }
+  .ui-chat__cite::after { content: ""; position: absolute; inset: calc(var(--space-4) / -2 - 1px); }
 }
 .ui-chat__cite:focus-visible, .ui-chat__retry:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
@@ -5366,10 +5361,11 @@ svg.ui-stat__spark path { fill: none; stroke: var(--key); stroke-width: 1.5; str
   .ui-tag__remove:hover { background: var(--surface-hover); color: var(--text); }
 }
 .ui-tag__remove svg { width: 12px; height: 12px; }
-/* 손가락 화면: 보이는 16px 은 그대로 두고 누를 영역만 44px 로 넓힌다 */
+/* 손가락 화면: 보이는 16px 은 그대로 두고 누를 영역만 칩 안에서 넓힌다(가로 22 × 세로 20) — 위아래는 칩 안쪽 끝까지(2), 오른쪽은 칩 안쪽 여백까지(4),
+   왼쪽은 글자와의 사이(gap 4)의 절반까지. 칩 상자 밖으로는 넓히지 않는다. 밖으로 넓히면 칩 글자·이웃 칩·옆 입력 칸을 누를 때 칩이 지워진다 */
 @media (pointer: coarse), (max-width: 599.98px) {
   .ui-tag__remove { position: relative; }
-  .ui-tag__remove::after { content: ""; position: absolute; inset: calc((16px - 44px) / 2); }
+  .ui-tag__remove::after { content: ""; position: absolute; inset: -2px -4px -2px -2px; }
 }
 .ui-tag--filter { height: var(--control-sm); padding: 0 var(--space-12); border-radius: var(--radius-md); border-color: var(--control-border); background: var(--surface); color: var(--text-2); font-size: var(--type-body-sm-size); font-weight: 400; cursor: pointer; transition: background-color var(--duration-quick) var(--ease-smooth-out), color var(--duration-quick) var(--ease-smooth-out), scale var(--duration-quick) var(--ease-smooth-out); }
 @media (hover: hover) {
