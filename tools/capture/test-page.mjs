@@ -230,11 +230,54 @@ try {
   r = await run(goodPage.replace('id="title">주문', 'id="title"><span class="ui-badge">공지</span> 주문'));
   none(r, '상표와 쪽 제목');
 
+  // 한쪽 빈 상자(경고): 상자 안 덩어리가 최대 폭에서 멈춰 한쪽에 붙으면 걸리고, 가운데·채우기·글 문단·폼 칸·줄 배치·좁은 상자는 걸리지 않는다
+  // 시험 카드는 폭을 못 박고 가운데에 둔다(카드 자체가 쪽에서 한쪽에 붙으면 그 카드가 먼저 걸린다)
+  const card = (inner, w = 560) => `<main class="ui-page"><div class="ui-card" id="box" style="width:${w}px;margin-inline:auto"><div class="ui-card__body">${inner}</div></div></main>`;
+  const block = (id, style) => `<div id="${id}" style="height:40px;background:var(--surface-2);${style}"></div>`;
+  r = await run(card(block('stuck', 'max-width:400px')));
+  assert(has(r, '한쪽 빈 상자', 'stuck'), '카드 안 400px 덩어리가 왼쪽에 붙어 오른쪽만 비면 경고');
+  assert(hits(r, '한쪽 빈 상자', 'stuck').every(w => w.gate === false && w.right > w.left), '경고이고 오른쪽 빈 폭이 더 크다');
+  // 달력(400px 에서 멈춤)은 카드 안에서 가운데에 선다. 왼쪽에 붙이면(예약 달력의 옛 모습) 걸린다
+  const cal = '<div class="ui-calendar" id="cal"><div style="height:40px"></div></div>';
+  r = await run(card(cal)); none(r, '한쪽 빈 상자');
+  r = await run(card(cal), { css: '#cal{margin-inline:0}' });
+  assert(has(r, '한쪽 빈 상자', 'cal'), '왼쪽에 붙은 달력은 경고');
+  r = await run(card(block('end', 'max-width:400px;margin-left:auto')));
+  assert(has(r, '한쪽 빈 상자', 'end'), '오른쪽에 붙어 왼쪽만 비어도 경고');
+  r = await run(card(block('mid', 'max-width:400px;margin-inline:auto'))); none(r, '한쪽 빈 상자');
+  r = await run(card(block('fill', ''))); none(r, '한쪽 빈 상자');
+  r = await run(card(block('small', 'max-width:500px'))); none(r, '한쪽 빈 상자'); // 빈 폭 차 12px < max(24, 8%)
+  r = await run(card(block('fits', 'max-width:400px'), 420)); none(r, '한쪽 빈 상자'); // 상자가 좁아 덩어리가 채운다
+  // 못 박은 폭(width: 390px 휴대폰 틀)도 멈춘 폭이다. 작은 요소(점·아이콘, 폭 120 미만)와 measure 절반 미만의 짧은 글 상자
+  r = await run(card(block('phone', 'width:390px'), 900));
+  assert(has(r, '한쪽 빈 상자', 'phone'), '900px 카드 안 390px 틀이 왼쪽에 붙으면 경고');
+  r = await run(card(block('phone', 'width:390px;margin-inline:auto'), 900)); none(r, '한쪽 빈 상자');
+  r = await run(card(`<div id="dot" style="width:8px;height:8px;background:var(--accent)"></div>`)); none(r, '한쪽 빈 상자');
+  r = await run(card(`<p id="nums" style="max-width:160px;text-align:right">1,111<br>8,888<br>12,000</p>`));
+  assert(has(r, '한쪽 빈 상자', 'nums'), '짧은 폭(160px)에서 멈춘 글 상자는 읽는 폭 예외가 아니다');
+  r = await run(card(`<p id="para" style="max-width:var(--measure)">${'긴 문단 '.repeat(80)}</p><div class="ui-prose" id="prose" style="max-width:480px">${'읽는 글 '.repeat(60)}</div>`, 1000)); none(r, '한쪽 빈 상자'); // 읽는 폭(measure 절반 이상)에서 멈춘 글
+  r = await run(card('<div class="ui-field ui-field--short"><label class="ui-field__label" for="z">우편번호</label><input class="ui-input" id="z"></div>')); none(r, '한쪽 빈 상자');
+  r = await run(card(`<div style="display:flex;gap:16px">${block('row', 'max-width:200px;flex:1')}<button class="ui-btn">찾기</button></div>`)); none(r, '한쪽 빈 상자');
+  r = await run(`<main class="ui-page"><div class="ui-table-wrap"><table class="ui-table"><tbody><tr><td><span class="ui-table__truncate" style="display:block;max-width:180px">말줄임으로 자르는 긴 이름</span></td><td>값</td></tr></tbody></table></div></main>`); none(r, '한쪽 빈 상자');
+  // 쪽 본문: 덩어리가 최대 폭에서 멈추고 왼쪽에 붙으면 걸린다(가운데면 통과)
+  r = await run(`<div id="wide" style="max-width:800px"><h1>제목</h1><p>본문</p></div>`, { width: 1440 });
+  assert(has(r, '한쪽 빈 상자', 'wide'), '쪽 안 본문 덩어리가 최대 폭에서 멈춰 왼쪽에 붙으면 경고');
+  r = await run(`<div id="wide" style="max-width:800px;margin-inline:auto"><h1>제목</h1><p>본문</p></div>`, { width: 1440 }); none(r, '한쪽 빈 상자');
+  // 이유를 단 건너뛰기는 뺀다
+  r = await run(card(block('skipped', 'max-width:400px" data-audit-skip="한쪽 빈 상자: 견본 폭 그림')));
+  none(r, '한쪽 빈 상자'); assert(r.skipped.some(s => s.judgment === '한쪽 빈 상자'));
+  // only 로 이 판정만 돌릴 수 있다(check-balance.mjs)
+  await page.setViewportSize({ width: 1200, height: 900 });
+  await page.setContent(`<!doctype html><html lang="ko" data-density="regular"><head><style>${tokensCss}\n${bundleCss}</style></head><body class="ui-root">${card(block('only', 'max-width:400px'))}</body></html>`);
+  const onlyResult = await page.evaluate(auditPage, { ...options, only: ['한쪽 빈 상자'] });
+  assert.deepEqual(Object.keys(onlyResult.checked), ['한쪽 빈 상자'], 'only 는 고른 판정만 돌린다');
+  assert.deepEqual(onlyResult.warnings.map(w => w.category), ['한쪽 빈 상자']);
+
   // 관문 아홉이 저마다 한 번 이상 실패(gate: true)로 잡혔다
   assert.deepEqual(PAGE_GATES.filter(g => !seen.includes(g)), [], '실패로 잡힌 적 없는 관문');
   // 경고 행은 관문 여부와 위치를 갖는다
   assert(r.warnings.every(w => typeof w.gate === 'boolean' && w.selector && w.rect));
-  console.log('PASS: 관문 아홉(밀도 속성과 섬 · 상표와 쪽 제목 3틀 + 좁은 폭 메뉴 단추 · 시작선 수 · 같은 관계의 다른 단계 · 행 높이 · 제목 순서 · 390px 수렴 · 없는 클래스 · 제목 아래 < 제목 위) · data-audit-skip · 스크롤된 쪽 · 접힌 옆 칸 순서 · 글 폭의 코드 · Cluster 안 글 줄 · 띠 쪽 머리 · 표 묶음 머리 행과 마지막 행 · 스크립트가 다는 클래스 · 배지로 시작하는 제목 · 알림 띠 아래 쪽 머리');
+  console.log('PASS: 관문 아홉(밀도 속성과 섬 · 상표와 쪽 제목 3틀 + 좁은 폭 메뉴 단추 · 시작선 수 · 같은 관계의 다른 단계 · 행 높이 · 제목 순서 · 390px 수렴 · 없는 클래스 · 제목 아래 < 제목 위) · data-audit-skip · 스크롤된 쪽 · 접힌 옆 칸 순서 · 글 폭의 코드 · Cluster 안 글 줄 · 띠 쪽 머리 · 표 묶음 머리 행과 마지막 행 · 스크립트가 다는 클래스 · 배지로 시작하는 제목 · 알림 띠 아래 쪽 머리 · 한쪽 빈 상자(걸릴 것 6 · 안 걸릴 것 13 · only)');
 } finally {
   await browser.close();
 }

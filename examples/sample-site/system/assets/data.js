@@ -19978,11 +19978,15 @@ window.SystemData = {
           [
            "스크립트의 `Armatura.version`(`\"0.2.0\"`)을 지웠다. 판 번호(`tokens.json`의 `version`)와 다른 수라 판을 잘못 읽게 했다",
            "제품 코드가 `Armatura.version`을 읽으면 `undefined`가 된다. 판은 `tokens.json`의 `version`으로 본다"
+          ],
+          [
+           "달력(`ui-calendar`)이 최대 폭(400px)에서 멈출 때 놓인 칸의 왼쪽이 아니라 가운데에 선다(`margin-inline: auto`). 넓은 카드에서 오른쪽만 비던 모습을 없앴다",
+           "달력을 칸 왼쪽에 붙여야 하는 화면이면 제품 CSS에서 `margin-inline: 0`을 준다. 칸을 다 채우려면 `ui-calendar--fill`"
           ]
          ]
         }
        ],
-       "count": 1
+       "count": 2
       },
       {
        "title": "새로 생긴 것",
@@ -20142,11 +20146,19 @@ window.SystemData = {
              "text": "**README 화면 견본 수 자동:** README 「한눈에」 표의 화면 견본 수를 `<!-- count:templates -->` 표식으로 바꿔 `build_catalog.py`가 `components/Template*` 폴더를 세어 채운다(부품 수 `count:components`와 같은 방법)."
             }
            ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**한쪽 빈 상자 검사:** 쪽 검사(`auditPage`)에 「한쪽 빈 상자」 경고를 더했다. 상자 안 덩어리가 최대 폭이나 px로 못 박은 폭에서 멈춰 좌우 빈 폭 차가 max(24px, 안쪽 폭 8%) 이상이면 걸린다(읽는 폭의 글·폼 칸·작은 요소·줄 배치는 뺀다). `tools/capture/check-balance.mjs`가 샘플 사이트 모든 쪽과 부품 미리보기를 1440·1200·700·390px에서 돌린다. 예약·업무 달력, 부품 미리보기 52개의 견본 묶음·휴대폰 틀, 문서 사이트 그림 두 곳을 고치고, 폭 자체가 보여 줄 대상인 견본 둘(Cover·Stack)은 이유를 달아 빼서 0건이다. 기준과 고친 목록은 `components/Page/README.md` 「한쪽 빈 상자」."
+            }
+           ]
           }
          ]
         }
        ],
-       "count": 19
+       "count": 20
       }
      ]
     },
@@ -28944,7 +28956,8 @@ window.SystemData = {
      "옆 칸 거리",
      "막대 안 높이",
      "칸 빈칸",
-     "긴 짧은 칸"
+     "긴 짧은 칸",
+     "한쪽 빈 상자"
     ]
    },
    "examples": {

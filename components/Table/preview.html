@@ -14,11 +14,13 @@
   .pv-pad { text-align: left; padding: var(--space-8) var(--space-16); margin: 0; }
   .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); }
   .pv-set { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
-  .pv-narrow { max-width: 520px; }
+  .pv-narrow { max-width: 520px; margin-inline: auto; }
   /* 390px 휴대폰 화면 폭을 흉내 내는 틀 */
-  .pv-phone { width: 390px; max-width: 100%; padding: var(--space-16); border: 1px dashed var(--border-strong); border-radius: var(--radius-lg); box-sizing: border-box; }
+  .pv-phone { width: 390px; max-width: 100%; margin-inline: auto; padding: var(--space-16); border: 1px dashed var(--border-strong); border-radius: var(--radius-lg); box-sizing: border-box; }
   .pv-dcap { margin: 0; font: 500 var(--type-caption-size)/var(--type-caption-line) var(--font-sans); color: var(--text-3); }
   .pv-dset { display: grid; gap: var(--space-8); min-width: 0; background: var(--bg); }
+  /* 휴대폰 틀 견본은 이름표와 함께 틀 폭(390)으로 묶어 가운데에 둔다(한쪽 빈 상자) */
+  .pv-set:has(> .pv-phone) { max-width: 390px; margin-inline: auto; }
 </style>
 </head>
 <body class="ui-root">

@@ -362,7 +362,7 @@ export function auditLayout(options = {}) {
 // 기대값은 탐침으로 읽는다: 재려는 요소 안에 width: var(--역할) 인 보이지 않는 요소를 잠깐 넣고 폭을 잰 뒤 지운다.
 // 요소에 data-audit-skip="<판정>: <이유>" 를 달면 그 요소와 자손을 그 판정에서 뺀다. 이유가 비면 「건너뛰기 이유 없음」이고 관문과 같이 실패다(명세 7절). 뺀 것은 skipped 에 남는다.
 export const PAGE_GATES = ['밀도 속성과 섬', '상표와 쪽 제목', '시작선 수', '같은 관계의 다른 단계', '행 높이', '제목 순서', '390px 수렴', '없는 클래스', '제목 아래 < 제목 위'];
-export const PAGE_WARNINGS = ['리듬 밖 값', '가운데 축', '상자 안 글자 시작', '끝선 수', '글 폭', '옆 칸 거리', '막대 안 높이', '칸 빈칸', '긴 짧은 칸'];
+export const PAGE_WARNINGS = ['리듬 밖 값', '가운데 축', '상자 안 글자 시작', '끝선 수', '글 폭', '옆 칸 거리', '막대 안 높이', '칸 빈칸', '긴 짧은 칸', '한쪽 빈 상자'];
 
 export function auditPage(options = {}) {
   if (!Array.isArray(options.spacing)) throw new Error('auditPage: spacing 을 layout-tokens.mjs 로 읽어 넘기세요');
@@ -376,6 +376,8 @@ export function auditPage(options = {}) {
   const style = el => getComputedStyle(el);
   const narrow = innerWidth < 600;
   const count = name => { checked[name] = (checked[name] || 0) + 1; };
+  // options.only: 이 판정들만 돌린다(check-balance.mjs 가 「한쪽 빈 상자」만 볼 때). 없으면 모두 돈다
+  const off = name => Array.isArray(options.only) && !options.only.includes(name);
   // 주소의 #절로 내려온 쪽(댓글로 건너뛴 글 등)도 같은 기준으로 잰다: 창과 앱 틀 본문을 맨 위로 올려 재고, 끝나면 되돌린다.
   // 붙어 따라오는 막대·목차(sticky)가 스크롤 자리에 따라 다른 좌표를 주지 않게 한다
   const scrollers = [document.scrollingElement || document.documentElement, ...document.querySelectorAll('.ui-app-shell__main')].map(el => ({ el, top: el.scrollTop, left: el.scrollLeft }));
@@ -482,7 +484,7 @@ export function auditPage(options = {}) {
 
   // 1. 밀도 속성과 섬
   (() => {
-    const name = '밀도 속성과 섬'; count(name);
+    const name = '밀도 속성과 섬'; if (off(name)) return; count(name);
     const root = document.documentElement, levels = ['compact', 'regular', 'spacious'];
     const d = root.getAttribute('data-density');
     if (!d) warn(name, root, '<html> 에 data-density 가 없다(regular 로 그려진다)');
@@ -505,7 +507,7 @@ export function auditPage(options = {}) {
 
   // 2. 상표와 쪽 제목 — 겉 틀 셋으로 가른다
   (() => {
-    const name = '상표와 쪽 제목'; count(name);
+    const name = '상표와 쪽 제목'; if (off(name)) return; count(name);
     if (appShell) {
       const brand = appShell.querySelector('.ui-app-shell__side .ui-sidebar__brand');
       const item = appShell.querySelector('.ui-app-shell__side .ui-sidebar__item');
@@ -556,7 +558,7 @@ export function auditPage(options = {}) {
 
   // 3. 시작선 수
   (() => {
-    const name = '시작선 수'; count(name);
+    const name = '시작선 수'; if (off(name)) return; count(name);
     const items = firstColumn.filter(el => !skipFor(el, name) && !(narrow && fullBleed(el)));
     if (items.length < 2) return;
     const xs = items.map(el => ({ el, x: round(rect(el).left) }));
@@ -584,7 +586,7 @@ export function auditPage(options = {}) {
     return out;
   };
   (() => {
-    const name = '같은 관계의 다른 단계'; count(name);
+    const name = '같은 관계의 다른 단계'; if (off(name)) return; count(name);
     const relations = [
       { kind: '쪽 직속 형제', sel: '.ui-page:not([data-frame="bands"]), .ui-page__body', role: 'gap-section' },
       { kind: '절 직속 형제', sel: '.ui-section', role: 'gap-block' },
@@ -627,7 +629,7 @@ export function auditPage(options = {}) {
     }
   })();
   (() => {
-    const name = '리듬 밖 값'; count(name);
+    const name = '리듬 밖 값'; if (off(name)) return; count(name);
     for (const parent of document.querySelectorAll('.ui-page, .ui-page__body, .ui-section, .ui-stack, .ui-grid, .ui-card')) {
       if (!usable(parent) || skipFor(parent, name)) continue;
       const allowed = rhythm(parent).map(round);
@@ -638,7 +640,7 @@ export function auditPage(options = {}) {
 
   // 5. 가운데 축
   (() => {
-    const name = '가운데 축'; count(name);
+    const name = '가운데 축'; if (off(name)) return; count(name);
     for (const el of (main ? main.querySelectorAll('*') : [])) {
       if (style(el).textAlign !== 'center' || (el.parentElement && style(el.parentElement).textAlign === 'center')) continue;
       if (!usable(el) || skipFor(el, name) || el.matches('th, td, button, .ui-btn, .ui-badge, .ui-tag, input, label, .ui-avatar, .ui-tabs__tab, .ui-segmented, .ui-step, .ui-stepper *, .ui-pagination *, .ui-table *, .ui-calendar *')) continue;
@@ -652,7 +654,7 @@ export function auditPage(options = {}) {
 
   // 6. 상자 안 글자 시작
   (() => {
-    const name = '상자 안 글자 시작'; count(name);
+    const name = '상자 안 글자 시작'; if (off(name)) return; count(name);
     // 상품 카드는 테두리·바탕·여백이 없어 상자가 아니다(글자가 사진 왼쪽 끝에서 시작한다)
     const boxes = firstColumn.filter(el => el.matches('.ui-card:not(.ui-card--product), .ui-table-wrap, .ui-datatable') && !skipFor(el, name) && !(narrow && fullBleed(el)));
     const groups = new Map();
@@ -667,7 +669,7 @@ export function auditPage(options = {}) {
 
   // 7. 끝선 수
   (() => {
-    const name = '끝선 수'; count(name);
+    const name = '끝선 수'; if (off(name)) return; count(name);
     // 가로 flex 줄(Cluster 등)의 늘지 않는 자식도 내용 폭으로 줄어드는 요소다
     const rowItem = el => { const ps = el.parentElement && style(el.parentElement); return !!ps && /flex/.test(ps.display) && !/column/.test(ps.flexDirection) && parseFloat(style(el).flexGrow) === 0; };
     const shrink = el => /inline/.test(style(el).display) || rowItem(el) || el.matches('.ui-btn, .ui-badge, .ui-segmented, .ui-field--short, .ui-field--medium, .ui-breadcrumb, h1, h2, h3, .ui-tabs__list');
@@ -683,7 +685,7 @@ export function auditPage(options = {}) {
 
   // 8. 글 폭
   (() => {
-    const name = '글 폭'; count(name);
+    const name = '글 폭'; if (off(name)) return; count(name);
     // 표·코드·그림은 자기 상자 안에서 가로로 스크롤한다(명세 「글 폭」 예외). 그 안의 글자는 글 폭으로 세지 않는다
     const wide = 'pre, table, figure, .ui-code-block, .ui-prose__scroll, .ui-table-wrap';
     for (const el of document.querySelectorAll('.ui-prose, .ui-heading__desc, .ui-page-header__desc')) {
@@ -696,7 +698,7 @@ export function auditPage(options = {}) {
 
   // 9. 옆 칸 거리
   (() => {
-    const name = '옆 칸 거리'; count(name);
+    const name = '옆 칸 거리'; if (off(name)) return; count(name);
     for (const page of document.querySelectorAll('.ui-page[data-frame="read"]')) {
       const body = page.querySelector(':scope > .ui-page__body'), aside = page.querySelector(':scope > .ui-page__aside');
       if (!body || !aside || !usable(body) || !usable(aside) || skipFor(aside, name)) continue;
@@ -708,7 +710,7 @@ export function auditPage(options = {}) {
 
   // 10. 행 높이 — 한 표·한 목록 안. 글자가 두 줄 넘게 접힌 행과 묶음 머리 행은 뺀다. 보조 줄이 있는 행끼리는 따로 견준다
   (() => {
-    const name = '행 높이'; count(name);
+    const name = '행 높이'; if (off(name)) return; count(name);
     const groups = [];
     for (const tbody of document.querySelectorAll('.ui-table tbody')) {
       if (!usable(tbody) || skipFor(tbody, name)) continue;
@@ -752,7 +754,7 @@ export function auditPage(options = {}) {
 
   // 11. 막대 안 높이
   (() => {
-    const name = '막대 안 높이'; count(name);
+    const name = '막대 안 높이'; if (off(name)) return; count(name);
     for (const b of document.querySelectorAll('.ui-top-nav, .ui-app-shell__top')) {
       if (!visible(b) || skipFor(b, name)) continue;
       const btns = [...b.querySelectorAll('.ui-btn:not(.ui-btn--icon):not(.ui-btn--ghost)')].filter(x => visible(x) && x.textContent.trim() && !x.closest(FLOATING));
@@ -763,7 +765,7 @@ export function auditPage(options = {}) {
 
   // 12. 칸 빈칸(경고)
   (() => {
-    const name = '칸 빈칸'; count(name);
+    const name = '칸 빈칸'; if (off(name)) return; count(name);
     for (const table of document.querySelectorAll('.ui-table:not(.ui-table--fixed)')) {
       if (!usable(table) || rect(table).width < 960 || skipFor(table, name)) continue;
       const head = table.tHead && table.tHead.rows[0];
@@ -782,7 +784,7 @@ export function auditPage(options = {}) {
 
   // 13. 긴 짧은 칸(경고)
   (() => {
-    const name = '긴 짧은 칸'; count(name);
+    const name = '긴 짧은 칸'; if (off(name)) return; count(name);
     if (narrow) return;
     for (const el of document.querySelectorAll('form input[type="tel"], form input[type="number"], form input[type="date"], form input[autocomplete="postal-code"]')) {
       if (!usable(el) || skipFor(el, name)) continue;
@@ -793,7 +795,7 @@ export function auditPage(options = {}) {
 
   // 14. 제목 순서 — 쪽 제목 > 절 제목 > 카드 제목, 읽는 글 소제목 ≥ 본문, 읽는 쪽 copy-lead ≥ copy-prose
   (() => {
-    const name = '제목 순서'; count(name);
+    const name = '제목 순서'; if (off(name)) return; count(name);
     const size = el => parseFloat(style(el).fontSize);
     const pick = sel => [...document.querySelectorAll(sel)].filter(el => usable(el) && !el.matches('.ui-heading--display, .ui-heading--display-lg') && !skipFor(el, name));
     const pages = pick('.ui-page-header__title, main h1, .ui-app-shell__main h1, h1.ui-heading');
@@ -820,7 +822,7 @@ export function auditPage(options = {}) {
 
   // 15. 390px 수렴 — 600px 미만에서만
   (() => {
-    const name = '390px 수렴'; count(name);
+    const name = '390px 수렴'; if (off(name)) return; count(name);
     if (!narrow) return;
     for (const el of firstColumn) {
       if (fullBleed(el) || skipFor(el, name)) continue;
@@ -842,7 +844,7 @@ export function auditPage(options = {}) {
 
   // 16. 없는 클래스
   (() => {
-    const name = '없는 클래스'; count(name);
+    const name = '없는 클래스'; if (off(name)) return; count(name);
     if (!known.size) return;
     const missing = new Map();
     for (const el of document.querySelectorAll('[class*="ui-"]')) {
@@ -854,7 +856,7 @@ export function auditPage(options = {}) {
 
   // 17. 제목 아래 < 제목 위
   (() => {
-    const name = '제목 아래 < 제목 위'; count(name);
+    const name = '제목 아래 < 제목 위'; if (off(name)) return; count(name);
     const BOUNDARY = '.ui-card, .ui-page, .ui-page__body, main, .ui-app-shell__main, .ui-band, body';
     const prevUsable = el => { let p = el.previousElementSibling; while (p && !usable(p)) p = p.previousElementSibling; return p; };
     const gapBetween = (a, b) => { const ra = rect(a), rb = rect(b); return rb.top >= ra.bottom - 1 ? rb.top - ra.bottom : null; };
@@ -870,6 +872,57 @@ export function auditPage(options = {}) {
       const down = below(h), up = above(h.matches('.ui-section__header') ? h.parentElement : h);
       if (down == null || up == null) continue;
       if (down >= up - TOL) warn(name, h, `제목 아래 ${round(down)}px 가 제목 위 ${round(up)}px 보다 작지 않다`, { below: round(down), above: round(up) });
+    }
+  })();
+
+  // 18. 한쪽 빈 상자(경고) — 상자(카드·패널·쪽 본문) 안에서 덩어리가 최대 폭(max-width)이나 못 박은 폭(width: 390px)에서 멈춰 한쪽만 빈다.
+  // 기준: 덩어리가 놓인 그릇의 안쪽 폭 W 에서 왼쪽 빈 폭 L 과 오른쪽 빈 폭 R 의 차 |L − R| 가 max(24px, W × 8%) 이상이다.
+  // 그릇은 가장 가까운 「상자」(테두리·바탕·그림자가 있는 요소, 쪽 틀) 또는 옆에 다른 칸이 선 「열」이다.
+  // 빼는 것: 읽는 폭에서 멈춘 글(measure 이거나 measure 절반 이상에서 멈춘 p·제목·ui-prose 같은 글 요소, 말줄임 글, 표 칸 안),
+  // 폼 조작 칸(시작선에 붙는 것이 폼 규칙이다), 작은 요소(폭 120px 미만·높이 32px 미만), 줄 안 요소, 띄운 요소,
+  // 옆에 형제가 나란히 선 덩어리(줄 배치는 정렬 규칙이 맡는다), data-audit-skip="한쪽 빈 상자: <이유>".
+  // 고치는 법은 그 자리에 맞게 셋 중 하나다: 채우기(최대 폭을 풀거나 --fill) · 가운데(margin-inline: auto) · 상자 폭을 내용에 맞추기
+  (() => {
+    const name = '한쪽 빈 상자'; if (off(name)) return; count(name);
+    const measure = probe(document.body, 'measure');
+    const TEXT = 'p, h1, h2, h3, h4, h5, h6, li, dt, dd, blockquote, label, figcaption, caption, pre, code, .ui-prose, .ui-text, .ui-heading, .ui-heading__desc, .ui-page-header__desc, .ui-section__desc, .ui-card__desc, .ui-field__help, .ui-field__error, .ui-empty__desc, .ui-empty__text, .ui-alert__text';
+    const CONTROL = 'input, select, textarea, button, .ui-btn, .ui-field, .ui-input, .ui-input-wrap, .ui-select, .ui-number-input, .ui-date-input, .ui-time-input, .ui-datetime-input, .ui-date-range-input, .ui-combobox, .ui-multi-select, .ui-tag-input, .ui-otp, .ui-segmented, .ui-slider, .ui-search, .ui-avatar, .ui-badge, .ui-tag, img, svg, video, canvas, iframe';
+    const FRAME = '.ui-page, .ui-page__body, main, .ui-app-shell__main, .ui-band, .ui-page-shell__main, body';
+    const clear = c => c === 'rgba(0, 0, 0, 0)' || c === 'transparent';
+    const edged = el => { const s = style(el); return parseFloat(s.borderLeftWidth) > 0 && parseFloat(s.borderRightWidth) > 0 || !clear(s.backgroundColor) || s.boxShadow !== 'none'; };
+    const beside = el => { const p = el.parentElement; if (!p) return false; const r = rect(el); return [...p.children].some(o => o !== el && visible(o) && !['absolute', 'fixed'].includes(style(o).position) && rect(o).top < r.bottom - 1 && rect(o).bottom > r.top + 1 && (rect(o).right <= r.left + 1 || rect(o).left >= r.right - 1)); };
+    const inner = el => { const s = style(el), r = rect(el); return { left: r.left + parseFloat(s.borderLeftWidth) + parseFloat(s.paddingLeft), right: r.right - parseFloat(s.borderRightWidth) - parseFloat(s.paddingRight) }; };
+    const flagged = [];
+    for (const el of document.body.querySelectorAll('*')) {
+      if (!visible(el) || fixedBar(el) || el.closest('svg')) continue;
+      const s = style(el);
+      if (/^inline/.test(s.display) || s.display === 'contents' || ['absolute', 'fixed'].includes(s.position) || s.float !== 'none') continue;
+      const r = rect(el);
+      const extra = s.boxSizing === 'border-box' ? 0 : parseFloat(s.paddingLeft) + parseFloat(s.paddingRight) + parseFloat(s.borderLeftWidth) + parseFloat(s.borderRightWidth);
+      // 멈춘 폭: max-width 에 닿았거나, 폭을 px 로 못 박았다(width: 390px). 그릇이 더 좁아 채우는 것은 멈춘 것이 아니다
+      let max = s.maxWidth.endsWith('px') && Math.abs(r.width - (parseFloat(s.maxWidth) + extra)) <= 1 ? parseFloat(s.maxWidth) : null;
+      if (max == null) { try { const w = el.computedStyleMap().get('width'); if (w && w.unit === 'px') max = w.value; } catch {} }
+      if (max == null) continue;
+      // 덩어리만 본다: 점·아이콘·단계 표시 같은 작은 요소(폭 120px 미만 또는 높이 32px 미만)는 줄 안 부품이다
+      if (r.width < 120 || r.height < 32) continue;
+      // 글: 글 요소가 읽는 폭(measure 의 절반 이상)에서 멈춘 것·말줄임(text-overflow: ellipsis)으로 자르는 글 상자·표 칸 안(칸 글은 시작선에 붙는다)
+      if (el.matches(TEXT) && max >= measure / 2 || s.textOverflow === 'ellipsis' || el.closest('td, th') || Math.abs(max - measure) <= 1) continue;
+      if (el.matches(CONTROL) || el.closest('.ui-field, .ui-input-wrap, label')) continue;
+      if (beside(el)) continue;
+      // 그릇: 위로 올라가며 상자·쪽 틀·열을 찾는다. 가는 길에 옆 형제가 있는 조상은 열이다
+      let host = null;
+      for (let p = el.parentElement; p; p = p.parentElement) {
+        if (p.matches(FRAME) || edged(p) || beside(p)) { host = p; break; }
+      }
+      if (!host || flagged.some(f => f.contains(el)) || skipFor(el, name)) continue;
+      const box = inner(host), W = box.right - box.left;
+      if (W <= r.width + 1) continue;
+      const L = r.left - box.left, R = box.right - r.right;
+      if (L < -1 || R < -1) continue; // 그릇 밖으로 넘친 것(가로 스크롤)은 다른 판정이 본다
+      const diff = Math.abs(L - R), limit = Math.max(24, W * .08);
+      if (diff < limit) continue;
+      flagged.push(el);
+      warn(name, el, `${L < R ? '오른쪽' : '왼쪽'}만 ${round(Math.max(L, R))}px 빈다(왼쪽 ${round(L)} · 오른쪽 ${round(R)}, 그릇 안쪽 ${round(W)}px, 최대 폭 ${round(max)}px, 기준 ${round(limit)}px)`, { left: round(L), right: round(R), inner: round(W), maxWidth: round(max), limit: round(limit), host: selector(host) });
     }
   })();
 

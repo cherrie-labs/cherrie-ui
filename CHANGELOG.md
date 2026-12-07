@@ -13,6 +13,7 @@ git tag는 아직 달지 않는다. 새 변경은 맨 위 「다음 판(미출�
 | 무엇이 바뀌었나 | 제품이 할 일 |
 | --- | --- |
 | 스크립트의 `Armatura.version`(`"0.2.0"`)을 지웠다. 판 번호(`tokens.json`의 `version`)와 다른 수라 판을 잘못 읽게 했다 | 제품 코드가 `Armatura.version`을 읽으면 `undefined`가 된다. 판은 `tokens.json`의 `version`으로 본다 |
+| 달력(`ui-calendar`)이 최대 폭(400px)에서 멈출 때 놓인 칸의 왼쪽이 아니라 가운데에 선다(`margin-inline: auto`). 넓은 카드에서 오른쪽만 비던 모습을 없앴다 | 달력을 칸 왼쪽에 붙여야 하는 화면이면 제품 CSS에서 `margin-inline: 0`을 준다. 칸을 다 채우려면 `ui-calendar--fill` |
 
 ### 새로 생긴 것
 
@@ -35,6 +36,7 @@ git tag는 아직 달지 않는다. 새 변경은 맨 위 「다음 판(미출�
 - **도구 견본 셋(분류 `tools`):** `TemplateEditor`(레이어 나무 · 캔버스 · 속성 패널 · 도구 막대, 판 단위 자리와 배율), `TemplateBoard`(칸반 열 넷 · 카드 · 담당 · 끌기 자리, Alt+화살표로 옮기기), `TemplateCalendar`(`ui-calendar--fill` 한 달 달력 · 그날 일정 목록 · 새 일정 대화상자). README 둘째 줄에 `<!-- template: category=tools -->`가 있다. 셋 다 `.pv-*` 틀 없이 쪽 전체가 검사 범위이고, `tools/capture/test-template-tools.mjs`가 1440·1200·700·390px × 두 테마에서 쪽 검사(`auditPage`) 경고 0 · 가로 넘침 0 · 대비 미달 0 · 상자 안 한쪽만 빈 덩어리 0과 견본별 행동을 본다. 편집기 판은 사용자 문서라 테마와 상관없이 밝은 색(`data-theme="light"`)이고, 확대해 판이 캔버스보다 커지면 위 · 왼쪽부터 스크롤된다. 보드는 거르기를 켠 채 끌어 놓아도 화면에서 놓은 자리에 들어간다(자리를 순번이 아니라 「이 카드 앞」으로 넘긴다). 달력은 두 칸일 때 카드와 옆 칸이 본문 아래 끝까지 같은 높이로 서고, 새 일정에 「하루 종일」 스위치가 있다.
 - **600px 미만 누를 자리 44px:** 손가락 화면(`pointer: coarse`)과 600px 미만 폭에서 `Calendar` 날 칸 높이가 밀도와 상관없이 44px 이다. `Dialog`·`Drawer` 닫기 단추는 보이는 크기를 두고 `::after`로 누름 범위만 44 × 44px 로 넓힌다.
 - **README 화면 견본 수 자동:** README 「한눈에」 표의 화면 견본 수를 `<!-- count:templates -->` 표식으로 바꿔 `build_catalog.py`가 `components/Template*` 폴더를 세어 채운다(부품 수 `count:components`와 같은 방법).
+- **한쪽 빈 상자 검사:** 쪽 검사(`auditPage`)에 「한쪽 빈 상자」 경고를 더했다. 상자 안 덩어리가 최대 폭이나 px로 못 박은 폭에서 멈춰 좌우 빈 폭 차가 max(24px, 안쪽 폭 8%) 이상이면 걸린다(읽는 폭의 글·폼 칸·작은 요소·줄 배치는 뺀다). `tools/capture/check-balance.mjs`가 샘플 사이트 모든 쪽과 부품 미리보기를 1440·1200·700·390px에서 돌린다. 예약·업무 달력, 부품 미리보기 52개의 견본 묶음·휴대폰 틀, 문서 사이트 그림 두 곳을 고치고, 폭 자체가 보여 줄 대상인 견본 둘(Cover·Stack)은 이유를 달아 빼서 0건이다. 기준과 고친 목록은 `components/Page/README.md` 「한쪽 빈 상자」.
 
 ## 3 — 2026-12-07
 

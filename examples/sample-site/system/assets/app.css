@@ -156,7 +156,8 @@
   /* 쪽 여백 그림: 화면(가장자리 띠 = page-gutter) · 제목·글 줄 · 표 */
   .app-gutter-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--space-64) * 4)), 1fr)); gap: var(--gap-block); }
   .app-gutter { display: grid; gap: var(--gap-item); margin: 0; }
-  .app-gutter__screen { display: grid; grid-template-columns: var(--space-16) minmax(0, 1fr) var(--space-16); max-inline-size: calc(var(--space-64) * 5);
+  /* 화면 그림은 칸을 채운다(최대 폭에서 멈추면 칸 오른쪽만 빈다 — Page README 「한쪽 빈 상자」) */
+  .app-gutter__screen { display: grid; grid-template-columns: var(--space-16) minmax(0, 1fr) var(--space-16);
     padding-block: var(--space-16); /* spacing: 그림 속 화면의 위아래 여백(그림 눈금) */ border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden;
     /* 띠(page-gutter)는 화면 바탕에 칠한다. 끝까지 붙는 표가 띠 위에 그려져야 하므로 띠를 요소로 겹치지 않는다 */
     background: linear-gradient(to right, var(--info-soft) var(--space-16), var(--bg) 0 calc(100% - var(--space-16)), var(--info-soft) 0); }
@@ -263,6 +264,6 @@
   .app-check-zoom :is(.ui-check__box, .ui-radio__dot) { inline-size: var(--control-sm); block-size: var(--control-sm); margin-block-start: 0; }
   .app-check-zoom .ui-check__box svg { inline-size: var(--icon-md); block-size: var(--icon-md); }
   .app-check-zoom .ui-radio__dot::after { inline-size: var(--space-12); block-size: var(--space-12); }
-  .app-photo-demo { inline-size: calc(var(--space-64) * 2); }
+  .app-photo-demo { inline-size: calc(var(--space-64) * 2); margin-inline: auto; /* 견본 상자 가운데(한쪽 빈 상자) */ }
   .app-pattern-meta { padding-block-start: var(--gap-block); border-block-start: 1px solid var(--border-subtle); }
 }
