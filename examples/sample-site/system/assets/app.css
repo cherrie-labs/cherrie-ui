@@ -311,4 +311,44 @@
   .app-check-zoom .ui-radio__dot::after { inline-size: var(--space-12); block-size: var(--space-12); }
   .app-photo-demo { inline-size: calc(var(--space-64) * 2); margin-inline: auto; /* 견본 상자 가운데(한쪽 빈 상자) */ }
   .app-pattern-meta { padding-block-start: var(--gap-block); border-block-start: 1px solid var(--border-subtle); }
+
+  /* 놀이터(playground.html): 왼쪽 HTML 편집 칸 · 오른쪽 미리보기. 놀이터 폭이 960px 이상이면 두 칸(2 : 3), 그보다 좁으면 편집 칸 위 · 미리보기 아래.
+     두 칸일 때 칸 높이는 같다(편집 칸 글이 길어도 칸 안에서 스크롤한다) */
+  .app-pg { container: app-pg / inline-size; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-block); }
+  .app-pg__split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-block); }
+  @container app-pg (min-width: 960px) { .app-pg__split { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } }
+  /* 칸은 예시 틀(Example)처럼 figure · figcaption(머리 줄)이다. 머리 줄의 이름(h2)은 칸 안 글이라 쪽의 시작선이 아니다 */
+  .app-pg__pane { display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0; margin: 0; overflow: hidden;
+    border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+  /* 칸 머리 줄: 이름 · 조작. 조작이 넘치면 다음 줄로 접고, 그 줄도 왼쪽 끝이 이름과 같은 선이다 */
+  .app-pg__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8) var(--space-12);
+    padding: var(--space-8) var(--space-8) var(--space-8) var(--space-16); /* spacing: 예시 틀(Example) 막대와 같은 안쪽 여백 */ border-block-end: 1px solid var(--border); }
+  .app-pg__title { flex: 1 1 auto; margin: 0; font: var(--type-label); font-weight: 600; color: var(--text); }
+  .app-pg__controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); }
+  .app-pg__select { min-inline-size: 0; max-inline-size: calc(var(--space-64) * 4); }
+  /* 편집 칸: 코드 블록(ui-code-block) 면 위에 칠한 pre 와 글자를 받는 textarea 를 한 칸에 겹친다. 둘의 글꼴·여백·줄 높이가 같아야 글자가 겹친다 */
+  .app-pg__editor { display: grid; block-size: calc(var(--space-64) * 6); border: 0; border-radius: 0; }
+  .app-pg__editor > pre, .app-pg__input { grid-area: 1 / 1; min-inline-size: 0; min-block-size: 0; margin: 0;
+    padding: var(--space-12) var(--space-16); /* spacing: CodeBlock 코드 줄과 같은 안쪽 여백 */ font: inherit; letter-spacing: inherit; tab-size: 2; white-space: pre; overflow-wrap: normal; }
+  .app-pg__editor > pre { overflow: hidden; pointer-events: none; }
+  /* 코드 블록의 가로 넘침 흐림(code-block.css mask-image)은 편집 칸에서 끈다. 긴 줄 끝에서 치는 글자와 캐럿이 흐려진다 */
+  .app-pg__editor > pre { -webkit-mask-image: none; mask-image: none; }
+  /* 글자 색은 코드 글자(code-text)지만 칠하지 않는다(text-fill 투명). 보이는 글자는 밑의 pre 가 문법 색으로 그린 같은 글이다 */
+  .app-pg__input { resize: none; border: 0; border-radius: 0; background: transparent; color: var(--code-text); -webkit-text-fill-color: transparent; caret-color: var(--code-text); overflow: auto; }
+  .app-pg__input::selection { background: var(--code-line-highlight); -webkit-text-fill-color: transparent; }
+  .app-pg__input:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+  /* 손가락 화면: 입력 칸 글자가 16px 보다 작으면 iOS 가 확대한다(00-base). 칠한 pre 도 같은 크기로 맞춘다 */
+  @media (hover: none) and (pointer: coarse) {
+    .app-pg__editor { font-size: var(--type-body-lg-size); line-height: var(--type-body-lg-line); }
+  }
+  .app-pg__scale { font: var(--type-caption); color: var(--text-2); }
+  /* 미리보기 무대: 고른 폭(1280·390)의 화면(__screen)을 옅은 바탕 가운데에 둔다(양옆 여백이 같다).
+     iframe 은 고른 폭 그대로이고, 무대가 좁으면 playground.js 가 --pg-scale 로 줄인다. __screen 은 줄인 크기만 차지한다 */
+  .app-pg__stage { display: grid; justify-items: center; block-size: calc(var(--space-64) * 10); background: var(--bg-subtle); }
+  .app-pg__stage[data-width="390"] { padding-block: var(--space-16); /* spacing: 예시 틀(Example) 무대와 같은 여백 */ }
+  .app-pg__screen { --pg-w: 100%; --pg-scale: 1; position: relative; overflow: hidden; inline-size: calc(var(--pg-w) * var(--pg-scale)); block-size: 100%; }
+  .app-pg__frame { position: absolute; inset-block-start: 0; inset-inline-start: 0; display: block; inline-size: var(--pg-w); block-size: calc(100% / var(--pg-scale));
+    transform: scale(var(--pg-scale)); transform-origin: 0 0; border: 0; background: var(--bg); }
+  .app-pg__stage[data-width="390"] .app-pg__screen { box-shadow: 0 0 0 1px var(--border); }
+  @container app-pg (min-width: 960px) { .app-pg__editor, .app-pg__stage { block-size: calc(var(--space-64) * 10); } }
 }

@@ -30,12 +30,13 @@ python3 examples/sample-site/system/build.py
 | `templates.html` 템플릿 | 화면 견본(`Template*`, 미리보기 1행 `group="Templates"`) 카드 격자. 분류 탭(전체 + 견본이 있는 분류, 고른 탭은 주소의 `?category=`), 카드마다 미리 찍은 큰 썸네일(1200px 화면에서 글자가 있는 576×360 창, 880×550, 늦게 불러오지 않는다)·이름(h2, 상세로)·README 첫 문장·분류·밀도·「README」·「크게 열기」(새 탭의 `preview.html`). 1440px 세 줄, 1200·700px 두 줄, 390px 한 줄. 덜 찬 마지막 줄은 가운데로 민다. 주소로 고른 탭이 넘치는 탭 목록 밖이면 목록만 넘겨 보이게 한다. 분류는 README 둘째 줄의 `<!-- template: category=<값> -->` 주석, 밀도는 미리보기 `<html>`의 `data-density`(없으면 보통)에서 읽는다. 공용 목록 파일이 없어 `Template*` 폴더를 더하고 `build.py`를 다시 돌리면 쪽에 나타난다 | Tabs, Badge(개수), Grid, Card, AspectRatio, Button, EmptyState |
 | `themes.html` 테마 | 견본 테마(`themes/themes.json`) 비교. 왼쪽 칸 맨 위 「이 테마 CSS 복사」(파일 글 그대로, 기본 스타일은 꺼짐. 실패하면 아래 코드 상자를 펼쳐 글자를 선택하고 옆 글 「선택했습니다」, 낭독 「복사하지 못했습니다. 선택된 글자를 직접 복사해 주세요.」), 그 아래 목록 「기본 스타일과 견본 테마 3벌」(라디오 카드: 이름은 그 테마의 제목 글꼴, 한 줄 설명, 브랜드 열 단계 띠, 본문·제목 글꼴과 `radius-md`). 오른쪽 견본 화면 iframe(`theme-preview.html`, 견본 쪽 높이만큼 늘어난다)과 그 위 폭 고르기 「넓은 화면」(1,024px 배치를 칸 폭에 맞춰 줄여 보인다. 문서 쪽 600px 이상의 처음 값)·「휴대폰」(390px 배치 그대로 가운데). 고른 테마는 주소의 `?id=`, 견본 화면의 밝음·어두움은 위 막대를 따른다(다시 열지 않고 메시지로 바꾼다). 아래 「이 테마 CSS」(파일·대표색·글꼴·모서리·대비 쌍 수와 가장 여유가 적은 쌍, CSS 코드 블록)와 「쓰는 법」. 앱 틀 1100px 이상은 목록 300 · 견본 나머지이고 목록 칸이 위 막대 아래에 붙어 견본을 내려 봐도 남는다. 그 아래는 위아래(목록 카드 두 칸). 600px 미만은 목록 카드 대신 테마 이름 Segmented 가 위 막대 아래에 붙는다 | SelectableCard, SegmentedControl, Button, MetadataList, CodeBlock, Section, EmptyState |
 | `theme-preview.html` 테마 견본 화면 | 테마 쪽 iframe 이 여는 한 쪽(탐색에 없다). `?id=<견본 테마>`로 `themes/<id>.css`를 `tokens.css` 뒤에 건다. 샘플 상점 「소담 공방」 데이터(`../commerce/assets/data/catalog.js`·`../store/assets/data/store-data.js`)로 그린 상점 머리 막대(분류 링크, 768px 미만은 메뉴 단추가 여는 서랍), 상품 카드 넷(900px 미만 두 칸 두 줄), 주문 폼과 상담 대화창(나란히 같은 높이, 768px 미만 위아래), 재고 표(상태 탭으로 거르기, 600px 미만 쌓기). 손님 화면 셋은 `data-preset="consumer"`, 재고 표는 프리셋 없이 둔다 | TopNav, Drawer, SidebarNav, Card(product), Badge, Button, TextField, SelectableCard, Progress, MetadataList, Checkbox, ChatPanel, Chat, Composer, Avatar, Tabs, Table |
+| `playground.html` 놀이터 | 왼쪽 HTML 편집 칸(textarea를 코드 블록 면 위에 겹치고, 밑의 pre가 highlight.js 문법 색으로 같은 글을 그린다)과 오른쪽 미리보기(iframe `srcdoc`, `sandbox`에 `allow-same-origin`이 없어 미리보기 스크립트는 이 사이트의 문서·저장소에 닿지 못한다. srcdoc 문서에서 던지는 `history.replaceState` 오류는 미리보기에만 끼운 스크립트가 삼킨다). 편집 칸은 HTML 문서 한 벌이고 `tokens.css` · `bundle.css` · `bundle.js`를 `<link>`·`<script>`로 부른다(srcdoc의 기준 주소가 이 쪽이라 상대 주소가 맞는다). 미리보기 테마(밝음·어두움)와 폭(1280·390, 무대가 640px 보다 좁으면 390으로 연다)은 미리보기에만 걸고(무대가 고른 폭보다 좁으면 그 폭 화면을 `transform: scale`로 줄이고 막대에 비율을 적는다), 밀도와 견본 테마(`themes/themes.json`이 있을 때만 보인다)는 코드의 `data-density`와 테마 `<link>`(tokens.css와 bundle.css 사이)를 고친다. 불러오기는 템플릿 전부와 부품 예시 묶음 전부다(「불러오기」를 눌러야 편집 중인 글을 덮는다). 고칠 때마다 주소의 `#c=`에 코드·테마·폭을 deflate-raw(`CompressionStream`)로 줄여 담고, 「주소 복사」가 그 주소를 복사한다(deflate-raw를 못 하면 `#t=`, 잘린 주소를 열면 경고 토스트, 8,000자를 넘는 주소는 내려받기를 권하는 경고 토스트). 「HTML 내려받기」는 상대 주소를 이 쪽 기준 절대 주소로 바꾼 파일이다. 주소의 `?template=<이름>` · `?component=<부품>&example=<묶음 이름>`으로 열면 그 코드를 불러오고, 없는 이름이면 경고 토스트와 기본 예시(Card 첫 예시)를 연다. 1440px에서 편집 칸 왼쪽 · 미리보기 오른쪽(2 : 3), 놀이터 폭 960px 미만은 위아래 | PageHeader, Button, SegmentedControl, Select, CodeBlock(면·문법 색), Toast |
 | `patterns.html` 패턴 | `patterns.md` 15절. 위에 절 목록, 절 끝에 그 절 글에 이름이 나온 부품·화면 견본(`Template*` 미리보기)·샘플 화면과 그 패턴을 「」로 부르는 부품 README | List, Section, MetadataList, CodeBlock, Table |
 | `content.html` 문구 | README 「내용 원칙」 + `copy.md` 11절. 「쓴다」「대신」과 「쓰지 않는다」 열이 있는 표(위치 단어, 짧게 쓰는 문구)만 해야 할 것·하지 말 것 짝으로 그린다 | DoDont, Table, Section |
 | `changelog.html` 변경 기록 | `CHANGELOG.md`의 판마다 Timeline 한 줄(소제목별 건수), 판 절 안에 원문 소제목(고칠 것·새로 생긴 것·390px에서 달라지는 것·알려진 한계) | Timeline, Table, Section |
 | `contributing.html` 기여 | 부품을 더하는 순서(README.md·SYNC.md 문장을 단계마다 원천과 함께), `SYNC.md` 전부, README 「저장소 지도」「변형하고 확장하는 법」, 부품 README 의 `##` 절 이름 통계, `preview.html` 첫 줄과 분류 값 | Table, CodeBlock, CopyButton |
 
-`build.py`의 `NAV`가 탐색의 파일 이름을 정한다. 파일이 없으면 `exists: false`로 적어 화면이 거른다. 지금은 스무 쪽이 모두 있다.
+`build.py`의 `NAV`가 탐색의 파일 이름을 정한다. 파일이 없으면 `exists: false`로 적어 화면이 거른다. 지금은 스물한 쪽이 모두 있다.
 
 | 묶음 | 파일(없으면 숨김) |
 | --- | --- |
@@ -44,6 +45,7 @@ python3 examples/sample-site/system/build.py
 | 컴포넌트 | `components.html`(전체 목록), 분류마다 접히는 묶음 아래 `component.html?name=<이름>` |
 | 템플릿 | `templates.html`(전체 목록), 템플릿 분류(`build.py`의 `TEMPLATE_CATEGORIES` 차례, 견본이 있는 분류만)마다 접히는 묶음 아래 `component.html?name=<Template 이름>` |
 | 테마 | `themes.html`(견본 테마) |
+| 놀이터 | `playground.html`(HTML 편집과 미리보기) |
 | (묶음 이름 없음) | `patterns.html`(패턴), `content.html`(문구), `changelog.html`(변경 기록), `contributing.html`(기여). 원천에 이 넷을 묶는 이름이 없어 탐색에서 묶음 제목 없이 둔다 |
 
 탐색의 이름은 쪽이 있으면 그 쪽 `<title>`의 「 — 」 앞 글자, 없으면 `NAV`의 이름이다. 「전체 목록」만 이름을 고정했다.
@@ -78,6 +80,8 @@ python3 examples/sample-site/system/build.py
 
 문서 쪽이 쓸 부품 셋을 Armatura에 더했다. `Example`(예시 틀: 테마·폭 390 전환과 코드 펼치기·복사), `DoDont`(해야 할 것·하지 말 것 두 칸), `CopyButton`(이름 옆 복사 단추)이다. 컴포넌트 상세가 셋을 모두 쓰고, 기초·안내 쪽은 표 이름 칸마다 `CopyButton`을, 문구 쪽은 `DoDont`를, 레이아웃 쪽 Grid 예시는 `Example`을 쓴다. `Example`에 `data-theme-value`를 주지 않으면 위 막대에서 고른 테마를 따라가고, 예시 막대에서 테마를 고른 뒤에는 그 값에 머문다.
 
+놀이터 데이터는 `playground.py`가 만든다(`build.py`가 부르고 `assets/playground-data.js`에 쓴다). 템플릿 목록은 `build.py`가 찾은 `Template*` 폴더 그대로라 템플릿을 더하면 `build.py` 재실행만으로 불러오기에 들어간다. 템플릿 미리보기의 `<script src="../standalone.js">` 줄은 Armatura 세 줄(`tokens.css`·`bundle.css`·`bundle.js`, 첫 `<style>` 앞)로 바꾸고, 나머지 상대 주소는 놀이터 쪽 기준으로 다시 적는다. 이 줄이 없는 템플릿이면 `build.py`가 멈춘다. 예시는 상세 쪽 「변형과 상태」의 예시 묶음 코드를 쪽 틀(`<main class="ui-page">`)에 넣은 문서다. `python3 examples/sample-site/system/test_playground.py`가 데이터를, `node tools/capture/test-playground.mjs`가 쪽을 시험한다.
+
 화면 견본(`Template*`)은 컴포넌트 목록에서 빼고 템플릿 쪽(`templates.html`)에 싣는다. 상세는 같은 `component.html?name=<이름>`이다. 템플릿은 자기 클래스·스크립트가 없어 「클래스·속성·이벤트·토큰」과 「샘플에서 쓴 곳」을 그리지 않고, 「해야 할 것」「하지 말 것」은 그림 칸 없는 목록 절이며, 「관련 부품」은 「쓰는 부품」이다. 경로는 「템플릿」, 분류 태그는 템플릿 쪽의 그 분류 탭으로 가고, 메타 줄 첫 칸은 밀도다. README 절 「쓰는 부품」과 「화면 순서」는 「구성」 절로 간다. 컴포넌트의 「구성 요소」 절과 같은 자리이고, 템플릿에는 부분 표가 없어 절 이름이 「구성」이다. 분류 값은 dashboard(대시보드) · table(표) · form(입력 폼) · settings(설정) · auth(로그인) · tools(도구) · content(콘텐츠) · ai(AI) · gallery(갤러리) · shell(앱 틀) · state(상태 화면)이고, 주석이 없거나 모르는 값이면 `build.py`가 멈춘다. `python3 examples/sample-site/system/test_templates.py`가 새 폴더를 더했을 때 목록에 드는지 시험하고, `node tools/capture/test-templates-page.mjs`가 쪽을 1440·700·390px 두 테마로 시험한다.
 
 ### 컴포넌트 상세의 표준 절
@@ -89,7 +93,7 @@ python3 examples/sample-site/system/build.py
 | 1 | 개요 | README 첫 문단(쪽 머리 설명), 그 뒤 머리글 문단과 「푸는 문제」, `preview.html` 전체를 담은 `Example` |
 | 2 | 언제 쓰나 | 「언제 쓰나」 절. README가 `### 쓰지 않을 때` 소제목으로 가른 부품만 「쓸 때」「쓰지 않을 때」 두 묶음으로 보인다. 소제목이 없는 절(표·문단 하나)은 차례 그대로다. 글을 읽어 짐작하지 않는다. 다른 부품 이름은 그 상세로 잇는다 |
 | 3 | 구성 요소(템플릿은 「구성」) | 부분 표(`component_doc.py`의 `anatomy_table`). README에 부분 클래스를 행 머리에 둔 표(머리 「클래스·요소·부분 \| 뜻·하는 일·역할·설명·내용」)가 있으면 그 표에서 첫 칸이 클래스 이름만인 행을 그대로 옮긴다(클래스마다 `CopyButton`, 복사 값은 태그를 뗀 이름). 속성 선택자가 든 상태 행(`tbody[aria-busy="true"]`)과 첫 칸에 쓰는 법이 붙은 행은 뺀다. `ui-table__truncate` 같은 도우미 클래스는 BEM 부분이라 남긴다. 그런 표가 없으면 「마크업」 html 코드의 자기 부분 클래스(나온 차례, 감싼 부분 수만큼 들여 씀)와 태그, 그 뒤에 코드에 없지만 README 「부분:」 목록에 있거나 README가 이름·역할을 준 부분(요소 칸 —). 이름 칸은 README가 「이름(`__부분`)」(괄호 안이 그 부분 코드 하나일 때)이나 「이름은 `__부분`」 꼴로 부른 낱말. 「README 문장」 칸은 그 부분이 주어인 문장(「`__foot`은 …」)이나 정의하는 문장(「날짜 구분은 `ui-chat__day`」), 없으면 이 부품의 부분 가운데 그 부분 하나만 부르는 문장에 「언급」 표시. 문장은 README 문단과 글머리표 항목에서만 찾는다(표 칸·번호 목록의 조각은 역할이 아니다). 줄인 이름(`__avatar`)은 자기 부분 가운데 그 접미사가 하나뿐이고 부품 블록이 하나이거나 그 부분이 주된 블록(코드에 먼저 나온 블록)의 것일 때만 센다. 이름이나 문장이 있는 부분이 둘 미만이거나 빈 행이 절반을 넘으면 표 없이 메모만 둔다. 표 아래 「구성 메모」는 「마크업」·「클래스」 항목 가운데 `__부분` 이름이 든 것과 「쓰는 컴포넌트」. 표가 있으면 「부분:」 목록 항목과 표에 든 문장을 문장 단위로 뺀다(뺀 문장의 부분 이름은 이름표 줄에 남는다) |
-| 4 | 변형과 상태 | 「마크업」 항목 가운데 `--변형`·`aria-`·`disabled`·「변형」「상태」가 든 것, `preview.html`의 예시 묶음(`data-example`)마다 `Example` 하나(`?example=<이름>`). 30줄 이하인 코드는 처음부터 펼쳐져 있고(`data-code="open"`, 더 긴 코드는 「코드」 단추로 연다), 무대와 코드 사이 한 줄 설명(`__note`)에 묶음의 설명과 「이 모양을 만드는 클래스·속성」(그 부품의 API 표에 든 클래스·속성 가운데 코드에 쓰인 것)을 적는다. 처음 넷만 바로 보이고, 여섯 개 이상이면 나머지는 접힌 `Accordion` 안에 둔다(iframe 수와 Tab 횟수를 줄인다) |
+| 4 | 변형과 상태 | 「마크업」 항목 가운데 `--변형`·`aria-`·`disabled`·「변형」「상태」가 든 것, `preview.html`의 예시 묶음(`data-example`)마다 `Example` 하나(`?example=<이름>`). 30줄 이하인 코드는 처음부터 펼쳐져 있고(`data-code="open"`, 더 긴 코드는 「코드」 단추로 연다), 무대와 코드 사이 한 줄 설명(`__note`)에 묶음의 설명과 「이 모양을 만드는 클래스·속성」(그 부품의 API 표에 든 클래스·속성 가운데 코드에 쓰인 것)을 적는다. 처음 넷만 바로 보이고, 여섯 개 이상이면 나머지는 접힌 `Accordion` 안에 둔다(iframe 수와 Tab 횟수를 줄인다) 예시 틀 막대의 제목 뒤에 「놀이터에서 열기」(`playground.html?component=<부품>&example=<묶음 이름>`)가 있다. 템플릿 상세는 쪽 머리 메타 줄에 같은 링크(`?template=<이름>`)를 둔다 |
 | 5 | 해야 할 것과 하지 말 것 | 같은 이름의 절. `DoDont` 두 칸. 칸마다 README 절 끝의 `html` 코드 블록을 그림 칸(`__example`)에 그린다 |
 | 6 | 접근성과 키보드 | 「행동」·「접근성」 문장 가운데 키 이름(Tab·Enter·Space·Esc·방향키·Home·End·Shift+↑ 등)이 든 조각으로 만든 `Kbd` 표. 「키보드:」 문장은 쉼표마다 한 행이다. 좁은 폭 절은 이름 있는 키(Esc·Enter 등)가 든 문장만 쓰고 「캡처에서 볼 것」 메모는 뺀다. 앞뒤가 띄어 쓰인 「→」(「15px → 17px」)는 흐름 표시로 보고, 「화살표」는 같은 조각에 키·방향·누르기·옮기기가 있을 때만 키로 센다. 「행동」의 접근성 항목(aria·포커스·낭독 등). 그 아래 「색 대비」 표: 이 부품 몫 CSS 규칙이 읽는 색 토큰(`component_doc.py`의 `rule_tokens`. 주어 클래스가 다른 부품 블록인 규칙은 그 부품 몫이라 tooltip.css 의 `.ui-kbd`는 Kbd 표에 든다)끼리의 조합 가운데 `check_contrast.py`의 `pairs()`에 있는 것. 두 색이 실제로 한 자리에서 겹치는지는 보지 않는다. 바탕 짝이 부품 규칙에 하나도 없는 글자·선 토큰은 쪽 바탕(`bg`·`surface`) 위에서 잰 행(「쪽 바탕」)이다. 값은 `build.py`가 같은 계산식으로 기본 프리셋 두 테마에서 잰 것, 기준과 WCAG 항목(4.5:1 → 1.4.3, 3:1 → 1.4.11). 테마 칸 이름은 열 머리에만 있고(쌓인 표에서는 칸 위 `data-label`), 칸 안 묶음은 줄바꿈되어 표가 본문 폭(1200px에서 606px)을 넘지 않는다. 수치는 고정 폭(7ch)이라 배지 시작선이 행마다 같다. 16쌍을 넘으면 접힌 `Accordion`이다. 표가 없는 컴포넌트는 까닭(자기 CSS 파일 없음 · 색 토큰 없음 · 읽는 색 토큰이 짝에 없음)을 한 줄로 적는다 |
 | 7 | 휴대폰 모양 | 폭 390으로 연 `Example`, 「좁은 폭」·「좁은 폭·손가락 화면」·「좁은 폭과 넘침」·「반응형」 |
@@ -109,6 +113,7 @@ python3 examples/sample-site/system/build.py
 - 색: `tokens.json`의 `color.tokens`. 별칭은 `scripts/tokens_lib.py`의 `resolve`로 끝까지 따라간다. 대비는 `scripts/check_contrast.py`의 `pairs()`가 정한 쌍을 같은 계산식으로 잰다. 표에는 가장 낮은 값을 보인다. 바탕 토큰에는 그 위 `text*` 글자의 값을 보이고, 검사 쌍에 없는 토큰은 「검사 안 함」이다.
 - 컴포넌트: `components/<이름>/preview.html` 첫 줄의 `group`·`height`, 같은 폴더 `README.md` 첫 문단. 분류 이름과 순서는 `scripts/build_catalog.py`를 쓴다.
 - 컴포넌트 상세의 표준 절: `component_doc.py`가 `assets/component-docs.js`(`window.SystemComponentDocs`, 약 1MB)로 따로 쓴다. `component.html`만 이 파일을 읽는다.
+- 놀이터(`playground.py`): `assets/playground-data.js`(`window.PlaygroundData`, 약 0.7MB)에 템플릿 문서·부품 예시 묶음 코드·견본 테마 목록(`themes/themes.json`이 있고 `themes/<id>.css`가 있는 것)을 따로 쓴다. `playground.html`만 이 파일을 읽는다.
 - 탐색(`nav`): `build.py`의 `NAV` 표. 쪽 파일이 있는지(`exists`)와 그 쪽 `<title>`을 읽는다.
 - 검색 색인(`search`): 컴포넌트(이름·분류·README 첫 문장), 토큰(`tokens.json`의 색·글꼴·글자 스타일·간격·모서리·그림자·크기·움직임·겹침·폭 기준, 쓰임 첫 문장), 클래스(`src/css`가 정의하는 `ui-` 클래스 가운데 블록이 어느 컴포넌트의 자기 블록인 것, 아래 「샘플에서 쓴 곳」과 같은 표지). 토큰은 그 묶음의 기초 쪽(`foundations-*.html`)이 있으면 그 쪽의 `#token-<이름>`으로, 없으면 `tokens.html`의 같은 행으로 간다. 클래스는 그 컴포넌트 상세로 간다. 쪽은 `app.js`가 탐색 나무에서 더한다.
 - 샘플에서 쓴 곳(`usage.py`):
@@ -171,6 +176,9 @@ README의 「해야 할 것」「하지 말 것」 절 끝에 `html` 코드 블�
 | `templates.html?scenario=empty` | 템플릿 0개. 본문 빈 상태, 왼쪽 탐색에 분류 묶음이 없다 |
 | `component.html?name=TemplateDashboard` | 템플릿 상세. 경로 「템플릿」, 분류 태그, 밀도, 크게 열기 |
 | `component.html?name=TemplateNone` | 없는 템플릿. 템플릿 목록 안내 |
+| `playground.html?template=TemplateDashboard` | 놀이터에 템플릿을 불러온 상태(템플릿 상세의 「놀이터에서 열기」) |
+| `playground.html?component=Button&example=변형` | 놀이터에 부품 예시 묶음을 불러온 상태(예시 틀 막대의 「놀이터에서 열기」) |
+| `playground.html?template=TemplateNone` | 없는 이름. 경고 토스트와 기본 예시 |
 | `<아무 쪽>?search=border` | ⌘K 검색이 열린 채, 검색어 `border`의 결과 |
 | `<아무 쪽>?search=없는부품` | ⌘K 검색 결과 없음. 「검색어 지우기」·「컴포넌트 목록」 |
 | `<아무 쪽>?scenario=error` | 불러오기 실패. 다시 시도해도 같은 오류가 난다 |

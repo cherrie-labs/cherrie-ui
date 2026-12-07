@@ -7,6 +7,7 @@
    README 「바꿔 쓸 때 지킬 것」과 「하지 말 것」은 그림 칸 없는 목록으로 나란히 두고, 「화면 순서」는 「구성」이다.
    「관련 부품」 자리는 「쓰는 부품」 표다. 미리보기에 실제로 나오는 부품(build.py 가 클래스·data-ui·API 로 찾았다)이고 썸네일을 두지 않는다.
    경로와 분류 태그는 템플릿 쪽을 가리킨다.
+   「변형과 상태」 예시 틀마다 막대에 「놀이터에서 열기」(playground.html?component=&example=)를, 템플릿은 쪽 머리 메타 줄에 같은 이름의 링크(?template=)를 둔다.
    쓰는 부품: Breadcrumb, PageHeader, Section, Tag, Example, DoDont, Table, Kbd, CodeBlock, CopyButton, List, Card, AspectRatio, Accordion, EmptyState. */
 (() => {
   const ROOT = "../../../components/";
@@ -84,7 +85,9 @@
     function example(o) {
       const src = `${o.src}`;
       const code = o.source ? (o.open ? ' data-code="open"' : "") : ' data-code="off"';
-      return `<figure class="ui-example" data-ui="example" data-src="${esc(src)}"${o.width ? ` data-width-value="${o.width}"` : ""}${code}><figcaption class="ui-example__bar"><p class="ui-example__title">${esc(o.title)}</p></figcaption>${o.note ? `<p class="ui-example__note">${o.note}</p>` : ""}${o.source ? `<template class="ui-example__source">${o.source}</template>` : ""}</figure>`;
+      /* 「놀이터에서 열기」: 막대의 제목 뒤, 예시 틀이 만드는 조작(테마·폭·코드) 앞에 둔다. 놀이터가 같은 예시 묶음 코드를 불러온다 */
+      const play = o.play ? `<a class="ui-btn ui-btn--text ui-btn--sm app-play" href="${esc(o.play)}"><i class="ui-icon" data-icon="play"></i>놀이터에서 열기<span class="ui-sr-only"> (${esc(o.title)})</span></a>` : "";
+      return `<figure class="ui-example" data-ui="example" data-src="${esc(src)}"${o.width ? ` data-width-value="${o.width}"` : ""}${code}><figcaption class="ui-example__bar"><p class="ui-example__title">${esc(o.title)}</p>${play}</figcaption>${o.note ? `<p class="ui-example__note">${o.note}</p>` : ""}${o.source ? `<template class="ui-example__source">${o.source}</template>` : ""}</figure>`;
     }
     /* 예시 묶음의 한 줄 설명: 미리보기 이름표의 설명 + 그 모양을 만드는 부품 클래스·속성(코드에서 뽑았다) */
     function exampleNote(e) {
@@ -168,7 +171,8 @@
          (닫힌 details 안 iframe 은 불러오지도, 초점을 받지도 않는다) */
       if (doc.variantNotes.length || doc.examples.length) {
         const SHOWN = 4;
-        const grid = arr => `<div class="ui-grid ui-grid--auto ui-grid--top app-doc-examples" style="--_min: 420px">${arr.map(e => example({ src: `${preview}?example=${encodeURIComponent(e.name)}`, title: e.title, source: e.source, note: exampleNote(e), open: e.source.split("\n").length <= 30 })).join("")}</div>`;
+        const grid = arr => `<div class="ui-grid ui-grid--auto ui-grid--top app-doc-examples" style="--_min: 420px">${arr.map(e => example({ src: `${preview}?example=${encodeURIComponent(e.name)}`, title: e.title, source: e.source, note: exampleNote(e), open: e.source.split("\n").length <= 30,
+          play: S.frame.href(`playground.html?component=${encodeURIComponent(c.name)}&example=${encodeURIComponent(e.name)}`) })).join("")}</div>`;
         const head = doc.examples.length > SHOWN + 1 ? doc.examples.slice(0, SHOWN) : doc.examples;
         const rest = doc.examples.slice(head.length);
         const more = rest.length ? `<div class="ui-accordion"><details class="ui-accordion__item"><summary class="ui-accordion__trigger"><span class="ui-accordion__title">예시 ${rest.length}개 더 보기</span><i class="ui-icon ui-accordion__icon" data-icon="caret-down"></i></summary><div class="ui-accordion__inner"><div class="ui-accordion__content">${grid(rest)}</div></div></details></div>` : "";
@@ -316,7 +320,7 @@
       : `<span class="ui-tag">${esc(groupLabel[c.group] || c.group)}</span>`;
     const first = tpl ? `밀도 ${esc(tpl.densityLabel)} · ${tpl.densitySet ? S.code(`data-density="${tpl.density}"`) : `${S.code("data-density")} 없음(기본값)`}` : esc(S.usageLine(c));
     view.innerHTML =
-      `<header class="ui-page-header">${crumb(c.name)}<div class="ui-page-header__row"><h1 class="ui-page-header__title">${esc(c.name)}</h1>${tag}</div><p class="ui-page-header__desc">${c.summary ? md(c.summary) : "README.md 가 없다."}</p><p class="ui-page-header__meta app-doc-meta"><span>${first}</span>${readmeLink}<a class="ui-link" href="${esc(preview)}" target="_blank" rel="noopener">${tpl ? "크게 열기" : "미리보기만 따로 열기"}</a></p></header>` +
+      `<header class="ui-page-header">${crumb(c.name)}<div class="ui-page-header__row"><h1 class="ui-page-header__title">${esc(c.name)}</h1>${tag}</div><p class="ui-page-header__desc">${c.summary ? md(c.summary) : "README.md 가 없다."}</p><p class="ui-page-header__meta app-doc-meta"><span>${first}</span>${readmeLink}<a class="ui-link" href="${esc(preview)}" target="_blank" rel="noopener">${tpl ? "크게 열기" : "미리보기만 따로 열기"}</a>${tpl ? `<a class="ui-link" href="${esc(S.frame.href(`playground.html?template=${encodeURIComponent(c.name)}`))}">놀이터에서 열기</a>` : ""}</p></header>` +
       (doc ? "" : S.emptyState({ compact: true, icon: "file-text", title: "README.md 가 없어 표준 절을 만들지 못했다", text: `components/${c.name}/README.md 를 쓰고 build.py 를 다시 실행한다.` })) +
       sections.map((s, i) => `<section class="ui-section${i ? " ui-section--divided" : ""}" aria-labelledby="${s.id}"><div class="ui-section__header"><div class="ui-section__heading"><h2 class="ui-section__title" id="${s.id}">${esc(s.title)}</h2>${s.lead ? `<p class="ui-section__desc">${s.lead}</p>` : ""}</div></div>${s.body}</section>`).join("");
 

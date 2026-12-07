@@ -4,7 +4,7 @@
 //   components/<이름>/…            → 그 부품 미리보기
 //   src/css/<이름>.css · src/js/NN-<이름>.js → 마크업에 ui-<이름> 이 나오는 부품 미리보기와 샘플 쪽
 //   examples/sample-site/<사이트>/… → 그 사이트의 샘플 쪽 전부(shared/·portal.css 는 샘플 전부)
-// 만든 파일(components/bundle.*, dist/, system/assets/data.js 등)은 원천 변경을 따라오므로 보지 않는다.
+// 만든 파일(components/bundle.*, dist/, system/assets/data.js·playground-data.js 등)은 원천 변경을 따라오므로 보지 않는다.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -15,7 +15,7 @@ const ALL = [
   [/^src\/js\/00-core\.js$/, '핵심 스크립트'],
   [/^tools\/capture\/(audit|capture|layout-tokens|images)\.mjs$/, '화면 검사기'],
 ];
-const GENERATED = [/^components\/bundle\./, /^dist\//, /^examples\/sample-site\/system\/assets\/(data|component-docs)\.js$/, /^components\/[^/]+\/thumb/, /^src\/js\/01-icons\.js$/];
+const GENERATED = [/^components\/bundle\./, /^dist\//, /^examples\/sample-site\/system\/assets\/(data|component-docs|playground-data)\.js$/, /^components\/[^/]+\/thumb/, /^src\/js\/01-icons\.js$/];
 
 // 줄 앞 공백을 지우지 않는다: status --porcelain 은 「 M 경로」처럼 앞 두 칸이 상태라 지우면 경로 첫 글자가 잘린다
 const git = (root, a) => execFileSync('git', ['-C', root, ...a], { encoding: 'utf8' }).split('\n').filter(l => l.trim());
@@ -60,8 +60,8 @@ export async function selectChanged({ root, base, components, samples, files: gi
         for (const sub of ['', 'assets']) {
           let list = [];
           try { list = await fs.readdir(path.join(dir, sub)); } catch {}
-          // 문서 사이트의 만든 데이터(data.js·component-docs.js)는 모든 부품 이름을 담고 있어 빼고 본다
-          for (const f of list) if (/\.(html|js)$/.test(f) && !/^(data|component-docs)\.js$/.test(f)) t += await text(path.join(dir, sub, f));
+          // 문서 사이트의 만든 데이터(data.js·component-docs.js·playground-data.js)는 모든 부품 이름을 담고 있어 빼고 본다
+          for (const f of list) if (/\.(html|js)$/.test(f) && !/^(data|component-docs|playground-data)\.js$/.test(f)) t += await text(path.join(dir, sub, f));
         }
         siteText.set(site, t);
       }

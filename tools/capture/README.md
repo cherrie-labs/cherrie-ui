@@ -51,6 +51,7 @@ node tools/capture/test-example-code.mjs
 node tools/capture/test-capture-stable.mjs
 node tools/capture/test-templates-page.mjs  # 문서 사이트 템플릿 쪽: 분류 탭·썸네일·탐색·템플릿 상세
 node tools/capture/test-themes-page.mjs     # 문서 사이트 테마 쪽: 테마 고르기·견본 화면 값·폭·붙는 목록·CSS 복사(실패 포함)·글꼴 받기·넘침
+node tools/capture/test-playground.mjs  # 문서 사이트 놀이터: 편집→미리보기·sandbox 격리·템플릿 15개 첫 상호작용·테마·밀도·폭(1280 줄여 보기)·공유 주소·내려받기·불러오기·「놀이터에서 열기」
 ```
 
 `test-example-code.mjs`는 컴포넌트 상세의 예시 틀마다 미리보기와, 그 예시의 코드만 빈 쪽에 붙여 넣은 문서를 800px에서 그려 견준다. 붙여 넣은 쪽의 보이는 부품 요소(배치 부품 Stack·Cluster·Grid 제외)가 미리보기의 85% 미만이면서 셋 이상 모자라거나, 실행 오류가 나면 실패다. 미리보기 조작부(`pv-control`)와 결과 칸(`pv-out`) 안의 요소는 세지 않는다. 또 상세 쪽의 해야 할 것·하지 말 것 그림 칸을 1200·390px에서 열어, 칸이 비었거나 가로로 넘치거나 그림 속 요소가 칸 밖에 그려지면 실패다. `--only Button,DataTable`로 부품을 고르고, `--cells-only`로 그림 칸만 본다. 먼저 `python3 examples/sample-site/system/build.py`로 예시 코드를 만든다.
