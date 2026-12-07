@@ -13033,6 +13033,10 @@ window.SystemData = {
     "component": "Page"
    },
    {
+    "name": "ui-band--plain-narrow",
+    "component": "Page"
+   },
+   {
     "name": "ui-band--subtle",
     "component": "Page"
    },
@@ -15681,11 +15685,19 @@ window.SystemData = {
     "component": "Table"
    },
    {
+    "name": "ui-table__danger",
+    "component": "Table"
+   },
+   {
     "name": "ui-table__expand",
     "component": "Table"
    },
    {
     "name": "ui-table__group-name",
+    "component": "Table"
+   },
+   {
+    "name": "ui-table__muted",
     "component": "Table"
    },
    {
@@ -19091,11 +19103,35 @@ window.SystemData = {
           [
            "`TableOfContents`가 앱 틀 본문(`ui-app-shell__main`) 안에 있으면 `data-scroll-target` 없이도 그 본문을 스크롤 상자로 쓴다. 읽는 쪽 틀의 옆 칸 안 목차는 `data-fold` 대신 쪽 틀 폭(896px)으로 접힌다",
            "앱 틀 본문 안 목차에 본문 id를 `data-scroll-target`으로 적었다면 그대로 둬도 된다. 창 스크롤을 기대하고 앱 틀 본문 안에 둔 목차는 없어야 한다"
+          ],
+          [
+           "`Table`의 표 감싸개(`ui-table-wrap`)가 `position: relative`다. 칸 안의 화면 낭독기용 글자(`ui-sr-only`)가 감싸개 스크롤 밖에 놓여, 표를 옆으로 미는 폭에서 쪽 전체가 가로로 넘쳤다(소개 샘플 요금제 견줌표, 390px에서 508px)",
+           "감싸개 안에 `position: absolute`로 붙인 제품 요소가 있으면 기준 상자가 감싸개로 바뀐다. 그 요소의 자리를 다시 본다"
+          ],
+          [
+           "`Table` 펼친 상세 행의 칸 여백 규칙이 `.ui-table tr.ui-table__detail > td`로 좁아졌다. 전에는 상세 행 안에 든 하위 표의 칸까지 같은 여백(16)과 바탕(`surface-sunken`)을 받아 하위 표 행이 53px로 늘었다",
+           "상세 행 안 하위 표의 칸 여백을 제품 CSS로 되돌려 둔 곳이 있으면 지운다. 상세 행 안의 다른 표 칸이 상세 행 여백을 기대했다면 그 칸에 여백을 따로 준다"
+          ],
+          [
+           "`OtpInput`의 남은 시간 숫자 규칙이 `.numeric`에서 README 마크업과 같은 `.ui-type-numeric`을 고른다. 전에는 README대로 짠 마크업에 규칙이 걸리지 않아 숫자 폭이 고르지 않았다",
+           "README 마크업(`ui-type-numeric`)을 쓰면 할 일이 없다. 옛 CSS에 맞춰 `numeric` 클래스를 달았다면 `ui-type-numeric`으로 바꾼다"
+          ],
+          [
+           "**표의 남는 폭을 한 열이 갖는다.** 열 머리(`thead th`·`th[scope=\"col\"]`)나 `col`에 `ui-table__primary`를 달면 그 열이 `width: 100%`(최소 `--_min`, 기본 160px)로 남는 폭을 모두 갖고, 그 표의 다른 열 머리는 줄을 바꾸지 않는다. 그 열 칸(`td.ui-table__primary`) 안의 말줄임 글(`ui-table__truncate`)은 240px에서 멈추지 않고 열 폭을 다 쓴다. 칸 안 글자(`span.ui-table__primary`)의 뜻(굵기 500·본문 색)은 그대로다. 전에는 열 머리에 이 클래스를 단 표가 없어 넓힌 폭이 모든 열에 고르게 나뉘었다(주문 표 1920px에서 상태 열 내용 105px에 실제 226px)",
+           "할 일 없음(열 머리에 단 적이 없으면 바뀌지 않는다). 표마다 이름·제목 같은 글 열 하나의 머리에 `ui-table__primary`를 단다. 다른 열 칸 중 띄어쓰기가 있는 짧은 값(날짜·결제 수단·금액 보조 줄)에는 `ui-table__nowrap`을 단다. 달지 않으면 그 열이 낱말 폭까지 줄어 줄이 감긴다. 말줄임 글이 남는 폭을 다 쓰게 하려면 그 열 칸에도 `ui-table__primary`를 단다"
+          ],
+          [
+           "`AppShell` 상단 막대의 단추를 `control-sm`(32)으로 맞추는 규칙이 막대에서 열리는 팝오버·메뉴·대화상자·호버 카드 안 단추에는 걸리지 않는다. 600px 미만에서 팝오버 바닥 단추(「모두 읽음」 등)가 32px가 아니라 44px(`control-h`)다",
+           "상단 막대 팝오버 안 단추에 `ui-btn--sm`을 달아 높이를 맞춰 두었다면 그대로 두어도 된다(넓은 폭 32, 600px 미만 44). 크기 변형 없이 32px를 기대했다면 `ui-btn--sm`을 단다"
+          ],
+          [
+           "바탕이 바뀌는 띠(`ui-band--subtle`)가 위아래 선(`border`)을 긋는다. 이어진 회색 띠 사이에는 선을 한 번만 긋는다",
+           "제품 CSS가 `.ui-band--subtle`에 `border-block`을 덧입혔다면 지운다"
           ]
          ]
         }
        ],
-       "count": 18
+       "count": 24
       },
       {
        "title": "새로 생긴 것",
@@ -19116,7 +19152,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "**읽는 쪽의 뒤 옆 칸:** `ui-page__aside--end`. 목차가 아닌 옆 칸(글쓴이 소개·태그·관련 글)은 쪽 안쪽 폭 896px 미만에서 본문 위가 아니라 본문 뒤로 간다. 목차 옆 칸은 전처럼 본문 위의 접힌 한 줄이다."
+             "text": "**읽는 쪽의 뒤 옆 칸:** `ui-page__aside--end`. 목차가 아닌 옆 칸(글쓴이 소개·태그·관련 글)은 쪽 안쪽 폭 896px 미만에서 본문 위가 아니라 본문 뒤로 간다. 목차 옆 칸은 전처럼 본문 위의 접힌 한 줄이다. `components/Page/preview.html`의 「본문 뒤로 가는 옆 칸」 견본(`#pf-aside-end`)이 넓은 폭과 좁은 폭을 보인다."
             }
            ]
           },
@@ -19132,22 +19168,6 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "**표 감싸개 넘침:** `ui-table-wrap`에 `position: relative`를 더했다. 칸 안의 화면 낭독기용 글자(`ui-sr-only`)가 감싸개 스크롤 밖에 놓여, 표를 옆으로 미는 폭에서 쪽 전체가 가로로 넘쳤다(소개 샘플 요금제 견줌표, 390px에서 508px)."
-            }
-           ]
-          },
-          {
-           "blocks": [
-            {
-             "t": "p",
-             "text": "**OtpInput 남은 시간 숫자:** README 마크업은 `ui-type-numeric`인데 CSS는 `.numeric`을 골라 숫자 폭이 맞지 않았다. CSS를 README에 맞췄다."
-            }
-           ]
-          },
-          {
-           "blocks": [
-            {
-             "t": "p",
              "text": "**샘플을 쪽 틀로 옮김:** 주문·업무 화면(`commerce`·`workspace`)은 `compact`, 가계부·상점·예약·커뮤니티와 샘플 모음 쪽은 `regular`, 블로그(읽는 쪽 틀)·소개(띠 쪽 틀)는 `spacious`다. 각 사이트가 `<html data-density>`를 달고, 본문 감싸개(`ui-container`·`app-main`·`app-page`)를 쪽 틀(`ui-page`)로 바꿨다. 주문 목록·이슈 목록은 `data-width=\"full\"`이다. 숫자 변형과 `--space-16` 이상을 직접 읽던 간격은 역할(`gap-*`·`pad-box-*`)로, 옛 `--page-gutter`·`--page-bottom` 선언은 지웠다. `compact` 사이트의 작은 변형(`ui-btn--sm`·`ui-table--compact`·`ui-card--compact`)을 지웠고, 가계부는 거래 내역 표에만 `ui-table--compact`를 단다. 주문 표에는 행 높이 탭(`data-rows`)을 달았다. 샘플 제품 CSS에는 직접 적은 바탕색이 없다. 사이드는 `AppShell`의 `bg-side`, 본문은 `bg`를 그대로 쓴다. 사이트마다 바뀐 것은 각 README의 「고친 기록(2026-12-07, 밀도 적용)」에 있다."
             }
            ]
@@ -19156,7 +19176,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "**상세 행 여백 범위:** `Table` 펼친 상세 행의 칸 여백 규칙을 `tr.ui-table__detail > td`로 좁혔다. 상세 행 안에 든 하위 표의 칸까지 같은 여백을 받아 행이 53px로 늘었다."
+             "text": "**쪽 단위 검사 보정(이어서):** 「없는 클래스」는 `bundle.css`에 더해 `bundle.js`가 다는 `ui-` 클래스도 있는 클래스로 본다(`layout-tokens.mjs`의 `bundleClasses(css, js)`). 알림 띠(`ui-banner`)를 상자로 본다. 칸이 좁아 행이 쌓인 표는 행 높이를 재지 않는다. 쪽 머리 위에 보이는 내용(경로 줄 밖의 알림 등)이 있으면 막대 아래 ↔ 쪽 머리를 재지 않는다. 테두리·여백이 없는 상품 카드(`ui-card--product`)는 「상자 안 글자 시작」에서 뺀다. 제목이 배지·태그(공지·말머리)로 시작하면 배지 상자의 왼쪽 끝을 제목 시작선으로 잰다. `tools/capture/test-page.mjs`에 시험을 더했다."
             }
            ]
           },
@@ -19164,7 +19184,23 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "**쪽 단위 검사 보정(이어서):** 「없는 클래스」는 `bundle.css`에 더해 `bundle.js`가 다는 `ui-` 클래스도 있는 클래스로 본다(`layout-tokens.mjs`의 `bundleClasses(css, js)`). 알림 띠(`ui-banner`)를 상자로 본다. 칸이 좁아 행이 쌓인 표는 행 높이를 재지 않는다. 쪽 머리 위에 보이는 내용(경로 줄 밖의 알림 등)이 있으면 막대 아래 ↔ 쪽 머리를 재지 않는다. 테두리·여백이 없는 상품 카드(`ui-card--product`)는 「상자 안 글자 시작」에서 뺀다. 제목이 배지·태그(공지·말머리)로 시작하면 배지 상자의 왼쪽 끝을 제목 시작선으로 잰다. `tools/capture/test-page.mjs`에 시험을 더했다."
+             "text": "**칸 안 글자 색:** `ui-table__muted`(`text-2`)와 `ui-table__danger`(`danger-text`, 600). `ui-text--muted`·`--danger`는 본문 글자(`copy-body`)를 다시 정해 칸 글자와 크기가 갈리므로, 칸 안 짧은 상태 값은 이 둘을 쓴다. 꺾지 않는 칸(`ui-table__nowrap`) 안의 태그 묶음(`ui-tag-group`)은 한 줄로 둔다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**좁은 폭에서 흰 바탕이 되는 회색 띠:** `ui-band--plain-narrow`. `ui-band--subtle`에 함께 달면 600px 미만에서 바탕을 `bg`로, 선을 `border-subtle`로 바꾼다. 띠 안의 움푹한 판(`surface-sunken`)이 화면 끝까지 붙는 좁은 폭에서 회색 두 겹을 피한다(소개 샘플 기능·자주 묻는 질문 띠)."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**샘플 표 열 폭 시험:** `tools/capture/test-sample-density.mjs`가 샘플을 띄워 1920·1440·1280px에서 표마다 남는 폭을 가진 열이 머리에 표시된 한 열뿐인지(다른 열의 남는 폭 48px 이하), 1280px 이슈 표가 가로로 넘치지 않는지, 390px 알림 팝오버 단추가 44px인지, 390px 소개 쪽 회색 띠가 흰 바탕인지, 1920·1440px `auditPage`의 「칸 빈칸」·「끝선 수」 경고가 없는지 잰다."
             }
            ]
           },
@@ -22372,7 +22408,8 @@ window.SystemData = {
       "TableOfContents",
       "Card",
       "Chart",
-      "DoDont"
+      "DoDont",
+      "Page"
      ],
      "files": []
     },

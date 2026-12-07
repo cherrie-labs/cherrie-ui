@@ -5,9 +5,6 @@
 @layer product {
   body { margin: 0; background: var(--bg); }
 
-  /* 쪽 본문 묶음: 여백·폭은 쪽 틀(main.ui-page)이 준다. 묶음 안 덩어리 사이는 절 사이(gap-section)다 */
-  .app-page { display: grid; gap: var(--gap-section); }
-
   /* 찾기: 조건 칸 묶음 */
   .ui-card.app-filters { display: grid; gap: var(--gap-group); }
 

@@ -5,7 +5,9 @@
   밀도 속성      사이트의 <html> 에 data-density 가 없거나 값이 compact·regular·spacious 밖이다
   원시 간격      gap·padding·margin 에 px 숫자가 있다. 0, ±1px(선 겹침), 44·48·56px(누를 영역)는 뺀다
   역할 건너뛰기  gap·padding·margin 이 --space-16 이상을 직접 읽는다. 줄에 /* spacing: 이유 */ 가 있으면 뺀다
-  숫자 변형      마크업이 ui-stack--16 이상, ui-grid--gap-16 이상을 쓴다. ui-cluster 의 숫자 변형은 뺀다
+  숫자 변형      마크업이 ui-stack--16 이상, ui-grid--gap-16 이상을 쓴다. ui-cluster 의 숫자 변형은 뺀다 —
+                 글자 단추·글자 링크 줄은 부품 바닥처럼 밀도와 관계없이 16 이라 ui-cluster--16 을 쓴다(CHANGELOG 「글자 단추와 아이콘 도구 단추를 나눴다」).
+                 그 밖의 ui-cluster 숫자 변형은 이 검사가 세지 않으니 샘플 README 에 남긴 이유를 적는다
   역할 토큰 덮기 CSS·style 속성·setProperty 가 밀도 역할(tokens.json density.roles)과 measure·content-max 를 다시 선언한다
   작은 변형      compact 사이트의 마크업에 ui-btn--sm·ui-table--compact·ui-card--compact 가 있다
   옛 쪽 여백     쪽 틀(ui-page) 이전의 이름 --page-bottom 을 선언한다. 쪽 틀로 옮긴 뒤 지울 선언이다

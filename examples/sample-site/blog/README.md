@@ -77,7 +77,7 @@ faker(`../shared/lib/faker-ko-10.6.0.min.js`)는 이름과 시각에만 쓴다. 
 | 코드 블록 | 언어 이름은 나오지만 문법 색이 없다 | highlight.js를 불러오지 않았다(file://에서 외부 스크립트 없이 열려고). 결함이 아니라 이 샘플의 선택이다 |
 | `post.html?id=sourdough-90days` 「첫 빵은 납작했다」 절의 인용(Blockquote) | 인용 글이 회색 상자(안쪽 여백·둥근 모서리)에 담겨 따옴표 기호 옆에 떠 있고, 출처 줄이 상자 밑에서 8px 더 떨어진다. Blockquote README가 그리는 「기호 + 들여 쓴 글 + 출처 줄」이 아니다 | `.ui-prose blockquote`(`padding`·`background: surface-sunken`·`border-radius`)가 `figure.ui-blockquote` 안의 `blockquote.ui-blockquote__body`에도 걸리고, `.ui-prose figure > figcaption { margin-top: 8px }`가 출처 줄에 겹쳐 걸린다. Blockquote 쪽은 이 둘을 막는 규칙이 없다 |
 
-고친 기록(2026-12-07, 밀도 적용): 모든 쪽을 `spacious` 밀도와 읽는 쪽 틀로 옮겼다. 상표와 쪽 제목이 x=228에서 만나고, 소개·보관함에도 옆 칸(태그)을 채웠다. 없는 클래스 `ui-stack--48`(간격이 8px로 그려졌다)을 지웠다. 댓글 쓰기와 구독 폼은 `regular` 섬 카드다. 소개 쪽 상태 둘을 캡처에 더했다.
+고친 기록(2026-12-07, 밀도 적용): 모든 쪽을 `spacious` 밀도와 읽는 쪽 틀로 옮겼다. 상표와 쪽 제목이 x=228에서 만나고, 소개·보관함에도 옆 칸(태그)을 채웠다. 없는 클래스 `ui-stack--48`(간격이 8px로 그려졌다)을 지웠다. 댓글 쓰기와 구독 폼은 `regular` 섬 카드다. 소개 쪽 상태 둘을 캡처에 더했다. 바닥글의 글자 링크 줄만 `ui-cluster--16`을 남긴다. 여백 없는 글자 링크 사이는 부품 바닥의 글자 단추 사이처럼 밀도와 관계없이 16이다(CHANGELOG 「글자 단추와 아이콘 도구 단추를 나눴다」). 바닥글 바깥 줄은 `ui-cluster--group`이다.
 
 고친 기록(2026-12-06, 샘플 화면 검토): 글 표지 사진 폭을 본문 폭(`--prose-max`)에 맞췄다. 「다음 글」 카드를 오른쪽 정렬했다. 글 쪽에서도 「글」이 지금 자리로 보인다. 머리에 「샘플 모음」 링크를 두고 메뉴 바닥 단추는 뺐다.
 

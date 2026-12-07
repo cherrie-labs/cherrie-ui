@@ -18,7 +18,7 @@ App.boot((data, view) => {
   }
 
   view.innerHTML =
-    `<div class="app-page"><div class="ui-heading-group"><h1 class="ui-heading ui-heading--1">내 예약</h1><p class="ui-heading__desc" id="desc"></p></div><div class="ui-tabs" data-ui="tabs" id="tabs"><div class="ui-tabs__list" role="tablist" aria-label="예약 묶음">${TABS.map(t => `<button type="button" class="ui-tabs__tab" role="tab" id="tab-${t[0]}" aria-selected="${t[0] === current}" aria-controls="panel-${t[0]}"${t[0] === current ? "" : ' tabindex="-1"'}>${t[1]} <span class="ui-badge ui-badge--count" data-count="${t[0]}"></span></button>`).join("")}</div>${TABS.map(t => `<div class="ui-tabs__panel" role="tabpanel" id="panel-${t[0]}" aria-labelledby="tab-${t[0]}"${t[0] === current ? "" : " hidden"}></div>`).join("")}</div></div>${dialogs()}`;
+    `<div class="ui-stack ui-stack--section"><div class="ui-heading-group"><h1 class="ui-heading ui-heading--1">내 예약</h1><p class="ui-heading__desc" id="desc"></p></div><div class="ui-tabs" data-ui="tabs" id="tabs"><div class="ui-tabs__list" role="tablist" aria-label="예약 묶음">${TABS.map(t => `<button type="button" class="ui-tabs__tab" role="tab" id="tab-${t[0]}" aria-selected="${t[0] === current}" aria-controls="panel-${t[0]}"${t[0] === current ? "" : ' tabindex="-1"'}>${t[1]} <span class="ui-badge ui-badge--count" data-count="${t[0]}"></span></button>`).join("")}</div>${TABS.map(t => `<div class="ui-tabs__panel" role="tabpanel" id="panel-${t[0]}" aria-labelledby="tab-${t[0]}"${t[0] === current ? "" : " hidden"}></div>`).join("")}</div></div>${dialogs()}`;
   Armatura.init(view);
 
   document.getElementById("tabs").addEventListener("ui-tabs:change", e => {
@@ -45,7 +45,7 @@ App.boot((data, view) => {
 
   function item(m, extra, actions) {
     const l = m.item;
-    return `<article class="ui-card" aria-labelledby="h-${m.rid}"><div class="app-booking">${App.photo(l.photo, l.name, "1-1")}<div class="ui-stack ui-stack--8"><h3 class="ui-card__title" id="h-${m.rid}"><a class="ui-link" href="detail.html?id=${l.id}&date=${m.date}">${esc(l.name)}</a></h3><p class="ui-text ui-text--tabular">${App.span(m.slot)} · ${m.people}명</p><p class="ui-text ui-text--sm ui-text--muted">${esc(l.place)} · 예약 번호 ${m.rid}</p></div><div class="app-booking__aside">${extra ? `<div class="ui-cluster ui-cluster--8">${extra}</div>` : ""}<p class="ui-text ui-text--strong ui-text--tabular">${App.won(m.amount.total)}</p>${actions ? `<div class="ui-cluster ui-cluster--16">${actions}</div>` : ""}</div></div></article>`;
+    return `<article class="ui-card" aria-labelledby="h-${m.rid}"><div class="app-booking">${App.photo(l.photo, l.name, "1-1")}<div class="ui-stack ui-stack--item"><h3 class="ui-card__title" id="h-${m.rid}"><a class="ui-link" href="detail.html?id=${l.id}&date=${m.date}">${esc(l.name)}</a></h3><p class="ui-text ui-text--tabular">${App.span(m.slot)} · ${m.people}명</p><p class="ui-text ui-text--sm ui-text--muted">${esc(l.place)} · 예약 번호 ${m.rid}</p></div><div class="app-booking__aside">${extra ? `<div class="ui-cluster ui-cluster--item">${extra}</div>` : ""}<p class="ui-text ui-text--strong ui-text--tabular">${App.won(m.amount.total)}</p>${actions ? `<div class="ui-cluster ui-cluster--16">${actions}</div>` : ""}</div></div></article>`;
   }
 
   function upcomingPanel(up) {

@@ -102,7 +102,7 @@
           keepScenario(slot);
         }, err => {
           slot.removeAttribute("aria-busy");
-          slot.innerHTML = `<div class="app-page">${emptyState({ tone: "danger", icon: "warning-circle", title: opts.errorTitle || "예약 정보를 불러오지 못했습니다",
+          slot.innerHTML = `<div class="ui-stack ui-stack--section">${emptyState({ tone: "danger", icon: "warning-circle", title: opts.errorTitle || "예약 정보를 불러오지 못했습니다",
   text: `${err.message} 잠시 뒤 다시 시도해 주세요.`,
   action: '<button type="button" class="ui-btn ui-btn--secondary" data-retry>다시 시도</button>' })}</div>`;
           slot.querySelector("[data-retry]").addEventListener("click", attempt);

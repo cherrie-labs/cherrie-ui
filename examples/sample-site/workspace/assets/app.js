@@ -100,7 +100,7 @@
     if (!list.length) return "";
     const shown = max ? list.slice(0, max) : list;
     const more = list.length - shown.length;
-    return `<span class="ui-cluster ui-cluster--4">${shown.map(l => `<span class="ui-tag">${esc(l)}</span>`).join("")}${more ? `<span class="ui-tag" aria-label="라벨 ${more}개 더">+${more}</span>` : ""}</span>`;
+    return `<span class="ui-cluster ui-cluster--tight">${shown.map(l => `<span class="ui-tag">${esc(l)}</span>`).join("")}${more ? `<span class="ui-tag" aria-label="라벨 ${more}개 더">+${more}</span>` : ""}</span>`;
   }
 
   /* 라벨 한 줄: 들어가는 만큼만 보이고 나머지는 +N 으로 접는다(OverflowList). 숨긴 개수는 컴포넌트가 센다.

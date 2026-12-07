@@ -28,7 +28,7 @@
   const foot = document.querySelector('[data-shell="foot"]');
   if (foot) foot.innerHTML =
     '<footer class="app-foot"><div class="ui-container"><div class="app-foot__inner">' +
-      '<div class="ui-stack ui-stack--4"><p class="ui-text ui-text--strong">소담 공방</p>' +
+      '<div class="ui-stack ui-stack--tight"><p class="ui-text ui-text--strong">소담 공방</p>' +
       '<p class="ui-text ui-text--sm ui-text--muted">손으로 빚는 작은 도자기 공방의 예시 상점입니다. 상품·가격·주문은 모두 지어낸 데이터이고, 실제로 결제되지 않습니다.</p></div>' +
       '<a class="ui-link" href="../index.html">샘플 모음</a>' +
     "</div></div></footer>";

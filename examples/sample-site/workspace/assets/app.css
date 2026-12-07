@@ -13,10 +13,10 @@
 
   /* 표의 라벨 칸: 칸 폭을 채워야 OverflowList 가 그 폭을 잴 수 있다. 칸이 라벨 수만큼 늘지 않게 폭을 묶어, 넘치는 라벨은 「+N」으로 접힌다 */
   .app-label-fit { width: 100%; max-width: calc(var(--control-lg) * 3); }
-  /* 사이드바가 있는 중간 폭(768~1279px)에서는 라벨 열을 빼서 마감일까지 가로 스크롤 없이 보이게 한다. 라벨은 상세 서랍과 보드에서 본다 */
+  /* 사이드바가 있는 중간 폭(768~1279px)에서는 라벨 열을 빼서 마감일까지 가로 스크롤 없이 보이게 한다. 라벨은 상세 서랍과 보드에서 본다.
+     제목 열은 남는 폭을 갖는 열(ui-table__primary)이라 폭을 따로 주지 않는다 */
   @media (min-width: 768px) and (max-width: 1279px) {
     .ui-table [data-col="labels"] { display: none; }
-    .ui-table [data-col="title"] { --_w: calc(var(--control-lg) * 4.5); }
   }
 
   /* 상단 막대 제목(상위 맥락 「모바일 앱팀」): 사이드가 상표·팀 이름을 다 보이는 1024px 이상에서는 화면에서만 숨긴다. 화면 낭독기에는 h1 로 남는다 */

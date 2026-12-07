@@ -73,7 +73,7 @@ App.boot((data, view) => {
     const priceText = l.kind === "studio"
       ? `${App.won(unitPrice(l))} <span class="ui-text--muted">/ 1인 ${App.minutes(l.minutes)}</span>`
       : `${App.won(l.price)} <span class="ui-text--muted">/ 1인</span>`;
-    return `<a class="ui-card ui-card--interactive app-result" href="detail.html?${q}">${App.photo(l.photo, l.name)}<div class="ui-card__head"><div><h3 class="ui-card__title">${esc(l.name)}</h3><div class="ui-card__meta">${esc(l.areaInfo.label)} · ${esc(l.cat)} · ${kind}</div></div>${soon ? App.badge("warning", "마감 임박") : ""}</div><div class="ui-card__body ui-stack ui-stack--4"><p class="ui-text ui-text--strong app-result__price">${priceText}</p>${first
+    return `<a class="ui-card ui-card--interactive app-result" href="detail.html?${q}">${App.photo(l.photo, l.name)}<div class="ui-card__head"><div><h3 class="ui-card__title">${esc(l.name)}</h3><div class="ui-card__meta">${esc(l.areaInfo.label)} · ${esc(l.cat)} · ${kind}</div></div>${soon ? App.badge("warning", "마감 임박") : ""}</div><div class="ui-card__body ui-stack ui-stack--tight"><p class="ui-text ui-text--strong app-result__price">${priceText}</p>${first
       ? `<p class="ui-text ui-text--sm ui-text--muted">가장 빠른 자리 ${App.when(first.date, first.time)} · ${first.left <= 2 ? `${first.left}자리 남음` : `빈자리 ${first.left}`}</p><p class="ui-text ui-text--sm ui-text--subtle">고른 기간에 열린 시간 ${open.length}개</p>`
       : `<p class="ui-text ui-text--sm ui-text--muted">고른 기간에 ${state.people}명이 들어갈 자리가 없습니다</p>`}</div></a>`;
   }
@@ -107,7 +107,7 @@ App.boot((data, view) => {
 
     const areaName = state.area ? C.AREAS.filter(a => a.value === state.area)[0].label : "";
     const head =
-      `<div class="ui-cluster ui-cluster--12 ui-cluster--between"><h2 class="ui-heading ui-heading--2" id="result-title">${open.length ? `예약할 수 있는 곳 ${open.length}곳` : "예약할 수 있는 곳이 없습니다"}</h2><div class="ui-select-wrap"><select class="ui-select ui-select--sm" id="f-sort" aria-label="정렬">${[["soon", "가장 빠른 자리 순"], ["price", "낮은 가격 순"], ["left", "남은 자리 적은 순"]].map(o => `<option value="${o[0]}"${state.sort === o[0] ? " selected" : ""}>${o[1]}</option>`).join("")}</select><i class="ui-icon" data-icon="caret-down" aria-hidden="true"></i></div></div>`;
+      `<div class="ui-cluster ui-cluster--group ui-cluster--between"><h2 class="ui-heading ui-heading--2" id="result-title">${open.length ? `예약할 수 있는 곳 ${open.length}곳` : "예약할 수 있는 곳이 없습니다"}</h2><div class="ui-select-wrap"><select class="ui-select ui-select--sm" id="f-sort" aria-label="정렬">${[["soon", "가장 빠른 자리 순"], ["price", "낮은 가격 순"], ["left", "남은 자리 적은 순"]].map(o => `<option value="${o[0]}"${state.sort === o[0] ? " selected" : ""}>${o[1]}</option>`).join("")}</select><i class="ui-icon" data-icon="caret-down" aria-hidden="true"></i></div></div>`;
 
     let body;
     if (!rows.length) {
