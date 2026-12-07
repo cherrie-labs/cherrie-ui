@@ -11114,7 +11114,7 @@ window.SystemData = {
      {
       "key": "foundations-space",
       "href": "foundations-space.html",
-      "label": "간격",
+      "label": "간격과 밀도",
       "exists": true
      },
      {
@@ -12962,10 +12962,172 @@ window.SystemData = {
     "href": "foundations-layout.html#token-bp-xl"
    },
    {
+    "name": "gap-tight",
+    "kind": "밀도 역할",
+    "hint": "한 항목을 이루는 두 줄 사이.",
+    "href": "foundations-space.html#token-gap-tight"
+   },
+   {
+    "name": "gap-item",
+    "kind": "밀도 역할",
+    "hint": "한 줄에 나란한 요소 사이.",
+    "href": "foundations-space.html#token-gap-item"
+   },
+   {
+    "name": "gap-group",
+    "kind": "밀도 역할",
+    "hint": "테두리나 면으로 묶인 상자 안의 세로 줄 사이.",
+    "href": "foundations-space.html#token-gap-group"
+   },
+   {
+    "name": "gap-block",
+    "kind": "밀도 역할",
+    "hint": "절 안의 덩어리 사이.",
+    "href": "foundations-space.html#token-gap-block"
+   },
+   {
+    "name": "gap-section",
+    "kind": "밀도 역할",
+    "hint": "쪽 안의 큰 덩어리 사이.",
+    "href": "foundations-space.html#token-gap-section"
+   },
+   {
+    "name": "gap-aside",
+    "kind": "밀도 역할",
+    "hint": "읽는 본문과 옆 칸(목차·요약 칸) 사이.",
+    "href": "foundations-space.html#token-gap-aside"
+   },
+   {
+    "name": "page-pad-top",
+    "kind": "밀도 역할",
+    "hint": "쪽 위 여백.",
+    "href": "foundations-space.html#token-page-pad-top"
+   },
+   {
+    "name": "page-pad-bottom",
+    "kind": "밀도 역할",
+    "hint": "쪽 아래 여백.",
+    "href": "foundations-space.html#token-page-pad-bottom"
+   },
+   {
     "name": "page-gutter",
-    "kind": "간격",
+    "kind": "밀도 역할",
     "hint": "쪽 좌우 여백.",
     "href": "foundations-space.html#token-page-gutter"
+   },
+   {
+    "name": "band-pad",
+    "kind": "밀도 역할",
+    "hint": "화면 폭 띠(랜딩의 구역)의 안쪽 위아래 여백.",
+    "href": "foundations-space.html#token-band-pad"
+   },
+   {
+    "name": "pad-box-block",
+    "kind": "밀도 역할",
+    "hint": "카드·요약 타일·판·알림 상자의 안쪽 위아래 여백.",
+    "href": "foundations-space.html#token-pad-box-block"
+   },
+   {
+    "name": "pad-box-inline",
+    "kind": "밀도 역할",
+    "hint": "카드·요약 타일·판·알림 상자의 안쪽 좌우 여백.",
+    "href": "foundations-space.html#token-pad-box-inline"
+   },
+   {
+    "name": "pad-row-block",
+    "kind": "밀도 역할",
+    "hint": "표·목록 행의 위아래 여백.",
+    "href": "foundations-space.html#token-pad-row-block"
+   },
+   {
+    "name": "control-h",
+    "kind": "밀도 역할",
+    "hint": "크기 변형을 적지 않은 글자 단추·입력 칸·선택 상자·분할 선택·토글 단추의 높이.",
+    "href": "foundations-space.html#token-control-h"
+   },
+   {
+    "name": "control-icon",
+    "kind": "밀도 역할",
+    "hint": "크기 변형을 적지 않은 아이콘 단추의 보이는 크기.",
+    "href": "foundations-space.html#token-control-icon"
+   },
+   {
+    "name": "control-h-row",
+    "kind": "밀도 역할",
+    "hint": "표·목록 행 안에 놓인 조작 요소의 높이.",
+    "href": "foundations-space.html#token-control-h-row"
+   },
+   {
+    "name": "row-h",
+    "kind": "밀도 역할",
+    "hint": "한 줄 표·목록 행의 높이(아래 선 1px 포함).",
+    "href": "foundations-space.html#token-row-h"
+   },
+   {
+    "name": "copy-body",
+    "kind": "밀도 역할",
+    "hint": "화면 기본 본문(ui-text, 폼 설명).",
+    "href": "foundations-space.html#token-copy-body"
+   },
+   {
+    "name": "copy-prose",
+    "kind": "밀도 역할",
+    "hint": "읽는 글(ui-prose).",
+    "href": "foundations-space.html#token-copy-prose"
+   },
+   {
+    "name": "copy-lead",
+    "kind": "밀도 역할",
+    "hint": "쪽 머리 설명(ui-heading__desc), 띠 소개 문단.",
+    "href": "foundations-space.html#token-copy-lead"
+   },
+   {
+    "name": "copy-cell",
+    "kind": "밀도 역할",
+    "hint": "표 칸, 목록 메타.",
+    "href": "foundations-space.html#token-copy-cell"
+   },
+   {
+    "name": "copy-card",
+    "kind": "밀도 역할",
+    "hint": "카드 본문(ui-card__body).",
+    "href": "foundations-space.html#token-copy-card"
+   },
+   {
+    "name": "heading-page",
+    "kind": "밀도 역할",
+    "hint": "쪽 제목 h1, 띠 제목.",
+    "href": "foundations-space.html#token-heading-page"
+   },
+   {
+    "name": "heading-section",
+    "kind": "밀도 역할",
+    "hint": "절 제목(ui-section__title).",
+    "href": "foundations-space.html#token-heading-section"
+   },
+   {
+    "name": "heading-card",
+    "kind": "밀도 역할",
+    "hint": "카드 제목(ui-card__title).",
+    "href": "foundations-space.html#token-heading-card"
+   },
+   {
+    "name": "heading-prose-2",
+    "kind": "밀도 역할",
+    "hint": "읽는 글 h2.",
+    "href": "foundations-space.html#token-heading-prose-2"
+   },
+   {
+    "name": "heading-prose-3",
+    "kind": "밀도 역할",
+    "hint": "읽는 글 h3.",
+    "href": "foundations-space.html#token-heading-prose-3"
+   },
+   {
+    "name": "read-max",
+    "kind": "밀도 역할",
+    "hint": "읽는 사이트의 본문 폭.",
+    "href": "foundations-space.html#token-read-max"
    }
   ],
   "classes": [
@@ -16537,6 +16699,14 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
+           "text": "부품 CSS와 `tokens.css`를 같은 판으로 복사한다. 부품 CSS는 그 판의 `tokens.css`가 선언하는 역할 토큰(`--gap-block`·`--row-h` 등)을 읽고 폴백 값을 적지 않는다. 한쪽만 새 판으로 바꾸면 없는 변수를 읽은 간격이 0이 된다. `armatura.css`는 둘을 이미 한 파일에 담았다. 판 번호는 `tokens.json`의 `version`이다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
            "text": "복사해 온 `armatura.css`·`armatura.js`는 고치지 않는다. 바꿀 것은 제품 층에서 덮어쓴다. 파일 첫 줄에 원본 커밋을 적어 둔다(`/* Armatura @<git sha> */`)."
           }
          ]
@@ -16570,8 +16740,106 @@ window.SystemData = {
       {
        "t": "h",
        "level": 3,
-       "text": "4. 화면을 짠다",
+       "text": "4. 밀도와 폭을 고른다",
        "id": "u-2-4"
+      },
+      {
+       "t": "p",
+       "text": "사이트 하나에 밀도 하나다. 사이트 성격으로 단계를 고른다. 값은 README 「밀도」와 디자인 시스템 문서의 「간격과 밀도」 쪽에 있다."
+      },
+      {
+       "t": "table",
+       "head": [
+        "사이트 성격",
+        "단계",
+        "샘플(`examples/sample-site/`)"
+       ],
+       "rows": [
+        [
+         "행 수십~수백 개를 훑고 고치는 업무 화면(주문·재고 관리, 이슈 목록, 관리 콘솔)",
+         "`compact`",
+         "`commerce`·`workspace`"
+        ],
+        [
+         "찾아 읽고 조금 조작하는 화면(문서, 소비자 앱, 설정)",
+         "`regular`(기본값)",
+         "`docs`·`store`·`community`·`booking`·`finance`·`system`"
+        ],
+        [
+         "처음부터 끝까지 읽거나 한 가지를 결정하는 화면(읽는 글, 랜딩)",
+         "`spacious`",
+         "`blog`·`landing`"
+        ]
+       ]
+      },
+      {
+       "t": "ol",
+       "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "고른 단계를 `<html data-density=\"…\">`로 단다. `regular`도 적는다. 속성이 없으면 정적 검사(`scripts/check_spacing.py`)가 경고한다."
+          }
+         ],
+         "num": 1
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "쪽 본문을 `<main class=\"ui-page\">`로 감싼다. `AppShell` 안에서는 `ui-app-shell__main` 안의 `<div class=\"ui-page\">`다."
+          }
+         ],
+         "num": 2
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "글 쪽은 쪽 틀에 `data-frame=\"read\"`를 단다. 랜딩 띠 쪽은 `data-frame=\"bands\"`다. 목록·설정 쪽은 달지 않는다."
+          }
+         ],
+         "num": 3
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "사이트 전체가 읽는 글이면 `<html>`에 `data-width=\"read\"`를 더 단다. 본문 폭이 `read-max`로 줄어든다."
+          }
+         ],
+         "num": 4
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "열이 7개 이상인 업무 목록 쪽은 그 쪽 틀에 `data-width=\"full\"`을 단다."
+          }
+         ],
+         "num": 5
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "`spacious` 쪽 안의 폼·표·가격 견줌표는 테두리나 바탕이 있는 상자에 `data-density=\"regular\"`를 단다."
+          }
+         ],
+         "num": 6
+        }
+       ]
+      },
+      {
+       "t": "p",
+       "text": "`compact` 사이트에서는 `ui-btn--sm`·`ui-table--compact`를 적지 않는다. 행과 밀도가 조작 요소 크기를 정한다. 쪽 틀과 겉 틀(`AppShell`·`TopNav --full` + `ui-page-shell`·`TopNav`)의 조합은 디자인 시스템 문서의 「레이아웃」 쪽에 있다."
+      },
+      {
+       "t": "h",
+       "level": 3,
+       "text": "5. 화면을 짠다",
+       "id": "u-2-5"
       },
       {
        "t": "ul",
@@ -19222,13 +19490,26 @@ window.SystemData = {
      "intro": [
       {
        "t": "p",
-       "text": "판 3으로 낼 밀도 체계를 여기에 모은다. 2026-12-07에 사용자 요구 「사이트의 특성에 맞춰서 일관된 간격과 구성으로 보여야해. 예를들어 주문목록같은경우는 밀도있는 구성으로 한다면, api문서같은건 평범한 밀도, 블로그같은건 좀더 여유있는 밀도, 랜딩페이지도 여유있는 밀도 구성으로 해야지.」에 따라 「밀도 토큰은 만들지 않는다(2026-12-06 확인)」를 뒤집었다(`ROADMAP.md`의 「밀도 체계」). 사이트 최상위 요소에 `data-density`(`compact` 촘촘·`regular` 보통·`spacious` 여유)를 달면 간격·쪽 여백·행 높이·조작 높이·글자 역할이 함께 바뀐다. 지금까지 들어온 것은 역할 토큰과 빌드 검사, 부품이 역할 토큰을 읽는 일, 그리고 쪽 틀(`ui-page`)·쪽 머리(`ui-page-header`)·띠(`ui-band`)·왼쪽 탐색 틀(`ui-page-shell`) 부품이다. 속성이 없는 사이트는 `regular`로 그려지고, 아래 「고칠 것」 표의 자리가 움직인다. 샘플 사이트 여덟 곳과 샘플 모음 쪽, 문서 두 사이트(system·docs)를 모두 쪽 틀로 옮겼다."
+       "text": "판 3 뒤에 들어온 변경을 여기에 적는다. 아직 없다."
+      }
+     ],
+     "parts": []
+    },
+    {
+     "title": "3 — 2026-12-07",
+     "id": "v3",
+     "version": "3",
+     "date": "2026-12-07",
+     "intro": [
+      {
+       "t": "p",
+       "text": "사이트 최상위 요소(`<html>`)에 `data-density`(`compact` 촘촘·`regular` 보통·`spacious` 여유)를 달면 간격·쪽 여백·행 높이·조작 높이·글자 역할이 함께 바뀌는 밀도 체계를 냈다. 2026-12-07에 사용자 요구 「사이트의 특성에 맞춰서 일관된 간격과 구성으로 보여야해. 예를들어 주문목록같은경우는 밀도있는 구성으로 한다면, api문서같은건 평범한 밀도, 블로그같은건 좀더 여유있는 밀도, 랜딩페이지도 여유있는 밀도 구성으로 해야지.」에 따라 「밀도 토큰은 만들지 않는다(2026-12-06 확인)」를 뒤집었다(`ROADMAP.md`의 「밀도 체계」). 이 판에는 역할 토큰과 빌드 검사, 역할 토큰을 읽는 부품, 쪽 틀(`ui-page`)·쪽 머리(`ui-page-header`)·띠(`ui-band`)·왼쪽 탐색 틀(`ui-page-shell`) 부품, 간격 정적 검사와 쪽 단위 검사가 들었다. 샘플 사이트 여덟 곳과 샘플 모음 쪽, 문서 두 사이트(system·docs)를 모두 쪽 틀로 옮겼고, 쪽 단위 검사의 관문 아홉은 샘플에서 실패다. 속성이 없는 사이트는 `regular`로 그려지고, 아래 「고칠 것」 표의 자리가 움직인다. 이 판부터 `tokens.json`의 `version`은 `3`이다."
       }
      ],
      "parts": [
       {
        "title": "복사해 간 제품이 고칠 것",
-       "id": "next-1",
+       "id": "v3-1",
        "blocks": [
         {
          "t": "table",
@@ -19334,7 +19615,7 @@ window.SystemData = {
            "제품 CSS가 `.ui-band--subtle`에 `border-block`을 덧입혔다면 지운다"
           ],
           [
-           "**사이드 현재 위치가 흰 알약 하나로 바뀐다(단계 5).** `SidebarNav`의 `aria-current=\"page\"` 항목·하위 링크와 사이드바 안 `TreeList`의 고른 행이 어디서나 흰 면(`surface`) + `shadow-sm` + 1px `border` 고리, 글자 `text` 600, 아이콘 `key`다. 연한 회색 칠은 없어졌다. 사이드 바탕은 `bg-side`, hover는 `bg-side-hover`다. `AppShell`·`ui-page-shell`이 사이드마다 따로 덮던 현재 위치 규칙을 지웠고, 서랍 안 사이드도 `bg-side`다. 모바일 메뉴(`ui-mobile-menu`)의 현재 항목만 `accent-soft`로 남는다",
+           "**사이드 현재 위치가 흰 알약 하나로 바뀐다.** `SidebarNav`의 `aria-current=\"page\"` 항목·하위 링크와 사이드바 안 `TreeList`의 고른 행이 어디서나 흰 면(`surface`) + `shadow-sm` + 1px `border` 고리, 글자 `text` 600, 아이콘 `key`다. 연한 회색 칠은 없어졌다. 사이드 바탕은 `bg-side`, hover는 `bg-side-hover`다. `AppShell`·`ui-page-shell`이 사이드마다 따로 덮던 현재 위치 규칙을 지웠고, 서랍 안 사이드도 `bg-side`다. 모바일 메뉴(`ui-mobile-menu`)의 현재 항목만 `accent-soft`로 남는다",
            "현재 위치를 제품 CSS로 칠한 곳이 있으면 지운다. 사이드 바탕을 `surface`로 덮었다면 흰 알약이 바탕에 묻히므로 `bg-side`로 둔다"
           ],
           [
@@ -19368,7 +19649,7 @@ window.SystemData = {
       },
       {
        "title": "새로 생긴 것",
-       "id": "next-2",
+       "id": "v3-2",
        "blocks": [
         {
          "t": "ul",
@@ -19513,6 +19794,22 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
+             "text": "**문서 쪽 「간격과 밀도」·「레이아웃」:** system 문서 사이트의 `foundations-space.html`(탐색 이름 「간격」에서 바꿈)이 그릇 다섯 겹 그림, 밀도 역할 표(역할마다 `id=\"token-<이름>\"`, 판 3 표시), 견본의 밀도를 분할 선택으로 바꿔 보는 상자, 샘플 사이트별 밀도, 섞는 규칙, 행 높이, 좁은 폭 값, 원시 눈금, 검사기 셋의 판정 목록을 보인다. `foundations-layout.html`은 폭 토큰과 시작선 하나·끝선 둘 그림, 쪽 틀 셋·겉 틀 셋·폭 속성 둘과 그것을 쓰는 샘플 쪽, 쪽 머리 값, 절 리듬과 제목 순서, 읽는 쪽 1440px 좌표 세 경우, 띠 값, 표와 폼의 폭을 보인다. 값은 `tokens.json`, 샘플 배정은 각 쪽 HTML, 판정 이름은 검사기 원천(`scripts/density.py`·`scripts/check_spacing.py`·`tools/capture/audit.mjs`)에서 `build.py`가 읽는다. 밀도 역할의 ⌘K 검색 결과와 상세 쪽 「토큰 의존」 표는 이 역할 표 행으로 간다. `tools/capture/test-foundation-pages.mjs`가 두 쪽의 관문 0건, 역할 표 값, 견본의 행 높이, 샘플 표와 띄운 쪽의 겉 틀·쪽 틀, 계산한 읽는 쪽 좌표와 샘플에서 잰 좌표가 같은지 본다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**`USING.md` 「밀도와 폭을 고른다」:** 사이트 성격으로 `data-density`를 고르고 쪽 틀·`data-width`를 다는 단계와, 부품 CSS와 `tokens.css`를 같은 판으로 복사하는 규칙을 더했다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
              "text": "**간격 정적 검사:** `scripts/check_spacing.py`가 샘플 사이트의 마크업·CSS 글자를 읽어 판정 일곱을 센다. 밀도 속성 누락, 원시 px 간격, 역할 건너뛰기(`--space-16` 이상을 `gap`·`padding`·`margin`에 직접 씀, 줄 끝 `/* spacing: 이유 */`로 뺀다), 숫자 변형(`ui-stack--16`·`ui-grid--gap-16` 이상), 역할 토큰 덮기, `compact` 사이트의 작은 변형(`ui-btn--sm`·`ui-table--compact`·`ui-card--compact`), 쪽 틀 이전의 옛 이름 `--page-bottom` 선언(「옛 쪽 여백」)이다. 샘플에서 역할 토큰을 다시 선언하거나 `--page-bottom`을 선언하면 종료 코드 1이고(샘플을 쪽 틀로 옮긴 뒤 「옛 쪽 여백」도 실패로 올렸다) 나머지는 경고다. `--root 제품 폴더`로 제품 코드를 보면 모두 경고다. `scripts/test_check_spacing.py`가 판정마다 고정 글자로 시험한다."
             }
            ]
@@ -19521,7 +19818,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "**쪽 단위 검사:** `tools/capture/capture.mjs`가 샘플 사이트의 밝음 1200·700·390px에서 `auditPage`를 돌린다. 관문 아홉(밀도 속성과 섬, 상표와 쪽 제목, 시작선 수, 같은 관계의 다른 단계, 행 높이, 제목 순서, 390px 수렴, 없는 클래스, 제목 아래 < 제목 위)과 끝까지 경고인 아홉을 본다. 지금은 모두 경고다. 기대값은 그 자리의 역할 값을 탐침으로 읽고, `data-audit-skip=\"판정: 이유\"`로 요소를 뺀다. `tools/capture/test-page.mjs`가 관문 아홉을 고정 HTML로 시험한다. 간격 눈금은 `tools/capture/layout-tokens.mjs`가 `tokens.json`에서 읽는다. `audit.mjs`에 손으로 적던 목록은 없어졌다."
+             "text": "**쪽 단위 검사:** `tools/capture/capture.mjs`가 샘플 사이트의 밝음 1200·700·390px에서 `auditPage`를 돌린다. 관문 아홉(밀도 속성과 섬, 상표와 쪽 제목, 시작선 수, 같은 관계의 다른 단계, 행 높이, 제목 순서, 390px 수렴, 없는 클래스, 제목 아래 < 제목 위)과 끝까지 경고인 아홉을 본다. 관문에 걸리면 캡처가 실패하고 종료 코드가 1이다(`--page-advisory`를 붙이면 관문도 경고로만 남긴다). 결과 JSON의 `page.strict`가 어느 쪽으로 돌렸는지 적는다. 기대값은 그 자리의 역할 값을 탐침으로 읽고, `data-audit-skip=\"판정: 이유\"`로 요소를 뺀다. `tools/capture/test-page.mjs`가 관문 아홉을 고정 HTML로 시험한다. 간격 눈금은 `tools/capture/layout-tokens.mjs`가 `tokens.json`에서 읽는다. `audit.mjs`에 손으로 적던 목록은 없어졌다."
             }
            ]
           },
@@ -19672,7 +19969,7 @@ window.SystemData = {
          ]
         }
        ],
-       "count": 37
+       "count": 39
       }
      ]
     },
@@ -19832,7 +20129,7 @@ window.SystemData = {
            "보조 링크를 본문 색으로 두려면 제품 층에서 덮는다. 막대 양 끝에 여백을 따로 준 제품 CSS가 있으면 지운다"
           ],
           [
-           "앱 틀 본문(`ui-app-shell__main`) 안의 `ui-container`가 좌우 여백을 0으로 두고 본문의 `--page-gutter`를 물려받는다. `ui-container--prose`는 그 자리에서 640px에서 멈춘다. 넓은 화면의 글 위치는 그대로이고, 767px 이하에서 글이 32에서 16으로 당겨진다",
+           "앱 틀 본문(`ui-app-shell__main`) 안의 `ui-container`가 좌우 여백을 0으로 두고 본문의 `--page-gutter`를 물려받는다. `ui-container--prose`는 그 자리에서 640px(판 3부터 680px)에서 멈춘다. 넓은 화면의 글 위치는 그대로이고, 767px 이하에서 글이 32에서 16으로 당겨진다",
            "앱 틀 안 `ui-container`에 여백을 기대어 배치를 맞춘 자리가 있으면 390px에서 다시 본다"
           ],
           [
@@ -21638,105 +21935,7 @@ window.SystemData = {
           "blocks": [
            {
             "t": "p",
-            "text": "띄운 화면은 `tools/capture/capture.mjs`의 쪽 단위 검사(`auditPage`)가 잰다. 밀도 속성과 섬, 시작선, 같은 관계의 간격, 행 높이, 제목 순서, 390px 수렴 들을 샘플 사이트의 1200·700·390px에서 본다. 지금은 경고만 남긴다."
-           }
-          ]
-         }
-        ]
-       }
-      ]
-     },
-     {
-      "title": "정렬 — 선을 잇는다",
-      "blocks": [
-       {
-        "t": "ul",
-        "items": [
-         {
-          "blocks": [
-           {
-            "t": "p",
-            "text": "**세로선:** 상단 막대의 제목과 본문의 제목은 같은 세로선에서 시작한다. `AppShell`의 상단 막대와 본문은 같은 좌우 여백 식을 쓴다."
-           }
-          ]
-         },
-         {
-          "blocks": [
-           {
-            "t": "p",
-            "text": "**한 사이트의 시작선은 하나다.** 상단 막대 상표와 모든 쪽의 제목이 같은 x에서 시작한다. `TopNav`·`Container`·`AppShell`·`ui-page`가 같은 식(`max(page-gutter, (100% − content-max) ÷ 2)`)으로 좌우 여백을 준다. 1440px `TopNav` 사이트에서는 x=120이다."
-           }
-          ]
-         },
-         {
-          "blocks": [
-           {
-            "t": "p",
-            "text": "**끝선은 둘까지다.** 끝선은 글 끝선(`measure`)과 쪽 끝선뿐이다. 읽는 글·한 열 폼·쪽 머리 설명은 글 끝선에서, 표·격자·도구 줄은 쪽 끝선에서 멈춘다. 표에서 남는 폭을 가질 열은 하나다."
-           }
-          ]
-         },
-         {
-          "blocks": [
-           {
-            "t": "p",
-            "text": "**옆 칸은 본문에 붙인다.** 목차·요약 칸은 본문 오른쪽 끝에서 `gap-aside`만큼 떨어진 자리에 둔다(`.ui-page[data-frame=\"read\"]`). 묶음은 시작선에 붙이고, 읽는 사이트는 `data-width=\"read\"`로 사이트 폭을 묶음 폭까지 줄인다."
-           }
-          ]
-         },
-         {
-          "blocks": [
-           {
-            "t": "p",
-            "text": "**가로선:** 사이드바 이름 줄·상단 막대·서랍 머리·떠 있는 창의 머리는 같은 높이(56px)에 아래 선을 둔다. 화면을 가로지르는 선이 하나로 이어진다."
-           }
-          ]
-         },
-         {
-          "blocks": [
-           {
-            "t": "p",
-            "text": "**끝 맞추기:** 나란한 카드는 높이를 맞추고, 큰 숫자·링크 줄·발은 바닥에 붙인다(`ui-card__end`, `ui-card__foot`). 내용 길이가 달라도 숫자들이 한 수평선에 놓인다."
-           }
-          ]
-         },
-         {
-          "blocks": [
-           {
-            "t": "p",
-            "text": "**머리 한 줄:** 표·목록 위의 절 제목과 거르기·정렬은 한 줄에 둔다(제목 왼쪽, 도구 오른쪽). 제목 줄과 도구 줄을 따로 쌓지 않는다."
-           }
-          ]
-         },
-         {
-          "blocks": [
-           {
-            "t": "p",
-            "text": "**성격이 다르면 간격도 다르다:** 한 줄의 도구는 찾기·거르기·정렬과 동작(내보내기·만들기)으로 묶는다. 묶음 안은 4~8, 묶음 사이는 16 이상, 동작은 오른쪽 끝이다(`FilterBar`). 같은 모양의 상자가 같은 간격으로 이어지면 한 묶음으로 읽힌다."
-           }
-          ]
-         },
-         {
-          "blocks": [
-           {
-            "t": "p",
-            "text": "**최대 폭:** 본문은 `content-max`에서 멈추고 가운데에 놓인다. 넓은 화면에서 표의 열 사이가 벌어지지 않는다. 열이 7개 이상인 업무 목록 쪽은 `.ui-page[data-width=\"full\"]`로 그 쪽만 폭 제한을 푼다."
-           }
-          ]
-         },
-         {
-          "blocks": [
-           {
-            "t": "p",
-            "text": "숫자 열은 오른쪽 정렬·`tabular-nums`, 숫자와 단위는 기준선(baseline)으로 맞춘다."
-           }
-          ]
-         },
-         {
-          "blocks": [
-           {
-            "t": "p",
-            "text": "**키·값, 라벨·글처럼 옆으로 놓인 글은 기준선으로 맞춘다.** 가운데 맞춤은 한쪽에 단추·배지가 들어와 줄이 커지는 순간 어긋난다. 글줄 안에 놓이는 작은 단추(복사·편집)와 배지는 위아래 음수 여백으로 줄 높이를 키우지 않는다."
+            "text": "띄운 화면은 `tools/capture/capture.mjs`의 쪽 단위 검사(`auditPage`)가 샘플 사이트의 밝음 1200·700·390px에서 잰다. 관문 아홉(밀도 속성과 섬, 상표와 쪽 제목, 시작선 수, 같은 관계의 다른 단계, 행 높이, 제목 순서, 390px 수렴, 없는 클래스, 제목 아래 < 제목 위)에 걸리면 캡처가 실패하고 종료 코드가 1이다. 리듬 밖 값·끝선 수 같은 나머지 아홉 판정은 경고로만 남는다."
            }
           ]
          }
@@ -22279,6 +22478,104 @@ window.SystemData = {
       ]
      },
      {
+      "title": "정렬 — 선을 잇는다",
+      "blocks": [
+       {
+        "t": "ul",
+        "items": [
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**세로선:** 상단 막대의 제목과 본문의 제목은 같은 세로선에서 시작한다. `AppShell`의 상단 막대와 본문은 같은 좌우 여백 식을 쓴다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**한 사이트의 시작선은 하나다.** 상단 막대 상표와 모든 쪽의 제목이 같은 x에서 시작한다. `TopNav`·`Container`·`AppShell`·`ui-page`가 같은 식(`max(page-gutter, (100% − content-max) ÷ 2)`)으로 좌우 여백을 준다. 1440px `TopNav` 사이트에서는 x=120이다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**끝선은 둘까지다.** 끝선은 글 끝선(`measure`)과 쪽 끝선뿐이다. 읽는 글·한 열 폼·쪽 머리 설명은 글 끝선에서, 표·격자·도구 줄은 쪽 끝선에서 멈춘다. 표에서 남는 폭을 가질 열은 하나다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**옆 칸은 본문에 붙인다.** 목차·요약 칸은 본문 오른쪽 끝에서 `gap-aside`만큼 떨어진 자리에 둔다(`.ui-page[data-frame=\"read\"]`). 묶음은 시작선에 붙이고, 읽는 사이트는 `data-width=\"read\"`로 사이트 폭을 묶음 폭까지 줄인다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**가로선:** 사이드바 이름 줄·상단 막대·서랍 머리·떠 있는 창의 머리는 같은 높이(56px)에 아래 선을 둔다. 화면을 가로지르는 선이 하나로 이어진다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**끝 맞추기:** 나란한 카드는 높이를 맞추고, 큰 숫자·링크 줄·발은 바닥에 붙인다(`ui-card__end`, `ui-card__foot`). 내용 길이가 달라도 숫자들이 한 수평선에 놓인다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**머리 한 줄:** 표·목록 위의 절 제목과 거르기·정렬은 한 줄에 둔다(제목 왼쪽, 도구 오른쪽). 제목 줄과 도구 줄을 따로 쌓지 않는다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**성격이 다르면 간격도 다르다:** 한 줄의 도구는 찾기·거르기·정렬과 동작(내보내기·만들기)으로 묶는다. 묶음 안은 4~8, 묶음 사이는 16 이상, 동작은 오른쪽 끝이다(`FilterBar`). 같은 모양의 상자가 같은 간격으로 이어지면 한 묶음으로 읽힌다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**최대 폭:** 본문은 `content-max`에서 멈추고 가운데에 놓인다. 넓은 화면에서 표의 열 사이가 벌어지지 않는다. 열이 7개 이상인 업무 목록 쪽은 `.ui-page[data-width=\"full\"]`로 그 쪽만 폭 제한을 푼다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "숫자 열은 오른쪽 정렬·`tabular-nums`, 숫자와 단위는 기준선(baseline)으로 맞춘다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**키·값, 라벨·글처럼 옆으로 놓인 글은 기준선으로 맞춘다.** 가운데 맞춤은 한쪽에 단추·배지가 들어와 줄이 커지는 순간 어긋난다. 글줄 안에 놓이는 작은 단추(복사·편집)와 배지는 위아래 음수 여백으로 줄 높이를 키우지 않는다."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
       "title": "덜 그리기 — 업무용 대시보드",
       "blocks": [
        {
@@ -22539,13 +22836,463 @@ window.SystemData = {
    },
    "newTokens": [
     {
+     "name": "gap-tight",
+     "kind": "role",
+     "var": "gap-tight",
+     "usage": "한 항목을 이루는 두 줄 사이. 제목과 설명, 이름표와 입력 칸, 목록 행의 제목과 메타.",
+     "release": "판 3",
+     "releaseId": "v3",
+     "line": "밀도 역할(`tokens.json`의 `density`)",
+     "earlier": [],
+     "components": [
+      "Heading",
+      "Cluster",
+      "Page",
+      "Section",
+      "Select",
+      "Stack",
+      "TextField"
+     ],
+     "files": []
+    },
+    {
+     "name": "gap-item",
+     "kind": "role",
+     "var": "gap-item",
+     "usage": "한 줄에 나란한 요소 사이. 단추와 단추, 칩과 칩.",
+     "release": "판 3",
+     "releaseId": "v3",
+     "line": "밀도 역할(`tokens.json`의 `density`)",
+     "earlier": [],
+     "components": [
+      "Page",
+      "Cluster",
+      "Stack",
+      "List"
+     ],
+     "files": []
+    },
+    {
+     "name": "gap-group",
+     "kind": "role",
+     "var": "gap-group",
+     "usage": "테두리나 면으로 묶인 상자 안의 세로 줄 사이. 카드 안 머리·본문·발, 글 제목과 그 아래 첫 문단.",
+     "release": "판 3",
+     "releaseId": "v3",
+     "line": "밀도 역할(`tokens.json`의 `density`)",
+     "earlier": [],
+     "components": [
+      "Page",
+      "Card",
+      "Cluster",
+      "Markdown",
+      "Stack"
+     ],
+     "files": []
+    },
+    {
+     "name": "gap-block",
+     "kind": "role",
+     "var": "gap-block",
+     "usage": "절 안의 덩어리 사이. 절 머리와 본문, 도구 줄과 표, 카드와 카드, 폼 칸과 칸, 문단과 문단.",
+     "release": "판 3",
+     "releaseId": "v3",
+     "line": "밀도 역할(`tokens.json`의 `density`)",
+     "earlier": [],
+     "components": [
+      "FormLayout",
+      "Stat",
+      "Cluster",
+      "Grid",
+      "Markdown",
+      "Section",
+      "Stack"
+     ],
+     "files": []
+    },
+    {
+     "name": "gap-section",
+     "kind": "role",
+     "var": "gap-section",
+     "usage": "쪽 안의 큰 덩어리 사이. 쪽 머리와 첫 덩어리, 절과 절, 폼 묶음과 묶음, 큰 열과 큰 열. 모든 밀도와 폭에서 `gap-block`의 2배다.",
+     "release": "판 3",
+     "releaseId": "v3",
+     "line": "밀도 역할(`tokens.json`의 `density`)",
+     "earlier": [],
+     "components": [
+      "Page",
+      "Cluster",
+      "FormLayout",
+      "Grid",
+      "Markdown",
+      "Section",
+      "Stack"
+     ],
+     "files": []
+    },
+    {
+     "name": "gap-aside",
+     "kind": "role",
+     "var": "gap-aside",
+     "usage": "읽는 본문과 옆 칸(목차·요약 칸) 사이.",
+     "release": "판 3",
+     "releaseId": "v3",
+     "line": "밀도 역할(`tokens.json`의 `density`)",
+     "earlier": [],
+     "components": [
+      "Example",
+      "Page"
+     ],
+     "files": []
+    },
+    {
+     "name": "page-pad-top",
+     "kind": "role",
+     "var": "page-pad-top",
+     "usage": "쪽 위 여백. 상단 막대 아래에서 쪽 머리까지.",
+     "release": "판 3",
+     "releaseId": "v3",
+     "line": "밀도 역할(`tokens.json`의 `density`)",
+     "earlier": [],
+     "components": [
+      "Page",
+      "AppShell"
+     ],
+     "files": []
+    },
+    {
+     "name": "page-pad-bottom",
+     "kind": "role",
+     "var": "page-pad-bottom",
+     "usage": "쪽 아래 여백. 마지막 덩어리 아래에서 쪽 끝까지.",
+     "release": "판 3",
+     "releaseId": "v3",
+     "line": "밀도 역할(`tokens.json`의 `density`)",
+     "earlier": [],
+     "components": [
+      "ActionBar",
+      "AppShell",
+      "Page"
+     ],
+     "files": []
+    },
+    {
+     "name": "page-gutter",
+     "kind": "role",
+     "var": "page-gutter",
+     "usage": "쪽 좌우 여백. 시작선과 쪽 끝선을 정한다. 600px 미만에서 표·목록·요약 묶음이 화면 끝까지 붙을 때 이 값만큼 음수 여백을 쓰고, 행 글자가 쪽 제목과 같은 선에 선다.",
+     "release": "판 3",
+     "releaseId": "v3",
+     "line": "밀도 역할(`tokens.json`의 `density`)",
+     "earlier": [
+      "판 2"
+     ],
+     "components": [
+      "ActionBar",
+      "Table",
+      "AppShell",
+      "Page",
+      "Alert",
+      "List",
+      "SegmentedControl",
+      "Stat",
+      "Container",
+      "TopNav"
+     ],
+     "files": []
+    },
+    {
+     "name": "band-pad",
+     "kind": "role",
+     "var": "band-pad",
+     "usage": "화면 폭 띠(랜딩의 구역)의 안쪽 위아래 여백.",
+     "release": "판 3",
+     "releaseId": "v3",
+     "line": "밀도 역할(`tokens.json`의 `density`)",
+     "earlier": [],
+     "components": [
+      "Page"
+     ],
+     "files": []
+    },
+    {
+     "name": "pad-box-block",
+     "kind": "role",
+     "var": "pad-box-block",
+     "usage": "카드·요약 타일·판·알림 상자의 안쪽 위아래 여백.",
+     "release": "판 3",
+     "releaseId": "v3",
+     "line": "밀도 역할(`tokens.json`의 `density`)",
+     "earlier": [],
+     "components": [
+      "Card",
+      "Stat"
+     ],
+     "files": []
+    },
+    {
+     "name": "pad-box-inline",
+     "kind": "role",
+     "var": "pad-box-inline",
+     "usage": "카드·요약 타일·판·알림 상자의 안쪽 좌우 여백. 표 첫 칸 왼쪽·끝 칸 오른쪽과 목록 행 좌우도 이 값이라 카드 안 글자와 표 안 글자가 같은 선에서 시작한다.",
+     "release": "판 3",
+     "releaseId": "v3",
+     "line": "밀도 역할(`tokens.json`의 `density`)",
+     "earlier": [],
+     "components": [
+      "Table",
+      "Card",
+      "List",
+      "RowList",
+      "Stat"
+     ],
+     "files": []
+    },
+    {
+     "name": "pad-row-block",
+     "kind": "role",
+     "var": "pad-row-block",
+     "usage": "표·목록 행의 위아래 여백. 보조 줄이 있는 두 줄 행이 이 값을 쓴다.",
+     "release": "판 3",
+     "releaseId": "v3",
+     "line": "밀도 역할(`tokens.json`의 `density`)",
+     "earlier": [],
+     "components": [
+      "List"
+     ],
+     "files": []
+    },
+    {
+     "name": "control-h",
+     "kind": "role",
+     "var": "control-h",
+     "usage": "크기 변형을 적지 않은 글자 단추·입력 칸·선택 상자·분할 선택·토글 단추의 높이.",
+     "release": "판 3",
+     "releaseId": "v3",
+     "line": "밀도 역할(`tokens.json`의 `density`)",
+     "earlier": [],
+     "components": [
+      "Button",
+      "DateRangeInput",
+      "NumberInput",
+      "Page",
+      "SegmentedControl",
+      "Select",
+      "TextField",
+      "ToggleButton"
+     ],
+     "files": [
+      "listbox.css"
+     ]
+    },
+    {
+     "name": "control-icon",
+     "kind": "role",
+     "var": "control-icon",
+     "usage": "크기 변형을 적지 않은 아이콘 단추의 보이는 크기. 누를 영역은 `::after`로 44px까지 넓힌다.",
+     "release": "판 3",
+     "releaseId": "v3",
+     "line": "밀도 역할(`tokens.json`의 `density`)",
+     "earlier": [],
+     "components": [
+      "Button"
+     ],
+     "files": []
+    },
+    {
+     "name": "control-h-row",
+     "kind": "role",
+     "var": "control-h-row",
+     "usage": "표·목록 행 안에 놓인 조작 요소의 높이. 행 높이(`row-h`)를 넘지 않는다.",
+     "release": "판 3",
+     "releaseId": "v3",
+     "line": "밀도 역할(`tokens.json`의 `density`)",
+     "earlier": [],
+     "components": [
+      "Table",
+      "List",
+      "RowList"
+     ],
+     "files": []
+    },
+    {
+     "name": "row-h",
+     "kind": "role",
+     "var": "row-h",
+     "usage": "한 줄 표·목록 행의 높이(아래 선 1px 포함). 글자만 있는 행과 행 안에 조작 요소가 있는 행이 같은 높이다.",
+     "release": "판 3",
+     "releaseId": "v3",
+     "line": "밀도 역할(`tokens.json`의 `density`)",
+     "earlier": [],
+     "components": [
+      "Table",
+      "List",
+      "RowList"
+     ],
+     "files": []
+    },
+    {
+     "name": "copy-body",
+     "kind": "role",
+     "var": "copy-body",
+     "usage": "화면 기본 본문(`ui-text`, 폼 설명).",
+     "release": "판 3",
+     "releaseId": "v3",
+     "line": "밀도 역할(`tokens.json`의 `density`)",
+     "earlier": [],
+     "components": [
+      "Text"
+     ],
+     "files": []
+    },
+    {
+     "name": "copy-prose",
+     "kind": "role",
+     "var": "copy-prose",
+     "usage": "읽는 글(`ui-prose`).",
+     "release": "판 3",
+     "releaseId": "v3",
+     "line": "밀도 역할(`tokens.json`의 `density`)",
+     "earlier": [],
+     "components": [
+      "Markdown"
+     ],
+     "files": []
+    },
+    {
+     "name": "copy-lead",
+     "kind": "role",
+     "var": "copy-lead",
+     "usage": "쪽 머리 설명(`ui-heading__desc`), 띠 소개 문단.",
+     "release": "판 3",
+     "releaseId": "v3",
+     "line": "밀도 역할(`tokens.json`의 `density`)",
+     "earlier": [],
+     "components": [
+      "Heading",
+      "Page"
+     ],
+     "files": []
+    },
+    {
+     "name": "copy-cell",
+     "kind": "role",
+     "var": "copy-cell",
+     "usage": "표 칸, 목록 메타.",
+     "release": "판 3",
+     "releaseId": "v3",
+     "line": "밀도 역할(`tokens.json`의 `density`)",
+     "earlier": [],
+     "components": [
+      "Table"
+     ],
+     "files": []
+    },
+    {
+     "name": "copy-card",
+     "kind": "role",
+     "var": "copy-card",
+     "usage": "카드 본문(`ui-card__body`).",
+     "release": "판 3",
+     "releaseId": "v3",
+     "line": "밀도 역할(`tokens.json`의 `density`)",
+     "earlier": [],
+     "components": [
+      "Card"
+     ],
+     "files": []
+    },
+    {
+     "name": "heading-page",
+     "kind": "role",
+     "var": "heading-page",
+     "usage": "쪽 제목 h1, 띠 제목.",
+     "release": "판 3",
+     "releaseId": "v3",
+     "line": "밀도 역할(`tokens.json`의 `density`)",
+     "earlier": [],
+     "components": [
+      "Page"
+     ],
+     "files": []
+    },
+    {
+     "name": "heading-section",
+     "kind": "role",
+     "var": "heading-section",
+     "usage": "절 제목(`ui-section__title`).",
+     "release": "판 3",
+     "releaseId": "v3",
+     "line": "밀도 역할(`tokens.json`의 `density`)",
+     "earlier": [],
+     "components": [
+      "Section"
+     ],
+     "files": []
+    },
+    {
+     "name": "heading-card",
+     "kind": "role",
+     "var": "heading-card",
+     "usage": "카드 제목(`ui-card__title`).",
+     "release": "판 3",
+     "releaseId": "v3",
+     "line": "밀도 역할(`tokens.json`의 `density`)",
+     "earlier": [],
+     "components": [
+      "Card"
+     ],
+     "files": []
+    },
+    {
+     "name": "heading-prose-2",
+     "kind": "role",
+     "var": "heading-prose-2",
+     "usage": "읽는 글 h2.",
+     "release": "판 3",
+     "releaseId": "v3",
+     "line": "밀도 역할(`tokens.json`의 `density`)",
+     "earlier": [],
+     "components": [
+      "Markdown"
+     ],
+     "files": []
+    },
+    {
+     "name": "heading-prose-3",
+     "kind": "role",
+     "var": "heading-prose-3",
+     "usage": "읽는 글 h3.",
+     "release": "판 3",
+     "releaseId": "v3",
+     "line": "밀도 역할(`tokens.json`의 `density`)",
+     "earlier": [],
+     "components": [
+      "Markdown"
+     ],
+     "files": []
+    },
+    {
+     "name": "read-max",
+     "kind": "role",
+     "var": "read-max",
+     "usage": "읽는 사이트의 본문 폭. `<html data-width=\"read\">`가 `content-max`로 쓴다.",
+     "release": "판 3",
+     "releaseId": "v3",
+     "line": "밀도 역할(`tokens.json`의 `density`)",
+     "earlier": [],
+     "components": [],
+     "files": []
+    },
+    {
      "name": "space-96",
      "kind": "spacing",
      "var": "space-96",
      "usage": "`spacious` 밀도의 띠 안쪽 위아래 여백(`band-pad`).",
-     "release": "판 3(미출시)",
-     "releaseId": "next",
+     "release": "판 3",
+     "releaseId": "v3",
      "line": "토큰",
+     "earlier": [],
      "components": [],
      "files": []
     },
@@ -22554,9 +23301,10 @@ window.SystemData = {
      "kind": "size",
      "var": "measure",
      "usage": "읽는 글 한 줄의 최대 폭. 읽는 글·한 열 폼·쪽 머리 설명이 이 폭에서 멈춘다. 밀도와 무관하다.",
-     "release": "판 3(미출시)",
-     "releaseId": "next",
+     "release": "판 3",
+     "releaseId": "v3",
      "line": "토큰",
+     "earlier": [],
      "components": [
       "Page",
       "Container",
@@ -22576,9 +23324,10 @@ window.SystemData = {
      "kind": "size",
      "var": "side-width",
      "usage": "왼쪽 탐색, 오른쪽 목차·옆 칸의 폭.",
-     "release": "판 3(미출시)",
-     "releaseId": "next",
+     "release": "판 3",
+     "releaseId": "v3",
      "line": "토큰",
+     "earlier": [],
      "components": [
       "Page",
       "AppShell",
@@ -22592,9 +23341,10 @@ window.SystemData = {
      "kind": "size",
      "var": "field-short",
      "usage": "내용이 짧은 입력 칸의 폭. 우편번호·수량·연도.",
-     "release": "판 3(미출시)",
-     "releaseId": "next",
+     "release": "판 3",
+     "releaseId": "v3",
      "line": "토큰",
+     "earlier": [],
      "components": [
       "Select",
       "TextField"
@@ -22606,9 +23356,10 @@ window.SystemData = {
      "kind": "size",
      "var": "field-medium",
      "usage": "중간 길이 입력 칸의 폭. 전화번호·날짜·금액.",
-     "release": "판 3(미출시)",
-     "releaseId": "next",
+     "release": "판 3",
+     "releaseId": "v3",
      "line": "토큰",
+     "earlier": [],
      "components": [
       "Select",
       "TextField"
@@ -22620,9 +23371,10 @@ window.SystemData = {
      "kind": "type",
      "var": "type-title-lg",
      "usage": "`regular` 밀도의 절 제목·읽는 글 h3, `spacious` 밀도의 카드 제목(밀도 역할 `heading-section`·`heading-prose-3`·`heading-card`).",
-     "release": "판 3(미출시)",
-     "releaseId": "next",
+     "release": "판 3",
+     "releaseId": "v3",
      "line": "토큰",
+     "earlier": [],
      "components": [],
      "files": []
     },
@@ -22631,9 +23383,10 @@ window.SystemData = {
      "kind": "type",
      "var": "type-body-xl",
      "usage": "`spacious` 밀도의 읽는 글과 쪽 머리 설명(밀도 역할 `copy-prose`·`copy-lead`).",
-     "release": "판 3(미출시)",
-     "releaseId": "next",
+     "release": "판 3",
+     "releaseId": "v3",
      "line": "토큰",
+     "earlier": [],
      "components": [],
      "files": []
     },
@@ -22645,6 +23398,7 @@ window.SystemData = {
      "release": "판 2",
      "releaseId": "v2",
      "line": "토큰",
+     "earlier": [],
      "components": [
       "AppShell",
       "Page",
@@ -22660,6 +23414,7 @@ window.SystemData = {
      "release": "판 2",
      "releaseId": "v2",
      "line": "토큰",
+     "earlier": [],
      "components": [
       "SidebarNav"
      ],
@@ -22673,6 +23428,7 @@ window.SystemData = {
      "release": "판 2",
      "releaseId": "v2",
      "line": "토큰",
+     "earlier": [],
      "components": [],
      "files": []
     },
@@ -22684,6 +23440,7 @@ window.SystemData = {
      "release": "판 2",
      "releaseId": "v2",
      "line": "토큰",
+     "earlier": [],
      "components": [
       "Button"
      ],
@@ -22697,6 +23454,7 @@ window.SystemData = {
      "release": "판 2",
      "releaseId": "v2",
      "line": "토큰",
+     "earlier": [],
      "components": [
       "Button"
      ],
@@ -22710,6 +23468,7 @@ window.SystemData = {
      "release": "판 2",
      "releaseId": "v2",
      "line": "토큰",
+     "earlier": [],
      "components": [
       "Button",
       "ButtonGroup"
@@ -22724,6 +23483,7 @@ window.SystemData = {
      "release": "판 2",
      "releaseId": "v2",
      "line": "토큰",
+     "earlier": [],
      "components": [
       "Button"
      ],
@@ -22737,6 +23497,7 @@ window.SystemData = {
      "release": "판 2",
      "releaseId": "v2",
      "line": "토큰(개편안 2)",
+     "earlier": [],
      "components": [
       "Table",
       "Stat",
@@ -22757,6 +23518,7 @@ window.SystemData = {
      "release": "판 2",
      "releaseId": "v2",
      "line": "토큰(개편안 2)",
+     "earlier": [],
      "components": [
       "Checkbox",
       "Radio",
@@ -22774,6 +23536,7 @@ window.SystemData = {
      "release": "판 2",
      "releaseId": "v2",
      "line": "토큰(개편안 2)",
+     "earlier": [],
      "components": [
       "Checkbox",
       "Radio",
@@ -22790,30 +23553,9 @@ window.SystemData = {
      "release": "판 2",
      "releaseId": "v2",
      "line": "토큰(개편안 2)",
+     "earlier": [],
      "components": [
       "AspectRatio"
-     ],
-     "files": []
-    },
-    {
-     "name": "page-gutter",
-     "kind": "spacing",
-     "var": "page-gutter",
-     "usage": "쪽 좌우 여백. 시작선과 쪽 끝선을 정한다. 600px 미만에서 표·목록·요약 묶음이 화면 끝까지 붙을 때 이 값만큼 음수 여백을 쓰고, 행 글자가 쪽 제목과 같은 선에 선다.",
-     "release": "판 2",
-     "releaseId": "v2",
-     "line": "토큰(개편안 2)",
-     "components": [
-      "ActionBar",
-      "Table",
-      "AppShell",
-      "Page",
-      "Alert",
-      "List",
-      "SegmentedControl",
-      "Stat",
-      "Container",
-      "TopNav"
      ],
      "files": []
     },
@@ -22825,6 +23567,7 @@ window.SystemData = {
      "release": "판 2",
      "releaseId": "v2",
      "line": "토큰(개편안 2)",
+     "earlier": [],
      "components": [
       "Alert",
       "Chart"
@@ -22839,6 +23582,7 @@ window.SystemData = {
      "release": "판 2",
      "releaseId": "v2",
      "line": "토큰(개편안 2)",
+     "earlier": [],
      "components": [
       "Stat"
      ],
@@ -22852,6 +23596,7 @@ window.SystemData = {
      "release": "판 2",
      "releaseId": "v2",
      "line": "토큰",
+     "earlier": [],
      "components": [
       "Slider",
       "Checkbox",
@@ -26225,6 +26970,1092 @@ window.SystemData = {
        ]
       }
      ]
+    }
+   },
+   "page": {
+    "쪽 틀과 겉 틀": [
+     {
+      "t": "p",
+      "text": "`data-frame`은 본문 배치만 뜻한다. 값은 셋이고, 없으면 `content`다. 선택자는 언제나 `.ui-page[data-frame=\"…\"]`처럼 클래스와 함께 쓴다(`DateRangeInput`의 `data-layout`과 섞이지 않게 이름도 다르다)."
+     },
+     {
+      "t": "table",
+      "head": [
+       "`data-frame`",
+       "배치",
+       "쓰는 쪽"
+      ],
+      "rows": [
+       [
+        "`content`(기본)",
+        "한 열. 표·격자·카드 줄이 쪽 끝선까지 간다",
+        "목록·설정·상점·예약, 격자뿐인 목록 쪽"
+       ],
+       [
+        "`read`",
+        "글 본문(`measure` 680)과 옆 칸(`side-width` 240)을 한 묶음으로 시작선에 붙인다. 옆 칸은 본문 오른쪽 끝에서 `gap-aside` 떨어진다",
+        "문서 글 쪽, 블로그 글, 커뮤니티 글"
+       ],
+       [
+        "`bands`",
+        "화면 폭 띠(`ui-band`)를 쌓는다. 쪽 틀은 여백과 간격을 두지 않는다",
+        "랜딩"
+       ]
+      ]
+     },
+     {
+      "t": "p",
+      "text": "겉 틀은 `data-frame`이 아니라 어떤 부품을 쓰느냐로 정한다. `AppShell`(사이드 240 + 위 막대 56), `TopNav --full` + `ui-page-shell`(왼쪽 탐색 240), `TopNav` 셋이다. 그래서 「앱 틀 안의 읽는 쪽」도 적을 수 있다."
+     },
+     {
+      "t": "ul",
+      "items": [
+       {
+        "blocks": [
+         {
+          "t": "p",
+          "text": "**여백.** `ui-page`는 위 `page-pad-top`, 아래 `page-pad-bottom`, 좌우 `max(page-gutter, (100% − content-max) ÷ 2)`를 준다. 좌우 식은 `Container`·`TopNav` 안쪽·`AppShell` 본문과 같다. 1440px `TopNav` 사이트에서 상표와 쪽 제목이 x=120에서 만난다."
+         }
+        ]
+       },
+       {
+        "blocks": [
+         {
+          "t": "p",
+          "text": "**앱 틀 안.** `.ui-app-shell__main > .ui-page`는 여백이 0이다. 앱 틀 본문이 같은 식으로 여백을 이미 준다. 쪽 틀은 배치(`gap-section`, `read` 격자)만 준다."
+         }
+        ]
+       },
+       {
+        "blocks": [
+         {
+          "t": "p",
+          "text": "**큰 덩어리 사이.** 쪽 머리 ↔ 첫 덩어리, 절 ↔ 절은 `gap-section`이다. 쪽 머리는 아래 여백을 갖지 않는다. `ui-page__body`도 자식 사이를 `gap-section`으로 둔다."
+         }
+        ]
+       },
+       {
+        "blocks": [
+         {
+          "t": "p",
+          "text": "**폭.** `.ui-page[data-width=\"full\"]`은 그 쪽만 `content-max`를 없앤다. 열이 7개 이상인 업무 목록 쪽에 단다. 겉 틀의 막대도 함께 넓어진다. 앱 틀 안에서는 본문과 상단 막대의 좌우 여백이 모두 `page-gutter` 하나가 되고, `TopNav` 사이트에서는 쪽 틀과 같은 부모 아래의 `TopNav` 안쪽 여백이 `page-gutter`가 된다. 그래서 1920px에서도 막대 제목·상표와 쪽 제목이 같은 x에서 시작한다. 사이트 전체가 읽는 사이트면 `<html data-width=\"read\">`를 단다(`content-max`가 `read-max`가 된다)."
+         }
+        ]
+       },
+       {
+        "blocks": [
+         {
+          "t": "p",
+          "text": "**밀도.** 쪽 여백(`page-pad-*`·`page-gutter`)은 `<html>`과 `.ui-page`의 `data-density`만 따른다. 쪽 안의 상자에 단 `data-density`(섬)는 쪽 여백을 바꾸지 않는다."
+         }
+        ]
+       },
+       {
+        "blocks": [
+         {
+          "t": "p",
+          "text": "**폼 폭.** 쪽 틀 안의 한 열 `FormLayout`은 글 끝선(`measure`)에서 멈춘다. 두 열 줄(`__row`)이 섞인 폼도 한 열 폼이다(두 칸이 680 안에 들어간다). 라벨이 왼쪽에 서는 폼(`ui-form-layout--horizontal`), 세 열 줄(`__row--3`)이 있는 폼, 카드 안 폼은 놓인 상자 폭을 그대로 쓴다. 쪽 틀 밖의 폼도 놓인 상자 폭이다."
+         }
+        ]
+       },
+       {
+        "blocks": [
+         {
+          "t": "p",
+          "text": "**가로 flex 안.** 쪽 틀은 `inline-size` 컨테이너라 안 내용으로 폭을 정하지 못한다. 그래서 `flex: 1 1 auto`로 남는 폭을 받는다. 제품이 짠 가로 flex 줄(사이드바 + 쪽)에 `ui-page`를 놓아도 0 폭이 되지 않는다. 세로 flex 줄(바닥글을 아래로 미는 `body`) 안에서는 쪽 틀이 남는 높이를 받아 바닥글이 화면 아래에 붙는다."
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "읽는 쪽(`read`)": [
+     {
+      "t": "table",
+      "head": [
+       "",
+       "1440px `AppShell`",
+       "1200px `AppShell`",
+       "1440px `TopNav`"
+      ],
+      "rows": [
+       [
+        "쪽 제목 x",
+        "272",
+        "272",
+        "120"
+       ],
+       [
+        "본문",
+        "272~952(680)",
+        "272~880(608)",
+        "120~800"
+       ],
+       [
+        "옆 칸",
+        "1000~1240",
+        "928~1168",
+        "848~1088"
+       ]
+      ]
+     },
+     {
+      "t": "ul",
+      "items": [
+       {
+        "blocks": [
+         {
+          "t": "p",
+          "text": "쪽 안쪽 폭이 896px(본문 최소 608 + `gap-aside` 48 + 옆 칸 240) 이상이면 옆 칸을 둔다. 본문은 608~680 사이에서 남는 폭을 갖는다. 1200px 화면의 `AppShell` 본문은 안쪽 896이라 본문이 608이다."
+         }
+        ]
+       },
+       {
+        "blocks": [
+         {
+          "t": "p",
+          "text": "896px보다 좁으면 옆 칸이 쪽 머리 바로 아래, 본문 위로 온다. 옆 칸 안의 `TableOfContents`는 접힌 한 줄이 된다. 목차가 아닌 옆 칸(글쓴이 소개·태그·관련 글)은 `ui-page__aside--end`를 달아 본문 뒤로 보낸다. 다 읽은 뒤 이어 갈 곳이라 본문 앞에 두면 글이 화면 아래로 밀린다. 접힘은 `ui-page` 컨테이너 쿼리가 정하고, 목차 스크립트는 쪽 틀의 폭이 바뀔 때 그 결과(옆 칸의 `--_folded`)를 읽는다."
+         }
+        ]
+       },
+       {
+        "blocks": [
+         {
+          "t": "p",
+          "text": "옆 칸은 쪽 머리와 본문 두 줄을 함께 차지한다. 목차가 쪽 머리 높이에서 시작해 본문 끝까지 따라온다. 목차가 쪽 머리와 본문을 합친 것보다 길면 남는 높이는 본문 줄이 받는다. 쪽 머리와 본문 사이는 그대로 `gap-section`이다."
+         }
+        ]
+       },
+       {
+        "blocks": [
+         {
+          "t": "p",
+          "text": "본문은 `ui-page__body` 하나에 담는다. 절을 쪽 틀에 바로 넣으면 첫 절이 본문 줄이 되어, 목차가 길 때 첫 절과 둘째 절 사이가 벌어진다. 앱 틀 안에서는 목차가 본문 위 여백(`page-pad-top`) 높이에 멈추고, 목차의 스크롤 상자는 앱 틀 본문이다."
+         }
+        ]
+       },
+       {
+        "blocks": [
+         {
+          "t": "p",
+          "text": "묶음을 가운데에 놓지 않는다. 옆 칸이 없는 쪽도 본문 x가 같다."
+         }
+        ]
+       },
+       {
+        "blocks": [
+         {
+          "t": "p",
+          "text": "끝선은 하나다. 글·표·코드 상자·그림이 모두 본문 오른쪽 끝에서 멈춘다. 옆 칸으로 튀어나오는 덩어리는 없다."
+         }
+        ]
+       },
+       {
+        "blocks": [
+         {
+          "t": "p",
+          "text": "`read` 안에서는 글자 역할 셋을 다시 선언한다(`tokens.css`). 쪽 머리 설명(`copy-lead`)이 본문(`copy-prose`) 크기가 되고, `regular`의 표 칸(`copy-cell`)은 `body` 14/22, 절 제목(`heading-section`)은 읽는 글 h2(`heading-prose-2`)가 된다."
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "Band": [
+     {
+      "t": "ul",
+      "items": [
+       {
+        "blocks": [
+         {
+          "t": "p",
+          "text": "`ui-band`는 화면 폭 전체를 쓰는 가로 구역이다. 안쪽 위아래 여백은 `band-pad`(`compact` 48 · `regular` 64 · `spacious` 96, 768px 미만 32·48·64)다. 좌우는 쪽 틀과 같은 식이라 띠 안의 내용이 `content-max` 안에 놓인다."
+         }
+        ]
+       },
+       {
+        "blocks": [
+         {
+          "t": "p",
+          "text": "띠 제목 묶음은 `ui-page-header`를 쓴다. 제목이 `heading-page`(`spacious` 36)라 띠 소개 문단(`copy-lead`, `spacious` 17)과 2배 넘게 차이 난다. 띠 제목 묶음 ↔ 띠 내용은 `gap-section`이다."
+         }
+        ]
+       },
+       {
+        "blocks": [
+         {
+          "t": "p",
+          "text": "**바탕이 같은 띠가 이어지면 둘째 띠의 위 여백을 접는다.** 내용 사이가 `band-pad` 한 번이다. 바탕이 바뀌는 띠(`ui-band--subtle`, 바탕 `bg-subtle`)에서만 위아래 여백을 모두 둔다."
+         }
+        ]
+       },
+       {
+        "blocks": [
+         {
+          "t": "p",
+          "text": "바탕이 바뀌는 띠(`ui-band--subtle`)는 위아래 선(`border`)을 긋는다. 밝음에서 `bg`와 `bg-subtle`의 차이가 옅어서다. 이어진 회색 띠 사이에는 선을 한 번만 긋는다."
+         }
+        ]
+       },
+       {
+        "blocks": [
+         {
+          "t": "p",
+          "text": "`ui-band--plain-narrow`를 `ui-band--subtle`에 함께 달면 600px 미만에서 띠 바탕이 `bg`, 선이 `border-subtle`이 된다. 띠 안의 움푹한 판(`surface-sunken`)이 좁은 폭에서 화면 끝까지 붙는 띠에 단다. 달지 않으면 회색 띠 위에 회색 판이 두 겹으로 겹친다."
+         }
+        ]
+       },
+       {
+        "blocks": [
+         {
+          "t": "p",
+          "text": "띠 제목은 왼쪽 정렬이 기본이다. 가운데 정렬은 히어로나 마지막 가입 띠 하나에만 쓴다."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "sites": [
+    {
+     "folder": "",
+     "name": "샘플 모음 포털",
+     "field": "포털",
+     "density": "regular",
+     "pages": [
+      {
+       "file": "index.html",
+       "title": "샘플 모음",
+       "density": "regular",
+       "width": "",
+       "frame": "content",
+       "full": false,
+       "shell": "TopNav"
+      }
+     ]
+    },
+    {
+     "folder": "system",
+     "name": "Armatura 디자인 시스템",
+     "field": "디자인 시스템",
+     "density": "regular",
+     "pages": [
+      {
+       "file": "changelog.html",
+       "title": "변경 기록",
+       "density": "regular",
+       "width": "",
+       "frame": "read",
+       "full": false,
+       "shell": "AppShell"
+      },
+      {
+       "file": "component.html",
+       "title": "컴포넌트",
+       "density": "regular",
+       "width": "",
+       "frame": "read",
+       "full": false,
+       "shell": "AppShell"
+      },
+      {
+       "file": "components.html",
+       "title": "컴포넌트",
+       "density": "regular",
+       "width": "",
+       "frame": "content",
+       "full": false,
+       "shell": "AppShell"
+      },
+      {
+       "file": "content.html",
+       "title": "문구",
+       "density": "regular",
+       "width": "",
+       "frame": "read",
+       "full": false,
+       "shell": "AppShell"
+      },
+      {
+       "file": "contributing.html",
+       "title": "기여",
+       "density": "regular",
+       "width": "",
+       "frame": "read",
+       "full": false,
+       "shell": "AppShell"
+      },
+      {
+       "file": "foundations-accessibility.html",
+       "title": "접근성",
+       "density": "regular",
+       "width": "",
+       "frame": "read",
+       "full": false,
+       "shell": "AppShell"
+      },
+      {
+       "file": "foundations-color.html",
+       "title": "색",
+       "density": "regular",
+       "width": "",
+       "frame": "read",
+       "full": false,
+       "shell": "AppShell"
+      },
+      {
+       "file": "foundations-icons.html",
+       "title": "아이콘",
+       "density": "regular",
+       "width": "",
+       "frame": "read",
+       "full": false,
+       "shell": "AppShell"
+      },
+      {
+       "file": "foundations-layout.html",
+       "title": "레이아웃",
+       "density": "regular",
+       "width": "",
+       "frame": "read",
+       "full": false,
+       "shell": "AppShell"
+      },
+      {
+       "file": "foundations-motion.html",
+       "title": "움직임",
+       "density": "regular",
+       "width": "",
+       "frame": "read",
+       "full": false,
+       "shell": "AppShell"
+      },
+      {
+       "file": "foundations-radius.html",
+       "title": "모서리",
+       "density": "regular",
+       "width": "",
+       "frame": "read",
+       "full": false,
+       "shell": "AppShell"
+      },
+      {
+       "file": "foundations-shadow.html",
+       "title": "그림자",
+       "density": "regular",
+       "width": "",
+       "frame": "read",
+       "full": false,
+       "shell": "AppShell"
+      },
+      {
+       "file": "foundations-space.html",
+       "title": "간격과 밀도",
+       "density": "regular",
+       "width": "",
+       "frame": "read",
+       "full": false,
+       "shell": "AppShell"
+      },
+      {
+       "file": "foundations-type.html",
+       "title": "글자",
+       "density": "regular",
+       "width": "",
+       "frame": "read",
+       "full": false,
+       "shell": "AppShell"
+      },
+      {
+       "file": "getting-started.html",
+       "title": "시작하기",
+       "density": "regular",
+       "width": "",
+       "frame": "read",
+       "full": false,
+       "shell": "AppShell"
+      },
+      {
+       "file": "index.html",
+       "title": "개요",
+       "density": "regular",
+       "width": "",
+       "frame": "read",
+       "full": false,
+       "shell": "AppShell"
+      },
+      {
+       "file": "patterns.html",
+       "title": "패턴",
+       "density": "regular",
+       "width": "",
+       "frame": "read",
+       "full": false,
+       "shell": "AppShell"
+      },
+      {
+       "file": "principles.html",
+       "title": "원칙",
+       "density": "regular",
+       "width": "",
+       "frame": "read",
+       "full": false,
+       "shell": "AppShell"
+      },
+      {
+       "file": "tokens.html",
+       "title": "토큰",
+       "density": "regular",
+       "width": "",
+       "frame": "content",
+       "full": false,
+       "shell": "AppShell"
+      }
+     ]
+    },
+    {
+     "folder": "commerce",
+     "name": "소담 공방 주문 관리",
+     "field": "업무 관리",
+     "density": "compact",
+     "pages": [
+      {
+       "file": "index.html",
+       "title": "오늘 현황",
+       "density": "compact",
+       "width": "",
+       "frame": "content",
+       "full": false,
+       "shell": "AppShell"
+      },
+      {
+       "file": "orders.html",
+       "title": "주문",
+       "density": "compact",
+       "width": "",
+       "frame": "content",
+       "full": true,
+       "shell": "AppShell"
+      },
+      {
+       "file": "products.html",
+       "title": "상품",
+       "density": "compact",
+       "width": "",
+       "frame": "content",
+       "full": false,
+       "shell": "AppShell"
+      },
+      {
+       "file": "settings.html",
+       "title": "설정",
+       "density": "compact",
+       "width": "",
+       "frame": "read",
+       "full": false,
+       "shell": "AppShell"
+      }
+     ]
+    },
+    {
+     "folder": "blog",
+     "name": "느린 기록",
+     "field": "블로그",
+     "density": "spacious",
+     "pages": [
+      {
+       "file": "about.html",
+       "title": "소개",
+       "density": "spacious",
+       "width": "read",
+       "frame": "read",
+       "full": false,
+       "shell": "TopNav"
+      },
+      {
+       "file": "archive.html",
+       "title": "보관함",
+       "density": "spacious",
+       "width": "read",
+       "frame": "read",
+       "full": false,
+       "shell": "TopNav"
+      },
+      {
+       "file": "index.html",
+       "title": "글",
+       "density": "spacious",
+       "width": "read",
+       "frame": "read",
+       "full": false,
+       "shell": "TopNav"
+      },
+      {
+       "file": "post.html",
+       "title": "글",
+       "density": "spacious",
+       "width": "read",
+       "frame": "read",
+       "full": false,
+       "shell": "TopNav"
+      }
+     ]
+    },
+    {
+     "folder": "landing",
+     "name": "모아",
+     "field": "랜딩 페이지",
+     "density": "spacious",
+     "pages": [
+      {
+       "file": "index.html",
+       "title": "모아",
+       "density": "spacious",
+       "width": "",
+       "frame": "bands",
+       "full": false,
+       "shell": "TopNav"
+      },
+      {
+       "file": "signup.html",
+       "title": "가입",
+       "density": "spacious",
+       "width": "read",
+       "frame": "read",
+       "full": false,
+       "shell": "TopNav"
+      }
+     ]
+    },
+    {
+     "folder": "docs",
+     "name": "잇다 문서",
+     "field": "개발 문서",
+     "density": "regular",
+     "pages": [
+      {
+       "file": "api.html",
+       "title": "API 참조",
+       "density": "regular",
+       "width": "",
+       "frame": "read",
+       "full": false,
+       "shell": "page-shell"
+      },
+      {
+       "file": "changelog.html",
+       "title": "변경 기록",
+       "density": "regular",
+       "width": "",
+       "frame": "read",
+       "full": false,
+       "shell": "page-shell"
+      },
+      {
+       "file": "guide.html",
+       "title": "반복 알림과 시간대",
+       "density": "regular",
+       "width": "",
+       "frame": "read",
+       "full": false,
+       "shell": "page-shell"
+      },
+      {
+       "file": "index.html",
+       "title": "설치와 첫 알림",
+       "density": "regular",
+       "width": "",
+       "frame": "read",
+       "full": false,
+       "shell": "page-shell"
+      }
+     ]
+    },
+    {
+     "folder": "workspace",
+     "name": "한마당",
+     "field": "협업 도구",
+     "density": "compact",
+     "pages": [
+      {
+       "file": "calendar.html",
+       "title": "일정",
+       "density": "compact",
+       "width": "",
+       "frame": "content",
+       "full": false,
+       "shell": "AppShell"
+      },
+      {
+       "file": "index.html",
+       "title": "내 할 일",
+       "density": "compact",
+       "width": "",
+       "frame": "content",
+       "full": false,
+       "shell": "AppShell"
+      },
+      {
+       "file": "issues.html",
+       "title": "이슈",
+       "density": "compact",
+       "width": "",
+       "frame": "content",
+       "full": true,
+       "shell": "AppShell"
+      },
+      {
+       "file": "team.html",
+       "title": "팀원",
+       "density": "compact",
+       "width": "",
+       "frame": "content",
+       "full": false,
+       "shell": "AppShell"
+      }
+     ]
+    },
+    {
+     "folder": "store",
+     "name": "소담 공방 상점",
+     "field": "쇼핑몰",
+     "density": "regular",
+     "pages": [
+      {
+       "file": "cart.html",
+       "title": "장바구니",
+       "density": "regular",
+       "width": "",
+       "frame": "content",
+       "full": false,
+       "shell": "TopNav"
+      },
+      {
+       "file": "checkout.html",
+       "title": "주문하기",
+       "density": "regular",
+       "width": "",
+       "frame": "content",
+       "full": false,
+       "shell": "TopNav"
+      },
+      {
+       "file": "index.html",
+       "title": "상품",
+       "density": "regular",
+       "width": "",
+       "frame": "content",
+       "full": false,
+       "shell": "TopNav"
+      },
+      {
+       "file": "product.html",
+       "title": "상품 상세",
+       "density": "regular",
+       "width": "",
+       "frame": "content",
+       "full": false,
+       "shell": "TopNav"
+      }
+     ]
+    },
+    {
+     "folder": "community",
+     "name": "마실",
+     "field": "커뮤니티",
+     "density": "regular",
+     "pages": [
+      {
+       "file": "index.html",
+       "title": "게시판",
+       "density": "regular",
+       "width": "",
+       "frame": "content",
+       "full": false,
+       "shell": "TopNav"
+      },
+      {
+       "file": "profile.html",
+       "title": "프로필",
+       "density": "regular",
+       "width": "",
+       "frame": "content",
+       "full": false,
+       "shell": "TopNav"
+      },
+      {
+       "file": "thread.html",
+       "title": "글",
+       "density": "regular",
+       "width": "",
+       "frame": "content",
+       "full": false,
+       "shell": "TopNav"
+      },
+      {
+       "file": "write.html",
+       "title": "글쓰기",
+       "density": "regular",
+       "width": "",
+       "frame": "read",
+       "full": false,
+       "shell": "TopNav"
+      }
+     ]
+    },
+    {
+     "folder": "booking",
+     "name": "자리",
+     "field": "예약",
+     "density": "regular",
+     "pages": [
+      {
+       "file": "detail.html",
+       "title": "수업 상세",
+       "density": "regular",
+       "width": "",
+       "frame": "content",
+       "full": false,
+       "shell": "TopNav"
+      },
+      {
+       "file": "index.html",
+       "title": "공방 수업과 작업실 찾기",
+       "density": "regular",
+       "width": "",
+       "frame": "content",
+       "full": false,
+       "shell": "TopNav"
+      },
+      {
+       "file": "mine.html",
+       "title": "내 예약",
+       "density": "regular",
+       "width": "",
+       "frame": "content",
+       "full": false,
+       "shell": "TopNav"
+      },
+      {
+       "file": "reserve.html",
+       "title": "예약하기",
+       "density": "regular",
+       "width": "",
+       "frame": "content",
+       "full": false,
+       "shell": "TopNav"
+      }
+     ]
+    },
+    {
+     "folder": "finance",
+     "name": "살림",
+     "field": "가계부",
+     "density": "regular",
+     "pages": [
+      {
+       "file": "budget.html",
+       "title": "예산",
+       "density": "regular",
+       "width": "",
+       "frame": "content",
+       "full": false,
+       "shell": "AppShell"
+      },
+      {
+       "file": "index.html",
+       "title": "이번 달",
+       "density": "regular",
+       "width": "",
+       "frame": "content",
+       "full": false,
+       "shell": "AppShell"
+      },
+      {
+       "file": "report.html",
+       "title": "연간 보고",
+       "density": "regular",
+       "width": "",
+       "frame": "content",
+       "full": false,
+       "shell": "AppShell"
+      },
+      {
+       "file": "transactions.html",
+       "title": "거래 내역",
+       "density": "regular",
+       "width": "",
+       "frame": "content",
+       "full": false,
+       "shell": "AppShell"
+      }
+     ]
+    }
+   ],
+   "checks": {
+    "build": [
+     {
+      "num": 1,
+      "text": "한 묶음(기본 · 미디어 셋, 상자 범위 · 쪽 범위) 안의 세 단계가 같은 변수 집합을 선언한다"
+     },
+     {
+      "num": 2,
+      "text": "블록 순서: 기본 단계가 먼저, data-width 규칙은 밀도 블록 뒤"
+     },
+     {
+      "num": 3,
+      "text": "참조하는 토큰·글자 스타일·역할이 있고, space 역할 값이 spacing 눈금 안이다."
+     },
+     {
+      "num": 4,
+      "text": "모든 단계·폭에서 gap-section = 2 × gap-block"
+     },
+     {
+      "num": 5,
+      "text": "제목 순서. 틀이 없는 쪽과 틀마다, 넓은 폭과 좁은 폭에서 본다"
+     },
+     {
+      "num": 6,
+      "text": "뜨는 면 목록 = 00-base.css 의 모달 층 · 떠 있는 층 목록 ∪ floating.outsideBase."
+     },
+     {
+      "num": 7,
+      "text": "읽는 쪽 틀(read) 안에서 copy-lead ≥ copy-prose. tokens.css 에 낸 틀 블록을 따라간다"
+     }
+    ],
+    "spacing": [
+     {
+      "name": "밀도 속성",
+      "text": "사이트의 <html> 에 data-density 가 없거나 값이 compact·regular·spacious 밖이다",
+      "fail": false
+     },
+     {
+      "name": "원시 간격",
+      "text": "gap·padding·margin 에 px 숫자가 있다. 0, ±1px(선 겹침), 44·48·56px(누를 영역)는 뺀다",
+      "fail": false
+     },
+     {
+      "name": "역할 건너뛰기",
+      "text": "gap·padding·margin 이 --space-16 이상을 직접 읽는다. 줄에 /* spacing: 이유 */ 가 있으면 뺀다",
+      "fail": false
+     },
+     {
+      "name": "숫자 변형",
+      "text": "마크업이 ui-stack--16 이상, ui-grid--gap-16 이상을 쓴다. ui-cluster 의 숫자 변형은 뺀다 — 글자 단추·글자 링크 줄은 부품 바닥처럼 밀도와 관계없이 16 이라 ui-cluster--16 을 쓴다(CHANGELOG 「글자 단추와 아이콘 도구 단추를 나눴다」). 그 밖의 ui-cluster 숫자 변형은 이 검사가 세지 않으니 샘플 README 에 남긴 이유를 적는다",
+      "fail": false
+     },
+     {
+      "name": "역할 토큰 덮기",
+      "text": "CSS·style 속성·setProperty 가 밀도 역할(tokens.json density.roles)과 measure·content-max 를 다시 선언한다",
+      "fail": true
+     },
+     {
+      "name": "작은 변형",
+      "text": "compact 사이트의 마크업에 ui-btn--sm·ui-table--compact·ui-card--compact 가 있다",
+      "fail": false
+     },
+     {
+      "name": "옛 쪽 여백",
+      "text": "쪽 틀(ui-page) 이전의 이름 --page-bottom 을 선언한다. 쪽 틀로 옮긴 뒤 지울 선언이다 (샘플을 쪽 틀로 옮긴 2026-12-07부터 샘플에서 실패다)",
+      "fail": true
+     }
+    ],
+    "gates": [
+     "밀도 속성과 섬",
+     "상표와 쪽 제목",
+     "시작선 수",
+     "같은 관계의 다른 단계",
+     "행 높이",
+     "제목 순서",
+     "390px 수렴",
+     "없는 클래스",
+     "제목 아래 < 제목 위"
+    ],
+    "warnings": [
+     "리듬 밖 값",
+     "가운데 축",
+     "상자 안 글자 시작",
+     "끝선 수",
+     "글 폭",
+     "옆 칸 거리",
+     "막대 안 높이",
+     "칸 빈칸",
+     "긴 짧은 칸"
+    ]
+   },
+   "examples": {
+    "Table/밀도 세 단계": {
+     "component": "Table",
+     "name": "밀도 세 단계",
+     "title": "밀도 세 단계",
+     "note": "한 줄 행은 글자·행 안 단추·배지·아바타·선택 칸·작은 아이콘 단추(ui-btn--sm)가 든 행 모두 row-h(33 · 45 · 55px)다. 보조 줄이 있는 행은 pad-row-block 여백으로 49 · 61 · 71px다. 줄이 감기는 설명 칸도 pad-row-block 여백을 지켜 글자가 행 선에 닿지 않는다. 첫 칸·끝 칸 여백은 pad-box-inline 이다",
+     "source": "<div class=\"ui-stack ui-stack--32\">\n  <section data-density=\"compact\" aria-label=\"표 compact\" class=\"ui-stack ui-stack--8\">\n    <div class=\"ui-table-wrap\">\n      <table class=\"ui-table\">\n        <caption class=\"ui-sr-only\">팀원 (compact)</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\">이름</th>\n            <th scope=\"col\">역할</th>\n            <th scope=\"col\">상태</th>\n            <th scope=\"col\" class=\"ui-table__num\">프로젝트</th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td class=\"ui-table__primary\">김하늘</td>\n            <td>편집자</td>\n            <td>10-17 09:12</td>\n            <td class=\"ui-table__num\">12</td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__primary\">박서준</td>\n            <td>편집자</td>\n            <td>\n              <button type=\"button\" class=\"ui-btn ui-btn--secondary\">초대 다시 보내기</button>\n            </td>\n            <td class=\"ui-table__num\">3</td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__primary\">이도윤</td>\n            <td>관리자</td>\n            <td><span class=\"ui-badge ui-badge--warning\"><span class=\"ui-badge__dot\"></span>초대 대기</span></td>\n            <td class=\"ui-table__num\">7</td>\n          </tr>\n          <tr>\n            <td><span class=\"ui-table__primary\">정민호</span><span class=\"ui-table__sub\">minho.jung@example.com</span></td>\n            <td>보기 전용</td>\n            <td>10-15 11:02</td>\n            <td class=\"ui-table__num\">0</td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__primary\">최유진</td>\n            <td><span class=\"ui-avatar ui-avatar--sm\" aria-hidden=\"true\">최</span></td>\n            <td>10-16 18:40</td>\n            <td class=\"ui-table__num\">5</td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n    <div class=\"ui-table-wrap\">\n      <table class=\"ui-table\">\n        <caption class=\"ui-sr-only\">선택 칸과 행 동작 (compact)</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\" class=\"ui-table__select\"><span class=\"ui-sr-only\">선택</span></th>\n            <th scope=\"col\">이름</th>\n            <th scope=\"col\">역할</th>\n            <th scope=\"col\" class=\"ui-table__actions\"><span class=\"ui-sr-only\">동작</span></th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td class=\"ui-table__select\">\n              <label class=\"ui-check\">\n                <input type=\"checkbox\" aria-label=\"김하늘 선택 (compact)\">\n                <span class=\"ui-check__box\">\n                  <svg class=\"ui-check__tick\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"20 6 9 17 4 12\"/></svg>\n                  <svg class=\"ui-check__dash\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg>\n                </span>\n              </label>\n            </td>\n            <td class=\"ui-table__primary\">김하늘</td>\n            <td>편집자</td>\n            <td class=\"ui-table__actions\">\n              <button type=\"button\" class=\"ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm\" aria-label=\"김하늘 더보기 (compact)\"><i class=\"ui-icon\" data-icon=\"dots-three-vertical\"></i></button>\n            </td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__select\">\n              <label class=\"ui-check\">\n                <input type=\"checkbox\" aria-label=\"박서준 선택 (compact)\">\n                <span class=\"ui-check__box\">\n                  <svg class=\"ui-check__tick\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"20 6 9 17 4 12\"/></svg>\n                  <svg class=\"ui-check__dash\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg>\n                </span>\n              </label>\n            </td>\n            <td class=\"ui-table__primary\">박서준</td>\n            <td>편집자</td>\n            <td class=\"ui-table__actions\">\n              <button type=\"button\" class=\"ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm\" aria-label=\"박서준 더보기 (compact)\"><i class=\"ui-icon\" data-icon=\"dots-three-vertical\"></i></button>\n            </td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n    <div class=\"ui-table-wrap\" style=\"max-width:var(--measure)\">\n      <table class=\"ui-table\">\n        <caption class=\"ui-sr-only\">표 변형 (compact)</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\">변형</th>\n            <th scope=\"col\">하는 일</th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td class=\"ui-table__nowrap\"><code>ui-table--single</code></td>\n            <td>보조 줄(ui-table__sub)을 화면에서만 숨겨 모든 행을 한 줄 행 높이로 둔다. 화면 낭독기는 보조 줄을 그대로 읽고, 600px 미만에서 쌓인 표는 보조 줄을 숨기지 않는다.</td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__nowrap\"><code>ui-table--compact</code></td>\n            <td>이 표 하나만 행 높이를 33px로 바꾼다. 손가락 화면과 600px 미만에서는 행 안 조작 요소(44px)가 들어가는 45px 행이다.</td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n  </section>\n  <section data-density=\"regular\" aria-label=\"표 regular\" class=\"ui-stack ui-stack--8\">\n    <div class=\"ui-table-wrap\">\n      <table class=\"ui-table\">\n        <caption class=\"ui-sr-only\">팀원 (regular)</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\">이름</th>\n            <th scope=\"col\">역할</th>\n            <th scope=\"col\">상태</th>\n            <th scope=\"col\" class=\"ui-table__num\">프로젝트</th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td class=\"ui-table__primary\">김하늘</td>\n            <td>편집자</td>\n            <td>10-17 09:12</td>\n            <td class=\"ui-table__num\">12</td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__primary\">박서준</td>\n            <td>편집자</td>\n            <td>\n              <button type=\"button\" class=\"ui-btn ui-btn--secondary\">초대 다시 보내기</button>\n            </td>\n            <td class=\"ui-table__num\">3</td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__primary\">이도윤</td>\n            <td>관리자</td>\n            <td><span class=\"ui-badge ui-badge--warning\"><span class=\"ui-badge__dot\"></span>초대 대기</span></td>\n            <td class=\"ui-table__num\">7</td>\n          </tr>\n          <tr>\n            <td><span class=\"ui-table__primary\">정민호</span><span class=\"ui-table__sub\">minho.jung@example.com</span></td>\n            <td>보기 전용</td>\n            <td>10-15 11:02</td>\n            <td class=\"ui-table__num\">0</td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__primary\">최유진</td>\n            <td><span class=\"ui-avatar ui-avatar--sm\" aria-hidden=\"true\">최</span></td>\n            <td>10-16 18:40</td>\n            <td class=\"ui-table__num\">5</td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n    <div class=\"ui-table-wrap\">\n      <table class=\"ui-table\">\n        <caption class=\"ui-sr-only\">선택 칸과 행 동작 (regular)</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\" class=\"ui-table__select\"><span class=\"ui-sr-only\">선택</span></th>\n            <th scope=\"col\">이름</th>\n            <th scope=\"col\">역할</th>\n            <th scope=\"col\" class=\"ui-table__actions\"><span class=\"ui-sr-only\">동작</span></th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td class=\"ui-table__select\">\n              <label class=\"ui-check\">\n                <input type=\"checkbox\" aria-label=\"김하늘 선택 (regular)\">\n                <span class=\"ui-check__box\">\n                  <svg class=\"ui-check__tick\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"20 6 9 17 4 12\"/></svg>\n                  <svg class=\"ui-check__dash\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg>\n                </span>\n              </label>\n            </td>\n            <td class=\"ui-table__primary\">김하늘</td>\n            <td>편집자</td>\n            <td class=\"ui-table__actions\">\n              <button type=\"button\" class=\"ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm\" aria-label=\"김하늘 더보기 (regular)\"><i class=\"ui-icon\" data-icon=\"dots-three-vertical\"></i></button>\n            </td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__select\">\n              <label class=\"ui-check\">\n                <input type=\"checkbox\" aria-label=\"박서준 선택 (regular)\">\n                <span class=\"ui-check__box\">\n                  <svg class=\"ui-check__tick\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"20 6 9 17 4 12\"/></svg>\n                  <svg class=\"ui-check__dash\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg>\n                </span>\n              </label>\n            </td>\n            <td class=\"ui-table__primary\">박서준</td>\n            <td>편집자</td>\n            <td class=\"ui-table__actions\">\n              <button type=\"button\" class=\"ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm\" aria-label=\"박서준 더보기 (regular)\"><i class=\"ui-icon\" data-icon=\"dots-three-vertical\"></i></button>\n            </td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n    <div class=\"ui-table-wrap\" style=\"max-width:var(--measure)\">\n      <table class=\"ui-table\">\n        <caption class=\"ui-sr-only\">표 변형 (regular)</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\">변형</th>\n            <th scope=\"col\">하는 일</th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td class=\"ui-table__nowrap\"><code>ui-table--single</code></td>\n            <td>보조 줄(ui-table__sub)을 화면에서만 숨겨 모든 행을 한 줄 행 높이로 둔다. 화면 낭독기는 보조 줄을 그대로 읽고, 600px 미만에서 쌓인 표는 보조 줄을 숨기지 않는다.</td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__nowrap\"><code>ui-table--compact</code></td>\n            <td>이 표 하나만 행 높이를 33px로 바꾼다. 손가락 화면과 600px 미만에서는 행 안 조작 요소(44px)가 들어가는 45px 행이다.</td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n  </section>\n  <section data-density=\"spacious\" aria-label=\"표 spacious\" class=\"ui-stack ui-stack--8\">\n    <div class=\"ui-table-wrap\">\n      <table class=\"ui-table\">\n        <caption class=\"ui-sr-only\">팀원 (spacious)</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\">이름</th>\n            <th scope=\"col\">역할</th>\n            <th scope=\"col\">상태</th>\n            <th scope=\"col\" class=\"ui-table__num\">프로젝트</th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td class=\"ui-table__primary\">김하늘</td>\n            <td>편집자</td>\n            <td>10-17 09:12</td>\n            <td class=\"ui-table__num\">12</td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__primary\">박서준</td>\n            <td>편집자</td>\n            <td>\n              <button type=\"button\" class=\"ui-btn ui-btn--secondary\">초대 다시 보내기</button>\n            </td>\n            <td class=\"ui-table__num\">3</td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__primary\">이도윤</td>\n            <td>관리자</td>\n            <td><span class=\"ui-badge ui-badge--warning\"><span class=\"ui-badge__dot\"></span>초대 대기</span></td>\n            <td class=\"ui-table__num\">7</td>\n          </tr>\n          <tr>\n            <td><span class=\"ui-table__primary\">정민호</span><span class=\"ui-table__sub\">minho.jung@example.com</span></td>\n            <td>보기 전용</td>\n            <td>10-15 11:02</td>\n            <td class=\"ui-table__num\">0</td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__primary\">최유진</td>\n            <td><span class=\"ui-avatar ui-avatar--sm\" aria-hidden=\"true\">최</span></td>\n            <td>10-16 18:40</td>\n            <td class=\"ui-table__num\">5</td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n    <div class=\"ui-table-wrap\">\n      <table class=\"ui-table\">\n        <caption class=\"ui-sr-only\">선택 칸과 행 동작 (spacious)</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\" class=\"ui-table__select\"><span class=\"ui-sr-only\">선택</span></th>\n            <th scope=\"col\">이름</th>\n            <th scope=\"col\">역할</th>\n            <th scope=\"col\" class=\"ui-table__actions\"><span class=\"ui-sr-only\">동작</span></th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td class=\"ui-table__select\">\n              <label class=\"ui-check\">\n                <input type=\"checkbox\" aria-label=\"김하늘 선택 (spacious)\">\n                <span class=\"ui-check__box\">\n                  <svg class=\"ui-check__tick\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"20 6 9 17 4 12\"/></svg>\n                  <svg class=\"ui-check__dash\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg>\n                </span>\n              </label>\n            </td>\n            <td class=\"ui-table__primary\">김하늘</td>\n            <td>편집자</td>\n            <td class=\"ui-table__actions\">\n              <button type=\"button\" class=\"ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm\" aria-label=\"김하늘 더보기 (spacious)\"><i class=\"ui-icon\" data-icon=\"dots-three-vertical\"></i></button>\n            </td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__select\">\n              <label class=\"ui-check\">\n                <input type=\"checkbox\" aria-label=\"박서준 선택 (spacious)\">\n                <span class=\"ui-check__box\">\n                  <svg class=\"ui-check__tick\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"20 6 9 17 4 12\"/></svg>\n                  <svg class=\"ui-check__dash\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg>\n                </span>\n              </label>\n            </td>\n            <td class=\"ui-table__primary\">박서준</td>\n            <td>편집자</td>\n            <td class=\"ui-table__actions\">\n              <button type=\"button\" class=\"ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm\" aria-label=\"박서준 더보기 (spacious)\"><i class=\"ui-icon\" data-icon=\"dots-three-vertical\"></i></button>\n            </td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n    <div class=\"ui-table-wrap\" style=\"max-width:var(--measure)\">\n      <table class=\"ui-table\">\n        <caption class=\"ui-sr-only\">표 변형 (spacious)</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\">변형</th>\n            <th scope=\"col\">하는 일</th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr>\n            <td class=\"ui-table__nowrap\"><code>ui-table--single</code></td>\n            <td>보조 줄(ui-table__sub)을 화면에서만 숨겨 모든 행을 한 줄 행 높이로 둔다. 화면 낭독기는 보조 줄을 그대로 읽고, 600px 미만에서 쌓인 표는 보조 줄을 숨기지 않는다.</td>\n          </tr>\n          <tr>\n            <td class=\"ui-table__nowrap\"><code>ui-table--compact</code></td>\n            <td>이 표 하나만 행 높이를 33px로 바꾼다. 손가락 화면과 600px 미만에서는 행 안 조작 요소(44px)가 들어가는 45px 행이다.</td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n  </section>\n</div>",
+     "shape": {
+      "classes": [
+       "ui-table-wrap",
+       "ui-table"
+      ],
+      "attrs": []
+     }
+    },
+    "DataTable/밀도 세 단계": {
+     "component": "DataTable",
+     "name": "밀도 세 단계",
+     "title": "밀도 세 단계",
+     "note": "표 행이 밀도를 따른다(33 · 45 · 55px). 도구 막대의 찾기 칸·거르기 칩·행 높이 탭·단추는 크기 변형 없이도 세 밀도 모두 32px이고, 손가락 화면·600px 미만에서 44px다. 도구 막대 밖의 분할 선택(ui-segmented)은 control-h(32 · 40 · 40)를 따른다. 「한 줄 · 기본 · 넉넉」 탭은 그 탭이 든 표 하나만 바꾼다",
+     "source": "<div class=\"ui-stack ui-stack--32\">\n  <section data-density=\"compact\" aria-label=\"데이터 표 compact\" class=\"ui-stack ui-stack--8\">\n    <div class=\"ui-segmented\" data-ui=\"segmented\" style=\"justify-self:start\" role=\"radiogroup\" aria-label=\"상태로 보기 (compact)\">\n      <span class=\"ui-segmented__thumb\" aria-hidden=\"true\"></span>\n      <label class=\"ui-segmented__item\">\n        <input class=\"ui-segmented__input\" type=\"radio\" name=\"dt-status-compact\" value=\"모두\" checked>\n        <span>모두</span>\n      </label>\n      <label class=\"ui-segmented__item\">\n        <input class=\"ui-segmented__input\" type=\"radio\" name=\"dt-status-compact\" value=\"활성\">\n        <span>활성</span>\n      </label>\n      <label class=\"ui-segmented__item\">\n        <input class=\"ui-segmented__input\" type=\"radio\" name=\"dt-status-compact\" value=\"초대 대기\">\n        <span>초대 대기</span>\n      </label>\n    </div>\n    <div class=\"ui-datatable\" data-ui=\"datatable\">\n      <div class=\"ui-datatable__head\">\n        <div class=\"ui-datatable__toolbar\">\n          <div class=\"ui-input-wrap ui-datatable__search\">\n            <i class=\"ui-icon\" data-icon=\"magnifying-glass\"></i>\n            <input class=\"ui-input\" type=\"search\" data-dt=\"search\" placeholder=\"이름·이메일로 찾기\" aria-label=\"팀원 검색 (compact)\">\n          </div>\n          <div class=\"ui-datatable__filters\" role=\"group\" aria-label=\"역할로 거르기 (compact)\">\n            <button type=\"button\" class=\"ui-tag ui-tag--filter\" aria-pressed=\"false\" data-dt-filter data-col=\"role\" data-value=\"관리자\">관리자</button>\n            <button type=\"button\" class=\"ui-tag ui-tag--filter\" aria-pressed=\"false\" data-dt-filter data-col=\"role\" data-value=\"편집자\">편집자</button>\n          </div>\n          <div class=\"ui-datatable__tools\">\n            <div class=\"ui-tabs ui-tabs--segmented\" data-ui=\"tabs\">\n              <div class=\"ui-tabs__list\" role=\"tablist\" aria-label=\"행 높이 (compact)\">\n                <button type=\"button\" class=\"ui-tabs__tab\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" data-rows=\"single\">한 줄</button>\n                <button type=\"button\" class=\"ui-tabs__tab\" role=\"tab\" aria-selected=\"true\" data-rows=\"default\">기본</button>\n                <button type=\"button\" class=\"ui-tabs__tab\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" data-rows=\"comfortable\">넉넉</button>\n              </div>\n            </div>\n            <button type=\"button\" class=\"ui-btn ui-btn--primary\">팀원 초대</button>\n          </div>\n        </div>\n      </div>\n      <div class=\"ui-table-wrap\">\n        <table class=\"ui-table\">\n          <caption class=\"ui-sr-only\">팀원 목록 (compact)</caption>\n          <thead>\n            <tr>\n              <th scope=\"col\" data-narrow=\"title\">이름</th>\n              <th scope=\"col\" data-narrow=\"meta\">역할</th>\n              <th scope=\"col\" data-narrow=\"meta\">상태</th>\n              <th scope=\"col\" class=\"ui-table__num\" data-narrow=\"end\">프로젝트</th>\n            </tr>\n          </thead>\n          <tbody>\n            <tr data-key=\"member-1\">\n              <td class=\"ui-table__primary\">김하늘</td>\n              <td data-col=\"role\" data-value=\"편집자\">편집자</td>\n              <td>10-17 09:12</td>\n              <td class=\"ui-table__num\">12</td>\n            </tr>\n            <tr data-key=\"member-2\">\n              <td class=\"ui-table__primary\">박서준</td>\n              <td data-col=\"role\" data-value=\"편집자\">편집자</td>\n              <td>\n                <button type=\"button\" class=\"ui-btn ui-btn--secondary\">초대 다시 보내기</button>\n              </td>\n              <td class=\"ui-table__num\">3</td>\n            </tr>\n            <tr data-key=\"member-3\">\n              <td class=\"ui-table__primary\">이도윤</td>\n              <td data-col=\"role\" data-value=\"관리자\">관리자</td>\n              <td><span class=\"ui-badge ui-badge--warning\"><span class=\"ui-badge__dot\"></span>초대 대기</span></td>\n              <td class=\"ui-table__num\">7</td>\n            </tr>\n            <tr data-key=\"member-4\">\n              <td><span class=\"ui-table__primary\">정민호</span><span class=\"ui-table__sub\">minho.jung@example.com</span></td>\n              <td data-col=\"role\" data-value=\"보기 전용\">보기 전용</td>\n              <td>10-15 11:02</td>\n              <td class=\"ui-table__num\">0</td>\n            </tr>\n            <tr data-key=\"member-5\">\n              <td class=\"ui-table__primary\">최유진</td>\n              <td><span class=\"ui-avatar ui-avatar--sm\" aria-hidden=\"true\">최</span></td>\n              <td>10-16 18:40</td>\n              <td class=\"ui-table__num\">5</td>\n            </tr>\n          </tbody>\n        </table>\n      </div>\n    </div>\n  </section>\n  <section data-density=\"regular\" aria-label=\"데이터 표 regular\" class=\"ui-stack ui-stack--8\">\n    <div class=\"ui-segmented\" data-ui=\"segmented\" style=\"justify-self:start\" role=\"radiogroup\" aria-label=\"상태로 보기 (regular)\">\n      <span class=\"ui-segmented__thumb\" aria-hidden=\"true\"></span>\n      <label class=\"ui-segmented__item\">\n        <input class=\"ui-segmented__input\" type=\"radio\" name=\"dt-status-regular\" value=\"모두\" checked>\n        <span>모두</span>\n      </label>\n      <label class=\"ui-segmented__item\">\n        <input class=\"ui-segmented__input\" type=\"radio\" name=\"dt-status-regular\" value=\"활성\">\n        <span>활성</span>\n      </label>\n      <label class=\"ui-segmented__item\">\n        <input class=\"ui-segmented__input\" type=\"radio\" name=\"dt-status-regular\" value=\"초대 대기\">\n        <span>초대 대기</span>\n      </label>\n    </div>\n    <div class=\"ui-datatable\" data-ui=\"datatable\">\n      <div class=\"ui-datatable__head\">\n        <div class=\"ui-datatable__toolbar\">\n          <div class=\"ui-input-wrap ui-datatable__search\">\n            <i class=\"ui-icon\" data-icon=\"magnifying-glass\"></i>\n            <input class=\"ui-input\" type=\"search\" data-dt=\"search\" placeholder=\"이름·이메일로 찾기\" aria-label=\"팀원 검색 (regular)\">\n          </div>\n          <div class=\"ui-datatable__filters\" role=\"group\" aria-label=\"역할로 거르기 (regular)\">\n            <button type=\"button\" class=\"ui-tag ui-tag--filter\" aria-pressed=\"false\" data-dt-filter data-col=\"role\" data-value=\"관리자\">관리자</button>\n            <button type=\"button\" class=\"ui-tag ui-tag--filter\" aria-pressed=\"false\" data-dt-filter data-col=\"role\" data-value=\"편집자\">편집자</button>\n          </div>\n          <div class=\"ui-datatable__tools\">\n            <div class=\"ui-tabs ui-tabs--segmented\" data-ui=\"tabs\">\n              <div class=\"ui-tabs__list\" role=\"tablist\" aria-label=\"행 높이 (regular)\">\n                <button type=\"button\" class=\"ui-tabs__tab\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" data-rows=\"single\">한 줄</button>\n                <button type=\"button\" class=\"ui-tabs__tab\" role=\"tab\" aria-selected=\"true\" data-rows=\"default\">기본</button>\n                <button type=\"button\" class=\"ui-tabs__tab\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" data-rows=\"comfortable\">넉넉</button>\n              </div>\n            </div>\n            <button type=\"button\" class=\"ui-btn ui-btn--primary\">팀원 초대</button>\n          </div>\n        </div>\n      </div>\n      <div class=\"ui-table-wrap\">\n        <table class=\"ui-table\">\n          <caption class=\"ui-sr-only\">팀원 목록 (regular)</caption>\n          <thead>\n            <tr>\n              <th scope=\"col\" data-narrow=\"title\">이름</th>\n              <th scope=\"col\" data-narrow=\"meta\">역할</th>\n              <th scope=\"col\" data-narrow=\"meta\">상태</th>\n              <th scope=\"col\" class=\"ui-table__num\" data-narrow=\"end\">프로젝트</th>\n            </tr>\n          </thead>\n          <tbody>\n            <tr data-key=\"member-6\">\n              <td class=\"ui-table__primary\">김하늘</td>\n              <td data-col=\"role\" data-value=\"편집자\">편집자</td>\n              <td>10-17 09:12</td>\n              <td class=\"ui-table__num\">12</td>\n            </tr>\n            <tr data-key=\"member-7\">\n              <td class=\"ui-table__primary\">박서준</td>\n              <td data-col=\"role\" data-value=\"편집자\">편집자</td>\n              <td>\n                <button type=\"button\" class=\"ui-btn ui-btn--secondary\">초대 다시 보내기</button>\n              </td>\n              <td class=\"ui-table__num\">3</td>\n            </tr>\n            <tr data-key=\"member-8\">\n              <td class=\"ui-table__primary\">이도윤</td>\n              <td data-col=\"role\" data-value=\"관리자\">관리자</td>\n              <td><span class=\"ui-badge ui-badge--warning\"><span class=\"ui-badge__dot\"></span>초대 대기</span></td>\n              <td class=\"ui-table__num\">7</td>\n            </tr>\n            <tr data-key=\"member-9\">\n              <td><span class=\"ui-table__primary\">정민호</span><span class=\"ui-table__sub\">minho.jung@example.com</span></td>\n              <td data-col=\"role\" data-value=\"보기 전용\">보기 전용</td>\n              <td>10-15 11:02</td>\n              <td class=\"ui-table__num\">0</td>\n            </tr>\n            <tr data-key=\"member-10\">\n              <td class=\"ui-table__primary\">최유진</td>\n              <td><span class=\"ui-avatar ui-avatar--sm\" aria-hidden=\"true\">최</span></td>\n              <td>10-16 18:40</td>\n              <td class=\"ui-table__num\">5</td>\n            </tr>\n          </tbody>\n        </table>\n      </div>\n    </div>\n  </section>\n  <section data-density=\"spacious\" aria-label=\"데이터 표 spacious\" class=\"ui-stack ui-stack--8\">\n    <div class=\"ui-segmented\" data-ui=\"segmented\" style=\"justify-self:start\" role=\"radiogroup\" aria-label=\"상태로 보기 (spacious)\">\n      <span class=\"ui-segmented__thumb\" aria-hidden=\"true\"></span>\n      <label class=\"ui-segmented__item\">\n        <input class=\"ui-segmented__input\" type=\"radio\" name=\"dt-status-spacious\" value=\"모두\" checked>\n        <span>모두</span>\n      </label>\n      <label class=\"ui-segmented__item\">\n        <input class=\"ui-segmented__input\" type=\"radio\" name=\"dt-status-spacious\" value=\"활성\">\n        <span>활성</span>\n      </label>\n      <label class=\"ui-segmented__item\">\n        <input class=\"ui-segmented__input\" type=\"radio\" name=\"dt-status-spacious\" value=\"초대 대기\">\n        <span>초대 대기</span>\n      </label>\n    </div>\n    <div class=\"ui-datatable\" data-ui=\"datatable\">\n      <div class=\"ui-datatable__head\">\n        <div class=\"ui-datatable__toolbar\">\n          <div class=\"ui-input-wrap ui-datatable__search\">\n            <i class=\"ui-icon\" data-icon=\"magnifying-glass\"></i>\n            <input class=\"ui-input\" type=\"search\" data-dt=\"search\" placeholder=\"이름·이메일로 찾기\" aria-label=\"팀원 검색 (spacious)\">\n          </div>\n          <div class=\"ui-datatable__filters\" role=\"group\" aria-label=\"역할로 거르기 (spacious)\">\n            <button type=\"button\" class=\"ui-tag ui-tag--filter\" aria-pressed=\"false\" data-dt-filter data-col=\"role\" data-value=\"관리자\">관리자</button>\n            <button type=\"button\" class=\"ui-tag ui-tag--filter\" aria-pressed=\"false\" data-dt-filter data-col=\"role\" data-value=\"편집자\">편집자</button>\n          </div>\n          <div class=\"ui-datatable__tools\">\n            <div class=\"ui-tabs ui-tabs--segmented\" data-ui=\"tabs\">\n              <div class=\"ui-tabs__list\" role=\"tablist\" aria-label=\"행 높이 (spacious)\">\n                <button type=\"button\" class=\"ui-tabs__tab\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" data-rows=\"single\">한 줄</button>\n                <button type=\"button\" class=\"ui-tabs__tab\" role=\"tab\" aria-selected=\"true\" data-rows=\"default\">기본</button>\n                <button type=\"button\" class=\"ui-tabs__tab\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" data-rows=\"comfortable\">넉넉</button>\n              </div>\n            </div>\n            <button type=\"button\" class=\"ui-btn ui-btn--primary\">팀원 초대</button>\n          </div>\n        </div>\n      </div>\n      <div class=\"ui-table-wrap\">\n        <table class=\"ui-table\">\n          <caption class=\"ui-sr-only\">팀원 목록 (spacious)</caption>\n          <thead>\n            <tr>\n              <th scope=\"col\" data-narrow=\"title\">이름</th>\n              <th scope=\"col\" data-narrow=\"meta\">역할</th>\n              <th scope=\"col\" data-narrow=\"meta\">상태</th>\n              <th scope=\"col\" class=\"ui-table__num\" data-narrow=\"end\">프로젝트</th>\n            </tr>\n          </thead>\n          <tbody>\n            <tr data-key=\"member-11\">\n              <td class=\"ui-table__primary\">김하늘</td>\n              <td data-col=\"role\" data-value=\"편집자\">편집자</td>\n              <td>10-17 09:12</td>\n              <td class=\"ui-table__num\">12</td>\n            </tr>\n            <tr data-key=\"member-12\">\n              <td class=\"ui-table__primary\">박서준</td>\n              <td data-col=\"role\" data-value=\"편집자\">편집자</td>\n              <td>\n                <button type=\"button\" class=\"ui-btn ui-btn--secondary\">초대 다시 보내기</button>\n              </td>\n              <td class=\"ui-table__num\">3</td>\n            </tr>\n            <tr data-key=\"member-13\">\n              <td class=\"ui-table__primary\">이도윤</td>\n              <td data-col=\"role\" data-value=\"관리자\">관리자</td>\n              <td><span class=\"ui-badge ui-badge--warning\"><span class=\"ui-badge__dot\"></span>초대 대기</span></td>\n              <td class=\"ui-table__num\">7</td>\n            </tr>\n            <tr data-key=\"member-14\">\n              <td><span class=\"ui-table__primary\">정민호</span><span class=\"ui-table__sub\">minho.jung@example.com</span></td>\n              <td data-col=\"role\" data-value=\"보기 전용\">보기 전용</td>\n              <td>10-15 11:02</td>\n              <td class=\"ui-table__num\">0</td>\n            </tr>\n            <tr data-key=\"member-15\">\n              <td class=\"ui-table__primary\">최유진</td>\n              <td><span class=\"ui-avatar ui-avatar--sm\" aria-hidden=\"true\">최</span></td>\n              <td>10-16 18:40</td>\n              <td class=\"ui-table__num\">5</td>\n            </tr>\n          </tbody>\n        </table>\n      </div>\n    </div>\n  </section>\n</div>",
+     "shape": {
+      "classes": [
+       "ui-datatable"
+      ],
+      "attrs": [
+       "data-density=\"compact\" · data-density=\"regular\" · data-density=\"spacious\"",
+       "aria-hidden=\"true\"",
+       "checked",
+       "data-dt=\"search\"",
+       "aria-pressed=\"false\"",
+       "data-dt-filter",
+       "data-col",
+       "data-value",
+       "aria-selected=\"false\" · aria-selected=\"true\"",
+       "data-rows=\"single\" · data-rows=\"default\" · data-rows=\"comfortable\"",
+       "data-narrow=\"title\" · data-narrow=\"meta\" · data-narrow=\"end\"",
+       "data-key",
+       "data-ui=segmented",
+       "data-ui=datatable",
+       "data-ui=tabs"
+      ]
+     }
+    },
+    "Card/밀도 세 단계": {
+     "component": "Card",
+     "name": "밀도 세 단계",
+     "title": "밀도 세 단계",
+     "note": "안쪽 여백(pad-box)·머리와 본문 사이(gap-group)·제목(heading-card)·본문(copy-card)·단추 높이(control-h)가 함께 바뀐다",
+     "source": "<div class=\"ui-stack ui-stack--32\">\n  <section data-density=\"compact\" aria-label=\"카드 compact\">\n    <article class=\"ui-card\">\n      <div class=\"ui-card__head\">\n        <div>\n          <h3 class=\"ui-card__title\">3분기 보고서</h3>\n          <div class=\"ui-card__meta\">김하늘 · 3분 전 수정</div>\n        </div>\n        <span class=\"ui-badge ui-badge--success\"><span class=\"ui-badge__dot\"></span>게시됨</span>\n      </div>\n      <div class=\"ui-card__body\">매출과 방문자 수를 분기 기준으로 정리했습니다.</div>\n      <div class=\"ui-card__foot\">\n        <button type=\"button\" class=\"ui-btn ui-btn--text\">삭제</button>\n        <button type=\"button\" class=\"ui-btn ui-btn--primary\">저장</button>\n      </div>\n    </article>\n  </section>\n  <section data-density=\"regular\" aria-label=\"카드 regular\">\n    <article class=\"ui-card\">\n      <div class=\"ui-card__head\">\n        <div>\n          <h3 class=\"ui-card__title\">3분기 보고서</h3>\n          <div class=\"ui-card__meta\">김하늘 · 3분 전 수정</div>\n        </div>\n        <span class=\"ui-badge ui-badge--success\"><span class=\"ui-badge__dot\"></span>게시됨</span>\n      </div>\n      <div class=\"ui-card__body\">매출과 방문자 수를 분기 기준으로 정리했습니다.</div>\n      <div class=\"ui-card__foot\">\n        <button type=\"button\" class=\"ui-btn ui-btn--text\">삭제</button>\n        <button type=\"button\" class=\"ui-btn ui-btn--primary\">저장</button>\n      </div>\n    </article>\n  </section>\n  <section data-density=\"spacious\" aria-label=\"카드 spacious\">\n    <article class=\"ui-card\">\n      <div class=\"ui-card__head\">\n        <div>\n          <h3 class=\"ui-card__title\">3분기 보고서</h3>\n          <div class=\"ui-card__meta\">김하늘 · 3분 전 수정</div>\n        </div>\n        <span class=\"ui-badge ui-badge--success\"><span class=\"ui-badge__dot\"></span>게시됨</span>\n      </div>\n      <div class=\"ui-card__body\">매출과 방문자 수를 분기 기준으로 정리했습니다.</div>\n      <div class=\"ui-card__foot\">\n        <button type=\"button\" class=\"ui-btn ui-btn--text\">삭제</button>\n        <button type=\"button\" class=\"ui-btn ui-btn--primary\">저장</button>\n      </div>\n    </article>\n  </section>\n</div>",
+     "shape": {
+      "classes": [
+       "ui-card"
+      ],
+      "attrs": []
+     }
+    },
+    "Section/밀도 세 단계": {
+     "component": "Section",
+     "name": "밀도 세 단계",
+     "title": "밀도 세 단계",
+     "note": "절 제목(heading-section 15 · 17 · 20)이 카드 제목(heading-card 14 · 15 · 17)보다 크고, 머리와 본문 사이(gap-block)와 구분선 절의 선 아래 여백(gap-section)이 함께 바뀐다",
+     "source": "<div class=\"ui-stack ui-stack--32\">\n  <section data-density=\"compact\" aria-label=\"절 compact\" class=\"ui-stack ui-stack--8\">\n    <section class=\"ui-section\" aria-labelledby=\"dn-compact\">\n      <div class=\"ui-section__header\">\n        <div class=\"ui-section__heading\">\n          <div class=\"ui-section__titleline\">\n            <h2 class=\"ui-section__title\" id=\"dn-compact\">열린 항목</h2>\n            <span class=\"ui-section__count\">3</span>\n          </div>\n          <p class=\"ui-section__desc\">아직 끝나지 않은 일을 마감이 가까운 순서로 보여 줍니다.</p>\n        </div>\n        <div class=\"ui-section__actions\">\n          <button type=\"button\" class=\"ui-btn ui-btn--secondary ui-btn--sm\">항목 추가</button>\n        </div>\n      </div>\n      <article class=\"ui-card\">\n        <div class=\"ui-card__head\">\n          <h3 class=\"ui-card__title\">디자인 검토</h3>\n        </div>\n        <div class=\"ui-card__body\">10-17</div>\n      </article>\n    </section>\n    <section class=\"ui-section ui-section--divided\" aria-labelledby=\"dn2-compact\">\n      <div class=\"ui-section__header\">\n        <div class=\"ui-section__heading\">\n          <div class=\"ui-section__titleline\">\n            <h2 class=\"ui-section__title\" id=\"dn2-compact\">완료한 항목</h2>\n            <span class=\"ui-section__count\">12</span>\n          </div>\n        </div>\n      </div>\n      <article class=\"ui-card\">\n        <div class=\"ui-card__head\">\n          <h3 class=\"ui-card__title\">요구사항 정리</h3>\n        </div>\n        <div class=\"ui-card__body\">10-12</div>\n      </article>\n    </section>\n  </section>\n  <section data-density=\"regular\" aria-label=\"절 regular\" class=\"ui-stack ui-stack--8\">\n    <section class=\"ui-section\" aria-labelledby=\"dn-regular\">\n      <div class=\"ui-section__header\">\n        <div class=\"ui-section__heading\">\n          <div class=\"ui-section__titleline\">\n            <h2 class=\"ui-section__title\" id=\"dn-regular\">열린 항목</h2>\n            <span class=\"ui-section__count\">3</span>\n          </div>\n          <p class=\"ui-section__desc\">아직 끝나지 않은 일을 마감이 가까운 순서로 보여 줍니다.</p>\n        </div>\n        <div class=\"ui-section__actions\">\n          <button type=\"button\" class=\"ui-btn ui-btn--secondary ui-btn--sm\">항목 추가</button>\n        </div>\n      </div>\n      <article class=\"ui-card\">\n        <div class=\"ui-card__head\">\n          <h3 class=\"ui-card__title\">디자인 검토</h3>\n        </div>\n        <div class=\"ui-card__body\">10-17</div>\n      </article>\n    </section>\n    <section class=\"ui-section ui-section--divided\" aria-labelledby=\"dn2-regular\">\n      <div class=\"ui-section__header\">\n        <div class=\"ui-section__heading\">\n          <div class=\"ui-section__titleline\">\n            <h2 class=\"ui-section__title\" id=\"dn2-regular\">완료한 항목</h2>\n            <span class=\"ui-section__count\">12</span>\n          </div>\n        </div>\n      </div>\n      <article class=\"ui-card\">\n        <div class=\"ui-card__head\">\n          <h3 class=\"ui-card__title\">요구사항 정리</h3>\n        </div>\n        <div class=\"ui-card__body\">10-12</div>\n      </article>\n    </section>\n  </section>\n  <section data-density=\"spacious\" aria-label=\"절 spacious\" class=\"ui-stack ui-stack--8\">\n    <section class=\"ui-section\" aria-labelledby=\"dn-spacious\">\n      <div class=\"ui-section__header\">\n        <div class=\"ui-section__heading\">\n          <div class=\"ui-section__titleline\">\n            <h2 class=\"ui-section__title\" id=\"dn-spacious\">열린 항목</h2>\n            <span class=\"ui-section__count\">3</span>\n          </div>\n          <p class=\"ui-section__desc\">아직 끝나지 않은 일을 마감이 가까운 순서로 보여 줍니다.</p>\n        </div>\n        <div class=\"ui-section__actions\">\n          <button type=\"button\" class=\"ui-btn ui-btn--secondary ui-btn--sm\">항목 추가</button>\n        </div>\n      </div>\n      <article class=\"ui-card\">\n        <div class=\"ui-card__head\">\n          <h3 class=\"ui-card__title\">디자인 검토</h3>\n        </div>\n        <div class=\"ui-card__body\">10-17</div>\n      </article>\n    </section>\n    <section class=\"ui-section ui-section--divided\" aria-labelledby=\"dn2-spacious\">\n      <div class=\"ui-section__header\">\n        <div class=\"ui-section__heading\">\n          <div class=\"ui-section__titleline\">\n            <h2 class=\"ui-section__title\" id=\"dn2-spacious\">완료한 항목</h2>\n            <span class=\"ui-section__count\">12</span>\n          </div>\n        </div>\n      </div>\n      <article class=\"ui-card\">\n        <div class=\"ui-card__head\">\n          <h3 class=\"ui-card__title\">요구사항 정리</h3>\n        </div>\n        <div class=\"ui-card__body\">10-12</div>\n      </article>\n    </section>\n  </section>\n</div>",
+     "shape": {
+      "classes": [
+       "ui-section",
+       "ui-section--divided"
+      ],
+      "attrs": []
+     }
+    },
+    "FormLayout/밀도 세 단계": {
+     "component": "FormLayout",
+     "name": "밀도 세 단계",
+     "title": "밀도 세 단계",
+     "note": "묶음 사이(gap-section)·칸 사이(gap-block)·이름표와 칸 사이(gap-tight)·입력 칸 높이(control-h)가 함께 바뀐다",
+     "source": "<div class=\"ui-stack ui-stack--32\">\n  <section data-density=\"compact\" aria-label=\"폼 compact\">\n    <form class=\"ui-form-layout\" aria-label=\"프로필 편집 (compact)\" onsubmit=\"return false\">\n      <fieldset class=\"ui-form-layout__group\">\n        <legend class=\"ui-form-layout__legend\">기본 정보</legend>\n        <p class=\"ui-form-layout__desc\">이름과 이메일은 다른 멤버에게 보입니다.</p>\n        <div class=\"ui-field\">\n          <label class=\"ui-field__label\" for=\"dn-name-compact\">이름</label>\n          <input class=\"ui-input\" id=\"dn-name-compact\" type=\"text\" autocomplete=\"off\">\n        </div>\n        <div class=\"ui-field\">\n          <label class=\"ui-field__label\" for=\"dn-mail-compact\">이메일</label>\n          <input class=\"ui-input\" id=\"dn-mail-compact\" type=\"email\" autocomplete=\"off\" placeholder=\"name@example.com\" aria-describedby=\"dn-mail-h-compact\">\n          <div class=\"ui-field__help\" id=\"dn-mail-h-compact\">로그인과 알림에 쓰입니다.</div>\n        </div>\n      </fieldset>\n      <fieldset class=\"ui-form-layout__group\">\n        <legend class=\"ui-form-layout__legend\">알림</legend>\n        <p class=\"ui-form-layout__desc\">받을 알림을 고릅니다.</p>\n        <div class=\"ui-field\">\n          <label class=\"ui-field__label\" for=\"dn-role-compact\">역할</label>\n          <div class=\"ui-select-wrap\">\n            <select class=\"ui-select\" id=\"dn-role-compact\">\n              <option>편집자</option>\n              <option>관리자</option>\n              <option>보기 전용</option>\n            </select>\n          </div>\n        </div>\n      </fieldset>\n      <div class=\"ui-form-layout__actions\">\n        <button type=\"reset\" class=\"ui-btn ui-btn--text\">취소</button>\n        <button type=\"submit\" class=\"ui-btn ui-btn--primary\">저장</button>\n      </div>\n    </form>\n  </section>\n  <section data-density=\"regular\" aria-label=\"폼 regular\">\n    <form class=\"ui-form-layout\" aria-label=\"프로필 편집 (regular)\" onsubmit=\"return false\">\n      <fieldset class=\"ui-form-layout__group\">\n        <legend class=\"ui-form-layout__legend\">기본 정보</legend>\n        <p class=\"ui-form-layout__desc\">이름과 이메일은 다른 멤버에게 보입니다.</p>\n        <div class=\"ui-field\">\n          <label class=\"ui-field__label\" for=\"dn-name-regular\">이름</label>\n          <input class=\"ui-input\" id=\"dn-name-regular\" type=\"text\" autocomplete=\"off\">\n        </div>\n        <div class=\"ui-field\">\n          <label class=\"ui-field__label\" for=\"dn-mail-regular\">이메일</label>\n          <input class=\"ui-input\" id=\"dn-mail-regular\" type=\"email\" autocomplete=\"off\" placeholder=\"name@example.com\" aria-describedby=\"dn-mail-h-regular\">\n          <div class=\"ui-field__help\" id=\"dn-mail-h-regular\">로그인과 알림에 쓰입니다.</div>\n        </div>\n      </fieldset>\n      <fieldset class=\"ui-form-layout__group\">\n        <legend class=\"ui-form-layout__legend\">알림</legend>\n        <p class=\"ui-form-layout__desc\">받을 알림을 고릅니다.</p>\n        <div class=\"ui-field\">\n          <label class=\"ui-field__label\" for=\"dn-role-regular\">역할</label>\n          <div class=\"ui-select-wrap\">\n            <select class=\"ui-select\" id=\"dn-role-regular\">\n              <option>편집자</option>\n              <option>관리자</option>\n              <option>보기 전용</option>\n            </select>\n          </div>\n        </div>\n      </fieldset>\n      <div class=\"ui-form-layout__actions\">\n        <button type=\"reset\" class=\"ui-btn ui-btn--text\">취소</button>\n        <button type=\"submit\" class=\"ui-btn ui-btn--primary\">저장</button>\n      </div>\n    </form>\n  </section>\n  <section data-density=\"spacious\" aria-label=\"폼 spacious\">\n    <form class=\"ui-form-layout\" aria-label=\"프로필 편집 (spacious)\" onsubmit=\"return false\">\n      <fieldset class=\"ui-form-layout__group\">\n        <legend class=\"ui-form-layout__legend\">기본 정보</legend>\n        <p class=\"ui-form-layout__desc\">이름과 이메일은 다른 멤버에게 보입니다.</p>\n        <div class=\"ui-field\">\n          <label class=\"ui-field__label\" for=\"dn-name-spacious\">이름</label>\n          <input class=\"ui-input\" id=\"dn-name-spacious\" type=\"text\" autocomplete=\"off\">\n        </div>\n        <div class=\"ui-field\">\n          <label class=\"ui-field__label\" for=\"dn-mail-spacious\">이메일</label>\n          <input class=\"ui-input\" id=\"dn-mail-spacious\" type=\"email\" autocomplete=\"off\" placeholder=\"name@example.com\" aria-describedby=\"dn-mail-h-spacious\">\n          <div class=\"ui-field__help\" id=\"dn-mail-h-spacious\">로그인과 알림에 쓰입니다.</div>\n        </div>\n      </fieldset>\n      <fieldset class=\"ui-form-layout__group\">\n        <legend class=\"ui-form-layout__legend\">알림</legend>\n        <p class=\"ui-form-layout__desc\">받을 알림을 고릅니다.</p>\n        <div class=\"ui-field\">\n          <label class=\"ui-field__label\" for=\"dn-role-spacious\">역할</label>\n          <div class=\"ui-select-wrap\">\n            <select class=\"ui-select\" id=\"dn-role-spacious\">\n              <option>편집자</option>\n              <option>관리자</option>\n              <option>보기 전용</option>\n            </select>\n          </div>\n        </div>\n      </fieldset>\n      <div class=\"ui-form-layout__actions\">\n        <button type=\"reset\" class=\"ui-btn ui-btn--text\">취소</button>\n        <button type=\"submit\" class=\"ui-btn ui-btn--primary\">저장</button>\n      </div>\n    </form>\n  </section>\n</div>",
+     "shape": {
+      "classes": [
+       "ui-form-layout"
+      ],
+      "attrs": []
+     }
+    },
+    "Page/쪽 머리 자리 넷과 밀도": {
+     "component": "Page",
+     "name": "쪽 머리 자리 넷과 밀도",
+     "title": "쪽 머리 자리 넷과 밀도",
+     "note": "경로 · 제목 줄(배지 · 동작) · 설명 · 메타 줄. 520px 미만에서 동작이 설명 아래로 내려간다",
+     "source": "<div class=\"ui-page\" data-density=\"compact\">\n  <header class=\"ui-page-header\">\n    <nav class=\"ui-breadcrumb\" aria-label=\"경로 (compact)\">\n      <ol class=\"ui-breadcrumb__list\">\n        <li class=\"ui-breadcrumb__item\"><a class=\"ui-breadcrumb__link\" href=\"#\">주문</a><span class=\"ui-breadcrumb__sep\" aria-hidden=\"true\"><i class=\"ui-icon\" data-icon=\"caret-right\"></i></span></li>\n        <li class=\"ui-breadcrumb__item\"><span class=\"ui-breadcrumb__current\" aria-current=\"page\">목록</span></li>\n      </ol>\n    </nav>\n    <div class=\"ui-page-header__row\">\n      <h2 class=\"ui-page-header__title\">compact — 쪽 제목 20</h2>\n      <span class=\"ui-badge ui-badge--info\">미리보기</span>\n      <div class=\"ui-page-header__actions\">\n        <button type=\"button\" class=\"ui-btn ui-btn--secondary\">내보내기</button>\n        <button type=\"button\" class=\"ui-btn ui-btn--primary\"><i class=\"ui-icon\" data-icon=\"plus\"></i>새로 만들기</button>\n      </div>\n    </div>\n    <p class=\"ui-page-header__desc\">쪽 위 여백 24, 동작 단추 32, 쪽 머리 아래 24.</p>\n  </header>\n</div>\n<div class=\"ui-page\">\n  <header class=\"ui-page-header\">\n    <p class=\"ui-page-header__label\">기초</p>\n    <div class=\"ui-page-header__row\">\n      <h2 class=\"ui-page-header__title\">regular — 쪽 제목 26</h2>\n      <div class=\"ui-page-header__actions\">\n        <button type=\"button\" class=\"ui-btn ui-btn--secondary\">내보내기</button>\n        <button type=\"button\" class=\"ui-btn ui-btn--primary\"><i class=\"ui-icon\" data-icon=\"plus\"></i>새로 만들기</button>\n      </div>\n    </div>\n    <p class=\"ui-page-header__desc\">쪽 위 여백 32, 동작 단추 40, 쪽 머리 아래 32.</p>\n  </header>\n</div>\n<div class=\"ui-page\" data-density=\"spacious\">\n  <header class=\"ui-page-header\">\n    <p class=\"ui-page-header__label\">글</p>\n    <div class=\"ui-page-header__row\">\n      <h2 class=\"ui-page-header__title\">spacious — 쪽 제목 36</h2>\n    </div>\n    <p class=\"ui-page-header__desc\">쪽 위 여백 48, 설명 17/28. 동작은 설명 아래 줄에 둔다.</p>\n    <div class=\"ui-page-header__actions\">\n      <button type=\"button\" class=\"ui-btn ui-btn--primary\">구독하기</button>\n    </div>\n    <div class=\"ui-page-header__meta\"><span>디자인 시스템 문서</span><span aria-hidden=\"true\">·</span><time datetime=\"2026-12-07\">2026년 12월 7일</time></div>\n  </header>\n</div>",
+     "shape": {
+      "classes": [
+       "ui-page",
+       "ui-page-header"
+      ],
+      "attrs": []
+     }
+    },
+    "Page/앱 틀 안의 읽는 쪽": {
+     "component": "Page",
+     "name": "앱 틀 안의 읽는 쪽",
+     "title": "앱 틀 안의 읽는 쪽",
+     "note": "AppShell + ui-page[data-frame=\"read\"]. 쪽 안쪽 폭이 896px 이상이면 목차가 본문 오른쪽 48px에 붙는다",
+     "source": "<div class=\"ui-app-shell\" data-ui=\"app-shell\">\n  <a class=\"ui-app-shell__skip\" href=\"#pf-read-main\">본문으로 건너뛰기</a>\n  <div class=\"ui-app-shell__grid\">\n    <div class=\"ui-app-shell__side\">\n      <nav class=\"ui-sidebar\" data-ui=\"sidebar\" aria-label=\"문서 탐색\">\n        <p class=\"ui-sidebar__brand\">Armatura</p>\n        <div class=\"ui-sidebar__group\">\n          <p class=\"ui-sidebar__group-title\">기초</p>\n          <ul class=\"ui-sidebar__list\">\n            <li><a class=\"ui-sidebar__item\" href=\"#\"><span class=\"ui-sidebar__label\">색</span></a></li>\n            <li><a class=\"ui-sidebar__item\" href=\"#\"><span class=\"ui-sidebar__label\">글자</span></a></li>\n            <li><a class=\"ui-sidebar__item\" href=\"#\" aria-current=\"page\"><span class=\"ui-sidebar__label\">간격과 밀도</span></a></li>\n            <li><a class=\"ui-sidebar__item\" href=\"#\"><span class=\"ui-sidebar__label\">레이아웃</span></a></li>\n          </ul>\n        </div>\n      </nav>\n    </div>\n    <header class=\"ui-app-shell__top\">\n      <button type=\"button\" class=\"ui-btn ui-btn--ghost ui-btn--icon ui-app-shell__menu\" data-ui-open=\"pf-read-nav\" aria-label=\"메뉴 열기\" aria-haspopup=\"dialog\"><i class=\"ui-icon\" data-icon=\"list\"></i></button>\n      <div class=\"ui-app-shell__spacer\"></div>\n      <div class=\"ui-app-shell__actions\"><a class=\"ui-btn ui-btn--text\" href=\"#\">변경 기록</a></div>\n    </header>\n    <main class=\"ui-app-shell__main\" id=\"pf-read-main\" tabindex=\"-1\">\n      <div class=\"ui-page\" data-frame=\"read\">\n        <header class=\"ui-page-header\">\n          <nav class=\"ui-breadcrumb\" aria-label=\"경로\">\n            <ol class=\"ui-breadcrumb__list\">\n              <li class=\"ui-breadcrumb__item\"><a class=\"ui-breadcrumb__link\" href=\"#\">기초</a><span class=\"ui-breadcrumb__sep\" aria-hidden=\"true\"><i class=\"ui-icon\" data-icon=\"caret-right\"></i></span></li>\n              <li class=\"ui-breadcrumb__item\"><span class=\"ui-breadcrumb__current\" aria-current=\"page\">간격과 밀도</span></li>\n            </ol>\n          </nav>\n          <div class=\"ui-page-header__row\">\n            <h1 class=\"ui-page-header__title\">간격과 밀도</h1>\n          </div>\n          <p class=\"ui-page-header__desc\">간격은 숫자가 아니라 요소가 어느 그릇 안에 있느냐로 고른다. 사이트 최상위 요소에 data-density 하나를 달면 간격·여백·글자·조작 높이가 함께 바뀐다.</p>\n        </header>\n        <div class=\"ui-page__body\">\n          <section class=\"ui-section\" aria-labelledby=\"pf-s1\">\n            <div class=\"ui-section__header\">\n              <h2 class=\"ui-section__title\" id=\"pf-s1\">그릇이 간격을 정한다</h2>\n            </div>\n            <div class=\"ui-prose\">\n              <p>역할은 요소가 어느 그릇 안에 있느냐로 정해진다. 줄 안은 <code>gap-item</code>, 상자 안은 <code>gap-group</code>, 절 안은 <code>gap-block</code>, 쪽 안은 <code>gap-section</code>이다.</p>\n              <p>절 안 덩어리 사이와 쪽 안 덩어리 사이는 모든 밀도와 모든 폭에서 1:2다. 두 값이 비슷하면 모든 것이 고르게 떠서 답답해 보인다.</p>\n            </div>\n          </section>\n          <section class=\"ui-section\" aria-labelledby=\"pf-s2\">\n            <div class=\"ui-section__header\">\n              <h2 class=\"ui-section__title\" id=\"pf-s2\">밀도 셋</h2>\n            </div>\n            <div class=\"ui-table-wrap\">\n              <table class=\"ui-table\">\n                <caption class=\"ui-sr-only\">밀도별 값</caption>\n                <thead>\n                  <tr>\n                    <th scope=\"col\">값</th>\n                    <th scope=\"col\" class=\"ui-table__num\">compact</th>\n                    <th scope=\"col\" class=\"ui-table__num\">regular</th>\n                    <th scope=\"col\" class=\"ui-table__num\">spacious</th>\n                  </tr>\n                </thead>\n                <tbody>\n                  <tr>\n                    <td class=\"ui-table__primary\">절 안 / 쪽 안 간격</td>\n                    <td class=\"ui-table__num\">12 / 24</td>\n                    <td class=\"ui-table__num\">16 / 32</td>\n                    <td class=\"ui-table__num\">24 / 48</td>\n                  </tr>\n                  <tr>\n                    <td class=\"ui-table__primary\">표 행 높이</td>\n                    <td class=\"ui-table__num\">33</td>\n                    <td class=\"ui-table__num\">45</td>\n                    <td class=\"ui-table__num\">55</td>\n                  </tr>\n                  <tr>\n                    <td class=\"ui-table__primary\">본문 ↔ 옆 칸</td>\n                    <td class=\"ui-table__num\">32</td>\n                    <td class=\"ui-table__num\">48</td>\n                    <td class=\"ui-table__num\">64</td>\n                  </tr>\n                </tbody>\n              </table>\n            </div>\n          </section>\n          <section class=\"ui-section\" aria-labelledby=\"pf-s3\">\n            <div class=\"ui-section__header\">\n              <h2 class=\"ui-section__title\" id=\"pf-s3\">읽는 쪽 틀</h2>\n            </div>\n            <div class=\"ui-prose\">\n              <p>본문과 옆 칸을 한 묶음으로 만들어 시작선에 붙인다. 본문은 680px에서 멈추고, 옆 칸은 본문 오른쪽 끝에서 <code>gap-aside</code>만큼 떨어진다.</p>\n              <p>쪽 안쪽 폭이 896px보다 좁으면 옆 칸이 본문 위의 접힌 목차가 된다.</p>\n            </div>\n          </section>\n        </div>\n        <aside class=\"ui-page__aside\">\n          <nav class=\"ui-toc ui-toc--sticky\" data-ui=\"toc\" aria-label=\"이 쪽 목차\">\n            <p class=\"ui-toc__title\">이 쪽 목차</p>\n            <ol class=\"ui-toc__list\">\n              <li><a class=\"ui-toc__link\" href=\"#pf-s1\">그릇이 간격을 정한다</a></li>\n              <li><a class=\"ui-toc__link\" href=\"#pf-s2\">밀도 셋</a></li>\n              <li><a class=\"ui-toc__link\" href=\"#pf-s3\">읽는 쪽 틀</a></li>\n            </ol>\n          </nav>\n        </aside>\n      </div>\n    </main>\n  </div>\n  <dialog class=\"ui-overlay ui-overlay--drawer ui-app-shell__drawer\" id=\"pf-read-nav\" data-ui=\"drawer\" aria-label=\"문서 탐색\">\n    <section class=\"ui-drawer ui-drawer--left\">\n      <div class=\"ui-drawer__head\">\n        <h2 class=\"ui-drawer__title\">Armatura</h2>\n        <button type=\"button\" class=\"ui-drawer__close\" data-ui-close aria-label=\"메뉴 닫기\"><i class=\"ui-icon\" data-icon=\"x\"></i></button>\n      </div>\n      <div class=\"ui-drawer__body\">\n        <nav class=\"ui-sidebar\" data-ui=\"sidebar\" aria-label=\"문서 탐색\">\n          <div class=\"ui-sidebar__group\">\n            <p class=\"ui-sidebar__group-title\">기초</p>\n            <ul class=\"ui-sidebar__list\">\n              <li><a class=\"ui-sidebar__item\" href=\"#\"><span class=\"ui-sidebar__label\">색</span></a></li>\n              <li><a class=\"ui-sidebar__item\" href=\"#\"><span class=\"ui-sidebar__label\">글자</span></a></li>\n              <li><a class=\"ui-sidebar__item\" href=\"#\" aria-current=\"page\"><span class=\"ui-sidebar__label\">간격과 밀도</span></a></li>\n              <li><a class=\"ui-sidebar__item\" href=\"#\"><span class=\"ui-sidebar__label\">레이아웃</span></a></li>\n            </ul>\n          </div>\n        </nav>\n      </div>\n    </section>\n  </dialog>\n</div>",
+     "shape": {
+      "classes": [
+       "ui-page",
+       "ui-page-header"
+      ],
+      "attrs": [
+       "data-frame=\"read\"",
+       "data-ui=app-shell",
+       "data-ui=sidebar",
+       "data-ui=toc",
+       "data-ui=drawer"
+      ]
+     }
+    },
+    "Page/상단 막대 사이트의 한 열 쪽": {
+     "component": "Page",
+     "name": "상단 막대 사이트의 한 열 쪽",
+     "title": "상단 막대 사이트의 한 열 쪽",
+     "note": "TopNav + ui-page(data-frame 없음 = content). 상표와 쪽 제목이 같은 세로선에서 시작한다",
+     "source": "<header class=\"ui-top-nav\" data-ui=\"top-nav\">\n  <div class=\"ui-top-nav__inner\">\n    <button type=\"button\" class=\"ui-btn ui-btn--ghost ui-btn--icon ui-top-nav__toggle\" data-ui-open=\"pf-content-menu\" aria-label=\"메뉴 열기\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><i class=\"ui-icon\" data-icon=\"list\"></i></button>\n    <a class=\"ui-top-nav__brand\" href=\"#\">Armatura</a>\n    <nav class=\"ui-top-nav__links\" aria-label=\"주요 메뉴\">\n      <a class=\"ui-top-nav__link\" href=\"#\">시작하기</a>\n      <a class=\"ui-top-nav__link\" href=\"#\" aria-current=\"page\">컴포넌트</a>\n      <a class=\"ui-top-nav__link\" href=\"#\">변경 기록</a>\n    </nav>\n  </div>\n</header>\n<main class=\"ui-page\">\n  <header class=\"ui-page-header\">\n    <div class=\"ui-page-header__row\">\n      <h1 class=\"ui-page-header__title\">배치 부품</h1>\n      <span class=\"ui-badge\">4</span>\n      <div class=\"ui-page-header__actions\">\n        <a class=\"ui-btn ui-btn--text\" href=\"#\">README 열기</a>\n        <button type=\"button\" class=\"ui-btn ui-btn--secondary\">묶음 내려받기</button>\n      </div>\n    </div>\n    <p class=\"ui-page-header__desc\">화면을 조립하는 틀이다. 간격은 부모의 gap 으로 주고, 요소마다 margin 을 주지 않는다.</p>\n  </header>\n  <div class=\"ui-grid ui-grid--auto\" style=\"--_min: 240px\">\n    <article class=\"ui-card\">\n      <h2 class=\"ui-card__title\">Stack</h2>\n      <div class=\"ui-card__body\">자식을 세로로 쌓고 간격을 부모의 gap 으로 준다.</div>\n    </article>\n    <article class=\"ui-card\">\n      <h2 class=\"ui-card__title\">Cluster</h2>\n      <div class=\"ui-card__body\">자식을 가로로 놓다가 폭이 모자라면 다음 줄로 내린다.</div>\n    </article>\n    <article class=\"ui-card\">\n      <h2 class=\"ui-card__title\">Grid</h2>\n      <div class=\"ui-card__body\">열 격자다. 열 사이는 절 안 간격이다.</div>\n    </article>\n    <article class=\"ui-card\">\n      <h2 class=\"ui-card__title\">Page</h2>\n      <div class=\"ui-card__body\">쪽의 여백과 큰 덩어리 사이 간격을 준다.</div>\n    </article>\n  </div>\n</main>\n<dialog class=\"ui-mobile-menu\" id=\"pf-content-menu\" data-ui=\"mobile-menu\" aria-label=\"메뉴\">\n  <div class=\"ui-mobile-menu__panel\">\n    <div class=\"ui-mobile-menu__head\">\n      <p class=\"ui-mobile-menu__title\">Armatura</p>\n      <button type=\"button\" class=\"ui-btn ui-btn--ghost ui-btn--icon\" data-ui-close aria-label=\"메뉴 닫기\"><i class=\"ui-icon\" data-icon=\"x\"></i></button>\n    </div>\n    <nav class=\"ui-mobile-menu__body\" aria-label=\"전체 메뉴\">\n      <ul class=\"ui-mobile-menu__list\">\n        <li><a class=\"ui-mobile-menu__link\" href=\"#\">시작하기<i class=\"ui-icon\" data-icon=\"caret-right\"></i></a></li>\n        <li><a class=\"ui-mobile-menu__link\" href=\"#\" aria-current=\"page\">컴포넌트<i class=\"ui-icon\" data-icon=\"caret-right\"></i></a></li>\n        <li><a class=\"ui-mobile-menu__link\" href=\"#\">변경 기록<i class=\"ui-icon\" data-icon=\"caret-right\"></i></a></li>\n      </ul>\n    </nav>\n  </div>\n</dialog>",
+     "shape": {
+      "classes": [
+       "ui-page",
+       "ui-page-header"
+      ],
+      "attrs": [
+       "data-ui=top-nav",
+       "data-ui=mobile-menu"
+      ]
+     }
+    },
+    "Page/왼쪽 탐색이 있는 문서 사이트": {
+     "component": "Page",
+     "name": "왼쪽 탐색이 있는 문서 사이트",
+     "title": "왼쪽 탐색이 있는 문서 사이트",
+     "note": "TopNav --full + ui-page-shell + 읽는 쪽. 탐색 항목 글자가 상표와 같은 x에서 시작한다",
+     "source": "<header class=\"ui-top-nav ui-top-nav--full\" data-ui=\"top-nav\">\n  <div class=\"ui-top-nav__inner\">\n    <button type=\"button\" class=\"ui-btn ui-btn--ghost ui-btn--icon ui-top-nav__toggle\" data-ui-open=\"pf-shell-menu\" aria-label=\"메뉴 열기\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><i class=\"ui-icon\" data-icon=\"list\"></i></button>\n    <a class=\"ui-top-nav__brand\" href=\"#\">Armatura</a>\n    <nav class=\"ui-top-nav__links\" aria-label=\"주요 메뉴\">\n      <a class=\"ui-top-nav__link\" href=\"#\" aria-current=\"page\">문서</a>\n      <a class=\"ui-top-nav__link\" href=\"#\">변경 기록</a>\n    </nav>\n  </div>\n</header>\n<div class=\"ui-page-shell\">\n  <nav class=\"ui-page-shell__nav\" aria-label=\"문서 탐색\">\n    <div class=\"ui-sidebar\" data-ui=\"sidebar\">\n      <div class=\"ui-sidebar__group\">\n        <p class=\"ui-sidebar__group-title\">시작</p>\n        <ul class=\"ui-sidebar__list\">\n          <li><a class=\"ui-sidebar__item\" href=\"#\"><span class=\"ui-sidebar__label\">시작하기</span></a></li>\n          <li><a class=\"ui-sidebar__item\" href=\"#\" aria-current=\"page\"><span class=\"ui-sidebar__label\">쪽 틀 고르기</span></a></li>\n          <li><a class=\"ui-sidebar__item\" href=\"#\"><span class=\"ui-sidebar__label\">밀도 고르기</span></a></li>\n        </ul>\n      </div>\n    </div>\n  </nav>\n  <main class=\"ui-page\" data-frame=\"read\">\n    <header class=\"ui-page-header\">\n      <p class=\"ui-page-header__label\">시작</p>\n      <div class=\"ui-page-header__row\">\n        <h1 class=\"ui-page-header__title\">쪽 틀 고르기</h1>\n      </div>\n      <p class=\"ui-page-header__desc\">겉 틀은 AppShell · TopNav · ui-page-shell 중 무엇을 쓰느냐로 정하고, 본문 배치는 data-frame 으로 고른다.</p>\n    </header>\n    <div class=\"ui-page__body\">\n      <section class=\"ui-section\" aria-labelledby=\"pf-t1\">\n        <div class=\"ui-section__header\">\n          <h2 class=\"ui-section__title\" id=\"pf-t1\">본문 배치 셋</h2>\n        </div>\n        <div class=\"ui-prose\">\n          <p><code>content</code>는 한 열이고 표·격자가 쪽 끝선까지 간다. <code>read</code>는 글 본문 680px와 옆 칸 240px다. <code>bands</code>는 화면 폭 띠를 쌓는다.</p>\n        </div>\n      </section>\n    </div>\n  </main>\n</div>\n<dialog class=\"ui-overlay ui-overlay--drawer\" id=\"pf-shell-menu\" data-ui=\"drawer\" aria-label=\"문서 탐색\">\n  <section class=\"ui-drawer ui-drawer--left\">\n    <div class=\"ui-drawer__head\">\n      <h2 class=\"ui-drawer__title\">Armatura</h2>\n      <button type=\"button\" class=\"ui-drawer__close\" data-ui-close aria-label=\"메뉴 닫기\"><i class=\"ui-icon\" data-icon=\"x\"></i></button>\n    </div>\n    <div class=\"ui-drawer__body\">\n      <nav class=\"ui-sidebar\" data-ui=\"sidebar\" aria-label=\"문서 탐색\">\n        <div class=\"ui-sidebar__group\">\n          <p class=\"ui-sidebar__group-title\">시작</p>\n          <ul class=\"ui-sidebar__list\">\n            <li><a class=\"ui-sidebar__item\" href=\"#\"><span class=\"ui-sidebar__label\">시작하기</span></a></li>\n            <li><a class=\"ui-sidebar__item\" href=\"#\" aria-current=\"page\"><span class=\"ui-sidebar__label\">쪽 틀 고르기</span></a></li>\n            <li><a class=\"ui-sidebar__item\" href=\"#\"><span class=\"ui-sidebar__label\">밀도 고르기</span></a></li>\n          </ul>\n        </div>\n      </nav>\n    </div>\n  </section>\n</dialog>",
+     "shape": {
+      "classes": [
+       "ui-page-shell",
+       "ui-page",
+       "ui-page-header"
+      ],
+      "attrs": [
+       "data-frame=\"read\"",
+       "data-ui=top-nav",
+       "data-ui=sidebar",
+       "data-ui=drawer"
+      ]
+     }
+    },
+    "Page/띠 쪽": {
+     "component": "Page",
+     "name": "띠 쪽",
+     "title": "띠 쪽",
+     "note": "ui-page[data-frame=\"bands\"] + ui-band. 바탕이 같은 띠가 이어지면 둘째 띠의 위 여백을 접는다",
+     "source": "<main class=\"ui-page\" data-frame=\"bands\">\n  <section class=\"ui-band\" aria-labelledby=\"pf-b1\">\n    <header class=\"ui-page-header\">\n      <div class=\"ui-page-header__row\">\n        <h2 class=\"ui-page-header__title\" id=\"pf-b1\">사이트 성격에 맞춘 밀도</h2>\n      </div>\n      <p class=\"ui-page-header__desc\">행을 훑고 고치는 업무 화면은 compact, 문서와 소비자 앱은 regular, 읽는 글과 랜딩은 spacious 다.</p>\n      <div class=\"ui-page-header__actions\"><a class=\"ui-btn ui-btn--primary\" href=\"#\">밀도 고르기</a></div>\n    </header>\n  </section>\n  <section class=\"ui-band\" aria-labelledby=\"pf-b2\">\n    <header class=\"ui-page-header\">\n      <div class=\"ui-page-header__row\">\n        <h2 class=\"ui-page-header__title\" id=\"pf-b2\">본문 폭은 밀도와 무관하다</h2>\n      </div>\n      <p class=\"ui-page-header__desc\">본문 폭(content-max 1200)과 읽는 폭(measure 680)은 세 밀도에서 같다.</p>\n    </header>\n  </section>\n  <section class=\"ui-band ui-band--subtle\" aria-labelledby=\"pf-b3\">\n    <header class=\"ui-page-header\">\n      <div class=\"ui-page-header__row\">\n        <h2 class=\"ui-page-header__title\" id=\"pf-b3\">44px 규칙은 밀도보다 먼저다</h2>\n      </div>\n      <p class=\"ui-page-header__desc\">손가락 화면과 600px 미만에서는 글자 조작 요소와 행이 44px 이상이 된다.</p>\n    </header>\n  </section>\n</main>",
+     "shape": {
+      "classes": [
+       "ui-page",
+       "ui-band",
+       "ui-page-header",
+       "ui-band--subtle"
+      ],
+      "attrs": [
+       "data-frame=\"bands\""
+      ]
+     }
     }
    }
   }

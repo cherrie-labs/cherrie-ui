@@ -457,12 +457,12 @@ def contributing(groups):
 FOUNDATION_RULES = {
     "color": [("색 — 두 층", 3), ("상태 색 — 색 하나에 뜻 하나", 3)],
     "type": [("글자", 3)],
-    "space": [("간격 — 그릇이 정한다", 3), ("밀도 — 사이트 성격에 맞춘다", 3), ("정렬 — 선을 잇는다", 3)],
+    "space": [("간격 — 그릇이 정한다", 3), ("밀도 — 사이트 성격에 맞춘다", 3)],
     "radius": [("모양 — 모양 하나에 뜻 하나", 3)],
     "shadow": [("면과 그림자", 3), ("사진", 2)],
     "motion": [("움직임", 3)],
     "icons": [("아이콘", 2)],
-    "layout": [("배치", 3), ("덜 그리기 — 업무용 대시보드", 3)],
+    "layout": [("배치", 3), ("정렬 — 선을 잇는다", 3), ("덜 그리기 — 업무용 대시보드", 3)],
     "accessibility": [("접근성", 2), ("상태 표시(조작 요소)", 3)],
 }
 
@@ -493,15 +493,17 @@ def token_users(var, owners):
 
 
 def new_tokens(doc, comp_names):
-    """CHANGELOG.md 「새로 생긴 것」의 **토큰…:** 줄에 나온 이름. 판은 그 줄이 든 ## 절 제목이다."""
+    """CHANGELOG.md 「새로 생긴 것」의 **토큰…:** 줄과 **밀도 역할…:** 줄에 나온 이름. 판은 그 줄이 든 ## 절 제목이다.
+    같은 이름이 여러 판에 나오면 가장 새 판 하나만 남기고, 앞 판은 earlier 에 적는다
+    (page-gutter: 판 2에 원시 간격으로 더하고 판 3에 밀도 역할로 옮겼다)."""
     log = changelog()
     color = {t["name"]: t for t in doc["color"]["tokens"]}
     styles = {s["name"]: s for g in doc["type"]["groups"] for s in g["styles"]}
     others = {t["name"]: (k, t) for k in ("spacing", "radius", "shadow", "size") for t in doc[k]["tokens"]}
-    # 밀도 역할(page-gutter 등)은 tokens.json density 에 있다. 종류는 역할이 가리키는 원시 토큰 묶음이다
-    others.update({t["name"]: (k, t) for k, t in role_tokens(doc) if t["name"] not in others})
+    # 밀도 역할(tokens.json density)은 종류 role 이고 「간격과 밀도」 쪽(foundations-space)의 역할 표에 있다
+    roles = {t["name"]: t for _, t in role_tokens(doc)}
     owners = stem_owners(comp_names)
-    # 아직 내지 않은 「다음 판(미출시)」 절은 tokens.json version 다음 번호로 부른다(판 3(미출시))
+    # 아직 내지 않은 「다음 판(미출시)」 절은 tokens.json version 다음 번호로 부른다(version 3 이면 판 4(미출시))
     unreleased = f"판 {int(doc['version']) + 1}(미출시)"
     out = []
     for v in log["sections"]:
@@ -511,11 +513,13 @@ def new_tokens(doc, comp_names):
                     continue
                 for it in b["items"]:
                     text = it["blocks"][0]["text"] if it["blocks"] else ""
-                    m = re.match(r"\*\*(토큰[^*:]*):\*\*", text)
+                    m = re.match(r"\*\*((?:토큰|밀도 역할)[^*]*?):\*\*", text)
                     if not m:
                         continue
                     for name in subject_names(text):
-                        if name in color:
+                        if name in roles:
+                            kind, usage, var = "role", roles[name].get("usage", ""), name
+                        elif name in color:
                             kind, usage, var = "color", color[name].get("usage", ""), name
                         elif name in styles:
                             kind, usage, var = "type", styles[name].get("usage", ""), f"type-{name}"
@@ -529,8 +533,15 @@ def new_tokens(doc, comp_names):
                             more, mf = token_users(f"type-{name}-size", owners)
                             comps += [c for c in more if c not in comps]
                             files += [f for f in mf if f not in files]
+                        release = f"판 {v['version']}" if v["date"] else unreleased
+                        seen = next((t for t in out if t["name"] == name), None)
+                        if seen:
+                            # 위(새 판) 절에서 이미 만났다. 이 판은 그 이름이 처음 들어온 앞 판이다
+                            if release != seen["release"] and release not in seen["earlier"]:
+                                seen["earlier"].append(release)
+                            continue
                         out.append({"name": name, "kind": kind, "var": var, "usage": usage,
-                                    "release": f"판 {v['version']}" if v["date"] else unreleased, "releaseId": v["id"], "line": m.group(1),
+                                    "release": release, "releaseId": v["id"], "line": m.group(1), "earlier": [],
                                     "components": comps, "files": files})
     return out
 
@@ -601,7 +612,96 @@ def foundations(doc, comp_names):
         "focusCss": css_rule("00-base.css", "/* 포커스", "outline-offset: 2px;\n}"),
         "reducedMotionCss": (ROOT / "src" / "css" / "zz-reduced-motion.css").read_text().strip(),
         "layout": {n: readme_component(n) for n in ("Container", "Grid")},
+        # 레이아웃 쪽이 옮기는 Page README 의 ### 절: 쪽 틀과 겉 틀 · 읽는 쪽 · 띠(Band)
+        "page": component_parts("Page", ("쪽 틀과 겉 틀", "읽는 쪽(`read`)", "Band")),
+        "sites": sample_sites(),
+        "checks": checks(),
     }
+
+
+def component_parts(name, titles):
+    """components/<name>/README.md 의 ### 절 본문(다음 #·##·### 제목 앞까지)을 블록으로. 제목 → 블록."""
+    text = (ROOT / "components" / name / "README.md").read_text()
+    out = {}
+    for title in titles:
+        m = re.search(rf"^### {re.escape(title)}\n(.*?)(?=^#{{1,3}} |\Z)", text, flags=re.S | re.M)
+        if not m:
+            raise SystemExit(f"components/{name}/README.md 에 「{title}」 절(###)이 없다. guides.py 의 foundations() 를 고친다.")
+        out[title] = blocks(m.group(1))
+    return out
+
+
+# 샘플 사이트의 겉 틀: 쪽 HTML 에 그 부품의 바깥 요소가 있는가. 둘 다 없으면 상단 막대(TopNav)다.
+# 상단 막대를 스크립트로 그리는 사이트가 많아 TopNav 는 남은 경우로 정한다. tools/capture/test-foundation-pages.mjs 가 띄운 쪽과 견준다
+SHELL_MARKS = (("AppShell", re.compile(r'class="ui-app-shell[\s"]')), ("page-shell", re.compile(r'class="ui-page-shell[\s"]')))
+PAGE_TAG = re.compile(r'<(?:main|div)\b[^>]*\bclass="(?:[^"]*\s)?ui-page(?:\s[^"]*)?"[^>]*>')
+
+
+def sample_sites():
+    """샘플 모음의 사이트: examples/sample-site/README.md 「사이트」 표(폴더·사이트·분야)와, 쪽 HTML 마다
+    <html> 의 data-density·data-width, 쪽 틀(ui-page 의 data-frame, data-width="full"), 겉 틀. 포털(index.html)이 맨 앞이다."""
+    rows = []
+    text = (SAMPLES / "README.md").read_text()
+    m = re.search(r"^## 사이트\n(.*?)(?=^## )", text, flags=re.S | re.M)
+    for line in (m.group(1) if m else "").splitlines():
+        cells = split_row(line) if line.startswith("|") else []
+        if len(cells) >= 3 and cells[0].startswith("`") and cells[0].endswith("/`"):
+            rows.append((cells[0].strip("`/"), cells[1], cells[2]))
+    out = [{"folder": "", "name": "샘플 모음 포털", "field": "포털", **site_pages(SAMPLES, ["index.html"])}]
+    for folder, name, field in rows:
+        d = SAMPLES / folder
+        out.append({"folder": folder, "name": name, "field": field, **site_pages(d, sorted(f.name for f in d.glob("*.html")))})
+    return out
+
+
+def site_pages(d, files):
+    pages = []
+    for f in files:
+        t = (d / f).read_text()
+        html = re.search(r"<html\b[^>]*>", t)
+        attr = dict(re.findall(r'(data-density|data-width)="([^"]*)"', html.group(0))) if html else {}
+        tag = PAGE_TAG.search(t)
+        frame = (re.search(r'data-frame="([a-z]+)"', tag.group(0)) or [None, "content"])[1] if tag else ""
+        full = bool(tag and re.search(r'data-width="full"', tag.group(0)))
+        shell = next((n for n, rx in SHELL_MARKS if rx.search(t)), "TopNav")
+        pages.append({"file": f, "title": page_title_of(t), "density": attr.get("data-density", ""), "width": attr.get("data-width", ""),
+                      "frame": frame, "full": full, "shell": shell})
+    first = pages[0] if pages else {}
+    return {"density": first.get("density", ""), "pages": pages}
+
+
+def page_title_of(t):
+    m = re.search(r"<title>([^<]+)</title>", t)
+    return m.group(1).split(" — ")[0].strip() if m else ""
+
+
+def checks():
+    """검사기 셋의 판정 이름: 빌드 검사(scripts/density.py 의 번호 주석), 정적 검사(scripts/check_spacing.py),
+    쪽 단위 검사(tools/capture/audit.mjs 의 PAGE_GATES·PAGE_WARNINGS). 문서가 손으로 적은 목록을 두지 않는다."""
+    import check_spacing as cs
+    dens = (ROOT / "scripts" / "density.py").read_text()
+    build = [{"num": int(n), "text": t.strip()} for n, t in re.findall(r"^\s*# ([1-9])\. (.+)$", dens, flags=re.M)]
+    doc3 = re.search(r'"""검사 3\. (.+?)\n', dens)
+    if doc3 and not any(b["num"] == 3 for b in build):
+        build.append({"num": 3, "text": doc3.group(1).strip()})
+    build.sort(key=lambda b: b["num"])
+    # 모듈 설명의 판정 표: 「  <판정 이름> <설명>」 줄과, 더 깊이 들인 이어지는 줄
+    notes, cur = {}, None
+    for line in (cs.__doc__ or "").splitlines():
+        name = next((n for n in cs.CHECKS if line.startswith("  " + n + " ")), None)
+        if name:
+            cur = name
+            notes[name] = line[len(name) + 2:].strip()
+        elif cur and line.startswith(" " * 10) and line.strip():
+            notes[cur] += " " + line.strip()
+        else:
+            cur = None
+    spacing = [{"name": n, "text": notes.get(n, ""), "fail": n in cs.FAIL_IN_SAMPLES} for n in cs.CHECKS]
+    audit = (ROOT / "tools" / "capture" / "audit.mjs").read_text()
+    def names(const):
+        mm = re.search(rf"^export const {const} = \[(.*?)\];", audit, flags=re.M)
+        return re.findall(r"'([^']+)'", mm.group(1)) if mm else []
+    return {"build": build, "spacing": spacing, "gates": names("PAGE_GATES"), "warnings": names("PAGE_WARNINGS")}
 
 
 def readme_component(name):
