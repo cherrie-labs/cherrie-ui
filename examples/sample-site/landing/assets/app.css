@@ -46,7 +46,8 @@
   .app-hero__foot { align-items: center; justify-content: space-between; }
   .app-sms { align-content: start; }
   /* 문자 카드의 대기 번호: 31번 행과 같은 번호를 key-text 로 적는다(이 화면의 체리 한 점) */
-  .app-sms__no { margin: 0; font: 700 32px/36px var(--font-display); letter-spacing: -0.02em; color: var(--key-text); font-variant-numeric: tabular-nums; }
+  /* 차례 번호는 글자 단계 display 다(1200 36px · 600px 미만 31px). 손으로 적은 32px 는 단계 밖이라 390 에서도 줄지 않았다 */
+  .app-sms__no { margin: 0; font: var(--type-display-weight) var(--type-display-size)/var(--type-display-line) var(--font-display); letter-spacing: var(--type-display-tracking); color: var(--key-text); font-variant-numeric: tabular-nums; }
   .app-sms__no small { margin-left: var(--space-4); font: 500 var(--type-label-size)/var(--type-label-line) var(--font-sans); letter-spacing: 0; color: var(--text-2); }
   /* 문구 미리보기: 상자 없이 위쪽 선 하나로 나눈다 */
   .app-sms--preview { display: grid; gap: var(--space-4); padding-top: var(--gap-group); border-top: 1px solid var(--border-subtle); }

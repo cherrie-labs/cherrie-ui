@@ -11,3 +11,5 @@
 /* 사진 고리: 사진 칸 안쪽에 1px 고리(photo-ring)를 그려, 흰 바탕 사진이 페이지 바탕에 녹아 사라지지 않게 한다.
    고리는 z-index 1 이다. 사진 위에 얹는 배지·단추는 z-index 2 로 두어 고리 위에 온다 */
 .ui-aspect::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: var(--photo-ring); pointer-events: none; z-index: 1; }
+/* 그림 칸 아래 캡션(figure > .ui-aspect + figcaption)은 space-8 띄운다. 붙어 있으면 다음 칸의 위쪽 이름처럼 읽힌다 */
+.ui-aspect + figcaption { margin-top: var(--space-8); }

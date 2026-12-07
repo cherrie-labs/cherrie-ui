@@ -13,6 +13,7 @@
 
 견본 카드는 넓은 화면 값을 보여 준다. 좁은 화면에서는 다음 크기가 바뀐다.
 
+- `display-lg`: 56px / 64px → 31px / 38px. `tokens.css`가 `(max-width: 599.98px)`에서 `--type-display-lg-size`·`--type-display-lg-line`을 바꾼다.
 - `display`: 36px / 44px → 31px / 38px. `tokens.css`가 `(max-width: 599.98px)`에서 `--type-display-size`·`--type-display-line`을 바꾼다.
 - `heading-1`: 26px / 32px → 24px / 32px. `tokens.css`가 `(max-width: 599.98px)`에서 `--type-heading-1-size`·`--type-heading-1-line`을 바꾼다.
 - `heading-2`: 20px / 28px → 18px / 26px. `tokens.css`가 `(max-width: 599.98px)`에서 `--type-heading-2-size`·`--type-heading-2-line`을 바꾼다.

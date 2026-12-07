@@ -246,7 +246,7 @@ python3 scripts/brand.py "#E64885"  # 대표색 하나로 brand 열 단계 만�
 
   | 스타일 | 크기/줄 높이 | 굵기 | 좁은 폭 | 쓰는 곳 |
   | --- | --- | --- | --- | --- |
-  | `display-lg` | 56/64 | 700 | `ui-heading--display-lg`만 `display`의 좁은 폭 값(31/38) | 랜딩 첫 제목. 한 화면에 하나 |
+  | `display-lg` | 56/64 | 700 | 31/38(`display`의 좁은 폭 값과 같다) | 랜딩 첫 제목. 한 화면에 하나 |
   | `display` | 36/44 | 700 | 31/38 | 답 숫자를 담은 화면 제목(「오늘 출고할 주문 9건」) |
   | `heading-1` | 26/32 | 700 | 24/32 | 화면 제목 h1, 상품 이름 |
   | `heading-2` | 20/28 | 700 | 18/26 600, 자간 -0.01em | 대화상자·서랍·시트 제목, 랜딩 절 제목 |
@@ -370,7 +370,7 @@ python3 scripts/brand.py "#E64885"  # 대표색 하나로 brand 열 단계 만�
   카드는 바탕 대신 테두리(`border` → `border-strong`)로 알린다.
 - **hover는 hover가 되는 기기에서만 그린다.** hover 바탕·테두리·밑줄은 `@media (hover: hover)` 안에 둔다. 손가락 화면은 누른 뒤에도 `:hover`가 남아, 감싸지 않으면 방금 누른 행이 계속 칠해져 보인다. 대신 손가락 화면에서도 누르는 동안(`:active`)의 모양은 보인다. 행·메뉴 항목·탭·날짜 칸은 누르는 동안 `surface-pressed`를 칠한다.
 - **누름은 작게 줄어든다.** 단추(`ui-btn`)·토글 단추·분할 선택 칸·필터 칩은 `:active`에서 `scale: var(--scale-medium)`(0.97)이다. 꺼진 단추와 `aria-busy="true"` 단추는 줄지 않는다.
-- 키보드 포커스는 모든 요소가 같다: `focus-ring` 2px 실선, 오프셋 2px. `:focus-visible`에만 그리고, 지우지 않는다.
+- 키보드 포커스는 모든 요소가 같다: `focus-ring` 2px 실선, 오프셋 2px. `:focus-visible`에만 그리고, 지우지 않는다. 예외는 스크립트가 옮긴 포커스다. 오류 요약·결과 알림·절 제목처럼 `tabindex="-1"`로 포커스만 받는 자리(Tab으로 닿지 않는 곳)에는 링을 그리지 않는다. 낭독기에 읽을 자리를 알리는 포커스라 링이 뜻을 더하지 않고, 빨강·초록 알림 테두리 밖에 파란 테가 한 겹 더 생긴다(2026-12-07).
 - 꺼짐은 `surface-sunken` 바탕과 `text-disabled` 글자다. 흐리게(opacity) 만들지 않는다.
 - 오류는 `aria-invalid="true"`로 걸고, 테두리 `danger`와 그 아래 `danger-text` 문장이 같이 간다.
 - 불러오는 중은 자리 모양을 아는 곳이면 `Skeleton`, 단추 안이면 `ui-spinner`다. 진행률을 모르면 숫자를 지어내지 않는다.
@@ -433,7 +433,7 @@ python3 scripts/brand.py "#E64885"  # 대표색 하나로 brand 열 단계 만�
 
 - 아이콘은 [Phosphor](https://phosphoricons.com)(MIT) 한 벌만 쓴다. 다른 세트를 섞지 않고, 손으로 그리지 않는다. 없는 아이콘이 필요하면 Phosphor 안에서 가장 가까운 것을 고른다.
 - 마크업은 `<i class="ui-icon" data-icon="trash"></i>`다. `bundle.js`가 실제 svg로 바꾼다. 스크립트에서는 `Armatura.icon('trash')`. 저장소에는 쓰는 아이콘만 `vendor/phosphor/`에 들여 두고, 새로 쓰려면 `python3 scripts/build_icons.py add --from <@phosphor-icons/core 의 assets> <이름>`으로 들인다.
-- 굵기는 `regular`가 기본이다. 선택·켜짐 상태(선택된 내비 항목 등)는 `data-weight="fill"`, 16px 이하에서 가늘어 보이면 `bold`. 그 밖의 굵기(thin·light·duotone)는 쓰지 않는다.
+- 굵기는 `regular`가 기본이다. 선택·켜짐 상태(선택된 내비 항목 등)는 `data-weight="fill"`(글자·정렬 아이콘은 채우면 속이 찬 네모가 되므로 제외), 16px 이하에서 가늘어 보이면 `bold`. 그 밖의 굵기(thin·light·duotone)는 쓰지 않는다.
 - 색은 글자색을 따르고(`fill: currentColor`), 상태 아이콘만 상태의 진한 색을 쓴다.
 - 크기는 `icon-sm`(16px)·`icon-md`(20px)·`icon-lg`(24px) 셋이다. 바깥으로 나가는 링크는 아이콘 대신 끝에 ↗를 붙인다.
 - 다른 스택에서는 같은 아이콘을 공식 패키지로 쓴다: React `@phosphor-icons/react`, Vue `@phosphor-icons/vue`. 이름이 같아서 마크업을 옮겨도 아이콘이 바뀌지 않는다.

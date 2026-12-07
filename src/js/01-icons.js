@@ -30,6 +30,7 @@
       label: el.getAttribute("aria-label"),
       className: cls
     });
+    if (svg && el.hasAttribute("data-fill-on")) svg.setAttribute("data-fill-on", el.getAttribute("data-fill-on")); // ToggleButton 이 켤 때 채울지
     if (svg) el.replaceWith(svg);
   }, { selector: "i[data-icon], span[data-icon]" });
 

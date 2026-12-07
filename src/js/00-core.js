@@ -278,13 +278,19 @@ const Armatura = (() => {
   const OVERFLOW_HINT = "그림이 넓어 옆으로 넘겨 보아야 합니다(가로 스크롤).";
   const overflowWatched = new WeakSet();
   let overflowRO = null;
+  /* 넘침으로 볼 최소 폭. 그림 오른쪽 여백·반올림 몇 px 만 넘쳐도 「옆으로 넘겨 보라」는 안내와 그림자가 켜지지 않게 한다 */
+  const OVERFLOW_SLACK = 8;
   function measureOverflow(el) {
     const max = el.scrollWidth - el.clientWidth;
     const x = Math.abs(el.scrollLeft); // 오른쪽에서 왼쪽으로 쓰는 문서에서는 scrollLeft 가 음수다
-    const start = max > 1 && x > 1;
-    const end = max > 1 && x < max - 1;
+    const start = max > OVERFLOW_SLACK && x > 1;
+    const end = max > OVERFLOW_SLACK && x < max - 1;
     if (start !== el.hasAttribute("data-overflow-start")) el.toggleAttribute("data-overflow-start", start);
     if (end !== el.hasAttribute("data-overflow-end")) el.toggleAttribute("data-overflow-end", end);
+    /* 세로: 높이를 정한 스크롤 상자(표 --scroll)는 아래에 더 있음을 알린다. 상자 끝에서 반쯤 잘린 행이 결함처럼 보이지 않게 한다 */
+    const maxY = el.scrollHeight - el.clientHeight;
+    const bottom = maxY > OVERFLOW_SLACK && el.scrollTop < maxY - 1;
+    if (bottom !== el.hasAttribute("data-overflow-bottom")) el.toggleAttribute("data-overflow-bottom", bottom);
   }
   function watchOverflow(el) {
     if (!el || overflowWatched.has(el)) return;

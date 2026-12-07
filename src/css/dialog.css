@@ -24,7 +24,15 @@
 @keyframes ui-overlay-out { to { opacity: 0; } }
 @media (max-width: 480px) {
   .ui-overlay--sheet { place-items: end stretch; padding: 0; }
-  .ui-overlay--sheet .ui-dialog { width: 100%; border-radius: var(--radius-xl) var(--radius-xl) 0 0; padding-bottom: calc(var(--space-24) + env(safe-area-inset-bottom, 0px)); }
+  .ui-overlay--sheet .ui-dialog { --_pb: calc(var(--space-24) + env(safe-area-inset-bottom, 0px)); width: 100%; border-radius: var(--radius-xl) var(--radius-xl) 0 0; padding-bottom: var(--_pb); }
+  /* 시트로 연 긴 폼: 발(취소·만들기)이 본문과 함께 화면 밖으로 밀리지 않게 시트 아래에 붙인다. BottomSheet 의 고정 바닥과 같은 모양이다.
+     sticky 는 스크롤 상자의 안쪽 여백을 뺀 자리에 붙으므로 bottom 도 -(--_pb) 로 둔다. bottom: 0 이면 발이 --_pb 만큼 떠올라
+     짧은 대화상자의 본문 마지막 줄을 덮고 발 아래에 빈 띠가 생긴다. 스크롤이 없는 대화상자에서 발은 제자리(시트 맨 아래)다 */
+  .ui-overlay--sheet .ui-dialog__foot {
+    position: sticky; bottom: calc(-1 * var(--_pb)); z-index: 1;
+    margin: 0 calc(-1 * var(--space-24)) calc(-1 * var(--_pb)); padding: var(--space-12) var(--space-24) var(--_pb);
+    border-top: 1px solid var(--border); background: var(--surface-raised);
+  }
   .ui-dialog__foot .ui-btn { flex: 1; }
 }
 /* 손가락 화면과 좁은 폭(600px 미만): 닫기 단추는 보이는 크기(control-sm)를 두고 ::after 로 누름 범위만 44×44px 로 넓힌다(Button 의 아이콘 단추와 같은 방법) */

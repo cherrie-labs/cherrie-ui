@@ -487,6 +487,8 @@
 
 @media (max-width: 599.98px) {
   :root {
+    --type-display-lg-size: 31px;
+    --type-display-lg-line: 38px;
     --type-display-size: 31px;
     --type-display-line: 38px;
     --type-heading-1-size: 24px;
@@ -955,6 +957,11 @@ body.ui-root { margin: 0; }
 .ui-number-input:has(.ui-number-input__input[aria-invalid="true"]:focus-visible),
 .ui-tag-input__control:has(.ui-tag-input__input[aria-invalid="true"]:focus-visible) { outline-offset: -1px; }
 
+/* 스크립트가 옮긴 포커스(tabindex="-1" 인 오류 요약·결과 알림·절 제목·본문 main)에는 링을 그리지 않는다.
+   Tab 으로 닿는 자리가 아니라 화면 낭독기가 읽기 시작할 자리를 알리는 포커스다. 링을 그리면 빨강·초록 알림 테두리 밖에
+   파란 테가 한 겹 더 생겨 버그처럼 보인다. 눌러 고르는 부품(단추·링크·입력·목록 항목 역할)은 로빙 tabindex 로 -1 을 잠깐 가지므로 뺀다 */
+[tabindex="-1"]:not(:is(a, button, input, select, textarea, summary, [contenteditable], [role="option"], [role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"], [role="tab"], [role="treeitem"], [role="gridcell"], [role="row"], [role="radio"], [role="checkbox"], [role="switch"], [role="button"], [role="link"], [role="slider"], [role="spinbutton"])):focus { outline: none; }
+
 /* 터치 기기에서 16px 보다 작은 입력 칸은 iOS 가 포커스 때 화면을 확대한다 */
 @media (hover: none) and (pointer: coarse) {
   .ui-root :is(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea) { font-size: max(16px, 1em); }
@@ -1306,6 +1313,8 @@ html:has(dialog:modal:is(.ui-overlay, .ui-bottom-sheet, .ui-command-palette, .ui
 /* 사진 고리: 사진 칸 안쪽에 1px 고리(photo-ring)를 그려, 흰 바탕 사진이 페이지 바탕에 녹아 사라지지 않게 한다.
    고리는 z-index 1 이다. 사진 위에 얹는 배지·단추는 z-index 2 로 두어 고리 위에 온다 */
 .ui-aspect::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: var(--photo-ring); pointer-events: none; z-index: 1; }
+/* 그림 칸 아래 캡션(figure > .ui-aspect + figcaption)은 space-8 띄운다. 붙어 있으면 다음 칸의 위쪽 이름처럼 읽힌다 */
+.ui-aspect + figcaption { margin-top: var(--space-8); }
 
 /* ── avatar.css ── */
 /* Avatar */
@@ -1445,11 +1454,9 @@ a.ui-avatar { text-decoration: none; }
 .ui-blockquote__body > p + p { margin-top: var(--space-8); }
 .ui-blockquote__cite { grid-column: 2; grid-row: 2; margin: 0; font: var(--type-caption); color: var(--text-3); font-style: normal; }
 
-/* 강조 인용: 기호가 위로 올라가고 본문은 제목 크기 */
-.ui-blockquote--pull { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-12); }
-.ui-blockquote--pull .ui-blockquote__mark { grid-column: 1; grid-row: 1; }
-.ui-blockquote--pull .ui-blockquote__body { grid-column: 1; grid-row: 2; font: var(--type-heading-3); letter-spacing: -0.01em; text-wrap: balance; }
-.ui-blockquote--pull .ui-blockquote__cite { grid-column: 1; grid-row: 3; }
+/* 강조 인용: 기본 인용과 같은 두 칸(기호 | 본문)에 본문만 제목 크기다. 기호를 따로 한 줄에 올리면 기호가 내용과 떨어져 홀로 뜨고,
+   본문 시작선이 다른 인용(기호 오른쪽)과 갈린다. 줄바꿈은 balance 가 아니라 pretty 다: 좁은 폭에서 두 줄을 억지로 같은 길이로 맞춰 오른쪽이 비지 않게 한다 */
+.ui-blockquote--pull .ui-blockquote__body { font: var(--type-heading-3); letter-spacing: -0.01em; text-wrap: pretty; }
 
 /* ── bottom-sheet.css ── */
 /* BottomSheet */
@@ -2028,7 +2035,8 @@ button.ui-card { inline-size: 100%; font: inherit; text-align: start; }
 .ui-chat__avatar > .ui-avatar { --_s: 28px; }
 .ui-chat__head { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--space-4) var(--space-8); min-width: 0; }
 .ui-chat__author { font: 600 var(--type-body-sm-size)/var(--type-body-sm-line) var(--font-sans); color: var(--text); }
-.ui-chat__time { font: 500 var(--type-caption-size)/var(--type-caption-line) var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text-3); }
+/* 시각은 본문 글꼴에 자릿수 맞춤(tabular-nums)이다. 고정폭 글꼴은 이름·말풍선 산세리프 사이에서 튄다 */
+.ui-chat__time { font: 500 var(--type-caption-size)/var(--type-caption-line) var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-3); }
 .ui-chat__text { min-width: 0; font: var(--type-body); color: var(--text); overflow-wrap: anywhere; white-space: pre-wrap; }
 .ui-chat__text > :first-child { margin-top: 0; }
 .ui-chat__text > :last-child { margin-bottom: 0; }
@@ -2371,7 +2379,8 @@ button.ui-card { inline-size: 100%; font: inherit; text-align: start; }
   font: 400 var(--type-heading-3-size)/var(--type-heading-3-line) var(--font-sans); outline: none;
 }
 .ui-command-palette__input::placeholder { color: var(--text-3); }
-.ui-command-palette__search:has(.ui-command-palette__input:focus-visible) { box-shadow: inset 0 -2px 0 var(--focus-ring); }
+/* 입력 아래 선은 평소 border 1px 그대로다. 포커스는 팔레트가 열린 동안 늘 입력에 머물러(깜박이는 커서가 보인다) 2px 링 색 선을 그으면
+   팔레트 안에서 가장 강한 요소가 될 뿐 새 정보를 주지 않는다 */
 .ui-command-palette__list { flex: 1 1 auto; min-height: 0; max-height: min(360px, 50vh); overflow-y: auto; padding: var(--space-8); overscroll-behavior: contain; }
 .ui-command-palette__list:empty { display: none; }
 .ui-command-palette__group + .ui-command-palette__group { margin-top: var(--space-4); }
@@ -2783,7 +2792,15 @@ button.ui-card { inline-size: 100%; font: inherit; text-align: start; }
 @keyframes ui-overlay-out { to { opacity: 0; } }
 @media (max-width: 480px) {
   .ui-overlay--sheet { place-items: end stretch; padding: 0; }
-  .ui-overlay--sheet .ui-dialog { width: 100%; border-radius: var(--radius-xl) var(--radius-xl) 0 0; padding-bottom: calc(var(--space-24) + env(safe-area-inset-bottom, 0px)); }
+  .ui-overlay--sheet .ui-dialog { --_pb: calc(var(--space-24) + env(safe-area-inset-bottom, 0px)); width: 100%; border-radius: var(--radius-xl) var(--radius-xl) 0 0; padding-bottom: var(--_pb); }
+  /* 시트로 연 긴 폼: 발(취소·만들기)이 본문과 함께 화면 밖으로 밀리지 않게 시트 아래에 붙인다. BottomSheet 의 고정 바닥과 같은 모양이다.
+     sticky 는 스크롤 상자의 안쪽 여백을 뺀 자리에 붙으므로 bottom 도 -(--_pb) 로 둔다. bottom: 0 이면 발이 --_pb 만큼 떠올라
+     짧은 대화상자의 본문 마지막 줄을 덮고 발 아래에 빈 띠가 생긴다. 스크롤이 없는 대화상자에서 발은 제자리(시트 맨 아래)다 */
+  .ui-overlay--sheet .ui-dialog__foot {
+    position: sticky; bottom: calc(-1 * var(--_pb)); z-index: 1;
+    margin: 0 calc(-1 * var(--space-24)) calc(-1 * var(--_pb)); padding: var(--space-12) var(--space-24) var(--_pb);
+    border-top: 1px solid var(--border); background: var(--surface-raised);
+  }
   .ui-dialog__foot .ui-btn { flex: 1; }
 }
 /* 손가락 화면과 좁은 폭(600px 미만): 닫기 단추는 보이는 크기(control-sm)를 두고 ::after 로 누름 범위만 44×44px 로 넓힌다(Button 의 아이콘 단추와 같은 방법) */
@@ -3139,7 +3156,6 @@ textarea.ui-input { height: auto; min-height: 96px; padding: var(--space-8) var(
 /* 긴 폼: 제출 줄이 화면 아래에 붙어 따라온다 */
 .ui-form-layout__actions--sticky { position: sticky; bottom: 0; z-index: var(--z-sticky); padding-bottom: var(--space-16); background: var(--bg); }
 .ui-form-layout__summary { scroll-margin-top: var(--space-16); }
-.ui-form-layout__summary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .ui-form-layout__errors { display: grid; gap: var(--space-2); margin: 0; padding: 0 0 0 var(--space-20); font: var(--type-body); }
 .ui-form-layout__errors a { color: var(--danger-text); text-decoration: underline; text-underline-offset: 2px; border-radius: var(--radius-xs); }
 @media (hover: hover) { .ui-form-layout__errors a:hover { text-decoration-thickness: 2px; } }
@@ -3216,11 +3232,11 @@ textarea.ui-input { height: auto; min-height: 96px; padding: var(--space-8) var(
 /* 4단: 절·서랍 안의 소제목. 절 제목(regular 17px)과 서랍 제목(16px)보다 커지지 않도록 3단을 한 단계 내려 쓴다 */
 .ui-heading--4, .ui-section .ui-heading--3, .ui-drawer__body .ui-heading--3 { font: 600 var(--type-label-size)/var(--type-label-line) var(--font-sans); letter-spacing: 0; }
 /* 휴대폰 폭(599.98px 이하):
-   - display·1단·2단·3단의 좁은 폭 값은 토큰(tokens.json 의 narrow)이 준다. display 31/38, 1단 24/32, 2단 18/26 600 -0.01em, 3단 17/24.
-   - display-lg(56px)는 한 줄에 네댓 글자만 들어가므로 display 로 내린다(좁은 폭 display 값).
+   - display-lg·display·1단·2단·3단의 좁은 폭 값은 토큰(tokens.json 의 narrow)이 준다. display-lg·display 31/38, 1단 24/32, 2단 18/26 600 -0.01em, 3단 17/24.
+     display-lg(56px)는 한 줄에 네댓 글자만 들어가므로 토큰이 display 와 같은 크기로 내린다. 자간만 display 값으로 맞춘다.
    - 절·서랍 안 4단 소제목은 16/24 600 이다. 본문(좁은 폭 16px)보다 작지 않게 한다 */
 @media (max-width: 599.98px) {
-  .ui-heading--display-lg { font-size: var(--type-display-size); line-height: var(--type-display-line); letter-spacing: var(--type-display-tracking); }
+  .ui-heading--display-lg { letter-spacing: var(--type-display-tracking); }
   .ui-heading--4, .ui-section .ui-heading--3, .ui-drawer__body .ui-heading--3 { font: 600 16px/24px var(--font-sans); }
 }
 
@@ -4081,6 +4097,18 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
 .ui-popover__body { display: grid; gap: var(--space-12); font: 400 var(--type-label-size)/var(--type-label-line) var(--font-sans); color: var(--text-2); }
 .ui-popover__foot { display: flex; justify-content: flex-end; gap: var(--space-8); }
 @keyframes ui-popover-in { from { opacity: 0; scale: var(--scale-medium); } }
+
+/* 좁은 화면(600px 미만): 떠 있는 팝오버는 기준 단추 아래 줄 전체(화면 폭)에서 좌우 space-16(쪽 여백선) 안에 놓인다.
+   폭은 max-width(화면 − 32px)를 넘지 않고, 시작 맞춤은 왼쪽 여백선, 끝 맞춤(--end)은 오른쪽 여백선에 선다.
+   끝 맞춤 상자가 단추 왼쪽 남은 자리보다 넓으면 화면 왼쪽 끝(x=0)에 붙고 오른쪽만 비던 것을 막는다.
+   Popover 부품의 상자에만 건다. 날짜·시각 펼침 상자(ui-*__pop)도 ui-popover 클래스를 달지만 입력 칸 바로 아래에 붙어야 한다.
+   --top·--end 를 함께 단 상자는 위 기본 규칙(특이도 0,3,0)을 이기도록 따로 적는다 */
+@media (max-width: 599.98px) {
+  .ui-popover[popover]:not([class*="__pop"]) { position-area: block-end; position-try-fallbacks: flip-block; inset-inline: var(--space-16); justify-self: start; }
+  .ui-popover--end[popover]:not([class*="__pop"]) { justify-self: end; }
+  .ui-popover--top[popover]:not([class*="__pop"]),
+  .ui-popover--top.ui-popover--end[popover]:not([class*="__pop"]) { position-area: block-start; }
+}
 
 /* ── progress.css ── */
 /* Progress */
@@ -5033,6 +5061,9 @@ svg.ui-stat__spark path { fill: none; stroke: var(--key); stroke-width: 1.5; str
 .ui-switch:has(input:disabled) { color: var(--text-disabled); cursor: not-allowed; }
 .ui-switch input:disabled + .ui-switch__track { border-color: var(--border); }
 .ui-switch input:disabled + .ui-switch__track::after { background: var(--border-strong); }
+/* 켜진 채 꺼짐: 체크박스(check.css)와 같이 트랙을 border-strong 회색으로 흐린다. 잉크(check-fill)로 남기면 바꿀 수 있는 스위치로 보인다 */
+.ui-switch input:disabled:checked + .ui-switch__track { background: var(--border-strong); border-color: var(--border-strong); }
+.ui-switch input:disabled:checked + .ui-switch__track::after { background: var(--surface); }
 
 /* ── table-of-contents.css ── */
 /* TableOfContents — 쪽 안 목차. 넓은 폭에서는 본문 옆에 붙어 따라오는 목록이고, 지금 읽는 절의 링크에 키 색 막대가 선다.
@@ -5122,6 +5153,18 @@ svg.ui-stat__spark path { fill: none; stroke: var(--key); stroke-width: 1.5; str
 .ui-table-wrap[data-overflow-start]:not(:has(.ui-table__sticky))::before { opacity: 1; }
 /* 세로로도 스크롤: 머리(th)가 위에 붙어 따라온다. 높이는 --_max (기본 480px) */
 .ui-table-wrap--scroll { max-height: var(--_max, 480px); overflow: auto; }
+/* 아래에 행이 더 있으면 상자 아래 space-32 의 행을 흐리게 지운다. 상자 밑변에 반쯤 걸린 행이 잘린 것이 아니라 이어진다는 표시다.
+   칸 바탕이 불투명해 그림자를 깔 수 없으므로 mask 로 지운다. 틀(1px 테두리·밑변·둥근 모서리)은 지우지 않도록 그 자리만 덧칠한다 */
+.ui-table-wrap--scroll[data-overflow-bottom] {
+  mask-image:
+    linear-gradient(to bottom, #000 calc(100% - var(--space-32)), transparent),
+    linear-gradient(to right, #000 1px, transparent 1px calc(100% - 1px), #000 calc(100% - 1px)),
+    linear-gradient(#000, #000),
+    linear-gradient(to right, #000 var(--radius-lg), transparent var(--radius-lg) calc(100% - var(--radius-lg)), #000 calc(100% - var(--radius-lg)));
+  mask-size: 100% 100%, 100% 100%, 100% 1px, 100% var(--radius-lg);
+  mask-position: 0 0, 0 0, 0 100%, 0 100%;
+  mask-repeat: no-repeat;
+}
 /* 칸 선이 칸과 함께 움직이도록 separate 로 둔다(머리 고정·첫 열 고정에 필요) */
 .ui-table { width: 100%; border-collapse: separate; border-spacing: 0; font: var(--copy-cell); color: var(--text); }
 /* 열 머리(thead th·scope="col"): 옅은 바탕에 위에 붙는다. 긴 머리는 낱말 단위로 줄을 바꿔 열이 넓어지지 않게 한다(숫자 열 머리만 한 줄) */
@@ -5795,7 +5838,8 @@ html:has(.ui-overlay--drawer[open]:not([data-state="closing"]), .ui-bottom-sheet
 .ui-top-nav__actions { display: flex; align-items: center; gap: var(--space-4); flex: none; margin-left: auto; }
 /* 글자 단추(ui-btn--text)는 좌우 여백이 없어, 옆 단추와의 사이를 16(4 + 12)으로 벌린다. 막대는 감기지 않아 바깥 끝 시작선은 그대로다 */
 .ui-top-nav__actions > .ui-btn--text + *, .ui-top-nav__actions > * + .ui-btn--text { margin-inline-start: var(--space-12); }
-.ui-top-nav__avatar { display: inline-flex; padding: 0; border: 0; border-radius: var(--radius-full); background: none; cursor: pointer; }
+/* <a> 로 감싸도 프로필 원 글자가 기본 링크 색·밑줄을 받지 않게 한다 */
+.ui-top-nav__avatar { display: inline-flex; padding: 0; border: 0; border-radius: var(--radius-full); background: none; color: inherit; text-decoration: none; cursor: pointer; }
 .ui-top-nav__avatar:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 /* 햄버거 단추는 앱 틀의 메뉴 단추(ui-app-shell__menu)와 같은 40px(control-md)다 */
 .ui-top-nav .ui-top-nav__toggle { display: none; --_h: var(--control-md); width: var(--control-md); height: var(--control-md); }

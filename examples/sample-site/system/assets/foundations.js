@@ -350,8 +350,10 @@
       [H(nameCell(`font-${k}`, null, null, FAMILY_KO[k] || "")), H(`<span class="ui-text ui-text--lg" style="font-family: var(--font-${esc(k)})">가나다 한글 Armatura 0123456789</span><span class="ui-table__sub app-mono">${esc(data.type.families[k])}</span>`)]), { nowrap: i => i === 0 });
     const groups = data.type.groups.map((g, gi) => S.section(`s-type-${gi}`, `${esc(g.name)}`,
       (g.note ? muted(inline(g.note)) : "") + tokenTable(`${g.name} 글자 스타일`, ["스타일", { html: "견본 · 쓰임", label: "" }], g.styles.map(s => {
-        const spec = `${s.fontSize}/${s.lineHeight} · ${s.fontWeight}${s.letterSpacing ? ` · ${s.letterSpacing}` : ""}`;
-        const style = `font-family: var(--font-${g.family}); font-size: ${s.fontSize}; line-height: ${s.lineHeight}; font-weight: ${s.fontWeight}${s.letterSpacing ? `; letter-spacing: ${s.letterSpacing}` : ""}`;
+        const narrow = s.narrow ? ` · 좁은 폭 ${s.narrow.fontSize || s.fontSize}/${s.narrow.lineHeight || s.lineHeight}` : "";
+        const spec = `${s.fontSize}/${s.lineHeight} · ${s.fontWeight}${s.letterSpacing ? ` · ${s.letterSpacing}` : ""}${narrow}`;
+        /* 견본은 토큰 변수로 그린다. 599px 이하 화면에서는 토큰의 좁은 폭 값(narrow)으로 줄어, 휴대폰에서 보는 견본이 실제 크기와 같다 */
+        const style = `font-family: var(--font-${g.family}); font-size: var(--type-${s.name}-size, ${s.fontSize}); line-height: var(--type-${s.name}-line, ${s.lineHeight}); font-weight: ${s.fontWeight}${s.letterSpacing ? `; letter-spacing: ${s.letterSpacing}` : ""}`;
         /* 견본 아래에 쓰임을 둔다. 스타일 값(띄어쓰기 있음)이 이름 열에서 꺾이지 않게 이름 열은 꺾지 않는다 */
         return [H(nameCell(s.name, `type-${s.name}`, `--type-${s.name}`, `<span class="app-mono">${esc(spec)}</span>`)), H(`<span class="app-specimen" style="${esc(style)}">${esc(s.sample)}</span><span class="ui-table__sub app-type-usage">${inline(s.usage || "")}</span>`)];
       }), { cls: "app-type-table", nowrap: i => i === 0 }), { raw: true, count: g.styles.length })).join("");

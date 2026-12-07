@@ -12,7 +12,6 @@
 /* 긴 폼: 제출 줄이 화면 아래에 붙어 따라온다 */
 .ui-form-layout__actions--sticky { position: sticky; bottom: 0; z-index: var(--z-sticky); padding-bottom: var(--space-16); background: var(--bg); }
 .ui-form-layout__summary { scroll-margin-top: var(--space-16); }
-.ui-form-layout__summary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .ui-form-layout__errors { display: grid; gap: var(--space-2); margin: 0; padding: 0 0 0 var(--space-20); font: var(--type-body); }
 .ui-form-layout__errors a { color: var(--danger-text); text-decoration: underline; text-underline-offset: 2px; border-radius: var(--radius-xs); }
 @media (hover: hover) { .ui-form-layout__errors a:hover { text-decoration-thickness: 2px; } }

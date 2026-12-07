@@ -12,7 +12,8 @@
 .ui-chat__avatar > .ui-avatar { --_s: 28px; }
 .ui-chat__head { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--space-4) var(--space-8); min-width: 0; }
 .ui-chat__author { font: 600 var(--type-body-sm-size)/var(--type-body-sm-line) var(--font-sans); color: var(--text); }
-.ui-chat__time { font: 500 var(--type-caption-size)/var(--type-caption-line) var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text-3); }
+/* 시각은 본문 글꼴에 자릿수 맞춤(tabular-nums)이다. 고정폭 글꼴은 이름·말풍선 산세리프 사이에서 튄다 */
+.ui-chat__time { font: 500 var(--type-caption-size)/var(--type-caption-line) var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-3); }
 .ui-chat__text { min-width: 0; font: var(--type-body); color: var(--text); overflow-wrap: anywhere; white-space: pre-wrap; }
 .ui-chat__text > :first-child { margin-top: 0; }
 .ui-chat__text > :last-child { margin-bottom: 0; }

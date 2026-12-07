@@ -1,20 +1,34 @@
-/* ToggleButton — 켜고 끄는 단추. aria-pressed 를 바꾸고, 아이콘은 켜지면 fill 굵기로 다시 그린다.
+/* ToggleButton — 켜고 끄는 단추. aria-pressed 를 바꾸고, 모양 아이콘(별·하트·종 …)은 켜지면 fill 굵기로 다시 그린다.
+   글자·정렬 아이콘(text-italic, text-align-left …)은 fill 굵기가 속이 찬 네모라 알아볼 수 없으므로 regular 로 둔다.
+   켜짐은 단추 바탕(accent-soft)이 보여 준다. 목록 밖 아이콘을 채우려면 아이콘에 data-fill-on 을 단다.
    마크업: <button class="ui-toggle-button" aria-pressed="false"><i class="ui-icon" data-icon="text-b"></i></button>
    ToggleGroup 안의 단추는 묶음이 켜짐을 맡는다. DateRangeInput 의 미리 정한 기간 단추(data-preset)는
    DateRangeInput 이 고른 기간에 맞춰 aria-pressed 를 정하므로, 이 스크립트가 붙잡지 않는다(누름을 뒤집지 않고 ui-toggle:change 도 보내지 않는다). */
 (() => {
   const SVGNS = "http://www.w3.org/2000/svg";
+  /* 채워도 모양이 그대로 읽히는 아이콘만 켜질 때 fill 로 바꾼다 */
+  /* 아이콘 묶음(src/js/01-icons.js)에 있는 이름만 적는다. 새 모양 아이콘을 더하면 여기에도 적고, test-audit-marks.mjs 가
+     목록의 모든 아이콘이 묶음에 있고 fill 칠 면적이 75% 이하인지 본다(네모에 가까운 아이콘은 넣지 않는다) */
+  const FILL_ON = new Set(["star", "heart", "bell", "eye", "lock-simple"]);
+
+  function fillsOn(n) {
+    const opt = n.getAttribute("data-fill-on");
+    if (opt !== null) return opt !== "false";
+    return FILL_ON.has(n.getAttribute("data-icon"));
+  }
 
   function redraw(btn, weight) {
     const nodes = btn.querySelectorAll("[data-icon]");
     Array.prototype.forEach.call(nodes, n => {
-      if (n.getAttribute("data-weight") === weight) return;
+      const w = weight === "fill" && !fillsOn(n) ? "regular" : weight;
+      if (n.getAttribute("data-weight") === w) return;
       if (n.namespaceURI === SVGNS && Armatura.icon) {
         const cls = (n.getAttribute("class") || "").split(/\s+/).filter(c => c && c !== "ui-icon").join(" ");
-        const svg = Armatura.icon(n.getAttribute("data-icon"), { weight, className: cls, label: n.getAttribute("aria-label") });
+        const svg = Armatura.icon(n.getAttribute("data-icon"), { weight: w, className: cls, label: n.getAttribute("aria-label") });
+        if (svg && n.hasAttribute("data-fill-on")) svg.setAttribute("data-fill-on", n.getAttribute("data-fill-on"));
         if (svg) n.replaceWith(svg);
       } else {
-        n.setAttribute("data-weight", weight); // 아직 svg 가 되기 전이면 속성만 바꾼다
+        n.setAttribute("data-weight", w); // 아직 svg 가 되기 전이면 속성만 바꾼다
       }
     });
   }
@@ -46,6 +60,7 @@
   Armatura.toggleButton = {
     set(idOrEl, on) { const b = Armatura.byId(idOrEl); if (b) setPressed(b, !!on); },
     toggle(idOrEl) { const b = Armatura.byId(idOrEl); if (b) setPressed(b, !isOn(b)); },
-    isOn(idOrEl) { const b = Armatura.byId(idOrEl); return !!b && isOn(b); }
+    isOn(idOrEl) { const b = Armatura.byId(idOrEl); return !!b && isOn(b); },
+    fillOn: [...FILL_ON]   // 켜질 때 fill 로 바꾸는 아이콘 이름(읽기용 사본)
   };
 })();

@@ -281,13 +281,19 @@ const Armatura = (() => {
   const OVERFLOW_HINT = "그림이 넓어 옆으로 넘겨 보아야 합니다(가로 스크롤).";
   const overflowWatched = new WeakSet();
   let overflowRO = null;
+  /* 넘침으로 볼 최소 폭. 그림 오른쪽 여백·반올림 몇 px 만 넘쳐도 「옆으로 넘겨 보라」는 안내와 그림자가 켜지지 않게 한다 */
+  const OVERFLOW_SLACK = 8;
   function measureOverflow(el) {
     const max = el.scrollWidth - el.clientWidth;
     const x = Math.abs(el.scrollLeft); // 오른쪽에서 왼쪽으로 쓰는 문서에서는 scrollLeft 가 음수다
-    const start = max > 1 && x > 1;
-    const end = max > 1 && x < max - 1;
+    const start = max > OVERFLOW_SLACK && x > 1;
+    const end = max > OVERFLOW_SLACK && x < max - 1;
     if (start !== el.hasAttribute("data-overflow-start")) el.toggleAttribute("data-overflow-start", start);
     if (end !== el.hasAttribute("data-overflow-end")) el.toggleAttribute("data-overflow-end", end);
+    /* 세로: 높이를 정한 스크롤 상자(표 --scroll)는 아래에 더 있음을 알린다. 상자 끝에서 반쯤 잘린 행이 결함처럼 보이지 않게 한다 */
+    const maxY = el.scrollHeight - el.clientHeight;
+    const bottom = maxY > OVERFLOW_SLACK && el.scrollTop < maxY - 1;
+    if (bottom !== el.hasAttribute("data-overflow-bottom")) el.toggleAttribute("data-overflow-bottom", bottom);
   }
   function watchOverflow(el) {
     if (!el || overflowWatched.has(el)) return;
@@ -424,6 +430,7 @@ window.Armatura = Armatura;
       label: el.getAttribute("aria-label"),
       className: cls
     });
+    if (svg && el.hasAttribute("data-fill-on")) svg.setAttribute("data-fill-on", el.getAttribute("data-fill-on")); // ToggleButton 이 켤 때 채울지
     if (svg) el.replaceWith(svg);
   }, { selector: "i[data-icon], span[data-icon]" });
 
@@ -3478,8 +3485,14 @@ window.Armatura = Armatura;
     js: "JavaScript", javascript: "JavaScript", jsx: "JSX", ts: "TypeScript", typescript: "TypeScript", tsx: "TSX",
     css: "CSS", html: "HTML", xml: "XML", json: "JSON", py: "Python", python: "Python",
     sh: "Bash", bash: "Bash", shell: "Bash", zsh: "Bash", diff: "Diff", sql: "SQL", yaml: "YAML", yml: "YAML",
-    md: "Markdown", markdown: "Markdown", plaintext: "텍스트", text: "텍스트", txt: "텍스트"
+    md: "Markdown", markdown: "Markdown", plaintext: "텍스트", text: "텍스트", txt: "텍스트",
+    nohighlight: "텍스트", "no-highlight": "텍스트", plain: "텍스트", none: "텍스트"
   };
+  /* 목록에 없는 언어는 첫 글자만 대문자로 보인다(rust → Rust). 내부 값을 통째로 대문자로 바꿔 「NOHIGHLIGHT」처럼 새어 나오지 않게 한다 */
+  function nameOf(lang) {
+    if (!lang) return "";
+    return NAMES[lang.toLowerCase()] || lang.charAt(0).toUpperCase() + lang.slice(1);
+  }
   let uid = 0;
 
   /* 복사: 권한 창이 열린 채 답이 없는 환경에서도 1초 뒤엔 글자 선택으로 넘어간다 */
@@ -3593,7 +3606,7 @@ window.Armatura = Armatura;
     pre.tabIndex = 0;
     pre.setAttribute("role", "region");
     const file = root.getAttribute("data-file");
-    const label = root.getAttribute("data-lang-label") || NAMES[lang] || (lang ? lang.toUpperCase() : "");
+    const label = root.getAttribute("data-lang-label") || nameOf(lang);
     pre.setAttribute("aria-label", `${file || label || "코드"} 코드`);
 
     let copyBtn = null, status = null, head = null;
@@ -9165,13 +9178,16 @@ window.Armatura = Armatura;
       zoomOut.button.disabled = z <= 0.25;
       zoomIn.button.disabled = z >= 3;
     }
-    const READABLE = 0.7; // Armatura 로 그린 그림을 저절로 줄이는 한도
+    /* 저절로 줄이는 한도. 두 렌더러(Mermaid·Armatura) 모두 같다. 이보다 더 줄여야 들어가면 줄이지 않고(100%) 가로 스크롤로 보인다.
+       390 폭에서 Mermaid 그림을 61% 로 줄여 13px 상자 글자가 8px 남짓이 되던 것을 막는다(13px × 0.7 ≈ 9px).
+       0.85 로 올리면 700 폭에서 76% 로 다 보이던 그림까지 100% + 가로 스크롤이 된다 */
+    const READABLE = 0.7;
     let fitAll = was ? was.fitAll : false;   // 「화면에 맞추기」를 눌렀으면 한도 없이 맞춘다(창 크기가 바뀌어도)
     function fit(force = fitAll) {
       if (!nat) return;
       const avail = viewport.clientWidth - 2 * parseFloat(getComputedStyle(viewport).paddingLeft || 0);
       z = Math.max(0.25, Math.min(1, avail > 0 ? avail / nat.w : 1));
-      if (!force && own === "armatura" && z < READABLE) z = 1;
+      if (!force && z < READABLE) z = 1;
       apply();
     }
     function zoomBy(d) { auto = false; fitAll = false; z = Math.min(3, Math.max(0.25, Math.round((z + d) * 100) / 100)); apply(); }
@@ -12547,23 +12563,37 @@ window.Armatura = Armatura;
 })();
 
 /* ── toggle-button.js ── */
-/* ToggleButton — 켜고 끄는 단추. aria-pressed 를 바꾸고, 아이콘은 켜지면 fill 굵기로 다시 그린다.
+/* ToggleButton — 켜고 끄는 단추. aria-pressed 를 바꾸고, 모양 아이콘(별·하트·종 …)은 켜지면 fill 굵기로 다시 그린다.
+   글자·정렬 아이콘(text-italic, text-align-left …)은 fill 굵기가 속이 찬 네모라 알아볼 수 없으므로 regular 로 둔다.
+   켜짐은 단추 바탕(accent-soft)이 보여 준다. 목록 밖 아이콘을 채우려면 아이콘에 data-fill-on 을 단다.
    마크업: <button class="ui-toggle-button" aria-pressed="false"><i class="ui-icon" data-icon="text-b"></i></button>
    ToggleGroup 안의 단추는 묶음이 켜짐을 맡는다. DateRangeInput 의 미리 정한 기간 단추(data-preset)는
    DateRangeInput 이 고른 기간에 맞춰 aria-pressed 를 정하므로, 이 스크립트가 붙잡지 않는다(누름을 뒤집지 않고 ui-toggle:change 도 보내지 않는다). */
 (() => {
   const SVGNS = "http://www.w3.org/2000/svg";
+  /* 채워도 모양이 그대로 읽히는 아이콘만 켜질 때 fill 로 바꾼다 */
+  /* 아이콘 묶음(src/js/01-icons.js)에 있는 이름만 적는다. 새 모양 아이콘을 더하면 여기에도 적고, test-audit-marks.mjs 가
+     목록의 모든 아이콘이 묶음에 있고 fill 칠 면적이 75% 이하인지 본다(네모에 가까운 아이콘은 넣지 않는다) */
+  const FILL_ON = new Set(["star", "heart", "bell", "eye", "lock-simple"]);
+
+  function fillsOn(n) {
+    const opt = n.getAttribute("data-fill-on");
+    if (opt !== null) return opt !== "false";
+    return FILL_ON.has(n.getAttribute("data-icon"));
+  }
 
   function redraw(btn, weight) {
     const nodes = btn.querySelectorAll("[data-icon]");
     Array.prototype.forEach.call(nodes, n => {
-      if (n.getAttribute("data-weight") === weight) return;
+      const w = weight === "fill" && !fillsOn(n) ? "regular" : weight;
+      if (n.getAttribute("data-weight") === w) return;
       if (n.namespaceURI === SVGNS && Armatura.icon) {
         const cls = (n.getAttribute("class") || "").split(/\s+/).filter(c => c && c !== "ui-icon").join(" ");
-        const svg = Armatura.icon(n.getAttribute("data-icon"), { weight, className: cls, label: n.getAttribute("aria-label") });
+        const svg = Armatura.icon(n.getAttribute("data-icon"), { weight: w, className: cls, label: n.getAttribute("aria-label") });
+        if (svg && n.hasAttribute("data-fill-on")) svg.setAttribute("data-fill-on", n.getAttribute("data-fill-on"));
         if (svg) n.replaceWith(svg);
       } else {
-        n.setAttribute("data-weight", weight); // 아직 svg 가 되기 전이면 속성만 바꾼다
+        n.setAttribute("data-weight", w); // 아직 svg 가 되기 전이면 속성만 바꾼다
       }
     });
   }
@@ -12595,7 +12625,8 @@ window.Armatura = Armatura;
   Armatura.toggleButton = {
     set(idOrEl, on) { const b = Armatura.byId(idOrEl); if (b) setPressed(b, !!on); },
     toggle(idOrEl) { const b = Armatura.byId(idOrEl); if (b) setPressed(b, !isOn(b)); },
-    isOn(idOrEl) { const b = Armatura.byId(idOrEl); return !!b && isOn(b); }
+    isOn(idOrEl) { const b = Armatura.byId(idOrEl); return !!b && isOn(b); },
+    fillOn: [...FILL_ON]   // 켜질 때 fill 로 바꾸는 아이콘 이름(읽기용 사본)
   };
 })();
 

@@ -32,6 +32,7 @@
 이미지와 동영상은 상자를 채우고 `object-fit: cover`로 가장자리가 잘린다. 빈 자리에는 `surface-sunken` 바탕과 Image 아이콘을 쓴다. 실제 이미지 URL은 소비자가 제공한다. preview는 외부 이미지를 불러오지 않고 네 비율의 자리 표시를 비교한다.
 - 안에 `img`·`video`·`picture`를 바로 두면 칸을 꽉 채운다(`picture > img`는 `object-fit: cover`).
 - 칸 안쪽에 1px 사진 고리(`photo-ring`)를 그린다(`::after`, `z-index: 1`, 모서리는 칸을 따른다). 흰 바탕 사진이 페이지 바탕에 녹아 사라지지 않는다. 사진 위에 배지·단추를 얹으면 `z-index: 2`로 두어 고리 위에 오게 한다.
+- 칸 아래 캡션은 `<figure>` 안에서 칸 바로 뒤 `<figcaption>`으로 둔다. 칸과 캡션 사이는 `space-8`이다.
 
 ## 움직임
 

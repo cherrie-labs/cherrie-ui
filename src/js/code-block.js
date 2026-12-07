@@ -5,8 +5,14 @@
     js: "JavaScript", javascript: "JavaScript", jsx: "JSX", ts: "TypeScript", typescript: "TypeScript", tsx: "TSX",
     css: "CSS", html: "HTML", xml: "XML", json: "JSON", py: "Python", python: "Python",
     sh: "Bash", bash: "Bash", shell: "Bash", zsh: "Bash", diff: "Diff", sql: "SQL", yaml: "YAML", yml: "YAML",
-    md: "Markdown", markdown: "Markdown", plaintext: "텍스트", text: "텍스트", txt: "텍스트"
+    md: "Markdown", markdown: "Markdown", plaintext: "텍스트", text: "텍스트", txt: "텍스트",
+    nohighlight: "텍스트", "no-highlight": "텍스트", plain: "텍스트", none: "텍스트"
   };
+  /* 목록에 없는 언어는 첫 글자만 대문자로 보인다(rust → Rust). 내부 값을 통째로 대문자로 바꿔 「NOHIGHLIGHT」처럼 새어 나오지 않게 한다 */
+  function nameOf(lang) {
+    if (!lang) return "";
+    return NAMES[lang.toLowerCase()] || lang.charAt(0).toUpperCase() + lang.slice(1);
+  }
   let uid = 0;
 
   /* 복사: 권한 창이 열린 채 답이 없는 환경에서도 1초 뒤엔 글자 선택으로 넘어간다 */
@@ -120,7 +126,7 @@
     pre.tabIndex = 0;
     pre.setAttribute("role", "region");
     const file = root.getAttribute("data-file");
-    const label = root.getAttribute("data-lang-label") || NAMES[lang] || (lang ? lang.toUpperCase() : "");
+    const label = root.getAttribute("data-lang-label") || nameOf(lang);
     pre.setAttribute("aria-label", `${file || label || "코드"} 코드`);
 
     let copyBtn = null, status = null, head = null;

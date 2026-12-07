@@ -20,7 +20,7 @@
 ```
 
 - 상태는 `checked` 속성이 정한다. 클래스를 바꾸지 않는다.
-- 꺼진 상태는 `disabled`다. 손잡이와 선이 `border-strong` 쪽으로 바뀐다.
+- 꺼진 상태는 `disabled`다. 손잡이와 선이 `border-strong` 쪽으로 바뀐다. 켜진 채 꺼지면 트랙이 `border-strong` 회색 면, 손잡이가 `surface`다. 켜진 트랙의 잉크(`check-fill`)를 남기지 않는다.
 
 ## 행동
 

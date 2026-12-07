@@ -19,3 +19,6 @@
 .ui-switch:has(input:disabled) { color: var(--text-disabled); cursor: not-allowed; }
 .ui-switch input:disabled + .ui-switch__track { border-color: var(--border); }
 .ui-switch input:disabled + .ui-switch__track::after { background: var(--border-strong); }
+/* 켜진 채 꺼짐: 체크박스(check.css)와 같이 트랙을 border-strong 회색으로 흐린다. 잉크(check-fill)로 남기면 바꿀 수 있는 스위치로 보인다 */
+.ui-switch input:disabled:checked + .ui-switch__track { background: var(--border-strong); border-color: var(--border-strong); }
+.ui-switch input:disabled:checked + .ui-switch__track::after { background: var(--surface); }
