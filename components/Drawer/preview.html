@@ -22,9 +22,10 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
 <body class="ui-root">
 <div class="pv-col">
   <div class="pv-row">
-    <button type="button" class="ui-btn ui-btn--primary" data-ui-open="pv-dr-right">오른쪽 서랍 열기</button>
-    <button type="button" class="ui-btn ui-btn--secondary" data-ui-open="pv-dr-bottom">아래 시트 열기</button>
+    <button type="button" class="ui-btn ui-btn--primary" data-ui-open="pv-dr-right" data-example="오른쪽 서랍" data-example-with="pv-dr-right pv-dr-stack" data-example-note="서랍 안 단추가 두 번째 서랍(권한 설정)을 겹쳐 연다">오른쪽 서랍 열기</button>
+    <button type="button" class="ui-btn ui-btn--secondary" data-ui-open="pv-dr-bottom" data-example="아래 시트" data-example-with="pv-dr-bottom">아래 시트 열기</button>
   </div>
+  <div class="pv-col" data-example="정적 모양">
   <span class="pv-cap">정적 모양 — 오른쪽 서랍</span>
   <div class="pv-stage">
     <div class="ui-overlay ui-overlay--drawer">
@@ -34,6 +35,7 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
         <div class="ui-drawer__foot"><button type="button" class="ui-btn ui-btn--secondary">취소</button><button type="button" class="ui-btn ui-btn--primary">저장</button></div>
       </section>
     </div>
+  </div>
   </div>
 </div>
 

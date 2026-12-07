@@ -68,7 +68,14 @@
     }
     function example(o) {
       const src = `${o.src}`;
-      return `<figure class="ui-example" data-ui="example" data-src="${esc(src)}"${o.width ? ` data-width-value="${o.width}"` : ""}${o.source ? "" : ' data-code="off"'}><figcaption class="ui-example__bar"><p class="ui-example__title">${esc(o.title)}</p></figcaption>${o.source ? `<template class="ui-example__source">${o.source}</template>` : ""}</figure>`;
+      const code = o.source ? (o.open ? ' data-code="open"' : "") : ' data-code="off"';
+      return `<figure class="ui-example" data-ui="example" data-src="${esc(src)}"${o.width ? ` data-width-value="${o.width}"` : ""}${code}><figcaption class="ui-example__bar"><p class="ui-example__title">${esc(o.title)}</p></figcaption>${o.note ? `<p class="ui-example__note">${o.note}</p>` : ""}${o.source ? `<template class="ui-example__source">${o.source}</template>` : ""}</figure>`;
+    }
+    /* 예시 묶음의 한 줄 설명: 미리보기 이름표의 설명 + 그 모양을 만드는 부품 클래스·속성(코드에서 뽑았다) */
+    function exampleNote(e) {
+      const names = e.shape.classes.concat(e.shape.attrs);
+      const shape = names.length ? `이 모양을 만드는 클래스·속성: ${names.map(n => `<code class="ui-code">${esc(n)}</code>`).join(" · ")}` : "";
+      return [e.note ? md(e.note.replace(/[.。]?$/, ".")) : "", shape].filter(Boolean).join(" ");
     }
     function kbd(k) {
       const combo = /^(⌘|Ctrl|Shift)\+?(.+)$/.exec(k);
@@ -105,23 +112,25 @@
         }).join("")}</ul>`);
       }
 
-      /* 변형과 상태: README 마크업 절의 변형·상태 문장 + 미리보기의 이름표 절마다 예시 틀 하나.
+      /* 변형과 상태: README 마크업 절의 변형·상태 문장 + 미리보기의 예시 묶음(data-example)마다 예시 틀 하나.
+         틀에는 그 묶음만 남긴 미리보기(?example=<제목>), 한 줄 설명, 마크업 코드(복사 단추)가 든다. 30줄 이하 코드는 펼쳐 두고, 더 긴 코드(표 시연 등)는 접어 쪽이 길어지지 않게 한다.
          예시 틀은 iframe 이라 Tab 이 그 안 조작 요소를 모두 지난다. 처음 SHOWN 개만 바로 두고 나머지는 접힌 Accordion 안에 둔다
          (닫힌 details 안 iframe 은 불러오지도, 초점을 받지도 않는다) */
-      if (doc.variantNotes.length || doc.sections.length) {
+      if (doc.variantNotes.length || doc.examples.length) {
         const SHOWN = 4;
-        const grid = arr => `<div class="ui-grid ui-grid--auto ui-grid--top app-doc-examples" style="--_min: 420px">${arr.map(s => example({ src: `${preview}?section=${s.index}`, title: s.caption, source: s.source })).join("")}</div>`;
-        const head = doc.sections.length > SHOWN + 1 ? doc.sections.slice(0, SHOWN) : doc.sections;
-        const rest = doc.sections.slice(head.length);
+        const grid = arr => `<div class="ui-grid ui-grid--auto ui-grid--top app-doc-examples" style="--_min: 420px">${arr.map(e => example({ src: `${preview}?example=${encodeURIComponent(e.name)}`, title: e.title, source: e.source, note: exampleNote(e), open: e.source.split("\n").length <= 30 })).join("")}</div>`;
+        const head = doc.examples.length > SHOWN + 1 ? doc.examples.slice(0, SHOWN) : doc.examples;
+        const rest = doc.examples.slice(head.length);
         const more = rest.length ? `<div class="ui-accordion"><details class="ui-accordion__item"><summary class="ui-accordion__trigger"><span class="ui-accordion__title">예시 ${rest.length}개 더 보기</span><i class="ui-icon ui-accordion__icon" data-icon="caret-down"></i></summary><div class="ui-accordion__inner"><div class="ui-accordion__content">${grid(rest)}</div></div></details></div>` : "";
         add("s-variants", "변형과 상태",
           `${doc.variantNotes.length ? prose(items(doc.variantNotes)) : ""}${head.length ? grid(head) : ""}${more}`,
-          doc.sections.length ? `미리보기(${S.code("preview.html")})의 이름표 ${doc.sections.length}개를 하나씩 예시 틀에 담았습니다.${rest.length ? ` 처음 ${head.length}개만 바로 보이고 나머지는 펼쳐 봅니다.` : ""} 막대에서 테마와 폭 390을 바꾸고 코드를 펼칩니다.` : "");
+          doc.examples.length ? `미리보기(${S.code("preview.html")})의 예시 묶음 ${doc.examples.length}개를 하나씩 예시 틀에 담았습니다. 틀마다 그 묶음의 마크업과, 모양을 만드는 클래스·속성을 붙였습니다.${rest.length ? ` 처음 ${head.length}개만 바로 보이고 나머지는 펼쳐 봅니다.` : ""} 막대에서 테마와 폭 390을 바꿉니다.` : "");
       }
 
       /* 해야 할 것과 하지 말 것 */
       if (doc.do.length || doc.dont.length) {
-        const cell = (kind, arr) => arr.length ? `<figure class="ui-do-dont__item ui-do-dont__item--${kind}"><figcaption class="ui-do-dont__body"><p class="ui-do-dont__verdict"><i class="ui-icon" data-icon="${kind === "do" ? "check-circle" : "x-circle"}" data-weight="fill"></i>${kind === "do" ? "해야 할 것" : "하지 말 것"}</p><ul class="ui-do-dont__list">${arr.map(it => `<li>${md(it.text)}</li>`).join("")}</ul></figcaption></figure>` : "";
+        /* 그림 칸(__example)은 README 절의 ```html 예시 마크업이다. 목록 첫 항목을 그린다 */
+        const cell = (kind, arr) => arr.length ? `<figure class="ui-do-dont__item ui-do-dont__item--${kind}">${doc[kind + "Example"] ? `<div class="ui-do-dont__example">${doc[kind + "Example"]}</div>` : ""}<figcaption class="ui-do-dont__body"><p class="ui-do-dont__verdict"><i class="ui-icon" data-icon="${kind === "do" ? "check-circle" : "x-circle"}" data-weight="fill"></i>${kind === "do" ? "해야 할 것" : "하지 말 것"}</p><ul class="ui-do-dont__list">${arr.map(it => `<li>${md(it.text)}</li>`).join("")}</ul></figcaption></figure>` : "";
         add("s-dodont", "해야 할 것과 하지 말 것", `<div class="ui-do-dont">${cell("do", doc.do)}${cell("dont", doc.dont)}</div>`);
       }
 

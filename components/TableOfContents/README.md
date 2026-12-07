@@ -66,8 +66,29 @@ Armatura.toc.fromHeadings(toc, document.getElementById("view"));
 - 목차 이름은 절 제목 그대로 쓴다. 다른 말로 바꾸면 눌러서 간 자리에서 같은 글자를 찾지 못한다.
 - 절이 둘 이하인 쪽에는 목차를 두지 않는다. `fromHeadings`가 돌려준 수가 2 이하이면 목차를 숨긴다.
 
+```html
+<nav class="ui-toc" aria-label="이 쪽 목차" style="inline-size: 200px">
+  <p class="ui-toc__title">이 쪽 목차</p>
+  <ol class="ui-toc__list">
+    <li><a class="ui-toc__link" href="#" aria-current="true">결제 수단 바꾸기</a></li>
+    <li><a class="ui-toc__link" href="#">청구서 받기</a></li>
+  </ol>
+</nav>
+```
+
 ## 하지 말 것
 
-- 세 단계 넘게 겹치지 않는다. `h4`는 목차에 넣지 않는다.
 - 쪽 사이 링크를 섞지 않는다. 목차의 링크는 모두 같은 쪽의 `#id`다.
+- 세 단계 넘게 겹치지 않는다. `h4`는 목차에 넣지 않는다.
 - 지금 절 표시를 클래스로 따로 만들지 않는다. `aria-current`가 모양과 읽기를 함께 맡는다.
+
+```html
+<nav class="ui-toc" aria-label="이 쪽 목차" style="inline-size: 200px">
+  <p class="ui-toc__title">이 쪽 목차</p>
+  <ol class="ui-toc__list">
+    <li><a class="ui-toc__link" href="#" aria-current="true">결제 수단 바꾸기</a></li>
+    <li><a class="ui-toc__link" href="#">요금제 비교 (다른 쪽)</a></li>
+  </ol>
+</nav>
+```
+

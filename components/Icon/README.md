@@ -57,6 +57,14 @@ python3 scripts/build_bundle.py
 
 ## 하지 말 것
 
+- 이모지를 아이콘 대신 쓰지 않는다.
 - 다른 아이콘 세트를 섞지 않는다. 선 굵기와 모서리가 어긋난다.
 - 아이콘을 손으로 그리지 않는다. 없으면 Phosphor에서 들인다.
-- 이모지를 아이콘 대신 쓰지 않는다.
+
+```html
+<div class="ui-cluster ui-cluster--8">
+  <button type="button" class="ui-btn ui-btn--secondary">🗑️ 삭제</button>
+  <button type="button" class="ui-btn ui-btn--secondary">🔔 알림</button>
+</div>
+```
+

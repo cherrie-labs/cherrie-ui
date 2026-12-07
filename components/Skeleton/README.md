@@ -45,8 +45,32 @@
 - 줄 길이를 조금씩 달리해 글처럼 보이게 한다.
 - 로딩이 매우 짧을 수 있으면 약 200ms 뒤에 보인다.
 
+```html
+<div class="ui-card" aria-busy="true" style="inline-size: 240px">
+  <span class="ui-sr-only">불러오는 중</span>
+  <div class="ui-stack ui-stack--8" aria-hidden="true">
+    <span class="ui-skeleton ui-skeleton--title"></span>
+    <span class="ui-skeleton ui-skeleton--text"></span>
+    <span class="ui-skeleton ui-skeleton--text" style="inline-size: 80%"></span>
+    <span class="ui-skeleton ui-skeleton--text" style="inline-size: 55%"></span>
+  </div>
+</div>
+```
+
 ## 하지 말 것
 
+- 한 화면에 Skeleton과 스피너를 섞지 않는다.
 - 진행률 숫자를 지어내지 않는다.
 - 실패했을 때 틀을 계속 두지 않는다. 오류를 알린다.
-- 한 화면에 Skeleton과 스피너를 섞지 않는다.
+
+```html
+<div class="ui-card" aria-busy="true" style="inline-size: 240px">
+  <span class="ui-sr-only">불러오는 중</span>
+  <div class="ui-stack ui-stack--8" aria-hidden="true">
+    <span class="ui-skeleton ui-skeleton--title"></span>
+    <span class="ui-spinner ui-spinner--md"></span>
+    <span class="ui-skeleton ui-skeleton--text"></span>
+  </div>
+</div>
+```
+

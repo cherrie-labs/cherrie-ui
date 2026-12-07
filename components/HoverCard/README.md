@@ -44,7 +44,26 @@ transitions.dev 툴팁 계열이다. `duration-quick`, `scale-small`에서 1로,
 - 카드 내용은 요약이 끝이다. 자세한 것은 링크로 보낸다.
 - 터치에서도 링크가 이동할 곳을 가진다.
 
+```html
+<span class="ui-hover-card" role="dialog" aria-label="이지원 프로필 미리보기">
+  <span class="ui-hover-card__head"><span class="ui-avatar ui-avatar--xl">이</span>
+    <span class="ui-hover-card__who"><span class="ui-hover-card__name">이지원</span><span class="ui-hover-card__meta">프로덕트 디자이너</span></span></span>
+  <span class="ui-hover-card__body">디자인 시스템을 맡고 있습니다.</span>
+  <span class="ui-hover-card__foot"><a class="ui-btn ui-btn--secondary ui-btn--sm" href="#">프로필 보기</a></span>
+</span>
+```
+
 ## 하지 말 것
 
 - 카드에서만 할 수 있는 동작을 두지 않는다.
 - 카드 안에 폼이나 긴 목록을 넣지 않는다.
+
+```html
+<span class="ui-hover-card" role="dialog" aria-label="이지원 프로필 미리보기">
+  <span class="ui-hover-card__head"><span class="ui-avatar ui-avatar--xl">이</span>
+    <span class="ui-hover-card__who"><span class="ui-hover-card__name">이지원</span><span class="ui-hover-card__meta">프로덕트 디자이너</span></span></span>
+  <span class="ui-hover-card__body">디자인 시스템을 맡고 있습니다.</span>
+  <span class="ui-hover-card__foot"><button type="button" class="ui-btn ui-btn--primary ui-btn--sm">팔로우</button></span>
+</span>
+```
+

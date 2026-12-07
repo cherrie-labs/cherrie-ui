@@ -18,12 +18,12 @@
 </head>
 <body class="ui-root">
 <div class="pv-stack">
-  <div class="pv-row">
+  <div class="pv-row pv-control">
     <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="pv-texture" aria-pressed="false">질감 켜기</button>
     <span class="pv-cap" style="margin:0">범례를 누르면 계열이 꺼집니다(Shift+누름은 그 계열만 보기). 차트 위에서 좌우 방향키로도 값을 읽습니다.</span>
   </div>
 
-  <section>
+  <section data-example="묶음 막대">
     <div class="pv-cap">묶음 막대 · 세 계열 · 한국어 줄임(만·억)</div>
     <div class="ui-card">
       <div data-ui="chart" id="pv-revenue"><script type="application/json" data-chart-spec>
@@ -48,7 +48,7 @@
     </div>
   </section>
 
-  <section>
+  <section data-example="지금과 비교">
     <div class="pv-cap">지금 계열(key)과 비교 계열(회색) · 끝나지 않은 구간은 점선(partialFrom)</div>
     <div class="ui-card">
       <div data-ui="chart" id="pv-current"><script type="application/json" data-chart-spec>
@@ -66,7 +66,7 @@
     </div>
   </section>
 
-  <section>
+  <section data-example="한 계열 막대">
     <div class="pv-cap">한 계열 막대(data-1) · 이번 달만 집계 중(행의 partial: true)이라 옅고, highlight 로 그 막대 하나만 key</div>
     <div class="ui-card">
       <div data-ui="chart" id="pv-partial-bar"><script type="application/json" data-chart-spec>
@@ -80,12 +80,12 @@
     </div>
   </section>
 
-  <section>
+  <section data-example="선">
     <div class="pv-cap">선 · 두 계열 · 30일 · 영어 줄임(K) · 끝 라벨은 자리가 있을 때만</div>
     <div class="ui-card"><div id="pv-dau"></div></div>
   </section>
 
-  <section>
+  <section data-example="가로 막대 순위">
     <div class="pv-cap">가로 막대 순위 · 한 계열(범례 없음, 제목이 이름) · 값은 끝에</div>
     <div class="ui-card">
       <div data-ui="chart" id="pv-rank"><script type="application/json" data-chart-spec>
@@ -102,7 +102,7 @@
     </div>
   </section>
 
-  <section>
+  <section data-example="누적 막대">
     <div class="pv-cap">누적 막대 · 다섯 계열 + 「기타」(회색)</div>
     <div class="ui-card">
       <div data-ui="chart" id="pv-stack"><script type="application/json" data-chart-spec>
@@ -122,7 +122,7 @@
     </div>
   </section>
 
-  <section>
+  <section data-example="누적 비율 막대">
     <div class="pv-cap">누적 비율 막대 · 부분과 전체 · 가로 · 네 계열</div>
     <div class="ui-card">
       <div data-ui="chart" id="pv-share"><script type="application/json" data-chart-spec>
@@ -138,7 +138,7 @@
     </div>
   </section>
 
-  <section>
+  <section data-example="스파크라인">
     <div class="pv-cap">스파크라인 · Stat 타일 안 (축 없이 선 하나, 마지막 점)</div>
     <div class="ui-stat-group">
       <div class="ui-stat">
@@ -174,7 +174,7 @@
     </div>
   </section>
 </div>
-<div class="pv-v2-wrap" style="padding:0 0 var(--space-24)"><section class="pv-v2" style="display:grid;gap:var(--space-8);margin-top:var(--space-24);min-width:0"><p class="pv-cap" style="margin:0">상태 글자(data[].note·tone) · 막대 색은 그대로 두고 값 라벨 뒤에 「 · 예산 넘음」을 상태 글자색으로 붙인다. 이번 달은 집계 중(partial)이라 옅다</p><div class="ui-card"><div data-ui="chart" id="pv-note-bar"><script type="application/json" data-chart-spec>{"type":"bar","horizontal":true,"title":"분류별 지출","subtitle":"단위: 원","locale":"ko-KR","x":{"key":"cat","type":"category"},"series":[{"key":"amount","label":"지출"}],"y":{"format":"number","unit":"원"},"data":[{"cat":"식비","amount":212000},{"cat":"의료","amount":238000,"note":"예산 넘음","tone":"danger"},{"cat":"교통","amount":96000},{"cat":"선물","amount":50000,"note":"예산 넘음","tone":"danger","partial":true}]}</script></div></div></section></div><!-- /pv-v2 -->
+<div class="pv-v2-wrap" style="padding:0 0 var(--space-24)"><section class="pv-v2" style="display:grid;gap:var(--space-8);margin-top:var(--space-24);min-width:0" data-example="상태 글자"><p class="pv-cap" style="margin:0">상태 글자(data[].note·tone) · 막대 색은 그대로 두고 값 라벨 뒤에 「 · 예산 넘음」을 상태 글자색으로 붙인다. 이번 달은 집계 중(partial)이라 옅다</p><div class="ui-card"><div data-ui="chart" id="pv-note-bar"><script type="application/json" data-chart-spec>{"type":"bar","horizontal":true,"title":"분류별 지출","subtitle":"단위: 원","locale":"ko-KR","x":{"key":"cat","type":"category"},"series":[{"key":"amount","label":"지출"}],"y":{"format":"number","unit":"원"},"data":[{"cat":"식비","amount":212000},{"cat":"의료","amount":238000,"note":"예산 넘음","tone":"danger"},{"cat":"교통","amount":96000},{"cat":"선물","amount":50000,"note":"예산 넘음","tone":"danger","partial":true}]}</script></div></div></section></div><!-- /pv-v2 -->
 <script>
   /* 30일 활성 사용자 — 영어 화면. 값은 결정적 식으로 만든다 */
   (() => {

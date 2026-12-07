@@ -142,6 +142,13 @@ diagram-design의 색 역할을 이렇게 옮겼다.
 - 같은 표기가 한 번뿐인데 범례를 달지 않는다.
 - 한 그림에 두 가지 이야기를 담지 않는다.
 
+```html
+<svg viewBox="0 0 200 64" width="200" height="64" role="img" aria-label="브라우저 상자">
+  <rect x="8" y="8" width="184" height="48" rx="6" fill="#ffd400" stroke="#ff0000"/>
+  <text x="100" y="38" text-anchor="middle">브라우저</text>
+</svg>
+```
+
 ## 좁은 폭과 넘침
 
 - 그림이 칸보다 넓으면 더 있는 쪽 끝이 흐려지고, 그림 아래에 Mermaid와 같은 안내 「그림이 넓어 옆으로 넘겨 보아야 합니다(가로 스크롤).」(`ui-diagram__overflow-hint`)가 보인다. 안내 문단은 스크립트가 붙인다. Mermaid 안의 그림은 Mermaid 의 안내를 쓴다.

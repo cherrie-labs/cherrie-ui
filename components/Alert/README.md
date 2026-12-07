@@ -37,11 +37,35 @@
 - 알림이 가리키는 영역 바로 위에 둔다.
 - 한 화면에 같은 시점의 Alert를 둘 이하로 둔다.
 
+```html
+<div class="ui-stack ui-stack--8">
+  <div class="ui-alert ui-alert--danger" role="alert">
+    <i class="ui-icon" data-icon="warning-circle"></i>
+    <div class="ui-alert__body">
+      <div class="ui-alert__title">파일을 올리지 못했습니다</div>
+      <div class="ui-alert__text">10MB 이하인지 확인해 주세요.</div>
+    </div>
+  </div>
+  <div class="ui-field">
+    <label class="ui-field__label" for="dd-f1">첨부 파일</label>
+  <input class="ui-input" id="dd-f1" type="file">
+  </div>
+</div>
+```
+
 ## 하지 말 것
 
 - 색만으로 상태를 말하지 않는다. 아이콘과 제목이 같이 간다.
 - 동작 결과를 알리려고 Alert를 띄우지 않는다. `Toast`를 쓴다.
 - 닫기 단추를 임의로 붙이지 않는다. 사라져도 되는 내용이면 Alert가 아니다.
+
+```html
+<div class="ui-alert ui-alert--danger" role="alert">
+  <div class="ui-alert__body">
+    <div class="ui-alert__text">10MB 이하인지 확인해 주세요.</div>
+  </div>
+</div>
+```
 
 ## 좁은 폭
 

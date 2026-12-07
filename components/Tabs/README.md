@@ -53,12 +53,32 @@
 - 탭이 많아 넘치면 목록이 가로로 스크롤된다. 글자를 줄이지 않는다.
 - 개수 배지는 숫자만 넣는다.
 
+```html
+<div class="ui-tabs" style="inline-size: 300px">
+  <div class="ui-tabs__list" role="tablist" aria-label="프로젝트 보기">
+    <button type="button" class="ui-tabs__tab" role="tab" aria-selected="true">개요</button>
+    <button type="button" class="ui-tabs__tab" role="tab" aria-selected="false" tabindex="-1">작업 <span class="ui-badge ui-badge--count">12</span></button>
+    <button type="button" class="ui-tabs__tab" role="tab" aria-selected="false" tabindex="-1">파일</button>
+  </div>
+</div>
+```
+
 ## 하지 말 것
 
 - 서로 다른 층위의 화면을 탭으로 묶지 않는다.
 - 탭 안에 탭을 두지 않는다.
 - 선택 표시를 클래스로 따로 만들지 않는다. `aria-selected`가 스타일을 켠다.
 - 꺼진 탭을 `opacity`로 흐리지 않는다.
+
+```html
+<div class="ui-tabs" style="inline-size: 300px">
+  <div class="ui-tabs__list" role="tablist" aria-label="프로젝트 보기">
+    <button type="button" class="ui-tabs__tab" role="tab" aria-selected="true">개요</button>
+    <button type="button" class="ui-tabs__tab" role="tab" aria-selected="false" tabindex="-1">계정 설정</button>
+    <button type="button" class="ui-tabs__tab" role="tab" aria-selected="false" tabindex="-1">결제 내역</button>
+  </div>
+</div>
+```
 
 ## 좁은 폭과 넘침
 

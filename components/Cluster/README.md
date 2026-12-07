@@ -42,7 +42,25 @@
 - 줄이 바뀌어도 의미가 같게 자식을 서로 독립된 덩어리로 둔다.
 - 양끝 정렬 줄은 좁아져 줄이 바뀔 때 두 덩어리가 위아래로 쌓여도 읽히는지 본다.
 
+```html
+<div class="ui-cluster ui-cluster--8">
+  <span class="ui-tag">디자인</span>
+  <span class="ui-tag">개발</span>
+  <span class="ui-tag">기획</span>
+  <span class="ui-tag">운영</span>
+</div>
+```
+
 ## 하지 말 것
 
 - 줄 사이 간격과 칸 사이 간격을 따로 주려고 margin을 쓰지 않는다. 둘 다 `gap` 하나다.
 - 열이 맞아야 하는 표 모양에 쓰지 않는다.
+
+```html
+<div class="ui-cluster">
+  <span class="ui-tag" style="margin: 0 var(--space-8) var(--space-4) 0">디자인</span>
+  <span class="ui-tag" style="margin: 0 var(--space-8) var(--space-4) 0">개발</span>
+  <span class="ui-tag" style="margin: 0 var(--space-8) var(--space-4) 0">기획</span>
+</div>
+```
+

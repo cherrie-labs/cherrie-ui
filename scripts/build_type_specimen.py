@@ -52,7 +52,10 @@ def build():
             fam = st.get("family", g["family"])
             meta = f'{st["fontSize"]} / {st["lineHeight"]} · {st["fontWeight"]}' + (f' · {st["letterSpacing"]}' if "letterSpacing" in st else "")
             rows.append(
-                f'<div class="pv-row"><div class="pv-meta"><code class="pv-name">{st["name"]}</code>'
+                # 문서 사이트는 행마다 예시 틀 하나로 나눈다(data-example). 코드는 그 스타일 클래스를 건 한 줄이다
+                f'<div class="pv-row" data-example="{st["name"]}" data-example-note="{html.escape(meta + ". " + st.get("usage", ""), quote=True)}">'
+                f'<template data-example-code><p class="ui-type-{st["name"]}">{html.escape(st.get("sample", "") or KO)}</p></template>'
+                f'<div class="pv-meta"><code class="pv-name">{st["name"]}</code>'
                 f'<span class="pv-spec">{html.escape(meta)}</span></div>'
                 f'<div class="pv-samples ui-type-{st["name"]}" style="font-family: var(--font-{fam})">'
                 f'<p class="pv-ko">{KO}</p><p class="pv-sample">{html.escape(st.get("sample", ""))}</p>'

@@ -35,12 +35,28 @@
 - 첫 동작이 있으면 반드시 단추로 준다.
 - 검색 결과가 없을 때는 검색어를 바꿔 보라고 알린다.
 
+```html
+<section class="ui-empty">
+  <div class="ui-empty__mark"><i class="ui-icon" data-icon="tray"></i></div>
+  <h3 class="ui-empty__title">아직 프로젝트가 없습니다</h3>
+  <p class="ui-empty__text">프로젝트를 만들면 작업과 파일을 한곳에 모아 볼 수 있습니다.</p>
+  <div class="ui-empty__actions"><button type="button" class="ui-btn ui-btn--primary">새 프로젝트</button></div>
+</section>
+```
+
 ## 하지 말 것
 
 - 「데이터가 없습니다」처럼 이유도 다음 동작도 없는 문구로 끝내지 않는다.
 - 오류를 비었음과 같은 모양으로 그리지 않는다. 오류는 `--danger`와 다시 시도 동작을 쓴다.
 - 일러스트나 이모지로 마크를 대신하지 않는다.
 - 제목을 낫표(「」)로 시작하거나 낫표 뒤에 조사를 붙여 끝내지 않는다. 반각 낫표(`halt`)가 없는 글꼴과 브라우저에서는 `text-spacing-trim`이 듣지 않고, 가운데 정렬 제목이 반 칸 밀리거나 「」 뒤에 빈 칸이 생긴다. 사용자가 입력한 검색어는 제목 대신 본문에 넣는다.
+
+```html
+<section class="ui-empty">
+  <div class="ui-empty__mark"><i class="ui-icon" data-icon="tray"></i></div>
+  <h3 class="ui-empty__title">데이터가 없습니다</h3>
+</section>
+```
 
 ## 좁은 폭과 넘침
 

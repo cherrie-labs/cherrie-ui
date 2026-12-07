@@ -139,9 +139,25 @@
 - 계열이 많으면 데이터에서 꼬리를 「기타」(`other: true`)로 합친다.
 - 막대 차트는 0에서 시작한다. `y.min`은 선에만 먹는다.
 
+```html
+<div data-ui="chart">
+  <script type="application/json" data-chart-spec>
+    {"type":"bar","title":"월별 매출","subtitle":"단위: 만 원","locale":"ko-KR",
+     "x":{"key":"month","type":"category"},
+     "series":[{"key":"sub","label":"구독"}],
+     "data":[{"month":"1월","sub":1820},{"month":"2월","sub":1940},{"month":"3월","sub":2110}]}
+  </script>
+</div>
+```
+
 ## 하지 말 것
 
-- 한 계열 막대에 값 크기대로 색을 입히지 않는다. 길이가 이미 크기를 말한다.
 - 계열 색으로 글자를 쓰지 않는다. 노랑·청록은 글자로 읽히지 않는다.
+- 한 계열 막대에 값 크기대로 색을 입히지 않는다. 길이가 이미 크기를 말한다.
 - 값을 모든 점 위에 쓰지 않는다. 끝점·최댓값처럼 이야기가 있는 곳만 쓴다.
 - 파이·도넛·이중 축·3D를 만들지 않는다.
+
+```html
+<p style="color: var(--data-3); margin: 0">구독 매출 2,110만 원</p>
+```
+

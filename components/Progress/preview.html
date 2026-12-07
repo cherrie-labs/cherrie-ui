@@ -18,7 +18,7 @@
 </head>
 <body class="ui-root">
 <div class="pv-stack">
-  <section>
+  <section data-example="올리기 시연">
     <div class="pv-cap">시연 — 올리기 시작</div>
     <div class="pv-col">
       <div class="ui-progress-field">
@@ -31,7 +31,7 @@
       <div class="pv-row"><button type="button" class="ui-btn ui-btn--primary ui-btn--sm" id="pv-go">올리기 시작</button></div>
     </div>
   </section>
-  <section>
+  <section data-example="상태">
     <div class="pv-cap">상태 (기본 · 성공 · 주의 · 실패)</div>
     <div class="pv-col">
       <div class="ui-progress" role="progressbar" aria-label="기본" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" style="--_v:.6"><div class="ui-progress__bar"></div></div>
@@ -40,14 +40,14 @@
       <div class="ui-progress ui-progress--danger" role="progressbar" aria-label="실패" aria-valuemin="0" aria-valuemax="100" aria-valuenow="30" style="--_v:.3"><div class="ui-progress__bar"></div></div>
     </div>
   </section>
-  <section>
+  <section data-example="작은 크기 · 값을 모를 때">
     <div class="pv-cap">작은 크기 4px · 값을 모를 때</div>
     <div class="pv-col">
       <div class="ui-progress ui-progress--sm" role="progressbar" aria-label="작은 막대" aria-valuemin="0" aria-valuemax="100" aria-valuenow="45" style="--_v:.45"><div class="ui-progress__bar"></div></div>
       <div class="ui-progress ui-progress--indeterminate" role="progressbar" aria-label="불러오는 중"><div class="ui-progress__bar"></div></div>
     </div>
   </section>
-  <section>
+  <section data-example="단계 막대">
     <div class="pv-cap">단계 막대 — 3단계 중 2단계</div>
     <ol class="ui-progress-steps" aria-label="가입 단계">
       <li class="ui-progress-steps__step" data-state="done"><span class="ui-sr-only">계정 정보 완료</span></li>
@@ -55,7 +55,7 @@
       <li class="ui-progress-steps__step"><span class="ui-sr-only">알림 설정 전</span></li>
     </ol>
   </section>
-  <section>
+  <section data-example="기준 눈금">
     <div class="pv-cap">기준 눈금 — 이번 달 예산, 오늘은 60% 지점(72% 썼으니 기준보다 많이 씀)</div>
     <div class="pv-col">
       <div class="ui-progress-field">

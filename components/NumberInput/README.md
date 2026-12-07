@@ -49,11 +49,27 @@
 - 단위는 `data-unit`으로 붙이고 라벨에 반복하지 않는다.
 - 범위는 도움말에도 적는다.
 
+```html
+<div class="ui-field">
+  <label class="ui-field__label" for="dd-ni-a">결제 금액</label>
+  <div class="ui-number-input" data-ui="number-input" data-min="1000" data-max="1000000" data-step="1000" data-unit="원">
+    <input class="ui-number-input__input" id="dd-ni-a" type="text" value="25000">
+  </div>
+</div>
+```
+
 ## 하지 말 것
 
 - 단위를 입력 글자 안에 섞어 쓰지 않는다. 값은 숫자뿐이다.
 - 자릿수가 긴 식별 번호에 쓰지 않는다.
 - `type="number"`로 바꾸지 않는다. 쉼표 표시와 한글 입력기 처리가 깨진다.
+
+```html
+<div class="ui-field">
+  <label class="ui-field__label" for="dd-ni-b">결제 금액(원)</label>
+  <input class="ui-input" id="dd-ni-b" type="text" value="25,000원">
+</div>
+```
 
 ## 좁은 폭·손가락 화면
 

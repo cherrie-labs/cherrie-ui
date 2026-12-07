@@ -20,7 +20,7 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
 </head>
 <body class="ui-root">
 <div class="pv-stack pv-narrow">
-  <section class="ui-tabs" data-ui="tabs">
+  <section class="ui-tabs" data-ui="tabs" data-example="밑줄 탭">
     <div class="pv-cap">밑줄 탭 — 눌러 보세요. 방향키 · Home · End도 됩니다.</div>
     <div class="ui-tabs__list" role="tablist" aria-label="프로젝트 보기">
       <button type="button" class="ui-tabs__tab" role="tab" id="t1" aria-selected="true" aria-controls="p1">개요</button>
@@ -34,7 +34,7 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
     <div class="ui-tabs__panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>결제 정보를 확인합니다.</div>
   </section>
 
-  <section class="ui-tabs ui-tabs--segmented" data-ui="tabs" id="pv-seg">
+  <section class="ui-tabs ui-tabs--segmented" data-ui="tabs" id="pv-seg" data-example="분할 단추">
     <div class="pv-cap">분할 단추 — 흰 알약이 미끄러집니다.</div>
     <div class="ui-tabs__list" role="tablist" aria-label="기간">
       <button type="button" class="ui-tabs__tab" role="tab" id="s1" aria-selected="false" aria-controls="sp1" tabindex="-1">일</button>

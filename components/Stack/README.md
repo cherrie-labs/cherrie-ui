@@ -37,10 +37,31 @@
 - 안쪽 묶음도 `ui-stack`으로 겹쳐 쓴다.
 - 자식이 줄어들어야 하면 자식에 `min-width: 0`이 걸려 있다(자동).
 
+```html
+<div class="ui-stack ui-stack--24" style="inline-size: 240px">
+  <div class="ui-stack ui-stack--4">
+    <strong>알림 설정</strong>
+    <span class="ui-text ui-text--sm ui-text--muted">받을 알림을 고릅니다.</span>
+  </div>
+  <div class="ui-stack ui-stack--4">
+    <strong>결제 정보</strong>
+    <span class="ui-text ui-text--sm ui-text--muted">카드와 청구지를 바꿉니다.</span>
+  </div>
+</div>
+```
+
 ## 하지 말 것
 
 - 자식에 `margin-top`을 주어 간격을 만들지 않는다.
 - 가로 배치에 쓰지 않는다. `flex-direction`을 바꾸는 대신 `Cluster`를 쓴다.
+
+```html
+<div style="inline-size: 240px">
+  <strong style="display: block">알림 설정</strong>
+  <span class="ui-text ui-text--sm ui-text--muted" style="display: block; margin-top: 4px">받을 알림을 고릅니다.</span>
+  <strong style="display: block; margin-top: 24px">결제 정보</strong>
+</div>
+```
 
 ## 좁은 폭과 넘침
 

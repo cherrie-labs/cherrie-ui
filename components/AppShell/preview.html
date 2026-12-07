@@ -21,13 +21,13 @@
 </style></head>
 <body class="ui-root">
 <div class="pv-page">
-  <div class="pv-bar" role="group" aria-label="미리보기 폭">
+  <div class="pv-bar pv-control" role="group" aria-label="미리보기 폭">
     <p class="pv-cap">눌러 보기 — 앱 폭</p>
     <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-w="100%" aria-pressed="true">넓게</button>
     <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-w="860px" aria-pressed="false">중간(아이콘 사이드바)</button>
     <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-w="390px" aria-pressed="false">휴대폰(서랍)</button>
   </div>
-  <div class="pv-device" id="as-device">
+  <div class="pv-device" id="as-device" data-example="레일 사이드바와 서랍" data-example-note="상자 폭 1024px 이상은 사이드바, 768px 이상 1024px 미만은 아이콘 막대(--rail), 그보다 좁으면 메뉴 단추가 여는 서랍이다">
     <div class="ui-app-shell ui-app-shell--rail" data-ui="app-shell">
       <a class="ui-app-shell__skip" href="#as-main">본문으로 건너뛰기</a>
       <div class="ui-app-shell__grid">

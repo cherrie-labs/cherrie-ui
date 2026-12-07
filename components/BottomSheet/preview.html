@@ -22,11 +22,11 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
 </style>
 </head>
 <body class="ui-root">
-<div class="pv-cap" style="text-align:center">손잡이를 끌어 올리면 전체, 내리면 닫힙니다. 손잡이를 누르면 높이가 바뀝니다. 창을 768px 이상으로 넓히면 「보기 설정」은 가운데 상자가 됩니다.</div>
+<div class="pv-cap pv-control" style="text-align:center">손잡이를 끌어 올리면 전체, 내리면 닫힙니다. 손잡이를 누르면 높이가 바뀝니다. 창을 768px 이상으로 넓히면 「보기 설정」은 가운데 상자가 됩니다.</div>
 <div class="pv-stage">
   <div class="pv-body">
-    <button type="button" class="ui-btn ui-btn--primary" data-ui-open="pv-share"><i class="ui-icon" data-icon="export"></i>공유하기</button>
-    <button type="button" class="ui-btn ui-btn--secondary" data-ui-open="pv-view">보기 설정</button>
+    <button type="button" class="ui-btn ui-btn--primary" data-ui-open="pv-share" data-example="반 높이 시트" data-example-with="pv-share" data-example-note="data-snap=&quot;half&quot; 로 화면 반 높이에서 열린다. 손잡이를 끌어 올리면 전체, 내리면 닫힌다"><i class="ui-icon" data-icon="export"></i>공유하기</button>
+    <button type="button" class="ui-btn ui-btn--secondary" data-ui-open="pv-view" data-example="넓은 화면은 가운데 상자" data-example-with="pv-view" data-example-note="--adaptive 는 768px 이상에서 가운데 상자로 열린다">보기 설정</button>
     <div class="pv-out" id="pv-out" aria-live="polite">고른 곳이 여기에 표시됩니다.</div>
   </div>
 

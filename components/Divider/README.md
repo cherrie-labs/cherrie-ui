@@ -35,10 +35,28 @@
 
 ## 해야 할 것
 
-- 의미 있는 구분이면 `role="separator"`를 단다. 장식이면 `hr` 대신 `role="presentation"`이나 `aria-hidden="true"`를 쓴다.
 - 선 위아래 간격은 부모의 `gap`(`Stack`)이 준다.
+- 의미 있는 구분이면 `role="separator"`를 단다. 장식이면 `hr` 대신 `role="presentation"`이나 `aria-hidden="true"`를 쓴다.
+
+```html
+<div class="ui-stack ui-stack--12" style="inline-size: 240px">
+  <span>이름 · 이메일</span>
+  <span>연락처</span>
+  <hr class="ui-divider">
+  <span>결제 정보</span>
+</div>
+```
 
 ## 하지 말 것
 
-- 선을 색 띠나 두꺼운 줄로 꾸미지 않는다.
 - 모든 항목 사이에 선을 긋지 않는다. 간격으로 충분하면 선을 쓰지 않는다.
+- 선을 색 띠나 두꺼운 줄로 꾸미지 않는다.
+
+```html
+<div class="ui-stack ui-stack--8" style="inline-size: 240px">
+  <span>이름</span><hr class="ui-divider">
+  <span>이메일</span><hr class="ui-divider">
+  <span>연락처</span><hr class="ui-divider">
+</div>
+```
+

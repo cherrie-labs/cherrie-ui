@@ -20,7 +20,7 @@
 <body class="ui-root">
 <form class="pv-stack" onsubmit="return false">
 
-  <div class="pv-set">
+  <div class="pv-set" data-example="예약일">
     <span class="pv-cap">눌러 보기 — 직접 입력(2026. 10. 24. 처럼 써도 됨)하거나 달력 단추로 고른다</span>
     <div class="ui-field ui-date-input" id="di-book" data-ui="date-input" data-name="visit_date" data-quick="today,tomorrow" data-required>
       <label class="ui-field__label" for="di-book-in">예약일</label>
@@ -31,20 +31,20 @@
   </div>
 
   <div class="pv-grid">
-    <div class="ui-field ui-date-input" id="di-long" data-ui="date-input" data-value="2026-10-17" data-format="long" data-week-start="1">
+    <div class="ui-field ui-date-input" id="di-long" data-ui="date-input" data-value="2026-10-17" data-format="long" data-week-start="1" data-example="긴 표시 꼴">
       <label class="ui-field__label" for="di-long-in">긴 표시 꼴</label>
       <input class="ui-input" id="di-long-in">
     </div>
-    <div class="ui-field ui-date-input" id="di-err" data-ui="date-input">
+    <div class="ui-field ui-date-input" id="di-err" data-ui="date-input" data-example="오류" data-example-note="잘못된 값(2026-13-45)을 넣고 Armatura.dateInput.get(id).validate() 를 부르면 오류 문구가 붙는다">
       <label class="ui-field__label" for="di-err-in">시작일</label>
       <input class="ui-input" id="di-err-in" placeholder="YYYY-MM-DD">
     </div>
-    <div class="ui-field ui-date-input" data-ui="date-input" data-value="2026-10-17">
+    <div class="ui-field ui-date-input" data-ui="date-input" data-value="2026-10-17" data-example="꺼짐">
       <label class="ui-field__label" for="di-dis-in">꺼짐</label>
       <input class="ui-input" id="di-dis-in" disabled>
       <div class="ui-field__help">계약이 확정되어 바꿀 수 없습니다.</div>
     </div>
-    <div class="ui-field ui-date-input" data-ui="date-input" data-value="2026-10-17">
+    <div class="ui-field ui-date-input" data-ui="date-input" data-value="2026-10-17" data-example="읽기 전용">
       <label class="ui-field__label" for="di-ro-in">읽기 전용</label>
       <input class="ui-input" id="di-ro-in" readonly>
     </div>

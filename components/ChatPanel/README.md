@@ -55,3 +55,11 @@
 - 한 화면에 떠 있는 창을 둘 이상 두지 않는다.
 - 창이 열린다고 화면을 막지 않는다. 막아야 하는 일이면 `Dialog`다.
 - 오른쪽 상세 서랍과 겹치게 두지 않는다. 서랍이 열려 있으면 소비자가 창을 서랍 왼쪽으로 옮긴다(`right` 값).
+
+```html
+<div class="ui-cluster ui-cluster--8">
+  <button type="button" class="ui-chat-launcher" aria-expanded="false">물어보기</button>
+  <button type="button" class="ui-chat-launcher" aria-expanded="false">고객 상담</button>
+</div>
+```
+

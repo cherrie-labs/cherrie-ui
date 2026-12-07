@@ -44,10 +44,26 @@
 - 단추 사이 간격은 `gap`이 준다. 묶음 안에 margin을 따로 주지 않는다.
 - 아이콘 단추에는 모두 `aria-label`을 단다.
 
+```html
+<div class="ui-toggle-group" role="radiogroup" aria-label="글자 정렬">
+  <button type="button" class="ui-toggle-button ui-toggle-button--icon" role="radio" aria-checked="true" aria-label="왼쪽 정렬"><i class="ui-icon" data-icon="text-align-left"></i></button>
+  <button type="button" class="ui-toggle-button ui-toggle-button--icon" role="radio" aria-checked="false" aria-label="가운데 정렬"><i class="ui-icon" data-icon="text-align-center"></i></button>
+  <button type="button" class="ui-toggle-button ui-toggle-button--icon" role="radio" aria-checked="false" aria-label="오른쪽 정렬"><i class="ui-icon" data-icon="text-align-right"></i></button>
+</div>
+```
+
 ## 하지 말 것
 
 - 서로 영향을 주는 선택지를 `multiple`로 만들지 않는다.
 - 단추가 여섯을 넘으면 `Select`나 `Menu`로 바꾼다.
+
+```html
+<div class="ui-toggle-group" role="radiogroup" aria-label="글자 정렬">
+  <button type="button" class="ui-toggle-button ui-toggle-button--icon" role="radio" aria-checked="true" aria-label="왼쪽 정렬" style="margin-inline-end: 12px"><i class="ui-icon" data-icon="text-align-left"></i></button>
+  <button type="button" class="ui-toggle-button ui-toggle-button--icon" role="radio" aria-checked="false" aria-label="가운데 정렬" style="margin-inline-end: 12px"><i class="ui-icon" data-icon="text-align-center"></i></button>
+  <button type="button" class="ui-toggle-button ui-toggle-button--icon" role="radio" aria-checked="false" aria-label="오른쪽 정렬" style="margin-inline-end: 12px"><i class="ui-icon" data-icon="text-align-right"></i></button>
+</div>
+```
 
 ## 좁은 폭·손가락 화면
 

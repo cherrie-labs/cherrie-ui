@@ -21,7 +21,7 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
 </head>
 <body class="ui-root">
 <div class="pv-col">
-  <div class="pv-set"><span class="pv-cap">상태</span>
+  <div class="pv-set" data-example="상태"><span class="pv-cap">상태</span>
     <div class="pv-row">
       <span class="ui-badge">대기</span>
       <span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>완료</span>
@@ -30,13 +30,13 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
       <span class="ui-badge ui-badge--info"><span class="ui-badge__dot"></span>안내</span>
       <span class="ui-badge ui-badge--accent"><span class="ui-badge__dot"></span>새 기능</span>
     </div></div>
-  <div class="pv-set"><span class="pv-cap">점 없이</span>
+  <div class="pv-set" data-example="점 없이"><span class="pv-cap">점 없이</span>
     <div class="pv-row">
       <span class="ui-badge ui-badge--success">게시됨</span>
       <span class="ui-badge ui-badge--danger">만료됨</span>
       <span class="ui-badge ui-badge--warning">3일 남음</span>
     </div></div>
-  <div class="pv-set"><span class="pv-cap">눌러 보기 — 숫자가 올라갈 때마다 배지가 튀어나옵니다</span>
+  <div class="pv-set" data-example="숫자 바뀜"><span class="pv-cap">눌러 보기 — 숫자가 올라갈 때마다 배지가 튀어나옵니다</span>
     <div class="pv-row">
       <button type="button" class="ui-btn ui-btn--secondary" id="pv-notify">알림 받기</button>
       <span class="pv-bell">
@@ -44,13 +44,13 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
         <span class="ui-badge ui-badge--count pv-bell__n" id="pv-count" aria-label="읽지 않은 알림 3개">3</span>
       </span>
     </div></div>
-  <div class="pv-set"><span class="pv-cap">개수</span>
+  <div class="pv-set" data-example="개수"><span class="pv-cap">개수</span>
     <div class="pv-row">
       <span class="ui-badge ui-badge--count" aria-label="읽지 않은 알림 3개">3</span>
       <span class="ui-badge ui-badge--count" aria-label="읽지 않은 알림 128개">128</span>
       <span class="pv-cap">받은 알림</span><span class="ui-badge ui-badge--count" aria-label="읽지 않은 알림 12개">12</span>
     </div></div>
-  <div class="pv-set"><span class="pv-cap">옅은 변형(--subtle) — 회색 바탕, 점만 상태색</span>
+  <div class="pv-set" data-example="옅은 변형"><span class="pv-cap">옅은 변형(--subtle) — 회색 바탕, 점만 상태색</span>
     <div class="pv-row">
       <span class="ui-badge ui-badge--success ui-badge--subtle"><span class="ui-badge__dot"></span>완료</span>
       <span class="ui-badge ui-badge--warning ui-badge--subtle"><span class="ui-badge__dot"></span>검토 필요</span>
@@ -60,7 +60,7 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
     </div></div>
 </div>
 
-<div class="pv-v2-wrap" style="padding:0 0 var(--space-24)"><section class="pv-v2" style="display:grid;gap:var(--space-8);margin-top:var(--space-24);min-width:0"><p class="pv-cap" style="margin:0">아이콘 단추 위 건수 · 단추 안 마지막에 넣으면 16px 배지가 아이콘 오른쪽 위 모서리에만 겹친다. 누를 자리는 단추 그대로(40px, 손가락 화면 44px)</p><div style="display:flex;gap:var(--space-8)"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="알림, 읽지 않은 알림 3개"><i class="ui-icon" data-icon="bell"></i><span class="ui-badge ui-badge--count" aria-hidden="true">3</span></button><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="장바구니, 상품 12개"><i class="ui-icon" data-icon="shopping-bag"></i><span class="ui-badge ui-badge--count" aria-hidden="true">12</span></button></div></section></div><!-- /pv-v2 -->
+<div class="pv-v2-wrap" style="padding:0 0 var(--space-24)"><section class="pv-v2" style="display:grid;gap:var(--space-8);margin-top:var(--space-24);min-width:0" data-example="아이콘 단추 위 건수"><p class="pv-cap" style="margin:0">아이콘 단추 위 건수 · 단추 안 마지막에 넣으면 16px 배지가 아이콘 오른쪽 위 모서리에만 겹친다. 누를 자리는 단추 그대로(40px, 손가락 화면 44px)</p><div style="display:flex;gap:var(--space-8)"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="알림, 읽지 않은 알림 3개"><i class="ui-icon" data-icon="bell"></i><span class="ui-badge ui-badge--count" aria-hidden="true">3</span></button><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="장바구니, 상품 12개"><i class="ui-icon" data-icon="shopping-bag"></i><span class="ui-badge ui-badge--count" aria-hidden="true">12</span></button></div></section></div><!-- /pv-v2 -->
 <script>
 (() => {
   let n = 3;

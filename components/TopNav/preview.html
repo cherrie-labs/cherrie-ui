@@ -19,12 +19,12 @@
 </style></head>
 <body class="ui-root">
 <div class="pv-page">
-  <div class="pv-bar" role="group" aria-label="미리보기 폭">
+  <div class="pv-bar pv-control" role="group" aria-label="미리보기 폭">
     <p class="pv-cap">눌러 보기 — 폭, 아래로 스크롤하면 그림자가 생긴다</p>
     <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-w="100%" aria-pressed="true">넓게</button>
     <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-w="390px" aria-pressed="false">휴대폰(메뉴 단추)</button>
   </div>
-  <div class="pv-device" id="tn-device">
+  <div class="pv-device" id="tn-device" data-example="위 막대와 휴대폰 메뉴" data-example-note="767px 이하에서 링크 줄이 숨고 메뉴 단추가 휴대폰 메뉴를 연다. 아래로 스크롤하면 막대 아래에 그림자가 생긴다">
     <div class="pv-scroll">
       <header class="ui-top-nav" data-ui="top-nav">
         <div class="ui-top-nav__inner">
@@ -60,7 +60,7 @@
           </div>
         </div>
       </header>
-      <div class="pv-body">
+      <div class="pv-body pv-filler">
         <h1>홈</h1>
         <p>이 영역을 아래로 스크롤하면 위 막대 아래에 그림자가 생깁니다. 「제품」과 아바타를 눌러 메뉴를 열어 봅니다.</p>
         <div class="pv-sk"></div><div class="pv-sk"></div><div class="pv-sk"></div><div class="pv-sk"></div><div class="pv-sk"></div>

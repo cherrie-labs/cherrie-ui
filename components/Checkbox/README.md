@@ -57,12 +57,27 @@
 - 꺼져서 바꿀 수 없는 항목은 이유를 설명 글로 적는다(「보안 알림 (끌 수 없음)」).
 - 켜짐·꺼짐은 상자 안 표시(체크·가로선)도 함께 달라진다. 색만으로 말하지 않는다.
 
+```html
+<label class="ui-check">
+  <input type="checkbox" checked>
+  <span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+  <span>이메일로 알림 받기</span>
+</label>
+```
+
 ## 하지 말 것
 
 - label 없이 상자만 두지 않는다.
 - 하나만 고르는 목록에 쓰지 않는다.
 - 꺼짐을 `opacity`로 흐리지 않는다.
 - 상자 크기(18px)를 늘려 맞추지 않는다. 누를 면은 label 전체가 넓혀 준다.
+
+```html
+<div class="ui-cluster ui-cluster--8">
+  <input type="checkbox" checked aria-label="이메일로 알림 받기">
+  <span>이메일로 알림 받기</span>
+</div>
+```
 
 ## 좁은 폭·손가락 화면
 

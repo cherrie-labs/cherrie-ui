@@ -8,15 +8,16 @@
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
   .pv-page { display: grid; gap: var(--space-40); max-width: 720px; }
   .pv-cap { margin: 0 0 var(--space-12); font: 500 12px/16px var(--font-sans); color: var(--text-3); }
-  .pv-card { padding: var(--space-24); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); }
   .pv-resize { resize: horizontal; overflow: auto; max-width: 100%; min-width: 280px; width: 100%; }
   .pv-status { margin: 0; font: 400 14px/22px var(--font-sans); color: var(--success-text); }
+  .pv-dcap { margin: 0; font: 500 var(--type-caption-size)/var(--type-caption-line) var(--font-sans); color: var(--text-3); }
+  .pv-dset { display: grid; gap: var(--space-8); min-width: 0; background: var(--bg); }
 </style></head>
 <body class="ui-root">
 <div class="pv-page">
-  <section>
+  <section data-example="세로 쌓기">
     <p class="pv-cap">세로 쌓기 — 「저장」을 눌러 보면 오류 요약이 뜨고, 요약의 링크가 해당 칸으로 이동한다</p>
-    <div class="pv-card">
+    <div class="ui-card">
     <form class="ui-form-layout" data-ui="form-layout" id="fl-form" novalidate aria-label="프로필 편집">
       <div class="ui-alert ui-alert--danger ui-form-layout__summary" role="alert" tabindex="-1" hidden>
         <i class="ui-icon" data-icon="warning-circle"></i>
@@ -61,10 +62,10 @@
     </div>
   </section>
 
-  <section>
+  <section data-example="라벨 왼쪽 두 열">
     <p class="pv-cap">라벨 왼쪽 두 열 — 아래 상자의 오른쪽 아래 모서리를 끌어 폭을 줄이면 600px 미만에서 세로로 접힌다</p>
     <div class="pv-resize">
-    <div class="pv-card">
+    <div class="ui-card">
       <form class="ui-form-layout ui-form-layout--horizontal" aria-label="조직 설정">
         <div class="ui-field"><label class="ui-field__label" for="fh-org">조직 이름</label><input class="ui-input" id="fh-org" value="디자인팀"><div class="ui-field__help">멤버 모두에게 보입니다.</div></div>
         <div class="ui-field"><label class="ui-field__label" for="fh-url">주소</label><input class="ui-input" id="fh-url" placeholder="design-team"><div class="ui-field__help">영문 소문자와 숫자, 하이픈만 쓸 수 있습니다.</div></div>
@@ -105,10 +106,10 @@
 
 <!-- 밀도 세 단계: 상자에 data-density 를 달면 그 안의 부품만 바뀐다. 시연용이라 부품 의존(build_dist --pick)에 넣지 않는다 -->
 <!-- pv-demo -->
-<div class="pv-density" style="display:grid;gap:var(--space-32);padding:var(--space-32) 0 var(--space-24);min-width:0">
-  <p style="margin:0;font:500 var(--type-caption-size)/var(--type-caption-line) var(--font-sans);color:var(--text-3)">밀도 세 단계 · 묶음 사이(gap-section)·칸 사이(gap-block)·이름표와 칸 사이(gap-tight)·입력 칸 높이(control-h)가 함께 바뀐다</p>
-  <section data-density="compact" aria-label="폼 compact" style="display:grid;gap:var(--space-8);min-width:0;background:var(--bg)">
-    <p style="margin:0;font:500 var(--type-caption-size)/var(--type-caption-line) var(--font-sans);color:var(--text-3)">compact · 촘촘 — 주문 목록·관리 화면</p>
+<div class="pv-density" data-example="밀도 세 단계" style="display:grid;gap:var(--space-32);padding:var(--space-32) 0 var(--space-24);min-width:0">
+  <p class="pv-cap pv-dcap">밀도 세 단계 · 묶음 사이(gap-section)·칸 사이(gap-block)·이름표와 칸 사이(gap-tight)·입력 칸 높이(control-h)가 함께 바뀐다</p>
+  <section data-density="compact" aria-label="폼 compact" class="pv-dset">
+    <p class="pv-cap pv-dcap">compact · 촘촘 — 주문 목록·관리 화면</p>
     <form class="ui-form-layout" aria-label="프로필 편집 (compact)" onsubmit="return false">
       <fieldset class="ui-form-layout__group">
         <legend class="ui-form-layout__legend">기본 정보</legend>
@@ -135,8 +136,8 @@
       </div>
     </form>
   </section>
-  <section data-density="regular" aria-label="폼 regular" style="display:grid;gap:var(--space-8);min-width:0;background:var(--bg)">
-    <p style="margin:0;font:500 var(--type-caption-size)/var(--type-caption-line) var(--font-sans);color:var(--text-3)">regular · 보통 — 속성이 없을 때와 같다</p>
+  <section data-density="regular" aria-label="폼 regular" class="pv-dset">
+    <p class="pv-cap pv-dcap">regular · 보통 — 속성이 없을 때와 같다</p>
     <form class="ui-form-layout" aria-label="프로필 편집 (regular)" onsubmit="return false">
       <fieldset class="ui-form-layout__group">
         <legend class="ui-form-layout__legend">기본 정보</legend>
@@ -163,8 +164,8 @@
       </div>
     </form>
   </section>
-  <section data-density="spacious" aria-label="폼 spacious" style="display:grid;gap:var(--space-8);min-width:0;background:var(--bg)">
-    <p style="margin:0;font:500 var(--type-caption-size)/var(--type-caption-line) var(--font-sans);color:var(--text-3)">spacious · 여유 — 블로그·랜딩</p>
+  <section data-density="spacious" aria-label="폼 spacious" class="pv-dset">
+    <p class="pv-cap pv-dcap">spacious · 여유 — 블로그·랜딩</p>
     <form class="ui-form-layout" aria-label="프로필 편집 (spacious)" onsubmit="return false">
       <fieldset class="ui-form-layout__group">
         <legend class="ui-form-layout__legend">기본 정보</legend>

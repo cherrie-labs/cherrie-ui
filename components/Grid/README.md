@@ -37,7 +37,22 @@
 - 자식 안의 긴 글이 칸을 밀어내지 않는다(자식에 `min-width: 0`이 걸려 있다).
 - 열 수보다 칸 너비가 중요하면 자동 열을 쓴다.
 
+```html
+<div class="ui-grid ui-grid--2 ui-grid--gap-8" style="inline-size: 240px">
+  <div class="ui-card"><div class="ui-card__body ui-text ui-text--truncate">https://example.com/reports/2026/q3/summary</div></div>
+  <div class="ui-card"><div class="ui-card__body">3분기</div></div>
+</div>
+```
+
 ## 하지 말 것
 
 - 자식에 너비를 직접 주어 열을 흉내 내지 않는다.
 - 폭이 아니라 컨테이너 크기에 맞춰야 하는 틀(AppShell 안 등)에 고정 열을 믿고 쓰지 않는다. 접힘은 화면 폭 기준이다.
+
+```html
+<div style="inline-size: 240px">
+  <div class="ui-card" style="display: inline-block; inline-size: 48%"><div class="ui-card__body">1열</div></div>
+  <div class="ui-card" style="display: inline-block; inline-size: 48%"><div class="ui-card__body">2열</div></div>
+</div>
+```
+

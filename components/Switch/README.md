@@ -37,17 +37,25 @@
 
 ## 해야 할 것
 
+- 글자는 상태가 아니라 설정 이름이다(「알림 받기」). 켜짐·꺼짐은 트랙과 손잡이 위치가 말한다.
 - 글자 어디를 눌러도 바뀌게 `label`로 감싼다.
 - `role="switch"`를 단다. 화면 낭독기가 켜짐·꺼짐으로 읽는다.
-- 글자는 상태가 아니라 설정 이름이다(「알림 받기」). 켜짐·꺼짐은 트랙과 손잡이 위치가 말한다.
 - 즉시 적용됨을 사용자가 알 수 있게 필요하면 `Toast`로 결과를 알린다.
+
+```html
+<label class="ui-switch"><input type="checkbox" role="switch" checked><span class="ui-switch__track"></span><span>새 댓글 알림 받기</span></label>
+```
 
 ## 하지 말 것
 
-- 저장해야 반영되는 항목에 쓰지 않는다. 사용자는 이미 바뀐 줄 안다.
 - 글자를 「켜기」「끄기」로 뒤집지 않는다. 지금 상태인지 누르면 될 상태인지 헷갈린다.
+- 저장해야 반영되는 항목에 쓰지 않는다. 사용자는 이미 바뀐 줄 안다.
 - 꺼짐을 `opacity`로 흐리지 않는다.
 - 트랙 색만으로 상태를 말하지 않는다. 손잡이 위치가 함께 다르다.
+
+```html
+<label class="ui-switch"><input type="checkbox" role="switch"><span class="ui-switch__track"></span><span>알림 끄기</span></label>
+```
 
 ## 좁은 폭·손가락 화면
 

@@ -7847,7 +7847,8 @@ window.Armatura = Armatura;
    테마는 캔버스의 data-theme, 폭은 루트의 data-width="full|390"(기본은 속성 없음).
    넓게(full)는 읽는 쪽 틀(ui-page[data-frame="read"]) 안에서 본문 칸(680)을 벗어나 본문 + 옆 칸 묶음 끝(목차 오른쪽 끝)까지 쓰는 보기다. 읽는 쪽 틀 밖에서는 이 칸을 두지 않는다. data-src 를 주면 캔버스에 그 주소의 iframe 을 넣고
    테마를 주소의 ?theme= 로 넘긴다(components/standalone.js 가 받는다). iframe 은 폭이 실제로 390px 이 되어 @media 규칙도 바뀐다.
-   끄기: data-themes="off" · data-widths="off" · data-code="off". 처음 값: data-theme-value="light|dark", data-width-value="wide|full|390"(wide 가 기본).
+   끄기: data-themes="off" · data-widths="off" · data-code="off". 처음 값: data-theme-value="light|dark", data-width-value="wide|full|390"(wide 가 기본),
+   data-code="open"(코드를 펼친 채로 시작). 무대 아래 한 줄 설명은 <p class="ui-example__note"> 이고, 코드 칸은 그 아래에 놓인다.
    data-theme-value 가 없으면 쪽 테마(html data-theme, 없으면 운영체제 설정)를 따라가다가, 사용자가 막대에서 테마를 고르면 그 값에 머문다.
    바뀌면 ui-example:change(detail.theme, detail.width)가 오른다. */
 (() => {
@@ -7896,7 +7897,9 @@ window.Armatura = Armatura;
     const src = root.getAttribute("data-src");
     const was = kept.get(root);
     kept.delete(root);
-    const source = was ? was.source : dedent(tpl ? tpl.innerHTML : (src ? "" : unicon(canvas.innerHTML)));
+    /* innerHTML 은 값 없는 속성(data-ui-close·disabled)을 ="" 로 적는다. 손으로 쓴 꼴로 되돌린다(태그 안만) */
+    const bare = html => html.replace(/<[a-zA-Z][^<>]*>/g, tag => tag.replace(/(\s[a-zA-Z_:][-a-zA-Z0-9_:.]*)=""/g, "$1"));
+    const source = was ? was.source : dedent(bare(tpl ? tpl.innerHTML : (src ? "" : unicon(canvas.innerHTML))));
     let frame = null;
     if (src) {
       canvas.textContent = "";
@@ -7952,7 +7955,9 @@ window.Armatura = Armatura;
       /* 막대 복사가 실패하면 CopyButton 이 이 글자를 선택해 둔다(아래 onCopied 가 코드를 펼친다) */
       code.id = `${id}-source`;
       pre.appendChild(code); fig.appendChild(pre); codeBox.appendChild(fig);
-      stage.insertAdjacentElement("afterend", codeBox);
+      /* 한 줄 설명(__note)이 있으면 코드 칸은 그 아래다: 예시 → 설명 → 코드 */
+      const note = root.querySelector(":scope > .ui-example__note");
+      (note || stage).insertAdjacentElement("afterend", codeBox);
       toggle = controls.querySelector(".ui-example__toggle");
     }
 
@@ -8022,7 +8027,7 @@ window.Armatura = Armatura;
     if (frame) window.addEventListener("message", onMessage);
     apply(true);
 
-    if (was && was.codeOpen) setCode(true); // 다시 붙은 예시는 코드를 펼쳐 둔 채로 잇는다
+    if (was ? was.codeOpen : root.getAttribute("data-code") === "open") setCode(true); // data-code="open" 은 처음부터 펼친다. 다시 붙은 예시는 펼친 상태를 잇는다
     const api = {
       set(o) {
         if (o && (o.theme === "light" || o.theme === "dark")) { theme = o.theme; pinned = true; }

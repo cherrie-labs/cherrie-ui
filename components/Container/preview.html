@@ -17,11 +17,11 @@
   .pv-code { margin: 0; font: 400 13px/20px var(--font-sans); color: var(--text-2); }
 </style></head>
 <body class="ui-root">
-<div class="pv-page">
-  <div class="pv-bar">
+<div class="pv-page" data-example="본문 폭 상자" data-example-note="위 단추로 기본(1200px) · 읽는 글(ui-container--prose, 680px) · 제한 없음(ui-container--fluid)을 바꾼다">
+  <div class="pv-bar pv-control">
     <p class="pv-cap">눌러 보기 — 상자 종류</p>
     <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-kind="" aria-pressed="true">기본(1200px)</button>
-    <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-kind="prose" aria-pressed="false">읽는 글(640px)</button>
+    <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-kind="prose" aria-pressed="false">읽는 글(680px)</button>
     <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-kind="fluid" aria-pressed="false">제한 없음</button>
   </div>
   <p class="pv-code" id="ct-code">class="ui-container"</p>
@@ -29,7 +29,7 @@
     <div class="ui-container" id="ct-demo">
       <div class="pv-content">
         <h2>폭이 제한된 본문</h2>
-        <p>이 상자는 가운데에 놓이고, 좌우 여백은 휴대폰에서 16px, 768px 이상에서 24px입니다. 창 폭을 줄이거나 늘려 여백이 바뀌는지 확인합니다. 읽는 글 상자는 한 줄이 640px을 넘지 않아 긴 문장도 읽기 편합니다.</p>
+        <p>이 상자는 가운데에 놓이고, 좌우 여백은 휴대폰에서 16px, 768px 이상에서 24px입니다. 창 폭을 줄이거나 늘려 여백이 바뀌는지 확인합니다. 읽는 글 상자는 한 줄이 680px을 넘지 않아 긴 문장도 읽기 편합니다.</p>
       </div>
     </div>
   </div>

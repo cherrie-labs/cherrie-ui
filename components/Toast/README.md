@@ -54,8 +54,27 @@
 - 닫기 단추를 늘 둔다.
 - 되돌리기를 줄 때는 실제로 되돌려지는 경우에만 준다.
 
+```html
+<div class="ui-toast" role="status" style="inline-size: 300px">
+  <i class="ui-icon" data-icon="check-circle"></i>
+  <div class="ui-toast__body"><div class="ui-toast__title">저장했습니다</div></div>
+  <button type="button" class="ui-toast__close" aria-label="닫기"><i class="ui-icon" data-icon="x"></i></button>
+</div>
+```
+
 ## 하지 말 것
 
 - 읽어야만 하는 안내나 경고를 Toast에 넣지 않는다.
 - 같은 결과를 토스트 여러 개로 반복하지 않는다.
 - 토스트 안에 입력 칸이나 긴 글을 넣지 않는다.
+
+```html
+<div class="ui-toast ui-toast--danger" role="alert" style="inline-size: 300px">
+  <i class="ui-icon" data-icon="warning-circle"></i>
+  <div class="ui-toast__body">
+    <div class="ui-toast__title">계정이 내일 정지됩니다</div>
+    <div class="ui-toast__text">밀린 요금을 오늘 안에 내야 계속 쓸 수 있습니다.</div>
+  </div>
+</div>
+```
+

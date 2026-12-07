@@ -24,6 +24,7 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
 </style>
 </head>
 <body class="ui-root">
+<div data-example="파일 목록의 오른쪽 클릭 메뉴">
 <div class="pv-col">
   <span class="pv-cap">행에서 오른쪽 단추를 누르세요. 키보드는 행에 포커스한 뒤 Shift+F10 이나 메뉴 키, 터치는 0.5초 길게 누르기입니다.</span>
   <ul class="pv-files" data-ui="context-menu" data-context-menu="pv-cm" aria-label="파일 목록">
@@ -47,6 +48,7 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
   </div>
   <hr class="ui-menu__sep" role="separator">
   <button type="button" class="ui-menu__item ui-menu__item--danger" role="menuitem" data-value="delete"><i class="ui-icon" data-icon="trash"></i><span class="ui-menu__text">삭제</span></button>
+</div>
 </div>
 <script>
 document.querySelector('[data-ui~="context-menu"]').addEventListener("ui-context-menu:select", e => {

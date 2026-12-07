@@ -37,13 +37,30 @@
 
 ## 해야 할 것
 
-- 값에는 시간대 표시가 없다. 서버에서 사용자 시간대를 붙여 UTC로 저장하고, 화면에는 저장한 시간대로 다시 보인다.
 - 시간대가 사용자 기기와 다를 수 있는 일정(해외 회의)은 시간대를 따로 고르게 한다.
+- 값에는 시간대 표시가 없다. 서버에서 사용자 시간대를 붙여 UTC로 저장하고, 화면에는 저장한 시간대로 다시 보인다.
+
+```html
+<div class="ui-stack ui-stack--8">
+<div class="ui-field">
+  <label class="ui-field__label" for="dd-dt-a">회의 시작</label>
+  <input class="ui-input" id="dd-dt-a" type="text" value="2026-10-20 09:00">
+</div>
+  <div class="ui-field">
+    <label class="ui-field__label" for="dd-dt-b">시간대</label>
+    <select class="ui-select" id="dd-dt-b"><option>America/New_York</option><option>Asia/Seoul</option></select>
+  </div>
+</div>
+```
 
 ## 하지 말 것
 
 - 값에 `Z`나 오프셋을 직접 붙이지 않는다. 기기 시간대가 어긋나면 한 시간 단위로 밀린다.
 - 시간대 줄을 지우고 「한국 시간」이라 가정하지 않는다.
+
+```html
+<code class="ui-code">2026-10-20T09:00:00Z</code>
+```
 
 ## 좁은 폭·손가락 화면
 

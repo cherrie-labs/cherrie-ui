@@ -52,10 +52,34 @@
 - 오류 요약은 제출 뒤 한 번에 모아 보이고, 각 칸 아래에도 같은 문구를 남긴다.
 - 요약의 문구는 무엇이 잘못됐고 어떻게 고치는지 한 문장이다.
 
+```html
+<div class="ui-stack ui-stack--12" style="inline-size: 280px">
+  <div class="ui-alert ui-alert--danger" role="alert">
+    <i class="ui-icon" data-icon="warning-circle"></i>
+    <div class="ui-alert__body">
+      <div class="ui-alert__title">입력을 확인해 주세요</div>
+      <ul class="ui-form-layout__errors"><li><a href="#dd-fl-a">이메일을 name@example.com 처럼 입력해 주세요.</a></li></ul>
+    </div>
+  </div>
+  <div class="ui-field">
+    <label class="ui-field__label" for="dd-fl-a">이메일</label>
+    <input class="ui-input" id="dd-fl-a" type="email" value="name@" aria-invalid="true">
+    <div class="ui-field__error"><i class="ui-icon" data-icon="warning-circle"></i><span>이메일을 name@example.com 처럼 입력해 주세요.</span></div>
+  </div>
+</div>
+```
+
 ## 하지 말 것
 
-- 칸 사이 간격을 칸마다 margin으로 주지 않는다.
 - 제출 줄에 「확인」「예」 같은 단추 글자를 쓰지 않는다.
+- 칸 사이 간격을 칸마다 margin으로 주지 않는다.
+
+```html
+<div class="ui-form-layout__actions">
+  <button type="reset" class="ui-btn ui-btn--text">아니요</button>
+  <button type="submit" class="ui-btn ui-btn--primary">확인</button>
+</div>
+```
 
 ## 따라오는 제출 줄
 

@@ -20,7 +20,7 @@
 <body class="ui-root">
 
 <p class="pv-cap">앱 틀 안의 읽는 쪽 — AppShell + ui-page[data-frame="read"]. 쪽 안쪽 폭이 896px 이상이면 목차가 본문 오른쪽 48px에 붙는다</p>
-<div class="pv-device" id="pf-read">
+<div class="pv-device" id="pf-read" data-example="앱 틀 안의 읽는 쪽">
 <div class="ui-app-shell" data-ui="app-shell">
   <a class="ui-app-shell__skip" href="#pf-read-main">본문으로 건너뛰기</a>
   <div class="ui-app-shell__grid">
@@ -121,7 +121,7 @@
 </div>
 
 <p class="pv-cap">상단 막대 사이트의 한 열 쪽 — TopNav + ui-page(data-frame 없음 = content). 상표와 쪽 제목이 같은 세로선에서 시작한다</p>
-<div class="pv-frame" id="pf-content">
+<div class="pv-frame" id="pf-content" data-example="상단 막대 사이트의 한 열 쪽">
   <header class="ui-top-nav" data-ui="top-nav">
     <div class="ui-top-nav__inner">
       <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-top-nav__toggle" data-ui-open="pf-content-menu" aria-label="메뉴 열기" aria-haspopup="dialog" aria-expanded="false"><i class="ui-icon" data-icon="list"></i></button>
@@ -167,7 +167,7 @@
 </div>
 
 <p class="pv-cap">왼쪽 탐색이 있는 문서 사이트 — TopNav --full + ui-page-shell + 읽는 쪽. 탐색 항목 글자가 상표와 같은 x에서 시작한다</p>
-<div class="pv-frame" id="pf-shell">
+<div class="pv-frame" id="pf-shell" data-example="왼쪽 탐색이 있는 문서 사이트">
   <header class="ui-top-nav ui-top-nav--full" data-ui="top-nav">
     <div class="ui-top-nav__inner">
       <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-top-nav__toggle" data-ui-open="pf-shell-menu" aria-label="메뉴 열기" aria-haspopup="dialog" aria-expanded="false"><i class="ui-icon" data-icon="list"></i></button>
@@ -227,7 +227,7 @@
 </div>
 
 <p class="pv-cap">본문 뒤로 가는 옆 칸 — ui-page[data-frame="read"] + ui-page__aside--end. 넓을 때는 본문 오른쪽, 896px 보다 좁으면 목차와 달리 본문 뒤로 간다</p>
-<div class="pv-frame" id="pf-aside-end">
+<div class="pv-frame" id="pf-aside-end" data-example="본문 뒤로 가는 옆 칸">
   <header class="ui-top-nav" data-ui="top-nav">
     <div class="ui-top-nav__inner"><a class="ui-top-nav__brand" href="#">Armatura</a></div>
   </header>
@@ -260,7 +260,7 @@
 </div>
 
 <p class="pv-cap">띠 쪽 — ui-page[data-frame="bands"] + ui-band. 바탕이 같은 띠가 이어지면 둘째 띠의 위 여백을 접는다</p>
-<div class="pv-frame" id="pf-bands">
+<div class="pv-frame" id="pf-bands" data-example="띠 쪽">
   <main class="ui-page" data-frame="bands">
     <section class="ui-band" aria-labelledby="pf-b1">
       <header class="ui-page-header">
@@ -285,7 +285,7 @@
 </div>
 
 <p class="pv-cap">쪽 머리 자리 넷과 밀도 — 경로 · 제목 줄(배지 · 동작) · 설명 · 메타 줄. 520px 미만에서 동작이 설명 아래로 내려간다</p>
-<div class="pv-frame" id="pf-headers">
+<div class="pv-frame" id="pf-headers" data-example="쪽 머리 자리 넷과 밀도">
   <div class="ui-page" data-density="compact">
     <header class="ui-page-header">
       <nav class="ui-breadcrumb" aria-label="경로 (compact)"><ol class="ui-breadcrumb__list"><li class="ui-breadcrumb__item"><a class="ui-breadcrumb__link" href="#">주문</a><span class="ui-breadcrumb__sep" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span></li><li class="ui-breadcrumb__item"><span class="ui-breadcrumb__current" aria-current="page">목록</span></li></ol></nav>
@@ -319,7 +319,7 @@
 </div>
 
 <p class="pv-cap">쪽 끝의 동작 줄 — ui-page 의 마지막 ActionBar. 768px 미만에서 스크롤 상자 아래에 붙고, 끝까지 내리면 바닥글 윗선에 닿는다</p>
-<div class="pv-scroll" id="pf-actionbar">
+<div class="pv-scroll" id="pf-actionbar" data-example="쪽 끝의 동작 줄">
   <main class="ui-page">
     <header class="ui-page-header">
       <div class="ui-page-header__row"><h2 class="ui-page-header__title">새 프로젝트</h2></div>

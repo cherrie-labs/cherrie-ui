@@ -45,13 +45,27 @@
 
 ## 해야 할 것
 
-- 분할 단추의 왼쪽은 가장 흔한 동작 하나만 맡는다.
 - 한 묶음에는 같은 변형만 쓴다.
+- 분할 단추의 왼쪽은 가장 흔한 동작 하나만 맡는다.
+
+```html
+<div class="ui-button-group" role="group" aria-label="쪽 이동">
+  <button type="button" class="ui-btn ui-btn--secondary">이전</button>
+  <button type="button" class="ui-btn ui-btn--secondary">다음</button>
+</div>
+```
 
 ## 하지 말 것
 
 - 서로 반대되는 동작(취소·삭제)을 붙이지 않는다. 실수로 눌린다.
 - 한 묶음에 넷 넘게 붙이지 않는다.
+
+```html
+<div class="ui-button-group" role="group" aria-label="글 동작">
+  <button type="button" class="ui-btn ui-btn--secondary">취소</button>
+  <button type="button" class="ui-btn ui-btn--danger">삭제</button>
+</div>
+```
 
 ## 좁은 폭·손가락 화면
 

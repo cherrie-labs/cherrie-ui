@@ -42,10 +42,27 @@
 
 ## 해야 할 것
 
-- 날짜는 `YYYY-MM-DD` 문자열로 주고받는다. 표시 꼴은 제품에서 한 가지로 통일한다(`2026-10-17`, 연도가 필요 없는 기록은 `10-17`).
 - 고를 수 없는 날에는 이유를 근처 글로 알린다.
+- 날짜는 `YYYY-MM-DD` 문자열로 주고받는다. 표시 꼴은 제품에서 한 가지로 통일한다(`2026-10-17`, 연도가 필요 없는 기록은 `10-17`).
+
+```html
+<div class="ui-field">
+  <label class="ui-field__label" for="dd-f2">배송 날짜</label>
+  <input class="ui-input" id="dd-f2" type="text" value="2026-10-17">
+  <div class="ui-field__help">주말에는 배송하지 않아 고를 수 없습니다.</div>
+</div>
+```
 
 ## 하지 말 것
 
-- `Date`를 UTC 자정으로 만들어 넘기지 않는다. 달력의 날은 시간대 없는 날짜이고, 하루가 밀린다.
 - 달력만 보여 주고 키보드 입력 칸을 빼지 않는다.
+- `Date`를 UTC 자정으로 만들어 넘기지 않는다. 달력의 날은 시간대 없는 날짜이고, 하루가 밀린다.
+
+```html
+<div class="ui-field">
+  <label class="ui-field__label" for="dd-f3">배송 날짜</label>
+  <input class="ui-input" id="dd-f3" type="text" value="2026-10-17" readonly>
+  <div class="ui-field__help">달력에서만 고를 수 있습니다.</div>
+</div>
+```
+

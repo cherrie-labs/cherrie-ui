@@ -31,12 +31,23 @@
 
 ## 해야 할 것
 
-- 실제 키 이름 그대로 쓴다(`Esc`, `Enter`). 영문 키 표기는 대소문자를 키보드 글자대로 맞춘다.
 - 키 하나는 `kbd` 하나다. 조합은 `kbd`를 나란히 둔다.
+- 실제 키 이름 그대로 쓴다(`Esc`, `Enter`). 영문 키 표기는 대소문자를 키보드 글자대로 맞춘다.
 - 단축키를 알려 줄 때 무엇을 하는 단축키인지 같은 문장에 쓴다.
+
+```html
+<span class="ui-kbd-combo">
+  <kbd class="ui-kbd">Ctrl</kbd><span class="ui-kbd-combo__sep" aria-hidden="true">+</span><kbd class="ui-kbd">K</kbd>
+</span>
+```
 
 ## 하지 말 것
 
-- `ui-kbd`를 단추처럼 눌리게 만들지 않는다.
 - 「Ctrl+K」를 한 `kbd` 안에 통째로 넣지 않는다. 낭독기와 줄바꿈이 둘 다 어긋난다.
+- `ui-kbd`를 단추처럼 눌리게 만들지 않는다.
 - 장식 용도로 쓰지 않는다.
+
+```html
+<kbd class="ui-kbd">Ctrl+K</kbd>
+```
+

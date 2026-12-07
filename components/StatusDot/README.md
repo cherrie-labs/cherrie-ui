@@ -37,8 +37,22 @@
 - **색만으로 말하지 않는다.** 점은 장식이고 뜻은 늘 옆 글자가 말한다. 글자를 함께 두는 곳에서는 점에 `aria-hidden="true"`를 단다.
 - 맥박은 화면에 몇 개만 둔다.
 
+```html
+<span class="ui-status">
+  <span class="ui-status-dot ui-status-dot--success" aria-hidden="true"></span>정상 운영 중
+</span>
+```
+
 ## 하지 말 것
 
 - 상태가 아닌 분류(부서·종류)에 점 색을 쓰지 않는다. 상태로 읽힌다.
 - 끝난 것·꺼진 것에 맥박을 두지 않는다.
 - 새 색을 만들지 않는다. 더 나눠야 하면 `--hollow` 같은 모양을 더한다.
+
+```html
+<div class="ui-stack ui-stack--8">
+  <span class="ui-status"><span class="ui-status-dot ui-status-dot--success" aria-hidden="true"></span>디자인팀</span>
+  <span class="ui-status"><span class="ui-status-dot ui-status-dot--danger" aria-hidden="true"></span>개발팀</span>
+</div>
+```
+

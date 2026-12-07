@@ -47,8 +47,23 @@
 - 복사되는 글자와 보이는 글자를 같게 둔다. 보이는 이름이 `border-subtle`이면 `--border-subtle`처럼 쓰는 꼴(변수 이름)을 복사해도 되지만, 그 규칙을 쪽 안에서 하나로 맞춘다.
 - 이름 하나에 단추 하나다. 표에서는 이름 칸에만 둔다.
 
+```html
+<span class="ui-copy-text">
+  <code class="ui-code">--border-subtle</code>
+  <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--xs ui-copy" data-ui="copy" data-copy="--border-subtle" aria-label="--border-subtle 복사"></button>
+</span>
+```
+
 ## 하지 말 것
 
-- 복사 뒤에 토스트를 띄우지 않는다. 단추 옆 말풍선이 알린다(`copy.md`의 「복사」).
 - 글자 없는 단추를 이름(`aria-label`) 없이 두지 않는다.
+- 복사 뒤에 토스트를 띄우지 않는다. 단추 옆 말풍선이 알린다(`copy.md`의 「복사」).
 - 긴 문단을 이 단추로 복사하게 하지 않는다. 여러 줄은 `CodeBlock`이다.
+
+```html
+<span class="ui-copy-text">
+  <code class="ui-code">--border-subtle</code>
+  <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--xs ui-copy" data-ui="copy" data-copy="--border-subtle"></button>
+</span>
+```
+

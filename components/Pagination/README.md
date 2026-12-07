@@ -42,15 +42,26 @@
 
 ## 해야 할 것
 
-- 쪽을 바꾸면 표나 목록 영역의 스크롤을 위로 올리고, 바뀐 사실을 `aria-live` 영역에 알린다.
 - 건수는 천 단위 쉼표로 쓴다(`1,284건`).
+- 쪽을 바꾸면 표나 목록 영역의 스크롤을 위로 올리고, 바뀐 사실을 `aria-live` 영역에 알린다.
 - 전체가 한 쪽이면 묶음 자체를 숨긴다.
+
+```html
+<nav class="ui-pagination ui-pagination--compact" data-ui="pagination" data-count="1284" data-size="20" aria-label="쪽 넘김"></nav>
+```
 
 ## 하지 말 것
 
+- 끝 쪽에서 「다음」을 흐리게(`opacity`) 만들지 않고 `disabled`로 둔다.
 - 쪽 번호를 열 개 넘게 펼치지 않는다.
 - 현재 쪽을 색만으로 알리지 않는다. `aria-current`와 굵기가 함께 간다.
-- 끝 쪽에서 「다음」을 흐리게(`opacity`) 만들지 않고 `disabled`로 둔다.
+
+```html
+<div class="ui-cluster ui-cluster--8">
+  <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">이전</button>
+  <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" style="opacity: .4">다음</button>
+</div>
+```
 
 ## 좁은 폭과 넘침
 

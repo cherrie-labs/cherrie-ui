@@ -53,11 +53,65 @@
 - 현재 단계의 입력 화면 제목도 같은 말을 쓴다.
 - 상태는 색뿐 아니라 체크·번호·굵기로도 구분된다. 이 구조를 유지한다.
 
+```html
+<ol class="ui-stepper" style="inline-size: 320px">
+  <li class="ui-stepper__step" data-state="done">
+    <span class="ui-stepper__marker"><span class="ui-stepper__num" aria-hidden="true">1</span><svg class="ui-stepper__check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
+    <span class="ui-stepper__body"><span class="ui-stepper__title">계정 만들기</span></span>
+  </li>
+  <li class="ui-stepper__step" aria-current="step">
+    <span class="ui-stepper__marker"><span class="ui-stepper__num" aria-hidden="true">2</span><svg class="ui-stepper__check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
+    <span class="ui-stepper__body"><span class="ui-stepper__title">팀 초대</span></span>
+  </li>
+  <li class="ui-stepper__step">
+    <span class="ui-stepper__marker"><span class="ui-stepper__num" aria-hidden="true">3</span><svg class="ui-stepper__check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
+    <span class="ui-stepper__body"><span class="ui-stepper__title">결제</span></span>
+  </li>
+</ol>
+```
+
 ## 하지 말 것
 
 - 단계가 일곱을 넘으면 가로로 늘어놓지 않는다. 세로나 절 나누기를 쓴다.
 - 끝난 단계의 원을 눌러 이동하는 동작을 이 요소에 직접 달지 않는다.
 - 이어지는 선의 색을 상태 색(`success`)으로 바꾸지 않는다.
+
+```html
+<ol class="ui-stepper" style="inline-size: 320px">
+  <li class="ui-stepper__step" data-state="done">
+    <span class="ui-stepper__marker"><span class="ui-stepper__num" aria-hidden="true">1</span><svg class="ui-stepper__check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
+    <span class="ui-stepper__body"><span class="ui-stepper__title">약관</span></span>
+  </li>
+  <li class="ui-stepper__step" data-state="done">
+    <span class="ui-stepper__marker"><span class="ui-stepper__num" aria-hidden="true">2</span><svg class="ui-stepper__check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
+    <span class="ui-stepper__body"><span class="ui-stepper__title">계정</span></span>
+  </li>
+  <li class="ui-stepper__step" aria-current="step">
+    <span class="ui-stepper__marker"><span class="ui-stepper__num" aria-hidden="true">3</span><svg class="ui-stepper__check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
+    <span class="ui-stepper__body"><span class="ui-stepper__title">본인 확인</span></span>
+  </li>
+  <li class="ui-stepper__step">
+    <span class="ui-stepper__marker"><span class="ui-stepper__num" aria-hidden="true">4</span><svg class="ui-stepper__check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
+    <span class="ui-stepper__body"><span class="ui-stepper__title">회사</span></span>
+  </li>
+  <li class="ui-stepper__step">
+    <span class="ui-stepper__marker"><span class="ui-stepper__num" aria-hidden="true">5</span><svg class="ui-stepper__check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
+    <span class="ui-stepper__body"><span class="ui-stepper__title">팀</span></span>
+  </li>
+  <li class="ui-stepper__step">
+    <span class="ui-stepper__marker"><span class="ui-stepper__num" aria-hidden="true">6</span><svg class="ui-stepper__check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
+    <span class="ui-stepper__body"><span class="ui-stepper__title">결제</span></span>
+  </li>
+  <li class="ui-stepper__step">
+    <span class="ui-stepper__marker"><span class="ui-stepper__num" aria-hidden="true">7</span><svg class="ui-stepper__check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
+    <span class="ui-stepper__body"><span class="ui-stepper__title">알림</span></span>
+  </li>
+  <li class="ui-stepper__step">
+    <span class="ui-stepper__marker"><span class="ui-stepper__num" aria-hidden="true">8</span><svg class="ui-stepper__check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></span>
+    <span class="ui-stepper__body"><span class="ui-stepper__title">완료</span></span>
+  </li>
+</ol>
+```
 
 ## 좁은 폭과 넘침
 

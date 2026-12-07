@@ -47,8 +47,31 @@
 - 글자 없는 단추에는 `aria-label`을 달고 `Tooltip`으로 이름을 보인다.
 - 켜지는 단추는 `aria-pressed`, 하나만 고르는 묶음은 `ToggleGroup`의 `single`로 쓴다.
 
+```html
+<div class="ui-toolbar" role="toolbar" aria-label="글 서식">
+  <div class="ui-toolbar__items">
+    <div class="ui-toolbar__group">
+      <span class="ui-tooltip-anchor"><button type="button" class="ui-toggle-button ui-toggle-button--sm ui-toggle-button--icon" aria-pressed="false" aria-label="굵게"><i class="ui-icon" data-icon="text-b"></i></button><span class="ui-tooltip ui-tooltip--bottom" role="tooltip">굵게</span></span>
+      <button type="button" class="ui-toggle-button ui-toggle-button--sm ui-toggle-button--icon" aria-pressed="false" aria-label="기울임"><i class="ui-icon" data-icon="text-italic"></i></button>
+    </div>
+  </div>
+</div>
+```
+
 ## 하지 말 것
 
 - 막대 안에 입력 칸을 넣지 않는다. 방향키가 입력과 겹친다.
 - 막대 안에서 단추마다 `tabindex`를 직접 건드리지 않는다. 막대가 맡는다.
 - 접힘을 피하려고 단추의 이름(`aria-label`)을 지우지 않는다. 접힌 항목의 이름으로 쓰인다.
+
+```html
+<div class="ui-toolbar" role="toolbar" aria-label="글 서식">
+  <div class="ui-toolbar__items">
+    <div class="ui-toolbar__group">
+      <button type="button" class="ui-toggle-button ui-toggle-button--sm ui-toggle-button--icon" aria-pressed="false" aria-label="굵게"><i class="ui-icon" data-icon="text-b"></i></button>
+      <input class="ui-input ui-input--sm" type="text" aria-label="글꼴 크기" value="15" style="inline-size: 56px">
+    </div>
+  </div>
+</div>
+```
+

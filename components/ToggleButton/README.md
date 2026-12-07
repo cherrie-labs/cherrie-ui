@@ -44,11 +44,25 @@
 - 켜짐과 꺼짐이 아이콘 굵기와 바탕으로 함께 달라 보이게 둔다. 색만으로 알리지 않는다.
 - 도구 막대에서는 `ui-toggle-button--sm`과 아이콘 단추를 쓴다.
 
+```html
+<div class="ui-cluster ui-cluster--8">
+  <button type="button" class="ui-toggle-button" aria-pressed="false"><i class="ui-icon" data-icon="star"></i>즐겨찾기</button>
+  <button type="button" class="ui-toggle-button" aria-pressed="true"><i class="ui-icon" data-icon="star" data-weight="fill"></i>즐겨찾기</button>
+</div>
+```
+
 ## 하지 말 것
 
 - 글자를 켜짐에 따라 바꾸지 않는다(「켜기」↔「끄기」). `aria-pressed`가 이미 뜻을 말한다.
 - 한 번 누르고 끝나는 동작에 쓰지 않는다.
 - 꺼짐을 `opacity`로 만들지 않는다. `disabled`가 `surface-sunken`과 `text-disabled`를 입힌다.
+
+```html
+<div class="ui-cluster ui-cluster--8">
+  <button type="button" class="ui-toggle-button" aria-pressed="false"><i class="ui-icon" data-icon="star"></i>즐겨찾기 켜기</button>
+  <button type="button" class="ui-toggle-button" aria-pressed="true"><i class="ui-icon" data-icon="star" data-weight="fill"></i>즐겨찾기 끄기</button>
+</div>
+```
 
 ## 좁은 폭·손가락 화면
 

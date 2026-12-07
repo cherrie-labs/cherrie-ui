@@ -52,11 +52,38 @@
 
 ## 해야 할 것
 
-- 타일 순서를 아래 절 순서와 같게 둔다.
 - 상태 색은 절의 종류마다 하나로 고정한다. 건수에 따라 색을 바꾸지 않는다(0건은 `--empty`로만 누른다).
+- 타일 순서를 아래 절 순서와 같게 둔다.
+
+```html
+<nav class="ui-section-summary" aria-label="이 화면 요약" style="inline-size: 360px">
+  <ul class="ui-section-summary__list">
+    <li><a class="ui-section-summary__item ui-section-summary__item--danger" href="#">
+      <span class="ui-section-summary__count">3</span>
+      <span class="ui-section-summary__label">충돌·확인 요청</span>
+    </a></li>
+    <li><a class="ui-section-summary__item ui-section-summary__item--danger ui-section-summary__item--empty" href="#">
+      <span class="ui-section-summary__count">0</span>
+      <span class="ui-section-summary__label">결정과 다른 기획서</span>
+    </a></li>
+  </ul>
+</nav>
+```
 
 ## 하지 말 것
 
 - 타일에 왼쪽 색 막대나 칠한 바탕을 쓰지 않는다. 상태는 점 하나로 말한다.
 - 변화량·추이선을 넣지 않는다. 그것은 `Stat`이다.
 - 다른 화면으로 가는 링크로 쓰지 않는다. 그럴 때는 `Stat --interactive`나 `Card --interactive`다.
+
+```html
+<nav class="ui-section-summary" aria-label="이 화면 요약" style="inline-size: 360px">
+  <ul class="ui-section-summary__list">
+    <li><a class="ui-section-summary__item ui-section-summary__item--danger" href="#" style="background: var(--danger-soft); border-left: 4px solid var(--danger)">
+      <span class="ui-section-summary__count">3</span>
+      <span class="ui-section-summary__label">충돌·확인 요청</span>
+    </a></li>
+  </ul>
+</nav>
+```
+

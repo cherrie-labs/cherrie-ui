@@ -54,10 +54,34 @@
 - 거르기 칩은 고르지 않은 상태가 조용하다(글자 400·`text-2`). 동작 단추(글자 500·`text`)와 나란히 있어도 선택지와 동작이 갈린다.
 - 줄이 좁아지면 줄바꿈한다. 동작 묶음은 줄이 바뀌어도 오른쪽 끝에 남는다.
 
+```html
+<div class="ui-filter-bar" role="group" aria-label="할 일 도구">
+  <div class="ui-tag-group ui-filter-bar__group" role="group" aria-label="상태">
+    <button type="button" class="ui-tag ui-tag--filter" aria-pressed="true">전체 <span class="ui-tag__n">83</span></button>
+    <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">막힘 <span class="ui-tag__n">29</span></button>
+  </div>
+  <div class="ui-filter-bar__actions">
+    <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">내보내기</button>
+  </div>
+</div>
+```
+
 ## 하지 말 것
 
-- 동작 단추를 거르기 칩 바로 옆에 같은 간격으로 붙이지 않는다. 칩 하나처럼 읽힌다.
 - 주 단추(검정)를 이 줄에 두지 않는다. 화면의 주 동작은 화면 머리(`ui-heading-row__actions`)에 둔다.
+- 동작 단추를 거르기 칩 바로 옆에 같은 간격으로 붙이지 않는다. 칩 하나처럼 읽힌다.
+
+```html
+<div class="ui-filter-bar" role="group" aria-label="할 일 도구">
+  <div class="ui-tag-group ui-filter-bar__group" role="group" aria-label="상태">
+    <button type="button" class="ui-tag ui-tag--filter" aria-pressed="true">전체 <span class="ui-tag__n">83</span></button>
+    <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false">막힘 <span class="ui-tag__n">29</span></button>
+  </div>
+  <div class="ui-filter-bar__actions">
+    <button type="button" class="ui-btn ui-btn--primary ui-btn--sm">새 할 일</button>
+  </div>
+</div>
+```
 
 ## 칩이 많은 묶음
 

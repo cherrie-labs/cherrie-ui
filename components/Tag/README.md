@@ -39,11 +39,26 @@
 - 같은 묶음 안에서는 같은 종류의 태그만 둔다.
 - 필터 칩이 뜻하는 범위(하나만 고르는지 여럿 고르는지)를 주변 글로 알린다.
 
+```html
+<div class="ui-cluster ui-cluster--8">
+  <span class="ui-tag">디자인</span>
+  <span class="ui-tag">개발</span>
+  <span class="ui-tag">기획</span>
+</div>
+```
+
 ## 하지 말 것
 
 - 태그에 상태 색을 입히지 않는다.
 - 일반 태그를 눌러 동작하게 만들지 않는다. 누르는 것은 필터 칩이나 `Button`이다.
 - 긴 문장을 태그에 넣지 않는다.
+
+```html
+<div class="ui-cluster ui-cluster--8">
+  <span class="ui-tag" style="background: var(--success-soft); color: var(--success-text)">디자인</span>
+  <span class="ui-tag" style="background: var(--danger-soft); color: var(--danger-text)">개발</span>
+</div>
+```
 
 ## 좁은 폭·손가락 화면
 

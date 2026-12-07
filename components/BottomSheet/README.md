@@ -44,10 +44,31 @@
 - 끌기를 못 하는 사용자를 위해 닫기 단추를 둔다.
 - 긴 목록은 본문에서 스크롤되게 둔다.
 
+```html
+<section class="ui-bottom-sheet__panel" aria-label="공유하기">
+  <div class="ui-bottom-sheet__head">
+    <h2 class="ui-bottom-sheet__title">공유하기</h2>
+    <button type="button" class="ui-bottom-sheet__close" aria-label="닫기"><i class="ui-icon" data-icon="x"></i></button>
+  </div>
+  <div class="ui-bottom-sheet__body">링크 복사 · 메일 · 메시지</div>
+</section>
+```
+
 ## 하지 말 것
 
 - 시트 위에 시트를 쌓지 않는다.
 - 본문 안 가로 스크롤 영역을 `data-no-drag` 없이 두지 않는다. 시트 끌기와 겹친다.
+
+```html
+<div class="ui-stack ui-stack--8">
+  <section class="ui-bottom-sheet__panel" aria-label="공유하기">
+    <div class="ui-bottom-sheet__head"><h2 class="ui-bottom-sheet__title">공유하기</h2></div>
+  </section>
+  <section class="ui-bottom-sheet__panel" aria-label="받는 사람 고르기">
+    <div class="ui-bottom-sheet__head"><h2 class="ui-bottom-sheet__title">받는 사람 고르기</h2></div>
+  </section>
+</div>
+```
 
 ## 좁은 폭과 넘침
 

@@ -18,7 +18,7 @@
 </head>
 <body class="ui-root">
 <div class="pv-stack">
-  <section>
+  <section data-example="꺼짐 · 켜짐 · 일부">
     <div class="pv-cap">꺼짐 · 켜짐 · 일부</div>
     <div class="pv-row">
       <label class="ui-check"><input type="checkbox"><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span>꺼짐</span></label>
@@ -26,7 +26,7 @@
       <label class="ui-check"><input type="checkbox" id="cb-mixed"><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span>일부 선택</span></label>
     </div>
   </section>
-  <section>
+  <section data-example="설명 붙은 항목">
     <div class="pv-cap">설명 붙은 항목</div>
     <label class="ui-check">
       <input type="checkbox" checked><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
@@ -36,7 +36,7 @@
       </span>
     </label>
   </section>
-  <section>
+  <section data-example="묶음">
     <div class="pv-cap">묶음</div>
     <fieldset class="ui-choice-group">
       <legend>알림 받을 곳</legend>
@@ -46,7 +46,7 @@
       <label class="ui-check"><input type="checkbox" checked disabled><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span>보안 알림 (끌 수 없음)</span></label>
     </fieldset>
   </section>
-  <section>
+  <section data-example="상위와 하위">
     <div class="pv-cap">눌러 보기 — 하위를 고르면 상위가 일부 선택이 됩니다</div>
     <div class="pv-col" style="gap:var(--space-8)">
       <label class="ui-check"><input type="checkbox" id="cb-all"><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span>모두 선택</span></label>
@@ -58,7 +58,7 @@
     </div>
   </section>
 </div>
-<div class="pv-v2-wrap" style="padding:0 0 var(--space-24)"><section class="pv-v2" style="display:grid;gap:var(--space-8);margin-top:var(--space-24);min-width:0"><p class="pv-cap" style="margin:0">consumer 프리셋 아래 · 선택 표시는 잉크(check-fill)다. accent 가 체리로 바뀌어도 체크 상자는 바뀌지 않는다</p><div data-preset="consumer" style="display:flex;flex-wrap:wrap;gap:var(--space-16)"><label class="ui-check"><input type="checkbox" checked><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span>품절 빼기</span></label><label class="ui-check"><input type="checkbox"><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span>선물 포장</span></label><label class="ui-radio"><input type="radio" name="pv-consumer-r" checked><span class="ui-radio__dot"></span><span>기본 포장</span></label></div></section></div><!-- /pv-v2 -->
+<div class="pv-v2-wrap" style="padding:0 0 var(--space-24)"><section class="pv-v2" style="display:grid;gap:var(--space-8);margin-top:var(--space-24);min-width:0" data-example="consumer 프리셋 아래"><p class="pv-cap" style="margin:0">consumer 프리셋 아래 · 선택 표시는 잉크(check-fill)다. accent 가 체리로 바뀌어도 체크 상자는 바뀌지 않는다</p><div data-preset="consumer" style="display:flex;flex-wrap:wrap;gap:var(--space-16)"><label class="ui-check"><input type="checkbox" checked><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span>품절 빼기</span></label><label class="ui-check"><input type="checkbox"><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span>선물 포장</span></label><label class="ui-radio"><input type="radio" name="pv-consumer-r" checked><span class="ui-radio__dot"></span><span>기본 포장</span></label></div></section></div><!-- /pv-v2 -->
 <script>
 document.getElementById('cb-mixed').indeterminate = true;
 (() => {

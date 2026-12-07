@@ -19,7 +19,7 @@
 </head>
 <body class="ui-root">
 <div class="pv-stack">
-  <section>
+  <section data-example="라디오 카드">
     <div class="pv-cap">라디오 카드 (하나) — 눌러 보세요. 방향키로도 고릅니다.</div>
     <fieldset class="ui-selectable-card-group">
       <legend>요금제</legend>
@@ -31,7 +31,7 @@
         <span class="ui-selectable-card__body"><span class="ui-selectable-card__head">기업</span><span class="ui-selectable-card__price">문의</span><span class="ui-selectable-card__desc">지금은 선택할 수 없습니다.</span></span><span class="ui-selectable-card__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></label>
     </fieldset>
   </section>
-  <section>
+  <section data-example="체크 카드">
     <div class="pv-cap">체크 카드 (여럿) — 배송 방법</div>
     <fieldset class="ui-selectable-card-group">
       <legend>받을 방법을 모두 고르세요</legend>
@@ -41,12 +41,12 @@
         <span class="ui-selectable-card__body"><span class="ui-selectable-card__head"><i class="ui-icon" data-icon="house"></i>매장 수령</span><span class="ui-selectable-card__desc">가까운 매장에서 직접 받습니다. 무료</span></span><span class="ui-selectable-card__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></label>
     </fieldset>
   </section>
-  <section>
+  <section class="pv-control">
     <div class="pv-cap">고른 값</div>
     <p class="pv-out" id="pv-out" aria-live="polite">&nbsp;</p>
   </section>
 </div>
-<div class="pv-v2-wrap" style="padding:0 0 var(--space-24)"><section class="pv-v2" style="display:grid;gap:var(--space-8);margin-top:var(--space-24);min-width:0"><p class="pv-cap" style="margin:0">consumer 프리셋 아래 · 고른 카드는 2px 잉크(check-fill) 테두리다. 체리는 상점의 주 단추 같은 작은 포인트에만 쓴다</p><fieldset class="ui-selectable-card-group" data-preset="consumer"><legend class="ui-sr-only">크기</legend><label class="ui-selectable-card"><input class="ui-selectable-card__input" type="radio" name="pv-consumer-sc" value="18cm" checked><span class="ui-selectable-card__body"><span class="ui-selectable-card__head">18cm</span><span class="ui-selectable-card__price">32,000원</span></span><span class="ui-selectable-card__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></label><label class="ui-selectable-card"><input class="ui-selectable-card__input" type="radio" name="pv-consumer-sc" value="24cm"><span class="ui-selectable-card__body"><span class="ui-selectable-card__head">24cm</span><span class="ui-selectable-card__price">42,000원</span></span><span class="ui-selectable-card__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></label></fieldset></section></div><!-- /pv-v2 -->
+<div class="pv-v2-wrap" style="padding:0 0 var(--space-24)"><section class="pv-v2" style="display:grid;gap:var(--space-8);margin-top:var(--space-24);min-width:0" data-example="consumer 프리셋 아래"><p class="pv-cap" style="margin:0">consumer 프리셋 아래 · 고른 카드는 2px 잉크(check-fill) 테두리다. 체리는 상점의 주 단추 같은 작은 포인트에만 쓴다</p><fieldset class="ui-selectable-card-group" data-preset="consumer"><legend class="ui-sr-only">크기</legend><label class="ui-selectable-card"><input class="ui-selectable-card__input" type="radio" name="pv-consumer-sc" value="18cm" checked><span class="ui-selectable-card__body"><span class="ui-selectable-card__head">18cm</span><span class="ui-selectable-card__price">32,000원</span></span><span class="ui-selectable-card__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></label><label class="ui-selectable-card"><input class="ui-selectable-card__input" type="radio" name="pv-consumer-sc" value="24cm"><span class="ui-selectable-card__body"><span class="ui-selectable-card__head">24cm</span><span class="ui-selectable-card__price">42,000원</span></span><span class="ui-selectable-card__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></label></fieldset></section></div><!-- /pv-v2 -->
 <script>
   function report() {
     const plan = document.querySelector('input[name="pv-plan"]:checked');

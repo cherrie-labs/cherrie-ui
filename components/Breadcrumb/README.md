@@ -41,11 +41,35 @@
 - 구분 갈매기는 장식이라 `aria-hidden="true"`다.
 - 항목 이름은 화면 제목과 같은 말을 쓴다.
 
+```html
+<nav class="ui-breadcrumb" aria-label="경로">
+  <ol class="ui-breadcrumb__list">
+    <li class="ui-breadcrumb__item">
+      <a class="ui-breadcrumb__link" href="#">프로젝트</a>
+      <span class="ui-breadcrumb__sep" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span>
+    </li>
+    <li class="ui-breadcrumb__item"><span class="ui-breadcrumb__current" aria-current="page">작업 목록</span></li>
+  </ol>
+</nav>
+```
+
 ## 하지 말 것
 
 - 마지막 항목을 링크로 만들지 않는다.
 - 구분 기호를 글자(`>`·`/`)로 적어 화면 낭독기가 읽게 하지 않는다.
 - 경로에 없는 화면(최근 본 것)을 섞지 않는다.
+
+```html
+<nav class="ui-breadcrumb" aria-label="경로">
+  <ol class="ui-breadcrumb__list">
+    <li class="ui-breadcrumb__item">
+      <a class="ui-breadcrumb__link" href="#">프로젝트</a>
+      <span class="ui-breadcrumb__sep" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span>
+    </li>
+    <li class="ui-breadcrumb__item"><a class="ui-breadcrumb__link" href="#">작업 목록</a></li>
+  </ol>
+</nav>
+```
 
 ## 좁은 폭과 넘침
 

@@ -67,9 +67,25 @@
 - 묶음 간격은 부모의 `gap`이 준다.
 - 눌리는 카드의 포커스 링을 그대로 둔다.
 
+```html
+<article class="ui-card">
+  <div class="ui-card__head"><h3 class="ui-card__title">3분기 보고서</h3></div>
+  <div class="ui-card__body">매출이 지난 분기보다 12% 늘었습니다.</div>
+  <div class="ui-card__foot"><button type="button" class="ui-btn ui-btn--secondary">보고서 열기</button></div>
+</article>
+```
+
 ## 하지 말 것
 
 - 눌리는 카드 안에 단추나 링크를 또 넣지 않는다. 중첩 조작 요소는 키보드와 낭독기에서 깨진다.
 - 평소 카드에 그림자를 주지 않는다.
 - `div`에 클릭만 달아 눌리는 카드를 만들지 않는다.
 - 제목 없이 내용만 담은 카드를 만들지 않는다. 낭독기에서 무엇인지 알 수 없다.
+
+```html
+<a class="ui-card ui-card--interactive" href="#">
+  <div class="ui-card__head"><h3 class="ui-card__title">3분기 보고서</h3></div>
+  <div class="ui-card__foot"><button type="button" class="ui-btn ui-btn--secondary">내려받기</button></div>
+</a>
+```
+

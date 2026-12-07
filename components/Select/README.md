@@ -69,12 +69,31 @@
 - 필수인데 고르지 않았다면 오류 문장으로 고르라고 말한다(「공개 범위를 골라 주세요.」).
 - 꺼진 이유를 도움말로 적는다.
 
+```html
+<div class="ui-field">
+  <label class="ui-field__label" for="dd-sl-a">역할</label>
+  <div class="ui-select-wrap">
+    <select class="ui-select" id="dd-sl-a"><option>관리자</option><option>편집자</option><option>보기만</option></select>
+    <i class="ui-icon" data-icon="caret-down"></i>
+  </div>
+</div>
+```
+
 ## 하지 말 것
 
 - label 없이 쓰지 않는다.
 - 동작을 일으키는 용도로 쓰지 않는다. 고르자마자 화면이 바뀌면 사용자가 놀란다. 그런 일은 `Button`·`Menu`·`Tabs`가 맡는다.
 - 트리거(`ui-select__trigger`)를 마크업에 직접 쓰지 않는다. 스크립트가 만든다.
 - 꺼진 칸을 `opacity`로 흐리지 않는다.
+
+```html
+<div class="ui-field">
+  <div class="ui-select-wrap">
+    <select class="ui-select" id="dd-sl-b"><option>역할을 고르세요</option><option>관리자</option><option>편집자</option></select>
+    <i class="ui-icon" data-icon="caret-down"></i>
+  </div>
+</div>
+```
 
 ## 움직임
 

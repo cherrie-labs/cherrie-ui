@@ -26,7 +26,13 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
 </style>
 </head>
 <body class="ui-root">
-<div class="pv-split">
+<div class="pv-split" data-example="원문을 글로 그리기" data-example-note="왼쪽 원문을 고치면 Armatura.markdown.render 가 오른쪽 ui-prose 상자에 다시 그린다. marked 와 DOMPurify 를 먼저 불러야 한다">
+  <template data-example-code>
+    <div id="doc" class="ui-prose"></div>
+    <script src=".../marked.min.js"></script>
+    <script src=".../purify.min.js"></script>
+    <script>Armatura.markdown.render("doc", source);</script>
+  </template>
   <div class="pv-pane">
     <label class="pv-cap" for="pv-src">마크다운 — 고치면 오른쪽이 바로 바뀝니다</label>
     <textarea id="pv-src" class="ui-input pv-src" spellcheck="false"></textarea>

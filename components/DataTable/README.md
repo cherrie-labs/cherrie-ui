@@ -69,11 +69,31 @@
 - 숫자·날짜 열에는 `data-value`(숫자)를 준다.
 - 빈 결과에는 검색어와 「검색 지우기」를 보인다(스크립트가 그린다).
 
+```html
+<div class="ui-table-wrap"><table class="ui-table">
+  <thead><tr><th>이름</th><th class="ui-table__num">결제 금액</th></tr></thead>
+  <tbody>
+    <tr><td>김하늘</td><td class="ui-table__num" data-value="129000">129,000원</td></tr>
+    <tr><td>이서준</td><td class="ui-table__num" data-value="98000">98,000원</td></tr>
+  </tbody>
+</table></div>
+```
+
 ## 하지 말 것
 
+- 일괄 막대를 따로 띄우지 않는다. 선택하면 도구 막대 자리에서 바뀐다.
 - 가상 스크롤과 열 너비 끌기는 이 시스템에 없다. 필요하면 TanStack Table 같은 라이브러리에 `ui-table` 클래스만 입혀 쓴다.
 - 행이 수천 개를 넘는데 클라이언트 모드로 쓰지 않는다.
-- 일괄 막대를 따로 띄우지 않는다. 선택하면 도구 막대 자리에서 바뀐다.
+
+```html
+<div class="ui-stack ui-stack--8">
+  <div class="ui-cluster ui-cluster--8">
+    <input class="ui-input ui-input--sm" type="search" aria-label="검색">
+    <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">내보내기</button>
+  </div>
+  <div class="ui-cluster ui-cluster--8"><span>2개 선택됨</span><button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">내보내기</button></div>
+</div>
+```
 
 ## 좁은 폭
 

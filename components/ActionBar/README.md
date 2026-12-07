@@ -45,7 +45,24 @@
 - 단추 글자는 동작 그대로 짧게 쓴다(「저장」, 「바로 구매」).
 - 휴대폰에서 줄이 마지막 내용을 가리지 않는지 본다. sticky는 문서 흐름 안에 자리를 차지하므로 따로 아래 여백을 줄 필요는 없다.
 
+```html
+<div class="ui-action-bar">
+  <button type="button" class="ui-btn ui-btn--secondary">장바구니</button>
+  <button type="button" class="ui-btn ui-btn--primary">바로 구매</button>
+</div>
+```
+
 ## 하지 말 것
 
 - 단추를 셋 넘게 두지 않는다. 390px에서 셋이면 한 단추가 100px 안팎이라 글자가 잘린다.
 - 이 줄을 `position: fixed`로 덮어쓰지 않는다. fixed로 바꾸면 본문 끝이 줄 뒤에 가려 별도 여백을 계산해야 한다.
+
+```html
+<div class="ui-action-bar">
+  <button type="button" class="ui-btn ui-btn--secondary">공유</button>
+  <button type="button" class="ui-btn ui-btn--secondary">찜하기</button>
+  <button type="button" class="ui-btn ui-btn--secondary">장바구니</button>
+  <button type="button" class="ui-btn ui-btn--primary">바로 구매</button>
+</div>
+```
+

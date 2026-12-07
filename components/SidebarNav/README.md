@@ -68,8 +68,30 @@
 - 묶음 머리는 짧은 명사다. 한 사이드바에 묶음은 많아야 넷이다.
 - 아이콘은 선 아이콘 한 벌에서 고른다. 현재 항목은 색과 굵기가 함께 바뀐다.
 
+```html
+<nav class="ui-sidebar" aria-label="주 메뉴" style="inline-size: 240px">
+  <ul class="ui-sidebar__list">
+    <li><a class="ui-sidebar__item" href="#" aria-current="page"><i class="ui-icon" data-icon="house" data-weight="fill"></i><span class="ui-sidebar__label">홈</span></a></li>
+    <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="folder"></i><span class="ui-sidebar__label">프로젝트</span></a></li>
+    <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="gear"></i><span class="ui-sidebar__label">설정</span></a></li>
+  </ul>
+</nav>
+```
+
 ## 하지 말 것
 
-- 하위 목록을 두 단계 넘게 겹치지 않는다.
 - 항목마다 개수 배지를 달지 않는다. 눈에 띄어야 하는 것만 배지다.
+- 하위 목록을 두 단계 넘게 겹치지 않는다.
 - 선택 표시를 클래스로 따로 만들지 않는다.
+
+```html
+<nav class="ui-sidebar" aria-label="주 메뉴" style="inline-size: 240px">
+  <ul class="ui-sidebar__list">
+    <li><a class="ui-sidebar__item" href="#" aria-current="page"><i class="ui-icon" data-icon="house" data-weight="fill"></i><span class="ui-sidebar__label">홈</span><span class="ui-badge ui-badge--count">12</span></a></li>
+    <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="folder"></i><span class="ui-sidebar__label">프로젝트</span><span class="ui-badge ui-badge--count">8</span></a></li>
+    <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="users"></i><span class="ui-sidebar__label">멤버</span><span class="ui-badge ui-badge--count">5</span></a></li>
+    <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="gear"></i><span class="ui-sidebar__label">설정</span><span class="ui-badge ui-badge--count">2</span></a></li>
+  </ul>
+</nav>
+```
+

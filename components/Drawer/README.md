@@ -54,9 +54,26 @@
 - 쌓이면 아래 단은 위에 쌓인 단 수만큼 24px씩 왼쪽으로 밀려 가장자리가 보이고 흐려진다. 막은 한 번만 깔린다.
 - 둘째 단부터 머리 왼쪽에 「← 아래 단 제목」(`ui-drawer__back`)이 저절로 생긴다. 누르거나 Esc를 누르면 맨 위 단만 닫히고, 포커스는 그 단을 연 요소로 돌아간다.
 
+```html
+<section class="ui-drawer" role="dialog" aria-label="프로젝트 설정" style="--_w: 280px">
+  <div class="ui-drawer__head"><h2 class="ui-drawer__title">프로젝트 설정</h2></div>
+  <div class="ui-drawer__body">이름과 공개 범위를 고칩니다.</div>
+  <div class="ui-drawer__foot"><button type="button" class="ui-btn ui-btn--secondary">취소</button><button type="button" class="ui-btn ui-btn--primary">저장</button></div>
+</section>
+```
+
 ## 하지 말 것
 
+- 한 화면에서 끝나는 짧은 확인을 서랍에 담지 않는다.
 - 4단 이상 쌓지 않는다.
 - 머리 높이를 바꾸지 않는다. 서랍 머리는 상단 막대와 같은 56px라 화면의 가로선이 이어진다.
-- 한 화면에서 끝나는 짧은 확인을 서랍에 담지 않는다.
 - 서랍 위에 `Dialog`를 겹치지 않는다.
+
+```html
+<section class="ui-drawer" role="dialog" aria-label="보관할까요?" style="--_w: 280px">
+  <div class="ui-drawer__head"><h2 class="ui-drawer__title">보관할까요?</h2></div>
+  <div class="ui-drawer__body">보관하면 목록에서 숨겨집니다.</div>
+  <div class="ui-drawer__foot"><button type="button" class="ui-btn ui-btn--primary">이 항목 보관</button></div>
+</section>
+```
+

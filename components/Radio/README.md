@@ -40,12 +40,24 @@
 - 기본값이 있으면 미리 켜 둔다. 켜진 것을 끄는 방법은 없기 때문이다.
 - 꺼진 항목에는 왜 못 고르는지 글자로 적는다(「분기 (준비 중)」).
 
+```html
+<fieldset class="ui-choice-group">
+  <legend>결제 주기</legend>
+  <label class="ui-radio"><input type="radio" name="dd-rd-a" checked><span class="ui-radio__dot"></span><span>월간</span></label>
+  <label class="ui-radio"><input type="radio" name="dd-rd-a"><span class="ui-radio__dot"></span><span>연간</span></label>
+</fieldset>
+```
+
 ## 하지 말 것
 
 - 항목 하나만 두지 않는다. 하나를 켜고 끄려면 `Checkbox`나 `Switch`다.
 - 고르면 바로 화면이 바뀌는 용도로 쓰지 않는다.
 - 꺼짐을 `opacity`로 흐리지 않는다.
 - 선택된 항목을 색 하나로만 알리지 않는다. 안쪽 점이 함께 나타난다.
+
+```html
+<label class="ui-radio"><input type="radio" name="dd-rd-b" checked><span class="ui-radio__dot"></span><span>이용 약관에 동의합니다</span></label>
+```
 
 ## 좁은 폭·손가락 화면
 

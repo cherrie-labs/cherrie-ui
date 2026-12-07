@@ -41,11 +41,25 @@
 
 ## 해야 할 것
 
-- 마크다운은 늘 `render` 를 거쳐 넣는다. 사용자가 쓴 글이면 더 그렇다. 정화 설정을 넓힐 땐 허용할 태그를 하나씩 적는다.
 - 그림에는 대체 글을 적고, 설명이 필요하면 따옴표 제목을 단다. 문단에 그림 하나만 있으면 제목이 `figcaption` 이 된다.
+- 마크다운은 늘 `render` 를 거쳐 넣는다. 사용자가 쓴 글이면 더 그렇다. 정화 설정을 넓힐 땐 허용할 태그를 하나씩 적는다.
+
+```html
+<figure style="margin: 0">
+  <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='72'/%3E" width="160" height="72" alt="3분기 매출 막대 그래프" style="background: var(--surface-sunken)">
+  <figcaption class="ui-text ui-text--sm ui-text--muted">3분기 매출은 지난 분기보다 12% 늘었다</figcaption>
+</figure>
+```
 
 ## 하지 말 것
 
+- 글 폭을 `prose-max` 보다 넓히지 않는다. 줄이 길어 읽기 어렵다.
 - **정화 없이 `innerHTML` 에 변환 결과를 넣지 않는다.** marked 는 HTML 을 걸러 주지 않아 스크립트가 그대로 실행될 수 있다.
 - `render` 를 부르지 않고 `marked.parse` 결과를 직접 붙이지 않는다.
-- 글 폭을 `prose-max` 보다 넓히지 않는다. 줄이 길어 읽기 어렵다.
+
+```html
+<div class="ui-prose" style="max-inline-size: none; inline-size: 520px">
+  <p>글 폭을 읽기 폭보다 넓히면 한 줄이 길어져 다음 줄의 시작을 찾기 어렵다. 눈이 줄 끝에서 처음으로 돌아올 때 길을 잃는다.</p>
+</div>
+```
+

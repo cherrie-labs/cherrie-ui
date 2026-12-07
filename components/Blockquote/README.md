@@ -36,8 +36,23 @@
 - 한 번에 한두 문단까지만 인용한다.
 - 강조 인용은 한 화면에 하나다.
 
+```html
+<figure class="ui-blockquote">
+  <i class="ui-icon ui-blockquote__mark" data-icon="quotes" data-weight="fill"></i>
+  <blockquote class="ui-blockquote__body"><p>처음 설정하는 데 10분이 걸리지 않았습니다.</p></blockquote>
+  <figcaption class="ui-blockquote__cite">— 김하늘, 운영팀 리드</figcaption>
+</figure>
+```
+
 ## 하지 말 것
 
 - 왼쪽 색 막대를 만들지 않는다. 이 시스템은 옆줄 강조를 쓰지 않는다.
 - 기호를 장식으로 따로 쓰지 않는다. 낭독기에서는 숨겨진다(`aria-hidden`).
 - 강조 인용 안에 긴 글을 넣지 않는다.
+
+```html
+<blockquote style="border-left: 4px solid var(--accent); padding-left: var(--space-16); margin: 0">
+  <p>처음 설정하는 데 10분이 걸리지 않았습니다.</p>
+</blockquote>
+```
+

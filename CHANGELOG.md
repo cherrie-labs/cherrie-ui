@@ -75,6 +75,10 @@ git tag는 아직 달지 않는다. 새 변경은 맨 위 「다음 판(미출�
 - **토큰:** `space-96`(`spacious` 띠 여백), `measure`(읽는 글 폭 680), `side-width`(240), `field-short`(120), `field-medium`(240). 글자 스타일 `title-lg`(17/24 600)와 `body-xl`(17/28 400).
 - **옛 이름:** 읽는 글 폭 토큰 `prose-max`는 이제 `var(--measure)`를 가리킨다. 새 CSS는 `--measure`를 읽는다.
 - **빌드 검사:** `build_tokens.py`가 밀도 역할을 `tokens.css`에 낼 때 일곱 가지를 본다. 세 밀도의 변수 집합이 같은지, 블록 순서, 참조하는 토큰과 간격 눈금, 모든 밀도·폭에서 `gap-section` = 2 × `gap-block`, 제목 순서, 뜨는 면 목록과 `00-base.css`(목록 밖 뜨는 면은 `floating.outsideBase`에 따로 적는다), 읽는 쪽 틀 안의 `copy-lead` ≥ `copy-prose`다. 제목 순서와 읽는 쪽 검사는 `tokens.css`에 낸 블록의 선언을 따라가 크기를 구하고, 읽는 쪽 틀에서도 제목 순서를 본다. 어기면 `tokens.css`를 쓰지 않고 종료 코드 1로 끝난다. `scripts/test_density.py`가 일곱 검사를 하나씩 어겨 본다. `tools/capture/test-datatable-rows.mjs`가 `DataTable` 행 높이 탭의 새·옛 속성을 시험하고, `tools/capture/test-density-css.mjs`가 뜨는 면·섬·읽는 쪽 틀의 계산값을 잰다.
+- **미리보기 예시 묶음:** `preview.html`의 예시마다 `data-example="<이름>"`을 단다(`data-example-note` 한 줄 설명, `data-example-with` 묶음 밖 짝 요소, `<template data-example-code>` 코드 글자 직접 주기). 문서 사이트의 「변형과 상태」가 이 묶음마다 예시 틀 하나를 만들고, 코드에서 미리보기 도우미(`pv-*`)를 걷어 내 붙여 넣으면 같은 모양이 나오게 한다. 표시가 빠진 미리보기가 있으면 `examples/sample-site/system/build.py`가 1로 끝난다.
+- **`components/standalone.js`의 `?example=<이름>`:** 미리보기 문서에서 그 예시 묶음(과 짝 요소)만 남긴다. 예전 `?section=<번호>`도 열린다.
+- **`Example`의 한 줄 설명과 처음 펼친 코드:** 무대와 코드 사이 `p.ui-example__note`, 코드 칸을 처음부터 펼치는 `data-code="open"`.
+- **`DoDont` 그림 칸의 뜨는 부품:** 예시 자리 안의 `Menu`·`Popover`·`HoverCard`·`BottomSheet` 판·`Drawer`는 제자리에, `Tooltip`은 늘 보이게 그린다. 컴포넌트 README의 「해야 할 것」「하지 말 것」 절 끝마다 그 절의 첫 항목을 그린 `html` 예시를 두었다.
 
 ## 2 — 2026-12-07
 

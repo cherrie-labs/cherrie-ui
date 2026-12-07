@@ -19,6 +19,8 @@
 /* iframe 예시: 캔버스 여백 없이 iframe 이 채운다. 높이는 iframe 안 문서가 알려 준 값(--_h) */
 .ui-example__canvas:has(> .ui-example__frame) { padding: 0; overflow: hidden; }
 .ui-example__frame { display: block; inline-size: 100%; block-size: var(--_h, 320px); border: 0; background: var(--bg); }
+/* 한 줄 설명: 예시 무대 아래, 코드 위. 어떤 클래스·속성이 그 모양을 만드는지 적는다 */
+.ui-example__note { margin: 0; padding: var(--space-12) var(--space-16); border-top: 1px solid var(--border); color: var(--text-2); font: var(--type-body-sm); overflow-wrap: anywhere; }
 .ui-example__code { border-top: 1px solid var(--border); }
 .ui-example__code[hidden] { display: none; }
 .ui-example__code > .ui-code-block { margin: 0; border: 0; border-radius: 0; }

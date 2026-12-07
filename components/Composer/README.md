@@ -40,5 +40,16 @@
 
 ## 하지 말 것
 
-- Enter를 줄바꿈으로, Ctrl+Enter를 보내기로 바꾸지 않는다. 한 제품 안에서 보내는 키는 하나다.
 - 보내는 동안 칸을 꺼서 다음 글을 못 쓰게 하지 않는다. 막는 것은 보내기 단추뿐이다.
+- Enter를 줄바꿈으로, Ctrl+Enter를 보내기로 바꾸지 않는다. 한 제품 안에서 보내는 키는 하나다.
+
+```html
+<form class="ui-composer">
+  <textarea class="ui-composer__input" rows="1" aria-label="메시지" disabled>다음 질문을 미리 적어 두고 싶은데</textarea>
+  <div class="ui-composer__bar">
+    <span class="ui-composer__hint">답을 받는 중에는 쓸 수 없습니다</span>
+    <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm ui-composer__stop">멈추기</button>
+  </div>
+</form>
+```
+
