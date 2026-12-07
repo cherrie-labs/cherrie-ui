@@ -4473,6 +4473,10 @@ window.SystemData = {
      "name": "느린 기록",
      "pages": [
       {
+       "file": "about.html",
+       "title": "소개"
+      },
+      {
        "file": "index.html",
        "title": "글"
       },
@@ -4987,14 +4991,6 @@ window.SystemData = {
      "name": "느린 기록",
      "pages": [
       {
-       "file": "archive.html",
-       "title": "보관함"
-      },
-      {
-       "file": "index.html",
-       "title": "글"
-      },
-      {
        "file": "post.html",
        "title": "글"
       }
@@ -5289,7 +5285,30 @@ window.SystemData = {
    "readme": true,
    "previewHeight": 900,
    "thumb": true,
-   "usedIn": []
+   "usedIn": [
+    {
+     "site": "blog",
+     "name": "느린 기록",
+     "pages": [
+      {
+       "file": "about.html",
+       "title": "소개"
+      },
+      {
+       "file": "archive.html",
+       "title": "보관함"
+      },
+      {
+       "file": "index.html",
+       "title": "글"
+      },
+      {
+       "file": "post.html",
+       "title": "글"
+      }
+     ]
+    }
+   ]
   },
   {
    "name": "ScrollArea",
@@ -6189,7 +6208,18 @@ window.SystemData = {
    "readme": true,
    "previewHeight": 620,
    "thumb": true,
-   "usedIn": []
+   "usedIn": [
+    {
+     "site": "blog",
+     "name": "느린 기록",
+     "pages": [
+      {
+       "file": "post.html",
+       "title": "글"
+      }
+     ]
+    }
+   ]
   },
   {
    "name": "TopNav",
@@ -10049,19 +10079,11 @@ window.SystemData = {
      "name": "느린 기록",
      "pages": [
       {
-       "file": "about.html",
-       "title": "소개"
-      },
-      {
        "file": "archive.html",
        "title": "보관함"
       },
       {
        "file": "index.html",
-       "title": "글"
-      },
-      {
-       "file": "post.html",
        "title": "글"
       }
      ]
@@ -12983,6 +13005,10 @@ window.SystemData = {
     "component": "BottomSheet"
    },
    {
+    "name": "ui-breadcrumb",
+    "component": "Breadcrumb"
+   },
+   {
     "name": "ui-breadcrumb__current",
     "component": "Breadcrumb"
    },
@@ -13396,6 +13422,10 @@ window.SystemData = {
    },
    {
     "name": "ui-code-block__copy-icon",
+    "component": "CodeBlock"
+   },
+   {
+    "name": "ui-code-block__copy-label",
     "component": "CodeBlock"
    },
    {

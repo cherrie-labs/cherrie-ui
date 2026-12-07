@@ -38,6 +38,8 @@
   .ui-page[data-frame="read"] > * { grid-column: 1 / -1; }
   .ui-page[data-frame="read"] > .ui-page-header { order: -2; }
   .ui-page[data-frame="read"] > .ui-page__aside { grid-column: 1 / -1; grid-row: auto; order: -1; --_folded: 1; }
+  /* 목차가 아닌 옆 칸(글쓴이·태그·관련 글)은 본문 뒤로 간다. 읽기 전에 훑을 것이 아니라 다 읽은 뒤 이어 갈 곳이다 */
+  .ui-page[data-frame="read"] > .ui-page__aside--end { order: 1; }
 }
 /* 앱 틀 본문은 상단 막대 아래에서 스크롤하는 상자다. 목차는 본문 위 여백(page-pad-top) 높이에 멈춘다 */
 .ui-app-shell__main .ui-page__aside .ui-toc--sticky { --_top: var(--page-pad-top); max-height: calc(100dvh - var(--bar) - var(--page-pad-top) - var(--page-pad-bottom)); }

@@ -376,6 +376,10 @@ export function auditPage(options = {}) {
   const style = el => getComputedStyle(el);
   const narrow = innerWidth < 600;
   const count = name => { checked[name] = (checked[name] || 0) + 1; };
+  // 주소의 #절로 내려온 쪽(댓글로 건너뛴 글 등)도 같은 기준으로 잰다: 창과 앱 틀 본문을 맨 위로 올려 재고, 끝나면 되돌린다.
+  // 붙어 따라오는 막대·목차(sticky)가 스크롤 자리에 따라 다른 좌표를 주지 않게 한다
+  const scrollers = [document.scrollingElement || document.documentElement, ...document.querySelectorAll('.ui-app-shell__main')].map(el => ({ el, top: el.scrollTop, left: el.scrollLeft }));
+  for (const s of scrollers) { s.el.scrollTop = 0; s.el.scrollLeft = 0; }
 
   // ── 화면에 보이는가, 검사에서 뺄 곳인가 ──
   const FLOATING = 'dialog, [popover], .ui-overlay, .ui-menu, .ui-toast, .ui-toast-region, .ui-tooltip, .ui-popover, .ui-hover-card, .ui-chat-panel, .ui-chat-launcher, .ui-command-palette, .ui-bottom-sheet, .ui-mobile-menu, .ui-app-shell__skip, .ui-sr-only, template, script, style';
@@ -440,10 +444,11 @@ export function auditPage(options = {}) {
   const rhythm = el => GAPS.map(g => probe(el, g));
 
   // ── 글자 상자: 첫 글자 줄의 왼쪽 x ──
-  function textRects(el) {
+  // except: 이 선택자 안의 글자는 뺀다(글 폭에서 스크롤하는 표·코드)
+  function textRects(el, except) {
     const range = document.createRange();
     const out = [];
-    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => n.textContent.trim() && visible(n.parentElement) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => n.textContent.trim() && visible(n.parentElement) && !(except && n.parentElement.closest(except)) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
     for (let n = walker.nextNode(); n; n = walker.nextNode()) { range.selectNodeContents(n); for (const r of range.getClientRects()) if (r.width > .5 && r.height > .5) out.push(r); }
     return out;
   }
@@ -506,6 +511,15 @@ export function auditPage(options = {}) {
     const h1 = [...document.querySelectorAll('h1')].find(h => usable(h) && !h.closest('.ui-top-nav'));
     if (!h1 || centered(h1) || skipFor(h1, name)) return;
     const hx = firstTextX(h1) ?? rect(h1).left;
+    // 좁은 폭에서 메뉴 단추가 상표 앞에 서면 막대의 시작선은 그 단추의 왼쪽 끝이다(상표는 단추 뒤로 밀린다)
+    const toggle = topNav.querySelector('.ui-top-nav__toggle');
+    if (toggle && visible(toggle) && rect(toggle).right <= rect(brand).left + TOL) {
+      // 메뉴 단추는 아이콘 글리프가 시작선에 오도록 바깥으로 물려 있다. 아이콘의 왼쪽 끝을 잰다
+      const glyph = toggle.querySelector('svg, .ui-icon');
+      const tx = rect(glyph && visible(glyph) ? glyph : toggle).left;
+      if (Math.abs(tx - hx) > TOL) warn(name, h1, `상단 막대: 메뉴 단추 x ${round(tx)} ≠ 쪽 제목 x ${round(hx)}`, { toggleX: round(tx), titleX: round(hx), shell: 'TopNav' });
+      return;
+    }
     if (Math.abs(bx - hx) > TOL) warn(name, h1, `상단 막대: 상표 x ${round(bx)} ≠ 쪽 제목 x ${round(hx)}`, { brandX: round(bx), titleX: round(hx), shell: 'TopNav' });
   })();
 
@@ -532,8 +546,9 @@ export function auditPage(options = {}) {
   })();
 
   // 4. 같은 관계의 다른 단계 + 리듬 밖 값 — 그릇마다 형제 사이 거리를 모은다
+  // 형제는 화면에 놓인 순서(위에서 아래)로 본다. 쪽 틀이 order 로 자리를 바꾼 칸(접힌 옆 칸)도 보이는 차례대로 잰다
   const stackedGaps = parent => {
-    const kids = [...parent.children].filter(usable);
+    const kids = [...parent.children].filter(usable).sort((a, b) => rect(a).top - rect(b).top);
     const out = [];
     for (let i = 1; i < kids.length; i++) {
       const a = rect(kids[i - 1]), b = rect(kids[i]);
@@ -618,7 +633,9 @@ export function auditPage(options = {}) {
   // 7. 끝선 수
   (() => {
     const name = '끝선 수'; count(name);
-    const shrink = el => /inline/.test(style(el).display) || el.matches('.ui-btn, .ui-badge, .ui-segmented, .ui-field--short, .ui-field--medium, .ui-breadcrumb, h1, h2, h3, .ui-tabs__list');
+    // 가로 flex 줄(Cluster 등)의 늘지 않는 자식도 내용 폭으로 줄어드는 요소다
+    const rowItem = el => { const ps = el.parentElement && style(el.parentElement); return !!ps && /flex/.test(ps.display) && !/column/.test(ps.flexDirection) && parseFloat(style(el).flexGrow) === 0; };
+    const shrink = el => /inline/.test(style(el).display) || rowItem(el) || el.matches('.ui-btn, .ui-badge, .ui-segmented, .ui-field--short, .ui-field--medium, .ui-breadcrumb, h1, h2, h3, .ui-tabs__list');
     const items = firstColumn.filter(el => !shrink(el) && !fullBleed(el) && !skipFor(el, name));
     if (items.length < 2) return;
     const rights = [...new Set(items.map(el => round(rect(el).right)))].sort((a, b) => a - b);
@@ -631,10 +648,12 @@ export function auditPage(options = {}) {
   // 8. 글 폭
   (() => {
     const name = '글 폭'; count(name);
+    // 표·코드·그림은 자기 상자 안에서 가로로 스크롤한다(명세 「글 폭」 예외). 그 안의 글자는 글 폭으로 세지 않는다
+    const wide = 'pre, table, figure, .ui-code-block, .ui-prose__scroll, .ui-table-wrap';
     for (const el of document.querySelectorAll('.ui-prose, .ui-heading__desc, .ui-page-header__desc')) {
       if (!usable(el) || skipFor(el, name)) continue;
       const measure = probe(el.parentElement || el, 'measure');
-      const w = Math.max(...textRects(el).map(r => r.right), rect(el).left) - rect(el).left;
+      const w = Math.max(...textRects(el, wide).map(r => r.right), rect(el).left) - rect(el).left;
       if (w > measure + TOL) warn(name, el, `글 상자 폭 ${round(w)}px 가 measure ${round(measure)}px 보다 넓다`, { width: round(w), measure: round(measure) });
     }
   })();
@@ -809,6 +828,7 @@ export function auditPage(options = {}) {
     }
   })();
 
+  for (const s of scrollers) { s.el.scrollTop = s.top; s.el.scrollLeft = s.left; }
   const byCategory = {};
   for (const w of warnings) byCategory[w.category] = (byCategory[w.category] || 0) + 1;
   return { mode: 'page', width: innerWidth, density: document.documentElement.getAttribute('data-density'), gates: PAGE_GATES, checked, byCategory, skipped: skipped.map(s => ({ judgment: s.judgment, reason: s.reason, selector: selector(s.el) })), warnings };

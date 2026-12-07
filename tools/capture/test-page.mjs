@@ -120,9 +120,34 @@ try {
   r = await run(`<main class="ui-page"><div class="ui-card ui-card--imaginary" data-audit-skip="없는 클래스:">카드</div></main>`);
   assert(has(r, '건너뛰기 이유 없음'));
 
+  // 좁은 폭: 메뉴 단추가 상표 앞에 서면 막대 시작선은 메뉴 아이콘의 왼쪽 끝이다(상표는 단추 뒤로 밀린다)
+  const menuNav = `<header class="ui-top-nav"><div class="ui-top-nav__inner"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-top-nav__toggle" aria-label="메뉴"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20"></svg></button><a class="ui-top-nav__brand" href="#">상표</a></div></header>`;
+  const menuPage = `${menuNav}<main class="ui-page"><header class="ui-page-header"><div class="ui-page-header__row"><h1 class="ui-page-header__title" id="mtitle">제목</h1></div></header></main>`;
+  r = await run(menuPage, { width: 390 }); none(r, '상표와 쪽 제목');
+  r = await run(menuPage, { width: 390, css: '#mtitle{margin-left:12px}' }); assert(has(r, '상표와 쪽 제목', 'mtitle'), '메뉴 단추 시작선 ≠ 쪽 제목 x');
+
+  // 주소의 #절로 내려온 쪽도 맨 위 기준으로 잰다(붙어 따라오는 막대 아래 ↔ 쪽 머리)
+  await page.setViewportSize({ width: 1200, height: 600 });
+  await page.setContent(`<!doctype html><html lang="ko" data-density="regular"><head><meta charset="utf-8"><style>${tokensCss}\n${bundleCss}\nbody{margin:0} main > p, .ui-section > p{margin:0}</style></head><body class="ui-root">${goodPage}<div style="height:3000px"></div></body></html>`);
+  await page.evaluate(() => scrollTo(0, 1500));
+  r = await page.evaluate(auditPage, options);
+  none(r, '같은 관계의 다른 단계');
+  assert.equal(await page.evaluate(() => scrollY), 1500, '잰 뒤 스크롤 자리를 되돌린다');
+
+  // 접힌 읽는 쪽: 옆 칸이 order 로 본문 위에 오면 화면 순서대로 형제 사이를 잰다
+  const folded = `${topNav}<main class="ui-page" data-frame="read"><header class="ui-page-header"><div class="ui-page-header__row"><h1 class="ui-page-header__title">글</h1></div></header><div class="ui-page__body"><div class="ui-prose"><p>본문</p></div></div><aside class="ui-page__aside"><p>옆 칸</p></aside></main>`;
+  r = await run(folded, { width: 700 }); none(r, '리듬 밖 값');
+  r = await run(folded.replace('class="ui-page__aside"', 'class="ui-page__aside ui-page__aside--end"'), { width: 700 }); none(r, '리듬 밖 값');
+
+  // 글 폭: 스크롤하는 코드·표 안의 글자는 세지 않는다. Cluster 안의 글 줄은 내용 폭이라 끝선으로 세지 않는다
+  r = await run(`<main class="ui-page" data-frame="read"><div class="ui-page__body"><div class="ui-prose" id="pr"><p>본문</p><pre style="overflow:auto"><code>${'x'.repeat(300)}</code></pre></div></div></main>`);
+  none(r, '글 폭');
+  r = await run(`<main class="ui-page"><p>문단 하나가 끝선까지 가는 긴 글입니다.</p><div class="ui-card">카드</div><div class="ui-cluster"><p>짧은 메타</p><span>태그</span></div><div class="ui-cluster"><p>다른 길이의 메타 줄</p></div></main>`);
+  none(r, '끝선 수');
+
   // 경고 행은 관문 여부와 위치를 갖는다
   assert(r.warnings.every(w => typeof w.gate === 'boolean' && w.selector && w.rect));
-  console.log('PASS: 관문 아홉(밀도 속성과 섬 · 상표와 쪽 제목 3틀 · 시작선 수 · 같은 관계의 다른 단계 · 행 높이 · 제목 순서 · 390px 수렴 · 없는 클래스 · 제목 아래 < 제목 위) · data-audit-skip');
+  console.log('PASS: 관문 아홉(밀도 속성과 섬 · 상표와 쪽 제목 3틀 + 좁은 폭 메뉴 단추 · 시작선 수 · 같은 관계의 다른 단계 · 행 높이 · 제목 순서 · 390px 수렴 · 없는 클래스 · 제목 아래 < 제목 위) · data-audit-skip · 스크롤된 쪽 · 접힌 옆 칸 순서 · 글 폭의 코드 · Cluster 안 글 줄');
 } finally {
   await browser.close();
 }
