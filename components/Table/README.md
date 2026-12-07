@@ -47,7 +47,7 @@
 | `ui-table__sub` | 칸 안의 두 번째 줄(`text-3`) |
 | `[data-collapse]`(th·td) | 상세 칸이 열려 본문이 좁아지면 접히는 열. 같은 열의 머리와 칸에 모두 단다 |
 | `ui-table__group` · `ui-table__group-name` | 묶음 머리 행(`tr`). 아래 행들을 묶는 이름 줄로, 바탕이 `surface-sunken` 한 단계이고 이름은 굵다. 보조 줄은 `ui-table__sub`, 묶음 합계는 오른쪽 `ui-table__num` 칸이다 |
-| `ui-table__expand` · `tr.ui-table__detail` | 펼침 단추(`aria-expanded`)와 `colspan` 상세 행 |
+| `ui-table__expand` · `tr.ui-table__detail` | 펼침 단추(`aria-expanded`)와 `colspan` 상세 행. 단추는 24×24px이고, 손가락 화면·600px 미만에서는 보이는 크기를 두고 누름 범위만 44×44px로 넓힌다 |
 | `ui-table__sort` | 정렬 머리 단추. 모양이 `aria-sort`를 따른다(위아래 → 위 → 아래) |
 | `tbody[aria-busy="true"]` · `tr.ui-table__loading` | 스켈레톤 행 |
 | `tr.ui-table__empty` | 빈 행. 안에 `ui-empty ui-empty--compact` |

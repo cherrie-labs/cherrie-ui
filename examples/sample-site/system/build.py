@@ -69,7 +69,7 @@ def colors(doc):
         v = t["value"]
         values = {th: {"raw": (v.get(th, v[ths[0]]) if isinstance(v, dict) else v),
                        "resolved": resolve(t["name"], th, doc)} for th in ths}
-        out.append({"name": t["name"], "group": color_group(t["name"]), "usage": t.get("usage", ""),
+        out.append({"name": t["name"], "group": color_group(t["name"]), "usage": t.get("usage", ""), "summary": t.get("summary", ""),
                     "themed": isinstance(v, dict), "values": values, "contrast": checks.get(t["name"], [])})
     return out
 
@@ -270,7 +270,7 @@ def search_index(doc, comps, marks):
     """⌘K 검색 색인. 쪽은 app.js 가 탐색 나무에서 더한다(있는 쪽만). 여기서는 컴포넌트·토큰·클래스를 만든다."""
     tokens = []
     for t in doc["color"]["tokens"]:
-        tokens.append({"name": t["name"], "kind": TOKEN_KIND["color"], "hint": first_sentence(t.get("usage", "")),
+        tokens.append({"name": t["name"], "kind": TOKEN_KIND["color"], "hint": t.get("summary") or first_sentence(t.get("usage", "")),
                        "href": token_href("color", t["name"])})
     for fam in doc["type"]["families"]:
         tokens.append({"name": f"font-{fam}", "kind": TOKEN_KIND["font"], "hint": "", "href": token_href("font", f"font-{fam}")})

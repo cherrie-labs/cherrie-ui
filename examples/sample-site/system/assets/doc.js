@@ -66,12 +66,21 @@
     return `<figure class="ui-code-block ui-code-block--wrap" data-ui="code-block"${lang ? ` data-lang="${esc(lang)}"` : ""}${file ? ` data-file="${esc(file)}"` : ""}><pre><code>${esc(text)}</code></pre></figure>`;
   }
 
-  /* 표: 첫 칸은 600px 미만 감싸개 폭에서 1행 제목, 나머지는 2행 이하 meta 로 쌓인다 */
+  /* 표: 첫 칸은 600px 미만 감싸개 폭에서 1행 제목, 나머지는 2행 이하 meta 로 쌓인다.
+     opts.primary: 남는 폭을 가질 열 번호(열 머리에 ui-table__primary). 표 하나에 한 열이고, 다른 열은 내용 폭이다.
+     opts.nowrap(i): 그 열 칸을 꺾지 않는다(ui-table__nowrap). 띄어쓰기가 있는 짧은 값(글자 스타일 값 등) 열에 단다.
+     행이 { detail, id } 이면 펼침 상세 행(tr.ui-table__detail, 처음에는 hidden)이다. 펼침 단추(ui-table__expand)는 소비자가 칸에 둔다 */
   function table(head, rows, opts) {
     const o = opts || {};
     const narrow = o.narrow || (i => i === 0 ? "title" : "block");
     const label = i => { const h = head[i]; return h && h.html == null && typeof h === "string" ? h.replace(/`/g, "") : (h && h.label) || ""; };
-    return `<div class="ui-table-wrap ui-table-wrap--stack${o.wrapClass ? ` ${o.wrapClass}` : ""}"${o.auditSkip ? ` data-audit-skip="${esc(o.auditSkip)}"` : ""}><table class="ui-table ui-table--stack app-doc-table${o.cls ? ` ${o.cls}` : ""}">${o.caption ? `<caption class="ui-sr-only">${esc(o.caption)}</caption>` : ""}<thead><tr>${head.map((h, i) => `<th scope="col"${o.num && o.num(i) ? ' class="ui-table__num"' : ""}>${h.html != null ? h.html : (h ? inline(h) : '<span class="ui-sr-only">항목</span>')}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr${r.attrs || ""}>${(r.cells || r).map((c, i) => `<td data-narrow="${narrow(i)}"${narrow(i) === "block" && label(i) ? ` data-label="${esc(label(i))}"` : ""}${o.num && o.num(i) ? ' class="ui-table__num"' : ""}>${c && c.html != null ? c.html : inline(c || "")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    const thCls = i => [o.num && o.num(i) ? "ui-table__num" : "", o.primary === i ? "ui-table__primary" : ""].filter(Boolean).join(" ");
+    const tdCls = i => [o.num && o.num(i) ? "ui-table__num" : "", o.nowrap && o.nowrap(i) ? "ui-table__nowrap" : ""].filter(Boolean).join(" ");
+    const cls = c => c ? ` class="${c}"` : "";
+    const row = r => r.detail != null
+      ? `<tr class="ui-table__detail" id="${esc(r.id)}" hidden><td colspan="${head.length}">${r.detail}</td></tr>`
+      : `<tr${r.attrs || ""}>${(r.cells || r).map((c, i) => `<td data-narrow="${narrow(i)}"${narrow(i) === "block" && label(i) ? ` data-label="${esc(label(i))}"` : ""}${cls(tdCls(i))}>${c && c.html != null ? c.html : inline(c || "")}</td>`).join("")}</tr>`;
+    return `<div class="ui-table-wrap ui-table-wrap--stack${o.wrapClass ? ` ${o.wrapClass}` : ""}"${o.auditSkip ? ` data-audit-skip="${esc(o.auditSkip)}"` : ""}><table class="ui-table ui-table--stack app-doc-table${o.cls ? ` ${o.cls}` : ""}">${o.caption ? `<caption class="ui-sr-only">${esc(o.caption)}</caption>` : ""}<thead><tr>${head.map((h, i) => `<th scope="col"${cls(thCls(i))}>${h.html != null ? h.html : (h ? inline(h) : '<span class="ui-sr-only">항목</span>')}</th>`).join("")}</tr></thead><tbody>${rows.map(row).join("")}</tbody></table></div>`;
   }
 
   function doDont(b) {
@@ -167,11 +176,12 @@
   }
 
   /* 쪽 머리(PageHeader): 제목 · 설명(copy-lead) · 메타 줄. 쪽 틀(app.js)이 이 머리를 쪽 틀의 첫 자식으로 옮긴다.
-     opts.label 은 1번 자리(작은 라벨), opts.crumb 는 경로(Breadcrumb) 마크업이다. 둘 중 하나만 둔다 */
+     opts.label 은 1번 자리(작은 라벨), opts.crumb 는 경로(Breadcrumb) 마크업이다. 둘 중 하나만 둔다.
+     opts.actions 는 제목 줄 오른쪽 끝의 동작 단추 자리(__actions) 마크업이다. 메타 줄(__meta)에는 단추를 두지 않는다 */
   function pageHead(title, desc, extra, opts) {
     const o = opts || {};
     const top = o.crumb || (o.label ? `<p class="ui-page-header__label">${esc(o.label)}</p>` : "");
-    return `<header class="ui-page-header">${top}<div class="ui-page-header__row"><h1 class="ui-page-header__title">${o.rawTitle ? title : esc(title)}</h1>${o.badge || ""}</div>${desc ? `<p class="ui-page-header__desc">${desc}</p>` : ""}${extra ? `<div class="ui-page-header__meta">${extra}</div>` : ""}</header>`;
+    return `<header class="ui-page-header">${top}<div class="ui-page-header__row"><h1 class="ui-page-header__title">${o.rawTitle ? title : esc(title)}</h1>${o.badge || ""}${o.actions ? `<div class="ui-page-header__actions">${o.actions}</div>` : ""}</div>${desc ? `<p class="ui-page-header__desc">${desc}</p>` : ""}${extra ? `<div class="ui-page-header__meta">${extra}</div>` : ""}</header>`;
   }
 
   /* 절(Section, 구분선 절): 절 제목 + 개수 + 설명, 그 아래 본문 덩어리. 제목 아래는 gap-block, 절 사이는 쪽 틀의 gap-section 이다 */
@@ -188,8 +198,9 @@
     return `<span class="ui-copy-text"${o.id ? ` id="${esc(o.id)}"` : ""}><code class="ui-code">${esc(display)}</code><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--xs ui-copy" data-ui="copy" data-copy="${esc(copy)}" aria-label="${esc(copy)} 복사"></button></span>`;
   }
 
-  function compLinks(names) {
-    return `<span class="ui-cluster ui-cluster--4 app-comp-links">${names.map(n => `<a class="ui-link" href="${esc(A.frame.componentHref(n))}">${esc(n)}</a>`).join('<span aria-hidden="true">·</span>')}</span>`;
+  /* 부품 링크 묶음(「·」로 잇는다). label 을 주면 묶음 맨 앞에 작은 라벨을 둔다 */
+  function compLinks(names, label) {
+    return `<span class="ui-cluster ui-cluster--4 app-comp-links">${label ? `<span class="ui-text ui-text--caption ui-text--subtle">${esc(label)}</span>` : ""}${names.map(n => `<a class="ui-link" href="${esc(A.frame.componentHref(n))}">${esc(n)}</a>`).join('<span aria-hidden="true">·</span>')}</span>`;
   }
 
   window.SystemDoc = { inline, plain, leadText, blocks, table, codeBlock, doDont, pageHead, section, lead, copyName, compLinks, firstText, DOC_PAGES };
