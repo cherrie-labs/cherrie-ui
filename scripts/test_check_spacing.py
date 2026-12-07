@@ -49,6 +49,13 @@ class CheckSpacing(unittest.TestCase):
         self.assertEqual(scan("a.js", 'el.style.setProperty("--content-max", "900px")')["역할 토큰 덮기"], 1)
         self.assertEqual(scan("a.html", '<main style="--measure: 600px">')["역할 토큰 덮기"], 1)
 
+    def test_legacy_page_bottom(self):
+        # 옛 이름 --page-bottom 선언은 「옛 쪽 여백」 경고다. 읽기만 하는 자리(var(--page-bottom))는 세지 않는다
+        self.assertEqual(scan("a.css", ".app-main { --page-bottom: var(--space-64); padding-bottom: var(--page-bottom); }")["옛 쪽 여백"], 1)
+        self.assertEqual(scan("a.js", 'el.style.setProperty("--page-bottom", "64px")')["옛 쪽 여백"], 1)
+        self.assertEqual(scan("a.css", ".a { margin-bottom: calc(-1 * var(--page-bottom, 0px)); --page-pad-bottom-x: 1; }")["옛 쪽 여백"], 0)
+        self.assertNotIn("옛 쪽 여백", cs.FAIL_IN_SAMPLES)
+
     def test_small_variant(self):
         html = '<button class="ui-btn ui-btn--sm"><table class="ui-table ui-table--compact">'
         self.assertEqual(scan("a.html", html, "compact")["작은 변형"], 2)

@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """간격 정적 검사 — 샘플 사이트(또는 제품 폴더)의 마크업·CSS 글자를 읽어 밀도 규칙을 어긴 자리를 센다.
 
-판정 여섯(명세 7절 「정적 검사」).
+판정 일곱(명세 7절 「정적 검사」 여섯 + 옛 쪽 여백 이름).
   밀도 속성      사이트의 <html> 에 data-density 가 없거나 값이 compact·regular·spacious 밖이다
   원시 간격      gap·padding·margin 에 px 숫자가 있다. 0, ±1px(선 겹침), 44·48·56px(누를 영역)는 뺀다
   역할 건너뛰기  gap·padding·margin 이 --space-16 이상을 직접 읽는다. 줄에 /* spacing: 이유 */ 가 있으면 뺀다
   숫자 변형      마크업이 ui-stack--16 이상, ui-grid--gap-16 이상을 쓴다. ui-cluster 의 숫자 변형은 뺀다
   역할 토큰 덮기 CSS·style 속성·setProperty 가 밀도 역할(tokens.json density.roles)과 measure·content-max 를 다시 선언한다
   작은 변형      compact 사이트의 마크업에 ui-btn--sm·ui-table--compact·ui-card--compact 가 있다
+  옛 쪽 여백     쪽 틀(ui-page) 이전의 이름 --page-bottom 을 선언한다. 쪽 틀로 옮긴 뒤 지울 선언이다
+                 (샘플을 쪽 틀로 옮기는 단계부터 실패로 올린다)
 
 「역할 토큰 덮기」만 샘플 사이트에서 실패(종료 코드 1)이고, 나머지는 경고다. 제품 폴더(--root)를 볼 때는 모두 경고다.
 
@@ -27,7 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SAMPLES = ROOT / "examples" / "sample-site"
 LEVELS = ("compact", "regular", "spacious")
-CHECKS = ("밀도 속성", "원시 간격", "역할 건너뛰기", "숫자 변형", "역할 토큰 덮기", "작은 변형")
+CHECKS = ("밀도 속성", "원시 간격", "역할 건너뛰기", "숫자 변형", "역할 토큰 덮기", "작은 변형", "옛 쪽 여백")
 FAIL_IN_SAMPLES = {"역할 토큰 덮기"}
 # 샘플 폴더에서 보지 않는 것: 바깥 라이브러리, 빌드가 만든 파일(머리에 「손으로 고치지 않는다」가 있는 system 의 data.js·component-docs.js)
 SKIP_PARTS = {"lib", "node_modules"}
@@ -43,6 +45,8 @@ DENSITY_ATTR = re.compile(r"\bdata-density\s*=\s*[\"']?([\w-]*)")
 STYLE_BLOCK = re.compile(r"<style\b[^>]*>(.*?)</style>", re.S | re.I)
 SPACING_NOTE = re.compile(r"/\*\s*spacing:\s*\S")
 ALLOWED_PX = {0.0, 1.0, 44.0, 48.0, 56.0}
+# 쪽 틀 이전에 main 이 선언하던 이름. ActionBar 가 읽던 아래 여백(--page-bottom)이다. 지금 역할은 page-pad-bottom
+LEGACY_DECL = re.compile(r"(?:(?<![-\w])--(page-bottom)\s*:(?!:))|(?:setProperty\(\s*[\"'`]--(page-bottom)[\"'`])")
 
 
 def role_names() -> list[str]:
@@ -97,6 +101,8 @@ def scan_file(path: Path, text: str, roles: re.Pattern, site_density: str | None
     # 역할 토큰 덮기: CSS 선언·style 속성·setProperty
     for m in roles.finditer(text):
         add("역할 토큰 덮기", m.start(), m.group(0))
+    for m in LEGACY_DECL.finditer(text):
+        add("옛 쪽 여백", m.start(), m.group(0))
 
     # gap·padding·margin 값
     for start, chunk in css_regions(path, text):

@@ -18911,12 +18911,12 @@ window.SystemData = {
            "글자가 든 `ui-btn--ghost`(아이콘만 든 `ui-btn--ghost ui-btn--icon`을 뺀 전부)를 `ui-btn--text`로 바꾼다. 아이콘만 든 단추는 그대로 둔다. 글자 단추를 간격 없는 블록 상자에 늘어놓았다면 `ui-cluster ui-cluster--16`으로 묶는다. `ui-cluster`에서 글자 단추를 다른 글자 단추나 상자 단추(주·보조) 옆에 두었다면 `ui-cluster--16`을 단다. 제품이 만든 상자(`ui-stack`·제품 grid 등)에 글자 단추를 늘어놓았다면 제품 CSS에서 가로 간격을 16으로 준다. `ui-form-layout__actions` 안 글자 단추에 600px 미만에서 `flex`를 따로 준 제품 CSS는 지운다. 꺼진 ghost 단추의 회색 상자를 기대한 화면이나, ghost 단추에 hover 면·좌우 여백을 따로 준 제품 CSS는 지운다. `.ui-date-range-input__presets .ui-btn`을 꾸몄다면 `.ui-toggle-button`으로 옮긴다"
           ],
           [
-           "**쪽 틀이 생겼다.** `ui-page`가 쪽 위(`page-pad-top`)·아래(`page-pad-bottom`)·좌우(`max(page-gutter, (100% − content-max) ÷ 2)`) 여백과 큰 덩어리 사이(`gap-section`)를 준다. `ActionBar`가 쪽 틀의 마지막 자식이면 768px 미만에서 이 여백만큼 음수 여백을 써서 화면 끝과 바닥글 윗선에 닿는다. 앱 틀 본문 안의 쪽 틀(`.ui-app-shell__main > .ui-page`)은 여백이 없고 배치만 준다. 쪽 틀을 쓰지 않는 옛 마크업(`main`의 마지막 `ActionBar`가 `--page-bottom`을 읽는 규칙)은 판 3 동안 그대로 둔다",
-           "`main`에 선언하던 `--page-gutter`·`--page-bottom`은 `ui-page`로 옮긴다. `<main class=\"app-main\">`처럼 쪽 여백을 준 감싸개를 `<main class=\"ui-page\">`로 바꾸고, 감싸개의 `padding`·`--page-gutter`·`--page-bottom` 선언을 지운다. 여백 크기는 사이트 밀도(`data-density`)로 고른다"
+           "**쪽 틀이 생겼다.** `ui-page`가 쪽 위(`page-pad-top`)·아래(`page-pad-bottom`)·좌우(`max(page-gutter, (100% − content-max) ÷ 2)`) 여백과 큰 덩어리 사이(`gap-section`)를 준다. `ActionBar`가 쪽 틀의 마지막 자식이면 768px 미만에서 이 여백만큼 음수 여백을 써서 화면 끝과 바닥글 윗선에 닿는다. 앱 틀 본문 안의 쪽 틀(`.ui-app-shell__main > .ui-page`)은 여백이 없고 배치만 준다. 띠 쪽(`data-frame=\"bands\"`)은 쪽 틀 여백이 0이라 `ActionBar`에 음수 여백을 주지 않는다. 쪽 틀을 쓰지 않는 옛 마크업(`main`의 마지막 `ActionBar`가 `--page-bottom`을 읽는 규칙)은 판 3 동안 그대로 둔다. `check_spacing.py`가 남은 `--page-bottom` 선언을 「옛 쪽 여백」 경고로 센다",
+           "`main`에 선언하던 `--page-gutter`·`--page-bottom`은 `ui-page`로 옮긴다. `<main class=\"app-main\">`처럼 쪽 여백을 준 감싸개를 `<main class=\"ui-page\">`로 바꾸고, 감싸개의 `padding`·`--page-gutter`·`--page-bottom` 선언을 지운다. 여백 크기는 사이트 밀도(`data-density`)로 고른다. 쪽 틀은 `flex: 1 1 auto`로 남는 폭을 받으므로, 감싸개가 가로 flex 줄 안에 있었어도 폭을 따로 주지 않는다. 세로 flex 줄(`body`) 안에서는 남는 높이도 받아 바닥글이 화면 아래에 붙는다"
           ],
           [
-           "쪽 틀 안의 한 열 폼(`ui-form-layout`)이 글 끝선 `measure`(680)에서 멈춘다. 쪽 틀 밖의 폼은 전처럼 놓인 상자 폭이다",
-           "폼을 쪽 틀로 옮길 때 680보다 넓던 폼(제출 줄의 오른쪽 끝)이 680으로 줄어드는지 본다. 넓게 둬야 하는 폼은 두 열 줄(`__row`)이나 요약 + 폼 격자로 짠다"
+           "쪽 틀 안의 한 열 폼(`ui-form-layout`)이 글 끝선 `measure`(680)에서 멈춘다. 두 열 줄(`__row`)이 섞인 폼도 680에서 멈춘다. 라벨이 왼쪽에 서는 폼(`--horizontal`), 세 열 줄(`__row--3`)이 있는 폼, 카드 안 폼, 쪽 틀 밖의 폼은 전처럼 놓인 상자 폭이다",
+           "폼을 쪽 틀로 옮길 때 680보다 넓던 폼(제출 줄의 오른쪽 끝)이 680으로 줄어드는지 본다. 넓게 둬야 하는 폼은 라벨 왼쪽 폼(`--horizontal`), 세 열 줄(`__row--3`), 요약 + 폼 격자(폼을 카드에 넣는다)로 짠다. 이런 폼은 680에서 멈추지 않는다"
           ],
           [
            "`TableOfContents`가 앱 틀 본문(`ui-app-shell__main`) 안에 있으면 `data-scroll-target` 없이도 그 본문을 스크롤 상자로 쓴다. 읽는 쪽 틀의 옆 칸 안 목차는 `data-fold` 대신 쪽 틀 폭(896px)으로 접힌다",
@@ -18938,7 +18938,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "**쪽 틀(`Page`):** `ui-page`(본문 배치 `data-frame`: `content` 기본 · `read` · `bands`, 쪽 하나의 폭 제한 풀기 `data-width=\"full\"`), 쪽 머리 `ui-page-header`(경로 또는 라벨 · 제목 줄 · 설명 · 메타 줄. 520px 미만에서 동작이 설명 아래 줄), 띠 `ui-band`(`band-pad`, 바탕이 같은 띠가 이어지면 둘째 띠의 위 여백을 접는다. 바탕이 바뀌는 띠는 `ui-band--subtle`), 왼쪽 탐색 틀 `ui-page-shell`(탐색 240, 탐색 항목 글자가 상표와 같은 x, 768px 미만에서 서랍). 읽는 쪽은 본문 608~680과 옆 칸 240을 시작선에 붙이고, 쪽 안쪽 폭 896px 미만에서 옆 칸이 본문 위 접힌 목차가 된다. 1440px `AppShell` 안에서 쪽 제목 x=272, 본문 272~952, 목차 1000~1240이다. `tools/capture/test-page-frame.mjs`가 이 좌표와 접힘, 띠 여백 접기, 390px `ActionBar`, 서랍을 잰다."
+             "text": "**쪽 틀(`Page`):** `ui-page`(본문 배치 `data-frame`: `content` 기본 · `read` · `bands`, 쪽 하나의 폭 제한 풀기 `data-width=\"full\"`), 쪽 머리 `ui-page-header`(경로 또는 라벨 · 제목 줄 · 설명 · 메타 줄. 520px 미만에서 동작이 설명 아래 줄), 띠 `ui-band`(`band-pad`, 바탕이 같은 띠가 이어지면 둘째 띠의 위 여백을 접는다. 바탕이 바뀌는 띠는 `ui-band--subtle`), 왼쪽 탐색 틀 `ui-page-shell`(탐색 240, 탐색 항목 글자가 상표와 같은 x, 768px 미만에서 서랍). 읽는 쪽은 본문 608~680과 옆 칸 240을 시작선에 붙이고, 쪽 안쪽 폭 896px 미만에서 옆 칸이 본문 위 접힌 목차가 된다. 1440px `AppShell` 안에서 쪽 제목 x=272, 본문 272~952, 목차 1000~1240이다. `data-width=\"full\"` 쪽은 겉 틀의 막대(앱 틀 상단 막대, `TopNav` 안쪽)도 넓혀, 1920px에서도 막대 제목·상표와 쪽 제목이 같은 x에서 시작한다. 쪽 머리 제목 줄의 동작 단추는 줄 높이를 늘리지 않아, 제목 ↔ 설명이 단추가 있든 없든 `gap-tight`다. 읽는 쪽 틀이 600px 미만이면 접힌 목차 단추가 44px다. `tools/capture/test-page-frame.mjs`가 이 좌표와 접힘, 띠 여백 접기, 390px `ActionBar`(띠 쪽 포함), 서랍, 1920px `data-width=\"full\"` 막대 정렬, 긴 목차와 짧은 본문, 폼 폭, 가로 flex 안 쪽 폭, 제목 ↔ 설명 간격을 잰다."
             }
            ]
           },
@@ -18946,7 +18946,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "**간격 정적 검사:** `scripts/check_spacing.py`가 샘플 사이트의 마크업·CSS 글자를 읽어 판정 여섯을 센다. 밀도 속성 누락, 원시 px 간격, 역할 건너뛰기(`--space-16` 이상을 `gap`·`padding`·`margin`에 직접 씀, 줄 끝 `/* spacing: 이유 */`로 뺀다), 숫자 변형(`ui-stack--16`·`ui-grid--gap-16` 이상), 역할 토큰 덮기, `compact` 사이트의 작은 변형(`ui-btn--sm`·`ui-table--compact`·`ui-card--compact`)이다. 샘플에서 역할 토큰을 다시 선언하면 종료 코드 1이고 나머지는 경고다. `--root 제품 폴더`로 제품 코드를 보면 모두 경고다. `scripts/test_check_spacing.py`가 판정마다 고정 글자로 시험한다."
+             "text": "**간격 정적 검사:** `scripts/check_spacing.py`가 샘플 사이트의 마크업·CSS 글자를 읽어 판정 일곱을 센다. 밀도 속성 누락, 원시 px 간격, 역할 건너뛰기(`--space-16` 이상을 `gap`·`padding`·`margin`에 직접 씀, 줄 끝 `/* spacing: 이유 */`로 뺀다), 숫자 변형(`ui-stack--16`·`ui-grid--gap-16` 이상), 역할 토큰 덮기, `compact` 사이트의 작은 변형(`ui-btn--sm`·`ui-table--compact`·`ui-card--compact`), 쪽 틀 이전의 옛 이름 `--page-bottom` 선언(「옛 쪽 여백」, 샘플을 쪽 틀로 옮기는 단계에서 실패로 올린다)이다. 샘플에서 역할 토큰을 다시 선언하면 종료 코드 1이고 나머지는 경고다. `--root 제품 폴더`로 제품 코드를 보면 모두 경고다. `scripts/test_check_spacing.py`가 판정마다 고정 글자로 시험한다."
             }
            ]
           },

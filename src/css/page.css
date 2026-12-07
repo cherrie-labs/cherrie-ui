@@ -4,9 +4,10 @@
    겉 틀(AppShell · TopNav · ui-page-shell)은 data-frame 이 아니라 어떤 부품을 쓰느냐로 정한다 */
 
 /* 좌우 여백은 Container · TopNav · AppShell 본문과 같은 식이다. 1440px TopNav 사이트에서 상표와 쪽 제목이 x=120 에서 만난다.
-   ui-page 자신이 컨테이너(ui-page)라, 안쪽 배치가 화면이 아니라 쪽 폭으로 접힌다 */
+   ui-page 자신이 컨테이너(ui-page)라, 안쪽 배치가 화면이 아니라 쪽 폭으로 접힌다.
+   inline-size 컨테이너는 안 내용으로 폭을 정하지 못한다. 가로 flex 줄(제품이 짠 사이드바 + 쪽) 안에서 0 폭이 되지 않게 남는 폭을 받는다(flex: 1) */
 .ui-page {
-  container: ui-page / inline-size;
+  container: ui-page / inline-size; flex: 1 1 auto;
   display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--gap-section); min-width: 0;
   padding: var(--page-pad-top) max(var(--page-gutter), calc((100% - var(--content-max)) / 2)) var(--page-pad-bottom);
 }
@@ -15,14 +16,18 @@
 /* 앱 틀 본문 안: 본문(ui-app-shell__main)이 이미 같은 식으로 여백을 준다. 여백을 두 번 얹지 않고 배치만 준다 */
 .ui-app-shell__main > .ui-page { padding: 0; }
 /* 쪽 하나만 본문 폭 제한을 푼다(data-width="full"). 열이 많은 업무 표가 넓은 화면을 끝까지 쓴다.
-   앱 틀 안에서는 본문의 여백 식이 앱 틀의 본문 폭(--_content)을 읽으므로, 본문 여백을 쪽 여백 하나로 바꾼다. 상단 막대는 그대로다 */
-.ui-app-shell__main:has(> .ui-page[data-width="full"]) { padding-inline: var(--page-gutter); }
+   겉 틀의 막대도 같은 폭을 써서, 막대 제목·상표와 쪽 제목이 어느 화면 폭에서나 한 세로선(page-gutter)에서 시작한다.
+   앱 틀: 본문과 상단 막대가 함께 읽는 본문 폭(--_content)을 100% 로. TopNav: 쪽 틀과 같은 부모 아래의 막대가 content-max 를 100% 로 */
+.ui-app-shell:has(> .ui-app-shell__grid > .ui-app-shell__main > .ui-page[data-width="full"]) { --_content: 100%; }
+:has(> .ui-page[data-width="full"]) > .ui-top-nav .ui-top-nav__inner { --content-max: 100%; }
 
 /* 읽는 쪽(read): 본문(measure)과 옆 칸(side-width)을 한 묶음으로 시작선에 붙인다. 옆 칸은 본문 오른쪽 끝에서 gap-aside 떨어진다.
    쪽 안쪽 폭이 measure 최소(608) + gap-aside + side-width 이상이면 옆 칸을 두고, 본문은 608~680 사이에서 남는 폭을 갖는다.
-   첫 두 줄(쪽 머리 · 본문)을 옆 칸이 함께 차지해, 목차가 쪽 머리 높이에서 시작해 본문 끝까지 따라온다 */
+   첫 두 줄(쪽 머리 · 본문)을 옆 칸이 함께 차지해, 목차가 쪽 머리 높이에서 시작해 본문 끝까지 따라온다.
+   옆 칸이 쪽 머리 + 본문보다 길면 남는 높이는 본문 줄(1fr)이 받는다. 쪽 머리 줄은 제목 높이 그대로다.
+   그래서 본문은 ui-page__body 하나에 담는다. 절을 쪽 틀에 바로 넣으면 첫 절 줄이 남는 높이를 받아 절 사이가 벌어진다 */
 .ui-page[data-frame="read"] {
-  grid-template-columns: minmax(0, var(--measure)) var(--side-width); grid-template-rows: auto auto;
+  grid-template-columns: minmax(0, var(--measure)) var(--side-width); grid-template-rows: auto 1fr;
   justify-content: start; column-gap: var(--gap-aside);
 }
 .ui-page[data-frame="read"]:not(:has(> .ui-page-header)) { grid-template-rows: auto; }
@@ -37,8 +42,9 @@
 /* 앱 틀 본문은 상단 막대 아래에서 스크롤하는 상자다. 목차는 본문 위 여백(page-pad-top) 높이에 멈춘다 */
 .ui-app-shell__main .ui-page__aside .ui-toc--sticky { --_top: var(--page-pad-top); max-height: calc(100dvh - var(--bar) - var(--page-pad-top) - var(--page-pad-bottom)); }
 
-/* 한 열 폼(FormLayout)은 쪽 틀 안에서 글 끝선(measure)에서 멈춘다. 쪽 틀 밖의 폼은 놓인 상자 폭을 그대로 쓴다 */
-.ui-page .ui-form-layout { max-width: var(--measure); }
+/* 한 열 폼(FormLayout)은 쪽 틀 안에서 글 끝선(measure)에서 멈춘다. 쪽 틀 밖의 폼은 놓인 상자 폭을 그대로 쓴다.
+   한 열 폼만이다(두 열 줄 __row 는 680 안에 들어간다). 라벨이 왼쪽에 서는 폼(--horizontal), 세 열 줄(__row--3)이 있는 폼, 카드 안 폼은 놓인 폭을 그대로 쓴다 */
+.ui-page .ui-form-layout:not(.ui-form-layout--horizontal):not(:has(.ui-form-layout__row--3)):not(.ui-card .ui-form-layout) { max-width: var(--measure); }
 
 /* 띠 쪽(bands): 쪽 틀은 여백과 간격을 두지 않는다. 띠 사이 간격은 띠의 안쪽 위아래 여백(band-pad)이 준다 */
 .ui-page[data-frame="bands"] { padding: 0; gap: 0; }
@@ -57,7 +63,9 @@
 
 /* 쪽 머리(ui-page-header): 자리 넷.
    1 경로(Breadcrumb) 또는 작은 라벨(__label) — 아래로 gap-item
-   2 제목 줄(__row): 제목(__title, heading-page) + 배지, 오른쪽 끝에 동작(__actions). 제목 ↔ 배지 ↔ 동작 gap-item
+   2 제목 줄(__row): 제목(__title, heading-page) + 배지, 오른쪽 끝에 동작(__actions). 제목 ↔ 배지 ↔ 동작 gap-item.
+     줄 높이는 제목 줄 높이(heading-page-line)다. 동작 단추가 제목보다 높으면 위아래로 음수 여백을 줘 줄 높이를 늘리지 않는다.
+     그래서 제목 ↔ 설명이 동작 단추가 있든 없든 gap-tight 하나다
    3 설명(__desc, copy-lead, text-2, measure 에서 멈춘다) — 제목에서 gap-tight
    4 메타 줄(__meta) 또는 쪽 사이 탭 — 위로 gap-group
    아래 여백은 없다. 쪽 머리와 첫 덩어리 사이는 ui-page 의 gap 이 준다.
@@ -73,6 +81,7 @@
 .ui-page-header__title { margin: 0; min-width: 0; font: var(--heading-page); letter-spacing: var(--heading-page-tracking); color: var(--text); text-wrap: balance; }
 /* 동작 단추 자리의 글자 크기를 정해 둔다: 혼자 놓인 링크가 바깥 글자 크기를 받지 않게 */
 .ui-page-header__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap-item); margin-inline-start: auto; font: var(--type-label); }
+.ui-page-header__row > .ui-page-header__actions { margin-block: min(0px, (var(--heading-page-line) - var(--control-h)) / 2); }
 .ui-page-header__desc { margin-top: var(--gap-tight); max-width: var(--measure); font: var(--copy-lead); color: var(--text-2); }
 .ui-page-header__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--gap-item); margin-top: var(--gap-group); font: var(--type-body-sm); color: var(--text-2); }
 /* 동작을 설명 아래 줄에 두는 모양(spacious 쪽 머리, 띠 제목 묶음): __actions 를 제목 줄 밖, 설명 뒤에 둔다 */
@@ -81,7 +90,7 @@
   .ui-page-header > .ui-page-header__row { display: contents; }
   .ui-page-header > .ui-page-header__row > * { flex: 0 1 auto; }
   .ui-page-header > .ui-page-header__row:not(:first-child) > :not(.ui-page-header__actions) { margin-top: var(--gap-item); }
-  .ui-page-header > .ui-page-header__row > .ui-page-header__actions { order: 1; flex: 0 0 100%; margin-inline-start: 0; margin-top: var(--gap-group); }
+  .ui-page-header > .ui-page-header__row > .ui-page-header__actions { order: 1; flex: 0 0 100%; margin-inline-start: 0; margin-block: var(--gap-group) 0; }
   .ui-page-header > .ui-page-header__meta { order: 2; }
 }
 

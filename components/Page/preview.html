@@ -11,6 +11,8 @@
   .pv-cap:first-child { border-top: 0; }
   .pv-device { height: 760px; border-block: 1px solid var(--border); }
   .pv-frame { border-block: 1px solid var(--border); }
+  /* 동작 줄 견본은 높이가 정해진 스크롤 상자다. 768px 미만에서 sticky 막대가 이 상자 바닥에 붙어, 캡처에 쪽 머리가 함께 보인다 */
+  .pv-scroll { height: 480px; overflow-y: auto; border-block: 1px solid var(--border); }
   /* 견본 안에서는 탐색 높이를 화면 높이(100dvh − 막대) 대신 내용 높이로 둔다 */
   #pf-shell .ui-page-shell__nav { height: auto; align-self: stretch; }
   .pv-foot { padding: var(--space-24) var(--space-16); background: var(--bg-subtle); border-top: 1px solid var(--border); font: var(--type-body-sm); color: var(--text-2); }
@@ -283,8 +285,8 @@
   </div>
 </div>
 
-<p class="pv-cap">쪽 끝의 동작 줄 — ui-page 의 마지막 ActionBar. 768px 미만에서 화면 아래에 붙고, 끝까지 내리면 바닥글 윗선에 닿는다</p>
-<div class="pv-frame" id="pf-actionbar">
+<p class="pv-cap">쪽 끝의 동작 줄 — ui-page 의 마지막 ActionBar. 768px 미만에서 스크롤 상자 아래에 붙고, 끝까지 내리면 바닥글 윗선에 닿는다</p>
+<div class="pv-scroll" id="pf-actionbar">
   <main class="ui-page">
     <header class="ui-page-header">
       <div class="ui-page-header__row"><h2 class="ui-page-header__title">새 프로젝트</h2></div>

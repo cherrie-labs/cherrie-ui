@@ -18,8 +18,8 @@ const preview = await fs.readFile(path.join(root, 'components/Page/preview.html'
 // 미리보기를 그대로 띄운다. CDN 글꼴은 막고, standalone.js 대신 빌드 파일을 넣는다
 const html = preview.replace('<script src="../standalone.js"></script>', '')
   .replace(/<head\b[^>]*>/i, m => `${m}<style>${tokens}\n${css}</style><script>${js.replace(/<\/script/gi, '<\\/script')}</script>`);
-const server = http.createServer((req, res) => { res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); res.end(req.url.startsWith('/fixture') ? fixtureHtml : html); });
-let fixtureHtml = '';
+const server = http.createServer((req, res) => { res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); res.end(req.url.startsWith('/fixture2') ? fixtureHtml2 : req.url.startsWith('/fixture') ? fixtureHtml : html); });
+let fixtureHtml = '', fixtureHtml2 = '';
 await new Promise(r => server.listen(0, '127.0.0.1', r));
 const origin = `http://127.0.0.1:${server.address().port}`;
 const doc = body => `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${tokens}\n${css}\nbody{margin:0}</style><script>${js.replace(/<\/script/gi, '<\\/script')}</script></head><body class="ui-root">${body}</body></html>`;
@@ -96,7 +96,11 @@ try {
   const desc = await box(page, '#pf-content .ui-page-header__desc');
   const actions = await box(page, '#pf-content .ui-page-header__actions');
   assert(actions.top >= desc.bottom, '520px 미만 쪽 머리: 동작이 설명 아래 줄');
-  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  // 동작 줄 견본은 스크롤 상자다. 맨 위에서는 쪽 머리가 상자 안에 보이고 막대 위에 있다
+  const abBox = await box(page, '#pf-actionbar');
+  const abTitle = await box(page, '#pf-actionbar .ui-page-header__title');
+  assert(abTitle.top >= abBox.top && abTitle.bottom <= (await box(page, '#pf-actionbar .ui-action-bar')).top, '390 동작 줄 견본: 쪽 머리가 막대 위에 보인다');
+  await page.$eval('#pf-actionbar', el => { el.scrollTop = el.scrollHeight; });
   await page.waitForTimeout(200);
   const bar = await box(page, '#pf-actionbar .ui-action-bar');
   const foot = await box(page, '#pf-ab-foot');
@@ -120,8 +124,8 @@ try {
       <aside class="ui-page__aside" id="fx-aside">옆 칸</aside>
     </main>
     <div style="height:600px"><div class="ui-app-shell" data-ui="app-shell"><div class="ui-app-shell__grid">
-      <div class="ui-app-shell__side"></div><header class="ui-app-shell__top"></header>
-      <main class="ui-app-shell__main" id="fx-main"><div class="ui-page" data-width="full" id="fx-full"><p>표</p><div class="ui-action-bar" id="fx-bar"><button class="ui-btn ui-btn--primary" type="button">저장</button></div></div></main>
+      <div class="ui-app-shell__side"></div><header class="ui-app-shell__top"><h1 class="ui-app-shell__title" id="fx-bar-title">주문</h1></header>
+      <main class="ui-app-shell__main" id="fx-main"><div class="ui-page" data-width="full" id="fx-full"><header class="ui-page-header"><div class="ui-page-header__row"><h2 class="ui-page-header__title" id="fx-full-title">주문 목록</h2></div></header><p>표</p><div class="ui-action-bar" id="fx-bar"><button class="ui-btn ui-btn--primary" type="button">저장</button></div></div></main>
     </div></div></div>`);
   page = await open(1440, origin + '/fixture');
   near((await box(page, '#fx-title')).left, (await box(page, '#fx-brand')).left, 'TopNav 읽는 쪽 제목 x = 상표 x');
@@ -131,11 +135,69 @@ try {
   await page.setViewportSize({ width: 1920, height: 900 }); await page.waitForTimeout(100);
   const full = await box(page, '#fx-full');
   near(full.left, 240 + 32, '1920 data-width="full" 쪽 왼쪽'); near(full.right, 1920 - 32, '1920 data-width="full" 쪽 오른쪽');
+  // 상단 막대 제목도 같은 x 에서 시작한다(1440 에서는 두 식이 같은 값이라 1920 에서 잰다)
+  near((await box(page, '#fx-bar-title')).left, (await box(page, '#fx-full-title')).left, '1920 data-width="full" 막대 제목 x = 쪽 제목 x');
   await page.setViewportSize({ width: 700, height: 900 }); await page.waitForTimeout(100);
   const m = await page.$eval('#fx-bar', el => { const s = getComputedStyle(el); return [s.marginLeft, s.marginRight, s.marginBottom, s.marginTop].map(parseFloat); });
   assert.deepEqual(m, [-16, -16, -32, 0], `앱 틀 안 쪽 틀의 ActionBar 여백 ${m}`);
   await page.close();
-  console.log('PASS: 읽는 쪽 좌표 1440·1200 · 896 미만 접힘 · 상표 = 쪽 제목(TopNav·page-shell) · 띠 위 여백 접기 · 짧은 칸 · 390 ActionBar · page-shell 서랍 · data-width="full"');
+  // 고정 HTML 2: TopNav + data-width="full" 쪽, 긴 목차와 짧은 본문, 폼 폭, 띠 쪽 마지막 ActionBar, 가로 flex 안 쪽 틀.
+  // 견본마다 감싸개 div 하나에 넣는다. full 쪽의 막대 넓히기는 같은 부모 아래 TopNav 에만 걸린다
+  fixtureHtml2 = doc(`
+    <div><header class="ui-top-nav"><div class="ui-top-nav__inner"><a class="ui-top-nav__brand" id="f2-brand" href="#">상표</a></div></header>
+      <main class="ui-page" data-width="full"><header class="ui-page-header"><div class="ui-page-header__row"><h1 class="ui-page-header__title" id="f2-title">주문</h1></div></header><p>표</p></main></div>
+    <div><header class="ui-top-nav"><div class="ui-top-nav__inner"><a class="ui-top-nav__brand" id="f2-brand-c" href="#">상표</a></div></header></div>
+    <div><main class="ui-page" data-frame="read" id="f2-read">
+      <header class="ui-page-header" id="f2-read-head"><div class="ui-page-header__row"><h1 class="ui-page-header__title" id="f2-read-title">제목</h1></div></header>
+      <div class="ui-page__body" id="f2-read-body"><section><p>짧은 글</p></section><section><p>짧은 글</p></section><section><p>짧은 글</p></section></div>
+      <aside class="ui-page__aside"><div style="height:840px">목차</div></aside>
+    </main></div>
+    <div><main class="ui-page" id="f2-forms">
+      <form class="ui-form-layout" id="f2-form-one"><div class="ui-field"><label class="ui-field__label" for="f2-a">이름</label><input class="ui-input" id="f2-a"></div></form>
+      <form class="ui-form-layout" id="f2-form-2"><div class="ui-form-layout__row"><div class="ui-field"><label class="ui-field__label" for="f2-e">이름</label><input class="ui-input" id="f2-e"></div></div></form>
+      <form class="ui-form-layout ui-form-layout--horizontal" id="f2-form-h"><div class="ui-field"><label class="ui-field__label" for="f2-b">이름</label><input class="ui-input" id="f2-b"></div></form>
+      <form class="ui-form-layout" id="f2-form-3"><div class="ui-form-layout__row ui-form-layout__row--3"><div class="ui-field"><label class="ui-field__label" for="f2-c">시</label><input class="ui-input" id="f2-c"></div></div></form>
+      <div class="ui-card"><form class="ui-form-layout" id="f2-form-card"><div class="ui-field"><label class="ui-field__label" for="f2-d">이름</label><input class="ui-input" id="f2-d"></div></form></div>
+    </main></div>
+    <div><main class="ui-page" data-frame="bands"><section class="ui-band"><p>띠</p></section><div class="ui-action-bar" id="f2-bands-bar"><button class="ui-btn ui-btn--primary" type="button">저장</button></div></main></div>
+    <div style="display:flex" id="f2-flex"><nav style="width:200px;flex:none">탐색</nav><main class="ui-page" id="f2-flex-page"><p>본문</p></main></div>`);
+  page = await open(1920, origin + '/fixture2');
+  near((await box(page, '#f2-brand')).left, 32, '1920 TopNav + full 상표 x');
+  near((await box(page, '#f2-title')).left, 32, '1920 TopNav + full 쪽 제목 x');
+  near((await box(page, '#f2-brand-c')).left, 360, '1920 full 쪽과 부모가 다른 TopNav 는 그대로');
+  await page.setViewportSize({ width: 1440, height: 900 }); await page.waitForTimeout(100);
+  // 목차(840)가 쪽 머리 + 본문보다 길어도 쪽 머리 줄은 제목 높이, 본문은 쪽 머리 아래 gap-section(32)
+  const rHead = await box(page, '#f2-read-head'); const rTitle = await box(page, '#f2-read-title'); const rBody = await box(page, '#f2-read-body');
+  near(rHead.bottom - rHead.top, rTitle.bottom - rTitle.top, '긴 목차: 쪽 머리 높이 = 제목 높이');
+  near(rBody.top - rHead.bottom, 32, '긴 목차: 쪽 머리 ↔ 본문 gap-section');
+  // 한 열 폼만 measure(680)에서 멈춘다
+  near((await box(page, '#f2-form-one')).width, 680, '쪽 틀 안 한 열 폼 폭');
+  near((await box(page, '#f2-form-2')).width, 680, '두 열 줄이 섞인 폼도 680');
+  const pageInner = (await box(page, '#f2-forms')).width - 2 * 120;
+  near((await box(page, '#f2-form-h')).width, pageInner, '라벨 왼쪽 폼은 쪽 폭');
+  near((await box(page, '#f2-form-3')).width, pageInner, '세 열 줄 폼은 쪽 폭');
+  assert((await box(page, '#f2-form-card')).width > 680, '카드 안 폼은 measure 에서 멈추지 않는다');
+  await page.setViewportSize({ width: 1200, height: 900 }); await page.waitForTimeout(100);
+  near((await box(page, '#f2-flex-page')).width, 1000, '1200 가로 flex 안 쪽 틀 폭(1200 − 탐색 200)');
+  await page.setViewportSize({ width: 390, height: 900 }); await page.waitForTimeout(100);
+  const bandsBar = await box(page, '#f2-bands-bar');
+  near(bandsBar.left, 0, '390 띠 쪽 ActionBar 왼쪽'); near(bandsBar.right, 390, '390 띠 쪽 ActionBar 오른쪽');
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390, '390 가로로 넘치지 않는다');
+  assert.deepEqual(page.errors, []);
+  await page.close();
+
+  // 쪽 머리 제목 ↔ 설명: 제목 줄에 동작 단추가 있어도 gap-tight(compact·regular 4). 390 에서는 단추가 설명 아래로 간다
+  for (const width of [1440, 700, 390]) {
+    page = await open(width);
+    const gaps = await page.$$eval('#pf-headers .ui-page-header', hs => hs.map(h => h.querySelector('.ui-page-header__desc').getBoundingClientRect().top - h.querySelector('.ui-page-header__title').getBoundingClientRect().bottom));
+    assert.deepEqual(gaps.map(g => Math.round(g)), [4, 4, 8], `${width} 쪽 머리 제목 ↔ 설명 ${gaps}`);
+    if (width === 390) {
+      const toggle = await page.$eval('#pf-read .ui-toc__toggle', n => n.getBoundingClientRect().height);
+      assert(toggle >= 44, `390 접힌 목차 단추 높이 ${toggle}`);
+    }
+    await page.close();
+  }
+  console.log('PASS: 읽는 쪽 좌표 1440·1200 · 896 미만 접힘 · 상표 = 쪽 제목(TopNav·page-shell) · 띠 위 여백 접기 · 짧은 칸 · 390 ActionBar · page-shell 서랍 · data-width="full"(1920 막대 정렬) · 긴 목차 · 폼 폭 · 띠 쪽 ActionBar · 가로 flex · 제목 ↔ 설명 · 접힌 목차 44');
 } finally {
   await browser.close();
   server.close();

@@ -18,8 +18,8 @@
   main:not(.ui-app-shell__main) > .ui-action-bar:last-child { margin-top: -1px; margin-bottom: calc(-1 * var(--page-bottom, 0px)); }
   /* 쪽 틀(ui-page)의 마지막 자식이면 쪽의 아래 여백(--page-pad-bottom)과 좌우 여백(--page-gutter)만큼 음수 여백을 준다.
      줄이 화면 가장자리까지 닿고, 끝까지 내렸을 때 바닥(다음 구역의 윗선)에 붙는다. 위 main 규칙보다 먼저다(main 이 ui-page 여도).
-     앱 틀 본문 안의 ui-page 는 아래 여백이 없어 이 규칙을 걸지 않는다(아래 @container 규칙) */
-  :not(.ui-app-shell__main) > .ui-page > .ui-action-bar:last-child { margin: -1px calc(-1 * var(--page-gutter)) calc(-1 * var(--page-pad-bottom)); }
+     앱 틀 본문 안의 ui-page 는 아래 여백이 없어 이 규칙을 걸지 않는다(아래 @container 규칙). 띠 쪽(bands)은 쪽 틀 여백이 0 이라 걸지 않는다 */
+  :not(.ui-app-shell__main) > .ui-page:not([data-frame="bands"]) > .ui-action-bar:last-child { margin: -1px calc(-1 * var(--page-gutter)) calc(-1 * var(--page-pad-bottom)); }
   .ui-action-bar > .ui-btn { flex: 1 1 0; min-width: 0; --_h: var(--control-lg); --_px: var(--space-20); font-size: var(--type-title-size); }
   /* 화면 아래에 고정된 탭 막대(MobileNav --fixed)가 있으면 그 위에 선다. 탭 막대 높이 = bar(56px) + 위 선 1px + 안전 영역.
      안전 영역은 탭 막대가 이미 비우므로 이 줄의 아래 여백에서는 뺀다 */
