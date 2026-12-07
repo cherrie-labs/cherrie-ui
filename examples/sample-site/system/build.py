@@ -143,9 +143,9 @@ def token_table(doc):
     for kind in ("spacing", "radius", "shadow", "size", "duration", "easing", "distance", "scale", "blur", "zIndex", "breakpoint"):
         for t in doc[kind]["tokens"]:
             out[t["name"]] = {"kind": TOKEN_KIND[kind], "href": token_href(kind, t["name"])}
-    # 밀도 역할(tokens.json density): 부품이 읽는 --page-gutter 등. 종류와 쪽은 역할이 가리키는 원시 토큰 묶음을 따른다
+    # 밀도 역할(tokens.json density): 부품이 읽는 --page-gutter·--gap-block 등. 「간격과 밀도」 쪽의 역할 표로 간다
     for kind, t in role_tokens(doc):
-        out[t["name"]] = {"kind": TOKEN_KIND[kind], "href": token_href(kind, t["name"])}
+        out[t["name"]] = {"kind": "밀도 역할", "href": role_href(t["name"])}
     return out
 
 
@@ -193,7 +193,7 @@ NAV = [
         ("tokens", "tokens.html", "토큰"),
         ("foundations-color", "foundations-color.html", "색"),
         ("foundations-type", "foundations-type.html", "글자"),
-        ("foundations-space", "foundations-space.html", "간격"),
+        ("foundations-space", "foundations-space.html", "간격과 밀도"),
         ("foundations-radius", "foundations-radius.html", "모서리"),
         ("foundations-shadow", "foundations-shadow.html", "그림자"),
         ("foundations-motion", "foundations-motion.html", "움직임"),
@@ -235,8 +235,14 @@ def nav():
     return {"groups": groups}
 
 
-# 기초 쪽에 행이 있는 밀도 역할. 검색 색인은 이 역할만 담는다. 다른 역할은 기초 쪽에 행이 생길 때 더한다
-DOC_ROLES = {"page-gutter"}
+# 밀도 역할(tokens.json density)은 종류와 상관없이 「간격과 밀도」 쪽의 역할 표에 한 행씩 있다(id="token-<이름>")
+ROLE_PAGE = "foundations-space.html"
+
+
+def role_href(name):
+    target = ROLE_PAGE if (HERE / ROLE_PAGE).exists() else "tokens.html"
+    return f"{target}#token-{name}"
+
 
 # 토큰 묶음 → 그 값을 자세히 보이는 기초 쪽. 쪽이 아직 없으면 tokens.html 의 같은 행(id="token-<이름>")으로 간다.
 TOKEN_PAGES = {
@@ -283,9 +289,7 @@ def search_index(doc, comps, marks):
             tokens.append({"name": t["name"], "kind": TOKEN_KIND[kind], "hint": first_sentence(t.get("usage", "")),
                            "href": token_href(kind, t["name"])})
     for kind, t in role_tokens(doc):
-        if t["name"] in DOC_ROLES:
-            tokens.append({"name": t["name"], "kind": TOKEN_KIND[kind], "hint": first_sentence(t["usage"]),
-                           "href": token_href(kind, t["name"])})
+        tokens.append({"name": t["name"], "kind": "밀도 역할", "hint": first_sentence(t["usage"]), "href": role_href(t["name"])})
     # 클래스: src/css 가 정의하는 ui- 클래스 가운데, 블록이 어느 컴포넌트의 자기 블록(usage.py 의 표지)인 것만
     owner = {}
     for name, m in marks.items():
@@ -302,6 +306,24 @@ def search_index(doc, comps, marks):
         "tokens": tokens,
         "classes": cls,
     }
+
+
+# 「간격과 밀도」·「레이아웃」 쪽이 예시 틀로 보이는 미리보기 예시 묶음(부품, data-example 이름). 코드는 상세 쪽과 같은 것이다
+FOUNDATION_EXAMPLES = [
+    ("Table", "밀도 세 단계"), ("DataTable", "밀도 세 단계"), ("Card", "밀도 세 단계"), ("Section", "밀도 세 단계"),
+    ("FormLayout", "밀도 세 단계"), ("Page", "쪽 머리 자리 넷과 밀도"), ("Page", "앱 틀 안의 읽는 쪽"),
+    ("Page", "상단 막대 사이트의 한 열 쪽"), ("Page", "왼쪽 탐색이 있는 문서 사이트"), ("Page", "띠 쪽"),
+]
+
+
+def foundation_examples(docs):
+    out = {}
+    for comp, name in FOUNDATION_EXAMPLES:
+        e = next((x for x in docs[comp]["examples"] if x["name"] == name), None)
+        if e is None:
+            sys.exit(f"build.py: components/{comp}/preview.html 에 data-example=\"{name}\" 이 없다(FOUNDATION_EXAMPLES)")
+        out[f"{comp}/{name}"] = {"component": comp, **e}
+    return out
 
 
 def build():
@@ -328,6 +350,7 @@ def build():
         # 안내 쪽(시작하기·기초·패턴·문구·변경 기록·기여)의 글과 원천에서 뽑은 사실(guides.py)
         "guides": guides(doc, comps, [{"id": g, "label": GROUP_KO.get(g, g)} for g in GROUP_ORDER], search["classes"]),
     }
+    data["guides"]["foundations"]["examples"] = foundation_examples(docs)
     body = json.dumps(data, ensure_ascii=False, indent=1)
     target = HERE / "assets" / "data.js"
     target.parent.mkdir(exist_ok=True)

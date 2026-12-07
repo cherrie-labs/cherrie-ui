@@ -75,5 +75,25 @@ try {
   const svg=await fs.readFile(path.join(fixture,'strict',warning.crop),'utf8');
   assert(svg.includes('stroke="#ff2020"'));
   assert((await fs.readFile(path.join(fixture,'strict/index.html'),'utf8')).includes(warning.crop));
-  console.log('PASS: HTML 보존·스크립트 순서·4조건·오류 수집·실패 종료·동일/다른 PNG 비교·바뀜 비실패·layout 경고/strict 종료·빨간 상자 확대');
+  // 쪽 단위 검사: 샘플 쪽의 관문 경고는 기본 실패(종료 코드 1, failures 'page'), --page-advisory 면 경고로만 남는다
+  await fs.mkdir(path.join(fixture,'examples/sample-site/demo'), {recursive:true});
+  await fs.writeFile(path.join(fixture,'examples/sample-site/demo/capture.json'), JSON.stringify({ pages: [{ name: 'demo-good', path: 'good.html' }, { name: 'demo-bad', path: 'bad.html', note: '<html>에 data-density 가 없다' }] }));
+  const samplePage = html => `<!doctype html><html ${html}><head><meta charset="utf-8"><style>body{margin:0;min-height:120px;background:white;color:black}</style></head><body><main><p>샘플 쪽 글</p></main></body></html>`;
+  await fs.writeFile(path.join(fixture,'examples/sample-site/demo/good.html'), samplePage('lang="ko" data-density="regular"'));
+  await fs.writeFile(path.join(fixture,'examples/sample-site/demo/bad.html'), samplePage('lang="ko"'));
+  const gated = await run(['--only','Sample-demo-*','--out',path.join(fixture,'gated')]);
+  assert.equal(gated.code,1,gated.output);
+  const gatedReport=JSON.parse(await fs.readFile(path.join(fixture,'gated/report.json')));
+  assert.equal(gatedReport.page.strict,true);
+  for (const c of gatedReport.captures) {
+    const bad = c.component==='Sample-demo-bad' && c.theme==='light';
+    assert.deepEqual(c.failures, bad ? ['page'] : [], `${c.component} ${c.condition}: ${JSON.stringify(c.page?.warnings)}`);
+  }
+  assert(gatedReport.captures.find(c=>c.component==='Sample-demo-bad'&&c.condition==='light-1200').page.warnings.some(w=>w.gate&&w.category==='밀도 속성과 섬'));
+  const relaxed = await run(['--only','Sample-demo-bad','--page-advisory','--out',path.join(fixture,'relaxed')]);
+  assert.equal(relaxed.code,0,relaxed.output);
+  const relaxedReport=JSON.parse(await fs.readFile(path.join(fixture,'relaxed/report.json')));
+  assert.equal(relaxedReport.page.strict,false);
+  assert(relaxedReport.page.gateWarnings>=2 && relaxedReport.summary.failed===0);
+  console.log('PASS: HTML 보존·스크립트 순서·4조건·오류 수집·실패 종료·동일/다른 PNG 비교·바뀜 비실패·layout 경고/strict 종료·빨간 상자 확대·샘플 쪽 관문 실패/--page-advisory');
 } finally { await fs.rm(fixture,{recursive:true,force:true}); }

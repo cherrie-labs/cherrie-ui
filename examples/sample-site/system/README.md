@@ -14,16 +14,16 @@ python3 examples/sample-site/system/build.py
 | --- | --- | --- |
 | `index.html` 개요 | Armatura가 무엇인지와 지금 개수, 원칙 세 절의 요약(원칙 쪽으로 가는 행), 쓰는 법 네 단계, 샘플 모음으로 가는 단추 | Heading, List, CodeBlock, Section(구분선), Button |
 | `principles.html` 원칙 | 저장소 README의 「내용 원칙」「조립 원칙」「사람이 짠 화면처럼」(위계와 강조·묶음과 배치·장식과 기호·내용·취향) 전문 | Heading, Section(구분선), Link, Text |
-| `getting-started.html` 시작하기 | `USING.md` 전부(먼저 읽을 것·절차 1~4단계·아티팩트에서·하지 말 것). 코드 블록마다 머리줄 복사. 글 속 `patterns.md`·`copy.md`와 부품 이름은 이 사이트의 쪽으로 잇는다 | Heading, Section, Markdown(Prose), CodeBlock, Table, Link |
+| `getting-started.html` 시작하기 | `USING.md` 전부(먼저 읽을 것·절차 1~5단계·아티팩트에서·하지 말 것). 코드 블록마다 머리줄 복사. 글 속 `patterns.md`·`copy.md`와 부품 이름은 이 사이트의 쪽으로 잇는다 | Heading, Section, Markdown(Prose), CodeBlock, Table, Link |
 | `tokens.html` 토큰 | 기초 쪽 아홉으로 가는 카드(묶음별 개수, README 첫 문단)와 새로 생긴 토큰 표. 토큰이 한 쪽이던 때의 주소(`#s-color`·`#s-size`·`#token-<이름>`)는 그 값이 옮겨 간 기초 쪽으로 보낸다 | Card(interactive), Grid, Table, CopyButton, Badge |
 | `foundations-color.html` 색 | 새로 생긴 토큰 카드(쓰임·더한 판·읽는 부품·실제 부품 견본), 쓰임별 표(밝음·어두움 값을 한 칸에, 대비가 가장 낮은 쌍), 원시 팔레트, README 「색 — 두 층」「상태 색」 | Card, MetadataList, Table, CopyButton, Badge, Checkbox, Radio, Switch |
 | `foundations-type.html` 글자 | 새 토큰(`section-title`·`stat`)과 견본, 글꼴, 묶음별 글자 스타일, README 「글자」 | Section, Stat, Table, CopyButton |
-| `foundations-space.html` 간격 | `page-gutter` 카드와 쪽 여백 그림(600px 이상·미만), 간격 막대 표, README 「간격」「정렬」 | Card, Table, CopyButton |
+| `foundations-space.html` 간격과 밀도 | 그릇 다섯 겹 그림, 밀도 역할 28개 표(간격·쪽과 띠 여백·상자와 행 안쪽·높이·글자·폭), 견본의 밀도를 바꿔 보는 상자, 샘플 사이트별 밀도, 섞는 규칙과 짝 둘, 행 높이(`Table`·`DataTable` 「밀도 세 단계」 예시), 좁은 폭 값, 원시 눈금, 검사기 셋의 판정, README 「간격」「밀도」 | SegmentedControl, PageHeader, Table, Card, Grid, DoDont, Example, Badge, CopyButton |
 | `foundations-radius.html` 모서리 | 상자 견본, 표, README 「모양」 | Grid, Table, CopyButton |
 | `foundations-shadow.html` 그림자 | `photo-ring` 견본(사진 자리), 두 테마 판, 표, README 「면과 그림자」「사진」 | AspectRatio, Card, Table |
 | `foundations-motion.html` 움직임 | 길이·곡선·거리·비율·흐림 표마다 재생 단추와 「모두 재생」, README 「움직임」(부품별 열림·닫힘 표) | Button, Table, CopyButton |
 | `foundations-icons.html` 아이콘 | `vendor/phosphor`의 93개 격자. 이름 검색(결과 없음은 copy.md 「검색만 0개」), 굵기·크기 분할 선택, 이름 복사, 쓰는 부품 수(`dist/components.json`). 크기 토큰 표, README 「아이콘」 | TextField, SegmentedControl, Icon, CopyButton, EmptyState |
-| `foundations-layout.html` 레이아웃 | 폭 기준, 크기(막대 옆 실제 단추·입력 칸), 쪽 여백 그림, Container·Grid(README 마크업과 12열 예시), 겹침 순서, README 「배치」「덜 그리기 — 업무용 대시보드」 | Table, Example, Grid, Card, CodeBlock |
+| `foundations-layout.html` 레이아웃 | 폭 토큰과 시작선 하나·끝선 둘 그림, 쪽 틀 셋·겉 틀 셋·폭 속성 둘과 쓰는 샘플(`Page` README 「쪽 틀과 겉 틀」과 예시 셋), 쪽 머리 값, 절 리듬과 제목 순서, 읽는 쪽 1440px 좌표 세 경우, 띠 값, 표와 폼의 폭, 격자와 폭 기준(Grid·Container), 쪽 여백 그림, 크기, 겹침 순서, README 「배치」「정렬」「덜 그리기 — 업무용 대시보드」 | Table, Example, Grid, Card, CodeBlock, DoDont |
 | `foundations-accessibility.html` 접근성 | `check_contrast.py`의 검사 넷 전부: 대비 쌍(프리셋별, 요약 통계, 전체·3:1·프리셋이 바꾼 쌍·미달 거르기, 글자·선 색 묶음별 소제목, 두 테마 견본), 상태 짝, 키·위험 색상각, 프리셋 고정 토큰. 포커스 링(견본 칸으로 포커스 옮기기, `00-base.css` 규칙), 움직임 줄이기(`zz-reduced-motion.css` 전부), README 「접근성」「상태 표시」 | Stat, SegmentedControl, Table, CodeBlock, Button, TextField, Checkbox |
 | `components.html` 컴포넌트 | 분류별 썸네일 카드 격자(화면 견본은 뺐다, 1200px에서 세 줄). 썸네일은 위 막대에서 고른 테마의 판, 이름, README 첫 문단, 샘플에서 쓴 곳 수. 이름·설명 거르기, 분류 칩, 「샘플에서 아직 쓰지 않은 것만」, 결과 없음 상태 | TextField, Tag(필터 칩), Section, Grid, Card(compact), AspectRatio, EmptyState |
 | `component.html?name=<이름>` 상세 | 모든 부품이 같은 차례의 표준 절을 쓴다(아래 「컴포넌트 상세의 표준 절」). 원천이 없는 절은 그리지 않는다 | Breadcrumb, Heading, Tag, Example, DoDont, Table, Kbd, CodeBlock, CopyButton, List, Card, AspectRatio, Accordion, EmptyState, Grid, Icon |
