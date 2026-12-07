@@ -23,9 +23,10 @@ def declared(text):
 
 
 class SourceTest(unittest.TestCase):
-    def test_two_or_three_themes_with_name_and_summary(self):
+    def test_at_least_two_themes_with_name_and_summary(self):
+        # 문서가 「themes.json 에 한 벌을 더한다」고 안내하므로 위 한도는 두지 않는다
         its = bt.items()
-        self.assertTrue(2 <= len(its) <= 3, [i["id"] for i in its])
+        self.assertGreaterEqual(len(its), 2, [i["id"] for i in its])
         for it in its:
             self.assertTrue(it["name"] and it["summary"].endswith("다."), it["id"])
 
@@ -82,8 +83,8 @@ class RejectTest(unittest.TestCase):
 class ContrastTest(unittest.TestCase):
     def test_sample_themes_pass(self):
         with redirect_stdout(io.StringIO()):
-            fails, total, hue = cc.check_sample_themes(load())
-        self.assertEqual((fails, hue), (0, 0))
+            fails, total, states, hue = cc.check_sample_themes(load())
+        self.assertEqual((fails, states, hue), (0, 0, 0))
         self.assertGreater(total, 0)
 
     def test_red_brand_fails_hue_gap(self):
@@ -91,9 +92,51 @@ class ContrastTest(unittest.TestCase):
         orange = {"id": "orange", "name": "주황", "summary": "시험용이다.", "brand": "#e8590c"}
         out = io.StringIO()
         with mock.patch.object(bt, "items", return_value=[orange]), redirect_stdout(out):
-            _f, _t, hue = cc.check_sample_themes(load())
+            _f, _t, _s, hue = cc.check_sample_themes(load())
         self.assertGreater(hue, 0)
         self.assertIn("견본 테마 orange", out.getvalue())
+
+    def test_state_steps_collapse_fails(self):
+        # 대표색 계산이 brand-500·600 을 같은 값으로 내면 consumer 프리셋 주 단추의 hover 가 평소와 같아진다 — 상태 짝 검사가 잡아야 한다
+        ink = next(i for i in bt.items() if i["id"] == "ink")
+        real = bt.brand_values
+
+        def flat(item):
+            v = dict(real(item))
+            v["600"] = v["500"]
+            return v
+        out = io.StringIO()
+        with mock.patch.object(bt, "items", return_value=[ink]), mock.patch.object(bt, "brand_values", side_effect=flat), redirect_stdout(out):
+            _f, _t, states, _h = cc.check_sample_themes(load())
+        self.assertGreater(states, 0)
+        self.assertIn("견본 테마 ink·consumer: 상태 짝 값 같음", out.getvalue())
+
+
+class StaleFileTest(unittest.TestCase):
+    """themes.json 에 없는 themes/*.css 는 build_themes.py 가 만든 파일(머리줄이 있는 것)만 지운다. 손으로 둔 파일은 남기고 알린다."""
+
+    def setUp(self):
+        import tempfile
+        self.tmp = Path(tempfile.mkdtemp())
+        self.patch = mock.patch.object(bt, "DIR", self.tmp)
+        self.patch.start()
+
+    def tearDown(self):
+        import shutil
+        self.patch.stop()
+        shutil.rmtree(self.tmp)
+
+    def test_keeps_hand_made_and_removes_generated(self):
+        mine = self.tmp / "my-brand.css"
+        mine.write_text(":root { --brand-400: #123456; }\n")
+        old = self.tmp / "old.css"
+        old.write_text(f'@import url("https://x");\n\n/* Armatura 견본 테마 「옛」(old) — {bt.MARK}. 손으로 고치지 않는다. */\n')
+        out = io.StringIO()
+        with redirect_stdout(out):
+            bt.write({self.tmp / "ink.css": "x"})
+        self.assertTrue(mine.exists(), "손으로 둔 테마가 지워졌다")
+        self.assertFalse(old.exists(), "build_themes.py 가 만든 낡은 파일이 남았다")
+        self.assertIn("my-brand.css", out.getvalue())
 
 
 if __name__ == "__main__":

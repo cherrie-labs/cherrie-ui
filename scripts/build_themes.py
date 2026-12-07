@@ -28,6 +28,7 @@ FONTS = ("sans", "display", "mono")
 RADIUS = ("radius-xs", "radius-sm", "radius-md", "radius-lg", "radius-xl")  # radius-none(0)·radius-full(알약)은 뜻이 고정이라 바꾸지 않는다
 SHADOW = ("shadow-xs", "shadow-sm", "shadow-md", "shadow-lg")  # photo-ring 은 그림자가 아니라 사진 안쪽 고리다
 FIELDS = {"id", "name", "summary", "brand", "import", "fonts", "radius", "shadow"}
+MARK = "themes/themes.json 에서 scripts/build_themes.py 가 만들었다"  # 만든 파일의 머리줄. 이 줄이 있는 파일만 낡으면 지운다
 
 
 def items():
@@ -87,7 +88,7 @@ def css(item, doc=None):
     if item.get("import"):
         lines += [f'@import url("{item["import"]}");', ""]
     lines += [
-        f"/* Armatura 견본 테마 「{item['name']}」({item['id']}) — themes/themes.json 에서 scripts/build_themes.py 가 만들었다. 손으로 고치지 않는다.",
+        f"/* Armatura 견본 테마 「{item['name']}」({item['id']}) — {MARK}. 손으로 고치지 않는다.",
         f"   {item['summary']}",
         f"   대표색 {item['brand']} → brand-{STEPS[0]}~{STEPS[-1]}. tokens.css 다음에 불러온다. 바꾸는 값: 브랜드 색 · 글꼴 · 모서리 · 그림자. */",
         "",
@@ -107,30 +108,47 @@ def outputs():
     return {DIR / f"{it['id']}.css": css(it, doc) for it in items()}
 
 
+def generated(path):
+    """build_themes.py 가 만든 파일인가(머리줄은 @import 다음 몇 줄 안에 있다)."""
+    return MARK in "\n".join(path.read_text().splitlines()[:6])
+
+
+def leftovers(files):
+    """원천에 없는 themes/*.css 를 (만든 파일, 손으로 둔 파일) 로 나눈다."""
+    extra = sorted(p for p in DIR.glob("*.css") if p not in files)
+    return [p.name for p in extra if generated(p)], [p.name for p in extra if not generated(p)]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="쓰지 않고 themes/*.css 가 원천과 같은지 본다")
     a = ap.parse_args()
     files = outputs()
-    stale = sorted(p.name for p in DIR.glob("*.css") if p not in files)
+    stale, mine = leftovers(files)
     if a.check:
         bad = [p.name for p, text in files.items() if not p.exists() or p.read_text() != text]
         for n in bad:
             print(f"낡음: themes/{n} — python3 scripts/build_themes.py 를 다시 실행한다")
         for n in stale:
-            print(f"원천에 없는 파일: themes/{n}")
+            print(f"원천에서 빠진 테마의 낡은 파일: themes/{n} — python3 scripts/build_themes.py 가 지운다")
+        for n in mine:
+            print(f"알림: themes/{n} 은 themes.json 에 없고 build_themes.py 가 만든 파일도 아니다. 그대로 둔다")
         return 1 if bad or stale else 0
-    write(files, stale)
+    write(files)
     return 0
 
 
-def write(files=None, stale=None):
+def write(files=None):
+    """만든 파일을 쓰고, 원천에서 빠진 테마의 낡은 파일(머리줄이 있는 것)만 지운다.
+    머리줄이 없는 themes/*.css(손으로 만든 테마·실험 파일)는 지우지 않고 알린다 — build_tokens.py 가 이 함수를 부르므로 조용히 사라지면 안 된다."""
     files = files if files is not None else outputs()
-    stale = stale if stale is not None else sorted(p.name for p in DIR.glob("*.css") if p not in files)
+    stale, mine = leftovers(files)
     for p, text in files.items():
         p.write_text(text)
     for n in stale:
         (DIR / n).unlink()
+    for n in mine:
+        print(f"알림: themes/{n} 은 themes.json 에 없는 손으로 둔 파일이라 그대로 둔다")
     print(f"썼다: themes/ 견본 테마 {len(files)}벌({', '.join(p.stem for p in files)})" + (f", 지운 낡은 파일 {len(stale)}개" if stale else ""))
 
 
