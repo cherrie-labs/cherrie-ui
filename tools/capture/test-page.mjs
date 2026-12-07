@@ -29,8 +29,13 @@ const page = await browser.newPage();
 async function run(body, { width = 1200, html = 'lang="ko" data-density="regular"', css = '' } = {}) {
   await page.setViewportSize({ width, height: 900 });
   await page.setContent(`<!doctype html><html ${html}><head><meta charset="utf-8"><style>${tokensCss}\n${bundleCss}\nbody{margin:0;font-family:Arial} main > p, .ui-section > p{margin:0}${css}</style></head><body class="ui-root">${body}</body></html>`);
-  return page.evaluate(auditPage, options);
+  const result = await page.evaluate(auditPage, options);
+  // 관문 아홉과 이유 없는 건너뛰기만 gate: true(capture.mjs 가 샘플에서 실패로 센다). 나머지 판정은 끝까지 경고다
+  for (const w of result.warnings) assert.equal(w.gate, PAGE_GATES.includes(w.category) || w.category === '건너뛰기 이유 없음', `${w.category} 의 gate`);
+  seen.push(...result.warnings.filter(w => w.gate).map(w => w.category));
+  return result;
 }
+const seen = [];
 const hits = (result, category, id) => result.warnings.filter(w => w.category === category && (!id || w.selector.includes('#' + id)));
 const has = (result, category, id) => hits(result, category, id).length > 0;
 const none = (result, category) => assert.deepEqual(hits(result, category).map(w => w.message), [], category);
@@ -162,12 +167,17 @@ try {
   r = await run(goodPage, { css: '#s2 .ui-section__header{margin-bottom:40px}' });
   assert(has(r, '제목 아래 < 제목 위'), '제목 아래가 제목 위보다 넓으면 경고');
 
-  // 공통 예외: data-audit-skip="판정: 이유" 는 빼고 남기며, 이유가 비면 경고
+  // 공통 예외: data-audit-skip="판정: 이유" 는 빼고 남기며, 이유가 비면 관문처럼 실패(gate: true)
   r = await run(`<main class="ui-page"><div class="ui-card ui-card--imaginary" data-audit-skip="없는 클래스: 시연용 변형">카드</div></main>`);
   none(r, '없는 클래스');
   assert.deepEqual(r.skipped.map(s => [s.judgment, s.reason]), [['없는 클래스', '시연용 변형']]);
   r = await run(`<main class="ui-page"><div class="ui-card ui-card--imaginary" data-audit-skip="없는 클래스:">카드</div></main>`);
   assert(has(r, '건너뛰기 이유 없음'));
+  assert(hits(r, '건너뛰기 이유 없음').every(w => w.gate), '이유 없는 건너뛰기는 관문 경고(실패)다');
+  // 관문 아홉 밖 판정(끝까지 경고)은 gate 가 false 다
+  r = await run(`<main class="ui-page"><p id="wide" class="ui-text" style="max-width:none">${'글 '.repeat(400)}</p><div class="ui-prose" id="wp" style="max-width:none"><p>${'글 '.repeat(400)}</p></div></main>`);
+  assert(has(r, '글 폭'), '글 폭 경고가 난다');
+  assert(r.warnings.filter(w => PAGE_WARNINGS.includes(w.category)).every(w => w.gate === false), '경고 판정은 gate false');
 
   // 좁은 폭: 메뉴 단추가 상표 앞에 서면 막대 시작선은 메뉴 아이콘의 왼쪽 끝이다(상표는 단추 뒤로 밀린다)
   const menuNav = `<header class="ui-top-nav"><div class="ui-top-nav__inner"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-top-nav__toggle" aria-label="메뉴"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20"></svg></button><a class="ui-top-nav__brand" href="#">상표</a></div></header>`;
@@ -220,6 +230,8 @@ try {
   r = await run(goodPage.replace('id="title">주문', 'id="title"><span class="ui-badge">공지</span> 주문'));
   none(r, '상표와 쪽 제목');
 
+  // 관문 아홉이 저마다 한 번 이상 실패(gate: true)로 잡혔다
+  assert.deepEqual(PAGE_GATES.filter(g => !seen.includes(g)), [], '실패로 잡힌 적 없는 관문');
   // 경고 행은 관문 여부와 위치를 갖는다
   assert(r.warnings.every(w => typeof w.gate === 'boolean' && w.selector && w.rect));
   console.log('PASS: 관문 아홉(밀도 속성과 섬 · 상표와 쪽 제목 3틀 + 좁은 폭 메뉴 단추 · 시작선 수 · 같은 관계의 다른 단계 · 행 높이 · 제목 순서 · 390px 수렴 · 없는 클래스 · 제목 아래 < 제목 위) · data-audit-skip · 스크롤된 쪽 · 접힌 옆 칸 순서 · 글 폭의 코드 · Cluster 안 글 줄 · 띠 쪽 머리 · 표 묶음 머리 행과 마지막 행 · 스크립트가 다는 클래스 · 배지로 시작하는 제목 · 알림 띠 아래 쪽 머리');

@@ -17,7 +17,7 @@ node tools/capture/capture.mjs --only Card,Table --widths 1440,1200 --out out/ca
 
 결과 기본 위치는 `out/capture/YYYYMMDD-HHMM/`이다. 같은 분에 다시 실행하면 같은 파일을 덮어쓰므로 결과를 보존하려면 `--out`을 쓴다. `index.html`을 열면 컴포넌트별로 폭마다 밝음·어두움 두 장을 볼 수 있다. 각 행은 밝음·어두움 순서이며, 위에서부터 넓은 폭이다. `report.json`에는 선택자·글자·대비값·오류 전문이 남는다.
 
-콘솔 error, 실행 오류, 가로 넘침, 빈 화면, 바뀌지 않은 아이콘, 글자 대비 미달 중 하나라도 있으면 종료 코드가 1이다. 모두 통과하면 0이다. 대비 기준은 4.5:1이며 24px 이상 또는 굵기 700 이상·19px 이상 글자는 3:1이다. 비활성 요소와 placeholder는 제외한다. 비활성 입력칸에 연결된 label과, 보이는 조작부가 모두 비활성인 복합 입력칸의 글자도 제외한다. 전체 페이지에 보이되 아래로 스크롤해야 하는 글자도 검사하며, 숨김·잘린 글자는 제외한다.
+콘솔 error, 실행 오류, 가로 넘침, 빈 화면, 바뀌지 않은 아이콘, 글자 대비 미달, 샘플 쪽의 쪽 단위 검사 관문 경고(아래 「쪽 단위 검사」) 중 하나라도 있으면 종료 코드가 1이다. 모두 통과하면 0이다. 대비 기준은 4.5:1이며 24px 이상 또는 굵기 700 이상·19px 이상 글자는 3:1이다. 비활성 요소와 placeholder는 제외한다. 비활성 입력칸에 연결된 label과, 보이는 조작부가 모두 비활성인 복합 입력칸의 글자도 제외한다. 전체 페이지에 보이되 아래로 스크롤해야 하는 글자도 검사하며, 숨김·잘린 글자는 제외한다.
 
 Google Fonts와 외부 CDN은 실제 요청한다. 요청은 최대 15초, 글꼴 준비는 추가 최대 10초 기다린다. 실패해도 나머지 캡처를 계속하며 오류와 글꼴 상태를 보고서에 남긴다. 움직임 줄이기는 요청하지 않고, 준비 뒤 2초 기다려 전체 높이를 찍는다. 무한 반복 애니메이션은 계속 움직인다.
 
@@ -29,7 +29,7 @@ Google Fonts와 외부 CDN은 실제 요청한다. 요청은 최대 15초, 글�
 
 ```sh
 node tools/capture/test.mjs
-node tools/capture/test-cli.mjs
+node tools/capture/test-cli.mjs        # 고정 저장소: 실패 종료·비교·layout strict·샘플 쪽 관문 실패와 --page-advisory
 node tools/capture/test-lifecycle.mjs
 node tools/capture/test-datatable-rows.mjs
 node tools/capture/test-density-css.mjs
@@ -70,10 +70,11 @@ node tools/capture/test-layout.mjs
 
 ## 쪽 단위 검사(auditPage)
 
-샘플 사이트(`Sample-*`)의 **밝음 1200·700·390px**에서 띄운 쪽 전체를 잰다(`audit.mjs`의 `auditPage`). 지금은 모두 경고이고 종료 코드에 영향을 주지 않는다. `report.json`의 최상위 `page`에 판정별·사이트별 경고 수(`byCategory`·`bySite`)와 관문 경고 수(`gateWarnings`)가, 각 캡처의 `page`에 경고 목록·뺀 요소(`skipped`)·돈 판정(`checked`)이 남는다. `index.html`의 캡처 카드에 「쪽 경고」가 펼쳐진다.
+샘플 사이트(`Sample-*`)의 **밝음 1200·700·390px**에서 띄운 쪽 전체를 잰다(`audit.mjs`의 `auditPage`). 관문 아홉에 걸린 경고(`gate: true`)가 하나라도 있으면 그 캡처는 실패(`failures`의 `page`)이고 종료 코드가 1이다. 나머지 아홉 판정은 경고로만 남는다. 쪽 틀로 옮기는 중인 사이트를 볼 때는 `--page-advisory`를 붙인다. 그러면 관문도 경고로만 남고 종료 코드에 영향을 주지 않는다. `report.json`의 최상위 `page`에 실패 판정 여부(`strict`), 판정별·사이트별 경고 수(`byCategory`·`bySite`), 관문 경고 수(`gateWarnings`)가 남는다. 각 캡처의 `page`에는 경고 목록·뺀 요소(`skipped`)·돈 판정(`checked`)이 남는다. `index.html`의 캡처 카드에 「쪽 경고」가 펼쳐진다.
 
 ```bash
 node tools/capture/capture.mjs --only 'Sample-*' --out out/capture/page
+node tools/capture/capture.mjs --only 'Sample-blog-*' --page-advisory --out out/capture/page-wip   # 관문을 경고로만
 node tools/capture/test-page.mjs       # 관문 아홉의 고정 HTML 시험
 node tools/capture/test-page-frame.mjs # 쪽 틀(components/Page) 좌표
 node tools/capture/test-docs-sites.mjs # 문서 두 사이트·TemplateDocs 좌표(목차 y, 넓게 끝, 알약 크기, 390 표)
@@ -81,9 +82,9 @@ node tools/capture/test-token-pages.mjs # system 토큰·기초 쪽 표 폭(끝�
 ```
 
 - 기대값은 탐침으로 읽는다. 재려는 요소 안에 `width: var(--역할)`인 보이지 않는 요소를 잠깐 넣어 폭을 재고 지운다. 섬(`data-density`를 단 상자) 안에서는 섬의 값이다. 허용 오차는 0.5px다. 간격 눈금은 `layout-tokens.mjs`로 `tokens.json`에서 읽고, 「없는 클래스」의 클래스 목록은 `components/bundle.css`의 선택자에서 만든다.
-- **관문 아홉**(`PAGE_GATES`, 샘플을 쪽 틀로 옮긴 뒤 실패로 올린다): 밀도 속성과 섬 · 상표와 쪽 제목(겉 틀 셋: `TopNav`는 상표 x = 쪽 제목 x, `AppShell`은 상표 x = 사이드 항목 안쪽 x, `ui-page-shell`은 상표 x = 탐색 항목 안쪽 x. 트리 행이면 첫 펼침 화살표가 이 x에 선다) · 시작선 수(1~7px 어긋남, 16·24 배수 밖 들여쓰기) · 같은 관계의 다른 단계(쪽·절·상자 직속 형제 사이, 막대 아래 ↔ 쪽 머리. 작은 카드 `--compact`는 따로 견주고, 카드 아래 줄처럼 `margin-top: auto`로 밀어 내린 줄은 세지 않는다) · 행 높이(한 표·한 목록 안. 글자가 접힌 행, 글자 없는 견본 묶음이 두 줄로 감긴 행, 묶음 머리 행은 빼고, 보조 줄 행끼리는 따로 견준다) · 제목 순서(쪽 > 절 > 카드, 읽는 글 소제목 ≥ 본문, 읽는 쪽 `copy-lead` ≥ `copy-prose`) · 390px 수렴(600px 미만에서 시작선 16, 행·글자 조작 요소 44 이상) · 없는 클래스 · 제목 아래 < 제목 위.
+- **관문 아홉**(`PAGE_GATES`, 샘플에서 실패): 밀도 속성과 섬 · 상표와 쪽 제목(겉 틀 셋: `TopNav`는 상표 x = 쪽 제목 x, `AppShell`은 상표 x = 사이드 항목 안쪽 x, `ui-page-shell`은 상표 x = 탐색 항목 안쪽 x. 트리 행이면 첫 펼침 화살표가 이 x에 선다) · 시작선 수(1~7px 어긋남, 16·24 배수 밖 들여쓰기) · 같은 관계의 다른 단계(쪽·절·상자 직속 형제 사이, 막대 아래 ↔ 쪽 머리. 작은 카드 `--compact`는 따로 견주고, 카드 아래 줄처럼 `margin-top: auto`로 밀어 내린 줄은 세지 않는다) · 행 높이(한 표·한 목록 안. 글자가 접힌 행, 글자 없는 견본 묶음이 두 줄로 감긴 행, 묶음 머리 행은 빼고, 보조 줄 행끼리는 따로 견준다) · 제목 순서(쪽 > 절 > 카드, 읽는 글 소제목 ≥ 본문, 읽는 쪽 `copy-lead` ≥ `copy-prose`) · 390px 수렴(600px 미만에서 시작선 16, 행·글자 조작 요소 44 이상) · 없는 클래스 · 제목 아래 < 제목 위.
 - **끝까지 경고**(`PAGE_WARNINGS`): 리듬 밖 값 · 가운데 축 · 상자 안 글자 시작 · 끝선 수 · 글 폭 · 옆 칸 거리 · 막대 안 높이 · 칸 빈칸 · 긴 짧은 칸.
-- **빼는 곳**: 뜨는 면(대화상자·팝오버·메뉴·토스트·질문창), 미리보기 전용 `.pv-*`, 고정 위치 막대, 숨김 요소. 요소에 `data-audit-skip="<판정 이름>: <이유>"`를 달면 그 요소와 자손을 그 판정에서 뺀다. 이유가 비면 「건너뛰기 이유 없음」 경고다. 뺀 요소와 이유는 캡처의 `page.skipped`에 남는다.
+- **빼는 곳**: 뜨는 면(대화상자·팝오버·메뉴·토스트·질문창), 미리보기 전용 `.pv-*`, 고정 위치 막대, 숨김 요소. 요소에 `data-audit-skip="<판정 이름>: <이유>"`를 달면 그 요소와 자손을 그 판정에서 뺀다. 이유가 비면 「건너뛰기 이유 없음」이고 관문과 같이 실패다. 뺀 요소와 이유는 캡처의 `page.skipped`에 남는다.
 
 ## 지연 로딩 이미지
 

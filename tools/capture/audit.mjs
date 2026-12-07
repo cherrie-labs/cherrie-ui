@@ -358,9 +358,9 @@ export function auditLayout(options = {}) {
 
 // ─────────────────────────────────────────────────────────────────────────────
 // 쪽 단위 검사(auditPage). 샘플 사이트를 띄운 화면 전체를 재서 밀도·쪽 틀 규칙을 본다(명세 7절 「쪽 단위 검사」).
-// 지금은 모두 경고다. 아래 아홉(PAGE_GATES)은 샘플 사이트를 옮긴 뒤 실패로 올린다. 나머지는 끝까지 경고다.
+// 아래 아홉(PAGE_GATES)은 관문이다. capture.mjs 가 샘플 사이트에서 관문 경고(gate: true)를 실패로 센다(--page-advisory 면 경고). 나머지(PAGE_WARNINGS)는 끝까지 경고다.
 // 기대값은 탐침으로 읽는다: 재려는 요소 안에 width: var(--역할) 인 보이지 않는 요소를 잠깐 넣고 폭을 잰 뒤 지운다.
-// 요소에 data-audit-skip="<판정>: <이유>" 를 달면 그 요소와 자손을 그 판정에서 뺀다(이유가 비면 경고). 뺀 것은 skipped 에 남는다.
+// 요소에 data-audit-skip="<판정>: <이유>" 를 달면 그 요소와 자손을 그 판정에서 뺀다. 이유가 비면 「건너뛰기 이유 없음」이고 관문과 같이 실패다(명세 7절). 뺀 것은 skipped 에 남는다.
 export const PAGE_GATES = ['밀도 속성과 섬', '상표와 쪽 제목', '시작선 수', '같은 관계의 다른 단계', '행 높이', '제목 순서', '390px 수렴', '없는 클래스', '제목 아래 < 제목 위'];
 export const PAGE_WARNINGS = ['리듬 밖 값', '가운데 축', '상자 안 글자 시작', '끝선 수', '글 폭', '옆 칸 거리', '막대 안 높이', '칸 빈칸', '긴 짧은 칸'];
 
@@ -421,7 +421,7 @@ export function auditPage(options = {}) {
   }
   const box = r => ({ x: round(r.left + scrollX), y: round(r.top + scrollY), width: round(r.width), height: round(r.height) });
   function warn(category, el, message, data = {}) {
-    warnings.push({ category, gate: PAGE_GATES.includes(category), message, selector: selector(el), classes: [...(el.classList || [])].join(' '), tag: el.localName, text: (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80), rect: box(rect(el)), ...data });
+    warnings.push({ category, gate: PAGE_GATES.includes(category) || category === '건너뛰기 이유 없음', message, selector: selector(el), classes: [...(el.classList || [])].join(' '), tag: el.localName, text: (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80), rect: box(rect(el)), ...data });
   }
 
   // ── 탐침: 그 자리의 역할 값을 px 로 ──
