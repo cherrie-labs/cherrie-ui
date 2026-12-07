@@ -12,15 +12,18 @@ import { eagerImagesInit, loadImages } from './images.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const args = process.argv.slice(2), options = {};
 for (let i = 0; i < args.length; i++) {
-  if (args[i] === '--help') { console.log('node tools/capture/capture.mjs [--only A,B,Sample-*] [--out folder] [--compare previous-folder] [--widths 1200,700,390] [--layout-strict]'); process.exit(0); }
+  if (args[i] === '--help') { console.log('node tools/capture/capture.mjs [--only A,B,Sample-*] [--out folder] [--compare previous-folder] [--widths 1200,700,390] [--jobs N] [--layout-strict]'); process.exit(0); }
   if (args[i] === '--layout-strict') { options.layoutStrict = true; continue; }
-  if (!['--only', '--out', '--compare', '--widths'].includes(args[i]) || !args[i + 1] || args[i + 1].startsWith('--')) throw new Error('알 수 없거나 값이 없는 옵션: ' + args[i]);
+  if (!['--only', '--out', '--compare', '--widths', '--jobs'].includes(args[i]) || !args[i + 1] || args[i + 1].startsWith('--')) throw new Error('알 수 없거나 값이 없는 옵션: ' + args[i]);
   options[args[i].slice(2)] = args[++i];
 }
 const now = new Date();
 const stamp = `${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}-${String(now.getHours()).padStart(2,'0')}${String(now.getMinutes()).padStart(2,'0')}`;
 const out = path.resolve(options.out || path.join(root, 'out/capture', stamp));
 const compare = options.compare ? path.resolve(options.compare) : null;
+// 동시에 찍을 쪽 수. 기본은 코어 수에서 둘을 뺀 값(4~12).
+const jobs = options.jobs ? Number(options.jobs) : Math.min(12, Math.max(4, os.cpus().length - 2));
+if (!Number.isInteger(jobs) || jobs < 1) throw new Error('--jobs 는 1 이상의 정수여야 합니다.');
 if (compare === out) throw new Error('--compare 와 --out 은 다른 폴더여야 합니다.');
 const available = [];
 for (const name of (await fs.readdir(path.join(root, 'components'))).sort()) {
@@ -195,7 +198,7 @@ try {
       console.log(`${report.captures.length}/${names.length * conditions.length} ${job.name} ${job.id}: ${item.passed ? 'PASS' : item.failures.join(', ')}${item.comparison?.changed ? ' 바뀜' : ''}${item.layout?.warnings.length ? ' · 간격/정렬 경고 '+item.layout.warnings.length : ''}`);
     }
   }
-  await Promise.all(Array.from({ length: 4 }, run));
+  await Promise.all(Array.from({ length: jobs }, run));
 } finally {
   await context?.close(); await browser?.close();
   if (server) await new Promise(resolve => server.close(resolve));
