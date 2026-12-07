@@ -3,6 +3,7 @@
    표는 이름 칸에 CopyButton(복사되는 글자는 CSS 변수 꼴 --이름)을 두고, 600px 미만 감싸개 폭에서는 행이 목록 모양으로 쌓인다(ui-table--stack).
    표는 본문 폭(680) 안에 맞추고, 남는 폭을 가질 열은 하나(기본은 끝 열 「쓰임」)이며 다른 열은 줄을 바꾸지 않는다. 색 쪽 역할 표는 견본 칩·이름·쓰임 한 줄만 보이고
    밝음·어두움 값과 대비는 펼친 상세 행에 둔다. 600px 미만에서는 두 테마 값이 쓰임 앞 줄에 나온다(tools/capture/test-token-pages.mjs 가 잰다).
+   600px 미만 감싸개 폭에서는 새 토큰 카드와 README 두 절의 본문을 Accordion 으로 접는다(foldSection). 주소 #id 가 그 안을 가리키면 펼친다.
    행마다 id="token-<이름>"(글자 스타일은 token-type-<이름>)이 있어 ⌘K 검색이 그 행으로 온다. */
 (() => {
   const A = window.SystemApp, S = window.SystemDoc;
@@ -192,6 +193,76 @@
     const more = `<div class="ui-accordion"><details class="ui-accordion__item"><summary class="ui-accordion__trigger"><span class="ui-accordion__title">${esc(g.label)} 값 ${list.length}개</span><i class="ui-icon ui-accordion__icon" data-icon="caret-down"></i></summary><div class="ui-accordion__inner"><div class="ui-accordion__content">${values}</div></div></details></div>`;
     return sub(`${esc(g.label)} ${count(list.length)}`, `${strip}${more}`);
   }
+  /* 600px 미만 감싸개 폭에서 접는 절(색 쪽의 새 토큰 카드와 README 두 절).
+     기준은 화면 폭이 아니라 본문(#view) 폭이다. 역할 표가 두 줄 목록 행으로 바뀌는 기준(ui-table-stack 컨테이너 600)과 같아,
+     사이드가 보이는 768~999px 화면(본문 464~596px)과 600~631px 화면에서도 접힌다.
+     절 머리(h2·개수)는 늘 보이고, 그 아래 전부(출처 줄 포함)를 Accordion 하나에 옮겨 접는다. 머리 글자는 출처 파일과 화면에 보이는 카드·목록 항목·표의 개수다.
+     600px 이상이면 접지 않은 원래 DOM 그대로다.
+     접힌 내용 안의 표는 Accordion 내용 칸(overflow: hidden)에 잘리지 않게 끝까지 붙이지 않는다(data-bleed="off").
+     그래서 펼친 접힘 안의 표는 쪽 여백 안의 테두리 상자이고, 접지 않은 역할 표(화면 끝까지 붙는 띠)와 끝선이 다르다. 의도다 — 표가 접힘 안에 있다는 것이 보인다 */
+  const FOLD_BELOW = 600;
+  function foldLabel(source, nodes) {
+    const n = sel => nodes.reduce((k, el) => k + el.querySelectorAll(sel).length + (el.matches(sel) ? 1 : 0), 0);
+    const parts = [];
+    /* 화면에 보이는 단위 그대로 센다: 겹친 목록의 항목과 카드 안 견본 표도 하나씩이다 */
+    const cards = n("article.ui-card"), items = n(".ui-prose li"), tables = n("table");
+    if (cards) parts.push(`카드 ${cards}장`);
+    if (items) parts.push(`항목 ${items}개`);
+    if (tables) parts.push(`표 ${tables}개`);
+    return `${source} — ${parts.join(" · ")}`;
+  }
+  function foldSection(sec, source) {
+    if (sec.querySelector(":scope > [data-fold]")) return;
+    const nodes = [...sec.children].filter(el => !el.matches(".ui-section__header"));
+    if (!nodes.length) return;
+    const acc = document.createElement("div");
+    acc.className = "ui-accordion";
+    acc.setAttribute("data-fold", "");
+    acc.setAttribute("data-bleed", "off");
+    acc.innerHTML = `<details class="ui-accordion__item"><summary class="ui-accordion__trigger"><span class="ui-accordion__title">${esc(foldLabel(source, nodes))}</span><i class="ui-icon ui-accordion__icon" data-icon="caret-down"></i></summary><div class="ui-accordion__inner"><div class="ui-accordion__content"><div class="ui-stack ui-stack--block"></div></div></div></details>`;
+    const box = acc.querySelector(".ui-stack");
+    nodes.forEach(el => box.appendChild(el));
+    sec.appendChild(acc);
+  }
+  function unfoldSection(sec) {
+    const acc = sec.querySelector(":scope > [data-fold]");
+    if (!acc) return;
+    [...acc.querySelector(".ui-accordion__content > .ui-stack").children].forEach(el => sec.insertBefore(el, acc));
+    acc.remove();
+  }
+  /* 주소의 #id 가 접힌 절의 제목(h2)이나 접힌 내용 안을 가리키면 그 접힘(Accordion)을 펼치고 돌려준다. 접힘과 상관없으면 null.
+     Chrome 은 주소 이동 때 접힌 details 를 먼저 열기도 하므로, 이미 열려 있어도 접힘을 돌려줘 다시 굴리게 한다 */
+  function revealFolded(hit) {
+    /* 내용 안의 부품 견본에 절(section)이 있을 수 있어, 제목은 절 머리의 h2 일 때만 그 절의 접힘을 찾는다 */
+    const head = hit.matches(".ui-section__title") && hit.closest(".ui-section__header");
+    const acc = hit.closest("[data-fold]") || (head && head.parentElement.querySelector(":scope > [data-fold]"));
+    const details = acc && acc.querySelector("details");
+    if (!details) return null;
+    details.open = true;
+    return acc;
+  }
+  /* 펼친 접힘 안의 대상으로 창을 굴린다. 기준은 브라우저의 #id 이동과 같다: 창의 scroll-padding-top(앱 틀의 위 막대 + 16) + 대상의 scroll-margin-top.
+     scrollIntoView 는 Accordion 내용 칸(overflow: hidden)까지 굴려 내용이 밀리므로 쓰지 않고, 밀린 내용 칸은 0 으로 되돌린다.
+     Accordion 이 높이를 펴는 동안(--duration-fast) 쪽 길이가 자라 끝 쪽 대상이 덜 굴려지므로, 펴는 시간이 지날 때까지 프레임마다 다시 맞춘다.
+     그 사이 사용자가 휠·터치·키로 움직이면 멈춘다 */
+  const SETTLE_MS = 450;
+  function jumpTo(hit) {
+    const se = document.scrollingElement || document.documentElement;
+    const t0 = performance.now();
+    let stop = false;
+    const cancel = () => { stop = true; };
+    const opts = { once: true, passive: true };
+    ["wheel", "touchstart", "keydown"].forEach(t => window.addEventListener(t, cancel, opts));
+    const step = () => {
+      if (stop || !hit.isConnected) return;
+      for (let el = hit.parentElement; el; el = el.parentElement) if (el.matches(".ui-accordion__inner") && el.scrollTop) el.scrollTop = 0;
+      const off = (parseFloat(getComputedStyle(se).scrollPaddingTop) || 0) + (parseFloat(getComputedStyle(hit).scrollMarginTop) || 0);
+      window.scrollTo({ top: window.scrollY + hit.getBoundingClientRect().top - off, behavior: "instant" });
+      if (performance.now() - t0 < SETTLE_MS) requestAnimationFrame(step);
+      else ["wheel", "touchstart", "keydown"].forEach(t => window.removeEventListener(t, cancel, opts));
+    };
+    requestAnimationFrame(step);
+  }
   let colorListeners = null;
   function color(data, view) {
     setup(data);
@@ -241,17 +312,43 @@
       syncAll();
       if (A.frame.refresh) A.frame.refresh();
     }, { signal });
+    /* 600px 미만 감싸개 폭에서 새 토큰 카드와 README 두 절을 접는다. 폭이 600을 넘나들 때만 접고 편다 */
+    const foldSecs = [["s-new", "CHANGELOG.md 토큰 줄"]].concat(rules("color").map((r, i) => [`c-rule-${i}`, "README.md 원문"]))
+      .map(([id, source]) => ({ el: view.querySelector(`#${id}`), source })).filter(f => f.el).map(f => ({ sec: f.el.closest("section"), source: f.source }));
+    let folded = null;
+    const applyFold = () => {
+      const narrow = view.clientWidth > 0 && view.clientWidth < FOLD_BELOW;
+      if (narrow === folded) return;
+      folded = narrow;
+      foldSecs.forEach(f => narrow ? foldSection(f.sec, f.source) : unfoldSection(f.sec));
+    };
+    applyFold();
+    if (window.ResizeObserver) {
+      const ro = new ResizeObserver(applyFold);
+      ro.observe(view);
+      signal.addEventListener("abort", () => ro.disconnect());
+    }
     /* 검색(⌘K)이나 주소의 #token-<이름>으로 온 역할 토큰은 그 행을 펼쳐 값을 바로 보인다.
+       주소가 접힌 절의 제목이나 그 안을 가리키면 그 절을 펼치고 그 자리로 간다.
        처음 열 때와, 이 쪽에 머문 채 검색으로 다른 토큰을 고를 때(hashchange) 모두 같다. 잘못된 퍼센트 인코딩 주소는 무시한다 */
     const openFromHash = () => {
       let target = "";
       try { target = decodeURIComponent(location.hash.replace(/^#/, "")); } catch (err) { return; }
       const hit = target && view.querySelector(`#${CSS.escape(target)}`);
-      const btn = hit && hit.closest("tr") && hit.closest("tr").querySelector(".ui-table__expand");
+      if (!hit) return;
+      /* 접힌 절이면 펼친 뒤 그 자리로 다시 간다(jumpTo) */
+      if (revealFolded(hit)) jumpTo(hit);
+      const btn = hit.closest("tr") && hit.closest("tr").querySelector(".ui-table__expand");
       if (btn) { setOpen(btn, true); syncAll(); }
     };
     openFromHash();
     window.addEventListener("hashchange", openFromHash, { signal });
+    /* 주소와 같은 #id 로 가는 링크(목차 등)를 다시 누르면 hashchange 가 없다. 사용자가 그 사이 접은 절도 다시 펼치도록 브라우저 이동 뒤에 같은 일을 한다 */
+    document.addEventListener("click", e => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a || e.defaultPrevented || a.hash !== location.hash) return;
+      requestAnimationFrame(openFromHash);
+    }, { signal });
   }
 
   /* ── 글자 ── */
