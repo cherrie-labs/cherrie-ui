@@ -523,13 +523,13 @@ export function auditLayout(options = {}) {
 // 아래 열(PAGE_GATES)은 관문이다. capture.mjs 가 샘플 사이트에서 관문 경고(gate: true)를 실패로 센다(--page-advisory 면 경고). 나머지(PAGE_WARNINGS)는 끝까지 경고다.
 // 기대값은 탐침으로 읽는다: 재려는 요소 안에 width: var(--역할) 인 보이지 않는 요소를 잠깐 넣고 폭을 잰 뒤 지운다.
 // 요소에 data-audit-skip="<판정>: <이유>" 를 달면 그 요소와 자손을 그 판정에서 뺀다. 이유가 비면 「건너뛰기 이유 없음」이고 관문과 같이 실패다(명세 7절). 뺀 것은 skipped 에 남는다.
-export const PAGE_GATES = ['밀도 속성과 섬', '상표와 쪽 제목', '시작선 수', '절 안 시작선', '같은 관계의 다른 단계', '행 높이', '제목 순서', '390px 수렴', '없는 클래스', '제목 아래 < 제목 위'];
-export const PAGE_WARNINGS = ['리듬 밖 값', '가운데 축', '상자 안 글자 시작', '끝선 수', '글 폭', '옆 칸 거리', '막대 안 높이', '칸 빈칸', '긴 짧은 칸', '한쪽 빈 상자', '감긴 마지막 줄'];
+export const PAGE_GATES = ['밀도 속성과 섬', '상표와 쪽 제목', '시작선 수', '절 안 시작선', '같은 관계의 다른 단계', '행 높이', '제목 순서', '390px 수렴', '없는 클래스', '제목 아래 < 제목 위', '열 폭 불균형'];
+export const PAGE_WARNINGS = ['리듬 밖 값', '가운데 축', '상자 안 글자 시작', '끝선 수', '글 폭', '옆 칸 거리', '막대 안 높이', '칸 빈칸', '긴 짧은 칸', '한쪽 빈 상자', '감긴 마지막 줄', '표 가로 스크롤', '열 머리 정렬선'];
 
 export function auditPage(options = {}) {
   if (!Array.isArray(options.spacing)) throw new Error('auditPage: spacing 을 layout-tokens.mjs 로 읽어 넘기세요');
   // page.evaluate 는 이 함수 글자만 브라우저로 보내므로 판정 이름을 안에 다시 적는다. test-page.mjs 가 PAGE_GATES 와 같은지 본다
-  const PAGE_GATES = ['밀도 속성과 섬', '상표와 쪽 제목', '시작선 수', '절 안 시작선', '같은 관계의 다른 단계', '행 높이', '제목 순서', '390px 수렴', '없는 클래스', '제목 아래 < 제목 위'];
+  const PAGE_GATES = ['밀도 속성과 섬', '상표와 쪽 제목', '시작선 수', '절 안 시작선', '같은 관계의 다른 단계', '행 높이', '제목 순서', '390px 수렴', '없는 클래스', '제목 아래 < 제목 위', '열 폭 불균형'];
   const known = new Set(options.classes || []);
   const TOL = .5;
   const warnings = [], skipped = [], checked = {};
@@ -562,7 +562,7 @@ export function auditPage(options = {}) {
     for (let p = el; p; p = p.parentElement) { const s = style(p); if (s.display === 'none' || s.visibility === 'hidden' || s.contentVisibility === 'hidden' || +s.opacity <= .001) return false; }
     return true;
   }
-  // options.previews: 부품 미리보기(pv-* 틀 안)도 잰다. capture.mjs 가 미리보기에 「절 안 시작선」만 돌릴 때 켠다
+  // options.previews: 부품 미리보기(pv-* 틀 안)도 잰다. capture.mjs 가 미리보기에 시작선·표 판정만 돌릴 때 켠다
   const usable = el => visible(el) && (options.previews || !preview(el)) && !fixedBar(el);
   function skipFor(el, name) {
     for (let p = el; p && p !== document.documentElement; p = p.parentElement) {
@@ -1040,6 +1040,101 @@ export function auditPage(options = {}) {
       if (!usable(el) || skipFor(el, name)) continue;
       const w = rect(el.closest('.ui-input-wrap, .ui-number-input, .ui-date-input') || el).width;
       if (w > 320) warn(name, el, `짧은 값 칸이 ${round(w)}px 로 넓다(ui-field--short 120 · --medium 240)`, { width: round(w) });
+    }
+  })();
+
+  // 13-2. 열 폭 불균형(관문) — 한 열이 절반 넘게(내용 폭 이상, 48px 이상) 비는데 다른 열의 글이 두 줄로 꺾이거나 말줄임으로 잘린다.
+  // 남는 폭을 가질 열은 하나다(README 「끝선은 둘까지다」). 짧은 열(숫자·날짜·상태)은 내용 폭, 남는 폭은 ui-table__primary 열 하나가 갖는다.
+  // 쌓인 표(display: block)와 열 머리가 없는 표는 열이 없어 보지 않는다. 행 묶음·상세·빈 행처럼 칸 수가 다른 행도 뺀다
+  (() => {
+    const name = '열 폭 불균형'; if (off(name)) return; count(name);
+    for (const table of document.querySelectorAll('.ui-table, .ui-prose table')) {
+      if (!usable(table) || skipFor(table, name) || style(table).display !== 'table') continue;
+      if (table.parentElement.closest('.ui-table__detail')) continue; // 하위 표는 부모 열 폭을 복사한다
+      const head = table.tHead && [...table.tHead.rows].at(-1);
+      if (!head || head.cells.length < 2) continue;
+      const rows = [...table.tBodies].flatMap(b => [...b.rows]).filter(r => visible(r) && r.cells.length === head.cells.length && !r.matches('.ui-table__detail, .ui-table__group, .ui-table__empty, .ui-table__loading')).slice(0, 30);
+      if (!rows.length) continue;
+      const cols = [...head.cells].map((th, i) => ({ i, th, cells: rows.map(r => r.cells[i]) }));
+      // 글이 아닌 내용(배지·단추·견본 막대): 줄 안 상자(inline-*)·바탕을 칠한 끝 상자·그림·입력, 그리고 가로 줄(flex·grid) 안의 칸은 제 폭이 곧 내용 폭이다
+      const drawn = c => [...c.querySelectorAll('*')].filter(e => { const d = style(e).display, pd = style(e.parentElement).display; const painted = !e.children.length && style(e).backgroundColor !== 'rgba(0, 0, 0, 0)'; return visible(e) && (/^inline-/.test(d) || painted || /^(svg|img|input|select|textarea)$/.test(e.localName) || /flex|grid/.test(pd) && e.parentElement !== c); }).map(rect);
+      for (const col of cols) {
+        const s = style(col.th);
+        col.inner = rect(col.th).width - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
+        let content = 0, squeezed = null;
+        for (const c of [col.th, ...col.cells]) {
+          const rs = [...textRects(c), ...drawn(c)].filter(r => r.width > .5);
+          if (rs.length) content = Math.max(content, Math.max(...rs.map(r => r.right)) - Math.min(...rs.map(r => r.left)));
+          if (c === col.th || squeezed) continue;
+          // 꺾임: 글 조각 하나가 두 줄 이상에 걸친다. 말줄임: 줄이는 상자의 글이 상자보다 넓다
+          const range = document.createRange();
+          const walker = document.createTreeWalker(c, NodeFilter.SHOW_TEXT, { acceptNode: n => n.textContent.trim() && visible(n.parentElement) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+          for (let n = walker.nextNode(); n && !squeezed; n = walker.nextNode()) {
+            range.selectNodeContents(n);
+            const tops = [...range.getClientRects()].filter(r => r.width > .5).map(r => r.top);
+            if (tops.length > 1 && Math.max(...tops) - Math.min(...tops) > 4) squeezed = { cell: c, how: '두 줄로 꺾였다', text: n.textContent.trim().slice(0, 30) };
+          }
+          for (const t of c.querySelectorAll('.ui-table__truncate')) if (!squeezed && visible(t) && t.scrollWidth > t.clientWidth + 1) squeezed = { cell: c, how: '말줄임으로 잘렸다', text: t.textContent.trim().slice(0, 30) };
+        }
+        col.content = content; col.loose = col.inner - content; col.squeezed = squeezed;
+      }
+      const roomy = cols.filter(c => !c.th.matches('.ui-table__select, .ui-table__actions') && c.loose >= Math.max(48, c.content)).sort((a, b) => b.loose - a.loose);
+      // 말줄임 칸은 제 열이 비어도 걸린다(말줄임 상자가 240px 에서 멈춰 열 폭을 다 쓰지 않는다)
+      const tight = cols.find(c => c.squeezed && roomy.some(l => l !== c || c.squeezed.how === '말줄임으로 잘렸다'));
+      const loose = tight && (roomy.find(l => l !== tight) || tight);
+      if (loose && tight) warn(name, tight.squeezed.cell, `${loose.i + 1}열 「${loose.th.textContent.trim().slice(0, 12)}」이 내용 ${round(loose.content)}px 보다 ${round(loose.loose)}px 비는데 ${tight.i + 1}열 「${tight.squeezed.text}」가 ${tight.squeezed.how}`, { looseColumn: loose.i + 1, empty: round(loose.loose), content: round(loose.content), squeezedColumn: tight.i + 1 });
+    }
+  })();
+
+  // 13-3. 표 가로 스크롤(경고) — 넓은 화면(1200 이상)에서 표가 가로로 밀린다. 첫 열 고정 표(ui-table__sticky)는 밀기를 전제로 짠 표라 뺀다.
+  // 읽는 글 표 감싸개(ui-prose__scroll)는 모든 폭에서 본다. 글 속 표는 몇 열짜리라 390 에서도 칸에 들어가야 한다(칸 하한 폭이 끝 열 값을 잘랐던 회귀)
+  (() => {
+    const name = '표 가로 스크롤'; if (off(name)) return; count(name);
+    for (const wrap of document.querySelectorAll(innerWidth < 1200 ? '.ui-prose__scroll' : '.ui-table-wrap, .ui-prose__scroll')) {
+      if (!usable(wrap) || skipFor(wrap, name) || wrap.querySelector('.ui-table__sticky')) continue;
+      if (wrap.scrollWidth > wrap.clientWidth + 1) warn(name, wrap, `표가 ${round(wrap.clientWidth)}px 칸에서 ${round(wrap.scrollWidth - wrap.clientWidth)}px 넘쳐 가로로 밀린다`, { overflow: round(wrap.scrollWidth - wrap.clientWidth), width: round(wrap.clientWidth) });
+    }
+  })();
+
+  // 13-4. 열 머리 정렬선(경고) — 열 머리 글자의 시작(오른쪽 정렬 열은 끝)이 그 열 값들이 함께 선 선과 2px 넘게 어긋난다.
+  // 왼쪽 정렬 숫자 열 머리의 정렬 화살표를 글자 앞으로 돌려 머리 글자가 값보다 16px 오른쪽에 섰던 결함을 잡는다.
+  // 값의 선은 칸 안 첫 글자·배지·아바타·그림의 끝이고, 값 칸 열에 셋 중 둘 이상(60%)이 한 선(1px 안)에 서야 선이 있다고 본다. 가운데 정렬 열·고르기 열·동작 열은 보지 않는다
+  (() => {
+    const name = '열 머리 정렬선'; if (off(name)) return; count(name);
+    // 칸 안 내용의 시작(끝) x: 글자, 면을 칠한 상자(코드 조각·배지·썸네일)는 상자 끝, media 가 참이면 그림·입력도. 칸 자신만 한 상자(행 바탕)는 뺀다
+    const edge = (c, end, media) => {
+      const cw = rect(c).width - 1;
+      const boxes = [...c.querySelectorAll('*')].filter(e => {
+        if (!visible(e)) return false;
+        if (/^(svg|img|input|select|textarea|video|canvas)$/.test(e.localName)) return media;
+        if (e.closest('svg')) return false;
+        const es = style(e);
+        return (es.backgroundColor !== 'rgba(0, 0, 0, 0)' && es.backgroundColor !== 'transparent' || parseFloat(es.borderLeftWidth) > 0 || es.backgroundImage !== 'none') && rect(e).width < cw;
+      }).map(rect);
+      const rs = [...textRects(c), ...boxes].filter(r => r.width > .5);
+      return rs.length ? (end ? Math.max(...rs.map(r => r.right)) : Math.min(...rs.map(r => r.left))) : null;
+    };
+    for (const table of document.querySelectorAll('.ui-table, .ui-prose table')) {
+      if (!usable(table) || skipFor(table, name) || style(table).display !== 'table') continue;
+      const head = table.tHead && [...table.tHead.rows].at(-1);
+      if (!head || head.cells.length < 2) continue;
+      const rows = [...table.tBodies].flatMap(b => [...b.rows]).filter(r => visible(r) && r.cells.length === head.cells.length && !r.matches('.ui-table__detail, .ui-table__group, .ui-table__empty, .ui-table__loading')).slice(0, 30);
+      if (rows.length < 2) continue;
+      [...head.cells].forEach((th, i) => {
+        if (!visible(th) || th.matches('.ui-table__select, .ui-table__actions')) return;
+        const align = style(th).textAlign;
+        if (align === 'center') return;
+        const end = align === 'right' || align === 'end';
+        // 머리의 정렬 화살표·아이콘(svg)은 세지 않는다 — 화살표가 글자 앞으로 오는 것이 잡을 결함이다
+        const headX = edge(th, end, false);
+        if (headX == null) return;
+        const xs = rows.map(r => r.cells[i]).filter(c => c && visible(c)).map(c => edge(c, end, true)).filter(x => x != null).sort((a, b) => a - b);
+        if (xs.length < 2) return;
+        const line = xs[Math.floor(xs.length / 2)];
+        if (xs.filter(x => Math.abs(x - line) <= 1).length < Math.max(2, xs.length * .6)) return;
+        const d = headX - line;
+        if (Math.abs(d) > 2) warn(name, th, `${i + 1}열 머리 「${th.textContent.trim().slice(0, 12)}」 글자 ${end ? '끝' : '시작'}이 값의 선보다 ${round(Math.abs(d))}px ${d > 0 ? '오른쪽' : '왼쪽'}에 있다`, { column: i + 1, offset: round(d) });
+      });
     }
   })();
 

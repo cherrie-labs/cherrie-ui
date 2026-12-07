@@ -111,7 +111,7 @@
 .ui-table__primary { color: var(--text); font-weight: 500; }
 /* 남는 폭을 가질 열: 열 머리(thead th·th[scope="col"]) 또는 col 에 ui-table__primary 를 단다. 표 하나에 한 열이다.
    이 열이 표의 남는 폭을 모두 갖고(width: 100%), 다른 열은 내용 폭으로 준다. 다른 열의 머리는 줄을 바꾸지 않는다.
-   다른 열의 칸에 띄어쓰기가 있는 짧은 값(날짜·결제 수단)이 있으면 ui-table__nowrap 을 단다. 달지 않으면 그 열은 낱말 폭까지 줄어 줄이 감긴다.
+   다른 열의 칸에 띄어쓰기가 있는 짧은 값(날짜·「담당자 없음」·「주문 제작」)이 있으면 ui-table__nowrap 을 단다. 달지 않으면 그 열은 낱말 폭까지 줄어 줄이 감긴다.
    그 열의 칸(td.ui-table__primary) 안 말줄임 글(ui-table__truncate)은 240px 에서 멈추지 않고 열 폭을 다 쓰며, 최소 폭을 표에 보태지 않는다.
    그래서 좁은 화면에서는 이 열이 먼저 줄고(--_min, 기본 160px 까지) 그다음에 표가 가로로 밀린다 */
 .ui-table :is(thead th, th[scope="col"], col).ui-table__primary { width: 100%; min-width: var(--_min, 160px); }
@@ -125,6 +125,13 @@
 /* 칸 안의 인라인 코드·날짜(time)·숫자 칸은 늘 한 줄이다. 「radius- / md」, 「10-17 / 09:12」, 「12 / 24」로 꺾이지 않는다.
    열이 그 폭보다 좁아지지 않고, 모자라면 표가 가로로 밀린다 */
 .ui-table :is(td, th) code, .ui-table :is(td, th) time, .ui-table td.ui-table__num { white-space: nowrap; overflow-wrap: normal; }
+/* 짧은 열은 내용 폭이다(남는 폭을 가질 열은 하나다). 숫자 칸(ui-table__num)·꺾지 않는 칸(td.ui-table__nowrap)·배지 하나만 든 상태 칸,
+   그리고 DataTable 의 숫자·날짜 열 머리(data-type)는 width: 1% 로 줄을 바꾸지 않고 제 글 폭만 쓴다.
+   그래서 남는 폭은 짧은 열이 아닌 글 열(이름·제목·설명)로 간다. 글 열이 둘 이상이면 하나에 ui-table__primary 머리를 단다.
+   펼침 단추만 든 칸도 단추 폭이다. 고정 배치(ui-table--fixed)는 col 로 폭을 주므로 건드리지 않는다. 600px 미만 쌓기는 칸 폭을 auto 로 되돌린다 */
+.ui-table:not(.ui-table--fixed) :is(th, td):is(.ui-table__num, [data-type="number"], [data-type="date"]),
+.ui-table:not(.ui-table--fixed) td.ui-table__nowrap,
+.ui-table:not(.ui-table--fixed) td:has(> :is(.ui-badge, .ui-table__expand):only-child) { width: 1%; white-space: nowrap; }
 /* 꺾지 않는 칸 안의 태그 묶음도 한 줄로 둔다. 남는 폭을 가질 열이 있는 표에서 이 열은 내용 폭으로 줄어, 줄바꿈을 허용하면 태그가 세로로 쌓인다 */
 .ui-table__nowrap .ui-tag-group, .ui-table__nowrap.ui-tag-group { flex-wrap: nowrap; }
 /* 칸 안 글자 색: 상태를 글자색으로만 알리는 짧은 값(「주문 제작」·재고 0). ui-text--muted·--danger 는 본문 글자(copy-body)를 다시 정해
@@ -210,6 +217,9 @@
 /* 정렬 머리: 모양이 aria-sort 를 따른다(위아래 둘 → 위 → 아래) */
 .ui-table__sort { display: inline-flex; align-items: center; gap: var(--space-4); padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
 .ui-table__sort svg { width: 12px; height: 12px; }
+/* 숫자 열(ui-table__num, 오른쪽 정렬) 머리는 화살표를 글자 왼쪽에 둔다. 머리 글자의 오른쪽 끝이 값의 오른쪽 끝과 한 선에 선다.
+   data-type="number" 만 단 왼쪽 정렬 열(번호·마감일)은 뒤집지 않는다. 뒤집으면 화살표 12px 과 간격 4px 만큼 머리 글자가 값보다 오른쪽에 선다 */
+.ui-table th.ui-table__num .ui-table__sort { flex-direction: row-reverse; }
 @media (hover: hover) {
   .ui-table__sort:hover { color: var(--text); }
 }
@@ -261,6 +271,8 @@
   .ui-table--stack > tbody:last-child > tr:last-child { background-image: none; }
   /* 칸은 여백·선·바탕·고정 없이 행 안에 흐른다. 바탕(눌림·고름·묶음)은 행이 칠한다 */
   .ui-table.ui-table--stack > tbody > tr > :is(td, th) { height: auto; padding: 0; border: 0; background: transparent; box-shadow: none; position: static; width: auto; min-width: 0; max-width: none; }
+  /* 짧은 열의 내용 폭 규칙(width: 1%)은 쌓인 행에 열이 없어 풀린다 */
+  .ui-table.ui-table--stack:not(.ui-table--fixed) > tbody > tr > :is(td, th):nth-child(n) { width: auto; }
   /* 첫 칸·끝 칸의 바깥 여백(pad-box-inline) 규칙은 위 리셋보다 명시도가 높아 따로 되돌린다. 쌓인 행의 시작선은 행 여백(--_row-px)이다 */
   .ui-table.ui-table--stack > tbody > tr > :is(td, th):is(:first-child, :last-child) { padding: 0; }
   /* 「한 줄」도 쌓인 행에서는 보조 줄을 보인다. 손가락 화면에는 title 을 볼 방법이 없다 */
@@ -277,7 +289,9 @@
   .ui-table.ui-table--stack > tbody > tr > :is([data-narrow="title"], th:not([data-narrow])) { min-width: 1px; }
   /* block: 한 줄을 다 쓰는 칸. 설명 문장·견본처럼 「·」로 잇기에 긴 칸이 1행 아래에 한 줄씩 놓인다 */
   .ui-table--stack > tbody > tr > [data-narrow="block"] { order: 5; flex: 1 1 100%; min-width: 0; margin-top: var(--space-8); font: var(--type-body-sm); color: var(--text-2); }
-  .ui-table--stack > tbody > tr > [data-narrow="block"][data-label]::before { content: attr(data-label); display: block; margin-bottom: var(--space-2); font: var(--type-caption); color: var(--text-3); }
+  .ui-table--stack > tbody > tr > :is([data-narrow="block"], [data-narrow="title"])[data-label]::before { content: attr(data-label); display: block; margin-bottom: var(--space-2); font: var(--type-caption); color: var(--text-3); }
+  /* 값이 없는 block 칸은 이름표만 홀로 남지 않게 숨긴다 */
+  .ui-table--stack > tbody > tr > [data-narrow="block"]:empty { display: none; }
   .ui-table--stack > tbody > tr > :is([data-narrow="hide"], [data-collapse], .ui-table__select) { display: none; }
   /* 고르기를 켠 표(data-narrow-select)는 선택 칸을 1행 맨 앞에 둔다 */
   .ui-table--stack[data-narrow-select] > tbody > tr > .ui-table__select { display: block; order: 0; flex: none; margin-right: var(--space-12); }

@@ -93,6 +93,29 @@ try {
   assert.deepEqual(back.subShown, [true, true], '기본 탭은 보조 줄을 보인다');
   console.log('PASS: 한 줄 탭의 보조 줄 숨김과 title 옮기기');
   assert.deepEqual(errors, [], '쪽 오류가 없다');
+
+  // 짧은 열 폭 잠금은 글꼴을 받는 동안의 대체 글꼴 폭을 붙잡지 않는다. 글꼴이 다 오면 잠금을 풀고 다시 잰다.
+  // document.fonts 의 status·ready 를 바꿔 「받는 중」을 흉내 내고, 그동안은 글자 간격으로 마감 열을 넓혀 둔다
+  const lock = await browser.newPage({ viewport: { width: 1200, height: 800 } });
+  lock.on('pageerror', e => errors.push(e.message));
+  const fakeFonts = `<script>(() => { let done; const ready = new Promise(r => { done = r; }); let status = 'loading';
+    Object.defineProperty(document.fonts, 'status', { get: () => status, configurable: true });
+    Object.defineProperty(document.fonts, 'ready', { get: () => ready, configurable: true });
+    window.__fontsLoaded = () => { status = 'loaded'; done(document.fonts); }; })();</script>`;
+  const lockRows = Array.from({ length: 3 }, (_, i) => `<tr data-key="l${i}"><td data-col="title">이슈 제목 ${i}</td><td data-col="due">12-0${i + 1}(토)</td></tr>`).join('');
+  await lock.setContent(`<!doctype html><html><head><style>${tokens}
+${css} .fallback [data-col="due"] { letter-spacing: 4px; }</style>${fakeFonts}<script>${bundle.replace(/<\/script/gi, '<\\/script')}</script></head><body>
+<div class="ui-datatable fallback" data-ui="datatable" id="lk"><table class="ui-table"><thead><tr><th class="ui-table__primary" data-col="title" data-type="text">제목</th><th data-col="due" data-type="number">마감일</th></tr></thead><tbody>${lockRows}</tbody></table></div></body></html>`);
+  await lock.evaluate(() => new Promise(r => setTimeout(r, 100)));
+  const wide = await lock.evaluate(() => parseFloat(document.querySelector('#lk th[data-col="due"]').style.minWidth) || 0);
+  assert(wide > 0, '받는 중에도 짧은 열을 잠근다');
+  await lock.evaluate(() => { document.getElementById('lk').classList.remove('fallback'); window.__fontsLoaded(); });
+  await lock.evaluate(() => new Promise(r => setTimeout(r, 100)));
+  const after = await lock.evaluate(() => { const th = document.querySelector('#lk th[data-col="due"]'); const locked = parseFloat(th.style.minWidth) || 0; th.style.minWidth = ''; return { locked, free: th.getBoundingClientRect().width }; });
+  assert(after.locked < wide - 4, `글꼴이 오면 잠금을 풀고 다시 잰다(받는 중 ${wide}px → ${after.locked}px)`);
+  assert(Math.abs(after.locked - after.free) <= 1, `다시 잰 잠금 폭(${after.locked})이 내용 폭(${after.free})과 같다`);
+  console.log('PASS: 짧은 열 폭 잠금을 글꼴이 온 뒤 다시 잰다');
+  assert.deepEqual(errors, [], '쪽 오류가 없다');
 } finally {
   await browser.close();
 }

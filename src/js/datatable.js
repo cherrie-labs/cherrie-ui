@@ -132,6 +132,8 @@
     /* ── 읽어 들이기 ── */
     function ingest(trs) {
       const rows = [], map = {}, details = [];
+      /* 숫자·날짜 열(data-type)은 짧은 열이다. 칸이 낱말 폭까지 줄어 「12-07 / 20:56」처럼 감기지 않게 칸에 ui-table__nowrap 을 단다(table.css 짧은 열 규칙) */
+      const shortCols = new Set(Array.prototype.map.call(thead ? thead.querySelectorAll('th[data-col][data-type="number"], th[data-col][data-type="date"]') : [], th => th.getAttribute("data-col")));
       Array.prototype.forEach.call(trs, tr => {
         if (tr.classList.contains("ui-table__detail")) { details.push(tr); return; }
         const key = tr.getAttribute("data-key");
@@ -139,6 +141,7 @@
         const cells = {};
         Array.prototype.forEach.call(tr.querySelectorAll("td[data-col]"), td => {
           const text = clean(td.textContent);
+          if (shortCols.has(td.getAttribute("data-col"))) td.classList.add("ui-table__nowrap");
           cells[td.getAttribute("data-col")] = { text, value: td.hasAttribute("data-value") ? td.getAttribute("data-value") : text };
         });
         const row = { key, el: tr, cells, detail: null, index: rows.length };
@@ -361,9 +364,36 @@
       updateFoot();
       updateSelectState();
       syncAllDetails();
+      if (!st.loading && pageRows.length) lockShortCols();
       syncRoving();
       syncSubTitles();
       restore();
+    }
+
+    /* 짧은 열 폭 잠그기: 남는 폭을 가질 열(th.ui-table__primary)이 있는 표에서, 다른 열은 거르기·쪽·탭을 바꿔도 한 번 넓어진 폭 아래로 줄지 않는다.
+       행이 바뀔 때마다 내용 폭이 달라 상태·결제 수단 열이 몇 px씩 출렁이던 것을 막는다. 남는 폭은 이름 열이 받는다.
+       표 감싸개 폭이 바뀌면(창 크기) 잠근 폭을 풀고 다시 잰다. 쌓기 모양에서는 열이 없어 재지 않는다 */
+    const locked = {};
+    let lockedAt = 0, fontWait = false;
+    function lockShortCols() {
+      if (!q1(thead, "th.ui-table__primary") || getComputedStyle(table).display !== "table") return;
+      // 글꼴을 받는 중이면 대체 글꼴 폭(마감일 열이 8px 넓다)을 잠그지 않게, 글꼴이 다 오면 잠금을 풀고 다시 잰다
+      if (document.fonts && document.fonts.status === "loading" && !fontWait) {
+        fontWait = true;
+        document.fonts.ready.then(() => { lockedAt = -1; if (!st.loading && !q1(tbody, ".ui-table__empty")) lockShortCols(); });
+      }
+      const at = table.parentElement ? table.parentElement.clientWidth : 0;
+      if (at !== lockedAt) {
+        Object.keys(locked).forEach(k => { delete locked[k]; });
+        ths().forEach(th => { th.style.minWidth = ""; });
+        lockedAt = at;
+      }
+      ths().forEach(th => {
+        const k = th.getAttribute("data-col");
+        if (!k || th.hidden || th.classList.contains("ui-table__primary")) return;
+        const w = th.getBoundingClientRect().width;
+        if (w > (locked[k] || 0) + 0.5) { locked[k] = w; th.style.minWidth = `${w.toFixed(2)}px`; }
+      });
     }
 
     function applyDetailSpan(d) {
@@ -394,8 +424,24 @@
         inner.insertBefore(cg, inner.firstChild && inner.firstChild.tagName === "CAPTION" ? inner.firstChild.nextSibling : inner.firstChild);
       }
       cg.innerHTML = widths.map(w => `<col style="width:${w.toFixed(2)}px">`).join("");
-      // 하위 표 첫 칸 글자는 부모의 이름 열 시작선에 맞춘다(앞의 펼침·선택 열만큼 들여 쓴다)
-      inner.style.setProperty("--_indent", `${outer.slice(0, n - m).reduce((a, b) => a + b, 0).toFixed(2)}px`);
+      // 하위 표 첫 칸 글자는 부모의 이름 열 글자 시작선에 맞춘다(앞의 펼침·선택 열만큼 들여 쓰고,
+      // 이름 칸이 글자 앞에 썸네일·아바타를 두면 그 폭만큼 더 들인다. 옵션 행 「18cm」가 상품 이름과 같은 x 에서 시작한다)
+      let lead = 0;
+      const row = d.previousElementSibling;
+      const cell = row && Array.prototype.filter.call(row.cells, c => !c.hidden)[n - m];
+      if (cell) {
+        const walker = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT, { acceptNode: t => t.textContent.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+        const t = walker.nextNode();
+        if (t) {
+          const range = document.createRange(); range.selectNodeContents(t);
+          const r = range.getClientRects()[0];
+          // 하위 표 첫 칸의 안쪽 여백은 pad-box-inline(부모 첫 칸과 같다)이고, 이름 칸의 안쪽 여백은 칸 사이 16 이다. 그 차이도 뺀다
+          const first = headRow.cells[0];
+          const box = first ? parseFloat(getComputedStyle(first).paddingLeft) - (parseFloat(inner.style.getPropertyValue("--_indent")) || 0) : 0;
+          if (r) lead = Math.max(0, r.left - cell.getBoundingClientRect().left - box);
+        }
+      }
+      inner.style.setProperty("--_indent", `${(outer.slice(0, n - m).reduce((a, b) => a + b, 0) + lead).toFixed(2)}px`);
       inner.classList.add("ui-table--fixed");
       d.setAttribute("data-dt-synced", "");
     }
@@ -759,8 +805,8 @@
     root.addEventListener("ui-tabs:change", onRowHeight);
     if (searchInput) { searchInput.addEventListener("input", onSearchInput); searchInput.addEventListener("keydown", onSearchKey); }
     if (sizeSel) sizeSel.addEventListener("change", onSizeChange);
-    // 부모 열 폭이 바뀌면(창 크기, 열 숨김, 행 바뀜) 펼친 하위 표의 열 폭을 다시 맞춘다
-    const colRO = typeof ResizeObserver === "function" ? new ResizeObserver(() => { syncAllDetails(); }) : null;
+    // 부모 열 폭이 바뀌면(창 크기, 열 숨김, 행 바뀜) 짧은 열 잠금을 다시 재고, 펼친 하위 표의 열 폭을 다시 맞춘다
+    const colRO = typeof ResizeObserver === "function" ? new ResizeObserver(() => { if (lockedAt && table.parentElement && table.parentElement.clientWidth !== lockedAt && !st.loading) lockShortCols(); syncAllDetails(); }) : null;
     if (colRO) colRO.observe(table);
 
     const api = {
