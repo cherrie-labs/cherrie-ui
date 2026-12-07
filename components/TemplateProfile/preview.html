@@ -1,0 +1,178 @@
+<!-- @dsCard group="Templates" height=860 page -->
+<!doctype html>
+<html lang="ko" data-density="regular"><head>
+<script src="../standalone.js"></script><meta charset="utf-8"><title>TemplateProfile — preview</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  body { margin: 0; background: var(--bg); }
+  /* 배치만: 팀원 목록은 글머리 표 없는 세로 묶음이다 */
+  .pv-members { margin: 0; padding: 0; list-style: none; }
+  .pv-members p { margin: 0; }
+</style></head>
+<body class="ui-root">
+<a class="ui-app-shell__skip" href="#pf-main">본문으로 건너뛰기</a>
+
+<header class="ui-top-nav" data-ui="top-nav">
+  <div class="ui-top-nav__inner">
+    <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-top-nav__toggle" data-ui-open="pf-menu" aria-label="메뉴 열기" aria-haspopup="dialog"><i class="ui-icon" data-icon="list"></i></button>
+    <a class="ui-top-nav__brand" href="#">서비스 이름</a>
+    <nav class="ui-top-nav__links" aria-label="주요 메뉴">
+      <a class="ui-top-nav__link" href="#">홈</a>
+      <a class="ui-top-nav__link" href="#" aria-current="page">사람</a>
+      <a class="ui-top-nav__link" href="#">팀</a>
+    </nav>
+    <div class="ui-top-nav__actions">
+      <span class="ui-avatar ui-avatar--sm" role="img" aria-label="내 계정">나</span>
+    </div>
+  </div>
+</header>
+
+<dialog class="ui-mobile-menu" id="pf-menu" data-ui="mobile-menu" aria-label="메뉴">
+  <div class="ui-mobile-menu__panel">
+    <div class="ui-mobile-menu__head"><p class="ui-mobile-menu__title">서비스 이름</p><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="메뉴 닫기"><i class="ui-icon" data-icon="x"></i></button></div>
+    <nav class="ui-mobile-menu__body" aria-label="전체 메뉴">
+      <ul class="ui-mobile-menu__list">
+        <li><a class="ui-mobile-menu__link" href="#">홈<i class="ui-icon" data-icon="caret-right"></i></a></li>
+        <li><a class="ui-mobile-menu__link" href="#" aria-current="page">사람<i class="ui-icon" data-icon="caret-right"></i></a></li>
+        <li><a class="ui-mobile-menu__link" href="#">팀<i class="ui-icon" data-icon="caret-right"></i></a></li>
+      </ul>
+    </nav>
+  </div>
+</dialog>
+
+<main class="ui-page" id="pf-main" tabindex="-1">
+  <!-- 머리: 머리글자 아바타 · 이름 · 역할 · 메타 · 동작. 아바타는 제목 위 줄이라 쪽 제목이 상표와 같은 x 에서 시작한다 -->
+  <header class="ui-page-header">
+    <div><span class="ui-avatar ui-avatar--xl" aria-hidden="true">김</span></div>
+    <div class="ui-page-header__row">
+      <h1 class="ui-page-header__title">김하늘</h1>
+      <span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>접속 중</span>
+      <div class="ui-page-header__actions">
+        <button type="button" class="ui-btn ui-btn--secondary"><i class="ui-icon" data-icon="copy"></i>프로필 주소 복사</button>
+        <button type="button" class="ui-btn ui-btn--primary"><i class="ui-icon" data-icon="chat-circle"></i>메시지 보내기</button>
+      </div>
+    </div>
+    <p class="ui-page-header__desc">디자인 시스템 팀에서 화면 견본과 문서 쪽을 만듭니다.</p>
+    <div class="ui-page-header__meta">
+      <span class="ui-text ui-text--sm ui-text--subtle"><i class="ui-icon" data-icon="map-pin" aria-hidden="true"></i> 서울 사무실</span>
+      <span class="ui-text ui-text--sm ui-text--subtle" aria-hidden="true">·</span>
+      <span class="ui-text ui-text--sm ui-text--subtle">2024년 3월 입사</span>
+    </div>
+  </header>
+
+  <div class="ui-grid ui-grid--12 ui-grid--gap-section ui-grid--top">
+    <div class="ui-grid__span-8">
+      <div class="ui-tabs" data-ui="tabs">
+        <div class="ui-tabs__list" role="tablist" aria-label="프로필 보기">
+          <button type="button" class="ui-tabs__tab" role="tab" id="pf-t1" aria-selected="true" aria-controls="pf-p1">활동</button>
+          <button type="button" class="ui-tabs__tab" role="tab" id="pf-t2" aria-selected="false" aria-controls="pf-p2" tabindex="-1">맡은 일 <span class="ui-badge ui-badge--count">3</span></button>
+          <button type="button" class="ui-tabs__tab" role="tab" id="pf-t3" aria-selected="false" aria-controls="pf-p3" tabindex="-1">소개</button>
+        </div>
+
+        <div class="ui-tabs__panel" role="tabpanel" id="pf-p1" aria-labelledby="pf-t1">
+          <ol class="ui-timeline" aria-label="최근 활동">
+            <li class="ui-timeline__item ui-timeline__item--success">
+              <span class="ui-timeline__dot"></span>
+              <div class="ui-timeline__body">
+                <time class="ui-timeline__time" datetime="2026-12-04T14:20">12-04 14:20</time>
+                <p class="ui-timeline__title">「주문 목록」 화면 시안을 마쳤습니다</p>
+                <p class="ui-timeline__desc">검토 의견 4건을 반영해 열 순서와 빈 화면 문장을 고쳤습니다.</p>
+              </div>
+            </li>
+            <li class="ui-timeline__item ui-timeline__item--info">
+              <span class="ui-timeline__dot"></span>
+              <div class="ui-timeline__body">
+                <time class="ui-timeline__time" datetime="2026-12-03T10:05">12-03 10:05</time>
+                <p class="ui-timeline__title">「설정」 견본에 의견을 남겼습니다</p>
+                <p class="ui-timeline__desc">위험 구역의 확인 문장이 동작 이름을 되풀이하지 않는다고 적었습니다.</p>
+              </div>
+            </li>
+            <li class="ui-timeline__item">
+              <span class="ui-timeline__dot"></span>
+              <div class="ui-timeline__body">
+                <time class="ui-timeline__time" datetime="2026-12-01T16:40">12-01 16:40</time>
+                <p class="ui-timeline__title">「문서 쪽」 목차 동작을 확인했습니다</p>
+                <p class="ui-timeline__desc">쪽 안쪽 폭이 896px보다 좁을 때 목차가 본문 위 한 줄로 접히는지 휴대폰에서 봤습니다.</p>
+              </div>
+            </li>
+            <li class="ui-timeline__item">
+              <span class="ui-timeline__dot"></span>
+              <div class="ui-timeline__body">
+                <time class="ui-timeline__time" datetime="2026-11-28T11:15">11-28 11:15</time>
+                <p class="ui-timeline__title">디자인 시스템 팀으로 옮겼습니다</p>
+                <p class="ui-timeline__desc">팀장 이서준이 팀 공간에 초대했습니다.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="ui-tabs__panel" role="tabpanel" id="pf-p2" aria-labelledby="pf-t2" hidden>
+          <ul class="ui-list ui-list--card ui-list--divided" aria-label="맡은 일">
+            <li><a class="ui-list__row" href="#">
+              <span class="ui-list__body"><span class="ui-list__title">주문 목록 화면</span><span class="ui-list__description">목록과 상세를 한 화면에 · 마감 12월 12일</span></span>
+              <span class="ui-list__meta"><span class="ui-badge ui-badge--info"><span class="ui-badge__dot"></span>검토 중</span></span>
+            </a></li>
+            <li><a class="ui-list__row" href="#">
+              <span class="ui-list__body"><span class="ui-list__title">설정 화면 견본</span><span class="ui-list__description">알림·권한·위험 구역 · 마감 12월 19일</span></span>
+              <span class="ui-list__meta"><span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>진행 중</span></span>
+            </a></li>
+            <li><a class="ui-list__row" href="#">
+              <span class="ui-list__body"><span class="ui-list__title">문서 쪽 목차</span><span class="ui-list__description">좁은 폭 접힘 확인 · 12월 1일 마침</span></span>
+              <span class="ui-list__meta"><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>마침</span></span>
+            </a></li>
+          </ul>
+        </div>
+
+        <div class="ui-tabs__panel" role="tabpanel" id="pf-p3" aria-labelledby="pf-t3" hidden>
+          <div class="ui-stack ui-stack--block">
+            <p class="ui-text ui-text--prose">화면 견본을 만들고, 견본을 복사해 간 팀이 막히는 곳을 문서에 옮깁니다. 표·폼처럼 칸이 많은 업무 화면을 주로 맡습니다.</p>
+            <dl class="ui-metadata ui-metadata--horizontal">
+              <div class="ui-metadata__item"><dt>맡은 분야</dt><dd>업무 화면 견본, 문서 쪽</dd></div>
+              <div class="ui-metadata__item"><dt>쓰는 말</dt><dd>한국어, 영어</dd></div>
+              <div class="ui-metadata__item"><dt>회의 가능한 시간</dt><dd>평일 10:00~17:00</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ui-grid__span-4 ui-stack ui-stack--block">
+      <section class="ui-card" aria-labelledby="pf-team">
+        <div class="ui-card__head">
+          <div><h2 class="ui-card__title" id="pf-team">디자인 시스템 팀</h2><div class="ui-card__meta">4명</div></div>
+          <a class="ui-link ui-link--more" href="#">팀 보기</a>
+        </div>
+        <ul class="ui-stack ui-stack--group pv-members" aria-label="팀원">
+          <li class="ui-cluster ui-cluster--item ui-cluster--nowrap"><span class="ui-avatar" aria-hidden="true">이</span><div><p class="ui-text ui-text--medium">이서준</p><p class="ui-text ui-text--sm ui-text--subtle">팀장</p></div></li>
+          <li class="ui-cluster ui-cluster--item ui-cluster--nowrap"><span class="ui-avatar" aria-hidden="true">김</span><div><p class="ui-text ui-text--medium">김하늘</p><p class="ui-text ui-text--sm ui-text--subtle">프로덕트 디자이너</p></div></li>
+          <li class="ui-cluster ui-cluster--item ui-cluster--nowrap"><span class="ui-avatar" aria-hidden="true">박</span><div><p class="ui-text ui-text--medium">박도윤</p><p class="ui-text ui-text--sm ui-text--subtle">프런트엔드 개발자</p></div></li>
+          <li class="ui-cluster ui-cluster--item ui-cluster--nowrap"><span class="ui-avatar" aria-hidden="true">최</span><div><p class="ui-text ui-text--medium">최유나</p><p class="ui-text ui-text--sm ui-text--subtle">문서 담당</p></div></li>
+        </ul>
+      </section>
+      <section class="ui-card" aria-labelledby="pf-contact">
+        <div class="ui-card__head"><h2 class="ui-card__title" id="pf-contact">연락</h2></div>
+        <dl class="ui-metadata">
+          <div class="ui-metadata__item"><dt>메일</dt><dd>hanul.kim@example.com</dd></div>
+          <div class="ui-metadata__item"><dt>일하는 시간</dt><dd>평일 9:00~18:00</dd></div>
+        </dl>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script>
+(() => {
+  /* 프로필 주소 복사: 시연은 지금 주소를 복사하고 알림을 띄운다 */
+  function start() {
+    const btn = document.querySelector(".ui-page-header__actions .ui-btn--secondary");
+    btn.addEventListener("click", () => {
+      const done = () => Armatura.toast.show({ tone: "success", title: "프로필 주소를 복사했습니다" });
+      const fail = () => Armatura.toast.show({ tone: "danger", title: "주소를 복사하지 못했습니다", text: "브라우저 주소 칸에서 직접 복사해 주세요." });
+      if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(done, fail); else fail();
+    });
+  }
+  if (window.Armatura && document.readyState !== "loading") start(); else window.addEventListener("DOMContentLoaded", start);
+})();
+</script>
+</body></html>

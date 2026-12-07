@@ -11003,6 +11003,16 @@ window.SystemData = {
    "count": 1
   },
   {
+   "id": "content",
+   "label": "콘텐츠",
+   "count": 3
+  },
+  {
+   "id": "gallery",
+   "label": "갤러리",
+   "count": 1
+  },
+  {
    "id": "shell",
    "label": "앱 틀",
    "count": 1
@@ -11073,6 +11083,54 @@ window.SystemData = {
    "density": "regular",
    "densitySet": true,
    "densityLabel": "보통"
+  },
+  {
+   "name": "TemplateArticle",
+   "group": "Templates",
+   "summary": "상단 막대 아래에 쪽 머리, 본문, 오른쪽 목차를 두고 글 끝에 글쓴이 카드를 두는 긴 글 쪽 견본이다.",
+   "readme": true,
+   "previewHeight": 880,
+   "thumb": true,
+   "category": "content",
+   "density": "regular",
+   "densitySet": true,
+   "densityLabel": "보통"
+  },
+  {
+   "name": "TemplatePricing",
+   "group": "Templates",
+   "summary": "요금제 세 칸, 요금제별 기능 비교표, 자주 묻는 질문을 띠 셋으로 쌓은 요금 쪽 견본이다.",
+   "readme": true,
+   "previewHeight": 900,
+   "thumb": true,
+   "category": "content",
+   "density": "spacious",
+   "densitySet": true,
+   "densityLabel": "여유"
+  },
+  {
+   "name": "TemplateProfile",
+   "group": "Templates",
+   "summary": "사람 한 명의 이름·역할·상태를 쪽 머리에 두고, 아래에 활동·맡은 일·소개 탭과 옆 칸의 팀·연락 카드를 두는 소개 쪽 견본이다.",
+   "readme": true,
+   "previewHeight": 860,
+   "thumb": true,
+   "category": "content",
+   "density": "regular",
+   "densitySet": true,
+   "densityLabel": "보통"
+  },
+  {
+   "name": "TemplateGallery",
+   "group": "Templates",
+   "summary": "사진을 정사각 칸 격자로 늘어놓고, 분류로 거르고, 누르면 대화상자에서 크게 보는 갤러리 쪽 견본이다.",
+   "readme": true,
+   "previewHeight": 860,
+   "thumb": true,
+   "category": "gallery",
+   "density": "spacious",
+   "densitySet": true,
+   "densityLabel": "여유"
   },
   {
    "name": "TemplateDocs",
@@ -11878,6 +11936,26 @@ window.SystemData = {
     "name": "TemplateAuth",
     "category": "로그인",
     "hint": "가운데 카드 하나로 이루어진 로그인 화면 견본이다."
+   },
+   {
+    "name": "TemplateArticle",
+    "category": "콘텐츠",
+    "hint": "상단 막대 아래에 쪽 머리, 본문, 오른쪽 목차를 두고 글 끝에 글쓴이 카드를 두는 긴 글 쪽 견본이다."
+   },
+   {
+    "name": "TemplatePricing",
+    "category": "콘텐츠",
+    "hint": "요금제 세 칸, 요금제별 기능 비교표, 자주 묻는 질문을 띠 셋으로 쌓은 요금 쪽 견본이다."
+   },
+   {
+    "name": "TemplateProfile",
+    "category": "콘텐츠",
+    "hint": "사람 한 명의 이름·역할·상태를 쪽 머리에 두고, 아래에 활동·맡은 일·소개 탭과 옆 칸의 팀·연락 카드를 두는 소개 쪽 견본이다."
+   },
+   {
+    "name": "TemplateGallery",
+    "category": "갤러리",
+    "hint": "사진을 정사각 칸 격자로 늘어놓고, 분류로 거르고, 누르면 대화상자에서 크게 보는 갤러리 쪽 견본이다."
    },
    {
     "name": "TemplateDocs",
@@ -19861,6 +19939,30 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
+             "text": "**화면 견본 넷(갤러리·긴 글·소개·요금제):** `TemplateGallery`(분류 거르기 · 정사각 사진 격자 · 크게 보기 대화상자, ←·→로 넘김), `TemplateArticle`(`data-width=\"read\"`로 가운데 선 읽는 쪽 · 오른쪽 목차 · 글 끝 글쓴이 카드), `TemplateProfile`(머리글자 아바타 머리 · 활동·맡은 일·소개 탭 · 팀·연락 카드), `TemplatePricing`(결제 주기 전환 · 세 칸 · 기능 비교표 · 자주 묻는 질문). README 둘째 줄에 분류 주석(`<!-- template: category=… -->`, 갤러리는 `gallery`, 나머지는 `content`)이 있고 썸네일이 있다. 사진은 샘플 사이트 공용 사진(`examples/sample-site/shared/images.js`)에서 읽는다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**읽는 글 코드 상자 간격:** `ui-prose` 안의 감싸지 않은 `pre`가 `margin-block: 0`으로 흐름 간격(`gap-block`)을 지워, 표·문단 바로 뒤 코드 상자가 붙었다. 이 0을 지웠다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**목차 기준선:** `TableOfContents`가 지금 절을 고르는 선에 절 제목의 `scroll-margin-top`을 더한다(`data-offset`을 적은 목차는 그대로). 목차 링크로 간 제목은 `scroll-padding-top` + `scroll-margin-top`(상단 막대 56 + `ui-prose` 제목 24 = 80px)에 멈추는데 기준선은 64px이라, 방금 누른 절 대신 바로 앞 절이 지금 절로 표시됐다. 목차 격자 칸을 `minmax(0, 1fr)`로 상자 폭에 묶어, 접힌 목차 단추의 지금 절 이름이 길면(`scheduleRecurringReminderWithTimezoneAwareness`) 말줄임으로 줄고 390px 쪽을 가로로 밀지 않는다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
              "text": "**README 「쓰지 않을 때」 소제목:** 부품 README의 「언제 쓰나」 절이 `### 쓰지 않을 때` 소제목으로 쓸 때와 쓰지 않을 때를 가른다(부품 90개). 문서 사이트 상세는 이 소제목이 있는 부품만 「쓸 때」「쓰지 않을 때」 두 묶음으로 보이고, 없는 부품(표·문단 하나로 된 절)은 차례 그대로 둔다. 글을 읽어 짐작하지 않는다. 그 밖의 `###` 소제목(Diagram 「그리기 전에」)도 「쓸 때」와 같은 층의 제목으로 보인다. 쓰지 않을 때가 따로 없는 부품은 절 첫머리에 `<!-- 쓰지 않을 때: 없음 -->`을 적는다(Container·MobileNav·Page·Timestamp). `build.py`가 목록 항목이 있는데 소제목도 이 표시도 없는 README를 「언제 쓰나」 소제목 규약 경고로 센다(지금 0건)."
             }
            ]
@@ -19964,7 +20066,7 @@ window.SystemData = {
          ]
         }
        ],
-       "count": 13
+       "count": 16
       }
      ]
     },
@@ -21534,7 +21636,7 @@ window.SystemData = {
    "readmeHeads": [
     {
      "title": "하지 말 것",
-     "count": 105
+     "count": 109
     },
     {
      "title": "마크업",
@@ -21558,7 +21660,7 @@ window.SystemData = {
     },
     {
      "title": "행동",
-     "count": 74
+     "count": 78
     },
     {
      "title": "좁은 폭·손가락 화면",
@@ -21574,22 +21676,26 @@ window.SystemData = {
     },
     {
      "title": "바꿔 쓸 때 지킬 것",
-     "count": 8
+     "count": 12
     },
     {
      "title": "푸는 문제",
-     "count": 8
+     "count": 12
+    },
+    {
+     "title": "쓰는 컴포넌트",
+     "count": 11
     },
     {
      "title": "반응형",
      "count": 7
     },
     {
-     "title": "쓰는 컴포넌트",
-     "count": 7
+     "title": "화면 순서 (위에서 아래로)",
+     "count": 5
     }
    ],
-   "readmeTotal": 107,
+   "readmeTotal": 111,
    "previewHead": "<!-- @dsCard group=\"Actions\" height=400 -->",
    "groups": [
     {
@@ -24161,9 +24267,11 @@ window.SystemData = {
        "Drawer",
        "Icon",
        "Page",
+       "TemplateArticle",
        "TemplateDashboard",
        "TemplateDocs",
        "TemplateEmpty",
+       "TemplateGallery",
        "TemplateListDetail",
        "TemplateSettings"
       ]
@@ -24177,7 +24285,9 @@ window.SystemData = {
       ],
       "components": [
        "Icon",
-       "Menu"
+       "Menu",
+       "TemplateArticle",
+       "TemplateGallery"
       ]
      },
      {
@@ -24324,8 +24434,10 @@ window.SystemData = {
        "Page",
        "Select",
        "TableOfContents",
+       "TemplateArticle",
        "TemplateDocs",
        "TemplateForm",
+       "TemplatePricing",
        "TemplateSettings",
        "TopNav"
       ]
@@ -24372,9 +24484,13 @@ window.SystemData = {
        "Pagination",
        "SidebarNav",
        "Table",
+       "TemplateArticle",
        "TemplateDocs",
        "TemplateForm",
+       "TemplateGallery",
        "TemplateListDetail",
+       "TemplatePricing",
+       "TemplateProfile",
        "TimeInput",
        "TopNav",
        "TreeList"
@@ -24413,7 +24529,8 @@ window.SystemData = {
       "components": [
        "AppShell",
        "List",
-       "MobileNav"
+       "MobileNav",
+       "TemplateProfile"
       ]
      },
      {
@@ -24458,6 +24575,7 @@ window.SystemData = {
        "TemplateDashboard",
        "TemplateDocs",
        "TemplateForm",
+       "TemplatePricing",
        "TemplateSettings",
        "Toolbar"
       ]
@@ -24555,7 +24673,8 @@ window.SystemData = {
        "Mermaid",
        "MetadataList",
        "TemplateDashboard",
-       "TemplateDocs"
+       "TemplateDocs",
+       "TemplateProfile"
       ]
      },
      {
@@ -24815,6 +24934,8 @@ window.SystemData = {
        "AspectRatio",
        "Card",
        "Icon",
+       "TemplateArticle",
+       "TemplateGallery",
        "Toolbar"
       ]
      },
@@ -24864,9 +24985,13 @@ window.SystemData = {
        "Icon",
        "MobileNav",
        "Page",
+       "TemplateArticle",
        "TemplateDocs",
        "TemplateEmpty",
+       "TemplateGallery",
        "TemplateListDetail",
+       "TemplatePricing",
+       "TemplateProfile",
        "TemplateSettings",
        "TopNav"
       ]
@@ -24911,6 +25036,7 @@ window.SystemData = {
        "Icon",
        "MobileNav",
        "Table",
+       "TemplateArticle",
        "TemplateDashboard",
        "TemplateDocs",
        "TemplateListDetail",
@@ -24945,7 +25071,8 @@ window.SystemData = {
        "regular"
       ],
       "components": [
-       "Combobox"
+       "Combobox",
+       "TemplateProfile"
       ]
      },
      {
@@ -25417,6 +25544,7 @@ window.SystemData = {
        "Stack",
        "TableOfContents",
        "TagInput",
+       "TemplateArticle",
        "TemplateAuth",
        "TemplateDashboard",
        "TemplateDocs",
@@ -25462,7 +25590,8 @@ window.SystemData = {
       ],
       "components": [
        "FileUpload",
-       "Icon"
+       "Icon",
+       "TemplateGallery"
       ]
      },
      {
@@ -25609,11 +25738,15 @@ window.SystemData = {
        "Stack",
        "Tag",
        "TagInput",
+       "TemplateArticle",
        "TemplateDashboard",
        "TemplateDocs",
        "TemplateEmpty",
        "TemplateForm",
+       "TemplateGallery",
        "TemplateListDetail",
+       "TemplatePricing",
+       "TemplateProfile",
        "TemplateSettings",
        "TopNav"
       ]

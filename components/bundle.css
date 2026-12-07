@@ -3212,8 +3212,9 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
 
 /* 코드 — 인라인은 ui-code 모양, 블록은 CodeBlock 모양(감싸지 않은 pre 도 같은 얼굴) */
 .ui-prose :not(pre) > code { padding: 1px var(--space-4); border-radius: var(--radius-xs); background: var(--code-bg); color: var(--code-text); font: var(--type-code); overflow-wrap: break-word; }
+/* 바깥 여백은 두지 않는다 — 위 흐름 규칙(> * + *)이 앞 덩어리와의 간격을 준다. 여기서 margin 을 0 으로 두면 표·문단 바로 뒤 코드 상자가 붙는다 */
 .ui-prose pre:not(.ui-code-block *, .ui-mermaid *) {
-  margin-block: 0; padding: var(--space-12) var(--space-16); overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-lg);
+  padding: var(--space-12) var(--space-16); overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-lg);
   background: var(--code-bg); color: var(--code-text); font: var(--type-code); tab-size: 2;
 }
 .ui-prose pre:not(.ui-code-block *, .ui-mermaid *) code { font: inherit; background: transparent; padding: 0; }
@@ -3967,7 +3968,8 @@ svg.ui-stat__spark path { fill: none; stroke: var(--key); stroke-width: 1.5; str
 /* ── table-of-contents.css ── */
 /* TableOfContents — 쪽 안 목차. 넓은 폭에서는 본문 옆에 붙어 따라오는 목록이고, 지금 읽는 절의 링크에 키 색 막대가 선다.
    좁은 폭(data-folded)에서는 본문 위의 접힌 단추 한 줄이 되고, 누르면 목록이 아래로 펼쳐진다. 접힘은 스크립트가 data-fold 폭으로 건다 */
-.ui-toc { --_top: calc(var(--bar) + var(--space-24)); display: grid; align-content: start; gap: var(--space-8); min-width: 0; color: var(--text-2); font: var(--type-body-sm); }
+/* 칸은 상자 폭에 묶는다(minmax(0, 1fr)) — 접힌 단추의 지금 절 이름이 길어도 말줄임으로 줄고 쪽 밖으로 밀지 않는다 */
+.ui-toc { --_top: calc(var(--bar) + var(--space-24)); display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--space-8); min-width: 0; color: var(--text-2); font: var(--type-body-sm); }
 /* 옆에 붙어 따라오기: 머리 막대(--bar) 아래 24px 에 멈추고, 목록이 화면보다 길면 목차 안에서 스크롤한다 */
 .ui-toc--sticky { position: sticky; top: var(--_top); max-height: calc(100dvh - var(--_top) - var(--space-24)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .ui-toc__title { margin: 0; padding-inline-start: var(--space-12); font: var(--type-overline); color: var(--text-3); }

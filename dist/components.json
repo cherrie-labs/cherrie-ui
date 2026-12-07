@@ -1757,6 +1757,48 @@
       "x"
     ]
   },
+  "TemplateArticle": {
+    "css": [
+      "00-base.css",
+      "app-shell.css",
+      "aspect-ratio.css",
+      "avatar.css",
+      "breadcrumb.css",
+      "button.css",
+      "card.css",
+      "cluster.css",
+      "code-block.css",
+      "grid.css",
+      "icon.css",
+      "mobile-nav.css",
+      "page.css",
+      "prose.css",
+      "section-summary.css",
+      "table-of-contents.css",
+      "table.css",
+      "tag.css",
+      "text.css",
+      "top-nav.css",
+      "zz-reduced-motion.css"
+    ],
+    "js": [
+      "01-icons.js",
+      "mobile-nav.js",
+      "table-of-contents.js",
+      "top-nav.js"
+    ],
+    "icons": [
+      "arrow-left",
+      "arrow-right",
+      "caret-down",
+      "caret-right",
+      "image",
+      "list",
+      "magnifying-glass",
+      "trash",
+      "x"
+    ]
+  },
   "TemplateAuth": {
     "css": [
       "00-base.css",
@@ -1986,6 +2028,42 @@
       "x"
     ]
   },
+  "TemplateGallery": {
+    "css": [
+      "00-base.css",
+      "app-shell.css",
+      "aspect-ratio.css",
+      "button.css",
+      "card.css",
+      "dialog.css",
+      "drawer.css",
+      "empty.css",
+      "grid.css",
+      "icon.css",
+      "mobile-nav.css",
+      "page.css",
+      "segmented.css",
+      "stack.css",
+      "text.css",
+      "top-nav.css",
+      "zz-reduced-motion.css"
+    ],
+    "js": [
+      "dialog.js",
+      "mobile-nav.js",
+      "segmented.js",
+      "top-nav.js"
+    ],
+    "icons": [
+      "arrow-left",
+      "arrow-right",
+      "caret-right",
+      "image",
+      "list",
+      "upload-simple",
+      "x"
+    ]
+  },
   "TemplateListDetail": {
     "css": [
       "00-base.css",
@@ -2043,6 +2121,81 @@
       "tray",
       "users",
       "warning-circle",
+      "x"
+    ]
+  },
+  "TemplatePricing": {
+    "css": [
+      "00-base.css",
+      "accordion.css",
+      "app-shell.css",
+      "badge.css",
+      "button.css",
+      "card.css",
+      "cluster.css",
+      "grid.css",
+      "heading.css",
+      "icon.css",
+      "mobile-nav.css",
+      "page.css",
+      "section-summary.css",
+      "section.css",
+      "segmented.css",
+      "stack.css",
+      "table.css",
+      "text.css",
+      "top-nav.css",
+      "zz-reduced-motion.css"
+    ],
+    "js": [
+      "mobile-nav.js",
+      "segmented.js",
+      "top-nav.js"
+    ],
+    "icons": [
+      "caret-down",
+      "caret-right",
+      "check",
+      "list",
+      "x"
+    ]
+  },
+  "TemplateProfile": {
+    "css": [
+      "00-base.css",
+      "app-shell.css",
+      "avatar.css",
+      "badge.css",
+      "button.css",
+      "card.css",
+      "cluster.css",
+      "grid.css",
+      "icon.css",
+      "link.css",
+      "list.css",
+      "metadata-list.css",
+      "mobile-nav.css",
+      "page.css",
+      "stack.css",
+      "tabs.css",
+      "text.css",
+      "timeline.css",
+      "toast.css",
+      "top-nav.css",
+      "zz-reduced-motion.css"
+    ],
+    "js": [
+      "mobile-nav.js",
+      "tabs.js",
+      "toast.js",
+      "top-nav.js"
+    ],
+    "icons": [
+      "caret-right",
+      "chat-circle",
+      "copy",
+      "list",
+      "map-pin",
       "x"
     ]
   },
