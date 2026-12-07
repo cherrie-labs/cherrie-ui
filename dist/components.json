@@ -452,8 +452,12 @@
     ],
     "icons": [
       "caret-right",
+      "file-text",
+      "gear",
+      "house",
       "magnifying-glass",
-      "trash"
+      "trash",
+      "users"
     ]
   },
   "Composer": {
@@ -950,6 +954,7 @@
       "cluster.css",
       "hover-card.css",
       "link.css",
+      "stack.css",
       "text.css",
       "zz-reduced-motion.css"
     ],
@@ -2967,13 +2972,19 @@
       "00-base.css",
       "button.css",
       "icon.css",
+      "stack.css",
       "toast.css",
       "zz-reduced-motion.css"
     ],
     "js": [
       "toast.js"
     ],
-    "icons": []
+    "icons": [
+      "check-circle",
+      "info",
+      "warning-circle",
+      "x"
+    ]
   },
   "ToggleButton": {
     "css": [

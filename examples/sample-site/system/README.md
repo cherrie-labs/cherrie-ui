@@ -139,6 +139,7 @@ README 글은 `build.py`가 블록(문단·목록·표·코드)으로 미리 나
 | `data-example-note="<글>"` | 한 줄 설명. 없으면 묶음 이름표(`pv-cap`)의 「이름 — 설명」에서 설명을 따온다 |
 | `data-example-with="<id> <id>"` | 묶음 밖에 둔 짝 요소(여는 단추가 가리키는 `dialog`·서랍)를 코드와 `?example=` 화면에 함께 넣는다 |
 | `<template data-example-code>` | 스크립트가 채우는 부품처럼 화면 마크업을 그대로 옮길 수 없을 때 코드 글자를 직접 준다 |
+| `data-example-figure` | 열린 대화상자·토스트처럼 스크립트가 띄우는 모양을 멈춘 채 그린 묶음. 상세 쪽에 코드 칸과 「놀이터에서 열기」 없이 그림만 보이고 놀이터 목록에서 빠진다(따라 쓰면 닫기·포커스 가두기가 없는 가짜 부품이 된다). `data-example-note`(무엇을 그렸고 따라 쓸 예시는 어느 것인지)와 `inert`·`aria-hidden="true"`가 함께 있어야 한다 |
 | `<script data-example-script>` | 묶음 안에서 그 예시를 채우는 스크립트(표에 행을 넣는 `setRows` 등). 다른 스크립트와 달리 코드에 남아, 붙여 넣으면 같은 행이 그려진다 |
 | `pv-control`·`pv-controls`·`pv-out`·`pv-result`·`pv-filler` | 미리보기 조작부(폭 바꾸기 단추 등), 결과 칸, 스크롤을 만드는 채움 글. 코드에서 빠지고 묶음 밖에 있어도 된다 |
 

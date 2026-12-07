@@ -20619,6 +20619,46 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
+             "text": "**찍은 그림 판정 넷:** `tools/capture/capture.mjs`가 찍은 그림을 보고, 걸리면 두 번까지 다시 찍은 뒤 실패로 센다. 「그림 폭 = 요청 폭」(`image-width`), 「같은 띠 반복 없음」(`image-repeat`, 위·왼쪽 띠가 다른 자리에 그대로 다시 나옴, `image-check.mjs`), 「찍을 때 scrollY 0」(`scroll`), 「Mermaid 뼈대 남음」(`mermaid`)이다. 이전 전체 캡처 1,608장에 반복 판정을 돌리니 19장이 걸렸고 모두 실제로 망가진 그림이었다. 시험은 `test-image-check.mjs`·`test-capture-checks.mjs`다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**캡처가 화면을 잘못 찍던 경우:** 찍기 전에 창과 앱 틀 본문 칸을 맨 위로 되돌린다(앵커로 내려간 쪽의 상단 막대가 쪽 중간에 찍혔다). 첫 화면 밖 Mermaid 틀도 그리게 하고 다 그릴 때까지 기다린다. 앱 틀 쪽은 아래 탭 막대 높이까지 창을 늘린다(막대가 본문 끝 57px을 덮었다). 열린 모달·팝오버·메뉴가 있는 상태 화면은 창 높이(900, 600px 미만 844)로만 찍는다(막이 900px까지만 덮었고, 보드 오른쪽 클릭 메뉴는 창을 늘릴 때 닫혔다). 아래에 붙는 고정·sticky 막대는 검사를 마친 뒤 끝까지 스크롤한 자리로 옮겨 찍는다(먼저 옮기면 쪽 검사가 실제 화면에 없는 간격을 잡았다). 16,000px 보다 긴 쪽은 조각으로 찍어 잇는다(16,384px 아래가 맨 위로 다시 채워졌다). 쪽마다 따로 연 컨텍스트에서 찍어 다른 쪽의 localStorage 가 상태를 바꾸지 않는다. 도중에 브라우저가 죽으면 한 번 다시 띄워 이어 찍고, 그래도 못 연 쪽은 `capture` 실패로 남겨 `report.json`을 끝까지 쓴다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**겹침 부품 미리보기의 열린 모양:** Dialog·CommandPalette·Toast·Tooltip·HoverCard 미리보기에 열린 채 그린 정적 견본(「열린 모양」·「모양」)을 더했다. 닫힌 미리보기는 큰 빈 상자에 단추 하나만 보였다. 이 견본은 `data-example-figure` 묶음이라 문서 사이트 상세 쪽에서 코드 칸과 「놀이터에서 열기」 없이 그림만 보이고 놀이터 불러오기 목록에서도 빠지며(따라 쓰면 닫기·포커스 가두기가 없는 가짜 부품이 된다), `inert`·`aria-hidden`으로 낭독과 포커스에서 빠진다. Dialog·CommandPalette의 여는 단추는 빈 회색 틀 대신 다른 부품처럼 「눌러 보기」 줄에 둔다. 다섯 미리보기 모두 이름표와 견본 사이 8px, 묶음 사이 24px로 맞췄다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**Mermaid 상태 속성:** `.ui-mermaid` 틀이 `data-state`(`idle`·`loading`·`drawn`·`error`)로 그리기 상태를 알린다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**상점 샘플 예시 장바구니 고정:** 주소에 `?cart=`가 있는 쪽은 그 쪽 안 장바구니만 읽는다. 다른 탭이 장바구니를 비워도 `store-checkout-done`이 빈 장바구니 화면으로 바뀌지 않는다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
              "text": "**토큰 이름 옆 판 배지 없앰:** 기초·토큰 쪽 표의 토큰 이름 옆 「판 3」 배지를 지웠다. 어느 판에 더한 토큰인지는 「새로 생긴 토큰」 절의 「더한 판」 칸에 있다."
             }
            ]
@@ -20762,7 +20802,7 @@ window.SystemData = {
          ]
         }
        ],
-       "count": 32
+       "count": 37
       }
      ]
     },
@@ -25390,7 +25430,8 @@ window.SystemData = {
        "Alert",
        "Banner",
        "DoDont",
-       "Icon"
+       "Icon",
+       "Toast"
       ]
      },
      {
@@ -25618,6 +25659,7 @@ window.SystemData = {
        "regular"
       ],
       "components": [
+       "CommandPalette",
        "ContextMenu",
        "TemplateAgentWork",
        "TemplateDocs"
@@ -25679,6 +25721,7 @@ window.SystemData = {
       ],
       "components": [
        "AppShell",
+       "CommandPalette",
        "Icon",
        "SidebarNav",
        "TemplateAnalytics",
@@ -25741,6 +25784,7 @@ window.SystemData = {
       ],
       "components": [
        "AppShell",
+       "CommandPalette",
        "Icon",
        "MobileNav",
        "SelectableCard",
@@ -25780,7 +25824,8 @@ window.SystemData = {
       "components": [
        "Alert",
        "Banner",
-       "Icon"
+       "Icon",
+       "Toast"
       ]
      },
      {
@@ -26527,6 +26572,7 @@ window.SystemData = {
       ],
       "components": [
        "AppShell",
+       "CommandPalette",
        "Icon",
        "SegmentedControl",
        "SidebarNav",
@@ -26595,7 +26641,8 @@ window.SystemData = {
        "TemplateForm",
        "TemplateListDetail",
        "TemplateSettings",
-       "TextField"
+       "TextField",
+       "Toast"
       ]
      },
      {
@@ -26666,6 +26713,7 @@ window.SystemData = {
        "TemplateProfile",
        "TemplateSettings",
        "TemplateTable",
+       "Toast",
        "TopNav"
       ]
      },

@@ -18,7 +18,7 @@ for (const dir of ['', ...(await fs.readdir(sampleRoot, { withFileTypes: true })
 const pick = files => selectChanged({ root, components, samples, files });
 
 // 1. 토큰·핵심 스크립트·검사기는 전체
-for (const f of ['tokens.css', 'tokens.json', 'src/js/00-core.js', 'tools/capture/audit.mjs']) assert.equal((await pick([f])).all, true, f);
+for (const f of ['tokens.css', 'tokens.json', 'src/js/00-core.js', 'tools/capture/audit.mjs', 'tools/capture/image-check.mjs', 'tools/capture/png.mjs']) assert.equal((await pick([f])).all, true, f);
 // 2. 부품 폴더는 그 부품만
 let r = await pick(['components/Badge/README.md']);
 assert.deepEqual(r.names, ['Badge']);

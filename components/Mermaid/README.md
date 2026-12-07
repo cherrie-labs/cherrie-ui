@@ -63,7 +63,7 @@ flowchart LR
 ## 행동
 
 - `data-ui="mermaid"` 가 `window.mermaid` 를 `securityLevel: 'strict'`, `theme: 'base'` 로 초기화한다. `themeVariables` 는 지금 계산된 CSS 변수(`--surface`, `--text`, `--border-strong`, `--font-sans` 등)에서 읽는다.
-- 화면에 들어올 때 그린다(IntersectionObserver). 그리는 중에는 Skeleton 이 보인다.
+- 화면에 들어올 때 그린다(IntersectionObserver). 그리는 중에는 Skeleton 이 보인다. 틀의 `data-state` 가 `idle`(아직 안 그림)·`loading`(그리는 중)·`drawn`(그림)·`error`(문법 오류) 중 지금 상태를 알린다. 캡처 도구는 `idle` 인 틀을 `__armaturaMermaid.redraw()` 로 그리게 하고 `drawn`·`error` 가 될 때까지 기다린다.
 - `data-theme` 이 바뀌면 다시 그린다.
 - 그림 `svg`는 `role="img"`다. 원문에 `accTitle`·`accDescr` 가 있으면 라이브러리가 단 제목·설명 연결을 쓰고, 없으면 `data-title` 로 `aria-label` 을 단다.
 - 그림 밑 설명(`figcaption`)은 `data-caption` 이 먼저이고, 없으면 `accDescr` 문장이다. 둘 다 없으면 만들지 않는다.

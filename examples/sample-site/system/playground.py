@@ -90,6 +90,9 @@ def build(templates, comps, docs, comp_dir, group_ko):
     examples = []
     for c in comps:
         for e in docs.get(c["name"], {}).get("examples", []):
+            # 그림만 보이는 묶음(data-example-figure: 열린 대화상자를 멈춘 채 그린 것)은 따라 쓸 코드가 없어 놀이터에 넣지 않는다
+            if e.get("figure"):
+                continue
             examples.append({"component": c["name"], "group": group_ko.get(c["group"], c["group"]), "name": e["name"],
                              "title": e["title"], "source": e["source"]})
     return {"assets": ASSETS, "themes": sample_themes(), "templates": tpl, "examples": examples}

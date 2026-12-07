@@ -172,7 +172,7 @@
       if (doc.variantNotes.length || doc.examples.length) {
         const SHOWN = 4;
         const grid = arr => `<div class="ui-grid ui-grid--auto ui-grid--top app-doc-examples" style="--_min: 420px">${arr.map(e => example({ src: `${preview}?example=${encodeURIComponent(e.name)}`, title: e.title, source: e.source, note: exampleNote(e), open: e.source.split("\n").length <= 30,
-          play: S.frame.href(`playground.html?component=${encodeURIComponent(c.name)}&example=${encodeURIComponent(e.name)}`) })).join("")}</div>`;
+          play: e.figure ? "" : S.frame.href(`playground.html?component=${encodeURIComponent(c.name)}&example=${encodeURIComponent(e.name)}`) })).join("")}</div>`;
         const head = doc.examples.length > SHOWN + 1 ? doc.examples.slice(0, SHOWN) : doc.examples;
         const rest = doc.examples.slice(head.length);
         const more = rest.length ? `<div class="ui-accordion"><details class="ui-accordion__item"><summary class="ui-accordion__trigger"><span class="ui-accordion__title">예시 ${rest.length}개 더 보기</span><i class="ui-icon ui-accordion__icon" data-icon="caret-down"></i></summary><div class="ui-accordion__inner"><div class="ui-accordion__content">${grid(rest)}</div></div></details></div>` : "";

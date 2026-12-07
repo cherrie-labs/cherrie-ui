@@ -9,6 +9,8 @@ import { chromium } from 'playwright-core';
 import { audit, auditLayout, auditPage, auditNarrow, PAGE_GATES, NARROW_GATES } from './audit.mjs';
 import { loadLayoutTokens, bundleClasses, componentReadmes } from './layout-tokens.mjs';
 import { eagerImagesInit, loadImages } from './images.mjs';
+import { pixelHashes, findRepeat, widthCheck } from './image-check.mjs';
+import { stackPNG } from './png.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const args = process.argv.slice(2), options = {};
@@ -73,7 +75,7 @@ const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&':'&amp;', '
 const widths = (options.widths || '1200,700,390').split(',').map(w => Number(w.trim()));
 if (!widths.length || widths.some(w => !Number.isInteger(w) || w < 320)) throw new Error('--widths 는 320 이상 정수를 쉼표로 잇는다: ' + options.widths);
 const conditions = widths.flatMap(width => ['light', 'dark'].map(theme => ({ width, theme, id: `${theme}-${width}` })));
-const report = { version: 1, startedAt: now.toISOString(), root, output: out, compare, conditions, components: names, samples: Object.fromEntries(names.filter(n => samples.has(n)).map(n => [n, samples.get(n)])), captures: [], notes: ['정지 화면만 검사하며 닫힌 메뉴·대화상자와 상호작용 이후 상태는 열지 않습니다.', '배경 이미지·그라데이션·겹친 형제 요소·가상 요소의 글자는 대비 계산에서 완전히 재현하지 못합니다. unsupported 항목과 캡처를 함께 확인하세요.', '반복 애니메이션은 끄지 않으며 2초 뒤의 프레임을 찍습니다. 픽셀 비교는 글꼴·브라우저·시간 의존 콘텐츠의 영향도 받습니다.'] };
+const report = { version: 1, startedAt: now.toISOString(), root, output: out, compare, conditions, components: names, samples: Object.fromEntries(names.filter(n => samples.has(n)).map(n => [n, samples.get(n)])), captures: [], notes: ['정지 화면만 검사하며 닫힌 메뉴·대화상자와 상호작용 이후 상태는 열지 않습니다. 주소로 연 겹침(모달·팝오버)이 있는 상태 화면은 창 높이(900, 600px 미만은 844)로만 찍습니다.', '배경 이미지·그라데이션·겹친 형제 요소·가상 요소의 글자는 대비 계산에서 완전히 재현하지 못합니다. unsupported 항목과 캡처를 함께 확인하세요.', '반복 애니메이션은 끄지 않으며 2초 뒤의 프레임을 찍습니다. 픽셀 비교는 글꼴·브라우저·시간 의존 콘텐츠의 영향도 받습니다.'] };
 // 간격·조작 높이 눈금은 tokens.json 에서만 읽는다(layout-tokens.mjs). auditLayout·auditPage 가 같은 목록을 쓴다
 const layoutTokens = await loadLayoutTokens(root);
 // 쪽 단위 검사(auditPage): 샘플 사이트의 밝음 1200·700·390. 부품 미리보기는 밝음 1200·390 에서 시작선 판정 둘만(아래 PREVIEW_PAGE_CHECKS). 관문 열(PAGE_GATES)과 이유 없는 건너뛰기는 기본 실패(item.failures 의 'page'),
@@ -128,6 +130,72 @@ async function inkMissing({ src, marks }) {
   }
   return { missing, outside: outside.length };
 }
+// 열린 겹침(모달 대화상자·서랍·시트, 열린 팝오버·메뉴)이 있는 상태 화면. 이런 쪽은 창 높이 그대로 찍는다.
+// 전체 쪽으로 찍으면 고정 위치 막이 첫 화면(900px)까지만 덮고 시트가 쪽 중간에 떴다. 창을 늘리거나 스크롤을 되돌리면
+// 메뉴·팝오버가 resize·scroll 에 닫혀(보드 오른쪽 클릭 메뉴) 열린 상태를 찍지 못했다
+function openOverlays() {
+  return [...document.querySelectorAll('dialog, [popover]')]
+    .filter(el => el.matches('dialog:modal, :popover-open'))
+    .filter(el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden'; })
+    .map(el => el.id ? '#' + el.id : '.' + (el.classList[0] || el.tagName.toLowerCase()));
+}
+// 앵커(#…)·포커스·scrollIntoView 로 내려간 쪽을 맨 위로 되돌린다. 앱 틀은 본문 칸이 스크롤하므로 그 칸도 되돌린다.
+// 전체 쪽 그림은 고정·sticky 요소를 지금 스크롤 자리에 그려, 내려간 채 찍으면 상단 막대·옆 칸이 쪽 중간에 박혔다
+function scrollHome() {
+  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  for (const m of document.querySelectorAll('.ui-app-shell__main')) m.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  return new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+}
+function scrollState() {
+  const main = document.querySelector('.ui-app-shell__main');
+  return { x: Math.round(scrollX), y: Math.round(scrollY), main: main ? Math.round(main.scrollTop) : 0 };
+}
+// 전체 쪽 그림은 화면 아래에 붙은 막대(구매 단추 줄 등)를 첫 화면 바닥(900·844px)에 그려 쪽 중간을 가렸다.
+// 끝까지 스크롤했을 때처럼 옮긴다: 고정(fixed) 막대는 쪽 맨 아래로, 아래에 붙는 sticky 막대는 제 흐름 자리로. 옮긴 수를 돌려준다
+function dropBottomBars() {
+  const delta = document.documentElement.scrollHeight - innerHeight;
+  if (delta <= 1) return 0;
+  let moved = 0;
+  for (const el of document.body.querySelectorAll('*')) {
+    const s = getComputedStyle(el);
+    if (s.display === 'none') continue;
+    if (s.position === 'sticky' && s.bottom !== 'auto' && s.top === 'auto') {
+      el.style.setProperty('position', 'relative', 'important');
+      el.style.setProperty('bottom', 'auto', 'important');
+      moved++;
+      continue;
+    }
+    if (s.position !== 'fixed') continue;
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height || r.top < innerHeight / 2 || r.bottom < innerHeight - 120) continue;
+    el.style.setProperty('top', 'auto', 'important');
+    el.style.setProperty('bottom', `${(parseFloat(s.bottom) || 0) - delta}px`, 'important');
+    moved++;
+  }
+  return moved;
+}
+// Mermaid 틀(.ui-mermaid)은 화면에 들어올 때 그린다. 전체 쪽 캡처는 스크롤하지 않아 첫 화면 밖 틀이 뼈대(Skeleton)로 남았다.
+// 아직 안 그린 틀(data-state="idle")을 그리게 하고, 모든 틀이 drawn 이나 error 가 될 때까지 기다린다(쪽·iframe 모두)
+async function settleMermaid(page, timeout = 20000) {
+  const result = { total: 0, drawn: 0, error: 0, pending: 0 };
+  for (const frame of page.frames()) {
+    let n = 0;
+    try { n = await frame.evaluate(() => { const els = [...document.querySelectorAll('.ui-mermaid')]; for (const el of els) if ((el.getAttribute('data-state') || 'idle') === 'idle') el.__armaturaMermaid?.redraw(); return els.length; }); } catch { continue; }
+    if (!n) continue;
+    await frame.waitForFunction(() => [...document.querySelectorAll('.ui-mermaid')].every(el => ['drawn', 'error'].includes(el.getAttribute('data-state'))), null, { timeout }).catch(() => {});
+    // 막 그린 그림은 나타나는 움직임(ui-mermaid__rendered)으로 흐리게 시작한다. 끝날 때까지 기다려야 대비 검사와 그림이 맞다
+    await frame.evaluate(() => Promise.race([
+      Promise.all([...document.querySelectorAll('.ui-mermaid')].flatMap(el => el.getAnimations({ subtree: true })).filter(a => a.effect?.getComputedTiming().iterations !== Infinity).map(a => a.finished.catch(() => {}))),
+      new Promise(resolve => setTimeout(resolve, 3000)),
+    ])).catch(() => {});
+    const c = await frame.evaluate(() => [...document.querySelectorAll('.ui-mermaid')].map(el => el.getAttribute('data-state') || 'idle')).catch(() => []);
+    result.total += c.length; result.drawn += c.filter(x => x === 'drawn').length; result.error += c.filter(x => x === 'error').length;
+    result.pending += c.filter(x => x !== 'drawn' && x !== 'error').length;
+  }
+  return result.total ? result : null;
+}
+// Chrome 은 16,384px 보다 긴 전체 쪽 그림에서 그 아래를 쪽 맨 위 조각으로 다시 채웠다. 그보다 긴 쪽은 16,000px 씩 잘라 찍어 잇는다(png.mjs)
+const PIECE = 16000;
 // 찍기(screenshot)를 차례로 세운다. 불러오기·기다리기·검사는 그대로 동시에 한다
 let shotQueue = Promise.resolve();
 function shotLock(task) {
@@ -135,7 +203,8 @@ function shotLock(task) {
   shotQueue = run.catch(() => {});
   return run;
 }
-let browser, context, server;
+let browser, server;
+const contexts = new Set();
 const files = new Map();
 try {
   // Freeze shared built assets for one run, even if another worker rebuilds them.
@@ -175,25 +244,53 @@ try {
   const origin = `http://127.0.0.1:${server.address().port}`;
   browser = await chromium.launch({ channel: 'chrome', headless: true });
   report.browser = browser.version();
-  context = await browser.newContext({ viewport: { width: 1200, height: 900 }, reducedMotion: 'no-preference', locale: 'ko-KR', timezoneId: 'Asia/Seoul' });
-  // 지연 로딩 사진: 문서에 들어오는 img 를 그 자리에서 eager 로 바꾼다(데이터를 받은 뒤 그리는 샘플 포함). images.mjs
-  await context.addInitScript(eagerImagesInit);
-  // Actually fetch Google Fonts and external CDN resources; bound a stalled network.
-  await context.route(/^https?:\/\/(?!127\.0\.0\.1)/, async route => {
-    try { await route.fulfill({ response: await route.fetch({ timeout: 15000 }) }); }
-    catch { await route.abort('timedout').catch(() => {}); }
-  });
-  const queue = names.flatMap(name => conditions.map(condition => ({ name, ...condition })));
+  // 쪽마다 따로 연 컨텍스트에서 찍는다. 한 컨텍스트를 함께 쓰면 같은 사이트의 다른 쪽이 localStorage 를 바꿔
+  // 같은 상태 화면이 조건마다 달라졌다(store-checkout-done 이 어떤 조건에서는 빈 장바구니로 찍혔다)
+  async function jobContext(job) {
+    const ctx = await browser.newContext({ viewport: { width: job.width, height: job.height }, colorScheme: job.theme, reducedMotion: 'no-preference', locale: 'ko-KR', timezoneId: 'Asia/Seoul' });
+    // 지연 로딩 사진: 문서에 들어오는 img 를 그 자리에서 eager 로 바꾼다(데이터를 받은 뒤 그리는 샘플 포함). images.mjs
+    await ctx.addInitScript(eagerImagesInit);
+    // Actually fetch Google Fonts and external CDN resources; bound a stalled network.
+    await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, async route => {
+      try { await route.fulfill({ response: await route.fetch({ timeout: 15000 }) }); }
+      catch { await route.abort('timedout').catch(() => {}); }
+    });
+    contexts.add(ctx);
+    return ctx;
+  }
+  // 창 높이: 600px 미만(390)은 휴대폰 화면 높이 844, 그 위는 900. 겹침이 열린 상태 화면은 이 높이로만 찍는다
+  const queue = names.flatMap(name => conditions.map(condition => ({ name, ...condition, height: condition.width < 600 ? 844 : 900 })));
+  // 브라우저가 도중에 죽으면(다른 캡처와 겹친 부하 등) 다음 쪽의 컨텍스트 열기가 실패해 실행 전체가 report.json 없이 끝났다.
+  // 끊겼으면 한 번만 다시 띄운다(동시 작업이 함께 기다린다). 그래도 못 열면 그 쪽만 capture 실패로 남기고 이어 간다
+  let relaunching = null;
+  async function openPage(job) {
+    for (let attempt = 0; ; attempt++) {
+      const used = browser;
+      try { const ctx = await jobContext(job); return { ctx, page: await ctx.newPage() }; }
+      catch (error) {
+        if (attempt || used.isConnected()) throw error;
+        if (browser === used) relaunching ||= chromium.launch({ channel: 'chrome', headless: true }).then(b => { browser = b; report.browserRelaunched = (report.browserRelaunched || 0) + 1; }).finally(() => { relaunching = null; });
+        await relaunching;
+      }
+    }
+  }
   async function run() {
     while (queue.length) {
-      const job = queue.shift(), page = await context.newPage();
+      const job = queue.shift();
       const sample = samples.get(job.name);
       const item = { component: job.name, kind: sample ? 'sample' : 'component', url: sample?.url, condition: job.id, theme: job.theme, width: job.width, image: `${job.name}-${job.id}.png`, consoleErrors: [], pageErrors: [], networkFailures: [], fonts: null, comparison: null };
+      let ctx, page;
+      try { ({ ctx, page } = await openPage(job)); }
+      catch (error) {
+        item.captureError = error.message; item.failures = ['capture']; item.passed = false;
+        report.captures.push(item);
+        console.log(`${report.captures.length}/${names.length * conditions.length} ${job.name} ${job.id}: capture`);
+        continue;
+      }
       page.on('console', message => { if (message.type() === 'error') item.consoleErrors.push(message.text()); });
       page.on('pageerror', error => item.pageErrors.push(error.message));
       page.on('requestfailed', request => item.networkFailures.push({ url: request.url(), error: request.failure()?.errorText }));
       try {
-        await page.setViewportSize({ width: job.width, height: 900 });
         // Samples carry no data-theme, so the system setting picks the theme, as in a real product.
         await page.emulateMedia({ colorScheme: job.theme });
         await page.goto(sample ? origin + encodeURI(sample.url) : `${origin}/harness/${job.name}-${job.id}.html`, { waitUntil: 'load', timeout: 45000 });
@@ -205,11 +302,22 @@ try {
         // 스크립트가 늦게 그린 쪽(문서 사이트 상세의 예시 틀)은 2초 뒤에야 iframe 이 생긴다. 한 번 더 eager 로 바꾸고 기다린 뒤 높이 알림을 받는다
         const late = await loadImages(page);
         if (late.frames) await page.waitForTimeout(1500);
-        if (sample) {
-          // The app shell scrolls inside its main area; grow the viewport so the whole main area is drawn.
-          const height = await page.evaluate(() => { const m = document.querySelector('.ui-app-shell__main'); return m ? Math.ceil(m.getBoundingClientRect().top + m.scrollHeight) : 0; });
-          if (height > 900) { item.viewportHeight = Math.min(height, 6000); await page.setViewportSize({ width: job.width, height: item.viewportHeight }); await page.waitForTimeout(400); }
+        item.mermaid = await settleMermaid(page);
+        const overlays = await page.evaluate(openOverlays);
+        item.shot = overlays.length ? { mode: 'viewport', overlays } : { mode: 'full' };
+        if (sample && !overlays.length) {
+          // 앱 틀은 본문 칸 안에서 스크롤한다. 본문 칸이 더 스크롤하지 않을 만큼 창을 늘린다(최대 6000px).
+          // 본문 칸 아래의 아래 탭 막대 높이까지 더한다(예전에는 본문 높이만 더해 막대가 본문 끝 57px 을 덮었다)
+          for (let i = 0; i < 3; i++) {
+            const need = await page.evaluate(() => { const m = document.querySelector('.ui-app-shell__main'); return m ? Math.ceil(innerHeight + m.scrollHeight - m.clientHeight) : 0; });
+            const now = page.viewportSize().height;
+            if (need <= now || now >= 6000) break;
+            item.viewportHeight = Math.min(need, 6000);
+            await page.setViewportSize({ width: job.width, height: item.viewportHeight });
+            await page.waitForTimeout(400);
+          }
         }
+        if (!overlays.length) await page.evaluate(scrollHome);
         // 데이터를 받은 뒤 그린 사진·iframe 까지 모두 불러온 다음 검사하고 찍는다. 스크롤하지 않으므로 기다릴 것은 decode 와 load 뿐이다
         item.images = await loadImages(page);
         item.audit = await page.evaluate(audit);
@@ -226,43 +334,71 @@ try {
         }
         // 좁은 폭 검사(칸 넘침·누름 높이·390px 수렴)는 부품 미리보기와 샘플 사이트의 밝음 모든 폭에서 잰다. 셋 모두 관문이라 걸리면 실패다(item.failures 의 'narrow')
         if (job.theme === 'light') item.narrow = await page.evaluate(auditNarrow, { preview: !sample });
-        // 아주 긴 쪽(Catalog 390 은 약 27,000px)은 Chrome 이 한 장으로 못 찍을 때가 있다. 전체 실행 중 부하가 클 때는 19,000px 쪽도 가끔 실패한다.
-        // 1초 쉬고 한 번 더 찍고, 그래도 안 되면 위 12,000px, 다시 안 되면 6,000px 만 찍고 표시한다.
-        // 검사(audit·layout)는 이미 쪽 전체 DOM 에서 끝났으므로 그림만 잘린다.
+        // 아래 막대 옮기기는 검사가 끝난 뒤에 한다. 먼저 옮기면 sticky 막대가 쪽 흐름의 형제로 바뀌어
+        // 쪽 검사가 실제 화면에 없는 간격(막대 위 31px)을 결함으로 잡았다(Sample-store-product 390)
+        if (!overlays.length) { await page.evaluate(scrollHome); item.shot.bottomBars = await page.evaluate(dropBottomBars); }
         const { marks, skipped: marksSkipped, short: controlsShort, controls: controlsSeen } = await page.evaluate(exampleMarks);
         // 한 번에 한 쪽만 찍는다(shotLock). 여러 탭이 동시에 전체 쪽(fullPage)을 찍으면 Chrome 이 화면 밖 부분을 다른 탭·예전 크기의 조각으로 채운 그림을 돌려줬다.
-        // 위 800px 쯤 되는 띠가 아래로 되풀이되거나 700px 쪽에 1200px 배치의 조각이 섞였고, 그 자리의 예시 틀 막대가 조작 묶음 없이 보이거나 다른 예시 막대로 바뀌었다
-        const shoot = options => shotLock(async () => { await page.bringToFront(); return page.screenshot({ path: path.join(out, item.image), animations: 'allow', timeout: 30000, ...options }); });
+        // 위 800px 쯤 되는 띠가 아래로 되풀이되거나 700px 쪽에 1200px 배치의 조각이 섞였고, 그 자리의 예시 틀 막대가 조작 묶음 없이 보이거나 다른 예시 막대로 바뀌었다.
+        // 찍기 직전과 직후의 스크롤 자리를 함께 남긴다(찍을 때 scrollY 0 판정)
+        const shoot = ({ fullPage, truncate }) => shotLock(async () => {
+          await page.bringToFront();
+          const before = await page.evaluate(scrollState);
+          let png;
+          const size = fullPage ? await page.evaluate(() => ({ w: document.documentElement.scrollWidth, h: document.documentElement.scrollHeight })) : null;
+          if (fullPage && size.h > PIECE) {
+            const pieces = [];
+            for (let y = 0; y < size.h; y += PIECE) pieces.push(await page.screenshot({ animations: 'allow', timeout: 30000, fullPage: true, clip: { x: 0, y, width: size.w, height: Math.min(PIECE, size.h - y) } }));
+            png = stackPNG(pieces);
+            item.imagePieces = pieces.length;
+          } else png = await page.screenshot({ animations: 'allow', timeout: 30000, fullPage: Boolean(fullPage) });
+          if (truncate) item.imageTruncated = truncate;
+          await fs.writeFile(path.join(out, item.image), png);
+          return { png, scroll: [before, await page.evaluate(scrollState)] };
+        });
+        // 아주 긴 쪽(Catalog 390 은 약 27,000px)은 Chrome 이 한 장으로 못 찍을 때가 있다. 전체 실행 중 부하가 클 때는 19,000px 쪽도 가끔 실패한다. 1초 쉬고 한 번 더 찍고, 그래도 안 되면 위 12,000px, 다시 안 되면 6,000px 만 찍고 표시한다.
+        // 검사(audit·layout)는 이미 쪽 전체 DOM 에서 끝났으므로 그림만 잘린다. 겹침이 열린 쪽은 처음부터 창 높이로 찍는다
+        const full = !overlays.length;
         const attempts = [
-          { wait: 0, fullPage: true },
-          { wait: 1000, fullPage: true },
-          { wait: 1000, height: 12000 },
-          { wait: 1000, height: 6000 },
+          { wait: 0, fullPage: full },
+          { wait: 1000, fullPage: full },
+          ...(full ? [{ wait: 1000, height: 12000 }, { wait: 1000, height: 6000 }] : []),
         ];
-        let png, lastError;
+        let shot, lastError;
         for (const attempt of attempts) {
           try {
             if (attempt.wait) await page.waitForTimeout(attempt.wait);
             if (attempt.height) await page.setViewportSize({ width: page.viewportSize().width, height: attempt.height });
-            png = await shoot({ fullPage: Boolean(attempt.fullPage) });
-            if (attempt.height) item.imageTruncated = attempt.height;
+            shot = await shoot({ fullPage: attempt.fullPage, truncate: attempt.height });
             break;
           } catch (error) { lastError = error; }
         }
-        if (!png) throw lastError;
-        // 예시 틀 조작 묶음이 그림에서 빠졌으면 이 탭을 앞으로 가져와 다시 찍는다(두 번까지). 그래도 빠지면 실패로 남긴다
-        if (marks.length || marksSkipped || controlsShort) {
-          item.exampleControls = { checked: marks.length, missing: 0, retried: 0, skipped: marksSkipped, controls: controlsSeen, short: controlsShort };
-          for (let retry = 0; marks.length; retry++) {
-            const { missing, outside } = await page.evaluate(inkMissing, { src: `${origin}/capture/${item.image}?${retry}`, marks });
+        if (!shot) throw lastError;
+        // 찍은 그림 판정. 하나라도 걸리면 1초 쉬고 다시 찍는다(두 번까지). 그래도 걸리면 실패로 남긴다.
+        //  - 그림 폭 = 요청 폭: 가로 넘침(overflow 실패로 이미 센다)이 없는데 폭이 다르면 다른 크기 화면의 그림이다
+        //  - 같은 띠 반복 없음: 위 띠·왼쪽 띠가 그림 다른 자리에 그대로 다시 나온다(image-check.mjs)
+        //  - 찍을 때 scrollY 0: 전체 쪽 그림을 찍기 직전·직후에 창과 앱 틀 본문 칸의 스크롤이 0 이다
+        //  - 예시 틀 조작 묶음(exampleMarks)이 그림에 그려졌다
+        if (marks.length || marksSkipped || controlsShort) item.exampleControls = { checked: marks.length, missing: 0, retried: 0, skipped: marksSkipped, controls: controlsSeen, short: controlsShort };
+        for (let retry = 0; ; retry++) {
+          const hashes = await page.evaluate(pixelHashes, `${origin}/capture/${encodeURIComponent(item.image)}?${retry}`);
+          const repeat = findRepeat(hashes);
+          const scrolled = full && shot.scroll.some(s => s.x || s.y || s.main);
+          item.imageCheck = { ...widthCheck(shot.png, job.width, item.audit?.overflow), repeat, scroll: shot.scroll, scrollOk: !scrolled, retried: retry };
+          let inkOk = true;
+          if (marks.length) {
+            const { missing, outside } = await page.evaluate(inkMissing, { src: `${origin}/capture/${encodeURIComponent(item.image)}?${retry}`, marks });
             item.exampleControls.checked = marks.length - outside; item.exampleControls.skipped = marksSkipped + outside;
             item.exampleControls.missing = missing.length; item.exampleControls.at = missing.map(m => [m.x, m.y, m.w, m.h]);
-            if (!missing.length || retry === 2) break;
-            item.exampleControls.retried = retry + 1;
-            await page.waitForTimeout(1000);
-            png = await shoot({ fullPage: !item.imageTruncated });
+            item.exampleControls.retried = retry;
+            inkOk = !missing.length;
           }
+          if ((item.imageCheck.widthOk && !repeat && !scrolled && inkOk) || retry === 2) break;
+          await page.waitForTimeout(1000);
+          if (scrolled) await page.evaluate(scrollHome);
+          shot = await shoot({ fullPage: full && !item.imageTruncated, truncate: item.imageTruncated });
         }
+        const png = shot.png;
         item.imageSize = { width: png.readUInt32BE(16), height: png.readUInt32BE(20) };
         if (compare) {
           try {
@@ -276,14 +412,20 @@ try {
               for (let i = 0; i < ap.length; i += 4) if (ap[i] !== bp[i] || ap[i+1] !== bp[i+1] || ap[i+2] !== bp[i+2] || ap[i+3] !== bp[i+3]) changed++;
               const percent = changed / (w * h) * 100;
               return { percent, changed: percent > .5, changedPixels: changed, totalPixels: w*h, currentSize: [a.naturalWidth,a.naturalHeight], previousSize: [b.naturalWidth,b.naturalHeight] };
-            }, { current: `${origin}/capture/${item.image}`, previous: `${origin}/baseline/${item.image}` });
+            }, { current: `${origin}/capture/${encodeURIComponent(item.image)}`, previous: `${origin}/baseline/${encodeURIComponent(item.image)}` });
           } catch (error) { item.comparison = { error: error.message, missingOrUnreadable: true }; }
         }
       } catch (error) { item.captureError = error.message; }
-      finally { await page.close(); }
+      finally { await page.close(); await ctx.close().catch(() => {}); contexts.delete(ctx); }
       item.failures = [];
       if (item.captureError) item.failures.push('capture');
       if (item.exampleControls?.missing) item.failures.push('example-controls');
+      // 그림 판정(위 「찍은 그림 판정」). 다시 찍어도 남으면 실패다
+      if (item.imageCheck && !item.imageCheck.widthOk) item.failures.push('image-width');
+      if (item.imageCheck?.repeat) item.failures.push('image-repeat');
+      if (item.imageCheck && !item.imageCheck.scrollOk) item.failures.push('scroll');
+      // Mermaid 뼈대 남음: 20초 기다려도 drawn·error 가 아닌 틀이 있다
+      if (item.mermaid?.pending) item.failures.push('mermaid');
       if (item.consoleErrors.length) item.failures.push('console');
       if (item.pageErrors.length) item.failures.push('pageerror');
       // 표지(Cover)는 960px 고정 그림을 페이지가 줄여 보이는 규약이라 넘침을 보지 않는다
@@ -308,7 +450,8 @@ try {
   }
   await Promise.all(Array.from({ length: jobs }, run));
 } finally {
-  await context?.close(); await browser?.close();
+  for (const ctx of contexts) await ctx.close().catch(() => {});
+  await browser?.close();
   if (server) await new Promise(resolve => server.close(resolve));
   await fs.rm(temporary, { recursive: true, force: true });
 }

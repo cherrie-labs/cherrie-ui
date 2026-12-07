@@ -18,9 +18,11 @@
   function won(n) { return F().currency(n); }
 
   /* ── 장바구니: localStorage 에 둔다. empty 시나리오는 늘 비어 있다. ── */
-  let memory = null;
+  /* seeded: 주소에 ?cart= 예시가 있어 이 쪽이 장바구니를 새로 채웠다. 그때는 이 쪽 안의 값(memory)만 믿는다.
+     같은 사이트를 연 다른 탭(캡처 도구가 한꺼번에 여는 쪽 포함)이 localStorage 를 바꿔도 주문 완료 같은 예시 상태가 흔들리지 않는다 */
+  let memory = null, seeded = false;
   function readCart() {
-    if (scenario === "empty") return memory || [];
+    if (scenario === "empty" || seeded) return memory || [];
     try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { return memory || []; }
   }
   function writeCart(lines) {
@@ -34,7 +36,7 @@
     const name = params.get("cart");
     if (!name || !window.SampleStore || !window.SampleStore.DEMO_CARTS[name]) return;
     const lines = window.SampleStore.DEMO_CARTS[name].map((l, i) => Object.assign({ key: `L${i + 1}` }, l));
-    memory = lines;
+    memory = lines; seeded = true;
     if (scenario !== "empty") { try { localStorage.setItem(KEY, JSON.stringify(lines)); } catch (e) { /* 위와 같음 */ } }
     params.delete("cart");
     const q = params.toString();
