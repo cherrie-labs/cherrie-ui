@@ -9143,9 +9143,10 @@ window.Armatura = Armatura;
       refreshPanels();
       if (focusTab) (isD ? tabD : tabS).focus();
     }
-    /* state: idle(아직 안 그림) · loading · drawn · error */
+    /* state: idle(아직 안 그림) · loading · drawn · error. 바깥(캡처 도구·시험)이 그리기가 끝났는지 알 수 있게 data-state 로도 둔다 */
     function refreshPanels() {
       const isD = view === "diagram";
+      root.setAttribute("data-state", state);
       wait.hidden = !(isD && (state === "idle" || state === "loading"));
       viewport.hidden = !(isD && state === "drawn");
       err.hidden = !(isD && state === "error");

@@ -213,6 +213,8 @@ A11Y = re.compile(r"aria-|낭독|포커스|초점|role=|inert|고대비|forced-c
 # 틀에는 그 묶음만 남긴 미리보기(preview.html?example=<제목>, components/standalone.js), 마크업 코드, 한 줄 설명이 든다.
 # 단추가 여는 대화상자처럼 묶음 밖에 둔 짝 요소는 data-example-with="<id> …" 로 이어 코드에 함께 적는다.
 # 마크업이 아니라 스크립트로 그리는 예시는 묶음 안 <template data-example-code> 에 코드를 직접 적는다.
+# 열린 대화상자·토스트처럼 실제로는 스크립트가 띄우는 모양을 멈춘 채 그린 묶음은 data-example-figure 를 단다. 그 묶음은 그림만 보이고
+# 코드 칸이 없다(따라 쓰면 닫기·포커스 가두기가 없는 가짜 부품이 된다). 같은 묶음에 inert·aria-hidden 을 달아 낭독·포커스에서도 뺀다.
 # 한 줄 설명은 data-example-note, 없으면 묶음 이름표(pv-cap)의 「제목 — 」 뒤 글이다. 그 뒤에 코드에서 뽑은 부품 클래스·속성이 붙는다.
 # 코드에서 거르는 것: 이름표, 실행 스크립트, 이름표·설명 글 pv-* 요소(LABELS), pv-control(미리보기 조작부)·pv-out·pv-result(결과 칸).
 # 부품을 감싼 pv-* 요소는 벗기고, 미리보기 <style> 의 규칙이 Cluster·Stack 과 같으면 그 클래스로 바꿔 적는다.
@@ -387,7 +389,7 @@ PV_CONTROL = {"pv-control", "pv-controls", "pv-out", "pv-result", "pv-filler"}
 ATTR = re.compile(r"""\s([^\s=/>"']+)(?:\s*=\s*("[^"]*"|'[^']*'|[^\s>]+))?""")
 PLAIN_ATTRS = {"class", "style", "id"}
 # 미리보기 스크립트만 읽는 고리 속성. 부품은 읽지 않는다(data-pv-*·data-preview-* 는 접두어로 거른다)
-PREVIEW_HOOKS = {"data-example", "data-example-note", "data-example-with", "data-example-lib", "data-example-unwrap", "data-demo", "data-ago"}
+PREVIEW_HOOKS = {"data-example", "data-example-note", "data-example-with", "data-example-lib", "data-example-unwrap", "data-example-figure", "data-demo", "data-ago"}
 # 벗기면 구조가 깨지는 태그: 목록·표·정의 목록과 그 칸. pv-* 클래스만 걷고 태그는 남긴다
 STRUCTURAL = {"ul", "ol", "li", "dl", "dt", "dd", "table", "thead", "tbody", "tfoot", "tr", "td", "th", "caption", "colgroup", "col"}
 # 실행하지 않는 <script type>(자료): 부품이 읽는 원문(Mermaid text/plain, JSON 등)이라 코드에 남는다
@@ -646,6 +648,14 @@ def preview_examples(html):
             else:
                 withs.append(w)
         partners.extend(withs)
+        # data-example-figure: 그림만 보이는 묶음. 코드를 만들지 않는다. 설명(note)은 꼭 있어야 한다(무엇을 그렸고 실제로는 어떻게 띄우는지)
+        if "data-example-figure" in ex["attrs"]:
+            if not note:
+                problems.append(f"data-example=\"{name}\" 은 그림만 보이는 묶음이라 data-example-note 가 있어야 한다")
+            if "inert" not in ex["attrs"] or ex["attrs"].get("aria-hidden") != "true":
+                problems.append(f"data-example=\"{name}\" 은 그림만 보이는 묶음이라 inert 와 aria-hidden=\"true\" 를 단다")
+            out.append({"name": name, "title": name, "note": note, "source": "", "figure": True})
+            continue
         # <template data-example-code> 가 있으면 그 글이 코드다(스크립트로 그리는 부품: 원문을 Armatura.markdown.render 로 넣는 글 등)
         given = next((n for n in _walk(ex) if n["tag"] == "template" and "data-example-code" in n["attrs"]), None)
         if given is not None:

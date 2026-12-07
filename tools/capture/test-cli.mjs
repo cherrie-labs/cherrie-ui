@@ -21,7 +21,7 @@ try {
   await fs.mkdir(path.join(fixture, 'tools/capture'), {recursive:true});
   await fs.mkdir(path.join(fixture, 'components/Good'), {recursive:true});
   await fs.mkdir(path.join(fixture, 'components/Bad'), {recursive:true});
-  for (const name of ['capture.mjs','audit.mjs','images.mjs','layout-tokens.mjs']) await fs.copyFile(path.join(here,name),path.join(fixture,'tools/capture',name));
+  for (const name of ['capture.mjs','audit.mjs','images.mjs','layout-tokens.mjs','image-check.mjs','png.mjs']) await fs.copyFile(path.join(here,name),path.join(fixture,'tools/capture',name));
   await fs.symlink(path.join(here,'node_modules'),path.join(fixture,'tools/capture/node_modules'));
   await fs.writeFile(path.join(fixture,'tokens.css'),'html{--bg:white;--text:black}');
   await fs.writeFile(path.join(fixture,'components/bundle.css'),'body{margin:0;min-height:100px}');

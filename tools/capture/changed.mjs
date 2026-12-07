@@ -1,5 +1,5 @@
 // --changed 의 선택 규칙. 바뀐 파일 목록(기준 브랜치와의 차이 + 커밋 안 된 변경)을 찍을 화면 이름으로 바꾼다.
-// 전체로 가는 경우: 토큰(tokens.*, build_tokens), 모든 화면이 읽는 핵심 스크립트(src/js/00-core.js), 화면 검사기(tools/capture 의 audit·capture·layout-tokens·images).
+// 전체로 가는 경우: 토큰(tokens.*, build_tokens), 모든 화면이 읽는 핵심 스크립트(src/js/00-core.js), 화면 검사기(tools/capture 의 audit·capture·layout-tokens·images·image-check·png).
 // 그 밖에는 닿는 화면만:
 //   components/<이름>/…            → 그 부품 미리보기
 //   src/css/<이름>.css · src/js/NN-<이름>.js → 마크업에 ui-<이름> 이 나오는 부품 미리보기와 샘플 쪽
@@ -13,7 +13,7 @@ const ALL = [
   [/^tokens\.(css|json)$/, '토큰'],
   [/^scripts\/(build_tokens|tokens_lib)\.py$/, '토큰 생성'],
   [/^src\/js\/00-core\.js$/, '핵심 스크립트'],
-  [/^tools\/capture\/(audit|capture|layout-tokens|images)\.mjs$/, '화면 검사기'],
+  [/^tools\/capture\/(audit|capture|layout-tokens|images|image-check|png)\.mjs$/, '화면 검사기'],
 ];
 const GENERATED = [/^components\/bundle\./, /^dist\//, /^examples\/sample-site\/system\/assets\/(data|component-docs|playground-data)\.js$/, /^components\/[^/]+\/thumb/, /^src\/js\/01-icons\.js$/];
 

@@ -46,7 +46,11 @@ try {
   const jobs = [];
   for (const [name, d] of Object.entries(docs)) {
     if (only && !only.includes(name)) continue;
-    if (!cellsOnly) for (const ex of d.examples || []) jobs.push({ name, ex });
+    // 그림만 보이는 묶음(data-example-figure: 열린 대화상자를 멈춘 채 그린 것)은 붙여 넣을 코드가 없다. 대신 코드가 정말 비었는지 본다
+    if (!cellsOnly) for (const ex of d.examples || []) {
+      if (ex.figure) { if (ex.source) fails.push(`${name} / ${ex.name}: 그림만 보이는 묶음인데 코드가 있다`); continue; }
+      jobs.push({ name, ex });
+    }
   }
   const run = async (job, i) => {
     const page = await browser.newPage({ viewport: { width: 800, height: 900 } });

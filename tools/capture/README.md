@@ -16,7 +16,7 @@ node tools/capture/capture.mjs --changed --out out/capture/changed   # origin/ma
 
 | 바뀐 파일 | 찍는 화면 |
 | --- | --- |
-| `tokens.css`·`tokens.json`·토큰 생성 스크립트, `src/js/00-core.js`, 검사기(`audit`·`capture`·`layout-tokens`·`images`) | 전체 |
+| `tokens.css`·`tokens.json`·토큰 생성 스크립트, `src/js/00-core.js`, 검사기(`audit`·`capture`·`layout-tokens`·`images`·`image-check`·`png`) | 전체 |
 | `components/<이름>/…` | 그 부품 미리보기 |
 | `src/css/<이름>.css`, `src/js/NN-<이름>.js` | 마크업(샘플은 사이트 스크립트 포함)에 `ui-<이름>`이 나오는 부품 미리보기와 샘플 쪽 |
 | `examples/sample-site/<사이트>/…` | 그 사이트 쪽 전부(`shared/`·포털 파일은 샘플 전부) |
@@ -26,11 +26,11 @@ node tools/capture/capture.mjs --changed --out out/capture/changed   # origin/ma
 
 `components/*/preview.html` 전체(Cover 포함)와 샘플 모음의 상태 목록(포털은 `examples/sample-site/capture.json`, 사이트는 `examples/sample-site/<사이트>/capture.json`)을 밝음·어두움 × 1200·700·390px로 찍는다. 폭은 `--widths`로 바꾼다. 동시에 찍는 쪽 수는 기본이 코어 수에서 넷을 뺀 값(2~8)이고 `--jobs N`으로 바꾼다. 12코어에서 156장으로 잰 값은 4개 106초, 8개 56~57초, 12개 45~339초, 16개 72초다. 8을 넘기면 빨라지지 않고, 남는 CPU가 0%까지 떨어져 같은 컴퓨터의 다른 작업이 느려졌다. 700px는 사이드바가 서랍으로 접히고 쪽 여백이 16으로 모이지만 600px 미만 규칙(44px 조작 요소, 화면 끝까지 붙는 표·목록)은 아직 걸리지 않는 폭이다. 원본의 스타일·스크립트·CDN·본문 속성을 보존한 임시 페이지에 `tokens.css`, `components/bundle.css`, `components/bundle.js`를 넣는다. 이 파일들은 미리 빌드돼 있어야 한다. 원본은 수정하지 않고 임시 페이지는 실행 뒤 지운다. 공용 빌드 파일 세 개는 실행 시작 때 복사해 고정하고 SHA-256을 `report.resources`에 남긴다. 다른 작업자의 재빌드가 한 회차의 중간부터 섞이지 않게 하기 위해서다.
 
-샘플 사이트는 임시 페이지를 만들지 않고 저장소 루트를 띄운 서버에서 쪽 주소를 그대로 연다. 이름은 `Sample-` 뒤에 `capture.json`의 `name`을 붙인다(`Sample-commerce-orders`처럼 사이트 이름으로 시작한다). 경로는 그 `capture.json`이 있는 폴더 기준이다. `--only 'Sample-*'`처럼 끝에 `*`를 붙이면 그 앞부분으로 시작하는 이름을 모두 고른다. 테마는 `data-theme` 대신 `prefers-color-scheme`으로 바꾼다. 앱 틀은 본문 영역 안에서 스크롤하므로, 본문 높이만큼 화면을 늘려(최대 6000px) 전체를 찍는다. 샘플은 `tokens.css`와 빌드 파일을 직접 불러오므로 고정 복사본을 쓰지 않는다. 실행 도중에 다시 빌드하면 샘플 캡처에는 새 빌드가 섞인다.
+샘플 사이트는 임시 페이지를 만들지 않고 저장소 루트를 띄운 서버에서 쪽 주소를 그대로 연다. 이름은 `Sample-` 뒤에 `capture.json`의 `name`을 붙인다(`Sample-commerce-orders`처럼 사이트 이름으로 시작한다). 경로는 그 `capture.json`이 있는 폴더 기준이다. `--only 'Sample-*'`처럼 끝에 `*`를 붙이면 그 앞부분으로 시작하는 이름을 모두 고른다. 테마는 `data-theme` 대신 `prefers-color-scheme`으로 바꾼다. 앱 틀은 본문 영역 안에서 스크롤하므로, 본문 칸이 더 스크롤하지 않을 만큼 화면을 늘려(본문 칸 아래 탭 막대 높이 포함, 최대 6000px) 전체를 찍는다. 샘플은 `tokens.css`와 빌드 파일을 직접 불러오므로 고정 복사본을 쓰지 않는다. 실행 도중에 다시 빌드하면 샘플 캡처에는 새 빌드가 섞인다.
 
 결과 기본 위치는 `out/capture/YYYYMMDD-HHMM/`이다. 같은 분에 다시 실행하면 같은 파일을 덮어쓰므로 결과를 보존하려면 `--out`을 쓴다. `index.html`을 열면 컴포넌트별로 폭마다 밝음·어두움 두 장을 볼 수 있다. 각 행은 밝음·어두움 순서이며, 위에서부터 넓은 폭이다. `report.json`에는 선택자·글자·대비값·오류 전문이 남는다.
 
-콘솔 error, 실행 오류, 가로 넘침, 빈 화면, 바뀌지 않은 아이콘, 글자 대비 미달, 상태 면 대비 미달(`state-surface`, 아래), 샘플 쪽의 쪽 단위 검사 관문 경고(아래 「쪽 단위 검사」) 중 하나라도 있으면 종료 코드가 1이다. 모두 통과하면 0이다. 대비 기준은 4.5:1이며 24px 이상 또는 굵기 700 이상·19px 이상 글자는 3:1이다. 비활성 요소와 placeholder는 제외한다. 비활성 입력칸에 연결된 label과, 보이는 조작부가 모두 비활성인 복합 입력칸의 글자도 제외한다. 전체 페이지에 보이되 아래로 스크롤해야 하는 글자도 검사하며, 숨김·잘린 글자는 제외한다.
+콘솔 error, 실행 오류, 가로 넘침, 빈 화면, 바뀌지 않은 아이콘, 글자 대비 미달, 상태 면 대비 미달(`state-surface`, 아래), 샘플 쪽의 쪽 단위 검사 관문 경고(아래 「쪽 단위 검사」), 찍은 그림 판정(아래 「찍기와 그림 판정」) 중 하나라도 있으면 종료 코드가 1이다. 모두 통과하면 0이다. 대비 기준은 4.5:1이며 24px 이상 또는 굵기 700 이상·19px 이상 글자는 3:1이다. 비활성 요소와 placeholder는 제외한다. 비활성 입력칸에 연결된 label과, 보이는 조작부가 모두 비활성인 복합 입력칸의 글자도 제외한다. 전체 페이지에 보이되 아래로 스크롤해야 하는 글자도 검사하며, 숨김·잘린 글자는 제외한다.
 
 Google Fonts와 외부 CDN은 실제 요청한다. 요청은 최대 15초, 글꼴 준비는 추가 최대 10초 기다린다. 실패해도 나머지 캡처를 계속하며 오류와 글꼴 상태를 보고서에 남긴다. 움직임 줄이기는 요청하지 않고, 준비 뒤 2초 기다려 전체 높이를 찍는다. 무한 반복 애니메이션은 계속 움직인다.
 
@@ -54,6 +54,8 @@ node tools/capture/test-button-text.mjs
 node tools/capture/test-example-code.mjs
 node tools/capture/test-capture-stable.mjs
 node tools/capture/test-state-surface.mjs  # 상태 면 대비: 고른 알약·꺼진 칸·칸 안 태그·꺼짐=고름·고른 행 배지·지금<hover·개수 원
+node tools/capture/test-image-check.mjs     # 같은 띠 반복·그림 폭 판정·PNG 잇기
+node tools/capture/test-capture-checks.mjs  # 고정 저장소: scroll·mermaid 실패, 긴 쪽 조각, 모달 창 높이
 node tools/capture/test-templates-page.mjs  # 문서 사이트 템플릿 쪽: 분류 탭·썸네일·탐색·템플릿 상세
 node tools/capture/test-themes-page.mjs     # 문서 사이트 테마 쪽: 테마 고르기·견본 화면 값·폭·붙는 목록·CSS 복사(실패 포함)·글꼴 받기·넘침
 node tools/capture/test-playground.mjs  # 문서 사이트 놀이터: 편집→미리보기·sandbox 격리·템플릿 15개 첫 상호작용·테마·밀도·폭(1280 줄여 보기)·공유 주소·내려받기·불러오기·「놀이터에서 열기」
@@ -78,6 +80,28 @@ node tools/capture/test-narrow-lists.mjs    # 좁은 칸의 RowList 끝선·시�
 `test-density-css.mjs`는 `tokens.css`만 넣은 1200px 쪽에서 밀도 역할 토큰의 계산값을 잰다. 뜨는 면이 가장 가까운 `data-density` 조상과 자기 속성을 따르는지, 섬이 쪽 여백 역할(`--page-gutter`·`--page-pad-*`)을 바깥에서 물려받는지, `.ui-page[data-frame="read"]`가 글자 역할을 바꿔 끼우는지 본다.
 
 `test-button-text.mjs`는 빌드된 `tokens.css`·`components/bundle.css`·`components/bundle.js`로 글자 단추(`ui-btn--text`)와 아이콘 도구 단추(`ui-btn--ghost`)를 시험한다. 세 밀도 × 1200·390px에서 단추 줄(취소 글자 단추 + 저장 주 단추)의 글자가 위 문단과 같은 x에서 시작하는지, 두 단추의 높이와 세로 가운데가 같은지 잰다. 크기 변형에서도 좌우 여백이 0인지, 부품 단추 묶음(폼 바닥·`ui-btn-group`)의 글자 단추 옆이 16px인지, `ui-cluster`·`ui-stack`처럼 이름을 적지 않은 상자에서는 간격을 바꾸지 않는지 본다. 아이콘 도구 단추가 `control-icon` 정사각인지, 꺼진 두 변형의 바탕이 투명하고 테두리 두께가 0인지, 꺼진 주·보조 단추는 회색 상자를 그대로 갖는지 본다. 글자 단추 hover가 밑줄인지도 본다. 390px에서는 누를 영역의 높이가 44px 이상이고, 글자 단추의 누를 영역이 간격 8인 `ui-cluster`의 옆 단추를 덮지 않는지, 480px 미만 폼 바닥의 글자 단추가 늘지 않고 시작선에 서는지 잰다. 부품 스크립트를 돌린 견본에서는 두 달 달력의 제목 가운데와 달 칸 가운데가 같은지, `TopNav` 머리 막대의 글자 단추 옆이 16px인지, `CodeBlock` 머리줄과 `DataTable` 일괄 동작 막대에서 양 끝 글자의 들임이 같은지, `DateRangeInput` 미리 정한 기간을 다시 눌러도 눌림 상태가 맞고 `ui-toggle:change`가 나오지 않는지 잰다.
+
+## 찍기와 그림 판정
+
+쪽마다 따로 연 브라우저 컨텍스트에서 찍는다. 함께 쓰면 같은 사이트의 다른 쪽이 localStorage 를 바꿔 같은 상태 화면이 조건마다 달라졌다(`store-checkout-done`). 창 높이는 600px 미만(390)이 844, 그 위가 900이다. 찍기 전에 다음을 맞춘다.
+
+- **Mermaid.** 아직 안 그린 `.ui-mermaid`(`data-state="idle"`)를 그리게 하고, 모든 틀이 `drawn`·`error`가 되고 나타나는 움직임이 끝날 때까지 기다린다(쪽·iframe, 최대 20초). 전체 쪽 캡처는 스크롤하지 않아 첫 화면 밖 틀이 뼈대로 남았다.
+- **열린 겹침.** 모달 대화상자·서랍·시트(`dialog:modal`)나 열린 팝오버·메뉴(`:popover-open`)가 있으면 창 높이로만 찍고(`shot.mode: "viewport"`), 창을 늘리거나 스크롤을 되돌리지 않는다. 전체 쪽으로 찍으면 막이 첫 화면까지만 덮었고, 창을 늘리면 메뉴가 `resize`에 닫혔다.
+- **스크롤.** 그 밖의 쪽은 창과 앱 틀 본문 칸을 맨 위로 되돌린다. 앵커·포커스로 내려간 채 찍으면 상단 막대·옆 칸이 쪽 중간에 박혔다.
+- **아래 막대.** 화면 아래에 붙는 고정 막대는 쪽 맨 아래로, 아래에 붙는 sticky 막대(ActionBar)는 제 흐름 자리로 옮겨 끝까지 스크롤한 모습으로 찍는다(`shot.bottomBars`에 옮긴 수). 옮기기는 화면·간격·쪽 검사가 끝난 뒤에 한다. 먼저 옮기면 sticky 막대가 쪽 흐름의 형제가 되어 쪽 검사가 실제 화면에 없는 간격을 잡는다.
+- **브라우저가 죽으면.** 다음 쪽의 컨텍스트를 못 열면 브라우저를 한 번 다시 띄워 이어 찍는다(`report.browserRelaunched`). 그래도 못 연 쪽은 `capture` 실패로 남기고, `report.json`은 끝까지 쓴다.
+- **긴 쪽.** 16,000px 보다 긴 쪽은 16,000px 씩 잘라 찍고 `png.mjs`로 잇는다(`imagePieces`). Chrome 은 16,384px 아래를 쪽 맨 위 조각으로 다시 채웠다.
+
+찍은 뒤 그림을 판정하고, 걸리면 1초 쉬고 두 번까지 다시 찍는다. 그래도 걸리면 실패다. 결과는 각 캡처의 `imageCheck`에 남는다.
+
+| 실패 이름 | 판정 |
+| --- | --- |
+| `image-width` | 그림 폭 = 요청 폭. 가로 넘침(`overflow`)이 없는데 폭이 다르면 실패 |
+| `image-repeat` | 같은 띠 반복 없음. 위 띠(최대 800줄)나 왼쪽 띠(최대 400열)가 그림의 다른 자리에 화소 하나 다르지 않고 120줄(열) 이상 다시 나오면 실패. 단색 띠는 빼려고 띠 안에 서로 다른 줄이 24개 이상이어야 센다(`image-check.mjs`) |
+| `scroll` | 찍을 때 scrollY 0. 전체 쪽을 찍기 직전·직후에 창 스크롤과 앱 틀 본문 칸 스크롤이 모두 0 |
+| `mermaid` | Mermaid 뼈대 남음. 기다린 뒤에도 `drawn`·`error`가 아닌 틀이 있다 |
+
+같은 띠 반복 판정을 이전 전체 캡처 1,608장에 돌리면 19장이 걸렸고, 열어 본 그림은 모두 실제로 망가진 그림이었다(예전 크기 조각이 가로로 되풀이된 그림 10장, 16,384px 아래가 맨 위로 다시 채워진 그림 8장, 쪽 중간에서 맨 위가 다시 나온 그림 1장). `test-image-check.mjs`가 반복·폭 판정(`widthCheck`)과 PNG 잇기를, `test-capture-checks.mjs`가 고정 저장소에서 `scroll`·`mermaid`·긴 쪽·모달 창 높이를 양성·음성으로 시험한다.
 
 ## 간격·높이·세로 정렬 검사
 
