@@ -1,0 +1,128 @@
+// auditPage(쪽 단위 검사)의 관문 아홉을 고정 HTML 로 시험한다. 판정마다 걸려야 할 쪽과 걸리지 않아야 할 쪽을 둘 다 띄운다.
+//   node tools/capture/test-page.mjs
+// 빌드된 tokens.css · components/bundle.css 를 쓴다(탐침이 역할 값을 읽어야 하므로).
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright-core';
+import { auditPage, PAGE_GATES, PAGE_WARNINGS } from './audit.mjs';
+import { loadLayoutTokens, bundleClasses } from './layout-tokens.mjs';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const tokensCss = await fs.readFile(path.join(root, 'tokens.css'), 'utf8');
+const bundleCss = await fs.readFile(path.join(root, 'components/bundle.css'), 'utf8');
+const { spacing } = await loadLayoutTokens(root);
+const options = { spacing, classes: bundleClasses(bundleCss) };
+
+const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const page = await browser.newPage();
+async function run(body, { width = 1200, html = 'lang="ko" data-density="regular"', css = '' } = {}) {
+  await page.setViewportSize({ width, height: 900 });
+  await page.setContent(`<!doctype html><html ${html}><head><meta charset="utf-8"><style>${tokensCss}\n${bundleCss}\nbody{margin:0;font-family:Arial} main > p, .ui-section > p{margin:0}${css}</style></head><body class="ui-root">${body}</body></html>`);
+  return page.evaluate(auditPage, options);
+}
+const hits = (result, category, id) => result.warnings.filter(w => w.category === category && (!id || w.selector.includes('#' + id)));
+const has = (result, category, id) => hits(result, category, id).length > 0;
+const none = (result, category) => assert.deepEqual(hits(result, category).map(w => w.message), [], category);
+
+// TopNav 사이트의 바른 쪽: 상표 x = 쪽 제목 x, 절 두 개
+const topNav = `<header class="ui-top-nav"><div class="ui-top-nav__inner"><a class="ui-top-nav__brand" id="brand" href="#">상표</a></div></header>`;
+const goodPage = `${topNav}
+<main class="ui-page" id="page">
+  <header class="ui-page-header"><div class="ui-page-header__row"><h1 class="ui-page-header__title" id="title">주문</h1></div><p class="ui-page-header__desc">설명</p></header>
+  <section class="ui-section" id="s1"><div class="ui-section__header"><h2 class="ui-section__title">첫 절</h2></div><p>본문 한 줄</p><p>본문 둘째 덩어리</p></section>
+  <section class="ui-section" id="s2"><div class="ui-section__header"><h2 class="ui-section__title">둘째 절</h2></div><p>본문</p></section>
+</main>`;
+
+try {
+  // 판정 이름: 브라우저 안 목록과 내보낸 목록이 같다
+  let r = await run(goodPage);
+  assert.deepEqual(r.gates, PAGE_GATES);
+  assert.equal(PAGE_GATES.length, 9);
+  for (const name of [...PAGE_GATES, ...PAGE_WARNINGS]) assert(name in r.checked, `판정 ${name} 이 돌지 않았다`);
+  // 바른 쪽은 관문 아홉에 걸리지 않는다
+  assert.deepEqual(r.warnings.filter(w => w.gate).map(w => `${w.category}: ${w.message}`), []);
+
+  // 1. 밀도 속성과 섬
+  r = await run(goodPage, { html: 'lang="ko"' });
+  assert(r.warnings.some(w => w.category === '밀도 속성과 섬' && w.tag === 'html'), '<html> 에 data-density 가 없으면 경고');
+  r = await run(`${goodPage}<div data-density="compact" id="bare">맨 상자</div><div class="ui-card" data-density="compact" id="boxed">카드</div>`);
+  assert(has(r, '밀도 속성과 섬', 'bare')); assert(!has(r, '밀도 속성과 섬', 'boxed'));
+  r = await run(`<main class="ui-page"><form id="loose"><input class="ui-input"><input class="ui-input"><button class="ui-btn">보내기</button></form>
+    <div class="ui-card" data-density="regular"><form id="island"><input class="ui-input"><input class="ui-input"><button class="ui-btn">보내기</button></form></div>
+    <form id="search"><input class="ui-input"><button class="ui-btn">찾기</button></form></main>`, { html: 'lang="ko" data-density="spacious"' });
+  assert(has(r, '밀도 속성과 섬', 'loose')); assert(!has(r, '밀도 속성과 섬', 'island')); assert(!has(r, '밀도 속성과 섬', 'search'));
+
+  // 2. 상표와 쪽 제목 — 겉 틀 셋
+  r = await run(goodPage); none(r, '상표와 쪽 제목');
+  r = await run(goodPage, { css: '#page{padding-left:150px}' });
+  assert(has(r, '상표와 쪽 제목', 'title'), 'TopNav: 쪽 제목이 상표에서 어긋나면 경고');
+  const appShell = itemPad => `<div class="ui-app-shell"><div class="ui-app-shell__grid"><div class="ui-app-shell__side"><nav class="ui-sidebar"><p class="ui-sidebar__brand" id="sbrand">상표</p><ul class="ui-sidebar__list"><li><a class="ui-sidebar__item" href="#" ${itemPad ? `style="padding-left:${itemPad}px"` : ''}><span class="ui-sidebar__label">주문</span></a></li></ul></nav></div><header class="ui-app-shell__top"></header><main class="ui-app-shell__main"><div class="ui-page"><header class="ui-page-header"><div class="ui-page-header__row"><h2 class="ui-page-header__title">주문</h2></div></header></div></main></div></div>`;
+  r = await run(appShell()); none(r, '상표와 쪽 제목');
+  r = await run(appShell(30)); assert(has(r, '상표와 쪽 제목', 'sbrand'), 'AppShell: 상표 x ≠ 사이드 항목 안쪽 x');
+  const shell = pad => `<header class="ui-top-nav ui-top-nav--full"><div class="ui-top-nav__inner"><a class="ui-top-nav__brand" id="pbrand" href="#">상표</a></div></header><div class="ui-page-shell"><nav class="ui-page-shell__nav"><div class="ui-sidebar"><ul class="ui-sidebar__list"><li><a class="ui-sidebar__item" href="#" ${pad ? `style="padding-left:${pad}px"` : ''}><span class="ui-sidebar__label">시작</span></a></li></ul></div></nav><main class="ui-page"><header class="ui-page-header"><div class="ui-page-header__row"><h1 class="ui-page-header__title">시작</h1></div></header></main></div>`;
+  r = await run(shell()); none(r, '상표와 쪽 제목');
+  r = await run(shell(20)); assert(has(r, '상표와 쪽 제목', 'pbrand'), 'ui-page-shell: 상표 x ≠ 탐색 항목 글자 x');
+
+  // 3. 시작선 수 — 1~7px 어긋남은 경고, 16·24 배수 들여쓰기는 통과
+  r = await run(`${topNav}<main class="ui-page"><h1 class="ui-page-header__title">제목</h1><p>첫 문단</p><p id="nudged" style="margin-left:4px">어긋난 문단</p></main>`);
+  assert(has(r, '시작선 수', 'nudged'));
+  r = await run(`${topNav}<main class="ui-page"><h1 class="ui-page-header__title">제목</h1><p>첫 문단</p><p style="margin-left:24px">들여 쓴 문단</p></main>`);
+  none(r, '시작선 수');
+
+  // 4. 같은 관계의 다른 단계 — 한 쪽에서 절 직속 형제 사이가 두 값이다
+  r = await run(goodPage); none(r, '같은 관계의 다른 단계');
+  r = await run(goodPage.replace('<p>본문 둘째 덩어리</p>', '<p id="odd" style="margin-top:8px">본문 둘째 덩어리</p>'));
+  assert(has(r, '같은 관계의 다른 단계', 'odd'));
+  r = await run(goodPage, { css: '#page{padding-top:20px}' });
+  assert(r.warnings.some(w => w.category === '같은 관계의 다른 단계' && w.relation === '막대 아래 ↔ 쪽 머리'), '막대 아래 ↔ 쪽 머리 ≠ page-pad-top');
+
+  // 5. 행 높이 — 한 줄 행은 row-h 하나, 보조 줄 행은 따로, 접힌 행은 뺀다
+  const table = extra => `<main class="ui-page"><div class="ui-table-wrap"><table class="ui-table" style="width:600px"><thead><tr><th>이름</th><th>값</th></tr></thead><tbody id="rows">
+    <tr><td>가</td><td>1</td></tr><tr><td>나</td><td>2</td></tr>
+    <tr><td><span class="ui-table__primary">다</span><span class="ui-table__sub">보조 줄</span></td><td>3</td></tr>
+    <tr><td style="width:40px">아주 긴 글자가 여러 줄로 접히는 칸입니다</td><td>4</td></tr>${extra}</tbody></table></div></main>`;
+  r = await run(table('')); none(r, '행 높이');
+  r = await run(table('<tr><td style="padding-block:20px">라</td><td>5</td></tr>'));
+  assert(has(r, '행 높이', 'rows'), '한 줄 행 높이가 둘이면 경고');
+
+  // 6. 제목 순서 — 카드 제목이 절 제목보다 크면 경고, 읽는 쪽 copy-lead < copy-prose 면 경고
+  const order = `<main class="ui-page"><header class="ui-page-header"><div class="ui-page-header__row"><h1 class="ui-page-header__title">쪽</h1></div></header><section class="ui-section"><div class="ui-section__header"><h2 class="ui-section__title">절</h2></div><article class="ui-card"><h3 class="ui-card__title" id="ctitle">카드</h3></article></section></main>`;
+  r = await run(order); none(r, '제목 순서');
+  r = await run(order, { css: '#ctitle{font-size:22px}' }); assert(has(r, '제목 순서', 'ctitle'));
+  const read = `<main class="ui-page" data-frame="read"><header class="ui-page-header"><div class="ui-page-header__row"><h1 class="ui-page-header__title">글</h1></div><p class="ui-page-header__desc" id="lead">설명</p></header><div class="ui-page__body"><div class="ui-prose"><p>본문</p><h2>소제목</h2><p>본문</p></div></div></main>`;
+  r = await run(read); none(r, '제목 순서');
+  r = await run(read, { css: '#lead{font-size:12px}' }); assert(has(r, '제목 순서', 'lead'), 'copy-lead < copy-prose');
+
+  // 7. 390px 수렴 — 시작선 16, 글자 조작 요소 44 이상
+  const narrowPage = `${topNav}<main class="ui-page"><h1 class="ui-page-header__title">제목</h1><p>문단</p><button class="ui-btn ui-btn--primary" id="btn">저장</button></main>`;
+  r = await run(narrowPage, { width: 390 }); none(r, '390px 수렴');
+  r = await run(narrowPage.replace('<p>문단</p>', '<p id="off" style="margin-left:8px">문단</p>'), { width: 390 });
+  assert(has(r, '390px 수렴', 'off'));
+  r = await run(narrowPage, { width: 390, css: '#btn{height:36px;min-height:0}' }); assert(has(r, '390px 수렴', 'btn'));
+  r = await run(narrowPage, { width: 1200, css: '#btn{height:36px;min-height:0}' }); none(r, '390px 수렴');
+
+  // 8. 없는 클래스
+  r = await run(`<main class="ui-page"><div class="ui-card" id="real">카드</div><div class="ui-card ui-card--imaginary" id="ghost">없는 변형</div></main>`);
+  assert(has(r, '없는 클래스', 'ghost')); assert(!has(r, '없는 클래스', 'real'));
+  assert(hits(r, '없는 클래스').every(w => w.className === 'ui-card--imaginary'));
+
+  // 9. 제목 아래 < 제목 위
+  r = await run(goodPage); none(r, '제목 아래 < 제목 위');
+  r = await run(goodPage, { css: '#s2 .ui-section__header{margin-bottom:40px}' });
+  assert(has(r, '제목 아래 < 제목 위'), '제목 아래가 제목 위보다 넓으면 경고');
+
+  // 공통 예외: data-audit-skip="판정: 이유" 는 빼고 남기며, 이유가 비면 경고
+  r = await run(`<main class="ui-page"><div class="ui-card ui-card--imaginary" data-audit-skip="없는 클래스: 시연용 변형">카드</div></main>`);
+  none(r, '없는 클래스');
+  assert.deepEqual(r.skipped.map(s => [s.judgment, s.reason]), [['없는 클래스', '시연용 변형']]);
+  r = await run(`<main class="ui-page"><div class="ui-card ui-card--imaginary" data-audit-skip="없는 클래스:">카드</div></main>`);
+  assert(has(r, '건너뛰기 이유 없음'));
+
+  // 경고 행은 관문 여부와 위치를 갖는다
+  assert(r.warnings.every(w => typeof w.gate === 'boolean' && w.selector && w.rect));
+  console.log('PASS: 관문 아홉(밀도 속성과 섬 · 상표와 쪽 제목 3틀 · 시작선 수 · 같은 관계의 다른 단계 · 행 높이 · 제목 순서 · 390px 수렴 · 없는 클래스 · 제목 아래 < 제목 위) · data-audit-skip');
+} finally {
+  await browser.close();
+}

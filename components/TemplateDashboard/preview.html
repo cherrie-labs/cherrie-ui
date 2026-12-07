@@ -7,14 +7,13 @@
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
   .pv-device { height: calc(100vh - 2 * var(--space-16)); min-height: 560px; border: 1px solid var(--border-strong); border-radius: var(--radius-lg); overflow: hidden; position: relative; }
-  /* 화면 배치: 맨 위 큰 진척 + 추이, 눌리는 요약 타일, 영역 카드, 막힌 곳 띠, 최근 변화 */
-  .pv-page { display: flex; flex-direction: column; gap: var(--space-32); }
-  .pv-top { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-12); }
+  /* 화면 배치: 맨 위 큰 진척 + 추이, 눌리는 요약 타일, 영역 카드, 막힌 곳 띠, 최근 변화. 덩어리 사이는 쪽 틀(ui-page)의 gap-section, 카드 사이는 gap-block 이다 */
+  .pv-top { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--gap-block); }
   .pv-big { justify-content: space-between; gap: var(--space-20); }
   .pv-big-n { font: 500 72px/1 var(--font-display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; color: var(--text); }
   .pv-big-n small { font-size: 28px; color: var(--text-2); letter-spacing: 0; margin-left: 2px; }
   .pv-big-t { margin: var(--space-8) 0 0; font: 500 15px/22px var(--font-sans); color: var(--text); }
-  .pv-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-12); }
+  .pv-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--gap-block); }
   .pv-band { display: grid; grid-template-columns: minmax(0, 1.2fr) repeat(3, minmax(0, 1fr)); gap: var(--space-24); padding: var(--space-24); }
   .pv-band h3 { margin: var(--space-8) 0 0; font: 600 20px/28px var(--font-display); color: var(--text); text-wrap: balance; }
   .pv-band h3 em { font-style: normal; color: var(--danger-text); }
@@ -52,7 +51,7 @@
       <div class="ui-input-wrap ui-app-shell__search"><i class="ui-icon" data-icon="magnifying-glass"></i><input class="ui-input ui-input--sm" type="search" placeholder="할 일·요구 검색" aria-label="검색"></div>
     </header>
     <main class="ui-app-shell__main" tabindex="-1">
-      <div class="pv-page">
+      <div class="ui-page">
         <div class="pv-top">
           <section class="ui-card pv-big" aria-labelledby="pv-big-l">
             <div>

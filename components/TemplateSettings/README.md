@@ -7,7 +7,7 @@
 
 ## 쓰는 컴포넌트
 
-`AppShell` · `SidebarNav`(설정 분류) · `FormLayout` · `TextField` · `Select` · `Switch` · `List` · `Section` · `Button` · `Dialog` · `Toast` · `Spinner`.
+`AppShell` · `Page`(쪽 틀) · `SidebarNav`(설정 분류) · `FormLayout` · `TextField` · `Select` · `Switch` · `List` · `Section` · `Button` · `Dialog` · `Toast` · `Spinner`.
 
 ## 행동
 
@@ -18,7 +18,7 @@
 ## 반응형
 
 - 768px 미만에서 사이드바가 서랍으로 들어가고 상단 메뉴 단추가 연다. 서랍에도 같은 항목을 같은 순서로 둔다.
-- 폼은 읽는 폭(`prose-max`)에서 멈춘다. 480px 이하에서 대화상자는 시트가 되고 단추가 폭을 나눠 갖는다.
+- 분류마다 패널 하나가 쪽 틀(`ui-page`)이고, 글 끝선(`measure` 680)에서 멈춘다. 480px 이하에서 대화상자는 시트가 되고 단추가 폭을 나눠 갖는다.
 
 ## 바꿔 쓸 때 지킬 것
 

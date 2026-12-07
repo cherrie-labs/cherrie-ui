@@ -93,7 +93,8 @@
   .app-frame { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; }
   /* 왼쪽 탐색: 위 막대 아래에 붙어 따라오고, 길면 탐색 안에서 스크롤한다 */
   .app-frame__side { position: sticky; inset-block-start: var(--bar); block-size: calc(100dvh - var(--bar)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
-  .app-main { --page-gutter: var(--space-32); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-24); align-items: start;
+  /* 좌우 여백은 사이트 밀도의 --page-gutter(768px 이상 32, 미만 16)를 읽는다. 여기서 다시 선언하지 않는다 */
+  .app-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-24); align-items: start;
     max-inline-size: calc(var(--content-max) + var(--page-gutter) * 2); padding: var(--space-32) var(--page-gutter) var(--space-64); }
   .app-main:focus { outline: none; }
   /* 넓은 표·코드는 줄이지 않고 자기 상자 안에서 민다: 격자 칸이 내용 폭으로 늘어나지 않게 모든 층에 min-width 0 */
@@ -107,7 +108,7 @@
   @media (max-width: 767.98px) {
     .app-frame { grid-template-columns: minmax(0, 1fr); }
     .app-frame__side { display: none; }
-    .app-main { --page-gutter: var(--space-16); padding-block-start: var(--space-24); }
+    .app-main { padding-block-start: var(--space-24); }
   }
 
   /* 쪽 끝 이전·다음 */

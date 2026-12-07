@@ -1,4 +1,4 @@
-가운데 카드 하나로 이루어진 로그인 화면 견본이다.
+가운데 카드 하나로 이루어진 로그인 화면 견본이다. 화면 전체가 쪽 틀(`ui-page`)이고, 카드 안 제목과 설명은 쪽 머리(`ui-page-header`)다.
 
 ## 푸는 문제
 
@@ -7,7 +7,7 @@
 
 ## 쓰는 컴포넌트
 
-`Heading` · `Alert` · `TextField` · `Checkbox` · `Button`(`--lg`, `--block`, 불러오는 중) · `Divider`(글자 든 선) · `Link`.
+`Page`(쪽 틀·쪽 머리) · `Alert` · `TextField` · `Checkbox` · `Button`(`--lg`, `--block`, 불러오는 중) · `Divider`(글자 든 선) · `Link`.
 
 ## 행동
 

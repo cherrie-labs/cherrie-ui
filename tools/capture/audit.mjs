@@ -127,8 +127,10 @@ export function audit() {
 // Layout is deliberately separate from the contrast gate: it is advisory unless
 // the caller opts into --layout-strict. No DOM/style mutations are made here.
 export function auditLayout(options = {}) {
-  const heights = options.controlHeights || [32, 40, 48];
-  const spacing = options.spacing || [0, 2, 4, 6, 8, 10, 12, 16, 20, 24, 32, 40, 48, 64];
+  // 눈금은 tokens.json 에서 만든 목록을 받는다(layout-tokens.mjs). 손으로 적은 기본값은 두지 않는다
+  if (!Array.isArray(options.controlHeights) || !Array.isArray(options.spacing)) throw new Error('auditLayout: controlHeights·spacing 을 layout-tokens.mjs 로 읽어 넘기세요');
+  const heights = options.controlHeights;
+  const spacing = options.spacing;
   const heightOnly = options.heightOnly === true;
   const warnings = [], checked = { controls: 0, rows: 0, alignment: 0, spacingElements: 0, repeatedGroups: 0 };
   const skipped = { previewElements: 0, hiddenElements: 0, multilineRepeated: 0 };
@@ -352,4 +354,462 @@ export function auditLayout(options = {}) {
     }
   }
   return { mode: 'full', textMethod: 'Range.getClientRects() first visual line; group center for multi-line list bodies; native input content box approximation', thresholds: { controlHeight: .5, rowHeight: .5, verticalCenter: 1, spacing: .05, repeated: .5 }, controlHeights: heights, spacingTokens: spacing, checked, skipped, warnings };
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 쪽 단위 검사(auditPage). 샘플 사이트를 띄운 화면 전체를 재서 밀도·쪽 틀 규칙을 본다(명세 7절 「쪽 단위 검사」).
+// 지금은 모두 경고다. 아래 아홉(PAGE_GATES)은 샘플 사이트를 옮긴 뒤 실패로 올린다. 나머지는 끝까지 경고다.
+// 기대값은 탐침으로 읽는다: 재려는 요소 안에 width: var(--역할) 인 보이지 않는 요소를 잠깐 넣고 폭을 잰 뒤 지운다.
+// 요소에 data-audit-skip="<판정>: <이유>" 를 달면 그 요소와 자손을 그 판정에서 뺀다(이유가 비면 경고). 뺀 것은 skipped 에 남는다.
+export const PAGE_GATES = ['밀도 속성과 섬', '상표와 쪽 제목', '시작선 수', '같은 관계의 다른 단계', '행 높이', '제목 순서', '390px 수렴', '없는 클래스', '제목 아래 < 제목 위'];
+export const PAGE_WARNINGS = ['리듬 밖 값', '가운데 축', '상자 안 글자 시작', '끝선 수', '글 폭', '옆 칸 거리', '막대 안 높이', '칸 빈칸', '긴 짧은 칸'];
+
+export function auditPage(options = {}) {
+  if (!Array.isArray(options.spacing)) throw new Error('auditPage: spacing 을 layout-tokens.mjs 로 읽어 넘기세요');
+  // page.evaluate 는 이 함수 글자만 브라우저로 보내므로 판정 이름을 안에 다시 적는다. test-page.mjs 가 PAGE_GATES 와 같은지 본다
+  const PAGE_GATES = ['밀도 속성과 섬', '상표와 쪽 제목', '시작선 수', '같은 관계의 다른 단계', '행 높이', '제목 순서', '390px 수렴', '없는 클래스', '제목 아래 < 제목 위'];
+  const known = new Set(options.classes || []);
+  const TOL = .5;
+  const warnings = [], skipped = [], checked = {};
+  const round = n => Math.round(n * 10) / 10;
+  const rect = el => el.getBoundingClientRect();
+  const style = el => getComputedStyle(el);
+  const narrow = innerWidth < 600;
+  const count = name => { checked[name] = (checked[name] || 0) + 1; };
+
+  // ── 화면에 보이는가, 검사에서 뺄 곳인가 ──
+  const FLOATING = 'dialog, [popover], .ui-overlay, .ui-menu, .ui-toast, .ui-toast-region, .ui-tooltip, .ui-popover, .ui-hover-card, .ui-chat-panel, .ui-chat-launcher, .ui-command-palette, .ui-bottom-sheet, .ui-mobile-menu, .ui-app-shell__skip, .ui-sr-only, template, script, style';
+  function preview(el) { for (let p = el; p && p !== document.body; p = p.parentElement) if ([...p.classList].some(c => c.startsWith('pv-'))) return true; return false; }
+  function fixedBar(el) { for (let p = el; p && p !== document.body; p = p.parentElement) { const pos = style(p).position; if (pos === 'fixed') return true; } return false; }
+  function visible(el) {
+    if (!el || !el.isConnected || el.closest(FLOATING)) return false;
+    const r = rect(el);
+    if (r.width < .5 || r.height < .5) return false;
+    for (let p = el; p; p = p.parentElement) { const s = style(p); if (s.display === 'none' || s.visibility === 'hidden' || s.contentVisibility === 'hidden' || +s.opacity <= .001) return false; }
+    return true;
+  }
+  const usable = el => visible(el) && !preview(el) && !fixedBar(el);
+  function skipFor(el, name) {
+    for (let p = el; p && p !== document.documentElement; p = p.parentElement) {
+      const v = p.getAttribute && p.getAttribute('data-audit-skip');
+      if (!v) continue;
+      for (const part of v.split(/\s*;\s*/)) {
+        const [judgment, ...rest] = part.split(':');
+        if (judgment.trim() !== name) continue;
+        const reason = rest.join(':').trim();
+        if (!reason) { warn('건너뛰기 이유 없음', p, `data-audit-skip="${v}" 에 이유가 없다`); return false; }
+        if (!skipped.some(s => s.el === p && s.judgment === name)) skipped.push({ el: p, judgment: name, reason });
+        return true;
+      }
+    }
+    return false;
+  }
+  function selector(el) {
+    const parts = [];
+    while (el && el !== document.documentElement) {
+      if (el.id) { parts.unshift('#' + CSS.escape(el.id)); break; }
+      let p = el.localName + [...el.classList].slice(0, 3).map(c => '.' + CSS.escape(c)).join('');
+      const peers = el.parentElement ? [...el.parentElement.children].filter(c => c.localName === el.localName) : [];
+      if (peers.length > 1) p += `:nth-of-type(${peers.indexOf(el) + 1})`;
+      parts.unshift(p); el = el.parentElement;
+    }
+    return parts.join(' > ');
+  }
+  const box = r => ({ x: round(r.left + scrollX), y: round(r.top + scrollY), width: round(r.width), height: round(r.height) });
+  function warn(category, el, message, data = {}) {
+    warnings.push({ category, gate: PAGE_GATES.includes(category), message, selector: selector(el), classes: [...(el.classList || [])].join(' '), tag: el.localName, text: (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80), rect: box(rect(el)), ...data });
+  }
+
+  // ── 탐침: 그 자리의 역할 값을 px 로 ──
+  const probeCache = new Map();
+  function probe(el, name) {
+    const host = el.nodeType === 1 ? el : document.body;
+    const key = name;
+    if (!probeCache.has(host)) probeCache.set(host, {});
+    const cache = probeCache.get(host);
+    if (key in cache) return cache[key];
+    const p = document.createElement('div');
+    p.setAttribute('aria-hidden', 'true');
+    p.style.cssText = `position:absolute;visibility:hidden;pointer-events:none;height:0;min-width:0;max-width:none;padding:0;border:0;margin:0;width:var(--${name})`;
+    host.appendChild(p);
+    const w = p.getBoundingClientRect().width;
+    p.remove();
+    return (cache[key] = w);
+  }
+  const GAPS = ['gap-tight', 'gap-item', 'gap-group', 'gap-block', 'gap-section', 'gap-aside'];
+  const rhythm = el => GAPS.map(g => probe(el, g));
+
+  // ── 글자 상자: 첫 글자 줄의 왼쪽 x ──
+  function textRects(el) {
+    const range = document.createRange();
+    const out = [];
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => n.textContent.trim() && visible(n.parentElement) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) { range.selectNodeContents(n); for (const r of range.getClientRects()) if (r.width > .5 && r.height > .5) out.push(r); }
+    return out;
+  }
+  function firstTextX(el) { const rs = textRects(el); return rs.length ? rs[0].left : null; }
+  function lineCount(el) { const tops = new Set(textRects(el).map(r => Math.round(r.top))); return tops.size; }
+  const centered = el => { for (let p = el; p && p !== document.body; p = p.parentElement) if (style(p).textAlign === 'center') return true; return false; };
+
+  // ── 쪽의 본문 영역과 겉 틀 ──
+  const appShell = document.querySelector('.ui-app-shell');
+  const pageShell = document.querySelector('.ui-page-shell');
+  const topNav = document.querySelector('.ui-top-nav');
+  const main = [document.querySelector('.ui-app-shell__main'), document.querySelector('main'), document.querySelector('.ui-page'), document.body].find(el => el && visible(el));
+  const bar = [document.querySelector('.ui-app-shell__top'), topNav].find(el => el && visible(el));
+
+  // 1. 밀도 속성과 섬
+  (() => {
+    const name = '밀도 속성과 섬'; count(name);
+    const root = document.documentElement, levels = ['compact', 'regular', 'spacious'];
+    const d = root.getAttribute('data-density');
+    if (!d) warn(name, root, '<html> 에 data-density 가 없다(regular 로 그려진다)');
+    else if (!levels.includes(d)) warn(name, root, `data-density="${d}" 는 세 단계 밖이다`);
+    for (const el of document.querySelectorAll('body [data-density]')) {
+      if (!visible(el) || skipFor(el, name) || el.matches('.ui-page, dialog, [popover], .ui-overlay')) continue;
+      if (el.matches('.ui-datatable [data-density], [role="tablist"] [data-density], .ui-segmented [data-density]')) continue;
+      const s = style(el);
+      const edge = ['Top', 'Right', 'Bottom', 'Left'].some(k => parseFloat(s['border' + k + 'Width']) > 0) || (s.backgroundColor !== 'rgba(0, 0, 0, 0)' && s.backgroundColor !== 'transparent') || s.boxShadow !== 'none';
+      if (!edge) warn(name, el, `섬(data-density="${el.getAttribute('data-density')}")이 테두리·바탕이 있는 상자가 아닌 요소에 달렸다`);
+    }
+    for (const el of document.querySelectorAll('form, .ui-table, .ui-filter-bar')) {
+      if (!usable(el) || skipFor(el, name)) continue;
+      const island = el.closest('[data-density]');
+      if (!island || island.getAttribute('data-density') !== 'spacious') continue;
+      if (el.matches('form') && el.querySelectorAll('input:not([type=hidden]), select, textarea').length <= 1 && el.querySelectorAll('button, .ui-btn').length <= 1) continue;
+      warn(name, el, `spacious 쪽 안의 ${el.matches('form') ? '폼' : el.matches('.ui-table') ? '표' : '거르기 막대'}가 regular 섬 밖에 있다`);
+    }
+  })();
+
+  // 2. 상표와 쪽 제목 — 겉 틀 셋으로 가른다
+  (() => {
+    const name = '상표와 쪽 제목'; count(name);
+    if (appShell) {
+      const brand = appShell.querySelector('.ui-app-shell__side .ui-sidebar__brand');
+      const item = appShell.querySelector('.ui-app-shell__side .ui-sidebar__item');
+      if (brand && item && visible(brand) && visible(item) && !skipFor(brand, name)) {
+        const bx = firstTextX(brand), ix = rect(item).left + parseFloat(style(item).paddingLeft);
+        if (bx != null && Math.abs(bx - ix) > TOL) warn(name, brand, `앱 틀: 상표 글자 x ${round(bx)} ≠ 사이드 항목 안쪽 x ${round(ix)}`, { brandX: round(bx), itemX: round(ix), shell: 'AppShell' });
+      }
+      return;
+    }
+    const brand = topNav && topNav.querySelector('.ui-top-nav__brand');
+    if (!brand || !visible(brand) || skipFor(brand, name)) return;
+    const bx = firstTextX(brand) ?? rect(brand).left;
+    if (pageShell && visible(pageShell.querySelector('.ui-page-shell__nav'))) {
+      const item = pageShell.querySelector('.ui-page-shell__nav .ui-sidebar__item, .ui-page-shell__nav a');
+      if (!item) return;
+      const ix = rect(item).left + parseFloat(style(item).paddingLeft);
+      if (Math.abs(bx - ix) > TOL) warn(name, brand, `왼쪽 탐색 틀: 상표 x ${round(bx)} ≠ 탐색 항목 글자 x ${round(ix)}`, { brandX: round(bx), itemX: round(ix), shell: 'ui-page-shell' });
+      return;
+    }
+    const h1 = [...document.querySelectorAll('h1')].find(h => usable(h) && !h.closest('.ui-top-nav'));
+    if (!h1 || centered(h1) || skipFor(h1, name)) return;
+    const hx = firstTextX(h1) ?? rect(h1).left;
+    if (Math.abs(bx - hx) > TOL) warn(name, h1, `상단 막대: 상표 x ${round(bx)} ≠ 쪽 제목 x ${round(hx)}`, { brandX: round(bx), titleX: round(hx), shell: 'TopNav' });
+  })();
+
+  // ── 본문 영역의 덩어리(시작선·끝선·390px 수렴이 함께 쓴다) ──
+  const BLOCK = 'h1, h2, h3, .ui-page-header, .ui-heading-group, .ui-heading-row, .ui-section__header, .ui-prose, p, .ui-table-wrap, .ui-datatable, .ui-card, .ui-grid, figure, .ui-alert, .ui-form-layout, .ui-list, .ui-stat-group, .ui-tabs__list, .ui-filter-bar, .ui-breadcrumb, .ui-empty, .ui-callout, .ui-row-list';
+  const BOXES = '.ui-card, .ui-table-wrap, .ui-datatable, .ui-list, .ui-grid, .ui-alert, .ui-form-layout, .ui-stat-group, .ui-empty, .ui-prose, .ui-page-header, .ui-heading-group, .ui-heading-row, .ui-section__header, figure, .ui-filter-bar, .ui-tabs__list, .ui-callout, .ui-row-list, p, h1, h2, h3, .ui-breadcrumb';
+  const blocks = main ? [...main.querySelectorAll(BLOCK)].filter(el => usable(el) && !centered(el) && !el.parentElement.closest(BOXES) && !el.closest('.ui-page__aside, .ui-app-shell__detail, aside, nav:not(.ui-breadcrumb), .ui-top-nav, .ui-page-shell__nav')) : [];
+  // 첫 열: 왼쪽에 세로로 겹치는 다른 덩어리가 없는 덩어리
+  const firstColumn = blocks.filter(el => { const r = rect(el); return !blocks.some(o => o !== el && rect(o).right <= r.left + 1 && rect(o).bottom > r.top + 1 && rect(o).top < r.bottom - 1); });
+  const fullBleed = el => { const r = rect(el); return r.left <= .5 && r.right >= document.documentElement.clientWidth - .5; };
+
+  // 3. 시작선 수
+  (() => {
+    const name = '시작선 수'; count(name);
+    const items = firstColumn.filter(el => !skipFor(el, name) && !(narrow && fullBleed(el)));
+    if (items.length < 2) return;
+    const xs = items.map(el => ({ el, x: round(rect(el).left) }));
+    const base = Math.min(...xs.map(v => v.x));
+    const lines = [...new Set(xs.map(v => v.x))].sort((a, b) => a - b);
+    const odd = xs.filter(v => { const d = v.x - base; if (d <= TOL) return false; if (d < 8) return true; return !(Math.abs(d % 16) <= TOL || Math.abs(d % 24) <= TOL); });
+    for (const v of xs.filter(v => v.x - base > TOL && v.x - base < 8)) warn(name, v.el, `시작선이 ${round(v.x - base)}px 어긋났다(${base} · ${v.x})`, { lines });
+    const far = odd.filter(v => v.x - base >= 8);
+    if (far.length) warn(name, far[0].el, `한 열의 시작선이 ${lines.length}개다: ${lines.join(' · ')}`, { lines, count: far.length });
+  })();
+
+  // 4. 같은 관계의 다른 단계 + 리듬 밖 값 — 그릇마다 형제 사이 거리를 모은다
+  const stackedGaps = parent => {
+    const kids = [...parent.children].filter(usable);
+    const out = [];
+    for (let i = 1; i < kids.length; i++) {
+      const a = rect(kids[i - 1]), b = rect(kids[i]);
+      if (b.top < a.bottom - 1) continue; // 같은 줄(줄바꿈·가로 배치)
+      out.push({ prev: kids[i - 1], el: kids[i], gap: round(b.top - a.bottom) });
+    }
+    return out;
+  };
+  (() => {
+    const name = '같은 관계의 다른 단계'; count(name);
+    const relations = [
+      { kind: '쪽 직속 형제', sel: '.ui-page:not([data-frame="bands"]), .ui-page__body', role: 'gap-section' },
+      { kind: '절 직속 형제', sel: '.ui-section', role: 'gap-block' },
+      { kind: '상자 직속 형제', sel: '.ui-card:not(.ui-card--product)', role: 'gap-group' },
+    ];
+    for (const rel of relations) {
+      const byIsland = new Map();
+      for (const parent of document.querySelectorAll(rel.sel)) {
+        if (!usable(parent) || skipFor(parent, name)) continue;
+        if (rel.kind === '쪽 직속 형제' && parent.matches('.ui-page[data-frame="read"]')) continue; // 읽는 쪽은 __body 로 본다
+        const island = parent.closest('[data-density]') || document.documentElement;
+        const expected = round(probe(parent, rel.role));
+        for (const g of stackedGaps(parent)) {
+          if (skipFor(g.el, name)) continue;
+          if (!byIsland.has(island)) byIsland.set(island, []);
+          byIsland.get(island).push({ ...g, expected, parent });
+        }
+      }
+      for (const list of byIsland.values()) {
+        const values = [...new Set(list.map(v => v.gap))];
+        const off = list.filter(v => Math.abs(v.gap - v.expected) > TOL);
+        if (values.length > 1 || off.length) warn(name, (off[0] || list[0]).el, `${rel.kind} 사이가 ${values.join(' · ')}px 다(기대 ${rel.role} ${list[0].expected})`, { relation: rel.kind, values, expected: list[0].expected });
+      }
+    }
+    // 막대 아래 ↔ 쪽 머리: 앱 틀 본문 안이면 본문 윗선부터, 아니면 상단 막대 아랫선부터
+    const header = main && [...main.querySelectorAll('.ui-page-header, .ui-heading-group, h1')].find(usable);
+    if (bar && header && !skipFor(header, name) && !centered(header)) {
+      const scroller = header.closest('.ui-app-shell__main');
+      const gap = round(rect(header).top - (scroller ? rect(scroller).top : rect(bar).bottom));
+      const expected = round(probe(header.closest('.ui-page') || main, 'page-pad-top'));
+      if (Math.abs(gap - expected) > TOL) warn(name, header, `막대 아래 ↔ 쪽 머리가 ${gap}px 다(기대 page-pad-top ${expected})`, { relation: '막대 아래 ↔ 쪽 머리', values: [gap], expected });
+    }
+  })();
+  (() => {
+    const name = '리듬 밖 값'; count(name);
+    for (const parent of document.querySelectorAll('.ui-page, .ui-page__body, .ui-section, .ui-stack, .ui-grid, .ui-card')) {
+      if (!usable(parent) || skipFor(parent, name)) continue;
+      const allowed = rhythm(parent).map(round);
+      const bad = stackedGaps(parent).filter(g => g.gap > 1 && !allowed.some(a => Math.abs(a - g.gap) <= 1));
+      if (bad.length) warn(name, bad[0].el, `형제 사이 ${[...new Set(bad.map(b => b.gap))].join(' · ')}px 가 리듬(${[...new Set(allowed)].join('·')}) 밖이다`, { values: bad.map(b => b.gap), allowed });
+    }
+  })();
+
+  // 5. 가운데 축
+  (() => {
+    const name = '가운데 축'; count(name);
+    for (const el of (main ? main.querySelectorAll('*') : [])) {
+      if (style(el).textAlign !== 'center' || (el.parentElement && style(el.parentElement).textAlign === 'center')) continue;
+      if (!usable(el) || skipFor(el, name) || el.matches('th, td, button, .ui-btn, .ui-badge, .ui-tag, input, label, .ui-avatar, .ui-tabs__tab, .ui-segmented, .ui-step, .ui-stepper *, .ui-pagination *, .ui-table *, .ui-calendar *')) continue;
+      const kids = [...el.children].filter(usable);
+      if (kids.length < 2) continue;
+      const centers = kids.map(k => { const rs = textRects(k); const r = rs.length && style(k).display === 'block' ? { left: Math.min(...rs.map(x => x.left)), right: Math.max(...rs.map(x => x.right)) } : rect(k); return round((r.left + r.right) / 2); });
+      const axes = [...new Set(centers.map(c => Math.round(c)))];
+      if (Math.max(...centers) - Math.min(...centers) > 1) warn(name, el, `가운데 정렬 덩어리의 축이 ${axes.length}개다: ${axes.join(' · ')}`, { centers });
+    }
+  })();
+
+  // 6. 상자 안 글자 시작
+  (() => {
+    const name = '상자 안 글자 시작'; count(name);
+    const boxes = firstColumn.filter(el => el.matches('.ui-card, .ui-table-wrap, .ui-datatable') && !skipFor(el, name) && !(narrow && fullBleed(el)));
+    const groups = new Map();
+    for (const el of boxes) { const k = Math.round(rect(el).left); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(el); }
+    for (const list of groups.values()) {
+      if (list.length < 2) continue;
+      const xs = list.map(el => { const t = el.matches('.ui-card') ? el : el.querySelector('th, td') || el; const x = firstTextX(t); return x == null ? null : round(x); }).filter(x => x != null);
+      const distinct = [...new Set(xs)];
+      if (distinct.length > 1 && Math.max(...xs) - Math.min(...xs) > TOL) warn(name, list[0], `한 열의 카드·표 상자 안 글자가 ${distinct.join(' · ')} 에서 시작한다`, { values: distinct });
+    }
+  })();
+
+  // 7. 끝선 수
+  (() => {
+    const name = '끝선 수'; count(name);
+    const shrink = el => /inline/.test(style(el).display) || el.matches('.ui-btn, .ui-badge, .ui-segmented, .ui-field--short, .ui-field--medium, .ui-breadcrumb, h1, h2, h3, .ui-tabs__list');
+    const items = firstColumn.filter(el => !shrink(el) && !fullBleed(el) && !skipFor(el, name));
+    if (items.length < 2) return;
+    const rights = [...new Set(items.map(el => round(rect(el).right)))].sort((a, b) => a - b);
+    const readBody = items.every(el => el.closest('.ui-page[data-frame="read"]'));
+    const limit = readBody ? 1 : 2;
+    const close = rights.some((r, i) => i && r - rights[i - 1] > TOL && r - rights[i - 1] < 8);
+    if (rights.length > limit || close) warn(name, items[0], `한 열의 끝선이 ${rights.length}개다: ${rights.join(' · ')}${readBody ? '(읽는 쪽 본문)' : ''}`, { values: rights });
+  })();
+
+  // 8. 글 폭
+  (() => {
+    const name = '글 폭'; count(name);
+    for (const el of document.querySelectorAll('.ui-prose, .ui-heading__desc, .ui-page-header__desc')) {
+      if (!usable(el) || skipFor(el, name)) continue;
+      const measure = probe(el.parentElement || el, 'measure');
+      const w = Math.max(...textRects(el).map(r => r.right), rect(el).left) - rect(el).left;
+      if (w > measure + TOL) warn(name, el, `글 상자 폭 ${round(w)}px 가 measure ${round(measure)}px 보다 넓다`, { width: round(w), measure: round(measure) });
+    }
+  })();
+
+  // 9. 옆 칸 거리
+  (() => {
+    const name = '옆 칸 거리'; count(name);
+    for (const page of document.querySelectorAll('.ui-page[data-frame="read"]')) {
+      const body = page.querySelector(':scope > .ui-page__body'), aside = page.querySelector(':scope > .ui-page__aside');
+      if (!body || !aside || !usable(body) || !usable(aside) || skipFor(aside, name)) continue;
+      if (style(aside).getPropertyValue('--_folded').trim() === '1') continue;
+      const gap = round(rect(aside).left - rect(body).right), expected = round(probe(page, 'gap-aside'));
+      if (Math.abs(gap - expected) > TOL) warn(name, aside, `본문 ↔ 옆 칸 ${gap}px (기대 gap-aside ${expected})`, { gap, expected });
+    }
+  })();
+
+  // 10. 행 높이 — 한 표·한 목록 안. 글자가 두 줄 넘게 접힌 행과 묶음 머리 행은 뺀다. 보조 줄이 있는 행끼리는 따로 견준다
+  (() => {
+    const name = '행 높이'; count(name);
+    const groups = [];
+    for (const tbody of document.querySelectorAll('.ui-table tbody')) {
+      if (!usable(tbody) || skipFor(tbody, name)) continue;
+      const table = tbody.closest('.ui-table');
+      if (table.matches('.ui-table--stack') && narrow) continue;
+      const rows = [...tbody.rows].filter(r => usable(r) && !r.matches('.ui-table__group, .ui-table__detail, .ui-table__empty') && !r.querySelector('th[scope="rowgroup"], td[colspan]'));
+      const single = [], double = [];
+      for (const r of rows) {
+        const sub = r.querySelector('.ui-table__sub');
+        const subShown = sub && visible(sub);
+        const wrapped = [...r.cells].some(c => lineCount(c) > (subShown && c.contains(sub) ? 2 : 1));
+        if (wrapped) continue;
+        (subShown ? double : single).push(r);
+      }
+      groups.push({ el: tbody, rows: single, expected: round(probe(tbody, 'row-h')), label: '한 줄 행' });
+      groups.push({ el: tbody, rows: double, expected: null, label: '보조 줄 행' });
+    }
+    for (const list of document.querySelectorAll('.ui-list')) {
+      if (!usable(list) || skipFor(list, name)) continue;
+      const rows = [...list.querySelectorAll(':scope > li > .ui-list__row, :scope > .ui-list__row')].filter(r => usable(r) && lineCount(r) <= 1);
+      groups.push({ el: list, rows, expected: null, label: '목록 한 줄 행' });
+    }
+    for (const g of groups) {
+      if (g.rows.length < 2 && g.expected == null) continue;
+      if (!g.rows.length) continue;
+      const hs = g.rows.map(r => round(rect(r).height));
+      const distinct = [...new Set(hs)];
+      if (Math.max(...hs) - Math.min(...hs) > TOL) warn(name, g.el, `${g.label} 높이가 ${distinct.join(' · ')}px 다`, { values: distinct });
+      else if (g.expected != null && !narrow && Math.abs(hs[0] - g.expected) > TOL) warn(name, g.el, `${g.label} 높이 ${hs[0]}px ≠ row-h ${g.expected}px`, { values: distinct, expected: g.expected });
+    }
+  })();
+
+  // 11. 막대 안 높이
+  (() => {
+    const name = '막대 안 높이'; count(name);
+    for (const b of document.querySelectorAll('.ui-top-nav, .ui-app-shell__top')) {
+      if (!visible(b) || skipFor(b, name)) continue;
+      const btns = [...b.querySelectorAll('.ui-btn:not(.ui-btn--icon):not(.ui-btn--ghost)')].filter(x => visible(x) && x.textContent.trim() && !x.closest(FLOATING));
+      const hs = [...new Set(btns.map(x => round(rect(x).height)))];
+      if (hs.length > 1 && Math.max(...hs) - Math.min(...hs) > TOL) warn(name, b, `막대 안 글자 단추 높이가 ${hs.join(' · ')}px 다`, { values: hs });
+    }
+  })();
+
+  // 12. 칸 빈칸(경고)
+  (() => {
+    const name = '칸 빈칸'; count(name);
+    for (const table of document.querySelectorAll('.ui-table:not(.ui-table--fixed)')) {
+      if (!usable(table) || rect(table).width < 960 || skipFor(table, name)) continue;
+      const head = table.tHead && table.tHead.rows[0];
+      if (!head) continue;
+      const rows = [...table.querySelectorAll('tbody tr')].filter(visible).slice(0, 30);
+      let loose = 0;
+      [...head.cells].forEach((th, i) => {
+        const cells = [th, ...rows.map(r => r.cells[i]).filter(Boolean)];
+        const content = Math.max(...cells.map(c => { const rs = textRects(c); const kids = [...c.children].filter(visible).map(k => rect(k).right); const right = Math.max(...rs.map(r => r.right), ...kids, rect(c).left); return right - rect(c).left - parseFloat(style(c).paddingLeft); }));
+        const inner = rect(th).width - parseFloat(style(th).paddingLeft) - parseFloat(style(th).paddingRight);
+        if (inner - content > 160) loose++;
+      });
+      if (loose >= 2) warn(name, table, `남는 폭이 160px 넘는 열이 ${loose}개다(남는 폭을 가질 열은 하나)`, { columns: loose });
+    }
+  })();
+
+  // 13. 긴 짧은 칸(경고)
+  (() => {
+    const name = '긴 짧은 칸'; count(name);
+    if (narrow) return;
+    for (const el of document.querySelectorAll('form input[type="tel"], form input[type="number"], form input[type="date"], form input[autocomplete="postal-code"]')) {
+      if (!usable(el) || skipFor(el, name)) continue;
+      const w = rect(el.closest('.ui-input-wrap, .ui-number-input, .ui-date-input') || el).width;
+      if (w > 320) warn(name, el, `짧은 값 칸이 ${round(w)}px 로 넓다(ui-field--short 120 · --medium 240)`, { width: round(w) });
+    }
+  })();
+
+  // 14. 제목 순서 — 쪽 제목 > 절 제목 > 카드 제목, 읽는 글 소제목 ≥ 본문, 읽는 쪽 copy-lead ≥ copy-prose
+  (() => {
+    const name = '제목 순서'; count(name);
+    const size = el => parseFloat(style(el).fontSize);
+    const pick = sel => [...document.querySelectorAll(sel)].filter(el => usable(el) && !el.matches('.ui-heading--display, .ui-heading--display-lg') && !skipFor(el, name));
+    const pages = pick('.ui-page-header__title, main h1, .ui-app-shell__main h1, h1.ui-heading');
+    const sections = pick('.ui-section__title');
+    const cards = pick('.ui-card__title');
+    const levels = [['쪽 제목', pages], ['절 제목', sections], ['카드 제목', cards]].filter(([, l]) => l.length);
+    for (let i = 1; i < levels.length; i++) {
+      const [upName, up] = levels[i - 1], [downName, down] = levels[i];
+      const upMin = Math.min(...up.map(size)), big = down.find(el => size(el) >= upMin);
+      if (big) warn(name, big, `${downName} ${size(big)}px 가 ${upName} ${upMin}px 보다 작지 않다`, { upper: upMin, lower: size(big) });
+    }
+    for (const prose of document.querySelectorAll('.ui-prose')) {
+      if (!usable(prose) || skipFor(prose, name)) continue;
+      const p = [...prose.querySelectorAll('p')].find(visible);
+      if (!p) continue;
+      for (const h of prose.querySelectorAll('h2, h3, h4')) if (visible(h) && size(h) < size(p)) warn(name, h, `읽는 글 소제목 ${size(h)}px 가 본문 ${size(p)}px 보다 작다`, { heading: size(h), body: size(p) });
+    }
+    for (const page of document.querySelectorAll('.ui-page[data-frame="read"]')) {
+      const lead = page.querySelector('.ui-page-header__desc');
+      const body = page.querySelector('.ui-page__body .ui-prose p, .ui-page__body p');
+      if (lead && body && visible(lead) && visible(body) && size(lead) < size(body)) warn(name, lead, `읽는 쪽 설명(copy-lead) ${size(lead)}px 가 본문(copy-prose) ${size(body)}px 보다 작다`, { lead: size(lead), body: size(body) });
+    }
+  })();
+
+  // 15. 390px 수렴 — 600px 미만에서만
+  (() => {
+    const name = '390px 수렴'; count(name);
+    if (!narrow) return;
+    for (const el of firstColumn) {
+      if (fullBleed(el) || skipFor(el, name)) continue;
+      const x = round(rect(el).left);
+      if (Math.abs(x - 16) > TOL) warn(name, el, `600px 미만 시작선 x=${x} (기대 16)`, { x });
+    }
+    for (const r of document.querySelectorAll('.ui-table tbody tr, .ui-list__row')) {
+      if (!usable(r) || skipFor(r, name) || r.matches('.ui-table__group, .ui-table__detail, .ui-table__empty')) continue;
+      const h = round(rect(r).height);
+      if (h < 44 - TOL) warn(name, r, `600px 미만 행 높이 ${h}px < 44`, { height: h });
+    }
+    for (const c of document.querySelectorAll('.ui-btn:not(.ui-btn--icon):not(.ui-btn--ghost), .ui-input:not(textarea), .ui-select')) {
+      if (!usable(c) || skipFor(c, name) || c.closest('.ui-table, .ui-list__row, .ui-input-wrap__end, .ui-pagination, .ui-tag, .ui-chip') || centered(c) && c.matches('.ui-btn--text')) continue;
+      if (c.matches('.ui-btn') && !c.textContent.trim()) continue;
+      const h = round(rect(c).height);
+      if (h < 44 - TOL) warn(name, c, `600px 미만 글자 조작 요소 ${h}px < 44`, { height: h });
+    }
+  })();
+
+  // 16. 없는 클래스
+  (() => {
+    const name = '없는 클래스'; count(name);
+    if (!known.size) return;
+    const missing = new Map();
+    for (const el of document.querySelectorAll('[class*="ui-"]')) {
+      if (el.closest('template')) continue;
+      for (const c of el.classList) if (c.startsWith('ui-') && !known.has(c) && !skipFor(el, name)) { if (!missing.has(c)) missing.set(c, el); }
+    }
+    for (const [c, el] of missing) warn(name, el, `클래스 ${c} 가 components/bundle.css 에 없다`, { className: c });
+  })();
+
+  // 17. 제목 아래 < 제목 위
+  (() => {
+    const name = '제목 아래 < 제목 위'; count(name);
+    const BOUNDARY = '.ui-card, .ui-page, .ui-page__body, main, .ui-app-shell__main, .ui-band, body';
+    const prevUsable = el => { let p = el.previousElementSibling; while (p && !usable(p)) p = p.previousElementSibling; return p; };
+    const gapBetween = (a, b) => { const ra = rect(a), rb = rect(b); return rb.top >= ra.bottom - 1 ? rb.top - ra.bottom : null; };
+    // 제목 위: 제목(또는 그 절)의 앞 형제까지. 앞 형제가 없으면 그릇을 하나씩 올라가되 쪽·카드 경계에서 멈춘다
+    const above = el => { for (let e = el; e && !e.matches(BOUNDARY); e = e.parentElement) { const p = prevUsable(e); if (p) return gapBetween(p, e); } return null; };
+    const below = el => { let n = el.nextElementSibling; while (n && !usable(n)) n = n.nextElementSibling; return n ? gapBetween(el, n) : null; };
+    const heads = main ? [
+      ...[...main.querySelectorAll('.ui-section > .ui-section__header')].filter(usable),
+      ...[...main.querySelectorAll('h2, h3')].filter(h => usable(h) && !h.closest('.ui-card, .ui-section__header, .ui-page-header, .ui-heading-group, .ui-heading-row, .ui-prose, .ui-table, .ui-empty, .ui-alert, header, .ui-band, dl')),
+    ] : [];
+    for (const h of heads) {
+      if (skipFor(h, name)) continue;
+      const down = below(h), up = above(h.matches('.ui-section__header') ? h.parentElement : h);
+      if (down == null || up == null) continue;
+      if (down >= up - TOL) warn(name, h, `제목 아래 ${round(down)}px 가 제목 위 ${round(up)}px 보다 작지 않다`, { below: round(down), above: round(up) });
+    }
+  })();
+
+  const byCategory = {};
+  for (const w of warnings) byCategory[w.category] = (byCategory[w.category] || 0) + 1;
+  return { mode: 'page', width: innerWidth, density: document.documentElement.getAttribute('data-density'), gates: PAGE_GATES, checked, byCategory, skipped: skipped.map(s => ({ judgment: s.judgment, reason: s.reason, selector: selector(s.el) })), warnings };
 }

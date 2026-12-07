@@ -48,6 +48,10 @@
 @media (hover: hover) {
   .ui-toc[data-folded] > .ui-toc__toggle:hover { background: var(--surface-hover); }
 }
+/* 좁은 화면(600px 미만)과 손가락 화면: 접힌 단추가 누를 영역 44px 이다. 읽는 쪽 틀이 좁으면 늘 이 단추가 쪽 머리 아래에 온다 */
+@media (max-width: 599.98px) {
+  .ui-toc[data-folded] > .ui-toc__toggle { min-height: 44px; }
+}
 /* 손가락 화면: 링크 한 줄이 44px(14/20 글자 + 위아래 12px) */
 @media (pointer: coarse) {
   .ui-toc[data-folded] .ui-toc__link { padding-block: var(--space-12); }

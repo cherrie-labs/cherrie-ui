@@ -7,7 +7,7 @@
 
 ## 쓰는 컴포넌트
 
-`AppShell`(상세 칸) · `SidebarNav` · `Breadcrumb` · `Heading` · `Button` · `DataTable`(검색·상태 필터·정렬·쪽 넘김) · `Badge` · `Drawer`(관련 항목 쌓기) · `Section` · `MetadataList` · `InlineConfirm` · `Link`(더 보기).
+`AppShell`(상세 칸) · `Page`(쪽 틀·쪽 머리) · `SidebarNav` · `Breadcrumb` · `Button` · `DataTable`(검색·상태 필터·정렬·쪽 넘김) · `Badge` · `Drawer`(관련 항목 쌓기) · `Section` · `MetadataList` · `InlineConfirm` · `Link`(더 보기).
 
 ## 행동
 
@@ -23,7 +23,8 @@
 
 - 1024px 이상: 사이드바 240px. 768~1023px: 아이콘 막대. 768px 미만: 사이드바가 숨고 메뉴 단추가 서랍을 연다(`AppShell` 규칙).
 - 1024px 이상: 상세 칸(480px)이 목록을 밀어내고 막이 없다. 1024px 미만: 같은 칸이 본문 위에 뜬다.
-- 표는 `ui-table--compact`(칸 세로 6px)다. 데이터를 훑는 화면이라 한 화면에 행을 더 둔다.
+- 사이트 밀도는 `compact`다(`<html data-density="compact">`). 데이터를 훑는 화면이라 표 행이 33px이고, 쪽 위 여백 24·쪽 제목 20/28·동작 단추 32다. 표에 `ui-table--compact`를 따로 달지 않는다.
+- 본문은 `<div class="ui-page" data-width="full">`이다. 앱 틀 본문 안이라 쪽 틀은 여백 없이 배치만 주고, `data-width="full"`이라 넓은 화면에서도 표가 본문 폭 1200에서 멈추지 않는다.
 - 표 폭이 600px보다 좁으면 DataTable이 행을 목록 모양으로 쌓는다. 1행은 주문 번호와 상태·금액, 주문 일시(`data-collapse`)는 숨는다. 관련 항목 서랍은 480px 이하에서 전체 폭이다.
 
 ## 바꿔 쓸 때 지킬 것

@@ -1,0 +1,165 @@
+쪽의 위·아래·좌우 여백과 큰 덩어리 사이 간격을 주는 쪽 틀(`ui-page`)이다. 같은 폴더에 쪽 머리(`ui-page-header`)·띠(`ui-band`)·왼쪽 탐색 틀(`ui-page-shell`)이 있다.
+
+## 언제 쓰나
+
+- 화면 하나의 본문을 감쌀 때 쓴다. 제품 CSS가 `app-main`·`app-page`·`app-band` 같은 감싸개를 두지 않고 이 틀을 쓴다.
+- 쪽 제목·설명·동작 단추를 묶을 때 `ui-page-header`를 쓴다. 화면마다 `ui-heading-group`·`ui-heading-row`를 조립하지 않는다.
+- 랜딩처럼 화면 폭을 가로지르는 구역을 쌓을 때 `ui-band`를 쓴다.
+- 공개 문서처럼 상단 막대 아래 왼쪽에 탐색을 두는 사이트는 `ui-page-shell`을 쓴다. 앱(업무 화면·디자인 시스템 문서)은 `AppShell`을 쓴다.
+
+## 마크업
+
+```html
+<!-- 상단 막대 사이트: 한 열 쪽 -->
+<header class="ui-top-nav">…</header>
+<main class="ui-page">
+  <header class="ui-page-header">…</header>
+  …덩어리 또는 절…
+</main>
+
+<!-- 앱 틀 사이트: 본문 안의 쪽. 여백은 앱 틀 본문이 준다 -->
+<main class="ui-app-shell__main">
+  <div class="ui-page" data-frame="read">
+    <header class="ui-page-header">…</header>
+    <div class="ui-page__body">…절…</div>
+    <aside class="ui-page__aside"><nav class="ui-toc ui-toc--sticky" data-ui="toc">…</nav></aside>
+  </div>
+</main>
+
+<!-- 띠 쪽 -->
+<main class="ui-page" data-frame="bands">
+  <section class="ui-band">…</section>
+  <section class="ui-band ui-band--subtle">…</section>
+</main>
+
+<!-- 왼쪽 탐색이 있는 문서 사이트 -->
+<header class="ui-top-nav ui-top-nav--full">…</header>
+<div class="ui-page-shell">
+  <nav class="ui-page-shell__nav" aria-label="문서 탐색"><div class="ui-sidebar">…</div></nav>
+  <main class="ui-page" data-frame="read">…</main>
+</div>
+```
+
+### 쪽 틀과 겉 틀
+
+`data-frame`은 본문 배치만 뜻한다. 값은 셋이고, 없으면 `content`다. 선택자는 언제나 `.ui-page[data-frame="…"]`처럼 클래스와 함께 쓴다(`DateRangeInput`의 `data-layout`과 섞이지 않게 이름도 다르다).
+
+| `data-frame` | 배치 | 쓰는 쪽 |
+| --- | --- | --- |
+| `content`(기본) | 한 열. 표·격자·카드 줄이 쪽 끝선까지 간다 | 목록·설정·상점·예약, 격자뿐인 목록 쪽 |
+| `read` | 글 본문(`measure` 680)과 옆 칸(`side-width` 240)을 한 묶음으로 시작선에 붙인다. 옆 칸은 본문 오른쪽 끝에서 `gap-aside` 떨어진다 | 문서 글 쪽, 블로그 글, 커뮤니티 글 |
+| `bands` | 화면 폭 띠(`ui-band`)를 쌓는다. 쪽 틀은 여백과 간격을 두지 않는다 | 랜딩 |
+
+겉 틀은 `data-frame`이 아니라 어떤 부품을 쓰느냐로 정한다. `AppShell`(사이드 240 + 위 막대 56), `TopNav --full` + `ui-page-shell`(왼쪽 탐색 240), `TopNav` 셋이다. 그래서 「앱 틀 안의 읽는 쪽」도 적을 수 있다.
+
+- **여백.** `ui-page`는 위 `page-pad-top`, 아래 `page-pad-bottom`, 좌우 `max(page-gutter, (100% − content-max) ÷ 2)`를 준다. 좌우 식은 `Container`·`TopNav` 안쪽·`AppShell` 본문과 같다. 1440px `TopNav` 사이트에서 상표와 쪽 제목이 x=120에서 만난다.
+- **앱 틀 안.** `.ui-app-shell__main > .ui-page`는 여백이 0이다. 앱 틀 본문이 같은 식으로 여백을 이미 준다. 쪽 틀은 배치(`gap-section`, `read` 격자)만 준다.
+- **큰 덩어리 사이.** 쪽 머리 ↔ 첫 덩어리, 절 ↔ 절은 `gap-section`이다. 쪽 머리는 아래 여백을 갖지 않는다. `ui-page__body`도 자식 사이를 `gap-section`으로 둔다.
+- **폭.** `.ui-page[data-width="full"]`은 그 쪽만 `content-max`를 없앤다. 열이 7개 이상인 업무 목록 쪽에 단다. 겉 틀의 막대도 함께 넓어진다. 앱 틀 안에서는 본문과 상단 막대의 좌우 여백이 모두 `page-gutter` 하나가 되고, `TopNav` 사이트에서는 쪽 틀과 같은 부모 아래의 `TopNav` 안쪽 여백이 `page-gutter`가 된다. 그래서 1920px에서도 막대 제목·상표와 쪽 제목이 같은 x에서 시작한다. 사이트 전체가 읽는 사이트면 `<html data-width="read">`를 단다(`content-max`가 `read-max`가 된다).
+- **밀도.** 쪽 여백(`page-pad-*`·`page-gutter`)은 `<html>`과 `.ui-page`의 `data-density`만 따른다. 쪽 안의 상자에 단 `data-density`(섬)는 쪽 여백을 바꾸지 않는다.
+- **폼 폭.** 쪽 틀 안의 한 열 `FormLayout`은 글 끝선(`measure`)에서 멈춘다. 두 열 줄(`__row`)이 섞인 폼도 한 열 폼이다(두 칸이 680 안에 들어간다). 라벨이 왼쪽에 서는 폼(`ui-form-layout--horizontal`), 세 열 줄(`__row--3`)이 있는 폼, 카드 안 폼은 놓인 상자 폭을 그대로 쓴다. 쪽 틀 밖의 폼도 놓인 상자 폭이다.
+- **가로 flex 안.** 쪽 틀은 `inline-size` 컨테이너라 안 내용으로 폭을 정하지 못한다. 그래서 `flex: 1 1 auto`로 남는 폭을 받는다. 제품이 짠 가로 flex 줄(사이드바 + 쪽)에 `ui-page`를 놓아도 0 폭이 되지 않는다. 세로 flex 줄(바닥글을 아래로 미는 `body`) 안에서는 쪽 틀이 남는 높이를 받아 바닥글이 화면 아래에 붙는다.
+
+### 읽는 쪽(`read`)
+
+| | 1440px `AppShell` | 1200px `AppShell` | 1440px `TopNav` |
+| --- | --- | --- | --- |
+| 쪽 제목 x | 272 | 272 | 120 |
+| 본문 | 272~952(680) | 272~880(608) | 120~800 |
+| 옆 칸 | 1000~1240 | 928~1168 | 848~1088 |
+
+- 쪽 안쪽 폭이 896px(본문 최소 608 + `gap-aside` 48 + 옆 칸 240) 이상이면 옆 칸을 둔다. 본문은 608~680 사이에서 남는 폭을 갖는다. 1200px 화면의 `AppShell` 본문은 안쪽 896이라 본문이 608이다.
+- 896px보다 좁으면 옆 칸이 쪽 머리 바로 아래, 본문 위로 온다. 옆 칸 안의 `TableOfContents`는 접힌 한 줄이 된다. 접힘은 `ui-page` 컨테이너 쿼리가 정하고, 목차 스크립트는 쪽 틀의 폭이 바뀔 때 그 결과(옆 칸의 `--_folded`)를 읽는다.
+- 옆 칸은 쪽 머리와 본문 두 줄을 함께 차지한다. 목차가 쪽 머리 높이에서 시작해 본문 끝까지 따라온다. 목차가 쪽 머리와 본문을 합친 것보다 길면 남는 높이는 본문 줄이 받는다. 쪽 머리와 본문 사이는 그대로 `gap-section`이다.
+- 본문은 `ui-page__body` 하나에 담는다. 절을 쪽 틀에 바로 넣으면 첫 절이 본문 줄이 되어, 목차가 길 때 첫 절과 둘째 절 사이가 벌어진다. 앱 틀 안에서는 목차가 본문 위 여백(`page-pad-top`) 높이에 멈추고, 목차의 스크롤 상자는 앱 틀 본문이다.
+- 묶음을 가운데에 놓지 않는다. 옆 칸이 없는 쪽도 본문 x가 같다.
+- 끝선은 하나다. 글·표·코드 상자·그림이 모두 본문 오른쪽 끝에서 멈춘다. 옆 칸으로 튀어나오는 덩어리는 없다.
+- `read` 안에서는 글자 역할 셋을 다시 선언한다(`tokens.css`). 쪽 머리 설명(`copy-lead`)이 본문(`copy-prose`) 크기가 되고, `regular`의 표 칸(`copy-cell`)은 `body` 14/22, 절 제목(`heading-section`)은 읽는 글 h2(`heading-prose-2`)가 된다.
+
+### PageHeader
+
+쪽 머리(`ui-page-header`)는 자리 넷이다. 1·3·4는 선택이다.
+
+```html
+<header class="ui-page-header">
+  <nav class="ui-breadcrumb" aria-label="경로">…</nav>        <!-- 1. 경로, 또는 <p class="ui-page-header__label">분류</p> -->
+  <div class="ui-page-header__row">                          <!-- 2. 제목 줄 -->
+    <h1 class="ui-page-header__title">주문</h1>
+    <span class="ui-badge">…</span>
+    <div class="ui-page-header__actions">…단추…</div>
+  </div>
+  <p class="ui-page-header__desc">…</p>                      <!-- 3. 설명 -->
+  <div class="ui-page-header__meta">…</div>                  <!-- 4. 메타 줄 또는 쪽 사이 탭 -->
+</header>
+```
+
+| 자리 | 내용 | 간격 |
+| --- | --- | --- |
+| 1 | 경로(`Breadcrumb`) 또는 제목에 없는 정보를 담은 작은 라벨(`__label`, 날짜·분류). 둘 중 하나만 둔다 | 아래로 `gap-item` |
+| 2 | 제목(`__title`, `heading-page`) + 배지, 오른쪽 끝에 동작 단추(`__actions`) | 제목 ↔ 배지 ↔ 동작 `gap-item`. 줄 높이는 제목 줄 높이다 |
+| 3 | 설명(`__desc`, `copy-lead`, 색 `text-2`, 최대 폭 `measure`) | 제목에서 `gap-tight` |
+| 4 | 메타 줄(`__meta`, 글쓴이·날짜) 또는 쪽 사이 탭 | 위로 `gap-group` |
+
+| | `compact` | `regular` | `spacious` |
+| --- | --- | --- | --- |
+| 쪽 위 여백(`page-pad-top`) | 24 | 32 | 48 |
+| 제목 | 20/28 | 26/32 | 36/44 |
+| 설명 | 14/22 | 14/22(`read` 안 16/26) | 17/28 |
+| 제목 ↔ 설명 | 4 | 4 | 8 |
+| 동작 단추 높이 | 32 | 40 | 40 |
+| 동작 단추 자리 | 제목 줄 오른쪽 끝 | 제목 줄 오른쪽 끝 | 설명 아래 줄 |
+| 쪽 머리 ↔ 첫 덩어리(`gap-section`) | 24 | 32 | 48 |
+
+- 제목 줄의 동작 단추가 제목 줄보다 높으면(`regular` 40 > 32) 위아래로 음수 여백을 줘 줄 높이를 늘리지 않는다. 그래서 제목 ↔ 설명은 동작 단추가 있든 없든 위 표의 값이다.
+- 동작을 설명 아래 줄에 두려면 `__actions`를 제목 줄 밖, 설명 뒤에 둔다(`spacious` 쪽 머리, 띠 제목 묶음). 위로 `gap-group` 떨어진다.
+- 쪽 머리 폭이 520px보다 좁으면 제목 줄을 풀어 동작 단추만 설명 아래 줄로 보낸다. 제목과 배지는 한 줄에 남는다.
+- 600px 미만에서 `compact`의 제목은 `regular`와 같은 24/32다(`heading-page`의 좁은 폭 값).
+- 제목 태그는 쪽의 제목 단계에 맞춘다. 앱 틀 상단 막대에 이미 `h1`(`ui-app-shell__title`)이 있으면 쪽 머리 제목은 `h2`다. 글자 모양은 태그가 아니라 `__title`이 정한다.
+
+### Band
+
+- `ui-band`는 화면 폭 전체를 쓰는 가로 구역이다. 안쪽 위아래 여백은 `band-pad`(`compact` 48 · `regular` 64 · `spacious` 96, 768px 미만 32·48·64)다. 좌우는 쪽 틀과 같은 식이라 띠 안의 내용이 `content-max` 안에 놓인다.
+- 띠 제목 묶음은 `ui-page-header`를 쓴다. 제목이 `heading-page`(`spacious` 36)라 띠 소개 문단(`copy-lead`, `spacious` 17)과 2배 넘게 차이 난다. 띠 제목 묶음 ↔ 띠 내용은 `gap-section`이다.
+- **바탕이 같은 띠가 이어지면 둘째 띠의 위 여백을 접는다.** 내용 사이가 `band-pad` 한 번이다. 바탕이 바뀌는 띠(`ui-band--subtle`, 바탕 `bg-subtle`)에서만 위아래 여백을 모두 둔다.
+- 띠 제목은 왼쪽 정렬이 기본이다. 가운데 정렬은 히어로나 마지막 가입 띠 하나에만 쓴다.
+
+### Page shell
+
+- `ui-page-shell`은 `TopNav --full` 아래에 왼쪽 탐색(`__nav`, `side-width` 240)과 쪽 틀을 놓는다. 탐색은 상단 막대 아래에 붙어 따라오고(`top: bar`), 길면 탐색 안에서 스크롤한다.
+- 탐색 바탕은 `AppShell` 사이드와 같은 `bg-side`다. 현재 위치는 흰 면 + 옅은 그림자 + 1px 고리, hover는 `bg-side-hover`다.
+- 탐색 항목 글자가 상단 막대 상표와 같은 x(`page-gutter`, `regular` 32)에서 시작한다. 1440px에서 쪽 제목은 x=272다(탐색 240 + 쪽 여백 32).
+- 768px 미만에서는 탐색이 서랍으로 간다. 탐색 칸을 숨기고, 상단 막대 메뉴 단추(`ui-top-nav__toggle`, `data-ui-open="서랍 id"`)가 여는 왼쪽 서랍(`Drawer`, `ui-drawer--left`)에 같은 `ui-sidebar` 나무를 넣는다. `AppShell`의 좁은 폭 탐색과 같은 모양이다. 이 경계는 화면 폭(`@media`)이다.
+
+### ActionBar와 쪽 끝
+
+- 768px 미만에서 쪽 틀의 마지막 자식인 `ActionBar`는 쪽의 아래 여백(`page-pad-bottom`)과 좌우 여백(`page-gutter`)만큼 음수 여백을 쓴다. 줄이 화면 가장자리까지 닿고, 끝까지 내리면 바닥글 윗선에 붙는다. 390px 견본에서 막대 아래 끝과 바닥글 윗선이 같은 y다(`tools/capture/test-page-frame.mjs`).
+- 앱 틀 본문 안의 쪽 틀은 아래 여백이 없다. 그 안의 마지막 `ActionBar`는 앱 틀 본문의 여백만큼 낸다(`ActionBar` README).
+
+## 좁은 폭
+
+- 768px 미만에서 쪽 좌우 여백은 세 밀도 모두 16, 위·아래는 `page-pad-top-narrow`·`page-pad-bottom-narrow`다. 앱 틀 안에서는 앱 틀 폭(767px 이하)으로 바꿔 끼운다.
+- 600px 미만에서 쪽 안의 표 감싸개·카드 목록·한 면 요약 묶음은 쪽 여백만큼 밖으로 나가 화면 끝까지 붙는다. 행 글자가 쪽 제목과 같은 x=16에서 시작한다.
+- `read` 쪽은 쪽 안쪽 폭 896px 미만에서 한 열이 된다(위 「읽는 쪽」).
+
+## 움직임
+
+없다.
+
+## 소비자가 주는 것
+
+- 쪽 머리의 제목·설명·동작, 본문 덩어리, 읽는 쪽의 옆 칸 내용(목차·요약).
+- 쪽 제목 단계(`h1`·`h2`). 앱 틀 상단 막대에 `h1`이 있으면 쪽 머리는 `h2`다.
+- 사이트 밀도(`<html data-density>`)와 폭 속성(`data-width`).
+
+## 해야 할 것
+
+- 한 쪽에 `ui-page` 하나만 둔다. 쪽 틀 안에 쪽 틀을 겹치지 않는다.
+- 절 제목과 그 아래 표·미리보기를 한 `Section` 안에 둔다. 절 제목 아래 간격(`gap-block`)이 절 위 간격(`gap-section`)보다 작아야 제목이 아래 내용에 붙어 읽힌다.
+- 열이 7개 이상인 업무 목록 쪽은 `data-width="full"`을 단다.
+
+## 하지 말 것
+
+- 제품 CSS로 쪽 틀의 여백이나 `--page-gutter`·`--page-pad-*`를 다시 선언하지 않는다. 여백을 바꿔야 하면 사이트 밀도를 고른다(`scripts/check_spacing.py`가 샘플에서 실패로 잡는다).
+- `read` 묶음을 가운데에 놓지 않는다. 목록 쪽에서 글 쪽으로 넘어갈 때 쪽 제목의 시작선이 옮겨 간다.
+- 옆 칸으로 튀어나오는 넓은 덩어리를 두지 않는다. 넓은 표는 자기 상자 안에서 가로로 스크롤한다(`ui-table-wrap`).
+- 쪽 머리 1번 자리에 경로와 분류 라벨을 함께 두지 않는다. 둘 중 하나만 둔다.

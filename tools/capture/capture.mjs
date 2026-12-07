@@ -6,7 +6,8 @@ import http from 'node:http';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
-import { audit, auditLayout } from './audit.mjs';
+import { audit, auditLayout, auditPage, PAGE_GATES } from './audit.mjs';
+import { loadLayoutTokens, bundleClasses } from './layout-tokens.mjs';
 import { eagerImagesInit, loadImages } from './images.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -58,13 +59,12 @@ const widths = (options.widths || '1200,700,390').split(',').map(w => Number(w.t
 if (!widths.length || widths.some(w => !Number.isInteger(w) || w < 320)) throw new Error('--widths 는 320 이상 정수를 쉼표로 잇는다: ' + options.widths);
 const conditions = widths.flatMap(width => ['light', 'dark'].map(theme => ({ width, theme, id: `${theme}-${width}` })));
 const report = { version: 1, startedAt: now.toISOString(), root, output: out, compare, conditions, components: names, samples: Object.fromEntries(names.filter(n => samples.has(n)).map(n => [n, samples.get(n)])), captures: [], notes: ['정지 화면만 검사하며 닫힌 메뉴·대화상자와 상호작용 이후 상태는 열지 않습니다.', '배경 이미지·그라데이션·겹친 형제 요소·가상 요소의 글자는 대비 계산에서 완전히 재현하지 못합니다. unsupported 항목과 캡처를 함께 확인하세요.', '반복 애니메이션은 끄지 않으며 2초 뒤의 프레임을 찍습니다. 픽셀 비교는 글꼴·브라우저·시간 의존 콘텐츠의 영향도 받습니다.'] };
-// Read source tokens once; the fallback supports isolated fixture repositories.
-let layoutTokens = { controlHeights: [32,40,48], spacing: [0,2,4,6,8,10,12,16,20,24,32,40,48,64] };
-try {
-  const tokens = JSON.parse(await fs.readFile(path.join(root,'tokens.json'),'utf8'));
-  layoutTokens = { controlHeights: tokens.size.tokens.filter(t=>/^control-/.test(t.name)).map(t=>parseFloat(t.value)), spacing: tokens.spacing.tokens.map(t=>parseFloat(t.value)) };
-} catch (error) { if (error.code !== 'ENOENT') throw error; }
+// 간격·조작 높이 눈금은 tokens.json 에서만 읽는다(layout-tokens.mjs). auditLayout·auditPage 가 같은 목록을 쓴다
+const layoutTokens = await loadLayoutTokens(root);
+// 쪽 단위 검사(auditPage): 샘플 사이트의 밝음 1200·700·390. 지금은 모두 경고다. gates 아홉은 샘플을 옮긴 뒤 실패로 올린다
+report.page = { conditions: ['light-1200', 'light-700', 'light-390'], gates: PAGE_GATES, warnings: 0, gateWarnings: 0, byCategory: {}, bySite: {}, skipped: 0, checkedCaptures: 0 };
 report.layout = { strict: !!options.layoutStrict, conditions: ['light-1200: all five checks', 'light-390: control-height only'], tokens: layoutTokens, warnings: 0, byCategory: {}, checkedCaptures: 0, textMethod: 'Range.getClientRects() first visual line; multi-line list body group box; native input content-box approximation', scope: 'pv-* layout branches excluded; nested ui-* component starts a fresh scope', notes: ['닫힌 상태와 상호작용 뒤 상태는 검사하지 않습니다.', '텍스트 Range 상자는 글꼴 메트릭 상자이며 실제 잉크 윤곽과 다를 수 있습니다.', 'calc/auto 및 토큰에서 1px 차이는 눈금 밖(계산) 후보로 분류합니다. 원인 확정은 CSS 확인이 필요합니다.'] };
+const pageOptions = { spacing: layoutTokens.spacing, classes: [] };
 let browser, context, server;
 const files = new Map();
 try {
@@ -75,6 +75,7 @@ try {
     const target = path.join(temporary,path.basename(relative));
     await fs.writeFile(target,bytes); files.set('/'+relative,target);
     report.resources[relative] = { sha256: createHash('sha256').update(bytes).digest('hex'), bytes: bytes.length };
+    if (relative === 'components/bundle.css') pageOptions.classes = bundleClasses(bytes.toString('utf8'));
   }
   for (const name of names.filter(n => !samples.has(n))) {
     const preview = await fs.readFile(path.join(root, 'components', name, 'preview.html'), 'utf8');
@@ -144,6 +145,8 @@ try {
         item.audit = await page.evaluate(audit);
         // 간격·정렬은 밝음 1200(다섯 판정)과 밝음 390(조작 높이만)에서만 잰다. 다른 폭은 화면 검사만 한다
         if (job.theme === 'light' && (job.width === 1200 || job.width === 390)) item.layout = await page.evaluate(auditLayout, { ...layoutTokens, heightOnly: job.width === 390 });
+        // 쪽 단위 검사는 샘플 사이트의 밝음 1200·700·390 에서만 잰다(탐침을 잠깐 넣었다 지운다. 찍기 전에 끝난다)
+        if (sample && job.theme === 'light' && [1200, 700, 390].includes(job.width)) item.page = await page.evaluate(auditPage, pageOptions);
         // 아주 긴 쪽(Catalog 390 은 약 27,000px)은 Chrome 이 한 장으로 못 찍을 때가 있다. 전체 실행 중 부하가 클 때는 19,000px 쪽도 가끔 실패한다.
         // 1초 쉬고 한 번 더 찍고, 그래도 안 되면 위 12,000px, 다시 안 되면 6,000px 만 찍고 표시한다.
         // 검사(audit·layout)는 이미 쪽 전체 DOM 에서 끝났으므로 그림만 잘린다.
@@ -195,7 +198,7 @@ try {
       if (options.layoutStrict && item.layout?.warnings.length) item.failures.push('layout');
       item.passed = !item.failures.length;
       report.captures.push(item);
-      console.log(`${report.captures.length}/${names.length * conditions.length} ${job.name} ${job.id}: ${item.passed ? 'PASS' : item.failures.join(', ')}${item.comparison?.changed ? ' 바뀜' : ''}${item.layout?.warnings.length ? ' · 간격/정렬 경고 '+item.layout.warnings.length : ''}`);
+      console.log(`${report.captures.length}/${names.length * conditions.length} ${job.name} ${job.id}: ${item.passed ? 'PASS' : item.failures.join(', ')}${item.comparison?.changed ? ' 바뀜' : ''}${item.layout?.warnings.length ? ' · 간격/정렬 경고 '+item.layout.warnings.length : ''}${item.page?.warnings.length ? ' · 쪽 경고 '+item.page.warnings.length : ''}`);
     }
   }
   await Promise.all(Array.from({ length: jobs }, run));
@@ -230,6 +233,20 @@ function sourceHints(w) {
   const authored = [...(w.authored||[]), ...(w.values||[]).flatMap(v=>v.authored||[])];
   return [...new Map(authored.flatMap(a=>sourceRules.get(normalizeRule(a.rule))||[]).map(s=>[s.file+':'+s.line,s])).values()];
 }
+for (const c of report.captures) if (c.page) {
+  report.page.checkedCaptures++;
+  report.page.warnings += c.page.warnings.length;
+  report.page.skipped += c.page.skipped.length;
+  const part = (samples.get(c.component)?.url || '').split('/')[3] || c.component;
+  const site = part.endsWith('.html') ? 'portal' : part;
+  const bySite = report.page.bySite[site] ||= { warnings: 0, gateWarnings: 0, byCategory: {} };
+  for (const w of c.page.warnings) {
+    report.page.byCategory[w.category] = (report.page.byCategory[w.category] || 0) + 1;
+    bySite.byCategory[w.category] = (bySite.byCategory[w.category] || 0) + 1;
+    bySite.warnings++;
+    if (w.gate) { report.page.gateWarnings++; bySite.gateWarnings++; }
+  }
+}
 for (const c of report.captures) if (c.layout) {
   report.layout.checkedCaptures++;
   report.layout.warnings += c.layout.warnings.length;
@@ -263,11 +280,12 @@ for (const c of report.captures) if (c.layout?.warnings.length) {
 }
 await fs.writeFile(path.join(out, 'report.json'), JSON.stringify(report, null, 2) + '\n');
 function layoutHTML(c) {
-  if (!c.layout) return '';
-  if (!c.layout.warnings.length) return '<p>간격·정렬 경고 0</p>';
-  return `<details><summary>간격·정렬 경고 ${c.layout.warnings.length}</summary><p><a href="${escape(c.layout.annotated)}">빨간 상자 전체 캡처</a></p><ol>${c.layout.warnings.map(w=>`<li><strong>${escape(w.category)}</strong> · ${escape(w.message)}<br><code>${escape(w.classes || w.selector)}</code> · <a href="${escape(w.crop)}" target="_blank">빨간 상자로 확대</a><details><summary>확대 캡처 보기</summary><iframe loading="lazy" title="${escape(w.category+' '+w.classes)}" src="${escape(w.crop)}" width="100%" height="220"></iframe></details><details><summary>위치·실측값</summary><pre>${escape(JSON.stringify(w,null,2))}</pre></details></li>`).join('')}</ol></details>`;
+  const pageHTML = !c.page ? '' : !c.page.warnings.length ? '<p>쪽 경고 0</p>' : `<details><summary>쪽 경고 ${c.page.warnings.length}(관문 ${c.page.warnings.filter(w=>w.gate).length})</summary><ol>${c.page.warnings.map(w=>`<li><strong>${escape(w.category)}</strong>${w.gate?' · 관문':''} · ${escape(w.message)}<br><code>${escape(w.selector)}</code></li>`).join('')}</ol></details>`;
+  if (!c.layout) return pageHTML;
+  if (!c.layout.warnings.length) return '<p>간격·정렬 경고 0</p>' + pageHTML;
+  return pageHTML + `<details><summary>간격·정렬 경고 ${c.layout.warnings.length}</summary><p><a href="${escape(c.layout.annotated)}">빨간 상자 전체 캡처</a></p><ol>${c.layout.warnings.map(w=>`<li><strong>${escape(w.category)}</strong> · ${escape(w.message)}<br><code>${escape(w.classes || w.selector)}</code> · <a href="${escape(w.crop)}" target="_blank">빨간 상자로 확대</a><details><summary>확대 캡처 보기</summary><iframe loading="lazy" title="${escape(w.category+' '+w.classes)}" src="${escape(w.crop)}" width="100%" height="220"></iframe></details><details><summary>위치·실측값</summary><pre>${escape(JSON.stringify(w,null,2))}</pre></details></li>`).join('')}</ol></details>`;
 }
 const cards = names.map(name => `<section><h2>${escape(name)}</h2>${samples.has(name) ? `<p><code>${escape(samples.get(name).url)}</code> ${escape(samples.get(name).note)}</p>` : ''}<div class="grid">${report.captures.filter(c=>c.component===name).map(c=>`<article class="${c.passed?'pass':'fail'}"><h3>${escape(c.condition)} · ${c.passed?'통과':'실패'}</h3><p>${escape(c.failures.join(', '))}${c.comparison ? c.comparison.error ? ' · 비교 불가' : ` · ${c.comparison.percent.toFixed(3)}% ${c.comparison.changed?'바뀜':'동일 범위'}` : ''}</p><a href="${escape(c.image)}"><img loading="lazy" src="${escape(c.image)}" alt="${escape(name+' '+c.condition)}"></a>${layoutHTML(c)}<details><summary>검사 상세</summary><pre>${escape(JSON.stringify({failures:c.failures,consoleErrors:c.consoleErrors,pageErrors:c.pageErrors,captureError:c.captureError,audit:c.audit,layout:c.layout,comparison:c.comparison,networkFailures:c.networkFailures},null,2))}</pre></details></article>`).join('')}</div></section>`).join('');
-await fs.writeFile(path.join(out,'index.html'), `<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Armatura 화면 캡처 검사</title><style>body{margin:24px;font:14px/1.5 system-ui;background:#eee;color:#222}section{margin:32px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}article{padding:12px;background:white;border:2px solid #398044;min-width:0}.fail{border-color:#b42318}h3,p{margin:4px 0 8px}img{display:block;width:100%;max-height:500px;object-fit:contain;object-position:top;background:#ddd}pre{overflow:auto;max-height:500px;font-size:12px}@media(max-width:600px){body{margin:8px}.grid{gap:6px}article{padding:6px}}</style><h1>Armatura 화면 캡처 검사</h1><p>${escape(report.startedAt)} · Chrome ${escape(report.browser)} · 전체 ${report.summary.total}, 통과 ${report.summary.passed}, 실패 ${report.summary.failed}, 바뀜 ${report.summary.changed} · 간격·정렬 경고 ${report.layout.warnings}${report.layout.strict?' (실패 판정)':' (참고)'}</p><p><a href="report.json">report.json</a> · 각 행의 왼쪽은 밝음, 오른쪽은 어두움입니다. 첫 행은 1200px, 둘째 행은 390px입니다.</p><ul>${report.notes.map(n=>`<li>${escape(n)}</li>`).join('')}</ul>${cards}</html>`);
-console.log(JSON.stringify({ output: out, ...report.summary, layout: report.layout }, null, 2));
+await fs.writeFile(path.join(out,'index.html'), `<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Armatura 화면 캡처 검사</title><style>body{margin:24px;font:14px/1.5 system-ui;background:#eee;color:#222}section{margin:32px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}article{padding:12px;background:white;border:2px solid #398044;min-width:0}.fail{border-color:#b42318}h3,p{margin:4px 0 8px}img{display:block;width:100%;max-height:500px;object-fit:contain;object-position:top;background:#ddd}pre{overflow:auto;max-height:500px;font-size:12px}@media(max-width:600px){body{margin:8px}.grid{gap:6px}article{padding:6px}}</style><h1>Armatura 화면 캡처 검사</h1><p>${escape(report.startedAt)} · Chrome ${escape(report.browser)} · 전체 ${report.summary.total}, 통과 ${report.summary.passed}, 실패 ${report.summary.failed}, 바뀜 ${report.summary.changed} · 간격·정렬 경고 ${report.layout.warnings}${report.layout.strict?' (실패 판정)':' (참고)'} · 쪽 경고 ${report.page.warnings}(관문 ${report.page.gateWarnings}, 참고)</p><p><a href="report.json">report.json</a> · 각 행의 왼쪽은 밝음, 오른쪽은 어두움입니다. 첫 행은 1200px, 둘째 행은 390px입니다.</p><ul>${report.notes.map(n=>`<li>${escape(n)}</li>`).join('')}</ul>${cards}</html>`);
+console.log(JSON.stringify({ output: out, ...report.summary, layout: report.layout, page: { warnings: report.page.warnings, gateWarnings: report.page.gateWarnings, byCategory: report.page.byCategory, bySite: Object.fromEntries(Object.entries(report.page.bySite).map(([k,v])=>[k,{ warnings: v.warnings, gateWarnings: v.gateWarnings }])) } }, null, 2));
 process.exitCode = report.summary.failed ? 1 : 0;

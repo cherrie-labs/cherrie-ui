@@ -24,6 +24,7 @@
 - 선택 항목은 label 안에 `<span class="ui-field__opt">(선택)</span>`을 둔다.
 - 아이콘이 붙은 칸은 `ui-input-wrap` 안에 아이콘 SVG를 먼저, `ui-input`을 뒤에 둔다.
 - 작은 칸은 `ui-input--sm`, 읽기 전용은 `readonly` 속성이다.
+- 값 길이가 정해진 칸은 칸 폭을 값에 맞춘다. 우편번호·연도·수량처럼 짧은 값은 `ui-field--short`(`field-short` 120), 전화번호·이름처럼 중간 값은 `ui-field--medium`(`field-medium` 240)을 묶음에 단다. 라벨·도움말·오류 문장은 묶음 폭을 그대로 쓴다. 놓인 상자가 더 좁으면 상자 폭에서 멈춘다.
 
 ## 행동
 

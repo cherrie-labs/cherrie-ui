@@ -8,7 +8,7 @@
 
 ## 쓰는 컴포넌트
 
-`Container`(읽는 폭) · `Breadcrumb` · `Heading` · `FormLayout`(묶음·두 칸 행·제출 줄·오류 요약) · `TextField` · `Select` · `Checkbox` · `Alert` · `Button` · `Toast`.
+`Page`(쪽 틀·쪽 머리) · `Breadcrumb` · `FormLayout`(묶음·두 칸 행·제출 줄·오류 요약) · `TextField` · `Select` · `Checkbox` · `Alert` · `Button` · `Toast`.
 
 ## 행동
 
@@ -18,6 +18,7 @@
 
 ## 반응형
 
+- 쪽 틀 안의 폼은 글 끝선 `measure`(680)에서 멈춘다. 쪽 제목과 폼은 쪽 시작선에 붙고, 연락처 칸은 `ui-field--medium`(240)이다.
 - 폼 상자 폭이 480px 미만이면 두 칸 행이 한 칸씩 쌓이고 제출 줄 단추가 폭을 나눠 갖는다(`FormLayout` 규칙).
 - 하단 고정은 이 견본의 미리보기 `<style>`에 있는 `position: sticky; bottom: 0`(`.pv-sticky`)이다. 제품에 옮길 때 같은 규칙을 제품 층에 둔다. 스크롤 상자 안에서 쓰면 그 상자 아래에 붙고, 페이지가 스크롤하면 화면 아래에 붙는다.
 

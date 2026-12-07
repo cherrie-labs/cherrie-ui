@@ -1,5 +1,9 @@
 /* Field (TextField · Select 공통 틀) */
 .ui-field { display: grid; gap: var(--gap-tight); min-width: 0; }
+/* 내용이 짧은 칸: 입력 칸 자리만 줄인다. 이름표·도움말·오류는 폼 폭을 그대로 쓴다.
+   --short(field-short 120): 우편번호·수량·연도. --medium(field-medium 240): 전화번호·날짜·금액. 이름·주소·제목은 변형 없이 폼 폭을 다 쓴다 */
+.ui-field--short > :not(.ui-field__label, .ui-field__help, .ui-field__error, .ui-field__count) { width: 100%; max-width: var(--field-short); }
+.ui-field--medium > :not(.ui-field__label, .ui-field__help, .ui-field__error, .ui-field__count) { width: 100%; max-width: var(--field-medium); }
 .ui-field__label { font: var(--type-label); color: var(--text); }
 .ui-field__label .ui-field__opt { font-weight: 400; color: var(--text-3); margin-left: var(--space-4); }
 .ui-field__help { font: var(--type-body-sm); color: var(--text-3); text-wrap: pretty; }
