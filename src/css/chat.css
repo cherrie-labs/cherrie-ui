@@ -96,7 +96,7 @@
 .ui-composer__stop { display: none; }
 .ui-composer[data-state="streaming"] .ui-composer__send { display: none; }
 .ui-composer[data-state="streaming"] .ui-composer__stop { display: inline-flex; }
-.ui-composer[aria-disabled="true"] { background: var(--surface-sunken); border-color: var(--border); }
+.ui-composer[aria-disabled="true"] { background: var(--control-disabled); border-color: var(--border); }
 .ui-composer[aria-disabled="true"] .ui-composer__input { color: var(--text-disabled); cursor: not-allowed; }
 
 /* ── ChatPanel — 오른쪽 아래 떠 있는 대화창과 여는 단추 ── */

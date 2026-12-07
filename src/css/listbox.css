@@ -54,8 +54,8 @@
 .ui-multi-select__control:has(.ui-multi-select__input:focus-visible),
 .ui-tag-input__control:has(.ui-tag-input__input:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .ui-combobox__control:has(input[aria-invalid="true"]), .ui-multi-select__control:has(input[aria-invalid="true"]), .ui-tag-input__control:has(input[aria-invalid="true"]) { border-color: var(--danger); }
-.ui-combobox__control:has(input[readonly]), .ui-multi-select__control:has(input[readonly]), .ui-tag-input__control:has(input[readonly]) { background: var(--surface-sunken); border-color: var(--border); cursor: default; }
-.ui-combobox__control:has(input:disabled), .ui-multi-select__control:has(input:disabled), .ui-tag-input__control:has(input:disabled) { background: var(--surface-sunken); color: var(--text-disabled); border-color: var(--border); cursor: not-allowed; }
+.ui-combobox__control:has(input[readonly]), .ui-multi-select__control:has(input[readonly]), .ui-tag-input__control:has(input[readonly]) { background: var(--control-disabled); border-color: var(--border); cursor: default; }
+.ui-combobox__control:has(input:disabled), .ui-multi-select__control:has(input:disabled), .ui-tag-input__control:has(input:disabled) { background: var(--control-disabled); color: var(--text-disabled); border-color: var(--border); cursor: not-allowed; }
 
 .ui-combobox__input, .ui-multi-select__input, .ui-tag-input__input {
   flex: 1; min-width: 0; height: 24px; margin: 0; padding: 0; border: 0; outline: 0; background: transparent; color: inherit;

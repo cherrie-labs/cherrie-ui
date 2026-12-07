@@ -58,7 +58,7 @@
 
 - 글자를 켜짐에 따라 바꾸지 않는다(「켜기」↔「끄기」). `aria-pressed`가 이미 뜻을 말한다.
 - 한 번 누르고 끝나는 동작에 쓰지 않는다.
-- 꺼짐을 `opacity`로 만들지 않는다. `disabled`가 `surface-sunken`과 `text-disabled`를 입힌다.
+- 꺼짐을 `opacity`로 만들지 않는다. `disabled`는 바탕 없이 `text-disabled` 글자만 입힌다. 회색 바탕을 두면 켜짐(`accent-soft`)과 같은 회색이라 꺼진 칸이 켜진 칸처럼 보인다. 테두리 변형은 테두리를 옅은 `border`로 낮춰 칸 모양을 남긴다. 켜진 채 꺼진 단추는 켜짐 바탕(`accent-soft`)을 남기고 글자만 `text-disabled`로 낮춘다(테두리 변형은 `border-strong`). 바탕까지 지우면 켜진 꺼진 단추와 꺼진 꺼진 단추가 같아 보여 지금 값을 알 수 없다.
 
 ```html
 <div class="ui-cluster ui-cluster--8">

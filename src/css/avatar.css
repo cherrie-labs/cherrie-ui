@@ -15,7 +15,8 @@
 .ui-avatar__status--busy { background: var(--danger); }
 .ui-avatar__status--away { background: var(--warning); }
 .ui-avatar-stack { display: inline-flex; }
-.ui-avatar-stack .ui-avatar { box-shadow: 0 0 0 2px var(--surface); }
+/* 겹친 얼굴은 바깥 2px 면색 고리로 떼고, 안쪽 1px border 선으로 얼굴 테두리를 그린다. 밝은 테마의 얼굴(accent-soft)은 흰 고리와 1.12:1 뿐이라 고리만으로는 얼굴이 한 덩어리로 붙어 보였다 */
+.ui-avatar-stack .ui-avatar { box-shadow: 0 0 0 2px var(--surface), inset 0 0 0 1px var(--border); }
 .ui-avatar-stack .ui-avatar + .ui-avatar { margin-left: calc(var(--_s) * -0.25); }
 /* 사진이 아니라 아이콘(익명·탈퇴)이 들어가면 아바타 크기의 60% 로 줄인다 */
 .ui-avatar > .ui-icon, .ui-avatar > svg { width: 60%; height: 60%; }

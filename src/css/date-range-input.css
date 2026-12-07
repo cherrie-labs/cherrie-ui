@@ -28,9 +28,9 @@
 .ui-date-range-input__sep + .ui-date-range-input__field { margin-inline-end: auto; }
 .ui-date-range-input__clear, .ui-date-range-input__open { flex: none; }
 .ui-date-range-input__clear[hidden] { display: none; }
-.ui-date-range-input__box[data-disabled] { background: var(--surface-sunken); border-color: var(--border); }
+.ui-date-range-input__box[data-disabled] { background: var(--control-disabled); border-color: var(--border); }
 .ui-date-range-input__box[data-disabled] .ui-date-range-input__field { color: var(--text-disabled); }
-.ui-date-range-input__box[data-readonly] { background: var(--surface-sunken); border-color: var(--border); }
+.ui-date-range-input__box[data-readonly] { background: var(--control-disabled); border-color: var(--border); }
 
 .ui-popover.ui-date-range-input__pop { width: max-content; display: grid; gap: var(--space-12); padding: var(--space-16); }
 .ui-date-range-input__presets { display: flex; flex-wrap: wrap; gap: var(--space-4); }

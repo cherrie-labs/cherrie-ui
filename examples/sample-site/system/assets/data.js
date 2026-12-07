@@ -102,17 +102,17 @@ window.SystemData = {
   {
    "name": "neutral-100",
    "group": "palette-neutral",
-   "usage": "원시 회색. 화면 코드에서 직접 쓰지 않고 의미 토큰이 가리킨다. 밝은 테마의 `surface-sunken`·`surface-hover`.",
+   "usage": "원시 회색. 화면 코드에서 직접 쓰지 않고 의미 토큰이 가리킨다. 밝은 테마의 `surface-sunken`·`surface-hover`·`accent-soft`. 흰 바탕과 1.12:1 로, 고른 칸·움푹한 칸이 흰 면과 상태 면 대비 하한(1.1:1)을 넘는다(97.2%는 1.08:1 이라 고른 칩·꺼진 칸이 흰 면과 거의 같아 보였다).",
    "summary": "",
    "themed": false,
    "values": {
     "light": {
-     "raw": "oklch(97.2% 0.003 260)",
-     "resolved": "oklch(97.2% 0.003 260)"
+     "raw": "oklch(96% 0.003 260)",
+     "resolved": "oklch(96% 0.003 260)"
     },
     "dark": {
-     "raw": "oklch(97.2% 0.003 260)",
-     "resolved": "oklch(97.2% 0.003 260)"
+     "raw": "oklch(96% 0.003 260)",
+     "resolved": "oklch(96% 0.003 260)"
     }
    },
    "contrast": []
@@ -534,7 +534,7 @@ window.SystemData = {
   {
    "name": "bg-side",
    "group": "surface",
-   "usage": "앱 틀 사이드 영역 바탕. 본문 `bg`와 선 없이 면으로 가른다. 밝은 테마는 흰 본문보다 어둡고(1.10:1), 어두운 테마는 본문보다 살짝 밝다(1.04:1). 그 위 글자는 `text`·`text-2`·`text-3`, 고른 항목은 `surface`에 `shadow-xs`.",
+   "usage": "앱 틀 사이드 영역 바탕. 본문 `bg`와 선 없이 면으로 가른다. 밝은 테마는 흰 본문보다 어둡고(1.10:1), 어두운 테마는 본문보다 밝다(`neutral-900`, 1.12:1 — 18.5%일 때는 1.04:1 이라 사이드와 본문이 한 면으로 보였다). 그 위 글자는 `text`·`text-2`·`text-3`, 지금 항목은 `surface-raised`(밝은 테마 흰 면, 어두운 테마 `neutral-800`으로 옆 띠와 1.23:1)에 `shadow-sm`과 1px `border` 고리.",
    "summary": "",
    "themed": true,
    "values": {
@@ -543,8 +543,8 @@ window.SystemData = {
      "resolved": "oklch(96.6% 0.004 260)"
     },
     "dark": {
-     "raw": "oklch(18.5% 0.011 260)",
-     "resolved": "oklch(18.5% 0.011 260)"
+     "raw": "{neutral-900}",
+     "resolved": "oklch(22% 0.012 260)"
     }
    },
    "contrast": []
@@ -552,7 +552,7 @@ window.SystemData = {
   {
    "name": "bg-side-hover",
    "group": "surface",
-   "usage": "`bg-side` 위 메뉴 항목에 포인터가 올라갔을 때의 바탕. `surface-hover`는 회색 사이드 위에서 거의 안 보여 따로 둔다. `bg-side`와 1.10:1 로 갈리고, `text-2`가 밝은 테마 8.97, 어두운 테마 11.04로 4.5:1 을 넘는다.",
+   "usage": "`bg-side` 위 메뉴 항목에 포인터가 올라갔을 때의 바탕. `surface-hover`는 회색 사이드 위에서 거의 안 보여 따로 둔다. `bg-side`와 밝은 테마 1.10, 어두운 테마 1.07(`neutral-850`)로 갈리고 글자도 `text`로 올라간다. `text-2`가 밝은 테마 8.97, 어두운 테마 10.6으로 4.5:1 을 넘는다. 지금 항목 알약(`surface-raised`)보다 옅어야 한다 — 어두운 테마에서 hover 를 26%로 두면 알약(당시 `surface` 24.5%)보다 밝아져 마우스를 올린 항목이 지금 항목보다 눈에 띄었다(`check_contrast`의 SIDE_ORDER).",
    "summary": "",
    "themed": true,
    "values": {
@@ -561,8 +561,8 @@ window.SystemData = {
      "resolved": "oklch(93.5% 0.005 260)"
     },
     "dark": {
-     "raw": "oklch(23% 0.012 260)",
-     "resolved": "oklch(23% 0.012 260)"
+     "raw": "{neutral-850}",
+     "resolved": "oklch(24.5% 0.014 260)"
     }
    },
    "contrast": []
@@ -606,13 +606,13 @@ window.SystemData = {
   {
    "name": "surface-sunken",
    "group": "surface",
-   "usage": "움푹한 면(코드 블록·읽기 전용 칸·스켈레톤·꺼진 스위치 바탕). 그 위 글자는 `text`·`text-2`.",
+   "usage": "움푹한 면(코드 블록·꺼진 스위치 바탕). 꺼진·읽기 전용 입력 칸은 `control-disabled`, 스켈레톤은 `surface-skeleton`. 그 위 글자는 `text`·`text-2`.",
    "summary": "",
    "themed": true,
    "values": {
     "light": {
      "raw": "{neutral-100}",
-     "resolved": "oklch(97.2% 0.003 260)"
+     "resolved": "oklch(96% 0.003 260)"
     },
     "dark": {
      "raw": "{neutral-900}",
@@ -630,7 +630,7 @@ window.SystemData = {
    "values": {
     "light": {
      "raw": "{neutral-100}",
-     "resolved": "oklch(97.2% 0.003 260)"
+     "resolved": "oklch(96% 0.003 260)"
     },
     "dark": {
      "raw": "oklch(33% 0.014 260)",
@@ -732,7 +732,7 @@ window.SystemData = {
   {
    "name": "control-track",
    "group": "control",
-   "usage": "조작 요소의 빈 바탕: 슬라이더·진행 막대의 비어 있는 트랙, 꺼진 스위치 바탕, 스켈레톤 블록. `bg`·`surface` 위에서 1.5:1 안팎으로 보인다(어두운 테마에서 `surface-sunken`은 바탕과 거의 같아 쓰지 않는다).",
+   "usage": "조작 요소의 빈 바탕: 슬라이더·진행 막대의 비어 있는 트랙, 꺼진 스위치 바탕. `bg`·`surface` 위에서 1.5:1 안팎으로 보인다(어두운 테마에서 `surface-sunken`은 바탕과 거의 같아 쓰지 않는다).",
    "summary": "조작 요소의 빈 바탕(빈 트랙·꺼진 스위치·스켈레톤). 어두운 테마에서 `surface-sunken`은 바탕과 거의 같아 쓰지 않는다.",
    "themed": true,
    "values": {
@@ -821,14 +821,14 @@ window.SystemData = {
     {
      "on": "surface-sunken",
      "need": 3,
-     "light": 3.23,
+     "light": 3.11,
      "dark": 4.04
     },
     {
      "on": "bg-side",
      "need": 3,
      "light": 3.17,
-     "dark": 4.35
+     "dark": 4.04
     }
    ]
   },
@@ -846,6 +846,42 @@ window.SystemData = {
     "dark": {
      "raw": "{neutral-700}",
      "resolved": "oklch(42% 0.012 260)"
+    }
+   },
+   "contrast": []
+  },
+  {
+   "name": "control-disabled",
+   "group": "control",
+   "usage": "꺼지거나 읽기 전용인 입력 칸의 바탕: 입력 칸·선택 상자·여러 개 고르기·태그 입력·숫자 입력·OTP 칸·기간 입력·메시지 입력. 보통 칸(`surface`)과 두 테마 모두 1.1:1 이상 갈린다(밝은 테마 1.12, 어두운 테마는 한 단계 깊은 `neutral-950`으로 1.20). 어두운 테마의 `surface-sunken`(22%)은 `surface`(24.5%)와 1.07:1 이라 꺼진 칸이 보통 칸과 같아 보여 따로 둔다. 칸 안 태그는 `surface` 바탕으로 띄운다.",
+   "summary": "꺼지거나 읽기 전용인 입력 칸의 바탕. 보통 칸(`surface`)과 두 테마 모두 1.1:1 이상 갈린다.",
+   "themed": true,
+   "values": {
+    "light": {
+     "raw": "{neutral-100}",
+     "resolved": "oklch(96% 0.003 260)"
+    },
+    "dark": {
+     "raw": "{neutral-950}",
+     "resolved": "oklch(16% 0.01 260)"
+    }
+   },
+   "contrast": []
+  },
+  {
+   "name": "surface-skeleton",
+   "group": "surface",
+   "usage": "불러오는 동안의 자리 표시(Skeleton) 덩어리. 두 테마 모두 `border`와 같은 회색 단계다(밝은 `neutral-200`, 어두운 `neutral-750`). `bg`·`surface`·`surface-raised` 위에서 1.1:1 이상 보이되 내용보다 튀지 않는다(어두운 테마 `surface` 위 1.49, 대화상자·서랍의 `surface-raised` 위 1.30). 한 단계 낮은 `neutral-800`은 `surface-raised`와 같은 값이라 대화상자 안에서 사라지고, `control-track`(42%)은 `surface` 위 1.92:1 로 밝은 테마(1.25)보다 훨씬 튀어 쓰지 않는다.",
+   "summary": "불러오는 동안의 자리 표시 덩어리. 바탕 위에서 보이되 내용보다 튀지 않는다.",
+   "themed": true,
+   "values": {
+    "light": {
+     "raw": "{neutral-200}",
+     "resolved": "oklch(92.5% 0.004 260)"
+    },
+    "dark": {
+     "raw": "{neutral-750}",
+     "resolved": "oklch(36% 0.013 260)"
     }
    },
    "contrast": []
@@ -883,13 +919,13 @@ window.SystemData = {
      "on": "bg-side",
      "need": 4.5,
      "light": 15.69,
-     "dark": 17.9
+     "dark": 16.63
     },
     {
      "on": "bg-side-hover",
      "need": 4.5,
      "light": 14.3,
-     "dark": 16.22
+     "dark": 15.59
     },
     {
      "on": "surface",
@@ -906,19 +942,19 @@ window.SystemData = {
     {
      "on": "surface-sunken",
      "need": 4.5,
-     "light": 15.97,
+     "light": 15.41,
      "dark": 16.63
     },
     {
      "on": "surface-hover",
      "need": 4.5,
-     "light": 15.97,
+     "light": 15.41,
      "dark": 11.73
     },
     {
      "on": "accent-soft",
      "need": 4.5,
-     "light": 15.97,
+     "light": 15.41,
      "dark": 13.56
     }
    ]
@@ -956,13 +992,13 @@ window.SystemData = {
      "on": "bg-side",
      "need": 4.5,
      "light": 9.84,
-     "dark": 12.18
+     "dark": 11.31
     },
     {
      "on": "bg-side-hover",
      "need": 4.5,
      "light": 8.97,
-     "dark": 11.04
+     "dark": 10.6
     },
     {
      "on": "surface",
@@ -979,19 +1015,19 @@ window.SystemData = {
     {
      "on": "surface-sunken",
      "need": 4.5,
-     "light": 10.02,
+     "light": 9.67,
      "dark": 11.31
     },
     {
      "on": "surface-hover",
      "need": 4.5,
-     "light": 10.02,
+     "light": 9.67,
      "dark": 7.98
     },
     {
      "on": "surface-sunken",
      "need": 4.5,
-     "light": 10.02,
+     "light": 9.67,
      "dark": 11.31
     }
    ]
@@ -1029,13 +1065,13 @@ window.SystemData = {
      "on": "bg-side",
      "need": 4.5,
      "light": 5.21,
-     "dark": 7.52
+     "dark": 6.98
     },
     {
      "on": "bg-side-hover",
      "need": 4.5,
      "light": 4.75,
-     "dark": 6.81
+     "dark": 6.55
     },
     {
      "on": "surface",
@@ -1052,13 +1088,13 @@ window.SystemData = {
     {
      "on": "surface-sunken",
      "need": 4.5,
-     "light": 5.3,
+     "light": 5.12,
      "dark": 6.98
     },
     {
      "on": "surface-hover",
      "need": 4.5,
-     "light": 5.3,
+     "light": 5.12,
      "dark": 4.93
     }
    ]
@@ -1151,7 +1187,7 @@ window.SystemData = {
      "on": "bg-side",
      "need": 3,
      "light": 15.69,
-     "dark": 17.9
+     "dark": 16.63
     },
     {
      "on": "surface",
@@ -1168,7 +1204,7 @@ window.SystemData = {
     {
      "on": "surface-sunken",
      "need": 3,
-     "light": 15.97,
+     "light": 15.41,
      "dark": 16.63
     }
    ]
@@ -1218,7 +1254,7 @@ window.SystemData = {
    "values": {
     "light": {
      "raw": "{neutral-100}",
-     "resolved": "oklch(97.2% 0.003 260)"
+     "resolved": "oklch(96% 0.003 260)"
     },
     "dark": {
      "raw": "{neutral-800}",
@@ -1283,13 +1319,13 @@ window.SystemData = {
     {
      "on": "accent-soft",
      "need": 4.5,
-     "light": 15.97,
+     "light": 15.41,
      "dark": 13.56
     },
     {
      "on": "accent-soft",
      "need": 4.5,
-     "light": 15.97,
+     "light": 15.41,
      "dark": 13.56
     }
    ]
@@ -1377,13 +1413,13 @@ window.SystemData = {
      "on": "bg-side",
      "need": 3,
      "light": 15.69,
-     "dark": 17.9
+     "dark": 16.63
     },
     {
      "on": "bg-side-hover",
      "need": 3,
      "light": 14.3,
-     "dark": 16.22
+     "dark": 15.59
     },
     {
      "on": "surface",
@@ -1400,13 +1436,13 @@ window.SystemData = {
     {
      "on": "surface-sunken",
      "need": 3,
-     "light": 15.97,
+     "light": 15.41,
      "dark": 16.63
     },
     {
      "on": "surface-hover",
      "need": 3,
-     "light": 15.97,
+     "light": 15.41,
      "dark": 11.73
     }
    ]
@@ -1449,13 +1485,13 @@ window.SystemData = {
     {
      "on": "surface-sunken",
      "need": 3,
-     "light": 3.44,
+     "light": 3.32,
      "dark": 4.64
     },
     {
      "on": "accent-soft",
      "need": 3,
-     "light": 3.44,
+     "light": 3.32,
      "dark": 3.78
     }
    ]
@@ -2493,7 +2529,7 @@ window.SystemData = {
    "values": {
     "light": {
      "raw": "{surface-sunken}",
-     "resolved": "oklch(97.2% 0.003 260)"
+     "resolved": "oklch(96% 0.003 260)"
     },
     "dark": {
      "raw": "{neutral-900}",
@@ -2522,7 +2558,7 @@ window.SystemData = {
     {
      "on": "code-bg",
      "need": 4.5,
-     "light": 15.97,
+     "light": 15.41,
      "dark": 16.63
     },
     {
@@ -2565,7 +2601,7 @@ window.SystemData = {
     {
      "on": "code-bg",
      "need": 4.5,
-     "light": 5.53,
+     "light": 5.34,
      "dark": 6.48
     },
     {
@@ -2608,7 +2644,7 @@ window.SystemData = {
     {
      "on": "code-bg",
      "need": 4.5,
-     "light": 6.55,
+     "light": 6.32,
      "dark": 8.33
     },
     {
@@ -2651,7 +2687,7 @@ window.SystemData = {
     {
      "on": "code-bg",
      "need": 4.5,
-     "light": 6.01,
+     "light": 5.8,
      "dark": 9.7
     },
     {
@@ -2694,7 +2730,7 @@ window.SystemData = {
     {
      "on": "code-bg",
      "need": 4.5,
-     "light": 5.82,
+     "light": 5.62,
      "dark": 9.04
     },
     {
@@ -2737,7 +2773,7 @@ window.SystemData = {
     {
      "on": "code-bg",
      "need": 4.5,
-     "light": 6.38,
+     "light": 6.16,
      "dark": 8.7
     },
     {
@@ -2780,7 +2816,7 @@ window.SystemData = {
     {
      "on": "code-bg",
      "need": 4.5,
-     "light": 6.06,
+     "light": 5.85,
      "dark": 9.6
     },
     {
@@ -12538,7 +12574,7 @@ window.SystemData = {
    {
     "name": "surface-sunken",
     "kind": "색",
-    "hint": "움푹한 면(코드 블록·읽기 전용 칸·스켈레톤·꺼진 스위치 바탕).",
+    "hint": "움푹한 면(코드 블록·꺼진 스위치 바탕).",
     "href": "foundations-color.html#token-surface-sunken"
    },
    {
@@ -12606,6 +12642,18 @@ window.SystemData = {
     "kind": "색",
     "hint": "세그먼트 컨트롤처럼 같은 틀 안에서 고른 칸의 바탕.",
     "href": "foundations-color.html#token-control-selected"
+   },
+   {
+    "name": "control-disabled",
+    "kind": "색",
+    "hint": "꺼지거나 읽기 전용인 입력 칸의 바탕. 보통 칸(`surface`)과 두 테마 모두 1.1:1 이상 갈린다.",
+    "href": "foundations-color.html#token-control-disabled"
+   },
+   {
+    "name": "surface-skeleton",
+    "kind": "색",
+    "hint": "불러오는 동안의 자리 표시 덩어리. 바탕 위에서 보이되 내용보다 튀지 않는다.",
+    "href": "foundations-color.html#token-surface-skeleton"
    },
    {
     "name": "text",
@@ -20417,6 +20465,59 @@ window.SystemData = {
              "text": "**캡처 판정 여섯:** 모든 캡처에서 「떠 있는 층과 기준」(열린 `Armatura.float` 층이 기준 요소를 덮거나, 기준과 가로로 겹치지 않는 칸에 뜨거나, 화면 왼쪽·오른쪽 끝에 붙음 → `float-anchor` 실패), 「대화상자 발이 본문을 덮음」(스크롤 없는 대화상자에서 발 위 끝이 앞 형제 아래 끝보다 위 → `foot-cover` 실패), 「켜진 아이콘 칠 면적」(켜진 토글의 `fill` 아이콘이 잉크 상자의 75% 초과 → `filled-icon` 실패), 「ui-* 안 기본 링크 색」(`rgb(0,0,238)`·`rgb(85,26,139)` → `link-color` 실패), 「프로그램 포커스 링」(`tabindex=\"-1\"` 포커스 자리에 윤곽 → `program-focus-ring` 실패)을 본다. 샘플 쪽 관문 「390px 수렴」은 600px 미만에서 좁은 폭 `display`(31px)보다 큰 글자도 잡는다. 시험은 `tools/capture/test-audit-marks.mjs`."
             }
            ]
+          }
+         ]
+        },
+        {
+         "t": "table",
+         "head": [
+          "원시 회색 `neutral-100`을 97.2%에서 96%로 내렸다. 밝은 테마의 `surface-sunken`·`surface-hover`·`accent-soft`가 흰 면과 1.08:1에서 1.12:1이 된다. 고른 칩·눌린 토글·고른 행·꺼진 칸이 흰 면과 거의 같아 보였다",
+          "할 일이 없다. 제품이 `neutral-100` 값을 직접 적어 둔 곳이 있으면 토큰으로 바꾼다"
+         ],
+         "rows": [
+          [
+           "어두운 테마 `bg-side`를 18.5%에서 `neutral-900`(22%)으로, `bg-side-hover`를 23%에서 `neutral-850`(24.5%)으로 올렸다. 옆 띠와 본문이 1.04:1이라 한 면으로 보였다(이제 1.12:1). 사이드바 지금 항목 알약은 `surface`에서 `surface-raised`(밝은 테마는 같은 흰 면, 어두운 테마 `neutral-800`)로 바꿔 옆 띠와 1.23:1로 띄우고 hover보다 강하게 했다",
+           "제품 CSS가 사이드바 지금 항목을 `surface`로 덮어 칠했으면 `surface-raised`로 바꾼다. 어두운 테마에서 `surface`는 옆 띠와 1.07:1이라 hover보다 약해 보인다"
+          ],
+          [
+           "새 토큰 `control-disabled`(꺼진·읽기 전용 입력 칸 바탕, 밝은 `neutral-100`·어두운 `neutral-950`)와 `surface-skeleton`(스켈레톤 덩어리, 밝은 `neutral-200`·어두운 `neutral-750`, 두 테마 모두 `border`와 같은 단계)을 더했다. 입력·선택 상자·태그 입력·여러 개 고르기·숫자·OTP·기간 입력·메시지 입력의 꺼짐·읽기 전용 바탕이 `surface-sunken`에서 `control-disabled`로, `Skeleton`이 `control-track`에서 `surface-skeleton`으로 바뀌었다",
+           "제품 CSS가 꺼진 칸을 `surface-sunken`으로 칠했으면 `control-disabled`로 바꾼다. 어두운 테마에서 `surface-sunken`은 보통 칸(`surface`)과 1.07:1 이라 꺼진 칸이 보통 칸과 같아 보인다"
+          ],
+          [
+           "꺼진 토글 단추(`ui-toggle-button:disabled`)가 회색 바탕을 잃고 글자색(`text-disabled`)만 낮춘다. 테두리 변형은 테두리를 `border`로 낮춘다. 꺼진 칸이 켜진 칸(`accent-soft`)과 같은 회색이라 켜진 것처럼 보였다. 켜진 채 꺼진 단추(`aria-pressed=\"true\"`·`aria-checked=\"true\"` + `disabled`)는 켜짐 바탕을 남기고 글자만 낮춘다(테두리 변형은 `border-strong`). 전에는 꺼짐 규칙이 이겨 켜지지 않은 꺼진 단추와 같아 보였다",
+           "할 일이 없다"
+          ],
+          [
+           "탭 안 중립 개수 원의 바탕이 `surface-sunken`에서 `surface-hover`로 바뀌었다(밝은 테마는 같은 `neutral-100`). 어두운 테마 카드 안 탭에서 원이 카드 면과 1.07:1 이라 사라졌다. 분할 탭(`ui-tabs--segmented`)에서 고르지 않은 탭의 개수 원은 `surface-pressed`다. 틀(`surface-sunken`)과 같은 값이라 원이 사라지고 숫자만 떴다",
+           "할 일이 없다"
+          ]
+         ]
+        }
+       ],
+       "count": 6
+      },
+      {
+       "title": "새로 생긴 것",
+       "id": "next-3",
+       "blocks": [
+        {
+         "t": "ul",
+         "items": [
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**상태 면 대비 검사:** `tools/capture/capture.mjs`가 모든 폭·두 테마에서 고른·지금·눌린 요소, 꺼지거나 읽기 전용인 입력 칸, 그 안 태그·배지의 바탕이 이웃 면과 1.1:1 이상인지 잰다(1px 고리가 있으면 통과, 꺼진 칸의 테두리는 고리로 치지 않는다). 미달이면 실패(`state-surface`)다. `scripts/check_contrast.py`도 같은 하한으로 토큰 짝 여덟(`control-selected`/`surface-sunken`, `accent-soft`/`bg`·`surface`, `control-disabled`/`surface`, `bg-side`/`bg`, `surface-skeleton`/`bg`·`surface`·`surface-raised`, `surface-raised`/`bg-side`, `surface-hover`/`bg`·`surface`·`surface-raised`, `surface-pressed`/`surface-sunken`)을 잰다. 같은 목록 안 상태 세기 순서도 본다: 사이드바 지금 알약이 hover 바탕보다 옆 띠와 덜 갈리면 실패다(`check_contrast`의 `SIDE_ORDER`, 캡처의 「지금과 hover 순서」). 중립 개수 원이 놓인 면과 같은 회색이어도 실패다(「개수 원」). 켜진 채 꺼진 형제는 「꺼짐과 고름」에서 뺀다. 시험은 `tools/capture/test-state-surface.mjs`."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**어두운 테마 상태 구별:** 분할 탭(`ui-tabs--segmented`)의 고른 알약이 `surface` 대신 `SegmentedControl`과 같은 `control-selected`다(어두운 테마 틀과 1.07:1 → 2.04:1). 휴대폰 메뉴(`MobileNav`)의 현재 쪽에 1px `border` 고리를 더했다(어두운 테마 `accent-soft`가 메뉴 면 `surface-raised`와 같다). 꺼진·읽기 전용 `TagInput`·`MultiSelect` 칸 안 태그는 바탕을 지우지 않고 흰 면(`surface`)으로 띄운다. 고른 행·지금 행 위 중립 배지는 흰 면(밝은 테마)에 1px `border` 고리다. 겹친 아바타 묶음(`ui-avatar-stack`)의 얼굴에 안쪽 1px `border` 선을 더해, 밝은 테마에서 흰 고리만으로는 붙어 보이던 얼굴을 가른다."
+            }
+           ]
           },
           {
            "blocks": [
@@ -22384,7 +22485,7 @@ window.SystemData = {
           "blocks": [
            {
             "t": "p",
-            "text": "바탕은 흰색 한 장이 기본이다. 페이지 `bg`, 카드·표·입력 칸 `surface`, 대화상자·메뉴처럼 뜨는 것 `surface-raised`, 움푹한 자리(코드·읽기 전용 칸·스켈레톤) `surface-sunken`. 넓은 면에 색을 깔지 않는다."
+            "text": "바탕은 흰색 한 장이 기본이다. 페이지 `bg`, 카드·표·입력 칸 `surface`, 대화상자·메뉴처럼 뜨는 것 `surface-raised`, 움푹한 자리(코드 블록·꺼진 스위치) `surface-sunken`. 꺼지거나 읽기 전용인 입력 칸은 `control-disabled`, 스켈레톤은 `surface-skeleton`이다. 넓은 면에 색을 깔지 않는다."
            }
           ]
          },
@@ -22392,7 +22493,7 @@ window.SystemData = {
           "blocks": [
            {
             "t": "p",
-            "text": "앱 틀(`AppShell`)의 사이드 영역만 회색 `bg-side`다. 본문은 흰 `bg` 그대로이고, 두 영역 사이에 선을 긋지 않는다. 사이드에서 지금 있는 메뉴 항목은 흰 면(`surface`)에 `shadow-xs`와 1px `border` 고리를 둔다. 회색 사이드 위의 hover 바탕은 `bg-side-hover`다(`surface-hover`는 회색 위에서 거의 보이지 않는다). 사이드바를 앱 틀 밖에 따로 쓰거나 휴대폰 서랍 안에 둘 때는 지금 항목이 회색 `accent-soft` 바탕이다. 서랍 면이 흰 `surface-raised`라 흰 면 강조가 보이지 않기 때문이다."
+            "text": "앱 틀(`AppShell`)의 사이드 영역만 회색 `bg-side`다. 본문은 흰 `bg` 그대로이고, 두 영역 사이에 선을 긋지 않는다. 사이드에서 지금 있는 메뉴 항목은 뜬 면(`surface-raised`, 밝은 테마는 흰 면)에 `shadow-sm`과 1px `border` 고리를 둔다. 회색 사이드 위의 hover 바탕은 `bg-side-hover`다(`surface-hover`는 회색 위에서 거의 보이지 않는다). 지금 항목은 hover보다 옆 띠와 더 갈려야 한다. 어두운 테마에서는 알약 `neutral-800`(옆 띠와 1.23:1), hover `neutral-850`(1.07:1)이다(`check_contrast`의 상태 순서 검사). 사이드바를 앱 틀 밖에 따로 쓰거나 휴대폰 서랍 안에 둘 때는 지금 항목이 회색 `accent-soft` 바탕이다. 서랍 면이 흰 `surface-raised`라 흰 면 강조가 보이지 않기 때문이다."
            }
           ]
          },
@@ -24022,7 +24123,15 @@ window.SystemData = {
           "blocks": [
            {
             "t": "p",
-            "text": "꺼짐은 `surface-sunken` 바탕과 `text-disabled` 글자다. 흐리게(opacity) 만들지 않는다."
+            "text": "꺼짐은 `text-disabled` 글자로 알린다. 흐리게(opacity) 만들지 않는다. 입력 칸(입력·선택 상자·태그 입력·숫자·OTP·기간)은 `control-disabled` 바탕을 더하고, 칸 안 태그는 흰 면(`surface`)으로 띄워 모양을 남긴다. 토글 단추는 바탕 없이 글자색만 낮춘다 — 회색 바탕을 두면 고른 칸(`accent-soft`)과 같은 회색이라 꺼짐이 고름처럼 보인다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**상태 면은 놓인 면과 1.1:1 이상이다(두 테마 모두).** 고른 알약·눌린 토글·지금 항목·꺼진 칸·옆 띠처럼 면으로 상태를 보이는 자리는 바탕 대비가 1.1:1 이상이거나 1px 고리(`border`)를 둔다. 어두운 테마에서 `surface`와 `surface-sunken`은 1.07:1 이라 이 둘만으로 고름·꺼짐을 가를 수 없다. `scripts/check_contrast.py`가 토큰 짝을, 캡처 검사의 「상태 면 대비」가 그린 화면을 잰다."
            }
           ]
          },
@@ -24613,7 +24722,7 @@ window.SystemData = {
      "name": "bg-side",
      "kind": "color",
      "var": "bg-side",
-     "usage": "앱 틀 사이드 영역 바탕. 본문 `bg`와 선 없이 면으로 가른다. 밝은 테마는 흰 본문보다 어둡고(1.10:1), 어두운 테마는 본문보다 살짝 밝다(1.04:1). 그 위 글자는 `text`·`text-2`·`text-3`, 고른 항목은 `surface`에 `shadow-xs`.",
+     "usage": "앱 틀 사이드 영역 바탕. 본문 `bg`와 선 없이 면으로 가른다. 밝은 테마는 흰 본문보다 어둡고(1.10:1), 어두운 테마는 본문보다 밝다(`neutral-900`, 1.12:1 — 18.5%일 때는 1.04:1 이라 사이드와 본문이 한 면으로 보였다). 그 위 글자는 `text`·`text-2`·`text-3`, 지금 항목은 `surface-raised`(밝은 테마 흰 면, 어두운 테마 `neutral-800`으로 옆 띠와 1.23:1)에 `shadow-sm`과 1px `border` 고리.",
      "release": "판 2",
      "releaseId": "v2",
      "line": "토큰",
@@ -24629,7 +24738,7 @@ window.SystemData = {
      "name": "bg-side-hover",
      "kind": "color",
      "var": "bg-side-hover",
-     "usage": "`bg-side` 위 메뉴 항목에 포인터가 올라갔을 때의 바탕. `surface-hover`는 회색 사이드 위에서 거의 안 보여 따로 둔다. `bg-side`와 1.10:1 로 갈리고, `text-2`가 밝은 테마 8.97, 어두운 테마 11.04로 4.5:1 을 넘는다.",
+     "usage": "`bg-side` 위 메뉴 항목에 포인터가 올라갔을 때의 바탕. `surface-hover`는 회색 사이드 위에서 거의 안 보여 따로 둔다. `bg-side`와 밝은 테마 1.10, 어두운 테마 1.07(`neutral-850`)로 갈리고 글자도 `text`로 올라간다. `text-2`가 밝은 테마 8.97, 어두운 테마 10.6으로 4.5:1 을 넘는다. 지금 항목 알약(`surface-raised`)보다 옅어야 한다 — 어두운 테마에서 hover 를 26%로 두면 알약(당시 `surface` 24.5%)보다 밝아져 마우스를 올린 항목이 지금 항목보다 눈에 띄었다(`check_contrast`의 SIDE_ORDER).",
      "release": "판 2",
      "releaseId": "v2",
      "line": "토큰",
@@ -26600,14 +26709,14 @@ window.SystemData = {
         "on": "bg-side",
         "need": 4.5,
         "light": 15.69,
-        "dark": 17.9
+        "dark": 16.63
        },
        {
         "fg": "text",
         "on": "bg-side-hover",
         "need": 4.5,
         "light": 14.3,
-        "dark": 16.22
+        "dark": 15.59
        },
        {
         "fg": "text",
@@ -26627,14 +26736,14 @@ window.SystemData = {
         "fg": "text",
         "on": "surface-sunken",
         "need": 4.5,
-        "light": 15.97,
+        "light": 15.41,
         "dark": 16.63
        },
        {
         "fg": "text",
         "on": "surface-hover",
         "need": 4.5,
-        "light": 15.97,
+        "light": 15.41,
         "dark": 11.73
        },
        {
@@ -26656,14 +26765,14 @@ window.SystemData = {
         "on": "bg-side",
         "need": 4.5,
         "light": 9.84,
-        "dark": 12.18
+        "dark": 11.31
        },
        {
         "fg": "text-2",
         "on": "bg-side-hover",
         "need": 4.5,
         "light": 8.97,
-        "dark": 11.04
+        "dark": 10.6
        },
        {
         "fg": "text-2",
@@ -26683,14 +26792,14 @@ window.SystemData = {
         "fg": "text-2",
         "on": "surface-sunken",
         "need": 4.5,
-        "light": 10.02,
+        "light": 9.67,
         "dark": 11.31
        },
        {
         "fg": "text-2",
         "on": "surface-hover",
         "need": 4.5,
-        "light": 10.02,
+        "light": 9.67,
         "dark": 7.98
        },
        {
@@ -26712,14 +26821,14 @@ window.SystemData = {
         "on": "bg-side",
         "need": 4.5,
         "light": 5.21,
-        "dark": 7.52
+        "dark": 6.98
        },
        {
         "fg": "text-3",
         "on": "bg-side-hover",
         "need": 4.5,
         "light": 4.75,
-        "dark": 6.81
+        "dark": 6.55
        },
        {
         "fg": "text-3",
@@ -26739,21 +26848,21 @@ window.SystemData = {
         "fg": "text-3",
         "on": "surface-sunken",
         "need": 4.5,
-        "light": 5.3,
+        "light": 5.12,
         "dark": 6.98
        },
        {
         "fg": "text-3",
         "on": "surface-hover",
         "need": 4.5,
-        "light": 5.3,
+        "light": 5.12,
         "dark": 4.93
        },
        {
         "fg": "text",
         "on": "accent-soft",
         "need": 4.5,
-        "light": 15.97,
+        "light": 15.41,
         "dark": 13.56
        },
        {
@@ -26781,7 +26890,7 @@ window.SystemData = {
         "fg": "accent-text",
         "on": "accent-soft",
         "need": 4.5,
-        "light": 15.97,
+        "light": 15.41,
         "dark": 13.56
        },
        {
@@ -26837,14 +26946,14 @@ window.SystemData = {
         "fg": "accent-text",
         "on": "accent-soft",
         "need": 4.5,
-        "light": 15.97,
+        "light": 15.41,
         "dark": 13.56
        },
        {
         "fg": "text-2",
         "on": "surface-sunken",
         "need": 4.5,
-        "light": 10.02,
+        "light": 9.67,
         "dark": 11.31
        },
        {
@@ -26907,14 +27016,14 @@ window.SystemData = {
         "fg": "key",
         "on": "surface-sunken",
         "need": 3,
-        "light": 3.44,
+        "light": 3.32,
         "dark": 4.64
        },
        {
         "fg": "key",
         "on": "accent-soft",
         "need": 3,
-        "light": 3.44,
+        "light": 3.32,
         "dark": 3.78
        },
        {
@@ -26950,21 +27059,21 @@ window.SystemData = {
         "on": "bg-side",
         "need": 3,
         "light": 15.69,
-        "dark": 17.9
+        "dark": 16.63
        },
        {
         "fg": "accent",
         "on": "bg-side",
         "need": 3,
         "light": 15.69,
-        "dark": 17.9
+        "dark": 16.63
        },
        {
         "fg": "focus-ring",
         "on": "bg-side-hover",
         "need": 3,
         "light": 14.3,
-        "dark": 16.22
+        "dark": 15.59
        },
        {
         "fg": "focus-ring",
@@ -26998,21 +27107,21 @@ window.SystemData = {
         "fg": "focus-ring",
         "on": "surface-sunken",
         "need": 3,
-        "light": 15.97,
+        "light": 15.41,
         "dark": 16.63
        },
        {
         "fg": "accent",
         "on": "surface-sunken",
         "need": 3,
-        "light": 15.97,
+        "light": 15.41,
         "dark": 16.63
        },
        {
         "fg": "focus-ring",
         "on": "surface-hover",
         "need": 3,
-        "light": 15.97,
+        "light": 15.41,
         "dark": 11.73
        },
        {
@@ -27040,7 +27149,7 @@ window.SystemData = {
         "fg": "check-border",
         "on": "surface-sunken",
         "need": 3,
-        "light": 3.23,
+        "light": 3.11,
         "dark": 4.04
        },
        {
@@ -27048,7 +27157,7 @@ window.SystemData = {
         "on": "bg-side",
         "need": 3,
         "light": 3.17,
-        "dark": 4.35
+        "dark": 4.04
        },
        {
         "fg": "check-mark",
@@ -27236,7 +27345,7 @@ window.SystemData = {
         "fg": "code-text",
         "on": "code-bg",
         "need": 4.5,
-        "light": 15.97,
+        "light": 15.41,
         "dark": 16.63
        },
        {
@@ -27264,7 +27373,7 @@ window.SystemData = {
         "fg": "code-comment",
         "on": "code-bg",
         "need": 4.5,
-        "light": 5.53,
+        "light": 5.34,
         "dark": 6.48
        },
        {
@@ -27292,7 +27401,7 @@ window.SystemData = {
         "fg": "code-keyword",
         "on": "code-bg",
         "need": 4.5,
-        "light": 6.55,
+        "light": 6.32,
         "dark": 8.33
        },
        {
@@ -27320,7 +27429,7 @@ window.SystemData = {
         "fg": "code-string",
         "on": "code-bg",
         "need": 4.5,
-        "light": 6.01,
+        "light": 5.8,
         "dark": 9.7
        },
        {
@@ -27348,7 +27457,7 @@ window.SystemData = {
         "fg": "code-number",
         "on": "code-bg",
         "need": 4.5,
-        "light": 5.82,
+        "light": 5.62,
         "dark": 9.04
        },
        {
@@ -27376,7 +27485,7 @@ window.SystemData = {
         "fg": "code-function",
         "on": "code-bg",
         "need": 4.5,
-        "light": 6.38,
+        "light": 6.16,
         "dark": 8.7
        },
        {
@@ -27404,7 +27513,7 @@ window.SystemData = {
         "fg": "code-type",
         "on": "code-bg",
         "need": 4.5,
-        "light": 6.06,
+        "light": 5.85,
         "dark": 9.6
        },
        {
@@ -27454,14 +27563,14 @@ window.SystemData = {
         "on": "bg-side",
         "need": 4.5,
         "light": 15.69,
-        "dark": 17.9
+        "dark": 16.63
        },
        {
         "fg": "text",
         "on": "bg-side-hover",
         "need": 4.5,
         "light": 14.3,
-        "dark": 16.22
+        "dark": 15.59
        },
        {
         "fg": "text",
@@ -27481,14 +27590,14 @@ window.SystemData = {
         "fg": "text",
         "on": "surface-sunken",
         "need": 4.5,
-        "light": 15.97,
+        "light": 15.41,
         "dark": 16.63
        },
        {
         "fg": "text",
         "on": "surface-hover",
         "need": 4.5,
-        "light": 15.97,
+        "light": 15.41,
         "dark": 11.73
        },
        {
@@ -27510,14 +27619,14 @@ window.SystemData = {
         "on": "bg-side",
         "need": 4.5,
         "light": 9.84,
-        "dark": 12.18
+        "dark": 11.31
        },
        {
         "fg": "text-2",
         "on": "bg-side-hover",
         "need": 4.5,
         "light": 8.97,
-        "dark": 11.04
+        "dark": 10.6
        },
        {
         "fg": "text-2",
@@ -27537,14 +27646,14 @@ window.SystemData = {
         "fg": "text-2",
         "on": "surface-sunken",
         "need": 4.5,
-        "light": 10.02,
+        "light": 9.67,
         "dark": 11.31
        },
        {
         "fg": "text-2",
         "on": "surface-hover",
         "need": 4.5,
-        "light": 10.02,
+        "light": 9.67,
         "dark": 7.98
        },
        {
@@ -27566,14 +27675,14 @@ window.SystemData = {
         "on": "bg-side",
         "need": 4.5,
         "light": 5.21,
-        "dark": 7.52
+        "dark": 6.98
        },
        {
         "fg": "text-3",
         "on": "bg-side-hover",
         "need": 4.5,
         "light": 4.75,
-        "dark": 6.81
+        "dark": 6.55
        },
        {
         "fg": "text-3",
@@ -27593,21 +27702,21 @@ window.SystemData = {
         "fg": "text-3",
         "on": "surface-sunken",
         "need": 4.5,
-        "light": 5.3,
+        "light": 5.12,
         "dark": 6.98
        },
        {
         "fg": "text-3",
         "on": "surface-hover",
         "need": 4.5,
-        "light": 5.3,
+        "light": 5.12,
         "dark": 4.93
        },
        {
         "fg": "text",
         "on": "accent-soft",
         "need": 4.5,
-        "light": 15.97,
+        "light": 15.41,
         "dark": 13.56
        },
        {
@@ -27635,7 +27744,7 @@ window.SystemData = {
         "fg": "accent-text",
         "on": "accent-soft",
         "need": 4.5,
-        "light": 15.97,
+        "light": 15.41,
         "dark": 13.56
        },
        {
@@ -27694,14 +27803,14 @@ window.SystemData = {
         "fg": "accent-text",
         "on": "accent-soft",
         "need": 4.5,
-        "light": 15.97,
+        "light": 15.41,
         "dark": 13.56
        },
        {
         "fg": "text-2",
         "on": "surface-sunken",
         "need": 4.5,
-        "light": 10.02,
+        "light": 9.67,
         "dark": 11.31
        },
        {
@@ -27764,14 +27873,14 @@ window.SystemData = {
         "fg": "key",
         "on": "surface-sunken",
         "need": 3,
-        "light": 3.44,
+        "light": 3.32,
         "dark": 4.64
        },
        {
         "fg": "key",
         "on": "accent-soft",
         "need": 3,
-        "light": 3.44,
+        "light": 3.32,
         "dark": 3.78
        },
        {
@@ -27809,14 +27918,14 @@ window.SystemData = {
         "on": "bg-side",
         "need": 3,
         "light": 15.69,
-        "dark": 17.9
+        "dark": 16.63
        },
        {
         "fg": "accent",
         "on": "bg-side",
         "need": 3,
         "light": 4.18,
-        "dark": 4.04,
+        "dark": 3.76,
         "changed": true
        },
        {
@@ -27824,7 +27933,7 @@ window.SystemData = {
         "on": "bg-side-hover",
         "need": 3,
         "light": 14.3,
-        "dark": 16.22
+        "dark": 15.59
        },
        {
         "fg": "focus-ring",
@@ -27860,14 +27969,14 @@ window.SystemData = {
         "fg": "focus-ring",
         "on": "surface-sunken",
         "need": 3,
-        "light": 15.97,
+        "light": 15.41,
         "dark": 16.63
        },
        {
         "fg": "accent",
         "on": "surface-sunken",
         "need": 3,
-        "light": 4.25,
+        "light": 4.1,
         "dark": 3.76,
         "changed": true
        },
@@ -27875,7 +27984,7 @@ window.SystemData = {
         "fg": "focus-ring",
         "on": "surface-hover",
         "need": 3,
-        "light": 15.97,
+        "light": 15.41,
         "dark": 11.73
        },
        {
@@ -27903,7 +28012,7 @@ window.SystemData = {
         "fg": "check-border",
         "on": "surface-sunken",
         "need": 3,
-        "light": 3.23,
+        "light": 3.11,
         "dark": 4.04
        },
        {
@@ -27911,7 +28020,7 @@ window.SystemData = {
         "on": "bg-side",
         "need": 3,
         "light": 3.17,
-        "dark": 4.35
+        "dark": 4.04
        },
        {
         "fg": "check-mark",
@@ -28099,7 +28208,7 @@ window.SystemData = {
         "fg": "code-text",
         "on": "code-bg",
         "need": 4.5,
-        "light": 15.97,
+        "light": 15.41,
         "dark": 16.63
        },
        {
@@ -28127,7 +28236,7 @@ window.SystemData = {
         "fg": "code-comment",
         "on": "code-bg",
         "need": 4.5,
-        "light": 5.53,
+        "light": 5.34,
         "dark": 6.48
        },
        {
@@ -28155,7 +28264,7 @@ window.SystemData = {
         "fg": "code-keyword",
         "on": "code-bg",
         "need": 4.5,
-        "light": 6.55,
+        "light": 6.32,
         "dark": 8.33
        },
        {
@@ -28183,7 +28292,7 @@ window.SystemData = {
         "fg": "code-string",
         "on": "code-bg",
         "need": 4.5,
-        "light": 6.01,
+        "light": 5.8,
         "dark": 9.7
        },
        {
@@ -28211,7 +28320,7 @@ window.SystemData = {
         "fg": "code-number",
         "on": "code-bg",
         "need": 4.5,
-        "light": 5.82,
+        "light": 5.62,
         "dark": 9.04
        },
        {
@@ -28239,7 +28348,7 @@ window.SystemData = {
         "fg": "code-function",
         "on": "code-bg",
         "need": 4.5,
-        "light": 6.38,
+        "light": 6.16,
         "dark": 8.7
        },
        {
@@ -28267,7 +28376,7 @@ window.SystemData = {
         "fg": "code-type",
         "on": "code-bg",
         "need": 4.5,
-        "light": 6.06,
+        "light": 5.85,
         "dark": 9.6
        },
        {
@@ -28411,7 +28520,7 @@ window.SystemData = {
       ],
       "values": {
        "light": [
-        "oklch(97.2% 0.003 260)",
+        "oklch(96% 0.003 260)",
         "oklch(92.5% 0.004 260)"
        ],
        "dark": [
@@ -28435,8 +28544,8 @@ window.SystemData = {
         "oklch(93.5% 0.005 260)"
        ],
        "dark": [
-        "oklch(18.5% 0.011 260)",
-        "oklch(23% 0.012 260)"
+        "oklch(22% 0.012 260)",
+        "oklch(24.5% 0.014 260)"
        ]
       },
       "ok": {

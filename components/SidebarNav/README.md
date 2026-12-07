@@ -34,8 +34,8 @@
 ```
 
 - 바탕은 `bg-side`(회색 면)이고 오른쪽 선은 없다. 본문 `bg`와의 경계는 바탕 차이다. 폭은 `side-width`(240px)다.
-- 선택된 항목은 `aria-current="page"`다. 현재 위치는 어디서나 흰 알약 하나다. 흰 면(`surface`) + `shadow-sm` + 1px `border` 고리, 글자 `text` 600, 아이콘 `key`, 개수 `text-2`다. 아이콘은 마크업에서 `data-weight="fill"`로 채운다. 사이드바 안 트리(`TreeList`)의 고른 행(`aria-selected="true"`)도 같은 알약이다.
-- hover는 `bg-side-hover`, 누르는 동안은 `surface-pressed`다. `surface-hover`는 회색 면 위에서 거의 보이지 않아 쓰지 않는다.
+- 선택된 항목은 `aria-current="page"`다. 현재 위치는 어디서나 흰 알약 하나다. 뜬 면(`surface-raised`, 밝은 테마는 흰 면·어두운 테마는 `neutral-800`) + `shadow-sm` + 1px `border` 고리, 글자 `text` 600, 아이콘 `key`, 개수 `text-2`다. 아이콘은 마크업에서 `data-weight="fill"`로 채운다. 사이드바 안 트리(`TreeList`)의 고른 행(`aria-selected="true"`)도 같은 알약이다.
+- hover는 `bg-side-hover`, 누르는 동안은 `surface-pressed`다. `surface-hover`는 회색 면 위에서 거의 보이지 않아 쓰지 않는다. hover 바탕은 지금 항목 알약보다 옆 띠와 덜 갈린다. 어두운 테마에서 알약을 `surface`(24.5%)로, hover를 26%로 두었을 때 마우스를 올린 항목이 지금 항목보다 밝아 위계가 뒤집혔다.
 - 숫자는 `ui-badge--count`(알림처럼 눈에 띄어야 할 때)나 `ui-sidebar__count`(고정폭 숫자, 조용한 건수)로 쓴다. 막힘·실패처럼 봐야 할 건수만 `ui-sidebar__count--danger`(`danger-text`)로 칠한다.
 - 서비스 이름 자리는 글자만 둔다. 로고는 제품이 넣는다. 넣을 때는 `ui-sidebar__brand` 안의 글자 앞에 `<img class="ui-sidebar__logo" alt="">`(28px)를 둔다.
 - 라벨(`ui-sidebar__label`)과 하위 링크(`ui-sidebar__sublink`)는 길면 말줄임(…)이다. 옆 개수(`ui-sidebar__count`·`ui-badge--count`)는 줄지 않는다. 하위 링크에 글자만 두면 블록으로, 라벨·개수를 함께 두면 가로 배치로 그려진다.
@@ -44,7 +44,7 @@
 
 - 사이드바는 폭 240px 고정 부품이다. 768px 미만에서는 제품이 사이드바를 숨기고 서랍(`Drawer`) 안에 한 벌 더 둔다. 앱 틀(`AppShell`)을 쓰면 앱 틀이 이 전환을 맡는다.
 - 단독으로 쓸 때, 앱 틀 사이드(`ui-app-shell__side`), 왼쪽 탐색 틀(`ui-page-shell__nav`), 앱 틀 서랍 모두 바탕이 `bg-side`이고 현재 위치가 같은 흰 알약이다. 앱 틀 서랍은 면을 `bg-side`로 칠해 흰 알약이 보인다.
-- 상단 막대 사이트의 휴대폰 메뉴(`MobileNav`) 안에 사이드바 나무를 넣으면, 메뉴 면(`surface-raised`)에 맞춰 현재 위치가 메뉴 링크와 같은 `accent-soft` 바탕 + `accent-text`다. 흰 면 위의 흰 알약은 보이지 않기 때문이다.
+- 상단 막대 사이트의 휴대폰 메뉴(`MobileNav`) 안에 사이드바 나무를 넣으면, 메뉴 면(`surface-raised`)에 맞춰 현재 위치가 메뉴 링크와 같은 `accent-soft` 바탕 + `accent-text`에 1px `border` 고리다. 흰 면 위의 흰 알약은 보이지 않기 때문이다.
 - hover 바탕은 마우스가 있는 화면(`@media (hover: hover)`)에서만 칠한다. 손가락 화면에서는 누르는 동안의 `surface-pressed`만 보이고, 뗀 뒤 바탕이 남지 않는다.
 
 ## 행동

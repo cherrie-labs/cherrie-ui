@@ -4,7 +4,7 @@
   color-scheme: light;
   --neutral-0: oklch(100% 0 0);
   --neutral-50: oklch(98.6% 0.002 260);
-  --neutral-100: oklch(97.2% 0.003 260);
+  --neutral-100: oklch(96% 0.003 260);
   --neutral-200: oklch(92.5% 0.004 260);
   --neutral-300: oklch(86% 0.005 260);
   --neutral-400: oklch(64.5% 0.01 260);
@@ -44,6 +44,8 @@
   --control-border: var(--neutral-300);
   --check-border: oklch(63% 0.01 260);
   --control-selected: var(--neutral-0);
+  --control-disabled: var(--neutral-100);
+  --surface-skeleton: var(--neutral-200);
   --text: var(--neutral-900);
   --text-2: var(--neutral-750);
   --text-3: var(--neutral-500);
@@ -126,8 +128,8 @@
   color-scheme: dark;
   --bg: var(--neutral-950);
   --bg-subtle: var(--neutral-900);
-  --bg-side: oklch(18.5% 0.011 260);
-  --bg-side-hover: oklch(23% 0.012 260);
+  --bg-side: var(--neutral-900);
+  --bg-side-hover: var(--neutral-850);
   --surface: var(--neutral-850);
   --surface-raised: var(--neutral-800);
   --surface-sunken: var(--neutral-900);
@@ -142,6 +144,8 @@
   --control-border: var(--neutral-600);
   --check-border: oklch(58% 0.012 260);
   --control-selected: var(--neutral-700);
+  --control-disabled: var(--neutral-950);
+  --surface-skeleton: var(--neutral-750);
   --text: var(--neutral-50);
   --text-2: var(--neutral-300);
   --text-3: oklch(72% 0.011 255);
@@ -225,8 +229,8 @@
     color-scheme: dark;
     --bg: var(--neutral-950);
     --bg-subtle: var(--neutral-900);
-    --bg-side: oklch(18.5% 0.011 260);
-    --bg-side-hover: oklch(23% 0.012 260);
+    --bg-side: var(--neutral-900);
+    --bg-side-hover: var(--neutral-850);
     --surface: var(--neutral-850);
     --surface-raised: var(--neutral-800);
     --surface-sunken: var(--neutral-900);
@@ -241,6 +245,8 @@
     --control-border: var(--neutral-600);
     --check-border: oklch(58% 0.012 260);
     --control-selected: var(--neutral-700);
+    --control-disabled: var(--neutral-950);
+    --surface-skeleton: var(--neutral-750);
     --text: var(--neutral-50);
     --text-2: var(--neutral-300);
     --text-3: oklch(72% 0.011 255);
@@ -1334,7 +1340,8 @@ html:has(dialog:modal:is(.ui-overlay, .ui-bottom-sheet, .ui-command-palette, .ui
 .ui-avatar__status--busy { background: var(--danger); }
 .ui-avatar__status--away { background: var(--warning); }
 .ui-avatar-stack { display: inline-flex; }
-.ui-avatar-stack .ui-avatar { box-shadow: 0 0 0 2px var(--surface); }
+/* 겹친 얼굴은 바깥 2px 면색 고리로 떼고, 안쪽 1px border 선으로 얼굴 테두리를 그린다. 밝은 테마의 얼굴(accent-soft)은 흰 고리와 1.12:1 뿐이라 고리만으로는 얼굴이 한 덩어리로 붙어 보였다 */
+.ui-avatar-stack .ui-avatar { box-shadow: 0 0 0 2px var(--surface), inset 0 0 0 1px var(--border); }
 .ui-avatar-stack .ui-avatar + .ui-avatar { margin-left: calc(var(--_s) * -0.25); }
 /* 사진이 아니라 아이콘(익명·탈퇴)이 들어가면 아바타 크기의 60% 로 줄인다 */
 .ui-avatar > .ui-icon, .ui-avatar > svg { width: 60%; height: 60%; }
@@ -1385,6 +1392,10 @@ a.ui-avatar { text-decoration: none; }
   min-width: 16px; height: 16px; padding: 0 4px; font: 600 11px/16px var(--font-sans);
   box-shadow: 0 0 0 2px var(--bg); pointer-events: none;
 }
+/* 고른 행·지금 행 위 중립 배지: 행 바탕(accent-soft)이 밝은 테마에서 배지 바탕(surface-sunken)과 같은 회색이라 배지 모양이 사라진다.
+   흰 면(surface)에 1px border 고리를 둔다. 어두운 테마의 바탕은 아래 규칙(control-selected)이 이기고 고리는 남는다 */
+:where([aria-selected="true"], [aria-current="true"], [aria-current="page"]) .ui-badge:not(.ui-badge--success, .ui-badge--warning, .ui-badge--danger, .ui-badge--info, .ui-badge--accent, .ui-badge--count, .ui-badge--ring),
+:where([aria-selected="true"], [aria-current="true"], [aria-current="page"]) .ui-badge.ui-badge--subtle { --_soft: var(--surface); box-shadow: inset 0 0 0 1px var(--border); }
 /* 어두운 테마: 중립 배지 바탕(surface-sunken)이 페이지 바탕(bg)과 거의 같아 모양이 사라진다. 한 단계 밝은 surface-raised 로 띄운다.
    테마는 가장 가까운 data-theme 이 정한다. 어두운 쪽 안에 밝은 data-theme 상자(Example 캔버스 등)가 있으면 그 안 배지는 밝은 규칙을 따른다.
    :where() 로 감싸 우선순위는 그대로 둔다 */
@@ -2119,7 +2130,7 @@ button.ui-card { inline-size: 100%; font: inherit; text-align: start; }
 .ui-composer__stop { display: none; }
 .ui-composer[data-state="streaming"] .ui-composer__send { display: none; }
 .ui-composer[data-state="streaming"] .ui-composer__stop { display: inline-flex; }
-.ui-composer[aria-disabled="true"] { background: var(--surface-sunken); border-color: var(--border); }
+.ui-composer[aria-disabled="true"] { background: var(--control-disabled); border-color: var(--border); }
 .ui-composer[aria-disabled="true"] .ui-composer__input { color: var(--text-disabled); cursor: not-allowed; }
 
 /* ── ChatPanel — 오른쪽 아래 떠 있는 대화창과 여는 단추 ── */
@@ -2643,9 +2654,9 @@ button.ui-card { inline-size: 100%; font: inherit; text-align: start; }
 .ui-date-range-input__sep + .ui-date-range-input__field { margin-inline-end: auto; }
 .ui-date-range-input__clear, .ui-date-range-input__open { flex: none; }
 .ui-date-range-input__clear[hidden] { display: none; }
-.ui-date-range-input__box[data-disabled] { background: var(--surface-sunken); border-color: var(--border); }
+.ui-date-range-input__box[data-disabled] { background: var(--control-disabled); border-color: var(--border); }
 .ui-date-range-input__box[data-disabled] .ui-date-range-input__field { color: var(--text-disabled); }
-.ui-date-range-input__box[data-readonly] { background: var(--surface-sunken); border-color: var(--border); }
+.ui-date-range-input__box[data-readonly] { background: var(--control-disabled); border-color: var(--border); }
 
 .ui-popover.ui-date-range-input__pop { width: max-content; display: grid; gap: var(--space-12); padding: var(--space-16); }
 .ui-date-range-input__presets { display: flex; flex-wrap: wrap; gap: var(--space-4); }
@@ -3027,8 +3038,9 @@ button.ui-card { inline-size: 100%; font: inherit; text-align: start; }
 .ui-input:focus-visible, .ui-select:focus-visible { border-color: var(--accent); }
 textarea.ui-input { height: auto; min-height: 96px; padding: var(--space-8) var(--space-12); resize: vertical; }
 .ui-input[aria-invalid="true"], .ui-select[aria-invalid="true"] { border-color: var(--danger); }
-.ui-input:disabled, .ui-select:disabled { background: var(--surface-sunken); color: var(--text-disabled); border-color: var(--border); cursor: not-allowed; }
-.ui-input[readonly] { background: var(--surface-sunken); border-color: var(--border); }
+/* 꺼진·읽기 전용 칸: control-disabled 바탕(보통 칸 surface 와 두 테마 모두 1.1:1 이상)과 옅은 border. 꺼진 칸은 글자도 text-disabled 로 낮춘다 */
+.ui-input:disabled, .ui-select:disabled { background: var(--control-disabled); color: var(--text-disabled); border-color: var(--border); cursor: not-allowed; }
+.ui-input[readonly] { background: var(--control-disabled); border-color: var(--border); }
 .ui-input--sm, .ui-select--sm { height: var(--control-sm); font-size: var(--type-body-sm-size); }
 /* 손가락 화면·좁은 폭(600px 미만): 작은 입력 칸·선택 상자도 높이 44px 다. 옆의 44px 단추와 한 높이로 선다 */
 @media (pointer: coarse), (max-width: 599.98px) {
@@ -3535,8 +3547,8 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
 .ui-multi-select__control:has(.ui-multi-select__input:focus-visible),
 .ui-tag-input__control:has(.ui-tag-input__input:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .ui-combobox__control:has(input[aria-invalid="true"]), .ui-multi-select__control:has(input[aria-invalid="true"]), .ui-tag-input__control:has(input[aria-invalid="true"]) { border-color: var(--danger); }
-.ui-combobox__control:has(input[readonly]), .ui-multi-select__control:has(input[readonly]), .ui-tag-input__control:has(input[readonly]) { background: var(--surface-sunken); border-color: var(--border); cursor: default; }
-.ui-combobox__control:has(input:disabled), .ui-multi-select__control:has(input:disabled), .ui-tag-input__control:has(input:disabled) { background: var(--surface-sunken); color: var(--text-disabled); border-color: var(--border); cursor: not-allowed; }
+.ui-combobox__control:has(input[readonly]), .ui-multi-select__control:has(input[readonly]), .ui-tag-input__control:has(input[readonly]) { background: var(--control-disabled); border-color: var(--border); cursor: default; }
+.ui-combobox__control:has(input:disabled), .ui-multi-select__control:has(input:disabled), .ui-tag-input__control:has(input:disabled) { background: var(--control-disabled); color: var(--text-disabled); border-color: var(--border); cursor: not-allowed; }
 
 .ui-combobox__input, .ui-multi-select__input, .ui-tag-input__input {
   flex: 1; min-width: 0; height: 24px; margin: 0; padding: 0; border: 0; outline: 0; background: transparent; color: inherit;
@@ -3734,9 +3746,10 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
    바탕·선·고정 폭을 벗고, 항목은 title 글자(15/24)·높이 control-lg, 하위 링크는 control-md(손가락 화면 44px) */
 .ui-mobile-menu__body > .ui-sidebar { width: auto; min-height: 0; padding: 0; background: none; }
 /* 휴대폰 메뉴는 상단 막대 사이트(TopNav)의 전체 화면 메뉴다. 면이 surface-raised 라 사이드바의 흰 알약이 보이지 않는다(어두운 테마에서는 면보다 어둡다).
-   이 메뉴 안의 현재 위치는 메뉴 링크(__link)와 같은 accent-soft 바탕 + accent-text 로 둔다 */
+   이 메뉴 안의 현재 위치는 메뉴 링크(__link)와 같은 accent-soft 바탕 + accent-text 에 1px border 고리를 둔다.
+   어두운 테마의 accent-soft 는 surface-raised 와 같은 단계라 바탕만으로는 현재 위치가 보이지 않는다 */
 .ui-mobile-menu__body > .ui-sidebar :is(.ui-sidebar__item, .ui-sidebar__sublink)[aria-current="page"],
-.ui-mobile-menu__body > .ui-sidebar .ui-tree [aria-selected="true"] > .ui-tree__row { background: var(--accent-soft); color: var(--accent-text); box-shadow: none; }
+.ui-mobile-menu__body > .ui-sidebar .ui-tree [aria-selected="true"] > .ui-tree__row { background: var(--accent-soft); color: var(--accent-text); box-shadow: inset 0 0 0 1px var(--border); }
 @media (hover: hover) {
   .ui-mobile-menu__body > .ui-sidebar :is(.ui-sidebar__item, .ui-sidebar__sublink, .ui-tree__row):hover { background: var(--surface-hover); }
 }
@@ -3753,8 +3766,8 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
 }
 .ui-mobile-menu__link:active { background: var(--surface-pressed); }
 .ui-mobile-menu__link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-/* 현재 위치: 사이드바(SidebarNav)와 같은 표시 — 옅은 강조 바탕 + 강조 글자 */
-.ui-mobile-menu__link[aria-current="page"] { background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
+/* 현재 위치: 사이드바(SidebarNav)와 같은 표시 — 옅은 강조 바탕 + 강조 글자 + 1px border 고리(어두운 테마에서 accent-soft 가 메뉴 면 surface-raised 와 같다) */
+.ui-mobile-menu__link[aria-current="page"] { background: var(--accent-soft); color: var(--accent-text); font-weight: 600; box-shadow: inset 0 0 0 1px var(--border); }
 .ui-mobile-menu__link[aria-current="page"] svg { color: currentColor; }
 .ui-mobile-menu__link svg { width: var(--icon-md); height: var(--icon-md); color: var(--text-3); flex: none; }
 /* 바닥 영역: 앱 틀 서랍 바닥(ui-drawer__foot)과 같은 구성 — 위 선, 16px 여백, 단추가 폭을 나눠 가진다 */
@@ -3776,7 +3789,9 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
 .ui-multi-select:focus-within .ui-multi-select__more { display: none; }
 .ui-multi-select:not(:focus-within) .ui-multi-select__input { flex-basis: 0; min-width: 0; }
 .ui-multi-select__control:has(input:disabled) .ui-tag, .ui-multi-select__control:has(input[readonly]) .ui-tag { color: var(--text-3); }
-.ui-multi-select__control:has(input:disabled) .ui-tag { background: var(--surface-sunken); color: var(--text-disabled); }
+/* 꺼진·읽기 전용 칸 안 태그·「+N」은 흰 면(surface)으로 띄운다(TagInput 과 같다) */
+.ui-multi-select__control:has(input:is(:disabled, [readonly])) :is(.ui-tag, .ui-multi-select__more) { background: var(--surface); }
+.ui-multi-select__control:has(input:disabled) .ui-tag { color: var(--text-disabled); }
 .ui-multi-select__control:has(input:disabled) .ui-tag__remove, .ui-multi-select__control:has(input[readonly]) .ui-tag__remove { display: none; }
 
 /* ── number-input.css ── */
@@ -3800,8 +3815,8 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
 .ui-number-input:focus-within { border-color: var(--accent); }
 .ui-number-input:has(.ui-number-input__input:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .ui-number-input:has(.ui-number-input__input[aria-invalid="true"]) { border-color: var(--danger); }
-.ui-number-input:has(.ui-number-input__input[readonly]) { background: var(--surface-sunken); border-color: var(--border); }
-.ui-number-input:has(.ui-number-input__input:disabled) { background: var(--surface-sunken); color: var(--text-disabled); border-color: var(--border); cursor: not-allowed; }
+.ui-number-input:has(.ui-number-input__input[readonly]) { background: var(--control-disabled); border-color: var(--border); }
+.ui-number-input:has(.ui-number-input__input:disabled) { background: var(--control-disabled); color: var(--text-disabled); border-color: var(--border); cursor: not-allowed; }
 
 .ui-number-input__input {
   flex: 1 1 auto; width: calc(var(--_chars) + var(--space-12) * 2); min-width: 0; margin: 0; padding: 0 var(--space-12); border: 0; outline: 0; background: transparent; color: inherit;
@@ -3853,8 +3868,8 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
 .ui-otp-input__cell[aria-invalid="true"] { border-color: var(--danger); }
 /* 포커스 때 값 전체를 고르지만 선택 강조는 그리지 않는다: 오류 테두리·링과 세 겹으로 겹치지 않게 */
 .ui-otp-input__cell::selection { background: transparent; }
-.ui-otp-input__cell:disabled { background: var(--surface-sunken); color: var(--text-disabled); border-color: var(--border); cursor: not-allowed; }
-.ui-otp-input__cell[readonly] { background: var(--surface-sunken); border-color: var(--border); }
+.ui-otp-input__cell:disabled { background: var(--control-disabled); color: var(--text-disabled); border-color: var(--border); cursor: not-allowed; }
+.ui-otp-input__cell[readonly] { background: var(--control-disabled); border-color: var(--border); }
 /* 가운데 한 칸 띄우기: 여섯 자리는 3·3으로 읽힌다 */
 .ui-otp-input[data-length="6"] .ui-otp-input__cell:nth-child(3) { margin-right: var(--space-8); }
 
@@ -4732,11 +4747,13 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
   .ui-sidebar__item:hover, .ui-sidebar__sublink:hover, .ui-sidebar .ui-tree__row:hover { background: var(--bg-side-hover); color: var(--text); }
 }
 .ui-sidebar__item:active, .ui-sidebar__sublink:active, .ui-sidebar .ui-tree__row:active { background: var(--surface-pressed); }
-/* 현재 위치는 어디서나 흰 알약 하나다: 흰 면(surface) + shadow-sm + 1px border 고리, 글자 text 600, 아이콘 key, 개수 text-2.
+/* 현재 위치는 어디서나 흰 알약 하나다: 뜬 면(surface-raised) + shadow-sm + 1px border 고리, 글자 text 600, 아이콘 key, 개수 text-2.
+   밝은 테마에서는 흰 면이고, 어두운 테마에서는 neutral-800 으로 옆 띠(neutral-900)와 1.23:1 이다. surface(24.5%)는 옆 띠와 1.07:1 이라 고리 하나로만 갈렸고,
+   hover(bg-side-hover)보다 어두워 마우스를 올린 항목이 지금 항목보다 눈에 띄었다. 알약은 hover 보다 옆 띠와 더 갈려야 한다(check_contrast 의 SIDE_ORDER).
    사이드바 안 트리(TreeList)의 고른 행도 같은 알약이다 */
 .ui-sidebar :is(.ui-sidebar__item, .ui-sidebar__sublink)[aria-current="page"],
 .ui-sidebar .ui-tree [aria-selected="true"] > .ui-tree__row {
-  background: var(--surface); color: var(--text); font-weight: 600; box-shadow: var(--shadow-sm), 0 0 0 1px var(--border);
+  background: var(--surface-raised); color: var(--text); font-weight: 600; box-shadow: var(--shadow-sm), 0 0 0 1px var(--border);
 }
 /* 사이드바 안 트리 행은 사이드바 항목과 같은 높이(36)·같은 안쪽 여백(0 8)이다. 현재 위치 알약의 크기가 사이트마다 갈리지 않는다 */
 .ui-sidebar .ui-tree__row { min-height: 36px; padding-block: 0; padding-inline: var(--space-8); }
@@ -4760,7 +4777,7 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
 
 /* ── skeleton.css ── */
 /* Skeleton */
-.ui-skeleton { display: block; height: 16px; border-radius: var(--radius-xs); background: var(--control-track); animation: ui-pulse 1000ms var(--ease-linear) infinite alternate; }
+.ui-skeleton { display: block; height: 16px; border-radius: var(--radius-xs); background: var(--surface-skeleton); animation: ui-pulse 1000ms var(--ease-linear) infinite alternate; }
 .ui-skeleton--text { height: 12px; margin: 4px 0; }
 .ui-skeleton--title { height: 20px; width: 40%; }
 .ui-skeleton--circle { width: var(--control-md); height: var(--control-md); flex: none; border-radius: var(--radius-full); }
@@ -5518,21 +5535,27 @@ svg.ui-stat__spark path { fill: none; stroke: var(--key); stroke-width: 1.5; str
 .ui-tabs__list[data-ready] > .ui-tabs__indicator { transition: translate var(--duration-fast) var(--ease-smooth-out), scale var(--duration-fast) var(--ease-smooth-out); }
 .ui-tabs__list:has(> .ui-tabs__indicator) .ui-tabs__tab::after { display: none; }
 .ui-tabs__panel { padding-top: var(--space-16); }
+/* 고른 알약은 SegmentedControl 과 같은 control-selected 다. surface 는 어두운 테마에서 틀(surface-sunken)과 1.07:1 이라 고른 칸이 보이지 않았다 */
 .ui-tabs--segmented .ui-tabs__list { display: inline-flex; gap: 2px; padding: 2px; border: 0; border-radius: var(--radius-md); background: var(--surface-sunken); }
 .ui-tabs--segmented .ui-tabs__tab { height: 32px; border-radius: var(--radius-sm); }
 .ui-tabs--segmented .ui-tabs__tab::after { display: none; }
-.ui-tabs--segmented .ui-tabs__tab[aria-selected="true"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm); }
-.ui-tabs--segmented .ui-tabs__list > .ui-tabs__indicator { top: 2px; bottom: 2px; height: auto; width: var(--_px, 0); scale: none; border-radius: var(--radius-sm); background: var(--surface); box-shadow: var(--shadow-sm); }
+.ui-tabs--segmented .ui-tabs__tab[aria-selected="true"] { background: var(--control-selected); color: var(--text); box-shadow: var(--shadow-sm); }
+.ui-tabs--segmented .ui-tabs__list > .ui-tabs__indicator { top: 2px; bottom: 2px; height: auto; width: var(--_px, 0); scale: none; border-radius: var(--radius-sm); background: var(--control-selected); box-shadow: var(--shadow-sm); }
 .ui-tabs--segmented .ui-tabs__list[data-ready] > .ui-tabs__indicator { transition: translate var(--duration-fast) var(--ease-smooth-out), width var(--duration-fast) var(--ease-smooth-out); }
 .ui-tabs--segmented .ui-tabs__list:has(> .ui-tabs__indicator) .ui-tabs__tab[aria-selected="true"] { background: transparent; box-shadow: none; }
 /* 탭 안 개수는 중립 회색 원이다. 체리는 한 화면 세 자리까지라(지금 위치·차트 한 점·결정 단추 또는 개수 배지)
-   탭 넷의 개수가 모두 체리면 밑줄과 합쳐 다섯 자리가 된다. 고른 탭의 개수만 글자를 본문 색으로 올린다 */
-.ui-tabs__tab > .ui-badge--count { background: var(--surface-sunken); color: var(--text-2); }
+   탭 넷의 개수가 모두 체리면 밑줄과 합쳐 다섯 자리가 된다. 고른 탭의 개수만 글자를 본문 색으로 올린다.
+   원 바탕은 surface-hover 다. 밝은 테마는 surface-sunken 과 같은 neutral-100 이고, 어두운 테마는 33%로 bg·카드(surface)·대화상자(surface-raised) 위 모두 1.1:1 을 넘는다.
+   surface-sunken 은 어두운 테마 카드 위에서 1.07:1 이라 카드 안 탭의 개수 원이 사라졌다 */
+.ui-tabs__tab > .ui-badge--count { background: var(--surface-hover); color: var(--text-2); }
 .ui-tabs__tab[aria-selected="true"] > .ui-badge--count { color: var(--text); }
 /* 손가락 화면·좁은 폭(600px 미만): 분할 탭의 틀 높이를 44px 로 둔다(칸 40 + 틀 안쪽 여백 2 × 2). 분할 선택(SegmentedControl)과 같은 누를 자리다 */
 @media (pointer: coarse), (max-width: 599.98px) {
   .ui-tabs--segmented .ui-tabs__tab { height: calc(44px - var(--space-4)); }
 }
+/* 분할 탭은 틀이 surface-sunken 이라 밝은 테마에서 고르지 않은 탭의 개수 원(neutral-100)이 틀과 같은 값이 되어 사라진다. 틀 위에서는 한 단계 진한 surface-pressed 로 띄운다
+   (check_contrast 의 FRAMES 와 같은 짝). 고른 알약(control-selected) 위에서는 위의 surface-hover 그대로다 */
+.ui-tabs--segmented .ui-tabs__tab:not([aria-selected="true"]) > .ui-badge--count { background: var(--surface-pressed); }
 
 /* ── tag-input.css ── */
 /* TagInput — 자유 입력 태그. 틀과 제안 목록은 listbox.css */
@@ -5542,7 +5565,9 @@ svg.ui-stat__spark path { fill: none; stroke: var(--key); stroke-width: 1.5; str
 .ui-tag-input__input { flex: 1 1 96px; min-width: 96px; }
 .ui-tag-input .ui-tag[aria-invalid="true"] { border-color: var(--danger); background: var(--danger-soft); color: var(--danger-text); }
 .ui-tag-input .ui-tag[aria-invalid="true"] .ui-tag__remove { color: currentColor; }
-.ui-tag-input__control:has(input:disabled) .ui-tag { background: var(--surface-sunken); color: var(--text-disabled); }
+/* 꺼진·읽기 전용 칸 안 태그는 바탕을 지우지 않고 흰 면(surface)으로 띄운다. 칸 바탕(control-disabled)과 태그 바탕(surface-sunken)이 같은 회색이면 태그 모양이 사라진다 */
+.ui-tag-input__control:has(input:is(:disabled, [readonly])) .ui-tag { background: var(--surface); }
+.ui-tag-input__control:has(input:disabled) .ui-tag { color: var(--text-disabled); }
 .ui-tag-input__control:has(input:disabled) .ui-tag__remove, .ui-tag-input__control:has(input[readonly]) .ui-tag__remove { display: none; }
 
 /* ── tag.css ── */
@@ -5764,9 +5789,16 @@ html:has(.ui-overlay--drawer[open]:not([data-state="closing"]), .ui-bottom-sheet
 @media (hover: hover) {
   .ui-toggle-button[aria-pressed="true"]:hover, .ui-toggle-button[aria-checked="true"]:hover { background: var(--accent-soft-hover); }
 }
+/* 꺼짐은 바탕 없이 글자색(text-disabled)만 낮춘다. 회색 바탕을 두면 고른 칸(accent-soft)과 같은 회색이라 꺼진 칸이 고른 칸처럼 보였다.
+   테두리 변형은 테두리를 옅은 border 로 낮춰 칸 모양은 남긴다 */
 .ui-toggle-button:disabled, .ui-toggle-button[aria-disabled="true"] {
-  background: var(--surface-sunken); color: var(--text-disabled); border-color: transparent; cursor: not-allowed;
+  background: transparent; color: var(--text-disabled); border-color: transparent; cursor: not-allowed;
 }
+.ui-toggle-button--outline:is(:disabled, [aria-disabled="true"]) { border-color: var(--border); }
+/* 켜진 채 꺼진 단추: 켜짐 바탕(accent-soft)은 남기고 글자만 text-disabled 로 낮춘다. 위의 꺼짐 규칙이 바탕을 지우면
+   켜진 꺼진 단추와 꺼진 꺼진 단추가 똑같아 보여 지금 값이 무엇인지 알 수 없었다 */
+.ui-toggle-button:is([aria-pressed="true"], [aria-checked="true"]):is(:disabled, [aria-disabled="true"]) { background: var(--accent-soft); color: var(--text-disabled); }
+.ui-toggle-button--outline:is([aria-pressed="true"], [aria-checked="true"]):is(:disabled, [aria-disabled="true"]) { border-color: var(--border-strong); }
 
 /* ── toggle-group.css ── */
 /* ToggleGroup */

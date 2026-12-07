@@ -48,7 +48,7 @@
 ## 소비자가 주는 것
 
 - 이름표와 `id`, 옵션 목록, 폼 이름(`data-name`).
-- 오류는 입력 칸에 `aria-invalid="true"`와 `ui-field__error` 문장. 꺼짐은 `disabled`, 읽기 전용은 `readonly`.
+- 오류는 입력 칸에 `aria-invalid="true"`와 `ui-field__error` 문장. 꺼짐은 `disabled`, 읽기 전용은 `readonly`. 두 상태 모두 칸은 `control-disabled` 바탕이고, 칸 안 태그는 바탕을 지우지 않고 흰 면(`surface`)으로 띄운다.
 
 ## 해야 할 것
 

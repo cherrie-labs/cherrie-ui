@@ -5,5 +5,7 @@
 .ui-tag-input__input { flex: 1 1 96px; min-width: 96px; }
 .ui-tag-input .ui-tag[aria-invalid="true"] { border-color: var(--danger); background: var(--danger-soft); color: var(--danger-text); }
 .ui-tag-input .ui-tag[aria-invalid="true"] .ui-tag__remove { color: currentColor; }
-.ui-tag-input__control:has(input:disabled) .ui-tag { background: var(--surface-sunken); color: var(--text-disabled); }
+/* 꺼진·읽기 전용 칸 안 태그는 바탕을 지우지 않고 흰 면(surface)으로 띄운다. 칸 바탕(control-disabled)과 태그 바탕(surface-sunken)이 같은 회색이면 태그 모양이 사라진다 */
+.ui-tag-input__control:has(input:is(:disabled, [readonly])) .ui-tag { background: var(--surface); }
+.ui-tag-input__control:has(input:disabled) .ui-tag { color: var(--text-disabled); }
 .ui-tag-input__control:has(input:disabled) .ui-tag__remove, .ui-tag-input__control:has(input[readonly]) .ui-tag__remove { display: none; }

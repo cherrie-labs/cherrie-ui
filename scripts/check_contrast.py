@@ -31,6 +31,24 @@ FRAMES = (
     ("surface-pressed", ("bg-side", "bg-subtle", "surface-sunken")),
 )
 FRAME_MIN = 1.05
+# 상태 면: 고른 칸·꺼진 칸·옆 띠·자리 표시가 면만으로 상태를 보일 때 놓인 면과 1.1:1 이상(두 테마 모두).
+# 캡처 검사(tools/capture/audit.mjs 의 「상태 면 대비」)가 그린 화면에서 같은 하한을 잰다
+STATE_SURFACES = (
+    ("control-selected", ("surface-sunken",)),       # 분할 단추·분할 탭의 고른 알약 / 틀
+    ("accent-soft", ("bg", "surface")),               # 고른 행·눌린 토글·고른 칩 / 놓인 면
+    ("control-disabled", ("surface",)),               # 꺼진·읽기 전용 칸 / 보통 칸. 칸 안 태그(surface)도 같은 짝이다
+    ("bg-side", ("bg",)),                              # 앱 틀 옆 띠 / 본문
+    ("surface-raised", ("bg-side",)),                  # 옆 띠의 지금 항목 알약 / 옆 띠
+    ("surface-hover", ("bg", "surface", "surface-raised")),  # 탭 안 중립 개수 원 / 쪽·카드·대화상자
+    ("surface-pressed", ("surface-sunken",)),         # 분할 탭에서 고르지 않은 탭의 개수 원 / 틀
+    ("surface-skeleton", ("bg", "surface", "surface-raised")),
+)
+STATE_MIN = 1.1
+# 상태 세기 순서: 같은 목록 안에서 지금 항목(앞)이 hover(뒤)보다 놓인 면과 더 갈려야 한다.
+# 어두운 테마에서 hover(26%)가 알약(surface 24.5%)보다 밝아 마우스를 올린 항목이 지금 항목보다 눈에 띈 적이 있다
+SIDE_ORDER = (
+    ("surface-raised", "bg-side-hover", "bg-side"),   # 사이드바 지금 알약 / hover / 옆 띠
+)
 
 
 def pairs():
@@ -118,6 +136,17 @@ def check_steps(doc, label=""):
                 if r < FRAME_MIN:
                     fails += 1
                     print(f"{label}틀 사라짐 {theme:6} {frame} / {bg} {r:5.3f} < {FRAME_MIN}")
+        for face, bgs in STATE_SURFACES:
+            for bg in bgs:
+                r = contrast(face, bg, theme, doc)
+                if r < STATE_MIN:
+                    fails += 1
+                    print(f"{label}상태 면 안 보임 {theme:6} {face} / {bg} {r:5.3f} < {STATE_MIN}")
+        for current, hover, bg in SIDE_ORDER:
+            rc, rh = contrast(current, bg, theme, doc), contrast(hover, bg, theme, doc)
+            if rc <= rh:
+                fails += 1
+                print(f"{label}상태 순서 뒤집힘 {theme:6} {current} {rc:5.3f} <= {hover} {rh:5.3f} (놓인 면 {bg})")
     return fails
 
 

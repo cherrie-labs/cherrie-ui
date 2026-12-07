@@ -30,8 +30,9 @@
 .ui-input:focus-visible, .ui-select:focus-visible { border-color: var(--accent); }
 textarea.ui-input { height: auto; min-height: 96px; padding: var(--space-8) var(--space-12); resize: vertical; }
 .ui-input[aria-invalid="true"], .ui-select[aria-invalid="true"] { border-color: var(--danger); }
-.ui-input:disabled, .ui-select:disabled { background: var(--surface-sunken); color: var(--text-disabled); border-color: var(--border); cursor: not-allowed; }
-.ui-input[readonly] { background: var(--surface-sunken); border-color: var(--border); }
+/* 꺼진·읽기 전용 칸: control-disabled 바탕(보통 칸 surface 와 두 테마 모두 1.1:1 이상)과 옅은 border. 꺼진 칸은 글자도 text-disabled 로 낮춘다 */
+.ui-input:disabled, .ui-select:disabled { background: var(--control-disabled); color: var(--text-disabled); border-color: var(--border); cursor: not-allowed; }
+.ui-input[readonly] { background: var(--control-disabled); border-color: var(--border); }
 .ui-input--sm, .ui-select--sm { height: var(--control-sm); font-size: var(--type-body-sm-size); }
 /* 손가락 화면·좁은 폭(600px 미만): 작은 입력 칸·선택 상자도 높이 44px 다. 옆의 44px 단추와 한 높이로 선다 */
 @media (pointer: coarse), (max-width: 599.98px) {

@@ -41,6 +41,10 @@
   min-width: 16px; height: 16px; padding: 0 4px; font: 600 11px/16px var(--font-sans);
   box-shadow: 0 0 0 2px var(--bg); pointer-events: none;
 }
+/* 고른 행·지금 행 위 중립 배지: 행 바탕(accent-soft)이 밝은 테마에서 배지 바탕(surface-sunken)과 같은 회색이라 배지 모양이 사라진다.
+   흰 면(surface)에 1px border 고리를 둔다. 어두운 테마의 바탕은 아래 규칙(control-selected)이 이기고 고리는 남는다 */
+:where([aria-selected="true"], [aria-current="true"], [aria-current="page"]) .ui-badge:not(.ui-badge--success, .ui-badge--warning, .ui-badge--danger, .ui-badge--info, .ui-badge--accent, .ui-badge--count, .ui-badge--ring),
+:where([aria-selected="true"], [aria-current="true"], [aria-current="page"]) .ui-badge.ui-badge--subtle { --_soft: var(--surface); box-shadow: inset 0 0 0 1px var(--border); }
 /* 어두운 테마: 중립 배지 바탕(surface-sunken)이 페이지 바탕(bg)과 거의 같아 모양이 사라진다. 한 단계 밝은 surface-raised 로 띄운다.
    테마는 가장 가까운 data-theme 이 정한다. 어두운 쪽 안에 밝은 data-theme 상자(Example 캔버스 등)가 있으면 그 안 배지는 밝은 규칙을 따른다.
    :where() 로 감싸 우선순위는 그대로 둔다 */
