@@ -15,8 +15,8 @@
 
 | 파일 | 화면 | 쓰는 컴포넌트 |
 | --- | --- | --- |
-| `index.html` | 긴 한 쪽. 첫 화면(제목(`ui-heading--display-lg`, 600px 미만에서 display 크기)·설명·주요 단추·대기 명단 모형과 호출 문자), 쓰는 순서 3단계(단계를 넘기면 그 단계의 화면 모형이 바뀐다. 설명 문장은 모형의 위치를 말하지 않는다), 기능 셋(예약 문자 기록, 문구 편집, 오지 않은 손님 표)과 가게 사진 자리, 요금(월간·연간, 추천 요금제), 기능 비교 표, 자주 묻는 질문, 도입 문의 폼, 바닥글 | Banner, TopNav, MobileNav(전체 화면 메뉴), Container, Grid, Stack, Cluster, Heading, Text, Button, Card, List, Badge, Avatar, EmptyState, Stepper, FormLayout, TextField, Select, SegmentedControl, Tag, Timeline, Table, AspectRatio, Section, Accordion, MetadataList, Checkbox, Alert, Spinner, Link, Divider |
-| `signup.html` | 단계형 가입. 가게 정보(담당자 휴대폰 포함) → 번호 인증(문자 6자리, 남은 시간, 다시 받기) → 요금제(월간·연간, 카드 고르기) → 약관 동의(모두 동의) → 끝난 화면. 단계마다 그 단계의 칸만 검사한다 | Banner, TopNav, Container, Heading, Stepper, FormLayout(오류 요약), TextField, OtpInput(오류·만료·다시 받기), Select, SegmentedControl, SelectableCard, Badge, Checkbox(일부 선택), Divider, Alert, Spinner, MetadataList, Button |
+| `index.html` | 긴 한 쪽. 첫 화면(제목(`ui-heading--display-lg`, 600px 미만에서 display 크기)·설명·주요 단추·대기 명단 모형과 호출 문자), 쓰는 순서 3단계(단계를 넘기면 그 단계의 화면 모형이 바뀐다. 설명 문장은 모형의 위치를 말하지 않는다), 기능 셋(예약 문자 기록, 문구 편집, 오지 않은 손님 표)과 가게 사진 자리, 요금(월간·연간, 추천 요금제), 기능 비교 표, 자주 묻는 질문, 도입 문의 폼, 바닥글 | Banner, TopNav, MobileNav(전체 화면 메뉴), Page(`ui-page data-frame="bands"` · `ui-band` · `ui-page-header`), Grid, Stack, Cluster, Heading, Text, Button, Card, List, Badge, Avatar, EmptyState, Stepper, FormLayout, TextField, Select, SegmentedControl, Tag, Timeline, Table, AspectRatio, Section, Accordion, MetadataList, Checkbox, Alert, Spinner, Link, Divider |
+| `signup.html` | 단계형 가입. 가게 정보(담당자 휴대폰 포함) → 번호 인증(문자 6자리, 남은 시간, 다시 받기) → 요금제(월간·연간, 카드 고르기) → 약관 동의(모두 동의) → 끝난 화면. 단계마다 그 단계의 칸만 검사한다 | Banner, TopNav, Page(읽는 쪽 · `ui-page-header`), Stepper, FormLayout(오류 요약), TextField, OtpInput(오류·만료·다시 받기), Select, SegmentedControl, SelectableCard, Badge, Checkbox(일부 선택), Divider, Alert, Spinner, MetadataList, Button |
 
 제품 화면 모형은 `inert`를 단 판 안에 있다. 키보드와 화면 낭독기는 모형 속 입력 칸을 지나치고, 화면에 보이지 않는 설명(`figcaption.ui-sr-only`)이 화면 낭독기에 모형이 무엇인지 말한다. 본문과 겹치는 「~화면입니다」 설명 줄은 화면에 보이지 않는다.
 
@@ -62,7 +62,7 @@
 3. 390px 에서 비교 표를 옆으로 민다. 첫 열(기능 이름)이 제자리에 남는다.
 4. `?scenario=long&billing=year#pricing`에서 긴 요금제 이름이 카드와 비교 표 머리를 어떻게 밀어내는지 본다.
 
-`assets/app.css`에는 이 샘플에만 있는 배치(띠 간격, 모형 판, 요금 카드의 추천 테두리, 바닥글)만 둔다. Armatura 의 결함을 여기서 덮어 가리지 않는다.
+`assets/app.css`에는 이 샘플에만 있는 배치(모형 판, 요금 카드의 추천 테두리, 견줌표 열 폭, 바닥글)만 둔다. 띠 위아래 여백 96(`band-pad`)·띠 제목 36(`heading-page`)·좌우 여백은 쪽 틀(`ui-page data-frame="bands"`)과 `ui-band`가, 간격은 `<html data-density="spacious">`가 정한다. 시연 판은 `compact` 섬, 요금제 견줌표와 문의·가입 폼은 `regular` 섬이다. Armatura 의 결함을 여기서 덮어 가리지 않는다.
 
 ## 지금 보이는 결함(2026-12-05 검토)
 
@@ -74,5 +74,7 @@
 | 요금 비교 표(`?scenario=long`) | 긴 요금제 이름이 머리에서 한 줄로 늘어나 그 열만 넓어진다 | `.ui-table th`가 `white-space: nowrap`이다. 짧은 머리에 맞춘 규칙으로 추정한다 |
 | 쓰는 순서 | `Armatura.stepper.set`이 화면 낭독용 상태 글자를 「진행 중·완료·예정」으로 덮어쓴다. 진행이 아니라 「보는 단계」를 가리키는 쓰임에서는 샘플이 set 뒤에 다시 쓴다 | 상태 글자를 바꿀 수 없다 |
 | 앵커 이동(`#pricing` 등) | 위에 붙는 TopNav 가 제목을 가린다. 샘플이 띠에 `scroll-margin-top: var(--bar)`를 준다(관찰, 결함인지는 판단 보류) | TopNav 가 앵커 여백을 주지 않는다 |
+
+고친 기록(2026-12-07, 밀도 적용): 두 쪽을 `spacious` 밀도로 옮겼다. 소개 쪽은 띠 쪽 틀로 바꿔 바탕이 같은 띠 사이가 96, 바탕이 바뀌는 곳은 위아래 96씩이다(1200px 쪽 길이 6125 → 6535px, 390px 9232 → 9589px). 「세 단계로 씁니다」 화면 모형도 다른 시연처럼 회색 판 위에 둔다. 요금제 견줌표는 요금제 열을 같은 폭으로 나누고, 표를 옆으로 미는 폭에서 쪽이 가로로 넘치던 것(칸 안 화면 낭독기용 글자)을 고쳤다. 가입 쪽은 읽는 쪽 틀에 두고 폼을 `regular` 섬 카드에 담았다. 상단 막대의 작은 단추(`ui-btn--sm`)를 기본 크기로 바꿨다.
 
 고친 기록(2026-12-06, 샘플 화면 검토): 가입 첫 단계에서 쓸모없는 「이전」을 감추고, 단계 단추를 기본 크기로 맞췄다. 요금제 카드 설명을 줄마다 나눴다. 「세 단계로 씁니다」의 화면 모형에서 겹 테두리를 걷고 2단계 내용을 폼 배치로 감쌌다. 비교 표의 값 칸이 줄을 바꾸지 않는다. 머리에 「샘플 모음」 링크를 두었다.
