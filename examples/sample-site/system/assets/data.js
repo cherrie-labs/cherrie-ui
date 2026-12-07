@@ -4167,7 +4167,7 @@ window.SystemData = {
   {
    "name": "AppShell",
    "group": "Layout",
-   "summary": "사이드바·상단 막대·본문·오른쪽 상세 패널로 이루어진 앱 바깥 틀이다. 스크롤은 본문만 한다.",
+   "summary": "사이드바·상단 막대·본문·오른쪽 상세 패널로 이루어진 앱 바깥 틀이다. 스크롤은 본문만 한다(`--window`는 창이 스크롤한다).",
    "readme": true,
    "previewHeight": 760,
    "thumb": true,
@@ -5175,18 +5175,6 @@ window.SystemData = {
       {
        "file": "api.html",
        "title": "API 참조"
-      },
-      {
-       "file": "changelog.html",
-       "title": "변경 기록"
-      },
-      {
-       "file": "guide.html",
-       "title": "반복 알림과 시간대"
-      },
-      {
-       "file": "index.html",
-       "title": "설치와 첫 알림"
       }
      ]
     },
@@ -5341,6 +5329,28 @@ window.SystemData = {
       {
        "file": "signup.html",
        "title": "가입"
+      }
+     ]
+    },
+    {
+     "site": "docs",
+     "name": "잇다 문서",
+     "pages": [
+      {
+       "file": "api.html",
+       "title": "API 참조"
+      },
+      {
+       "file": "changelog.html",
+       "title": "변경 기록"
+      },
+      {
+       "file": "guide.html",
+       "title": "반복 알림과 시간대"
+      },
+      {
+       "file": "index.html",
+       "title": "설치와 첫 알림"
       }
      ]
     },
@@ -6368,6 +6378,28 @@ window.SystemData = {
       {
        "file": "post.html",
        "title": "글"
+      }
+     ]
+    },
+    {
+     "site": "docs",
+     "name": "잇다 문서",
+     "pages": [
+      {
+       "file": "api.html",
+       "title": "API 참조"
+      },
+      {
+       "file": "changelog.html",
+       "title": "변경 기록"
+      },
+      {
+       "file": "guide.html",
+       "title": "반복 알림과 시간대"
+      },
+      {
+       "file": "index.html",
+       "title": "설치와 첫 알림"
       }
      ]
     }
@@ -10194,7 +10226,7 @@ window.SystemData = {
   {
    "name": "Example",
    "group": "Content",
-   "summary": "부품 예시를 보이는 틀이다. 위 막대에서 테마(밝음·어두움)와 폭(넓게·390)을 바꾸고, 예시의 코드를 펼치거나 복사한다.",
+   "summary": "부품 예시를 보이는 틀이다. 위 막대에서 테마(밝음·어두움)와 폭(기본·넓게·390)을 바꾸고, 예시의 코드를 펼치거나 복사한다.",
    "readme": true,
    "previewHeight": 1500,
    "thumb": true,
@@ -10243,28 +10275,6 @@ window.SystemData = {
       {
        "file": "signup.html",
        "title": "가입"
-      }
-     ]
-    },
-    {
-     "site": "docs",
-     "name": "잇다 문서",
-     "pages": [
-      {
-       "file": "api.html",
-       "title": "API 참조"
-      },
-      {
-       "file": "changelog.html",
-       "title": "변경 기록"
-      },
-      {
-       "file": "guide.html",
-       "title": "반복 알림과 시간대"
-      },
-      {
-       "file": "index.html",
-       "title": "설치와 첫 알림"
       }
      ]
     },
@@ -12866,6 +12876,10 @@ window.SystemData = {
    },
    {
     "name": "ui-app-shell--wide-detail",
+    "component": "AppShell"
+   },
+   {
+    "name": "ui-app-shell--window",
     "component": "AppShell"
    },
    {
@@ -19017,7 +19031,7 @@ window.SystemData = {
      "intro": [
       {
        "t": "p",
-       "text": "판 3으로 낼 밀도 체계를 여기에 모은다. 2026-12-07에 사용자 요구 「사이트의 특성에 맞춰서 일관된 간격과 구성으로 보여야해. 예를들어 주문목록같은경우는 밀도있는 구성으로 한다면, api문서같은건 평범한 밀도, 블로그같은건 좀더 여유있는 밀도, 랜딩페이지도 여유있는 밀도 구성으로 해야지.」에 따라 「밀도 토큰은 만들지 않는다(2026-12-06 확인)」를 뒤집었다(`ROADMAP.md`의 「밀도 체계」). 사이트 최상위 요소에 `data-density`(`compact` 촘촘·`regular` 보통·`spacious` 여유)를 달면 간격·쪽 여백·행 높이·조작 높이·글자 역할이 함께 바뀐다. 지금까지 들어온 것은 역할 토큰과 빌드 검사, 부품이 역할 토큰을 읽는 일, 그리고 쪽 틀(`ui-page`)·쪽 머리(`ui-page-header`)·띠(`ui-band`)·왼쪽 탐색 틀(`ui-page-shell`) 부품이다. 속성이 없는 사이트는 `regular`로 그려지고, 아래 「고칠 것」 표의 자리가 움직인다. 샘플 사이트 여덟 곳과 샘플 모음 쪽은 쪽 틀로 옮겼다(문서 사이트·디자인 시스템 사이트는 아직이다)."
+       "text": "판 3으로 낼 밀도 체계를 여기에 모은다. 2026-12-07에 사용자 요구 「사이트의 특성에 맞춰서 일관된 간격과 구성으로 보여야해. 예를들어 주문목록같은경우는 밀도있는 구성으로 한다면, api문서같은건 평범한 밀도, 블로그같은건 좀더 여유있는 밀도, 랜딩페이지도 여유있는 밀도 구성으로 해야지.」에 따라 「밀도 토큰은 만들지 않는다(2026-12-06 확인)」를 뒤집었다(`ROADMAP.md`의 「밀도 체계」). 사이트 최상위 요소에 `data-density`(`compact` 촘촘·`regular` 보통·`spacious` 여유)를 달면 간격·쪽 여백·행 높이·조작 높이·글자 역할이 함께 바뀐다. 지금까지 들어온 것은 역할 토큰과 빌드 검사, 부품이 역할 토큰을 읽는 일, 그리고 쪽 틀(`ui-page`)·쪽 머리(`ui-page-header`)·띠(`ui-band`)·왼쪽 탐색 틀(`ui-page-shell`) 부품이다. 속성이 없는 사이트는 `regular`로 그려지고, 아래 「고칠 것」 표의 자리가 움직인다. 샘플 사이트 여덟 곳과 샘플 모음 쪽, 문서 두 사이트(system·docs)를 모두 쪽 틀로 옮겼다."
       }
      ],
      "parts": [
@@ -19127,11 +19141,39 @@ window.SystemData = {
           [
            "바탕이 바뀌는 띠(`ui-band--subtle`)가 위아래 선(`border`)을 긋는다. 이어진 회색 띠 사이에는 선을 한 번만 긋는다",
            "제품 CSS가 `.ui-band--subtle`에 `border-block`을 덧입혔다면 지운다"
+          ],
+          [
+           "**사이드 현재 위치가 흰 알약 하나로 바뀐다(단계 5).** `SidebarNav`의 `aria-current=\"page\"` 항목·하위 링크와 사이드바 안 `TreeList`의 고른 행이 어디서나 흰 면(`surface`) + `shadow-sm` + 1px `border` 고리, 글자 `text` 600, 아이콘 `key`다. 연한 회색 칠은 없어졌다. 사이드 바탕은 `bg-side`, hover는 `bg-side-hover`다. `AppShell`·`ui-page-shell`이 사이드마다 따로 덮던 현재 위치 규칙을 지웠고, 서랍 안 사이드도 `bg-side`다. 모바일 메뉴(`ui-mobile-menu`)의 현재 항목만 `accent-soft`로 남는다",
+           "현재 위치를 제품 CSS로 칠한 곳이 있으면 지운다. 사이드 바탕을 `surface`로 덮었다면 흰 알약이 바탕에 묻히므로 `bg-side`로 둔다"
+          ],
+          [
+           "`SidebarNav`(`ui-sidebar`)의 오른쪽 1px 선(`border-right`)이 없어졌다. 바탕도 `bg-subtle`에서 `bg-side`가 됐다. 사이드와 본문의 경계는 바탕 차이다. 밝은 테마는 `bg-side`와 흰 `bg`가 1.10:1이지만, 어두운 테마는 `bg-side`(18.5%)와 `bg`(`neutral-950`, 16%)가 1.04:1이라 경계가 거의 보이지 않는다. 앱 틀 사이드(`ui-app-shell__side`)는 이 변경 전에도 같은 바탕·같은 대비였다",
+           "앱 틀·왼쪽 탐색 틀 밖에서 `SidebarNav`를 단독으로 쓰는 제품은 오른쪽 선이 사라진다. 경계가 필요하면 바탕 차이로 두거나, 사이드바를 놓는 제품 틀에서 `border-right: 1px solid var(--border)`를 긋는다. 어두운 테마에서 경계를 보여야 하는 화면은 선을 긋는 쪽을 고른다"
+          ],
+          [
+           "표에서 복사 단추가 붙은 이름(`ui-copy-text`)이 든 칸도 조작 요소 칸이라 위아래 여백이 `(row-h − 1 − control-h-row) ÷ 2`로 준다. 칸의 바로 아래 자식이거나, 이름 칸 글자(`ui-table__primary`·`ui-table__nowrap`)에 한 겹 싸였거나, 조작 요소만 든 `ui-cluster` 안에 있어도 같다. 그런 행이 51px에서 45px(`regular`)가 된다",
+           "없음. 이런 행 높이를 제품 CSS로 맞춘 곳이 있으면 지운다"
+          ],
+          [
+           "사이드바 안 트리(`TreeList`) 행이 사이드바 항목과 같은 높이 36·안쪽 여백 0 8이다(전에는 32·4 8). 그래서 현재 위치 알약의 크기가 다섯 사이드 사이트에서 같다. 「상표와 쪽 제목」 판정의 `ui-page-shell` 대상은 탐색 항목 안쪽 x(항목 왼쪽 + 안쪽 여백)다. 트리 행에서는 첫 펼침 화살표가 이 x에 서고 글자는 그 뒤에서 시작한다",
+           "사이드바 안 트리 행 높이를 제품 CSS로 맞춘 곳이 있으면 지운다"
+          ],
+          [
+           "앱 틀 상단 막대의 아이콘 단추(`ui-btn--icon`·`ui-btn--ghost`)가 손가락 화면과 600px 미만에서 메뉴 단추와 같은 `control-md`(손가락 화면 44)다. 상단 막대 단추를 `control-sm`으로 맞추는 규칙이 아이콘 단추를 36으로 줄이던 것을 되돌렸다. 본문 상자가 스크롤하는 앱 틀(`--window` 없음)에서 읽는 쪽 옆 칸 목차의 붙는 위치(`--_top`)가 0이다. 스크롤 상자의 위 여백이 이미 쪽 위 여백이라, 처음 화면에서 목차가 쪽 머리와 같은 줄에서 시작한다",
+           "없음. 상단 막대 아이콘 단추나 목차 위치를 제품 CSS로 고쳐 두었다면 지운다"
+          ],
+          [
+           "꺾지 않는 칸(`ui-table__nowrap`)이 있는 행에서 칸 자체에 `ui-table__primary`를 단 열이 남는 폭을 모두 갖는다(API 참조 표의 설명 열). 식별자 열은 내용 폭에 맞는다. 꺾지 않는 칸이 없는 행은 전과 같다",
+           "설명 열을 넓히려 제품 CSS로 `width`를 준 곳이 있으면 `ui-table__primary`로 바꾼다"
+          ],
+          [
+           "`Example`의 폭 고르기가 「기본 · 넓게 · 390」이다. **「넓게」 글자의 뜻이 바뀌었다.** 전에는 놓인 상자 폭(값 `wide`)이었고, 이제 그 자리는 「기본」이다. 새 「넓게」(값 `full`, `data-width=\"full\"`)는 읽는 쪽 틀 안에서 본문 680을 넘어 본문 + 옆 칸 묶음 끝(1440px 앱 틀에서 272~1240)까지 펼친다. 읽는 쪽 틀 밖의 예시에는 「넓게」 칸이 없어 「기본 · 390」 둘이다. 값 `wide`·`390`과 `set({ width })`는 그대로다",
+           "「넓게」 글자로 폭 단추를 고르던 시험·스크립트는 「기본」으로 바꾸거나, 글자 대신 값(`wide`)으로 고른다. 미리보기 폭을 제품 CSS로 넓혀 두었다면 지우고 「넓게」를 쓴다"
           ]
          ]
         }
        ],
-       "count": 24
+       "count": 31
       },
       {
        "title": "새로 생긴 것",
@@ -19140,6 +19182,46 @@ window.SystemData = {
         {
          "t": "ul",
          "items": [
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**창 스크롤 앱 틀:** `ui-app-shell--window`는 본문 상자 대신 창이 스크롤하고, 사이드와 상단 막대가 창에 붙어 따라온다. 주소의 `#절`로 바로 가는 긴 문서 사이트용이다. 옆 칸 붙는 목차는 상단 막대 아래에서 멈춘다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**문서 쪽 견본(`TemplateDocs`):** 앱 틀 + 왼쪽 탐색 + 읽는 쪽 틀 + 오른쪽 목차. README·미리보기·썸네일이 있다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**목차 줄 바꿈:** `TableOfContents`가 항목 글자의 camelCase 경계에 `<wbr>`을 넣어, `scheduleRecurringReminderWithTimezoneAwareness` 같은 긴 이름이 낱말 경계에서 줄을 바꾼다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**문서 두 사이트의 틀:** 디자인 시스템 문서(`examples/sample-site/system`)는 `AppShell --window` + 쪽 틀(글 쪽은 읽는 쪽, 컴포넌트 목록은 한 열)로, 개발 문서(`examples/sample-site/docs`)는 `TopNav --full` + `ui-page-shell` + 읽는 쪽 틀로 다시 짰다. 두 사이트 모두 `data-density=\"regular\"`다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**쪽 단위 검사: 알림 띠 아래 쪽 머리.** 상단 막대와 쪽 틀 사이에 알림 띠(`ui-banner`)가 끼면 「막대 아래 ↔ 쪽 머리」를 재지 않는다(옛 판 문서 알림이 뜬 개발 문서 쪽). 디자인 시스템 문서의 기초 카드 줄 사이는 `gap-group`이고, 움직임 쪽 재생 칸이 든 표는 `data-audit-skip`으로 행 높이 판정에서 뺀다."
+            }
+           ]
+          },
           {
            "blocks": [
             {
@@ -19335,7 +19417,7 @@ window.SystemData = {
          ]
         }
        ],
-       "count": 24
+       "count": 29
       }
      ]
     },
@@ -20419,7 +20501,7 @@ window.SystemData = {
    "readmeHeads": [
     {
      "title": "하지 말 것",
-     "count": 104
+     "count": 105
     },
     {
      "title": "마크업",
@@ -20443,7 +20525,7 @@ window.SystemData = {
     },
     {
      "title": "행동",
-     "count": 73
+     "count": 74
     },
     {
      "title": "좁은 폭·손가락 화면",
@@ -20459,22 +20541,22 @@ window.SystemData = {
     },
     {
      "title": "바꿔 쓸 때 지킬 것",
-     "count": 7
+     "count": 8
     },
     {
      "title": "푸는 문제",
-     "count": 7
+     "count": 8
     },
     {
      "title": "반응형",
-     "count": 6
+     "count": 7
     },
     {
      "title": "쓰는 컴포넌트",
-     "count": 6
+     "count": 7
     }
    ],
-   "readmeTotal": 106,
+   "readmeTotal": 107,
    "previewHead": "<!-- @dsCard group=\"Actions\" height=400 -->",
    "groups": [
     {
@@ -22226,6 +22308,7 @@ window.SystemData = {
       "Diagram",
       "Blockquote",
       "EmptyState",
+      "Example",
       "FormLayout",
       "Heading",
       "Markdown",
@@ -22244,6 +22327,7 @@ window.SystemData = {
      "components": [
       "Page",
       "AppShell",
+      "Example",
       "SidebarNav"
      ],
      "files": []
@@ -22308,7 +22392,8 @@ window.SystemData = {
      "line": "토큰",
      "components": [
       "AppShell",
-      "Page"
+      "Page",
+      "SidebarNav"
      ],
      "files": []
     },
@@ -22321,8 +22406,7 @@ window.SystemData = {
      "releaseId": "v2",
      "line": "토큰",
      "components": [
-      "AppShell",
-      "Page"
+      "SidebarNav"
      ],
      "files": []
     },
@@ -22334,10 +22418,7 @@ window.SystemData = {
      "release": "판 2",
      "releaseId": "v2",
      "line": "토큰",
-     "components": [
-      "AppShell",
-      "Page"
-     ],
+     "components": [],
      "files": []
     },
     {
@@ -22600,6 +22681,7 @@ window.SystemData = {
        "Icon",
        "Page",
        "TemplateDashboard",
+       "TemplateDocs",
        "TemplateEmpty",
        "TemplateListDetail",
        "TemplateSettings"
@@ -22725,6 +22807,7 @@ window.SystemData = {
        "Page",
        "Select",
        "TableOfContents",
+       "TemplateDocs",
        "TemplateForm",
        "TemplateSettings",
        "TopNav"
@@ -22772,6 +22855,7 @@ window.SystemData = {
        "Pagination",
        "SidebarNav",
        "Table",
+       "TemplateDocs",
        "TemplateForm",
        "TemplateListDetail",
        "TimeInput",
@@ -22846,6 +22930,7 @@ window.SystemData = {
        "Stack",
        "TagInput",
        "TemplateDashboard",
+       "TemplateDocs",
        "TemplateForm",
        "TemplateSettings",
        "Toolbar"
@@ -22901,7 +22986,8 @@ window.SystemData = {
       ],
       "components": [
        "DataTable",
-       "Icon"
+       "Icon",
+       "TemplateDocs"
       ]
      },
      {
@@ -22924,7 +23010,8 @@ window.SystemData = {
        "Menu",
        "Mermaid",
        "MetadataList",
-       "TemplateDashboard"
+       "TemplateDashboard",
+       "TemplateDocs"
       ]
      },
      {
@@ -23032,7 +23119,8 @@ window.SystemData = {
        "regular"
       ],
       "components": [
-       "ContextMenu"
+       "ContextMenu",
+       "TemplateDocs"
       ]
      },
      {
@@ -23138,6 +23226,7 @@ window.SystemData = {
        "MobileNav",
        "SelectableCard",
        "SidebarNav",
+       "TemplateDocs",
        "TemplateEmpty",
        "TemplateListDetail"
       ]
@@ -23193,6 +23282,7 @@ window.SystemData = {
        "Icon",
        "MobileNav",
        "Page",
+       "TemplateDocs",
        "TemplateEmpty",
        "TemplateListDetail",
        "TemplateSettings",
@@ -23240,6 +23330,7 @@ window.SystemData = {
        "MobileNav",
        "Table",
        "TemplateDashboard",
+       "TemplateDocs",
        "TemplateListDetail",
        "TextField",
        "Tooltip",
@@ -23298,7 +23389,9 @@ window.SystemData = {
        "fill",
        "regular"
       ],
-      "components": []
+      "components": [
+       "TemplateDocs"
+      ]
      },
      {
       "name": "paperclip",
@@ -23440,7 +23533,8 @@ window.SystemData = {
        "regular"
       ],
       "components": [
-       "Icon"
+       "Icon",
+       "TemplateDocs"
       ]
      },
      {
@@ -23489,7 +23583,8 @@ window.SystemData = {
       ],
       "components": [
        "SegmentedControl",
-       "TemplateDashboard"
+       "TemplateDashboard",
+       "TemplateDocs"
       ]
      },
      {
@@ -23569,6 +23664,7 @@ window.SystemData = {
        "regular"
       ],
       "components": [
+       "TemplateDocs",
        "ToggleButton",
        "ToggleGroup",
        "Toolbar"
@@ -23649,6 +23745,7 @@ window.SystemData = {
        "TagInput",
        "TemplateAuth",
        "TemplateDashboard",
+       "TemplateDocs",
        "TemplateEmpty",
        "TemplateForm",
        "TemplateListDetail",
@@ -23821,6 +23918,7 @@ window.SystemData = {
        "Tag",
        "TagInput",
        "TemplateDashboard",
+       "TemplateDocs",
        "TemplateEmpty",
        "TemplateForm",
        "TemplateListDetail",

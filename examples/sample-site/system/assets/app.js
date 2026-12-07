@@ -1,19 +1,23 @@
 /* 모든 쪽이 함께 쓰는 쪽 틀과 조각.
-   쪽 틀: 위 막대(TopNav: 이름 · ⌘K 검색 · 테마 · 샘플 모음), 왼쪽 탐색(SidebarNav), 본문, 오른쪽 쪽 안 목차(TableOfContents),
-          쪽 끝 이전·다음, 좁은 폭 전체 화면 메뉴(MobileNav, 왼쪽 탐색과 같은 나무), 검색 대화상자(CommandPalette).
+   쪽 틀: 앱 틀(AppShell --window, 창이 스크롤한다) — 회색 사이드(상표 · SidebarNav), 본문 위 막대(⌘K 검색 · 테마 · 샘플 모음),
+          본문의 쪽 틀(ui-page: 글 쪽은 read, 격자뿐인 목록 쪽은 content) 안 쪽 머리 · 본문 · 오른쪽 쪽 안 목차(TableOfContents),
+          쪽 끝 이전·다음, 768px 미만 사이드 서랍(Drawer, 같은 나무), 검색 대화상자(CommandPalette).
    조각: 시나리오, 데이터 불러오기(불러오는 중·오류·다시 시도), 글자 꼴(esc·inline·code), 빈 상태.
    값은 build.py 가 만든 window.SystemData 에서만 가져온다. 탐색 나무·검색 색인도 data.js 의 nav·search 다.
 
    새 쪽의 뼈대(이 순서로 둔다 — 틀은 이 파일이 bundle.js 보다 먼저 그려, Armatura 가 처음 훑을 때 완성된 마크업을 본다):
-     <body class="ui-root" data-page="<nav 의 key>">
-     <a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
-     <div data-shell="top"></div>
-     <div class="app-frame" data-shell="frame"><main id="main" class="app-main" tabindex="-1"><div id="view">…불러오는 중…</div></main></div>
+     <html lang="ko" data-density="regular"> … <body class="ui-root" data-page="<nav 의 key>">
+     <div class="ui-app-shell ui-app-shell--window" data-ui="app-shell" data-shell="frame">
+       <a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
+       <div class="ui-app-shell__grid"><main id="main" class="ui-app-shell__main" tabindex="-1">
+         <div class="ui-page" data-frame="read"><div id="view" class="ui-page__body">…불러오는 중…</div></div>
+       </main></div></div>
      <script src="assets/data.js"></script><script src="assets/app.js"></script><script src="../../../components/bundle.js"></script>
      <script>SystemApp.boot((data, view) => { view.innerHTML = …; });</script>
-   boot 이 render 를 부른 뒤 본문의 h2[id] 로 목차를 만든다(body[data-toc-levels="3"] 이면 h3[id] 까지). 본문을 나중에 바꾸면 SystemApp.frame.refresh() 를 부른다.
-   목차 자리: 1200px 이상에서는 본문 뒤(DOM)에 두고 격자로 오른쪽 칸에 세운다. 그보다 좁으면 접힌 목차를 쪽 머리(h1 과 설명) 바로 뒤에 끼운다.
-     쪽 머리 뒤가 아닌 곳에 두려면 render 가 그 자리에 <div data-toc-slot></div> 를 둔다. 키보드·화면 낭독기는 어느 폭에서나 h1 을 목차보다 먼저 만난다. */
+   render 가 맨 앞에 그린 쪽 머리(ui-page-header)는 쪽 틀의 첫 자식으로 옮긴다(읽는 쪽 틀이 쪽 머리 · 본문 · 옆 칸 세 칸을 놓는다).
+   boot 이 render 를 부른 뒤 본문의 h2[id] 로 목차를 만든다(body[data-toc-levels="3"] 이면 h3[id] 까지). 셋 미만이면 옆 칸을 숨긴다.
+   본문을 나중에 바꾸면 SystemApp.frame.refresh() 를 부른다.
+   목차 자리는 쪽 틀이 정한다: 쪽 안쪽 폭 896px 이상이면 본문 오른쪽 옆 칸, 그보다 좁으면 쪽 머리 바로 아래 접힌 목차(page.css). */
 (() => {
   const params = new URLSearchParams(location.search);
   const scenario = params.get("scenario") || "default";
@@ -116,75 +120,61 @@
     }).join("");
   }
 
-  /* ── 위 막대·휴대폰 메뉴·검색 대화상자 ── */
-  function renderTop(slot) {
+  /* ── 사이드(상표 · 탐색)·본문 위 막대·서랍·검색 대화상자 ── */
+  function renderShell(shell) {
+    const grid = shell.querySelector(".ui-app-shell__grid");
+    const main = grid && grid.querySelector(".ui-app-shell__main");
+    if (!main) return;
     const themeSwitch = `<div class="ui-segmented ui-segmented--sm" data-ui="segmented" role="radiogroup" aria-label="테마" data-theme-switch><span class="ui-segmented__thumb" aria-hidden="true"></span>${THEMES.map(t => `<label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="site-theme" value="${t.v}"${t.v === themeChoice ? " checked" : ""}><span>${t.label}</span></label>`).join("")}</div>`;
-    const searchBtn = `<button type="button" class="ui-btn ui-btn--secondary ui-btn--sm app-search-open" data-ui-open="docs-search" aria-haspopup="dialog" aria-label="검색 (⌘K)"><i class="ui-icon" data-icon="magnifying-glass"></i><span class="app-search-open__label">검색</span><span class="ui-kbd-combo app-search-open__keys" aria-hidden="true"><kbd class="ui-kbd ui-kbd--sm">⌘</kbd><kbd class="ui-kbd ui-kbd--sm">K</kbd></span></button>`;
-    slot.outerHTML =
-      `<header class="ui-top-nav ui-top-nav--full" data-ui="top-nav"><div class="ui-top-nav__inner"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-top-nav__toggle" data-ui-open="site-menu" aria-label="메뉴 열기" aria-haspopup="dialog" aria-expanded="false"><i class="ui-icon" data-icon="list"></i></button><a class="ui-top-nav__brand" href="${esc(href("index.html"))}">Armatura</a><div class="ui-top-nav__actions">${searchBtn}<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon app-search-icon" data-ui-open="docs-search" aria-haspopup="dialog" aria-label="검색"><i class="ui-icon" data-icon="magnifying-glass"></i></button>${themeSwitch}<a class="ui-btn ui-btn--text ui-btn--sm app-top-samples" href="../index.html">샘플 모음</a></div></div></header>` +
-      `<dialog class="ui-mobile-menu" id="site-menu" data-ui="mobile-menu" aria-label="메뉴"><div class="ui-mobile-menu__panel"><div class="ui-mobile-menu__head"><p class="ui-mobile-menu__title">Armatura</p><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="메뉴 닫기"><i class="ui-icon" data-icon="x"></i></button></div><div class="ui-mobile-menu__body"><nav class="ui-sidebar" data-ui="sidebar" aria-label="전체 메뉴">${tree("m")}</nav></div><div class="ui-mobile-menu__foot"><a class="ui-btn ui-btn--secondary" href="../index.html">샘플 모음</a></div></div></dialog>` +
-      `<dialog class="ui-command-palette" id="docs-search" data-ui="command-palette" aria-label="문서 검색" data-empty-text="검색어를 바꿔 보세요."><div class="ui-command-palette__panel"><div class="ui-command-palette__search"><i class="ui-icon" data-icon="magnifying-glass"></i><span class="ui-command-palette__crumb" hidden></span><input class="ui-command-palette__input" type="text" placeholder="부품·토큰·클래스·쪽 검색" aria-label="부품·토큰·클래스·쪽 검색"></div><div class="ui-command-palette__list"></div><div class="ui-command-palette__empty" hidden><div class="ui-command-palette__empty-actions ui-empty__actions"><button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-search-clear>검색어 지우기</button><a class="ui-btn ui-btn--text ui-btn--sm" href="${esc(href("components.html"))}">컴포넌트 목록</a></div></div><div class="ui-command-palette__foot"><span><kbd class="ui-kbd">↑</kbd><kbd class="ui-kbd">↓</kbd> 이동</span><span><kbd class="ui-kbd">↵</kbd> 열기</span><span><kbd class="ui-kbd">esc</kbd> 닫기</span></div></div></dialog>`;
+    const searchBtn = `<button type="button" class="ui-btn ui-btn--secondary app-search-open" data-ui-open="docs-search" aria-haspopup="dialog" aria-label="검색 (⌘K)"><i class="ui-icon" data-icon="magnifying-glass"></i><span class="app-search-open__label">검색</span><span class="ui-kbd-combo app-search-open__keys" aria-hidden="true"><kbd class="ui-kbd ui-kbd--sm">⌘</kbd><kbd class="ui-kbd ui-kbd--sm">K</kbd></span></button>`;
+    const side = document.createElement("div");
+    side.className = "ui-app-shell__side";
+    side.innerHTML = `<nav class="ui-sidebar" data-ui="sidebar" aria-label="문서 탐색"><p class="ui-sidebar__brand"><a class="app-brand" href="${esc(href("index.html"))}">Armatura</a></p>${tree("s")}</nav>`;
+    const top = document.createElement("header");
+    top.className = "ui-app-shell__top";
+    top.innerHTML = `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-app-shell__menu" data-ui-open="site-menu" aria-label="메뉴 열기" aria-haspopup="dialog"><i class="ui-icon" data-icon="list"></i></button><a class="ui-app-shell__title app-top-brand" href="${esc(href("index.html"))}">Armatura</a><div class="ui-app-shell__spacer"></div><div class="ui-app-shell__actions">${searchBtn}<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon app-search-icon" data-ui-open="docs-search" aria-haspopup="dialog" aria-label="검색"><i class="ui-icon" data-icon="magnifying-glass"></i></button>${themeSwitch}<a class="ui-btn ui-btn--text app-top-samples" href="../index.html">샘플 모음</a></div>`;
+    grid.insertBefore(side, main);
+    grid.insertBefore(top, main);
+    const drawer = document.createElement("dialog");
+    drawer.className = "ui-overlay ui-overlay--drawer ui-app-shell__drawer";
+    drawer.id = "site-menu";
+    drawer.setAttribute("data-ui", "drawer");
+    drawer.setAttribute("aria-labelledby", "site-menu-title");
+    drawer.innerHTML = `<section class="ui-drawer ui-drawer--left"><div class="ui-drawer__head"><h2 class="ui-drawer__title" id="site-menu-title">Armatura</h2><button type="button" class="ui-drawer__close" data-ui-close aria-label="메뉴 닫기"><i class="ui-icon" data-icon="x"></i></button></div><div class="ui-drawer__body"><nav class="ui-sidebar" data-ui="sidebar" aria-label="전체 메뉴">${tree("m")}<div class="ui-sidebar__group"><ul class="ui-sidebar__list"><li><a class="ui-sidebar__item" href="../index.html"><i class="ui-icon" data-icon="arrow-left"></i><span class="ui-sidebar__label">샘플 모음</span></a></li></ul></div></nav></div></section>`;
+    shell.appendChild(drawer);
+    const palette = document.createElement("dialog");
+    palette.className = "ui-command-palette";
+    palette.id = "docs-search";
+    palette.setAttribute("data-ui", "command-palette");
+    palette.setAttribute("aria-label", "문서 검색");
+    palette.setAttribute("data-empty-text", "검색어를 바꿔 보세요.");
+    palette.innerHTML = `<div class="ui-command-palette__panel"><div class="ui-command-palette__search"><i class="ui-icon" data-icon="magnifying-glass"></i><span class="ui-command-palette__crumb" hidden></span><input class="ui-command-palette__input" type="text" placeholder="부품·토큰·클래스·쪽 검색" aria-label="부품·토큰·클래스·쪽 검색"></div><div class="ui-command-palette__list"></div><div class="ui-command-palette__empty" hidden><div class="ui-command-palette__empty-actions ui-empty__actions"><button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-search-clear>검색어 지우기</button><a class="ui-btn ui-btn--text ui-btn--sm" href="${esc(href("components.html"))}">컴포넌트 목록</a></div></div><div class="ui-command-palette__foot"><span><kbd class="ui-kbd">↑</kbd><kbd class="ui-kbd">↓</kbd> 이동</span><span><kbd class="ui-kbd">↵</kbd> 열기</span><span><kbd class="ui-kbd">esc</kbd> 닫기</span></div></div>`;
+    shell.appendChild(palette);
   }
 
-  /* 왼쪽 탐색 + 본문(목차·#view·이전/다음) */
-  function renderFrame(frame) {
-    const main = frame.querySelector("main");
-    const view = document.getElementById("view");
-    if (!main || !view) return;
-    const side = document.createElement("aside");
-    side.className = "app-frame__side";
-    side.innerHTML = `<nav class="ui-sidebar" data-ui="sidebar" aria-label="문서 탐색">${tree("s")}</nav>`;
-    frame.insertBefore(side, main);
-    main.classList.add("app-main");
-    const content = document.createElement("div");
-    content.className = "app-main__content";
-    main.insertBefore(content, view);
-    content.appendChild(view);
+  /* 쪽 틀의 옆 칸(목차). 읽는 쪽 틀(read)에만 둔다. 격자뿐인 목록 쪽(content)은 목차가 없다 */
+  function renderFrame() {
+    const page = document.querySelector(".ui-app-shell__main > .ui-page");
+    if (!page || page.getAttribute("data-frame") !== "read") return;
+    const aside = document.createElement("aside");
+    aside.className = "ui-page__aside";
+    aside.setAttribute("aria-label", "이 쪽 목차");
+    aside.hidden = true;
+    aside.innerHTML = '<nav class="ui-toc ui-toc--sticky" id="page-toc" data-ui="toc" aria-label="이 쪽 목차"><p class="ui-toc__title">이 쪽 목차</p><ol class="ui-toc__list"></ol></nav>';
+    page.appendChild(aside);
+  }
+
+  /* render 가 본문 맨 앞에 그린 쪽 머리를 쪽 틀의 첫 자식으로 옮기고, 본문 끝에 이전·다음을 붙인다.
+     다시 그릴 때(다시 시도) 옮겨 둔 옛 쪽 머리는 지운다 */
+  function placeHead(view) {
+    const page = view.closest(".ui-page");
+    if (!page) return;
+    page.querySelectorAll(":scope > .ui-page-header").forEach(h => { h.remove(); });
+    const head = view.querySelector(":scope > .ui-page-header");
+    if (head) page.insertBefore(head, page.firstChild);
     const pager = pagerHtml();
-    if (pager) {
-      const nav = document.createElement("nav");
-      nav.className = "app-pager";
-      nav.setAttribute("aria-label", "이전·다음 쪽");
-      nav.innerHTML = pager;
-      content.appendChild(nav);
-    }
-    const toc = document.createElement("nav");
-    toc.className = "ui-toc ui-toc--sticky app-main__toc";
-    toc.id = "page-toc";
-    toc.setAttribute("data-ui", "toc");
-    toc.setAttribute("data-fold", "1200");
-    toc.setAttribute("aria-label", "이 쪽 목차");
-    toc.hidden = true;
-    toc.innerHTML = '<p class="ui-toc__title">이 쪽 목차</p><ol class="ui-toc__list"></ol>';
-    main.appendChild(toc);
+    if (pager) view.insertAdjacentHTML("beforeend", `<nav class="app-pager" aria-label="이전·다음 쪽">${pager}</nav>`);
   }
-
-  /* 목차를 폭에 맞는 자리로 옮긴다: 넓으면 본문 뒤(격자 오른쪽 칸), 좁으면 쪽 머리 바로 뒤 */
-  const WIDE = window.matchMedia ? matchMedia("(min-width: 1200px)") : null;
-  function tocSlot(view) {
-    const slot = view.querySelector("[data-toc-slot]");
-    if (slot) return { parent: slot, before: null };
-    const h1 = view.querySelector("h1");
-    if (!h1) return null;
-    const head = h1.closest(".ui-heading-group") || h1;
-    return { parent: head.parentNode, before: head.nextSibling };
-  }
-  function placeToc() {
-    const toc = document.getElementById("page-toc");
-    const main = document.getElementById("main");
-    const view = document.getElementById("view");
-    if (!toc || !main || !view) return;
-    const at = WIDE && WIDE.matches ? null : tocSlot(view);
-    if (at) { if (toc.parentNode !== at.parent || toc.nextSibling !== at.before) at.parent.insertBefore(toc, at.before); }
-    else if (toc.parentNode !== main || toc.nextSibling) main.appendChild(toc);
-  }
-  /* 본문을 다시 그리기 전에 목차를 본문 밖으로 빼 둔다(본문 innerHTML 과 함께 지워지지 않게) */
-  function parkToc() {
-    const toc = document.getElementById("page-toc");
-    const main = document.getElementById("main");
-    if (toc && main && toc.parentNode !== main) main.appendChild(toc);
-  }
-  if (WIDE && WIDE.addEventListener) WIDE.addEventListener("change", placeToc);
 
   /* 쪽 끝 이전·다음: 묶음 이름(왼쪽 탐색의 묶음, 컴포넌트는 그 분류까지)을 위에 적는다 */
   function pagerHtml() {
@@ -195,14 +185,14 @@
       if (!o) return '<span aria-hidden="true"></span>';
       const word = dir === "prev" ? "이전" : "다음";
       const where = o.group ? `${o.group} · ${o.label}` : o.label;
-      return `<a class="ui-card ui-card--interactive ui-card--compact app-pager__link app-pager__link--${dir}" href="${esc(o.href)}" aria-label="${word}: ${esc(where)}"><span class="ui-card__meta">${word}${o.group ? ` · ${esc(o.group)}` : ""}</span><span class="ui-card__title app-pager__title">${dir === "prev" ? '<i class="ui-icon" data-icon="caret-left"></i>' : ""}<span>${esc(o.label)}</span>${dir === "next" ? '<i class="ui-icon" data-icon="caret-right"></i>' : ""}</span></a>`;
+      return `<a class="ui-card ui-card--interactive app-pager__link app-pager__link--${dir}" href="${esc(o.href)}" aria-label="${word}: ${esc(where)}"><span class="ui-card__meta">${word}${o.group ? ` · ${esc(o.group)}` : ""}</span><span class="ui-card__title app-pager__title">${dir === "prev" ? '<i class="ui-icon" data-icon="caret-left"></i>' : ""}<span>${esc(o.label)}</span>${dir === "next" ? '<i class="ui-icon" data-icon="caret-right"></i>' : ""}</span></a>`;
     }
     return card(prev, "prev") + card(next, "next");
   }
 
   /* 왼쪽 탐색: 지금 항목이 보이게 탐색 상자만 스크롤한다(창은 움직이지 않는다) */
   function revealCurrent() {
-    const side = document.querySelector(".app-frame__side");
+    const side = document.querySelector(".ui-app-shell__side");
     const item = side && side.querySelector('[aria-current="page"]');
     if (!item) return;
     const s = side.getBoundingClientRect(), r = item.getBoundingClientRect();
@@ -263,33 +253,29 @@
     });
   }
 
-  /* ── 목차: 본문 제목으로 다시 만든다. 셋 미만이면 숨긴다 ── */
+  /* ── 목차: 본문 제목으로 다시 만든다. 셋 미만이면 옆 칸을 숨긴다 ── */
   let jumped = false;
   function refreshToc() {
     const toc = document.getElementById("page-toc");
     const view = document.getElementById("view");
-    if (!toc || !view || !window.Armatura || !Armatura.toc) return;
-    /* 기본은 h2 절만. 하위 절까지 넣으려면 쪽의 body 에 data-toc-levels="3" 을 단다 */
-    const deep = document.body.getAttribute("data-toc-levels") === "3";
-    parkToc();
-    const n = Armatura.toc.fromHeadings(toc, view, deep ? "h2[id], h3[id]" : "h2[id]");
-    toc.hidden = n < 3;
-    document.body.toggleAttribute("data-toc", !toc.hidden);
-    placeToc();
+    if (toc && view && window.Armatura && Armatura.toc) {
+      /* 기본은 h2 절만. 하위 절까지 넣으려면 쪽의 body 에 data-toc-levels="3" 을 단다 */
+      const deep = document.body.getAttribute("data-toc-levels") === "3";
+      const n = Armatura.toc.fromHeadings(toc, view, deep ? "h2[id], h3[id]" : "h2[id]");
+      toc.parentNode.hidden = n < 3;
+      Armatura.toc.refresh(toc);
+    }
     /* 주소의 #절로 왔으면 본문이 그려진 뒤 한 번 그 절로 간다 */
     if (location.hash && !jumped) {
       let el = null;
       try { el = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { /* 잘못된 # */ }
       if (el) { jumped = true; el.scrollIntoView(); }
     }
-    Armatura.toc.refresh(toc);
   }
 
   /* 틀은 이 파일이 실행될 때 바로 그린다(bundle.js 보다 먼저) */
-  const topSlot = document.querySelector('[data-shell="top"]');
-  if (topSlot) renderTop(topSlot);
-  const frameSlot = document.querySelector('[data-shell="frame"]');
-  if (frameSlot) renderFrame(frameSlot);
+  const shell = document.querySelector('[data-shell="frame"]');
+  if (shell) { renderShell(shell); renderFrame(); }
 
   document.addEventListener("change", e => {
     if (!e.target.matches || !e.target.matches("[data-theme-switch] input")) return;
@@ -324,12 +310,12 @@
       const slot = document.getElementById("view");
       const loading = slot.innerHTML;
       function attempt() {
-        parkToc();
         slot.setAttribute("aria-busy", "true");
         slot.innerHTML = loading;
         load().then(data => {
           slot.removeAttribute("aria-busy");
           render(data, slot);
+          placeHead(slot);
           refreshToc();
         }, err => {
           slot.removeAttribute("aria-busy");

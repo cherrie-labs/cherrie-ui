@@ -128,8 +128,9 @@
 ### Page shell
 
 - `ui-page-shell`은 `TopNav --full` 아래에 왼쪽 탐색(`__nav`, `side-width` 240)과 쪽 틀을 놓는다. 탐색은 상단 막대 아래에 붙어 따라오고(`top: bar`), 길면 탐색 안에서 스크롤한다.
-- 탐색 바탕은 `AppShell` 사이드와 같은 `bg-side`다. 현재 위치는 흰 면 + 옅은 그림자 + 1px 고리, hover는 `bg-side-hover`다.
-- 탐색 항목 글자가 상단 막대 상표와 같은 x(`page-gutter`, `regular` 32)에서 시작한다. 1440px에서 쪽 제목은 x=272다(탐색 240 + 쪽 여백 32).
+- 탐색 바탕은 `AppShell` 사이드와 같은 `bg-side`다. 바탕은 탐색이 짧아도 화면 아래 끝까지 이어진다(틀 자체에 탐색 폭만큼 칠한다). 현재 위치는 `SidebarNav`의 흰 알약(흰 면 + `shadow-sm` + 1px 고리, 아이콘 `key`) 그대로이고, 이 틀이 따로 덮지 않는다. hover는 `bg-side-hover`다.
+- 틀 안 읽는 쪽의 붙는 목차(`ui-toc--sticky`)는 상단 막대 아래 `page-pad-top`에서 멈춘다.
+- 탐색 항목의 안쪽 x(항목 왼쪽 + 안쪽 여백, 묶음 라벨과 같은 x)가 상단 막대 상표와 같은 x(`page-gutter`, `regular` 32)다. 아이콘이 없는 항목은 글자가 이 x에서 시작하고, 아이콘이나 트리 펼침 화살표(`TreeList`)가 있는 항목은 그 첫 아이콘이 이 x에 서고 글자는 그 뒤에서 시작한다. 1440px에서 쪽 제목은 x=272다(탐색 240 + 쪽 여백 32).
 - 768px 미만에서는 탐색이 서랍으로 간다. 탐색 칸을 숨기고, 상단 막대 메뉴 단추(`ui-top-nav__toggle`, `data-ui-open="서랍 id"`)가 여는 왼쪽 서랍(`Drawer`, `ui-drawer--left`)에 같은 `ui-sidebar` 나무를 넣는다. `AppShell`의 좁은 폭 탐색과 같은 모양이다. 이 경계는 화면 폭(`@media`)이다.
 
 ### ActionBar와 쪽 끝

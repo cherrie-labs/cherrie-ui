@@ -1,7 +1,7 @@
 /* SidebarNav */
 .ui-sidebar {
   display: flex; flex-direction: column; gap: var(--space-16); width: var(--side-width); min-height: 100%; padding: var(--space-16) var(--space-12);
-  background: var(--bg-subtle); border-right: 1px solid var(--border); color: var(--text-2); font: 400 var(--type-label-size)/var(--type-label-line) var(--font-sans);
+  background: var(--bg-side); color: var(--text-2); font: 400 var(--type-label-size)/var(--type-label-line) var(--font-sans);
 }
 .ui-sidebar__brand { display: flex; align-items: center; gap: var(--space-8); margin: 0; padding: var(--space-4) var(--space-8); font: var(--type-heading-3); letter-spacing: -0.01em; color: var(--text); }
 /* 서비스 로고 자리: 제품의 마크·캐릭터. 28px 정사각, 글자 앞 */
@@ -18,17 +18,26 @@
 .ui-sidebar__item svg { width: var(--icon-md); height: var(--icon-md); flex: none; }
 /* 개수 배지는 줄 오른쪽 끝에 붙는다 */
 .ui-sidebar__item > .ui-badge { flex: none; }
-/* hover 는 마우스가 있는 화면에서만 칠한다. 손가락 화면에서는 누른 뒤 바탕이 남지 않고, 눌림(:active)만 보인다 */
+/* 사이드바 바탕은 회색 bg-side 하나다(단독으로 쓸 때, 앱 틀 사이드, 왼쪽 탐색 틀, 서랍). 본문 bg 와의 사이에는 선을 긋지 않는다 — 바탕 차이가 경계다.
+   hover 는 마우스가 있는 화면에서만 bg-side-hover 로 칠한다(surface-hover 는 회색 위에서 거의 안 보인다). 손가락 화면에서는 눌림(:active)만 보인다 */
 @media (hover: hover) {
-  .ui-sidebar__item:hover, .ui-sidebar__sublink:hover { background: var(--surface-hover); color: var(--text); }
+  .ui-sidebar__item:hover, .ui-sidebar__sublink:hover, .ui-sidebar .ui-tree__row:hover { background: var(--bg-side-hover); color: var(--text); }
 }
-.ui-sidebar__item:active, .ui-sidebar__sublink:active { background: var(--surface-pressed); }
-.ui-sidebar__item[aria-current="page"], .ui-sidebar__sublink[aria-current="page"] { background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
+.ui-sidebar__item:active, .ui-sidebar__sublink:active, .ui-sidebar .ui-tree__row:active { background: var(--surface-pressed); }
+/* 현재 위치는 어디서나 흰 알약 하나다: 흰 면(surface) + shadow-sm + 1px border 고리, 글자 text 600, 아이콘 key, 개수 text-2.
+   사이드바 안 트리(TreeList)의 고른 행도 같은 알약이다 */
+.ui-sidebar :is(.ui-sidebar__item, .ui-sidebar__sublink)[aria-current="page"],
+.ui-sidebar .ui-tree [aria-selected="true"] > .ui-tree__row {
+  background: var(--surface); color: var(--text); font-weight: 600; box-shadow: var(--shadow-sm), 0 0 0 1px var(--border);
+}
+/* 사이드바 안 트리 행은 사이드바 항목과 같은 높이(36)·같은 안쪽 여백(0 8)이다. 현재 위치 알약의 크기가 사이트마다 갈리지 않는다 */
+.ui-sidebar .ui-tree__row { min-height: 36px; padding-block: 0; padding-inline: var(--space-8); }
 .ui-sidebar__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-sidebar__item, .ui-sidebar__sublink { min-width: 0; }
 .ui-sidebar__count { flex: none; font: 500 var(--type-body-sm-size)/var(--type-body-sm-line) var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-3); }
-.ui-sidebar__item[aria-current="page"] .ui-sidebar__count { color: var(--accent-text); }
-.ui-sidebar__item[aria-current="page"] > svg, .ui-sidebar__item[aria-current="page"] > .ui-icon { color: var(--key); } /* 지금 있는 곳: 아이콘만 키 컬러 */
+.ui-sidebar__item[aria-current="page"] .ui-sidebar__count { color: var(--text-2); }
+.ui-sidebar__item[aria-current="page"] > svg, .ui-sidebar__item[aria-current="page"] > .ui-icon,
+.ui-sidebar .ui-tree [aria-selected="true"] > .ui-tree__row :is(.ui-tree__file, .ui-tree__folder) { color: var(--key); } /* 지금 있는 곳: 아이콘만 키 컬러 */
 /* 봐야 할 개수(막힘·실패)만 위험 글자 색 */
 .ui-sidebar__count--danger { color: var(--danger-text); font-weight: 600; }
 .ui-sidebar__chevron { flex: none; transition: rotate var(--duration-fast) var(--ease-smooth-out); }

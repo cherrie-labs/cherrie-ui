@@ -53,9 +53,13 @@
 /* 조작 요소 칸: 글자 줄보다 높은 요소(행 안 단추·입력 칸·선택 상자·체크 상자·스위치·배지·태그·아바타·펼침 단추와 그 묶음)를 바로 아래 자식으로 둔 칸은
    위아래 여백을 (row-h − 1 − control-h-row) ÷ 2(2 · 6 · 11, 손가락 화면·600px 미만 0 · 0 · 5)로 줄여, 높이가 control-h-row 이하인 요소가 든 행도 row-h 가 된다.
    요소가 제목·설명 아래 줄처럼 다른 상자 안에 든 칸은 여러 줄 칸으로 보고 줄이지 않는다.
-   보조 줄이 함께 든 칸은 두 줄 행이라 줄이지 않는다(「한 줄」에서는 보조 줄이 숨으므로 줄인다) */
-.ui-table :is(td, tbody th):has(> :is(.ui-btn, .ui-input, .ui-input-wrap, .ui-select, .ui-check, .ui-radio, .ui-switch, .ui-badge, .ui-tag, .ui-tag-group, .ui-avatar, .ui-avatar-stack, .ui-toggle-button, .ui-button-group, .ui-segmented, .ui-menu-anchor, .ui-table__expand)):not(:has(.ui-table__sub)),
-.ui-table--single :is(td, tbody th):has(> :is(.ui-btn, .ui-input, .ui-input-wrap, .ui-select, .ui-check, .ui-radio, .ui-switch, .ui-badge, .ui-tag, .ui-tag-group, .ui-avatar, .ui-avatar-stack, .ui-toggle-button, .ui-button-group, .ui-segmented, .ui-menu-anchor, .ui-table__expand)) {
+   보조 줄이 함께 든 칸은 두 줄 행이라 줄이지 않는다(「한 줄」에서는 보조 줄이 숨으므로 줄인다).
+   복사 단추가 붙은 이름(CopyButton 의 ui-copy-text)도 조작 요소다. 이름 칸 글자(ui-table__primary·ui-table__nowrap)에 한 겹 싸여 있거나,
+   조작 요소만 든 묶음(ui-cluster)에 모여 있어도 같다 */
+.ui-table :is(td, tbody th):has(> :is(.ui-btn, .ui-input, .ui-input-wrap, .ui-select, .ui-check, .ui-radio, .ui-switch, .ui-badge, .ui-tag, .ui-tag-group, .ui-avatar, .ui-avatar-stack, .ui-toggle-button, .ui-button-group, .ui-segmented, .ui-menu-anchor, .ui-table__expand, .ui-copy-text)):not(:has(.ui-table__sub)),
+.ui-table :is(td, tbody th):has(> :is(.ui-table__primary, .ui-table__nowrap) > .ui-copy-text):not(:has(.ui-table__sub)),
+.ui-table :is(td, tbody th):has(> .ui-cluster > .ui-copy-text):not(:has(> .ui-cluster > :not(.ui-copy-text, .ui-btn, .ui-badge, .ui-tag), .ui-table__sub)),
+.ui-table--single :is(td, tbody th):has(> :is(.ui-btn, .ui-input, .ui-input-wrap, .ui-select, .ui-check, .ui-radio, .ui-switch, .ui-badge, .ui-tag, .ui-tag-group, .ui-avatar, .ui-avatar-stack, .ui-toggle-button, .ui-button-group, .ui-segmented, .ui-menu-anchor, .ui-table__expand, .ui-copy-text), > :is(.ui-table__primary, .ui-table__nowrap) > .ui-copy-text) {
   --_pb: calc((var(--row-h) - 1px - var(--control-h-row)) / 2);
 }
 /* 행 안의 작은 단추·입력 칸(--sm)도 행 안 조작 높이를 따른다. 크기 변형을 적어도 compact 행(control-h-row 28)이 33px 를 넘지 않는다.
@@ -101,6 +105,9 @@
 .ui-table :is(thead th, th[scope="col"], col).ui-table__primary { width: 100%; min-width: var(--_min, 160px); }
 .ui-table:has(> thead > tr > th.ui-table__primary, > colgroup > col.ui-table__primary) :is(thead th, th[scope="col"]):not(.ui-table__primary) { white-space: nowrap; }
 .ui-table td.ui-table__primary .ui-table__truncate { width: 0; min-width: 100%; max-width: none; }
+/* 식별자 표(API 참조): 꺾지 않는 식별자 칸(ui-table__nowrap)과 같은 행에서 칸 자체에 ui-table__primary 를 단 설명 열이 남는 폭을 모두 갖는다.
+   식별자 열은 내용 폭에 맞는다. 식별자 칸이 없는 행(이름 열에 ui-table__primary 를 단 업무 표)과 글자에만 단 span 은 폭을 바꾸지 않는다 */
+.ui-table tr:has(> .ui-table__nowrap) > :is(td, th).ui-table__primary { width: 100%; }
 /* 꺾지 않는 칸 글자: 주문 번호·코드처럼 붙임표에서 꺾이면 안 되는 값 */
 .ui-table__nowrap { white-space: nowrap; }
 /* 꺾지 않는 칸 안의 태그 묶음도 한 줄로 둔다. 남는 폭을 가질 열이 있는 표에서 이 열은 내용 폭으로 줄어, 줄바꿈을 허용하면 태그가 세로로 쌓인다 */

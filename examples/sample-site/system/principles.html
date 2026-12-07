@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-density="regular">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,20 +11,23 @@
 <link rel="stylesheet" href="assets/app.css">
 </head>
 <body class="ui-root" data-page="principles">
-<a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
-<div data-shell="top"></div>
-<div class="app-frame" data-shell="frame">
-<main id="main" class="app-main" tabindex="-1">
-  <div id="view">
-    <div class="ui-stack ui-stack--24" aria-hidden="true">
-      <span class="ui-skeleton ui-skeleton--title"></span>
-      <span class="ui-skeleton ui-skeleton--text"></span>
-      <span class="ui-skeleton ui-skeleton--text"></span>
-      <span class="ui-skeleton ui-skeleton--text"></span>
-    </div>
-    <span class="ui-sr-only">불러오는 중</span>
+<div class="ui-app-shell ui-app-shell--window" data-ui="app-shell" data-shell="frame">
+  <a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
+  <div class="ui-app-shell__grid">
+    <main id="main" class="ui-app-shell__main" tabindex="-1">
+      <div class="ui-page" data-frame="read">
+        <div id="view" class="ui-page__body">
+          <div class="ui-stack ui-stack--block" aria-hidden="true">
+            <span class="ui-skeleton ui-skeleton--title"></span>
+            <span class="ui-skeleton ui-skeleton--text"></span>
+            <span class="ui-skeleton ui-skeleton--text"></span>
+            <span class="ui-skeleton ui-skeleton--text"></span>
+          </div>
+          <span class="ui-sr-only">불러오는 중</span>
+        </div>
+      </div>
+    </main>
   </div>
-</main>
 </div>
 
 <script src="assets/data.js"></script>
@@ -37,8 +40,7 @@ SystemApp.boot((data, view) => {
     return `<ul class="app-rules">${items.map(i => `<li class="ui-text">${inline(i)}</li>`).join("")}</ul>`;
   }
   view.innerHTML =
-    `<div class="ui-stack ui-stack--32"><div class="ui-heading-group"><h1 class="ui-heading ui-heading--1">원칙</h1><p class="ui-heading__desc">저장소 ${code("README.md")}의 세 절을 그대로 옮겼습니다. README를 고치고 ${code("build.py")}를 다시 실행하면 이 쪽도 바뀝니다. 색·글자·간격 같은 시각 규칙은 토큰 쪽에 있습니다.</p></div>${data.principles.map((p, i) => `<section class="ui-section ui-section--divided ui-stack ui-stack--24" aria-labelledby="p-${i}"><h2 class="ui-heading ui-heading--2" id="p-${i}">${esc(p.title)}</h2>${p.intro.map(t => `<p class="ui-text ui-text--prose">${inline(t)}</p>`).join("")}${p.groups.map(g => g.title ? `<div class="ui-stack ui-stack--12"><h3 class="ui-heading ui-heading--3">${esc(g.title)}</h3>${rules(g.items)}</div>` : rules(g.items)).join("")}</section>`).join("")}</div>`;
-  if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+    `<header class="ui-page-header"><div class="ui-page-header__row"><h1 class="ui-page-header__title">원칙</h1></div><p class="ui-page-header__desc">저장소 ${code("README.md")}의 세 절을 그대로 옮겼습니다. README를 고치고 ${code("build.py")}를 다시 실행하면 이 쪽도 바뀝니다. 색·글자·간격 같은 시각 규칙은 토큰 쪽에 있습니다.</p></header>${data.principles.map((p, i) => `<section class="ui-section ui-section--divided" aria-labelledby="p-${i}"><div class="ui-section__header"><div class="ui-section__heading"><h2 class="ui-section__title" id="p-${i}">${esc(p.title)}</h2></div></div>${p.intro.map(t => `<p class="ui-text ui-text--prose">${inline(t)}</p>`).join("")}${p.groups.map(g => g.title ? `<div class="ui-stack ui-stack--group"><h3 class="ui-heading ui-heading--3">${esc(g.title)}</h3>${rules(g.items)}</div>` : rules(g.items)).join("")}</section>`).join("")}`;
 });
 </script>
 </body>

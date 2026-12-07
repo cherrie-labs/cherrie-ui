@@ -42,7 +42,14 @@
 .ui-mobile-menu__body > .ui-tree, .ui-mobile-menu__body > .ui-sidebar__list { margin-inline: calc(-1 * var(--space-8)); }
 /* 본문 안의 사이드바 나무(묶음 머리·접히는 하위 목록, 문서 사이트처럼 쪽이 많은 메뉴): 앱 틀 서랍의 사이드바와 같은 모양.
    바탕·선·고정 폭을 벗고, 항목은 title 글자(15/24)·높이 control-lg, 하위 링크는 control-md(손가락 화면 44px) */
-.ui-mobile-menu__body > .ui-sidebar { width: auto; min-height: 0; padding: 0; border-right: 0; background: none; }
+.ui-mobile-menu__body > .ui-sidebar { width: auto; min-height: 0; padding: 0; background: none; }
+/* 휴대폰 메뉴는 상단 막대 사이트(TopNav)의 전체 화면 메뉴다. 면이 surface-raised 라 사이드바의 흰 알약이 보이지 않는다(어두운 테마에서는 면보다 어둡다).
+   이 메뉴 안의 현재 위치는 메뉴 링크(__link)와 같은 accent-soft 바탕 + accent-text 로 둔다 */
+.ui-mobile-menu__body > .ui-sidebar :is(.ui-sidebar__item, .ui-sidebar__sublink)[aria-current="page"],
+.ui-mobile-menu__body > .ui-sidebar .ui-tree [aria-selected="true"] > .ui-tree__row { background: var(--accent-soft); color: var(--accent-text); box-shadow: none; }
+@media (hover: hover) {
+  .ui-mobile-menu__body > .ui-sidebar :is(.ui-sidebar__item, .ui-sidebar__sublink, .ui-tree__row):hover { background: var(--surface-hover); }
+}
 .ui-mobile-menu__body > .ui-sidebar .ui-sidebar__group-title { padding-inline: 0; }
 .ui-mobile-menu__body > .ui-sidebar .ui-sidebar__list { margin-inline: calc(-1 * var(--space-8)); }
 .ui-mobile-menu__body > .ui-sidebar .ui-sidebar__item { height: auto; min-height: var(--control-lg); font-size: var(--type-title-size); line-height: var(--type-title-line); }

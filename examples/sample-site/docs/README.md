@@ -15,13 +15,13 @@ Armatura 컴포넌트로 짠 개발 문서 사이트 네 쪽이다. 문서 사�
 
 | 파일 | 화면 | 쓰는 컴포넌트 |
 | --- | --- | --- |
-| 모든 쪽 | 위 막대(문서·API·변경 기록, 문서 검색 단추, 버전 고르기), 왼쪽 문서 트리(묶음 > 쪽 > 쪽 안의 절, 접고 펴기, 지금 쪽 표시, 방향키 이동), 오른쪽 「이 쪽의 목차」(지금 읽는 절 표시), 경로, 이전·다음 쪽, 768px 미만에서 문서 트리 서랍 | TopNav, TreeList(문서 트리), SidebarNav(서랍 위쪽 메뉴·「샘플 모음」 줄과 틀), Drawer, CommandPalette, Select, Kbd, Breadcrumb, Card(눌리는 카드), Grid, Heading, Banner, Alert, Skeleton, EmptyState, Markdown(`ui-prose`) |
+| 모든 쪽 | 위 막대(문서·API·변경 기록, 문서 검색 단추, 버전 고르기), 왼쪽 문서 트리(묶음 > 쪽 > 쪽 안의 절, 접고 펴기, 지금 쪽을 흰 알약으로 표시, 방향키 이동), 오른쪽 「이 쪽의 목차」(지금 읽는 절 표시, 좁은 폭에서는 본문 위 접힌 한 줄), 쪽 머리의 경로, 이전·다음 쪽, 768px 미만에서 문서 트리 서랍 | TopNav(`--full`), Page(왼쪽 탐색 틀 `ui-page-shell`, 읽는 쪽 틀 `data-frame="read"`, 쪽 머리), TableOfContents, TreeList(문서 트리), SidebarNav(서랍 위쪽 메뉴·「샘플 모음」 줄과 틀), Drawer, CommandPalette, Select, Kbd, Breadcrumb, Card(눌리는 카드), Grid, Heading, Banner, Alert, Skeleton, EmptyState, Markdown(`ui-prose`) |
 | `index.html` | 설치와 첫 알림. npm·pnpm·yarn 탭으로 설치 명령을 바꾸고, 주의(탭을 닫으면 알림이 안 감)와 팁(시간대 붙이기) 알림 상자, 첫 예제 코드 | Tabs, CodeBlock(줄 번호·줄 강조·복사), Alert |
 | `guide.html` | 반복 알림과 시간대. 긴 설명, 코드 상자 다섯 개, 아주 긴 한 줄 코드, 서머타임 처리 표, 알림 상태도, 알림이 나가는 길 구조도, 단축키 안내 | CodeBlock, Mermaid(상태도, Armatura 렌더), Diagram(구조도, 손배치), `ui-prose` 표, Kbd, Alert |
 | `api.html` | API 참조. 함수 목록 표, 함수별 시그니처·매개변수 표(이름·타입·기본값·설명)·반환값·예외, 「더 이상 쓰지 않음」·새 기능·버전 배지, diff 코드 | Table, Badge, CodeBlock(diff), Link, Alert(고른 버전에 없는 함수) |
 | `changelog.html` | 변경 기록. 버전마다 변경 줄(종류 태그와 PR 번호), 개발 중 버전, 호환 깨짐 배지, 기여한 사람 아바타, 2.x에서 옮기는 diff | Timeline, Tag, Badge, Avatar(겹친 묶음), CodeBlock(diff) |
 
-「이 쪽의 목차」는 Armatura에 맞는 컴포넌트가 없어 `assets/app.css`의 링크 목록(`app-toc`)으로 짰다.
+겉 틀은 TopNav `--full` 아래 왼쪽 탐색 틀(`ui-page-shell`)이고, 본문은 읽는 쪽 틀이다. 탐색 칸은 `side-width`(240) 폭에 `bg-side` 바탕이고, 1440px에서 쪽 제목이 x=272에 선다. 글·표·코드 상자는 `measure`(680)에서 멈추고 「이 쪽의 목차」(TableOfContents)는 그 오른쪽 옆 칸에 붙는다. 쪽 머리에는 경로와 제목·설명만 둔다. 모든 쪽이 `data-density="regular"`다.
 
 ## 데이터
 
@@ -31,7 +31,7 @@ Armatura 컴포넌트로 짠 개발 문서 사이트 네 쪽이다. 문서 사�
 | `assets/data/site.js` | 손으로 정한 값: 문서 트리, 쪽 순서, 버전 네 개(3.2 최신 ~ 2.4 지원 종료), 검색 항목 18개 |
 | `assets/data/generate.js` | 변경 기록. 버전·날짜·변경 문장은 손으로 적고, 기여한 사람 이름과 PR 번호만 faker(씨앗값 `20261204`)로 흩뿌린다. 기준 시각은 2026-12-04 14:00 KST. 350ms 늦게 응답하고 `error` 시나리오는 실패한다 |
 | `assets/shell.js` | 위 막대, 문서 트리(TreeList), 서랍, 검색 팔레트, 경로를 채운다. 트리에서 항목을 고르면(`ui-tree:select`) 그 쪽이나 절로 간다 |
-| `assets/app.js` | 불러오기·오류·다시 시도, 버전 고르기와 옛 버전 띠, 검색 팔레트 항목과 이동, 이 쪽의 목차, 이전·다음 쪽 |
+| `assets/app.js` | 불러오기·오류·다시 시도, 버전 고르기와 옛 버전 띠, 검색 팔레트 항목과 이동, 쪽 머리를 쪽 틀 첫 자리로 옮기고 경로 넣기, 이 쪽의 목차(`Armatura.toc.fromHeadings`), 이전·다음 쪽 |
 | `../shared/lib/faker-ko-10.6.0.min.js` | faker 10.6.0 한국어판(전역 `SampleFaker`) |
 | `../shared/images.js` | 있으면 `SampleImages.people` 사진을 변경 기록의 아바타에 쓴다. 없으면 성 한 글자로 보인다 |
 
@@ -72,7 +72,7 @@ Armatura 컴포넌트로 짠 개발 문서 사이트 네 쪽이다. 문서 사�
    - 390px에서 메뉴 단추로 서랍을 열고 Esc로 닫기
    - `?scenario=error`에서 「다시 시도」
 
-`assets/app.css`에는 이 사이트에만 있는 배치(세 칸 틀, 이 쪽의 목차, 버전 칸)만 둔다. Armatura의 결함을 여기서 덮어 가리지 않는다.
+`assets/app.css`에는 이 사이트에만 있는 배치(버전 칸, 함수 머리 줄, 이전·다음 쪽 카드, 변경 줄, 600px 미만 함수 목록 표의 이름 꺾기)만 둔다. 여백·폭·목차 자리는 쪽 틀이 정한다. Armatura의 결함을 여기서 덮어 가리지 않는다.
 
 ## 지금 보이는 결함(2026-12-05 검토)
 
@@ -84,9 +84,9 @@ Armatura 컴포넌트로 짠 개발 문서 사이트 네 쪽이다. 문서 사�
 | `guide.html#states` 상태도 | 선 라벨 `cancelReminder`가 `CANCELREMINDER`로, 8px 고정폭 글자로 그려진다. 함수 이름의 대소문자가 바뀌어 뜻이 달라진다 | Diagram 렌더(`labelBox`)가 한글이 없는 라벨을 모두 대문자로 바꾸고 `ui-diagram__label`을 8px로 그린다. Mermaid README의 「한글 글자를 12px 아래로 줄이지 않는다」와 어긋난다 |
 | 검색 결과 없음(`?q=웹훅`) | 「「웹훅」에 맞는 결과가 없습니다.」만 보이고 다음 동작이 없다 | CommandPalette의 빈 상태 문장이 스크립트에 박혀 있어 제품이 문구나 단추를 줄 수 없다. README 내용 원칙(빈 상태는 첫 동작을 쓴다)과 어긋난다 |
 | 버전 고르기 | Select README는 「고르자마자 화면이 바뀌는 용도로 쓰지 않는다」인데, 문서 사이트의 버전 고르기는 흔히 이렇게 쓴다(여기서는 띠만 바뀐다) | 문서 버전 전환에 맞는 컴포넌트(메뉴형 고르기)가 없다 |
-| 세 칸 틀 | 위 막대 + 왼쪽 트리 + 본문 + 오른쪽 목차 틀이 없어 직접 짰다. 목차 칸 폭 토큰이 없어 `calc(var(--space-64) * 3 + var(--space-32))`로 썼다. 서랍은 `ui-app-shell__drawer`를 AppShell 밖에서 빌려 썼다 | AppShell은 사이드바+위 막대 업무 화면만 다룬다. TopNav 기반 문서 틀과 목차(TOC) 컴포넌트가 없다 |
+| 세 칸 틀 | 해결: TopNav `--full` + 왼쪽 탐색 틀(`ui-page-shell`) + 읽는 쪽 틀(본문 680 + 목차 240)로 바꿔 직접 짠 격자(`app-docs__grid`)와 목차(`app-toc`)를 지웠다. 서랍은 아직 `ui-app-shell__drawer`를 AppShell 밖에서 빌려 쓴다 | 왼쪽 탐색 틀에 서랍 마크업이 없어 AppShell의 서랍을 빌린다 |
 | 변경 기록의 겹친 아바타(`ui-avatar--sm`) | 겹침 때문에 머리글자 반쪽이 앞 아바타에 가린다 | `ui-avatar-stack`의 겹침이 크기와 상관없이 `margin-left: -8px`로 고정이라, 24px 아바타에서는 1/3이 가린다 |
 | 문서 트리(TreeList) 항목 | 항목이 링크가 아니다. 새 탭에서 열기·주소 복사가 안 되고, 「쪽으로 간다」는 것은 샘플이 `ui-tree:select`를 받아 `location`을 바꿔 한다. 같은 쪽의 `#절`을 고르면 브라우저가 포커스를 문서로 돌려, 키보드로 이어서 옮기려면 샘플이 포커스를 항목에 되돌려야 했다 | TreeList의 항목은 `li[role=treeitem]`과 `span` 라벨이라 `<a>`를 둘 자리가 없다. 사이트 탐색용(이동하는 항목)으로 쓰기 위한 링크 항목 마크업이 README에 없다 |
-| 문서 트리의 긴 이름 | `scheduleRecurringReminderWithTimezoneAwareness`가 「scheduleRecurrin / gReminderWithTi / mezoneAwarene / ss」처럼 낱말 중간에서 네 줄로 꺾인다. 사이드바 폭은 지켜지나 읽기 어렵다 | `.ui-tree__label { overflow-wrap: anywhere }`가 모든 라벨에 걸려 말줄임 대신 글자 단위로 꺾는다. 파일 이름처럼 끊을 곳 없는 긴 이름에 쓸 말줄임 변형이 없다 |
+| 문서 트리의 긴 이름 | 탐색 칸이 240으로 좁아져, 셋째 단 항목의 글자 칸이 96px이다. `scheduleRecurring…`뿐 아니라 `createReminder`(99px)도 끝이 말줄임으로 잘린다. 「이 쪽의 목차」는 camelCase 경계에서 줄을 바꿔 온전히 보인다 | 트리 라벨이 한 줄 말줄임이고, 사이드바 안 트리에 들여쓰기를 줄이거나 줄을 바꾸는 변형이 없다 |
 
 고친 기록(2026-12-06, 샘플 화면 검토): 앞·뒤 쪽 이동 카드에서 빈 칸을 그리지 않고, 「다음 쪽」 카드를 오른쪽에 붙였다. 버전 칸과 검색 단추 사이를 띄웠다. 767px 아래에서는 검색 단추를 아이콘 단추로 바꾼다.

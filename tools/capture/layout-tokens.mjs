@@ -15,10 +15,27 @@ export async function loadLayoutTokens(root) {
   return layoutTokensFrom(tokens);
 }
 
-// 묶음 CSS 의 선택자에 나오는 ui- 클래스 전부. auditPage 의 「없는 클래스」 판정이 쓴다
-// 부품이 아는 클래스: bundle.css 의 선택자 + bundle.js 가 만들어 다는 클래스(그림표 축 묶음·FilterBar 단추 글자처럼 스크립트가 고르거나 묶는 이름)
-export function bundleClasses(css, js = '') {
-  const fromCss = [...css.matchAll(/\.(ui-[A-Za-z0-9_-]+)/g)].map(m => m[1].replace(/\\/g, ''));
-  const fromJs = [...js.matchAll(/\b(ui-[a-z0-9]+(?:-[a-z0-9]+)*(?:__[a-z0-9]+(?:-[a-z0-9]+)*)?(?:--[a-z0-9]+(?:-[a-z0-9]+)*)?)\b/g)].map(m => m[1]);
-  return [...new Set([...fromCss, ...fromJs])].sort();
+// auditPage 의 「없는 클래스」 판정이 아는 ui- 클래스: 묶음 CSS 선택자에 나오는 것, 부품 스크립트(bundle.js)가 마크업에 넣는 것,
+// 부품 README 의 html 마크업 견본에 적힌 것(모양 규칙 없이 스크립트·접근성의 손잡이로 쓰는 뿌리 클래스, 예: ui-breadcrumb)이다.
+// 셋 어디에도 없는 클래스만 지어낸 이름(예: 없는 숫자 변형 ui-stack--48)으로 본다
+export function bundleClasses(css, js = '', docs = []) {
+  const names = [...css.matchAll(/\.(ui-[A-Za-z0-9_-]+)/g)].map(m => m[1].replace(/\\/g, ''));
+  // 스크립트 글자 안의 클래스 이름. 「ui-tag--${tone}」처럼 끝이 잘린 조각(-- 나 - 로 끝남)은 버린다
+  for (const m of js.matchAll(/\b(ui-[a-z0-9]+(?:[_-]{1,2}[a-z0-9]+)*)(?![\w$-])/g)) names.push(m[1]);
+  for (const md of docs) {
+    for (const block of md.matchAll(/```html\n([\s\S]*?)```/g)) {
+      for (const attr of block[1].matchAll(/class="([^"]*)"/g)) names.push(...attr[1].split(/\s+/).filter(c => /^ui-[A-Za-z0-9_-]+$/.test(c)));
+    }
+  }
+  return [...new Set(names)].sort();
+}
+
+// components/*/README.md 전부의 글자(bundleClasses 의 docs 인자)
+export async function componentReadmes(root) {
+  const dir = path.join(root, 'components');
+  const out = [];
+  for (const name of await fs.readdir(dir)) {
+    try { out.push(await fs.readFile(path.join(dir, name, 'README.md'), 'utf8')); } catch { /* README 없는 폴더 */ }
+  }
+  return out;
 }

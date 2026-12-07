@@ -453,6 +453,23 @@ export function auditPage(options = {}) {
     return out;
   }
   function firstTextX(el) { const rs = textRects(el); return rs.length ? rs[0].left : null; }
+  // 눈에 보이는 시작 x: 첫 글자가 면이 있는 작은 상자(코드 조각·키·배지) 안에 있으면 그 상자의 왼쪽 끝이다(글자는 상자 안쪽 여백만큼 들어가 있다)
+  function firstInkX(el) {
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => n.textContent.trim() && visible(n.parentElement) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+    const n = walker.nextNode();
+    if (!n) return null;
+    const range = document.createRange(); range.selectNodeContents(n);
+    const r = [...range.getClientRects()].find(x => x.width > .5 && x.height > .5);
+    if (!r) return null;
+    let x = r.left;
+    for (let p = n.parentElement; p && p !== el; p = p.parentElement) {
+      const s = style(p);
+      const painted = s.backgroundColor !== 'rgba(0, 0, 0, 0)' && s.backgroundColor !== 'transparent' || parseFloat(s.borderLeftWidth) > 0;
+      // 줄 안 상자는 flex 칸 안에서 block 으로 바뀌므로 display 대신 「면이 있고 글자 몇 개를 감쌀 만큼 작은가」로 본다
+      if (painted && (/^inline/.test(s.display) || rect(p).width < rect(el).width / 2)) x = Math.min(x, rect(p).left);
+    }
+    return x;
+  }
   function lineCount(el) { const tops = new Set(textRects(el).map(r => Math.round(r.top))); return tops.size; }
   const centered = el => { for (let p = el; p && p !== document.body; p = p.parentElement) if (style(p).textAlign === 'center') return true; return false; };
 
@@ -501,11 +518,14 @@ export function auditPage(options = {}) {
     const brand = topNav && topNav.querySelector('.ui-top-nav__brand');
     if (!brand || !visible(brand) || skipFor(brand, name)) return;
     const bx = firstTextX(brand) ?? rect(brand).left;
-    if (pageShell && visible(pageShell.querySelector('.ui-page-shell__nav'))) {
-      const item = pageShell.querySelector('.ui-page-shell__nav .ui-sidebar__item, .ui-page-shell__nav a');
+    // 왼쪽 탐색 틀이 좁아 탐색이 서랍으로 간 폭에서는 상표가 메뉴 단추 뒤에 선다. 앱 틀 서랍 폭과 같이 이 판정을 하지 않는다
+    if (pageShell && !visible(pageShell.querySelector('.ui-page-shell__nav'))) return;
+    if (pageShell) {
+      // 안쪽 x: 항목 왼쪽 + 안쪽 여백. 트리(TreeList) 행이면 첫 펼침 화살표·아이콘이 이 x 에 선다(글자는 그 뒤)
+      const item = pageShell.querySelector('.ui-page-shell__nav :is(.ui-sidebar__item, .ui-tree__row), .ui-page-shell__nav a');
       if (!item) return;
       const ix = rect(item).left + parseFloat(style(item).paddingLeft);
-      if (Math.abs(bx - ix) > TOL) warn(name, brand, `왼쪽 탐색 틀: 상표 x ${round(bx)} ≠ 탐색 항목 글자 x ${round(ix)}`, { brandX: round(bx), itemX: round(ix), shell: 'ui-page-shell' });
+      if (Math.abs(bx - ix) > TOL) warn(name, brand, `왼쪽 탐색 틀: 상표 x ${round(bx)} ≠ 탐색 항목 안쪽 x ${round(ix)}`, { brandX: round(bx), itemX: round(ix), shell: 'ui-page-shell' });
       return;
     }
     const h1 = [...document.querySelectorAll('h1')].find(h => usable(h) && !h.closest('.ui-top-nav'));
@@ -527,8 +547,8 @@ export function auditPage(options = {}) {
   })();
 
   // ── 본문 영역의 덩어리(시작선·끝선·390px 수렴이 함께 쓴다) ──
-  const BLOCK = 'h1, h2, h3, .ui-page-header, .ui-heading-group, .ui-heading-row, .ui-section__header, .ui-prose, p, .ui-table-wrap, .ui-datatable, .ui-card, .ui-grid, figure, .ui-alert, .ui-form-layout, .ui-list, .ui-stat-group, .ui-tabs__list, .ui-filter-bar, .ui-breadcrumb, .ui-empty, .ui-callout, .ui-row-list';
-  const BOXES = '.ui-banner, .ui-card, .ui-table-wrap, .ui-datatable, .ui-list, .ui-grid, .ui-alert, .ui-form-layout, .ui-stat-group, .ui-empty, .ui-prose, .ui-page-header, .ui-heading-group, .ui-heading-row, .ui-section__header, figure, .ui-filter-bar, .ui-tabs__list, .ui-callout, .ui-row-list, p, h1, h2, h3, .ui-breadcrumb';
+  const BLOCK = 'h1, h2, h3, .ui-page-header, .ui-do-dont, .ui-timeline, .ui-heading-group, .ui-heading-row, .ui-section__header, .ui-prose, p, .ui-table-wrap, .ui-datatable, .ui-card, .ui-grid, figure, .ui-alert, .ui-form-layout, .ui-list, .ui-stat-group, .ui-tabs__list, .ui-filter-bar, .ui-breadcrumb, .ui-empty, .ui-callout, .ui-row-list';
+  const BOXES = '.ui-banner, .ui-card, .ui-do-dont, .ui-timeline, .ui-table-wrap, .ui-datatable, .ui-list, .ui-grid, .ui-alert, .ui-form-layout, .ui-stat-group, .ui-empty, .ui-prose, .ui-page-header, .ui-heading-group, .ui-heading-row, .ui-section__header, figure, .ui-filter-bar, .ui-tabs__list, .ui-callout, .ui-row-list, p, h1, h2, h3, .ui-breadcrumb';
   const blocks = main ? [...main.querySelectorAll(BLOCK)].filter(el => usable(el) && !centered(el) && !el.parentElement.closest(BOXES) && !el.closest('.ui-page__aside, .ui-app-shell__detail, aside, nav:not(.ui-breadcrumb), .ui-top-nav, .ui-page-shell__nav')) : [];
   // 첫 열: 왼쪽에 세로로 겹치는 다른 덩어리가 없는 덩어리
   const firstColumn = blocks.filter(el => { const r = rect(el); return !blocks.some(o => o !== el && rect(o).right <= r.left + 1 && rect(o).bottom > r.top + 1 && rect(o).top < r.bottom - 1); });
@@ -550,12 +570,15 @@ export function auditPage(options = {}) {
 
   // 4. 같은 관계의 다른 단계 + 리듬 밖 값 — 그릇마다 형제 사이 거리를 모은다
   // 형제는 화면에 놓인 순서(위에서 아래)로 본다. 쪽 틀이 order 로 자리를 바꾼 칸(접힌 옆 칸)도 보이는 차례대로 잰다
+  // margin-top 이 auto 인 요소: 계산값은 px 로 풀리므로 Typed OM 의 지정값(keyword auto)으로 가린다
+  const pushedDown = el => { try { const v = el.computedStyleMap && el.computedStyleMap().get('margin-top'); return !!v && String(v) === 'auto'; } catch { return false; } };
   const stackedGaps = parent => {
     const kids = [...parent.children].filter(usable).sort((a, b) => rect(a).top - rect(b).top);
     const out = [];
     for (let i = 1; i < kids.length; i++) {
       const a = rect(kids[i - 1]), b = rect(kids[i]);
       if (b.top < a.bottom - 1) continue; // 같은 줄(줄바꿈·가로 배치)
+      if (pushedDown(kids[i])) continue; // 바닥으로 밀어 내린 줄(카드 아래 줄 margin-top: auto)은 간격이 아니라 남는 높이다
       out.push({ prev: kids[i - 1], el: kids[i], gap: round(b.top - a.bottom) });
     }
     return out;
@@ -565,7 +588,9 @@ export function auditPage(options = {}) {
     const relations = [
       { kind: '쪽 직속 형제', sel: '.ui-page:not([data-frame="bands"]), .ui-page__body', role: 'gap-section' },
       { kind: '절 직속 형제', sel: '.ui-section', role: 'gap-block' },
-      { kind: '상자 직속 형제', sel: '.ui-card:not(.ui-card--product)', role: 'gap-group' },
+      { kind: '상자 직속 형제', sel: '.ui-card:not(.ui-card--product, .ui-card--compact)', role: 'gap-group' },
+      // 작은 카드(--compact)는 줄 사이가 역할 토큰이 아니라 부품이 정한 값(8)이다. 같은 관계끼리 따로 모으고 기대값은 그 카드의 gap 이다
+      { kind: '작은 상자 직속 형제', sel: '.ui-card--compact:not(.ui-card--product)', role: null },
     ];
     for (const rel of relations) {
       const byIsland = new Map();
@@ -573,7 +598,7 @@ export function auditPage(options = {}) {
         if (!usable(parent) || skipFor(parent, name)) continue;
         if (rel.kind === '쪽 직속 형제' && parent.matches('.ui-page[data-frame="read"]')) continue; // 읽는 쪽은 __body 로 본다
         const island = parent.closest('[data-density]') || document.documentElement;
-        const expected = round(probe(parent, rel.role));
+        const expected = round(rel.role ? probe(parent, rel.role) : parseFloat(style(parent).rowGap) || 0);
         for (const g of stackedGaps(parent)) {
           if (skipFor(g.el, name)) continue;
           if (!byIsland.has(island)) byIsland.set(island, []);
@@ -583,7 +608,7 @@ export function auditPage(options = {}) {
       for (const list of byIsland.values()) {
         const values = [...new Set(list.map(v => v.gap))];
         const off = list.filter(v => Math.abs(v.gap - v.expected) > TOL);
-        if (values.length > 1 || off.length) warn(name, (off[0] || list[0]).el, `${rel.kind} 사이가 ${values.join(' · ')}px 다(기대 ${rel.role} ${list[0].expected})`, { relation: rel.kind, values, expected: list[0].expected });
+        if (values.length > 1 || off.length) warn(name, (off[0] || list[0]).el, `${rel.kind} 사이가 ${values.join(' · ')}px 다(기대 ${rel.role || "카드 gap"} ${list[0].expected})`, { relation: rel.kind, values, expected: list[0].expected });
       }
     }
     // 막대 아래 ↔ 쪽 머리: 앱 틀 본문 안이면 본문 윗선부터, 아니면 상단 막대 아랫선부터.
@@ -591,7 +616,9 @@ export function auditPage(options = {}) {
     const header = main && [...main.querySelectorAll('.ui-page-header, .ui-heading-group, h1')].find(usable);
     // 쪽 머리 위에 다른 내용(상점 닫힘 알림 띠 같은 것)이 먼저 오면 이 관계가 아니다
     const above = header && [...main.querySelectorAll('*')].some(el => !el.contains(header) && !header.contains(el) && usable(el) && rect(el).height > 0 && rect(el).bottom <= rect(header).top + TOL && !el.closest('.ui-page-header, .ui-heading-group'));
-    if (bar && header && !above && !skipFor(header, name) && !centered(header)) {
+    // 막대와 쪽 틀 사이에 알림 띠(옛 판 문서 알림 같은 ui-banner)가 끼어도 이 관계가 아니다. 띠는 나타나는 움직임(투명도·위로 민 자리) 중에도 자리를 차지하므로 아랫선만 본다
+    const banner = bar && header && [...document.querySelectorAll('.ui-banner')].some(b => !b.closest('[hidden]') && rect(b).height > 0 && !b.contains(header) && rect(b).bottom > rect(bar).bottom + TOL && rect(b).bottom <= rect(header).top + TOL);
+    if (bar && header && !above && !banner && !skipFor(header, name) && !centered(header)) {
       const scroller = header.closest('.ui-app-shell__main');
       const gap = round(rect(header).top - (scroller ? rect(scroller).top : rect(bar).bottom));
       const band = header.closest('.ui-page[data-frame="bands"] > .ui-band');
@@ -632,7 +659,7 @@ export function auditPage(options = {}) {
     for (const el of boxes) { const k = Math.round(rect(el).left); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(el); }
     for (const list of groups.values()) {
       if (list.length < 2) continue;
-      const xs = list.map(el => { const t = el.matches('.ui-card') ? el : el.querySelector('th, td') || el; const x = firstTextX(t); return x == null ? null : round(x); }).filter(x => x != null);
+      const xs = list.map(el => { const t = el.matches('.ui-card') ? el : el.querySelector('th, td') || el; const x = firstInkX(t); return x == null ? null : round(x); }).filter(x => x != null);
       const distinct = [...new Set(xs)];
       if (distinct.length > 1 && Math.max(...xs) - Math.min(...xs) > TOL) warn(name, list[0], `한 열의 카드·표 상자 안 글자가 ${distinct.join(' · ')} 에서 시작한다`, { values: distinct });
     }
@@ -692,7 +719,9 @@ export function auditPage(options = {}) {
       for (const r of rows) {
         const sub = r.querySelector('.ui-table__sub');
         const subShown = sub && visible(sub);
-        const wrapped = [...r.cells].some(c => lineCount(c) > (subShown && c.contains(sub) ? 2 : 1));
+        // 글자가 없는 칸(색 견본·배지 묶음)이 두 줄로 감긴 것도 접힌 행이다: 칸 안 자식 상자를 모은 높이가 줄 높이의 1.8 배를 넘으면 뺀다
+        const stackedKids = c => { const ks = [...c.children].filter(usable); if (!ks.length || subShown && c.contains(sub)) return false; const rs = ks.map(rect); const lh = parseFloat(style(c).lineHeight) || 20; return Math.max(...rs.map(x => x.bottom)) - Math.min(...rs.map(x => x.top)) > lh * 1.8 && [...c.querySelectorAll('*')].some(k => usable(k) && rect(k).top >= Math.min(...rs.map(x => x.top)) + lh); };
+        const wrapped = [...r.cells].some(c => lineCount(c) > (subShown && c.contains(sub) ? 2 : 1) || stackedKids(c));
         if (wrapped) continue;
         (subShown ? double : single).push(r);
       }

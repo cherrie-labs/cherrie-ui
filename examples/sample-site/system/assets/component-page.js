@@ -3,7 +3,7 @@
    원천에 없는 절은 그리지 않는다(「개요」·「샘플에서 쓴 곳」만 늘 있다).
      개요 → 언제 쓰나 → 구성 → 변형과 상태 → 해야 할 것과 하지 말 것 → 접근성과 키보드 → 휴대폰 모양 → 코드
      → 클래스·속성·이벤트·토큰 → 관련 부품 → 샘플에서 쓴 곳 → 변경 기록 → 더 읽기
-   쓰는 부품: Breadcrumb, Heading, Tag, Example, DoDont, Table, Kbd, CodeBlock, CopyButton, List, Card, AspectRatio, Accordion, EmptyState. */
+   쓰는 부품: Breadcrumb, PageHeader, Section, Tag, Example, DoDont, Table, Kbd, CodeBlock, CopyButton, List, Card, AspectRatio, Accordion, EmptyState. */
 (() => {
   const ROOT = "../../../components/";
   const NARROW = window.matchMedia ? matchMedia("(max-width: 599.98px)") : null;
@@ -24,10 +24,10 @@
 
     if (!c) {
       const template = /^Template/.test(name);
-      view.innerHTML = `<div class="ui-stack ui-stack--24">${crumb(name || "없음")}${S.emptyState({ icon: "squares-four",
+      view.innerHTML = `${crumb(name || "없음")}${S.emptyState({ icon: "squares-four",
         title: template ? `화면 견본(${name})은 이 목록에 없습니다` : name ? `「${name}」 컴포넌트가 없습니다` : "컴포넌트 이름이 주소에 없습니다",
         text: template ? "화면 견본은 이 목록에서 뺐습니다. 화면 단위 예시는 샘플 모음의 사이트에서 봅니다." : "이름의 대소문자를 확인하거나 목록에서 고릅니다.",
-        action: `${template ? '<a class="ui-btn ui-btn--secondary" href="../index.html">샘플 모음</a>' : ""}<a class="ui-btn ui-btn--secondary" href="${esc(S.frame.href("components.html"))}">컴포넌트 목록</a>` })}</div>`;
+        action: `${template ? '<a class="ui-btn ui-btn--secondary" href="../index.html">샘플 모음</a>' : ""}<a class="ui-btn ui-btn--secondary" href="${esc(S.frame.href("components.html"))}">컴포넌트 목록</a>` })}`;
       return;
     }
 
@@ -50,7 +50,7 @@
       return `<${tag}>${arr.map(it => `<li>${md(it.text)}${it.sub && it.sub.length ? sub(it) : ""}</li>`).join("")}</${tag}>`;
     }
     function table(head, rows) {
-      return `<div class="ui-table-wrap"><table class="ui-table ui-table--compact"><thead><tr>${head.map(h => `<th scope="col">${md(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(x => `<td>${md(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+      return `<div class="ui-table-wrap"><table class="ui-table"><thead><tr>${head.map(h => `<th scope="col">${md(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(x => `<td>${md(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
     }
     function blocks(bs) {
       return bs.map(b => {
@@ -62,7 +62,7 @@
         return "";
       }).join("");
     }
-    function prose(inner) { return inner ? `<div class="ui-prose app-doc-prose">${inner}</div>` : ""; }
+    function prose(inner) { return inner ? `<div class="ui-prose">${inner}</div>` : ""; }
     function copyName(text, copy) {
       return `<span class="ui-copy-text"><code class="ui-code">${esc(text)}</code><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--xs ui-copy" data-ui="copy" data-copy="${esc(copy || text)}" aria-label="${esc(copy || text)} 복사"></button></span>`;
     }
@@ -110,7 +110,7 @@
          (닫힌 details 안 iframe 은 불러오지도, 초점을 받지도 않는다) */
       if (doc.variantNotes.length || doc.sections.length) {
         const SHOWN = 4;
-        const grid = arr => `<div class="ui-grid ui-grid--auto ui-grid--gap-24 ui-grid--top app-doc-examples" style="--_min: 420px">${arr.map(s => example({ src: `${preview}?section=${s.index}`, title: s.caption, source: s.source })).join("")}</div>`;
+        const grid = arr => `<div class="ui-grid ui-grid--auto ui-grid--top app-doc-examples" style="--_min: 420px">${arr.map(s => example({ src: `${preview}?section=${s.index}`, title: s.caption, source: s.source })).join("")}</div>`;
         const head = doc.sections.length > SHOWN + 1 ? doc.sections.slice(0, SHOWN) : doc.sections;
         const rest = doc.sections.slice(head.length);
         const more = rest.length ? `<div class="ui-accordion"><details class="ui-accordion__item"><summary class="ui-accordion__trigger"><span class="ui-accordion__title">예시 ${rest.length}개 더 보기</span><i class="ui-icon ui-accordion__icon" data-icon="caret-down"></i></summary><div class="ui-accordion__inner"><div class="ui-accordion__content">${grid(rest)}</div></div></details></div>` : "";
@@ -128,7 +128,7 @@
       /* 접근성과 키보드 */
       if (doc.keys.length || doc.a11y.length) {
         add("s-a11y", "접근성과 키보드",
-          `${doc.keys.length ? `<div class="ui-table-wrap"><table class="ui-table ui-table--compact app-doc-keys"><caption class="ui-sr-only">키보드 조작</caption><thead><tr><th scope="col">키</th><th scope="col">동작</th></tr></thead><tbody>${doc.keys.map(r => `<tr><td><span class="app-doc-kbds">${r.keys.map(kbd).join("")}</span></td><td>${md(r.text)}</td></tr>`).join("")}</tbody></table></div>` : ""}${doc.a11y.length ? prose(items(doc.a11y)) : ""}`,
+          `${doc.keys.length ? `<div class="ui-table-wrap"><table class="ui-table app-doc-keys"><caption class="ui-sr-only">키보드 조작</caption><thead><tr><th scope="col">키</th><th scope="col">동작</th></tr></thead><tbody>${doc.keys.map(r => `<tr><td class="ui-table__nowrap"><span class="app-doc-kbds">${r.keys.map(kbd).join("")}</span></td><td class="ui-table__primary">${md(r.text)}</td></tr>`).join("")}</tbody></table></div>` : ""}${doc.a11y.length ? prose(items(doc.a11y)) : ""}`,
           doc.keys.length ? "키 표는 README 문장에서 키 이름이 나오는 조각을 뽑았습니다. 동작 칸은 README 글 그대로입니다." : "");
       }
 
@@ -139,7 +139,7 @@
       /* 코드 */
       if (doc.code.length || doc.codeNotes.length || doc.consumer.length) {
         add("s-code", "코드",
-          `${doc.code.map(b => codeBlock(b.text, b.lang)).join("")}${prose(blocks(doc.codeNotes))}${doc.consumer.length ? `<h3 class="ui-heading ui-heading--3" id="s-consumer">소비자가 주는 것</h3>${prose(blocks(doc.consumer))}` : ""}`);
+          `${doc.code.map(b => codeBlock(b.text, b.lang)).join("")}${prose(blocks(doc.codeNotes))}${doc.consumer.length ? `<div class="ui-stack ui-stack--group"><h3 class="ui-heading ui-heading--3" id="s-consumer">소비자가 주는 것</h3>${prose(blocks(doc.consumer))}</div>` : ""}`);
       }
 
       /* 클래스·속성·이벤트·토큰 */
@@ -147,10 +147,12 @@
       /* README 가 설명하는 이름은 표로, 설명 문장이 없는 이름은 표 아래에 이름만 모은다(빈 설명 칸을 줄줄이 두지 않는다) */
       const t2 = (rows, head, nameFn, what) => {
         const told = rows.filter(r => r.text), bare = rows.filter(r => !r.text);
-        const tableHtml = told.length ? `<div class="ui-table-wrap"><table class="ui-table ui-table--compact app-doc-api"><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${told.map(r => `<tr><td>${nameFn(r)}</td><td>${md(r.text)}</td></tr>`).join("")}</tbody></table></div>` : "";
-        const bareHtml = bare.length ? `<div class="ui-stack ui-stack--8"><p class="ui-text ui-text--sm ui-text--muted">README에 설명 문장이 없는 ${what} ${bare.length}개</p><span class="app-doc-tokens">${bare.map(nameFn).join("")}</span></div>` : "";
+        /* 식별자 열은 내용 폭에 맞추고 꺾지 않는다(ui-table__nowrap). 남는 폭은 설명 열(ui-table__primary) 하나가 갖는다 */
+        const tableHtml = told.length ? `<div class="ui-table-wrap"><table class="ui-table app-doc-api"><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${told.map(r => `<tr><td class="ui-table__nowrap">${nameFn(r)}</td><td class="ui-table__primary">${md(r.text)}</td></tr>`).join("")}</tbody></table></div>` : "";
+        const bareHtml = bare.length ? `<div class="ui-stack ui-stack--item"><p class="ui-text ui-text--sm ui-text--muted">README에 설명 문장이 없는 ${what} ${bare.length}개</p><span class="ui-cluster ui-cluster--12 app-doc-tokens">${bare.map(nameFn).join("")}</span></div>` : "";
         return tableHtml + bareHtml;
       };
+      /* 소제목(h3)과 그 표를 한 묶음(ui-stack--item)으로 둔다. 소제목 아래(gap-item)가 묶음 사이(절 안 gap-block)보다 좁아 소제목이 아래 표에 붙어 읽힌다 */
       const apiParts = [];
       if (api.classes.length) apiParts.push(`<h3 class="ui-heading ui-heading--3" id="s-api-classes">클래스 <span class="ui-text ui-text--subtle">${api.classes.length}</span></h3>${t2(api.classes, ["클래스", "README 설명"], r => copyName(r.name), "클래스")}`);
       if (api.attributes.length) apiParts.push(`<h3 class="ui-heading ui-heading--3" id="s-api-attrs">속성 <span class="ui-text ui-text--subtle">${api.attributes.length}</span></h3>${t2(api.attributes, ["속성", "README 설명"], r => copyName(r.name), "속성")}`);
@@ -159,17 +161,17 @@
       if (api.tokens.length) {
         const kinds = [];
         api.tokens.forEach(t => { let k = kinds.find(x => x.kind === t.kind); if (!k) kinds.push(k = { kind: t.kind, list: [] }); k.list.push(t); });
-        apiParts.push(`<h3 class="ui-heading ui-heading--3" id="s-api-tokens">토큰 의존 <span class="ui-text ui-text--subtle">${api.tokens.length}</span></h3><div class="ui-table-wrap"><table class="ui-table ui-table--compact app-doc-api"><thead><tr><th scope="col">종류</th><th scope="col">토큰(누르면 값으로 갑니다)</th></tr></thead><tbody>${kinds.map(k => `<tr><th scope="row">${esc(k.kind)} <span class="ui-text ui-text--subtle">${k.list.length}</span></th><td><span class="app-doc-tokens">${k.list.map(t => `<span class="ui-copy-text"><a class="ui-link" href="${esc(S.frame.href(t.href))}"><code class="ui-code">--${esc(t.name)}</code></a><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--xs ui-copy" data-ui="copy" data-copy="--${esc(t.name)}" aria-label="--${esc(t.name)} 복사"></button></span>`).join("")}</span></td></tr>`).join("")}</tbody></table></div>`);
+        apiParts.push(`<h3 class="ui-heading ui-heading--3" id="s-api-tokens">토큰 의존 <span class="ui-text ui-text--subtle">${api.tokens.length}</span></h3><div class="ui-table-wrap"><table class="ui-table app-doc-api"><thead><tr><th scope="col">종류</th><th scope="col">토큰(누르면 값으로 갑니다)</th></tr></thead><tbody>${kinds.map(k => `<tr><th scope="row" class="ui-table__nowrap">${esc(k.kind)} <span class="ui-text ui-text--subtle">${k.list.length}</span></th><td class="ui-table__primary"><span class="ui-cluster ui-cluster--12 app-doc-tokens">${k.list.map(t => `<span class="ui-copy-text"><a class="ui-link" href="${esc(S.frame.href(t.href))}"><code class="ui-code">--${esc(t.name)}</code></a><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--xs ui-copy" data-ui="copy" data-copy="--${esc(t.name)}" aria-label="--${esc(t.name)} 복사"></button></span>`).join("")}</span></td></tr>`).join("")}</tbody></table></div>`);
       }
       if (apiParts.length) {
-        add("s-api", "클래스·속성·이벤트·토큰", apiParts.join(""),
+        add("s-api", "클래스·속성·이벤트·토큰", apiParts.map(part => `<div class="ui-stack ui-stack--item">${part}</div>`).join(""),
           `${api.files.map(f => S.code(f)).join(" · ")}에서 뽑았습니다. 설명 칸은 그 이름을 처음 부르는 README 문장이고, 그런 문장이 없는 이름은 표 아래에 이름만 모았습니다.`);
       }
 
       /* 관련 부품 */
       const rel = doc.related.map(n => byName[n]).filter(Boolean);
       if (rel.length) {
-        add("s-related", "관련 부품", `<div class="ui-grid ui-grid--auto ui-grid--gap-16" style="--_min: 220px">${rel.map(r => `<article class="ui-card ui-card--interactive ui-card--compact app-comp" aria-labelledby="rel-${esc(r.name)}"><div class="ui-aspect app-comp__thumb" style="--_ratio: 440 / 275">${S.thumb(r)}</div><div class="ui-card__head"><h3 class="ui-card__title" id="rel-${esc(r.name)}"><a class="app-comp__link" href="${esc(S.frame.componentHref(r.name))}">${esc(r.name)}</a></h3><span class="ui-card__meta">${esc(groupLabel[r.group] || r.group)}</span></div><div class="ui-card__body"><p class="ui-text ui-text--sm ui-text--muted ui-text--clamp-2">${S.inline(r.summary)}</p></div></article>`).join("")}</div>`,
+        add("s-related", "관련 부품", `<div class="ui-grid ui-grid--auto" style="--_min: 220px" data-audit-skip="리듬 밖 값: 같은 줄 카드가 높이를 맞춰 발(ui-card__foot)이 바닥에 붙는다(Card 세로 흐름)">${rel.map(r => `<article class="ui-card ui-card--interactive app-comp" aria-labelledby="rel-${esc(r.name)}"><div class="ui-aspect app-comp__thumb" style="--_ratio: 440 / 275">${S.thumb(r)}</div><div class="ui-card__head"><h3 class="ui-card__title" id="rel-${esc(r.name)}"><a class="app-comp__link" href="${esc(S.frame.componentHref(r.name))}">${esc(r.name)}</a></h3><span class="ui-card__meta">${esc(groupLabel[r.group] || r.group)}</span></div><div class="ui-card__body"><p class="ui-text ui-text--sm ui-text--muted ui-text--clamp-2">${S.inline(r.summary)}</p></div></article>`).join("")}</div>`,
           `README에 이름이 나오는 다른 부품 ${rel.length}개, 처음 나온 차례입니다.`);
       }
     }
@@ -193,24 +195,23 @@
           if (!g) byRelease.push(g = { release: e.release, items: [] });
           g.items.push(e);
         });
-        add("s-changes", "변경 기록", byRelease.map(g => `<div class="ui-stack ui-stack--8"><h3 class="ui-heading ui-heading--3">${esc(g.release)}</h3><ul class="ui-list ui-list--divided">${g.items.map(e => `<li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__meta"><span class="ui-tag">${esc(e.section)}</span></span><span class="ui-list__description app-doc-text">${md(e.text)}</span>${e.action ? `<span class="ui-list__description app-doc-text"><strong>${esc(e.actionLabel)}</strong> · ${md(e.action)}</span>` : ""}</span></div></li>`).join("")}</ul></div>`).join(""),
+        add("s-changes", "변경 기록", byRelease.map(g => `<div class="ui-stack ui-stack--item"><h3 class="ui-heading ui-heading--3">${esc(g.release)}</h3><ul class="ui-list ui-list--divided">${g.items.map(e => `<li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__meta"><span class="ui-tag">${esc(e.section)}</span></span><span class="ui-list__description app-doc-text">${md(e.text)}</span>${e.action ? `<span class="ui-list__description app-doc-text"><strong>${esc(e.actionLabel)}</strong> · ${md(e.action)}</span>` : ""}</span></div></li>`).join("")}</ul></div>`).join(""),
           `${S.code("CHANGELOG.md")}에서 이 부품 이름이나 클래스가 나오는 항목 ${doc.changes.length}개를 골랐습니다.`);
       }
 
       /* 더 읽기: 표준 절에 잇지 못한 README 절 */
       if (doc.more.length) {
-        add("s-more", "더 읽기", doc.more.map(m => `<section class="ui-stack ui-stack--8"><h3 class="ui-heading ui-heading--3">${md(m.title)}</h3>${prose(blocks(m.blocks))}</section>`).join(""),
+        add("s-more", "더 읽기", doc.more.map(m => `<section class="ui-stack ui-stack--item"><h3 class="ui-heading ui-heading--3">${md(m.title)}</h3>${prose(blocks(m.blocks))}</section>`).join(""),
           "README의 나머지 절입니다. 절 이름은 README 그대로입니다.");
       }
     }
 
     const readmeLink = c.readme ? `<a class="ui-link" href="${ROOT}${esc(c.name)}/README.md">README.md 원문</a>` : "";
+    /* 쪽 머리(PageHeader): 1번 자리 경로 · 제목 + 분류 태그 · 설명 · 메타 줄. 절은 구분선 절(Section)이다 */
     view.innerHTML =
-      `<div class="app-doc">` +
-      `<div class="ui-stack ui-stack--16">${crumb(c.name)}<div class="ui-heading-group"><div class="ui-heading-row"><h1 class="ui-heading ui-heading--1">${esc(c.name)}</h1><span class="ui-tag">${esc(groupLabel[c.group] || c.group)}</span></div><p class="ui-heading__desc">${c.summary ? md(c.summary) : "README.md 가 없습니다."}</p><p class="ui-text ui-text--sm ui-text--subtle app-doc-meta"><span>${esc(S.usageLine(c))}</span>${readmeLink}<a class="ui-link" href="${esc(preview)}" target="_blank" rel="noopener">미리보기만 따로 열기</a></p></div></div>` +
+      `<header class="ui-page-header">${crumb(c.name)}<div class="ui-page-header__row"><h1 class="ui-page-header__title">${esc(c.name)}</h1><span class="ui-tag">${esc(groupLabel[c.group] || c.group)}</span></div><p class="ui-page-header__desc">${c.summary ? md(c.summary) : "README.md 가 없습니다."}</p><p class="ui-page-header__meta app-doc-meta"><span>${esc(S.usageLine(c))}</span>${readmeLink}<a class="ui-link" href="${esc(preview)}" target="_blank" rel="noopener">미리보기만 따로 열기</a></p></header>` +
       (doc ? "" : S.emptyState({ compact: true, icon: "file-text", title: "README.md 가 없어 표준 절을 만들지 못했습니다", text: `components/${c.name}/README.md 를 쓰고 build.py 를 다시 실행합니다.` })) +
-      sections.map(s => `<section class="ui-stack ui-stack--16 app-doc-sec" aria-labelledby="${s.id}"><div class="ui-stack ui-stack--4"><h2 class="ui-heading ui-heading--2" id="${s.id}">${esc(s.title)}</h2>${s.lead ? `<p class="ui-text ui-text--sm ui-text--muted">${s.lead}</p>` : ""}</div>${s.body}</section>`).join("") +
-      `</div>`;
+      sections.map((s, i) => `<section class="ui-section${i ? " ui-section--divided" : ""}" aria-labelledby="${s.id}"><div class="ui-section__header"><div class="ui-section__heading"><h2 class="ui-section__title" id="${s.id}">${esc(s.title)}</h2>${s.lead ? `<p class="ui-section__desc">${s.lead}</p>` : ""}</div></div>${s.body}</section>`).join("");
 
     /* 좁은 폭으로 바뀌면 「샘플에서 쓴 곳」을 접고, 넓어지면 편다 */
     if (NARROW && NARROW.addEventListener) NARROW.addEventListener("change", () => {

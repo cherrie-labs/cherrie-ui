@@ -1,9 +1,10 @@
-/* 네 쪽이 같이 쓰는 틀(위 막대·문서 트리·좁은 폭 서랍·검색 팔레트·경로)을 채운다.
+/* 네 쪽이 같이 쓰는 틀(위 막대·왼쪽 탐색 틀의 문서 트리·좁은 폭 서랍·검색 팔레트·경로)을 채운다.
+   겉 틀은 TopNav --full + ui-page-shell(왼쪽 탐색 240, 바탕 bg-side)이다. 탐색의 지금 쪽·절은 사이드바의 흰 알약으로 보인다.
    bundle.js 보다 먼저 실행돼, Armatura 가 처음 훑을 때 완성된 마크업을 본다.
    주소의 ?scenario= 와 ?v= 는 화면 안 링크가 이어 붙인다(app.js keepParams). */
 (() => {
   const S = window.DocsSite;
-  const root = document.querySelector(".app-docs");
+  const root = document.body;
   const page = root.getAttribute("data-page");
   const params = new URLSearchParams(location.search);
   const version = params.get("v") || S.LATEST;
@@ -75,14 +76,14 @@
   });
 
   function versionSelect(id) {
-    return `<div class="app-version"><label class="ui-text ui-text--sm ui-text--muted" for="${id}">버전</label><div class="ui-select-wrap"><select class="ui-select ui-select--sm" id="${id}" data-version-select>${S.VERSIONS.map(v => `<option value="${v.id}"${v.id === version ? " selected" : ""}>${esc(v.label)}</option>`).join("")}</select><i class="ui-icon" data-icon="caret-down" aria-hidden="true"></i></div></div>`;
+    return `<div class="app-version"><label class="ui-text ui-text--sm ui-text--muted" for="${id}">버전</label><div class="ui-select-wrap"><select class="ui-select" id="${id}" data-version-select>${S.VERSIONS.map(v => `<option value="${v.id}"${v.id === version ? " selected" : ""}>${esc(v.label)}</option>`).join("")}</select><i class="ui-icon" data-icon="caret-down" aria-hidden="true"></i></div></div>`;
   }
 
   const combo = `<span class="ui-kbd-combo app-search__keys"><kbd class="ui-kbd ui-kbd--sm">${isMac ? "⌘" : "Ctrl"}</kbd><span class="ui-kbd-combo__sep" aria-hidden="true">+</span><kbd class="ui-kbd ui-kbd--sm">K</kbd></span>`;
 
   /* 자리표시 div 를 막대로 바꿔 끼운다. 감싼 채 두면 sticky 가 그 div 높이 안에 갇혀 스크롤과 함께 사라진다. */
   document.querySelector('[data-shell="top"]').outerHTML =
-    `<header class="ui-top-nav ui-top-nav--full" data-ui="top-nav"><div class="ui-top-nav__inner"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-top-nav__toggle" data-ui-open="nav" aria-label="문서 목차 열기" aria-haspopup="dialog">${icon("list")}</button><a class="ui-top-nav__brand" href="index.html">잇다</a><nav class="ui-top-nav__links" aria-label="주요 메뉴">${LINKS.map(l => `<a class="ui-top-nav__link" href="${l.href}"${l.on ? ' aria-current="page"' : ""}>${l.label}</a>`).join("")}</nav><div class="ui-top-nav__actions"><button type="button" class="ui-btn ui-btn--secondary ui-btn--sm app-search" data-ui-open="search" aria-label="문서 검색 (${isMac ? "⌘K" : "Ctrl+K"})">${icon("magnifying-glass")}<span class="app-search__text">문서 검색</span>${combo}</button>${versionSelect("version")}</div></div></header>`;
+    `<header class="ui-top-nav ui-top-nav--full" data-ui="top-nav"><div class="ui-top-nav__inner"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-top-nav__toggle" data-ui-open="nav" aria-label="문서 목차 열기" aria-haspopup="dialog">${icon("list")}</button><a class="ui-top-nav__brand" href="index.html">잇다</a><nav class="ui-top-nav__links" aria-label="주요 메뉴">${LINKS.map(l => `<a class="ui-top-nav__link" href="${l.href}"${l.on ? ' aria-current="page"' : ""}>${l.label}</a>`).join("")}</nav><div class="ui-top-nav__actions"><button type="button" class="ui-btn ui-btn--secondary app-search" data-ui-open="search" aria-label="문서 검색 (${isMac ? "⌘K" : "Ctrl+K"})">${icon("magnifying-glass")}<span class="app-search__text">문서 검색</span>${combo}</button>${versionSelect("version")}</div></div></header>`;
 
   /* 좁은 폭(767px 아래)에서는 검색 단추가 글자 없이 아이콘만 남아, 정사각형 아이콘 단추(ui-btn--icon)로 바꾼다 */
   const narrowTop = window.matchMedia("(max-width: 767px)");
@@ -111,11 +112,11 @@
   palette.innerHTML = `<div class="ui-command-palette__panel"><div class="ui-command-palette__search">${icon("magnifying-glass")}<span class="ui-command-palette__crumb" hidden></span><input class="ui-command-palette__input" type="text" placeholder="쪽, 절, 함수 이름 검색" aria-label="쪽, 절, 함수 이름 검색"></div><div class="ui-command-palette__list"></div><div class="ui-command-palette__empty" hidden></div><div class="ui-command-palette__foot"><span><kbd class="ui-kbd">↑</kbd><kbd class="ui-kbd">↓</kbd> 이동</span><span><kbd class="ui-kbd">↵</kbd> 열기</span><span><kbd class="ui-kbd">esc</kbd> 닫기</span></div></div>`;
   root.appendChild(palette);
 
-  /* 경로: 샘플 모음 › 잇다 문서 › 지금 쪽 */
+  /* 경로: 샘플 모음 › 잇다 문서 › 지금 쪽. 쪽 머리(ui-page-header) 1번 자리에 경로 하나만 둔다(분류 라벨은 두지 않는다).
+     쪽 머리는 본문을 불러온 뒤 생기므로, app.js 가 쪽 머리 맨 앞에 끼운다 */
   const me = S.PAGES.filter(p => p.page === page)[0];
   const sep = `<span class="ui-breadcrumb__sep" aria-hidden="true">${icon("caret-right")}</span>`;
-  const crumb = document.querySelector('[data-shell="crumb"]');
-  if (crumb) crumb.innerHTML = `<nav class="ui-breadcrumb" aria-label="경로"><ol class="ui-breadcrumb__list"><li class="ui-breadcrumb__item"><a class="ui-breadcrumb__link" href="../index.html">샘플 모음</a>${sep}</li><li class="ui-breadcrumb__item"><a class="ui-breadcrumb__link" href="index.html">잇다 문서</a>${sep}</li><li class="ui-breadcrumb__item"><span class="ui-breadcrumb__current" aria-current="page">${esc(me.title)}</span></li></ol></nav>`;
+  const crumb = `<nav class="ui-breadcrumb" aria-label="경로"><ol class="ui-breadcrumb__list"><li class="ui-breadcrumb__item"><a class="ui-breadcrumb__link" href="../index.html">샘플 모음</a>${sep}</li><li class="ui-breadcrumb__item"><a class="ui-breadcrumb__link" href="index.html">잇다 문서</a>${sep}</li><li class="ui-breadcrumb__item"><span class="ui-breadcrumb__current" aria-current="page">${esc(me.title)}</span></li></ol></nav>`;
 
-  window.DocsShell = { page, version, params, esc, icon };
+  window.DocsShell = { page, version, params, esc, icon, crumb };
 })();

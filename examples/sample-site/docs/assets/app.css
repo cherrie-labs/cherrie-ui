@@ -1,4 +1,5 @@
 /* 제품 층. 이 문서 사이트에만 있는 배치만 둔다. 값은 토큰에서만 가져온다.
+   겉 틀은 TopNav --full + 왼쪽 탐색 틀(ui-page-shell), 본문은 읽는 쪽 틀(ui-page data-frame="read")이다. 여백·폭·목차 자리는 쪽 틀이 정한다.
    Armatura 의 결함을 여기서 덮어 가리지 않는다 — 이 샘플은 결함을 찾는 기준 화면이다. */
 @layer armatura, product;
 
@@ -7,33 +8,22 @@
   html { scroll-padding-top: calc(var(--bar) + var(--space-16)); }
   body { margin: 0; background: var(--bg); }
 
-  /* 세 칸: 문서 트리 · 본문 · 이 쪽의 목차.
-     목차 칸 폭을 정하는 토큰이 없어 간격 토큰을 곱해 쓴다(README 「지금 보이는 결함」). */
-  .app-docs__grid { display: grid; grid-template-columns: auto minmax(0, 1fr) calc(var(--space-64) * 3 + var(--space-32)); }
-  .app-docs__side { position: sticky; top: var(--bar); align-self: start; height: calc(100dvh - var(--bar)); overflow-y: auto; }
-  .app-docs__side .ui-sidebar { min-height: 100%; }
-  .app-docs__main { min-width: 0; padding: var(--space-32) var(--space-48) var(--space-64); }
-  .app-docs__body { display: grid; gap: var(--space-32); max-width: var(--prose-max); margin-inline: auto; }
-  .app-docs__toc { position: sticky; top: var(--bar); align-self: start; max-height: calc(100dvh - var(--bar)); overflow-y: auto; padding: var(--space-32) var(--space-24) var(--space-32) 0; }
-
-  /* 함수 목록 표: 600px 미만에서 긴 함수 이름이 표를 넓혀 설명 열을 화면 밖으로 밀지 않게, 이름을 아무 글자에서나 줄바꿈한다 */
+  /* 함수 목록 표: 600px 미만에서 긴 함수 이름이 표를 넓혀 설명 열을 화면 밖으로 밀지 않게, 이름 칸만 꺾기를 허락한다.
+     넓은 폭에서는 식별자 열이 꺾이지 않는다(ui-table__nowrap). 이름 칸이 꺾이면 설명 열(ui-table__primary)이 남는 폭을 다 가져가
+     이름이 두 글자씩 꺾이므로, 이 폭에서는 설명 열 폭도 표 자동 배분(width: auto)으로 돌린다 */
   @media (max-width: 599.98px) {
+    .app-fn-table td:first-child { white-space: normal; }
     .app-fn-table td:first-child .ui-code { overflow-wrap: anywhere; }
+    .app-fn-table td.ui-table__primary { width: auto; }
   }
-
-  /* 이 쪽의 목차 — Armatura 에 목차 컴포넌트가 없어 링크 목록으로 짠다 */
-  .app-toc { display: grid; gap: var(--space-8); }
-  .app-toc__list { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
-  .app-toc__link { display: block; overflow-wrap: anywhere; padding: var(--space-4) 0 var(--space-4) var(--space-12); border-left: 1px solid var(--border); text-decoration: none; }
-  .app-toc__link[aria-current="true"] { border-left-color: var(--accent); color: var(--accent-text); font-weight: 600; }
 
   /* 위 막대의 버전 고르기와 검색 단추 */
   /* 버전 묶음은 검색 단추와 다른 일이라 묶음 사이를 16px(막대 동작 간격 4px + 12px) 띄운다 */
-  .app-version { display: flex; align-items: center; gap: var(--space-8); margin-inline-start: var(--space-12); }
-  .app-search { gap: var(--space-8); }
+  .app-version { display: flex; align-items: center; gap: var(--gap-item); margin-inline-start: var(--space-12); /* spacing: 막대 동작 간격 4 + 12 = 묶음 사이 16 */ }
+  .app-search { gap: var(--gap-item); }
 
   /* 본문 안 함수 머리: 이름과 배지를 한 줄에, 좁으면 줄을 바꾼다 */
-  .app-sig { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); }
+  .app-sig { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap-item); }
 
   /* 이전·다음 쪽: 있는 카드만 그린다. 「다음」은 하나만 있어도 오른쪽 칸에, 글자는 오른쪽 정렬(블로그 「다음 글 →」과 같은 표기) */
   .app-pager__next { text-align: end; }
@@ -41,17 +31,10 @@
   @media (min-width: 768px) { .app-pager__next { grid-column: 2; } }
 
   /* 변경 기록의 변경 줄 */
-  .app-changes { display: grid; gap: var(--space-8); margin: var(--space-8) 0 0; padding: 0; list-style: none; }
-  .app-changes li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: var(--space-8); }
+  .app-changes { display: grid; gap: var(--gap-item); margin: var(--gap-item) 0 0; padding: 0; list-style: none; }
+  .app-changes li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: var(--gap-item); }
 
-  @media (max-width: 1199px) {
-    .app-docs__grid { grid-template-columns: auto minmax(0, 1fr); }
-    .app-docs__toc { display: none; }
-  }
   @media (max-width: 767px) {
-    .app-docs__grid { grid-template-columns: minmax(0, 1fr); }
-    .app-docs__side { display: none; }
-    .app-docs__main { padding: var(--space-24) var(--space-16) var(--space-48); }
     .app-search__text, .app-search__keys { display: none; }
   }
 }

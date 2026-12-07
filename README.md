@@ -14,7 +14,7 @@
 
 | | |
 | --- | --- |
-| 컴포넌트 | <!-- count:components -->106<!-- /count -->개. 기본 요소·배치·탐색·동작·입력·상태·겹침·데이터·내용·사람, 그리고 화면 견본 7종 |
+| 컴포넌트 | <!-- count:components -->107<!-- /count -->개. 기본 요소·배치·탐색·동작·입력·상태·겹침·데이터·내용·사람, 그리고 화면 견본 7종 |
 | 토큰 | 색·글자·간격·모서리·그림자·움직임을 `tokens.json` 하나에서 CSS 변수로 |
 | 테마 | 라이트·다크. 글자와 바탕의 대비는 `check_contrast.py`가 모든 쌍을 검사한다 |
 | 의존 | 없다. HTML 마크업 + `ui-` 클래스 + 프레임워크 없는 스크립트 하나 |
@@ -443,7 +443,7 @@ python3 scripts/brand.py "#E64885"  # 대표색 하나로 brand 열 단계 만�
 
 ## 컴포넌트
 
-모두 <!-- count:components -->106<!-- /count -->개다(맨 앞의 전체 목록 카드 `Catalog` 제외). 이 숫자는 `scripts/build_catalog.py`가 `components/` 폴더를 세어 채운다. 묶음은 디자인 시스템 페이지의 분류와 같다.
+모두 <!-- count:components -->107<!-- /count -->개다(맨 앞의 전체 목록 카드 `Catalog` 제외). 이 숫자는 `scripts/build_catalog.py`가 `components/` 폴더를 세어 채운다. 묶음은 디자인 시스템 페이지의 분류와 같다.
 
 ### 기본 요소
 
@@ -598,6 +598,7 @@ python3 scripts/brand.py "#E64885"  # 대표색 하나로 brand 열 단계 만�
 | `TemplateForm` | 입력 칸이 많은 긴 폼의 견본이다. |
 | `TemplateDashboard` | 진척을 한 화면에서 훑고 봐야 할 곳으로 들어가는 요약 화면 견본. |
 | `TemplateListDetail` | 행을 누르면 오른쪽 상세 칸이 목록을 밀어내며 열리는 업무 화면 견본이다. |
+| `TemplateDocs` | 왼쪽 탐색, 읽는 본문, 오른쪽 목차로 이루어진 문서 쪽 견본이다. |
 | `TemplateSettings` | 왼쪽에 설정 분류를 두고 오른쪽에 분류별 내용을 보이는 설정 화면 견본이다. |
 
 ### 사람

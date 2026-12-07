@@ -7,14 +7,22 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 import { auditPage, PAGE_GATES, PAGE_WARNINGS } from './audit.mjs';
-import { loadLayoutTokens, bundleClasses } from './layout-tokens.mjs';
+import { loadLayoutTokens, bundleClasses, componentReadmes } from './layout-tokens.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const tokensCss = await fs.readFile(path.join(root, 'tokens.css'), 'utf8');
 const bundleCss = await fs.readFile(path.join(root, 'components/bundle.css'), 'utf8');
 const { spacing } = await loadLayoutTokens(root);
 const bundleJs = await fs.readFile(path.join(root, 'components/bundle.js'), 'utf8');
-const options = { spacing, classes: bundleClasses(bundleCss, bundleJs) };
+const options = { spacing, classes: bundleClasses(bundleCss, bundleJs, await componentReadmes(root)) };
+
+// 아는 클래스: CSS 선택자, 부품 스크립트가 넣는 이름, README 마크업 견본. 스크립트의 잘린 조각과 README 산문 속 이름은 넣지 않는다
+{
+  const k = bundleClasses('.ui-card{}', 'el.className = "ui-code-block__copy-label"; x = `ui-tag--${tone}`;', ['뿌리는 `ui-prose-only`다.\n```html\n<nav class="ui-breadcrumb x" aria-label="경로"></nav>\n```']);
+  assert.deepEqual(k, ['ui-breadcrumb', 'ui-card', 'ui-code-block__copy-label']);
+  for (const c of ['ui-breadcrumb', 'ui-command-palette__empty-actions', 'ui-example__copy', 'ui-do-dont__item--do']) assert(options.classes.includes(c), c);
+  assert(!options.classes.includes('ui-stack--48'));
+}
 
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const page = await browser.newPage();
@@ -64,7 +72,9 @@ try {
   r = await run(appShell(30)); assert(has(r, '상표와 쪽 제목', 'sbrand'), 'AppShell: 상표 x ≠ 사이드 항목 안쪽 x');
   const shell = pad => `<header class="ui-top-nav ui-top-nav--full"><div class="ui-top-nav__inner"><a class="ui-top-nav__brand" id="pbrand" href="#">상표</a></div></header><div class="ui-page-shell"><nav class="ui-page-shell__nav"><div class="ui-sidebar"><ul class="ui-sidebar__list"><li><a class="ui-sidebar__item" href="#" ${pad ? `style="padding-left:${pad}px"` : ''}><span class="ui-sidebar__label">시작</span></a></li></ul></div></nav><main class="ui-page"><header class="ui-page-header"><div class="ui-page-header__row"><h1 class="ui-page-header__title">시작</h1></div></header></main></div>`;
   r = await run(shell()); none(r, '상표와 쪽 제목');
-  r = await run(shell(20)); assert(has(r, '상표와 쪽 제목', 'pbrand'), 'ui-page-shell: 상표 x ≠ 탐색 항목 글자 x');
+  r = await run(shell(20)); assert(has(r, '상표와 쪽 제목', 'pbrand'), 'ui-page-shell: 상표 x ≠ 탐색 항목 안쪽 x');
+  // 탐색이 서랍으로 간 폭(768px 미만)에서는 상표가 메뉴 단추 뒤에 서므로 판정하지 않는다(앱 틀 서랍 폭과 같다)
+  r = await run(shell(20).replace('<a class="ui-top-nav__brand"', '<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-top-nav__toggle" aria-label="메뉴">≡</button><a class="ui-top-nav__brand"'), { width: 390 }); none(r, '상표와 쪽 제목');
 
   // 3. 시작선 수 — 1~7px 어긋남은 경고, 16·24 배수 들여쓰기는 통과
   r = await run(`${topNav}<main class="ui-page"><h1 class="ui-page-header__title">제목</h1><p>첫 문단</p><p id="nudged" style="margin-left:4px">어긋난 문단</p></main>`);
@@ -79,6 +89,15 @@ try {
   r = await run(goodPage, { css: '#page{padding-top:20px}' });
   assert(r.warnings.some(w => w.category === '같은 관계의 다른 단계' && w.relation === '막대 아래 ↔ 쪽 머리'), '막대 아래 ↔ 쪽 머리 ≠ page-pad-top');
 
+  // 카드 아래 줄을 바닥으로 미는 margin-top: auto 는 간격으로 세지 않는다. 작은 카드(--compact, gap 8)는 보통 카드(gap-group)와 따로 견준다
+  const cards = `<main class="ui-page"><div class="ui-grid ui-grid--2">
+    <article class="ui-card"><div class="ui-card__head"><h3 class="ui-card__title">가</h3></div><div class="ui-card__body">짧은 본문</div><div class="ui-card__foot"><a class="ui-link" href="#">열기</a></div></article>
+    <article class="ui-card"><div class="ui-card__head"><h3 class="ui-card__title">나</h3></div><div class="ui-card__body">긴 본문<br>둘째 줄<br>셋째 줄<br>넷째 줄</div><div class="ui-card__foot"><a class="ui-link" href="#">열기</a></div></article>
+  </div><div class="ui-grid ui-grid--2"><div class="ui-card ui-card--compact"><span>아이콘</span><span>이름</span></div><div class="ui-card ui-card--compact"><span>아이콘</span><span>이름</span></div></div></main>`;
+  r = await run(cards); none(r, '같은 관계의 다른 단계');
+  r = await run(cards.replace('<div class="ui-card__body">짧은 본문</div>', '<div class="ui-card__body" id="cardodd" style="margin-top:4px">짧은 본문</div>'));
+  assert(has(r, '같은 관계의 다른 단계', 'cardodd'), '카드 안 형제 간격이 어긋나면 그대로 경고');
+
   // 5. 행 높이 — 한 줄 행은 row-h 하나, 보조 줄 행은 따로, 접힌 행은 뺀다
   const table = extra => `<main class="ui-page"><div class="ui-table-wrap"><table class="ui-table" style="width:600px"><thead><tr><th>이름</th><th>값</th></tr></thead><tbody id="rows">
     <tr><td>가</td><td>1</td></tr><tr><td>나</td><td>2</td></tr>
@@ -87,6 +106,17 @@ try {
   r = await run(table('')); none(r, '행 높이');
   r = await run(table('<tr><td style="padding-block:20px">라</td><td>5</td></tr>'));
   assert(has(r, '행 높이', 'rows'), '한 줄 행 높이가 둘이면 경고');
+  // 복사 단추가 붙은 이름(ui-copy-text)은 조작 요소 칸이라 행이 row-h 다. 이름 칸 글자에 싸여 있거나 조작만 든 묶음(ui-cluster)에 있어도 같다
+  const copy = n => `<span class="ui-copy-text"><code class="ui-code">${n}</code><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--xs ui-copy" aria-label="${n} 복사"></button></span>`;
+  r = await run(`<main class="ui-page"><div class="ui-table-wrap"><table class="ui-table" style="width:600px"><thead><tr><th>이름</th><th>값</th></tr></thead><tbody id="copyrows">
+    <tr><td>${copy('gutter')}</td><td>1</td></tr><tr><td><span class="ui-table__primary">${copy('measure')}</span></td><td>2</td></tr>
+    <tr><th scope="row" class="ui-table__nowrap">글자</th><td class="ui-table__primary"><span class="ui-cluster ui-cluster--12">${copy('label')}${copy('body')}</span></td></tr><tr><td>가</td><td>3</td></tr></tbody></table></div></main>`);
+  none(r, '행 높이');
+  // 글자 없는 견본 묶음이 두 줄로 감긴 칸은 접힌 행으로 보고 뺀다
+  const sw = '<span style="display:inline-block;width:60px;height:20px;background:#ccc"></span>';
+  r = await run(`<main class="ui-page"><div class="ui-table-wrap"><table class="ui-table" style="width:600px"><thead><tr><th>이름</th><th>견본</th></tr></thead><tbody id="swrows">
+    <tr><td>가</td><td>1</td></tr><tr><td>나</td><td>2</td></tr><tr><td>다</td><td style="width:130px"><span class="ui-cluster ui-cluster--4">${sw}${sw}${sw}<span class="ui-badge">통과</span></span></td></tr></tbody></table></div></main>`);
+  none(r, '행 높이');
 
   // 6. 제목 순서 — 카드 제목이 절 제목보다 크면 경고, 읽는 쪽 copy-lead < copy-prose 면 경고
   const order = `<main class="ui-page"><header class="ui-page-header"><div class="ui-page-header__row"><h1 class="ui-page-header__title">쪽</h1></div></header><section class="ui-section"><div class="ui-section__header"><h2 class="ui-section__title">절</h2></div><article class="ui-card"><h3 class="ui-card__title" id="ctitle">카드</h3></article></section></main>`;
@@ -108,6 +138,24 @@ try {
   r = await run(`<main class="ui-page"><div class="ui-card" id="real">카드</div><div class="ui-card ui-card--imaginary" id="ghost">없는 변형</div></main>`);
   assert(has(r, '없는 클래스', 'ghost')); assert(!has(r, '없는 클래스', 'real'));
   assert(hits(r, '없는 클래스').every(w => w.className === 'ui-card--imaginary'));
+
+  // 읽는 쪽이 좁아 옆 칸이 쪽 머리 아래로 올라가도(CSS order) 형제 사이는 보이는 순서로 잰다
+  const readPage = `<main class="ui-page" data-frame="read"><header class="ui-page-header"><div class="ui-page-header__row"><h1 class="ui-page-header__title">제목</h1></div></header><div class="ui-page__body" id="rb"><p>글</p><p>글</p></div><aside class="ui-page__aside"><nav class="ui-toc"><ol class="ui-toc__list"><li><a class="ui-toc__link" href="#a">절</a></li></ol></nav></aside></main>`;
+  r = await run(readPage, { width: 700, css: '#rb > p{margin:0}' }); none(r, '리듬 밖 값'); none(r, '같은 관계의 다른 단계');
+
+  // 글 폭: 가로로 스크롤하는 표 감싸개 안의 긴 글은 감싸개 끝에서 자른다
+  r = await run(`<main class="ui-page" data-frame="read"><div class="ui-page__body"><div class="ui-prose" id="pr"><p>글</p><div class="ui-table-wrap"><table class="ui-table"><tbody><tr><td class="ui-table__nowrap">${'아주긴이름'.repeat(60)}</td></tr></tbody></table></div></div></div></main>`);
+  assert(!r.warnings.some(w => w.category === '글 폭'), '스크롤 상자 안 글은 글 폭에 넣지 않는다');
+  r = await run(`<main class="ui-page"><div class="ui-prose" id="pr2" style="max-width:none"><p style="white-space:nowrap">${'넓은문단'.repeat(80)}</p></div></main>`);
+  assert(r.warnings.some(w => w.category === '글 폭'), '넓은 문단은 글 폭 경고');
+
+  // 행 높이: 내용이 row-h 보다 높아 늘어난 행끼리는, 아래 선이 없는 마지막 행도 같은 높이로 본다
+  const tallRows = n => `<main class="ui-page"><div class="ui-table-wrap"><table class="ui-table" id="tall"><tbody>${'<tr><td><span style="display:inline-block;height:28px">이름</span></td></tr>'.repeat(n)}</tbody></table></div></main>`;
+  r = await run(tallRows(3)); assert(!hits(r, '행 높이').some(w => /높이가/.test(w.message)), '마지막 행의 빠진 선 1px 는 차이로 보지 않는다');
+
+  // 상자 안 글자 시작: 첫 글자가 면이 있는 코드 조각 안이면 조각의 왼쪽 끝을 시작으로 본다(flex 안에서 block 이 된 조각도)
+  r = await run(`<main class="ui-page"><div class="ui-stack ui-stack--block"><article class="ui-card"><div class="ui-card__head"><h3 class="ui-card__title"><code class="ui-code">border-subtle</code></h3></div></article><article class="ui-card"><div class="ui-card__head"><h3 class="ui-card__title">글자</h3></div></article></div></main>`);
+  none(r, '상자 안 글자 시작');
 
   // 9. 제목 아래 < 제목 위
   r = await run(goodPage); none(r, '제목 아래 < 제목 위');
@@ -151,6 +199,13 @@ try {
   r = await run(bandsPage); none(r, '같은 관계의 다른 단계');
   r = await run(bandsPage, { css: "#bhead{margin-top:24px}" }); assert(has(r, "같은 관계의 다른 단계", "bhead"), '띠 제목이 band-pad 에서 어긋나면 잡는다');
 
+  // 막대와 쪽 틀 사이에 알림 띠(ui-banner)가 끼면 막대 아래 ↔ 쪽 머리를 재지 않는다. 띠가 없으면 그대로 잰다
+  const bannered = goodPage.replace('<main class="ui-page" id="page">', '<div class="ui-banner ui-banner--warning" role="status">옛 판 문서를 보고 있습니다</div><main class="ui-page" id="page">');
+  r = await run(bannered);
+  assert(!r.warnings.some(w => w.relation === '막대 아래 ↔ 쪽 머리'), '알림 띠 아래 쪽 머리는 막대 아래 관계가 아니다');
+  r = await run(goodPage, { css: '#page{padding-top:20px}' });
+  assert(r.warnings.some(w => w.relation === '막대 아래 ↔ 쪽 머리'), '알림 띠가 없으면 여전히 잰다');
+
   // 표: 열 묶음 머리 행(th scope=colgroup)은 항목 행 높이에 넣지 않는다. 표 마지막 행은 아래 선이 없어도 같은 높이로 본다
   const tbl = rows => `<main class="ui-page"><div class="ui-table-wrap"><table class="ui-table" id="tb"><thead><tr><th>이름</th><th>값</th></tr></thead><tbody>${rows}</tbody></table></div></main>`;
   r = await run(tbl(`<tr><th scope="colgroup" colspan="2">묶음</th></tr>${'<tr><td>가</td><td>1</td></tr>'.repeat(3)}`)); none(r, '행 높이'); none(r, '390px 수렴');
@@ -167,7 +222,7 @@ try {
 
   // 경고 행은 관문 여부와 위치를 갖는다
   assert(r.warnings.every(w => typeof w.gate === 'boolean' && w.selector && w.rect));
-  console.log('PASS: 관문 아홉(밀도 속성과 섬 · 상표와 쪽 제목 3틀 + 좁은 폭 메뉴 단추 · 시작선 수 · 같은 관계의 다른 단계 · 행 높이 · 제목 순서 · 390px 수렴 · 없는 클래스 · 제목 아래 < 제목 위) · data-audit-skip · 스크롤된 쪽 · 접힌 옆 칸 순서 · 글 폭의 코드 · Cluster 안 글 줄 · 띠 쪽 머리 · 표 묶음 머리 행과 마지막 행 · 스크립트가 다는 클래스 · 배지로 시작하는 제목');
+  console.log('PASS: 관문 아홉(밀도 속성과 섬 · 상표와 쪽 제목 3틀 + 좁은 폭 메뉴 단추 · 시작선 수 · 같은 관계의 다른 단계 · 행 높이 · 제목 순서 · 390px 수렴 · 없는 클래스 · 제목 아래 < 제목 위) · data-audit-skip · 스크롤된 쪽 · 접힌 옆 칸 순서 · 글 폭의 코드 · Cluster 안 글 줄 · 띠 쪽 머리 · 표 묶음 머리 행과 마지막 행 · 스크립트가 다는 클래스 · 배지로 시작하는 제목 · 알림 띠 아래 쪽 머리');
 } finally {
   await browser.close();
 }
