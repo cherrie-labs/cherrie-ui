@@ -14,7 +14,11 @@
 //   5. 쓰임 한 줄: 첫 문장 뒤에 금지·한정 규칙(「쓰지 않는다」·「에만 쓴다」 등)이 있는 역할 토큰은 tokens.json summary 가 있고, 보이는 한 줄에 그 규칙이 있다
 //   6. 원시 팔레트는 단계마다 한 칸인 띠 한 줄이다(칸의 위 끝이 모두 같다)
 //   7. 390px: 색 쪽이 가로로 넘치지 않고, 역할 표의 모든 행이 두 줄 목록 행(견본·이름 / 두 테마 값·쓰임)으로 접힌다. 펼침 단추의 누름 범위가 44×44px 이상이다.
-//      쪽 길이는 회귀 상한(H390_CEIL) 이하인지만 잰다. 완료 기준(이 단계 전 34,534px의 1/3, 11,511px)은 아직 못 맞췄고, 결과 줄에 「목표 미달」로 드러낸다
+//      쪽 길이는 회귀 상한(H390_CEIL) 이하인지 잰다. 완료 기준(#32 전 34,534px의 1/3, 11,511px)과의 차이는 결과 줄에 적는다
+//   8. 600px 미만 감싸개 폭(390px)에서 새 토큰 카드와 README 두 절(「색 — 두 층」·「상태 색」)이 Accordion 으로 접힌다. 1440·1200·700px 에서는 접지 않는다.
+//      절 제목(h2) 순서는 넓은 폭과 같고 제목은 접힌 덩어리 위에 보인다. 머리 단추는 44px 이상이고 Tab 으로 닿아 포커스 링이 보이며 Enter·Space 로 열고 닫힌다.
+//      주소 #id(처음 열 때 · 쪽 안 hashchange · 목차 누르기)가 접힌 절의 제목이나 그 안을 가리키면 그 절이 펼쳐지고 그 자리가 화면 안에 온다.
+//      쪽 안 ⌘K 로 고른 역할 토큰 행도 390px 에서 펼쳐진다. 폭을 1440↔390 으로 바꾸면 접힘이 풀리고 다시 접힌다. auditPage 경고가 없다
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import http from 'node:http';
@@ -38,10 +42,10 @@ const origin = `http://127.0.0.1:${server.address().port}`;
 const PAGES = ['tokens', 'color', 'type', 'space', 'radius', 'shadow', 'motion', 'icons', 'layout'];
 const file = name => name === 'tokens' ? 'tokens.html' : `foundations-${name}.html`;
 const SLACK = 48;
-// 390px 색 쪽 길이: 완료 기준은 이 단계 전(34,534px)의 1/3 이다. 아직 못 맞춰, 회귀 상한만 실패로 두고 기준 미달은 결과 줄에 드러낸다
+// 390px 색 쪽 길이: 완료 기준은 #32 전(34,534px)의 1/3 이다. 회귀 상한은 접힘을 넣은 뒤 잰 11,524px + 5% 안쪽이다
 const H390_BEFORE = 34534;
 const H390_GOAL = Math.floor(H390_BEFORE / 3);
-const H390_CEIL = 21500;
+const H390_CEIL = 12100;
 
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 async function open(name, width, hash = '') {
@@ -139,6 +143,8 @@ try {
     const r = await page.evaluate(auditPage, options);
     const bad = r.warnings.filter(w => w.category === '끝선 수' || w.category === '칸 빈칸').map(w => `${w.category}: ${w.message}`);
     assert.deepEqual(bad, [], `${name} ${width}px auditPage`);
+    // 600px 이상 감싸개 폭에서는 접지 않는다
+    assert.equal(await page.evaluate(() => document.querySelectorAll('#view [data-fold]').length), 0, `${name} ${width}px 에서 절이 접혔다`);
     await page.done(); checks++;
   }
 
@@ -234,8 +240,77 @@ try {
   assert(narrow.hits.every(Boolean) && narrow.hit.every(v => v >= 44), `390 펼침 단추의 누름 범위가 44×44px 보다 작다: ${narrow.hit} ${narrow.hits}`);
   assert(narrow.height <= H390_CEIL, `390 색 쪽 길이 ${narrow.height}px 가 회귀 상한 ${H390_CEIL}px 를 넘었다`);
   await page.done(); checks++;
-  const goal = narrow.height <= H390_GOAL ? `완료 기준 ${H390_GOAL} 이하` : `목표 미달(완료 기준 ${H390_GOAL}px, 이 단계 전 ${H390_BEFORE}px)`;
-  console.log(`기초 쪽 시험 통과(${checks}개 확인). 390px 색 쪽 ${narrow.height}px — ${goal}`);
+
+  // 8. 390px 접힌 절
+  const titles = async p => p.evaluate(() => [...document.querySelectorAll('#view h2')].map(h => h.id));
+  page = await open('color', 1440);
+  const wideTitles = await titles(page);
+  await page.done();
+  page = await open('color', 390);
+  const fold = await page.evaluate(() => [...document.querySelectorAll('#view [data-fold]')].map(acc => {
+    const sec = acc.parentElement, h2 = sec.querySelector(':scope > .ui-section__header h2'), sum = acc.querySelector('summary').getBoundingClientRect();
+    return { id: h2.id, open: acc.querySelector('details').open, titleAbove: h2.getBoundingClientRect().bottom <= sum.top, h: Math.round(sum.height), w: Math.round(sum.width),
+      rest: [...sec.children].filter(el => el !== acc && !el.matches('.ui-section__header')).length, label: acc.querySelector('summary').textContent.trim() };
+  }));
+  assert.deepEqual(fold.map(f => f.id), ['s-new', 'c-rule-0', 'c-rule-1'], `390 접힌 절: ${JSON.stringify(fold)}`);
+  for (const f of fold) {
+    assert.equal(f.open, false, `390 ${f.id} 가 처음부터 펼쳐져 있다`);
+    assert(f.titleAbove, `390 ${f.id} 제목이 접힌 덩어리 위에 없다`);
+    assert(f.h >= 44 && f.w >= 44, `390 ${f.id} 머리 단추 누름 범위 ${f.w}×${f.h}`);
+    assert.equal(f.rest, 0, `390 ${f.id} 절 머리 밖 덩어리가 접히지 않고 남았다`);
+    assert.match(f.label, /— .+ \d+/, `390 ${f.id} 머리 글자에 든 것의 개수가 없다: ${f.label}`);
+  }
+  assert.deepEqual(await titles(page), wideTitles, '390 절 제목 순서가 넓은 폭과 다르다');
+  // 키보드: Tab 으로 첫 머리 단추에 닿으면 포커스 링이 보이고, Enter·Space 로 열고 닫힌다
+  const first = '#view [data-fold] summary';
+  await page.evaluate(sel => { const s = document.querySelector(sel); s.scrollIntoView({ block: 'center' }); const prev = s.closest('section').querySelector('h2'); prev.tabIndex = -1; prev.focus(); }, first);
+  let tabs = 0;
+  while (tabs < 40 && !(await page.evaluate(sel => document.activeElement === document.querySelector(sel), first))) { await page.keyboard.press('Tab'); tabs++; }
+  const ring = await page.evaluate(sel => { const s = document.querySelector(sel), cs = getComputedStyle(s); return { focus: document.activeElement === s, visible: s.matches(':focus-visible'), outline: `${cs.outlineStyle} ${cs.outlineWidth}` }; }, first);
+  assert(ring.focus && ring.visible && /solid 2px/.test(ring.outline), `390 접힌 절 머리 단추 포커스 링: ${JSON.stringify(ring)}`);
+  const isOpen = () => page.evaluate(sel => document.querySelector(sel).parentElement.open, first);
+  await page.keyboard.press('Enter'); assert.equal(await isOpen(), true, 'Enter 로 접힌 절이 열리지 않았다');
+  await page.keyboard.press('Space'); assert.equal(await isOpen(), false, 'Space 로 펼친 절이 닫히지 않았다');
+  // 쪽 안 hashchange: 접힌 새 토큰 카드의 제목으로 가면 그 절이 펼쳐지고 그 자리가 화면 안에 온다
+  const cardId = await page.evaluate(() => document.querySelector('#view [data-fold] article h3[id]').id);
+  await page.evaluate(id => { location.hash = id; }, cardId);
+  await page.waitForTimeout(400);
+  const inView = id => page.evaluate(id => { const el = document.getElementById(id), r = el.getBoundingClientRect(); return { open: el.closest('details') ? el.closest('details').open : el.closest('section').querySelector('details').open, top: Math.round(r.top), h: innerHeight }; }, id);
+  let v = await inView(cardId);
+  assert(v.open && v.top >= 0 && v.top < v.h, `390 #${cardId}(쪽 안 hashchange) 접힌 절이 펼쳐지지 않았거나 화면 밖이다: ${JSON.stringify(v)}`);
+  // 목차의 「상태 색」 절 링크: 그 절 제목으로 가고 절이 펼쳐진다
+  // 600px 미만에서 목차는 본문 위의 접힌 목차다. 펼침 단추로 연 뒤 링크를 누른다
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.click('#page-toc .ui-toc__toggle');
+  await page.click('#page-toc a[href="#c-rule-1"]');
+  await page.waitForTimeout(400);
+  v = await inView('c-rule-1');
+  assert(v.open && v.top >= 0 && v.top < v.h, `390 목차로 간 #c-rule-1 이 펼쳐지지 않았거나 화면 밖이다: ${JSON.stringify(v)}`);
+  // 쪽 안 ⌘K: 역할 토큰 행은 접지 않으므로 그대로 펼쳐진다. 390px 에서는 머리 막대의 검색 단추 대신 단축키로 연다
+  await page.keyboard.press('ControlOrMeta+k');
+  await page.waitForSelector('#docs-search .ui-command-palette__input', { state: 'visible' });
+  await page.fill('#docs-search .ui-command-palette__input', 'accent-hover');
+  await page.waitForTimeout(150);
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(() => location.hash === '#token-accent-hover', null, { timeout: 3000 });
+  await page.waitForTimeout(150);
+  assert.equal(await page.evaluate(() => document.getElementById('color-more-accent-hover').hidden), false, '390 쪽 안 ⌘K 로 고른 accent-hover 행이 펼쳐지지 않았다');
+  // 폭을 바꾸면 접힘이 풀리고 다시 접힌다(풀린 뒤 DOM 은 넓은 폭으로 연 쪽과 같은 절 구조다)
+  await page.setViewportSize({ width: 1440, height: 900 }); await page.waitForTimeout(200);
+  assert.equal(await page.evaluate(() => document.querySelectorAll('#view [data-fold]').length), 0, '1440 으로 넓혔는데 접힘이 남았다');
+  await page.setViewportSize({ width: 390, height: 900 }); await page.waitForTimeout(200);
+  assert.equal(await page.evaluate(() => document.querySelectorAll('#view [data-fold]').length), 3, '390 으로 좁혔는데 다시 접히지 않았다');
+  const audit = await page.evaluate(auditPage, options);
+  assert.deepEqual(audit.warnings.map(w => `${w.category}: ${w.message}`), [], '390 색 쪽 auditPage 경고');
+  await page.done(); checks++;
+  // 처음 열 때 주소가 접힌 절 안을 가리키면 펼쳐진 채 그 자리로 간다
+  page = await open('color', 390, `#${cardId}`);
+  v = await inView(cardId);
+  assert(v.open && v.top >= 0 && v.top < v.h, `390 #${cardId} 로 처음 연 쪽의 접힌 절이 펼쳐지지 않았거나 화면 밖이다: ${JSON.stringify(v)}`);
+  await page.done(); checks++;
+
+  const gap = narrow.height <= H390_GOAL ? `완료 기준 ${H390_GOAL}px 이하` : `완료 기준 ${H390_GOAL}px 보다 ${narrow.height - H390_GOAL}px 김`;
+  console.log(`기초 쪽 시험 통과(${checks}개 확인). 390px 색 쪽 ${narrow.height}px — ${gap}`);
 } finally {
   await browser.close();
   server.close();
