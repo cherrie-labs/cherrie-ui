@@ -176,11 +176,12 @@
   }
 
   /* 쪽 머리(PageHeader): 제목 · 설명(copy-lead) · 메타 줄. 쪽 틀(app.js)이 이 머리를 쪽 틀의 첫 자식으로 옮긴다.
-     opts.label 은 1번 자리(작은 라벨), opts.crumb 는 경로(Breadcrumb) 마크업이다. 둘 중 하나만 둔다 */
+     opts.label 은 1번 자리(작은 라벨), opts.crumb 는 경로(Breadcrumb) 마크업이다. 둘 중 하나만 둔다.
+     opts.actions 는 제목 줄 오른쪽 끝의 동작 단추 자리(__actions) 마크업이다. 메타 줄(__meta)에는 단추를 두지 않는다 */
   function pageHead(title, desc, extra, opts) {
     const o = opts || {};
     const top = o.crumb || (o.label ? `<p class="ui-page-header__label">${esc(o.label)}</p>` : "");
-    return `<header class="ui-page-header">${top}<div class="ui-page-header__row"><h1 class="ui-page-header__title">${o.rawTitle ? title : esc(title)}</h1>${o.badge || ""}</div>${desc ? `<p class="ui-page-header__desc">${desc}</p>` : ""}${extra ? `<div class="ui-page-header__meta">${extra}</div>` : ""}</header>`;
+    return `<header class="ui-page-header">${top}<div class="ui-page-header__row"><h1 class="ui-page-header__title">${o.rawTitle ? title : esc(title)}</h1>${o.badge || ""}${o.actions ? `<div class="ui-page-header__actions">${o.actions}</div>` : ""}</div>${desc ? `<p class="ui-page-header__desc">${desc}</p>` : ""}${extra ? `<div class="ui-page-header__meta">${extra}</div>` : ""}</header>`;
   }
 
   /* 절(Section, 구분선 절): 절 제목 + 개수 + 설명, 그 아래 본문 덩어리. 제목 아래는 gap-block, 절 사이는 쪽 틀의 gap-section 이다 */
@@ -197,8 +198,9 @@
     return `<span class="ui-copy-text"${o.id ? ` id="${esc(o.id)}"` : ""}><code class="ui-code">${esc(display)}</code><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--xs ui-copy" data-ui="copy" data-copy="${esc(copy)}" aria-label="${esc(copy)} 복사"></button></span>`;
   }
 
-  function compLinks(names) {
-    return `<span class="ui-cluster ui-cluster--4 app-comp-links">${names.map(n => `<a class="ui-link" href="${esc(A.frame.componentHref(n))}">${esc(n)}</a>`).join('<span aria-hidden="true">·</span>')}</span>`;
+  /* 부품 링크 묶음(「·」로 잇는다). label 을 주면 묶음 맨 앞에 작은 라벨을 둔다 */
+  function compLinks(names, label) {
+    return `<span class="ui-cluster ui-cluster--4 app-comp-links">${label ? `<span class="ui-text ui-text--caption ui-text--subtle">${esc(label)}</span>` : ""}${names.map(n => `<a class="ui-link" href="${esc(A.frame.componentHref(n))}">${esc(n)}</a>`).join('<span aria-hidden="true">·</span>')}</span>`;
   }
 
   window.SystemDoc = { inline, plain, leadText, blocks, table, codeBlock, doDont, pageHead, section, lead, copyName, compLinks, firstText, DOC_PAGES };

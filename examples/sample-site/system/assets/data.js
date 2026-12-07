@@ -67,6 +67,7 @@ window.SystemData = {
    "name": "neutral-0",
    "group": "palette-neutral",
    "usage": "원시 회색. 화면 코드에서 직접 쓰지 않고 의미 토큰이 가리킨다. 흰색. 밝은 테마의 `bg`·`surface`, 어두운 테마의 `text-on-accent`가 이 값을 가리킨다.",
+   "summary": "",
    "themed": false,
    "values": {
     "light": {
@@ -84,6 +85,7 @@ window.SystemData = {
    "name": "neutral-50",
    "group": "palette-neutral",
    "usage": "원시 회색. 화면 코드에서 직접 쓰지 않고 의미 토큰이 가리킨다. 밝은 테마의 `bg-subtle`·어두운 테마의 `text`.",
+   "summary": "",
    "themed": false,
    "values": {
     "light": {
@@ -101,6 +103,7 @@ window.SystemData = {
    "name": "neutral-100",
    "group": "palette-neutral",
    "usage": "원시 회색. 화면 코드에서 직접 쓰지 않고 의미 토큰이 가리킨다. 밝은 테마의 `surface-sunken`·`surface-hover`.",
+   "summary": "",
    "themed": false,
    "values": {
     "light": {
@@ -118,6 +121,7 @@ window.SystemData = {
    "name": "neutral-200",
    "group": "palette-neutral",
    "usage": "원시 회색. 화면 코드에서 직접 쓰지 않고 의미 토큰이 가리킨다. 밝은 테마의 `border`·`surface-pressed`.",
+   "summary": "",
    "themed": false,
    "values": {
     "light": {
@@ -135,6 +139,7 @@ window.SystemData = {
    "name": "neutral-300",
    "group": "palette-neutral",
    "usage": "원시 회색. 화면 코드에서 직접 쓰지 않고 의미 토큰이 가리킨다. 밝은 테마의 `border-strong`·`control-border`, 어두운 테마의 `text-2`.",
+   "summary": "",
    "themed": false,
    "values": {
     "light": {
@@ -152,6 +157,7 @@ window.SystemData = {
    "name": "neutral-400",
    "group": "palette-neutral",
    "usage": "원시 회색. 화면 코드에서 직접 쓰지 않고 의미 토큰이 가리킨다. 밝은 테마의 `text-disabled`, 어두운 테마의 `border-hover`.",
+   "summary": "",
    "themed": false,
    "values": {
     "light": {
@@ -169,6 +175,7 @@ window.SystemData = {
    "name": "neutral-500",
    "group": "palette-neutral",
    "usage": "원시 회색. 화면 코드에서 직접 쓰지 않고 의미 토큰이 가리킨다. 밝은 테마의 `text-3`.",
+   "summary": "",
    "themed": false,
    "values": {
     "light": {
@@ -186,6 +193,7 @@ window.SystemData = {
    "name": "neutral-600",
    "group": "palette-neutral",
    "usage": "원시 회색. 화면 코드에서 직접 쓰지 않고 의미 토큰이 가리킨다. 어두운 테마의 `border-strong`·`control-border`·`text-disabled`.",
+   "summary": "",
    "themed": false,
    "values": {
     "light": {
@@ -203,6 +211,7 @@ window.SystemData = {
    "name": "neutral-700",
    "group": "palette-neutral",
    "usage": "원시 회색. 화면 코드에서 직접 쓰지 않고 의미 토큰이 가리킨다. 어두운 테마의 `control-track`·`control-selected`, 밝은 테마의 `accent-pressed`.",
+   "summary": "",
    "themed": false,
    "values": {
     "light": {
@@ -220,6 +229,7 @@ window.SystemData = {
    "name": "neutral-750",
    "group": "palette-neutral",
    "usage": "밝은 테마의 보조 글자(`text-2`)와 어두운 테마의 `border`. 본문 잉크(`neutral-900`)와 메타 글자(`neutral-500`) 사이에서 카드 설명·보조 문장이 옅어 보이지 않게 한다.",
+   "summary": "",
    "themed": false,
    "values": {
     "light": {
@@ -237,6 +247,7 @@ window.SystemData = {
    "name": "neutral-800",
    "group": "palette-neutral",
    "usage": "원시 회색. 화면 코드에서 직접 쓰지 않고 의미 토큰이 가리킨다. 어두운 테마의 `surface-raised`·`surface-hover`.",
+   "summary": "",
    "themed": false,
    "values": {
     "light": {
@@ -254,6 +265,7 @@ window.SystemData = {
    "name": "neutral-850",
    "group": "palette-neutral",
    "usage": "원시 회색. 화면 코드에서 직접 쓰지 않고 의미 토큰이 가리킨다. 어두운 테마의 `surface`.",
+   "summary": "",
    "themed": false,
    "values": {
     "light": {
@@ -271,6 +283,7 @@ window.SystemData = {
    "name": "neutral-900",
    "group": "palette-neutral",
    "usage": "원시 회색. 화면 코드에서 직접 쓰지 않고 의미 토큰이 가리킨다. 밝은 테마의 `text`, 어두운 테마의 `bg-subtle`·`surface-sunken`.",
+   "summary": "",
    "themed": false,
    "values": {
     "light": {
@@ -288,6 +301,7 @@ window.SystemData = {
    "name": "neutral-950",
    "group": "palette-neutral",
    "usage": "원시 회색. 화면 코드에서 직접 쓰지 않고 의미 토큰이 가리킨다. 어두운 테마의 `bg`, 밝은 테마의 `tooltip-bg`.",
+   "summary": "",
    "themed": false,
    "values": {
     "light": {
@@ -305,6 +319,7 @@ window.SystemData = {
    "name": "brand-50",
    "group": "palette-brand",
    "usage": "원시 브랜드 색(기본 스타일: 체리 캔디). 제품마다 이 열 단계만 바꾼다 — 400이 키 컬러이고, 400이 `neutral-950` 위 4.5:1, 500이 흰 글자와 4.5:1, 600이 흰 바탕 위 4.5:1을 넘게 고른다. 단계 사이를 잇는 값.",
+   "summary": "",
    "themed": false,
    "values": {
     "light": {
@@ -322,6 +337,7 @@ window.SystemData = {
    "name": "brand-100",
    "group": "palette-brand",
    "usage": "원시 브랜드 색(기본 스타일: 체리 캔디). 제품마다 이 열 단계만 바꾼다 — 400이 키 컬러이고, 400이 `neutral-950` 위 4.5:1, 500이 흰 글자와 4.5:1, 600이 흰 바탕 위 4.5:1을 넘게 고른다. 단계 사이를 잇는 값.",
+   "summary": "",
    "themed": false,
    "values": {
     "light": {
@@ -339,6 +355,7 @@ window.SystemData = {
    "name": "brand-200",
    "group": "palette-brand",
    "usage": "원시 브랜드 색(기본 스타일: 체리 캔디). 제품마다 이 열 단계만 바꾼다 — 400이 키 컬러이고, 400이 `neutral-950` 위 4.5:1, 500이 흰 글자와 4.5:1, 600이 흰 바탕 위 4.5:1을 넘게 고른다. 단계 사이를 잇는 값.",
+   "summary": "",
    "themed": false,
    "values": {
     "light": {
@@ -356,6 +373,7 @@ window.SystemData = {
    "name": "brand-300",
    "group": "palette-brand",
    "usage": "원시 브랜드 색(기본 스타일: 체리 캔디). 제품마다 이 열 단계만 바꾼다 — 400이 키 컬러이고, 400이 `neutral-950` 위 4.5:1, 500이 흰 글자와 4.5:1, 600이 흰 바탕 위 4.5:1을 넘게 고른다. 어두운 테마의 `key-text`.",
+   "summary": "",
    "themed": false,
    "values": {
     "light": {
@@ -373,6 +391,7 @@ window.SystemData = {
    "name": "brand-400",
    "group": "palette-brand",
    "usage": "원시 브랜드 색(기본 스타일: 체리 캔디). 제품마다 이 열 단계만 바꾼다 — 400이 키 컬러이고, 400이 `neutral-950` 위 4.5:1, 500이 흰 글자와 4.5:1, 600이 흰 바탕 위 4.5:1을 넘게 고른다. **키 컬러 체리 캔디(#E64885)**. 두 테마의 `key`.",
+   "summary": "",
    "themed": false,
    "values": {
     "light": {
@@ -390,6 +409,7 @@ window.SystemData = {
    "name": "brand-500",
    "group": "palette-brand",
    "usage": "원시 브랜드 색(기본 스타일: 체리 캔디). 제품마다 이 열 단계만 바꾼다 — 400이 키 컬러이고, 400이 `neutral-950` 위 4.5:1, 500이 흰 글자와 4.5:1, 600이 흰 바탕 위 4.5:1을 넘게 고른다. 두 테마의 `key-solid`.",
+   "summary": "",
    "themed": false,
    "values": {
     "light": {
@@ -407,6 +427,7 @@ window.SystemData = {
    "name": "brand-600",
    "group": "palette-brand",
    "usage": "원시 브랜드 색(기본 스타일: 체리 캔디). 제품마다 이 열 단계만 바꾼다 — 400이 키 컬러이고, 400이 `neutral-950` 위 4.5:1, 500이 흰 글자와 4.5:1, 600이 흰 바탕 위 4.5:1을 넘게 고른다. 밝은 테마의 `key-text`, 두 테마의 `key-solid-hover`.",
+   "summary": "",
    "themed": false,
    "values": {
     "light": {
@@ -424,6 +445,7 @@ window.SystemData = {
    "name": "brand-700",
    "group": "palette-brand",
    "usage": "원시 브랜드 색(기본 스타일: 체리 캔디). 제품마다 이 열 단계만 바꾼다 — 400이 키 컬러이고, 400이 `neutral-950` 위 4.5:1, 500이 흰 글자와 4.5:1, 600이 흰 바탕 위 4.5:1을 넘게 고른다. 단계 사이를 잇는 값.",
+   "summary": "",
    "themed": false,
    "values": {
     "light": {
@@ -441,6 +463,7 @@ window.SystemData = {
    "name": "brand-800",
    "group": "palette-brand",
    "usage": "원시 브랜드 색(기본 스타일: 체리 캔디). 제품마다 이 열 단계만 바꾼다 — 400이 키 컬러이고, 400이 `neutral-950` 위 4.5:1, 500이 흰 글자와 4.5:1, 600이 흰 바탕 위 4.5:1을 넘게 고른다. 단계 사이를 잇는 값.",
+   "summary": "",
    "themed": false,
    "values": {
     "light": {
@@ -458,6 +481,7 @@ window.SystemData = {
    "name": "brand-900",
    "group": "palette-brand",
    "usage": "원시 브랜드 색(기본 스타일: 체리 캔디). 제품마다 이 열 단계만 바꾼다 — 400이 키 컬러이고, 400이 `neutral-950` 위 4.5:1, 500이 흰 글자와 4.5:1, 600이 흰 바탕 위 4.5:1을 넘게 고른다. 단계 사이를 잇는 값.",
+   "summary": "",
    "themed": false,
    "values": {
     "light": {
@@ -475,6 +499,7 @@ window.SystemData = {
    "name": "bg",
    "group": "surface",
    "usage": "페이지 바탕. 그 위 글자는 `text`·`text-2`·`text-3`.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -492,6 +517,7 @@ window.SystemData = {
    "name": "bg-subtle",
    "group": "surface",
    "usage": "페이지의 두 번째 바탕(사이드바·설정 화면 바깥). 그 위 글자는 `text`·`text-2`·`text-3`.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -509,6 +535,7 @@ window.SystemData = {
    "name": "bg-side",
    "group": "surface",
    "usage": "앱 틀 사이드 영역 바탕. 본문 `bg`와 선 없이 면으로 가른다. 밝은 테마는 흰 본문보다 어둡고(1.10:1), 어두운 테마는 본문보다 살짝 밝다(1.04:1). 그 위 글자는 `text`·`text-2`·`text-3`, 고른 항목은 `surface`에 `shadow-xs`.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -526,6 +553,7 @@ window.SystemData = {
    "name": "bg-side-hover",
    "group": "surface",
    "usage": "`bg-side` 위 메뉴 항목에 포인터가 올라갔을 때의 바탕. `surface-hover`는 회색 사이드 위에서 거의 안 보여 따로 둔다. `bg-side`와 1.10:1 로 갈리고, `text-2`가 밝은 테마 8.97, 어두운 테마 11.04로 4.5:1 을 넘는다.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -543,6 +571,7 @@ window.SystemData = {
    "name": "surface",
    "group": "surface",
    "usage": "카드·표·입력 칸·패널의 바탕. 그 위 글자는 `text`·`text-2`·`text-3`·`accent-text`.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -560,6 +589,7 @@ window.SystemData = {
    "name": "surface-raised",
    "group": "surface",
    "usage": "떠 있는 면(대화상자·메뉴·토스트)의 바탕. 밝은 테마는 그림자로, 어두운 테마는 한 단계 밝은 면으로 띄운다.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -577,6 +607,7 @@ window.SystemData = {
    "name": "surface-sunken",
    "group": "surface",
    "usage": "움푹한 면(코드 블록·읽기 전용 칸·스켈레톤·꺼진 스위치 바탕). 그 위 글자는 `text`·`text-2`.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -594,6 +625,7 @@ window.SystemData = {
    "name": "surface-hover",
    "group": "surface",
    "usage": "누를 수 있는 행·고스트 단추에 포인터가 올라갔을 때의 바탕. 어두운 테마에서는 `surface-raised`(떠 있는 면) 위에서도 구분되도록 한 단계 더 밝다.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -611,6 +643,7 @@ window.SystemData = {
    "name": "surface-pressed",
    "group": "surface",
    "usage": "누를 수 있는 행·고스트 단추를 누르고 있는 동안의 바탕.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -628,6 +661,7 @@ window.SystemData = {
    "name": "border",
    "group": "border",
    "usage": "카드·입력 묶음 틀·표 바깥 틀·표 머리 아래 선처럼 묶음의 경계인 1px 선. 장식 선이라 대비 기준(3:1)을 요구하지 않는다. 묶음 안 행 사이 선은 한 단계 옅은 `border-subtle`이다. 어두운 테마는 `neutral-750`(36%)로 두어 `border-strong`(46%)과 한 단계 갈린다.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -645,6 +679,7 @@ window.SystemData = {
    "name": "border-subtle",
    "group": "border",
    "usage": "묶음 안의 옅은 선: 표 행 사이·목록 구분선·차트 격자선·요약 칸 사이. 흰 바탕 위 1.16:1로 `border`(1.25:1)보다 한 단계 옅다. `bg-side`·`surface-raised` 위에서는 거의 보이지 않아(밝은 테마 `bg-side` 위 1.05:1) 그 위에서는 `border`를 쓴다. 장식 선이라 3:1 을 요구하지 않는다.",
+   "summary": "묶음 안의 옅은 선(표 행 사이·목록 구분선·차트 격자선). `bg-side`·`surface-raised` 위에서는 `border`를 쓴다.",
    "themed": true,
    "values": {
     "light": {
@@ -662,6 +697,7 @@ window.SystemData = {
    "name": "border-strong",
    "group": "border",
    "usage": "`border`보다 한 단계 진한 구분선. 장식에 가까운 선이라 3:1 을 요구하지 않는다. 누르거나 입력하는 요소의 테두리는 `control-border`다(지금은 두 테마 모두 같은 회색을 가리킨다). 어두운 테마는 `neutral-600`(46%)으로 `border`(36%)보다 밝다.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -679,6 +715,7 @@ window.SystemData = {
    "name": "border-hover",
    "group": "border",
    "usage": "조작 요소에 포인터가 올라갔을 때의 테두리. 옅은 `control-border`(밝은 테마 86%)보다 한 단계 진해 hover 가 보이는 것이 목적이다(`control-border` 와 1.4:1 이상, check_contrast 의 HOVER_STEPS). 바탕과 3:1 을 요구하지 않는다 — hover 는 손가락 화면·키보드 사용자에게 생기지 않으므로 경계 대비(WCAG 1.4.11)를 대신하지 못한다. 63%(바탕과 3:1)는 평소 테두리 때 「검은 테두리」로 보인다는 의견을 받은 값이라, hover 에서 그 선이 다시 튀지 않게 74%(흰 바탕과 2.31:1)로 내렸다. 링크 밑줄색(Link)·composer·채팅 인용 hover 도 이 값을 쓴다. 어두운 테마는 `neutral-400`(64.5%).",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -696,6 +733,7 @@ window.SystemData = {
    "name": "control-track",
    "group": "control",
    "usage": "조작 요소의 빈 바탕: 슬라이더·진행 막대의 비어 있는 트랙, 꺼진 스위치 바탕, 스켈레톤 블록. `bg`·`surface` 위에서 1.5:1 안팎으로 보인다(어두운 테마에서 `surface-sunken`은 바탕과 거의 같아 쓰지 않는다).",
+   "summary": "조작 요소의 빈 바탕(빈 트랙·꺼진 스위치·스켈레톤). 어두운 테마에서 `surface-sunken`은 바탕과 거의 같아 쓰지 않는다.",
    "themed": true,
    "values": {
     "light": {
@@ -713,6 +751,7 @@ window.SystemData = {
    "name": "control-knob",
    "group": "control",
    "usage": "스위치·슬라이더 손잡이. 두 테마 모두 흰색이라 켜진 `accent` 바탕과 빈 `control-track` 위에서 손잡이로 읽힌다.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -730,6 +769,7 @@ window.SystemData = {
    "name": "control-border",
    "group": "control",
    "usage": "누르거나 입력하는 요소의 테두리: 입력 칸·선택 상자·OTP 칸·숫자 입력 칸·보조 단추·칩·토글·「+N」 더보기·파일 올리기 점선. 묶기만 하는 상자는 `border`·`border-subtle`이다. 일부러 옅은 회색(밝은 테마 `neutral-300` 86%, 어두운 테마 `neutral-600` 46%)이라 칸 경계는 바탕과 3:1(WCAG 1.4.11)이 되지 않는다 — 3:1 이 되는 진한 선(63%)은 단추·칸이 검은 테두리처럼 보여 다른 면과 따로 논다는 사용자 의견으로 내렸다. 칸이 어디 있는지는 이름표·안 글자·바탕(`surface`)이 함께 알린다. 평소 경계는 WCAG 1.4.11 을 채우지 않는다 — 사용자 결정에 따른 예외다. 마우스를 올리면 한 단계 진한 `border-hover`, 포커스는 `focus-ring` 윤곽(3:1 이상)이 보인다. 체크박스·라디오·스위치처럼 테두리만으로 모양이 보이는 표식은 `check-border`다.",
+   "summary": "누르거나 입력하는 요소의 테두리. 묶는 상자는 `border`, 테두리가 곧 모양인 표식은 `check-border`다.",
    "themed": true,
    "values": {
     "light": {
@@ -747,6 +787,7 @@ window.SystemData = {
    "name": "check-border",
    "group": "accent",
    "usage": "체크박스·라디오·스위치 트랙·슬라이더 손잡이처럼 테두리가 곧 모양인 표식의 꺼진 윤곽. 입력 칸 틀과 달리 선이 없으면 표식이 보이지 않으므로 WCAG 1.4.11 에 맞춰 `bg`·`bg-side`·`surface`·`surface-raised`·`surface-sunken` 위 3:1 이상이다(밝은 테마 63%: `bg` 3.50, `bg-side` 3.17, `surface-sunken` 3.23. 어두운 테마 58%: `surface-raised` 3.30, `surface` 3.79, `bg` 4.53).",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -795,6 +836,7 @@ window.SystemData = {
    "name": "control-selected",
    "group": "control",
    "usage": "세그먼트 컨트롤처럼 같은 틀 안에서 고른 칸의 바탕. 어두운 테마에서는 `surface`보다 두 단계 밝게 두어 틀(`surface-sunken`)과 구분된다.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -812,6 +854,7 @@ window.SystemData = {
    "name": "text",
    "group": "text",
    "usage": "제목·본문 글자. `bg`·`bg-subtle`·`surface`·`surface-raised`·`surface-sunken`·`accent-soft` 위에서 읽는다.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -884,6 +927,7 @@ window.SystemData = {
    "name": "text-2",
    "group": "text",
    "usage": "보조 본문·설명 글자. 표 칸 글자는 `text`다. `bg`·`surface`·`surface-sunken` 위에서 4.5:1 이상.",
+   "summary": "보조 본문·설명 글자. 표 칸 글자는 `text`다.",
    "themed": true,
    "values": {
     "light": {
@@ -956,6 +1000,7 @@ window.SystemData = {
    "name": "text-3",
    "group": "text",
    "usage": "메타 정보·자리표시 글자·표 머리. `bg`·`surface` 위에서 4.5:1 이상(`surface-sunken` 위에서도).",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -1022,6 +1067,7 @@ window.SystemData = {
    "name": "text-disabled",
    "group": "text",
    "usage": "꺼진 조작 요소의 글자. 대비 기준에서 빠지는 유일한 글자색이다(WCAG 1.4.3 예외).",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -1039,6 +1085,7 @@ window.SystemData = {
    "name": "text-on-accent",
    "group": "text",
    "usage": "`accent` 바탕(주 단추) 위의 글자와 아이콘. 선택 표시 위 체크 모양은 `check-mark`, 위험 단추 글자는 `text-on-danger`다.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -1075,6 +1122,7 @@ window.SystemData = {
    "name": "accent",
    "group": "accent",
    "usage": "주 동작 색(기본 스타일: 검정). 주 단추 바탕·탭 밑줄·진행 막대. 화면 하나에 주 단추는 하나다. 체크박스·라디오·스위치·선택 카드 같은 선택 표시는 `check-fill`이 맡아, `consumer` 프리셋이 주 단추를 체리로 바꿔도 잉크로 남는다. 브랜드 체리는 `key`가 따로 맡는다.",
+   "summary": "주 동작 색(기본 스타일: 검정). 화면 하나에 주 단추는 하나다.",
    "themed": true,
    "values": {
     "light": {
@@ -1129,6 +1177,7 @@ window.SystemData = {
    "name": "accent-hover",
    "group": "accent",
    "usage": "`accent` 바탕에 포인터가 올라갔을 때.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -1146,6 +1195,7 @@ window.SystemData = {
    "name": "accent-pressed",
    "group": "accent",
    "usage": "`accent` 바탕을 누르고 있는 동안.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -1163,6 +1213,7 @@ window.SystemData = {
    "name": "accent-soft",
    "group": "accent",
    "usage": "선택된 행·선택된 메뉴 항목·내 말풍선의 옅은 바탕(회색). 그 위 글자는 `text`·`accent-text`.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -1180,6 +1231,7 @@ window.SystemData = {
    "name": "accent-soft-hover",
    "group": "accent",
    "usage": "`accent-soft` 바탕에 포인터가 올라갔을 때.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -1197,6 +1249,7 @@ window.SystemData = {
    "name": "accent-text",
    "group": "accent",
    "usage": "링크·선택된 탭 글자·강조 숫자. 본문과 같은 잉크색이므로 링크는 밑줄로 구분한다. `bg`·`surface`·`accent-soft` 위에서 4.5:1 이상.",
+   "summary": "링크·선택된 탭 글자·강조 숫자. 본문과 같은 잉크색이므로 링크는 밑줄로 구분한다.",
    "themed": true,
    "values": {
     "light": {
@@ -1245,6 +1298,7 @@ window.SystemData = {
    "name": "check-fill",
    "group": "accent",
    "usage": "선택 표시의 바탕: 켜진 체크박스·라디오·스위치, 슬라이더 채움, 고른 선택 카드·썸네일 테두리. `accent`와 값이 같지만 프리셋이 바꾸지 않는다 — `consumer` 프리셋에서 주 단추가 체리가 되어도 선택 표시는 잉크로 남는다. `bg` 위 3:1 이상.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -1269,6 +1323,7 @@ window.SystemData = {
    "name": "check-mark",
    "group": "accent",
    "usage": "`check-fill` 위의 체크 모양과 라디오 점. `text-on-accent`를 따르지 않아 프리셋이 바꿔도 `check-fill`과 짝이 맞는다. `check-fill` 위 3:1 이상.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -1293,6 +1348,7 @@ window.SystemData = {
    "name": "focus-ring",
    "group": "accent",
    "usage": "키보드 포커스 윤곽선 2px, 오프셋 2px. 주 동작 색과 같은 잉크로, 모든 바탕 위에서 3:1 이상.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -1359,6 +1415,7 @@ window.SystemData = {
    "name": "key",
    "group": "key",
    "usage": "브랜드 키 컬러(체리 캔디). 시선이 가야 할 강조 포인트에 쓴다: 진행 막대·선택된 탭 밑줄·지금 있는 곳의 아이콘·개수 배지·차트에서 지금(강조) 계열·새 소식 점. 넓은 면·제목·본문 글자·주 단추에는 쓰지 않는다. `bg`·`surface`·`surface-sunken`·`accent-soft` 위 3:1 이상.",
+   "summary": "브랜드 키 컬러(체리 캔디). 넓은 면·제목·본문 글자·주 단추에는 쓰지 않는다.",
    "themed": true,
    "values": {
     "light": {
@@ -1407,6 +1464,7 @@ window.SystemData = {
    "name": "key-solid",
    "group": "key",
    "usage": "키 단추(`ui-btn--key`)의 바탕. 상세 화면에 하나뿐인 결정적 동작(결제하기·가입하기)에만 쓴다. 목록·설정·폼 등 일반 화면의 주 단추는 `accent`(검정)다. 그 위 글자는 `text-on-key`.",
+   "summary": "키 단추(`ui-btn--key`)의 바탕. 상세 화면에 하나뿐인 결정적 동작에만 쓴다.",
    "themed": true,
    "values": {
     "light": {
@@ -1424,6 +1482,7 @@ window.SystemData = {
    "name": "key-solid-hover",
    "group": "key",
    "usage": "`key-solid` 바탕에 포인터가 올라갔을 때.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -1441,6 +1500,7 @@ window.SystemData = {
    "name": "key-solid-pressed",
    "group": "key",
    "usage": "`key-solid` 바탕을 누르고 있는 동안. hover(`brand-600`)보다 한 단계 어둡다. 그 위 글자는 `text-on-key`.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -1458,6 +1518,7 @@ window.SystemData = {
    "name": "text-on-key",
    "group": "text",
    "usage": "`key-solid` 바탕 위의 글자와 아이콘. 4.5:1 이상.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -1494,6 +1555,7 @@ window.SystemData = {
    "name": "key-text",
    "group": "key",
    "usage": "키 컬러 글자. 할인율·혜택 숫자처럼 한 화면에 한두 군데 있는 짧은 강조에만. `bg`·`surface` 위에서 4.5:1 이상.",
+   "summary": "키 컬러 글자. 한 화면에 한두 군데 있는 짧은 강조에만.",
    "themed": true,
    "values": {
     "light": {
@@ -1524,6 +1586,7 @@ window.SystemData = {
    "name": "focus-ring-danger",
    "group": "accent",
    "usage": "오류 문맥(`aria-invalid=\"true\"` 칸, 그 칸을 바로 담은 틀, 오류 알림 상자) 안의 포커스 윤곽선. 빨간 테두리 밖에 파란 링이 겹치지 않게 `focus-ring` 대신 쓴다.",
+   "summary": "오류 문맥 안의 포커스 윤곽선. 빨간 테두리 밖에 파란 링이 겹치지 않게 `focus-ring` 대신 쓴다.",
    "themed": true,
    "values": {
     "light": {
@@ -1541,6 +1604,7 @@ window.SystemData = {
    "name": "success",
    "group": "status",
    "usage": "상태 success(성공·완료·정상)의 진한 색. 아이콘·점·막대·테두리에 쓰고 `surface` 위 3:1 이상이다.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -1565,6 +1629,7 @@ window.SystemData = {
    "name": "success-soft",
    "group": "status",
    "usage": "상태 success의 옅은 바탕(배지·알림 상자). 그 위 글자는 `success-text`와 `text`.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -1582,6 +1647,7 @@ window.SystemData = {
    "name": "success-text",
    "group": "status",
    "usage": "상태 success의 글자. `success-soft`·`surface`·`bg` 위에서 4.5:1 이상.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -1618,6 +1684,7 @@ window.SystemData = {
    "name": "warning",
    "group": "status",
    "usage": "상태 warning(주의·기다림·검토 필요)의 진한 색. 아이콘·점·막대·테두리에 쓰고 `surface` 위 3:1 이상이다.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -1642,6 +1709,7 @@ window.SystemData = {
    "name": "warning-soft",
    "group": "status",
    "usage": "상태 warning의 옅은 바탕(배지·알림 상자). 그 위 글자는 `warning-text`와 `text`.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -1659,6 +1727,7 @@ window.SystemData = {
    "name": "warning-text",
    "group": "status",
    "usage": "상태 warning의 글자. `warning-soft`·`surface`·`bg` 위에서 4.5:1 이상.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -1695,6 +1764,7 @@ window.SystemData = {
    "name": "danger",
    "group": "status",
    "usage": "상태 danger(막힘·실패·되돌릴 수 없는 동작)의 진한 색. 아이콘·점·막대·테두리에 쓰고 `surface` 위 3:1 이상이다. `danger`는 위험 단추의 바탕도 되며 그 위 글자는 `text-on-danger`, hover·누름은 `danger-hover`·`danger-pressed`.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -1719,6 +1789,7 @@ window.SystemData = {
    "name": "danger-hover",
    "group": "status",
    "usage": "위험 단추(`danger` 바탕)에 포인터가 올라갔을 때. `accent` 짝과 같이 밝은 테마는 한 단계 어둡게, 어두운 테마도 한 단계 어둡게 둔다. `text-on-danger`와 밝은 테마 6.34, 어두운 테마 5.79.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -1736,6 +1807,7 @@ window.SystemData = {
    "name": "danger-pressed",
    "group": "status",
    "usage": "위험 단추를 누르고 있는 동안. `danger-hover`보다 한 단계 더 어둡다. `text-on-danger`와 밝은 테마 7.82, 어두운 테마 4.95.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -1753,6 +1825,7 @@ window.SystemData = {
    "name": "text-on-danger",
    "group": "text",
    "usage": "`danger`·`danger-hover`·`danger-pressed` 바탕(위험 단추) 위의 글자와 아이콘. 4.5:1 이상.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -1789,6 +1862,7 @@ window.SystemData = {
    "name": "danger-soft",
    "group": "status",
    "usage": "상태 danger의 옅은 바탕(배지·알림 상자). 그 위 글자는 `danger-text`와 `text`.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -1806,6 +1880,7 @@ window.SystemData = {
    "name": "danger-text",
    "group": "status",
    "usage": "상태 danger의 글자. `danger-soft`·`surface`·`bg` 위에서 4.5:1 이상.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -1842,6 +1917,7 @@ window.SystemData = {
    "name": "info",
    "group": "status",
    "usage": "상태 info(진행 중·안내·새 소식)의 진한 색. 아이콘·점·막대·테두리에 쓰고 `surface` 위 3:1 이상이다.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -1866,6 +1942,7 @@ window.SystemData = {
    "name": "success-fill",
    "group": "status",
    "usage": "상태 success(끝났다)를 넓게 칠하는 채움 색. 누적 막대(`StatusBar`)의 칸·범례 견본처럼 면적이 있는 표식에 쓴다. 점·아이콘용 진한 색보다 채도를 낮춰 여러 칸이 이어져도 화면이 시끄럽지 않다. `surface` 위 3:1 이상이다.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -1896,6 +1973,7 @@ window.SystemData = {
    "name": "info-fill",
    "group": "status",
    "usage": "상태 info(진행 중이다)를 넓게 칠하는 채움 색. 누적 막대(`StatusBar`)의 칸·범례 견본처럼 면적이 있는 표식에 쓴다. 점·아이콘용 진한 색보다 채도를 낮춰 여러 칸이 이어져도 화면이 시끄럽지 않다. `surface` 위 3:1 이상이다.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -1926,6 +2004,7 @@ window.SystemData = {
    "name": "warning-fill",
    "group": "status",
    "usage": "상태 warning(답·확인을 기다린다)를 넓게 칠하는 채움 색. 누적 막대(`StatusBar`)의 칸·범례 견본처럼 면적이 있는 표식에 쓴다. 점·아이콘용 진한 색보다 채도를 낮춰 여러 칸이 이어져도 화면이 시끄럽지 않다. `surface` 위 3:1 이상이다.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -1956,6 +2035,7 @@ window.SystemData = {
    "name": "danger-fill",
    "group": "status",
    "usage": "상태 danger(막혔다)를 넓게 칠하는 채움 색. 누적 막대(`StatusBar`)의 칸·범례 견본처럼 면적이 있는 표식에 쓴다. 점·아이콘용 진한 색보다 채도를 낮춰 여러 칸이 이어져도 화면이 시끄럽지 않다. `surface` 위 3:1 이상이다.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -1986,6 +2066,7 @@ window.SystemData = {
    "name": "info-soft",
    "group": "status",
    "usage": "상태 info의 옅은 바탕(배지·알림 상자). 그 위 글자는 `info-text`와 `text`.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -2003,6 +2084,7 @@ window.SystemData = {
    "name": "info-text",
    "group": "status",
    "usage": "상태 info의 글자. `info-soft`·`surface`·`bg` 위에서 4.5:1 이상.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -2039,6 +2121,7 @@ window.SystemData = {
    "name": "overlay",
    "group": "overlay",
    "usage": "대화상자·서랍 뒤를 덮는 막.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -2056,6 +2139,7 @@ window.SystemData = {
    "name": "tooltip-bg",
    "group": "overlay",
    "usage": "툴팁 바탕. 테마와 반대로 뒤집힌다. 그 위 글자는 `tooltip-text`.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -2073,6 +2157,7 @@ window.SystemData = {
    "name": "tooltip-text",
    "group": "overlay",
    "usage": "`tooltip-bg` 위의 글자.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -2097,6 +2182,7 @@ window.SystemData = {
    "name": "data-1",
    "group": "data",
    "usage": "차트 계열 1번(파랑). 계열은 이 순서대로 고정해 쓰고 돌려 쓰지 않는다 — 9번째부터는 「기타」(`data-other`)로 묶거나 나눠 그린다. 상태를 뜻하지 않으며 글자색으로 쓰지 않는다. dataviz 스킬의 검증된 기본 팔레트(밝음·어두움 각각 Armatura 바탕에서 validate_palette 통과).",
+   "summary": "차트 계열 1번(파랑). 순서를 고정해 쓰고, 상태를 뜻하거나 글자색으로 쓰지 않는다.",
    "themed": true,
    "values": {
     "light": {
@@ -2114,6 +2200,7 @@ window.SystemData = {
    "name": "data-2",
    "group": "data",
    "usage": "차트 계열 2번(주황). 계열은 이 순서대로 고정해 쓰고 돌려 쓰지 않는다 — 9번째부터는 「기타」(`data-other`)로 묶거나 나눠 그린다. 상태를 뜻하지 않으며 글자색으로 쓰지 않는다. dataviz 스킬의 검증된 기본 팔레트(밝음·어두움 각각 Armatura 바탕에서 validate_palette 통과).",
+   "summary": "차트 계열 2번(주황). 순서를 고정해 쓰고, 상태를 뜻하거나 글자색으로 쓰지 않는다.",
    "themed": true,
    "values": {
     "light": {
@@ -2131,6 +2218,7 @@ window.SystemData = {
    "name": "data-3",
    "group": "data",
    "usage": "차트 계열 3번(청록). 계열은 이 순서대로 고정해 쓰고 돌려 쓰지 않는다 — 9번째부터는 「기타」(`data-other`)로 묶거나 나눠 그린다. 상태를 뜻하지 않으며 글자색으로 쓰지 않는다. dataviz 스킬의 검증된 기본 팔레트(밝음·어두움 각각 Armatura 바탕에서 validate_palette 통과). 밝은 테마에서 흰 바탕 위 3:1 미만이라 직접 라벨이나 표 보기를 함께 둔다.",
+   "summary": "차트 계열 3번(청록). 순서를 고정해 쓰고, 상태를 뜻하거나 글자색으로 쓰지 않는다.",
    "themed": true,
    "values": {
     "light": {
@@ -2148,6 +2236,7 @@ window.SystemData = {
    "name": "data-4",
    "group": "data",
    "usage": "차트 계열 4번(노랑). 계열은 이 순서대로 고정해 쓰고 돌려 쓰지 않는다 — 9번째부터는 「기타」(`data-other`)로 묶거나 나눠 그린다. 상태를 뜻하지 않으며 글자색으로 쓰지 않는다. dataviz 스킬의 검증된 기본 팔레트(밝음·어두움 각각 Armatura 바탕에서 validate_palette 통과). 밝은 테마에서 흰 바탕 위 3:1 미만이라 직접 라벨이나 표 보기를 함께 둔다.",
+   "summary": "차트 계열 4번(노랑). 순서를 고정해 쓰고, 상태를 뜻하거나 글자색으로 쓰지 않는다.",
    "themed": true,
    "values": {
     "light": {
@@ -2165,6 +2254,7 @@ window.SystemData = {
    "name": "data-5",
    "group": "data",
    "usage": "차트 계열 5번(자홍). 계열은 이 순서대로 고정해 쓰고 돌려 쓰지 않는다 — 9번째부터는 「기타」(`data-other`)로 묶거나 나눠 그린다. 상태를 뜻하지 않으며 글자색으로 쓰지 않는다. dataviz 스킬의 검증된 기본 팔레트(밝음·어두움 각각 Armatura 바탕에서 validate_palette 통과). 밝은 테마에서 흰 바탕 위 3:1 미만이라 직접 라벨이나 표 보기를 함께 둔다.",
+   "summary": "차트 계열 5번(자홍). 순서를 고정해 쓰고, 상태를 뜻하거나 글자색으로 쓰지 않는다.",
    "themed": true,
    "values": {
     "light": {
@@ -2182,6 +2272,7 @@ window.SystemData = {
    "name": "data-6",
    "group": "data",
    "usage": "차트 계열 6번(초록). 계열은 이 순서대로 고정해 쓰고 돌려 쓰지 않는다 — 9번째부터는 「기타」(`data-other`)로 묶거나 나눠 그린다. 상태를 뜻하지 않으며 글자색으로 쓰지 않는다. dataviz 스킬의 검증된 기본 팔레트(밝음·어두움 각각 Armatura 바탕에서 validate_palette 통과).",
+   "summary": "차트 계열 6번(초록). 순서를 고정해 쓰고, 상태를 뜻하거나 글자색으로 쓰지 않는다.",
    "themed": true,
    "values": {
     "light": {
@@ -2199,6 +2290,7 @@ window.SystemData = {
    "name": "data-7",
    "group": "data",
    "usage": "차트 계열 7번(보라). 계열은 이 순서대로 고정해 쓰고 돌려 쓰지 않는다 — 9번째부터는 「기타」(`data-other`)로 묶거나 나눠 그린다. 상태를 뜻하지 않으며 글자색으로 쓰지 않는다. dataviz 스킬의 검증된 기본 팔레트(밝음·어두움 각각 Armatura 바탕에서 validate_palette 통과).",
+   "summary": "차트 계열 7번(보라). 순서를 고정해 쓰고, 상태를 뜻하거나 글자색으로 쓰지 않는다.",
    "themed": true,
    "values": {
     "light": {
@@ -2216,6 +2308,7 @@ window.SystemData = {
    "name": "data-8",
    "group": "data",
    "usage": "차트 계열 8번(빨강). 계열은 이 순서대로 고정해 쓰고 돌려 쓰지 않는다 — 9번째부터는 「기타」(`data-other`)로 묶거나 나눠 그린다. 상태를 뜻하지 않으며 글자색으로 쓰지 않는다. dataviz 스킬의 검증된 기본 팔레트(밝음·어두움 각각 Armatura 바탕에서 validate_palette 통과).",
+   "summary": "차트 계열 8번(빨강). 순서를 고정해 쓰고, 상태를 뜻하거나 글자색으로 쓰지 않는다.",
    "themed": true,
    "values": {
     "light": {
@@ -2233,6 +2326,7 @@ window.SystemData = {
    "name": "data-other",
    "group": "data",
    "usage": "차트의 「기타」 묶음. 계열 색이 아니라 회색이다 — 계열 순서에 넣지 않는다.",
+   "summary": "차트의 「기타」 묶음. 계열 순서에 넣지 않는다.",
    "themed": true,
    "values": {
     "light": {
@@ -2250,6 +2344,7 @@ window.SystemData = {
    "name": "data-seq-1",
    "group": "data",
    "usage": "순서형(크기) 색 1단계 — 한 색상(파랑) 안에서 옅은 것→진한 것. 히트맵·단계 막대처럼 값의 크기를 칠할 때. dataviz 스킬의 검증된 기본 팔레트(밝음·어두움 각각 Armatura 바탕에서 validate_palette 통과).",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -2267,6 +2362,7 @@ window.SystemData = {
    "name": "data-seq-2",
    "group": "data",
    "usage": "순서형(크기) 색 2단계 — 한 색상(파랑) 안에서 옅은 것→진한 것. 히트맵·단계 막대처럼 값의 크기를 칠할 때. dataviz 스킬의 검증된 기본 팔레트(밝음·어두움 각각 Armatura 바탕에서 validate_palette 통과).",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -2284,6 +2380,7 @@ window.SystemData = {
    "name": "data-seq-3",
    "group": "data",
    "usage": "순서형(크기) 색 3단계 — 한 색상(파랑) 안에서 옅은 것→진한 것. 히트맵·단계 막대처럼 값의 크기를 칠할 때. dataviz 스킬의 검증된 기본 팔레트(밝음·어두움 각각 Armatura 바탕에서 validate_palette 통과).",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -2301,6 +2398,7 @@ window.SystemData = {
    "name": "data-seq-4",
    "group": "data",
    "usage": "순서형(크기) 색 4단계 — 한 색상(파랑) 안에서 옅은 것→진한 것. 히트맵·단계 막대처럼 값의 크기를 칠할 때. dataviz 스킬의 검증된 기본 팔레트(밝음·어두움 각각 Armatura 바탕에서 validate_palette 통과).",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -2318,6 +2416,7 @@ window.SystemData = {
    "name": "data-seq-5",
    "group": "data",
    "usage": "순서형(크기) 색 5단계 — 한 색상(파랑) 안에서 옅은 것→진한 것. 히트맵·단계 막대처럼 값의 크기를 칠할 때. dataviz 스킬의 검증된 기본 팔레트(밝음·어두움 각각 Armatura 바탕에서 validate_palette 통과).",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -2335,6 +2434,7 @@ window.SystemData = {
    "name": "data-div-neg",
    "group": "data",
    "usage": "발산형(양·음) 차트의 음의 극(주황). 가운데는 `data-div-mid`.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -2352,6 +2452,7 @@ window.SystemData = {
    "name": "data-div-mid",
    "group": "data",
    "usage": "발산형 차트의 가운데(0) 회색. 가운데에 색상을 두지 않는다.",
+   "summary": "발산형 차트의 가운데(0) 회색. 가운데에 색상을 두지 않는다.",
    "themed": true,
    "values": {
     "light": {
@@ -2369,6 +2470,7 @@ window.SystemData = {
    "name": "data-div-pos",
    "group": "data",
    "usage": "발산형 차트의 양의 극(파랑).",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -2386,6 +2488,7 @@ window.SystemData = {
    "name": "code-bg",
    "group": "code",
    "usage": "코드 블록 바탕. 그 위 글자는 `code-*` 전부.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -2403,6 +2506,7 @@ window.SystemData = {
    "name": "code-text",
    "group": "code",
    "usage": "코드의 기본 글자(변수·괄호). `code-bg` 위 4.5:1 이상.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -2445,6 +2549,7 @@ window.SystemData = {
    "name": "code-comment",
    "group": "code",
    "usage": "주석. `code-bg` 위 4.5:1 이상.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -2487,6 +2592,7 @@ window.SystemData = {
    "name": "code-keyword",
    "group": "code",
    "usage": "예약어(if·return·const). 보라.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -2529,6 +2635,7 @@ window.SystemData = {
    "name": "code-string",
    "group": "code",
    "usage": "문자열. 초록.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -2571,6 +2678,7 @@ window.SystemData = {
    "name": "code-number",
    "group": "code",
    "usage": "숫자·상수·불리언. 주황.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -2613,6 +2721,7 @@ window.SystemData = {
    "name": "code-function",
    "group": "code",
    "usage": "함수·메서드 이름. 파랑.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -2655,6 +2764,7 @@ window.SystemData = {
    "name": "code-type",
    "group": "code",
    "usage": "타입·클래스·태그 이름. 청록.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -2697,6 +2807,7 @@ window.SystemData = {
    "name": "code-line-highlight",
    "group": "code",
    "usage": "강조한 줄의 바탕.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -2714,6 +2825,7 @@ window.SystemData = {
    "name": "code-added-bg",
    "group": "code",
    "usage": "diff 에서 더한 줄 바탕. 줄 앞 + 표시는 `success-text`.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -2731,6 +2843,7 @@ window.SystemData = {
    "name": "code-removed-bg",
    "group": "code",
    "usage": "diff 에서 지운 줄 바탕. 줄 앞 - 표시는 `danger-text`.",
+   "summary": "",
    "themed": true,
    "values": {
     "light": {
@@ -11795,7 +11908,7 @@ window.SystemData = {
    {
     "name": "border-subtle",
     "kind": "색",
-    "hint": "묶음 안의 옅은 선: 표 행 사이·목록 구분선·차트 격자선·요약 칸 사이.",
+    "hint": "묶음 안의 옅은 선(표 행 사이·목록 구분선·차트 격자선). `bg-side`·`surface-raised` 위에서는 `border`를 쓴다.",
     "href": "foundations-color.html#token-border-subtle"
    },
    {
@@ -11813,7 +11926,7 @@ window.SystemData = {
    {
     "name": "control-track",
     "kind": "색",
-    "hint": "조작 요소의 빈 바탕: 슬라이더·진행 막대의 비어 있는 트랙, 꺼진 스위치 바탕, 스켈레톤 블록.",
+    "hint": "조작 요소의 빈 바탕(빈 트랙·꺼진 스위치·스켈레톤). 어두운 테마에서 `surface-sunken`은 바탕과 거의 같아 쓰지 않는다.",
     "href": "foundations-color.html#token-control-track"
    },
    {
@@ -11825,7 +11938,7 @@ window.SystemData = {
    {
     "name": "control-border",
     "kind": "색",
-    "hint": "누르거나 입력하는 요소의 테두리: 입력 칸·선택 상자·OTP 칸·숫자 입력 칸·보조 단추·칩·토글·「+N」 더보기·파일 올리기 점선.",
+    "hint": "누르거나 입력하는 요소의 테두리. 묶는 상자는 `border`, 테두리가 곧 모양인 표식은 `check-border`다.",
     "href": "foundations-color.html#token-control-border"
    },
    {
@@ -11849,7 +11962,7 @@ window.SystemData = {
    {
     "name": "text-2",
     "kind": "색",
-    "hint": "보조 본문·설명 글자.",
+    "hint": "보조 본문·설명 글자. 표 칸 글자는 `text`다.",
     "href": "foundations-color.html#token-text-2"
    },
    {
@@ -11873,7 +11986,7 @@ window.SystemData = {
    {
     "name": "accent",
     "kind": "색",
-    "hint": "주 동작 색(기본 스타일: 검정).",
+    "hint": "주 동작 색(기본 스타일: 검정). 화면 하나에 주 단추는 하나다.",
     "href": "foundations-color.html#token-accent"
    },
    {
@@ -11903,7 +12016,7 @@ window.SystemData = {
    {
     "name": "accent-text",
     "kind": "색",
-    "hint": "링크·선택된 탭 글자·강조 숫자.",
+    "hint": "링크·선택된 탭 글자·강조 숫자. 본문과 같은 잉크색이므로 링크는 밑줄로 구분한다.",
     "href": "foundations-color.html#token-accent-text"
    },
    {
@@ -11927,13 +12040,13 @@ window.SystemData = {
    {
     "name": "key",
     "kind": "색",
-    "hint": "브랜드 키 컬러(체리 캔디).",
+    "hint": "브랜드 키 컬러(체리 캔디). 넓은 면·제목·본문 글자·주 단추에는 쓰지 않는다.",
     "href": "foundations-color.html#token-key"
    },
    {
     "name": "key-solid",
     "kind": "색",
-    "hint": "키 단추(ui-btn--key)의 바탕.",
+    "hint": "키 단추(`ui-btn--key`)의 바탕. 상세 화면에 하나뿐인 결정적 동작에만 쓴다.",
     "href": "foundations-color.html#token-key-solid"
    },
    {
@@ -11957,13 +12070,13 @@ window.SystemData = {
    {
     "name": "key-text",
     "kind": "색",
-    "hint": "키 컬러 글자.",
+    "hint": "키 컬러 글자. 한 화면에 한두 군데 있는 짧은 강조에만.",
     "href": "foundations-color.html#token-key-text"
    },
    {
     "name": "focus-ring-danger",
     "kind": "색",
-    "hint": "오류 문맥(aria-invalid=\"true\" 칸, 그 칸을 바로 담은 틀, 오류 알림 상자) 안의 포커스 윤곽선.",
+    "hint": "오류 문맥 안의 포커스 윤곽선. 빨간 테두리 밖에 파란 링이 겹치지 않게 `focus-ring` 대신 쓴다.",
     "href": "foundations-color.html#token-focus-ring-danger"
    },
    {
@@ -12101,55 +12214,55 @@ window.SystemData = {
    {
     "name": "data-1",
     "kind": "색",
-    "hint": "차트 계열 1번(파랑).",
+    "hint": "차트 계열 1번(파랑). 순서를 고정해 쓰고, 상태를 뜻하거나 글자색으로 쓰지 않는다.",
     "href": "foundations-color.html#token-data-1"
    },
    {
     "name": "data-2",
     "kind": "색",
-    "hint": "차트 계열 2번(주황).",
+    "hint": "차트 계열 2번(주황). 순서를 고정해 쓰고, 상태를 뜻하거나 글자색으로 쓰지 않는다.",
     "href": "foundations-color.html#token-data-2"
    },
    {
     "name": "data-3",
     "kind": "색",
-    "hint": "차트 계열 3번(청록).",
+    "hint": "차트 계열 3번(청록). 순서를 고정해 쓰고, 상태를 뜻하거나 글자색으로 쓰지 않는다.",
     "href": "foundations-color.html#token-data-3"
    },
    {
     "name": "data-4",
     "kind": "색",
-    "hint": "차트 계열 4번(노랑).",
+    "hint": "차트 계열 4번(노랑). 순서를 고정해 쓰고, 상태를 뜻하거나 글자색으로 쓰지 않는다.",
     "href": "foundations-color.html#token-data-4"
    },
    {
     "name": "data-5",
     "kind": "색",
-    "hint": "차트 계열 5번(자홍).",
+    "hint": "차트 계열 5번(자홍). 순서를 고정해 쓰고, 상태를 뜻하거나 글자색으로 쓰지 않는다.",
     "href": "foundations-color.html#token-data-5"
    },
    {
     "name": "data-6",
     "kind": "색",
-    "hint": "차트 계열 6번(초록).",
+    "hint": "차트 계열 6번(초록). 순서를 고정해 쓰고, 상태를 뜻하거나 글자색으로 쓰지 않는다.",
     "href": "foundations-color.html#token-data-6"
    },
    {
     "name": "data-7",
     "kind": "색",
-    "hint": "차트 계열 7번(보라).",
+    "hint": "차트 계열 7번(보라). 순서를 고정해 쓰고, 상태를 뜻하거나 글자색으로 쓰지 않는다.",
     "href": "foundations-color.html#token-data-7"
    },
    {
     "name": "data-8",
     "kind": "색",
-    "hint": "차트 계열 8번(빨강).",
+    "hint": "차트 계열 8번(빨강). 순서를 고정해 쓰고, 상태를 뜻하거나 글자색으로 쓰지 않는다.",
     "href": "foundations-color.html#token-data-8"
    },
    {
     "name": "data-other",
     "kind": "색",
-    "hint": "차트의 「기타」 묶음.",
+    "hint": "차트의 「기타」 묶음. 계열 순서에 넣지 않는다.",
     "href": "foundations-color.html#token-data-other"
    },
    {
@@ -12191,7 +12304,7 @@ window.SystemData = {
    {
     "name": "data-div-mid",
     "kind": "색",
-    "hint": "발산형 차트의 가운데(0) 회색.",
+    "hint": "발산형 차트의 가운데(0) 회색. 가운데에 색상을 두지 않는다.",
     "href": "foundations-color.html#token-data-div-mid"
    },
    {
@@ -19264,7 +19377,23 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "**문서 사이트 색 쪽과 토큰 표 폭:** system 색 쪽의 역할 토큰 표를 열 셋(펼침 · 견본 칩과 이름 · 쓰임 한 줄)으로 줄였다. 견본 칩은 왼쪽 반이 밝음, 오른쪽 반이 어두움 테마다. 밝음·어두움 값, 대비, 쓰임 전문은 펼친 상세 행(`ui-table__detail`)에 두고, 쪽 머리의 「값·대비 모두 펼치기」와 주소 `#token-<이름>`이 행을 연다. 원시 팔레트는 단계마다 한 칸인 띠 한 줄이고, 값은 띠 아래 `Accordion` 안의 표다. 1440px에서 색 쪽 덩어리가 본문 끝선(952)에서 멈추고 가로로 넘치지 않는다. 390px 색 쪽 길이는 34,534px에서 19,783px로 줄었다. 글자·간격·모서리·그림자 쪽 표도 남는 폭을 가질 열을 하나(끝 열 「쓰임」)로 두었다. 글자 쪽 표는 견본 아래에 쓰임을, 글꼴 표는 견본 아래에 글꼴 묶음을 둔다. `tools/capture/test-token-pages.mjs`가 이 폭 규칙과 펼침을 잰다."
+             "text": "**문서 사이트 색 쪽과 토큰 표 폭:** system 색 쪽의 역할 토큰 표를 열 셋(펼침 · 견본 칩과 이름 · 쓰임 한 줄)으로 줄였다. 견본 칩은 왼쪽 반이 밝음, 오른쪽 반이 어두움 테마다. 열 폭은 색 쪽의 모든 역할 표가 같아 쓰임 열이 같은 x에서 시작한다. 밝음·어두움 값, 대비, 쓰임 전문은 펼친 상세 행에 둔다. 쪽 머리 동작 자리의 「값·대비 모두 펼치기」, 주소 `#token-<이름>`, 같은 쪽 안에서 고른 검색 결과가 행을 연다. 600px 미만 감싸개 폭에서는 두 줄 목록 행(견본·이름·펼침 / 두 테마 값·쓰임)이다. 원시 팔레트는 단계마다 한 칸인 띠 한 줄이고, 값 표는 띠 아래 접히는 상자 안에 있다. 1440px에서 색 쪽 덩어리가 본문 끝선(952)에서 멈추고 가로로 넘치지 않는다. 390px 색 쪽 길이는 34,534px에서 20,983px로 줄었다(완료 기준 1/3인 11,511px에는 못 미친다). 글자·간격·모서리·그림자·레이아웃 쪽 표도 남는 폭을 가질 열을 하나로 두고, 첫 열(이름과 새 토큰 배지)은 꺾지 않는다. 레이아웃 쪽 크기 표는 열 둘(이름 아래 값 · 견본 아래 쓰임)로 줄여 1200px에서 쓰임이 눌리지 않는다. 새로 생긴 토큰 절의 「같은 판에 더한 다른 토큰」 표는 읽는 부품 링크를 쓰임 아래 보조 줄로 옮겼다. `tools/capture/test-token-pages.mjs`가 기초·토큰 쪽의 폭 규칙, 감긴 열, 펼침, 누름 범위를 잰다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**색 토큰 요약(`summary`):** `tokens.json` 색 토큰 일부에 `summary`를 더했다. 쓰임의 첫 문장 뒤에 금지·한정 규칙(「넓은 면·제목·본문 글자·주 단추에는 쓰지 않는다」, 「결정적 동작에만 쓴다」 등)이 있는 역할 토큰 20개다. 쓰임과 규칙을 한 줄로 줄인 글이고, 전문은 그대로 `usage`에 있다. 문서 사이트 색 쪽의 쓰임 한 줄과 검색 결과 설명이 이 글을 쓴다. 토큰 목록을 한 줄씩 보여 주는 제품 도구가 있으면 `summary`를 먼저 읽고 없으면 `usage` 첫 문장을 쓴다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**표 펼침 단추의 누름 범위:** 손가락 화면과 600px 미만에서 `ui-table__expand`는 보이는 크기(24px)를 두고 누름 범위만 44×44px로 넓힌다. 아이콘 단추의 누름 면과 같은 방식이다."
             }
            ]
           },
@@ -19535,7 +19664,7 @@ window.SystemData = {
          ]
         }
        ],
-       "count": 34
+       "count": 36
       }
      ]
     },

@@ -1,8 +1,8 @@
 /* 기초 쪽: 토큰(개요) · 색 · 글자 · 간격 · 모서리 · 그림자 · 움직임 · 아이콘 · 레이아웃 · 접근성.
    값은 data.js 의 tokens.json 사본, 글은 README.md 의 절(guides.foundations.rules), 새 토큰은 CHANGELOG.md 「새로 생긴 것」의 토큰 줄이다.
    표는 이름 칸에 CopyButton(복사되는 글자는 CSS 변수 꼴 --이름)을 두고, 600px 미만 감싸개 폭에서는 행이 목록 모양으로 쌓인다(ui-table--stack).
-   표는 본문 폭(680) 안에 맞추고, 남는 폭을 가질 열은 하나(기본은 끝 열 「쓰임」)다. 색 쪽 역할 표는 견본 칩·이름·쓰임 한 줄만 보이고
-   밝음·어두움 값과 대비는 펼친 상세 행에 둔다(tools/capture/test-token-pages.mjs 가 잰다).
+   표는 본문 폭(680) 안에 맞추고, 남는 폭을 가질 열은 하나(기본은 끝 열 「쓰임」)이며 다른 열은 줄을 바꾸지 않는다. 색 쪽 역할 표는 견본 칩·이름·쓰임 한 줄만 보이고
+   밝음·어두움 값과 대비는 펼친 상세 행에 둔다. 600px 미만에서는 두 테마 값이 쓰임 앞 줄에 나온다(tools/capture/test-token-pages.mjs 가 잰다).
    행마다 id="token-<이름>"(글자 스타일은 token-type-<이름>)이 있어 ⌘K 검색이 그 행으로 온다. */
 (() => {
   const A = window.SystemApp, S = window.SystemDoc;
@@ -41,9 +41,10 @@
   function H(s) { return { html: s }; }
   /* 「더한 판」 칸은 「판 2」처럼 짧아 열이 좁다. 열 제목이 두 줄로 꺾이지 않게 한다 */
   const RELEASE_HEAD = { html: '<span class="ui-table__nowrap">더한 판</span>', label: "더한 판" };
-  /* 기초 쪽 표의 폭 규칙: 본문 폭(680) 안에 맞고, 남는 폭을 가질 열은 하나(기본은 끝 열 「쓰임」)다. 다른 열은 내용 폭이다 */
+  /* 기초 쪽 표의 폭 규칙: 본문 폭(680) 안에 맞고, 남는 폭을 가질 열은 하나(기본은 끝 열 「쓰임」)다. 다른 열은 내용 폭이다.
+     첫 열(이름 + 새 토큰 배지)은 꺾지 않는다. 꺾으면 남는 폭 열에 눌려 배지가 이름 아래 줄로 내려간다 */
   function tokenTable(caption, head, rows, opts) {
-    return S.table(head, rows, Object.assign({ caption, narrow: i => i === 0 ? "title" : "block", primary: head.length - 1 }, opts || {}));
+    return S.table(head, rows, Object.assign({ caption, narrow: i => i === 0 ? "title" : "block", primary: head.length - 1, nowrap: i => i === 0 }, opts || {}));
   }
   function muted(s) { return `<p class="ui-text ui-text--sm ui-text--muted">${s}</p>`; }
   function count(n) { return `<span class="ui-text ui-text--sm ui-text--subtle ui-text--tabular">${n}</span>`; }
@@ -82,7 +83,14 @@
       const copy = t.kind === "type" ? `--type-${t.name}` : `--${t.name}`;
       return `<article class="ui-card" aria-labelledby="new-${esc(t.name)}"><div class="ui-card__head"><h3 class="ui-card__title" id="new-${esc(t.name)}">${S.copyName(t.name, copy)}</h3>${newBadge(t.name)}</div><div class="ui-card__body ui-stack ui-stack--block">${demo}<dl class="ui-metadata ui-metadata--horizontal" data-ui="metadata-list">${rows.map(r => `<div class="ui-metadata__item"><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl></div></article>`;
     });
-    const rest = small.length ? S.table(["토큰", RELEASE_HEAD, "읽는 부품", "쓰임"], small.map(t => [H(`<span class="ui-table__primary">${S.copyName(t.name, `--${t.name}`)}</span>`), H(`<span class="ui-table__nowrap">${releaseLink(t)}</span>`), H(t.components.length ? S.compLinks(t.components) : "—"), t.usage]), { caption: "같은 판에 더한 다른 토큰", primary: 3 }) : "";
+    /* 같은 판에 더한 다른 토큰: 토큰 · 더한 판 · 쓰임(남는 폭 열). 읽는 부품 링크는 쓰임 아래 보조 줄이다.
+       링크 여러 개를 따로 한 열에 두면 그 열이 남는 폭 열에 눌려 링크가 한 줄에 하나씩 쌓인다 */
+    const restRow = t => [
+      H(`<span class="ui-table__primary">${S.copyName(t.name, `--${t.name}`)}</span>`),
+      H(`<span class="ui-table__nowrap">${releaseLink(t)}</span>`),
+      H(`${inline(t.usage)}${t.components.length ? `<span class="ui-table__sub">${S.compLinks(t.components, "읽는 부품")}</span>` : ""}`)
+    ];
+    const rest = small.length ? tokenTable("같은 판에 더한 다른 토큰", ["토큰", RELEASE_HEAD, "쓰임"], small.map(restRow), { narrow: i => i === 0 ? "title" : i === 1 ? "end" : "block" }) : "";
     return S.section(o.id || "new", "새로 생긴 토큰", `${muted(inline("`CHANGELOG.md` 「새로 생긴 것」의 토큰 줄에 나온 이름이다. 읽는 부품은 `src/css`에서 이 변수를 읽는 부품이고, 많이 읽는 순이다."))}<div class="ui-stack ui-stack--block">${cards.join("")}${rest}</div>`, { count: list.length });
   }
 
@@ -123,7 +131,8 @@
     D.colors.forEach(c => c.contrast.forEach(p => { (r[p.on] = r[p.on] || []).push(Object.assign({ fg: c.name }, p)); }));
     return r;
   }
-  /* 쓰임 한 줄: tokens.json usage 의 첫 문장. 나머지 문장은 펼친 상세에 전부 둔다.
+  /* 쓰임 한 줄: tokens.json 의 summary(쓰임과 금지 규칙을 함께 줄인 글), 없으면 usage 의 첫 문장. 쓰임 전문은 펼친 상세에 둔다.
+     첫 문장 뒤에 「…에는 쓰지 않는다」·「…에만 쓴다」 같은 규칙이 있는 토큰은 summary 를 둔다(tools/capture/test-token-pages.mjs 가 잰다).
      괄호·코드(`…`) 안의 마침표에서는 끊지 않는다 */
   function firstSentence(text) {
     let depth = 0, code = false;
@@ -138,32 +147,37 @@
   }
   /* 견본 칩: 왼쪽 반은 밝음, 오른쪽 반은 어두움 테마의 같은 토큰(칩 반쪽마다 data-theme 을 건다) */
   function chip(c) {
-    const v = THEMES().map(t => `${THEME_KO[t]} ${aliasText(c.values[t].raw)}`).join(" · ");
-    return `<span class="app-chip" title="${esc(v)}" aria-hidden="true">${THEMES().map(t => `<span class="app-chip__half" data-theme="${t}" style="--_c: var(--${esc(c.name)})"></span>`).join("")}</span>`;
+    return `<span class="app-chip" aria-hidden="true">${THEMES().map(t => `<span class="app-chip__half" data-theme="${t}" style="--_c: var(--${esc(c.name)})"></span>`).join("")}</span>`;
   }
   function THEMES() { return D.themes.map(t => t.id); }
+  /* 두 테마 값 한 줄(가리키는 토큰 이름 또는 값). 600px 미만 감싸개 폭의 둘째 줄 앞에 보인다 */
+  function valuesText(c) {
+    const v = THEMES().map(t => aliasText(c.values[t].raw));
+    return c.themed && v[0] !== v[1] ? THEMES().map((t, i) => `${THEME_KO[t]} ${v[i]}`).join(" · ") : `두 테마 ${v[0]}`;
+  }
   /* 상세의 값 한 줄: 견본 · 가리키는 토큰(또는 값) · 계산된 값 */
   function valueLine(c, theme) {
     const v = c.values[theme], alias = v.raw !== v.resolved;
     return `<span class="app-color"><span class="app-swatch app-swatch--sm" data-theme="${theme}" style="--_c: var(--${esc(c.name)})" aria-hidden="true"></span><span class="app-mono">${esc(aliasText(v.raw))}</span>${alias ? `<span class="ui-text ui-text--caption ui-text--subtle app-mono">${esc(v.resolved)}</span>` : ""}</span>`;
   }
   /* 역할 토큰 표: 펼침 · 토큰(견본 칩 + 이름) · 쓰임 한 줄. 밝음·어두움 값, 대비, 쓰임 전문은 펼친 상세 행에 둔다.
-     600px 미만 감싸개 폭에서는 두 줄 목록 행(견본·이름·펼침 / 쓰임)으로 쌓인다 */
+     새 토큰 배지는 쓰임 칸 앞에 둔다. 이름 열이 배지 폭만큼 표마다 달라지지 않게 해, 색 쪽의 모든 역할 표가 같은 열 폭(app.css)을 쓴다.
+     600px 미만 감싸개 폭에서는 두 줄 목록 행(견본·이름·펼침 / 값·쓰임)으로 쌓인다 */
   function roleTable(g, list, rev) {
     const rows = [];
     list.forEach(c => {
       const id = `color-more-${c.name}`;
-      const one = firstSentence(c.usage || "");
+      const one = c.summary || firstSentence(c.usage || "");
       const meta = [
         [THEME_KO.light, valueLine(c, "light")],
         [THEME_KO.dark, c.themed ? valueLine(c, "dark") : `${valueLine(c, "dark")} <span class="ui-text ui-text--caption ui-text--subtle">두 테마 같음</span>`],
         ["대비", contrastCell(c, rev)]
       ];
-      if (one !== c.usage) meta.push(["쓰임", inline(c.usage)]);
+      if (one !== c.usage) meta.push(["쓰임 전문", inline(c.usage)]);
       rows.push([
         H(`<button type="button" class="ui-table__expand" aria-expanded="false" aria-controls="${esc(id)}" aria-label="${esc(c.name)} 값과 대비 보기"><i class="ui-icon" data-icon="caret-right"></i></button>`),
-        H(`<span class="ui-table__primary app-color-name" id="token-${esc(c.name)}">${chip(c)}${S.copyName(c.name, `--${c.name}`)}${newBadge(c.name)}</span>`),
-        H(inline(one))
+        H(`<span class="ui-table__primary app-color-name" id="token-${esc(c.name)}">${chip(c)}${S.copyName(c.name, `--${c.name}`)}</span>`),
+        H(`<span class="app-color-values ui-text ui-text--caption ui-text--subtle app-mono">${esc(valuesText(c))}</span><span class="app-color-usage">${newBadge(c.name).trim()}${newBadge(c.name) ? " " : ""}${inline(one)}</span>`)
       ]);
       rows.push({ id, detail: `<dl class="ui-metadata ui-metadata--horizontal" data-ui="metadata-list">${meta.map(r => `<div class="ui-metadata__item"><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl>` });
     });
@@ -173,11 +187,12 @@
   /* 원시 팔레트: 단계별 띠 한 줄(칸마다 단계 번호). 값은 접힌 상세(Accordion) 안의 표에 둔다 */
   function ramp(g, list) {
     const step = n => n.slice(n.lastIndexOf("-") + 1);
-    const strip = `<ol class="app-ramp" aria-label="${esc(g.label)} 단계">${list.map(c => `<li class="app-ramp__step" id="token-${esc(c.name)}" title="${esc(`${c.name} ${c.values.light.resolved}`)}"><span class="app-ramp__chip" style="--_c: var(--${esc(c.name)})" aria-hidden="true"></span><span class="app-ramp__label app-mono"><span class="ui-sr-only">${esc(c.name.slice(0, c.name.lastIndexOf("-")))}-</span>${esc(step(c.name))}</span></li>`).join("")}</ol>`;
+    const strip = `<ol class="app-ramp" aria-label="${esc(g.label)} 단계">${list.map(c => `<li class="app-ramp__step" id="token-${esc(c.name)}" title="${esc(`${c.name} ${c.values.light.resolved}`)}"><span class="app-ramp__chip" style="--_c: var(--${esc(c.name)})" aria-hidden="true"></span><span class="app-ramp__label ui-text ui-text--caption ui-text--subtle app-mono"><span class="ui-sr-only">${esc(c.name.slice(0, c.name.lastIndexOf("-")))}-</span>${esc(step(c.name))}</span></li>`).join("")}</ol>`;
     const values = tokenTable(`${g.label} 값`, ["토큰", "값"], list.map(c => [H(`<span class="ui-table__primary">${S.copyName(c.name, `--${c.name}`)}</span>`), H(`<span class="app-mono">${esc(c.values.light.resolved)}</span>`)]), { primary: 1, nowrap: i => i === 1 });
     const more = `<div class="ui-accordion"><details class="ui-accordion__item"><summary class="ui-accordion__trigger"><span class="ui-accordion__title">${esc(g.label)} 값 ${list.length}개</span><i class="ui-icon ui-accordion__icon" data-icon="caret-down"></i></summary><div class="ui-accordion__inner"><div class="ui-accordion__content">${values}</div></div></details></div>`;
     return sub(`${esc(g.label)} ${count(list.length)}`, `${strip}${more}`);
   }
+  let colorListeners = null;
   function color(data, view) {
     setup(data);
     const rev = reverseMap();
@@ -190,35 +205,53 @@
     };
     const palette = palettes.map(g => ramp(g, data.colors.filter(c => c.group === g.id))).join("");
     const total = data.colors.length;
-    const toggleAll = '<button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-expand-all aria-pressed="false">값·대비 모두 펼치기</button>';
-    view.innerHTML = wrap(S.pageHead("색", headDesc("color"), `<p class="ui-text ui-text--sm ui-text--subtle">${inline(`색 토큰 ${total}개. 견본 칩은 왼쪽 반이 밝음, 오른쪽 반이 어두움 테마이고 \`tokens.css\`의 CSS 변수로 칠했다. 행을 펼치면 두 테마의 값과 대비(\`scripts/check_contrast.py\`가 재는 쌍 가운데 가장 낮은 값)가 나온다.`)}</p>${toggleAll}`),
+    /* 「모두 펼치기」는 쪽 머리 동작 자리(ui-page-header__actions)에 둔다. 눌림 상태(aria-pressed) 대신 글자가 다음 동작을 말한다 */
+    const toggleAll = '<button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-expand-all>값·대비 모두 펼치기</button>';
+    view.innerHTML = wrap(S.pageHead("색", headDesc("color"), `<p class="ui-text ui-text--sm ui-text--subtle">${inline(`색 토큰 ${total}개. 견본 칩은 왼쪽 반이 밝음, 오른쪽 반이 어두움 테마이고 \`tokens.css\`의 CSS 변수로 칠했다. 행을 펼치면 두 테마의 값과 대비(\`scripts/check_contrast.py\`가 재는 쌍 가운데 가장 낮은 값)가 나온다.`)}</p>`, { actions: toggleAll }),
       newTokens("color", { id: "s-new", demo: DEMO }) +
       semantic.map(groupSec).join("") +
       S.section("s-palette", "원시 팔레트", `${muted("화면 코드에서 직접 쓰지 않는다. 의미 토큰이 이 값을 가리킨다.")}<div class="ui-stack ui-stack--section">${palette}</div>`, { count: palettes.reduce((n, g) => n + data.colors.filter(c => c.group === g.id).length, 0) }) +
       rulesSections("color", "c"));
     view.querySelectorAll("input[data-indeterminate]").forEach(i => { i.indeterminate = true; });
+    /* 쪽 틀이 쪽 머리를 본문(view) 밖으로 옮기므로 「모두 펼치기」는 쪽 전체(.ui-page)에서 찾는다 */
+    const scope = () => view.closest(".ui-page") || view;
+    const expanders = () => [...view.querySelectorAll(".app-color-table .ui-table__expand")];
+    /* 「모두 펼치기」 글자는 행 상태를 따른다: 모든 행이 펼쳐져 있으면 「모두 접기」 */
+    const syncAll = () => {
+      const all = scope().querySelector("[data-expand-all]");
+      if (!all) return;
+      const open = expanders().every(b => b.getAttribute("aria-expanded") === "true");
+      all.textContent = open ? "값·대비 모두 접기" : "값·대비 모두 펼치기";
+    };
     const setOpen = (btn, open) => {
       btn.setAttribute("aria-expanded", open ? "true" : "false");
       const row = view.querySelector(`#${CSS.escape(btn.getAttribute("aria-controls"))}`);
       if (row) row.hidden = !open;
     };
-    /* 「모두 펼치기」는 쪽 머리에 있다. 쪽 틀이 쪽 머리를 본문(view) 밖으로 옮기므로 쪽 전체(.ui-page)에서 듣는다 */
-    (view.closest(".ui-page") || view).addEventListener("click", e => {
+    /* 다시 그릴 때(쪽 틀의 다시 시도) 앞서 단 듣개를 걷는다 */
+    if (colorListeners) colorListeners.abort();
+    colorListeners = new AbortController();
+    const signal = colorListeners.signal;
+    scope().addEventListener("click", e => {
       const one = e.target.closest(".ui-table__expand");
-      if (one) { setOpen(one, one.getAttribute("aria-expanded") !== "true"); return; }
-      const all = e.target.closest("[data-expand-all]");
-      if (!all) return;
-      const open = all.getAttribute("aria-pressed") !== "true";
-      all.setAttribute("aria-pressed", open ? "true" : "false");
-      all.textContent = open ? "값·대비 모두 접기" : "값·대비 모두 펼치기";
-      view.querySelectorAll(".app-color-table .ui-table__expand").forEach(b => setOpen(b, open));
+      if (one && view.contains(one)) { setOpen(one, one.getAttribute("aria-expanded") !== "true"); syncAll(); return; }
+      if (!e.target.closest("[data-expand-all]")) return;
+      const open = !expanders().every(b => b.getAttribute("aria-expanded") === "true");
+      expanders().forEach(b => setOpen(b, open));
+      syncAll();
       if (A.frame.refresh) A.frame.refresh();
-    });
-    /* 검색(⌘K)이나 주소의 #token-<이름>으로 온 역할 토큰은 그 행을 펼쳐 값을 바로 보인다 */
-    const target = decodeURIComponent(location.hash.replace(/^#/, ""));
-    const hit = target && view.querySelector(`#${CSS.escape(target)}`);
-    const btn = hit && hit.closest("tr") && hit.closest("tr").querySelector(".ui-table__expand");
-    if (btn) setOpen(btn, true);
+    }, { signal });
+    /* 검색(⌘K)이나 주소의 #token-<이름>으로 온 역할 토큰은 그 행을 펼쳐 값을 바로 보인다.
+       처음 열 때와, 이 쪽에 머문 채 검색으로 다른 토큰을 고를 때(hashchange) 모두 같다. 잘못된 퍼센트 인코딩 주소는 무시한다 */
+    const openFromHash = () => {
+      let target = "";
+      try { target = decodeURIComponent(location.hash.replace(/^#/, "")); } catch (err) { return; }
+      const hit = target && view.querySelector(`#${CSS.escape(target)}`);
+      const btn = hit && hit.closest("tr") && hit.closest("tr").querySelector(".ui-table__expand");
+      if (btn) { setOpen(btn, true); syncAll(); }
+    };
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash, { signal });
   }
 
   /* ── 글자 ── */
@@ -283,6 +316,12 @@
     const base = m && KINDS.reduce((a, k) => a.concat(D[k] ? D[k].tokens : []), []).find(x => x.name === m[1]);
     if (!base) return `<span class="app-mono app-value">${esc(value)}</span>`;
     return `<span class="app-value"><span class="app-mono">${esc(m[1])}</span><span class="ui-table__sub app-mono">${esc(base.value)}</span></span>`;
+  }
+  /* 이름 아래 보조 줄의 값: 별칭이면 가리키는 토큰 이름과 실제 값 */
+  function valueSub(value) {
+    const m = /^var\(--([a-z0-9-]+)\)$/.exec(String(value));
+    const base = m && KINDS.reduce((a, k) => a.concat(D[k] ? D[k].tokens : []), []).find(x => x.name === m[1]);
+    return `<span class="app-mono">${esc(base ? `${m[1]} · ${base.value}` : value)}</span>`;
   }
   function space(data, view) {
     setup(data);
@@ -416,16 +455,17 @@
     const L = data.guides.foundations.layout;
     const nn = i => i === 0 ? "title" : i === 1 ? "end" : "block";
     const bp = tokenTable("폭 기준", ["토큰", "값", "쓰임"], data.breakpoint.tokens.map(t => [H(nameCell(t.name)), H(valueCell(t.value)), t.usage]), { narrow: nn });
-    const size = tokenTable("크기", ["토큰", "값", "견본", "쓰임"], data.size.tokens.map(t => {
+    const size = tokenTable("크기", ["토큰 · 값", { html: "견본 · 쓰임", label: "" }], data.size.tokens.map(t => {
       let d = SIZE_DEMO[t.name] || "";
       const ruler = /^control|^bar$/.test(t.name) ? `<span class="app-height" style="--_h: var(--${esc(t.name)})" aria-hidden="true"></span>` : "";
       if (t.name === "bar") d = '<span class="app-bar-demo" aria-hidden="true">머리 막대</span>';
       if (/max$/.test(t.name) || t.name === "measure") d = '<span class="ui-text ui-text--sm ui-text--subtle">폭 제한</span>';
       if (t.name === "side-width") d = `<span class="app-bar" style="--_w: var(--${esc(t.name)})" aria-hidden="true"></span>`;
       if (/^field-/.test(t.name)) d = `<input class="ui-input" style="inline-size: var(--${esc(t.name)})" aria-label="${esc(t.name)} 폭 입력 칸 견본" placeholder="입력 칸">`;
-      return [H(nameCell(t.name)), H(valueCell(t.value)), H(`<div class="ui-cluster ui-cluster--8 ui-cluster--nowrap">${ruler}${d}</div>`), t.usage];
-    /* 견본 칸(단추 + 입력 칸 한 줄)이 넓어 1200px 본문(608)에서 쓰임 열 최소 폭을 지킬 수 없다. 움직임 표와 같이 남는 폭 열을 두지 않는다 */
-    }), { narrow: nn, primary: null });
+      return [H(nameCell(t.name, null, null, valueSub(t.value))), H(`<div class="ui-cluster ui-cluster--8 ui-cluster--nowrap">${ruler}${d}</div><span class="ui-table__sub app-type-usage">${inline(t.usage || "")}</span>`)];
+    /* 견본(높이 자·입력 칸)이 넓어 열 넷으로는 1200px 본문(608)에서 쓰임 열이 눌린다. 글자 표처럼 열을 둘로 줄인다:
+       토큰(이름 아래 값) · 견본 · 쓰임(견본 아래 쓰임, 남는 폭 열) */
+    }), { narrow: i => i === 0 ? "title" : "block" });
     const z = tokenTable("겹침 순서", ["토큰", "값", "쓰임"], data.zIndex.tokens.map(t => [H(nameCell(t.name)), H(valueCell(t.value)), t.usage]), { narrow: nn });
     const comp = (name, extra) => `<p class="ui-text ui-text--prose">${inline(L[name].summary)} <a class="ui-link" href="${esc(A.frame.componentHref(name))}">${esc(name)} 문서</a></p>${extra || ""}${S.blocks(L[name].markup)}`;
     view.innerHTML = wrap(S.pageHead("레이아웃", headDesc("layout")),
@@ -550,7 +590,7 @@
       const page = PAGES[KIND_PAGE[t.kind]];
       const id = t.kind === "type" ? `type-${t.name}` : t.name;
       return [H(`<span class="ui-table__primary">${S.copyName(t.name, t.kind === "type" ? `--type-${t.name}` : `--${t.name}`)}${newBadge(t.name)}</span>`), H(page ? `<a class="ui-link" href="${esc(A.frame.href(`${page.href}#token-${id}`))}">${esc(page.title)}</a>` : esc(t.kind)), H(`<span class="ui-table__nowrap"><a class="ui-link" href="${esc(A.frame.href(`changelog.html#${t.releaseId}`))}">${esc(t.release)}</a></span>`), t.usage];
-    }), { caption: "새로 생긴 토큰", narrow: i => i === 0 ? "title" : i === 1 ? "end" : "block", primary: 3 });
+    }), { caption: "새로 생긴 토큰", narrow: i => i === 0 ? "title" : i === 1 ? "end" : "block", primary: 3, nowrap: i => i === 0 });
     view.innerHTML = wrap(S.pageHead("토큰", `${inline("`tokens.json`의 값을 기초 쪽 아홉에 나눠 두었다. 색은 두 층(원시 팔레트와 의미 토큰)이고, 화면 코드는 의미 토큰만 쓴다.")}`),
       S.section("s-pages", "기초 쪽", `<ul class="ui-grid ui-grid--auto app-palette" style="--_min: 240px">${cards}</ul>`, { count: Object.keys(PAGES).length }) +
       S.section("s-new", "새로 생긴 토큰", `${muted(inline("`CHANGELOG.md` 「새로 생긴 것」의 토큰 줄에 나온 이름이다."))}${newTable}`, { count: all.length }));

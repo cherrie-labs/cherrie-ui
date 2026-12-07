@@ -24,6 +24,18 @@
   .app-chip__half { inline-size: var(--space-12); background: var(--_c); }
   .app-color-name { display: inline-flex; align-items: center; gap: var(--space-8); }
   .ui-table__primary.app-color-name:has(> .ui-copy-text) { flex-wrap: nowrap; gap: var(--space-8); }
+  /* 색 쪽 역할 표들은 열 폭을 하나로 맞춘다: 절마다 표가 따로 내용 폭을 잡으면 쓰임 열 시작 x 가 표마다 어긋난다.
+     펼침 열은 단추 폭과 바깥 여백만 쓰고(칸 사이 여백은 이름 칸 왼쪽 16 하나), 이름 열은 가장 긴 역할 토큰 이름이 들어가는 고정 폭이다 */
+  .app-color-table > thead > tr > th:first-child { inline-size: 1%; }
+  .app-color-table > tbody > tr > td:first-child { padding-inline-end: 0; }
+  .app-color-table > thead > tr > th:first-child { padding-inline-end: 0; }
+  /* 남는 폭 열(쓰임, width 100%)이 있는 자동 배치 표에서는 width 가 무시되므로 최소 폭으로 준다. 224 = 가장 긴 이름(코드 색 code-line-highlight, 견본 칩·복사 단추 포함 174) + 칸 여백 32 + 여유 */
+  .app-color-table > thead > tr > th:nth-child(2) { min-inline-size: calc(var(--space-64) * 3.5); }
+  /* 두 테마 값 줄은 600px 미만 감싸개 폭(두 줄 목록 행)의 둘째 줄 앞에만 보인다. 넓은 폭에서는 펼친 상세에 있다 */
+  .app-color-values { display: none; }
+  @container ui-table-stack (max-width: 599.98px) {
+    .app-color-values { display: block; overflow-wrap: anywhere; }
+  }
 
   /* 원시 팔레트 띠: 단계가 한 줄에 같은 폭으로 붙는다. 칸 아래 단계 번호 */
   .app-ramp { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); list-style: none; margin: 0; padding: 0; }
@@ -31,7 +43,8 @@
   .app-ramp__chip { display: block; block-size: var(--control-lg); background: var(--_c); border-block: 1px solid var(--border); }
   .app-ramp__step:first-child .app-ramp__chip { border-inline-start: 1px solid var(--border); border-start-start-radius: var(--radius-md); border-end-start-radius: var(--radius-md); }
   .app-ramp__step:last-child .app-ramp__chip { border-inline-end: 1px solid var(--border); border-start-end-radius: var(--radius-md); border-end-end-radius: var(--radius-md); }
-  .app-ramp__label { font-size: var(--type-caption-size); line-height: var(--type-caption-line); color: var(--text-3); text-align: center; overflow-wrap: anywhere; }
+  /* 단계 번호 글자는 ui-text--caption·--subtle 이 칠하고, 여기서는 칸 가운데 정렬만 둔다 */
+  .app-ramp__label { text-align: center; overflow-wrap: anywhere; }
   .app-contrast { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
 
   /* 글자 견본 */
@@ -118,6 +131,8 @@
   .app-new { margin-inline-start: var(--space-4); text-decoration: none; vertical-align: middle; }
   .app-comp-links { color: var(--text-3); }
   .ui-table__primary:has(> .ui-copy-text) { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+  /* 꺾지 않는 칸(ui-table__nowrap)의 이름은 새 토큰 배지까지 한 줄이다 */
+  .ui-table__nowrap > .ui-table__primary:has(> .ui-copy-text) { flex-wrap: nowrap; }
 
   /* 쪽 여백 그림: 화면(가장자리 띠 = page-gutter) · 제목·글 줄 · 표 */
   .app-gutter-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--space-64) * 4)), 1fr)); gap: var(--gap-block); }
