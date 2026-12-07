@@ -20478,7 +20478,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "**AI 화면 견본 셋(분류 `ai`):** `TemplateChat`(대화 목록 · 메시지 · 입력 칸, 접힌 도구 호출과 코드 상자), `TemplateAgentWork`(작업 기록 옆 넓은 상세 칸에 만든 문서), `TemplateAiStart`(「무엇부터 시작할까요?」 제목 · 첨부 칩이 있는 큰 입력 칸 · 추천 작업 카드). README 첫 줄 아래에 `<!-- template: category=ai -->`를 단다. 이 견본을 맞추며 부품 셋을 고쳤다. `Chat`: `ui-prose`를 함께 단 답 글은 줄바꿈 글자를 그리지 않는다(전에는 문단 사이에 빈 줄이 생겼다). 근거 단추의 누를 영역이 손가락 화면과 600px 미만에서 28이다(보이는 높이 24 그대로, 두 줄로 접혀도 겹치지 않는다). `Tag`: 지우기 단추의 누를 영역이 손가락 화면과 600px 미만에서 칩 안 가로 22 × 세로 20이다(보이는 16 그대로, 칩 상자 밖은 덮지 않는다). `Card`: `button.ui-card`가 단추 글꼴·가운데 정렬을 카드 글로 되돌린다. 썸네일 도구(`thumbs.mjs`)는 두 대화 견본의 대화를 맨 위로 올려 찍고, `TemplateAgentWork`는 문서 칸이 열리는 1280px 폭으로 찍는다."
+             "text": "**AI 화면 견본 셋(분류 `ai`):** `TemplateChat`(대화 목록 · 메시지 · 입력 칸, 접힌 도구 호출과 코드 상자), `TemplateAgentWork`(작업 기록 옆 넓은 상세 칸에 만든 문서), `TemplateAiStart`(「무엇부터 시작할까요?」 제목 · 첨부 칩이 있는 큰 입력 칸 · 추천 작업 카드). README 첫 줄 아래에 `<!-- template: category=ai -->`를 단다. 이 견본을 맞추며 부품 셋을 고쳤다. `Chat`: `ui-prose`를 함께 단 답 글은 줄바꿈 글자를 그리지 않는다(전에는 문단 사이에 빈 줄이 생겼다). 근거 단추의 누를 영역이 손가락 화면과 600px 미만에서 28이다(보이는 높이 24 그대로, 두 줄로 접혀도 겹치지 않는다). `Tag`: 지우기 단추의 누를 영역이 손가락 화면과 600px 미만에서 칩 안 가로 22 × 세로 20이다(보이는 16 그대로, 칩 상자 밖은 덮지 않는다). `Card`: `button.ui-card`가 단추 글꼴·가운데 정렬을 카드 글로 되돌린다. 썸네일 도구(`thumbs.mjs`)는 두 대화 견본의 대화를 맨 위로 올려 찍고, `TemplateAgentWork`는 문서 칸이 열리는 1280px 폭으로 찍는다. `AppShell`: 1024px 이상에서 상세 칸이 열리면 상단 막대의 단추가 본문 열 오른쪽 끝선에 선다(전에는 막대 전체 폭으로 재어, 2560px `TemplateAgentWork`에서 단추가 본문 열 끝 1520이 아닌 1743에 떴다). `TemplateAiStart`는 앱 틀의 본문 폭을 `measure`로 걸어 상단 막대 얼굴이 입력 칸 오른쪽 끝선에 선다."
             }
            ]
           },
@@ -24091,8 +24091,8 @@ window.SystemData = {
      ],
      "components": [
       "ActionBar",
-      "Table",
       "AppShell",
+      "Table",
       "Page",
       "Alert",
       "List",

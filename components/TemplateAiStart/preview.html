@@ -10,6 +10,9 @@
   /* 화면 배치: 제목 · 입력 칸 · 추천 작업 세 덩어리를 한 열(measure)로 본문 가운데에 세운다. 본문이 높으면 세로로도 가운데다.
      세로 가운데는 margin-block: auto 로 건다 — 내용이 본문보다 길면 여백이 0 이 되어 위에서부터 붙고, 제목이 스크롤로 닿지 않는 위쪽으로 잘려 나가지 않는다.
      열은 가운데에 서므로 좌우 여백이 같다. 덩어리 사이는 gap-section 이다 */
+  /* 앱 틀의 본문 폭(--_content)을 이 열 폭(measure)으로 건다 — 상단 막대의 얼굴이 입력 칸 오른쪽 끝선에 선다.
+     기본 본문 폭(content-max)으로 두면 넓은 화면에서 얼굴이 열과 화면 끝 어디에도 맞지 않는 곳에 뜬다 */
+  .as-shell.ui-app-shell { --_content: var(--measure); }
   .as-main.ui-app-shell__main { display: grid; }
   .as-start { display: grid; gap: var(--gap-section); inline-size: min(100%, var(--measure)); margin: auto; }
   .as-start .ui-heading-group { text-align: center; }
@@ -22,7 +25,7 @@
 </style></head>
 <body class="ui-root">
 <div class="pv-device">
-<div class="ui-app-shell" data-ui="app-shell">
+<div class="ui-app-shell as-shell" data-ui="app-shell">
   <a class="ui-app-shell__skip" href="#as-main">본문으로 건너뛰기</a>
   <div class="ui-app-shell__grid">
     <div class="ui-app-shell__side">
