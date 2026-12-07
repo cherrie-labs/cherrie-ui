@@ -41,9 +41,10 @@
   /* 목차가 아닌 옆 칸(글쓴이·태그·관련 글)은 본문 뒤로 간다. 읽기 전에 훑을 것이 아니라 다 읽은 뒤 이어 갈 곳이다 */
   .ui-page[data-frame="read"] > .ui-page__aside--end { order: 1; }
 }
-/* 앱 틀 본문은 상단 막대 아래에서 스크롤하는 상자다. 목차는 본문 위 여백(page-pad-top) 높이에 멈춘다.
+/* 앱 틀 본문은 상단 막대 아래에서 스크롤하는 상자다. 붙는 자리는 스크롤 상자의 위 여백(page-pad-top) 안쪽이라 --_top 을 0 으로 둔다.
+   여백을 한 번 더 더하면 스크롤하지 않은 처음 화면에서도 목차가 쪽 머리보다 아래에서 시작한다.
    창이 스크롤하는 앱 틀(--window)에서는 상단 막대 아래 같은 여백에 멈춘다 */
-.ui-app-shell__main .ui-page__aside .ui-toc--sticky { --_top: var(--page-pad-top); max-height: calc(100dvh - var(--bar) - var(--page-pad-top) - var(--page-pad-bottom)); }
+.ui-app-shell__main .ui-page__aside .ui-toc--sticky { --_top: 0px; max-height: calc(100dvh - var(--bar) - var(--page-pad-top) - var(--page-pad-bottom)); }
 .ui-app-shell--window .ui-app-shell__main .ui-page__aside .ui-toc--sticky { --_top: calc(var(--bar) + var(--page-pad-top)); }
 
 /* 한 열 폼(FormLayout)은 쪽 틀 안에서 글 끝선(measure)에서 멈춘다. 쪽 틀 밖의 폼은 놓인 상자 폭을 그대로 쓴다.

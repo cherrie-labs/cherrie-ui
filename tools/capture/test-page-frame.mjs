@@ -1,7 +1,7 @@
 // 쪽 틀(components/Page)의 좌표를 잰다. 빌드된 tokens.css · components/bundle.css · components/bundle.js 를 쓴다.
 //   node tools/capture/test-page-frame.mjs
 // 1440px AppShell 안 읽는 쪽: 쪽 제목 272, 본문 272~952, 목차 1000~1240. 1200px: 본문 608. 896px 미만 쪽: 목차가 접혀 본문 위로 온다.
-// TopNav 사이트: 상표 x = 쪽 제목 x. ui-page-shell: 상표 x = 탐색 항목 글자 x. 띠: 바탕이 같은 띠의 위 여백 접기.
+// TopNav 사이트: 상표 x = 쪽 제목 x. ui-page-shell: 상표 x = 탐색 항목 안쪽 x. 띠: 바탕이 같은 띠의 위 여백 접기.
 // 390px: 쪽 틀 마지막 ActionBar 가 화면 끝까지 닿고, 끝까지 내리면 바닥글 윗선에 붙는다.
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
@@ -55,11 +55,11 @@ try {
   const brand = await box(page, '#pf-content .ui-top-nav__brand');
   title = await box(page, '#pf-content .ui-page-header__title');
   near(brand.left, 120, '1440 TopNav 상표 x'); near(title.left, brand.left, 'TopNav 쪽 제목 x = 상표 x');
-  // ui-page-shell: 상표 x = 탐색 항목 글자 x(항목 왼쪽 + 안쪽 여백), 쪽 제목 272
+  // ui-page-shell: 상표 x = 탐색 항목 안쪽 x(항목 왼쪽 + 안쪽 여백), 쪽 제목 272
   const shellBrand = await box(page, '#pf-shell .ui-top-nav__brand');
   const item = await box(page, '#pf-shell .ui-page-shell__nav .ui-sidebar__item');
   const itemPad = await padLeft(page, '#pf-shell .ui-page-shell__nav .ui-sidebar__item');
-  near(item.left + itemPad, shellBrand.left, 'page-shell 탐색 항목 글자 x = 상표 x');
+  near(item.left + itemPad, shellBrand.left, 'page-shell 탐색 항목 안쪽 x = 상표 x');
   near((await box(page, '#pf-shell .ui-page-header__title')).left, 272, 'page-shell 쪽 제목 x');
   // 띠: 첫 띠 위 64(regular), 바탕이 같은 둘째 띠 위 0, 바탕이 바뀌는 셋째 띠 위 64
   const pads = await page.$$eval('#pf-bands .ui-band', bands => bands.map(b => parseFloat(getComputedStyle(b).paddingTop)));

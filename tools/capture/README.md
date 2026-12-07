@@ -73,10 +73,11 @@ node tools/capture/test-layout.mjs
 node tools/capture/capture.mjs --only 'Sample-*' --out out/capture/page
 node tools/capture/test-page.mjs       # 관문 아홉의 고정 HTML 시험
 node tools/capture/test-page-frame.mjs # 쪽 틀(components/Page) 좌표
+node tools/capture/test-docs-sites.mjs # 문서 두 사이트·TemplateDocs 좌표(목차 y, 넓게 끝, 알약 크기, 390 표)
 ```
 
 - 기대값은 탐침으로 읽는다. 재려는 요소 안에 `width: var(--역할)`인 보이지 않는 요소를 잠깐 넣어 폭을 재고 지운다. 섬(`data-density`를 단 상자) 안에서는 섬의 값이다. 허용 오차는 0.5px다. 간격 눈금은 `layout-tokens.mjs`로 `tokens.json`에서 읽고, 「없는 클래스」의 클래스 목록은 `components/bundle.css`의 선택자에서 만든다.
-- **관문 아홉**(`PAGE_GATES`, 샘플을 쪽 틀로 옮긴 뒤 실패로 올린다): 밀도 속성과 섬 · 상표와 쪽 제목(겉 틀 셋: `TopNav`는 상표 x = 쪽 제목 x, `AppShell`은 상표 x = 사이드 항목 안쪽 x, `ui-page-shell`은 상표 x = 탐색 항목 글자 x) · 시작선 수(1~7px 어긋남, 16·24 배수 밖 들여쓰기) · 같은 관계의 다른 단계(쪽·절·상자 직속 형제 사이, 막대 아래 ↔ 쪽 머리) · 행 높이(한 표·한 목록 안. 글자가 접힌 행과 묶음 머리 행은 빼고, 보조 줄 행끼리는 따로 견준다) · 제목 순서(쪽 > 절 > 카드, 읽는 글 소제목 ≥ 본문, 읽는 쪽 `copy-lead` ≥ `copy-prose`) · 390px 수렴(600px 미만에서 시작선 16, 행·글자 조작 요소 44 이상) · 없는 클래스 · 제목 아래 < 제목 위.
+- **관문 아홉**(`PAGE_GATES`, 샘플을 쪽 틀로 옮긴 뒤 실패로 올린다): 밀도 속성과 섬 · 상표와 쪽 제목(겉 틀 셋: `TopNav`는 상표 x = 쪽 제목 x, `AppShell`은 상표 x = 사이드 항목 안쪽 x, `ui-page-shell`은 상표 x = 탐색 항목 안쪽 x. 트리 행이면 첫 펼침 화살표가 이 x에 선다) · 시작선 수(1~7px 어긋남, 16·24 배수 밖 들여쓰기) · 같은 관계의 다른 단계(쪽·절·상자 직속 형제 사이, 막대 아래 ↔ 쪽 머리. 작은 카드 `--compact`는 따로 견주고, 카드 아래 줄처럼 `margin-top: auto`로 밀어 내린 줄은 세지 않는다) · 행 높이(한 표·한 목록 안. 글자가 접힌 행, 글자 없는 견본 묶음이 두 줄로 감긴 행, 묶음 머리 행은 빼고, 보조 줄 행끼리는 따로 견준다) · 제목 순서(쪽 > 절 > 카드, 읽는 글 소제목 ≥ 본문, 읽는 쪽 `copy-lead` ≥ `copy-prose`) · 390px 수렴(600px 미만에서 시작선 16, 행·글자 조작 요소 44 이상) · 없는 클래스 · 제목 아래 < 제목 위.
 - **끝까지 경고**(`PAGE_WARNINGS`): 리듬 밖 값 · 가운데 축 · 상자 안 글자 시작 · 끝선 수 · 글 폭 · 옆 칸 거리 · 막대 안 높이 · 칸 빈칸 · 긴 짧은 칸.
 - **빼는 곳**: 뜨는 면(대화상자·팝오버·메뉴·토스트·질문창), 미리보기 전용 `.pv-*`, 고정 위치 막대, 숨김 요소. 요소에 `data-audit-skip="<판정 이름>: <이유>"`를 달면 그 요소와 자손을 그 판정에서 뺀다. 이유가 비면 「건너뛰기 이유 없음」 경고다. 뺀 요소와 이유는 캡처의 `page.skipped`에 남는다.
 

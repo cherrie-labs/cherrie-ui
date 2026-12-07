@@ -289,7 +289,7 @@
     const controls = `<div class="ui-cluster ui-cluster--12 app-icon-controls"><div class="ui-field app-icon-search"><label class="ui-field__label ui-sr-only" for="icon-q">아이콘 이름</label><input class="ui-input" id="icon-q" type="search" placeholder="이름으로 찾기" autocomplete="off"></div>${seg("icon-weight", "굵기", ["regular", "fill", "bold"].filter(w => I.weights.indexOf(w) >= 0).concat(I.weights.filter(w => ["regular", "fill", "bold"].indexOf(w) < 0)).map(w => [w, w]), "regular")}${seg("icon-size", "크기", sizes.map(t => [t.name, `${t.name} ${t.value}`]), "icon-lg")}</div>`;
     view.innerHTML = wrap(S.pageHead("아이콘", headDesc("icons"), `<p class="ui-text ui-text--sm ui-text--subtle">${inline(`저장소 \`vendor/phosphor/\`에 든 아이콘 ${I.items.length}개, 굵기 ${I.weights.length}가지다. ${used}개는 부품 미리보기나 스크립트가 쓴다(\`dist/components.json\` 색인).`)}</p>`),
       S.section("s-grid", "아이콘 목록", `${controls}<p class="ui-text ui-text--sm ui-text--muted" id="icon-count" role="status"></p><div id="icon-grid"></div>`, { count: I.items.length }) +
-      S.section("s-size", "크기", tokenTable("아이콘 크기", ["토큰", "값", "견본", "쓰임"], sizes.map(t => [H(`<span class="ui-table__primary">${S.copyName(t.name, `--${t.name}`)}</span>`), H(valueCell(t.value)), H(`<i class="ui-icon ${sizeCls[t.name] || ""}" data-icon="gear"></i>`), t.usage]), { narrow: i => i === 0 ? "title" : i === 1 ? "end" : "block" }), { count: sizes.length }) +
+      S.section("s-size", "크기", tokenTable("아이콘 크기", ["토큰", "값", "견본", "쓰임"], sizes.map(t => [H(`<span class="ui-table__primary">${S.copyName(t.name, `--${t.name}`)}</span>`), H(valueCell(t.value)), H(`<span class="app-icon-sample"><i class="ui-icon ${sizeCls[t.name] || ""}" data-icon="gear"></i></span>`), t.usage]), { narrow: i => i === 0 ? "title" : i === 1 ? "end" : "block" }), { count: sizes.length }) +
       rulesSections("icons", "i"));
     const grid = view.querySelector("#icon-grid"), status = view.querySelector("#icon-count"), q = view.querySelector("#icon-q");
     let weight = "regular", size = "icon-lg";
@@ -320,9 +320,9 @@
     "control-sm": '<button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">단추</button><input class="ui-input ui-input--sm" aria-label="작은 입력 칸 견본" placeholder="입력 칸">',
     "control-md": '<button type="button" class="ui-btn ui-btn--secondary">단추</button><input class="ui-input" aria-label="기본 입력 칸 견본" placeholder="입력 칸">',
     "control-lg": '<button type="button" class="ui-btn ui-btn--primary ui-btn--lg">단추</button><input class="ui-input ui-input--lg" aria-label="큰 입력 칸 견본" placeholder="입력 칸">',
-    "icon-sm": '<i class="ui-icon ui-icon--sm" data-icon="gear"></i>',
-    "icon-md": '<i class="ui-icon" data-icon="gear"></i>',
-    "icon-lg": '<i class="ui-icon ui-icon--lg" data-icon="gear"></i>'
+    "icon-sm": '<span class="app-icon-sample"><i class="ui-icon ui-icon--sm" data-icon="gear"></i></span>',
+    "icon-md": '<span class="app-icon-sample"><i class="ui-icon" data-icon="gear"></i></span>',
+    "icon-lg": '<span class="app-icon-sample"><i class="ui-icon ui-icon--lg" data-icon="gear"></i></span>'
   };
   const GRID_ROWS = [[12], [6, 6], [4, 8], [3, 9], [4, 4, 4]];
   function gridDemo() {

@@ -72,7 +72,7 @@ try {
   r = await run(appShell(30)); assert(has(r, '상표와 쪽 제목', 'sbrand'), 'AppShell: 상표 x ≠ 사이드 항목 안쪽 x');
   const shell = pad => `<header class="ui-top-nav ui-top-nav--full"><div class="ui-top-nav__inner"><a class="ui-top-nav__brand" id="pbrand" href="#">상표</a></div></header><div class="ui-page-shell"><nav class="ui-page-shell__nav"><div class="ui-sidebar"><ul class="ui-sidebar__list"><li><a class="ui-sidebar__item" href="#" ${pad ? `style="padding-left:${pad}px"` : ''}><span class="ui-sidebar__label">시작</span></a></li></ul></div></nav><main class="ui-page"><header class="ui-page-header"><div class="ui-page-header__row"><h1 class="ui-page-header__title">시작</h1></div></header></main></div>`;
   r = await run(shell()); none(r, '상표와 쪽 제목');
-  r = await run(shell(20)); assert(has(r, '상표와 쪽 제목', 'pbrand'), 'ui-page-shell: 상표 x ≠ 탐색 항목 글자 x');
+  r = await run(shell(20)); assert(has(r, '상표와 쪽 제목', 'pbrand'), 'ui-page-shell: 상표 x ≠ 탐색 항목 안쪽 x');
   // 탐색이 서랍으로 간 폭(768px 미만)에서는 상표가 메뉴 단추 뒤에 서므로 판정하지 않는다(앱 틀 서랍 폭과 같다)
   r = await run(shell(20).replace('<a class="ui-top-nav__brand"', '<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-top-nav__toggle" aria-label="메뉴">≡</button><a class="ui-top-nav__brand"'), { width: 390 }); none(r, '상표와 쪽 제목');
 
@@ -89,6 +89,15 @@ try {
   r = await run(goodPage, { css: '#page{padding-top:20px}' });
   assert(r.warnings.some(w => w.category === '같은 관계의 다른 단계' && w.relation === '막대 아래 ↔ 쪽 머리'), '막대 아래 ↔ 쪽 머리 ≠ page-pad-top');
 
+  // 카드 아래 줄을 바닥으로 미는 margin-top: auto 는 간격으로 세지 않는다. 작은 카드(--compact, gap 8)는 보통 카드(gap-group)와 따로 견준다
+  const cards = `<main class="ui-page"><div class="ui-grid ui-grid--2">
+    <article class="ui-card"><div class="ui-card__head"><h3 class="ui-card__title">가</h3></div><div class="ui-card__body">짧은 본문</div><div class="ui-card__foot"><a class="ui-link" href="#">열기</a></div></article>
+    <article class="ui-card"><div class="ui-card__head"><h3 class="ui-card__title">나</h3></div><div class="ui-card__body">긴 본문<br>둘째 줄<br>셋째 줄<br>넷째 줄</div><div class="ui-card__foot"><a class="ui-link" href="#">열기</a></div></article>
+  </div><div class="ui-grid ui-grid--2"><div class="ui-card ui-card--compact"><span>아이콘</span><span>이름</span></div><div class="ui-card ui-card--compact"><span>아이콘</span><span>이름</span></div></div></main>`;
+  r = await run(cards); none(r, '같은 관계의 다른 단계');
+  r = await run(cards.replace('<div class="ui-card__body">짧은 본문</div>', '<div class="ui-card__body" id="cardodd" style="margin-top:4px">짧은 본문</div>'));
+  assert(has(r, '같은 관계의 다른 단계', 'cardodd'), '카드 안 형제 간격이 어긋나면 그대로 경고');
+
   // 5. 행 높이 — 한 줄 행은 row-h 하나, 보조 줄 행은 따로, 접힌 행은 뺀다
   const table = extra => `<main class="ui-page"><div class="ui-table-wrap"><table class="ui-table" style="width:600px"><thead><tr><th>이름</th><th>값</th></tr></thead><tbody id="rows">
     <tr><td>가</td><td>1</td></tr><tr><td>나</td><td>2</td></tr>
@@ -97,6 +106,17 @@ try {
   r = await run(table('')); none(r, '행 높이');
   r = await run(table('<tr><td style="padding-block:20px">라</td><td>5</td></tr>'));
   assert(has(r, '행 높이', 'rows'), '한 줄 행 높이가 둘이면 경고');
+  // 복사 단추가 붙은 이름(ui-copy-text)은 조작 요소 칸이라 행이 row-h 다. 이름 칸 글자에 싸여 있거나 조작만 든 묶음(ui-cluster)에 있어도 같다
+  const copy = n => `<span class="ui-copy-text"><code class="ui-code">${n}</code><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--xs ui-copy" aria-label="${n} 복사"></button></span>`;
+  r = await run(`<main class="ui-page"><div class="ui-table-wrap"><table class="ui-table" style="width:600px"><thead><tr><th>이름</th><th>값</th></tr></thead><tbody id="copyrows">
+    <tr><td>${copy('gutter')}</td><td>1</td></tr><tr><td><span class="ui-table__primary">${copy('measure')}</span></td><td>2</td></tr>
+    <tr><th scope="row" class="ui-table__nowrap">글자</th><td class="ui-table__primary"><span class="ui-cluster ui-cluster--12">${copy('label')}${copy('body')}</span></td></tr><tr><td>가</td><td>3</td></tr></tbody></table></div></main>`);
+  none(r, '행 높이');
+  // 글자 없는 견본 묶음이 두 줄로 감긴 칸은 접힌 행으로 보고 뺀다
+  const sw = '<span style="display:inline-block;width:60px;height:20px;background:#ccc"></span>';
+  r = await run(`<main class="ui-page"><div class="ui-table-wrap"><table class="ui-table" style="width:600px"><thead><tr><th>이름</th><th>견본</th></tr></thead><tbody id="swrows">
+    <tr><td>가</td><td>1</td></tr><tr><td>나</td><td>2</td></tr><tr><td>다</td><td style="width:130px"><span class="ui-cluster ui-cluster--4">${sw}${sw}${sw}<span class="ui-badge">통과</span></span></td></tr></tbody></table></div></main>`);
+  none(r, '행 높이');
 
   // 6. 제목 순서 — 카드 제목이 절 제목보다 크면 경고, 읽는 쪽 copy-lead < copy-prose 면 경고
   const order = `<main class="ui-page"><header class="ui-page-header"><div class="ui-page-header__row"><h1 class="ui-page-header__title">쪽</h1></div></header><section class="ui-section"><div class="ui-section__header"><h2 class="ui-section__title">절</h2></div><article class="ui-card"><h3 class="ui-card__title" id="ctitle">카드</h3></article></section></main>`;

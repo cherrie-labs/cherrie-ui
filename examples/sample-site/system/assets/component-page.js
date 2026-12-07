@@ -149,7 +149,7 @@
         const told = rows.filter(r => r.text), bare = rows.filter(r => !r.text);
         /* 식별자 열은 내용 폭에 맞추고 꺾지 않는다(ui-table__nowrap). 남는 폭은 설명 열(ui-table__primary) 하나가 갖는다 */
         const tableHtml = told.length ? `<div class="ui-table-wrap"><table class="ui-table app-doc-api"><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${told.map(r => `<tr><td class="ui-table__nowrap">${nameFn(r)}</td><td class="ui-table__primary">${md(r.text)}</td></tr>`).join("")}</tbody></table></div>` : "";
-        const bareHtml = bare.length ? `<div class="ui-stack ui-stack--item"><p class="ui-text ui-text--sm ui-text--muted">README에 설명 문장이 없는 ${what} ${bare.length}개</p><span class="app-doc-tokens">${bare.map(nameFn).join("")}</span></div>` : "";
+        const bareHtml = bare.length ? `<div class="ui-stack ui-stack--item"><p class="ui-text ui-text--sm ui-text--muted">README에 설명 문장이 없는 ${what} ${bare.length}개</p><span class="ui-cluster ui-cluster--12 app-doc-tokens">${bare.map(nameFn).join("")}</span></div>` : "";
         return tableHtml + bareHtml;
       };
       /* 소제목(h3)과 그 표를 한 묶음(ui-stack--item)으로 둔다. 소제목 아래(gap-item)가 묶음 사이(절 안 gap-block)보다 좁아 소제목이 아래 표에 붙어 읽힌다 */
@@ -161,7 +161,7 @@
       if (api.tokens.length) {
         const kinds = [];
         api.tokens.forEach(t => { let k = kinds.find(x => x.kind === t.kind); if (!k) kinds.push(k = { kind: t.kind, list: [] }); k.list.push(t); });
-        apiParts.push(`<h3 class="ui-heading ui-heading--3" id="s-api-tokens">토큰 의존 <span class="ui-text ui-text--subtle">${api.tokens.length}</span></h3><div class="ui-table-wrap"><table class="ui-table app-doc-api"><thead><tr><th scope="col">종류</th><th scope="col">토큰(누르면 값으로 갑니다)</th></tr></thead><tbody>${kinds.map(k => `<tr><th scope="row" class="ui-table__nowrap">${esc(k.kind)} <span class="ui-text ui-text--subtle">${k.list.length}</span></th><td class="ui-table__primary"><span class="app-doc-tokens">${k.list.map(t => `<span class="ui-copy-text"><a class="ui-link" href="${esc(S.frame.href(t.href))}"><code class="ui-code">--${esc(t.name)}</code></a><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--xs ui-copy" data-ui="copy" data-copy="--${esc(t.name)}" aria-label="--${esc(t.name)} 복사"></button></span>`).join("")}</span></td></tr>`).join("")}</tbody></table></div>`);
+        apiParts.push(`<h3 class="ui-heading ui-heading--3" id="s-api-tokens">토큰 의존 <span class="ui-text ui-text--subtle">${api.tokens.length}</span></h3><div class="ui-table-wrap"><table class="ui-table app-doc-api"><thead><tr><th scope="col">종류</th><th scope="col">토큰(누르면 값으로 갑니다)</th></tr></thead><tbody>${kinds.map(k => `<tr><th scope="row" class="ui-table__nowrap">${esc(k.kind)} <span class="ui-text ui-text--subtle">${k.list.length}</span></th><td class="ui-table__primary"><span class="ui-cluster ui-cluster--12 app-doc-tokens">${k.list.map(t => `<span class="ui-copy-text"><a class="ui-link" href="${esc(S.frame.href(t.href))}"><code class="ui-code">--${esc(t.name)}</code></a><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--xs ui-copy" data-ui="copy" data-copy="--${esc(t.name)}" aria-label="--${esc(t.name)} 복사"></button></span>`).join("")}</span></td></tr>`).join("")}</tbody></table></div>`);
       }
       if (apiParts.length) {
         add("s-api", "클래스·속성·이벤트·토큰", apiParts.map(part => `<div class="ui-stack ui-stack--item">${part}</div>`).join(""),

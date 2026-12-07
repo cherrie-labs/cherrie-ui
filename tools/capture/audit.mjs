@@ -521,10 +521,11 @@ export function auditPage(options = {}) {
     // 왼쪽 탐색 틀이 좁아 탐색이 서랍으로 간 폭에서는 상표가 메뉴 단추 뒤에 선다. 앱 틀 서랍 폭과 같이 이 판정을 하지 않는다
     if (pageShell && !visible(pageShell.querySelector('.ui-page-shell__nav'))) return;
     if (pageShell) {
-      const item = pageShell.querySelector('.ui-page-shell__nav .ui-sidebar__item, .ui-page-shell__nav a');
+      // 안쪽 x: 항목 왼쪽 + 안쪽 여백. 트리(TreeList) 행이면 첫 펼침 화살표·아이콘이 이 x 에 선다(글자는 그 뒤)
+      const item = pageShell.querySelector('.ui-page-shell__nav :is(.ui-sidebar__item, .ui-tree__row), .ui-page-shell__nav a');
       if (!item) return;
       const ix = rect(item).left + parseFloat(style(item).paddingLeft);
-      if (Math.abs(bx - ix) > TOL) warn(name, brand, `왼쪽 탐색 틀: 상표 x ${round(bx)} ≠ 탐색 항목 글자 x ${round(ix)}`, { brandX: round(bx), itemX: round(ix), shell: 'ui-page-shell' });
+      if (Math.abs(bx - ix) > TOL) warn(name, brand, `왼쪽 탐색 틀: 상표 x ${round(bx)} ≠ 탐색 항목 안쪽 x ${round(ix)}`, { brandX: round(bx), itemX: round(ix), shell: 'ui-page-shell' });
       return;
     }
     const h1 = [...document.querySelectorAll('h1')].find(h => usable(h) && !h.closest('.ui-top-nav'));
@@ -569,12 +570,15 @@ export function auditPage(options = {}) {
 
   // 4. 같은 관계의 다른 단계 + 리듬 밖 값 — 그릇마다 형제 사이 거리를 모은다
   // 형제는 화면에 놓인 순서(위에서 아래)로 본다. 쪽 틀이 order 로 자리를 바꾼 칸(접힌 옆 칸)도 보이는 차례대로 잰다
+  // margin-top 이 auto 인 요소: 계산값은 px 로 풀리므로 Typed OM 의 지정값(keyword auto)으로 가린다
+  const pushedDown = el => { try { const v = el.computedStyleMap && el.computedStyleMap().get('margin-top'); return !!v && String(v) === 'auto'; } catch { return false; } };
   const stackedGaps = parent => {
     const kids = [...parent.children].filter(usable).sort((a, b) => rect(a).top - rect(b).top);
     const out = [];
     for (let i = 1; i < kids.length; i++) {
       const a = rect(kids[i - 1]), b = rect(kids[i]);
       if (b.top < a.bottom - 1) continue; // 같은 줄(줄바꿈·가로 배치)
+      if (pushedDown(kids[i])) continue; // 바닥으로 밀어 내린 줄(카드 아래 줄 margin-top: auto)은 간격이 아니라 남는 높이다
       out.push({ prev: kids[i - 1], el: kids[i], gap: round(b.top - a.bottom) });
     }
     return out;
@@ -584,7 +588,9 @@ export function auditPage(options = {}) {
     const relations = [
       { kind: '쪽 직속 형제', sel: '.ui-page:not([data-frame="bands"]), .ui-page__body', role: 'gap-section' },
       { kind: '절 직속 형제', sel: '.ui-section', role: 'gap-block' },
-      { kind: '상자 직속 형제', sel: '.ui-card:not(.ui-card--product)', role: 'gap-group' },
+      { kind: '상자 직속 형제', sel: '.ui-card:not(.ui-card--product, .ui-card--compact)', role: 'gap-group' },
+      // 작은 카드(--compact)는 줄 사이가 역할 토큰이 아니라 부품이 정한 값(8)이다. 같은 관계끼리 따로 모으고 기대값은 그 카드의 gap 이다
+      { kind: '작은 상자 직속 형제', sel: '.ui-card--compact:not(.ui-card--product)', role: null },
     ];
     for (const rel of relations) {
       const byIsland = new Map();
@@ -592,7 +598,7 @@ export function auditPage(options = {}) {
         if (!usable(parent) || skipFor(parent, name)) continue;
         if (rel.kind === '쪽 직속 형제' && parent.matches('.ui-page[data-frame="read"]')) continue; // 읽는 쪽은 __body 로 본다
         const island = parent.closest('[data-density]') || document.documentElement;
-        const expected = round(probe(parent, rel.role));
+        const expected = round(rel.role ? probe(parent, rel.role) : parseFloat(style(parent).rowGap) || 0);
         for (const g of stackedGaps(parent)) {
           if (skipFor(g.el, name)) continue;
           if (!byIsland.has(island)) byIsland.set(island, []);
@@ -602,7 +608,7 @@ export function auditPage(options = {}) {
       for (const list of byIsland.values()) {
         const values = [...new Set(list.map(v => v.gap))];
         const off = list.filter(v => Math.abs(v.gap - v.expected) > TOL);
-        if (values.length > 1 || off.length) warn(name, (off[0] || list[0]).el, `${rel.kind} 사이가 ${values.join(' · ')}px 다(기대 ${rel.role} ${list[0].expected})`, { relation: rel.kind, values, expected: list[0].expected });
+        if (values.length > 1 || off.length) warn(name, (off[0] || list[0]).el, `${rel.kind} 사이가 ${values.join(' · ')}px 다(기대 ${rel.role || "카드 gap"} ${list[0].expected})`, { relation: rel.kind, values, expected: list[0].expected });
       }
     }
     // 막대 아래 ↔ 쪽 머리: 앱 틀 본문 안이면 본문 윗선부터, 아니면 상단 막대 아랫선부터.
@@ -711,7 +717,9 @@ export function auditPage(options = {}) {
       for (const r of rows) {
         const sub = r.querySelector('.ui-table__sub');
         const subShown = sub && visible(sub);
-        const wrapped = [...r.cells].some(c => lineCount(c) > (subShown && c.contains(sub) ? 2 : 1));
+        // 글자가 없는 칸(색 견본·배지 묶음)이 두 줄로 감긴 것도 접힌 행이다: 칸 안 자식 상자를 모은 높이가 줄 높이의 1.8 배를 넘으면 뺀다
+        const stackedKids = c => { const ks = [...c.children].filter(usable); if (!ks.length || subShown && c.contains(sub)) return false; const rs = ks.map(rect); const lh = parseFloat(style(c).lineHeight) || 20; return Math.max(...rs.map(x => x.bottom)) - Math.min(...rs.map(x => x.top)) > lh * 1.8 && [...c.querySelectorAll('*')].some(k => usable(k) && rect(k).top >= Math.min(...rs.map(x => x.top)) + lh); };
+        const wrapped = [...r.cells].some(c => lineCount(c) > (subShown && c.contains(sub) ? 2 : 1) || stackedKids(c));
         if (wrapped) continue;
         (subShown ? double : single).push(r);
       }

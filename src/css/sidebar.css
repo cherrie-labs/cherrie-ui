@@ -30,6 +30,8 @@
 .ui-sidebar .ui-tree [aria-selected="true"] > .ui-tree__row {
   background: var(--surface); color: var(--text); font-weight: 600; box-shadow: var(--shadow-sm), 0 0 0 1px var(--border);
 }
+/* 사이드바 안 트리 행은 사이드바 항목과 같은 높이(36)·같은 안쪽 여백(0 8)이다. 현재 위치 알약의 크기가 사이트마다 갈리지 않는다 */
+.ui-sidebar .ui-tree__row { min-height: 36px; padding-block: 0; padding-inline: var(--space-8); }
 .ui-sidebar__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-sidebar__item, .ui-sidebar__sublink { min-width: 0; }
 .ui-sidebar__count { flex: none; font: 500 var(--type-body-sm-size)/var(--type-body-sm-line) var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-3); }

@@ -9,9 +9,13 @@
 .ui-example__canvas { box-sizing: border-box; inline-size: 100%; min-width: 0; padding: var(--space-24); border-radius: var(--radius-md); background: var(--bg); color: var(--text); }
 /* 폭 390: 휴대폰 기준 폭. 무대가 그보다 좁으면 무대 폭까지만 */
 .ui-example[data-width="390"] .ui-example__canvas { inline-size: 390px; max-inline-size: 100%; box-shadow: 0 0 0 1px var(--border); }
-/* 넓게(full): 읽는 쪽 틀 안에서 본문 칸(measure)을 벗어나 쪽 틀 안쪽 폭 전체(100cqi, 쪽 틀이 컨테이너다)로 편다.
-   옆 칸(목차)이 있는 자리를 덮으므로 면을 위로 올린다. 쪽 틀 밖과 content 틀에서는 이미 놓인 상자 폭 전체라 기본과 같다 */
-.ui-page[data-frame="read"] .ui-example[data-width="full"] { position: relative; z-index: 1; inline-size: 100cqi; max-inline-size: 100cqi; box-shadow: var(--shadow-md); }
+/* 넓게(full): 읽는 쪽 틀 안에서 본문 칸(measure)을 벗어나 본문 + gap-aside + 옆 칸 묶음의 오른쪽 끝(목차 끝)까지 편다.
+   쪽 틀 안쪽 폭(100cqi, 쪽 틀이 컨테이너다)이 그보다 좁으면 쪽 틀 폭까지다. 쪽 틀의 끝선을 넘는 새 끝선을 만들지 않는다.
+   옆 칸(목차)이 있는 자리를 덮으므로 면을 위로 올린다. 읽는 쪽 틀 밖에서는 스크립트가 「넓게」 칸을 두지 않는다 */
+.ui-page[data-frame="read"] .ui-example[data-width="full"] {
+  --_full: min(100cqi, var(--measure) + var(--gap-aside) + var(--side-width));
+  position: relative; z-index: 1; inline-size: var(--_full); max-inline-size: var(--_full); box-shadow: var(--shadow-md);
+}
 /* iframe 예시: 캔버스 여백 없이 iframe 이 채운다. 높이는 iframe 안 문서가 알려 준 값(--_h) */
 .ui-example__canvas:has(> .ui-example__frame) { padding: 0; overflow: hidden; }
 .ui-example__frame { display: block; inline-size: 100%; block-size: var(--_h, 320px); border: 0; background: var(--bg); }

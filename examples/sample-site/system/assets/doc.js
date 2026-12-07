@@ -80,15 +80,40 @@
   }
 
   function listHtml(b) {
+    return listParts(b).map(x => x.html).join("");
+  }
+
+  /* 목록을 조각으로 나눈다. 항목 안의 표는 목록 밖(본문 시작선·본문 폭)으로 꺼낸다.
+     들여쓴 목록 항목 안에 표를 두면 표 상자가 본문보다 좁아(1200px 에서 584) 쌓임 표 경계(600)에 걸리고 시작선도 하나 더 생긴다.
+     표 앞까지 목록을 닫고, 표를 내놓고, 남은 항목은 번호를 이어 새 목록으로 연다 */
+  function listParts(b) {
     const tag = b.t === "ol" ? "ol" : "ul";
-    /* 순서 목록은 첫 번호만 start 로 쓴다(GitHub 처럼 이어 센다) */
-    const first0 = tag === "ol" && b.items[0] && b.items[0].num != null && b.items[0].num !== 1 ? ` start="${b.items[0].num}"` : "";
-    return `<${tag}${first0}>${b.items.map(it => {
+    const parts = [];
+    let lis = [], startNum = null, nextNum = 1;
+    const open = n => tag === "ol" && n != null && n !== 1 ? ` start="${n}"` : "";
+    const closeList = () => { if (lis.length) parts.push({ html: `<${tag}${open(startNum)}>${lis.join("")}</${tag}>` }); lis = []; startNum = null; };
+    b.items.forEach((it, idx) => {
+      /* 순서 목록은 첫 번호만 start 로 쓴다(GitHub 처럼 이어 센다) */
+      const num = idx === 0 && it.num != null ? it.num : nextNum;
+      nextNum = num + 1;
+      if (!lis.length) startNum = num;
       const bl = it.blocks || [];
       const first = bl[0] && bl[0].t === "p" ? inline(bl[0].text) : "";
       const rest = bl[0] && bl[0].t === "p" ? bl.slice(1) : bl;
-      return `<li>${first}${rest.map(x => x.t === "table" ? table(x.head, x.rows) : proseOne(x)).join("")}</li>`;
-    }).join("")}</${tag}>`;
+      let cur = first, out = false;
+      rest.forEach(x => {
+        if (x.t === "table") {
+          if (!out) { lis.push(`<li>${cur}</li>`); closeList(); out = true; }
+          else if (cur) parts.push({ html: cur });
+          cur = "";
+          parts.push({ html: table(x.head, x.rows), table: true });
+        } else cur += proseOne(x);
+      });
+      if (!out) lis.push(`<li>${cur}</li>`);
+      else if (cur) parts.push({ html: cur });
+    });
+    closeList();
+    return parts;
   }
 
   /* 글 덩어리 안 블록 하나 */
@@ -118,6 +143,9 @@
     (list || []).forEach(b => {
       if (b.t === "table") { flush(); push(table(b.head, b.rows)); }
       else if (b.t === "dodont") { flush(); push(doDont(b)); }
+      else if ((b.t === "ul" || b.t === "ol") && (b.items || []).some(it => (it.blocks || []).some(x => x.t === "table"))) {
+        listParts(b).forEach(x => { if (x.table) { flush(); push(x.html); } else buf.push(x.html); });
+      }
       else if (b.t === "h" && b.level <= 3 && o.headings) { close(); group = [`<h3 class="ui-heading ui-heading--3"${b.id ? ` id="${esc(b.id)}"` : ""}>${inline(b.text)}</h3>`]; }
       else buf.push(proseOne(b));
     });

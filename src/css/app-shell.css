@@ -128,5 +128,10 @@
    막대에서 열리는 떠 있는 층(팝오버·메뉴·대화상자) 안의 단추는 막대가 아니라 그 층의 단추라 빼고 제 높이를 둔다.
    빼지 않으면 600px 미만에서 「모두 읽음」 같은 팝오버 바닥 단추가 44px 가 아니라 32px 가 된다. :where 로 감싸 특이도를 올리지 않는다 */
 .ui-app-shell__top .ui-btn:where(:not(:is(.ui-popover, .ui-menu, .ui-overlay, .ui-hover-card, [popover], dialog) *)) { --_h: var(--control-sm); }
+/* 손가락 화면과 좁은 폭에서는 상단 막대의 아이콘 단추(검색 아이콘 등)를 메뉴 단추와 같은 control-md(손가락 화면 44px)로 되돌린다.
+   위 규칙이 단추 높이를 control-sm 으로 덮어 아이콘 단추가 36px 로 줄지 않게 한다 */
+@media (pointer: coarse), (max-width: 599.98px) {
+  .ui-app-shell__top .ui-btn:is(.ui-btn--icon, .ui-btn--ghost) { --_h: var(--control-md); width: var(--control-md); height: var(--control-md); }
+}
 
 /* 회색 사이드 위 border-subtle 덮기는 00-base.css 에 있다 — 떠 있는 면과 한 규칙으로 묶었다 */

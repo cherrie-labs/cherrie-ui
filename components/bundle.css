@@ -382,6 +382,11 @@ html:has(dialog:modal:is(.ui-overlay, .ui-bottom-sheet, .ui-command-palette, .ui
    막대에서 열리는 떠 있는 층(팝오버·메뉴·대화상자) 안의 단추는 막대가 아니라 그 층의 단추라 빼고 제 높이를 둔다.
    빼지 않으면 600px 미만에서 「모두 읽음」 같은 팝오버 바닥 단추가 44px 가 아니라 32px 가 된다. :where 로 감싸 특이도를 올리지 않는다 */
 .ui-app-shell__top .ui-btn:where(:not(:is(.ui-popover, .ui-menu, .ui-overlay, .ui-hover-card, [popover], dialog) *)) { --_h: var(--control-sm); }
+/* 손가락 화면과 좁은 폭에서는 상단 막대의 아이콘 단추(검색 아이콘 등)를 메뉴 단추와 같은 control-md(손가락 화면 44px)로 되돌린다.
+   위 규칙이 단추 높이를 control-sm 으로 덮어 아이콘 단추가 36px 로 줄지 않게 한다 */
+@media (pointer: coarse), (max-width: 599.98px) {
+  .ui-app-shell__top .ui-btn:is(.ui-btn--icon, .ui-btn--ghost) { --_h: var(--control-md); width: var(--control-md); height: var(--control-md); }
+}
 
 /* 회색 사이드 위 border-subtle 덮기는 00-base.css 에 있다 — 떠 있는 면과 한 규칙으로 묶었다 */
 
@@ -1945,9 +1950,13 @@ a.ui-card { color: inherit; text-decoration: none; }
 .ui-example__canvas { box-sizing: border-box; inline-size: 100%; min-width: 0; padding: var(--space-24); border-radius: var(--radius-md); background: var(--bg); color: var(--text); }
 /* 폭 390: 휴대폰 기준 폭. 무대가 그보다 좁으면 무대 폭까지만 */
 .ui-example[data-width="390"] .ui-example__canvas { inline-size: 390px; max-inline-size: 100%; box-shadow: 0 0 0 1px var(--border); }
-/* 넓게(full): 읽는 쪽 틀 안에서 본문 칸(measure)을 벗어나 쪽 틀 안쪽 폭 전체(100cqi, 쪽 틀이 컨테이너다)로 편다.
-   옆 칸(목차)이 있는 자리를 덮으므로 면을 위로 올린다. 쪽 틀 밖과 content 틀에서는 이미 놓인 상자 폭 전체라 기본과 같다 */
-.ui-page[data-frame="read"] .ui-example[data-width="full"] { position: relative; z-index: 1; inline-size: 100cqi; max-inline-size: 100cqi; box-shadow: var(--shadow-md); }
+/* 넓게(full): 읽는 쪽 틀 안에서 본문 칸(measure)을 벗어나 본문 + gap-aside + 옆 칸 묶음의 오른쪽 끝(목차 끝)까지 편다.
+   쪽 틀 안쪽 폭(100cqi, 쪽 틀이 컨테이너다)이 그보다 좁으면 쪽 틀 폭까지다. 쪽 틀의 끝선을 넘는 새 끝선을 만들지 않는다.
+   옆 칸(목차)이 있는 자리를 덮으므로 면을 위로 올린다. 읽는 쪽 틀 밖에서는 스크립트가 「넓게」 칸을 두지 않는다 */
+.ui-page[data-frame="read"] .ui-example[data-width="full"] {
+  --_full: min(100cqi, var(--measure) + var(--gap-aside) + var(--side-width));
+  position: relative; z-index: 1; inline-size: var(--_full); max-inline-size: var(--_full); box-shadow: var(--shadow-md);
+}
 /* iframe 예시: 캔버스 여백 없이 iframe 이 채운다. 높이는 iframe 안 문서가 알려 준 값(--_h) */
 .ui-example__canvas:has(> .ui-example__frame) { padding: 0; overflow: hidden; }
 .ui-example__frame { display: block; inline-size: 100%; block-size: var(--_h, 320px); border: 0; background: var(--bg); }
@@ -2893,9 +2902,10 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
   /* 목차가 아닌 옆 칸(글쓴이·태그·관련 글)은 본문 뒤로 간다. 읽기 전에 훑을 것이 아니라 다 읽은 뒤 이어 갈 곳이다 */
   .ui-page[data-frame="read"] > .ui-page__aside--end { order: 1; }
 }
-/* 앱 틀 본문은 상단 막대 아래에서 스크롤하는 상자다. 목차는 본문 위 여백(page-pad-top) 높이에 멈춘다.
+/* 앱 틀 본문은 상단 막대 아래에서 스크롤하는 상자다. 붙는 자리는 스크롤 상자의 위 여백(page-pad-top) 안쪽이라 --_top 을 0 으로 둔다.
+   여백을 한 번 더 더하면 스크롤하지 않은 처음 화면에서도 목차가 쪽 머리보다 아래에서 시작한다.
    창이 스크롤하는 앱 틀(--window)에서는 상단 막대 아래 같은 여백에 멈춘다 */
-.ui-app-shell__main .ui-page__aside .ui-toc--sticky { --_top: var(--page-pad-top); max-height: calc(100dvh - var(--bar) - var(--page-pad-top) - var(--page-pad-bottom)); }
+.ui-app-shell__main .ui-page__aside .ui-toc--sticky { --_top: 0px; max-height: calc(100dvh - var(--bar) - var(--page-pad-top) - var(--page-pad-bottom)); }
 .ui-app-shell--window .ui-app-shell__main .ui-page__aside .ui-toc--sticky { --_top: calc(var(--bar) + var(--page-pad-top)); }
 
 /* 한 열 폼(FormLayout)은 쪽 틀 안에서 글 끝선(measure)에서 멈춘다. 쪽 틀 밖의 폼은 놓인 상자 폭을 그대로 쓴다.
@@ -3598,6 +3608,8 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
 .ui-sidebar .ui-tree [aria-selected="true"] > .ui-tree__row {
   background: var(--surface); color: var(--text); font-weight: 600; box-shadow: var(--shadow-sm), 0 0 0 1px var(--border);
 }
+/* 사이드바 안 트리 행은 사이드바 항목과 같은 높이(36)·같은 안쪽 여백(0 8)이다. 현재 위치 알약의 크기가 사이트마다 갈리지 않는다 */
+.ui-sidebar .ui-tree__row { min-height: 36px; padding-block: 0; padding-inline: var(--space-8); }
 .ui-sidebar__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-sidebar__item, .ui-sidebar__sublink { min-width: 0; }
 .ui-sidebar__count { flex: none; font: 500 var(--type-body-sm-size)/var(--type-body-sm-line) var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-3); }
@@ -4050,9 +4062,13 @@ svg.ui-stat__spark path { fill: none; stroke: var(--key); stroke-width: 1.5; str
 /* 조작 요소 칸: 글자 줄보다 높은 요소(행 안 단추·입력 칸·선택 상자·체크 상자·스위치·배지·태그·아바타·펼침 단추와 그 묶음)를 바로 아래 자식으로 둔 칸은
    위아래 여백을 (row-h − 1 − control-h-row) ÷ 2(2 · 6 · 11, 손가락 화면·600px 미만 0 · 0 · 5)로 줄여, 높이가 control-h-row 이하인 요소가 든 행도 row-h 가 된다.
    요소가 제목·설명 아래 줄처럼 다른 상자 안에 든 칸은 여러 줄 칸으로 보고 줄이지 않는다.
-   보조 줄이 함께 든 칸은 두 줄 행이라 줄이지 않는다(「한 줄」에서는 보조 줄이 숨으므로 줄인다) */
-.ui-table :is(td, tbody th):has(> :is(.ui-btn, .ui-input, .ui-input-wrap, .ui-select, .ui-check, .ui-radio, .ui-switch, .ui-badge, .ui-tag, .ui-tag-group, .ui-avatar, .ui-avatar-stack, .ui-toggle-button, .ui-button-group, .ui-segmented, .ui-menu-anchor, .ui-table__expand)):not(:has(.ui-table__sub)),
-.ui-table--single :is(td, tbody th):has(> :is(.ui-btn, .ui-input, .ui-input-wrap, .ui-select, .ui-check, .ui-radio, .ui-switch, .ui-badge, .ui-tag, .ui-tag-group, .ui-avatar, .ui-avatar-stack, .ui-toggle-button, .ui-button-group, .ui-segmented, .ui-menu-anchor, .ui-table__expand)) {
+   보조 줄이 함께 든 칸은 두 줄 행이라 줄이지 않는다(「한 줄」에서는 보조 줄이 숨으므로 줄인다).
+   복사 단추가 붙은 이름(CopyButton 의 ui-copy-text)도 조작 요소다. 이름 칸 글자(ui-table__primary·ui-table__nowrap)에 한 겹 싸여 있거나,
+   조작 요소만 든 묶음(ui-cluster)에 모여 있어도 같다 */
+.ui-table :is(td, tbody th):has(> :is(.ui-btn, .ui-input, .ui-input-wrap, .ui-select, .ui-check, .ui-radio, .ui-switch, .ui-badge, .ui-tag, .ui-tag-group, .ui-avatar, .ui-avatar-stack, .ui-toggle-button, .ui-button-group, .ui-segmented, .ui-menu-anchor, .ui-table__expand, .ui-copy-text)):not(:has(.ui-table__sub)),
+.ui-table :is(td, tbody th):has(> :is(.ui-table__primary, .ui-table__nowrap) > .ui-copy-text):not(:has(.ui-table__sub)),
+.ui-table :is(td, tbody th):has(> .ui-cluster > .ui-copy-text):not(:has(> .ui-cluster > :not(.ui-copy-text, .ui-btn, .ui-badge, .ui-tag), .ui-table__sub)),
+.ui-table--single :is(td, tbody th):has(> :is(.ui-btn, .ui-input, .ui-input-wrap, .ui-select, .ui-check, .ui-radio, .ui-switch, .ui-badge, .ui-tag, .ui-tag-group, .ui-avatar, .ui-avatar-stack, .ui-toggle-button, .ui-button-group, .ui-segmented, .ui-menu-anchor, .ui-table__expand, .ui-copy-text), > :is(.ui-table__primary, .ui-table__nowrap) > .ui-copy-text) {
   --_pb: calc((var(--row-h) - 1px - var(--control-h-row)) / 2);
 }
 /* 행 안의 작은 단추·입력 칸(--sm)도 행 안 조작 높이를 따른다. 크기 변형을 적어도 compact 행(control-h-row 28)이 33px 를 넘지 않는다.
