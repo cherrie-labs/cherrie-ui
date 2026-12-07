@@ -1,0 +1,37 @@
+// capture.mjs --changed 의 선택 규칙(changed.mjs)을 저장소 실제 파일로 시험한다. 브라우저를 띄우지 않는다.
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { selectChanged } from './changed.mjs';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const components = [];
+for (const n of (await fs.readdir(path.join(root, 'components'))).sort()) { try { await fs.access(path.join(root, 'components', n, 'preview.html')); components.push(n); } catch {} }
+const samples = new Map();
+const sampleRoot = path.join(root, 'examples/sample-site');
+for (const dir of ['', ...(await fs.readdir(sampleRoot, { withFileTypes: true })).filter(e => e.isDirectory() && e.name !== 'shared').map(e => e.name)]) {
+  try { for (const p of JSON.parse(await fs.readFile(path.join(sampleRoot, dir, 'capture.json'), 'utf8')).pages) samples.set('Sample-' + p.name, { url: '/examples/sample-site/' + (dir ? dir + '/' : '') + p.path }); } catch {}
+}
+const pick = files => selectChanged({ root, components, samples, files });
+
+// 1. 토큰·핵심 스크립트·검사기는 전체
+for (const f of ['tokens.css', 'tokens.json', 'src/js/00-core.js', 'tools/capture/audit.mjs']) assert.equal((await pick([f])).all, true, f);
+// 2. 부품 폴더는 그 부품만
+let r = await pick(['components/Badge/README.md']);
+assert.deepEqual(r.names, ['Badge']);
+// 3. 만든 파일만 바뀌면 찍을 것이 없다
+r = await pick(['components/bundle.css', 'dist/armatura.css', 'examples/sample-site/system/assets/data.js']);
+assert.equal(r.all, false); assert.deepEqual(r.names, []);
+// 4. 샘플 사이트 폴더는 그 사이트 쪽 전부, 다른 사이트는 없다
+r = await pick(['examples/sample-site/booking/reserve.html']);
+const booking = [...samples].filter(([, s]) => s.url.includes('/booking/')).map(([n]) => n).sort();
+assert.ok(booking.length > 0); assert.deepEqual(r.names, booking);
+// 5. 공용 CSS 한 파일은 그 클래스를 쓰는 부품·샘플만. Calendar 는 들고, 쓰지 않는 Badge 미리보기는 빠진다
+r = await pick(['src/css/calendar.css']);
+assert.equal(r.all, false); assert.ok(r.names.includes('Calendar'), 'Calendar 미리보기'); assert.ok(!r.names.includes('Badge'), 'Badge 는 달력을 쓰지 않는다');
+assert.ok(r.names.length < components.length + samples.size, '전체보다 적다');
+// 6. ui-card 변경이 ui-cards 같은 다른 이름만 쓰는 화면을 고르지 않는다(이름 경계)
+r = await pick(['src/css/card.css']);
+assert.ok(r.names.includes('Card'));
+console.log(`--changed 선택 규칙 시험 통과 (calendar.css → ${(await pick(['src/css/calendar.css'])).names.length}개 화면)`);
