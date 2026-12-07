@@ -25,7 +25,7 @@
 ## 좁은 폭
 
 - 768px 이상: 제자리(`static`)에 놓인다. 단추는 크기 변형이 없으면 밀도 역할 `control-h`(`compact` 32, `regular`·`spacious` 40) 높이이고 오른쪽 끝에 모인다. 앱 틀 본문(`ui-app-shell__main`)의 마지막 자식이면 위 내용과 24px 띄운다.
-- 767px 이하(390px 휴대폰 포함): `position: sticky; bottom: 0`으로 스크롤 상자 바닥에 붙는다. 바탕은 `surface`, 위 선은 1px `border`, 여백은 위아래 12px·좌우 `--page-gutter`(16px)다. 단추는 폭을 똑같이 나눠 가지고 높이는 `control-lg`(48px), 글자는 `title` 크기다.
+- 767px 이하(390px 휴대폰 포함): `position: sticky; bottom: 0`으로 스크롤 상자 바닥에 붙는다. 바탕은 `surface`, 위 선은 1px `border`, 여백은 위아래 12px다. 좌우 여백은 아래 두 경우처럼 음수 여백으로 가장자리까지 나간 줄에만 `--page-gutter`(16px)이고, 상자·폼 안에 놓인 줄은 0이다. 그래서 단추의 바깥 끝이 위 글자·선과 같은 시작선·끝선에 선다. 단추는 폭을 똑같이 나눠 가지고 높이는 `control-lg`(48px), 글자는 `title` 크기다.
 - 아이폰의 홈 막대 영역은 `env(safe-area-inset-bottom)`만큼 아래 여백을 더 둔다. 이 값을 쓰려면 페이지의 `<meta name="viewport">`에 `viewport-fit=cover`가 있어야 한다.
 - 좁은 폭 판단은 두 가지다. 페이지에 바로 놓이면 화면 폭(`@media (max-width: 767.98px)`)을 본다. 앱 틀 본문 안이면 앱 틀 상자 폭(`@container ui-app-shell (max-width: 767px)`)도 본다. 그래서 넓은 화면 안의 좁은 앱 틀에서도 같은 모양이 된다.
 - 앱 틀 안에서는 본문(`__main`)이 스크롤 상자라 본문 바닥에 붙는다. 본문의 바로 아래 자식이면 본문 여백(좌우 `--page-gutter`, 아래 `--page-pad-bottom`. 767px 이하에서 `compact`·`regular` 32px, `spacious` 48px)만큼 음수 여백을 써서 가장자리까지 닿는다.

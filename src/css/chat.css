@@ -90,7 +90,14 @@
 .ui-composer__input { display: block; width: 100%; min-height: 24px; max-height: calc(22px * 8 + var(--space-8)); margin: 0; padding: var(--space-4); border: 0; outline: 0; resize: none; background: transparent; font: var(--type-body); color: var(--text); overflow-y: auto; }
 .ui-composer__input::placeholder { color: var(--text-3); }
 .ui-composer__bar { display: flex; align-items: center; gap: var(--space-8); }
-.ui-composer__tools { display: flex; align-items: center; gap: 2px; margin-right: auto; }
+.ui-composer__tools { display: flex; align-items: center; gap: 2px; margin-right: auto; padding-inline-start: var(--space-4); }
+/* 도구 줄의 첫 아이콘 단추는 아이콘의 왼쪽 끝을 입력 글자의 시작선(상자 안쪽 여백 + 입력 안쪽 여백 4)에 맞춘다(button.css 의 --_flush).
+   도구 단추는 좁은 폭에서도 보이는 크기를 32px 로 두고 누름 범위만 44px 로 넓힌다(button.css ::after). 44px 로 키우면 음수 여백이 상자 테두리를 넘는다 */
+.ui-composer__tools > :first-child { margin-inline-start: var(--_flush, 0px); }
+.ui-composer__tools .ui-btn--sm { --control-sm: 32px; }
+/* 좁은 폭·손가락 화면에서는 도구 단추의 누름 범위가 양옆으로 6px 씩 넓어진다(32 → 44). 간격 2px 이면 이웃 누름 범위가 10px 겹쳐
+   첫 단추의 보이는 오른쪽 끝을 눌러도 둘째 단추가 잡힌다. 간격을 20px 로 벌려 누름 범위 사이를 8px 띄운다(20 − 6 × 2) */
+@media (pointer: coarse), (max-width: 599.98px) { .ui-composer__tools { gap: var(--space-20); } }
 .ui-composer__hint { min-width: 0; font: 400 var(--type-caption-size)/var(--type-caption-line) var(--font-sans); color: var(--text-3); text-align: end; text-wrap: balance; }
 /* 키 안내(「Enter 보내기 · Shift+Enter 줄바꿈」)는 입력 칸이 좁으면(420px 미만) 숨긴다. 좁은 칸에서는 「줄바꿈」 한 어절만 다음 줄로 떨어지고,
    손가락 화면에는 Shift 키가 없다. 「답을 받는 중에는 쓸 수 없습니다」 같은 상태 안내는 --keys 를 달지 않아 늘 보인다 */
