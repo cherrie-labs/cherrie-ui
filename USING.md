@@ -7,6 +7,22 @@
 
 - 브라우저 하한: Chrome 105·Safari 16·Firefox 121 이상. CSS가 `:has()`·`@container`를 쓰고, JS는 그에 맞춰 ES2022 문법이다. 복사해 가는 프로젝트가 더 낮은 브라우저를 지원해야 하면 그 프로젝트에서 따로 바꾼다.
 
+## AI 도구에 붙여 넣기
+
+Claude Code·Codex 같은 AI 도구에 아래 안내문을 그대로 붙여 넣으면, 그 도구가 Armatura를 가져와 규칙을 읽고 견본에서 화면을 시작한 뒤 검사까지 돌린다. 원본 폴더가 `~/Documents/projects/armatura`가 아니면 안내문의 경로를 바꿔 붙인다.
+
+```text
+이 프로젝트의 화면을 Armatura 디자인 시스템으로 만든다.
+1. Armatura 원본을 가져온다. ~/Documents/projects/armatura 가 있으면 그 폴더에서 git pull, 없으면 git clone git@github.com:yjun1806/armatura.git ~/Documents/projects/armatura
+2. 원본의 USING.md 를 읽고 그 절차를 따른다. 화면을 만들기 전에 원본의 README.md 를 끝까지 읽는다.
+3. 원본의 dist/AGENTS.armatura.md 를 이 프로젝트 루트에 복사한다. 이 프로젝트의 AGENTS.md(없으면 CLAUDE.md)에 「화면 규칙은 AGENTS.armatura.md 를 따른다」 한 줄을 더한다.
+4. 새 화면은 원본 components/Template*/ 가운데 가장 가까운 견본의 preview.html 을 복사해 시작한다.
+5. 화면을 다 짜면 python3 ~/Documents/projects/armatura/scripts/check_spacing.py --root <이 프로젝트의 화면 코드 폴더> --verbose 를 돌리고 나온 경고를 고친다.
+6. 밝음·어두움 두 테마와 390px 폭에서 화면을 한 번씩 열어 본다.
+```
+
+`dist/AGENTS.armatura.md`는 이 문서와 `README.md`의 핵심 규칙을 한 파일로 줄인 규칙 요약 파일이다. 이 문서의 절은 그대로, `README.md`의 원칙 절은 항목마다 첫 문장만 옮긴다. `python3 scripts/build_rules.py`가 만들고 `python3 scripts/build_dist.py`도 함께 만든다. 원천을 고친 뒤 다시 만들지 않으면 `python3 scripts/test_build_dist.py`가 실패한다.
+
 ## 먼저 읽을 것
 
 1. `README.md` — 규칙 전부(뼈대와 살, 문구, 색·상태, 글자, 간격, 움직임, 접근성, 아이콘, 컴포넌트 목록). 화면을 만들기 전에 끝까지 읽는다.
@@ -76,6 +92,22 @@ python3 scripts/build_dist.py --pick AppShell,DataTable,Dialog,FormLayout -o /tm
 - 문구는 README 「내용 원칙」과 `copy.md`를 따른다. 날짜·숫자는 `Armatura.format`으로 만든다.
 - 쪽 여백은 `--page-gutter` 하나로 맞춘다. 600px 미만에서 표 감싸개(`ui-table-wrap`)·카드 목록(`ui-list--card`)·한 면 요약 묶음(`ui-stat-group--joined`)·테두리 알림(`ui-alert--outline`)은 바깥 상자를 버리고 화면 끝까지 붙는다. 이것이 기본값이다. 부품은 `--page-gutter`만큼 음수 여백을 써서 화면 끝에 닿고, 행 글자는 쪽 제목과 같은 선에서 시작한다. `--page-gutter`는 밀도 역할이라 `<html data-density>`가 값을 정한다(768px 이상 `compact` 24 · `regular`·`spacious` 32, 미만 16). 쪽 본문은 쪽 틀 `<main class="ui-page">`로 감싼다. 쪽 틀이 이 값으로 좌우 여백을 주고 위·아래 여백(`page-pad-top`·`page-pad-bottom`)과 덩어리 사이(`gap-section`)도 준다(`components/Page`). 제품 CSS에서 `--page-gutter`를 다시 선언하지 않는다. 여백을 바꾸려면 사이트 밀도를 고른다. 카드·대화상자·서랍·시트·팝오버 안은 붙지 않는다. 상자를 남겨야 하는 자리에는 그 요소나 조상에 `data-bleed="off"`를 단다. 넘쳐서 끝까지 밀리는 쪽 안 분할 선택(`ui-segmented`)도 이 표시를 따른다.
 - 끝나면 두 테마(`data-theme="light"`·`"dark"`)와 휴대폰 폭(390px)에서 한 번씩 본다.
+
+## 내 코드가 규칙을 지키나
+
+간격 정적 검사(`scripts/check_spacing.py`)를 내 프로젝트 폴더에 돌린다. `--root`에 화면 코드가 든 폴더를 준다.
+
+```bash
+# 걸린 자리마다 한 줄씩 보인다
+python3 ~/Documents/projects/armatura/scripts/check_spacing.py --root ./src --verbose
+# 경고가 하나라도 있으면 종료 코드 1(지속 통합에서 막을 때)
+python3 ~/Documents/projects/armatura/scripts/check_spacing.py --root ./src --strict
+```
+
+- 읽는 파일은 `.html`·`.css`·`.scss`·`.js`·`.jsx`·`.ts`·`.tsx`·`.vue`·`.svelte`다. `node_modules`·`vendor`·`dist`·`build`·`.git` 폴더와, 복사해 온 `armatura.css`·`armatura.js`(첫 줄이 `/* Armatura @`인 파일 포함)는 보지 않는다.
+- 판정은 일곱이다(밀도 속성·원시 간격·역할 건너뛰기·숫자 변형·역할 토큰 덮기·작은 변형·옛 쪽 여백). 다른 폴더를 볼 때는 모두 경고이고, `--strict`를 붙이지 않으면 종료 코드는 0이다.
+- `<html data-density>`는 `--root` 폴더 바로 아래 `index.html`에서 읽는다. 그 파일이 없으면 밀도를 모르는 것으로 보고 「작은 변형」을 세지 않는다.
+- 이 검사는 글자만 읽는다. 브라우저로 띄워 재는 쪽 단위 검사(`tools/capture/audit.mjs`)는 원본의 샘플에만 돈다. 화면은 두 테마와 390px 폭에서 직접 열어 본다.
 
 ## 아티팩트에서
 

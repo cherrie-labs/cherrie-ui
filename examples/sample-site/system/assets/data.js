@@ -16565,8 +16565,29 @@ window.SystemData = {
    ],
    "sections": [
     {
-     "title": "먼저 읽을 것",
+     "title": "AI 도구에 붙여 넣기",
      "id": "u-1",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "Claude Code·Codex 같은 AI 도구에 아래 안내문을 그대로 붙여 넣으면, 그 도구가 Armatura를 가져와 규칙을 읽고 견본에서 화면을 시작한 뒤 검사까지 돌린다. 원본 폴더가 `~/Documents/projects/armatura`가 아니면 안내문의 경로를 바꿔 붙인다."
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "text": "이 프로젝트의 화면을 Armatura 디자인 시스템으로 만든다.\n1. Armatura 원본을 가져온다. ~/Documents/projects/armatura 가 있으면 그 폴더에서 git pull, 없으면 git clone git@github.com:yjun1806/armatura.git ~/Documents/projects/armatura\n2. 원본의 USING.md 를 읽고 그 절차를 따른다. 화면을 만들기 전에 원본의 README.md 를 끝까지 읽는다.\n3. 원본의 dist/AGENTS.armatura.md 를 이 프로젝트 루트에 복사한다. 이 프로젝트의 AGENTS.md(없으면 CLAUDE.md)에 「화면 규칙은 AGENTS.armatura.md 를 따른다」 한 줄을 더한다.\n4. 새 화면은 원본 components/Template*/ 가운데 가장 가까운 견본의 preview.html 을 복사해 시작한다.\n5. 화면을 다 짜면 python3 ~/Documents/projects/armatura/scripts/check_spacing.py --root <이 프로젝트의 화면 코드 폴더> --verbose 를 돌리고 나온 경고를 고친다.\n6. 밝음·어두움 두 테마와 390px 폭에서 화면을 한 번씩 열어 본다.",
+       "file": "AI 도구에 붙여 넣을 안내문"
+      },
+      {
+       "t": "p",
+       "text": "`dist/AGENTS.armatura.md`는 이 문서와 `README.md`의 핵심 규칙을 한 파일로 줄인 규칙 요약 파일이다. 이 문서의 절은 그대로, `README.md`의 원칙 절은 항목마다 첫 문장만 옮긴다. `python3 scripts/build_rules.py`가 만들고 `python3 scripts/build_dist.py`도 함께 만든다. 원천을 고친 뒤 다시 만들지 않으면 `python3 scripts/test_build_dist.py`가 실패한다."
+      }
+     ],
+     "role": "paste"
+    },
+    {
+     "title": "먼저 읽을 것",
+     "id": "u-2",
      "blocks": [
       {
        "t": "ol",
@@ -16609,17 +16630,18 @@ window.SystemData = {
         }
        ]
       }
-     ]
+     ],
+     "role": ""
     },
     {
      "title": "절차",
-     "id": "u-2",
+     "id": "u-3",
      "blocks": [
       {
        "t": "h",
        "level": 3,
        "text": "1. 브랜드를 정한다",
-       "id": "u-2-1"
+       "id": "u-3-1"
       },
       {
        "t": "p",
@@ -16638,7 +16660,7 @@ window.SystemData = {
        "t": "h",
        "level": 3,
        "text": "2. 필요한 만큼 고른다",
-       "id": "u-2-2"
+       "id": "u-3-2"
       },
       {
        "t": "p",
@@ -16657,7 +16679,7 @@ window.SystemData = {
        "t": "h",
        "level": 3,
        "text": "3. 프로젝트에 넣는다",
-       "id": "u-2-3"
+       "id": "u-3-3"
       },
       {
        "t": "table",
@@ -16741,7 +16763,7 @@ window.SystemData = {
        "t": "h",
        "level": 3,
        "text": "4. 밀도와 폭을 고른다",
-       "id": "u-2-4"
+       "id": "u-3-4"
       },
       {
        "t": "p",
@@ -16839,7 +16861,7 @@ window.SystemData = {
        "t": "h",
        "level": 3,
        "text": "5. 화면을 짠다",
-       "id": "u-2-5"
+       "id": "u-3-5"
       },
       {
        "t": "ul",
@@ -16894,11 +16916,65 @@ window.SystemData = {
         }
        ]
       }
-     ]
+     ],
+     "role": ""
+    },
+    {
+     "title": "내 코드가 규칙을 지키나",
+     "id": "u-4",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "간격 정적 검사(`scripts/check_spacing.py`)를 내 프로젝트 폴더에 돌린다. `--root`에 화면 코드가 든 폴더를 준다."
+      },
+      {
+       "t": "code",
+       "lang": "bash",
+       "text": "# 걸린 자리마다 한 줄씩 보인다\npython3 ~/Documents/projects/armatura/scripts/check_spacing.py --root ./src --verbose\n# 경고가 하나라도 있으면 종료 코드 1(지속 통합에서 막을 때)\npython3 ~/Documents/projects/armatura/scripts/check_spacing.py --root ./src --strict"
+      },
+      {
+       "t": "ul",
+       "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "읽는 파일은 `.html`·`.css`·`.scss`·`.js`·`.jsx`·`.ts`·`.tsx`·`.vue`·`.svelte`다. `node_modules`·`vendor`·`dist`·`build`·`.git` 폴더와, 복사해 온 `armatura.css`·`armatura.js`(첫 줄이 `/* Armatura @`인 파일 포함)는 보지 않는다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "판정은 일곱이다(밀도 속성·원시 간격·역할 건너뛰기·숫자 변형·역할 토큰 덮기·작은 변형·옛 쪽 여백). 다른 폴더를 볼 때는 모두 경고이고, `--strict`를 붙이지 않으면 종료 코드는 0이다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "`<html data-density>`는 `--root` 폴더 바로 아래 `index.html`에서 읽는다. 그 파일이 없으면 밀도를 모르는 것으로 보고 「작은 변형」을 세지 않는다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "이 검사는 글자만 읽는다. 브라우저로 띄워 재는 쪽 단위 검사(`tools/capture/audit.mjs`)는 원본의 샘플에만 돈다. 화면은 두 테마와 390px 폭에서 직접 열어 본다."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "role": "check"
     },
     {
      "title": "아티팩트에서",
-     "id": "u-3",
+     "id": "u-5",
      "blocks": [
       {
        "t": "p",
@@ -16954,11 +17030,12 @@ window.SystemData = {
         }
        ]
       }
-     ]
+     ],
+     "role": ""
     },
     {
      "title": "하지 말 것",
-     "id": "u-4",
+     "id": "u-6",
      "blocks": [
       {
        "t": "ul",
@@ -16989,9 +17066,29 @@ window.SystemData = {
         }
        ]
       }
-     ]
+     ],
+     "role": ""
     }
-   ]
+   ],
+   "rules": {
+    "file": "dist/AGENTS.armatura.md",
+    "name": "AGENTS.armatura.md",
+    "text": "# Armatura 규칙 요약\n\n<!-- 손으로 고치지 않는다. Armatura 원본의 scripts/build_rules.py 가 README.md·USING.md 에서 만든다. 원본 판 3. -->\n\n이 프로젝트의 화면은 Armatura 판 3의 토큰과 `ui-` 부품으로 짠다. 아래는 원본의 `USING.md` 절은 그대로, `README.md` 원칙 절은 항목마다 첫 문장만 옮긴 것이다. 규칙 전문과 부품마다의 마크업은 원본 저장소에서 읽는다.\n\n- 원본: https://github.com/yjun1806/armatura (비공개) · 로컬 `~/Documents/projects/armatura`\n- 둘러보기: 디자인 시스템 페이지 https://claude.ai/artifact/6L1xX31NxuPSCBpfvx3yZb (컴포넌트를 눌러 볼 수 있다)\n- 브라우저 하한: Chrome 105·Safari 16·Firefox 121 이상. CSS가 `:has()`·`@container`를 쓰고, JS는 그에 맞춰 ES2022 문법이다. 복사해 가는 프로젝트가 더 낮은 브라우저를 지원해야 하면 그 프로젝트에서 따로 바꾼다.\n\n## 먼저 읽을 것\n\n원천: `USING.md` 「먼저 읽을 것」\n\n1. `README.md` — 규칙 전부(뼈대와 살, 문구, 색·상태, 글자, 간격, 움직임, 접근성, 아이콘, 컴포넌트 목록). 화면을 만들기 전에 끝까지 읽는다.\n2. 쓸 컴포넌트마다 `components/<이름>/README.md`(언제 쓰나·마크업·행동·움직임·하지 말 것)와 `preview.html`(그대로 옮겨 쓸 수 있는 마크업 예시).\n3. 화면 견본 `components/Template*/` — 목록→상세, 설정, 폼, 로그인, 오류, 첫 사용 빈 화면. 새 화면은 가장 가까운 견본에서 시작한다.\n4. `patterns.md`(갱신되는 목록 같은 반복 문제의 해법)와 `copy.md`(표준 문구).\n\n## 프로젝트에 넣을 때\n\n원천: `USING.md` 「3. 프로젝트에 넣는다」\n\n- 바깥 요소(대개 `body`)에 `class=\"ui-root\"`, 제품 CSS 맨 앞에 `@layer armatura, product;`. 제품 스타일은 `@layer product { … }` 안에 쓴다.\n- 부품 CSS와 `tokens.css`를 같은 판으로 복사한다. 부품 CSS는 그 판의 `tokens.css`가 선언하는 역할 토큰(`--gap-block`·`--row-h` 등)을 읽고 폴백 값을 적지 않는다. 한쪽만 새 판으로 바꾸면 없는 변수를 읽은 간격이 0이 된다. `armatura.css`는 둘을 이미 한 파일에 담았다. 판 번호는 `tokens.json`의 `version`이다.\n- 복사해 온 `armatura.css`·`armatura.js`는 고치지 않는다. 바꿀 것은 제품 층에서 덮어쓴다. 파일 첫 줄에 원본 커밋을 적어 둔다(`/* Armatura @<git sha> */`).\n- 제품에만 있는 컴포넌트는 `ui-` 대신 제품 접두(`app-`)를 쓰고, 값은 Armatura 토큰(`var(--surface)` 등)에서만 가져온다. 새 색·px를 만들지 않는다.\n- 아이콘은 Phosphor 한 벌. 손으로 그리지 않는다.\n- 글꼴은 링크 두 개로 불러온다. 본문·제목은 Pretendard(쓰는 글자만 받는 분할판), 코드는 IBM Plex Mono:\n  `https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css` 와 `https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap`\n  Pretendard는 jsDelivr의 npm 경로(`/npm/pretendard@1.3.9/…`)로 부른다. claude.ai 아티팩트의 CSP(불러올 수 있는 주소 목록)가 이 경로를 허용하고, GitHub 경로(`/gh/…`)는 막는다. 저장소의 샘플·미리보기도 모두 이 주소를 쓴다.\n\n## 밀도와 폭\n\n원천: `USING.md` 「4. 밀도와 폭을 고른다」\n\n사이트 하나에 밀도 하나다. 사이트 성격으로 단계를 고른다. 값은 README 「밀도」와 디자인 시스템 문서의 「간격과 밀도」 쪽에 있다.\n\n| 사이트 성격 | 단계 | 샘플(`examples/sample-site/`) |\n| --- | --- | --- |\n| 행 수십~수백 개를 훑고 고치는 업무 화면(주문·재고 관리, 이슈 목록, 관리 콘솔) | `compact` | `commerce`·`workspace` |\n| 찾아 읽고 조금 조작하는 화면(문서, 소비자 앱, 설정) | `regular`(기본값) | `docs`·`store`·`community`·`booking`·`finance`·`system` |\n| 처음부터 끝까지 읽거나 한 가지를 결정하는 화면(읽는 글, 랜딩) | `spacious` | `blog`·`landing` |\n\n1. 고른 단계를 `<html data-density=\"…\">`로 단다. `regular`도 적는다. 속성이 없으면 정적 검사(`scripts/check_spacing.py`)가 경고한다.\n2. 쪽 본문을 `<main class=\"ui-page\">`로 감싼다. `AppShell` 안에서는 `ui-app-shell__main` 안의 `<div class=\"ui-page\">`다.\n3. 글 쪽은 쪽 틀에 `data-frame=\"read\"`를 단다. 랜딩 띠 쪽은 `data-frame=\"bands\"`다. 목록·설정 쪽은 달지 않는다.\n4. 사이트 전체가 읽는 글이면 `<html>`에 `data-width=\"read\"`를 더 단다. 본문 폭이 `read-max`로 줄어든다.\n5. 열이 7개 이상인 업무 목록 쪽은 그 쪽 틀에 `data-width=\"full\"`을 단다.\n6. `spacious` 쪽 안의 폼·표·가격 견줌표는 테두리나 바탕이 있는 상자에 `data-density=\"regular\"`를 단다.\n\n`compact` 사이트에서는 `ui-btn--sm`·`ui-table--compact`를 적지 않는다. 행과 밀도가 조작 요소 크기를 정한다. 쪽 틀과 겉 틀(`AppShell`·`TopNav --full` + `ui-page-shell`·`TopNav`)의 조합은 디자인 시스템 문서의 「레이아웃」 쪽에 있다.\n\n## 화면을 짤 때\n\n원천: `USING.md` 「5. 화면을 짠다」\n\n- 바깥은 `AppShell`(사이드바·상단 막대·본문), 화면 안은 `Container`·`Stack`·`Grid`·`Section`으로 배치한다. 요소마다 margin을 주지 않는다.\n- 상태는 `Badge`(상태)와 `Tag`(분류)를 섞지 않는다. 빈 자리·불러오는 중·오류는 `EmptyState`·`Skeleton`으로.\n- 제품 CSS에서 글자 크기·줄 높이를 직접 쓰지 않는다(`font: 13px/20px …` 금지). `font: var(--type-body-sm)` 또는 `font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line)`로 쓴다. 변수는 스타일마다 `--type-<이름>`(축약)·`-size`·`-line`·`-weight`와, 자간이 있는 `display-lg`·`display`·`heading-1`~`3`·`overline`의 `-tracking`이다. `font` 축약은 자간을 건드리지 않으니 `letter-spacing: var(--type-heading-2-tracking)`을 따로 쓴다. 크기와 줄 높이를 서로 다른 스타일에서 섞지 않는다. 목록은 README 「글자」.\n- 문구는 README 「내용 원칙」과 `copy.md`를 따른다. 날짜·숫자는 `Armatura.format`으로 만든다.\n- 쪽 여백은 `--page-gutter` 하나로 맞춘다. 600px 미만에서 표 감싸개(`ui-table-wrap`)·카드 목록(`ui-list--card`)·한 면 요약 묶음(`ui-stat-group--joined`)·테두리 알림(`ui-alert--outline`)은 바깥 상자를 버리고 화면 끝까지 붙는다. 이것이 기본값이다. 부품은 `--page-gutter`만큼 음수 여백을 써서 화면 끝에 닿고, 행 글자는 쪽 제목과 같은 선에서 시작한다. `--page-gutter`는 밀도 역할이라 `<html data-density>`가 값을 정한다(768px 이상 `compact` 24 · `regular`·`spacious` 32, 미만 16). 쪽 본문은 쪽 틀 `<main class=\"ui-page\">`로 감싼다. 쪽 틀이 이 값으로 좌우 여백을 주고 위·아래 여백(`page-pad-top`·`page-pad-bottom`)과 덩어리 사이(`gap-section`)도 준다(`components/Page`). 제품 CSS에서 `--page-gutter`를 다시 선언하지 않는다. 여백을 바꾸려면 사이트 밀도를 고른다. 카드·대화상자·서랍·시트·팝오버 안은 붙지 않는다. 상자를 남겨야 하는 자리에는 그 요소나 조상에 `data-bleed=\"off\"`를 단다. 넘쳐서 끝까지 밀리는 쪽 안 분할 선택(`ui-segmented`)도 이 표시를 따른다.\n- 끝나면 두 테마(`data-theme=\"light\"`·`\"dark\"`)와 휴대폰 폭(390px)에서 한 번씩 본다.\n\n## 문구\n\n원천: `README.md` 「내용 원칙」 · 항목마다 첫 문장\n\n- 화면 문구는 한 제품 안에서 한 말투로 통일한다.\n- 단추 글자는 무슨 일이 일어나는지 동사로 쓴다: 「저장」「초대 보내기」.\n- 오류 문구는 무엇이 잘못됐고 어떻게 고치는지를 한 문장씩 쓴다: 「비밀번호가 맞지 않습니다. 대소문자를 확인해 주세요.」 사과나 「알 수 없는 오류」로 끝내지 않는다.\n- 사람이 아는 이름으로 부른다.\n- 빈 상태는 무엇이 비었는지와 첫 동작을 쓴다: 「아직 프로젝트가 없습니다」 + 「새 프로젝트」 단추.\n- 숫자는 손으로 적지 않고 화면 코드가 데이터에서 센다.\n- 날짜·시각은 한 제품 안에서 한 꼴로 통일하고, 한 함수에서 만든다.\n- 제품 이름은 공식 표기 그대로 쓴다(GitHub, Slack).\n\n## 조립\n\n원천: `README.md` 「조립 원칙」 · 항목마다 첫 문장\n\n- **기본값만으로 맞는다.** 부품을 어디에 붙여도 덮어쓰기 없이 높이·간격·글자 위계가 맞아야 한다.\n- **같은 역할은 같은 값이다.** 같은 관계의 요소 사이 간격은 같은 단계, 같은 역할의 글자는 같은 크기와 굵기다.\n- **어려운 내용에서 깨지지 않는다.** 긴 이름, 0건, 수천 건, 오류, 390px 폭, 어두운 테마에서도 잘리거나 넘치거나 겹치지 않아야 한다.\n\n## 사람이 짠 화면처럼\n\n원천: `README.md` 「사람이 짠 화면처럼」 · 항목마다 첫 문장\n\n**위계와 강조**\n\n- 제목 하나로 말한다.\n- 강조는 크기와 굵기의 위계로 한다.\n- 글자 크기는 정해진 단계(`type`)에서 고른다.\n- 첫 화면에는 시선을 받을 것 하나(큰 숫자, 그림, 제목)에 힘을 준다.\n\n**묶음과 배치**\n\n- 모든 내용을 카드에 담지 않는다.\n- 구역에 01·02·03 번호를 붙이지 않는다.\n- 구역 제목은 왼쪽 정렬이 기본이다.\n- 똑같은 크기의 카드 세 개를 가로로 나란히 두는 배치를 습관으로 쓰지 않는다.\n- 장식으로 기울이지 않는다.\n\n**장식과 기호**\n\n- 단추와 링크 끝에 `→`·`↗`를 붙이지 않는다.\n- 독자가 쓰지 않는 기술 수치(상태 표시, 버전 번호, 좌표)를 장식으로 붙이지 않는다.\n- 곳곳에 작은 보조 문구를 달지 않는다.\n- 보라·파랑 그라데이션 배경, 네온 강조색, 카드 왼쪽의 색 막대, 아이콘 대신 쓴 이모지를 쓰지 않는다.\n\n**내용**\n\n- 제목은 무엇을 주는지 한 문장으로 쓴다.\n- 혜택만 말하고 멈추지 않는다.\n- 지어낸 후기, 실적 숫자, 인증, 고객 로고를 넣지 않는다.\n\n**취향**\n\n- 주제에서 출발한다.\n- 대담함보다 마감이 먼저다.\n\n## 접근성\n\n원천: `README.md` 「접근성」 · 항목마다 첫 문장\n\n- 글자 대비는 두 테마 모두 4.5:1 이상(24px 이상 제목은 3:1), 포커스 링·뜻을 가진 아이콘은 3:1 이상이다.\n- 체크박스·라디오·스위치·슬라이더 손잡이의 꺼진 윤곽은 `check-border`이고, 두 테마의 모든 바탕(`bg`·`bg-side`·`surface`·`surface-raised`·`surface-sunken`) 위 3:1 이상이다(WCAG 1.4.11).\n- 입력 칸·선택 상자·보조 단추의 평소 테두리(`control-border`)는 3:1 이 되지 않는다.\n- 고대비 모드(`forced-colors: active`)를 지원한다.\n- 손가락 화면(`pointer: coarse`)과 600px 미만 화면에서 기본 단추·입력 칸과 작은 컨트롤(`--sm` 단추·입력 칸·선택 상자, 분할 선택, 도구 줄·쪽 넘김 안 컨트롤)은 44px이다.\n- **정보를 `title` 말풍선에만 두지 않는다(2026-12-07 결정).** 마우스를 올려야 보이는 OS 기본 말풍선은 휴대폰에서 볼 길이 없다.\n- 움직임 줄이기(`prefers-reduced-motion: reduce`)에서는 투명도·색 변화만 남는다(「움직임」).\n- 누르는 것은 실제 `button`·`a`·`input`으로 만든다.\n- 모든 입력 칸에는 보이는 `label`이 있다.\n- 대화상자·서랍·시트는 `<dialog>`를 `showModal()`로 열고 `aria-labelledby`(또는 `aria-label`)를 `<dialog>`에 단다.\n- 토스트 영역은 `role=\"status\"`(오류는 `role=\"alert\"`)라 화면 낭독기가 읽는다.\n\n## 아이콘\n\n원천: `README.md` 「아이콘」 · 항목마다 첫 문장\n\n- 아이콘은 [Phosphor](https://phosphoricons.com)(MIT) 한 벌만 쓴다.\n- 마크업은 `<i class=\"ui-icon\" data-icon=\"trash\"></i>`다.\n- 굵기는 `regular`가 기본이다.\n- 색은 글자색을 따르고(`fill: currentColor`), 상태 아이콘만 상태의 진한 색을 쓴다.\n- 크기는 `icon-sm`(16px)·`icon-md`(20px)·`icon-lg`(24px) 셋이다.\n- 다른 스택에서는 같은 아이콘을 공식 패키지로 쓴다: React `@phosphor-icons/react`, Vue `@phosphor-icons/vue`.\n- 체크박스의 체크 선, 단계 표시의 체크, 스피너, 표의 정렬 표시는 아이콘이 아니라 컴포넌트가 그리는 표식이다.\n- 글자 없는 아이콘 단추(`ui-btn--icon`)에는 `aria-label`을 달고 툴팁으로 이름을 보인다.\n- 로고와 마스코트는 뼈대에 없다.\n\n## 하지 말 것\n\n원천: `USING.md` 「하지 말 것」\n\n- 원본 저장소의 파일을 다른 프로젝트 요청 때문에 고치지 않는다. 원본에 넣을 만한 개선이면 그 사실을 사용자에게 알리고 원본에서 따로 작업한다.\n- 클래스 이름을 바꾸거나 다른 디자인 시스템(shadcn 기본 테마, Material 등)의 생김새와 섞지 않는다.\n- 미리보기 마크업의 접근성 속성을 빼고 옮기지 않는다.\n\n## 검사\n\n원본의 간격 정적 검사를 이 프로젝트 폴더에 돌린다. 판정은 아래 일곱이고, 다른 폴더를 볼 때는 모두 경고다. `--strict`를 붙이면 경고가 하나라도 있을 때 종료 코드 1이다.\n\n```bash\npython3 <Armatura 원본>/scripts/check_spacing.py --root <화면 코드 폴더> --verbose\n```\n\n- **밀도 속성** — 사이트의 `<html>` 에 data-density 가 없거나 값이 compact·regular·spacious 밖이다\n- **원시 간격** — gap·padding·margin 에 px 숫자가 있다. 0, ±1px(선 겹침), 44·48·56px(누를 영역)는 뺀다\n- **역할 건너뛰기** — gap·padding·margin 이 --space-16 이상을 직접 읽는다. 줄에 /* spacing: 이유 */ 가 있으면 뺀다\n- **숫자 변형** — 마크업이 ui-stack--16 이상, ui-grid--gap-16 이상을 쓴다. ui-cluster 의 숫자 변형은 뺀다 — 글자 단추·글자 링크 줄은 부품 바닥처럼 밀도와 관계없이 16 이라 ui-cluster--16 을 쓴다(CHANGELOG 「글자 단추와 아이콘 도구 단추를 나눴다」). 그 밖의 ui-cluster 숫자 변형은 이 검사가 세지 않으니 샘플 README 에 남긴 이유를 적는다\n- **역할 토큰 덮기** — CSS·style 속성·setProperty 가 밀도 역할(tokens.json density.roles)과 measure·content-max 를 다시 선언한다\n- **작은 변형** — compact 사이트의 마크업에 ui-btn--sm·ui-table--compact·ui-card--compact 가 있다\n- **옛 쪽 여백** — 쪽 틀(ui-page) 이전의 이름 --page-bottom 을 선언한다. 쪽 틀로 옮긴 뒤 지울 선언이다 (샘플을 쪽 틀로 옮긴 2026-12-07부터 샘플에서 실패다)\n",
+    "lines": 175,
+    "sections": [
+     "먼저 읽을 것",
+     "프로젝트에 넣을 때",
+     "밀도와 폭",
+     "화면을 짤 때",
+     "문구",
+     "조립",
+     "사람이 짠 화면처럼",
+     "접근성",
+     "아이콘",
+     "하지 말 것",
+     "검사"
+    ]
+   }
   },
   "patterns": {
    "title": "패턴",
@@ -19581,6 +19678,46 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
+             "text": "**토큰 이름 옆 판 배지 없앰:** 기초·토큰 쪽 표의 토큰 이름 옆 「판 3」 배지를 지웠다. 어느 판에 더한 토큰인지는 「새로 생긴 토큰」 절의 「더한 판」 칸에 있다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**채우는 읽는 쪽 마무리(#37 뒤):** 예시 「넓게」가 옆 칸 끝(쪽 안쪽 폭)까지 편다. 남는 폭을 받을 열이 없는 문서 표는 읽는 폭에서 멈춘다. 쪽 검사 「끝선 수」가 `fill` 쪽에서 끝선 둘(문단 · 본문 칸)을 허용한다. 레이아웃 쪽 좌표 표에 「본문 폭을 채우는 문서 사이트」 행을 더했다(1440px 본문 272~1120, 옆 칸 1168~1408)."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**AI 도구로 시작하기:** `USING.md` 맨 앞 「AI 도구에 붙여 넣기」 절에 AI 도구에 그대로 붙여 넣는 여섯 줄 안내문(원본 가져오기 · 규칙 읽기 · 규칙 요약 파일 복사 · 견본에서 시작 · 검사 · 두 테마와 390px 확인)이 있다. 문서 사이트 시작하기 쪽은 이 절을 맨 위에 두고, 안내문 코드 블록 머리줄의 복사 단추로 가져가게 한다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**규칙 요약 파일 `dist/AGENTS.armatura.md`:** 가져다 쓰는 프로젝트 루트에 두는 파일이다. `scripts/build_rules.py`가 `USING.md`의 절은 그대로, `README.md` 원칙 절(내용·조립·사람이 짠 화면처럼·접근성·아이콘)은 항목마다 첫 문장만 옮겨 만든다. `build_dist.py`도 함께 만들고 `--pick` 최소 묶음에도 들어간다. 원천을 고치고 다시 만들지 않으면 `test_build_dist.py`·`test_build_rules.py`가 실패하고 `build_rules.py --check`는 종료 코드 1이다. 시작하기 쪽 「규칙 요약 파일」 절에 글 그대로 보인다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**다른 프로젝트 폴더 간격 검사:** `check_spacing.py --root <폴더>`가 제품 폴더에서 `.scss`·`.jsx`·`.ts`·`.tsx`·`.vue`·`.svelte`도 읽고, `node_modules`·`vendor`·`dist`·`build`·`.git`과 복사해 온 `armatura.css`·`armatura.js`(첫 줄 `/* Armatura @`)는 보지 않는다. 파일 이름은 그 폴더에서 센 상대 경로로 나온다. `--strict`는 경고가 하나라도 있으면 종료 코드 1이고, 없는 폴더는 종료 코드 2다. 샘플 검사 결과는 그대로다. 시작하기 쪽 「내 코드가 규칙을 지키나」 절이 쓰는 법과 판정 표를 보인다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
              "text": "**부품 상세 변경 기록의 판 이름:** 「2 — 2026-12-07」 대신 변경 기록 쪽과 같은 「판 2 · 2026-12-07」로 보인다."
             }
            ]
@@ -19588,7 +19725,7 @@ window.SystemData = {
          ]
         }
        ],
-       "count": 7
+       "count": 12
       }
      ]
     },
@@ -21060,7 +21197,7 @@ window.SystemData = {
       ],
       [
        "`dist/`",
-       "한 파일 합본과 컴포넌트 목록 `components.json`"
+       "한 파일 합본과 컴포넌트 목록 `components.json`, 가져다 쓰는 프로젝트에 두는 규칙 요약 파일 `AGENTS.armatura.md`"
       ],
       [
        "`patterns.md`·`copy.md`",
@@ -21079,7 +21216,7 @@ window.SystemData = {
     {
      "t": "code",
      "lang": "bash",
-     "text": "python3 scripts/build_tokens.py     # tokens.json → tokens.css\npython3 scripts/build_bundle.py     # src → components/bundle.*, 전체 목록\npython3 scripts/build_dist.py       # dist/ 합본\npython3 scripts/check_contrast.py   # 글자·바탕 대비 검사\npython3 scripts/brand.py \"#E64885\"  # 대표색 하나로 brand 열 단계 만들기"
+     "text": "python3 scripts/build_tokens.py     # tokens.json → tokens.css\npython3 scripts/build_bundle.py     # src → components/bundle.*, 전체 목록\npython3 scripts/build_dist.py       # dist/ 합본과 규칙 요약 파일\npython3 scripts/build_rules.py --check   # dist/AGENTS.armatura.md 가 README.md·USING.md 와 맞는지\npython3 scripts/check_contrast.py   # 글자·바탕 대비 검사\npython3 scripts/brand.py \"#E64885\"  # 대표색 하나로 brand 열 단계 만들기"
     }
    ],
    "extend": [

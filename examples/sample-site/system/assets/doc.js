@@ -134,7 +134,7 @@
         return `<h${lv}${b.id ? ` id="${esc(b.id)}"` : ""}>${inline(b.text)}</h${lv}>`;
       }
       case "ul": case "ol": return listHtml(b);
-      case "code": return codeBlock(b.text, b.lang);
+      case "code": return codeBlock(b.text, b.lang, b.file);
       case "quote": return `<blockquote>${b.blocks.map(proseOne).join("")}</blockquote>`;
       default: return "";
     }

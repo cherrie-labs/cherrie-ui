@@ -5,6 +5,7 @@
 
 전체 묶음: dist/armatura.css(tokens.css + bundle.css), dist/armatura.js(bundle.js).
 최소 묶음: <폴더>/armatura.css · armatura.js · USED.md(무엇이 왜 들어갔는지).
+두 묶음 모두 규칙 요약 파일 AGENTS.armatura.md(scripts/build_rules.py)를 함께 쓴다.
 의존은 미리보기 마크업에서 찾는다 — 쓰는 ui- 클래스가 정의된 CSS, data-ui 행동을 등록하는 JS, data-icon 아이콘."""
 import argparse
 import json
@@ -12,6 +13,7 @@ import re
 import sys
 from pathlib import Path
 
+import build_rules
 from check_vars import check as check_vars
 from build_icons import TEMPLATE as ICON_TEMPLATE, VENDOR, WEIGHTS, inner
 from tokens_lib import ROOT
@@ -227,7 +229,8 @@ def main():
             "# 최소 묶음\n\n고른 컴포넌트: " + ", ".join(picked) + "\n\n"
             + f"- CSS: {', '.join(sorted(css | set(ALWAYS_CSS)))}\n- JS: {', '.join(sorted(js | set(ALWAYS_JS)))}\n"
             + f"- 아이콘: {', '.join(sorted(icons)) or '없음'}\n")
-        print(f"썼다: {out} (css {len(c)//1024}KB, js {len(j)//1024}KB)")
+        build_rules.write(out)
+        print(f"썼다: {out} (css {len(c)//1024}KB, js {len(j)//1024}KB, {build_rules.NAME})")
         return
     out = Path(a.out) if a.out else DIST
     out.mkdir(parents=True, exist_ok=True)
@@ -236,7 +239,8 @@ def main():
     (out / "armatura.css").write_text(full)
     (out / "armatura.js").write_text((COMP / "bundle.js").read_text())
     (out / "components.json").write_text(json.dumps(man, ensure_ascii=False, indent=2) + "\n")
-    print(f"썼다: {out}/armatura.css · armatura.js · components.json ({len(man)}개 컴포넌트)")
+    build_rules.write(out)
+    print(f"썼다: {out}/armatura.css · armatura.js · components.json · {build_rules.NAME} ({len(man)}개 컴포넌트)")
 
 
 if __name__ == "__main__":

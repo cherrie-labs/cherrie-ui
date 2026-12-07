@@ -12,13 +12,26 @@
   /* 쪽 머리 · 첫 절 앞 글 묶음 · 절들. 쪽 틀 본문(ui-page__body)이 덩어리 사이를 gap-section 으로 둔다 */
   function wrap(head, intro, secs) { return `${head}${S.lead(intro)}${secs}`; }
 
-  /* ── 시작하기: USING.md 전부. 「절차」의 소제목(1~5단계)까지 목차에 넣는다 ── */
+  /* ── 시작하기: USING.md 전부. 「절차」의 소제목(1~5단계)까지 목차에 넣는다.
+     맨 위는 「AI 도구에 붙여 넣기」(안내문 CodeBlock 머리줄의 복사 단추)와 규칙 요약 파일(AGENTS.armatura.md 글 그대로)이다.
+     USING.md 첫 절 앞의 글(원본 주소 · 브라우저 하한)은 그 뒤 절로 둔다. 「내 코드가 규칙을 지키나」 끝에는 정적 검사 판정 표를 붙인다 ── */
   function gettingStarted(data, view) {
     const u = data.guides.using;
-    const head = S.pageHead("시작하기", inline(S.firstText(u.intro)));
-    const intro = S.blocks(rest(u.intro));
-    const secs = u.sections.map(s => S.section(s.id, s.title, S.blocks(s.blocks, { headings: true }))).join("");
-    view.innerHTML = wrap(head, `<p class="ui-text ui-text--sm ui-text--muted">${inline(`원문은 \`USING.md\`의 「${u.title}」이다.`)}</p>${intro}`, secs);
+    const r = u.rules;
+    const head = S.pageHead("시작하기", inline(S.firstText(u.intro)), `<span class="ui-text ui-text--sm ui-text--muted">${inline(`원문은 \`USING.md\`의 「${u.title}」이다.`)}</span>`);
+    const plainSec = s => S.section(s.id, s.title, S.blocks(s.blocks, { headings: true }));
+    const paste = u.sections.find(s => s.role === "paste");
+    /* 규칙 요약 파일은 글 그대로 보인다(마크다운 색을 칠하면 파일 이름 속 _ 가 기울임으로 읽힌다). 붙여 넣기 안내문과 같은 글 폭(ui-prose) */
+    const rules = S.section("u-rules", "규칙 요약 파일", `<div class="ui-prose"><p>${inline(`가져다 쓰는 프로젝트 루트에 두는 \`${r.name}\`의 글 그대로다. 원본의 \`${r.file}\`에 있고, 아래 머리줄의 복사 단추로 가져가도 된다. 절은 ${r.sections.map(x => `「${x}」`).join(" ")}이다.`)}</p>` +
+      `<figure class="ui-code-block ui-code-block--wrap" data-ui="code-block" data-file="${esc(r.name)}" data-max-height="360"><pre><code>${esc(r.text)}</code></pre></figure></div>`);
+    const origin = S.section("u-origin", "원본과 브라우저 하한", S.blocks(rest(u.intro)));
+    const spacing = (data.guides.foundations && data.guides.foundations.checks && data.guides.foundations.checks.spacing) || [];
+    const checkTable = spacing.length ? S.table(["판정", "어기는 경우"], spacing.map(x => [{ html: `<span class="ui-table__nowrap">${esc(x.name)}</span>` }, x.text]),
+      { caption: "정적 검사 판정", primary: 1, narrow: i => i === 0 ? "title" : "block" }) : "";
+    const secs = u.sections.filter(s => s !== paste).map(s => s.role === "check"
+      ? S.section(s.id, s.title, `${S.blocks(s.blocks, { headings: true })}${checkTable}<p class="ui-text ui-text--sm ui-text--muted">${inline("판정 설명은 `scripts/check_spacing.py` 모듈 설명에서 옮겼다. 샘플에서 실패인 판정과 쪽 단위 검사는 [간격과 밀도](foundations-space.html#s-check) 쪽에 있다.")}</p>`)
+      : plainSec(s)).join("");
+    view.innerHTML = wrap(head, "", `${paste ? plainSec(paste) : ""}${rules}${origin}${secs}`);
   }
 
   /* ── 패턴: 절마다 글 + 이 절에 나오는 부품·화면 견본·샘플 화면 + 이 패턴을 「」로 부르는 부품 ── */

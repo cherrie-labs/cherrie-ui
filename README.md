@@ -36,7 +36,7 @@
 
 - 한 파일로 가져가려면 `dist/armatura.css`(토큰 포함)·`dist/armatura.js`를 쓴다. 필요한 컴포넌트만 고르려면 `python3 scripts/build_dist.py --pick Button,Badge,Table -o <폴더>`다(의존까지 함께 담는다).
 - 컴포넌트마다 `components/<이름>/README.md`(언제 쓰나·마크업·하지 말 것)와 `preview.html`(그대로 옮겨 쓰는 예시)이 있다.
-- 새 화면은 가장 가까운 견본 `components/Template*/`에서 시작한다. 다른 프로젝트에 붙이는 절차는 [`USING.md`](USING.md)다.
+- 새 화면은 가장 가까운 견본 `components/Template*/`에서 시작한다. 다른 프로젝트에 붙이는 절차는 [`USING.md`](USING.md)다. AI 도구로 시작하려면 그 문서의 「AI 도구에 붙여 넣기」 안내문을 붙여 넣는다.
 
 ## 브라우저와 플랫폼 기능
 
@@ -63,7 +63,7 @@
 | `tokens.json` → `tokens.css` | 토큰 원본과 만들어진 CSS 변수 |
 | `src/css`·`src/js` | 컴포넌트 원본 |
 | `components/` | 컴포넌트별 문서·미리보기와 합본 `bundle.css`·`bundle.js` |
-| `dist/` | 한 파일 합본과 컴포넌트 목록 `components.json` |
+| `dist/` | 한 파일 합본과 컴포넌트 목록 `components.json`, 가져다 쓰는 프로젝트에 두는 규칙 요약 파일 `AGENTS.armatura.md` |
 | `patterns.md`·`copy.md` | 반복 문제의 해법, 표준 문구 |
 | `scripts/` | 만들기와 검사(아래) |
 | `ROADMAP.md`·`SYNC.md` | 앞으로 할 일, 디자인 시스템 페이지와 맞추는 법 |
@@ -71,7 +71,8 @@
 ```bash
 python3 scripts/build_tokens.py     # tokens.json → tokens.css
 python3 scripts/build_bundle.py     # src → components/bundle.*, 전체 목록
-python3 scripts/build_dist.py       # dist/ 합본
+python3 scripts/build_dist.py       # dist/ 합본과 규칙 요약 파일
+python3 scripts/build_rules.py --check   # dist/AGENTS.armatura.md 가 README.md·USING.md 와 맞는지
 python3 scripts/check_contrast.py   # 글자·바탕 대비 검사
 python3 scripts/brand.py "#E64885"  # 대표색 하나로 brand 열 단계 만들기
 ```

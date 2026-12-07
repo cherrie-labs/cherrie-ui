@@ -104,7 +104,7 @@
     {
       "name": "system-getting-started",
       "path": "getting-started.html",
-      "note": "시작하기: USING.md 전부, 절차 단계마다 코드 블록과 복사"
+      "note": "시작하기: 맨 위 AI 도구에 붙여 넣기(안내문 복사)와 규칙 요약 파일(접힌 코드 블록), USING.md 전부, 내 코드가 규칙을 지키나(판정 표)"
     },
     {
       "name": "system-foundations-color",

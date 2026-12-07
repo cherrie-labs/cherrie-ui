@@ -1,7 +1,7 @@
 """안내 쪽(시작하기·기초·패턴·문구·변경 기록·기여)의 데이터를 만든다(build.py 가 부른다). 표준 라이브러리만 쓴다.
 
 글은 모두 저장소 원천에서 옮긴다. 이 파일은 마크다운을 블록 목록으로 바꾸고, 원천에서 사실을 뽑아 붙이기만 한다.
-  - 시작하기: USING.md 전체
+  - 시작하기: USING.md 전체와 규칙 요약 파일(scripts/build_rules.py 가 만드는 dist/AGENTS.armatura.md 의 글)
   - 기초: README.md 「시각 원칙」의 절과 「접근성」「아이콘」, tokens.json, CHANGELOG.md 의 새 토큰 줄,
           src/css(토큰을 읽는 부품), vendor/phosphor(아이콘), dist 색인(아이콘을 쓰는 부품)
   - 패턴: patterns.md 의 절. 절 글에 나오는 부품·화면 견본·샘플 이름, 그 패턴을 「」로 부르는 부품 README
@@ -10,7 +10,7 @@
   - 기여: SYNC.md, README.md 「저장소 지도」「변형하고 확장하는 법」, 부품 README 절 이름 통계, preview.html 첫 줄
 
 블록 꼴: {"t": "h", "level", "text", "id"} · {"t": "p", "text"} · {"t": "ul"|"ol", "items": [{"num"?, "blocks"}]}
-        · {"t": "table", "head", "rows"} · {"t": "code", "lang", "text"} · {"t": "quote", "blocks"}
+        · {"t": "table", "head", "rows"} · {"t": "code", "lang", "text", "file"?} · {"t": "quote", "blocks"}
         · {"t": "dodont", "context"?, "rows": [{"context"?, "do", "dont"}]}"""
 import re
 import sys
@@ -243,9 +243,32 @@ def walk_text(bl):
 
 # ── 시작하기 ─────────────────────────────
 
+# 시작하기 쪽이 맨 위로 올리거나 덧붙이는 USING.md 절. 제목이 바뀌면 빌드가 멈춘다
+USING_PASTE = "AI 도구에 붙여 넣기"
+USING_CHECK = "내 코드가 규칙을 지키나"
+
+
 def using():
+    """USING.md 전체 + 절마다 쓰임(role) + 규칙 요약 파일(scripts/build_rules.py 가 만드는 글 그대로)."""
+    import build_rules
     doc, anchors = sections((ROOT / "USING.md").read_text(), prefix="u")
-    return relink(doc, anchors)
+    doc = relink(doc, anchors)
+    roles = {USING_PASTE: "paste", USING_CHECK: "check"}
+    for sec in doc["sections"]:
+        sec["role"] = roles.get(sec["title"], "")
+    for title, role in roles.items():
+        if not any(sec["role"] == role for sec in doc["sections"]):
+            raise SystemExit(f"USING.md 에 「## {title}」 절이 없다. guides.py 의 USING_PASTE·USING_CHECK 를 고친다.")
+    # 붙여 넣기 절의 안내문(```text)은 언어 이름 대신 무엇인지 적은 머리줄로 보인다
+    paste = next(sec for sec in doc["sections"] if sec["role"] == "paste")
+    prompts = [b for b in paste["blocks"] if b["t"] == "code" and b["lang"] == "text"]
+    if len(prompts) != 1:
+        raise SystemExit(f"USING.md 「{USING_PASTE}」 절에 안내문 코드 블록(```text)이 하나여야 한다. 지금 {len(prompts)}개")
+    prompts[0].update({"lang": "", "file": "AI 도구에 붙여 넣을 안내문"})
+    text = build_rules.render()
+    doc["rules"] = {"file": f"dist/{build_rules.NAME}", "name": build_rules.NAME, "text": text,
+                    "lines": text.count("\n"), "sections": [label for _, _, _, label, _ in build_rules.SOURCES] + ["검사"]}
+    return doc
 
 
 # ── 패턴 ─────────────────────────────
@@ -686,17 +709,8 @@ def checks():
     if doc3 and not any(b["num"] == 3 for b in build):
         build.append({"num": 3, "text": doc3.group(1).strip()})
     build.sort(key=lambda b: b["num"])
-    # 모듈 설명의 판정 표: 「  <판정 이름> <설명>」 줄과, 더 깊이 들인 이어지는 줄
-    notes, cur = {}, None
-    for line in (cs.__doc__ or "").splitlines():
-        name = next((n for n in cs.CHECKS if line.startswith("  " + n + " ")), None)
-        if name:
-            cur = name
-            notes[name] = line[len(name) + 2:].strip()
-        elif cur and line.startswith(" " * 10) and line.strip():
-            notes[cur] += " " + line.strip()
-        else:
-            cur = None
+    # 모듈 설명의 판정 표(check_spacing.check_notes)
+    notes = cs.check_notes()
     spacing = [{"name": n, "text": notes.get(n, ""), "fail": n in cs.FAIL_IN_SAMPLES} for n in cs.CHECKS]
     audit = (ROOT / "tools" / "capture" / "audit.mjs").read_text()
     def names(const):
