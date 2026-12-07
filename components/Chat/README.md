@@ -44,10 +44,15 @@
 
 - `data-ui="chat"`: 바닥을 보고 있으면 새 메시지를 따라 내려간다. 위를 읽고 있으면 내려가지 않고 「새 메시지」 단추(`ui-chat__jump`)만 띄운다.
 - `Armatura.chat.append(list, { mine, author, avatar, time, text, status, cites })`가 메시지를 만든다. 글은 `textContent`로 들어간다. 서식이 있는 답은 소비자가 만든 노드를 그대로 넘긴다.
+- 서식이 있는 답(문단·목록·코드 상자·접힌 도구 호출)은 `ui-chat__text`에 `ui-prose ui-prose--sm`을 함께 단다. 이 글은 줄바꿈 글자를 그대로 그리지 않고(`white-space: normal`), 덩어리 사이를 글 스타일(`gap-block`)이 정한다. 견본: `TemplateChat`·`TemplateAgentWork`.
 - `Armatura.chat.setStatus(msg, "sending" | "failed" | null)`: 「보내는 중…」, 「보내지 못했습니다 · 다시 보내기」. 다시 보내기는 `ui-chat:retry`를 낸다.
 - `Armatura.chat.typing(list, true, { author, avatar })`: 상대가 쓰는 중이면 점 셋을 끝에 둔다. 답이 오면 `false`로 지운다.
 - 답이 흘러나오는 동안 글 끝에 `<span class="ui-chat__caret"></span>`을 둔다. 다 오면 지운다.
 - `data-chat-copy` 단추는 그 메시지의 글을 복사하고 1.5초 동안 체크 아이콘을 보인다.
+
+## 좁은 폭
+
+- 손가락 화면과 600px 미만에서 근거 단추는 보이는 높이 24를 두고 누를 영역을 단추 사이 간격(4)의 절반씩 넓혀 28로 맞춘다. 근거가 두 줄로 접혀도 위아래 단추의 누를 영역이 겹치지 않는다.
 
 ## 움직임
 

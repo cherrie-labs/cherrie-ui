@@ -48,7 +48,7 @@
 
 기준은 화면이 아니라 `ui-app-shell` 상자의 폭이다(`@container ui-app-shell`).
 
-- 1024px 이상: 사이드 240px 고정. 상세(`__detail`)는 본문 오른쪽 320px 열로 열리고 본문이 그만큼 좁아진다. 목록 화면은 행을 누르면 `Armatura.appShell.openDetail("detail", 누른 행)`을 부르고, 상세 안의 닫기 단추에 `data-ui-close`를 단다. 본문의 `[data-collapse]` 열은 상세가 열린 동안 접힌다.
+- 1024px 이상: 사이드 240px 고정. 상세(`__detail`)는 본문 오른쪽 320px 열로 열리고 본문이 그만큼 좁아진다. 목록 화면은 행을 누르면 `Armatura.appShell.openDetail("detail", 누른 행)`을 부르고, 상세 안의 닫기 단추에 `data-ui-close`를 단다. 본문의 `[data-collapse]` 열은 상세가 열린 동안 접힌다. 상세가 열려 있는 동안 상단 막대의 좌우 여백은 본문 열 기준으로 잰다. 제목은 본문 열 왼쪽 끝선, 막대의 단추는 본문 열 오른쪽 끝선에 선다.
 - 768px 이상 1024px 미만: 상세는 본문 위에 그림자(`shadow-lg`)를 두고 뜬다. 본문 폭은 그대로다.
 - 767px 이하(390px 휴대폰 포함): 사이드가 숨고 상단 막대의 `__menu` 단추가 서랍을 연다. 상단 막대·본문의 쪽 여백 셋(`--page-gutter`·`--page-pad-top`·`--page-pad-bottom`)이 좁은 값(`-narrow`)으로 바뀐다. `regular`에서 좌우 16px, 위 24px(넓은 화면 32px), 아래 32px(넓은 화면 48px)이다. `__menu`의 아이콘은 누를 영역만큼 왼쪽으로 나가 16px 선에 닿는다. 검색 칸은 돋보기 단추(`__search-icon`)로 바뀐다. 상세는 화면 폭 전체(`min(320px, 100%)`)를 덮는다.
 - 서랍 면은 `bg-side`라 현재 항목이 넓은 화면과 같은 흰 알약이다.
