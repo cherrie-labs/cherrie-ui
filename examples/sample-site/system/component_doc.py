@@ -948,7 +948,10 @@ def changelog_entries():
     release, section, head, out = "", "", None, []
     for line in text.split("\n"):
         if line.startswith("## "):
-            release, section, head = line[3:].strip(), "", None
+            # 판 이름은 변경 기록 쪽(guides.py changelog)과 같게 부른다: 「2 — 2026-12-07」 → 「판 2 · 2026-12-07」, 미출시 절은 제목 그대로
+            title = line[3:].strip()
+            m = re.fullmatch(r"(.+?) — (\d{4}-\d{2}-\d{2})", title)
+            release, section, head = (f"판 {m.group(1)} · {m.group(2)}" if m else title), "", None
             continue
         if line.startswith("### "):
             section, head = line[4:].strip(), None
@@ -985,7 +988,7 @@ def changes_for(name, blocks, entries):
 
 def component_doc(name, source, preview_html, names, marks, stems, helpers):
     intro, sections = split_readme(source)
-    doc = {k: [] for k in ("overview", "when", "anatomy", "variantNotes", "do", "dont",
+    doc = {k: [] for k in ("overview", "when", "whenNot", "whenRest", "anatomy", "variantNotes", "do", "dont",
                            "keys", "a11y", "narrow", "code", "codeNotes", "consumer", "more")}
     doc["doExample"] = doc["dontExample"] = ""
     doc["overview"] += intro
@@ -1000,8 +1003,15 @@ def component_doc(name, source, preview_html, names, marks, stems, helpers):
         readme_texts += [b["text"] for b in blocks if b["t"] == "p"]
         readme_texts += [" ".join(r) for b in blocks if b["t"] == "table" for r in b["rows"]]
         if title == "언제 쓰나":
-            # 「쓸 때」와 「쓰지 않을 때」로 가르지 않는다. 한 항목에 둘이 섞이는 README 가 많아 가르면 추정이 된다. README 차례 그대로 둔다
-            doc["when"] += blocks
+            # README 가 「### 쓰지 않을 때」 소제목으로 직접 가른 것만 두 칸으로 나눈다. 글을 읽어 짐작하지 않는다.
+            # 소제목 앞은 쓸 때, 뒤는 다음 소제목(Diagram 「그리기 전에」)까지 쓰지 않을 때, 그 뒤는 소제목째 남는다
+            part = "when"
+            for b in blocks:
+                if b["t"] == "h3":
+                    part = "whenNot" if b["text"] == "쓰지 않을 때" else "whenRest"
+                    if part == "whenNot":
+                        continue
+                doc[part].append(b)
         elif title == "마크업" or title == "클래스":
             for b in blocks:
                 if b["t"] in ("ul", "ol"):

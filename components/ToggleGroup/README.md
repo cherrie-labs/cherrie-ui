@@ -4,8 +4,11 @@
 
 - 여럿을 동시에 켤 수 있는 보기 옵션: 보이는 열, 필터 조건. `data-mode="multiple"`이다.
 - 서로 배타적인 선택: 글자 정렬, 보기 방식. `data-mode="single"`이고 `radiogroup`이 된다.
-- 선택지가 글자 몇 개이고 값을 고르는 칸이면 `SegmentedControl`이 더 어울린다. ToggleGroup은 아이콘 단추나 도구 막대 안 묶음에 맞다.
 - 서식 도구 막대처럼 다른 단추와 한 줄에 놓이면 `Toolbar` 안에 넣는다.
+
+### 쓰지 않을 때
+
+- 선택지가 글자 몇 개이고 값을 고르는 칸이면 `SegmentedControl`이 더 어울린다. ToggleGroup은 아이콘 단추나 도구 막대 안 묶음에 맞다.
 
 ## 마크업
 

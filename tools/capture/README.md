@@ -35,9 +35,14 @@ node tools/capture/test-datatable-rows.mjs
 node tools/capture/test-density-css.mjs
 node tools/capture/test-button-text.mjs
 node tools/capture/test-example-code.mjs
+node tools/capture/test-capture-stable.mjs
 ```
 
 `test-example-code.mjs`는 컴포넌트 상세의 예시 틀마다 미리보기와, 그 예시의 코드만 빈 쪽에 붙여 넣은 문서를 800px에서 그려 견준다. 붙여 넣은 쪽의 보이는 부품 요소(배치 부품 Stack·Cluster·Grid 제외)가 미리보기의 85% 미만이면서 셋 이상 모자라거나, 실행 오류가 나면 실패다. 미리보기 조작부(`pv-control`)와 결과 칸(`pv-out`) 안의 요소는 세지 않는다. 또 상세 쪽의 해야 할 것·하지 말 것 그림 칸을 1200·390px에서 열어, 칸이 비었거나 가로로 넘치거나 그림 속 요소가 칸 밖에 그려지면 실패다. `--only Button,DataTable`로 부품을 고르고, `--cells-only`로 그림 칸만 본다. 먼저 `python3 examples/sample-site/system/build.py`로 예시 코드를 만든다.
+
+`test-capture-stable.mjs`는 `Example` 미리보기를 일곱 폭 × 두 테마로 한 번은 `--jobs 1`, 다섯 번은 `--jobs 8`로 찍어, 동시에 찍은 70장이 한 쪽씩 찍은 그림과 화소까지 같은지, 보고서의 `exampleControls`에 빠진 조작 묶음이 없는지 본다. `capture.mjs`는 찍기(screenshot)만 한 번에 한 쪽씩 한다(`shotLock`). 여러 탭이 함께 전체 쪽을 찍으면 화면 밖 부분이 다른 탭·예전 크기의 조각으로 채워졌다. 찍은 그림에서 예시 틀 막대의 조작 묶음 자리(`.ui-example__controls`, 닫힌 접기와 자르는 조상 밖은 뺀다)에 글자·테두리가 있는지 보고, 없으면 두 번까지 다시 찍는다. 그래도 없으면 실패(`example-controls`)다.
+
+썸네일은 `node tools/capture/thumbs.mjs [--only A,B]`로 찍고, `--check`로 찍지 않고 두 테마 썸네일이 모두 있는지·440×275인지·빈 그림이 아닌지 본다. 찍을 때도 빈 그림이 나오면 종료 코드 1이다.
 
 `test-lifecycle.mjs`는 빌드된 `components/bundle.js`로 `data-ui` 행동의 정리와 다시 붙이기를 시험한다. 문서에서 빠진 요소의 정리 함수가 불리는지, 다시 붙은 요소가 한 겹으로 다시 지어지고 값·쪽을 이어받는지, 같은 순간에 옮겨진 요소는 그대로인지 본다. 명령형 차트와 원문 없는 `data-ui` 차트는 빠지면 크기 감시를 멈추고 다시 붙으면 다시 거는지 본다. 한 순간에 붙었다 빠진 요소에 듣개가 남지 않는지, 시트가 열린 채 FilterBar가 빠져도 토스트가 문서 안에 뜨는지도 본다. 끝으로 상태를 가진 부품 열일곱 경우를 `components/*/preview.html`에서 「값 바꿈 → 뗌 → 붙임 → 값 비교」로 시험한다.
 

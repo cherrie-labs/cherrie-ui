@@ -371,7 +371,6 @@ const Armatura = (() => {
   else start();
 
   return {
-    version: "0.2.0",
     register,
     init,
     motion: { leave, replay, reduced: reducedMotion },
