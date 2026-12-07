@@ -616,7 +616,9 @@ export function auditPage(options = {}) {
     const header = main && [...main.querySelectorAll('.ui-page-header, .ui-heading-group, h1')].find(usable);
     // 쪽 머리 위에 다른 내용(상점 닫힘 알림 띠 같은 것)이 먼저 오면 이 관계가 아니다
     const above = header && [...main.querySelectorAll('*')].some(el => !el.contains(header) && !header.contains(el) && usable(el) && rect(el).height > 0 && rect(el).bottom <= rect(header).top + TOL && !el.closest('.ui-page-header, .ui-heading-group'));
-    if (bar && header && !above && !skipFor(header, name) && !centered(header)) {
+    // 막대와 쪽 틀 사이에 알림 띠(옛 판 문서 알림 같은 ui-banner)가 끼어도 이 관계가 아니다. 띠는 나타나는 움직임(투명도·위로 민 자리) 중에도 자리를 차지하므로 아랫선만 본다
+    const banner = bar && header && [...document.querySelectorAll('.ui-banner')].some(b => !b.closest('[hidden]') && rect(b).height > 0 && !b.contains(header) && rect(b).bottom > rect(bar).bottom + TOL && rect(b).bottom <= rect(header).top + TOL);
+    if (bar && header && !above && !banner && !skipFor(header, name) && !centered(header)) {
       const scroller = header.closest('.ui-app-shell__main');
       const gap = round(rect(header).top - (scroller ? rect(scroller).top : rect(bar).bottom));
       const band = header.closest('.ui-page[data-frame="bands"] > .ui-band');

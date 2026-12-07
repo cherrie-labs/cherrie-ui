@@ -199,6 +199,13 @@ try {
   r = await run(bandsPage); none(r, '같은 관계의 다른 단계');
   r = await run(bandsPage, { css: "#bhead{margin-top:24px}" }); assert(has(r, "같은 관계의 다른 단계", "bhead"), '띠 제목이 band-pad 에서 어긋나면 잡는다');
 
+  // 막대와 쪽 틀 사이에 알림 띠(ui-banner)가 끼면 막대 아래 ↔ 쪽 머리를 재지 않는다. 띠가 없으면 그대로 잰다
+  const bannered = goodPage.replace('<main class="ui-page" id="page">', '<div class="ui-banner ui-banner--warning" role="status">옛 판 문서를 보고 있습니다</div><main class="ui-page" id="page">');
+  r = await run(bannered);
+  assert(!r.warnings.some(w => w.relation === '막대 아래 ↔ 쪽 머리'), '알림 띠 아래 쪽 머리는 막대 아래 관계가 아니다');
+  r = await run(goodPage, { css: '#page{padding-top:20px}' });
+  assert(r.warnings.some(w => w.relation === '막대 아래 ↔ 쪽 머리'), '알림 띠가 없으면 여전히 잰다');
+
   // 표: 열 묶음 머리 행(th scope=colgroup)은 항목 행 높이에 넣지 않는다. 표 마지막 행은 아래 선이 없어도 같은 높이로 본다
   const tbl = rows => `<main class="ui-page"><div class="ui-table-wrap"><table class="ui-table" id="tb"><thead><tr><th>이름</th><th>값</th></tr></thead><tbody>${rows}</tbody></table></div></main>`;
   r = await run(tbl(`<tr><th scope="colgroup" colspan="2">묶음</th></tr>${'<tr><td>가</td><td>1</td></tr>'.repeat(3)}`)); none(r, '행 높이'); none(r, '390px 수렴');
@@ -215,7 +222,7 @@ try {
 
   // 경고 행은 관문 여부와 위치를 갖는다
   assert(r.warnings.every(w => typeof w.gate === 'boolean' && w.selector && w.rect));
-  console.log('PASS: 관문 아홉(밀도 속성과 섬 · 상표와 쪽 제목 3틀 + 좁은 폭 메뉴 단추 · 시작선 수 · 같은 관계의 다른 단계 · 행 높이 · 제목 순서 · 390px 수렴 · 없는 클래스 · 제목 아래 < 제목 위) · data-audit-skip · 스크롤된 쪽 · 접힌 옆 칸 순서 · 글 폭의 코드 · Cluster 안 글 줄 · 띠 쪽 머리 · 표 묶음 머리 행과 마지막 행 · 스크립트가 다는 클래스 · 배지로 시작하는 제목');
+  console.log('PASS: 관문 아홉(밀도 속성과 섬 · 상표와 쪽 제목 3틀 + 좁은 폭 메뉴 단추 · 시작선 수 · 같은 관계의 다른 단계 · 행 높이 · 제목 순서 · 390px 수렴 · 없는 클래스 · 제목 아래 < 제목 위) · data-audit-skip · 스크롤된 쪽 · 접힌 옆 칸 순서 · 글 폭의 코드 · Cluster 안 글 줄 · 띠 쪽 머리 · 표 묶음 머리 행과 마지막 행 · 스크립트가 다는 클래스 · 배지로 시작하는 제목 · 알림 띠 아래 쪽 머리');
 } finally {
   await browser.close();
 }

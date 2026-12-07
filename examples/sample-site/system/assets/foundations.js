@@ -251,13 +251,15 @@
   function motion(data, view) {
     setup(data);
     const nn = i => i === 0 ? "title" : i === 1 ? "end" : "block";
-    const dur = tokenTable("움직임 길이", ["토큰", "값", "재생", "쓰임"], data.duration.tokens.map(t => [H(nameCell(t.name)), H(valueCell(t.value)), H(demo("track", `--_d: var(--${t.name}); --_e: var(--ease-smooth-out)`, t.name)), t.usage]), { narrow: nn });
-    const ease = tokenTable("움직임 곡선", ["토큰", "값", "재생", "쓰임"], data.easing.tokens.map(t => [H(nameCell(t.name)), H(`<span class="app-mono app-usage">${esc(t.value)}</span>`), H(demo("track", `--_d: var(--duration-very-slow); --_e: var(--${t.name})`, t.name)), t.usage]), { narrow: i => i === 0 ? "title" : "block" });
+    /* 재생 칸은 재생 단추와 견본(최대 control-md 40)을 한 줄로 묶어, 행이 row-h 보다 높다. 쪽 단위 검사의 행 높이에서 뺀다 */
+    const playSkip = "행 높이: 재생 단추와 움직임 견본을 묶은 칸이라 행이 row-h보다 높다";
+    const dur = tokenTable("움직임 길이", ["토큰", "값", "재생", "쓰임"], data.duration.tokens.map(t => [H(nameCell(t.name)), H(valueCell(t.value)), H(demo("track", `--_d: var(--${t.name}); --_e: var(--ease-smooth-out)`, t.name)), t.usage]), { narrow: nn, auditSkip: playSkip });
+    const ease = tokenTable("움직임 곡선", ["토큰", "값", "재생", "쓰임"], data.easing.tokens.map(t => [H(nameCell(t.name)), H(`<span class="app-mono app-usage">${esc(t.value)}</span>`), H(demo("track", `--_d: var(--duration-very-slow); --_e: var(--${t.name})`, t.name)), t.usage]), { narrow: i => i === 0 ? "title" : "block", auditSkip: playSkip });
     const kindDemo = { distance: "rise", scale: "grow", blur: "focus" };
     const small = ["distance", "scale", "blur"].map(k => {
       const label = { distance: "거리", scale: "크기 비율", blur: "흐림" }[k];
       return S.section(`s-${k}`, label, (data[k].note ? muted(inline(data[k].note)) : "") + `<div>${playAll(`${label} 모두 재생`)}</div>` +
-        tokenTable(label, ["토큰", "값", "재생", "쓰임"], data[k].tokens.map(t => [H(nameCell(t.name)), H(valueCell(t.value)), H(demo(kindDemo[k], `--_v: var(--${t.name})`, t.name)), t.usage]), { narrow: nn }), { count: data[k].tokens.length });
+        tokenTable(label, ["토큰", "값", "재생", "쓰임"], data[k].tokens.map(t => [H(nameCell(t.name)), H(valueCell(t.value)), H(demo(kindDemo[k], `--_v: var(--${t.name})`, t.name)), t.usage]), { narrow: nn, auditSkip: playSkip }), { count: data[k].tokens.length });
     }).join("");
     view.innerHTML = wrap(S.pageHead("움직임", headDesc("motion"), `<p class="ui-text ui-text--sm ui-text--subtle">재생 단추를 누르면 견본이 그 토큰으로 움직인다. 움직임 줄이기 설정에서는 거리·배율·흐림이 0과 1로 덮여 제자리에 머문다.</p>`),
       S.section("s-duration", "길이", (data.duration.note ? muted(inline(data.duration.note)) : "") + `<div>${playAll("길이 모두 재생")}</div>${dur}`, { count: data.duration.tokens.length }) +
