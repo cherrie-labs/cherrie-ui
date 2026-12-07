@@ -14,7 +14,7 @@
 
 | | |
 | --- | --- |
-| 컴포넌트 | <!-- count:components -->114<!-- /count -->개. 기본 요소·배치·탐색·동작·입력·상태·겹침·데이터·내용·사람, 그리고 화면 견본 <!-- count:templates -->15<!-- /count -->종 |
+| 컴포넌트 | <!-- count:components -->117<!-- /count -->개. 기본 요소·배치·탐색·동작·입력·상태·겹침·데이터·내용·사람, 그리고 화면 견본 <!-- count:templates -->18<!-- /count -->종 |
 | 토큰 | 색·글자·간격·모서리·그림자·움직임을 `tokens.json` 하나에서 CSS 변수로 |
 | 테마 | 라이트·다크. 글자와 바탕의 대비는 `check_contrast.py`가 모든 쌍을 검사한다 |
 | 의존 | 없다. HTML 마크업 + `ui-` 클래스 + 프레임워크 없는 스크립트 하나 |
@@ -450,7 +450,7 @@ python3 scripts/brand.py "#E64885"  # 대표색 하나로 brand 열 단계 만�
 
 ## 컴포넌트
 
-모두 <!-- count:components -->114<!-- /count -->개다(맨 앞의 전체 목록 카드 `Catalog` 제외). 이 숫자는 `scripts/build_catalog.py`가 `components/` 폴더를 세어 채운다. 묶음은 디자인 시스템 페이지의 분류와 같다.
+모두 <!-- count:components -->117<!-- /count -->개다(맨 앞의 전체 목록 카드 `Catalog` 제외). 이 숫자는 `scripts/build_catalog.py`가 `components/` 폴더를 세어 채운다. 묶음은 디자인 시스템 페이지의 분류와 같다.
 
 ### 기본 요소
 
@@ -614,6 +614,9 @@ python3 scripts/brand.py "#E64885"  # 대표색 하나로 brand 열 단계 만�
 | `TemplateEditor` | 왼쪽 레이어 나무, 가운데 캔버스, 오른쪽 속성 패널, 위 도구 막대로 이루어진 디자인·문서 편집기 견본이다. |
 | `TemplateBoard` | 상태별 열에 카드를 늘어놓고 카드를 끌어 옮기는 칸반 보드 견본이다. |
 | `TemplateCalendar` | 한 달 달력과 고른 날의 일정 목록, 새 일정 대화상자로 이루어진 달력 일정 견본이다. |
+| `TemplateTable` | 행이 수십~수백 개인 데이터를 쪽 전체 폭의 표 하나로 찾고, 거르고, 골라서 한꺼번에 처리하는 화면 견본이다. |
+| `TemplateAnalytics` | 고른 기간의 지표를 지난 기간과 견주고, 추이·유입 경로·분포를 차트로 읽는 분석 화면 견본이다. |
+| `TemplateInbox` | 폴더 · 메일 목록 · 읽기 창이 나란히 놓이는 세 칸 셸 견본이다. 좁은 화면에서는 목록과 읽기 창이 한 칸씩 보인다. |
 
 ### 사람
 

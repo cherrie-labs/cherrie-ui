@@ -1,0 +1,377 @@
+<!-- @dsCard group="Templates" height=800 page -->
+<!doctype html>
+<html lang="ko" data-density="compact" data-ui-now="2026-12-07T10:00:00+09:00">
+<head>
+<script src="../standalone.js"></script><meta charset="utf-8"><title>TemplateInbox — preview</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  body { margin: 0; padding: var(--space-16); background: var(--bg); }
+  .pv-device { height: calc(100vh - 2 * var(--space-16)); min-height: 560px; border: 1px solid var(--border-strong); border-radius: var(--radius-lg); overflow: hidden; }
+  /* 세 칸 셸: 앱 틀 사이드(폴더) | 목록 | 읽기 창. 본문 상자는 여백 없이 두 칸에 넘기고, 칸마다 따로 스크롤한다 */
+  /* 세 칸이 본문 칸 끝까지 쓰므로 상단 막대도 본문 폭 제한을 푼다(쪽 틀의 data-width="full"과 같은 값). 풀지 않으면 넓은 화면에서 막대 제목·검색만 가운데로 모인다 */
+  .ui-app-shell:has(.pv-mail) { --_content: 100%; }
+  .pv-main { container: pv-mail / inline-size; padding: 0; overflow: hidden; }
+  .pv-mail { display: grid; grid-template-columns: minmax(360px, 400px) minmax(0, 1fr); height: 100%; min-height: 0; }
+  .pv-pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .pv-list { border-right: 1px solid var(--border); }
+  .pv-scroll { flex: 1 1 0; min-height: 0; overflow-y: auto; }
+  /* 칸 머리: 상단 막대와 같은 bar 높이에 아래 선. 두 칸 머리의 선이 한 줄로 이어진다 */
+  .pv-head { display: flex; align-items: center; gap: var(--gap-item); min-height: var(--bar); padding: 0 var(--pad-box-inline); border-bottom: 1px solid var(--border); box-sizing: border-box; }
+  .pv-head__end { margin-left: auto; }
+  .pv-back { display: none; }
+  /* 목록 행은 칸 끝에 붙은 구분선 목록이라 행 안쪽 여백을 칸 머리와 같은 선으로 되돌린다.
+     상자 밖 구분선 목록은 기본으로 행 좌우·첫 행 위·끝 행 아래 여백이 0이라(글자를 절 제목에 맞춤), 그대로 두면 아바타와 시각이 칸 끝에 붙는다 */
+  #ib-list .ui-list__row { padding: var(--pad-row-block) var(--pad-box-inline); }
+  /* 좁은 폭의 찾기 줄: 돋보기 단추가 목록 칸 머리 아래에 연다. 넓은 폭은 상단 막대의 검색 칸을 쓰므로 숨는다 */
+  .pv-find { padding: var(--space-8) var(--page-gutter); border-bottom: 1px solid var(--border); }
+  .pv-find[hidden] { display: none; }
+  /* 「메일 쓰기」: 넓은 폭은 글자 단추, 상단 막대가 좁아지면(768px 미만) 검색처럼 아이콘 단추로 바꾼다.
+     상단 막대의 글자 단추는 좁은 폭에서도 32px 라 누를 자리 44px 에 못 미치고, 아이콘 단추는 누를 영역이 44px 다 */
+  .pv-compose-icon { display: none; }
+  @container ui-app-shell (max-width: 767px) {
+    .pv-compose-text { display: none; }
+    .pv-compose-icon { display: inline-flex; }
+  }
+  @container ui-app-shell (min-width: 768px) { .pv-find { display: none; } }
+  /* 읽는 글은 읽기 창 가운데의 measure 폭 한 열이다(창 안 좌우 여백이 같다) */
+  .pv-letter { display: grid; gap: var(--gap-section); max-width: var(--measure); margin-inline: auto; padding: var(--page-pad-top) var(--page-gutter) var(--page-pad-bottom); }
+  .pv-letter__head { display: grid; gap: var(--gap-block); }
+  .pv-from { display: flex; align-items: center; gap: var(--gap-item); min-width: 0; }
+  .pv-from__who { display: grid; gap: var(--space-2); min-width: 0; flex: 1; }
+  /* 좁은 폭에서 칸을 바꿀 때 포커스를 옮기는 제목이다. 누르는 요소가 아니라 초점 링을 그리지 않는다 */
+  .pv-letter h2:focus { outline: 0; }
+  .pv-empty { display: grid; place-items: center; height: 100%; padding: var(--page-gutter); box-sizing: border-box; }
+  /* 좁은 폭(목록과 읽기 창이 나란히 들어가지 않을 때): 한 칸씩 보인다. 읽기 창에는 「받은편지함」으로 돌아가는 단추가 생긴다 */
+  @container pv-mail (max-width: 719.98px) {
+    .pv-mail { grid-template-columns: minmax(0, 1fr); }
+    .pv-list { border-right: 0; }
+    .pv-mail[data-view="list"] .pv-read, .pv-mail[data-view="read"] .pv-list { display: none; }
+    .pv-back { display: inline-flex; }
+    /* 칸 머리·목록 행 글자가 상단 막대와 같은 쪽 여백선(16)에서 시작한다 */
+    .pv-head, #ib-list .ui-list__row { padding-inline: var(--page-gutter); }
+  }
+</style></head>
+<body class="ui-root">
+<div class="pv-device">
+<div class="ui-app-shell ui-app-shell--rail" data-ui="app-shell">
+  <a class="ui-app-shell__skip" href="#ib-main">본문으로 건너뛰기</a>
+  <div class="ui-app-shell__grid">
+    <div class="ui-app-shell__side">
+      <nav class="ui-sidebar" data-ui="sidebar" aria-label="메일함">
+        <p class="ui-sidebar__brand">팀 메일</p>
+        <div class="ui-sidebar__group">
+          <ul class="ui-sidebar__list" data-folders></ul>
+        </div>
+        <div class="ui-sidebar__group">
+          <p class="ui-sidebar__group-title">라벨</p>
+          <ul class="ui-sidebar__list" data-labels></ul>
+        </div>
+      </nav>
+    </div>
+    <header class="ui-app-shell__top">
+      <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-app-shell__menu" data-ui-open="ib-nav" aria-label="메일함 열기" aria-haspopup="dialog"><i class="ui-icon" data-icon="list"></i></button>
+      <h1 class="ui-app-shell__title">받은편지함</h1>
+      <div class="ui-app-shell__spacer"></div>
+      <div class="ui-input-wrap ui-app-shell__search"><i class="ui-icon" data-icon="magnifying-glass"></i><input class="ui-input ui-input--sm" type="search" id="ib-search" placeholder="보낸 사람·제목으로 찾기" aria-label="메일 검색"></div>
+      <div class="ui-app-shell__actions">
+        <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-app-shell__search-icon" aria-label="메일 찾기" aria-expanded="false" aria-controls="ib-find" id="ib-search-open"><i class="ui-icon" data-icon="magnifying-glass"></i></button>
+        <button type="button" class="ui-btn ui-btn--primary pv-compose-text" data-compose><i class="ui-icon" data-icon="pencil-simple"></i>메일 쓰기</button>
+        <button type="button" class="ui-btn ui-btn--primary ui-btn--icon pv-compose-icon" data-compose aria-label="메일 쓰기"><i class="ui-icon" data-icon="pencil-simple"></i></button>
+      </div>
+    </header>
+    <main class="ui-app-shell__main pv-main" id="ib-main" tabindex="-1">
+      <div class="pv-mail" id="ib-mail" data-view="list">
+        <section class="pv-pane pv-list" aria-label="받은 메일 목록">
+          <div class="pv-head">
+            <div class="ui-segmented ui-segmented--sm" data-ui="segmented" role="radiogroup" aria-label="보기" id="ib-filter">
+              <span class="ui-segmented__thumb" aria-hidden="true"></span>
+              <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="ib-filter" value="all" checked><span>전체</span></label>
+              <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="ib-filter" value="unread"><span>안 읽음 <span id="ib-unread-n"></span></span></label>
+            </div>
+            <span class="ui-text ui-text--sm ui-text--muted pv-head__end" id="ib-count" aria-live="polite"></span>
+          </div>
+          <div class="pv-find" id="ib-find" hidden>
+            <div class="ui-input-wrap"><i class="ui-icon" data-icon="magnifying-glass"></i><input class="ui-input" type="search" id="ib-search-narrow" placeholder="보낸 사람·제목으로 찾기" aria-label="메일 검색"></div>
+          </div>
+          <div class="pv-scroll">
+            <div class="ui-list ui-list--divided" data-ui="list" role="listbox" aria-label="받은 메일" id="ib-list"></div>
+            <div class="pv-empty" id="ib-list-empty" hidden></div>
+          </div>
+        </section>
+        <section class="pv-pane pv-read" aria-label="읽기 창" id="ib-read">
+          <div class="pv-head">
+            <button type="button" class="ui-btn ui-btn--text pv-back" id="ib-back"><i class="ui-icon" data-icon="arrow-left"></i>받은편지함</button>
+            <div class="ui-cluster ui-cluster--4 pv-head__end" role="group" aria-label="메일 동작" id="ib-tools">
+              <span class="ui-tooltip-anchor" data-ui="tooltip"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-act="archive" aria-label="보관" aria-describedby="ib-tip-archive"><i class="ui-icon" data-icon="archive"></i></button><span class="ui-tooltip ui-tooltip--bottom" id="ib-tip-archive" role="tooltip">보관</span></span>
+              <span class="ui-tooltip-anchor" data-ui="tooltip"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-act="trash" aria-label="삭제" aria-describedby="ib-tip-trash"><i class="ui-icon" data-icon="trash"></i></button><span class="ui-tooltip ui-tooltip--bottom" id="ib-tip-trash" role="tooltip">삭제</span></span>
+              <span class="ui-tooltip-anchor" data-ui="tooltip"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-act="unread" aria-label="안 읽음으로 표시" aria-describedby="ib-tip-unread"><i class="ui-icon" data-icon="eye-slash"></i></button><span class="ui-tooltip ui-tooltip--bottom" id="ib-tip-unread" role="tooltip">안 읽음으로 표시</span></span>
+              <span class="ui-tooltip-anchor" data-ui="tooltip"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-act="star" aria-label="별표" aria-pressed="false" aria-describedby="ib-tip-star"><i class="ui-icon" data-icon="star"></i></button><span class="ui-tooltip ui-tooltip--bottom" id="ib-tip-star" role="tooltip">별표</span></span>
+            </div>
+          </div>
+          <div class="pv-scroll" id="ib-body"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="ui-overlay ui-overlay--drawer ui-app-shell__drawer" id="ib-nav" data-ui="drawer" aria-label="메일함">
+    <section class="ui-drawer ui-drawer--left">
+      <div class="ui-drawer__head"><h2 class="ui-drawer__title">팀 메일</h2><button type="button" class="ui-drawer__close" data-ui-close aria-label="메일함 닫기"><i class="ui-icon" data-icon="x"></i></button></div>
+      <div class="ui-drawer__body">
+        <nav class="ui-sidebar" data-ui="sidebar" aria-label="메일함">
+          <div class="ui-sidebar__group"><ul class="ui-sidebar__list" data-folders></ul></div>
+          <div class="ui-sidebar__group"><p class="ui-sidebar__group-title">라벨</p><ul class="ui-sidebar__list" data-labels></ul></div>
+        </nav>
+      </div>
+    </section>
+  </dialog>
+</div>
+</div>
+
+<script>
+(() => {
+  function start() {
+    const F = Armatura.format;
+    const now = Armatura.now().getTime();
+    const MIN = 60000, HOUR = 3600000, DAY = 86400000;
+
+    /* 고정 데이터. 사람 이름과 회사는 지어낸 예시다(example.com 주소) */
+    const MAIL = [
+      { id: "m1", from: "이서준", addr: "seojun.lee@example.com", at: now - 18 * MIN, unread: true, label: "정산",
+        subject: "12월 정산 자료 확인 부탁드립니다",
+        body: ["안녕하세요, 재무팀 이서준입니다.", "12월 부서별 비용 정산 자료를 첨부했습니다. 출장비와 소모품 항목이 11월보다 늘어서, 영수증이 빠진 건이 있는지 한 번 봐 주시면 좋겠습니다.", "12월 12일 금요일까지 회신 주시면 그 주에 마감하겠습니다."],
+        files: [["12월-부서별-정산.xlsx", 253952], ["영수증-누락-목록.pdf", 88064]] },
+      { id: "m2", from: "박지우", addr: "jiwoo.park@example.com", at: now - 1 * HOUR - 4 * MIN, unread: true, label: "결재",
+        subject: "디자인 검토 회의를 목요일 오후 3시로 옮깁니다",
+        body: ["목요일 오전에 외부 일정이 생겨 디자인 검토 회의를 같은 날 오후 3시로 옮깁니다.", "회의실은 그대로 4층 큰 회의실이고, 검토할 화면 목록은 회의 전날까지 공유 문서에 올려 두겠습니다."], files: [] },
+      { id: "m3", from: "최민재", addr: "minjae.choi@example.com", at: now - 2 * HOUR - 40 * MIN, unread: true, label: "채용",
+        subject: "다음 주 입사자 장비 신청",
+        body: ["다음 주 월요일에 입사하는 두 분의 노트북과 모니터를 신청했습니다.", "계정 발급은 입사 당일 오전에 끝나도록 보안팀에 요청해 두었습니다. 자리 배치만 정해 주시면 장비를 미리 설치하겠습니다."], files: [] },
+      { id: "m4", from: "정다은", addr: "daeun.jung@example.com", at: now - 1 * DAY - 3 * HOUR, unread: false, label: "",
+        subject: "고객 문의 답변 초안 검토",
+        body: ["지난주 들어온 환불 문의 세 건의 답변 초안을 정리했습니다.", "두 건은 규정대로 환불이 가능하고, 한 건은 사용 기간이 지나 부분 환불만 됩니다. 문장이 너무 딱딱하지 않은지 봐 주세요."],
+        files: [["환불-문의-답변-초안.docx", 41984]] },
+      { id: "m5", from: "한유진", addr: "yujin.han@example.com", at: now - 2 * DAY - 5 * HOUR, unread: false, label: "",
+        subject: "연말 휴무 일정 안내",
+        body: ["12월 31일부터 1월 2일까지 사무실을 닫습니다.", "그 사이 긴급 연락은 당번표에 적힌 담당자에게 해 주세요. 당번표는 공용 드라이브의 「운영」 폴더에 있습니다."], files: [] },
+      { id: "m6", from: "오세훈", addr: "sehoon.oh@example.com", at: now - 3 * DAY - 2 * HOUR, unread: false, label: "결재",
+        subject: "사무용품 견적서 보내드립니다",
+        body: ["요청하신 사무용품 견적서를 보내드립니다.", "복사용지와 토너는 지난 분기 단가 그대로이고, 의자 열 개는 납기가 2주 걸립니다. 결재가 나면 바로 주문하겠습니다."],
+        files: [["견적서-사무용품-12월.pdf", 132096]] },
+      { id: "m7", from: "윤서아", addr: "seoa.yoon@example.com", at: now - 5 * DAY - 6 * HOUR, unread: false, label: "",
+        subject: "보안 교육 수강 안내",
+        body: ["올해 보안 교육을 아직 듣지 않은 분께 보내는 안내입니다.", "교육은 30분짜리 영상 하나이고, 12월 19일까지 들으면 됩니다. 수강하면 이 안내는 더 오지 않습니다."], files: [] },
+      { id: "m8", from: "장도현", addr: "dohyun.jang@example.com", at: now - 8 * DAY - 1 * HOUR, unread: false, label: "채용",
+        subject: "면접 일정표 공유",
+        body: ["다음 주 면접 일정표를 공유합니다.", "한 분은 화상 면접을 원하셔서 링크를 따로 보내 드렸습니다. 면접관 배정이 바뀌면 이 메일에 답장으로 알려 주세요."],
+        files: [["면접-일정표.xlsx", 19456]] },
+    ];
+    const FOLDERS = [["inbox", "받은편지함", "tray"], ["star", "별표", "star"], ["sent", "보낸편지함", "export"], ["draft", "임시 보관", "file-text"], ["archive", "보관함", "archive"], ["trash", "휴지통", "trash"]];
+    const LABELS = ["결재", "정산", "채용"];
+
+    let mail = MAIL.map(m => ({ ...m, starred: false }));
+    let current = null;
+    let filter = "all";
+    let query = "";
+
+    const box = document.getElementById("ib-mail");
+    const list = document.getElementById("ib-list");
+    const body = document.getElementById("ib-body");
+    const tools = document.getElementById("ib-tools");
+    const read = document.getElementById("ib-read");
+    const filterEl = document.getElementById("ib-filter");
+    const searchWide = document.getElementById("ib-search");
+    const searchNarrow = document.getElementById("ib-search-narrow");
+    const find = document.getElementById("ib-find");
+    const findOpen = document.getElementById("ib-search-open");
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    /* 하루 안은 시:분, 그보다 오래되면 「12월 3일」 */
+    function when(t) { return now - t < DAY && new Date(t).getDate() === new Date(now).getDate() ? F.date(t, "time") : F.day(t); }
+    function unreadCount() { return mail.filter(m => m.unread).length; }
+    function visible() {
+      const q = query.trim();
+      return mail.filter(m => (filter === "all" || m.unread) && (!q || m.from.includes(q) || m.subject.includes(q)));
+    }
+    function narrow() { return getComputedStyle(document.getElementById("ib-back")).display !== "none"; }
+
+    /* 사이드바 두 벌(넓은 화면·서랍)을 같은 데이터로 그린다. 안 읽은 수는 데이터에서 센다 */
+    function drawFolders() {
+      const n = unreadCount();
+      const items = FOLDERS.map(f => `<li><a class="ui-sidebar__item" href="#"${f[0] === "inbox" ? ' aria-current="page"' : ""}><i class="ui-icon" data-icon="${f[2]}"${f[0] === "inbox" ? ' data-weight="fill"' : ""}></i><span class="ui-sidebar__label">${f[1]}</span>${f[0] === "inbox" && n ? `<span class="ui-sidebar__count">${n}</span>` : ""}</a></li>`).join("");
+      const labels = LABELS.map(l => `<li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="folder"></i><span class="ui-sidebar__label">${l}</span><span class="ui-sidebar__count">${mail.filter(m => m.label === l).length}</span></a></li>`).join("");
+      document.querySelectorAll("[data-folders]").forEach(ul => { ul.innerHTML = items; });
+      document.querySelectorAll("[data-labels]").forEach(ul => { ul.innerHTML = labels; });
+      document.getElementById("ib-unread-n").textContent = F.number(n);
+    }
+
+    function meta(m) {
+      return `${m.files.length ? '<i class="ui-icon" data-icon="paperclip" aria-label="첨부 있음"></i>' : ""}${m.unread ? '<span class="ui-status-dot ui-status-dot--key ui-status-dot--sm" role="img" aria-label="안 읽음"></span>' : ""}${when(m.at)}`;
+    }
+    function row(m) {
+      return `<div class="ui-list__row" role="option" aria-selected="${current === m.id}" tabindex="-1" data-value="${m.id}">`
+        + `<span class="ui-list__leading"><span class="ui-avatar" aria-hidden="true">${esc(m.from.slice(0, 1))}</span></span>`
+        + `<span class="ui-list__body"><span class="ui-list__title ui-list__title--truncate">${esc(m.from)}</span>`
+        + `<span class="ui-list__description ui-list__description--truncate">${esc(m.subject)}</span></span>`
+        + `<span class="ui-list__meta">${meta(m)}</span></div>`;
+    }
+    /* 목록은 거르기·찾기·보관처럼 보이는 메일 묶음이 바뀔 때만 다시 그린다. 메일을 열 때는 그 행만 고친다(포커스가 행에 남는다).
+       선택 목록의 Tab 정지점은 하나다: 고른 행, 없으면 첫 행 */
+    function drawList() {
+      const shown = visible();
+      list.innerHTML = shown.map(row).join("");
+      const stop = list.querySelector('[aria-selected="true"]') || list.querySelector('[role="option"]');
+      if (stop) stop.tabIndex = 0;
+      const empty = document.getElementById("ib-list-empty");
+      empty.hidden = shown.length > 0;
+      list.hidden = !shown.length;
+      if (!shown.length) empty.innerHTML = `<section class="ui-empty ui-empty--compact"><div class="ui-empty__mark"><i class="ui-icon" data-icon="tray"></i></div><h2 class="ui-empty__title">${query ? "찾는 메일이 없습니다" : filter === "unread" ? "안 읽은 메일이 없습니다" : "받은 메일이 없습니다"}</h2><p class="ui-empty__text">${query ? "보낸 사람 이름이나 제목의 다른 낱말로 찾아 보세요." : "새 메일이 오면 여기에 보입니다."}</p></section>`;
+      document.getElementById("ib-count").textContent = `${F.number(shown.length)}통`;
+    }
+    function refreshRow(m) {
+      const r = list.querySelector(`[data-value="${m.id}"]`);
+      if (!r) return;
+      r.querySelector(".ui-list__meta").innerHTML = meta(m);
+      list.querySelectorAll('[role="option"]').forEach(o => { o.setAttribute("aria-selected", String(o === r && current === m.id)); o.tabIndex = o === r ? 0 : -1; });
+    }
+
+    /* 별표는 눌림(aria-pressed)과 채운 별 아이콘으로 함께 보인다 */
+    function setStar(b, on) {
+      b.setAttribute("aria-pressed", String(on));
+      b.innerHTML = `<i class="ui-icon" data-icon="star"${on ? ' data-weight="fill"' : ""}></i>`;
+    }
+    /* 읽기 창의 이름은 연 메일의 제목이다. 메일이 없으면 「읽기 창」이고, 빈 상태 제목은 h1 바로 아래 단계인 h2 다 */
+    function drawRead() {
+      const m = mail.find(x => x.id === current);
+      tools.hidden = !m;
+      if (!m) {
+        read.removeAttribute("aria-labelledby");
+        body.innerHTML = `<div class="pv-empty"><section class="ui-empty ui-empty--compact"><div class="ui-empty__mark"><i class="ui-icon" data-icon="tray"></i></div><h2 class="ui-empty__title">고른 메일이 없습니다</h2><p class="ui-empty__text">왼쪽 목록에서 메일을 고르면 여기에 내용이 보입니다.</p></section></div>`;
+        return;
+      }
+      read.setAttribute("aria-labelledby", "ib-subject");
+      setStar(tools.querySelector('[data-act="star"]'), m.starred);
+      const files = m.files.length ? `<section class="ui-section" aria-labelledby="ib-files-t"><div class="ui-section__header"><h3 class="ui-section__title" id="ib-files-t">첨부 파일 <span class="ui-section__count">${m.files.length}</span></h3></div><ul class="ui-list ui-list--card ui-list--divided" data-bleed="off">${m.files.map(f => `<li><div class="ui-list__row"><span class="ui-list__leading"><i class="ui-icon" data-icon="file"></i></span><span class="ui-list__body"><span class="ui-list__title">${esc(f[0])}</span><span class="ui-list__description">${F.bytes(f[1])}</span></span><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="${esc(f[0])} 내려받기" data-download><i class="ui-icon" data-icon="download-simple"></i></button></div></li>`).join("")}</ul></section>` : "";
+      body.innerHTML = `<article class="pv-letter" data-density="regular">`
+        + `<header class="pv-letter__head"><h2 class="ui-heading ui-heading--2" id="ib-subject" tabindex="-1">${esc(m.subject)}</h2>`
+        + `<div class="pv-from"><span class="ui-avatar ui-avatar--lg" aria-hidden="true">${esc(m.from.slice(0, 1))}</span><span class="pv-from__who"><span class="ui-text ui-text--strong">${esc(m.from)}</span><span class="ui-text ui-text--sm ui-text--muted">${esc(m.addr)}</span></span><span class="ui-text ui-text--sm ui-text--muted">${F.date(m.at)}</span></div>`
+        + `${m.label ? `<div><span class="ui-tag">${esc(m.label)}</span></div>` : ""}</header>`
+        + `<div class="ui-prose">${m.body.map(p => `<p>${esc(p)}</p>`).join("")}</div>`
+        + files
+        + `<div class="ui-cluster ui-cluster--8"><button type="button" class="ui-btn ui-btn--secondary" data-reply="reply"><i class="ui-icon" data-icon="arrow-u-up-left"></i>답장</button><button type="button" class="ui-btn ui-btn--secondary" data-reply="forward"><i class="ui-icon" data-icon="arrow-u-up-right"></i>전달</button></div>`
+        + `</article>`;
+      body.scrollTop = 0;
+    }
+
+    /* 메일을 열면 읽음이 된다. 읽음으로 바꾸는 것은 사람이 그 메일을 화면에서 볼 때뿐이다 */
+    function open(id, focus) {
+      const m = mail.find(x => x.id === id);
+      if (!m) return;
+      current = id;
+      m.unread = false;
+      drawFolders(); refreshRow(m); drawRead();
+      box.setAttribute("data-view", "read");
+      if (focus && narrow()) document.getElementById("ib-subject").focus();
+    }
+    function focusRow(id) {
+      const r = list.querySelector(`[data-value="${id}"]`) || list.querySelector('[role="option"]');
+      if (!r) return;
+      list.querySelectorAll('[role="option"]').forEach(o => { o.tabIndex = o === r ? 0 : -1; });
+      r.focus();
+    }
+    function back() {
+      box.setAttribute("data-view", "list");
+      focusRow(current);
+    }
+
+    /* 보관·삭제는 목록에서 뺀다. 넓은 폭은 읽기 창이 보이므로 다음(더 오래된) 메일을 열어 읽음으로 바꾼다.
+       좁은 폭은 목록으로 돌아가고 다음 메일은 열지 않는다 — 보지 않은 메일을 읽음으로 바꾸지 않고, 포커스만 그 행에 둔다.
+       토스트의 「되돌리기」는 받은 시각 순서의 제자리에 넣는다(지운 때의 배열 위치가 아니라). 둘을 차례로 되돌려도 순서가 그대로다 */
+    function remove(kind) {
+      const gone = mail.find(x => x.id === current);
+      if (!gone) return;
+      mail = mail.filter(x => x !== gone);
+      const shown = visible();
+      const next = shown.find(x => x.at < gone.at) || shown[shown.length - 1];
+      if (narrow()) {
+        current = null;
+        drawFolders(); drawList(); drawRead();
+        box.setAttribute("data-view", "list");
+        if (next) focusRow(next.id);
+      } else {
+        current = null;
+        drawFolders(); drawList();
+        if (next) open(next.id, false); else drawRead();
+      }
+      Armatura.toast.show({ tone: "success", title: kind === "archive" ? "보관함으로 옮겼습니다" : "휴지통으로 옮겼습니다",
+        action: { label: "되돌리기", onClick: () => restore(gone) } });
+    }
+    function restore(gone) {
+      if (mail.some(x => x.id === gone.id)) return;
+      mail = mail.concat([gone]).sort((a, b) => b.at - a.at);
+      /* 되돌린 메일이 지금 거르기·찾기에 걸러지면(안 읽음 보기에서 읽은 메일을 되돌린 경우 등) 보이도록 「전체」로 돌리고 찾기를 비운다 */
+      if (!visible().includes(gone)) {
+        filter = "all";
+        Armatura.segmented.set(filterEl, "all");
+        setQuery("");
+      }
+      if (narrow()) {
+        drawFolders(); drawList();
+        focusRow(gone.id);
+      } else {
+        current = gone.id;
+        drawFolders(); drawList(); drawRead();
+      }
+    }
+
+    /* 찾기: 넓은 폭은 상단 막대의 검색 칸, 좁은 폭은 돋보기 단추가 여는 목록 칸의 찾기 줄이다. 두 칸은 같은 찾기 말을 나눠 쓴다 */
+    function setQuery(q) {
+      query = q;
+      if (searchWide.value !== q) searchWide.value = q;
+      if (searchNarrow.value !== q) searchNarrow.value = q;
+      drawList();
+    }
+    function setFind(on) {
+      find.hidden = !on;
+      findOpen.setAttribute("aria-expanded", String(on));
+      if (on) {
+        if (box.getAttribute("data-view") === "read") box.setAttribute("data-view", "list");
+        searchNarrow.focus();
+      } else {
+        if (query) setQuery("");
+        findOpen.focus();
+      }
+    }
+
+    list.addEventListener("ui-list:select", e => { open(e.detail.value, true); });
+    document.getElementById("ib-back").addEventListener("click", back);
+    tools.addEventListener("click", e => {
+      const b = e.target.closest("[data-act]");
+      const m = mail.find(x => x.id === current);
+      if (!b || !m) return;
+      const act = b.getAttribute("data-act");
+      if (act === "archive" || act === "trash") remove(act);
+      if (act === "unread") { m.unread = true; drawFolders(); refreshRow(m); Armatura.toast.show({ title: "안 읽음으로 표시했습니다" }); }
+      if (act === "star") { m.starred = !m.starred; setStar(b, m.starred); }
+    });
+    body.addEventListener("click", e => {
+      const r = e.target.closest("[data-reply]");
+      if (r) Armatura.toast.show({ title: r.getAttribute("data-reply") === "reply" ? "답장 쓰기 화면은 이 견본에 없습니다" : "전달 화면은 이 견본에 없습니다" });
+      if (e.target.closest("[data-download]")) Armatura.toast.show({ tone: "success", title: "내려받기를 시작했습니다" });
+    });
+    filterEl.addEventListener("ui-segmented:change", e => { filter = e.detail.value; drawList(); });
+    searchWide.addEventListener("input", e => { setQuery(e.target.value); });
+    searchNarrow.addEventListener("input", e => { setQuery(e.target.value); });
+    searchNarrow.addEventListener("keydown", e => { if (e.key === "Escape") { e.preventDefault(); setFind(false); } });
+    findOpen.addEventListener("click", () => { setFind(find.hidden); });
+    document.querySelectorAll("[data-compose]").forEach(b => b.addEventListener("click", () => { Armatura.toast.show({ title: "메일 쓰기 화면은 이 견본에 없습니다" }); }));
+
+    /* 처음: 넓은 폭은 맨 위 메일을 연 채로 시작한다(읽기 창에 보이므로 읽음). 좁은 폭은 목록 칸만 보이므로 아무 메일도 열지 않는다 */
+    drawFolders(); drawList();
+    if (narrow()) drawRead();
+    else { open(mail[0].id, false); box.setAttribute("data-view", "list"); }
+  }
+  if (window.Armatura && document.readyState !== "loading") start(); else window.addEventListener("DOMContentLoaded", start);
+})();
+</script>
+</body></html>

@@ -7,6 +7,7 @@
 //    영역은 상자 폭이 아니라 글자·그림·테두리가 실제로 그려진 범위로 잰다(폭 100% 상자 때문에 썸네일이 작아지지 않게).
 // 3) 영역을 16:10 으로 넓힌다. 위·왼쪽·오른쪽 끝에 걸린 글자와 작은 그림은 영역을 넓혀 들인다.
 //    아래 끝에 걸린 큰 글자·그림·타일은 영역 높이를 그 위에서 끊고, 걸린 입력 칸 묶음과 한 줄 글자는 숨긴다.
+//    화면 한 장짜리 미리보기(첫 줄 @dsCard 에 page, 템플릿)는 높이를 끊지 않는다(끊으면 폭이 줄어 오른쪽 끝이 잘린다).
 // 4) 440×275 JPEG 로 찍는다(밝음·어두움). 찍은 그림이 거의 한 색이면(빈 썸네일) 종료 코드 1이고,
 //    원래 파일을 덮어쓰지 않고 <이름>-<테마>.blank.jpg 로 쓴다. 끝에 걸려 잘린 것, 옆 끝에서 잘린 큰 상자,
 //    아무것도 그려지지 않은 칸이 많은 썸네일은 경고로 알린다(종료 코드는 그대로).
@@ -244,13 +245,14 @@ function contentBox(region) {
 
 // 영역 끝에 걸린 글자·작은 그림을 정리한다. 위·왼쪽·오른쪽은 영역을 넓혀 들이고, 그래도 위·아래 끝에 걸린 한 줄 글자는 숨긴다(hide).
 // 어두운 테마 쪽도 배치가 같으므로 찍는 쪽마다 같은 결과가 나온다. 돌려주는 값은 고친 영역 {x, y, w, h}, 숨긴 요소 수, 남은 잘림 수
-function settleEdges({ crop, layout, ratio, hide, overlay }) {
+function settleEdges({ crop, layout, ratio, hide, overlay, page }) {
   const shown = (el) => { const s = getComputedStyle(el); return s.display !== 'none' && s.visibility !== 'hidden'; };
   // 글자 줄, 작은 그림·조작 요소(높이 64px 이하), 바탕·테두리가 있는 작은 상자(배지·칩·타일, 100×360 이하).
   // 큰 상자(카드·표)는 잘려도 상자로 읽히므로 다루지 않는다
   const alpha = (c) => { const m = /rgba?\(([^)]+)\)/.exec(c); if (!m) return c === 'transparent' ? 0 : 1; const p = m[1].split(/[ ,/]+/).filter(Boolean); return p.length > 3 ? Number(p[3]) : 1; };
   const chip = (el, r) => {
-    if (r.height > 100 || r.width > 360) return false;
+    // 표 칸(바탕이 칠해진 선택 칸·고정 열)은 큰 상자인 표의 일부다. 작은 상자로 세면 이웃 행 칸마다 걸려 영역 높이를 한 행씩 계속 끊는다
+    if (r.height > 100 || r.width > 360 || el.matches('td, th, tr')) return false;
     const s = getComputedStyle(el);
     return alpha(s.backgroundColor) > 0 || ['Top', 'Right', 'Bottom', 'Left'].some((k) => parseFloat(s[`border${k}Width`]) > 0 && s[`border${k}Style`] !== 'none' && alpha(s[`border${k}Color`]) > 0);
   };
@@ -301,8 +303,10 @@ function settleEdges({ crop, layout, ratio, hide, overlay }) {
   const inCut = (p, set) => [...set].some((f) => f.contains(p.el));
   const LABEL = 'label, legend, .ui-field__label, .pv-cap, .pv-group';
   const h0 = w / ratio;
-  // 열린 겹침 층은 층 전체가 들어오게 잡았으므로 높이를 끊지 않는다
-  for (let round = 0; round < (overlay ? 0 : 3); round++) {
+  // 열린 겹침 층은 층 전체가 들어오게 잡았으므로 높이를 끊지 않는다.
+  // 화면 한 장짜리 미리보기(@dsCard … page, 템플릿)도 끊지 않는다: 화면 위쪽을 찍으면 아래 끝은 늘 내용 중간이고,
+  // 끊으면 폭이 같은 비율로 줄어 오른쪽 끝(주 단추·마지막 열)이 잘린다. 아래 끝에 걸린 한 줄 글자는 그대로 숨긴다
+  for (let round = 0; round < (overlay || page ? 0 : 3); round++) {
     const h = w / ratio;
     const fields = fieldCut();
     let line = Infinity;
@@ -415,6 +419,7 @@ for (const name of names) {
   const probe = await browser.newPage({ viewport: { width: LAYOUT, height: VIEW_H } });
   const openFail = await load(probe, name, 'light');
   const b = await probe.evaluate(contentBox, REGION[name] || null);
+  const isPage = /^<!--\s*@dsCard\b[^>]*\bpage\b/.test(await fs.readFile(path.join(root, 'components', name, 'preview.html'), 'utf8'));
   // 여는 부품이 열리지 않았거나(겹침 층이 없음) 예외 표의 요소가 없으면 실패로 센다
   if (openFail) problems.push(`${name}: ${openFail}`);
   else if (OPEN[name] && !b.overlay) problems.push(`${name}: 눌렀지만 열린 층(겹침 요소)이 없다 — OPEN 선택자를 확인한다`);
@@ -431,7 +436,7 @@ for (const name of names) {
   // 토스트는 화면 오른쪽 아래에 쌓이므로 그 모서리를 찍는다
   const toast = name === 'Toast';
   if (toast) { cw = 420; ch = cw / RATIO; cx = LAYOUT - cw; cy = VIEW_H - ch; }
-  const crop = toast ? { x: cx, y: cy, w: cw, h: ch } : await probe.evaluate(settleEdges, { crop: { x: cx, y: cy, w: cw }, layout: LAYOUT, ratio: RATIO, hide: false, overlay: !!b.overlay });
+  const crop = toast ? { x: cx, y: cy, w: cw, h: ch } : await probe.evaluate(settleEdges, { crop: { x: cx, y: cy, w: cw }, layout: LAYOUT, ratio: RATIO, hide: false, overlay: !!b.overlay, page: isPage });
   if (process.env.THUMB_DEBUG) console.log(name, JSON.stringify(b), JSON.stringify(crop));
   await probe.close();
   // 2) 찍는다. 배율은 영역 폭이 440px 이 되게 한다
@@ -440,7 +445,7 @@ for (const name of names) {
     const fail = await load(page, name, theme);
     if (fail) problems.push(`${name}-${theme}: ${fail}`);
     // 찍는 쪽에서 다시 정리한다. 배율이 달라 글자 폭이 조금 바뀌면 영역도 따라 넓어진다(그림은 toJpeg 가 440×275 로 맞춘다)
-    const done = toast ? { ...crop, cut: 0 } : await page.evaluate(settleEdges, { crop: { x: crop.x, y: crop.y, w: crop.w }, layout: LAYOUT, ratio: RATIO, hide: true, overlay: !!b.overlay });
+    const done = toast ? { ...crop, cut: 0 } : await page.evaluate(settleEdges, { crop: { x: crop.x, y: crop.y, w: crop.w }, layout: LAYOUT, ratio: RATIO, hide: true, overlay: !!b.overlay, page: isPage });
     if (process.env.THUMB_DEBUG) console.log(' ', theme, JSON.stringify(done));
     const png = await page.screenshot({ type: 'png', clip: { x: done.x, y: done.y, width: done.w, height: done.w / RATIO } });
     await page.close();

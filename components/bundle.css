@@ -1580,6 +1580,14 @@ a.ui-card { color: inherit; text-decoration: none; }
   }
   .ui-datatable:is([data-bulk="true"], [data-narrow-select]) .ui-table--stack > tbody > tr > .ui-table__select > .ui-check { display: grid; place-items: center; width: 44px; height: 44px; }
   .ui-datatable:is([data-bulk="true"], [data-narrow-select]) .ui-table--stack > tbody > tr > .ui-table__select .ui-check__box { margin-top: 0; }
+  /* 선택 칸이 나온 행은 1행 제목과 2행 이후(메타·block)가 같은 시작선에 선다. 선택 칸이 1행 앞에서 차지하는 폭(44 − 13 + 4 = 35)만큼
+     행 왼쪽 여백을 늘리고, 선택 칸은 그만큼 더 왼쪽으로 내어 제자리에 둔다.
+     늘리지 않으면 제목은 선택 칸 뒤에서, 메타는 행 여백선에서 시작해 한 행의 왼쪽 끝선이 둘로 갈린다 */
+  .ui-datatable:is([data-bulk="true"], [data-narrow-select]) .ui-table--stack > tbody > tr:has(> .ui-table__select) {
+    --_pick: calc(44px - 13px + var(--space-4));
+    padding-left: calc(var(--_row-px, var(--space-16)) + var(--_pick));
+  }
+  .ui-datatable:is([data-bulk="true"], [data-narrow-select]) .ui-table--stack > tbody > tr:has(> .ui-table__select) > .ui-table__select { margin-left: calc(-13px - var(--_pick)); }
 }
 
 .ui-datatable__count { font: var(--type-label); color: var(--text); }

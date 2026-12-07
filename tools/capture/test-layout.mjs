@@ -50,6 +50,16 @@ try {
   const mobile = await page.evaluate(auditLayout,{...tokens,heightOnly:true});
   assert(mobile.warnings.every(w=>w.category==='control-height'));
   assert.equal(mobile.checked.spacingElements,0);
+  // align-self 로 가운데를 일부러 벗어난 자식은 세로 중심 비교에서 빠진다. 가운데에 있어야 할 자식이 어긋나면 그대로 경고다
+  await page.setContent(`<style>body{margin:0;font:14px/20px Arial}.ui-list__row{display:flex;align-items:center;gap:8px;height:68px}.ui-list__body{display:grid}.ui-list__meta{align-self:flex-start;margin-top:12px}</style><div class="ui-list__row" id="selfstart"><span class="ui-list__body"><span>Title</span><span>Description</span></span><span class="ui-list__meta">09:42</span></div><div class="ui-list__row" id="offcenter"><span class="ui-list__body"><span>Title</span><span>Description</span></span><span class="ui-list__meta" style="align-self:auto;margin-top:24px">09:42</span></div>`);
+  const selfStart = (await page.evaluate(auditLayout, tokens)).warnings.filter(w=>w.category==='vertical-center');
+  assert(!selfStart.some(w=>w.selector==='#selfstart'), 'align-self:flex-start 자식은 견주지 않는다');
+  assert(selfStart.some(w=>w.selector==='#offcenter'), '가운데 정렬 자식이 어긋나면 경고다');
+  // 손가락 화면 높이(44px)는 390px 검사(heightOnly)에서만 눈금이다. 넓은 화면 검사에서는 여전히 경고다
+  assert(tokens.touchHeights.includes(44), 'tokens.json density.roles 의 touch 값(44px)을 읽는다');
+  await page.setContent(`<style>.ui-btn{height:44px;display:inline-flex;border:0}</style><button class="ui-btn" id="touch">Touch</button>`);
+  assert(!(await page.evaluate(auditLayout,{...tokens,heightOnly:true})).warnings.some(w=>w.selector==='#touch'), '390 검사에서 44px 단추는 경고가 아니다');
+  assert((await page.evaluate(auditLayout, tokens)).warnings.some(w=>w.category==='control-height'&&w.selector==='#touch'), '넓은 화면 검사에서 44px 단추는 경고다');
   // Composite wrappers still participate in the same toolbar row.
   await page.setContent(`<style>*{box-sizing:border-box}.ui-toolbar{display:flex;align-items:center;gap:8px}.ui-input{height:40px}.ui-btn{height:32px}</style><div class="ui-toolbar" id="nested"><div class="ui-input-wrap"><input class="ui-input"></div><div class="ui-button-group"><button class="ui-btn">Small</button></div></div>`);
   assert((await page.evaluate(auditLayout, tokens)).warnings.some(w=>w.category==='row-height'&&w.selector==='#nested'));
