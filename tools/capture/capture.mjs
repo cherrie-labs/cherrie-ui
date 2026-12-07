@@ -13,10 +13,12 @@ import { eagerImagesInit, loadImages } from './images.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const args = process.argv.slice(2), options = {};
 for (let i = 0; i < args.length; i++) {
-  if (args[i] === '--help') { console.log('node tools/capture/capture.mjs [--only A,B,Sample-*] [--out folder] [--compare previous-folder] [--widths 1200,700,390] [--jobs N] [--layout-strict] [--page-advisory]'); process.exit(0); }
+  if (args[i] === '--help') { console.log('node tools/capture/capture.mjs [--only A,B,Sample-*] [--changed [base]] [--out folder] [--compare previous-folder] [--widths 1200,700,390] [--jobs N] [--layout-strict] [--page-advisory]'); process.exit(0); }
   if (args[i] === '--layout-strict') { options.layoutStrict = true; continue; }
   // 쪽 단위 검사의 관문 아홉은 샘플 사이트에서 기본 실패다. --page-advisory 는 경고로만 남긴다(옮기는 중인 사이트를 볼 때)
   if (args[i] === '--page-advisory') { options.pageAdvisory = true; continue; }
+  // --changed [기준]: 기준(기본 origin/main)과 견줘 바뀐 파일(커밋 안 된 변경 포함)이 닿는 화면만 찍는다
+  if (args[i] === '--changed') { options.changed = args[i + 1] && !args[i + 1].startsWith('--') ? args[++i] : 'origin/main'; continue; }
   if (!['--only', '--out', '--compare', '--widths', '--jobs'].includes(args[i]) || !args[i + 1] || args[i + 1].startsWith('--')) throw new Error('알 수 없거나 값이 없는 옵션: ' + args[i]);
   options[args[i].slice(2)] = args[++i];
 }
@@ -50,6 +52,17 @@ try {
   }
 } catch (error) { if (error.code !== 'ENOENT') throw error; }
 available.push(...samples.keys());
+// --changed: 바뀐 파일 → 찍을 화면. 공용 값(토큰·핵심 스크립트·검사기)이 바뀌면 전체, 아니면 닿는 것만
+if (options.changed) {
+  if (options.only) throw new Error('--changed 와 --only 는 함께 쓰지 않습니다.');
+  const { selectChanged } = await import('./changed.mjs');
+  const picked = await selectChanged({ root, base: options.changed, components: available.filter(n => !samples.has(n)), samples });
+  console.log(`--changed ${options.changed}: 바뀐 파일 ${picked.files.length}개 → ${picked.all ? '전체(' + picked.reason + ')' : '화면 ' + picked.names.length + '개'}`);
+  if (!picked.all) {
+    if (!picked.names.length) { console.log('찍을 화면이 없습니다.'); process.exit(0); }
+    options.only = picked.names.join(',');
+  }
+}
 // --only accepts exact names and a trailing * as a prefix match (Sample-*).
 const names = options.only ? [...new Set(options.only.split(',').map(n => n.trim()).filter(Boolean).flatMap(n => n.endsWith('*') ? available.filter(a => a.startsWith(n.slice(0, -1))) : [n]))] : available;
 if (!names.length || names.some(n => !available.includes(n))) throw new Error('컴포넌트·샘플 이름을 확인하세요: ' + (options.only || names.join(',')));

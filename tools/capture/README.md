@@ -9,7 +9,20 @@ node tools/capture/capture.mjs --only Dialog,DataTable,Cover --out out/capture/s
 node tools/capture/capture.mjs --only 'Sample-*' --out out/capture/sample-site
 node tools/capture/capture.mjs --compare out/capture/sample --out out/capture/next
 node tools/capture/capture.mjs --only Card,Table --widths 1440,1200 --out out/capture/wide
+node tools/capture/capture.mjs --changed --out out/capture/changed   # origin/main 과 견줘 바뀐 파일이 닿는 화면만
 ```
+
+**바뀐 것만 찍기(`--changed [기준]`).** 기준(기본 `origin/main`)과의 차이와 커밋 안 된 변경을 모아 찍을 화면을 고른다(`changed.mjs`). 병합 전 확인은 이것으로 하고, 인자 없는 전체 캡처는 토큰을 바꿨거나 여러 단계를 합친 뒤 한 번 돌린다.
+
+| 바뀐 파일 | 찍는 화면 |
+| --- | --- |
+| `tokens.css`·`tokens.json`·토큰 생성 스크립트, `src/js/00-core.js`, 검사기(`audit`·`capture`·`layout-tokens`·`images`) | 전체 |
+| `components/<이름>/…` | 그 부품 미리보기 |
+| `src/css/<이름>.css`, `src/js/NN-<이름>.js` | 마크업(샘플은 사이트 스크립트 포함)에 `ui-<이름>`이 나오는 부품 미리보기와 샘플 쪽 |
+| `examples/sample-site/<사이트>/…` | 그 사이트 쪽 전부(`shared/`·포털 파일은 샘플 전부) |
+| 만든 파일(`components/bundle.*`, `dist/`, 문서 사이트 `data.js`·`component-docs.js`, 썸네일, `01-icons.js`) | 없음(원천 변경을 따라온다) |
+
+`tools/capture/test-changed.mjs`가 이 규칙을 시험한다.
 
 `components/*/preview.html` 전체(Cover 포함)와 샘플 모음의 상태 목록(포털은 `examples/sample-site/capture.json`, 사이트는 `examples/sample-site/<사이트>/capture.json`)을 밝음·어두움 × 1200·700·390px로 찍는다. 폭은 `--widths`로 바꾼다. 동시에 찍는 쪽 수는 기본이 코어 수에서 넷을 뺀 값(2~8)이고 `--jobs N`으로 바꾼다. 12코어에서 156장으로 잰 값은 4개 106초, 8개 56~57초, 12개 45~339초, 16개 72초다. 8을 넘기면 빨라지지 않고, 남는 CPU가 0%까지 떨어져 같은 컴퓨터의 다른 작업이 느려졌다. 700px는 사이드바가 서랍으로 접히고 쪽 여백이 16으로 모이지만 600px 미만 규칙(44px 조작 요소, 화면 끝까지 붙는 표·목록)은 아직 걸리지 않는 폭이다. 원본의 스타일·스크립트·CDN·본문 속성을 보존한 임시 페이지에 `tokens.css`, `components/bundle.css`, `components/bundle.js`를 넣는다. 이 파일들은 미리 빌드돼 있어야 한다. 원본은 수정하지 않고 임시 페이지는 실행 뒤 지운다. 공용 빌드 파일 세 개는 실행 시작 때 복사해 고정하고 SHA-256을 `report.resources`에 남긴다. 다른 작업자의 재빌드가 한 회차의 중간부터 섞이지 않게 하기 위해서다.
 
