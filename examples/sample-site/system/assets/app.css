@@ -117,7 +117,7 @@
     .app-theme-pick { order: -1; display: block; position: sticky; top: var(--bar); z-index: var(--z-sticky); padding-block: var(--space-8); background: var(--bg); }
   }
   /* 견본 화면 위 줄: 폭 고르기 · 지금 보이는 배치 설명 */
-  .app-theme-bar { justify-content: space-between; }
+  .app-theme-bar { align-items: flex-start; }
   /* 브랜드 열 단계 띠: 카드 안 설명 아래 한 줄(원시 팔레트 띠와 같은 모양, 높이만 낮춘다) */
   .app-theme-ramp { margin-block-start: var(--space-4); }
   .app-theme-ramp .app-ramp__chip { block-size: var(--space-12); }
