@@ -194,14 +194,18 @@
     return sub(`${esc(g.label)} ${count(list.length)}`, `${strip}${more}`);
   }
   /* 600px 미만 감싸개 폭에서 접는 절(색 쪽의 새 토큰 카드와 README 두 절).
-     절 머리(h2·개수)는 늘 보이고, 그 아래 전부(출처 줄 포함)를 Accordion 하나에 옮겨 접는다. 머리 글자는 출처 파일과 든 것의 개수다.
+     기준은 화면 폭이 아니라 본문(#view) 폭이다. 역할 표가 두 줄 목록 행으로 바뀌는 기준(ui-table-stack 컨테이너 600)과 같아,
+     사이드가 보이는 768~999px 화면(본문 464~596px)과 600~631px 화면에서도 접힌다.
+     절 머리(h2·개수)는 늘 보이고, 그 아래 전부(출처 줄 포함)를 Accordion 하나에 옮겨 접는다. 머리 글자는 출처 파일과 화면에 보이는 카드·목록 항목·표의 개수다.
      600px 이상이면 접지 않은 원래 DOM 그대로다.
-     접힌 내용 안의 표는 Accordion 내용 칸(overflow: hidden)에 잘리지 않게 끝까지 붙이지 않는다(data-bleed="off") */
+     접힌 내용 안의 표는 Accordion 내용 칸(overflow: hidden)에 잘리지 않게 끝까지 붙이지 않는다(data-bleed="off").
+     그래서 펼친 접힘 안의 표는 쪽 여백 안의 테두리 상자이고, 접지 않은 역할 표(화면 끝까지 붙는 띠)와 끝선이 다르다. 의도다 — 표가 접힘 안에 있다는 것이 보인다 */
   const FOLD_BELOW = 600;
   function foldLabel(source, nodes) {
     const n = sel => nodes.reduce((k, el) => k + el.querySelectorAll(sel).length + (el.matches(sel) ? 1 : 0), 0);
     const parts = [];
-    const cards = n("article.ui-card"), items = n(".ui-prose > ul > li, .ui-prose > ol > li"), tables = n("table.app-doc-table");
+    /* 화면에 보이는 단위 그대로 센다: 겹친 목록의 항목과 카드 안 견본 표도 하나씩이다 */
+    const cards = n("article.ui-card"), items = n(".ui-prose li"), tables = n("table");
     if (cards) parts.push(`카드 ${cards}장`);
     if (items) parts.push(`항목 ${items}개`);
     if (tables) parts.push(`표 ${tables}개`);
@@ -226,15 +230,38 @@
     [...acc.querySelector(".ui-accordion__content > .ui-stack").children].forEach(el => sec.insertBefore(el, acc));
     acc.remove();
   }
-  /* 주소의 #id 가 접힌 절의 제목(h2)이나 접힌 내용 안을 가리키면 그 절을 펼친다. 펼쳤으면 true */
+  /* 주소의 #id 가 접힌 절의 제목(h2)이나 접힌 내용 안을 가리키면 그 접힘(Accordion)을 펼치고 돌려준다. 접힘과 상관없으면 null.
+     Chrome 은 주소 이동 때 접힌 details 를 먼저 열기도 하므로, 이미 열려 있어도 접힘을 돌려줘 다시 굴리게 한다 */
   function revealFolded(hit) {
     /* 내용 안의 부품 견본에 절(section)이 있을 수 있어, 제목은 절 머리의 h2 일 때만 그 절의 접힘을 찾는다 */
     const head = hit.matches(".ui-section__title") && hit.closest(".ui-section__header");
     const acc = hit.closest("[data-fold]") || (head && head.parentElement.querySelector(":scope > [data-fold]"));
     const details = acc && acc.querySelector("details");
-    if (!details || details.open) return false;
+    if (!details) return null;
     details.open = true;
-    return true;
+    return acc;
+  }
+  /* 펼친 접힘 안의 대상으로 창을 굴린다. 기준은 브라우저의 #id 이동과 같다: 창의 scroll-padding-top(앱 틀의 위 막대 + 16) + 대상의 scroll-margin-top.
+     scrollIntoView 는 Accordion 내용 칸(overflow: hidden)까지 굴려 내용이 밀리므로 쓰지 않고, 밀린 내용 칸은 0 으로 되돌린다.
+     Accordion 이 높이를 펴는 동안(--duration-fast) 쪽 길이가 자라 끝 쪽 대상이 덜 굴려지므로, 펴는 시간이 지날 때까지 프레임마다 다시 맞춘다.
+     그 사이 사용자가 휠·터치·키로 움직이면 멈춘다 */
+  const SETTLE_MS = 450;
+  function jumpTo(hit) {
+    const se = document.scrollingElement || document.documentElement;
+    const t0 = performance.now();
+    let stop = false;
+    const cancel = () => { stop = true; };
+    const opts = { once: true, passive: true };
+    ["wheel", "touchstart", "keydown"].forEach(t => window.addEventListener(t, cancel, opts));
+    const step = () => {
+      if (stop || !hit.isConnected) return;
+      for (let el = hit.parentElement; el; el = el.parentElement) if (el.matches(".ui-accordion__inner") && el.scrollTop) el.scrollTop = 0;
+      const off = (parseFloat(getComputedStyle(se).scrollPaddingTop) || 0) + (parseFloat(getComputedStyle(hit).scrollMarginTop) || 0);
+      window.scrollTo({ top: window.scrollY + hit.getBoundingClientRect().top - off, behavior: "instant" });
+      if (performance.now() - t0 < SETTLE_MS) requestAnimationFrame(step);
+      else ["wheel", "touchstart", "keydown"].forEach(t => window.removeEventListener(t, cancel, opts));
+    };
+    requestAnimationFrame(step);
   }
   let colorListeners = null;
   function color(data, view) {
@@ -309,16 +336,19 @@
       try { target = decodeURIComponent(location.hash.replace(/^#/, "")); } catch (err) { return; }
       const hit = target && view.querySelector(`#${CSS.escape(target)}`);
       if (!hit) return;
-      /* 펼친 뒤 다시 간다. scrollIntoView 는 Accordion 내용 칸(overflow: hidden)까지 굴려 내용이 밀리므로 쪽만 굴린다 */
-      if (revealFolded(hit)) requestAnimationFrame(() => {
-        const top = hit.getBoundingClientRect().top - (parseFloat(getComputedStyle(hit).scrollMarginTop) || 0);
-        (document.scrollingElement || document.documentElement).scrollTop += top;
-      });
+      /* 접힌 절이면 펼친 뒤 그 자리로 다시 간다(jumpTo) */
+      if (revealFolded(hit)) jumpTo(hit);
       const btn = hit.closest("tr") && hit.closest("tr").querySelector(".ui-table__expand");
       if (btn) { setOpen(btn, true); syncAll(); }
     };
     openFromHash();
     window.addEventListener("hashchange", openFromHash, { signal });
+    /* 주소와 같은 #id 로 가는 링크(목차 등)를 다시 누르면 hashchange 가 없다. 사용자가 그 사이 접은 절도 다시 펼치도록 브라우저 이동 뒤에 같은 일을 한다 */
+    document.addEventListener("click", e => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a || e.defaultPrevented || a.hash !== location.hash) return;
+      requestAnimationFrame(openFromHash);
+    }, { signal });
   }
 
   /* ── 글자 ── */
