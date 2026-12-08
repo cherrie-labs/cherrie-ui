@@ -33,7 +33,7 @@
    목록은 build.py(samples.py)가 examples/sample-site/ 의 사이트 폴더(capture.json 이 있는 폴더)를 읽어 만든다.
    이름·분야·주로 보는 것은 examples/sample-site/README.md 「사이트」 표, 아이콘·한 줄 설명·부품은 그 폴더 capture.json 의 "site",
    쪽은 폴더의 *.html, 상태는 capture.json 의 쿼리·앵커가 붙은 경로다.
-   썸네일은 tools/capture/sample-thumbs.mjs 가 미리 찍은 그림(사이트 첫 화면 1200×750)이라 늦게 불러오는 회색 칸이 없다.
+   썸네일은 tools/capture/sample-thumbs.mjs 가 미리 찍은 그림(사이트 첫 화면 1200×750, 카드 880×550 · 설명 화면 2040×1275)이라 늦게 불러오는 회색 칸이 없다.
    제목 차례: 목록은 쪽 h1(샘플 사이트) → 카드 h2(사이트 이름) · 점검 순서 h2. 설명은 쪽 h1(사이트 이름) → 절 h2 */
 SystemApp.boot((data, view) => {
   const esc = SystemApp.esc, inline = SystemApp.inline, code = SystemApp.code, F = Armatura.format;
@@ -109,7 +109,7 @@ SystemApp.boot((data, view) => {
       ? `<ul class="ui-list ui-list--divided">${x.states.map(s => `<li><a class="ui-list__row" href="${esc(siteHref(x, s.path))}"><span class="ui-list__body"><span class="ui-list__title">${esc(s.note || s.path)}</span><span class="ui-list__description">${esc(titleOf[s.file] || s.file)} · <code class="ui-code">${esc(s.path)}</code></span></span></a></li>`).join("")}</ul>`
       : `<p class="ui-text ui-text--muted">주소로 여는 상태가 없다.</p>`;
     view.innerHTML = head
-      + `<div class="ui-aspect app-sample__shot" style="--_ratio: 16 / 10">${SystemApp.sampleThumb(x).replace('alt=""', `alt="${esc(x.name)} 첫 화면(1200px)"`)}</div>`
+      + `<div class="ui-aspect app-sample__shot" style="--_ratio: 16 / 10">${SystemApp.sampleThumb(x, true).replace('alt=""', `alt="${esc(x.name)} 첫 화면(1200px)"`)}</div>`
       + section("t-focus", "무엇을 보나", `${inline(x.focus)}. 주로 쓰는 부품은 아래와 같다.`, parts)
       + section("t-pages", "쪽", `사이트 폴더의 HTML ${F.number(x.pages.length)}개다. 서버 없이 파일로 열린다.`, pages)
       + section("t-states", "상태", `주소로 여는 어려운 상태다. 캡처 검사가 이 목록(${code(`${x.dir}/capture.json`)})을 찍는다.`, states);

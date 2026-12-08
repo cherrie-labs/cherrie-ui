@@ -7,7 +7,7 @@ build.py 를 다시 돌리면 샘플 쪽 카드·왼쪽 탐색·검색에 나타
   - 쪽: 폴더의 *.html 을 capture.json 에 처음 나오는 차례로(capture.json 에 없는 쪽은 뒤에 이름순). 쪽 이름은 <title> 의 「 — 」 앞
   - 상태: capture.json 의 경로 가운데 쿼리(?)나 앵커(#)가 붙은 것과 그 note
   - 밀도: index.html 의 <html data-density>(없으면 regular)
-  - 썸네일: assets/sample-thumbs/<폴더>-light.jpg · -dark.jpg(tools/capture/sample-thumbs.mjs 가 찍는다)
+  - 썸네일: assets/sample-thumbs/<폴더>-<테마>.jpg(카드 880×550) · <폴더>-<테마>-large.jpg(설명 화면 2040×1275). tools/capture/sample-thumbs.mjs 가 찍는다
 표 행·"site" 가 빠졌으면 멈춘다 — 샘플 쪽에서 이름이나 설명이 빈 카드가 된다."""
 import json
 import re
@@ -69,7 +69,7 @@ def site(d, row):
         "icon": meta["icon"], "desc": meta["desc"], "parts": meta["parts"],
         "density": density_of(d / "index.html"),
         "pages": pages, "states": states,
-        "thumb": all((THUMBS / f"{d.name}-{t}.jpg").exists() for t in ("light", "dark")),
+        "thumb": all((THUMBS / f"{d.name}-{t}{z}.jpg").exists() for t in ("light", "dark") for z in ("", "-large")),
     }
 
 
