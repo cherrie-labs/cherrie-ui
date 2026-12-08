@@ -54,7 +54,8 @@ jobs:
           fi
           # 태그가 없으면 gh 가 --target 커밋에 태그를 단다. 있으면(지난 실행이 태그만 달고 멈춤) 그 태그를 쓴다
           gh release create "$TAG" --target "$GITHUB_SHA" --title "$TAG" --generate-notes \
-            "$RUNNER_TEMP/stamp/dist/armatura.css" "$RUNNER_TEMP/stamp/dist/armatura.js"
+            "$RUNNER_TEMP/stamp/dist/armatura.css" "$RUNNER_TEMP/stamp/dist/armatura.js" \
+            "$RUNNER_TEMP/stamp/dist/armatura.min.css" "$RUNNER_TEMP/stamp/dist/armatura.min.js"
 
   pages:
     needs: release

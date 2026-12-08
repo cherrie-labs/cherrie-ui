@@ -68,6 +68,31 @@
   const NATIVE = ["", "한", "두", "세", "네", "다섯", "여섯", "일곱", "여덟", "아홉", "열", "열한", "열두", "열세", "열네", "열다섯", "열여섯", "열일곱", "열여덟", "열아홉", "스무"];
   function countWord(n) { return NATIVE[n] || String(n); }
 
+  /* 묶음 주소 코드(부품 상세 「이 부품만 불러오기」, 시작하기 「쓰는 부품만 불러오기」).
+     위 한 줄에 받는 크기(파일마다 잰 brotli 합, 추정), 그 아래 <link>·<script> 줄을 CodeBlock(복사 단추) 하나에 두고,
+     맨 아래 한 줄에 든 아이콘과 빠진 아이콘을 더하는 길을 적는다(부품의 아이콘은 미리보기에 나온 것뿐이라 다른 아이콘은 빈 <i> 로 남는다).
+     자료는 assets/parts-data.js(window.SystemParts)다. 모든 쪽이 받는 data.js 에 넣지 않으려고 이 두 쪽만 parts-data.js·parts-url.js 를 부른다.
+     판이 없는 사본(로컬·file://)은 전체 압축판 주소를 보이고, 판이 있으면 받았을 크기를 함께 적는다.
+     icons: 부품 미리보기 밖에서 더 쓰는 아이콘 이름. iconHelp: 아이콘 줄 끝에 붙일 안내 HTML(쪽마다 더하는 길이 다르다) */
+  const kb = n => `${(n / 1024).toFixed(1)}KB`;
+  function partsCode(names, icons, iconHelp) {
+    const P = window.ArmaturaParts, D = window.SystemParts;
+    icons = icons || [];
+    const u = P.urls(names, D, SITE_VERSION, icons);
+    const pinned = u.pinned ? u : P.urls(names, D, "v0.0.0", icons);
+    const full = D.size[D.full.css] + D.size[D.full.js], got = pinned.br.css + pinned.br.js;
+    const pct = Math.max(1, Math.round(got / full * 100));
+    /* 결정에 쓰는 숫자(받는 크기)를 코드 위에 둔다. 판이 없는 사본은 코드가 전체 압축판 주소라 그 사실을 같은 줄에 적는다 */
+    const size = `받는 크기 ${kb(got)}(CSS ${kb(pinned.br.css)} · JS ${kb(pinned.br.js)}, brotli 추정). 전체 압축판 ${kb(full)}의 ${pct}%다.` +
+      (u.pinned ? "" : " 판이 없는 사본이라 아래 주소는 전체 압축판이다. 공개 사이트에서는 판을 고정한 묶음 주소가 나온다.");
+    const inIcons = P.resolve(names, D, icons).js.filter(p => p.startsWith("icons/")).map(p => p.slice(6, -7));
+    const iconLine = (inIcons.length ? `든 아이콘 ${inIcons.length}개: ${inIcons.map(n => `\`${n}\``).join(" · ")}. ` : "든 아이콘이 없다. ") +
+      "여기 없는 아이콘(`data-icon`)을 쓰면 그 아이콘은 그려지지 않고 콘솔에 「Armatura: 없는 아이콘」 경고만 남는다.";
+    return `<div class="ui-stack ui-stack--item" data-parts-code><p class="ui-text ui-text--sm" data-parts-size>${esc(size)}</p>` +
+      `<figure class="ui-code-block ui-code-block--wrap" data-ui="code-block" data-lang="html" data-max-height="200"><pre><code>${esc(P.html(u).join("\n"))}</code></pre></figure>` +
+      `<p class="ui-text ui-text--sm ui-text--muted" data-parts-icons>${inline(iconLine)}${iconHelp ? ` ${iconHelp}` : ""}</p></div>`;
+  }
+
   function emptyState(o) {
     return `<section class="ui-empty${o.tone ? ` ui-empty--${o.tone}` : ""}${o.compact ? " ui-empty--compact" : ""}"${o.tone === "danger" ? ' role="alert"' : ""}><div class="ui-empty__mark"><i class="ui-icon" data-icon="${o.icon}"></i></div><h2 class="ui-empty__title">${esc(o.title)}</h2>${o.text ? `<p class="ui-empty__text">${esc(o.text)}</p>` : ""}${o.action ? `<div class="ui-empty__actions">${o.action}</div>` : ""}</section>`;
   }
@@ -652,6 +677,8 @@
 
   window.SystemApp = {
     theme, usageLine, thumb, templateThumb, sampleThumb, countWord, scenario, params, esc, inline, meta, dotList, code, emptyState, boot, byName,
+    /* 배포 때 찍힌 판(v0.1.N). 로컬 사본은 자리표시 그대로라 묶음 주소 대신 전체 압축판 주소를 보인다(parts-url.js) */
+    version: SITE_VERSION, partsCode,
     setTheme,
     frame: { refresh: refreshToc, order: () => ORDER.slice(), href, componentHref, sampleHref, section: () => SECTION }
   };

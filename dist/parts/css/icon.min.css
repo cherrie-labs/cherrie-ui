@@ -1,0 +1,1 @@
+@layer armatura{.ui-icon{display:inline-block;flex:none;width:var(--icon-md);height:var(--icon-md);vertical-align:middle}.ui-icon--sm{width:var(--icon-sm);height:var(--icon-sm)}.ui-icon--lg{width:var(--icon-lg);height:var(--icon-lg)}.ui-icon--muted{color:var(--text-3)}i.ui-icon[data-icon]{font-style:normal}}

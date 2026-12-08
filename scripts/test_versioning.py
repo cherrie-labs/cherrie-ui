@@ -78,7 +78,7 @@ def test_next():
         check(run_next(repo)[0] == 1, "VERSION 없음을 받아들였다")
 
 
-STAMP_FILES = ["dist/armatura.css", "dist/armatura.js", "llms.txt", "examples/sample-site/system/llms.txt",
+STAMP_FILES = ["dist/armatura.css", "dist/armatura.js", "dist/armatura.min.css", "dist/armatura.min.js", "llms.txt", "examples/sample-site/system/llms.txt",
                "examples/sample-site/system/agents/index.md", "examples/sample-site/system/assets/app.js"]
 
 
@@ -98,7 +98,7 @@ def test_committed_placeholders():
         check((ROOT / rel).read_text().count(v.DEV_LINE) == 1, f"{rel} 에 판 줄(DEV_LINE)이 하나가 아니다")
     framed = [f for f in (ROOT / "examples/sample-site/system").glob("*.html") if 'data-shell="frame"' in f.read_text()]
     check(framed and all(v.DEV_HTML in f.read_text() for f in framed), "겉 틀이 있는 쪽 가운데 위 막대 판 자리가 없는 쪽이 있다")
-    for rel in ("dist/armatura.css", "dist/armatura.js"):
+    for rel in ("dist/armatura.css", "dist/armatura.js", "dist/armatura.min.css", "dist/armatura.min.js"):
         check("/* Armatura @v" not in (ROOT / rel).read_text()[:500], f"{rel} 에 판 머리가 커밋돼 있다")
     # app.js 의 판 링크 마크업이 versioning.version_link 와 같다(정적 뼈대와 그린 뒤가 같은 자리에 선다)
     m = re.search(r"\? `(<a class=\"ui-btn ui-btn--text ui-btn--sm app-top-version\".*?</a>)`", app)
@@ -116,6 +116,9 @@ def test_stamp():
         check(css.startswith("/* Armatura @v0.1.12 (e2f1db7e09b3) — https://github.com/yjun1806/armatura/releases/tag/v0.1.12 */\n"), "CSS 첫 줄 판 머리")
         js = (site / "dist/armatura.js").read_text().split("\n")
         check(js[0].startswith("/* @ds-bundle") and js[1].startswith("/* Armatura @v0.1.12 "), "JS 는 @ds-bundle 다음 줄에 판 머리")
+        for rel in ("dist/armatura.min.css", "dist/armatura.min.js"):
+            t = (site / rel).read_text()
+            check(t.startswith("/* Armatura @v0.1.12 (e2f1db7e09b3) ") and t.split("\n", 1)[1] == (ROOT / rel).read_text(), f"{rel}: 첫 줄 판 머리, 나머지는 그대로")
         # check_spacing.py 가 판을 찍은 배포본도 복사해 온 Armatura 파일로 알아본다
         import check_spacing as cs
         check(bool(cs.ARMATURA_MARK.match(css.split("\n")[0])), "check_spacing 이 판 머리를 Armatura 파일로 못 알아본다")

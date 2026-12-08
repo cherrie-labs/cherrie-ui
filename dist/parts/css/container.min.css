@@ -1,0 +1,1 @@
+@layer armatura{.ui-container{width:100%;padding-inline:max(var(--page-gutter),calc((100% - var(--content-max)) / 2));min-width:0}.ui-container--prose{--content-max: var(--measure)}.ui-container--fluid{--content-max: 100%}.ui-app-shell__main .ui-container{padding-inline:0}.ui-app-shell__main .ui-container--prose{max-width:var(--measure)}}

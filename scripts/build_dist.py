@@ -4,12 +4,18 @@
   python3 scripts/build_dist.py --pick Button,DataTable -o <폴더>   # 고른 컴포넌트와 그 의존만 담은 최소 묶음
 
 전체 묶음: dist/armatura.css(tokens.css + bundle.css), dist/armatura.js(bundle.js).
+압축판: dist/armatura.min.css·armatura.min.js(주석·빈칸을 걷은 같은 내용).
+부품별 압축 파일: dist/parts/(tokens.min.css, css/<원천>.min.css, js/<원천>.min.js, icons/<아이콘>.min.js)와
+  그 차례·크기·부품별 의존을 담은 dist/parts.json. 묶음 주소는 scripts/parts.py 가 이 파일에서 만든다.
+  압축은 tools/capture 의 esbuild(개발 의존, npm ci --prefix tools/capture)가 한다(minify.mjs).
 최소 묶음: <폴더>/armatura.css · armatura.js · USED.md(무엇이 왜 들어갔는지).
 두 묶음 모두 규칙 요약 파일 AGENTS.armatura.md(scripts/build_rules.py)를 함께 쓴다.
 의존은 미리보기 마크업에서 찾는다 — 쓰는 ui- 클래스가 정의된 CSS, data-ui 행동을 등록하는 JS, data-icon 아이콘."""
 import argparse
 import json
 import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -215,6 +221,82 @@ def manifest():
     return out
 
 
+PARTS = "dist/parts/"
+MINIFY = ROOT / "tools" / "capture" / "minify.mjs"
+ICON_RUNTIME = "01-icons.js"
+# 부품별 아이콘 파일은 아이콘 하나에 하나다. 실행 파일(js/01-icons.min.js)보다 먼저 와서 이 자리에 모아 둔다
+ICON_DATA = "(Armatura.iconData||(Armatura.iconData={}))[NAME]=DATA;\n"
+PARTS_NOTE = ("scripts/build_dist.py 가 만든다. 묶음 주소 규칙은 scripts/parts.py 머리 설명에 있고, 문서 사이트의 assets/parts-url.js 가 같은 규칙으로 이 파일을 읽는다. "
+              "size 는 파일마다 잰 brotli(품질 11) 바이트다.")
+# jsDelivr combine 한 주소의 글자 상한. 8,192자 안팎에서 414 를 돌려주어(2026-12-08 실측) 판 번호가 몇 자리 늘어도 남게 잡는다
+URL_LIMIT = 8000
+
+
+def minify(items):
+    """[(종류, 글)] → [{"text", "raw", "gzip", "br"}]. measure=True 인 항목은 압축하지 않고 크기만 잰다"""
+    if not (ROOT / "tools/capture/node_modules/esbuild").exists():
+        sys.exit("esbuild 가 없다. npm ci --prefix tools/capture 로 개발 의존을 설치한다(tools/capture/README.md)")
+    payload = [{"kind": k, "text": t, "measureOnly": m} for k, t, m in items]
+    r = subprocess.run(["node", str(MINIFY)], input=json.dumps(payload, ensure_ascii=False), capture_output=True, text=True)
+    if r.returncode:
+        sys.exit("minify.mjs 실패:\n" + r.stderr)
+    return json.loads(r.stdout)
+
+
+def icon_runtime():
+    """01-icons.js 의 실행 부분만. 아이콘 자료는 Armatura.iconData 에 먼저 모인 것을 쓴다"""
+    return ICON_TEMPLATE.replace("__DATA__", "Armatura.iconData || (Armatura.iconData = {})")
+
+
+def icon_part(name):
+    data = {w: inner((VENDOR / w / f"{name}.svg").read_text()) for w in WEIGHTS}
+    return ICON_DATA.replace("NAME", json.dumps(name)).replace("DATA", json.dumps(data, ensure_ascii=False, separators=(",", ":")))
+
+
+def build_parts(out, man, full_css, full_js):
+    """압축판 두 파일과 dist/parts/ 를 쓰고 parts.json 을 돌려준다. 크기 표에 쓸 원본·압축판 크기도 함께"""
+    css_files = sorted(p.name for p in (SRC / "css").glob("*.css"))
+    js_files = sorted(p.name for p in (SRC / "js").glob("*.js"))
+    icons = sorted(p.stem for p in (VENDOR / "regular").glob("*.svg"))
+    jobs = [("full.css", "css", full_css, False), ("full.js", "js", full_js, False),
+            ("raw.css", "css", full_css, True), ("raw.js", "js", full_js, True),
+            ("tokens.min.css", "css", (ROOT / "tokens.css").read_text(), False)]
+    jobs += [(f"css/{f[:-4]}.min.css", "css", "@layer armatura {\n" + (SRC / "css" / f).read_text() + "\n}\n", False) for f in css_files]
+    jobs += [(f"js/{f[:-3]}.min.js", "js", icon_runtime() if f == ICON_RUNTIME else (SRC / "js" / f).read_text(), False) for f in js_files]
+    jobs += [(f"icons/{n}.min.js", "js", icon_part(n), False) for n in icons]
+    done = dict(zip([j[0] for j in jobs], minify([(k, t, m) for _, k, t, m in jobs])))
+    (out / "armatura.min.css").write_text(done["full.css"]["text"])
+    (out / "armatura.min.js").write_text(done["full.js"]["text"])
+    parts = out / "parts"
+    if parts.exists():
+        shutil.rmtree(parts)  # 지운 원천의 파일이 남지 않게 늘 새로 쓴다
+    size = {"dist/armatura.min.css": done["full.css"]["br"], "dist/armatura.min.js": done["full.js"]["br"]}
+    for rel, r in done.items():
+        if "/" not in rel and rel != "tokens.min.css":
+            continue
+        (parts / rel).parent.mkdir(parents=True, exist_ok=True)
+        (parts / rel).write_text(r["text"])
+        size[PARTS + rel] = r["br"]
+    data = {
+        "note": PARTS_NOTE,
+        "repo": "yjun1806/armatura",
+        "cdn": "https://cdn.jsdelivr.net/combine/",
+        "pages": "https://yjun1806.github.io/armatura/",
+        "dir": PARTS,
+        "limit": URL_LIMIT,
+        "tokens": "tokens.min.css",
+        "always": {"css": list(ALWAYS_CSS), "js": list(ALWAYS_JS)},
+        "iconRuntime": ICON_RUNTIME,
+        "full": {"css": "dist/armatura.min.css", "js": "dist/armatura.min.js"},
+        "order": {"css": css_files, "js": js_files},
+        "size": size,
+        "components": man,
+    }
+    (out / "parts.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
+    table = {k: {"raw": done[k]["raw"], "gzip": done[k]["gzip"], "br": done[k]["br"]} for k in ("raw.css", "raw.js", "full.css", "full.js")}
+    return data, table
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pick")
@@ -249,8 +331,13 @@ def main():
     (out / "armatura.css").write_text(full)
     (out / "armatura.js").write_text((COMP / "bundle.js").read_text())
     (out / "components.json").write_text(json.dumps(man, ensure_ascii=False, indent=2) + "\n")
+    data, t = build_parts(out, man, full, (COMP / "bundle.js").read_text())
     build_rules.write(out)
+    kb = lambda n: f"{n / 1024:.0f}KB"
     print(f"썼다: {out}/armatura.css · armatura.js · components.json · {build_rules.NAME} ({len(man)}개 컴포넌트)")
+    print(f"압축판: CSS {kb(t['raw.css']['raw'])} → {kb(t['full.css']['raw'])}(brotli {kb(t['raw.css']['br'])} → {kb(t['full.css']['br'])}), "
+          f"JS {kb(t['raw.js']['raw'])} → {kb(t['full.js']['raw'])}(brotli {kb(t['raw.js']['br'])} → {kb(t['full.js']['br'])}), "
+          f"부품별 파일 {len(data['size']) - 2}개(dist/parts/)")
 
 
 if __name__ == "__main__":

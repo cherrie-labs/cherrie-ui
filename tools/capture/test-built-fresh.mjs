@@ -11,8 +11,8 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const BUILT = [
   'components/bundle.css', 'components/bundle.js',
-  'dist/armatura.css', 'dist/armatura.js', 'dist/components.json', 'dist/AGENTS.armatura.md',
-  'examples/sample-site/system/assets/data.js', 'examples/sample-site/system/assets/component-docs.js', 'examples/sample-site/system/assets/playground-data.js', 'examples/sample-site/system/assets/playground-assets.js'
+  'dist/armatura.css', 'dist/armatura.js', 'dist/armatura.min.css', 'dist/armatura.min.js', 'dist/components.json', 'dist/parts.json', 'dist/AGENTS.armatura.md',
+  'examples/sample-site/system/assets/data.js', 'examples/sample-site/system/assets/component-docs.js', 'examples/sample-site/system/assets/playground-data.js', 'examples/sample-site/system/assets/playground-assets.js', 'examples/sample-site/system/assets/parts-data.js'
 ];
 const BUILDS = ['scripts/build_bundle.py', 'scripts/build_dist.py', 'examples/sample-site/system/build.py'];
 // 문서 사이트 쪽 HTML 의 겉 틀 뼈대(build.py 의 shell.py 가 다시 쓴다). 컴포넌트를 더하고 빌드를 빠뜨리면 정적 탐색이 낡는다
@@ -27,6 +27,10 @@ for (const d of (await fs.readdir(path.join(root, 'examples/sample-site'), { wit
 BUILT.push('index.html', 'examples/sample-site/index.html');
 // 에이전트용 짝 문서(agents/**/*.md)·llms.txt 둘·루트 AGENTS.md 와 skills/armatura/SKILL.md 의 주소 규칙 표(build.py 의 agents.py 가 쓴다).
 // 컴포넌트를 더하거나 README 를 고치고 빌드를 빠뜨리면 에이전트가 낡은 마크업을 옮긴다. 짝 문서는 빌드가 새로 만들거나 지운 파일도 잡도록 목록을 견준다
+// 부품별 압축 파일(dist/parts/**). build_dist.py 가 폴더째 새로 쓰므로 지운 원천의 파일도 목록 비교로 잡는다
+const partFiles = async () => (await fs.readdir(path.join(root, 'dist/parts'), { recursive: true })).filter(f => /\.(css|js)$/.test(f)).map(f => `dist/parts/${f.split(path.sep).join('/')}`).sort();
+const partsBefore = await partFiles();
+BUILT.push(...partsBefore);
 const agentFiles = async () => (await fs.readdir(path.join(root, SYS, 'agents'), { recursive: true })).filter(f => f.endsWith('.md')).map(f => `${SYS}/agents/${f.split(path.sep).join('/')}`).sort();
 const agentsBefore = await agentFiles();
 BUILT.push(...agentsBefore, 'llms.txt', `${SYS}/llms.txt`, 'AGENTS.md', 'skills/armatura/SKILL.md');
@@ -40,16 +44,17 @@ const before = await read();
 assert.deepEqual(stale(before, { ...before }), [], '같은 내용인데 다르다고 했다');
 assert.deepEqual(stale(before, { ...before, 'examples/sample-site/system/assets/data.js': before['examples/sample-site/system/assets/data.js'] + ' ' }), ['examples/sample-site/system/assets/data.js'], '한 글자 차이를 못 잡았다');
 
-let after, agentsAfter;
+let after, agentsAfter, partsAfter;
 try {
   for (const b of BUILDS) execFileSync('python3', [path.join(root, b)], { cwd: root, stdio: 'pipe' });
   after = await read();
   agentsAfter = await agentFiles();
+  partsAfter = await partFiles();
 } finally {
   for (const f of BUILT) if (before[f] !== null) await fs.writeFile(path.join(root, f), before[f]);
   // 빌드가 새로 만든 짝 문서는 지워 작업 폴더를 그대로 둔다
-  for (const f of agentsAfter || []) if (!agentsBefore.includes(f)) await fs.rm(path.join(root, f));
+  for (const f of [...(agentsAfter || []), ...(partsAfter || [])]) if (!agentsBefore.includes(f) && !partsBefore.includes(f)) await fs.rm(path.join(root, f));
 }
-const changed = [...stale(before, after), ...(agentsAfter || []).filter(f => !agentsBefore.includes(f))];
+const changed = [...stale(before, after), ...(agentsAfter || []).filter(f => !agentsBefore.includes(f)), ...(partsAfter || []).filter(f => !partsBefore.includes(f))];
 assert.deepEqual(changed, [], `만든 파일이 소스보다 낡았다. python3 ${BUILDS.join(' && python3 ')} 를 돌리고 함께 커밋한다`);
 console.log(`test-built-fresh: 만든 파일 ${BUILT.length}개가 소스와 맞음, 비교 시험 둘 통과`);

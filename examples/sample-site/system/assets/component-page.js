@@ -1,7 +1,8 @@
 /* 컴포넌트 상세 쪽(component.html?name=<이름>)의 본문.
    모든 부품이 같은 차례의 표준 절을 쓴다. 글은 build.py(component_doc.py)가 만든 window.SystemComponentDocs 에서만 온다.
    원천에 없는 절은 그리지 않는다(「개요」·「샘플에서 쓴 곳」만 늘 있다).
-     개요 → 언제 쓰나 → 구성 요소(템플릿은 「구성」) → 변형과 상태 → 해야 할 것과 하지 말 것 → 접근성과 키보드 → 휴대폰 모양 → 코드
+     개요 → 언제 쓰나 → 구성 요소(템플릿은 「구성」) → 변형과 상태 → 해야 할 것과 하지 말 것 → 접근성과 키보드 → 휴대폰 모양
+     → 이 부품만 불러오기(템플릿은 「이 템플릿만 불러오기」) → 코드
      → 클래스·속성·이벤트·토큰 → 관련 부품 → 샘플에서 쓴 곳
    표준 절에 잇지 못한 README 절(Chart 「색」, AppShell 「머리 막대」 …)은 쪽 끝에 몰지 않고 「변형과 상태」 바로 뒤에 README 절 이름 그대로 하나씩 둔다.
    README 「행동」 가운데 키·접근성 문장을 뺀 나머지와 「움직임」은 그 뒤 「행동과 움직임」 절이다. 옛 주소 #s-more 는 그 첫 절로 간다.
@@ -266,6 +267,14 @@
       /* 휴대폰 모양 */
       add("s-mobile", "휴대폰 모양",
         `${example({ src: preview, title: `${title} 미리보기 · 390px`, width: "390" })}${doc.narrow.length ? prose(blocks(doc.narrow)) : ""}`);
+
+      /* 이 부품만 불러오기: 이 부품(템플릿)이 쓰는 압축 파일만 이은 묶음 주소 두 줄(parts-url.js, 규칙은 scripts/parts.py 와 같다) */
+      if (window.ArmaturaParts && window.SystemParts && window.SystemParts.components[c.name]) {
+        const iconHelp = `다른 아이콘을 쓰면 <a class="ui-link" href="${esc(S.frame.href("getting-started.html#u-pick"))}">시작하기</a>에서 아이콘을 함께 고르거나, ` +
+          `JS 주소의 ${S.code("js/01-icons.min.js")} 바로 앞에 ${S.code("icons/<이름>.min.js")} 항목을 같은 꼴로 더한다.`;
+        add("s-load", tpl ? "이 템플릿만 불러오기" : "이 부품만 불러오기", S.partsCode([c.name], [], iconHelp),
+          `이 ${tpl ? "템플릿" : "부품"}이 쓰는 압축 파일만 jsDelivr가 한 주소로 이어 보낸다. 부품을 여럿 쓰면 <a class="ui-link" href="${esc(S.frame.href("getting-started.html#u-pick"))}">시작하기</a>에서 함께 고른다.`);
+      }
 
       /* 코드 */
       if (doc.code.length || doc.codeNotes.length || doc.consumer.length) {

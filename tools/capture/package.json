@@ -2,5 +2,10 @@
   "name": "armatura-capture",
   "private": true,
   "type": "module",
-  "dependencies": { "playwright-core": "1.56.1" }
+  "dependencies": {
+    "playwright-core": "1.56.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
 }

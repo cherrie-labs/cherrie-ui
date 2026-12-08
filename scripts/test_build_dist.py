@@ -18,7 +18,12 @@ def run(*args):
 
 
 def dist_fingerprint():
-    return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(bd.DIST.glob("*"))} if bd.DIST.exists() else None
+    return {str(p.relative_to(bd.DIST)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(bd.DIST.rglob("*")) if p.is_file()} if bd.DIST.exists() else None
+
+
+def tree(folder):
+    """폴더 아래 파일 전부 → {상대 경로: 바이트}"""
+    return {str(p.relative_to(folder)): p.read_bytes() for p in sorted(Path(folder).rglob("*")) if p.is_file()}
 
 
 class PickTest(unittest.TestCase):
@@ -124,8 +129,10 @@ class FreshTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             run("-o", d)
             # AGENTS.armatura.md 는 USING.md·docs/ 에서 만든다. 원천만 고치고 다시 만들지 않으면 여기서 걸린다
-            for name in ("armatura.css", "armatura.js", "components.json", "AGENTS.armatura.md"):
+            for name in ("armatura.css", "armatura.js", "armatura.min.css", "armatura.min.js", "components.json", "parts.json", "AGENTS.armatura.md"):
                 self.assertEqual((bd.DIST / name).read_bytes(), (Path(d) / name).read_bytes(), f"dist/{name} 가 새로 묶은 결과와 다르다")
+            # 부품별 압축 파일: 지운 원천의 파일이 남거나 새 원천의 파일이 빠지지 않았는지 목록째 견준다
+            self.assertEqual(tree(bd.DIST / "parts"), tree(Path(d) / "parts"), "dist/parts/ 가 새로 만든 결과와 다르다")
 
 
 class OutTest(unittest.TestCase):
@@ -133,7 +140,7 @@ class OutTest(unittest.TestCase):
         before = dist_fingerprint()
         with tempfile.TemporaryDirectory() as d:
             run("-o", d)
-            self.assertEqual({p.name for p in Path(d).iterdir()}, {"armatura.css", "armatura.js", "components.json", "AGENTS.armatura.md"})
+            self.assertEqual({p.name for p in Path(d).iterdir()}, {"armatura.css", "armatura.js", "armatura.min.css", "armatura.min.js", "components.json", "parts.json", "parts", "AGENTS.armatura.md"})
         self.assertEqual(before, dist_fingerprint(), "저장소 dist/ 가 바뀌었다")
 
 

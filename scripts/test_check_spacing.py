@@ -208,6 +208,9 @@ class ProductFrameworks(unittest.TestCase):
         # 머리를 떼고 이름도 바꾼 tokens.css 는 @layer armatura { 블록으로 알아본다
         bare = (cs.ROOT / "tokens.css").read_text(encoding="utf-8").split("\n", 1)[1]
         (assets / "theme.css").write_text("/* 우리 테마 */\n" + bare, encoding="utf-8")
+        # 묶음 주소(jsDelivr combine)로 받은 스크립트는 jsDelivr 머리의 원래 파일 목록으로 알아본다
+        (assets / "kit.js").write_text("/**\n * Combined by jsDelivr.\n * Original files:\n * - /gh/yjun1806/armatura@0.1.3/dist/parts/js/00-core.min.js\n */\n"
+                                       "const s={padding:'35px'};el.style.padding='13px';", encoding="utf-8")
         # 제품 CSS 는 층 순서 선언(@layer armatura, product;)이 있어도 센다
         write(app, {"src/app.css": "@layer armatura, product;\n@layer product {\n  .app-x { padding: 35px; }\n}\n",
                     "src/kit.css": "/* MIT */\n/* Armatura @abc1234 */\n:root { --gap-section: 32px; }"})

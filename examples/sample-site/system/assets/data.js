@@ -18446,30 +18446,38 @@ window.SystemData = {
       {
        "t": "h",
        "level": 3,
-       "text": "2. 필요한 만큼 고른다",
+       "text": "2. 쓰는 부품만 받는다",
        "id": "u-2-2"
       },
       {
        "t": "p",
-       "text": "`dist/components.json`에 컴포넌트마다 필요한 CSS·JS·아이콘이 적혀 있다. 미리보기에서 `<!-- pv-demo -->`로 감싼 시연용 조작부(OverflowList의 너비 막대 등)는 의존에 넣지 않는다. 다른 부품 안에서만 꾸미는 규칙(`.ui-chat__actions .ui-btn`, `body.ui-root:has(> .ui-page, > .ui-page-shell)`)도 의존으로 세지 않는다. 쪽 틀(`ui-page`)을 쓰는 화면이면 `Page`를 함께 고른다."
+       "text": "문서 사이트 부품 상세의 「이 부품만 불러오기」(템플릿은 「이 템플릿만 불러오기」)에 그 부품의 `<link>`·`<script>` 두 줄이 있다. 부품을 여럿 쓰면 시작하기 쪽 「쓰는 부품만 불러오기」 칸에서 함께 골라 한 묶음으로 받는다. 두 줄은 판을 고정한 jsDelivr 묶음 주소(`cdn.jsdelivr.net/combine/…`)다. 부품이 쓰는 토큰·CSS 원천 파일·스크립트·아이콘의 압축 파일(`dist/parts/`)만 jsDelivr가 차례대로 이어 보낸다. Button 하나면 받는 크기가 약 11KB(brotli)로, 전체 압축판 158KB의 7%다."
+      },
+      {
+       "t": "p",
+       "text": "부품마다 드는 파일은 `dist/parts.json`의 `components`(`dist/components.json`과 같다)에 있다. 미리보기에서 `<!-- pv-demo -->`로 감싼 시연용 조작부(OverflowList의 너비 막대 등)는 의존에 넣지 않는다. 다른 부품 안에서만 꾸미는 규칙(`.ui-chat__actions .ui-btn`, `body.ui-root:has(> .ui-page, > .ui-page-shell)`)도 의존으로 세지 않는다. 쪽 틀(`ui-page`)을 쓰는 화면이면 `Page`를 함께 고른다."
+      },
+      {
+       "t": "p",
+       "text": "**아이콘은 따로 더한다.** 부품에 드는 아이콘은 그 부품 미리보기에 나온 것뿐이다(Button은 `magnifying-glass`·`plus`·`trash`). 제품 마크업이 다른 아이콘(`data-icon=\"arrow-right\"`)을 쓰면 시작하기 쪽 「쓰는 부품만 불러오기」의 「더 쓸 아이콘」 칸에서 고른다. 주소를 손으로 고치려면 JS 묶음 주소의 `js/01-icons.min.js` 항목 바로 앞에 `gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/arrow-right.min.js`를 쉼표로 더한다. 더하지 않으면 그 아이콘은 빈 `<i>`로 남고, 콘솔에는 오류가 아닌 경고(`Armatura: 없는 아이콘 arrow-right …`)만 찍힌다. 저장소에서는 `python3 scripts/parts.py Button --icons arrow-right --tag v0.1.<N>`이 같은 주소를 만든다."
+      },
+      {
+       "t": "p",
+       "text": "**전체 파일:** 시험하거나 여러 부품을 넓게 쓸 때는 합본을 부른다. 압축판 `armatura.min.css`(토큰 포함)·`armatura.min.js`가 기본이고, 주석이 있는 원본은 `.min`을 뺀 이름이다. npm 꾸러미는 내지 않는다. 판은 `v0.1.<N>`이고, PR이 병합될 때마다 N이 하나씩 오른다. 판 목록과 판마다 바뀐 내용은 <https://github.com/yjun1806/armatura/releases>에 있다."
+      },
+      {
+       "t": "code",
+       "lang": "text",
+       "text": "https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.1.<N>/dist/armatura.min.css\nhttps://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.1.<N>/dist/armatura.min.js"
+      },
+      {
+       "t": "p",
+       "text": "파일로 넣으려면 그 판의 릴리스 파일을 받는다. 아래 명령은 가장 새 판을 `TAG`에 담고 압축판 두 파일을 받는다. 다른 판에 고정하려면 `TAG=` 뒤에 그 판(`v0.1.12` 꼴)을 직접 넣는다. 묶음 주소도 `curl -fsSL '<주소>' -o armatura.css`처럼 받아 넣을 수 있다."
       },
       {
        "t": "code",
        "lang": "bash",
-       "text": "python3 scripts/build_dist.py --pick AppShell,DataTable,Dialog,FormLayout -o /tmp/armatura-kit"
-      },
-      {
-       "t": "p",
-       "text": "고른 컴포넌트와 그 의존만 담은 `armatura.css`·`armatura.js`·`USED.md`가 나온다. 전부 필요하면 `python3 scripts/build_dist.py` 뒤 `dist/armatura.css`·`dist/armatura.js`를 쓴다."
-      },
-      {
-       "t": "p",
-       "text": "**공개 주소에서 받기:** 원본을 복제하지 않고 전부를 쓸 때는 판을 하나 골라 그 판의 합본 두 파일을 받는다. npm 꾸러미는 내지 않는다. 판은 `v0.1.<N>`이고, PR이 병합될 때마다 N이 하나씩 오른다. 판 목록과 판마다 바뀐 내용은 <https://github.com/yjun1806/armatura/releases>에 있다. 아래 명령은 가장 새 판을 `TAG`에 담고, 그 판의 릴리스 파일 두 개를 받는다. 다른 판에 고정하려면 `TAG=` 뒤에 그 판(`v0.1.12` 꼴)을 직접 넣는다."
-      },
-      {
-       "t": "code",
-       "lang": "bash",
-       "text": "TAG=$(git ls-remote --tags --refs --sort=-version:refname https://github.com/yjun1806/armatura.git 'v[0-9]*' | head -1 | sed 's#.*refs/tags/##')\n: \"${TAG:?판 태그가 아직 없다}\"\nmkdir -p vendor/armatura && cd vendor/armatura\ncurl -fsSLO \"https://github.com/yjun1806/armatura/releases/download/$TAG/armatura.css\"\ncurl -fsSLO \"https://github.com/yjun1806/armatura/releases/download/$TAG/armatura.js\"\nhead -1 armatura.css   # /* Armatura @v0.1.<N> (<커밋>) — 릴리스 주소 */"
+       "text": "TAG=$(git ls-remote --tags --refs --sort=-version:refname https://github.com/yjun1806/armatura.git 'v[0-9]*' | head -1 | sed 's#.*refs/tags/##')\n: \"${TAG:?판 태그가 아직 없다}\"\nmkdir -p vendor/armatura && cd vendor/armatura\ncurl -fsSL -o armatura.css \"https://github.com/yjun1806/armatura/releases/download/$TAG/armatura.min.css\"\ncurl -fsSL -o armatura.js \"https://github.com/yjun1806/armatura/releases/download/$TAG/armatura.min.js\"\nhead -1 armatura.css   # /* Armatura @v0.1.<N> (<커밋>) — 릴리스 주소 */"
       },
       {
        "t": "ol",
@@ -18496,7 +18504,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "제품 쪽 `<link>`·`<script>`는 넣은 파일을 부른다. 파일을 넣지 않고 부르려면 판을 고정한 jsDelivr 주소를 쓴다. 공개 Pages 주소는 제품 화면에서 부르지 않는다 — PR이 병합될 때마다 바뀐다."
+           "text": "제품 쪽 `<link>`·`<script>`는 넣은 파일이나 판을 고정한 jsDelivr 주소를 부른다. 공개 Pages 주소(`https://yjun1806.github.io/armatura/dist/…`)는 PR이 병합될 때마다 바뀌므로 시험에만 쓴다."
           }
          ],
          "num": 3
@@ -18504,35 +18512,17 @@ window.SystemData = {
        ]
       },
       {
-       "t": "code",
-       "lang": "text",
-       "text": "https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.1.<N>/dist/armatura.css\nhttps://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.1.<N>/dist/armatura.js"
-      },
-      {
        "t": "p",
        "text": "jsDelivr 주소는 그 태그의 저장소 파일을 그대로 내보내므로 판 머리 줄이 없다. 판 머리가 있는 파일은 릴리스 파일과 Pages 주소다."
       },
       {
        "t": "p",
-       "text": "GitHub Pages는 지금 `main`의 두 파일을 아래 주소로 내보낸다. 시험에만 쓴다. 첫 줄 판 머리가 그 사본의 판과 커밋이다."
+       "text": "견본 테마는 `dist/` 밖, 저장소 맨 위 `themes/`에 있다. 아래 주소의 `<id>`에 테마 이름(`ink`·`forest`·`plum`)을 넣고, Armatura CSS 줄 뒤에 둔다."
       },
       {
        "t": "code",
        "lang": "text",
-       "text": "https://yjun1806.github.io/armatura/dist/armatura.css\nhttps://yjun1806.github.io/armatura/dist/armatura.js"
-      },
-      {
-       "t": "p",
-       "text": "견본 테마는 `dist/` 밖, 저장소 맨 위 `themes/`에 있다. 아래 주소의 `<id>`에 테마 이름(`ink`·`forest`·`plum`)을 넣는다. 첫 줄이 판 고정 주소, 둘째 줄이 Pages 주소다."
-      },
-      {
-       "t": "code",
-       "lang": "text",
-       "text": "https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.1.<N>/themes/<id>.css\nhttps://yjun1806.github.io/armatura/themes/<id>.css"
-      },
-      {
-       "t": "p",
-       "text": "고른 컴포넌트만 담은 묶음(`--pick`)은 공개 주소에 없다. 원본을 복제해 위 `build_dist.py --pick` 명령으로 만든다."
+       "text": "https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.1.<N>/themes/<id>.css"
       },
       {
        "t": "h",
@@ -18838,7 +18828,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "복사해 온 Armatura 파일은 보지 않는다. 이름이 `armatura.css`·`armatura.js`이거나, 첫 세 줄에 원본 머리(`/* Armatura @v0.1.<N> …`, 예전 꼴 `/* Armatura @<sha> */`, `/* Armatura — …`, `/* @ds-bundle`)가 있거나, CSS가 `@layer armatura {` 블록을 여는 파일이다. 그래서 `tokens.css`·`bundle.css`를 따로 복사했거나 `armatura.min.css`처럼 이름을 바꿔도 빠진다."
+           "text": "복사해 온 Armatura 파일은 보지 않는다. 이름이 `armatura.css`·`armatura.js`이거나, 첫 세 줄에 원본 머리(`/* Armatura @v0.1.<N> …`, 예전 꼴 `/* Armatura @<sha> */`, `/* Armatura — …`, `/* @ds-bundle`)가 있거나, 묶음 주소로 받아 jsDelivr 머리(`Combined by jsDelivr.`)에 이 저장소 파일이 적혔거나, CSS가 `@layer armatura {` 블록을 여는 파일이다. 그래서 `tokens.css`·`bundle.css`를 따로 복사했거나 `armatura.min.css`처럼 이름을 바꿔도 빠진다."
           }
          ]
         },
@@ -18886,7 +18876,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "위 2단계로 쓰는 컴포넌트만 고른 최소 묶음을 만든다. 크기를 줄이기 위해서다."
+           "text": "위 2단계의 묶음 주소 두 줄을 `curl -fsSL '<주소>'`로 받는다. 쓰는 부품만 담아 크기가 작다. 아티팩트에서는 jsDelivr의 GitHub 경로를 불러올 수 없어 주소를 그대로 걸지 않는다."
           }
          ],
          "num": 1
@@ -18895,7 +18885,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "페이지 맨 위 `<style>`에 `armatura.css`를 통째로, 맨 아래 `<script>`에 `armatura.js`를 통째로 넣는다. 제품 스타일은 그 뒤 `<style>`에 `@layer product`로. 견본 테마(`themes/<id>.css`)를 쓰면 `armatura.css` 뒤에 별도 `<style>`로 넣고, 테마의 `@import` 줄을 그 `<style>` 맨 위에 둔다(`themes/README.md` 「쓰는 법」)."
+           "text": "페이지 맨 위 `<style>`에 받은 CSS를 통째로, 맨 아래 `<script>`에 받은 스크립트를 통째로 넣는다. 제품 스타일은 그 뒤 `<style>`에 `@layer product`로. 견본 테마(`themes/<id>.css`)를 쓰면 `armatura.css` 뒤에 별도 `<style>`로 넣고, 테마의 `@import` 줄을 그 `<style>` 맨 위에 둔다(`themes/README.md` 「쓰는 법」)."
           }
          ],
          "num": 2

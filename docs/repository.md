@@ -10,7 +10,7 @@
 | `themes/` | 견본 테마 세 벌의 원천 `themes.json`과 덮어쓰기 CSS(`<id>.css`, `tokens.css` 다음에 불러온다) |
 | `src/css`·`src/js` | 컴포넌트 원본. 컴포넌트마다 한 파일이고, `build_bundle.py`가 이 파일들을 묶어 `components/bundle.*`를 만든다 |
 | `components/` | 컴포넌트별 문서·미리보기와 합본 `bundle.css`·`bundle.js` |
-| `dist/` | 한 파일 합본과 컴포넌트 목록 `components.json`, 가져다 쓰는 프로젝트에 두는 규칙 요약 파일 `AGENTS.armatura.md` |
+| `dist/` | 한 파일 합본과 압축판(`armatura.min.*`), 부품별 압축 파일 `parts/`와 묶음 주소 자료 `parts.json`, 컴포넌트 목록 `components.json`, 가져다 쓰는 프로젝트에 두는 규칙 요약 파일 `AGENTS.armatura.md`. 파일과 크기는 `dist/README.md` |
 | `patterns.md`·`copy.md` | 반복 문제의 해법, 표준 문구 |
 | `docs/brand/` | Armatura 상징 SVG·PNG와 쓰는 법(`docs/brand/README.md`) |
 | `docs/layout.md`·`examples/layouts/` | 배치 구조(원시 블록 다섯, 쌓임 설계, 옮기기 단계)와 영역 틀·폭 선 조립 예시 아홉 개 |
@@ -23,14 +23,15 @@
 ```bash
 python3 scripts/build_tokens.py     # tokens.json → tokens.css, themes/themes.json → themes/*.css
 python3 scripts/build_bundle.py     # src → components/bundle.*, 전체 목록
-python3 scripts/build_dist.py       # dist/ 합본과 규칙 요약 파일
+python3 scripts/build_dist.py       # dist/ 합본·압축판·부품별 압축 파일과 규칙 요약 파일(esbuild: npm ci --prefix tools/capture)
+python3 scripts/parts.py Button,Dialog --tag v0.1.12   # 고른 부품의 jsDelivr 묶음 주소 두 줄
 python3 scripts/build_rules.py --check   # dist/AGENTS.armatura.md 가 docs/·USING.md 와 맞는지
 python3 scripts/check_contrast.py   # 글자·바탕 대비 검사
 python3 scripts/brand.py "#E64885"  # 대표색 하나로 brand 열 단계 만들기
 python3 scripts/test_versioning.py # 판 셈(임시 git 저장소)과 판 찍기 시험
 ```
 
-만든 파일(`tokens.css` · `components/bundle.*` · `components/Catalog/preview.html` · `dist/` · `examples/sample-site/system/assets/data.js`·`component-docs.js`, README 의 `count:` 표식 안 숫자)은 손으로 고치지 않는다. 브랜치를 합칠 때 이 파일들이 충돌하면 원본(`src/` · `components/*/README.md`·`preview.html` · `tokens.json`)만 풀고, main 위에서 위 명령과 `python3 examples/sample-site/system/build.py`를 다시 돌려 만든다.
+만든 파일(`tokens.css` · `components/bundle.*` · `components/Catalog/preview.html` · `dist/`(`dist/README.md` 빼고) · `examples/sample-site/system/assets/data.js`·`component-docs.js`, README 의 `count:` 표식 안 숫자)은 손으로 고치지 않는다. 브랜치를 합칠 때 이 파일들이 충돌하면 원본(`src/` · `components/*/README.md`·`preview.html` · `tokens.json`)만 풀고, main 위에서 위 명령과 `python3 examples/sample-site/system/build.py`를 다시 돌려 만든다.
 
 ## 컴포넌트 폴더
 

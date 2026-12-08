@@ -395,3 +395,8 @@
   .app-pg__stage[data-width="390"] .app-pg__screen { box-shadow: 0 0 0 1px var(--border); }
   @container app-pg (min-width: 960px) { .app-pg__editor, .app-pg__stage { block-size: calc(var(--space-64) * 10); } }
 }
+
+/* 묶음 주소 코드(「이 부품만 불러오기」·「쓰는 부품만 불러오기」): 긴 주소가 하이픈 자리에서 먼저 끊겨 「-」만 한 줄에 남지 않게,
+   글자 어디서나 끊어 줄을 끝까지 채운다. 글 토큰(hljs)을 덩어리(inline-block)로 두면 주소 하나가 통째로 다음 줄로 밀리므로 줄 안에 흘린다 */
+[data-parts-code] .ui-code-block__line { word-break: break-all; }
+[data-parts-code] .ui-code-block__line [class^="hljs-"] { display: inline; }

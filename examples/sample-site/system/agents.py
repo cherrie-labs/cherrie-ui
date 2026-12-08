@@ -32,6 +32,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 from versioning import DEV_LINE, RELEASES, REPO, read_version  # noqa: E402
+import parts  # noqa: E402  묶음 주소 규칙(scripts/parts.py). 문서 사이트의 assets/parts-url.js 와 같은 규칙이다
 
 MINOR = read_version(ROOT)  # VERSION 파일의 주·부 판(0.1)
 SYS = "examples/sample-site/system"
@@ -96,14 +97,40 @@ def pinned(repo_rel, tag=f"v{MINOR}.<N>"):
 
 # 「불러올 파일」 머리 설명. 공개 주소는 main 을 따라 바뀌고, 판 고정 주소는 태그 하나에 묶인다
 LOAD_NOTE = [
-    "시험에는 공개 주소를 바로 부른다. 공개 주소는 저장소 `main`을 내보내므로 PR이 병합될 때마다 바뀐다. "
+    "전체 파일은 시험하거나 여러 부품을 넓게 쓸 때 부른다. 공개 주소는 저장소 `main`을 내보내므로 PR이 병합될 때마다 바뀐다. "
     "제품에는 판을 고정한 주소를 부르거나 그 판의 파일을 내려받는다.",
     "",
     f"판은 `v{MINOR}.<N>` 꼴이고, PR이 병합될 때마다 N이 하나씩 오른다. 판 목록과 판마다 바뀐 내용은 <{RELEASES}>에 있다. "
     "판 고정 주소의 `<N>`에 고른 판 번호를 넣는다. "
-    f"내려받으려면 `curl -fsSLO {RELEASES}/download/v{MINOR}.<N>/armatura.css`(스크립트는 `armatura.js`)로 그 판의 릴리스 파일을 받는다. "
+    f"내려받으려면 `curl -fsSLO {RELEASES}/download/v{MINOR}.<N>/armatura.min.css`(스크립트는 `armatura.min.js`, 주석이 있는 원본은 `.min`을 뺀 이름)로 그 판의 릴리스 파일을 받는다. "
     f"릴리스 파일은 첫 줄에 판 머리(`/* Armatura @v{MINOR}.<N> …`)가 찍혀 있다.",
 ]
+# 부품 여럿을 한 묶음으로 합치는 규칙. scripts/parts.py 머리 설명 1~4를 에이전트가 손으로 따라 할 수 있게 줄인 글이다
+PARTS_MERGE = ("부품을 여럿 쓰면 부품마다 줄을 따로 넣지 않고 한 묶음으로 합친다. 각 부품 짝 문서의 묶음 주소에서 쉼표로 가른 `gh/…` 항목을 모아 같은 항목은 한 번만 두고, "
+               "CSS 는 `tokens.min.css`를 맨 앞에 두고 나머지 `css/…`를 파일 이름 차례로, "
+               "JS 는 `js/00-core.min.js`, `icons/…`(이름 차례), `js/01-icons.min.js`, 나머지 `js/…`(파일 이름 차례) 순으로 잇는다. "
+               "한 주소가 8,000자를 넘으면 차례를 지킨 채 두 주소로 나눠 `<link>`·`<script>`를 한 줄씩 더 둔다. "
+               "CSS 와 JS 를 한 주소에 섞지 않는다(jsDelivr 가 400 을 돌려준다).")
+# 묶음에 드는 아이콘의 한계와 더하는 길. 부품의 아이콘은 그 부품 미리보기에 나온 것뿐이다
+PARTS_ICONS = ("묶음에 드는 아이콘은 부품 미리보기에 나온 것뿐이다. 제품 마크업이 다른 아이콘(`data-icon=\"<이름>\"`)을 쓰면 "
+               "JS 묶음 주소의 `js/01-icons.min.js` 항목 바로 앞에 `gh/…/dist/parts/icons/<이름>.min.js` 항목을 같은 판으로 더한다(아이콘끼리는 이름 차례). "
+               "더하지 않으면 그 아이콘은 빈 `<i>`로 남고 콘솔에 경고(`Armatura: 없는 아이콘 <이름>`)만 찍힌다. "
+               "저장소에서는 `python3 scripts/parts.py <부품,…> --icons <이름,…> --tag v<판>`이 아이콘까지 넣은 주소를 만들고, "
+               "문서 사이트 시작하기 「쓰는 부품만 불러오기」의 「더 쓸 아이콘」 칸도 같다.")
+
+
+def parts_pinned(names):
+    """판 자리(<N>)를 둔 묶음 주소. 판 번호 자리 글자 수가 달라도 jsDelivr 상한(8,192자 안팎) 안에 든다(parts.json limit 8000)"""
+    u = parts.urls(names, PARTS_DATA, f"v{MINOR}.0")
+    swap = lambda x: x.replace(f"@v{MINOR}.0/", f"@v{MINOR}.<N>/")
+    return {**u, "css": [swap(x) for x in u["css"]], "js": [swap(x) for x in u["js"]]}
+
+
+def kb(n):
+    return f"{n / 1024:.1f}KB"
+
+
+PARTS_DATA = parts.load()
 
 
 def pair_url(md_rel):
@@ -290,10 +317,12 @@ class Common:
             "| --- | --- | --- | --- |",
             f"| CSS(토큰 포함) | {pub('dist/armatura.css')} | {pinned('dist/armatura.css')} | `dist/armatura.css` |",
             f"| 스크립트 | {pub('dist/armatura.js')} | {pinned('dist/armatura.js')} | `dist/armatura.js` |",
+            f"| CSS 압축판(토큰 포함, 주석·빈칸 없음) | {pub('dist/armatura.min.css')} | {pinned('dist/armatura.min.css')} | `dist/armatura.min.css` |",
+            f"| 스크립트 압축판 | {pub('dist/armatura.min.js')} | {pinned('dist/armatura.min.js')} | `dist/armatura.min.js` |",
             f"| 본문 글꼴 Pretendard | {pre} | 왼쪽과 같다 | 없음(CDN) |",
             f"| 코드 글꼴 IBM Plex Mono | {mono} | 왼쪽과 같다 | 없음(CDN) |",
         ]
-        out = ["## 불러올 파일", ""] + LOAD_NOTE + [""]
+        out = ["## 불러올 파일", ""] + self.parts_lines(name, template) + LOAD_NOTE + [""]
         out += rows + [""]
         if not template:
             out += ["```html", "<!doctype html>", f'<html lang="ko" data-theme="light" data-density="{density or "regular"}">', "<head>",
@@ -319,20 +348,40 @@ class Common:
                 f"- 견본 테마({theme_names})를 쓰려면 `armatura.css` 뒤에 `{pub('themes/<id>.css')}`를 더 불러온다({self.index.link_page('themes')})."]
         if name and name in self.dist:
             d = self.dist[name]
-            out.append(f"- 이 부품만 담은 최소 묶음은 저장소에서 `python3 scripts/build_dist.py --pick {name} -o <폴더>`로 만든다. "
-                       f"이 부품이 쓰는 CSS 조각: {', '.join(f'`{x}`' for x in d.get('css', [])) or '없음'}. "
+            out.append(f"- 묶음 주소에 든 원천 파일. CSS 조각: {', '.join(f'`{x}`' for x in d.get('css', [])) or '없음'}. "
                        f"전용 스크립트: {', '.join(f'`{x}`' for x in d.get('js', [])) or '없음'}. "
                        f"아이콘: {', '.join(f'`{x}`' for x in d.get('icons', [])) or '없음'}.")
         out += [f"- 토큰은 CSS 변수로 읽는다: 토큰 이름 앞에 `--`를 붙여 `var(--space-16)`·`var(--border)`·`var(--text-2)`처럼 쓴다. 아래 역할 토큰 밖의 이름(`control-md` 같은 원시 크기, 색)의 값과 쓰임은 {self.index.link_page('tokens')}에서 가는 기초 쪽 짝 문서의 토큰 표에 있다.",
                 f"- 화면을 조립하는 간격·여백·높이·글자는 밀도 역할 토큰 {len(roles)}개다: {' · '.join(f'`{r['name']}`' for r in roles)}. 원시 간격(`space-*`)은 부품 안쪽 고정 치수에만 쓴다({self.foundation('foundations-space')}).",
                 f"- 배치 분류 부품: {', '.join(self.index.link(c) for c in layout)}. 가로 줄은 `ui-cluster`, 세로 쌓기는 `ui-stack`, 칸 나누기는 `ui-grid`이고, 클래스와 변형은 각 짝 문서에 있다.",
-                f"- 아이콘(`<i class=\"ui-icon\" data-icon=\"<이름>\"></i>`)은 `armatura.js`가 svg 로 바꾼다. 스크립트를 빼면 아이콘이 비어 보인다. 쓸 수 있는 이름 {len(self.icons)}개: {' · '.join(f'`{n}`' for n in self.icons)}."]
+                f"- 아이콘(`<i class=\"ui-icon\" data-icon=\"<이름>\"></i>`)은 `armatura.js`가 svg 로 바꾼다. 스크립트를 빼면 아이콘이 비어 보인다. 묶음 주소로 받았으면 그 묶음에 든 아이콘만 그려지므로, 다른 이름은 「불러올 파일」 첫 절대로 묶음에 더한다. 쓸 수 있는 이름 {len(self.icons)}개: {' · '.join(f'`{n}`' for n in self.icons)}."]
         return out
+
+    def parts_lines(self, name, template):
+        """「불러올 파일」 첫 묶음: 이 부품(템플릿)만 담은 묶음 주소 두 줄. 이름이 없는 쪽은 받는 법만 적는다"""
+        full = PARTS_DATA["size"]
+        whole = f"전체 압축판은 CSS {kb(full[PARTS_DATA['full']['css']])} · JS {kb(full[PARTS_DATA['full']['js']])}"
+        if not (name and name in PARTS_DATA["components"]):
+            return [f"쓰는 부품만 묶음 주소로 받는다. 부품 짝 문서마다 「불러올 파일」 첫 코드에 그 부품만 담은 `<link>`·`<script>` 두 줄이 있다. {PARTS_MERGE} "
+                    f"문서 사이트 {self.index.link_page('getting-started')}의 「쓰는 부품만 불러오기」 칸이 같은 규칙으로 주소를 만든다. "
+                    f"부품마다 쓰는 파일 목록은 <{pub('dist/parts.json')}>의 `components`다. {whole}(brotli)이다.", "",
+                    PARTS_ICONS, ""]
+        u = parts_pinned([name])
+        r = parts.resolve([name], PARTS_DATA)
+        what = "템플릿" if template else "부품"
+        icons = sum(1 for p in r["js"] if p.startswith("icons/"))
+        return [f"쓰는 부품만 묶음 주소로 받는다. 아래 두 줄은 이 {what}이 쓰는 CSS 파일 {len(r['css'])}개(토큰 포함)와 스크립트 {len(r['js']) - icons}개 · 아이콘 {icons}개를 "
+                f"jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 {kb(u['br']['css'])} · JS 약 {kb(u['br']['js'])}다({whole}). "
+                f"`<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <{RELEASES}>에 있다.", "",
+                "```html", *parts.html(u), "```", "",
+                f"이 묶음에 든 아이콘: {', '.join(f'`{p[6:-7]}`' for p in r['js'] if p.startswith('icons/')) or '없음'}. {PARTS_ICONS}", "",
+                PARTS_MERGE, ""]
 
     def check(self, extra=()):
         out = ["## 끝나면 확인할 것", "",
                "1. 콘솔 오류가 0개인지 본다.",
-               "2. 아이콘 자리가 모두 그려졌는지 본다. 콘솔에서 `document.querySelectorAll('i.ui-icon[data-icon]').length`가 `0`이면 `armatura.js`가 모두 svg 로 바꿨다.",
+               "2. 아이콘 자리가 모두 그려졌는지 본다. 콘솔에서 `document.querySelectorAll('i.ui-icon[data-icon]').length`가 `0`이면 `armatura.js`가 모두 svg 로 바꿨다. "
+               "0이 아니거나 콘솔에 경고 `Armatura: 없는 아이콘 <이름>`이 있으면, 묶음 주소에 그 아이콘(`icons/<이름>.min.js`)이 빠진 것이다. 「불러올 파일」의 아이콘 더하기대로 더한다.",
                "3. `<html data-theme>`을 `light`와 `dark`로 바꿔 한 번씩 연다. 글자가 바탕에 묻히지 않는지 본다.",
                "4. 색을 Armatura 토큰(`var(--text)` 같은)으로만 칠했는지 본다. 토큰끼리의 대비는 원본 검사 `scripts/check_contrast.py`(글자 4.5:1, 선·큰 글자 3:1)를 통과한 값이다. "
                "제품이 새 색을 더했으면 그 글자·바탕 쌍을 같은 기준으로 잰다.",
@@ -579,14 +628,14 @@ def template_doc(p, t, common, docs, search_classes):
     layout, other = template_parts(name, common, search_classes, doc.get("related") or [])
     out += ["## 이 템플릿 스타일로 만들기", "",
             "1. 아래 「전체 마크업」을 새 HTML 파일로 저장한다. Armatura 두 줄(`armatura.css`·`armatura.js`)은 공개 주소로 넣어 두었다.",
-            "2. 제품이면 두 줄의 주소를 내려받은 `armatura.css`·`armatura.js` 경로로 바꾼다(「불러올 파일」).",
+            "2. 제품이면 두 줄을 「불러올 파일」의 이 템플릿 묶음 주소 두 줄(판 고정)로 바꾼다. 부품을 더 쓰면 그 부품까지 합친 묶음으로 바꾼다.",
             f"3. 바깥 틀은 그대로 둔다. 이 견본의 배치 부품은 {', '.join(common.index.link(c) for c in layout) or '없음'}이다.",
             "4. 「화면 순서」의 자리마다 글과 데이터를 제품 것으로 바꿔 끼운다. 본문 글, 표·목록 행, `<script>` 안 데이터 배열이 바꿀 자리다.",
             "5. 클래스 이름, `data-*`·`aria-*` 속성 이름과 키워드 값(`data-ui=\"…\"`, `aria-expanded` 등), `<style>`의 배치 규칙은 바꾸지 않는다. 사람이 읽는 속성 값(`aria-label`, 오류 문구 `data-error-*`)은 제품 글로 바꾼다. 새 자리가 필요하면 아래 부품의 짝 문서에서 마크업을 옮긴다.",
             f"6. 쓰인 부품: {', '.join(common.index.link(c) for c in other) or '없음'}. 부품마다 짝 문서의 「하지 말 것」을 지킨다.",
             "7. 「바꿔 쓸 때 지킬 것」과 「하지 말 것」을 지킨다.",
             "8. 「끝나면 확인할 것」을 돈다.", ""]
-    out += common.load(name=None, density=t["density"], template=True) + [""]
+    out += common.load(name=name, density=t["density"], template=True) + [""]
     for n, b in take(WHEN) + take(ORDER_TPL):
         out += section(n, b)
     for n, b in take(PARTS_TPL):
@@ -738,7 +787,8 @@ def start_order(common):
     ix = common.index
     return ["## 시작 순서", "",
             f"1. 받은 쪽의 짝 문서를 연다(「문서 사이트 주소 → 짝 문서」 표). 링크를 받지 않았으면 {ix.link_page('templates')}에서 가장 가까운 화면 견본을 고른다.",
-            f"2. 짝 문서의 「불러올 파일」대로 `armatura.css`·`armatura.js`와 글꼴 두 줄을 넣는다.",
+            f"2. 짝 문서 「불러올 파일」의 묶음 주소로 쓰는 부품만 받고 글꼴 두 줄을 넣는다. 부품이 여럿이면 「불러올 파일」의 합치기 규칙대로 한 묶음으로 합친다. "
+            "전체 파일(`armatura.min.css`·`armatura.min.js`)은 시험하거나 여러 부품을 넓게 쓸 때 부른다.",
             f"3. 규칙 요약 <{pub('dist/AGENTS.armatura.md')}>를 읽는다. 제품 저장소에서 일하면 이 파일을 제품 루트에 복사하고, 제품 `AGENTS.md`(없으면 `CLAUDE.md`)가 가리키게 한다.",
             f"4. 짝 문서의 마크업을 옮긴다. 쓰는 부품마다 그 부품 짝 문서의 「하지 말 것」을 지킨다. 원칙은 {ix.link_page('principles')}, 문구는 {ix.link_page('content')}.",
             "5. 짝 문서의 「끝나면 확인할 것」을 돈다.", ""]
@@ -913,6 +963,7 @@ def llms_txt(plist, common, size):
     out += ["## Optional", "",
             f"- [규칙 요약 dist/AGENTS.armatura.md]({pub('dist/AGENTS.armatura.md')}): 제품 루트에 복사해 두는 한 파일 규칙 요약",
             f"- [컴포넌트 의존 목록 dist/components.json]({pub('dist/components.json')}): 부품마다 CSS 조각 · 스크립트 · 아이콘",
+            f"- [부품별 압축 파일 목록 dist/parts.json]({pub('dist/parts.json')}): 묶음 주소를 만드는 차례 · 파일마다 brotli 크기 · 부품마다 쓰는 파일",
             f"- [토큰 원천 tokens.json]({pub('tokens.json')})", ""]
     return "\n".join(out)
 
