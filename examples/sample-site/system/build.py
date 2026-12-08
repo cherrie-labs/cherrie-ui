@@ -294,6 +294,18 @@ NAV = [
 ]
 
 
+# 위 막대 가운데의 구역 링크. 구역 하나가 위 NAV 묶음 몇 개를 맡는다. 왼쪽 탐색은 지금 쪽이 든 구역의 묶음만 보인다.
+# 구역 링크는 그 구역의 첫 쪽으로 간다. 맡은 묶음이 없는 구역(샘플)은 이 사이트 밖의 쪽이다.
+SECTIONS = [
+    ("docs", "문서", "index.html", ["start", "foundations", "guides"]),
+    ("components", "컴포넌트", "components.html", ["components"]),
+    ("templates", "템플릿", "templates.html", ["templates"]),
+    ("themes", "테마", "themes.html", ["themes"]),
+    ("playground", "놀이터", "playground.html", ["playground"]),
+    ("samples", "샘플", "../index.html", []),
+]
+
+
 def page_title(path):
     m = re.search(r"<title>([^<]+)</title>", path.read_text())
     return m.group(1).split(" — ")[0].strip() if m else None
@@ -312,7 +324,17 @@ def nav():
                 text = (page_title(f) if exists else None) or name
             out.append({"key": key, "href": href, "label": text, "exists": exists})
         groups.append({"id": gid, "label": label, "items": out, "components": gid == "components", "templates": gid == "templates"})
-    return {"groups": groups}
+    known = {g["id"] for g in groups}
+    sections = []
+    for sid, label, href, gids in SECTIONS:
+        missing = [g for g in gids if g not in known]
+        if missing:
+            raise SystemExit(f"SECTIONS 의 {sid} 가 없는 묶음을 맡는다: {missing}")
+        sections.append({"id": sid, "label": label, "href": href, "groups": gids, "external": not gids})
+    owned = [g for _, _, _, gids in SECTIONS for g in gids]
+    if sorted(owned) != sorted(known):
+        raise SystemExit(f"NAV 묶음마다 구역이 꼭 하나여야 한다: {sorted(owned)} / {sorted(known)}")
+    return {"groups": groups, "sections": sections}
 
 
 # 밀도 역할(tokens.json density)은 종류와 상관없이 「간격과 밀도」 쪽의 역할 표에 한 행씩 있다(id="token-<이름>")

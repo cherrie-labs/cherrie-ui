@@ -697,9 +697,10 @@ def site_pages(d, files):
         frame = (re.search(r'data-frame="([a-z]+)"', tag.group(0)) or [None, "content"])[1] if tag else ""
         full = bool(tag and re.search(r'data-width="full"', tag.group(0)))
         fill = bool(tag and re.search(r'data-width="fill"', tag.group(0)))
+        narrow = bool(tag and re.search(r'data-width="narrow"', tag.group(0)))
         shell = next((n for n, rx in SHELL_MARKS if rx.search(t)), "TopNav")
         pages.append({"file": f, "title": page_title_of(t), "density": attr.get("data-density", ""), "width": attr.get("data-width", ""),
-                      "frame": frame, "full": full, "fill": fill, "shell": shell, "aside": "ui-page__aside" in t})
+                      "frame": frame, "full": full, "fill": fill, "narrow": narrow, "shell": shell, "aside": "ui-page__aside" in t})
     first = pages[0] if pages else {}
     return {"density": first.get("density", ""), "pages": pages}
 

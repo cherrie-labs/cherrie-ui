@@ -9,6 +9,12 @@
   /* 빈칸이 든 코드·값(「cubic-bezier(0.22, 1, …)」)은 빈칸에서만 꺾는다(doc.js spaced): 조각은 한 줄, 조각 사이 빈칸은 줄바꿈 자리 */
   .ui-table td code:has(> .app-nw) { white-space: normal; }
   .app-nw { white-space: nowrap; }
+  /* 글 속 빈칸 든 코드가 뒤 글자와 묶인 경우(ui-code-glue): 줄 안 상자(inline-block)로 두면 코드가 줄 폭을 다 채우고 묶인 「)으로」가 줄 밖으로 나간다(390px 레이아웃 쪽 6px).
+     줄 안 글자(inline)로 두어 빈칸에서 꺾이고, 마지막 조각과 뒤 글자만 한 덩어리로 다음 줄로 간다 */
+  .ui-code-glue > code:has(> .app-nw) { display: inline; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  /* 그 조각 하나가 줄보다 길면(Dialog 마크업의 「class="ui-dialog__foot">…</div></form>」 398px) 조각이 통째로 다음 줄로 간 뒤 안에서 꺾인다.
+     표 칸 밖에서만이다. 표 칸 조각은 꺾지 않고 표 상자가 가로로 민다 */
+  .ui-code-glue:not(td *, th *) > code:has(> .app-nw) > .app-nw { display: inline-block; max-inline-size: 100%; white-space: normal; }
   .app-usage { color: var(--text-2); }
   .app-palette, .app-steps { list-style: none; margin: 0; padding: 0; }
   /* 원칙 목록: 글 폭에서 멈추는 점 목록. 글머리 들임은 ui-prose 목록과 같은 20 이다 */
@@ -97,11 +103,11 @@
     .app-tpl__link { display: inline-flex; align-items: center; min-block-size: var(--control-h); }
   }
 
-  /* 테마 쪽(themes.html): 앱 틀이 1100px 이상이면 왼쪽 목록(side-width) · 오른쪽 견본 화면, 그보다 좁으면 목록 위 · 견본 아래.
+  /* 테마 쪽(themes.html): 화면이 1100px 이상이면 왼쪽 목록(side-width) · 오른쪽 견본 화면, 그보다 좁으면 목록 위 · 견본 아래.
      목록 칸 폭은 옆 칸 폭(side-width)의 1.25배다 — 카드 안 설명이 세 줄 안에 든다.
      넓을 때 목록 칸은 위 막대(--bar) 아래에 붙어, 견본을 끝까지 내려 봐도 옆에 남는다(칸이 화면보다 길면 칸 안에서 스크롤) */
   .app-themes { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-block); align-items: start; }
-  @container ui-app-shell (min-width: 1100px) {
+  @media (min-width: 1100px) {
     .app-themes { grid-template-columns: calc(var(--side-width) * 1.25) minmax(0, 1fr); }
     .app-themes__side {
       position: sticky; top: calc(var(--bar) + var(--space-8));
@@ -112,11 +118,11 @@
   }
   /* 좁을 때 목록 카드: 두 칸이면 네 벌이 두 줄로 꽉 찬다(덜 찬 줄이 없다). 넓은 화면의 옆 칸에서는 한 열 */
   .app-theme-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  @container ui-app-shell (min-width: 1100px) { .app-theme-list { grid-template-columns: minmax(0, 1fr); } }
+  @media (min-width: 1100px) { .app-theme-list { grid-template-columns: minmax(0, 1fr); } }
   /* 600px 미만: 목록 카드(네 벌이 한 열로 660px) 대신 테마 이름 Segmented 한 줄을 위 막대 아래에 붙인다.
      목록 칸을 풀어(display: contents) Segmented 가 견본 화면까지 이어지는 바깥 격자 안에서 붙어 있게 하고, 복사 단추보다 앞(order)에 둔다 */
   .app-theme-pick { display: none; }
-  @container ui-app-shell (max-width: 599.98px) {
+  @media (max-width: 599.98px) {
     .app-themes__side { display: contents; }
     .app-theme-list { display: none; }
     .app-theme-pick { order: -1; display: block; position: sticky; top: var(--bar); z-index: var(--z-sticky); padding-block: var(--space-8); background: var(--bg); }
@@ -148,19 +154,14 @@
 }
 
 @layer product {
-  /* 앱 틀(AppShell --window). 상표는 사이드 이름 줄에 있다. 사이드가 서랍으로 접히는 폭(앱 틀 768px 미만)에서만 본문 위 막대에 상표를 둔다.
-     그 폭에서는 「샘플 모음」을 서랍 안에만 두고, 검색은 글자·단축키가 있는 단추 대신 아이콘 단추로 바꾼다 */
-  .app-brand { color: inherit; text-decoration: none; }
-  .app-top-brand { flex: none; text-decoration: none; }
-  .app-search-icon { display: none; }
-  .app-search-open { min-inline-size: calc(var(--control-lg) * 4); justify-content: flex-start; }
-  .app-search-open__keys { margin-inline-start: auto; }
-  @container ui-app-shell (min-width: 768px) {
-    .app-top-brand { display: none; }
-  }
-  @container ui-app-shell (max-width: 767px) {
-    .app-top-samples, .app-search-open { display: none; }
-    .app-search-icon { display: inline-flex; }
+  /* 위 막대(TopNav --full --center, app.js renderShell). 테마 단추 안 두 아이콘 중 누르면 갈 테마의 것 하나만 보인다(hidden).
+     600px 미만에서는 「시작하기」 알약을 숨긴다(시작하기 쪽은 서랍의 문서 구역에 있다). 그러면 막대의 마지막 단추가 말풍선 앵커 안의 테마 단추라,
+     TopNav 의 끝 단추 규칙 대신 여기서 누를 영역만큼 오른쪽으로 내어 해 아이콘이 쪽 여백선(16)에 닿게 한다 */
+  .app-top-theme__icon { display: inline-flex; }
+  .app-top-theme__icon[hidden] { display: none; }
+  @container ui-top-nav (max-width: 599.98px) {
+    .app-top-start { display: none; }
+    .app-top-theme { margin-inline-end: var(--_flush); }
   }
 
   /* 쪽 끝 이전·다음: 구분선 절처럼 선 위아래가 같은 간격(gap-section)이다 */

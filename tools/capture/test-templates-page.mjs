@@ -118,17 +118,22 @@ try {
   await page.waitForTimeout(150);
   shown = await page.evaluate(() => [...document.querySelectorAll('.app-tpl')].filter(c => !c.hidden).length);
   assert.equal(shown, await page.evaluate(() => window.SystemData.templates.length), '전체 탭');
-  // 왼쪽 탐색: 아이콘 달린 「템플릿 · 전체 목록」이 지금 쪽이고, 분류 묶음이 견본이 있는 분류 수만큼 있다
+  // 왼쪽 탐색: 템플릿 구역의 묶음만 있다. 아이콘 달린 「전체 목록」이 지금 쪽이고, 분류 묶음이 견본이 있는 분류 수만큼 있다.
+  // 구역 이름은 위 막대가 말하므로 탐색 묶음 제목을 두지 않는다
   const nav = await page.evaluate(() => {
-    const side = document.querySelector('.ui-app-shell__side');
+    const side = document.querySelector('.ui-page-shell__nav');
     const cur = side.querySelector('a[aria-current="page"]');
     return { href: cur && cur.getAttribute('href'), icon: !!(cur && cur.querySelector('.ui-icon[data-icon]')),
       groups: side.querySelectorAll('[aria-controls^="s-tc-"]').length, cats: window.SystemData.templateCategories.length,
-      title: [...side.querySelectorAll('.ui-sidebar__group-title')].map(t => t.textContent) };
+      title: [...side.querySelectorAll('.ui-sidebar__group-title')].map(t => t.textContent),
+      section: (document.querySelector('.ui-top-nav__links [aria-current]') || {}).textContent,
+      others: side.querySelectorAll('a[href^="components.html"], a[href^="index.html"], a[href^="themes.html"]').length };
   });
   assert.equal(nav.href, 'templates.html', '왼쪽 탐색의 지금 쪽');
   assert(nav.icon, '「템플릿」 탐색 항목 아이콘');
-  assert(nav.title.includes('템플릿'), '탐색 묶음 제목 「템플릿」');
+  assert.deepEqual(nav.title, [], '탐색 묶음 제목이 위 막대 구역 이름을 되풀이하지 않는다');
+  assert.equal(nav.section, '템플릿', '위 막대 지금 구역');
+  assert.equal(nav.others, 0, '왼쪽 탐색에 다른 구역 쪽이 없다');
   assert.equal(nav.groups, nav.cats, '탐색의 분류 묶음 수');
   checks++;
   await page.done();
@@ -158,8 +163,9 @@ try {
     crumb: document.querySelector('.ui-breadcrumb__link').textContent, crumbHref: document.querySelector('.ui-breadcrumb__link').getAttribute('href'),
     tag: document.querySelector('.ui-page-header__row .ui-tag').getAttribute('href'),
     api: !!document.getElementById('s-api'), usage: !!document.getElementById('s-usage'), overview: !!document.getElementById('s-overview'),
-    open: !!document.querySelector('.ui-app-shell__side [aria-controls^="s-tc-"][aria-expanded="true"]'),
-    cur: (document.querySelector('.ui-app-shell__side a[aria-current="page"]') || {}).textContent,
+    open: !!document.querySelector('.ui-page-shell__nav [aria-controls^="s-tc-"][aria-expanded="true"]'),
+    cur: (document.querySelector('.ui-page-shell__nav a[aria-current="page"]') || {}).textContent,
+    section: (document.querySelector('.ui-top-nav__links [aria-current]') || {}).textContent,
   }));
   assert.equal(d.crumb, '템플릿', '상세 경로');
   assert.equal(d.crumbHref, 'templates.html', '상세 경로 주소');
@@ -167,6 +173,7 @@ try {
   assert(d.overview && !d.api && !d.usage, '템플릿 상세 절(개요 있음, 클래스 표·샘플에서 쓴 곳 없음)');
   assert(d.open, '탐색의 분류 묶음이 펼쳐져 있다');
   assert.equal(d.cur, first.name, '탐색의 지금 쪽');
+  assert.equal(d.section, '템플릿', '템플릿 상세의 위 막대 지금 구역');
   checks++;
   await page.done();
 

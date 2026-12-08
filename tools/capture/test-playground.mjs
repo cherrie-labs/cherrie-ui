@@ -477,16 +477,17 @@ try {
       const r = await page.evaluate(() => {
         const panes = [...document.querySelectorAll('.app-pg__pane')].map(p => p.getBoundingClientRect());
         const targets = [...document.querySelectorAll('#main .app-pg :is(.ui-btn, .ui-segmented, .ui-select), #main .ui-page-header .ui-btn')].map(e => ({ h: e.getBoundingClientRect().height, t: e.textContent.trim().slice(0, 12) }));
-        const nav = document.querySelector('.ui-app-shell__side a[href="playground.html"]');
+        const nav = document.querySelector('.ui-top-nav__links a[href="playground.html"]');
         return { over: document.documentElement.scrollWidth - document.documentElement.clientWidth, panes: panes.map(p => ({ top: Math.round(p.top), left: Math.round(p.left), right: Math.round(p.right), h: Math.round(p.height) })),
           minTarget: Math.min(...targets.map(t => t.h)), small: targets.filter(t => t.h < 44).map(t => `${t.t}:${Math.round(t.h)}`),
-          nav: nav ? { icon: !!nav.querySelector('svg, .ui-icon'), current: nav.getAttribute('aria-current') } : null,
+          nav: nav ? { current: nav.getAttribute('aria-current'), side: !!document.querySelector('.ui-page-shell__nav') } : null,
           h1: document.querySelector('#main h1').textContent, h2: [...document.querySelectorAll('#main .app-pg h2')].map(h => h.textContent) };
       });
       assert.equal(r.over, 0, `${where}: 가로 넘침 0`);
       assert.deepEqual([r.h1, r.h2], ['놀이터', ['HTML', '미리보기']], `${where}: 제목 차례 h1 놀이터 → h2 HTML · 미리보기`);
       const [a, b] = r.panes;
-      if (width >= 1440) {
+      // 놀이터는 왼쪽 탐색이 없는 구역이라 쪽 폭이 화면 폭이다. 1200px 에서도 놀이터 상자가 960 이상이라 두 칸이 나란히 선다
+      if (width >= 1200) {
         assert.ok(a.top === b.top && a.right < b.left, `${where}: 편집 칸 왼쪽 · 미리보기 오른쪽(${JSON.stringify(r.panes)})`);
         assert.equal(a.h, b.h, `${where}: 두 칸 높이가 같다`);
       } else {
@@ -494,7 +495,7 @@ try {
       }
       if (width === 390) assert.deepEqual(r.small, [], `${where}: 누를 자리 44px`);
       if (width >= 768) {
-        assert.ok(r.nav && r.nav.icon && r.nav.current === 'page', `${where}: 왼쪽 탐색에 아이콘 달린 놀이터 항목(지금 쪽)`);
+        assert.ok(r.nav && r.nav.current === 'page' && !r.nav.side, `${where}: 위 막대 「놀이터」 구역이 지금 쪽이고 왼쪽 탐색이 없다`);
       }
       checks += 4;
       await page.done();

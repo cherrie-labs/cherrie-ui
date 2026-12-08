@@ -872,7 +872,7 @@ window.SystemData = {
    "name": "surface-skeleton",
    "group": "surface",
    "usage": "불러오는 동안의 자리 표시(Skeleton) 덩어리. 두 테마 모두 `border`와 같은 회색 단계다(밝은 `neutral-200`, 어두운 `neutral-750`). `bg`·`surface`·`surface-raised` 위에서 1.1:1 이상 보이되 내용보다 튀지 않는다(어두운 테마 `surface` 위 1.49, 대화상자·서랍의 `surface-raised` 위 1.30). 한 단계 낮은 `neutral-800`은 `surface-raised`와 같은 값이라 대화상자 안에서 사라지고, `control-track`(42%)은 `surface` 위 1.92:1 로 밝은 테마(1.25)보다 훨씬 튀어 쓰지 않는다.",
-   "summary": "불러오는 동안의 자리 표시 덩어리. 바탕 위에서 보이되 내용보다 튀지 않는다.",
+   "summary": "불러오는 동안의 자리 표시 덩어리. 바탕 위에서 보이되 내용보다 튀지 않는다. `control-track`은 어두운 테마에서 튀어 쓰지 않는다.",
    "themed": true,
    "values": {
     "light": {
@@ -11788,6 +11788,62 @@ window.SystemData = {
     "components": false,
     "templates": false
    }
+  ],
+  "sections": [
+   {
+    "id": "docs",
+    "label": "문서",
+    "href": "index.html",
+    "groups": [
+     "start",
+     "foundations",
+     "guides"
+    ],
+    "external": false
+   },
+   {
+    "id": "components",
+    "label": "컴포넌트",
+    "href": "components.html",
+    "groups": [
+     "components"
+    ],
+    "external": false
+   },
+   {
+    "id": "templates",
+    "label": "템플릿",
+    "href": "templates.html",
+    "groups": [
+     "templates"
+    ],
+    "external": false
+   },
+   {
+    "id": "themes",
+    "label": "테마",
+    "href": "themes.html",
+    "groups": [
+     "themes"
+    ],
+    "external": false
+   },
+   {
+    "id": "playground",
+    "label": "놀이터",
+    "href": "playground.html",
+    "groups": [
+     "playground"
+    ],
+    "external": false
+   },
+   {
+    "id": "samples",
+    "label": "샘플",
+    "href": "../index.html",
+    "groups": [],
+    "external": true
+   }
   ]
  },
  "search": {
@@ -12657,7 +12713,7 @@ window.SystemData = {
    {
     "name": "surface-skeleton",
     "kind": "색",
-    "hint": "불러오는 동안의 자리 표시 덩어리. 바탕 위에서 보이되 내용보다 튀지 않는다.",
+    "hint": "불러오는 동안의 자리 표시 덩어리. 바탕 위에서 보이되 내용보다 튀지 않는다. `control-track`은 어두운 테마에서 튀어 쓰지 않는다.",
     "href": "foundations-color.html#token-surface-skeleton"
    },
    {
@@ -14244,6 +14300,10 @@ window.SystemData = {
    },
    {
     "name": "ui-btn--lg",
+    "component": "Button"
+   },
+   {
+    "name": "ui-btn--pill",
     "component": "Button"
    },
    {
@@ -15939,6 +15999,10 @@ window.SystemData = {
     "component": "Page"
    },
    {
+    "name": "ui-page-shell--fold-lg",
+    "component": "Page"
+   },
+   {
     "name": "ui-page-shell__nav",
     "component": "Page"
    },
@@ -17132,6 +17196,10 @@ window.SystemData = {
    },
    {
     "name": "ui-tooltip--bottom",
+    "component": "Tooltip"
+   },
+   {
+    "name": "ui-tooltip--end",
     "component": "Tooltip"
    },
    {
@@ -20642,6 +20710,14 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
+             "text": "**문서 사이트 위 막대(2026-12-08):** 문서 사이트(`system`)의 겉 틀을 `AppShell`에서 `TopNav --full` + `ui-page-shell`로 바꿨다. 위 막대는 왼쪽 상표, 화면 한가운데 구역 링크 여섯(문서·컴포넌트·템플릿·테마·놀이터·샘플, 지금 구역은 `text` 600 + 밑줄), 오른쪽 검색·테마 아이콘 단추와 알약 「시작하기」다. 왼쪽 탐색은 지금 구역의 묶음만 보이고, 쪽이 하나뿐인 테마·놀이터는 왼쪽 탐색 없이 좌우 여백이 같다. 1023px 이하에서는 메뉴 단추 하나가 구역 링크와 지금 구역 나무를 서랍으로 열고, 연 채 창을 넓히면 서랍이 닫힌다. 이를 위해 `ui-top-nav--center`(1fr auto 1fr 세 칸, 창 폭 1023px 이하 접힘 — 왼쪽 탐색과 같은 기준이라 스크롤 막대가 폭을 차지해도 둘이 함께 접힌다, 구역 링크의 `aria-current=\"true\"`), `ui-page-shell--fold-lg`와 탐색 칸 없는 `ui-page-shell`, `ui-btn--pill`, `ui-tooltip--end`를 더했다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
              "text": "**공용 부품 단독 결함 고침(2026-12-08):** TopNav 프로필 원을 `<a>`로 감싸도 글자가 기본 링크 파랑·밑줄을 받지 않는다(`ui-top-nav__avatar`에 `color: inherit; text-decoration: none`). CodeBlock은 `nohighlight`·`plain`을 「텍스트」로, 목록에 없는 언어는 첫 글자만 대문자(`rust` → Rust)로 보인다. Chat 시각(`ui-chat__time`)이 고정폭 대신 본문 글꼴 + `tabular-nums`다. CommandPalette 입력 아래 선이 포커스 때 2px 잉크 선으로 바뀌지 않는다. 켜진 채 꺼진 Switch는 트랙이 `border-strong` 회색이다. 강조 인용(`ui-blockquote--pull`)은 기호와 본문 시작선이 기본 인용과 같고 줄바꿈이 `pretty`다. AspectRatio 칸 바로 뒤 `figcaption`은 `space-8` 띄운다. Section·TemplateListDetail 미리보기의 구분선 위 간격과 표 잘림을 고쳤다. 디자인 시스템 문서의 글자 쪽 견본은 토큰 변수로 그려 휴대폰에서 좁은 폭 값으로 보이고, 랜딩 첫 화면의 차례 번호는 손으로 적은 32px 대신 `display` 단계다."
             }
            ]
@@ -21113,7 +21189,7 @@ window.SystemData = {
          ]
         }
        ],
-       "count": 70
+       "count": 71
       }
      ]
     },
@@ -29283,7 +29359,7 @@ window.SystemData = {
      },
      {
       "t": "p",
-      "text": "`AppShell` 두 칸은 문서 사이트(system)처럼 `data-width=\"fill\"`을 단 읽는 쪽이다. `fill`이 없으면 1440px `AppShell`에서 본문 272~952(680), 옆 칸 1000~1240이고 옆 칸 오른쪽 168px이 빈다. 쪽 안쪽 폭이 읽는 묶음(본문 680 + `gap-aside` 48 + 옆 칸 240 = 968)보다 넓은 곳(`AppShell`, `ui-page-shell`)에서는 `fill`을 단다. `TopNav` 사이트는 `<html data-width=\"read\">`로 쪽 안쪽 폭을 묶음 폭에 맞춘다."
+      "text": "`AppShell` 두 칸은 `ui-page-shell`의 문서 사이트(system)와 같은 자리로, `data-width=\"fill\"`을 단 읽는 쪽이다. `fill`이 없으면 1440px `AppShell`에서 본문 272~952(680), 옆 칸 1000~1240이고 옆 칸 오른쪽 168px이 빈다. 쪽 안쪽 폭이 읽는 묶음(본문 680 + `gap-aside` 48 + 옆 칸 240 = 968)보다 넓은 곳(`AppShell`, `ui-page-shell`)에서는 `fill`을 단다. `TopNav` 사이트는 `<html data-width=\"read\">`로 쪽 안쪽 폭을 묶음 폭에 맞춘다."
      },
      {
       "t": "p",
@@ -29422,6 +29498,7 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
+       "narrow": false,
        "shell": "TopNav",
        "aside": false
       }
@@ -29441,7 +29518,8 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": true,
-       "shell": "AppShell",
+       "narrow": false,
+       "shell": "page-shell",
        "aside": false
       },
       {
@@ -29452,7 +29530,8 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": true,
-       "shell": "AppShell",
+       "narrow": false,
+       "shell": "page-shell",
        "aside": false
       },
       {
@@ -29463,7 +29542,8 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
-       "shell": "AppShell",
+       "narrow": false,
+       "shell": "page-shell",
        "aside": false
       },
       {
@@ -29474,7 +29554,8 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": true,
-       "shell": "AppShell",
+       "narrow": false,
+       "shell": "page-shell",
        "aside": false
       },
       {
@@ -29485,7 +29566,8 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": true,
-       "shell": "AppShell",
+       "narrow": false,
+       "shell": "page-shell",
        "aside": false
       },
       {
@@ -29496,7 +29578,8 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": true,
-       "shell": "AppShell",
+       "narrow": false,
+       "shell": "page-shell",
        "aside": false
       },
       {
@@ -29507,7 +29590,8 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": true,
-       "shell": "AppShell",
+       "narrow": false,
+       "shell": "page-shell",
        "aside": false
       },
       {
@@ -29518,7 +29602,8 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": true,
-       "shell": "AppShell",
+       "narrow": false,
+       "shell": "page-shell",
        "aside": false
       },
       {
@@ -29529,7 +29614,8 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": true,
-       "shell": "AppShell",
+       "narrow": false,
+       "shell": "page-shell",
        "aside": false
       },
       {
@@ -29540,7 +29626,8 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": true,
-       "shell": "AppShell",
+       "narrow": false,
+       "shell": "page-shell",
        "aside": false
       },
       {
@@ -29551,7 +29638,8 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": true,
-       "shell": "AppShell",
+       "narrow": false,
+       "shell": "page-shell",
        "aside": false
       },
       {
@@ -29562,7 +29650,8 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": true,
-       "shell": "AppShell",
+       "narrow": false,
+       "shell": "page-shell",
        "aside": false
       },
       {
@@ -29573,7 +29662,8 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": true,
-       "shell": "AppShell",
+       "narrow": false,
+       "shell": "page-shell",
        "aside": false
       },
       {
@@ -29584,7 +29674,8 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": true,
-       "shell": "AppShell",
+       "narrow": false,
+       "shell": "page-shell",
        "aside": false
       },
       {
@@ -29595,7 +29686,8 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": true,
-       "shell": "AppShell",
+       "narrow": false,
+       "shell": "page-shell",
        "aside": false
       },
       {
@@ -29606,7 +29698,8 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": true,
-       "shell": "AppShell",
+       "narrow": false,
+       "shell": "page-shell",
        "aside": false
       },
       {
@@ -29617,7 +29710,8 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": true,
-       "shell": "AppShell",
+       "narrow": false,
+       "shell": "page-shell",
        "aside": false
       },
       {
@@ -29628,7 +29722,8 @@ window.SystemData = {
        "frame": "content",
        "full": true,
        "fill": false,
-       "shell": "AppShell",
+       "narrow": false,
+       "shell": "page-shell",
        "aside": false
       },
       {
@@ -29639,7 +29734,8 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": true,
-       "shell": "AppShell",
+       "narrow": false,
+       "shell": "page-shell",
        "aside": false
       },
       {
@@ -29650,7 +29746,8 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
-       "shell": "AppShell",
+       "narrow": false,
+       "shell": "page-shell",
        "aside": false
       },
       {
@@ -29661,6 +29758,7 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
+       "narrow": false,
        "shell": "TopNav",
        "aside": false
       },
@@ -29672,7 +29770,8 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
-       "shell": "AppShell",
+       "narrow": false,
+       "shell": "page-shell",
        "aside": false
       },
       {
@@ -29683,7 +29782,8 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
-       "shell": "AppShell",
+       "narrow": false,
+       "shell": "page-shell",
        "aside": false
       }
      ]
@@ -29702,6 +29802,7 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
+       "narrow": false,
        "shell": "AppShell",
        "aside": false
       },
@@ -29713,6 +29814,7 @@ window.SystemData = {
        "frame": "content",
        "full": true,
        "fill": false,
+       "narrow": false,
        "shell": "AppShell",
        "aside": false
       },
@@ -29724,6 +29826,7 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
+       "narrow": false,
        "shell": "AppShell",
        "aside": false
       },
@@ -29735,6 +29838,7 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": false,
+       "narrow": false,
        "shell": "AppShell",
        "aside": false
       }
@@ -29754,6 +29858,7 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": false,
+       "narrow": false,
        "shell": "TopNav",
        "aside": true
       },
@@ -29765,6 +29870,7 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": false,
+       "narrow": false,
        "shell": "TopNav",
        "aside": true
       },
@@ -29776,6 +29882,7 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": false,
+       "narrow": false,
        "shell": "TopNav",
        "aside": true
       },
@@ -29787,6 +29894,7 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": false,
+       "narrow": false,
        "shell": "TopNav",
        "aside": true
       }
@@ -29806,6 +29914,7 @@ window.SystemData = {
        "frame": "bands",
        "full": false,
        "fill": false,
+       "narrow": false,
        "shell": "TopNav",
        "aside": false
       },
@@ -29817,6 +29926,7 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": false,
+       "narrow": true,
        "shell": "TopNav",
        "aside": false
       }
@@ -29836,6 +29946,7 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": true,
+       "narrow": false,
        "shell": "page-shell",
        "aside": true
       },
@@ -29847,6 +29958,7 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": true,
+       "narrow": false,
        "shell": "page-shell",
        "aside": true
       },
@@ -29858,6 +29970,7 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": true,
+       "narrow": false,
        "shell": "page-shell",
        "aside": true
       },
@@ -29869,6 +29982,7 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": true,
+       "narrow": false,
        "shell": "page-shell",
        "aside": true
       }
@@ -29888,6 +30002,7 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
+       "narrow": false,
        "shell": "AppShell",
        "aside": false
       },
@@ -29899,6 +30014,7 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
+       "narrow": false,
        "shell": "AppShell",
        "aside": false
       },
@@ -29910,6 +30026,7 @@ window.SystemData = {
        "frame": "content",
        "full": true,
        "fill": false,
+       "narrow": false,
        "shell": "AppShell",
        "aside": false
       },
@@ -29921,6 +30038,7 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
+       "narrow": false,
        "shell": "AppShell",
        "aside": false
       }
@@ -29940,6 +30058,7 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
+       "narrow": false,
        "shell": "TopNav",
        "aside": false
       },
@@ -29951,6 +30070,7 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
+       "narrow": false,
        "shell": "TopNav",
        "aside": false
       },
@@ -29962,6 +30082,7 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
+       "narrow": false,
        "shell": "TopNav",
        "aside": false
       },
@@ -29973,6 +30094,7 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
+       "narrow": false,
        "shell": "TopNav",
        "aside": false
       }
@@ -29992,6 +30114,7 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
+       "narrow": false,
        "shell": "TopNav",
        "aside": false
       },
@@ -30003,6 +30126,7 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
+       "narrow": false,
        "shell": "TopNav",
        "aside": false
       },
@@ -30014,6 +30138,7 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
+       "narrow": false,
        "shell": "TopNav",
        "aside": false
       },
@@ -30025,6 +30150,7 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": false,
+       "narrow": true,
        "shell": "TopNav",
        "aside": false
       }
@@ -30044,6 +30170,7 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
+       "narrow": false,
        "shell": "TopNav",
        "aside": false
       },
@@ -30055,6 +30182,7 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
+       "narrow": false,
        "shell": "TopNav",
        "aside": false
       },
@@ -30066,6 +30194,7 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
+       "narrow": false,
        "shell": "TopNav",
        "aside": false
       },
@@ -30077,6 +30206,7 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
+       "narrow": false,
        "shell": "TopNav",
        "aside": false
       }
@@ -30096,6 +30226,7 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
+       "narrow": false,
        "shell": "AppShell",
        "aside": false
       },
@@ -30107,6 +30238,7 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
+       "narrow": false,
        "shell": "AppShell",
        "aside": false
       },
@@ -30118,6 +30250,7 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
+       "narrow": false,
        "shell": "AppShell",
        "aside": false
       },
@@ -30129,6 +30262,7 @@ window.SystemData = {
        "frame": "content",
        "full": false,
        "fill": false,
+       "narrow": false,
        "shell": "AppShell",
        "aside": false
       }

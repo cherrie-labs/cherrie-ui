@@ -174,7 +174,7 @@ try {
 
   // 4. 거르기 칸(1440): 글자를 치면 이름에 든 것만, 묶음 펼침·건수, ↓ 첫 결과, ↑ 칸으로, Esc 원래대로, Enter 첫 결과 열기
   page = await open('component.html?name=Button');
-  const side = '.ui-app-shell__side';
+  const side = '.ui-page-shell__nav';
   const before = await page.$$eval(`${side} .ui-sidebar__sub`, subs => subs.map(s => s.hidden));
   await page.fill(`${side} [data-comp-filter]`, 'date');
   const vis = await page.$$eval(`${side} .ui-sidebar__sub:not([hidden]) > li:not([hidden]) .ui-sidebar__sublink`, as => as.map(a => a.textContent.trim()));
@@ -211,7 +211,7 @@ try {
   //    Esc 첫 번째는 글자를 지우고, 두 번째는 서랍을 닫는다
   page = await open('component.html?name=AppShell', { width: 390, touch: true });
   assert.equal(await page.evaluate(() => document.scrollingElement.scrollWidth), 390, '390 가로 넘침');
-  await page.click('.ui-app-shell__menu');
+  await page.click('.ui-top-nav__toggle');
   await page.waitForTimeout(300);
   const h = await page.$eval('#m-comp-filter', i => i.getBoundingClientRect().height);
   assert.equal(Math.round(h), 44, `휴대폰 메뉴 거르기 칸 높이 ${h}`);

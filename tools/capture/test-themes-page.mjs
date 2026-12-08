@@ -84,8 +84,8 @@ try {
           cardH: Math.min(...[...document.querySelectorAll('.app-theme-card')].map(c => c.getBoundingClientRect().height)),
           copyH: box('#theme-copy').height,
           legend: document.querySelector('.app-theme-list legend').textContent,
-          bar: box('.ui-app-shell__top').bottom,
-          nav: !!document.querySelector('.ui-app-shell__side a[href^="themes.html"] svg[data-icon="swatches"]'),
+          bar: box('.ui-top-nav').bottom,
+          nav: document.querySelector('.ui-top-nav__links a[href^="themes.html"]')?.getAttribute('aria-current') === 'page' && !document.querySelector('.ui-page-shell__nav'),
         };
       });
       const f = await page.frameEl().evaluate(probe);
@@ -122,7 +122,7 @@ try {
         const top = await page.evaluate(() => document.querySelector('.app-theme-pick').getBoundingClientRect().top);
         assert.ok(Math.abs(top - r.bar) <= 1, `${where}: 내려 본 뒤 Segmented 위치 ${top} (막대 아래 ${r.bar})`);
       }
-      if (width === 1440) assert.ok(r.nav, '왼쪽 탐색의 「견본 테마」 항목과 아이콘');
+      if (width === 1440) assert.ok(r.nav, '위 막대의 「테마」 구역이 지금 쪽이고 왼쪽 탐색이 없다');
       checks += 9;
       await page.done();
     }
@@ -162,8 +162,8 @@ try {
   const back = await page.frameEl().evaluate(probe);
   assert.deepEqual([back.brand, back.radius], [base.brand, base.radius], '기본 스타일로 돌아온다');
   assert.ok(await page.evaluate(() => document.querySelector('#theme-copy').disabled), '기본 스타일에서는 복사 단추가 꺼진다');
-  // 위 막대 테마를 어두움으로 바꾸면 견본 화면도 바뀐다(다시 열지 않는다)
-  await page.click('[data-theme-switch] label:has(input[value="dark"])');
+  // 위 막대 테마 단추로 어두움으로 바꾸면 견본 화면도 바뀐다(다시 열지 않는다)
+  await page.click('.app-top-theme[data-next="dark"]');
   await page.frameEl().waitForFunction(() => document.documentElement.getAttribute('data-theme') === 'dark', null, { timeout: 3000 });
   checks += 4;
   await page.done();
