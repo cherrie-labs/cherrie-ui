@@ -9,7 +9,7 @@
 저장소의 빌드 결과를 그대로 불러온다. 복사본은 없다.
 
 1. `src/`를 바꿨으면 `python3 scripts/build_bundle.py`를 실행한다.
-2. `examples/sample-site/commerce/index.html`을 브라우저로 연다(포털 `examples/sample-site/index.html`에서 들어가도 된다). 서버는 필요 없다.
+2. `examples/sample-site/commerce/index.html`을 브라우저로 연다(문서 사이트 샘플 쪽 `examples/sample-site/system/samples.html`에서 들어가도 된다). 서버는 필요 없다.
 
 ## 화면과 쓰는 컴포넌트
 

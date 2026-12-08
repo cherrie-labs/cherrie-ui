@@ -1,5 +1,6 @@
 {
   "about": "커뮤니티(마실 동네 모임 게시판) 상태 목록. 경로는 이 폴더 기준이다.",
+  "site": {"icon": "chat-circle", "desc": "동네 취미 모임 게시판. 글 목록, 댓글과 답글, 글쓰기, 프로필이 있다.", "parts": ["Tabs", "Avatar", "Timestamp", "ToggleButton", "FileUpload", "TagInput"]},
   "pages": [
     {
       "name": "community-index",

@@ -488,7 +488,7 @@
     return inline(`\`${lv}\`(${l.name}): 행 높이 ${v("row-h")}, 조작 요소 ${v("control-h")}, 절 안 ${v("gap-block")} · 쪽 안 ${v("gap-section")}, 카드 안쪽 ${v("pad-box-block")} · ${v("pad-box-inline")}. ${l.usage || ""}`);
   }
 
-  /* 4. 사이트 성격별 고르기: 단계 셋과 샘플 사이트 열한 곳(포털 포함)의 배정. 배정은 각 사이트 <html> 의 data-density 다 */
+  /* 4. 사이트 성격별 고르기: 단계 셋과 README 「사이트」 표의 사이트(이 문서 사이트 포함)의 배정. 배정은 각 사이트 <html> 의 data-density 다 */
   function siteLink(site, file) { return `../${site.folder ? `${site.folder}/` : ""}${file || "index.html"}`; }
   function pickTables() {
     const sites = D.guides.foundations.sites || [];

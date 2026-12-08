@@ -1,7 +1,7 @@
 /* build.py 가 만든 파일. 손으로 고치지 않는다 — 디자인 시스템을 바꾸면
    python3 examples/sample-site/system/build.py 를 다시 실행한다. */
 window.SystemData = {
- "source": "tokens.json, components/*/README.md(템플릿은 둘째 줄 분류 주석), components/*/preview.html 1행·<html data-density>, themes/themes.json·themes/*.css, examples/sample-site/<사이트>/",
+ "source": "tokens.json, components/*/README.md(템플릿은 둘째 줄 분류 주석), components/*/preview.html 1행·<html data-density>, themes/themes.json·themes/*.css, examples/sample-site/<사이트>/(capture.json 의 site·pages), examples/sample-site/README.md 「사이트」 표",
  "themes": [
   {
    "id": "light",
@@ -11642,7 +11642,8 @@ window.SystemData = {
      }
     ],
     "components": false,
-    "templates": false
+    "templates": false,
+    "samples": false
    },
    {
     "id": "foundations",
@@ -11710,7 +11711,8 @@ window.SystemData = {
      }
     ],
     "components": false,
-    "templates": false
+    "templates": false,
+    "samples": false
    },
    {
     "id": "components",
@@ -11724,7 +11726,8 @@ window.SystemData = {
      }
     ],
     "components": true,
-    "templates": false
+    "templates": false,
+    "samples": false
    },
    {
     "id": "templates",
@@ -11738,7 +11741,8 @@ window.SystemData = {
      }
     ],
     "components": false,
-    "templates": true
+    "templates": true,
+    "samples": false
    },
    {
     "id": "themes",
@@ -11752,7 +11756,8 @@ window.SystemData = {
      }
     ],
     "components": false,
-    "templates": false
+    "templates": false,
+    "samples": false
    },
    {
     "id": "playground",
@@ -11766,7 +11771,23 @@ window.SystemData = {
      }
     ],
     "components": false,
-    "templates": false
+    "templates": false,
+    "samples": false
+   },
+   {
+    "id": "samples",
+    "label": "샘플",
+    "items": [
+     {
+      "key": "samples",
+      "href": "samples.html",
+      "label": "전체 목록",
+      "exists": true
+     }
+    ],
+    "components": false,
+    "templates": false,
+    "samples": true
    },
    {
     "id": "guides",
@@ -11798,7 +11819,8 @@ window.SystemData = {
      }
     ],
     "components": false,
-    "templates": false
+    "templates": false,
+    "samples": false
    }
   ],
   "sections": [
@@ -11852,12 +11874,813 @@ window.SystemData = {
    {
     "id": "samples",
     "label": "샘플",
-    "href": "../index.html",
-    "groups": [],
-    "external": true
+    "href": "samples.html",
+    "groups": [
+     "samples"
+    ],
+    "external": false
    }
   ]
  },
+ "samples": [
+  {
+   "dir": "commerce",
+   "name": "소담 공방 주문 관리",
+   "kind": "업무 관리",
+   "focus": "상태가 많은 데이터 표, 서랍 상세, 일괄 처리, 차트",
+   "icon": "tray",
+   "desc": "작은 도자기 가게의 주문·출고·재고. 상태가 14가지인 주문과 데이터 표가 중심이다.",
+   "parts": [
+    "AppShell",
+    "DataTable",
+    "Drawer",
+    "Chart",
+    "Stat",
+    "Dialog"
+   ],
+   "density": "compact",
+   "pages": [
+    {
+     "file": "index.html",
+     "title": "오늘 현황"
+    },
+    {
+     "file": "orders.html",
+     "title": "주문"
+    },
+    {
+     "file": "products.html",
+     "title": "상품"
+    },
+    {
+     "file": "settings.html",
+     "title": "설정"
+    }
+   ],
+   "states": [
+    {
+     "path": "index.html?scenario=late",
+     "file": "index.html",
+     "note": "출고 마감 뒤, 다음 출고는 월요일"
+    },
+    {
+     "path": "index.html?scenario=closed",
+     "file": "index.html",
+     "note": "상점 닫힘 띠"
+    },
+    {
+     "path": "index.html?scenario=empty",
+     "file": "index.html",
+     "note": "첫 주문 전"
+    },
+    {
+     "path": "index.html?scenario=error",
+     "file": "index.html",
+     "note": "불러오기 실패"
+    },
+    {
+     "path": "orders.html?act=select",
+     "file": "orders.html",
+     "note": "고르기를 켜고 두 건을 고른 채(좁은 폭 쌓인 표에 선택 칸이 나온다)"
+    },
+    {
+     "path": "orders.html?group=action",
+     "file": "orders.html",
+     "note": "처리 필요 묶음"
+    },
+    {
+     "path": "orders.html?scenario=huge",
+     "file": "orders.html",
+     "note": "주문 약 9,900건"
+    },
+    {
+     "path": "orders.html?scenario=empty",
+     "file": "orders.html",
+     "note": "주문 0건"
+    },
+    {
+     "path": "orders.html?open=status:부분 출고",
+     "file": "orders.html",
+     "note": "서랍: 줄마다 상태가 다른 주문"
+    },
+    {
+     "path": "orders.html?open=status:환불 완료",
+     "file": "orders.html",
+     "note": "서랍: 부분 환불과 긴 처리 기록"
+    },
+    {
+     "path": "orders.html?open=status:주소 확인 필요",
+     "file": "orders.html",
+     "note": "서랍: 오류 알림과 동작 단추"
+    },
+    {
+     "path": "orders.html?open=SD-25190",
+     "file": "orders.html",
+     "note": "서랍: 긴 받는 분 이름·주소·요청 사항"
+    },
+    {
+     "path": "orders.html?open=status:출고 준비&act=invoice&invalid=1",
+     "file": "orders.html",
+     "note": "송장 등록 대화상자, 빈 칸 오류"
+    },
+    {
+     "path": "products.html?expand=P02",
+     "file": "products.html",
+     "note": "옵션 펼침, 품절·재고 부족"
+    },
+    {
+     "path": "settings.html?invalid=1",
+     "file": "settings.html",
+     "note": "폼 오류 세 칸"
+    },
+    {
+     "path": "settings.html?act=close",
+     "file": "settings.html",
+     "note": "상점 닫기 확인"
+    },
+    {
+     "path": "orders.html?act=tip",
+     "file": "orders.html",
+     "note": "새로고침 단추의 Tooltip을 연 채로"
+    },
+    {
+     "path": "orders.html?open=status:배송 중",
+     "file": "orders.html",
+     "note": "서랍: 배송지 머리의 출력 ButtonGroup, 송장 번호 복사 단추"
+    }
+   ],
+   "thumb": true
+  },
+  {
+   "dir": "blog",
+   "name": "느린 기록",
+   "kind": "블로그",
+   "focus": "긴 본문, 목차, 코드 블록, 댓글, 글 목록",
+   "icon": "article",
+   "desc": "한 사람이 쓰는 개발·생활 글. 긴 본문, 목차, 코드, 댓글처럼 읽는 화면을 본다.",
+   "parts": [
+    "TopNav",
+    "Prose",
+    "CodeBlock",
+    "Pagination",
+    "Tag",
+    "TextField"
+   ],
+   "density": "spacious",
+   "pages": [
+    {
+     "file": "index.html",
+     "title": "글"
+    },
+    {
+     "file": "post.html",
+     "title": "글"
+    },
+    {
+     "file": "archive.html",
+     "title": "보관함"
+    },
+    {
+     "file": "about.html",
+     "title": "소개"
+    }
+   ],
+   "states": [
+    {
+     "path": "index.html?q=고양이",
+     "file": "index.html",
+     "note": "검색 결과 없음"
+    },
+    {
+     "path": "index.html?scenario=empty",
+     "file": "index.html",
+     "note": "글 0편"
+    },
+    {
+     "path": "index.html?scenario=error",
+     "file": "index.html",
+     "note": "불러오기 실패, 다시 시도"
+    },
+    {
+     "path": "post.html?id=no-friday-deploy",
+     "file": "post.html",
+     "note": "긴 글: 목차, 표, Bash·YAML 코드, 그림 자리, 각주, 댓글 답글"
+    },
+    {
+     "path": "post.html?id=sourdough-90days#s-4",
+     "file": "post.html",
+     "note": "본문 속 다른 사람의 인용(Blockquote). prose 안에서 회색 상자가 겹치는 결함이 보인다"
+    },
+    {
+     "path": "post.html?id=first-postmortem",
+     "file": "post.html",
+     "note": "아주 긴 제목(경로·제목·보관함)"
+    },
+    {
+     "path": "post.html?id=first-snow",
+     "file": "post.html",
+     "note": "한 줄짜리 글, 목차 없음"
+    },
+    {
+     "path": "post.html?id=new-laptop#comments",
+     "file": "post.html",
+     "note": "댓글 46개(답글 포함 75), 긴 이름·긴 댓글·끊을 곳 없는 주소, 더 보기"
+    },
+    {
+     "path": "post.html?id=books-to-read&invalid=1#t-write",
+     "file": "post.html",
+     "note": "태그 없는 글, 댓글 0개, 댓글 폼 오류 네 칸"
+    },
+    {
+     "path": "about.html?invalid=1",
+     "file": "about.html",
+     "note": "구독 폼 오류(메일 꼴 틀림, 동의 빠짐)"
+    }
+   ],
+   "thumb": true
+  },
+  {
+   "dir": "landing",
+   "name": "모아",
+   "kind": "랜딩 페이지",
+   "focus": "첫 화면, 가격표, 자주 묻는 질문, 문의 폼, 단계형 가입",
+   "icon": "globe-simple",
+   "desc": "가게의 예약·대기 알림 서비스 소개. 첫 화면, 가격표, 자주 묻는 질문, 문의 폼, 단계형 가입이 있다.",
+   "parts": [
+    "TopNav",
+    "SegmentedControl",
+    "Accordion",
+    "Stepper",
+    "SelectableCard"
+   ],
+   "density": "spacious",
+   "pages": [
+    {
+     "file": "index.html",
+     "title": "모아"
+    },
+    {
+     "file": "signup.html",
+     "title": "가입"
+    }
+   ],
+   "states": [
+    {
+     "path": "index.html?billing=year#pricing",
+     "file": "index.html",
+     "note": "연간 요금, 추천 요금제 강조, 기능 비교 표"
+    },
+    {
+     "path": "index.html?scenario=long&billing=year#pricing",
+     "file": "index.html",
+     "note": "아주 긴 요금제 이름과 1,075,000원/월 금액, 긴 가게·손님 이름"
+    },
+    {
+     "path": "index.html?scenario=empty",
+     "file": "index.html",
+     "note": "제품 모형의 대기 손님 0팀"
+    },
+    {
+     "path": "index.html?form=invalid",
+     "file": "index.html",
+     "note": "도입 문의를 비워 보내 오류 요약과 칸 오류 다섯 개"
+    },
+    {
+     "path": "index.html?scenario=error&form=submit",
+     "file": "index.html",
+     "note": "문의 보내기 실패와 「다시 보내기」"
+    },
+    {
+     "path": "index.html?form=submit",
+     "file": "index.html",
+     "note": "문의를 보낸 뒤 받은 내용 요약"
+    },
+    {
+     "path": "signup.html?step=3&plan=shop",
+     "file": "signup.html",
+     "note": "가입 3단계: 요금제 고르기(SelectableCard)"
+    },
+    {
+     "path": "signup.html?step=2&otp=wrong",
+     "file": "signup.html",
+     "note": "번호 인증 2단계: 틀린 인증번호 오류, 남은 시간 03:00, 남은 시도 4번"
+    },
+    {
+     "path": "signup.html?invalid=1",
+     "file": "signup.html",
+     "note": "가입 1단계를 비워 넘기려 해 칸 오류 세 개"
+    },
+    {
+     "path": "signup.html?scenario=error&step=4&agree=all&submit=1",
+     "file": "signup.html",
+     "note": "약관 동의 뒤 가입 실패와 「다시 시도」"
+    }
+   ],
+   "thumb": true
+  },
+  {
+   "dir": "docs",
+   "name": "잇다 문서",
+   "kind": "개발 문서",
+   "focus": "문서 트리, 코드 탭, API 표, 검색 창, 옛 버전 띠",
+   "icon": "file-text",
+   "desc": "일정 알림 라이브러리의 문서. 문서 트리, 코드 탭, API 표, 검색 창을 본다.",
+   "parts": [
+    "TreeList",
+    "Tabs",
+    "CodeBlock",
+    "CommandPalette",
+    "Table",
+    "Banner"
+   ],
+   "density": "regular",
+   "pages": [
+    {
+     "file": "index.html",
+     "title": "설치와 첫 알림"
+    },
+    {
+     "file": "guide.html",
+     "title": "반복 알림과 시간대"
+    },
+    {
+     "file": "api.html",
+     "title": "API 참조"
+    },
+    {
+     "file": "changelog.html",
+     "title": "변경 기록"
+    }
+   ],
+   "states": [
+    {
+     "path": "guide.html#states",
+     "file": "guide.html",
+     "note": "상태도(Mermaid → Armatura 렌더), 좁은 폭에서 가로 스크롤, 영문 선 라벨이 대문자로 바뀌는 결함"
+    },
+    {
+     "path": "guide.html#route",
+     "file": "guide.html",
+     "note": "손으로 배치한 구조도(Diagram). 390px에서는 그림 상자 안에서 가로로 스크롤한다"
+    },
+    {
+     "path": "guide.html#rule",
+     "file": "guide.html",
+     "note": "아주 긴 코드 한 줄(가로 스크롤), 짧은 인라인 코드가 줄 끝에서 쪼개지는 결함"
+    },
+    {
+     "path": "api.html#schedule-recurring",
+     "file": "api.html",
+     "note": "긴 함수 이름, 긴 타입 이름이 든 매개변수 표, 새 기능 배지"
+    },
+    {
+     "path": "api.html#set-quiet-hours",
+     "file": "api.html",
+     "note": "「더 이상 쓰지 않음」 배지와 diff 코드"
+    },
+    {
+     "path": "api.html?v=2.4",
+     "file": "api.html",
+     "note": "옛 버전 띠, 고른 버전에 없는 함수의 알림 상자"
+    },
+    {
+     "path": "index.html?q=웹훅",
+     "file": "index.html",
+     "note": "검색 팔레트, 결과 없음"
+    },
+    {
+     "path": "api.html?nav=open",
+     "file": "api.html",
+     "note": "문서 트리 서랍(좁은 폭에서 메뉴 단추가 여는 것), 긴 함수 이름이 서랍 밖으로 넘치는 결함"
+    },
+    {
+     "path": "index.html?scenario=error",
+     "file": "index.html",
+     "note": "문서 불러오기 실패, 다시 시도 단추"
+    }
+   ],
+   "thumb": true
+  },
+  {
+   "dir": "workspace",
+   "name": "한마당",
+   "kind": "협업 도구",
+   "focus": "이슈 목록과 보드, 이슈 서랍, 달력, 팀원 관리",
+   "icon": "check-square",
+   "desc": "작은 팀의 이슈·일정 관리. 목록과 보드, 이슈 서랍, 달력이 있다.",
+   "parts": [
+    "AppShell",
+    "DataTable",
+    "Drawer",
+    "Calendar",
+    "MultiSelect",
+    "Combobox"
+   ],
+   "density": "compact",
+   "pages": [
+    {
+     "file": "index.html",
+     "title": "내 할 일"
+    },
+    {
+     "file": "issues.html",
+     "title": "이슈"
+    },
+    {
+     "file": "calendar.html",
+     "title": "일정"
+    },
+    {
+     "file": "team.html",
+     "title": "팀원"
+    }
+   ],
+   "states": [
+    {
+     "path": "index.html?scenario=empty",
+     "file": "index.html",
+     "note": "팀을 막 만든 상태, 이슈 0건"
+    },
+    {
+     "path": "issues.html?view=board",
+     "file": "issues.html",
+     "note": "보드 보기. 390px 에서 가로 스크롤"
+    },
+    {
+     "path": "issues.html?scenario=huge&view=board",
+     "file": "issues.html",
+     "note": "이슈 600건, 「할 일」 열 215장(40장 뒤 더 보기)"
+    },
+    {
+     "path": "issues.html?scenario=error",
+     "file": "issues.html",
+     "note": "불러오기 실패와 다시 시도"
+    },
+    {
+     "path": "issues.html?open=long",
+     "file": "issues.html",
+     "note": "서랍: 아주 긴 제목, 설명(Markdown), 하위 작업, 댓글, 활동 기록"
+    },
+    {
+     "path": "issues.html?act=new&invalid=1",
+     "file": "issues.html",
+     "note": "새 이슈 대화상자, 빈 제목·프로젝트 오류와 지난 마감일"
+    },
+    {
+     "path": "issues.html?act=menu",
+     "file": "issues.html",
+     "note": "목록 첫 행의 오른쪽 클릭 메뉴(상태·담당자·복사·삭제)"
+    },
+    {
+     "path": "issues.html?view=board&act=menu",
+     "file": "issues.html",
+     "note": "보드 첫 카드의 오른쪽 클릭 메뉴"
+    },
+    {
+     "path": "index.html?act=noti",
+     "file": "index.html",
+     "note": "위 막대의 알림 팝오버(읽지 않은 알림 5개, 모두 읽음)"
+    }
+   ],
+   "thumb": true
+  },
+  {
+   "dir": "store",
+   "name": "소담 공방 상점",
+   "kind": "쇼핑몰",
+   "focus": "상품 격자와 상세, 옵션, 장바구니, 단계형 주문. 아홉 사이트 가운데 이곳만 소비자 화면 프리셋(`<html data-preset=\"consumer\">`, 주 단추가 체리)을 쓴다",
+   "icon": "storefront",
+   "desc": "주문 관리와 같은 가게의 고객용 상점. 상품 목록, 옵션 고르기, 장바구니, 단계형 주문이 있다.",
+   "parts": [
+    "TopNav",
+    "Card",
+    "NumberInput",
+    "Stepper",
+    "SelectableCard",
+    "Progress"
+   ],
+   "density": "regular",
+   "pages": [
+    {
+     "file": "index.html",
+     "title": "상품"
+    },
+    {
+     "file": "product.html",
+     "title": "상품 상세"
+    },
+    {
+     "file": "cart.html",
+     "title": "장바구니"
+    },
+    {
+     "file": "checkout.html",
+     "title": "주문하기"
+    }
+   ],
+   "states": [
+    {
+     "path": "index.html?cat=deco&price=10000",
+     "file": "index.html",
+     "note": "분류 화병과 소품 + 가격 상한 10,000원, 결과 0개와 조건 지우기"
+    },
+    {
+     "path": "index.html?scenario=error",
+     "file": "index.html",
+     "note": "불러오기 실패와 다시 시도"
+    },
+    {
+     "path": "product.html?id=P02",
+     "file": "product.html",
+     "note": "옵션 셋 중 품절 하나, 긴 포장 옵션 이름"
+    },
+    {
+     "path": "product.html?id=P09",
+     "file": "product.html",
+     "note": "주문 제작, 각인 글자 칸과 글자 수"
+    },
+    {
+     "path": "cart.html?cart=demo",
+     "file": "cart.html",
+     "note": "품절 줄 경고, 할인 줄, 각인 줄, 무료 배송 달성"
+    },
+    {
+     "path": "cart.html?scenario=empty",
+     "file": "cart.html",
+     "note": "빈 장바구니"
+    },
+    {
+     "path": "checkout.html?cart=demo&invalid=1",
+     "file": "checkout.html",
+     "note": "배송지 빈 칸 오류 다섯과 오류 요약"
+    },
+    {
+     "path": "checkout.html?cart=demo&fill=jeju&step=2&pay=deposit&coupon=WINTER10",
+     "file": "checkout.html",
+     "note": "무통장입금 기한, 쿠폰, 제주 추가 배송비가 겹친 합계"
+    },
+    {
+     "path": "checkout.html?cart=demo&fill=jeju&step=3&pay=deposit&coupon=WINTER10&done=1",
+     "file": "checkout.html",
+     "note": "주문 완료, 입금 대기"
+    }
+   ],
+   "thumb": true
+  },
+  {
+   "dir": "community",
+   "name": "마실",
+   "kind": "커뮤니티",
+   "focus": "게시판 목록, 댓글과 답글, 글쓰기, 프로필",
+   "icon": "chat-circle",
+   "desc": "동네 취미 모임 게시판. 글 목록, 댓글과 답글, 글쓰기, 프로필이 있다.",
+   "parts": [
+    "Tabs",
+    "Avatar",
+    "Timestamp",
+    "ToggleButton",
+    "FileUpload",
+    "TagInput"
+   ],
+   "density": "regular",
+   "pages": [
+    {
+     "file": "index.html",
+     "title": "게시판"
+    },
+    {
+     "file": "thread.html",
+     "title": "글"
+    },
+    {
+     "file": "write.html",
+     "title": "글쓰기"
+    },
+    {
+     "file": "profile.html",
+     "title": "프로필"
+    }
+   ],
+   "states": [
+    {
+     "path": "index.html?scenario=empty",
+     "file": "index.html",
+     "note": "글 0개, 모임 0개"
+    },
+    {
+     "path": "index.html?scenario=error",
+     "file": "index.html",
+     "note": "불러오기 실패와 다시 시도"
+    },
+    {
+     "path": "thread.html?id=p18",
+     "file": "thread.html",
+     "note": "댓글 300개, 지운 댓글 자리, 20개씩 더 보기"
+    },
+    {
+     "path": "thread.html?id=p07",
+     "file": "thread.html",
+     "note": "아주 긴 제목, 긴 별명의 글쓴이, 모임 정보"
+    },
+    {
+     "path": "thread.html?id=p15&invalid=1",
+     "file": "thread.html",
+     "note": "댓글 0개와 빈 댓글 제출 오류, 사진 3장 자리"
+    },
+    {
+     "path": "thread.html?id=p36",
+     "file": "thread.html",
+     "note": "탈퇴한 사용자의 글"
+    },
+    {
+     "path": "write.html?invalid=1",
+     "file": "write.html",
+     "note": "빈 칸으로 올려 오류 요약과 칸별 오류"
+    },
+    {
+     "path": "write.html?act=meeting",
+     "file": "write.html",
+     "note": "말머리 「모임」과 지난 시각을 고른 모임 일시 오류, 서식 도구 줄"
+    },
+    {
+     "path": "write.html?act=leave",
+     "file": "write.html",
+     "note": "쓰던 글이 있는 채로 나가기 확인 대화상자"
+    },
+    {
+     "path": "profile.html?u=u19&act=report",
+     "file": "profile.html",
+     "note": "긴 별명 프로필과 신고 대화상자(제목이 넘친다)"
+    },
+    {
+     "path": "profile.html?u=u02&act=block",
+     "file": "profile.html",
+     "note": "보통 길이 별명의 차단 대화상자(제목이 한 줄에 들어간다)"
+    }
+   ],
+   "thumb": true
+  },
+  {
+   "dir": "booking",
+   "name": "자리",
+   "kind": "예약",
+   "focus": "날짜·시간대 고르기, 남은 자리, 단계형 예약과 취소",
+   "icon": "calendar-blank",
+   "desc": "원데이 수업·작업실 예약. 날짜와 시간대 고르기, 인원별 금액, 단계형 예약과 취소가 있다.",
+   "parts": [
+    "DateRangeInput",
+    "Calendar",
+    "SelectableCard",
+    "Stepper",
+    "Dialog"
+   ],
+   "density": "regular",
+   "pages": [
+    {
+     "file": "index.html",
+     "title": "공방 수업과 작업실 찾기"
+    },
+    {
+     "file": "detail.html",
+     "title": "수업 상세"
+    },
+    {
+     "file": "reserve.html",
+     "title": "예약하기"
+    },
+    {
+     "file": "mine.html",
+     "title": "내 예약"
+    }
+   ],
+   "states": [
+    {
+     "path": "index.html?area=mullae&from=2026-12-05&to=2026-12-05&people=3",
+     "file": "index.html",
+     "note": "고른 날에 3명이 들어갈 자리 없음, 모두 찬 곳 묶음"
+    },
+    {
+     "path": "index.html?scenario=empty",
+     "file": "index.html",
+     "note": "열린 수업 0건"
+    },
+    {
+     "path": "detail.html?id=R01&date=2026-12-05&people=2",
+     "file": "detail.html",
+     "note": "1자리 남은 시간대가 2명이라 꺼짐, 마감 시간대, 다음 날 전부 마감"
+    },
+    {
+     "path": "detail.html?id=R09",
+     "file": "detail.html",
+     "note": "4주 동안 모든 시간 마감, 빈자리 알림"
+    },
+    {
+     "path": "reserve.html?id=R01&date=2026-12-05&time=14:00&people=1&step=3&hold=60",
+     "file": "reserve.html",
+     "note": "결제 단계: 자리 잡아 두기 남은 시간 01:00"
+    },
+    {
+     "path": "reserve.html?id=R01&date=2026-12-05&time=14:00&people=1&expired=1",
+     "file": "reserve.html",
+     "note": "자리를 잡아 둔 시간이 끝나 1단계로 돌아온 안내"
+    },
+    {
+     "path": "reserve.html?id=R05&date=2026-12-06&time=16:00&people=1&step=2&invalid=1",
+     "file": "reserve.html",
+     "note": "예약자 정보: 빈 칸·틀린 꼴 오류 문구가 다름"
+    },
+    {
+     "path": "mine.html?act=cancel&rid=JR-48452",
+     "file": "mine.html",
+     "note": "취소 확인: 50% 환불 계산"
+    },
+    {
+     "path": "mine.html?act=change&rid=JR-48213&time=16:30",
+     "file": "mine.html",
+     "note": "시간 바꾸기: 시간대를 고르지 않고 제출한 오류"
+    },
+    {
+     "path": "mine.html?scenario=error",
+     "file": "mine.html",
+     "note": "불러오기 실패, 다시 시도"
+    }
+   ],
+   "thumb": true
+  },
+  {
+   "dir": "finance",
+   "name": "살림",
+   "kind": "가계부",
+   "focus": "큰 숫자, 차트, 거래 표, 예산 사용률",
+   "icon": "wallet",
+   "desc": "한 가구의 수입·지출·예산. 큰 숫자, 차트, 거래 표, 예산 사용률이 중심이다.",
+   "parts": [
+    "Stat",
+    "Chart",
+    "DataTable",
+    "Drawer",
+    "Slider",
+    "Progress"
+   ],
+   "density": "regular",
+   "pages": [
+    {
+     "file": "index.html",
+     "title": "이번 달"
+    },
+    {
+     "file": "transactions.html",
+     "title": "거래 내역"
+    },
+    {
+     "file": "budget.html",
+     "title": "예산"
+    },
+    {
+     "file": "report.html",
+     "title": "연간 보고"
+    }
+   ],
+   "states": [
+    {
+     "path": "index.html?scenario=noincome",
+     "file": "index.html",
+     "note": "이번 달 수입 0원, 저축률 —"
+    },
+    {
+     "path": "index.html?scenario=empty",
+     "file": "index.html",
+     "note": "가입 첫날, 거래 0건"
+    },
+    {
+     "path": "index.html?scenario=error",
+     "file": "index.html",
+     "note": "불러오기 실패와 다시 시도"
+    },
+    {
+     "path": "transactions.html?scenario=huge&from=2026-01-01",
+     "file": "transactions.html",
+     "note": "거래 2,000건"
+    },
+    {
+     "path": "transactions.html?open=fx&split=1",
+     "file": "transactions.html",
+     "note": "서랍: 외화 결제와 나누기 줄"
+    },
+    {
+     "path": "transactions.html?add=1&invalid=1",
+     "file": "transactions.html",
+     "note": "거래 추가: 빈 내용과 0원 금액 오류"
+    },
+    {
+     "path": "budget.html?changed=1",
+     "file": "budget.html",
+     "note": "저장 전 바뀐 칸 3개, 넘음·80% 막대"
+    }
+   ],
+   "thumb": true
+  }
+ ],
  "search": {
   "components": [
    {
@@ -17417,7 +18240,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "화면 견본 `components/Template*/` — 목록→상세, 설정, 폼, 로그인, 오류, 첫 사용 빈 화면. 새 화면은 템플릿 쪽(`examples/sample-site/system/templates.html`, 분류 탭과 큰 썸네일)에서 가장 가까운 견본을 골라 그 `preview.html`을 복사해 시작한다."
+           "text": "화면 견본 `components/Template*/` — 목록→상세, 설정, 폼, 로그인, 오류, 첫 사용 빈 화면. 새 화면은 템플릿 쪽(`examples/sample-site/system/templates.html`, 분류 탭과 큰 썸네일)에서 가장 가까운 견본을 골라 그 `preview.html`을 복사해 시작한다. 문서 사이트는 `examples/sample-site/index.html`(개요로 넘긴다)에서 시작하고, 부품을 붙인 사이트들은 위 막대 「샘플」(`examples/sample-site/system/samples.html`)에 있다."
           }
          ],
          "num": 3
@@ -17916,7 +18739,7 @@ window.SystemData = {
    "rules": {
     "file": "dist/AGENTS.armatura.md",
     "name": "AGENTS.armatura.md",
-    "text": "# Armatura 규칙 요약\n\n<!-- 손으로 고치지 않는다. Armatura 원본의 scripts/build_rules.py 가 README.md·USING.md 에서 만든다. 원본 판 3. -->\n\n이 프로젝트의 화면은 Armatura 판 3의 토큰과 `ui-` 부품으로 짠다. 아래는 원본의 `USING.md` 절과 `README.md` 「간격」「상태 색」 절은 그대로, 나머지 `README.md` 절은 항목마다 첫 문장(짧거나 예외를 말하면 둘째 문장까지)만 옮긴 것이다.\n\n`<Armatura 원본>/`로 시작하는 경로와 글 속의 「README 「글자」」 같은 문서 이름은 이 프로젝트가 아니라 Armatura 원본 저장소를 가리킨다. 규칙 전문과 부품마다의 마크업은 원본에서 읽는다.\n\n## 먼저 읽을 것\n\n원천: `USING.md` 「먼저 읽을 것」\n\n1. `<Armatura 원본>/README.md` — 규칙 전부(뼈대와 살, 문구, 색·상태, 글자, 간격, 움직임, 접근성, 아이콘, 컴포넌트 목록). 화면을 만들기 전에 끝까지 읽는다.\n2. 쓸 컴포넌트마다 `<Armatura 원본>/components/<이름>/README.md`(언제 쓰나·마크업·행동·움직임·하지 말 것)와 `preview.html`(그대로 옮겨 쓸 수 있는 마크업 예시).\n3. 화면 견본 `<Armatura 원본>/components/Template*/` — 목록→상세, 설정, 폼, 로그인, 오류, 첫 사용 빈 화면. 새 화면은 템플릿 쪽(`<Armatura 원본>/examples/sample-site/system/templates.html`, 분류 탭과 큰 썸네일)에서 가장 가까운 견본을 골라 그 `preview.html`을 복사해 시작한다.\n4. `<Armatura 원본>/patterns.md`(갱신되는 목록 같은 반복 문제의 해법)와 `<Armatura 원본>/copy.md`(표준 문구).\n\n## 프로젝트에 넣을 때\n\n원천: `USING.md` 「3. 프로젝트에 넣는다」\n\n| 프로젝트 | 넣는 법 |\n| --- | --- |\n| 정적 HTML·서버 템플릿 | `armatura.css`·`armatura.js`를 `vendor/armatura/`에 두고 불러온다. 마크업은 `preview.html`에서 옮긴다. |\n| React·Vue·Svelte | CSS는 그대로 불러오고, 컴포넌트는 그 프레임워크로 다시 짜되 **클래스 이름·속성(`aria-*`, `data-*`)은 미리보기 마크업 그대로** 쓴다. 열고 닫기·포커스 같은 행동은 `armatura.js`를 쓰거나, 그 프레임워크의 접근성 라이브러리(Radix 등)로 대신한다. 아이콘은 `@phosphor-icons/react`·`@phosphor-icons/vue`(이름이 같다). |\n| claude.ai 아티팩트 | 아래 「아티팩트에서」. |\n\n공통 규칙:\n- 바깥 요소(대개 `body`)에 `class=\"ui-root\"`, 제품 CSS 맨 앞에 `@layer armatura, product;`. 제품 스타일은 `@layer product { … }` 안에 쓴다.\n- 부품 CSS와 `<Armatura 원본>/tokens.css`를 같은 판으로 복사한다. 부품 CSS는 그 판의 `<Armatura 원본>/tokens.css`가 선언하는 역할 토큰(`--gap-block`·`--row-h` 등)을 읽고 폴백 값을 적지 않는다. 한쪽만 새 판으로 바꾸면 없는 변수를 읽은 간격이 0이 된다. `armatura.css`는 둘을 이미 한 파일에 담았다. 판 번호는 `<Armatura 원본>/tokens.json`의 `version`이다.\n- 복사해 온 `armatura.css`·`armatura.js`는 고치지 않는다. 바꿀 것은 제품 층에서 덮어쓴다. 파일 첫 줄에 원본 커밋을 적어 둔다(`/* Armatura @<git sha> */`).\n- 견본 테마(`<Armatura 원본>/themes/<id>.css`)는 `armatura.css` 뒤에 불러온다. 합본의 토큰이 층 밖 맨 위에 있어 앞에 둔 테마는 진다. `<Armatura 원본>/tokens.css`·`bundle.css`를 따로 쓰면 그 사이에 둔다(`<Armatura 원본>/themes/README.md` 「쓰는 법」).\n- 제품에만 있는 컴포넌트는 `ui-` 대신 제품 접두(`app-`)를 쓰고, 값은 Armatura 토큰(`var(--surface)` 등)에서만 가져온다. 새 색·px를 만들지 않는다.\n- 아이콘은 Phosphor 한 벌. 손으로 그리지 않는다.\n- 글꼴은 링크 두 개로 불러온다. 본문·제목은 Pretendard(쓰는 글자만 받는 분할판), 코드는 IBM Plex Mono:\n  `https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css` 와 `https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap`\n  Pretendard는 jsDelivr의 npm 경로(`/npm/pretendard@1.3.9/…`)로 부른다. claude.ai 아티팩트의 CSP(불러올 수 있는 주소 목록)가 이 경로를 허용하고, GitHub 경로(`/gh/…`)는 막는다. 저장소의 샘플·미리보기도 모두 이 주소를 쓴다.\n\n## 밀도와 폭\n\n원천: `USING.md` 「4. 밀도와 폭을 고른다」\n\n사이트 하나에 밀도 하나다. 사이트 성격으로 단계를 고른다. 값은 README 「밀도」와 디자인 시스템 문서의 「간격과 밀도」 쪽에 있다.\n\n| 사이트 성격 | 단계 | 샘플(`<Armatura 원본>/examples/sample-site/`) |\n| --- | --- | --- |\n| 행 수십~수백 개를 훑고 고치는 업무 화면(주문·재고 관리, 이슈 목록, 관리 콘솔) | `compact` | `commerce`·`workspace` |\n| 찾아 읽고 조금 조작하는 화면(문서, 소비자 앱, 설정) | `regular`(기본값) | `docs`·`store`·`community`·`booking`·`finance`·`system` |\n| 처음부터 끝까지 읽거나 한 가지를 결정하는 화면(읽는 글, 랜딩) | `spacious` | `blog`·`landing` |\n\n1. 고른 단계를 `<html data-density=\"…\">`로 단다. `regular`도 적는다. 속성이 없으면 정적 검사(`<Armatura 원본>/scripts/check_spacing.py`)가 경고한다.\n2. 쪽 본문을 `<main class=\"ui-page\">`로 감싼다. `AppShell` 안에서는 `ui-app-shell__main` 안의 `<div class=\"ui-page\">`다.\n3. 글 쪽은 쪽 틀에 `data-frame=\"read\"`를 단다. 랜딩 띠 쪽은 `data-frame=\"bands\"`다. 목록·설정 쪽은 달지 않는다.\n4. 사이트 전체가 읽는 글이면 `<html>`에 `data-width=\"read\"`를 더 단다. 본문 폭이 `read-max`로 줄어든다.\n5. 열이 7개 이상인 업무 목록 쪽은 그 쪽 틀에 `data-width=\"full\"`을 단다.\n6. `spacious` 쪽 안의 폼·표·가격 견줌표는 테두리나 바탕이 있는 상자에 `data-density=\"regular\"`를 단다.\n\n`compact` 사이트에서는 `ui-btn--sm`·`ui-table--compact`를 적지 않는다. 행과 밀도가 조작 요소 크기를 정한다. 쪽 틀과 겉 틀(`AppShell`·`TopNav --full` + `ui-page-shell`·`TopNav`)의 조합은 디자인 시스템 문서의 「레이아웃」 쪽에 있다.\n\n## 화면을 짤 때\n\n원천: `USING.md` 「5. 화면을 짠다」\n\n- 바깥은 `AppShell`(사이드바·상단 막대·본문), 화면 안은 `Container`·`Stack`·`Grid`·`Section`으로 배치한다. 요소마다 margin을 주지 않는다.\n- 상태는 `Badge`(상태)와 `Tag`(분류)를 섞지 않는다. 빈 자리·불러오는 중·오류는 `EmptyState`·`Skeleton`으로.\n- 제품 CSS에서 글자 크기·줄 높이를 직접 쓰지 않는다(`font: 13px/20px …` 금지). `font: var(--type-body-sm)` 또는 `font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line)`로 쓴다. 변수는 스타일마다 `--type-<이름>`(축약)·`-size`·`-line`·`-weight`와, 자간이 있는 `display-lg`·`display`·`heading-1`~`3`·`overline`의 `-tracking`이다. `font` 축약은 자간을 건드리지 않으니 `letter-spacing: var(--type-heading-2-tracking)`을 따로 쓴다. 크기와 줄 높이를 서로 다른 스타일에서 섞지 않는다. 목록은 README 「글자」.\n- 문구는 README 「내용 원칙」과 `<Armatura 원본>/copy.md`를 따른다. 날짜·숫자는 `Armatura.format`으로 만든다.\n- 쪽 여백은 `--page-gutter` 하나로 맞춘다. 600px 미만에서 표 감싸개(`ui-table-wrap`)·카드 목록(`ui-list--card`)·한 면 요약 묶음(`ui-stat-group--joined`)·테두리 알림(`ui-alert--outline`)은 바깥 상자를 버리고 화면 끝까지 붙는다. 이것이 기본값이다. 부품은 `--page-gutter`만큼 음수 여백을 써서 화면 끝에 닿고, 행 글자는 쪽 제목과 같은 선에서 시작한다. `--page-gutter`는 밀도 역할이라 `<html data-density>`가 값을 정한다(768px 이상 `compact` 24 · `regular`·`spacious` 32, 미만 16). 쪽 본문은 쪽 틀 `<main class=\"ui-page\">`로 감싼다. 쪽 틀이 이 값으로 좌우 여백을 주고 위·아래 여백(`page-pad-top`·`page-pad-bottom`)과 덩어리 사이(`gap-section`)도 준다(`<Armatura 원본>/components/Page`). 제품 CSS에서 `--page-gutter`를 다시 선언하지 않는다. 여백을 바꾸려면 사이트 밀도를 고른다. 카드·대화상자·서랍·시트·팝오버 안은 붙지 않는다. 상자를 남겨야 하는 자리에는 그 요소나 조상에 `data-bleed=\"off\"`를 단다. 넘쳐서 끝까지 밀리는 쪽 안 분할 선택(`ui-segmented`)도 이 표시를 따른다.\n- 끝나면 두 테마(`data-theme=\"light\"`·`\"dark\"`)와 휴대폰 폭(390px)에서 한 번씩 본다.\n\n## 간격\n\n원천: `README.md` 「간격 — 그릇이 정한다」\n\n- 간격은 원시 값(`space-*`)이 아니라 역할 토큰에서 고른다. 역할은 요소가 어느 그릇 안에 있느냐로 정해진다. 항목 안 낱말과 아이콘 사이는 `space-4`, 한 항목의 두 줄 사이 `gap-tight`, 줄 안 `gap-item`, 상자 안 `gap-group`, 절 안 `gap-block`, 쪽 안 `gap-section`이다.\n- **묶음 안은 가깝게, 묶음 사이는 멀게.** 절 안 덩어리 사이(`gap-block`)와 쪽 안 덩어리 사이(`gap-section`)는 모든 밀도와 모든 폭에서 1:2다. 두 값이 비슷하면 모든 것이 고르게 떠서 답답해 보인다. 그래서 절 제목 아래(`gap-block`)는 절 위(`gap-section`)보다 좁다.\n- 한 그릇 안의 형제 사이는 한 값이다. 요소마다 margin을 주지 않고 부모의 `gap`으로 준다. 쪽의 위·아래·좌우 여백과 큰 덩어리 사이는 쪽 틀(`ui-page`)이 준다(`Page`).\n- 카드·타일 안쪽은 `pad-box-block`·`pad-box-inline`, 표·목록 행의 위아래는 `pad-row-block`이다. 행의 첫 칸 왼쪽과 끝 칸 오른쪽은 `pad-box-inline`이라 카드 안 글자와 표 안 글자가 같은 선에서 시작한다.\n- 부품 안쪽의 고정 치수(배지 안쪽, 메뉴 항목 높이)만 `space-*`를 직접 쓴다. 화면을 조립하는 CSS는 `space-16` 이상을 직접 쓰지 않는다. `<Armatura 원본>/scripts/check_spacing.py`가 샘플 사이트에서 이 자리를 센다.\n\n## 상태 색\n\n원천: `README.md` 「상태 색 — 색 하나에 뜻 하나」\n\n| 상태 | 진한 색(아이콘·점·테두리) | 옅은 바탕 | 글자 | 뜻 |\n| --- | --- | --- | --- | --- |\n| success | `success` | `success-soft` | `success-text` | 끝났다·정상이다 |\n| info | `info` | `info-soft` | `info-text` | 진행 중이다·알아 두면 좋다 |\n| warning | `warning` | `warning-soft` | `warning-text` | 누군가의 답·확인을 기다린다·곧 문제가 된다 |\n| danger | `danger` | `danger-soft` | `danger-text` | 막혔다·실패했다·되돌릴 수 없다 |\n| 중립 | `text-3` | `surface-sunken` | `text-2` | 시작 전·꺼짐·판단할 수 없음 |\n\n- 자리마다 낱말이 달라도(완료·반영됨·성공) 뜻이 같으면 같은 상태 색을 쓴다. 제품은 낱말을 상태에 놓는 대응표를 하나 갖는다.\n- 상태 색은 브랜드 색을 따라 바뀌지 않는다. 브랜드가 빨강이어도 `danger`는 그대로다.\n- 색만으로 상태를 말하지 않는다. 낱말이나 아이콘이 늘 같이 간다(`Badge`, `Alert`, `Toast`).\n- 분류(종류·출처·부서)는 상태가 아니다. 상태 색 대신 테두리만 있는 중립 `Tag`로 그린다. 같은 색이 상태로 읽히기 때문이다.\n- 상태 색은 두 벌이다. 점·아이콘·테두리처럼 작은 표식은 진한 색(`success` …), 누적 막대 칸처럼 면적이 있는 표식은 채도를 낮춘 채움 색(`success-fill`·`info-fill`·`warning-fill`·`danger-fill`)이다. 진한 색을 넓게 칠하면 여러 칸이 이어질 때 화면이 시끄러워진다. 채움 색도 `surface` 위 3:1 이상이다.\n- 상태를 더 나눠야 하면(예: 「이번 범위 밖」) 새 색을 만들지 말고 기존 색에 모양(빗금·속 빈 점)을 더한 변형으로 만든다.\n\n## 글자\n\n원천: `README.md` 「글자」 · 항목마다 첫 문장\n\n- 세 역할이다. 제목·큰 숫자는 `font-display`(`display-lg`, `display`, `heading-*`), 본문은 `font-sans`(Pretendard), 코드는 `font-mono`(IBM Plex Mono, `code`)다.\n- **제목 굵기는 크기로 정한다.** 20px 이상 제목은 700, 15~17px 제목과 요약 숫자는 600, 라벨·캡션은 500, 본문은 400이다.\n- 스타일은 아래 표에서 고른다. 새 크기는 밀도 역할 표(`<Armatura 원본>/tokens.json`의 `density.roles`)에 그 크기가 들어갈 자리가 있을 때만 더한다.\n\n  | 스타일 | 크기/줄 높이 | 굵기 | 좁은 폭 | 쓰는 곳 |\n  | --- | --- | --- | --- | --- |\n  | `display-lg` | 56/64 | 700 | 31/38(`display`의 좁은 폭 값과 같다) | 랜딩 첫 제목. 한 화면에 하나 |\n  | `display` | 36/44 | 700 | 31/38 | 답 숫자를 담은 화면 제목(「오늘 출고할 주문 9건」) |\n  | `heading-1` | 26/32 | 700 | 24/32 | 화면 제목 h1, 상품 이름 |\n  | `heading-2` | 20/28 | 700 | 18/26 600, 자간 -0.01em | 대화상자·서랍·시트 제목, 랜딩 절 제목 |\n  | `heading-3` | 16/24 | 600 | 17/24 | 카드 제목, 상단 막대 제목 |\n  | `title` | 15/24 | 600 | 15/24 그대로 | 입력 칸 글자, 체크·스위치 라벨, 큰 단추, 목록 상자 항목 |\n  | `section-title` | 15/24 | 600 | 17/24 | 절 제목(`ui-section__title`), 차트 제목, 알림 제목 |\n  | `title-lg` | 17/24 | 600 | 그대로 | 밀도 역할용. `regular`의 절 제목·읽는 글 h3, `spacious`의 카드 제목 |\n  | `stat` | `clamp(20px, 13cqi, 28px)`/1.2 | 600 | 같은 식(390px 2열에서 20) | 요약 타일 숫자. `tabular-nums` |\n  | `body-xl` | 17/28 | 400 | 그대로 | 밀도 역할용. `spacious`의 읽는 글과 쪽 머리 설명 |\n  | `body-lg` | 16/26 | 400 | 그대로 | 읽는 글, 랜딩 소개 문단 |\n  | `body` | 14/22 | 400 | 16/24 | 기본 본문 |\n  | `body-sm` | 13/20 | 400 | 14/20 | 표 칸, 도움말, 도구 줄 컨트롤 글자, 쌓인 행 메타 줄 |\n  | `label` | 14/20 | 500 | 그대로 | 단추·탭·입력 칸 이름 |\n  | `label-sm` | 12/16 | 600 | 그대로 | 작은 단추, 사진 위 배지 |\n  | `caption`·`overline` | 12/16 | 500 | 그대로 | 시각·메타, 요약 타일 라벨 |\n  | `code` | 12.5/18 | 400 | 그대로 | 코드(IBM Plex Mono) |\n  | `numeric` | 13/20 | 500 | 그대로 | 자릿수를 맞추는 숫자 |\n\n- **요약 숫자는 제목보다 한 단계 가볍다.** `stat`은 600이고 상한 28px이다.\n- **좁은 폭에서 절 제목은 본문보다 크다.** 599px 이하에서 본문이 16px로 커지므로 `section-title`·`ui-heading--3`·카드 제목은 17/24, 절·서랍 안 소제목은 16/24 600이다.\n- 제품 CSS 는 글자 크기·줄 높이를 숫자로 쓰지 않고 변수로 쓴다.\n- **좁은 화면(599px 이하)에서는 본문 두 단계와 절 제목(`section-title`)이 커지고, 큰 제목 넷의 값이 바뀐다.** `body`가 14/22에서 16/24로, `body-sm`이 13/20에서 14/20으로, `section-title`이 15/24에서 17/24로 바뀐다.\n- 마크업에서 스타일을 통째로 입히는 클래스는 `ui-type-display`, `ui-type-heading-1`, `ui-type-body`, `ui-type-label`, `ui-type-code` …처럼 `ui-type-` 접두가 붙고 `@layer armatura` 안에 있다.\n- `hidden` 속성은 부품이 `display`를 정해 둔 곳(`ui-alert`·`ui-card`·`ui-btn`·`ui-stack` …)에서도 늘 감춘다(`00-base`의 전역 규칙, 층 안 `!important`).\n- 한글 본문에는 `word-break: keep-all`(`ui-root`가 건다), 제목에는 `text-wrap: balance`.\n- **줄바꿈 단위.** 한 덩어리로 읽는 값은 줄 사이에서 갈라지지 않는다.\n- 읽는 글은 `measure`(680px, 옛 이름 `prose-max`)에서 멈춘다.\n\n## 문구\n\n원천: `README.md` 「내용 원칙」 · 항목마다 첫 문장\n\n- 화면 문구는 한 제품 안에서 한 말투로 통일한다. 고객이 보는 화면은 합니다체(「저장했습니다」), 내부 도구는 한다체(「막힌 항목이 없다」)가 기본값이다.\n- 단추 글자는 무슨 일이 일어나는지 동사로 쓴다: 「저장」「초대 보내기」.\n- 오류 문구는 무엇이 잘못됐고 어떻게 고치는지를 한 문장씩 쓴다: 「비밀번호가 맞지 않습니다. 대소문자를 확인해 주세요.」 사과나 「알 수 없는 오류」로 끝내지 않는다.\n- 사람이 아는 이름으로 부른다. 「웹훅 설정」 대신 「알림 받을 곳」.\n- 빈 상태는 무엇이 비었는지와 첫 동작을 쓴다: 「아직 프로젝트가 없습니다」 + 「새 프로젝트」 단추.\n- 빈 상태·오류 화면도 쪽 머리는 정상 화면과 같다. 목록 자리에만 빈 상태·오류를 넣고, 쪽 제목을 상태 문장으로 바꾸거나 쪽 머리를 지우지 않는다(`<Armatura 원본>/patterns.md` 「빈·불러오는 중·오류 세 상태 고르기」).\n- 숫자는 손으로 적지 않고 화면 코드가 데이터에서 센다. 천 단위 쉼표(`1,284`), 단위는 붙여 쓴다(`10MB`, `3분 전`).\n- 이름 뒤 조사는 `Armatura.format.particle(이름, \"은/는\")`으로 받침에 맞춰 고른다.\n- 날짜·시각은 한 제품 안에서 한 꼴로 통일하고, 한 함수에서 만든다.\n- 제품 이름은 공식 표기 그대로 쓴다(GitHub, Slack).\n\n## 조립\n\n원천: `README.md` 「조립 원칙」 · 항목마다 첫 문장\n\n- **기본값만으로 맞는다.** 부품을 어디에 붙여도 덮어쓰기 없이 높이·간격·글자 위계가 맞아야 한다.\n- **같은 역할은 같은 값이다.** 같은 관계의 요소 사이 간격은 같은 단계, 같은 역할의 글자는 같은 크기와 굵기다.\n- **어려운 내용에서 깨지지 않는다.** 긴 이름, 0건, 수천 건, 오류, 390px 폭, 어두운 테마에서도 잘리거나 넘치거나 겹치지 않아야 한다.\n\n## 사람이 짠 화면처럼\n\n원천: `README.md` 「사람이 짠 화면처럼」 · 항목마다 첫 문장\n\n**위계와 강조**\n\n- 제목 하나로 말한다. 제목 위의 작은 라벨(`overline`)은 제목에 없는 정보(날짜, 분류)가 있을 때만 쓰고, 제목을 되풀이하지 않는다.\n- 강조는 크기와 굵기의 위계로 한다. 제목 속 한 단어만 기울이거나 다른 색으로 칠하지 않는다.\n- 글자 크기는 정해진 단계(`type`)에서 고른다. 제목이 본문의 네 배를 넘는 것은 첫 화면의 결과 숫자나 이름 하나뿐이다.\n- 첫 화면에는 시선을 받을 것 하나(큰 숫자, 그림, 제목)에 힘을 준다.\n\n**묶음과 배치**\n\n- 모든 내용을 카드에 담지 않는다. 구역은 제목, 여백, 구분선으로 나눈다.\n- 구역에 01·02·03 번호를 붙이지 않는다. 번호는 실제 순서가 있는 절차(`ui-stepper`, 설치 단계)에만 쓴다.\n- 구역 제목은 왼쪽 정렬이 기본이다. 가운데 정렬은 첫 화면 한 구역이나 빈 상태처럼 홀로 선 블록에만 쓴다.\n- 똑같은 크기의 카드 세 개를 가로로 나란히 두는 배치를 습관으로 쓰지 않는다.\n- 장식으로 기울이지 않는다. 카드, 휴대폰 목업, 스티커를 비스듬히 놓는 것은 기울임에 뜻이 있을 때만 쓴다.\n\n**장식과 기호**\n\n- 단추와 링크 끝에 `→`·`↗`를 붙이지 않는다. 동사로 된 단추 글자로 충분하다.\n- 독자가 쓰지 않는 기술 수치(상태 표시, 버전 번호, 좌표)를 장식으로 붙이지 않는다.\n- 곳곳에 작은 보조 문구를 달지 않는다. 보조 문구 없이 읽히게 본문을 고친다.\n- 보라·파랑 그라데이션 배경, 네온 강조색, 카드 왼쪽의 색 막대, 아이콘 대신 쓴 이모지를 쓰지 않는다.\n\n**내용**\n\n- 제목은 무엇을 주는지 한 문장으로 쓴다. 「빠르게. 쉽게. 함께.」처럼 짧은 구절을 늘어놓은 슬로건으로 쓰지 않는다.\n- 혜택만 말하고 멈추지 않는다. 어떻게, 얼마나, 무엇으로 증명되는지까지 쓴다.\n- 지어낸 후기, 실적 숫자, 인증, 고객 로고를 넣지 않는다.\n\n**취향**\n\n- 주제에서 출발한다. 색, 사진, 글꼴 변형은 그 제품의 세계에서 가져온다.\n- 대담함보다 마감이 먼저다. 눌림, 포커스, 꺼짐, 빈 상태, 오류, 바닥글까지 빈 데 없이 채운 화면이 반쯤 만든 대담한 화면을 이긴다.\n\n## 접근성\n\n원천: `README.md` 「접근성」 · 항목마다 첫 문장\n\n- 글자 대비는 두 테마 모두 4.5:1 이상(24px 이상 제목은 3:1), 포커스 링·뜻을 가진 아이콘은 3:1 이상이다.\n- 체크박스·라디오·스위치·슬라이더 손잡이의 꺼진 윤곽은 `check-border`이고, 두 테마의 모든 바탕(`bg`·`bg-side`·`surface`·`surface-raised`·`surface-sunken`) 위 3:1 이상이다(WCAG 1.4.11).\n- 입력 칸·선택 상자·보조 단추의 평소 테두리(`control-border`)는 3:1 이 되지 않는다. 사용자 의견으로 정한 예외다(「색」 절의 2026-12-06 결정).\n- 고대비 모드(`forced-colors: active`)를 지원한다.\n- 손가락 화면(`pointer: coarse`)과 600px 미만 화면에서 기본 단추·입력 칸과 작은 컨트롤(`--sm` 단추·입력 칸·선택 상자, 분할 선택, 도구 줄·쪽 넘김 안 컨트롤)은 44px이다.\n- **정보를 `title` 말풍선에만 두지 않는다(2026-12-07 결정).** 마우스를 올려야 보이는 OS 기본 말풍선은 휴대폰에서 볼 길이 없다.\n- 움직임 줄이기(`prefers-reduced-motion: reduce`)에서는 투명도·색 변화만 남는다(「움직임」).\n- 누르는 것은 실제 `button`·`a`·`input`으로 만든다.\n- 모든 입력 칸에는 보이는 `label`이 있다. 도움말과 오류는 `aria-describedby`로 칸에 잇는다.\n- 대화상자·서랍·시트는 `<dialog>`를 `showModal()`로 열고 `aria-labelledby`(또는 `aria-label`)를 `<dialog>`에 단다.\n- 토스트 영역은 `role=\"status\"`(오류는 `role=\"alert\"`)라 화면 낭독기가 읽는다.\n\n## 아이콘\n\n원천: `README.md` 「아이콘」 · 항목마다 첫 문장\n\n- 아이콘은 [Phosphor](https://phosphoricons.com)(MIT) 한 벌만 쓴다.\n- 마크업은 `<i class=\"ui-icon\" data-icon=\"trash\"></i>`다.\n- 굵기는 `regular`가 기본이다. 선택·켜짐 상태(선택된 내비 항목 등)는 `data-weight=\"fill\"`(글자·정렬 아이콘은 채우면 속이 찬 네모가 되므로 제외), 16px 이하에서 가늘어 보이면 `bold`.\n- 색은 글자색을 따르고(`fill: currentColor`), 상태 아이콘만 상태의 진한 색을 쓴다.\n- 크기는 `icon-sm`(16px)·`icon-md`(20px)·`icon-lg`(24px) 셋이다. 바깥으로 나가는 링크는 아이콘 대신 끝에 ↗를 붙인다.\n- 다른 스택에서는 같은 아이콘을 공식 패키지로 쓴다: React `@phosphor-icons/react`, Vue `@phosphor-icons/vue`.\n- 체크박스의 체크 선, 단계 표시의 체크, 스피너, 표의 정렬 표시는 아이콘이 아니라 컴포넌트가 그리는 표식이다.\n- 글자 없는 아이콘 단추(`ui-btn--icon`)에는 `aria-label`을 달고 툴팁으로 이름을 보인다.\n- 로고와 마스코트는 뼈대에 없다. 제품이 자기 파일로 넣는다.\n\n## 하지 말 것\n\n원천: `USING.md` 「하지 말 것」\n\n- 원본 저장소의 파일을 다른 프로젝트 요청 때문에 고치지 않는다. 원본에 넣을 만한 개선이면 그 사실을 사용자에게 알리고 원본에서 따로 작업한다.\n- 클래스 이름을 바꾸거나 다른 디자인 시스템(shadcn 기본 테마, Material 등)의 생김새와 섞지 않는다.\n- 미리보기 마크업의 접근성 속성을 빼고 옮기지 않는다.\n\n## 원본과 브라우저 하한\n\n원천: `USING.md` 첫 절 앞 목록\n\n- 원본: https://github.com/yjun1806/armatura (비공개) · 로컬 `~/Documents/projects/armatura`\n- 둘러보기: 디자인 시스템 페이지 https://claude.ai/artifact/6L1xX31NxuPSCBpfvx3yZb (컴포넌트를 눌러 볼 수 있다)\n- 브라우저 하한: Chrome 105·Safari 16·Firefox 121 이상. CSS가 `:has()`·`@container`를 쓰고, JS는 그에 맞춰 ES2022 문법이다. 복사해 가는 프로젝트가 더 낮은 브라우저를 지원해야 하면 그 프로젝트에서 따로 바꾼다.\n\n## 검사\n\n원본의 간격 정적 검사를 이 프로젝트 폴더에 돌린다. 판정은 아래 일곱이고, 다른 폴더를 볼 때는 모두 경고다. `--strict`를 붙이면 경고가 하나라도 있을 때 종료 코드 1이다. 읽는 파일과 꼴, 밀도를 찾는 법은 원본 `USING.md` 「내 코드가 규칙을 지키나」에 있다.\n\n```bash\npython3 <Armatura 원본>/scripts/check_spacing.py --root <화면 코드 폴더> --verbose\n```\n\n- **밀도 속성** — 사이트의 `<html>`에 `data-density`가 없거나 값이 `compact`·`regular`·`spacious` 밖이다\n- **원시 간격** — `gap`·`padding`·`margin`에 px 숫자가 있다. 0, ±1px(선 겹침), 44·48·56px(누를 영역)는 뺀다\n- **역할 건너뛰기** — `gap`·`padding`·`margin`이 `--space-16` 이상을 직접 읽는다. 줄에 `/* spacing: 이유 */`가 있으면 뺀다\n- **숫자 변형** — 마크업이 `ui-stack--16` 이상, `ui-grid--gap-16` 이상을 쓴다. `ui-cluster`의 숫자 변형은 뺀다 — 글자 단추·글자 링크 줄은 밀도와 관계없이 16이라 `ui-cluster--16`을 쓴다\n- **역할 토큰 덮기** — CSS·`style` 속성·`setProperty`가 밀도 역할(`<Armatura 원본>/tokens.json`의 `density.roles`)과 `measure`·`content-max`를 다시 선언한다\n- **작은 변형** — `compact` 사이트의 마크업에 `ui-btn--sm`·`ui-table--compact`·`ui-card--compact`가 있다\n- **옛 쪽 여백** — 쪽 틀(`ui-page`) 이전의 이름 `--page-bottom`을 선언한다. 쪽 틀로 옮긴 뒤 지울 선언이다\n",
+    "text": "# Armatura 규칙 요약\n\n<!-- 손으로 고치지 않는다. Armatura 원본의 scripts/build_rules.py 가 README.md·USING.md 에서 만든다. 원본 판 3. -->\n\n이 프로젝트의 화면은 Armatura 판 3의 토큰과 `ui-` 부품으로 짠다. 아래는 원본의 `USING.md` 절과 `README.md` 「간격」「상태 색」 절은 그대로, 나머지 `README.md` 절은 항목마다 첫 문장(짧거나 예외를 말하면 둘째 문장까지)만 옮긴 것이다.\n\n`<Armatura 원본>/`로 시작하는 경로와 글 속의 「README 「글자」」 같은 문서 이름은 이 프로젝트가 아니라 Armatura 원본 저장소를 가리킨다. 규칙 전문과 부품마다의 마크업은 원본에서 읽는다.\n\n## 먼저 읽을 것\n\n원천: `USING.md` 「먼저 읽을 것」\n\n1. `<Armatura 원본>/README.md` — 규칙 전부(뼈대와 살, 문구, 색·상태, 글자, 간격, 움직임, 접근성, 아이콘, 컴포넌트 목록). 화면을 만들기 전에 끝까지 읽는다.\n2. 쓸 컴포넌트마다 `<Armatura 원본>/components/<이름>/README.md`(언제 쓰나·마크업·행동·움직임·하지 말 것)와 `preview.html`(그대로 옮겨 쓸 수 있는 마크업 예시).\n3. 화면 견본 `<Armatura 원본>/components/Template*/` — 목록→상세, 설정, 폼, 로그인, 오류, 첫 사용 빈 화면. 새 화면은 템플릿 쪽(`<Armatura 원본>/examples/sample-site/system/templates.html`, 분류 탭과 큰 썸네일)에서 가장 가까운 견본을 골라 그 `preview.html`을 복사해 시작한다. 문서 사이트는 `<Armatura 원본>/examples/sample-site/index.html`(개요로 넘긴다)에서 시작하고, 부품을 붙인 사이트들은 위 막대 「샘플」(`<Armatura 원본>/examples/sample-site/system/samples.html`)에 있다.\n4. `<Armatura 원본>/patterns.md`(갱신되는 목록 같은 반복 문제의 해법)와 `<Armatura 원본>/copy.md`(표준 문구).\n\n## 프로젝트에 넣을 때\n\n원천: `USING.md` 「3. 프로젝트에 넣는다」\n\n| 프로젝트 | 넣는 법 |\n| --- | --- |\n| 정적 HTML·서버 템플릿 | `armatura.css`·`armatura.js`를 `vendor/armatura/`에 두고 불러온다. 마크업은 `preview.html`에서 옮긴다. |\n| React·Vue·Svelte | CSS는 그대로 불러오고, 컴포넌트는 그 프레임워크로 다시 짜되 **클래스 이름·속성(`aria-*`, `data-*`)은 미리보기 마크업 그대로** 쓴다. 열고 닫기·포커스 같은 행동은 `armatura.js`를 쓰거나, 그 프레임워크의 접근성 라이브러리(Radix 등)로 대신한다. 아이콘은 `@phosphor-icons/react`·`@phosphor-icons/vue`(이름이 같다). |\n| claude.ai 아티팩트 | 아래 「아티팩트에서」. |\n\n공통 규칙:\n- 바깥 요소(대개 `body`)에 `class=\"ui-root\"`, 제품 CSS 맨 앞에 `@layer armatura, product;`. 제품 스타일은 `@layer product { … }` 안에 쓴다.\n- 부품 CSS와 `<Armatura 원본>/tokens.css`를 같은 판으로 복사한다. 부품 CSS는 그 판의 `<Armatura 원본>/tokens.css`가 선언하는 역할 토큰(`--gap-block`·`--row-h` 등)을 읽고 폴백 값을 적지 않는다. 한쪽만 새 판으로 바꾸면 없는 변수를 읽은 간격이 0이 된다. `armatura.css`는 둘을 이미 한 파일에 담았다. 판 번호는 `<Armatura 원본>/tokens.json`의 `version`이다.\n- 복사해 온 `armatura.css`·`armatura.js`는 고치지 않는다. 바꿀 것은 제품 층에서 덮어쓴다. 파일 첫 줄에 원본 커밋을 적어 둔다(`/* Armatura @<git sha> */`).\n- 견본 테마(`<Armatura 원본>/themes/<id>.css`)는 `armatura.css` 뒤에 불러온다. 합본의 토큰이 층 밖 맨 위에 있어 앞에 둔 테마는 진다. `<Armatura 원본>/tokens.css`·`bundle.css`를 따로 쓰면 그 사이에 둔다(`<Armatura 원본>/themes/README.md` 「쓰는 법」).\n- 제품에만 있는 컴포넌트는 `ui-` 대신 제품 접두(`app-`)를 쓰고, 값은 Armatura 토큰(`var(--surface)` 등)에서만 가져온다. 새 색·px를 만들지 않는다.\n- 아이콘은 Phosphor 한 벌. 손으로 그리지 않는다.\n- 글꼴은 링크 두 개로 불러온다. 본문·제목은 Pretendard(쓰는 글자만 받는 분할판), 코드는 IBM Plex Mono:\n  `https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css` 와 `https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap`\n  Pretendard는 jsDelivr의 npm 경로(`/npm/pretendard@1.3.9/…`)로 부른다. claude.ai 아티팩트의 CSP(불러올 수 있는 주소 목록)가 이 경로를 허용하고, GitHub 경로(`/gh/…`)는 막는다. 저장소의 샘플·미리보기도 모두 이 주소를 쓴다.\n\n## 밀도와 폭\n\n원천: `USING.md` 「4. 밀도와 폭을 고른다」\n\n사이트 하나에 밀도 하나다. 사이트 성격으로 단계를 고른다. 값은 README 「밀도」와 디자인 시스템 문서의 「간격과 밀도」 쪽에 있다.\n\n| 사이트 성격 | 단계 | 샘플(`<Armatura 원본>/examples/sample-site/`) |\n| --- | --- | --- |\n| 행 수십~수백 개를 훑고 고치는 업무 화면(주문·재고 관리, 이슈 목록, 관리 콘솔) | `compact` | `commerce`·`workspace` |\n| 찾아 읽고 조금 조작하는 화면(문서, 소비자 앱, 설정) | `regular`(기본값) | `docs`·`store`·`community`·`booking`·`finance`·`system` |\n| 처음부터 끝까지 읽거나 한 가지를 결정하는 화면(읽는 글, 랜딩) | `spacious` | `blog`·`landing` |\n\n1. 고른 단계를 `<html data-density=\"…\">`로 단다. `regular`도 적는다. 속성이 없으면 정적 검사(`<Armatura 원본>/scripts/check_spacing.py`)가 경고한다.\n2. 쪽 본문을 `<main class=\"ui-page\">`로 감싼다. `AppShell` 안에서는 `ui-app-shell__main` 안의 `<div class=\"ui-page\">`다.\n3. 글 쪽은 쪽 틀에 `data-frame=\"read\"`를 단다. 랜딩 띠 쪽은 `data-frame=\"bands\"`다. 목록·설정 쪽은 달지 않는다.\n4. 사이트 전체가 읽는 글이면 `<html>`에 `data-width=\"read\"`를 더 단다. 본문 폭이 `read-max`로 줄어든다.\n5. 열이 7개 이상인 업무 목록 쪽은 그 쪽 틀에 `data-width=\"full\"`을 단다.\n6. `spacious` 쪽 안의 폼·표·가격 견줌표는 테두리나 바탕이 있는 상자에 `data-density=\"regular\"`를 단다.\n\n`compact` 사이트에서는 `ui-btn--sm`·`ui-table--compact`를 적지 않는다. 행과 밀도가 조작 요소 크기를 정한다. 쪽 틀과 겉 틀(`AppShell`·`TopNav --full` + `ui-page-shell`·`TopNav`)의 조합은 디자인 시스템 문서의 「레이아웃」 쪽에 있다.\n\n## 화면을 짤 때\n\n원천: `USING.md` 「5. 화면을 짠다」\n\n- 바깥은 `AppShell`(사이드바·상단 막대·본문), 화면 안은 `Container`·`Stack`·`Grid`·`Section`으로 배치한다. 요소마다 margin을 주지 않는다.\n- 상태는 `Badge`(상태)와 `Tag`(분류)를 섞지 않는다. 빈 자리·불러오는 중·오류는 `EmptyState`·`Skeleton`으로.\n- 제품 CSS에서 글자 크기·줄 높이를 직접 쓰지 않는다(`font: 13px/20px …` 금지). `font: var(--type-body-sm)` 또는 `font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line)`로 쓴다. 변수는 스타일마다 `--type-<이름>`(축약)·`-size`·`-line`·`-weight`와, 자간이 있는 `display-lg`·`display`·`heading-1`~`3`·`overline`의 `-tracking`이다. `font` 축약은 자간을 건드리지 않으니 `letter-spacing: var(--type-heading-2-tracking)`을 따로 쓴다. 크기와 줄 높이를 서로 다른 스타일에서 섞지 않는다. 목록은 README 「글자」.\n- 문구는 README 「내용 원칙」과 `<Armatura 원본>/copy.md`를 따른다. 날짜·숫자는 `Armatura.format`으로 만든다.\n- 쪽 여백은 `--page-gutter` 하나로 맞춘다. 600px 미만에서 표 감싸개(`ui-table-wrap`)·카드 목록(`ui-list--card`)·한 면 요약 묶음(`ui-stat-group--joined`)·테두리 알림(`ui-alert--outline`)은 바깥 상자를 버리고 화면 끝까지 붙는다. 이것이 기본값이다. 부품은 `--page-gutter`만큼 음수 여백을 써서 화면 끝에 닿고, 행 글자는 쪽 제목과 같은 선에서 시작한다. `--page-gutter`는 밀도 역할이라 `<html data-density>`가 값을 정한다(768px 이상 `compact` 24 · `regular`·`spacious` 32, 미만 16). 쪽 본문은 쪽 틀 `<main class=\"ui-page\">`로 감싼다. 쪽 틀이 이 값으로 좌우 여백을 주고 위·아래 여백(`page-pad-top`·`page-pad-bottom`)과 덩어리 사이(`gap-section`)도 준다(`<Armatura 원본>/components/Page`). 제품 CSS에서 `--page-gutter`를 다시 선언하지 않는다. 여백을 바꾸려면 사이트 밀도를 고른다. 카드·대화상자·서랍·시트·팝오버 안은 붙지 않는다. 상자를 남겨야 하는 자리에는 그 요소나 조상에 `data-bleed=\"off\"`를 단다. 넘쳐서 끝까지 밀리는 쪽 안 분할 선택(`ui-segmented`)도 이 표시를 따른다.\n- 끝나면 두 테마(`data-theme=\"light\"`·`\"dark\"`)와 휴대폰 폭(390px)에서 한 번씩 본다.\n\n## 간격\n\n원천: `README.md` 「간격 — 그릇이 정한다」\n\n- 간격은 원시 값(`space-*`)이 아니라 역할 토큰에서 고른다. 역할은 요소가 어느 그릇 안에 있느냐로 정해진다. 항목 안 낱말과 아이콘 사이는 `space-4`, 한 항목의 두 줄 사이 `gap-tight`, 줄 안 `gap-item`, 상자 안 `gap-group`, 절 안 `gap-block`, 쪽 안 `gap-section`이다.\n- **묶음 안은 가깝게, 묶음 사이는 멀게.** 절 안 덩어리 사이(`gap-block`)와 쪽 안 덩어리 사이(`gap-section`)는 모든 밀도와 모든 폭에서 1:2다. 두 값이 비슷하면 모든 것이 고르게 떠서 답답해 보인다. 그래서 절 제목 아래(`gap-block`)는 절 위(`gap-section`)보다 좁다.\n- 한 그릇 안의 형제 사이는 한 값이다. 요소마다 margin을 주지 않고 부모의 `gap`으로 준다. 쪽의 위·아래·좌우 여백과 큰 덩어리 사이는 쪽 틀(`ui-page`)이 준다(`Page`).\n- 카드·타일 안쪽은 `pad-box-block`·`pad-box-inline`, 표·목록 행의 위아래는 `pad-row-block`이다. 행의 첫 칸 왼쪽과 끝 칸 오른쪽은 `pad-box-inline`이라 카드 안 글자와 표 안 글자가 같은 선에서 시작한다.\n- 부품 안쪽의 고정 치수(배지 안쪽, 메뉴 항목 높이)만 `space-*`를 직접 쓴다. 화면을 조립하는 CSS는 `space-16` 이상을 직접 쓰지 않는다. `<Armatura 원본>/scripts/check_spacing.py`가 샘플 사이트에서 이 자리를 센다.\n\n## 상태 색\n\n원천: `README.md` 「상태 색 — 색 하나에 뜻 하나」\n\n| 상태 | 진한 색(아이콘·점·테두리) | 옅은 바탕 | 글자 | 뜻 |\n| --- | --- | --- | --- | --- |\n| success | `success` | `success-soft` | `success-text` | 끝났다·정상이다 |\n| info | `info` | `info-soft` | `info-text` | 진행 중이다·알아 두면 좋다 |\n| warning | `warning` | `warning-soft` | `warning-text` | 누군가의 답·확인을 기다린다·곧 문제가 된다 |\n| danger | `danger` | `danger-soft` | `danger-text` | 막혔다·실패했다·되돌릴 수 없다 |\n| 중립 | `text-3` | `surface-sunken` | `text-2` | 시작 전·꺼짐·판단할 수 없음 |\n\n- 자리마다 낱말이 달라도(완료·반영됨·성공) 뜻이 같으면 같은 상태 색을 쓴다. 제품은 낱말을 상태에 놓는 대응표를 하나 갖는다.\n- 상태 색은 브랜드 색을 따라 바뀌지 않는다. 브랜드가 빨강이어도 `danger`는 그대로다.\n- 색만으로 상태를 말하지 않는다. 낱말이나 아이콘이 늘 같이 간다(`Badge`, `Alert`, `Toast`).\n- 분류(종류·출처·부서)는 상태가 아니다. 상태 색 대신 테두리만 있는 중립 `Tag`로 그린다. 같은 색이 상태로 읽히기 때문이다.\n- 상태 색은 두 벌이다. 점·아이콘·테두리처럼 작은 표식은 진한 색(`success` …), 누적 막대 칸처럼 면적이 있는 표식은 채도를 낮춘 채움 색(`success-fill`·`info-fill`·`warning-fill`·`danger-fill`)이다. 진한 색을 넓게 칠하면 여러 칸이 이어질 때 화면이 시끄러워진다. 채움 색도 `surface` 위 3:1 이상이다.\n- 상태를 더 나눠야 하면(예: 「이번 범위 밖」) 새 색을 만들지 말고 기존 색에 모양(빗금·속 빈 점)을 더한 변형으로 만든다.\n\n## 글자\n\n원천: `README.md` 「글자」 · 항목마다 첫 문장\n\n- 세 역할이다. 제목·큰 숫자는 `font-display`(`display-lg`, `display`, `heading-*`), 본문은 `font-sans`(Pretendard), 코드는 `font-mono`(IBM Plex Mono, `code`)다.\n- **제목 굵기는 크기로 정한다.** 20px 이상 제목은 700, 15~17px 제목과 요약 숫자는 600, 라벨·캡션은 500, 본문은 400이다.\n- 스타일은 아래 표에서 고른다. 새 크기는 밀도 역할 표(`<Armatura 원본>/tokens.json`의 `density.roles`)에 그 크기가 들어갈 자리가 있을 때만 더한다.\n\n  | 스타일 | 크기/줄 높이 | 굵기 | 좁은 폭 | 쓰는 곳 |\n  | --- | --- | --- | --- | --- |\n  | `display-lg` | 56/64 | 700 | 31/38(`display`의 좁은 폭 값과 같다) | 랜딩 첫 제목. 한 화면에 하나 |\n  | `display` | 36/44 | 700 | 31/38 | 답 숫자를 담은 화면 제목(「오늘 출고할 주문 9건」) |\n  | `heading-1` | 26/32 | 700 | 24/32 | 화면 제목 h1, 상품 이름 |\n  | `heading-2` | 20/28 | 700 | 18/26 600, 자간 -0.01em | 대화상자·서랍·시트 제목, 랜딩 절 제목 |\n  | `heading-3` | 16/24 | 600 | 17/24 | 카드 제목, 상단 막대 제목 |\n  | `title` | 15/24 | 600 | 15/24 그대로 | 입력 칸 글자, 체크·스위치 라벨, 큰 단추, 목록 상자 항목 |\n  | `section-title` | 15/24 | 600 | 17/24 | 절 제목(`ui-section__title`), 차트 제목, 알림 제목 |\n  | `title-lg` | 17/24 | 600 | 그대로 | 밀도 역할용. `regular`의 절 제목·읽는 글 h3, `spacious`의 카드 제목 |\n  | `stat` | `clamp(20px, 13cqi, 28px)`/1.2 | 600 | 같은 식(390px 2열에서 20) | 요약 타일 숫자. `tabular-nums` |\n  | `body-xl` | 17/28 | 400 | 그대로 | 밀도 역할용. `spacious`의 읽는 글과 쪽 머리 설명 |\n  | `body-lg` | 16/26 | 400 | 그대로 | 읽는 글, 랜딩 소개 문단 |\n  | `body` | 14/22 | 400 | 16/24 | 기본 본문 |\n  | `body-sm` | 13/20 | 400 | 14/20 | 표 칸, 도움말, 도구 줄 컨트롤 글자, 쌓인 행 메타 줄 |\n  | `label` | 14/20 | 500 | 그대로 | 단추·탭·입력 칸 이름 |\n  | `label-sm` | 12/16 | 600 | 그대로 | 작은 단추, 사진 위 배지 |\n  | `caption`·`overline` | 12/16 | 500 | 그대로 | 시각·메타, 요약 타일 라벨 |\n  | `code` | 12.5/18 | 400 | 그대로 | 코드(IBM Plex Mono) |\n  | `numeric` | 13/20 | 500 | 그대로 | 자릿수를 맞추는 숫자 |\n\n- **요약 숫자는 제목보다 한 단계 가볍다.** `stat`은 600이고 상한 28px이다.\n- **좁은 폭에서 절 제목은 본문보다 크다.** 599px 이하에서 본문이 16px로 커지므로 `section-title`·`ui-heading--3`·카드 제목은 17/24, 절·서랍 안 소제목은 16/24 600이다.\n- 제품 CSS 는 글자 크기·줄 높이를 숫자로 쓰지 않고 변수로 쓴다.\n- **좁은 화면(599px 이하)에서는 본문 두 단계와 절 제목(`section-title`)이 커지고, 큰 제목 넷의 값이 바뀐다.** `body`가 14/22에서 16/24로, `body-sm`이 13/20에서 14/20으로, `section-title`이 15/24에서 17/24로 바뀐다.\n- 마크업에서 스타일을 통째로 입히는 클래스는 `ui-type-display`, `ui-type-heading-1`, `ui-type-body`, `ui-type-label`, `ui-type-code` …처럼 `ui-type-` 접두가 붙고 `@layer armatura` 안에 있다.\n- `hidden` 속성은 부품이 `display`를 정해 둔 곳(`ui-alert`·`ui-card`·`ui-btn`·`ui-stack` …)에서도 늘 감춘다(`00-base`의 전역 규칙, 층 안 `!important`).\n- 한글 본문에는 `word-break: keep-all`(`ui-root`가 건다), 제목에는 `text-wrap: balance`.\n- **줄바꿈 단위.** 한 덩어리로 읽는 값은 줄 사이에서 갈라지지 않는다.\n- 읽는 글은 `measure`(680px, 옛 이름 `prose-max`)에서 멈춘다.\n\n## 문구\n\n원천: `README.md` 「내용 원칙」 · 항목마다 첫 문장\n\n- 화면 문구는 한 제품 안에서 한 말투로 통일한다. 고객이 보는 화면은 합니다체(「저장했습니다」), 내부 도구는 한다체(「막힌 항목이 없다」)가 기본값이다.\n- 단추 글자는 무슨 일이 일어나는지 동사로 쓴다: 「저장」「초대 보내기」.\n- 오류 문구는 무엇이 잘못됐고 어떻게 고치는지를 한 문장씩 쓴다: 「비밀번호가 맞지 않습니다. 대소문자를 확인해 주세요.」 사과나 「알 수 없는 오류」로 끝내지 않는다.\n- 사람이 아는 이름으로 부른다. 「웹훅 설정」 대신 「알림 받을 곳」.\n- 빈 상태는 무엇이 비었는지와 첫 동작을 쓴다: 「아직 프로젝트가 없습니다」 + 「새 프로젝트」 단추.\n- 빈 상태·오류 화면도 쪽 머리는 정상 화면과 같다. 목록 자리에만 빈 상태·오류를 넣고, 쪽 제목을 상태 문장으로 바꾸거나 쪽 머리를 지우지 않는다(`<Armatura 원본>/patterns.md` 「빈·불러오는 중·오류 세 상태 고르기」).\n- 숫자는 손으로 적지 않고 화면 코드가 데이터에서 센다. 천 단위 쉼표(`1,284`), 단위는 붙여 쓴다(`10MB`, `3분 전`).\n- 이름 뒤 조사는 `Armatura.format.particle(이름, \"은/는\")`으로 받침에 맞춰 고른다.\n- 날짜·시각은 한 제품 안에서 한 꼴로 통일하고, 한 함수에서 만든다.\n- 제품 이름은 공식 표기 그대로 쓴다(GitHub, Slack).\n\n## 조립\n\n원천: `README.md` 「조립 원칙」 · 항목마다 첫 문장\n\n- **기본값만으로 맞는다.** 부품을 어디에 붙여도 덮어쓰기 없이 높이·간격·글자 위계가 맞아야 한다.\n- **같은 역할은 같은 값이다.** 같은 관계의 요소 사이 간격은 같은 단계, 같은 역할의 글자는 같은 크기와 굵기다.\n- **어려운 내용에서 깨지지 않는다.** 긴 이름, 0건, 수천 건, 오류, 390px 폭, 어두운 테마에서도 잘리거나 넘치거나 겹치지 않아야 한다.\n\n## 사람이 짠 화면처럼\n\n원천: `README.md` 「사람이 짠 화면처럼」 · 항목마다 첫 문장\n\n**위계와 강조**\n\n- 제목 하나로 말한다. 제목 위의 작은 라벨(`overline`)은 제목에 없는 정보(날짜, 분류)가 있을 때만 쓰고, 제목을 되풀이하지 않는다.\n- 강조는 크기와 굵기의 위계로 한다. 제목 속 한 단어만 기울이거나 다른 색으로 칠하지 않는다.\n- 글자 크기는 정해진 단계(`type`)에서 고른다. 제목이 본문의 네 배를 넘는 것은 첫 화면의 결과 숫자나 이름 하나뿐이다.\n- 첫 화면에는 시선을 받을 것 하나(큰 숫자, 그림, 제목)에 힘을 준다.\n\n**묶음과 배치**\n\n- 모든 내용을 카드에 담지 않는다. 구역은 제목, 여백, 구분선으로 나눈다.\n- 구역에 01·02·03 번호를 붙이지 않는다. 번호는 실제 순서가 있는 절차(`ui-stepper`, 설치 단계)에만 쓴다.\n- 구역 제목은 왼쪽 정렬이 기본이다. 가운데 정렬은 첫 화면 한 구역이나 빈 상태처럼 홀로 선 블록에만 쓴다.\n- 똑같은 크기의 카드 세 개를 가로로 나란히 두는 배치를 습관으로 쓰지 않는다.\n- 장식으로 기울이지 않는다. 카드, 휴대폰 목업, 스티커를 비스듬히 놓는 것은 기울임에 뜻이 있을 때만 쓴다.\n\n**장식과 기호**\n\n- 단추와 링크 끝에 `→`·`↗`를 붙이지 않는다. 동사로 된 단추 글자로 충분하다.\n- 독자가 쓰지 않는 기술 수치(상태 표시, 버전 번호, 좌표)를 장식으로 붙이지 않는다.\n- 곳곳에 작은 보조 문구를 달지 않는다. 보조 문구 없이 읽히게 본문을 고친다.\n- 보라·파랑 그라데이션 배경, 네온 강조색, 카드 왼쪽의 색 막대, 아이콘 대신 쓴 이모지를 쓰지 않는다.\n\n**내용**\n\n- 제목은 무엇을 주는지 한 문장으로 쓴다. 「빠르게. 쉽게. 함께.」처럼 짧은 구절을 늘어놓은 슬로건으로 쓰지 않는다.\n- 혜택만 말하고 멈추지 않는다. 어떻게, 얼마나, 무엇으로 증명되는지까지 쓴다.\n- 지어낸 후기, 실적 숫자, 인증, 고객 로고를 넣지 않는다.\n\n**취향**\n\n- 주제에서 출발한다. 색, 사진, 글꼴 변형은 그 제품의 세계에서 가져온다.\n- 대담함보다 마감이 먼저다. 눌림, 포커스, 꺼짐, 빈 상태, 오류, 바닥글까지 빈 데 없이 채운 화면이 반쯤 만든 대담한 화면을 이긴다.\n\n## 접근성\n\n원천: `README.md` 「접근성」 · 항목마다 첫 문장\n\n- 글자 대비는 두 테마 모두 4.5:1 이상(24px 이상 제목은 3:1), 포커스 링·뜻을 가진 아이콘은 3:1 이상이다.\n- 체크박스·라디오·스위치·슬라이더 손잡이의 꺼진 윤곽은 `check-border`이고, 두 테마의 모든 바탕(`bg`·`bg-side`·`surface`·`surface-raised`·`surface-sunken`) 위 3:1 이상이다(WCAG 1.4.11).\n- 입력 칸·선택 상자·보조 단추의 평소 테두리(`control-border`)는 3:1 이 되지 않는다. 사용자 의견으로 정한 예외다(「색」 절의 2026-12-06 결정).\n- 고대비 모드(`forced-colors: active`)를 지원한다.\n- 손가락 화면(`pointer: coarse`)과 600px 미만 화면에서 기본 단추·입력 칸과 작은 컨트롤(`--sm` 단추·입력 칸·선택 상자, 분할 선택, 도구 줄·쪽 넘김 안 컨트롤)은 44px이다.\n- **정보를 `title` 말풍선에만 두지 않는다(2026-12-07 결정).** 마우스를 올려야 보이는 OS 기본 말풍선은 휴대폰에서 볼 길이 없다.\n- 움직임 줄이기(`prefers-reduced-motion: reduce`)에서는 투명도·색 변화만 남는다(「움직임」).\n- 누르는 것은 실제 `button`·`a`·`input`으로 만든다.\n- 모든 입력 칸에는 보이는 `label`이 있다. 도움말과 오류는 `aria-describedby`로 칸에 잇는다.\n- 대화상자·서랍·시트는 `<dialog>`를 `showModal()`로 열고 `aria-labelledby`(또는 `aria-label`)를 `<dialog>`에 단다.\n- 토스트 영역은 `role=\"status\"`(오류는 `role=\"alert\"`)라 화면 낭독기가 읽는다.\n\n## 아이콘\n\n원천: `README.md` 「아이콘」 · 항목마다 첫 문장\n\n- 아이콘은 [Phosphor](https://phosphoricons.com)(MIT) 한 벌만 쓴다.\n- 마크업은 `<i class=\"ui-icon\" data-icon=\"trash\"></i>`다.\n- 굵기는 `regular`가 기본이다. 선택·켜짐 상태(선택된 내비 항목 등)는 `data-weight=\"fill\"`(글자·정렬 아이콘은 채우면 속이 찬 네모가 되므로 제외), 16px 이하에서 가늘어 보이면 `bold`.\n- 색은 글자색을 따르고(`fill: currentColor`), 상태 아이콘만 상태의 진한 색을 쓴다.\n- 크기는 `icon-sm`(16px)·`icon-md`(20px)·`icon-lg`(24px) 셋이다. 바깥으로 나가는 링크는 아이콘 대신 끝에 ↗를 붙인다.\n- 다른 스택에서는 같은 아이콘을 공식 패키지로 쓴다: React `@phosphor-icons/react`, Vue `@phosphor-icons/vue`.\n- 체크박스의 체크 선, 단계 표시의 체크, 스피너, 표의 정렬 표시는 아이콘이 아니라 컴포넌트가 그리는 표식이다.\n- 글자 없는 아이콘 단추(`ui-btn--icon`)에는 `aria-label`을 달고 툴팁으로 이름을 보인다.\n- 로고와 마스코트는 뼈대에 없다. 제품이 자기 파일로 넣는다.\n\n## 하지 말 것\n\n원천: `USING.md` 「하지 말 것」\n\n- 원본 저장소의 파일을 다른 프로젝트 요청 때문에 고치지 않는다. 원본에 넣을 만한 개선이면 그 사실을 사용자에게 알리고 원본에서 따로 작업한다.\n- 클래스 이름을 바꾸거나 다른 디자인 시스템(shadcn 기본 테마, Material 등)의 생김새와 섞지 않는다.\n- 미리보기 마크업의 접근성 속성을 빼고 옮기지 않는다.\n\n## 원본과 브라우저 하한\n\n원천: `USING.md` 첫 절 앞 목록\n\n- 원본: https://github.com/yjun1806/armatura (비공개) · 로컬 `~/Documents/projects/armatura`\n- 둘러보기: 디자인 시스템 페이지 https://claude.ai/artifact/6L1xX31NxuPSCBpfvx3yZb (컴포넌트를 눌러 볼 수 있다)\n- 브라우저 하한: Chrome 105·Safari 16·Firefox 121 이상. CSS가 `:has()`·`@container`를 쓰고, JS는 그에 맞춰 ES2022 문법이다. 복사해 가는 프로젝트가 더 낮은 브라우저를 지원해야 하면 그 프로젝트에서 따로 바꾼다.\n\n## 검사\n\n원본의 간격 정적 검사를 이 프로젝트 폴더에 돌린다. 판정은 아래 일곱이고, 다른 폴더를 볼 때는 모두 경고다. `--strict`를 붙이면 경고가 하나라도 있을 때 종료 코드 1이다. 읽는 파일과 꼴, 밀도를 찾는 법은 원본 `USING.md` 「내 코드가 규칙을 지키나」에 있다.\n\n```bash\npython3 <Armatura 원본>/scripts/check_spacing.py --root <화면 코드 폴더> --verbose\n```\n\n- **밀도 속성** — 사이트의 `<html>`에 `data-density`가 없거나 값이 `compact`·`regular`·`spacious` 밖이다\n- **원시 간격** — `gap`·`padding`·`margin`에 px 숫자가 있다. 0, ±1px(선 겹침), 44·48·56px(누를 영역)는 뺀다\n- **역할 건너뛰기** — `gap`·`padding`·`margin`이 `--space-16` 이상을 직접 읽는다. 줄에 `/* spacing: 이유 */`가 있으면 뺀다\n- **숫자 변형** — 마크업이 `ui-stack--16` 이상, `ui-grid--gap-16` 이상을 쓴다. `ui-cluster`의 숫자 변형은 뺀다 — 글자 단추·글자 링크 줄은 밀도와 관계없이 16이라 `ui-cluster--16`을 쓴다\n- **역할 토큰 덮기** — CSS·`style` 속성·`setProperty`가 밀도 역할(`<Armatura 원본>/tokens.json`의 `density.roles`)과 `measure`·`content-max`를 다시 선언한다\n- **작은 변형** — `compact` 사이트의 마크업에 `ui-btn--sm`·`ui-table--compact`·`ui-card--compact`가 있다\n- **옛 쪽 여백** — 쪽 틀(`ui-page`) 이전의 이름 `--page-bottom`을 선언한다. 쪽 틀로 옮긴 뒤 지울 선언이다\n",
     "lines": 259,
     "sections": [
      "먼저 읽을 것",
@@ -20505,6 +21328,10 @@ window.SystemData = {
          ],
          "rows": [
           [
+           "사이드바(`ui-sidebar`)의 가로 시작선이 사이드바 여백 `--_inset`(12) + 항목 안쪽 여백 `--_item-pad`(8) 두 값으로 나뉘고, 묶음 사이가 16에서 24(`.ui-sidebar__group + .ui-sidebar__group`에 위 여백 8)가 됐다. 왼쪽 탐색 틀(`ui-page-shell__nav`)은 사이드바 여백을 쪽 여백 − 8(24)로 늘리던 것을 그만두고 항목 안쪽 여백을 쪽 여백 − 12(20)로 늘린다. 지금 위치 알약이 가장자리에서 24px 떠 보이고 묶음 사이가 항목 사이와 갈리지 않던 모습을 없앴다(쪽 단위 검사 관문 「사이드바 간격」)",
+           "사이드바 `padding-inline`을 덮어 글자 시작선을 옮기던 제품 CSS는 지우고 `--_item-pad`를 준다. 사이드바 높이가 묶음 하나마다 8px 늘어난다"
+          ],
+          [
            "`Armatura.formLayout.showSummary`가 넘겨받은 오류 목록을 칸의 문서 순서로 다시 줄 세운다. 검사 함수가 칸을 돈 순서대로 적혀 요약과 화면 순서가 달랐다(가입 1단계)",
            "할 일이 없다. 요약 순서를 일부러 다르게 두던 화면이면 요약을 손으로 그린다"
           ],
@@ -20651,7 +21478,7 @@ window.SystemData = {
          ]
         }
        ],
-       "count": 36
+       "count": 37
       },
       {
        "title": "새로 생긴 것",
@@ -22614,7 +23441,7 @@ window.SystemData = {
               "blocks": [
                {
                 "t": "p",
-                "text": "화면을 바꿨으면 `examples/sample-site/index.html`도 열어 컴포넌트끼리 맞물린 화면을 본다. 점검 순서는 그 폴더의 `README.md`에 있다."
+                "text": "화면을 바꿨으면 `examples/sample-site/index.html`(문서 사이트 개요로 넘어간다)을 열고 위 막대 「샘플」의 사이트에서 컴포넌트끼리 맞물린 화면을 본다. 점검 순서는 `examples/sample-site/README.md`와 샘플 쪽 끝에 있다."
                }
               ]
              },
@@ -23823,7 +24650,7 @@ window.SystemData = {
           "blocks": [
            {
             "t": "p",
-            "text": "띄운 화면은 `tools/capture/capture.mjs`의 쪽 단위 검사(`auditPage`)가 샘플 사이트의 밝음 1200·700·390px에서 잰다. 관문 열둘(밀도 속성과 섬, 상표와 쪽 제목, 시작선 수, 절 안 시작선, 같은 관계의 다른 단계, 행 높이, 제목 순서, 390px 수렴, 없는 클래스, 제목 아래 < 제목 위, 열 폭 불균형, select 화살표 없음)에 걸리면 캡처가 실패하고 종료 코드가 1이다. 부품 미리보기는 밝음 1200·390px에서 「절 안 시작선」·「열 폭 불균형」·「select 화살표 없음」·견본 묶음 사이의 「같은 관계의 다른 단계」(실패)와 「시작선 수」·표 판정 넷·그림 틀 빈칸(경고)만 잰다. 견본 묶음 사이는 `gap-section` 하나이고, 한 줄에 나란히 둔 견본은 카드·입력 칸 같은 주 상자의 윗선이 같아야 한다(120px 이상 판은 아랫선도). 한 칸에만 상자 위 조작부·긴 이름표가 있으면 이름표 줄을 subgrid로 맞추고, 짝은 생김이 같은 견본끼리 짓는다. 견본 이름표(`pv-cap`)는 견본 위에 블록(`div`)으로 둔다. 리듬 밖 값·끝선 수·제목 되풀이·바닥글 위치·그림 틀 빈칸·한 열 몰림·도움말 되풀이·조사 겹쳐 적기·홀로 꺾인 단추·빈 상태 주 단추·나란한 절 윗선·오류 요약 순서 같은 나머지 스물다섯 판정은 경고로만 남는다. 좁은 폭 검사(`auditNarrow`)는 부품 미리보기와 샘플 사이트의 밝음 모든 폭에서 칸 넘침(입력 값이 칸보다 길거나 칸 안 단추와 겹침, 조작 요소가 칸·화면 밖으로 나감)·누름 높이(600px 미만 44px)·390px 수렴(미리보기의 표·목록 행 44px)을 재고, 걸리면 캡처가 실패한다."
+            "text": "띄운 화면은 `tools/capture/capture.mjs`의 쪽 단위 검사(`auditPage`)가 샘플 사이트의 밝음 1200·700·390px에서 잰다. 관문 열셋(밀도 속성과 섬, 상표와 쪽 제목, 시작선 수, 절 안 시작선, 같은 관계의 다른 단계, 행 높이, 제목 순서, 390px 수렴, 없는 클래스, 제목 아래 < 제목 위, 열 폭 불균형, select 화살표 없음, 사이드바 간격)에 걸리면 캡처가 실패하고 종료 코드가 1이다. 부품 미리보기는 밝음 1200·390px에서 「절 안 시작선」·「열 폭 불균형」·「select 화살표 없음」·견본 묶음 사이의 「같은 관계의 다른 단계」(실패)와 「시작선 수」·표 판정 넷·그림 틀 빈칸(경고)만 잰다. 견본 묶음 사이는 `gap-section` 하나이고, 한 줄에 나란히 둔 견본은 카드·입력 칸 같은 주 상자의 윗선이 같아야 한다(120px 이상 판은 아랫선도). 한 칸에만 상자 위 조작부·긴 이름표가 있으면 이름표 줄을 subgrid로 맞추고, 짝은 생김이 같은 견본끼리 짓는다. 견본 이름표(`pv-cap`)는 견본 위에 블록(`div`)으로 둔다. 리듬 밖 값·끝선 수·제목 되풀이·바닥글 위치·그림 틀 빈칸·한 열 몰림·도움말 되풀이·조사 겹쳐 적기·홀로 꺾인 단추·빈 상태 주 단추·나란한 절 윗선·오류 요약 순서 같은 나머지 스물다섯 판정은 경고로만 남는다. 좁은 폭 검사(`auditNarrow`)는 부품 미리보기와 샘플 사이트의 밝음 모든 폭에서 칸 넘침(입력 값이 칸보다 길거나 칸 안 단추와 겹침, 조작 요소가 칸·화면 밖으로 나감)·누름 높이(600px 미만 44px)·390px 수렴(미리보기의 표·목록 행 44px)을 재고, 걸리면 캡처가 실패한다."
            }
           ]
          }
@@ -29632,26 +30459,6 @@ window.SystemData = {
    },
    "sites": [
     {
-     "folder": "",
-     "name": "샘플 모음 포털",
-     "field": "포털",
-     "density": "regular",
-     "pages": [
-      {
-       "file": "index.html",
-       "title": "샘플 모음",
-       "density": "regular",
-       "width": "",
-       "frame": "content",
-       "full": false,
-       "fill": false,
-       "narrow": false,
-       "shell": "TopNav",
-       "aside": false
-      }
-     ]
-    },
-    {
      "folder": "system",
      "name": "Armatura 디자인 시스템",
      "field": "디자인 시스템",
@@ -29881,6 +30688,18 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": true,
+       "narrow": false,
+       "shell": "page-shell",
+       "aside": false
+      },
+      {
+       "file": "samples.html",
+       "title": "샘플 사이트",
+       "density": "regular",
+       "width": "",
+       "frame": "content",
+       "full": false,
+       "fill": false,
        "narrow": false,
        "shell": "page-shell",
        "aside": false
@@ -30503,7 +31322,8 @@ window.SystemData = {
      "없는 클래스",
      "제목 아래 < 제목 위",
      "열 폭 불균형",
-     "select 화살표 없음"
+     "select 화살표 없음",
+     "사이드바 간격"
     ],
     "warnings": [
      "리듬 밖 값",

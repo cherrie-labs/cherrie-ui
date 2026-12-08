@@ -1,5 +1,6 @@
 {
   "about": "한마당(가상의 팀 업무 관리 도구) 샘플의 캡처 상태 목록. 경로는 이 폴더 기준이다. 상태는 주소의 질의 문자열로 연다(README 「주소로 여는 상태」).",
+  "site": {"icon": "check-square", "desc": "작은 팀의 이슈·일정 관리. 목록과 보드, 이슈 서랍, 달력이 있다.", "parts": ["AppShell", "DataTable", "Drawer", "Calendar", "MultiSelect", "Combobox"]},
   "pages": [
     {
       "name": "workspace-index",

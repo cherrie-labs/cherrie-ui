@@ -1,5 +1,6 @@
 {
   "about": "가계부(살림) 상태 목록. 경로는 이 폴더 기준이다.",
+  "site": {"icon": "wallet", "desc": "한 가구의 수입·지출·예산. 큰 숫자, 차트, 거래 표, 예산 사용률이 중심이다.", "parts": ["Stat", "Chart", "DataTable", "Drawer", "Slider", "Progress"]},
   "pages": [
     { "name": "finance-index", "path": "index.html", "note": "평소: 12월 4일, 예산 넘은 분류 2개(의료, 예산 0원 경조사)" },
     { "name": "finance-index-noincome", "path": "index.html?scenario=noincome", "note": "이번 달 수입 0원, 저축률 —" },

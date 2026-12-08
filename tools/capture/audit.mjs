@@ -668,13 +668,13 @@ export function auditLayout(options = {}) {
 // 아래 열(PAGE_GATES)은 관문이다. capture.mjs 가 샘플 사이트에서 관문 경고(gate: true)를 실패로 센다(--page-advisory 면 경고). 나머지(PAGE_WARNINGS)는 끝까지 경고다.
 // 기대값은 탐침으로 읽는다: 재려는 요소 안에 width: var(--역할) 인 보이지 않는 요소를 잠깐 넣고 폭을 잰 뒤 지운다.
 // 요소에 data-audit-skip="<판정>: <이유>" 를 달면 그 요소와 자손을 그 판정에서 뺀다. 이유가 비면 「건너뛰기 이유 없음」이고 관문과 같이 실패다(명세 7절). 뺀 것은 skipped 에 남는다.
-export const PAGE_GATES = ['밀도 속성과 섬', '상표와 쪽 제목', '시작선 수', '절 안 시작선', '같은 관계의 다른 단계', '행 높이', '제목 순서', '390px 수렴', '없는 클래스', '제목 아래 < 제목 위', '열 폭 불균형', 'select 화살표 없음'];
+export const PAGE_GATES = ['밀도 속성과 섬', '상표와 쪽 제목', '시작선 수', '절 안 시작선', '같은 관계의 다른 단계', '행 높이', '제목 순서', '390px 수렴', '없는 클래스', '제목 아래 < 제목 위', '열 폭 불균형', 'select 화살표 없음', '사이드바 간격'];
 export const PAGE_WARNINGS = ['리듬 밖 값', '가운데 축', '상자 안 글자 시작', '끝선 수', '글 폭', '옆 칸 거리', '막대 안 높이', '칸 빈칸', '긴 짧은 칸', '한쪽 빈 상자', '감긴 마지막 줄', '표 가로 스크롤', '열 머리 정렬선', '한 열 몰림', '머리표 뒤 글 시작', '쌓인 표 빈 이름표', '제목 되풀이', '도움말 되풀이', '바닥글 위치', '그림 틀 빈칸', '조사 겹쳐 적기', '홀로 꺾인 단추', '빈 상태 주 단추', '나란한 절 윗선', '오류 요약 순서'];
 
 export function auditPage(options = {}) {
   if (!Array.isArray(options.spacing)) throw new Error('auditPage: spacing 을 layout-tokens.mjs 로 읽어 넘기세요');
   // page.evaluate 는 이 함수 글자만 브라우저로 보내므로 판정 이름을 안에 다시 적는다. test-page.mjs 가 PAGE_GATES 와 같은지 본다
-  const PAGE_GATES = ['밀도 속성과 섬', '상표와 쪽 제목', '시작선 수', '절 안 시작선', '같은 관계의 다른 단계', '행 높이', '제목 순서', '390px 수렴', '없는 클래스', '제목 아래 < 제목 위', '열 폭 불균형', 'select 화살표 없음'];
+  const PAGE_GATES = ['밀도 속성과 섬', '상표와 쪽 제목', '시작선 수', '절 안 시작선', '같은 관계의 다른 단계', '행 높이', '제목 순서', '390px 수렴', '없는 클래스', '제목 아래 < 제목 위', '열 폭 불균형', 'select 화살표 없음', '사이드바 간격'];
   const known = new Set(options.classes || []);
   const TOL = .5;
   const warnings = [], skipped = [], checked = {};
@@ -883,6 +883,50 @@ export function auditPage(options = {}) {
   // 첫 열: 왼쪽에 세로로 겹치는 다른 덩어리가 없는 덩어리
   const firstColumn = blocks.filter(el => { const r = rect(el); return !blocks.some(o => o !== el && rect(o).right <= r.left + 1 && rect(o).bottom > r.top + 1 && rect(o).top < r.bottom - 1); });
   const fullBleed = el => { const r = rect(el); return r.left <= .5 && r.right >= document.documentElement.clientWidth - .5; };
+
+  // 2-2. 사이드바 간격 — 옆 칸(앱 틀 사이드·왼쪽 탐색 틀)의 사이드바(SidebarNav). 2026-12-08 문서 사이트에서 사이드바 여백 24 + 항목 안쪽 8 이
+  //      겹쳐 지금 위치 알약이 가장자리에서 24px 떠 있었고, 묶음 사이(16)가 항목 사이와 거의 같아 묶음이 갈려 보이지 않았다.
+  //      (1) 알약 면(항목 상자)이 사이드바 가장자리에서 4~16px 안쪽, 왼쪽과 오른쪽이 같다
+  //      (2) 묶음 사이(앞 묶음 아래 끝 → 다음 묶음 위 끝)가 모두 같다 — 제목 없는 묶음도 같은 간격 하나다
+  //      (3) 비었거나 높이 0 인 묶음 제목이 없다(제목 없는 묶음은 제목 요소를 두지 않는다)
+  //      (4) 묶음 사이 글자 거리(앞 묶음 마지막 항목 글자 아래 → 다음 묶음 첫 글자 위)가 항목 사이 글자 거리의 1.5배 이상이다
+  (() => {
+    const name = '사이드바 간격'; if (off(name)) return; count(name);
+    for (const sb of document.querySelectorAll('.ui-app-shell__side .ui-sidebar, .ui-page-shell__nav .ui-sidebar')) {
+      if (!visible(sb) || skipFor(sb, name)) continue;
+      const sr = rect(sb);
+      const item = [...sb.querySelectorAll('.ui-sidebar__item, .ui-tree__row')].find(visible);
+      if (item) {
+        const ir = rect(item), l = ir.left - sr.left, r = sr.right - ir.right;
+        if (l < 4 - TOL || l > 16 + TOL) warn(name, item, `항목 면이 사이드바 가장자리에서 ${round(l)}px 들어가 있다(4~16)`, { inset: round(l) });
+        else if (Math.abs(l - r) > 1) warn(name, item, `항목 면의 왼쪽 ${round(l)} ≠ 오른쪽 ${round(r)}`, { left: round(l), right: round(r) });
+      }
+      for (const t of sb.querySelectorAll('.ui-sidebar__group-title')) {
+        if (style(t).display === 'none' || t.closest('[hidden]')) continue;
+        if (!t.textContent.trim() || t.getBoundingClientRect().height < 1) warn(name, t, '비었거나 높이 0 인 묶음 제목이 자리를 차지한다');
+      }
+      const groups = [...sb.children].filter(g => g.matches('.ui-sidebar__group') && visible(g));
+      const gaps = groups.slice(1).map((g, i) => rect(g).top - rect(groups[i]).bottom);
+      if (gaps.some(g => Math.abs(g - gaps[0]) > 1)) warn(name, sb, `묶음 사이 간격이 갈린다: ${gaps.map(round).join(' · ')}`, { gaps: gaps.map(round) });
+      // 글자 거리: 라벨(ui-sidebar__label)이 보일 때만(접힌 레일 모양은 라벨을 숨긴다)
+      const label = el => { const x = el && el.querySelector('.ui-sidebar__label'); return x && visible(x) ? rect(x) : null; };
+      let itemGap = null;
+      for (const g of groups) {
+        const its = [...g.querySelectorAll(':scope > .ui-sidebar__list > li > .ui-sidebar__item')].filter(visible);
+        for (let i = 1; i < its.length && itemGap == null; i++) { const a = label(its[i - 1]), b = label(its[i]); if (a && b) itemGap = b.top - a.bottom; }
+      }
+      if (itemGap == null) continue;
+      for (let i = 1; i < groups.length; i++) {
+        const prev = [...groups[i - 1].querySelectorAll('.ui-sidebar__item')].filter(visible).pop();
+        const title = [...groups[i].querySelectorAll(':scope > .ui-sidebar__group-title')].find(visible);
+        const first = title ? rect(title) : label([...groups[i].querySelectorAll('.ui-sidebar__item')].find(visible));
+        const a = label(prev);
+        if (!a || !first) continue;
+        const gap = first.top - a.bottom;
+        if (gap < itemGap * 1.5 - TOL) warn(name, groups[i], `묶음 사이 글자 거리 ${round(gap)} < 항목 사이 글자 거리 ${round(itemGap)} × 1.5`, { groupGap: round(gap), itemGap: round(itemGap) });
+      }
+    }
+  })();
 
   // 3. 시작선 수
   (() => {

@@ -1,5 +1,6 @@
 {
   "about": "상점(소담 공방 고객용 상점) 상태 목록. 경로는 이 폴더 기준이다. cart= 는 예시 장바구니를 채운다.",
+  "site": {"icon": "storefront", "desc": "주문 관리와 같은 가게의 고객용 상점. 상품 목록, 옵션 고르기, 장바구니, 단계형 주문이 있다.", "parts": ["TopNav", "Card", "NumberInput", "Stepper", "SelectableCard", "Progress"]},
   "pages": [
     {
       "name": "store-index",

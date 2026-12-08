@@ -30,7 +30,7 @@
   밀도: --density 로 준다. 주지 않으면 --root 에서 위로 올라가며(package.json·.git 이 있는 폴더까지) index.html·public/index.html·
     src/app.html·app.html 의 <html data-density> 를 찾는다. 못 찾으면 그렇다고 한 줄 알리고 「작은 변형」을 세지 않는다.
 
-  python3 scripts/check_spacing.py                 # 샘플 사이트 열 곳 + 포털
+  python3 scripts/check_spacing.py                 # 샘플 사이트 열 곳 + 샘플 폴더 바로 아래 파일(portal: 문서 사이트로 넘기는 첫 쪽)
   python3 scripts/check_spacing.py --verbose       # 자리마다 한 줄
   python3 scripts/check_spacing.py --json          # 사이트별 수(PR 본문의 기준값)
   python3 scripts/check_spacing.py --root ../my-app/src   # 제품 폴더. 모두 경고
@@ -238,7 +238,7 @@ def check_html_density(path: Path, text: str, out: list[dict], base: Path = ROOT
 
 
 def scan_samples(roles: re.Pattern) -> dict[str, list[dict]]:
-    """사이트 이름 → 판정 목록. 포털(샘플 폴더 바로 아래 파일)과 공용(shared)도 따로 센다"""
+    """사이트 이름 → 판정 목록. 샘플 폴더 바로 아래 파일(portal, 문서 사이트로 넘기는 index.html)과 공용(shared)도 따로 센다"""
     result: dict[str, list[dict]] = {}
     sites = sorted(p for p in SAMPLES.iterdir() if p.is_dir() and p.name != "shared" and (p / "index.html").exists())
     for folder in sites:

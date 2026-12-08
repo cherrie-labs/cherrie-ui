@@ -672,7 +672,8 @@ PAGE_TAG = re.compile(r'<(?:main|div)\b[^>]*\bclass="(?:[^"]*\s)?ui-page(?:\s[^"
 
 def sample_sites():
     """샘플 모음의 사이트: examples/sample-site/README.md 「사이트」 표(폴더·사이트·분야)와, 쪽 HTML 마다
-    <html> 의 data-density·data-width, 쪽 틀(ui-page 의 data-frame, data-width="full"·"fill"), 겉 틀. 포털(index.html)이 맨 앞이다."""
+    <html> 의 data-density·data-width, 쪽 틀(ui-page 의 data-frame, data-width="full"·"fill"), 겉 틀.
+    샘플 묶음 첫 쪽(examples/sample-site/index.html)은 문서 사이트로 넘기는 쪽이라 표에 넣지 않는다."""
     rows = []
     text = (SAMPLES / "README.md").read_text()
     m = re.search(r"^## 사이트\n(.*?)(?=^## )", text, flags=re.S | re.M)
@@ -680,7 +681,7 @@ def sample_sites():
         cells = split_row(line) if line.startswith("|") else []
         if len(cells) >= 3 and cells[0].startswith("`") and cells[0].endswith("/`"):
             rows.append((cells[0].strip("`/"), cells[1], cells[2]))
-    out = [{"folder": "", "name": "샘플 모음 포털", "field": "포털", **site_pages(SAMPLES, ["index.html"])}]
+    out = []
     for folder, name, field in rows:
         d = SAMPLES / folder
         out.append({"folder": folder, "name": name, "field": field, **site_pages(d, sorted(f.name for f in d.glob("*.html")))})

@@ -25,6 +25,7 @@ from guides import build as guides  # noqa: E402
 from density import role_tokens  # noqa: E402
 import build_themes  # noqa: E402
 import playground  # noqa: E402
+import samples as sample_sites  # noqa: E402
 
 COMP = ROOT / "components"
 SKIP = {"Cover", "Catalog"}
@@ -284,6 +285,10 @@ NAV = [
     ("playground", "놀이터", [
         ("playground", "playground.html", {"fixed": "HTML 편집과 미리보기"}),
     ]),
+    # 샘플: 전체 목록(samples.html) 뒤에 사이트마다 한 줄(app.js 가 data.samples 로 그린다, samples.py 가 사이트 폴더를 읽는다)
+    ("samples", "샘플", [
+        ("samples", "samples.html", {"fixed": "전체 목록"}),
+    ]),
     # 묶음 이름이 원천에 없어 머리 없이 둔다(맡은 범위가 넷을 따로 불렀다). 탐색은 묶음 제목 없이 네 줄, 이전·다음은 쪽 이름만 적는다
     ("guides", "", [
         ("patterns", "patterns.html", "패턴"),
@@ -295,14 +300,14 @@ NAV = [
 
 
 # 위 막대 가운데의 구역 링크. 구역 하나가 위 NAV 묶음 몇 개를 맡는다. 왼쪽 탐색은 지금 쪽이 든 구역의 묶음만 보인다.
-# 구역 링크는 그 구역의 첫 쪽으로 간다. 맡은 묶음이 없는 구역(샘플)은 이 사이트 밖의 쪽이다.
+# 구역 링크는 그 구역의 첫 쪽으로 간다. 맡은 묶음이 없는 구역은 이 사이트 밖의 쪽이다(external, 지금은 없다).
 SECTIONS = [
     ("docs", "문서", "index.html", ["start", "foundations", "guides"]),
     ("components", "컴포넌트", "components.html", ["components"]),
     ("templates", "템플릿", "templates.html", ["templates"]),
     ("themes", "테마", "themes.html", ["themes"]),
     ("playground", "놀이터", "playground.html", ["playground"]),
-    ("samples", "샘플", "../index.html", []),
+    ("samples", "샘플", "samples.html", ["samples"]),
 ]
 
 
@@ -323,7 +328,8 @@ def nav():
             else:
                 text = (page_title(f) if exists else None) or name
             out.append({"key": key, "href": href, "label": text, "exists": exists})
-        groups.append({"id": gid, "label": label, "items": out, "components": gid == "components", "templates": gid == "templates"})
+        groups.append({"id": gid, "label": label, "items": out, "components": gid == "components", "templates": gid == "templates",
+                       "samples": gid == "samples"})
     known = {g["id"] for g in groups}
     sections = []
     for sid, label, href, gids in SECTIONS:
@@ -479,7 +485,7 @@ def build():
     used = {c["group"] for c in comps}
     search = search_index(doc, comps, marks, templates)
     data = {
-        "source": "tokens.json, components/*/README.md(템플릿은 둘째 줄 분류 주석), components/*/preview.html 1행·<html data-density>, themes/themes.json·themes/*.css, examples/sample-site/<사이트>/",
+        "source": "tokens.json, components/*/README.md(템플릿은 둘째 줄 분류 주석), components/*/preview.html 1행·<html data-density>, themes/themes.json·themes/*.css, examples/sample-site/<사이트>/(capture.json 의 site·pages), examples/sample-site/README.md 「사이트」 표",
         "themes": doc["color"]["themes"],
         "colorGroups": [{"id": g, "label": label} for g, label, _ in COLOR_GROUPS],
         "colors": colors(doc),
@@ -496,6 +502,8 @@ def build():
         "principles": principles(),
         "sampleThemes": sample_themes(doc),
         "nav": nav(),
+        # 샘플 쪽(samples.html)의 사이트 카드와 상세. 왼쪽 탐색·검색도 쓴다
+        "samples": sample_sites.build(),
         "search": search,
         # 안내 쪽(시작하기·기초·패턴·문구·변경 기록·기여)의 글과 원천에서 뽑은 사실(guides.py)
         "guides": guides(doc, comps, [{"id": g, "label": GROUP_KO.get(g, g)} for g in GROUP_ORDER], search["classes"]),
@@ -531,7 +539,7 @@ def build():
     print(f"썼다: {target.relative_to(ROOT)} (색 {len(data['colors'])}개, 컴포넌트 {len(comps)}개, 샘플에서 안 쓴 것 {len(unused)}개, "
           f"템플릿 {len(templates)}개(분류 {len(data['templateCategories'])}), 상세 절 {doc_target.name}, "
           f"놀이터 {pg_target.name}(템플릿 {len(pg['templates'])}·예시 {len(pg['examples'])}·견본 테마 {len(pg['themes'])}), "
-          f"탐색 쪽 {pages}개·아직 없는 쪽 {planned}개, 검색 색인 토큰 {len(idx['tokens'])}개·클래스 {len(idx['classes'])}개)")
+          f"샘플 사이트 {len(data['samples'])}개(썸네일 없는 것 {sum(1 for x in data['samples'] if not x['thumb'])}개), 탐색 쪽 {pages}개·아직 없는 쪽 {planned}개, 검색 색인 토큰 {len(idx['tokens'])}개·클래스 {len(idx['classes'])}개)")
     print(f"미리보기 예시 묶음 {examples}개, 표시 누락 {len(problems)}건")
     # README 「언제 쓰나」 규약(쓸 때·쓰지 않을 때를 소제목으로 가른다)은 경고만 한다. 복사해 간 제품의 README 가 어겨도 빌드는 된다
     when = [(n, p) for n in sorted(p.name for p in COMP.iterdir() if (p / "README.md").exists())

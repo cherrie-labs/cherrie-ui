@@ -3,7 +3,8 @@
 // 빌드된 tokens.css · components/bundle.css · bundle.js 와 system/assets/data.js 를 쓴다(build_tokens · build_bundle · system/build.py 먼저).
 // 390px docs 함수 목록 표의 이름 열이 눌리지 않는지, 목차가 쪽 머리와 같은 줄에서 시작하는지(창 스크롤·본문 상자 스크롤 둘 다),
 // 손가락 화면 상단 막대 아이콘 단추가 44px 인지, system 위 막대의 구역 링크가 화면 가운데에 서고 지금 구역만 왼쪽 탐색에 보이는지, 테마 단추가 고른 값을 기억하는지, Example 「넓게」가 읽는 묶음 끝에서 멈추고 읽는 쪽 틀 밖에서는 칸이 없는지,
-// 사이드 현재 위치 알약 크기가 사이드바 항목과 트리 행에서 같은지, 기초 쪽 표가 목록 항목 밖 본문 시작선에 서는지 본다.
+// 사이드 현재 위치 알약 크기가 사이드바 항목과 트리 행에서 같은지, 기초 쪽 표가 목록 항목 밖 본문 시작선에 서는지,
+// 샘플 묶음 첫 쪽이 문서 사이트로 넘기는지, 샘플 쪽 왼쪽 탐색·카드가 사이트 폴더 전부를 담는지 본다.
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import http from 'node:http';
@@ -182,6 +183,48 @@ try {
   assert.equal(drawer.secs, 6, '서랍 첫 묶음은 구역 여섯');
   assert.deepEqual(drawer.cur, ['문서', '색'], '서랍의 지금 구역 · 지금 쪽');
   await page.done();
+  // 샘플 묶음 첫 쪽(examples/sample-site/index.html)은 스크립트 없이 문서 사이트 개요로 넘어간다
+  {
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: false });
+    await context.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => r.abort());
+    const pg = await context.newPage();
+    await pg.goto(`${origin}/examples/sample-site/index.html`);
+    await pg.waitForURL(/\/system\/index\.html$/, { timeout: 5000 });
+    await context.close();
+  }
+  // 위 막대 「샘플」은 문서 사이트 안 샘플 쪽이다. 왼쪽 탐색: 전체 목록 + 사이트 폴더마다 한 줄(README 「사이트」 표의 차례), 카드 수 = 사이트 수
+  {
+    const sites = (await fs.readdir(path.join(root, 'examples/sample-site'), { withFileTypes: true }))
+      .filter(e => e.isDirectory() && !['system', 'shared'].includes(e.name)).map(e => e.name);
+    page = await open('examples/sample-site/system/samples.html', { width: 1440 });
+    const s = await page.evaluate(() => ({
+      top: [...document.querySelectorAll('.ui-top-nav__link')].find(a => a.textContent === '샘플').getAttribute('href'),
+      cur: [...document.querySelectorAll('.ui-top-nav__link[aria-current]')].map(a => a.textContent),
+      side: [...document.querySelectorAll('.ui-page-shell__nav a.ui-sidebar__item')].map(a => [a.getAttribute('href'), a.getAttribute('aria-current')]),
+      cards: [...document.querySelectorAll('.app-sample')].map(c => ({ thumb: !!c.querySelector('img[data-sample-thumb]') && c.querySelector('img').complete && c.querySelector('img').naturalWidth > 0, open: c.querySelector('.ui-card__foot .ui-btn--secondary').getAttribute('href') })),
+      desc: document.querySelector('.ui-page-header__desc').textContent,
+    }));
+    assert.equal(s.top, 'samples.html'); assert.deepEqual(s.cur, ['샘플']);
+    assert.deepEqual(s.side.map(x => x[0]).sort(), ['samples.html', ...sites.map(d => `samples.html?site=${d}`)].sort(), '왼쪽 탐색 = 전체 목록 + 사이트 폴더 전부');
+    assert.deepEqual(s.side[0], ['samples.html', 'page']);
+    assert.equal(s.cards.length, sites.length, '사이트 카드 수 = 사이트 폴더 수');
+    assert(s.cards.every(c => c.thumb), '카드마다 썸네일이 불러와졌다');
+    assert(s.cards.every(c => /^\.\.\/[a-z]+\/index\.html$/.test(c.open)), '「열기」는 사이트 첫 쪽');
+    assert(s.desc.includes(['', '', '', '', '', '', '', '', '', '아홉'][sites.length] || String(sites.length)), `설명의 사이트 수: ${s.desc}`);
+    await page.done();
+    page = await open('examples/sample-site/system/samples.html?site=commerce', { width: 1440 });
+    const d = await page.evaluate(() => ({
+      h1: document.querySelector('h1').textContent,
+      cur: [...document.querySelectorAll('.ui-page-shell__nav [aria-current="page"]')].map(a => a.getAttribute('href')),
+      top: [...document.querySelectorAll('.ui-top-nav__link[aria-current]')].map(a => a.textContent),
+      pages: document.querySelectorAll('#t-pages ~ * a.ui-list__row, section[aria-labelledby="t-pages"] a.ui-list__row').length,
+      states: document.querySelectorAll('section[aria-labelledby="t-states"] a.ui-list__row').length,
+    }));
+    assert.equal(d.h1, '소담 공방 주문 관리');
+    assert.deepEqual(d.cur, ['samples.html?site=commerce']); assert.deepEqual(d.top, ['샘플']);
+    assert(d.pages >= 4 && d.states >= 10, `commerce 쪽 ${d.pages} · 상태 ${d.states}`);
+    await page.done();
+  }
   // 테마 단추: 처음은 시스템 설정(어두움)을 따르고, 누르면 반대(밝음)로 바꿔 기억한다. 다시 열어도 밝음이다
   {
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: 'dark', locale: 'ko-KR' });
@@ -200,7 +243,7 @@ try {
     await context.close();
   }
 
-  console.log('PASS: 390 함수 목록 이름 열 · 목차 y = 쪽 머리 y(창·본문 상자) · 손가락 화면 막대 아이콘 44 · Example 넓게 끝(1440·1200)과 읽는 쪽 밖 칸 없음 · 알약 크기 · 기초 쪽 표 시작선 · 개요 읽는 쪽 · 위 막대 구역 링크 가운데 · 구역별 왼쪽 탐색 · 1023 서랍 · 테마 기억');
+  console.log('PASS: 390 함수 목록 이름 열 · 목차 y = 쪽 머리 y(창·본문 상자) · 손가락 화면 막대 아이콘 44 · Example 넓게 끝(1440·1200)과 읽는 쪽 밖 칸 없음 · 알약 크기 · 기초 쪽 표 시작선 · 개요 읽는 쪽 · 위 막대 구역 링크 가운데 · 구역별 왼쪽 탐색 · 1023 서랍 · 샘플 묶음 첫 쪽 넘김 · 샘플 쪽 탐색·카드·사이트 설명 · 테마 기억');
 } finally {
   await browser.close();
   server.close();
