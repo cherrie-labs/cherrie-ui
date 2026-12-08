@@ -100,10 +100,10 @@ try {
   const chatNotes = await page.$$eval('#s-anatomy-notes + ul > li', lis => lis.map(li => li.textContent));
   assert(chatNotes.every(t => !t.includes('날짜 구분은')), '구성 메모에 표 문장이 다시 나오지 않는다');
   await page.done();
-  // Card: 이름·문장이 없는 행이 절반을 넘어 표 대신 구성 메모만. 「부분:」 목록의 __end 는 메모에 남는다
-  page = await open('component.html?name=Card');
-  assert.equal(await page.$('.app-doc-parts-table'), null, 'Card 는 빈 행이 많아 표가 없다');
-  assert((await page.$eval('section[aria-labelledby="s-anatomy"], #s-anatomy', el => (el.closest('section') || el.parentElement).textContent)).includes('__end'));
+  // Toast: 이름·문장이 없는 행이 절반을 넘어 표 대신 구성 메모만. 「부분:」 목록의 __close 는 메모에 남는다
+  page = await open('component.html?name=Toast');
+  assert(!await page.$('.app-doc-parts-table'), 'Toast 는 빈 행이 많아 표가 없다');
+  assert((await page.$eval('section[aria-labelledby="s-anatomy"], #s-anatomy', el => (el.closest('section') || el.parentElement).textContent)).includes('__close'));
   await page.done();
   // FilterBar: 좁은 폭 표의 칸 조각(「`__search` 남은 폭을 다 쓴다」)은 문장 칸에 오지 않는다
   page = await open('component.html?name=FilterBar');
@@ -120,10 +120,10 @@ try {
   // 템플릿은 표가 없고 절 이름이 「구성」
   page = await open('component.html?name=TemplateDashboard');
   assert.equal(await page.$eval('#s-anatomy', h => h.textContent), '구성');
-  assert.equal(await page.$('#s-a11y-contrast'), null, '템플릿에는 대비 절이 없다');
+  assert(!await page.$('#s-a11y-contrast'), '템플릿에는 대비 절이 없다');
   await page.done();
   page = await open('component.html?name=Button');
-  assert.equal(await page.$('.app-doc-parts-table'), null, 'Button 은 부분 클래스가 없어 구성 요소 표가 없다');
+  assert(!await page.$('.app-doc-parts-table'), 'Button 은 부분 클래스가 없어 구성 요소 표가 없다');
 
   // 2. 색 대비 표: 수치가 check_contrast 계산과 같고, 기준·WCAG 항목이 맞다
   const rows = await page.$$eval('.app-doc-contrast tbody tr', trs => trs.map(tr => ({ pair: tr.getAttribute('data-pair'), need: tr.cells[1].textContent, ratios: [...tr.querySelectorAll('[data-ratio]')].map(s => Number(s.getAttribute('data-ratio'))), shown: [...tr.querySelectorAll('[data-ratio]')].map(s => s.textContent) })));
@@ -147,7 +147,7 @@ try {
   assert(await page.$('.app-doc-contrast tr[data-pair="text-2/surface-sunken"]'), 'Kbd 에 text-2/surface-sunken');
   await page.done();
   page = await open('component.html?name=Tooltip');
-  assert.equal(await page.$('.app-doc-contrast tr[data-pair="text-2/surface-sunken"]'), null, 'Tooltip 에 Kbd 쌍이 없다');
+  assert(!await page.$('.app-doc-contrast tr[data-pair="text-2/surface-sunken"]'), 'Tooltip 에 Kbd 쌍이 없다');
   await page.done();
   // 바탕을 정하지 않는 글자·선 토큰은 쪽 바탕 위에서 잰다(Progress 의 key, Link 의 accent-text)
   for (const [n, pair] of [['Progress', 'key/bg'], ['Link', 'accent-text/surface']]) {
@@ -235,7 +235,7 @@ try {
   await page.waitForFunction(() => !document.querySelector('#site-menu').open, null, { timeout: 3000 });
   await page.done();
 
-  console.log(`PASS: 구성 요소 표(Chat 차례·줄인 이름·코드 밖 부분, 문장 칸 ${roleChecked}행 원천·꼴, Card 표 대신 메모, Table 복사·상태 행 제외, 템플릿 「구성」) · 대비 ${rows.length}쌍 = check_contrast · 부품 몫(Kbd·Tooltip)·쪽 바탕·없음 안내 · 표 상자 넘침 없음 ${fits}상태 · 거르기 칸(결과·↓↑·Esc·없음·조합 Enter·Enter) · 390 메뉴(칸 44·위로 굴림·Esc 두 번)`);
+  console.log(`PASS: 구성 요소 표(Chat 차례·줄인 이름·코드 밖 부분, 문장 칸 ${roleChecked}행 원천·꼴, Toast 표 대신 메모, Table 복사·상태 행 제외, 템플릿 「구성」) · 대비 ${rows.length}쌍 = check_contrast · 부품 몫(Kbd·Tooltip)·쪽 바탕·없음 안내 · 표 상자 넘침 없음 ${fits}상태 · 거르기 칸(결과·↓↑·Esc·없음·조합 Enter·Enter) · 390 메뉴(칸 44·위로 굴림·Esc 두 번)`);
 } finally {
   await browser.close();
   server.close();
