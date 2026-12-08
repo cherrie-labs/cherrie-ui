@@ -58,14 +58,23 @@ def subject_classes(css):
     소유: 주어 조각의 클래스이고, 그 앞 조각에 다른 ui- 클래스가 없을 때다(`.ui-btn`, `.ui-btn:hover`).
     문맥: 앞 조각에 ui- 클래스가 있으면(`.ui-chat__actions .ui-btn`, `.ui-code-block__more .ui-btn svg`)
     다른 부품 안에서 꾸미는 규칙이라 주어 클래스는 이 파일의 소유가 아니다 — 소유로 세면 Button 이 chat.css 까지 끌고 온다.
-    주어 조각에 블록이 다른 클래스가 붙어 있으면(`.ui-tree__caret.ui-icon`) 첫 클래스의 블록만 소유이고 나머지는 문맥이다."""
+    주어 조각에 블록이 다른 클래스가 붙어 있으면(`.ui-tree__caret.ui-icon`) 첫 클래스의 블록만 소유이고 나머지는 문맥이다.
+    주어 조각의 :has(...) 안에 블록이 다른 ui- 클래스가 있어도 문맥이다
+    (`body.ui-root:has(> .ui-page, > .ui-page-shell)` 는 쪽을 담은 바탕만 꾸민다 — 소유로 세면 .ui-root 를 쓰는 모든 부품이 page.css 를 끌고 온다).
+    :not(...) 안은 문맥으로 보지 않는다 — `.ui-x:not(.ui-y)` 는 .ui-x 자체를 꾸미는 규칙이다."""
     css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
     own, context = set(), set()
     for m in re.finditer(r"([^{}]+)\{", css):
         prelude = m.group(1).strip()
         if prelude.startswith("@"):
             continue
-        prelude = re.sub(r"\([^()]*(?:\([^()]*\)[^()]*)*\)", "", prelude)  # :has(...) :not(...) 안은 주어가 아니다
+        groups = []  # :has(...) :not(...) 안은 주어가 아니다. 괄호째 (번호) 로 바꿔 두고 주어 조각의 :has 괄호 안만 따로 본다
+
+        def keep(g):
+            groups.append(g.group(0) if g.string[: g.start()].endswith(":has") else "")
+            return f"({len(groups) - 1})"
+
+        prelude = re.sub(r"\([^()]*(?:\([^()]*\)[^()]*)*\)", keep, prelude)
         for sel in prelude.split(","):
             parts = [x for x in re.split(r"[\s>+~]+", sel.strip()) if x]
             if not parts:
@@ -74,11 +83,12 @@ def subject_classes(css):
             if at is None:
                 continue
             subject = CLASS_DEF.findall(parts[at])
+            block = _block(subject[0])
+            inside = {c for n in re.findall(r"\((\d+)\)", parts[at]) for c in CLASS_DEF.findall(groups[int(n)])}
             before = set(CLASS_DEF.findall(" ".join(parts[:at])))
-            if before:
+            if before or any(_block(c) != block for c in inside):
                 context |= set(subject)
                 continue
-            block = _block(subject[0])
             own |= {c for c in subject if _block(c) == block}
             context |= {c for c in subject if _block(c) != block}
     return own, context

@@ -4,7 +4,6 @@
       "00-base.css",
       "accordion.css",
       "icon.css",
-      "page.css",
       "zz-reduced-motion.css"
     ],
     "js": [],
@@ -22,8 +21,6 @@
       "drawer.css",
       "icon.css",
       "metadata-list.css",
-      "page.css",
-      "section-summary.css",
       "sidebar.css",
       "zz-reduced-motion.css"
     ],
@@ -44,7 +41,6 @@
       "alert.css",
       "button.css",
       "icon.css",
-      "page.css",
       "zz-reduced-motion.css"
     ],
     "js": [],
@@ -68,7 +64,6 @@
       "field.css",
       "icon.css",
       "list.css",
-      "page.css",
       "section-summary.css",
       "section.css",
       "sidebar.css",
@@ -106,7 +101,6 @@
       "aspect-ratio.css",
       "button.css",
       "icon.css",
-      "page.css",
       "zz-reduced-motion.css"
     ],
     "js": [],
@@ -118,7 +112,6 @@
     "css": [
       "00-base.css",
       "avatar.css",
-      "page.css",
       "zz-reduced-motion.css"
     ],
     "js": [],
@@ -131,7 +124,6 @@
       "button.css",
       "cluster.css",
       "icon.css",
-      "page.css",
       "zz-reduced-motion.css"
     ],
     "js": [],
@@ -146,7 +138,6 @@
       "banner.css",
       "button.css",
       "icon.css",
-      "page.css",
       "zz-reduced-motion.css"
     ],
     "js": [
@@ -167,7 +158,6 @@
       "blockquote.css",
       "icon.css",
       "link.css",
-      "page.css",
       "zz-reduced-motion.css"
     ],
     "js": [],
@@ -184,7 +174,6 @@
       "check.css",
       "icon.css",
       "list.css",
-      "page.css",
       "zz-reduced-motion.css"
     ],
     "js": [
@@ -201,7 +190,6 @@
       "00-base.css",
       "breadcrumb.css",
       "icon.css",
-      "page.css",
       "zz-reduced-motion.css"
     ],
     "js": [],
@@ -215,7 +203,6 @@
       "00-base.css",
       "button.css",
       "icon.css",
-      "page.css",
       "spinner.css",
       "zz-reduced-motion.css"
     ],
@@ -235,7 +222,6 @@
       "context-menu.css",
       "icon.css",
       "menu.css",
-      "page.css",
       "select.css",
       "zz-reduced-motion.css"
     ],
@@ -259,7 +245,6 @@
       "field.css",
       "icon.css",
       "mermaid.css",
-      "page.css",
       "segmented.css",
       "table.css",
       "tabs.css",
@@ -286,7 +271,6 @@
       "card.css",
       "grid.css",
       "icon.css",
-      "page.css",
       "stack.css",
       "zz-reduced-motion.css"
     ],
@@ -302,7 +286,6 @@
       "card.css",
       "chart.css",
       "icon.css",
-      "page.css",
       "segmented.css",
       "stat.css",
       "table.css",
@@ -324,7 +307,6 @@
       "button.css",
       "chat.css",
       "icon.css",
-      "page.css",
       "zz-reduced-motion.css"
     ],
     "js": [
@@ -349,7 +331,6 @@
       "button.css",
       "chat.css",
       "icon.css",
-      "page.css",
       "zz-reduced-motion.css"
     ],
     "js": [
@@ -372,7 +353,6 @@
       "00-base.css",
       "check.css",
       "cluster.css",
-      "page.css",
       "stack.css",
       "zz-reduced-motion.css"
     ],
@@ -393,7 +373,6 @@
       "icon.css",
       "menu.css",
       "mobile-nav.css",
-      "page.css",
       "select.css",
       "tag.css",
       "zz-reduced-motion.css"
@@ -416,7 +395,6 @@
       "button.css",
       "code-block.css",
       "icon.css",
-      "page.css",
       "prose.css",
       "zz-reduced-motion.css"
     ],
@@ -439,7 +417,6 @@
       "field.css",
       "icon.css",
       "listbox.css",
-      "page.css",
       "spinner.css",
       "stack.css",
       "zz-reduced-motion.css"
@@ -468,7 +445,6 @@
       "empty.css",
       "icon.css",
       "kbd.css",
-      "page.css",
       "tooltip.css",
       "zz-reduced-motion.css"
     ],
@@ -493,7 +469,6 @@
       "button.css",
       "chat.css",
       "icon.css",
-      "page.css",
       "zz-reduced-motion.css"
     ],
     "js": [
@@ -517,7 +492,6 @@
       "button.css",
       "card.css",
       "container.css",
-      "page.css",
       "zz-reduced-motion.css"
     ],
     "js": [],
@@ -531,7 +505,6 @@
       "kbd.css",
       "list.css",
       "menu.css",
-      "page.css",
       "select.css",
       "tooltip.css",
       "zz-reduced-motion.css"
@@ -557,7 +530,6 @@
       "code-block.css",
       "copy-button.css",
       "icon.css",
-      "page.css",
       "prose.css",
       "table.css",
       "zz-reduced-motion.css"
@@ -590,7 +562,6 @@
       "icon.css",
       "menu.css",
       "mobile-nav.css",
-      "page.css",
       "pagination.css",
       "select.css",
       "skeleton.css",
@@ -636,7 +607,6 @@
       "field.css",
       "icon.css",
       "mermaid.css",
-      "page.css",
       "popover.css",
       "segmented.css",
       "table.css",
@@ -671,7 +641,6 @@
       "field.css",
       "icon.css",
       "mermaid.css",
-      "page.css",
       "popover.css",
       "segmented.css",
       "table.css",
@@ -708,7 +677,6 @@
       "field.css",
       "icon.css",
       "mermaid.css",
-      "page.css",
       "popover.css",
       "segmented.css",
       "table.css",
@@ -736,7 +704,6 @@
     "css": [
       "00-base.css",
       "diagram.css",
-      "page.css",
       "text.css",
       "zz-reduced-motion.css"
     ],
@@ -753,7 +720,6 @@
       "dialog.css",
       "drawer.css",
       "icon.css",
-      "page.css",
       "zz-reduced-motion.css"
     ],
     "js": [
@@ -770,7 +736,6 @@
       "cluster.css",
       "divider.css",
       "field.css",
-      "page.css",
       "stack.css",
       "text.css",
       "zz-reduced-motion.css"
@@ -787,7 +752,6 @@
       "do-dont.css",
       "icon.css",
       "kbd.css",
-      "page.css",
       "prose.css",
       "tooltip.css",
       "zz-reduced-motion.css"
@@ -813,7 +777,6 @@
       "drawer.css",
       "field.css",
       "icon.css",
-      "page.css",
       "zz-reduced-motion.css"
     ],
     "js": [
@@ -833,7 +796,6 @@
       "button.css",
       "empty.css",
       "icon.css",
-      "page.css",
       "zz-reduced-motion.css"
     ],
     "js": [],
@@ -887,7 +849,6 @@
       "button.css",
       "field.css",
       "icon.css",
-      "page.css",
       "progress.css",
       "upload.css",
       "zz-reduced-motion.css"
@@ -910,7 +871,6 @@
       "icon.css",
       "listbox.css",
       "multi-select.css",
-      "page.css",
       "spinner.css",
       "tag.css",
       "zz-reduced-motion.css"
@@ -949,7 +909,6 @@
       "icon.css",
       "menu.css",
       "mobile-nav.css",
-      "page.css",
       "select.css",
       "zz-reduced-motion.css"
     ],
@@ -980,7 +939,6 @@
       "icon.css",
       "menu.css",
       "mobile-nav.css",
-      "page.css",
       "select.css",
       "zz-reduced-motion.css"
     ],
@@ -1003,7 +961,6 @@
       "button.css",
       "card.css",
       "heading.css",
-      "page.css",
       "zz-reduced-motion.css"
     ],
     "js": [],
@@ -1017,7 +974,6 @@
       "cluster.css",
       "hover-card.css",
       "link.css",
-      "page.css",
       "stack.css",
       "text.css",
       "zz-reduced-motion.css"
@@ -1032,7 +988,6 @@
       "00-base.css",
       "cluster.css",
       "icon.css",
-      "page.css",
       "text.css",
       "zz-reduced-motion.css"
     ],
@@ -1101,7 +1056,6 @@
       "icon.css",
       "inline-confirm.css",
       "metadata-list.css",
-      "page.css",
       "section.css",
       "zz-reduced-motion.css"
     ],
@@ -1118,7 +1072,6 @@
     "css": [
       "00-base.css",
       "kbd.css",
-      "page.css",
       "text.css",
       "tooltip.css",
       "zz-reduced-motion.css"
@@ -1130,7 +1083,6 @@
     "css": [
       "00-base.css",
       "link.css",
-      "page.css",
       "zz-reduced-motion.css"
     ],
     "js": [],
@@ -1144,7 +1096,6 @@
       "empty.css",
       "icon.css",
       "list.css",
-      "page.css",
       "skeleton.css",
       "zz-reduced-motion.css"
     ],
@@ -1170,7 +1121,6 @@
       "grid.css",
       "icon.css",
       "mermaid.css",
-      "page.css",
       "prose.css",
       "skeleton.css",
       "tabs.css",
@@ -1202,7 +1152,6 @@
       "icon.css",
       "kbd.css",
       "menu.css",
-      "page.css",
       "select.css",
       "tooltip.css",
       "zz-reduced-motion.css"
@@ -1228,7 +1177,6 @@
       "diagram.css",
       "icon.css",
       "mermaid.css",
-      "page.css",
       "skeleton.css",
       "tabs.css",
       "text.css",
@@ -1256,7 +1204,6 @@
       "icon.css",
       "link.css",
       "metadata-list.css",
-      "page.css",
       "zz-reduced-motion.css"
     ],
     "js": [
@@ -1277,7 +1224,6 @@
       "heading.css",
       "icon.css",
       "mobile-nav.css",
-      "page.css",
       "sidebar.css",
       "stack.css",
       "text.css",
@@ -1306,7 +1252,6 @@
       "icon.css",
       "listbox.css",
       "multi-select.css",
-      "page.css",
       "spinner.css",
       "tag.css",
       "zz-reduced-motion.css"
@@ -1331,7 +1276,6 @@
       "field.css",
       "icon.css",
       "number-input.css",
-      "page.css",
       "zz-reduced-motion.css"
     ],
     "js": [
@@ -1350,7 +1294,6 @@
       "field.css",
       "icon.css",
       "otp-input.css",
-      "page.css",
       "zz-reduced-motion.css"
     ],
     "js": [
@@ -1371,7 +1314,6 @@
       "date-range-input.css",
       "filter-bar.css",
       "overflow-list.css",
-      "page.css",
       "popover.css",
       "tag.css",
       "time-input.css",
@@ -1440,7 +1382,6 @@
       "button.css",
       "cluster.css",
       "icon.css",
-      "page.css",
       "pagination.css",
       "stack.css",
       "zz-reduced-motion.css"
@@ -1461,7 +1402,6 @@
       "date-input.css",
       "date-range-input.css",
       "icon.css",
-      "page.css",
       "popover.css",
       "time-input.css",
       "zz-reduced-motion.css"
@@ -1477,7 +1417,6 @@
     "css": [
       "00-base.css",
       "button.css",
-      "page.css",
       "progress.css",
       "zz-reduced-motion.css"
     ],
@@ -1488,7 +1427,6 @@
     "css": [
       "00-base.css",
       "check.css",
-      "page.css",
       "zz-reduced-motion.css"
     ],
     "js": [],
@@ -1498,7 +1436,6 @@
     "css": [
       "00-base.css",
       "link.css",
-      "page.css",
       "row-list.css",
       "zz-reduced-motion.css"
     ],
@@ -1513,7 +1450,6 @@
       "badge.css",
       "button.css",
       "list.css",
-      "page.css",
       "scroll-area.css",
       "zz-reduced-motion.css"
     ],
@@ -1527,7 +1463,6 @@
       "00-base.css",
       "button.css",
       "list.css",
-      "page.css",
       "section-summary.css",
       "section.css",
       "zz-reduced-motion.css"
@@ -1553,7 +1488,6 @@
     "css": [
       "00-base.css",
       "icon.css",
-      "page.css",
       "segmented.css",
       "zz-reduced-motion.css"
     ],
@@ -1582,7 +1516,6 @@
       "icon.css",
       "menu.css",
       "mobile-nav.css",
-      "page.css",
       "select.css",
       "zz-reduced-motion.css"
     ],
@@ -1604,7 +1537,6 @@
       "00-base.css",
       "badge.css",
       "icon.css",
-      "page.css",
       "selectable-card.css",
       "text.css",
       "zz-reduced-motion.css"
@@ -1620,7 +1552,6 @@
       "00-base.css",
       "badge.css",
       "icon.css",
-      "page.css",
       "sidebar.css",
       "zz-reduced-motion.css"
     ],
@@ -1642,7 +1573,6 @@
       "00-base.css",
       "button.css",
       "card.css",
-      "page.css",
       "skeleton.css",
       "zz-reduced-motion.css"
     ],
@@ -1652,7 +1582,6 @@
   "Slider": {
     "css": [
       "00-base.css",
-      "page.css",
       "slider.css",
       "stack.css",
       "zz-reduced-motion.css"
@@ -1667,7 +1596,6 @@
       "00-base.css",
       "button.css",
       "cluster.css",
-      "page.css",
       "spinner.css",
       "text.css",
       "zz-reduced-motion.css"
@@ -1689,7 +1617,6 @@
       "icon.css",
       "menu.css",
       "mobile-nav.css",
-      "page.css",
       "select.css",
       "stack.css",
       "text.css",
@@ -1713,7 +1640,6 @@
       "button.css",
       "chart.css",
       "icon.css",
-      "page.css",
       "segmented.css",
       "stat.css",
       "table.css",
@@ -1732,7 +1658,6 @@
   "StatusBar": {
     "css": [
       "00-base.css",
-      "page.css",
       "status-bar.css",
       "table.css",
       "zz-reduced-motion.css"
@@ -1745,7 +1670,6 @@
       "00-base.css",
       "button.css",
       "cluster.css",
-      "page.css",
       "status-dot.css",
       "zz-reduced-motion.css"
     ],
@@ -1756,7 +1680,6 @@
     "css": [
       "00-base.css",
       "button.css",
-      "page.css",
       "stepper.css",
       "zz-reduced-motion.css"
     ],
@@ -1769,7 +1692,6 @@
     "css": [
       "00-base.css",
       "check.css",
-      "page.css",
       "switch.css",
       "zz-reduced-motion.css"
     ],
@@ -1786,7 +1708,6 @@
       "datatable.css",
       "empty.css",
       "icon.css",
-      "page.css",
       "skeleton.css",
       "table.css",
       "zz-reduced-motion.css"
@@ -1808,7 +1729,6 @@
       "icon.css",
       "page.css",
       "prose.css",
-      "section-summary.css",
       "stack.css",
       "table-of-contents.css",
       "text.css",
@@ -1830,7 +1750,6 @@
     "css": [
       "00-base.css",
       "badge.css",
-      "page.css",
       "tabs.css",
       "zz-reduced-motion.css"
     ],
@@ -1843,7 +1762,6 @@
     "css": [
       "00-base.css",
       "icon.css",
-      "page.css",
       "tag.css",
       "zz-reduced-motion.css"
     ],
@@ -1859,7 +1777,6 @@
       "field.css",
       "icon.css",
       "listbox.css",
-      "page.css",
       "spinner.css",
       "tag-input.css",
       "tag.css",
@@ -1891,9 +1808,7 @@
       "dialog.css",
       "drawer.css",
       "icon.css",
-      "page.css",
       "prose.css",
-      "section-summary.css",
       "sidebar.css",
       "text.css",
       "toast.css",
@@ -1944,7 +1859,6 @@
       "icon.css",
       "menu.css",
       "mobile-nav.css",
-      "page.css",
       "section-summary.css",
       "section.css",
       "select.css",
@@ -2001,7 +1915,6 @@
       "icon.css",
       "mermaid.css",
       "page.css",
-      "section-summary.css",
       "segmented.css",
       "sidebar.css",
       "stat.css",
@@ -2052,7 +1965,6 @@
       "mobile-nav.css",
       "page.css",
       "prose.css",
-      "section-summary.css",
       "table-of-contents.css",
       "table.css",
       "tag.css",
@@ -2132,7 +2044,6 @@
       "multi-select.css",
       "page.css",
       "scroll-area.css",
-      "section-summary.css",
       "section.css",
       "segmented.css",
       "sidebar.css",
@@ -2280,9 +2191,7 @@
       "dialog.css",
       "drawer.css",
       "icon.css",
-      "page.css",
       "prose.css",
-      "section-summary.css",
       "sidebar.css",
       "tag.css",
       "text.css",
@@ -2435,7 +2344,6 @@
       "icon.css",
       "menu.css",
       "mobile-nav.css",
-      "page.css",
       "section-summary.css",
       "section.css",
       "segmented.css",
@@ -2654,7 +2562,6 @@
       "icon.css",
       "list.css",
       "mermaid.css",
-      "page.css",
       "prose.css",
       "section-summary.css",
       "section.css",
@@ -2925,7 +2832,6 @@
       "multi-select.css",
       "page.css",
       "pagination.css",
-      "section-summary.css",
       "segmented.css",
       "select.css",
       "sidebar.css",
@@ -2989,7 +2895,6 @@
       "code-block.css",
       "field.css",
       "icon.css",
-      "page.css",
       "prose.css",
       "table.css",
       "text.css",
@@ -3014,7 +2919,6 @@
       "check.css",
       "field.css",
       "icon.css",
-      "page.css",
       "select.css",
       "stack.css",
       "zz-reduced-motion.css"
@@ -3042,7 +2946,6 @@
       "field.css",
       "icon.css",
       "mermaid.css",
-      "page.css",
       "popover.css",
       "segmented.css",
       "table.css",
@@ -3068,7 +2971,6 @@
       "00-base.css",
       "avatar.css",
       "button.css",
-      "page.css",
       "timeline.css",
       "zz-reduced-motion.css"
     ],
@@ -3081,7 +2983,6 @@
       "button.css",
       "card.css",
       "icon.css",
-      "page.css",
       "text.css",
       "timer.css",
       "zz-reduced-motion.css"
@@ -3103,7 +3004,6 @@
       "code-block.css",
       "icon.css",
       "list.css",
-      "page.css",
       "prose.css",
       "table.css",
       "text.css",
@@ -3128,7 +3028,6 @@
       "00-base.css",
       "button.css",
       "icon.css",
-      "page.css",
       "stack.css",
       "toast.css",
       "zz-reduced-motion.css"
@@ -3148,7 +3047,6 @@
       "00-base.css",
       "button.css",
       "icon.css",
-      "page.css",
       "toggle-button.css",
       "zz-reduced-motion.css"
     ],
@@ -3166,7 +3064,6 @@
     "css": [
       "00-base.css",
       "icon.css",
-      "page.css",
       "toggle-button.css",
       "toggle-group.css",
       "zz-reduced-motion.css"
@@ -3191,7 +3088,6 @@
       "context-menu.css",
       "icon.css",
       "menu.css",
-      "page.css",
       "segmented.css",
       "select.css",
       "toggle-button.css",
@@ -3230,7 +3126,6 @@
       "cluster.css",
       "icon.css",
       "kbd.css",
-      "page.css",
       "tooltip.css",
       "zz-reduced-motion.css"
     ],
@@ -3252,7 +3147,6 @@
       "icon.css",
       "menu.css",
       "mobile-nav.css",
-      "page.css",
       "select.css",
       "top-nav.css",
       "zz-reduced-motion.css"
@@ -3282,7 +3176,6 @@
       "00-base.css",
       "check.css",
       "icon.css",
-      "page.css",
       "tree-list.css",
       "zz-reduced-motion.css"
     ],

@@ -18290,7 +18290,7 @@ window.SystemData = {
       },
       {
        "t": "p",
-       "text": "`dist/components.json`에 컴포넌트마다 필요한 CSS·JS·아이콘이 적혀 있다. 미리보기에서 `<!-- pv-demo -->`로 감싼 시연용 조작부(OverflowList의 너비 막대 등)는 의존에 넣지 않는다."
+       "text": "`dist/components.json`에 컴포넌트마다 필요한 CSS·JS·아이콘이 적혀 있다. 미리보기에서 `<!-- pv-demo -->`로 감싼 시연용 조작부(OverflowList의 너비 막대 등)는 의존에 넣지 않는다. 다른 부품 안에서만 꾸미는 규칙(`.ui-chat__actions .ui-btn`, `body.ui-root:has(> .ui-page, > .ui-page-shell)`)도 의존으로 세지 않는다. 쪽 틀(`ui-page`)을 쓰는 화면이면 `Page`를 함께 고른다."
       },
       {
        "t": "code",
@@ -21332,6 +21332,10 @@ window.SystemData = {
            "사이드바 `padding-inline`을 덮어 글자 시작선을 옮기던 제품 CSS는 지우고 `--_item-pad`를 준다. 사이드바 높이가 묶음 하나마다 8px 늘어난다"
           ],
           [
+           "`build_dist.py --pick`이 `:has(...)` 안에 다른 부품 클래스를 둔 규칙을 그 부품의 문맥으로 본다. `page.css`의 `body.ui-root:has(> .ui-page, > .ui-page-shell)` 때문에 119개 부품 가운데 쪽 틀을 쓰지 않는 99개가 `page.css`를, `.ui-app-shell__main:has(.ui-section-summary)` 때문에 8개가 `section-summary.css`를 끌고 왔다. `list.css`의 아바타 칸 여백은 `var(--_s, var(--_lead))`로 폴백을 둬 `avatar.css` 없이 묶은 목록(`--pick ContextMenu`)에서도 선언 없는 변수가 남지 않는다",
+           "쪽 틀(`ui-page`)을 쓰는 화면을 `--pick`으로 묶을 때는 `Page`나 쪽 틀을 쓰는 템플릿도 함께 고른다. 전에는 상관없는 부품을 골라도 `page.css`가 따라와 빠진 것을 몰랐다"
+          ],
+          [
            "`Armatura.formLayout.showSummary`가 넘겨받은 오류 목록을 칸의 문서 순서로 다시 줄 세운다. 검사 함수가 칸을 돈 순서대로 적혀 요약과 화면 순서가 달랐다(가입 1단계)",
            "할 일이 없다. 요약 순서를 일부러 다르게 두던 화면이면 요약을 손으로 그린다"
           ],
@@ -21478,7 +21482,7 @@ window.SystemData = {
          ]
         }
        ],
-       "count": 37
+       "count": 38
       },
       {
        "title": "새로 생긴 것",

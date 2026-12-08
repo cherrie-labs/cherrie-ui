@@ -49,6 +49,16 @@ class PickTest(unittest.TestCase):
         css = set(bd.manifest()["Button"]["css"])
         self.assertEqual(css - set(bd.ALWAYS_CSS), {"button.css", "spinner.css"})
 
+    def test_has_other_block_is_context_but_not_is_ownership(self):
+        # :has(다른 부품) 은 그 부품을 담았을 때만 꾸미는 문맥이고, :not(다른 부품) 은 주어 자체를 꾸미는 소유다
+        own, ctx = bd.subject_classes("body.ui-root:has(> .ui-page, > .ui-page-shell) { display: flex; }")
+        self.assertNotIn("ui-root", own)
+        self.assertIn("ui-root", ctx)
+        own, _ = bd.subject_classes(".ui-x:not(.ui-y) { color: red; } .ui-z:not(:has(> .ui-y)) { color: red; }")
+        self.assertEqual(own, {"ui-x", "ui-z"})
+        own, _ = bd.subject_classes(".ui-page:has(> .ui-page__aside) { gap: 0; }")
+        self.assertEqual(own, {"ui-page"})
+
     def test_preview_demo_controls_are_not_dependencies(self):
         # OverflowList 미리보기의 「목록 너비」 막대는 ui-slider 지만 <!-- pv-demo --> 안의 시연용이다. 부품 의존이 아니다
         need = bd.manifest()["OverflowList"]
