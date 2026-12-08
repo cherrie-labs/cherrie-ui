@@ -1,0 +1,326 @@
+# Typography
+
+Armatura 컴포넌트(분류: 기본 요소). 글자 스타일 전부를 한글·라틴·숫자로 함께 보는 견본이다. 한글과 라틴·숫자가 어울리는지는 이 카드로 확인한다.
+
+`scripts/build_type_specimen.py`가 `tokens.json`의 `type`에서 만든다. 스타일을 바꾸면 빌드가 다시 만든다 — 손으로 고치지 않는다.
+
+- 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=Typography>
+- 원천: <https://yjun1806.github.io/armatura/components/Typography/README.md>, <https://yjun1806.github.io/armatura/components/Typography/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
+
+## 불러올 파일
+
+공개 주소는 저장소 `main`을 그대로 내보내므로 예고 없이 바뀐다. 시험에는 공개 주소를, 제품에는 내려받은 파일을 쓴다(`curl -fsSLO https://yjun1806.github.io/armatura/dist/armatura.css`, `curl -fsSLO https://yjun1806.github.io/armatura/dist/armatura.js` 또는 `git clone https://github.com/yjun1806/armatura.git`).
+
+| 무엇 | 공개 주소(시험용) | 복사 경로(Armatura 저장소 안) |
+| --- | --- | --- |
+| CSS(토큰 포함) | https://yjun1806.github.io/armatura/dist/armatura.css | `dist/armatura.css` |
+| 스크립트 | https://yjun1806.github.io/armatura/dist/armatura.js | `dist/armatura.js` |
+| 본문 글꼴 Pretendard | https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css | 없음(CDN) |
+| 코드 글꼴 IBM Plex Mono | https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap | 없음(CDN) |
+
+```html
+<!doctype html>
+<html lang="ko" data-theme="light" data-density="regular">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="armatura.css">
+</head>
+<body class="ui-root">
+  <main class="ui-page">
+    <header class="ui-page-header">
+      <div class="ui-page-header__row">
+        <h1 class="ui-page-header__title">쪽 제목</h1>
+        <div class="ui-page-header__actions"><!-- 쪽 동작 단추(있으면) --></div>
+      </div>
+      <p class="ui-page-header__desc">쪽 설명 한 줄</p>
+    </header>
+    <!-- 아래 「마크업」을 여기에 둔다. 절이 여럿이면 Section, 입력 칸 묶음은 FormLayout 으로 묶는다 -->
+  </main>
+  <script src="armatura.js"></script>
+</body>
+</html>
+```
+
+한 쪽 화면은 쪽 틀 `ui-page`(쪽 머리 `ui-page-header`)에 담는다. 쪽 틀과 절의 마크업은 [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md)·[Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md) README 「마크업」 첫 코드 그대로다:
+
+`Page`:
+
+```html
+<!-- 상단 막대 사이트: 한 열 쪽 -->
+<header class="ui-top-nav">…</header>
+<main class="ui-page">
+  <header class="ui-page-header">…</header>
+  …덩어리 또는 절…
+</main>
+
+<!-- 앱 틀 사이트: 본문 안의 쪽. 여백은 앱 틀 본문이 준다 -->
+<main class="ui-app-shell__main">
+  <div class="ui-page" data-frame="read">
+    <header class="ui-page-header">…</header>
+    <div class="ui-page__body">…절…</div>
+    <aside class="ui-page__aside"><nav class="ui-toc ui-toc--sticky" data-ui="toc">…</nav></aside>
+  </div>
+</main>
+
+<!-- 띠 쪽 -->
+<main class="ui-page" data-frame="bands">
+  <section class="ui-band">…</section>
+  <section class="ui-band ui-band--subtle">…</section>
+</main>
+
+<!-- 왼쪽 탐색이 있는 문서 사이트 -->
+<header class="ui-top-nav ui-top-nav--full">…</header>
+<div class="ui-page-shell">
+  <nav class="ui-page-shell__nav" aria-label="문서 탐색"><div class="ui-sidebar">…</div></nav>
+  <main class="ui-page" data-frame="read">…</main>
+</div>
+```
+
+`Section`:
+
+```html
+<section class="ui-section" aria-labelledby="s-open">
+  <div class="ui-section__header">
+    <div class="ui-section__heading">
+      <p class="ui-section__eyebrow">이번 주</p>
+      <div class="ui-section__titleline">
+        <h2 class="ui-section__title" id="s-open">열린 항목</h2>
+        <span class="ui-section__count">3</span>
+      </div>
+      <p class="ui-section__desc">아직 끝나지 않은 일을 보여 줍니다.</p>
+    </div>
+    <div class="ui-section__actions">
+      <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">항목 추가</button>
+    </div>
+  </div>
+  …내용…
+</section>
+```
+
+- `class="ui-root"`를 앱 바깥 요소에 단다. `data-theme`은 `light`·`dark`이고, 없으면 시스템 설정을 따른다.
+- `data-density`는 `compact` · `regular` · `spacious`다. 사이트 하나에 밀도 하나다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
+- 견본 테마(`ink`(먹) · `forest`(숲) · `plum`(자두))를 쓰려면 `armatura.css` 뒤에 `https://yjun1806.github.io/armatura/themes/<id>.css`를 더 불러온다([테마](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/themes.md)).
+- 토큰은 CSS 변수로 읽는다: 토큰 이름 앞에 `--`를 붙여 `var(--space-16)`·`var(--border)`·`var(--text-2)`처럼 쓴다. 아래 역할 토큰 밖의 이름(`control-md` 같은 원시 크기, 색)의 값과 쓰임은 [토큰](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/tokens.md)에서 가는 기초 쪽 짝 문서의 토큰 표에 있다.
+- 화면을 조립하는 간격·여백·높이·글자는 밀도 역할 토큰 28개다: `gap-tight` · `gap-item` · `gap-group` · `gap-block` · `gap-section` · `gap-aside` · `page-pad-top` · `page-pad-bottom` · `page-gutter` · `band-pad` · `pad-box-block` · `pad-box-inline` · `pad-row-block` · `control-h` · `control-icon` · `control-h-row` · `row-h` · `copy-body` · `copy-prose` · `copy-lead` · `copy-cell` · `copy-card` · `heading-page` · `heading-section` · `heading-card` · `heading-prose-2` · `heading-prose-3` · `read-max`. 원시 간격(`space-*`)은 부품 안쪽 고정 치수에만 쓴다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
+- 배치 분류 부품: [Accordion](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Accordion.md), [AppShell](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AppShell.md), [AspectRatio](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AspectRatio.md), [Card](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Card.md), [Cluster](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Cluster.md), [Container](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Container.md), [Divider](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Divider.md), [FormLayout](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/FormLayout.md), [Frame](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Frame.md), [Grid](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Grid.md), [Lines](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Lines.md), [Link](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Link.md), [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md), [ScrollArea](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/ScrollArea.md), [Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md), [Stack](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Stack.md), [Table](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Table.md), [Tabs](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Tabs.md). 가로 줄은 `ui-cluster`, 세로 쌓기는 `ui-stack`, 칸 나누기는 `ui-grid`이고, 클래스와 변형은 각 짝 문서에 있다.
+- 아이콘(`<i class="ui-icon" data-icon="<이름>"></i>`)은 `armatura.js`가 svg 로 바꾼다. 스크립트를 빼면 아이콘이 비어 보인다. 쓸 수 있는 이름 117개: `archive` · `arrow-clockwise` · `arrow-counter-clockwise` · `arrow-down` · `arrow-left` · `arrow-right` · `arrow-u-up-left` · `arrow-u-up-right` · `arrow-up` · `article` · `bell` · `bounding-box` · `brackets-curly` · `calendar-blank` · `calendar-plus` · `calendar-x` · `cards` · `caret-down` · `caret-left` · `caret-right` · `caret-up` · `chart-bar` · `chat-circle` · `chat-text` · `check` · `check-circle` · `check-square` · `clock` · `clock-counter-clockwise` · `columns` · `compass` · `copy` · `corners-in` · `cube` · `cursor-click` · `dots-three` · `dots-three-vertical` · `download-simple` · `export` · `eye` · `eye-slash` · `file` · `file-text` · `folder` · `folder-open` · `funnel` · `gear` · `git-pull-request` · `globe-hemisphere-east` · `globe-simple` · `heart` · `house` · `image` · `info` · `layout` · `link-simple` · `list` · `list-bullets` · `lock-simple` · `magnifying-glass` · `magnifying-glass-minus` · `magnifying-glass-plus` · `map-pin` · `minus` · `moon` · `palette` · `paperclip` · `pause` · `pencil-simple` · `person-arms-spread` · `play` · `plus` · `puzzle-piece` · `question` · `quotes` · `receipt` · `rocket-launch` · `ruler` · `shapes` · `shield-check` · `shopping-bag` · `shopping-cart` · `sidebar-simple` · `sign-out` · `signpost` · `sort-ascending` · `sparkle` · `squares-four` · `stack` · `star` · `storefront` · `sun` · `swatches` · `table` · `text-aa` · `text-align-center` · `text-align-left` · `text-align-right` · `text-b` · `text-italic` · `text-underline` · `textbox` · `timer` · `trash` · `tray` · `truck` · `upload-simple` · `user` · `user-circle` · `users` · `wallet` · `warning` · `warning-circle` · `wave-sine` · `wifi-slash` · `x` · `x-circle`.
+
+## 예시 묶음
+
+`preview.html`의 예시 묶음(`data-example`) 코드 그대로다. 하나만 보려면 `https://yjun1806.github.io/armatura/components/Typography/preview.html?example=<이름>`을 연다.
+
+### display-lg
+
+56px / 64px · 700 · -0.035em. 랜딩 첫 제목. 한 화면에 하나만. 599px 이하 화면에서는 좁은 화면의 `display`와 같은 31px / 38px로 내린다. 그래야 390 폭에서 열 자리 숫자·짧은 제목이 한 글자만 다음 줄로 넘어가지 않고, 쪽 제목보다 커지지 않는다.
+
+```html
+<p class="ui-type-display-lg">98%</p>
+```
+
+### display
+
+36px / 44px · 700 · -0.03em. 답 숫자를 담은 화면 제목(「오늘 출고할 주문 9건」)·첫 화면의 큰 숫자. 숫자에는 `tabular-nums`를 켠다. 599px 이하 화면에서는 31px / 38px.
+
+```html
+<p class="ui-type-display">1,284건 · 98.2%</p>
+```
+
+### heading-1
+
+26px / 32px · 700 · -0.02em. 화면 제목 h1. 599px 이하 화면에서는 24px / 32px.
+
+```html
+<p class="ui-type-heading-1">결제 수단 관리</p>
+```
+
+### heading-2
+
+20px / 28px · 700 · -0.02em. 대화상자·서랍 제목, 큰 절 제목. 599px 이하 화면에서는 18px / 26px, 굵기 600, 자간 -0.01em.
+
+```html
+<p class="ui-type-heading-2">최근 주문 12건</p>
+```
+
+### heading-3
+
+16px / 24px · 600 · -0.01em. 카드 제목·상단 바 제목. 599px 이하 화면에서는 17px / 24px(좁은 폭 본문 16px보다 크다).
+
+```html
+<p class="ui-type-heading-3">배송지 · Seoul</p>
+```
+
+### stat
+
+clamp(20px, 13cqi, 28px) / 1.2 · 600 · -0.02em. 요약 타일 숫자. 타일 폭(컨테이너 쿼리)을 따라 20~28px 사이에서 바뀐다. 제목(700)보다 한 단계 가벼운 600이다.
+
+```html
+<p class="ui-type-stat">2,888,940원</p>
+```
+
+### title
+
+15px / 24px · 600. 입력 칸 글자·체크와 스위치 라벨·큰 단추·목록 상자 항목. 조작 요소가 함께 쓰므로 좁은 폭 값을 두지 않는다. 절 제목은 `section-title`이다.
+
+```html
+<p class="ui-type-title">열린 항목 3</p>
+```
+
+### section-title
+
+15px / 24px · 600. 절 제목·차트 제목·알림 상자 제목. 599px 이하 화면에서는 17px / 24px 로 올려 좁은 폭 본문(16px)보다 작아지지 않는다.
+
+```html
+<p class="ui-type-section-title">최근 주문 12건</p>
+```
+
+### title-lg
+
+17px / 24px · 600. `regular` 밀도의 절 제목·읽는 글 h3, `spacious` 밀도의 카드 제목(밀도 역할 `heading-section`·`heading-prose-3`·`heading-card`).
+
+```html
+<p class="ui-type-title-lg">최근 주문 12건</p>
+```
+
+### body-xl
+
+17px / 28px · 400. `spacious` 밀도의 읽는 글과 쪽 머리 설명(밀도 역할 `copy-prose`·`copy-lead`).
+
+```html
+<p class="ui-type-body-xl">주문하신 상품이 오늘 출발합니다. 도착 예정은 10월 19일입니다.</p>
+```
+
+### body-lg
+
+16px / 26px · 400. 읽는 글(도움말·약관·글 본문).
+
+```html
+<p class="ui-type-body-lg">주문하신 상품이 오늘 출발합니다. 도착 예정은 10월 19일입니다.</p>
+```
+
+### body
+
+14px / 22px · 400. 기본 본문·입력 칸 글자. 599px 이하 화면에서는 16px / 24px.
+
+```html
+<p class="ui-type-body">변경 사항은 저장하면 바로 반영됩니다. (v2.1)</p>
+```
+
+### body-sm
+
+13px / 20px · 400. 표 셀·도움말·보조 설명. 599px 이하 화면에서는 14px / 20px.
+
+```html
+<p class="ui-type-body-sm">최대 10MB까지 올릴 수 있습니다.</p>
+```
+
+### label
+
+14px / 20px · 500. 입력 칸 이름·단추 글자·탭 글자.
+
+```html
+<p class="ui-type-label">이메일 주소</p>
+```
+
+### label-sm
+
+12px / 16px · 600. 배지·태그·작은 단추 글자.
+
+```html
+<p class="ui-type-label-sm">완료 · Done</p>
+```
+
+### caption
+
+12px / 16px · 500. 시각·메타 정보·각주.
+
+```html
+<p class="ui-type-caption">10-15 16:46 · 3분 전</p>
+```
+
+### overline
+
+12px / 16px · 500. 요약 타일 라벨·절 머리 위 작은 글자·메뉴 묶음 이름. 한글 낱말 사이가 벌어지지 않게 본문 글꼴로 쓴다.
+
+```html
+<p class="ui-type-overline">이번 주 · 42주차</p>
+```
+
+### numeric
+
+13px / 20px · 500. 표 안 비율·건수·금액처럼 자릿수를 맞추는 숫자. 본문 글꼴에 `tabular-nums`를 켜 숫자 폭을 맞춘다(고정폭 글꼴은 `code`만 쓴다).
+
+```html
+<p class="ui-type-numeric">12,480원 · 12/48</p>
+```
+
+### code
+
+12.5px / 18px · 400. 인라인 코드·식별자·키 값.
+
+```html
+<p class="ui-type-code">const 주문번호 = 20481;</p>
+```
+
+## 해야 할 것
+
+README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/principles.md)와 규칙 요약 <https://yjun1806.github.io/armatura/dist/AGENTS.armatura.md>를 따른다.
+
+## 하지 말 것
+
+README에 「하지 말 것」 절이 없다. 공통 규칙은 [원칙](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/principles.md)와 규칙 요약 <https://yjun1806.github.io/armatura/dist/AGENTS.armatura.md>를 따른다.
+
+## 좁은 폭
+
+견본 카드는 넓은 화면 값을 보여 준다. 좁은 화면에서는 다음 크기가 바뀐다.
+
+- `display-lg`: 56px / 64px → 31px / 38px. `tokens.css`가 `(max-width: 599.98px)`에서 `--type-display-lg-size`·`--type-display-lg-line`을 바꾼다.
+- `display`: 36px / 44px → 31px / 38px. `tokens.css`가 `(max-width: 599.98px)`에서 `--type-display-size`·`--type-display-line`을 바꾼다.
+- `heading-1`: 26px / 32px → 24px / 32px. `tokens.css`가 `(max-width: 599.98px)`에서 `--type-heading-1-size`·`--type-heading-1-line`을 바꾼다.
+- `heading-2`: 20px / 28px → 18px / 26px. `tokens.css`가 `(max-width: 599.98px)`에서 `--type-heading-2-size`·`--type-heading-2-line`을 바꾼다.
+- `heading-3`: 16px / 24px → 17px / 24px. `tokens.css`가 `(max-width: 599.98px)`에서 `--type-heading-3-size`·`--type-heading-3-line`을 바꾼다.
+- `section-title`: 15px / 24px → 17px / 24px. `tokens.css`가 `(max-width: 599.98px)`에서 `--type-section-title-size`·`--type-section-title-line`을 바꾼다.
+- `body`: 14px / 22px → 16px / 24px. `tokens.css`가 `(max-width: 599.98px)`에서 `--type-body-size`·`--type-body-line`을 바꾼다.
+- `body-sm`: 13px / 20px → 14px / 20px. `tokens.css`가 `(max-width: 599.98px)`에서 `--type-body-sm-size`·`--type-body-sm-line`을 바꾼다.
+- `ui-heading--display-lg`: 599px 이하에서 `display` 크기(36 / 44)로 내린다. 56px로는 휴대폰 한 줄에 네댓 글자만 들어간다.
+- `ui-heading--display`: 500px 이하에서 `display`와 `heading-1`의 가운데 크기(31 / 38)로 내린다.
+- `ui-heading--1`: 500px 이하에서 22 / 28로 내린다.
+
+## 접근성
+
+## 볼 것
+
+- 한글과 라틴·숫자가 같은 줄 높이 안에서 높이와 굵기가 어긋나지 않는지.
+- 제목 계열(`display`, `heading-*`)의 음수 자간이 한글을 너무 좁히지 않는지.
+- 고정폭 글꼴은 `code`만 쓴다. IBM Plex Mono에는 한글이 없어 한글이 대체 글꼴로 넘어갈 때 크기가 튀지 않는지 본다.
+- `numeric`은 본문 글꼴에 `tabular-nums`를 켠 스타일이다. 표 숫자의 자릿수가 줄마다 맞는지 본다. `overline`도 본문 글꼴이다.
+
+## 관련
+
+- 기초 규칙(이 부품이 읽는 토큰의 쪽): [접근성](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/accessibility.md)
+- 원칙: [원칙](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/principles.md) · 문구: [문구](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/content.md) · 패턴: [패턴](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/patterns.md)
+
+## 끝나면 확인할 것
+
+1. 콘솔 오류가 0개인지 본다.
+2. 아이콘 자리가 모두 그려졌는지 본다. 콘솔에서 `document.querySelectorAll('i.ui-icon[data-icon]').length`가 `0`이면 `armatura.js`가 모두 svg 로 바꿨다.
+3. `<html data-theme>`을 `light`와 `dark`로 바꿔 한 번씩 연다. 글자가 바탕에 묻히지 않는지 본다.
+4. 색을 Armatura 토큰(`var(--text)` 같은)으로만 칠했는지 본다. 토큰끼리의 대비는 원본 검사 `scripts/check_contrast.py`(글자 4.5:1, 선·큰 글자 3:1)를 통과한 값이다. 제품이 새 색을 더했으면 그 글자·바탕 쌍을 같은 기준으로 잰다.
+5. 창 폭을 390px로 줄여 연다. 콘솔에서 `document.documentElement.scrollWidth <= innerWidth`가 `true`여야 가로 넘침이 없다. 이 문서의 「좁은 폭」 절대로 배치가 바뀌는지 본다.
+6. 키보드 Tab 으로 조작 요소를 모두 지나가 본다. 포커스 윤곽(2px `focus-ring`)이 보이고, 글자 없는 단추에는 `aria-label`이 있어야 한다.
+7. 간격 규칙을 검사한다. 검사기는 `tokens.json`을 한 폴더 위에서 읽는다:
+
+   ```sh
+   mkdir -p .armatura-check/scripts
+   curl -fsSL -o .armatura-check/scripts/check_spacing.py https://yjun1806.github.io/armatura/scripts/check_spacing.py
+   curl -fsSL -o .armatura-check/tokens.json https://yjun1806.github.io/armatura/tokens.json
+   python3 .armatura-check/scripts/check_spacing.py --root <화면 폴더> --verbose
+   ```
+
+   나온 경고(원시 간격 `padding: 13px`, `data-density` 없음 등)를 고친다.
+8. 「하지 말 것」 목록을 한 줄씩 결과와 대조한다.
+
+브라우저나 웹을 쓸 수 없어 위 번호 가운데 돌리지 못한 것이 있으면, 그 대신 글로 대조한다. 쓴 `ui-` 클래스가 모두 이 문서나 관련 짝 문서에 나오는지, `style`과 `<style>`의 색·간격이 모두 `var(--…)`인지, 글자 없는 단추에 `aria-label`이 있는지 본다. 돌리지 못한 확인은 결과 보고에 적는다.

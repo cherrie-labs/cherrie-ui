@@ -1,0 +1,331 @@
+# MobileNav
+
+Armatura 컴포넌트(분류: 탐색). 휴대폰 아래 탭 막대와, 위쪽 막대의 메뉴 단추로 여는 전체 화면 메뉴다.
+
+- 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=MobileNav>
+- 원천: <https://yjun1806.github.io/armatura/components/MobileNav/README.md>, <https://yjun1806.github.io/armatura/components/MobileNav/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
+
+## 불러올 파일
+
+공개 주소는 저장소 `main`을 그대로 내보내므로 예고 없이 바뀐다. 시험에는 공개 주소를, 제품에는 내려받은 파일을 쓴다(`curl -fsSLO https://yjun1806.github.io/armatura/dist/armatura.css`, `curl -fsSLO https://yjun1806.github.io/armatura/dist/armatura.js` 또는 `git clone https://github.com/yjun1806/armatura.git`).
+
+| 무엇 | 공개 주소(시험용) | 복사 경로(Armatura 저장소 안) |
+| --- | --- | --- |
+| CSS(토큰 포함) | https://yjun1806.github.io/armatura/dist/armatura.css | `dist/armatura.css` |
+| 스크립트 | https://yjun1806.github.io/armatura/dist/armatura.js | `dist/armatura.js` |
+| 본문 글꼴 Pretendard | https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css | 없음(CDN) |
+| 코드 글꼴 IBM Plex Mono | https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap | 없음(CDN) |
+
+```html
+<!doctype html>
+<html lang="ko" data-theme="light" data-density="regular">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="armatura.css">
+</head>
+<body class="ui-root">
+  <main class="ui-page">
+    <header class="ui-page-header">
+      <div class="ui-page-header__row">
+        <h1 class="ui-page-header__title">쪽 제목</h1>
+        <div class="ui-page-header__actions"><!-- 쪽 동작 단추(있으면) --></div>
+      </div>
+      <p class="ui-page-header__desc">쪽 설명 한 줄</p>
+    </header>
+    <!-- 아래 「마크업」을 여기에 둔다. 절이 여럿이면 Section, 입력 칸 묶음은 FormLayout 으로 묶는다 -->
+  </main>
+  <script src="armatura.js"></script>
+</body>
+</html>
+```
+
+한 쪽 화면은 쪽 틀 `ui-page`(쪽 머리 `ui-page-header`)에 담는다. 쪽 틀과 절의 마크업은 [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md)·[Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md) README 「마크업」 첫 코드 그대로다:
+
+`Page`:
+
+```html
+<!-- 상단 막대 사이트: 한 열 쪽 -->
+<header class="ui-top-nav">…</header>
+<main class="ui-page">
+  <header class="ui-page-header">…</header>
+  …덩어리 또는 절…
+</main>
+
+<!-- 앱 틀 사이트: 본문 안의 쪽. 여백은 앱 틀 본문이 준다 -->
+<main class="ui-app-shell__main">
+  <div class="ui-page" data-frame="read">
+    <header class="ui-page-header">…</header>
+    <div class="ui-page__body">…절…</div>
+    <aside class="ui-page__aside"><nav class="ui-toc ui-toc--sticky" data-ui="toc">…</nav></aside>
+  </div>
+</main>
+
+<!-- 띠 쪽 -->
+<main class="ui-page" data-frame="bands">
+  <section class="ui-band">…</section>
+  <section class="ui-band ui-band--subtle">…</section>
+</main>
+
+<!-- 왼쪽 탐색이 있는 문서 사이트 -->
+<header class="ui-top-nav ui-top-nav--full">…</header>
+<div class="ui-page-shell">
+  <nav class="ui-page-shell__nav" aria-label="문서 탐색"><div class="ui-sidebar">…</div></nav>
+  <main class="ui-page" data-frame="read">…</main>
+</div>
+```
+
+`Section`:
+
+```html
+<section class="ui-section" aria-labelledby="s-open">
+  <div class="ui-section__header">
+    <div class="ui-section__heading">
+      <p class="ui-section__eyebrow">이번 주</p>
+      <div class="ui-section__titleline">
+        <h2 class="ui-section__title" id="s-open">열린 항목</h2>
+        <span class="ui-section__count">3</span>
+      </div>
+      <p class="ui-section__desc">아직 끝나지 않은 일을 보여 줍니다.</p>
+    </div>
+    <div class="ui-section__actions">
+      <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">항목 추가</button>
+    </div>
+  </div>
+  …내용…
+</section>
+```
+
+- `class="ui-root"`를 앱 바깥 요소에 단다. `data-theme`은 `light`·`dark`이고, 없으면 시스템 설정을 따른다.
+- `data-density`는 `compact` · `regular` · `spacious`다. 사이트 하나에 밀도 하나다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
+- 견본 테마(`ink`(먹) · `forest`(숲) · `plum`(자두))를 쓰려면 `armatura.css` 뒤에 `https://yjun1806.github.io/armatura/themes/<id>.css`를 더 불러온다([테마](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/themes.md)).
+- 이 부품만 담은 최소 묶음은 저장소에서 `python3 scripts/build_dist.py --pick MobileNav -o <폴더>`로 만든다. 이 부품이 쓰는 CSS 조각: `00-base.css`, `button.css`, `cluster.css`, `heading.css`, `icon.css`, `mobile-nav.css`, `sidebar.css`, `stack.css`, `text.css`, `zz-reduced-motion.css`. 전용 스크립트: `mobile-nav.js`, `sidebar.js`. 아이콘: `bell`, `caret-right`, `chat-circle`, `house`, `list`, `magnifying-glass`, `user`, `x`.
+- 토큰은 CSS 변수로 읽는다: 토큰 이름 앞에 `--`를 붙여 `var(--space-16)`·`var(--border)`·`var(--text-2)`처럼 쓴다. 아래 역할 토큰 밖의 이름(`control-md` 같은 원시 크기, 색)의 값과 쓰임은 [토큰](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/tokens.md)에서 가는 기초 쪽 짝 문서의 토큰 표에 있다.
+- 화면을 조립하는 간격·여백·높이·글자는 밀도 역할 토큰 28개다: `gap-tight` · `gap-item` · `gap-group` · `gap-block` · `gap-section` · `gap-aside` · `page-pad-top` · `page-pad-bottom` · `page-gutter` · `band-pad` · `pad-box-block` · `pad-box-inline` · `pad-row-block` · `control-h` · `control-icon` · `control-h-row` · `row-h` · `copy-body` · `copy-prose` · `copy-lead` · `copy-cell` · `copy-card` · `heading-page` · `heading-section` · `heading-card` · `heading-prose-2` · `heading-prose-3` · `read-max`. 원시 간격(`space-*`)은 부품 안쪽 고정 치수에만 쓴다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
+- 배치 분류 부품: [Accordion](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Accordion.md), [AppShell](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AppShell.md), [AspectRatio](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AspectRatio.md), [Card](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Card.md), [Cluster](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Cluster.md), [Container](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Container.md), [Divider](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Divider.md), [FormLayout](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/FormLayout.md), [Frame](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Frame.md), [Grid](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Grid.md), [Lines](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Lines.md), [Link](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Link.md), [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md), [ScrollArea](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/ScrollArea.md), [Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md), [Stack](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Stack.md), [Table](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Table.md), [Tabs](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Tabs.md). 가로 줄은 `ui-cluster`, 세로 쌓기는 `ui-stack`, 칸 나누기는 `ui-grid`이고, 클래스와 변형은 각 짝 문서에 있다.
+- 아이콘(`<i class="ui-icon" data-icon="<이름>"></i>`)은 `armatura.js`가 svg 로 바꾼다. 스크립트를 빼면 아이콘이 비어 보인다. 쓸 수 있는 이름 117개: `archive` · `arrow-clockwise` · `arrow-counter-clockwise` · `arrow-down` · `arrow-left` · `arrow-right` · `arrow-u-up-left` · `arrow-u-up-right` · `arrow-up` · `article` · `bell` · `bounding-box` · `brackets-curly` · `calendar-blank` · `calendar-plus` · `calendar-x` · `cards` · `caret-down` · `caret-left` · `caret-right` · `caret-up` · `chart-bar` · `chat-circle` · `chat-text` · `check` · `check-circle` · `check-square` · `clock` · `clock-counter-clockwise` · `columns` · `compass` · `copy` · `corners-in` · `cube` · `cursor-click` · `dots-three` · `dots-three-vertical` · `download-simple` · `export` · `eye` · `eye-slash` · `file` · `file-text` · `folder` · `folder-open` · `funnel` · `gear` · `git-pull-request` · `globe-hemisphere-east` · `globe-simple` · `heart` · `house` · `image` · `info` · `layout` · `link-simple` · `list` · `list-bullets` · `lock-simple` · `magnifying-glass` · `magnifying-glass-minus` · `magnifying-glass-plus` · `map-pin` · `minus` · `moon` · `palette` · `paperclip` · `pause` · `pencil-simple` · `person-arms-spread` · `play` · `plus` · `puzzle-piece` · `question` · `quotes` · `receipt` · `rocket-launch` · `ruler` · `shapes` · `shield-check` · `shopping-bag` · `shopping-cart` · `sidebar-simple` · `sign-out` · `signpost` · `sort-ascending` · `sparkle` · `squares-four` · `stack` · `star` · `storefront` · `sun` · `swatches` · `table` · `text-aa` · `text-align-center` · `text-align-left` · `text-align-right` · `text-b` · `text-italic` · `text-underline` · `textbox` · `timer` · `trash` · `tray` · `truck` · `upload-simple` · `user` · `user-circle` · `users` · `wallet` · `warning` · `warning-circle` · `wave-sine` · `wifi-slash` · `x` · `x-circle`.
+
+## 언제 쓰나
+
+<!-- 쓰지 않을 때: 없음 -->
+
+- 주요 화면이 넷~다섯일 때 아래 탭 막대(`ui-mobile-nav`)를 쓴다. 여섯이 넘으면 전체 화면 메뉴로 보낸다.
+- `TopNav`나 상단 막대의 메뉴 단추가 열 패널은 전체 화면 메뉴(`ui-mobile-menu`)다.
+
+## 마크업
+
+```html
+<nav class="ui-mobile-nav ui-mobile-nav--fixed" data-ui="mobile-nav" data-select aria-label="하단 메뉴">
+  <a class="ui-mobile-nav__item" href="/" aria-current="page">
+    <span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="house"></i></span>
+    <span class="ui-mobile-nav__label">홈</span>
+  </a>
+  …
+</nav>
+
+<dialog class="ui-mobile-menu" id="menu" data-ui="mobile-menu" aria-label="메뉴">
+  <div class="ui-mobile-menu__panel">
+    <div class="ui-mobile-menu__head"><p class="ui-mobile-menu__title">메뉴</p><button data-ui-close aria-label="메뉴 닫기">…</button></div>
+    <nav class="ui-mobile-menu__body">
+      <ul class="ui-mobile-menu__list"><li><a class="ui-mobile-menu__link" href="/">홈</a></li></ul>
+    </nav>
+    <div class="ui-mobile-menu__foot">…</div>
+  </div>
+</dialog>
+```
+
+- 탭 항목의 아이콘은 선 아이콘 한 벌이다. 선택(`aria-current="page"`)이면 같은 아이콘의 색만 `key`(체리)가 되고 글자는 `accent-text` 600이다. 고른 탭만 채운 아이콘으로 바꾸지 않는다 — 채운 아이콘이 더 넓고 무거워 고른 탭만 다른 모양이 된다. 예전 마크업처럼 아이콘을 두 벌 넣으면 두 번째(채운) 아이콘은 그리지 않는다.
+- 막대 아래는 `env(safe-area-inset-bottom)`만큼 비운다. `--fixed`는 화면 아래에 붙인다.
+- 전체 화면 메뉴는 앱 틀(`AppShell`)의 사이드바 서랍과 한 모양이다. 표면은 두 테마 모두 `surface-raised`, 링크 글자는 15px/24px(높이 `control-lg`), 현재 쪽(`aria-current="page"`)은 `accent-soft` 바탕 + `accent-text` 600에 1px `border` 고리다. 어두운 테마의 `accent-soft`는 메뉴 면(`surface-raised`)과 같은 단계라 바탕만으로는 현재 쪽이 보이지 않는다.
+- 쪽이 많아 묶음과 접히는 하위 목록이 필요하면 본문 안에 `nav.ui-sidebar`(`data-ui="sidebar"`)를 그대로 둔다. 바탕·선·240px 폭이 빠지고, 항목은 15/24 글자에 높이 `control-lg`, 하위 링크는 `control-md`(손가락 화면 44px)가 된다. 앱 틀 서랍 안 사이드바와 같은 모양이다.
+- 본문(`__body`)의 좌우 여백 16px이 시작선 하나다. 묶음 제목과 입력 칸은 이 선에서 시작하고, 눌리는 행(`__list`, 본문 바로 안의 `ui-tree`·`ui-sidebar__list`)은 안쪽 여백 8px만큼 음수 여백으로 밖으로 나가 글자가 같은 16px 선에 선다.
+- 바닥(`__foot`)은 위 선, 16px 여백, 단추가 폭을 나눠 가지는 구성이다. 앱 틀 서랍에 바닥을 둘 때도 `ui-drawer__foot`(480px 이하에서 같은 구성)을 쓴다.
+
+## 예시 묶음
+
+`preview.html`의 예시 묶음(`data-example`) 코드 그대로다. 하나만 보려면 `https://yjun1806.github.io/armatura/components/MobileNav/preview.html?example=<이름>`을 연다.
+
+### 하단 탭과 전체 메뉴
+
+아래 탭을 누르면 선택이 바뀌고(아이콘 색과 글자 굵기), 오른쪽 위 단추는 전체 화면 메뉴를 연다
+
+```html
+<div class="ui-cluster ui-cluster--8 ui-cluster--between ui-cluster--nowrap">
+  <h1 class="ui-heading ui-heading--3" id="mn-title">홈</h1>
+  <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-open="mn-menu" aria-label="메뉴 열기" aria-haspopup="dialog" aria-expanded="false"><i class="ui-icon" data-icon="list"></i></button>
+</div>
+<main class="ui-stack ui-stack--8">
+  <h2 class="ui-heading ui-heading--2" id="mn-head">오늘 할 일</h2>
+  <p class="ui-text ui-text--muted" id="mn-text">아래 탭에서 화면을 고릅니다. 선택한 탭은 같은 선 아이콘의 색이 바뀌고 글자가 굵어집니다.</p>
+</main>
+<nav class="ui-mobile-nav" data-ui="mobile-nav" data-select aria-label="하단 메뉴">
+  <a class="ui-mobile-nav__item" href="#" aria-current="page"><span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="house"></i></span><span class="ui-mobile-nav__label">홈</span></a>
+  <a class="ui-mobile-nav__item" href="#"><span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="magnifying-glass"></i></span><span class="ui-mobile-nav__label">검색</span></a>
+  <a class="ui-mobile-nav__item" href="#"><span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="chat-circle"></i></span><span class="ui-mobile-nav__label">메시지</span></a>
+  <a class="ui-mobile-nav__item" href="#"><span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="bell"></i></span><span class="ui-mobile-nav__label">알림</span></a>
+  <a class="ui-mobile-nav__item" href="#"><span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="user"></i></span><span class="ui-mobile-nav__label">내 정보</span></a>
+</nav>
+<dialog class="ui-mobile-menu" id="mn-menu" data-ui="mobile-menu" aria-label="전체 메뉴">
+  <div class="ui-mobile-menu__panel">
+    <div class="ui-mobile-menu__head">
+      <p class="ui-mobile-menu__title">메뉴</p>
+      <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="메뉴 닫기"><i class="ui-icon" data-icon="x"></i></button>
+    </div>
+    <nav class="ui-mobile-menu__body" aria-label="전체 메뉴">
+      <div>
+        <p class="ui-mobile-menu__group-title">서비스</p>
+        <ul class="ui-mobile-menu__list">
+          <li><a class="ui-mobile-menu__link" href="#" aria-current="page">홈<i class="ui-icon" data-icon="caret-right"></i></a></li>
+          <li><a class="ui-mobile-menu__link" href="#">예약 내역<i class="ui-icon" data-icon="caret-right"></i></a></li>
+          <li><a class="ui-mobile-menu__link" href="#">결제 수단<i class="ui-icon" data-icon="caret-right"></i></a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="ui-mobile-menu__group-title">도움</p>
+        <ul class="ui-mobile-menu__list">
+          <li><a class="ui-mobile-menu__link" href="#">자주 묻는 질문<i class="ui-icon" data-icon="caret-right"></i></a></li>
+          <li><a class="ui-mobile-menu__link" href="#">문의하기<i class="ui-icon" data-icon="caret-right"></i></a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="ui-mobile-menu__foot">
+      <button type="button" class="ui-btn ui-btn--secondary ui-btn--lg" data-ui-close>로그아웃</button>
+    </div>
+  </div>
+</dialog>
+```
+
+### 쪽이 많은 메뉴
+
+본문 안에 ui-sidebar 나무(묶음 머리 · 접히는 하위 목록 · 지금 쪽)를 그대로 둔다. 메뉴를 연 상태 그대로 보인다
+
+```html
+<div class="ui-mobile-menu__panel" role="group" aria-label="전체 메뉴(열린 상태)">
+  <div class="ui-mobile-menu__head">
+    <p class="ui-mobile-menu__title">도움말</p>
+    <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="메뉴 닫기"><i class="ui-icon" data-icon="x"></i></button>
+  </div>
+  <div class="ui-mobile-menu__body">
+    <nav class="ui-sidebar" data-ui="sidebar" aria-label="도움말 메뉴">
+      <div class="ui-sidebar__group">
+        <p class="ui-sidebar__group-title">시작</p>
+        <ul class="ui-sidebar__list">
+          <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">처음 쓰는 분께</span></a></li>
+          <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">요금 안내</span></a></li>
+        </ul>
+      </div>
+      <div class="ui-sidebar__group">
+        <p class="ui-sidebar__group-title">기능</p>
+        <ul class="ui-sidebar__list">
+          <li>
+            <button type="button" class="ui-sidebar__item" aria-expanded="true" aria-controls="mn-sub-book"><span class="ui-sidebar__label">예약</span><span class="ui-sidebar__count">3</span><span class="ui-sidebar__chevron" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span></button>
+            <ul class="ui-sidebar__sub" id="mn-sub-book">
+              <li><a class="ui-sidebar__sublink" href="#">예약 만들기</a></li>
+              <li><a class="ui-sidebar__sublink" href="#" aria-current="page">예약 바꾸기</a></li>
+              <li><a class="ui-sidebar__sublink" href="#">예약 취소</a></li>
+            </ul>
+          </li>
+          <li>
+            <button type="button" class="ui-sidebar__item" aria-expanded="false" aria-controls="mn-sub-pay"><span class="ui-sidebar__label">결제</span><span class="ui-sidebar__count">2</span><span class="ui-sidebar__chevron" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span></button>
+            <ul class="ui-sidebar__sub" id="mn-sub-pay" hidden>
+              <li><a class="ui-sidebar__sublink" href="#">결제 수단</a></li>
+              <li><a class="ui-sidebar__sublink" href="#">영수증</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+</div>
+```
+
+## 소비자가 주는 것
+
+- 탭 항목(아이콘·글자), 메뉴 링크, 하단 동작 단추.
+
+## 해야 할 것
+
+- 탭 글자는 짧게(두~네 글자) 쓴다. 아이콘만 두지 않는다.
+- 본문 아래가 탭 막대에 가리지 않게 `--fixed`를 쓸 때는 본문에 막대 높이만큼 여백을 둔다.
+
+```html
+<nav class="ui-mobile-nav" aria-label="하단 메뉴" style="inline-size: min(100%, 320px)">
+  <a class="ui-mobile-nav__item" href="#" aria-current="page"><span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="house"></i></span><span class="ui-mobile-nav__label">홈</span></a>
+  <a class="ui-mobile-nav__item" href="#"><span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="magnifying-glass"></i></span><span class="ui-mobile-nav__label">검색</span></a>
+  <a class="ui-mobile-nav__item" href="#"><span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="heart"></i></span><span class="ui-mobile-nav__label">찜</span></a>
+  <a class="ui-mobile-nav__item" href="#"><span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="user"></i></span><span class="ui-mobile-nav__label">내 정보</span></a>
+</nav>
+```
+
+## 하지 말 것
+
+- 탭이 여섯 개를 넘지 않게 한다.
+- 선택 표시를 색만으로 하지 않는다(글자가 600으로 굵어지고 `aria-current`가 같이 간다).
+
+```html
+<nav class="ui-mobile-nav" aria-label="하단 메뉴" style="inline-size: min(100%, 320px)">
+  <a class="ui-mobile-nav__item" href="#" aria-current="page"><span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="house"></i></span><span class="ui-mobile-nav__label">홈</span></a>
+  <a class="ui-mobile-nav__item" href="#"><span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="magnifying-glass"></i></span><span class="ui-mobile-nav__label">검색</span></a>
+  <a class="ui-mobile-nav__item" href="#"><span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="heart"></i></span><span class="ui-mobile-nav__label">찜</span></a>
+  <a class="ui-mobile-nav__item" href="#"><span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="bell"></i></span><span class="ui-mobile-nav__label">알림</span></a>
+  <a class="ui-mobile-nav__item" href="#"><span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="chat-circle"></i></span><span class="ui-mobile-nav__label">채팅</span></a>
+  <a class="ui-mobile-nav__item" href="#"><span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="receipt"></i></span><span class="ui-mobile-nav__label">주문</span></a>
+  <a class="ui-mobile-nav__item" href="#"><span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="user"></i></span><span class="ui-mobile-nav__label">내 정보</span></a>
+</nav>
+```
+
+## 좁은 폭
+
+- 이 부품은 휴대폰 폭(390px 기준)용이다. 넓은 화면에서 탭 막대를 숨기는 일은 제품이 한다. 보통 768px 이상에서 `TopNav`나 `AppShell` 사이드로 바꾼다.
+- 탭은 폭을 똑같이 나눈다. 다섯 개면 390px에서 한 탭이 78px이고, 길면 글자가 말줄임(…)이 된다.
+- 탭을 누르는 동안 바탕이 `surface-pressed`가 되고 아이콘이 `scale-medium`(0.97배)로 줄었다 돌아온다. 탭 막대에는 hover 바탕이 없다. 전체 화면 메뉴 링크의 hover는 마우스가 있는 화면(`@media (hover: hover)`)에서만 칠한다.
+- `--fixed` 탭 막대와 `ActionBar`가 한 화면에 있으면 `ActionBar`가 탭 막대 위(56px + 1px 선 + 안전 영역)에 선다.
+
+## 접근성
+
+| 키 | 동작 |
+| --- | --- |
+| Esc | 링크를 누르거나 Esc를 누르면 닫힌다. |
+
+이 부품 CSS가 읽는 색 토큰끼리의 쌍 19개를 두 테마에서 쟀다(원본 `scripts/check_contrast.py`와 같은 식). 기준 미달 0쌍. 여유가 가장 적은 쌍은 `key` / `accent-soft`(밝음 3.32:1 · 어두움 3.78:1, 기준 3:1)이다.
+
+## 행동
+
+- 탭 막대: `data-select`가 있으면 누른 탭이 선택되고 `ui-mobile-nav:select`(`detail.item`)가 뜬다.
+- 전체 화면 메뉴: 여는 단추 `data-ui-open="id"`, 닫는 단추 `data-ui-close`. 링크를 누르거나 Esc를 누르면 닫힌다. 메뉴는 `<dialog>`이고 `showModal()`로 열려, 뒤 문서는 브라우저가 비활성으로 두고 닫히면 포커스가 단추로 돌아온다. 이름은 `<dialog>`의 `aria-label`이다. `Armatura.mobileNav.open(id)` · `close(id)`.
+
+## 움직임
+
+전체 화면 메뉴는 옆에서 들어온다. 열림 `duration-slow`, 닫힘 `duration-medium`, `blur-small`, `ease-smooth-out`. 탭 아이콘 색 바뀜은 `duration-quick`.
+
+## 관련
+
+- 관련 부품(README 글에 나온 차례): [TopNav](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/TopNav.md), [AppShell](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AppShell.md), [ActionBar](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/ActionBar.md)
+- 기초 규칙(이 부품이 읽는 토큰의 쪽): [간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md), [레이아웃](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/layout.md), [글자](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/type.md), [모서리](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/radius.md), [색](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/color.md), [움직임](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/motion.md), [접근성](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/accessibility.md)
+- 원칙: [원칙](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/principles.md) · 문구: [문구](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/content.md) · 패턴: [패턴](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/patterns.md)
+
+## 끝나면 확인할 것
+
+1. 콘솔 오류가 0개인지 본다.
+2. 아이콘 자리가 모두 그려졌는지 본다. 콘솔에서 `document.querySelectorAll('i.ui-icon[data-icon]').length`가 `0`이면 `armatura.js`가 모두 svg 로 바꿨다.
+3. `<html data-theme>`을 `light`와 `dark`로 바꿔 한 번씩 연다. 글자가 바탕에 묻히지 않는지 본다.
+4. 색을 Armatura 토큰(`var(--text)` 같은)으로만 칠했는지 본다. 토큰끼리의 대비는 원본 검사 `scripts/check_contrast.py`(글자 4.5:1, 선·큰 글자 3:1)를 통과한 값이다. 제품이 새 색을 더했으면 그 글자·바탕 쌍을 같은 기준으로 잰다.
+5. 창 폭을 390px로 줄여 연다. 콘솔에서 `document.documentElement.scrollWidth <= innerWidth`가 `true`여야 가로 넘침이 없다. 이 문서의 「좁은 폭」 절대로 배치가 바뀌는지 본다.
+6. 키보드 Tab 으로 조작 요소를 모두 지나가 본다. 포커스 윤곽(2px `focus-ring`)이 보이고, 글자 없는 단추에는 `aria-label`이 있어야 한다.
+7. 간격 규칙을 검사한다. 검사기는 `tokens.json`을 한 폴더 위에서 읽는다:
+
+   ```sh
+   mkdir -p .armatura-check/scripts
+   curl -fsSL -o .armatura-check/scripts/check_spacing.py https://yjun1806.github.io/armatura/scripts/check_spacing.py
+   curl -fsSL -o .armatura-check/tokens.json https://yjun1806.github.io/armatura/tokens.json
+   python3 .armatura-check/scripts/check_spacing.py --root <화면 폴더> --verbose
+   ```
+
+   나온 경고(원시 간격 `padding: 13px`, `data-density` 없음 등)를 고친다.
+8. 위 「접근성」 키 표의 키를 하나씩 눌러 같은 동작이 일어나는지 본다.
+9. 「하지 말 것」 목록을 한 줄씩 결과와 대조한다.
+
+브라우저나 웹을 쓸 수 없어 위 번호 가운데 돌리지 못한 것이 있으면, 그 대신 글로 대조한다. 쓴 `ui-` 클래스가 모두 이 문서나 관련 짝 문서에 나오는지, `style`과 `<style>`의 색·간격이 모두 `var(--…)`인지, 글자 없는 단추에 `aria-label`이 있는지 본다. 돌리지 못한 확인은 결과 보고에 적는다.

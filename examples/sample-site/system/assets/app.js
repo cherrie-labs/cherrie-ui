@@ -317,8 +317,33 @@
     page.querySelectorAll(":scope > .ui-page-header").forEach(h => { h.remove(); });
     const head = view.querySelector(":scope > .ui-page-header");
     if (head) page.insertBefore(head, page.firstChild);
+    if (head) placeAgentLink(head);
     const pager = pagerHtml();
     if (pager) view.insertAdjacentHTML("beforeend", `<nav class="app-pager" aria-label="이전·다음 쪽">${pager}</nav>`);
+  }
+
+  /* 쪽 머리 메타 줄 끝의 「에이전트용 문서」 링크. 주소는 <head> 의 짝 문서 링크(rel="alternate" type="text/markdown",
+     build.py 의 agents.py 가 쪽마다 쓴다) 가운데 지금 주소에 맞는 것이다. component.html · samples.html 은 이름마다 한 줄이고
+     data-agent-for 가 ?name= · ?site= 값이다. 상세 쪽에서 맞는 이름이 없으면(없는 컴포넌트) 링크를 두지 않는다 */
+  function agentHref() {
+    const links = Array.from(document.querySelectorAll('link[rel="alternate"][type="text/markdown"]'));
+    const q = new URLSearchParams(location.search);
+    const want = q.get("name") || q.get("site");
+    const hit = want ? links.find(l => l.getAttribute("data-agent-for") === want) : null;
+    if (document.body.getAttribute("data-page") === "component" && (!hit || q.get("scenario") === "empty")) return "";
+    const pick = hit || links.find(l => !l.hasAttribute("data-agent-for"));
+    return pick ? pick.getAttribute("href") : "";
+  }
+  function placeAgentLink(head) {
+    head.querySelectorAll(".app-agent-line, .app-agent-link").forEach(a => { a.remove(); });
+    const href = agentHref();
+    if (!href) return;
+    const link = `<a class="ui-link app-agent-link" href="${esc(href)}" type="text/markdown">에이전트용 문서</a>`;
+    /* 링크만 늘어선 메타 줄(상세 쪽 「README.md 원문 · 미리보기만 따로 열기」)이면 그 끝에 붙인다. 글로 된 메타 줄(원천 설명 · 점으로 가른 사실)
+       끝에 붙이면 그 글의 일부로 읽히므로 아래에 한 줄을 따로 둔다 */
+    const meta = head.querySelector(":scope > .ui-page-header__meta.app-doc-meta");
+    if (meta) meta.insertAdjacentHTML("beforeend", link);
+    else head.insertAdjacentHTML("beforeend", `<p class="ui-page-header__meta app-agent-line">${link}</p>`);
   }
 
   /* 쪽 끝 이전·다음: 묶음 이름(왼쪽 탐색의 묶음, 컴포넌트는 그 분류까지)을 위에 적는다 */

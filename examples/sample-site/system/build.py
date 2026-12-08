@@ -21,6 +21,7 @@ from build_catalog import GROUP_KO, GROUP_ORDER  # noqa: E402
 from usage import block, components_in, used_in, own_stems  # noqa: E402
 from build_dist import subject_classes  # noqa: E402
 import shell  # noqa: E402
+import agents  # noqa: E402
 from component_doc import api_tables, changelog_entries, component_doc, contrast_rows, css_rule_index, rule_tokens, section_name_issues, when_issues  # noqa: E402
 from guides import build as guides  # noqa: E402
 from density import role_tokens  # noqa: E402
@@ -550,7 +551,10 @@ def build():
         "   python3 examples/sample-site/system/build.py 를 다시 실행한다. */\n"
         f"window.PlaygroundAssets = {json.dumps(pg_assets, ensure_ascii=False, separators=(',', ':'))};\n")
     # 쪽 HTML 의 겉 틀 뼈대(위 막대 · 왼쪽 탐색 · 쪽 머리 · 목차 칸). 스크립트가 그리기 전에도 그린 뒤와 같은 자리에 선다(shell.py)
-    rewritten = shell.write(data, HERE)
+    # 쪽마다 짝을 이루는 에이전트용 마크다운(agents/**/*.md)과 llms.txt. 쪽 HTML <head> 의 짝 문서 링크는 shell.py 가 쓴다
+    agent_pages, agent_changed, agent_size = agents.write(data, docs)
+    print(f"에이전트용 짝 문서: {len(agent_pages)}개({agent_size // 1024}KB), 바뀐 파일 {agent_changed}개, llms.txt")
+    rewritten = shell.write(data, HERE, {f.name: agents.head_links(f.name, agent_pages) for f in HERE.glob("*.html")})
     print(f"겉 틀 뼈대: 쪽 {len(rewritten)}개를 다시 썼다{(': ' + ', '.join(rewritten)) if rewritten else ''}")
     # 미리보기 예시 묶음(data-example) 표시 검사: 빠진 부품이 하나라도 있으면 쓴 뒤 종료 코드 1로 끝낸다
     problems = [(n, p) for n, d in docs.items() for p in d.pop("problems")]

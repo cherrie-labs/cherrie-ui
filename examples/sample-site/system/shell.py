@@ -28,6 +28,8 @@ VIEW = re.compile(r'    <div id="view" class="ui-page__body">\n.*?\n    </div>\n
 SAMPLE_SCRIPT_RE = re.compile(r'    <script>/\* shell\.py: 주소의 \?site= .*?</script>\n', re.S)
 STATIC_LINE = re.compile(r'    <(?:header|aside) class="ui-page(?:-header|__aside)"[^\n]*data-shell-static[^\n]*\n')
 SK = '<span class="ui-skeleton ui-skeleton--text"></span>'
+# 지난 빌드가 <main> 맨 앞에 둔 짝 문서 안내(agent_noscript). 다시 쓸 때 걷어 낸다
+NOSCRIPT_LINE = re.compile(r'    <noscript><p class="ui-page-header__meta">이 쪽은 스크립트로 그린다[^\n]*\n')
 
 
 def esc(s):
@@ -141,14 +143,19 @@ def side_nav(data, ic, section, key, attrs=""):
             f'<div class="ui-sidebar">{tree(data, ic, groups, key, len(groups) == 1)}</div></nav>\n')
 
 
-def head(detail):
+# 쪽 머리 맨 아래 「에이전트용 문서」 줄(app.js 의 placeAgentLink 가 따로 두는 줄)의 자리. 그린 뒤 이 줄이 생겨 본문이 30px 내려가던 것을
+# 그리기 전에도 같은 높이로 둔다(test-docs-shell CLS 0.1 초과 11 → 17쪽을 막는다). 뼈대는 aria-hidden 이라 링크 대신 같은 글자만 둔다
+AGENT_LINE = '<p class="ui-page-header__meta app-agent-line"><span class="app-agent-link">에이전트용 문서</span></p>'
+
+
+def head(detail, agent_line=False):
     """쪽 머리 뼈대: 제목 한 줄(heading-page 줄 높이) + 설명(copy-lead 줄). 제목 x·y 가 그린 뒤와 같다. 설명 줄 수는 쪽마다 달라 본문 칸 y 는 맞추지 않는다.
     상세 쪽(component.html)은 제목 위 경로 한 줄과 설명 아래 메타 한 줄이 있고 설명이 한 줄이다(component-page.js 의 쪽 머리)"""
     crumb = f'<div class="app-shell-crumb">{SK}</div>' if detail else ""
     meta = f'<p class="ui-page-header__meta">{SK}</p>' if detail else ""
     return ('    <header class="ui-page-header" data-shell-static aria-hidden="true">' + crumb +
             '<div class="ui-page-header__row"><div class="ui-page-header__title app-shell-line"><span class="ui-skeleton ui-skeleton--title"></span></div></div>'
-            f'<div class="ui-page-header__desc app-shell-desc">{SK * (1 if detail else 2)}</div>{meta}</header>\n')
+            f'<div class="ui-page-header__desc app-shell-desc">{SK * (1 if detail else 2)}</div>{meta}{AGENT_LINE if agent_line else ""}</header>\n')
 
 
 def toc(ic):
@@ -194,16 +201,46 @@ SAMPLE_SCRIPT = ('    <script>/* shell.py: 주소의 ?site= 로 정적 탐색의
                  '    })();</script>\n')
 
 
-def render(data, ic, page_file, text):
+AGENT_START = "<!-- 에이전트용 짝 문서: build.py(agents.py)가 쪽마다 다시 쓴다. 손으로 고치지 않는다 -->"
+AGENT_END = "<!-- /에이전트용 짝 문서 -->"
+AGENT_HEAD = re.compile(re.escape(AGENT_START) + r".*?" + re.escape(AGENT_END) + r"\n", re.S)
+LLMS = "../../../llms.txt"
+
+
+def agent_head(text, links):
+    """<head> 끝의 짝 문서 링크 묶음을 다시 쓴다. 자바스크립트 없이 쪽 HTML 을 읽는 에이전트가 <head> 에서 짝 문서를 찾는다"""
+    block = "\n".join([AGENT_START, *links, f'<link rel="alternate" type="text/plain" href="{LLMS}" title="llms.txt — 짝 문서 전체 목록">', AGENT_END]) + "\n"
+    if AGENT_HEAD.search(text):
+        return AGENT_HEAD.sub(lambda m: block, text, count=1)
+    return text.replace("</head>", block + "</head>", 1)
+
+
+def agent_noscript(page_file, links):
+    """스크립트 없이 본문만 글로 바꿔 읽는 도구(<head> 를 버리는 변환기)도 짝 문서를 찾게 본문 맨 앞에 둔다. 스크립트가 켜진 화면에는 보이지 않는다"""
+    if page_file == "component.html":
+        body = ('이 쪽은 스크립트로 그린다. 에이전트용 문서(마크다운): <code>component.html?name=&lt;이름&gt;</code> → '
+                '<code>agents/components/&lt;이름&gt;.md</code>, 템플릿 <code>?name=Template&lt;이름&gt;</code> → <code>agents/templates/&lt;이름&gt;.md</code>.')
+    elif page_file == "samples.html":
+        body = (f'이 쪽은 스크립트로 그린다. 에이전트용 문서(마크다운): <a href="{links[0]}">{links[0]}</a>, '
+                '사이트 설명 <code>samples.html?site=&lt;폴더&gt;</code> → <code>agents/samples/&lt;폴더&gt;.md</code>.')
+    else:
+        body = f'이 쪽은 스크립트로 그린다. 에이전트용 문서(마크다운): <a href="{links[0]}">{links[0]}</a>.'
+    return f'    <noscript><p class="ui-page-header__meta">{body} 전체 목록: <a href="{LLMS}">llms.txt</a></p></noscript>\n'
+
+
+def render(data, ic, page_file, text, agent_links=()):
     """쪽 HTML 하나의 겉 틀 뼈대를 다시 쓴 글을 돌려준다. 틀이 없는 쪽(theme-preview)은 그대로 돌려준다"""
     if 'data-shell="frame"' not in text:
         return text
+    hrefs = [re.search(r'href="([^"]+)"', l).group(1) for l in agent_links if "data-agent-for" not in l]
+    if agent_links:
+        text = agent_head(text, agent_links)
     m = REGION.search(text)
     if not m:
         raise SystemExit(f"shell.py: {page_file} 의 쪽 틀 모양이 README 「쪽 틀」 뼈대와 다르다(</main> · </div> 를 줄마다 둔다)")
     block = m.group(0)
     main = MAIN.search(block).group(0)
-    view = VIEW.search(SAMPLE_SCRIPT_RE.sub("", STATIC_LINE.sub("", block)))
+    view = VIEW.search(SAMPLE_SCRIPT_RE.sub("", STATIC_LINE.sub("", NOSCRIPT_LINE.sub("", block))))
     if not view:
         raise SystemExit(f"shell.py: {page_file} 의 #view 를 찾지 못했다")
     key = re.search(r'<body[^>]*data-page="([^"]+)"', text).group(1)
@@ -216,7 +253,7 @@ def render(data, ic, page_file, text):
         section = section_of(data["nav"], key)
         top = top_nav(data, ic, section, page_file, key)
         nav = side_nav(data, ic, section, key)
-    header = head(page_file == "component.html")
+    header = head(page_file == "component.html", bool(hrefs) and page_file != "component.html")
     body = VIEW_HEAD.sub("", view.group(0))
     if page_file == "samples.html":
         body += SAMPLE_SCRIPT
@@ -224,16 +261,17 @@ def render(data, ic, page_file, text):
     out = ('<a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>\n'
            '<!-- 겉 틀 뼈대: build.py(shell.py)가 쪽마다 다시 쓴다. 손으로 고치지 않는다. app.js 가 같은 자리의 진짜 틀로 바꾼다 -->\n'
            f'{top}\n<div class="ui-page-shell ui-page-shell--fold-lg" data-shell="frame">\n{nav}'
-           f'  {main}\n{header}{body}{aside}  </main>\n</div>\n')
+           f'  {main}\n{agent_noscript(page_file, hrefs) if hrefs else ""}{header}{body}{aside}  </main>\n</div>\n')
     return text[:m.start()] + out + text[m.end():]
 
 
-def write(data, here):
+def write(data, here, agent_links=None):
+    """agent_links: 쪽 파일 이름 → <head> 에 둘 짝 문서 <link> 줄 목록(agents.head_links)"""
     ic = Icons(here.parents[2])
     changed = []
     for f in sorted(here.glob("*.html")):
         text = f.read_text()
-        new = render(data, ic, f.name, text)
+        new = render(data, ic, f.name, text, (agent_links or {}).get(f.name, ()))
         if new != text:
             f.write_text(new)
             changed.append(f.name)

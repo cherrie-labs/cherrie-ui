@@ -1,0 +1,262 @@
+# Composer
+
+Armatura 컴포넌트(분류: 입력). 메시지를 쓰고 보내는 칸이다. 글이 길어지면 여덟 줄까지 늘어나고, Enter로 보내고 Shift+Enter로 줄을 바꾼다.
+
+- 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=Composer>
+- 원천: <https://yjun1806.github.io/armatura/components/Composer/README.md>, <https://yjun1806.github.io/armatura/components/Composer/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
+
+## 불러올 파일
+
+공개 주소는 저장소 `main`을 그대로 내보내므로 예고 없이 바뀐다. 시험에는 공개 주소를, 제품에는 내려받은 파일을 쓴다(`curl -fsSLO https://yjun1806.github.io/armatura/dist/armatura.css`, `curl -fsSLO https://yjun1806.github.io/armatura/dist/armatura.js` 또는 `git clone https://github.com/yjun1806/armatura.git`).
+
+| 무엇 | 공개 주소(시험용) | 복사 경로(Armatura 저장소 안) |
+| --- | --- | --- |
+| CSS(토큰 포함) | https://yjun1806.github.io/armatura/dist/armatura.css | `dist/armatura.css` |
+| 스크립트 | https://yjun1806.github.io/armatura/dist/armatura.js | `dist/armatura.js` |
+| 본문 글꼴 Pretendard | https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css | 없음(CDN) |
+| 코드 글꼴 IBM Plex Mono | https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap | 없음(CDN) |
+
+```html
+<!doctype html>
+<html lang="ko" data-theme="light" data-density="regular">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="armatura.css">
+</head>
+<body class="ui-root">
+  <main class="ui-page">
+    <header class="ui-page-header">
+      <div class="ui-page-header__row">
+        <h1 class="ui-page-header__title">쪽 제목</h1>
+        <div class="ui-page-header__actions"><!-- 쪽 동작 단추(있으면) --></div>
+      </div>
+      <p class="ui-page-header__desc">쪽 설명 한 줄</p>
+    </header>
+    <!-- 아래 「마크업」을 여기에 둔다. 절이 여럿이면 Section, 입력 칸 묶음은 FormLayout 으로 묶는다 -->
+  </main>
+  <script src="armatura.js"></script>
+</body>
+</html>
+```
+
+한 쪽 화면은 쪽 틀 `ui-page`(쪽 머리 `ui-page-header`)에 담는다. 쪽 틀과 절의 마크업은 [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md)·[Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md) README 「마크업」 첫 코드 그대로다:
+
+`Page`:
+
+```html
+<!-- 상단 막대 사이트: 한 열 쪽 -->
+<header class="ui-top-nav">…</header>
+<main class="ui-page">
+  <header class="ui-page-header">…</header>
+  …덩어리 또는 절…
+</main>
+
+<!-- 앱 틀 사이트: 본문 안의 쪽. 여백은 앱 틀 본문이 준다 -->
+<main class="ui-app-shell__main">
+  <div class="ui-page" data-frame="read">
+    <header class="ui-page-header">…</header>
+    <div class="ui-page__body">…절…</div>
+    <aside class="ui-page__aside"><nav class="ui-toc ui-toc--sticky" data-ui="toc">…</nav></aside>
+  </div>
+</main>
+
+<!-- 띠 쪽 -->
+<main class="ui-page" data-frame="bands">
+  <section class="ui-band">…</section>
+  <section class="ui-band ui-band--subtle">…</section>
+</main>
+
+<!-- 왼쪽 탐색이 있는 문서 사이트 -->
+<header class="ui-top-nav ui-top-nav--full">…</header>
+<div class="ui-page-shell">
+  <nav class="ui-page-shell__nav" aria-label="문서 탐색"><div class="ui-sidebar">…</div></nav>
+  <main class="ui-page" data-frame="read">…</main>
+</div>
+```
+
+`Section`:
+
+```html
+<section class="ui-section" aria-labelledby="s-open">
+  <div class="ui-section__header">
+    <div class="ui-section__heading">
+      <p class="ui-section__eyebrow">이번 주</p>
+      <div class="ui-section__titleline">
+        <h2 class="ui-section__title" id="s-open">열린 항목</h2>
+        <span class="ui-section__count">3</span>
+      </div>
+      <p class="ui-section__desc">아직 끝나지 않은 일을 보여 줍니다.</p>
+    </div>
+    <div class="ui-section__actions">
+      <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">항목 추가</button>
+    </div>
+  </div>
+  …내용…
+</section>
+```
+
+- `class="ui-root"`를 앱 바깥 요소에 단다. `data-theme`은 `light`·`dark`이고, 없으면 시스템 설정을 따른다.
+- `data-density`는 `compact` · `regular` · `spacious`다. 사이트 하나에 밀도 하나다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
+- 견본 테마(`ink`(먹) · `forest`(숲) · `plum`(자두))를 쓰려면 `armatura.css` 뒤에 `https://yjun1806.github.io/armatura/themes/<id>.css`를 더 불러온다([테마](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/themes.md)).
+- 이 부품만 담은 최소 묶음은 저장소에서 `python3 scripts/build_dist.py --pick Composer -o <폴더>`로 만든다. 이 부품이 쓰는 CSS 조각: `00-base.css`, `avatar.css`, `button.css`, `chat.css`, `icon.css`, `zz-reduced-motion.css`. 전용 스크립트: `01-icons.js`, `chat.js`. 아이콘: `arrow-down`, `arrow-up`, `check`, `copy`, `image`, `paperclip`, `trash`, `warning-circle`.
+- 토큰은 CSS 변수로 읽는다: 토큰 이름 앞에 `--`를 붙여 `var(--space-16)`·`var(--border)`·`var(--text-2)`처럼 쓴다. 아래 역할 토큰 밖의 이름(`control-md` 같은 원시 크기, 색)의 값과 쓰임은 [토큰](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/tokens.md)에서 가는 기초 쪽 짝 문서의 토큰 표에 있다.
+- 화면을 조립하는 간격·여백·높이·글자는 밀도 역할 토큰 28개다: `gap-tight` · `gap-item` · `gap-group` · `gap-block` · `gap-section` · `gap-aside` · `page-pad-top` · `page-pad-bottom` · `page-gutter` · `band-pad` · `pad-box-block` · `pad-box-inline` · `pad-row-block` · `control-h` · `control-icon` · `control-h-row` · `row-h` · `copy-body` · `copy-prose` · `copy-lead` · `copy-cell` · `copy-card` · `heading-page` · `heading-section` · `heading-card` · `heading-prose-2` · `heading-prose-3` · `read-max`. 원시 간격(`space-*`)은 부품 안쪽 고정 치수에만 쓴다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
+- 배치 분류 부품: [Accordion](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Accordion.md), [AppShell](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AppShell.md), [AspectRatio](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AspectRatio.md), [Card](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Card.md), [Cluster](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Cluster.md), [Container](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Container.md), [Divider](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Divider.md), [FormLayout](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/FormLayout.md), [Frame](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Frame.md), [Grid](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Grid.md), [Lines](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Lines.md), [Link](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Link.md), [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md), [ScrollArea](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/ScrollArea.md), [Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md), [Stack](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Stack.md), [Table](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Table.md), [Tabs](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Tabs.md). 가로 줄은 `ui-cluster`, 세로 쌓기는 `ui-stack`, 칸 나누기는 `ui-grid`이고, 클래스와 변형은 각 짝 문서에 있다.
+- 아이콘(`<i class="ui-icon" data-icon="<이름>"></i>`)은 `armatura.js`가 svg 로 바꾼다. 스크립트를 빼면 아이콘이 비어 보인다. 쓸 수 있는 이름 117개: `archive` · `arrow-clockwise` · `arrow-counter-clockwise` · `arrow-down` · `arrow-left` · `arrow-right` · `arrow-u-up-left` · `arrow-u-up-right` · `arrow-up` · `article` · `bell` · `bounding-box` · `brackets-curly` · `calendar-blank` · `calendar-plus` · `calendar-x` · `cards` · `caret-down` · `caret-left` · `caret-right` · `caret-up` · `chart-bar` · `chat-circle` · `chat-text` · `check` · `check-circle` · `check-square` · `clock` · `clock-counter-clockwise` · `columns` · `compass` · `copy` · `corners-in` · `cube` · `cursor-click` · `dots-three` · `dots-three-vertical` · `download-simple` · `export` · `eye` · `eye-slash` · `file` · `file-text` · `folder` · `folder-open` · `funnel` · `gear` · `git-pull-request` · `globe-hemisphere-east` · `globe-simple` · `heart` · `house` · `image` · `info` · `layout` · `link-simple` · `list` · `list-bullets` · `lock-simple` · `magnifying-glass` · `magnifying-glass-minus` · `magnifying-glass-plus` · `map-pin` · `minus` · `moon` · `palette` · `paperclip` · `pause` · `pencil-simple` · `person-arms-spread` · `play` · `plus` · `puzzle-piece` · `question` · `quotes` · `receipt` · `rocket-launch` · `ruler` · `shapes` · `shield-check` · `shopping-bag` · `shopping-cart` · `sidebar-simple` · `sign-out` · `signpost` · `sort-ascending` · `sparkle` · `squares-four` · `stack` · `star` · `storefront` · `sun` · `swatches` · `table` · `text-aa` · `text-align-center` · `text-align-left` · `text-align-right` · `text-b` · `text-italic` · `text-underline` · `textbox` · `timer` · `trash` · `tray` · `truck` · `upload-simple` · `user` · `user-circle` · `users` · `wallet` · `warning` · `warning-circle` · `wave-sine` · `wifi-slash` · `x` · `x-circle`.
+
+## 언제 쓰나
+
+- 대화(`Chat`)의 입력 자리, 댓글·질문 입력처럼 한 번 쓰고 바로 보내는 글.
+
+### 쓰지 않을 때
+
+- 저장하고 고치는 긴 글은 폼의 `textarea.ui-input`이다.
+
+## 마크업
+
+```html
+<form class="ui-composer" data-ui="composer">
+  <textarea class="ui-composer__input" rows="1" placeholder="무엇이든 물어보세요" aria-label="메시지"></textarea>
+  <div class="ui-composer__bar">
+    <div class="ui-composer__tools">
+      <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" aria-label="파일 붙이기"><i class="ui-icon" data-icon="paperclip"></i></button>
+    </div>
+    <span class="ui-composer__hint ui-composer__hint--keys">Enter 보내기 · Shift+Enter 줄바꿈</span>
+    <button type="submit" class="ui-btn ui-btn--primary ui-btn--sm ui-btn--icon ui-composer__send" aria-label="보내기"><i class="ui-icon" data-icon="arrow-up"></i></button>
+    <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm ui-composer__stop">멈추기</button>
+  </div>
+</form>
+```
+
+- 바깥 모양은 입력 칸과 같다: 모서리 `radius-md`, 테두리 `control-border`, 포커스에서 `accent`.
+- 도구(`__tools`)는 왼쪽, 안내(`__hint`)와 보내기는 오른쪽이다. 도구가 없으면 `__tools`를 비워 둔다.
+- 도구 줄의 첫 아이콘 단추는 아이콘의 왼쪽 끝이 입력 글자의 시작선(상자 안쪽 여백 8 + 입력 안쪽 여백 4)에 선다. 부품이 첫 단추에 `--_flush` 음수 여백을 건다(`Button`의 `ui-flush-start`와 같은 값). 도구 단추(`ui-btn--sm`)는 좁은 폭에서도 보이는 크기를 32px로 두고 누름 범위만 44px로 넓힌다. 44px로 키우면 음수 여백이 상자 테두리를 넘는다. 그래서 좁은 폭·손가락 화면에서는 도구 단추 사이를 20px 띄워 이웃 누름 범위 사이가 8px 남게 한다.
+- 키 안내(「Enter 보내기 · Shift+Enter 줄바꿈」)에는 `ui-composer__hint--keys`를 단다. 입력 칸 폭이 420px 미만이거나 손가락 화면이면 숨는다. 좁은 칸에서 「줄바꿈」 한 어절만 다음 줄로 떨어지지 않게 하려는 것이다. 상태 안내(「답을 받는 중에는 쓸 수 없습니다」)에는 달지 않는다.
+
+## 예시 묶음
+
+`preview.html`의 예시 묶음(`data-example`) 코드 그대로다. 하나만 보려면 `https://yjun1806.github.io/armatura/components/Composer/preview.html?example=<이름>`을 연다.
+
+### 기본
+
+글이 길어지면 여덟 줄까지 늘어난다
+
+```html
+<form class="ui-composer" data-ui="composer">
+  <textarea class="ui-composer__input" rows="1" placeholder="무엇이든 물어보세요" aria-label="질문"></textarea>
+  <div class="ui-composer__bar">
+    <div class="ui-composer__tools">
+      <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" aria-label="파일 붙이기"><i class="ui-icon" data-icon="paperclip"></i></button>
+      <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" aria-label="사진 붙이기"><i class="ui-icon" data-icon="image"></i></button>
+    </div>
+    <span class="ui-composer__hint ui-composer__hint--keys">Enter 보내기 · Shift+Enter 줄바꿈</span>
+    <button type="submit" class="ui-btn ui-btn--primary ui-btn--sm ui-btn--icon ui-composer__send" aria-label="보내기"><i class="ui-icon" data-icon="arrow-up"></i></button>
+    <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm ui-composer__stop">멈추기</button>
+  </div>
+</form>
+```
+
+### 답이 흘러나오는 중
+
+보내기 대신 멈추기
+
+```html
+<form class="ui-composer" data-ui="composer" data-state="streaming">
+  <textarea class="ui-composer__input" rows="1" placeholder="답을 기다리는 중에도 다음 글을 쓸 수 있습니다" aria-label="질문"></textarea>
+  <div class="ui-composer__bar">
+    <div class="ui-composer__tools"></div>
+    <button type="submit" class="ui-btn ui-btn--primary ui-btn--sm ui-btn--icon ui-composer__send" aria-label="보내기"><i class="ui-icon" data-icon="arrow-up"></i></button>
+    <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm ui-composer__stop">멈추기</button>
+  </div>
+</form>
+```
+
+### 꺼짐
+
+```html
+<form class="ui-composer" data-ui="composer" aria-disabled="true">
+  <textarea class="ui-composer__input" rows="1" placeholder="보관된 대화에는 쓸 수 없습니다" aria-label="메시지" disabled></textarea>
+  <div class="ui-composer__bar">
+    <div class="ui-composer__tools"></div>
+    <button type="submit" class="ui-btn ui-btn--primary ui-btn--sm ui-btn--icon ui-composer__send" aria-label="보내기" disabled><i class="ui-icon" data-icon="arrow-up"></i></button>
+  </div>
+</form>
+```
+
+## 소비자가 주는 것
+
+- 보내기 처리와 실패 처리(`Chat`의 `setStatus`).
+- 이름(`aria-label`). 자리표시 글은 이름을 대신하지 않는다.
+
+## 해야 할 것
+
+README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/principles.md)와 규칙 요약 <https://yjun1806.github.io/armatura/dist/AGENTS.armatura.md>를 따른다.
+
+## 하지 말 것
+
+- 보내는 동안 칸을 꺼서 다음 글을 못 쓰게 하지 않는다. 막는 것은 보내기 단추뿐이다.
+- Enter를 줄바꿈으로, Ctrl+Enter를 보내기로 바꾸지 않는다. 한 제품 안에서 보내는 키는 하나다.
+
+```html
+<form class="ui-composer">
+  <textarea class="ui-composer__input" rows="1" aria-label="메시지" disabled>다음 질문을 미리 적어 두고 싶은데</textarea>
+  <div class="ui-composer__bar">
+    <span class="ui-composer__hint">답을 받는 중에는 쓸 수 없습니다</span>
+    <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm ui-composer__stop">멈추기</button>
+  </div>
+</form>
+```
+
+## 좁은 폭
+
+README에 좁은 폭 절이 없다. 공통 규칙은 [레이아웃](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/layout.md)와 [간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)를 따른다. 390px에서 가로 넘침이 없어야 한다.
+
+## 접근성
+
+| 키 | 동작 |
+| --- | --- |
+| Enter · Shift+Enter | Enter는 보내고 Shift+Enter는 줄을 바꾼다. |
+| Enter | **한글을 조합하는 중의 Enter는 보내지 않는다**(`isComposing`). |
+| Enter | 조합을 확정하는 Enter다. |
+
+## 행동
+
+- 글이 비었거나 칸이 꺼졌으면 보내기 단추가 꺼진다.
+- Enter는 보내고 Shift+Enter는 줄을 바꾼다. **한글을 조합하는 중의 Enter는 보내지 않는다**(`isComposing`). 조합을 확정하는 Enter다.
+- 보내면 `ui-composer:send`(`detail.text`)가 난다. 소비자가 `preventDefault()`하면 쓴 글을 지우지 않는다. 막지 않으면 칸을 비운다.
+- `Armatura.composer.setStreaming(el, true)`: 답이 흘러나오는 동안 보내기 대신 「멈추기」를 보인다. 누르면 `ui-composer:stop`이 난다.
+- `Armatura.composer.setValue(el, text)`: 예시 질문 같은 글을 칸에 넣고 포커스한다.
+- 칸을 끄려면 바깥에 `aria-disabled="true"`를 단다.
+
+## 관련
+
+- 관련 부품(README 글에 나온 차례): [Chat](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Chat.md), [Button](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Button.md)
+- 기초 규칙(이 부품이 읽는 토큰의 쪽): [접근성](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/accessibility.md)
+- 원칙: [원칙](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/principles.md) · 문구: [문구](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/content.md) · 패턴: [패턴](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/patterns.md)
+
+## 끝나면 확인할 것
+
+1. 콘솔 오류가 0개인지 본다.
+2. 아이콘 자리가 모두 그려졌는지 본다. 콘솔에서 `document.querySelectorAll('i.ui-icon[data-icon]').length`가 `0`이면 `armatura.js`가 모두 svg 로 바꿨다.
+3. `<html data-theme>`을 `light`와 `dark`로 바꿔 한 번씩 연다. 글자가 바탕에 묻히지 않는지 본다.
+4. 색을 Armatura 토큰(`var(--text)` 같은)으로만 칠했는지 본다. 토큰끼리의 대비는 원본 검사 `scripts/check_contrast.py`(글자 4.5:1, 선·큰 글자 3:1)를 통과한 값이다. 제품이 새 색을 더했으면 그 글자·바탕 쌍을 같은 기준으로 잰다.
+5. 창 폭을 390px로 줄여 연다. 콘솔에서 `document.documentElement.scrollWidth <= innerWidth`가 `true`여야 가로 넘침이 없다. 이 문서의 「좁은 폭」 절대로 배치가 바뀌는지 본다.
+6. 키보드 Tab 으로 조작 요소를 모두 지나가 본다. 포커스 윤곽(2px `focus-ring`)이 보이고, 글자 없는 단추에는 `aria-label`이 있어야 한다.
+7. 간격 규칙을 검사한다. 검사기는 `tokens.json`을 한 폴더 위에서 읽는다:
+
+   ```sh
+   mkdir -p .armatura-check/scripts
+   curl -fsSL -o .armatura-check/scripts/check_spacing.py https://yjun1806.github.io/armatura/scripts/check_spacing.py
+   curl -fsSL -o .armatura-check/tokens.json https://yjun1806.github.io/armatura/tokens.json
+   python3 .armatura-check/scripts/check_spacing.py --root <화면 폴더> --verbose
+   ```
+
+   나온 경고(원시 간격 `padding: 13px`, `data-density` 없음 등)를 고친다.
+8. 위 「접근성」 키 표의 키를 하나씩 눌러 같은 동작이 일어나는지 본다.
+9. 「하지 말 것」 목록을 한 줄씩 결과와 대조한다.
+
+브라우저나 웹을 쓸 수 없어 위 번호 가운데 돌리지 못한 것이 있으면, 그 대신 글로 대조한다. 쓴 `ui-` 클래스가 모두 이 문서나 관련 짝 문서에 나오는지, `style`과 `<style>`의 색·간격이 모두 `var(--…)`인지, 글자 없는 단추에 `aria-label`이 있는지 본다. 돌리지 못한 확인은 결과 보고에 적는다.

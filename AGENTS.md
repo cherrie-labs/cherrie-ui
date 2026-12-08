@@ -1,0 +1,40 @@
+# Armatura 저장소의 에이전트 안내
+
+이 파일은 에이전트가 Armatura 문서 사이트 링크나 이 저장소에서 일을 시작하는 순서를 적는다. 복사해 간 제품 안에서 지킬 화면 규칙의 요약은 [`dist/AGENTS.armatura.md`](dist/AGENTS.armatura.md)가 맡는다.
+
+| 파일 | 맡는 일 |
+| --- | --- |
+| `AGENTS.md`(이 파일) | 링크·저장소에서 시작하는 순서, 문서 사이트 주소를 짝 문서 주소로 바꾸는 규칙 |
+| [`dist/AGENTS.armatura.md`](dist/AGENTS.armatura.md) | 제품 루트에 복사해 두는 규칙 요약. 제품의 `AGENTS.md`가 가리킨다 |
+| [`llms.txt`](llms.txt) | 짝 문서 전체 목록(종류별). 공개 주소 https://yjun1806.github.io/armatura/llms.txt |
+| [`skills/armatura/SKILL.md`](skills/armatura/SKILL.md) | 같은 순서를 Claude Code 스킬로 묶은 것 |
+
+짝 문서는 문서 사이트 쪽마다 하나씩 있는 에이전트용 마크다운이다(`examples/sample-site/system/agents/`). 불러올 파일, 마크업, 해야 할 것과 하지 말 것, 좁은 폭, 접근성, 관련 문서, 끝나면 확인할 것을 한 파일에 담는다. `examples/sample-site/system/build.py`가 컴포넌트 README·`tokens.json`·`docs/foundations/`·`dist/components.json`에서 만든다.
+
+## Armatura로 구현하라는 요청을 받으면
+
+1. 문서 사이트 링크를 받았으면 아래 표로 그 쪽의 짝 문서 주소를 구한다.
+2. 짝 문서를 원문 그대로 받는다. 공개 주소는 `curl -fsSL <주소>`로, `file://` 주소는 그 경로의 파일을 읽는다. 요약해 돌려주는 가져오기 도구는 코드 블록을 줄이므로 쓰지 않는다.
+3. 짝 문서 「불러올 파일」대로 `armatura.css`·`armatura.js`와 글꼴 두 줄을 넣는다. 이 저장소 안이면 `dist/`의 두 파일을, 밖이면 공개 주소에서 내려받은 파일을 쓴다.
+4. 규칙 요약 [`dist/AGENTS.armatura.md`](dist/AGENTS.armatura.md)를 읽는다. 제품 저장소에서 일하면 이 파일을 제품 루트에 복사하고, 제품 `AGENTS.md`(없으면 `CLAUDE.md`)에 「화면 규칙은 AGENTS.armatura.md를 따른다」를 더한다.
+5. 짝 문서의 「마크업」(템플릿은 「이 템플릿 스타일로 만들기」와 「전체 마크업」)을 옮긴다. 쓰는 부품마다 그 부품의 짝 문서를 열어 「하지 말 것」을 지킨다.
+6. 짝 문서 「끝나면 확인할 것」을 돈다. 콘솔 오류 0, 두 테마, 390px 가로 넘침, 키보드, `check_spacing.py` 간격 검사다.
+
+<!-- agents.py: 주소 규칙 표. 손으로 고치지 않는다(examples/sample-site/system/agents.py 의 ADDRESS_RULES) -->
+| 받은 주소(문서 사이트) | 열 짝 문서 |
+| --- | --- |
+| `…/system/component.html?name=<이름>` (컴포넌트) | `…/system/agents/components/<이름>.md` |
+| `…/system/component.html?name=Template<이름>` (템플릿) | `…/system/agents/templates/<이름>.md` (앞의 `Template`을 뗀다) |
+| `…/system/foundations-<쪽>.html` (기초) | `…/system/agents/foundations/<쪽>.md` |
+| `…/system/samples.html?site=<폴더>` (샘플 사이트 설명) | `…/system/agents/samples/<폴더>.md` |
+| `…/system/<쪽>.html` (그 밖의 쪽) | `…/system/agents/<쪽>.md` |
+| `https://yjun1806.github.io/armatura/` · `…/system/` (첫 화면) | `…/system/agents/index.md` |
+
+`…/system/`은 `https://yjun1806.github.io/armatura/examples/sample-site/system/`이다. `file://…/examples/sample-site/system/`로 받은 주소도 같은 규칙으로 바꾸고, 같은 폴더의 `agents/` 파일을 연다. `#…` 절 주소와 `scenario`·`theme`·`example` 같은 다른 쿼리는 떼고 연다.
+<!-- /agents.py -->
+
+링크 없이 「Armatura로 만들어」만 받았으면 템플릿 목록 짝 문서(https://yjun1806.github.io/armatura/examples/sample-site/system/agents/templates.md)에서 가장 가까운 화면 견본을 고르고 1번 대신 그 짝 문서를 연다.
+
+## 이 저장소를 고치는 일이면
+
+화면 규칙 대신 저장소 규칙을 따른다. 고치는 순서는 [`docs/maintaining.md`](docs/maintaining.md), 파일 자리는 [`docs/repository.md`](docs/repository.md)에 있다. 짝 문서·`llms.txt`·위 주소 규칙 표는 빌드가 만드는 파일이라 손으로 고치지 않는다. 원천(컴포넌트 README, `docs/foundations/`, `tokens.json`)을 고친 뒤 `python3 examples/sample-site/system/build.py`를 돌린다.

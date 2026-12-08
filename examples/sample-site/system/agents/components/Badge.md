@@ -1,0 +1,316 @@
+# Badge
+
+Armatura 컴포넌트(분류: 상태). 상태를 색·점·낱말로 보이는 작은 칩과, 읽지 않은 개수를 보이는 개수 배지다.
+
+- 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=Badge>
+- 원천: <https://yjun1806.github.io/armatura/components/Badge/README.md>, <https://yjun1806.github.io/armatura/components/Badge/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
+
+## 불러올 파일
+
+공개 주소는 저장소 `main`을 그대로 내보내므로 예고 없이 바뀐다. 시험에는 공개 주소를, 제품에는 내려받은 파일을 쓴다(`curl -fsSLO https://yjun1806.github.io/armatura/dist/armatura.css`, `curl -fsSLO https://yjun1806.github.io/armatura/dist/armatura.js` 또는 `git clone https://github.com/yjun1806/armatura.git`).
+
+| 무엇 | 공개 주소(시험용) | 복사 경로(Armatura 저장소 안) |
+| --- | --- | --- |
+| CSS(토큰 포함) | https://yjun1806.github.io/armatura/dist/armatura.css | `dist/armatura.css` |
+| 스크립트 | https://yjun1806.github.io/armatura/dist/armatura.js | `dist/armatura.js` |
+| 본문 글꼴 Pretendard | https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css | 없음(CDN) |
+| 코드 글꼴 IBM Plex Mono | https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap | 없음(CDN) |
+
+```html
+<!doctype html>
+<html lang="ko" data-theme="light" data-density="regular">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="armatura.css">
+</head>
+<body class="ui-root">
+  <main class="ui-page">
+    <header class="ui-page-header">
+      <div class="ui-page-header__row">
+        <h1 class="ui-page-header__title">쪽 제목</h1>
+        <div class="ui-page-header__actions"><!-- 쪽 동작 단추(있으면) --></div>
+      </div>
+      <p class="ui-page-header__desc">쪽 설명 한 줄</p>
+    </header>
+    <!-- 아래 「마크업」을 여기에 둔다. 절이 여럿이면 Section, 입력 칸 묶음은 FormLayout 으로 묶는다 -->
+  </main>
+  <script src="armatura.js"></script>
+</body>
+</html>
+```
+
+한 쪽 화면은 쪽 틀 `ui-page`(쪽 머리 `ui-page-header`)에 담는다. 쪽 틀과 절의 마크업은 [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md)·[Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md) README 「마크업」 첫 코드 그대로다:
+
+`Page`:
+
+```html
+<!-- 상단 막대 사이트: 한 열 쪽 -->
+<header class="ui-top-nav">…</header>
+<main class="ui-page">
+  <header class="ui-page-header">…</header>
+  …덩어리 또는 절…
+</main>
+
+<!-- 앱 틀 사이트: 본문 안의 쪽. 여백은 앱 틀 본문이 준다 -->
+<main class="ui-app-shell__main">
+  <div class="ui-page" data-frame="read">
+    <header class="ui-page-header">…</header>
+    <div class="ui-page__body">…절…</div>
+    <aside class="ui-page__aside"><nav class="ui-toc ui-toc--sticky" data-ui="toc">…</nav></aside>
+  </div>
+</main>
+
+<!-- 띠 쪽 -->
+<main class="ui-page" data-frame="bands">
+  <section class="ui-band">…</section>
+  <section class="ui-band ui-band--subtle">…</section>
+</main>
+
+<!-- 왼쪽 탐색이 있는 문서 사이트 -->
+<header class="ui-top-nav ui-top-nav--full">…</header>
+<div class="ui-page-shell">
+  <nav class="ui-page-shell__nav" aria-label="문서 탐색"><div class="ui-sidebar">…</div></nav>
+  <main class="ui-page" data-frame="read">…</main>
+</div>
+```
+
+`Section`:
+
+```html
+<section class="ui-section" aria-labelledby="s-open">
+  <div class="ui-section__header">
+    <div class="ui-section__heading">
+      <p class="ui-section__eyebrow">이번 주</p>
+      <div class="ui-section__titleline">
+        <h2 class="ui-section__title" id="s-open">열린 항목</h2>
+        <span class="ui-section__count">3</span>
+      </div>
+      <p class="ui-section__desc">아직 끝나지 않은 일을 보여 줍니다.</p>
+    </div>
+    <div class="ui-section__actions">
+      <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">항목 추가</button>
+    </div>
+  </div>
+  …내용…
+</section>
+```
+
+- `class="ui-root"`를 앱 바깥 요소에 단다. `data-theme`은 `light`·`dark`이고, 없으면 시스템 설정을 따른다.
+- `data-density`는 `compact` · `regular` · `spacious`다. 사이트 하나에 밀도 하나다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
+- 견본 테마(`ink`(먹) · `forest`(숲) · `plum`(자두))를 쓰려면 `armatura.css` 뒤에 `https://yjun1806.github.io/armatura/themes/<id>.css`를 더 불러온다([테마](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/themes.md)).
+- 이 부품만 담은 최소 묶음은 저장소에서 `python3 scripts/build_dist.py --pick Badge -o <폴더>`로 만든다. 이 부품이 쓰는 CSS 조각: `00-base.css`, `badge.css`, `button.css`, `cluster.css`, `icon.css`, `zz-reduced-motion.css`. 전용 스크립트: 없음. 아이콘: `bell`, `shopping-bag`.
+- 토큰은 CSS 변수로 읽는다: 토큰 이름 앞에 `--`를 붙여 `var(--space-16)`·`var(--border)`·`var(--text-2)`처럼 쓴다. 아래 역할 토큰 밖의 이름(`control-md` 같은 원시 크기, 색)의 값과 쓰임은 [토큰](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/tokens.md)에서 가는 기초 쪽 짝 문서의 토큰 표에 있다.
+- 화면을 조립하는 간격·여백·높이·글자는 밀도 역할 토큰 28개다: `gap-tight` · `gap-item` · `gap-group` · `gap-block` · `gap-section` · `gap-aside` · `page-pad-top` · `page-pad-bottom` · `page-gutter` · `band-pad` · `pad-box-block` · `pad-box-inline` · `pad-row-block` · `control-h` · `control-icon` · `control-h-row` · `row-h` · `copy-body` · `copy-prose` · `copy-lead` · `copy-cell` · `copy-card` · `heading-page` · `heading-section` · `heading-card` · `heading-prose-2` · `heading-prose-3` · `read-max`. 원시 간격(`space-*`)은 부품 안쪽 고정 치수에만 쓴다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
+- 배치 분류 부품: [Accordion](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Accordion.md), [AppShell](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AppShell.md), [AspectRatio](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AspectRatio.md), [Card](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Card.md), [Cluster](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Cluster.md), [Container](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Container.md), [Divider](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Divider.md), [FormLayout](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/FormLayout.md), [Frame](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Frame.md), [Grid](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Grid.md), [Lines](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Lines.md), [Link](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Link.md), [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md), [ScrollArea](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/ScrollArea.md), [Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md), [Stack](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Stack.md), [Table](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Table.md), [Tabs](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Tabs.md). 가로 줄은 `ui-cluster`, 세로 쌓기는 `ui-stack`, 칸 나누기는 `ui-grid`이고, 클래스와 변형은 각 짝 문서에 있다.
+- 아이콘(`<i class="ui-icon" data-icon="<이름>"></i>`)은 `armatura.js`가 svg 로 바꾼다. 스크립트를 빼면 아이콘이 비어 보인다. 쓸 수 있는 이름 117개: `archive` · `arrow-clockwise` · `arrow-counter-clockwise` · `arrow-down` · `arrow-left` · `arrow-right` · `arrow-u-up-left` · `arrow-u-up-right` · `arrow-up` · `article` · `bell` · `bounding-box` · `brackets-curly` · `calendar-blank` · `calendar-plus` · `calendar-x` · `cards` · `caret-down` · `caret-left` · `caret-right` · `caret-up` · `chart-bar` · `chat-circle` · `chat-text` · `check` · `check-circle` · `check-square` · `clock` · `clock-counter-clockwise` · `columns` · `compass` · `copy` · `corners-in` · `cube` · `cursor-click` · `dots-three` · `dots-three-vertical` · `download-simple` · `export` · `eye` · `eye-slash` · `file` · `file-text` · `folder` · `folder-open` · `funnel` · `gear` · `git-pull-request` · `globe-hemisphere-east` · `globe-simple` · `heart` · `house` · `image` · `info` · `layout` · `link-simple` · `list` · `list-bullets` · `lock-simple` · `magnifying-glass` · `magnifying-glass-minus` · `magnifying-glass-plus` · `map-pin` · `minus` · `moon` · `palette` · `paperclip` · `pause` · `pencil-simple` · `person-arms-spread` · `play` · `plus` · `puzzle-piece` · `question` · `quotes` · `receipt` · `rocket-launch` · `ruler` · `shapes` · `shield-check` · `shopping-bag` · `shopping-cart` · `sidebar-simple` · `sign-out` · `signpost` · `sort-ascending` · `sparkle` · `squares-four` · `stack` · `star` · `storefront` · `sun` · `swatches` · `table` · `text-aa` · `text-align-center` · `text-align-left` · `text-align-right` · `text-b` · `text-italic` · `text-underline` · `textbox` · `timer` · `trash` · `tray` · `truck` · `upload-simple` · `user` · `user-circle` · `users` · `wallet` · `warning` · `warning-circle` · `wave-sine` · `wifi-slash` · `x` · `x-circle`.
+
+## 언제 쓰나
+
+- 항목의 현재 상태를 한눈에 알릴 때 쓴다: 완료·실패·검토 필요.
+- 아이콘이나 메뉴 옆에 읽지 않은 개수를 붙일 때 `ui-badge--count`를 쓴다.
+
+### 쓰지 않을 때
+
+- 분류(종류·출처·부서)에는 쓰지 않는다. 그것은 `Tag`다. Badge는 시간이 지나며 바뀌는 상태를, Tag는 바뀌지 않는 분류를 말한다.
+
+## 마크업
+
+```html
+<span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>완료</span>
+<span class="ui-badge ui-badge--count" aria-label="읽지 않은 알림 3개">3</span>
+```
+
+- 변형: 없음(중립), `ui-badge--success`·`--warning`·`--danger`·`--info`·`--accent`, 개수용 `--count`.
+- 배지는 **읽기만 하는 표식**이다: 높이 22px, 모서리 `radius-xs`(4), 테두리 없이 옅은 바탕, 글자 500. 단추(모서리 8·테두리·28px 이상)보다 진해 보이지 않게 둔다. 개수 배지만 알약이다.
+- 모양 변형: `ui-badge--ring`은 「한 단계 남은 진행」(만드는 중·확인 대기)이다. 바탕 없이 테두리, 점은 속 빈 링이며 상태 변형과 함께 쓴다(`ui-badge--info ui-badge--ring`). `ui-badge--later`는 「이번 범위 밖」이다. 중립 바탕에 빗금 점이다. 새 상태 색을 만들지 않고 모양으로 가른다.
+- 옅은 변형 `ui-badge--subtle`은 상태 배지가 한 화면에 많을 때 쓴다. 바탕은 `surface-sunken`, 글자는 `text-2`이고 점만 상태색이다(`ui-badge--warning ui-badge--subtle`은 회색 바탕에 주황 점). 펼친 행(`ui-table__detail`)처럼 바탕이 이미 `surface-sunken`이면 바탕이 `surface`로 바뀐다. 기본 상태 배지는 상태별 옅은 바탕 그대로이고, `--subtle`은 수식어로만 붙인다.
+- 부분: `ui-badge__dot`은 상태의 진한 색을 따라가는 점이다. 아이콘을 넣으려면 `svg` 하나를 같은 자리에 둔다.
+- 색 뜻은 시스템 README의 상태 표를 따른다. `accent`는 새 기능처럼 강조할 때만 쓴다.
+
+## 예시 묶음
+
+`preview.html`의 예시 묶음(`data-example`) 코드 그대로다. 하나만 보려면 `https://yjun1806.github.io/armatura/components/Badge/preview.html?example=<이름>`을 연다.
+
+### 상태
+
+```html
+<div class="ui-cluster ui-cluster--12">
+  <span class="ui-badge">대기</span>
+  <span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>완료</span>
+  <span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>검토 필요</span>
+  <span class="ui-badge ui-badge--danger"><span class="ui-badge__dot"></span>실패</span>
+  <span class="ui-badge ui-badge--info"><span class="ui-badge__dot"></span>안내</span>
+  <span class="ui-badge ui-badge--accent"><span class="ui-badge__dot"></span>새 기능</span>
+</div>
+```
+
+### 점 없이
+
+```html
+<div class="ui-cluster ui-cluster--12">
+  <span class="ui-badge ui-badge--success">게시됨</span>
+  <span class="ui-badge ui-badge--danger">만료됨</span>
+  <span class="ui-badge ui-badge--warning">3일 남음</span>
+</div>
+```
+
+### 숫자 바뀜
+
+숫자가 올라갈 때마다 배지가 튀어나온다
+
+```html
+<div class="ui-stack ui-stack--8">
+  <div class="ui-cluster ui-cluster--12">
+    <button type="button" class="ui-btn ui-btn--secondary" id="notify-more">알림 받기</button>
+    <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" id="notify-bell" aria-label="알림, 읽지 않은 알림 3개"><i class="ui-icon" data-icon="bell"></i><span class="ui-badge ui-badge--count" id="notify-count" aria-hidden="true">3</span></button>
+  </div>
+  <script>
+    (() => {
+      /* 건수가 바뀌면 글자·단추 이름을 고치고 Armatura.motion.replay 로 튀어나오는 움직임(is-popping)을 다시 튼다 */
+      let n = 3;
+      const bell = document.getElementById("notify-bell"), count = document.getElementById("notify-count");
+      document.getElementById("notify-more").addEventListener("click", () => {
+        n += 1;
+        count.textContent = n;
+        bell.setAttribute("aria-label", `알림, 읽지 않은 알림 ${n}개`);
+        Armatura.motion.replay(count, "is-popping");
+      });
+    })();
+  </script>
+</div>
+```
+
+### 개수
+
+```html
+<div class="ui-cluster ui-cluster--12">
+  <span class="ui-badge ui-badge--count" aria-label="읽지 않은 알림 3개">3</span>
+  <span class="ui-badge ui-badge--count" aria-label="읽지 않은 알림 128개">128</span>
+  <span class="ui-badge ui-badge--count" aria-label="읽지 않은 알림 12개">12</span>
+</div>
+```
+
+### 옅은 변형
+
+회색 바탕, 점만 상태색
+
+```html
+<div class="ui-cluster ui-cluster--12">
+  <span class="ui-badge ui-badge--success ui-badge--subtle"><span class="ui-badge__dot"></span>완료</span>
+  <span class="ui-badge ui-badge--warning ui-badge--subtle"><span class="ui-badge__dot"></span>검토 필요</span>
+  <span class="ui-badge ui-badge--danger ui-badge--subtle"><span class="ui-badge__dot"></span>실패</span>
+  <span class="ui-badge ui-badge--info ui-badge--subtle"><span class="ui-badge__dot"></span>진행 중</span>
+  <span class="ui-badge ui-badge--subtle"><span class="ui-badge__dot"></span>임시 저장</span>
+</div>
+```
+
+### 아이콘 단추 위 건수
+
+단추 안 마지막에 넣으면 16px 배지가 아이콘 오른쪽 위 모서리에만 겹친다. 누를 자리는 단추 그대로(40px, 손가락 화면 44px)
+
+```html
+<div class="ui-cluster ui-cluster--8">
+  <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-flush-start" aria-label="알림, 읽지 않은 알림 3개"><i class="ui-icon" data-icon="bell"></i><span class="ui-badge ui-badge--count" aria-hidden="true">3</span></button>
+  <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="장바구니, 상품 12개"><i class="ui-icon" data-icon="shopping-bag"></i><span class="ui-badge ui-badge--count" aria-hidden="true">12</span></button>
+</div>
+```
+
+## 소비자가 주는 것
+
+- 상태를 말하는 짧은 낱말. 색만으로 상태를 말하지 않는다.
+- 개수 배지에는 `aria-label`로 "읽지 않은 알림 3개"처럼 무엇의 개수인지 적는다.
+- 99를 넘는 개수를 줄여 보일지는 제품이 정한다. 줄이면 `aria-label`에 실제 값을 둔다.
+
+## 해야 할 것
+
+- 낱말은 두세 글자로 짧게 쓴다.
+- 한 항목에 상태 배지를 하나만 둔다.
+- 같은 뜻에는 늘 같은 색을 쓴다.
+
+```html
+<div class="ui-cluster ui-cluster--8">
+  <span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>완료</span>
+  <span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>대기</span>
+  <span class="ui-badge ui-badge--danger"><span class="ui-badge__dot"></span>실패</span>
+</div>
+```
+
+## 하지 말 것
+
+- 분류를 상태 색으로 칠하지 않는다.
+- 배지를 눌러 동작하게 만들지 않는다. 눌러야 하면 `Button`이나 필터 칩을 쓴다.
+- 색만 다르고 글자가 같은 배지를 나란히 두지 않는다.
+
+```html
+<div class="ui-cluster ui-cluster--8">
+  <span class="ui-badge ui-badge--success">디자인</span>
+  <span class="ui-badge ui-badge--danger">개발</span>
+  <span class="ui-badge ui-badge--warning">기획</span>
+</div>
+```
+
+## 좁은 폭
+
+### 좁은 폭과 넘침
+
+- 배지는 flex 항목이어도 줄어들지 않는다(`flex: none`). 칸이 배지보다 좁을 때만 글자가 말줄임표로 끝난다. 말줄임표가 붙도록 스크립트가 맨 글자를 `ui-badge__text`로 감싼다(마크업에 직접 써도 된다). 글자가 요소 사이에 흩어져 있으면 감싸지 않는다.
+- 390px에서도 높이(22px)와 글자(`caption`)는 그대로다. `--subtle`도 같다.
+
+## 접근성
+
+이 부품 CSS가 읽는 색 토큰끼리의 쌍 33개를 두 테마에서 쟀다(원본 `scripts/check_contrast.py`와 같은 식). 기준 미달 0쌍. 여유가 가장 적은 쌍은 `warning` / `surface`(밝음 3.0:1 · 어두움 8.48:1, 기준 3:1)이다.
+
+## 행동
+
+- 스크립트는 없다. 숫자가 바뀔 때 튀어나오게 하려면 개수 배지에 `Armatura.motion.replay(el, "is-popping")`을 부른다. 처음 그릴 때부터 튀게 하려면 `data-pop` 속성을 단다.
+
+## 움직임
+
+- 개수 배지 등장(`data-pop`·`is-popping`): `duration-very-slow`, `ease-bounce`, 크기 0에서 1, 투명도.
+
+## 아이콘 단추 위 건수
+
+```html
+<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="알림, 읽지 않은 알림 5개">
+  <i class="ui-icon" data-icon="bell"></i><span class="ui-badge ui-badge--count" aria-hidden="true">5</span>
+</button>
+```
+
+- 아이콘 단추(`ui-btn--icon`) 안 마지막에 `ui-badge--count`를 넣으면 아이콘 오른쪽 위 모서리에 겹쳐 붙는다. 16px 원에 11px 600 숫자, 바탕색 2px 고리다. 배지의 왼쪽 아래 4×4px(고리까지 6px)만 16px 아이콘의 오른쪽 위 모서리에 겹쳐, 종·장바구니 윤곽이 대부분 보인다. 배지는 누름을 가로채지 않고, 단추의 누를 자리는 손가락 화면·600px 미만에서 44×44px다.
+- 건수는 단추 이름(`aria-label`)에 넣고 배지는 `aria-hidden`이다.
+
+## 어두운 테마
+
+- 중립 배지(수식어 없음·`--subtle`)는 어두운 테마에서 `surface-raised` 바탕이다. `surface-sunken`은 페이지 바탕(`bg`)과 거의 같아 끝까지 붙은 목록 행 위에서 배지 모양이 사라진다. 고른 행·지금 행(`aria-selected="true"`·`aria-current`) 안에서는 행 바탕(`accent-soft`)이 `surface-raised`와 같은 단계라, 한 단계 더 밝은 `control-selected` 바탕이다. 밝은 테마에서는 행 바탕(`accent-soft`)과 배지 바탕(`surface-sunken`)이 같은 회색이라 흰 면(`surface`)으로 바꾼다. 두 테마 모두 1px `border` 고리를 더한다.
+
+## 관련
+
+- 관련 부품(README 글에 나온 차례): [Tag](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Tag.md), [Button](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Button.md)
+- 기초 규칙(이 부품이 읽는 토큰의 쪽): [간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md), [글자](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/type.md), [모서리](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/radius.md), [색](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/color.md), [움직임](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/motion.md), [레이아웃](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/layout.md), [접근성](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/accessibility.md)
+- 원칙: [원칙](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/principles.md) · 문구: [문구](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/content.md) · 패턴: [패턴](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/patterns.md)
+
+## 끝나면 확인할 것
+
+1. 콘솔 오류가 0개인지 본다.
+2. 아이콘 자리가 모두 그려졌는지 본다. 콘솔에서 `document.querySelectorAll('i.ui-icon[data-icon]').length`가 `0`이면 `armatura.js`가 모두 svg 로 바꿨다.
+3. `<html data-theme>`을 `light`와 `dark`로 바꿔 한 번씩 연다. 글자가 바탕에 묻히지 않는지 본다.
+4. 색을 Armatura 토큰(`var(--text)` 같은)으로만 칠했는지 본다. 토큰끼리의 대비는 원본 검사 `scripts/check_contrast.py`(글자 4.5:1, 선·큰 글자 3:1)를 통과한 값이다. 제품이 새 색을 더했으면 그 글자·바탕 쌍을 같은 기준으로 잰다.
+5. 창 폭을 390px로 줄여 연다. 콘솔에서 `document.documentElement.scrollWidth <= innerWidth`가 `true`여야 가로 넘침이 없다. 이 문서의 「좁은 폭」 절대로 배치가 바뀌는지 본다.
+6. 키보드 Tab 으로 조작 요소를 모두 지나가 본다. 포커스 윤곽(2px `focus-ring`)이 보이고, 글자 없는 단추에는 `aria-label`이 있어야 한다.
+7. 간격 규칙을 검사한다. 검사기는 `tokens.json`을 한 폴더 위에서 읽는다:
+
+   ```sh
+   mkdir -p .armatura-check/scripts
+   curl -fsSL -o .armatura-check/scripts/check_spacing.py https://yjun1806.github.io/armatura/scripts/check_spacing.py
+   curl -fsSL -o .armatura-check/tokens.json https://yjun1806.github.io/armatura/tokens.json
+   python3 .armatura-check/scripts/check_spacing.py --root <화면 폴더> --verbose
+   ```
+
+   나온 경고(원시 간격 `padding: 13px`, `data-density` 없음 등)를 고친다.
+8. 「하지 말 것」 목록을 한 줄씩 결과와 대조한다.
+
+브라우저나 웹을 쓸 수 없어 위 번호 가운데 돌리지 못한 것이 있으면, 그 대신 글로 대조한다. 쓴 `ui-` 클래스가 모두 이 문서나 관련 짝 문서에 나오는지, `style`과 `<style>`의 색·간격이 모두 `var(--…)`인지, 글자 없는 단추에 `aria-label`이 있는지 본다. 돌리지 못한 확인은 결과 보고에 적는다.

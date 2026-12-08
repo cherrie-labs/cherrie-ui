@@ -1,0 +1,390 @@
+# MultiSelect
+
+Armatura 컴포넌트(분류: 입력). 여러 개를 골라 칸 안 태그로 보이는 선택 상자. `Combobox`와 같은 목록 상자를 쓴다.
+
+- 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=MultiSelect>
+- 원천: <https://yjun1806.github.io/armatura/components/MultiSelect/README.md>, <https://yjun1806.github.io/armatura/components/MultiSelect/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
+
+## 불러올 파일
+
+공개 주소는 저장소 `main`을 그대로 내보내므로 예고 없이 바뀐다. 시험에는 공개 주소를, 제품에는 내려받은 파일을 쓴다(`curl -fsSLO https://yjun1806.github.io/armatura/dist/armatura.css`, `curl -fsSLO https://yjun1806.github.io/armatura/dist/armatura.js` 또는 `git clone https://github.com/yjun1806/armatura.git`).
+
+| 무엇 | 공개 주소(시험용) | 복사 경로(Armatura 저장소 안) |
+| --- | --- | --- |
+| CSS(토큰 포함) | https://yjun1806.github.io/armatura/dist/armatura.css | `dist/armatura.css` |
+| 스크립트 | https://yjun1806.github.io/armatura/dist/armatura.js | `dist/armatura.js` |
+| 본문 글꼴 Pretendard | https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css | 없음(CDN) |
+| 코드 글꼴 IBM Plex Mono | https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap | 없음(CDN) |
+
+```html
+<!doctype html>
+<html lang="ko" data-theme="light" data-density="regular">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="armatura.css">
+</head>
+<body class="ui-root">
+  <main class="ui-page">
+    <header class="ui-page-header">
+      <div class="ui-page-header__row">
+        <h1 class="ui-page-header__title">쪽 제목</h1>
+        <div class="ui-page-header__actions"><!-- 쪽 동작 단추(있으면) --></div>
+      </div>
+      <p class="ui-page-header__desc">쪽 설명 한 줄</p>
+    </header>
+    <!-- 아래 「마크업」을 여기에 둔다. 절이 여럿이면 Section, 입력 칸 묶음은 FormLayout 으로 묶는다 -->
+  </main>
+  <script src="armatura.js"></script>
+</body>
+</html>
+```
+
+한 쪽 화면은 쪽 틀 `ui-page`(쪽 머리 `ui-page-header`)에 담는다. 쪽 틀과 절의 마크업은 [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md)·[Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md) README 「마크업」 첫 코드 그대로다:
+
+`Page`:
+
+```html
+<!-- 상단 막대 사이트: 한 열 쪽 -->
+<header class="ui-top-nav">…</header>
+<main class="ui-page">
+  <header class="ui-page-header">…</header>
+  …덩어리 또는 절…
+</main>
+
+<!-- 앱 틀 사이트: 본문 안의 쪽. 여백은 앱 틀 본문이 준다 -->
+<main class="ui-app-shell__main">
+  <div class="ui-page" data-frame="read">
+    <header class="ui-page-header">…</header>
+    <div class="ui-page__body">…절…</div>
+    <aside class="ui-page__aside"><nav class="ui-toc ui-toc--sticky" data-ui="toc">…</nav></aside>
+  </div>
+</main>
+
+<!-- 띠 쪽 -->
+<main class="ui-page" data-frame="bands">
+  <section class="ui-band">…</section>
+  <section class="ui-band ui-band--subtle">…</section>
+</main>
+
+<!-- 왼쪽 탐색이 있는 문서 사이트 -->
+<header class="ui-top-nav ui-top-nav--full">…</header>
+<div class="ui-page-shell">
+  <nav class="ui-page-shell__nav" aria-label="문서 탐색"><div class="ui-sidebar">…</div></nav>
+  <main class="ui-page" data-frame="read">…</main>
+</div>
+```
+
+`Section`:
+
+```html
+<section class="ui-section" aria-labelledby="s-open">
+  <div class="ui-section__header">
+    <div class="ui-section__heading">
+      <p class="ui-section__eyebrow">이번 주</p>
+      <div class="ui-section__titleline">
+        <h2 class="ui-section__title" id="s-open">열린 항목</h2>
+        <span class="ui-section__count">3</span>
+      </div>
+      <p class="ui-section__desc">아직 끝나지 않은 일을 보여 줍니다.</p>
+    </div>
+    <div class="ui-section__actions">
+      <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">항목 추가</button>
+    </div>
+  </div>
+  …내용…
+</section>
+```
+
+- `class="ui-root"`를 앱 바깥 요소에 단다. `data-theme`은 `light`·`dark`이고, 없으면 시스템 설정을 따른다.
+- `data-density`는 `compact` · `regular` · `spacious`다. 사이트 하나에 밀도 하나다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
+- 견본 테마(`ink`(먹) · `forest`(숲) · `plum`(자두))를 쓰려면 `armatura.css` 뒤에 `https://yjun1806.github.io/armatura/themes/<id>.css`를 더 불러온다([테마](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/themes.md)).
+- 이 부품만 담은 최소 묶음은 저장소에서 `python3 scripts/build_dist.py --pick MultiSelect -o <폴더>`로 만든다. 이 부품이 쓰는 CSS 조각: `00-base.css`, `button.css`, `field.css`, `icon.css`, `listbox.css`, `multi-select.css`, `spinner.css`, `tag.css`, `zz-reduced-motion.css`. 전용 스크립트: `01-icons.js`, `03-listbox.js`, `multi-select.js`. 아이콘: `caret-down`, `check`, `plus`, `trash`, `warning-circle`, `x`.
+- 토큰은 CSS 변수로 읽는다: 토큰 이름 앞에 `--`를 붙여 `var(--space-16)`·`var(--border)`·`var(--text-2)`처럼 쓴다. 아래 역할 토큰 밖의 이름(`control-md` 같은 원시 크기, 색)의 값과 쓰임은 [토큰](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/tokens.md)에서 가는 기초 쪽 짝 문서의 토큰 표에 있다.
+- 화면을 조립하는 간격·여백·높이·글자는 밀도 역할 토큰 28개다: `gap-tight` · `gap-item` · `gap-group` · `gap-block` · `gap-section` · `gap-aside` · `page-pad-top` · `page-pad-bottom` · `page-gutter` · `band-pad` · `pad-box-block` · `pad-box-inline` · `pad-row-block` · `control-h` · `control-icon` · `control-h-row` · `row-h` · `copy-body` · `copy-prose` · `copy-lead` · `copy-cell` · `copy-card` · `heading-page` · `heading-section` · `heading-card` · `heading-prose-2` · `heading-prose-3` · `read-max`. 원시 간격(`space-*`)은 부품 안쪽 고정 치수에만 쓴다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
+- 배치 분류 부품: [Accordion](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Accordion.md), [AppShell](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AppShell.md), [AspectRatio](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AspectRatio.md), [Card](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Card.md), [Cluster](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Cluster.md), [Container](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Container.md), [Divider](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Divider.md), [FormLayout](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/FormLayout.md), [Frame](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Frame.md), [Grid](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Grid.md), [Lines](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Lines.md), [Link](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Link.md), [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md), [ScrollArea](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/ScrollArea.md), [Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md), [Stack](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Stack.md), [Table](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Table.md), [Tabs](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Tabs.md). 가로 줄은 `ui-cluster`, 세로 쌓기는 `ui-stack`, 칸 나누기는 `ui-grid`이고, 클래스와 변형은 각 짝 문서에 있다.
+- 아이콘(`<i class="ui-icon" data-icon="<이름>"></i>`)은 `armatura.js`가 svg 로 바꾼다. 스크립트를 빼면 아이콘이 비어 보인다. 쓸 수 있는 이름 117개: `archive` · `arrow-clockwise` · `arrow-counter-clockwise` · `arrow-down` · `arrow-left` · `arrow-right` · `arrow-u-up-left` · `arrow-u-up-right` · `arrow-up` · `article` · `bell` · `bounding-box` · `brackets-curly` · `calendar-blank` · `calendar-plus` · `calendar-x` · `cards` · `caret-down` · `caret-left` · `caret-right` · `caret-up` · `chart-bar` · `chat-circle` · `chat-text` · `check` · `check-circle` · `check-square` · `clock` · `clock-counter-clockwise` · `columns` · `compass` · `copy` · `corners-in` · `cube` · `cursor-click` · `dots-three` · `dots-three-vertical` · `download-simple` · `export` · `eye` · `eye-slash` · `file` · `file-text` · `folder` · `folder-open` · `funnel` · `gear` · `git-pull-request` · `globe-hemisphere-east` · `globe-simple` · `heart` · `house` · `image` · `info` · `layout` · `link-simple` · `list` · `list-bullets` · `lock-simple` · `magnifying-glass` · `magnifying-glass-minus` · `magnifying-glass-plus` · `map-pin` · `minus` · `moon` · `palette` · `paperclip` · `pause` · `pencil-simple` · `person-arms-spread` · `play` · `plus` · `puzzle-piece` · `question` · `quotes` · `receipt` · `rocket-launch` · `ruler` · `shapes` · `shield-check` · `shopping-bag` · `shopping-cart` · `sidebar-simple` · `sign-out` · `signpost` · `sort-ascending` · `sparkle` · `squares-four` · `stack` · `star` · `storefront` · `sun` · `swatches` · `table` · `text-aa` · `text-align-center` · `text-align-left` · `text-align-right` · `text-b` · `text-italic` · `text-underline` · `textbox` · `timer` · `trash` · `tray` · `truck` · `upload-simple` · `user` · `user-circle` · `users` · `wallet` · `warning` · `warning-circle` · `wave-sine` · `wifi-slash` · `x` · `x-circle`.
+
+## 언제 쓰나
+
+- 담당 팀·기술 스택처럼 후보가 많고 여러 개를 고를 때 쓴다.
+
+### 쓰지 않을 때
+
+- 하나만 고르면 `Combobox`, 후보 밖의 말을 받으면 `TagInput`이다.
+- 후보가 대여섯 개뿐이면 `Checkbox` 묶음이 더 낫다.
+
+## 마크업
+
+```html
+<div class="ui-field">
+  <label class="ui-field__label" for="skills">기술 스택</label>
+  <div class="ui-multi-select" data-ui="multi-select" data-name="skills" data-max-visible="3">
+    <div class="ui-multi-select__control">
+      <div class="ui-multi-select__tags">
+        <input class="ui-multi-select__input" id="skills" type="text" placeholder="기술을 검색합니다">
+      </div>
+    </div>
+    <select class="ui-multi-select__source" hidden multiple>
+      <option value="ts" selected>TypeScript</option>
+      <option value="py">Python</option>
+    </select>
+  </div>
+</div>
+```
+
+- 옵션 원천과 옵션 속성(`data-icon`·`data-meta`·`optgroup`)은 `Combobox`와 같다.
+- 고른 것마다 `data-name`으로 이름 붙은 숨은 `input`이 하나씩 생긴다.
+
+## 예시 묶음
+
+`preview.html`의 예시 묶음(`data-example`) 코드 그대로다. 하나만 보려면 `https://yjun1806.github.io/armatura/components/MultiSelect/preview.html?example=<이름>`을 연다.
+
+### 많이 고른 칸
+
+다섯 개를 골라 두었다. 칸을 벗어나면 「+2」로 줄어든다
+
+```html
+<div class="ui-field">
+  <label class="ui-field__label" for="ms-skill">기술 스택</label>
+  <div class="ui-multi-select" data-ui="multi-select" data-name="skills" data-max-visible="3" id="ms-skill-root">
+    <div class="ui-multi-select__control">
+      <div class="ui-multi-select__tags">
+        <input class="ui-multi-select__input" id="ms-skill" type="text" placeholder="기술을 검색합니다" aria-describedby="ms-skill-help">
+      </div>
+    </div>
+    <select class="ui-multi-select__source" hidden multiple>
+      <option value="typescript" data-meta="웹" selected>TypeScript</option>
+      <option value="javascript" data-meta="웹">JavaScript</option>
+      <option value="python" selected>Python</option>
+      <option value="go" selected>Go</option>
+      <option value="rust">Rust</option>
+      <option value="java">Java</option>
+      <option value="kotlin">Kotlin</option>
+      <option value="swift">Swift</option>
+      <option value="sql" selected>SQL</option>
+      <option value="graphql">GraphQL</option>
+      <option value="docker" data-meta="인프라" selected>Docker</option>
+      <option value="kubernetes" data-meta="인프라">Kubernetes</option>
+    </select>
+  </div>
+  <div class="ui-field__help" id="ms-skill-help">입력 칸이 비었을 때 Backspace로 마지막 태그를 지웁니다.</div>
+</div>
+```
+
+### 최대 개수
+
+최대 3개. 다 고르면 나머지는 꺼진다
+
+```html
+<div class="ui-field">
+  <label class="ui-field__label" for="ms-team">참여 팀</label>
+  <div class="ui-multi-select" data-ui="multi-select" data-name="teams" data-max="3" id="ms-team-root">
+    <div class="ui-multi-select__control">
+      <div class="ui-multi-select__tags">
+        <input class="ui-multi-select__input" id="ms-team" type="text" placeholder="팀을 고릅니다" aria-describedby="ms-team-help">
+      </div>
+    </div>
+    <select class="ui-multi-select__source" hidden multiple>
+      <option value="t0">디자인</option>
+      <option value="t1">프론트엔드</option>
+      <option value="t2">백엔드</option>
+      <option value="t3">데이터</option>
+      <option value="t4">제품</option>
+      <option value="t5">운영</option>
+      <option value="t6">보안</option>
+      <option value="t7">고객 지원</option>
+    </select>
+  </div>
+  <div class="ui-field__help" id="ms-team-help">최대 3개까지 고를 수 있습니다.</div>
+</div>
+```
+
+### 오류
+
+```html
+<div class="ui-field">
+  <label class="ui-field__label" for="ms-err">알림 받을 팀</label>
+  <div class="ui-multi-select" data-ui="multi-select" id="ms-err-root">
+    <div class="ui-multi-select__control">
+      <div class="ui-multi-select__tags">
+        <input class="ui-multi-select__input" id="ms-err" type="text" placeholder="팀을 고릅니다" aria-invalid="true" aria-describedby="ms-err-msg">
+      </div>
+    </div>
+    <select class="ui-multi-select__source" hidden multiple>
+      <option value="t0">디자인</option>
+      <option value="t1">프론트엔드</option>
+      <option value="t2">백엔드</option>
+      <option value="t3">데이터</option>
+      <option value="t4">제품</option>
+      <option value="t5">운영</option>
+      <option value="t6">보안</option>
+      <option value="t7">고객 지원</option>
+    </select>
+  </div>
+  <div class="ui-field__error" id="ms-err-msg"><i class="ui-icon" data-icon="warning-circle"></i><span>알림 받을 팀을 한 곳 이상 골라 주세요.</span></div>
+</div>
+```
+
+### 꺼짐 · 읽기 전용
+
+```html
+<div class="ui-stack ui-stack--16">
+  <div class="ui-field">
+    <label class="ui-field__label" for="ms-dis">참여 팀</label>
+    <div class="ui-multi-select" data-ui="multi-select" id="ms-dis-root">
+      <div class="ui-multi-select__control">
+        <div class="ui-multi-select__tags">
+          <input class="ui-multi-select__input" id="ms-dis" type="text" disabled placeholder="지금은 고를 수 없습니다">
+        </div>
+      </div>
+      <select class="ui-multi-select__source" hidden multiple>
+        <option value="t0" selected>디자인</option>
+        <option value="t1">프론트엔드</option>
+        <option value="t2" selected>백엔드</option>
+        <option value="t3">데이터</option>
+        <option value="t4">제품</option>
+        <option value="t5">운영</option>
+        <option value="t6">보안</option>
+        <option value="t7">고객 지원</option>
+      </select>
+    </div>
+  </div>
+  <div class="ui-field">
+    <label class="ui-field__label" for="ms-ro">참여 팀</label>
+    <div class="ui-multi-select" data-ui="multi-select" id="ms-ro-root">
+      <div class="ui-multi-select__control">
+        <div class="ui-multi-select__tags">
+          <input class="ui-multi-select__input" id="ms-ro" type="text" readonly>
+        </div>
+      </div>
+      <select class="ui-multi-select__source" hidden multiple>
+        <option value="t0">디자인</option>
+        <option value="t1" selected>프론트엔드</option>
+        <option value="t2">백엔드</option>
+        <option value="t3" selected>데이터</option>
+        <option value="t4">제품</option>
+        <option value="t5" selected>운영</option>
+        <option value="t6" selected>보안</option>
+        <option value="t7">고객 지원</option>
+      </select>
+    </div>
+  </div>
+</div>
+```
+
+## 소비자가 주는 것
+
+- 이름표와 `id`, 옵션 목록, 폼 이름(`data-name`).
+- 오류는 입력 칸에 `aria-invalid="true"`와 `ui-field__error` 문장. 꺼짐은 `disabled`, 읽기 전용은 `readonly`. 두 상태 모두 칸은 `control-disabled` 바탕이고, 칸 안 태그는 바탕을 지우지 않고 흰 면(`surface`)으로 띄운다.
+
+## 해야 할 것
+
+- 상한이 있으면 도움말에 숫자를 적는다.
+- 태그 글자는 짧게 둔다. 길면 줄임표로 잘린다.
+
+```html
+<div class="ui-field">
+  <label class="ui-field__label" for="dd-ms-a">기술 스택</label>
+  <div class="ui-multi-select" data-ui="multi-select" data-name="skills" data-max="3">
+    <div class="ui-multi-select__control">
+      <div class="ui-multi-select__tags">
+        <input class="ui-multi-select__input" id="dd-ms-a" type="text" placeholder="기술을 검색합니다">
+      </div>
+    </div>
+    <select class="ui-multi-select__source" hidden multiple>
+      <option value="ts" selected>TypeScript</option>
+      <option value="py" selected>Python</option>
+      <option value="go">Go</option>
+    </select>
+  </div>
+  <div class="ui-field__help">세 개까지 고를 수 있습니다.</div>
+</div>
+```
+
+## 하지 말 것
+
+- 선택 수가 한두 개로 정해져 있으면 쓰지 않는다.
+- 태그 안에 다른 동작 단추를 넣지 않는다. 태그에는 지우기 단추뿐이다.
+- 「+3」을 눌러서 펼치는 동작으로 만들지 않는다. 포커스가 들어오면 이미 펼쳐진다.
+
+```html
+<div class="ui-field">
+  <label class="ui-field__label" for="dd-ms-b">성별</label>
+  <div class="ui-multi-select" data-ui="multi-select" data-name="gender">
+    <div class="ui-multi-select__control">
+      <div class="ui-multi-select__tags">
+        <input class="ui-multi-select__input" id="dd-ms-b" type="text">
+      </div>
+    </div>
+    <select class="ui-multi-select__source" hidden multiple>
+      <option value="f" selected>여성</option>
+      <option value="m">남성</option>
+    </select>
+  </div>
+</div>
+```
+
+## 좁은 폭
+
+### 좁은 폭·손가락 화면
+
+- 손가락 화면(`pointer: coarse`)에서 기본 칸은 44px(밀도 역할 `control-h`), `--sm` 칸은 36px(`control-sm`)이다. 입력 글자는 16px 이상이라 iOS 가 포커스 때 화면을 확대하지 않는다(00-base.css).
+- 거르기 줄(`FilterBar`) 안에서는 칸 틀이 `control-sm` 높이와 13px(`body-sm`) 글자를 지킨다. 칸에서 나가 있을 때는 앞 몇 개만 보이고 나머지가 「+N」으로 줄어 한 줄이다.
+- 테두리는 `control-border`다. 보조 단추·칩·토글·+N과 같은 선이다. 옅은 회색이라 바탕과 3:1 이 되지 않는다. 칸 경계는 칸 바탕(`surface`)과 이름표가 함께 알린다(`docs/foundations/color.md` 「색 — 두 층」). 마우스를 올렸을 때 진해지는 테두리(`border-hover`)는 마우스가 있는 화면에만 생긴다.
+- 칸에서 나가면 앞 몇 개만 보이고 나머지는 「+3」으로 줄어든다. 390px 화면에서도 칸이 한 줄 높이를 지킨다.
+- 고대비 모드(`forced-colors: active`)에서는 포커스 윤곽을 시스템 강조색(`Highlight`)으로 그린다.
+
+## 접근성
+
+| 키 | 동작 |
+| --- | --- |
+| Backspace | Backspace는 입력 칸이 비었을 때 마지막 태그를 지운다. |
+
+이 부품 CSS가 읽는 색 토큰끼리의 쌍 4개를 두 테마에서 쟀다(원본 `scripts/check_contrast.py`와 같은 식). 기준 미달 0쌍. 여유가 가장 적은 쌍은 `text-3` / `surface-sunken`(밝음 5.12:1 · 어두움 6.98:1, 기준 4.5:1)이다.
+
+## 행동
+
+- 목록은 열어 둔 채 계속 고른다. 고르면 입력 칸이 비고, 고른 옵션에는 체크가 붙는다(`aria-selected`, `aria-multiselectable`).
+- 칸을 벗어나면 앞 `data-max-visible`개(기본 3)만 보이고 나머지는 「+3」으로 줄어든다. 포커스가 들어오면 모두 펼쳐진다.
+- Backspace는 입력 칸이 비었을 때 마지막 태그를 지운다. 태그의 ✕와 「모두 지우기」 단추로도 지운다.
+- `data-max`: 상한에 닿으면 안 고른 항목이 꺼진다.
+- `ui-multi-select:change`(`detail.values·options`)가 선택이 바뀔 때마다 나간다.
+- 명령형: `Armatura.multiSelect.setOptions·setValue(el, 값 배열)·getValue·open·close·clear`.
+- 키보드와 포커스는 `Combobox`와 같다. 고르고 나서도 활성 항목은 그 자리에 남는다.
+
+## 움직임
+
+목록은 `Menu`와 같다(열림 `duration-fast`·`scale-medium`, 닫힘 `duration-quick`·`scale-tiny`).
+
+## 관련
+
+- 관련 부품(README 글에 나온 차례): [Combobox](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Combobox.md), [TagInput](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/TagInput.md), [Checkbox](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Checkbox.md), [Menu](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Menu.md), [FilterBar](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/FilterBar.md)
+- 기초 규칙(이 부품이 읽는 토큰의 쪽): [간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md), [색](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/color.md), [접근성](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/accessibility.md)
+- 원칙: [원칙](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/principles.md) · 문구: [문구](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/content.md) · 패턴: [패턴](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/patterns.md)
+
+## 끝나면 확인할 것
+
+1. 콘솔 오류가 0개인지 본다.
+2. 아이콘 자리가 모두 그려졌는지 본다. 콘솔에서 `document.querySelectorAll('i.ui-icon[data-icon]').length`가 `0`이면 `armatura.js`가 모두 svg 로 바꿨다.
+3. `<html data-theme>`을 `light`와 `dark`로 바꿔 한 번씩 연다. 글자가 바탕에 묻히지 않는지 본다.
+4. 색을 Armatura 토큰(`var(--text)` 같은)으로만 칠했는지 본다. 토큰끼리의 대비는 원본 검사 `scripts/check_contrast.py`(글자 4.5:1, 선·큰 글자 3:1)를 통과한 값이다. 제품이 새 색을 더했으면 그 글자·바탕 쌍을 같은 기준으로 잰다.
+5. 창 폭을 390px로 줄여 연다. 콘솔에서 `document.documentElement.scrollWidth <= innerWidth`가 `true`여야 가로 넘침이 없다. 이 문서의 「좁은 폭」 절대로 배치가 바뀌는지 본다.
+6. 키보드 Tab 으로 조작 요소를 모두 지나가 본다. 포커스 윤곽(2px `focus-ring`)이 보이고, 글자 없는 단추에는 `aria-label`이 있어야 한다.
+7. 간격 규칙을 검사한다. 검사기는 `tokens.json`을 한 폴더 위에서 읽는다:
+
+   ```sh
+   mkdir -p .armatura-check/scripts
+   curl -fsSL -o .armatura-check/scripts/check_spacing.py https://yjun1806.github.io/armatura/scripts/check_spacing.py
+   curl -fsSL -o .armatura-check/tokens.json https://yjun1806.github.io/armatura/tokens.json
+   python3 .armatura-check/scripts/check_spacing.py --root <화면 폴더> --verbose
+   ```
+
+   나온 경고(원시 간격 `padding: 13px`, `data-density` 없음 등)를 고친다.
+8. 위 「접근성」 키 표의 키를 하나씩 눌러 같은 동작이 일어나는지 본다.
+9. 「하지 말 것」 목록을 한 줄씩 결과와 대조한다.
+
+브라우저나 웹을 쓸 수 없어 위 번호 가운데 돌리지 못한 것이 있으면, 그 대신 글로 대조한다. 쓴 `ui-` 클래스가 모두 이 문서나 관련 짝 문서에 나오는지, `style`과 `<style>`의 색·간격이 모두 `var(--…)`인지, 글자 없는 단추에 `aria-label`이 있는지 본다. 돌리지 못한 확인은 결과 보고에 적는다.

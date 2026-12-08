@@ -1,0 +1,42 @@
+---
+name: armatura
+description: Armatura 디자인 시스템으로 화면을 만들 때 쓴다. 문서 사이트 링크(https://yjun1806.github.io/armatura/… 또는 file://…/examples/sample-site/system/…)를 받았거나 「아르마 디자인으로」「Armatura로」「이 템플릿 스타일로」「이 컴포넌트 써서」 같은 요청이면, 링크를 에이전트용 짝 문서 주소로 바꿔 읽고 그대로 구현한다. Armatura 저장소 자체를 고치는 일에는 쓰지 않는다.
+---
+
+# Armatura로 화면 만들기
+
+설치는 이 폴더를 `~/.claude/skills/armatura`로 링크하는 한 줄이다: `ln -s <Armatura 저장소>/skills/armatura ~/.claude/skills/armatura`.
+
+문서 사이트 쪽은 스크립트로 그려서, HTML을 그대로 받으면 본문이 비어 있다. 쪽마다 짝을 이루는 에이전트용 마크다운(짝 문서)이 있고, 짝 문서 하나에 불러올 파일 · 마크업 · 해야 할 것과 하지 말 것 · 좁은 폭 · 접근성 · 끝나면 확인할 것이 다 있다.
+
+## 순서
+
+1. 받은 링크를 아래 표로 짝 문서 주소로 바꾼다.
+2. 짝 문서를 원문 그대로 받는다. `https://` 주소는 `curl -fsSL <주소>`로 받는다. `file://` 주소는 그 경로의 파일을 읽는다.
+3. 짝 문서를 끝까지 읽는다.
+4. 「불러올 파일」대로 `armatura.css`·`armatura.js`와 글꼴 두 줄을 넣는다.
+5. 「마크업」을 옮긴다. 템플릿이면 「이 템플릿 스타일로 만들기」 순서대로 「전체 마크업」에서 시작한다.
+6. 쓰는 부품마다 「관련」의 그 부품 짝 문서를 열어 「하지 말 것」을 지킨다.
+7. 「끝나면 확인할 것」을 돈다. 걸린 것을 고친 뒤 다시 돈다.
+
+<!-- agents.py: 주소 규칙 표. 손으로 고치지 않는다(examples/sample-site/system/agents.py 의 ADDRESS_RULES) -->
+| 받은 주소(문서 사이트) | 열 짝 문서 |
+| --- | --- |
+| `…/system/component.html?name=<이름>` (컴포넌트) | `…/system/agents/components/<이름>.md` |
+| `…/system/component.html?name=Template<이름>` (템플릿) | `…/system/agents/templates/<이름>.md` (앞의 `Template`을 뗀다) |
+| `…/system/foundations-<쪽>.html` (기초) | `…/system/agents/foundations/<쪽>.md` |
+| `…/system/samples.html?site=<폴더>` (샘플 사이트 설명) | `…/system/agents/samples/<폴더>.md` |
+| `…/system/<쪽>.html` (그 밖의 쪽) | `…/system/agents/<쪽>.md` |
+| `https://yjun1806.github.io/armatura/` · `…/system/` (첫 화면) | `…/system/agents/index.md` |
+
+`…/system/`은 `https://yjun1806.github.io/armatura/examples/sample-site/system/`이다. `file://…/examples/sample-site/system/`로 받은 주소도 같은 규칙으로 바꾸고, 같은 폴더의 `agents/` 파일을 연다. `#…` 절 주소와 `scenario`·`theme`·`example` 같은 다른 쿼리는 떼고 연다.
+<!-- /agents.py -->
+
+링크가 없으면 https://yjun1806.github.io/armatura/llms.txt 에서 가장 가까운 템플릿이나 컴포넌트의 짝 문서를 고른다.
+
+## 하지 말 것
+
+- 문서 사이트 HTML을 긁어 읽지 않는다. 짝 문서를 읽는다.
+- 요약해 돌려주는 가져오기 도구로 짝 문서를 읽지 않는다. 코드 블록이 줄어 마크업을 잘못 옮긴다.
+- 짝 문서에 없는 `ui-` 클래스를 지어내지 않는다.
+- 새 색·간격·글자 크기 값을 만들지 않는다. `var(--<토큰>)`만 쓴다.

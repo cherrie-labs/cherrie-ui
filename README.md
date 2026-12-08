@@ -46,6 +46,8 @@
 
 ## 에이전트에게 맡길 때
 
+문서 사이트 쪽 링크를 에이전트에게 주면 된다. 에이전트는 [`AGENTS.md`](AGENTS.md)의 순서대로 그 쪽의 짝 문서(에이전트용 마크다운)를 열고, 짝 문서 전체 목록은 [`llms.txt`](llms.txt)에 있다. 제품 저장소에서 계속 쓸 때는 아래 셋을 더 한다.
+
 1. [`USING.md`](USING.md) 「AI 도구에 붙여 넣기」의 안내문을 Claude Code·Codex 같은 도구에 붙여 넣는다.
 2. 그 도구가 [`dist/AGENTS.armatura.md`](dist/AGENTS.armatura.md)(규칙 요약 파일)를 제품 루트에 복사한다.
 3. 제품의 `AGENTS.md`(없으면 `CLAUDE.md`)가 그 파일을 가리키게 한다.

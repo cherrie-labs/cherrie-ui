@@ -1,0 +1,477 @@
+# FormLayout
+
+Armatura 컴포넌트(분류: 배치). 폼 칸을 쌓고 묶고 나란히 놓고, 아래 제출 줄과 오류 요약까지 한 틀로 다루는 배치 틀이다.
+
+- 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=FormLayout>
+- 원천: <https://yjun1806.github.io/armatura/components/FormLayout/README.md>, <https://yjun1806.github.io/armatura/components/FormLayout/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
+
+## 불러올 파일
+
+공개 주소는 저장소 `main`을 그대로 내보내므로 예고 없이 바뀐다. 시험에는 공개 주소를, 제품에는 내려받은 파일을 쓴다(`curl -fsSLO https://yjun1806.github.io/armatura/dist/armatura.css`, `curl -fsSLO https://yjun1806.github.io/armatura/dist/armatura.js` 또는 `git clone https://github.com/yjun1806/armatura.git`).
+
+| 무엇 | 공개 주소(시험용) | 복사 경로(Armatura 저장소 안) |
+| --- | --- | --- |
+| CSS(토큰 포함) | https://yjun1806.github.io/armatura/dist/armatura.css | `dist/armatura.css` |
+| 스크립트 | https://yjun1806.github.io/armatura/dist/armatura.js | `dist/armatura.js` |
+| 본문 글꼴 Pretendard | https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css | 없음(CDN) |
+| 코드 글꼴 IBM Plex Mono | https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap | 없음(CDN) |
+
+```html
+<!doctype html>
+<html lang="ko" data-theme="light" data-density="regular">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="armatura.css">
+</head>
+<body class="ui-root">
+  <main class="ui-page">
+    <header class="ui-page-header">
+      <div class="ui-page-header__row">
+        <h1 class="ui-page-header__title">쪽 제목</h1>
+        <div class="ui-page-header__actions"><!-- 쪽 동작 단추(있으면) --></div>
+      </div>
+      <p class="ui-page-header__desc">쪽 설명 한 줄</p>
+    </header>
+    <!-- 아래 「마크업」을 여기에 둔다. 절이 여럿이면 Section, 입력 칸 묶음은 FormLayout 으로 묶는다 -->
+  </main>
+  <script src="armatura.js"></script>
+</body>
+</html>
+```
+
+한 쪽 화면은 쪽 틀 `ui-page`(쪽 머리 `ui-page-header`)에 담는다. 쪽 틀과 절의 마크업은 [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md)·[Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md) README 「마크업」 첫 코드 그대로다:
+
+`Page`:
+
+```html
+<!-- 상단 막대 사이트: 한 열 쪽 -->
+<header class="ui-top-nav">…</header>
+<main class="ui-page">
+  <header class="ui-page-header">…</header>
+  …덩어리 또는 절…
+</main>
+
+<!-- 앱 틀 사이트: 본문 안의 쪽. 여백은 앱 틀 본문이 준다 -->
+<main class="ui-app-shell__main">
+  <div class="ui-page" data-frame="read">
+    <header class="ui-page-header">…</header>
+    <div class="ui-page__body">…절…</div>
+    <aside class="ui-page__aside"><nav class="ui-toc ui-toc--sticky" data-ui="toc">…</nav></aside>
+  </div>
+</main>
+
+<!-- 띠 쪽 -->
+<main class="ui-page" data-frame="bands">
+  <section class="ui-band">…</section>
+  <section class="ui-band ui-band--subtle">…</section>
+</main>
+
+<!-- 왼쪽 탐색이 있는 문서 사이트 -->
+<header class="ui-top-nav ui-top-nav--full">…</header>
+<div class="ui-page-shell">
+  <nav class="ui-page-shell__nav" aria-label="문서 탐색"><div class="ui-sidebar">…</div></nav>
+  <main class="ui-page" data-frame="read">…</main>
+</div>
+```
+
+`Section`:
+
+```html
+<section class="ui-section" aria-labelledby="s-open">
+  <div class="ui-section__header">
+    <div class="ui-section__heading">
+      <p class="ui-section__eyebrow">이번 주</p>
+      <div class="ui-section__titleline">
+        <h2 class="ui-section__title" id="s-open">열린 항목</h2>
+        <span class="ui-section__count">3</span>
+      </div>
+      <p class="ui-section__desc">아직 끝나지 않은 일을 보여 줍니다.</p>
+    </div>
+    <div class="ui-section__actions">
+      <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">항목 추가</button>
+    </div>
+  </div>
+  …내용…
+</section>
+```
+
+- `class="ui-root"`를 앱 바깥 요소에 단다. `data-theme`은 `light`·`dark`이고, 없으면 시스템 설정을 따른다.
+- `data-density`는 `compact` · `regular` · `spacious`다. 사이트 하나에 밀도 하나다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
+- 견본 테마(`ink`(먹) · `forest`(숲) · `plum`(자두))를 쓰려면 `armatura.css` 뒤에 `https://yjun1806.github.io/armatura/themes/<id>.css`를 더 불러온다([테마](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/themes.md)).
+- 이 부품만 담은 최소 묶음은 저장소에서 `python3 scripts/build_dist.py --pick FormLayout -o <폴더>`로 만든다. 이 부품이 쓰는 CSS 조각: `00-base.css`, `alert.css`, `bottom-sheet.css`, `button.css`, `card.css`, `check.css`, `context-menu.css`, `dialog.css`, `drawer.css`, `field.css`, `form-layout.css`, `icon.css`, `menu.css`, `mobile-nav.css`, `select.css`, `zz-reduced-motion.css`. 전용 스크립트: `01-icons.js`, `bottom-sheet.js`, `form-layout.js`, `select.js`. 아이콘: `caret-down`, `check`, `trash`, `warning-circle`, `x`.
+- 토큰은 CSS 변수로 읽는다: 토큰 이름 앞에 `--`를 붙여 `var(--space-16)`·`var(--border)`·`var(--text-2)`처럼 쓴다. 아래 역할 토큰 밖의 이름(`control-md` 같은 원시 크기, 색)의 값과 쓰임은 [토큰](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/tokens.md)에서 가는 기초 쪽 짝 문서의 토큰 표에 있다.
+- 화면을 조립하는 간격·여백·높이·글자는 밀도 역할 토큰 28개다: `gap-tight` · `gap-item` · `gap-group` · `gap-block` · `gap-section` · `gap-aside` · `page-pad-top` · `page-pad-bottom` · `page-gutter` · `band-pad` · `pad-box-block` · `pad-box-inline` · `pad-row-block` · `control-h` · `control-icon` · `control-h-row` · `row-h` · `copy-body` · `copy-prose` · `copy-lead` · `copy-cell` · `copy-card` · `heading-page` · `heading-section` · `heading-card` · `heading-prose-2` · `heading-prose-3` · `read-max`. 원시 간격(`space-*`)은 부품 안쪽 고정 치수에만 쓴다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
+- 배치 분류 부품: [Accordion](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Accordion.md), [AppShell](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AppShell.md), [AspectRatio](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AspectRatio.md), [Card](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Card.md), [Cluster](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Cluster.md), [Container](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Container.md), [Divider](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Divider.md), [FormLayout](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/FormLayout.md), [Frame](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Frame.md), [Grid](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Grid.md), [Lines](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Lines.md), [Link](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Link.md), [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md), [ScrollArea](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/ScrollArea.md), [Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md), [Stack](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Stack.md), [Table](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Table.md), [Tabs](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Tabs.md). 가로 줄은 `ui-cluster`, 세로 쌓기는 `ui-stack`, 칸 나누기는 `ui-grid`이고, 클래스와 변형은 각 짝 문서에 있다.
+- 아이콘(`<i class="ui-icon" data-icon="<이름>"></i>`)은 `armatura.js`가 svg 로 바꾼다. 스크립트를 빼면 아이콘이 비어 보인다. 쓸 수 있는 이름 117개: `archive` · `arrow-clockwise` · `arrow-counter-clockwise` · `arrow-down` · `arrow-left` · `arrow-right` · `arrow-u-up-left` · `arrow-u-up-right` · `arrow-up` · `article` · `bell` · `bounding-box` · `brackets-curly` · `calendar-blank` · `calendar-plus` · `calendar-x` · `cards` · `caret-down` · `caret-left` · `caret-right` · `caret-up` · `chart-bar` · `chat-circle` · `chat-text` · `check` · `check-circle` · `check-square` · `clock` · `clock-counter-clockwise` · `columns` · `compass` · `copy` · `corners-in` · `cube` · `cursor-click` · `dots-three` · `dots-three-vertical` · `download-simple` · `export` · `eye` · `eye-slash` · `file` · `file-text` · `folder` · `folder-open` · `funnel` · `gear` · `git-pull-request` · `globe-hemisphere-east` · `globe-simple` · `heart` · `house` · `image` · `info` · `layout` · `link-simple` · `list` · `list-bullets` · `lock-simple` · `magnifying-glass` · `magnifying-glass-minus` · `magnifying-glass-plus` · `map-pin` · `minus` · `moon` · `palette` · `paperclip` · `pause` · `pencil-simple` · `person-arms-spread` · `play` · `plus` · `puzzle-piece` · `question` · `quotes` · `receipt` · `rocket-launch` · `ruler` · `shapes` · `shield-check` · `shopping-bag` · `shopping-cart` · `sidebar-simple` · `sign-out` · `signpost` · `sort-ascending` · `sparkle` · `squares-four` · `stack` · `star` · `storefront` · `sun` · `swatches` · `table` · `text-aa` · `text-align-center` · `text-align-left` · `text-align-right` · `text-b` · `text-italic` · `text-underline` · `textbox` · `timer` · `trash` · `tray` · `truck` · `upload-simple` · `user` · `user-circle` · `users` · `wallet` · `warning` · `warning-circle` · `wave-sine` · `wifi-slash` · `x` · `x-circle`.
+
+## 언제 쓰나
+
+- `ui-field`·`ui-input`·`ui-select`·`ui-check` 같은 칸을 여럿 담는 폼에 쓴다.
+
+### 쓰지 않을 때
+
+- 칸 하나만 있는 검색 상자 같은 곳에는 쓰지 않는다.
+
+## 마크업
+
+```html
+<form class="ui-form-layout" data-ui="form-layout" novalidate>
+  <div class="ui-alert ui-alert--danger ui-form-layout__summary" role="alert" tabindex="-1" hidden>
+    <i class="ui-icon" data-icon="warning-circle"></i>
+    <div class="ui-alert__body">
+      <div class="ui-alert__title">입력을 확인해 주세요</div>
+      <ul class="ui-form-layout__errors"></ul>
+    </div>
+  </div>
+  <fieldset class="ui-form-layout__group">
+    <legend class="ui-form-layout__legend">기본 정보</legend>
+    <p class="ui-form-layout__desc">다른 멤버에게 보입니다.</p>
+    <div class="ui-field">…</div>
+    <div class="ui-form-layout__row"><div class="ui-field">…</div><div class="ui-field">…</div></div>
+  </fieldset>
+  <div class="ui-form-layout__actions">
+    <button type="reset" class="ui-btn ui-btn--text">취소</button>
+    <button type="submit" class="ui-btn ui-btn--primary">저장</button>
+  </div>
+</form>
+```
+
+- 기본은 세로 쌓기다. `ui-form-layout--horizontal`은 라벨을 왼쪽 두 열로 놓고, 폼 상자가 600px 미만이면 세로로 접힌다. 라벨 폭은 `--_label`(200px)이다.
+- `__row`는 두 칸 나란히(`__row--3`은 세 칸), 폼 상자가 480px 미만이면 한 칸씩이다.
+- `__group`은 fieldset 묶음이다. 제목 `__legend`, 설명 `__desc`.
+- `__actions`는 오른쪽 정렬이고 480px 미만에서는 상자 단추가 폭을 나눠 가진다. 글자 단추(`ui-btn--text`, 「취소」)는 늘지 않고 글자 폭 그대로 시작선에 서며, 남은 폭은 옆 상자 단추가 채운다.
+
+## 예시 묶음
+
+`preview.html`의 예시 묶음(`data-example`) 코드 그대로다. 하나만 보려면 `https://yjun1806.github.io/armatura/components/FormLayout/preview.html?example=<이름>`을 연다.
+
+### 세로 쌓기
+
+「저장」을 눌러 보면 오류 요약이 뜨고, 요약의 링크가 해당 칸으로 이동한다
+
+```html
+<div class="ui-card">
+  <form class="ui-form-layout" data-ui="form-layout" id="fl-form" novalidate aria-label="프로필 편집">
+    <div class="ui-alert ui-alert--danger ui-form-layout__summary" role="alert" tabindex="-1" hidden>
+      <i class="ui-icon" data-icon="warning-circle"></i>
+      <div class="ui-alert__body">
+        <div class="ui-alert__title">입력을 확인해 주세요</div>
+        <ul class="ui-form-layout__errors"></ul>
+      </div>
+    </div>
+    <fieldset class="ui-form-layout__group">
+      <legend class="ui-form-layout__legend">기본 정보</legend>
+      <p class="ui-form-layout__desc">이름과 이메일은 다른 멤버에게 보입니다.</p>
+      <div class="ui-field">
+        <label class="ui-field__label" for="fl-name">이름</label>
+        <input class="ui-input" id="fl-name" name="name" type="text" autocomplete="name" required aria-describedby="fl-name-e">
+        <div class="ui-field__error" id="fl-name-e" hidden><i class="ui-icon" data-icon="warning-circle"></i><span>이름을 입력해 주세요.</span></div>
+      </div>
+      <div class="ui-field">
+        <label class="ui-field__label" for="fl-mail">이메일</label>
+        <input class="ui-input" id="fl-mail" name="mail" type="email" autocomplete="email" placeholder="name@example.com" required aria-describedby="fl-mail-h fl-mail-e">
+        <div class="ui-field__help" id="fl-mail-h">로그인과 알림에 쓰입니다.</div>
+        <div class="ui-field__error" id="fl-mail-e" hidden><i class="ui-icon" data-icon="warning-circle"></i><span>올바른 이메일 주소를 입력해 주세요.</span></div>
+      </div>
+      <div class="ui-form-layout__row">
+        <div class="ui-field">
+          <label class="ui-field__label" for="fl-role">역할</label>
+          <div class="ui-select-wrap">
+            <select class="ui-select" id="fl-role">
+              <option>편집자</option>
+              <option>관리자</option>
+              <option>보기 전용</option>
+            </select>
+            <i class="ui-icon" data-icon="caret-down"></i>
+          </div>
+        </div>
+        <div class="ui-field">
+          <label class="ui-field__label" for="fl-tz">시간대</label>
+          <div class="ui-select-wrap">
+            <select class="ui-select" id="fl-tz">
+              <option>서울 (UTC+9)</option>
+              <option>도쿄 (UTC+9)</option>
+              <option>런던 (UTC+0)</option>
+            </select>
+            <i class="ui-icon" data-icon="caret-down"></i>
+          </div>
+        </div>
+      </div>
+    </fieldset>
+    <fieldset class="ui-form-layout__group">
+      <legend class="ui-form-layout__legend">알림</legend>
+      <p class="ui-form-layout__desc">받을 알림을 고릅니다.</p>
+      <label class="ui-check">
+        <input type="checkbox" checked>
+        <span class="ui-check__box">
+          <svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          <svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </span>
+        <span>댓글이 달리면 알림</span>
+      </label>
+      <label class="ui-check">
+        <input type="checkbox">
+        <span class="ui-check__box">
+          <svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          <svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </span>
+        <span>주간 요약 메일</span>
+      </label>
+    </fieldset>
+    <div class="ui-form-layout__actions">
+      <button type="reset" class="ui-btn ui-btn--text">취소</button>
+      <button type="submit" class="ui-btn ui-btn--primary">저장</button>
+    </div>
+    <p id="fl-ok" role="status" hidden>저장했습니다.</p>
+  </form>
+</div>
+```
+
+### 라벨 왼쪽 두 열
+
+아래 상자의 오른쪽 아래 모서리를 끌어 폭을 줄이면 600px 미만에서 세로로 접힌다
+
+```html
+<div class="ui-card">
+  <form class="ui-form-layout ui-form-layout--horizontal" aria-label="조직 설정">
+    <div class="ui-field">
+      <label class="ui-field__label" for="fh-org">조직 이름</label>
+      <input class="ui-input" id="fh-org" value="디자인팀">
+      <div class="ui-field__help">멤버 모두에게 보입니다.</div>
+    </div>
+    <div class="ui-field">
+      <label class="ui-field__label" for="fh-url">주소</label>
+      <input class="ui-input" id="fh-url" placeholder="design-team">
+      <div class="ui-field__help">영문 소문자와 숫자, 하이픈만 쓸 수 있습니다.</div>
+    </div>
+    <div class="ui-field">
+      <label class="ui-field__label" for="fh-lang">언어</label>
+      <div class="ui-select-wrap">
+        <select class="ui-select" id="fh-lang">
+          <option>한국어</option>
+          <option>English</option>
+        </select>
+        <i class="ui-icon" data-icon="caret-down"></i>
+      </div>
+    </div>
+    <div class="ui-form-layout__actions">
+      <button type="button" class="ui-btn ui-btn--text">취소</button>
+      <button type="button" class="ui-btn ui-btn--primary">저장</button>
+    </div>
+  </form>
+</div>
+```
+
+### 밀도 세 단계
+
+묶음 사이(gap-section)·칸 사이(gap-block)·이름표와 칸 사이(gap-tight)·입력 칸 높이(control-h)가 함께 바뀐다
+
+```html
+<div class="ui-stack ui-stack--32">
+  <section data-density="compact" aria-label="폼 compact">
+    <form class="ui-form-layout" aria-label="프로필 편집 (compact)" onsubmit="return false">
+      <fieldset class="ui-form-layout__group">
+        <legend class="ui-form-layout__legend">기본 정보</legend>
+        <p class="ui-form-layout__desc">이름과 이메일은 다른 멤버에게 보입니다.</p>
+        <div class="ui-field">
+          <label class="ui-field__label" for="dn-name-compact">이름</label>
+          <input class="ui-input" id="dn-name-compact" type="text" autocomplete="off">
+        </div>
+        <div class="ui-field">
+          <label class="ui-field__label" for="dn-mail-compact">이메일</label>
+          <input class="ui-input" id="dn-mail-compact" type="email" autocomplete="off" placeholder="name@example.com" aria-describedby="dn-mail-h-compact">
+          <div class="ui-field__help" id="dn-mail-h-compact">로그인과 알림에 쓰입니다.</div>
+        </div>
+      </fieldset>
+      <fieldset class="ui-form-layout__group">
+        <legend class="ui-form-layout__legend">권한</legend>
+        <p class="ui-form-layout__desc">이 멤버가 할 수 있는 일을 정합니다.</p>
+        <div class="ui-field">
+          <label class="ui-field__label" for="dn-role-compact">역할</label>
+          <div class="ui-select-wrap">
+            <select class="ui-select" id="dn-role-compact">
+              <option>편집자</option>
+              <option>관리자</option>
+              <option>보기 전용</option>
+            </select>
+            <i class="ui-icon" data-icon="caret-down"></i>
+          </div>
+        </div>
+      </fieldset>
+      <div class="ui-form-layout__actions">
+        <button type="reset" class="ui-btn ui-btn--text">취소</button>
+        <button type="submit" class="ui-btn ui-btn--primary">저장</button>
+      </div>
+    </form>
+  </section>
+  <section data-density="regular" aria-label="폼 regular">
+    <form class="ui-form-layout" aria-label="프로필 편집 (regular)" onsubmit="return false">
+      <fieldset class="ui-form-layout__group">
+        <legend class="ui-form-layout__legend">기본 정보</legend>
+        <p class="ui-form-layout__desc">이름과 이메일은 다른 멤버에게 보입니다.</p>
+        <div class="ui-field">
+          <label class="ui-field__label" for="dn-name-regular">이름</label>
+          <input class="ui-input" id="dn-name-regular" type="text" autocomplete="off">
+        </div>
+        <div class="ui-field">
+          <label class="ui-field__label" for="dn-mail-regular">이메일</label>
+          <input class="ui-input" id="dn-mail-regular" type="email" autocomplete="off" placeholder="name@example.com" aria-describedby="dn-mail-h-regular">
+          <div class="ui-field__help" id="dn-mail-h-regular">로그인과 알림에 쓰입니다.</div>
+        </div>
+      </fieldset>
+      <fieldset class="ui-form-layout__group">
+        <legend class="ui-form-layout__legend">권한</legend>
+        <p class="ui-form-layout__desc">이 멤버가 할 수 있는 일을 정합니다.</p>
+        <div class="ui-field">
+          <label class="ui-field__label" for="dn-role-regular">역할</label>
+          <div class="ui-select-wrap">
+            <select class="ui-select" id="dn-role-regular">
+              <option>편집자</option>
+              <option>관리자</option>
+              <option>보기 전용</option>
+            </select>
+            <i class="ui-icon" data-icon="caret-down"></i>
+          </div>
+        </div>
+      </fieldset>
+      <div class="ui-form-layout__actions">
+        <button type="reset" class="ui-btn ui-btn--text">취소</button>
+        <button type="submit" class="ui-btn ui-btn--primary">저장</button>
+      </div>
+    </form>
+  </section>
+  <section data-density="spacious" aria-label="폼 spacious">
+    <form class="ui-form-layout" aria-label="프로필 편집 (spacious)" onsubmit="return false">
+      <fieldset class="ui-form-layout__group">
+        <legend class="ui-form-layout__legend">기본 정보</legend>
+        <p class="ui-form-layout__desc">이름과 이메일은 다른 멤버에게 보입니다.</p>
+        <div class="ui-field">
+          <label class="ui-field__label" for="dn-name-spacious">이름</label>
+          <input class="ui-input" id="dn-name-spacious" type="text" autocomplete="off">
+        </div>
+        <div class="ui-field">
+          <label class="ui-field__label" for="dn-mail-spacious">이메일</label>
+          <input class="ui-input" id="dn-mail-spacious" type="email" autocomplete="off" placeholder="name@example.com" aria-describedby="dn-mail-h-spacious">
+          <div class="ui-field__help" id="dn-mail-h-spacious">로그인과 알림에 쓰입니다.</div>
+        </div>
+      </fieldset>
+      <fieldset class="ui-form-layout__group">
+        <legend class="ui-form-layout__legend">권한</legend>
+        <p class="ui-form-layout__desc">이 멤버가 할 수 있는 일을 정합니다.</p>
+        <div class="ui-field">
+          <label class="ui-field__label" for="dn-role-spacious">역할</label>
+          <div class="ui-select-wrap">
+            <select class="ui-select" id="dn-role-spacious">
+              <option>편집자</option>
+              <option>관리자</option>
+              <option>보기 전용</option>
+            </select>
+            <i class="ui-icon" data-icon="caret-down"></i>
+          </div>
+        </div>
+      </fieldset>
+      <div class="ui-form-layout__actions">
+        <button type="reset" class="ui-btn ui-btn--text">취소</button>
+        <button type="submit" class="ui-btn ui-btn--primary">저장</button>
+      </div>
+    </form>
+  </section>
+</div>
+```
+
+## 소비자가 주는 것
+
+- 칸, 검증 규칙, 오류 문구. 칸마다 `aria-invalid`와 `ui-field__error`는 소비자가 건다.
+
+## 해야 할 것
+
+- 오류 요약은 제출 뒤 한 번에 모아 보이고, 각 칸 아래에도 같은 문구를 남긴다.
+- 요약의 문구는 무엇이 잘못됐고 어떻게 고치는지 한 문장이다.
+- 요약은 칸이 화면에 놓인 순서(문서 순서)다. `showSummary`가 넘겨받은 목록을 칸의 문서 위치로 다시 줄 세운다. 손으로 요약을 짜도 같은 순서로 둔다. 쪽 검사 「오류 요약 순서」(경고)가 링크가 가리키는 칸의 순서를 잰다.
+- 칸 아래 오류 문장은 그 칸의 도움말을 되풀이하지 않는다. 도움말이 「이 번호로 문자를 보냅니다」면 오류는 「전화번호를 입력해 주세요. 예: 02-123-4567」처럼 고칠 꼴을 말한다.
+
+```html
+<div class="ui-stack ui-stack--12" style="inline-size: min(100%, 280px)">
+  <div class="ui-alert ui-alert--danger" role="alert">
+    <i class="ui-icon" data-icon="warning-circle"></i>
+    <div class="ui-alert__body">
+      <div class="ui-alert__title">입력을 확인해 주세요</div>
+      <ul class="ui-form-layout__errors"><li><a href="#dd-fl-a">이메일을 name@example.com 처럼 입력해 주세요.</a></li></ul>
+    </div>
+  </div>
+  <div class="ui-field">
+    <label class="ui-field__label" for="dd-fl-a">이메일</label>
+    <input class="ui-input" id="dd-fl-a" type="email" value="name@" aria-invalid="true">
+    <div class="ui-field__error"><i class="ui-icon" data-icon="warning-circle"></i><span>이메일을 name@example.com 처럼 입력해 주세요.</span></div>
+  </div>
+</div>
+```
+
+## 하지 말 것
+
+- 제출 줄에 「확인」「예」 같은 단추 글자를 쓰지 않는다.
+- 칸 사이 간격을 칸마다 margin으로 주지 않는다.
+
+```html
+<div class="ui-form-layout__actions">
+  <button type="reset" class="ui-btn ui-btn--text">아니요</button>
+  <button type="submit" class="ui-btn ui-btn--primary">확인</button>
+</div>
+```
+
+## 좁은 폭
+
+README에 좁은 폭 절이 없다. 공통 규칙은 [레이아웃](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/layout.md)와 [간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)를 따른다. 390px에서 가로 넘침이 없어야 한다.
+
+## 접근성
+
+| 키 | 동작 |
+| --- | --- |
+| Tab | 요약은 `tabindex="-1"`이라 포커스 링을 그리지 않는다(낭독기가 읽기 시작할 자리일 뿐 Tab으로 닿는 자리가 아니다). |
+
+이 부품 CSS가 읽는 색 토큰끼리의 쌍 4개를 두 테마에서 쟀다(원본 `scripts/check_contrast.py`와 같은 식). 기준 미달 0쌍. 여유가 가장 적은 쌍은 `danger-text` / `bg`(밝음 6.6:1 · 어두움 11.27:1, 기준 4.5:1)이다.
+
+## 행동
+
+- `data-ui="form-layout"`이 오류 요약의 링크(`<a href="#칸id">`)를 누르면 그 칸으로 스크롤하고 포커스를 둔다.
+- `Armatura.formLayout.showSummary(form, [{ id, message }])`가 요약을 채우고 보이고 포커스를 요약으로 옮긴다. 요약은 `tabindex="-1"`이라 포커스 링을 그리지 않는다(낭독기가 읽기 시작할 자리일 뿐 Tab으로 닿는 자리가 아니다). `hideSummary(form)`으로 숨긴다. `focusField(id)`도 있다.
+
+## 움직임
+
+없다. 요약이 나타나는 것은 상태 바뀜이라 움직이지 않는다.
+
+## 따라오는 제출 줄
+
+화면보다 긴 폼은 `ui-form-layout__actions--sticky`를 더해 제출 줄이 화면 아래에 붙어 따라오게 한다. 바탕은 `bg`로 칠해 아래 내용이 비치지 않는다. 줄 위 24px은 바탕색으로 흐려져, 밑으로 지나가는 제목이나 칸이 위쪽 선에 잘린 것처럼 보이지 않는다.
+
+## 관련
+
+- 기초 규칙(이 부품이 읽는 토큰의 쪽): [간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md), [레이아웃](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/layout.md), [글자](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/type.md), [모서리](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/radius.md), [색](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/color.md), [접근성](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/accessibility.md)
+- 원칙: [원칙](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/principles.md) · 문구: [문구](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/content.md) · 패턴: [패턴](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/patterns.md)
+
+## 끝나면 확인할 것
+
+1. 콘솔 오류가 0개인지 본다.
+2. 아이콘 자리가 모두 그려졌는지 본다. 콘솔에서 `document.querySelectorAll('i.ui-icon[data-icon]').length`가 `0`이면 `armatura.js`가 모두 svg 로 바꿨다.
+3. `<html data-theme>`을 `light`와 `dark`로 바꿔 한 번씩 연다. 글자가 바탕에 묻히지 않는지 본다.
+4. 색을 Armatura 토큰(`var(--text)` 같은)으로만 칠했는지 본다. 토큰끼리의 대비는 원본 검사 `scripts/check_contrast.py`(글자 4.5:1, 선·큰 글자 3:1)를 통과한 값이다. 제품이 새 색을 더했으면 그 글자·바탕 쌍을 같은 기준으로 잰다.
+5. 창 폭을 390px로 줄여 연다. 콘솔에서 `document.documentElement.scrollWidth <= innerWidth`가 `true`여야 가로 넘침이 없다. 이 문서의 「좁은 폭」 절대로 배치가 바뀌는지 본다.
+6. 키보드 Tab 으로 조작 요소를 모두 지나가 본다. 포커스 윤곽(2px `focus-ring`)이 보이고, 글자 없는 단추에는 `aria-label`이 있어야 한다.
+7. 간격 규칙을 검사한다. 검사기는 `tokens.json`을 한 폴더 위에서 읽는다:
+
+   ```sh
+   mkdir -p .armatura-check/scripts
+   curl -fsSL -o .armatura-check/scripts/check_spacing.py https://yjun1806.github.io/armatura/scripts/check_spacing.py
+   curl -fsSL -o .armatura-check/tokens.json https://yjun1806.github.io/armatura/tokens.json
+   python3 .armatura-check/scripts/check_spacing.py --root <화면 폴더> --verbose
+   ```
+
+   나온 경고(원시 간격 `padding: 13px`, `data-density` 없음 등)를 고친다.
+8. 위 「접근성」 키 표의 키를 하나씩 눌러 같은 동작이 일어나는지 본다.
+9. 「하지 말 것」 목록을 한 줄씩 결과와 대조한다.
+
+브라우저나 웹을 쓸 수 없어 위 번호 가운데 돌리지 못한 것이 있으면, 그 대신 글로 대조한다. 쓴 `ui-` 클래스가 모두 이 문서나 관련 짝 문서에 나오는지, `style`과 `<style>`의 색·간격이 모두 `var(--…)`인지, 글자 없는 단추에 `aria-label`이 있는지 본다. 돌리지 못한 확인은 결과 보고에 적는다.

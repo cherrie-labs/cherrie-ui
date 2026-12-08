@@ -1,0 +1,362 @@
+# BottomSheet
+
+Armatura 컴포넌트(분류: 겹침). 휴대폰 아래에서 올라오는 시트이며, 손잡이로 높이 단계를 바꾸고 끌어 내려 닫는다.
+
+- 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=BottomSheet>
+- 원천: <https://yjun1806.github.io/armatura/components/BottomSheet/README.md>, <https://yjun1806.github.io/armatura/components/BottomSheet/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
+
+## 불러올 파일
+
+공개 주소는 저장소 `main`을 그대로 내보내므로 예고 없이 바뀐다. 시험에는 공개 주소를, 제품에는 내려받은 파일을 쓴다(`curl -fsSLO https://yjun1806.github.io/armatura/dist/armatura.css`, `curl -fsSLO https://yjun1806.github.io/armatura/dist/armatura.js` 또는 `git clone https://github.com/yjun1806/armatura.git`).
+
+| 무엇 | 공개 주소(시험용) | 복사 경로(Armatura 저장소 안) |
+| --- | --- | --- |
+| CSS(토큰 포함) | https://yjun1806.github.io/armatura/dist/armatura.css | `dist/armatura.css` |
+| 스크립트 | https://yjun1806.github.io/armatura/dist/armatura.js | `dist/armatura.js` |
+| 본문 글꼴 Pretendard | https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css | 없음(CDN) |
+| 코드 글꼴 IBM Plex Mono | https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap | 없음(CDN) |
+
+```html
+<!doctype html>
+<html lang="ko" data-theme="light" data-density="regular">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="armatura.css">
+</head>
+<body class="ui-root">
+  <main class="ui-page">
+    <header class="ui-page-header">
+      <div class="ui-page-header__row">
+        <h1 class="ui-page-header__title">쪽 제목</h1>
+        <div class="ui-page-header__actions"><!-- 쪽 동작 단추(있으면) --></div>
+      </div>
+      <p class="ui-page-header__desc">쪽 설명 한 줄</p>
+    </header>
+    <!-- 아래 「마크업」을 여기에 둔다. 절이 여럿이면 Section, 입력 칸 묶음은 FormLayout 으로 묶는다 -->
+  </main>
+  <script src="armatura.js"></script>
+</body>
+</html>
+```
+
+한 쪽 화면은 쪽 틀 `ui-page`(쪽 머리 `ui-page-header`)에 담는다. 쪽 틀과 절의 마크업은 [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md)·[Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md) README 「마크업」 첫 코드 그대로다:
+
+`Page`:
+
+```html
+<!-- 상단 막대 사이트: 한 열 쪽 -->
+<header class="ui-top-nav">…</header>
+<main class="ui-page">
+  <header class="ui-page-header">…</header>
+  …덩어리 또는 절…
+</main>
+
+<!-- 앱 틀 사이트: 본문 안의 쪽. 여백은 앱 틀 본문이 준다 -->
+<main class="ui-app-shell__main">
+  <div class="ui-page" data-frame="read">
+    <header class="ui-page-header">…</header>
+    <div class="ui-page__body">…절…</div>
+    <aside class="ui-page__aside"><nav class="ui-toc ui-toc--sticky" data-ui="toc">…</nav></aside>
+  </div>
+</main>
+
+<!-- 띠 쪽 -->
+<main class="ui-page" data-frame="bands">
+  <section class="ui-band">…</section>
+  <section class="ui-band ui-band--subtle">…</section>
+</main>
+
+<!-- 왼쪽 탐색이 있는 문서 사이트 -->
+<header class="ui-top-nav ui-top-nav--full">…</header>
+<div class="ui-page-shell">
+  <nav class="ui-page-shell__nav" aria-label="문서 탐색"><div class="ui-sidebar">…</div></nav>
+  <main class="ui-page" data-frame="read">…</main>
+</div>
+```
+
+`Section`:
+
+```html
+<section class="ui-section" aria-labelledby="s-open">
+  <div class="ui-section__header">
+    <div class="ui-section__heading">
+      <p class="ui-section__eyebrow">이번 주</p>
+      <div class="ui-section__titleline">
+        <h2 class="ui-section__title" id="s-open">열린 항목</h2>
+        <span class="ui-section__count">3</span>
+      </div>
+      <p class="ui-section__desc">아직 끝나지 않은 일을 보여 줍니다.</p>
+    </div>
+    <div class="ui-section__actions">
+      <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">항목 추가</button>
+    </div>
+  </div>
+  …내용…
+</section>
+```
+
+- `class="ui-root"`를 앱 바깥 요소에 단다. `data-theme`은 `light`·`dark`이고, 없으면 시스템 설정을 따른다.
+- `data-density`는 `compact` · `regular` · `spacious`다. 사이트 하나에 밀도 하나다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
+- 견본 테마(`ink`(먹) · `forest`(숲) · `plum`(자두))를 쓰려면 `armatura.css` 뒤에 `https://yjun1806.github.io/armatura/themes/<id>.css`를 더 불러온다([테마](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/themes.md)).
+- 이 부품만 담은 최소 묶음은 저장소에서 `python3 scripts/build_dist.py --pick BottomSheet -o <폴더>`로 만든다. 이 부품이 쓰는 CSS 조각: `00-base.css`, `avatar.css`, `bottom-sheet.css`, `button.css`, `check.css`, `icon.css`, `list.css`, `zz-reduced-motion.css`. 전용 스크립트: `02-format.js`, `bottom-sheet.js`. 아이콘: `export`, `x`.
+- 토큰은 CSS 변수로 읽는다: 토큰 이름 앞에 `--`를 붙여 `var(--space-16)`·`var(--border)`·`var(--text-2)`처럼 쓴다. 아래 역할 토큰 밖의 이름(`control-md` 같은 원시 크기, 색)의 값과 쓰임은 [토큰](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/tokens.md)에서 가는 기초 쪽 짝 문서의 토큰 표에 있다.
+- 화면을 조립하는 간격·여백·높이·글자는 밀도 역할 토큰 28개다: `gap-tight` · `gap-item` · `gap-group` · `gap-block` · `gap-section` · `gap-aside` · `page-pad-top` · `page-pad-bottom` · `page-gutter` · `band-pad` · `pad-box-block` · `pad-box-inline` · `pad-row-block` · `control-h` · `control-icon` · `control-h-row` · `row-h` · `copy-body` · `copy-prose` · `copy-lead` · `copy-cell` · `copy-card` · `heading-page` · `heading-section` · `heading-card` · `heading-prose-2` · `heading-prose-3` · `read-max`. 원시 간격(`space-*`)은 부품 안쪽 고정 치수에만 쓴다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
+- 배치 분류 부품: [Accordion](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Accordion.md), [AppShell](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AppShell.md), [AspectRatio](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AspectRatio.md), [Card](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Card.md), [Cluster](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Cluster.md), [Container](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Container.md), [Divider](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Divider.md), [FormLayout](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/FormLayout.md), [Frame](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Frame.md), [Grid](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Grid.md), [Lines](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Lines.md), [Link](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Link.md), [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md), [ScrollArea](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/ScrollArea.md), [Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md), [Stack](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Stack.md), [Table](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Table.md), [Tabs](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Tabs.md). 가로 줄은 `ui-cluster`, 세로 쌓기는 `ui-stack`, 칸 나누기는 `ui-grid`이고, 클래스와 변형은 각 짝 문서에 있다.
+- 아이콘(`<i class="ui-icon" data-icon="<이름>"></i>`)은 `armatura.js`가 svg 로 바꾼다. 스크립트를 빼면 아이콘이 비어 보인다. 쓸 수 있는 이름 117개: `archive` · `arrow-clockwise` · `arrow-counter-clockwise` · `arrow-down` · `arrow-left` · `arrow-right` · `arrow-u-up-left` · `arrow-u-up-right` · `arrow-up` · `article` · `bell` · `bounding-box` · `brackets-curly` · `calendar-blank` · `calendar-plus` · `calendar-x` · `cards` · `caret-down` · `caret-left` · `caret-right` · `caret-up` · `chart-bar` · `chat-circle` · `chat-text` · `check` · `check-circle` · `check-square` · `clock` · `clock-counter-clockwise` · `columns` · `compass` · `copy` · `corners-in` · `cube` · `cursor-click` · `dots-three` · `dots-three-vertical` · `download-simple` · `export` · `eye` · `eye-slash` · `file` · `file-text` · `folder` · `folder-open` · `funnel` · `gear` · `git-pull-request` · `globe-hemisphere-east` · `globe-simple` · `heart` · `house` · `image` · `info` · `layout` · `link-simple` · `list` · `list-bullets` · `lock-simple` · `magnifying-glass` · `magnifying-glass-minus` · `magnifying-glass-plus` · `map-pin` · `minus` · `moon` · `palette` · `paperclip` · `pause` · `pencil-simple` · `person-arms-spread` · `play` · `plus` · `puzzle-piece` · `question` · `quotes` · `receipt` · `rocket-launch` · `ruler` · `shapes` · `shield-check` · `shopping-bag` · `shopping-cart` · `sidebar-simple` · `sign-out` · `signpost` · `sort-ascending` · `sparkle` · `squares-four` · `stack` · `star` · `storefront` · `sun` · `swatches` · `table` · `text-aa` · `text-align-center` · `text-align-left` · `text-align-right` · `text-b` · `text-italic` · `text-underline` · `textbox` · `timer` · `trash` · `tray` · `truck` · `upload-simple` · `user` · `user-circle` · `users` · `wallet` · `warning` · `warning-circle` · `wave-sine` · `wifi-slash` · `x` · `x-circle`.
+
+## 언제 쓰나
+
+- 휴대폰에서 공유·선택·필터처럼 짧은 작업을 화면 위에 올릴 때 쓴다.
+
+### 쓰지 않을 때
+
+- `Drawer`의 아래 변형과의 차이: Drawer는 고정 높이의 패널이다. BottomSheet는 손잡이를 끌어 절반(`half`)과 거의 전체(`full`) 사이를 오가고, 끌어 내려 닫을 수 있다. 끌기가 필요 없으면 Drawer가 가볍다.
+- 한 번 확인하는 질문은 `Dialog`다.
+
+## 마크업
+
+```html
+<button class="ui-btn ui-btn--primary" data-ui-open="sheet">공유하기</button>
+<dialog class="ui-bottom-sheet" id="sheet" data-ui="bottom-sheet" data-snap="half" aria-labelledby="sheet-t">
+  <section class="ui-bottom-sheet__panel">
+    <button class="ui-bottom-sheet__grabber"></button>
+    <div class="ui-bottom-sheet__head"><h2 class="ui-bottom-sheet__title" id="sheet-t">공유하기</h2>
+      <button class="ui-bottom-sheet__close" aria-label="닫기" data-ui-close><i class="ui-icon" data-icon="x"></i></button></div>
+    <div class="ui-bottom-sheet__body">…</div>
+  </section>
+</dialog>
+```
+
+- `ui-bottom-sheet--adaptive`를 달면 폭 768px(`bp-md`) 이상에서 가운데 Dialog처럼 보이고 끌기와 손잡이가 사라진다.
+- 동작 단추는 본문 안에 둔다. 절반 높이에서는 시트 아래쪽이 화면 밖에 걸쳐 있다.
+
+## 예시 묶음
+
+`preview.html`의 예시 묶음(`data-example`) 코드 그대로다. 하나만 보려면 `https://yjun1806.github.io/armatura/components/BottomSheet/preview.html?example=<이름>`을 연다.
+
+### 반 높이 시트
+
+data-snap="half" 로 화면 반 높이에서 열린다. 손잡이를 끌어 올리면 전체, 내리면 닫힌다
+
+```html
+<button type="button" class="ui-btn ui-btn--primary" data-ui-open="share"><i class="ui-icon" data-icon="export"></i>공유하기</button>
+<dialog class="ui-bottom-sheet" id="share" data-ui="bottom-sheet" data-snap="half" aria-labelledby="share-title">
+  <section class="ui-bottom-sheet__panel">
+    <button type="button" class="ui-bottom-sheet__grabber"></button>
+    <div class="ui-bottom-sheet__head">
+      <h2 class="ui-bottom-sheet__title" id="share-title">공유하기</h2>
+      <button type="button" class="ui-bottom-sheet__close" aria-label="닫기" data-ui-close><i class="ui-icon" data-icon="x"></i></button>
+    </div>
+    <div class="ui-bottom-sheet__body">
+      <ul class="ui-list" id="share-list">
+        <li>
+          <button type="button" class="ui-list__row"><span class="ui-list__leading"><span class="ui-avatar ui-avatar--sm" aria-hidden="true">링</span></span><span class="ui-list__body"><span class="ui-list__title">링크 복사</span></span></button>
+        </li>
+        <li>
+          <button type="button" class="ui-list__row"><span class="ui-list__leading"><span class="ui-avatar ui-avatar--sm" aria-hidden="true">메</span></span><span class="ui-list__body"><span class="ui-list__title">메일</span></span></button>
+        </li>
+        <li>
+          <button type="button" class="ui-list__row"><span class="ui-list__leading"><span class="ui-avatar ui-avatar--sm" aria-hidden="true">메</span></span><span class="ui-list__body"><span class="ui-list__title">메시지</span></span></button>
+        </li>
+        <li>
+          <button type="button" class="ui-list__row"><span class="ui-list__leading"><span class="ui-avatar ui-avatar--sm" aria-hidden="true">메</span></span><span class="ui-list__body"><span class="ui-list__title">메모</span></span></button>
+        </li>
+        <li>
+          <button type="button" class="ui-list__row"><span class="ui-list__leading"><span class="ui-avatar ui-avatar--sm" aria-hidden="true">캘</span></span><span class="ui-list__body"><span class="ui-list__title">캘린더</span></span></button>
+        </li>
+        <li>
+          <button type="button" class="ui-list__row"><span class="ui-list__leading"><span class="ui-avatar ui-avatar--sm" aria-hidden="true">파</span></span><span class="ui-list__body"><span class="ui-list__title">파일로 저장</span></span></button>
+        </li>
+        <li>
+          <button type="button" class="ui-list__row"><span class="ui-list__leading"><span class="ui-avatar ui-avatar--sm" aria-hidden="true">인</span></span><span class="ui-list__body"><span class="ui-list__title">인쇄</span></span></button>
+        </li>
+        <li>
+          <button type="button" class="ui-list__row"><span class="ui-list__leading"><span class="ui-avatar ui-avatar--sm" aria-hidden="true">이</span></span><span class="ui-list__body"><span class="ui-list__title">이지원</span></span></button>
+        </li>
+        <li>
+          <button type="button" class="ui-list__row"><span class="ui-list__leading"><span class="ui-avatar ui-avatar--sm" aria-hidden="true">박</span></span><span class="ui-list__body"><span class="ui-list__title">박서준</span></span></button>
+        </li>
+        <li>
+          <button type="button" class="ui-list__row"><span class="ui-list__leading"><span class="ui-avatar ui-avatar--sm" aria-hidden="true">김</span></span><span class="ui-list__body"><span class="ui-list__title">김하늘</span></span></button>
+        </li>
+        <li>
+          <button type="button" class="ui-list__row"><span class="ui-list__leading"><span class="ui-avatar ui-avatar--sm" aria-hidden="true">최</span></span><span class="ui-list__body"><span class="ui-list__title">최민재</span></span></button>
+        </li>
+        <li>
+          <button type="button" class="ui-list__row"><span class="ui-list__leading"><span class="ui-avatar ui-avatar--sm" aria-hidden="true">정</span></span><span class="ui-list__body"><span class="ui-list__title">정유진</span></span></button>
+        </li>
+        <li>
+          <button type="button" class="ui-list__row"><span class="ui-list__leading"><span class="ui-avatar ui-avatar--sm" aria-hidden="true">한</span></span><span class="ui-list__body"><span class="ui-list__title">한도윤</span></span></button>
+        </li>
+        <li>
+          <button type="button" class="ui-list__row"><span class="ui-list__leading"><span class="ui-avatar ui-avatar--sm" aria-hidden="true">오</span></span><span class="ui-list__body"><span class="ui-list__title">오세아</span></span></button>
+        </li>
+        <li>
+          <button type="button" class="ui-list__row"><span class="ui-list__leading"><span class="ui-avatar ui-avatar--sm" aria-hidden="true">강</span></span><span class="ui-list__body"><span class="ui-list__title">강태양</span></span></button>
+        </li>
+        <li>
+          <button type="button" class="ui-list__row"><span class="ui-list__leading"><span class="ui-avatar ui-avatar--sm" aria-hidden="true">윤</span></span><span class="ui-list__body"><span class="ui-list__title">윤서아</span></span></button>
+        </li>
+        <li>
+          <button type="button" class="ui-list__row"><span class="ui-list__leading"><span class="ui-avatar ui-avatar--sm" aria-hidden="true">임</span></span><span class="ui-list__body"><span class="ui-list__title">임주원</span></span></button>
+        </li>
+        <li>
+          <button type="button" class="ui-list__row"><span class="ui-list__leading"><span class="ui-avatar ui-avatar--sm" aria-hidden="true">송</span></span><span class="ui-list__body"><span class="ui-list__title">송지호</span></span></button>
+        </li>
+        <li>
+          <button type="button" class="ui-list__row"><span class="ui-list__leading"><span class="ui-avatar ui-avatar--sm" aria-hidden="true">문</span></span><span class="ui-list__body"><span class="ui-list__title">문채원</span></span></button>
+        </li>
+        <li>
+          <button type="button" class="ui-list__row"><span class="ui-list__leading"><span class="ui-avatar ui-avatar--sm" aria-hidden="true">배</span></span><span class="ui-list__body"><span class="ui-list__title">배현우</span></span></button>
+        </li>
+      </ul>
+    </div>
+  </section>
+</dialog>
+```
+
+### 넓은 화면은 가운데 상자
+
+--adaptive 는 768px 이상에서 가운데 상자로 열린다
+
+```html
+<button type="button" class="ui-btn ui-btn--secondary" data-ui-open="view">보기 설정</button>
+<dialog class="ui-bottom-sheet ui-bottom-sheet--adaptive" id="view" data-ui="bottom-sheet" data-snap="half" aria-labelledby="view-title">
+  <section class="ui-bottom-sheet__panel">
+    <button type="button" class="ui-bottom-sheet__grabber"></button>
+    <div class="ui-bottom-sheet__head">
+      <h2 class="ui-bottom-sheet__title" id="view-title">보기 설정</h2>
+      <button type="button" class="ui-bottom-sheet__close" aria-label="닫기" data-ui-close><i class="ui-icon" data-icon="x"></i></button>
+    </div>
+    <div class="ui-bottom-sheet__body">
+      <div class="ui-stack ui-stack--12">
+        <label class="ui-check">
+          <input type="checkbox" checked>
+          <span class="ui-check__box">
+            <svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+          <span>완료한 항목 보이기</span>
+        </label>
+        <label class="ui-check">
+          <input type="checkbox">
+          <span class="ui-check__box">
+            <svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+          <span>담당자 이름 보이기</span>
+        </label>
+        <button type="button" class="ui-btn ui-btn--primary" data-ui-close>적용</button>
+      </div>
+    </div>
+  </section>
+</dialog>
+```
+
+## 소비자가 주는 것
+
+제목과 본문, 시작 단계.
+
+## 해야 할 것
+
+- 끌기를 못 하는 사용자를 위해 닫기 단추를 둔다.
+- 긴 목록은 본문에서 스크롤되게 둔다.
+
+```html
+<section class="ui-bottom-sheet__panel" aria-label="공유하기">
+  <div class="ui-bottom-sheet__head">
+    <h2 class="ui-bottom-sheet__title">공유하기</h2>
+    <button type="button" class="ui-bottom-sheet__close" aria-label="닫기"><i class="ui-icon" data-icon="x"></i></button>
+  </div>
+  <div class="ui-bottom-sheet__body">링크 복사 · 메일 · 메시지</div>
+</section>
+```
+
+## 하지 말 것
+
+- 시트 위에 시트를 쌓지 않는다.
+- 본문 안 가로 스크롤 영역을 `data-no-drag` 없이 두지 않는다. 시트 끌기와 겹친다.
+
+```html
+<div class="ui-stack ui-stack--8">
+  <section class="ui-bottom-sheet__panel" aria-label="공유하기">
+    <div class="ui-bottom-sheet__head"><h2 class="ui-bottom-sheet__title">공유하기</h2></div>
+  </section>
+  <section class="ui-bottom-sheet__panel" aria-label="받는 사람 고르기">
+    <div class="ui-bottom-sheet__head"><h2 class="ui-bottom-sheet__title">받는 사람 고르기</h2></div>
+  </section>
+</div>
+```
+
+## 좁은 폭
+
+### 좁은 폭과 넘침
+
+- 합계·주 동작처럼 늘 보여야 하는 것은 패널의 마지막 자식 `ui-bottom-sheet__foot`에 둔다. 본문(`__body`)만 스크롤하고 바닥은 고정된다. 바닥은 위 구분선, 안쪽 여백 16px, 화면 아래 안전 영역 여백을 갖고, 안의 단추는 높이 `control-lg`(48px)다. 시트가 화면 밖에 걸친 만큼(`--_y`)은 바닥이 아래 여백으로 맡아 단추가 화면 안에 보인다.
+
+  ```html
+  <section class="ui-bottom-sheet__panel" aria-labelledby="t">
+    <button class="ui-bottom-sheet__grabber" aria-label="시트 높이 바꾸기"></button>
+    <div class="ui-bottom-sheet__head">…</div>
+    <div class="ui-bottom-sheet__body ui-stack ui-stack--24">옵션·수량…</div>
+    <div class="ui-bottom-sheet__foot">
+      <div class="ui-cluster">합계 <strong>32,000원</strong></div>
+      <button class="ui-btn ui-btn--primary ui-btn--block">장바구니에 담기</button>
+    </div>
+  </section>
+  ```
+- 본문에 `ui-stack`을 같이 붙여도 자식이 눌리지 않는다(Stack 의 자식은 줄어들지 않는다). 넘치면 본문이 스크롤한다.
+
+## 접근성
+
+| 키 | 동작 |
+| --- | --- |
+| ↑ · ↓ | 손잡이를 누르거나 ↑↓를 누르면 바뀌고 `ui-bottom-sheet:snap`이 올라온다. |
+| Esc | 막을 누르거나 Esc로 닫는다(`data-dismissible="false"`면 닫히지 않는다). |
+
+이 부품 CSS가 읽는 색 토큰끼리의 쌍 6개를 두 테마에서 쟀다(원본 `scripts/check_contrast.py`와 같은 식). 기준 미달 0쌍. 여유가 가장 적은 쌍은 `text-2` / `surface-hover`(밝음 9.67:1 · 어두움 7.98:1, 기준 4.5:1)이다.
+
+## 행동
+
+- 단계는 `data-snap="half|full"`. 손잡이를 누르거나 ↑↓를 누르면 바뀌고 `ui-bottom-sheet:snap`이 올라온다.
+- 손잡이·머리를 끌 수 있다(pointer 이벤트). 끌기 중에는 transition이 꺼진다. 놓을 때 자리와 속도(200ms 뒤 예상 자리)로 전체·절반·닫힘 중 가까운 곳을 고른다. 전체에서는 한 번 내려서 곧바로 닫히지 않는다.
+- 본문이 맨 위(`scrollTop` 0)일 때만 본문에서 시작한 끌기가 시트를 움직인다. 아래로 끌면 시트가 내려가고, 절반일 때 위로 끌면 전체가 된다. 스크롤이 내려가 있으면 본문이 스크롤된다.
+- 막을 누르거나 Esc로 닫는다(`data-dismissible="false"`면 닫히지 않는다). 시트는 `<dialog>`이고 `showModal()`로 열려 뒤 문서는 브라우저가 비활성으로 두며, 닫으면 연 요소로 포커스가 돌아온다. 이름(`aria-labelledby`)은 `<dialog>`에 단다. 본문에 조작 요소가 없어 패널(`__panel`) 자체가 포커스를 받을 때는 윤곽을 그리지 않는다. 아래 여백은 `env(safe-area-inset-bottom)`을 더한다.
+- 명령형: `Armatura.bottomSheet.open(el)`, `close(el)`, `snap(el, "full")`.
+
+## 움직임
+
+열림은 `duration-slow`, 아래에서 올라오며 `blur-small`, `ease-smooth-out`. 닫힘은 `duration-medium`. 단계 전환은 `duration-medium`이다. `--adaptive`의 데스크톱 모양은 Dialog와 같다(열림 `duration-fast`·`scale-large`, 닫힘 `duration-quick`).
+
+## 관련
+
+- 관련 부품(README 글에 나온 차례): [Drawer](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Drawer.md), [Dialog](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Dialog.md), [Stack](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Stack.md)
+- 기초 규칙(이 부품이 읽는 토큰의 쪽): [간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md), [레이아웃](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/layout.md), [그림자](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/shadow.md), [글자](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/type.md), [모서리](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/radius.md), [색](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/color.md), [움직임](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/motion.md), [접근성](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/accessibility.md)
+- 원칙: [원칙](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/principles.md) · 문구: [문구](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/content.md) · 패턴: [패턴](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/patterns.md)
+
+## 끝나면 확인할 것
+
+1. 콘솔 오류가 0개인지 본다.
+2. 아이콘 자리가 모두 그려졌는지 본다. 콘솔에서 `document.querySelectorAll('i.ui-icon[data-icon]').length`가 `0`이면 `armatura.js`가 모두 svg 로 바꿨다.
+3. `<html data-theme>`을 `light`와 `dark`로 바꿔 한 번씩 연다. 글자가 바탕에 묻히지 않는지 본다.
+4. 색을 Armatura 토큰(`var(--text)` 같은)으로만 칠했는지 본다. 토큰끼리의 대비는 원본 검사 `scripts/check_contrast.py`(글자 4.5:1, 선·큰 글자 3:1)를 통과한 값이다. 제품이 새 색을 더했으면 그 글자·바탕 쌍을 같은 기준으로 잰다.
+5. 창 폭을 390px로 줄여 연다. 콘솔에서 `document.documentElement.scrollWidth <= innerWidth`가 `true`여야 가로 넘침이 없다. 이 문서의 「좁은 폭」 절대로 배치가 바뀌는지 본다.
+6. 키보드 Tab 으로 조작 요소를 모두 지나가 본다. 포커스 윤곽(2px `focus-ring`)이 보이고, 글자 없는 단추에는 `aria-label`이 있어야 한다.
+7. 간격 규칙을 검사한다. 검사기는 `tokens.json`을 한 폴더 위에서 읽는다:
+
+   ```sh
+   mkdir -p .armatura-check/scripts
+   curl -fsSL -o .armatura-check/scripts/check_spacing.py https://yjun1806.github.io/armatura/scripts/check_spacing.py
+   curl -fsSL -o .armatura-check/tokens.json https://yjun1806.github.io/armatura/tokens.json
+   python3 .armatura-check/scripts/check_spacing.py --root <화면 폴더> --verbose
+   ```
+
+   나온 경고(원시 간격 `padding: 13px`, `data-density` 없음 등)를 고친다.
+8. 위 「접근성」 키 표의 키를 하나씩 눌러 같은 동작이 일어나는지 본다.
+9. 「하지 말 것」 목록을 한 줄씩 결과와 대조한다.
+
+브라우저나 웹을 쓸 수 없어 위 번호 가운데 돌리지 못한 것이 있으면, 그 대신 글로 대조한다. 쓴 `ui-` 클래스가 모두 이 문서나 관련 짝 문서에 나오는지, `style`과 `<style>`의 색·간격이 모두 `var(--…)`인지, 글자 없는 단추에 `aria-label`이 있는지 본다. 돌리지 못한 확인은 결과 보고에 적는다.

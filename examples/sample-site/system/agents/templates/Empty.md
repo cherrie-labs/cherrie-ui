@@ -1,0 +1,333 @@
+# Empty
+
+Armatura 템플릿(화면 견본, 분류: 상태 화면, 밀도: `regular`). 처음 쓰는 사람이 데이터 없는 화면을 만났을 때 보이는 첫 사용 화면 견본이다. 빈 상태와 시작 체크리스트를 함께 둔다.
+
+- 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=TemplateEmpty>
+- 원천: <https://yjun1806.github.io/armatura/components/TemplateEmpty/README.md>, <https://yjun1806.github.io/armatura/components/TemplateEmpty/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
+
+## 이 템플릿 스타일로 만들기
+
+1. 아래 「전체 마크업」을 새 HTML 파일로 저장한다. Armatura 두 줄(`armatura.css`·`armatura.js`)은 공개 주소로 넣어 두었다.
+2. 제품이면 두 줄의 주소를 내려받은 `armatura.css`·`armatura.js` 경로로 바꾼다(「불러올 파일」).
+3. 바깥 틀은 그대로 둔다. 이 견본의 배치 부품은 [AppShell](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AppShell.md), [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md), [Grid](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Grid.md), [Link](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Link.md), [Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md), [Stack](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Stack.md)이다.
+4. 「화면 순서」의 자리마다 글과 데이터를 제품 것으로 바꿔 끼운다. 본문 글, 표·목록 행, `<script>` 안 데이터 배열이 바꿀 자리다.
+5. 클래스 이름, `data-*`·`aria-*` 속성 이름과 키워드 값(`data-ui="…"`, `aria-expanded` 등), `<style>`의 배치 규칙은 바꾸지 않는다. 사람이 읽는 속성 값(`aria-label`, 오류 문구 `data-error-*`)은 제품 글로 바꾼다. 새 자리가 필요하면 아래 부품의 짝 문서에서 마크업을 옮긴다.
+6. 쓰인 부품: [SidebarNav](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/SidebarNav.md), [Icon](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Icon.md), [Button](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Button.md), [Avatar](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Avatar.md), [EmptyState](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/EmptyState.md), [Progress](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Progress.md), [List](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/List.md), [Checkbox](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Checkbox.md), [Drawer](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Drawer.md), [Toast](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Toast.md). 부품마다 짝 문서의 「하지 말 것」을 지킨다.
+7. 「바꿔 쓸 때 지킬 것」과 「하지 말 것」을 지킨다.
+8. 「끝나면 확인할 것」을 돈다.
+
+## 불러올 파일
+
+공개 주소는 저장소 `main`을 그대로 내보내므로 예고 없이 바뀐다. 시험에는 공개 주소를, 제품에는 내려받은 파일을 쓴다(`curl -fsSLO https://yjun1806.github.io/armatura/dist/armatura.css`, `curl -fsSLO https://yjun1806.github.io/armatura/dist/armatura.js` 또는 `git clone https://github.com/yjun1806/armatura.git`).
+
+| 무엇 | 공개 주소(시험용) | 복사 경로(Armatura 저장소 안) |
+| --- | --- | --- |
+| CSS(토큰 포함) | https://yjun1806.github.io/armatura/dist/armatura.css | `dist/armatura.css` |
+| 스크립트 | https://yjun1806.github.io/armatura/dist/armatura.js | `dist/armatura.js` |
+| 본문 글꼴 Pretendard | https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css | 없음(CDN) |
+| 코드 글꼴 IBM Plex Mono | https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap | 없음(CDN) |
+
+- `class="ui-root"`를 앱 바깥 요소에 단다. `data-theme`은 `light`·`dark`이고, 없으면 시스템 설정을 따른다.
+- `data-density`는 `compact` · `regular` · `spacious`다. 사이트 하나에 밀도 하나다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
+- 견본 테마(`ink`(먹) · `forest`(숲) · `plum`(자두))를 쓰려면 `armatura.css` 뒤에 `https://yjun1806.github.io/armatura/themes/<id>.css`를 더 불러온다([테마](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/themes.md)).
+- 토큰은 CSS 변수로 읽는다: 토큰 이름 앞에 `--`를 붙여 `var(--space-16)`·`var(--border)`·`var(--text-2)`처럼 쓴다. 아래 역할 토큰 밖의 이름(`control-md` 같은 원시 크기, 색)의 값과 쓰임은 [토큰](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/tokens.md)에서 가는 기초 쪽 짝 문서의 토큰 표에 있다.
+- 화면을 조립하는 간격·여백·높이·글자는 밀도 역할 토큰 28개다: `gap-tight` · `gap-item` · `gap-group` · `gap-block` · `gap-section` · `gap-aside` · `page-pad-top` · `page-pad-bottom` · `page-gutter` · `band-pad` · `pad-box-block` · `pad-box-inline` · `pad-row-block` · `control-h` · `control-icon` · `control-h-row` · `row-h` · `copy-body` · `copy-prose` · `copy-lead` · `copy-cell` · `copy-card` · `heading-page` · `heading-section` · `heading-card` · `heading-prose-2` · `heading-prose-3` · `read-max`. 원시 간격(`space-*`)은 부품 안쪽 고정 치수에만 쓴다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
+- 배치 분류 부품: [Accordion](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Accordion.md), [AppShell](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AppShell.md), [AspectRatio](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AspectRatio.md), [Card](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Card.md), [Cluster](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Cluster.md), [Container](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Container.md), [Divider](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Divider.md), [FormLayout](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/FormLayout.md), [Frame](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Frame.md), [Grid](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Grid.md), [Lines](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Lines.md), [Link](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Link.md), [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md), [ScrollArea](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/ScrollArea.md), [Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md), [Stack](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Stack.md), [Table](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Table.md), [Tabs](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Tabs.md). 가로 줄은 `ui-cluster`, 세로 쌓기는 `ui-stack`, 칸 나누기는 `ui-grid`이고, 클래스와 변형은 각 짝 문서에 있다.
+- 아이콘(`<i class="ui-icon" data-icon="<이름>"></i>`)은 `armatura.js`가 svg 로 바꾼다. 스크립트를 빼면 아이콘이 비어 보인다. 쓸 수 있는 이름 117개: `archive` · `arrow-clockwise` · `arrow-counter-clockwise` · `arrow-down` · `arrow-left` · `arrow-right` · `arrow-u-up-left` · `arrow-u-up-right` · `arrow-up` · `article` · `bell` · `bounding-box` · `brackets-curly` · `calendar-blank` · `calendar-plus` · `calendar-x` · `cards` · `caret-down` · `caret-left` · `caret-right` · `caret-up` · `chart-bar` · `chat-circle` · `chat-text` · `check` · `check-circle` · `check-square` · `clock` · `clock-counter-clockwise` · `columns` · `compass` · `copy` · `corners-in` · `cube` · `cursor-click` · `dots-three` · `dots-three-vertical` · `download-simple` · `export` · `eye` · `eye-slash` · `file` · `file-text` · `folder` · `folder-open` · `funnel` · `gear` · `git-pull-request` · `globe-hemisphere-east` · `globe-simple` · `heart` · `house` · `image` · `info` · `layout` · `link-simple` · `list` · `list-bullets` · `lock-simple` · `magnifying-glass` · `magnifying-glass-minus` · `magnifying-glass-plus` · `map-pin` · `minus` · `moon` · `palette` · `paperclip` · `pause` · `pencil-simple` · `person-arms-spread` · `play` · `plus` · `puzzle-piece` · `question` · `quotes` · `receipt` · `rocket-launch` · `ruler` · `shapes` · `shield-check` · `shopping-bag` · `shopping-cart` · `sidebar-simple` · `sign-out` · `signpost` · `sort-ascending` · `sparkle` · `squares-four` · `stack` · `star` · `storefront` · `sun` · `swatches` · `table` · `text-aa` · `text-align-center` · `text-align-left` · `text-align-right` · `text-b` · `text-italic` · `text-underline` · `textbox` · `timer` · `trash` · `tray` · `truck` · `upload-simple` · `user` · `user-circle` · `users` · `wallet` · `warning` · `warning-circle` · `wave-sine` · `wifi-slash` · `x` · `x-circle`.
+
+## 푸는 문제
+
+- 「아직 없습니다」만 말하면 사용자는 다음에 무엇을 할지 모른다. 빈 상태가 주 동작(새 프로젝트)을 주고, 옆의 체크리스트가 시작까지의 단계를 보인다.
+- 체크리스트는 세 단계 안팎이고, 진행 막대와 「2 / 3」이 같은 값을 보인다.
+
+## 쓰는 컴포넌트
+
+`AppShell` · `Page`(쪽 틀) · `SidebarNav` · `Grid`(자동 열) · `EmptyState` · `Section` · `Progress` · `Checkbox`(설명 달린 형) · `List` · `Link` · `Toast`.
+
+## 행동
+
+- 체크 상자가 바뀔 때마다 완료 개수를 세어 막대의 `aria-valuenow`와 `--_v`, 값 글자, 건수를 한 함수에서 함께 갱신한다. 숫자를 손으로 적지 않는다.
+- 세 단계를 모두 마치면 성공 토스트가 한 번 뜬다. 다시 하나를 풀었다가 마치면 또 뜬다.
+- 도움말 링크 셋은 시작 가이드·도움말 문서(바깥 링크 ↗)·지원팀 문의다.
+
+## 바꿔 쓸 때 지킬 것
+
+- 빈 상태 문구는 무엇이 비었는지와 첫 동작을 쓴다(`copy.md`의 빈 상태 틀).
+- 체크리스트 항목은 동사로 끝나는 한 줄과 보조 설명 한 줄이다. 항목은 다섯을 넘기지 않는다.
+- 체크는 사용자가 누르는 것이 아니라 시스템이 실제 완료를 감지해 채우는 것이 좋다. 이 견본은 시연이라 눌러서 바꾼다.
+- 체크리스트를 끝낸 뒤에는 화면에서 치운다. 영구히 남기지 않는다.
+
+## 해야 할 것
+
+README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/principles.md)와 규칙 요약 <https://yjun1806.github.io/armatura/dist/AGENTS.armatura.md>를 따른다.
+
+## 하지 말 것
+
+- 빈 상태에 일러스트와 긴 설명을 채우지 않는다.
+- 진행 막대에 지어낸 숫자를 쓰지 않는다. 단계 수에서 센 값만 쓴다.
+
+## 좁은 폭
+
+### 반응형
+
+- 본문은 쪽 틀(`ui-page`)이라 덩어리 사이가 `gap-section`이다. 그 안의 `ui-grid--auto`(`--_min: 320px`, 열 사이 `gap-section`)가 본문 폭에 맞춰 두 열 또는 한 열이 된다. 화면 폭이 아니라 본문 폭 기준이라 사이드바가 있어도 맞다.
+- 한 열이 되면 빈 상태가 위, 체크리스트가 아래다. 주 동작이 먼저 보인다.
+- 빈 상태는 옆 체크리스트와 같이 왼쪽 정렬이다(`.pv-start`). 가운데 정렬 빈 상태는 홀로 선 화면에서만 쓴다. 옆 칸이 왼쪽 정렬인데 빈 상태만 가운데면 시작선이 세 갈래가 된다. 도움말 링크 줄은 빈 상태 동작 아래에 둔다.
+
+## 접근성
+
+부품마다의 키와 낭독 규칙은 각 부품 짝 문서의 「접근성」에 있다. 공통 규칙은 [접근성](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/accessibility.md).
+
+## 쓰인 부품의 하지 말 것
+
+부품마다 README 「하지 말 것」 항목의 첫 문장이다. 전문과 예시는 그 부품의 짝 문서에 있다.
+
+### AppShell
+
+- 본문 말고 `body`가 스크롤하게 하지 않는다.
+- 서랍 안 사이드바에 데스크톱과 다른 항목을 두지 않는다.
+
+### Page
+
+- 쪽 머리 1번 자리에 경로와 분류 라벨을 함께 두지 않는다.
+- 제품 CSS로 쪽 틀의 여백이나 `--page-gutter`·`--page-pad-*`를 다시 선언하지 않는다.
+- `read` 묶음을 가운데에 놓지 않는다.
+- 옆 칸으로 튀어나오는 넓은 덩어리를 두지 않는다.
+
+### Grid
+
+- 자식에 너비를 직접 주어 열을 흉내 내지 않는다.
+- 폭이 아니라 컨테이너 크기에 맞춰야 하는 틀(AppShell 안 등)에 고정 열을 믿고 쓰지 않는다.
+
+### Link
+
+- 「여기」「클릭」처럼 도착지를 알 수 없는 글자를 링크로 걸지 않는다.
+- 링크를 `div`나 `span`에 클릭 처리로 만들지 않는다.
+- 링크 색을 `accent`로 쓰지 않는다.
+
+### Section
+
+- 제목 옆에 상태 색 배지를 건수 대신 쓰지 않는다.
+- 누르지 않는 묶음을 카드로 감싸지 않는다.
+- 보조 문장을 두 줄 넘게 쓰지 않는다.
+
+### Stack
+
+- 자식에 `margin-top`을 주어 간격을 만들지 않는다.
+- 가로 배치에 쓰지 않는다.
+
+### SidebarNav
+
+- 항목마다 개수 배지를 달지 않는다.
+- 하위 목록을 두 단계 넘게 겹치지 않는다.
+- 선택 표시를 클래스로 따로 만들지 않는다.
+
+### Icon
+
+- 이모지를 아이콘 대신 쓰지 않는다.
+- 다른 아이콘 세트를 섞지 않는다.
+- 아이콘을 손으로 그리지 않는다.
+
+### Button
+
+- 「확인」「예」처럼 무슨 일인지 알 수 없는 글자를 쓰지 않는다.
+- 꺼짐을 `opacity`로 흐리게 만들지 않는다.
+- 글자 단추에 바탕이나 좌우 여백을 따로 주지 않는다.
+- 아이콘 도구 단추(`ui-btn--ghost`)에 글자를 넣지 않는다.
+- 위험 단추를 주 단추처럼 화면 곳곳에 쓰지 않는다.
+- 키 단추를 목록의 행마다 두거나 한 화면에 둘 이상 두지 않는다.
+- `div`나 `span`에 클릭을 달아 단추를 흉내 내지 않는다.
+- 글자 없는 단추에 `aria-label`을 빼먹지 않는다.
+
+### Avatar
+
+- 머리글자를 세 글자 이상 넣지 않는다.
+- 상태 점을 장식으로 쓰지 않는다.
+- 아바타를 눌러 동작하게 하려면 `button`으로 감싼다.
+
+### EmptyState
+
+- 「데이터가 없습니다」처럼 이유도 다음 동작도 없는 문구로 끝내지 않는다.
+- 빈 상태 제목과 같은 말을 쪽 제목·쪽 머리 설명·바로 위 절 제목에 되풀이하지 않는다(쪽 제목 「아직 올린 글이 없습니다」 + 빈 상태 「첫 글을 준비하고 있습니다」).
+- 오류를 비었음과 같은 모양으로 그리지 않는다.
+- 일러스트나 이모지로 마크를 대신하지 않는다.
+- 제목을 낫표(「」)로 시작하거나 낫표 뒤에 조사를 붙여 끝내지 않는다.
+
+### Progress
+
+- 색만으로 실패를 알리지 않는다.
+- 값을 모르는데 가짜 퍼센트를 보이지 않는다.
+- 채움을 `width`로 움직이지 않는다.
+
+### Checkbox
+
+- label 없이 상자만 두지 않는다.
+- 하나만 고르는 목록에 쓰지 않는다.
+- 꺼짐을 `opacity`로 흐리지 않는다.
+- 상자 크기(18px)를 늘려 맞추지 않는다.
+
+### Drawer
+
+- 한 화면에서 끝나는 짧은 확인을 서랍에 담지 않는다.
+- 4단 이상 쌓지 않는다.
+- 머리 높이를 바꾸지 않는다.
+- 서랍 위에 `Dialog`를 겹치지 않는다.
+
+### Toast
+
+- 읽어야만 하는 안내나 경고를 Toast에 넣지 않는다.
+- 같은 결과를 토스트 여러 개로 반복하지 않는다.
+- 토스트 안에 입력 칸이나 긴 글을 넣지 않는다.
+
+## 전체 마크업
+
+`components/TemplateEmpty/preview.html` 그대로다. 미리보기용 `standalone.js` 한 줄만 Armatura 두 줄로 바꾸고, 상대 주소를 공개 주소로 바꿨다. 그려진 모양: <https://yjun1806.github.io/armatura/components/TemplateEmpty/preview.html>
+
+```html
+<!doctype html>
+<html lang="ko" data-density="regular"><head>
+<meta charset="utf-8"><title>TemplateEmpty — preview</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://yjun1806.github.io/armatura/dist/armatura.css">
+<script src="https://yjun1806.github.io/armatura/dist/armatura.js"></script>
+<style>
+  body { margin: 0; padding: var(--space-16); background: var(--bg); }
+  .pv-device { height: calc(100vh - 2 * var(--space-16)); min-height: 480px; border: 1px solid var(--border-strong); border-radius: var(--radius-lg); overflow: hidden; }
+  /* 옆에 체크리스트가 있는 빈 상태는 왼쪽 정렬이다. 가운데 정렬로 두면 왼쪽 정렬인 체크리스트·도움말 링크와 시작선이 세 갈래가 된다.
+     안쪽 여백도 0 이라 아이콘 원 윗선이 옆 절 제목 윗선과, 글자 시작이 쪽 시작선과 맞는다 */
+  .pv-start { justify-items: start; text-align: start; padding: 0; }
+  .pv-start .ui-empty__actions { justify-content: flex-start; }
+  .pv-help { display: flex; flex-wrap: wrap; gap: var(--space-8) var(--space-24); margin-top: var(--space-16); }
+</style></head>
+<body class="ui-root">
+<div class="pv-device">
+<div class="ui-app-shell ui-app-shell--rail" data-ui="app-shell">
+  <a class="ui-app-shell__skip" href="#em-main">본문으로 건너뛰기</a>
+  <div class="ui-app-shell__grid">
+    <div class="ui-app-shell__side">
+      <nav class="ui-sidebar" data-ui="sidebar" aria-label="주 메뉴">
+        <p class="ui-sidebar__brand">서비스 이름</p>
+        <div class="ui-sidebar__group"><ul class="ui-sidebar__list">
+  <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="house"></i><span class="ui-sidebar__label">홈</span></a></li>
+  <li><a class="ui-sidebar__item" href="#" aria-current="page"><i class="ui-icon" data-icon="folder" data-weight="fill"></i><span class="ui-sidebar__label">프로젝트</span></a></li>
+  <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="users"></i><span class="ui-sidebar__label">팀원</span></a></li>
+  <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="gear"></i><span class="ui-sidebar__label">설정</span></a></li>
+</ul></div>
+      </nav>
+    </div>
+    <header class="ui-app-shell__top">
+      <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-app-shell__menu" data-ui-open="em-nav" aria-label="메뉴 열기" aria-haspopup="dialog"><i class="ui-icon" data-icon="list"></i></button>
+      <h1 class="ui-app-shell__title">프로젝트</h1>
+      <div class="ui-app-shell__spacer"></div>
+      <div class="ui-app-shell__actions"><span class="ui-avatar ui-avatar--sm" role="img" aria-label="김하늘">김</span></div>
+    </header>
+    <main class="ui-app-shell__main" id="em-main" tabindex="-1">
+      <div class="ui-page">
+        <div class="ui-grid ui-grid--auto ui-grid--gap-section ui-grid--top" style="--_min: 320px">
+          <section class="ui-empty pv-start" aria-labelledby="em-t">
+            <div class="ui-empty__mark"><i class="ui-icon" data-icon="tray"></i></div>
+            <h2 class="ui-empty__title" id="em-t">아직 프로젝트가 없습니다</h2>
+            <p class="ui-empty__text">프로젝트를 만들면 작업과 파일을 한곳에 모아 볼 수 있습니다.</p>
+            <div class="ui-empty__actions">
+              <button type="button" class="ui-btn ui-btn--primary" id="em-new"><i class="ui-icon" data-icon="plus"></i>새 프로젝트</button>
+              <button type="button" class="ui-btn ui-btn--secondary">파일 가져오기</button>
+            </div>
+            <nav class="pv-help" aria-label="도움말">
+              <a class="ui-link" href="#">시작 가이드</a>
+              <a class="ui-link ui-link--external" href="#" target="_blank" rel="noopener">도움말 문서<span class="ui-link__ext" aria-hidden="true">↗</span><span class="ui-sr-only"> (새 탭에서 열림)</span></a>
+              <a class="ui-link" href="#">지원팀에 문의</a>
+            </nav>
+          </section>
+
+          <section class="ui-section" aria-labelledby="em-s">
+            <div class="ui-section__header"><div class="ui-section__heading">
+              <div class="ui-section__titleline"><h2 class="ui-section__title" id="em-s">시작하기</h2><span class="ui-section__count" id="em-count">1 / 3</span></div>
+              <p class="ui-section__desc">세 단계를 마치면 바로 일을 시작할 수 있습니다.</p>
+            </div></div>
+            <div class="ui-stack ui-stack--group">
+              <div class="ui-progress-field">
+                <div class="ui-progress-field__head"><span class="ui-progress-field__label" id="em-pl">준비 상태</span><span class="ui-progress-field__value" id="em-pv">33%</span></div>
+                <div class="ui-progress" id="em-bar" role="progressbar" aria-labelledby="em-pl" aria-valuemin="0" aria-valuemax="100" aria-valuenow="33" style="--_v:.33"><div class="ui-progress__bar"></div></div>
+              </div>
+              <ul class="ui-list ui-list--divided ui-list--card" id="em-steps">
+                <li><div class="ui-list__row"><label class="ui-check"><input type="checkbox" data-step checked><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span class="ui-check__text">프로필 입력하기<span class="ui-check__desc">이름과 사진을 채웁니다.</span></span></label></div></li>
+                <li><div class="ui-list__row"><label class="ui-check"><input type="checkbox" data-step><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span class="ui-check__text">팀원 초대하기<span class="ui-check__desc">이메일로 초대장을 보냅니다.</span></span></label></div></li>
+                <li><div class="ui-list__row"><label class="ui-check"><input type="checkbox" data-step><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span class="ui-check__text">첫 프로젝트 만들기<span class="ui-check__desc">이름만 정하면 만들 수 있습니다.</span></span></label></div></li>
+              </ul>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+  <dialog class="ui-overlay ui-overlay--drawer ui-app-shell__drawer" id="em-nav" data-ui="drawer" aria-label="주 메뉴">
+    <section class="ui-drawer ui-drawer--left">
+      <div class="ui-drawer__head"><h2 class="ui-drawer__title">서비스 이름</h2><button type="button" class="ui-drawer__close" data-ui-close aria-label="메뉴 닫기"><i class="ui-icon" data-icon="x"></i></button></div>
+      <div class="ui-drawer__body"><nav class="ui-sidebar" data-ui="sidebar" aria-label="주 메뉴"><div class="ui-sidebar__group"><ul class="ui-sidebar__list">
+  <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="house"></i><span class="ui-sidebar__label">홈</span></a></li>
+  <li><a class="ui-sidebar__item" href="#" aria-current="page"><i class="ui-icon" data-icon="folder" data-weight="fill"></i><span class="ui-sidebar__label">프로젝트</span></a></li>
+  <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="users"></i><span class="ui-sidebar__label">팀원</span></a></li>
+  <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="gear"></i><span class="ui-sidebar__label">설정</span></a></li>
+</ul></div></nav></div>
+    </section>
+  </dialog>
+</div>
+</div>
+
+<script>
+(() => {
+  function start() {
+    const boxes = [].slice.call(document.querySelectorAll("[data-step]"));
+    const bar = document.getElementById("em-bar"), val = document.getElementById("em-pv"), count = document.getElementById("em-count");
+    let done = false;
+    function update() {
+      const n = boxes.filter(b => b.checked).length;
+      const pct = Math.round(n / boxes.length * 100);
+      bar.setAttribute("aria-valuenow", pct); bar.style.setProperty("--_v", n / boxes.length);
+      val.textContent = Armatura.format.percent(n / boxes.length);
+      count.textContent = `${n} / ${boxes.length}`;
+      if (n === boxes.length && !done) { done = true; Armatura.toast.show({ tone: "success", title: "준비를 마쳤습니다", text: "이제 첫 프로젝트를 시작해 보세요." }); }
+      if (n < boxes.length) done = false;
+    }
+    boxes.forEach(b => { b.addEventListener("change", update); });
+    document.getElementById("em-new").addEventListener("click", () => {
+      Armatura.toast.show({ tone: "info", title: "새 프로젝트 화면은 이 견본에 없습니다" });
+    });
+    update();
+  }
+  if (window.Armatura && document.readyState !== "loading") start(); else window.addEventListener("DOMContentLoaded", start);
+})();
+</script>
+</body></html>
+```
+
+## 관련
+
+- 쓰인 부품: [AppShell](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AppShell.md), [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md), [Grid](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Grid.md), [Link](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Link.md), [Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md), [Stack](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Stack.md), [SidebarNav](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/SidebarNav.md), [Icon](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Icon.md), [Button](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Button.md), [Avatar](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Avatar.md), [EmptyState](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/EmptyState.md), [Progress](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Progress.md), [List](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/List.md), [Checkbox](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Checkbox.md), [Drawer](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Drawer.md), [Toast](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Toast.md)
+- 기초 규칙: [레이아웃](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/layout.md) · [간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md) · [접근성](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/accessibility.md)
+- 다른 템플릿: [템플릿](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/templates.md) · 원칙: [원칙](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/principles.md) · 패턴: [패턴](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/patterns.md)
+
+## 끝나면 확인할 것
+
+1. 콘솔 오류가 0개인지 본다.
+2. 아이콘 자리가 모두 그려졌는지 본다. 콘솔에서 `document.querySelectorAll('i.ui-icon[data-icon]').length`가 `0`이면 `armatura.js`가 모두 svg 로 바꿨다.
+3. `<html data-theme>`을 `light`와 `dark`로 바꿔 한 번씩 연다. 글자가 바탕에 묻히지 않는지 본다.
+4. 색을 Armatura 토큰(`var(--text)` 같은)으로만 칠했는지 본다. 토큰끼리의 대비는 원본 검사 `scripts/check_contrast.py`(글자 4.5:1, 선·큰 글자 3:1)를 통과한 값이다. 제품이 새 색을 더했으면 그 글자·바탕 쌍을 같은 기준으로 잰다.
+5. 창 폭을 390px로 줄여 연다. 콘솔에서 `document.documentElement.scrollWidth <= innerWidth`가 `true`여야 가로 넘침이 없다. 이 문서의 「좁은 폭」 절대로 배치가 바뀌는지 본다.
+6. 키보드 Tab 으로 조작 요소를 모두 지나가 본다. 포커스 윤곽(2px `focus-ring`)이 보이고, 글자 없는 단추에는 `aria-label`이 있어야 한다.
+7. 간격 규칙을 검사한다. 검사기는 `tokens.json`을 한 폴더 위에서 읽는다:
+
+   ```sh
+   mkdir -p .armatura-check/scripts
+   curl -fsSL -o .armatura-check/scripts/check_spacing.py https://yjun1806.github.io/armatura/scripts/check_spacing.py
+   curl -fsSL -o .armatura-check/tokens.json https://yjun1806.github.io/armatura/tokens.json
+   python3 .armatura-check/scripts/check_spacing.py --root <화면 폴더> --verbose
+   ```
+
+   나온 경고(원시 간격 `padding: 13px`, `data-density` 없음 등)를 고친다.
+8. 「화면 순서」의 자리가 모두 있고, 바꿔 끼운 글이 `copy.md` 문구 규칙(동사 단추, 「확인」 단추 금지)을 따르는지 본다.
+9. 넓은 폭(1440px)과 390px에서 각각 「반응형」·「좁은 폭」 절에 적힌 대로 배치가 바뀌는지 본다.
+
+브라우저나 웹을 쓸 수 없어 위 번호 가운데 돌리지 못한 것이 있으면, 그 대신 글로 대조한다. 쓴 `ui-` 클래스가 모두 이 문서나 관련 짝 문서에 나오는지, `style`과 `<style>`의 색·간격이 모두 `var(--…)`인지, 글자 없는 단추에 `aria-label`이 있는지 본다. 돌리지 못한 확인은 결과 보고에 적는다.
