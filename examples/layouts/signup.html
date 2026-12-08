@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko" data-density="regular">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가입 한 열 — 배치 조립법</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../components/bundle.css">
+<link rel="stylesheet" href="assets/recipe.css">
+<script src="assets/recipe.js"></script>
+</head>
+<body class="ui-root">
+<a class="ui-skip" href="#main">본문으로 건너뛰기</a>
+<!-- 가입 한 열: 머리(상표)와 본문 하나뿐인 틀. 본문 폭 선의 최대 폭을 가입 상자 폭으로 줄여(--lines-max) 한 열을 가운데에 둔다.
+     막대 상표는 넓은 폭 선(기본)에 서고, 가입 상자는 좌우 여백이 같은 가운데 한 열이다 -->
+<div class="ui-frame" data-scroll="page">
+  <header data-region="head" data-surface="base" data-line="bottom">
+    <div class="ui-lines" data-pad="0">
+      <div class="ui-cluster ui-cluster--between ui-cluster--nowrap rc-bar">
+        <div class="ui-cluster ui-cluster--nowrap">
+          <p class="rc-title">소담 공방</p>
+        </div>
+        <div class="ui-cluster ui-cluster--nowrap">
+          <a class="ui-btn ui-btn--text" href="#">로그인</a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main data-region="main" id="main" tabindex="-1">
+    <div class="ui-lines" style="--lines-max: 400px">
+      <form class="ui-card" aria-labelledby="su-title">
+        <div class="ui-stack ui-stack--tight"><h1 class="ui-heading ui-heading--2" id="su-title">가입</h1><p class="ui-text ui-text--muted">주문 내역과 배송 알림을 한곳에서 봅니다.</p></div>
+        <div class="ui-field"><label class="ui-field__label" for="su-name">이름</label><input class="ui-input" id="su-name" autocomplete="name" required></div>
+        <div class="ui-field"><label class="ui-field__label" for="su-mail">이메일</label><input class="ui-input" id="su-mail" type="email" autocomplete="email" placeholder="name@example.com" required></div>
+        <div class="ui-field"><label class="ui-field__label" for="su-pw">비밀번호</label><input class="ui-input" id="su-pw" type="password" autocomplete="new-password" required><p class="ui-field__help">8자 이상, 숫자를 하나 넣어 주세요.</p></div>
+        <button type="submit" class="ui-btn ui-btn--primary ui-btn--lg">가입하기</button>
+      </form>
+    </div>
+  </main>
+</div>
+<script src="../../components/bundle.js"></script>
+</body>
+</html>

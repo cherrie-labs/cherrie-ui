@@ -15,6 +15,7 @@ const sampleRoot = path.join(root, 'examples/sample-site');
 for (const dir of ['', ...(await fs.readdir(sampleRoot, { withFileTypes: true })).filter(e => e.isDirectory() && e.name !== 'shared').map(e => e.name)]) {
   try { for (const p of JSON.parse(await fs.readFile(path.join(sampleRoot, dir, 'capture.json'), 'utf8')).pages) samples.set('Sample-' + p.name, { url: '/examples/sample-site/' + (dir ? dir + '/' : '') + p.path }); } catch {}
 }
+for (const p of JSON.parse(await fs.readFile(path.join(root, 'examples/layouts/capture.json'), 'utf8')).pages) samples.set('Layout-' + p.name, { url: '/examples/layouts/' + p.path });
 const pick = files => selectChanged({ root, components, samples, files });
 
 // 1. 토큰·핵심 스크립트·검사기는 전체
@@ -36,7 +37,16 @@ assert.ok(r.names.length < components.length + samples.size, '전체보다 적�
 // 6. ui-card 변경이 ui-cards 같은 다른 이름만 쓰는 화면을 고르지 않는다(이름 경계)
 r = await pick(['src/css/card.css']);
 assert.ok(r.names.includes('Card'));
-// 7. 커밋 안 된 변경의 경로를 자르지 않는다(「 M src/css/x.css」의 앞 공백). 임시 저장소에서 확인
+// 7. 배치 조립법 폴더는 Layout-* 전부, 샘플 사이트 쪽은 없다. 영역 틀 CSS 는 그 클래스를 쓰는 조립법을 고르고 Badge 미리보기는 고르지 않는다
+const layouts = [...samples.keys()].filter(n => n.startsWith('Layout-')).sort();
+assert.ok(layouts.length >= 9, '조립법 9개 이상');
+r = await pick(['examples/layouts/assets/recipe.css']);
+assert.deepEqual(r.names, layouts);
+r = await pick(['src/css/frame.css']);
+assert.ok(r.names.includes('Layout-app') && r.names.includes('Layout-docs'), 'frame.css → 조립법'); assert.ok(!r.names.includes('Badge'));
+r = await pick(['src/css/lines.css']);
+assert.ok(r.names.includes('Layout-landing'), 'lines.css → 랜딩');
+// 8. 커밋 안 된 변경의 경로를 자르지 않는다(「 M src/css/x.css」의 앞 공백). 임시 저장소에서 확인
 {
   const tmp = await fs.mkdtemp(path.join(os.tmpdir(), 'changed-'));
   const g = (...a) => execFileSync('git', ['-C', tmp, ...a], { stdio: 'pipe' });

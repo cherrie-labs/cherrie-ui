@@ -64,10 +64,24 @@ def media_block(query, decls):
     return [f"@media {query} {{", "  :root {"] + [f"    {d};" for d in decls] + ["  }", "}", ""]
 
 
+def layout_blocks(doc):
+    """배치 원시 블록의 변수. 매개변수(params)는 @property 로 물려주지 않게(inherits: false) 등록하고,
+    맥락 변수(context)는 :root 에 기본값을 둔다. 둘 다 tokens.json 의 layout 에서 온다(docs/layout.md 「맥락 계약」)."""
+    lay = doc.get("layout")
+    if not lay:
+        return []
+    out = ["/* 배치 블록 매개변수 — 블록 하나에만 준다. 물려주면 바깥 블록의 값이 안쪽 블록까지 내려간다(tokens.json layout.params) */"]
+    out += [f'@property --{p["name"]} {{ syntax: "*"; inherits: false; }}' for p in lay.get("params", [])]
+    out += ["", "/* 배치 맥락 변수 — 부모 블록이 내보내고 자식이 읽는다(tokens.json layout.context) */", ":root {"]
+    out += [f"  --{c['name']}: {c['value']};" for c in lay.get("context", [])]
+    return out + ["}", ""]
+
+
 def main():
     doc = load()
     ids = themes(doc)
     lines = [f"/* {doc['name']} — generated from tokens.json */", ""]
+    lines += layout_blocks(doc)
     themed = per_theme(doc, ("color", "shadow"))
     for i, t in enumerate(ids):
         sel = f':root, [data-theme="{t}"]' if i == 0 else f'[data-theme="{t}"]'

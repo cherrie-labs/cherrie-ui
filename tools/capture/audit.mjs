@@ -693,7 +693,7 @@ export function auditPage(options = {}) {
   const off = name => Array.isArray(options.only) && !options.only.includes(name);
   // 주소의 #절로 내려온 쪽(댓글로 건너뛴 글 등)도 같은 기준으로 잰다: 창과 앱 틀 본문을 맨 위로 올려 재고, 끝나면 되돌린다.
   // 붙어 따라오는 막대·목차(sticky)가 스크롤 자리에 따라 다른 좌표를 주지 않게 한다
-  const scrollers = [document.scrollingElement || document.documentElement, ...document.querySelectorAll('.ui-app-shell__main')].map(el => ({ el, top: el.scrollTop, left: el.scrollLeft }));
+  const scrollers = [document.scrollingElement || document.documentElement, ...document.querySelectorAll('.ui-app-shell__main, .ui-frame[data-scroll="regions"] > [data-region]')].map(el => ({ el, top: el.scrollTop, left: el.scrollLeft }));
   for (const s of scrollers) { s.el.scrollTop = 0; s.el.scrollLeft = 0; }
 
   // ── 화면에 보이는가, 검사에서 뺄 곳인가 ──
@@ -798,7 +798,8 @@ export function auditPage(options = {}) {
   const appShell = document.querySelector('.ui-app-shell');
   const pageShell = document.querySelector('.ui-page-shell');
   const topNav = document.querySelector('.ui-top-nav');
-  const main = [document.querySelector('.ui-app-shell__main'), document.querySelector('main'), document.querySelector('.ui-page'), document.body].find(el => el && visible(el));
+  // 영역 틀의 swap 은 좁은 폭에서 본문(main)을 숨기고 목록 칸을 보인다. 그때는 보이는 목록 칸이 본문 자리다(없으면 body 로 떨어져 막대까지 본문으로 쟀다)
+  const main = [document.querySelector('.ui-app-shell__main'), document.querySelector('main'), document.querySelector('.ui-frame > [data-region="sub"][data-fold="swap"]'), document.querySelector('.ui-page'), document.body].find(el => el && visible(el));
   const bar = [document.querySelector('.ui-app-shell__top'), topNav].find(el => el && visible(el));
 
   // 1. 밀도 속성과 섬
@@ -1533,7 +1534,8 @@ export function auditPage(options = {}) {
   // 17. 제목 아래 < 제목 위
   (() => {
     const name = '제목 아래 < 제목 위'; if (off(name)) return; count(name);
-    const BOUNDARY = '.ui-card, .ui-page, .ui-page__body, main, .ui-app-shell__main, .ui-band, body';
+    // 폭 선의 띠(ui-lines data-pad="band")는 ui-band 와 같다: 띠 위 여백이 제목 위 공간이고 띠끼리는 맞붙는다
+    const BOUNDARY = '.ui-card, .ui-page, .ui-page__body, main, .ui-app-shell__main, .ui-band, .ui-lines[data-pad="band"], body';
     const prevUsable = el => { let p = el.previousElementSibling; while (p && !usable(p)) p = p.previousElementSibling; return p; };
     const gapBetween = (a, b) => { const ra = rect(a), rb = rect(b); return rb.top >= ra.bottom - 1 ? rb.top - ra.bottom : null; };
     // 제목 위: 제목(또는 그 절)의 앞 형제까지. 앞 형제가 없으면 그릇을 하나씩 올라가되 쪽·카드 경계에서 멈춘다
@@ -1541,7 +1543,7 @@ export function auditPage(options = {}) {
     const below = el => { let n = el.nextElementSibling; while (n && !usable(n)) n = n.nextElementSibling; return n ? gapBetween(el, n) : null; };
     const heads = main ? [
       ...[...main.querySelectorAll('.ui-section > .ui-section__header')].filter(usable),
-      ...[...main.querySelectorAll('h2, h3')].filter(h => usable(h) && !h.closest('.ui-card, .ui-section__header, .ui-page-header, .ui-heading-group, .ui-heading-row, .ui-prose, .ui-table, .ui-empty, .ui-alert, header, .ui-band, dl')),
+      ...[...main.querySelectorAll('h2, h3')].filter(h => usable(h) && !h.closest('.ui-card, .ui-section__header, .ui-page-header, .ui-heading-group, .ui-heading-row, .ui-prose, .ui-table, .ui-empty, .ui-alert, header, .ui-band, .ui-lines[data-pad="band"], dl')),
     ] : [];
     for (const h of heads) {
       if (skipFor(h, name)) continue;
@@ -2031,7 +2033,7 @@ export function auditNarrow(options = {}) {
   const style = (el, pseudo) => getComputedStyle(el, pseudo);
   const narrow = innerWidth < 600;
   const count = name => { checked[name] = (checked[name] || 0) + 1; };
-  const scrollers = [document.scrollingElement || document.documentElement, ...document.querySelectorAll('.ui-app-shell__main')].map(el => ({ el, top: el.scrollTop, left: el.scrollLeft }));
+  const scrollers = [document.scrollingElement || document.documentElement, ...document.querySelectorAll('.ui-app-shell__main, .ui-frame[data-scroll="regions"] > [data-region]')].map(el => ({ el, top: el.scrollTop, left: el.scrollLeft }));
   for (const s of scrollers) { s.el.scrollTop = 0; s.el.scrollLeft = 0; }
   const FLOATING = 'dialog:not([open]), [popover]:not(:popover-open), template, script, style, .ui-sr-only, [inert]';
   function visible(el) {
@@ -2391,4 +2393,189 @@ export function auditWrap() {
     warn('링크 밑줄 빠짐', code, `링크 안 코드 「${code.textContent.slice(0, 24)}」에 밑줄이 없다 — 줄 안 상자는 링크 밑줄을 받지 못한다(text-decoration: inherit)`);
   }
   return { mode: 'wrap', width: innerWidth, checked, warnings };
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 틀 검사(auditFrame). 쌓임 설계(docs/layout.md 「쌓임 설계」)의 캡처 판정 넷을 화면 안에서 잰다. 다섯째 「날 z-index」는 CSS 파일을 읽는 auditZIndex(Node)가 맡는다.
+// 지금은 모두 경고다. 어느 옮기기 단계에서 관문으로 올리는지는 tools/capture/README.md 「틀 검사」 표에 적었다.
+// - 영역 겹침: 한 틀의 보이는 영역 상자끼리 겹친다. 새 틀(ui-frame)과 옛 틀(AppShell 의 사이드·막대·본문·상세, 왼쪽 탐색 틀의 탐색 칸과 쪽)을 본다.
+//   뜬 영역(over 로 겹친 옆 칸 · 열린 서랍)과, 창이 스크롤하는 틀에서 위에 붙는 머리는 뺀다. 새 틀은 영역 안 요소가 옆 영역 상자로 넘어 들어간 것도 잡는다
+//   (옛 읽는 쪽의 「옆 칸 겹침」은 auditPage 가 따로 본다).
+// - 접기 일치: 「메뉴 단추 보임」 = 「탐색 칸 숨음」. 새 틀은 탐색 칸이 틀 폭 768(data-fold-at="lg" 면 1024) 이상에서만 칸으로 보여야 한다.
+//   옛 틀은 AppShell 메뉴 단추 ⇔ 사이드, TopNav 메뉴 단추 ⇔ 링크 줄, 왼쪽 탐색 틀의 탐색 칸이 숨으면 막대 메뉴 단추가 보이는지 본다.
+// - 뜬 면이 맨 위: 열린 대화상자 · popover · 토스트 자리 · 말풍선의 가운데 점에서 맨 위 요소가 어떤 뜬 면 안에도 없다(흐름 안 견본 · 감춘 말풍선 · inert 안은 뺀다).
+// - 선 맞춤: 새 틀의 머리와 본문이 같은 폭 선(ui-lines, 같은 data-max·--lines-max)을 쓰고 가로 범위가 같으면(또는 머리가 data-track) 본문 줄의 왼쪽·오른쪽 끝이 1px 안에서 같다.
+//   옛 틀은 TopNav(--full 아님) 안쪽 줄과 쪽 폭 Container(변형 없음) 안쪽 줄의 왼쪽 끝을 견준다.
+export const FRAME_WARNINGS = ['영역 겹침', '접기 일치', '뜬 면이 맨 위', '선 맞춤'];
+export function auditFrame(options = {}) {
+  const FOLD = { md: 768, lg: 1024 };
+  const warnings = [];
+  const checked = { frames: 0, oldFrames: 0, floats: 0, lines: 0 };
+  const name = el => {
+    if (!el) return '';
+    const cls = [...el.classList].slice(0, 2).join('.');
+    return el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (cls ? '.' + cls : '') + (el.dataset.region ? `[data-region=${el.dataset.region}]` : '');
+  };
+  const warn = (category, el, message, detail) => warnings.push({ category, element: name(el), message, ...(detail ? { detail } : {}) });
+  const visible = el => {
+    if (!el || !el.isConnected) return false;
+    const cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden') return false;
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  };
+  const box = el => { const r = el.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom, w: r.width, h: r.height }; };
+  const cross = (a, b, slack = 1) => Math.min(a.r, b.r) - Math.max(a.l, b.l) > slack && Math.min(a.b, b.b) - Math.max(a.t, b.t) > slack;
+  const round = b => [Math.round(b.l), Math.round(b.t), Math.round(b.r), Math.round(b.b)];
+  const floating = el => el.matches(':popover-open, dialog[open]') || ['fixed'].includes(getComputedStyle(el).position) || (Number(getComputedStyle(el).zIndex) || 0) >= 30;
+  const scrollers = [document.scrollingElement || document.documentElement, ...document.querySelectorAll('.ui-app-shell__main, .ui-frame[data-scroll="regions"] > [data-region]')].map(el => ({ el, top: el.scrollTop, left: el.scrollLeft }));
+  for (const s of scrollers) { s.el.scrollTop = 0; s.el.scrollLeft = 0; }
+  try {
+    // ── 새 틀 ──
+    for (const frame of document.querySelectorAll('.ui-frame')) {
+      if (!visible(frame)) continue;
+      checked.frames++;
+      const regions = [...frame.children].filter(c => c.hasAttribute('data-region'));
+      const shown = regions.filter(r => visible(r) && !floating(r));
+      const pageScroll = frame.getAttribute('data-scroll') === 'page';
+      // 창이 스크롤하는 틀의 머리는 위에 붙어(sticky) 본문 위로 지나간다. 아래 줄은 붙지 않으므로 견준다
+      const stuck = r => pageScroll && r.dataset.region === 'head';
+      // 영역 겹침: 영역 상자
+      for (let i = 0; i < shown.length; i++) for (let j = i + 1; j < shown.length; j++) {
+        const a = shown[i], b = shown[j];
+        if (stuck(a) || stuck(b)) continue;
+        if (cross(box(a), box(b))) warn('영역 겹침', frame, `「${a.dataset.region}」 영역과 「${b.dataset.region}」 영역 상자가 겹친다`, { a: round(box(a)), b: round(box(b)) });
+      }
+      // 영역 겹침: 영역 안 요소가 옆 영역으로 넘어감(넘침을 자르지 않는 영역만). 상자가 0 으로 접힌 영역(줄 높이 0)도 본다 —
+      // WebKit 16.4 에서 내려온 목차 칸이 높이 0 이 되어 목차가 본문 위에 그려졌는데 영역 상자끼리는 겹치지 않았다
+      const displayed = regions.filter(r => r.isConnected && getComputedStyle(r).display !== 'none' && !floating(r));
+      for (const region of displayed) {
+        const cs = getComputedStyle(region);
+        if (cs.overflowX !== 'visible' && cs.overflowY !== 'visible') continue;
+        const others = shown.filter(o => o !== region && !stuck(o)).map(o => ({ o, b: box(o) }));
+        if (!others.length) continue;
+        let seen = 0;
+        for (const el of region.querySelectorAll('*')) {
+          if (++seen > 4000) break;
+          if (el.closest(':popover-open, dialog[open], [popover]:not(:popover-open), [hidden]')) continue;
+          if (el.closest('.ui-frame') !== frame && el.closest('.ui-frame') !== null && !frame.contains(el.closest('.ui-frame'))) continue;
+          const r = el.getBoundingClientRect();
+          if (!r.width || !r.height) continue;
+          const b = { l: r.left, t: r.top, r: r.right, b: r.bottom };
+          const hit = others.find(o => cross(b, o.b, 2));
+          if (hit && getComputedStyle(el).visibility !== 'hidden') { warn('영역 겹침', el, `「${region.dataset.region}」 영역의 요소가 「${hit.o.dataset.region}」 영역으로 넘어 들어간다`, { element: round(b), region: round(hit.b) }); break; }
+        }
+      }
+      // 접기 일치
+      const nav = regions.find(r => r.dataset.region === 'nav');
+      const openers = [...frame.querySelectorAll('[data-frame-open]')].filter(b => b.closest('.ui-frame') === frame);
+      const openerShown = openers.some(visible);
+      if (nav && nav.hasAttribute('popover')) {
+        const navInline = visible(nav) && !nav.matches(':popover-open');
+        const at = FOLD[nav.getAttribute('data-fold-at') === 'lg' ? 'lg' : 'md'];
+        const width = frame.getBoundingClientRect().width;
+        if (navInline === openerShown) warn('접기 일치', frame, navInline ? '탐색 칸과 메뉴 단추가 함께 보인다' : '탐색 칸이 숨었는데 여는 메뉴 단추가 없다', { width: Math.round(width) });
+        else if (navInline !== (width >= at - 0.5)) warn('접기 일치', frame, `탐색 칸이 틀 폭 ${Math.round(width)}px 에서 ${navInline ? '보인다' : '숨었다'} — 접는 폭은 ${at}px 이다`, { width: Math.round(width), at });
+      } else if (openerShown) warn('접기 일치', frame, '여닫을 탐색 서랍(popover 탐색 칸)이 없는데 메뉴 단추가 보인다');
+    }
+    // ── 옛 틀 ──
+    const oldRegions = [
+      ['.ui-app-shell__grid', ['.ui-app-shell__side', '.ui-app-shell__top', '.ui-app-shell__main', '.ui-app-shell__detail']],
+      ['.ui-page-shell', ['.ui-page-shell__nav', '.ui-page']],
+    ];
+    for (const [rootSel, parts] of oldRegions) for (const rootEl of document.querySelectorAll(rootSel)) {
+      if (!visible(rootEl)) continue;
+      checked.oldFrames++;
+      const shown = parts.flatMap(p => [...rootEl.children].filter(c => c.matches(p))).filter(el => visible(el) && !floating(el));
+      for (let i = 0; i < shown.length; i++) for (let j = i + 1; j < shown.length; j++)
+        if (cross(box(shown[i]), box(shown[j]))) warn('영역 겹침', rootEl, `「${name(shown[i])}」와 「${name(shown[j])}」 상자가 겹친다`, { a: round(box(shown[i])), b: round(box(shown[j])) });
+    }
+    for (const shell of document.querySelectorAll('.ui-app-shell')) {
+      const menu = shell.querySelector('.ui-app-shell__menu'), side = shell.querySelector('.ui-app-shell__side');
+      if (!menu || !side || !visible(shell)) continue;
+      // 메뉴 단추 대신 아래 탭 막대(MobileNav)를 둔 틀은 탭 막대가 보이면 탐색 입구가 있다
+      const tabs = [...document.querySelectorAll('.ui-mobile-nav')].some(visible);
+      if (visible(side) && visible(menu)) warn('접기 일치', shell, 'AppShell 사이드와 메뉴 단추가 함께 보인다');
+      else if (!visible(side) && !visible(menu) && !tabs) warn('접기 일치', shell, 'AppShell 사이드가 숨었는데 메뉴 단추도 아래 탭 막대도 없다');
+    }
+    for (const bar of document.querySelectorAll('.ui-top-nav')) {
+      const toggle = bar.querySelector('.ui-top-nav__toggle'), links = bar.querySelector('.ui-top-nav__links');
+      if (!toggle || !links || !links.children.length || !visible(bar)) continue;
+      if (visible(toggle) === visible(links)) warn('접기 일치', bar, visible(links) ? 'TopNav 링크 줄과 메뉴 단추가 함께 보인다' : 'TopNav 링크 줄이 숨었는데 메뉴 단추가 없다');
+    }
+    for (const shell of document.querySelectorAll('.ui-page-shell')) {
+      const nav = [...shell.children].find(c => c.matches('.ui-page-shell__nav'));
+      if (!nav || !visible(shell) || visible(nav)) continue;
+      const toggles = [...document.querySelectorAll('.ui-top-nav__toggle')];
+      if (!toggles.some(visible) && ![...document.querySelectorAll('.ui-mobile-nav')].some(visible)) warn('접기 일치', shell, '왼쪽 탐색 칸이 숨었는데 막대 메뉴 단추가 없다', { width: innerWidth });
+    }
+    // ── 뜬 면이 맨 위 ──
+    // 뜬 면: 최상위 층(열린 dialog · popover)과, 아직 최상위 층으로 옮기지 않은 토스트 자리(ui-toast-region) · 말풍선(ui-tooltip).
+    // 미리보기처럼 흐름 안에 놓은 견본(position static)과 감춘 말풍선(opacity 0), inert 안(눌러지지 않는 견본)은 뺀다
+    const floats = [...document.querySelectorAll('dialog[open], :popover-open, .ui-toast-region, .ui-tooltip')].filter(el => {
+      if (!visible(el) || el.closest('[inert]')) return false;
+      if (el.matches('dialog[open], :popover-open')) return true;
+      const cs = getComputedStyle(el);
+      return ['fixed', 'absolute'].includes(cs.position) && cs.opacity !== '0' && !el.matches('[data-state="closing"]');
+    });
+    if (floats.length) {
+      const style = document.createElement('style');
+      style.textContent = '*, *::before, *::after { pointer-events: auto !important; }';
+      document.head.appendChild(style);
+      try {
+        const surfaces = 'dialog[open], :popover-open, .ui-toast-region, .ui-tooltip';
+        for (const f of floats) {
+          const r = f.getBoundingClientRect();
+          const x = r.left + r.width / 2, y = r.top + r.height / 2;
+          if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) continue;
+          checked.floats++;
+          const top = document.elementFromPoint(x, y);
+          if (!top || !top.closest(surfaces)) warn('뜬 면이 맨 위', f, `열린 뜬 면 가운데 점의 맨 위 요소가 뜬 면 밖이다(${name(top)})`, { at: [Math.round(x), Math.round(y)] });
+        }
+      } finally { style.remove(); }
+    }
+    // ── 선 맞춤 ──
+    const probe = lines => {
+      const p = document.createElement('div');
+      p.style.cssText = 'grid-column: content; block-size: 0; margin: 0; padding: 0; border: 0;';
+      lines.appendChild(p);
+      const b = box(p);
+      p.remove();
+      return b;
+    };
+    for (const frame of document.querySelectorAll('.ui-frame')) {
+      if (!visible(frame)) continue;
+      const regions = [...frame.children].filter(c => c.hasAttribute('data-region') && visible(c) && !floating(c));
+      const head = regions.find(r => r.dataset.region === 'head'), main = regions.find(r => r.dataset.region === 'main');
+      if (!head || !main) continue;
+      const hl = [...head.children].find(c => c.matches('.ui-lines')), ml = [...main.children].find(c => c.matches('.ui-lines'));
+      // 같은 최대 폭(data-max 든 style 의 --lines-max 든 계산값)일 때만 견준다. 가입 폼처럼 본문 줄을 일부러 좁힌 틀은 뺀다
+      const maxOf = el => (el.getAttribute('data-max') || '') + '|' + getComputedStyle(el).getPropertyValue('--lines-max').trim();
+      if (!hl || !ml || maxOf(hl) !== maxOf(ml)) continue;
+      const hb = box(head), mb = box(main);
+      const sameSpan = Math.abs(hb.l - mb.l) <= 1 && Math.abs(hb.r - mb.r) <= 1;
+      if (!sameSpan && !head.hasAttribute('data-track')) continue;
+      checked.lines++;
+      const a = probe(hl), b = probe(ml);
+      const dl = Math.round(a.l - b.l), dr = Math.round(a.r - b.r);
+      if (Math.abs(a.l - b.l) > 1 || Math.abs(a.r - b.r) > 1) warn('선 맞춤', frame, `머리와 본문의 본문 줄 끝이 어긋난다(왼쪽 ${dl}px, 오른쪽 ${dr}px)`, { head: [Math.round(a.l), Math.round(a.r)], main: [Math.round(b.l), Math.round(b.r)] });
+    }
+    for (const bar of document.querySelectorAll('.ui-top-nav:not(.ui-top-nav--full)')) {
+      const inner = bar.querySelector('.ui-top-nav__inner');
+      if (!inner || !visible(bar)) continue;
+      // 견줄 쪽 틀은 변형 없는 Container 다. 쪽(ui-page)은 띠 · 가운데 좁은 폼처럼 일부러 다른 줄을 쓰는 일이 많아 보지 않는다
+      const page = [...document.querySelectorAll('.ui-container')].find(el => !/\bui-container--/.test(el.className) && visible(el) && !bar.contains(el) && !el.closest('.ui-page-shell, .ui-app-shell, .ui-frame, dialog, [popover]') && Math.abs(el.getBoundingClientRect().width - bar.getBoundingClientRect().width) <= 1);
+      if (!page) continue;
+      checked.lines++;
+      const pad = (el, side) => parseFloat(getComputedStyle(el)['padding' + side]) || 0;
+      const barLeft = inner.getBoundingClientRect().left + pad(inner, 'Left');
+      const pageLeft = page.getBoundingClientRect().left + pad(page, 'Left');
+      if (Math.abs(barLeft - pageLeft) > 1) warn('선 맞춤', bar, `TopNav 안쪽 줄(${Math.round(barLeft)})과 쪽 본문 줄(${Math.round(pageLeft)})의 왼쪽 끝이 다르다`);
+    }
+  } finally {
+    for (const s of scrollers) { s.el.scrollTop = s.top; s.el.scrollLeft = s.left; }
+  }
+  const byCategory = {};
+  for (const w of warnings) byCategory[w.category] = (byCategory[w.category] || 0) + 1;
+  return { mode: 'frame', width: innerWidth, checked, warnings, byCategory, gates: [] };
 }

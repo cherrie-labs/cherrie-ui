@@ -4,6 +4,7 @@
 //   components/<이름>/…            → 그 부품 미리보기
 //   src/css/<이름>.css · src/js/NN-<이름>.js → 마크업에 ui-<이름> 이 나오는 부품 미리보기와 샘플 쪽
 //   examples/sample-site/<사이트>/… → 그 사이트의 샘플 쪽 전부(shared/·샘플 폴더 바로 아래 파일은 샘플 전부)
+//   examples/layouts/…             → 배치 조립법 쪽 전부(Layout-*)
 // 만든 파일(components/bundle.*, dist/, system/assets/data.js·playground-data.js 등)은 원천 변경을 따라오므로 보지 않는다.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs/promises';
@@ -32,7 +33,10 @@ export async function selectChanged({ root, base, components, samples, files: gi
   const files = given || changedFiles(root, base);
   for (const f of files) for (const [rx, reason] of ALL) if (rx.test(f)) return { all: true, reason: `${reason}: ${f}`, files, names: [] };
   const picked = new Set();
-  const siteOf = url => url.replace('/examples/sample-site/', '').split('/')[0];
+  // 배치 조립법(/examples/layouts/)은 한 사이트로 친다
+  const LAYOUTS = '/examples/layouts/';
+  const siteOf = url => url.startsWith(LAYOUTS) ? '@layouts' : url.replace('/examples/sample-site/', '').split('/')[0];
+  const siteDir = site => site === '@layouts' ? path.join(root, 'examples/layouts') : path.join(root, 'examples/sample-site', site);
   const sampleFile = url => path.join(root, url.split('?')[0]);
   const classes = new Set();
   for (const f of files) {
@@ -43,7 +47,8 @@ export async function selectChanged({ root, base, components, samples, files: gi
     else if ((m = /^examples\/sample-site\/([^/]+)\//.exec(f))) {
       const site = m[1];
       for (const [name, s] of samples) if (site === 'shared' || siteOf(s.url) === site) picked.add(name);
-    } else if (/^examples\/sample-site\/[^/]+$/.test(f)) for (const name of samples.keys()) picked.add(name);
+    } else if (/^examples\/sample-site\/[^/]+$/.test(f)) { for (const [name, s] of samples) if (siteOf(s.url) !== '@layouts') picked.add(name); }
+    else if (/^examples\/layouts\//.test(f)) { for (const [name, s] of samples) if (siteOf(s.url) === '@layouts') picked.add(name); }
   }
   if (classes.size) {
     // ui-<이름> 뒤에 글자·숫자가 이어지면 다른 부품이다(ui-card 와 ui-cards). __ · -- · 따옴표 · 공백은 같은 부품의 쓰임이다
@@ -56,7 +61,7 @@ export async function selectChanged({ root, base, components, samples, files: gi
       if (!siteText.has(site)) {
         // 샘플 쪽은 스크립트가 마크업을 그리기도 하므로 사이트의 assets 스크립트까지 함께 본다
         let t = '';
-        const dir = path.join(root, 'examples/sample-site', site);
+        const dir = siteDir(site);
         for (const sub of ['', 'assets']) {
           let list = [];
           try { list = await fs.readdir(path.join(dir, sub)); } catch {}

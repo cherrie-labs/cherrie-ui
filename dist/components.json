@@ -928,6 +928,34 @@
       "x"
     ]
   },
+  "Frame": {
+    "css": [
+      "00-base.css",
+      "button.css",
+      "cluster.css",
+      "frame.css",
+      "grid.css",
+      "heading.css",
+      "icon.css",
+      "lines.css",
+      "list.css",
+      "page.css",
+      "sidebar.css",
+      "stack.css",
+      "stat.css",
+      "table.css",
+      "text.css",
+      "zz-reduced-motion.css"
+    ],
+    "js": [],
+    "icons": [
+      "arrow-left",
+      "calendar-blank",
+      "check-square",
+      "house",
+      "list"
+    ]
+  },
   "Grid": {
     "css": [
       "00-base.css",
@@ -1076,6 +1104,17 @@
       "kbd.css",
       "text.css",
       "tooltip.css",
+      "zz-reduced-motion.css"
+    ],
+    "js": [],
+    "icons": []
+  },
+  "Lines": {
+    "css": [
+      "00-base.css",
+      "button.css",
+      "card.css",
+      "lines.css",
       "zz-reduced-motion.css"
     ],
     "js": [],
