@@ -1,6 +1,7 @@
 // 틀 검사(audit.mjs auditFrame)와 날 z-index(zindex.mjs)의 양성·음성 시험, 그리고 배치 조립법의 접기 일치 훑기.
 // 실제 tokens.css · bundle.css 를 얹은 작은 쪽으로 판정마다 잡아야 할 것(양성)과 잡지 말아야 할 것(음성)을 본다.
 // 마지막에 examples/layouts 의 탐색 칸이 있는 조립법을 폭 700~1100 에서 1px 씩 훑어 「접기 일치」가 0 인지 본다.
+// 그리고 390 에서 서랍 포커스(열면 서랍 안, Tab 이 서랍 안에서 돎, Esc 로 닫으면 연 단추)와 swap 쪽 건너뛰기 링크를 본다.
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
@@ -118,4 +119,50 @@ try {
   }
   assert.deepEqual(misses, [], '조립법 접기 일치');
   console.log(`PASS: 조립법 ${recipes.length}개 × 폭 700~1100(1px) = ${checked}번 재어 접기 일치 0`);
+
+  // ── 서랍 포커스: 390 에서 키보드로 열고, Tab 을 돌리고, Esc 로 닫는다 ──
+  const where = () => page.evaluate(() => {
+    const a = document.activeElement;
+    return { body: a === document.body, inDrawer: !!a.closest('[popover]:popover-open'), label: a.getAttribute('aria-label') || a.textContent.trim().slice(0, 20), opener: a.hasAttribute('popovertarget') };
+  });
+  const focusFails = [];
+  for (const name of recipes) {
+    await page.setViewportSize({ width: 390, height: 800 });
+    await page.goto(pathToFileURL(path.join(root, 'examples/layouts', name + '.html')).href);
+    await page.waitForTimeout(300);
+    /* modal 은 대화상자가 열린 채 시작한다. 대화상자 안 설정 메뉴 단추로 본다 */
+    const btn = page.locator(name === 'modal' ? '[popovertarget="settings-nav"]' : '[data-frame-open]').first();
+    await btn.focus();
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(200);
+    const opened = await where();
+    if (!opened.inDrawer) focusFails.push(`${name}: 열었는데 포커스가 서랍 밖(${opened.body ? 'body' : opened.label})`);
+    for (let i = 0; i < 20; i++) await page.keyboard.press('Tab');
+    const tabbed = await where();
+    if (!tabbed.inDrawer) focusFails.push(`${name}: Tab 20번 뒤 포커스가 서랍 밖(${tabbed.body ? 'body' : tabbed.label})`);
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(200);
+    const closed = await where();
+    if (!closed.opener) focusFails.push(`${name}: Esc 로 닫았는데 포커스가 연 단추가 아님(${closed.body ? 'body' : closed.label})`);
+    const inertLeft = await page.evaluate(() => [...document.querySelectorAll('[data-region]')].some(r => r.inert));
+    if (inertLeft) focusFails.push(`${name}: 닫은 뒤 inert 가 남음`);
+  }
+  assert.deepEqual(focusFails, [], '서랍 포커스');
+  console.log(`PASS: 조립법 ${recipes.length}개 서랍 포커스 — 열면 서랍 안, Tab 이 서랍 안에서 돎, Esc 로 닫으면 연 단추`);
+
+  // ── 건너뛰기 링크: swap 이 본문을 숨긴 390 에서는 보이는 목록 칸으로, 넓은 폭에서는 본문으로 ──
+  for (const [width, expect] of [[390, 'sub'], [1200, 'main']]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(pathToFileURL(path.join(root, 'examples/layouts/mail.html')).href);
+    await page.waitForTimeout(300);
+    await page.locator('.ui-skip').focus();
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(100);
+    const got = await page.evaluate(() => {
+      const a = document.activeElement;
+      return { region: a.closest('[data-region]')?.getAttribute('data-region'), visible: a.checkVisibility() };
+    });
+    assert.deepEqual(got, { region: expect, visible: true }, `mail ${width} 건너뛰기`);
+  }
+  console.log('PASS: mail 건너뛰기 링크 — 390 은 목록 칸, 1200 은 본문');
 } finally { await browser.close(); }

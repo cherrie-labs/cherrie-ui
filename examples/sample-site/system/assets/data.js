@@ -5153,7 +5153,7 @@ window.SystemData = {
    "summary": "화면을 머리·탐색·목록·본문·옆 칸·아래 줄 여섯 영역으로 나누는 영역 틀이다. 영역을 격자 하나에 놓고 접기·스크롤·붙기·겹침 순서를 틀이 한 번만 계산한다. 배치마다 다른 것은 「영역이 어느 칸에 걸치나」 한 값뿐이다.",
    "readme": true,
    "previewHeight": 1400,
-   "thumb": false,
+   "thumb": true,
    "usedIn": []
   },
   {
@@ -5322,7 +5322,7 @@ window.SystemData = {
    "summary": "쪽 여백과 본문 최대 폭을 세 줄 이름(끝에서 끝 `bleed`, 본문 폭 `content`, 글 폭 `text`)으로 주는 폭 선이다. 좌우 여백 식 「쪽 여백과 (폭 − 최대 폭) ÷ 2 중 큰 값」이 이 한 곳에만 있다.",
    "readme": true,
    "previewHeight": 720,
-   "thumb": false,
+   "thumb": true,
    "usedIn": []
   },
   {
@@ -21692,7 +21692,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "**영역 틀·폭 선·조립 예시·틀 검사(2026-12-08):** `ui-frame`(영역 여섯을 4열 × 4행 격자에 놓고 틀 폭으로 접기 `over`·`stack`·`swap`·서랍, 스크롤 주인, 붙기를 맡는 틀)과 `ui-lines`(쪽 여백·본문 최대 폭을 `bleed`·`content`·`text` 세 줄 이름으로 주는 폭 선), 쌓임 토큰 `z-stick` 10·`z-head` 20·`z-panel` 30을 더했다. `examples/layouts/`에 조립 예시 아홉(앱·옆 칸·메일·편집기·대화·문서·랜딩·가입·대화상자)을 두고 캡처에 `Layout-*`로 넣었다. 캡처 경고 「영역 겹침」·「접기 일치」·「뜬 면이 맨 위」·「선 맞춤」과 날 z-index 검사(`tools/capture/zindex.mjs`)를 더했다(모두 경고, 관문 승격 시점은 `docs/layout.md`). 구조와 새 배치를 만드는 법은 `docs/layout.md`에 있다. 기존 `AppShell`·`Page`는 그대로 둔다."
+             "text": "**영역 틀·폭 선·조립 예시·틀 검사(2026-12-08):** `ui-frame`(영역 여섯을 4열 × 4행 격자에 놓고 틀 폭으로 접기 `over`·`stack`·`swap`·서랍, 스크롤 주인, 붙기를 맡는 틀)과 `ui-lines`(쪽 여백·본문 최대 폭을 `bleed`·`content`·`text` 세 줄 이름으로 주는 폭 선), 쌓임 토큰 `z-stick` 10·`z-head` 20·`z-panel` 30을 더했다. `examples/layouts/`에 조립 예시 아홉(앱·옆 칸·메일·편집기·대화·문서·랜딩·가입·대화상자)을 두고 캡처에 `Layout-*`로 넣었다. 캡처 경고 「영역 겹침」·「접기 일치」·「뜬 면이 맨 위」·「선 맞춤」과 날 z-index 검사(`tools/capture/zindex.mjs`)를 더했다(모두 경고, 관문 승격 시점은 `docs/layout.md`). 구조와 새 배치를 만드는 법은 `docs/layout.md`에 있다. 기존 `AppShell`·`Page`는 그대로 둔다. 탐색 서랍은 열면 포커스를 서랍 안 현재 항목으로 옮기고 Tab을 서랍 안에 가두며, Esc로 닫으면 연 단추로 포커스를 돌려준다(`tools/capture/test-frame-checks.mjs`가 조립 예시 일곱 개에서 시험한다)."
             }
            ]
           },

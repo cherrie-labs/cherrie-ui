@@ -15,6 +15,9 @@
   .pv-stage { inline-size: 100%; max-inline-size: 100%; border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; background: var(--bg); transition: inline-size var(--duration-medium) var(--ease-smooth-out); }
   .pv-stage--app { block-size: 380px; }
   .pv-stage--panel { block-size: 340px; }
+  .pv-scroll { overflow-x: auto; border-radius: var(--radius-lg); }
+  .pv-scroll > .pv-stage { max-inline-size: none; }
+  .pv-scroll:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
   .pv-stage--mail { block-size: 340px; }
   .pv-bar-row { min-block-size: var(--bar); }
   .pv-title { margin: 0; font: var(--type-title); color: var(--text); }
@@ -65,16 +68,18 @@
   </div>
   </div>
 </section>
-<section data-example="옆 칸이 본문 위로(over)" data-example-note="틀 폭이 1024px 미만이면 옆 칸이 본문 칸 위에 겹쳐 끝에 붙는다. 768px 미만이면 본문을 다 덮는다">
+<section data-example="옆 칸이 본문 위로(over)" data-example-note="틀 폭이 1024px 이상이면 옆 칸이 본문 옆에 나란히 선다. 1024px 미만이면 본문 칸 위에 겹쳐 끝에 붙고, 768px 미만이면 본문을 다 덮는다. 놓인 칸이 1040px보다 좁으면 무대를 가로로 밀어 본다">
   <div class="pv-page">
   <div class="pv-bar pv-control">
     <p class="pv-cap">눌러 보기 — 틀 폭</p>
-    <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-stage-width="100%" aria-pressed="true">넓게</button>
+    <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-stage-width="1040px" aria-pressed="true">1040px</button>
     <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-stage-width="860px" aria-pressed="false">860px</button>
     <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-stage-width="520px" aria-pressed="false">520px</button>
   </div>
-  <p class="pv-code">틀 폭 <span data-width>넓게</span> · <code>&lt;aside data-region="aside" data-fold="over"&gt;</code></p>
-  <div class="pv-stage pv-stage--panel">
+  <p class="pv-code">틀 폭 <span data-width>1040px</span> · <code>&lt;aside data-region="aside" data-fold="over"&gt;</code></p>
+  <!-- 펼친 모양은 틀 폭 1024 이상에서만 보인다. 놓인 칸이 그보다 좁으면(문서 사이트 본문 칸) 무대를 가로로 밀어 본다 -->
+  <div class="pv-scroll" tabindex="0" role="region" aria-label="옆 칸 예시 무대(가로로 밀어 보기)">
+  <div class="pv-stage pv-stage--panel" style="inline-size: 1040px">
     <div class="ui-frame" data-scroll="regions">
         <header data-region="head" data-line="bottom">
           <div class="ui-lines" data-pad="0">
@@ -96,6 +101,7 @@
           </div>
         </aside>
     </div>
+  </div>
   </div>
   </div>
 </section>
