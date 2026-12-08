@@ -20,6 +20,14 @@
     const list = box && box.querySelector(".ui-form-layout__errors");
     if (!box || !list) return;
     list.textContent = "";
+    /* 요약은 칸이 화면에 놓인 순서(문서 순서)로 적는다. 검사 함수가 칸을 어떤 순서로 돌았든 위에서 아래로 읽고 고친다.
+       문서에 없는 칸은 맨 뒤에 둔다. 쪽 검사 「오류 요약 순서」가 잰다 */
+    const at = er => document.getElementById(er.id);
+    errors = errors.slice().sort((a, b) => {
+      const x = at(a), y = at(b);
+      if (!x || !y) return (x ? 0 : 1) - (y ? 0 : 1);
+      return x === y ? 0 : x.compareDocumentPosition(y) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+    });
     errors.forEach(er => {
       const li = document.createElement("li");
       const a = document.createElement("a");

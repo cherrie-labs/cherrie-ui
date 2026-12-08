@@ -3270,6 +3270,12 @@ textarea.ui-input { height: auto; min-height: 96px; padding: var(--space-8) var(
 .ui-grid__span-10 { grid-column: span 10; }
 .ui-grid__span-12 { grid-column: 1 / -1; }
 .ui-grid__full { grid-column: 1 / -1; }
+/* 나란한 절의 본문 윗선 맞추기(--align-heads): 같은 줄의 절(ui-section)이 머리 행·본문 행을 함께 쓴다(subgrid).
+   한쪽 머리에만 단추·두 줄 설명이 있어도 두 절의 목록·표 상자가 같은 높이에서 시작한다. 절의 자식은 머리와 본문 둘이다.
+   한 열로 접히는 768px 미만에서는 걸지 않는다(접히면 절이 위아래로 쌓여 맞출 윗선이 없다) */
+@media (min-width: 768px) {
+  .ui-grid--align-heads > .ui-section { grid-row: span 2; grid-template-rows: subgrid; row-gap: var(--gap-block); }
+}
 /* 휴대폰(768px 미만)에서는 고정 열이 모두 한 열이 되고, 칸 걸치기는 풀린다 */
 @media (max-width: 767px) {
   .ui-grid--2, .ui-grid--3, .ui-grid--4, .ui-grid--6, .ui-grid--12 { --_cols: 1; }
@@ -4307,6 +4313,12 @@ body.ui-root > .ui-page-shell { flex: 1 1 auto; }
    그래서 h4 가 본문보다 작지 않다 */
 .ui-prose h3 { font: var(--heading-prose-3); letter-spacing: -0.01em; }
 .ui-prose h4 { font: 600 var(--copy-prose-size)/var(--copy-prose-line) var(--font-sans); }
+/* 절 안 짧은 본문(--nested): 상세 칸·서랍의 「설명」 절처럼 절 제목(heading-section) 아래 놓인 글. 글 안 제목은 절 제목보다 커지지 않게
+   모두 label 크기(굵기 600)로 낮추고 위 간격을 덩어리 간격(gap-block)으로 줄인다. 쪽 검사 「제목 순서」가 절 제목 ≥ 절 안 제목을 잰다 */
+.ui-prose--nested :is(h1, h2, h3, h4) { font: 600 var(--type-label-size)/var(--type-label-line) var(--font-sans); letter-spacing: 0; }
+.ui-prose--nested > :is(h1, h2, h3, h4) { margin-top: var(--gap-block); }
+.ui-prose--nested > :is(h1, h2, h3, h4) + * { margin-top: var(--space-4); }
+.ui-prose--nested > :first-child { margin-top: 0; }
 .ui-prose strong { font-weight: 600; }
 
 /* 제목 앵커 — 가리키면 # 이 나온다 */

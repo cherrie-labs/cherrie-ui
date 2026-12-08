@@ -20,12 +20,18 @@
 </div>
 
 <div class="ui-grid ui-grid--auto" style="--_min: 200px">…</div>
+
+<div class="ui-grid ui-grid--12 ui-grid--gap-section ui-grid--top ui-grid--align-heads">
+  <section class="ui-grid__span-7 ui-section"><div class="ui-section__header">…</div><div class="ui-table-wrap">…</div></section>
+  <section class="ui-grid__span-5 ui-section"><div class="ui-section__header">…</div><ul class="ui-list ui-list--card">…</ul></section>
+</div>
 ```
 
 - 고정 열: `ui-grid--2|3|4|6|12`. 768px 미만에서는 전부 한 열이다.
 - 자동 열: `ui-grid--auto`. 칸의 최소 너비는 `--_min`(기본 240px)이고, 남는 폭은 칸이 나눠 가진다.
 - 칸 걸치기: `ui-grid__span-2|3|4|5|6|7|8|9|10|12`, 한 줄을 다 쓰는 `ui-grid__full`. 12칸을 나누는 짝(2+10, 3+9, 4+8, 5+7, 6+6)이 모두 있다. 한 열로 접히면 풀린다. 없는 이름(예: `span-11`)은 오류 없이 한 칸짜리가 되니 이 목록에서만 고른다.
 - 간격: 없으면 절 안 덩어리 사이(`gap-block`, `regular` 16 · `compact` 12 · `spacious` 24)다. 큰 열 사이는 `ui-grid--gap-section`(`regular` 32)이다. 숫자 변형 `ui-grid--gap-8|12|16|24|32`는 밀도가 바뀌어도 그대로다. 맞춤은 `ui-grid--top`.
+- 나란한 절의 본문 윗선: `ui-grid--align-heads`. 같은 줄에 놓인 절(`ui-section`, 자식은 머리와 본문 둘)이 머리 행과 본문 행을 함께 쓴다(subgrid). 한쪽 머리에만 단추나 두 줄 설명이 있어도 두 절의 목록·표 상자가 같은 높이에서 시작한다. 절을 칸 걸치기 클래스와 함께 격자 바로 아래에 둔다(감싸는 `div`를 두지 않는다). 768px 미만에서 한 열로 접히면 걸리지 않는다. 쪽 검사 「나란한 절 윗선」이 어긋남을 경고한다.
 
 ## 움직임
 

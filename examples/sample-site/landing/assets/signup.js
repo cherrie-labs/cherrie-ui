@@ -62,10 +62,11 @@ App.ready(() => {
   /* ── 검사: 단계마다 그 단계의 칸만 본다 ── */
   const R = App.rules;
   const FIELDS = [
+    /* 칸이 화면에 놓인 순서(가게 이름 → 업종 → 가게 전화번호 → 담당자 휴대폰)로 적는다. 오류 문장은 칸 도움말을 되풀이하지 않고 고칠 꼴을 말한다 */
     [{ id: "s-store", check: R.required("가게 이름을 입력해 주세요. 손님이 받는 문자에 들어갑니다.") },
-     { id: "s-mobile", check(el) { const m = R.phone("담당자 휴대폰 번호를 입력해 주세요.")(el); return m || (/^01\d/.test(el.value.replace(/[\s-]/g, "")) ? "" : "010으로 시작하는 휴대폰 번호를 입력해 주세요. 유선 번호로는 인증번호를 받을 수 없습니다."); } },
      { id: "s-kind", check: R.required("업종을 골라 주세요. 맞는 것이 없으면 「기타」를 고릅니다.") },
-     { id: "s-tel", check: R.phone("가게 전화번호를 입력해 주세요.") }],
+     { id: "s-tel", check: R.phone("가게 전화번호를 입력해 주세요.") },
+     { id: "s-mobile", check(el) { const m = R.phone("담당자 휴대폰 번호를 입력해 주세요.")(el); return m || (/^01\d/.test(el.value.replace(/[\s\-\u2010-\u2015\u2212]/g, "")) ? "" : "010으로 시작하는 휴대폰 번호를 입력해 주세요. 유선 번호로는 인증번호를 받을 수 없습니다."); } }],
     [],
     [{ id: "s-plan", check() { return current() ? "" : "요금제를 하나 골라 주세요. 나중에 언제든 바꿀 수 있습니다."; } }],
     [{ id: "s-terms", check: R.checked("이용약관에 동의해야 가입할 수 있습니다.") },

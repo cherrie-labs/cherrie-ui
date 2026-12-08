@@ -13,7 +13,7 @@
 
 | 파일 | 화면 | 쓰는 컴포넌트 |
 | --- | --- | --- |
-| `index.html` | 이번 달. 남은 예산을 제목으로 크게, 예산 사용 막대(달이 지난 만큼보다 많이 쓰면 노랑, 달이 지난 자리에 「오늘」 눈금), 수입·지출·저축·저축률과 지난달 같은 기간 대비(한 면 묶음, 천 단위 쉼표), 예산 넘은 분류 알림(테두리 경고), 날짜별 누적 지출(이번 달은 key 색 지금 계열, 지난달은 회색 비교 계열, 오늘 점은 집계 중), 분류별 지출(가로 막대), 다가오는 고정 지출 2주, 최근 거래 6건 | AppShell, SidebarNav, MobileNav, Drawer, Heading, Button, Progress(`ui-progress-track`, `ui-progress__mark`), Stat(`--joined`), Alert(`--outline`), Chart(선·가로 막대, `role`, `partialFrom`), Grid, Section, List, Table, Tag, Avatar, EmptyState, Skeleton |
+| `index.html` | 이번 달. 남은 예산을 제목으로 크게, 예산 사용 막대(달이 지난 만큼보다 많이 쓰면 노랑, 달이 지난 자리에 「오늘」 눈금), 수입·지출·저축·저축률과 지난달 같은 기간 대비(한 면 묶음, 천 단위 쉼표), 예산 넘은 분류 알림(채운 경고, 수입 안내 알림과 같은 꼴), 날짜별 누적 지출(이번 달은 key 색 지금 계열, 지난달은 회색 비교 계열, 오늘 점은 집계 중), 분류별 지출(가로 막대), 다가오는 고정 지출 2주, 최근 거래 6건 | AppShell, SidebarNav, MobileNav, Drawer, Heading, Button, Progress(`ui-progress-track`, `ui-progress__mark`), Stat(`--joined`), Alert, Chart(선·가로 막대, `role`, `partialFrom`), Grid, Section, List, Table, Tag, Avatar, EmptyState, Skeleton |
 | `transactions.html` | 거래 내역. 기간(DateRangeInput), 분류(MultiSelect), 종류(전체·지출·수입·저축·이체)로 거르고, 표 안에서 검색·정렬·쪽 넘김을 한다. 행을 누르면 서랍에서 내용·분류(Combobox)·메모를 고치고 한 거래를 2~3개 분류로 나눈다. 여러 건을 골라 분류를 바꾸거나 CSV로 받는다. 거래 추가 대화상자는 금액을 NumberInput으로 받고 검증한다 | DataTable, DateRangeInput, MultiSelect, SegmentedControl, Checkbox, Pagination, Drawer, MetadataList, Combobox, TextField, Select, NumberInput, Section, Dialog, DateInput, FieldValidate, Toast |
 | `budget.html` | 분류별 예산. 표의 칸마다 NumberInput으로 예산을 바꾸면 사용률 막대가 바로 다시 그려지고, 저장 전 바뀐 칸에 「바뀜」 배지와 저장된 값이 붙는다. 넘은 분류는 위 알림과 빨간 막대로 보인다 | Stat, Alert, Section, Table, NumberInput, Progress, Badge, FormLayout(제출 줄), Toast |
 | `report.html` | 연간 보고. 올해 수입·지출·저축(간단 표기)과 저축률, 억 단위 이체를 수입에서 뺐다는 안내, 달마다 수입·지출 묶음 막대(이번 달은 집계 중이라 옅게), 14분류 × 12달 표(첫 열 고정), CSV 내려받기 | Stat, Alert, Chart(묶음 막대), Section, Table(`ui-table__sticky`), Button, Toast |
@@ -95,6 +95,8 @@
 | `transactions.html`, 390px | 금액 열이 화면 밖에 있어 가로로 밀어야 보인다. 긴 내용이 내용 열을 넓힌다 | DataTable에 좁은 폭용 열 우선순위나 카드 보기가 없다. `ui-table__truncate`가 자동 배치 표에서는 열 폭을 막지 못한다 |
 | `index.html` 분류별 지출 | 가장 긴 막대 끝의 값 「38만원」이 마지막 격자선(40만) 위에 겹친다 | 가로 막대 차트가 값 글자 자리를 축 범위에 넣지 않는다(추정) |
 | 모든 쪽, 390px | Stat 네 개가 한 줄에 하나씩 쌓여 첫 화면의 절반을 쓴다 | `ui-stat-group`의 자동 열이 좁은 폭에서 두 열로 가지 않는다. 결함인지 의도인지 정해야 한다 |
+
+고친 기록(2026-12-08, 화면 구성 검토): 상단 막대 제목을 상표 「살림」으로 맞췄다(사이드·서랍과 같은 이름). 오류 상태에서도 상단 막대의 프로필 자리에 기본 아바타를 두어 막대 모양이 정상 화면과 같다. 오류·빈 화면은 쪽 제목을 화면 이름(「이번 달」)으로 남기고 빈 상태 하나가 상태를 말한다. 예산 넘음 알림과 고정 지출 알림을 같은 채운 꼴로 맞췄다(`ui-alert--outline`을 걷었다). 아래 두 절(다가오는 고정 지출·최근 거래)은 `ui-grid--align-heads`라 목록과 표가 같은 높이에서 시작한다. 연간 보고 표의 첫 열(「지출 합계」)은 꺾지 않는다.
 
 고친 기록(2026-12-07, 밀도 적용): 네 쪽에 `regular` 밀도를 명시했다(`<html data-density="regular">`). 본문 자리는 쪽 틀(`ui-page`)이고 거래 내역 쪽 머리는 `ui-page-header`다. 거래 내역 표에만 `ui-table--compact`를 달아 한 화면에 거래를 더 보인다. 작은 단추 변형과 숫자 변형을 지우고 역할 변형을 쓴다. 대시보드의 두 열 절 사이는 `ui-grid--gap-section`이다. 나누기 서랍의 「줄 더하기」 글자 단추 줄만 `ui-cluster--16`을 남긴다. 여백 없는 글자 단추 옆은 부품 바닥처럼 밀도와 관계없이 16이다(CHANGELOG 「글자 단추와 아이콘 도구 단추를 나눴다」). 거래 표는 내용 열이 남는 폭을 갖는다(열 머리 `ui-table__primary`). 분류 칸은 꺾지 않아(`ui-table__nowrap`) 나눈 거래의 태그 둘이 한 줄에 선다.
 
