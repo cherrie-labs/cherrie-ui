@@ -3,7 +3,7 @@
 Armatura 템플릿(화면 견본, 분류: 대시보드, 밀도: `compact`). 고른 기간의 지표를 지난 기간과 견주고, 추이·유입 경로·분포를 차트로 읽는 분석 화면 견본이다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=TemplateAnalytics>
-- 원천: <https://yjun1806.github.io/armatura/components/TemplateAnalytics/README.md>, <https://yjun1806.github.io/armatura/components/TemplateAnalytics/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/TemplateAnalytics/README.md>, <https://yjun1806.github.io/armatura/components/TemplateAnalytics/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 이 템플릿 스타일로 만들기

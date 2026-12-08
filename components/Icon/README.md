@@ -41,6 +41,10 @@ HTML 문자열에 `<i>`를 넣어도 된다. 문서에 들어온 뒤 자동으�
 - 아이콘 자체가 뜻을 전하면 `aria-label`을 주면 `role="img"`가 된다.
 - 글자 없는 단추의 이름은 아이콘이 아니라 단추의 `aria-label`로 준다.
 
+## 묶음에 없는 아이콘
+
+`data-icon`과 `Armatura.icon()`은 Armatura 합본에 든 아이콘만 그린다. 든 이름은 기초 「아이콘」 쪽에 있다. 제품에 그 밖의 아이콘이 필요하면 phosphoricons.com에서 같은 2.x 계열의 SVG를 받아 `class="ui-icon"`을 붙여 그대로 넣는다. `viewBox="0 0 256 256"`과 `fill="currentColor"`는 지우지 않는다. 그래야 크기 클래스와 글자색을 따른다. 장식이면 `aria-hidden="true"`를 직접 단다.
+
 ## 새 아이콘 들이기
 
 저장소에는 쓰는 아이콘만 `vendor/phosphor/`에 둔다. 이름은 phosphoricons.com 기준이다.
@@ -62,7 +66,7 @@ python3 scripts/build_bundle.py
 
 - 이모지를 아이콘 대신 쓰지 않는다.
 - 다른 아이콘 세트를 섞지 않는다. 선 굵기와 모서리가 어긋난다.
-- 아이콘을 손으로 그리지 않는다. 없으면 Phosphor에서 들인다.
+- 아이콘을 손으로 그리지 않는다. 없으면 Phosphor의 SVG를 가져다 쓴다(「묶음에 없는 아이콘」 절).
 
 ```html
 <div class="ui-cluster ui-cluster--8">

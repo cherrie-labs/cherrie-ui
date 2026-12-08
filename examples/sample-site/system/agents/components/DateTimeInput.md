@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 입력). 날짜 칸과 시각 칸을 한 줄로 묶고, 어느 시간대인지 아래에 보이는 입력이다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=DateTimeInput>
-- 원천: <https://yjun1806.github.io/armatura/components/DateTimeInput/README.md>, <https://yjun1806.github.io/armatura/components/DateTimeInput/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/DateTimeInput/README.md>, <https://yjun1806.github.io/armatura/components/DateTimeInput/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일

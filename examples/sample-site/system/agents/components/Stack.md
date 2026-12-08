@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 배치). 자식을 세로로 쌓고 간격을 부모의 `gap`으로 주는 배치 틀이다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=Stack>
-- 원천: <https://yjun1806.github.io/armatura/components/Stack/README.md>, <https://yjun1806.github.io/armatura/components/Stack/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/Stack/README.md>, <https://yjun1806.github.io/armatura/components/Stack/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일
@@ -147,7 +147,7 @@ Armatura 컴포넌트(분류: 배치). 자식을 세로로 쌓고 간격을 부�
 ```html
 <div class="ui-stack ui-stack--8" id="stk-demo">
   <div class="ui-card ui-card--compact">첫째 칸</div>
-  <div class="ui-card ui-card--compact" style="inline-size: 120px" data-audit-skip="한쪽 빈 상자: 정렬(시작·가운데·끝) 견본이라 폭이 좁은 칸을 일부러 둔다">둘째 칸</div>
+  <div class="ui-card ui-card--compact" style="inline-size: 120px">둘째 칸</div>
   <div class="ui-card ui-card--compact">셋째 칸은 조금 더 긴 글자를 담습니다</div>
 </div>
 ```

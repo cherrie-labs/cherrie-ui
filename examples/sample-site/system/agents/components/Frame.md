@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 배치). 화면을 머리·탐색·목록·본문·옆 칸·아래 줄 여섯 영역으로 나누는 영역 틀이다. 영역을 격자 하나에 놓고 접기·스크롤·붙기·겹침 순서를 틀이 한 번만 계산한다. 배치마다 다른 것은 「영역이 어느 칸에 걸치나」 한 값뿐이다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=Frame>
-- 원천: <https://yjun1806.github.io/armatura/components/Frame/README.md>, <https://yjun1806.github.io/armatura/components/Frame/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/Frame/README.md>, <https://yjun1806.github.io/armatura/components/Frame/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일
@@ -355,7 +355,7 @@ README에 좁은 폭 절이 없다. 공통 규칙은 [레이아웃](https://yjun
 ### 접근성
 
 - 바깥 틀의 본문 영역은 `main`에 `id`와 `tabindex="-1"`을 단다. `body` 맨 앞의 `ui-skip` 링크가 이 영역으로 건너뛴다. 건너뛰기 링크는 포커스를 받을 때만 왼쪽 위에 나온다. 768 미만에서 `swap`이 본문 칸을 숨긴 동안에는 보이는 목록 칸으로 건너뛴다.
-- 탐색 영역은 `nav`에 `aria-label`을 단다. 서랍을 여는 단추는 `aria-label`(「메뉴 열기」)을 단다. 서랍이 열리면 포커스가 서랍 안으로 가고, Tab이 서랍 안에서만 돈다. Esc로 닫으면 포커스가 연 단추로 돌아온다. `tools/capture/test-frame-checks.mjs`가 조립 예시 일곱 개에서 이 셋을 시험한다.
+- 탐색 영역은 `nav`에 `aria-label`을 단다. 서랍을 여는 단추는 `aria-label`(「메뉴 열기」)을 단다. 서랍이 열리면 포커스가 서랍 안으로 가고, Tab이 서랍 안에서만 돈다. Esc로 닫으면 포커스가 연 단추로 돌아온다.
 - 영역이 스크롤하는 틀(`regions`)에서 각 영역은 자기 스크롤을 가진다. 키보드 사용자는 영역 안의 요소로 들어가면 그 영역을 스크롤할 수 있다.
 - `swap`으로 칸을 바꾸면 포커스가 새 칸의 제목으로 간다. 화면 읽기 프로그램 사용자가 바뀐 칸을 바로 듣는다.
 - 영역의 순서는 마크업 순서다(머리 → 탐색 → 목록 → 본문 → 옆 칸 → 아래 줄). 격자 칸 순서와 같아 Tab 순서와 보이는 순서가 어긋나지 않는다.

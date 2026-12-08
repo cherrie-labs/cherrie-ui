@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 배치). 행과 열로 읽는 데이터 표의 마크업 층. 행 높이, 고정 열, 선택·동작·펼침 열, 정렬 머리, 불러오는 중과 빈 상태까지 클래스로 입힌다. 표는 읽기용이다 — 찾기·고르기·쪽 나눔이 필요하면 `DataTable`을 쓴다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=Table>
-- 원천: <https://yjun1806.github.io/armatura/components/Table/README.md>, <https://yjun1806.github.io/armatura/components/Table/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/Table/README.md>, <https://yjun1806.github.io/armatura/components/Table/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일
@@ -177,10 +177,10 @@ Armatura 컴포넌트(분류: 배치). 행과 열로 읽는 데이터 표의 마
 - 첫 칸 왼쪽과 끝 칸 오른쪽 여백은 상자 안쪽 여백 `pad-box-inline`(768px 이상 20px, 미만 16px)이라 같은 열의 카드 글자와 시작선이 맞는다. 칸과 칸 사이는 16px다. 600px 미만에서 쌓인 표는 이 여백을 0으로 되돌리고 행 여백에서 시작한다.
 - 머리 칸은 둘로 갈린다. `thead`·`scope="col"`은 옅은 바탕에 위에 붙는 열 머리이고, `tbody`의 `<th scope="row">`는 칸처럼 읽히는 행 머리(본문 글자색, 12px 아닌 13px, 붙지 않음)다.
 - 열 머리는 낱말 단위로 줄을 바꾼다. 긴 머리가 열을 넓히지 않는다. 숫자 열 머리(`ui-table__num`)와 동작 열만 한 줄이다. 남는 폭을 가질 열(`th.ui-table__primary`)이 있는 표에서는 그 열을 뺀 모든 열 머리가 한 줄이다.
-- **남는 폭을 가질 열은 하나다.** 짧은 열은 내용 폭(`width: 1%`, 한 줄)이다: 숫자 칸(`ui-table__num`), 꺾지 않는 칸(`td.ui-table__nowrap`), 배지 하나만 든 상태 칸, 펼침 단추만 든 칸, `DataTable`의 숫자·날짜 열 머리(`data-type="number"`·`"date"`, 스크립트가 그 열 칸에 `ui-table__nowrap`을 단다). 그래서 남는 폭은 짧은 열이 아닌 글 열로 간다. 글 열이 둘 이상이면(이름과 역할, 함수와 하는 일) 남는 폭을 가질 열 머리 하나에 `ui-table__primary`를 단다. 말줄임 글(`ui-table__truncate`)이 든 열이 그 열이면 칸에도 `ui-table__primary`를 달아 240px에서 멈추지 않게 한다. 한 열이 절반 넘게(48px 이상) 비는데 다른 열 글이 두 줄로 꺾이거나 말줄임으로 잘리면 쪽 검사 「열 폭 불균형」이 실패다(샘플 사이트와 부품 미리보기).
-- 본문 폭(`content-max` 1200)보다 넓은 쪽(`.ui-page[data-width="full"]`, 2560 화면에서 1680)에서는 이 규칙을 풀어 남는 폭을 열마다 내용 폭에 비례해 나눈다. 한 열에 몰면 이름 뒤로 1,000px 가까이 비어 표 상자 안 한쪽만 빈다. 이 폭에서는 짧은 열이 꺾일 일이 없다. `--widths`로 1600px 이상을 찍으면 쪽 검사 「한 열 몰림」(경고)이 한 열이 표 폭의 40% 넘게 비는지 본다.
+- **남는 폭을 가질 열은 하나다.** 짧은 열은 내용 폭(`width: 1%`, 한 줄)이다: 숫자 칸(`ui-table__num`), 꺾지 않는 칸(`td.ui-table__nowrap`), 배지 하나만 든 상태 칸, 펼침 단추만 든 칸, `DataTable`의 숫자·날짜 열 머리(`data-type="number"`·`"date"`, 스크립트가 그 열 칸에 `ui-table__nowrap`을 단다). 그래서 남는 폭은 짧은 열이 아닌 글 열로 간다. 글 열이 둘 이상이면(이름과 역할, 함수와 하는 일) 남는 폭을 가질 열 머리 하나에 `ui-table__primary`를 단다. 말줄임 글(`ui-table__truncate`)이 든 열이 그 열이면 칸에도 `ui-table__primary`를 달아 240px에서 멈추지 않게 한다.
+- 본문 폭(`content-max` 1200)보다 넓은 쪽(`.ui-page[data-width="full"]`, 2560 화면에서 1680)에서는 이 규칙을 풀어 남는 폭을 열마다 내용 폭에 비례해 나눈다. 한 열에 몰면 이름 뒤로 1,000px 가까이 비어 표 상자 안 한쪽만 빈다. 이 폭에서는 짧은 열이 꺾일 일이 없다.
 - 오른쪽 정렬 숫자 열(`th.ui-table__num`) 머리의 정렬 화살표(`ui-table__sort`)는 글자 왼쪽에 있다. 머리 글자의 오른쪽 끝이 값의 오른쪽 끝과 한 선에 선다. `data-type="number"`만 단 왼쪽 정렬 열(번호·마감일)은 화살표가 글자 뒤에 남아 머리 글자의 시작이 값의 시작과 맞는다.
-- 좁은 칸(600px 안팎)에 넣는 표는 열을 줄이거나(대시보드 「나에게 배정된 이슈」는 우선순위 열을 뺐다), 쌓기 표(`ui-table--stack`)로 둔다. 1200px 화면에서 표가 가로로 밀리면 쪽 검사 「표 가로 스크롤」 경고다(첫 열 고정 표는 뺀다).
+- 좁은 칸(600px 안팎)에 넣는 표는 열을 줄이거나(대시보드 「나에게 배정된 이슈」는 우선순위 열을 뺐다), 쌓기 표(`ui-table--stack`)로 둔다.
 - 남는 폭을 가질 열이 있는 표에서 다른 열은 내용 폭까지 준다. 띄어쓰기가 있는 짧은 값(날짜·결제 수단·금액 보조 줄)의 칸에는 `ui-table__nowrap`을 단다. 달지 않으면 그 열이 낱말 폭까지 줄어 줄이 감긴다. 꺾지 않는 칸 안의 태그 묶음(`ui-tag-group`)도 한 줄이다. 칸 안의 인라인 코드(`code`), 날짜·시각(`<time>`), 숫자 칸(`td.ui-table__num`, 「12 / 24」)은 클래스 없이도 한 줄이다. 날짜는 `<time datetime="…">10-17 09:12</time>`으로 감싼다. 감싸지 않은 「10-17 09:12」는 날짜와 시각 사이에서 꺾인다. 좁은 화면에서는 남는 폭을 가질 열이 먼저 `--_min`까지 줄고, 그래도 모자라면 표가 가로로 밀린다.
 
 ## 예시 묶음

@@ -35,6 +35,15 @@ Armatura 컴포넌트를 분야가 다른 아홉 사이트와 디자인 시스�
 - `shared/tab-bar.js`·`shared/tab-bar.css`: 앱 틀 샘플(commerce·finance·workspace)의 767px 이하 아래 탭 막대(MobileNav). 상단 막대의 메뉴 단추를 숨기고 앱 틀 높이를 막대만큼 줄인다.
 - `shared/detail-host.js`: 목록 화면의 상세를 1024px 이상에서는 앱 틀 상세 칸(비모달, ↑↓로 행을 옮기면 따라 바뀜)에, 그보다 좁으면 서랍에 연다. commerce `orders.html`과 workspace `issues.html`이 쓴다.
 
+## 점검 순서
+
+샘플 사이트나 그 사이트가 쓰는 부품을 고친 뒤 돈다. 저장소를 고치는 사람용 절차라 문서 사이트 샘플 쪽에는 싣지 않는다(2026-12-08).
+
+1. `python3 scripts/build_bundle.py`로 빌드한다. 사이트는 늘 마지막 빌드를 보여 준다.
+2. `node tools/capture/capture.mjs --only 'Sample-*'`로 캡처 검사를 돌린다. 사이트마다 폴더의 `capture.json`에 적힌 상태를 밝음·어두움, 1200·700·390px로 찍고 콘솔 오류·넘침·대비를 검사한다.
+3. 찍은 화면을 눈으로 본다. 검사를 통과해도 배치가 무너질 수 있다. 사이트끼리 견주어 같은 부품이 같은 높이·간격·글자로 보이는지 본다.
+4. 직접 눌러 본다. 각 사이트 README 「점검 순서」를 따라 서랍·대화상자·폼 오류·키보드 이동을 해 본다.
+
 ## 캡처 검사
 
 ```sh

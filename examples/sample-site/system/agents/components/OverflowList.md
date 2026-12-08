@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 데이터). 한 줄에 들어가는 항목만 표시하고 나머지를 +N 단추로 펼치는 목록이다. 가용 너비와 항목의 실제 폭을 재서 표시 개수를 결정한다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=OverflowList>
-- 원천: <https://yjun1806.github.io/armatura/components/OverflowList/README.md>, <https://yjun1806.github.io/armatura/components/OverflowList/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/OverflowList/README.md>, <https://yjun1806.github.io/armatura/components/OverflowList/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일

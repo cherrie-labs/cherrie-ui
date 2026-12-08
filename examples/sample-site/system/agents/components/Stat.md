@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 데이터). 요약 타일. 대시보드의 큰 숫자 하나와 라벨·단위·변화량·작은 추이선을 한 칸에 묶는다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=Stat>
-- 원천: <https://yjun1806.github.io/armatura/components/Stat/README.md>, <https://yjun1806.github.io/armatura/components/Stat/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/Stat/README.md>, <https://yjun1806.github.io/armatura/components/Stat/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일

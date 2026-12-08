@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 상태). 되돌릴 수 없지만 가벼운 동작을 그 자리에서 한 번 더 묻는 확인이다. 단추가 있던 자리가 결과를 말하는 상자로 바뀌고, 모달을 띄우지 않는다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=InlineConfirm>
-- 원천: <https://yjun1806.github.io/armatura/components/InlineConfirm/README.md>, <https://yjun1806.github.io/armatura/components/InlineConfirm/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/InlineConfirm/README.md>, <https://yjun1806.github.io/armatura/components/InlineConfirm/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일

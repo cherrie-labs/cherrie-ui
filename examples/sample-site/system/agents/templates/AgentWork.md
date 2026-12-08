@@ -3,7 +3,7 @@
 Armatura 템플릿(화면 견본, 분류: AI, 밀도: `regular`). AI가 한 일의 기록을 가운데에, 그 일로 만든 문서를 오른쪽 칸에 나란히 두는 에이전트 작업 화면 견본이다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=TemplateAgentWork>
-- 원천: <https://yjun1806.github.io/armatura/components/TemplateAgentWork/README.md>, <https://yjun1806.github.io/armatura/components/TemplateAgentWork/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/TemplateAgentWork/README.md>, <https://yjun1806.github.io/armatura/components/TemplateAgentWork/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 이 템플릿 스타일로 만들기

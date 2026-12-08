@@ -161,8 +161,10 @@ for (const f of htmls) {
   checks += 4;
 }
 
-// 주소 규칙의 「그 밖의 쪽」까지: 문서 사이트 폴더의 HTML 파일마다 규칙이 가리키는 짝 문서가 실제로 있다
+// 주소 규칙의 「그 밖의 쪽」까지: 문서 사이트 폴더의 HTML 파일마다 규칙이 가리키는 짝 문서가 실제로 있다.
+// 문서 사이트에서 뺀 쪽의 옛 주소(changelog.html · contributing.html, <meta name="armatura-moved">)는 개요로 넘기기만 해서 짝 문서가 없다(test-public-scope.mjs 가 넘김을 본다)
 for (const f of htmls) {
+  if ((await fs.readFile(path.join(site, f), 'utf8')).includes('<meta name="armatura-moved"')) continue;
   assert.ok(existsSync(path.join(site, pairOf(f))), `${f}: 주소 규칙의 짝 문서 ${pairOf(f)} 가 있다`);
   checks++;
 }
@@ -197,7 +199,7 @@ const browser = await launchBrowser();
 const visits = [['index.html', 'agents/index.md'], ['foundations-color.html', 'agents/foundations/color.md'], ['components.html', 'agents/components.md'],
   ['component.html?name=Button', 'agents/components/Button.md'], ['component.html?name=TemplateCalendar', 'agents/templates/Calendar.md'],
   ['samples.html', 'agents/samples.md'], ['samples.html?site=commerce', 'agents/samples/commerce.md'], ['samples.html?site=nope', 'agents/samples.md'],
-  ['themes.html', 'agents/themes.md'], ['playground.html', 'agents/playground.md'], ['changelog.html', 'agents/changelog.md'],
+  ['themes.html', 'agents/themes.md'], ['playground.html', 'agents/playground.md'], ['patterns.html', 'agents/patterns.md'],
   ['component.html?name=NoSuchPart', null]];
 try {
   for (const [url, want] of visits) {

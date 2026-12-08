@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 상태). 독립된 상태 점. 상태 색 다섯 가지와 브랜드 점 하나, 크기 셋, 진행 중을 알리는 맥박 변형이 있다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=StatusDot>
-- 원천: <https://yjun1806.github.io/armatura/components/StatusDot/README.md>, <https://yjun1806.github.io/armatura/components/StatusDot/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/StatusDot/README.md>, <https://yjun1806.github.io/armatura/components/StatusDot/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일

@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 입력). 파일 올리기 칸. 끌어다 놓거나 골라 올릴 파일을 받고, 올린 파일의 목록·진행·오류를 행으로 보인다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=FileUpload>
-- 원천: <https://yjun1806.github.io/armatura/components/FileUpload/README.md>, <https://yjun1806.github.io/armatura/components/FileUpload/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/FileUpload/README.md>, <https://yjun1806.github.io/armatura/components/FileUpload/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일

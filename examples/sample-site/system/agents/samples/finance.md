@@ -3,7 +3,7 @@
 Armatura 샘플 사이트(분야: 가계부, 밀도: `regular`). 한 가구의 수입·지출·예산. 큰 숫자, 차트, 거래 표, 예산 사용률이 중심이다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/samples.html?site=finance>
-- 원천: <https://yjun1806.github.io/armatura/examples/sample-site/finance/README.md>, <https://yjun1806.github.io/armatura/examples/sample-site/finance/capture.json>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/examples/sample-site/finance/README.md>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 쪽
@@ -135,8 +135,7 @@ Armatura 샘플 사이트(분야: 가계부, 밀도: `regular`). 한 가구의 �
 
 ### 여는 법
 
-1. `src/`를 바꿨으면 `python3 scripts/build_bundle.py`를 실행한다.
-2. `examples/sample-site/finance/index.html`을 브라우저로 연다. 서버는 필요 없다.
+1. `examples/sample-site/finance/index.html`을 브라우저로 연다. 서버는 필요 없다.
 
 ### 화면과 쓰는 컴포넌트
 
@@ -189,49 +188,6 @@ Armatura 샘플 사이트(분야: 가계부, 밀도: `regular`). 한 가구의 �
 | `budget.html?invalid=1` | 외식 예산에 -50,000원을 넣고 저장해 막힌 상태를 보인다 |
 
 시나리오 값은 화면 안의 링크를 따라가도 유지된다.
-
-### 점검 순서
-
-1. 캡처 검사를 돌린다. 이 폴더의 `capture.json`에 적힌 10개 상태를 찍는다.
-
-   ```sh
-   node tools/capture/capture.mjs --only 'Sample-finance-*' --out out/capture/finance
-   ```
-
-2. 결과를 눈으로 본다. 특히 390px에서 거래 표와 예산 표가 어떻게 접히는지 본다.
-3. 직접 눌러 본다.
-   - 거래 내역: 기간 바꾸기, 분류 두 개 고르기, 종류 바꾸기, 검색 결과 없음
-   - 서랍: 외화 거래 열기, 나누기에서 금액을 덜 넣어 「남았습니다」 문구 보기, 맞춰서 저장한 뒤 알림의 「되돌리기」
-   - 일괄: 수입과 지출이 섞인 세 건을 골라 분류 바꾸기(건너뛴 건수가 대화상자에 나온다)
-   - 거래 추가: 0원으로 제출해 오류를 본 뒤 바르게 추가하기
-   - 예산: 칸을 바꾸면 막대와 「바뀜」이 바로 바뀌는지, 「되돌리기」와 「저장」
-   - 연간 보고: CSV 받기
-
-`assets/app.css`에는 이 샘플에만 있는 배치만 둔다. Armatura 결함을 여기서 덮지 않는다.
-
-### 지금 보이는 결함
-
-2026-12-05에 1440·390px, 밝음·어두움으로 찍어 보고 찾았다. 고치지 않고 적어만 둔다.
-
-| 어디서 보이나 | 무엇 | 원인(추정 포함) |
-| --- | --- | --- |
-| `budget.html`, 390px | 표 칸 안의 NumberInput이 21px로 줄어 빼기 단추만 남고 입력 칸이 사라진다 | `.ui-number-input`에 최소 폭이 없다. 자동 배치 표가 칸을 줄이면 입력 칸(16px)까지 줄어든다 |
-| `budget.html` 분류 열 | 행 머리(`<th scope="row">`)가 열 머리처럼 회색 바탕·12px·`text-3` 글자에 `position: sticky; top: 0`까지 받는다 | `table.css`의 `.ui-table th`가 `thead`에 한정되지 않는다 |
-| `transactions.html?add=1`, 직접 0 입력 | NumberInput 범위 밖 값(예: 최소 1에 0)을 `field-validate` 폼이 막지 않는다. 이 샘플은 페이지 코드로 따로 막는다 | `field.js`는 칸의 `validity`만 본다. 글자 칸이라 0도 유효하고, NumberInput의 `data-range-invalid`를 모른다 |
-| 거래 추가 대화상자 금액 칸 | 오류 문장이 도움말 아래에 붙는다. 내용 칸 같은 TextField는 칸 바로 아래다 | NumberInput은 오류 상자를 `.ui-field` 끝에 붙이고, `field.js`는 칸 바로 뒤에 붙인다 |
-| `transactions.html` 서랍(나누기 줄), `budget.html` 알림 묶음 | `hidden` 속성을 단 `ui-stack`이 그대로 보인다. 이 샘플은 바깥 `div`에 `hidden`을 달아 피했다 | `.ui-stack { display: flex }`가 브라우저 기본 `[hidden]`을 이긴다. 컴포넌트마다 `[hidden]` 규칙을 따로 두고 배치 틀에는 없다(추정: `ui-grid`·`ui-cluster`도 같다) |
-| `transactions.html?open=long` | 서랍 제목이 두 줄이 되면 머리가 65px로 늘어 상단 막대(56px)와 선이 어긋난다 | `.ui-drawer__title`에 줄 수 제한이나 말줄임이 없다 |
-| `transactions.html`, 390px | 금액 열이 화면 밖에 있어 가로로 밀어야 보인다. 긴 내용이 내용 열을 넓힌다 | DataTable에 좁은 폭용 열 우선순위나 카드 보기가 없다. `ui-table__truncate`가 자동 배치 표에서는 열 폭을 막지 못한다 |
-| `index.html` 분류별 지출 | 가장 긴 막대 끝의 값 「38만원」이 마지막 격자선(40만) 위에 겹친다 | 가로 막대 차트가 값 글자 자리를 축 범위에 넣지 않는다(추정) |
-| 모든 쪽, 390px | Stat 네 개가 한 줄에 하나씩 쌓여 첫 화면의 절반을 쓴다 | `ui-stat-group`의 자동 열이 좁은 폭에서 두 열로 가지 않는다. 결함인지 의도인지 정해야 한다 |
-
-고친 기록(2026-12-08, 화면 구성 검토): 상단 막대 제목을 상표 「살림」으로 맞췄다(사이드·서랍과 같은 이름). 오류 상태에서도 상단 막대의 프로필 자리에 기본 아바타를 두어 막대 모양이 정상 화면과 같다. 오류·빈 화면은 쪽 제목을 화면 이름(「이번 달」)으로 남기고 빈 상태 하나가 상태를 말한다. 예산 넘음 알림과 고정 지출 알림을 같은 채운 꼴로 맞췄다(`ui-alert--outline`을 걷었다). 아래 두 절(다가오는 고정 지출·최근 거래)은 `ui-grid--align-heads`라 목록과 표가 같은 높이에서 시작한다. 연간 보고 표의 첫 열(「지출 합계」)은 꺾지 않는다.
-
-고친 기록(2026-12-07, 밀도 적용): 네 쪽에 `regular` 밀도를 명시했다(`<html data-density="regular">`). 본문 자리는 쪽 틀(`ui-page`)이고 거래 내역 쪽 머리는 `ui-page-header`다. 거래 내역 표에만 `ui-table--compact`를 달아 한 화면에 거래를 더 보인다. 작은 단추 변형과 숫자 변형을 지우고 역할 변형을 쓴다. 대시보드의 두 열 절 사이는 `ui-grid--gap-section`이다. 나누기 서랍의 「줄 더하기」 글자 단추 줄만 `ui-cluster--16`을 남긴다. 여백 없는 글자 단추 옆은 부품 바닥처럼 밀도와 관계없이 16이다(CHANGELOG 「글자 단추와 아이콘 도구 단추를 나눴다」). 거래 표는 내용 열이 남는 폭을 갖는다(열 머리 `ui-table__primary`). 분류 칸은 꺾지 않아(`ui-table__nowrap`) 나눈 거래의 태그 둘이 한 줄에 선다.
-
-고친 기록(2026-12-06, 샘플 화면 검토): 거래 나누기 줄의 금액 칸이 메모 칸보다 짧던 것은 NumberInput 폭이 내용에 맞춰지는 탓이라 `ui-number-input--block`을 붙였고, 「셋째 줄 지우기」를 줄 밖으로 옮겼다. 검색 칸 폭을 기간 칸과 맞췄다. 390px 거래 표는 분류·결제 수단·금액 칸을 감추고 첫 칸 아래 줄에 태그와 금액을 둬 가로 스크롤 없이 보인다(내용 줄임 폭도 줄였다). 예산 표는 390px에서 줄마다 덩어리로 쌓는다. 가구원 칸은 아바타 하나에 전체 이름을 aria-label로 단다.
-
-고친 기록(2026-12-06, 모바일 CSS 작업): 예산 사용 막대에 달이 지난 비율 자리의 「오늘」 눈금을 달았다. 예산 넘은 분류 알림을 테두리 경고(`ui-alert--warning ui-alert--outline`)로 바꿨다. 요약 숫자를 한 면 묶음으로 묶었다. 누적 지출 선은 이번 달을 지금 계열, 지난달을 비교 계열로 그린다. 거래 내역과 연간 보고의 위치 안내 문장(「오른쪽에서」, 「왼쪽 상자로」, 「왼쪽 분류 열」)을 위치 낱말 없는 문장으로 바꿨다. 767px 이하에서는 상단 막대의 메뉴 단추 대신 아래 탭 막대(MobileNav) 네 칸을 쓴다.
 
 ## 끝나면 확인할 것
 

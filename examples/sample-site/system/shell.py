@@ -266,7 +266,7 @@ def render(data, ic, page_file, text, agent_links=()):
         body += SAMPLE_SCRIPT
     aside = toc(ic) if 'data-frame="read"' in main and page_file not in NO_TOC else ""
     out = ('<a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>\n'
-           '<!-- 겉 틀 뼈대: build.py(shell.py)가 쪽마다 다시 쓴다. 손으로 고치지 않는다. app.js 가 같은 자리의 진짜 틀로 바꾼다 -->\n'
+           '<!-- 겉 틀 뼈대: 스크립트가 그리기 전에 보이는 틀이다. app.js 가 같은 자리의 진짜 틀로 바꾼다 -->\n'
            f'{top}\n<div class="ui-page-shell ui-page-shell--fold-lg" data-shell="frame">\n{nav}'
            f'  {main}\n{agent_noscript(page_file, hrefs) if hrefs else ""}{header}{body}{aside}  </main>\n</div>\n')
     return text[:m.start()] + out + text[m.end():]

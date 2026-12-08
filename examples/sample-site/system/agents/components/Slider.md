@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 입력). 범위 입력. 네이티브 `input type="range"`를 꾸민 것으로, 끌어서 숫자 값을 고른다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=Slider>
-- 원천: <https://yjun1806.github.io/armatura/components/Slider/README.md>, <https://yjun1806.github.io/armatura/components/Slider/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/Slider/README.md>, <https://yjun1806.github.io/armatura/components/Slider/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일

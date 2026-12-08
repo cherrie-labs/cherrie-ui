@@ -3,7 +3,7 @@
 Armatura 템플릿(화면 견본, 분류: 갤러리, 밀도: `spacious`). 사진을 정사각 칸 격자로 늘어놓고, 분류로 거르고, 누르면 대화상자에서 크게 보는 갤러리 쪽 견본이다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=TemplateGallery>
-- 원천: <https://yjun1806.github.io/armatura/components/TemplateGallery/README.md>, <https://yjun1806.github.io/armatura/components/TemplateGallery/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/TemplateGallery/README.md>, <https://yjun1806.github.io/armatura/components/TemplateGallery/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 이 템플릿 스타일로 만들기

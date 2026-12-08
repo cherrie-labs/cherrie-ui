@@ -3,7 +3,7 @@
 Armatura 부품으로 만든 샘플 사이트 9곳. 분야와 밀도가 다르다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/samples.html>
-- 원천: <https://yjun1806.github.io/armatura/examples/sample-site/README.md>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/examples/sample-site/README.md>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 | 사이트 | 분야 | 밀도 | 무엇 | 짝 문서 |

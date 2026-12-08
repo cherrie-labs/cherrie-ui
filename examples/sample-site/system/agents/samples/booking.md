@@ -3,7 +3,7 @@
 Armatura 샘플 사이트(분야: 예약, 밀도: `regular`). 원데이 수업·작업실 예약. 날짜와 시간대 고르기, 인원별 금액, 단계형 예약과 취소가 있다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/samples.html?site=booking>
-- 원천: <https://yjun1806.github.io/armatura/examples/sample-site/booking/README.md>, <https://yjun1806.github.io/armatura/examples/sample-site/booking/capture.json>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/examples/sample-site/booking/README.md>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 쪽
@@ -135,8 +135,7 @@ Armatura 샘플 사이트(분야: 예약, 밀도: `regular`). 원데이 수업·
 
 ### 여는 법
 
-1. `src/`를 바꿨으면 `python3 scripts/build_bundle.py`를 실행한다.
-2. `examples/sample-site/booking/index.html`을 브라우저로 연다. 서버는 필요 없다.
+1. `examples/sample-site/booking/index.html`을 브라우저로 연다. 서버는 필요 없다.
 
 ### 화면과 쓰는 컴포넌트
 
@@ -172,7 +171,7 @@ faker는 진행자 이름과 숫자 흩뿌리기에만 쓴다. 수업 이름·�
 
 ### 사진
 
-`../shared/images.js`(전역 `SampleImages`)가 생기면 사진을 쓴다. 지금은 파일이 없어 사진 자리가 AspectRatio 빈 자리로, 진행자는 글자 아바타로 보인다. 파일이 생기면 네 HTML의 `assets/app.js` 앞에 `<script src="../shared/images.js"></script>` 한 줄을 넣는다. 없는 파일을 미리 부르면 콘솔 오류가 나서 아직 넣지 않았다. `App.imageOf`는 `SampleImages`의 모양(배열·키 사전, 문자열·`{ src, alt }`)을 모르는 채로 짜 두었다. 진행자 일부(`host.photo: null`)는 사진이 생겨도 글자 아바타로 남는다.
+`../shared/images.js`(전역 `SampleImages`)의 사진을 쓴다. 사진을 읽지 못하면 사진 자리가 AspectRatio 빈 자리로 보인다. `people`이 비어 있어 진행자는 글자 아바타다. `App.imageOf`는 `SampleImages`의 모양(배열·키 사전, 문자열·`{ src, alt }`)을 모르는 채로 짜 두었다. 진행자 일부(`host.photo: null`)는 사진이 있어도 글자 아바타로 남는다.
 
 ### 주소로 여는 상태
 
@@ -194,43 +193,6 @@ faker는 진행자 이름과 숫자 흩뿌리기에만 쓴다. 수업 이름·�
 | `mine.html?act=review` | 가장 최근 지난 예약의 후기 쓰기를 연다 |
 
 시나리오 값은 화면 안의 링크를 따라가도 유지된다.
-
-### 점검 순서
-
-1. 캡처 검사를 돌린다. 이 폴더의 `capture.json`에 적힌 10개 상태를 찍는다.
-
-   ```sh
-   node tools/capture/capture.mjs --only 'Sample-booking-*' --out out/capture/booking
-   ```
-
-2. 직접 눌러 본다.
-   - 찾기: 지역에 「애월」을 치고 고른 뒤 분류 「목공」을 켜면 빈 결과가 나온다. 「조건 지우기」로 돌아온다.
-   - 상세: 인원을 1명과 2명으로 바꾸며 1자리 남은 시간대가 켜지고 꺼지는지 본다. 390px에서 달력이 칸 안에 드는지 본다.
-   - 예약: 2단계를 비워 제출해 빈 칸 문구와 틀린 꼴 문구가 다른지 본다. 결제 중 스피너, 완료의 예약 번호 복사와 「일정에 추가」.
-   - 내 예약: 겹친 두 예약 가운데 하나를 16:00으로 바꾸면 겹침 경고가 사라진다. 취소하면 탭 개수와 환불 금액이 바뀐다. 짧은 후기는 「10자 이상」 오류가 난다.
-
-`assets/app.css`에는 이 샘플에만 있는 배치만 둔다. Armatura의 결함을 여기서 덮어 가리지 않는다.
-
-### 지금 보이는 결함
-
-2026-12-05 만들면서 찾았다. 고치지 않고 적어 둔다.
-
-| 어디서 보이나 | 무엇 | 원인 |
-| --- | --- | --- |
-| `reserve.html?…&step=2&invalid=1`, 동의 체크박스 | 오류 문장이 체크박스 줄 안 왼쪽에 끼어 들어가 상자와 글자를 밀어낸다 | FieldValidate가 오류 문장을 「칸 바로 뒤」에 만든다. 체크박스 `input`은 `label.ui-check`(가로 flex) 안에 있어서 문장이 flex 자식이 된다 |
-| 같은 화면, 휴대폰 번호·이메일 칸 | 오류 문장이 도움말보다 위에 붙는다. 도움말이 있는 칸과 없는 칸의 오류 위치가 다르다 | 위와 같은 원인(칸 바로 뒤에 삽입) |
-| `reserve.js` 2단계 | 소비자 `submit` 처리기가 FieldValidate보다 먼저 붙으면 검증 없이 다음 단계로 넘어간다. 이 샘플은 처리기를 붙이기 전에 `Armatura.init`을 불러 피했다 | FieldValidate가 `submit`을 버블 단계에서 듣고 `preventDefault`만 한다. 검증 결과를 알리는 이벤트가 없어 소비자는 붙인 순서에 기대야 한다 |
-| `detail.html` 예약 칸(폭 약 420px) | 달력 머리(월 이름과 앞뒤 단추)는 칸 폭을 다 쓰는데 날짜 표는 280px로 왼쪽에 붙어, 오른쪽 넘김 단추가 표에서 떨어져 보인다 | Calendar 표가 고정 폭이고 머리만 부모 폭을 따른다 |
-| `detail.html?id=R09` | 모든 날이 꺼진 달력이 이번 달(12월)이 아니라 마지막 달(2027년 1월)을 연다 | 값이 없을 때 첫 포커스 날을 찾으며 꺼진 날을 건너뛰다 `max`까지 간다(추정) |
-| 모든 달력 | 「오늘」 표시가 실제 시계(2026-12-05)를 따라, 기준 시각 12-04로 짠 화면과 하루 어긋난다 | Calendar·DateRangeInput에 기준 날짜를 주는 옵션이 없다(`dateUtil.today()`가 `new Date()`) |
-| `index.html` 날짜 칸 | 빠른 범위가 과거 쪽(오늘·지난 7일·지난 30일·이번 달·지난달)만 있어 예약 화면에는 쓸 것이 없다. 이 샘플은 `data-presets=""`로 껐다 | 미래 범위(이번 주말·다음 7일)나 제품이 범위를 정의하는 방법이 없다 |
-| `reserve.html?…&done=1` 예약 번호 줄 | 복사 단추가 있는 줄은 이름(`dt`)이 값보다 몇 px 위에 떠 다른 줄과 맞지 않는다 | MetadataList 값 칸이 단추 높이(32px)만큼 커지는데 이름 칸은 위 정렬이다 |
-| `mine.html` 시간 바꾸기·후기 대화상자 | 폼을 머리·몸·발 바깥에 감싸면 세 부분 사이 간격이 사라진다. 이 샘플은 `form` 자체에 `ui-dialog`를 달았다 | Dialog 간격이 `.ui-dialog`의 grid `gap`이라 사이에 낀 요소가 있으면 안 먹는다. README에 폼 대화상자 마크업 안내가 없다 |
-| 아이콘 | 매장·달력 X·달력 더하기·말풍선 글 아이콘이 없어 `map-pin`·`calendar-blank`·`chat-circle`로 대신했다 | `vendor/phosphor`에 들인 아이콘이 적다(결함이라기보다 들일 목록) |
-
-고친 기록(2026-12-07, 밀도 적용): 네 쪽에 `regular` 밀도를 명시하고 본문을 쪽 틀(`<main class="ui-page">`)로 바꿨다. 찾는 조건 묶음은 카드(`ui-card`)다. 결과 카드는 한 줄에서 높이가 같다. 상세의 예약 칸에서 빈 알림 자리가 묶음 간격을 두 번 넣던 것(24px)을 비면 숨기게 고쳤다. 숫자 변형과 `--space-16` 이상 직접 값을 역할로 바꿨다. 휴대폰 번호 칸은 `ui-field--medium` 폭이다. 글자 단추(「이전」·「예약 취소」)가 든 단추 줄 둘(`reserve.js` 결제 단계, `mine.js` 예약 카드)만 `ui-cluster--16`을 남긴다. 여백 없는 글자 단추 옆은 부품 바닥처럼 밀도와 관계없이 16이다(CHANGELOG 「글자 단추와 아이콘 도구 단추를 나눴다」). 찾기 카드의 종류·분류 두 묶음 사이는 두 열 폼 줄과 같은 `ui-cluster--block`이다(24→16).
-
-고친 기록(2026-12-06, 샘플 화면 검토): 내 예약 카드를 사진·글·오른쪽 칸(상태, 금액, 단추) 세 칸으로 나누고, 767px 아래에서는 오른쪽 칸을 글 아래로 내린다. 상세의 시간대 카드를 한 칸으로 쌓았다. 찾기 쪽의 종류 고르기를 분류와 같은 작은 토글 단추로 맞췄다. 상세·예약 쪽에서도 「찾기」가 지금 자리로 보인다. 예약 동의 문구에 환불 규정(3일 전까지 전액, 1~2일 전 50%, 당일 없음)을 적었다.
 
 ## 끝나면 확인할 것
 

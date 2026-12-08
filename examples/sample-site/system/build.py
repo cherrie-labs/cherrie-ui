@@ -22,7 +22,8 @@ from usage import block, components_in, used_in, own_stems  # noqa: E402
 from build_dist import subject_classes  # noqa: E402
 import shell  # noqa: E402
 import agents  # noqa: E402
-from component_doc import api_tables, changelog_entries, component_doc, contrast_rows, css_rule_index, rule_tokens, section_name_issues, when_issues  # noqa: E402
+from public_scope import clean_md  # noqa: E402
+from component_doc import api_tables, component_doc, contrast_rows, css_rule_index, rule_tokens, section_name_issues, when_issues  # noqa: E402
 from guides import build as guides  # noqa: E402
 from density import role_tokens  # noqa: E402
 import build_themes  # noqa: E402
@@ -141,7 +142,7 @@ def folder_entries(comp_dir=None):
         source = rd.read_text() if rd.exists() else ""
         e = {
             "name": d.name, "group": group,
-            "summary": first_paragraph(source),
+            "summary": first_paragraph(clean_md(source)),
             "readme": rd.exists(),
             "readmeSource": source,
             "previewHeight": int(h.group(1)) if h else 480,
@@ -179,12 +180,10 @@ def components():
 
     def contrast_pack(used):
         return used, contrast_rows(used, pair_list, lambda fg, bg: {t: round(contrast(fg, bg, t, base), 2) for t in themes(base)})
-    entries = changelog_entries()
     docs = {}
     helpers = {
         "api": lambda n, stems, blocks, texts: api_tables(n, stems, blocks, texts, set(tokens), lambda v: tokens[v]["kind"],
                                                           subject_classes, block),
-        "changes": entries,
         # 접근성 절의 대비 표: 부품 몫 CSS 규칙이 읽는 색 토큰(component_doc.rule_tokens)의 조합 가운데 check_contrast.py 의 pairs() 에 든 것.
         # 같은 계산식으로 기본 프리셋 두 테마에서 잰다. (색 토큰, 대비 행)을 돌려준다
         "contrast": lambda stems, blocks: contrast_pack(rule_tokens(rule_index, stems, blocks, claimed, color_names)),
@@ -304,11 +303,10 @@ NAV = [
         ("samples", "samples.html", {"fixed": "전체 목록"}),
     ]),
     # 화면을 짤 때 되풀이해 찾는 해법(패턴)과 표준 문구(문구)
+    # 저장소를 고치는 사람용 쪽(변경 기록 changelog.html · 고치는 법 contributing.html)은 두지 않는다. 옛 주소는 그 쪽 HTML(<meta name="armatura-moved">)이 개요로 넘긴다
     ("guides", "가이드", [
         ("patterns", "patterns.html", "패턴"),
         ("content", "content.html", "문구"),
-        ("changelog", "changelog.html", "변경 기록"),
-        ("contributing", "contributing.html", "고치는 법"),
     ]),
 ]
 

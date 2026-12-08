@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 겹침). 링크나 아바타에 포인터를 올리면 뜨는 미리보기 카드이며, 안에 링크와 단추를 둘 수 있다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=HoverCard>
-- 원천: <https://yjun1806.github.io/armatura/components/HoverCard/README.md>, <https://yjun1806.github.io/armatura/components/HoverCard/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/HoverCard/README.md>, <https://yjun1806.github.io/armatura/components/HoverCard/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일

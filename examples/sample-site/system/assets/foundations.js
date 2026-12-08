@@ -504,7 +504,7 @@
       return [H(`<a class="ui-link" href="${esc(siteLink(s))}">${esc(s.name)}</a>`), H(`<span class="ui-table__nowrap">${esc(s.field)}</span>`), H(`<code class="ui-code">${esc(s.density)}</code>`), H(notes ? inline(notes) : '<span class="ui-text ui-text--subtle">—</span>')];
     });
     return tokenTable("밀도 단계", ["단계", "고르는 화면"], levelRows, { primary: 1, narrow: i => i === 0 ? "title" : "block" }) +
-      sub("샘플 사이트의 밀도", `${muted(inline("각 사이트 쪽의 `<html>`과 쪽 틀(`ui-page`)에 단 속성이다. `build.py`가 HTML에서 읽는다."))}${tokenTable("샘플 사이트의 밀도", ["사이트", "분야", "data-density", "폭"], siteRows, { primary: 3, narrow: i => i === 0 ? "title" : i === 2 ? "end" : "meta", nowrap: i => i < 3 })}`, "pick-sites");
+      sub("샘플 사이트의 밀도", `${muted(inline("각 사이트 쪽의 `<html>`과 쪽 틀(`ui-page`)에 단 속성이다."))}${tokenTable("샘플 사이트의 밀도", ["사이트", "분야", "data-density", "폭"], siteRows, { primary: 3, narrow: i => i === 0 ? "title" : i === 2 ? "end" : "meta", nowrap: i => i < 3 })}`, "pick-sites");
   }
 
   /* 5. 섞는 규칙: docs/foundations/space.md 「밀도」의 네 경우와 짝 둘 */
@@ -607,15 +607,12 @@
     return `<div class="ui-stack ui-stack--group"><div class="ui-grid app-gutter-pair">${screen("600px 이상: 표는 쪽 여백 안의 상자", false)}${screen(`600px 미만: 표가 쪽 여백만큼 밖으로 나가 화면 끝까지 붙고, 행 글자는 쪽 제목과 같은 선`, true)}</div>${muted(inline(`파랗게 칠한 띠가 \`page-gutter\`다. ${esc(levelName)} 밀도의 \`:root\` 값은 768px 이상 ${esc(wide)}, 미만 ${esc(narrow)}다. \`AppShell\` 본문·\`TopNav\` 안쪽·\`Container\`·쪽 틀(\`ui-page\`)이 이 값을 같은 식으로 읽는다. 그림의 두 문장은 \`docs/foundations/layout.md\` 「배치」의 「600px 미만에서 목록·표·요약 묶음은 화면 끝까지 붙는다」를 줄였다.`))}</div>`;
   }
 
-  /* 9. 검사: 판정 이름은 검사기 원천(density.py · check_spacing.py · audit.mjs)에서 build.py 가 읽는다 */
+  /* 9. 검사: 정적 검사(check_spacing.py) 판정 이름과 제품 코드에서의 설명. build.py 가 검사기 원천에서 읽는다.
+     저장소를 고칠 때만 도는 빌드 검사(density.py)와 쪽 단위 검사(캡처 도구)는 싣지 않는다. 옛 절 주소(#check-build · #check-page)는 이 절로 간다 */
   function checkTables() {
     const c = D.guides.foundations.checks;
-    const build = tokenTable("빌드 검사", ["번호", "보는 것"], c.build.map(b => [H(`<span class="app-mono">${b.num}</span>`), b.text]), { primary: 1, narrow: i => i === 0 ? "end" : "block" });
-    const spacing = tokenTable("정적 검사", ["판정", "어기는 경우", "샘플에서"], c.spacing.map(x => [H(`<span class="ui-table__nowrap">${esc(x.name)}</span>`), x.text, H(x.fail ? '<span class="ui-badge ui-badge--danger ui-badge--subtle"><span class="ui-badge__dot"></span>실패</span>' : '<span class="ui-badge ui-badge--warning ui-badge--subtle"><span class="ui-badge__dot"></span>경고</span>')]), { primary: 1, narrow: i => i === 0 ? "title" : i === 2 ? "end" : "block" });
-    const page = tokenTable("쪽 단위 검사", ["판정", "샘플에서"], c.gates.map(n => [H(`<span class="ui-table__nowrap">${esc(n)}</span>`), H('<span class="ui-badge ui-badge--danger ui-badge--subtle"><span class="ui-badge__dot"></span>실패</span>')]).concat(c.warnings.map(n => [H(`<span class="ui-table__nowrap">${esc(n)}</span>`), H('<span class="ui-badge ui-badge--warning ui-badge--subtle"><span class="ui-badge__dot"></span>경고</span>')])), { primary: 0, narrow: i => i === 0 ? "title" : "end" });
-    return sub("빌드 검사", `${muted(inline("`python3 scripts/build_tokens.py`가 밀도 역할을 `tokens.css`에 낼 때 본다(`scripts/density.py`). 어기면 `tokens.css`를 쓰지 않고 종료 코드 1이다."))}${build}`, "check-build") +
-      sub("정적 검사", `${muted(inline("`python3 scripts/check_spacing.py`가 샘플 사이트의 마크업·CSS 글자를 읽는다. `--root 제품 폴더`로 제품 코드를 보면 모두 경고다(쓰는 법은 [시작하기 「내 코드가 규칙을 지키나」](getting-started.html#u-check))."))}${spacing}`, "check-static") +
-      sub("쪽 단위 검사", `${muted(inline(`\`node tools/capture/capture.mjs --only 'Sample-*'\`가 샘플 쪽을 밝음 1200·700·390px로 띄워 잰다(\`auditPage\`). 관문 ${c.gates.length}개에 걸리면 캡처가 실패하고 종료 코드 1이다. \`--page-advisory\`를 붙이면 관문도 경고로만 남는다. 요소에 \`data-audit-skip="<판정>: <이유>"\`를 달면 그 판정에서 뺀다.`))}${page}`, "check-page");
+    const spacing = tokenTable("정적 검사", ["판정", "어기는 경우"], c.spacing.map(x => [H(`<span class="ui-table__nowrap">${esc(x.name)}</span>`), x.text]), { primary: 1, narrow: i => i === 0 ? "title" : "block" });
+    return sub("정적 검사", `${muted(inline("`python3 scripts/check_spacing.py --root <제품 폴더>`가 제품 코드의 마크업·CSS 글자를 읽는다. 판정은 모두 경고이고, `--strict`를 붙이면 경고가 하나라도 있을 때 종료 코드 1이다(쓰는 법은 [시작하기 「내 코드가 규칙을 지키나」](getting-started.html#u-check))."))}${spacing}`, "check-static");
   }
 
   /* 미리보기 예시 묶음 하나를 예시 틀(Example)로: 컴포넌트 상세의 「변형과 상태」와 같은 틀·코드다 */
@@ -913,7 +910,7 @@
     const head = ["관계", "역할"].concat(lvHead());
     return tokenTable("절 리듬", head, rel, { primary: 0, narrow: i => i === 0 ? "title" : i === 1 ? "end" : LEVEL_NARROW, nowrap: i => i > 0 }) +
       `<p class="ui-text ui-text--sm ui-text--muted">${inline("읽는 글(`ui-prose`)도 같은 역할을 읽는다. 문단 ↔ 문단은 `gap-block`, 제목 위는 `gap-section`, 제목 아래는 `gap-group`이다. 그래서 제목 아래가 제목 위보다 좁다.")}</p>` +
-      sub("제목 순서", `${muted(inline("값은 글자 크기/줄 높이(px)다. 쪽 > 절 > 카드 순서를 모든 밀도와 좁은 폭에서 지킨다. `build_tokens.py`의 빌드 검사 5가 이 순서를 본다."))}${tokenTable("제목 순서", ["제목", "역할"].concat(lvHead()), heads, { primary: 0, narrow: i => i === 0 ? "title" : i === 1 ? "end" : LEVEL_NARROW, nowrap: i => i > 0 })}`, "rhythm-headings") +
+      sub("제목 순서", `${muted(inline("값은 글자 크기/줄 높이(px)다. 쪽 > 절 > 카드 순서를 모든 밀도와 좁은 폭에서 지킨다."))}${tokenTable("제목 순서", ["제목", "역할"].concat(lvHead()), heads, { primary: 0, narrow: i => i === 0 ? "title" : i === 1 ? "end" : LEVEL_NARROW, nowrap: i => i > 0 })}`, "rhythm-headings") +
       foundationExample("Section/밀도 세 단계");
   }
 

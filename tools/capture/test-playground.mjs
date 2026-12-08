@@ -254,7 +254,7 @@ try {
     assert.equal(def.v, 'default', '견본 테마 고르기: 기본 스타일 값은 default 다');
     assert.equal(def.c, def.text, `견본 테마 고르기: 기본 스타일 글자는 본문 글자 색이다(${def.c} · ${def.text})`);
     // 견본 테마가 있으면 쪽 머리 설명이 견본 테마를 말한다
-    assert.match(await page.locator('.ui-page-header__meta').innerText(), /견본 테마/);
+    assert.match(await page.locator('.ui-page-header__meta:not(.app-agent-line)').innerText(), /견본 테마/);
     checks += 5;
     await page.done();
   }

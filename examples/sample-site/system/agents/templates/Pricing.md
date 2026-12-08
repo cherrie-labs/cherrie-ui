@@ -3,7 +3,7 @@
 Armatura 템플릿(화면 견본, 분류: 콘텐츠, 밀도: `spacious`). 요금제 세 칸, 요금제별 기능 비교표, 자주 묻는 질문을 띠 셋으로 쌓은 요금 쪽 견본이다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=TemplatePricing>
-- 원천: <https://yjun1806.github.io/armatura/components/TemplatePricing/README.md>, <https://yjun1806.github.io/armatura/components/TemplatePricing/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/TemplatePricing/README.md>, <https://yjun1806.github.io/armatura/components/TemplatePricing/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 이 템플릿 스타일로 만들기

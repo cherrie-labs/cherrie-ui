@@ -2,7 +2,7 @@
 
 다른 프로젝트나 아티팩트에서 「Armatura 기반으로 디자인 뼈대를 세워 줘」라는 요청을 받은 에이전트가 이 문서를 따른다. Armatura는 설치해서 업데이트를 받는 패키지가 아니라, **읽고 필요한 만큼 복사해 가는 원본**이다. 복사해 간 파일은 그 프로젝트의 것이 된다.
 
-- 원본: https://github.com/yjun1806/armatura (공개) · 로컬 `~/Documents/projects/armatura`
+- 원본: https://github.com/yjun1806/armatura (공개). 이 문서는 원본을 내려받은 폴더를 「원본을 받은 폴더」라 부른다.
 - 둘러보기: 문서 사이트 https://yjun1806.github.io/armatura/examples/sample-site/system/ (컴포넌트·템플릿을 눌러 볼 수 있다)
 
 - 브라우저 기준선: 각 브라우저의 최신 판, Safari 26 이다. CSS가 `popover`·`@starting-style`·anchor positioning 을 쓰고, JS는 ES2022 문법이다(`docs/platform.md` 「브라우저와 플랫폼 기능」). 복사해 가는 프로젝트가 더 낮은 브라우저를 지원해야 하면 그 프로젝트에서 따로 바꾼다.
@@ -15,7 +15,7 @@ Claude Code·Codex 같은 AI 도구에 아래 안내문을 그대로 붙여 넣�
 이 프로젝트의 화면을 Armatura 디자인 시스템으로 만든다. https://yjun1806.github.io/armatura/llms.txt 를 원문 그대로 받아 읽고, 거기 적힌 시작 순서를 따른다.
 ```
 
-`dist/AGENTS.armatura.md`는 이 문서와 `docs/`의 핵심 규칙을 한 파일로 줄인 규칙 요약 파일이다. 이 문서의 절과 `docs/foundations/space.md` 「간격」, `docs/foundations/color.md` 「상태 색」 절은 그대로 옮긴다. `docs/foundations/type.md` 「글자」와 원칙 절(`docs/principles.md`, 「접근성」「아이콘」)은 항목마다 첫 문장(짧거나 예외를 말하면 둘째 문장까지)만 옮긴다. 제품 루트에 놓이는 파일이라, 원본 경로는 `<Armatura 원본>/docs/principles.md`처럼 앞에 원본 표시를 붙인다. `python3 scripts/build_rules.py`가 만들고 `python3 scripts/build_dist.py`도 함께 만든다. 원천을 고친 뒤 다시 만들지 않으면 `python3 scripts/test_build_dist.py`가 실패한다.
+`dist/AGENTS.armatura.md`는 이 문서와 `docs/`의 핵심 규칙을 한 파일로 줄인 규칙 요약 파일이다. 이 문서의 절과 `docs/foundations/space.md` 「간격」, `docs/foundations/color.md` 「상태 색」 절은 그대로 옮긴다. `docs/foundations/type.md` 「글자」와 원칙 절(`docs/principles.md`, 「접근성」「아이콘」)은 항목마다 첫 문장(짧거나 예외를 말하면 둘째 문장까지)만 옮긴다. 제품 루트에 놓이는 파일이라, 원본 경로는 `<Armatura 원본>/docs/principles.md`처럼 앞에 원본 표시를 붙인다. `python3 scripts/build_dist.py`가 합본과 함께 만든다.
 
 ## 먼저 읽을 것
 
@@ -32,8 +32,7 @@ Claude Code·Codex 같은 AI 도구에 아래 안내문을 그대로 붙여 넣�
 
 ```bash
 git clone https://github.com/yjun1806/armatura.git /tmp/armatura && cd /tmp/armatura
-python3 scripts/brand.py "#e8590c"      # brand-50~900 생성 + 두 테마 대비 검사(실패면 종료 코드 1)
-python3 scripts/build_bundle.py
+python3 scripts/brand.py "#e8590c"      # brand-50~900 생성 + tokens.css 다시 쓰기 + 두 테마 대비 검사(실패면 종료 코드 1)
 ```
 대표색이 없으면 기본 스타일(검정 주 단추·체리 캔디 키 컬러)을 그대로 쓴다. 글꼴을 바꾸려면 `tokens.json`의 `type.families` 세 줄만 바꾸고 `python3 scripts/build_tokens.py`.
 
@@ -132,10 +131,10 @@ https://yjun1806.github.io/armatura/themes/<id>.css
 간격 정적 검사(`scripts/check_spacing.py`)를 내 프로젝트 폴더에 돌린다. `--root`에 화면 코드가 든 폴더를 준다.
 
 ```bash
-# 걸린 자리마다 한 줄씩 보인다
-python3 ~/Documents/projects/armatura/scripts/check_spacing.py --root ./src --verbose
+# 걸린 자리마다 한 줄씩 보인다(<원본을 받은 폴더>는 원본을 내려받은 경로)
+python3 <원본을 받은 폴더>/scripts/check_spacing.py --root ./src --verbose
 # 경고가 하나라도 있으면 종료 코드 1(지속 통합에서 막을 때)
-python3 ~/Documents/projects/armatura/scripts/check_spacing.py --root ./src --strict
+python3 <원본을 받은 폴더>/scripts/check_spacing.py --root ./src --strict
 ```
 
 - 읽는 파일은 `.html`·`.css`·`.scss`·`.js`·`.jsx`·`.ts`·`.tsx`·`.vue`·`.svelte`다. `.scss`의 `//` 줄 주석은 읽지 않는다.
@@ -145,7 +144,7 @@ python3 ~/Documents/projects/armatura/scripts/check_spacing.py --root ./src --st
 - 복사해 온 Armatura 파일은 보지 않는다. 이름이 `armatura.css`·`armatura.js`이거나, 첫 세 줄에 원본 머리(`/* Armatura @v0.1.<N> …`, 예전 꼴 `/* Armatura @<sha> */`, `/* Armatura — …`, `/* @ds-bundle`)가 있거나, CSS가 `@layer armatura {` 블록을 여는 파일이다. 그래서 `tokens.css`·`bundle.css`를 따로 복사했거나 `armatura.min.css`처럼 이름을 바꿔도 빠진다.
 - 판정은 일곱이다(밀도 속성·원시 간격·역할 건너뛰기·숫자 변형·역할 토큰 덮기·작은 변형·옛 쪽 여백). 다른 폴더를 볼 때는 모두 경고이고, `--strict`를 붙이지 않으면 종료 코드는 0이다.
 - 밀도는 `--density compact`처럼 준다. 주지 않으면 검사가 `--root`에서 위로 올라가며 `index.html`·`public/index.html`·`src/app.html`·`app.html`의 `<html data-density>`를 찾는다. `package.json`이나 `.git`이 있는 폴더에서 멈춘다. 못 찾으면 출력 첫 줄에 「밀도: 모른다」를 알리고 「작은 변형」을 세지 않는다.
-- 이 검사는 글자만 읽는다. 브라우저로 띄워 재는 쪽 단위 검사(`tools/capture/audit.mjs`)는 원본의 샘플에만 돈다. 화면은 두 테마와 390px 폭에서 직접 열어 본다.
+- 이 검사는 글자만 읽는다. 브라우저로 띄운 화면은 재지 않으므로, 화면은 두 테마와 390px 폭에서 직접 열어 본다.
 
 ## 아티팩트에서
 

@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 배치). 같은 자리의 내용을 바꾸는 탭. 밑줄 탭과 분할 단추 두 모양이 있다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=Tabs>
-- 원천: <https://yjun1806.github.io/armatura/components/Tabs/README.md>, <https://yjun1806.github.io/armatura/components/Tabs/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/Tabs/README.md>, <https://yjun1806.github.io/armatura/components/Tabs/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일
@@ -140,7 +140,7 @@ Armatura 컴포넌트(분류: 배치). 같은 자리의 내용을 바꾸는 탭.
 - 분할 단추는 바깥 요소에 `ui-tabs--segmented`를 더한다.
 - 개수는 탭 안의 `ui-badge ui-badge--count`다. 탭 안에서는 체리 원이 아니라 중립 회색 원(`surface-hover` 바탕, `text-2` 글자)이고, 고른 탭의 개수 글자만 `text`다. 분할 탭(`--segmented`)은 틀이 `surface-sunken`이라 고르지 않은 탭의 개수 원을 한 단계 진한 `surface-pressed`로 띄운다(틀과 같은 값이면 원이 사라지고 숫자만 뜬다). 원 바탕을 `surface-sunken`으로 두면 어두운 테마 카드(`surface`) 위에서 1.07:1 이라 카드 안 탭의 개수 원이 사라진다. 체리는 한 화면 세 자리까지라 탭 개수가 그 자리를 다 쓰지 않게 한다.
 - 표시줄(`ui-tabs__indicator`)은 스크립트가 목록 맨 앞에 만든다. 표시줄이 생기면 탭의 `::after` 밑줄은 숨는다.
-- 밑줄 탭의 첫 탭은 앞 여백이 0이다. 첫 글자와 밑줄이 탭 줄 위의 제목·아래 본문과 같은 x에서 시작한다. 밑줄은 글자 양쪽으로 탭 여백 − 4px(다른 탭은 4px, 첫 탭 앞쪽은 0) 나온다. 분할 단추(`--segmented`)는 상자라 그대로다. 쪽 검사 「절 안 시작선」이 첫 탭 글자 x를 잰다.
+- 밑줄 탭의 첫 탭은 앞 여백이 0이다. 첫 글자와 밑줄이 탭 줄 위의 제목·아래 본문과 같은 x에서 시작한다. 밑줄은 글자 양쪽으로 탭 여백 − 4px(다른 탭은 4px, 첫 탭 앞쪽은 0) 나온다. 분할 단추(`--segmented`)는 상자라 그대로다.
 
 ## 예시 묶음
 

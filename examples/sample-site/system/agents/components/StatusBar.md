@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 데이터). 상태별 건수를 한 줄 막대로 잇는 누적 막대다. 칸 너비가 건수에 비례해, 전체 중 얼마가 끝났고 얼마가 막혔는지를 한눈에 보인다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=StatusBar>
-- 원천: <https://yjun1806.github.io/armatura/components/StatusBar/README.md>, <https://yjun1806.github.io/armatura/components/StatusBar/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/StatusBar/README.md>, <https://yjun1806.github.io/armatura/components/StatusBar/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일

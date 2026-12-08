@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 배치). 본문 폭을 제한하고 가운데에 놓는 상자다. 좌우 여백은 「쪽 여백(`--page-gutter`)」과 「본문 최대 폭(`content-max`, 1200px)을 넘는 만큼의 절반」 중 큰 값이다. 그래서 안쪽 폭은 넓은 화면에서 1200px이고, 좁은 화면에서는 쪽 여백만 남는다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=Container>
-- 원천: <https://yjun1806.github.io/armatura/components/Container/README.md>, <https://yjun1806.github.io/armatura/components/Container/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/Container/README.md>, <https://yjun1806.github.io/armatura/components/Container/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일

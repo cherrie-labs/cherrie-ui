@@ -3,7 +3,7 @@
 Armatura 템플릿(화면 견본, 분류: 도구, 밀도: `compact`). 왼쪽에 한 달 달력, 오른쪽에 고른 날의 일정 목록을 두고 대화상자로 새 일정을 만드는 달력 일정 견본이다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=TemplateCalendar>
-- 원천: <https://yjun1806.github.io/armatura/components/TemplateCalendar/README.md>, <https://yjun1806.github.io/armatura/components/TemplateCalendar/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/TemplateCalendar/README.md>, <https://yjun1806.github.io/armatura/components/TemplateCalendar/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 이 템플릿 스타일로 만들기
@@ -313,7 +313,7 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
         </div>
 
         <div class="app-cal">
-          <section class="ui-card" aria-label="달력" data-audit-skip="상자 안 글자 시작: 달력 머리의 달 이름은 앞뒤 넘김 단추 사이 가운데에 선다">
+          <section class="ui-card" aria-label="달력">
             <div class="ui-calendar--fill" id="cal" data-week-start="0"></div>
           </section>
           <div class="app-cal__side">

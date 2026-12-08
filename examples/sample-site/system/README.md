@@ -1,6 +1,8 @@
 # 디자인 시스템
 
-Armatura 자체를 소개하는 사이트다. 지금은 개요·시작하기·원칙, 토큰 개요와 기초 쪽 아홉(색·글자·간격·모서리·그림자·움직임·아이콘·레이아웃·접근성), 컴포넌트 목록과 상세, 템플릿 목록과 상세, 견본 테마 비교, 샘플 사이트 목록과 사이트 설명, 패턴·문구·변경 기록·고치는 법 쪽이 있고, 모든 쪽이 위 막대(구역 링크)·지금 구역의 왼쪽 탐색·이 쪽 목차·⌘K 검색·이전·다음이 있는 한 쪽 틀을 쓴다. 화면의 숫자·원칙·목록·안내 글은 저장소의 `README.md`·`USING.md`·`patterns.md`·`copy.md`·`CHANGELOG.md`·`CONTRIBUTING.md`·`tokens.json`·`components/`와 샘플 사이트의 마크업에서 만들었고, 지어낸 데이터가 없다. 샘플 묶음의 첫 쪽(`../index.html`)이 이 사이트 개요(`index.html`)로 넘기고, 서버 없이 파일로 연다. 공개 주소는 https://yjun1806.github.io/armatura/examples/sample-site/system/ 이고, `main`에 PR이 병합될 때마다 `release` 워크플로가 판을 찍은 사본을 GitHub Pages에 올린다(`docs/maintaining.md` 「판과 릴리스」). 샘플 사이트 목록은 샘플 쪽(`samples.html`)이다.
+Armatura 자체를 소개하는 사이트다. 지금은 개요·시작하기·원칙, 토큰 개요와 기초 쪽 아홉(색·글자·간격·모서리·그림자·움직임·아이콘·레이아웃·접근성), 컴포넌트 목록과 상세, 템플릿 목록과 상세, 견본 테마 비교, 샘플 사이트 목록과 사이트 설명, 패턴·문구 쪽이 있고, 모든 쪽이 위 막대(구역 링크)·지금 구역의 왼쪽 탐색·이 쪽 목차·⌘K 검색·이전·다음이 있는 한 쪽 틀을 쓴다. 화면의 숫자·원칙·목록·안내 글은 저장소의 `README.md`·`USING.md`·`patterns.md`·`copy.md`·`tokens.json`·`components/`와 샘플 사이트의 마크업에서 만들었고, 지어낸 데이터가 없다. 샘플 묶음의 첫 쪽(`../index.html`)이 이 사이트 개요(`index.html`)로 넘기고, 서버 없이 파일로 연다. 공개 주소는 https://yjun1806.github.io/armatura/examples/sample-site/system/ 이고, `main`에 PR이 병합될 때마다 `release` 워크플로가 판을 찍은 사본을 GitHub Pages에 올린다(`docs/maintaining.md` 「판과 릴리스」). 샘플 사이트 목록은 샘플 쪽(`samples.html`)이다.
+
+이 사이트의 독자는 Armatura를 가져다 쓰는 사람과 에이전트다. 저장소를 고치는 사람용 글(저장소 빌드·시험 스크립트, `tools/capture/`, `CHANGELOG.md`·`docs/maintaining.md`·`docs/repository.md`, 샘플 README의 「점검 순서」·「지금 보이는 결함」, 개인 경로)은 싣지 않는다. 원천 마크다운을 화면과 짝 문서로 옮길 때 `public_scope.py`가 걷어 내고, `tools/capture/test-public-scope.mjs`가 그린 쪽 전부와 짝 문서에서 다시 찾는다. 가져다 쓰는 사람이 돌리는 명령(`brand.py`·`check_spacing.py`·`check_contrast.py`·`build_dist.py`·`build_tokens.py`)은 남긴다. 2026-12-08까지 있던 `changelog.html`(변경 기록)·`contributing.html`(고치는 법)은 개요로 넘기는 옛 주소만 남았고(`<meta name="armatura-moved">`, `contributing.html#k-extend`는 시작하기 `#u-extend`), `docs/extending.md`는 시작하기 「변형하고 확장하는 법」 절이 옮긴다. 이름 없이 서술한 개발 기록도 싣지 않는다. 원천 README에서는 `### 캡처 판정`·`### 고친 기록` 절로 묶어 두면 빠지고, 「현재 상태:」 메모와 `data-audit-` 속성(예시 코드·놀이터·템플릿 전체 마크업)도 빠진다. 그려지는 미리보기는 원천 `preview.html` 그대로라 캡처 판정은 그대로 돈다.
 
 디자인 시스템이나 샘플 사이트를 바꾸면 다음 명령을 다시 실행한다. `assets/data.js`가 새로 만들어진다.
 
@@ -34,8 +36,6 @@ python3 examples/sample-site/system/build.py
 | `playground.html` 놀이터 | 왼쪽 HTML 편집 칸(textarea를 코드 블록 면 위에 겹치고, 밑의 pre가 highlight.js 문법 색으로 같은 글을 그린다)과 오른쪽 미리보기(iframe `srcdoc`, `sandbox`에 `allow-same-origin`이 없어 미리보기 스크립트는 이 사이트의 문서·저장소에 닿지 못한다. srcdoc 문서에서 던지는 `history.replaceState` 오류는 미리보기에만 끼운 스크립트가 삼킨다). 편집 칸은 HTML 문서 한 벌이고 `tokens.css` · `bundle.css` · `bundle.js`를 `<link>`·`<script>`로 부른다(srcdoc의 기준 주소가 이 쪽이라 상대 주소가 맞는다). 미리보기는 출처가 불투명해 이 쪽을 `file://`로 열면 저장소 파일을 부르지 못하므로(「Not allowed to load local resource」), 미리보기를 그릴 때만 그 줄을 `assets/playground-assets.js`에 담긴 글로 바꿔 `<style>`·`<script>`·`data:` 사진으로 넣는다. http로 열어도 같은 길로 그리고, 편집 칸 글·내려받기·공유 주소는 `<link>` 그대로다. 미리보기 테마와 history 오류를 삼키는 스크립트는 글을 넣기 전의 코드에 건다(넣은 `bundle.js` 주석에도 `<html …>` 글이 있어, `<html>`·`<head>` 없는 조각 코드에서 넣은 뒤에 찾으면 스크립트가 중간에 끊긴다). 미리보기 테마(밝음·어두움)와 폭(1280·390, 무대가 640px 보다 좁으면 390으로 연다)은 미리보기에만 걸고(무대가 고른 폭보다 좁으면 그 폭 화면을 `transform: scale`로 줄이고 막대에 비율을 적는다), 밀도와 견본 테마(`themes/themes.json`이 있을 때만 보인다)는 코드의 `data-density`와 테마 `<link>`(tokens.css와 bundle.css 사이)를 고친다. 불러오기는 템플릿 전부와 부품 예시 묶음 전부다(「불러오기」를 눌러야 편집 중인 글을 덮는다). 고칠 때마다 주소의 `#c=`에 코드·테마·폭을 deflate-raw(`CompressionStream`)로 줄여 담고, 「주소 복사」가 그 주소를 복사한다(deflate-raw를 못 하면 `#t=`, 잘린 주소를 열면 경고 토스트, 8,000자를 넘는 주소는 내려받기를 권하는 경고 토스트). 「HTML 내려받기」는 상대 주소를 이 쪽 기준 절대 주소로 바꾼 파일이다. 주소의 `?template=<이름>` · `?component=<부품>&example=<묶음 이름>`으로 열면 그 코드를 불러오고, 없는 이름이면 경고 토스트와 기본 예시(Card 첫 예시)를 연다. 1440px에서 편집 칸 왼쪽 · 미리보기 오른쪽(2 : 3), 놀이터 폭 960px 미만은 위아래 | PageHeader, Button, SegmentedControl, Select, CodeBlock(면·문법 색), Toast |
 | `patterns.html` 패턴 | `patterns.md` 15절. 위에 절 목록, 절 끝에 그 절 글에 이름이 나온 부품·화면 견본(`Template*`, 「Template」을 뗀 이름, 누르면 「템플릿 크게 보기」 대화상자)·샘플 화면과 그 패턴을 「」로 부르는 부품 README | List, Section, MetadataList, CodeBlock, Table |
 | `content.html` 문구 | `docs/principles.md` 「내용 원칙」 + `copy.md` 11절. 「쓴다」「대신」과 「쓰지 않는다」 열이 있는 표(위치 단어, 짧게 쓰는 문구)만 해야 할 것·하지 말 것 짝으로 그린다 | DoDont, Table, Section |
-| `changelog.html` 변경 기록 | `CHANGELOG.md`의 날짜마다 Timeline 한 줄(소제목별 건수), 날짜 절 안에 원문 소제목(고칠 것·새로 생긴 것·390px에서 달라지는 것·알려진 한계). 절 id 는 `d-<날짜>`다 | Timeline, Table, Section |
-| `contributing.html` 고치는 법 | 부품을 더하는 순서(`docs/` 문장을 단계마다 원천과 함께), `docs/maintaining.md` 전부, `docs/repository.md` 「저장소 지도」, `docs/extending.md` 「변형하고 확장하는 법」, 부품 README 의 `##` 절 이름 통계, `preview.html` 첫 줄과 분류 값 | Table, CodeBlock, CopyButton |
 
 `build.py`의 `NAV`가 탐색의 파일 이름을 정한다. 파일이 없으면 `exists: false`로 적어 화면이 거른다. 지금은 스물한 쪽이 모두 있다.
 `build.py`의 `SECTIONS`가 위 막대 가운데의 구역 링크 여섯과, 구역마다 맡는 `NAV` 묶음을 정한다. 묶음마다 구역이 꼭 하나여야 하고(아니면 `build.py`가 멈춘다), 왼쪽 탐색은 지금 쪽이 든 구역의 묶음만 그린다.
@@ -48,7 +48,7 @@ python3 examples/sample-site/system/build.py
 | 템플릿 | 템플릿 | `templates.html`(전체 목록), 템플릿 분류(`build.py`의 `TEMPLATE_CATEGORIES` 차례, 견본이 있는 분류만)마다 접히는 묶음 아래 `component.html?name=<Template 이름>` |
 | 테마 | 테마 | `themes.html`(견본 테마). 쪽이 하나라 왼쪽 탐색이 없다 |
 | 놀이터 | 놀이터 | `playground.html`(HTML 편집과 미리보기). 쪽이 하나라 왼쪽 탐색이 없다 |
-| 문서 | (묶음 이름 없음) | `patterns.html`(패턴), `content.html`(문구), `changelog.html`(변경 기록), `contributing.html`(고치는 법). 원천에 이 넷을 묶는 이름이 없어 탐색에서 묶음 제목 없이 둔다 |
+| 문서 | (묶음 이름 없음) | `patterns.html`(패턴), `content.html`(문구). 원천에 이 둘을 묶는 이름이 없어 탐색에서 묶음 제목 없이 둔다 |
 | 샘플 | 샘플 | `samples.html`(전체 목록: 사이트 카드·점검 순서), 사이트마다 `samples.html?site=<폴더>`(무엇을 보나·쪽·상태). 사이트 목록은 `samples.py`가 `../<폴더>/capture.json`과 `../README.md` 「사이트」 표에서 읽는다 |
 
 탐색의 이름은 쪽이 있으면 그 쪽 `<title>`의 「 — 」 앞 글자, 없으면 `NAV`의 이름이다. 「전체 목록」만 이름을 고정했다.
@@ -117,7 +117,6 @@ python3 examples/sample-site/system/build.py
 | 9 | 클래스·속성·이벤트·토큰 | 자기 파일(`usage.py`의 `own_stems`)의 `src/css`·`src/js`. 클래스는 자기 블록만, 속성은 `data-`·`aria-`, 이벤트는 `ui-x:y` 문자열, 명령형은 README 「명령형:」 줄, 토큰은 `var(--…)` 가운데 `tokens.json`에 있는 것. 설명 칸은 그 이름을 `코드`로 처음 부르는 README 문장이다. 그런 문장이 없는 이름은 표에 넣지 않고 표 아래에 이름만 모은다. 이름마다 `CopyButton` |
 | 10 | 관련 부품 | README 글(코드 블록 밖)에 나오는 다른 부품 이름, 처음 나온 차례. 썸네일 카드 |
 | 11 | 샘플에서 쓴 곳 | `usage.py`. 600px 미만에서는 접힌 `Accordion`으로 시작한다 |
-| 12 | 변경 기록 | `CHANGELOG.md`의 표 행·목록 항목 가운데 부품 이름(`` `이름` ``·`**이름:**`)이나 자기 블록 클래스가 나오는 것. 날짜·절 이름과 「제품이 할 일」 칸을 함께 보인다 |
 
 옛 주소 `#s-more`(쪽 끝 「더 읽기」)는 그 글이 옮겨 간 첫 절(`#s-readme-1` 또는 `#s-behavior`)로 바뀐다.
 
@@ -180,7 +179,7 @@ README의 「해야 할 것」「하지 말 것」 절 끝에 `html` 코드 블�
 | `components/<이름>/preview.html`(「새 탭에서 열기」·「미리보기만 따로 열기」) | `agents/components/<이름>.md`, 템플릿은 `agents/templates/<이름>.md` | 위 컴포넌트·템플릿 짝 문서 그대로 |
 | `examples/sample-site/<폴더>/<쪽>.html`(샘플 사이트의 쪽) | `agents/samples/<폴더>.md` | 위 사이트 설명 짝 문서 그대로 |
 | `component.html`(이름 없음) · `theme-preview.html`(테마 쪽 iframe) | `agents/components.md` · `agents/themes.md` | 목록 쪽 · 테마 쪽 짝 문서 그대로 |
-| 그 밖의 `<쪽>.html` | `agents/<쪽>.md` | 시작하기 `USING.md`, 원칙 `docs/principles.md`, 패턴 `patterns.md`, 문구 `copy.md`, 고치는 법 `docs/maintaining.md`·`repository.md`·`extending.md`, 변경 기록 `CHANGELOG.md` 맨 위 날짜 절(한 절이 100KB 가까워 나머지는 날짜와 쪽 주소만), 테마 `themes/themes.json`·`themes/README.md`, 목록 쪽은 `data.js`의 목록 |
+| 그 밖의 `<쪽>.html` | `agents/<쪽>.md` | 시작하기 `USING.md`·`docs/extending.md`, 원칙 `docs/principles.md`, 패턴 `patterns.md`, 문구 `copy.md`, 테마 `themes/themes.json`·`themes/README.md`, 목록 쪽은 `data.js`의 목록 |
 
 컴포넌트·템플릿 짝 문서는 차례가 같다: 한 줄 설명 → 불러올 파일(공개 주소와 복사 경로, 글꼴, 테마·밀도) → 언제 쓰나 → 마크업 → 예시 묶음 → 소비자가 주는 것 → 해야 할 것 → 하지 말 것 → 좁은 폭 → 접근성(키 표, 색 대비 요약) → 행동·움직임 → 그 밖의 README 절 → 관련(짝 문서 링크) → 끝나면 확인할 것(콘솔 오류, 아이콘, 두 테마, 390px 넘침, 키보드, `check_spacing.py`). README에 「해야 할 것」「하지 말 것」「좁은 폭」 절이 없으면 없다고 적고 따를 공통 규칙으로 잇는다. 원천의 상대 링크는 공개 주소(https://yjun1806.github.io/armatura/…)로, 짝 문서가 있는 원천은 짝 문서 주소로 바꾼다. 파일 하나만 받아도 링크가 살도록 짝 문서끼리 절대 주소로 잇고, 글 속 주소는 `<…>`로 감싸 뒤에 붙는 조사가 주소로 읽히지 않게 한다.
 

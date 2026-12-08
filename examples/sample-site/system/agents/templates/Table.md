@@ -3,7 +3,7 @@
 Armatura 템플릿(화면 견본, 분류: 표, 밀도: `compact`). 행이 수십~수백 개인 데이터를 쪽 전체 폭의 표 하나로 찾고, 거르고, 골라서 한꺼번에 처리하는 화면 견본이다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=TemplateTable>
-- 원천: <https://yjun1806.github.io/armatura/components/TemplateTable/README.md>, <https://yjun1806.github.io/armatura/components/TemplateTable/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/TemplateTable/README.md>, <https://yjun1806.github.io/armatura/components/TemplateTable/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 이 템플릿 스타일로 만들기

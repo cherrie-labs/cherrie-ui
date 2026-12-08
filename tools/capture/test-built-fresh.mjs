@@ -20,7 +20,7 @@ const SYS = 'examples/sample-site/system';
 // theme-preview.html 처럼 틀이 없는 쪽도 <head> 의 짝 문서 링크는 빌드가 쓴다
 for (const f of (await fs.readdir(path.join(root, SYS))).sort()) if (f.endsWith('.html')) BUILT.push(`${SYS}/${f}`);
 // 문서 사이트 밖 HTML 의 <head> 짝 문서 링크(agents.py 의 write_heads): 부품 미리보기, 샘플 사이트의 쪽, 저장소 첫 주소와 샘플 묶음 첫 주소
-const marked = async rel => (await fs.readFile(path.join(root, rel), 'utf8').catch(() => '')).includes('<!-- 에이전트용 짝 문서:');
+const marked = async rel => (await fs.readFile(path.join(root, rel), 'utf8').catch(() => '')).includes('<!-- 에이전트용 짝 문서 -->');
 for (const n of (await fs.readdir(path.join(root, 'components'))).sort()) if (await marked(`components/${n}/preview.html`)) BUILT.push(`components/${n}/preview.html`);
 for (const d of (await fs.readdir(path.join(root, 'examples/sample-site'), { withFileTypes: true })).filter(e => e.isDirectory() && e.name !== 'system').map(e => e.name).sort())
   for (const f of (await fs.readdir(path.join(root, 'examples/sample-site', d))).sort()) if (f.endsWith('.html') && await marked(`examples/sample-site/${d}/${f}`)) BUILT.push(`examples/sample-site/${d}/${f}`);

@@ -3,7 +3,7 @@
 Armatura 화면 견본(템플릿) 21개의 목록. 새 화면은 가장 가까운 견본의 짝 문서에서 시작한다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/templates.html>
-- 원천: <https://github.com/yjun1806/armatura/tree/main/components>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://github.com/yjun1806/armatura/tree/main/components>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 대시보드

@@ -12,7 +12,7 @@
   /* 저장소 문서 → 이 사이트에서 그 문서를 보이는 쪽 */
   const DOC_PAGES = {
     "USING.md": "getting-started.html", "patterns.md": "patterns.html", "copy.md": "content.html",
-    "CHANGELOG.md": "changelog.html", "docs/maintaining.md": "contributing.html", "tokens.json": "tokens.html",
+    "docs/extending.md": "getting-started.html", "tokens.json": "tokens.html",
     "docs/principles.md": "principles.html",
     ...Object.fromEntries(["color", "type", "space", "radius", "shadow", "motion", "icons", "layout", "accessibility"]
       .map(k => [`docs/foundations/${k}.md`, `foundations-${k}.html`]))

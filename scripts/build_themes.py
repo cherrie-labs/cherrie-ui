@@ -28,7 +28,9 @@ FONTS = ("sans", "display", "mono")
 RADIUS = ("radius-xs", "radius-sm", "radius-md", "radius-lg", "radius-xl")  # radius-none(0)·radius-full(알약)은 뜻이 고정이라 바꾸지 않는다
 SHADOW = ("shadow-xs", "shadow-sm", "shadow-md", "shadow-lg")  # photo-ring 은 그림자가 아니라 사진 안쪽 고리다
 FIELDS = {"id", "name", "summary", "brand", "import", "fonts", "radius", "shadow"}
-MARK = "themes/themes.json 에서 scripts/build_themes.py 가 만들었다"  # 만든 파일의 머리줄. 이 줄이 있는 파일만 낡으면 지운다
+MARK = "themes/themes.json 에서 만든 파일이다"  # 만든 파일의 머리줄. 이 줄이 있는 파일만 낡으면 지운다
+# 2026-12-08 전 머리줄. 테마 CSS 는 문서 사이트 테마 쪽에 글 그대로 보여, 저장소 스크립트 이름을 머리줄에서 뺐다. 옛 머리줄 파일도 만든 파일로 본다
+OLD_MARKS = ("themes/themes.json 에서 scripts/build_themes.py 가 만들었다",)
 
 
 def items():
@@ -110,7 +112,8 @@ def outputs():
 
 def generated(path):
     """build_themes.py 가 만든 파일인가(머리줄은 @import 다음 몇 줄 안에 있다)."""
-    return MARK in "\n".join(path.read_text().splitlines()[:6])
+    head = "\n".join(path.read_text().splitlines()[:6])
+    return any(m in head for m in (MARK, *OLD_MARKS))
 
 
 def leftovers(files):

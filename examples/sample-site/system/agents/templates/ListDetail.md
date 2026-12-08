@@ -3,7 +3,7 @@
 Armatura 템플릿(화면 견본, 분류: 표, 밀도: `compact`). 목록에서 행을 누르면 오른쪽 상세 칸이 목록을 밀어내며 열리는 업무 화면 견본이다. 목록은 계속 눌려서 행을 넘겨 가며 본다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=TemplateListDetail>
-- 원천: <https://yjun1806.github.io/armatura/components/TemplateListDetail/README.md>, <https://yjun1806.github.io/armatura/components/TemplateListDetail/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/TemplateListDetail/README.md>, <https://yjun1806.github.io/armatura/components/TemplateListDetail/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 이 템플릿 스타일로 만들기

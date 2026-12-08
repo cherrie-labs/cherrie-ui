@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 상태). 페이지 맨 위에 붙는 띠. 점검 안내, 체험판 남은 기간, 오프라인 같은 화면 전체에 걸린 소식을 알린다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=Banner>
-- 원천: <https://yjun1806.github.io/armatura/components/Banner/README.md>, <https://yjun1806.github.io/armatura/components/Banner/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/Banner/README.md>, <https://yjun1806.github.io/armatura/components/Banner/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일

@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 동작). 화면의 주 동작 단추 1~2개를 담는 줄이다. 768px 이상에서는 오른쪽 정렬한 단추 줄이고, 768px 미만에서는 화면 바닥에 붙는다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=ActionBar>
-- 원천: <https://yjun1806.github.io/armatura/components/ActionBar/README.md>, <https://yjun1806.github.io/armatura/components/ActionBar/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/ActionBar/README.md>, <https://yjun1806.github.io/armatura/components/ActionBar/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일

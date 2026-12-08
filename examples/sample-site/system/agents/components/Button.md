@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 동작). 동작을 일으키는 단추. 주·키·보조·글자·아이콘 도구·위험 여섯 변형과 세 크기, 아이콘 단추, 불러오는 중 상태가 있다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=Button>
-- 원천: <https://yjun1806.github.io/armatura/components/Button/README.md>, <https://yjun1806.github.io/armatura/components/Button/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/Button/README.md>, <https://yjun1806.github.io/armatura/components/Button/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일
@@ -162,7 +162,6 @@ Armatura 컴포넌트(분류: 동작). 동작을 일으키는 단추. 주·키·
 - `TopNav`·`AppShell` 머리 막대의 동작 묶음은 간격 4에 글자 단추 옆 `margin` 12를 더해 16px로 벌린다.
 - 배치 부품(`ui-cluster`·`ui-grid`)과 제품이 만든 상자는 간격을 바꾸지 않는다. 글자 단추가 든 단추 줄은 `ui-cluster ui-cluster--16`으로 묶어, 부품 바닥과 같은 16px를 준다. 블록 상자처럼 간격이 없는 부모에 단추를 늘어놓지 않는다.
 - 줄 맨 앞에 놓인 바탕 없는 단추(아이콘 도구 단추 `ui-btn--ghost`, 변형 없는 `ui-btn--icon`)는 아이콘이 단추 가장자리에서 (단추 폭 − 아이콘 폭) ÷ 2만큼 들어가 있다(`regular` 40px 단추의 16px 아이콘이면 12px). 보이는 시작은 아이콘의 왼쪽 끝이므로, 그 단추에 `ui-flush-start`를 달아 아이콘을 위 문단과 같은 시작선에 세운다. 단추가 그 차이를 `--_flush`(바탕·테두리 있는 단추는 0)로 알려 주고 `ui-flush-start`가 그만큼 음수 `margin-inline-start`를 준다. 줄 끝에 놓인 단추는 같은 값을 `margin-inline-end`로 쓴다(`TopNav` 막대 끝). 부품이 자리를 아는 경우는 부품이 건다: `Composer` 도구 줄의 첫 단추, 좁은 `List` 행에서 본문 아래 줄로 내려간 첫 동작 단추, `TopNav`·`AppShell`의 메뉴 단추. 단추가 상자를 채우는 묶음(`Toolbar`·`ToggleGroup`·단추 묶음·쪽 넘김)의 첫 단추에는 달지 않는다 — 단추 면이 곧 묶음의 가장자리다. 단추 줄에서는 아이콘 도구 단추를 상자 단추 뒤에 둔다.
-- `tools/capture/capture.mjs`가 밝음 1200·390px의 모든 화면에서 이 규칙을 잰다(`auditIconStart`, 실패 이름 `icon-start`). 바탕 없는 단추가 줄 맨 앞에 있고 아이콘·글자의 왼쪽 끝이 줄 시작선보다 0.5px 넘게 들어가 있으면 실패다.
 - 단추 여럿은 `ui-btn-group`으로 묶는다. 간격은 `gap`이 준다.
 
 ## 예시 묶음

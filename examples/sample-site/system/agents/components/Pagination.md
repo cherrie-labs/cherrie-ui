@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 탐색). 긴 목록을 쪽으로 나눠 넘기는 단추 묶음. 쪽 번호형과, 건수 글자와 이전·다음만 두는 작은 형이 있다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=Pagination>
-- 원천: <https://yjun1806.github.io/armatura/components/Pagination/README.md>, <https://yjun1806.github.io/armatura/components/Pagination/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/Pagination/README.md>, <https://yjun1806.github.io/armatura/components/Pagination/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일

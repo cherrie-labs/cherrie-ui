@@ -3,7 +3,7 @@
 Armatura 템플릿(화면 견본, 분류: AI, 밀도: `regular`). 왼쪽에 대화 목록, 가운데에 메시지와 입력 칸을 두는 AI 대화 화면 견본이다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=TemplateChat>
-- 원천: <https://yjun1806.github.io/armatura/components/TemplateChat/README.md>, <https://yjun1806.github.io/armatura/components/TemplateChat/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/TemplateChat/README.md>, <https://yjun1806.github.io/armatura/components/TemplateChat/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 이 템플릿 스타일로 만들기

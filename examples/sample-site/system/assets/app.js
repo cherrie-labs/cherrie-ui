@@ -152,8 +152,7 @@
     "foundations-accessibility": icon("person-arms-spread"), "components": icon("squares-four"), "templates": icon("sidebar-simple"),
     "themes": icon("swatches"),
     "playground": icon("play"),
-    "patterns": icon("puzzle-piece"), "content": icon("chat-text"), "changelog": icon("clock-counter-clockwise"),
-    "contributing": icon("git-pull-request"),
+    "patterns": icon("puzzle-piece"), "content": icon("chat-text"),
   };
   const GROUP_ICON = {
     Foundations: icon("cube"), Layout: icon("columns"), Navigation: icon("signpost"), Actions: icon("cursor-click"),
@@ -577,7 +576,7 @@
     return new Promise((resolve, reject) => {
       setTimeout(() => {
         if (scenario === "error") return reject(new Error("assets/data.js 를 읽지 못했다."));
-        if (!window.SystemData) return reject(new Error("assets/data.js 가 없다. python3 examples/sample-site/system/build.py 를 실행한다."));
+        if (!window.SystemData) return reject(new Error("assets/data.js 가 없다."));
         resolve(forScenario(window.SystemData));
       }, 300);
     });
@@ -601,7 +600,7 @@
           const page = slot.closest(".ui-page");
           if (page) page.querySelectorAll(":scope > .ui-page-header[data-shell-static]").forEach(h => { h.remove(); });
           slot.innerHTML = emptyState({ tone: "danger", icon: "warning-circle", title: "디자인 시스템 값을 불러오지 못했다",
-            text: `${err.message} 다시 시도해도 같으면 build.py 를 다시 실행한다.`,
+            text: `${err.message} 이 쪽과 같은 폴더에 assets/ 폴더가 함께 있는지 본다.`,
             action: '<button type="button" class="ui-btn ui-btn--secondary" data-retry>다시 시도</button>' });
           slot.querySelector("[data-retry]").addEventListener("click", attempt);
           refreshToc();

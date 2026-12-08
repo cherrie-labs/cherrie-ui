@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 배치). 글 안에서 다른 곳으로 이어 주는 링크. 색은 `accent-text`이고 밑줄은 늘 긋는다. 평소 밑줄은 옅은 `border-hover`이고, 올리면 글자색으로 진해진다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=Link>
-- 원천: <https://yjun1806.github.io/armatura/components/Link/README.md>, <https://yjun1806.github.io/armatura/components/Link/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/Link/README.md>, <https://yjun1806.github.io/armatura/components/Link/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일

@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 데이터). 주문 상세처럼 이름과 값을 짝지어 읽는 목록이다. 세로·가로·두 열 배치를 지원하고 복사 단추의 성공 상태를 표시한다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=MetadataList>
-- 원천: <https://yjun1806.github.io/armatura/components/MetadataList/README.md>, <https://yjun1806.github.io/armatura/components/MetadataList/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/MetadataList/README.md>, <https://yjun1806.github.io/armatura/components/MetadataList/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일

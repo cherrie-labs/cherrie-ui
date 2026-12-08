@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 데이터). `Table`에 정렬·검색·선택·쪽 나눔·열 보이기를 얹은 데이터 표. `data-ui="datatable"` 하나로 도구 막대, 일괄 동작 막대, 표, 발이 함께 움직인다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=DataTable>
-- 원천: <https://yjun1806.github.io/armatura/components/DataTable/README.md>, <https://yjun1806.github.io/armatura/components/DataTable/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/DataTable/README.md>, <https://yjun1806.github.io/armatura/components/DataTable/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일

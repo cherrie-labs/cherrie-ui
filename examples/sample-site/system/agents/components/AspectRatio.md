@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 배치). 이미지나 동영상이 들어갈 자리를 일정한 비율로 유지하는 상자다. 정사각·4:3·16:9·21:9 비율과 비어 있는 자리 표시를 제공한다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=AspectRatio>
-- 원천: <https://yjun1806.github.io/armatura/components/AspectRatio/README.md>, <https://yjun1806.github.io/armatura/components/AspectRatio/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/AspectRatio/README.md>, <https://yjun1806.github.io/armatura/components/AspectRatio/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일

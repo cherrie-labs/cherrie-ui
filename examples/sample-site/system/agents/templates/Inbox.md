@@ -3,7 +3,7 @@
 Armatura 템플릿(화면 견본, 분류: 앱 틀, 밀도: `compact`). 폴더 · 메일 목록 · 읽기 창이 나란히 놓이는 세 칸 셸 견본이다. 좁은 화면에서는 목록과 읽기 창이 한 칸씩 보인다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=TemplateInbox>
-- 원천: <https://yjun1806.github.io/armatura/components/TemplateInbox/README.md>, <https://yjun1806.github.io/armatura/components/TemplateInbox/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/TemplateInbox/README.md>, <https://yjun1806.github.io/armatura/components/TemplateInbox/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 이 템플릿 스타일로 만들기
@@ -323,7 +323,7 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
             <div class="ui-input-wrap"><i class="ui-icon" data-icon="magnifying-glass"></i><input class="ui-input" type="search" id="ib-search-narrow" placeholder="보낸 사람·제목으로 찾기" aria-label="메일 검색"></div>
           </div>
           <div class="pv-scroll">
-            <div class="ui-list ui-list--divided" data-ui="list" role="listbox" aria-label="받은 메일" id="ib-list" data-audit-skip="절 안 시작선: 칸 끝까지 닿는 메일 목록 칸이다. 행 글자는 칸 머리와 같은 pad-box-inline 선에 맞춘다"></div>
+            <div class="ui-list ui-list--divided" data-ui="list" role="listbox" aria-label="받은 메일" id="ib-list"></div>
             <div class="pv-empty" id="ib-list-empty" hidden></div>
           </div>
         </section>

@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 탐색). 이 화면의 절마다 몇 건이 있는지 보이고, 누르면 그 절로 가는 목차 타일 줄이다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=SectionSummary>
-- 원천: <https://yjun1806.github.io/armatura/components/SectionSummary/README.md>, <https://yjun1806.github.io/armatura/components/SectionSummary/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/SectionSummary/README.md>, <https://yjun1806.github.io/armatura/components/SectionSummary/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일

@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 배치). 쪽의 위·아래·좌우 여백과 큰 덩어리 사이 간격을 주는 쪽 틀(`ui-page`)이다. 같은 폴더에 쪽 머리(`ui-page-header`)·띠(`ui-band`)·왼쪽 탐색 틀(`ui-page-shell`)이 있다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=Page>
-- 원천: <https://yjun1806.github.io/armatura/components/Page/README.md>, <https://yjun1806.github.io/armatura/components/Page/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/Page/README.md>, <https://yjun1806.github.io/armatura/components/Page/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일
@@ -171,10 +171,10 @@ Armatura 컴포넌트(분류: 배치). 쪽의 위·아래·좌우 여백과 큰 
 - **채우는 읽는 쪽.** `.ui-page[data-frame="read"][data-width="fill"]`은 본문 칸이 `measure`에서 멈추지 않고 남는 폭을 받는다. 옆 칸이 있으면 쪽 안쪽 폭 상한이 `content-max` + `gap-aside` + 옆 칸(1200 + 48 + 240 = 1488)이라, 넓은 화면에서 본문 칸 자체가 `content-max`(1200)까지 넓어지고 목차는 그 오른쪽에 선다. 2560px 문서 사이트에서 본문 656~1856, 목차 1904~2144다(전에는 본문이 912에서 멈췄다). 목차는 쪽 안쪽 폭 오른쪽 끝에 붙어 넓은 화면에서도 좌우 여백이 같다. 앱 틀 안에서는 앱 틀 본문 폭(`--_content`)을 같은 상한으로 넓히고, TopNav 사이트에서는 같은 부모 아래 막대(`ui-top-nav__inner`)도 같은 상한을 써서 상표와 쪽 제목이 한 세로선에서 시작한다(1920px에서 둘 다 216). 표·코드·견본이 많은 문서 사이트(system)에 단다. 문단(`ui-text--prose`·쪽 머리 설명·`ui-prose`)도 본문 칸 끝까지 간다(아래 「글 폭」). 2560px에서 본문 칸 1200은 16px 한글 한 줄 약 85~90자다. 읽기에 긴 편이지만 칸을 줄이면 미리보기·표도 함께 줄어 2026-12-08 이전(본문 912)으로 돌아가므로 두었다.
 - **밀도.** 쪽 여백(`page-pad-*`·`page-gutter`)은 `<html>`과 `.ui-page`의 `data-density`만 따른다. 쪽 안의 상자에 단 `data-density`(섬)는 쪽 여백을 바꾸지 않는다.
 - **폼 폭.** `FormLayout`은 쪽 틀 안이든 밖이든 놓인 칸의 폭을 그대로 쓴다. 글 끝선(`measure`)에서 왼쪽에 붙어 멈추면 넓은 화면에서 폼 오른쪽만 빈다(아래 「한쪽 빈 상자」). 칸 하나하나의 폭은 필드가 정한다(`ui-field--short` 120 · `ui-field--medium` 240). 폼을 좁게 두려면 읽는 쪽(`read`)의 옆 칸에 도움말·요약을 두거나, 쪽 전체를 가운데 한 열(`data-width="narrow"`)로 둔다.
-- **가운데 한 열.** `.ui-page[data-width="narrow"]`는 쪽 머리와 본문을 글 폭(`measure` 680) 한 열에 담고 쪽 안쪽 폭 가운데에 둔다. 한 열 폼·가입 흐름처럼 좁은 내용만 있는 쪽에 단다(커뮤니티 글쓰기, 랜딩 가입, `TemplateForm`). 칸을 억지로 채우지 않고 좌우 여백을 같게 해 1200·1440·2560px에서 균형이 같다. 쪽 제목은 상단 막대 상표와 다른 x에서 시작한다. 쪽 검사 「상표와 쪽 제목」은 이 쪽에서 상표 x 대신 한 열의 좌우 여백이 같은지(1px 안) 잰다. 옆 칸이 있는 읽는 쪽에는 달지 않는다. 쪽 폭이 `measure`보다 좁으면 한 열이 쪽 폭을 다 쓴다.
+- **가운데 한 열.** `.ui-page[data-width="narrow"]`는 쪽 머리와 본문을 글 폭(`measure` 680) 한 열에 담고 쪽 안쪽 폭 가운데에 둔다. 한 열 폼·가입 흐름처럼 좁은 내용만 있는 쪽에 단다(커뮤니티 글쓰기, 랜딩 가입, `TemplateForm`). 칸을 억지로 채우지 않고 좌우 여백을 같게 해 1200·1440·2560px에서 균형이 같다. 쪽 제목은 상단 막대 상표와 다른 x에서 시작한다. 옆 칸이 있는 읽는 쪽에는 달지 않는다. 쪽 폭이 `measure`보다 좁으면 한 열이 쪽 폭을 다 쓴다.
 - **가로 flex 안.** 쪽 틀은 `inline-size` 컨테이너라 안 내용으로 폭을 정하지 못한다. 그래서 `flex: 1 1 auto`로 남는 폭을 받는다. 제품이 짠 가로 flex 줄(사이드바 + 쪽)에 `ui-page`를 놓아도 0 폭이 되지 않는다. 세로 flex 줄 안에서는 쪽 틀이 남는 높이를 받는다.
-- **바닥글.** 쪽 틀(`ui-page`·`ui-page-shell`)을 `body`에 바로 둔 사이트는 `body`가 화면 높이(`min-height: 100dvh`)의 세로 flex 줄이 된다(`page.css`의 `body.ui-root:has(> .ui-page, > .ui-page-shell)`). 쪽 틀이 남는 높이를 받아, 빈 상태·오류처럼 내용이 짧은 쪽에서도 바닥글이 화면 아래에 붙는다. 제품 CSS가 `body`를 다시 세로 flex로 짤 필요가 없다. 쪽 검사 「바닥글 위치」가 쪽이 창보다 짧은데 바닥글 아래가 100px 넘게 비면 경고한다.
-- **상태 화면.** 빈 상태·오류 화면도 쪽 머리(쪽 제목·설명·주 동작)는 정상 화면과 같게 두고, 목록·본문 자리에만 `EmptyState`를 넣는다(`patterns.md` 「빈·불러오는 중·오류 세 상태 고르기」). 쪽 제목을 「아직 글이 없습니다」 같은 상태 문장으로 바꾸거나 쪽 머리를 지우지 않는다. 쪽 검사 「제목 되풀이」가 잰다.
+- **바닥글.** 쪽 틀(`ui-page`·`ui-page-shell`)을 `body`에 바로 둔 사이트는 `body`가 화면 높이(`min-height: 100dvh`)의 세로 flex 줄이 된다(`page.css`의 `body.ui-root:has(> .ui-page, > .ui-page-shell)`). 쪽 틀이 남는 높이를 받아, 빈 상태·오류처럼 내용이 짧은 쪽에서도 바닥글이 화면 아래에 붙는다. 제품 CSS가 `body`를 다시 세로 flex로 짤 필요가 없다.
+- **상태 화면.** 빈 상태·오류 화면도 쪽 머리(쪽 제목·설명·주 동작)는 정상 화면과 같게 두고, 목록·본문 자리에만 `EmptyState`를 넣는다(`patterns.md` 「빈·불러오는 중·오류 세 상태 고르기」). 쪽 제목을 「아직 글이 없습니다」 같은 상태 문장으로 바꾸거나 쪽 머리를 지우지 않는다.
 
 ### 읽는 쪽(`read`)
 
@@ -190,7 +190,7 @@ Armatura 컴포넌트(분류: 배치). 쪽의 위·아래·좌우 여백과 큰 
 
 - 쪽 안쪽 폭이 896px(본문 최소 608 + `gap-aside` 48 + 옆 칸 240) 이상이면 옆 칸을 둔다. 본문은 608~680 사이에서 남는 폭을 갖는다.
 - 채우는 읽는 쪽(`fill`)은 경계가 968px(본문 `measure` 680 + 48 + 240)이다. 본문 칸에 미리보기·표·예시 틀이 놓이므로 본문 칸이 글 폭보다 좁아지기 전에 목차를 접는다. 1200px 화면의 `AppShell`·`ui-page-shell`은 안쪽 896이라 목차가 접히고 본문이 896이다. 전에는 목차가 옆에 남고 본문이 608이어서, 화면 견본이 600px 미만 규칙으로 쌓여 보였다.
-- 본문 요소는 옆 칸에 들어가지 않는다. 예시 틀 「넓게」(`ui-example[data-width="full"]`)를 고르면 그동안 옆 칸을 좁은 폭처럼 접어 쪽 머리 아래 한 줄로 올린다. 칸 나눔은 그대로라 본문 칸 폭이 바뀌지 않고, 고른 예시만 비워진 옆 칸 자리까지 편다(`Example`). 본문 칸을 넓히면 자동 열 격자의 열 수가 늘어 다른 예시가 좁아진다. 쪽 틀은 옆 칸이 옆에 설 때(쪽 안쪽 896px 이상, `fill`은 968px 이상) 본문 자식에 `--_full-extra`(gap-aside + 옆 칸)와 `--_full-ok: 1`을 준다. 전에는 넓은 예시가 목차 칸까지 펴졌고, 붙어 따라오는 목차가 스크롤하면 그 위에 겹쳤다. 캡처 관문 「옆 칸 겹침」이 잰다.
+- 본문 요소는 옆 칸에 들어가지 않는다. 예시 틀 「넓게」(`ui-example[data-width="full"]`)를 고르면 그동안 옆 칸을 좁은 폭처럼 접어 쪽 머리 아래 한 줄로 올린다. 칸 나눔은 그대로라 본문 칸 폭이 바뀌지 않고, 고른 예시만 비워진 옆 칸 자리까지 편다(`Example`). 본문 칸을 넓히면 자동 열 격자의 열 수가 늘어 다른 예시가 좁아진다. 쪽 틀은 옆 칸이 옆에 설 때(쪽 안쪽 896px 이상, `fill`은 968px 이상) 본문 자식에 `--_full-extra`(gap-aside + 옆 칸)와 `--_full-ok: 1`을 준다. 전에는 넓은 예시가 목차 칸까지 펴졌고, 붙어 따라오는 목차가 스크롤하면 그 위에 겹쳤다.
 - 896px(`fill`은 968px)보다 좁으면 옆 칸이 쪽 머리 바로 아래, 본문 위로 온다. 옆 칸 안의 `TableOfContents`는 접힌 한 줄이 된다. 목차가 아닌 옆 칸(글쓴이 소개·태그·관련 글)은 `ui-page__aside--end`를 달아 본문 뒤로 보낸다. 다 읽은 뒤 이어 갈 곳이라 본문 앞에 두면 글이 화면 아래로 밀린다. 접힘은 `ui-page` 컨테이너 쿼리(와 「넓게」 예시)가 정하고, 목차 스크립트는 쪽 틀이나 옆 칸의 폭이 바뀔 때 그 결과(옆 칸의 `--_folded`)를 읽는다.
 - 옆 칸은 쪽 머리와 본문 두 줄을 함께 차지한다. 목차가 쪽 머리 높이에서 시작해 본문 끝까지 따라온다. 목차가 쪽 머리와 본문을 합친 것보다 길면 남는 높이는 본문 줄이 받는다. 쪽 머리와 본문 사이는 그대로 `gap-section`이다.
 - 본문은 `ui-page__body` 하나에 담는다. 절을 쪽 틀에 바로 넣으면 첫 절이 본문 줄이 되어, 목차가 길 때 첫 절과 둘째 절 사이가 벌어진다. 앱 틀 안에서는 목차가 본문 위 여백(`page-pad-top`) 높이에 멈추고, 목차의 스크롤 상자는 앱 틀 본문이다.
@@ -203,9 +203,8 @@ Armatura 컴포넌트(분류: 배치). 쪽의 위·아래·좌우 여백과 큰 
 
 - 글 묶음 부품(`ui-prose`, `ui-text--prose`, 쪽 머리 설명 `ui-page-header__desc`, 제목 설명 `ui-heading__desc`, 폼 설명 `ui-form-layout__desc`, 인용 본문, 그림 설명)은 최대 폭(`max-width`)이 없다. 놓인 칸 끝까지 간다.
 - 한 줄을 짧게 둘 쪽은 칸을 좁힌다. 읽는 쪽(`read`)의 본문 칸은 `measure`(680)이고, 가운데 한 열(`data-width="narrow"`)과 폭 선의 `data-max="text"`도 칸 자체가 680이다. 칸이 좁으니 글·표·폼이 같은 오른쪽 끝에 선다. 블로그 글(`TopNav` + `data-width="read"`)과 가입 쪽(`narrow`)이 이렇다.
-- 폭 선의 `data-span="text"`는 덩어리 하나만 글 폭에서 멈추는 예외다. 랜딩 첫 화면 제목 묶음처럼 쪽 안에 그 덩어리와 나란히 끝선을 견줄 형제가 없을 때만 쓴다(`docs/layout.md` 「폭 선」). 캡처 관문 「오른쪽 끝선 어긋남」은 `data-span="text"`를 단 요소를 뺀다.
+- 폭 선의 `data-span="text"`는 덩어리 하나만 글 폭에서 멈추는 예외다. 랜딩 첫 화면 제목 묶음처럼 쪽 안에 그 덩어리와 나란히 끝선을 견줄 형제가 없을 때만 쓴다(`docs/layout.md` 「폭 선」).
 - 고친 까닭(2026-12-08): 채우는 읽는 쪽(`fill`) 문서 사이트에서 본문 칸은 1440px 272~1120(848), 2560px 656~1856(1200)인데 문단·목록·쪽 머리 설명만 680에서 끊겨 오른쪽 168~520px이 비었다. 미리보기·표는 칸 끝까지 가서 한 쪽 안의 오른쪽 끝선이 들쭉날쭉했다. 같은 모양이 문서 샘플(docs) 네 쪽, 대시보드·목록 쪽의 제목 설명(`ui-heading__desc`, 1200 칸에서 520px 빔), 상점·업무·가계부·예약 쪽의 쪽 머리 설명, 커뮤니티 글 본문(789 칸에서 109px), 문서 사이트 원칙 쪽 목록(`app-rules`)과 기초 쪽 문서 표(남는 폭 열이 없는 표 680)에 있었다.
-- 캡처 관문 「오른쪽 끝선 어긋남」(`tools/capture/README.md`)이 글 묶음이 자기 최대 폭 때문에 같은 부모의 형제 블록보다 64px 넘게 짧게 끊긴 것을 잡는다. 글이 실제로 짧은 것(줄이 상한에 닿지 않음)과 좌우 여백이 같은 가운데 한 열은 뺀다.
 - `read` 안에서는 글자 역할 셋을 다시 선언한다(`tokens.css`). 쪽 머리 설명(`copy-lead`)이 본문(`copy-prose`) 크기가 되고, `regular`의 표 칸(`copy-cell`)은 `body` 14/22, 절 제목(`heading-section`)은 읽는 글 h2(`heading-prose-2`)가 된다.
 
 ### PageHeader
@@ -269,7 +268,7 @@ Armatura 컴포넌트(분류: 배치). 쪽의 위·아래·좌우 여백과 큰 
 
 ### ActionBar와 쪽 끝
 
-- 768px 미만에서 쪽 틀의 마지막 자식인 `ActionBar`는 쪽의 아래 여백(`page-pad-bottom`)과 좌우 여백(`page-gutter`)만큼 음수 여백을 쓴다. 줄이 화면 가장자리까지 닿고, 끝까지 내리면 바닥글 윗선에 붙는다. 390px 견본에서 막대 아래 끝과 바닥글 윗선이 같은 y다(`tools/capture/test-page-frame.mjs`).
+- 768px 미만에서 쪽 틀의 마지막 자식인 `ActionBar`는 쪽의 아래 여백(`page-pad-bottom`)과 좌우 여백(`page-gutter`)만큼 음수 여백을 쓴다. 줄이 화면 가장자리까지 닿고, 끝까지 내리면 바닥글 윗선에 붙는다. 390px 견본에서 막대 아래 끝과 바닥글 윗선이 같은 y다.
 - 앱 틀 본문 안의 쪽 틀은 아래 여백이 없다. 그 안의 마지막 `ActionBar`는 앱 틀 본문의 여백만큼 낸다(`ActionBar` README).
 
 ## 예시 묶음
@@ -760,35 +759,13 @@ ui-page 의 마지막 ActionBar. 768px 미만에서 스크롤 상자 아래에 �
 - **가운데**: `margin-inline: auto`로 좌우 빈 폭을 같게 한다. 달력·휴대폰 틀처럼 늘리면 모양이 깨지는 것.
 - **상자 폭 맞추기**: 상자를 덩어리 폭으로 줄인다(`inline-size: fit-content`).
 
-`tools/capture/audit.mjs` `auditPage`의 「한쪽 빈 상자」와 「감긴 마지막 줄」 판정(경고)이 이것을 잰다. `node tools/capture/check-balance.mjs`가 샘플 사이트 모든 쪽과 부품 미리보기(`Template*` 포함)를 1440·1200·700·390px에서 돌리고, 한 건이라도 있으면 실패한다.
+글과 폼은 예외다. 읽는 폭(`measure`)에서 멈춘 글, 말줄임 글, 폼 조작 칸(시작선에 붙는 것이 폼 규칙이다), 600px 미만에서 시작선 16에 붙은 덩어리는 한쪽이 비어도 그대로 둔다. 폼(`FormLayout`)과 쪽 본문 덩어리는 글이 아니라서 `measure`에서 멈추면 위 셋 가운데 하나로 고친다.
 
-- **재는 법**: 어떤 CSS로 좁아졌는지(`max-width`의 px·%·`calc`, `width`, `fit-content`, 그림의 제 폭, 그리드 열 폭)는 따지지 않고 결과 좌표로 본다. 칸은 블록 흐름이면 부모 안쪽 폭, 세로 flex면 부모 안쪽 폭, 그리드면 그 덩어리의 그리드 칸이다. 옆에 다른 칸이 있어도 그 덩어리의 칸 안에서 잰다. 칸 안쪽 폭을 W, 왼쪽 빈 폭을 L, 오른쪽 빈 폭을 R이라 하면 |L − R| ≥ max(24px, W × 8%)일 때 걸린다.
-- **줄 묶음 자신**: 그리드의 칸 덩어리들이 차지한 폭이 그리드 안쪽보다 좁아도 걸린다(열 합이 그릇보다 좁거나, 옆 칸이 비었다). 같은 폭 열을 되풀이한 카드 격자의 빈 뒤 칸은 덜 찬 줄이라 여기서 보지 않는다. 앞으로 모으는 가로 flex 줄에 상자 덩어리만 들었는데 줄 폭을 다 쓰지 않아도 걸린다.
-- **늘리지 않는 정렬**: `align-items`·`justify-items`가 `start`처럼 내용 폭으로 줄이는 정렬 안에서는 테두리 상자·그림·폭을 못 박은 덩어리만 본다. 글만 든 상자(말풍선)는 글이다.
-- **빼는 것**: 읽는 폭(measure 절반 이상)에서 멈춘 글 요소(`p`·제목·`li`·`ui-prose`·`ui-text`·설명 같은 글 선택자에 맞는 것)와 글만 든 그리드 칸, 읽는 쪽(`read`)·`ui-prose` 안에서 `measure`에서 멈춘 글 목록·표, 말줄임 글, 표 칸 안, 폼 조작 칸(`ui-field`·입력 칸·단추·폼 안 달력 — 시작선에 붙는 것이 폼 규칙이다), 폭 120px 미만이나 높이 32px 미만인 작은 요소, 줄 안 요소, 띄운 요소, 가로 flex 줄의 칸 하나하나(줄 정렬은 다른 판정이 본다), 들여쓰기(자동이 아닌 `margin`만큼 좁아진 것), 600px 미만에서 시작선에 붙은 덩어리(「390px 수렴」 — 좁은 화면은 시작선 16이 규칙이다). 폼(`FormLayout`)·쪽 본문 덩어리는 글이 아니라 `measure`에서 멈추면 걸린다. 폭을 일부러 보여 주는 견본은 `data-audit-skip="한쪽 빈 상자: <이유>"`로 뺀다.
-- **감긴 마지막 줄**: 테두리 상자 하나로 묶인 칸 줄(한 면 지표 묶음 같은 것)이 감겨 마지막 줄이 첫 줄보다 덜 차면 걸린다(3 + 1). 칸 넷 지표 묶음(`ui-stat-group`)은 4열이 들어가지 않으면 2 + 2로 감긴다.
-
-2026-12-07에 고친 곳이다. 판정을 처음 돌렸을 때 폭별로 168건이 걸렸고, 못 박은 폭과 짧은 글 상자까지 넓힌 뒤 52건이 더 걸렸다. 표 칸의 말줄임 글 28건은 글이라 판정에서 뺐다. 결과 좌표로 재는 판정으로 바꾼 뒤 그리드 열·% 최대 폭·폼·가로 줄·감긴 줄에서 더 걸렸다. 모두 아래처럼 고쳐 0건이 됐다.
-
-| 자리 | 걸린 모습 | 고친 법 |
-|---|---|---|
-| `Calendar`(예약 「날짜와 시간 고르기」 카드, 업무 「일정」 쪽 카드) | 400px에서 멈춰 왼쪽에 붙고 오른쪽만 39~234px 빔 | 가운데: 부품 기본을 `margin-inline: auto`로. 폼 칸·`FormLayout` 안에서는 라벨 시작선에 붙는다 |
-| 쪽 틀 안 한 열 `FormLayout`(가게 설정·팀 초대·글쓰기·주소 입력·댓글 폼, `TemplateForm`) | `measure`(680)에서 멈춰 쪽·칸 오른쪽만 109~520px 빔 | 채우기: 쪽 틀의 폼 `measure` 제한을 없앴다(위 「폼 폭」) |
-| 옆 칸 없는 읽는 쪽(가입 네 쪽, 글쓰기 쪽) | 본문 묶음이 680에서 멈춰 빈 옆 칸 자리 304~520px이 빔 | 채우기: 옆 칸이 없으면 본문 칸이 쪽 폭을 받는다(위 「읽는 쪽」) |
-| 문서 샘플(docs) 네 쪽, `Page`·`TemplateDocs` 미리보기의 앱 틀 읽는 쪽 | 읽는 묶음(968)이 쪽 안쪽(1136)보다 좁아 오른쪽 168px 빔 | 채우기: `data-width="fill"` |
-| 커뮤니티 글 머리, 상점 주문 완료 덩어리, `TemplateSettings` 패널 | 제품 CSS가 `measure`에서 멈춰 칸 오른쪽만 109~422px 빔 | 채우기: 제품 CSS의 최대 폭을 지움 |
-| 한 면 지표 묶음(상점·가계부 첫 쪽 700px) | 칸 넷이 3 + 1로 감겨 테두리 안 오른쪽 445px 빔 | 2 + 2로 감김(`ui-stat-group` 칸 넷 규칙) |
-| 부품 미리보기 47개와 `Link`의 맨 바깥 견본 묶음(`pv-stack`·`pv-col`·`pv-page`·`pv-box`) | 넓은 화면에서 왼쪽에 붙고 오른쪽만 빔 | 가운데 |
-| `Calendar`·`Timer` 미리보기의 견본 줄, `Calendar` 두 달 견본 | 줄·카드가 왼쪽에 모여 오른쪽 3분의 1~558px 빔 | 가운데(줄과 묶음) |
-| `Table` 미리보기 밀도 견본의 좁은 표, `ActionBar`·`Button`·`Stepper`·`TableOfContents`·`Text` 미리보기의 좁은 폭 견본 | 이름표와 함께 왼쪽에 붙음 | 가운데(이름표와 견본을 한 묶음으로) |
-| `ActionBar`·`DataTable`·`FilterBar`·`List`·`MobileNav`·`RowList`·`Table` 미리보기의 390px 휴대폰 틀, `OverflowList`·`SegmentedControl`의 300px 넘침 견본, `Stepper` 세로 견본 | 못 박은 폭이라 왼쪽에 붙음 | 600px 이상에서 가운데(이름표와 틀을 틀 폭으로 묶어). 600px 미만은 시작선 16 |
-| `Text` 미리보기 「숫자 정렬」 카드 | 160px 숫자 칸이 카드 왼쪽에 붙음 | 상자 폭 맞추기 |
-| 문서 사이트 「레이아웃」 쪽 여백 그림(`app-gutter__screen`) | 320px에서 멈춰 칸 오른쪽만 빔 | 채우기 |
-| `Cover`(960px 고정 표지 그림), `Stack` 정렬 견본의 120px 칸 | 폭 자체가 보여 줄 대상 | `data-audit-skip`에 이유 |
+테두리 상자 하나로 묶인 칸 줄(한 면 지표 묶음 같은 것)이 감기면 마지막 줄이 첫 줄보다 덜 차지 않게 한다(3 + 1로 두지 않는다). 칸 넷 지표 묶음(`ui-stat-group`)은 4열이 들어가지 않으면 2 + 2로 감긴다.
 
 ## 관련
 
-- 관련 부품(README 글에 나온 차례): [TopNav](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/TopNav.md), [AppShell](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AppShell.md), [DateRangeInput](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/DateRangeInput.md), [Container](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Container.md), [FormLayout](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/FormLayout.md), [EmptyState](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/EmptyState.md), [Example](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Example.md), [TableOfContents](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/TableOfContents.md), [Breadcrumb](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Breadcrumb.md), [SidebarNav](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/SidebarNav.md), [TreeList](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/TreeList.md), [Drawer](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Drawer.md), [ActionBar](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/ActionBar.md), [Calendar](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Calendar.md), [Link](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Link.md), [Timer](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Timer.md), [Table](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Table.md), [Button](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Button.md), [Stepper](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Stepper.md), [Text](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Text.md), [DataTable](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/DataTable.md), [FilterBar](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/FilterBar.md), [List](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/List.md), [MobileNav](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/MobileNav.md), [RowList](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/RowList.md), [OverflowList](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/OverflowList.md), [SegmentedControl](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/SegmentedControl.md), [Stack](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Stack.md), [Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md)
+- 관련 부품(README 글에 나온 차례): [TopNav](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/TopNav.md), [AppShell](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AppShell.md), [DateRangeInput](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/DateRangeInput.md), [Container](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Container.md), [FormLayout](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/FormLayout.md), [EmptyState](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/EmptyState.md), [Example](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Example.md), [TableOfContents](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/TableOfContents.md), [Breadcrumb](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Breadcrumb.md), [SidebarNav](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/SidebarNav.md), [TreeList](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/TreeList.md), [Drawer](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Drawer.md), [ActionBar](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/ActionBar.md), [Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md)
 - 기초 규칙(이 부품이 읽는 토큰의 쪽): [간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md), [글자](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/type.md), [색](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/color.md), [레이아웃](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/layout.md), [접근성](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/accessibility.md)
 - 원칙: [원칙](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/principles.md) · 문구: [문구](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/content.md) · 패턴: [패턴](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/patterns.md)
 

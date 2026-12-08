@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 배치). 폼 칸을 쌓고 묶고 나란히 놓고, 아래 제출 줄과 오류 요약까지 한 틀로 다루는 배치 틀이다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=FormLayout>
-- 원천: <https://yjun1806.github.io/armatura/components/FormLayout/README.md>, <https://yjun1806.github.io/armatura/components/FormLayout/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/FormLayout/README.md>, <https://yjun1806.github.io/armatura/components/FormLayout/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일
@@ -393,7 +393,7 @@ Armatura 컴포넌트(분류: 배치). 폼 칸을 쌓고 묶고 나란히 놓고
 
 - 오류 요약은 제출 뒤 한 번에 모아 보이고, 각 칸 아래에도 같은 문구를 남긴다.
 - 요약의 문구는 무엇이 잘못됐고 어떻게 고치는지 한 문장이다.
-- 요약은 칸이 화면에 놓인 순서(문서 순서)다. `showSummary`가 넘겨받은 목록을 칸의 문서 위치로 다시 줄 세운다. 손으로 요약을 짜도 같은 순서로 둔다. 쪽 검사 「오류 요약 순서」(경고)가 링크가 가리키는 칸의 순서를 잰다.
+- 요약은 칸이 화면에 놓인 순서(문서 순서)다. `showSummary`가 넘겨받은 목록을 칸의 문서 위치로 다시 줄 세운다. 손으로 요약을 짜도 같은 순서로 둔다.
 - 칸 아래 오류 문장은 그 칸의 도움말을 되풀이하지 않는다. 도움말이 「이 번호로 문자를 보냅니다」면 오류는 「전화번호를 입력해 주세요. 예: 02-123-4567」처럼 고칠 꼴을 말한다.
 
 ```html

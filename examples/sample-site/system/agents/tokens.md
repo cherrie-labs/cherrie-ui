@@ -3,7 +3,7 @@
 Armatura 토큰 개요. 토큰 값과 규칙은 기초 쪽 아홉으로 나뉜다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/tokens.html>
-- 원천: <https://yjun1806.github.io/armatura/tokens.json>, <https://yjun1806.github.io/armatura/tokens.css>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/tokens.json>, <https://yjun1806.github.io/armatura/tokens.css>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일

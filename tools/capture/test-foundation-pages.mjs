@@ -231,9 +231,9 @@ try {
           const h = document.querySelector('.ui-page .ui-page-header__title') || document.querySelector('.ui-page h1');
           if (!h) return { x: null, body: null, aside: null };
           const range = document.createRange(); range.selectNodeContents(h);
-          // 본문 줄: 쪽 머리와 옆 칸이 아닌 첫 자식(ui-page__body, 또는 쪽 틀에 바로 둔 폼)
+          // 본문 줄: 쪽 머리와 옆 칸이 아닌 첫 자식(ui-page__body, 또는 쪽 틀에 바로 둔 폼). 그리지 않는 noscript 는 넘긴다(문서 사이트 개요가 이 경우의 첫 쪽이 된 뒤 2026-12-08)
           const read = document.querySelector('.ui-page[data-frame="read"]');
-          const body = r(read && [...read.children].find(c => !c.matches('.ui-page-header, .ui-page__aside')));
+          const body = r(read && [...read.children].find(c => !c.matches('.ui-page-header, .ui-page__aside, noscript, script, template')));
           const aside = r(document.querySelector('.ui-page[data-frame="read"] > .ui-page__aside'));
           return { x: Math.round(range.getClientRects()[0].left), body: body && [Math.round(body.left), Math.round(body.right)], aside: aside && [Math.round(aside.left), Math.round(aside.right)] };
         });

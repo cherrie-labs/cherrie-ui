@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 데이터). 시각을 「3분 전」「12월 3일」처럼 읽기 쉬운 글자로 보이고 알아서 새로 고치는 `time` 요소.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=Timestamp>
-- 원천: <https://yjun1806.github.io/armatura/components/Timestamp/README.md>, <https://yjun1806.github.io/armatura/components/Timestamp/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/Timestamp/README.md>, <https://yjun1806.github.io/armatura/components/Timestamp/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일

@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 상태). 내용이 비었거나 불러오지 못했을 때 이유와 첫 동작을 보이는 상자다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=EmptyState>
-- 원천: <https://yjun1806.github.io/armatura/components/EmptyState/README.md>, <https://yjun1806.github.io/armatura/components/EmptyState/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/EmptyState/README.md>, <https://yjun1806.github.io/armatura/components/EmptyState/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일
@@ -131,7 +131,7 @@ Armatura 컴포넌트(분류: 상태). 내용이 비었거나 불러오지 못�
 ```
 
 - 변형: 기본, `ui-empty--danger`(마크가 `danger` 색), `ui-empty--compact`(카드나 패널 안에 들어가는 가로 배치).
-- `ui-empty--compact`는 상자가 아니라 놓인 자리의 글 덩어리라 안쪽 여백이 0이다. 아이콘이 절 제목·카드 글자·표 칸 글자와 같은 x에서 시작하고, 위아래 간격은 놓인 절·카드의 간격 하나다. 목록 안(`ui-list`)에서는 행과 같은 위아래 여백(`pad-row-block`), 안쪽 여백 없는 테두리 상자(`ui-list--card`·`ui-menu`) 안에서는 좌우 `pad-box-inline`을 둔다. 쪽 검사 「절 안 시작선」이 아이콘 x를 잰다.
+- `ui-empty--compact`는 상자가 아니라 놓인 자리의 글 덩어리라 안쪽 여백이 0이다. 아이콘이 절 제목·카드 글자·표 칸 글자와 같은 x에서 시작하고, 위아래 간격은 놓인 절·카드의 간격 하나다. 목록 안(`ui-list`)에서는 행과 같은 위아래 여백(`pad-row-block`), 안쪽 여백 없는 테두리 상자(`ui-list--card`·`ui-menu`) 안에서는 좌우 `pad-box-inline`을 둔다.
 - 부분: `__mark`, `__title`, `__text`, `__actions`.
 - `ui-empty--compact`의 동작 줄(`ui-empty__actions`)은 표 안이 아니어도 아이콘 오른쪽(두 번째 열)에서 왼쪽 정렬로 시작한다.
 - 그림 자리: 제품의 캐릭터·일러스트를 아이콘 대신 넣으려면 `ui-empty__mark--art` 안에 `<img alt="">`를 둔다(48px, compact는 24px). 원 바탕이 빠진다. 그림은 장식이라 뜻은 제목이 말한다. 상태마다 그림을 하나씩 정해 겹치지 않게 쓴다(예: 비었음·오류·불러오는 중).
@@ -202,7 +202,7 @@ Armatura 컴포넌트(분류: 상태). 내용이 비었거나 불러오지 못�
 ## 하지 말 것
 
 - 「데이터가 없습니다」처럼 이유도 다음 동작도 없는 문구로 끝내지 않는다.
-- 빈 상태 제목과 같은 말을 쪽 제목·쪽 머리 설명·바로 위 절 제목에 되풀이하지 않는다(쪽 제목 「아직 올린 글이 없습니다」 + 빈 상태 「첫 글을 준비하고 있습니다」). 오류 상태라고 쪽 머리를 지우지도 않는다. 쪽 검사 「제목 되풀이」가 잰다.
+- 빈 상태 제목과 같은 말을 쪽 제목·쪽 머리 설명·바로 위 절 제목에 되풀이하지 않는다(쪽 제목 「아직 올린 글이 없습니다」 + 빈 상태 「첫 글을 준비하고 있습니다」). 오류 상태라고 쪽 머리를 지우지도 않는다.
 - 오류를 비었음과 같은 모양으로 그리지 않는다. 오류는 `--danger`와 다시 시도 동작을 쓴다.
 - 일러스트나 이모지로 마크를 대신하지 않는다.
 - 제목을 낫표(「」)로 시작하거나 낫표 뒤에 조사를 붙여 끝내지 않는다. 반각 낫표(`halt`)가 없는 글꼴과 브라우저에서는 `text-spacing-trim`이 듣지 않고, 가운데 정렬 제목이 반 칸 밀리거나 「」 뒤에 빈 칸이 생긴다. 사용자가 입력한 검색어는 제목 대신 본문에 넣는다.

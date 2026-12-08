@@ -43,7 +43,7 @@ faker는 진행자 이름과 숫자 흩뿌리기에만 쓴다. 수업 이름·�
 
 ## 사진
 
-`../shared/images.js`(전역 `SampleImages`)가 생기면 사진을 쓴다. 지금은 파일이 없어 사진 자리가 AspectRatio 빈 자리로, 진행자는 글자 아바타로 보인다. 파일이 생기면 네 HTML의 `assets/app.js` 앞에 `<script src="../shared/images.js"></script>` 한 줄을 넣는다. 없는 파일을 미리 부르면 콘솔 오류가 나서 아직 넣지 않았다. `App.imageOf`는 `SampleImages`의 모양(배열·키 사전, 문자열·`{ src, alt }`)을 모르는 채로 짜 두었다. 진행자 일부(`host.photo: null`)는 사진이 생겨도 글자 아바타로 남는다.
+`../shared/images.js`(전역 `SampleImages`)의 사진을 쓴다. 사진을 읽지 못하면 사진 자리가 AspectRatio 빈 자리로 보인다. `people`이 비어 있어 진행자는 글자 아바타다. `App.imageOf`는 `SampleImages`의 모양(배열·키 사전, 문자열·`{ src, alt }`)을 모르는 채로 짜 두었다. 진행자 일부(`host.photo: null`)는 사진이 있어도 글자 아바타로 남는다.
 
 ## 주소로 여는 상태
 

@@ -3,7 +3,7 @@
 Armatura 템플릿(화면 견본, 분류: 콘텐츠, 밀도: `regular`). 상단 막대 아래에 쪽 머리, 본문, 오른쪽 목차를 두고 글 끝에 글쓴이 카드를 두는 긴 글 쪽 견본이다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=TemplateArticle>
-- 원천: <https://yjun1806.github.io/armatura/components/TemplateArticle/README.md>, <https://yjun1806.github.io/armatura/components/TemplateArticle/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/TemplateArticle/README.md>, <https://yjun1806.github.io/armatura/components/TemplateArticle/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 이 템플릿 스타일로 만들기

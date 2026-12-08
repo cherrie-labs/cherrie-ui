@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 동작). 이름·값 옆에 붙는 작은 복사 단추다. 누르면 글자를 클립보드에 넣고, 아이콘이 체크로 바뀌며 단추 위에 「복사했습니다」가 잠깐 뜬다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=CopyButton>
-- 원천: <https://yjun1806.github.io/armatura/components/CopyButton/README.md>, <https://yjun1806.github.io/armatura/components/CopyButton/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/CopyButton/README.md>, <https://yjun1806.github.io/armatura/components/CopyButton/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일
@@ -199,7 +199,7 @@ ui-btn--sm, data-copy-target
 
 ```html
 <span class="ui-copy-text">
-  <code class="ui-code" id="cmd">python3 scripts/build_bundle.py</code>
+  <code class="ui-code" id="cmd">python3 scripts/check_spacing.py --root ./src</code>
   <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm ui-copy" data-ui="copy" data-copy-target="cmd" aria-label="명령 복사"></button>
 </span>
 ```

@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 내용). 부품 예시를 보이는 틀이다. 위 막대에서 테마(밝음·어두움)와 폭(기본·넓게·390)을 바꾸고, 예시의 코드를 펼치거나 복사한다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=Example>
-- 원천: <https://yjun1806.github.io/armatura/components/Example/README.md>, <https://yjun1806.github.io/armatura/components/Example/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/Example/README.md>, <https://yjun1806.github.io/armatura/components/Example/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일
@@ -146,7 +146,7 @@ Armatura 컴포넌트(분류: 내용). 부품 예시를 보이는 틀이다. 위
 - 폭 「넓게」를 고르면 루트에 `data-width="full"`이 붙는다. 옆 칸(목차)이 있는 읽는 쪽 틀(`ui-page[data-frame="read"]`) 안에서 쪽 틀이 옆 칸을 좁은 폭처럼 쪽 머리 아래 한 줄로 접는다(`Page`). 그리고 고른 예시만 놓인 칸에서 비워진 옆 칸 자리(`gap-aside` + 옆 칸 = 288px)만큼 오른쪽으로 더 편다. 문서 사이트(1440px, 왼쪽 탐색 240) 부품 상세에서 272~1120이 272~1408이 된다. 「기본」으로 돌리면 목차가 다시 옆에 선다.
 - 본문 칸 폭은 그대로다. 그래서 같은 쪽의 다른 예시·표는 움직이지 않는다. 예시 묶음 같은 격자 안에서는 고른 예시가 한 줄을 다 차지해 옆 예시를 덮지 않는다. 전에 본문 칸을 넓혔을 때는 자동 열 격자(`ui-grid--auto`)의 열 수가 늘어, 1440px Button 상세 예시가 848 → 560으로 오히려 좁아지고 화면 위로 사라졌다.
 - 폭을 바꾸면 목차가 접히거나 펴져 쪽 높이가 바뀐다. 스크립트는 누른 예시의 위 끝이 화면에서 같은 높이에 남도록 스크롤 상자(창 또는 앱 틀 본문)를 옮긴다.
-- 예시가 목차 칸 위로 펴지지 않는다. 전에는 「넓게」 예시가 목차가 선 채로 목차 칸까지 펴졌고, 붙어 따라오는 목차가 스크롤하면 예시 위에 겹쳤다. 캡처 관문 「옆 칸 겹침」이 본문 요소가 옆 칸·왼쪽 탐색 칸에 들어가는지 잰다.
+- 예시가 목차 칸 위로 펴지지 않는다. 전에는 「넓게」 예시가 목차가 선 채로 목차 칸까지 펴졌고, 붙어 따라오는 목차가 스크롤하면 예시 위에 겹쳤다.
 - 「넓게」 칸은 바꾸는 것이 있을 때만 보인다. 쪽 틀 밖, `content` 틀, 옆 칸 없는 읽는 쪽에서는 놓인 상자 폭이 이미 전체라 칸을 두지 않는다. 폭 선택이 「기본 · 390」 둘이다. 옆 칸이 이미 접힌 폭(쪽 안쪽 896px 미만, `fill` 쪽은 968px 미만 — 왼쪽 탐색이 있는 문서 사이트 1024~1271px)에서는 칸을 숨긴다. 쪽 틀 CSS가 예시에 `--_full-ok: 1`을 줄 때만 보인다. 넓게를 고른 채 좁아지면 기본으로 돌렸다가 다시 넓어지면 넓게로 되돌린다. 칸이 없는 예시에 `data-width-value="full"`을 주면 기본으로 연다.
 - `data-width`는 쪽 틀의 `.ui-page[data-width="full"]`, 읽는 사이트의 `:root[data-width="read"]`와 같은 이름이다. 선택자가 각각 `.ui-page`·`:root`·`.ui-example`로 좁혀 있어 서로 걸리지 않는다.
 - 코드는 `template.ui-example__source`의 글자다. 없으면 캔버스 안 마크업이고, 스크립트가 바꾼 아이콘은 `<i class="ui-icon" data-icon>` 꼴로 되돌려 보인다. 펼친 코드는 `CodeBlock`(`--wrap`, 긴 줄은 상자 폭에서 줄바꿈)이라 머리줄에 언어와 복사 단추가 있다. 언어는 `data-lang`(기본 `html`), 파일 이름은 `data-file`이다.

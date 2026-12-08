@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 입력). 메시지를 쓰고 보내는 칸이다. 글이 길어지면 여덟 줄까지 늘어나고, Enter로 보내고 Shift+Enter로 줄을 바꾼다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=Composer>
-- 원천: <https://yjun1806.github.io/armatura/components/Composer/README.md>, <https://yjun1806.github.io/armatura/components/Composer/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/Composer/README.md>, <https://yjun1806.github.io/armatura/components/Composer/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일
