@@ -80,12 +80,12 @@ const report = { version: 1, startedAt: now.toISOString(), root, output: out, co
 const layoutTokens = await loadLayoutTokens(root);
 // 쪽 단위 검사(auditPage): 샘플 사이트의 밝음 1200·700·390. 부품 미리보기는 밝음 1200·390 에서 시작선 판정 둘과 표·짧은 칸 판정 다섯만(아래 PREVIEW_PAGE_CHECKS). 관문 열하나(PAGE_GATES)과 이유 없는 건너뛰기는 기본 실패(item.failures 의 'page'),
 // 나머지 판정은 끝까지 경고다. --page-advisory 를 주면 관문도 경고로만 남는다
-report.page = { strict: !options.pageAdvisory, conditions: ['light-1200', 'light-700', 'light-390'], previewConditions: ['light-1200', 'light-390'], previewChecks: ['절 안 시작선(관문)', '열 폭 불균형(관문)', '시작선 수(경고)', '칸 빈칸(경고)', '긴 짧은 칸(경고)', '표 가로 스크롤(경고)', '열 머리 정렬선(경고)'], gates: PAGE_GATES, warnings: 0, gateWarnings: 0, byCategory: {}, bySite: {}, skipped: 0, checkedCaptures: 0 };
+report.page = { strict: !options.pageAdvisory, conditions: ['light-1200', 'light-700', 'light-390'], previewConditions: ['light-1200', 'light-390'], previewChecks: ['절 안 시작선(관문)', '열 폭 불균형(관문)', '시작선 수(경고)', '칸 빈칸(경고)', '긴 짧은 칸(경고)', '표 가로 스크롤(경고)', '열 머리 정렬선(경고)', '그림 틀 빈칸(경고)'], gates: PAGE_GATES, warnings: 0, gateWarnings: 0, byCategory: {}, bySite: {}, skipped: 0, checkedCaptures: 0 };
 report.layout = { strict: !!options.layoutStrict, conditions: ['light-1200: all five checks', 'light-390: control-height only'], tokens: layoutTokens, warnings: 0, byCategory: {}, checkedCaptures: 0, textMethod: 'Range.getClientRects() first visual line; multi-line list body group box; native input content-box approximation', scope: 'pv-* layout branches excluded; nested ui-* component starts a fresh scope', notes: ['닫힌 상태와 상호작용 뒤 상태는 검사하지 않습니다.', '텍스트 Range 상자는 글꼴 메트릭 상자이며 실제 잉크 윤곽과 다를 수 있습니다.', 'calc/auto 및 토큰에서 1px 차이는 눈금 밖(계산) 후보로 분류합니다. 원인 확정은 CSS 확인이 필요합니다.'] };
 // 줄바꿈 단위 검사(auditWrap): 모든 화면의 밝음 세 폭. 「낱말 안 줄바꿈」·「감긴 마지막 줄」(글 문단) 둘 다 경고다
 report.wrap = { conditions: ['light-*'], judgments: WRAP_WARNINGS, warnings: 0, byCategory: {}, checkedCaptures: 0 };
 const pageOptions = { spacing: layoutTokens.spacing, classes: [] };
-const PREVIEW_PAGE_CHECKS = ['절 안 시작선', '시작선 수', '칸 빈칸', '긴 짧은 칸', '열 폭 불균형', '표 가로 스크롤', '열 머리 정렬선'], PREVIEW_PAGE_GATES = ['절 안 시작선', '열 폭 불균형'];
+const PREVIEW_PAGE_CHECKS = ['절 안 시작선', '시작선 수', '칸 빈칸', '긴 짧은 칸', '열 폭 불균형', '표 가로 스크롤', '열 머리 정렬선', '그림 틀 빈칸'], PREVIEW_PAGE_GATES = ['절 안 시작선', '열 폭 불균형'];
 // 예시 틀(Example) 막대의 조작 묶음(테마·폭 분할 선택, 코드, 복사)이 찍은 그림에 실제로 그려졌는지 본다.
 // DOM 에는 있는데 그림에서 빠지는 일이 있었다: 여러 쪽을 함께 찍을 때 뒤에 있는 탭의 전체 쪽 그림이 예전 화면 조각으로 채워졌다.
 // exampleMarks 는 찍기 직전 조작 묶음의 문서 좌표, inkMissing 은 그 자리에 글자·테두리가 있는지(한 색이 아닌지) 센다.
