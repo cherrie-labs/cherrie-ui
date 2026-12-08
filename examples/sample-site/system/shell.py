@@ -133,6 +133,7 @@ def top_nav(data, ic, section, page_file, key):
             '<div class="ui-top-nav__actions">'
             f'<span class="ui-tooltip-anchor"><button type="button" {btn} app-top-search" aria-hidden="true" tabindex="-1">{ic.svg("magnifying-glass")}</button></span>'
             f'<span class="ui-tooltip-anchor"><button type="button" {btn} app-top-theme" aria-hidden="true" tabindex="-1"><span class="app-top-theme__icon">{ic.svg("moon")}</span></button></span>'
+            f'<span class="ui-tooltip-anchor"><a {btn} app-top-repo" href="https://github.com/yjun1806/armatura" aria-hidden="true" tabindex="-1">{ic.svg("github-logo")}</a></span>'
             f'<a class="ui-btn ui-btn--primary ui-btn--pill app-top-start" href="getting-started.html"{start_cur}>시작하기</a>'
             '</div></div></header>')
 

@@ -782,7 +782,7 @@
       }
       grid.innerHTML = `<ul class="ui-grid ui-grid--auto ui-grid--gap-12 app-icon-grid" style="--_min: 152px" data-audit-skip="낱말 안 줄바꿈: 아이콘 이름(magnifying-glass-minus)이 칸 폭보다 길어 붙임표에서 꺾는다. 이름을 자르지 않고 다 보인다">${list.map(i => {
         const has = i.weights.indexOf(weight) >= 0;
-        return `<li class="ui-card ui-card--compact app-icon-cell"><span class="app-icon-cell__glyph">${has ? `<i class="ui-icon ${sizeCls[size] || ""}" data-icon="${esc(i.name)}"${weight !== "regular" ? ` data-weight="${weight}"` : ""}></i>` : '<span class="ui-text ui-text--caption ui-text--subtle">이 굵기 없음</span>'}</span>${S.copyName(i.name, i.name)}<span class="ui-text ui-text--caption ui-text--subtle">${i.components.length ? `부품 ${i.components.length}개` : "부품에서 안 씀"}</span></li>`;
+        return `<li class="ui-card ui-card--compact app-icon-cell"><span class="app-icon-cell__glyph">${has ? `<i class="ui-icon ${sizeCls[size] || ""}" data-icon="${esc(i.name)}"${weight !== "regular" ? ` data-weight="${weight}"` : ""}></i>` : '<span class="ui-text ui-text--caption ui-text--subtle">이 굵기 없음</span>'}</span><span class="app-icon-cell__text"><code class="ui-text ui-text--sm app-icon-cell__name">${esc(i.name)}</code><span class="ui-text ui-text--caption ui-text--subtle">${i.components.length ? `부품 ${i.components.length}개` : "부품에서 안 씀"}</span></span><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--xs ui-copy app-icon-cell__copy" data-ui="copy" data-copy="${esc(i.name)}" aria-label="${esc(i.name)} 복사"></button></li>`;
       }).join("")}</ul>`;
     }
     q.addEventListener("input", draw);
