@@ -1,4 +1,4 @@
-"""tokens.json → tokens.css. 디자인 시스템 페이지가 만드는 tokens.css 와 같은 모양으로 쓴다."""
+"""tokens.json → tokens.css."""
 import re
 import sys
 

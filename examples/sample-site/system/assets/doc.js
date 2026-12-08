@@ -12,7 +12,7 @@
   /* 저장소 문서 → 이 사이트에서 그 문서를 보이는 쪽 */
   const DOC_PAGES = {
     "USING.md": "getting-started.html", "patterns.md": "patterns.html", "copy.md": "content.html",
-    "CHANGELOG.md": "changelog.html", "SYNC.md": "contributing.html", "tokens.json": "tokens.html"
+    "CHANGELOG.md": "changelog.html", "CONTRIBUTING.md": "contributing.html", "tokens.json": "tokens.html"
   };
 
   /* ui- 클래스 → 부품(build.py 검색 색인의 클래스 표). 정의된 클래스가 아니면 블록(__·-- 앞)으로 찾는다 */
