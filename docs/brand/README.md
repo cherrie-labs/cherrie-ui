@@ -12,7 +12,7 @@ Armatura 상징은 위와 옆을 감싸는 굵은 ㄱ과, 남은 자리를 채�
 | `mark-light.svg` | 밝은 바탕용. ㄱ #1B1D22 |
 | `mark-dark.svg` | 어두운 바탕용. ㄱ #FFFFFF |
 | `favicon.svg` | 파비콘. 시스템 테마(`prefers-color-scheme`)에 따라 ㄱ이 #1B1D22 또는 #F7F8FA |
-| `png/favicon-16.png`·`png/favicon-32.png` | SVG 파비콘을 못 읽는 브라우저의 대체. 투명 바탕, 밝은 바탕용 ㄱ |
+| `png/favicon-16.png`·`png/favicon-32.png` | SVG 파비콘을 못 읽는 브라우저의 대체. 흰 둥근 네모 바탕(모서리 3·6)에 잉크색 ㄱ이라 밝은 탭과 어두운 탭에서 모두 보인다 |
 | `png/apple-touch-icon.png` | 홈 화면 아이콘 180px. 흰 바탕에 상징 144px |
 | `png/mark-512.png`·`png/mark-512-white.png`·`png/mark-dark-512.png` | 문서·발표 자료. 투명 바탕, 흰 바탕, 어두운 바탕용(ㄱ 흰색) |
 
