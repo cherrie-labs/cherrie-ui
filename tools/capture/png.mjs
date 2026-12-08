@@ -1,6 +1,7 @@
 // 아주 긴 쪽을 여러 조각으로 찍어 한 장으로 잇는 데 쓰는 작은 PNG 읽기·쓰기(8비트 RGB·RGBA, 비월 없음).
 // Chrome 은 16,384px 보다 긴 전체 쪽 그림에서 그 아래를 쪽 맨 위 조각으로 다시 채웠다(Catalog 390, 문서 사이트 컴포넌트 목록 등).
 // 그래서 capture.mjs 는 16,000px 씩 잘라 찍고 여기서 잇는다. 브라우저 캔버스는 32,767px 를 넘는 그림을 못 만들어 Node 에서 한다.
+// 찍은 그림의 판정(image-check.mjs)도 여기서 푼 RGBA 를 읽는다. 브라우저는 2^26화소를 넘는 그림을 디코딩하지 못한다.
 import zlib from 'node:zlib';
 
 const SIGNATURE = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
@@ -23,23 +24,28 @@ export function decodePNG(buf) {
   const channels = colorType === 6 ? 4 : 3, stride = width * channels;
   const raw = zlib.inflateSync(Buffer.concat(idat));
   const out = Buffer.alloc(width * height * 4);
-  let prev = Buffer.alloc(stride), line = Buffer.alloc(stride);
+  // RGBA 는 푼 줄을 결과 버퍼에 바로 쓴다(위 줄도 결과 버퍼에서 읽는다). RGB 는 줄 버퍼에 풀고 알파 255 를 붙여 옮긴다
+  const zero = Buffer.alloc(stride);
+  let prev = zero, line = channels === 4 ? null : Buffer.alloc(stride);
   for (let y = 0; y < height; y++) {
+    if (channels === 4) line = out.subarray(y * stride, (y + 1) * stride);
     const filter = raw[y * (stride + 1)], src = raw.subarray(y * (stride + 1) + 1, (y + 1) * (stride + 1));
-    for (let i = 0; i < stride; i++) {
+    if (filter === 0) src.copy(line);
+    else if (filter === 2) for (let i = 0; i < stride; i++) line[i] = (src[i] + prev[i]) & 255;
+    else for (let i = 0; i < stride; i++) {
       const a = i >= channels ? line[i - channels] : 0, b = prev[i], c = i >= channels ? prev[i - channels] : 0;
       let v = src[i];
       if (filter === 1) v += a;
-      else if (filter === 2) v += b;
       else if (filter === 3) v += (a + b) >> 1;
       else if (filter === 4) { const p = a + b - c, pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c); v += pa <= pb && pa <= pc ? a : pb <= pc ? b : c; }
       line[i] = v & 255;
     }
+    if (channels === 4) { prev = line; continue; }
     for (let x = 0; x < width; x++) {
       const o = (y * width + x) * 4, s = x * channels;
-      out[o] = line[s]; out[o + 1] = line[s + 1]; out[o + 2] = line[s + 2]; out[o + 3] = channels === 4 ? line[s + 3] : 255;
+      out[o] = line[s]; out[o + 1] = line[s + 1]; out[o + 2] = line[s + 2]; out[o + 3] = 255;
     }
-    [prev, line] = [line, prev];
+    [prev, line] = [line, prev === zero ? Buffer.alloc(stride) : prev];
   }
   return { width, height, data: out };
 }
@@ -63,11 +69,15 @@ export function encodePNG({ width, height, data }) {
   return Buffer.concat([SIGNATURE, chunk('IHDR', ihdr), chunk('IDAT', zlib.deflateSync(raw, { level: 6 })), chunk('IEND', Buffer.alloc(0))]);
 }
 
-// 폭이 같은 조각을 위에서 아래로 잇는다
-export function stackPNG(buffers) {
-  const parts = buffers.map(decodePNG);
+// 폭이 같은 푼 조각을 위에서 아래로 잇는다. 이은 그림을 그대로 판정(image-check.mjs)에 넘기려고 푼 채로 돌려준다
+export function stackImages(parts) {
   const width = parts[0].width;
   if (parts.some(p => p.width !== width)) throw new Error('조각 폭이 다릅니다: ' + parts.map(p => p.width).join(', '));
   const height = parts.reduce((s, p) => s + p.height, 0);
-  return encodePNG({ width, height, data: Buffer.concat(parts.map(p => p.data)) });
+  return { width, height, data: Buffer.concat(parts.map(p => p.data)) };
+}
+
+// PNG 조각을 이어 PNG 한 장으로
+export function stackPNG(buffers) {
+  return encodePNG(stackImages(buffers.map(decodePNG)));
 }

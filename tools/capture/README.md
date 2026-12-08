@@ -58,8 +58,8 @@ node tools/capture/test-button-text.mjs
 node tools/capture/test-example-code.mjs
 node tools/capture/test-capture-stable.mjs
 node tools/capture/test-state-surface.mjs  # 상태 면 대비: 고른 알약·꺼진 칸·칸 안 태그·꺼짐=고름·고른 행 배지·지금<hover·개수 원
-node tools/capture/test-image-check.mjs     # 같은 띠 반복·그림 폭 판정·PNG 잇기
-node tools/capture/test-capture-checks.mjs  # 고정 저장소: scroll·mermaid 실패, 긴 쪽 조각, 모달 창 높이, 늦게 그린 쪽 기다리기, 반복 애니메이션 2초
+node tools/capture/test-image-check.mjs     # 같은 띠 반복·그림 폭 판정·잉크·비교·PNG 읽기와 잇기
+node tools/capture/test-capture-checks.mjs  # 고정 저장소: scroll·mermaid 실패, 긴 쪽 조각, 디코딩 한계보다 큰 그림, 모달 창 높이, 늦게 그린 쪽 기다리기, 반복 애니메이션 2초
 node tools/capture/test-templates-page.mjs  # 문서 사이트 템플릿 쪽: 분류 탭·썸네일·탐색·템플릿 상세·「Template」을 뗀 이름·크게 보기 대화상자(여백·키보드·주소·뒤로·앞으로 가기·절 위치가 있는 주소에서 닫은 뒤 포커스와 스크롤)·패턴 쪽 화면 견본 링크
 node tools/capture/test-themes-page.mjs     # 문서 사이트 테마 쪽: 테마 고르기·견본 화면 값·폭·붙는 목록·CSS 복사(실패 포함)·글꼴 받기·넘침
 node tools/capture/test-playground.mjs  # 문서 사이트 놀이터: file:// 로 연 미리보기에 CSS·JS·사진이 실림(막힌 불러오기 0)·편집→미리보기·sandbox 격리·템플릿 15개 첫 상호작용·테마·밀도·폭(1280 줄여 보기)·공유 주소·내려받기·불러오기·「놀이터에서 열기」
@@ -106,6 +106,7 @@ Armatura 상징 PNG는 `node tools/capture/brand-png.mjs`가 `docs/brand/*.svg`�
 - **아래 막대.** 화면 아래에 붙는 고정 막대는 쪽 맨 아래로, 아래에 붙는 sticky 막대(ActionBar)는 제 흐름 자리로 옮겨 끝까지 스크롤한 모습으로 찍는다(`shot.bottomBars`에 옮긴 수). 옮기기는 화면·간격·쪽 검사가 끝난 뒤에 한다. 먼저 옮기면 sticky 막대가 쪽 흐름의 형제가 되어 쪽 검사가 실제 화면에 없는 간격을 잡는다.
 - **브라우저가 죽으면.** 다음 쪽의 컨텍스트를 못 열면 브라우저를 한 번 다시 띄워 이어 찍는다(`report.browserRelaunched`). 그래도 못 연 쪽은 `capture` 실패로 남기고, `report.json`은 끝까지 쓴다.
 - **긴 쪽.** 16,000px 보다 긴 쪽은 16,000px 씩 잘라 찍고 `png.mjs`로 잇는다(`imagePieces`). Chrome 은 16,384px 아래를 쪽 맨 위 조각으로 다시 채웠다.
+- **그림은 Node 에서 읽는다.** 아래 그림 판정(`image-repeat`·`example-controls`)과 `--compare` 비교는 `png.mjs`의 `decodePNG`가 푼 RGBA 를 `image-check.mjs`의 `pixelHashes`·`inkMissing`·`compareImages`로 본다. 예전에는 브라우저 `<img>.decode()`로 읽었는데, Chrome 141 은 2^26 = 67,108,864화소를 넘는 그림을 `EncodingError: The source image cannot be decoded`로 거절했다(1440px 은 46,603px, 2560px 은 26,214px 부터). 문서 사이트 변경 기록 쪽(1440 × 49,250 = 70,920,000화소)과 2560px 의 변경 기록·Table 구조 쪽이 모두 `capture` 실패였다. 디코더가 그림 전체를 거절하므로 캔버스에 세로 조각씩 그려 읽는 방법은 막히고, 저장을 조각 파일로 나누면 `image` 한 장을 전제로 한 `--compare`·보고서 `index.html`·`layout/*.svg`가 함께 바뀌어야 해 Node 에서 읽는 쪽을 골랐다. 2560 × 49,250 그림 하나를 풀고 판정하는 데 약 1.3초, 1200 × 900 은 약 20ms 가 든다. 보고서 `index.html`의 그림 칸은 브라우저가 그리므로 이런 그림은 거기서 비어 보인다. PNG 파일을 직접 연다.
 
 찍은 뒤 그림을 판정하고, 걸리면 1초 쉬고 두 번까지 다시 찍는다. 그래도 걸리면 실패다. 결과는 각 캡처의 `imageCheck`에 남는다.
 
@@ -116,7 +117,7 @@ Armatura 상징 PNG는 `node tools/capture/brand-png.mjs`가 `docs/brand/*.svg`�
 | `scroll` | 찍을 때 scrollY 0. 전체 쪽을 찍기 직전·직후에 창 스크롤과 앱 틀 본문 칸 스크롤이 모두 0 |
 | `mermaid` | Mermaid 뼈대 남음. 기다린 뒤에도 `drawn`·`error`가 아닌 틀이 있다 |
 
-같은 띠 반복 판정을 이전 전체 캡처 1,608장에 돌리면 19장이 걸렸고, 열어 본 그림은 모두 실제로 망가진 그림이었다(예전 크기 조각이 가로로 되풀이된 그림 10장, 16,384px 아래가 맨 위로 다시 채워진 그림 8장, 쪽 중간에서 맨 위가 다시 나온 그림 1장). `test-image-check.mjs`가 반복·폭 판정(`widthCheck`)과 PNG 잇기를, `test-capture-checks.mjs`가 고정 저장소에서 `scroll`·`mermaid`·긴 쪽·모달 창 높이를 양성·음성으로 시험한다. 같은 시험이 300ms 뒤에 그리는 쪽을 그린 뒤에 검사하는지, 반복 애니메이션이 도는 쪽은 2초 뒤 프레임을 찍고 불러오는 동안만 돈 회전 표시는 기다리지 않는지도 본다.
+같은 띠 반복 판정을 이전 전체 캡처 1,608장에 돌리면 19장이 걸렸고, 열어 본 그림은 모두 실제로 망가진 그림이었다(예전 크기 조각이 가로로 되풀이된 그림 10장, 16,384px 아래가 맨 위로 다시 채워진 그림 8장, 쪽 중간에서 맨 위가 다시 나온 그림 1장). `test-image-check.mjs`가 반복·폭 판정(`widthCheck`)·잉크(`inkMissing`)·비교(`compareImages`), 2^26화소보다 큰 그림(1440 × 46,700)의 반복 판정, PNG 읽기(RGB·RGBA, 줄 필터 다섯)와 잇기를, `test-capture-checks.mjs`가 고정 저장소에서 `scroll`·`mermaid`·긴 쪽·모달 창 높이를 양성·음성으로 시험한다. 같은 시험이 1440 × 47,000 쪽을 찍고 그 결과와 `--compare`로 한 번 더 찍어, 디코딩 한계보다 큰 그림에서 그림 판정·예시 틀 막대 판정·비교가 실패 없이 도는지 본다. 같은 시험이 300ms 뒤에 그리는 쪽을 그린 뒤에 검사하는지, 반복 애니메이션이 도는 쪽은 2초 뒤 프레임을 찍고 불러오는 동안만 돈 회전 표시는 기다리지 않는지도 본다.
 
 ## 간격·높이·세로 정렬 검사
 

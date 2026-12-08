@@ -11,8 +11,8 @@ import { audit, auditLayout, auditPage, auditNarrow, auditWrap, auditIconStart, 
 import { auditZIndex, cssFiles } from './zindex.mjs';
 import { loadLayoutTokens, bundleClasses, componentReadmes } from './layout-tokens.mjs';
 import { eagerImagesInit, loadImages } from './images.mjs';
-import { pixelHashes, findRepeat, widthCheck } from './image-check.mjs';
-import { stackPNG } from './png.mjs';
+import { pixelHashes, findRepeat, widthCheck, inkMissing, compareImages } from './image-check.mjs';
+import { decodePNG, encodePNG, stackImages } from './png.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const args = process.argv.slice(2), options = {};
@@ -104,6 +104,7 @@ const TEMPLATE_PAGE_CHECKS = [...PREVIEW_PAGE_CHECKS, '머리표 뒤 글 시작'
 // 좌표를 못 잰 묶음(접힘·숨김·스크롤 상자 밖)과 그림 밖으로 나간 묶음은 skipped 로 센다(조용히 빠지지 않게).
 // 묶음마다 보이는 조작 수(테마·폭·코드·복사)를 DOM 에서 세어, 예시 틀 설정으로 기대한 수보다 적으면 short 로 센다.
 // 한계: 다른 예시의 막대가 같은 자리에 찍힌 경우는 글자가 있어 잡지 못한다(test-capture-stable.mjs 가 Example 쪽에서 화소로 본다)
+// 그림에서 잉크를 세는 일(inkMissing)은 Node 에서 한다(image-check.mjs)
 function exampleMarks() {
   let skipped = 0, short = 0, controls = 0;
   // 닫힌 접기(details)·넘침을 자르는 조상 밖으로 나간 부분은 그려지지 않으므로 잘린 상자만 본다
@@ -129,20 +130,6 @@ function exampleMarks() {
     return { x: Math.round(left + scrollX), y: Math.round(top + scrollY), w: Math.round(right - left), h: Math.round(bottom - top) };
   }).filter(r => { const ok = r && r.w > 8 && r.h > 8; if (!ok) skipped++; return ok; });
   return { marks, skipped, short, controls };
-}
-async function inkMissing({ src, marks }) {
-  const img = new Image(); img.src = src; await img.decode();
-  const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
-  const ctx = c.getContext('2d', { willReadFrequently: true }); ctx.drawImage(img, 0, 0);
-  const missing = [], outside = [];
-  for (const m of marks) {
-    if (m.y < 0 || m.x < 0 || m.y + m.h > c.height || m.x + m.w > c.width) { outside.push(m); continue; }
-    const d = ctx.getImageData(m.x, m.y, m.w, m.h).data;
-    let differ = 0;
-    for (let i = 0; i < d.length; i += 4) if (Math.abs(d[i] - d[0]) + Math.abs(d[i + 1] - d[1]) + Math.abs(d[i + 2] - d[2]) > 48) differ++;
-    if (differ / (m.w * m.h) < 0.02) missing.push(m);
-  }
-  return { missing, outside: outside.length };
 }
 // 열린 겹침(모달 대화상자·서랍·시트, 열린 팝오버·메뉴)이 있는 상태 화면. 이런 쪽은 창 높이 그대로 찍는다.
 // 전체 쪽으로 찍으면 고정 위치 막이 첫 화면(900px)까지만 덮고 시트가 쪽 중간에 떴다. 창을 늘리거나 스크롤을 되돌리면
@@ -249,10 +236,8 @@ try {
       const url = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
       let filename = files.get(url);
       if (!filename) {
-        const base = url.startsWith('/capture/') ? out : url.startsWith('/baseline/') && compare ? compare : root;
-        const relative = base === root ? url.slice(1) : url.split('/').slice(2).join('/');
-        filename = path.resolve(base, relative);
-        if (!filename.startsWith(base + path.sep)) { res.writeHead(403); res.end(); return; }
+        filename = path.resolve(root, url.slice(1));
+        if (!filename.startsWith(root + path.sep)) { res.writeHead(403); res.end(); return; }
       }
       const mime = { '.html':'text/html; charset=utf-8', '.css':'text/css', '.js':'text/javascript', '.png':'image/png', '.svg':'image/svg+xml', '.json':'application/json' }[path.extname(filename)] || 'application/octet-stream';
       const bytes = await fs.readFile(filename); res.writeHead(200, { 'Content-Type': mime }); res.end(bytes);
@@ -386,17 +371,19 @@ try {
         const shoot = ({ fullPage, truncate }) => shotLock(async () => {
           if (serialShots) await page.bringToFront();
           const before = await page.evaluate(scrollState);
-          let png;
+          let png, image = null;
           const size = fullPage ? await page.evaluate(() => ({ w: document.documentElement.scrollWidth, h: document.documentElement.scrollHeight })) : null;
           if (fullPage && size.h > PIECE) {
             const pieces = [];
             for (let y = 0; y < size.h; y += PIECE) pieces.push(await page.screenshot({ animations: 'allow', timeout: 30000, fullPage: true, clip: { x: 0, y, width: size.w, height: Math.min(PIECE, size.h - y) } }));
-            png = stackPNG(pieces);
+            // 이은 그림은 푼 채로 판정에 넘긴다(다시 풀지 않는다)
+            image = stackImages(pieces.map(decodePNG));
+            png = encodePNG(image);
             item.imagePieces = pieces.length;
           } else png = await page.screenshot({ animations: 'allow', timeout: 30000, fullPage: Boolean(fullPage) });
           if (truncate) item.imageTruncated = truncate;
           await fs.writeFile(path.join(out, item.image), png);
-          return { png, scroll: [before, await page.evaluate(scrollState)] };
+          return { png, image, scroll: [before, await page.evaluate(scrollState)] };
         });
         // 아주 긴 쪽(Catalog 390 은 약 27,000px)은 Chrome 이 한 장으로 못 찍을 때가 있다. 전체 실행 중 부하가 클 때는 19,000px 쪽도 가끔 실패한다. 1초 쉬고 한 번 더 찍고, 그래도 안 되면 위 12,000px, 다시 안 되면 6,000px 만 찍고 표시한다.
         // 검사(audit·layout)는 이미 쪽 전체 DOM 에서 끝났으므로 그림만 잘린다. 겹침이 열린 쪽은 처음부터 창 높이로 찍는다
@@ -417,19 +404,20 @@ try {
         }
         if (!shot) throw lastError;
         // 찍은 그림 판정. 하나라도 걸리면 1초 쉬고 다시 찍는다(두 번까지). 그래도 걸리면 실패로 남긴다.
+        // 그림은 Node 에서 푼다(png.mjs). 브라우저는 2^26화소를 넘는 그림(1440 × 49,250 변경 기록 쪽)을 디코딩하지 못했다
         //  - 그림 폭 = 요청 폭: 가로 넘침(overflow 실패로 이미 센다)이 없는데 폭이 다르면 다른 크기 화면의 그림이다
         //  - 같은 띠 반복 없음: 위 띠·왼쪽 띠가 그림 다른 자리에 그대로 다시 나온다(image-check.mjs)
         //  - 찍을 때 scrollY 0: 전체 쪽 그림을 찍기 직전·직후에 창과 앱 틀 본문 칸의 스크롤이 0 이다
         //  - 예시 틀 조작 묶음(exampleMarks)이 그림에 그려졌다
         if (marks.length || marksSkipped || controlsShort) item.exampleControls = { checked: marks.length, missing: 0, retried: 0, skipped: marksSkipped, controls: controlsSeen, short: controlsShort };
         for (let retry = 0; ; retry++) {
-          const hashes = await page.evaluate(pixelHashes, `${origin}/capture/${encodeURIComponent(item.image)}?${retry}`);
-          const repeat = findRepeat(hashes);
+          const image = shot.image ||= decodePNG(shot.png);
+          const repeat = findRepeat(pixelHashes(image));
           const scrolled = full && shot.scroll.some(s => s.x || s.y || s.main);
           item.imageCheck = { ...widthCheck(shot.png, job.width, item.audit?.overflow), repeat, scroll: shot.scroll, scrollOk: !scrolled, retried: retry };
           let inkOk = true;
           if (marks.length) {
-            const { missing, outside } = await page.evaluate(inkMissing, { src: `${origin}/capture/${encodeURIComponent(item.image)}?${retry}`, marks });
+            const { missing, outside } = inkMissing(image, marks);
             item.exampleControls.checked = marks.length - outside; item.exampleControls.skipped = marksSkipped + outside;
             item.exampleControls.missing = missing.length; item.exampleControls.at = missing.map(m => [m.x, m.y, m.w, m.h]);
             item.exampleControls.retried = retry;
@@ -440,21 +428,12 @@ try {
           if (scrolled) await page.evaluate(scrollHome);
           shot = await shoot({ fullPage: full && !item.imageTruncated, truncate: item.imageTruncated });
         }
-        const png = shot.png;
+        const { png, image } = shot;
+        shot = null;
         item.imageSize = { width: png.readUInt32BE(16), height: png.readUInt32BE(20) };
         if (compare) {
           try {
-            await fs.access(path.join(compare, item.image));
-            item.comparison = await page.evaluate(async ({ current, previous }) => {
-              async function load(src) { const img = new Image(); img.src = src; await img.decode(); return img; }
-              const [a, b] = await Promise.all([load(current), load(previous)]);
-              const w = Math.max(a.naturalWidth, b.naturalWidth), h = Math.max(a.naturalHeight, b.naturalHeight);
-              function pixels(img) { const c = document.createElement('canvas'); c.width = w; c.height = h; const ctx = c.getContext('2d', {willReadFrequently:true}); ctx.drawImage(img, 0, 0); return ctx.getImageData(0, 0, w, h).data; }
-              const ap = pixels(a), bp = pixels(b); let changed = 0;
-              for (let i = 0; i < ap.length; i += 4) if (ap[i] !== bp[i] || ap[i+1] !== bp[i+1] || ap[i+2] !== bp[i+2] || ap[i+3] !== bp[i+3]) changed++;
-              const percent = changed / (w * h) * 100;
-              return { percent, changed: percent > .5, changedPixels: changed, totalPixels: w*h, currentSize: [a.naturalWidth,a.naturalHeight], previousSize: [b.naturalWidth,b.naturalHeight] };
-            }, { current: `${origin}/capture/${encodeURIComponent(item.image)}`, previous: `${origin}/baseline/${encodeURIComponent(item.image)}` });
+            item.comparison = compareImages(image, decodePNG(await fs.readFile(path.join(compare, item.image))));
           } catch (error) { item.comparison = { error: error.message, missingOrUnreadable: true }; }
         }
       } catch (error) { item.captureError = error.message; }
