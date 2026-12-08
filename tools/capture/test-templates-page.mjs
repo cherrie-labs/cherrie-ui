@@ -3,7 +3,7 @@
 // 빌드된 tokens.css · components/bundle.css · bundle.js 와 system/assets/data.js 를 쓴다(build_tokens · build_bundle · system/build.py 먼저).
 // 1440·1200·700·390px × 밝음·어두움에서: 가로 넘침 0, 카드 수 = data.templates, 썸네일이 모두 늦게 불러오지 않는(eager) 그림이고
 // 실제로 그려졌는지(빈 회색 칸 없음), 썸네일이 찍은 창(576px)의 0.5배 이상으로 보이는지, 분류 탭이 44px 이고 「전체 + 견본이 있는 분류」인지,
-// 카드 줄 수(1440·1200·700 두 줄 · 390 한 줄), 덜 찬 마지막 줄이 가운데인지, 카드 제목이 h1 아래 h2 인지, 390px 에서 카드 단추와 제목 링크가 44px 인지 본다.
+// 한 줄의 카드 수(1440·1200·700 두 장 · 390 한 장), 덜 찬 마지막 줄이 가운데인지, 카드 제목이 h1 아래 h2 인지, 390px 에서 카드 단추와 제목 링크가 44px 인지 본다.
 // ?category= 로 열면 고른 탭이 넘치는 탭 목록의 보이는 범위 안에 있는지(390·700px) 본다.
 // 분류 탭을 누르면 그 분류 카드만 남고 주소에 ?category= 가 붙는지, 왼쪽 탐색에 아이콘 달린 「템플릿」 항목과 분류 묶음이 있는지,
 // 템플릿 상세의 경로가 「템플릿」이고 클래스 표·샘플에서 쓴 곳 절이 없는지, 없는 템플릿이 템플릿 목록으로 안내하는지 본다.
@@ -47,8 +47,8 @@ let checks = 0;
 try {
   // 썸네일을 찍은 창의 폭(thumbs.mjs TPL.crop). 카드에서 이 폭의 0.5배 이상이어야 글자가 읽힌다
   const CROP_W = 576;
-  // 1440 은 두 줄이다. 2026-12-09 부터 목록 쪽도 목차 쪽과 같은 본문 칸(848)을 써서, 카드 최소 폭 320 셋(992)이 들어가지 않는다.
-  // 최소 폭을 줄이면 썸네일이 찍은 창의 0.5배 아래로 줄어 글자가 읽히지 않는다. 1920 이상(본문 칸 1200)은 세 줄이다
+  // 1440 은 한 줄에 두 장이다. 2026-12-09 부터 목록 쪽도 목차 쪽과 같은 본문 칸(848)을 써서, 카드 최소 폭 320 셋(992)이 들어가지 않는다.
+  // 최소 폭을 줄이면 썸네일이 찍은 창의 0.5배 아래로 줄어 글자가 읽히지 않는다. 1920 이상(본문 칸 1200)은 한 줄에 세 장이다
   const COLS = { 1440: 2, 1200: 2, 700: 2, 390: 1 };
   // 보이는 카드를 줄마다 묶어 줄의 왼쪽·오른쪽 빈 폭을 잰다(덜 찬 줄도 좌우가 같아야 한다)
   const rowGaps = () => {
@@ -78,7 +78,7 @@ try {
           placeholders: document.querySelectorAll('.app-tpl .ui-aspect__placeholder').length,
           tabs: tabs.map(t => t.getAttribute('data-category')), cats: ['all', ...D.templateCategories.map(c => c.id)],
           tabH: Math.min(...tabs.map(t => t.getBoundingClientRect().height)),
-          // 줄 수는 첫 줄 카드 수다(덜 찬 마지막 줄은 가운데로 밀려 왼쪽 자리가 다르다)
+          // 한 줄의 카드 수는 첫 줄 카드 수다(덜 찬 마지막 줄은 가운데로 밀려 왼쪽 자리가 다르다)
           cols: cards.filter(c => Math.round(c.getBoundingClientRect().top) === Math.round(cards[0].getBoundingClientRect().top)).length,
           foot: Math.min(...foot),
           link: Math.min(...[...document.querySelectorAll('.app-tpl__link')].map(a => a.getBoundingClientRect().height)),
@@ -99,7 +99,7 @@ try {
       assert(r.theme, `${where} 썸네일이 쪽 테마의 판이 아니다`);
       assert.deepEqual(r.tabs, r.cats, `${where} 분류 탭은 전체 + 견본이 있는 분류`);
       assert(r.tabH >= 44, `${where} 분류 탭 높이 ${r.tabH}`);
-      assert.equal(r.cols, COLS[width], `${where} 카드 줄 수`);
+      assert.equal(r.cols, COLS[width], `${where} 한 줄 카드 수`);
       assert(r.thumbW / CROP_W >= 0.5, `${where} 썸네일 폭 ${r.thumbW}px 은 찍은 창 ${CROP_W}px 의 0.5배 미만`);
       assert.deepEqual(r.titleTag, ['H2'], `${where} 카드 제목은 h2`);
       assert.deepEqual(r.titles, r.labels, `${where} 카드 제목은 「Template」을 뗀 이름`);
