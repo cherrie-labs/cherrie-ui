@@ -1,8 +1,8 @@
 # Armatura 규칙 요약
 
-<!-- 손으로 고치지 않는다. Armatura 원본의 scripts/build_rules.py 가 README.md·USING.md 에서 만든다. 원본 판 3. -->
+<!-- 손으로 고치지 않는다. Armatura 원본의 scripts/build_rules.py 가 README.md·USING.md 에서 만든다. 원본 CHANGELOG.md 2026-12-08 절까지. -->
 
-이 프로젝트의 화면은 Armatura 판 3의 토큰과 `ui-` 부품으로 짠다. 아래는 원본의 `USING.md` 절과 `README.md` 「간격」「상태 색」 절은 그대로, 나머지 `README.md` 절은 항목마다 첫 문장(짧거나 예외를 말하면 둘째 문장까지)만 옮긴 것이다.
+이 프로젝트의 화면은 Armatura의 토큰과 `ui-` 부품으로 짠다. 아래는 원본의 `USING.md` 절과 `README.md` 「간격」「상태 색」 절은 그대로, 나머지 `README.md` 절은 항목마다 첫 문장(짧거나 예외를 말하면 둘째 문장까지)만 옮긴 것이다.
 
 `<Armatura 원본>/`로 시작하는 경로와 글 속의 「README 「글자」」 같은 문서 이름은 이 프로젝트가 아니라 Armatura 원본 저장소를 가리킨다. 규칙 전문과 부품마다의 마크업은 원본에서 읽는다.
 
@@ -28,7 +28,7 @@
 
 공통 규칙:
 - 바깥 요소(대개 `body`)에 `class="ui-root"`, 제품 CSS 맨 앞에 `@layer armatura, product;`. 제품 스타일은 `@layer product { … }` 안에 쓴다.
-- 부품 CSS와 `<Armatura 원본>/tokens.css`를 같은 판으로 복사한다. 부품 CSS는 그 판의 `<Armatura 원본>/tokens.css`가 선언하는 역할 토큰(`--gap-block`·`--row-h` 등)을 읽고 폴백 값을 적지 않는다. 한쪽만 새 판으로 바꾸면 없는 변수를 읽은 간격이 0이 된다. `armatura.css`는 둘을 이미 한 파일에 담았다. 판 번호는 `<Armatura 원본>/tokens.json`의 `version`이다.
+- 부품 CSS와 `<Armatura 원본>/tokens.css`를 같은 때 원본에서 함께 복사한다. 부품 CSS는 같은 원본의 `<Armatura 원본>/tokens.css`가 선언하는 역할 토큰(`--gap-block`·`--row-h` 등)을 읽고 폴백 값을 적지 않는다. 한쪽만 새로 가져오면 없는 변수를 읽은 간격이 0이 된다. `armatura.css`는 둘을 이미 한 파일에 담았다. 가져간 시점은 `<Armatura 원본>/CHANGELOG.md` 맨 위 날짜로 적는다.
 - 복사해 온 `armatura.css`·`armatura.js`는 고치지 않는다. 바꿀 것은 제품 층에서 덮어쓴다. 파일 첫 줄에 원본 커밋을 적어 둔다(`/* Armatura @<git sha> */`).
 - 견본 테마(`<Armatura 원본>/themes/<id>.css`)는 `armatura.css` 뒤에 불러온다. 합본의 토큰이 층 밖 맨 위에 있어 앞에 둔 테마는 진다. `<Armatura 원본>/tokens.css`·`bundle.css`를 따로 쓰면 그 사이에 둔다(`<Armatura 원본>/themes/README.md` 「쓰는 법」).
 - 제품에만 있는 컴포넌트는 `ui-` 대신 제품 접두(`app-`)를 쓰고, 값은 Armatura 토큰(`var(--surface)` 등)에서만 가져온다. 새 색·px를 만들지 않는다.

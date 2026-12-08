@@ -184,7 +184,6 @@
 | `ActionBar`·`DataTable`·`FilterBar`·`List`·`MobileNav`·`RowList`·`Table` 미리보기의 390px 휴대폰 틀, `OverflowList`·`SegmentedControl`의 300px 넘침 견본, `Stepper` 세로 견본 | 못 박은 폭이라 왼쪽에 붙음 | 600px 이상에서 가운데(이름표와 틀을 틀 폭으로 묶어). 600px 미만은 시작선 16 |
 | `Text` 미리보기 「숫자 정렬」 카드 | 160px 숫자 칸이 카드 왼쪽에 붙음 | 상자 폭 맞추기 |
 | 문서 사이트 「레이아웃」 쪽 여백 그림(`app-gutter__screen`) | 320px에서 멈춰 칸 오른쪽만 빔 | 채우기 |
-| 문서 사이트 「그림자」 쪽 사진 견본(`app-photo-demo`) | 128px 사진이 견본 상자 왼쪽에 붙음 | 가운데 |
 | `Cover`(960px 고정 표지 그림), `Stack` 정렬 견본의 120px 칸 | 폭 자체가 보여 줄 대상 | `data-audit-skip`에 이유 |
 
 ## 좁은 폭

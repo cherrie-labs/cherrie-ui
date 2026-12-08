@@ -14,7 +14,7 @@
     {
       "name": "system-tokens",
       "path": "tokens.html",
-      "note": "토큰 개요: 기초 쪽 아홉으로 가는 카드와 새로 생긴 토큰 표"
+      "note": "토큰 개요: 기초 쪽 아홉으로 가는 카드"
     },
     {
       "name": "system-tokens-error",
@@ -194,12 +194,12 @@
     {
       "name": "system-foundations-color",
       "path": "foundations-color.html",
-      "note": "색: 새 토큰 카드(border-subtle·check-fill·check-mark), 역할 토큰 표(펼침·견본 칩과 이름·쓰임 한 줄, 600px 미만 감싸개 폭에서 두 줄 목록 행: 견본·이름·펼침 / 두 테마 값·쓰임), 원시 팔레트 띠, README 「색」"
+      "note": "색: 역할 토큰 표(펼침·견본 칩과 이름·쓰임 한 줄, 600px 미만 감싸개 폭에서 두 줄 목록 행: 견본·이름·펼침 / 두 테마 값·쓰임), 원시 팔레트 띠, README 「색」"
     },
     {
       "name": "system-foundations-type",
       "path": "foundations-type.html",
-      "note": "글자: 새 토큰(section-title·stat) 견본, 글꼴, 글자 스타일 표"
+      "note": "글자: 글꼴, 글자 스타일 표"
     },
     {
       "name": "system-foundations-space",
@@ -214,7 +214,7 @@
     {
       "name": "system-foundations-shadow",
       "path": "foundations-shadow.html",
-      "note": "그림자: photo-ring 견본, 두 테마 판"
+      "note": "그림자: 두 테마 판, 그림자 쓰임 표"
     },
     {
       "name": "system-foundations-motion",
@@ -249,7 +249,7 @@
     {
       "name": "system-changelog",
       "path": "changelog.html",
-      "note": "변경 기록: 판 Timeline과 판마다 고칠 것·새로 생긴 것"
+      "note": "변경 기록: 날짜 Timeline과 날짜마다 고칠 것·새로 생긴 것"
     },
     {
       "name": "system-contributing",

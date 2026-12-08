@@ -15,12 +15,12 @@ python3 examples/sample-site/system/build.py
 | `index.html` 개요 | Armatura가 무엇인지와 지금 개수, 원칙 세 절의 요약(원칙 쪽으로 가는 행), 쓰는 법 네 단계, 샘플 모음으로 가는 단추 | Heading, List, CodeBlock, Section(구분선), Button |
 | `principles.html` 원칙 | 저장소 README의 「내용 원칙」「조립 원칙」「사람이 짠 화면처럼」(위계와 강조·묶음과 배치·장식과 기호·내용·취향) 전문 | Heading, Section(구분선), Link, Text |
 | `getting-started.html` 시작하기 | `USING.md` 전부(먼저 읽을 것·절차 1~5단계·아티팩트에서·하지 말 것). 코드 블록마다 머리줄 복사. 글 속 `patterns.md`·`copy.md`와 부품 이름은 이 사이트의 쪽으로 잇는다 | Heading, Section, Markdown(Prose), CodeBlock, Table, Link |
-| `tokens.html` 토큰 | 기초 쪽 아홉으로 가는 카드(묶음별 개수, README 첫 문단)와 새로 생긴 토큰 표. 토큰이 한 쪽이던 때의 주소(`#s-color`·`#s-size`·`#token-<이름>`)는 그 값이 옮겨 간 기초 쪽으로 보낸다 | Card(interactive), Grid, Table, CopyButton, Badge |
-| `foundations-color.html` 색 | 새로 생긴 토큰 카드(쓰임·더한 판·읽는 부품·실제 부품 견본), 쓰임별 표(밝음·어두움 값을 한 칸에, 대비가 가장 낮은 쌍), 원시 팔레트, README 「색 — 두 층」「상태 색」 | Card, MetadataList, Table, CopyButton, Badge, Checkbox, Radio, Switch |
-| `foundations-type.html` 글자 | 새 토큰(`section-title`·`stat`)과 견본, 글꼴, 묶음별 글자 스타일, README 「글자」 | Section, Stat, Table, CopyButton |
+| `tokens.html` 토큰 | 기초 쪽 아홉으로 가는 카드(묶음별 개수, README 첫 문단). 토큰이 한 쪽이던 때의 주소(`#s-color`·`#s-size`·`#token-<이름>`)는 그 값이 옮겨 간 기초 쪽으로 보낸다 | Card(interactive), Grid |
+| `foundations-color.html` 색 | 쓰임별 표(밝음·어두움 값을 한 칸에, 대비가 가장 낮은 쌍), 원시 팔레트, README 「색 — 두 층」「상태 색」 | Table, CopyButton, Accordion |
+| `foundations-type.html` 글자 | 글꼴, 묶음별 글자 스타일, README 「글자」 | Table, CopyButton |
 | `foundations-space.html` 간격과 밀도 | 그릇 다섯 겹 그림, 밀도 역할 28개 표(간격·쪽과 띠 여백·상자와 행 안쪽·높이·글자·폭), 견본의 밀도를 바꿔 보는 상자, 샘플 사이트별 밀도, 섞는 규칙과 짝 둘, 행 높이(`Table`·`DataTable` 「밀도 세 단계」 예시), 좁은 폭 값, 원시 눈금, 검사기 셋의 판정, README 「간격」「밀도」 | SegmentedControl, PageHeader, Table, Card, Grid, DoDont, Example, Badge, CopyButton |
 | `foundations-radius.html` 모서리 | 상자 견본, 표, README 「모양」 | Grid, Table, CopyButton |
-| `foundations-shadow.html` 그림자 | `photo-ring` 견본(사진 자리), 두 테마 판, 표, README 「면과 그림자」「사진」 | AspectRatio, Card, Table |
+| `foundations-shadow.html` 그림자 | 두 테마 판, 표, README 「면과 그림자」「사진」 | Table, CopyButton |
 | `foundations-motion.html` 움직임 | 길이·곡선·거리·비율·흐림 표마다 재생 단추와 「모두 재생」, README 「움직임」(부품별 열림·닫힘 표) | Button, Table, CopyButton |
 | `foundations-icons.html` 아이콘 | `vendor/phosphor`의 93개 격자. 이름 검색(결과 없음은 copy.md 「검색만 0개」), 굵기·크기 분할 선택, 이름 복사, 쓰는 부품 수(`dist/components.json`). 크기 토큰 표, README 「아이콘」 | TextField, SegmentedControl, Icon, CopyButton, EmptyState |
 | `foundations-layout.html` 레이아웃 | 폭 토큰과 시작선 하나·끝선 둘 그림, 쪽 틀 셋·겉 틀 셋·폭 속성 둘과 쓰는 샘플(`Page` README 「쪽 틀과 겉 틀」과 예시 셋), 쪽 머리 값, 절 리듬과 제목 순서, 읽는 쪽 1440px 좌표 세 경우, 띠 값, 표와 폼의 폭, 격자와 폭 기준(Grid·Container), 쪽 여백 그림, 크기, 겹침 순서, README 「배치」「정렬」「덜 그리기 — 업무용 대시보드」 | Table, Example, Grid, Card, CodeBlock, DoDont |
@@ -34,7 +34,7 @@ python3 examples/sample-site/system/build.py
 | `playground.html` 놀이터 | 왼쪽 HTML 편집 칸(textarea를 코드 블록 면 위에 겹치고, 밑의 pre가 highlight.js 문법 색으로 같은 글을 그린다)과 오른쪽 미리보기(iframe `srcdoc`, `sandbox`에 `allow-same-origin`이 없어 미리보기 스크립트는 이 사이트의 문서·저장소에 닿지 못한다. srcdoc 문서에서 던지는 `history.replaceState` 오류는 미리보기에만 끼운 스크립트가 삼킨다). 편집 칸은 HTML 문서 한 벌이고 `tokens.css` · `bundle.css` · `bundle.js`를 `<link>`·`<script>`로 부른다(srcdoc의 기준 주소가 이 쪽이라 상대 주소가 맞는다). 미리보기 테마(밝음·어두움)와 폭(1280·390, 무대가 640px 보다 좁으면 390으로 연다)은 미리보기에만 걸고(무대가 고른 폭보다 좁으면 그 폭 화면을 `transform: scale`로 줄이고 막대에 비율을 적는다), 밀도와 견본 테마(`themes/themes.json`이 있을 때만 보인다)는 코드의 `data-density`와 테마 `<link>`(tokens.css와 bundle.css 사이)를 고친다. 불러오기는 템플릿 전부와 부품 예시 묶음 전부다(「불러오기」를 눌러야 편집 중인 글을 덮는다). 고칠 때마다 주소의 `#c=`에 코드·테마·폭을 deflate-raw(`CompressionStream`)로 줄여 담고, 「주소 복사」가 그 주소를 복사한다(deflate-raw를 못 하면 `#t=`, 잘린 주소를 열면 경고 토스트, 8,000자를 넘는 주소는 내려받기를 권하는 경고 토스트). 「HTML 내려받기」는 상대 주소를 이 쪽 기준 절대 주소로 바꾼 파일이다. 주소의 `?template=<이름>` · `?component=<부품>&example=<묶음 이름>`으로 열면 그 코드를 불러오고, 없는 이름이면 경고 토스트와 기본 예시(Card 첫 예시)를 연다. 1440px에서 편집 칸 왼쪽 · 미리보기 오른쪽(2 : 3), 놀이터 폭 960px 미만은 위아래 | PageHeader, Button, SegmentedControl, Select, CodeBlock(면·문법 색), Toast |
 | `patterns.html` 패턴 | `patterns.md` 15절. 위에 절 목록, 절 끝에 그 절 글에 이름이 나온 부품·화면 견본(`Template*`, 「Template」을 뗀 이름, 누르면 「템플릿 크게 보기」 대화상자)·샘플 화면과 그 패턴을 「」로 부르는 부품 README | List, Section, MetadataList, CodeBlock, Table |
 | `content.html` 문구 | README 「내용 원칙」 + `copy.md` 11절. 「쓴다」「대신」과 「쓰지 않는다」 열이 있는 표(위치 단어, 짧게 쓰는 문구)만 해야 할 것·하지 말 것 짝으로 그린다 | DoDont, Table, Section |
-| `changelog.html` 변경 기록 | `CHANGELOG.md`의 판마다 Timeline 한 줄(소제목별 건수), 판 절 안에 원문 소제목(고칠 것·새로 생긴 것·390px에서 달라지는 것·알려진 한계) | Timeline, Table, Section |
+| `changelog.html` 변경 기록 | `CHANGELOG.md`의 날짜마다 Timeline 한 줄(소제목별 건수), 날짜 절 안에 원문 소제목(고칠 것·새로 생긴 것·390px에서 달라지는 것·알려진 한계). 절 id 는 `d-<날짜>`다 | Timeline, Table, Section |
 | `contributing.html` 기여 | 부품을 더하는 순서(README.md·CONTRIBUTING.md 문장을 단계마다 원천과 함께), `CONTRIBUTING.md` 전부, README 「저장소 지도」「변형하고 확장하는 법」, 부품 README 의 `##` 절 이름 통계, `preview.html` 첫 줄과 분류 값 | Table, CodeBlock, CopyButton |
 
 `build.py`의 `NAV`가 탐색의 파일 이름을 정한다. 파일이 없으면 `exists: false`로 적어 화면이 거른다. 지금은 스물한 쪽이 모두 있다.
@@ -115,14 +115,14 @@ python3 examples/sample-site/system/build.py
 | 9 | 클래스·속성·이벤트·토큰 | 자기 파일(`usage.py`의 `own_stems`)의 `src/css`·`src/js`. 클래스는 자기 블록만, 속성은 `data-`·`aria-`, 이벤트는 `ui-x:y` 문자열, 명령형은 README 「명령형:」 줄, 토큰은 `var(--…)` 가운데 `tokens.json`에 있는 것. 설명 칸은 그 이름을 `코드`로 처음 부르는 README 문장이다. 그런 문장이 없는 이름은 표에 넣지 않고 표 아래에 이름만 모은다. 이름마다 `CopyButton` |
 | 10 | 관련 부품 | README 글(코드 블록 밖)에 나오는 다른 부품 이름, 처음 나온 차례. 썸네일 카드 |
 | 11 | 샘플에서 쓴 곳 | `usage.py`. 600px 미만에서는 접힌 `Accordion`으로 시작한다 |
-| 12 | 변경 기록 | `CHANGELOG.md`의 표 행·목록 항목 가운데 부품 이름(`` `이름` ``·`**이름:**`)이나 자기 블록 클래스가 나오는 것. 판·절 이름과 「제품이 할 일」 칸을 함께 보인다 |
+| 12 | 변경 기록 | `CHANGELOG.md`의 표 행·목록 항목 가운데 부품 이름(`` `이름` ``·`**이름:**`)이나 자기 블록 클래스가 나오는 것. 날짜·절 이름과 「제품이 할 일」 칸을 함께 보인다 |
 | 13 | 더 읽기 | 위에 잇지 못한 README 절(「움직임」, 「행동」의 나머지, 부품만의 절) |
 
 ## 데이터
 
 `build.py`와 `usage.py`(표준 라이브러리만)가 만든다.
 
-- 안내 쪽(`guides.py`): `USING.md`·`patterns.md`·`copy.md`·`CHANGELOG.md`·`CONTRIBUTING.md`를 블록 목록(제목·문단·목록·표·코드·인용)으로 바꿔 `data.js`의 `guides`에 둔다. 화면은 `assets/doc.js`가 Prose·CodeBlock·Table(쌓기)·DoDont로 그린다. 기초 쪽 글은 README 「시각 원칙」의 절과 「접근성」「아이콘」이다. 새로 생긴 토큰은 `CHANGELOG.md` 「새로 생긴 것」의 `**토큰…:**` 줄에서 괄호 밖 이름만 뽑고, 읽는 부품은 `src/css`에서 `var(--이름)`을 읽는 파일의 부품(많이 읽는 순)이다. 아이콘은 `vendor/phosphor/`의 파일과 `build_dist.py`의 부품별 아이콘 색인이다.
+- 안내 쪽(`guides.py`): `USING.md`·`patterns.md`·`copy.md`·`CHANGELOG.md`·`CONTRIBUTING.md`를 블록 목록(제목·문단·목록·표·코드·인용)으로 바꿔 `data.js`의 `guides`에 둔다. 화면은 `assets/doc.js`가 Prose·CodeBlock·Table(쌓기)·DoDont로 그린다. 기초 쪽 글은 README 「시각 원칙」의 절과 「접근성」「아이콘」이다. 아이콘은 `vendor/phosphor/`의 파일과 `build_dist.py`의 부품별 아이콘 색인이다.
 - 원칙: 저장소 `README.md`의 `## 내용 원칙`·`## 조립 원칙`·`## 사람이 짠 화면처럼` 절. 한 줄 전체가 `**굵게**`인 줄을 묶음 제목으로, `- `로 시작하는 줄을 규칙으로 읽는다.
 - 색: `tokens.json`의 `color.tokens`. 별칭은 `scripts/tokens_lib.py`의 `resolve`로 끝까지 따라간다. 대비는 `scripts/check_contrast.py`의 `pairs()`가 정한 쌍을 같은 계산식으로 잰다. 표에는 가장 낮은 값을 보인다. 바탕 토큰에는 그 위 `text*` 글자의 값을 보이고, 검사 쌍에 없는 토큰은 「검사 안 함」이다.
 - 컴포넌트: `components/<이름>/preview.html` 첫 줄의 `group`·`height`, 같은 폴더 `README.md` 첫 문단. 분류 이름과 순서는 `scripts/build_catalog.py`를 쓴다.

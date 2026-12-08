@@ -1,9 +1,9 @@
 /* 기초 쪽: 토큰(개요) · 색 · 글자 · 간격 · 모서리 · 그림자 · 움직임 · 아이콘 · 레이아웃 · 접근성.
-   값은 data.js 의 tokens.json 사본, 글은 README.md 의 절(guides.foundations.rules), 새 토큰은 CHANGELOG.md 「새로 생긴 것」의 토큰 줄이다.
+   값은 data.js 의 tokens.json 사본, 글은 README.md 의 절(guides.foundations.rules)이다.
    표는 이름 칸에 CopyButton(복사되는 글자는 CSS 변수 꼴 --이름)을 두고, 600px 미만 감싸개 폭에서는 행이 목록 모양으로 쌓인다(ui-table--stack).
    표는 본문 폭(680) 안에 맞추고, 남는 폭을 가질 열은 하나(기본은 끝 열 「쓰임」)이며 다른 열은 줄을 바꾸지 않는다. 색 쪽 역할 표는 견본 칩·이름·쓰임 한 줄만 보이고
    밝음·어두움 값과 대비는 펼친 상세 행에 둔다. 600px 미만에서는 두 테마 값이 쓰임 앞 줄에 나온다(tools/capture/test-token-pages.mjs 가 잰다).
-   600px 미만 감싸개 폭에서는 새 토큰 카드와 README 두 절의 본문을 Accordion 으로 접는다(foldSection). 주소 #id 가 그 안을 가리키면 펼친다.
+   600px 미만 감싸개 폭에서는 색 쪽 README 두 절의 본문을 Accordion 으로 접는다(foldSection). 주소 #id 가 그 안을 가리키면 펼친다.
    행마다 id="token-<이름>"(글자 스타일은 token-type-<이름>)이 있어 ⌘K 검색이 그 행으로 온다. */
 (() => {
   const A = window.SystemApp, S = window.SystemDoc;
@@ -16,8 +16,6 @@
     icons: { href: "foundations-icons.html", title: "아이콘" }, layout: { href: "foundations-layout.html", title: "레이아웃" },
     accessibility: { href: "foundations-accessibility.html", title: "접근성" }
   };
-  /* tokens.json 묶음 → 기초 쪽(build.py 의 TOKEN_PAGES 와 같은 표) */
-  const KIND_PAGE = { color: "color", type: "type", spacing: "space", role: "space", radius: "radius", shadow: "shadow", size: "layout" };
 
   let D;
   function setup(data) {
@@ -25,15 +23,13 @@
   }
 
   /* ── 조각 ── */
-  /* 이름 칸: 복사 단추 + 새 토큰 표시. id 는 검색이 오는 자리 */
+  /* 이름 칸: 복사 단추. id 는 검색이 오는 자리 */
   function nameCell(n, id, copy, sub) {
     return `<span class="ui-table__primary" id="token-${esc(id || n)}">${S.copyName(n, copy || `--${n}`)}</span>${sub ? `<span class="ui-table__sub">${sub}</span>` : ""}`;
   }
   function H(s) { return { html: s }; }
-  /* 「더한 판」 칸은 「판 2」처럼 짧아 열이 좁다. 열 제목이 두 줄로 꺾이지 않게 한다 */
-  const RELEASE_HEAD = { html: '<span class="ui-table__nowrap">더한 판</span>', label: "더한 판" };
   /* 기초 쪽 표의 폭 규칙: 본문 폭(680) 안에 맞고, 남는 폭을 가질 열은 하나(기본은 끝 열 「쓰임」)다. 다른 열은 내용 폭이다.
-     첫 열(이름 + 새 토큰 배지)은 꺾지 않는다. 꺾으면 남는 폭 열에 눌려 배지가 이름 아래 줄로 내려간다 */
+     첫 열(이름)은 꺾지 않는다. 꺾으면 남는 폭 열에 눌려 복사 단추가 이름 아래 줄로 내려간다 */
   function tokenTable(caption, head, rows, opts) {
     return S.table(head, rows, Object.assign({ caption, narrow: i => i === 0 ? "title" : "block", primary: head.length - 1, nowrap: i => i === 0 }, opts || {}));
   }
@@ -55,52 +51,9 @@
     }).join("");
   }
 
-  /* 새 토큰 카드: 쓰임(tokens.json) · 이 토큰을 읽는 부품(src/css) · 더한 판(CHANGELOG.md) · 가장 많이 읽는 부품의 미리보기.
-     목록은 CHANGELOG.md 「새로 생긴 것」의 토큰 줄에서 이 기초 쪽(KIND_PAGE)에 속한 이름을 모은다 */
-  function newTokens(page, opts) {
-    const o = opts || {};
-    const list = D.guides.foundations.newTokens.filter(t => KIND_PAGE[t.kind] === page);
-    if (!list.length) return "";
-    const big = list.filter(t => /개편안 2/.test(t.line)), small = list.filter(t => !/개편안 2/.test(t.line));
-    const releaseLink = t => `<a class="ui-link" href="${esc(A.frame.href(`changelog.html#${t.releaseId}`))}">${esc(t.release)}</a>`;
-    const cards = big.map(t => {
-      const demo = o.demo && o.demo[t.name] ? `<div class="app-new-demo">${o.demo[t.name]}</div>` : "";
-      const rows = [
-        ["쓰임", inline(t.usage)],
-        ["더한 판", `${releaseLink(t)} · ${esc(t.line.replace(/^토큰/, "토큰 줄"))}`],
-        ["읽는 부품", t.components.length ? S.compLinks(t.components) : '<span class="ui-metadata__empty">—</span>']
-      ];
-      if (t.files.length) rows.push(["공용 파일", t.files.map(code).join(" ")]);
-      const copy = t.kind === "type" ? `--type-${t.name}` : `--${t.name}`;
-      return `<article class="ui-card" aria-labelledby="new-${esc(t.name)}"><div class="ui-card__head"><h3 class="ui-card__title" id="new-${esc(t.name)}">${S.copyName(t.name, copy)}</h3></div><div class="ui-card__body ui-stack ui-stack--block">${demo}<dl class="ui-metadata ui-metadata--horizontal" data-ui="metadata-list">${rows.map(r => `<div class="ui-metadata__item"><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl></div></article>`;
-    });
-    /* 같은 판에 더한 다른 토큰: 토큰 · 더한 판 · 쓰임(남는 폭 열). 읽는 부품 링크는 쓰임 아래 보조 줄이다.
-       링크 여러 개를 따로 한 열에 두면 그 열이 남는 폭 열에 눌려 링크가 한 줄에 하나씩 쌓인다 */
-    const restRow = t => [
-      H(`<span class="ui-table__primary">${S.copyName(t.name, `--${t.name}`)}</span>`),
-      H(`<span class="ui-table__nowrap">${releaseLink(t)}${t.earlier && t.earlier.length ? `<span class="ui-table__sub">처음 ${esc(t.earlier.join(" · "))}</span>` : ""}</span>`),
-      H(`${inline(t.usage)}${t.components.length ? `<span class="ui-table__sub">${S.compLinks(t.components, "읽는 부품")}</span>` : ""}`)
-    ];
-    const rest = small.length ? tokenTable("같은 판에 더한 다른 토큰", ["토큰", RELEASE_HEAD, "쓰임"], small.map(restRow), { narrow: i => i === 0 ? "title" : i === 1 ? "meta" : "block" }) : "";
-    return S.section(o.id || "new", "새로 생긴 토큰", `${muted(inline("`CHANGELOG.md` 「새로 생긴 것」의 토큰 줄에 나온 이름이다. 읽는 부품은 `src/css`에서 이 변수를 읽는 부품이고, 많이 읽는 순이다."))}<div class="ui-stack ui-stack--block">${cards.join("")}${rest}</div>`, { count: list.length });
-  }
-
-  /* 새 토큰 견본: 그 토큰을 읽는 부품의 실제 마크업(글자는 그 부품 README 마크업 예시의 글자) */
-  /* 체크박스 마크업은 components/Checkbox/README.md 「마크업」(체크·가로선 svg 포함) 그대로다 */
+  /* 견본 체크박스: components/Checkbox/README.md 「마크업」(체크·가로선 svg 포함) 그대로다. 접근성 쪽 포커스 견본이 쓴다 */
   const TICK = '<svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg>';
   const checkbox = (label, checked) => `<label class="ui-check"><input type="checkbox"${checked ? " checked" : ""}><span class="ui-check__box">${TICK}</span><span>${label}</span></label>`;
-  const radio = (label, checked) => `<label class="ui-radio"><input type="radio" name="demo-radio-${checked ? 1 : 0}-${label.length}"${checked ? " checked" : ""}><span class="ui-radio__dot"></span><span>${label}</span></label>`;
-  /* check-fill: 고른 상자·원의 바탕. check-mark: 그 위의 체크 선·라디오 점 — 크게 키운 판으로 표시만 보인다 */
-  const CHECKS_FILL = `<div class="ui-cluster ui-cluster--24">${checkbox("체크박스", true)}${radio("라디오", true)}<label class="ui-switch"><input type="checkbox" role="switch" checked><span class="ui-switch__track"></span><span>스위치</span></label></div>`;
-  const CHECKS_MARK = `<div class="ui-cluster ui-cluster--32 app-check-zoom">${checkbox("체크 선", true)}${radio("라디오 점", true)}${checkbox("일부 선택 가로선", false).replace('type="checkbox"', 'type="checkbox" data-indeterminate')}</div>`;
-  const DEMO = {
-    "check-fill": CHECKS_FILL,
-    "check-mark": CHECKS_MARK,
-    "border-subtle": '<div class="ui-table-wrap" data-bleed="off"><table class="ui-table"><caption class="ui-sr-only">border-subtle 견본</caption><thead><tr><th scope="col">주문 번호</th><th scope="col">받는 사람</th></tr></thead><tbody><tr><td>A-20418</td><td>김하늘</td></tr><tr><td>A-20417</td><td>김하늘</td></tr></tbody></table></div>',
-    "section-title": '<section class="ui-section" aria-labelledby="demo-s-open"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h4 class="ui-section__title" id="demo-s-open">열린 항목</h4><span class="ui-section__count">3</span></div><p class="ui-section__desc">아직 끝나지 않은 일을 보여 줍니다.</p></div></div></section>',
-    "stat": '<div class="ui-stat-group"><div class="ui-stat"><div class="ui-stat__label">방문자</div><div class="ui-stat__value"><span class="ui-stat__number">1,284</span><span class="ui-stat__unit">명</span></div><div class="ui-stat__delta ui-stat__delta--success"><i class="ui-icon" data-icon="arrow-up"></i><span>12.4%</span><span class="ui-stat__vs">지난주보다</span></div></div></div>',
-    "photo-ring": '<div class="app-photo-demo"><div class="ui-aspect ui-aspect--1-1" role="img" aria-label="이미지 자리"><span class="ui-aspect__placeholder"><i class="ui-icon" data-icon="image"></i></span></div></div>'
-  };
 
   /* ── 색 ── */
   function aliasText(raw) { const m = /^\{(.+)\}$/.exec(raw); return m ? m[1] : raw; }
@@ -152,7 +105,7 @@
     return `<span class="app-color"><span class="app-swatch app-swatch--sm" data-theme="${theme}" style="--_c: var(--${esc(c.name)})" aria-hidden="true"></span><span class="app-mono">${esc(aliasText(v.raw))}</span>${alias ? `<span class="ui-text ui-text--caption ui-text--subtle app-mono">${esc(v.resolved)}</span>` : ""}</span>`;
   }
   /* 역할 토큰 표: 펼침 · 토큰(견본 칩 + 이름) · 쓰임 한 줄. 밝음·어두움 값, 대비, 쓰임 전문은 펼친 상세 행에 둔다.
-     새 토큰 배지는 쓰임 칸 앞에 둔다. 이름 열이 배지 폭만큼 표마다 달라지지 않게 해, 색 쪽의 모든 역할 표가 같은 열 폭(app.css)을 쓴다.
+     색 쪽의 모든 역할 표가 같은 열 폭(app.css)을 쓴다.
      600px 미만 감싸개 폭에서는 두 줄 목록 행(견본·이름·펼침 / 값·쓰임)으로 쌓인다 */
   function roleTable(g, list, rev) {
     const rows = [];
@@ -183,7 +136,7 @@
     const more = `<div class="ui-accordion"><details class="ui-accordion__item"><summary class="ui-accordion__trigger"><span class="ui-accordion__title">${esc(g.label)} 값 ${list.length}개</span><i class="ui-icon ui-accordion__icon" data-icon="caret-down"></i></summary><div class="ui-accordion__inner"><div class="ui-accordion__content">${values}</div></div></details></div>`;
     return sub(`${esc(g.label)} ${count(list.length)}`, `${strip}${more}`);
   }
-  /* 600px 미만 감싸개 폭에서 접는 절(색 쪽의 새 토큰 카드와 README 두 절).
+  /* 600px 미만 감싸개 폭에서 접는 절(색 쪽의 README 두 절).
      기준은 화면 폭이 아니라 본문(#view) 폭이다. 역할 표가 두 줄 목록 행으로 바뀌는 기준(ui-table-stack 컨테이너 600)과 같아,
      사이드가 보이는 768~999px 화면(본문 464~596px)과 600~631px 화면에서도 접힌다.
      절 머리(h2·개수)는 늘 보이고, 그 아래 전부(출처 줄 포함)를 Accordion 하나에 옮겨 접는다. 머리 글자는 출처 파일과 화면에 보이는 카드·목록 항목·표의 개수다.
@@ -269,11 +222,9 @@
     /* 「모두 펼치기」는 쪽 머리 동작 자리(ui-page-header__actions)에 둔다. 눌림 상태(aria-pressed) 대신 글자가 다음 동작을 말한다 */
     const toggleAll = '<button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-expand-all>값·대비 모두 펼치기</button>';
     view.innerHTML = wrap(S.pageHead("색", headDesc("color"), `<p class="ui-text ui-text--sm ui-text--subtle">${inline(`색 토큰 ${total}개. 견본 칩은 왼쪽 반이 밝음, 오른쪽 반이 어두움 테마이고 \`tokens.css\`의 CSS 변수로 칠했다. 행을 펼치면 두 테마의 값과 대비(\`scripts/check_contrast.py\`가 재는 쌍 가운데 가장 낮은 값)가 나온다.`)}</p>`, { actions: toggleAll }),
-      newTokens("color", { id: "s-new", demo: DEMO }) +
       semantic.map(groupSec).join("") +
       S.section("s-palette", "원시 팔레트", `${muted("화면 코드에서 직접 쓰지 않는다. 의미 토큰이 이 값을 가리킨다.")}<div class="ui-stack ui-stack--section">${palette}</div>`, { count: palettes.reduce((n, g) => n + data.colors.filter(c => c.group === g.id).length, 0) }) +
       rulesSections("color", "c"));
-    view.querySelectorAll("input[data-indeterminate]").forEach(i => { i.indeterminate = true; });
     /* 쪽 틀이 쪽 머리를 본문(view) 밖으로 옮기므로 「모두 펼치기」는 쪽 전체(.ui-page)에서 찾는다 */
     const scope = () => view.closest(".ui-page") || view;
     const expanders = () => [...view.querySelectorAll(".app-color-table .ui-table__expand")];
@@ -302,8 +253,8 @@
       syncAll();
       if (A.frame.refresh) A.frame.refresh();
     }, { signal });
-    /* 600px 미만 감싸개 폭에서 새 토큰 카드와 README 두 절을 접는다. 폭이 600을 넘나들 때만 접고 편다 */
-    const foldSecs = [["s-new", "CHANGELOG.md 토큰 줄"]].concat(rules("color").map((r, i) => [`c-rule-${i}`, "README.md 원문"]))
+    /* 600px 미만 감싸개 폭에서 README 두 절을 접는다. 폭이 600을 넘나들 때만 접고 편다 */
+    const foldSecs = rules("color").map((r, i) => [`c-rule-${i}`, "README.md 원문"])
       .map(([id, source]) => ({ el: view.querySelector(`#${id}`), source })).filter(f => f.el).map(f => ({ sec: f.el.closest("section"), source: f.source }));
     let folded = null;
     const applyFold = () => {
@@ -358,13 +309,12 @@
         return [H(nameCell(s.name, `type-${s.name}`, `--type-${s.name}`, `<span class="app-mono">${esc(spec)}</span>`)), H(`<span class="app-specimen" style="${esc(style)}">${S.dotList(s.sample) ? S.meta(S.dotList(s.sample).map(esc)) : esc(s.sample)}</span><span class="ui-table__sub app-type-usage">${inline(s.usage || "")}</span>`)];
       }), { cls: "app-type-table", nowrap: i => i === 0 }), { raw: true, count: g.styles.length })).join("");
     view.innerHTML = wrap(S.pageHead("글자", headDesc("type")),
-      newTokens("type", { id: "s-new", demo: DEMO }) +
       S.section("s-family", "글꼴", `${muted("견본은 실제 글꼴로 그렸다. 글꼴을 불러오지 못하면 묶음의 다음 글꼴로 보인다.")}${fam}`, { count: Object.keys(data.type.families).length }) +
       groups + rulesSections("type", "t"));
   }
 
   /* ── 간격과 밀도 ── */
-  /* 밀도 역할(tokens.json density.roles). page-gutter 는 판 3부터 원시 간격(spacing)이 아니라 여기에 있다.
+  /* 밀도 역할(tokens.json density.roles). page-gutter 는 원시 간격(spacing)이 아니라 여기에 있다.
      역할이 없으면(옛 data.js) null 이라 그림·행을 그리지 않고 넘어간다 */
   function densityRole(name) {
     const den = D.density;
@@ -658,7 +608,7 @@
     });
     const scale = S.section("s-scale", "원시 눈금", `${muted(inline("역할이 가리키는 원시 간격이다. 화면을 조립하는 CSS는 역할을 읽고, 원시 값은 부품 안쪽의 고정 치수(배지 안쪽, 메뉴 항목 높이)에만 직접 쓴다. `space-16` 이상을 직접 쓰면 정적 검사의 「역할 건너뛰기」 경고다. 「쓰임」은 부품 안에서 직접 쓰는 자리이고, 아랫줄은 그 값을 가리키는 밀도 역할이다."))}${data.spacing.note ? muted(inline(data.spacing.note)) : ""}${tokenTable("간격 단계", ["토큰", "값", "막대", "쓰임"], rows, { narrow: i => i === 0 ? "title" : i === 1 ? "end" : i === 2 ? "hide" : "block" })}`, { count: data.spacing.tokens.length });
     if (!data.density || !Array.isArray(data.density.roles)) {
-      view.innerHTML = wrap(S.pageHead("간격과 밀도", headDesc("space")), newTokens("space", { id: "s-new" }) + scale + rulesSections("space", "sp"));
+      view.innerHTML = wrap(S.pageHead("간격과 밀도", headDesc("space")), scale + rulesSections("space", "sp"));
       return;
     }
     const den = data.density;
@@ -672,7 +622,6 @@
       S.section("s-narrow", "좁은 폭과 손가락 화면", narrowTable()) +
       scale +
       S.section("s-check", "검사", checkTables()) +
-      newTokens("space", { id: "s-new" }) +
       rulesSections("space", "sp"));
     /* 밀도 바꿔 보기: 분할 선택이 견본 상자의 data-density 와 아래 한 줄을 바꾼다 */
     view.addEventListener("change", e => {
@@ -701,7 +650,6 @@
     const panels = `<div class="ui-grid ui-grid--2">${themes.map(th => `<div class="app-theme-panel" data-theme="${th}"><p class="ui-text ui-text--sm ui-text--muted">${THEME_KO[th]}</p><div class="ui-stack ui-stack--block">${data.shadow.tokens.map(t => `<div class="app-shadow" style="--_s: var(--${esc(t.name)})"><code class="ui-code">${esc(t.name)}</code><span class="ui-text ui-text--caption ui-text--subtle app-mono">${esc(typeof t.value === "object" ? t.value[th] : t.value)}</span></div>`).join("")}</div></div>`).join("")}</div>`;
     const rows = data.shadow.tokens.map(t => [H(nameCell(t.name)), t.usage]);
     view.innerHTML = wrap(S.pageHead("그림자", headDesc("shadow")),
-      newTokens("shadow", { id: "s-new", demo: DEMO }) +
       S.section("s-panels", "두 테마의 그림자", `${muted("어두운 테마는 그림자 대신 한 단계 밝은 면으로 띄운다. 두 판을 나란히 놓았다.")}${panels}${tokenTable("그림자 쓰임", ["토큰", "쓰임"], rows)}`, { count: data.shadow.tokens.length }) +
       rulesSections("shadow", "sh"));
   }
@@ -988,7 +936,6 @@
       S.section("s-gutter", "쪽 여백", `<p class="ui-text ui-text--prose">${inline((densityRole("page-gutter") || {}).usage || "")}</p>${gutterFigure()}<p class="ui-text ui-text--sm ui-text--muted">${inline("밀도마다 값을 적은 표는 [간격과 밀도](foundations-space.html#token-page-gutter) 쪽에 있다.")}</p>`) +
       S.section("s-size", "크기", `${muted("조작 요소·머리 막대·아이콘·본문 폭이다. 막대 옆 견본은 실제 컴포넌트라 높이가 막대와 같아야 한다.")}${size}`, { count: data.size.tokens.length }) +
       S.section("s-layer", "겹침 순서", z, { count: data.zIndex.tokens.length }) +
-      newTokens("layout", { id: "s-new" }) +
       rulesSections("layout", "l"));
   }
 
@@ -1088,7 +1035,7 @@
     });
   }
 
-  /* ── 토큰(개요): 기초 쪽 차례와 새 토큰. 옛 주소(tokens.html#s-…, #token-…)는 HTML 이 먼저 옮긴다 ── */
+  /* ── 토큰(개요): 기초 쪽 차례. 옛 주소(tokens.html#s-…, #token-…)는 HTML 이 먼저 옮긴다 ── */
   function overview(data, view) {
     setup(data);
     const n = k => (data[k] && data[k].tokens ? data[k].tokens.length : 0);
@@ -1101,16 +1048,8 @@
       accessibility: `대비 검사 ${data.colors.reduce((a, c) => a + c.contrast.length, 0)}쌍`
     };
     const cards = Object.keys(PAGES).map(k => `<li><a class="ui-card ui-card--interactive app-foundation-card" href="${esc(A.frame.href(PAGES[k].href))}"><span class="ui-card__title">${esc(PAGES[k].title)}</span><span class="ui-card__meta">${esc(counts[k])}</span>${S.leadText(rules(k)[0].blocks) ? `<span class="ui-text ui-text--sm ui-text--muted ui-text--clamp-3">${S.plain(S.leadText(rules(k)[0].blocks))}</span>` : ""}</a></li>`).join("");
-    const all = data.guides.foundations.newTokens;
-    const newTable = S.table(["토큰", "묶음", RELEASE_HEAD, "쓰임"], all.map(t => {
-      const page = PAGES[KIND_PAGE[t.kind]];
-      const id = t.kind === "type" ? `type-${t.name}` : t.name;
-      return [H(`<span class="ui-table__primary">${S.copyName(t.name, t.kind === "type" ? `--type-${t.name}` : `--${t.name}`)}</span>`), H(page ? `<span class="ui-table__nowrap"><a class="ui-link" href="${esc(A.frame.href(`${page.href}#token-${id}`))}">${esc(page.title)}</a></span>` : esc(t.kind)), H(`<span class="ui-table__nowrap"><a class="ui-link" href="${esc(A.frame.href(`changelog.html#${t.releaseId}`))}">${esc(t.release)}</a></span>`), t.usage];
-      /* 좁은 폭: 더한 판(「판 3」)은 이름표 칸으로 쌓지 않고 2행 보조 줄(meta)에 둔다. 49행마다 「더한 판 / 판 3」 두 줄이 되풀이되지 않게 */
-    }), { caption: "새로 생긴 토큰", narrow: i => i === 0 ? "title" : i === 1 ? "end" : i === 2 ? "meta" : "block", primary: 3, nowrap: i => i === 0 });
     view.innerHTML = wrap(S.pageHead("토큰", `${inline("`tokens.json`의 값을 기초 쪽 아홉에 나눠 두었다. 색은 두 층(원시 팔레트와 의미 토큰)이고, 화면 코드는 의미 토큰만 쓴다.")}`),
-      S.section("s-pages", "기초 쪽", `<ul class="ui-grid ui-grid--auto app-palette" style="--_min: 240px">${cards}</ul>`, { count: Object.keys(PAGES).length }) +
-      S.section("s-new", "새로 생긴 토큰", `${muted(inline("`CHANGELOG.md` 「새로 생긴 것」의 토큰 줄에 나온 이름이다."))}${newTable}`, { count: all.length }));
+      S.section("s-pages", "기초 쪽", `<ul class="ui-grid ui-grid--auto app-palette" style="--_min: 240px">${cards}</ul>`, { count: Object.keys(PAGES).length }));
   }
 
   /* 옛 tokens.html 주소 → 새 쪽. 한 쪽이던 때의 절 id(s-…)와 행 id(token-…)를 옮긴다 */

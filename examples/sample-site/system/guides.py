@@ -2,11 +2,11 @@
 
 글은 모두 저장소 원천에서 옮긴다. 이 파일은 마크다운을 블록 목록으로 바꾸고, 원천에서 사실을 뽑아 붙이기만 한다.
   - 시작하기: USING.md 전체와 규칙 요약 파일(scripts/build_rules.py 가 만드는 dist/AGENTS.armatura.md 의 글)
-  - 기초: README.md 「시각 원칙」의 절과 「접근성」「아이콘」, tokens.json, CHANGELOG.md 의 새 토큰 줄,
-          src/css(토큰을 읽는 부품), vendor/phosphor(아이콘), dist 색인(아이콘을 쓰는 부품)
+  - 기초: README.md 「시각 원칙」의 절과 「접근성」「아이콘」, tokens.json,
+          vendor/phosphor(아이콘), dist 색인(아이콘을 쓰는 부품)
   - 패턴: patterns.md 의 절. 절 글에 나오는 부품·화면 견본·샘플 이름, 그 패턴을 「」로 부르는 부품 README
   - 문구: copy.md 의 절. 「쓴다」「쓰지 않는다」「대신」 열이 있는 표만 해야 할 것·하지 말 것 짝으로 바꾼다
-  - 변경 기록: CHANGELOG.md 의 판(## 절)
+  - 변경 기록: CHANGELOG.md 의 날짜(## 절)
   - 기여: CONTRIBUTING.md, README.md 「저장소 지도」「변형하고 확장하는 법」, 부품 README 절 이름 통계, preview.html 첫 줄
 
 블록 꼴: {"t": "h", "level", "text", "id"} · {"t": "p", "text"} · {"t": "ul"|"ol", "items": [{"num"?, "blocks"}]}
@@ -23,8 +23,7 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from build_dist import manifest  # noqa: E402
-from usage import block, own_stems  # noqa: E402
-from density import role_tokens  # noqa: E402
+from usage import block  # noqa: E402
 
 LIST_ITEM = re.compile(r"^(\s*)([-*]|(\d+)\.)\s+(.*)$")
 
@@ -378,12 +377,14 @@ def copy_doc():
 # ── 변경 기록 ─────────────────────────────
 
 def changelog():
+    """CHANGELOG.md 의 ## 절은 날짜(2026-12-08) 하나다. 판 번호는 두지 않는다.
+    절 id 는 날짜에서 만든다(`d-2026-12-08`). 위에서 매긴 순번이면 새 날짜 절을 열 때마다 밖에서 걸어 둔 고리가 다른 날을 가리킨다."""
     doc, _ = sections((ROOT / "CHANGELOG.md").read_text(), prefix="v")
     for s in doc["sections"]:
-        m = re.fullmatch(r"(.+?) — (\d{4}-\d{2}-\d{2})", s["title"])
-        s["version"], s["date"] = (m.group(1), m.group(2)) if m else (s["title"], "")
-        # 절 id 는 판 번호에서 만든다(낸 판 `v2`, 미출시 `next`). 위에서 매긴 순번이면 새 판을 열 때마다 밖에서 걸어 둔 고리가 다른 판을 가리킨다
-        old, s["id"] = s["id"], f"v{s['version']}" if s["date"] else "next"
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", s["title"]):
+            raise SystemExit(f"CHANGELOG.md 의 ## 절 제목은 날짜(YYYY-MM-DD)다: 「{s['title']}」")
+        s["date"] = s["title"]
+        old, s["id"] = s["id"], f"d-{s['date']}"
         for b in s["blocks"]:
             if b["t"] == "h" and b.get("id", "").startswith(old + "-"):
                 b["id"] = s["id"] + b["id"][len(old):]
@@ -498,94 +499,6 @@ FOUNDATION_RULES = {
 }
 
 
-def stem_owners(comp_names):
-    """src/css 파일 줄기 → 그 파일을 자기 파일로 갖는 부품들(usage.py 의 own_stems)."""
-    owners = {}
-    for n in comp_names:
-        for s in own_stems(n):
-            owners.setdefault(s, []).append(n)
-    return owners
-
-
-def token_users(var, owners):
-    """var(--이름) 을 읽는 src/css 파일 → 부품 이름(자기 파일이 없는 공용 파일은 파일 이름으로)."""
-    pat = re.compile(rf"var\(--{re.escape(var)}[,)]")
-    count, files = Counter(), []
-    for f in sorted((ROOT / "src" / "css").glob("*.css")):
-        n = len(pat.findall(f.read_text()))
-        if n:
-            if f.stem in owners:
-                for c in owners[f.stem]:
-                    count[c] += n
-            else:
-                files.append(f.name)
-    # 많이 읽는 부품이 앞이다. 맨 앞 부품의 미리보기를 쪽의 예시로 쓴다
-    return [c for c, _ in sorted(count.items(), key=lambda kv: (-kv[1], kv[0]))], files
-
-
-def new_tokens(doc, comp_names):
-    """CHANGELOG.md 「새로 생긴 것」의 **토큰…:** 줄과 **밀도 역할…:** 줄에 나온 이름. 판은 그 줄이 든 ## 절 제목이다.
-    같은 이름이 여러 판에 나오면 가장 새 판 하나만 남기고, 앞 판은 earlier 에 적는다
-    (page-gutter: 판 2에 원시 간격으로 더하고 판 3에 밀도 역할로 옮겼다)."""
-    log = changelog()
-    color = {t["name"]: t for t in doc["color"]["tokens"]}
-    styles = {s["name"]: s for g in doc["type"]["groups"] for s in g["styles"]}
-    others = {t["name"]: (k, t) for k in ("spacing", "radius", "shadow", "size") for t in doc[k]["tokens"]}
-    # 밀도 역할(tokens.json density)은 종류 role 이고 「간격과 밀도」 쪽(foundations-space)의 역할 표에 있다
-    roles = {t["name"]: t for _, t in role_tokens(doc)}
-    owners = stem_owners(comp_names)
-    # 아직 내지 않은 「다음 판(미출시)」 절은 tokens.json version 다음 번호로 부른다(version 3 이면 판 4(미출시))
-    unreleased = f"판 {int(doc['version']) + 1}(미출시)"
-    out = []
-    for v in log["sections"]:
-        for p in v["parts"]:
-            for b in p["blocks"]:
-                if b["t"] != "ul":
-                    continue
-                for it in b["items"]:
-                    text = it["blocks"][0]["text"] if it["blocks"] else ""
-                    m = re.match(r"\*\*((?:토큰|밀도 역할)[^*]*?):\*\*", text)
-                    if not m:
-                        continue
-                    for name in subject_names(text):
-                        if name in roles:
-                            kind, usage, var = "role", roles[name].get("usage", ""), name
-                        elif name in color:
-                            kind, usage, var = "color", color[name].get("usage", ""), name
-                        elif name in styles:
-                            kind, usage, var = "type", styles[name].get("usage", ""), f"type-{name}"
-                        elif name in others:
-                            kind, usage, var = others[name][0], others[name][1].get("usage", ""), name
-                        else:
-                            continue
-                        comps, files = token_users(var, owners)
-                        if kind == "type":
-                            # 글자 스타일은 축약 변수 말고 -size·-weight 로도 읽는다
-                            more, mf = token_users(f"type-{name}-size", owners)
-                            comps += [c for c in more if c not in comps]
-                            files += [f for f in mf if f not in files]
-                        release = f"판 {v['version']}" if v["date"] else unreleased
-                        seen = next((t for t in out if t["name"] == name), None)
-                        if seen:
-                            # 위(새 판) 절에서 이미 만났다. 이 판은 그 이름이 처음 들어온 앞 판이다
-                            if release != seen["release"] and release not in seen["earlier"]:
-                                seen["earlier"].append(release)
-                            continue
-                        out.append({"name": name, "kind": kind, "var": var, "usage": usage,
-                                    "release": release, "releaseId": v["id"], "line": m.group(1), "earlier": [],
-                                    "components": comps, "files": files})
-    return out
-
-
-def subject_names(text):
-    """줄의 주어 토큰 이름. 괄호 속 설명과 검사 스크립트 문장(`….py`가 …)에 나온 이름은 뺀다."""
-    prev = None
-    while prev != text:
-        prev, text = text, re.sub(r"\([^()]*\)", "", text)
-    keep = [s for s in re.split(r"(?<=[.다])\s+", text) if ".py`" not in s]
-    return list(dict.fromkeys(n for s in keep for n in re.findall(r"`([a-z0-9-]+)`", s)))
-
-
 def icons():
     base = ROOT / "vendor" / "phosphor"
     weights = [w.name for w in sorted(base.iterdir()) if w.is_dir()]
@@ -633,11 +546,10 @@ def contrast_report(doc):
     return {"presets": sets, "states": states, "hue": hue, "presetFixed": fixed}
 
 
-def foundations(doc, comp_names):
+def foundations(doc):
     rules = {k: [{"title": t, "blocks": readme_section(t, lv)} for t, lv in v] for k, v in FOUNDATION_RULES.items()}
     return {
         "rules": rules,
-        "newTokens": new_tokens(doc, comp_names),
         "icons": icons(),
         "contrast": contrast_report(doc),
         "focusCss": css_rule("00-base.css", "/* 포커스", "outline-offset: 2px;\n}"),
@@ -744,5 +656,5 @@ def build(doc, comps, groups, classes):
         "copy": copy_doc(),
         "changelog": changelog(),
         "contributing": contributing(groups),
-        "foundations": foundations(doc, names),
+        "foundations": foundations(doc),
     }

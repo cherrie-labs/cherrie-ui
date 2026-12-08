@@ -16,7 +16,6 @@
 from __future__ import annotations
 
 import argparse
-import json
 import re
 import sys
 from pathlib import Path
@@ -184,13 +183,17 @@ def check_lines() -> list[str]:
 
 def render() -> str:
     texts = {name: (ROOT / name).read_text(encoding="utf-8") for name in {s[0] for s in SOURCES} | {"USING.md"}}
-    version = json.loads((ROOT / "tokens.json").read_text(encoding="utf-8"))["version"]
+    # Armatura 는 판을 내지 않는다. 이 요약이 어느 원본까지 옮겼는지는 CHANGELOG.md 맨 위 날짜 절로 적는다
+    latest = re.search(r"^## (\d{4}-\d{2}-\d{2})$", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"), flags=re.M)
+    if not latest:
+        raise SystemExit("CHANGELOG.md 에 날짜 절(## YYYY-MM-DD)이 없다")
+    date = latest.group(1)
     out = [
         "# Armatura 규칙 요약",
         "",
-        f"<!-- {GENERATED}. Armatura 원본의 scripts/build_rules.py 가 README.md·USING.md 에서 만든다. 원본 판 {version}. -->",
+        f"<!-- {GENERATED}. Armatura 원본의 scripts/build_rules.py 가 README.md·USING.md 에서 만든다. 원본 CHANGELOG.md {date} 절까지. -->",
         "",
-        f"이 프로젝트의 화면은 Armatura 판 {version}의 토큰과 `ui-` 부품으로 짠다. "
+        "이 프로젝트의 화면은 Armatura의 토큰과 `ui-` 부품으로 짠다. "
         "아래는 원본의 `USING.md` 절과 `README.md` 「간격」「상태 색」 절은 그대로, 나머지 `README.md` 절은 항목마다 첫 문장(짧거나 예외를 말하면 둘째 문장까지)만 옮긴 것이다.",
         "",
         f"`{ORIGIN}/`로 시작하는 경로와 글 속의 「README 「글자」」 같은 문서 이름은 이 프로젝트가 아니라 Armatura 원본 저장소를 가리킨다. "

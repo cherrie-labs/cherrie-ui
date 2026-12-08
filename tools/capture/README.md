@@ -84,7 +84,7 @@ Armatura 상징 PNG는 `node tools/capture/brand-png.mjs`가 `docs/brand/*.svg`�
 
 `test-lifecycle.mjs`는 빌드된 `components/bundle.js`로 `data-ui` 행동의 정리와 다시 붙이기를 시험한다. 문서에서 빠진 요소의 정리 함수가 불리는지, 다시 붙은 요소가 한 겹으로 다시 지어지고 값·쪽을 이어받는지, 같은 순간에 옮겨진 요소는 그대로인지 본다. 명령형 차트와 원문 없는 `data-ui` 차트는 빠지면 크기 감시를 멈추고 다시 붙으면 다시 거는지 본다. 한 순간에 붙었다 빠진 요소에 듣개가 남지 않는지, 시트가 열린 채 FilterBar가 빠져도 토스트가 문서 안에 뜨는지도 본다. 끝으로 상태를 가진 부품 열일곱 경우를 `components/*/preview.html`에서 「값 바꿈 → 뗌 → 붙임 → 값 비교」로 시험한다.
 
-`test-datatable-rows.mjs`는 `DataTable` 행 높이 탭을 시험한다. 판 3의 `data-rows`(`single`·`default`·`comfortable`)와 판 3 동안 함께 읽는 옛 `data-density`(`compact`·`default`·`comfortable`) 탭을 눌러, 표에 걸리는 변형(`ui-table--compact`·`--comfortable`)이 같은지 본다. 처음부터 골라져 있는 탭도 읽는지 본다. 「한 줄」 탭이 보조 줄을 숨기고 그 글을 칸의 `title`로 옮기는지, 모든 행이 33px인지, 다른 탭으로 돌아오면 원래 `title`로 되돌리는지 본다. 옛 속성이 시작할 때 `data-rows`로 바뀌고 지워지는지, `data-rows="compact"`도 `single`로 읽는지, 모르는 값이면 콘솔 경고를 내는지 본다. `tokens.css`를 넣고 탭 단추의 `--control-h`·`--page-gutter`·`--gap-block`이 `:root`와 같은지 본다.
+`test-datatable-rows.mjs`는 `DataTable` 행 높이 탭을 시험한다. `data-rows`(`single`·`default`·`comfortable`)와 당분간 함께 읽는 옛 `data-density`(`compact`·`default`·`comfortable`) 탭을 눌러, 표에 걸리는 변형(`ui-table--compact`·`--comfortable`)이 같은지 본다. 처음부터 골라져 있는 탭도 읽는지 본다. 「한 줄」 탭이 보조 줄을 숨기고 그 글을 칸의 `title`로 옮기는지, 모든 행이 33px인지, 다른 탭으로 돌아오면 원래 `title`로 되돌리는지 본다. 옛 속성이 시작할 때 `data-rows`로 바뀌고 지워지는지, `data-rows="compact"`도 `single`로 읽는지, 모르는 값이면 콘솔 경고를 내는지 본다. `tokens.css`를 넣고 탭 단추의 `--control-h`·`--page-gutter`·`--gap-block`이 `:root`와 같은지 본다.
 
 `test-density-css.mjs`는 `tokens.css`만 넣은 1200px 쪽에서 밀도 역할 토큰의 계산값을 잰다. 뜨는 면이 가장 가까운 `data-density` 조상과 자기 속성을 따르는지, 섬이 쪽 여백 역할(`--page-gutter`·`--page-pad-*`)을 바깥에서 물려받는지, `.ui-page[data-frame="read"]`가 글자 역할을 바꿔 끼우는지 본다.
 

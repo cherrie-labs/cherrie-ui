@@ -13,7 +13,7 @@
      single 은 compact 세로 값(ui-table--compact)에 보조 줄 숨김(ui-table--single, 화면에서만 숨기고 600px 미만 쌓기에서는 보인다)을 더한다.
      숨긴 보조 줄 글은 그 칸의 title 로도 옮긴다 */
   const ROW_HEIGHT = { single: ["ui-table--compact", "ui-table--single"], comfortable: ["ui-table--comfortable"] };
-  /* 판 2까지의 탭 속성 data-density 와 값 compact 도 읽는다. 판 3 뒤 지운다.
+  /* 2026-12-07 전의 탭 속성 data-density 와 값 compact 도 읽는다. 지우는 날은 CHANGELOG.md 「복사해 간 제품이 고칠 것」에 적는다.
      옛 속성은 시작할 때 data-rows 로 바꿔 쓰고 지운다. 탭 단추에 data-density 가 남으면 밀도 선택자([data-density])가
      그 단추 하나에 밀도 역할 토큰을 다시 선언한다. 새 속성에 옛 값(data-rows="compact")을 적은 경우도 같은 값으로 읽는다 */
   const LEGACY_ROW_HEIGHT = { compact: "single" };

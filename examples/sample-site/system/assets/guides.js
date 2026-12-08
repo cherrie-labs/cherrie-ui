@@ -75,17 +75,14 @@
     view.innerHTML = wrap(head, `${S.blocks(rest(c.intro))}<p class="ui-text ui-text--sm ui-text--muted">${inline(`「쓴다」·「대신」과 「쓰지 않는다」를 견준 표 ${pairs}줄은 해야 할 것·하지 말 것 두 칸으로 그렸다. 나머지 표는 \`copy.md\` 그대로다.`)}</p>`, `${first}${secs}`);
   }
 
-  /* ── 변경 기록: 판마다 Timeline 한 줄, 판 절 안에 원문 소제목(고칠 것·새로 생긴 것 …) ── */
+  /* ── 변경 기록: 날짜마다 Timeline 한 줄, 날짜 절 안에 원문 소제목(고칠 것·새로 생긴 것 …). 판 번호는 없다 ── */
   function changelog(data, view) {
     const log = data.guides.changelog;
     const head = S.pageHead("변경 기록", inline(S.firstText(log.intro)));
-    const line = `<ol class="ui-timeline" aria-label="판 ${log.sections.length}개">${log.sections.map((v, i) => {
-      const unreleased = !v.date;
-      return `<li class="ui-timeline__item${unreleased ? "" : " ui-timeline__item--success"}"${unreleased ? ' aria-current="step"' : ""}><span class="ui-timeline__dot"></span><div class="ui-timeline__body">${v.date ? `<time class="ui-timeline__time" datetime="${esc(v.date)}">${esc(v.date)}</time>` : ""}<p class="ui-timeline__title"><a class="ui-link" href="#${esc(v.id)}">${esc(v.date ? `판 ${v.version}` : v.version)}</a></p>${v.parts.length ? `<p class="ui-timeline__desc">${v.parts.map(p => `${esc(p.title)} ${p.count}`).join(" · ")}</p>` : (S.firstText(v.intro) ? `<p class="ui-timeline__desc">${inline(S.firstText(v.intro))}</p>` : "")}</div></li>`;
-    }).join("")}</ol>`;
+    const line = `<ol class="ui-timeline" aria-label="날짜 ${log.sections.length}개">${log.sections.map(v => `<li class="ui-timeline__item"><span class="ui-timeline__dot"></span><div class="ui-timeline__body"><p class="ui-timeline__title"><a class="ui-link" href="#${esc(v.id)}"><time datetime="${esc(v.date)}">${esc(v.date)}</time></a></p>${v.parts.length ? `<p class="ui-timeline__desc">${v.parts.map(p => `${esc(p.title)} ${p.count}`).join(" · ")}</p>` : (S.firstText(v.intro) ? `<p class="ui-timeline__desc">${inline(S.firstText(v.intro))}</p>` : "")}</div></li>`).join("")}</ol>`;
     const secs = log.sections.map(v => {
       const parts = v.parts.map(p => `<div class="ui-stack ui-stack--block"><div class="ui-heading-row"><h3 class="ui-heading ui-heading--3" id="${esc(p.id)}">${esc(p.title)}</h3><span class="ui-text ui-text--sm ui-text--subtle ui-text--tabular">${p.count}</span></div>${S.blocks(p.blocks)}</div>`).join("");
-      return S.section(v.id, v.date ? `판 ${v.version} · ${v.date}` : v.version, `${S.blocks(v.intro)}${parts}`, { raw: false });
+      return S.section(v.id, v.date, `${S.blocks(v.intro)}${parts}`, { raw: false });
     }).join("");
     view.innerHTML = wrap(head, `${S.blocks(rest(log.intro))}${line}`, secs);
   }

@@ -18,7 +18,7 @@
   const inst = new WeakMap();
   const kept = new WeakMap(); // 문서에서 빠질 때의 원문·테마·폭·코드 펼침. 다시 붙으면 이어받는다(캔버스 마크업은 그새 부품이 바꿔 놓았을 수 있다)
   const THEMES = [{ v: "light", label: "밝음" }, { v: "dark", label: "어두움" }];
-  /* wide 는 놓인 상자 폭(기본), full 은 놓인 칸 + 비워진 옆 칸 자리(넓게), 390 은 휴대폰 폭이다. 값 wide 는 판 3 앞의 「넓게」와 같은 뜻이라 이름을 그대로 둔다 */
+  /* wide 는 놓인 상자 폭(기본), full 은 놓인 칸 + 비워진 옆 칸 자리(넓게), 390 은 휴대폰 폭이다. 값 wide 는 2026-12-07 전의 「넓게」와 같은 뜻이라 이름을 그대로 둔다 */
   const WIDTHS = [{ v: "wide", label: "기본" }, { v: "full", label: "넓게" }, { v: "390", label: "390" }];
 
   function attr(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]); }
