@@ -44,7 +44,10 @@
     }
 
     const doc = (window.SystemComponentDocs || {})[c.name] || null;
-    document.title = `${c.name} — Armatura 디자인 시스템`;
+    /* 템플릿은 화면에 폴더 이름 대신 「Template」을 뗀 이름(build.py template_label)을 보인다. 주소의 name= 은 폴더 이름 그대로다 */
+    const title = (tpl && tpl.label) || c.name;
+    /* 탭 제목에는 「템플릿」을 붙인다 — Calendar·Chat·Table 은 같은 이름의 부품 쪽이 있어 탭 제목만으로 갈리지 않는다 */
+    document.title = `${title}${tpl ? " 템플릿" : ""} — Armatura 디자인 시스템`;
     const preview = `${ROOT}${c.name}/preview.html`;
 
     /* README 첫 문단의 첫 문장 */
@@ -113,7 +116,7 @@
 
     /* 개요: 미리보기 전체 + README 머리글의 남은 문단 + 「푸는 문제」 */
     add("s-overview", "개요",
-      `${doc && doc.overview.length ? prose(blocks(doc.overview)) : ""}${example({ src: preview, title: `${c.name} 미리보기`, width: wideOverview ? "full" : "" })}`);
+      `${doc && doc.overview.length ? prose(blocks(doc.overview)) : ""}${example({ src: preview, title: `${title} 미리보기`, width: wideOverview ? "full" : "" })}`);
 
     if (doc) {
       /* 언제 쓰나: README 「언제 쓰나」 절. README 가 「### 쓰지 않을 때」 소제목으로 가른 것만 「쓸 때」「쓰지 않을 때」 두 묶음으로 보인다.
@@ -142,7 +145,7 @@
       const partNotes = doc.anatomy;
       if (P || partNotes.length) {
         let partHtml = "";
-        const wrapTable = (head, body) => `<div class="ui-table-wrap ui-table-wrap--stack"><table class="ui-table ui-table--stack app-doc-parts-table"><caption class="ui-sr-only">${esc(c.name)} 구성 요소</caption><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+        const wrapTable = (head, body) => `<div class="ui-table-wrap ui-table-wrap--stack"><table class="ui-table ui-table--stack app-doc-parts-table"><caption class="ui-sr-only">${esc(title)} 구성 요소</caption><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
         const dash = '<span class="ui-table__muted">—</span>';
         if (P && P.head) {
           /* README 표 그대로: 첫 칸의 클래스마다 복사 단추(복사 값은 태그를 뗀 이름), 둘째 칸은 README 글 */
@@ -224,7 +227,7 @@
         }
         const fails = C.filter(p => themeIds.some(t => p[t] < p.need)).length;
         const pages = C.filter(p => p.page).length;
-        const table = `<div class="ui-table-wrap ui-table-wrap--stack"><table class="ui-table ui-table--stack app-doc-contrast"><caption class="ui-sr-only">${esc(c.name)} 색 대비</caption><thead><tr><th scope="col">글자·선 / 바탕</th><th scope="col">기준</th>${themeIds.map(t => `<th scope="col">${esc(themeKo[t])}</th>`).join("")}</tr></thead><tbody>${C.map(p => `<tr data-pair="${esc(p.fg)}/${esc(p.on)}"${p.page ? " data-page" : ""}><td data-narrow="title"><code class="ui-code">${esc(p.fg)}</code> / <code class="ui-code">${esc(p.on)}</code>${p.page ? '<span class="ui-table__sub">쪽 바탕</span>' : ""}</td><td class="ui-table__nowrap" data-narrow="meta"><span class="app-mono">${p.need}:1</span><span class="ui-table__sub"><abbr title="${esc(p.wcagTitle)}">WCAG ${esc(p.wcag)}</abbr></span></td>${themeIds.map(t => `<td data-narrow="block" data-label="${esc(themeKo[t] || t)}">${pairCell(p, t)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+        const table = `<div class="ui-table-wrap ui-table-wrap--stack"><table class="ui-table ui-table--stack app-doc-contrast"><caption class="ui-sr-only">${esc(title)} 색 대비</caption><thead><tr><th scope="col">글자·선 / 바탕</th><th scope="col">기준</th>${themeIds.map(t => `<th scope="col">${esc(themeKo[t])}</th>`).join("")}</tr></thead><tbody>${C.map(p => `<tr data-pair="${esc(p.fg)}/${esc(p.on)}"${p.page ? " data-page" : ""}><td data-narrow="title"><code class="ui-code">${esc(p.fg)}</code> / <code class="ui-code">${esc(p.on)}</code>${p.page ? '<span class="ui-table__sub">쪽 바탕</span>' : ""}</td><td class="ui-table__nowrap" data-narrow="meta"><span class="app-mono">${p.need}:1</span><span class="ui-table__sub"><abbr title="${esc(p.wcagTitle)}">WCAG ${esc(p.wcag)}</abbr></span></td>${themeIds.map(t => `<td data-narrow="block" data-label="${esc(themeKo[t] || t)}">${pairCell(p, t)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
         const SHOW = 16;
         const body = C.length > SHOW ? `<div class="ui-accordion"><details class="ui-accordion__item"><summary class="ui-accordion__trigger"><span class="ui-accordion__title">대비 쌍 ${C.length}개 펼치기</span><i class="ui-icon ui-accordion__icon" data-icon="caret-down"></i></summary><div class="ui-accordion__inner"><div class="ui-accordion__content">${table}</div></div></details></div>` : table;
         const what = `이 부품의 CSS 규칙(다른 부품 클래스를 꾸미는 규칙은 그 부품 몫)이 읽는 색 토큰 가운데 \`scripts/check_contrast.py\`가 글자·선과 바탕의 짝으로 재는 조합 ${C.length - pages}쌍이다. 두 색이 실제로 한 자리에서 겹치는지는 보지 않는다.`
@@ -240,7 +243,7 @@
 
       /* 휴대폰 모양 */
       add("s-mobile", "휴대폰 모양",
-        `${example({ src: preview, title: `${c.name} 미리보기 · 390px`, width: "390" })}${doc.narrow.length ? prose(blocks(doc.narrow)) : ""}`);
+        `${example({ src: preview, title: `${title} 미리보기 · 390px`, width: "390" })}${doc.narrow.length ? prose(blocks(doc.narrow)) : ""}`);
 
       /* 코드 */
       if (doc.code.length || doc.codeNotes.length || doc.consumer.length) {
@@ -325,7 +328,7 @@
       : `<span class="ui-tag">${esc(groupLabel[c.group] || c.group)}</span>`;
     const first = tpl ? `밀도 ${esc(tpl.densityLabel)} · ${tpl.densitySet ? S.code(`data-density="${tpl.density}"`) : `${S.code("data-density")} 없음(기본값)`}` : esc(S.usageLine(c));
     view.innerHTML =
-      `<header class="ui-page-header">${crumb(c.name)}<div class="ui-page-header__row"><h1 class="ui-page-header__title">${esc(c.name)}</h1>${tag}</div><p class="ui-page-header__desc">${c.summary ? md(c.summary) : "README.md 가 없다."}</p><p class="ui-page-header__meta app-doc-meta"><span>${first}</span>${readmeLink}<a class="ui-link" href="${esc(preview)}" target="_blank" rel="noopener">${tpl ? "크게 열기" : "미리보기만 따로 열기"}</a>${tpl ? `<a class="ui-link" href="${esc(S.frame.href(`playground.html?template=${encodeURIComponent(c.name)}`))}">놀이터에서 열기</a>` : ""}</p></header>` +
+      `<header class="ui-page-header">${crumb(title)}<div class="ui-page-header__row"><h1 class="ui-page-header__title">${esc(title)}</h1>${tag}</div><p class="ui-page-header__desc">${c.summary ? md(c.summary) : "README.md 가 없다."}</p><p class="ui-page-header__meta app-doc-meta"><span>${first}</span>${readmeLink}${tpl ? `<button type="button" class="ui-link" data-tpl-view="${esc(c.name)}">크게 열기</button>` : `<a class="ui-link" href="${esc(preview)}" target="_blank" rel="noopener">미리보기만 따로 열기</a>`}${tpl ? `<a class="ui-link" href="${esc(S.frame.href(`playground.html?template=${encodeURIComponent(c.name)}`))}">놀이터에서 열기</a>` : ""}</p></header>` +
       (doc ? "" : S.emptyState({ compact: true, icon: "file-text", title: "README.md 가 없어 표준 절을 만들지 못했다", text: `components/${c.name}/README.md 를 쓰고 build.py 를 다시 실행한다.` })) +
       sections.map((s, i) => `<section class="ui-section${i ? " ui-section--divided" : ""}" aria-labelledby="${s.id}"><div class="ui-section__header"><div class="ui-section__heading"><h2 class="ui-section__title" id="${s.id}">${esc(s.title)}</h2>${s.lead ? `<p class="ui-section__desc">${s.lead}</p>` : ""}</div></div>${s.body}</section>`).join("");
 

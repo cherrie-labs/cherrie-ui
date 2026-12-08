@@ -29,8 +29,9 @@
 </dialog>
 ```
 
-- 변형: `ui-dialog--lg`(폭 720px). 480px 이하에서 시트로 만들려면 오버레이에 `ui-overlay--sheet`를 더한다. 이때 단추는 폭을 나눠 가진다. 시트에서 발(`ui-dialog__foot`)은 위에 `border` 1px 선을 두고 시트 아래에 붙는다. 긴 폼을 열어도 취소·제출 단추가 첫 화면에 남는다. 스크롤이 없는 짧은 대화상자에서는 발이 제자리(시트 맨 아래)에 있어 본문 마지막 줄을 덮지 않는다.
-- 부분: `__head`, `__title`, `__close`, `__body`, `__foot`.
+- 변형: `ui-dialog--lg`(폭 720px). `ui-dialog--full`(거의 화면 전체)은 막의 안쪽 여백(상하좌우 같은 `space-24`)만 남기고 화면을 채운다. 몸(`__body`)이 남는 높이를 다 받고, 넘치면 몸만 스크롤한다. 600px 미만에서는 여백·모서리 없이 화면 전체이고 안쪽 여백이 `space-16`이다. 미리보기 iframe·큰 그림처럼 화면을 넓게 써야 하는 내용에 쓴다(문서 사이트의 템플릿 「크게 열기」). 480px 이하에서 시트로 만들려면 오버레이에 `ui-overlay--sheet`를 더한다. 이때 단추는 폭을 나눠 가진다. 시트에서 발(`ui-dialog__foot`)은 위에 `border` 1px 선을 두고 시트 아래에 붙는다. 긴 폼을 열어도 취소·제출 단추가 첫 화면에 남는다. 스크롤이 없는 짧은 대화상자에서는 발이 제자리(시트 맨 아래)에 있어 본문 마지막 줄을 덮지 않는다.
+- 부분: `__head`, `__title`, `__close`, `__body`, `__foot`, `__tools`.
+- 머리 도구(`__tools`): 제목과 닫기 사이에 두는 분할 선택·작은 단추 묶음이다. `__head` 안에서 `__title`(또는 제목을 감싼 상자) 다음, `__close` 앞에 둔다. 머리는 이때 「제목 · 닫기」 줄과 그 아래 도구 줄로 나뉜다. `ui-dialog--full`의 폭이 880px 이상이면 도구가 제목과 같은 줄 오른쪽으로 올라간다.
 - `form`으로 감싸도 머리·몸·발의 간격이 같다(`.ui-dialog > form`은 `display: contents`). 폼 대화상자는 `<dialog class="ui-overlay" …><div class="ui-dialog"><form method="dialog"><div class="ui-dialog__head">…</div><div class="ui-dialog__body">…</div><div class="ui-dialog__foot">…</div></form></div></dialog>`다. 역할은 `<dialog>`가 갖으므로 `role="dialog"`를 따로 달지 않는다.
 - 제목은 줄이 모자라면 긴 낱말도 꺾어 가로로 넘치지 않는다.
 
@@ -80,7 +81,7 @@
 
 - 「확인」「예」 같은 단추 글자를 쓰지 않는다.
 - 대화상자 위에 대화상자를 겹치지 않는다.
-- 긴 폼이나 여러 단계 흐름을 담지 않는다. 그럴 때는 화면 하나를 쓴다.
+- 긴 폼이나 여러 단계 흐름을 담지 않는다. 그럴 때는 화면 하나를 쓴다. `ui-dialog--full`도 폼을 담는 화면 대신이 아니다 — 지금 쪽을 떠나지 않고 큰 내용을 잠깐 보는 데 쓴다.
 
 ```html
 <div class="ui-dialog" role="dialog" aria-label="프로젝트를 삭제할까요?">

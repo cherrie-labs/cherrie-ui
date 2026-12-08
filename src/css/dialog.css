@@ -11,8 +11,26 @@
 /* form 으로 감싸도 머리·몸·발이 같은 줄 간격으로 놓인다 */
 .ui-dialog > form { display: contents; }
 .ui-dialog--lg { width: min(720px, 100%); }
+/* 거의 화면 전체(full): 막의 안쪽 여백(상하좌우 같은 space-24)만 남기고 화면을 채운다. 몸(__body)이 남는 높이를 다 받고, 넘치면 몸만 스크롤한다.
+   미리보기 iframe·큰 그림처럼 화면을 넓게 써야 하는 내용에 쓴다. 600px 미만에서는 여백·모서리 없이 화면 전체다 */
+.ui-overlay:has(> .ui-dialog--full) { padding: var(--space-24); }
+.ui-dialog--full { container: ui-dialog / inline-size; width: 100%; height: 100%; max-height: none; grid-template-rows: auto minmax(0, 1fr); overflow: hidden; }
+.ui-dialog--full:has(> .ui-dialog__foot, > form > .ui-dialog__foot) { grid-template-rows: auto minmax(0, 1fr) auto; }
+.ui-dialog--full .ui-dialog__body { min-height: 0; overflow: auto; }
+@media (max-width: 599.98px) {
+  .ui-overlay:has(> .ui-dialog--full) { padding: 0; }
+  .ui-dialog--full { padding: var(--space-16); border-radius: 0; }
+}
 .ui-dialog__head { display: flex; align-items: flex-start; gap: var(--space-12); }
 .ui-dialog__title { flex: 1; min-width: 0; margin: 0; overflow-wrap: anywhere; font: var(--type-heading-2-weight) var(--type-heading-2-size)/var(--type-heading-2-line) var(--font-sans); letter-spacing: -0.01em; color: var(--text); text-wrap: balance; }
+/* 머리 도구 자리(__tools): 제목과 닫기 사이에 두는 분할 선택·링크 단추. 대화상자 폭이 880px 미만이면 제목·닫기 줄 아래 한 줄로 내려가 줄바꿈한다 */
+.ui-dialog__head:has(> .ui-dialog__tools) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-8) var(--space-12); }
+.ui-dialog__head > .ui-dialog__tools { grid-column: 1 / -1; grid-row: 2; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); min-width: 0; }
+.ui-dialog__head:has(> .ui-dialog__tools) > .ui-dialog__close { grid-column: -2 / -1; grid-row: 1; margin: 0 -8px 0 0; }
+@container ui-dialog (min-width: 880px) {
+  .ui-dialog__head:has(> .ui-dialog__tools) { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .ui-dialog__head > .ui-dialog__tools { grid-column: 2; grid-row: 1; justify-content: flex-end; }
+}
 .ui-dialog__close { display: grid; place-items: center; width: var(--control-sm); height: var(--control-sm); margin: -4px -8px 0 0; border: 0; border-radius: var(--radius-md); background: transparent; color: var(--text-2); cursor: pointer; }
 @media (hover: hover) { .ui-dialog__close:hover { background: var(--surface-hover); color: var(--text); } }
 .ui-dialog__close svg { width: var(--icon-md); height: var(--icon-md); }

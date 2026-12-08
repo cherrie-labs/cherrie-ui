@@ -134,7 +134,7 @@
     D.nav.groups.forEach(g => {
       g.items.filter(i => i.exists).forEach(i => out.push({ key: i.key, href: href(i.href), label: i.label, group: g.label }));
       if (g.components) D.components.forEach(c => out.push({ key: `component:${c.name}`, href: componentHref(c.name), label: c.name, group: `${g.label} · ${groupKo[c.group] || c.group}` }));
-      if (g.templates) TEMPLATES.forEach(t => out.push({ key: `component:${t.name}`, href: componentHref(t.name), label: t.name, group: `${g.label} · ${catKo[t.category] || t.category}` }));
+      if (g.templates) TEMPLATES.forEach(t => out.push({ key: `component:${t.name}`, href: componentHref(t.name), label: t.label || t.name, group: `${g.label} · ${catKo[t.category] || t.category}` }));
       if (g.samples) SAMPLES.forEach(x => out.push({ key: `sample:${x.dir}`, href: sampleHref(x.dir), label: x.name, group: g.label }));
     });
     return out;
@@ -194,7 +194,7 @@
     const curTpl = TEMPLATES.find(t => `component:${t.name}` === currentKey) || null;
     /* 접히는 묶음 한 줄: 지금 쪽이 든 묶음만 펼친다 */
     function fold(id, iconHtml, label, list, open) {
-      return `<li><button type="button" class="ui-sidebar__item" aria-expanded="${open}" aria-controls="${id}">${iconHtml || ""}<span class="ui-sidebar__label">${esc(label)}</span><span class="ui-sidebar__count">${list.length}</span><span class="ui-sidebar__chevron" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span></button><ul class="ui-sidebar__sub" id="${id}"${open ? "" : " hidden"}>${list.map(c => `<li><a class="ui-sidebar__sublink" href="${esc(componentHref(c.name))}"${cur(`component:${c.name}`)}>${esc(c.name)}</a></li>`).join("")}</ul></li>`;
+      return `<li><button type="button" class="ui-sidebar__item" aria-expanded="${open}" aria-controls="${id}">${iconHtml || ""}<span class="ui-sidebar__label">${esc(label)}</span><span class="ui-sidebar__count">${list.length}</span><span class="ui-sidebar__chevron" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span></button><ul class="ui-sidebar__sub" id="${id}"${open ? "" : " hidden"}>${list.map(c => `<li><a class="ui-sidebar__sublink" href="${esc(componentHref(c.name))}"${cur(`component:${c.name}`)}>${esc(c.label || c.name)}</a></li>`).join("")}</ul></li>`;
     }
     return groups.map(g => {
       const items = g.items.filter(i => i.exists).map(i => `<li><a class="ui-sidebar__item" href="${esc(href(i.href))}"${cur(i.key)}>${NAV_ICON[i.key] || ""}<span class="ui-sidebar__label">${esc(i.label)}</span></a></li>`);
@@ -349,7 +349,7 @@
     return pageItems()
       .concat(SAMPLES.map(x => ({ id: `s:${x.dir}`, group: "샘플", name: x.name, hint: `${x.kind} · ${x.desc}`, icon: x.icon, href: sampleHref(x.dir) })))
       .concat(s.components.map(c => ({ id: `c:${c.name}`, group: "컴포넌트", name: c.name, hint: plain(`${c.group} · ${c.hint}`), icon: "squares-four", href: componentHref(c.name) })))
-      .concat((s.templates || []).map(t => ({ id: `tp:${t.name}`, group: "템플릿", name: t.name, hint: plain(`${t.category} · ${t.hint}`), icon: "sidebar-simple", href: componentHref(t.name) })))
+      .concat((s.templates || []).map(t => ({ id: `tp:${t.name}`, group: "템플릿", name: t.label || t.name, hint: plain(`${t.category} · ${t.hint}`), icon: "sidebar-simple", href: componentHref(t.name) })))
       .concat(s.tokens.map(t => ({ id: `t:${t.name}`, group: "토큰", name: t.name, hint: plain(`${t.kind}${t.hint ? ` · ${t.hint}` : ""}`), icon: "palette", href: href(t.href) })))
       .concat(s.classes.map(c => ({ id: `k:${c.name}`, group: "클래스", name: c.name, hint: c.component, icon: "link-simple", href: componentHref(c.component) })));
   }

@@ -720,10 +720,12 @@
       "dialog.css",
       "drawer.css",
       "icon.css",
+      "segmented.css",
       "zz-reduced-motion.css"
     ],
     "js": [
-      "dialog.js"
+      "dialog.js",
+      "segmented.js"
     ],
     "icons": [
       "x"

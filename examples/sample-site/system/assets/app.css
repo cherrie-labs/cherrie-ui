@@ -102,6 +102,25 @@
   @media (max-width: 599.98px), (pointer: coarse) {
     .app-tpl__link { display: inline-flex; align-items: center; min-block-size: var(--control-h); }
   }
+  /* 템플릿 크게 보기(template-viewer.js): Dialog 의 ui-dialog--full 안에 preview.html iframe.
+     무대(__stage)가 몸의 남는 높이를 다 받고, iframe 은 고른 폭 그대로 두고 무대가 좁으면 --tv-scale 로 줄인다(놀이터 app-pg__screen 과 같은 방식) */
+  .app-tpl-view__heading { display: grid; gap: var(--space-2); min-inline-size: 0; }
+  .app-tpl-view__desc { margin: 0; font: var(--type-caption); color: var(--text-2); }
+  .app-tpl-view__stage { display: grid; justify-items: center; overflow: hidden; padding: 0; border-radius: var(--radius-lg); background: var(--bg-subtle); }
+  .app-tpl-view__stage:not([data-width="wide"]) { padding-block: var(--space-16); /* spacing: 예시 틀(Example) 무대와 같은 여백 */ }
+  .app-tpl-view__screen { --tv-w: 100%; --tv-scale: 1; position: relative; overflow: hidden; inline-size: calc(var(--tv-w) * var(--tv-scale)); block-size: 100%; }
+  .app-tpl-view__stage:not([data-width="wide"]) .app-tpl-view__screen { box-shadow: 0 0 0 1px var(--border); }
+  .app-tpl-view__frame { position: absolute; inset-block-start: 0; inset-inline-start: 0; display: block; inline-size: var(--tv-w); block-size: calc(100% / var(--tv-scale));
+    transform: scale(var(--tv-scale)); transform-origin: 0 0; border: 0; background: var(--bg); }
+  /* 600px 미만: 대화상자가 화면 전체이고(ui-dialog--full), 무대는 대화상자 안쪽 여백(space-16)을 넘어 좌우·아래 화면 끝까지 닿는다 — 390 화면을 줄이지 않고 그대로 보인다 */
+  @media (max-width: 599.98px) {
+    .app-tpl-view__stage, .app-tpl-view__stage:not([data-width="wide"]) { margin: 0 calc(-1 * var(--space-16)) calc(-1 * var(--space-16)); /* spacing: Dialog ui-dialog--full 의 600px 미만 안쪽 여백(space-16)을 되돌린다 */ padding-block: 0; border-radius: 0; }
+    /* 머리 도구가 한 줄에 들도록 「새 탭에서 열기」·「놀이터에서 열기」는 아이콘을 빼고 「새 탭」·「놀이터」만 보인다.
+       뒷말(에서 열기)은 낭독기에 남겨 이름이 바뀌지 않는다(ui-sr-only 와 같은 방법). 누를 자리는 44px 이상 */
+    .app-tpl-view__more { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .ui-dialog__tools .ui-btn:has(.app-tpl-view__more) { min-inline-size: var(--control-h); justify-content: center; }
+    .ui-dialog__tools .ui-btn:has(.app-tpl-view__more) > .ui-icon { display: none; }
+  }
 
   /* 샘플 쪽(samples.html): 카드는 템플릿 카드와 같은 모양이다. 사이트 설명의 첫 화면 그림은 본문 폭을 다 쓰되 읽는 폭(prose-max)의 1.5배에서 멈춘다 */
   .app-sample__shot { max-inline-size: calc(var(--prose-max) * 1.5); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }

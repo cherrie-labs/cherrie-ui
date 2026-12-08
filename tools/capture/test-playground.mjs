@@ -258,7 +258,8 @@ try {
     assert.equal(g.checked, 'spacious', '밀도 고르기가 불러온 코드를 따른다');
     // 사진 주소는 바깥 주소라 시험에서는 막혔다. 공용 사진 목록(../shared/images.js)을 읽어 사진 칸을 그렸는지만 본다
     assert.ok(g.lib && g.imgs > 3, `템플릿 미리보기: 공용 사진 목록을 읽어 사진 칸을 그린다(${g.imgs}칸, ../shared/images.js 경로가 맞다)`);
-    assert.match(g.status, /TemplateGallery/);
+    // 화면에 보이는 이름은 폴더 이름에서 「Template」을 뗀 것이다
+    assert.match(g.status, /「Gallery」/);
     checks += 4;
     // 첫 상호작용: 사진을 누르면 크게 보기가 열린다(srcdoc 에서 history.replaceState 가 던지는 오류를 미리보기가 삼킨다)
     // 1280 화면을 줄여(scale) 보이므로 Playwright 의 좌표 누르기가 빗나간다. 미리보기 문서 안에서 click() 을 부른다

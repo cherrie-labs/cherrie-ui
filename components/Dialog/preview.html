@@ -18,6 +18,8 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
 .pv-stage { position: relative; isolation: isolate; height: 320px; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-lg); }
 .pv-static .ui-overlay { position: absolute; animation: none; }
 .pv-static .ui-dialog { animation: none; }
+/* 거의 화면 전체 대화상자의 몸: 큰 그림이 남는 높이를 다 채운다 */
+.pv-img { display: block; width: 100%; height: 100%; object-fit: contain; }
   /* 견본 묶음 사이는 gap-section 하나다(쪽 바로 아래 견본 틀) */
   body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--gap-section); }
 </style>
@@ -58,6 +60,23 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
         </div>
       </div>
     </div>
+  </div>
+  <div class="pv-set" data-example="거의 화면 전체" data-example-note="ui-dialog--full 은 막의 안쪽 여백(상하좌우 24px)만 남기고 화면을 채운다. 몸이 남는 높이를 다 받는다. 600px 미만에서는 여백 없이 화면 전체다. 머리 도구(__tools)는 제목과 닫기 사이에 놓이고, 대화상자 폭이 880px 미만이면 아래 줄로 내려간다">
+    <div class="pv-cap">눌러 보기 — 미리보기처럼 화면을 넓게 쓰는 내용을 연다.</div>
+    <div class="pv-row"><button type="button" class="ui-btn ui-btn--secondary" data-ui-open="dlg-full">크게 열기</button></div>
+    <dialog class="ui-overlay" id="dlg-full" data-ui="dialog" aria-labelledby="dlg-full-title">
+      <div class="ui-dialog ui-dialog--full">
+        <div class="ui-dialog__head">
+          <h2 class="ui-dialog__title" id="dlg-full-title">대시보드 미리보기</h2>
+          <div class="ui-dialog__tools">
+            <div class="ui-segmented ui-segmented--sm" data-ui="segmented" role="radiogroup" aria-label="미리보기 폭"><span class="ui-segmented__thumb" aria-hidden="true"></span><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="dlg-full-w" value="wide" checked><span>넓게</span></label><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="dlg-full-w" value="390"><span>390</span></label></div>
+            <a class="ui-btn ui-btn--text ui-btn--sm" href="preview.html" target="_blank" rel="noopener">새 탭에서 열기</a>
+          </div>
+          <button type="button" class="ui-dialog__close" aria-label="닫기" data-ui-close><i class="ui-icon" data-icon="x"></i></button>
+        </div>
+        <div class="ui-dialog__body"><img class="pv-img" src="../Catalog/thumbs/TemplateDashboard-light.jpg" alt="대시보드 템플릿 화면의 위쪽" width="880" height="550"></div>
+      </div>
+    </dialog>
   </div>
 </div>
 

@@ -11099,6 +11099,7 @@ window.SystemData = {
    "category": "dashboard",
    "density": "compact",
    "densitySet": true,
+   "label": "Analytics",
    "densityLabel": "촘촘"
   },
   {
@@ -11111,6 +11112,7 @@ window.SystemData = {
    "category": "dashboard",
    "density": "regular",
    "densitySet": true,
+   "label": "Dashboard",
    "densityLabel": "보통"
   },
   {
@@ -11123,6 +11125,7 @@ window.SystemData = {
    "category": "table",
    "density": "compact",
    "densitySet": true,
+   "label": "ListDetail",
    "densityLabel": "촘촘"
   },
   {
@@ -11135,6 +11138,7 @@ window.SystemData = {
    "category": "table",
    "density": "compact",
    "densitySet": true,
+   "label": "Table",
    "densityLabel": "촘촘"
   },
   {
@@ -11147,6 +11151,7 @@ window.SystemData = {
    "category": "form",
    "density": "regular",
    "densitySet": true,
+   "label": "Form",
    "densityLabel": "보통"
   },
   {
@@ -11159,6 +11164,7 @@ window.SystemData = {
    "category": "settings",
    "density": "regular",
    "densitySet": true,
+   "label": "Settings",
    "densityLabel": "보통"
   },
   {
@@ -11171,6 +11177,7 @@ window.SystemData = {
    "category": "auth",
    "density": "regular",
    "densitySet": true,
+   "label": "Auth",
    "densityLabel": "보통"
   },
   {
@@ -11183,6 +11190,7 @@ window.SystemData = {
    "category": "tools",
    "density": "compact",
    "densitySet": true,
+   "label": "Board",
    "densityLabel": "촘촘"
   },
   {
@@ -11195,6 +11203,7 @@ window.SystemData = {
    "category": "tools",
    "density": "compact",
    "densitySet": true,
+   "label": "Calendar",
    "densityLabel": "촘촘"
   },
   {
@@ -11207,6 +11216,7 @@ window.SystemData = {
    "category": "tools",
    "density": "compact",
    "densitySet": true,
+   "label": "Editor",
    "densityLabel": "촘촘"
   },
   {
@@ -11219,6 +11229,7 @@ window.SystemData = {
    "category": "content",
    "density": "regular",
    "densitySet": true,
+   "label": "Article",
    "densityLabel": "보통"
   },
   {
@@ -11231,6 +11242,7 @@ window.SystemData = {
    "category": "content",
    "density": "spacious",
    "densitySet": true,
+   "label": "Pricing",
    "densityLabel": "여유"
   },
   {
@@ -11243,6 +11255,7 @@ window.SystemData = {
    "category": "content",
    "density": "regular",
    "densitySet": true,
+   "label": "Profile",
    "densityLabel": "보통"
   },
   {
@@ -11255,6 +11268,7 @@ window.SystemData = {
    "category": "ai",
    "density": "regular",
    "densitySet": true,
+   "label": "AgentWork",
    "densityLabel": "보통"
   },
   {
@@ -11267,6 +11281,7 @@ window.SystemData = {
    "category": "ai",
    "density": "regular",
    "densitySet": true,
+   "label": "AiStart",
    "densityLabel": "보통"
   },
   {
@@ -11279,6 +11294,7 @@ window.SystemData = {
    "category": "ai",
    "density": "regular",
    "densitySet": true,
+   "label": "Chat",
    "densityLabel": "보통"
   },
   {
@@ -11291,6 +11307,7 @@ window.SystemData = {
    "category": "gallery",
    "density": "spacious",
    "densitySet": true,
+   "label": "Gallery",
    "densityLabel": "여유"
   },
   {
@@ -11303,6 +11320,7 @@ window.SystemData = {
    "category": "shell",
    "density": "regular",
    "densitySet": true,
+   "label": "Docs",
    "densityLabel": "보통"
   },
   {
@@ -11315,6 +11333,7 @@ window.SystemData = {
    "category": "shell",
    "density": "compact",
    "densitySet": true,
+   "label": "Inbox",
    "densityLabel": "촘촘"
   },
   {
@@ -11327,6 +11346,7 @@ window.SystemData = {
    "category": "state",
    "density": "regular",
    "densitySet": true,
+   "label": "Empty",
    "densityLabel": "보통"
   },
   {
@@ -11339,6 +11359,7 @@ window.SystemData = {
    "category": "state",
    "density": "regular",
    "densitySet": true,
+   "label": "Error",
    "densityLabel": "보통"
   }
  ],
@@ -13182,106 +13203,127 @@ window.SystemData = {
   "templates": [
    {
     "name": "TemplateAnalytics",
+    "label": "Analytics",
     "category": "대시보드",
     "hint": "고른 기간의 지표를 지난 기간과 견주고, 추이·유입 경로·분포를 차트로 읽는 분석 화면 견본이다."
    },
    {
     "name": "TemplateDashboard",
+    "label": "Dashboard",
     "category": "대시보드",
     "hint": "여러 묶음의 진척을 한 화면에서 훑고, 봐야 할 곳으로 바로 들어가는 요약 화면 견본이다."
    },
    {
     "name": "TemplateListDetail",
+    "label": "ListDetail",
     "category": "표",
     "hint": "목록에서 행을 누르면 오른쪽 상세 칸이 목록을 밀어내며 열리는 업무 화면 견본이다."
    },
    {
     "name": "TemplateTable",
+    "label": "Table",
     "category": "표",
     "hint": "행이 수십~수백 개인 데이터를 쪽 전체 폭의 표 하나로 찾고, 거르고, 골라서 한꺼번에 처리하는 화면 견본이다."
    },
    {
     "name": "TemplateForm",
+    "label": "Form",
     "category": "입력 폼",
     "hint": "입력 칸이 많은 긴 폼의 견본이다."
    },
    {
     "name": "TemplateSettings",
+    "label": "Settings",
     "category": "설정",
     "hint": "왼쪽에 설정 분류를 두고 오른쪽에 분류별 내용을 보이는 설정 화면 견본이다."
    },
    {
     "name": "TemplateAuth",
+    "label": "Auth",
     "category": "로그인",
     "hint": "가운데 카드 하나로 이루어진 로그인 화면 견본이다."
    },
    {
     "name": "TemplateBoard",
+    "label": "Board",
     "category": "도구",
     "hint": "상태별 열에 카드를 늘어놓고 카드를 끌어 옮기는 칸반 보드 견본이다."
    },
    {
     "name": "TemplateCalendar",
+    "label": "Calendar",
     "category": "도구",
     "hint": "왼쪽에 한 달 달력, 오른쪽에 고른 날의 일정 목록을 두고 대화상자로 새 일정을 만드는 달력 일정 견본이다."
    },
    {
     "name": "TemplateEditor",
+    "label": "Editor",
     "category": "도구",
     "hint": "왼쪽 레이어 나무, 가운데 캔버스, 오른쪽 속성 패널, 위 도구 막대로 이루어진 디자인·문서 편집기 견본이다."
    },
    {
     "name": "TemplateArticle",
+    "label": "Article",
     "category": "콘텐츠",
     "hint": "상단 막대 아래에 쪽 머리, 본문, 오른쪽 목차를 두고 글 끝에 글쓴이 카드를 두는 긴 글 쪽 견본이다."
    },
    {
     "name": "TemplatePricing",
+    "label": "Pricing",
     "category": "콘텐츠",
     "hint": "요금제 세 칸, 요금제별 기능 비교표, 자주 묻는 질문을 띠 셋으로 쌓은 요금 쪽 견본이다."
    },
    {
     "name": "TemplateProfile",
+    "label": "Profile",
     "category": "콘텐츠",
     "hint": "사람 한 명의 이름·역할·상태를 쪽 머리에 두고, 아래에 활동·맡은 일·소개 탭과 옆 칸의 팀·연락 카드를 두는 소개 쪽 견본이다."
    },
    {
     "name": "TemplateAgentWork",
+    "label": "AgentWork",
     "category": "AI",
     "hint": "AI가 한 일의 기록을 가운데에, 그 일로 만든 문서를 오른쪽 칸에 나란히 두는 에이전트 작업 화면 견본이다."
    },
    {
     "name": "TemplateAiStart",
+    "label": "AiStart",
     "category": "AI",
     "hint": "「무엇부터 시작할까요?」 제목 아래 큰 입력 칸과 추천 작업을 두는 AI 첫 화면 견본이다."
    },
    {
     "name": "TemplateChat",
+    "label": "Chat",
     "category": "AI",
     "hint": "왼쪽에 대화 목록, 가운데에 메시지와 입력 칸을 두는 AI 대화 화면 견본이다."
    },
    {
     "name": "TemplateGallery",
+    "label": "Gallery",
     "category": "갤러리",
     "hint": "사진을 정사각 칸 격자로 늘어놓고, 분류로 거르고, 누르면 대화상자에서 크게 보는 갤러리 쪽 견본이다."
    },
    {
     "name": "TemplateDocs",
+    "label": "Docs",
     "category": "앱 틀",
     "hint": "왼쪽 탐색, 읽는 본문, 오른쪽 목차로 이루어진 문서 쪽 견본이다."
    },
    {
     "name": "TemplateInbox",
+    "label": "Inbox",
     "category": "앱 틀",
     "hint": "폴더 · 메일 목록 · 읽기 창이 나란히 놓이는 세 칸 셸 견본이다."
    },
    {
     "name": "TemplateEmpty",
+    "label": "Empty",
     "category": "상태 화면",
     "hint": "처음 쓰는 사람이 데이터 없는 화면을 만났을 때 보이는 첫 사용 화면 견본이다."
    },
    {
     "name": "TemplateError",
+    "label": "Error",
     "category": "상태 화면",
     "hint": "404와 500 두 상태를 같은 틀로 보이는 오류 화면 견본이다."
    }
@@ -15963,6 +16005,10 @@ window.SystemData = {
    },
    {
     "name": "ui-dialog",
+    "component": "Dialog"
+   },
+   {
+    "name": "ui-dialog--full",
     "component": "Dialog"
    },
    {
@@ -21495,6 +21541,14 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
+             "text": "**템플릿 크게 보기 대화상자와 「Template」 없는 이름(2026-12-08):** 문서 사이트 템플릿 쪽 카드와 템플릿 상세의 「크게 열기」가 새 탭 대신 거의 화면 전체의 대화상자로 `preview.html`을 연다(상하좌우 여백 24px, 390px 에서 화면 전체, 머리 줄에 폭 넓게·태블릿·390 · 테마 · 새 탭에서 열기 · 놀이터에서 열기 · 닫기, 주소 `#preview=`로 공유·뒤로 가기). 이를 위해 Dialog 에 `ui-dialog--full`(거의 화면 전체)과 머리 도구 자리 `ui-dialog__tools`를 더했다. 패턴 쪽 절 끝 「화면 견본」 링크도 같은 대화상자를 연다. 화면에 보이는 템플릿 이름은 폴더 이름에서 「Template」을 뗐다(TemplateDashboard → Dashboard, 패턴 쪽 링크 포함). 템플릿 상세의 탭 제목에는 「템플릿」을 붙여 같은 이름의 부품 쪽(Calendar·Chat·Table)과 가른다. 폴더 이름과 주소의 `name=`은 그대로다. 시험은 `node tools/capture/test-templates-page.mjs`다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
              "text": "**샘플 사이트 설명 화면 그림(2026-12-08):** 문서 사이트 샘플 쪽의 사이트 설명(`samples.html?site=<폴더>`) 맨 위 그림이 카드용 880×550을 늘려 쓰지 않고 2040×1275 그림(`<폴더>-<테마>-large.jpg`)을 쓴다. 그림 틀이 최대 약 1020px이라 1440px 이상에서 1.16배, 2배 화면에서 2.3배로 커져 글자가 뭉개지던 것을 없앴다. `tools/capture/sample-thumbs.mjs`가 1200×750 화면을 2배로 한 번 찍어 두 크기를 함께 만든다."
             }
            ]
@@ -22166,7 +22220,7 @@ window.SystemData = {
          ]
         }
        ],
-       "count": 84
+       "count": 85
       }
      ]
     },

@@ -29,10 +29,12 @@
 <script src="assets/app.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/highlight.min.js"></script>
 <script src="../../../components/bundle.js"></script>
+<script src="assets/template-viewer.js"></script>
 <script>
 /* 템플릿 쪽: 분류 탭(전체 + 견본이 있는 분류) · 큰 썸네일 카드 격자.
    목록은 build.py 가 components/Template*(미리보기 1행 group="Templates")의 README 둘째 줄 분류 주석을 읽어 만든다.
    썸네일은 tools/capture/thumbs.mjs 가 미리 찍은 그림(1200px 화면 가운데 글자가 있는 576×360 창)이라 늦게 불러오는 회색 칸이 없다.
+   카드 제목은 폴더 이름에서 「Template」을 뗀 이름(t.label)이다. 「크게 열기」는 쪽을 옮기지 않고 거의 화면 전체의 대화상자로 연다(template-viewer.js).
    제목 차례: 쪽 h1(템플릿) → 카드 h2(견본 이름). */
 SystemApp.boot((data, view) => {
   const esc = SystemApp.esc, inline = SystemApp.inline, code = SystemApp.code, F = Armatura.format;
@@ -65,9 +67,9 @@ SystemApp.boot((data, view) => {
     const meta = `${esc(catLabel[t.category] || t.category)} · 밀도 ${esc(t.densityLabel)}`;
     return `<article class="ui-card app-tpl" aria-labelledby="tpl-${esc(t.name)}" data-category="${esc(t.category)}">`
       + `<a class="ui-aspect app-comp__thumb app-tpl__thumb" style="--_ratio: 16 / 10" href="${esc(detail)}" tabindex="-1" aria-hidden="true">${SystemApp.templateThumb(t)}</a>`
-      + `<div class="ui-card__head"><div><h2 class="ui-card__title" id="tpl-${esc(t.name)}"><a class="app-tpl__link" href="${esc(detail)}">${esc(t.name)}</a></h2><div class="ui-card__meta">${meta}</div></div></div>`
+      + `<div class="ui-card__head"><div><h2 class="ui-card__title" id="tpl-${esc(t.name)}"><a class="app-tpl__link" href="${esc(detail)}">${esc(t.label || t.name)}</a></h2><div class="ui-card__meta">${meta}</div></div></div>`
       + `<div class="ui-card__body"><p class="ui-text ui-text--sm ui-text--muted ui-text--clamp-2" title="${esc(t.summary)}">${inline(firstSentence(t.summary))}</p></div>`
-      + `<div class="ui-card__foot"><a class="ui-btn ui-btn--text" href="${ROOT}${esc(t.name)}/README.md">README</a><a class="ui-btn ui-btn--secondary" href="${ROOT}${esc(t.name)}/preview.html" target="_blank" rel="noopener">크게 열기<span class="ui-sr-only">(새 탭)</span></a></div>`
+      + `<div class="ui-card__foot"><a class="ui-btn ui-btn--text" href="${ROOT}${esc(t.name)}/README.md">README</a><button type="button" class="ui-btn ui-btn--secondary" data-tpl-view="${esc(t.name)}" aria-describedby="tpl-${esc(t.name)}">크게 열기</button></div>`
       + `</article>`;
   }
 
