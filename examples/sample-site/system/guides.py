@@ -7,7 +7,7 @@
   - 패턴: patterns.md 의 절. 절 글에 나오는 부품·화면 견본·샘플 이름, 그 패턴을 「」로 부르는 부품 README
   - 문구: copy.md 의 절. 「쓴다」「쓰지 않는다」「대신」 열이 있는 표만 해야 할 것·하지 말 것 짝으로 바꾼다
   - 변경 기록: CHANGELOG.md 의 판(## 절)
-  - 기여: SYNC.md, README.md 「저장소 지도」「변형하고 확장하는 법」, 부품 README 절 이름 통계, preview.html 첫 줄
+  - 기여: CONTRIBUTING.md, README.md 「저장소 지도」「변형하고 확장하는 법」, 부품 README 절 이름 통계, preview.html 첫 줄
 
 블록 꼴: {"t": "h", "level", "text", "id"} · {"t": "p", "text"} · {"t": "ul"|"ol", "items": [{"num"?, "blocks"}]}
         · {"t": "table", "head", "rows"} · {"t": "code", "lang", "text", "file"?, "label"?} · {"t": "quote", "blocks"}
@@ -425,23 +425,21 @@ def item_text(bl, needle):
 COMMAND = re.compile(r"`((?:python3|node|npm) [^`]+)`")
 
 
-def add_steps(sync):
+def add_steps(doc):
     """부품을 더하는 순서. 단계마다 원천 문장을 그대로 옮기고 원천 위치를 단다. 명령은 그 문장의 백틱 속 명령이다."""
     readme = blocks((ROOT / "README.md").read_text())
     extend = readme_section("변형하고 확장하는 법", 2)
     repo_map = readme_section("저장소 지도", 2)
-    files = next(x for x in sync["sections"] if x["title"] == "파일이 놓이는 자리")
-    after = next(x for x in sync["sections"] if x["title"] == "바꾼 뒤 할 일")
+    after = next(x for x in doc["sections"] if x["title"] == "바꾼 뒤 할 일")
     plan = [
         (extend, "**새 컴포넌트 만들기:**", "README.md 「변형하고 확장하는 법」", None),
         (repo_map, "`src/css`·`src/js`", "README.md 「저장소 지도」", None),
-        (files["blocks"], "`src/css/*.css`", "SYNC.md 「파일이 놓이는 자리」", files["id"]),
         (readme, "컴포넌트마다 `components/<이름>/README.md`", "README.md 「빨리 시작하기」", "k-readme"),
-        (after["blocks"], "`src/`를 바꿨으면", "SYNC.md 「바꾼 뒤 할 일」", after["id"]),
-        (after["blocks"], "JS를 바꿨으면", "SYNC.md 「바꾼 뒤 할 일」", after["id"]),
-        (after["blocks"], "check_contrast.py", "SYNC.md 「바꾼 뒤 할 일」", after["id"]),
-        (after["blocks"], "capture.mjs", "SYNC.md 「바꾼 뒤 할 일」", after["id"]),
-        (after["blocks"], "thumbs.mjs", "SYNC.md 「바꾼 뒤 할 일」", after["id"]),
+        (after["blocks"], "`src/`를 바꿨으면", "CONTRIBUTING.md 「바꾼 뒤 할 일」", after["id"]),
+        (after["blocks"], "JS를 바꿨으면", "CONTRIBUTING.md 「바꾼 뒤 할 일」", after["id"]),
+        (after["blocks"], "check_contrast.py", "CONTRIBUTING.md 「바꾼 뒤 할 일」", after["id"]),
+        (after["blocks"], "capture.mjs", "CONTRIBUTING.md 「바꾼 뒤 할 일」", after["id"]),
+        (after["blocks"], "thumbs.mjs", "CONTRIBUTING.md 「바꾼 뒤 할 일」", after["id"]),
     ]
     lines = []
     for bl, needle, source, anchor in plan:
@@ -449,14 +447,14 @@ def add_steps(sync):
         if not text:
             raise SystemExit(f"{source}에 「{needle}」 줄이 없다. guides.py 의 add_steps 를 고친다.")
         lines.append({"text": text, "source": source, "anchor": anchor or ""})
-    # 저장소 지도·파일 자리 두 줄은 한 단계(원본 파일)다. 나머지는 한 줄이 한 단계
-    steps = [[lines[0]], [lines[1], lines[2]]] + [[x] for x in lines[3:]]
+    # 한 줄이 한 단계다
+    steps = [[x] for x in lines]
     return [{"lines": st, "commands": [c for x in st for c in COMMAND.findall(x["text"]) if not c.startswith("npm ")]}
             for st in steps]
 
 
 def contributing(groups):
-    sync, anchors = sections((ROOT / "SYNC.md").read_text(), prefix="y")
+    doc, anchors = sections((ROOT / "CONTRIBUTING.md").read_text(), prefix="y")
     # 부품 README 의 ## 절 이름이 몇 개 부품에 나오는가(많은 순)
     heads, total = Counter(), 0
     for d in sorted((ROOT / "components").iterdir()):
@@ -470,10 +468,10 @@ def contributing(groups):
         pv = d / "preview.html"
         if pv.exists():
             first_lines.setdefault(d.name, pv.read_text().split("\n", 1)[0])
-    sync = relink(sync, anchors)
+    doc = relink(doc, anchors)
     return {
-        "sync": sync,
-        "addSteps": add_steps(sync),
+        "doc": doc,
+        "addSteps": add_steps(doc),
         "map": readme_section("저장소 지도", 2),
         "extend": readme_section("변형하고 확장하는 법", 2),
         # 건수가 같으면 이름 순(set 순서는 실행마다 달라 data.js 가 재현되지 않는다)

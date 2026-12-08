@@ -1,6 +1,6 @@
 # 디자인 시스템
 
-Armatura 자체를 소개하는 사이트다. 지금은 개요·시작하기·원칙, 토큰 개요와 기초 쪽 아홉(색·글자·간격·모서리·그림자·움직임·아이콘·레이아웃·접근성), 컴포넌트 목록과 상세, 템플릿 목록과 상세, 견본 테마 비교, 샘플 사이트 목록과 사이트 설명, 패턴·문구·변경 기록·기여 쪽이 있고, 모든 쪽이 위 막대(구역 링크)·지금 구역의 왼쪽 탐색·이 쪽 목차·⌘K 검색·이전·다음이 있는 한 쪽 틀을 쓴다. 화면의 숫자·원칙·목록·안내 글은 저장소의 `README.md`·`USING.md`·`patterns.md`·`copy.md`·`CHANGELOG.md`·`SYNC.md`·`tokens.json`·`components/`와 샘플 사이트의 마크업에서 만들었고, 지어낸 데이터가 없다. 샘플 묶음의 첫 쪽(`../index.html`)이 이 사이트 개요(`index.html`)로 넘기고, 서버 없이 파일로 연다. 샘플 사이트 목록은 샘플 쪽(`samples.html`)이다.
+Armatura 자체를 소개하는 사이트다. 지금은 개요·시작하기·원칙, 토큰 개요와 기초 쪽 아홉(색·글자·간격·모서리·그림자·움직임·아이콘·레이아웃·접근성), 컴포넌트 목록과 상세, 템플릿 목록과 상세, 견본 테마 비교, 샘플 사이트 목록과 사이트 설명, 패턴·문구·변경 기록·기여 쪽이 있고, 모든 쪽이 위 막대(구역 링크)·지금 구역의 왼쪽 탐색·이 쪽 목차·⌘K 검색·이전·다음이 있는 한 쪽 틀을 쓴다. 화면의 숫자·원칙·목록·안내 글은 저장소의 `README.md`·`USING.md`·`patterns.md`·`copy.md`·`CHANGELOG.md`·`CONTRIBUTING.md`·`tokens.json`·`components/`와 샘플 사이트의 마크업에서 만들었고, 지어낸 데이터가 없다. 샘플 묶음의 첫 쪽(`../index.html`)이 이 사이트 개요(`index.html`)로 넘기고, 서버 없이 파일로 연다. 공개 주소는 https://yjun1806.github.io/armatura/examples/sample-site/system/ 이고, GitHub Pages가 `main`을 그대로 내보낸다. 샘플 사이트 목록은 샘플 쪽(`samples.html`)이다.
 
 디자인 시스템이나 샘플 사이트를 바꾸면 다음 명령을 다시 실행한다. `assets/data.js`가 새로 만들어진다.
 
@@ -35,7 +35,7 @@ python3 examples/sample-site/system/build.py
 | `patterns.html` 패턴 | `patterns.md` 15절. 위에 절 목록, 절 끝에 그 절 글에 이름이 나온 부품·화면 견본(`Template*`, 「Template」을 뗀 이름, 누르면 「템플릿 크게 보기」 대화상자)·샘플 화면과 그 패턴을 「」로 부르는 부품 README | List, Section, MetadataList, CodeBlock, Table |
 | `content.html` 문구 | README 「내용 원칙」 + `copy.md` 11절. 「쓴다」「대신」과 「쓰지 않는다」 열이 있는 표(위치 단어, 짧게 쓰는 문구)만 해야 할 것·하지 말 것 짝으로 그린다 | DoDont, Table, Section |
 | `changelog.html` 변경 기록 | `CHANGELOG.md`의 판마다 Timeline 한 줄(소제목별 건수), 판 절 안에 원문 소제목(고칠 것·새로 생긴 것·390px에서 달라지는 것·알려진 한계) | Timeline, Table, Section |
-| `contributing.html` 기여 | 부품을 더하는 순서(README.md·SYNC.md 문장을 단계마다 원천과 함께), `SYNC.md` 전부, README 「저장소 지도」「변형하고 확장하는 법」, 부품 README 의 `##` 절 이름 통계, `preview.html` 첫 줄과 분류 값 | Table, CodeBlock, CopyButton |
+| `contributing.html` 기여 | 부품을 더하는 순서(README.md·CONTRIBUTING.md 문장을 단계마다 원천과 함께), `CONTRIBUTING.md` 전부, README 「저장소 지도」「변형하고 확장하는 법」, 부품 README 의 `##` 절 이름 통계, `preview.html` 첫 줄과 분류 값 | Table, CodeBlock, CopyButton |
 
 `build.py`의 `NAV`가 탐색의 파일 이름을 정한다. 파일이 없으면 `exists: false`로 적어 화면이 거른다. 지금은 스물한 쪽이 모두 있다.
 `build.py`의 `SECTIONS`가 위 막대 가운데의 구역 링크 여섯과, 구역마다 맡는 `NAV` 묶음을 정한다. 묶음마다 구역이 꼭 하나여야 하고(아니면 `build.py`가 멈춘다), 왼쪽 탐색은 지금 쪽이 든 구역의 묶음만 그린다.
@@ -122,7 +122,7 @@ python3 examples/sample-site/system/build.py
 
 `build.py`와 `usage.py`(표준 라이브러리만)가 만든다.
 
-- 안내 쪽(`guides.py`): `USING.md`·`patterns.md`·`copy.md`·`CHANGELOG.md`·`SYNC.md`를 블록 목록(제목·문단·목록·표·코드·인용)으로 바꿔 `data.js`의 `guides`에 둔다. 화면은 `assets/doc.js`가 Prose·CodeBlock·Table(쌓기)·DoDont로 그린다. 기초 쪽 글은 README 「시각 원칙」의 절과 「접근성」「아이콘」이다. 새로 생긴 토큰은 `CHANGELOG.md` 「새로 생긴 것」의 `**토큰…:**` 줄에서 괄호 밖 이름만 뽑고, 읽는 부품은 `src/css`에서 `var(--이름)`을 읽는 파일의 부품(많이 읽는 순)이다. 아이콘은 `vendor/phosphor/`의 파일과 `build_dist.py`의 부품별 아이콘 색인이다.
+- 안내 쪽(`guides.py`): `USING.md`·`patterns.md`·`copy.md`·`CHANGELOG.md`·`CONTRIBUTING.md`를 블록 목록(제목·문단·목록·표·코드·인용)으로 바꿔 `data.js`의 `guides`에 둔다. 화면은 `assets/doc.js`가 Prose·CodeBlock·Table(쌓기)·DoDont로 그린다. 기초 쪽 글은 README 「시각 원칙」의 절과 「접근성」「아이콘」이다. 새로 생긴 토큰은 `CHANGELOG.md` 「새로 생긴 것」의 `**토큰…:**` 줄에서 괄호 밖 이름만 뽑고, 읽는 부품은 `src/css`에서 `var(--이름)`을 읽는 파일의 부품(많이 읽는 순)이다. 아이콘은 `vendor/phosphor/`의 파일과 `build_dist.py`의 부품별 아이콘 색인이다.
 - 원칙: 저장소 `README.md`의 `## 내용 원칙`·`## 조립 원칙`·`## 사람이 짠 화면처럼` 절. 한 줄 전체가 `**굵게**`인 줄을 묶음 제목으로, `- `로 시작하는 줄을 규칙으로 읽는다.
 - 색: `tokens.json`의 `color.tokens`. 별칭은 `scripts/tokens_lib.py`의 `resolve`로 끝까지 따라간다. 대비는 `scripts/check_contrast.py`의 `pairs()`가 정한 쌍을 같은 계산식으로 잰다. 표에는 가장 낮은 값을 보인다. 바탕 토큰에는 그 위 `text*` 글자의 값을 보이고, 검사 쌍에 없는 토큰은 「검사 안 함」이다.
 - 컴포넌트: `components/<이름>/preview.html` 첫 줄의 `group`·`height`, 같은 폴더 `README.md` 첫 문단. 분류 이름과 순서는 `scripts/build_catalog.py`를 쓴다.

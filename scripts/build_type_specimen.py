@@ -1,6 +1,6 @@
 """components/Typography — 글자 스타일 견본 카드를 tokens.json 에서 만든다(build_bundle.py 가 부른다).
 
-디자인 시스템 페이지의 Typography 보기는 영어 문장만 보여 주므로, 한글 견본은 이 카드가 맡는다.
+한글 견본 문장으로 한글과 라틴·숫자의 높이·굵기가 맞는지 이 카드에서 본다.
 스타일마다: 한글 견본 문장 · 라틴·숫자 · 그 스타일의 실제 쓰임 예(tokens 의 sample)."""
 import html
 import json
@@ -30,7 +30,7 @@ def narrow_lines(doc):
 
 def readme(doc):
     return (
-        "글자 스타일 전부를 한글·라틴·숫자로 함께 보는 견본이다. 디자인 시스템 페이지의 Typography 보기는 영어 문장만 보여 주므로 한글 확인은 이 카드로 한다.\n\n"
+        "글자 스타일 전부를 한글·라틴·숫자로 함께 보는 견본이다. 한글과 라틴·숫자가 어울리는지는 이 카드로 확인한다.\n\n"
         "`scripts/build_type_specimen.py`가 `tokens.json`의 `type`에서 만든다. 스타일을 바꾸면 빌드가 다시 만든다 — 손으로 고치지 않는다.\n\n"
         "## 볼 것\n\n- 한글과 라틴·숫자가 같은 줄 높이 안에서 높이와 굵기가 어긋나지 않는지.\n"
         "- 제목 계열(`display`, `heading-*`)의 음수 자간이 한글을 너무 좁히지 않는지.\n"

@@ -1,12 +1,14 @@
 <h1><picture><source media="(prefers-color-scheme: dark)" srcset="docs/brand/mark-dark.svg"><img src="docs/brand/mark-light.svg" width="40" height="40" alt="" align="absmiddle"></picture> Armatura</h1>
 
+문서 사이트: https://yjun1806.github.io/armatura/examples/sample-site/system/
+
 ![반은 철사 뼈대, 반은 체리색으로 칠해진 동그란 친구가 붓을 들고 웃는다](docs/armatura-hero.svg)
 
 **뼈대는 그대로, 살은 마음대로.** 어떤 제품 디자인 시스템이든 세울 수 있는 철사 뼈대에, 바로 쓸 수 있는 첫 점토 한 벌을 붙여 두었다.
 
 이름은 라틴어 armatura(아르마투라)다. 원뜻은 「무장·장비」이고, 이탈리아어에서는 콘크리트 속 철근 뼈대, 영어 armature에서는 조각가가 점토를 붙이기 전에 세우는 철사 뼈대를 뜻한다. 그 뼈대처럼, Armatura 자체는 모양을 고집하지 않는다. 고정된 것은 구조, 곧 토큰 이름과 클래스 규약과 상태의 뜻뿐이다. 그 위에 기본 스타일(Base) 한 벌을 첫 점토로 붙여 두었고, 제품은 이것을 그대로 쓰거나, 값을 바꾸거나, 새 테마·변형·컴포넌트를 덧붙여 어떤 형태로든 뻗어 나간다.
 
-> **원본은 저장소다.** 이 문서와 디자인 시스템 페이지는 https://github.com/yjun1806/armatura (비공개, 로컬 `~/Documents/projects/armatura`)의 사본이다. 이 시스템으로 화면을 만들라는 요청을 받으면 저장소의 `USING.md`를 먼저 읽고, 복사할 파일(`dist/`, `scripts/build_dist.py --pick`)과 최신 컴포넌트는 저장소에서 가져온다. 저장소에 닿을 수 없으면 이 페이지의 `components/bundle.css`·`bundle.js`·`tokens.json`을 쓰되 그 사실을 사용자에게 알린다.
+> **원본은 저장소다.** 이 문서는 https://github.com/yjun1806/armatura (공개, 로컬 `~/Documents/projects/armatura`)에 있다. 문서 사이트(https://yjun1806.github.io/armatura/examples/sample-site/system/)는 이 저장소의 `main`을 GitHub Pages로 그대로 보여 준다. 이 시스템으로 화면을 만들라는 요청을 받으면 저장소의 `USING.md`를 먼저 읽고, 복사할 파일(`dist/`, `scripts/build_dist.py --pick`)과 최신 컴포넌트는 저장소에서 가져온다. 저장소를 복제할 수 없으면 공개 주소에서 `dist/armatura.css`·`armatura.js`를 받는다(`USING.md` 「공개 주소에서 받기」).
 
 컴포넌트는 프레임워크에 묶이지 않은 HTML 마크업과 `components/bundle.css`의 `ui-` 클래스다. 값은 전부 `tokens.json`의 CSS 변수(`var(--surface)` 같은 것)에서 온다.
 
@@ -70,7 +72,7 @@
 | `docs/brand/` | Armatura 상징 SVG·PNG와 쓰는 법(`docs/brand/README.md`) |
 | `docs/layout.md`·`examples/layouts/` | 배치 구조(원시 블록 다섯, 쌓임 설계, 옮기기 단계)와 영역 틀·폭 선 조립 예시 아홉 개 |
 | `scripts/` | 만들기와 검사(아래) |
-| `ROADMAP.md`·`SYNC.md` | 앞으로 할 일, 디자인 시스템 페이지와 맞추는 법 |
+| `ROADMAP.md`·`CONTRIBUTING.md` | 앞으로 할 일, 고친 뒤 다시 만들고 검사하는 순서 |
 
 ```bash
 python3 scripts/build_tokens.py     # tokens.json → tokens.css, themes/themes.json → themes/*.css
@@ -461,7 +463,7 @@ python3 scripts/brand.py "#E64885"  # 대표색 하나로 brand 열 단계 만�
 
 ## 컴포넌트
 
-모두 <!-- count:components -->122<!-- /count -->개다(맨 앞의 전체 목록 카드 `Catalog` 제외). 이 숫자는 `scripts/build_catalog.py`가 `components/` 폴더를 세어 채운다. 묶음은 디자인 시스템 페이지의 분류와 같다.
+모두 <!-- count:components -->122<!-- /count -->개다(맨 앞의 전체 목록 카드 `Catalog` 제외). 이 숫자는 `scripts/build_catalog.py`가 `components/` 폴더를 세어 채운다. 묶음은 문서 사이트 컴포넌트 목록의 분류와 같다.
 
 ### 기본 요소
 

@@ -1,8 +1,7 @@
 """components/Catalog — 전체 컴포넌트 목록 카드를 만든다(build_bundle.py 가 부른다).
 
-각 미리보기 1행의 group 과 README 첫 문장으로 묶음별 목록을 그린다. 이름을 누르면
-디자인 시스템 페이지의 그 컴포넌트 줄로 스크롤한다(미리보기는 페이지와 같은 출처에서 돈다).
-페이지 밖에서 열면 스크롤 대신 이름만 보인다."""
+각 미리보기 1행의 group 과 README 첫 문장으로 묶음별 목록을 그린다. 카드는 링크이고,
+누르면 문서 사이트의 그 컴포넌트 쪽(examples/sample-site/system/component.html?name=<이름>)으로 간다."""
 import html
 import json
 import re
@@ -17,6 +16,8 @@ GROUP_KO = {"Overview": "둘러보기", "Foundations": "기본 요소", "Layout"
             "Forms": "입력", "Feedback": "상태", "Overlays": "겹침", "Data": "데이터", "Content": "내용",
             "Identity": "사람", "Templates": "화면 견본"}
 SKIP = {"Cover", "Catalog"}
+# 카드 링크: components/Catalog/preview.html 에서 문서 사이트 컴포넌트 상세 쪽까지
+DOC_PAGE = "../../examples/sample-site/system/component.html?name="
 README = ROOT / "README.md"
 COUNT_MARK = re.compile(r"(<!-- count:(components|templates) -->)\d*(<!-- /count -->)")
 
@@ -80,20 +81,20 @@ def build():
     sections = []
     for g, items in groups.items():
         cells = "".join(
-            f'<li><button type="button" class="pv-item" data-target="{html.escape(e["name"])}">'
+            f'<li><a class="pv-item" href="{DOC_PAGE}{html.escape(e["name"])}" target="_top">'
             + (f'<span class="pv-thumb" aria-hidden="true">'
                f'<img class="pv-thumb-light" src="../../components/Catalog/thumbs/{e["name"]}-light.jpg" alt="" loading="lazy" width="440" height="275">'
                f'<img class="pv-thumb-dark" src="../../components/Catalog/thumbs/{e["name"]}-dark.jpg" alt="" loading="lazy" width="440" height="275"></span>'
                if (THUMBS / f'{e["name"]}-light.jpg').exists() else '')
             + f'<span class="pv-name">{html.escape(e["name"])}</span>'
-            f'<span class="pv-sum">{html.escape(e["summary"])}</span></button></li>'
+            f'<span class="pv-sum">{html.escape(e["summary"])}</span></a></li>'
             for e in items)
         sections.append(
             f'<section class="pv-group" data-group="{g}"><h2 class="pv-head">{GROUP_KO.get(g, g)}'
             f' <span class="pv-count">{len(items)}</span></h2><ul class="pv-list">{cells}</ul></section>')
     rows = sum(max(1, -(-len(v) // 4)) for v in groups.values())
     height = 120 + len(groups) * 56 + rows * 218
-    page = f'''<!-- @dsCard group="Overview" height={height} subtitle="전체 목록 — 이름을 누르면 그 컴포넌트로 바로 갑니다" -->
+    page = f'''<!-- @dsCard group="Overview" height={height} subtitle="전체 목록 — 이름을 누르면 문서 사이트의 그 컴포넌트 쪽으로 갑니다" -->
 <!doctype html>
 <html lang="ko">
 <head>
@@ -113,7 +114,7 @@ def build():
   .pv-count {{ color: var(--text-3); font-variant-numeric: tabular-nums; }}
   .pv-list {{ list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space-12); }}
   .pv-list li[hidden] {{ display: none; }}
-  .pv-item {{ display: grid; gap: var(--space-2); width: 100%; min-height: 56px; padding: 0 0 var(--space-8); text-align: left; cursor: pointer; overflow: hidden;
+  .pv-item {{ display: grid; gap: var(--space-2); box-sizing: border-box; width: 100%; text-decoration: none; min-height: 56px; padding: 0 0 var(--space-8); text-align: left; cursor: pointer; overflow: hidden;
     background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius-md); font: inherit;
     transition: border-color var(--duration-quick) var(--ease-smooth-out); }}
   .pv-item:hover {{ border-color: var(--border-strong); }}
@@ -136,21 +137,6 @@ def build():
 {"".join(sections)}
 <script>
 (function () {{
-  const jump = name => {{
-    try {{
-      const doc = window.parent && window.parent.document;
-      const row = doc && (doc.querySelector(`[data-testid="ds-comp-${{name}}"]`) || doc.querySelector(`[data-testid="ds-comp-name-${{name}}"]`));
-      if (row) {{ row.scrollIntoView({{ behavior: "smooth", block: "start" }}); return true; }}
-    }} catch (e) {{}}
-    return false;
-  }};
-  document.addEventListener("click", e => {{
-    const b = e.target.closest(".pv-item");
-    if (!b) return;
-    if (!jump(b.getAttribute("data-target")) && window.Armatura && Armatura.toast) {{
-      Armatura.toast.show({{ tone: "info", title: b.getAttribute("data-target"), text: "디자인 시스템 페이지 안에서 누르면 그 컴포넌트로 갑니다." }});
-    }}
-  }});
   const q = document.getElementById("pv-q"), total = document.getElementById("pv-total");
   q.addEventListener("input", () => {{
     const v = q.value.trim().toLowerCase();
@@ -174,7 +160,7 @@ def build():
     d.mkdir(exist_ok=True)
     (d / "preview.html").write_text(page)
     (d / "README.md").write_text(
-        "전체 컴포넌트를 묶음별로 한눈에 보는 목록이다. 디자인 시스템 페이지 안에서 이름을 누르면 그 컴포넌트 줄로 바로 간다.\n\n"
+        "전체 컴포넌트를 묶음별로 한눈에 보는 목록이다. 카드를 누르면 문서 사이트의 그 컴포넌트 쪽으로 간다.\n\n"
         "`scripts/build_catalog.py`가 각 미리보기의 묶음과 README 첫 문장으로 만든다. 손으로 고치지 않는다.\n")
     print(f"썼다: components/Catalog ({len(es)}개)")
     update_readme_count()
