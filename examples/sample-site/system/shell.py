@@ -179,14 +179,14 @@ def toc(ic):
 # 상세 쪽(component.html)은 파일 하나가 모든 컴포넌트·템플릿을 보인다. 주소의 ?name= 으로 구역(컴포넌트 · 템플릿)과 지금 항목을 고른다.
 # data.js(1MB)를 읽기 전에 돌아, 첫 그리기부터 그린 뒤와 같은 탐색을 보인다. 자바스크립트를 끈 화면은 컴포넌트 구역이다
 DETAIL_SCRIPT = ('<script>/* shell.py: 주소의 ?name= 으로 정적 탐색의 지금 구역·항목을 고른다(app.js 가 진짜 틀로 바꾸기 전) */(function () {\n'
-                 '  var n = new URLSearchParams(location.search).get("name") || "", navs = document.querySelectorAll(".ui-page-shell__nav[data-shell-static]"), pick = null;\n'
-                 '  navs.forEach(function (nav) { var a = n && !pick && nav.querySelector(\'a[href="component.html?name=\' + n.replace(/["\\\\]/g, "") + \'"]\'); if (a) pick = { nav: nav, a: a }; });\n'
-                 '  var sec = pick ? pick.nav.getAttribute("data-shell-for") : "components";\n'
+                 '  let n = new URLSearchParams(location.search).get("name") || "", navs = document.querySelectorAll(".ui-page-shell__nav[data-shell-static]"), pick = null;\n'
+                 '  navs.forEach(function (nav) { let a = n && !pick && nav.querySelector(\'a[href="component.html?name=\' + n.replace(/["\\\\]/g, "") + \'"]\'); if (a) pick = { nav: nav, a: a }; });\n'
+                 '  let sec = pick ? pick.nav.getAttribute("data-shell-for") : "components";\n'
                  '  navs.forEach(function (nav) { if (nav.getAttribute("data-shell-for") === sec) nav.removeAttribute("hidden"); else nav.remove(); });\n'
                  '  document.querySelectorAll(".ui-top-nav[data-shell-static] [data-shell-section]").forEach(function (l) { if (l.getAttribute("data-shell-section") === sec) l.setAttribute("aria-current", "true"); else l.removeAttribute("aria-current"); });\n'
                  '  if (!pick) return;\n'
                  '  pick.a.setAttribute("aria-current", "page");\n'
-                 '  var sub = pick.a.closest(".ui-sidebar__sub"); if (sub) { sub.hidden = false; var b = sub.previousElementSibling; if (b) b.setAttribute("aria-expanded", "true"); }\n'
+                 '  let sub = pick.a.closest(".ui-sidebar__sub"); if (sub) { sub.hidden = false; let b = sub.previousElementSibling; if (b) b.setAttribute("aria-expanded", "true"); }\n'
                  '})();</script>\n')
 
 
@@ -200,11 +200,11 @@ SAMPLE_ACTIONS = '<div class="ui-page-header__actions app-shell-actions"><span c
 SAMPLE_BODY = ('<div class="ui-stack ui-stack--block" aria-hidden="true"><div class="ui-aspect app-sample__shot" style="--_ratio: 16 / 10">'
                '<span class="ui-skeleton"></span></div></div><span class="ui-sr-only">불러오는 중</span>')
 SAMPLE_SCRIPT = ('    <script>/* shell.py: 주소의 ?site= 로 정적 탐색의 지금 항목과 쪽 머리 · 본문 뼈대를 사이트 설명 모양으로 바꾼다(app.js 가 진짜 틀로 바꾸기 전) */(function () {\n'
-                 '      var s = (new URLSearchParams(location.search).get("site") || "").replace(/["\\\\]/g, ""), nav = document.querySelector(".ui-page-shell__nav[data-shell-static]");\n'
-                 '      var a = s && nav && nav.querySelector(\'a[href="samples.html?site=\' + s + \'"]\'), h = document.querySelector(".ui-page > .ui-page-header[data-shell-static]"), v = document.getElementById("view");\n'
+                 '      let s = (new URLSearchParams(location.search).get("site") || "").replace(/["\\\\]/g, ""), nav = document.querySelector(".ui-page-shell__nav[data-shell-static]");\n'
+                 '      let a = s && nav && nav.querySelector(\'a[href="samples.html?site=\' + s + \'"]\'), h = document.querySelector(".ui-page > .ui-page-header[data-shell-static]"), v = document.getElementById("view");\n'
                  '      if (!a || !h || !v) return;\n'
                  '      nav.querySelectorAll("[aria-current]").forEach(function (c) { c.removeAttribute("aria-current"); }); a.setAttribute("aria-current", "page");\n'
-                 f'      h.insertAdjacentHTML("afterbegin", {json.dumps(SAMPLE_HEAD, ensure_ascii=False)}); var d = h.querySelector(".app-shell-desc"); d.classList.add("app-shell-desc--site"); d.innerHTML = {json.dumps(SK * 2, ensure_ascii=False)}; d.insertAdjacentHTML("afterend", {json.dumps(SAMPLE_META, ensure_ascii=False)});\n'
+                 f'      h.insertAdjacentHTML("afterbegin", {json.dumps(SAMPLE_HEAD, ensure_ascii=False)}); let d = h.querySelector(".app-shell-desc"); d.classList.add("app-shell-desc--site"); d.innerHTML = {json.dumps(SK * 2, ensure_ascii=False)}; d.insertAdjacentHTML("afterend", {json.dumps(SAMPLE_META, ensure_ascii=False)});\n'
                  f'      h.querySelector(".ui-page-header__row").insertAdjacentHTML("beforeend", {json.dumps(SAMPLE_ACTIONS, ensure_ascii=False)});\n'
                  f'      v.innerHTML = {json.dumps(SAMPLE_BODY, ensure_ascii=False)};\n'
                  '    })();</script>\n')
