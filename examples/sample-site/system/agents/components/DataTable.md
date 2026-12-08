@@ -1,0 +1,975 @@
+# DataTable
+
+Armatura 컴포넌트(분류: 데이터). `Table`에 정렬·검색·선택·쪽 나눔·열 보이기를 얹은 데이터 표. `data-ui="datatable"` 하나로 도구 막대, 일괄 동작 막대, 표, 발이 함께 움직인다.
+
+- 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=DataTable>
+- 원천: <https://yjun1806.github.io/armatura/components/DataTable/README.md>, <https://yjun1806.github.io/armatura/components/DataTable/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
+
+## 불러올 파일
+
+공개 주소는 저장소 `main`을 그대로 내보내므로 예고 없이 바뀐다. 시험에는 공개 주소를, 제품에는 내려받은 파일을 쓴다(`curl -fsSLO https://yjun1806.github.io/armatura/dist/armatura.css`, `curl -fsSLO https://yjun1806.github.io/armatura/dist/armatura.js` 또는 `git clone https://github.com/yjun1806/armatura.git`).
+
+| 무엇 | 공개 주소(시험용) | 복사 경로(Armatura 저장소 안) |
+| --- | --- | --- |
+| CSS(토큰 포함) | https://yjun1806.github.io/armatura/dist/armatura.css | `dist/armatura.css` |
+| 스크립트 | https://yjun1806.github.io/armatura/dist/armatura.js | `dist/armatura.js` |
+| 본문 글꼴 Pretendard | https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css | 없음(CDN) |
+| 코드 글꼴 IBM Plex Mono | https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap | 없음(CDN) |
+
+```html
+<!doctype html>
+<html lang="ko" data-theme="light" data-density="regular">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="armatura.css">
+</head>
+<body class="ui-root">
+  <main class="ui-page">
+    <header class="ui-page-header">
+      <div class="ui-page-header__row">
+        <h1 class="ui-page-header__title">쪽 제목</h1>
+        <div class="ui-page-header__actions"><!-- 쪽 동작 단추(있으면) --></div>
+      </div>
+      <p class="ui-page-header__desc">쪽 설명 한 줄</p>
+    </header>
+    <!-- 아래 「마크업」을 여기에 둔다. 절이 여럿이면 Section, 입력 칸 묶음은 FormLayout 으로 묶는다 -->
+  </main>
+  <script src="armatura.js"></script>
+</body>
+</html>
+```
+
+한 쪽 화면은 쪽 틀 `ui-page`(쪽 머리 `ui-page-header`)에 담는다. 쪽 틀과 절의 마크업은 [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md)·[Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md) README 「마크업」 첫 코드 그대로다:
+
+`Page`:
+
+```html
+<!-- 상단 막대 사이트: 한 열 쪽 -->
+<header class="ui-top-nav">…</header>
+<main class="ui-page">
+  <header class="ui-page-header">…</header>
+  …덩어리 또는 절…
+</main>
+
+<!-- 앱 틀 사이트: 본문 안의 쪽. 여백은 앱 틀 본문이 준다 -->
+<main class="ui-app-shell__main">
+  <div class="ui-page" data-frame="read">
+    <header class="ui-page-header">…</header>
+    <div class="ui-page__body">…절…</div>
+    <aside class="ui-page__aside"><nav class="ui-toc ui-toc--sticky" data-ui="toc">…</nav></aside>
+  </div>
+</main>
+
+<!-- 띠 쪽 -->
+<main class="ui-page" data-frame="bands">
+  <section class="ui-band">…</section>
+  <section class="ui-band ui-band--subtle">…</section>
+</main>
+
+<!-- 왼쪽 탐색이 있는 문서 사이트 -->
+<header class="ui-top-nav ui-top-nav--full">…</header>
+<div class="ui-page-shell">
+  <nav class="ui-page-shell__nav" aria-label="문서 탐색"><div class="ui-sidebar">…</div></nav>
+  <main class="ui-page" data-frame="read">…</main>
+</div>
+```
+
+`Section`:
+
+```html
+<section class="ui-section" aria-labelledby="s-open">
+  <div class="ui-section__header">
+    <div class="ui-section__heading">
+      <p class="ui-section__eyebrow">이번 주</p>
+      <div class="ui-section__titleline">
+        <h2 class="ui-section__title" id="s-open">열린 항목</h2>
+        <span class="ui-section__count">3</span>
+      </div>
+      <p class="ui-section__desc">아직 끝나지 않은 일을 보여 줍니다.</p>
+    </div>
+    <div class="ui-section__actions">
+      <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">항목 추가</button>
+    </div>
+  </div>
+  …내용…
+</section>
+```
+
+- `class="ui-root"`를 앱 바깥 요소에 단다. `data-theme`은 `light`·`dark`이고, 없으면 시스템 설정을 따른다.
+- `data-density`는 `compact` · `regular` · `spacious`다. 사이트 하나에 밀도 하나다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
+- 견본 테마(`ink`(먹) · `forest`(숲) · `plum`(자두))를 쓰려면 `armatura.css` 뒤에 `https://yjun1806.github.io/armatura/themes/<id>.css`를 더 불러온다([테마](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/themes.md)).
+- 이 부품만 담은 최소 묶음은 저장소에서 `python3 scripts/build_dist.py --pick DataTable -o <폴더>`로 만든다. 이 부품이 쓰는 CSS 조각: `00-base.css`, `badge.css`, `bottom-sheet.css`, `button.css`, `check.css`, `context-menu.css`, `datatable.css`, `dialog.css`, `drawer.css`, `empty.css`, `field.css`, `icon.css`, `menu.css`, `mobile-nav.css`, `pagination.css`, `select.css`, `skeleton.css`, `table.css`, `tabs.css`, `tag.css`, `zz-reduced-motion.css`. 전용 스크립트: `01-icons.js`, `bottom-sheet.js`, `datatable.js`, `menu.js`, `select.js`, `tabs.js`. 아이콘: `caret-down`, `caret-left`, `caret-right`, `check`, `columns`, `dots-three-vertical`, `export`, `magnifying-glass`, `trash`, `tray`, `x`.
+- 토큰은 CSS 변수로 읽는다: 토큰 이름 앞에 `--`를 붙여 `var(--space-16)`·`var(--border)`·`var(--text-2)`처럼 쓴다. 아래 역할 토큰 밖의 이름(`control-md` 같은 원시 크기, 색)의 값과 쓰임은 [토큰](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/tokens.md)에서 가는 기초 쪽 짝 문서의 토큰 표에 있다.
+- 화면을 조립하는 간격·여백·높이·글자는 밀도 역할 토큰 28개다: `gap-tight` · `gap-item` · `gap-group` · `gap-block` · `gap-section` · `gap-aside` · `page-pad-top` · `page-pad-bottom` · `page-gutter` · `band-pad` · `pad-box-block` · `pad-box-inline` · `pad-row-block` · `control-h` · `control-icon` · `control-h-row` · `row-h` · `copy-body` · `copy-prose` · `copy-lead` · `copy-cell` · `copy-card` · `heading-page` · `heading-section` · `heading-card` · `heading-prose-2` · `heading-prose-3` · `read-max`. 원시 간격(`space-*`)은 부품 안쪽 고정 치수에만 쓴다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
+- 배치 분류 부품: [Accordion](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Accordion.md), [AppShell](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AppShell.md), [AspectRatio](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AspectRatio.md), [Card](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Card.md), [Cluster](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Cluster.md), [Container](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Container.md), [Divider](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Divider.md), [FormLayout](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/FormLayout.md), [Frame](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Frame.md), [Grid](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Grid.md), [Lines](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Lines.md), [Link](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Link.md), [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md), [ScrollArea](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/ScrollArea.md), [Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md), [Stack](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Stack.md), [Table](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Table.md), [Tabs](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Tabs.md). 가로 줄은 `ui-cluster`, 세로 쌓기는 `ui-stack`, 칸 나누기는 `ui-grid`이고, 클래스와 변형은 각 짝 문서에 있다.
+- 아이콘(`<i class="ui-icon" data-icon="<이름>"></i>`)은 `armatura.js`가 svg 로 바꾼다. 스크립트를 빼면 아이콘이 비어 보인다. 쓸 수 있는 이름 117개: `archive` · `arrow-clockwise` · `arrow-counter-clockwise` · `arrow-down` · `arrow-left` · `arrow-right` · `arrow-u-up-left` · `arrow-u-up-right` · `arrow-up` · `article` · `bell` · `bounding-box` · `brackets-curly` · `calendar-blank` · `calendar-plus` · `calendar-x` · `cards` · `caret-down` · `caret-left` · `caret-right` · `caret-up` · `chart-bar` · `chat-circle` · `chat-text` · `check` · `check-circle` · `check-square` · `clock` · `clock-counter-clockwise` · `columns` · `compass` · `copy` · `corners-in` · `cube` · `cursor-click` · `dots-three` · `dots-three-vertical` · `download-simple` · `export` · `eye` · `eye-slash` · `file` · `file-text` · `folder` · `folder-open` · `funnel` · `gear` · `git-pull-request` · `globe-hemisphere-east` · `globe-simple` · `heart` · `house` · `image` · `info` · `layout` · `link-simple` · `list` · `list-bullets` · `lock-simple` · `magnifying-glass` · `magnifying-glass-minus` · `magnifying-glass-plus` · `map-pin` · `minus` · `moon` · `palette` · `paperclip` · `pause` · `pencil-simple` · `person-arms-spread` · `play` · `plus` · `puzzle-piece` · `question` · `quotes` · `receipt` · `rocket-launch` · `ruler` · `shapes` · `shield-check` · `shopping-bag` · `shopping-cart` · `sidebar-simple` · `sign-out` · `signpost` · `sort-ascending` · `sparkle` · `squares-four` · `stack` · `star` · `storefront` · `sun` · `swatches` · `table` · `text-aa` · `text-align-center` · `text-align-left` · `text-align-right` · `text-b` · `text-italic` · `text-underline` · `textbox` · `timer` · `trash` · `tray` · `truck` · `upload-simple` · `user` · `user-circle` · `users` · `wallet` · `warning` · `warning-circle` · `wave-sine` · `wifi-slash` · `x` · `x-circle`.
+
+## 언제 쓰나
+
+- 행이 20개를 넘거나, 사용자가 찾고·고르고·한꺼번에 처리해야 할 때 쓴다.
+- **클라이언트 모드(기본)**는 행이 수천 개 안쪽일 때, **서버 모드**(`data-mode="server"`)는 수천 개를 넘거나 서버가 정렬·검색을 맡을 때 쓴다.
+
+### 쓰지 않을 때
+
+- 읽기만 하는 짧은 표는 `Table`로 충분하다.
+
+## 마크업
+
+```html
+<div class="ui-datatable" data-ui="datatable" data-size="20">
+  <div class="ui-datatable__head">
+    <div class="ui-datatable__toolbar">
+      <div class="ui-input-wrap ui-datatable__search">…<input class="ui-input ui-input--sm" type="search" data-dt="search"></div>
+      <div class="ui-datatable__filters"><button class="ui-tag ui-tag--filter" aria-pressed="false"
+        data-dt-filter data-col="role" data-value="관리자">관리자</button></div>
+      <div class="ui-datatable__tools">열 Menu(<code>data-dt-columns</code>) · 행 높이 분할 단추 · 주 동작</div>
+    </div>
+    <div class="ui-datatable__bulk">
+      <span class="ui-datatable__count"><span data-dt="count">0</span>개 선택됨</span>
+      <button data-action="export">내보내기</button> <button data-dt="clear">선택 해제</button>
+    </div>
+  </div>
+  <div class="ui-table-wrap ui-table-wrap--scroll"><table class="ui-table">
+    <thead>… <th data-col="name" data-type="text" aria-sort="none">…</th></thead>
+    <tbody><tr data-key="u1"><td data-col="name" data-value="김하늘">…</td></tr></tbody>
+  </table></div>
+  <div class="ui-datatable__foot">
+    <span data-dt="range"></span> <select data-dt="size">…</select> <nav class="ui-pagination" data-dt="pagination"></nav>
+  </div>
+  <div class="ui-sr-only" role="status" aria-live="polite" data-dt="live"></div>
+</div>
+```
+
+- 행은 `tr[data-key]`, 열 칸은 `data-col`. 정렬값은 `data-value`(없으면 글자)이고, 열 머리의 `data-type`(`text`·`number`·`date`)으로 비교 방식을 정한다. 숫자·날짜는 숫자로, 글자는 `localeCompare('ko')`로 비교한다.
+- 열 폭: 숫자·날짜 열(`data-type="number"`·`"date"`) 칸에는 스크립트가 `ui-table__nowrap`을 달아 「12-07 / 20:56」처럼 감기지 않고 내용 폭이다(`Table` 「남는 폭을 가질 열은 하나다」). 글 열이 둘 이상이면 이름 열 머리에 `ui-table__primary`를 달고, 역할처럼 띄어쓰기가 있는 짧은 값(「보기 전용」) 칸에는 `ui-table__nowrap`을 단다. 남는 폭을 가질 열이 있는 표는 거르기·탭으로 행이 바뀌어도 짧은 열이 한 번 넓어진 폭 아래로 줄지 않는다(창 폭이 바뀌면 다시 잰다). 펼친 하위 표의 첫 칸 글자는 부모 이름 칸의 글자(썸네일 뒤)에 맞춘다.
+- 열 보이기 메뉴 항목은 `role="menuitemcheckbox"`와 `data-value="<열 이름>"`이다. 행 높이는 `ui-tabs--segmented` 탭에 `data-rows`를 단다. 값은 `single`·`default`·`comfortable`이고, 라벨은 「한 줄 · 기본 · 넉넉」이다. 세 탭은 사이트 밀도와 상관없이 모두 둔다. `single`은 표에 `ui-table--compact`(행 33px)와 `ui-table--single`을 건다. `ui-table--single`은 보조 줄(`ui-table__sub`)을 화면에서만 숨겨 모든 행을 한 줄로 만든다. 화면 낭독기는 보조 줄을 그대로 읽는다. 스크립트는 숨긴 글을 그 칸의 `title`로도 옮긴다. 600px 미만에서 쌓인 표는 보조 줄을 숨기지 않는다(손가락 화면에는 `title`을 볼 방법이 없다). 다른 탭으로 돌아오면 원래 `title`로 되돌린다. 보조 줄의 내용은 행을 열면 나오는 상세에도 둔다. `comfortable`은 `ui-table--comfortable`을 건다. `default`는 변형 없이 사이트 밀도를 따른다. 600px 미만에서 표가 카드처럼 쌓이면 세 값 모두 행 높이가 같다. 2026-12-07 전에 쓰던 `data-density`(값 `compact`·`default`·`comfortable`)도 당분간 읽는다. 스크립트가 시작할 때 이 속성을 `data-rows`로 바꿔 쓰고 지운다. 값 `compact`는 `single`로 바꾼다. 탭 단추에 `data-density`가 남으면 밀도 선택자(`[data-density]`)가 그 단추에 걸리므로, 마크업도 `data-rows`로 고친다. 모르는 값을 적으면 콘솔에 경고를 남긴다.
+- 펼침 행은 `tr.ui-table__detail[data-detail-for="<key>"]`, 열 수 있는 행은 `data-href`나 `data-open`(또는 감싸개에 `data-row-open`)이다.
+
+## 예시 묶음
+
+`preview.html`의 예시 묶음(`data-example`) 코드 그대로다. 하나만 보려면 `https://yjun1806.github.io/armatura/components/DataTable/preview.html?example=<이름>`을 연다.
+
+### 클라이언트 모드
+
+머리를 눌러 정렬하고, 검색·필터·체크·열 보이기·행 높이·쪽 넘기기를 모두 눌러 볼 수 있다. 행을 누르면 아래 칸에 이벤트가 찍힌다
+
+```html
+<section class="ui-stack ui-stack--12">
+  <div class="ui-datatable" id="dt-client" data-ui="datatable" data-size="10" data-row-open>
+    <div class="ui-datatable__head">
+      <div class="ui-datatable__toolbar">
+        <div class="ui-input-wrap ui-datatable__search">
+          <i class="ui-icon" data-icon="magnifying-glass"></i>
+          <input class="ui-input ui-input--sm" type="search" data-dt="search" placeholder="이름·이메일로 찾기" aria-label="팀원 검색">
+        </div>
+        <div class="ui-datatable__filters" role="group" aria-label="역할로 거르기">
+          <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false" data-dt-filter data-col="role" data-value="관리자">관리자</button>
+          <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false" data-dt-filter data-col="role" data-value="편집자">편집자</button>
+          <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false" data-dt-filter data-col="role" data-value="보기 전용">보기 전용</button>
+        </div>
+        <div class="ui-datatable__tools">
+          <div class="ui-menu-anchor">
+            <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-ui="menu" data-dt-columns aria-controls="dt-cols"><i class="ui-icon" data-icon="columns"></i>열</button>
+            <div class="ui-menu ui-menu--end" id="dt-cols" popover>
+              <div class="ui-menu__label" role="presentation">보이는 열</div>
+              <button type="button" class="ui-menu__item" role="menuitemcheckbox" aria-checked="true" data-value="role"><span class="ui-menu__check"><i class="ui-icon" data-icon="check"></i></span><span class="ui-menu__text">역할</span></button>
+              <button type="button" class="ui-menu__item" role="menuitemcheckbox" aria-checked="true" data-value="status"><span class="ui-menu__check"><i class="ui-icon" data-icon="check"></i></span><span class="ui-menu__text">상태</span></button>
+              <button type="button" class="ui-menu__item" role="menuitemcheckbox" aria-checked="true" data-value="seen"><span class="ui-menu__check"><i class="ui-icon" data-icon="check"></i></span><span class="ui-menu__text">마지막 접속</span></button>
+              <button type="button" class="ui-menu__item" role="menuitemcheckbox" aria-checked="true" data-value="projects"><span class="ui-menu__check"><i class="ui-icon" data-icon="check"></i></span><span class="ui-menu__text">프로젝트</span></button>
+            </div>
+          </div>
+          <div class="ui-tabs ui-tabs--segmented" data-ui="tabs">
+            <div class="ui-tabs__list" role="tablist" aria-label="행 높이">
+              <button type="button" class="ui-tabs__tab" role="tab" aria-selected="false" tabindex="-1" data-rows="single">한 줄</button>
+              <button type="button" class="ui-tabs__tab" role="tab" aria-selected="true" data-rows="default">기본</button>
+              <button type="button" class="ui-tabs__tab" role="tab" aria-selected="false" tabindex="-1" data-rows="comfortable">넉넉</button>
+            </div>
+          </div>
+          <button type="button" class="ui-btn ui-btn--primary ui-btn--sm" id="dt-invite">팀원 초대</button>
+        </div>
+      </div>
+      <div class="ui-datatable__bulk" role="group" aria-label="선택한 팀원 일괄 동작">
+        <span class="ui-datatable__count"><span data-dt="count">0</span>개 선택됨</span>
+        <div class="ui-datatable__bulk-actions">
+          <button type="button" class="ui-btn ui-btn--text ui-btn--sm" data-action="export">내보내기</button>
+          <button type="button" class="ui-btn ui-btn--text ui-btn--sm" data-action="role">역할 바꾸기</button>
+          <button type="button" class="ui-btn ui-btn--text ui-btn--sm" data-action="remove">삭제</button>
+        </div>
+        <button type="button" class="ui-btn ui-btn--text ui-btn--sm ui-datatable__bulk-end" data-dt="clear">선택 해제</button>
+      </div>
+    </div>
+    <div class="ui-table-wrap ui-table-wrap--scroll" style="--_max:520px">
+      <table class="ui-table">
+        <caption class="ui-sr-only">팀원 목록</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="ui-table__select">
+              <label class="ui-check">
+                <input type="checkbox" aria-label="이 쪽 전체 선택">
+                <span class="ui-check__box">
+                  <svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </span>
+              </label>
+            </th>
+            <th scope="col" style="width:40px"><span class="ui-sr-only">자세히</span></th>
+            <th scope="col" class="ui-table__primary" data-col="name" data-type="text" aria-sort="none">
+              <button type="button" class="ui-table__sort">
+                이름
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline class="ui-table__sort-up" points="7 9 12 4 17 9"/><polyline class="ui-table__sort-down" points="7 15 12 20 17 15"/></svg>
+              </button>
+            </th>
+            <th scope="col" data-col="role" data-type="text" aria-sort="none">
+              <button type="button" class="ui-table__sort">
+                역할
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline class="ui-table__sort-up" points="7 9 12 4 17 9"/><polyline class="ui-table__sort-down" points="7 15 12 20 17 15"/></svg>
+              </button>
+            </th>
+            <th scope="col" data-col="status" data-type="text" aria-sort="none">
+              <button type="button" class="ui-table__sort">
+                상태
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline class="ui-table__sort-up" points="7 9 12 4 17 9"/><polyline class="ui-table__sort-down" points="7 15 12 20 17 15"/></svg>
+              </button>
+            </th>
+            <th scope="col" data-col="seen" data-type="date" aria-sort="none">
+              <button type="button" class="ui-table__sort">
+                마지막 접속
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline class="ui-table__sort-up" points="7 9 12 4 17 9"/><polyline class="ui-table__sort-down" points="7 15 12 20 17 15"/></svg>
+              </button>
+            </th>
+            <th scope="col" class="ui-table__num" data-col="projects" data-type="number" aria-sort="none">
+              <button type="button" class="ui-table__sort">
+                프로젝트
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline class="ui-table__sort-up" points="7 9 12 4 17 9"/><polyline class="ui-table__sort-down" points="7 15 12 20 17 15"/></svg>
+              </button>
+            </th>
+            <th scope="col" class="ui-table__actions"><span class="ui-sr-only">동작</span></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="ui-datatable__foot">
+      <span class="ui-datatable__range" data-dt="range"></span>
+      <div class="ui-datatable__foot-end">
+        <label class="ui-datatable__size">
+          쪽당
+          <span class="ui-select-wrap">
+            <select class="ui-select ui-select--sm" data-dt="size" aria-label="쪽당 개수">
+              <option value="10">10개</option>
+              <option value="20">20개</option>
+              <option value="50">50개</option>
+            </select>
+            <i class="ui-icon" data-icon="caret-down"></i>
+          </span>
+        </label>
+        <nav class="ui-pagination" data-dt="pagination" aria-label="쪽 넘김"></nav>
+      </div>
+    </div>
+    <div class="ui-sr-only" role="status" aria-live="polite" data-dt="live"></div>
+  </div>
+  <script>
+    (() => {
+      /* 고정 데이터(난수 없음) — 이름, 메일 아이디 */
+      const PEOPLE = "김하늘 haneul.kim|박서준 seojun.park|이도윤 doyun.lee|최유진 yujin.choi|정민재 minjae.jung|강서연 seoyeon.kang|조현우 hyunwoo.cho|윤지아 jia.yoon|장예준 yejun.jang|임수빈 subin.lim|한지호 jiho.han|오채원 chaewon.oh|서민준 minjun.seo|신하은 haeun.shin|권태양 taeyang.kwon|황소율 soyul.hwang|안주원 juwon.ahn|송다인 dain.song|류시우 siwoo.ryu|전아린 arin.jeon|홍지훈 jihoon.hong|문서아 seoa.moon|양준혁 junhyeok.yang|배나윤 nayoon.bae|백도현 dohyun.baek|허은서 eunseo.heo|남건우 geonwoo.nam|심하린 harin.sim|노지안 jian.no|하준서 junseo.ha|곽수아 sua.kwak|성민석 minseok.seong|차예린 yerin.cha|주태오 taeo.joo|우서진 seojin.woo|구하윤 hayoon.koo|민재희 jaehee.min".split("|");
+      const ROLES = ["관리자", "편집자", "보기 전용"];
+      const BASE = Date.UTC(2026, 9, 17, 7, 46); /* 10-17 16:46 (KST) */
+      const S = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+      function build() {
+        return PEOPLE.map((s, i) => {
+          const p = s.split(" ");
+          const status = i % 7 === 3 ? "초대 대기" : i % 11 === 5 ? "정지" : "활성";
+          const ts = status === "초대 대기" ? 0 : BASE - ((i * i * 37 + i * 911) % 20000) * 60000;
+          return { key: `u${i + 1}`, name: p[0], email: `${p[1]}@example.com`, role: ROLES[(i * 7 + 1) % 5 % 3], status, ts, projects: status === "초대 대기" ? 0 : (i * 5 + 3) % 19 };
+        });
+      }
+      function two(n) { return n < 10 ? `0${n}` : String(n); }
+      function when(ts) {
+        if (!ts) return "—";
+        const d = new Date(ts + 9 * 3600000);
+        return `${two(d.getUTCMonth() + 1)}-${two(d.getUTCDate())} ${two(d.getUTCHours())}:${two(d.getUTCMinutes())}`;
+      }
+      const BADGE = { "활성": "success", "초대 대기": "warning", "정지": "danger" };
+      function check(label) {
+        return `<label class="ui-check"><input type="checkbox" aria-label="${label} 선택"><span class="ui-check__box"><svg class="ui-check__tick" ${S}><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" ${S}><line x1="5" y1="12" x2="19" y2="12"/></svg></span></label>`;
+      }
+      function fullRow(p) {
+        const id = `m-${p.key}`;
+        return `<tr data-key="${p.key}"><td class="ui-table__select">${check(p.name)}</td><td><button type="button" class="ui-table__expand" aria-expanded="false" aria-controls="d-${p.key}" aria-label="${p.name} 자세히 보기"><i class="ui-icon" data-icon="caret-right"></i></button></td><td data-col="name" data-value="${p.name}"><span class="ui-table__primary">${p.name}</span><span class="ui-table__sub">${p.email}</span></td><td class="ui-table__nowrap" data-col="role" data-value="${p.role}"><span class="ui-tag">${p.role}</span></td><td data-col="status" data-value="${p.status}"><span class="ui-badge ui-badge--${BADGE[p.status]}"><span class="ui-badge__dot"></span>${p.status}</span></td><td data-col="seen" data-value="${p.ts}">${p.ts ? `<time datetime="${new Date(p.ts).toISOString()}">${when(p.ts)}</time>` : when(p.ts)}</td><td class="ui-table__num" data-col="projects" data-value="${p.projects}">${p.projects}</td><td class="ui-table__actions"><div class="ui-menu-anchor"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui="menu" aria-controls="${id}" aria-label="${p.name} 동작"><i class="ui-icon" data-icon="dots-three-vertical"></i></button><div class="ui-menu ui-menu--end" id="${id}" popover><button type="button" class="ui-menu__item" role="menuitem" data-value="edit"><span class="ui-menu__text">역할 바꾸기</span></button><button type="button" class="ui-menu__item" role="menuitem" data-value="resend"><span class="ui-menu__text">초대 다시 보내기</span></button><hr class="ui-menu__sep" role="separator"><button type="button" class="ui-menu__item ui-menu__item--danger" role="menuitem" data-value="remove"><span class="ui-menu__text">팀에서 내보내기</span></button></div></div></td></tr><tr class="ui-table__detail" data-detail-for="${p.key}" id="d-${p.key}"><td colspan="8">${p.name}님은 ${p.projects}개 프로젝트에 참여하고 있습니다. 초대 메일: ${p.email}</td></tr>`;
+      }
+      /* 기록 칸(id 로 찾는다)이 있으면 이벤트를 찍는다. 제품 코드에서는 이 자리에 화면 동작을 둔다 */
+      function log(id, text) { const out = document.getElementById(id); if (out) out.textContent = text; }
+      const client = document.getElementById("dt-client");
+      let all = build();
+      function load(list) { Armatura.datatable.setRows(client, list.map(fullRow).join("")); }
+      load(all);
+      ["select", "bulk", "open", "sort", "search", "page"].forEach(n => {
+        client.addEventListener(`ui-datatable:${n}`, e => {
+          const d = e.detail || {};
+          const txt = n === "open" ? d.key : JSON.stringify(d.keys || d);
+          log("dt-out", `ui-datatable:${n} ${txt}`);
+        });
+      });
+      client.addEventListener("ui-datatable:bulk", e => {
+        if (e.detail.action !== "remove") return;
+        const gone = {};
+        e.detail.keys.forEach(k => { gone[k] = 1; });
+        all = all.filter(p => !gone[p.key]);
+        Armatura.datatable.clearSelection(client);
+        load(all);
+        log("dt-out", `삭제한 뒤 ${all.length}명 남았습니다.`);
+      });
+      client.addEventListener("ui-menu:select", e => {
+        if (e.target.hasAttribute("data-dt-columns")) return;
+        const tr = e.target.closest("tr");
+        log("dt-out", `행 동작 ${e.detail.value} — ${tr ? tr.getAttribute("data-key") : ""}`);
+      });
+      document.getElementById("dt-invite").addEventListener("click", () => { log("dt-out", "팀원 초대 단추를 눌렀습니다."); });
+    })();
+  </script>
+</section>
+```
+
+### 서버 모드
+
+정렬·검색·쪽 이동을 표가 직접 하지 않고 이벤트만 낸다. 이 시연은 이벤트마다 600ms 스켈레톤을 보이고 결과를 넣는다
+
+```html
+<section class="ui-stack ui-stack--12">
+  <div class="ui-datatable" id="dt-server" data-ui="datatable" data-mode="server" data-size="5" data-total="37">
+    <div class="ui-datatable__head">
+      <div class="ui-datatable__toolbar">
+        <div class="ui-input-wrap ui-datatable__search">
+          <i class="ui-icon" data-icon="magnifying-glass"></i>
+          <input class="ui-input ui-input--sm" type="search" data-dt="search" placeholder="이름·이메일로 찾기" aria-label="팀원 검색(서버)">
+        </div>
+      </div>
+      <div class="ui-datatable__bulk" role="group" aria-label="선택한 팀원 일괄 동작">
+        <span class="ui-datatable__count"><span data-dt="count">0</span>개 선택됨</span>
+        <div class="ui-datatable__bulk-actions">
+          <button type="button" class="ui-btn ui-btn--text ui-btn--sm" data-action="export">내보내기</button>
+        </div>
+        <button type="button" class="ui-btn ui-btn--text ui-btn--sm ui-datatable__bulk-end" data-dt="clear">선택 해제</button>
+      </div>
+    </div>
+    <div class="ui-table-wrap ui-table-wrap--scroll">
+      <table class="ui-table">
+        <caption class="ui-sr-only">팀원 목록(서버)</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="ui-table__select">
+              <label class="ui-check">
+                <input type="checkbox" aria-label="이 쪽 전체 선택">
+                <span class="ui-check__box">
+                  <svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </span>
+              </label>
+            </th>
+            <th scope="col" class="ui-table__primary" data-col="name" aria-sort="none">
+              <button type="button" class="ui-table__sort">
+                이름
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline class="ui-table__sort-up" points="7 9 12 4 17 9"/><polyline class="ui-table__sort-down" points="7 15 12 20 17 15"/></svg>
+              </button>
+            </th>
+            <th scope="col" data-col="role">역할</th>
+            <th scope="col" class="ui-table__num" data-col="projects" aria-sort="none">
+              <button type="button" class="ui-table__sort">
+                프로젝트
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline class="ui-table__sort-up" points="7 9 12 4 17 9"/><polyline class="ui-table__sort-down" points="7 15 12 20 17 15"/></svg>
+              </button>
+            </th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="ui-datatable__foot">
+      <span class="ui-datatable__range" data-dt="range"></span>
+      <div class="ui-datatable__foot-end">
+        <label class="ui-datatable__size">
+          쪽당
+          <span class="ui-select-wrap">
+            <select class="ui-select ui-select--sm" data-dt="size" aria-label="쪽당 개수">
+              <option value="5">5개</option>
+              <option value="10">10개</option>
+            </select>
+            <i class="ui-icon" data-icon="caret-down"></i>
+          </span>
+        </label>
+        <nav class="ui-pagination" data-dt="pagination" aria-label="쪽 넘김"></nav>
+      </div>
+    </div>
+    <div class="ui-sr-only" role="status" aria-live="polite" data-dt="live"></div>
+  </div>
+  <script>
+    (() => {
+      /* 고정 데이터(난수 없음) — 이름, 메일 아이디 */
+      const PEOPLE = "김하늘 haneul.kim|박서준 seojun.park|이도윤 doyun.lee|최유진 yujin.choi|정민재 minjae.jung|강서연 seoyeon.kang|조현우 hyunwoo.cho|윤지아 jia.yoon|장예준 yejun.jang|임수빈 subin.lim|한지호 jiho.han|오채원 chaewon.oh|서민준 minjun.seo|신하은 haeun.shin|권태양 taeyang.kwon|황소율 soyul.hwang|안주원 juwon.ahn|송다인 dain.song|류시우 siwoo.ryu|전아린 arin.jeon|홍지훈 jihoon.hong|문서아 seoa.moon|양준혁 junhyeok.yang|배나윤 nayoon.bae|백도현 dohyun.baek|허은서 eunseo.heo|남건우 geonwoo.nam|심하린 harin.sim|노지안 jian.no|하준서 junseo.ha|곽수아 sua.kwak|성민석 minseok.seong|차예린 yerin.cha|주태오 taeo.joo|우서진 seojin.woo|구하윤 hayoon.koo|민재희 jaehee.min".split("|");
+      const ROLES = ["관리자", "편집자", "보기 전용"];
+      const BASE = Date.UTC(2026, 9, 17, 7, 46); /* 10-17 16:46 (KST) */
+      const S = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+      function build() {
+        return PEOPLE.map((s, i) => {
+          const p = s.split(" ");
+          const status = i % 7 === 3 ? "초대 대기" : i % 11 === 5 ? "정지" : "활성";
+          const ts = status === "초대 대기" ? 0 : BASE - ((i * i * 37 + i * 911) % 20000) * 60000;
+          return { key: `u${i + 1}`, name: p[0], email: `${p[1]}@example.com`, role: ROLES[(i * 7 + 1) % 5 % 3], status, ts, projects: status === "초대 대기" ? 0 : (i * 5 + 3) % 19 };
+        });
+      }
+      function two(n) { return n < 10 ? `0${n}` : String(n); }
+      function when(ts) {
+        if (!ts) return "—";
+        const d = new Date(ts + 9 * 3600000);
+        return `${two(d.getUTCMonth() + 1)}-${two(d.getUTCDate())} ${two(d.getUTCHours())}:${two(d.getUTCMinutes())}`;
+      }
+      const BADGE = { "활성": "success", "초대 대기": "warning", "정지": "danger" };
+      function check(label) {
+        return `<label class="ui-check"><input type="checkbox" aria-label="${label} 선택"><span class="ui-check__box"><svg class="ui-check__tick" ${S}><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" ${S}><line x1="5" y1="12" x2="19" y2="12"/></svg></span></label>`;
+      }
+      function serverRow(p) {
+        return `<tr data-key="${p.key}"><td class="ui-table__select">${check(p.name)}</td><td data-col="name"><span class="ui-table__primary">${p.name}</span><span class="ui-table__sub">${p.email}</span></td><td data-col="role"><span class="ui-tag">${p.role}</span></td><td class="ui-table__num" data-col="projects">${p.projects}</td></tr>`;
+      }
+      /* 기록 칸(id 로 찾는다)이 있으면 이벤트를 찍는다. 제품 코드에서는 이 자리에 화면 동작을 둔다 */
+      function log(id, text) { const out = document.getElementById(id); if (out) out.textContent = text; }
+      const server = document.getElementById("dt-server");
+      const all = build();
+      /* 가짜 서버: 정렬·검색·쪽 상태를 들고 있다가 600ms 뒤 결과를 돌려준다 */
+      const q = { key: "", dir: "none", q: "", page: 1, size: 5 };
+      function fetchRows() {
+        Armatura.datatable.setLoading(server, true);
+        log("dt-out-s", `요청 ${JSON.stringify(q)}`);
+        setTimeout(() => {
+          let list = all.filter(p => !q.q || (p.name + p.email).includes(q.q));
+          if (q.key && q.dir !== "none") {
+            const s = q.dir === "asc" ? 1 : -1;
+            list = list.slice().sort((a, b) => {
+              const r = q.key === "name" ? a.name.localeCompare(b.name, "ko") : a.projects - b.projects;
+              return r * s;
+            });
+          }
+          const rows = list.slice((q.page - 1) * q.size, q.page * q.size);
+          Armatura.datatable.setRows(server, rows.map(serverRow).join(""), { total: list.length, page: q.page });
+          log("dt-out-s", `응답 ${rows.length}행 / 전체 ${list.length}건`);
+        }, 600);
+      }
+      server.addEventListener("ui-datatable:sort", e => { q.key = e.detail.key; q.dir = e.detail.dir; q.page = 1; fetchRows(); });
+      server.addEventListener("ui-datatable:search", e => { q.q = e.detail.q; q.page = 1; fetchRows(); });
+      server.addEventListener("ui-datatable:page", e => { q.page = e.detail.page; q.size = e.detail.size; fetchRows(); });
+      fetchRows();
+    })();
+  </script>
+</section>
+```
+
+### 390px 틀
+
+1행은 이름(title)과 상태(end), 2행은 역할 · 마지막 접속(meta)다. 행에 초점을 두고 ↑↓ Home End로 옮기고, Enter로 연다. 한 번 열면 ↑↓이 연 행을 따라 바꾼다
+
+```html
+<section class="ui-stack ui-stack--12">
+  <div class="ui-datatable" id="dt-narrow" data-ui="datatable" data-size="6" data-row-open>
+    <div class="ui-datatable__head">
+      <div class="ui-datatable__toolbar">
+        <div class="ui-input-wrap ui-datatable__search">
+          <i class="ui-icon" data-icon="magnifying-glass"></i>
+          <input class="ui-input ui-input--sm" type="search" data-dt="search" placeholder="이름·이메일로 찾기" aria-label="팀원 검색(좁은 폭)">
+        </div>
+        <div class="ui-datatable__tools">
+          <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm"><i class="ui-icon" data-icon="export"></i>내보내기</button>
+        </div>
+      </div>
+    </div>
+    <div class="ui-table-wrap">
+      <table class="ui-table">
+        <caption class="ui-sr-only">팀원 목록(좁은 폭)</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="ui-table__primary" data-col="name" data-type="text" aria-sort="none">이름</th>
+            <th scope="col" data-col="role" data-type="text">역할</th>
+            <th scope="col" data-col="status" data-type="text" data-narrow="end">상태</th>
+            <th scope="col" data-col="seen" data-type="date">마지막 접속</th>
+            <th scope="col" class="ui-table__num" data-col="projects" data-type="number" data-narrow="hide">프로젝트</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="ui-datatable__foot">
+      <span class="ui-datatable__range" data-dt="range"></span>
+      <nav class="ui-pagination" data-dt="pagination" aria-label="쪽 넘김"></nav>
+    </div>
+    <div class="ui-sr-only" role="status" aria-live="polite" data-dt="live"></div>
+  </div>
+  <script>
+    (() => {
+      /* 고정 데이터(난수 없음) — 이름, 메일 아이디 */
+      const PEOPLE = "김하늘 haneul.kim|박서준 seojun.park|이도윤 doyun.lee|최유진 yujin.choi|정민재 minjae.jung|강서연 seoyeon.kang|조현우 hyunwoo.cho|윤지아 jia.yoon|장예준 yejun.jang|임수빈 subin.lim|한지호 jiho.han|오채원 chaewon.oh|서민준 minjun.seo|신하은 haeun.shin|권태양 taeyang.kwon|황소율 soyul.hwang|안주원 juwon.ahn|송다인 dain.song|류시우 siwoo.ryu|전아린 arin.jeon|홍지훈 jihoon.hong|문서아 seoa.moon|양준혁 junhyeok.yang|배나윤 nayoon.bae|백도현 dohyun.baek|허은서 eunseo.heo|남건우 geonwoo.nam|심하린 harin.sim|노지안 jian.no|하준서 junseo.ha|곽수아 sua.kwak|성민석 minseok.seong|차예린 yerin.cha|주태오 taeo.joo|우서진 seojin.woo|구하윤 hayoon.koo|민재희 jaehee.min".split("|");
+      const ROLES = ["관리자", "편집자", "보기 전용"];
+      const BASE = Date.UTC(2026, 9, 17, 7, 46); /* 10-17 16:46 (KST) */
+      const S = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+      function build() {
+        return PEOPLE.map((s, i) => {
+          const p = s.split(" ");
+          const status = i % 7 === 3 ? "초대 대기" : i % 11 === 5 ? "정지" : "활성";
+          const ts = status === "초대 대기" ? 0 : BASE - ((i * i * 37 + i * 911) % 20000) * 60000;
+          return { key: `u${i + 1}`, name: p[0], email: `${p[1]}@example.com`, role: ROLES[(i * 7 + 1) % 5 % 3], status, ts, projects: status === "초대 대기" ? 0 : (i * 5 + 3) % 19 };
+        });
+      }
+      function two(n) { return n < 10 ? `0${n}` : String(n); }
+      function when(ts) {
+        if (!ts) return "—";
+        const d = new Date(ts + 9 * 3600000);
+        return `${two(d.getUTCMonth() + 1)}-${two(d.getUTCDate())} ${two(d.getUTCHours())}:${two(d.getUTCMinutes())}`;
+      }
+      const BADGE = { "활성": "success", "초대 대기": "warning", "정지": "danger" };
+      function check(label) {
+        return `<label class="ui-check"><input type="checkbox" aria-label="${label} 선택"><span class="ui-check__box"><svg class="ui-check__tick" ${S}><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" ${S}><line x1="5" y1="12" x2="19" y2="12"/></svg></span></label>`;
+      }
+      function narrowRow(p) {
+        return `<tr data-key="${p.key}"><td data-col="name" data-value="${p.name}"><span class="ui-table__primary">${p.name}</span><span class="ui-table__sub">${p.email}</span></td><td class="ui-table__nowrap" data-col="role" data-value="${p.role}">${p.role}</td><td data-col="status" data-value="${p.status}"><span class="ui-badge ui-badge--${BADGE[p.status]}"><span class="ui-badge__dot"></span>${p.status}</span></td><td data-col="seen" data-value="${p.ts}">${p.ts ? `<time datetime="${new Date(p.ts).toISOString()}">${when(p.ts)}</time>` : when(p.ts)}</td><td class="ui-table__num" data-col="projects" data-value="${p.projects}">${p.projects}</td></tr>`;
+      }
+      /* 기록 칸(id 로 찾는다)이 있으면 이벤트를 찍는다. 제품 코드에서는 이 자리에 화면 동작을 둔다 */
+      function log(id, text) { const out = document.getElementById(id); if (out) out.textContent = text; }
+      /* 좁은 폭: 연 행을 setCurrent 로 표시한다. 표시가 있는 동안 ↑↓ 이 연 행을 따라 바꾼다 */
+      const narrow = document.getElementById("dt-narrow");
+      Armatura.datatable.setRows(narrow, build().map(narrowRow).join(""));
+      narrow.addEventListener("ui-datatable:open", e => {
+        Armatura.datatable.setCurrent(narrow, e.detail.key);
+        log("dt-out-n", `연 행: ${e.detail.key}`);
+      });
+    })();
+  </script>
+</section>
+```
+
+### 밀도 세 단계
+
+표 행이 밀도를 따른다(33 · 45 · 55px). 도구 막대의 찾기 칸·거르기 칩·행 높이 탭·단추는 크기 변형 없이도 세 밀도 모두 32px이고, 손가락 화면·600px 미만에서 44px다. 도구 막대 밖의 분할 선택(ui-segmented)은 control-h(32 · 40 · 40)를 따른다. 「한 줄 · 기본 · 넉넉」 탭은 그 탭이 든 표 하나만 바꾼다
+
+```html
+<div class="ui-stack ui-stack--32">
+  <section data-density="compact" aria-label="데이터 표 compact" class="ui-stack ui-stack--8">
+    <div class="ui-segmented" data-ui="segmented" style="justify-self:start" role="radiogroup" aria-label="상태로 보기 (compact)">
+      <span class="ui-segmented__thumb" aria-hidden="true"></span>
+      <label class="ui-segmented__item">
+        <input class="ui-segmented__input" type="radio" name="dt-status-compact" value="모두" checked>
+        <span>모두</span>
+      </label>
+      <label class="ui-segmented__item">
+        <input class="ui-segmented__input" type="radio" name="dt-status-compact" value="활성">
+        <span>활성</span>
+      </label>
+      <label class="ui-segmented__item">
+        <input class="ui-segmented__input" type="radio" name="dt-status-compact" value="초대 대기">
+        <span>초대 대기</span>
+      </label>
+    </div>
+    <div class="ui-datatable" data-ui="datatable">
+      <div class="ui-datatable__head">
+        <div class="ui-datatable__toolbar">
+          <div class="ui-input-wrap ui-datatable__search">
+            <i class="ui-icon" data-icon="magnifying-glass"></i>
+            <input class="ui-input" type="search" data-dt="search" placeholder="이름·이메일로 찾기" aria-label="팀원 검색 (compact)">
+          </div>
+          <div class="ui-datatable__filters" role="group" aria-label="역할로 거르기 (compact)">
+            <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false" data-dt-filter data-col="role" data-value="관리자">관리자</button>
+            <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false" data-dt-filter data-col="role" data-value="편집자">편집자</button>
+          </div>
+          <div class="ui-datatable__tools">
+            <div class="ui-tabs ui-tabs--segmented" data-ui="tabs">
+              <div class="ui-tabs__list" role="tablist" aria-label="행 높이 (compact)">
+                <button type="button" class="ui-tabs__tab" role="tab" aria-selected="false" tabindex="-1" data-rows="single">한 줄</button>
+                <button type="button" class="ui-tabs__tab" role="tab" aria-selected="true" data-rows="default">기본</button>
+                <button type="button" class="ui-tabs__tab" role="tab" aria-selected="false" tabindex="-1" data-rows="comfortable">넉넉</button>
+              </div>
+            </div>
+            <button type="button" class="ui-btn ui-btn--primary">팀원 초대</button>
+          </div>
+        </div>
+      </div>
+      <div class="ui-table-wrap">
+        <table class="ui-table">
+          <caption class="ui-sr-only">팀원 목록 (compact)</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="ui-table__primary" data-narrow="title">이름</th>
+              <th scope="col" data-narrow="meta">역할</th>
+              <th scope="col" data-narrow="meta">상태</th>
+              <th scope="col" class="ui-table__num" data-col="projects" data-narrow="meta">프로젝트</th>
+              <th scope="col" class="ui-table__actions" data-narrow="end"><span class="ui-sr-only">동작</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-key="member-1">
+              <td class="ui-table__primary">김하늘</td>
+              <td class="ui-table__nowrap" data-col="role" data-value="편집자">편집자</td>
+              <td><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>활성</span></td>
+              <td class="ui-table__num">12</td>
+              <td class="ui-table__actions"></td>
+            </tr>
+            <tr data-key="member-2">
+              <td class="ui-table__primary">박서준</td>
+              <td class="ui-table__nowrap" data-col="role" data-value="편집자">편집자</td>
+              <td><span class="ui-badge"><span class="ui-badge__dot"></span>초대 만료</span></td>
+              <td class="ui-table__num">3</td>
+              <td class="ui-table__actions">
+                <button type="button" class="ui-btn ui-btn--secondary">초대 다시 보내기</button>
+              </td>
+            </tr>
+            <tr data-key="member-3">
+              <td class="ui-table__primary">이도윤</td>
+              <td class="ui-table__nowrap" data-col="role" data-value="관리자">관리자</td>
+              <td><span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>초대 대기</span></td>
+              <td class="ui-table__num">7</td>
+              <td class="ui-table__actions"></td>
+            </tr>
+            <tr data-key="member-4">
+              <td><span class="ui-table__primary">정민호</span><span class="ui-table__sub">minho.jung@example.com</span></td>
+              <td class="ui-table__nowrap" data-col="role" data-value="보기 전용">보기 전용</td>
+              <td><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>활성</span></td>
+              <td class="ui-table__num">0</td>
+              <td class="ui-table__actions"></td>
+            </tr>
+            <tr data-key="member-5">
+              <td class="ui-table__primary">최유진</td>
+              <td class="ui-table__nowrap" data-col="role" data-value="편집자">편집자</td>
+              <td><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>활성</span></td>
+              <td class="ui-table__num">5</td>
+              <td class="ui-table__actions"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <section data-density="regular" aria-label="데이터 표 regular" class="ui-stack ui-stack--8">
+    <div class="ui-segmented" data-ui="segmented" style="justify-self:start" role="radiogroup" aria-label="상태로 보기 (regular)">
+      <span class="ui-segmented__thumb" aria-hidden="true"></span>
+      <label class="ui-segmented__item">
+        <input class="ui-segmented__input" type="radio" name="dt-status-regular" value="모두" checked>
+        <span>모두</span>
+      </label>
+      <label class="ui-segmented__item">
+        <input class="ui-segmented__input" type="radio" name="dt-status-regular" value="활성">
+        <span>활성</span>
+      </label>
+      <label class="ui-segmented__item">
+        <input class="ui-segmented__input" type="radio" name="dt-status-regular" value="초대 대기">
+        <span>초대 대기</span>
+      </label>
+    </div>
+    <div class="ui-datatable" data-ui="datatable">
+      <div class="ui-datatable__head">
+        <div class="ui-datatable__toolbar">
+          <div class="ui-input-wrap ui-datatable__search">
+            <i class="ui-icon" data-icon="magnifying-glass"></i>
+            <input class="ui-input" type="search" data-dt="search" placeholder="이름·이메일로 찾기" aria-label="팀원 검색 (regular)">
+          </div>
+          <div class="ui-datatable__filters" role="group" aria-label="역할로 거르기 (regular)">
+            <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false" data-dt-filter data-col="role" data-value="관리자">관리자</button>
+            <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false" data-dt-filter data-col="role" data-value="편집자">편집자</button>
+          </div>
+          <div class="ui-datatable__tools">
+            <div class="ui-tabs ui-tabs--segmented" data-ui="tabs">
+              <div class="ui-tabs__list" role="tablist" aria-label="행 높이 (regular)">
+                <button type="button" class="ui-tabs__tab" role="tab" aria-selected="false" tabindex="-1" data-rows="single">한 줄</button>
+                <button type="button" class="ui-tabs__tab" role="tab" aria-selected="true" data-rows="default">기본</button>
+                <button type="button" class="ui-tabs__tab" role="tab" aria-selected="false" tabindex="-1" data-rows="comfortable">넉넉</button>
+              </div>
+            </div>
+            <button type="button" class="ui-btn ui-btn--primary">팀원 초대</button>
+          </div>
+        </div>
+      </div>
+      <div class="ui-table-wrap">
+        <table class="ui-table">
+          <caption class="ui-sr-only">팀원 목록 (regular)</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="ui-table__primary" data-narrow="title">이름</th>
+              <th scope="col" data-narrow="meta">역할</th>
+              <th scope="col" data-narrow="meta">상태</th>
+              <th scope="col" class="ui-table__num" data-col="projects" data-narrow="meta">프로젝트</th>
+              <th scope="col" class="ui-table__actions" data-narrow="end"><span class="ui-sr-only">동작</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-key="member-6">
+              <td class="ui-table__primary">김하늘</td>
+              <td class="ui-table__nowrap" data-col="role" data-value="편집자">편집자</td>
+              <td><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>활성</span></td>
+              <td class="ui-table__num">12</td>
+              <td class="ui-table__actions"></td>
+            </tr>
+            <tr data-key="member-7">
+              <td class="ui-table__primary">박서준</td>
+              <td class="ui-table__nowrap" data-col="role" data-value="편집자">편집자</td>
+              <td><span class="ui-badge"><span class="ui-badge__dot"></span>초대 만료</span></td>
+              <td class="ui-table__num">3</td>
+              <td class="ui-table__actions">
+                <button type="button" class="ui-btn ui-btn--secondary">초대 다시 보내기</button>
+              </td>
+            </tr>
+            <tr data-key="member-8">
+              <td class="ui-table__primary">이도윤</td>
+              <td class="ui-table__nowrap" data-col="role" data-value="관리자">관리자</td>
+              <td><span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>초대 대기</span></td>
+              <td class="ui-table__num">7</td>
+              <td class="ui-table__actions"></td>
+            </tr>
+            <tr data-key="member-9">
+              <td><span class="ui-table__primary">정민호</span><span class="ui-table__sub">minho.jung@example.com</span></td>
+              <td class="ui-table__nowrap" data-col="role" data-value="보기 전용">보기 전용</td>
+              <td><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>활성</span></td>
+              <td class="ui-table__num">0</td>
+              <td class="ui-table__actions"></td>
+            </tr>
+            <tr data-key="member-10">
+              <td class="ui-table__primary">최유진</td>
+              <td class="ui-table__nowrap" data-col="role" data-value="편집자">편집자</td>
+              <td><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>활성</span></td>
+              <td class="ui-table__num">5</td>
+              <td class="ui-table__actions"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <section data-density="spacious" aria-label="데이터 표 spacious" class="ui-stack ui-stack--8">
+    <div class="ui-segmented" data-ui="segmented" style="justify-self:start" role="radiogroup" aria-label="상태로 보기 (spacious)">
+      <span class="ui-segmented__thumb" aria-hidden="true"></span>
+      <label class="ui-segmented__item">
+        <input class="ui-segmented__input" type="radio" name="dt-status-spacious" value="모두" checked>
+        <span>모두</span>
+      </label>
+      <label class="ui-segmented__item">
+        <input class="ui-segmented__input" type="radio" name="dt-status-spacious" value="활성">
+        <span>활성</span>
+      </label>
+      <label class="ui-segmented__item">
+        <input class="ui-segmented__input" type="radio" name="dt-status-spacious" value="초대 대기">
+        <span>초대 대기</span>
+      </label>
+    </div>
+    <div class="ui-datatable" data-ui="datatable">
+      <div class="ui-datatable__head">
+        <div class="ui-datatable__toolbar">
+          <div class="ui-input-wrap ui-datatable__search">
+            <i class="ui-icon" data-icon="magnifying-glass"></i>
+            <input class="ui-input" type="search" data-dt="search" placeholder="이름·이메일로 찾기" aria-label="팀원 검색 (spacious)">
+          </div>
+          <div class="ui-datatable__filters" role="group" aria-label="역할로 거르기 (spacious)">
+            <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false" data-dt-filter data-col="role" data-value="관리자">관리자</button>
+            <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false" data-dt-filter data-col="role" data-value="편집자">편집자</button>
+          </div>
+          <div class="ui-datatable__tools">
+            <div class="ui-tabs ui-tabs--segmented" data-ui="tabs">
+              <div class="ui-tabs__list" role="tablist" aria-label="행 높이 (spacious)">
+                <button type="button" class="ui-tabs__tab" role="tab" aria-selected="false" tabindex="-1" data-rows="single">한 줄</button>
+                <button type="button" class="ui-tabs__tab" role="tab" aria-selected="true" data-rows="default">기본</button>
+                <button type="button" class="ui-tabs__tab" role="tab" aria-selected="false" tabindex="-1" data-rows="comfortable">넉넉</button>
+              </div>
+            </div>
+            <button type="button" class="ui-btn ui-btn--primary">팀원 초대</button>
+          </div>
+        </div>
+      </div>
+      <div class="ui-table-wrap">
+        <table class="ui-table">
+          <caption class="ui-sr-only">팀원 목록 (spacious)</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="ui-table__primary" data-narrow="title">이름</th>
+              <th scope="col" data-narrow="meta">역할</th>
+              <th scope="col" data-narrow="meta">상태</th>
+              <th scope="col" class="ui-table__num" data-col="projects" data-narrow="meta">프로젝트</th>
+              <th scope="col" class="ui-table__actions" data-narrow="end"><span class="ui-sr-only">동작</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-key="member-11">
+              <td class="ui-table__primary">김하늘</td>
+              <td class="ui-table__nowrap" data-col="role" data-value="편집자">편집자</td>
+              <td><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>활성</span></td>
+              <td class="ui-table__num">12</td>
+              <td class="ui-table__actions"></td>
+            </tr>
+            <tr data-key="member-12">
+              <td class="ui-table__primary">박서준</td>
+              <td class="ui-table__nowrap" data-col="role" data-value="편집자">편집자</td>
+              <td><span class="ui-badge"><span class="ui-badge__dot"></span>초대 만료</span></td>
+              <td class="ui-table__num">3</td>
+              <td class="ui-table__actions">
+                <button type="button" class="ui-btn ui-btn--secondary">초대 다시 보내기</button>
+              </td>
+            </tr>
+            <tr data-key="member-13">
+              <td class="ui-table__primary">이도윤</td>
+              <td class="ui-table__nowrap" data-col="role" data-value="관리자">관리자</td>
+              <td><span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>초대 대기</span></td>
+              <td class="ui-table__num">7</td>
+              <td class="ui-table__actions"></td>
+            </tr>
+            <tr data-key="member-14">
+              <td><span class="ui-table__primary">정민호</span><span class="ui-table__sub">minho.jung@example.com</span></td>
+              <td class="ui-table__nowrap" data-col="role" data-value="보기 전용">보기 전용</td>
+              <td><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>활성</span></td>
+              <td class="ui-table__num">0</td>
+              <td class="ui-table__actions"></td>
+            </tr>
+            <tr data-key="member-15">
+              <td class="ui-table__primary">최유진</td>
+              <td class="ui-table__nowrap" data-col="role" data-value="편집자">편집자</td>
+              <td><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>활성</span></td>
+              <td class="ui-table__num">5</td>
+              <td class="ui-table__actions"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+```
+
+## 소비자가 주는 것
+
+- 행 `data-key`, 열 `data-col`, 표 이름(`caption`), 선택 체크박스의 `aria-label`.
+- 서버 모드: 총 건수와 정렬·검색·쪽 처리, 불러오는 중 표시.
+- 일괄 동작·행 동작의 실제 처리와 확인 대화상자.
+
+## 해야 할 것
+
+- 숫자·날짜 열에는 `data-value`(숫자)를 준다.
+- 빈 결과에는 검색어와 「검색 지우기」를 보인다(스크립트가 그린다).
+
+```html
+<div class="ui-table-wrap"><table class="ui-table">
+  <thead><tr><th>이름</th><th class="ui-table__num">결제 금액</th></tr></thead>
+  <tbody>
+    <tr><td>김하늘</td><td class="ui-table__num" data-value="129000">129,000원</td></tr>
+    <tr><td>이서준</td><td class="ui-table__num" data-value="98000">98,000원</td></tr>
+  </tbody>
+</table></div>
+```
+
+## 하지 말 것
+
+- 일괄 막대를 따로 띄우지 않는다. 선택하면 도구 막대 자리에서 바뀐다.
+- 가상 스크롤과 열 너비 끌기는 이 시스템에 없다. 필요하면 TanStack Table 같은 라이브러리에 `ui-table` 클래스만 입혀 쓴다.
+- 행이 수천 개를 넘는데 클라이언트 모드로 쓰지 않는다.
+
+```html
+<div class="ui-stack ui-stack--8">
+  <div class="ui-cluster ui-cluster--8">
+    <input class="ui-input ui-input--sm" type="search" aria-label="검색">
+    <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">내보내기</button>
+  </div>
+  <div class="ui-cluster ui-cluster--8"><span>2개 선택됨</span><button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">내보내기</button></div>
+</div>
+```
+
+## 좁은 폭
+
+표 감싸개(`ui-table-wrap`) 폭이 600px보다 좁으면 행을 2~3줄 목록 모양으로 쌓는다(기본 `data-narrow-layout="stack"`). 스크립트가 표에 `ui-table--stack`, 감싸개에 `ui-table-wrap--stack`을 달고, 모양은 `Table`의 쌓기 규칙이 그린다. 390px 휴대폰에서는 1행에 이름과 (`data-narrow="end"`를 단) 상태·금액, 2행에 나머지 값이 「 · 」로 이어진다. 가로 스크롤과 고정 열은 이 폭에서 꺼진다.
+
+열마다 자리는 열 머리 `th[data-narrow]`로 고른다. 스크립트가 같은 열의 칸(`td`)에 값을 옮겨 단다. 칸에 직접 단 `data-narrow`가 머리 값보다 먼저다.
+
+| 값 | 자리 | 머리에 값이 없을 때 고르는 열 |
+| --- | --- | --- |
+| `title` | 1행 왼쪽, 남은 폭을 다 쓴다 | 첫 글자 열(`data-col`이 있고 `ui-table__num`이 아닌 열) |
+| `end` | 1행 오른쪽, 한 줄 | 동작 열, `data-col`이 없는 열(펼침) |
+| `meta` | 2행, 「 · 」로 이은 한 줄(`type-body-sm`, `text-2`) | 나머지 열(숫자 열 포함) |
+| `hide` | 숨김 | — |
+
+- 숫자 열(`ui-table__num`)은 기본이 `meta`이고, 스크립트가 머리 글자를 칸의 `data-label`로 붙여 값 앞에 보인다(「프로젝트 3」, 2026-12-07). 머리 없이 1행 끝에 「3」만 남으면 무엇인지 알 수 없었다. 금액처럼 단위가 붙어 혼자 읽히는 숫자를 1행 오른쪽에 두려면 머리에 `data-narrow="end"`를 단다. 이름표를 바꾸려면 머리에 `data-label`을 단다.
+- 비었거나 줄표(—) 하나인 `meta` 칸은 숨는다(`data-empty`). 「·」는 뒤에 보이는 칸이 있을 때만 붙고, 배지·태그가 든 칸 옆에서는 점 대신 `gap-item`만큼 띄운다.
+- 열 머리는 화면에서만 숨고(`sr-only` 방식) 화면 낭독기에는 남는다. 이 폭에서 정렬 단추는 보이지 않는다.
+- 행 여백은 `space-12` `space-16`, 행 최소 높이는 44px다. `[data-collapse]` 칸은 숨는다.
+- 선택 열은 평소 숨고, 일괄 동작 중(`data-bulk="true"`)이거나 바깥 요소(`ui-datatable`)에 `data-narrow-select`를 단 동안만 1행 맨 앞에 나온다. 선택 칸은 행 왼쪽의 44×44px 누를 자리이고 체크 상자(18px)는 그 가운데다. 체크 상자 왼쪽이 글자 시작선(16px)에 온다. 선택 칸이 나온 행은 2행(메타)과 `block` 칸도 1행 제목과 같은 선(선택 칸 뒤)에서 시작한다. 행 왼쪽 여백을 선택 칸이 차지하는 폭(35px)만큼 늘리고 선택 칸을 그만큼 더 왼쪽으로 낸다. 그러지 않으면 한 행의 왼쪽 끝선이 제목과 메타로 갈린다.
+- 쌓인 행 사이 선은 `border-subtle`이다(Table의 쌓기 규칙). 좁은 폭에서 고르기를 쓰는 화면은 「고르기」 단추로 `data-narrow-select`를 켠다.
+- 상태와 금액을 1행에 함께 두려면 상태 열 머리에 `data-narrow="end"`를 단다. 기본값으로는 상태가 2행 meta로 간다.
+- 이전 동작(표를 가로로 밂)이 필요하면 바깥 요소(`ui-datatable`)에 `data-narrow-layout="scroll"`을 단다. 스크립트가 `ui-datatable--scroll`을 달고 쌓기 수식어를 달지 않는다.
+- 도구 줄은 같은 폭에서 검색 칸이 한 줄을 다 쓰고, 도구(`__tools`)는 다음 줄 오른쪽에 붙는다. 검색 글자는 16px라 초점이 가도 휴대폰 화면이 확대되지 않는다.
+- 390px 캡처에서 볼 것: 가로 스크롤 막대가 없는가, 1행 오른쪽 값이 한 줄인가, 2행 첫 값 앞에 「·」가 붙지 않았는가, 행에 초점을 두고 ↑↓로 옮길 때 초점 링이 행 안쪽에 그려지는가.
+
+### 좁은 폭과 넘침
+
+- 펼친 상세 행 안의 하위 표(`tr.ui-table__detail > td > .ui-table`)는 부모 표의 열 폭을 쓴다. 하위 표의 열을 부모의 보이는 열에 끝에서부터 하나씩 맞추고, 남은 앞쪽 부모 열은 하위 표 첫 열로 합친다. 첫 칸 글자는 부모 이름 열 시작선만큼 들여 쓴다. 부모 열 폭이 바뀌면(창 크기, 열 숨김) 다시 맞춘다.
+- `aria-sort`가 달린 머리에 정렬 단추가 없으면 스크립트가 `ui-table__sort` 단추와 위·아래 화살표를 만든다. 정렬 중인 머리는 화살표 하나가 늘 보이고 글자 굵기는 다른 머리와 같다.
+- 바닥 줄은 「건수 요약」과 「쪽당 개수 + 쪽 넘김」 두 덩어리다. 바닥 줄이 560px보다 좁으면 쪽당 개수를 숨기고, 쪽 넘김은 쪽 번호 목록 대신 「3 / 60」 위치와 이전·다음만 한 줄로 보인다.
+- 쪽이 하나뿐이면 쪽 넘김을 숨긴다(`hidden`). 건수 요약은 남는다. 600px 미만 화면에서도 이때는 건수 글자가 보인다.
+
+## 접근성
+
+| 키 | 동작 |
+| --- | --- |
+| Enter · Space | 정렬 머리는 Enter·Space다. 열 수 있는 행은 roving tabindex로 하나만 탭 순서에 든다(`tabindex="0"` 나머지 `-1`). |
+| ↑ · ↓ | 행에 초점이 있을 때 ↑↓는 이전·다음 행 |
+| Home · End | Home·End는 처음·끝 행으로 옮기고 |
+| Enter | Enter는 연다. |
+| 화살표 | 행 안의 입력 칸·단추에서 누른 화살표는 가로채지 않는다. 다시 그린 뒤에도 포커스는 같은 컨트롤에 남는다. |
+| ↑ · ↓ | 표시가 있는 동안 ↑↓로 초점을 옮기면 옮겨 간 행으로 `ui-datatable:open`이 다시 난다. |
+
+이 부품 CSS가 읽는 색 토큰끼리의 쌍 7개를 두 테마에서 쟀다(원본 `scripts/check_contrast.py`와 같은 식). 기준 미달 0쌍. 여유가 가장 적은 쌍은 `text-3` / `bg`(밝음 5.75:1 · 어두움 7.83:1, 기준 4.5:1)이다.
+
+## 행동
+
+| 이벤트(감싸개에서 올라옴) | `detail` |
+| --- | --- |
+| `ui-datatable:select` | `{ keys }` |
+| `ui-datatable:bulk` | `{ action, keys }` |
+| `ui-datatable:open` | `{ key, row, href }`(`data-href`가 있고 취소하지 않으면 이동) |
+| `ui-datatable:sort` · `search` · `page` · `filter` | 서버 모드만. `{ key, dir }` · `{ q }` · `{ page, size }` · `{ filters }` |
+
+- API: `Armatura.datatable.setRows(el, html, { total })`, `setLoading(el, on)`, `getSelection(el)`, `clearSelection(el)`, `setCurrent(el, key)`, `refresh(el)`. 클라이언트 모드에서도 `setRows`는 데이터를 통째로 바꾼다.
+- 서버 모드는 정렬·검색·쪽당 개수가 바뀌면 쪽이 1로 돌아간다고 본다. 기다리는 동안 소비자가 `setLoading(el, true)`를 부르고, 결과를 `setRows`로 넣으면 풀린다.
+- 선택은 쪽을 넘어도 `key`로 유지된다. 머리의 전체 선택은 현재 쪽 기준이고 일부면 `indeterminate`다.
+- 키보드: 정렬 머리는 Enter·Space다. 열 수 있는 행은 roving tabindex로 하나만 탭 순서에 든다(`tabindex="0"`, 나머지 `-1`). 행에 초점이 있을 때 ↑↓는 이전·다음 행, Home·End는 처음·끝 행으로 옮기고, Enter는 연다. 행 안의 입력 칸·단추에서 누른 화살표는 가로채지 않는다. 다시 그린 뒤에도 포커스는 같은 컨트롤에 남는다.
+- 상세를 따라 바꾸기: 열린 행을 `Armatura.datatable.setCurrent(el, key)`로 표시하면 그 행에 `aria-current="true"`가 붙는다. 표시가 있는 동안 ↑↓로 초점을 옮기면 옮겨 간 행으로 `ui-datatable:open`이 다시 난다. 상세를 닫으면 `setCurrent(el, null)`로 지운다. 모달 서랍처럼 닫힌 뒤 다시 뜨면 안 되는 상세는 서랍이 열린 동안만 표시하고 닫을 때 지운다. 표시된 행은 고른 행과 같은 옅은 바탕(`--accent-soft`)에 첫 칸 왼쪽 2px 막대(`--accent`)가 붙는다. 쌓기 모드에서는 행 왼쪽에 같은 막대가 붙는다.
+- 화면 낭독: `aria-live` 영역이 「이메일 오름차순 정렬」「37건 중 3개 선택됨」「검색 결과 4건」을 읽는다.
+
+## 움직임
+
+- 선택이 생기면 도구 막대와 일괄 동작 막대가 글자 바꿈처럼 바뀐다: `duration-quick`, `distance-micro`, `blur-small`, `ease-in-out`.
+- 행은 움직이지 않는다. 정렬·검색·쪽 넘김에 애니메이션이 없다.
+
+## 도구 줄
+
+- 도구 줄(`__toolbar`) 안의 입력·선택 상자·단추·분할 단추는 모두 `control-sm`(32px)이다. 손가락 화면과 600px 미만 화면에서는 도구 줄·일괄 동작 줄·바닥 줄의 컨트롤이 모두 44px다.
+- 600px 미만 화면의 바닥 줄은 건수 글자(`__range`)를 빼고 「이전 · 1 / 7 · 다음」만 가운데 둔다.
+
+## 관련
+
+- 관련 부품(README 글에 나온 차례): [Table](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Table.md)
+- 기초 규칙(이 부품이 읽는 토큰의 쪽): [간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md), [글자](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/type.md), [모서리](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/radius.md), [색](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/color.md), [움직임](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/motion.md), [레이아웃](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/layout.md), [접근성](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/accessibility.md)
+- 원칙: [원칙](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/principles.md) · 문구: [문구](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/content.md) · 패턴: [패턴](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/patterns.md)
+
+## 끝나면 확인할 것
+
+1. 콘솔 오류가 0개인지 본다.
+2. 아이콘 자리가 모두 그려졌는지 본다. 콘솔에서 `document.querySelectorAll('i.ui-icon[data-icon]').length`가 `0`이면 `armatura.js`가 모두 svg 로 바꿨다.
+3. `<html data-theme>`을 `light`와 `dark`로 바꿔 한 번씩 연다. 글자가 바탕에 묻히지 않는지 본다.
+4. 색을 Armatura 토큰(`var(--text)` 같은)으로만 칠했는지 본다. 토큰끼리의 대비는 원본 검사 `scripts/check_contrast.py`(글자 4.5:1, 선·큰 글자 3:1)를 통과한 값이다. 제품이 새 색을 더했으면 그 글자·바탕 쌍을 같은 기준으로 잰다.
+5. 창 폭을 390px로 줄여 연다. 콘솔에서 `document.documentElement.scrollWidth <= innerWidth`가 `true`여야 가로 넘침이 없다. 이 문서의 「좁은 폭」 절대로 배치가 바뀌는지 본다.
+6. 키보드 Tab 으로 조작 요소를 모두 지나가 본다. 포커스 윤곽(2px `focus-ring`)이 보이고, 글자 없는 단추에는 `aria-label`이 있어야 한다.
+7. 간격 규칙을 검사한다. 검사기는 `tokens.json`을 한 폴더 위에서 읽는다:
+
+   ```sh
+   mkdir -p .armatura-check/scripts
+   curl -fsSL -o .armatura-check/scripts/check_spacing.py https://yjun1806.github.io/armatura/scripts/check_spacing.py
+   curl -fsSL -o .armatura-check/tokens.json https://yjun1806.github.io/armatura/tokens.json
+   python3 .armatura-check/scripts/check_spacing.py --root <화면 폴더> --verbose
+   ```
+
+   나온 경고(원시 간격 `padding: 13px`, `data-density` 없음 등)를 고친다.
+8. 위 「접근성」 키 표의 키를 하나씩 눌러 같은 동작이 일어나는지 본다.
+9. 「하지 말 것」 목록을 한 줄씩 결과와 대조한다.
+
+브라우저나 웹을 쓸 수 없어 위 번호 가운데 돌리지 못한 것이 있으면, 그 대신 글로 대조한다. 쓴 `ui-` 클래스가 모두 이 문서나 관련 짝 문서에 나오는지, `style`과 `<style>`의 색·간격이 모두 `var(--…)`인지, 글자 없는 단추에 `aria-label`이 있는지 본다. 돌리지 못한 확인은 결과 보고에 적는다.

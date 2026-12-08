@@ -1,0 +1,180 @@
+# 테마
+
+Armatura 견본 테마. 브랜드 색 열 단계 · 글꼴 · 모서리 · 그림자만 바꾸는 덮어쓰기 CSS 다.
+
+- 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/themes.html>
+- 원천: <https://yjun1806.github.io/armatura/themes/themes.json>, <https://yjun1806.github.io/armatura/themes/README.md>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
+
+## 불러올 파일
+
+공개 주소는 저장소 `main`을 그대로 내보내므로 예고 없이 바뀐다. 시험에는 공개 주소를, 제품에는 내려받은 파일을 쓴다(`curl -fsSLO https://yjun1806.github.io/armatura/dist/armatura.css`, `curl -fsSLO https://yjun1806.github.io/armatura/dist/armatura.js` 또는 `git clone https://github.com/yjun1806/armatura.git`).
+
+| 무엇 | 공개 주소(시험용) | 복사 경로(Armatura 저장소 안) |
+| --- | --- | --- |
+| CSS(토큰 포함) | https://yjun1806.github.io/armatura/dist/armatura.css | `dist/armatura.css` |
+| 스크립트 | https://yjun1806.github.io/armatura/dist/armatura.js | `dist/armatura.js` |
+| 본문 글꼴 Pretendard | https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css | 없음(CDN) |
+| 코드 글꼴 IBM Plex Mono | https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap | 없음(CDN) |
+
+```html
+<!doctype html>
+<html lang="ko" data-theme="light" data-density="regular">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="armatura.css">
+</head>
+<body class="ui-root">
+  <main class="ui-page">
+    <header class="ui-page-header">
+      <div class="ui-page-header__row">
+        <h1 class="ui-page-header__title">쪽 제목</h1>
+        <div class="ui-page-header__actions"><!-- 쪽 동작 단추(있으면) --></div>
+      </div>
+      <p class="ui-page-header__desc">쪽 설명 한 줄</p>
+    </header>
+    <!-- 아래 「마크업」을 여기에 둔다. 절이 여럿이면 Section, 입력 칸 묶음은 FormLayout 으로 묶는다 -->
+  </main>
+  <script src="armatura.js"></script>
+</body>
+</html>
+```
+
+한 쪽 화면은 쪽 틀 `ui-page`(쪽 머리 `ui-page-header`)에 담는다. 쪽 틀과 절의 마크업은 [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md)·[Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md) README 「마크업」 첫 코드 그대로다:
+
+`Page`:
+
+```html
+<!-- 상단 막대 사이트: 한 열 쪽 -->
+<header class="ui-top-nav">…</header>
+<main class="ui-page">
+  <header class="ui-page-header">…</header>
+  …덩어리 또는 절…
+</main>
+
+<!-- 앱 틀 사이트: 본문 안의 쪽. 여백은 앱 틀 본문이 준다 -->
+<main class="ui-app-shell__main">
+  <div class="ui-page" data-frame="read">
+    <header class="ui-page-header">…</header>
+    <div class="ui-page__body">…절…</div>
+    <aside class="ui-page__aside"><nav class="ui-toc ui-toc--sticky" data-ui="toc">…</nav></aside>
+  </div>
+</main>
+
+<!-- 띠 쪽 -->
+<main class="ui-page" data-frame="bands">
+  <section class="ui-band">…</section>
+  <section class="ui-band ui-band--subtle">…</section>
+</main>
+
+<!-- 왼쪽 탐색이 있는 문서 사이트 -->
+<header class="ui-top-nav ui-top-nav--full">…</header>
+<div class="ui-page-shell">
+  <nav class="ui-page-shell__nav" aria-label="문서 탐색"><div class="ui-sidebar">…</div></nav>
+  <main class="ui-page" data-frame="read">…</main>
+</div>
+```
+
+`Section`:
+
+```html
+<section class="ui-section" aria-labelledby="s-open">
+  <div class="ui-section__header">
+    <div class="ui-section__heading">
+      <p class="ui-section__eyebrow">이번 주</p>
+      <div class="ui-section__titleline">
+        <h2 class="ui-section__title" id="s-open">열린 항목</h2>
+        <span class="ui-section__count">3</span>
+      </div>
+      <p class="ui-section__desc">아직 끝나지 않은 일을 보여 줍니다.</p>
+    </div>
+    <div class="ui-section__actions">
+      <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">항목 추가</button>
+    </div>
+  </div>
+  …내용…
+</section>
+```
+
+- `class="ui-root"`를 앱 바깥 요소에 단다. `data-theme`은 `light`·`dark`이고, 없으면 시스템 설정을 따른다.
+- `data-density`는 `compact` · `regular` · `spacious`다. 사이트 하나에 밀도 하나다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
+- 견본 테마(`ink`(먹) · `forest`(숲) · `plum`(자두))를 쓰려면 `armatura.css` 뒤에 `https://yjun1806.github.io/armatura/themes/<id>.css`를 더 불러온다([테마](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/themes.md)).
+- 토큰은 CSS 변수로 읽는다: 토큰 이름 앞에 `--`를 붙여 `var(--space-16)`·`var(--border)`·`var(--text-2)`처럼 쓴다. 아래 역할 토큰 밖의 이름(`control-md` 같은 원시 크기, 색)의 값과 쓰임은 [토큰](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/tokens.md)에서 가는 기초 쪽 짝 문서의 토큰 표에 있다.
+- 화면을 조립하는 간격·여백·높이·글자는 밀도 역할 토큰 28개다: `gap-tight` · `gap-item` · `gap-group` · `gap-block` · `gap-section` · `gap-aside` · `page-pad-top` · `page-pad-bottom` · `page-gutter` · `band-pad` · `pad-box-block` · `pad-box-inline` · `pad-row-block` · `control-h` · `control-icon` · `control-h-row` · `row-h` · `copy-body` · `copy-prose` · `copy-lead` · `copy-cell` · `copy-card` · `heading-page` · `heading-section` · `heading-card` · `heading-prose-2` · `heading-prose-3` · `read-max`. 원시 간격(`space-*`)은 부품 안쪽 고정 치수에만 쓴다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
+- 배치 분류 부품: [Accordion](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Accordion.md), [AppShell](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AppShell.md), [AspectRatio](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AspectRatio.md), [Card](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Card.md), [Cluster](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Cluster.md), [Container](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Container.md), [Divider](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Divider.md), [FormLayout](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/FormLayout.md), [Frame](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Frame.md), [Grid](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Grid.md), [Lines](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Lines.md), [Link](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Link.md), [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md), [ScrollArea](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/ScrollArea.md), [Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md), [Stack](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Stack.md), [Table](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Table.md), [Tabs](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Tabs.md). 가로 줄은 `ui-cluster`, 세로 쌓기는 `ui-stack`, 칸 나누기는 `ui-grid`이고, 클래스와 변형은 각 짝 문서에 있다.
+- 아이콘(`<i class="ui-icon" data-icon="<이름>"></i>`)은 `armatura.js`가 svg 로 바꾼다. 스크립트를 빼면 아이콘이 비어 보인다. 쓸 수 있는 이름 117개: `archive` · `arrow-clockwise` · `arrow-counter-clockwise` · `arrow-down` · `arrow-left` · `arrow-right` · `arrow-u-up-left` · `arrow-u-up-right` · `arrow-up` · `article` · `bell` · `bounding-box` · `brackets-curly` · `calendar-blank` · `calendar-plus` · `calendar-x` · `cards` · `caret-down` · `caret-left` · `caret-right` · `caret-up` · `chart-bar` · `chat-circle` · `chat-text` · `check` · `check-circle` · `check-square` · `clock` · `clock-counter-clockwise` · `columns` · `compass` · `copy` · `corners-in` · `cube` · `cursor-click` · `dots-three` · `dots-three-vertical` · `download-simple` · `export` · `eye` · `eye-slash` · `file` · `file-text` · `folder` · `folder-open` · `funnel` · `gear` · `git-pull-request` · `globe-hemisphere-east` · `globe-simple` · `heart` · `house` · `image` · `info` · `layout` · `link-simple` · `list` · `list-bullets` · `lock-simple` · `magnifying-glass` · `magnifying-glass-minus` · `magnifying-glass-plus` · `map-pin` · `minus` · `moon` · `palette` · `paperclip` · `pause` · `pencil-simple` · `person-arms-spread` · `play` · `plus` · `puzzle-piece` · `question` · `quotes` · `receipt` · `rocket-launch` · `ruler` · `shapes` · `shield-check` · `shopping-bag` · `shopping-cart` · `sidebar-simple` · `sign-out` · `signpost` · `sort-ascending` · `sparkle` · `squares-four` · `stack` · `star` · `storefront` · `sun` · `swatches` · `table` · `text-aa` · `text-align-center` · `text-align-left` · `text-align-right` · `text-b` · `text-italic` · `text-underline` · `textbox` · `timer` · `trash` · `tray` · `truck` · `upload-simple` · `user` · `user-circle` · `users` · `wallet` · `warning` · `warning-circle` · `wave-sine` · `wifi-slash` · `x` · `x-circle`.
+
+## 견본 테마
+
+| id | 이름 | 무엇 | CSS(`armatura.css` 뒤에 불러온다) |
+| --- | --- | --- | --- |
+| `ink` | 먹 | 남색 키 컬러에 명조 제목, 각진 모서리, 얕고 또렷한 그림자다. 글을 오래 읽는 문서·잡지 화면에 맞춘다. | https://yjun1806.github.io/armatura/themes/ink.css |
+| `forest` | 숲 | 초록 키 컬러에 IBM Plex Sans KR, 둥근 모서리, 넓게 퍼지는 그림자다. 손님이 보는 상점·예약 화면에 맞춘다. | https://yjun1806.github.io/armatura/themes/forest.css |
+| `plum` | 자두 | 자주 키 컬러에 운영체제 글꼴, 조금 좁힌 모서리, 그림자 대신 1px 고리다. 글꼴을 내려받지 않는 업무 도구에 맞춘다. | https://yjun1806.github.io/armatura/themes/plum.css |
+
+테마 글꼴은 그 테마 CSS 앞에 따로 불러온다:
+
+- `ink`: https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600;700&display=swap
+- `forest`: https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap
+
+## `themes/README.md`
+
+토큰의 값 네 묶음만 바꾼 덮어쓰기 CSS 세 벌이다. 바꾸는 값은 브랜드 색 열 단계(`brand-50`~`900`)·글꼴(`font-sans`·`font-display`·`font-mono`)·모서리(`radius-xs`~`xl`)·그림자(`shadow-xs`~`lg`)다. 의미 토큰(`bg`·`text`·`accent`·`key` …)의 이름과 별칭, 상태 색, 간격, 밀도는 그대로라 부품 CSS를 고치지 않아도 화면 전체가 따라온다(`docs/principles.md` 「뼈대와 살」).
+
+| 파일 | 이름 | 대표색 | 글꼴 | 모서리(md) | 그림자 |
+| --- | --- | --- | --- | --- | --- |
+| `ink.css` | 먹 | `#3b5bdb` 남색 | 제목 Hahmlet(명조), 본문 Pretendard | 4px | 얕고 또렷하다 |
+| `forest.css` | 숲 | `#2f9e44` 초록 | IBM Plex Sans KR | 12px | 넓게 퍼진다 |
+| `plum.css` | 자두 | `#ae3ec9` 자주 | 운영체제 글꼴(내려받지 않는다) | 6px | 그림자 대신 1px 고리 |
+
+문서 사이트 「테마」 쪽(`examples/sample-site/system/themes.html`)에서 같은 견본 화면(상품 카드·주문 폼·상담 대화·재고 표)을 테마마다 견주고 CSS를 복사한다.
+
+### 쓰는 법
+
+1. `themes/<id>.css`를 제품 저장소에 복사한다.
+2. `tokens.css`와 `bundle.css`를 따로 쓰면 `tokens.css` 바로 다음, `bundle.css`보다 앞에 불러온다. 선택자가 `tokens.css`와 같은 자리(`:root`·`[data-theme]`·시스템 어두운 테마)라 뒤에 온 값이 이긴다.
+3. 글꼴을 내려받는 테마(먹·숲)는 맨 위 `@import` 줄이 있다. 다른 CSS 파일에 붙여 넣으면 그 파일의 맨 위에 둔다.
+4. 토큰이 든 한 파일 합본 `dist/armatura.css`를 쓰면 테마를 그 **뒤에** 불러온다. 합본의 토큰은 층(`@layer`) 밖 파일 맨 위에 있어서, 앞에 둔 테마는 진다.
+5. 아티팩트처럼 합본을 `<style>`에 통째로 넣으면 테마는 별도 `<style>`로 합본 뒤에 둔다. `@import` 줄은 그 `<style>`의 맨 위에 둔다. 같은 `<style>` 끝에 붙이면 규칙 뒤에 놓인 `@import`를 브라우저가 무시해 글꼴만 빠진다.
+
+주 단추는 견본 테마에서도 검정이다. 상점처럼 `data-preset="consumer"`를 단 손님 화면에서만 브랜드 색 면이 된다(`docs/foundations/color.md` 「소비자 화면 프리셋」).
+
+### 만들고 검사하기
+
+`themes.json`이 원천이고 `*.css`는 만들어진 파일이다. 손으로 고치지 않는다. `themes.json`에서 뺀 테마의 파일은 `build_themes.py`가 지운다. 지우는 것은 머리줄 「build_themes.py 가 만들었다」가 있는 파일뿐이다. 손으로 만든 `themes/my-brand.css` 같은 파일은 그대로 두고 알림만 찍는다.
+
+```sh
+python3 scripts/build_tokens.py          # tokens.css 와 함께 themes/*.css 를 다시 쓴다
+python3 scripts/build_themes.py --check  # themes/*.css 가 themes.json 과 같은지만 본다
+python3 scripts/check_contrast.py        # 견본 테마마다 두 테마 × 프리셋 대비, 키·위험 색상각
+python3 scripts/test_build_themes.py     # 원천 규칙·만든 CSS·대비 검사의 시험
+```
+
+- 브랜드 색은 대표색(`brand`) 하나만 적는다. `scripts/brand.py`와 같은 계산으로 열 단계를 만든다(대표색이 `brand-400`, `brand-500`이 흰 글자와 4.5:1, `brand-600`이 흰 바탕 위 4.5:1).
+- 대표색의 색상각이 위험 빨강(`danger`, 33도)과 30도 안쪽이면 `check_contrast.py`가 실패한다. 키 표시가 오류로 읽히기 때문이다.
+- 네 묶음 밖의 칸(의미 토큰, `radius-none`·`radius-full`, `photo-ring`)을 적으면 `build_themes.py`가 무엇이 틀렸는지 적고 멈춘다.
+- 그림자는 `light`·`dark` 두 값을 다 적는다. 어두운 테마의 떠 있는 면은 그림자에 고리를 더하는 자리가 따로다.
+
+## 끝나면 확인할 것
+
+1. 콘솔 오류가 0개인지 본다.
+2. 아이콘 자리가 모두 그려졌는지 본다. 콘솔에서 `document.querySelectorAll('i.ui-icon[data-icon]').length`가 `0`이면 `armatura.js`가 모두 svg 로 바꿨다.
+3. `<html data-theme>`을 `light`와 `dark`로 바꿔 한 번씩 연다. 글자가 바탕에 묻히지 않는지 본다.
+4. 색을 Armatura 토큰(`var(--text)` 같은)으로만 칠했는지 본다. 토큰끼리의 대비는 원본 검사 `scripts/check_contrast.py`(글자 4.5:1, 선·큰 글자 3:1)를 통과한 값이다. 제품이 새 색을 더했으면 그 글자·바탕 쌍을 같은 기준으로 잰다.
+5. 창 폭을 390px로 줄여 연다. 콘솔에서 `document.documentElement.scrollWidth <= innerWidth`가 `true`여야 가로 넘침이 없다. 이 문서의 「좁은 폭」 절대로 배치가 바뀌는지 본다.
+6. 키보드 Tab 으로 조작 요소를 모두 지나가 본다. 포커스 윤곽(2px `focus-ring`)이 보이고, 글자 없는 단추에는 `aria-label`이 있어야 한다.
+7. 간격 규칙을 검사한다. 검사기는 `tokens.json`을 한 폴더 위에서 읽는다:
+
+   ```sh
+   mkdir -p .armatura-check/scripts
+   curl -fsSL -o .armatura-check/scripts/check_spacing.py https://yjun1806.github.io/armatura/scripts/check_spacing.py
+   curl -fsSL -o .armatura-check/tokens.json https://yjun1806.github.io/armatura/tokens.json
+   python3 .armatura-check/scripts/check_spacing.py --root <화면 폴더> --verbose
+   ```
+
+   나온 경고(원시 간격 `padding: 13px`, `data-density` 없음 등)를 고친다.
+
+브라우저나 웹을 쓸 수 없어 위 번호 가운데 돌리지 못한 것이 있으면, 그 대신 글로 대조한다. 쓴 `ui-` 클래스가 모두 이 문서나 관련 짝 문서에 나오는지, `style`과 `<style>`의 색·간격이 모두 `var(--…)`인지, 글자 없는 단추에 `aria-label`이 있는지 본다. 돌리지 못한 확인은 결과 보고에 적는다.

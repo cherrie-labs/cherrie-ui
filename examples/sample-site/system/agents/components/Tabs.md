@@ -1,0 +1,277 @@
+# Tabs
+
+Armatura 컴포넌트(분류: 배치). 같은 자리의 내용을 바꾸는 탭. 밑줄 탭과 분할 단추 두 모양이 있다.
+
+- 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=Tabs>
+- 원천: <https://yjun1806.github.io/armatura/components/Tabs/README.md>, <https://yjun1806.github.io/armatura/components/Tabs/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
+
+## 불러올 파일
+
+공개 주소는 저장소 `main`을 그대로 내보내므로 예고 없이 바뀐다. 시험에는 공개 주소를, 제품에는 내려받은 파일을 쓴다(`curl -fsSLO https://yjun1806.github.io/armatura/dist/armatura.css`, `curl -fsSLO https://yjun1806.github.io/armatura/dist/armatura.js` 또는 `git clone https://github.com/yjun1806/armatura.git`).
+
+| 무엇 | 공개 주소(시험용) | 복사 경로(Armatura 저장소 안) |
+| --- | --- | --- |
+| CSS(토큰 포함) | https://yjun1806.github.io/armatura/dist/armatura.css | `dist/armatura.css` |
+| 스크립트 | https://yjun1806.github.io/armatura/dist/armatura.js | `dist/armatura.js` |
+| 본문 글꼴 Pretendard | https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css | 없음(CDN) |
+| 코드 글꼴 IBM Plex Mono | https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap | 없음(CDN) |
+
+```html
+<!doctype html>
+<html lang="ko" data-theme="light" data-density="regular">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="armatura.css">
+</head>
+<body class="ui-root">
+  <main class="ui-page">
+    <header class="ui-page-header">
+      <div class="ui-page-header__row">
+        <h1 class="ui-page-header__title">쪽 제목</h1>
+        <div class="ui-page-header__actions"><!-- 쪽 동작 단추(있으면) --></div>
+      </div>
+      <p class="ui-page-header__desc">쪽 설명 한 줄</p>
+    </header>
+    <!-- 아래 「마크업」을 여기에 둔다. 절이 여럿이면 Section, 입력 칸 묶음은 FormLayout 으로 묶는다 -->
+  </main>
+  <script src="armatura.js"></script>
+</body>
+</html>
+```
+
+한 쪽 화면은 쪽 틀 `ui-page`(쪽 머리 `ui-page-header`)에 담는다. 쪽 틀과 절의 마크업은 [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md)·[Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md) README 「마크업」 첫 코드 그대로다:
+
+`Page`:
+
+```html
+<!-- 상단 막대 사이트: 한 열 쪽 -->
+<header class="ui-top-nav">…</header>
+<main class="ui-page">
+  <header class="ui-page-header">…</header>
+  …덩어리 또는 절…
+</main>
+
+<!-- 앱 틀 사이트: 본문 안의 쪽. 여백은 앱 틀 본문이 준다 -->
+<main class="ui-app-shell__main">
+  <div class="ui-page" data-frame="read">
+    <header class="ui-page-header">…</header>
+    <div class="ui-page__body">…절…</div>
+    <aside class="ui-page__aside"><nav class="ui-toc ui-toc--sticky" data-ui="toc">…</nav></aside>
+  </div>
+</main>
+
+<!-- 띠 쪽 -->
+<main class="ui-page" data-frame="bands">
+  <section class="ui-band">…</section>
+  <section class="ui-band ui-band--subtle">…</section>
+</main>
+
+<!-- 왼쪽 탐색이 있는 문서 사이트 -->
+<header class="ui-top-nav ui-top-nav--full">…</header>
+<div class="ui-page-shell">
+  <nav class="ui-page-shell__nav" aria-label="문서 탐색"><div class="ui-sidebar">…</div></nav>
+  <main class="ui-page" data-frame="read">…</main>
+</div>
+```
+
+`Section`:
+
+```html
+<section class="ui-section" aria-labelledby="s-open">
+  <div class="ui-section__header">
+    <div class="ui-section__heading">
+      <p class="ui-section__eyebrow">이번 주</p>
+      <div class="ui-section__titleline">
+        <h2 class="ui-section__title" id="s-open">열린 항목</h2>
+        <span class="ui-section__count">3</span>
+      </div>
+      <p class="ui-section__desc">아직 끝나지 않은 일을 보여 줍니다.</p>
+    </div>
+    <div class="ui-section__actions">
+      <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">항목 추가</button>
+    </div>
+  </div>
+  …내용…
+</section>
+```
+
+- `class="ui-root"`를 앱 바깥 요소에 단다. `data-theme`은 `light`·`dark`이고, 없으면 시스템 설정을 따른다.
+- `data-density`는 `compact` · `regular` · `spacious`다. 사이트 하나에 밀도 하나다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
+- 견본 테마(`ink`(먹) · `forest`(숲) · `plum`(자두))를 쓰려면 `armatura.css` 뒤에 `https://yjun1806.github.io/armatura/themes/<id>.css`를 더 불러온다([테마](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/themes.md)).
+- 이 부품만 담은 최소 묶음은 저장소에서 `python3 scripts/build_dist.py --pick Tabs -o <폴더>`로 만든다. 이 부품이 쓰는 CSS 조각: `00-base.css`, `badge.css`, `tabs.css`, `zz-reduced-motion.css`. 전용 스크립트: `tabs.js`. 아이콘: 없음.
+- 토큰은 CSS 변수로 읽는다: 토큰 이름 앞에 `--`를 붙여 `var(--space-16)`·`var(--border)`·`var(--text-2)`처럼 쓴다. 아래 역할 토큰 밖의 이름(`control-md` 같은 원시 크기, 색)의 값과 쓰임은 [토큰](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/tokens.md)에서 가는 기초 쪽 짝 문서의 토큰 표에 있다.
+- 화면을 조립하는 간격·여백·높이·글자는 밀도 역할 토큰 28개다: `gap-tight` · `gap-item` · `gap-group` · `gap-block` · `gap-section` · `gap-aside` · `page-pad-top` · `page-pad-bottom` · `page-gutter` · `band-pad` · `pad-box-block` · `pad-box-inline` · `pad-row-block` · `control-h` · `control-icon` · `control-h-row` · `row-h` · `copy-body` · `copy-prose` · `copy-lead` · `copy-cell` · `copy-card` · `heading-page` · `heading-section` · `heading-card` · `heading-prose-2` · `heading-prose-3` · `read-max`. 원시 간격(`space-*`)은 부품 안쪽 고정 치수에만 쓴다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
+- 배치 분류 부품: [Accordion](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Accordion.md), [AppShell](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AppShell.md), [AspectRatio](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AspectRatio.md), [Card](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Card.md), [Cluster](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Cluster.md), [Container](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Container.md), [Divider](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Divider.md), [FormLayout](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/FormLayout.md), [Frame](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Frame.md), [Grid](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Grid.md), [Lines](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Lines.md), [Link](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Link.md), [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md), [ScrollArea](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/ScrollArea.md), [Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md), [Stack](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Stack.md), [Table](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Table.md), [Tabs](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Tabs.md). 가로 줄은 `ui-cluster`, 세로 쌓기는 `ui-stack`, 칸 나누기는 `ui-grid`이고, 클래스와 변형은 각 짝 문서에 있다.
+- 아이콘(`<i class="ui-icon" data-icon="<이름>"></i>`)은 `armatura.js`가 svg 로 바꾼다. 스크립트를 빼면 아이콘이 비어 보인다. 쓸 수 있는 이름 117개: `archive` · `arrow-clockwise` · `arrow-counter-clockwise` · `arrow-down` · `arrow-left` · `arrow-right` · `arrow-u-up-left` · `arrow-u-up-right` · `arrow-up` · `article` · `bell` · `bounding-box` · `brackets-curly` · `calendar-blank` · `calendar-plus` · `calendar-x` · `cards` · `caret-down` · `caret-left` · `caret-right` · `caret-up` · `chart-bar` · `chat-circle` · `chat-text` · `check` · `check-circle` · `check-square` · `clock` · `clock-counter-clockwise` · `columns` · `compass` · `copy` · `corners-in` · `cube` · `cursor-click` · `dots-three` · `dots-three-vertical` · `download-simple` · `export` · `eye` · `eye-slash` · `file` · `file-text` · `folder` · `folder-open` · `funnel` · `gear` · `git-pull-request` · `globe-hemisphere-east` · `globe-simple` · `heart` · `house` · `image` · `info` · `layout` · `link-simple` · `list` · `list-bullets` · `lock-simple` · `magnifying-glass` · `magnifying-glass-minus` · `magnifying-glass-plus` · `map-pin` · `minus` · `moon` · `palette` · `paperclip` · `pause` · `pencil-simple` · `person-arms-spread` · `play` · `plus` · `puzzle-piece` · `question` · `quotes` · `receipt` · `rocket-launch` · `ruler` · `shapes` · `shield-check` · `shopping-bag` · `shopping-cart` · `sidebar-simple` · `sign-out` · `signpost` · `sort-ascending` · `sparkle` · `squares-four` · `stack` · `star` · `storefront` · `sun` · `swatches` · `table` · `text-aa` · `text-align-center` · `text-align-left` · `text-align-right` · `text-b` · `text-italic` · `text-underline` · `textbox` · `timer` · `trash` · `tray` · `truck` · `upload-simple` · `user` · `user-circle` · `users` · `wallet` · `warning` · `warning-circle` · `wave-sine` · `wifi-slash` · `x` · `x-circle`.
+
+## 언제 쓰나
+
+- 한 화면 안에서 같은 층위의 보기 몇 개를 오갈 때 쓴다(개요·작업·멤버).
+- 분할 단추(`ui-tabs--segmented`)는 짧은 글자의 선택지를 한 줄로 고를 때 쓴다(일·주·월). 손가락 화면과 600px 미만 폭에서 틀 높이는 44px(칸 40 + 틀 안쪽 여백 2 × 2)이다(2026-12-07). SegmentedControl 과 같은 누를 자리다.
+- 탭이 일곱 개를 넘으면 구조를 다시 본다.
+
+### 쓰지 않을 때
+
+- 화면 이동은 탭이 아니라 내비게이션과 링크다.
+
+## 마크업
+
+```html
+<div class="ui-tabs" data-ui="tabs">
+  <div class="ui-tabs__list" role="tablist" aria-label="프로젝트 보기">
+    <button type="button" class="ui-tabs__tab" role="tab"
+            id="t1" aria-selected="true" aria-controls="p1">개요</button>
+    <button type="button" class="ui-tabs__tab" role="tab"
+            id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">
+      작업 <span class="ui-badge ui-badge--count">12</span>
+    </button>
+  </div>
+  <div class="ui-tabs__panel" role="tabpanel" id="p1" aria-labelledby="t1">…</div>
+  <div class="ui-tabs__panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>…</div>
+</div>
+```
+
+- 분할 단추는 바깥 요소에 `ui-tabs--segmented`를 더한다.
+- 개수는 탭 안의 `ui-badge ui-badge--count`다. 탭 안에서는 체리 원이 아니라 중립 회색 원(`surface-hover` 바탕, `text-2` 글자)이고, 고른 탭의 개수 글자만 `text`다. 분할 탭(`--segmented`)은 틀이 `surface-sunken`이라 고르지 않은 탭의 개수 원을 한 단계 진한 `surface-pressed`로 띄운다(틀과 같은 값이면 원이 사라지고 숫자만 뜬다). 원 바탕을 `surface-sunken`으로 두면 어두운 테마 카드(`surface`) 위에서 1.07:1 이라 카드 안 탭의 개수 원이 사라진다. 체리는 한 화면 세 자리까지라 탭 개수가 그 자리를 다 쓰지 않게 한다.
+- 표시줄(`ui-tabs__indicator`)은 스크립트가 목록 맨 앞에 만든다. 표시줄이 생기면 탭의 `::after` 밑줄은 숨는다.
+- 밑줄 탭의 첫 탭은 앞 여백이 0이다. 첫 글자와 밑줄이 탭 줄 위의 제목·아래 본문과 같은 x에서 시작한다. 밑줄은 글자 양쪽으로 탭 여백 − 4px(다른 탭은 4px, 첫 탭 앞쪽은 0) 나온다. 분할 단추(`--segmented`)는 상자라 그대로다. 쪽 검사 「절 안 시작선」이 첫 탭 글자 x를 잰다.
+
+## 예시 묶음
+
+`preview.html`의 예시 묶음(`data-example`) 코드 그대로다. 하나만 보려면 `https://yjun1806.github.io/armatura/components/Tabs/preview.html?example=<이름>`을 연다.
+
+### 밑줄 탭
+
+누르거나 방향키 · Home · End로 옮긴다
+
+```html
+<section class="ui-tabs" data-ui="tabs">
+  <div class="ui-tabs__list" role="tablist" aria-label="프로젝트 보기">
+    <button type="button" class="ui-tabs__tab" role="tab" id="t1" aria-selected="true" aria-controls="p1">개요</button>
+    <button type="button" class="ui-tabs__tab" role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">작업 <span class="ui-badge ui-badge--count">12</span></button>
+    <button type="button" class="ui-tabs__tab" role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">멤버</button>
+    <button type="button" class="ui-tabs__tab" role="tab" id="t4" aria-selected="false" aria-controls="p4" tabindex="-1" disabled>결제</button>
+  </div>
+  <div class="ui-tabs__panel" role="tabpanel" id="p1" aria-labelledby="t1">프로젝트의 진행 상황과 최근 활동을 한눈에 봅니다.</div>
+  <div class="ui-tabs__panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>열린 작업 12개가 있습니다.</div>
+  <div class="ui-tabs__panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>프로젝트에 참여한 사람을 관리합니다.</div>
+  <div class="ui-tabs__panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>결제 정보를 확인합니다.</div>
+</section>
+```
+
+### 분할 단추
+
+흰 알약이 미끄러진다
+
+```html
+<section class="ui-tabs ui-tabs--segmented" data-ui="tabs">
+  <div class="ui-tabs__list" role="tablist" aria-label="기간">
+    <button type="button" class="ui-tabs__tab" role="tab" id="s1" aria-selected="false" aria-controls="sp1" tabindex="-1">일</button>
+    <button type="button" class="ui-tabs__tab" role="tab" id="s2" aria-selected="true" aria-controls="sp1">주</button>
+    <button type="button" class="ui-tabs__tab" role="tab" id="s3" aria-selected="false" aria-controls="sp1" tabindex="-1">월</button>
+  </div>
+  <div class="ui-tabs__panel" role="tabpanel" id="sp1" aria-labelledby="s2">이번 주 방문자는 1,284명입니다.</div>
+</section>
+```
+
+## 소비자가 주는 것
+
+- 탭 글자. 짧은 명사로 쓴다.
+- `role="tablist"`에 `aria-label`, 탭마다 `role="tab"`·`id`·`aria-selected`·`aria-controls`, 패널마다 `role="tabpanel"`·`aria-labelledby`.
+- 못 쓰는 탭은 `disabled`다.
+
+## 해야 할 것
+
+- 선택된 탭은 글자색(`accent-text`)과 굵기와 밑줄이 함께 바뀐다. 색만으로 알리지 않는다.
+- 탭이 많아 넘치면 목록이 가로로 스크롤된다. 글자를 줄이지 않는다.
+- 개수 배지는 숫자만 넣는다.
+
+```html
+<div class="ui-tabs" style="inline-size: min(100%, 300px)">
+  <div class="ui-tabs__list" role="tablist" aria-label="프로젝트 보기">
+    <button type="button" class="ui-tabs__tab" role="tab" aria-selected="true">개요</button>
+    <button type="button" class="ui-tabs__tab" role="tab" aria-selected="false" tabindex="-1">작업 <span class="ui-badge ui-badge--count">12</span></button>
+    <button type="button" class="ui-tabs__tab" role="tab" aria-selected="false" tabindex="-1">파일</button>
+  </div>
+</div>
+```
+
+## 하지 말 것
+
+- 서로 다른 층위의 화면을 탭으로 묶지 않는다.
+- 탭 안에 탭을 두지 않는다.
+- 선택 표시를 클래스로 따로 만들지 않는다. `aria-selected`가 스타일을 켠다.
+- 꺼진 탭을 `opacity`로 흐리지 않는다.
+
+```html
+<div class="ui-tabs" style="inline-size: min(100%, 300px)">
+  <div class="ui-tabs__list" role="tablist" aria-label="프로젝트 보기">
+    <button type="button" class="ui-tabs__tab" role="tab" aria-selected="true">개요</button>
+    <button type="button" class="ui-tabs__tab" role="tab" aria-selected="false" tabindex="-1">계정 설정</button>
+    <button type="button" class="ui-tabs__tab" role="tab" aria-selected="false" tabindex="-1">결제 내역</button>
+  </div>
+</div>
+```
+
+## 좁은 폭
+
+### 좁은 폭과 넘침
+
+- hover 때 글자가 진해지는 것은 `(hover: hover)` 기기에서만이다. 손가락 화면에서는 누르는 동안만 눌림 바탕(`surface-pressed`)이 보이고, 손을 떼면 남지 않는다.
+- 탭이 넘치면 마지막 탭 뒤에 16px 여백이 생기고, 더 있는 쪽 끝이 24px 흐려진다. 넘침은 스크립트(`bundle.js` 코어)가 재어 `data-overflow-start`·`data-overflow-end`를 단다.
+
+## 접근성
+
+| 키 | 동작 |
+| --- | --- |
+| 화살표 | 좌우 화살표는 꺼지지 않은 다음·이전 탭으로 옮기며 바로 선택한다(끝에서 돌아온다). |
+| Home · End | Home·End는 처음·끝이다. |
+
+이 부품 CSS가 읽는 색 토큰끼리의 쌍 9개를 두 테마에서 쟀다(원본 `scripts/check_contrast.py`와 같은 식). 기준 미달 0쌍. 여유가 가장 적은 쌍은 `key` / `surface-sunken`(밝음 3.32:1 · 어두움 4.64:1, 기준 3:1)이다.
+
+## 행동
+
+- `data-ui="tabs"`를 단 요소에 붙는다. 탭을 누르면 `aria-selected`, `tabindex`(선택된 것만 0), 패널의 `hidden`을 스크립트가 갱신한다. 분할 단추처럼 패널 하나를 나눠 쓰면 패널의 `aria-labelledby`만 바뀐다.
+- 좌우 화살표는 꺼지지 않은 다음·이전 탭으로 옮기며 바로 선택한다(끝에서 돌아온다). Home·End는 처음·끝이다.
+- 선택이 바뀌면 `ui-tabs:change` 이벤트가 오른다(옛 이름도 함께 오르고, 저장소 안 사용처를 다 옮기면 지운다)(`detail.tab`).
+- 목록이나 탭의 크기가 바뀌면(`ResizeObserver`, 글꼴 로딩 포함) 표시줄 자리를 다시 잡는다.
+
+## 움직임
+
+- 표시줄이 선택 탭으로 미끄러진다: `duration-fast`, `ease-smooth-out`. 자리는 `--_x`(위치)·`--_w`(폭 배율)로 받고 `translate`·`scale`로 움직인다.
+- 분할 단추의 고른 알약은 `SegmentedControl`과 같은 `control-selected` 바탕이다(밝은 테마 흰색, 어두운 테마 `neutral-700`). `surface`는 어두운 테마에서 틀(`surface-sunken`)과 1.07:1 이라 고른 칸이 보이지 않았다.
+- 분할 단추는 흰 알약이 같은 시간·곡선으로 미끄러진다. 알약은 모서리가 일그러지지 않게 `scale` 대신 `width`를 쓴다.
+- 처음 자리는 움직임 없이 잡는다.
+
+## 관련
+
+- 관련 부품(README 글에 나온 차례): [SegmentedControl](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/SegmentedControl.md)
+- 기초 규칙(이 부품이 읽는 토큰의 쪽): [간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md), [그림자](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/shadow.md), [글자](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/type.md), [모서리](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/radius.md), [색](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/color.md), [움직임](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/motion.md), [접근성](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/accessibility.md)
+- 원칙: [원칙](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/principles.md) · 문구: [문구](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/content.md) · 패턴: [패턴](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/patterns.md)
+
+## 끝나면 확인할 것
+
+1. 콘솔 오류가 0개인지 본다.
+2. 아이콘 자리가 모두 그려졌는지 본다. 콘솔에서 `document.querySelectorAll('i.ui-icon[data-icon]').length`가 `0`이면 `armatura.js`가 모두 svg 로 바꿨다.
+3. `<html data-theme>`을 `light`와 `dark`로 바꿔 한 번씩 연다. 글자가 바탕에 묻히지 않는지 본다.
+4. 색을 Armatura 토큰(`var(--text)` 같은)으로만 칠했는지 본다. 토큰끼리의 대비는 원본 검사 `scripts/check_contrast.py`(글자 4.5:1, 선·큰 글자 3:1)를 통과한 값이다. 제품이 새 색을 더했으면 그 글자·바탕 쌍을 같은 기준으로 잰다.
+5. 창 폭을 390px로 줄여 연다. 콘솔에서 `document.documentElement.scrollWidth <= innerWidth`가 `true`여야 가로 넘침이 없다. 이 문서의 「좁은 폭」 절대로 배치가 바뀌는지 본다.
+6. 키보드 Tab 으로 조작 요소를 모두 지나가 본다. 포커스 윤곽(2px `focus-ring`)이 보이고, 글자 없는 단추에는 `aria-label`이 있어야 한다.
+7. 간격 규칙을 검사한다. 검사기는 `tokens.json`을 한 폴더 위에서 읽는다:
+
+   ```sh
+   mkdir -p .armatura-check/scripts
+   curl -fsSL -o .armatura-check/scripts/check_spacing.py https://yjun1806.github.io/armatura/scripts/check_spacing.py
+   curl -fsSL -o .armatura-check/tokens.json https://yjun1806.github.io/armatura/tokens.json
+   python3 .armatura-check/scripts/check_spacing.py --root <화면 폴더> --verbose
+   ```
+
+   나온 경고(원시 간격 `padding: 13px`, `data-density` 없음 등)를 고친다.
+8. 위 「접근성」 키 표의 키를 하나씩 눌러 같은 동작이 일어나는지 본다.
+9. 「하지 말 것」 목록을 한 줄씩 결과와 대조한다.
+
+브라우저나 웹을 쓸 수 없어 위 번호 가운데 돌리지 못한 것이 있으면, 그 대신 글로 대조한다. 쓴 `ui-` 클래스가 모두 이 문서나 관련 짝 문서에 나오는지, `style`과 `<style>`의 색·간격이 모두 `var(--…)`인지, 글자 없는 단추에 `aria-label`이 있는지 본다. 돌리지 못한 확인은 결과 보고에 적는다.

@@ -26,7 +26,7 @@ Claude Code·Codex 같은 AI 도구에 아래 안내문을 그대로 붙여 넣�
 ## 먼저 읽을 것
 
 1. `docs/principles.md`(뼈대와 살, 문구, 조립, 사람이 짠 화면처럼)와 `docs/foundations/`의 아홉 파일(색·상태, 글자, 간격과 밀도, 모서리, 그림자, 움직임, 아이콘, 레이아웃, 접근성) — 규칙 전부. 화면을 만들기 전에 끝까지 읽는다. 컴포넌트 목록은 `dist/components.json`이다.
-2. 쓸 컴포넌트마다 `components/<이름>/README.md`(언제 쓰나·마크업·행동·움직임·하지 말 것)와 `preview.html`(그대로 옮겨 쓸 수 있는 마크업 예시).
+2. 쓸 컴포넌트마다 `components/<이름>/README.md`(언제 쓰나·마크업·행동·움직임·하지 말 것)와 `preview.html`(그대로 옮겨 쓸 수 있는 마크업 예시). 저장소 없이 공개 주소만 읽을 때는 그 부품의 짝 문서를 연다. 짝 문서는 문서 사이트 폴더(`examples/sample-site/system/`)의 `agents/components/<이름>.md`이고, 템플릿은 `agents/templates/<이름>.md`다. README·예시 마크업·불러올 파일·끝나면 확인할 것이 한 파일에 있고, 문서 사이트 주소를 짝 문서 주소로 바꾸는 규칙은 `AGENTS.md`에 있다.
 3. 화면 견본 `components/Template*/` — 목록→상세, 설정, 폼, 로그인, 오류, 첫 사용 빈 화면. 새 화면은 템플릿 쪽(`examples/sample-site/system/templates.html`, 분류 탭과 큰 썸네일)에서 가장 가까운 견본을 골라 그 `preview.html`을 복사해 시작한다. 문서 사이트는 `examples/sample-site/index.html`(개요로 넘긴다)에서 시작하고, 부품을 붙인 사이트들은 위 막대 「샘플」(`examples/sample-site/system/samples.html`)에 있다.
 4. `patterns.md`(갱신되는 목록 같은 반복 문제의 해법)와 `copy.md`(표준 문구).
 5. `docs/layout.md` — 배치 구조. 화면의 큰 칸은 영역 틀(`Frame`)과 폭 선(`Lines`)으로 짜고, 조립 예시 아홉 개(`examples/layouts/`) 가운데 가장 가까운 것을 복사해 시작한다. 「새 배치를 만드는 법」이 순서를 적는다.

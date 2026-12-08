@@ -1,0 +1,358 @@
+# SelectableCard
+
+Armatura 컴포넌트(분류: 입력). 카드 전체를 눌러 고르는 선택지. 요금제·배송 방법처럼 설명이 붙는 선택에 쓴다.
+
+- 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=SelectableCard>
+- 원천: <https://yjun1806.github.io/armatura/components/SelectableCard/README.md>, <https://yjun1806.github.io/armatura/components/SelectableCard/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
+
+## 불러올 파일
+
+공개 주소는 저장소 `main`을 그대로 내보내므로 예고 없이 바뀐다. 시험에는 공개 주소를, 제품에는 내려받은 파일을 쓴다(`curl -fsSLO https://yjun1806.github.io/armatura/dist/armatura.css`, `curl -fsSLO https://yjun1806.github.io/armatura/dist/armatura.js` 또는 `git clone https://github.com/yjun1806/armatura.git`).
+
+| 무엇 | 공개 주소(시험용) | 복사 경로(Armatura 저장소 안) |
+| --- | --- | --- |
+| CSS(토큰 포함) | https://yjun1806.github.io/armatura/dist/armatura.css | `dist/armatura.css` |
+| 스크립트 | https://yjun1806.github.io/armatura/dist/armatura.js | `dist/armatura.js` |
+| 본문 글꼴 Pretendard | https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css | 없음(CDN) |
+| 코드 글꼴 IBM Plex Mono | https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap | 없음(CDN) |
+
+```html
+<!doctype html>
+<html lang="ko" data-theme="light" data-density="regular">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="armatura.css">
+</head>
+<body class="ui-root">
+  <main class="ui-page">
+    <header class="ui-page-header">
+      <div class="ui-page-header__row">
+        <h1 class="ui-page-header__title">쪽 제목</h1>
+        <div class="ui-page-header__actions"><!-- 쪽 동작 단추(있으면) --></div>
+      </div>
+      <p class="ui-page-header__desc">쪽 설명 한 줄</p>
+    </header>
+    <!-- 아래 「마크업」을 여기에 둔다. 절이 여럿이면 Section, 입력 칸 묶음은 FormLayout 으로 묶는다 -->
+  </main>
+  <script src="armatura.js"></script>
+</body>
+</html>
+```
+
+한 쪽 화면은 쪽 틀 `ui-page`(쪽 머리 `ui-page-header`)에 담는다. 쪽 틀과 절의 마크업은 [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md)·[Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md) README 「마크업」 첫 코드 그대로다:
+
+`Page`:
+
+```html
+<!-- 상단 막대 사이트: 한 열 쪽 -->
+<header class="ui-top-nav">…</header>
+<main class="ui-page">
+  <header class="ui-page-header">…</header>
+  …덩어리 또는 절…
+</main>
+
+<!-- 앱 틀 사이트: 본문 안의 쪽. 여백은 앱 틀 본문이 준다 -->
+<main class="ui-app-shell__main">
+  <div class="ui-page" data-frame="read">
+    <header class="ui-page-header">…</header>
+    <div class="ui-page__body">…절…</div>
+    <aside class="ui-page__aside"><nav class="ui-toc ui-toc--sticky" data-ui="toc">…</nav></aside>
+  </div>
+</main>
+
+<!-- 띠 쪽 -->
+<main class="ui-page" data-frame="bands">
+  <section class="ui-band">…</section>
+  <section class="ui-band ui-band--subtle">…</section>
+</main>
+
+<!-- 왼쪽 탐색이 있는 문서 사이트 -->
+<header class="ui-top-nav ui-top-nav--full">…</header>
+<div class="ui-page-shell">
+  <nav class="ui-page-shell__nav" aria-label="문서 탐색"><div class="ui-sidebar">…</div></nav>
+  <main class="ui-page" data-frame="read">…</main>
+</div>
+```
+
+`Section`:
+
+```html
+<section class="ui-section" aria-labelledby="s-open">
+  <div class="ui-section__header">
+    <div class="ui-section__heading">
+      <p class="ui-section__eyebrow">이번 주</p>
+      <div class="ui-section__titleline">
+        <h2 class="ui-section__title" id="s-open">열린 항목</h2>
+        <span class="ui-section__count">3</span>
+      </div>
+      <p class="ui-section__desc">아직 끝나지 않은 일을 보여 줍니다.</p>
+    </div>
+    <div class="ui-section__actions">
+      <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">항목 추가</button>
+    </div>
+  </div>
+  …내용…
+</section>
+```
+
+- `class="ui-root"`를 앱 바깥 요소에 단다. `data-theme`은 `light`·`dark`이고, 없으면 시스템 설정을 따른다.
+- `data-density`는 `compact` · `regular` · `spacious`다. 사이트 하나에 밀도 하나다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
+- 견본 테마(`ink`(먹) · `forest`(숲) · `plum`(자두))를 쓰려면 `armatura.css` 뒤에 `https://yjun1806.github.io/armatura/themes/<id>.css`를 더 불러온다([테마](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/themes.md)).
+- 이 부품만 담은 최소 묶음은 저장소에서 `python3 scripts/build_dist.py --pick SelectableCard -o <폴더>`로 만든다. 이 부품이 쓰는 CSS 조각: `00-base.css`, `badge.css`, `icon.css`, `selectable-card.css`, `text.css`, `zz-reduced-motion.css`. 전용 스크립트: 없음. 아이콘: `archive`, `house`.
+- 토큰은 CSS 변수로 읽는다: 토큰 이름 앞에 `--`를 붙여 `var(--space-16)`·`var(--border)`·`var(--text-2)`처럼 쓴다. 아래 역할 토큰 밖의 이름(`control-md` 같은 원시 크기, 색)의 값과 쓰임은 [토큰](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/tokens.md)에서 가는 기초 쪽 짝 문서의 토큰 표에 있다.
+- 화면을 조립하는 간격·여백·높이·글자는 밀도 역할 토큰 28개다: `gap-tight` · `gap-item` · `gap-group` · `gap-block` · `gap-section` · `gap-aside` · `page-pad-top` · `page-pad-bottom` · `page-gutter` · `band-pad` · `pad-box-block` · `pad-box-inline` · `pad-row-block` · `control-h` · `control-icon` · `control-h-row` · `row-h` · `copy-body` · `copy-prose` · `copy-lead` · `copy-cell` · `copy-card` · `heading-page` · `heading-section` · `heading-card` · `heading-prose-2` · `heading-prose-3` · `read-max`. 원시 간격(`space-*`)은 부품 안쪽 고정 치수에만 쓴다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
+- 배치 분류 부품: [Accordion](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Accordion.md), [AppShell](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AppShell.md), [AspectRatio](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AspectRatio.md), [Card](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Card.md), [Cluster](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Cluster.md), [Container](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Container.md), [Divider](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Divider.md), [FormLayout](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/FormLayout.md), [Frame](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Frame.md), [Grid](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Grid.md), [Lines](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Lines.md), [Link](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Link.md), [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md), [ScrollArea](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/ScrollArea.md), [Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md), [Stack](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Stack.md), [Table](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Table.md), [Tabs](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Tabs.md). 가로 줄은 `ui-cluster`, 세로 쌓기는 `ui-stack`, 칸 나누기는 `ui-grid`이고, 클래스와 변형은 각 짝 문서에 있다.
+- 아이콘(`<i class="ui-icon" data-icon="<이름>"></i>`)은 `armatura.js`가 svg 로 바꾼다. 스크립트를 빼면 아이콘이 비어 보인다. 쓸 수 있는 이름 117개: `archive` · `arrow-clockwise` · `arrow-counter-clockwise` · `arrow-down` · `arrow-left` · `arrow-right` · `arrow-u-up-left` · `arrow-u-up-right` · `arrow-up` · `article` · `bell` · `bounding-box` · `brackets-curly` · `calendar-blank` · `calendar-plus` · `calendar-x` · `cards` · `caret-down` · `caret-left` · `caret-right` · `caret-up` · `chart-bar` · `chat-circle` · `chat-text` · `check` · `check-circle` · `check-square` · `clock` · `clock-counter-clockwise` · `columns` · `compass` · `copy` · `corners-in` · `cube` · `cursor-click` · `dots-three` · `dots-three-vertical` · `download-simple` · `export` · `eye` · `eye-slash` · `file` · `file-text` · `folder` · `folder-open` · `funnel` · `gear` · `git-pull-request` · `globe-hemisphere-east` · `globe-simple` · `heart` · `house` · `image` · `info` · `layout` · `link-simple` · `list` · `list-bullets` · `lock-simple` · `magnifying-glass` · `magnifying-glass-minus` · `magnifying-glass-plus` · `map-pin` · `minus` · `moon` · `palette` · `paperclip` · `pause` · `pencil-simple` · `person-arms-spread` · `play` · `plus` · `puzzle-piece` · `question` · `quotes` · `receipt` · `rocket-launch` · `ruler` · `shapes` · `shield-check` · `shopping-bag` · `shopping-cart` · `sidebar-simple` · `sign-out` · `signpost` · `sort-ascending` · `sparkle` · `squares-four` · `stack` · `star` · `storefront` · `sun` · `swatches` · `table` · `text-aa` · `text-align-center` · `text-align-left` · `text-align-right` · `text-b` · `text-italic` · `text-underline` · `textbox` · `timer` · `trash` · `tray` · `truck` · `upload-simple` · `user` · `user-circle` · `users` · `wallet` · `warning` · `warning-circle` · `wave-sine` · `wifi-slash` · `x` · `x-circle`.
+
+## 언제 쓰나
+
+- 선택지마다 제목·가격·설명이 있어 `Radio` 한 줄로는 모자랄 때.
+- 하나만 고르면 라디오 카드, 여럿이면 체크 카드(`ui-selectable-card--check`)다.
+
+### 쓰지 않을 때
+
+- 누르면 다른 곳으로 가는 카드는 `Card`의 눌리는 카드다. 이쪽은 값을 고르는 폼 요소다.
+- 선택지가 글자 한두 개면 `Radio`·`SegmentedControl`로 충분하다.
+
+## 마크업
+
+```html
+<fieldset class="ui-selectable-card-group">
+  <legend>요금제</legend>
+  <label class="ui-selectable-card">
+    <input class="ui-selectable-card__input" type="radio" name="plan" value="team" checked>
+    <span class="ui-selectable-card__body">
+      <span class="ui-selectable-card__head">팀 <span class="ui-badge ui-badge--accent">추천</span></span>
+      <span class="ui-selectable-card__price">9,000원<small> / 월</small></span>
+      <span class="ui-selectable-card__desc">여럿이 함께 일하는 팀을 위한 요금제입니다.</span>
+    </span>
+    <span class="ui-selectable-card__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+  </label>
+</fieldset>
+```
+
+- 실제 `input`이 카드 안에 있고 카드가 `label`이라 어디를 눌러도 고른다. 이름·값·`checked`·`disabled`는 `input`이 가진다.
+- 고른 카드는 `check-fill` 테두리(1px 선 + 1px 그림자), `surface` 바탕 그대로, 오른쪽 위 표시는 `check-fill` 바탕에 `check-mark` 체크다. consumer 프리셋에서도 체리가 아니라 잉크다. 체크 선은 `Checkbox`처럼 그려지는 인라인 svg다.
+- 가격(`__price`)은 제목과 같은 `title` 크기에 `tabular-nums`다. 카드 안에서 가격이 이름보다 먼저 읽히지 않게 한다. 단위·주기는 `small`로 붙인다.
+- 마우스가 있는 기기에서만 올렸을 때 테두리가 진해진다(`(hover: hover)`). 손가락 화면에서는 누른 뒤 hover 모양이 남지 않는다.
+- 추천은 제목 옆 `Badge`다. 꺼진 카드는 `disabled`다.
+- 묶음(`ui-selectable-card-group`)은 폭 200px 이상으로 칸을 나눠 채운다.
+
+## 예시 묶음
+
+`preview.html`의 예시 묶음(`data-example`) 코드 그대로다. 하나만 보려면 `https://yjun1806.github.io/armatura/components/SelectableCard/preview.html?example=<이름>`을 연다.
+
+### 라디오 카드
+
+누르거나 방향키로 고른다
+
+```html
+<fieldset class="ui-selectable-card-group">
+  <legend>요금제</legend>
+  <label class="ui-selectable-card">
+    <input class="ui-selectable-card__input" type="radio" name="plan" value="기본">
+    <span class="ui-selectable-card__body"><span class="ui-selectable-card__head">기본</span><span class="ui-selectable-card__price">무료</span><span class="ui-selectable-card__desc">개인이 가볍게 써 보는 요금제입니다.</span></span>
+    <span class="ui-selectable-card__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </span>
+  </label>
+  <label class="ui-selectable-card">
+    <input class="ui-selectable-card__input" type="radio" name="plan" value="팀" checked>
+    <span class="ui-selectable-card__body"><span class="ui-selectable-card__head">팀 <span class="ui-badge ui-badge--accent">추천</span></span><span class="ui-selectable-card__price">9,000원<small> / 월</small></span><span class="ui-selectable-card__desc">여럿이 함께 일하는 팀을 위한 요금제입니다.</span></span>
+    <span class="ui-selectable-card__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </span>
+  </label>
+  <label class="ui-selectable-card">
+    <input class="ui-selectable-card__input" type="radio" name="plan" value="기업" disabled>
+    <span class="ui-selectable-card__body"><span class="ui-selectable-card__head">기업</span><span class="ui-selectable-card__price">문의</span><span class="ui-selectable-card__desc">지금은 선택할 수 없습니다.</span></span>
+    <span class="ui-selectable-card__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </span>
+  </label>
+</fieldset>
+```
+
+### 체크 카드
+
+배송 방법
+
+```html
+<fieldset class="ui-selectable-card-group">
+  <legend>받을 방법을 모두 고르세요</legend>
+  <label class="ui-selectable-card ui-selectable-card--check">
+    <input class="ui-selectable-card__input" type="checkbox" name="ship" value="택배" checked>
+    <span class="ui-selectable-card__body"><span class="ui-selectable-card__head"><i class="ui-icon" data-icon="archive"></i>택배</span><span class="ui-selectable-card__desc">1~2일 안에 문 앞까지 갑니다. 3,000원</span></span>
+    <span class="ui-selectable-card__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </span>
+  </label>
+  <label class="ui-selectable-card ui-selectable-card--check">
+    <input class="ui-selectable-card__input" type="checkbox" name="ship" value="매장 수령">
+    <span class="ui-selectable-card__body"><span class="ui-selectable-card__head"><i class="ui-icon" data-icon="house"></i>매장 수령</span><span class="ui-selectable-card__desc">가까운 매장에서 직접 받습니다. 무료</span></span>
+    <span class="ui-selectable-card__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </span>
+  </label>
+</fieldset>
+```
+
+### 고른 값 읽기
+
+카드 안 input 이 폼 값이다. change 이벤트에서 :checked 를 읽는다
+
+```html
+<fieldset class="ui-selectable-card-group" id="billing">
+  <legend>결제 주기</legend>
+  <label class="ui-selectable-card">
+    <input class="ui-selectable-card__input" type="radio" name="billing" value="매월" checked>
+    <span class="ui-selectable-card__body"><span class="ui-selectable-card__head">매월</span><span class="ui-selectable-card__desc">달마다 결제하고 언제든 멈춥니다.</span></span>
+    <span class="ui-selectable-card__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </span>
+  </label>
+  <label class="ui-selectable-card">
+    <input class="ui-selectable-card__input" type="radio" name="billing" value="매년">
+    <span class="ui-selectable-card__body"><span class="ui-selectable-card__head">매년</span><span class="ui-selectable-card__desc">한 해치를 한 번에 결제합니다.</span></span>
+    <span class="ui-selectable-card__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </span>
+  </label>
+</fieldset>
+<p class="ui-text ui-text--sm ui-text--muted" id="billing-picked" aria-live="polite"></p>
+<script>
+  (() => {
+    const group = document.getElementById("billing"), out = document.getElementById("billing-picked");
+    const show = () => { out.textContent = `고른 결제 주기: ${group.querySelector("input:checked").value}`; };
+    group.addEventListener("change", show);
+    show();
+  })();
+</script>
+```
+
+### consumer 프리셋 아래
+
+고른 카드는 2px 잉크(check-fill) 테두리다. 체리는 상점의 주 단추 같은 작은 포인트에만 쓴다
+
+```html
+<fieldset class="ui-selectable-card-group" data-preset="consumer">
+  <legend class="ui-sr-only">크기</legend>
+  <label class="ui-selectable-card">
+    <input class="ui-selectable-card__input" type="radio" name="consumer-sc" value="18cm" checked>
+    <span class="ui-selectable-card__body"><span class="ui-selectable-card__head">18cm</span><span class="ui-selectable-card__price">32,000원</span></span>
+    <span class="ui-selectable-card__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </span>
+  </label>
+  <label class="ui-selectable-card">
+    <input class="ui-selectable-card__input" type="radio" name="consumer-sc" value="24cm">
+    <span class="ui-selectable-card__body"><span class="ui-selectable-card__head">24cm</span><span class="ui-selectable-card__price">42,000원</span></span>
+    <span class="ui-selectable-card__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </span>
+  </label>
+</fieldset>
+```
+
+## 소비자가 주는 것
+
+- `fieldset`·`legend`로 묶음의 이름.
+- 카드 내용(제목·가격·설명)과 추천 여부.
+- 선택이 바뀌었을 때 화면이 할 일(합계 갱신 등).
+
+## 해야 할 것
+
+- 꺼진 카드는 왜 꺼졌는지 설명 한 줄을 카드 안에 쓴다.
+- 카드 높이는 내용에 맞추되 한 줄의 카드는 같은 구조로 쓴다.
+
+```html
+<fieldset class="ui-selectable-card-group" style="inline-size: min(100%, 280px)">
+  <legend>요금제</legend>
+  <label class="ui-selectable-card">
+    <input class="ui-selectable-card__input" type="radio" name="dd-sc-a" checked>
+    <span class="ui-selectable-card__body">
+      <span class="ui-selectable-card__head">팀</span>
+      <span class="ui-selectable-card__desc">여럿이 함께 일하는 팀용</span>
+    </span>
+  </label>
+  <label class="ui-selectable-card">
+    <input class="ui-selectable-card__input" type="radio" name="dd-sc-a" disabled>
+    <span class="ui-selectable-card__body">
+      <span class="ui-selectable-card__head">기업</span>
+      <span class="ui-selectable-card__desc">준비 중이라 아직 고를 수 없습니다</span>
+    </span>
+  </label>
+</fieldset>
+```
+
+## 하지 말 것
+
+- 카드 안에 링크나 단추를 넣지 않는다. 라벨 안에서 누름이 겹친다.
+- 선택 표시를 색으로만 알리지 않는다. 체크와 테두리가 함께 간다.
+
+```html
+<fieldset class="ui-selectable-card-group" style="inline-size: min(100%, 280px)">
+  <legend>요금제</legend>
+  <label class="ui-selectable-card">
+    <input class="ui-selectable-card__input" type="radio" name="dd-sc-b" checked>
+    <span class="ui-selectable-card__body">
+      <span class="ui-selectable-card__head">팀</span>
+      <span class="ui-selectable-card__desc">여럿이 함께 일하는 팀용</span><a class="ui-link" href="#">자세히 보기</a>
+    </span>
+  </label>
+</fieldset>
+```
+
+## 좁은 폭
+
+- 묶음은 칸 폭 200px 이상으로 자동 열이라 390px에서는 한 줄에 하나다. 가격이 `title` 크기라 「9,000원 / 월」이 한 줄에 들어간다.
+
+## 접근성
+
+| 키 | 동작 |
+| --- | --- |
+| 방향키 · Space | 방향키 이동(라디오)과 Space(체크)는 브라우저가 한다. |
+
+이 부품 CSS가 읽는 색 토큰끼리의 쌍 12개를 두 테마에서 쟀다(원본 `scripts/check_contrast.py`와 같은 식). 기준 미달 0쌍. 여유가 가장 적은 쌍은 `check-border` / `surface-sunken`(밝음 3.11:1 · 어두움 4.04:1, 기준 3:1)이다.
+
+## 행동
+
+- 스크립트는 없다. 방향키 이동(라디오)과 Space(체크)는 브라우저가 한다.
+- 값은 폼 제출이나 `change` 이벤트로 읽는다.
+
+## 움직임
+
+- 바탕·테두리 전환은 `duration-quick`이다. 체크 선은 고를 때 `duration-medium`으로 그려지고, 풀 때 `duration-quick`으로 지워진다.
+
+## 관련
+
+- 관련 부품(README 글에 나온 차례): [Radio](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Radio.md), [Card](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Card.md), [SegmentedControl](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/SegmentedControl.md), [Checkbox](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Checkbox.md), [Badge](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Badge.md)
+- 기초 규칙(이 부품이 읽는 토큰의 쪽): [간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md), [글자](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/type.md), [모서리](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/radius.md), [색](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/color.md), [움직임](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/motion.md), [접근성](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/accessibility.md)
+- 원칙: [원칙](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/principles.md) · 문구: [문구](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/content.md) · 패턴: [패턴](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/patterns.md)
+
+## 끝나면 확인할 것
+
+1. 콘솔 오류가 0개인지 본다.
+2. 아이콘 자리가 모두 그려졌는지 본다. 콘솔에서 `document.querySelectorAll('i.ui-icon[data-icon]').length`가 `0`이면 `armatura.js`가 모두 svg 로 바꿨다.
+3. `<html data-theme>`을 `light`와 `dark`로 바꿔 한 번씩 연다. 글자가 바탕에 묻히지 않는지 본다.
+4. 색을 Armatura 토큰(`var(--text)` 같은)으로만 칠했는지 본다. 토큰끼리의 대비는 원본 검사 `scripts/check_contrast.py`(글자 4.5:1, 선·큰 글자 3:1)를 통과한 값이다. 제품이 새 색을 더했으면 그 글자·바탕 쌍을 같은 기준으로 잰다.
+5. 창 폭을 390px로 줄여 연다. 콘솔에서 `document.documentElement.scrollWidth <= innerWidth`가 `true`여야 가로 넘침이 없다. 이 문서의 「좁은 폭」 절대로 배치가 바뀌는지 본다.
+6. 키보드 Tab 으로 조작 요소를 모두 지나가 본다. 포커스 윤곽(2px `focus-ring`)이 보이고, 글자 없는 단추에는 `aria-label`이 있어야 한다.
+7. 간격 규칙을 검사한다. 검사기는 `tokens.json`을 한 폴더 위에서 읽는다:
+
+   ```sh
+   mkdir -p .armatura-check/scripts
+   curl -fsSL -o .armatura-check/scripts/check_spacing.py https://yjun1806.github.io/armatura/scripts/check_spacing.py
+   curl -fsSL -o .armatura-check/tokens.json https://yjun1806.github.io/armatura/tokens.json
+   python3 .armatura-check/scripts/check_spacing.py --root <화면 폴더> --verbose
+   ```
+
+   나온 경고(원시 간격 `padding: 13px`, `data-density` 없음 등)를 고친다.
+8. 위 「접근성」 키 표의 키를 하나씩 눌러 같은 동작이 일어나는지 본다.
+9. 「하지 말 것」 목록을 한 줄씩 결과와 대조한다.
+
+브라우저나 웹을 쓸 수 없어 위 번호 가운데 돌리지 못한 것이 있으면, 그 대신 글로 대조한다. 쓴 `ui-` 클래스가 모두 이 문서나 관련 짝 문서에 나오는지, `style`과 `<style>`의 색·간격이 모두 `var(--…)`인지, 글자 없는 단추에 `aria-label`이 있는지 본다. 돌리지 못한 확인은 결과 보고에 적는다.

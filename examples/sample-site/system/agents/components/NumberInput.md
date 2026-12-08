@@ -1,0 +1,317 @@
+# NumberInput
+
+Armatura 컴포넌트(분류: 입력). 숫자 입력 칸과 빼기·더하기 단추. 범위·간격·단위를 갖고 천 단위 쉼표로 보인다.
+
+- 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=NumberInput>
+- 원천: <https://yjun1806.github.io/armatura/components/NumberInput/README.md>, <https://yjun1806.github.io/armatura/components/NumberInput/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
+
+## 불러올 파일
+
+공개 주소는 저장소 `main`을 그대로 내보내므로 예고 없이 바뀐다. 시험에는 공개 주소를, 제품에는 내려받은 파일을 쓴다(`curl -fsSLO https://yjun1806.github.io/armatura/dist/armatura.css`, `curl -fsSLO https://yjun1806.github.io/armatura/dist/armatura.js` 또는 `git clone https://github.com/yjun1806/armatura.git`).
+
+| 무엇 | 공개 주소(시험용) | 복사 경로(Armatura 저장소 안) |
+| --- | --- | --- |
+| CSS(토큰 포함) | https://yjun1806.github.io/armatura/dist/armatura.css | `dist/armatura.css` |
+| 스크립트 | https://yjun1806.github.io/armatura/dist/armatura.js | `dist/armatura.js` |
+| 본문 글꼴 Pretendard | https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css | 없음(CDN) |
+| 코드 글꼴 IBM Plex Mono | https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap | 없음(CDN) |
+
+```html
+<!doctype html>
+<html lang="ko" data-theme="light" data-density="regular">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="armatura.css">
+</head>
+<body class="ui-root">
+  <main class="ui-page">
+    <header class="ui-page-header">
+      <div class="ui-page-header__row">
+        <h1 class="ui-page-header__title">쪽 제목</h1>
+        <div class="ui-page-header__actions"><!-- 쪽 동작 단추(있으면) --></div>
+      </div>
+      <p class="ui-page-header__desc">쪽 설명 한 줄</p>
+    </header>
+    <!-- 아래 「마크업」을 여기에 둔다. 절이 여럿이면 Section, 입력 칸 묶음은 FormLayout 으로 묶는다 -->
+  </main>
+  <script src="armatura.js"></script>
+</body>
+</html>
+```
+
+한 쪽 화면은 쪽 틀 `ui-page`(쪽 머리 `ui-page-header`)에 담는다. 쪽 틀과 절의 마크업은 [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md)·[Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md) README 「마크업」 첫 코드 그대로다:
+
+`Page`:
+
+```html
+<!-- 상단 막대 사이트: 한 열 쪽 -->
+<header class="ui-top-nav">…</header>
+<main class="ui-page">
+  <header class="ui-page-header">…</header>
+  …덩어리 또는 절…
+</main>
+
+<!-- 앱 틀 사이트: 본문 안의 쪽. 여백은 앱 틀 본문이 준다 -->
+<main class="ui-app-shell__main">
+  <div class="ui-page" data-frame="read">
+    <header class="ui-page-header">…</header>
+    <div class="ui-page__body">…절…</div>
+    <aside class="ui-page__aside"><nav class="ui-toc ui-toc--sticky" data-ui="toc">…</nav></aside>
+  </div>
+</main>
+
+<!-- 띠 쪽 -->
+<main class="ui-page" data-frame="bands">
+  <section class="ui-band">…</section>
+  <section class="ui-band ui-band--subtle">…</section>
+</main>
+
+<!-- 왼쪽 탐색이 있는 문서 사이트 -->
+<header class="ui-top-nav ui-top-nav--full">…</header>
+<div class="ui-page-shell">
+  <nav class="ui-page-shell__nav" aria-label="문서 탐색"><div class="ui-sidebar">…</div></nav>
+  <main class="ui-page" data-frame="read">…</main>
+</div>
+```
+
+`Section`:
+
+```html
+<section class="ui-section" aria-labelledby="s-open">
+  <div class="ui-section__header">
+    <div class="ui-section__heading">
+      <p class="ui-section__eyebrow">이번 주</p>
+      <div class="ui-section__titleline">
+        <h2 class="ui-section__title" id="s-open">열린 항목</h2>
+        <span class="ui-section__count">3</span>
+      </div>
+      <p class="ui-section__desc">아직 끝나지 않은 일을 보여 줍니다.</p>
+    </div>
+    <div class="ui-section__actions">
+      <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">항목 추가</button>
+    </div>
+  </div>
+  …내용…
+</section>
+```
+
+- `class="ui-root"`를 앱 바깥 요소에 단다. `data-theme`은 `light`·`dark`이고, 없으면 시스템 설정을 따른다.
+- `data-density`는 `compact` · `regular` · `spacious`다. 사이트 하나에 밀도 하나다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
+- 견본 테마(`ink`(먹) · `forest`(숲) · `plum`(자두))를 쓰려면 `armatura.css` 뒤에 `https://yjun1806.github.io/armatura/themes/<id>.css`를 더 불러온다([테마](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/themes.md)).
+- 이 부품만 담은 최소 묶음은 저장소에서 `python3 scripts/build_dist.py --pick NumberInput -o <폴더>`로 만든다. 이 부품이 쓰는 CSS 조각: `00-base.css`, `field.css`, `icon.css`, `number-input.css`, `zz-reduced-motion.css`. 전용 스크립트: `01-icons.js`, `number-input.js`. 아이콘: `trash`, `warning-circle`.
+- 토큰은 CSS 변수로 읽는다: 토큰 이름 앞에 `--`를 붙여 `var(--space-16)`·`var(--border)`·`var(--text-2)`처럼 쓴다. 아래 역할 토큰 밖의 이름(`control-md` 같은 원시 크기, 색)의 값과 쓰임은 [토큰](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/tokens.md)에서 가는 기초 쪽 짝 문서의 토큰 표에 있다.
+- 화면을 조립하는 간격·여백·높이·글자는 밀도 역할 토큰 28개다: `gap-tight` · `gap-item` · `gap-group` · `gap-block` · `gap-section` · `gap-aside` · `page-pad-top` · `page-pad-bottom` · `page-gutter` · `band-pad` · `pad-box-block` · `pad-box-inline` · `pad-row-block` · `control-h` · `control-icon` · `control-h-row` · `row-h` · `copy-body` · `copy-prose` · `copy-lead` · `copy-cell` · `copy-card` · `heading-page` · `heading-section` · `heading-card` · `heading-prose-2` · `heading-prose-3` · `read-max`. 원시 간격(`space-*`)은 부품 안쪽 고정 치수에만 쓴다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
+- 배치 분류 부품: [Accordion](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Accordion.md), [AppShell](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AppShell.md), [AspectRatio](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AspectRatio.md), [Card](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Card.md), [Cluster](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Cluster.md), [Container](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Container.md), [Divider](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Divider.md), [FormLayout](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/FormLayout.md), [Frame](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Frame.md), [Grid](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Grid.md), [Lines](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Lines.md), [Link](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Link.md), [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md), [ScrollArea](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/ScrollArea.md), [Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md), [Stack](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Stack.md), [Table](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Table.md), [Tabs](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Tabs.md). 가로 줄은 `ui-cluster`, 세로 쌓기는 `ui-stack`, 칸 나누기는 `ui-grid`이고, 클래스와 변형은 각 짝 문서에 있다.
+- 아이콘(`<i class="ui-icon" data-icon="<이름>"></i>`)은 `armatura.js`가 svg 로 바꾼다. 스크립트를 빼면 아이콘이 비어 보인다. 쓸 수 있는 이름 117개: `archive` · `arrow-clockwise` · `arrow-counter-clockwise` · `arrow-down` · `arrow-left` · `arrow-right` · `arrow-u-up-left` · `arrow-u-up-right` · `arrow-up` · `article` · `bell` · `bounding-box` · `brackets-curly` · `calendar-blank` · `calendar-plus` · `calendar-x` · `cards` · `caret-down` · `caret-left` · `caret-right` · `caret-up` · `chart-bar` · `chat-circle` · `chat-text` · `check` · `check-circle` · `check-square` · `clock` · `clock-counter-clockwise` · `columns` · `compass` · `copy` · `corners-in` · `cube` · `cursor-click` · `dots-three` · `dots-three-vertical` · `download-simple` · `export` · `eye` · `eye-slash` · `file` · `file-text` · `folder` · `folder-open` · `funnel` · `gear` · `git-pull-request` · `globe-hemisphere-east` · `globe-simple` · `heart` · `house` · `image` · `info` · `layout` · `link-simple` · `list` · `list-bullets` · `lock-simple` · `magnifying-glass` · `magnifying-glass-minus` · `magnifying-glass-plus` · `map-pin` · `minus` · `moon` · `palette` · `paperclip` · `pause` · `pencil-simple` · `person-arms-spread` · `play` · `plus` · `puzzle-piece` · `question` · `quotes` · `receipt` · `rocket-launch` · `ruler` · `shapes` · `shield-check` · `shopping-bag` · `shopping-cart` · `sidebar-simple` · `sign-out` · `signpost` · `sort-ascending` · `sparkle` · `squares-four` · `stack` · `star` · `storefront` · `sun` · `swatches` · `table` · `text-aa` · `text-align-center` · `text-align-left` · `text-align-right` · `text-b` · `text-italic` · `text-underline` · `textbox` · `timer` · `trash` · `tray` · `truck` · `upload-simple` · `user` · `user-circle` · `users` · `wallet` · `warning` · `warning-circle` · `wave-sine` · `wifi-slash` · `x` · `x-circle`.
+
+## 언제 쓰나
+
+- 수량·금액·비율처럼 정확한 숫자를 넣을 때 쓴다.
+
+### 쓰지 않을 때
+
+- 대략의 값을 끌어서 정하면 `Slider`다.
+- 계좌·전화번호처럼 계산하지 않는 숫자열은 `TextField`다.
+
+## 마크업
+
+```html
+<div class="ui-field">
+  <label class="ui-field__label" for="price">결제 금액</label>
+  <div class="ui-number-input" data-ui="number-input" data-min="1000" data-max="1000000" data-step="1000" data-unit="원" data-name="price">
+    <input class="ui-number-input__input" id="price" type="text" value="25000">
+  </div>
+  <div class="ui-field__help">1,000원 단위로 바뀝니다.</div>
+</div>
+```
+
+- 빼기·더하기 단추와 단위 글자, 폼 값을 담는 숨은 `input`은 스크립트가 만든다. 보이는 칸은 쉼표가 붙어서 폼 이름은 숨은 칸이 갖는다.
+- 속성: `data-min`·`data-max`·`data-step`(기본 1)·`data-page-step`(기본 step×10)·`data-unit`·`data-decimals`·`data-format="plain"`(쉼표 끔). 크기는 `ui-number-input--sm`·`--lg`.
+- 칸은 `role="spinbutton"`, `inputmode="decimal"`이다.
+- **폭은 내용 폭이다(2026-12-06).** 단추 둘 + 숫자 칸(`--_chars`, 기본 `8ch` = 「000,000」) + 단위 글자다. 넓은 칸에서도 늘지 않아 − 단추와 숫자 사이가 비지 않는다. 표 칸은 이 폭을 내용 폭으로 받아 「650,000 원」이 잘리지 않는다. 폭이 정해진 칸(격자 칸)이 이 폭보다 좁으면 숫자 칸만 줄어 상자가 칸 안에 든다(`min-width: 0`, 2026-12-07). 390px 두 열 격자(칸 약 175px)에서 + 단추가 칸 밖으로 잘리던 것을 고쳤다. 기본 크기·단위 「원」이면 약 190px, `--sm`이면 약 164px이다.
+- 자릿수가 다르면 `--_chars`를 바꾼다: 수량(최대 99)은 `style="--_chars: 3ch"`, 억 단위 금액은 `--_chars: 11ch`. 스크립트가 `data-max`의 자릿수(쉼표 포함)로 `--_chars`를 정해 줄 수 있다 — `el.style.setProperty("--_chars", `${Armatura.format.number(max).length}ch`)`. 지금 `number-input.js`는 이 계산을 하지 않으므로 필요하면 제품 스크립트에서 넣는다.
+- 놓인 칸을 다 채워야 하면 `ui-number-input--block`을 단다. 이때만 가운데 숫자 칸이 늘어난다.
+- 입력 칸 `ui-input--lg`(48px, `control-lg`)도 있어 `ui-btn--lg`와 높이가 맞는다.
+
+## 예시 묶음
+
+`preview.html`의 예시 묶음(`data-example`) 코드 그대로다. 하나만 보려면 `https://yjun1806.github.io/armatura/components/NumberInput/preview.html?example=<이름>`을 연다.
+
+### 수량
+
+단추를 누르고 있으면 계속 변한다. 위아래 화살표·PageUp/Down·Home/End도 된다
+
+```html
+<div class="ui-field">
+  <label class="ui-field__label" for="ni-qty">수량</label>
+  <div class="ui-number-input" data-ui="number-input" data-min="0" data-max="20" data-step="1" data-unit="개" data-name="qty">
+    <input class="ui-number-input__input" id="ni-qty" type="text" value="3" aria-describedby="ni-qty-help">
+  </div>
+  <div class="ui-field__help" id="ni-qty-help">0개에서 20개까지 담을 수 있습니다.</div>
+</div>
+```
+
+### 금액
+
+천 단위 쉼표는 칸을 벗어나면 붙고, 입력 중에는 원값이다. 범위 밖 값을 넣으면 값은 남고 오류가 보인다
+
+```html
+<div class="ui-field">
+  <label class="ui-field__label" for="ni-price">결제 금액</label>
+  <div class="ui-number-input" data-ui="number-input" data-min="1000" data-max="1000000" data-step="1000" data-page-step="10000" data-unit="원" data-name="price">
+    <input class="ui-number-input__input" id="ni-price" type="text" value="25000" aria-describedby="ni-price-help">
+  </div>
+  <div class="ui-field__help" id="ni-price-help">1,000원 단위로 바뀝니다.</div>
+</div>
+```
+
+### 소수와 백분율
+
+```html
+<div class="ui-field">
+  <label class="ui-field__label" for="ni-rate">할인율</label>
+  <div class="ui-number-input" data-ui="number-input" data-min="0" data-max="100" data-step="0.5" data-unit="%">
+    <input class="ui-number-input__input" id="ni-rate" type="text" value="12.5">
+  </div>
+</div>
+```
+
+### 오류
+
+범위 밖 값이 들어 있다
+
+```html
+<div class="ui-field">
+  <label class="ui-field__label" for="ni-err">최소 주문 금액</label>
+  <div class="ui-number-input" data-ui="number-input" data-min="1000" data-max="1000000" data-step="1000" data-unit="원">
+    <input class="ui-number-input__input" id="ni-err" type="text" value="200">
+  </div>
+</div>
+```
+
+### 크기
+
+작게
+
+```html
+<div class="ui-field">
+  <label class="ui-field__label" for="ni-sm">인원</label>
+  <div class="ui-number-input ui-number-input--sm" data-ui="number-input" data-min="1" data-max="10" data-unit="명" style="max-width: 200px">
+    <input class="ui-number-input__input" id="ni-sm" type="text" value="2">
+  </div>
+</div>
+```
+
+### 꺼짐 · 읽기 전용
+
+```html
+<div class="ui-stack ui-stack--16">
+  <div class="ui-field">
+    <label class="ui-field__label" for="ni-dis">수량</label>
+    <div class="ui-number-input" data-ui="number-input" data-min="0" data-unit="개">
+      <input class="ui-number-input__input" id="ni-dis" type="text" value="5" disabled>
+    </div>
+  </div>
+  <div class="ui-field">
+    <label class="ui-field__label" for="ni-ro">수량</label>
+    <div class="ui-number-input" data-ui="number-input" data-min="0" data-unit="개">
+      <input class="ui-number-input__input" id="ni-ro" type="text" value="1200" readonly>
+    </div>
+  </div>
+</div>
+```
+
+## 소비자가 주는 것
+
+- 이름표와 `id`, 범위·간격·단위, 폼 이름.
+- 꺼짐·읽기 전용은 칸의 `disabled`·`readonly`(바꾼 뒤에는 `refresh`). 서버 검증 오류는 `aria-invalid`와 오류 문장으로 건다.
+
+## 해야 할 것
+
+- 단위는 `data-unit`으로 붙이고 라벨에 반복하지 않는다.
+- 범위는 도움말에도 적는다.
+
+```html
+<div class="ui-field">
+  <label class="ui-field__label" for="dd-ni-a">결제 금액</label>
+  <div class="ui-number-input" data-ui="number-input" data-min="1000" data-max="1000000" data-step="1000" data-unit="원">
+    <input class="ui-number-input__input" id="dd-ni-a" type="text" value="25000">
+  </div>
+</div>
+```
+
+## 하지 말 것
+
+- 단위를 입력 글자 안에 섞어 쓰지 않는다. 값은 숫자뿐이다.
+- 자릿수가 긴 식별 번호에 쓰지 않는다.
+- `type="number"`로 바꾸지 않는다. 쉼표 표시와 한글 입력기 처리가 깨진다.
+
+```html
+<div class="ui-field">
+  <label class="ui-field__label" for="dd-ni-b">결제 금액(원)</label>
+  <input class="ui-input" id="dd-ni-b" type="text" value="25,000원">
+</div>
+```
+
+## 좁은 폭
+
+### 좁은 폭·손가락 화면
+
+- 손가락 화면(`pointer: coarse`)과 600px 미만 폭에서 기본 칸과 `--sm` 칸이 모두 44px 이다(2026-12-07, 작은 단추가 44px 로 커지는 규칙과 같다). 입력 글자는 16px 이상이라 iOS 가 포커스 때 화면을 확대하지 않는다(00-base.css). 빼기·더하기 단추 폭은 칸 높이를 따라 손가락 화면에서 42px 이 된다.
+- 테두리는 `control-border`다. 옅은 회색이라 바탕과 3:1 이 되지 않는다. 칸 경계는 칸 바탕(`surface`)과 이름표가 함께 알린다(`docs/foundations/color.md` 「색 — 두 층」). 마우스를 올렸을 때 진해지는 테두리(`border-hover`)는 마우스가 있는 화면에만 생긴다.
+- 빼기·더하기 단추의 hover 바탕은 마우스가 있는 화면에만 생긴다.
+- 고대비 모드(`forced-colors: active`)에서는 포커스 윤곽을 시스템 강조색(`Highlight`)으로 그린다.
+
+## 접근성
+
+| 키 | 동작 |
+| --- | --- |
+| ↑ · ↓ · Shift+↑ · Shift+↓ · PageUp · PageDown · Home · End | ↑·↓는 한 간격, Shift+↑·↓는 열 간격, PageUp·PageDown은 `data-page-step`, Home·End는 최소·최대다. |
+
+이 부품 CSS가 읽는 색 토큰끼리의 쌍 15개를 두 테마에서 쟀다(원본 `scripts/check_contrast.py`와 같은 식). 기준 미달 0쌍. 여유가 가장 적은 쌍은 `text-3` / `surface-hover`(밝음 5.12:1 · 어두움 4.93:1, 기준 4.5:1)이다.
+
+## 행동
+
+- ↑·↓는 한 간격, Shift+↑·↓는 열 간격, PageUp·PageDown은 `data-page-step`, Home·End는 최소·최대다. 단추는 누르고 있으면 반복한다.
+- 입력 중에는 원값(`25000`), 칸을 떠나면 쉼표(`25,000`)로 보인다. 숫자와 소수점·빼기만 받는다.
+- 오류 문장은 필드 묶음 `ui-field`의 맨 끝(도움말 아래)에 붙는다. 범위 밖 값에는 칸의 `setCustomValidity`도 걸려, `data-ui="field-validate"` 폼이 제출을 막는다.
+- 단추와 키는 범위 안으로 맞춘다. 직접 친 범위 밖 값은 남겨 두고 오류를 보인다(「1,000원 이상 1,000,000원 이하로 입력해 주세요」, 문구는 `data-range-error`).
+- 칸이 비어 있을 때 처음 누르면 범위에 든 0이 들어간다.
+- `ui-number-input:change`(`detail.value·valid`). 명령형: `Armatura.numberInput.getValue·setValue·refresh`.
+
+## 움직임
+
+단추 바탕은 `duration-quick`으로 바뀐다. 따로 움직이는 것은 없다.
+
+## 관련
+
+- 관련 부품(README 글에 나온 차례): [Slider](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Slider.md), [TextField](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/TextField.md)
+- 기초 규칙(이 부품이 읽는 토큰의 쪽): [간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md), [글자](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/type.md), [모서리](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/radius.md), [색](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/color.md), [움직임](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/motion.md), [레이아웃](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/layout.md), [접근성](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/accessibility.md)
+- 원칙: [원칙](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/principles.md) · 문구: [문구](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/content.md) · 패턴: [패턴](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/patterns.md)
+
+## 끝나면 확인할 것
+
+1. 콘솔 오류가 0개인지 본다.
+2. 아이콘 자리가 모두 그려졌는지 본다. 콘솔에서 `document.querySelectorAll('i.ui-icon[data-icon]').length`가 `0`이면 `armatura.js`가 모두 svg 로 바꿨다.
+3. `<html data-theme>`을 `light`와 `dark`로 바꿔 한 번씩 연다. 글자가 바탕에 묻히지 않는지 본다.
+4. 색을 Armatura 토큰(`var(--text)` 같은)으로만 칠했는지 본다. 토큰끼리의 대비는 원본 검사 `scripts/check_contrast.py`(글자 4.5:1, 선·큰 글자 3:1)를 통과한 값이다. 제품이 새 색을 더했으면 그 글자·바탕 쌍을 같은 기준으로 잰다.
+5. 창 폭을 390px로 줄여 연다. 콘솔에서 `document.documentElement.scrollWidth <= innerWidth`가 `true`여야 가로 넘침이 없다. 이 문서의 「좁은 폭」 절대로 배치가 바뀌는지 본다.
+6. 키보드 Tab 으로 조작 요소를 모두 지나가 본다. 포커스 윤곽(2px `focus-ring`)이 보이고, 글자 없는 단추에는 `aria-label`이 있어야 한다.
+7. 간격 규칙을 검사한다. 검사기는 `tokens.json`을 한 폴더 위에서 읽는다:
+
+   ```sh
+   mkdir -p .armatura-check/scripts
+   curl -fsSL -o .armatura-check/scripts/check_spacing.py https://yjun1806.github.io/armatura/scripts/check_spacing.py
+   curl -fsSL -o .armatura-check/tokens.json https://yjun1806.github.io/armatura/tokens.json
+   python3 .armatura-check/scripts/check_spacing.py --root <화면 폴더> --verbose
+   ```
+
+   나온 경고(원시 간격 `padding: 13px`, `data-density` 없음 등)를 고친다.
+8. 위 「접근성」 키 표의 키를 하나씩 눌러 같은 동작이 일어나는지 본다.
+9. 「하지 말 것」 목록을 한 줄씩 결과와 대조한다.
+
+브라우저나 웹을 쓸 수 없어 위 번호 가운데 돌리지 못한 것이 있으면, 그 대신 글로 대조한다. 쓴 `ui-` 클래스가 모두 이 문서나 관련 짝 문서에 나오는지, `style`과 `<style>`의 색·간격이 모두 `var(--…)`인지, 글자 없는 단추에 `aria-label`이 있는지 본다. 돌리지 못한 확인은 결과 보고에 적는다.

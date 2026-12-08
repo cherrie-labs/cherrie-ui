@@ -18,6 +18,10 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
   /* 견본 묶음 사이는 gap-section 하나다(쪽 바로 아래 견본 틀) */
   body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--gap-section); }
 </style>
+<!-- 에이전트용 짝 문서: build.py(agents.py)가 쪽마다 다시 쓴다. 손으로 고치지 않는다 -->
+<link rel="alternate" type="text/markdown" href="../../examples/sample-site/system/agents/components/BottomSheet.md" title="에이전트용 문서">
+<link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
+<!-- /에이전트용 짝 문서 -->
 </head>
 <body class="ui-root">
 <div class="pv-cap pv-control" style="text-align:center">손잡이를 끌어 올리면 전체, 내리면 닫힌다. 손잡이를 누르면 높이가 바뀐다. 창을 768px 이상으로 넓히면 「보기 설정」은 가운데 상자가 된다.</div>

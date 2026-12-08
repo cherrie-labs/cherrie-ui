@@ -1,0 +1,289 @@
+# Auth
+
+Armatura 템플릿(화면 견본, 분류: 로그인, 밀도: `regular`). 가운데 카드 하나로 이루어진 로그인 화면 견본이다. 화면 전체가 쪽 틀(`ui-page`)이고, 카드 안 제목과 설명은 쪽 머리(`ui-page-header`)다.
+
+- 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=TemplateAuth>
+- 원천: <https://yjun1806.github.io/armatura/components/TemplateAuth/README.md>, <https://yjun1806.github.io/armatura/components/TemplateAuth/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
+
+## 이 템플릿 스타일로 만들기
+
+1. 아래 「전체 마크업」을 새 HTML 파일로 저장한다. Armatura 두 줄(`armatura.css`·`armatura.js`)은 공개 주소로 넣어 두었다.
+2. 제품이면 두 줄의 주소를 내려받은 `armatura.css`·`armatura.js` 경로로 바꾼다(「불러올 파일」).
+3. 바깥 틀은 그대로 둔다. 이 견본의 배치 부품은 [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md), [Link](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Link.md), [Divider](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Divider.md)이다.
+4. 「화면 순서」의 자리마다 글과 데이터를 제품 것으로 바꿔 끼운다. 본문 글, 표·목록 행, `<script>` 안 데이터 배열이 바꿀 자리다.
+5. 클래스 이름, `data-*`·`aria-*` 속성 이름과 키워드 값(`data-ui="…"`, `aria-expanded` 등), `<style>`의 배치 규칙은 바꾸지 않는다. 사람이 읽는 속성 값(`aria-label`, 오류 문구 `data-error-*`)은 제품 글로 바꾼다. 새 자리가 필요하면 아래 부품의 짝 문서에서 마크업을 옮긴다.
+6. 쓰인 부품: [Alert](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Alert.md), [Icon](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Icon.md), [TextField](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/TextField.md), [Button](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Button.md), [Checkbox](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Checkbox.md), [Text](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Text.md), [Spinner](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Spinner.md), [Toast](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Toast.md). 부품마다 짝 문서의 「하지 말 것」을 지킨다.
+7. 「바꿔 쓸 때 지킬 것」과 「하지 말 것」을 지킨다.
+8. 「끝나면 확인할 것」을 돈다.
+
+## 불러올 파일
+
+공개 주소는 저장소 `main`을 그대로 내보내므로 예고 없이 바뀐다. 시험에는 공개 주소를, 제품에는 내려받은 파일을 쓴다(`curl -fsSLO https://yjun1806.github.io/armatura/dist/armatura.css`, `curl -fsSLO https://yjun1806.github.io/armatura/dist/armatura.js` 또는 `git clone https://github.com/yjun1806/armatura.git`).
+
+| 무엇 | 공개 주소(시험용) | 복사 경로(Armatura 저장소 안) |
+| --- | --- | --- |
+| CSS(토큰 포함) | https://yjun1806.github.io/armatura/dist/armatura.css | `dist/armatura.css` |
+| 스크립트 | https://yjun1806.github.io/armatura/dist/armatura.js | `dist/armatura.js` |
+| 본문 글꼴 Pretendard | https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css | 없음(CDN) |
+| 코드 글꼴 IBM Plex Mono | https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap | 없음(CDN) |
+
+- `class="ui-root"`를 앱 바깥 요소에 단다. `data-theme`은 `light`·`dark`이고, 없으면 시스템 설정을 따른다.
+- `data-density`는 `compact` · `regular` · `spacious`다. 사이트 하나에 밀도 하나다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
+- 견본 테마(`ink`(먹) · `forest`(숲) · `plum`(자두))를 쓰려면 `armatura.css` 뒤에 `https://yjun1806.github.io/armatura/themes/<id>.css`를 더 불러온다([테마](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/themes.md)).
+- 토큰은 CSS 변수로 읽는다: 토큰 이름 앞에 `--`를 붙여 `var(--space-16)`·`var(--border)`·`var(--text-2)`처럼 쓴다. 아래 역할 토큰 밖의 이름(`control-md` 같은 원시 크기, 색)의 값과 쓰임은 [토큰](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/tokens.md)에서 가는 기초 쪽 짝 문서의 토큰 표에 있다.
+- 화면을 조립하는 간격·여백·높이·글자는 밀도 역할 토큰 28개다: `gap-tight` · `gap-item` · `gap-group` · `gap-block` · `gap-section` · `gap-aside` · `page-pad-top` · `page-pad-bottom` · `page-gutter` · `band-pad` · `pad-box-block` · `pad-box-inline` · `pad-row-block` · `control-h` · `control-icon` · `control-h-row` · `row-h` · `copy-body` · `copy-prose` · `copy-lead` · `copy-cell` · `copy-card` · `heading-page` · `heading-section` · `heading-card` · `heading-prose-2` · `heading-prose-3` · `read-max`. 원시 간격(`space-*`)은 부품 안쪽 고정 치수에만 쓴다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
+- 배치 분류 부품: [Accordion](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Accordion.md), [AppShell](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AppShell.md), [AspectRatio](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AspectRatio.md), [Card](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Card.md), [Cluster](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Cluster.md), [Container](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Container.md), [Divider](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Divider.md), [FormLayout](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/FormLayout.md), [Frame](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Frame.md), [Grid](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Grid.md), [Lines](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Lines.md), [Link](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Link.md), [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md), [ScrollArea](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/ScrollArea.md), [Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md), [Stack](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Stack.md), [Table](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Table.md), [Tabs](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Tabs.md). 가로 줄은 `ui-cluster`, 세로 쌓기는 `ui-stack`, 칸 나누기는 `ui-grid`이고, 클래스와 변형은 각 짝 문서에 있다.
+- 아이콘(`<i class="ui-icon" data-icon="<이름>"></i>`)은 `armatura.js`가 svg 로 바꾼다. 스크립트를 빼면 아이콘이 비어 보인다. 쓸 수 있는 이름 117개: `archive` · `arrow-clockwise` · `arrow-counter-clockwise` · `arrow-down` · `arrow-left` · `arrow-right` · `arrow-u-up-left` · `arrow-u-up-right` · `arrow-up` · `article` · `bell` · `bounding-box` · `brackets-curly` · `calendar-blank` · `calendar-plus` · `calendar-x` · `cards` · `caret-down` · `caret-left` · `caret-right` · `caret-up` · `chart-bar` · `chat-circle` · `chat-text` · `check` · `check-circle` · `check-square` · `clock` · `clock-counter-clockwise` · `columns` · `compass` · `copy` · `corners-in` · `cube` · `cursor-click` · `dots-three` · `dots-three-vertical` · `download-simple` · `export` · `eye` · `eye-slash` · `file` · `file-text` · `folder` · `folder-open` · `funnel` · `gear` · `git-pull-request` · `globe-hemisphere-east` · `globe-simple` · `heart` · `house` · `image` · `info` · `layout` · `link-simple` · `list` · `list-bullets` · `lock-simple` · `magnifying-glass` · `magnifying-glass-minus` · `magnifying-glass-plus` · `map-pin` · `minus` · `moon` · `palette` · `paperclip` · `pause` · `pencil-simple` · `person-arms-spread` · `play` · `plus` · `puzzle-piece` · `question` · `quotes` · `receipt` · `rocket-launch` · `ruler` · `shapes` · `shield-check` · `shopping-bag` · `shopping-cart` · `sidebar-simple` · `sign-out` · `signpost` · `sort-ascending` · `sparkle` · `squares-four` · `stack` · `star` · `storefront` · `sun` · `swatches` · `table` · `text-aa` · `text-align-center` · `text-align-left` · `text-align-right` · `text-b` · `text-italic` · `text-underline` · `textbox` · `timer` · `trash` · `tray` · `truck` · `upload-simple` · `user` · `user-circle` · `users` · `wallet` · `warning` · `warning-circle` · `wave-sine` · `wifi-slash` · `x` · `x-circle`.
+
+## 푸는 문제
+
+- 이메일·비밀번호로 로그인하는 가장 흔한 화면을 접근성 규칙(보이는 label, 자동 완성, 오류 안내)까지 갖춰 둔다.
+- 실패하면 카드 위에 오류 알림이 뜨고, 기다리는 동안 단추가 「로그인 중」으로 바뀌어 두 번 눌리지 않는다.
+
+## 쓰는 컴포넌트
+
+`Page`(쪽 틀·쪽 머리) · `Alert` · `TextField` · `Checkbox` · `Button`(`--lg`, `--block`, 불러오는 중) · `Divider`(글자 든 선) · `Link`.
+
+## 행동
+
+- 비어 있는 칸은 `data-ui="field-validate"`가 제출 때 잡는다(문장은 `data-error`로 준다).
+- 눈 단추(`aria-pressed`)가 비밀번호 칸의 `type`을 `password`와 `text`로 바꾸고 아이콘과 `aria-label`도 바꾼다.
+- 로그인 요청 중에는 단추가 `aria-busy="true"`이고 `disabled`다. 실패하면 오류 알림을 보이고 비밀번호 칸으로 포커스를 돌려준다. 시연은 비밀번호가 `armatura`일 때만 성공한다.
+- 소셜 로그인 단추는 글자만 둔다. 제공자의 로고는 제품이 그 제공자의 규정대로 넣는다.
+
+## 바꿔 쓸 때 지킬 것
+
+- 비밀번호 보이기 단추는 입력 칸 안에 놓이는 자리가 컴포넌트에 없어 미리보기 `<style>`의 `.pv-reveal`로 배치했다. 제품 층에 같은 규칙(칸 오른쪽에 절대 배치, 칸 오른쪽 안쪽 여백 확보)을 둔다.
+- 오류 문장은 계정이 있는지 알려 주지 않는다. 「이메일 또는 비밀번호가 맞지 않습니다」처럼 둘을 함께 말한다.
+- `autocomplete`를 지킨다(`username`, `current-password`). 비밀번호 관리자가 동작해야 한다.
+- 회원가입·비밀번호 찾기는 링크이고 단추가 아니다.
+
+## 해야 할 것
+
+README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/principles.md)와 규칙 요약 <https://yjun1806.github.io/armatura/dist/AGENTS.armatura.md>를 따른다.
+
+## 하지 말 것
+
+- 비밀번호를 붙여 넣지 못하게 막지 않는다.
+- 오류를 토스트로만 알리지 않는다. 카드 위 알림이 남아 있어야 다시 읽을 수 있다.
+
+## 좁은 폭
+
+### 반응형
+
+- 카드는 `min(100%, 400px)`이다. 휴대폰에서는 화면 폭을 채우고 단추는 한 줄을 다 쓴다. 손으로 누르는 화면이라 주 단추와 소셜 단추가 `control-lg`다.
+
+## 접근성
+
+부품마다의 키와 낭독 규칙은 각 부품 짝 문서의 「접근성」에 있다. 공통 규칙은 [접근성](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/accessibility.md).
+
+## 쓰인 부품의 하지 말 것
+
+부품마다 README 「하지 말 것」 항목의 첫 문장이다. 전문과 예시는 그 부품의 짝 문서에 있다.
+
+### Page
+
+- 쪽 머리 1번 자리에 경로와 분류 라벨을 함께 두지 않는다.
+- 제품 CSS로 쪽 틀의 여백이나 `--page-gutter`·`--page-pad-*`를 다시 선언하지 않는다.
+- `read` 묶음을 가운데에 놓지 않는다.
+- 옆 칸으로 튀어나오는 넓은 덩어리를 두지 않는다.
+
+### Link
+
+- 「여기」「클릭」처럼 도착지를 알 수 없는 글자를 링크로 걸지 않는다.
+- 링크를 `div`나 `span`에 클릭 처리로 만들지 않는다.
+- 링크 색을 `accent`로 쓰지 않는다.
+
+### Divider
+
+- 모든 항목 사이에 선을 긋지 않는다.
+- 선을 색 띠나 두꺼운 줄로 꾸미지 않는다.
+
+### Alert
+
+- 색만으로 상태를 말하지 않는다.
+- 동작 결과를 알리려고 Alert를 띄우지 않는다.
+- 닫기 단추를 임의로 붙이지 않는다.
+
+### Icon
+
+- 이모지를 아이콘 대신 쓰지 않는다.
+- 다른 아이콘 세트를 섞지 않는다.
+- 아이콘을 손으로 그리지 않는다.
+
+### TextField
+
+- 자리표시 글자(`placeholder`)로 label을 대신하지 않는다.
+- 오류를 빨간 테두리만으로 알리지 않는다.
+- 꺼진 칸을 `opacity`로 흐리지 않는다.
+- 칸마다 `margin`으로 간격을 주지 않는다.
+
+### Button
+
+- 「확인」「예」처럼 무슨 일인지 알 수 없는 글자를 쓰지 않는다.
+- 꺼짐을 `opacity`로 흐리게 만들지 않는다.
+- 글자 단추에 바탕이나 좌우 여백을 따로 주지 않는다.
+- 아이콘 도구 단추(`ui-btn--ghost`)에 글자를 넣지 않는다.
+- 위험 단추를 주 단추처럼 화면 곳곳에 쓰지 않는다.
+- 키 단추를 목록의 행마다 두거나 한 화면에 둘 이상 두지 않는다.
+- `div`나 `span`에 클릭을 달아 단추를 흉내 내지 않는다.
+- 글자 없는 단추에 `aria-label`을 빼먹지 않는다.
+
+### Checkbox
+
+- label 없이 상자만 두지 않는다.
+- 하나만 고르는 목록에 쓰지 않는다.
+- 꺼짐을 `opacity`로 흐리지 않는다.
+- 상자 크기(18px)를 늘려 맞추지 않는다.
+
+### Text
+
+- 연한 `--subtle`로 꼭 읽어야 할 문장을 쓰지 않는다.
+- 새 글자 크기를 만들지 않는다.
+- 화면마다 `toLocaleString`으로 날짜를 따로 짜지 않는다.
+
+### Spinner
+
+- 한 화면에 스피너를 여러 개 흩뿌리지 않는다.
+- 오래 걸리는 일에 스피너만 두지 않는다.
+
+### Toast
+
+- 읽어야만 하는 안내나 경고를 Toast에 넣지 않는다.
+- 같은 결과를 토스트 여러 개로 반복하지 않는다.
+- 토스트 안에 입력 칸이나 긴 글을 넣지 않는다.
+
+## 전체 마크업
+
+`components/TemplateAuth/preview.html` 그대로다. 미리보기용 `standalone.js` 한 줄만 Armatura 두 줄로 바꾸고, 상대 주소를 공개 주소로 바꿨다. 그려진 모양: <https://yjun1806.github.io/armatura/components/TemplateAuth/preview.html>
+
+```html
+<!doctype html>
+<html lang="ko" data-density="regular"><head>
+<meta charset="utf-8"><title>TemplateAuth — preview</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://yjun1806.github.io/armatura/dist/armatura.css">
+<script src="https://yjun1806.github.io/armatura/dist/armatura.js"></script>
+<style>
+  body { margin: 0; background: var(--bg); }
+  /* 쪽 틀(ui-page)이 여백과 덩어리 사이를 준다. 이 화면만 가운데 축 하나에 놓는다 */
+  .pv-center { min-height: 100vh; place-items: center; align-content: center; }
+  .pv-card { width: min(100%, 400px); padding: var(--space-24); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); }
+  .pv-form { display: grid; gap: var(--space-16); }
+  .pv-brand { margin: 0; font: 600 16px/24px var(--font-display); letter-spacing: -0.01em; color: var(--text); }
+  .pv-label-row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-8); }
+  /* 칸 이름 줄의 보조 링크는 칸 이름(라벨 14px 굵게)보다 한 단계 작고 옅다. 본문 링크 크기면 칸 이름보다 먼저 눈에 띈다 */
+  .pv-label-row .ui-link { font: var(--type-body-sm); }
+  .pv-social { display: grid; gap: var(--space-8); }
+  .pv-foot { margin: 0; text-align: center; }
+  .pv-cap { margin: 0; font: 500 12px/16px var(--font-sans); color: var(--text-3); text-align: center; }
+</style></head>
+<body class="ui-root">
+<main class="ui-page pv-center">
+  <p class="pv-cap">시연 — 비밀번호를 armatura 로 넣으면 로그인된다. 다른 값은 오류가 난다.</p>
+  <div class="pv-card">
+    <div class="pv-form">
+      <p class="pv-brand">서비스 이름</p>
+      <header class="ui-page-header">
+        <div class="ui-page-header__row"><h1 class="ui-page-header__title">로그인</h1></div>
+        <p class="ui-page-header__desc">계정에 로그인해 작업을 이어 가세요.</p>
+      </header>
+
+      <div class="ui-alert ui-alert--danger" role="alert" id="au-alert" hidden>
+        <i class="ui-icon" data-icon="warning-circle"></i>
+        <div class="ui-alert__body">
+          <div class="ui-alert__title">로그인하지 못했습니다</div>
+          <div class="ui-alert__text">이메일 또는 비밀번호가 맞지 않습니다. 대소문자를 확인해 주세요.</div>
+        </div>
+      </div>
+
+      <form class="pv-form" id="au-form" data-ui="field-validate" novalidate>
+        <div class="ui-field">
+          <label class="ui-field__label" for="au-mail">이메일</label>
+          <input class="ui-input" id="au-mail" name="email" type="email" autocomplete="username" inputmode="email" placeholder="name@example.com" required data-error="이메일을 입력해 주세요.">
+        </div>
+        <div class="ui-field">
+          <div class="pv-label-row">
+            <label class="ui-field__label" for="au-pw">비밀번호</label>
+            <a class="ui-link ui-link--subtle" href="#">비밀번호를 잊으셨나요?</a>
+          </div>
+          <div class="ui-input-wrap">
+            <input class="ui-input" id="au-pw" name="password" type="password" autocomplete="current-password" required data-error="비밀번호를 입력해 주세요.">
+            <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm ui-input-wrap__end" id="au-eye" aria-label="비밀번호 보이기" aria-pressed="false"><i class="ui-icon" data-icon="eye"></i></button>
+          </div>
+        </div>
+        <label class="ui-check"><input type="checkbox" checked><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span>로그인 상태 유지</span></label>
+        <button type="submit" class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="au-submit">로그인</button>
+      </form>
+
+      <div class="ui-divider ui-divider--label" role="separator"><span class="ui-divider__label">또는</span></div>
+      <div class="pv-social">
+        <button type="button" class="ui-btn ui-btn--secondary ui-btn--lg ui-btn--block">Google로 계속하기</button>
+        <button type="button" class="ui-btn ui-btn--secondary ui-btn--lg ui-btn--block">Apple로 계속하기</button>
+      </div>
+      <p class="ui-text ui-text--muted pv-foot">계정이 없으신가요? <a class="ui-link" href="#">회원가입</a></p>
+    </div>
+  </div>
+</main>
+
+<script>
+(() => {
+  function start() {
+    const form = document.getElementById("au-form"), btn = document.getElementById("au-submit");
+    const pw = document.getElementById("au-pw"), eye = document.getElementById("au-eye"), alertEl = document.getElementById("au-alert");
+    eye.addEventListener("click", () => {
+      const show = pw.type === "password";
+      pw.type = show ? "text" : "password";
+      eye.setAttribute("aria-pressed", String(show));
+      eye.setAttribute("aria-label", show ? "비밀번호 숨기기" : "비밀번호 보이기");
+      eye.replaceChildren(Armatura.icon(show ? "eye-slash" : "eye"));
+    });
+    form.addEventListener("submit", e => {
+      if (e.defaultPrevented) return;
+      e.preventDefault();
+      alertEl.hidden = true;
+      btn.setAttribute("aria-busy", "true"); btn.disabled = true;
+      btn.innerHTML = '<span class="ui-spinner" aria-hidden="true"></span><span class="ui-btn__label">로그인 중</span>';
+      setTimeout(() => {
+        btn.removeAttribute("aria-busy"); btn.disabled = false; btn.textContent = "로그인";
+        if (pw.value === "armatura") Armatura.toast.show({ tone: "success", title: "로그인했습니다" });
+        else { alertEl.hidden = false; pw.focus(); }
+      }, 1000);
+    });
+  }
+  if (window.Armatura && document.readyState !== "loading") start(); else window.addEventListener("DOMContentLoaded", start);
+})();
+</script>
+</body></html>
+```
+
+## 관련
+
+- 쓰인 부품: [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md), [Link](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Link.md), [Divider](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Divider.md), [Alert](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Alert.md), [Icon](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Icon.md), [TextField](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/TextField.md), [Button](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Button.md), [Checkbox](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Checkbox.md), [Text](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Text.md), [Spinner](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Spinner.md), [Toast](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Toast.md)
+- 기초 규칙: [레이아웃](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/layout.md) · [간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md) · [접근성](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/accessibility.md)
+- 다른 템플릿: [템플릿](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/templates.md) · 원칙: [원칙](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/principles.md) · 패턴: [패턴](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/patterns.md)
+
+## 끝나면 확인할 것
+
+1. 콘솔 오류가 0개인지 본다.
+2. 아이콘 자리가 모두 그려졌는지 본다. 콘솔에서 `document.querySelectorAll('i.ui-icon[data-icon]').length`가 `0`이면 `armatura.js`가 모두 svg 로 바꿨다.
+3. `<html data-theme>`을 `light`와 `dark`로 바꿔 한 번씩 연다. 글자가 바탕에 묻히지 않는지 본다.
+4. 색을 Armatura 토큰(`var(--text)` 같은)으로만 칠했는지 본다. 토큰끼리의 대비는 원본 검사 `scripts/check_contrast.py`(글자 4.5:1, 선·큰 글자 3:1)를 통과한 값이다. 제품이 새 색을 더했으면 그 글자·바탕 쌍을 같은 기준으로 잰다.
+5. 창 폭을 390px로 줄여 연다. 콘솔에서 `document.documentElement.scrollWidth <= innerWidth`가 `true`여야 가로 넘침이 없다. 이 문서의 「좁은 폭」 절대로 배치가 바뀌는지 본다.
+6. 키보드 Tab 으로 조작 요소를 모두 지나가 본다. 포커스 윤곽(2px `focus-ring`)이 보이고, 글자 없는 단추에는 `aria-label`이 있어야 한다.
+7. 간격 규칙을 검사한다. 검사기는 `tokens.json`을 한 폴더 위에서 읽는다:
+
+   ```sh
+   mkdir -p .armatura-check/scripts
+   curl -fsSL -o .armatura-check/scripts/check_spacing.py https://yjun1806.github.io/armatura/scripts/check_spacing.py
+   curl -fsSL -o .armatura-check/tokens.json https://yjun1806.github.io/armatura/tokens.json
+   python3 .armatura-check/scripts/check_spacing.py --root <화면 폴더> --verbose
+   ```
+
+   나온 경고(원시 간격 `padding: 13px`, `data-density` 없음 등)를 고친다.
+8. 「화면 순서」의 자리가 모두 있고, 바꿔 끼운 글이 `copy.md` 문구 규칙(동사 단추, 「확인」 단추 금지)을 따르는지 본다.
+9. 넓은 폭(1440px)과 390px에서 각각 「반응형」·「좁은 폭」 절에 적힌 대로 배치가 바뀌는지 본다.
+
+브라우저나 웹을 쓸 수 없어 위 번호 가운데 돌리지 못한 것이 있으면, 그 대신 글로 대조한다. 쓴 `ui-` 클래스가 모두 이 문서나 관련 짝 문서에 나오는지, `style`과 `<style>`의 색·간격이 모두 `var(--…)`인지, 글자 없는 단추에 `aria-label`이 있는지 본다. 돌리지 못한 확인은 결과 보고에 적는다.

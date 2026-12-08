@@ -16,7 +16,11 @@
   .pv-scroll { height: 480px; overflow-y: auto; border-block: 1px solid var(--border); }
   /* 견본 안에서는 탐색 높이를 화면 높이(100dvh − 막대) 대신 내용 높이로 둔다 */
   #pf-shell .ui-page-shell__nav { height: auto; align-self: stretch; }
-</style></head>
+</style><!-- 에이전트용 짝 문서: build.py(agents.py)가 쪽마다 다시 쓴다. 손으로 고치지 않는다 -->
+<link rel="alternate" type="text/markdown" href="../../examples/sample-site/system/agents/components/Page.md" title="에이전트용 문서">
+<link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
+<!-- /에이전트용 짝 문서 -->
+</head>
 <body class="ui-root" data-audit-skip="같은 관계의 다른 단계: 쪽 틀 견본은 화면 한 장씩을 위아래 선으로 이어 붙여 실제 화면 폭 그대로 보인다">
 
 <p class="pv-cap">앱 틀 안의 읽는 쪽 — AppShell + ui-page[data-frame="read"][data-width="fill"]. 쪽 안쪽 폭이 896px 이상이면 목차가 본문 폭 오른쪽 끝에 붙고, 본문 칸이 남는 폭을 받는다(오른쪽만 비지 않게)</p>
