@@ -519,8 +519,6 @@ def build():
         "search": search,
         # 안내 쪽(시작하기·기초·패턴·문구·변경 기록·고치는 법)의 글과 원천에서 뽑은 사실(guides.py)
         "guides": guides(doc, comps, [{"id": g, "label": GROUP_KO.get(g, g)} for g in GROUP_ORDER], search["classes"]),
-        # 묶음 주소 규칙의 자료(dist/parts.json 그대로). 상세 쪽 「이 부품만 불러오기」와 시작하기 쪽 「쓰는 부품만 불러오기」가 assets/parts-url.js 로 읽는다
-        "parts": json.loads((ROOT / "dist" / "parts.json").read_text()),
     }
     data["guides"]["foundations"]["examples"] = foundation_examples(docs)
     body = json.dumps(data, ensure_ascii=False, indent=1)
@@ -536,6 +534,13 @@ def build():
         "/* build.py(component_doc.py)가 만든 파일. 손으로 고치지 않는다 — README·preview·src·CHANGELOG 를 바꾸면\n"
         "   python3 examples/sample-site/system/build.py 를 다시 실행한다. */\n"
         f"window.SystemComponentDocs = {json.dumps(docs, ensure_ascii=False, separators=(',', ':'))};\n")
+    # 묶음 주소 규칙의 자료(dist/parts.json 그대로, 약 70KB). 상세 쪽 「이 부품만 불러오기」와 시작하기 쪽 「쓰는 부품만 불러오기」만
+    # assets/parts-url.js 로 읽으므로, 모든 쪽이 받는 data.js 에 넣지 않고 따로 둔다(component.html·getting-started.html 만 부른다)
+    parts_target = HERE / "assets" / "parts-data.js"
+    parts_target.write_text(
+        "/* build.py 가 dist/parts.json 을 옮긴 파일. 손으로 고치지 않는다 — scripts/build_dist.py 뒤에\n"
+        "   python3 examples/sample-site/system/build.py 를 다시 실행한다. */\n"
+        f"window.SystemParts = {json.dumps(json.loads((ROOT / 'dist' / 'parts.json').read_text()), ensure_ascii=False, separators=(',', ':'))};\n")
     # 놀이터만 읽는 코드(템플릿 문서 · 예시 묶음 코드 · 견본 테마). 다른 쪽이 읽지 않게 따로 둔다
     pg = playground.build(templates, comps, docs, COMP, GROUP_KO)
     pg_target = HERE / "assets" / "playground-data.js"

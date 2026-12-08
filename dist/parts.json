@@ -193,8 +193,8 @@
   ]
  },
  "size": {
-  "dist/armatura.min.css": 41926,
-  "dist/armatura.min.js": 120108,
+  "dist/armatura.min.css": 41994,
+  "dist/armatura.min.js": 120309,
   "dist/parts/tokens.min.css": 4110,
   "dist/parts/css/00-base.min.css": 1383,
   "dist/parts/css/accordion.min.css": 535,
@@ -255,7 +255,7 @@
   "dist/parts/css/number-input.min.css": 739,
   "dist/parts/css/otp-input.min.css": 541,
   "dist/parts/css/overflow-list.min.css": 733,
-  "dist/parts/css/page.min.css": 1395,
+  "dist/parts/css/page.min.css": 1457,
   "dist/parts/css/pagination.min.css": 615,
   "dist/parts/css/popover.min.css": 539,
   "dist/parts/css/progress.min.css": 690,
@@ -297,7 +297,7 @@
   "dist/parts/css/upload.min.css": 840,
   "dist/parts/css/zz-reduced-motion.min.css": 318,
   "dist/parts/js/00-core.min.js": 2796,
-  "dist/parts/js/01-icons.min.js": 481,
+  "dist/parts/js/01-icons.min.js": 545,
   "dist/parts/js/02-format.min.js": 1594,
   "dist/parts/js/03-listbox.min.js": 2069,
   "dist/parts/js/04-date-util.min.js": 2353,

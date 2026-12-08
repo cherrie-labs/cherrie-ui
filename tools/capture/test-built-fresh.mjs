@@ -12,7 +12,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const BUILT = [
   'components/bundle.css', 'components/bundle.js',
   'dist/armatura.css', 'dist/armatura.js', 'dist/armatura.min.css', 'dist/armatura.min.js', 'dist/components.json', 'dist/parts.json', 'dist/AGENTS.armatura.md',
-  'examples/sample-site/system/assets/data.js', 'examples/sample-site/system/assets/component-docs.js', 'examples/sample-site/system/assets/playground-data.js', 'examples/sample-site/system/assets/playground-assets.js'
+  'examples/sample-site/system/assets/data.js', 'examples/sample-site/system/assets/component-docs.js', 'examples/sample-site/system/assets/playground-data.js', 'examples/sample-site/system/assets/playground-assets.js', 'examples/sample-site/system/assets/parts-data.js'
 ];
 const BUILDS = ['scripts/build_bundle.py', 'scripts/build_dist.py', 'examples/sample-site/system/build.py'];
 // 문서 사이트 쪽 HTML 의 겉 틀 뼈대(build.py 의 shell.py 가 다시 쓴다). 컴포넌트를 더하고 빌드를 빠뜨리면 정적 탐색이 낡는다

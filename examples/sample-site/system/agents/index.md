@@ -41,7 +41,7 @@
 
 ### 1. 파일을 가져온다
 
-- **쓰는 부품만(권하는 길):** 문서 사이트 부품 상세의 「이 부품만 불러오기」에 그 부품의 `<link>`·`<script>` 두 줄이 있다. 여럿이면 시작하기 쪽 「쓰는 부품만 불러오기」에서 함께 고른다. 판을 고정한 jsDelivr 묶음 주소라 제품에 그대로 쓴다. Button 하나면 약 11KB(brotli)다.
+- **쓰는 부품만(권하는 길):** 문서 사이트 부품 상세의 「이 부품만 불러오기」에 그 부품의 `<link>`·`<script>` 두 줄이 있다. 여럿이면 시작하기 쪽 「쓰는 부품만 불러오기」에서 함께 고른다. 판을 고정한 jsDelivr 묶음 주소라 제품에 그대로 쓴다. Button 하나면 약 11KB(brotli)다. 묶음에는 부품 미리보기에 나온 아이콘만 드니, 다른 아이콘은 「쓰는 부품만 불러오기」의 「더 쓸 아이콘」 칸에서 더한다([`USING.md`](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/getting-started.md) 2단계).
 - **전체 파일:** 시험하거나 여러 부품을 넓게 쓸 때는 `dist/armatura.min.css`(토큰 포함)·`dist/armatura.min.js`를 쓴다. 판 고정 주소는 `https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.1.<N>/dist/armatura.min.css`이고, 판 목록은 [릴리스](https://github.com/yjun1806/armatura/releases)에 있다. 주석이 있는 원본은 `.min`을 뺀 이름이다.
 - **복사:** 제품 저장소에 파일로 넣으려면 그 판의 릴리스 파일을 받거나, 이 저장소에서 `python3 scripts/build_dist.py --pick Button,Badge,Table -o <폴더>`로 고른 부품만 담은 원본 묶음을 만든다.
 
@@ -77,7 +77,7 @@
 ## 끝나면 확인할 것
 
 1. 콘솔 오류가 0개인지 본다.
-2. 아이콘 자리가 모두 그려졌는지 본다. 콘솔에서 `document.querySelectorAll('i.ui-icon[data-icon]').length`가 `0`이면 `armatura.js`가 모두 svg 로 바꿨다.
+2. 아이콘 자리가 모두 그려졌는지 본다. 콘솔에서 `document.querySelectorAll('i.ui-icon[data-icon]').length`가 `0`이면 `armatura.js`가 모두 svg 로 바꿨다. 0이 아니거나 콘솔에 경고 `Armatura: 없는 아이콘 <이름>`이 있으면, 묶음 주소에 그 아이콘(`icons/<이름>.min.js`)이 빠진 것이다. 「불러올 파일」의 아이콘 더하기대로 더한다.
 3. `<html data-theme>`을 `light`와 `dark`로 바꿔 한 번씩 연다. 글자가 바탕에 묻히지 않는지 본다.
 4. 색을 Armatura 토큰(`var(--text)` 같은)으로만 칠했는지 본다. 토큰끼리의 대비는 원본 검사 `scripts/check_contrast.py`(글자 4.5:1, 선·큰 글자 3:1)를 통과한 값이다. 제품이 새 색을 더했으면 그 글자·바탕 쌍을 같은 기준으로 잰다.
 5. 창 폭을 390px로 줄여 연다. 콘솔에서 `document.documentElement.scrollWidth <= innerWidth`가 `true`여야 가로 넘침이 없다. 이 문서의 「좁은 폭」 절대로 배치가 바뀌는지 본다.

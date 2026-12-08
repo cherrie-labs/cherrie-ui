@@ -2,8 +2,10 @@
 //   node tools/capture/test-parts.mjs            # 규칙 시험 + 그림 비교(브라우저)
 //   node tools/capture/test-parts.mjs --rules    # 규칙 시험만(브라우저 없이 몇 초)
 // 1. 묶음 주소 규칙: 부품 몇 개 → 기대 파일 목록과 차례, 늘 드는 파일, 의존 누락 없음(components.json 의 파일이 다 든다),
-//    없는 파일 없음, 긴 목록 나누기(주소마다 상한 이하·차례 유지), 판 없을 때 대신 쓰는 주소, 파이썬(scripts/parts.py)과
-//    문서 사이트(assets/parts-url.js) 두 구현이 부품마다 같은 답.
+//    없는 파일 없음, 긴 목록 나누기(주소마다 상한 이하·차례 유지), 판 없을 때 대신 쓰는 주소, 더한 아이콘(미리보기 밖 아이콘)의 자리와
+//    모르는 아이콘 알림, 파이썬(scripts/parts.py)과 문서 사이트(assets/parts-url.js) 두 구현이 부품마다 같은 답.
+// 3. 더한 아이콘 그리기: Button 묶음만으로 미리보기에 없는 아이콘(arrow-right)은 빈 <i> 로 남고(이 결함을 막으려고 더하는 길이 있다),
+//    그 아이콘을 더한 묶음은 svg 로 그린다.
 // 2. 그림 비교: 대표 부품·템플릿 미리보기를 ① 원본(tokens.css + bundle.css + bundle.js) ② 전체 압축판(armatura.min.*)
 //    ③ 그 부품의 묶음만(resolve 결과 파일을 차례대로 이은 것 — jsDelivr combine 이 하는 일)으로 그려 ①과 화소를 견준다.
 //    1200 밝음·1200 어두움·390 밝음. 다른 화소가 하나라도 있으면 실패다. 시연용 조작부(pv-demo)는 세 그림 모두에서 걷는다.
@@ -22,8 +24,8 @@ const sandbox = {};
 vm.runInNewContext(await fs.readFile(path.join(root, 'examples/sample-site/system/assets/parts-url.js'), 'utf8'), sandbox);
 const P = sandbox.ArmaturaParts;
 const plain = x => JSON.parse(JSON.stringify(x)); // vm 안에서 만든 배열은 다른 영역의 Array 라 deepEqual 이 어긋난다
-const resolve = names => plain(P.resolve(names, data));
-const urls = (names, tag) => plain(P.urls(names, data, tag));
+const resolve = (names, icons) => plain(P.resolve(names, data, icons));
+const urls = (names, tag, icons) => plain(P.urls(names, data, tag, icons));
 
 // ── 1. 규칙 ──
 let rules = 0;
@@ -41,6 +43,18 @@ const btn = resolve(['Button']);
 assert.deepEqual(btn.css, ['tokens.min.css', ...[...new Set([...comps.Button.css, ...data.always.css])].sort().map(f => `css/${f.slice(0, -4)}.min.css`)], 'Button CSS 목록(토큰 → 파일 이름 차례)'); rules++;
 assert.deepEqual(btn.js, ['js/00-core.min.js', ...comps.Button.icons.slice().sort().map(n => `icons/${n}.min.js`), 'js/01-icons.min.js'], 'Button JS 목록(코어 → 아이콘 자료 → 아이콘 실행)'); rules++;
 assert.deepEqual(btn.unknown, []); rules++;
+assert.deepEqual(btn.unknownIcons, []); rules++;
+
+// 더한 아이콘: 미리보기 밖 아이콘은 이름 차례로 아이콘 자료 사이에 들고, 이미 든 아이콘은 두 번 들지 않는다. 모르는 이름은 따로 돌려준다
+const names = plain(P.iconNames(data));
+ok(names.length === Object.keys(data.size).filter(k => k.startsWith(`${data.dir}icons/`)).length && names.includes('arrow-right'), '아이콘 이름 목록이 dist/parts/icons 와 다르다');
+ok(!comps.Button.icons.includes('arrow-right'), 'Button 미리보기에 arrow-right 가 생겼다 — 시험할 아이콘을 바꾼다');
+const btnIcon = resolve(['Button'], ['arrow-right', 'plus', '없는아이콘']);
+assert.deepEqual(btnIcon.js, ['js/00-core.min.js', ...[...new Set([...comps.Button.icons, 'arrow-right'])].sort().map(n => `icons/${n}.min.js`), 'js/01-icons.min.js'], 'Button + arrow-right JS 목록'); rules++;
+assert.deepEqual(btnIcon.css, btn.css, '아이콘을 더해도 CSS 는 같다'); rules++;
+assert.deepEqual(btnIcon.unknownIcons, ['없는아이콘'], '모르는 아이콘을 알리지 않았다'); rules++;
+ok(resolve([], ['x']).js.join() === 'js/00-core.min.js,icons/x.min.js,js/01-icons.min.js', '부품 없이 아이콘만 더한 목록');
+ok(urls(['Button'], 'v0.1.1', ['arrow-right']).js[0].includes('/icons/arrow-right.min.js,'), '판 고정 주소에 더한 아이콘이 없다');
 
 // 늘 드는 파일: 아무 부품도 고르지 않아도 토큰·기본·아이콘·움직임 줄이기와 코어·아이콘 실행
 const none = resolve([]);
@@ -111,19 +125,23 @@ for (const t of [undefined, '', '__ARMATURA_VERSION__', 'main', 'v0.1']) {
 ok(P.html(one).length === 2 && P.html(one)[0].startsWith('<link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/') && P.html(one)[1].startsWith('<script src="'), 'html 두 줄 꼴');
 
 // 파이썬과 같은 답: 부품 하나씩 전부 + 여러 묶음, 판 있음·없음
-const cases = [...all.map(n => [n]), ...sets, ['Button', '없는부품'], []];
+const ICON_CASES = [[['Button'], ['arrow-right']], [['Button', 'Dialog'], ['x', 'arrow-right', 'plus']], [[], ['x']], [['Button'], ['없는아이콘']], [all, names]];
+const cases = [...[...all.map(n => [n]), ...sets, ['Button', '없는부품'], []].map(c => [c, []]), ...ICON_CASES];
 const py = JSON.parse(execFileSync('python3', ['-c', `
 import json, sys
 sys.path.insert(0, "scripts")
 import parts
 data = parts.load()
 cases = json.loads(sys.stdin.read())
-print(json.dumps([[parts.resolve(c, data), parts.urls(c, data, "${tag}"), parts.urls(c, data), parts.html(parts.urls(c, data, "${tag}"))] for c in cases], ensure_ascii=False))
+print(json.dumps([[parts.resolve(c, data, i), parts.urls(c, data, "${tag}", i), parts.urls(c, data, None, i), parts.html(parts.urls(c, data, "${tag}", i))] for c, i in cases], ensure_ascii=False))
 `], { cwd: root, input: JSON.stringify(cases), maxBuffer: 1 << 28 }).toString());
-cases.forEach((c, i) => {
-  assert.deepEqual([resolve(c), urls(c, tag), urls(c), plain(P.html(P.urls(c, data, tag)))], py[i], `파이썬과 JS 가 다르다: ${c.join(',')}`);
+cases.forEach(([c, ic], i) => {
+  assert.deepEqual([resolve(c, ic), urls(c, tag, ic), urls(c, undefined, ic), plain(P.html(P.urls(c, data, tag, ic)))], py[i], `파이썬과 JS 가 다르다: ${c.join(',')} + 아이콘 ${ic.join(',')}`);
   rules++;
 });
+// CLI: 모르는 아이콘이면 1 로 끝나고, 더한 아이콘은 파일 목록에 든다
+ok(execFileSync('python3', ['scripts/parts.py', 'Button', '--icons', 'arrow-right', '--files'], { cwd: root }).toString().includes('icons/arrow-right.min.js'), 'CLI --icons 가 파일 목록에 없다');
+try { execFileSync('python3', ['scripts/parts.py', 'Button', '--icons', '없는아이콘'], { cwd: root, stdio: 'pipe' }); assert.fail('모르는 아이콘인데 0 으로 끝났다'); } catch (e) { ok(e.status === 1, `모르는 아이콘 종료 코드 ${e.status}`); }
 console.log(`test-parts 규칙: ${rules}건 통과(부품 ${all.length}개, 묶음 ${sets.length}개, 두 구현 ${cases.length}건 같음)`);
 
 if (process.argv.includes('--rules')) process.exit(0);
@@ -221,6 +239,29 @@ try {
       }
     }
   }));
+
+  // ── 3. 더한 아이콘 그리기 ──
+  const iconPage = async (icons) => {
+    const r = resolve(['Button'], icons);
+    const css = (await Promise.all(r.css.map(p => read(data.dir + p)))).join('\n');
+    const js = (await Promise.all(r.js.map(p => read(data.dir + p)))).join('\n');
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 200 } });
+    const page = await ctx.newPage();
+    const warns = [];
+    page.on('console', m => { if (m.type() === 'warning') warns.push(m.text()); });
+    await page.setContent(`<!doctype html><html lang="ko"><head><style>${css}</style><script>${js}</script></head><body>` +
+      `<button class="ui-btn" type="button"><i class="ui-icon" data-icon="plus"></i>더하기</button>` +
+      `<button class="ui-btn" type="button">다음<i class="ui-icon" data-icon="arrow-right"></i></button></body></html>`);
+    await page.waitForFunction(() => !document.querySelector('i[data-icon="plus"]'), null, { timeout: 10000 });
+    const drawn = await page.evaluate(() => ({ plus: !!document.querySelector('svg[data-icon="plus"]'), arrow: !!document.querySelector('svg[data-icon="arrow-right"]') }));
+    await ctx.close();
+    return { ...drawn, warns };
+  };
+  const without = await iconPage([]);
+  assert.ok(without.plus && !without.arrow && without.warns.some(w => w.includes('arrow-right') && w.includes('icons/arrow-right.min.js')), `더하지 않은 아이콘: ${JSON.stringify(without)}`);
+  const withIcon = await iconPage(['arrow-right']);
+  assert.ok(withIcon.plus && withIcon.arrow && !withIcon.warns.length, `더한 아이콘이 그려지지 않았다: ${JSON.stringify(withIcon)}`);
+  console.log('test-parts 아이콘: 더하지 않은 arrow-right 는 경고와 함께 빠지고, 더하면 svg 로 그려짐');
 } finally {
   await browser.close();
   server.close();

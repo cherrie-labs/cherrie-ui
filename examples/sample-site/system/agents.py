@@ -111,6 +111,12 @@ PARTS_MERGE = ("부품을 여럿 쓰면 부품마다 줄을 따로 넣지 않고
                "JS 는 `js/00-core.min.js`, `icons/…`(이름 차례), `js/01-icons.min.js`, 나머지 `js/…`(파일 이름 차례) 순으로 잇는다. "
                "한 주소가 8,000자를 넘으면 차례를 지킨 채 두 주소로 나눠 `<link>`·`<script>`를 한 줄씩 더 둔다. "
                "CSS 와 JS 를 한 주소에 섞지 않는다(jsDelivr 가 400 을 돌려준다).")
+# 묶음에 드는 아이콘의 한계와 더하는 길. 부품의 아이콘은 그 부품 미리보기에 나온 것뿐이다
+PARTS_ICONS = ("묶음에 드는 아이콘은 부품 미리보기에 나온 것뿐이다. 제품 마크업이 다른 아이콘(`data-icon=\"<이름>\"`)을 쓰면 "
+               "JS 묶음 주소의 `js/01-icons.min.js` 항목 바로 앞에 `gh/…/dist/parts/icons/<이름>.min.js` 항목을 같은 판으로 더한다(아이콘끼리는 이름 차례). "
+               "더하지 않으면 그 아이콘은 빈 `<i>`로 남고 콘솔에 경고(`Armatura: 없는 아이콘 <이름>`)만 찍힌다. "
+               "저장소에서는 `python3 scripts/parts.py <부품,…> --icons <이름,…> --tag v<판>`이 아이콘까지 넣은 주소를 만들고, "
+               "문서 사이트 시작하기 「쓰는 부품만 불러오기」의 「더 쓸 아이콘」 칸도 같다.")
 
 
 def parts_pinned(names):
@@ -348,7 +354,7 @@ class Common:
         out += [f"- 토큰은 CSS 변수로 읽는다: 토큰 이름 앞에 `--`를 붙여 `var(--space-16)`·`var(--border)`·`var(--text-2)`처럼 쓴다. 아래 역할 토큰 밖의 이름(`control-md` 같은 원시 크기, 색)의 값과 쓰임은 {self.index.link_page('tokens')}에서 가는 기초 쪽 짝 문서의 토큰 표에 있다.",
                 f"- 화면을 조립하는 간격·여백·높이·글자는 밀도 역할 토큰 {len(roles)}개다: {' · '.join(f'`{r['name']}`' for r in roles)}. 원시 간격(`space-*`)은 부품 안쪽 고정 치수에만 쓴다({self.foundation('foundations-space')}).",
                 f"- 배치 분류 부품: {', '.join(self.index.link(c) for c in layout)}. 가로 줄은 `ui-cluster`, 세로 쌓기는 `ui-stack`, 칸 나누기는 `ui-grid`이고, 클래스와 변형은 각 짝 문서에 있다.",
-                f"- 아이콘(`<i class=\"ui-icon\" data-icon=\"<이름>\"></i>`)은 `armatura.js`가 svg 로 바꾼다. 스크립트를 빼면 아이콘이 비어 보인다. 쓸 수 있는 이름 {len(self.icons)}개: {' · '.join(f'`{n}`' for n in self.icons)}."]
+                f"- 아이콘(`<i class=\"ui-icon\" data-icon=\"<이름>\"></i>`)은 `armatura.js`가 svg 로 바꾼다. 스크립트를 빼면 아이콘이 비어 보인다. 묶음 주소로 받았으면 그 묶음에 든 아이콘만 그려지므로, 다른 이름은 「불러올 파일」 첫 절대로 묶음에 더한다. 쓸 수 있는 이름 {len(self.icons)}개: {' · '.join(f'`{n}`' for n in self.icons)}."]
         return out
 
     def parts_lines(self, name, template):
@@ -358,7 +364,8 @@ class Common:
         if not (name and name in PARTS_DATA["components"]):
             return [f"쓰는 부품만 묶음 주소로 받는다. 부품 짝 문서마다 「불러올 파일」 첫 코드에 그 부품만 담은 `<link>`·`<script>` 두 줄이 있다. {PARTS_MERGE} "
                     f"문서 사이트 {self.index.link_page('getting-started')}의 「쓰는 부품만 불러오기」 칸이 같은 규칙으로 주소를 만든다. "
-                    f"부품마다 쓰는 파일 목록은 <{pub('dist/parts.json')}>의 `components`다. {whole}(brotli)이다.", ""]
+                    f"부품마다 쓰는 파일 목록은 <{pub('dist/parts.json')}>의 `components`다. {whole}(brotli)이다.", "",
+                    PARTS_ICONS, ""]
         u = parts_pinned([name])
         r = parts.resolve([name], PARTS_DATA)
         what = "템플릿" if template else "부품"
@@ -367,12 +374,14 @@ class Common:
                 f"jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 {kb(u['br']['css'])} · JS 약 {kb(u['br']['js'])}다({whole}). "
                 f"`<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <{RELEASES}>에 있다.", "",
                 "```html", *parts.html(u), "```", "",
+                f"이 묶음에 든 아이콘: {', '.join(f'`{p[6:-7]}`' for p in r['js'] if p.startswith('icons/')) or '없음'}. {PARTS_ICONS}", "",
                 PARTS_MERGE, ""]
 
     def check(self, extra=()):
         out = ["## 끝나면 확인할 것", "",
                "1. 콘솔 오류가 0개인지 본다.",
-               "2. 아이콘 자리가 모두 그려졌는지 본다. 콘솔에서 `document.querySelectorAll('i.ui-icon[data-icon]').length`가 `0`이면 `armatura.js`가 모두 svg 로 바꿨다.",
+               "2. 아이콘 자리가 모두 그려졌는지 본다. 콘솔에서 `document.querySelectorAll('i.ui-icon[data-icon]').length`가 `0`이면 `armatura.js`가 모두 svg 로 바꿨다. "
+               "0이 아니거나 콘솔에 경고 `Armatura: 없는 아이콘 <이름>`이 있으면, 묶음 주소에 그 아이콘(`icons/<이름>.min.js`)이 빠진 것이다. 「불러올 파일」의 아이콘 더하기대로 더한다.",
                "3. `<html data-theme>`을 `light`와 `dark`로 바꿔 한 번씩 연다. 글자가 바탕에 묻히지 않는지 본다.",
                "4. 색을 Armatura 토큰(`var(--text)` 같은)으로만 칠했는지 본다. 토큰끼리의 대비는 원본 검사 `scripts/check_contrast.py`(글자 4.5:1, 선·큰 글자 3:1)를 통과한 값이다. "
                "제품이 새 색을 더했으면 그 글자·바탕 쌍을 같은 기준으로 잰다.",

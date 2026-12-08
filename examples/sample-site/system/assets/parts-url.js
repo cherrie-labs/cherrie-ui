@@ -5,11 +5,22 @@
 (function (root) {
   const TAG = /^v\d+\.\d+\.\d+$/;
   const stem = f => f.replace(/\.[^.]+$/, "");
+  const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 
-  function resolve(names, data) {
+  /* 묶음에 넣을 수 있는 아이콘 이름(dist/parts/icons/ 파일마다 하나, 이름 차례) */
+  function iconNames(data) {
+    const head = `${data.dir}icons/`;
+    return Object.keys(data.size).filter(k => k.startsWith(head)).map(k => k.slice(head.length, -".min.js".length)).sort(cmp);
+  }
+
+  /* extra: 부품 미리보기 밖에서 더 쓰는 아이콘 이름. 부품의 icons 는 미리보기에 나온 것뿐이다 */
+  function resolve(names, data, extra) {
+    extra = extra || [];
     const comps = data.components;
     const unknown = names.filter(n => !comps[n]);
-    const css = new Set(data.always.css), js = new Set(data.always.js), icons = new Set();
+    const have = new Set(iconNames(data));
+    const unknownIcons = extra.filter(n => !have.has(n));
+    const css = new Set(data.always.css), js = new Set(data.always.js), icons = new Set(extra.filter(n => have.has(n)));
     names.filter(n => comps[n]).forEach(n => {
       comps[n].css.forEach(f => css.add(f));
       comps[n].js.forEach(f => js.add(f));
@@ -20,11 +31,11 @@
     data.order.js.forEach(f => {
       if (f === data.iconRuntime) {
         /* 이름 차례는 파이썬 sorted 와 같게 코드 단위로 견준다(localeCompare 를 쓰지 않는다) */
-        Array.from(icons).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)).forEach(n => jsPaths.push(`icons/${n}.min.js`));
+        Array.from(icons).sort(cmp).forEach(n => jsPaths.push(`icons/${n}.min.js`));
         jsPaths.push(`js/${stem(f)}.min.js`);
       } else if (js.has(f)) jsPaths.push(`js/${stem(f)}.min.js`);
     });
-    return { css: cssPaths, js: jsPaths, unknown };
+    return { css: cssPaths, js: jsPaths, unknown, unknownIcons };
   }
 
   function chunk(entries, data) {
@@ -41,22 +52,23 @@
     return out;
   }
 
-  function urls(names, data, tag) {
-    const r = resolve(names, data);
+  function urls(names, data, tag, extra) {
+    const r = resolve(names, data, extra);
+    const miss = { unknown: r.unknown, unknownIcons: r.unknownIcons };
     if (!(tag && TAG.test(tag))) {
       const full = data.full;
       return { css: [data.pages + full.css], js: [data.pages + full.js],
-        br: { css: data.size[full.css], js: data.size[full.js] }, pinned: false, unknown: r.unknown };
+        br: { css: data.size[full.css], js: data.size[full.js] }, pinned: false, ...miss };
     }
     const base = `gh/${data.repo}@${tag}/${data.dir}`;
     const sum = list => list.reduce((n, p) => n + data.size[data.dir + p], 0);
     return { css: chunk(r.css.map(p => base + p), data), js: chunk(r.js.map(p => base + p), data),
-      br: { css: sum(r.css), js: sum(r.js) }, pinned: true, unknown: r.unknown };
+      br: { css: sum(r.css), js: sum(r.js) }, pinned: true, ...miss };
   }
 
   function html(u) {
     return u.css.map(x => `<link rel="stylesheet" href="${x}">`).concat(u.js.map(x => `<script src="${x}"></script>`));
   }
 
-  root.ArmaturaParts = { resolve, urls, html };
+  root.ArmaturaParts = { resolve, urls, html, iconNames };
 })(typeof window !== "undefined" ? window : globalThis);

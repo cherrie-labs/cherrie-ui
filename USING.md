@@ -41,6 +41,8 @@ python3 scripts/brand.py "#e8590c"      # brand-50~900 생성 + tokens.css 다�
 
 부품마다 드는 파일은 `dist/parts.json`의 `components`(`dist/components.json`과 같다)에 있다. 미리보기에서 `<!-- pv-demo -->`로 감싼 시연용 조작부(OverflowList의 너비 막대 등)는 의존에 넣지 않는다. 다른 부품 안에서만 꾸미는 규칙(`.ui-chat__actions .ui-btn`, `body.ui-root:has(> .ui-page, > .ui-page-shell)`)도 의존으로 세지 않는다. 쪽 틀(`ui-page`)을 쓰는 화면이면 `Page`를 함께 고른다.
 
+**아이콘은 따로 더한다.** 부품에 드는 아이콘은 그 부품 미리보기에 나온 것뿐이다(Button은 `magnifying-glass`·`plus`·`trash`). 제품 마크업이 다른 아이콘(`data-icon="arrow-right"`)을 쓰면 시작하기 쪽 「쓰는 부품만 불러오기」의 「더 쓸 아이콘」 칸에서 고른다. 주소를 손으로 고치려면 JS 묶음 주소의 `js/01-icons.min.js` 항목 바로 앞에 `gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/arrow-right.min.js`를 쉼표로 더한다. 더하지 않으면 그 아이콘은 빈 `<i>`로 남고, 콘솔에는 오류가 아닌 경고(`Armatura: 없는 아이콘 arrow-right …`)만 찍힌다. 저장소에서는 `python3 scripts/parts.py Button --icons arrow-right --tag v0.1.<N>`이 같은 주소를 만든다.
+
 **전체 파일:** 시험하거나 여러 부품을 넓게 쓸 때는 합본을 부른다. 압축판 `armatura.min.css`(토큰 포함)·`armatura.min.js`가 기본이고, 주석이 있는 원본은 `.min`을 뺀 이름이다. npm 꾸러미는 내지 않는다. 판은 `v0.1.<N>`이고, PR이 병합될 때마다 N이 하나씩 오른다. 판 목록과 판마다 바뀐 내용은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```text

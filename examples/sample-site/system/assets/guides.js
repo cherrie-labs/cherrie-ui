@@ -37,29 +37,40 @@
     bindPick(data, view);
   }
 
-  /* ── 쓰는 부품만 불러오기: 부품·템플릿을 여럿 고르면 그 파일만 이은 묶음 주소 두 줄(parts-url.js). 고른 것은 MultiSelect 태그다 ── */
+  /* ── 쓰는 부품만 불러오기: 부품·템플릿을 여럿 고르면 그 파일만 이은 묶음 주소 두 줄(parts-url.js). 고른 것은 MultiSelect 태그다.
+     부품의 아이콘은 그 부품 미리보기에 나온 것뿐이라, 제품이 쓰는 다른 아이콘은 두 번째 칸에서 더 고른다(고르지 않으면 빈 <i> 로 남는다).
+     자료는 assets/parts-data.js(window.SystemParts)다 ── */
+  function multi(id, name, label, placeholder, help, options) {
+    return `<div class="ui-field"><label class="ui-field__label" for="${id}-input">${label}</label>` +
+      `<div class="ui-multi-select" data-ui="multi-select" data-name="${name}" data-max-visible="6"><div class="ui-multi-select__control"><div class="ui-multi-select__tags"><input class="ui-multi-select__input" id="${id}-input" type="text" placeholder="${placeholder}" aria-describedby="${id}-help"></div></div>` +
+      `<select class="ui-multi-select__source" hidden multiple>${options}</select></div>` +
+      `<p class="ui-field__help" id="${id}-help">${help}</p></div>`;
+  }
   function pick(data) {
-    if (!window.ArmaturaParts || !data.parts) return "";
-    const have = data.parts.components;
+    const D = window.SystemParts;
+    if (!window.ArmaturaParts || !D) return "";
+    const have = D.components;
     const groups = data.componentGroups.map(g => ({ label: g.label, items: data.components.filter(c => c.group === g.id && have[c.name]).map(c => ({ value: c.name, label: c.name })) }))
       .concat([{ label: "템플릿", items: (data.templates || []).filter(t => have[t.name]).map(t => ({ value: t.name, label: `${t.label} 템플릿` })) }])
       .filter(g => g.items.length);
     const options = groups.map(g => `<optgroup label="${esc(g.label)}">${g.items.map(o => `<option value="${esc(o.value)}">${esc(o.label)}</option>`).join("")}</optgroup>`).join("");
-    const body = `<div class="ui-field"><label class="ui-field__label" for="u-pick-input">쓸 부품</label>` +
-      `<div class="ui-multi-select" data-ui="multi-select" data-name="parts" data-max-visible="6"><div class="ui-multi-select__control"><div class="ui-multi-select__tags"><input class="ui-multi-select__input" id="u-pick-input" type="text" placeholder="부품·템플릿 이름으로 찾습니다" aria-describedby="u-pick-help"></div></div>` +
-      `<select class="ui-multi-select__source" hidden multiple>${options}</select></div>` +
-      `<p class="ui-field__help" id="u-pick-help">템플릿을 고르면 그 화면이 쓰는 부품이 모두 든다.</p></div>` +
-      `<div data-parts-out>${A.partsCode([], data)}</div>`;
+    const iconOptions = window.ArmaturaParts.iconNames(D).map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join("");
+    const body = multi("u-pick", "parts", "쓸 부품", "부품·템플릿 이름으로 찾습니다", "템플릿을 고르면 그 화면이 쓰는 부품이 모두 든다.", options) +
+      multi("u-pick-icons", "icons", "더 쓸 아이콘", "아이콘 이름으로 찾습니다", "부품에는 그 부품 미리보기에 나온 아이콘만 든다. 제품 마크업이 다른 아이콘(<code class=\"ui-code\">data-icon</code>)을 쓰면 여기서 더 고른다.", iconOptions) +
+      `<div data-parts-out>${A.partsCode([], [])}</div>`;
     return S.section("u-pick", "쓰는 부품만 불러오기", body, {
-      desc: inline("고른 부품이 쓰는 압축 파일만 jsDelivr가 차례대로 이어 보낸다. 부품이 쓰는 다른 부품과 아이콘도 함께 든다. 전체 파일(`armatura.min.css`·`armatura.min.js`)은 시험하거나 여러 부품을 넓게 쓸 때 부른다.")
+      desc: inline("고른 부품이 쓰는 압축 파일만 jsDelivr가 차례대로 이어 보낸다. 부품이 쓰는 다른 부품과 미리보기에 나온 아이콘도 함께 든다. 전체 파일(`armatura.min.css`·`armatura.min.js`)은 시험하거나 여러 부품을 넓게 쓸 때 부른다.")
     });
   }
   function bindPick(data, view) {
     const box = view.querySelector("#u-pick") && view.querySelector("[data-parts-out]");
     if (!box) return;
+    const chosen = { parts: [], icons: [] };
     view.addEventListener("ui-multi-select:change", e => {
-      if (!e.target.closest || !e.target.closest(".ui-section")?.querySelector("#u-pick")) return;
-      box.innerHTML = A.partsCode(e.detail.values, data);
+      const name = e.target.closest && e.target.closest(".ui-multi-select")?.dataset.name;
+      if (!(name in chosen) || !e.target.closest(".ui-section")?.querySelector("#u-pick")) return;
+      chosen[name] = e.detail.values;
+      box.innerHTML = A.partsCode(chosen.parts, chosen.icons);
     });
   }
 

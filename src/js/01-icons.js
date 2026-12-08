@@ -8,7 +8,8 @@
   function icon(name, opts) {
     opts ??= {};
     const set = ICONS[name];
-    if (!set) { console.warn(`Armatura: 없는 아이콘 ${name}`); return null; }
+    /* 묶음 주소(dist/parts)로 받으면 부품 미리보기에 나온 아이콘만 든다. 빠진 아이콘을 더하는 길을 경고에 적는다 */
+    if (!set) { console.warn(`Armatura: 없는 아이콘 ${name} — 묶음 주소로 받았으면 JS 묶음의 01-icons 앞에 icons/${name}.min.js 를 더한다`); return null; }
     const weight = set[opts.weight] ? opts.weight : "regular";
     const svg = document.createElementNS(NS, "svg");
     svg.setAttribute("viewBox", "0 0 256 256");
