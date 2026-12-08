@@ -69,13 +69,15 @@ python3 examples/sample-site/system/build.py
 <body class="ui-root" data-page="<NAV 의 key>">
 <a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
 <div class="ui-page-shell ui-page-shell--fold-lg" data-shell="frame">
-  <main id="main" class="ui-page" data-frame="read" data-width="fill" tabindex="-1"><div id="view" class="ui-page__body">…불러오는 중 뼈대…</div></main>
+  <main id="main" class="ui-page" data-frame="read" data-width="fill" data-aside="reserve" tabindex="-1"><div id="view" class="ui-page__body">…불러오는 중 뼈대…</div></main>
 </div>
 <script src="assets/data.js"></script>
 <script src="assets/app.js"></script>
 <script src="../../../components/bundle.js"></script>
 <script>SystemApp.boot((data, view) => { view.innerHTML = …; });</script>
 ```
+
+**본문 폭은 모든 문서 쪽이 같다.** 왼쪽 탐색이 있는 쪽은 목차가 있든 없든, 읽는 쪽(`read`)이든 목록 쪽(`content`: 토큰·컴포넌트·템플릿·샘플)이든 쪽 틀에 `data-aside="reserve"`를 단다(`Page` 「옆 칸 자리 잡아 두기」). 목차가 없는 쪽은 목차 칸을 비워 둔다. 그래서 본문 칸이 폭마다 한 자리다: 2560px x 656 · 폭 1200, 1920px 336 · 1200, 1440px 272 · 848, 1200px 272 · 896, 1024px 272 · 720, 768px 32 · 704, 390px 16 · 358. 전에는 1440px에서 목차 쪽 848 · 목록 쪽 1136, 2560px에서 시작선 656 · 800으로 갈렸다(2026-12-09). 빼는 쪽은 둘이다. 놀이터는 편집기 도구 쪽이라 `data-width="full"`로 넓히고, 테마는 왼쪽 탐색이 없는 구역이라 시작선이 탐색 칸만큼 다르며 고르기 칸 + 견본 화면 두 칸을 자기 폭으로 짠다. 1440px에서 테마 쪽을 848로 줄이면 견본 화면(1024px 배치)이 86%에서 약 60%로 줄어 글자가 읽히지 않는다. `node tools/capture/test-docs-width.mjs`가 문서 쪽 26곳(상세 넷 · 샘플 설명 셋 포함) × 7폭에서 제목 x · 본문 칸 x · 폭 차이 0을 시험한다.
 
 | 자리 | 무엇 | 컴포넌트 |
 | --- | --- | --- |

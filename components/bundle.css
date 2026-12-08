@@ -3369,8 +3369,25 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
 .ui-app-shell:has(> .ui-app-shell__grid > .ui-app-shell__main > .ui-page[data-frame="read"][data-width="fill"] > .ui-page__aside:not([hidden])) { --_content: var(--_page-fill); }
 :has(> .ui-page[data-frame="read"][data-width="fill"] > .ui-page__aside:not([hidden])) > .ui-top-nav .ui-top-nav__inner { --content-max: var(--_page-fill); }
 /* 옆 칸이 없는 읽는 쪽: 빈 옆 칸 자리를 남기지 않고 본문 칸이 쪽 안쪽 폭을 다 받는다(한쪽만 비지 않게 — Page README 「한쪽 빈 상자」).
-   문단(ui-text--prose · 쪽 머리 설명 · ui-prose)도 본문 칸 끝까지 간다 */
-.ui-page[data-frame="read"]:not(:has(> .ui-page__aside:not([hidden]))) { grid-template-columns: minmax(0, 1fr); }
+   문단(ui-text--prose · 쪽 머리 설명 · ui-prose)도 본문 칸 끝까지 간다. 옆 칸 자리를 잡아 둔 쪽(data-aside="reserve", 아래)은 뺀다 */
+.ui-page[data-frame="read"]:not([data-aside="reserve"]):not(:has(> .ui-page__aside:not([hidden]))) { grid-template-columns: minmax(0, 1fr); }
+/* 옆 칸 자리 잡아 두기(data-aside="reserve"): 목차가 있든 없든, 목록 쪽(content)이든 읽는 쪽(read)이든 본문 칸의 시작선과 폭이 같다.
+   채우는 읽는 쪽의 옆 칸이 있을 때와 같은 여백(--_page-fill 상한)과 칸 나눔(본문 1fr + gap-aside + 옆 칸)을 늘 쓰고, 옆 칸이 없으면 그 칸을 비워 둔다.
+   쪽마다 목차 유무가 달라도 본문 폭이 같아야 하는 문서 사이트(system)에 단다. 전에는 같은 사이트에서 1440 화면 본문이 목차 쪽 848 · 목록 쪽 1136,
+   2560 화면 시작선이 목차 쪽 656 · 목록 쪽 800 으로 갈렸다(2026-12-09). 접히는 폭(쪽 안쪽 968 미만)에서는 빈 칸을 두지 않고 한 열이 된다.
+   여백 식은 쪽 상자 폭(100%)만 읽어 쿼리가 필요 없고, 칸 나눔만 ui-page 컨테이너 쿼리가 접는다 */
+.ui-page[data-aside="reserve"] {
+  padding-inline: max(var(--page-gutter), calc((100% - var(--_page-fill)) / 2));
+  grid-template-columns: minmax(0, 1fr) var(--side-width); column-gap: var(--gap-aside);
+}
+.ui-page[data-aside="reserve"] > * { grid-column: 1; }
+.ui-page[data-aside="reserve"] > .ui-page__aside { grid-column: 2; }
+@container ui-page (max-width: 967.98px) {
+  .ui-page[data-aside="reserve"] > *, .ui-page[data-aside="reserve"] > .ui-page__aside { grid-column: 1 / -1; }
+}
+.ui-app-shell__main > .ui-page[data-aside="reserve"] { padding-inline: 0; }
+.ui-app-shell:has(> .ui-app-shell__grid > .ui-app-shell__main > .ui-page[data-aside="reserve"]) { --_content: var(--_page-fill); }
+:has(> .ui-page[data-aside="reserve"]) > .ui-top-nav .ui-top-nav__inner { --content-max: var(--_page-fill); }
 .ui-page[data-frame="read"] > * { grid-column: 1; }
 .ui-page[data-frame="read"] > .ui-page__aside { grid-column: 2; grid-row: 1 / -1; --_folded: 0; }
 /* 쪽 안쪽 폭 896px 미만: 옆 칸이 쪽 머리 바로 아래, 본문 위로 온다. 목차는 접힌 한 줄이 된다(TableOfContents 스크립트가 --_folded 를 읽는다) */
@@ -3402,7 +3419,8 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
   .ui-page[data-frame="read"]:not([data-width="fill"]):has(> .ui-page__aside:not([hidden])) > * { --_full-extra: calc(var(--gap-aside) + var(--side-width)); --_full-ok: 1; }
 }
 @container ui-page (min-width: 968px) {
-  .ui-page[data-frame="read"][data-width="fill"]:has(> .ui-page__aside:not([hidden])) > * { --_full-extra: calc(var(--gap-aside) + var(--side-width)); --_full-ok: 1; }
+  .ui-page[data-frame="read"][data-width="fill"]:has(> .ui-page__aside:not([hidden])) > *,
+  .ui-page[data-aside="reserve"] > * { --_full-extra: calc(var(--gap-aside) + var(--side-width)); --_full-ok: 1; }
 }
 /* 앱 틀 본문은 상단 막대 아래에서 스크롤하는 상자다. 붙는 자리는 스크롤 상자의 위 여백(page-pad-top) 안쪽이라 --_top 을 0 으로 둔다.
    여백을 한 번 더 더하면 스크롤하지 않은 처음 화면에서도 목차가 쪽 머리보다 아래에서 시작한다.
