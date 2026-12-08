@@ -268,7 +268,7 @@ try {
     assert(f.titleAbove, `390 ${f.id} 제목이 접힌 덩어리 위에 없다`);
     assert(f.h >= 44 && f.w >= 44, `390 ${f.id} 머리 단추 누름 범위 ${f.w}×${f.h}`);
     // 역할 절은 표 뒤의 규칙 글만 접는다(역할 표는 그대로 보인다)
-    assert(f.rest >= 1 && /^README\.md 규칙 — /.test(f.label), `390 ${f.id} 역할 표가 접혔거나 규칙 글 접힘 머리가 다르다: ${f.label}`);
+    assert(f.rest >= 1 && /^color\.md 규칙 — /.test(f.label), `390 ${f.id} 역할 표가 접혔거나 규칙 글 접힘 머리가 다르다: ${f.label}`);
     assert.match(f.label, /— .+ \d+/, `390 ${f.id} 머리 글자에 든 것의 개수가 없다: ${f.label}`);
     const said = Object.fromEntries([...f.label.matchAll(/(카드|문단|항목|표) (\d+)/g)].map(m => [m[1], +m[2]]));
     const seen = Object.fromEntries(Object.entries(f.count).filter(([, k]) => k));

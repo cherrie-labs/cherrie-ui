@@ -1,0 +1,37 @@
+# 저장소 지도
+
+저장소의 폴더와 파일이 무엇인지, 무엇을 손으로 고치지 않는지 적는다.
+
+## 저장소 지도
+
+| 자리 | 무엇 |
+| --- | --- |
+| `tokens.json` → `tokens.css` | 토큰 원본과 만들어진 CSS 변수 |
+| `themes/` | 견본 테마 세 벌의 원천 `themes.json`과 덮어쓰기 CSS(`<id>.css`, `tokens.css` 다음에 불러온다) |
+| `src/css`·`src/js` | 컴포넌트 원본. 컴포넌트마다 한 파일이고, `build_bundle.py`가 이 파일들을 묶어 `components/bundle.*`를 만든다 |
+| `components/` | 컴포넌트별 문서·미리보기와 합본 `bundle.css`·`bundle.js` |
+| `dist/` | 한 파일 합본과 컴포넌트 목록 `components.json`, 가져다 쓰는 프로젝트에 두는 규칙 요약 파일 `AGENTS.armatura.md` |
+| `patterns.md`·`copy.md` | 반복 문제의 해법, 표준 문구 |
+| `docs/brand/` | Armatura 상징 SVG·PNG와 쓰는 법(`docs/brand/README.md`) |
+| `docs/layout.md`·`examples/layouts/` | 배치 구조(원시 블록 다섯, 쌓임 설계, 옮기기 단계)와 영역 틀·폭 선 조립 예시 아홉 개 |
+| `scripts/` | 만들기와 검사(아래) |
+| `docs/principles.md`·`docs/foundations/` | 원칙과 기초 규칙. 문서 사이트 「원칙」·「기초」 쪽의 글이다 |
+| `docs/platform.md`·`docs/extending.md`·`docs/decisions.md` | 브라우저 기능과 스크립트 행동, 바꾸고 더하는 법, 사용자 결정으로 정한 예외의 이유 |
+| `ROADMAP.md`·`docs/maintaining.md` | 앞으로 할 일, 고친 뒤 다시 만들고 검사하는 순서 |
+
+```bash
+python3 scripts/build_tokens.py     # tokens.json → tokens.css, themes/themes.json → themes/*.css
+python3 scripts/build_bundle.py     # src → components/bundle.*, 전체 목록
+python3 scripts/build_dist.py       # dist/ 합본과 규칙 요약 파일
+python3 scripts/build_rules.py --check   # dist/AGENTS.armatura.md 가 docs/·USING.md 와 맞는지
+python3 scripts/check_contrast.py   # 글자·바탕 대비 검사
+python3 scripts/brand.py "#E64885"  # 대표색 하나로 brand 열 단계 만들기
+```
+
+만든 파일(`tokens.css` · `components/bundle.*` · `components/Catalog/preview.html` · `dist/` · `examples/sample-site/system/assets/data.js`·`component-docs.js`, README 의 `count:` 표식 안 숫자)은 손으로 고치지 않는다. 브랜치를 합칠 때 이 파일들이 충돌하면 원본(`src/` · `components/*/README.md`·`preview.html` · `tokens.json`)만 풀고, main 위에서 위 명령과 `python3 examples/sample-site/system/build.py`를 다시 돌려 만든다.
+
+## 컴포넌트 폴더
+
+- 컴포넌트마다 `components/<이름>/README.md`(언제 쓰나·마크업·하지 말 것)와 `preview.html`(그대로 옮겨 쓰는 예시)이 있다.
+
+각 컴포넌트의 마크업은 `components/<이름>/preview.html`이 보여 주고(브라우저로 바로 열어도 된다. 파일로 열면 `components/standalone.js`가 `tokens.css`·`bundle.*`를 불러온다), 언제 쓰고 무엇을 넘기는지는 같은 폴더의 `README.md`가 말한다. 반복 문제의 해법은 `patterns.md`, 표준 문구는 `copy.md`, 다른 프로젝트·아티팩트에서 가져다 쓰는 법은 `USING.md`에 있다.

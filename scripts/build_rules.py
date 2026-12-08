@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """규칙 요약 파일 AGENTS.armatura.md 를 만든다 — 가져다 쓰는 프로젝트의 루트에 두는 파일이다.
 
-원천은 README.md 와 USING.md 의 절이다(SOURCES). 옮기는 법은 둘이다.
-  verbatim  절 본문을 그대로 옮긴다. USING.md 의 절 전부와 README.md 「간격 — 그릇이 정한다」「상태 색」
+원천은 USING.md 와 docs/ 의 규칙 파일(docs/principles.md, docs/foundations/*.md)의 절이다(SOURCES). 옮기는 법은 둘이다.
+  verbatim  절 본문을 그대로 옮긴다. USING.md 의 절 전부와 「간격 — 그릇이 정한다」(space.md)「상태 색」(color.md)
   first     목록 항목마다 첫 문장만 옮긴다. 첫 문장이 30자 이하로 짧거나 다음 문장이 예외·대신을 말하면 둘째 문장까지,
-            항목 안에 들여 쓴 표가 있으면 표도 옮긴다. README.md 의 「글자」와 원칙 절(내용·조립·사람이 짠 화면처럼·접근성·아이콘)
-이 파일은 가져다 쓰는 프로젝트의 루트에 놓이므로, 글 속 `README.md`·`components/…` 같은 원본 경로(원본에 실제로 있는 것)는
-`<Armatura 원본>/README.md` 처럼 앞에 원본 표시를 붙인다. 코드 블록 안은 건드리지 않는다.
+            항목 안에 들여 쓴 표가 있으면 표도 옮긴다. 「글자」(type.md)와 원칙 절(principles.md 의 내용·조립·사람이 짠 화면처럼, 접근성·아이콘)
+이 파일은 가져다 쓰는 프로젝트의 루트에 놓이므로, 글 속 `docs/principles.md`·`components/…` 같은 원본 경로(원본에 실제로 있는 것)는
+`<Armatura 원본>/docs/principles.md` 처럼 앞에 원본 표시를 붙인다. 코드 블록 안은 건드리지 않는다.
 글을 손으로 다시 쓰지 않으니 원천을 고치면 이 파일도 다시 만들어야 한다. 원천 절의 제목이 바뀌어 못 찾으면 종료 코드 1이다.
 
   python3 scripts/build_rules.py            # dist/AGENTS.armatura.md 를 쓴다(build_dist.py 도 함께 쓴다)
@@ -33,14 +33,14 @@ SOURCES = [
     ("USING.md", "3. 프로젝트에 넣는다", 3, "프로젝트에 넣을 때", "verbatim"),
     ("USING.md", "4. 밀도와 폭을 고른다", 3, "밀도와 폭", "verbatim"),
     ("USING.md", "5. 화면을 짠다", 3, "화면을 짤 때", "verbatim"),
-    ("README.md", "간격 — 그릇이 정한다", 3, "간격", "verbatim"),
-    ("README.md", "상태 색 — 색 하나에 뜻 하나", 3, "상태 색", "verbatim"),
-    ("README.md", "글자", 3, "글자", "first"),
-    ("README.md", "내용 원칙", 2, "문구", "first"),
-    ("README.md", "조립 원칙", 2, "조립", "first"),
-    ("README.md", "사람이 짠 화면처럼", 2, "사람이 짠 화면처럼", "first"),
-    ("README.md", "접근성", 2, "접근성", "first"),
-    ("README.md", "아이콘", 2, "아이콘", "first"),
+    ("docs/foundations/space.md", "간격 — 그릇이 정한다", 2, "간격", "verbatim"),
+    ("docs/foundations/color.md", "상태 색 — 색 하나에 뜻 하나", 2, "상태 색", "verbatim"),
+    ("docs/foundations/type.md", "글자", 2, "글자", "first"),
+    ("docs/principles.md", "내용 원칙", 2, "문구", "first"),
+    ("docs/principles.md", "조립 원칙", 2, "조립", "first"),
+    ("docs/principles.md", "사람이 짠 화면처럼", 2, "사람이 짠 화면처럼", "first"),
+    ("docs/foundations/accessibility.md", "접근성", 2, "접근성", "first"),
+    ("docs/foundations/icons.md", "아이콘", 2, "아이콘", "first"),
     ("USING.md", "하지 말 것", 2, "하지 말 것", "verbatim"),
 ]
 # 첫 문장 뒤 문장이 이 말을 담으면 앞 문장의 예외·대안을 설명하는 것이라 함께 옮긴다
@@ -191,12 +191,12 @@ def render() -> str:
     out = [
         "# Armatura 규칙 요약",
         "",
-        f"<!-- {GENERATED}. Armatura 원본의 scripts/build_rules.py 가 README.md·USING.md 에서 만든다. 원본 CHANGELOG.md {date} 절까지. -->",
+        f"<!-- {GENERATED}. Armatura 원본의 scripts/build_rules.py 가 USING.md·docs/ 에서 만든다. 원본 CHANGELOG.md {date} 절까지. -->",
         "",
         "이 프로젝트의 화면은 Armatura의 토큰과 `ui-` 부품으로 짠다. "
-        "아래는 원본의 `USING.md` 절과 `README.md` 「간격」「상태 색」 절은 그대로, 나머지 `README.md` 절은 항목마다 첫 문장(짧거나 예외를 말하면 둘째 문장까지)만 옮긴 것이다.",
+        "아래는 원본의 `USING.md` 절과 「간격」「상태 색」 절은 그대로, 나머지 `docs/` 규칙 절은 항목마다 첫 문장(짧거나 예외를 말하면 둘째 문장까지)만 옮긴 것이다.",
         "",
-        f"`{ORIGIN}/`로 시작하는 경로와 글 속의 「README 「글자」」 같은 문서 이름은 이 프로젝트가 아니라 Armatura 원본 저장소를 가리킨다. "
+        f"`{ORIGIN}/`로 시작하는 경로와 글 속의 `docs/foundations/type.md` 「글자」 같은 문서 이름은 이 프로젝트가 아니라 Armatura 원본 저장소를 가리킨다. "
         "규칙 전문과 부품마다의 마크업은 원본에서 읽는다.",
     ]
     for source, title, level, label, how in SOURCES:
@@ -213,7 +213,7 @@ def render() -> str:
                 out += ["", it, ""]
             else:
                 out.append(origin_paths(first_sentence(it)))
-    out += ["", "## 원본과 브라우저 하한", "", "원천: `USING.md` 첫 절 앞 목록", ""] + intro(texts["USING.md"])
+    out += ["", "## 원본과 브라우저 하한", "", "원천: `USING.md` 첫 절 앞 목록", ""] + [origin_paths(x) for x in intro(texts["USING.md"])]
     out += [
         "",
         "## 검사",
@@ -252,7 +252,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.check:
             path = folder / NAME
             if stale(path):
-                print(f"낡았다: {path} 가 README.md·USING.md 와 다르다. python3 scripts/build_rules.py 로 다시 만든다", file=sys.stderr)
+                print(f"낡았다: {path} 가 USING.md·docs/ 와 다르다. python3 scripts/build_rules.py 로 다시 만든다", file=sys.stderr)
                 return 1
             print(f"맞다: {path}")
             return 0

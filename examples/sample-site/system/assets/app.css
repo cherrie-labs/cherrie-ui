@@ -249,7 +249,7 @@
     background: linear-gradient(var(--text-3), var(--text-3)) left center / 40% var(--space-6) no-repeat; }
   .app-gutter__row:last-child { border-block-end: 0; }
   /* 600px 미만: 표가 띠 위까지 나가 화면 끝에 닿고, 행 글자는 제목과 같은 선(띠 안쪽 끝) */
-  /* README 「배치」: 위·아래 선만 border-subtle, 바탕은 페이지 바탕 bg */
+  /* docs/foundations/layout.md 「배치」: 위·아래 선만 border-subtle, 바탕은 페이지 바탕 bg */
   .app-gutter--bleed .app-gutter__table { margin-inline: calc(var(--space-16) * -1); /* spacing: 그림 속 띠 폭(16)만큼 밖으로 */ border-inline: 0; border-radius: 0;
     border-block-color: var(--border-subtle); background: var(--bg); }
   .app-gutter--bleed .app-gutter__row { margin-inline: var(--space-16) 0; /* spacing: 그림 속 띠 폭(16)만큼 안으로 */ }

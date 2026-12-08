@@ -44,7 +44,7 @@
     })[c]);
   }
   /* 메타 줄(Text 의 ui-text--meta): 「 · 」로 잇던 짧은 항목들. 항목마다 span 하나이고 점은 CSS 가 항목 앞에 그린다.
-     줄 첫머리 점은 숨겨지므로 줄 끝에 「·」가 매달리지 않는다(README 「메타 줄」). parts 는 이미 그린 HTML 조각이다 */
+     줄 첫머리 점은 숨겨지므로 줄 끝에 「·」가 매달리지 않는다(docs/foundations/type.md 「줄바꿈 단위」의 메타 줄). parts 는 이미 그린 HTML 조각이다 */
   function meta(parts) { return `<span class="ui-text--meta">${parts.map(p => `<span>${p}</span>`).join("")}</span>`; }
   /* 「 · 」로 이은 짧은 항목 글이면 항목 배열, 아니면 null. 문장(마침표로 끝나는 문장이 든 글)은 나누지 않는다 — 문장 속 「 · 」는 쉼표처럼 줄 끝에 와도 된다.
      코드(`…`) 안의 「 · 」에서는 나누지 않는다 */

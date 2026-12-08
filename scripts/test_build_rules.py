@@ -42,9 +42,9 @@ class RenderTest(unittest.TestCase):
         # 제품 루트에 놓이는 파일이라 원본 경로는 「<Armatura 원본>/」으로 시작한다. 제품 쪽 경로·이름은 그대로다
         text = br.render()
         reading = text.split("\n## 먼저 읽을 것\n", 1)[1].split("\n## ", 1)[0]
-        for path in ("README.md", "components/<이름>/README.md", "components/Template*/", "patterns.md", "copy.md"):
+        for path in ("docs/principles.md", "docs/foundations/", "components/<이름>/README.md", "components/Template*/", "patterns.md", "copy.md"):
             self.assertIn(f"`{br.ORIGIN}/{path}`", reading, path)
-        self.assertNotIn("1. `README.md`", text)
+        self.assertNotIn("1. `docs/principles.md`", text)
         for kept in ("`vendor/armatura/`", "`armatura.css`", "`preview.html`", "`https://cdn.jsdelivr.net/"):
             self.assertIn(kept, text)
         self.assertEqual(br.origin_paths("```\nscripts/build_dist.py `README.md`\n```"), "```\nscripts/build_dist.py `README.md`\n```")
@@ -67,10 +67,10 @@ class RenderTest(unittest.TestCase):
         # 짧은 첫 문장은 따를 행동이 없으니 둘째 문장까지
         self.assertEqual(br.first_sentence("- 주제에서 출발한다. 색은 제품의 세계에서 가져온다. 셋째."),
                          "- 주제에서 출발한다. 색은 제품의 세계에서 가져온다.")
-        # 둘째 문장이 예외를 말하면 함께 옮긴다(README 접근성 control-border)
-        readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        item = next(i for i in br.items(br.section(readme, "접근성", 2, "README.md")) if "control-border" in i)
-        self.assertIn("사용자 의견으로 정한 예외다", br.first_sentence(item))
+        # 둘째 문장이 예외를 말하면 함께 옮긴다(docs/foundations/accessibility.md 접근성 control-border)
+        src = (ROOT / "docs/foundations/accessibility.md").read_text(encoding="utf-8")
+        item = next(i for i in br.items(br.section(src, "접근성", 2, "docs/foundations/accessibility.md")) if "control-border" in i)
+        self.assertIn("사용자 결정에 따른 예외다", br.first_sentence(item))
         text = br.render()
         for line in ("- 사람이 아는 이름으로 부른다. 「웹훅 설정」 대신 「알림 받을 곳」.", "- 주제에서 출발한다. 색, 사진, 글꼴 변형은 그 제품의 세계에서 가져온다."):
             self.assertIn(line, text)
@@ -120,7 +120,7 @@ class PasteTest(unittest.TestCase):
         text = text.replace("~/Documents/projects/armatura/", "")
         paths = set(re.findall(r"(?<![\w/~.:@])((?:[a-z_]+/)+[\w.*]*/?|[A-Z]+(?:\.[a-z]+)?\.md)", text))
         # 안내문의 네 단계(가져오기 · 규칙 읽기 · 견본에서 시작 · 검사)가 가리키는 파일
-        for p in ("USING.md", "README.md", "dist/AGENTS.armatura.md", "components/Template*/", "scripts/check_spacing.py"):
+        for p in ("USING.md", "docs/principles.md", "docs/foundations/", "dist/AGENTS.armatura.md", "components/Template*/", "scripts/check_spacing.py"):
             self.assertIn(p.rstrip("/"), {x.rstrip("/") for x in paths} | {x.split("armatura/", 1)[-1] for x in paths}, p)
         for p in sorted(paths):
             if p in ("AGENTS.md", "CLAUDE.md", "AGENTS.armatura.md"):  # 가져다 쓰는 프로젝트 쪽 파일

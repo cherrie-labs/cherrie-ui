@@ -79,7 +79,7 @@ def pairs():
         if not bg.endswith("-hover"):
             yield "accent", bg, 3
     # 입력 칸·선택 상자·보조 단추의 평소 테두리(control-border)는 일부러 옅어 WCAG 1.4.11 을 채우지 않는다.
-    # 사용자 결정에 따른 예외다(README 「색」 절). hover 선은 경계 대비를 대신하지 못하므로 여기서 재지 않고 HOVER_STEPS 로 「보이는가」만 본다.
+    # 사용자 결정에 따른 예외다(docs/foundations/color.md 「색 — 두 층」, 이유는 docs/decisions.md). hover 선은 경계 대비를 대신하지 못하므로 여기서 재지 않고 HOVER_STEPS 로 「보이는가」만 본다.
     # 체크박스·라디오·스위치·선택 카드 표식처럼 테두리가 곧 모양인 표식(check-border)은 평소에도 3:1 이다
     for bg in ("bg", "surface", "surface-raised", "surface-sunken", "bg-side"):
         yield "check-border", bg, 3

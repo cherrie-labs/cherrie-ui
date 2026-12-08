@@ -1357,7 +1357,7 @@ button.ui-card { inline-size: 100%; font: inherit; text-align: start; }
 .ui-cluster--16 { --_gap: var(--space-16); }
 .ui-cluster--24 { --_gap: var(--space-24); }
 .ui-cluster--32 { --_gap: var(--space-32); }
-/* 역할 변형: 숫자 대신 「어디 안의 간격인가」로 고른다. 값은 밀도(data-density)를 따른다 — README 「간격」
+/* 역할 변형: 숫자 대신 「어디 안의 간격인가」로 고른다. 값은 밀도(data-density)를 따른다 — docs/foundations/space.md 「간격」
    --tight 한 항목의 두 줄 · --item 한 줄에 나란한 요소 · --group 상자 안 · --block 절 안 덩어리 · --section 쪽 안 큰 덩어리 */
 .ui-cluster--tight { --_gap: var(--gap-tight); }
 .ui-cluster--item { --_gap: var(--gap-item); }
@@ -4335,7 +4335,7 @@ body.ui-root > .ui-page-shell { flex: 1 1 auto; }
 .ui-stack--16 { --_gap: var(--space-16); }
 .ui-stack--24 { --_gap: var(--space-24); }
 .ui-stack--32 { --_gap: var(--space-32); }
-/* 역할 변형: 숫자 대신 「어디 안의 간격인가」로 고른다. 값은 밀도(data-density)를 따른다 — README 「간격」
+/* 역할 변형: 숫자 대신 「어디 안의 간격인가」로 고른다. 값은 밀도(data-density)를 따른다 — docs/foundations/space.md 「간격」
    --tight 한 항목의 두 줄 · --item 한 줄에 나란한 요소 · --group 상자 안 · --block 절 안 덩어리 · --section 쪽 안 큰 덩어리 */
 .ui-stack--tight { --_gap: var(--gap-tight); }
 .ui-stack--item { --_gap: var(--gap-item); }

@@ -1,7 +1,7 @@
 /* 테마 견본 화면(theme-preview.html). 같은 화면을 견본 테마마다 그대로 보여, 테마가 바꾸는 값(브랜드 색·글꼴·모서리·그림자)만 달라 보이게 한다.
    내용은 샘플 상점 「소담 공방」의 데이터(../commerce/assets/data/catalog.js · ../store/assets/data/store-data.js, 기준 시각 2026-12-04 14:00)에서 읽는다.
    손님 화면(상품 카드 · 주문 폼 · 상담 대화)은 상점처럼 consumer 프리셋 안에 두어 주 단추가 키 컬러 면이고,
-   관리 화면(재고 표)은 프리셋 없이 기본 검정 주 단추다(README 「소비자 화면 프리셋」).
+   관리 화면(재고 표)은 프리셋 없이 기본 검정 주 단추다(docs/foundations/color.md 「소비자 화면 프리셋」).
    부모 쪽과 주고받는 메시지:
      받음 { type: "armatura:sample-theme", id, theme }  → 견본 테마 CSS 와 밝음·어두움을 바꾼다(다시 열지 않는다)
      보냄 { type: "armatura:preview-height", height }    → 부모가 iframe 높이를 내용에 맞춘다 */

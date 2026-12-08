@@ -5,7 +5,7 @@
 
 견본 테마는 토큰의 값 네 묶음만 바꾼다: 브랜드 색 열 단계(brand-50~900), 글꼴(font-sans·display·mono),
 모서리(radius-xs~xl), 그림자(shadow-xs~lg). 의미 토큰(bg·text·accent·key …)의 이름과 별칭은 그대로라
-부품 CSS 를 고치지 않아도 화면 전체가 따라온다(README 「뼈대와 살」). 이 네 묶음 밖의 토큰을 적으면 멈춘다.
+부품 CSS 를 고치지 않아도 화면 전체가 따라온다(docs/principles.md 「뼈대와 살」). 이 네 묶음 밖의 토큰을 적으면 멈춘다.
 
 브랜드 열 단계는 대표색(brand) 하나에서 scripts/brand.py 의 build 로 만든다 — 같은 명도 사다리와 대비 조건을 지킨다.
 대비·색상각 검사는 check_contrast.py 가 견본 테마마다 두 테마(밝음·어두움)×프리셋으로 다시 잰다.

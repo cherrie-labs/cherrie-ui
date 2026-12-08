@@ -88,7 +88,7 @@
 | 어디서 보이나 | 무엇 | 원인 |
 | --- | --- | --- |
 | 위쪽 내비게이션의 장바구니 개수(`ui-badge--count`) | 0개일 때 `hidden`을 달아도 「0」 배지가 보인다. 이 샘플은 0개면 배지를 그리지 않는 것으로 피했다(`app.js` `updateCount`) | `bundle.css`에 전역 `[hidden] { display: none }`이 없고 컴포넌트마다 따로 둔다. `.ui-badge { display: inline-flex }`가 브라우저 기본 `[hidden]`을 이긴다. Badge 말고도 `[hidden]` 규칙이 없는 부품은 같을 것으로 추정 |
-| `cart.html?cart=demo` 주문 금액의 무료 배송 막대 값(`ui-progress-field__value`) | 「329,400원 / 50,000원」의 「원」이 고정폭 글꼴 대체 글자로 그려져 글자 사이가 벌어진다 | 값 자리가 `font-mono`다. README 「글자」는 한글 문장에 고정폭 글꼴을 쓰지 말라고 하는데, 값에 단위가 붙으면 한글이 들어간다 |
+| `cart.html?cart=demo` 주문 금액의 무료 배송 막대 값(`ui-progress-field__value`) | 「329,400원 / 50,000원」의 「원」이 고정폭 글꼴 대체 글자로 그려져 글자 사이가 벌어진다 | 값 자리가 `font-mono`다. `docs/foundations/type.md` 「글자」는 한글 문장에 고정폭 글꼴을 쓰지 말라고 하는데, 값에 단위가 붙으면 한글이 들어간다 |
 | `checkout.html?…&done=1` 주문 번호 줄(`ui-metadata--horizontal` + `ui-metadata__copy`) | 키 「주문 번호」가 값 글자보다 약 7px 위에 놓인다 | 값 칸 안의 32px 복사 단추가 줄 높이를 키우는데 키는 위쪽에 맞춘다(추정) |
 
 결함은 아니지만 알아 둘 것: Phosphor 묶음(`vendor/phosphor/`)에 장바구니·가방·트럭 아이콘이 없어 장바구니 단추는 글자로만 둔다.

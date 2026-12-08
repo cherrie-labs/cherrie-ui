@@ -194,7 +194,7 @@
     {
       "name": "system-foundations-color",
       "path": "foundations-color.html",
-      "note": "색: 역할 토큰 표(펼침·견본 칩과 이름·쓰임 한 줄, 600px 미만 감싸개 폭에서 두 줄 목록 행: 견본·이름·펼침 / 두 테마 값·쓰임), 원시 팔레트 띠, README 「색」"
+      "note": "색: 역할 토큰 표(펼침·견본 칩과 이름·쓰임 한 줄, 600px 미만 감싸개 폭에서 두 줄 목록 행: 견본·이름·펼침 / 두 테마 값·쓰임), 원시 팔레트 띠, docs/foundations/color.md"
     },
     {
       "name": "system-foundations-type",
@@ -254,7 +254,7 @@
     {
       "name": "system-contributing",
       "path": "contributing.html",
-      "note": "기여: 저장소 지도·확장법·README 절 통계·CONTRIBUTING.md"
+      "note": "고치는 법: 저장소 지도·확장법·README 절 통계·docs/maintaining.md"
     }
   ]
 }

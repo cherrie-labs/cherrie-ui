@@ -33,7 +33,7 @@
     const dlg = Armatura.byId(idOrEl);
     if (!isDialog(dlg) || !Armatura.modal.open(dlg)) return;
     firstFocus(dlg).focus();
-    dlg.dispatchEvent(new CustomEvent("ui-dialog:open", { bubbles: true })); /* 옛 이름도 보낸다(다음 큰 판에서 뺀다) */ dlg.dispatchEvent(new CustomEvent("ui-dialog-open", { bubbles: true }));
+    dlg.dispatchEvent(new CustomEvent("ui-dialog:open", { bubbles: true })); /* 옛 이름도 보낸다(저장소 안 사용처를 다 옮기면 뺀다) */ dlg.dispatchEvent(new CustomEvent("ui-dialog-open", { bubbles: true }));
   }
 
   function close(idOrEl) {
@@ -60,7 +60,7 @@
       if (c && c.closest("dialog") === dlg) close(dlg);
     };
     const onClose = () => {
-      dlg.dispatchEvent(new CustomEvent("ui-dialog:close", { bubbles: true })); /* 옛 이름도 보낸다(다음 큰 판에서 뺀다) */ dlg.dispatchEvent(new CustomEvent("ui-dialog-close", { bubbles: true }));
+      dlg.dispatchEvent(new CustomEvent("ui-dialog:close", { bubbles: true })); /* 옛 이름도 보낸다(저장소 안 사용처를 다 옮기면 뺀다) */ dlg.dispatchEvent(new CustomEvent("ui-dialog-close", { bubbles: true }));
     };
     dlg.addEventListener("click", onClick);
     dlg.addEventListener("close", onClose);
