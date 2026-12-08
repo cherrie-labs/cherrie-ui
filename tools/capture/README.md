@@ -13,6 +13,8 @@ node tools/capture/capture.mjs --only Card,Table --widths 1440,1200 --out out/ca
 node tools/capture/capture.mjs --changed --out out/capture/changed   # origin/main 과 견줘 바뀐 파일이 닿는 화면만
 ```
 
+설치 도구가 내려받기 100% 뒤 압축 풀기에서 멈추면(Node 26에서 확인) 끄고, 로그에 나온 zip 주소를 `curl -L -o hs.zip <주소>`로 받아 `unzip -q hs.zip -d ~/Library/Caches/ms-playwright/chromium_headless_shell-<번호>`로 푼 뒤 그 폴더에 빈 `INSTALLATION_COMPLETE` 파일을 만든다.
+
 **바뀐 것만 찍기(`--changed [기준]`).** 기준(기본 `origin/main`)과의 차이와 커밋 안 된 변경을 모아 찍을 화면을 고른다(`changed.mjs`). 병합 전 확인은 이것으로 하고, 인자 없는 전체 캡처는 토큰을 바꿨거나 여러 단계를 합친 뒤 한 번 돌린다.
 
 | 바뀐 파일 | 찍는 화면 |
