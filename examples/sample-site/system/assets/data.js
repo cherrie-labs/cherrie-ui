@@ -21740,6 +21740,14 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
+             "text": "**아주 긴 쪽 캡처(2026-12-08):** `tools/capture/capture.mjs`가 찍은 그림을 브라우저 대신 Node 에서 풀어 판정한다(`png.mjs` `decodePNG`, `image-check.mjs` `pixelHashes`·`inkMissing`·`compareImages`). Chrome 141 이 2^26 = 67,108,864화소를 넘는 그림을 디코딩하지 못해, 문서 사이트 변경 기록 쪽 1440 × 49,250(70,920,000화소)과 2560px 의 변경 기록·Table 구조 쪽이 `capture` 실패(`EncodingError: The source image cannot be decoded`)였다. 보고서 형식·`--compare`·썸네일은 그대로다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
              "text": "**놀이터 미리보기를 파일로 열 때(2026-12-08):** 문서 사이트를 `file://`로 열면 놀이터 미리보기에 CSS가 실리지 않던 것을 고쳤다. 미리보기 iframe은 `sandbox`(`allow-same-origin` 없음) srcdoc 이라 출처가 불투명해, `tokens.css`·`bundle.css`·`bundle.js`를 상대 주소로 부르면 Chrome이 「Not allowed to load local resource」로 셋 다 막았다. `build.py`(`playground.py`)가 그 파일들과 견본 테마 CSS, 템플릿·예시가 부르는 `shared/images.js`·사진의 글을 `assets/playground-assets.js`(약 1.3MB)에 담고, 놀이터가 미리보기를 그릴 때만 그 줄을 `<style>`·`<script>`·`data:` 주소로 바꾼다. sandbox는 그대로이고 편집 칸·내려받기·공유 주소의 코드는 `<link>` 그대로다. 첫 그리기는 1440px에서 약 415ms → 505ms, 고친 뒤 다시 그리기는 약 40ms → 100ms다. 부품 예시 코드의 상대 주소도 놀이터 쪽 기준으로 다시 적어(Dialog 「거의 화면 전체」 사진이 http에서도 404였다) 고쳤다. 캡처는 http 서버로 열어 이 결함을 못 봤다. `node tools/capture/test-file-scheme.mjs`가 문서 사이트 모든 쪽을 `file://`로 열어 막힌 불러오기 0과 iframe 마다 실린 CSS를 보고, `test-playground.mjs`도 `file://`로 연 미리보기를 본다. `<html>`·`<head>` 없이 부품 줄만 적은 조각 코드는 미리보기 테마와 history 오류를 삼키는 스크립트를 글을 넣기 전의 코드에 걸어, 넣은 `bundle.js` 주석 속 `<html …>` 글 자리에서 스크립트가 끊기지 않게 했다(`test-playground.mjs`의 조각 코드 경우)."
             }
            ]
@@ -22451,7 +22459,7 @@ window.SystemData = {
          ]
         }
        ],
-       "count": 90
+       "count": 91
       }
      ]
     },
