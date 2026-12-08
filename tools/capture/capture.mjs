@@ -81,12 +81,14 @@ const report = { version: 1, startedAt: now.toISOString(), root, output: out, co
 const layoutTokens = await loadLayoutTokens(root);
 // 쪽 단위 검사(auditPage): 샘플 사이트의 밝음 1200·700·390. 부품 미리보기는 밝음 1200·390 에서 시작선 판정 둘과 표·짧은 칸 판정 다섯만(아래 PREVIEW_PAGE_CHECKS). 관문 열둘(PAGE_GATES)과 이유 없는 건너뛰기는 기본 실패(item.failures 의 'page'),
 // 나머지 판정은 끝까지 경고다. --page-advisory 를 주면 관문도 경고로만 남는다
-report.page = { strict: !options.pageAdvisory, conditions: ['light-1200', 'light-700', 'light-390'], previewConditions: ['light-1200', 'light-390'], previewChecks: ['절 안 시작선(관문)', '열 폭 불균형(관문)', '같은 관계의 다른 단계(관문, 견본 묶음 사이만)', 'select 화살표 없음(관문)', '시작선 수(경고)', '칸 빈칸(경고)', '긴 짧은 칸(경고)', '표 가로 스크롤(경고)', '열 머리 정렬선(경고)', '그림 틀 빈칸(경고)'], gates: PAGE_GATES, warnings: 0, gateWarnings: 0, byCategory: {}, bySite: {}, skipped: 0, checkedCaptures: 0 };
+report.page = { strict: !options.pageAdvisory, conditions: ['light-1200', 'light-700', 'light-390'], previewConditions: ['light-1200', 'light-390'], previewChecks: ['절 안 시작선(관문)', '열 폭 불균형(관문)', '같은 관계의 다른 단계(관문, 견본 묶음 사이만)', 'select 화살표 없음(관문)', '시작선 수(경고)', '칸 빈칸(경고)', '긴 짧은 칸(경고)', '표 가로 스크롤(경고)', '열 머리 정렬선(경고)', '그림 틀 빈칸(경고)', 'Template*: 머리표 뒤 글 시작·쌓인 표 빈 이름표·제목 되풀이·도움말 되풀이·감긴 마지막 줄(경고)', '1600 이상(--widths): 한 열 몰림(경고)'], gates: PAGE_GATES, warnings: 0, gateWarnings: 0, byCategory: {}, bySite: {}, skipped: 0, checkedCaptures: 0 };
 report.layout = { strict: !!options.layoutStrict, conditions: ['light-1200: all five checks', 'light-390: control-height only'], tokens: layoutTokens, warnings: 0, byCategory: {}, checkedCaptures: 0, textMethod: 'Range.getClientRects() first visual line; multi-line list body group box; native input content-box approximation', scope: 'pv-* layout branches excluded; nested ui-* component starts a fresh scope', notes: ['닫힌 상태와 상호작용 뒤 상태는 검사하지 않습니다.', '텍스트 Range 상자는 글꼴 메트릭 상자이며 실제 잉크 윤곽과 다를 수 있습니다.', 'calc/auto 및 토큰에서 1px 차이는 눈금 밖(계산) 후보로 분류합니다. 원인 확정은 CSS 확인이 필요합니다.'] };
 // 줄바꿈 단위 검사(auditWrap): 모든 화면의 밝음 세 폭. 「낱말 안 줄바꿈」·「감긴 마지막 줄」(글 문단) 둘 다 경고다
 report.wrap = { conditions: ['light-*'], judgments: WRAP_WARNINGS, warnings: 0, byCategory: {}, checkedCaptures: 0 };
 const pageOptions = { spacing: layoutTokens.spacing, classes: [] };
 const PREVIEW_PAGE_CHECKS = ['절 안 시작선', '시작선 수', '칸 빈칸', '긴 짧은 칸', '열 폭 불균형', '표 가로 스크롤', '열 머리 정렬선', '같은 관계의 다른 단계', 'select 화살표 없음', '그림 틀 빈칸'], PREVIEW_PAGE_GATES = ['절 안 시작선', '열 폭 불균형', '같은 관계의 다른 단계', 'select 화살표 없음'];
+// 쪽 하나를 통째로 보이는 화면 견본(Template*)은 구성 경고 다섯도 잰다 — 쪽 제목과 첫 묶음 제목이 같은 말(TemplateSettings 「프로필」), 빈 상태와 쪽 머리가 같은 말, 머리표 뒤 글 시작, 쌓인 표 빈 이름표, 칸 도움말과 오류가 같은 말, 카드 격자의 외톨이 끝 줄(TemplateDashboard 영역 카드 3 + 1)
+const TEMPLATE_PAGE_CHECKS = [...PREVIEW_PAGE_CHECKS, '머리표 뒤 글 시작', '쌓인 표 빈 이름표', '제목 되풀이', '도움말 되풀이', '감긴 마지막 줄'];
 // 예시 틀(Example) 막대의 조작 묶음(테마·폭 분할 선택, 코드, 복사)이 찍은 그림에 실제로 그려졌는지 본다.
 // DOM 에는 있는데 그림에서 빠지는 일이 있었다: 여러 쪽을 함께 찍을 때 뒤에 있는 탭의 전체 쪽 그림이 예전 화면 조각으로 채워졌다.
 // exampleMarks 는 찍기 직전 조작 묶음의 문서 좌표, inkMissing 은 그 자리에 글자·테두리가 있는지(한 색이 아닌지) 센다.
@@ -347,9 +349,15 @@ try {
         // 부품 미리보기(밝음 1200·390)에는 시작선 판정 둘과 표·짧은 칸 판정 다섯만 돈다. 「절 안 시작선」·「열 폭 불균형」은 관문(실패), 나머지는 경고다 —
         // 미리보기는 견본을 휴대폰 틀·가운데 좁은 틀·나란한 칸에 놓아 덩어리 상자의 x 가 일부러 여럿이다(덩어리 안 글자 시작은 그래도 하나여야 한다)
         else if (!sample && job.theme === 'light' && (job.width === 1200 || job.width === 390)) {
-          item.page = await page.evaluate(auditPage, { ...pageOptions, only: PREVIEW_PAGE_CHECKS, previews: true });
+          item.page = await page.evaluate(auditPage, { ...pageOptions, only: /^Template/.test(job.name) ? TEMPLATE_PAGE_CHECKS : PREVIEW_PAGE_CHECKS, previews: true });
           item.page.scope = 'preview';
           for (const w of item.page.warnings) w.gate = PREVIEW_PAGE_GATES.includes(w.category);
+        }
+        // 넓은 화면(--widths 로 1600 이상을 찍을 때)은 「한 열 몰림」 하나만 잰다(경고). 다른 쪽 판정은 1200·700·390 기준이라 돌리지 않는다
+        else if (job.theme === 'light' && job.width >= 1600) {
+          item.page = await page.evaluate(auditPage, { ...pageOptions, only: ['한 열 몰림'], previews: !sample });
+          item.page.scope = 'wide';
+          for (const w of item.page.warnings) w.gate = false;
         }
         // 좁은 폭 검사(칸 넘침·누름 높이·390px 수렴)는 부품 미리보기와 샘플 사이트의 밝음 모든 폭에서 잰다. 셋 모두 관문이라 걸리면 실패다(item.failures 의 'narrow')
         if (job.theme === 'light') item.narrow = await page.evaluate(auditNarrow, { preview: !sample });

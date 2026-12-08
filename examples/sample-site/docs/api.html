@@ -33,22 +33,22 @@
 <template id="doc">
   <header class="ui-page-header">
     <div class="ui-page-header__row"><h1 class="ui-page-header__title">API 참조</h1></div>
-    <p class="ui-page-header__desc">잇다 3.2가 내보내는 함수 여섯 개입니다. 모든 함수는 <code class="ui-code">itda</code>에서 가져오고, 비동기 함수는 Promise를 돌려줍니다.</p>
+    <p class="ui-page-header__desc" id="api-desc">잇다 3.2가 내보내는 함수 여섯 개입니다. 모든 함수는 <code class="ui-code">itda</code>에서 가져오고, 비동기 함수는 Promise를 돌려줍니다.</p>
   </header>
 
   <article class="ui-prose">
     <h2 id="overview">함수 목록</h2>
-    <div class="ui-table-wrap">
-      <table class="ui-table app-fn-table">
+    <div class="ui-table-wrap ui-table-wrap--stack">
+      <table class="ui-table ui-table--stack app-fn-table">
         <caption class="ui-sr-only">잇다 함수 목록</caption>
         <thead><tr><th scope="col">함수</th><th scope="col" class="ui-table__primary" style="--_min: var(--space-96)">하는 일</th><th scope="col">버전</th></tr></thead>
         <tbody>
-          <tr><td class="ui-table__nowrap"><a class="ui-link" href="#create-reminder"><code class="ui-code">createReminder</code></a></td><td class="ui-table__primary">알림 하나를 예약합니다</td><td class="ui-table__nowrap">3.0</td></tr>
-          <tr><td class="ui-table__nowrap"><a class="ui-link" href="#schedule-recurring"><code class="ui-code">scheduleRecurringReminderWithTimezoneAwareness</code></a></td><td class="ui-table__primary">반복 알림을 예약합니다</td><td class="ui-table__nowrap">3.2</td></tr>
-          <tr><td class="ui-table__nowrap"><a class="ui-link" href="#cancel-reminder"><code class="ui-code">cancelReminder</code></a></td><td class="ui-table__primary">예약을 지웁니다</td><td class="ui-table__nowrap">3.0</td></tr>
-          <tr><td class="ui-table__nowrap"><a class="ui-link" href="#on-delivered"><code class="ui-code">onDelivered</code></a></td><td class="ui-table__primary">보낸 뒤 결과를 받습니다</td><td class="ui-table__nowrap">3.0</td></tr>
-          <tr><td class="ui-table__nowrap"><a class="ui-link" href="#configure"><code class="ui-code">configure</code></a></td><td class="ui-table__primary">전역 설정을 바꿉니다</td><td class="ui-table__nowrap">3.1</td></tr>
-          <tr><td class="ui-table__nowrap"><a class="ui-link" href="#set-quiet-hours"><code class="ui-code">setQuietHours</code></a></td><td class="ui-table__primary">더 이상 쓰지 않습니다</td><td class="ui-table__nowrap">2.0</td></tr>
+          <tr><td data-narrow="title" class="ui-table__nowrap"><a class="ui-link" href="#create-reminder"><code class="ui-code">createReminder</code></a></td><td class="ui-table__primary">알림 하나를 예약합니다</td><td class="ui-table__nowrap" data-narrow="end">3.0</td></tr>
+          <tr><td data-narrow="title" class="ui-table__nowrap"><a class="ui-link" href="#schedule-recurring"><code class="ui-code">scheduleRecurringReminderWithTimezoneAwareness</code></a></td><td class="ui-table__primary">반복 알림을 예약합니다</td><td class="ui-table__nowrap" data-narrow="end">3.2</td></tr>
+          <tr><td data-narrow="title" class="ui-table__nowrap"><a class="ui-link" href="#cancel-reminder"><code class="ui-code">cancelReminder</code></a></td><td class="ui-table__primary">예약을 지웁니다</td><td class="ui-table__nowrap" data-narrow="end">3.0</td></tr>
+          <tr><td data-narrow="title" class="ui-table__nowrap"><a class="ui-link" href="#on-delivered"><code class="ui-code">onDelivered</code></a></td><td class="ui-table__primary">보낸 뒤 결과를 받습니다</td><td class="ui-table__nowrap" data-narrow="end">3.0</td></tr>
+          <tr><td data-narrow="title" class="ui-table__nowrap"><a class="ui-link" href="#configure"><code class="ui-code">configure</code></a></td><td class="ui-table__primary">전역 설정을 바꿉니다</td><td class="ui-table__nowrap" data-narrow="end">3.1</td></tr>
+          <tr><td data-narrow="title" class="ui-table__nowrap"><a class="ui-link" href="#set-quiet-hours"><code class="ui-code">setQuietHours</code></a></td><td class="ui-table__primary">더 이상 쓰지 않습니다</td><td class="ui-table__nowrap" data-narrow="end">2.0</td></tr>
         </tbody>
       </table>
     </div>
@@ -59,17 +59,17 @@
     <p>정한 시각에 한 번 보내는 알림을 예약합니다. 예약은 브라우저의 IndexedDB에 저장되어, 쪽을 새로 고쳐도 남습니다.</p>
 
     <h3>매개변수</h3>
-    <div class="ui-table-wrap">
-      <table class="ui-table">
+    <div class="ui-table-wrap ui-table-wrap--stack">
+      <table class="ui-table ui-table--stack app-params">
         <caption class="ui-sr-only">createReminder 의 options</caption>
         <thead><tr><th scope="col">이름</th><th scope="col">타입</th><th scope="col" class="ui-table__primary">설명</th></tr></thead>
         <tbody>
-          <tr><td class="ui-table__nowrap"><code class="ui-code">at</code></td><td><code class="ui-code">Date | string</code></td><td class="ui-table__primary">보낼 시각. 문자열은 ISO 8601로 씁니다<span class="ui-table__sub">필수</span></td></tr>
-          <tr><td class="ui-table__nowrap"><code class="ui-code">message</code></td><td><code class="ui-code">string</code></td><td class="ui-table__primary">알림 본문. 200자를 넘으면 자릅니다<span class="ui-table__sub">필수</span></td></tr>
-          <tr><td class="ui-table__nowrap"><code class="ui-code">channel</code></td><td><code class="ui-code">ReminderChannel | ReminderChannel[] | ((reminder: Reminder) =&gt; Promise&lt;ReminderChannel[]&gt;)</code></td><td class="ui-table__primary">보낼 곳. 배열이면 앞의 것이 실패할 때 다음 것으로 넘어갑니다<span class="ui-table__sub">기본값 <code class="ui-code">"browser"</code></span></td></tr>
-          <tr><td class="ui-table__nowrap"><code class="ui-code">timezone</code></td><td><code class="ui-code">string</code></td><td class="ui-table__primary">시간대 없는 <code class="ui-code">at</code> 문자열을 읽을 시간대<span class="ui-table__sub">기본값 브라우저 시간대</span></td></tr>
-          <tr><td class="ui-table__nowrap"><code class="ui-code">retry</code></td><td><code class="ui-code">{ times: number; backoff: "fixed" | "exponential"; maxDelay?: string }</code></td><td class="ui-table__primary">실패했을 때 다시 보내는 규칙<span class="ui-table__sub">기본값 <code class="ui-code">{ times: 3, backoff: "exponential" }</code></span></td></tr>
-          <tr><td class="ui-table__nowrap"><code class="ui-code">tag</code></td><td><code class="ui-code">string</code></td><td class="ui-table__primary">같은 태그의 예약은 새것이 옛것을 바꿉니다</td></tr>
+          <tr><td data-narrow="title" class="ui-table__nowrap"><code class="ui-code">at</code></td><td><code class="ui-code">Date | string</code></td><td class="ui-table__primary" data-narrow="block">보낼 시각. 문자열은 ISO 8601로 씁니다<span class="ui-table__sub">필수</span></td></tr>
+          <tr><td data-narrow="title" class="ui-table__nowrap"><code class="ui-code">message</code></td><td><code class="ui-code">string</code></td><td class="ui-table__primary" data-narrow="block">알림 본문. 200자를 넘으면 자릅니다<span class="ui-table__sub">필수</span></td></tr>
+          <tr><td data-narrow="title" class="ui-table__nowrap"><code class="ui-code">channel</code></td><td><code class="ui-code">ReminderChannel | ReminderChannel[] | ((reminder: Reminder) =&gt; Promise&lt;ReminderChannel[]&gt;)</code></td><td class="ui-table__primary" data-narrow="block">보낼 곳. 배열이면 앞의 것이 실패할 때 다음 것으로 넘어갑니다<span class="ui-table__sub">기본값 <code class="ui-code">"browser"</code></span></td></tr>
+          <tr><td data-narrow="title" class="ui-table__nowrap"><code class="ui-code">timezone</code></td><td><code class="ui-code">string</code></td><td class="ui-table__primary" data-narrow="block">시간대 없는 <code class="ui-code">at</code> 문자열을 읽을 시간대<span class="ui-table__sub">기본값 브라우저 시간대</span></td></tr>
+          <tr><td data-narrow="title" class="ui-table__nowrap"><code class="ui-code">retry</code></td><td><code class="ui-code">{ times: number; backoff: "fixed" | "exponential"; maxDelay?: string }</code></td><td class="ui-table__primary" data-narrow="block">실패했을 때 다시 보내는 규칙<span class="ui-table__sub">기본값 <code class="ui-code">{ times: 3, backoff: "exponential" }</code></span></td></tr>
+          <tr><td data-narrow="title" class="ui-table__nowrap"><code class="ui-code">tag</code></td><td><code class="ui-code">string</code></td><td class="ui-table__primary" data-narrow="block">같은 태그의 예약은 새것이 옛것을 바꿉니다</td></tr>
         </tbody>
       </table>
     </div>
@@ -78,14 +78,14 @@
     <p><code>Reminder</code>를 돌려줍니다. <code>id</code>, <code>state</code>, <code>at</code>(Date), <code>channel</code>(배열)을 가집니다. <code>state</code>의 값과 바뀌는 순서는 안내서의 <a href="guide.html#states">알림의 상태</a>에 있습니다.</p>
 
     <h3>예외</h3>
-    <div class="ui-table-wrap">
-      <table class="ui-table">
+    <div class="ui-table-wrap ui-table-wrap--stack">
+      <table class="ui-table ui-table--stack">
         <caption class="ui-sr-only">createReminder 가 던지는 예외</caption>
         <thead><tr><th scope="col">예외</th><th scope="col">언제</th></tr></thead>
         <tbody>
-          <tr><td class="ui-table__nowrap"><code class="ui-code">ItdaInvalidTimeError</code></td><td class="ui-table__primary"><code class="ui-code">at</code>이 이미 지난 시각이거나 날짜로 읽을 수 없을 때</td></tr>
-          <tr><td class="ui-table__nowrap"><code class="ui-code">ItdaInvalidChannelError</code></td><td class="ui-table__primary"><code class="ui-code">channel</code>이 빈 배열이거나 모르는 이름일 때(3.2부터)</td></tr>
-          <tr><td class="ui-table__nowrap"><code class="ui-code">ItdaPermissionError</code></td><td class="ui-table__primary"><code class="ui-code">"browser"</code>만 있는데 알림 권한이 꺼져 있을 때</td></tr>
+          <tr><td data-narrow="title" class="ui-table__nowrap"><code class="ui-code">ItdaInvalidTimeError</code></td><td class="ui-table__primary" data-narrow="block"><code class="ui-code">at</code>이 이미 지난 시각이거나 날짜로 읽을 수 없을 때</td></tr>
+          <tr><td data-narrow="title" class="ui-table__nowrap"><code class="ui-code">ItdaInvalidChannelError</code></td><td class="ui-table__primary" data-narrow="block"><code class="ui-code">channel</code>이 빈 배열이거나 모르는 이름일 때(3.2부터)</td></tr>
+          <tr><td data-narrow="title" class="ui-table__nowrap"><code class="ui-code">ItdaPermissionError</code></td><td class="ui-table__primary" data-narrow="block"><code class="ui-code">"browser"</code>만 있는데 알림 권한이 꺼져 있을 때</td></tr>
         </tbody>
       </table>
     </div>
@@ -99,22 +99,22 @@
 }</code></pre></figure>
 
     <h2 id="schedule-recurring" data-since="3.2" data-toc-label="scheduleRecurringReminderWithTimezoneAwareness">scheduleRecurringReminderWithTimezoneAwareness</h2>
-    <div class="app-sig"><span class="ui-badge ui-badge--accent"><span class="ui-badge__dot"></span>3.2 새 기능</span><span class="ui-badge">3.2부터</span></div>
+    <div class="app-sig"><span class="ui-badge ui-badge--accent"><span class="ui-badge__dot"></span>3.2 새 기능</span></div>
     <figure class="ui-code-block" data-ui="code-block" data-lang="typescript"><pre><code>function scheduleRecurringReminderWithTimezoneAwareness(rule: RecurrenceRule, options: Omit&lt;ReminderOptions, "at"&gt;): Promise&lt;ReminderSeries&gt;</code></pre></figure>
     <p>규칙에 맞는 시각마다 알림을 보냅니다. 서머타임이 시작되거나 끝나는 날에도 <code>rule.time</code>의 벽시계 시각을 지킵니다. 시각이 없는 날과 두 번 오는 날의 처리는 <a href="guide.html#dst">안내서</a>에 표로 있습니다.</p>
 
     <h3>매개변수</h3>
-    <div class="ui-table-wrap">
-      <table class="ui-table">
+    <div class="ui-table-wrap ui-table-wrap--stack">
+      <table class="ui-table ui-table--stack app-params">
         <caption class="ui-sr-only">scheduleRecurringReminderWithTimezoneAwareness 의 매개변수</caption>
         <thead><tr><th scope="col">이름</th><th scope="col">타입</th><th scope="col" class="ui-table__primary">설명</th></tr></thead>
         <tbody>
-          <tr><td class="ui-table__nowrap"><code class="ui-code">rule.every</code></td><td><code class="ui-code">"day" | "week" | "month"</code></td><td class="ui-table__primary">반복 단위<span class="ui-table__sub">필수</span></td></tr>
-          <tr><td class="ui-table__nowrap"><code class="ui-code">rule.on</code></td><td><code class="ui-code">Weekday[] | number[]</code></td><td class="ui-table__primary">요일(<code class="ui-code">"mon"</code>…) 또는 날짜(1~31)<span class="ui-table__sub">기본값 모든 날</span></td></tr>
-          <tr><td class="ui-table__nowrap"><code class="ui-code">rule.time</code></td><td><code class="ui-code">`${number}:${number}`</code></td><td class="ui-table__primary">24시간제 벽시계 시각<span class="ui-table__sub">필수</span></td></tr>
-          <tr><td class="ui-table__nowrap"><code class="ui-code">rule.timezone</code></td><td><code class="ui-code">string</code></td><td class="ui-table__primary">정하면 그 시간대의 시각을 지킵니다<span class="ui-table__sub">기본값 사용자 시간대</span></td></tr>
-          <tr><td class="ui-table__nowrap"><code class="ui-code">rule.until</code></td><td><code class="ui-code">Date | string | null</code></td><td class="ui-table__primary">이 시각 뒤로는 보내지 않습니다<span class="ui-table__sub">기본값 <code class="ui-code">null</code></span></td></tr>
-          <tr><td class="ui-table__nowrap"><code class="ui-code">options</code></td><td><code class="ui-code">Omit&lt;ReminderOptions, "at"&gt;</code></td><td class="ui-table__primary"><code class="ui-code">createReminder</code>와 같고 <code class="ui-code">at</code>만 뺐습니다<span class="ui-table__sub">필수</span></td></tr>
+          <tr><td data-narrow="title" class="ui-table__nowrap"><code class="ui-code">rule.every</code></td><td><code class="ui-code">"day" | "week" | "month"</code></td><td class="ui-table__primary" data-narrow="block">반복 단위<span class="ui-table__sub">필수</span></td></tr>
+          <tr><td data-narrow="title" class="ui-table__nowrap"><code class="ui-code">rule.on</code></td><td><code class="ui-code">Weekday[] | number[]</code></td><td class="ui-table__primary" data-narrow="block">요일(<code class="ui-code">"mon"</code>…) 또는 날짜(1~31)<span class="ui-table__sub">기본값 모든 날</span></td></tr>
+          <tr><td data-narrow="title" class="ui-table__nowrap"><code class="ui-code">rule.time</code></td><td><code class="ui-code">`${number}:${number}`</code></td><td class="ui-table__primary" data-narrow="block">24시간제 벽시계 시각<span class="ui-table__sub">필수</span></td></tr>
+          <tr><td data-narrow="title" class="ui-table__nowrap"><code class="ui-code">rule.timezone</code></td><td><code class="ui-code">string</code></td><td class="ui-table__primary" data-narrow="block">정하면 그 시간대의 시각을 지킵니다<span class="ui-table__sub">기본값 사용자 시간대</span></td></tr>
+          <tr><td data-narrow="title" class="ui-table__nowrap"><code class="ui-code">rule.until</code></td><td><code class="ui-code">Date | string | null</code></td><td class="ui-table__primary" data-narrow="block">이 시각 뒤로는 보내지 않습니다<span class="ui-table__sub">기본값 <code class="ui-code">null</code></span></td></tr>
+          <tr><td data-narrow="title" class="ui-table__nowrap"><code class="ui-code">options</code></td><td><code class="ui-code">Omit&lt;ReminderOptions, "at"&gt;</code></td><td class="ui-table__primary" data-narrow="block"><code class="ui-code">createReminder</code>와 같고 <code class="ui-code">at</code>만 뺐습니다<span class="ui-table__sub">필수</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -141,7 +141,7 @@
     <p>전역 설정을 바꿉니다. <code>quietHours</code>에 <code>["22:00", "07:00"]</code>을 주면 그 사이에 올 알림을 07:00으로 미룹니다.</p>
 
     <h2 id="set-quiet-hours">setQuietHours</h2>
-    <div class="app-sig"><span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>더 이상 쓰지 않음</span><span class="ui-badge">2.0부터</span><span class="ui-badge">4.0에서 없앰</span></div>
+    <div class="app-sig"><span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>더 이상 쓰지 않음</span><span class="ui-badge">2.0부터 · 4.0에서 없앰</span></div>
     <figure class="ui-code-block" data-ui="code-block" data-lang="typescript"><pre><code>function setQuietHours(start: string, end: string): void</code></pre></figure>
     <p>3.1부터 <code>configure({ quietHours })</code>를 씁니다. 지금은 부르면 콘솔에 경고를 한 번 남기고 <code>configure</code>로 넘깁니다.</p>
     <figure class="ui-code-block ui-code-block--numbered" data-ui="code-block" data-file="quiet-hours.js" data-lang="diff" data-diff><pre><code>- setQuietHours("22:00", "07:00");

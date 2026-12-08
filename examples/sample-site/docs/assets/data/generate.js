@@ -10,7 +10,7 @@
     error: { now: "2026-12-04T14:00:00+09:00", fail: true }
   };
 
-  /* 버전별 변경. kind: added 추가, changed 바뀜, fixed 고침, deprecated 쓰지 않음, removed 없앰 */
+  /* 버전별 변경. kind: added 추가, changed 바뀜, fixed 고침, deprecated 중단, removed 없앰 */
   const RELEASES = [
     { version: "3.3", date: null, next: true, title: "다음 버전(개발 중)", changes: [
       { kind: "added", text: "알림을 한꺼번에 미루는 snoozeAll 함수를 시험하고 있습니다." }

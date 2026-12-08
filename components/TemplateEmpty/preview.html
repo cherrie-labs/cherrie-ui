@@ -7,7 +7,11 @@
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
   .pv-device { height: calc(100vh - 2 * var(--space-16)); min-height: 480px; border: 1px solid var(--border-strong); border-radius: var(--radius-lg); overflow: hidden; }
-  .pv-help { display: flex; flex-wrap: wrap; gap: var(--space-8) var(--space-24); }
+  /* 옆에 체크리스트가 있는 빈 상태는 왼쪽 정렬이다. 가운데 정렬로 두면 왼쪽 정렬인 체크리스트·도움말 링크와 시작선이 세 갈래가 된다.
+     안쪽 여백도 0 이라 아이콘 원 윗선이 옆 절 제목 윗선과, 글자 시작이 쪽 시작선과 맞는다 */
+  .pv-start { justify-items: start; text-align: start; padding: 0; }
+  .pv-start .ui-empty__actions { justify-content: flex-start; }
+  .pv-help { display: flex; flex-wrap: wrap; gap: var(--space-8) var(--space-24); margin-top: var(--space-16); }
 </style></head>
 <body class="ui-root">
 <div class="pv-device">
@@ -34,7 +38,7 @@
     <main class="ui-app-shell__main" id="em-main" tabindex="-1">
       <div class="ui-page">
         <div class="ui-grid ui-grid--auto ui-grid--gap-section ui-grid--top" style="--_min: 320px">
-          <section class="ui-empty" aria-labelledby="em-t">
+          <section class="ui-empty pv-start" aria-labelledby="em-t">
             <div class="ui-empty__mark"><i class="ui-icon" data-icon="tray"></i></div>
             <h2 class="ui-empty__title" id="em-t">아직 프로젝트가 없습니다</h2>
             <p class="ui-empty__text">프로젝트를 만들면 작업과 파일을 한곳에 모아 볼 수 있습니다.</p>
@@ -42,6 +46,11 @@
               <button type="button" class="ui-btn ui-btn--primary" id="em-new"><i class="ui-icon" data-icon="plus"></i>새 프로젝트</button>
               <button type="button" class="ui-btn ui-btn--secondary">파일 가져오기</button>
             </div>
+            <nav class="pv-help" aria-label="도움말">
+              <a class="ui-link" href="#">시작 가이드</a>
+              <a class="ui-link ui-link--external" href="#" target="_blank" rel="noopener">도움말 문서<span class="ui-link__ext" aria-hidden="true">↗</span><span class="ui-sr-only"> (새 탭에서 열림)</span></a>
+              <a class="ui-link" href="#">지원팀에 문의</a>
+            </nav>
           </section>
 
           <section class="ui-section" aria-labelledby="em-s">
@@ -62,12 +71,6 @@
             </div>
           </section>
         </div>
-
-        <nav class="pv-help" aria-label="도움말">
-          <a class="ui-link" href="#">시작 가이드</a>
-          <a class="ui-link ui-link--external" href="#" target="_blank" rel="noopener">도움말 문서<span class="ui-link__ext" aria-hidden="true">↗</span><span class="ui-sr-only"> (새 탭에서 열림)</span></a>
-          <a class="ui-link" href="#">지원팀에 문의</a>
-        </nav>
       </div>
     </main>
   </div>

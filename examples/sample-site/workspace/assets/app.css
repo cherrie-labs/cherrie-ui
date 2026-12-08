@@ -116,7 +116,8 @@
   /* 「할 일」처럼 색 없는 배지는 바탕이 열 바탕(surface-sunken)과 같아 모양이 사라진다. 다른 열처럼 칸이 보이게 한다. */
   .app-board__head .ui-badge:not([class*="ui-badge--"]) { --_soft: var(--surface); box-shadow: inset 0 0 0 1px var(--border); }
   .app-board__cards { display: grid; gap: var(--space-8); list-style: none; margin: 0; padding: var(--space-2); min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
-  .app-board__col > .ui-btn { flex: none; }
+  /* 「17개 더 보기」는 칸 폭으로 늘이지 않고 카드 시작선에 글자를 맞춘다. 늘이면 글자가 가운데로 가 줄 시작선보다 77px 들어간다(화면 검사 「줄 맨 앞 아이콘」) */
+  .app-board__col > .ui-btn { flex: none; align-self: flex-start; }
   .app-card { display: grid; gap: var(--space-8); text-decoration: none; color: inherit; }
   /* 카드 바닥 한 줄: 우선순위 · 마감 배지 · 아바타(늘 오른쪽 끝). 담당자 이름은 메타 줄(「APP-25 · 프로젝트 · 담당 이름」)에 글자로 둔다 */
   .app-card__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); }

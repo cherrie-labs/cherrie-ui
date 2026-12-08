@@ -90,7 +90,10 @@
     const cls = c => c ? ` class="${c}"` : "";
     const row = r => r.detail != null
       ? `<tr class="ui-table__detail" id="${esc(r.id)}" hidden><td colspan="${head.length}">${r.detail}</td></tr>`
-      : `<tr${r.attrs || ""}>${(r.cells || r).map((c, i) => `<td data-narrow="${narrow(i)}"${narrow(i) === "block" && label(i) ? ` data-label="${esc(label(i))}"` : ""}${cls(tdCls(i))}>${c && c.html != null ? c.html : cell(c)}</td>`).join("")}</tr>`;
+      : `<tr${r.attrs || ""}>${(r.cells || r).map((c, i) => { const html = c && c.html != null ? c.html : cell(c);
+        /* 좁은 폭에서 값이 빈 이름표 칸은 숨긴다. 「메모」 이름표만 혼자 남지 않게 */
+        const n = narrow(i) === "block" && !String(html == null ? "" : html).trim() ? "hide" : narrow(i);
+        return `<td data-narrow="${n}"${n === "block" && label(i) ? ` data-label="${esc(label(i))}"` : ""}${cls(tdCls(i))}>${html}</td>`; }).join("")}</tr>`;
     return `<div class="ui-table-wrap ui-table-wrap--stack${o.wrapClass ? ` ${o.wrapClass}` : ""}"${o.auditSkip ? ` data-audit-skip="${esc(o.auditSkip)}"` : ""}><table class="ui-table ui-table--stack app-doc-table${o.cls ? ` ${o.cls}` : ""}">${o.caption ? `<caption class="ui-sr-only">${esc(o.caption)}</caption>` : ""}<thead><tr>${head.map((h, i) => `<th scope="col"${cls(thCls(i))}>${h.html != null ? h.html : (h ? inline(h) : '<span class="ui-sr-only">항목</span>')}</th>`).join("")}</tr></thead><tbody>${rows.map(row).join("")}</tbody></table></div>`;
   }
 

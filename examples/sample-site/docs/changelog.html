@@ -63,7 +63,7 @@
 /* 변경 기록: 손으로 적은 버전·변경에, faker 로 흩뿌린 기여한 사람과 PR 번호를 붙여 그린다 */
 Docs.boot((data, view) => {
   const F = Armatura.format, esc = Docs.esc;
-  const KIND = { added: "추가", changed: "바뀜", fixed: "고침", deprecated: "쓰지 않음", removed: "없앰" };
+  const KIND = { added: "추가", changed: "바뀜", fixed: "고침", deprecated: "중단", removed: "없앰" };
 
   /* 기여한 사람 아바타. shared/images.js(SampleImages.people)가 있으면 사진, 없으면 성 한 글자 */
   const personIndex = {};

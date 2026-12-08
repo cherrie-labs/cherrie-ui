@@ -63,9 +63,9 @@ App.ready(() => {
   const R = App.rules;
   const FIELDS = [
     [{ id: "s-store", check: R.required("가게 이름을 입력해 주세요. 손님이 받는 문자에 들어갑니다.") },
-     { id: "s-mobile", check(el) { const m = R.phone("담당자 휴대폰 번호를 입력해 주세요. 인증번호를 문자로 보냅니다.")(el); return m || (/^01\d/.test(el.value.replace(/[\s-]/g, "")) ? "" : "휴대폰 번호(010으로 시작)를 입력해 주세요. 인증번호는 휴대폰으로만 보냅니다."); } },
+     { id: "s-mobile", check(el) { const m = R.phone("담당자 휴대폰 번호를 입력해 주세요.")(el); return m || (/^01\d/.test(el.value.replace(/[\s-]/g, "")) ? "" : "010으로 시작하는 휴대폰 번호를 입력해 주세요. 유선 번호로는 인증번호를 받을 수 없습니다."); } },
      { id: "s-kind", check: R.required("업종을 골라 주세요. 맞는 것이 없으면 「기타」를 고릅니다.") },
-     { id: "s-tel", check: R.phone("가게 전화번호를 입력해 주세요. 가입 안내 문자를 보냅니다.") }],
+     { id: "s-tel", check: R.phone("가게 전화번호를 입력해 주세요.") }],
     [],
     [{ id: "s-plan", check() { return current() ? "" : "요금제를 하나 골라 주세요. 나중에 언제든 바꿀 수 있습니다."; } }],
     [{ id: "s-terms", check: R.checked("이용약관에 동의해야 가입할 수 있습니다.") },

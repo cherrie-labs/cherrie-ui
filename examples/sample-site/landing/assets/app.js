@@ -70,7 +70,8 @@
     function mark(f, msg) { const b = box(f); b.hidden = false; b.querySelector("span").textContent = msg; byId(f.id).setAttribute("aria-invalid", "true"); }
     function clear(f) { const b = byId(`${f.id}-err`); if (b) b.hidden = true; byId(f.id).removeAttribute("aria-invalid"); }
     function summary() {
-      const list = fields.filter(f => flagged[f.id]).map(f => ({
+      /* 요약은 화면에 칸이 놓인 순서다. 검사 목록의 순서(정의 순서)를 따르면 두 열 폼에서 요약과 칸 순서가 어긋난다 */
+      const list = fields.filter(f => flagged[f.id]).sort((a, b) => byId(a.id).compareDocumentPosition(byId(b.id)) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1).map(f => ({
         id: f.id,
         message: flagged[f.id]
       }));

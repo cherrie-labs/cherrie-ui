@@ -669,7 +669,7 @@ export function auditLayout(options = {}) {
 // 기대값은 탐침으로 읽는다: 재려는 요소 안에 width: var(--역할) 인 보이지 않는 요소를 잠깐 넣고 폭을 잰 뒤 지운다.
 // 요소에 data-audit-skip="<판정>: <이유>" 를 달면 그 요소와 자손을 그 판정에서 뺀다. 이유가 비면 「건너뛰기 이유 없음」이고 관문과 같이 실패다(명세 7절). 뺀 것은 skipped 에 남는다.
 export const PAGE_GATES = ['밀도 속성과 섬', '상표와 쪽 제목', '시작선 수', '절 안 시작선', '같은 관계의 다른 단계', '행 높이', '제목 순서', '390px 수렴', '없는 클래스', '제목 아래 < 제목 위', '열 폭 불균형', 'select 화살표 없음'];
-export const PAGE_WARNINGS = ['리듬 밖 값', '가운데 축', '상자 안 글자 시작', '끝선 수', '글 폭', '옆 칸 거리', '막대 안 높이', '칸 빈칸', '긴 짧은 칸', '한쪽 빈 상자', '감긴 마지막 줄', '표 가로 스크롤', '열 머리 정렬선', '제목 되풀이', '바닥글 위치', '그림 틀 빈칸'];
+export const PAGE_WARNINGS = ['리듬 밖 값', '가운데 축', '상자 안 글자 시작', '끝선 수', '글 폭', '옆 칸 거리', '막대 안 높이', '칸 빈칸', '긴 짧은 칸', '한쪽 빈 상자', '감긴 마지막 줄', '표 가로 스크롤', '열 머리 정렬선', '한 열 몰림', '머리표 뒤 글 시작', '쌓인 표 빈 이름표', '제목 되풀이', '도움말 되풀이', '바닥글 위치', '그림 틀 빈칸'];
 
 export function auditPage(options = {}) {
   if (!Array.isArray(options.spacing)) throw new Error('auditPage: spacing 을 layout-tokens.mjs 로 읽어 넘기세요');
@@ -1255,10 +1255,14 @@ export function auditPage(options = {}) {
   // 13-2. 열 폭 불균형(관문) — 한 열이 절반 넘게(내용 폭 이상, 48px 이상) 비는데 다른 열의 글이 두 줄로 꺾이거나 말줄임으로 잘린다.
   // 남는 폭을 가질 열은 하나다(README 「끝선은 둘까지다」). 짧은 열(숫자·날짜·상태)은 내용 폭, 남는 폭은 ui-table__primary 열 하나가 갖는다.
   // 쌓인 표(display: block)와 열 머리가 없는 표는 열이 없어 보지 않는다. 행 묶음·상세·빈 행처럼 칸 수가 다른 행도 뺀다
+  // 13-2-2. 한 열 몰림(경고) — 본문 폭(1200)보다 넓은 표에서 한 열이 표 폭의 40% 넘게 비어 상자 안 한쪽만 빈다(2560 화면 TemplateTable 의 상품 열 1,000px).
+  // 넓은 쪽에서는 남는 폭을 열마다 나눈다(table.css 의 @container ui-page (min-width: 1201px)). 같은 측정을 쓰므로 열 폭 불균형과 한 묶음으로 돈다
   (() => {
-    const name = '열 폭 불균형'; if (off(name)) return; count(name);
+    const name = '열 폭 불균형', mono = '한 열 몰림'; if (off(name) && off(mono)) return;
+    if (!off(name)) count(name);
+    if (!off(mono)) count(mono);
     for (const table of document.querySelectorAll('.ui-table, .ui-prose table')) {
-      if (!usable(table) || skipFor(table, name) || style(table).display !== 'table') continue;
+      if (!usable(table) || style(table).display !== 'table') continue;
       if (table.parentElement.closest('.ui-table__detail')) continue; // 하위 표는 부모 열 폭을 복사한다
       const head = table.tHead && [...table.tHead.rows].at(-1);
       if (!head || head.cells.length < 2) continue;
@@ -1290,8 +1294,43 @@ export function auditPage(options = {}) {
       const roomy = cols.filter(c => !c.th.matches('.ui-table__select, .ui-table__actions') && c.loose >= Math.max(48, c.content)).sort((a, b) => b.loose - a.loose);
       // 말줄임 칸은 제 열이 비어도 걸린다(말줄임 상자가 240px 에서 멈춰 열 폭을 다 쓰지 않는다)
       const tight = cols.find(c => c.squeezed && roomy.some(l => l !== c || c.squeezed.how === '말줄임으로 잘렸다'));
+      const tableWidth = rect(table).width;
+      if (!off(mono) && !skipFor(table, mono) && tableWidth > 1200 && roomy[0] && roomy[0].loose > tableWidth * .4) warn(mono, roomy[0].th, `${roomy[0].i + 1}열 「${roomy[0].th.textContent.trim().slice(0, 12)}」이 표 폭 ${round(tableWidth)}px 가운데 ${round(roomy[0].loose)}px 빈다 — 넓은 표는 남는 폭을 열마다 나눈다`, { column: roomy[0].i + 1, empty: round(roomy[0].loose), tableWidth: round(tableWidth) });
+      if (off(name) || skipFor(table, name)) continue;
       const loose = tight && (roomy.find(l => l !== tight) || tight);
       if (loose && tight) warn(name, tight.squeezed.cell, `${loose.i + 1}열 「${loose.th.textContent.trim().slice(0, 12)}」이 내용 ${round(loose.content)}px 보다 ${round(loose.loose)}px 비는데 ${tight.i + 1}열 「${tight.squeezed.text}」가 ${tight.squeezed.how}`, { looseColumn: loose.i + 1, empty: round(loose.loose), content: round(loose.content), squeezedColumn: tight.i + 1 });
+    }
+  })();
+
+  // 13-5. 머리표 뒤 글 시작(경고) — 행마다 배지·칩(머리표)이 앞에 서고 같은 줄에 글이 이어지는 목록에서, 글이 시작하는 x 가 행마다 다르다.
+  // 배지 글자 길이(「추가」·「쓰지 않음」)에 따라 설명 x 가 371·395 로 갈렸던 변경 기록을 잡는다. 머리표 열은 가장 넓은 배지 폭으로 맞춘다(격자 열)
+  (() => {
+    const name = '머리표 뒤 글 시작'; if (off(name)) return; count(name);
+    for (const list of document.querySelectorAll('ul, ol')) {
+      if (!usable(list) || skipFor(list, name)) continue;
+      const rows = [...list.children].filter(li => li.localName === 'li' && visible(li));
+      if (rows.length < 3) continue;
+      const xs = [];
+      for (const li of rows) {
+        const mark = li.firstElementChild;
+        if (!mark || !mark.matches('.ui-badge, .ui-tag, .ui-chip') || !visible(mark)) { xs.length = 0; break; }
+        const m = rect(mark);
+        const after = textRects(li).filter(r => r.left >= m.right - .5 && r.top < m.bottom && r.bottom > m.top);
+        if (!after.length) { xs.length = 0; break; }
+        xs.push({ li, x: Math.min(...after.map(r => r.left)) });
+      }
+      if (xs.length < 3) continue;
+      const min = Math.min(...xs.map(v => v.x)), max = Math.max(...xs.map(v => v.x));
+      if (max - min > 2) warn(name, xs.find(v => v.x === max).li, `머리표 뒤 글이 행마다 다른 x 에서 시작한다(${[...new Set(xs.map(v => round(v.x)))].join(' · ')}). 머리표 열을 가장 넓은 배지 폭으로 맞춘다`, { spread: round(max - min) });
+    }
+  })();
+
+  // 13-6. 쌓인 표 빈 이름표(경고) — 600px 미만에서 행을 쌓은 표의 이름표 칸(data-label)에 값이 없어 「메모」 같은 이름표만 홀로 남는다
+  (() => {
+    const name = '쌓인 표 빈 이름표'; if (off(name)) return; count(name);
+    for (const td of document.querySelectorAll('.ui-table--stack td[data-label]')) {
+      if (!usable(td) || skipFor(td, name) || style(td.closest('table')).display === 'table') continue;
+      if (!td.textContent.trim() && !td.querySelector('img, svg, input, select, textarea, canvas')) warn(name, td, `값 없는 칸이 이름표 「${td.getAttribute('data-label')}」만 보인다. 값이 없으면 칸을 숨긴다(data-narrow="hide")`);
     }
   })();
 
@@ -1457,7 +1496,7 @@ export function auditPage(options = {}) {
   // 20. 제목 되풀이(경고) — 상태 화면 규칙: 쪽 머리는 정상 화면과 같게 두고 목록 자리에만 빈 상태·오류를 넣는다.
   // 절 제목 없이 목록 자리에 놓인 빈 상태(ui-empty)가 보이는 쪽에서 (1) 쪽 제목(h1)이 상태 문장(「~습니다」)이거나, (2) 쪽 제목이 빈 상태와 함께 「없다」를 말하거나
   // 쪽 머리 설명이 빈 상태 제목과 핵심 낱말 둘 이상(또는 「없다」)을 나누거나, (3) 쪽 제목이 아예 없으면 걸린다. 절 제목(h2·h3) 아래 빈 상태는 절 제목이 상태 문장이면서 빈 상태와 낱말을 나눌 때만 걸린다. 머리(쪽 머리·상세 머리)의 배지·태그와 알림 제목이 같은 말을 해도 걸린다.
-  // 쪽 전체가 상태인 화면(h1 이 빈 상태 안에 있는 404 등)은 뺀다
+  // 쪽 전체가 상태인 화면(h1 이 빈 상태 안에 있는 404 등)은 뺀다. (4) 쪽 제목 바로 다음 첫 묶음·절·카드 제목이 쪽 제목과 같은 말이어도 걸린다(「프로필」 쪽의 「프로필」 묶음)
   (() => {
     const name = '제목 되풀이'; if (off(name)) return; count(name);
     const STOP = new Set(['아직', '첫', '수', '것', '더', '이', '그', '저', '모든', '새', '지금', '여기', '합니다', '입니다', '있습니다', '있어요', '주세요', '보세요', '하세요', '해']);
@@ -1505,6 +1544,13 @@ export function auditPage(options = {}) {
         else if (withDesc.length >= 2 || withDesc.includes('없음')) { pageDone = true; warn(name, desc, `쪽 머리 설명과 빈 상태 제목 「${et}」이 같은 말을 한다(${withDesc.join('·')})`, { emptyTitle: et, words: withDesc }); }
       }
     }
+    // 쪽 제목 바로 다음 첫 묶음·절·카드 제목이 쪽 제목과 글자까지 같다. 쪽 제목은 앱 틀 머리 막대의 h1 도 친다(TemplateSettings 의 #st-title)
+    if (h1 && !skipFor(h1, name)) {
+      const flat = t => (t || '').replace(/\s+/g, '').replace(/[()·:.,]/g, '');
+      const next = [...document.querySelectorAll('h2, h3, legend, .ui-section__title, .ui-card__title')]
+        .find(h => usable(h) && !h1.contains(h) && (h1.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING));
+      if (next && flat(text(next)) && flat(text(next)) === flat(text(h1)) && !skipFor(next, name)) warn(name, next, `첫 묶음 제목 「${text(next).slice(0, 20)}」이 쪽 제목과 같다 — 묶음이 담는 내용으로 이름을 짓는다`, { pageTitle: text(h1), sectionTitle: text(next) });
+    }
     // 머리의 배지·태그와 알림 제목: 상태를 배지와 알림이 두 번 말한다(서랍 안 상세 머리도 본다)
     const shown = el => { const r = el.getBoundingClientRect(); if (r.width < .5 || r.height < .5) return false; for (let p = el; p; p = p.parentElement) { const s = style(p); if (s.display === 'none' || s.visibility === 'hidden') return false; } return true; };
     const badges = [...document.querySelectorAll('.ui-badge, .ui-tag')].filter(b => shown(b) && b.closest('header, .ui-page-header, [class*="__head"]') && text(b).length >= 2);
@@ -1513,6 +1559,27 @@ export function auditPage(options = {}) {
       const t = text(at), flat = t.replace(/\s+/g, '');
       const hit = badges.find(b => { const bt = text(b).replace(/\s+/g, ''); return !at.closest('.ui-alert').contains(b) && (flat.includes(bt) && bt.length >= 4 || shared(t, text(b)).length >= 2); });
       if (hit) warn(name, at, `알림 제목 「${t}」이 머리 배지 「${text(hit)}」와 같은 말을 한다 — 알림 제목은 다음 할 일을 말한다`, { alertTitle: t, badge: text(hit) });
+    }
+  })();
+
+  // 20-2. 도움말 되풀이(경고) — 한 칸에 도움말과 오류가 함께 보이는데 오류가 도움말과 같은 말을 한 번 더 한다
+  // (「다음 단계에서 이 번호로 인증번호를 문자로 보냅니다」 아래 「…입력해 주세요. 인증번호를 문자로 보냅니다.」). 오류는 무엇을 고칠지만 말한다.
+  // 낱말은 조사를 떼고 견준다. 「입력해 주세요」 같은 요청 말과 「번호」처럼 칸 이름에 흔한 말은 세지 않는다
+  (() => {
+    const name = '도움말 되풀이'; if (off(name)) return; count(name);
+    const STOP = new Set(['이', '그', '수', '것', '더', '주세요', '해', '입력해', '골라', '합니다', '입니다', '있습니다', '다음', '이름', '번호']);
+    const words = t => new Set((t || '').split(/[^가-힣A-Za-z0-9]+/)
+      .map(w => w.replace(/(으로|에서|까지|부터|에게|이|가|을|를|은|는|에|의|로|과|와|도|만)$/, (m, _, i) => i > 0 ? '' : m))
+      .filter(w => w.length > 1 && !STOP.has(w)));
+    for (const field of document.querySelectorAll('.ui-field')) {
+      if (!usable(field) || skipFor(field, name)) continue;
+      const help = [...field.querySelectorAll(':scope > .ui-field__help')].find(visible), error = [...field.querySelectorAll(':scope > .ui-field__error')].find(visible);
+      if (!help || !error) continue;
+      // 오류의 문장 하나하나를 도움말과 견준다. 낱말이 둘 이상인 문장에서 2/3 넘게 도움말에 있으면 그 문장은 도움말을 되풀이한다
+      const H = words(help.textContent);
+      const repeated = error.textContent.split(/(?<=[.!?。])\s+/).map(t => [...words(t)]).find(ws => ws.length >= 2 && ws.filter(w => H.has(w)).length * 3 >= ws.length * 2);
+      const both = repeated ? repeated.filter(w => H.has(w)) : [];
+      if (repeated) warn(name, error, `오류 문장이 도움말과 같은 말을 한다(${both.join('·')}) — 오류는 무엇을 고칠지만 말한다`, { help: help.textContent.trim().slice(0, 40), error: error.textContent.trim().slice(0, 40), words: both });
     }
   })();
 
@@ -1640,7 +1707,10 @@ export function auditPage(options = {}) {
       if (r.width < 120 || r.height < 32) continue;
       const p = el.parentElement, ps = style(p);
       // 19. 감긴 마지막 줄: 테두리 상자인 줄 묶음(가로 flex 감김, 그리드)
-      if (onWrap && edged(el) && (/grid/.test(s.display) || /flex/.test(s.display) && !s.flexDirection.startsWith('column') && s.flexWrap === 'wrap') && !skipFor(el, wrapName)) {
+      // 테두리 없는 카드 격자(같은 폭 열을 되풀이한 그리드)도 본다. 카드가 두 줄 이하인 작은 묶음(영역 카드 4장이 3열에 3 + 1)에서 마지막 줄이 첫 줄의 절반에 못 미치면 걸린다.
+      // 카드가 많은 목록(갤러리·상품 격자)의 덜 찬 끝 줄은 개수가 바뀌는 자리라 보지 않는다
+      const cardGrid = !edged(el) && /grid/.test(s.display) && !/^inline/.test(s.display);
+      if (onWrap && (edged(el) || cardGrid) && (/grid/.test(s.display) || /flex/.test(s.display) && !s.flexDirection.startsWith('column') && s.flexWrap === 'wrap') && !skipFor(el, wrapName)) {
         const kids = [...el.children].filter(inFlow);
         const items = kids.length > 1 && kids.every(k => edged(k) && !k.matches(CONTROL)) ? kids.map(rect) : [];
         const lines = [];
@@ -1649,7 +1719,8 @@ export function auditPage(options = {}) {
           lines.sort((a, b) => a.top - b.top);
           const box = inner(el), W = box.right - box.left, right = l => Math.max(...l.items.map(i => i.right));
           const full = Math.max(...lines.map(right)), last = lines.at(-1), gapRight = full - right(last);
-          if (lines[0].items.length > last.items.length && gapRight >= limitOf(W)) warn(wrapName, el, `${lines.length}줄로 감겨 마지막 줄이 ${last.items.length}칸이다(첫 줄 ${lines[0].items.length}칸). 상자 안 오른쪽 ${round(gapRight)}px 가 빈다`, { lines: lines.map(l => l.items.length), empty: round(gapRight), inner: round(W) });
+          const smallSet = lines.length === 2 && last.items.length * 2 < lines[0].items.length;
+          if ((!cardGrid || smallSet) && lines[0].items.length > last.items.length && gapRight >= limitOf(W)) warn(wrapName, el, `${lines.length}줄로 감겨 마지막 줄이 ${last.items.length}칸이다(첫 줄 ${lines[0].items.length}칸). 상자 안 오른쪽 ${round(gapRight)}px 가 빈다`, { lines: lines.map(l => l.items.length), empty: round(gapRight), inner: round(W) });
         }
       }
       if (!onMain || flagged.some(f => f.contains(el))) continue;
