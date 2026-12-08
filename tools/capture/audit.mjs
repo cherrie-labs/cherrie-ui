@@ -1564,11 +1564,14 @@ export function auditPage(options = {}) {
       }
     }
     // 쪽 제목 바로 다음 첫 묶음·절·카드 제목이 쪽 제목과 글자까지 같다. 쪽 제목은 앱 틀 머리 막대의 h1 도 친다(TemplateSettings 의 #st-title)
-    if (h1 && !skipFor(h1, name)) {
-      const flat = t => (t || '').replace(/\s+/g, '').replace(/[()·:.,]/g, '');
+    // 앱 틀에서는 본문 칸의 쪽 제목과 머리 막대 제목(ui-app-shell__title) 둘 다와 견준다
+    const barTitle = appShell ? [...appShell.querySelectorAll('.ui-app-shell__title')].find(usable) : null;
+    const flat = t => (t || '').replace(/\s+/g, '').replace(/[()·:.,]/g, '');
+    for (const top of [...new Set([h1, barTitle].filter(Boolean))]) {
+      if (skipFor(top, name)) continue;
       const next = [...document.querySelectorAll('h2, h3, legend, .ui-section__title, .ui-card__title')]
-        .find(h => usable(h) && !h1.contains(h) && (h1.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING));
-      if (next && flat(text(next)) && flat(text(next)) === flat(text(h1)) && !skipFor(next, name)) warn(name, next, `첫 묶음 제목 「${text(next).slice(0, 20)}」이 쪽 제목과 같다 — 묶음이 담는 내용으로 이름을 짓는다`, { pageTitle: text(h1), sectionTitle: text(next) });
+        .find(h => usable(h) && h !== top && !top.contains(h) && !(h1 && h1.contains(h)) && h !== h1 && (top.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING));
+      if (next && flat(text(next)) && flat(text(next)) === flat(text(top)) && !skipFor(next, name)) { warn(name, next, `첫 묶음 제목 「${text(next).slice(0, 20)}」이 쪽 제목과 같다 — 묶음이 담는 내용으로 이름을 짓는다`, { pageTitle: text(top), sectionTitle: text(next) }); break; }
     }
     // 머리의 배지·태그와 알림 제목: 상태를 배지와 알림이 두 번 말한다(서랍 안 상세 머리도 본다)
     const shown = el => { const r = el.getBoundingClientRect(); if (r.width < .5 || r.height < .5) return false; for (let p = el; p; p = p.parentElement) { const s = style(p); if (s.display === 'none' || s.visibility === 'hidden') return false; } return true; };
