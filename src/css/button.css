@@ -20,6 +20,8 @@ a.ui-btn { text-decoration: none; }
 .ui-btn--xs svg { width: 14px; height: 14px; }
 .ui-btn--lg { --_h: var(--control-lg); --_px: var(--space-20); font-size: var(--type-title-size); }
 .ui-btn--block { display: flex; width: 100%; }
+/* 알약 단추: 모서리를 다 둥글린다. 막대 오른쪽 끝의 주 동작 하나(「시작하기」)처럼 줄에서 하나만 도드라져야 할 때 쓴다 */
+.ui-btn--pill { border-radius: var(--radius-full); }
 .ui-btn--icon { --_px: 0; width: var(--_h); }
 /* 글자 단추: 좌우 여백·바탕·테두리가 없다. 높이만 다른 단추와 같아(--_h) 한 줄에 놓으면 세로 가운데가 맞고,
    글자의 왼쪽 끝이 단추의 왼쪽 끝이라 위 덩어리의 시작선에 그대로 선다. 크기 변형보다 뒤에 둬 --sm·--xs 에서도 여백이 0 이다 */

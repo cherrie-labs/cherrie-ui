@@ -1,6 +1,6 @@
 # 디자인 시스템
 
-Armatura 자체를 소개하는 사이트다. 지금은 개요·시작하기·원칙, 토큰 개요와 기초 쪽 아홉(색·글자·간격·모서리·그림자·움직임·아이콘·레이아웃·접근성), 컴포넌트 목록과 상세, 템플릿 목록과 상세, 견본 테마 비교, 패턴·문구·변경 기록·기여 쪽이 있고, 모든 쪽이 왼쪽 탐색·이 쪽 목차·⌘K 검색·이전·다음이 있는 한 쪽 틀을 쓴다. 화면의 숫자·원칙·목록·안내 글은 저장소의 `README.md`·`USING.md`·`patterns.md`·`copy.md`·`CHANGELOG.md`·`SYNC.md`·`tokens.json`·`components/`와 샘플 사이트의 마크업에서 만들었고, 지어낸 데이터가 없다. 샘플 모음 포털(`../index.html`)에서 들어오고, 서버 없이 `index.html`을 파일로 연다.
+Armatura 자체를 소개하는 사이트다. 지금은 개요·시작하기·원칙, 토큰 개요와 기초 쪽 아홉(색·글자·간격·모서리·그림자·움직임·아이콘·레이아웃·접근성), 컴포넌트 목록과 상세, 템플릿 목록과 상세, 견본 테마 비교, 패턴·문구·변경 기록·기여 쪽이 있고, 모든 쪽이 위 막대(구역 링크)·지금 구역의 왼쪽 탐색·이 쪽 목차·⌘K 검색·이전·다음이 있는 한 쪽 틀을 쓴다. 화면의 숫자·원칙·목록·안내 글은 저장소의 `README.md`·`USING.md`·`patterns.md`·`copy.md`·`CHANGELOG.md`·`SYNC.md`·`tokens.json`·`components/`와 샘플 사이트의 마크업에서 만들었고, 지어낸 데이터가 없다. 샘플 모음 포털(`../index.html`)에서 들어오고, 서버 없이 `index.html`을 파일로 연다.
 
 디자인 시스템이나 샘플 사이트를 바꾸면 다음 명령을 다시 실행한다. `assets/data.js`가 새로 만들어진다.
 
@@ -25,10 +25,10 @@ python3 examples/sample-site/system/build.py
 | `foundations-icons.html` 아이콘 | `vendor/phosphor`의 93개 격자. 이름 검색(결과 없음은 copy.md 「검색만 0개」), 굵기·크기 분할 선택, 이름 복사, 쓰는 부품 수(`dist/components.json`). 크기 토큰 표, README 「아이콘」 | TextField, SegmentedControl, Icon, CopyButton, EmptyState |
 | `foundations-layout.html` 레이아웃 | 폭 토큰과 시작선 하나·끝선 둘 그림, 쪽 틀 셋·겉 틀 셋·폭 속성 둘과 쓰는 샘플(`Page` README 「쪽 틀과 겉 틀」과 예시 셋), 쪽 머리 값, 절 리듬과 제목 순서, 읽는 쪽 1440px 좌표 세 경우, 띠 값, 표와 폼의 폭, 격자와 폭 기준(Grid·Container), 쪽 여백 그림, 크기, 겹침 순서, README 「배치」「정렬」「덜 그리기 — 업무용 대시보드」 | Table, Example, Grid, Card, CodeBlock, DoDont |
 | `foundations-accessibility.html` 접근성 | `check_contrast.py`의 검사 넷 전부: 대비 쌍(프리셋별, 요약 통계, 전체·3:1·프리셋이 바꾼 쌍·미달 거르기, 글자·선 색 묶음별 소제목, 두 테마 견본), 상태 짝, 키·위험 색상각, 프리셋 고정 토큰. 포커스 링(견본 칸으로 포커스 옮기기, `00-base.css` 규칙), 움직임 줄이기(`zz-reduced-motion.css` 전부), README 「접근성」「상태 표시」 | Stat, SegmentedControl, Table, CodeBlock, Button, TextField, Checkbox |
-| `components.html` 컴포넌트 | 분류별 썸네일 카드 격자(화면 견본은 템플릿 쪽에 따로 싣는다, 1200px에서 세 줄). 썸네일은 위 막대에서 고른 테마의 판, 이름, README 첫 문단, 샘플에서 쓴 곳 수. 이름·설명 거르기, 분류 칩, 「샘플에서 아직 쓰지 않은 것만」, 결과 없음 상태 | TextField, Tag(필터 칩), Section, Grid, Card(compact), AspectRatio, EmptyState |
+| `components.html` 컴포넌트 | 분류별 썸네일 카드 격자(화면 견본은 템플릿 쪽에 따로 싣는다, 1200px에서 세 줄). 썸네일은 지금 보이는 테마의 판, 이름, README 첫 문단, 샘플에서 쓴 곳 수. 이름·설명 거르기, 분류 칩, 「샘플에서 아직 쓰지 않은 것만」, 결과 없음 상태 | TextField, Tag(필터 칩), Section, Grid, Card(compact), AspectRatio, EmptyState |
 | `component.html?name=<이름>` 상세 | 모든 부품이 같은 차례의 표준 절을 쓴다(아래 「컴포넌트 상세의 표준 절」). 원천이 없는 절은 그리지 않는다 | Breadcrumb, Heading, Tag, Example, DoDont, Table, Kbd, CodeBlock, CopyButton, List, Card, AspectRatio, Accordion, EmptyState, Grid, Icon |
 | `templates.html` 템플릿 | 화면 견본(`Template*`, 미리보기 1행 `group="Templates"`) 카드 격자. 분류 탭(전체 + 견본이 있는 분류, 고른 탭은 주소의 `?category=`), 카드마다 미리 찍은 큰 썸네일(1200px 화면에서 글자가 있는 576×360 창, 880×550, 늦게 불러오지 않는다)·이름(h2, 상세로)·README 첫 문장·분류·밀도·「README」·「크게 열기」(새 탭의 `preview.html`). 1440px 세 줄, 1200·700px 두 줄, 390px 한 줄. 덜 찬 마지막 줄은 가운데로 민다. 주소로 고른 탭이 넘치는 탭 목록 밖이면 목록만 넘겨 보이게 한다. 분류는 README 둘째 줄의 `<!-- template: category=<값> -->` 주석, 밀도는 미리보기 `<html>`의 `data-density`(없으면 보통)에서 읽는다. 공용 목록 파일이 없어 `Template*` 폴더를 더하고 `build.py`를 다시 돌리면 쪽에 나타난다 | Tabs, Badge(개수), Grid, Card, AspectRatio, Button, EmptyState |
-| `themes.html` 테마 | 견본 테마(`themes/themes.json`) 비교. 왼쪽 칸 맨 위 「이 테마 CSS 복사」(파일 글 그대로, 기본 스타일은 꺼짐. 실패하면 아래 코드 상자를 펼쳐 글자를 선택하고 옆 글 「선택했습니다」, 낭독 「복사하지 못했습니다. 선택된 글자를 직접 복사해 주세요.」), 그 아래 목록 「기본 스타일과 견본 테마 3벌」(라디오 카드: 이름은 그 테마의 제목 글꼴, 한 줄 설명, 브랜드 열 단계 띠, 본문·제목 글꼴과 `radius-md`). 오른쪽 견본 화면 iframe(`theme-preview.html`, 견본 쪽 높이만큼 늘어난다)과 그 위 폭 고르기 「넓은 화면」(1,024px 배치를 칸 폭에 맞춰 줄여 보인다. 문서 쪽 600px 이상의 처음 값)·「휴대폰」(390px 배치 그대로 가운데). 고른 테마는 주소의 `?id=`, 견본 화면의 밝음·어두움은 위 막대를 따른다(다시 열지 않고 메시지로 바꾼다). 아래 「이 테마 CSS」(파일·대표색·글꼴·모서리·대비 쌍 수와 가장 여유가 적은 쌍, CSS 코드 블록)와 「쓰는 법」. 앱 틀 1100px 이상은 목록 300 · 견본 나머지이고 목록 칸이 위 막대 아래에 붙어 견본을 내려 봐도 남는다. 그 아래는 위아래(목록 카드 두 칸). 600px 미만은 목록 카드 대신 테마 이름 Segmented 가 위 막대 아래에 붙는다 | SelectableCard, SegmentedControl, Button, MetadataList, CodeBlock, Section, EmptyState |
+| `themes.html` 테마 | 견본 테마(`themes/themes.json`) 비교. 왼쪽 칸 맨 위 「이 테마 CSS 복사」(파일 글 그대로, 기본 스타일은 꺼짐. 실패하면 아래 코드 상자를 펼쳐 글자를 선택하고 옆 글 「선택했습니다」, 낭독 「복사하지 못했습니다. 선택된 글자를 직접 복사해 주세요.」), 그 아래 목록 「기본 스타일과 견본 테마 3벌」(라디오 카드: 이름은 그 테마의 제목 글꼴, 한 줄 설명, 브랜드 열 단계 띠, 본문·제목 글꼴과 `radius-md`). 오른쪽 견본 화면 iframe(`theme-preview.html`, 견본 쪽 높이만큼 늘어난다)과 그 위 폭 고르기 「넓은 화면」(1,024px 배치를 칸 폭에 맞춰 줄여 보인다. 문서 쪽 600px 이상의 처음 값)·「휴대폰」(390px 배치 그대로 가운데). 고른 테마는 주소의 `?id=`, 견본 화면의 밝음·어두움은 위 막대를 따른다(다시 열지 않고 메시지로 바꾼다). 아래 「이 테마 CSS」(파일·대표색·글꼴·모서리·대비 쌍 수와 가장 여유가 적은 쌍, CSS 코드 블록)와 「쓰는 법」. 화면 1100px 이상은 목록 300 · 견본 나머지이고 목록 칸이 위 막대 아래에 붙어 견본을 내려 봐도 남는다. 그 아래는 위아래(목록 카드 두 칸). 600px 미만은 목록 카드 대신 테마 이름 Segmented 가 위 막대 아래에 붙는다 | SelectableCard, SegmentedControl, Button, MetadataList, CodeBlock, Section, EmptyState |
 | `theme-preview.html` 테마 견본 화면 | 테마 쪽 iframe 이 여는 한 쪽(탐색에 없다). `?id=<견본 테마>`로 `themes/<id>.css`를 `tokens.css` 뒤에 건다. 샘플 상점 「소담 공방」 데이터(`../commerce/assets/data/catalog.js`·`../store/assets/data/store-data.js`)로 그린 상점 머리 막대(분류 링크, 768px 미만은 메뉴 단추가 여는 서랍), 상품 카드 넷(900px 미만 두 칸 두 줄), 주문 폼과 상담 대화창(나란히 같은 높이, 768px 미만 위아래), 재고 표(상태 탭으로 거르기, 600px 미만 쌓기). 손님 화면 셋은 `data-preset="consumer"`, 재고 표는 프리셋 없이 둔다 | TopNav, Drawer, SidebarNav, Card(product), Badge, Button, TextField, SelectableCard, Progress, MetadataList, Checkbox, ChatPanel, Chat, Composer, Avatar, Tabs, Table |
 | `playground.html` 놀이터 | 왼쪽 HTML 편집 칸(textarea를 코드 블록 면 위에 겹치고, 밑의 pre가 highlight.js 문법 색으로 같은 글을 그린다)과 오른쪽 미리보기(iframe `srcdoc`, `sandbox`에 `allow-same-origin`이 없어 미리보기 스크립트는 이 사이트의 문서·저장소에 닿지 못한다. srcdoc 문서에서 던지는 `history.replaceState` 오류는 미리보기에만 끼운 스크립트가 삼킨다). 편집 칸은 HTML 문서 한 벌이고 `tokens.css` · `bundle.css` · `bundle.js`를 `<link>`·`<script>`로 부른다(srcdoc의 기준 주소가 이 쪽이라 상대 주소가 맞는다). 미리보기 테마(밝음·어두움)와 폭(1280·390, 무대가 640px 보다 좁으면 390으로 연다)은 미리보기에만 걸고(무대가 고른 폭보다 좁으면 그 폭 화면을 `transform: scale`로 줄이고 막대에 비율을 적는다), 밀도와 견본 테마(`themes/themes.json`이 있을 때만 보인다)는 코드의 `data-density`와 테마 `<link>`(tokens.css와 bundle.css 사이)를 고친다. 불러오기는 템플릿 전부와 부품 예시 묶음 전부다(「불러오기」를 눌러야 편집 중인 글을 덮는다). 고칠 때마다 주소의 `#c=`에 코드·테마·폭을 deflate-raw(`CompressionStream`)로 줄여 담고, 「주소 복사」가 그 주소를 복사한다(deflate-raw를 못 하면 `#t=`, 잘린 주소를 열면 경고 토스트, 8,000자를 넘는 주소는 내려받기를 권하는 경고 토스트). 「HTML 내려받기」는 상대 주소를 이 쪽 기준 절대 주소로 바꾼 파일이다. 주소의 `?template=<이름>` · `?component=<부품>&example=<묶음 이름>`으로 열면 그 코드를 불러오고, 없는 이름이면 경고 토스트와 기본 예시(Card 첫 예시)를 연다. 1440px에서 편집 칸 왼쪽 · 미리보기 오른쪽(2 : 3), 놀이터 폭 960px 미만은 위아래 | PageHeader, Button, SegmentedControl, Select, CodeBlock(면·문법 색), Toast |
 | `patterns.html` 패턴 | `patterns.md` 15절. 위에 절 목록, 절 끝에 그 절 글에 이름이 나온 부품·화면 견본(`Template*` 미리보기)·샘플 화면과 그 패턴을 「」로 부르는 부품 README | List, Section, MetadataList, CodeBlock, Table |
@@ -37,16 +37,18 @@ python3 examples/sample-site/system/build.py
 | `contributing.html` 기여 | 부품을 더하는 순서(README.md·SYNC.md 문장을 단계마다 원천과 함께), `SYNC.md` 전부, README 「저장소 지도」「변형하고 확장하는 법」, 부품 README 의 `##` 절 이름 통계, `preview.html` 첫 줄과 분류 값 | Table, CodeBlock, CopyButton |
 
 `build.py`의 `NAV`가 탐색의 파일 이름을 정한다. 파일이 없으면 `exists: false`로 적어 화면이 거른다. 지금은 스물한 쪽이 모두 있다.
+`build.py`의 `SECTIONS`가 위 막대 가운데의 구역 링크 여섯과, 구역마다 맡는 `NAV` 묶음을 정한다. 묶음마다 구역이 꼭 하나여야 하고(아니면 `build.py`가 멈춘다), 왼쪽 탐색은 지금 쪽이 든 구역의 묶음만 그린다.
 
-| 묶음 | 파일(없으면 숨김) |
-| --- | --- |
-| 시작하기 | `index.html`(개요), `getting-started.html`, `principles.html` |
-| 기초 | `tokens.html`, `foundations-color.html`, `foundations-type.html`, `foundations-space.html`, `foundations-radius.html`, `foundations-shadow.html`, `foundations-motion.html`, `foundations-icons.html`, `foundations-layout.html`, `foundations-accessibility.html` |
-| 컴포넌트 | `components.html`(전체 목록), 분류마다 접히는 묶음 아래 `component.html?name=<이름>` |
-| 템플릿 | `templates.html`(전체 목록), 템플릿 분류(`build.py`의 `TEMPLATE_CATEGORIES` 차례, 견본이 있는 분류만)마다 접히는 묶음 아래 `component.html?name=<Template 이름>` |
-| 테마 | `themes.html`(견본 테마) |
-| 놀이터 | `playground.html`(HTML 편집과 미리보기) |
-| (묶음 이름 없음) | `patterns.html`(패턴), `content.html`(문구), `changelog.html`(변경 기록), `contributing.html`(기여). 원천에 이 넷을 묶는 이름이 없어 탐색에서 묶음 제목 없이 둔다 |
+| 구역(위 막대) | 묶음 | 파일(없으면 숨김) |
+| --- | --- | --- |
+| 문서 | 시작하기 | `index.html`(개요), `getting-started.html`, `principles.html` |
+| 문서 | 기초 | `tokens.html`, `foundations-color.html`, `foundations-type.html`, `foundations-space.html`, `foundations-radius.html`, `foundations-shadow.html`, `foundations-motion.html`, `foundations-icons.html`, `foundations-layout.html`, `foundations-accessibility.html` |
+| 컴포넌트 | 컴포넌트 | `components.html`(전체 목록), 분류마다 접히는 묶음 아래 `component.html?name=<이름>` |
+| 템플릿 | 템플릿 | `templates.html`(전체 목록), 템플릿 분류(`build.py`의 `TEMPLATE_CATEGORIES` 차례, 견본이 있는 분류만)마다 접히는 묶음 아래 `component.html?name=<Template 이름>` |
+| 테마 | 테마 | `themes.html`(견본 테마). 쪽이 하나라 왼쪽 탐색이 없다 |
+| 놀이터 | 놀이터 | `playground.html`(HTML 편집과 미리보기). 쪽이 하나라 왼쪽 탐색이 없다 |
+| 문서 | (묶음 이름 없음) | `patterns.html`(패턴), `content.html`(문구), `changelog.html`(변경 기록), `contributing.html`(기여). 원천에 이 넷을 묶는 이름이 없어 탐색에서 묶음 제목 없이 둔다 |
+| 샘플 | — | `../index.html`(샘플 모음). 이 사이트 밖의 쪽이라 구역 링크만 있다 |
 
 탐색의 이름은 쪽이 있으면 그 쪽 `<title>`의 「 — 」 앞 글자, 없으면 `NAV`의 이름이다. 「전체 목록」만 이름을 고정했다.
 
@@ -57,9 +59,8 @@ python3 examples/sample-site/system/build.py
 ```html
 <body class="ui-root" data-page="<NAV 의 key>">
 <a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
-<div data-shell="top"></div>
-<div class="app-frame" data-shell="frame">
-<main id="main" class="app-main" tabindex="-1"><div id="view">…불러오는 중 뼈대…</div></main>
+<div class="ui-page-shell ui-page-shell--fold-lg" data-shell="frame">
+  <main id="main" class="ui-page" data-frame="read" data-width="fill" tabindex="-1"><div id="view" class="ui-page__body">…불러오는 중 뼈대…</div></main>
 </div>
 <script src="assets/data.js"></script>
 <script src="assets/app.js"></script>
@@ -69,9 +70,9 @@ python3 examples/sample-site/system/build.py
 
 | 자리 | 무엇 | 컴포넌트 |
 | --- | --- | --- |
-| 위 막대 | 이름, 검색 단추(글자와 ⌘K, 768px 미만은 아이콘 단추), 테마 전환(밝음·어두움·자동, 고른 값은 localStorage), 샘플 모음(768px 미만은 메뉴 안) | TopNav, Button, Kbd, SegmentedControl |
-| 왼쪽 탐색 | 위 표의 나무. 컴포넌트 묶음 위에 이름 거르기 칸(TextField `ui-input--sm`)이 있다. 글자를 치면 이름에 그 글자가 든 컴포넌트만 남기고 남은 분류를 펼치며 건수를 남은 수로 바꾼다. ↓는 첫 결과로, 결과 안 ↑·↓는 앞뒤로, 첫 결과에서 ↑는 칸으로, Enter는 첫 결과를 열고, Esc는 지워 처음 펼침으로 돌아간다. 한글 입력기가 조합 중인 키(조합을 끝내는 Enter)는 받지 않는다. 결과가 없으면 「「<글자>」에 맞는 컴포넌트가 없다.」. 컴포넌트는 분류마다 접히는 묶음(건수 표시)이고, 지금 쪽이 든 묶음만 펼쳐져 있다. 위 막대 아래에 붙어 따라오고 길면 탐색 안에서 스크롤한다. 지금 항목이 보이게 탐색만 처음 한 번 스크롤한다. 768px 미만에서는 숨는다 | SidebarNav |
-| 휴대폰 메뉴 | 768px 미만에서 위 막대의 메뉴 단추로 여는 전체 화면 메뉴. 왼쪽 탐색과 같은 나무와 「샘플 모음」 단추. 거르기 칸에 들어가거나 글자를 치면 메뉴 본문을 굴려 칸을 메뉴 머리 바로 아래에 둔다(결과가 칸 아래에 바로 보이고 가상 키보드에 가리지 않는다). Esc는 처음에 글자를 지우고, 칸이 비었으면 메뉴를 닫는다 | MobileNav(본문 안 `ui-sidebar`) |
+| 위 막대 | `app.js`가 틀(`data-shell="frame"`) 앞에 끼우는 `TopNav --full --center`. 왼쪽 끝 상표 「Armatura」(개요로), 화면 한가운데 구역 링크 여섯(문서·컴포넌트·템플릿·테마·놀이터·샘플. 세 칸 `1fr auto 1fr`이라 양옆 폭이 달라도 가운데 축이 화면 가운데다. 지금 구역은 `aria-current`(구역 첫 쪽이면 `page`, 아니면 `true`)와 600 굵기·밑줄), 오른쪽 끝 검색 아이콘 단추(⌘K 팔레트를 연다, 이름·말풍선 「검색 ⌘K」), 테마 아이콘 단추(밝을 때 달, 어두울 때 해. 처음은 시스템 설정을 따르고 누르면 반대 테마를 `localStorage`의 `armatura-docs-theme`에 기억한다), 진한 알약 「시작하기」(`ui-btn--primary ui-btn--pill`, `getting-started.html`). 상표와 막대 오른쪽 끝은 쪽 여백(`page-gutter`)에 선다. 1023px 이하에서는 구역 링크가 접히고 메뉴 단추가 상표 앞에 나온다. 600px 미만에서는 「시작하기」가 숨고(서랍의 문서 구역에 있다) 양 끝 아이콘이 쪽 여백선(16)에 닿는다. 손가락 화면에서 아이콘 단추는 44px다 | TopNav, Button, Tooltip, Kbd |
+| 왼쪽 탐색 | 지금 구역의 묶음만 그린 위 표의 나무(`ui-page-shell__nav`). 문서 구역은 시작하기·기초·안내 넷, 컴포넌트 구역은 전체 목록과 분류 묶음(묶음이 하나뿐인 구역은 묶음 제목이 위 막대 구역 이름을 되풀이하므로 두지 않는다), 템플릿 구역은 전체 목록과 분류 묶음이다. 항목이 하나뿐인 구역(테마·놀이터)은 왼쪽 탐색을 두지 않고 쪽 틀이 화면 폭을 다 받는다. 컴포넌트 묶음 위에 이름 거르기 칸(TextField `ui-input--sm`)이 있다. 글자를 치면 이름에 그 글자가 든 컴포넌트만 남기고 남은 분류를 펼치며 건수를 남은 수로 바꾼다. ↓는 첫 결과로, 결과 안 ↑·↓는 앞뒤로, 첫 결과에서 ↑는 칸으로, Enter는 첫 결과를 열고, Esc는 지워 처음 펼침으로 돌아간다. 한글 입력기가 조합 중인 키(조합을 끝내는 Enter)는 받지 않는다. 결과가 없으면 「「<글자>」에 맞는 컴포넌트가 없다.」. 컴포넌트는 분류마다 접히는 묶음(건수 표시)이고, 지금 쪽이 든 묶음만 펼쳐져 있다. 위 막대 아래에 붙어 따라오고 길면 탐색 안에서 스크롤한다. 지금 항목이 보이게 탐색만 처음 한 번 스크롤한다. 1023px 이하에서는 숨고 서랍이 같은 나무를 보인다 | SidebarNav, TextField, Page(`ui-page-shell`) |
+| 서랍 | 1023px 이하에서 위 막대의 메뉴 단추로 여는 왼쪽 서랍. 맨 위 「구역」 묶음에 구역 링크 여섯(지금 구역은 흰 알약), 그 아래 왼쪽 탐색과 같은 지금 구역 나무. 거르기 칸에 들어가거나 글자를 치면 서랍 본문을 굴려 칸을 서랍 머리 바로 아래에 둔다(칸 아래 내용이 짧으면 목록 끝 빈 자리를 늘려 굴릴 거리를 만든다. 결과가 칸 아래에 바로 보이고 가상 키보드에 가리지 않는다). Esc는 처음에 글자를 지우고, 칸이 비었으면 서랍을 닫는다 | Drawer, SidebarNav |
 | 이 쪽 목차 | 본문의 `h2[id]`로 만든다(쪽의 `body`에 `data-toc-levels="3"`이면 `h3[id]`까지). 1200px 이상에서는 본문 오른쪽 칸에 붙어 따라오며 지금 절을 표시한다(DOM에서는 본문 뒤라 키보드·화면 낭독기가 h1을 먼저 만난다). 그보다 좁으면 쪽 머리(h1과 설명) 바로 뒤의 접힌 단추 한 줄이다. 다른 자리에 두려면 render가 `<div data-toc-slot></div>`를 둔다. 절이 셋 미만이면 숨긴다 | TableOfContents |
 | 쪽 끝 이전·다음 | 왼쪽 탐색과 같은 차례로 앞뒤 쪽. 위에 「이전 · 묶음」을 적고(이름 없는 묶음은 「이전」만), 컴포넌트는 「컴포넌트 · 탐색」처럼 분류까지 적는다. 지금 쪽이 데이터에 없으면(없는 컴포넌트) 이전·다음을 그리지 않는다. 600px 미만에서는 위아래로 쌓인다 | Card(interactive, compact), Icon |
 | 검색(⌘K) | 빈 검색어면 쪽 목록, 글자를 치면 쪽·컴포넌트·토큰·클래스에서 찾는다(이름이 같거나 검색어로 시작하는 것이 앞, 묶음마다 20~30개). 고르면 그 쪽·행으로 간다. 결과가 없으면 `copy.md` 「빈 상태」의 검색 줄(「「<검색어>」와 맞는 결과가 없습니다」·「검색어를 바꿔 보세요.」)과 「검색어 지우기」·「컴포넌트 목록」 | CommandPalette, Kbd, Button |

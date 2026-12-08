@@ -2,7 +2,7 @@
 //   node tools/capture/test-docs-sites.mjs
 // 빌드된 tokens.css · components/bundle.css · bundle.js 와 system/assets/data.js 를 쓴다(build_tokens · build_bundle · system/build.py 먼저).
 // 390px docs 함수 목록 표의 이름 열이 눌리지 않는지, 목차가 쪽 머리와 같은 줄에서 시작하는지(창 스크롤·본문 상자 스크롤 둘 다),
-// 손가락 화면 상단 막대 아이콘 단추가 44px 인지, Example 「넓게」가 읽는 묶음 끝에서 멈추고 읽는 쪽 틀 밖에서는 칸이 없는지,
+// 손가락 화면 상단 막대 아이콘 단추가 44px 인지, system 위 막대의 구역 링크가 화면 가운데에 서고 지금 구역만 왼쪽 탐색에 보이는지, 테마 단추가 고른 값을 기억하는지, Example 「넓게」가 읽는 묶음 끝에서 멈추고 읽는 쪽 틀 밖에서는 칸이 없는지,
 // 사이드 현재 위치 알약 크기가 사이드바 항목과 트리 행에서 같은지, 기초 쪽 표가 목록 항목 밖 본문 시작선에 서는지 본다.
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
@@ -65,12 +65,16 @@ try {
     await page.done();
   }
 
-  // 3. 손가락 화면 390px: 앱 틀 상단 막대의 아이콘 단추(검색)가 메뉴 단추와 같은 44×44 다
+  // 3. 손가락 화면 390px: 위 막대의 아이콘 단추(검색·테마)가 메뉴 단추와 같은 44×44 다. 「시작하기」 알약은 숨고, 양 끝 아이콘이 쪽 여백선(16)에 닿는다
   page = await open('examples/sample-site/system/getting-started.html', { width: 390, touch: true });
-  const search = await box(page, '.ui-app-shell__top .app-search-icon');
-  const menu = await box(page, '.ui-app-shell__top .ui-app-shell__menu');
+  const search = await box(page, '.ui-top-nav .app-top-search');
+  const themeBtn = await box(page, '.ui-top-nav .app-top-theme');
+  const menu = await box(page, '.ui-top-nav .ui-top-nav__toggle');
   near(search.height, 44, '390 손가락 화면 검색 아이콘 단추 높이'); near(search.width, 44, '390 손가락 화면 검색 아이콘 단추 폭');
+  near(themeBtn.height, 44, '390 손가락 화면 테마 아이콘 단추 높이');
   near(menu.height, 44, '390 손가락 화면 메뉴 단추 높이');
+  near(menu.left + 14, 16, '390 메뉴 아이콘 왼쪽 = 쪽 여백선'); near(themeBtn.right - 14, 390 - 16, '390 테마 아이콘 오른쪽 = 쪽 여백선');
+  assert.equal(await page.$eval('.app-top-start', el => el.getClientRects().length), 0, '390 시작하기 알약은 숨는다');
   await page.done();
 
   // 4. Example 「넓게」: 읽는 쪽 틀 안에서 본문 + 옆 칸 묶음 끝(목차 오른쪽 끝)에서 멈춘다. system 은 채우는 읽는 쪽(fill)이라 1440 에서 1408 이다
@@ -106,7 +110,7 @@ try {
     await page.done();
     return v;
   };
-  const sysPill = await pill('examples/sample-site/system/getting-started.html', '.ui-app-shell__side .ui-sidebar__item[aria-current="page"]');
+  const sysPill = await pill('examples/sample-site/system/getting-started.html', '.ui-page-shell__nav .ui-sidebar__item[aria-current="page"]');
   const docsPill = await pill('examples/sample-site/docs/api.html', '.ui-page-shell__nav .ui-tree [aria-selected="true"] > .ui-tree__row');
   assert.deepEqual(docsPill, sysPill, '사이드 현재 위치 알약 계산 스타일');
 
@@ -119,17 +123,84 @@ try {
 
   // 7. system 개요는 글 쪽이라 읽는 쪽 틀이다. 컴포넌트 전체 목록만 content 다
   page = await open('examples/sample-site/system/index.html', { width: 1440 });
-  assert.equal(await page.$eval('.ui-app-shell__main > .ui-page', p => p.getAttribute('data-frame')), 'read');
+  assert.equal(await page.$eval('#main.ui-page', p => p.getAttribute('data-frame')), 'read');
   const ends = await page.$$eval('.ui-page__body > *, .ui-page__body > .ui-section > *', els => [...new Set(els.filter(e => e.getClientRects().length).map(e => Math.round(e.getBoundingClientRect().right)))]);
   // 채우는 읽는 쪽(fill): 문단은 measure 끝(952), 목록·코드는 본문 칸 끝(1120). 끝선은 이 둘뿐이다
   assert(ends.every(e => e === 952 || e === 1120) || ends.every(e => e <= 1120), `1440 개요 본문 끝선 ${ends}`);
   assert(Math.max(...ends) <= 1120, `1440 개요 본문 끝선 ${ends}`);
   await page.done();
   page = await open('examples/sample-site/system/components.html', { width: 1440 });
-  assert.equal(await page.$eval('.ui-app-shell__main > .ui-page', p => p.getAttribute('data-frame')), 'content');
+  assert.equal(await page.$eval('#main.ui-page', p => p.getAttribute('data-frame')), 'content');
   await page.done();
 
-  console.log('PASS: 390 함수 목록 이름 열 · 목차 y = 쪽 머리 y(창·본문 상자) · 손가락 화면 막대 아이콘 44 · Example 넓게 끝(1440·1200)과 읽는 쪽 밖 칸 없음 · 알약 크기 · 기초 쪽 표 시작선 · 개요 읽는 쪽');
+  // 8. system 위 막대(TopNav --center): 구역 링크 여섯이 화면 가운데에 서고(왼쪽 상표·오른쪽 단추 폭이 달라도), 지금 구역만 진하다.
+  //    왼쪽 탐색은 지금 구역의 묶음만 보이고, 쪽이 하나뿐인 구역(테마)은 왼쪽 탐색이 없어 좌우 여백이 같다
+  for (const [url, width, sec, sideFirst] of [
+    ['examples/sample-site/system/foundations-color.html', 1440, '문서', '시작하기'],
+    ['examples/sample-site/system/component.html?name=Button', 2560, '컴포넌트', null],
+    ['examples/sample-site/system/templates.html', 1200, '템플릿', null],
+    ['examples/sample-site/system/themes.html', 1440, '테마', undefined],
+  ]) {
+    page = await open(url, { width });
+    const h = await page.evaluate(() => {
+      const r = el => el.getBoundingClientRect();
+      const links = document.querySelector('.ui-top-nav__links');
+      const nav = document.querySelector('.ui-page-shell__nav');
+      const main = document.querySelector('#main');
+      const cs = getComputedStyle(main);
+      return {
+        mid: (r(links).left + r(links).right) / 2,
+        labels: [...links.querySelectorAll('.ui-top-nav__link')].map(a => a.textContent),
+        cur: [...links.querySelectorAll('[aria-current]')].map(a => [a.textContent, getComputedStyle(a).fontWeight]),
+        brand: r(document.querySelector('.ui-top-nav__brand')).left, end: r(document.querySelector('.ui-top-nav__actions')).right,
+        side: nav ? { first: (nav.querySelector('.ui-sidebar__group-title') || {}).textContent || null, keys: [...nav.querySelectorAll('a.ui-sidebar__item')].map(a => a.getAttribute('href')) } : undefined,
+        pad: [parseFloat(cs.paddingLeft), parseFloat(cs.paddingRight)], mainLeft: r(main).left,
+      };
+    });
+    near(h.mid, width / 2, `${url} 구역 링크 가운데 = 화면 가운데`);
+    assert.deepEqual(h.labels, ['문서', '컴포넌트', '템플릿', '테마', '놀이터', '샘플']);
+    assert.equal(h.cur.length, 1, `${url} 지금 구역 하나`); assert.equal(h.cur[0][0], sec); assert.equal(h.cur[0][1], '600');
+    near(h.brand, 32, `${url} 상표 x = 쪽 여백`); near(h.end, width - 32, `${url} 막대 오른쪽 끝 = 화면 − 쪽 여백`);
+    if (sideFirst === undefined) {
+      assert.equal(h.side, undefined, `${url} 왼쪽 탐색이 없다`);
+      near(h.mainLeft, 0, `${url} 쪽 틀이 화면 왼쪽부터`); near(h.pad[0], h.pad[1], `${url} 좌우 여백이 같다`);
+    } else {
+      assert(h.side, `${url} 왼쪽 탐색`);
+      assert.equal(h.side.first, sideFirst, `${url} 왼쪽 탐색 첫 묶음 제목`);
+      if (sec === '문서') assert(!h.side.keys.some(k => /^(components|templates|themes|playground)\.html/.test(k)), `${url} 문서 구역 탐색에 다른 구역 쪽이 없다: ${h.side.keys}`);
+      else assert(!h.side.keys.some(k => /^(index|tokens|themes|playground)\.html/.test(k)), `${url} ${sec} 구역 탐색에 다른 구역 쪽이 없다: ${h.side.keys}`);
+    }
+    await page.done();
+  }
+  // 1023px: 구역 링크가 접히고 메뉴 단추가 서랍(구역 링크 + 지금 구역 나무)을 연다. 왼쪽 탐색 칸도 숨는다
+  page = await open('examples/sample-site/system/foundations-color.html', { width: 1023 });
+  assert.equal(await page.$eval('.ui-top-nav__links', el => getComputedStyle(el).display), 'none', '1023 구역 링크는 접힌다');
+  assert.equal(await page.$eval('.ui-page-shell__nav', el => getComputedStyle(el).display), 'none', '1023 왼쪽 탐색 칸은 숨는다');
+  await page.click('.ui-top-nav__toggle');
+  await page.waitForFunction(() => document.querySelector('#site-menu').open);
+  const drawer = await page.$eval('#site-menu', d => ({ secs: [...d.querySelectorAll('.ui-sidebar__group')][0].querySelectorAll('.ui-sidebar__item').length, cur: [...d.querySelectorAll('[aria-current="page"]')].map(a => a.textContent.trim()) }));
+  assert.equal(drawer.secs, 6, '서랍 첫 묶음은 구역 여섯');
+  assert.deepEqual(drawer.cur, ['문서', '색'], '서랍의 지금 구역 · 지금 쪽');
+  await page.done();
+  // 테마 단추: 처음은 시스템 설정(어두움)을 따르고, 누르면 반대(밝음)로 바꿔 기억한다. 다시 열어도 밝음이다
+  {
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: 'dark', locale: 'ko-KR' });
+    await context.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => r.abort());
+    const pg = await context.newPage();
+    await pg.goto(`${origin}/examples/sample-site/system/index.html`, { waitUntil: 'load' });
+    await pg.waitForTimeout(300);
+    assert.equal(await pg.$eval('.app-top-theme', b => b.getAttribute('aria-label')), '밝은 테마로 바꾸기', '시스템 어두움이면 단추는 밝음으로 간다');
+    assert.equal(await pg.evaluate(() => document.documentElement.getAttribute('data-theme')), null, '처음은 자동(속성 없음)');
+    await pg.click('.app-top-theme');
+    assert.equal(await pg.evaluate(() => document.documentElement.getAttribute('data-theme')), 'light');
+    await pg.goto(`${origin}/examples/sample-site/system/components.html`, { waitUntil: 'load' });
+    await pg.waitForTimeout(300);
+    assert.equal(await pg.evaluate(() => document.documentElement.getAttribute('data-theme')), 'light', '고른 테마를 다음 쪽에서도 기억한다');
+    assert.equal(await pg.$eval('.app-top-theme', b => b.getAttribute('aria-label')), '어두운 테마로 바꾸기');
+    await context.close();
+  }
+
+  console.log('PASS: 390 함수 목록 이름 열 · 목차 y = 쪽 머리 y(창·본문 상자) · 손가락 화면 막대 아이콘 44 · Example 넓게 끝(1440·1200)과 읽는 쪽 밖 칸 없음 · 알약 크기 · 기초 쪽 표 시작선 · 개요 읽는 쪽 · 위 막대 구역 링크 가운데 · 구역별 왼쪽 탐색 · 1023 서랍 · 테마 기억');
 } finally {
   await browser.close();
   server.close();

@@ -28,5 +28,8 @@
 /* 줄 맨 앞 아이콘의 말풍선: 가운데 대신 고정점의 왼쪽 끝에 맞춘다. 가운데로 두면 쪽 여백(16)보다 넓은 말풍선의 왼쪽이 화면 밖으로 나간다 */
 .ui-tooltip--start { left: 0; translate: none; transform-origin: 0 100%; }
 .ui-tooltip--start.ui-tooltip--bottom { transform-origin: 0 0; }
+/* 줄 맨 끝 아이콘(막대 오른쪽 끝 단추)의 말풍선: 앵커의 오른쪽 끝에 맞춘다. 가운데로 두면 쪽 여백(16px)보다 넓은 말풍선의 오른쪽이 화면 밖으로 나가 가로 스크롤이 생긴다 */
+.ui-tooltip--end { left: auto; right: 0; translate: none; transform-origin: 100% 100%; }
+.ui-tooltip--end.ui-tooltip--bottom { transform-origin: 100% 0; }
 .ui-kbd { display: inline-block; min-width: 18px; padding: 0 4px; border: 1px solid var(--border-strong); border-radius: var(--radius-xs); background: var(--surface-sunken); font: var(--type-overline); color: var(--text-2); text-align: center; }
 .ui-tooltip .ui-kbd { background: transparent; border-color: currentColor; color: inherit; opacity: 0.8; }

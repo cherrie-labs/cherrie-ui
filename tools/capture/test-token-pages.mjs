@@ -208,7 +208,7 @@ try {
   page = await open('color', 1440, '#token-danger');
   assert.equal(await page.evaluate(() => document.getElementById('color-more-danger').hidden), false, '#token-danger 로 온 행이 펼쳐지지 않았다');
   // 같은 쪽에 머문 채 ⌘K 검색으로 다른 역할 토큰을 고른다
-  await page.click('.app-search-open');
+  await page.click('.app-top-search');
   await page.fill('#docs-search .ui-command-palette__input', 'accent-hover');
   await page.waitForTimeout(150);
   await page.keyboard.press('Enter');
@@ -284,7 +284,7 @@ try {
   await page.keyboard.press('Space'); assert.equal(await isOpen(), false, 'Space 로 펼친 절이 닫히지 않았다');
   // 대상이 접힌 절 안이면 펼쳐지고, 창이 굴러 위 막대 아래(브라우저의 #id 이동과 같은 기준)에 온다
   const inView = id => page.evaluate(id => {
-    const el = document.getElementById(id), r = el.getBoundingClientRect(), bar = document.querySelector('.ui-app-shell__top').getBoundingClientRect().bottom;
+    const el = document.getElementById(id), r = el.getBoundingClientRect(), bar = document.querySelector('.ui-top-nav').getBoundingClientRect().bottom;
     const want = parseFloat(getComputedStyle(document.scrollingElement).scrollPaddingTop) + (parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
     const d = el.closest('details') || el.closest('section').querySelector(':scope > [data-fold] details');
     return { open: d.open, top: Math.round(r.top), want: Math.round(want), bar: Math.round(bar), y: Math.round(scrollY) };
@@ -344,7 +344,7 @@ try {
     page = await open('color', 390, `#${id}`);
     await page.waitForTimeout(400);
     const r = await page.evaluate(id => {
-      const el = document.getElementById(id), r = el.getBoundingClientRect(), bar = document.querySelector('.ui-app-shell__top').getBoundingClientRect().bottom;
+      const el = document.getElementById(id), r = el.getBoundingClientRect(), bar = document.querySelector('.ui-top-nav').getBoundingClientRect().bottom;
       const want = parseFloat(getComputedStyle(document.scrollingElement).scrollPaddingTop) + (parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
       const d = el.closest('details') || el.closest('section').querySelector(':scope > [data-fold] details');
       // 내용 칸(overflow: hidden)이 굴려져 내용이 밀리면 안 된다
@@ -354,12 +354,13 @@ try {
     assert(r.open && r.top >= r.bar && Math.abs(r.top - r.want) <= 2 && !r.shifted, `390 #${id} 로 처음 연 쪽의 접힌 절이 펼쳐지지 않았거나 위 막대 아래로 오지 않았다: ${JSON.stringify(r)}`);
     await page.done(); checks++;
   }
-  // 접힘 기준은 본문 폭(600 미만)이다: 사이드가 보이는 900px 화면(본문 596px)에서도 접히고, 1000px(본문 696px)에서는 접지 않는다
-  for (const [width, n] of [[900, 3], [1000, 0]]) {
+  // 접힘 기준은 화면이 아니라 본문 폭(600 미만)이다: 왼쪽 탐색이 서랍으로 간 620px 화면(본문 588px)에서 접히고,
+  // 왼쪽 탐색이 보이는 1024px 화면(본문 720px)에서는 접지 않는다
+  for (const [width, n, side] of [[620, 3, false], [1024, 0, true]]) {
     page = await open('color', width);
-    const f = await page.evaluate(() => ({ n: document.querySelectorAll('#view [data-fold]').length, view: document.querySelector('#view').clientWidth, side: getComputedStyle(document.querySelector('.ui-app-shell__side')).display !== 'none' }));
+    const f = await page.evaluate(() => ({ n: document.querySelectorAll('#view [data-fold]').length, view: document.querySelector('#view').clientWidth, side: getComputedStyle(document.querySelector('.ui-page-shell__nav')).display !== 'none' }));
     assert.equal(f.n, n, `${width}px(본문 ${f.view}px) 접힌 절 수`);
-    assert(f.side, `${width}px 에서 사이드가 보이지 않는다`);
+    assert.equal(f.side, side, `${width}px 왼쪽 탐색 보임`);
     await page.done(); checks++;
   }
 

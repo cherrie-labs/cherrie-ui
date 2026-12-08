@@ -7,7 +7,7 @@
 - 화면 하나의 본문을 감쌀 때 쓴다. 제품 CSS가 `app-main`·`app-page`·`app-band` 같은 감싸개를 두지 않고 이 틀을 쓴다.
 - 쪽 제목·설명·동작 단추를 묶을 때 `ui-page-header`를 쓴다. 화면마다 `ui-heading-group`·`ui-heading-row`를 조립하지 않는다.
 - 랜딩처럼 화면 폭을 가로지르는 구역을 쌓을 때 `ui-band`를 쓴다.
-- 공개 문서처럼 상단 막대 아래 왼쪽에 탐색을 두는 사이트는 `ui-page-shell`을 쓴다. 앱(업무 화면·디자인 시스템 문서)은 `AppShell`을 쓴다.
+- 공개 문서처럼 상단 막대 아래 왼쪽에 탐색을 두는 사이트는 `ui-page-shell`을 쓴다. 디자인 시스템 문서(system)도 위 막대(`TopNav --full --center`) 아래 이 틀을 쓴다. 업무 화면은 `AppShell`을 쓴다.
 
 ## 마크업
 
@@ -74,7 +74,7 @@
 | 본문 | 272~1120(848) | 272~880(608) | 120~800 |
 | 옆 칸 | 1168~1408 | 928~1168 | 848~1088 |
 
-`AppShell` 두 칸은 문서 사이트(system)처럼 `data-width="fill"`을 단 읽는 쪽이다. `fill`이 없으면 1440px `AppShell`에서 본문 272~952(680), 옆 칸 1000~1240이고 옆 칸 오른쪽 168px이 빈다. 쪽 안쪽 폭이 읽는 묶음(본문 680 + `gap-aside` 48 + 옆 칸 240 = 968)보다 넓은 곳(`AppShell`, `ui-page-shell`)에서는 `fill`을 단다. `TopNav` 사이트는 `<html data-width="read">`로 쪽 안쪽 폭을 묶음 폭에 맞춘다.
+`AppShell` 두 칸은 `ui-page-shell`의 문서 사이트(system)와 같은 자리로, `data-width="fill"`을 단 읽는 쪽이다. `fill`이 없으면 1440px `AppShell`에서 본문 272~952(680), 옆 칸 1000~1240이고 옆 칸 오른쪽 168px이 빈다. 쪽 안쪽 폭이 읽는 묶음(본문 680 + `gap-aside` 48 + 옆 칸 240 = 968)보다 넓은 곳(`AppShell`, `ui-page-shell`)에서는 `fill`을 단다. `TopNav` 사이트는 `<html data-width="read">`로 쪽 안쪽 폭을 묶음 폭에 맞춘다.
 
 옆 칸이 없는 읽는 쪽은 빈 옆 칸 자리를 남기지 않는다. 본문 칸이 쪽 안쪽 폭을 다 받고, 문단(`ui-text--prose`·쪽 머리 설명·`ui-prose`)은 여전히 `measure`에서 멈춘다. 카드·폼·단계 표시는 쪽 끝선까지 간다.
 
@@ -141,6 +141,8 @@
 - 탐색 바탕은 `AppShell` 사이드와 같은 `bg-side`다. 바탕은 탐색이 짧아도 화면 아래 끝까지 이어진다(틀 자체에 탐색 폭만큼 칠한다). 현재 위치는 `SidebarNav`의 흰 알약(`surface-raised` 면 + `shadow-sm` + 1px 고리, 아이콘 `key`) 그대로이고, 이 틀이 따로 덮지 않는다. hover는 `bg-side-hover`다.
 - 틀 안 읽는 쪽의 붙는 목차(`ui-toc--sticky`)는 상단 막대 아래 `page-pad-top`에서 멈춘다.
 - 탐색 항목의 안쪽 x(항목 왼쪽 + 안쪽 여백, 묶음 라벨과 같은 x)가 상단 막대 상표와 같은 x(`page-gutter`, `regular` 32)다. 아이콘이 없는 항목은 글자가 이 x에서 시작하고, 아이콘이나 트리 펼침 화살표(`TreeList`)가 있는 항목은 그 첫 아이콘이 이 x에 서고 글자는 그 뒤에서 시작한다. 1440px에서 쪽 제목은 x=272다(탐색 240 + 쪽 여백 32).
+- 탐색 칸(`__nav`)이 없는 틀은 빈 회색 칸을 남기지 않고 쪽 틀이 화면 폭을 다 받는다. 구역에 쪽이 하나뿐이라 탐색할 것이 없는 쪽(system의 테마·놀이터)이 이렇다. 쪽 틀의 좌우 여백 식 그대로라 1440px에서 본문이 120~1320, 좌우 여백이 같다.
+- `ui-page-shell--fold-lg`는 탐색이 서랍으로 가는 폭을 1023px 이하로 넓힌다. 위 막대가 `TopNav --center`이면 그 막대가 메뉴 단추로 접히는 폭과 같아, 메뉴 단추 하나가 구역 링크와 탐색 나무를 함께 연다.
 - 768px 미만에서는 탐색이 서랍으로 간다. 탐색 칸을 숨기고, 상단 막대 메뉴 단추(`ui-top-nav__toggle`, `data-ui-open="서랍 id"`)가 여는 왼쪽 서랍(`Drawer`, `ui-drawer--left`)에 같은 `ui-sidebar` 나무를 넣는다. `AppShell`의 좁은 폭 탐색과 같은 모양이다. 이 경계는 화면 폭(`@media`)이다.
 
 ### ActionBar와 쪽 끝

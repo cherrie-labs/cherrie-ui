@@ -143,3 +143,11 @@ body.ui-root > .ui-page-shell { flex: 1 1 auto; }
   .ui-page-shell { grid-template-columns: minmax(0, 1fr); background: none; }
   .ui-page-shell__nav { display: none; }
 }
+/* 탐색 칸이 없는 쪽(구역에 쪽이 하나뿐인 쪽): 빈 회색 칸을 남기지 않고 쪽 틀이 화면 폭을 다 받는다. 좌우 여백은 쪽 틀의 식대로 같다 */
+.ui-page-shell:not(:has(> .ui-page-shell__nav)) { grid-template-columns: minmax(0, 1fr); background: none; }
+/* 가운데 탐색 막대(TopNav --center)와 함께 쓰면 막대가 메뉴 단추로 접히는 폭(1023px 이하)에서 탐색 칸도 서랍으로 간다(--fold-lg).
+   막대의 메뉴 단추 하나가 구역 링크와 탐색 나무를 함께 연다 */
+@media (max-width: 1023.98px) {
+  .ui-page-shell--fold-lg { grid-template-columns: minmax(0, 1fr); background: none; }
+  .ui-page-shell--fold-lg > .ui-page-shell__nav { display: none; }
+}

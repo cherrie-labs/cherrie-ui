@@ -44,6 +44,7 @@
 - 변형: `ui-btn--primary` · `ui-btn--key` · `ui-btn--secondary` · `ui-btn--text` · `ui-btn--ghost` · `ui-btn--danger`.
 - 크기: `ui-btn--xs`(`control-xs`, 모서리 6·12px) · `ui-btn--sm`(`control-sm`) · 기본(밀도 역할 `control-h`: `compact` 32 · `regular`·`spacious` 40) · `ui-btn--lg`(`control-lg`). 카드·절 머리처럼 좁은 자리의 보조 동작은 `ui-btn--xs`다. 한 줄에 놓이는 조작 요소는 같은 크기를 쓴다(도구 막대는 `--sm`). 손가락으로 누르는 화면의 주 동작은 `ui-btn--lg`다.
 - `ui-btn--icon`은 글자 없는 정사각 단추, `ui-btn--block`은 한 줄을 다 채우는 단추다.
+- `ui-btn--pill`은 모서리를 다 둥글린(`radius-full`) 알약 단추다. 위 막대 오른쪽 끝의 주 동작 하나(문서 사이트의 「시작하기」)처럼 줄에서 하나만 도드라져야 할 때 `ui-btn--primary`와 함께 쓴다. 한 화면에 알약 단추를 여럿 두지 않는다.
 - 글자 단추 `ui-btn--text`는 좌우 여백·바탕·테두리가 없다. 높이는 다른 단추와 같은 `--_h`(기본 `control-h`, 크기 변형이면 그 높이)라 한 줄에 놓으면 세로 가운데가 맞는다. 글자의 왼쪽 끝이 단추의 왼쪽 끝이어서, 위 문단·입력 칸과 같은 시작선에 선다. `--sm`·`--xs`와 함께 써도 좌우 여백은 0이다. 아이콘을 앞에 둘 수 있다(「＋ 줄 더하기」).
 - 글자 단추의 hover는 밑줄이다(1px, 글자 아래 3px). 글자색은 바꾸지 않는다. `accent`가 본문 글자색과 같은 검정이라 색으로는 hover가 보이지 않기 때문이다. 포커스 윤곽은 다른 단추와 같은 2px `focus-ring`이고, 여백이 없으니 글자 상자 둘레에 붙어 그려진다.
 - 아이콘 도구 단추 `ui-btn--ghost`는 바탕·테두리 없는 정사각 단추다. 크기는 밀도 역할 `control-icon`(크기 변형이면 그 높이)이고, 마우스를 올리면 `surface-hover` 면이, 누르면 `surface-pressed` 면이 생긴다. 판 2까지 쓰던 `ui-btn--ghost ui-btn--icon`은 그대로 같은 모양이다.

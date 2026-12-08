@@ -911,8 +911,8 @@
   function readCoords() {
     const W = 1440, side = sizePx("side-width"), gap = lv => rv("gap-aside", lv);
     const cases = [
-      { label: "왼쪽 탐색 틀 문서 사이트", how: "`TopNav --full` + `ui-page-shell` + 쪽 틀 `data-width=\"fill\"`", side: true, read: false, fill: true, lv: "regular", test: (p, s) => s.density === "regular" && p.frame === "read" && p.fill && p.shell === "page-shell" },
-      { label: "앱 틀 문서 사이트", how: "`AppShell` + 쪽 틀 `data-width=\"fill\"`", side: true, read: false, fill: true, lv: "regular", test: (p, s) => s.density === "regular" && p.frame === "read" && p.fill && p.shell === "AppShell" },
+      /* 앱 틀(AppShell) + 채우는 읽는 쪽도 같은 자리(272 · 272~1120 · 1168~1408)다. 그 경우를 쓰던 문서 사이트(system)가 왼쪽 탐색 틀로 옮겨 따로 행을 두지 않는다 */
+      { label: "왼쪽 탐색 틀 문서 사이트", how: "`TopNav --full` + `ui-page-shell` + 쪽 틀 `data-width=\"fill\"`. `AppShell` 안의 채우는 읽는 쪽도 같은 자리다", side: true, read: false, fill: true, lv: "regular", test: (p, s) => s.density === "regular" && p.frame === "read" && p.fill && p.shell === "page-shell" },
       { label: "섞인 사이트의 옆 칸 없는 글 쪽", how: "`TopNav`, 목록 쪽(`content`)과 글 쪽(`read`)이 함께 있고 글 쪽에 옆 칸이 없다. 본문 칸이 쪽 폭을 받는다", side: false, read: false, noAside: true, lv: "regular", test: (p, s) => s.density === "regular" && p.frame === "read" && p.shell === "TopNav" && !p.width && !p.aside && s.pages.some(q => q.frame === "content") },
       { label: "읽는 사이트", how: "`TopNav` + `<html data-width=\"read\">`", side: false, read: true, lv: "spacious", test: (p, s) => s.density === "spacious" && p.width === "read" && p.frame === "read" && p.aside }
     ];
