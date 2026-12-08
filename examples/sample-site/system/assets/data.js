@@ -22184,7 +22184,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "**판 번호 걷기:** Armatura는 판(버전)을 내지 않으므로 판을 전제로 한 화면과 글을 걷었다. 이 기록은 「다음 판(미출시)」·「번호 — 날짜」 대신 날짜 절(`## 2026-12-08`)로 묶고, 같은 날 두 판(2·3)은 `## 2026-12-07` 한 절로 합쳤다. system 문서 사이트에서 「새로 생긴 토큰」 절(색·글자·간격·그림자·레이아웃 쪽 카드와 토큰 개요 표), 「더한 판」 칸, 토큰 이름 옆 판 배지를 지웠다. 변경 기록 쪽과 부품 상세 「변경 기록」은 날짜로 묶고, 변경 기록 쪽 절 id 는 `d-<날짜>`다(전에는 `v3`·`next`). `README.md`·`USING.md`·`SYNC.md`·부품 README의 「판 N부터」 표기도 날짜나 사실로 바꿨다."
+             "text": "**판 번호 걷기:** Armatura는 판(버전)을 내지 않으므로 판을 전제로 한 화면과 글을 걷었다. 이 기록은 「다음 판(미출시)」·「번호 — 날짜」 대신 날짜 절(`## 2026-12-08`)로 묶고, 같은 날 두 판(2·3)은 `## 2026-12-07` 한 절로 합쳤다. 합친 절의 「복사해 간 제품이 고칠 것」 표는 꺾이지 않는 긴 코드 두 칸(Pretendard 전체 주소, `max(…)` 식)을 짧게 풀어, 700~2560px에서 「제품이 할 일」 열이 잘리지 않는다(전에는 1440px에서 678px 칸의 표가 1,081px까지 밀렸다). system 문서 사이트에서 「새로 생긴 토큰」 절(색·글자·간격·그림자·레이아웃 쪽 카드와 토큰 개요 표), 「더한 판」 칸, 토큰 이름 옆 판 배지를 지웠다. 변경 기록 쪽과 부품 상세 「변경 기록」은 날짜로 묶고, 변경 기록 쪽 절 id 는 `d-<날짜>`다(전에는 `v3`·`next`). `README.md`·`USING.md`·`SYNC.md`·부품 README의 「판 N부터」 표기도 날짜나 사실로 바꿨다."
             }
            ]
           },
@@ -22458,7 +22458,7 @@ window.SystemData = {
            "제품 CSS가 600px 미만에서 이 변수를 읽어 넓은 폭 크기를 기대했다면 그 자리를 다시 본다. 500px 경계에 맞춰 제목 크기를 따로 적은 규칙은 지운다. 읽는 글 h2와 h3을 600px 미만에서도 갈라 보여야 하면 제품 층에서 `.ui-prose h2`의 굵기를 700으로 둔다"
           ],
           [
-           "`Container`·`TopNav` 안쪽의 좌우 여백이 768px 이상에서 24→32, 안쪽 최대 폭이 1152→1200이 됐다. 세 부품(`AppShell` 본문 포함)이 `max(--page-gutter, (100% − content-max) ÷ 2)` 한 식을 쓴다. 1440px에서 상표와 쪽 제목이 x=144에서 x=120으로 옮긴다. 1200px 화면에서는 안쪽 폭이 1152→1136으로 준다. `AppShell`의 `--_gutter`는 없어졌다(`--_content`는 남는다)",
+           "`Container`·`TopNav` 안쪽의 좌우 여백이 768px 이상에서 24→32, 안쪽 최대 폭이 1152→1200이 됐다. 세 부품(`AppShell` 본문 포함)이 `--page-gutter`와 `(100% − content-max) ÷ 2` 가운데 큰 값(`max()`) 한 식을 쓴다. 1440px에서 상표와 쪽 제목이 x=144에서 x=120으로 옮긴다. 1200px 화면에서는 안쪽 폭이 1152→1136으로 준다. `AppShell`의 `--_gutter`는 없어졌다(`--_content`는 남는다)",
            "768~1200px에서 줄바꿈이 달라진 자리를 다시 본다. `.ui-app-shell { --_gutter: … }`를 적었다면 지우고 사이트 밀도로 고른다. `.ui-container`·`.ui-top-nav__inner`에 `max-width`를 따로 준 제품 CSS는 지운다"
           ],
           [
@@ -22506,7 +22506,7 @@ window.SystemData = {
            "글자가 든 `ui-btn--ghost`(아이콘만 든 `ui-btn--ghost ui-btn--icon`을 뺀 전부)를 `ui-btn--text`로 바꾼다. 아이콘만 든 단추는 그대로 둔다. 글자 단추를 간격 없는 블록 상자에 늘어놓았다면 `ui-cluster ui-cluster--16`으로 묶는다. `ui-cluster`에서 글자 단추를 다른 글자 단추나 상자 단추(주·보조) 옆에 두었다면 `ui-cluster--16`을 단다. 제품이 만든 상자(`ui-stack`·제품 grid 등)에 글자 단추를 늘어놓았다면 제품 CSS에서 가로 간격을 16으로 준다. `ui-form-layout__actions` 안 글자 단추에 600px 미만에서 `flex`를 따로 준 제품 CSS는 지운다. 꺼진 ghost 단추의 회색 상자를 기대한 화면이나, ghost 단추에 hover 면·좌우 여백을 따로 준 제품 CSS는 지운다. `.ui-date-range-input__presets .ui-btn`을 꾸몄다면 `.ui-toggle-button`으로 옮긴다"
           ],
           [
-           "**쪽 틀이 생겼다.** `ui-page`가 쪽 위(`page-pad-top`)·아래(`page-pad-bottom`)·좌우(`max(page-gutter, (100% − content-max) ÷ 2)`) 여백과 큰 덩어리 사이(`gap-section`)를 준다. `ActionBar`가 쪽 틀의 마지막 자식이면 768px 미만에서 이 여백만큼 음수 여백을 써서 화면 끝과 바닥글 윗선에 닿는다. 앱 틀 본문 안의 쪽 틀(`.ui-app-shell__main > .ui-page`)은 여백이 없고 배치만 준다. 띠 쪽(`data-frame=\"bands\"`)은 쪽 틀 여백이 0이라 `ActionBar`에 음수 여백을 주지 않는다. 쪽 틀을 쓰지 않는 옛 마크업(`main`의 마지막 `ActionBar`가 `--page-bottom`을 읽는 규칙)은 당분간 그대로 둔다. `check_spacing.py`가 남은 `--page-bottom` 선언을 「옛 쪽 여백」 경고로 센다",
+           "**쪽 틀이 생겼다.** `ui-page`가 쪽 위(`page-pad-top`), 아래(`page-pad-bottom`), 좌우(`page-gutter`와 `(100% − content-max) ÷ 2` 가운데 큰 값) 여백과 큰 덩어리 사이(`gap-section`)를 준다. `ActionBar`가 쪽 틀의 마지막 자식이면 768px 미만에서 이 여백만큼 음수 여백을 써서 화면 끝과 바닥글 윗선에 닿는다. 앱 틀 본문 안의 쪽 틀(`.ui-app-shell__main > .ui-page`)은 여백이 없고 배치만 준다. 띠 쪽(`data-frame=\"bands\"`)은 쪽 틀 여백이 0이라 `ActionBar`에 음수 여백을 주지 않는다. 쪽 틀을 쓰지 않는 옛 마크업(`main`의 마지막 `ActionBar`가 `--page-bottom`을 읽는 규칙)은 당분간 그대로 둔다. `check_spacing.py`가 남은 `--page-bottom` 선언을 「옛 쪽 여백」 경고로 센다",
            "`main`에 선언하던 `--page-gutter`·`--page-bottom`은 `ui-page`로 옮긴다. `<main class=\"app-main\">`처럼 쪽 여백을 준 감싸개를 `<main class=\"ui-page\">`로 바꾸고, 감싸개의 `padding`·`--page-gutter`·`--page-bottom` 선언을 지운다. 여백 크기는 사이트 밀도(`data-density`)로 고른다. 쪽 틀은 `flex: 1 1 auto`로 남는 폭을 받으므로, 감싸개가 가로 flex 줄 안에 있었어도 폭을 따로 주지 않는다. 세로 flex 줄(`body`) 안에서는 남는 높이도 받아 바닥글이 화면 아래에 붙는다"
           ],
           [
@@ -22574,7 +22574,7 @@ window.SystemData = {
            "글꼴 링크를 `USING.md`의 두 줄(Pretendard 분할판, IBM Plex Mono)로 바꾼다. 글자 폭이 달라지므로 px로 폭을 못 박은 자리는 다시 본다"
           ],
           [
-           "Pretendard 주소가 jsDelivr GitHub 경로(`cdn.jsdelivr.net/gh/…/pretendard@v1.3.9/…`)에서 npm 경로(`cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css`)로 바뀌었다. 같은 판(1.3.9) 같은 파일이다. claude.ai 아티팩트의 CSP가 GitHub 경로를 막아 아티팩트에서 글꼴이 대체 글꼴로 그려졌다",
+           "Pretendard 주소가 jsDelivr GitHub 경로(`gh/…/pretendard@v1.3.9/…`)에서 npm 경로(`npm/pretendard@1.3.9/…`)로 바뀌었다. 같은 1.3.9 판의 같은 파일(`dynamic-subset.min.css`)이고, 전체 주소는 `USING.md`에 있다. claude.ai 아티팩트의 CSP가 GitHub 경로를 막아 아티팩트에서 글꼴이 대체 글꼴로 그려졌다",
            "글꼴 링크의 주소를 npm 경로로 바꾼다. 아티팩트에 넣은 페이지는 꼭 바꾼다"
           ],
           [
