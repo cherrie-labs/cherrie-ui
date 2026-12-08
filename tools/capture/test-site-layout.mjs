@@ -85,6 +85,15 @@ try {
   assert.equal(tops[0], tops[1], `align-heads 본문 윗선 ${tops}`);
   const gap = await page.evaluate(() => { const s = document.querySelector('.ui-grid > .ui-section:nth-child(2)'); return Math.round(s.querySelector('.ui-list').getBoundingClientRect().top - s.querySelector('.ui-section__header').getBoundingClientRect().bottom); });
   assert(gap >= 12, `짧은 머리 아래도 본문까지 gap-block 이상이 빈다(${gap})`);
+  // 본문 행 높이는 긴 쪽이 정한다. 짧은 쪽 상자가 그 높이로 늘어나면(예전 stretch) 상자 아래가 빈다
+  const uneven = stretch => `<div class="ui-grid ui-grid--12 ui-grid--gap-section ui-grid--top ui-grid--align-heads">${section('출고 준비', list(8), { cls: 'ui-grid__span-7', action: '<a class="ui-btn ui-btn--secondary" href="#">모두 보기</a>' })}${section('많이 팔린 상품', list(3).replace('<ul class="ui-list', `<ul${stretch ? ' style="align-self:stretch"' : ''} class="ui-list`), { cls: 'ui-grid__span-5', desc: '최근 30일' })}</div>`;
+  r = await run(shell(heading('오늘 현황') + uneven(true)), ['나란한 절 윗선']);
+  yes(r, '나란한 절 윗선', '짧은 목록 상자가 긴 쪽 높이로 늘어나 아래가 빈다');
+  assert(hits(r, '나란한 절 윗선').some(w => w.message.includes('내용보다')), '늘어난 상자를 「내용보다 길다」로 센다');
+  r = await run(shell(heading('오늘 현황') + uneven(false)), ['나란한 절 윗선']);
+  no(r, '나란한 절 윗선', 'align-heads 의 본문은 제 내용 높이에서 끝난다');
+  const ends = await page.evaluate(() => { const ul = document.querySelectorAll('.ui-grid > .ui-section > .ui-list')[1]; return Math.round(ul.getBoundingClientRect().bottom - ul.lastElementChild.getBoundingClientRect().bottom); });
+  assert(ends <= 8, `짧은 목록 상자 아래 빈 높이 ${ends}px`);
   r = await run(shell(heading('오늘 현황') + two('ui-grid--align-heads')), ['나란한 절 윗선'], { width: 700 });
   no(r, '나란한 절 윗선', '한 열로 접히면 나란한 절이 없다');
   const stacked = await page.evaluate(() => { const [a, b] = document.querySelectorAll('.ui-grid > .ui-section'); return Math.round(b.getBoundingClientRect().top - a.getBoundingClientRect().bottom); });
@@ -104,7 +113,7 @@ try {
   assert.deepEqual(order, ['#a', '#b', '#c', '#zz'], 'showSummary 가 문서 순서로 줄 세우고 없는 칸은 맨 뒤');
   no(await audit(['오류 요약 순서']), '오류 요약 순서', 'showSummary 로 채운 요약');
 
-  console.log('test-site-layout: 제목 순서 양성 2·음성 3, 제목 되풀이 양성 4·음성 4, 나란한 절 윗선 양성 1·음성 2, 오류 요약 순서 양성 1·음성 2와 showSummary 정렬 통과');
+  console.log('test-site-layout: 제목 순서 양성 2·음성 3, 제목 되풀이 양성 4·음성 4, 나란한 절 윗선 양성 2·음성 3, 오류 요약 순서 양성 1·음성 2와 showSummary 정렬 통과');
 } finally {
   await browser.close();
 }

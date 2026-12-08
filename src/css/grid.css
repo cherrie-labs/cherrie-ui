@@ -28,9 +28,13 @@
 .ui-grid__full { grid-column: 1 / -1; }
 /* 나란한 절의 본문 윗선 맞추기(--align-heads): 같은 줄의 절(ui-section)이 머리 행·본문 행을 함께 쓴다(subgrid).
    한쪽 머리에만 단추·두 줄 설명이 있어도 두 절의 목록·표 상자가 같은 높이에서 시작한다. 절의 자식은 머리와 본문 둘이다.
+   본문 상자는 제 내용 높이에서 끝난다(짧은 쪽이 긴 쪽 높이로 늘어나지 않는다).
    한 열로 접히는 768px 미만에서는 걸지 않는다(접히면 절이 위아래로 쌓여 맞출 윗선이 없다) */
 @media (min-width: 768px) {
   .ui-grid--align-heads > .ui-section { grid-row: span 2; grid-template-rows: subgrid; row-gap: var(--gap-block); }
+  /* 본문 행 높이는 두 절 가운데 긴 쪽이 정한다. 짧은 쪽 목록·표 상자가 그 높이까지 늘어나 상자 아래가 비지 않게 본문을 위에 붙인다.
+     머리는 머리 행을 채운 채 둔다(머리 아래 ~ 본문 간격이 gap-block 하나로 읽힌다) */
+  .ui-grid--align-heads > .ui-section > * + * { align-self: start; }
 }
 /* 휴대폰(768px 미만)에서는 고정 열이 모두 한 열이 되고, 칸 걸치기는 풀린다 */
 @media (max-width: 767px) {

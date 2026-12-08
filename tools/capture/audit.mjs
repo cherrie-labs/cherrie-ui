@@ -1617,6 +1617,7 @@ export function auditPage(options = {}) {
 
   // 23. 나란한 절 윗선(경고) — 격자 한 줄에 나란히 선 절(ui-section)의 본문(머리 다음 덩어리: 목록·표 상자)이 같은 높이에서 시작하지 않는다.
   // 한쪽 머리에만 단추·두 줄 설명이 있으면 두 상자의 윗선이 계단이 된다. 고치는 법은 격자에 ui-grid--align-heads(머리 행·본문 행을 subgrid 로 나눠 씀)
+  // 같은 줄 두 절의 본문 상자가 제 내용보다 8px 넘게 길어(늘어나) 상자 아래가 비는 것도 잰다
   (() => {
     const name = '나란한 절 윗선'; if (off(name)) return; count(name);
     const secOf = el => el.matches('.ui-section') ? el : (el.firstElementChild && el.firstElementChild.matches('.ui-section') && el.children.length === 1 ? el.firstElementChild : null);
@@ -1624,6 +1625,13 @@ export function auditPage(options = {}) {
       if (!usable(grid)) continue;
       const secs = [...grid.children].map(c => ({ c, s: secOf(c) })).filter(x => x.s && usable(x.s) && !skipFor(x.s, name));
       const body = s => { const h = s.querySelector(':scope > .ui-section__header'); const b = h && h.nextElementSibling; return b && visible(b) ? b : null; };
+      // 상자 안쪽 아랫선(테두리·안 여백 뺌)과 마지막 보이는 자식 아래(바깥 여백 더함)의 차이
+      const slack = b => {
+        const kids = [...b.children].filter(k => visible(k)); if (!kids.length) return 0;
+        const cs = style(b), last = kids[kids.length - 1], r = b.getBoundingClientRect();
+        const inner = r.bottom - parseFloat(cs.borderBottomWidth) - parseFloat(cs.paddingBottom);
+        return round(inner - (last.getBoundingClientRect().bottom + Math.max(0, parseFloat(style(last).marginBottom) || 0)));
+      };
       for (let i = 0; i < secs.length; i++) for (let j = i + 1; j < secs.length; j++) {
         const A = secs[i].c.getBoundingClientRect(), B = secs[j].c.getBoundingClientRect();
         if (Math.abs(A.top - B.top) > 2 || !(A.right <= B.left + 1 || B.right <= A.left + 1)) continue;
@@ -1631,6 +1639,8 @@ export function auditPage(options = {}) {
         if (!ba || !bb) continue;
         const d = round(Math.abs(ba.getBoundingClientRect().top - bb.getBoundingClientRect().top));
         if (d > 2) warn(name, bb, `나란한 두 절의 본문 윗선이 ${d}px 어긋난다 — 머리 높이가 다르면 격자에 ui-grid--align-heads 를 단다`, { delta: d });
+        // 윗선을 맞추느라 짧은 쪽 본문 상자가 긴 쪽 높이까지 늘어나면 상자 아래가 빈다(마지막 자식 아래 ~ 상자 안쪽 아랫선)
+        for (const b of [ba, bb]) { const sl = slack(b); if (sl > 8) warn(name, b, `나란한 절의 본문 상자가 내용보다 ${sl}px 길다 — 상자 아래가 빈다. 본문을 align-self: start 로 둔다`, { slack: sl }); }
       }
     }
   })();
