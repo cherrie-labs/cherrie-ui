@@ -4,7 +4,8 @@
 
 임시 components/ 폴더에 템플릿 견본을 만들어, 목록 파일 없이 build.py 가 찾은 Template* 폴더가 놀이터 불러오기에 들어가는지,
 템플릿 미리보기의 standalone.js 줄이 Armatura 세 줄로 바뀌고 상대 주소가 놀이터 쪽 기준으로 바뀌는지,
-견본 테마 목록이 themes/themes.json 에서 오고 CSS 가 없는 테마는 빠지는지 본다."""
+견본 테마 목록이 themes/themes.json 에서 오고 CSS 가 없는 테마는 빠지는지,
+미리보기에 글로 넣을 파일(playground-assets.js)이 코드가 부르는 저장소 파일을 모두 담는지 본다."""
 import json
 import sys
 import tempfile
@@ -94,6 +95,39 @@ class TemplateCode(unittest.TestCase):
         data = playground.build([], comps, docs, self.root, {"Actions": "동작"})
         self.assertEqual(data["examples"], [{"component": "Button", "group": "동작", "name": "변형", "title": "변형",
                                              "source": "<button class=\"ui-btn\">저장</button>"}])
+
+
+class PreviewAssets(unittest.TestCase):
+    """놀이터 미리보기는 sandbox srcdoc 이라 file:// 에서 저장소 파일을 부르지 못한다. 그 파일의 글을 미리 담는다."""
+
+    def test_loaded_urls(self):
+        html = ('<link rel="stylesheet" href="../../../tokens.css"><link rel="icon" href="x.png">'
+                '<script src="../shared/images.js"></script><img src="../../../components/Catalog/thumbs/a.jpg">'
+                '<link rel="stylesheet" href="https://cdn.example.com/f.css"><img src="${p.src}"><a href="../b.html">링크</a>')
+        self.assertEqual(playground.loaded_urls(html),
+                         ["../../../tokens.css", "../shared/images.js", "../../../components/Catalog/thumbs/a.jpg"])
+
+    def test_repo_assets(self):
+        data = {"templates": [{"code": '<script src="../shared/images.js"></script><script src="../shared/none.js"></script>'}],
+                "examples": [{"source": '<img src="../../../components/Catalog/thumbs/TemplateDashboard-light.jpg">'}],
+                "themes": playground.sample_themes()}
+        out = playground.build_assets(data)
+        a = playground.ASSETS
+        for url in (a["tokens"], a["bundleCss"], a["bundleJs"], "../shared/images.js"):
+            self.assertIn(url, out)
+        self.assertEqual(out[a["tokens"]], (build.ROOT / "tokens.css").read_text())
+        for t in data["themes"]:
+            self.assertIn(t["href"], out)
+        # 사진은 data: 주소, 저장소에 없는 파일은 뺀다
+        self.assertTrue(out["../../../components/Catalog/thumbs/TemplateDashboard-light.jpg"].startswith("data:image/jpeg;base64,"))
+        self.assertNotIn("../shared/none.js", out)
+
+    def test_example_urls_follow_playground(self):
+        comps = [{"name": "Dialog", "group": "Overlay"}]
+        docs = {"Dialog": {"examples": [{"name": "큰", "title": "큰", "source": '<img src="../Catalog/thumbs/a.jpg"><a href="preview.html">새 탭</a>'}]}}
+        src = playground.build([], comps, docs, build.COMP, {})["examples"][0]["source"]
+        self.assertIn('src="../../../components/Catalog/thumbs/a.jpg"', src)
+        self.assertIn('href="../../../components/Dialog/preview.html"', src)
 
 
 class SampleThemes(unittest.TestCase):

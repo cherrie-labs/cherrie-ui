@@ -8,7 +8,15 @@ build.py 가 부른다. 목록 파일을 따로 두지 않는다.
 놀이터의 편집 칸은 HTML 문서 한 벌을 통째로 담는다. 내려받은 파일과 공유한 주소가 편집 칸 글 그대로다.
 템플릿 미리보기(preview.html)는 components/standalone.js 로 Armatura 를 불러오는데, 놀이터 iframe(srcdoc)에서는
 그 스크립트의 상대 경로가 맞지 않는다. 그래서 standalone.js 줄을 tokens.css · bundle.css · bundle.js 세 줄로 바꾸고,
-나머지 상대 경로(images.js 등)를 놀이터 쪽 기준으로 다시 적는다. srcdoc 문서의 기준 주소는 놀이터 쪽 주소다."""
+나머지 상대 경로(images.js 등)를 놀이터 쪽 기준으로 다시 적는다. srcdoc 문서의 기준 주소는 놀이터 쪽 주소다.
+부품 예시도 상세 쪽 예시 틀(components/<부품>/preview.html) 기준 상대 주소라 같은 방식으로 다시 적는다.
+
+미리보기에 글로 넣을 파일(assets/playground-assets.js, 전역 window.PlaygroundAssets): 놀이터 미리보기 iframe 은
+sandbox(allow-same-origin 없음) srcdoc 이라, 쪽을 file:// 로 열면 미리보기 문서의 출처가 불투명해 <link>·<script src>·<img src> 로
+저장소 파일을 부르지 못한다(Chrome 콘솔 「Not allowed to load local resource」, 2026-12-08 「놀이터는 css 적용 안 됨」).
+그래서 편집 칸 코드가 부르는 저장소 파일(tokens.css · bundle.css · bundle.js · 견본 테마 CSS · 템플릿·예시가 부르는 스크립트·사진)의
+글을 이 파일에 담고, 놀이터(playground.js)가 미리보기를 그릴 때만 그 줄을 <style>·<script>·data: 주소로 바꾼다. 편집 칸 글은 그대로다."""
+import base64
 import json
 import os
 import re
@@ -48,6 +56,44 @@ def rebase(html, folder):
         target = os.path.normpath(os.path.join(folder, path))
         return f"{m.group(1)}{os.path.relpath(target, HERE).replace(os.sep, '/')}{sep}{rest}{m.group(3)}"
     return URL_ATTR.sub(sub, html)
+
+
+# 미리보기가 부르는 줄: 스타일시트 <link>, <script src>, <img src>. 주소는 놀이터 쪽 기준 상대 주소다
+LOAD_TAG = re.compile(r"<(link|script|img)\b[^>]*>", re.I)
+LOAD_URL = {"link": re.compile(r'\shref="([^"]*)"'), "script": re.compile(r'\ssrc="([^"]*)"'), "img": re.compile(r'\ssrc="([^"]*)"')}
+STYLESHEET = re.compile(r'\srel="stylesheet"', re.I)
+IMAGE_TYPES = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".svg": "image/svg+xml", ".webp": "image/webp", ".gif": "image/gif"}
+
+
+def loaded_urls(html):
+    """코드가 불러오는 저장소 파일의 놀이터 쪽 기준 주소(바깥 주소·쪽 안 이동·스크립트 글 속 템플릿 자리는 뺀다)."""
+    out = []
+    for m in LOAD_TAG.finditer(html):
+        kind = m.group(1).lower()
+        if kind == "link" and not STYLESHEET.search(m.group(0)):
+            continue
+        u = LOAD_URL[kind].search(m.group(0))
+        if u and u.group(1) and not KEEP.match(u.group(1)):
+            out.append(u.group(1))
+    return out
+
+
+def asset_files(codes, themes):
+    """미리보기에 글로 넣을 파일: {놀이터 쪽 기준 주소: 글}. 사진은 data: 주소다. 저장소에 없는 파일은 뺀다(미리보기도 못 부른다)."""
+    urls = [ASSETS["tokens"], ASSETS["bundleCss"], ASSETS["bundleJs"]] + [t["href"] for t in themes]
+    for code in codes:
+        urls += loaded_urls(code)
+    out = {}
+    for url in urls:
+        path = re.split(r"[?#]", url, 1)[0]
+        if path in out:
+            continue
+        f = (HERE / path).resolve()
+        if not f.is_file() or ROOT not in f.parents:
+            continue
+        mime = IMAGE_TYPES.get(f.suffix.lower())
+        out[path] = f"data:{mime};base64,{base64.b64encode(f.read_bytes()).decode()}" if mime else f.read_text()
+    return out
 
 
 def template_code(name, preview, comp_dir):
@@ -93,6 +139,12 @@ def build(templates, comps, docs, comp_dir, group_ko):
             # 그림만 보이는 묶음(data-example-figure: 열린 대화상자를 멈춘 채 그린 것)은 따라 쓸 코드가 없어 놀이터에 넣지 않는다
             if e.get("figure"):
                 continue
+            # 예시 코드의 상대 주소(사진 등)는 상세 쪽 예시 틀(components/<부품>/preview.html) 기준이다. 놀이터 쪽 기준으로 다시 적는다
             examples.append({"component": c["name"], "group": group_ko.get(c["group"], c["group"]), "name": e["name"],
-                             "title": e["title"], "source": e["source"]})
+                             "title": e["title"], "source": rebase(e["source"], comp_dir / c["name"])})
     return {"assets": ASSETS, "themes": sample_themes(), "templates": tpl, "examples": examples}
+
+
+def build_assets(data):
+    """build() 가 만든 놀이터 데이터가 부르는 파일의 글(assets/playground-assets.js 에 쓴다)."""
+    return asset_files([t["code"] for t in data["templates"]] + [e["source"] for e in data["examples"]], data["themes"])

@@ -21728,6 +21728,14 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
+             "text": "**놀이터 미리보기를 파일로 열 때(2026-12-08):** 문서 사이트를 `file://`로 열면 놀이터 미리보기에 CSS가 실리지 않던 것을 고쳤다. 미리보기 iframe은 `sandbox`(`allow-same-origin` 없음) srcdoc 이라 출처가 불투명해, `tokens.css`·`bundle.css`·`bundle.js`를 상대 주소로 부르면 Chrome이 「Not allowed to load local resource」로 셋 다 막았다. `build.py`(`playground.py`)가 그 파일들과 견본 테마 CSS, 템플릿·예시가 부르는 `shared/images.js`·사진의 글을 `assets/playground-assets.js`(약 1.3MB)에 담고, 놀이터가 미리보기를 그릴 때만 그 줄을 `<style>`·`<script>`·`data:` 주소로 바꾼다. sandbox는 그대로이고 편집 칸·내려받기·공유 주소의 코드는 `<link>` 그대로다. 첫 그리기는 1440px에서 약 415ms → 505ms, 고친 뒤 다시 그리기는 약 40ms → 100ms다. 부품 예시 코드의 상대 주소도 놀이터 쪽 기준으로 다시 적어(Dialog 「거의 화면 전체」 사진이 http에서도 404였다) 고쳤다. 캡처는 http 서버로 열어 이 결함을 못 봤다. `node tools/capture/test-file-scheme.mjs`가 문서 사이트 모든 쪽을 `file://`로 열어 막힌 불러오기 0과 iframe 마다 실린 CSS를 보고, `test-playground.mjs`도 `file://`로 연 미리보기를 본다. `<html>`·`<head>` 없이 부품 줄만 적은 조각 코드는 미리보기 테마와 history 오류를 삼키는 스크립트를 글을 넣기 전의 코드에 걸어, 넣은 `bundle.js` 주석 속 `<html …>` 글 자리에서 스크립트가 끊기지 않게 했다(`test-playground.mjs`의 조각 코드 경우)."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
              "text": "**템플릿 크게 보기 대화상자와 「Template」 없는 이름(2026-12-08):** 문서 사이트 템플릿 쪽 카드와 템플릿 상세의 「크게 열기」가 새 탭 대신 거의 화면 전체의 대화상자로 `preview.html`을 연다(상하좌우 여백 24px, 390px 에서 화면 전체, 머리 줄에 폭 넓게·태블릿·390 · 테마 · 새 탭에서 열기 · 놀이터에서 열기 · 닫기, 주소 `#preview=`로 공유·뒤로 가기). 이를 위해 Dialog 에 `ui-dialog--full`(거의 화면 전체)과 머리 도구 자리 `ui-dialog__tools`를 더했다. 패턴 쪽 절 끝 「화면 견본」 링크도 같은 대화상자를 연다. 화면에 보이는 템플릿 이름은 폴더 이름에서 「Template」을 뗐다(TemplateDashboard → Dashboard, 패턴 쪽 링크 포함). 템플릿 상세의 탭 제목에는 「템플릿」을 붙여 같은 이름의 부품 쪽(Calendar·Chat·Table)과 가른다. 폴더 이름과 주소의 `name=`은 그대로다. 시험은 `node tools/capture/test-templates-page.mjs`다."
             }
            ]
@@ -22415,7 +22423,7 @@ window.SystemData = {
          ]
         }
        ],
-       "count": 87
+       "count": 88
       }
      ]
     },

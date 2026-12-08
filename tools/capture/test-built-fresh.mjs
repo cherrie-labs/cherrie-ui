@@ -12,7 +12,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const BUILT = [
   'components/bundle.css', 'components/bundle.js',
   'dist/armatura.css', 'dist/armatura.js', 'dist/components.json', 'dist/AGENTS.armatura.md',
-  'examples/sample-site/system/assets/data.js', 'examples/sample-site/system/assets/component-docs.js', 'examples/sample-site/system/assets/playground-data.js'
+  'examples/sample-site/system/assets/data.js', 'examples/sample-site/system/assets/component-docs.js', 'examples/sample-site/system/assets/playground-data.js', 'examples/sample-site/system/assets/playground-assets.js'
 ];
 const BUILDS = ['scripts/build_bundle.py', 'scripts/build_dist.py', 'examples/sample-site/system/build.py'];
 

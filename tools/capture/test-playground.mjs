@@ -23,7 +23,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import http from 'node:http';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { launchBrowser } from './browser.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -79,8 +79,84 @@ async function frameReady(page) {
 }
 async function waitHash(page) { await page.waitForFunction(() => /^#c=/.test(location.hash), null, { timeout: 5000 }); }
 
+// file:// 로 연다. 이 사이트는 파일로 여는 것이 기본인데, 위 open 과 캡처(capture.mjs)는 http 서버로 연다.
+// file:// 쪽의 sandbox srcdoc 문서는 불투명 출처라 file:// 하위 자원(<link>·<script src>·<img src>)을 부르면
+// 「Not allowed to load local resource」로 막힌다(2026-12-08 「놀이터는 css 적용 안 됨」). 그 문구를 콘솔에서 센다
+const LOCAL_BLOCKED = /Not allowed to load local resource/;
+async function openFile(query) {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: 'light', locale: 'ko-KR' });
+  await ctx.route(/^https?:\/\//, r => r.abort());
+  const page = await ctx.newPage();
+  const errors = [], blocked = [];
+  page.on('pageerror', e => errors.push(e.message));
+  page.on('console', m => { if (LOCAL_BLOCKED.test(m.text())) blocked.push(m.text()); });
+  await page.goto(`${pathToFileURL(path.join(root, SITE, 'playground.html')).href}${query}`, { waitUntil: 'load' });
+  await page.waitForFunction(() => !document.querySelector('#view .ui-skeleton'), null, { timeout: 10000 });
+  page.blocked = blocked;
+  page.done = async () => { assert.deepEqual(errors, [], `file:// playground.html${query} 스크립트 오류`); await ctx.close(); };
+  return page;
+}
+// 미리보기 문서에 Armatura 가 실렸는지: 토큰(--bg), 주 단추 바탕(투명이 아니다), 글꼴(Pretendard), 스크립트(window.Armatura)
+const styled = () => {
+  const b = document.createElement('button');
+  b.className = 'ui-btn ui-btn--primary';
+  b.textContent = '시험';
+  document.body.appendChild(b);
+  const cs = getComputedStyle(b);
+  const out = { bg: cs.backgroundColor, font: getComputedStyle(document.body).fontFamily, token: getComputedStyle(document.documentElement).getPropertyValue('--bg').trim(), armatura: !!window.Armatura };
+  b.remove();
+  return out;
+};
+
+// <html>·<head> 없이 부품만 적은 코드(공유 주소로 들어온다)
+const FRAGMENT = `<link rel="stylesheet" href="../../../tokens.css">
+<link rel="stylesheet" href="../../../components/bundle.css">
+<script src="../../../components/bundle.js"></script>
+<button class="ui-btn ui-btn--primary">저장</button>`;
+
 let checks = 0;
 try {
+  // ── file:// 로 연 놀이터: 미리보기에 CSS·JS 가 실린다 ──
+  // 기본 예시 · 템플릿(공용 사진 images.js 를 부르는 Gallery 포함) · 사진이 든 부품 예시 · 견본 테마
+  {
+    const cases = [
+      { query: '', label: '기본 예시(Card)' },
+      { query: '?template=TemplateDashboard', label: '템플릿 Dashboard' },
+      { query: '?template=TemplateGallery', label: '템플릿 Gallery(images.js)', check: () => !!window.SampleImages },
+      { query: `?component=Dialog&example=${encodeURIComponent('거의 화면 전체')}`, label: 'Dialog 거의 화면 전체(사진)', check: () => { const i = document.querySelector('.ui-dialog__body img'); return !!i && i.complete && i.naturalWidth > 0; } },
+      // <html>·<head> 가 없는 조각 코드. 넣은 bundle.js 주석 속 <html …> 글에 shim 이 끼어 스크립트가 끊기던 경우(본문에 bundle.js 원문이 쏟아졌다)
+      { query: '#t=' + encodeURIComponent(JSON.stringify({ v: 1, code: FRAGMENT, theme: 'light', width: 'wide' })), label: '<html>·<head> 없는 조각 코드', noFont: true, check: () => document.body.innerText.trim() === '저장' },
+    ];
+    for (const c of cases) {
+      const page = await openFile(c.query);
+      await inFrame(page, () => document.readyState === 'complete' && !!document.body);
+      await page.waitForTimeout(300);
+      const r = await frameEval(page, styled);
+      const where = `file:// ${c.label}`;
+      assert.deepEqual(page.blocked, [], `${where}: 막힌 파일 불러오기 0(${page.blocked[0] || ''})`);
+      assert.ok(r.token, `${where}: tokens.css 의 --bg 가 있다`);
+      assert.ok(r.bg && r.bg !== 'rgba(0, 0, 0, 0)' && r.bg !== 'transparent', `${where}: .ui-btn--primary 바탕이 투명이 아니다(${r.bg})`);
+      // 조각 코드는 본문 글꼴을 거는 <body class> 가 없어 글꼴은 보지 않는다
+      if (!c.noFont) assert.match(r.font, /Pretendard/, `${where}: 본문 글꼴이 Pretendard 다`);
+      assert.ok(r.armatura, `${where}: bundle.js 가 실려 window.Armatura 가 있다`);
+      if (c.check) assert.ok(await frameEval(page, c.check), `${where}: 템플릿·예시가 부르는 다른 파일도 실린다`);
+      checks += (c.check ? 6 : 5) - (c.noFont ? 1 : 0);
+      await page.done();
+    }
+    // 견본 테마를 고르면 그 테마 CSS 도 실린다(첫 견본 테마의 brand-400 이 기본값과 다르다)
+    const page = await openFile('');
+    await inFrame(page, () => !!window.Armatura);
+    const base = await frameEval(page, () => getComputedStyle(document.documentElement).getPropertyValue('--brand-400').trim());
+    const id = await page.evaluate(() => (window.PlaygroundData.themes[0] || {}).id);
+    assert.ok(id, '견본 테마가 하나 이상 있다');
+    await page.selectOption('#pg-theme', id);
+    await inFrame(page, b => !!window.Armatura && getComputedStyle(document.documentElement).getPropertyValue('--brand-400').trim() !== b, base);
+    assert.deepEqual(page.blocked, [], `file:// 견본 테마 ${id}: 막힌 파일 불러오기 0`);
+    assert.match(await page.locator('#pg-code').inputValue(), new RegExp(`<link rel="stylesheet" href="\\.\\./\\.\\./\\.\\./themes/${id}\\.css">`), '편집 칸 코드는 <link> 그대로다(내려받기·공유에 남는 글)');
+    checks += 3;
+    await page.done();
+  }
+
   // ── 편집 → 미리보기, 문법 색, 칸 겹침 ──
   {
     const page = await open(`${SITE}playground.html`);

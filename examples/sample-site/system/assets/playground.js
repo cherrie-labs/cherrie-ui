@@ -4,6 +4,10 @@
      highlight.js 가 없으면(바깥 주소가 막힌 곳) 색 없이 글자만 그린다.
    - 미리보기: 편집 칸 글을 srcdoc 로 넣는다. srcdoc 문서의 기준 주소는 이 쪽이라 ../../../tokens.css 같은 상대 주소가 그대로 맞는다.
      iframe 은 sandbox(allow-same-origin 없음)라 미리보기 문서의 출처는 불투명하다. 공유 주소로 받은 코드의 스크립트가 이 쪽 문서·저장소에 닿지 못한다.
+     출처가 불투명하면 이 쪽을 file:// 로 열었을 때 미리보기가 <link>·<script src>·<img src> 로 저장소 파일을 부르지 못한다
+     (「Not allowed to load local resource」). 그래서 미리보기를 그릴 때만, 그 파일의 글이 window.PlaygroundAssets(build.py 가 만든
+     assets/playground-assets.js)에 있으면 그 줄을 <style>·<script>·data: 주소로 바꿔 넣는다. 편집 칸 글(내려받기·공유 주소)은 <link> 그대로다.
+     http 로 열어도 같은 길로 그려, 캡처·시험이 사용자가 파일로 연 미리보기와 같은 문서를 본다.
      srcdoc 문서는 주소가 about:srcdoc 라 history.replaceState 가 SecurityError 를 던진다. 미리보기에만 그 오류를 삼키는 짧은 스크립트를 <head> 맨 앞에 끼운다(코드에는 쓰지 않는다).
      테마(밝음·어두움)는 미리보기 <html> 에만 data-theme 을 건다(코드에 쓰지 않는다).
      폭은 1280·390(무대가 640px 보다 좁으면 390 으로 연다). 무대가 그 폭보다 좁으면 iframe 은 그 폭 그대로 두고 transform: scale 로 줄여 보인다(컨테이너 쿼리·@media 가 고른 폭으로 걸린다).
@@ -162,12 +166,35 @@ ${body}
   /* srcdoc 문서(about:srcdoc)에서 history.replaceState·pushState 는 SecurityError 를 던진다(TemplateGallery 의 사진 열기 등).
      미리보기에서만 그 오류를 삼켜 다음 줄(dialog 열기)이 돌게 한다 */
   const HISTORY_SHIM = `<script>(()=>{const h=window.history;["replaceState","pushState"].forEach(k=>{const f=h[k];h[k]=function(){try{return f.apply(h,arguments)}catch(e){}}})})();</script>`;
+  /* 미리보기에 글로 넣을 파일: 절대 주소 → 글(사진은 data: 주소). 코드의 주소가 ../../../tokens.css 든 ./../../../tokens.css 든 같은 파일을 찾는다 */
+  const INLINE = {};
+  Object.keys(window.PlaygroundAssets || {}).forEach(k => { INLINE[new URL(k, location.href).href] = window.PlaygroundAssets[k]; });
+  function inlineOf(url) {
+    if (!url || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#|\$\{)/i.test(url)) return null;
+    try { const v = INLINE[new URL(url.split(/[?#]/)[0], location.href).href]; return typeof v === "string" ? v : null; } catch (e) { return null; }
+  }
+  /* 스타일시트 <link> → <style>, <script src></script> → <script>글</script>, <img src> → data: 주소. 글에 없는 파일은 줄 그대로 둔다.
+     넣은 글 속 </style·</script 는 <\/ 로 적어 그 자리에서 요소가 끝나지 않게 한다 */
+  const LOAD_TAG = /<(link|script|img)\b[^>]*>(?:<\/script>)?/gi;
+  function inlineAssets(text) {
+    return text.replace(LOAD_TAG, (tag, name) => {
+      const kind = name.toLowerCase();
+      const m = (kind === "link" ? /\shref="([^"]*)"/i : /\ssrc="([^"]*)"/i).exec(tag);
+      const body = m && inlineOf(m[1]);
+      if (body == null) return tag;
+      if (kind === "link") return /\srel="stylesheet"/i.test(tag) ? `<style data-src="${m[1]}">${body.replace(/<\/style/gi, "<\\/style")}</style>` : tag;
+      if (kind === "script") return /<\/script>$/i.test(tag) ? `${tag.slice(0, -"</script>".length).replace(m[0], () => ` data-src="${m[1]}"`)}${body.replace(/<\/script/gi, "<\\/script")}</script>` : tag;
+      return tag.replace(m[0], () => ` src="${body}"`);
+    });
+  }
+  /* 테마와 shim 은 글을 넣기 전의 사용자 코드에 건다. 넣은 bundle.js 주석에도 <html …> 글이 있어서,
+     <html>·<head> 가 없는 조각 코드에서 넣은 뒤에 찾으면 그 주석 자리에 shim 이 끼어 스크립트가 중간에 끊긴다 */
+  function withShim(text) {
+    const at = (/<head\b[^>]*>/i.exec(text) || /<html\b[^>]*>/i.exec(text));
+    return at ? text.slice(0, at.index + at[0].length) + HISTORY_SHIM + text.slice(at.index + at[0].length) : HISTORY_SHIM + text;
+  }
   function previewDoc() {
-    const text = input.value.replace(/<html\b/i, `<html data-theme="${mode}"`);
-    const head = /<head\b[^>]*>/i.exec(text);
-    if (head) return text.slice(0, head.index + head[0].length) + HISTORY_SHIM + text.slice(head.index + head[0].length);
-    const html = /<html\b[^>]*>/i.exec(text);
-    return html ? text.slice(0, html.index + html[0].length) + HISTORY_SHIM + text.slice(html.index + html[0].length) : HISTORY_SHIM + text;
+    return inlineAssets(withShim(input.value.replace(/<html\b/i, `<html data-theme="${mode}"`)));
   }
   /* 고른 폭(1280·390)의 화면을 무대에 맞춰 줄인다. 무대가 넓으면 줄이지 않는다 */
   function fit() {
