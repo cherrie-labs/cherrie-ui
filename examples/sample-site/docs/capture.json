@@ -1,5 +1,6 @@
 {
   "about": "잇다(가상의 일정 알림 라이브러리) 문서 사이트의 캡처 상태 목록. path 는 docs/ 폴더 기준이다. 상태는 주소의 질의 문자열로 연다(README 「주소로 여는 상태」).",
+  "site": {"icon": "file-text", "desc": "일정 알림 라이브러리의 문서. 문서 트리, 코드 탭, API 표, 검색 창을 본다.", "parts": ["TreeList", "Tabs", "CodeBlock", "CommandPalette", "Table", "Banner"]},
   "pages": [
     {
       "name": "docs-index",

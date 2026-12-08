@@ -27,7 +27,7 @@
 
   /* 휴대폰 메뉴 서랍은 서랍 머리가 이미 「한마당」이라 사이드바 이름 줄을 빼고 그린다 */
   function nav(suffix) {
-    return `${suffix ? "" : '<p class="ui-sidebar__brand">한마당</p>'}${teamMenu(suffix)}<div class="ui-sidebar__group"><ul class="ui-sidebar__list">${NAV.map(n => item(n, n.page === page && !(page === "issues" && project))).join("")}</ul></div><div class="ui-sidebar__group"><p class="ui-sidebar__group-title">프로젝트</p><ul class="ui-sidebar__list">${team.projects.map(p => item({ href: `issues.html?project=${p.id}`, icon: "folder", label: p.name, count: `project:${p.id}` }, page === "issues" && project === p.id)).join("")}</ul></div><div class="ui-sidebar__group"><ul class="ui-sidebar__list">${item({ href: "../index.html", icon: "arrow-left", label: "샘플 모음" }, false)}</ul></div>`;
+    return `${suffix ? "" : '<p class="ui-sidebar__brand">한마당</p>'}${teamMenu(suffix)}<div class="ui-sidebar__group"><ul class="ui-sidebar__list">${NAV.map(n => item(n, n.page === page && !(page === "issues" && project))).join("")}</ul></div><div class="ui-sidebar__group"><p class="ui-sidebar__group-title">프로젝트</p><ul class="ui-sidebar__list">${team.projects.map(p => item({ href: `issues.html?project=${p.id}`, icon: "folder", label: p.name, count: `project:${p.id}` }, page === "issues" && project === p.id)).join("")}</ul></div><div class="ui-sidebar__group"><ul class="ui-sidebar__list">${item({ href: "../system/samples.html", icon: "arrow-left", label: "샘플 모음" }, false)}</ul></div>`;
   }
 
   document.querySelector('[data-shell="side"]').innerHTML =

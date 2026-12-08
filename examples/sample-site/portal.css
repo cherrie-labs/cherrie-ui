@@ -1,9 +1,0 @@
-/* 포털 쪽에만 있는 배치. 값은 토큰에서만 가져온다. Armatura 결함을 덮지 않는다. */
-@layer armatura, product;
-@layer product {
-  .portal__site { display: flex; flex-direction: column; }
-  .portal__site .ui-card__body { flex: 1; }
-  /* 「어려운 상태」 묶음은 카드 바닥에 붙는다. 한 줄의 카드끼리 단추 줄 높이가 같고, 설명 길이 차이는 쪽 링크와 단추 묶음 사이가 받는다 */
-  .portal__site .portal__hard { margin-top: auto; }
-  .portal__pages { display: flex; flex-wrap: wrap; gap: var(--space-8) var(--gap-group); margin: 0; padding: 0; list-style: none; }
-}

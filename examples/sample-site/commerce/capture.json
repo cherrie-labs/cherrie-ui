@@ -1,5 +1,6 @@
 {
   "about": "커머스(소담 공방 주문 관리) 상태 목록. 경로는 이 폴더 기준이다.",
+  "site": {"icon": "tray", "desc": "작은 도자기 가게의 주문·출고·재고. 상태가 14가지인 주문과 데이터 표가 중심이다.", "parts": ["AppShell", "DataTable", "Drawer", "Chart", "Stat", "Dialog"]},
   "pages": [
     {
       "name": "commerce-index",

@@ -1,4 +1,4 @@
-// auditPage(쪽 단위 검사)의 관문 열둘를 고정 HTML 로 시험한다. 판정마다 걸려야 할 쪽과 걸리지 않아야 할 쪽을 둘 다 띄운다.
+// auditPage(쪽 단위 검사)의 관문 열셋을 고정 HTML 로 시험한다. 판정마다 걸려야 할 쪽과 걸리지 않아야 할 쪽을 둘 다 띄운다.
 //   node tools/capture/test-page.mjs
 // 빌드된 tokens.css · components/bundle.css 를 쓴다(탐침이 역할 값을 읽어야 하므로).
 import assert from 'node:assert/strict';
@@ -30,7 +30,7 @@ async function run(body, { width = 1200, html = 'lang="ko" data-density="regular
   await page.setViewportSize({ width, height: 900 });
   await page.setContent(`<!doctype html><html ${html}><head><meta charset="utf-8"><style>${tokensCss}\n${bundleCss}\nbody{margin:0;font-family:Arial} main > p, .ui-section > p{margin:0}${css}</style></head><body class="ui-root">${body}</body></html>`);
   const result = await page.evaluate(auditPage, options);
-  // 관문 열둘와 이유 없는 건너뛰기만 gate: true(capture.mjs 가 샘플에서 실패로 센다). 나머지 판정은 끝까지 경고다
+  // 관문 열셋과 이유 없는 건너뛰기만 gate: true(capture.mjs 가 샘플에서 실패로 센다). 나머지 판정은 끝까지 경고다
   for (const w of result.warnings) assert.equal(w.gate, PAGE_GATES.includes(w.category) || w.category === '건너뛰기 이유 없음', `${w.category} 의 gate`);
   seen.push(...result.warnings.filter(w => w.gate).map(w => w.category));
   return result;
@@ -53,9 +53,9 @@ try {
   // 판정 이름: 브라우저 안 목록과 내보낸 목록이 같다
   let r = await run(goodPage);
   assert.deepEqual(r.gates, PAGE_GATES);
-  assert.equal(PAGE_GATES.length, 12);
+  assert.equal(PAGE_GATES.length, 13);
   for (const name of [...PAGE_GATES, ...PAGE_WARNINGS]) assert(name in r.checked, `판정 ${name} 이 돌지 않았다`);
-  // 바른 쪽은 관문 열둘에 걸리지 않는다
+  // 바른 쪽은 관문 열셋에 걸리지 않는다
   assert.deepEqual(r.warnings.filter(w => w.gate).map(w => `${w.category}: ${w.message}`), []);
 
   // 1. 밀도 속성과 섬
@@ -77,9 +77,24 @@ try {
   r = await run(appShell(30)); assert(has(r, '상표와 쪽 제목', 'sbrand'), 'AppShell: 상표 x ≠ 사이드 항목 안쪽 x');
   const shell = pad => `<header class="ui-top-nav ui-top-nav--full"><div class="ui-top-nav__inner"><a class="ui-top-nav__brand" id="pbrand" href="#">상표</a></div></header><div class="ui-page-shell"><nav class="ui-page-shell__nav"><div class="ui-sidebar"><ul class="ui-sidebar__list"><li><a class="ui-sidebar__item" href="#" ${pad ? `style="padding-left:${pad}px"` : ''}><span class="ui-sidebar__label">시작</span></a></li></ul></div></nav><main class="ui-page"><header class="ui-page-header"><div class="ui-page-header__row"><h1 class="ui-page-header__title">시작</h1></div></header></main></div>`;
   r = await run(shell()); none(r, '상표와 쪽 제목');
-  r = await run(shell(20)); assert(has(r, '상표와 쪽 제목', 'pbrand'), 'ui-page-shell: 상표 x ≠ 탐색 항목 안쪽 x');
+  r = await run(shell(28)); assert(has(r, '상표와 쪽 제목', 'pbrand'), 'ui-page-shell: 상표 x ≠ 탐색 항목 안쪽 x');
   // 탐색이 서랍으로 간 폭(768px 미만)에서는 상표가 메뉴 단추 뒤에 서므로 판정하지 않는다(앱 틀 서랍 폭과 같다)
-  r = await run(shell(20).replace('<a class="ui-top-nav__brand"', '<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-top-nav__toggle" aria-label="메뉴">≡</button><a class="ui-top-nav__brand"'), { width: 390 }); none(r, '상표와 쪽 제목');
+  r = await run(shell(28).replace('<a class="ui-top-nav__brand"', '<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-top-nav__toggle" aria-label="메뉴">≡</button><a class="ui-top-nav__brand"'), { width: 390 }); none(r, '상표와 쪽 제목');
+
+  // 2-2. 사이드바 간격 — 왼쪽 탐색 틀의 사이드바. 바른 것: 기본값(알약 12 안쪽, 묶음 사이 24). 걸리는 것: 옛 여백 24(알약이 떠 보임),
+  //      묶음 사이 16(항목 사이와 거의 같음), 묶음마다 다른 간격, 빈 묶음 제목
+  const side = (groups, css = '') => `<header class="ui-top-nav ui-top-nav--full"><div class="ui-top-nav__inner"><a class="ui-top-nav__brand" href="#">상표</a></div></header><div class="ui-page-shell"><nav class="ui-page-shell__nav"><div class="ui-sidebar" id="sb" style="${css}">${groups}</div></nav><main class="ui-page"><h1 class="ui-page-header__title">제목</h1></main></div>`;
+  const grp = (title, n, id = '') => `<div class="ui-sidebar__group"${id ? ` id="${id}"` : ''}>${title == null ? '' : `<p class="ui-sidebar__group-title" id="${id}t">${title}</p>`}<ul class="ui-sidebar__list">${Array.from({ length: n }, (_, i) => `<li><a class="ui-sidebar__item" href="#"${i ? '' : ' aria-current="page"'}><span class="ui-sidebar__label">항목 ${i + 1}</span></a></li>`).join('')}</ul></div>`;
+  const sideOk = grp('시작하기', 3) + grp('기초', 3) + grp(null, 2);
+  r = await run(side(sideOk), { width: 1440 }); none(r, '사이드바 간격');
+  r = await run(side(sideOk, 'padding-inline:24px;--_item-pad:8px'), { width: 1440 });
+  assert(r.warnings.some(w => w.category === '사이드바 간격' && /24px 들어가/.test(w.message)), '알약이 가장자리에서 24px 떠 있으면 걸린다');
+  r = await run(side(grp('시작하기', 3) + grp('기초', 3, 'g2') + grp(null, 2), ''), { width: 1440, css: '#sb .ui-sidebar__group + .ui-sidebar__group{margin-top:0}' });
+  assert(r.warnings.some(w => w.category === '사이드바 간격' && /× 1.5/.test(w.message)), '묶음 사이 16 은 항목 사이와 갈리지 않아 걸린다');
+  r = await run(side(grp('시작하기', 3) + grp('기초', 3, 'g2') + grp(null, 2, 'g3')), { width: 1440, css: '#g3{margin-top:40px}' });
+  assert(r.warnings.some(w => w.category === '사이드바 간격' && /갈린다/.test(w.message)), '묶음마다 간격이 다르면 걸린다');
+  r = await run(side(grp('시작하기', 3) + grp('', 2, 'g4')), { width: 1440 });
+  assert(has(r, '사이드바 간격', 'g4t'), '빈 묶음 제목이 자리를 차지하면 걸린다');
 
   // 3. 시작선 수 — 1~7px 어긋남은 경고, 16·24 배수 들여쓰기는 통과
   r = await run(`${topNav}<main class="ui-page"><h1 class="ui-page-header__title">제목</h1><p>첫 문단</p><p id="nudged" style="margin-left:4px">어긋난 문단</p></main>`);
@@ -252,7 +267,7 @@ try {
   r = await run(`<main class="ui-page"><div class="ui-card ui-card--imaginary" data-audit-skip="없는 클래스:">카드</div></main>`);
   assert(has(r, '건너뛰기 이유 없음'));
   assert(hits(r, '건너뛰기 이유 없음').every(w => w.gate), '이유 없는 건너뛰기는 관문 경고(실패)다');
-  // 관문 열둘 밖 판정(끝까지 경고)은 gate 가 false 다
+  // 관문 열셋 밖 판정(끝까지 경고)은 gate 가 false 다
   r = await run(`<main class="ui-page"><p id="wide" class="ui-text" style="max-width:none">${'글 '.repeat(400)}</p><div class="ui-prose" id="wp" style="max-width:none"><p>${'글 '.repeat(400)}</p></div></main>`);
   assert(has(r, '글 폭'), '글 폭 경고가 난다');
   assert(r.warnings.filter(w => PAGE_WARNINGS.includes(w.category)).every(w => w.gate === false), '경고 판정은 gate false');
@@ -497,11 +512,11 @@ try {
   await page.setContent(`<!doctype html><html lang="ko"><head><style>${tokensCss}\n${bundleCss}</style></head><body class="ui-root"><div class="pv-stack" style="display:grid;gap:var(--space-24)">${ex(1)}${ex(2)}</div></body></html>`);
   assert.deepEqual((await page.evaluate(auditPage, { ...options, only: [SAME] })).warnings.map(w => w.message), [], '샘플 쪽은 견본 관계를 재지 않는다');
 
-  // 관문 열둘가 저마다 한 번 이상 실패(gate: true)로 잡혔다
+  // 관문 열셋이 저마다 한 번 이상 실패(gate: true)로 잡혔다
   assert.deepEqual(PAGE_GATES.filter(g => !seen.includes(g)), [], '실패로 잡힌 적 없는 관문');
   // 경고 행은 관문 여부와 위치를 갖는다
   assert(r.warnings.every(w => typeof w.gate === 'boolean' && w.selector && w.rect));
-  console.log(`PASS: 관문 열둘(밀도 속성과 섬 · 상표와 쪽 제목 3틀 + 좁은 폭 메뉴 단추 · 시작선 수 · 절 안 시작선(상자 밖 목록·묶음 머리·작은 빈 상태·밑줄 탭·앞 칸 폭·상자 안 목록 제목 열·아래 줄 동작) · 같은 관계의 다른 단계 · 행 높이 · 제목 순서 · 390px 수렴 · 없는 클래스 · 제목 아래 < 제목 위) · data-audit-skip · 스크롤된 쪽 · 접힌 옆 칸 순서 · 글 폭의 코드 · Cluster 안 글 줄 · 띠 쪽 머리 · 표 묶음 머리 행과 마지막 행 · 스크립트가 다는 클래스 · 배지로 시작하는 제목 · 알림 띠 아래 쪽 머리 · 한쪽 빈 상자 · 감긴 마지막 줄 · 열 폭 불균형 · 짧은 열 폭 · 표 가로 스크롤(글 속 표 390 포함) · select 화살표 없음 · 견본 묶음 사이 · 나란한 견본 윗선·아랫선 · 열 머리 정렬선(걸릴 것 ${pos} · 안 걸릴 것 ${neg} · only)`);
+  console.log(`PASS: 관문 열셋(밀도 속성과 섬 · 상표와 쪽 제목 3틀 + 좁은 폭 메뉴 단추 · 시작선 수 · 절 안 시작선(상자 밖 목록·묶음 머리·작은 빈 상태·밑줄 탭·앞 칸 폭·상자 안 목록 제목 열·아래 줄 동작) · 같은 관계의 다른 단계 · 행 높이 · 제목 순서 · 390px 수렴 · 없는 클래스 · 제목 아래 < 제목 위 · 사이드바 간격) · data-audit-skip · 스크롤된 쪽 · 접힌 옆 칸 순서 · 글 폭의 코드 · Cluster 안 글 줄 · 띠 쪽 머리 · 표 묶음 머리 행과 마지막 행 · 스크립트가 다는 클래스 · 배지로 시작하는 제목 · 알림 띠 아래 쪽 머리 · 한쪽 빈 상자 · 감긴 마지막 줄 · 열 폭 불균형 · 짧은 열 폭 · 표 가로 스크롤(글 속 표 390 포함) · select 화살표 없음 · 견본 묶음 사이 · 나란한 견본 윗선·아랫선 · 열 머리 정렬선(걸릴 것 ${pos} · 안 걸릴 것 ${neg} · only)`);
 } finally {
   await browser.close();
 }

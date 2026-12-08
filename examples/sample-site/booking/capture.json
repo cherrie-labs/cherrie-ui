@@ -1,5 +1,6 @@
 {
   "about": "예약(자리, 동네 공방·작업실 예약) 상태 목록. 경로는 이 폴더 기준이다.",
+  "site": {"icon": "calendar-blank", "desc": "원데이 수업·작업실 예약. 날짜와 시간대 고르기, 인원별 금액, 단계형 예약과 취소가 있다.", "parts": ["DateRangeInput", "Calendar", "SelectableCard", "Stepper", "Dialog"]},
   "pages": [
     { "name": "booking-index", "path": "index.html", "note": "찾기: 결과 15곳과 모두 찬 곳 1곳, 마감 임박 배지" },
     { "name": "booking-index-full", "path": "index.html?area=mullae&from=2026-12-05&to=2026-12-05&people=3", "note": "고른 날에 3명이 들어갈 자리 없음, 모두 찬 곳 묶음" },

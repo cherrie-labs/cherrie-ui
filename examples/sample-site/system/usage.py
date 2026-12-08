@@ -83,10 +83,9 @@ def markers(names):
 
 
 def sites():
-    """포털 index.html 의 SITES 순서와 이름. system·shared 는 뺀다."""
-    text = (SAMPLES / "index.html").read_text()
-    found = re.findall(r'\{\s*dir:\s*"([^"]+)",\s*name:\s*"([^"]+)"', text)
-    return [(d, n) for d, n in found if d not in ("system", "shared") and (SAMPLES / d).is_dir()]
+    """examples/sample-site/README.md 「사이트」 표의 순서와 이름(샘플 쪽 samples.py 와 같은 원천). system·shared 는 뺀다."""
+    from samples import readme_rows
+    return [(d, row[0]) for d, row in readme_rows().items() if d not in ("system", "shared") and (SAMPLES / d).is_dir()]
 
 
 def page_text(html):

@@ -3220,7 +3220,8 @@ body.ui-root > .ui-page-shell { flex: 1 1 auto; }
 
 /* 왼쪽 탐색 틀(ui-page-shell): TopNav --full 아래에 왼쪽 탐색(side-width) + 쪽 틀을 놓는다(공개 문서 사이트).
    탐색은 상단 막대 아래에 붙어 따라오고, 길면 탐색 안에서 스크롤한다. 바탕은 AppShell 사이드와 같은 bg-side 다.
-   탐색 항목 글자가 상단 막대 상표와 같은 x(page-gutter)에서 시작한다: 사이드바 좌우 여백 = 쪽 여백 − 항목 안쪽 여백(8).
+   탐색 항목 아이콘·글자가 상단 막대 상표와 같은 x(page-gutter)에서 시작한다. 사이드바 여백(--_inset, space-12)은 그대로 두고 항목 안쪽 여백(--_item-pad)을
+   쪽 여백 − 12 로 늘린다(Page 만 골라 가도 읽는 변수가 없게 12 를 직접 쓴다) — 지금 위치 알약은 가장자리에서 12 떨어지고 글자는 32 에 선다(사이드바 여백을 24 로 늘리면 알약이 떠 보였다).
    768px 미만에서는 탐색이 서랍으로 간다: 탐색 칸을 숨기고, 상단 막대 메뉴 단추가 여는 왼쪽 서랍(Drawer)이 같은 나무를 보인다 */
 /* 탐색 칸의 회색 면은 쪽 끝까지 내려간다(탐색 상자는 화면 높이에서 멈추고 따라오지만, 그 아래 칸도 같은 bg-side 다) */
 .ui-page-shell { display: grid; grid-template-columns: var(--side-width) minmax(0, 1fr); align-items: start; min-width: 0;
@@ -3229,7 +3230,7 @@ body.ui-root > .ui-page-shell { flex: 1 1 auto; }
   position: sticky; top: var(--bar); height: calc(100dvh - var(--bar)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
   background: var(--bg-side);
 }
-.ui-page-shell__nav .ui-sidebar { width: auto; min-height: 100%; padding-inline: calc(var(--page-gutter) - var(--space-8)); background: none; }
+.ui-page-shell__nav .ui-sidebar { --_item-pad: max(var(--space-8), calc(var(--page-gutter) - var(--space-12))); width: auto; min-height: 100%; background: none; }
 /* 회색 바탕 위 항목의 hover·현재 위치(흰 알약)는 사이드바(sidebar.css)가 정한다. AppShell 사이드와 같은 모양이다 */
 .ui-page-shell > .ui-page { min-width: 0; }
 /* 창이 스크롤한다. 읽는 쪽 옆 칸의 목차는 처음 자리(상단 막대 + 쪽 위 여백)에 그대로 멈춘다 */
@@ -3929,18 +3930,25 @@ body.ui-root > .ui-page-shell { flex: 1 1 auto; }
 
 /* ── sidebar.css ── */
 /* SidebarNav */
+/* 가로 시작선은 두 값의 합이다: --_inset(사이드바 가장자리 → 항목 면, 지금 위치 알약이 떨어진 거리) + --_item-pad(항목 면 → 아이콘·글자).
+   묶음 제목도 같은 --_item-pad 를 써서 아이콘과 같은 x 에 선다. 틀이 시작선을 옮길 때는 --_item-pad 만 바꾼다 — 사이드바 여백을 늘리면
+   알약이 가장자리에서 떠 보인다(2026-12-08, 왼쪽 탐색 틀에서 여백 24 + 항목 8 로 알약이 24px 떠 있었다).
+   세로 간격: 항목 사이 2, 묶음 제목과 첫 항목 4, 묶음 사이 24(gap 16 + 8). 제목 없는 묶음도 같은 24 하나로 갈린다 */
 .ui-sidebar {
-  display: flex; flex-direction: column; gap: var(--space-16); width: var(--side-width); min-height: 100%; padding: var(--space-16) var(--space-12);
+  --_inset: var(--space-12); --_item-pad: var(--space-8);
+  display: flex; flex-direction: column; gap: var(--space-16); width: var(--side-width); min-height: 100%; padding: var(--space-16) var(--_inset);
   background: var(--bg-side); color: var(--text-2); font: 400 var(--type-label-size)/var(--type-label-line) var(--font-sans);
 }
 .ui-sidebar__brand { display: flex; align-items: center; gap: var(--space-8); margin: 0; padding: var(--space-4) var(--space-8); font: var(--type-heading-3); letter-spacing: -0.01em; color: var(--text); }
 /* 서비스 로고 자리: 제품의 마크·캐릭터. 28px 정사각, 글자 앞 */
 .ui-sidebar__logo { flex: none; width: 28px; height: 28px; }
 .ui-sidebar__group { display: grid; gap: var(--space-4); }
-.ui-sidebar__group-title { margin: 0; padding: 0 var(--space-8); font: var(--type-overline); color: var(--text-3); }
+/* 묶음 사이는 항목 사이(2)보다 확실히 넓어야 묶음으로 읽힌다. 16 이면 항목 글자 사이 18 과 묶음 글자 사이 24 가 거의 같았다 */
+.ui-sidebar__group + .ui-sidebar__group { margin-top: var(--space-8); }
+.ui-sidebar__group-title { margin: 0; padding: 0 var(--_item-pad); font: var(--type-overline); color: var(--text-3); }
 .ui-sidebar__list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; margin: 0; padding: 0; list-style: none; }
 .ui-sidebar__item, .ui-sidebar__sublink {
-  display: flex; align-items: center; gap: var(--space-10); width: 100%; height: 36px; padding: 0 var(--space-8);
+  display: flex; align-items: center; gap: var(--space-10); width: 100%; height: 36px; padding: 0 var(--_item-pad);
   border: 0; border-radius: var(--radius-md); background: transparent; color: var(--text-2); text-align: left; text-decoration: none; cursor: pointer;
   font: var(--type-label);
   transition: background-color var(--duration-quick) var(--ease-smooth-out), color var(--duration-quick) var(--ease-smooth-out);
@@ -3963,7 +3971,7 @@ body.ui-root > .ui-page-shell { flex: 1 1 auto; }
   background: var(--surface-raised); color: var(--text); font-weight: 600; box-shadow: var(--shadow-sm), 0 0 0 1px var(--border);
 }
 /* 사이드바 안 트리 행은 사이드바 항목과 같은 높이(36)·같은 안쪽 여백(0 8)이다. 현재 위치 알약의 크기가 사이트마다 갈리지 않는다 */
-.ui-sidebar .ui-tree__row { min-height: 36px; padding-block: 0; padding-inline: var(--space-8); }
+.ui-sidebar .ui-tree__row { min-height: 36px; padding-block: 0; padding-inline: var(--_item-pad); }
 .ui-sidebar__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-sidebar__item, .ui-sidebar__sublink { min-width: 0; }
 .ui-sidebar__count { flex: none; font: 500 var(--type-body-sm-size)/var(--type-body-sm-line) var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-3); }
@@ -3979,7 +3987,7 @@ body.ui-root > .ui-page-shell { flex: 1 1 auto; }
 /* 하위 링크: 글자만 있으면 블록으로 두어 길면 말줄임, 라벨·개수가 있으면 flex 로 라벨만 줄고 개수는 줄지 않는다 */
 .ui-sidebar__sublink { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 32px; }
 .ui-sidebar__sublink:has(> .ui-sidebar__label, > .ui-sidebar__count) { display: flex; }
-.ui-sidebar__sublink { height: 32px; padding-left: calc(var(--space-8) + var(--icon-md) + var(--space-10)); font-weight: 400; }
+.ui-sidebar__sublink { height: 32px; padding-left: calc(var(--_item-pad) + var(--icon-md) + var(--space-10)); font-weight: 400; }
 .ui-sidebar__item:focus-visible, .ui-sidebar__sublink:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
 /* ── skeleton.css ── */

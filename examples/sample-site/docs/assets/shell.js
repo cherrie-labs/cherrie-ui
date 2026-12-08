@@ -46,7 +46,7 @@
       return treeItem(pg, anchors.map(a => treeItem(a, [], false, here && a.anchor === hash)), here, here && !anchorOn);
     });
     return `<li role="treeitem" aria-expanded="${onPage}" aria-selected="false"><div class="ui-tree__row">${icon("caret-right").replace('class="ui-icon"', 'class="ui-icon ui-tree__caret"')}${icon(onPage ? "folder-open" : "folder", true).replace('class="ui-icon"', 'class="ui-icon ui-tree__folder"')}<span class="ui-tree__label">${esc(g.label)}</span></div><ul role="group"${onPage ? "" : " hidden"}>${rows.join("")}</ul></li>`;
-  }).join("")}</ul></div><div class="ui-sidebar__group"><ul class="ui-sidebar__list"><li><a class="ui-sidebar__item" href="../index.html">${icon("arrow-left")}<span class="ui-sidebar__label">샘플 모음</span></a></li></ul></div>`;
+  }).join("")}</ul></div><div class="ui-sidebar__group"><ul class="ui-sidebar__list"><li><a class="ui-sidebar__item" href="../system/samples.html">${icon("arrow-left")}<span class="ui-sidebar__label">샘플 모음</span></a></li></ul></div>`;
   }
 
   /* 항목을 고르면(클릭·Enter·Space) 그 쪽이나 절로 간다. 같은 쪽이면 주소의 #절 만 바꾼다. 서랍 안이면 닫는다. */
@@ -116,7 +116,7 @@
      쪽 머리는 본문을 불러온 뒤 생기므로, app.js 가 쪽 머리 맨 앞에 끼운다 */
   const me = S.PAGES.filter(p => p.page === page)[0];
   const sep = `<span class="ui-breadcrumb__sep" aria-hidden="true">${icon("caret-right")}</span>`;
-  const crumb = `<nav class="ui-breadcrumb" aria-label="경로"><ol class="ui-breadcrumb__list"><li class="ui-breadcrumb__item"><a class="ui-breadcrumb__link" href="../index.html">샘플 모음</a>${sep}</li><li class="ui-breadcrumb__item"><a class="ui-breadcrumb__link" href="index.html">잇다 문서</a>${sep}</li><li class="ui-breadcrumb__item"><span class="ui-breadcrumb__current" aria-current="page">${esc(me.title)}</span></li></ol></nav>`;
+  const crumb = `<nav class="ui-breadcrumb" aria-label="경로"><ol class="ui-breadcrumb__list"><li class="ui-breadcrumb__item"><a class="ui-breadcrumb__link" href="../system/samples.html">샘플 모음</a>${sep}</li><li class="ui-breadcrumb__item"><a class="ui-breadcrumb__link" href="index.html">잇다 문서</a>${sep}</li><li class="ui-breadcrumb__item"><span class="ui-breadcrumb__current" aria-current="page">${esc(me.title)}</span></li></ol></nav>`;
 
   window.DocsShell = { page, version, params, esc, icon, crumb };
 })();

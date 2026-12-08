@@ -1,5 +1,6 @@
 {
   "about": "랜딩 샘플(모아)의 캡처 상태 목록. 경로는 이 폴더 기준이다. form=submit·submit=1 상태는 가짜 요청이 900ms 뒤에 끝나므로 1초 넘게 기다린 뒤 찍는다.",
+  "site": {"icon": "globe-simple", "desc": "가게의 예약·대기 알림 서비스 소개. 첫 화면, 가격표, 자주 묻는 질문, 문의 폼, 단계형 가입이 있다.", "parts": ["TopNav", "SegmentedControl", "Accordion", "Stepper", "SelectableCard"]},
   "pages": [
     { "name": "landing-home", "path": "index.html", "note": "첫 화면의 대기 명단 모형부터 바닥글까지 긴 한 쪽" },
     { "name": "landing-pricing-year", "path": "index.html?billing=year#pricing", "note": "연간 요금, 추천 요금제 강조, 기능 비교 표" },

@@ -103,6 +103,10 @@
     .app-tpl__link { display: inline-flex; align-items: center; min-block-size: var(--control-h); }
   }
 
+  /* 샘플 쪽(samples.html): 카드는 템플릿 카드와 같은 모양이다. 사이트 설명의 첫 화면 그림은 본문 폭을 다 쓰되 읽는 폭(prose-max)의 1.5배에서 멈춘다 */
+  .app-sample__shot { max-inline-size: calc(var(--prose-max) * 1.5); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+  .app-sample__shot img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+
   /* 테마 쪽(themes.html): 화면이 1100px 이상이면 왼쪽 목록(side-width) · 오른쪽 견본 화면, 그보다 좁으면 목록 위 · 견본 아래.
      목록 칸 폭은 옆 칸 폭(side-width)의 1.25배다 — 카드 안 설명이 세 줄 안에 든다.
      넓을 때 목록 칸은 위 막대(--bar) 아래에 붙어, 견본을 끝까지 내려 봐도 옆에 남는다(칸이 화면보다 길면 칸 안에서 스크롤) */

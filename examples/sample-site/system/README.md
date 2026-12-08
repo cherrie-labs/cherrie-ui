@@ -1,6 +1,6 @@
 # 디자인 시스템
 
-Armatura 자체를 소개하는 사이트다. 지금은 개요·시작하기·원칙, 토큰 개요와 기초 쪽 아홉(색·글자·간격·모서리·그림자·움직임·아이콘·레이아웃·접근성), 컴포넌트 목록과 상세, 템플릿 목록과 상세, 견본 테마 비교, 패턴·문구·변경 기록·기여 쪽이 있고, 모든 쪽이 위 막대(구역 링크)·지금 구역의 왼쪽 탐색·이 쪽 목차·⌘K 검색·이전·다음이 있는 한 쪽 틀을 쓴다. 화면의 숫자·원칙·목록·안내 글은 저장소의 `README.md`·`USING.md`·`patterns.md`·`copy.md`·`CHANGELOG.md`·`SYNC.md`·`tokens.json`·`components/`와 샘플 사이트의 마크업에서 만들었고, 지어낸 데이터가 없다. 샘플 모음 포털(`../index.html`)에서 들어오고, 서버 없이 `index.html`을 파일로 연다.
+Armatura 자체를 소개하는 사이트다. 지금은 개요·시작하기·원칙, 토큰 개요와 기초 쪽 아홉(색·글자·간격·모서리·그림자·움직임·아이콘·레이아웃·접근성), 컴포넌트 목록과 상세, 템플릿 목록과 상세, 견본 테마 비교, 샘플 사이트 목록과 사이트 설명, 패턴·문구·변경 기록·기여 쪽이 있고, 모든 쪽이 위 막대(구역 링크)·지금 구역의 왼쪽 탐색·이 쪽 목차·⌘K 검색·이전·다음이 있는 한 쪽 틀을 쓴다. 화면의 숫자·원칙·목록·안내 글은 저장소의 `README.md`·`USING.md`·`patterns.md`·`copy.md`·`CHANGELOG.md`·`SYNC.md`·`tokens.json`·`components/`와 샘플 사이트의 마크업에서 만들었고, 지어낸 데이터가 없다. 샘플 묶음의 첫 쪽(`../index.html`)이 이 사이트 개요(`index.html`)로 넘기고, 서버 없이 파일로 연다. 샘플 사이트 목록은 샘플 쪽(`samples.html`)이다.
 
 디자인 시스템이나 샘플 사이트를 바꾸면 다음 명령을 다시 실행한다. `assets/data.js`가 새로 만들어진다.
 
@@ -28,6 +28,7 @@ python3 examples/sample-site/system/build.py
 | `components.html` 컴포넌트 | 분류별 썸네일 카드 격자(화면 견본은 템플릿 쪽에 따로 싣는다, 1200px에서 세 줄). 썸네일은 지금 보이는 테마의 판, 이름, README 첫 문단, 샘플에서 쓴 곳 수. 이름·설명 거르기, 분류 칩, 「샘플에서 아직 쓰지 않은 것만」, 결과 없음 상태 | TextField, Tag(필터 칩), Section, Grid, Card(compact), AspectRatio, EmptyState |
 | `component.html?name=<이름>` 상세 | 모든 부품이 같은 차례의 표준 절을 쓴다(아래 「컴포넌트 상세의 표준 절」). 원천이 없는 절은 그리지 않는다 | Breadcrumb, Heading, Tag, Example, DoDont, Table, Kbd, CodeBlock, CopyButton, List, Card, AspectRatio, Accordion, EmptyState, Grid, Icon |
 | `templates.html` 템플릿 | 화면 견본(`Template*`, 미리보기 1행 `group="Templates"`) 카드 격자. 분류 탭(전체 + 견본이 있는 분류, 고른 탭은 주소의 `?category=`), 카드마다 미리 찍은 큰 썸네일(1200px 화면에서 글자가 있는 576×360 창, 880×550, 늦게 불러오지 않는다)·이름(h2, 상세로)·README 첫 문장·분류·밀도·「README」·「크게 열기」(새 탭의 `preview.html`). 1440px 세 줄, 1200·700px 두 줄, 390px 한 줄. 덜 찬 마지막 줄은 가운데로 민다. 주소로 고른 탭이 넘치는 탭 목록 밖이면 목록만 넘겨 보이게 한다. 분류는 README 둘째 줄의 `<!-- template: category=<값> -->` 주석, 밀도는 미리보기 `<html>`의 `data-density`(없으면 보통)에서 읽는다. 공용 목록 파일이 없어 `Template*` 폴더를 더하고 `build.py`를 다시 돌리면 쪽에 나타난다 | Tabs, Badge(개수), Grid, Card, AspectRatio, Button, EmptyState |
+| `samples.html` 샘플 | 샘플 사이트 카드 격자(미리 찍은 첫 화면 썸네일 880×550, 늦게 불러오지 않는다 · 이름 · 분야 · 밀도 · 한 줄 설명 · 「설명」 · 「열기」)와 점검 순서. `?site=<폴더>`이면 그 사이트 설명: 경로, 「사이트 열기」·README, 첫 화면 그림, 무엇을 보나(주로 쓰는 부품은 상세 쪽 링크), 쪽 목록, 상태 목록(`capture.json`의 쿼리·앵커가 붙은 경로와 note). 없는 폴더 이름이면 경고 알림과 전체 카드 | Card, Grid, AspectRatio, Breadcrumb, List, Alert, EmptyState |
 | `themes.html` 테마 | 견본 테마(`themes/themes.json`) 비교. 왼쪽 칸 맨 위 「이 테마 CSS 복사」(파일 글 그대로, 기본 스타일은 꺼짐. 실패하면 아래 코드 상자를 펼쳐 글자를 선택하고 옆 글 「선택했습니다」, 낭독 「복사하지 못했습니다. 선택된 글자를 직접 복사해 주세요.」), 그 아래 목록 「기본 스타일과 견본 테마 3벌」(라디오 카드: 이름은 그 테마의 제목 글꼴, 한 줄 설명, 브랜드 열 단계 띠, 본문·제목 글꼴과 `radius-md`). 오른쪽 견본 화면 iframe(`theme-preview.html`, 견본 쪽 높이만큼 늘어난다)과 그 위 폭 고르기 「넓은 화면」(1,024px 배치를 칸 폭에 맞춰 줄여 보인다. 문서 쪽 600px 이상의 처음 값)·「휴대폰」(390px 배치 그대로 가운데). 고른 테마는 주소의 `?id=`, 견본 화면의 밝음·어두움은 위 막대를 따른다(다시 열지 않고 메시지로 바꾼다). 아래 「이 테마 CSS」(파일·대표색·글꼴·모서리·대비 쌍 수와 가장 여유가 적은 쌍, CSS 코드 블록)와 「쓰는 법」. 화면 1100px 이상은 목록 300 · 견본 나머지이고 목록 칸이 위 막대 아래에 붙어 견본을 내려 봐도 남는다. 그 아래는 위아래(목록 카드 두 칸). 600px 미만은 목록 카드 대신 테마 이름 Segmented 가 위 막대 아래에 붙는다 | SelectableCard, SegmentedControl, Button, MetadataList, CodeBlock, Section, EmptyState |
 | `theme-preview.html` 테마 견본 화면 | 테마 쪽 iframe 이 여는 한 쪽(탐색에 없다). `?id=<견본 테마>`로 `themes/<id>.css`를 `tokens.css` 뒤에 건다. 샘플 상점 「소담 공방」 데이터(`../commerce/assets/data/catalog.js`·`../store/assets/data/store-data.js`)로 그린 상점 머리 막대(분류 링크, 768px 미만은 메뉴 단추가 여는 서랍), 상품 카드 넷(900px 미만 두 칸 두 줄), 주문 폼과 상담 대화창(나란히 같은 높이, 768px 미만 위아래), 재고 표(상태 탭으로 거르기, 600px 미만 쌓기). 손님 화면 셋은 `data-preset="consumer"`, 재고 표는 프리셋 없이 둔다 | TopNav, Drawer, SidebarNav, Card(product), Badge, Button, TextField, SelectableCard, Progress, MetadataList, Checkbox, ChatPanel, Chat, Composer, Avatar, Tabs, Table |
 | `playground.html` 놀이터 | 왼쪽 HTML 편집 칸(textarea를 코드 블록 면 위에 겹치고, 밑의 pre가 highlight.js 문법 색으로 같은 글을 그린다)과 오른쪽 미리보기(iframe `srcdoc`, `sandbox`에 `allow-same-origin`이 없어 미리보기 스크립트는 이 사이트의 문서·저장소에 닿지 못한다. srcdoc 문서에서 던지는 `history.replaceState` 오류는 미리보기에만 끼운 스크립트가 삼킨다). 편집 칸은 HTML 문서 한 벌이고 `tokens.css` · `bundle.css` · `bundle.js`를 `<link>`·`<script>`로 부른다(srcdoc의 기준 주소가 이 쪽이라 상대 주소가 맞는다). 미리보기 테마(밝음·어두움)와 폭(1280·390, 무대가 640px 보다 좁으면 390으로 연다)은 미리보기에만 걸고(무대가 고른 폭보다 좁으면 그 폭 화면을 `transform: scale`로 줄이고 막대에 비율을 적는다), 밀도와 견본 테마(`themes/themes.json`이 있을 때만 보인다)는 코드의 `data-density`와 테마 `<link>`(tokens.css와 bundle.css 사이)를 고친다. 불러오기는 템플릿 전부와 부품 예시 묶음 전부다(「불러오기」를 눌러야 편집 중인 글을 덮는다). 고칠 때마다 주소의 `#c=`에 코드·테마·폭을 deflate-raw(`CompressionStream`)로 줄여 담고, 「주소 복사」가 그 주소를 복사한다(deflate-raw를 못 하면 `#t=`, 잘린 주소를 열면 경고 토스트, 8,000자를 넘는 주소는 내려받기를 권하는 경고 토스트). 「HTML 내려받기」는 상대 주소를 이 쪽 기준 절대 주소로 바꾼 파일이다. 주소의 `?template=<이름>` · `?component=<부품>&example=<묶음 이름>`으로 열면 그 코드를 불러오고, 없는 이름이면 경고 토스트와 기본 예시(Card 첫 예시)를 연다. 1440px에서 편집 칸 왼쪽 · 미리보기 오른쪽(2 : 3), 놀이터 폭 960px 미만은 위아래 | PageHeader, Button, SegmentedControl, Select, CodeBlock(면·문법 색), Toast |
@@ -48,7 +49,7 @@ python3 examples/sample-site/system/build.py
 | 테마 | 테마 | `themes.html`(견본 테마). 쪽이 하나라 왼쪽 탐색이 없다 |
 | 놀이터 | 놀이터 | `playground.html`(HTML 편집과 미리보기). 쪽이 하나라 왼쪽 탐색이 없다 |
 | 문서 | (묶음 이름 없음) | `patterns.html`(패턴), `content.html`(문구), `changelog.html`(변경 기록), `contributing.html`(기여). 원천에 이 넷을 묶는 이름이 없어 탐색에서 묶음 제목 없이 둔다 |
-| 샘플 | — | `../index.html`(샘플 모음). 이 사이트 밖의 쪽이라 구역 링크만 있다 |
+| 샘플 | 샘플 | `samples.html`(전체 목록: 사이트 카드·점검 순서), 사이트마다 `samples.html?site=<폴더>`(무엇을 보나·쪽·상태). 사이트 목록은 `samples.py`가 `../<폴더>/capture.json`과 `../README.md` 「사이트」 표에서 읽는다 |
 
 탐색의 이름은 쪽이 있으면 그 쪽 `<title>`의 「 — 」 앞 글자, 없으면 `NAV`의 이름이다. 「전체 목록」만 이름을 고정했다.
 
@@ -121,7 +122,7 @@ python3 examples/sample-site/system/build.py
   1. 컴포넌트마다 자기 표지를 정한다. `scripts/build_dist.py`의 색인(`src/css`가 정의하는 `ui-` 클래스, `src/js`의 `Armatura.register` 이름과 `Armatura.<api>` 정의)을 쓰되, 이름이 같은 자기 파일의 것만 고른다. 이름이 다른 것은 `OWN_FILES`(Checkbox → `check`, TextField → `field` 등)로 잇는다.
   2. 클래스는 블록 단위(`ui-btn`, `ui-tag-group`)로 센다. 블록의 정의가 가장 많이 든 파일이 자기 파일일 때만 자기 블록이다. 여러 부품이 함께 쓰는 막 `ui-overlay`는 세지 않는다.
   3. 사이트 쪽마다 HTML과 그 쪽이 불러오는 사이트 안 JS를 합쳐 글자로 훑는다. JS 문자열 속 클래스, `data-ui`, `setAttribute("data-ui", …)`, `Armatura.<api>` 호출이 걸린다.
-  4. 사이트 이름과 순서는 포털 `index.html`의 `SITES`를 따른다. `system`·`shared`는 뺀다.
+  4. 사이트 이름과 순서는 `examples/sample-site/README.md` 「사이트」 표를 따른다(`samples.py`의 `readme_rows`). `system`·`shared`는 뺀다.
   - 글자로 세므로 주석 속 이름도 걸린다. 수는 추정치다. 셀 자기 표지가 없는 컴포넌트(Typography)는 「셀 수 있는 클래스·행동이 없습니다」로 보인다.
 
 견본 색은 `data.js`의 값이 아니라 `tokens.css`의 CSS 변수로 칠한다. 그래서 `tokens.json`과 `tokens.css`가 어긋나면 표의 글자 값과 견본 색이 다르게 보인다.

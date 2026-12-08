@@ -64,6 +64,9 @@
       .replace(/\u0000(\d+)\u0000/g, (_, i) => `<code class="ui-code">${codes[i].includes(" ") ? codes[i].split(" ").map(p => `<span class="app-nw">${p}</span>`).join(" ") : codes[i]}</code>`);
   }
   function code(s) { return `<code class="ui-code">${esc(s)}</code>`; }
+  /* 「아홉 사이트」처럼 셀 때 쓰는 고유어 수(1~20). 그보다 크면 숫자 그대로 */
+  const NATIVE = ["", "한", "두", "세", "네", "다섯", "여섯", "일곱", "여덟", "아홉", "열", "열한", "열두", "열세", "열네", "열다섯", "열여섯", "열일곱", "열여덟", "열아홉", "스무"];
+  function countWord(n) { return NATIVE[n] || String(n); }
 
   function emptyState(o) {
     return `<section class="ui-empty${o.tone ? ` ui-empty--${o.tone}` : ""}${o.compact ? " ui-empty--compact" : ""}"${o.tone === "danger" ? ' role="alert"' : ""}><div class="ui-empty__mark"><i class="ui-icon" data-icon="${o.icon}"></i></div><h2 class="ui-empty__title">${esc(o.title)}</h2>${o.text ? `<p class="ui-empty__text">${esc(o.text)}</p>` : ""}${o.action ? `<div class="ui-empty__actions">${o.action}</div>` : ""}</section>`;
@@ -102,7 +105,12 @@
 
   /* ── 탐색 나무(data.js 의 nav). 아직 없는 쪽(exists: false)은 거른다 ── */
   const file = location.pathname.split("/").pop() || "index.html";
-  const currentKey = file === "component.html" ? `component:${params.get("name") || ""}` : (document.body.getAttribute("data-page") || file.replace(/\.html$/, ""));
+  /* 샘플 사이트 목록(build.py 의 samples.py): 샘플 쪽(samples.html?site=<폴더>)이 사이트 하나를 고르면 왼쪽 탐색의 그 사이트 줄이 지금 위치다 */
+  const SAMPLES = (D && D.samples) || [];
+  const pickedSample = file === "samples.html" ? SAMPLES.find(x => x.dir === params.get("site")) : null;
+  const currentKey = file === "component.html" ? `component:${params.get("name") || ""}`
+    : pickedSample ? `sample:${pickedSample.dir}`
+    : (document.body.getAttribute("data-page") || file.replace(/\.html$/, ""));
   function href(h) {
     if (!scenario || scenario === "default") return h;
     const i = h.indexOf("#");
@@ -110,6 +118,7 @@
     return `${base}${base.indexOf("?") >= 0 ? "&" : "?"}scenario=${encodeURIComponent(scenario)}${hash}`;
   }
   function componentHref(n) { return href(`component.html?name=${encodeURIComponent(n)}`); }
+  function sampleHref(dir) { return href(`samples.html?site=${encodeURIComponent(dir)}`); }
   const groupKo = {};
   if (D) D.componentGroups.forEach(g => { groupKo[g.id] = g.label; });
   /* 템플릿(화면 견본): 분류 탭·왼쪽 탐색 묶음의 차례는 build.py 의 TEMPLATE_CATEGORIES 다. 상세는 컴포넌트와 같은 component.html 이다 */
@@ -126,6 +135,7 @@
       g.items.filter(i => i.exists).forEach(i => out.push({ key: i.key, href: href(i.href), label: i.label, group: g.label }));
       if (g.components) D.components.forEach(c => out.push({ key: `component:${c.name}`, href: componentHref(c.name), label: c.name, group: `${g.label} · ${groupKo[c.group] || c.group}` }));
       if (g.templates) TEMPLATES.forEach(t => out.push({ key: `component:${t.name}`, href: componentHref(t.name), label: t.name, group: `${g.label} · ${catKo[t.category] || t.category}` }));
+      if (g.samples) SAMPLES.forEach(x => out.push({ key: `sample:${x.dir}`, href: sampleHref(x.dir), label: x.name, group: g.label }));
     });
     return out;
   }
@@ -134,6 +144,7 @@
   /* 왼쪽 탐색 항목 앞 아이콘(Phosphor). 쪽은 key, 컴포넌트 묶음은 묶음 id 로 고른다. 없는 항목은 아이콘 없이 둔다 */
   function icon(name) { return `<i class="ui-icon" data-icon="${name}"></i>`; }
   const NAV_ICON = {
+    "samples": icon("stack"),
     "index": icon("house"), "getting-started": icon("rocket-launch"), "principles": icon("compass"),
     "tokens": icon("brackets-curly"), "foundations-color": icon("palette"), "foundations-type": icon("text-aa"),
     "foundations-space": icon("ruler"), "foundations-radius": icon("bounding-box"), "foundations-shadow": icon("cards"),
@@ -161,6 +172,7 @@
     if (!D || !D.nav) return null;
     let gid = null;
     if (key.indexOf("component:") === 0) gid = TEMPLATES.some(t => `component:${t.name}` === key) ? "templates" : "components";
+    else if (key.indexOf("sample:") === 0) gid = "samples";
     else D.nav.groups.forEach(g => { if (g.items.some(i => i.key === key)) gid = g.id; });
     return SECTIONS.find(s => s.groups.indexOf(gid) >= 0) || null;
   }
@@ -169,7 +181,7 @@
   const SIDE_GROUPS = SECTION && D ? D.nav.groups.filter(g => SECTION.groups.indexOf(g.id) >= 0) : [];
   function sideCount() {
     return SIDE_GROUPS.reduce((n, g) => n + g.items.filter(i => i.exists).length
-      + (g.components ? D.components.length : 0) + (g.templates ? TEMPLATES.length : 0), 0);
+      + (g.components ? D.components.length : 0) + (g.templates ? TEMPLATES.length : 0) + (g.samples ? SAMPLES.length : 0), 0);
   }
   const HAS_SIDE = sideCount() > 1;
 
@@ -201,6 +213,8 @@
           items.push(fold(`${prefix}-tc-${tc.id}`, CATEGORY_ICON[tc.id], tc.label, list, !!(curTpl && curTpl.category === tc.id)));
         });
       }
+      /* 샘플: 「전체 목록」 뒤에 사이트마다 한 줄. 사이트 아이콘은 그 폴더 capture.json 의 site.icon 이다 */
+      if (g.samples && items.length) SAMPLES.forEach(x => items.push(`<li><a class="ui-sidebar__item" href="${esc(sampleHref(x.dir))}"${cur(`sample:${x.dir}`)}>${icon(x.icon)}<span class="ui-sidebar__label">${esc(x.name)}</span></a></li>`));
       if (!items.length) return "";
       /* 컴포넌트 묶음 위에는 이름 거르기 칸을 둔다(컴포넌트가 하나도 없으면 두지 않는다). 동작은 setupSideFilter */
       const filter = g.components && D.components.length ? `<div class="app-side-filter" data-comp-filter-box><div class="ui-input-wrap"><i class="ui-icon" data-icon="magnifying-glass"></i><input class="ui-input ui-input--sm" type="search" id="${prefix}-comp-filter" data-comp-filter placeholder="컴포넌트 거르기" aria-label="컴포넌트 이름 거르기" aria-describedby="${prefix}-comp-filter-status" autocomplete="off" spellcheck="false"></div><p class="ui-text ui-text--sm ui-text--subtle app-side-filter__empty" data-comp-filter-empty hidden></p><p class="ui-sr-only" id="${prefix}-comp-filter-status" role="status" data-comp-filter-status></p></div>` : "";
@@ -218,7 +232,7 @@
     }).join("");
   }
   /* 서랍 안 구역 링크: 사이드바 항목 모양. 지금 구역은 흰 알약이다 */
-  const SECTION_ICON = { docs: "file-text", components: "squares-four", templates: "sidebar-simple", themes: "swatches", playground: "play", samples: "arrow-left" };
+  const SECTION_ICON = { docs: "file-text", components: "squares-four", templates: "sidebar-simple", themes: "swatches", playground: "play", samples: "stack" };
   function sectionItems() {
     return `<div class="ui-sidebar__group"><p class="ui-sidebar__group-title">구역</p><ul class="ui-sidebar__list">${SECTIONS.map(sec => {
       const on = SECTION && SECTION.id === sec.id;
@@ -321,11 +335,11 @@
   }
 
   /* ── ⌘K 검색: 빈 검색어면 쪽 목록, 글자를 치면 쪽·컴포넌트·토큰·클래스에서 찾는다 ── */
-  const GROUPS = ["쪽", "컴포넌트", "템플릿", "토큰", "클래스"];
-  const LIMIT = { "쪽": 20, "컴포넌트": 20, "템플릿": 20, "토큰": 30, "클래스": 30 };
+  const GROUPS = ["쪽", "샘플", "컴포넌트", "템플릿", "토큰", "클래스"];
+  const LIMIT = { "쪽": 20, "샘플": 20, "컴포넌트": 20, "템플릿": 20, "토큰": 30, "클래스": 30 };
   const targets = {};
   function pageItems() {
-    return ORDER.filter(o => o.key.indexOf("component:") !== 0).map(o => ({ id: `p:${o.key}`, group: "쪽", name: o.label, hint: o.group, icon: "file-text", href: o.href }));
+    return ORDER.filter(o => o.key.indexOf("component:") !== 0 && o.key.indexOf("sample:") !== 0).map(o => ({ id: `p:${o.key}`, group: "쪽", name: o.label, hint: o.group, icon: "file-text", href: o.href }));
   }
   /* 검색 결과 보조 글은 글자 그대로 그린다(팔레트가 textContent 로 넣는다). README 에서 온 `코드` 표시는 백틱을 벗긴다 */
   const plain = t => String(t || "").replace(/`([^`]*)`/g, "$1");
@@ -333,6 +347,7 @@
     if (!D || !D.search) return pageItems();
     const s = D.search;
     return pageItems()
+      .concat(SAMPLES.map(x => ({ id: `s:${x.dir}`, group: "샘플", name: x.name, hint: `${x.kind} · ${x.desc}`, icon: x.icon, href: sampleHref(x.dir) })))
       .concat(s.components.map(c => ({ id: `c:${c.name}`, group: "컴포넌트", name: c.name, hint: plain(`${c.group} · ${c.hint}`), icon: "squares-four", href: componentHref(c.name) })))
       .concat((s.templates || []).map(t => ({ id: `tp:${t.name}`, group: "템플릿", name: t.name, hint: plain(`${t.category} · ${t.hint}`), icon: "sidebar-simple", href: componentHref(t.name) })))
       .concat(s.tokens.map(t => ({ id: `t:${t.name}`, group: "토큰", name: t.name, hint: plain(`${t.kind}${t.hint ? ` · ${t.hint}` : ""}`), icon: "palette", href: href(t.href) })))
@@ -579,13 +594,22 @@
     if (!t.thumb) return '<span class="ui-aspect__placeholder"><i class="ui-icon" data-icon="image"></i><span>미리보기 그림이 없다</span></span>';
     return `<img src="${THUMBS}${esc(t.name)}-${theme()}.jpg" data-thumb="${esc(t.name)}" alt="" loading="eager" decoding="async" width="880" height="550">`;
   }
+  /* 샘플 사이트 썸네일: tools/capture/sample-thumbs.mjs 가 찍은 880×550 그림(사이트 첫 화면 1200×750). 템플릿 썸네일처럼 늦게 불러오지 않는다 */
+  const SAMPLE_THUMBS = "assets/sample-thumbs/";
+  /* 카드는 880×550, 설명 화면(large)은 2040×1275 그림을 쓴다 — 설명 화면 그림 틀(약 1020px)에 카드 그림을 늘려 쓰면 흐리다 */
+  function sampleThumb(x, large) {
+    if (!x.thumb) return '<span class="ui-aspect__placeholder"><i class="ui-icon" data-icon="image"></i><span>미리보기 그림이 없다</span></span>';
+    const suffix = large ? "-large" : "", size = large ? 'width="2040" height="1275"' : 'width="880" height="550"';
+    return `<img src="${SAMPLE_THUMBS}${esc(x.dir)}-${theme()}${suffix}.jpg" data-sample-thumb="${esc(x.dir)}" data-sample-suffix="${suffix}" alt="" loading="eager" decoding="async" ${size}>`;
+  }
   document.addEventListener("docs:theme", () => {
     document.querySelectorAll("img[data-thumb]").forEach(img => { img.src = `${THUMBS}${img.getAttribute("data-thumb")}-${theme()}.jpg`; });
+    document.querySelectorAll("img[data-sample-thumb]").forEach(img => { img.src = `${SAMPLE_THUMBS}${img.getAttribute("data-sample-thumb")}-${theme()}${img.getAttribute("data-sample-suffix") || ""}.jpg`; });
   });
 
   window.SystemApp = {
-    theme, usageLine, thumb, templateThumb, scenario, params, esc, inline, meta, dotList, code, emptyState, boot, byName,
+    theme, usageLine, thumb, templateThumb, sampleThumb, countWord, scenario, params, esc, inline, meta, dotList, code, emptyState, boot, byName,
     setTheme,
-    frame: { refresh: refreshToc, order: () => ORDER.slice(), href, componentHref, section: () => SECTION }
+    frame: { refresh: refreshToc, order: () => ORDER.slice(), href, componentHref, sampleHref, section: () => SECTION }
   };
 })();

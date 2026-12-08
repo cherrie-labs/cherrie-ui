@@ -1,5 +1,6 @@
 {
   "about": "블로그 「느린 기록」의 캡처 상태 목록. path 는 이 폴더 기준이다. 상태는 주소의 질의 문자열로 연다(README 「주소로 여는 상태」).",
+  "site": {"icon": "article", "desc": "한 사람이 쓰는 개발·생활 글. 긴 본문, 목차, 코드, 댓글처럼 읽는 화면을 본다.", "parts": ["TopNav", "Prose", "CodeBlock", "Pagination", "Tag", "TextField"]},
   "pages": [
     {
       "name": "blog-index",
