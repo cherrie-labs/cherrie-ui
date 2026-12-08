@@ -11866,7 +11866,7 @@ window.SystemData = {
    },
    {
     "id": "guides",
-    "label": "",
+    "label": "가이드",
     "items": [
      {
       "key": "patterns",

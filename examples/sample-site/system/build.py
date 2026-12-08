@@ -302,9 +302,9 @@ NAV = [
     ("samples", "샘플", [
         ("samples", "samples.html", {"fixed": "전체 목록"}),
     ]),
-    # 묶음 이름이 원천에 없어 머리 없이 둔다. 탐색은 묶음 제목 없이 두 줄, 이전·다음은 쪽 이름만 적는다.
+    # 화면을 짤 때 되풀이해 찾는 해법(패턴)과 표준 문구(문구)
     # 저장소를 고치는 사람용 쪽(변경 기록 changelog.html · 고치는 법 contributing.html)은 두지 않는다. 옛 주소는 그 쪽 HTML(<meta name="armatura-moved">)이 개요로 넘긴다
-    ("guides", "", [
+    ("guides", "가이드", [
         ("patterns", "patterns.html", "패턴"),
         ("content", "content.html", "문구"),
     ]),
