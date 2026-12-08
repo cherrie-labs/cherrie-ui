@@ -20634,6 +20634,14 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
+             "text": "**「줄 맨 앞 아이콘」 판정이 칸 폭 단추를 빼게 함:** 담은 상자 폭을 다 쓰고 글자가 가운데인 단추(workspace 보드 칸 맨 아래 「17개 더 보기」)를 줄 맨 앞 글자로 보고 실패로 세던 것을 뺐다. 같은 폭이라도 글자가 왼쪽에 붙어 들어가 있으면 여전히 잡는다. `test-icon-start.mjs`에 양성·음성을 하나씩 더했다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
              "text": "**공용 부품 단독 결함 고침(2026-12-08):** TopNav 프로필 원을 `<a>`로 감싸도 글자가 기본 링크 파랑·밑줄을 받지 않는다(`ui-top-nav__avatar`에 `color: inherit; text-decoration: none`). CodeBlock은 `nohighlight`·`plain`을 「텍스트」로, 목록에 없는 언어는 첫 글자만 대문자(`rust` → Rust)로 보인다. Chat 시각(`ui-chat__time`)이 고정폭 대신 본문 글꼴 + `tabular-nums`다. CommandPalette 입력 아래 선이 포커스 때 2px 잉크 선으로 바뀌지 않는다. 켜진 채 꺼진 Switch는 트랙이 `border-strong` 회색이다. 강조 인용(`ui-blockquote--pull`)은 기호와 본문 시작선이 기본 인용과 같고 줄바꿈이 `pretty`다. AspectRatio 칸 바로 뒤 `figcaption`은 `space-8` 띄운다. Section·TemplateListDetail 미리보기의 구분선 위 간격과 표 잘림을 고쳤다. 디자인 시스템 문서의 글자 쪽 견본은 토큰 변수로 그려 휴대폰에서 좁은 폭 값으로 보이고, 랜딩 첫 화면의 차례 번호는 손으로 적은 32px 대신 `display` 단계다."
             }
            ]
@@ -21105,7 +21113,7 @@ window.SystemData = {
          ]
         }
        ],
-       "count": 69
+       "count": 70
       }
      ]
     },

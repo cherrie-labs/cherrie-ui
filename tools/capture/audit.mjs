@@ -289,7 +289,7 @@ export function audit() {
 // 보이는 시작선은 단추 가장자리가 아니라 아이콘(글자)의 왼쪽 끝이다. 그 끝이 줄의 시작선(단추를 감싼 상자들의 안쪽 왼쪽 끝 중 가장 안쪽)보다
 // 0.5px 넘게 들어가 있으면 잡는다. 고치는 법은 단추에 ui-flush-start(--_flush 만큼 음수 여백)다.
 // 거꾸로 더 당겨진 것도 잡는다: 아이콘이 시작선보다 0.5px 넘게 밖에 있거나(이미 맞은 단추에 음수 여백을 또 줌), 음수 여백을 받은 단추가 같은 줄의 앞 요소와 겹친다(줄 맨 앞이 아닌 단추에 ui-flush-start).
-// 빼는 경우: 가운데·오른쪽 정렬 줄(표의 동작 칸), margin-inline-start: auto 로 오른쪽 끝에 민 묶음, 같은 줄에서 아이콘 앞에 다른 글자·요소가 있음, 단추가 상자를 채우는 묶음(Toolbar·ToggleGroup·분할 선택·단추 묶음·쪽 넘김·달력 머리·예시 틀 조작 묶음),
+// 빼는 경우: 가운데·오른쪽 정렬 줄(표의 동작 칸), 담은 상자 폭을 다 쓰는 단추의 가운데 글자(보드 칸의 「더 보기」), margin-inline-start: auto 로 오른쪽 끝에 민 묶음, 같은 줄에서 아이콘 앞에 다른 글자·요소가 있음, 단추가 상자를 채우는 묶음(Toolbar·ToggleGroup·분할 선택·단추 묶음·쪽 넘김·달력 머리·예시 틀 조작 묶음),
 // 겹쳐 뜨는 층(메뉴·대화상자·말풍선 등)
 export function auditIconStart() {
   const TOL = .5, warnings = [];
@@ -310,6 +310,14 @@ export function auditIconStart() {
     return true;
   }
   const contentLeft = el => { const s = style(el); return rect(el).left + parseFloat(s.borderLeftWidth) + parseFloat(s.paddingLeft); };
+  function inkRight(b) {
+    const xs = [];
+    for (const svg of b.querySelectorAll('svg')) if (visible(svg)) xs.push(rect(svg).right);
+    const walker = document.createTreeWalker(b, NodeFilter.SHOW_TEXT, { acceptNode: n => n.textContent.trim() && !n.parentElement.closest('.ui-sr-only, .ui-badge') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+    const range = document.createRange();
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) { range.selectNodeContents(n); for (const q of range.getClientRects()) if (q.width > .5) xs.push(q.right); }
+    return xs.length ? Math.max(...xs) : null;
+  }
   function inkLeft(b) {
     const xs = [];
     for (const svg of b.querySelectorAll('svg')) if (visible(svg)) xs.push(rect(svg).left);
@@ -341,6 +349,11 @@ export function auditIconStart() {
     }
     const inset = ink - r.left;
     if (inset <= TOL) continue;
+    // 칸 폭으로 늘린 단추의 가운데 글자(보드 칸 맨 아래 「17개 더 보기」처럼 줄 폭을 다 쓰는 단추)는 줄 맨 앞 글자가 아니다.
+    // 단추가 담은 상자의 안쪽 폭을 다 쓰고(1px 안, 칸 폭으로 늘어남) 글자 좌우 빈 폭이 같으면(2px 안) 가운데 정렬 줄로 보고 뺀다
+    const inkR = inkRight(b), host = b.parentElement, hs = style(host);
+    const hostWidth = rect(host).width - parseFloat(hs.paddingLeft) - parseFloat(hs.paddingRight) - parseFloat(hs.borderLeftWidth) - parseFloat(hs.borderRightWidth);
+    if (inkR != null && Math.abs(inset - (r.right - inkR)) <= 2 && r.width >= hostWidth - 1 && r.width - (inkR - ink) > 48) continue;
     // 줄 상자: 가로로 놓인 칸(flex 가로 줄·inline·여러 열 grid의 칸)이면 그 부모로 올라간다. 세로로 쌓는 상자에서 멈춘다.
     // 올라가며 지난 상자들(말풍선 고정점·도구 줄)의 안쪽 왼쪽 끝 중 가장 안쪽이 줄의 시작선이다
     const across = el => { const s = style(el); return /^inline/.test(s.display) || (/flex/.test(s.display) && !/column/.test(s.flexDirection)) || (/grid/.test(s.display) && s.gridTemplateColumns.trim().split(/\s+/).length > 1); };
