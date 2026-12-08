@@ -14,7 +14,7 @@
   function wrap(head, intro, secs) { return `${head}${S.lead(intro)}${secs}`; }
 
   /* ── 시작하기: USING.md 전부. 「절차」의 소제목(1~5단계)까지 목차에 넣는다.
-     맨 위는 「AI 도구에 붙여 넣기」(안내문 CodeBlock 머리줄의 복사 단추)와 규칙 요약 파일(AGENTS.armatura.md 글 그대로)이다.
+     맨 위는 「AI 도구에 붙여 넣기」(안내문 CodeBlock 머리줄의 복사 단추), 「쓰는 부품만 불러오기」(부품을 골라 묶음 주소를 만드는 칸), 규칙 요약 파일(AGENTS.armatura.md 글 그대로)이다.
      USING.md 첫 절 앞의 글(원본 주소 · 브라우저 하한)은 그 뒤 절로 둔다. 규칙 요약 파일은 이 목록을 끝 절로 미뤄, 접힌 미리보기가 바로 아래 절과 같은 글을 되풀이하지 않는다.
      「내 코드가 규칙을 지키나」 끝에는 정적 검사 판정 표(제품 코드에서의 설명)를 붙인다 ── */
   function gettingStarted(data, view) {
@@ -33,7 +33,34 @@
     const secs = u.sections.filter(s => s !== paste).map(s => s.role === "check"
       ? S.section(s.id, s.title, `${S.blocks(s.blocks, { headings: true })}${checkTable}<p class="ui-text ui-text--sm ui-text--muted">${inline("판정 설명은 `scripts/check_spacing.py` 모듈 설명에서 옮겼다. 판정마다 지키는 규칙은 [간격과 밀도](foundations-space.html#s-check) 쪽에 있다.")}</p>`)
       : plainSec(s)).join("");
-    view.innerHTML = wrap(head, "", `${paste ? plainSec(paste) : ""}${rules}${origin}${secs}`);
+    view.innerHTML = wrap(head, "", `${paste ? plainSec(paste) : ""}${pick(data)}${rules}${origin}${secs}`);
+    bindPick(data, view);
+  }
+
+  /* ── 쓰는 부품만 불러오기: 부품·템플릿을 여럿 고르면 그 파일만 이은 묶음 주소 두 줄(parts-url.js). 고른 것은 MultiSelect 태그다 ── */
+  function pick(data) {
+    if (!window.ArmaturaParts || !data.parts) return "";
+    const have = data.parts.components;
+    const groups = data.componentGroups.map(g => ({ label: g.label, items: data.components.filter(c => c.group === g.id && have[c.name]).map(c => ({ value: c.name, label: c.name })) }))
+      .concat([{ label: "템플릿", items: (data.templates || []).filter(t => have[t.name]).map(t => ({ value: t.name, label: `${t.label} 템플릿` })) }])
+      .filter(g => g.items.length);
+    const options = groups.map(g => `<optgroup label="${esc(g.label)}">${g.items.map(o => `<option value="${esc(o.value)}">${esc(o.label)}</option>`).join("")}</optgroup>`).join("");
+    const body = `<div class="ui-field"><label class="ui-field__label" for="u-pick-input">쓸 부품</label>` +
+      `<div class="ui-multi-select" data-ui="multi-select" data-name="parts" data-max-visible="6"><div class="ui-multi-select__control"><div class="ui-multi-select__tags"><input class="ui-multi-select__input" id="u-pick-input" type="text" placeholder="부품·템플릿 이름으로 찾습니다" aria-describedby="u-pick-help"></div></div>` +
+      `<select class="ui-multi-select__source" hidden multiple>${options}</select></div>` +
+      `<p class="ui-field__help" id="u-pick-help">템플릿을 고르면 그 화면이 쓰는 부품이 모두 든다.</p></div>` +
+      `<div data-parts-out>${A.partsCode([], data)}</div>`;
+    return S.section("u-pick", "쓰는 부품만 불러오기", body, {
+      desc: inline("고른 부품이 쓰는 압축 파일만 jsDelivr가 차례대로 이어 보낸다. 부품이 쓰는 다른 부품과 아이콘도 함께 든다. 전체 파일(`armatura.min.css`·`armatura.min.js`)은 시험하거나 여러 부품을 넓게 쓸 때 부른다.")
+    });
+  }
+  function bindPick(data, view) {
+    const box = view.querySelector("#u-pick") && view.querySelector("[data-parts-out]");
+    if (!box) return;
+    view.addEventListener("ui-multi-select:change", e => {
+      if (!e.target.closest || !e.target.closest(".ui-section")?.querySelector("#u-pick")) return;
+      box.innerHTML = A.partsCode(e.detail.values, data);
+    });
   }
 
   /* ── 패턴: 절마다 글 + 이 절에 나오는 부품·화면 견본·샘플 화면 + 이 패턴을 「」로 부르는 부품 ── */

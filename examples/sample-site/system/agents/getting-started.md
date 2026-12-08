@@ -44,51 +44,40 @@ python3 scripts/brand.py "#e8590c"      # brand-50~900 생성 + tokens.css 다�
 ```
 대표색이 없으면 기본 스타일(검정 주 단추·체리 캔디 키 컬러)을 그대로 쓴다. 글꼴을 바꾸려면 `tokens.json`의 `type.families` 세 줄만 바꾸고 `python3 scripts/build_tokens.py`.
 
-#### 2. 필요한 만큼 고른다
-`dist/components.json`에 컴포넌트마다 필요한 CSS·JS·아이콘이 적혀 있다. 미리보기에서 `<!-- pv-demo -->`로 감싼 시연용 조작부(OverflowList의 너비 막대 등)는 의존에 넣지 않는다. 다른 부품 안에서만 꾸미는 규칙(`.ui-chat__actions .ui-btn`, `body.ui-root:has(> .ui-page, > .ui-page-shell)`)도 의존으로 세지 않는다. 쪽 틀(`ui-page`)을 쓰는 화면이면 `Page`를 함께 고른다.
+#### 2. 쓰는 부품만 받는다
+문서 사이트 부품 상세의 「이 부품만 불러오기」(템플릿은 「이 템플릿만 불러오기」)에 그 부품의 `<link>`·`<script>` 두 줄이 있다. 부품을 여럿 쓰면 시작하기 쪽 「쓰는 부품만 불러오기」 칸에서 함께 골라 한 묶음으로 받는다. 두 줄은 판을 고정한 jsDelivr 묶음 주소(`cdn.jsdelivr.net/combine/…`)다. 부품이 쓰는 토큰·CSS 원천 파일·스크립트·아이콘의 압축 파일(`dist/parts/`)만 jsDelivr가 차례대로 이어 보낸다. Button 하나면 받는 크기가 약 11KB(brotli)로, 전체 압축판 158KB의 7%다.
 
-```bash
-python3 scripts/build_dist.py --pick AppShell,DataTable,Dialog,FormLayout -o /tmp/armatura-kit
+부품마다 드는 파일은 `dist/parts.json`의 `components`(`dist/components.json`과 같다)에 있다. 미리보기에서 `<!-- pv-demo -->`로 감싼 시연용 조작부(OverflowList의 너비 막대 등)는 의존에 넣지 않는다. 다른 부품 안에서만 꾸미는 규칙(`.ui-chat__actions .ui-btn`, `body.ui-root:has(> .ui-page, > .ui-page-shell)`)도 의존으로 세지 않는다. 쪽 틀(`ui-page`)을 쓰는 화면이면 `Page`를 함께 고른다.
+
+**전체 파일:** 시험하거나 여러 부품을 넓게 쓸 때는 합본을 부른다. 압축판 `armatura.min.css`(토큰 포함)·`armatura.min.js`가 기본이고, 주석이 있는 원본은 `.min`을 뺀 이름이다. npm 꾸러미는 내지 않는다. 판은 `v0.1.<N>`이고, PR이 병합될 때마다 N이 하나씩 오른다. 판 목록과 판마다 바뀐 내용은 <https://github.com/yjun1806/armatura/releases>에 있다.
+
+```text
+https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.1.<N>/dist/armatura.min.css
+https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.1.<N>/dist/armatura.min.js
 ```
-고른 컴포넌트와 그 의존만 담은 `armatura.css`·`armatura.js`·`USED.md`가 나온다. 전부 필요하면 `python3 scripts/build_dist.py` 뒤 `dist/armatura.css`·`dist/armatura.js`를 쓴다.
 
-**공개 주소에서 받기:** 원본을 복제하지 않고 전부를 쓸 때는 판을 하나 골라 그 판의 합본 두 파일을 받는다. npm 꾸러미는 내지 않는다. 판은 `v0.1.<N>`이고, PR이 병합될 때마다 N이 하나씩 오른다. 판 목록과 판마다 바뀐 내용은 <https://github.com/yjun1806/armatura/releases>에 있다. 아래 명령은 가장 새 판을 `TAG`에 담고, 그 판의 릴리스 파일 두 개를 받는다. 다른 판에 고정하려면 `TAG=` 뒤에 그 판(`v0.1.12` 꼴)을 직접 넣는다.
+파일로 넣으려면 그 판의 릴리스 파일을 받는다. 아래 명령은 가장 새 판을 `TAG`에 담고 압축판 두 파일을 받는다. 다른 판에 고정하려면 `TAG=` 뒤에 그 판(`v0.1.12` 꼴)을 직접 넣는다. 묶음 주소도 `curl -fsSL '<주소>' -o armatura.css`처럼 받아 넣을 수 있다.
 
 ```bash
 TAG=$(git ls-remote --tags --refs --sort=-version:refname https://github.com/yjun1806/armatura.git 'v[0-9]*' | head -1 | sed 's#.*refs/tags/##')
 : "${TAG:?판 태그가 아직 없다}"
 mkdir -p vendor/armatura && cd vendor/armatura
-curl -fsSLO "https://github.com/yjun1806/armatura/releases/download/$TAG/armatura.css"
-curl -fsSLO "https://github.com/yjun1806/armatura/releases/download/$TAG/armatura.js"
+curl -fsSL -o armatura.css "https://github.com/yjun1806/armatura/releases/download/$TAG/armatura.min.css"
+curl -fsSL -o armatura.js "https://github.com/yjun1806/armatura/releases/download/$TAG/armatura.min.js"
 head -1 armatura.css   # /* Armatura @v0.1.<N> (<커밋>) — 릴리스 주소 */
 ```
 
 1. 받은 두 파일을 제품 저장소에 넣는다.
 2. 두 파일의 판 머리 줄(`/* Armatura @v0.1.<N> … */`)을 지우지 않는다. 다음에 따라잡을 때 이 판 뒤의 릴리스부터 읽는다.
-3. 제품 쪽 `<link>`·`<script>`는 넣은 파일을 부른다. 파일을 넣지 않고 부르려면 판을 고정한 jsDelivr 주소를 쓴다. 공개 Pages 주소는 제품 화면에서 부르지 않는다 — PR이 병합될 때마다 바뀐다.
-
-```text
-https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.1.<N>/dist/armatura.css
-https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.1.<N>/dist/armatura.js
-```
+3. 제품 쪽 `<link>`·`<script>`는 넣은 파일이나 판을 고정한 jsDelivr 주소를 부른다. 공개 Pages 주소(`https://yjun1806.github.io/armatura/dist/…`)는 PR이 병합될 때마다 바뀌므로 시험에만 쓴다.
 
 jsDelivr 주소는 그 태그의 저장소 파일을 그대로 내보내므로 판 머리 줄이 없다. 판 머리가 있는 파일은 릴리스 파일과 Pages 주소다.
 
-GitHub Pages는 지금 `main`의 두 파일을 아래 주소로 내보낸다. 시험에만 쓴다. 첫 줄 판 머리가 그 사본의 판과 커밋이다.
-
-```text
-https://yjun1806.github.io/armatura/dist/armatura.css
-https://yjun1806.github.io/armatura/dist/armatura.js
-```
-
-견본 테마는 `dist/` 밖, 저장소 맨 위 `themes/`에 있다. 아래 주소의 `<id>`에 테마 이름(`ink`·`forest`·`plum`)을 넣는다. 첫 줄이 판 고정 주소, 둘째 줄이 Pages 주소다.
+견본 테마는 `dist/` 밖, 저장소 맨 위 `themes/`에 있다. 아래 주소의 `<id>`에 테마 이름(`ink`·`forest`·`plum`)을 넣고, Armatura CSS 줄 뒤에 둔다.
 
 ```text
 https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.1.<N>/themes/<id>.css
-https://yjun1806.github.io/armatura/themes/<id>.css
 ```
-
-고른 컴포넌트만 담은 묶음(`--pick`)은 공개 주소에 없다. 원본을 복제해 위 `build_dist.py --pick` 명령으로 만든다.
 
 #### 3. 프로젝트에 넣는다
 | 프로젝트 | 넣는 법 |
@@ -149,7 +138,7 @@ python3 <원본을 받은 폴더>/scripts/check_spacing.py --root ./src --strict
 - 스크립트와 `.vue`·`.svelte`에서는 `style="…"` 문자열, `.style.padding =` 대입, 객체 속성(`style={{ padding: 16 }}`, `:style="{ padding: '13px' }"`, `const s = { gap: '24px' }`)을 읽는다. 따옴표 없는 숫자는 px로 본다. styled-components·emotion의 `styled.div`·`css` 뒤 템플릿 글자 안 CSS와 Svelte의 `style:padding="…"`도 읽는다.
 - 읽지 않는 꼴도 있다. 변수나 계산으로 만든 값(`padding: base * 2`), Tailwind 같은 유틸리티 클래스(`p-4`), 실행할 때 만드는 스타일은 세지 않는다. 경고가 0이어도 이런 자리는 직접 본다.
 - 보지 않는 폴더는 `node_modules`·`vendor`·`dist`·`build`·`.git`·`.next`·`.nuxt`·`.svelte-kit`이다. `lib`(`src/lib`)는 화면 코드라 본다.
-- 복사해 온 Armatura 파일은 보지 않는다. 이름이 `armatura.css`·`armatura.js`이거나, 첫 세 줄에 원본 머리(`/* Armatura @v0.1.<N> …`, 예전 꼴 `/* Armatura @<sha> */`, `/* Armatura — …`, `/* @ds-bundle`)가 있거나, CSS가 `@layer armatura {` 블록을 여는 파일이다. 그래서 `tokens.css`·`bundle.css`를 따로 복사했거나 `armatura.min.css`처럼 이름을 바꿔도 빠진다.
+- 복사해 온 Armatura 파일은 보지 않는다. 이름이 `armatura.css`·`armatura.js`이거나, 첫 세 줄에 원본 머리(`/* Armatura @v0.1.<N> …`, 예전 꼴 `/* Armatura @<sha> */`, `/* Armatura — …`, `/* @ds-bundle`)가 있거나, 묶음 주소로 받아 jsDelivr 머리(`Combined by jsDelivr.`)에 이 저장소 파일이 적혔거나, CSS가 `@layer armatura {` 블록을 여는 파일이다. 그래서 `tokens.css`·`bundle.css`를 따로 복사했거나 `armatura.min.css`처럼 이름을 바꿔도 빠진다.
 - 판정은 일곱이다(밀도 속성·원시 간격·역할 건너뛰기·숫자 변형·역할 토큰 덮기·작은 변형·옛 쪽 여백). 다른 폴더를 볼 때는 모두 경고이고, `--strict`를 붙이지 않으면 종료 코드는 0이다.
 - 밀도는 `--density compact`처럼 준다. 주지 않으면 검사가 `--root`에서 위로 올라가며 `index.html`·`public/index.html`·`src/app.html`·`app.html`의 `<html data-density>`를 찾는다. `package.json`이나 `.git`이 있는 폴더에서 멈춘다. 못 찾으면 출력 첫 줄에 「밀도: 모른다」를 알리고 「작은 변형」을 세지 않는다.
 - 이 검사는 글자만 읽는다. 브라우저로 띄운 화면은 재지 않으므로, 화면은 두 테마와 390px 폭에서 직접 열어 본다.
@@ -158,8 +147,8 @@ python3 <원본을 받은 폴더>/scripts/check_spacing.py --root ./src --strict
 
 아티팩트 페이지는 외부 파일을 불러올 수 없어서(허용된 CDN·Google Fonts만) Armatura를 **인라인으로** 넣는다.
 
-1. 위 2단계로 쓰는 컴포넌트만 고른 최소 묶음을 만든다. 크기를 줄이기 위해서다.
-2. 페이지 맨 위 `<style>`에 `armatura.css`를 통째로, 맨 아래 `<script>`에 `armatura.js`를 통째로 넣는다. 제품 스타일은 그 뒤 `<style>`에 `@layer product`로.
+1. 위 2단계의 묶음 주소 두 줄을 `curl -fsSL '<주소>'`로 받는다. 쓰는 부품만 담아 크기가 작다. 아티팩트에서는 jsDelivr의 GitHub 경로를 불러올 수 없어 주소를 그대로 걸지 않는다.
+2. 페이지 맨 위 `<style>`에 받은 CSS를 통째로, 맨 아래 `<script>`에 받은 스크립트를 통째로 넣는다. 제품 스타일은 그 뒤 `<style>`에 `@layer product`로.
    견본 테마(`themes/<id>.css`)를 쓰면 `armatura.css` 뒤에 별도 `<style>`로 넣고, 테마의 `@import` 줄을 그 `<style>` 맨 위에 둔다(`themes/README.md` 「쓰는 법」).
 3. `body`에 `class="ui-root"`. `data-theme`은 달지 않는다 — 속성이 없으면 시스템 설정(밝음·어두움)을 따르게 짜여 있어 아티팩트 규칙과 맞는다. `body` 바탕은 `var(--bg)`가 이미 칠한다.
 4. 글꼴은 위 두 링크(Pretendard npm 경로, IBM Plex Mono Google Fonts)다. 외부 라이브러리가 필요하면(마크다운·코드 색·머메이드) 각 컴포넌트 README에 적힌 고정 버전 CDN 주소를 쓴다.

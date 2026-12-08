@@ -62,6 +62,8 @@ ARMATURA_COPIES = {"armatura.css", "armatura.js"}
 # bundle.js·dist/armatura.js 「/* @ds-bundle」)와 USING 이 적으라는 「/* Armatura @<sha> */」
 ARMATURA_MARK = re.compile(r"^\s*/\*\s*(?:Armatura\s*(?:@|—)|@ds-bundle)")
 ARMATURA_LAYER = re.compile(r"@layer\s+armatura\s*\{")
+# jsDelivr 묶음 주소(combine)로 받은 파일. jsDelivr 가 맨 위에 「Combined by jsDelivr.」와 원래 파일 목록을 단다
+JSDELIVR_MARK = re.compile(r"Combined by jsDelivr\.[\s\S]{0,300}?/gh/yjun1806/armatura@")
 DENSITY_FILES = ("index.html", "public/index.html", "src/app.html", "app.html")
 CSS_LIKE = (".css", ".scss")
 MARKUP_LIKE = (".html", ".vue", ".svelte")
@@ -206,11 +208,13 @@ def site_files(folder: Path, recursive: bool = True, product: bool = False):
 
 
 def armatura_copy(path: Path) -> bool:
-    """복사해 온 Armatura 파일인가. 이름(armatura.css·armatura.js), 첫 세 줄의 원본 머리, CSS 의 @layer armatura { 블록 중 하나"""
+    """복사해 온 Armatura 파일인가. 이름(armatura.css·armatura.js), 첫 세 줄의 원본 머리, jsDelivr 묶음 머리, CSS 의 @layer armatura { 블록 중 하나"""
     if path.name in ARMATURA_COPIES:
         return True
     text = path.read_text(encoding="utf-8", errors="replace")
     if any(ARMATURA_MARK.match(line) for line in text.split("\n", 3)[:3]):
+        return True
+    if JSDELIVR_MARK.search(text[:600]):
         return True
     return path.suffix in CSS_LIKE and bool(ARMATURA_LAYER.search(text))
 

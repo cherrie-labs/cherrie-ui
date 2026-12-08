@@ -21,6 +21,10 @@
 
 - **공개 사이트에서 개발 기록과 할 일 메모 빼기(2026-12-09):** 개발용 이름 없이 서술한 글도 걸러 낸다. `Page` 「한쪽 빈 상자」의 캡처 판정 설명과 고친 자리 표는 `### 캡처 판정`·`### 고친 기록` 절로 옮겨 상세 쪽에서 빠지고(`public_scope.py` `DEV_SECTIONS`), 가져다 쓰는 사람이 지킬 예외(글·폼·390px)와 감긴 마지막 줄 규칙만 남았다. 그림자 쪽 사진 「현재 상태」 메모는 기초 쪽에 싣지 않는다. 샘플 설명 여섯 곳의 「`shared/images.js`가 생기면 …」은 파일이 이미 있어 지금 모습(`people`이 비어 글자 아바타)으로 고쳐 적었다. `Icon`에 「묶음에 없는 아이콘」(Phosphor SVG를 `ui-icon`으로 넣는 법) 절을 더했다. 공개 HTML의 표지 주석에서 「build.py가 쪽마다 다시 쓴다」를 뺐다. `tools/capture/test-public-scope.mjs`가 고친 기록·할 일 메모·`data-audit-` 속성(예시 코드와 놀이터 데이터)과 시작하기의 이름 규칙 충돌을 함께 본다.
 
+### 새로 생긴 것
+
+- **쓰는 부품만 불러오기:** 압축판 `dist/armatura.min.css`(516KB → 324KB, brotli 90KB → 41KB)·`armatura.min.js`(750KB → 459KB, brotli 161KB → 117KB)와 원천 파일·아이콘마다 하나인 부품별 압축 파일 `dist/parts/`를 더했다. 부품 상세 「이 부품만 불러오기」와 시작하기 쪽 「쓰는 부품만 불러오기」가 고른 부품의 파일만 차례대로 이은 jsDelivr 묶음 주소(`https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.1.<N>/dist/parts/…`) 두 줄을 만든다. Button 하나면 brotli 약 11KB로 전체 압축판의 7%다. 짝 문서 「불러올 파일」 첫 코드도 그 부품의 묶음 주소다. 릴리스에는 압축판 두 파일도 첨부한다(`dist/README.md`).
+
 ## 2026-12-08
 
 ### 복사해 간 제품이 고칠 것

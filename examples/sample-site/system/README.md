@@ -16,7 +16,7 @@ python3 examples/sample-site/system/build.py
 | --- | --- | --- |
 | `index.html` 개요 | Armatura가 무엇인지와 지금 개수, 원칙 세 절의 요약(원칙 쪽으로 가는 행), 쓰는 법 네 단계, 샘플 모음으로 가는 단추 | Heading, List, CodeBlock, Section(구분선), Button |
 | `principles.html` 원칙 | `docs/principles.md`의 「내용 원칙」「조립 원칙」「사람이 짠 화면처럼」(위계와 강조·묶음과 배치·장식과 기호·내용·취향) 전문 | Heading, Section(구분선), Link, Text |
-| `getting-started.html` 시작하기 | `USING.md` 전부(먼저 읽을 것·절차 1~5단계·아티팩트에서·하지 말 것). 코드 블록마다 머리줄 복사. 글 속 `patterns.md`·`copy.md`와 부품 이름은 이 사이트의 쪽으로 잇는다 | Heading, Section, Markdown(Prose), CodeBlock, Table, Link |
+| `getting-started.html` 시작하기 | `USING.md` 전부(먼저 읽을 것·절차 1~5단계·아티팩트에서·하지 말 것). 코드 블록마다 머리줄 복사. 글 속 `patterns.md`·`copy.md`와 부품 이름은 이 사이트의 쪽으로 잇는다. 「AI 도구에 붙여 넣기」 다음 절 「쓰는 부품만 불러오기」(`#u-pick`): 부품과 템플릿(분류별 묶음)을 여럿 고르는 `MultiSelect`, 받는 크기 한 줄, 고른 것만 이은 묶음 주소 `<link>`·`<script>` 줄(`CodeBlock`, 200px 넘으면 펼치기). 고를 때마다 다시 그린다(`ui-multi-select:change`) | Heading, Section, Markdown(Prose), CodeBlock, Table, Link, MultiSelect, Field |
 | `tokens.html` 토큰 | 기초 쪽 아홉으로 가는 카드(묶음별 개수, 원천 첫 문단). 토큰이 한 쪽이던 때의 주소(`#s-color`·`#s-size`·`#token-<이름>`)는 그 값이 옮겨 간 기초 쪽으로 보낸다 | Card(interactive), Grid |
 | `foundations-color.html` 색 | 쓰임별 표(밝음·어두움 값을 한 칸에, 대비가 가장 낮은 쌍), 원시 팔레트. 쓰임별 표 뒤에 `docs/foundations/color.md` 「색 — 두 층」「상태 색」의 그 묶음 규칙(600px 미만 본문 폭에서 접힘) | Table, CopyButton, Accordion |
 | `foundations-type.html` 글자 | 글꼴, 묶음별 글자 스타일(그 묶음 규칙과 함께), 좁은 화면의 글자, 줄 길이와 줄바꿈, CSS 변수와 클래스 | Table, CopyButton |
@@ -115,6 +115,7 @@ python3 examples/sample-site/system/build.py
 | 5 | 해야 할 것과 하지 말 것 | 같은 이름의 절. `DoDont` 두 칸. 칸마다 README 절 끝의 `html` 코드 블록을 그림 칸(`__example`)에 그린다. 목록·첫 그림 밖 글(문단, 둘째 예시 코드)은 두 칸 아래에 둔다. 목록 없이 문단만 있는 README(`List`·`TreeList` …)는 「해야 할 것」「하지 말 것」 두 절에 문단으로 둔다 |
 | 6 | 접근성과 키보드 | 「행동」·「접근성」 문장 가운데 키 이름(Tab·Enter·Space·Esc·방향키·Home·End·Shift+↑ 등)이 든 조각으로 만든 `Kbd` 표. 「키보드:」 문장은 쉼표마다 한 행이다. 좁은 폭 절은 이름 있는 키(Esc·Enter 등)가 든 문장만 쓰고 「캡처에서 볼 것」 메모는 뺀다. 앞뒤가 띄어 쓰인 「→」(「15px → 17px」)는 흐름 표시로 보고, 「화살표」는 같은 조각에 키·방향·누르기·옮기기가 있을 때만 키로 센다. 「행동」의 접근성 항목(aria·포커스·낭독 등). 그 아래 「색 대비」 표: 이 부품 몫 CSS 규칙이 읽는 색 토큰(`component_doc.py`의 `rule_tokens`. 주어 클래스가 다른 부품 블록인 규칙은 그 부품 몫이라 tooltip.css 의 `.ui-kbd`는 Kbd 표에 든다)끼리의 조합 가운데 `check_contrast.py`의 `pairs()`에 있는 것. 두 색이 실제로 한 자리에서 겹치는지는 보지 않는다. 바탕 짝이 부품 규칙에 하나도 없는 글자·선 토큰은 쪽 바탕(`bg`·`surface`) 위에서 잰 행(「쪽 바탕」)이다. 값은 `build.py`가 같은 계산식으로 기본 프리셋 두 테마에서 잰 것, 기준과 WCAG 항목(4.5:1 → 1.4.3, 3:1 → 1.4.11). 테마 칸 이름은 열 머리에만 있고(쌓인 표에서는 칸 위 `data-label`), 칸 안 묶음은 줄바꿈되어 표가 본문 폭(1200px에서 606px)을 넘지 않는다. 수치는 고정 폭(7ch)이라 배지 시작선이 행마다 같다. 16쌍을 넘으면 접힌 `Accordion`이다. 표가 없는 컴포넌트는 까닭(자기 CSS 파일 없음 · 색 토큰 없음 · 읽는 색 토큰이 짝에 없음)을 한 줄로 적는다 |
 | 7 | 휴대폰 모양 | 폭 390으로 연 `Example`, 「좁은 폭」·「좁은 폭·손가락 화면」·「좁은 폭과 넘침」·「반응형」 |
+| 7-1 | 이 부품만 불러오기(템플릿은 「이 템플릿만 불러오기」) | `dist/parts.json`(data.js 의 `parts`). 받는 크기 한 줄(파일마다 잰 brotli 합, 전체 압축판 대비 %)과 이 부품 묶음 주소 `<link>`·`<script>` 두 줄(`CodeBlock`). 판은 배포 때 `app.js`에 찍힌 태그이고, 판이 없는 사본(로컬·`file://`)은 Pages 전체 압축판 주소를 보이고 그 사실을 크기 줄에 적는다. 주소 규칙은 `assets/parts-url.js`(= `scripts/parts.py`, `tools/capture/test-parts.mjs`가 두 구현을 견준다). 그리기는 `app.js`의 `partsCode` |
 | 8 | 코드 | 「마크업」의 코드 블록(`CodeBlock`, 복사), 나머지 문장, 「소비자가 주는 것」 |
 | 9 | 클래스·속성·이벤트·토큰 | 자기 파일(`usage.py`의 `own_stems`)의 `src/css`·`src/js`. 클래스는 자기 블록만, 속성은 `data-`·`aria-`, 이벤트는 `ui-x:y` 문자열, 명령형은 README 「명령형:」 줄, 토큰은 `var(--…)` 가운데 `tokens.json`에 있는 것. 설명 칸은 그 이름을 `코드`로 처음 부르는 README 문장이다. 그런 문장이 없는 이름은 표에 넣지 않고 표 아래에 이름만 모은다. 이름마다 `CopyButton` |
 | 10 | 관련 부품 | README 글(코드 블록 밖)에 나오는 다른 부품 이름, 처음 나온 차례. 썸네일 카드 |
@@ -130,6 +131,7 @@ python3 examples/sample-site/system/build.py
 - 원칙: `docs/principles.md`의 `## 내용 원칙`·`## 조립 원칙`·`## 사람이 짠 화면처럼` 절. 한 줄 전체가 `**굵게**`인 줄을 묶음 제목으로, `- `로 시작하는 줄을 규칙으로 읽는다.
 - 색: `tokens.json`의 `color.tokens`. 별칭은 `scripts/tokens_lib.py`의 `resolve`로 끝까지 따라간다. 대비는 `scripts/check_contrast.py`의 `pairs()`가 정한 쌍을 같은 계산식으로 잰다. 표에는 가장 낮은 값을 보인다. 바탕 토큰에는 그 위 `text*` 글자의 값을 보이고, 검사 쌍에 없는 토큰은 「검사 안 함」이다.
 - 컴포넌트: `components/<이름>/preview.html` 첫 줄의 `group`·`height`, 같은 폴더 `README.md` 첫 문단. 분류 이름과 순서는 `scripts/build_catalog.py`를 쓴다.
+- 묶음 주소: `dist/parts.json`(`scripts/build_dist.py`가 만든다)을 그대로 `data.js`의 `parts`에 둔다(약 68KB). 부품 상세 「이 부품만 불러오기」와 시작하기 「쓰는 부품만 불러오기」가 `assets/parts-url.js`로 읽는다.
 - 컴포넌트 상세의 표준 절: `component_doc.py`가 `assets/component-docs.js`(`window.SystemComponentDocs`, 약 1MB)로 따로 쓴다. `component.html`만 이 파일을 읽는다.
 - 놀이터(`playground.py`): `assets/playground-data.js`(`window.PlaygroundData`, 약 0.7MB)에 템플릿 문서·부품 예시 묶음 코드·견본 테마 목록(`themes/themes.json`이 있고 `themes/<id>.css`가 있는 것)을 따로 쓴다. `playground.html`만 이 파일을 읽는다. 미리보기에 글로 넣을 파일(`tokens.css`·`bundle.css`·`bundle.js`·견본 테마·템플릿과 예시가 부르는 파일)은 `assets/playground-assets.js`(`window.PlaygroundAssets`, 약 1.3MB)에 따로 쓰고, 이것도 `playground.html`만 읽는다.
 - 탐색(`nav`): `build.py`의 `NAV` 표. 쪽 파일이 있는지(`exists`)와 그 쪽 `<title>`을 읽는다.

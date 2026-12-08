@@ -9,7 +9,7 @@ VERSION 을 0.2 로 바꾸면 v0.2.* 태그가 아직 없으므로 N 은 0부터
 
   python3 scripts/versioning.py next [--sha <커밋>]       # tag=v0.1.N 과 existing=true|false 를 찍는다
   python3 scripts/versioning.py stamp <사본 폴더> <태그> <커밋>   # 사본의 자리표시를 판으로 바꾼다(Pages 사본)
-  python3 scripts/versioning.py stamp-dist <폴더> <태그> <커밋>  # <폴더>/dist/ 두 파일에만 판 머리(릴리스 첨부 파일)
+  python3 scripts/versioning.py stamp-dist <폴더> <태그> <커밋>  # <폴더>/dist/ 네 파일(원본·압축판)에만 판 머리(릴리스 첨부 파일)
 """
 import argparse
 import re
@@ -105,9 +105,16 @@ def check_args(tag: str, sha: str):
 
 
 def stamp_dist(site: Path, tag: str, sha: str) -> int:
-    """배포본 두 파일(dist/armatura.css·armatura.js)에 판 머리를 단다. 릴리스 첨부 파일과 Pages 사본이 같이 쓴다.
-    CSS 는 첫 줄, JS 는 @ds-bundle 머리(build_bundle.py 가 첫 줄에 둔다) 다음 줄이다"""
+    """배포본 네 파일(dist/armatura.css·armatura.js와 압축판 armatura.min.css·armatura.min.js)에 판 머리를 단다.
+    릴리스 첨부 파일과 Pages 사본이 같이 쓴다. CSS 와 압축판은 첫 줄, JS 는 @ds-bundle 머리(build_bundle.py 가 첫 줄에 둔다) 다음 줄이다.
+    부품별 파일(dist/parts/)에는 달지 않는다 — jsDelivr 가 태그의 저장소 파일을 그대로 내보내고, 묶음 머리에 판을 적는다"""
     check_args(tag, sha)
+    for name in ("armatura.min.css", "armatura.min.js"):
+        f = site / "dist" / name
+        text = f.read_text(encoding="utf-8")
+        if text.startswith("/* Armatura @"):
+            raise VersionError(f"{f}: 판 머리가 이미 있다(두 번 찍었다)")
+        f.write_text(css_head(tag, sha) + text, encoding="utf-8")
     css = site / "dist/armatura.css"
     text = css.read_text(encoding="utf-8")
     if text.startswith("/* Armatura @"):
@@ -118,7 +125,7 @@ def stamp_dist(site: Path, tag: str, sha: str) -> int:
     if not first.startswith("/* @ds-bundle"):
         raise VersionError(f"{js}: 첫 줄이 @ds-bundle 머리가 아니다")
     js.write_text(first + "\n" + css_head(tag, sha) + rest, encoding="utf-8")
-    return 2
+    return 4
 
 
 def stamp(site: Path, tag: str, sha: str) -> dict:
@@ -146,7 +153,7 @@ def main(argv=None):
     n = sub.add_parser("next", help="이 커밋의 판 태그를 셈한다")
     n.add_argument("--sha", default="HEAD")
     n.add_argument("--root", default=str(ROOT))
-    for name, help_ in (("stamp", "사본 폴더(사이트 전체)에 판을 찍는다"), ("stamp-dist", "사본 폴더의 dist/ 두 파일에만 판 머리를 단다")):
+    for name, help_ in (("stamp", "사본 폴더(사이트 전체)에 판을 찍는다"), ("stamp-dist", "사본 폴더의 dist/ 네 파일(원본·압축판)에만 판 머리를 단다")):
         s = sub.add_parser(name, help=help_)
         s.add_argument("site")
         s.add_argument("tag")

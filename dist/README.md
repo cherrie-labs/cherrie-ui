@@ -1,0 +1,57 @@
+# dist
+
+가져다 쓰는 파일이다. 쓰는 부품만 받으면 Button 하나는 받는 크기가 10KB 안팎(brotli)이고, 전체 압축판은 158KB다. 이 폴더의 파일은 모두 빌드가 만든다. 손으로 고치지 않는다.
+
+| 파일 | 무엇 |
+| --- | --- |
+| `parts/` | 부품별 압축 파일. `tokens.min.css`, `css/<원천>.min.css`(원천 `src/css` 파일마다, `@layer armatura` 블록), `js/<원천>.min.js`(`src/js` 파일마다), `icons/<이름>.min.js`(아이콘마다 세 굵기) |
+| `parts.json` | 묶음 주소를 만드는 자료. 파일 차례(`order`), 늘 드는 파일(`always`), 파일마다 brotli 크기(`size`), 부품마다 쓰는 파일(`components`) |
+| `armatura.min.css`·`armatura.min.js` | 전체 압축판. 주석과 빈칸을 걷어 낸 합본이다 |
+| `armatura.css`·`armatura.js` | 전체 원본. 주석이 있는 합본이다 |
+| `components.json` | 부품마다 쓰는 CSS 원천·스크립트·아이콘 |
+| `AGENTS.armatura.md` | 제품 루트에 복사해 두는 규칙 요약 |
+
+## 묶음 주소
+
+부품 상세 쪽의 「이 부품만 불러오기」와 시작하기 쪽의 「쓰는 부품만 불러오기」가 jsDelivr 묶음 주소를 만든다. 고른 부품이 쓰는 `parts/` 파일을 차례대로 쉼표로 이은 주소 하나를 jsDelivr가 한 파일로 이어 보낸다.
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.1.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/00-base.min.css,…,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/zz-reduced-motion.min.css">
+<script src="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.1.<N>/dist/parts/js/00-core.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/plus.min.js,…,gh/yjun1806/armatura@v0.1.<N>/dist/parts/js/01-icons.min.js"></script>
+```
+
+차례는 셋을 지킨다.
+
+1. CSS는 `tokens.min.css`가 맨 앞이고, 나머지는 원천 파일 이름 차례다. 합본과 같은 차례라 캐스케이드가 같다. `00-base`·`icon`·`zz-reduced-motion`은 늘 든다.
+2. JS는 `js/00-core.min.js`, 아이콘 자료 `icons/…`, 아이콘 실행 `js/01-icons.min.js`, 나머지 `js/…` 순이다. 아이콘 자료가 실행 파일보다 먼저 와야 `defer`로 불러도 아이콘이 빠지지 않는다.
+3. 한 주소가 8,000자를 넘으면 차례를 지킨 채 다음 주소로 나눈다. jsDelivr는 8,192자 안팎에서 414를 돌려준다. CSS와 JS를 한 주소에 섞으면 400이다(2026-12-08 확인).
+
+판이 없는 문서 사이트(로컬 사본)는 묶음 주소 대신 Pages의 전체 압축판 주소를 보인다. 같은 규칙을 파이썬(`scripts/parts.py`)과 문서 사이트(`examples/sample-site/system/assets/parts-url.js`)가 함께 쓴다.
+
+## 크기
+
+2026-12-08 `main` 기준이다. gzip은 9, brotli는 품질 11로 잰 바이트다. jsDelivr가 실제로 보내는 압축은 이 값과 조금 다를 수 있다.
+
+| 파일 | 원본 | 압축판 | 줄어든 비율 |
+| --- | --- | --- | --- |
+| CSS | 515.8KB | 323.8KB | 37% |
+| CSS gzip | 120.4KB | 52.2KB | 57% |
+| CSS brotli | 89.7KB | 40.9KB | 54% |
+| JS | 750.4KB | 459.3KB | 39% |
+| JS gzip | 209.1KB | 141.9KB | 32% |
+| JS brotli | 161.5KB | 117.3KB | 27% |
+
+CSS가 더 많이 준다. 원본 CSS의 30%(154KB)가 주석이고 대부분 한국어라서다. JS는 아이콘 SVG 경로가 압축판에서도 그대로 남아 덜 준다. 묶음 주소는 쓰는 아이콘만 담아 이 몫도 줄인다.
+
+| 묶음 | CSS(원본·brotli) | JS(원본·brotli) | 전체 압축판 brotli 대비 |
+| --- | --- | --- | --- |
+| Button | 44.2KB · 6.6KB | 10.7KB · 3.7KB | 6% |
+| Dialog | 56.5KB · 8.5KB | 14.0KB · 4.6KB | 8% |
+| DataTable | 113.2KB · 15.8KB | 59.8KB · 16.8KB | 21% |
+| Table 템플릿 | 180.0KB · 24.2KB | 148.4KB · 41.5KB | 42% |
+
+묶음의 brotli는 이어 붙인 글을 한 번에 압축한 값이다. 문서 사이트가 보이는 「받는 크기」는 파일마다 따로 잰 값의 합이라 이보다 크게 잡힌다(위 넷에서 9~36%). 묶음의 CSS 가운데 약 37KB(원본)는 늘 드는 토큰이다.
+
+## 압축판과 같게 그려지는지
+
+`node tools/capture/test-parts.mjs`가 부품 14개와 템플릿 2개의 미리보기를 원본 합본, 전체 압축판, 그 부품의 묶음만으로 그려 화소를 견준다. 1200px 밝음·어두움과 390px 밝음에서 96장 모두 원본과 같았다. 시연용 조작부(`<!-- pv-demo -->`)는 다른 부품을 빌려 써 의존에 넣지 않으므로, 세 그림 모두에서 걷어 내고 견준다.

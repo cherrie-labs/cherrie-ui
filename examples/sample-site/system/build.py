@@ -519,6 +519,8 @@ def build():
         "search": search,
         # 안내 쪽(시작하기·기초·패턴·문구·변경 기록·고치는 법)의 글과 원천에서 뽑은 사실(guides.py)
         "guides": guides(doc, comps, [{"id": g, "label": GROUP_KO.get(g, g)} for g in GROUP_ORDER], search["classes"]),
+        # 묶음 주소 규칙의 자료(dist/parts.json 그대로). 상세 쪽 「이 부품만 불러오기」와 시작하기 쪽 「쓰는 부품만 불러오기」가 assets/parts-url.js 로 읽는다
+        "parts": json.loads((ROOT / "dist" / "parts.json").read_text()),
     }
     data["guides"]["foundations"]["examples"] = foundation_examples(docs)
     body = json.dumps(data, ensure_ascii=False, indent=1)

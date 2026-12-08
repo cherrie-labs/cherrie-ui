@@ -68,6 +68,23 @@
   const NATIVE = ["", "한", "두", "세", "네", "다섯", "여섯", "일곱", "여덟", "아홉", "열", "열한", "열두", "열세", "열네", "열다섯", "열여섯", "열일곱", "열여덟", "열아홉", "스무"];
   function countWord(n) { return NATIVE[n] || String(n); }
 
+  /* 묶음 주소 코드(부품 상세 「이 부품만 불러오기」, 시작하기 「쓰는 부품만 불러오기」).
+     <link>·<script> 줄을 CodeBlock(복사 단추) 하나에 두고, 아래 한 줄에 받는 크기(파일마다 잰 brotli 합, 추정)와 든 파일 수를 적는다.
+     판이 없는 사본(로컬·file://)은 전체 압축판 주소를 보이고, 판이 있으면 받았을 크기를 함께 적는다. parts-url.js 가 있는 쪽에서만 부른다 */
+  const kb = n => `${(n / 1024).toFixed(1)}KB`;
+  function partsCode(names, data) {
+    const P = window.ArmaturaParts, D = data.parts;
+    const u = P.urls(names, D, SITE_VERSION);
+    const pinned = u.pinned ? u : P.urls(names, D, "v0.0.0");
+    const full = D.size[D.full.css] + D.size[D.full.js], got = pinned.br.css + pinned.br.js;
+    const pct = Math.max(1, Math.round(got / full * 100));
+    /* 결정에 쓰는 숫자(받는 크기)를 코드 위에 둔다. 판이 없는 사본은 코드가 전체 압축판 주소라 그 사실을 같은 줄에 적는다 */
+    const size = `받는 크기 ${kb(got)}(CSS ${kb(pinned.br.css)} · JS ${kb(pinned.br.js)}, brotli 추정). 전체 압축판 ${kb(full)}의 ${pct}%다.` +
+      (u.pinned ? "" : " 판이 없는 사본이라 아래 주소는 전체 압축판이다. 공개 사이트에서는 판을 고정한 묶음 주소가 나온다.");
+    return `<div class="ui-stack ui-stack--item" data-parts-code><p class="ui-text ui-text--sm" data-parts-size>${esc(size)}</p>` +
+      `<figure class="ui-code-block ui-code-block--wrap" data-ui="code-block" data-lang="html" data-max-height="200"><pre><code>${esc(P.html(u).join("\n"))}</code></pre></figure></div>`;
+  }
+
   function emptyState(o) {
     return `<section class="ui-empty${o.tone ? ` ui-empty--${o.tone}` : ""}${o.compact ? " ui-empty--compact" : ""}"${o.tone === "danger" ? ' role="alert"' : ""}><div class="ui-empty__mark"><i class="ui-icon" data-icon="${o.icon}"></i></div><h2 class="ui-empty__title">${esc(o.title)}</h2>${o.text ? `<p class="ui-empty__text">${esc(o.text)}</p>` : ""}${o.action ? `<div class="ui-empty__actions">${o.action}</div>` : ""}</section>`;
   }
@@ -652,6 +669,8 @@
 
   window.SystemApp = {
     theme, usageLine, thumb, templateThumb, sampleThumb, countWord, scenario, params, esc, inline, meta, dotList, code, emptyState, boot, byName,
+    /* 배포 때 찍힌 판(v0.1.N). 로컬 사본은 자리표시 그대로라 묶음 주소 대신 전체 압축판 주소를 보인다(parts-url.js) */
+    version: SITE_VERSION, partsCode,
     setTheme,
     frame: { refresh: refreshToc, order: () => ORDER.slice(), href, componentHref, sampleHref, section: () => SECTION }
   };

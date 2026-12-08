@@ -12,11 +12,11 @@
 
 ### 1. 파일을 가져온다
 
-두 길 중 하나를 고른다.
+- **쓰는 부품만(권하는 길):** 문서 사이트 부품 상세의 「이 부품만 불러오기」에 그 부품의 `<link>`·`<script>` 두 줄이 있다. 여럿이면 시작하기 쪽 「쓰는 부품만 불러오기」에서 함께 고른다. 판을 고정한 jsDelivr 묶음 주소라 제품에 그대로 쓴다. Button 하나면 약 11KB(brotli)다.
+- **전체 파일:** 시험하거나 여러 부품을 넓게 쓸 때는 `dist/armatura.min.css`(토큰 포함)·`dist/armatura.min.js`를 쓴다. 판 고정 주소는 `https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.1.<N>/dist/armatura.min.css`이고, 판 목록은 [릴리스](https://github.com/yjun1806/armatura/releases)에 있다. 주석이 있는 원본은 `.min`을 뺀 이름이다.
+- **복사:** 제품 저장소에 파일로 넣으려면 그 판의 릴리스 파일을 받거나, 이 저장소에서 `python3 scripts/build_dist.py --pick Button,Badge,Table -o <폴더>`로 고른 부품만 담은 원본 묶음을 만든다.
 
-- **복사(권하는 길):** 이 저장소의 `dist/armatura.css`(토큰 포함)와 `dist/armatura.js`를 제품 저장소에 넣는다. 필요한 컴포넌트만 담으려면 `python3 scripts/build_dist.py --pick Button,Badge,Table -o <폴더>`로 만든다.
-- **공개 주소(시험용):** 시험 삼아 쓸 때는 `https://yjun1806.github.io/armatura/dist/armatura.css`와 `…/dist/armatura.js`를 바로 불러도 된다. 공개 주소는 `main`을 내보내므로 PR이 병합될 때마다 바뀐다.
-- **판 고정 주소(제품용):** PR이 병합될 때마다 판 `v0.1.<N>`이 하나씩 오른다([릴리스 목록](https://github.com/yjun1806/armatura/releases)). 제품은 `https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.1.<N>/dist/armatura.css`(`…/dist/armatura.js`)처럼 판을 고정해 부르거나, 그 판의 릴리스 파일(`https://github.com/yjun1806/armatura/releases/download/v0.1.<N>/armatura.css`)을 내려받아 넣는다.
+크기는 [`dist/README.md`](dist/README.md)에 있다.
 
 ### 2. 불러온다
 
@@ -57,7 +57,7 @@
 
 | 자리 | 무엇 |
 | --- | --- |
-| `dist/` | 한 파일 합본, 컴포넌트 목록 `components.json`, 규칙 요약 파일 |
+| `dist/` | 한 파일 합본과 압축판, 부품별 압축 파일 `parts/`와 그 목록 `parts.json`, 컴포넌트 목록 `components.json`, 규칙 요약 파일 |
 | `components/` | 컴포넌트마다 `README.md`(언제 쓰나·마크업·하지 말 것)와 `preview.html` |
 | `docs/` | 원칙(`principles.md`), 기초 규칙(`foundations/`), 고칠 때의 순서(`maintaining.md`) |
 | `tokens.json`·`src/` | 토큰과 컴포넌트 원본. 만드는 명령은 [`docs/repository.md`](docs/repository.md) |
