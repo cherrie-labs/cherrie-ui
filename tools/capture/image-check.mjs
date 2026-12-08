@@ -6,7 +6,7 @@
 //
 // 그림은 Node 에서 읽는다(png.mjs decodePNG 가 푼 RGBA). 예전에는 브라우저 <img>.decode() 로 읽었는데, Chrome 141 은
 // 2^26 = 67,108,864화소(RGBA 256 MiB)를 넘는 그림을 「EncodingError: The source image cannot be decoded」로 거절했다
-// (1440px 은 46,603px, 2560px 은 26,214px 부터. 문서 사이트 변경 기록 쪽 1440 × 49,250 = 70,920,000화소).
+// (1440px 은 46,604px, 2560px 은 26,215px 부터. 문서 사이트 변경 기록 쪽 1440 × 49,250 = 70,920,000화소).
 // 디코더가 그림 전체를 거절하므로 캔버스에 세로 조각씩 그려 읽는 방법도 막힌다. Node 는 이 한계가 없다.
 // pixelHashes·inkMissing·compareImages 는 푼 그림({ width, height, data })만 받는 순수 함수라 Node 에서 바로 시험한다(test-image-check.mjs).
 
