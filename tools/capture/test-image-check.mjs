@@ -4,7 +4,7 @@
 // 그림 폭: 요청 폭과 다른 그림(양성), 같은 폭·가로 넘침(음성).
 // 음성: 줄마다 다른 그림, 한 색 바탕, 같은 카드가 같은 간격으로 여럿 놓였지만 띠 전체는 다른 그림, 끝 몇 줄만 같은 그림.
 import assert from 'node:assert/strict';
-import { chromium } from 'playwright-core';
+import { launchBrowser } from './browser.mjs';
 import { pixelHashes, findRepeat, bandRepeat, widthCheck } from './image-check.mjs';
 import { encodePNG, decodePNG, stackPNG } from './png.mjs';
 
@@ -40,7 +40,7 @@ assert.deepEqual(widthCheck(wide, 700), { width: 1200, height: 40, requested: 70
 assert.equal(widthCheck(encodePNG(image(700, 40, noise(9))), 700).widthOk, true, '폭이 같으면 통과');
 assert.equal(widthCheck(wide, 700, { scrollWidth: 1200 }).widthOk, true, '가로 넘침이 있으면 폭 판정은 넘긴다');
 
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const browser = await launchBrowser();
 try {
   const page = await browser.newPage();
   const hashesOf = img => page.evaluate(pixelHashes, 'data:image/png;base64,' + encodePNG(img).toString('base64'));

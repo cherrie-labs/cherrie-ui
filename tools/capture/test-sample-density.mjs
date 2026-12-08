@@ -12,7 +12,7 @@ import fs from 'node:fs/promises';
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright-core';
+import { launchBrowser } from './browser.mjs';
 import { auditPage } from './audit.mjs';
 import { loadLayoutTokens, bundleClasses } from './layout-tokens.mjs';
 
@@ -57,7 +57,7 @@ const columns = () => [...document.querySelectorAll('main table.ui-table, .ui-ap
   };
 });
 
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const browser = await launchBrowser();
 const context = await browser.newContext({ locale: 'ko-KR', timezoneId: 'Asia/Seoul' });
 await context.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => r.abort());
 async function open(url, width, height = 900) {

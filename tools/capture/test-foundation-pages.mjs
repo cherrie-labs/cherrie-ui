@@ -16,7 +16,7 @@ import fs from 'node:fs/promises';
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright-core';
+import { launchBrowser } from './browser.mjs';
 import { auditPage } from './audit.mjs';
 import { loadLayoutTokens, bundleClasses, componentReadmes } from './layout-tokens.mjs';
 
@@ -34,7 +34,7 @@ const server = http.createServer(async (req, res) => {
 });
 await new Promise(r => server.listen(0, '127.0.0.1', r));
 const origin = `http://127.0.0.1:${server.address().port}`;
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const browser = await launchBrowser();
 const ctx = await browser.newContext({ locale: 'ko-KR' });
 let checks = 0;
 // 390px 쪽 길이 회귀 상한(웹 글꼴을 막은 조건). 600px 미만 역할 표가 세 값을 한 줄로 잇게 고친 뒤 잰 값 + 5% 안쪽이다.

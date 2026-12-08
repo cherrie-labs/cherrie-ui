@@ -24,7 +24,7 @@ import fs from 'node:fs/promises';
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright-core';
+import { launchBrowser } from './browser.mjs';
 import { audit, auditPage } from './audit.mjs';
 import { loadLayoutTokens, bundleClasses, componentReadmes } from './layout-tokens.mjs';
 import { loadImages } from './images.mjs';
@@ -47,7 +47,7 @@ const server = http.createServer(async (req, res) => {
 });
 await new Promise(r => server.listen(0, '127.0.0.1', r));
 const origin = `http://127.0.0.1:${server.address().port}`;
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const browser = await launchBrowser();
 const ctx = await browser.newContext({ locale: 'ko-KR', timezoneId: 'Asia/Seoul' });
 if (shots) await fs.mkdir(shots, { recursive: true });
 const failures = [];

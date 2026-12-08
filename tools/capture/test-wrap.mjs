@@ -4,13 +4,13 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright-core';
+import { launchBrowser } from './browser.mjs';
 import { auditWrap, WRAP_WARNINGS } from './audit.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const css = (await fs.readFile(path.join(root, 'tokens.css'), 'utf8')) + (await fs.readFile(path.join(root, 'components/bundle.css'), 'utf8'));
 assert.deepEqual(WRAP_WARNINGS, ['낱말 안 줄바꿈', '감긴 마지막 줄', '줄 끝 가운뎃점', '빈 들여쓰기 줄', '링크 밑줄 빠짐']);
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const browser = await launchBrowser();
 try {
   const page = await browser.newPage({ viewport: { width: 800, height: 900 } });
   const run = async html => { await page.setContent(html); return page.evaluate(auditWrap); };

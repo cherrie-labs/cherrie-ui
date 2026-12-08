@@ -12,7 +12,7 @@ import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright-core';
+import { launchBrowser } from './browser.mjs';
 
 const run = promisify(execFile);
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -29,7 +29,7 @@ async function capture(name, jobs) {
 
 const problems = [];
 const ref = await capture('ref', 1);
-const browser = await chromium.launch({ channel: 'chrome' });
+const browser = await launchBrowser();
 const page = await browser.newPage();
 const TILE = 32, TILE_LIMIT = 64;
 // 다른 화소 수(pixels)와, 다른 화소가 가장 많은 32×32 칸의 화소 수(worst)를 돌려준다. 크기가 다르면 null

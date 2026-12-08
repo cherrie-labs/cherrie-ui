@@ -1,7 +1,7 @@
 // 좁은 폭 검사(auditNarrow) 시험. 판정 셋(칸 넘침·누름 높이·390px 수렴)마다 걸려야 하는 견본(양성)과 걸리면 안 되는 견본(음성)을 함께 둔다.
 // 부품 CSS 없이 손으로 짠 견본만 쓴다. 판정이 부품 규칙이 아니라 좌표·계산값만 보는지 확인하려는 것이다.
 import assert from 'node:assert/strict';
-import { chromium } from 'playwright-core';
+import { launchBrowser } from './browser.mjs';
 import { auditNarrow, NARROW_GATES } from './audit.mjs';
 
 const css = `*{box-sizing:border-box}body{margin:0;padding:16px;font:16px/24px Arial}
@@ -42,7 +42,7 @@ const html = `<!doctype html><style>${css}</style><body>
   <div class="ui-list"><div class="ui-list__row row" id="row32">짧은 행</div><div class="ui-list__row" id="row44" style="min-height:44px">긴 행</div></div>
 </body>`;
 
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const browser = await launchBrowser();
 try {
   const page = await browser.newPage({ viewport: { width: 390, height: 900 } });
   await page.setContent(html);

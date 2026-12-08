@@ -28,7 +28,7 @@ import fs from 'node:fs/promises';
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright-core';
+import { launchBrowser } from './browser.mjs';
 import { auditPage } from './audit.mjs';
 import { loadLayoutTokens, bundleClasses } from './layout-tokens.mjs';
 
@@ -51,7 +51,7 @@ const H390_BEFORE = 34534;
 const H390_GOAL = Math.floor(H390_BEFORE / 3);
 const H390_CEIL = 11990;
 
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const browser = await launchBrowser();
 async function open(name, width, hash = '') {
   const context = await browser.newContext({ viewport: { width, height: 900 }, locale: 'ko-KR' });
   await context.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => r.abort());

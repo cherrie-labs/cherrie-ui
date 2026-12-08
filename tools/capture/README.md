@@ -1,9 +1,10 @@
 # 화면 캡처 검사
 
-저장소 루트에서 실행한다. 설치된 Google Chrome을 쓰며 브라우저를 따로 내려받지 않는다. Node.js 20 이상이 필요하다.
+저장소 루트에서 실행한다. Node.js 20 이상이 필요하다. 브라우저는 Playwright 전용 창 없는 브라우저(`chromium-headless-shell`, 약 100MB)를 한 번 내려받아 쓴다(`browser.mjs`). 설치된 Google Chrome은 창 없는 모드여도 macOS에서 켜질 때마다 Dock 아이콘·창이 잠깐 나타나고 띄우는 데 더 오래 걸려서 바꿨다. 전용 브라우저가 없으면 경고를 내고 설치된 Chrome으로 대신 띄운다.
 
 ```sh
 npm ci --prefix tools/capture
+node tools/capture/node_modules/playwright-core/cli.js install chromium-headless-shell
 node tools/capture/capture.mjs
 node tools/capture/capture.mjs --only Dialog,DataTable,Cover --out out/capture/sample
 node tools/capture/capture.mjs --only 'Sample-*' --out out/capture/sample-site

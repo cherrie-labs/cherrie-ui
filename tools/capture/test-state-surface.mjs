@@ -1,10 +1,10 @@
 // 「상태 면 대비」 판정(audit().stateSurface) 시험. 고른 면·꺼진 칸·그 안 태그가 이웃 면과 1.1:1 미만이고 1px 고리도 없으면 잡는다.
 // 사이드바 지금 알약이 hover 바탕보다 옆 띠와 덜 갈리면(상태 세기 순서가 뒤집히면) 잡는다
 import assert from 'node:assert/strict';
-import { chromium } from 'playwright-core';
+import { launchBrowser } from './browser.mjs';
 import { audit } from './audit.mjs';
 
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const browser = await launchBrowser();
 try {
   const page = await browser.newPage({ viewport: { width: 800, height: 600 } });
   // 어두운 테마 값 그대로: 틀 rgb(23,27,32)(surface-sunken), 보통 칸 rgb(29,33,39)(surface), 한 단계 밝은 알약 rgb(73,77,84)(control-selected)

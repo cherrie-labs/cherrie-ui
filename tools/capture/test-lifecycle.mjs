@@ -11,7 +11,7 @@ import fs from 'node:fs/promises';
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright-core';
+import { launchBrowser } from './browser.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const bundle = await fs.readFile(path.join(root, 'components/bundle.js'), 'utf8');
@@ -36,7 +36,7 @@ const html = `<!doctype html><html><head>${probe}<script>${bundle.replace(/<\/sc
   <select class="ui-combobox__source" hidden><option value="seoul" selected>서울</option><option value="busan">부산</option></select></div></div>
 </body></html>`;
 
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const browser = await launchBrowser();
 try {
   const page = await browser.newPage();
   const errors = [];
