@@ -85,7 +85,7 @@ def build(templates, comps, docs, comp_dir, group_ko):
     tpl = []
     for t in templates:
         preview = (comp_dir / t["name"] / "preview.html").read_text()
-        tpl.append({"name": t["name"], "category": t["category"], "summary": t["summary"],
+        tpl.append({"name": t["name"], "label": t.get("label", t["name"]), "category": t["category"], "summary": t["summary"],
                     "code": template_code(t["name"], preview, comp_dir)})
     examples = []
     for c in comps:

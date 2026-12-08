@@ -54,6 +54,14 @@ class TemplateEntries(unittest.TestCase):
         cats = build.template_categories(templates)
         self.assertEqual([(c["id"], c["count"]) for c in cats], [("auth", 1), ("tools", 1)])
 
+    def test_label_drops_prefix(self):
+        """화면에 보이는 이름은 폴더 이름에서 「Template」을 뗀 것이다. 폴더 이름(주소·썸네일 파일)은 그대로다."""
+        _, templates = build.folder_entries(self.root)
+        self.assertEqual([(t["name"], t["label"]) for t in templates], [("TemplateAuth", "Auth")])
+        self.assertEqual(build.template_label("TemplateListDetail"), "ListDetail")
+        # 접두어만 있는 이름은 빈 이름이 되지 않는다
+        self.assertEqual(build.template_label("Template"), "Template")
+
     def test_missing_mark_stops(self):
         make(self.root, "TemplateNoMark", "분류 주석이 없는 견본이다.\n\n## 푸는 문제\n", PREVIEW.format(density=""))
         with self.assertRaises(SystemExit) as e:

@@ -38,6 +38,15 @@ TEMPLATE_CATEGORIES = [
     ("tools", "도구"), ("content", "콘텐츠"), ("ai", "AI"), ("gallery", "갤러리"), ("shell", "앱 틀"), ("state", "상태 화면"),
 ]
 TEMPLATE_MARK = re.compile(r"^<!-- template: category=([a-z]+) -->$")
+# 화면에 보이는 템플릿 이름: 폴더 이름에서 앞의 「Template」을 뗀 것(TemplateDashboard → Dashboard). 부품 이름처럼 영어 PascalCase 다.
+# 폴더 이름은 그대로 둔다 — Calendar·Chat·Table 은 부품 폴더와 겹친다. 주소(component.html?name=)·썸네일 파일·놀이터 ?template= 은 폴더 이름을 쓴다
+TEMPLATE_PREFIX = "Template"
+
+
+def template_label(name):
+    return name[len(TEMPLATE_PREFIX):] if name.startswith(TEMPLATE_PREFIX) and len(name) > len(TEMPLATE_PREFIX) else name
+
+
 # <html data-density> 값 → 화면 이름. 속성이 없으면 regular(README 「밀도」)
 DENSITY_KO = {"compact": "촘촘", "regular": "보통", "spacious": "여유"}
 
@@ -138,6 +147,7 @@ def folder_entries(comp_dir=None):
         }
         if group == TEMPLATE_GROUP:
             e.update(template_meta(d.name, source, preview))
+            e["label"] = template_label(d.name)
             e["densityLabel"] = DENSITY_KO.get(e["density"], e["density"])
             templates.append(e)
         else:
@@ -411,7 +421,7 @@ def search_index(doc, comps, marks, templates=()):
     return {
         "components": [{"name": c["name"], "group": GROUP_KO.get(c["group"], c["group"]), "hint": first_sentence(c["summary"])}
                        for c in comps],
-        "templates": [{"name": t["name"], "category": dict(TEMPLATE_CATEGORIES)[t["category"]], "hint": first_sentence(t["summary"])}
+        "templates": [{"name": t["name"], "label": t["label"], "category": dict(TEMPLATE_CATEGORIES)[t["category"]], "hint": first_sentence(t["summary"])}
                       for t in templates],
         "tokens": tokens,
         "classes": cls,

@@ -36,7 +36,8 @@ const W = 440, H = 275, RATIO = W / H, LAYOUT = 820, VIEW_H = 900, PAD = 16;
 const TPL = { layout: 1200, viewH: 750, crop: [576, 360], pad: 24, w: 880, h: 550 };
 // 썸네일을 찍기 전에 할 일: 열리는 것은 연다. 값은 [누를 선택자, 동작]. hover 는 포인터를 올리고, right 는 오른쪽 단추로 누른다
 const OPEN = {
-  Dialog: ['[data-ui-open]'], Drawer: ['[data-ui-open]'], BottomSheet: ['[data-ui-open]'],
+  // Dialog 는 여는 단추가 둘(삭제 확인 · 거의 화면 전체)이라 삭제 확인 단추를 골라 연다
+  Dialog: ['[data-ui-open="dlg"]'], Drawer: ['[data-ui-open]'], BottomSheet: ['[data-ui-open]'],
   Menu: ['[data-ui="menu"]'], Popover: ['[data-ui="popover"]'], CommandPalette: ['[data-ui-open], [data-command-open], button'],
   Toast: ['[data-ui-toast]'], Combobox: ['input[role="combobox"]'], DateInput: ['.ui-date-input__toggle, .ui-date-input button:not([hidden]):not(.ui-date-input__clear)'],
   Tooltip: ['[data-ui="tooltip"]', 'hover'], HoverCard: ['[data-ui="hover-card"]', 'hover'],
@@ -61,6 +62,7 @@ const REGION = {
   Typography: { sel: '[data-example="display"], [data-example="heading-1"], [data-example="heading-2"]' },
 };
 // 찍기 전에 누를 단추(겹침 층을 여는 것이 아닌 준비 동작). AspectRatio 는 키가 낮은 21:9 로 바꿔 상자가 영역에 다 들어오게 한다
+const PLAIN = new Set(['Dialog']);
 const PREP = { AspectRatio: '[data-ratio="21-9"]' };
 // 화면 견본(템플릿)은 화면 위쪽이 읽히게 찍는다. 처음 열 때 대화 바닥으로 내려가는 견본은 대화 목록([data-ui="chat"])을 맨 위로 올린다
 const TOP = new Set(['TemplateChat', 'TemplateAgentWork']);
@@ -177,6 +179,8 @@ async function load(page, name, theme) {
       else await target.click({ timeout: 2000 });
       await page.waitForTimeout(900);
     } catch (err) { return `열지 못함(${String(err.message).split('\n')[0]})`; }
+    // 열린 대화상자 뒤의 쪽을 숨긴다(PLAIN): 막 뒤로 다른 예시(멈춘 열린 모양 그림)가 비쳐 대화상자 둘이 겹친 것처럼 보이지 않게
+    if (PLAIN.has(name)) await page.evaluate(() => { const d = document.querySelector('dialog[open]'); if (d) { document.body.style.visibility = 'hidden'; d.style.visibility = 'visible'; } });
   }
   // 끝나는 애니메이션(드러남·열림)은 끝날 때까지(최대 3초) 기다린다. 무한 반복(맥박)은 기다리지 않는다
   await page.evaluate(() => Promise.race([

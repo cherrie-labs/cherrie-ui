@@ -38,12 +38,14 @@
   /* ── 패턴: 절마다 글 + 이 절에 나오는 부품·화면 견본·샘플 화면 + 이 패턴을 「」로 부르는 부품 ── */
   function patterns(data, view) {
     const p = data.guides.patterns;
+    const tplLabel = name => ((data.templates || []).find(x => x.name === name) || {}).label || name;
     const head = S.pageHead("패턴", inline(S.firstText(p.intro)));
     const index = `<ul class="ui-list ui-list--divided ui-list--card" aria-label="패턴 ${p.sections.length}개">${p.sections.map(s => `<li><a class="ui-list__row" href="#${esc(s.id)}"><span class="ui-list__body"><span class="ui-list__title">${esc(s.title)}</span>${S.firstText(s.blocks) ? `<span class="ui-list__description ui-text--clamp-2">${S.plain(S.firstText(s.blocks))}</span>` : ""}</span></a></li>`).join("")}</ul>`;
     function meta(s) {
       const rows = [];
       if (s.components.length) rows.push(["나오는 부품", S.compLinks(s.components)]);
-      if (s.templates.length) rows.push(["화면 견본", `<span class="ui-cluster ui-cluster--8">${s.templates.map(t => `<a class="ui-link" href="${esc(t.href)}">${esc(t.name)} ↗</a>`).join("")}</span>`]);
+      /* 화면 견본은 템플릿 쪽과 같은 이름(data.templates 의 label, 「Template」을 뗀 이름)을 보이고 누르면 크게 보기 대화상자를 연다(template-viewer.js) */
+      if (s.templates.length) rows.push(["화면 견본", `<span class="ui-cluster ui-cluster--8">${s.templates.map(t => `<a class="ui-link" href="${esc(t.href)}" data-tpl-view="${esc(t.name)}">${esc(tplLabel(t.name))}</a>`).join("")}</span>`]);
       if (s.samples.length) rows.push(["샘플 화면", `<span class="ui-cluster ui-cluster--8">${s.samples.map(t => `<a class="ui-link" href="${esc(t.href)}">${esc(t.label)}</a>`).join("")}</span>`]);
       if (s.citedBy.length) rows.push(["이 패턴을 부르는 부품 README", S.compLinks(s.citedBy)]);
       if (!rows.length) return "";

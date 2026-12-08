@@ -48,7 +48,7 @@ ${body}
 
   /* 불러올 것: 템플릿 → 부품 예시(부품 이름 차례) */
   const sources = [];
-  P.templates.forEach(t => sources.push({ id: `template:${t.name}`, kind: "template", label: t.name, file: t.name, code: () => t.code }));
+  P.templates.forEach(t => sources.push({ id: `template:${t.name}`, kind: "template", label: t.label || t.name, file: t.name, code: () => t.code }));
   P.examples.forEach(e => sources.push({ id: `example:${e.component}:${e.name}`, kind: "example", component: e.component, label: `${e.component} · ${e.title}`,
     file: `${e.component}-${e.name}`, code: () => exampleDoc(e) }));
   const byId = {};
