@@ -161,6 +161,9 @@
   /* 위 막대(TopNav --full --center, app.js renderShell). 테마 단추 안 두 아이콘 중 누르면 갈 테마의 것 하나만 보인다(hidden).
      600px 미만에서는 「시작하기」 알약을 숨긴다(시작하기 쪽은 서랍의 문서 구역에 있다). 그러면 막대의 마지막 단추가 말풍선 앵커 안의 테마 단추라,
      TopNav 의 끝 단추 규칙 대신 여기서 누를 영역만큼 오른쪽으로 내어 해 아이콘이 쪽 여백선(16)에 닿게 한다 */
+  /* 상표: 상징 24px(icon-lg) + 이름. 상징과 이름 사이는 8. 막대가 좁아도 상표는 줄지 않고(TopNav 의 flex: none) 이름이 꺾이지 않는다 */
+  .app-brand { display: inline-flex; align-items: center; gap: var(--space-8); white-space: nowrap; }
+  .app-brand__mark { flex: none; inline-size: var(--icon-lg); block-size: var(--icon-lg); }
   .app-top-theme__icon { display: inline-flex; }
   .app-top-theme__icon[hidden] { display: none; }
   @container ui-top-nav (max-width: 599.98px) {

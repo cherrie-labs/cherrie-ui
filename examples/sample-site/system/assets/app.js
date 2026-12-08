@@ -239,6 +239,10 @@
       return `<li><a class="ui-sidebar__item" href="${esc(sec.external ? sec.href : href(sec.href))}"${on ? ' aria-current="page"' : ""}>${icon(SECTION_ICON[sec.id] || "file-text")}<span class="ui-sidebar__label">${esc(sec.label)}</span></a></li>`;
     }).join("")}</ul></div>`;
   }
+  /* 상표: Armatura 상징(docs/brand/mark.svg 와 같은 도형) + 이름. ㄱ 은 currentColor 라 상표 글자색(--text)을 따라 어두운 테마에서 밝아지고,
+     본문 면은 체리 키 색(brand-400 #E64885)으로 고정한다 — 상징의 색은 테마로 바꾸지 않는다(docs/brand/README.md).
+     링크 이름은 글자 「Armatura」 하나다. 상징은 aria-hidden 이라 읽지 않는다 */
+  const BRAND_MARK = '<svg class="app-brand__mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 4H40A4 4 0 0 1 44 8V12A4 4 0 0 1 40 16H20A4 4 0 0 0 16 20V40A4 4 0 0 1 12 44H8A4 4 0 0 1 4 40V8A4 4 0 0 1 8 4Z" fill="currentColor"/><rect x="21" y="21" width="23" height="23" rx="5" fill="#E64885"/></svg>';
   function renderShell(shell) {
     const main = shell.querySelector(":scope > .ui-page");
     if (!main) return;
@@ -252,7 +256,7 @@
     const top = document.createElement("header");
     top.className = "ui-top-nav ui-top-nav--full ui-top-nav--center";
     top.setAttribute("data-ui", "top-nav");
-    top.innerHTML = `<div class="ui-top-nav__inner"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-top-nav__toggle" data-ui-open="site-menu" aria-label="메뉴 열기" aria-haspopup="dialog"><i class="ui-icon" data-icon="list"></i></button><a class="ui-top-nav__brand" href="${esc(href("index.html"))}">Armatura</a><nav class="ui-top-nav__links" aria-label="구역">${sectionLinks()}</nav><div class="ui-top-nav__actions">${searchBtn}${themeBtn}${start}</div></div>`;
+    top.innerHTML = `<div class="ui-top-nav__inner"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-top-nav__toggle" data-ui-open="site-menu" aria-label="메뉴 열기" aria-haspopup="dialog"><i class="ui-icon" data-icon="list"></i></button><a class="ui-top-nav__brand app-brand" href="${esc(href("index.html"))}">${BRAND_MARK}Armatura</a><nav class="ui-top-nav__links" aria-label="구역">${sectionLinks()}</nav><div class="ui-top-nav__actions">${searchBtn}${themeBtn}${start}</div></div>`;
     shell.parentNode.insertBefore(top, shell);
     if (HAS_SIDE) {
       const side = document.createElement("nav");

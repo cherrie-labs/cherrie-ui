@@ -831,14 +831,16 @@ export function auditPage(options = {}) {
       const brand = appShell.querySelector('.ui-app-shell__side .ui-sidebar__brand');
       const item = appShell.querySelector('.ui-app-shell__side .ui-sidebar__item');
       if (brand && item && visible(brand) && visible(item) && !skipFor(brand, name)) {
-        const bx = firstTextX(brand), ix = rect(item).left + parseFloat(style(item).paddingLeft);
-        if (bx != null && Math.abs(bx - ix) > TOL) warn(name, brand, `앱 틀: 상표 글자 x ${round(bx)} ≠ 사이드 항목 안쪽 x ${round(ix)}`, { brandX: round(bx), itemX: round(ix), shell: 'AppShell' });
+        // 상표의 시작은 첫 잉크다 — 글자 앞에 상징(svg)이 서면 상징의 왼쪽 끝이 시작선이다
+        const bx = firstInkX(brand), ix = rect(item).left + parseFloat(style(item).paddingLeft);
+        if (bx != null && Math.abs(bx - ix) > TOL) warn(name, brand, `앱 틀: 상표 x ${round(bx)} ≠ 사이드 항목 안쪽 x ${round(ix)}`, { brandX: round(bx), itemX: round(ix), shell: 'AppShell' });
       }
       return;
     }
     const brand = topNav && topNav.querySelector('.ui-top-nav__brand');
     if (!brand || !visible(brand) || skipFor(brand, name)) return;
-    const bx = firstTextX(brand) ?? rect(brand).left;
+    // 상표의 시작은 첫 잉크다 — 「상징 + 이름」 상표는 상징 svg 의 왼쪽 끝이 시작선이다(글자는 상징 폭과 사이만큼 뒤에 선다)
+    const bx = firstInkX(brand) ?? rect(brand).left;
     // 왼쪽 탐색 틀이 좁아 탐색이 서랍으로 간 폭에서는 상표가 메뉴 단추 뒤에 선다. 앱 틀 서랍 폭과 같이 이 판정을 하지 않는다
     if (pageShell && !visible(pageShell.querySelector('.ui-page-shell__nav'))) return;
     if (pageShell) {

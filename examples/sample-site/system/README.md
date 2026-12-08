@@ -57,6 +57,14 @@ python3 examples/sample-site/system/build.py
 
 모든 쪽이 `assets/app.js` 한 곳의 쪽 틀을 쓴다. 새 쪽은 아래 뼈대를 그대로 두고 `SystemApp.boot`의 render 안에서 본문만 그린다. 스크립트 순서는 `data.js` → `app.js` → `bundle.js`다. `app.js`가 틀을 `bundle.js`보다 먼저 그려, Armatura가 처음 훑을 때 완성된 마크업을 본다.
 
+모든 쪽의 `<head>`에는 `<title>` 바로 뒤에 파비콘 세 줄을 둔다. PNG 대체를 먼저, SVG를 뒤에 두어야 SVG를 읽는 브라우저가 SVG를 고른다.
+
+```html
+<link rel="icon" href="../../../docs/brand/png/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../../../docs/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../docs/brand/png/apple-touch-icon.png">
+```
+
 ```html
 <body class="ui-root" data-page="<NAV 의 key>">
 <a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
@@ -71,7 +79,7 @@ python3 examples/sample-site/system/build.py
 
 | 자리 | 무엇 | 컴포넌트 |
 | --- | --- | --- |
-| 위 막대 | `app.js`가 틀(`data-shell="frame"`) 앞에 끼우는 `TopNav --full --center`. 왼쪽 끝 상표 「Armatura」(개요로), 화면 한가운데 구역 링크 여섯(문서·컴포넌트·템플릿·테마·놀이터·샘플. 세 칸 `1fr auto 1fr`이라 양옆 폭이 달라도 가운데 축이 화면 가운데다. 지금 구역은 `aria-current`(구역 첫 쪽이면 `page`, 아니면 `true`)와 600 굵기·밑줄), 오른쪽 끝 검색 아이콘 단추(⌘K 팔레트를 연다, 이름·말풍선 「검색 ⌘K」), 테마 아이콘 단추(밝을 때 달, 어두울 때 해. 처음은 시스템 설정을 따르고 누르면 반대 테마를 `localStorage`의 `armatura-docs-theme`에 기억한다), 진한 알약 「시작하기」(`ui-btn--primary ui-btn--pill`, `getting-started.html`). 상표와 막대 오른쪽 끝은 쪽 여백(`page-gutter`)에 선다. 1023px 이하에서는 구역 링크가 접히고 메뉴 단추가 상표 앞에 나온다. 이 경계는 막대 상자가 아니라 창 폭이라, 스크롤 막대가 폭을 차지하는 브라우저에서도 왼쪽 탐색과 같은 폭에서 접힌다. 600px 미만에서는 「시작하기」가 숨고(서랍의 문서 구역에 있다) 양 끝 아이콘이 쪽 여백선(16)에 닿는다. 손가락 화면에서 아이콘 단추는 44px다 | TopNav, Button, Tooltip, Kbd |
+| 위 막대 | `app.js`가 틀(`data-shell="frame"`) 앞에 끼우는 `TopNav --full --center`. 왼쪽 끝 상표(개요로): Armatura 상징 24px(`docs/brand/mark.svg`와 같은 인라인 SVG. ㄱ은 `currentColor`라 어두운 테마에서 밝아지고 본문 면은 체리 #E64885 고정) + 8 + 「Armatura」. 링크 이름은 글자 「Armatura」 하나이고 상징은 `aria-hidden`이다. 390px에서도 상표는 줄거나 꺾이지 않는다(`.app-brand`), 화면 한가운데 구역 링크 여섯(문서·컴포넌트·템플릿·테마·놀이터·샘플. 세 칸 `1fr auto 1fr`이라 양옆 폭이 달라도 가운데 축이 화면 가운데다. 지금 구역은 `aria-current`(구역 첫 쪽이면 `page`, 아니면 `true`)와 600 굵기·밑줄), 오른쪽 끝 검색 아이콘 단추(⌘K 팔레트를 연다, 이름·말풍선 「검색 ⌘K」), 테마 아이콘 단추(밝을 때 달, 어두울 때 해. 처음은 시스템 설정을 따르고 누르면 반대 테마를 `localStorage`의 `armatura-docs-theme`에 기억한다), 진한 알약 「시작하기」(`ui-btn--primary ui-btn--pill`, `getting-started.html`). 상표와 막대 오른쪽 끝은 쪽 여백(`page-gutter`)에 선다. 1023px 이하에서는 구역 링크가 접히고 메뉴 단추가 상표 앞에 나온다. 이 경계는 막대 상자가 아니라 창 폭이라, 스크롤 막대가 폭을 차지하는 브라우저에서도 왼쪽 탐색과 같은 폭에서 접힌다. 600px 미만에서는 「시작하기」가 숨고(서랍의 문서 구역에 있다) 양 끝 아이콘이 쪽 여백선(16)에 닿는다. 손가락 화면에서 아이콘 단추는 44px다 | TopNav, Button, Tooltip, Kbd |
 | 왼쪽 탐색 | 지금 구역의 묶음만 그린 위 표의 나무(`ui-page-shell__nav`). 문서 구역은 시작하기·기초·안내 넷, 컴포넌트 구역은 전체 목록과 분류 묶음(묶음이 하나뿐인 구역은 묶음 제목이 위 막대 구역 이름을 되풀이하므로 두지 않는다), 템플릿 구역은 전체 목록과 분류 묶음이다. 항목이 하나뿐인 구역(테마·놀이터)은 왼쪽 탐색을 두지 않고 쪽 틀이 화면 폭을 다 받는다. 컴포넌트 묶음 위에 이름 거르기 칸(TextField `ui-input--sm`)이 있다. 글자를 치면 이름에 그 글자가 든 컴포넌트만 남기고 남은 분류를 펼치며 건수를 남은 수로 바꾼다. ↓는 첫 결과로, 결과 안 ↑·↓는 앞뒤로, 첫 결과에서 ↑는 칸으로, Enter는 첫 결과를 열고, Esc는 지워 처음 펼침으로 돌아간다. 한글 입력기가 조합 중인 키(조합을 끝내는 Enter)는 받지 않는다. 결과가 없으면 「「<글자>」에 맞는 컴포넌트가 없다.」. 컴포넌트는 분류마다 접히는 묶음(건수 표시)이고, 지금 쪽이 든 묶음만 펼쳐져 있다. 위 막대 아래에 붙어 따라오고 길면 탐색 안에서 스크롤한다. 지금 항목이 보이게 탐색만 처음 한 번 스크롤한다. 1023px 이하에서는 숨고 서랍이 같은 나무를 보인다 | SidebarNav, TextField, Page(`ui-page-shell`) |
 | 서랍 | 1023px 이하에서 위 막대의 메뉴 단추로 여는 왼쪽 서랍. 맨 위 「구역」 묶음에 구역 링크 여섯(지금 구역은 흰 알약), 그 아래 왼쪽 탐색과 같은 지금 구역 나무. 거르기 칸에 들어가거나 글자를 치면 서랍 본문을 굴려 칸을 서랍 머리 바로 아래에 둔다(칸 아래 내용이 짧으면 목록 끝 빈 자리를 늘려 굴릴 거리를 만든다. 결과가 칸 아래에 바로 보이고 가상 키보드에 가리지 않는다). Esc는 처음에 글자를 지우고, 칸이 비었으면 서랍을 닫는다. 연 채 창을 1024px 이상으로 넓히면 서랍이 닫힌다 | Drawer, SidebarNav |
 | 이 쪽 목차 | 본문의 `h2[id]`로 만든다(쪽의 `body`에 `data-toc-levels="3"`이면 `h3[id]`까지). 1200px 이상에서는 본문 오른쪽 칸에 붙어 따라오며 지금 절을 표시한다(DOM에서는 본문 뒤라 키보드·화면 낭독기가 h1을 먼저 만난다). 그보다 좁으면 쪽 머리(h1과 설명) 바로 뒤의 접힌 단추 한 줄이다. 다른 자리에 두려면 render가 `<div data-toc-slot></div>`를 둔다. 절이 셋 미만이면 숨긴다 | TableOfContents |
