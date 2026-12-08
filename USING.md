@@ -45,31 +45,38 @@ python3 scripts/build_dist.py --pick AppShell,DataTable,Dialog,FormLayout -o /tm
 ```
 고른 컴포넌트와 그 의존만 담은 `armatura.css`·`armatura.js`·`USED.md`가 나온다. 전부 필요하면 `python3 scripts/build_dist.py` 뒤 `dist/armatura.css`·`dist/armatura.js`를 쓴다.
 
-**공개 주소에서 받기:** 원본을 복제하지 않고 전부를 쓸 때는 공개된 합본 두 파일을 받는다. npm 꾸러미는 내지 않는다. 아래 명령은 지금 `main`의 커밋을 `SHA`에 담고, 그 커밋의 두 파일을 raw 주소로 받는다. 다른 커밋에 고정하려면 `SHA=` 뒤에 그 커밋을 직접 넣는다.
+**공개 주소에서 받기:** 원본을 복제하지 않고 전부를 쓸 때는 판을 하나 골라 그 판의 합본 두 파일을 받는다. npm 꾸러미는 내지 않는다. 판은 `v0.1.<N>`이고, PR이 병합될 때마다 N이 하나씩 오른다. 판 목록과 판마다 바뀐 내용은 <https://github.com/yjun1806/armatura/releases>에 있다. 아래 명령은 가장 새 판을 `TAG`에 담고, 그 판의 릴리스 파일 두 개를 받는다. 다른 판에 고정하려면 `TAG=` 뒤에 그 판(`v0.1.12` 꼴)을 직접 넣는다.
 
 ```bash
-SHA=$(git ls-remote https://github.com/yjun1806/armatura.git main | cut -f1)
+TAG=$(git ls-remote --tags --sort=-version:refname https://github.com/yjun1806/armatura.git 'v*' | head -1 | sed 's#.*refs/tags/##')
 mkdir -p vendor/armatura && cd vendor/armatura
-curl -fsSLO "https://raw.githubusercontent.com/yjun1806/armatura/$SHA/dist/armatura.css"
-curl -fsSLO "https://raw.githubusercontent.com/yjun1806/armatura/$SHA/dist/armatura.js"
-echo "$SHA"   # 두 파일 첫 줄에 적을 커밋
+curl -fsSLO "https://github.com/yjun1806/armatura/releases/download/$TAG/armatura.css"
+curl -fsSLO "https://github.com/yjun1806/armatura/releases/download/$TAG/armatura.js"
+head -1 armatura.css   # /* Armatura @v0.1.<N> (<커밋>) — 릴리스 주소 */
 ```
 
 1. 받은 두 파일을 제품 저장소에 넣는다.
-2. 두 파일 첫 줄에 `echo`가 찍은 커밋을 적는다(`/* Armatura @<git sha> */`).
-3. 제품 쪽 `<link>`·`<script>`는 넣은 파일을 부른다. 공개 주소를 화면에서 바로 부르지 않는다 — `main`이 바뀌면 제품 화면이 예고 없이 바뀐다.
+2. 두 파일의 판 머리 줄(`/* Armatura @v0.1.<N> … */`)을 지우지 않는다. 다음에 따라잡을 때 이 판 뒤의 릴리스부터 읽는다.
+3. 제품 쪽 `<link>`·`<script>`는 넣은 파일을 부른다. 파일을 넣지 않고 부르려면 판을 고정한 jsDelivr 주소를 쓴다. 공개 Pages 주소는 제품 화면에서 부르지 않는다 — PR이 병합될 때마다 바뀐다.
 
-GitHub Pages도 `main`의 두 파일을 아래 주소로 내보낸다. 다만 Pages는 병합 뒤 몇 분 늦게 다시 내보내므로, 받은 파일이 어느 커밋인지 정확히 적을 수 없다. 커밋을 정확히 고정하려면 위 raw 주소로 받는다.
+```text
+https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.1.<N>/dist/armatura.css
+https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.1.<N>/dist/armatura.js
+```
+
+jsDelivr 주소는 그 태그의 저장소 파일을 그대로 내보내므로 판 머리 줄이 없다. 판 머리가 있는 파일은 릴리스 파일과 Pages 주소다.
+
+GitHub Pages는 지금 `main`의 두 파일을 아래 주소로 내보낸다. 시험에만 쓴다. 첫 줄 판 머리가 그 사본의 판과 커밋이다.
 
 ```text
 https://yjun1806.github.io/armatura/dist/armatura.css
 https://yjun1806.github.io/armatura/dist/armatura.js
 ```
 
-견본 테마는 `dist/` 밖, 저장소 맨 위 `themes/`에 있다. 아래 주소의 `<id>`에 테마 이름(`ink`·`forest`·`plum`)을 넣는다. 첫 줄이 raw 주소, 둘째 줄이 Pages 주소다.
+견본 테마는 `dist/` 밖, 저장소 맨 위 `themes/`에 있다. 아래 주소의 `<id>`에 테마 이름(`ink`·`forest`·`plum`)을 넣는다. 첫 줄이 판 고정 주소, 둘째 줄이 Pages 주소다.
 
 ```text
-https://raw.githubusercontent.com/yjun1806/armatura/$SHA/themes/<id>.css
+https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.1.<N>/themes/<id>.css
 https://yjun1806.github.io/armatura/themes/<id>.css
 ```
 
@@ -134,7 +141,7 @@ python3 ~/Documents/projects/armatura/scripts/check_spacing.py --root ./src --st
 - 스크립트와 `.vue`·`.svelte`에서는 `style="…"` 문자열, `.style.padding =` 대입, 객체 속성(`style={{ padding: 16 }}`, `:style="{ padding: '13px' }"`, `const s = { gap: '24px' }`)을 읽는다. 따옴표 없는 숫자는 px로 본다. styled-components·emotion의 `styled.div`·`css` 뒤 템플릿 글자 안 CSS와 Svelte의 `style:padding="…"`도 읽는다.
 - 읽지 않는 꼴도 있다. 변수나 계산으로 만든 값(`padding: base * 2`), Tailwind 같은 유틸리티 클래스(`p-4`), 실행할 때 만드는 스타일은 세지 않는다. 경고가 0이어도 이런 자리는 직접 본다.
 - 보지 않는 폴더는 `node_modules`·`vendor`·`dist`·`build`·`.git`·`.next`·`.nuxt`·`.svelte-kit`이다. `lib`(`src/lib`)는 화면 코드라 본다.
-- 복사해 온 Armatura 파일은 보지 않는다. 이름이 `armatura.css`·`armatura.js`이거나, 첫 세 줄에 원본 머리(`/* Armatura @<sha> */`, `/* Armatura — …`, `/* @ds-bundle`)가 있거나, CSS가 `@layer armatura {` 블록을 여는 파일이다. 그래서 `tokens.css`·`bundle.css`를 따로 복사했거나 `armatura.min.css`처럼 이름을 바꿔도 빠진다.
+- 복사해 온 Armatura 파일은 보지 않는다. 이름이 `armatura.css`·`armatura.js`이거나, 첫 세 줄에 원본 머리(`/* Armatura @v0.1.<N> …`, 예전 꼴 `/* Armatura @<sha> */`, `/* Armatura — …`, `/* @ds-bundle`)가 있거나, CSS가 `@layer armatura {` 블록을 여는 파일이다. 그래서 `tokens.css`·`bundle.css`를 따로 복사했거나 `armatura.min.css`처럼 이름을 바꿔도 빠진다.
 - 판정은 일곱이다(밀도 속성·원시 간격·역할 건너뛰기·숫자 변형·역할 토큰 덮기·작은 변형·옛 쪽 여백). 다른 폴더를 볼 때는 모두 경고이고, `--strict`를 붙이지 않으면 종료 코드는 0이다.
 - 밀도는 `--density compact`처럼 준다. 주지 않으면 검사가 `--root`에서 위로 올라가며 `index.html`·`public/index.html`·`src/app.html`·`app.html`의 `<html data-density>`를 찾는다. `package.json`이나 `.git`이 있는 폴더에서 멈춘다. 못 찾으면 출력 첫 줄에 「밀도: 모른다」를 알리고 「작은 변형」을 세지 않는다.
 - 이 검사는 글자만 읽는다. 브라우저로 띄워 재는 쪽 단위 검사(`tools/capture/audit.mjs`)는 원본의 샘플에만 돈다. 화면은 두 테마와 390px 폭에서 직접 열어 본다.

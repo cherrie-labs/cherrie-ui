@@ -12,8 +12,13 @@
 import html
 import json
 import re
+import sys
+from pathlib import Path
 
 import agents
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
+from versioning import DEV_HTML as DEV_VERSION  # noqa: E402
 
 # 목차가 셋 미만이라 app.js 가 옆 칸을 숨기는 읽는 쪽. 목차 뼈대를 두지 않는다(두면 그린 뒤 본문 칸이 넓어진다)
 NO_TOC = {"foundations-shadow.html"}
@@ -130,7 +135,8 @@ def top_nav(data, ic, section, page_file, key):
             f'<button type="button" {btn} ui-top-nav__toggle" aria-hidden="true" tabindex="-1">{ic.svg("list")}</button>'
             f'<a class="ui-top-nav__brand app-brand" href="index.html">{BRAND_MARK}Armatura</a>'
             f'<nav class="ui-top-nav__links" aria-label="구역">{"".join(links)}</nav>'
-            '<div class="ui-top-nav__actions">'
+            # 판 표기 자리. 공개 사이트에 올릴 사본에서만 scripts/versioning.py stamp 가 app.js 와 같은 링크로 바꾼다
+            f'<div class="ui-top-nav__actions">{DEV_VERSION}'
             f'<span class="ui-tooltip-anchor"><button type="button" {btn} app-top-search" aria-hidden="true" tabindex="-1">{ic.svg("magnifying-glass")}</button></span>'
             f'<span class="ui-tooltip-anchor"><button type="button" {btn} app-top-theme" aria-hidden="true" tabindex="-1"><span class="app-top-theme__icon">{ic.svg("moon")}</span></button></span>'
             f'<span class="ui-tooltip-anchor"><a {btn} app-top-repo" href="https://github.com/yjun1806/armatura" aria-hidden="true" tabindex="-1">{ic.svg("github-logo")}</a></span>'

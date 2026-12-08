@@ -198,6 +198,8 @@
   .app-brand { display: inline-flex; align-items: center; gap: var(--space-8); white-space: nowrap; }
   .app-brand__mark { flex: none; inline-size: var(--icon-lg); block-size: var(--icon-lg); }
   .app-top-theme__icon { display: inline-flex; }
+  /* 판 표기(공개 사이트에만, scripts/versioning.py): 검색 단추 앞 작은 글자 링크. 쪽 이름이 아니라 덧붙은 정보라 보조 글자색이다. 앞뒤 간격은 TopNav 글자 단추 규칙(12)이다 */
+  .app-top-version { color: var(--text-2); font-variant-numeric: tabular-nums; }
   .app-top-theme__icon[hidden] { display: none; }
   @container ui-top-nav (max-width: 599.98px) {
     .app-top-start { display: none; }

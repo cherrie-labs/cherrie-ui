@@ -183,7 +183,7 @@ def check_lines() -> list[str]:
 
 def render() -> str:
     texts = {name: (ROOT / name).read_text(encoding="utf-8") for name in {s[0] for s in SOURCES} | {"USING.md"}}
-    # Armatura 는 판을 내지 않는다. 이 요약이 어느 원본까지 옮겼는지는 CHANGELOG.md 맨 위 날짜 절로 적는다
+    # 이 요약이 어느 원본까지 옮겼는지는 CHANGELOG.md 맨 위 날짜 절로 적는다. 판(v0.1.N)은 커밋된 파일에 적지 않는다(scripts/versioning.py)
     latest = re.search(r"^## (\d{4}-\d{2}-\d{2})$", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"), flags=re.M)
     if not latest:
         raise SystemExit("CHANGELOG.md 에 날짜 절(## YYYY-MM-DD)이 없다")

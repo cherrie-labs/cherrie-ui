@@ -18476,12 +18476,12 @@ window.SystemData = {
       },
       {
        "t": "p",
-       "text": "**공개 주소에서 받기:** 원본을 복제하지 않고 전부를 쓸 때는 공개된 합본 두 파일을 받는다. npm 꾸러미는 내지 않는다. 아래 명령은 지금 `main`의 커밋을 `SHA`에 담고, 그 커밋의 두 파일을 raw 주소로 받는다. 다른 커밋에 고정하려면 `SHA=` 뒤에 그 커밋을 직접 넣는다."
+       "text": "**공개 주소에서 받기:** 원본을 복제하지 않고 전부를 쓸 때는 판을 하나 골라 그 판의 합본 두 파일을 받는다. npm 꾸러미는 내지 않는다. 판은 `v0.1.<N>`이고, PR이 병합될 때마다 N이 하나씩 오른다. 판 목록과 판마다 바뀐 내용은 <https://github.com/yjun1806/armatura/releases>에 있다. 아래 명령은 가장 새 판을 `TAG`에 담고, 그 판의 릴리스 파일 두 개를 받는다. 다른 판에 고정하려면 `TAG=` 뒤에 그 판(`v0.1.12` 꼴)을 직접 넣는다."
       },
       {
        "t": "code",
        "lang": "bash",
-       "text": "SHA=$(git ls-remote https://github.com/yjun1806/armatura.git main | cut -f1)\nmkdir -p vendor/armatura && cd vendor/armatura\ncurl -fsSLO \"https://raw.githubusercontent.com/yjun1806/armatura/$SHA/dist/armatura.css\"\ncurl -fsSLO \"https://raw.githubusercontent.com/yjun1806/armatura/$SHA/dist/armatura.js\"\necho \"$SHA\"   # 두 파일 첫 줄에 적을 커밋"
+       "text": "TAG=$(git ls-remote --tags --sort=-version:refname https://github.com/yjun1806/armatura.git 'v*' | head -1 | sed 's#.*refs/tags/##')\nmkdir -p vendor/armatura && cd vendor/armatura\ncurl -fsSLO \"https://github.com/yjun1806/armatura/releases/download/$TAG/armatura.css\"\ncurl -fsSLO \"https://github.com/yjun1806/armatura/releases/download/$TAG/armatura.js\"\nhead -1 armatura.css   # /* Armatura @v0.1.<N> (<커밋>) — 릴리스 주소 */"
       },
       {
        "t": "ol",
@@ -18499,7 +18499,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "두 파일 첫 줄에 `echo`가 찍은 커밋을 적는다(`/* Armatura @<git sha> */`)."
+           "text": "두 파일의 판 머리 줄(`/* Armatura @v0.1.<N> … */`)을 지우지 않는다. 다음에 따라잡을 때 이 판 뒤의 릴리스부터 읽는다."
           }
          ],
          "num": 2
@@ -18508,7 +18508,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "제품 쪽 `<link>`·`<script>`는 넣은 파일을 부른다. 공개 주소를 화면에서 바로 부르지 않는다 — `main`이 바뀌면 제품 화면이 예고 없이 바뀐다."
+           "text": "제품 쪽 `<link>`·`<script>`는 넣은 파일을 부른다. 파일을 넣지 않고 부르려면 판을 고정한 jsDelivr 주소를 쓴다. 공개 Pages 주소는 제품 화면에서 부르지 않는다 — PR이 병합될 때마다 바뀐다."
           }
          ],
          "num": 3
@@ -18516,8 +18516,17 @@ window.SystemData = {
        ]
       },
       {
+       "t": "code",
+       "lang": "text",
+       "text": "https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.1.<N>/dist/armatura.css\nhttps://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.1.<N>/dist/armatura.js"
+      },
+      {
        "t": "p",
-       "text": "GitHub Pages도 `main`의 두 파일을 아래 주소로 내보낸다. 다만 Pages는 병합 뒤 몇 분 늦게 다시 내보내므로, 받은 파일이 어느 커밋인지 정확히 적을 수 없다. 커밋을 정확히 고정하려면 위 raw 주소로 받는다."
+       "text": "jsDelivr 주소는 그 태그의 저장소 파일을 그대로 내보내므로 판 머리 줄이 없다. 판 머리가 있는 파일은 릴리스 파일과 Pages 주소다."
+      },
+      {
+       "t": "p",
+       "text": "GitHub Pages는 지금 `main`의 두 파일을 아래 주소로 내보낸다. 시험에만 쓴다. 첫 줄 판 머리가 그 사본의 판과 커밋이다."
       },
       {
        "t": "code",
@@ -18526,12 +18535,12 @@ window.SystemData = {
       },
       {
        "t": "p",
-       "text": "견본 테마는 `dist/` 밖, 저장소 맨 위 `themes/`에 있다. 아래 주소의 `<id>`에 테마 이름(`ink`·`forest`·`plum`)을 넣는다. 첫 줄이 raw 주소, 둘째 줄이 Pages 주소다."
+       "text": "견본 테마는 `dist/` 밖, 저장소 맨 위 `themes/`에 있다. 아래 주소의 `<id>`에 테마 이름(`ink`·`forest`·`plum`)을 넣는다. 첫 줄이 판 고정 주소, 둘째 줄이 Pages 주소다."
       },
       {
        "t": "code",
        "lang": "text",
-       "text": "https://raw.githubusercontent.com/yjun1806/armatura/$SHA/themes/<id>.css\nhttps://yjun1806.github.io/armatura/themes/<id>.css"
+       "text": "https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.1.<N>/themes/<id>.css\nhttps://yjun1806.github.io/armatura/themes/<id>.css"
       },
       {
        "t": "p",
@@ -18841,7 +18850,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "복사해 온 Armatura 파일은 보지 않는다. 이름이 `armatura.css`·`armatura.js`이거나, 첫 세 줄에 원본 머리(`/* Armatura @<sha> */`, `/* Armatura — …`, `/* @ds-bundle`)가 있거나, CSS가 `@layer armatura {` 블록을 여는 파일이다. 그래서 `tokens.css`·`bundle.css`를 따로 복사했거나 `armatura.min.css`처럼 이름을 바꿔도 빠진다."
+           "text": "복사해 온 Armatura 파일은 보지 않는다. 이름이 `armatura.css`·`armatura.js`이거나, 첫 세 줄에 원본 머리(`/* Armatura @v0.1.<N> …`, 예전 꼴 `/* Armatura @<sha> */`, `/* Armatura — …`, `/* @ds-bundle`)가 있거나, CSS가 `@layer armatura {` 블록을 여는 파일이다. 그래서 `tokens.css`·`bundle.css`를 따로 복사했거나 `armatura.min.css`처럼 이름을 바꿔도 빠진다."
           }
          ]
         },
@@ -21527,11 +21536,15 @@ window.SystemData = {
    "intro": [
     {
      "t": "p",
-     "text": "Armatura를 복사해 간 제품이 따라잡을 때 읽는 기록이다. Armatura는 판(버전)을 내지 않고, 바뀐 날짜로 묶는다. 가져갈 때 맨 위 절의 날짜를 제품 쪽에 적어 두고, 다음에는 그 날짜 절부터 읽는다(`docs/maintaining.md`). 가져간 날 절에는 가져간 뒤에 더한 항목이 있을 수 있어서다. 날짜마다 「복사해 간 제품이 고칠 것」을 먼저 읽는다. 나머지는 고치지 않아도 기존 화면이 깨지지 않는 추가다."
+     "text": "판별 변경은 GitHub 릴리스(<https://github.com/yjun1806/armatura/releases>)에 자동으로 쌓인다. `main`에 PR이 병합될 때마다 판 `v0.1.<N>`의 N이 하나 오르고, 릴리스 본문은 그 판에 들어간 PR 제목과 링크다(`docs/maintaining.md` 「판과 릴리스」)."
     },
     {
      "t": "p",
-     "text": "새 변경은 그날 날짜 절(`## 2026-12-08` 꼴)에 적는다. 맨 위 절이 오늘 날짜가 아니면 그 위에 오늘 날짜 절을 새로 연다. git tag는 달지 않는다."
+     "text": "이 파일은 Armatura를 복사해 간 제품이 따라잡을 때 읽는 기록이고, 바뀐 날짜로 묶는다. 가져갈 때 판과 맨 위 절의 날짜를 제품 쪽에 적어 두고, 다음에는 그 날짜 절부터 읽는다. 가져간 날 절에는 가져간 뒤에 더한 항목이 있을 수 있어서다. 날짜마다 「복사해 간 제품이 고칠 것」을 먼저 읽는다. 나머지는 고치지 않아도 기존 화면이 깨지지 않는 추가다."
+    },
+    {
+     "t": "p",
+     "text": "새 변경은 그날 날짜 절(`## 2026-12-08` 꼴)에 적는다. 맨 위 절이 오늘 날짜가 아니면 그 위에 오늘 날짜 절을 새로 연다. 판 태그는 손으로 달지 않는다. 워크플로가 단다."
     }
    ],
    "sections": [
@@ -21740,7 +21753,15 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "**에이전트용 짝 문서(2026-12-08):** 문서 사이트 쪽 153개(탐색 쪽 22 · 컴포넌트 101 · 템플릿 21 · 샘플 사이트 9)마다 에이전트가 읽는 마크다운을 `examples/sample-site/system/agents/`에 둔다. 사람이 쪽 링크를 주면 에이전트가 루트 `AGENTS.md`의 주소 규칙(`component.html?name=Button` → `agents/components/Button.md`, `?name=TemplateCalendar` → `agents/templates/Calendar.md`)으로 짝 문서를 열고, 불러올 파일 · 마크업 · 해야 할 것과 하지 말 것 · 좁은 폭 · 접근성 · 끝나면 확인할 것을 한 파일에서 읽는다. 템플릿 짝 문서에는 「이 템플릿 스타일로 만들기」 순서와 Armatura 두 줄을 공개 주소로 넣은 전체 마크업이 있다. `build.py`(`agents.py`)가 부품 README · `tokens.json` · `docs/foundations/` · `dist/components.json`에서 만들고, 쪽 `<head>`에 `rel=\"alternate\" type=\"text/markdown\"` 링크, 쪽 머리에 작은 「에이전트용 문서」 링크, 저장소 루트에 `llms.txt`(목록)와 `AGENTS.md`(진입 순서), `skills/armatura/SKILL.md`(Claude Code 스킬 초안)를 둔다. `dist/AGENTS.armatura.md`는 제품 안 규칙 요약으로 남는다. 템플릿 보기 창 주소(`templates.html#preview=TemplateAnalytics`)·미리보기만 연 창(`components/<이름>/preview.html`)·샘플 사이트의 쪽·테마 견본 화면(`theme-preview.html`)도 주소 규칙 표에 있고, 보기 창 설명 줄 끝에 그 템플릿의 「에이전트용 문서」 링크가 있다. 미리보기 122개·샘플 사이트 쪽·저장소 첫 주소·샘플 묶음 첫 주소의 `<head>`에도 짝 문서와 `llms.txt` 링크를 두고, 첫 주소 둘은 본문에도 `llms.txt`·`AGENTS.md` 링크를 둔다. 시험은 `tools/capture/test-agent-docs.mjs`."
+             "text": "**판과 릴리스(2026-12-08):** 판을 낸다. 저장소 루트 `VERSION`(`0.1`)이 주·부 판이고, `main`에 PR이 병합될 때마다 `.github/workflows/release.yml`이 기존 `v0.1.*` 태그 가운데 가장 큰 N에 1을 더한 태그(첫 판 `v0.1.0`)와 GitHub 릴리스를 만든다. 릴리스에는 첫 줄에 판 머리(`/* Armatura @v0.1.<N> (<커밋>) — 릴리스 주소 */`)를 찍은 `armatura.css`·`armatura.js`를 첨부한다. 같은 워크플로가 판을 찍은 사본을 GitHub Pages에 올려, 공개 문서 사이트 위 막대 검색 단추 앞에 판 글자 링크(「v0.1.12」, 그 판의 릴리스로)가 서고 `llms.txt`·짝 문서 `index.md`에 판 줄이 생긴다. 저장소에 커밋된 파일에는 자리표시만 있어 로컬에서 연 사이트에는 판 표기가 없고 만든 파일 검사도 그대로다. 제품은 판을 고정한 jsDelivr 주소(`…/gh/yjun1806/armatura@v0.1.<N>/…`)나 그 판의 릴리스 파일로 가져간다(`USING.md`, 짝 문서 「불러올 파일」의 새 열 「판 고정 주소(제품용)」). 판 셈·판 찍기는 `scripts/versioning.py`, 시험은 `scripts/test_versioning.py`(임시 git 저장소에서 태그 0개·`v0.1.0`~`2`·같은 커밋 재실행·`0.2`로 바꿈). 같은 날 앞서 정한 「판을 내지 않는다」는 뒤집었다(`docs/decisions.md` 「판을 낸다(0.1.N)」)."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**에이전트용 짝 문서(2026-12-08):** 문서 사이트 쪽 153개(탐색 쪽 22 · 컴포넌트 101 · 템플릿 21 · 샘플 사이트 9)마다 에이전트가 읽는 마크다운을 `examples/sample-site/system/agents/`에 둔다. 사람이 쪽 링크를 주면 에이전트가 루트 `AGENTS.md`의 주소 규칙(`component.html?name=Button` → `agents/components/Button.md`, `?name=TemplateCalendar` → `agents/templates/Calendar.md`)으로 짝 문서를 열고, 불러올 파일 · 마크업 · 해야 할 것과 하지 말 것 · 좁은 폭 · 접근성 · 끝나면 확인할 것을 한 파일에서 읽는다. 템플릿 짝 문서에는 「이 템플릿 스타일로 만들기」 순서와 Armatura 두 줄을 공개 주소로 넣은 전체 마크업이 있다. `build.py`(`agents.py`)가 부품 README · `tokens.json` · `docs/foundations/` · `dist/components.json`에서 만들고, 쪽 `<head>`에 `rel=\"alternate\" type=\"text/markdown\"` 링크, 쪽 머리에 작은 「에이전트용 문서」 링크, 저장소 루트에 `llms.txt`(목록)와 `AGENTS.md`(진입 순서), `skills/armatura/SKILL.md`(Claude Code 스킬 초안)를 둔다. `dist/AGENTS.armatura.md`는 제품 안 규칙 요약으로 남는다. 템플릿 보기 창 주소(`templates.html#preview=TemplateAnalytics`), 미리보기만 연 창(`components/<이름>/preview.html`)·샘플 사이트의 쪽·테마 견본 화면(`theme-preview.html`)도 주소 규칙 표에 있고, 보기 창 설명 줄 끝에 그 템플릿의 「에이전트용 문서」 링크가 있다. 미리보기 122개·샘플 사이트 쪽·저장소 첫 주소·샘플 묶음 첫 주소의 `<head>`에도 짝 문서와 `llms.txt` 링크를 두고, 첫 주소 둘은 본문에도 `llms.txt`·`AGENTS.md` 링크를 둔다. 시험은 `tools/capture/test-agent-docs.mjs`."
             }
            ]
           },
@@ -22491,7 +22512,7 @@ window.SystemData = {
          ]
         }
        ],
-       "count": 94
+       "count": 95
       }
      ]
     },
@@ -23719,7 +23740,7 @@ window.SystemData = {
           "blocks": [
            {
             "t": "p",
-            "text": "커밋하고 PR을 연다. `main`은 보호돼 있어 PR을 스쿼시 병합해야 들어간다. 병합하면 GitHub Pages가 문서 사이트를 다시 내보낸다."
+            "text": "커밋하고 PR을 연다. `main`은 보호돼 있어 PR을 스쿼시 병합해야 들어간다. 병합하면 `release` 워크플로가 판 태그와 릴리스를 만들고, 판을 찍은 사본으로 문서 사이트를 다시 내보낸다(아래 「판과 릴리스」)."
            }
           ],
           "num": 3
@@ -23734,11 +23755,74 @@ window.SystemData = {
       "blocks": [
        {
         "t": "p",
-        "text": "Armatura는 판(버전)을 내지 않는다. 바뀐 내용은 `CHANGELOG.md`의 오늘 날짜 절(`## 2026-12-08` 꼴)에 적는다. 맨 위 절이 오늘 날짜가 아니면 그 위에 새 날짜 절을 연다. 기본값이 바뀌어 복사해 간 제품이 고쳐야 하는 것이 있으면, 그 항목을 그 날짜 절의 「복사해 간 제품이 고칠 것」에 쓴다. `tokens.json`과 스크립트에는 판 번호가 없고, git tag도 달지 않는다."
+        "text": "바뀐 내용은 `CHANGELOG.md`의 오늘 날짜 절(`## 2026-12-08` 꼴)에 적는다. 맨 위 절이 오늘 날짜가 아니면 그 위에 새 날짜 절을 연다. 기본값이 바뀌어 복사해 간 제품이 고쳐야 하는 것이 있으면, 그 항목을 그 날짜 절의 「복사해 간 제품이 고칠 것」에 쓴다. 판마다의 변경 목록(병합된 PR 제목과 링크)은 GitHub 릴리스가 따로 쌓는다."
        },
        {
         "t": "p",
-        "text": "가져갈 때 `CHANGELOG.md` 맨 위 절의 날짜를 제품 쪽에 적고, 다음에는 그 날짜 절부터 위로 읽어 따라잡는다. 가져간 날 절도 다시 읽는 것은 가져간 뒤 같은 날에 더한 항목이 있을 수 있어서다."
+        "text": "가져갈 때 판(`v0.1.12` 꼴)과 `CHANGELOG.md` 맨 위 절의 날짜를 제품 쪽에 적는다. 다음에는 그 판 뒤의 릴리스와 그 날짜 절부터 위로 읽어 따라잡는다. 가져간 날 절도 다시 읽는 것은 가져간 뒤 같은 날에 더한 항목이 있을 수 있어서다."
+       }
+      ]
+     },
+     {
+      "title": "판과 릴리스",
+      "id": "y-3",
+      "blocks": [
+       {
+        "t": "p",
+        "text": "판은 `v<주>.<부>.<N>`이다. 주·부 판은 저장소 루트 `VERSION` 파일(`0.1`)이 정하고, N은 사람이 정하지 않는다. `main`에 PR 하나가 병합되면 `.github/workflows/release.yml`이 돈다. 이 워크플로가 같은 주·부 판의 태그(`v0.1.*`) 가운데 가장 큰 N에 1을 더해(태그가 없으면 0) 그 커밋에 태그를 달고 GitHub 릴리스를 만든다. 릴리스 본문은 GitHub가 지난 판 뒤 병합된 PR 제목과 링크로 채우고(`--generate-notes`), 판 머리를 찍은 `armatura.css`·`armatura.js`를 첨부한다. 목록은 <https://github.com/yjun1806/armatura/releases>."
+       },
+       {
+        "t": "ul",
+        "items": [
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**판을 올리지 않는다.** N은 병합마다 저절로 오른다. 태그를 손으로 달거나 지우지 않는다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**주·부 판 바꾸기:** 호환이 깨지는 큰 묶음을 낼 때 `VERSION`을 `0.2`로 바꾸는 PR을 병합한다. 그 병합 커밋이 `v0.2.0`이 되고 N은 0부터 다시 센다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**판을 커밋하지 않는다.** 저장소의 `dist/`·문서 사이트·`llms.txt`에는 판 자리표시만 있다. 배포 작업이 올릴 사본에서만 `python3 scripts/versioning.py stamp`로 판을 찍는다. 판 올림 커밋을 보호된 `main`에 밀어 넣을 수 없고, 판마다 파일이 바뀌면 만든 파일 검사(`test-built-fresh`)가 깨지기 때문이다. 로컬에서 연 문서 사이트(`file://`)에는 위 막대 판 표기가 없다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**다시 실행해도 같은 판:** 이미 판 태그가 있는 커밋이면 그 태그를 다시 쓰고, 릴리스가 있으면 건너뛴다. 사이트를 다시 올리려면 Actions 탭에서 `release`를 손으로 돌린다(`workflow_dispatch`)."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**몰린 병합:** 워크플로는 한 번에 하나만 돈다. 대기가 둘 넘게 쌓이면 GitHub가 가운데 대기를 지운다. 그 커밋은 태그 없이 다음 판 릴리스 노트에 함께 실린다."
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "t": "p",
+            "text": "**시험:** `python3 scripts/test_versioning.py`가 판 셈을 임시 git 저장소에서(태그 0개, `v0.1.0`~`2`, 같은 커밋 재실행, `0.2`로 바꿈), 판 찍기를 이 저장소 파일의 복사본에서 시험한다. 워크플로 문법은 `actionlint .github/workflows/release.yml`."
+           }
+          ]
+         }
+        ]
        }
       ]
      }
@@ -23892,13 +23976,17 @@ window.SystemData = {
       [
        "`ROADMAP.md`·`docs/maintaining.md`",
        "앞으로 할 일, 고친 뒤 다시 만들고 검사하는 순서"
+      ],
+      [
+       "`VERSION`·`.github/workflows/release.yml`·`scripts/versioning.py`",
+       "주·부 판(`0.1`), PR이 병합될 때마다 판 태그·릴리스를 만들고 판을 찍은 사본을 Pages에 올리는 워크플로, 그 워크플로가 부르는 판 셈·판 찍기(`docs/maintaining.md` 「판과 릴리스」)"
       ]
      ]
     },
     {
      "t": "code",
      "lang": "bash",
-     "text": "python3 scripts/build_tokens.py     # tokens.json → tokens.css, themes/themes.json → themes/*.css\npython3 scripts/build_bundle.py     # src → components/bundle.*, 전체 목록\npython3 scripts/build_dist.py       # dist/ 합본과 규칙 요약 파일\npython3 scripts/build_rules.py --check   # dist/AGENTS.armatura.md 가 docs/·USING.md 와 맞는지\npython3 scripts/check_contrast.py   # 글자·바탕 대비 검사\npython3 scripts/brand.py \"#E64885\"  # 대표색 하나로 brand 열 단계 만들기"
+     "text": "python3 scripts/build_tokens.py     # tokens.json → tokens.css, themes/themes.json → themes/*.css\npython3 scripts/build_bundle.py     # src → components/bundle.*, 전체 목록\npython3 scripts/build_dist.py       # dist/ 합본과 규칙 요약 파일\npython3 scripts/build_rules.py --check   # dist/AGENTS.armatura.md 가 docs/·USING.md 와 맞는지\npython3 scripts/check_contrast.py   # 글자·바탕 대비 검사\npython3 scripts/brand.py \"#E64885\"  # 대표색 하나로 brand 열 단계 만들기\npython3 scripts/test_versioning.py # 판 셈(임시 git 저장소)과 판 찍기 시험"
     },
     {
      "t": "p",

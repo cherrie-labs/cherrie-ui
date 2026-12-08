@@ -23,13 +23,24 @@ Armatura 저장소를 고치는 순서와 저장소 지도, 변형·확장하는
    - 화면을 바꿨으면 `node tools/capture/capture.mjs`(처음 한 번 `npm ci --prefix tools/capture`)로 모든 미리보기를 밝음·어두움 × 1200·390px로 찍어 검사한다. 실패가 있으면 종료 코드가 1이고, 결과는 `out/capture/<시각>/index.html`에서 본다. 지난 결과와 견주려면 `--compare <이전 폴더>`.
    - 화면을 바꿨으면 `examples/sample-site/index.html`(문서 사이트 개요로 넘어간다)을 열고 위 막대 「샘플」의 사이트에서 컴포넌트끼리 맞물린 화면을 본다. 점검 순서는 `examples/sample-site/README.md`와 샘플 쪽 끝에 있다.
    - 미리보기가 바뀌었거나 컴포넌트를 더했으면 `node tools/capture/thumbs.mjs --only <이름,…>`(전체는 인자 없이)로 목록 카드 썸네일을 다시 찍고 `python3 scripts/build_bundle.py`로 목록 카드를 다시 만든다.
-3. 커밋하고 PR을 연다. `main`은 보호돼 있어 PR을 스쿼시 병합해야 들어간다. 병합하면 GitHub Pages가 문서 사이트를 다시 내보낸다.
+3. 커밋하고 PR을 연다. `main`은 보호돼 있어 PR을 스쿼시 병합해야 들어간다. 병합하면 `release` 워크플로가 판 태그와 릴리스를 만들고, 판을 찍은 사본으로 문서 사이트를 다시 내보낸다(아래 「판과 릴리스」).
 
 ### 변경 기록과 따라잡기
 
-Armatura는 판(버전)을 내지 않는다. 바뀐 내용은 `CHANGELOG.md`의 오늘 날짜 절(`## 2026-12-08` 꼴)에 적는다. 맨 위 절이 오늘 날짜가 아니면 그 위에 새 날짜 절을 연다. 기본값이 바뀌어 복사해 간 제품이 고쳐야 하는 것이 있으면, 그 항목을 그 날짜 절의 「복사해 간 제품이 고칠 것」에 쓴다. `tokens.json`과 스크립트에는 판 번호가 없고, git tag도 달지 않는다.
+바뀐 내용은 `CHANGELOG.md`의 오늘 날짜 절(`## 2026-12-08` 꼴)에 적는다. 맨 위 절이 오늘 날짜가 아니면 그 위에 새 날짜 절을 연다. 기본값이 바뀌어 복사해 간 제품이 고쳐야 하는 것이 있으면, 그 항목을 그 날짜 절의 「복사해 간 제품이 고칠 것」에 쓴다. 판마다의 변경 목록(병합된 PR 제목과 링크)은 GitHub 릴리스가 따로 쌓는다.
 
-가져갈 때 `CHANGELOG.md` 맨 위 절의 날짜를 제품 쪽에 적고, 다음에는 그 날짜 절부터 위로 읽어 따라잡는다. 가져간 날 절도 다시 읽는 것은 가져간 뒤 같은 날에 더한 항목이 있을 수 있어서다.
+가져갈 때 판(`v0.1.12` 꼴)과 `CHANGELOG.md` 맨 위 절의 날짜를 제품 쪽에 적는다. 다음에는 그 판 뒤의 릴리스와 그 날짜 절부터 위로 읽어 따라잡는다. 가져간 날 절도 다시 읽는 것은 가져간 뒤 같은 날에 더한 항목이 있을 수 있어서다.
+
+### 판과 릴리스
+
+판은 `v<주>.<부>.<N>`이다. 주·부 판은 저장소 루트 `VERSION` 파일(`0.1`)이 정하고, N은 사람이 정하지 않는다. `main`에 PR 하나가 병합되면 `.github/workflows/release.yml`이 돈다. 이 워크플로가 같은 주·부 판의 태그(`v0.1.*`) 가운데 가장 큰 N에 1을 더해(태그가 없으면 0) 그 커밋에 태그를 달고 GitHub 릴리스를 만든다. 릴리스 본문은 GitHub가 지난 판 뒤 병합된 PR 제목과 링크로 채우고(`--generate-notes`), 판 머리를 찍은 `armatura.css`·`armatura.js`를 첨부한다. 목록은 <https://github.com/yjun1806/armatura/releases>.
+
+- **판을 올리지 않는다.** N은 병합마다 저절로 오른다. 태그를 손으로 달거나 지우지 않는다.
+- **주·부 판 바꾸기:** 호환이 깨지는 큰 묶음을 낼 때 `VERSION`을 `0.2`로 바꾸는 PR을 병합한다. 그 병합 커밋이 `v0.2.0`이 되고 N은 0부터 다시 센다.
+- **판을 커밋하지 않는다.** 저장소의 `dist/`·문서 사이트·`llms.txt`에는 판 자리표시만 있다. 배포 작업이 올릴 사본에서만 `python3 scripts/versioning.py stamp`로 판을 찍는다. 판 올림 커밋을 보호된 `main`에 밀어 넣을 수 없고, 판마다 파일이 바뀌면 만든 파일 검사(`test-built-fresh`)가 깨지기 때문이다. 로컬에서 연 문서 사이트(`file://`)에는 위 막대 판 표기가 없다.
+- **다시 실행해도 같은 판:** 이미 판 태그가 있는 커밋이면 그 태그를 다시 쓰고, 릴리스가 있으면 건너뛴다. 사이트를 다시 올리려면 Actions 탭에서 `release`를 손으로 돌린다(`workflow_dispatch`).
+- **몰린 병합:** 워크플로는 한 번에 하나만 돈다. 대기가 둘 넘게 쌓이면 GitHub가 가운데 대기를 지운다. 그 커밋은 태그 없이 다음 판 릴리스 노트에 함께 실린다.
+- **시험:** `python3 scripts/test_versioning.py`가 판 셈을 임시 git 저장소에서(태그 0개, `v0.1.0`~`2`, 같은 커밋 재실행, `0.2`로 바꿈), 판 찍기를 이 저장소 파일의 복사본에서 시험한다. 워크플로 문법은 `actionlint .github/workflows/release.yml`.
 
 ## `docs/repository.md`
 
@@ -51,6 +62,7 @@ Armatura는 판(버전)을 내지 않는다. 바뀐 내용은 `CHANGELOG.md`의 
 | `docs/principles.md`·`docs/foundations/` | 원칙과 기초 규칙. 문서 사이트 「원칙」·「기초」 쪽의 글이다 |
 | `docs/platform.md`·`docs/extending.md`·`docs/decisions.md` | 브라우저 기능과 스크립트 행동, 바꾸고 더하는 법, 사용자 결정으로 정한 예외의 이유 |
 | `ROADMAP.md`·`docs/maintaining.md` | 앞으로 할 일, 고친 뒤 다시 만들고 검사하는 순서 |
+| `VERSION`·`.github/workflows/release.yml`·`scripts/versioning.py` | 주·부 판(`0.1`), PR이 병합될 때마다 판 태그·릴리스를 만들고 판을 찍은 사본을 Pages에 올리는 워크플로, 그 워크플로가 부르는 판 셈·판 찍기(`docs/maintaining.md` 「판과 릴리스」) |
 
 ```bash
 python3 scripts/build_tokens.py     # tokens.json → tokens.css, themes/themes.json → themes/*.css
@@ -59,6 +71,7 @@ python3 scripts/build_dist.py       # dist/ 합본과 규칙 요약 파일
 python3 scripts/build_rules.py --check   # dist/AGENTS.armatura.md 가 docs/·USING.md 와 맞는지
 python3 scripts/check_contrast.py   # 글자·바탕 대비 검사
 python3 scripts/brand.py "#E64885"  # 대표색 하나로 brand 열 단계 만들기
+python3 scripts/test_versioning.py # 판 셈(임시 git 저장소)과 판 찍기 시험
 ```
 
 만든 파일(`tokens.css` · `components/bundle.*` · `components/Catalog/preview.html` · `dist/` · `examples/sample-site/system/assets/data.js`·`component-docs.js`, README 의 `count:` 표식 안 숫자)은 손으로 고치지 않는다. 브랜치를 합칠 때 이 파일들이 충돌하면 원본(`src/` · `components/*/README.md`·`preview.html` · `tokens.json`)만 풀고, main 위에서 위 명령과 `python3 examples/sample-site/system/build.py`를 다시 돌려 만든다.

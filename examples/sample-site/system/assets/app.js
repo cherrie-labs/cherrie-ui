@@ -242,6 +242,11 @@
   /* 상표: Armatura 상징(docs/brand/mark.svg 와 같은 도형) + 이름. ㄱ 은 currentColor 라 상표 글자색(--text)을 따라 어두운 테마에서 밝아지고,
      본문 면은 체리 키 색(brand-400 #E64885)으로 고정한다 — 상징의 색은 테마로 바꾸지 않는다(docs/brand/README.md).
      링크 이름은 글자 「Armatura」 하나다. 상징은 aria-hidden 이라 읽지 않는다 */
+  /* 판 표기: 공개 사이트에 올릴 사본에서만 배포 작업(scripts/versioning.py stamp)이 이 값을 「v0.1.12」 같은 태그로 바꾼다.
+     저장소에 커밋된 값은 자리표시라 로컬 사본(file://)에서는 판 표기를 그리지 않는다. 마크업은 versioning.py 의 version_link 와 같다 */
+  const SITE_VERSION = "__ARMATURA_VERSION__";
+  const versionLink = () => /^v\d+\.\d+\.\d+$/.test(SITE_VERSION)
+    ? `<a class="ui-btn ui-btn--text ui-btn--sm app-top-version" href="https://github.com/yjun1806/armatura/releases/tag/${SITE_VERSION}" aria-label="${SITE_VERSION} 릴리스 노트">${SITE_VERSION}</a>` : "";
   const BRAND_MARK = '<svg class="app-brand__mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 4H40A4 4 0 0 1 44 8V12A4 4 0 0 1 40 16H20A4 4 0 0 0 16 20V40A4 4 0 0 1 12 44H8A4 4 0 0 1 4 40V8A4 4 0 0 1 8 4Z" fill="currentColor"/><rect x="21" y="21" width="23" height="23" rx="5" fill="#E64885"/></svg>';
   function renderShell(shell) {
     const main = shell.querySelector(":scope > .ui-page");
@@ -258,7 +263,7 @@
     const top = document.createElement("header");
     top.className = "ui-top-nav ui-top-nav--full ui-top-nav--center";
     top.setAttribute("data-ui", "top-nav");
-    top.innerHTML = `<div class="ui-top-nav__inner"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-top-nav__toggle" data-ui-open="site-menu" aria-label="메뉴 열기" aria-haspopup="dialog"><i class="ui-icon" data-icon="list"></i></button><a class="ui-top-nav__brand app-brand" href="${esc(href("index.html"))}">${BRAND_MARK}Armatura</a><nav class="ui-top-nav__links" aria-label="구역">${sectionLinks()}</nav><div class="ui-top-nav__actions">${searchBtn}${themeBtn}${repoBtn}${start}</div></div>`;
+    top.innerHTML = `<div class="ui-top-nav__inner"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-top-nav__toggle" data-ui-open="site-menu" aria-label="메뉴 열기" aria-haspopup="dialog"><i class="ui-icon" data-icon="list"></i></button><a class="ui-top-nav__brand app-brand" href="${esc(href("index.html"))}">${BRAND_MARK}Armatura</a><nav class="ui-top-nav__links" aria-label="구역">${sectionLinks()}</nav><div class="ui-top-nav__actions">${versionLink()}${searchBtn}${themeBtn}${repoBtn}${start}</div></div>`;
     /* 쪽 HTML 의 정적 겉 틀 뼈대(build.py 의 shell.py, data-shell-static)는 같은 자리의 진짜 틀로 바꾼다 — 첫 그리기와 같은 자리다 */
     const staticTop = shell.previousElementSibling && shell.previousElementSibling.matches(".ui-top-nav[data-shell-static]") ? shell.previousElementSibling : null;
     if (staticTop) staticTop.replaceWith(top); else shell.parentNode.insertBefore(top, shell);

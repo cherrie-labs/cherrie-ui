@@ -15,7 +15,8 @@
 두 길 중 하나를 고른다.
 
 - **복사(권하는 길):** 이 저장소의 `dist/armatura.css`(토큰 포함)와 `dist/armatura.js`를 제품 저장소에 넣는다. 필요한 컴포넌트만 담으려면 `python3 scripts/build_dist.py --pick Button,Badge,Table -o <폴더>`로 만든다.
-- **공개 주소:** 시험 삼아 쓸 때는 `https://yjun1806.github.io/armatura/dist/armatura.css`와 `…/dist/armatura.js`를 바로 불러도 된다. `main`이 바뀌면 화면도 예고 없이 바뀌므로 제품에는 복사한 파일을 쓴다.
+- **공개 주소(시험용):** 시험 삼아 쓸 때는 `https://yjun1806.github.io/armatura/dist/armatura.css`와 `…/dist/armatura.js`를 바로 불러도 된다. 공개 주소는 `main`을 내보내므로 PR이 병합될 때마다 바뀐다.
+- **판 고정 주소(제품용):** PR이 병합될 때마다 판 `v0.1.<N>`이 하나씩 오른다([릴리스 목록](https://github.com/yjun1806/armatura/releases)). 제품은 `https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.1.<N>/dist/armatura.css`(`…/dist/armatura.js`)처럼 판을 고정해 부르거나, 그 판의 릴리스 파일(`https://github.com/yjun1806/armatura/releases/download/v0.1.<N>/armatura.css`)을 내려받아 넣는다.
 
 ### 2. 불러온다
 
