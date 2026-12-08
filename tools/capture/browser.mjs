@@ -12,6 +12,8 @@ import { chromium } from 'playwright-core';
 const INSTALL = 'node tools/capture/node_modules/playwright-core/cli.js install chromium-headless-shell';
 let warned = false;
 let reaped = false;
+// 띄운 브라우저가 어느 쪽인지: 'headless-shell'(전용) 또는 'chrome'(설치된 Chrome 대체). browserKind 로 읽는다
+const kinds = new WeakMap();
 
 function reapOrphans() {
   if (reaped || process.platform === 'win32') return;
@@ -27,16 +29,28 @@ function reapOrphans() {
   } catch { /* ps 가 없으면 건너뛴다 */ }
 }
 
+// 캡처는 Chrome 일 때만 찍기를 한 줄로 세운다(capture.mjs shotLock). 전용 브라우저는 동시에 찍어도 그림이 섞이지 않았다
+export function browserKind(browser) {
+  return kinds.get(browser) || 'unknown';
+}
+
+// ARMATURA_BROWSER=chrome 이면 처음부터 설치된 Chrome 으로 띄운다(대체 경로 시험용)
 export async function launchBrowser(options = {}) {
   reapOrphans();
+  if (process.env.ARMATURA_BROWSER === 'chrome' && !options.channel) options = { ...options, channel: 'chrome' };
+  const kind = options.channel ? String(options.channel) : 'headless-shell';
   try {
-    return await chromium.launch({ headless: true, ...options });
+    const browser = await chromium.launch({ headless: true, ...options });
+    kinds.set(browser, kind);
+    return browser;
   } catch (error) {
     if (!/Executable doesn't exist/.test(String(error?.message))) throw error;
     if (!warned) {
       warned = true;
       console.warn(`전용 창 없는 브라우저가 없어 설치된 Chrome 으로 띄웁니다. 설치: ${INSTALL}`);
     }
-    return chromium.launch({ channel: 'chrome', headless: true, ...options });
+    const browser = await chromium.launch({ channel: 'chrome', headless: true, ...options });
+    kinds.set(browser, 'chrome');
+    return browser;
   }
 }

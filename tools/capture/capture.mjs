@@ -5,7 +5,8 @@ import os from 'node:os';
 import http from 'node:http';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { launchBrowser } from './browser.mjs';
+import { launchBrowser, browserKind } from './browser.mjs';
+import { settleInit, settle } from './settle.mjs';
 import { audit, auditLayout, auditPage, auditNarrow, auditWrap, auditIconStart, auditHitOverlap, PAGE_GATES, NARROW_GATES, WRAP_WARNINGS } from './audit.mjs';
 import { loadLayoutTokens, bundleClasses, componentReadmes } from './layout-tokens.mjs';
 import { eagerImagesInit, loadImages } from './images.mjs';
@@ -75,7 +76,7 @@ const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&':'&amp;', '
 const widths = (options.widths || '1200,700,390').split(',').map(w => Number(w.trim()));
 if (!widths.length || widths.some(w => !Number.isInteger(w) || w < 320)) throw new Error('--widths 는 320 이상 정수를 쉼표로 잇는다: ' + options.widths);
 const conditions = widths.flatMap(width => ['light', 'dark'].map(theme => ({ width, theme, id: `${theme}-${width}` })));
-const report = { version: 1, startedAt: now.toISOString(), root, output: out, compare, conditions, components: names, samples: Object.fromEntries(names.filter(n => samples.has(n)).map(n => [n, samples.get(n)])), captures: [], notes: ['정지 화면만 검사하며 닫힌 메뉴·대화상자와 상호작용 이후 상태는 열지 않습니다. 주소로 연 겹침(모달·팝오버)이 있는 상태 화면은 창 높이(900, 600px 미만은 844)로만 찍습니다.', '배경 이미지·그라데이션·겹친 형제 요소·가상 요소의 글자는 대비 계산에서 완전히 재현하지 못합니다. unsupported 항목과 캡처를 함께 확인하세요.', '반복 애니메이션은 끄지 않으며 2초 뒤의 프레임을 찍습니다. 픽셀 비교는 글꼴·브라우저·시간 의존 콘텐츠의 영향도 받습니다.'] };
+const report = { version: 1, startedAt: now.toISOString(), root, output: out, compare, conditions, components: names, samples: Object.fromEntries(names.filter(n => samples.has(n)).map(n => [n, samples.get(n)])), captures: [], notes: ['정지 화면만 검사하며 닫힌 메뉴·대화상자와 상호작용 이후 상태는 열지 않습니다. 주소로 연 겹침(모달·팝오버)이 있는 상태 화면은 창 높이(900, 600px 미만은 844)로만 찍습니다.', '배경 이미지·그라데이션·겹친 형제 요소·가상 요소의 글자는 대비 계산에서 완전히 재현하지 못합니다. unsupported 항목과 캡처를 함께 확인하세요.', '쪽이 조용해질 때(기다리는 타이머·끝나는 애니메이션·요청이 없을 때)까지 기다려 찍습니다. 반복 애니메이션은 끄지 않으며, 있으면 2초 뒤의 프레임을 찍습니다. 픽셀 비교는 글꼴·브라우저·시간 의존 콘텐츠의 영향도 받습니다.'] };
 // 간격·조작 높이 눈금은 tokens.json 에서만 읽는다(layout-tokens.mjs). auditLayout·auditPage 가 같은 목록을 쓴다
 const layoutTokens = await loadLayoutTokens(root);
 // 쪽 단위 검사(auditPage): 샘플 사이트의 밝음 1200·700·390. 부품 미리보기는 밝음 1200·390 에서 시작선 판정 둘과 표·짧은 칸 판정 다섯만(아래 PREVIEW_PAGE_CHECKS). 관문 열둘(PAGE_GATES)과 이유 없는 건너뛰기는 기본 실패(item.failures 의 'page'),
@@ -198,9 +199,12 @@ async function settleMermaid(page, timeout = 20000) {
 }
 // Chrome 은 16,384px 보다 긴 전체 쪽 그림에서 그 아래를 쪽 맨 위 조각으로 다시 채웠다. 그보다 긴 쪽은 16,000px 씩 잘라 찍어 잇는다(png.mjs)
 const PIECE = 16000;
-// 찍기(screenshot)를 차례로 세운다. 불러오기·기다리기·검사는 그대로 동시에 한다
-let shotQueue = Promise.resolve();
+// 설치된 Chrome 으로 띄웠을 때만 찍기(screenshot)를 차례로 세운다(serialShots). 불러오기·기다리기·검사는 그대로 동시에 한다.
+// Chrome 에서는 여러 탭이 동시에 전체 쪽을 찍으면 화면 밖 부분이 다른 탭·예전 크기의 조각으로 채워졌다.
+// 전용 브라우저(chromium-headless-shell)는 63장을 잠금 없이 8개 동시에 찍어도 차이가 재촬영 흔들림 수준이라 세우지 않는다
+let shotQueue = Promise.resolve(), serialShots = true;
 function shotLock(task) {
+  if (!serialShots) return task();
   const run = shotQueue.then(task, task);
   shotQueue = run.catch(() => {});
   return run;
@@ -246,12 +250,16 @@ try {
   const origin = `http://127.0.0.1:${server.address().port}`;
   browser = await launchBrowser();
   report.browser = browser.version();
+  serialShots = browserKind(browser) !== 'headless-shell';
+  report.shots = { browser: browserKind(browser), serial: serialShots };
   // 쪽마다 따로 연 컨텍스트에서 찍는다. 한 컨텍스트를 함께 쓰면 같은 사이트의 다른 쪽이 localStorage 를 바꿔
   // 같은 상태 화면이 조건마다 달라졌다(store-checkout-done 이 어떤 조건에서는 빈 장바구니로 찍혔다)
   async function jobContext(job) {
     const ctx = await browser.newContext({ viewport: { width: job.width, height: job.height }, colorScheme: job.theme, reducedMotion: 'no-preference', locale: 'ko-KR', timezoneId: 'Asia/Seoul' });
     // 지연 로딩 사진: 문서에 들어오는 img 를 그 자리에서 eager 로 바꾼다(데이터를 받은 뒤 그리는 샘플 포함). images.mjs
     await ctx.addInitScript(eagerImagesInit);
+    // 쪽 스크립트의 짧은 setTimeout·requestAnimationFrame 을 센다(settle.mjs). 데이터를 늦게 넘겨 그리는 샘플을 고정 2초 없이 기다린다
+    await ctx.addInitScript(settleInit);
     // Actually fetch Google Fonts and external CDN resources; bound a stalled network.
     await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, async route => {
       try { await route.fulfill({ response: await route.fetch({ timeout: 15000 }) }); }
@@ -271,7 +279,7 @@ try {
       try { const ctx = await jobContext(job); return { ctx, page: await ctx.newPage() }; }
       catch (error) {
         if (attempt || used.isConnected()) throw error;
-        if (browser === used) relaunching ||= launchBrowser().then(b => { browser = b; report.browserRelaunched = (report.browserRelaunched || 0) + 1; }).finally(() => { relaunching = null; });
+        if (browser === used) relaunching ||= launchBrowser().then(b => { browser = b; serialShots = browserKind(b) !== 'headless-shell'; report.shots.serial ||= serialShots; report.browserRelaunched = (report.browserRelaunched || 0) + 1; }).finally(() => { relaunching = null; });
         await relaunching;
       }
     }
@@ -291,7 +299,11 @@ try {
       }
       page.on('console', message => { if (message.type() === 'error') item.consoleErrors.push(message.text()); });
       page.on('pageerror', error => item.pageErrors.push(error.message));
-      page.on('requestfailed', request => item.networkFailures.push({ url: request.url(), error: request.failure()?.errorText }));
+      // 끝나지 않은 요청은 기다리기(settle)가 센다
+      const requests = new Set();
+      page.on('request', request => requests.add(request));
+      page.on('requestfinished', request => requests.delete(request));
+      page.on('requestfailed', request => { requests.delete(request); item.networkFailures.push({ url: request.url(), error: request.failure()?.errorText }); });
       try {
         // Samples carry no data-theme, so the system setting picks the theme, as in a real product.
         await page.emulateMedia({ colorScheme: job.theme });
@@ -300,8 +312,9 @@ try {
           await Promise.race([document.fonts.ready, new Promise(resolve => setTimeout(resolve, 10000))]);
           return { status: document.fonts.status, faces: [...document.fonts].map(f => ({ family: f.family, status: f.status })) };
         });
-        await page.waitForTimeout(2000);
-        // 스크립트가 늦게 그린 쪽(문서 사이트 상세의 예시 틀)은 2초 뒤에야 iframe 이 생긴다. 한 번 더 eager 로 바꾸고 기다린 뒤 높이 알림을 받는다
+        // 예전의 고정 2초 대신 쪽이 조용해질 때까지 기다린다(settle.mjs). 조용해진 뒤에도 반복 애니메이션이 돌면 2초 뒤의 프레임을 찍는다
+        item.settle = await settle(page, requests);
+        // 스크립트가 늦게 그린 쪽(문서 사이트 상세의 예시 틀)은 iframe 이 늦게 생긴다. 한 번 더 eager 로 바꾸고 기다린 뒤 높이 알림을 받는다
         const late = await loadImages(page);
         if (late.frames) await page.waitForTimeout(1500);
         item.mermaid = await settleMermaid(page);
@@ -345,11 +358,12 @@ try {
         // 쪽 검사가 실제 화면에 없는 간격(막대 위 31px)을 결함으로 잡았다(Sample-store-product 390)
         if (!overlays.length) { await page.evaluate(scrollHome); item.shot.bottomBars = await page.evaluate(dropBottomBars); }
         const { marks, skipped: marksSkipped, short: controlsShort, controls: controlsSeen } = await page.evaluate(exampleMarks);
-        // 한 번에 한 쪽만 찍는다(shotLock). 여러 탭이 동시에 전체 쪽(fullPage)을 찍으면 Chrome 이 화면 밖 부분을 다른 탭·예전 크기의 조각으로 채운 그림을 돌려줬다.
+        // 설치된 Chrome 으로 띄웠으면 한 번에 한 쪽만, 앞으로 꺼내 찍는다(shotLock·bringToFront). 여러 탭이 동시에 전체 쪽(fullPage)을 찍으면 Chrome 이 화면 밖 부분을 다른 탭·예전 크기의 조각으로 채운 그림을 돌려줬다.
         // 위 800px 쯤 되는 띠가 아래로 되풀이되거나 700px 쪽에 1200px 배치의 조각이 섞였고, 그 자리의 예시 틀 막대가 조작 묶음 없이 보이거나 다른 예시 막대로 바뀌었다.
+        // 전용 브라우저는 둘 다 하지 않는다. 섞임은 아래 그림 판정(image-repeat·image-width·example-controls)이 계속 본다.
         // 찍기 직전과 직후의 스크롤 자리를 함께 남긴다(찍을 때 scrollY 0 판정)
         const shoot = ({ fullPage, truncate }) => shotLock(async () => {
-          await page.bringToFront();
+          if (serialShots) await page.bringToFront();
           const before = await page.evaluate(scrollState);
           let png;
           const size = fullPage ? await page.evaluate(() => ({ w: document.documentElement.scrollWidth, h: document.documentElement.scrollHeight })) : null;
