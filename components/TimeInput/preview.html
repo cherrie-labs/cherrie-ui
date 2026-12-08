@@ -16,13 +16,15 @@
   /* 결과 줄은 한글 문장이라 본문 글꼴로 쓴다(고정폭 글꼴의 넓은 빈칸에서 낱말 사이가 벌어진다). 숫자는 자릿수 폭을 맞춘다 */
   .pv-out { margin: 0; font: var(--type-body-sm); font-variant-numeric: tabular-nums; color: var(--text-2); }
   .pv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-16); align-items: start; }
+  /* 견본 묶음 사이는 gap-section 하나다(쪽 바로 아래 견본 틀) */
+  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--gap-section); }
 </style>
 </head>
 <body class="ui-root">
 <form class="pv-stack" onsubmit="return false">
 
   <div class="pv-set" data-example="회의 시각">
-    <span class="pv-cap">눌러 보기 — 회의 시각. 목록(30분 간격)에서 고르거나 14:30 · 오후 2:30 처럼 직접 입력한다</span>
+    <div class="pv-cap">눌러 보기 — 회의 시각. 목록(30분 간격)에서 고르거나 14:30 · 오후 2:30 처럼 직접 입력한다</div>
     <div class="ui-field ui-time-input" id="ti-meet" data-ui="time-input" data-name="meeting_time" data-step="30" data-min="09:00" data-max="18:00" data-value="14:00">
       <label class="ui-field__label" for="ti-meet-in">회의 시각</label>
       <input class="ui-input" id="ti-meet-in" placeholder="14:30">

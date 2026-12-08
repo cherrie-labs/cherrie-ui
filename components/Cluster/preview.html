@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-page { display: grid; gap: var(--space-24); max-width: var(--bp-md); margin-inline: auto; }
+  .pv-page { display: grid; gap: var(--gap-section); max-width: var(--bp-md); margin-inline: auto; }
   .pv-controls { display: flex; flex-wrap: wrap; gap: var(--space-16); }
   .pv-controls .ui-field { width: 160px; }
   .pv-stage { padding: var(--space-16); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
@@ -21,9 +21,9 @@
     <p class="pv-cap">눌러 보기 — 간격과 정렬을 바꾸고, 점선 상자의 오른쪽 아래 모서리를 끌어 폭을 줄인다</p>
     <div class="pv-controls">
       <div class="ui-field"><label class="ui-field__label" for="cl-gap">간격</label>
-        <div class="ui-select-wrap"><select class="ui-select" id="cl-gap"><option value="4">space-4</option><option value="8" selected>space-8</option><option value="12">space-12</option><option value="16">space-16</option><option value="24">space-24</option></select></div></div>
+        <div class="ui-select-wrap"><select class="ui-select" id="cl-gap"><option value="4">space-4</option><option value="8" selected>space-8</option><option value="12">space-12</option><option value="16">space-16</option><option value="24">space-24</option></select><i class="ui-icon" data-icon="caret-down"></i></div></div>
       <div class="ui-field"><label class="ui-field__label" for="cl-just">가로 정렬</label>
-        <div class="ui-select-wrap"><select class="ui-select" id="cl-just"><option value="">기본(시작)</option><option value="center">가운데</option><option value="end">끝</option><option value="between">양끝</option></select></div></div>
+        <div class="ui-select-wrap"><select class="ui-select" id="cl-just"><option value="start">기본(시작)</option><option value="center">가운데</option><option value="end">끝</option><option value="between">양끝</option></select><i class="ui-icon" data-icon="caret-down"></i></div></div>
     </div>
     <p class="pv-code" id="cl-code">class="ui-cluster ui-cluster--8"</p>
     <div class="pv-stage"><div class="pv-width">
@@ -46,7 +46,7 @@
 <script>
   (() => {
     const demo = document.getElementById("cl-demo"), gap = document.getElementById("cl-gap"), j = document.getElementById("cl-just"), code = document.getElementById("cl-code");
-    function apply() { demo.className = `ui-cluster ui-cluster--${gap.value}${j.value ? ` ui-cluster--${j.value}` : ""}`; code.textContent = `class="${demo.className}"`; }
+    function apply() { demo.className = `ui-cluster ui-cluster--${gap.value}${j.value !== "start" ? ` ui-cluster--${j.value}` : ""}`; code.textContent = `class="${demo.className}"`; }
     gap.addEventListener("change", apply); j.addEventListener("change", apply);
   })();
 </script>

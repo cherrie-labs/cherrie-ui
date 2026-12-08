@@ -51,9 +51,14 @@ try {
   r = await run(`<div style="display:flex;flex-wrap:wrap;width:200px"><span style="flex-basis:100%">제목</span><div style="display:flex;margin-inline-start:auto"><button class="ui-btn ui-btn--ghost" aria-label="오른쪽에 민 묶음">${svg}</button><button class="ui-btn ui-btn--ghost" aria-label="둘째">${svg}</button></div></div>`);
   assert(!flagged(r, '오른쪽에 민 묶음'), 'margin-inline-start: auto 로 오른쪽 끝에 민 묶음은 감겨도 줄 맨 앞이 아니다');
 
+  r = await run(`<section style="display:grid;width:240px"><p>칸 제목</p><button class="ui-btn ui-btn--text">17개 더 보기</button></section>`);
+  assert(!flagged(r, '17개 더 보기'), '칸 폭으로 늘린 단추의 가운데 글자는 줄 맨 앞 글자가 아니다: ' + JSON.stringify(r.warnings));
+  r = await run(`<section style="display:grid;width:240px"><p>칸 제목</p><button class="ui-btn ui-btn--text" style="justify-content:flex-start;padding-inline:40px">왼쪽 글자</button></section>`);
+  assert(flagged(r, '왼쪽 글자'), '늘린 단추라도 글자가 왼쪽에 붙어 들어가 있으면 잡는다');
+
   // 좁은 List: 본문 아래 줄로 내려간 첫 동작 단추는 부품 규칙으로 통과한다
   await page.setViewportSize({ width: 390, height: 900 });
   r = await run(`<ul class="ui-list ui-list--divided"><li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">알림 제목이 길어 본문 아래로 동작이 내려간다</span><span class="ui-list__description">설명</span></span><span class="ui-list__actions"><button class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="읽음 표시">${svg}</button></span></div></li></ul>`);
   assert(r.checked >= 1 && !flagged(r, '읽음 표시'), JSON.stringify(r.warnings));
-  console.log('PASS: 줄 맨 앞 아이콘 시작선 — 양성 4(ghost·토글 아이콘·토글 글자·말풍선 고정점) · 더 당겨짐 3(두 번 당김·둘째 단추·글 뒤 단추) · 음성 9(ui-flush-start·토글 테두리·Composer·상자 단추·앞 글자·묶음·가운데·끝 정렬·오른쪽에 민 묶음) · 좁은 List');
+  console.log('PASS: 줄 맨 앞 아이콘 시작선 — 양성 4(ghost·토글 아이콘·토글 글자·말풍선 고정점) · 더 당겨짐 3(두 번 당김·둘째 단추·글 뒤 단추) · 음성 10(ui-flush-start·토글 테두리·Composer·상자 단추·앞 글자·묶음·가운데·끝 정렬·오른쪽에 민 묶음·칸 폭 단추 가운데 글자) · 늘린 단추 왼쪽 글자 · 좁은 List');
 } finally { await browser.close(); }

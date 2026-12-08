@@ -14,6 +14,8 @@
   .pv-phone { width: 390px; max-width: 100%; margin-inline: auto; height: 520px; border: 1px solid var(--border-strong); border-radius: var(--radius-xl); overflow: hidden; }
   /* 휴대폰 틀 견본은 이름표와 함께 틀 폭(390)으로 묶어 가운데에 둔다(한쪽 빈 상자) */
   @media (min-width: 600px) { .pv-block:has(> .pv-phone) { max-width: 390px; margin-inline: auto; } }
+  /* 견본 묶음 사이는 gap-section 하나다(쪽 바로 아래 견본 틀) */
+  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--gap-section); }
 </style></head>
 <body class="ui-root">
 <div class="pv-page">

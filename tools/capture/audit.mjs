@@ -289,7 +289,7 @@ export function audit() {
 // 보이는 시작선은 단추 가장자리가 아니라 아이콘(글자)의 왼쪽 끝이다. 그 끝이 줄의 시작선(단추를 감싼 상자들의 안쪽 왼쪽 끝 중 가장 안쪽)보다
 // 0.5px 넘게 들어가 있으면 잡는다. 고치는 법은 단추에 ui-flush-start(--_flush 만큼 음수 여백)다.
 // 거꾸로 더 당겨진 것도 잡는다: 아이콘이 시작선보다 0.5px 넘게 밖에 있거나(이미 맞은 단추에 음수 여백을 또 줌), 음수 여백을 받은 단추가 같은 줄의 앞 요소와 겹친다(줄 맨 앞이 아닌 단추에 ui-flush-start).
-// 빼는 경우: 가운데·오른쪽 정렬 줄(표의 동작 칸), margin-inline-start: auto 로 오른쪽 끝에 민 묶음, 같은 줄에서 아이콘 앞에 다른 글자·요소가 있음, 단추가 상자를 채우는 묶음(Toolbar·ToggleGroup·분할 선택·단추 묶음·쪽 넘김·달력 머리·예시 틀 조작 묶음),
+// 빼는 경우: 가운데·오른쪽 정렬 줄(표의 동작 칸), 담은 상자 폭을 다 쓰는 단추의 가운데 글자(보드 칸의 「더 보기」), margin-inline-start: auto 로 오른쪽 끝에 민 묶음, 같은 줄에서 아이콘 앞에 다른 글자·요소가 있음, 단추가 상자를 채우는 묶음(Toolbar·ToggleGroup·분할 선택·단추 묶음·쪽 넘김·달력 머리·예시 틀 조작 묶음),
 // 겹쳐 뜨는 층(메뉴·대화상자·말풍선 등)
 export function auditIconStart() {
   const TOL = .5, warnings = [];
@@ -310,6 +310,14 @@ export function auditIconStart() {
     return true;
   }
   const contentLeft = el => { const s = style(el); return rect(el).left + parseFloat(s.borderLeftWidth) + parseFloat(s.paddingLeft); };
+  function inkRight(b) {
+    const xs = [];
+    for (const svg of b.querySelectorAll('svg')) if (visible(svg)) xs.push(rect(svg).right);
+    const walker = document.createTreeWalker(b, NodeFilter.SHOW_TEXT, { acceptNode: n => n.textContent.trim() && !n.parentElement.closest('.ui-sr-only, .ui-badge') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+    const range = document.createRange();
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) { range.selectNodeContents(n); for (const q of range.getClientRects()) if (q.width > .5) xs.push(q.right); }
+    return xs.length ? Math.max(...xs) : null;
+  }
   function inkLeft(b) {
     const xs = [];
     for (const svg of b.querySelectorAll('svg')) if (visible(svg)) xs.push(rect(svg).left);
@@ -341,6 +349,11 @@ export function auditIconStart() {
     }
     const inset = ink - r.left;
     if (inset <= TOL) continue;
+    // 칸 폭으로 늘린 단추의 가운데 글자(보드 칸 맨 아래 「17개 더 보기」처럼 줄 폭을 다 쓰는 단추)는 줄 맨 앞 글자가 아니다.
+    // 단추가 담은 상자의 안쪽 폭을 다 쓰고(1px 안, 칸 폭으로 늘어남) 글자 좌우 빈 폭이 같으면(2px 안) 가운데 정렬 줄로 보고 뺀다
+    const inkR = inkRight(b), host = b.parentElement, hs = style(host);
+    const hostWidth = rect(host).width - parseFloat(hs.paddingLeft) - parseFloat(hs.paddingRight) - parseFloat(hs.borderLeftWidth) - parseFloat(hs.borderRightWidth);
+    if (inkR != null && Math.abs(inset - (r.right - inkR)) <= 2 && r.width >= hostWidth - 1 && r.width - (inkR - ink) > 48) continue;
     // 줄 상자: 가로로 놓인 칸(flex 가로 줄·inline·여러 열 grid의 칸)이면 그 부모로 올라간다. 세로로 쌓는 상자에서 멈춘다.
     // 올라가며 지난 상자들(말풍선 고정점·도구 줄)의 안쪽 왼쪽 끝 중 가장 안쪽이 줄의 시작선이다
     const across = el => { const s = style(el); return /^inline/.test(s.display) || (/flex/.test(s.display) && !/column/.test(s.flexDirection)) || (/grid/.test(s.display) && s.gridTemplateColumns.trim().split(/\s+/).length > 1); };
@@ -655,13 +668,13 @@ export function auditLayout(options = {}) {
 // 아래 열(PAGE_GATES)은 관문이다. capture.mjs 가 샘플 사이트에서 관문 경고(gate: true)를 실패로 센다(--page-advisory 면 경고). 나머지(PAGE_WARNINGS)는 끝까지 경고다.
 // 기대값은 탐침으로 읽는다: 재려는 요소 안에 width: var(--역할) 인 보이지 않는 요소를 잠깐 넣고 폭을 잰 뒤 지운다.
 // 요소에 data-audit-skip="<판정>: <이유>" 를 달면 그 요소와 자손을 그 판정에서 뺀다. 이유가 비면 「건너뛰기 이유 없음」이고 관문과 같이 실패다(명세 7절). 뺀 것은 skipped 에 남는다.
-export const PAGE_GATES = ['밀도 속성과 섬', '상표와 쪽 제목', '시작선 수', '절 안 시작선', '같은 관계의 다른 단계', '행 높이', '제목 순서', '390px 수렴', '없는 클래스', '제목 아래 < 제목 위', '열 폭 불균형'];
+export const PAGE_GATES = ['밀도 속성과 섬', '상표와 쪽 제목', '시작선 수', '절 안 시작선', '같은 관계의 다른 단계', '행 높이', '제목 순서', '390px 수렴', '없는 클래스', '제목 아래 < 제목 위', '열 폭 불균형', 'select 화살표 없음'];
 export const PAGE_WARNINGS = ['리듬 밖 값', '가운데 축', '상자 안 글자 시작', '끝선 수', '글 폭', '옆 칸 거리', '막대 안 높이', '칸 빈칸', '긴 짧은 칸', '한쪽 빈 상자', '감긴 마지막 줄', '표 가로 스크롤', '열 머리 정렬선', '제목 되풀이', '바닥글 위치', '그림 틀 빈칸'];
 
 export function auditPage(options = {}) {
   if (!Array.isArray(options.spacing)) throw new Error('auditPage: spacing 을 layout-tokens.mjs 로 읽어 넘기세요');
   // page.evaluate 는 이 함수 글자만 브라우저로 보내므로 판정 이름을 안에 다시 적는다. test-page.mjs 가 PAGE_GATES 와 같은지 본다
-  const PAGE_GATES = ['밀도 속성과 섬', '상표와 쪽 제목', '시작선 수', '절 안 시작선', '같은 관계의 다른 단계', '행 높이', '제목 순서', '390px 수렴', '없는 클래스', '제목 아래 < 제목 위', '열 폭 불균형'];
+  const PAGE_GATES = ['밀도 속성과 섬', '상표와 쪽 제목', '시작선 수', '절 안 시작선', '같은 관계의 다른 단계', '행 높이', '제목 순서', '390px 수렴', '없는 클래스', '제목 아래 < 제목 위', '열 폭 불균형', 'select 화살표 없음'];
   const known = new Set(options.classes || []);
   const TOL = .5;
   const warnings = [], skipped = [], checked = {};
@@ -981,8 +994,58 @@ export function auditPage(options = {}) {
     }
     return out;
   };
+  // 견본 묶음 사이: 견본([data-example])이 둘 넘게 든 그릇(견본 바깥)의 직속 형제 사이 거리는 한 값이어야 한다.
+  // 가장 바깥 그릇은 그 값이 gap-section 이다. 안쪽 그릇(나란한 칸 격자, 한 이름표 아래 묶은 칸들)은 값 하나로만 맞춘다.
+  // 견본은 이름표·조작부·부품을 한 덩어리로 담고, 그 덩어리 사이가 쪽마다 24·30·40·60px 로 흩어지던 것을 잡는다(Combobox·Pagination·Card 밀도 견본)
+  function exampleGaps(name) {
+    const hasExample = el => el.matches('[data-example]') || !!el.querySelector('[data-example]');
+    const holders = [document.body, ...document.body.querySelectorAll('*')].filter(p => !p.closest('[data-example]') && !p.matches('script, style, template') && usable(p) && [...p.children].filter(c => usable(c) && hasExample(c)).length >= 2);
+    for (const parent of holders) {
+      if (skipFor(parent, name)) continue;
+      const outer = !holders.some(h => h !== parent && h.contains(parent));
+      const expected = round(probe(parent, 'gap-section'));
+      const gaps = stackedGaps(parent).filter(g => !skipFor(g.el, name));
+      if (!gaps.length) continue;
+      const values = [...new Set(gaps.map(g => g.gap))];
+      const offStep = outer ? gaps.filter(g => Math.abs(g.gap - expected) > TOL) : [];
+      if (values.length > 1 || offStep.length) warn(name, (offStep[0] || gaps.find(g => g.gap !== gaps[0].gap) || gaps[0]).el, `견본 묶음 사이가 ${values.join(' · ')}px 다(${outer ? `기대 gap-section ${expected}` : '한 값이어야 한다'})`, { relation: outer ? '견본 묶음 사이' : '안쪽 견본 묶음 사이', values, expected: outer ? expected : null });
+    }
+    sideBySide(name, holders, hasExample);
+  }
+  // 나란한 견본 상자: 한 줄에 나란히 선 견본(같은 그릇의 직속 형제, 윗변이 같은 것)마다 주 상자를 찾는다 —
+  // 테두리를 두른 요소 중 다른 테두리 상자 안에 들지 않은 것에서 가장 높은 것(카드·차트 판·입력 칸. 이름표 줄의 작은 단추는 아니다).
+  // 주 상자들의 윗선이 다르면 한 줄에 놓은 뜻이 무너진다(Chart 미리보기: 한 칸에만 단추가 카드 위에 있어 카드 윗선이 43px 아래로 밀렸다).
+  // 주 상자가 높으면(PANEL px 이상, 카드·차트 판) 아랫선도 같아야 한다. 낮은 상자(입력 칸)는 크기 견본처럼 일부러 높이가 다르므로 윗선만 본다.
+  function sideBySide(name, holders, hasExample) {
+    const PANEL = 120;
+    const bordered = el => { const s = style(el); return parseFloat(s.borderTopWidth) > 0 && parseFloat(s.borderBottomWidth) > 0 && parseFloat(s.borderLeftWidth) > 0; };
+    const mainBox = root => {
+      const all = [...root.querySelectorAll('*')].filter(el => !el.closest('svg, template') && usable(el) && bordered(el));
+      const outerMost = all.filter(el => !all.some(o => o !== el && o.contains(el)));
+      return outerMost.sort((a, b) => rect(b).height - rect(a).height)[0] || null;
+    };
+    for (const parent of holders) {
+      if (skipFor(parent, name)) continue;
+      const kids = [...parent.children].filter(c => usable(c) && hasExample(c) && !skipFor(c, name));
+      const rows = [];
+      for (const k of kids) { const top = rect(k).top, row = rows.find(r => Math.abs(r.top - top) <= TOL); if (row) row.kids.push(k); else rows.push({ top, kids: [k] }); }
+      for (const row of rows) {
+        if (row.kids.length < 2) continue;
+        const boxes = row.kids.map(mainBox).filter(Boolean);
+        if (boxes.length < 2) continue;
+        const tops = boxes.map(b => round(rect(b).top)), spreadTop = round(Math.max(...tops) - Math.min(...tops));
+        if (spreadTop > 1) { warn(name, boxes[tops.indexOf(Math.max(...tops))], `나란한 견본의 상자 윗선이 ${spreadTop}px 어긋난다(한 칸에만 상자 위 조작부·긴 이름표가 있으면 이름표 줄을 subgrid 로 맞춘다)`, { relation: '나란한 견본 윗선', values: tops }); continue; }
+        const panels = boxes.filter(b => rect(b).height >= PANEL);
+        if (panels.length < 2) continue;
+        const bottoms = panels.map(b => round(rect(b).bottom)), spreadBottom = round(Math.max(...bottoms) - Math.min(...bottoms));
+        if (spreadBottom > 1) warn(name, panels[bottoms.indexOf(Math.min(...bottoms))], `나란한 견본의 판 아랫선이 ${spreadBottom}px 어긋난다(생김이 같은 견본끼리 짝을 짓거나 높이를 맞춘다)`, { relation: '나란한 견본 아랫선', values: bottoms });
+      }
+    }
+  }
   (() => {
     const name = '같은 관계의 다른 단계'; if (off(name)) return; count(name);
+    // 부품 미리보기(options.previews)는 견본 묶음 사이만 본다. 쪽·절·상자 관계는 견본 안의 부품이 정하고 샘플 사이트에서 잰다
+    if (options.previews) { exampleGaps(name); return; }
     const relations = [
       { kind: '쪽 직속 형제', sel: '.ui-page:not([data-frame="bands"]), .ui-page__body', role: 'gap-section' },
       { kind: '절 직속 형제', sel: '.ui-section', role: 'gap-block' },
@@ -1345,6 +1408,16 @@ export function auditPage(options = {}) {
       if (c.matches('.ui-btn') && !c.textContent.trim()) continue;
       const h = round(rect(c).height);
       if (h < 44 - TOL) warn(name, c, `600px 미만 글자 조작 요소 ${h}px < 44`, { height: h });
+    }
+  })();
+
+  // 16-1. select 화살표 없음 — 선택 상자 감싸개(ui-select-wrap)에 아래 화살표(ui-icon caret-down, 그린 뒤에는 svg)가 없으면 글 입력 칸처럼 보인다.
+  // 클래스는 맞아도 마크업 한 줄이 빠진 것이라 「없는 클래스」처럼 관문이다(Stack·Cluster·Grid·FormLayout 미리보기에서 빠졌었다)
+  (() => {
+    const name = 'select 화살표 없음'; if (off(name)) return; count(name);
+    for (const wrap of document.querySelectorAll('.ui-select-wrap')) {
+      if (wrap.closest('template') || !visible(wrap) || skipFor(wrap, name)) continue;
+      if (![...wrap.children].some(c => c.matches('svg, .ui-icon'))) warn(name, wrap, '선택 상자 감싸개에 아래 화살표(<i class="ui-icon" data-icon="caret-down">)가 없다');
     }
   })();
 

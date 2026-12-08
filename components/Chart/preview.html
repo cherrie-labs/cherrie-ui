@@ -10,30 +10,38 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-stack { display: grid; gap: var(--space-24); }
+  .pv-stack { display: grid; gap: var(--gap-section); }
   .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-8); }
-  .pv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--space-16); }
+  /* 항목이 적은 차트(4~6개)는 두 칸에 나란히 둔다. 1200px 한 줄 폭에서는 막대 사이가 막대보다 몇 배 넓어진다 */
+  .pv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--gap-section) var(--space-16); }
+  /* 나란한 두 칸은 이름표 줄과 카드 줄을 부모 격자의 행에 맞춘다(subgrid). 이름표 줄 높이가 달라도 두 카드 윗선이 한 줄에 선다.
+     짝은 생김이 같은 차트끼리 짓는다(범례 있는 세로 막대끼리, 범례 없는 한 계열 막대끼리 같은 height). 그래야 아랫선도 같고 카드 안이 한쪽만 비지 않는다 */
+  .pv-grid > section { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: var(--space-8); align-items: start; min-width: 0; }
+  .pv-grid > section > .pv-cap, .pv-grid > section > .pv-cap-row { margin: 0; align-self: end; }
+  .pv-cap-row { display: flex; align-items: end; justify-content: space-between; gap: var(--space-12); }
+  .pv-cap-row > .pv-cap { margin: 0; }
 </style>
 </head>
 <body class="ui-root">
 <div class="pv-stack">
+  <div class="pv-grid">
   <section data-example="질감과 범례" data-example-note="범례를 누르면 계열이 꺼지고, Shift+누름은 그 계열만 남긴다. 차트 위에서 좌우 방향키로 값을 읽는다. Armatura.chart.update(차트, { texture: true })는 45°·135° 빗금으로도 계열을 가른다">
-    <div class="pv-cap">질감과 범례 — 눌러 보기</div>
-    <div class="ui-stack ui-stack--12">
-      <div><button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="texture-toggle" aria-pressed="false">질감 켜기</button></div>
-      <div class="ui-card">
-        <div data-ui="chart" id="texture-chart"><script type="application/json" data-chart-spec>
-          {"type":"bar","title":"분기별 매출","subtitle":"단위: 원","locale":"ko-KR",
-           "x":{"key":"q","type":"category"},
-           "series":[{"key":"sub","label":"구독"},{"key":"ads","label":"광고"},{"key":"fee","label":"수수료"}],
-           "y":{"format":"currency"},
-           "data":[
-            {"q":"1분기","sub":563000000,"ads":296000000,"fee":185000000},
-            {"q":"2분기","sub":706000000,"ads":358000000,"fee":221000000},
-            {"q":"3분기","sub":801000000,"ads":387000000,"fee":265000000},
-            {"q":"4분기","sub":956000000,"ads":480000000,"fee":313000000}]}
-        </script></div>
-      </div>
+    <div class="pv-cap-row">
+      <div class="pv-cap">질감과 범례 — 눌러 보기</div>
+      <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="texture-toggle" aria-pressed="false">질감 켜기</button>
+    </div>
+    <div class="ui-card">
+      <div data-ui="chart" id="texture-chart"><script type="application/json" data-chart-spec>
+        {"type":"bar","title":"분기별 매출","subtitle":"단위: 원","locale":"ko-KR",
+         "x":{"key":"q","type":"category"},
+         "series":[{"key":"sub","label":"구독"},{"key":"ads","label":"광고"},{"key":"fee","label":"수수료"}],
+         "y":{"format":"currency"},
+         "data":[
+          {"q":"1분기","sub":563000000,"ads":296000000,"fee":185000000},
+          {"q":"2분기","sub":706000000,"ads":358000000,"fee":221000000},
+          {"q":"3분기","sub":801000000,"ads":387000000,"fee":265000000},
+          {"q":"4분기","sub":956000000,"ads":480000000,"fee":313000000}]}
+      </script></div>
     </div>
     <script data-example-script>
     (() => {
@@ -48,6 +56,26 @@
     })();
     </script>
   </section>
+  <section data-example="누적 막대">
+    <div class="pv-cap">누적 막대 · 다섯 계열 + 「기타」(회색)</div>
+    <div class="ui-card">
+      <div data-ui="chart" id="pv-stack"><script type="application/json" data-chart-spec>
+        {"type":"bar","stacked":true,"title":"채널별 방문 수","subtitle":"월 합계","locale":"ko-KR",
+         "x":{"key":"m","type":"time","format":"month"},
+         "series":[{"key":"search","label":"검색"},{"key":"direct","label":"직접 유입"},{"key":"social","label":"소셜"},
+                   {"key":"mail","label":"메일"},{"key":"ref","label":"추천 링크"},{"key":"etc","label":"기타","other":true}],
+         "y":{"format":"number","unit":"회"},
+         "data":[
+          {"m":"2026-05","search":412000,"direct":238000,"social":96000,"mail":58000,"ref":41000,"etc":22000},
+          {"m":"2026-06","search":436000,"direct":251000,"social":112000,"mail":61000,"ref":46000,"etc":25000},
+          {"m":"2026-07","search":451000,"direct":262000,"social":131000,"mail":64000,"ref":52000,"etc":27000},
+          {"m":"2026-08","search":447000,"direct":270000,"social":148000,"mail":70000,"ref":57000,"etc":31000},
+          {"m":"2026-09","search":472000,"direct":284000,"social":163000,"mail":73000,"ref":61000,"etc":34000},
+          {"m":"2026-10","search":495000,"direct":301000,"social":177000,"mail":79000,"ref":66000,"etc":36000}]}
+      </script></div>
+    </div>
+  </section>
+  </div>
 
   <section data-example="묶음 막대">
     <div class="pv-cap">묶음 막대 · 세 계열 · 한국어 줄임(만·억)</div>
@@ -92,11 +120,12 @@
     </div>
   </section>
 
+  <div class="pv-grid">
   <section data-example="한 계열 막대">
     <div class="pv-cap">한 계열 막대(data-1) · 이번 달만 집계 중(행의 partial: true)이라 옅고, highlight 로 그 막대 하나만 key</div>
     <div class="ui-card">
       <div data-ui="chart" id="pv-partial-bar"><script type="application/json" data-chart-spec>
-        {"type":"bar","title":"월별 주문 수","subtitle":"단위: 건","locale":"ko-KR",
+        {"type":"bar","height":200,"title":"월별 주문 수","subtitle":"단위: 건","locale":"ko-KR",
          "x":{"key":"m","type":"time","format":"month"},
          "series":[{"key":"n","label":"주문 수"}],"highlight":"2026-12",
          "y":{"format":"number","unit":"건"},
@@ -105,6 +134,10 @@
       </script></div>
     </div>
   </section>
+  <section data-example="상태 글자">
+    <div class="pv-cap">상태 글자(data[].note·tone) · 막대 색은 그대로 두고 값 라벨 뒤에 「 · 예산 넘음」을 상태 글자색으로 붙인다. 이번 달은 집계 중(partial)이라 옅다</div><div class="ui-card"><div data-ui="chart" id="pv-note-bar"><script type="application/json" data-chart-spec>{"type":"bar","horizontal":true,"height":200,"title":"분류별 지출","subtitle":"단위: 원","locale":"ko-KR","x":{"key":"cat","type":"category"},"series":[{"key":"amount","label":"지출"}],"y":{"format":"number","unit":"원"},"data":[{"cat":"식비","amount":212000},{"cat":"의료","amount":238000,"note":"예산 넘음","tone":"danger"},{"cat":"교통","amount":96000},{"cat":"선물","amount":50000,"note":"예산 넘음","tone":"danger","partial":true}]}</script></div></div>
+  </section>
+  </div>
 
   <section data-example="선">
     <div class="pv-cap">선 · 두 계열 · 30일 · 영어 줄임(K) · 끝 라벨은 자리가 있을 때만</div>
@@ -147,42 +180,6 @@
     </div>
   </section>
 
-  <section data-example="누적 막대">
-    <div class="pv-cap">누적 막대 · 다섯 계열 + 「기타」(회색)</div>
-    <div class="ui-card">
-      <div data-ui="chart" id="pv-stack"><script type="application/json" data-chart-spec>
-        {"type":"bar","stacked":true,"title":"채널별 방문 수","subtitle":"월 합계","locale":"ko-KR",
-         "x":{"key":"m","type":"time","format":"month"},
-         "series":[{"key":"search","label":"검색"},{"key":"direct","label":"직접 유입"},{"key":"social","label":"소셜"},
-                   {"key":"mail","label":"메일"},{"key":"ref","label":"추천 링크"},{"key":"etc","label":"기타","other":true}],
-         "y":{"format":"number","unit":"회"},
-         "data":[
-          {"m":"2026-05","search":412000,"direct":238000,"social":96000,"mail":58000,"ref":41000,"etc":22000},
-          {"m":"2026-06","search":436000,"direct":251000,"social":112000,"mail":61000,"ref":46000,"etc":25000},
-          {"m":"2026-07","search":451000,"direct":262000,"social":131000,"mail":64000,"ref":52000,"etc":27000},
-          {"m":"2026-08","search":447000,"direct":270000,"social":148000,"mail":70000,"ref":57000,"etc":31000},
-          {"m":"2026-09","search":472000,"direct":284000,"social":163000,"mail":73000,"ref":61000,"etc":34000},
-          {"m":"2026-10","search":495000,"direct":301000,"social":177000,"mail":79000,"ref":66000,"etc":36000}]}
-      </script></div>
-    </div>
-  </section>
-
-  <section data-example="누적 비율 막대">
-    <div class="pv-cap">누적 비율 막대 · 부분과 전체 · 가로 · 네 계열</div>
-    <div class="ui-card">
-      <div data-ui="chart" id="pv-share"><script type="application/json" data-chart-spec>
-        {"type":"share","title":"결제 수단 비중","subtitle":"분기별, 결제 건수 기준","locale":"ko-KR",
-         "x":{"key":"q","type":"category","label":"분기"},
-         "series":[{"key":"card","label":"신용카드"},{"key":"pay","label":"간편결제"},{"key":"bank","label":"계좌이체"},{"key":"point","label":"포인트"}],
-         "data":[
-          {"q":"2025 4분기","card":5400,"pay":3100,"bank":1200,"point":300},
-          {"q":"2026 1분기","card":5200,"pay":3600,"bank":1100,"point":350},
-          {"q":"2026 2분기","card":4900,"pay":4200,"bank":1050,"point":420},
-          {"q":"2026 3분기","card":4500,"pay":4800,"bank":980,"point":510}]}
-      </script></div>
-    </div>
-  </section>
-
   <section data-example="스파크라인">
     <div class="pv-cap">스파크라인 · Stat 타일 안 (축 없이 선 하나, 마지막 점)</div>
     <div class="ui-stat-group">
@@ -218,8 +215,24 @@
       </div>
     </div>
   </section>
+
+
+  <section data-example="누적 비율 막대">
+    <div class="pv-cap">누적 비율 막대 · 부분과 전체 · 가로 · 네 계열</div>
+    <div class="ui-card">
+      <div data-ui="chart" id="pv-share"><script type="application/json" data-chart-spec>
+        {"type":"share","title":"결제 수단 비중","subtitle":"분기별, 결제 건수 기준","locale":"ko-KR",
+         "x":{"key":"q","type":"category","label":"분기"},
+         "series":[{"key":"card","label":"신용카드"},{"key":"pay","label":"간편결제"},{"key":"bank","label":"계좌이체"},{"key":"point","label":"포인트"}],
+         "data":[
+          {"q":"2025 4분기","card":5400,"pay":3100,"bank":1200,"point":300},
+          {"q":"2026 1분기","card":5200,"pay":3600,"bank":1100,"point":350},
+          {"q":"2026 2분기","card":4900,"pay":4200,"bank":1050,"point":420},
+          {"q":"2026 3분기","card":4500,"pay":4800,"bank":980,"point":510}]}
+      </script></div>
+    </div>
+  </section>
 </div>
-<div class="pv-v2-wrap" style="padding:0 0 var(--space-24)"><section class="pv-v2" style="display:grid;gap:var(--space-8);margin-top:var(--space-24);min-width:0" data-example="상태 글자"><p class="pv-cap" style="margin:0">상태 글자(data[].note·tone) · 막대 색은 그대로 두고 값 라벨 뒤에 「 · 예산 넘음」을 상태 글자색으로 붙인다. 이번 달은 집계 중(partial)이라 옅다</p><div class="ui-card"><div data-ui="chart" id="pv-note-bar"><script type="application/json" data-chart-spec>{"type":"bar","horizontal":true,"title":"분류별 지출","subtitle":"단위: 원","locale":"ko-KR","x":{"key":"cat","type":"category"},"series":[{"key":"amount","label":"지출"}],"y":{"format":"number","unit":"원"},"data":[{"cat":"식비","amount":212000},{"cat":"의료","amount":238000,"note":"예산 넘음","tone":"danger"},{"cat":"교통","amount":96000},{"cat":"선물","amount":50000,"note":"예산 넘음","tone":"danger","partial":true}]}</script></div></div></section></div><!-- /pv-v2 -->
 
 </body>
 </html>

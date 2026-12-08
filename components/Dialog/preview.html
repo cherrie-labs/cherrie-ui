@@ -18,12 +18,14 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
 .pv-stage { position: relative; isolation: isolate; height: 320px; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-lg); }
 .pv-static .ui-overlay { position: absolute; animation: none; }
 .pv-static .ui-dialog { animation: none; }
+  /* 견본 묶음 사이는 gap-section 하나다(쪽 바로 아래 견본 틀) */
+  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--gap-section); }
 </style>
 </head>
 <body class="ui-root">
 <div class="pv-col">
   <div class="pv-set" data-example="삭제 확인" data-example-note="단추의 data-ui-open 이 같은 id 의 대화상자를 연다. Esc · 바깥 · 취소로 닫는다">
-    <span class="pv-cap">눌러 보기 — 단추를 누르면 열린다. Esc · 바깥 · 취소로 닫는다.</span>
+    <div class="pv-cap">눌러 보기 — 단추를 누르면 열린다. Esc · 바깥 · 취소로 닫는다.</div>
     <div class="pv-row"><button type="button" class="ui-btn ui-btn--danger" data-ui-open="dlg">프로젝트 삭제</button></div>
     <dialog class="ui-overlay" id="dlg" data-ui="dialog" aria-labelledby="dlg-title" aria-describedby="dlg-desc">
       <div class="ui-dialog">
@@ -40,7 +42,7 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
     </dialog>
   </div>
   <div class="pv-set" data-example="열린 모양" data-example-figure inert aria-hidden="true" data-example-note="열린 대화상자를 멈춘 채 그린 그림이다. 따라 쓸 마크업은 「삭제 확인」 예시다(`dialog` 요소와 `data-ui` 가 Esc 닫기와 포커스 가두기를 맡는다)">
-    <span class="pv-cap">열린 모양 — 삭제 확인</span>
+    <div class="pv-cap">열린 모양 — 삭제 확인</div>
     <div class="pv-stage pv-static">
       <div class="ui-overlay">
         <div class="ui-dialog" role="dialog" aria-labelledby="dlg-s-title" aria-describedby="dlg-s-desc">

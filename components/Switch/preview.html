@@ -10,28 +10,39 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-stack { display: grid; gap: var(--space-24); }
-  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); }
+  .pv-stack { display: grid; gap: var(--gap-section); }
+  .pv-set { display: grid; gap: var(--space-16); justify-items: start; }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-16); }
   .pv-col { display: grid; gap: var(--space-16); max-width: var(--bp-sm); }
-  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-8); }
+  .pv-cap { margin: 0 0 var(--space-8); font: 500 12px/16px var(--font-sans); color: var(--text-3); }
 </style>
 </head>
 <body class="ui-root">
 <div class="pv-stack">
-  <div class="pv-row" data-example="꺼짐 · 켜짐">
+  <section data-example="꺼짐 · 켜짐">
+    <div class="pv-cap">꺼짐 · 켜짐</div>
+    <div class="pv-row">
     <label class="ui-switch"><input type="checkbox" role="switch"><span class="ui-switch__track"></span><span>꺼짐</span></label>
     <label class="ui-switch"><input type="checkbox" role="switch" checked><span class="ui-switch__track"></span><span>켜짐</span></label>
-  </div>
-  <div class="pv-row" data-example="바꿀 수 없음(disabled)">
+    </div>
+  </section>
+  <section data-example="바꿀 수 없음(disabled)">
+    <div class="pv-cap">바꿀 수 없음(disabled)</div>
+    <div class="pv-row">
     <label class="ui-switch"><input type="checkbox" role="switch" disabled><span class="ui-switch__track"></span><span>꺼진 상태 (바꿀 수 없음)</span></label>
     <label class="ui-switch"><input type="checkbox" role="switch" checked disabled><span class="ui-switch__track"></span><span>켜진 상태 (바꿀 수 없음)</span></label>
-  </div>
-  <div class="pv-set" data-example="설정 목록">
-    <span class="pv-cap">눌러 보기</span>
+    </div>
+  </section>
+  <section data-example="설정 목록">
+    <div class="pv-cap">눌러 보기 — 설정 목록</div>
+    <div class="pv-set">
     <label class="ui-switch"><input type="checkbox" role="switch" checked><span class="ui-switch__track"></span><span>새 댓글 알림 받기</span></label>
     <label class="ui-switch"><input type="checkbox" role="switch"><span class="ui-switch__track"></span><span>다크 모드</span></label>
-  </div>
-</div>
-
-<div class="pv-v2-wrap" style="padding:0 0 var(--space-24)"><section class="pv-v2" style="display:grid;gap:var(--space-8);margin-top:var(--space-24);min-width:0" data-example="consumer 프리셋 아래"><p class="pv-cap" style="margin:0">consumer 프리셋 아래 · 켠 트랙은 잉크(check-fill)이고 체리가 되지 않는다</p><div data-preset="consumer"><label class="ui-switch"><input type="checkbox" role="switch" checked><span class="ui-switch__track"></span><span>입고 알림 받기</span></label></div></section></div><!-- /pv-v2 --></body>
+    </div>
+  </section>
+  <section data-example="consumer 프리셋 아래">
+    <div class="pv-cap">consumer 프리셋 아래 — 켠 트랙은 잉크(check-fill)이고 체리가 되지 않는다</div>
+    <div data-preset="consumer"><label class="ui-switch"><input type="checkbox" role="switch" checked><span class="ui-switch__track"></span><span>입고 알림 받기</span></label></div>
+  </section>
+</div></body>
 </html>

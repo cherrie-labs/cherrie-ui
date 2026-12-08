@@ -10,9 +10,13 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-24); align-items: start; }
-  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin: 0 0 var(--space-8); }
-  .pv-out { font: 400 13px/20px var(--font-sans); color: var(--text-2); min-height: 20px; margin-top: var(--space-8); }
+  /* 견본 칸은 이름표·부품·결과 세 줄을 부모 격자의 행에 맞춘다(subgrid): 이름표 줄 수가 달라도 옆 칸 부품의 윗선이 한 줄에 선다 */
+  .pv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--gap-section) var(--space-24); align-items: start; }
+  .pv-grid > section { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: var(--space-8); align-content: start; align-items: start; min-width: 0; }
+  /* 이름표 줄은 옆 칸의 긴 이름표에 맞춰 높아진다. 짧은 이름표는 줄 아래에 붙여 제 부품과 가깝게 둔다 */
+  .pv-grid > section > .pv-cap { align-self: end; }
+  .pv-cap { margin: 0; font: 500 12px/16px var(--font-sans); color: var(--text-3); }
+  .pv-out { font: 400 13px/20px var(--font-sans); color: var(--text-2); }
   .pv-stack { display: grid; gap: var(--space-16); }
   .pv-pad { height: 160px; }
 </style>
@@ -22,7 +26,7 @@
 <div class="pv-grid">
 
   <section data-example="6자리">
-    <p class="pv-cap">눌러 보기 — 6자리. 숫자를 치면 다음 칸으로 넘어가고, 붙여넣으면 한 번에 채워진다. 맞는 번호는 123456이다.</p>
+    <div class="pv-cap">눌러 보기 — 6자리. 숫자를 치면 다음 칸으로 넘어가고, 붙여넣으면 한 번에 채워진다. 맞는 번호는 123456이다.</div>
     <div class="ui-field">
       <span class="ui-field__label" id="otp6-l">인증번호 6자리</span>
       <div class="ui-otp-input" data-ui="otp-input" data-length="6" data-name="code" data-timer="180" id="otp6" role="group" aria-labelledby="otp6-l">
@@ -38,7 +42,7 @@
   </section>
 
   <section data-example="4자리">
-    <p class="pv-cap">눌러 보기 — 4자리. 번호는 4829다.</p>
+    <div class="pv-cap">눌러 보기 — 4자리. 번호는 4829다.</div>
     <div class="ui-field">
       <span class="ui-field__label" id="otp4-l">확인 번호 4자리</span>
       <div class="ui-otp-input" data-ui="otp-input" data-length="4" data-name="pin" id="otp4" role="group" aria-labelledby="otp4-l"></div>
@@ -47,7 +51,7 @@
   </section>
 
   <section data-example="오류">
-    <p class="pv-cap">오류</p>
+    <div class="pv-cap">오류</div>
     <div class="ui-field">
       <span class="ui-field__label" id="otp-err-l">인증번호 6자리</span>
       <div class="ui-otp-input" data-ui="otp-input" data-length="6" data-value="482915" data-invalid="인증번호가 맞지 않습니다. 다시 확인해 주세요." role="group" aria-labelledby="otp-err-l"></div>
@@ -55,7 +59,7 @@
   </section>
 
   <section data-example="꺼짐 · 읽기 전용">
-    <p class="pv-cap">꺼짐 · 읽기 전용</p>
+    <div class="pv-cap">꺼짐 · 읽기 전용</div>
     <div class="pv-stack">
       <div class="ui-field">
         <span class="ui-field__label" id="otp-dis-l">인증번호 4자리</span>

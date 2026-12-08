@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-page { display: grid; gap: var(--space-24); max-width: var(--bp-md); margin-inline: auto; }
+  .pv-page { display: grid; gap: var(--gap-section); max-width: var(--bp-md); margin-inline: auto; }
   .pv-controls { display: flex; flex-wrap: wrap; gap: var(--space-16); }
   .pv-controls .ui-field { width: 160px; }
   .pv-stage { padding: var(--space-16); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
@@ -21,11 +21,11 @@
       <div class="ui-field"><label class="ui-field__label" for="stk-gap">간격</label>
         <div class="ui-select-wrap"><select class="ui-select" id="stk-gap">
           <option value="2">space-2</option><option value="4">space-4</option><option value="8" selected>space-8</option><option value="12">space-12</option><option value="16">space-16</option><option value="24">space-24</option><option value="32">space-32</option>
-        </select></div></div>
+        </select><i class="ui-icon" data-icon="caret-down"></i></div></div>
       <div class="ui-field"><label class="ui-field__label" for="stk-align">정렬</label>
         <div class="ui-select-wrap"><select class="ui-select" id="stk-align">
-          <option value="">기본(펼침)</option><option value="start">시작</option><option value="center">가운데</option><option value="end">끝</option>
-        </select></div></div>
+          <option value="stretch">기본(펼침)</option><option value="start">시작</option><option value="center">가운데</option><option value="end">끝</option>
+        </select><i class="ui-icon" data-icon="caret-down"></i></div></div>
     </div>
     <p class="pv-code" id="stk-code" style="margin: var(--space-12) 0">class="ui-stack ui-stack--8"</p>
     <div class="pv-stage">
@@ -54,7 +54,7 @@
   (() => {
     const demo = document.getElementById("stk-demo"), gap = document.getElementById("stk-gap"), al = document.getElementById("stk-align"), code = document.getElementById("stk-code");
     function apply() {
-      demo.className = `ui-stack ui-stack--${gap.value}${al.value ? ` ui-stack--${al.value}` : ""}`;
+      demo.className = `ui-stack ui-stack--${gap.value}${al.value !== "stretch" ? ` ui-stack--${al.value}` : ""}`;
       code.textContent = `class="${demo.className}"`;
     }
     gap.addEventListener("change", apply); al.addEventListener("change", apply);

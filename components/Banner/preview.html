@@ -16,6 +16,8 @@
   .pv-out { font: 400 13px/20px var(--font-sans); color: var(--text-2); margin: var(--space-8) 0 0; }
   .pv-page { border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; background: var(--surface); }
   .pv-body { padding: var(--space-16); font: 400 14px/20px var(--font-sans); color: var(--text-2); }
+  /* 견본 묶음 사이는 gap-section 하나다(쪽 바로 아래 견본 틀) */
+  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--gap-section); }
 </style>
 </head>
 <body class="ui-root">

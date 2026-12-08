@@ -10,14 +10,15 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-stack { display: grid; gap: var(--space-16); max-width: var(--bp-sm); margin-inline: auto; }
-  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); }
+  .pv-stack { display: grid; gap: var(--space-8); max-width: var(--bp-sm); margin-inline: auto; }
+  .pv-cap { margin: 0; font: 500 12px/16px var(--font-sans); color: var(--text-3); }
+  .pv-control { margin-bottom: var(--space-8); }
 </style>
 </head>
 <body class="ui-root">
 <div class="pv-stack" data-example="처리 기록">
+  <div class="pv-cap">처리 기록 — 최신 기록이 위에 있다. 「기록 추가」를 누르면 맨 위에 붙는다</div>
   <div class="pv-control"><button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="pv-add">기록 추가</button></div>
-  <div class="pv-cap">최신 기록이 위에 있다</div>
   <ol class="ui-timeline" id="pv-tl">
     <li class="ui-timeline__item" aria-current="step">
       <span class="ui-timeline__dot"></span>

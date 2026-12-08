@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-stack { display: grid; gap: var(--space-24); }
+  .pv-stack { display: grid; gap: var(--gap-section); }
   .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-8); }
   .pv-out { font: 400 13px/20px var(--font-sans); color: var(--text-3); margin-top: var(--space-8); text-align: center; }
   .pv-box { max-width: var(--bp-md); margin-inline: auto; }
@@ -43,12 +43,11 @@
       <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">다음<i class="ui-icon" data-icon="caret-right"></i></button>
     </nav>
   </div>
-</div>
-<div class="pv-stage"><div class="pv-body" data-example="전체 쪽 수 바꾸기">
-  <span class="pv-cap">전체 쪽 수 바꾸기: 거르기로 12쪽이 3쪽이 되면 현재 5쪽이 마지막 쪽으로 당겨진다.</span>
+  <div data-example="전체 쪽 수 바꾸기">
+  <div class="pv-cap">전체 쪽 수 바꾸기 — 거르기로 12쪽이 3쪽이 되면 현재 5쪽이 마지막 쪽으로 당겨진다</div>
   <div class="ui-stack ui-stack--12">
     <nav class="ui-pagination" data-ui="pagination" data-total="12" data-page="5" aria-label="쪽 넘김(거르기)" id="pg-filtered"></nav>
-    <div class="ui-cluster ui-cluster--8">
+    <div class="ui-cluster ui-cluster--8 ui-cluster--center">
       <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="pg-filter">거르기 적용(3쪽)</button>
       <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="pg-reset">되돌리기(12쪽)</button>
     </div>
@@ -57,7 +56,8 @@
   document.getElementById("pg-filter").addEventListener("click", () => Armatura.pagination.set("pg-filtered", { total: 3 }));
   document.getElementById("pg-reset").addEventListener("click", () => Armatura.pagination.set("pg-filtered", { total: 12 }));
   </script>
-</div></div>
+  </div>
+</div>
 <script>
   document.getElementById('pg-main').addEventListener('ui-pagination:change', e => {
     document.getElementById('pg-out').textContent = `${e.detail.page}쪽을 보고 있습니다.`;

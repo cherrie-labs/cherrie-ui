@@ -10,14 +10,17 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-stack { display: grid; gap: var(--space-16); }
+  .pv-stack { display: grid; gap: var(--gap-section); }
+  .pv-cap { margin: 0 0 var(--space-8); font: 500 12px/16px var(--font-sans); color: var(--text-3); }
   .pv-row { display: flex; align-items: center; gap: var(--space-12); }
 </style>
 </head>
 <body class="ui-root">
 <div class="pv-stack">
   <div class="pv-row pv-control"><button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="pv-refresh">새로 고침</button></div>
-  <div class="ui-stat-group" data-example="지표 묶음" data-example-note="Armatura.stat.set(el, value) 로 값을 바꾸면 숫자가 묶음의 꼴로 다시 그려지며 튀어 오른다">
+  <section data-example="지표 묶음" data-example-note="Armatura.stat.set(el, value) 로 값을 바꾸면 숫자가 묶음의 꼴로 다시 그려지며 튀어 오른다">
+  <div class="pv-cap">지표 묶음 — 「새로 고침」을 누르면 숫자가 묶음의 꼴로 다시 그려진다</div>
+  <div class="ui-stat-group">
     <div class="ui-stat">
       <div class="ui-stat__label">방문자</div>
       <div class="ui-stat__value"><span class="ui-stat__number" data-ui="stat" id="pv-s1">1,284</span><span class="ui-stat__unit">명</span></div>
@@ -52,7 +55,10 @@
       </script></div>
     </div>
   </div>
-  <div class="ui-stat-group ui-stat-group--joined" data-format="compact" data-example="한 면 묶음 · 줄인 숫자" data-example-note="--joined 는 칸을 한 면으로 붙이고, data-format=&quot;compact&quot; 는 묶음의 숫자를 줄인 꼴(301.2만)로 그린다">
+  </section>
+  <section data-example="한 면 묶음 · 줄인 숫자" data-example-note="--joined 는 칸을 한 면으로 붙이고, data-format=&quot;compact&quot; 는 묶음의 숫자를 줄인 꼴(301.2만)로 그린다">
+  <div class="pv-cap">한 면 묶음(--joined) · 줄인 숫자(data-format="compact")</div>
+  <div class="ui-stat-group ui-stat-group--joined" data-format="compact">
     <div class="ui-stat">
       <div class="ui-stat__label">매출</div>
       <div class="ui-stat__value"><span class="ui-stat__number" data-ui="stat" id="pv-j1">3,012,345</span><span class="ui-stat__unit">원</span></div>
@@ -67,8 +73,9 @@
       <div class="ui-stat__value"><span class="ui-stat__number" data-ui="stat">71,500</span><span class="ui-stat__unit">원</span></div>
     </div>
   </div>
+  </section>
+  <section data-example="600px 미만 끝까지 붙기"><div class="pv-cap">600px 미만 끝까지 붙기 — 한 면 묶음(--joined)은 좌우 테두리 없이 화면 끝까지 붙고 칸은 선으로만 나눈다</div><div class="ui-stat-group ui-stat-group--joined"><div class="ui-stat"><div class="ui-stat__label">오늘 주문</div><div class="ui-stat__value">128</div></div><div class="ui-stat"><div class="ui-stat__label">출고 대기</div><div class="ui-stat__value">18</div></div><div class="ui-stat"><div class="ui-stat__label">반품 요청</div><div class="ui-stat__value">3</div></div></div></section>
 </div>
-<div class="pv-v2-wrap" style="padding:0 0 var(--space-24)"><section class="pv-v2" style="display:grid;gap:var(--space-8);margin-top:var(--space-24);min-width:0" data-example="600px 미만 끝까지 붙기"><p class="pv-cap" style="margin:0">600px 미만 끝까지 붙기 · 한 면 묶음(--joined)은 좌우 테두리 없이 화면 끝까지 붙고 칸은 선으로만 나눈다</p><div class="ui-stat-group ui-stat-group--joined"><div class="ui-stat"><div class="ui-stat__label">오늘 주문</div><div class="ui-stat__value">128</div></div><div class="ui-stat"><div class="ui-stat__label">출고 대기</div><div class="ui-stat__value">18</div></div><div class="ui-stat"><div class="ui-stat__label">반품 요청</div><div class="ui-stat__value">3</div></div></div></section></div><!-- /pv-v2 -->
 <script>
   document.getElementById("pv-refresh").addEventListener("click", () => {
     Armatura.stat.set("pv-s1", 800 + Math.floor(Math.random() * 9000));

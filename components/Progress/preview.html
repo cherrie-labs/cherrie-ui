@@ -10,8 +10,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-stack { display: grid; gap: var(--space-24); max-width: var(--bp-sm); margin-inline: auto; }
-  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-8); }
+  .pv-stack { display: grid; gap: var(--gap-section); max-width: var(--bp-sm); margin-inline: auto; }
+  .pv-cap { margin: 0 0 var(--space-8); font: 500 12px/16px var(--font-sans); color: var(--text-3); }
   .pv-col { display: grid; gap: var(--space-16); }
   .pv-row { display: flex; align-items: center; gap: var(--space-12); }
 </style>
@@ -56,7 +56,7 @@
     </ol>
   </section>
   <section data-example="기준 눈금">
-    <div class="pv-cap">기준 눈금 — 이번 달 예산, 오늘은 60% 지점(72% 썼으니 기준보다 많이 씀)</div>
+    <div class="pv-cap">기준 눈금 — 식비는 오늘(60% 지점)보다 많이 썼다(72%). 교통비는 달 초 화면이라 눈금 이름표가 왼쪽 끝에서 시작한다</div>
     <div class="pv-col">
       <div class="ui-progress-field">
         <div class="ui-progress-field__head">
@@ -70,11 +70,12 @@
       </div>
       <div class="ui-progress-field">
         <div class="ui-progress-field__head">
-          <span class="ui-progress-field__label" id="early">달 초 — 눈금이 왼쪽 끝 가까이</span>
+          <span class="ui-progress-field__label" id="early">교통비</span>
+          <span class="ui-progress-field__value">8,000원 / 200,000원</span>
         </div>
         <div class="ui-progress-track">
           <div class="ui-progress" role="progressbar" aria-labelledby="early" aria-valuemin="0" aria-valuemax="100" aria-valuenow="4" style="--_v:.04"><div class="ui-progress__bar"></div></div>
-          <span class="ui-progress__mark" style="--_at:3" aria-hidden="true"><span class="ui-progress__mark-label">오늘(2일)</span></span>
+          <span class="ui-progress__mark" style="--_at:3" aria-hidden="true"><span class="ui-progress__mark-label">오늘(1일)</span></span>
         </div>
       </div>
     </div>

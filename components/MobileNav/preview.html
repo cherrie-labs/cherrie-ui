@@ -11,13 +11,15 @@
   .pv-phone { position: relative; display: flex; flex-direction: column; width: 390px; max-width: 100%; margin-inline: auto; height: 520px; border: 1px solid var(--border-strong); border-radius: var(--radius-xl); overflow: hidden; container-type: inline-size; contain: layout; background: var(--bg); }
   .pv-top { flex: none; height: 56px; padding: 0 var(--space-16); background: var(--surface); border-bottom: 1px solid var(--border); }
   .pv-screen { flex: 1; min-height: 0; overflow-y: auto; padding: var(--space-16); }
+  /* 견본 묶음 사이는 gap-section 하나다(쪽 바로 아래 견본 틀) */
+  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--gap-section); }
 </style></head>
 <body class="ui-root">
 <div class="pv-page">
   <p class="pv-cap">눌러 보기 — 아래 탭을 누르면 선택이 바뀌고(아이콘 색과 글자 굵기), 오른쪽 위 단추는 전체 화면 메뉴를 연다</p>
   <div class="pv-phone" data-example="하단 탭과 전체 메뉴" data-example-unwrap>
     <div class="pv-top ui-cluster ui-cluster--8 ui-cluster--between ui-cluster--nowrap"><h1 class="ui-heading ui-heading--3" id="mn-title">홈</h1><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-open="mn-menu" aria-label="메뉴 열기" aria-haspopup="dialog" aria-expanded="false"><i class="ui-icon" data-icon="list"></i></button></div>
-    <main class="pv-screen ui-stack ui-stack--8"><h2 class="ui-heading ui-heading--2" id="mn-head">홈</h2><p class="ui-text ui-text--muted" id="mn-text">아래 탭에서 화면을 고릅니다. 선택한 탭은 같은 선 아이콘의 색이 바뀌고 글자가 굵어집니다.</p></main>
+    <main class="pv-screen ui-stack ui-stack--8"><h2 class="ui-heading ui-heading--2" id="mn-head">오늘 할 일</h2><p class="ui-text ui-text--muted" id="mn-text">아래 탭에서 화면을 고릅니다. 선택한 탭은 같은 선 아이콘의 색이 바뀌고 글자가 굵어집니다.</p></main>
     <nav class="ui-mobile-nav" data-ui="mobile-nav" data-select aria-label="하단 메뉴">
       <a class="ui-mobile-nav__item" href="#" aria-current="page"><span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="house"></i></span><span class="ui-mobile-nav__label">홈</span></a>
       <a class="ui-mobile-nav__item" href="#"><span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="magnifying-glass"></i></span><span class="ui-mobile-nav__label">검색</span></a>
@@ -85,10 +87,11 @@
 </div>
 <script>
   (() => {
+    const heads = { "홈": "오늘 할 일", "검색": "최근 검색", "메시지": "안 읽은 메시지", "알림": "새 소식", "내 정보": "계정" };
     const texts = { "홈": "아래 탭에서 화면을 고릅니다. 선택한 탭은 같은 선 아이콘의 색이 바뀌고 글자가 굵어집니다.", "검색": "찾을 말을 입력하는 화면입니다.", "메시지": "받은 메시지가 모이는 화면입니다.", "알림": "새 소식이 모이는 화면입니다.", "내 정보": "계정과 설정을 바꾸는 화면입니다." };
     document.querySelector(".pv-phone").addEventListener("ui-mobile-nav:select", e => {
       const name = e.detail.item.querySelector(".ui-mobile-nav__label").textContent;
-      document.getElementById("mn-title").textContent = name; document.getElementById("mn-head").textContent = name; document.getElementById("mn-text").textContent = texts[name];
+      document.getElementById("mn-title").textContent = name; document.getElementById("mn-head").textContent = heads[name]; document.getElementById("mn-text").textContent = texts[name];
     });
     document.addEventListener("click", e => { if (e.target.closest("a[href='#']")) e.preventDefault(); });
   })();

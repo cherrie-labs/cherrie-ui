@@ -16,12 +16,14 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
 .pv-set { display: grid; gap: var(--space-8); }
 .pv-static .ui-popover { position: static; z-index: auto; animation: none; }
 .pv-checks { display: grid; gap: var(--space-8); }
+  /* 견본 묶음 사이는 gap-section 하나다(쪽 바로 아래 견본 틀) */
+  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--gap-section); }
 </style>
 </head>
 <body class="ui-root">
 <div class="pv-col">
   <div class="pv-set" data-example="필터 설정">
-    <span class="pv-cap">눌러 보기 — 필터 설정</span>
+    <div class="pv-cap">눌러 보기 — 필터 설정</div>
     <div class="ui-popover-anchor">
       <button type="button" class="ui-btn ui-btn--secondary" data-ui="popover" aria-controls="pop-1"><i class="ui-icon" data-icon="funnel"></i><span class="ui-btn__label">필터</span></button>
       <div class="ui-popover" id="pop-1" aria-labelledby="pop-1-t" popover>
@@ -41,7 +43,7 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
     </div>
   </div>
   <div class="pv-set pv-static" data-example="열린 모양">
-    <span class="pv-cap">열린 모양 — 설명만 있는 팝오버</span>
+    <div class="pv-cap">열린 모양 — 설명만 있는 팝오버</div>
     <div class="ui-popover" role="dialog" aria-labelledby="pop-s-t" style="width: 280px">
       <h2 class="ui-popover__title" id="pop-s-t">보관이란?</h2>
       <div class="ui-popover__body">보관한 프로젝트는 목록에서 숨겨지고 읽기만 할 수 있습니다. 언제든 다시 꺼낼 수 있습니다.</div>

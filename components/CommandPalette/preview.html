@@ -20,12 +20,14 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
 .pv-stage .ui-command-palette__panel { animation: none; }
 .pv-out { min-height: 20px; font: 400 14px/20px var(--font-sans); color: var(--text-2); }
 .pv-out b { font-weight: 600; color: var(--text); }
+  /* 견본 묶음 사이는 gap-section 하나다(쪽 바로 아래 견본 틀) */
+  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--gap-section); }
 </style>
 </head>
 <body class="ui-root">
 <div class="pv-col">
 <div class="pv-set" data-example="단추와 ⌘K로 열기">
-  <span class="pv-cap">눌러 보기 — 단추를 누르거나, 이 프레임을 한 번 누른 뒤 ⌘K (Ctrl+K)를 누르면 열린다.</span>
+  <div class="pv-cap">눌러 보기 — 단추를 누르거나, 이 프레임을 한 번 누른 뒤 ⌘K (Ctrl+K)를 누르면 열린다.</div>
   <div class="pv-row">
     <button type="button" class="ui-btn ui-btn--secondary" data-ui-open="command-palette"><i class="ui-icon" data-icon="magnifying-glass"></i>명령 검색 <kbd class="ui-kbd">⌘K</kbd></button>
     <div class="pv-out" id="pv-out" aria-live="polite">실행한 명령이 여기에 표시됩니다.</div>
@@ -53,7 +55,7 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
   </dialog>
 </div>
 <div class="pv-set" data-example="열린 모양" data-example-figure inert aria-hidden="true" data-example-note="열린 팔레트를 멈춘 채 그린 그림이다. 따라 쓸 마크업은 「단추와 ⌘K로 열기」 예시다">
-  <span class="pv-cap">열린 모양 — 검색어를 넣기 전 첫 목록</span>
+  <div class="pv-cap">열린 모양 — 검색어를 넣기 전 첫 목록</div>
   <div class="pv-stage">
     <div class="ui-command-palette">
       <div class="ui-command-palette__panel" role="dialog" aria-label="명령 팔레트">

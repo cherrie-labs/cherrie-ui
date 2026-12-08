@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
   body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-page { display: grid; gap: var(--space-24); }
+  .pv-page { display: grid; gap: var(--gap-section); max-width: var(--bp-md); margin-inline: auto; }
   .pv-controls { display: flex; flex-wrap: wrap; gap: var(--space-16); }
   .pv-controls .ui-field { width: 160px; }
   .pv-cap { margin: 0 0 var(--space-8); font: 500 12px/16px var(--font-sans); color: var(--text-3); }
@@ -18,9 +18,9 @@
     <p class="pv-cap">눌러 보기 — 열 수와 간격을 바꾼다(768px 미만에서는 한 열)</p>
     <div class="pv-controls">
       <div class="ui-field"><label class="ui-field__label" for="gr-cols">열</label>
-        <div class="ui-select-wrap"><select class="ui-select" id="gr-cols"><option value="2">2열</option><option value="3" selected>3열</option><option value="4">4열</option><option value="6">6열</option><option value="12">12열</option><option value="auto">자동 열</option></select></div></div>
+        <div class="ui-select-wrap"><select class="ui-select" id="gr-cols"><option value="2">2열</option><option value="3" selected>3열</option><option value="4">4열</option><option value="6">6열</option><option value="12">12열</option><option value="auto">자동 열</option></select><i class="ui-icon" data-icon="caret-down"></i></div></div>
       <div class="ui-field"><label class="ui-field__label" for="gr-gap">간격</label>
-        <div class="ui-select-wrap"><select class="ui-select" id="gr-gap"><option value="8">space-8</option><option value="16" selected>space-16</option><option value="24">space-24</option><option value="32">space-32</option></select></div></div>
+        <div class="ui-select-wrap"><select class="ui-select" id="gr-gap"><option value="8">space-8</option><option value="16" selected>space-16</option><option value="24">space-24</option><option value="32">space-32</option></select><i class="ui-icon" data-icon="caret-down"></i></div></div>
     </div>
     <p class="pv-code" id="gr-code"></p>
     <div class="ui-grid ui-grid--3 ui-grid--gap-16" id="gr-demo">
