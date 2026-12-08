@@ -135,7 +135,7 @@
 - `hidden` 속성은 부품이 `display`를 정해 둔 곳(`ui-alert`·`ui-card`·`ui-btn`·`ui-stack` …)에서도 늘 감춘다(`00-base`의 전역 규칙, 층 안 `!important`).
 - 한글 본문에는 `word-break: keep-all`(`ui-root`가 건다), 제목에는 `text-wrap: balance`.
 - **줄바꿈 단위.** 한 덩어리로 읽는 값은 줄 사이에서 갈라지지 않는다.
-- 읽는 글은 `measure`(680px, 옛 이름 `prose-max`)에서 멈춘다.
+- 읽는 글의 폭은 본문 칸이 정한다. 글 묶음(`ui-prose`·`ui-text--prose`·쪽 머리 설명)은 자기 최대 폭을 두지 않고 놓인 칸 끝까지 간다.
 
 ## 문구
 

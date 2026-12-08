@@ -20,6 +20,7 @@ from check_contrast import pairs  # noqa: E402
 from build_catalog import GROUP_KO, GROUP_ORDER  # noqa: E402
 from usage import block, components_in, used_in, own_stems  # noqa: E402
 from build_dist import subject_classes  # noqa: E402
+import shell  # noqa: E402
 from component_doc import api_tables, changelog_entries, component_doc, contrast_rows, css_rule_index, rule_tokens, when_issues  # noqa: E402
 from guides import build as guides  # noqa: E402
 from density import role_tokens  # noqa: E402
@@ -547,6 +548,9 @@ def build():
         "/* build.py(playground.py)가 만든 파일. 손으로 고치지 않는다 — tokens.css·components/bundle.*·themes/·템플릿이 부르는 파일을 바꾸면\n"
         "   python3 examples/sample-site/system/build.py 를 다시 실행한다. */\n"
         f"window.PlaygroundAssets = {json.dumps(pg_assets, ensure_ascii=False, separators=(',', ':'))};\n")
+    # 쪽 HTML 의 겉 틀 뼈대(위 막대 · 왼쪽 탐색 · 쪽 머리 · 목차 칸). 스크립트가 그리기 전에도 그린 뒤와 같은 자리에 선다(shell.py)
+    rewritten = shell.write(data, HERE)
+    print(f"겉 틀 뼈대: 쪽 {len(rewritten)}개를 다시 썼다{(': ' + ', '.join(rewritten)) if rewritten else ''}")
     # 미리보기 예시 묶음(data-example) 표시 검사: 빠진 부품이 하나라도 있으면 쓴 뒤 종료 코드 1로 끝낸다
     problems = [(n, p) for n, d in docs.items() for p in d.pop("problems")]
     examples = sum(len(d["examples"]) for d in docs.values())

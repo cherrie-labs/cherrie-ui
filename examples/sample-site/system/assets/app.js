@@ -257,7 +257,10 @@
     top.className = "ui-top-nav ui-top-nav--full ui-top-nav--center";
     top.setAttribute("data-ui", "top-nav");
     top.innerHTML = `<div class="ui-top-nav__inner"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-top-nav__toggle" data-ui-open="site-menu" aria-label="메뉴 열기" aria-haspopup="dialog"><i class="ui-icon" data-icon="list"></i></button><a class="ui-top-nav__brand app-brand" href="${esc(href("index.html"))}">${BRAND_MARK}Armatura</a><nav class="ui-top-nav__links" aria-label="구역">${sectionLinks()}</nav><div class="ui-top-nav__actions">${searchBtn}${themeBtn}${start}</div></div>`;
-    shell.parentNode.insertBefore(top, shell);
+    /* 쪽 HTML 의 정적 겉 틀 뼈대(build.py 의 shell.py, data-shell-static)는 같은 자리의 진짜 틀로 바꾼다 — 첫 그리기와 같은 자리다 */
+    const staticTop = shell.previousElementSibling && shell.previousElementSibling.matches(".ui-top-nav[data-shell-static]") ? shell.previousElementSibling : null;
+    if (staticTop) staticTop.replaceWith(top); else shell.parentNode.insertBefore(top, shell);
+    shell.querySelectorAll(":scope > [data-shell-static]").forEach(el => { el.remove(); });
     if (HAS_SIDE) {
       const side = document.createElement("nav");
       side.className = "ui-page-shell__nav";
@@ -298,7 +301,10 @@
     const aside = document.createElement("aside");
     aside.className = "ui-page__aside";
     aside.setAttribute("aria-label", "이 쪽 목차");
-    aside.hidden = true;
+    /* 정적 목차 뼈대가 있던 쪽은 본문을 그릴 때까지 옆 칸을 보인 채 둔다(본문 칸 폭이 그리기 전과 같다). 없으면 목차를 만들 때까지 숨긴다 */
+    const staticAside = page.querySelector(":scope > .ui-page__aside[data-shell-static]");
+    aside.hidden = !staticAside;
+    if (staticAside) staticAside.remove();
     aside.innerHTML = '<nav class="ui-toc ui-toc--sticky" id="page-toc" data-ui="toc" aria-label="이 쪽 목차"><p class="ui-toc__title">이 쪽 목차</p><ol class="ui-toc__list"></ol></nav>';
     page.appendChild(aside);
   }
@@ -560,6 +566,8 @@
           refreshToc();
         }, err => {
           slot.removeAttribute("aria-busy");
+          const page = slot.closest(".ui-page");
+          if (page) page.querySelectorAll(":scope > .ui-page-header[data-shell-static]").forEach(h => { h.remove(); });
           slot.innerHTML = emptyState({ tone: "danger", icon: "warning-circle", title: "디자인 시스템 값을 불러오지 못했다",
             text: `${err.message} 다시 시도해도 같으면 build.py 를 다시 실행한다.`,
             action: '<button type="button" class="ui-btn ui-btn--secondary" data-retry>다시 시도</button>' });

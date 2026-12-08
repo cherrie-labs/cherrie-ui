@@ -222,9 +222,9 @@ try {
   const pageInner = (await box(page, '#f2-forms')).width - 2 * 120;
   near((await box(page, '#f2-form-one')).width, pageInner, '쪽 틀 안 한 열 폼은 쪽 폭');
   near((await box(page, '#f2-form-2')).width, pageInner, '두 열 줄이 섞인 폼도 쪽 폭');
-  // 옆 칸이 없는 읽는 쪽은 본문 칸이 쪽 안쪽 폭을 다 받는다. 쪽 머리 설명은 measure 에서 멈춘다
+  // 옆 칸이 없는 읽는 쪽은 본문 칸이 쪽 안쪽 폭을 다 받는다. 쪽 머리 설명도 그 폭을 다 쓴다(글 폭은 본문 칸이 정한다)
   near((await box(page, '#f2-read-noaside-body')).width, pageInner, '옆 칸 없는 읽는 쪽 본문 폭');
-  near((await box(page, '#f2-read-noaside-desc')).width, 680, '옆 칸 없는 읽는 쪽 설명은 measure');
+  near((await box(page, '#f2-read-noaside-desc')).width, pageInner, '옆 칸 없는 읽는 쪽 설명은 본문 칸 폭');
   near((await box(page, '#f2-form-h')).width, pageInner, '라벨 왼쪽 폼은 쪽 폭');
   near((await box(page, '#f2-form-3')).width, pageInner, '세 열 줄 폼은 쪽 폭');
   assert((await box(page, '#f2-form-card')).width > 680, '카드 안 폼은 measure 에서 멈추지 않는다');

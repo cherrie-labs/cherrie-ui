@@ -152,20 +152,21 @@ try {
   assert.deepEqual(docsPill, sysPill, '사이드 현재 위치 알약 계산 스타일');
 
   // 6. 기초 쪽(글자): 1200px 에서 표가 목록 항목 밖 본문 시작선(272)에 서서 쌓이지 않는다. 본문 칸은 896(목차가 접힌다)이고,
-  //    남는 폭을 받을 열이 없는 표는 읽는 폭(680)에서, 받는 표는 본문 칸 끝(896)에서 멈춘다
+  //    표는 남는 폭을 받을 열이 있든 없든 본문 칸 끝(896)에서 멈춘다 — 한 쪽의 끝선은 하나다
   page = await open('examples/sample-site/system/foundations-type.html', { width: 1200 });
   const tables = await page.$$eval('.ui-page__body .ui-table-wrap', ws => ws.map(w => ({ inLi: !!w.closest('li'), left: Math.round(w.getBoundingClientRect().left), width: Math.round(w.getBoundingClientRect().width), stacked: getComputedStyle(w.querySelector('tbody')).display === 'block' })));
   assert(tables.length > 0);
-  for (const t of tables) { assert(!t.inLi, '표가 목록 항목 안에 있다'); assert.equal(t.left, 272, '표 왼쪽'); assert([680, 896].includes(t.width), `표 폭 ${t.width}`); assert(!t.stacked, '1200 에서 표가 쌓였다'); }
+  for (const t of tables) { assert(!t.inLi, '표가 목록 항목 안에 있다'); assert.equal(t.left, 272, '표 왼쪽'); assert.equal(t.width, 896, `표 폭 ${t.width}`); assert(!t.stacked, '1200 에서 표가 쌓였다'); }
   await page.done();
 
   // 7. system 개요는 글 쪽이라 읽는 쪽 틀이다. 컴포넌트 전체 목록만 content 다
   page = await open('examples/sample-site/system/index.html', { width: 1440 });
   assert.equal(await page.$eval('#main.ui-page', p => p.getAttribute('data-frame')), 'read');
   const ends = await page.$$eval('.ui-page__body > *, .ui-page__body > .ui-section > *', els => [...new Set(els.filter(e => e.getClientRects().length).map(e => Math.round(e.getBoundingClientRect().right)))]);
-  // 채우는 읽는 쪽(fill): 문단은 measure 끝(952), 목록·코드는 본문 칸 끝(1120). 끝선은 이 둘뿐이다
-  assert(ends.every(e => e === 952 || e === 1120) || ends.every(e => e <= 1120), `1440 개요 본문 끝선 ${ends}`);
-  assert(Math.max(...ends) <= 1120, `1440 개요 본문 끝선 ${ends}`);
+  // 채우는 읽는 쪽(fill): 문단·목록·코드가 모두 본문 칸 끝(1120)에서 멈춘다. 끝선은 하나다(글 묶음이 measure 952 에서 끊기지 않는다)
+  assert.deepEqual(ends, [1120], `1440 개요 본문 끝선 ${ends}`);
+  const desc = await page.$eval('.ui-page-header__desc', el => Math.round(el.getBoundingClientRect().right));
+  assert.equal(desc, 1120, `1440 개요 쪽 머리 설명 오른쪽 끝 ${desc}`);
   await page.done();
   page = await open('examples/sample-site/system/components.html', { width: 1440 });
   assert.equal(await page.$eval('#main.ui-page', p => p.getAttribute('data-frame')), 'content');

@@ -1492,7 +1492,7 @@ a.ui-avatar { text-decoration: none; }
   margin: 0; padding: 0;
 }
 .ui-blockquote__mark { grid-column: 1; grid-row: 1; width: var(--icon-lg); height: var(--icon-lg); color: var(--text-3); }
-.ui-blockquote__body { grid-column: 2; grid-row: 1; margin: 0; max-width: var(--measure); color: var(--text); font: var(--type-body-lg); }
+.ui-blockquote__body { grid-column: 2; grid-row: 1; margin: 0; color: var(--text); font: var(--type-body-lg); }
 .ui-blockquote__body > p { margin: 0; }
 .ui-blockquote__body > p + p { margin-top: var(--space-8); }
 .ui-blockquote__cite { grid-column: 2; grid-row: 2; margin: 0; font: var(--type-caption); color: var(--text-3); font-style: normal; }
@@ -2780,7 +2780,7 @@ a .ui-code { text-decoration: inherit; }
 /* 캔버스는 읽을 수 있는 폭을 지킨다. 칸이 조금 좁으면(viewBox 폭의 90%까지) 줄여 넣고, 그보다 좁으면 줄어들지 않고 가로로 스크롤한다.
    그래서 글 폭(prose-max)에 딱 맞춰 그린 그림이 안쪽 여백 몇 px 때문에 넘김 안내를 달지 않는다 */
 .ui-diagram__svg { display: block; width: 100%; height: auto; min-width: calc(var(--_w, 0px) * 0.9); overflow: visible; }
-.ui-diagram__caption { max-width: var(--measure); font: 400 14px/22px var(--font-sans); color: var(--text-2); }
+.ui-diagram__caption { font: 400 14px/22px var(--font-sans); color: var(--text-2); }
 
 /* 영역(신뢰 경계) */
 .ui-diagram__zone { fill: var(--surface-sunken); stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 4 4; }
@@ -2826,7 +2826,7 @@ a .ui-code { text-decoration: inherit; }
 .ui-diagram--rendered .ui-diagram__name { font-size: 13px; }
 .ui-diagram--bare { display: block; }
 .ui-diagram--bare .ui-diagram__svg { max-width: none; min-width: 0; }
-.ui-diagram__budget { margin: 0; max-width: var(--measure); }
+.ui-diagram__budget { margin: 0; }
 /* 상태도 시작·끝 점 */
 .ui-diagram__dot { fill: var(--text); stroke: none; }
 .ui-diagram__dot--focal { fill: var(--accent); }
@@ -3258,7 +3258,7 @@ textarea.ui-input { height: auto; min-height: 96px; padding: var(--space-8) var(
 .ui-form-layout__row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .ui-form-layout__group { display: grid; gap: var(--gap-block); min-width: 0; margin: 0; padding: 0; border: 0; }
 .ui-form-layout__legend { padding: 0; margin: 0 0 var(--space-4); font: 600 var(--type-heading-3-size)/var(--type-heading-3-line) var(--font-sans); color: var(--text); }
-.ui-form-layout__desc { margin: 0; font: var(--type-body); color: var(--text-2); max-width: var(--measure); }
+.ui-form-layout__desc { margin: 0; font: var(--type-body); color: var(--text-2); }
 .ui-form-layout__legend + .ui-form-layout__desc { margin-top: calc(-1 * var(--space-4)); }
 .ui-form-layout__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-8); padding-top: var(--space-16); border-top: 1px solid var(--border); }
 /* 긴 폼: 제출 줄이 화면 아래에 붙어 따라온다 */
@@ -3525,7 +3525,7 @@ html:has(body > .ui-frame[data-scroll="page"] > [data-region="head"]) { scroll-p
 /* 제목 + 위 설명 + 아래 설명 */
 .ui-heading-group { display: grid; gap: var(--gap-tight); min-width: 0; }
 .ui-heading__eyebrow { margin: 0; font: var(--type-caption); color: var(--text-2); }
-.ui-heading__desc { margin: 0; max-width: var(--measure); font: var(--copy-lead); color: var(--text-2); }
+.ui-heading__desc { margin: 0; font: var(--copy-lead); color: var(--text-2); }
 
 /* 제목 옆 배지·동작 줄 */
 .ui-heading-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8) var(--space-12); min-width: 0; container-type: inline-size; }
@@ -4285,7 +4285,7 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
 .ui-page[data-frame="read"]:not(:has(> .ui-page-header)) { grid-template-rows: auto; }
 /* 채우는 읽는 쪽(read + data-width="fill"): 본문 폭(content-max)은 그대로 가운데에 두고, 그 안에서 본문 칸이 measure 에서 멈추지 않고 남는 폭을 받는다.
    옆 칸은 본문 폭 오른쪽 끝에 붙는다. 그래서 넓은 화면에서도 본문 왼쪽 여백과 목차 오른쪽 여백이 같다.
-   표·코드·견본이 많은 문서 사이트(system)에 단다. 문단(ui-text--prose · 쪽 머리 설명 · ui-prose)은 여전히 measure 에서 멈춘다 */
+   표·코드·견본이 많은 문서 사이트(system)에 단다. 문단(ui-text--prose · 쪽 머리 설명 · ui-prose)도 본문 칸 끝까지 간다 — 한 쪽의 오른쪽 끝선이 하나다 */
 .ui-page[data-frame="read"][data-width="fill"] { grid-template-columns: minmax(0, 1fr) var(--side-width); }
 /* 채우는 읽는 쪽에 옆 칸이 있으면 쪽 안쪽 폭 상한이 본문 폭 + gap-aside + 옆 칸(1200 + 48 + 240 = 1488)이다(--_page-fill).
    넓은 화면에서 본문 칸 자체가 본문 폭(content-max)까지 넓어지고, 목차는 그 오른쪽에 따로 선다. 상한이 content-max 그대로면
@@ -4298,7 +4298,7 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
 .ui-app-shell:has(> .ui-app-shell__grid > .ui-app-shell__main > .ui-page[data-frame="read"][data-width="fill"] > .ui-page__aside:not([hidden])) { --_content: var(--_page-fill); }
 :has(> .ui-page[data-frame="read"][data-width="fill"] > .ui-page__aside:not([hidden])) > .ui-top-nav .ui-top-nav__inner { --content-max: var(--_page-fill); }
 /* 옆 칸이 없는 읽는 쪽: 빈 옆 칸 자리를 남기지 않고 본문 칸이 쪽 안쪽 폭을 다 받는다(한쪽만 비지 않게 — Page README 「한쪽 빈 상자」).
-   문단(ui-text--prose · 쪽 머리 설명 · ui-prose)은 채우는 읽는 쪽처럼 여전히 measure 에서 멈춘다 */
+   문단(ui-text--prose · 쪽 머리 설명 · ui-prose)도 본문 칸 끝까지 간다 */
 .ui-page[data-frame="read"]:not(:has(> .ui-page__aside:not([hidden]))) { grid-template-columns: minmax(0, 1fr); }
 .ui-page[data-frame="read"] > * { grid-column: 1; }
 .ui-page[data-frame="read"] > .ui-page__aside { grid-column: 2; grid-row: 1 / -1; --_folded: 0; }
@@ -4380,7 +4380,7 @@ body.ui-root > .ui-page-shell { flex: 1 1 auto; }
    2 제목 줄(__row): 제목(__title, heading-page) + 배지, 오른쪽 끝에 동작(__actions). 제목 ↔ 배지 ↔ 동작 gap-item.
      줄 높이는 제목 줄 높이(heading-page-line)다. 동작 단추가 제목보다 높으면 위아래로 음수 여백을 줘 줄 높이를 늘리지 않는다.
      그래서 제목 ↔ 설명이 동작 단추가 있든 없든 gap-tight 하나다
-   3 설명(__desc, copy-lead, text-2, measure 에서 멈춘다) — 제목에서 gap-tight
+   3 설명(__desc, copy-lead, text-2, 쪽 머리 폭을 다 쓴다) — 제목에서 gap-tight
    4 메타 줄(__meta) 또는 쪽 사이 탭 — 위로 gap-group
    아래 여백은 없다. 쪽 머리와 첫 덩어리 사이는 ui-page 의 gap 이 준다.
    넓을 때는 자리마다 한 줄이다. 520px 미만이면 제목 줄을 풀어(display: contents) 동작 단추만 설명 뒤 줄로 보낸다 */
@@ -4396,7 +4396,7 @@ body.ui-root > .ui-page-shell { flex: 1 1 auto; }
 /* 동작 단추 자리의 글자 크기를 정해 둔다: 혼자 놓인 링크가 바깥 글자 크기를 받지 않게 */
 .ui-page-header__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap-item); margin-inline-start: auto; font: var(--type-label); }
 .ui-page-header__row > .ui-page-header__actions { margin-block: min(0px, (var(--heading-page-line) - var(--control-h)) / 2); }
-.ui-page-header__desc { margin-top: var(--gap-tight); max-width: var(--measure); font: var(--copy-lead); color: var(--text-2); }
+.ui-page-header__desc { margin-top: var(--gap-tight); font: var(--copy-lead); color: var(--text-2); }
 .ui-page-header__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--gap-item); margin-top: var(--gap-group); font: var(--type-body-sm); color: var(--text-2); }
 /* 동작을 설명 아래 줄에 두는 모양(spacious 쪽 머리, 띠 제목 묶음): __actions 를 제목 줄 밖, 설명 뒤에 둔다 */
 .ui-page-header > .ui-page-header__actions { margin-top: var(--gap-group); margin-inline-start: 0; }
@@ -4585,9 +4585,11 @@ body.ui-root > .ui-page-shell { flex: 1 1 auto; }
 }
 
 /* ── prose.css ── */
-/* Prose — 마크다운이 바뀐 HTML 을 시스템 글꼴·간격으로 읽는 글 */
+/* Prose — 마크다운이 바뀐 HTML 을 시스템 글꼴·간격으로 읽는 글.
+   폭은 놓인 칸이 정한다(글 묶음이 measure 에서 따로 자르지 않는다). 한 줄 길이는 칸 자체의 상한으로 다룬다:
+   읽는 쪽(data-frame="read") 본문 칸 measure, 가운데 한 열(data-width="narrow"), ui-container--prose, 채우는 읽는 쪽 본문 칸 content-max */
 .ui-prose {
-  max-width: var(--measure); color: var(--text); font: var(--copy-prose);
+  color: var(--text); font: var(--copy-prose);
   word-break: keep-all; overflow-wrap: break-word;
 }
 .ui-prose :where(p, ul, ol, pre, blockquote, figure, table, h1, h2, h3, h4) { margin: 0; }
@@ -6077,8 +6079,9 @@ svg.ui-stat__spark path { fill: none; stroke: var(--key); stroke-width: 1.5; str
 /* 숫자 */
 .ui-text--tabular { font-variant-numeric: tabular-nums; }
 
-/* 읽는 글 폭 */
-.ui-text--prose { max-width: var(--measure); }
+/* 읽는 글: 폭은 놓인 칸(본문 칸)이 정한다. 글 묶음이 따로 measure 에서 자르지 않는다 — 한 쪽 안에서 글·표·미리보기의 오른쪽 끝이 하나다.
+   좁게 읽힐 쪽은 칸 자체를 좁힌다(읽는 쪽 data-frame="read" · 가운데 한 열 data-width="narrow" · ui-container--prose) */
+.ui-text--prose { max-width: none; }
 
 /* 형광 강조 */
 .ui-mark { padding: 0 var(--space-2); border-radius: var(--radius-xs); background: var(--accent-soft-hover); color: inherit; }

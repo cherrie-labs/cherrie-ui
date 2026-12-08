@@ -821,16 +821,14 @@
   }
   const readMax = lv => sizePx("measure") + rv("gap-aside", lv) + sizePx("side-width");
 
-  /* 1. 시작선 하나 · 끝선 둘: 쪽 그림 위에 세 선을 덧그린다. 글 덩어리는 글 끝선, 표·카드 줄은 쪽 끝선에서 멈춘다 */
+  /* 1. 시작선 하나 · 끝선 하나: 쪽 그림 위에 두 선을 덧그린다. 글 덩어리·표·카드 줄이 모두 본문 칸 끝에서 멈춘다.
+     한 줄 길이는 글 묶음이 아니라 본문 칸의 폭(읽는 쪽 measure · 가운데 한 열 · content-max)이 정한다 */
   function linesFigure() {
-    const bar = (cls, w) => `<span class="app-lines__bar${cls ? ` app-lines__bar--${cls}` : ""}"${w ? ` data-to="${w}"` : ""}></span>`;
-    /* 글 끝선 자리: 그림 속 쪽 폭(content-max)에 대한 measure 의 비율 */
-    const ratio = (sizePx("measure") / sizePx("content-max")).toFixed(4);
-    const page = `<div class="app-lines__page" style="--_r: ${ratio}" aria-hidden="true"><span class="app-lines__rule app-lines__rule--start"></span><span class="app-lines__rule app-lines__rule--measure"></span><span class="app-lines__rule app-lines__rule--end"></span>` +
-      `${bar("title", "measure")}${bar("", "measure")}${bar("", "measure")}<span class="app-lines__table" data-to="end"></span><span class="app-lines__cards" data-to="end"><span></span><span></span><span></span></span>${bar("", "measure")}</div>`;
+    const bar = cls => `<span class="app-lines__bar${cls ? ` app-lines__bar--${cls}` : ""}"></span>`;
+    const page = `<div class="app-lines__page" aria-hidden="true"><span class="app-lines__rule app-lines__rule--start"></span><span class="app-lines__rule app-lines__rule--end"></span>` +
+      `${bar("title")}${bar("")}${bar("")}<span class="app-lines__table"></span><span class="app-lines__cards"><span></span><span></span><span></span></span>${bar("")}</div>`;
     const key = [["start", "시작선", "쪽 좌우 여백(`page-gutter`) 안쪽 한 줄. 상표·쪽 제목·절 제목·표 상자·카드가 여기서 시작한다"],
-      ["measure", "글 끝선", "시작선 + `measure`(680). 읽는 글·한 열 폼·쪽 머리 설명이 멈춘다"],
-      ["end", "쪽 끝선", "본문 영역의 오른쪽 끝(`content-max` 안). 표·격자·카드 줄·도구 줄이 멈춘다"]];
+      ["end", "끝선", "본문 칸의 오른쪽 끝. 읽는 글·쪽 머리 설명·목록·표·격자·카드 줄·도구 줄이 모두 여기서 멈춘다. 글 묶음이 `measure`에서 따로 자르지 않는다 — 한 줄이 길어 읽기 어려운 쪽은 본문 칸을 좁힌다(읽는 쪽 `read`의 본문 칸 `measure`, 가운데 한 열 `data-width=\"narrow\"`)"]];
     return `<figure class="app-lines">${page}<figcaption><ul class="app-lines__key">${key.map(k => `<li><span class="app-lines__swatch app-lines__swatch--${k[0]}" aria-hidden="true"></span><span><strong>${esc(k[1])}</strong> ${inline(k[2])}</span></li>`).join("")}</ul></figcaption></figure>`;
   }
   function widthTable() {
@@ -858,7 +856,7 @@
   function framesTables() {
     const frames = [
       ["content", "한 열. 표·격자·카드 줄이 쪽 끝선까지 간다. `data-frame`이 없으면 이 틀이다"],
-      ["read", "글 본문(`measure`)과 옆 칸(`side-width`)을 한 묶음으로 시작선에 붙인다. 옆 칸은 본문 끝에서 `gap-aside` 떨어진다. 옆 칸이 없으면 본문 칸이 쪽 폭을 받는다(문단은 `measure`에서 멈춘다)"],
+      ["read", "글 본문(`measure`)과 옆 칸(`side-width`)을 한 묶음으로 시작선에 붙인다. 옆 칸은 본문 끝에서 `gap-aside` 떨어진다. 옆 칸이 없으면 본문 칸이 쪽 폭을 받는다(문단도 본문 칸 끝까지 간다)"],
       ["bands", "화면 폭 띠(`ui-band`)를 쌓는다. 쪽 틀은 여백과 간격을 두지 않는다"]
     ];
     const shells = [
@@ -895,7 +893,7 @@
     ].map(x => [H(inline(x[0]))].concat(lvs.map(l => lvMono(l, String(x[1](l.id))))));
     const slots = [["1", "경로(`Breadcrumb`) 또는 작은 라벨(`__label`). 둘 중 하나만", "아래로 `gap-item`"],
       ["2", "제목(`__title`) + 배지, 오른쪽 끝에 동작 단추(`__actions`)", "제목 ↔ 배지 ↔ 동작 `gap-item`"],
-      ["3", "설명(`__desc`). 글 끝선(`measure`)에서 멈춘다", "제목에서 `gap-tight`"],
+      ["3", "설명(`__desc`). 쪽 머리 폭 끝까지 간다", "제목에서 `gap-tight`"],
       ["4", "메타 줄(`__meta`) 또는 쪽 사이 탭", "위로 `gap-group`"]];
     return `${muted(inline("쪽 머리(`ui-page-header`)는 자리 넷이고 1·3·4는 선택이다. 쪽 머리는 아래 여백을 갖지 않고, 쪽 틀이 첫 덩어리까지 `gap-section`을 둔다."))}` +
       tokenTable("쪽 머리 자리", ["자리", "내용", "간격"], slots.map(s => [mono(s[0]), H(inline(s[1])), H(inline(s[2]))]), { primary: 1, narrow: i => i === 0 ? "end" : "block", nowrap: i => i !== 1 }) +
@@ -956,10 +954,10 @@
   function widthRules() {
     const rows = [
       ["표", "놓인 본문 영역의 쪽 끝선까지 간다. `read` 틀 안에서는 `measure` 폭이다"],
-      ["열이 3개 이하인 표", "**아직 없음.** 글 끝선(`measure`)에서 멈춘다고 정했지만 CSS가 아직 없어, 지금은 다른 표처럼 쪽 끝선까지 간다(`ROADMAP.md` 「열이 3개 이하인 표의 폭」)"],
+      ["열이 3개 이하인 표", "다른 표처럼 끝선까지 간다. 한 쪽의 끝선은 하나다. 남는 폭은 글 열(`ui-table__primary`) 하나가 받는다"],
       ["표의 열", "남는 폭을 가질 열은 하나다. 식별자·날짜·금액·상태·동작 열(`ui-table__num`·`__nowrap`·`__actions`·`__select`)은 내용 폭으로 줄고, 글 열(`ui-table__primary`) 하나만 남는 폭을 갖는다"],
       ["도구 줄(`FilterBar`)", "아래 표와 같은 폭. 동작 단추가 표 오른쪽 끝선에 닿는다"],
-      ["한 열 폼", "쪽 틀 안에서 글 끝선(`measure`)에서 멈춘다. 두 열 줄(`__row`)이 섞여도 한 열 폼이다. 라벨이 왼쪽에 서는 폼, 세 열 줄이 있는 폼, 카드 안 폼은 놓인 상자 폭이다"],
+      ["한 열 폼", "놓인 칸의 폭을 다 쓴다. 칸 하나하나의 폭은 필드가 정한다. 폼을 좁게 두려면 쪽을 가운데 한 열(`data-width=\"narrow\"`)로 둔다"],
       ["폼의 입력 칸", `내용 길이로 정한다. 우편번호·수량·연도는 \`ui-field--short\`(${sizePx("field-short")}), 전화번호·날짜·금액은 \`ui-field--medium\`(${sizePx("field-medium")}), 이름·주소·제목은 폼 폭을 다 쓴다`],
       ["두 열 폼 줄(`__row`)", "폼 폭 안에서 반씩. 칸 사이 `gap-block`"]
     ].map(r => [H(`<span class="ui-table__nowrap">${inline(r[0])}</span>`), H(inline(r[1]))]);
@@ -991,7 +989,7 @@
     /* 읽는 차례: 선(시작선·끝선) → 틀 → 쪽 머리 → 절 리듬 → 읽는 쪽 → 띠 → 표와 폼의 폭 → 줄 맞추기 → 덜 그리기 → 격자 → 쪽 여백 → 토큰 표(크기·겹침) */
     view.innerHTML = wrap(S.pageHead("레이아웃", headDesc("layout"), readmeLink("layout")),
       leadRest("layout") +
-      (roles ? S.section("s-lines", "폭 토큰과 끝선 규칙", `${before("layout", "s-lines")}${muted(inline("폭 토큰은 밀도와 무관하고, 밀도에 따라 바뀌는 폭은 `read-max` 하나다."))}${linesFigure()}${widthTable()}${after("layout", "s-lines")}`) +
+      (roles ? S.section("s-lines", "폭 토큰과 끝선 규칙", `${before("layout", "s-lines")}${muted(inline("한 쪽의 본문 칸에서 덩어리의 시작선도 끝선도 하나다. 폭 토큰은 밀도와 무관하고, 밀도에 따라 바뀌는 폭은 `read-max` 하나다."))}${linesFigure()}${widthTable()}${after("layout", "s-lines")}`) +
         S.section("s-frames", "쪽 틀과 겉 틀", `${before("layout", "s-frames")}${framesTables()}${after("layout", "s-frames")}`) +
         S.section("s-header", "쪽 머리", headerTable()) +
         S.section("s-rhythm", "절 리듬과 제목 순서", rhythmTables()) +
