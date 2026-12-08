@@ -187,12 +187,14 @@ ${body}
       return tag.replace(m[0], () => ` src="${body}"`);
     });
   }
+  /* 테마와 shim 은 글을 넣기 전의 사용자 코드에 건다. 넣은 bundle.js 주석에도 <html …> 글이 있어서,
+     <html>·<head> 가 없는 조각 코드에서 넣은 뒤에 찾으면 그 주석 자리에 shim 이 끼어 스크립트가 중간에 끊긴다 */
+  function withShim(text) {
+    const at = (/<head\b[^>]*>/i.exec(text) || /<html\b[^>]*>/i.exec(text));
+    return at ? text.slice(0, at.index + at[0].length) + HISTORY_SHIM + text.slice(at.index + at[0].length) : HISTORY_SHIM + text;
+  }
   function previewDoc() {
-    const text = inlineAssets(input.value).replace(/<html\b/i, `<html data-theme="${mode}"`);
-    const head = /<head\b[^>]*>/i.exec(text);
-    if (head) return text.slice(0, head.index + head[0].length) + HISTORY_SHIM + text.slice(head.index + head[0].length);
-    const html = /<html\b[^>]*>/i.exec(text);
-    return html ? text.slice(0, html.index + html[0].length) + HISTORY_SHIM + text.slice(html.index + html[0].length) : HISTORY_SHIM + text;
+    return inlineAssets(withShim(input.value.replace(/<html\b/i, `<html data-theme="${mode}"`)));
   }
   /* 고른 폭(1280·390)의 화면을 무대에 맞춰 줄인다. 무대가 넓으면 줄이지 않는다 */
   function fit() {

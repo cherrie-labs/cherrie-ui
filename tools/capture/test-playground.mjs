@@ -108,6 +108,12 @@ const styled = () => {
   return out;
 };
 
+// <html>·<head> 없이 부품만 적은 코드(공유 주소로 들어온다)
+const FRAGMENT = `<link rel="stylesheet" href="../../../tokens.css">
+<link rel="stylesheet" href="../../../components/bundle.css">
+<script src="../../../components/bundle.js"></script>
+<button class="ui-btn ui-btn--primary">저장</button>`;
+
 let checks = 0;
 try {
   // ── file:// 로 연 놀이터: 미리보기에 CSS·JS 가 실린다 ──
@@ -118,6 +124,8 @@ try {
       { query: '?template=TemplateDashboard', label: '템플릿 Dashboard' },
       { query: '?template=TemplateGallery', label: '템플릿 Gallery(images.js)', check: () => !!window.SampleImages },
       { query: `?component=Dialog&example=${encodeURIComponent('거의 화면 전체')}`, label: 'Dialog 거의 화면 전체(사진)', check: () => { const i = document.querySelector('.ui-dialog__body img'); return !!i && i.complete && i.naturalWidth > 0; } },
+      // <html>·<head> 가 없는 조각 코드. 넣은 bundle.js 주석 속 <html …> 글에 shim 이 끼어 스크립트가 끊기던 경우(본문에 bundle.js 원문이 쏟아졌다)
+      { query: '#t=' + encodeURIComponent(JSON.stringify({ v: 1, code: FRAGMENT, theme: 'light', width: 'wide' })), label: '<html>·<head> 없는 조각 코드', noFont: true, check: () => document.body.innerText.trim() === '저장' },
     ];
     for (const c of cases) {
       const page = await openFile(c.query);
@@ -128,10 +136,11 @@ try {
       assert.deepEqual(page.blocked, [], `${where}: 막힌 파일 불러오기 0(${page.blocked[0] || ''})`);
       assert.ok(r.token, `${where}: tokens.css 의 --bg 가 있다`);
       assert.ok(r.bg && r.bg !== 'rgba(0, 0, 0, 0)' && r.bg !== 'transparent', `${where}: .ui-btn--primary 바탕이 투명이 아니다(${r.bg})`);
-      assert.match(r.font, /Pretendard/, `${where}: 본문 글꼴이 Pretendard 다`);
+      // 조각 코드는 본문 글꼴을 거는 <body class> 가 없어 글꼴은 보지 않는다
+      if (!c.noFont) assert.match(r.font, /Pretendard/, `${where}: 본문 글꼴이 Pretendard 다`);
       assert.ok(r.armatura, `${where}: bundle.js 가 실려 window.Armatura 가 있다`);
       if (c.check) assert.ok(await frameEval(page, c.check), `${where}: 템플릿·예시가 부르는 다른 파일도 실린다`);
-      checks += c.check ? 6 : 5;
+      checks += (c.check ? 6 : 5) - (c.noFont ? 1 : 0);
       await page.done();
     }
     // 견본 테마를 고르면 그 테마 CSS 도 실린다(첫 견본 테마의 brand-400 이 기본값과 다르다)
