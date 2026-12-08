@@ -477,6 +477,20 @@ try {
   assert.deepEqual(r.warnings.filter(w => w.category === SAME).map(w => w.message), [], '바깥 32 · 안쪽 묶음은 한 값(24)이면 통과');
   r = await pvRun(`<div style="display:grid;gap:var(--gap-section)"><div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-16)">${ex(1, 40)}${ex(2, 90)}</div>${ex(3)}</div>`);
   assert.deepEqual(r.warnings.filter(w => w.category === SAME).map(w => w.message), [], '나란한 두 칸은 같은 줄이라 세지 않는다');
+  // 나란한 견본 상자: 한 줄에 선 견본의 주 상자(테두리 두른 가장 높은 바깥 상자) 윗선이 같고, 높은 판(120px 이상)은 아랫선도 같아야 한다
+  const two = (a, b) => `<div style="display:grid;gap:var(--gap-section)"><div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-16);align-items:start">${a}${b}</div>${ex(3)}</div>`;
+  const panel = (n, h, above = '') => `<section data-example="판 ${n}"><div class="pv-cap">판 ${n}</div>${above}<div class="ui-card" style="height:${h}px"></div></section>`;
+  const btn = '<div><button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">질감 켜기</button></div>';
+  r = await pvRun(two(panel(1, 300, btn), panel(2, 300)));
+  assert(r.warnings.some(w => w.category === SAME && w.relation === '나란한 견본 윗선' && /상자 윗선이 \d/.test(w.message)), '한 칸에만 카드 위 단추가 있으면 윗선이 어긋나 걸린다(Chart 첫 줄)');
+  r = await pvRun(two(panel(1, 300), panel(2, 200)));
+  assert(r.warnings.some(w => w.category === SAME && w.relation === '나란한 견본 아랫선' && /100px/.test(w.message)), '판 높이가 100px 다르면 아랫선으로 걸린다');
+  const sub = a => `<section data-example="판 ${a.n}" style="display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:var(--space-8)"><div style="align-self:end;display:flex;justify-content:space-between"><div class="pv-cap">판 ${a.n}</div>${a.btn || ''}</div><div class="ui-card" style="height:300px"></div></section>`;
+  r = await pvRun(`<div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--gap-section) var(--space-16)">${sub({ n: 1, btn: '<button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">질감 켜기</button>' })}${sub({ n: 2 })}</div>`);
+  assert.deepEqual(r.warnings.filter(w => w.category === SAME).map(w => w.message), [], '이름표 줄을 subgrid 로 맞추고 판 높이가 같으면 통과(작은 단추는 주 상자가 아니다)');
+  const input = (n, h) => `<section data-example="칸 ${n}"><div class="pv-cap">칸 ${n}</div><input class="ui-input" style="height:${h}px"></section>`;
+  r = await pvRun(two(input(1, 40), input(2, 32)));
+  assert.deepEqual(r.warnings.filter(w => w.category === SAME).map(w => w.message), [], '낮은 상자(입력 칸 크기 견본)는 윗선만 보고 아랫선은 보지 않는다');
   r = await pvRun(`<div class="pv-stack" style="display:grid;gap:var(--space-12)" data-audit-skip="같은 관계의 다른 단계: 여는 단추를 한 칸에 모았다">${ex(1)}${ex(2)}</div>`);
   assert.deepEqual(r.warnings.filter(w => w.category === SAME).map(w => w.message), [], '이유 단 건너뛰기');
   // 샘플 쪽(previews 없음)은 견본을 보지 않는다
@@ -487,7 +501,7 @@ try {
   assert.deepEqual(PAGE_GATES.filter(g => !seen.includes(g)), [], '실패로 잡힌 적 없는 관문');
   // 경고 행은 관문 여부와 위치를 갖는다
   assert(r.warnings.every(w => typeof w.gate === 'boolean' && w.selector && w.rect));
-  console.log(`PASS: 관문 열둘(밀도 속성과 섬 · 상표와 쪽 제목 3틀 + 좁은 폭 메뉴 단추 · 시작선 수 · 절 안 시작선(상자 밖 목록·묶음 머리·작은 빈 상태·밑줄 탭·앞 칸 폭·상자 안 목록 제목 열·아래 줄 동작) · 같은 관계의 다른 단계 · 행 높이 · 제목 순서 · 390px 수렴 · 없는 클래스 · 제목 아래 < 제목 위) · data-audit-skip · 스크롤된 쪽 · 접힌 옆 칸 순서 · 글 폭의 코드 · Cluster 안 글 줄 · 띠 쪽 머리 · 표 묶음 머리 행과 마지막 행 · 스크립트가 다는 클래스 · 배지로 시작하는 제목 · 알림 띠 아래 쪽 머리 · 한쪽 빈 상자 · 감긴 마지막 줄 · 열 폭 불균형 · 짧은 열 폭 · 표 가로 스크롤(글 속 표 390 포함) · select 화살표 없음 · 견본 묶음 사이 · 열 머리 정렬선(걸릴 것 ${pos} · 안 걸릴 것 ${neg} · only)`);
+  console.log(`PASS: 관문 열둘(밀도 속성과 섬 · 상표와 쪽 제목 3틀 + 좁은 폭 메뉴 단추 · 시작선 수 · 절 안 시작선(상자 밖 목록·묶음 머리·작은 빈 상태·밑줄 탭·앞 칸 폭·상자 안 목록 제목 열·아래 줄 동작) · 같은 관계의 다른 단계 · 행 높이 · 제목 순서 · 390px 수렴 · 없는 클래스 · 제목 아래 < 제목 위) · data-audit-skip · 스크롤된 쪽 · 접힌 옆 칸 순서 · 글 폭의 코드 · Cluster 안 글 줄 · 띠 쪽 머리 · 표 묶음 머리 행과 마지막 행 · 스크립트가 다는 클래스 · 배지로 시작하는 제목 · 알림 띠 아래 쪽 머리 · 한쪽 빈 상자 · 감긴 마지막 줄 · 열 폭 불균형 · 짧은 열 폭 · 표 가로 스크롤(글 속 표 390 포함) · select 화살표 없음 · 견본 묶음 사이 · 나란한 견본 윗선·아랫선 · 열 머리 정렬선(걸릴 것 ${pos} · 안 걸릴 것 ${neg} · only)`);
 } finally {
   await browser.close();
 }

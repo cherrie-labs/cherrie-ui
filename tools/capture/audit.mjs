@@ -997,6 +997,37 @@ export function auditPage(options = {}) {
       const offStep = outer ? gaps.filter(g => Math.abs(g.gap - expected) > TOL) : [];
       if (values.length > 1 || offStep.length) warn(name, (offStep[0] || gaps.find(g => g.gap !== gaps[0].gap) || gaps[0]).el, `견본 묶음 사이가 ${values.join(' · ')}px 다(${outer ? `기대 gap-section ${expected}` : '한 값이어야 한다'})`, { relation: outer ? '견본 묶음 사이' : '안쪽 견본 묶음 사이', values, expected: outer ? expected : null });
     }
+    sideBySide(name, holders, hasExample);
+  }
+  // 나란한 견본 상자: 한 줄에 나란히 선 견본(같은 그릇의 직속 형제, 윗변이 같은 것)마다 주 상자를 찾는다 —
+  // 테두리를 두른 요소 중 다른 테두리 상자 안에 들지 않은 것에서 가장 높은 것(카드·차트 판·입력 칸. 이름표 줄의 작은 단추는 아니다).
+  // 주 상자들의 윗선이 다르면 한 줄에 놓은 뜻이 무너진다(Chart 미리보기: 한 칸에만 단추가 카드 위에 있어 카드 윗선이 43px 아래로 밀렸다).
+  // 주 상자가 높으면(PANEL px 이상, 카드·차트 판) 아랫선도 같아야 한다. 낮은 상자(입력 칸)는 크기 견본처럼 일부러 높이가 다르므로 윗선만 본다.
+  function sideBySide(name, holders, hasExample) {
+    const PANEL = 120;
+    const bordered = el => { const s = style(el); return parseFloat(s.borderTopWidth) > 0 && parseFloat(s.borderBottomWidth) > 0 && parseFloat(s.borderLeftWidth) > 0; };
+    const mainBox = root => {
+      const all = [...root.querySelectorAll('*')].filter(el => !el.closest('svg, template') && usable(el) && bordered(el));
+      const outerMost = all.filter(el => !all.some(o => o !== el && o.contains(el)));
+      return outerMost.sort((a, b) => rect(b).height - rect(a).height)[0] || null;
+    };
+    for (const parent of holders) {
+      if (skipFor(parent, name)) continue;
+      const kids = [...parent.children].filter(c => usable(c) && hasExample(c) && !skipFor(c, name));
+      const rows = [];
+      for (const k of kids) { const top = rect(k).top, row = rows.find(r => Math.abs(r.top - top) <= TOL); if (row) row.kids.push(k); else rows.push({ top, kids: [k] }); }
+      for (const row of rows) {
+        if (row.kids.length < 2) continue;
+        const boxes = row.kids.map(mainBox).filter(Boolean);
+        if (boxes.length < 2) continue;
+        const tops = boxes.map(b => round(rect(b).top)), spreadTop = round(Math.max(...tops) - Math.min(...tops));
+        if (spreadTop > 1) { warn(name, boxes[tops.indexOf(Math.max(...tops))], `나란한 견본의 상자 윗선이 ${spreadTop}px 어긋난다(한 칸에만 상자 위 조작부·긴 이름표가 있으면 이름표 줄을 subgrid 로 맞춘다)`, { relation: '나란한 견본 윗선', values: tops }); continue; }
+        const panels = boxes.filter(b => rect(b).height >= PANEL);
+        if (panels.length < 2) continue;
+        const bottoms = panels.map(b => round(rect(b).bottom)), spreadBottom = round(Math.max(...bottoms) - Math.min(...bottoms));
+        if (spreadBottom > 1) warn(name, panels[bottoms.indexOf(Math.min(...bottoms))], `나란한 견본의 판 아랫선이 ${spreadBottom}px 어긋난다(생김이 같은 견본끼리 짝을 짓거나 높이를 맞춘다)`, { relation: '나란한 견본 아랫선', values: bottoms });
+      }
+    }
   }
   (() => {
     const name = '같은 관계의 다른 단계'; if (off(name)) return; count(name);
