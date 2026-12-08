@@ -60,6 +60,8 @@ const REGION = {
   ActionBar: { sel: '[data-example^="390px"] .ui-app-shell', maxH: 250, bottom: true },
   // 단계 이름표 열과 함께 큰 단계 세 개를 견주어 찍는다
   Typography: { sel: '[data-example="display"], [data-example="heading-1"], [data-example="heading-2"]' },
+  // 첫 예시(그림 두 틀과 캡션)만 찍는다. 자동 영역은 아래 예시까지 넣으려고 폭을 줄여 그림 틀의 오른쪽 끝을 잘랐다
+  DoDont: { sel: '[data-example="예시와 설명"] .ui-do-dont' },
 };
 // 찍기 전에 누를 단추(겹침 층을 여는 것이 아닌 준비 동작). AspectRatio 는 키가 낮은 21:9 로 바꿔 상자가 영역에 다 들어오게 한다
 const PLAIN = new Set(['Dialog']);
