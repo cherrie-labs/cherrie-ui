@@ -1,0 +1,37 @@
+// 만든 파일이 소스와 맞는지 본다. 소스(src/css·src/js·components/*·README.md·copy.md …)를 고치고 빌드를 빠뜨리면
+// 부품 묶음(components/bundle.*)·배포본(dist/)·문서 사이트 데이터(system/assets/*.js)가 낡은 채로 남는다(2026-12-08, README 조사 규칙과 부품 쓰는 곳 목록이 문서 사이트에 빠진 채 올라갈 뻔했다).
+// 빌드 셋을 다시 돌려 만든 파일이 한 글자라도 바뀌면 실패한다. 끝나면 원래 내용으로 되돌려 작업 폴더를 바꾸지 않는다.
+//   node tools/capture/test-built-fresh.mjs
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const BUILT = [
+  'components/bundle.css', 'components/bundle.js',
+  'dist/armatura.css', 'dist/armatura.js', 'dist/components.json', 'dist/AGENTS.armatura.md',
+  'examples/sample-site/system/assets/data.js', 'examples/sample-site/system/assets/component-docs.js', 'examples/sample-site/system/assets/playground-data.js'
+];
+const BUILDS = ['scripts/build_bundle.py', 'scripts/build_dist.py', 'examples/sample-site/system/build.py'];
+
+const read = async () => Object.fromEntries(await Promise.all(BUILT.map(async f => [f, await fs.readFile(path.join(root, f), 'utf8').catch(() => null)])));
+// 두 스냅숏에서 내용이 다른 파일 이름
+const stale = (before, after) => BUILT.filter(f => before[f] !== after[f]);
+
+const before = await read();
+// 양성·음성: 비교 함수가 한 글자 차이를 잡고, 같은 내용은 넘긴다
+assert.deepEqual(stale(before, { ...before }), [], '같은 내용인데 다르다고 했다');
+assert.deepEqual(stale(before, { ...before, 'examples/sample-site/system/assets/data.js': before['examples/sample-site/system/assets/data.js'] + ' ' }), ['examples/sample-site/system/assets/data.js'], '한 글자 차이를 못 잡았다');
+
+let after;
+try {
+  for (const b of BUILDS) execFileSync('python3', [path.join(root, b)], { cwd: root, stdio: 'pipe' });
+  after = await read();
+} finally {
+  for (const f of BUILT) if (before[f] !== null) await fs.writeFile(path.join(root, f), before[f]);
+}
+const changed = stale(before, after);
+assert.deepEqual(changed, [], `만든 파일이 소스보다 낡았다. python3 ${BUILDS.join(' && python3 ')} 를 돌리고 함께 커밋한다`);
+console.log(`test-built-fresh: 만든 파일 ${BUILT.length}개가 소스와 맞음, 비교 시험 둘 통과`);

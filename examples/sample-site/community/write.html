@@ -26,7 +26,7 @@
 <footer class="app-footer" data-shell="foot"></footer>
 
 <!-- 나가기 전 확인 -->
-<dialog class="ui-overlay ui-overlay--sheet" id="dlg-leave" data-ui="dialog" aria-labelledby="dlg-leave-title" aria-describedby="dlg-leave-desc">
+<dialog class="ui-overlay ui-overlay--sheet app-leave" id="dlg-leave" data-ui="dialog" aria-labelledby="dlg-leave-title" aria-describedby="dlg-leave-desc">
   <div class="ui-dialog">
     <div class="ui-dialog__head">
       <h2 class="ui-dialog__title" id="dlg-leave-title">쓰던 글을 두고 나갈까요?</h2>
@@ -35,7 +35,7 @@
     <div class="ui-dialog__body" id="dlg-leave-desc">임시 저장하지 않은 제목·본문·사진·태그는 나가면 사라집니다.</div>
     <div class="ui-dialog__foot">
       <button type="button" class="ui-btn ui-btn--secondary" data-ui-close data-autofocus>계속 쓰기</button>
-      <button type="button" class="ui-btn ui-btn--danger" id="leave-discard">저장하지 않고 나가기</button>
+      <button type="button" class="ui-btn ui-btn--secondary app-btn-danger-text" id="leave-discard">저장하지 않고 나가기</button>
       <button type="button" class="ui-btn ui-btn--primary" id="leave-save">임시 저장하고 나가기</button>
     </div>
   </div>
@@ -148,7 +148,7 @@ App.boot((data, view) => {
   form.addEventListener("change", () => { dirty = true; });
 
   /* 태그: 열 글자를 넘으면 틀린 태그로 남긴다 */
-  Armatura.tagInput.setValidator(tagsRoot, t => t.length > 10 ? `「${t}」은(는) 열 글자를 넘습니다. 줄여서 다시 넣어 주세요.` : "");
+  Armatura.tagInput.setValidator(tagsRoot, t => t.length > 10 ? `「${t}」${Armatura.format.josa(t, "은/는")} 열 글자를 넘습니다. 줄여서 다시 넣어 주세요.` : "");
   tagsRoot.addEventListener("ui-tag-input:change", () => { dirty = true; });
 
   /* 사진: 올리는 흉내. 열 장을 넘으면 그 행을 실패로 바꾼다. */
@@ -257,7 +257,7 @@ App.boot((data, view) => {
       dirty = false;
       const b = document.getElementById("f-board").value;
       view.innerHTML = `<div class="app-state">${App.emptyState({ icon: "check-circle", title: edit ? "고친 글을 올렸습니다" : "글을 올렸습니다",
-  text: `「${title.value.trim()}」이(가) ${App.boardName(data, b)} 게시판 맨 위에 올라갔습니다. 예시 화면이라 실제로 저장하지는 않습니다.`,
+  text: `「${title.value.trim()}」${Armatura.format.josa(title.value.trim(), "이/가")} ${App.boardName(data, b)} 게시판 맨 위에 올라갔습니다. 예시 화면이라 실제로 저장하지는 않습니다.`,
   action: `<a class="ui-btn ui-btn--primary" href="${App.withScenario(`index.html?board=${b}`)}">게시판으로</a><a class="ui-btn ui-btn--secondary" href="${App.withScenario("write.html")}">새 글 쓰기</a>` })}</div>`;
       Armatura.toast.show({ tone: "success", title: "글을 올렸습니다" });
     }, 900);

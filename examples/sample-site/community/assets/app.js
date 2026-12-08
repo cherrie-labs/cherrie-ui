@@ -135,9 +135,11 @@
           keepScenario(slot);
         }, err => {
           slot.removeAttribute("aria-busy");
-          slot.innerHTML = `<div class="app-state">${emptyState({ tone: "danger", icon: "warning-circle", title: opts.errorTitle || "게시판을 불러오지 못했습니다",
+          /* 상태 화면 규칙: 쪽 제목(opts.errorHeader)은 정상 화면과 같게 두고, 불러오지 못한 내용 자리에만 오류를 둔다 */
+          const box = emptyState({ tone: "danger", icon: "warning-circle", title: opts.errorTitle || "게시판을 불러오지 못했습니다",
   text: `${err.message} 잠시 뒤 다시 시도해 주세요.`,
-  action: '<button type="button" class="ui-btn ui-btn--secondary" data-retry>다시 시도</button>' })}</div>`;
+  action: '<button type="button" class="ui-btn ui-btn--secondary" data-retry>다시 시도</button>' });
+          slot.innerHTML = opts.errorHeader ? `<div class="ui-stack ui-stack--section">${opts.errorHeader}${box}</div>` : `<div class="app-state">${box}</div>`;
           slot.querySelector("[data-retry]").addEventListener("click", attempt);
         });
       }

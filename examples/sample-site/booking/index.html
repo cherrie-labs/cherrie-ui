@@ -21,7 +21,9 @@
       <p class="ui-heading__desc" id="intro">동네 공방의 원데이 수업과 작업실 시간을 한 자리부터 예약합니다. 공방·진행자·예약은 모두 예시 데이터입니다.</p>
     </div>
 
-    <form class="ui-card app-filters" id="filters" aria-label="찾는 조건" onsubmit="return false">
+    <!-- 휴대폰(768px 미만)에서는 조건 칸을 접어 두고 이 단추 한 줄(지금 조건 요약)만 보인다. 결과가 첫 화면에 바로 나오게 -->
+    <button type="button" class="ui-btn ui-btn--secondary ui-btn--block app-filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="filters"><i class="ui-icon" data-icon="funnel" aria-hidden="true"></i><span class="ui-btn__label" id="filters-summary">조건 바꾸기</span></button>
+    <form class="ui-card app-filters" id="filters" aria-label="찾는 조건" onsubmit="return false" data-folded>
       <div class="ui-grid ui-grid--3 ui-grid--top">
         <div class="ui-field">
           <label class="ui-field__label" for="f-area">지역</label>

@@ -59,8 +59,16 @@
     return `<span class="${cls}"${label}>${img ? `<img src="${esc(img.src)}" alt="">` : esc(String(name).charAt(0))}</span>`;
   }
   /* 사진 자리: 사진이 있으면 사진과 그 alt, 없으면 AspectRatio 빈 자리 */
-  function picture(kind, key, ratio, emptyLabel) {
-    const img = image(kind, key);
+  /* 글마다 고른 사진: [picsum 번호, 대체 글]. 틀 비율대로 잘라 받아 틀을 꽉 채운다 */
+  const RATIO_PX = { "1-1": [960, 960], "4-3": [960, 720], "16-9": [1280, 720], "21-9": [1260, 540] };
+  function photo(spec, ratio) {
+    if (!spec || !window.SampleImages) return null;
+    const px = RATIO_PX[ratio] || RATIO_PX["16-9"];
+    return { src: `https://picsum.photos/id/${spec[0]}/${px[0]}/${px[1]}`, alt: spec[1] || "" };
+  }
+  function picture(kind, key, ratio, emptyLabel, spec) {
+    /* 글 표지와 본문 그림(kind "covers")은 글이 고른 사진만 쓴다. 아무 사진이나 돌려 쓰면 글과 무관한 사진이 된다 */
+    const img = spec ? photo(spec, ratio) : kind === "covers" ? null : image(kind, key);
     if (img) return `<div class="ui-aspect ui-aspect--${ratio}"><img src="${esc(img.src)}" alt="${esc(img.alt)}"></div>`;
     return `<div class="ui-aspect ui-aspect--${ratio}" role="img" aria-label="${esc(emptyLabel)}"><span class="ui-aspect__placeholder"><i class="ui-icon" data-icon="image" aria-hidden="true"></i><span>사진 자리</span></span></div>`;
   }
@@ -107,7 +115,7 @@
       }
       if (t === "img") {
         figN++;
-        return `<figure>${picture("covers", `${post.id}-fig${figN}`, b[1], b[2])}${b[3] ? `<figcaption>${inline(b[3])}</figcaption>` : ""}</figure>`;
+        return `<figure>${picture("covers", `${post.id}-fig${figN}`, b[1], b[2], b[4])}${b[3] ? `<figcaption>${inline(b[3])}</figcaption>` : ""}</figure>`;
       }
       return "";
     }).join("");
@@ -133,11 +141,19 @@
      목록 쪽(filter)은 태그 단추로 그 자리에서 거르고, 다른 쪽은 목록 쪽의 태그 거르기로 건너간다 */
   function siteAside(data, opts = {}) {
     const A = data.author;
+    /* 태그는 사이트 어디서나 같은 모양(거르기 칩 + 글 수)이다. 목록 쪽은 그 자리에서 거르는 단추, 다른 쪽은 목록 쪽으로 가는 링크 */
     const tag = t => opts.filter
-      ? `<button type="button" class="ui-tag ui-tag--filter" data-tag="${esc(t.name)}" aria-pressed="false">${esc(t.name)} <span class="app-tag-count">${t.count}</span></button>`
-      : `<a class="ui-link ui-link--subtle" href="index.html?tag=${encodeURIComponent(t.name)}">${esc(t.name)} <span class="app-tag-count">${t.count}</span></a>`;
-    const author = opts.noAuthor ? "" : `<section class="ui-section" aria-labelledby="t-author"><div class="ui-section__header"><div class="ui-section__heading"><h2 class="ui-section__title" id="t-author">글쓴이</h2></div></div><div class="ui-stack ui-stack--group"><div class="ui-cluster ui-cluster--item">${avatar(A.name, { size: "lg", decorative: true, key: 0 })}<div><p class="ui-text ui-text--strong">${esc(A.name)}</p><p class="ui-text ui-text--sm ui-text--muted">${esc(A.role)}</p></div></div><p class="ui-text ui-text--muted">${esc(A.intro)}</p><p class="ui-text"><a class="ui-link" href="about.html">소개와 구독</a></p></div></section>`;
-    return `${author}<section class="ui-section" aria-labelledby="t-tags"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h2 class="ui-section__title" id="t-tags">태그</h2><span class="ui-section__count">${data.tags.length}</span></div><p class="ui-section__desc">${opts.filter ? "눌러서 그 태그의 글만 봅니다." : "눌러서 그 태그의 글 목록으로 갑니다."} 숫자는 글 수입니다.</p></div></div>${opts.filter ? `<div class="ui-tag-group" role="group" aria-labelledby="t-tags">${data.tags.map(tag).join("")}</div>` : `<p class="ui-text ui-cluster ui-cluster--item">${data.tags.map(tag).join("")}</p>`}</section>`;
+      ? `<button type="button" class="ui-tag ui-tag--filter" data-tag="${esc(t.name)}" aria-pressed="false">${esc(t.name)} <span class="ui-tag__n">${t.count}</span></button>`
+      : `<a class="ui-tag ui-tag--filter app-tag-link" href="index.html?tag=${encodeURIComponent(t.name)}">${esc(t.name)} <span class="ui-tag__n">${t.count}</span></a>`;
+    const author = opts.noAuthor ? "" : authorSection(A);
+    /* 태그가 하나도 없으면(글 0편) 태그 절을 빼고 설명만 남은 절을 두지 않는다 */
+    const tags = data.tags && data.tags.length
+      ? `<section class="ui-section" aria-labelledby="t-tags"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h2 class="ui-heading ui-heading--4" id="t-tags">태그</h2><span class="ui-section__count">${data.tags.length}</span></div><p class="ui-section__desc">${opts.filter ? "눌러서 그 태그의 글만 봅니다." : "눌러서 그 태그의 글 목록으로 갑니다."} 숫자는 글 수입니다.</p></div></div><div class="ui-tag-group" role="group" aria-labelledby="t-tags">${data.tags.map(tag).join("")}</div></section>`
+      : "";
+    return author + tags;
+  }
+  function authorSection(A) {
+    return `<section class="ui-section" aria-labelledby="t-author"><div class="ui-section__header"><div class="ui-section__heading"><h2 class="ui-heading ui-heading--4" id="t-author">글쓴이</h2></div></div><div class="ui-stack ui-stack--group"><div class="ui-cluster ui-cluster--item">${avatar(A.name, { size: "lg", decorative: true, key: 0 })}<div><p class="ui-text ui-text--strong">${esc(A.name)}</p><p class="ui-text ui-text--sm ui-text--muted">${esc(A.role)}</p></div></div><p class="ui-text ui-text--muted">${esc(A.intro)}</p><p class="ui-text"><a class="ui-link" href="about.html">소개와 구독</a></p></div></section>`;
   }
 
   /* 화면을 띄우는 순서: 뼈대(불러오는 중) → 데이터 → render. 실패하면 오류 상자와 다시 시도 단추.
@@ -160,9 +176,13 @@
           keepScenario(slot);
         }, err => {
           slot.removeAttribute("aria-busy");
-          slot.innerHTML = `<div class="ui-page__body">${emptyState({ tone: "danger", icon: "warning-circle", title: opts.errorTitle || "글을 불러오지 못했습니다",
+          /* 상태 화면 규칙: 쪽 머리와 옆 칸은 정상 화면과 같게 두고, 불러오지 못한 내용 자리에만 오류를 둔다.
+             쪽 머리는 데이터 없이도 아는 값(블로그 이름·글쓴이)으로 그린다 */
+          const C = window.BlogCatalog;
+          const head = opts.errorHeader ? opts.errorHeader(C) : "";
+          slot.innerHTML = `${head}<div class="ui-page__body">${emptyState({ tone: "danger", icon: "warning-circle", title: opts.errorTitle || "글을 불러오지 못했습니다",
   text: `${err.message} 잠시 뒤 다시 시도해 주세요.`,
-  action: '<button type="button" class="ui-btn ui-btn--secondary" data-retry>다시 시도</button>' })}</div><aside class="ui-page__aside ui-page__aside--end" aria-label="글쓴이"><div class="ui-stack ui-stack--section app-aside"><section class="ui-section"><div class="ui-section__header"><div class="ui-section__heading"><h2 class="ui-section__title">느린 기록</h2></div></div><p class="ui-text ui-text--muted">한 달에 한 편씩 쓰는 개발과 빵 굽기 기록입니다.</p><p class="ui-text"><a class="ui-link" href="about.html">소개와 구독</a></p></section></div></aside>`;
+  action: '<button type="button" class="ui-btn ui-btn--secondary" data-retry>다시 시도</button>' })}</div><aside class="ui-page__aside ui-page__aside--end" aria-label="글쓴이"><div class="ui-stack ui-stack--section app-aside">${authorSection(C.AUTHOR)}</div></aside>`;
           slot.querySelector("[data-retry]").addEventListener("click", attempt);
         });
       }

@@ -29,6 +29,7 @@
     ],
     "js": [
       "01-icons.js",
+      "02-format.js",
       "app-shell.js",
       "drawer.js"
     ],
@@ -78,6 +79,7 @@
     ],
     "js": [
       "01-icons.js",
+      "02-format.js",
       "app-shell.js",
       "drawer.js",
       "sidebar.js"
@@ -186,6 +188,7 @@
       "zz-reduced-motion.css"
     ],
     "js": [
+      "02-format.js",
       "bottom-sheet.js"
     ],
     "icons": [
@@ -237,6 +240,7 @@
       "zz-reduced-motion.css"
     ],
     "js": [
+      "02-format.js",
       "menu.js"
     ],
     "icons": [
@@ -737,6 +741,7 @@
       "zz-reduced-motion.css"
     ],
     "js": [
+      "02-format.js",
       "diagram-render.js"
     ],
     "icons": []
@@ -813,6 +818,7 @@
     ],
     "js": [
       "01-icons.js",
+      "02-format.js",
       "drawer.js"
     ],
     "icons": [
@@ -1174,6 +1180,7 @@
     ],
     "js": [
       "01-icons.js",
+      "02-format.js",
       "code-block.js",
       "diagram-render.js",
       "markdown.js",
@@ -1230,6 +1237,7 @@
     ],
     "js": [
       "01-icons.js",
+      "02-format.js",
       "diagram-render.js",
       "mermaid.js"
     ],
@@ -1405,6 +1413,7 @@
     ],
     "js": [
       "01-icons.js",
+      "02-format.js",
       "app-shell.js",
       "code-block.js",
       "drawer.js",
@@ -1858,6 +1867,7 @@
     ],
     "js": [
       "01-icons.js",
+      "02-format.js",
       "03-listbox.js",
       "tag-input.js"
     ],
@@ -1891,6 +1901,7 @@
     ],
     "js": [
       "01-icons.js",
+      "02-format.js",
       "app-shell.js",
       "chat.js",
       "code-block.js",
@@ -1944,6 +1955,7 @@
     ],
     "js": [
       "01-icons.js",
+      "02-format.js",
       "app-shell.js",
       "bottom-sheet.js",
       "chat.js",
@@ -2279,6 +2291,7 @@
     ],
     "js": [
       "01-icons.js",
+      "02-format.js",
       "app-shell.js",
       "chat.js",
       "code-block.js",
@@ -2381,6 +2394,7 @@
     ],
     "js": [
       "01-icons.js",
+      "02-format.js",
       "app-shell.js",
       "code-block.js",
       "drawer.js",
@@ -2860,6 +2874,7 @@
     ],
     "js": [
       "01-icons.js",
+      "02-format.js",
       "app-shell.js",
       "bottom-sheet.js",
       "dialog.js",

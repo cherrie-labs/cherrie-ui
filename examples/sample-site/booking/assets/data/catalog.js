@@ -72,7 +72,7 @@
     { id: "R09", kind: "class", cat: "금속", area: "euljiro", name: "은반지 한 쌍", price: 120000, cap: 4, minutes: 180,
       closed: [0, 1], times: ["11:00", "16:00"], busy: 1, soldOut: true, photo: { set: "products", key: "P04" }, host: { photo: 6 },
       place: "을지로 3가 공구 골목 4층", bring: "반지 호수를 모르면 공방에서 잽니다.",
-      desc: "은 막대를 두드려 펴고 둥글게 말아 땜질합니다. 두 사람이 한 쌍을 만들고, 안쪽에 날짜를 새깁니다. 이번 달 수업은 모두 찼습니다." },
+      desc: "은(銀) 막대를 두드려 펴고 둥글게 말아 땜질합니다. 두 사람이 한 쌍을 만들고, 안쪽에 날짜를 새깁니다. 이번 달 수업은 모두 찼습니다." },
     { id: "R10", kind: "studio", cat: "도예", area: "mangwon", name: "도예 작업실 자유 이용(물레 한 대)", price: 12000, cap: 4, minutes: 180,
       closed: [1], times: ["10:00", "13:00", "16:00", "19:00"], busy: 0.4, photo: { set: "places", idx: 4 }, host: { photo: 0, same: "R01" },
       place: "망원동 골목 1층 공방(물레 수업과 같은 곳)", bring: "물레 수업을 한 번 이상 들은 분만 예약합니다.",

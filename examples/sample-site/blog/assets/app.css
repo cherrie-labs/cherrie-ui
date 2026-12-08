@@ -17,10 +17,12 @@
 
   /* 날짜 · 읽는 시간 · 댓글 */
   .app-meta { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-6); }
-  .app-tag-count { color: var(--text-3); font-variant-numeric: tabular-nums; }
+  /* 태그는 어느 쪽에서나 거르기 칩 하나의 모양이다. 링크로 쓸 때도 밑줄 없이 칩으로 보인다 */
+  .app-tag-link { text-decoration: none; }
 
-  /* 「다음 글 →」 카드는 오른쪽 정렬(문서 사이트 「다음 쪽 →」과 같은 표기) */
-  .app-pager-next { text-align: end; }
+  /* 「다음 글 →」 카드는 두 카드가 나란할 때만 오른쪽 정렬(문서 사이트 「다음 쪽 →」과 같은 표기).
+     휴대폰에서 두 카드가 쌓이면(Grid 한 열, 768px 미만) 둘 다 왼쪽에서 시작한다 */
+  @media (min-width: 768px) { .app-pager-next { text-align: end; } }
 
   /* 옆 칸(글쓴이·태그)은 넓은 폭에서 막대 아래를 따라 내려온다. 쪽 틀이 옆 칸을 본문 위로 접으면 따라오지 않는다 */
   @container ui-page (min-width: 896px) {

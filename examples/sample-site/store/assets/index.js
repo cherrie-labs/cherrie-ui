@@ -102,4 +102,4 @@ App.boot((data, view) => {
   document.getElementById("avail").addEventListener("change", e => { state.avail = e.target.checked; sync(); });
   document.getElementById("sort").addEventListener("change", e => { state.sort = e.target.value; sync(); });
   render();
-});
+}, { errorHeader: '<div class="ui-heading-group" data-audit-skip="같은 관계의 다른 단계: 767px 이하에서는 상단 막대 밑에 분류 줄(45px)이 한 줄 더 붙어, 막대 아래가 분류 줄 아래다"><h1 class="ui-heading ui-heading--1">손으로 빚은 그릇과 잔</h1><p class="ui-heading__desc">상점과 상품은 Armatura 샘플을 위한 예시 데이터입니다.</p></div>' });

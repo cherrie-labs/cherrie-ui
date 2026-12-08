@@ -30,7 +30,7 @@
     P02: { cat: "dish", desc: "백토를 덤벙 칠해 붓자국이 남는 분청 접시입니다. 18cm는 앞접시, 24cm는 한 그릇 음식, 30cm는 여럿이 나누는 큰 접시입니다.", size: "지름 18·24·30cm, 높이 2.5cm", weight: "18cm 380g · 24cm 720g · 30cm 1.2kg", clay: "분청토", micro: true, dish: true },
     P03: { cat: "cup", desc: "120ml 찻잔 두 개와 잔 받침 두 개입니다. 손에 쥐면 엄지가 닿는 자리를 살짝 눌러 두었습니다.", size: "찻잔 지름 7cm, 높이 6cm, 120ml", weight: "한 벌 560g", clay: "백자토", micro: true, dish: true },
     P04: { cat: "deco", desc: "두 덩이를 이어 붙여 빚은 달항아리 화병입니다. 손으로 이은 자리라 모양이 하나씩 다릅니다. 중 크기는 한 해에 몇 점만 굽습니다.", size: "소 지름 14cm·높이 16cm, 중 지름 24cm·높이 26cm", weight: "소 1.1kg · 중 3.4kg", clay: "백자토", micro: false, dish: false },
-    P05: { cat: "dish", desc: "젓가락과 숟가락을 함께 올리는 수저받침 네 개입니다. 네 개의 유약 색이 조금씩 다릅니다.", size: "가로 7cm, 세로 2.5cm", weight: "네 개 160g", clay: "분청토", micro: false, dish: true },
+    P05: { cat: "deco", desc: "젓가락과 숟가락을 함께 올리는 수저받침 네 개입니다. 네 개의 유약 색이 조금씩 다릅니다.", size: "가로 7cm, 세로 2.5cm", weight: "네 개 160g", clay: "분청토", micro: false, dish: true },
     P06: { cat: "dish", desc: "백토에 담갔다 꺼내 손자국이 남는 덤벙 기법의 밥공기입니다. 한 공기 반이 담깁니다.", size: "지름 11.5cm, 높이 6.5cm, 350ml", weight: "260g", clay: "분청토", micro: true, dish: true },
     P07: { cat: "dish", desc: "밥공기와 짝을 맞춘 국그릇입니다. 국물이 식지 않게 벽을 두껍게 올렸습니다.", size: "지름 14cm, 높이 7cm, 550ml", weight: "420g", clay: "분청토", micro: true, dish: true },
     P08: { cat: "cup", desc: "숙우 하나와 찻잔 다섯 개로 된 다기 세트입니다. 오동나무 상자에 담아 보냅니다.", size: "숙우 280ml, 찻잔 지름 6.5cm·80ml", weight: "한 벌 1.3kg(상자 포함)", clay: "백자토", micro: false, dish: true },
@@ -41,6 +41,12 @@
     P13: { cat: "deco", desc: "작은 조약돌 모양의 향꽂이입니다. 재를 받는 접시는 따로 없습니다.", size: "지름 5cm, 높이 2cm", weight: "60g", clay: "흑토", micro: false, dish: false },
     P14: { cat: "dish", desc: "뚜껑이 있는 소금단지입니다.", size: "지름 9cm", weight: "300g", clay: "분청토", micro: false, dish: true }
   };
+
+  /* 상점에서 팔지 않는 상품: 상품과 맞는 사진이 없다(../../shared/images.js 주석). 관리 화면에는 그대로 있다.
+     목록에서 빠지고, 상품 주소로 들어오면 「지금은 판매하지 않는 상품입니다」를 보인다(다른 상품 사진을 보이지 않게).
+     남는 상품은 12개다 — 2·3·4열 격자 모두 마지막 줄이 찬다(13개일 때는 마지막 줄에 카드 하나만 남았다).
+     분류는 식기 5 · 잔과 다기 5 · 화병과 소품 2(달항아리 화병·수저받침)다. 한 분류에 상품 하나만 남지 않게 수저받침을 소품에 둔다 */
+  const NO_PHOTO = ["P13"];
 
   /* 상점이 붙인 겨울 할인. 옵션 값(price)에서 뺀다. */
   const SALE = { P03: 0.1, P10: 0.15 };
@@ -69,7 +75,7 @@
     ],
     small: [
       { id: "P05", sku: "RST-4", qty: 1, wrap: "basic" },
-      { id: "P13", sku: "INC-1", qty: 1, wrap: "basic" }
+      { id: "P10", sku: "CUP-2", qty: 1, wrap: "basic" }
     ]
   };
 
@@ -159,7 +165,7 @@
   function build(name) {
     const sc = SCENARIOS[name] || SCENARIOS["default"];
     const NOW = new Date(sc.now).getTime();
-    const products = buildProducts();
+    const products = buildProducts().map(p => NO_PHOTO.includes(p.id) ? { ...p, hidden: true } : p);
     return {
       NOW, scenario: SCENARIOS[name] ? name : "default", empty: !!sc.empty,
       products: sc.empty ? [] : products.filter(p => !p.hidden),
@@ -179,7 +185,7 @@
     tries++;
     return new Promise((resolve, reject) => {
       setTimeout(() => {
-        if (sc.fail && tries === 1) reject(new Error("상품 서버가 응답하지 않습니다(오류\u00a0503)."));
+        if (sc.fail && tries === 1) reject(new Error("상품 서버가 응답하지 않습니다\u2060(오류\u00a0503)."));
         else resolve(build(name));
       }, 300);
     });

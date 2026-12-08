@@ -41,20 +41,20 @@ App.boot((data, view) => {
     return code >= 0 && code < 11172 ? code % 28 : 0;
   };
   const objectParticle = (word) => (finalConsonant(word) ? "을" : "를");
-  const meansParticle = (word) => (finalConsonant(word) && finalConsonant(word) !== 8 ? "으로" : "로");
   const PAGE_SIZE = 8;
   const state = { q: P.get("q") || "", tag: P.get("tag") || "", page: Math.max(1, parseInt(P.get("page"), 10) || 1) };
   const posts = data.posts;
 
   /* 글 0편 */
   if (!posts.length) {
-    view.innerHTML = `<header class="ui-page-header"><div class="ui-page-header__row"><h1 class="ui-page-header__title">아직 올린 글이 없습니다</h1></div><p class="ui-page-header__desc">${esc(data.author.name)}의 블로그 「${esc(data.blog.name)}」입니다. 글쓴이와 글은 모두 예시 데이터입니다.</p></header><div class="ui-page__body">${App.emptyState({ icon: "file-text", title: "첫 글을 준비하고 있습니다", text: "한 달에 한 편씩 올립니다. 새 글이 올라오면 메일로 받아 볼 수 있습니다.",
+    view.innerHTML = `<header class="ui-page-header"><div class="ui-page-header__row"><h1 class="ui-page-header__title">${esc(data.blog.desc)}</h1></div><p class="ui-page-header__desc">${esc(data.author.name)}의 블로그 「${esc(data.blog.name)}」입니다. 글쓴이와 글은 모두 예시 데이터입니다.</p></header><div class="ui-page__body">${App.emptyState({ icon: "file-text", title: "첫 글을 준비하고 있습니다", text: "한 달에 한 편씩 올립니다. 새 글이 올라오면 메일로 받아 볼 수 있습니다.",
     action: '<a class="ui-btn ui-btn--primary" href="about.html#subscribe">새 글 메일로 받기</a>' })}</div><aside class="ui-page__aside ui-page__aside--end" aria-label="글쓴이와 태그"><div class="ui-stack ui-stack--section app-aside">${App.siteAside(data, { filter: false })}</div></aside>`;
     return;
   }
 
   const featured = posts.filter(p => p.featured)[0] || posts[0];
-  const topTags = data.tags.slice(0, 6).map(t => t.name);
+  /* 거르기 칩은 「전체」와 글이 많은 태그 다섯: 390px 폭에서도 한 줄에 들어간다. 나머지 태그는 옆 칸 태그 절에 있다 */
+  const topTags = data.tags.slice(0, 5).map(t => t.name);
   if (state.tag && !topTags.includes(state.tag)) topTags.push(state.tag);
 
   view.innerHTML =
@@ -85,7 +85,7 @@ App.boot((data, view) => {
     const box = document.getElementById("featured");
     if (filtering() || state.page > 1) { box.innerHTML = ""; box.hidden = true; return; }
     box.hidden = false;
-    box.innerHTML = `<a class="ui-card ui-card--interactive" href="post.html?id=${encodeURIComponent(featured.id)}">${App.picture("covers", featured.id, "21-9", "대표 글 표지 사진 자리")}<div class="ui-stack ui-stack--tight"><h2 class="ui-heading ui-heading--1">${esc(featured.title)}</h2>${featured.subtitle ? `<p class="ui-text ui-text--lg ui-text--muted">${esc(featured.subtitle)}</p>` : ""}<p class="ui-text ui-text--lg">${esc(featured.excerpt)}</p><div class="ui-cluster ui-cluster--item">${App.meta(featured)}${App.tags(featured.tags)}</div></div></a>`;
+    box.innerHTML = `<a class="ui-card ui-card--interactive" href="post.html?id=${encodeURIComponent(featured.id)}">${App.picture("covers", featured.id, "21-9", "대표 글 표지 사진 자리", featured.cover)}<div class="ui-stack ui-stack--tight"><h2 class="ui-heading ui-heading--1">${esc(featured.title)}</h2>${featured.subtitle ? `<p class="ui-text ui-text--lg ui-text--muted">${esc(featured.subtitle)}</p>` : ""}<p class="ui-text ui-text--lg">${esc(featured.excerpt)}</p><div class="ui-cluster ui-cluster--item">${App.meta(featured)}${App.tags(featured.tags)}</div></div></a>`;
   }
 
   function paint() {
@@ -99,11 +99,12 @@ App.boot((data, view) => {
     document.getElementById("t-list").textContent = state.q.trim() ? "검색 결과" : state.tag ? `「${state.tag}」 태그 글` : "최신 글";
     document.getElementById("count").textContent = F.number(list.length);
     const desc = [];
-    if (state.q.trim()) desc.push(`검색어 「${state.q.trim()}」${meansParticle(state.q.trim())} 찾았습니다`);
+    if (state.q.trim()) desc.push(`「${state.q.trim()}」 검색`);
     if (state.tag && state.q.trim()) desc.push(`「${state.tag}」 태그 안에서`);
     if (!filtering()) desc.push(`대표 글을 뺀 ${F.number(list.length)}편을 새 글부터 놓았습니다`);
     document.getElementById("list-desc").textContent = desc.join(", ") + (desc.length ? "." : "");
-    document.getElementById("list-actions").innerHTML = filtering() ? '<button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="clear">거르기 풀기</button>' : "";
+    /* 결과가 0편이면 되돌리는 단추는 빈 상태 안 하나만 둔다 */
+    document.getElementById("list-actions").innerHTML = filtering() && list.length ? '<button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="clear">거르기 풀기</button>' : "";
     const clear = document.getElementById("clear");
     if (clear) clear.addEventListener("click", () => { state.q = ""; state.tag = ""; state.page = 1; document.getElementById("q").value = ""; sync(); });
 
@@ -112,8 +113,8 @@ App.boot((data, view) => {
       listEl.innerHTML = App.emptyState({ icon: "magnifying-glass", title: state.q.trim() ? "검색어에 맞는 글이 없습니다" : "이 태그의 글이 없습니다",
         /* 낫표로 시작하는 제목은 가운데 정렬에서 반 칸 밀려 보인다(글꼴에 halt 가 없다). 검색어는 본문에 둔다 */
         text: state.q.trim() ? `제목·요약·태그에서 「${state.q.trim()}」${objectParticle(state.q.trim())} 찾지 못했습니다. 다른 낱말로 찾거나 태그 거르기를 풀어 보세요.` : "다른 태그를 고르거나 태그 거르기를 풀어 보세요.",
-        action: '<button type="button" class="ui-btn ui-btn--secondary" id="clear2">검색어 지우기</button>' });
-      document.getElementById("clear2").addEventListener("click", () => { state.q = ""; document.getElementById("q").value = ""; state.page = 1; sync(); document.getElementById("q").focus(); });
+        action: `<button type="button" class="ui-btn ui-btn--secondary" id="clear2">${state.q.trim() ? "검색어 지우기" : "태그 거르기 풀기"}</button>` });
+      document.getElementById("clear2").addEventListener("click", () => { if (state.q.trim()) state.q = ""; else state.tag = ""; document.getElementById("q").value = state.q; state.page = 1; sync(); document.getElementById("q").focus(); });
     } else {
       listEl.innerHTML = `<div class="ui-stack ui-stack--block">${slice.map(entry).join('<hr class="ui-divider">')}</div>`;
     }
@@ -160,7 +161,7 @@ App.boot((data, view) => {
     /* 새로 만든 쪽 넘김에서 현재 쪽 단추로 포커스를 돌려준다 */
     setTimeout(() => { const c = document.querySelector('#pager [aria-current="page"]'); if (c) c.focus({ preventScroll: true }); }, 0);
   });
-});
+}, { errorTitle: "글 목록을 불러오지 못했습니다", errorHeader: C => `<header class="ui-page-header"><div class="ui-page-header__row"><h1 class="ui-page-header__title">${App.esc(C.BLOG.desc)}</h1></div><p class="ui-page-header__desc">글쓴이와 글, 댓글은 모두 예시 데이터입니다.</p></header>` });
 </script>
 </body>
 </html>

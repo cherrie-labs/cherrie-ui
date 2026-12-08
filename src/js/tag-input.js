@@ -65,8 +65,8 @@
 
     function validate(text) {
       if (customValidator) { const c = customValidator(text); if (c) return String(c); }
-      if (kind === "email" && !EMAIL.test(text)) return invalidText || `“${text}”은(는) 이메일 주소 형식이 아닙니다. name@example.com 처럼 입력해 주세요.`;
-      if (pattern && !pattern.test(text)) return invalidText || `“${text}”은(는) 형식이 맞지 않습니다. 다시 확인해 주세요.`;
+      if (kind === "email" && !EMAIL.test(text)) return invalidText || `“${text}”${Armatura.format.josa(text, "은/는")} 이메일 주소 형식이 아닙니다. name@example.com 처럼 입력해 주세요.`;
+      if (pattern && !pattern.test(text)) return invalidText || `“${text}”${Armatura.format.josa(text, "은/는")} 형식이 맞지 않습니다. 다시 확인해 주세요.`;
       return "";
     }
 
@@ -134,7 +134,7 @@
       parts.forEach(raw => {
         const text = normalize(raw);
         if (!text) return;
-        if (tags.some(t => t.text.toLowerCase() === text.toLowerCase())) { skipped = `“${text}”은(는) 이미 추가했습니다.`; return; }
+        if (tags.some(t => t.text.toLowerCase() === text.toLowerCase())) { skipped = `“${text}”${Armatura.format.josa(text, "은/는")} 이미 추가했습니다.`; return; }
         if (max && tags.length >= max) { skipped = `최대 ${max}개까지 추가할 수 있습니다.`; return; }
         tags.push({ text, error: fromList ? "" : validate(text) });
         added++;

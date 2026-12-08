@@ -669,7 +669,7 @@ export function auditLayout(options = {}) {
 // 기대값은 탐침으로 읽는다: 재려는 요소 안에 width: var(--역할) 인 보이지 않는 요소를 잠깐 넣고 폭을 잰 뒤 지운다.
 // 요소에 data-audit-skip="<판정>: <이유>" 를 달면 그 요소와 자손을 그 판정에서 뺀다. 이유가 비면 「건너뛰기 이유 없음」이고 관문과 같이 실패다(명세 7절). 뺀 것은 skipped 에 남는다.
 export const PAGE_GATES = ['밀도 속성과 섬', '상표와 쪽 제목', '시작선 수', '절 안 시작선', '같은 관계의 다른 단계', '행 높이', '제목 순서', '390px 수렴', '없는 클래스', '제목 아래 < 제목 위', '열 폭 불균형', 'select 화살표 없음'];
-export const PAGE_WARNINGS = ['리듬 밖 값', '가운데 축', '상자 안 글자 시작', '끝선 수', '글 폭', '옆 칸 거리', '막대 안 높이', '칸 빈칸', '긴 짧은 칸', '한쪽 빈 상자', '감긴 마지막 줄', '표 가로 스크롤', '열 머리 정렬선', '한 열 몰림', '머리표 뒤 글 시작', '쌓인 표 빈 이름표', '제목 되풀이', '도움말 되풀이', '바닥글 위치', '그림 틀 빈칸'];
+export const PAGE_WARNINGS = ['리듬 밖 값', '가운데 축', '상자 안 글자 시작', '끝선 수', '글 폭', '옆 칸 거리', '막대 안 높이', '칸 빈칸', '긴 짧은 칸', '한쪽 빈 상자', '감긴 마지막 줄', '표 가로 스크롤', '열 머리 정렬선', '한 열 몰림', '머리표 뒤 글 시작', '쌓인 표 빈 이름표', '제목 되풀이', '도움말 되풀이', '바닥글 위치', '그림 틀 빈칸', '조사 겹쳐 적기', '홀로 꺾인 단추', '빈 상태 주 단추'];
 
 export function auditPage(options = {}) {
   if (!Array.isArray(options.spacing)) throw new Error('auditPage: spacing 을 layout-tokens.mjs 로 읽어 넘기세요');
@@ -1772,6 +1772,67 @@ export function auditPage(options = {}) {
         if (ml !== 'auto' && mr !== 'auto' && Math.abs(r.width + px(s.marginLeft) + px(s.marginRight) - (slot.right - slot.left)) <= 1) continue;
       }
       judge(el, r, slot, p, why);
+    }
+  })();
+
+  // 23·24 는 떠 있는 층(대화상자·바닥 시트·토스트)도 본다. 「쓰던 글을 두고 나갈까요?」의 단추 줄과 「국그릇을 뺐습니다」 토스트가 이 결함이 실제로 난 자리다.
+  // visible() 은 떠 있는 층과 고정 막대를 빼므로 여기서는 크기·표시 여부만 본다. 닫힌 dialog·popover 는 display: none 이라 빠진다
+  const shown = el => {
+    if (!el || !el.isConnected || el.closest('template, script, style, .ui-sr-only')) return false;
+    const r = el.getBoundingClientRect();
+    if (r.width < .5 || r.height < .5) return false;
+    for (let p = el; p; p = p.parentElement) { const s = style(p); if (s.display === 'none' || s.visibility === 'hidden' || s.contentVisibility === 'hidden' || +s.opacity <= .001) return false; }
+    return options.previews || !preview(el);
+  };
+
+  // 23. 조사 겹쳐 적기(경고) — 「국그릇은(는)」「상품을(를)」처럼 받침을 모른 채 조사 둘을 함께 적으면 템플릿 문자열을 그대로 보인 티가 난다.
+  // 이름 뒤 조사는 Armatura.format.particle 로 고른다. 보이는 글자만 본다(코드 견본 pre·code 는 뺀다)
+  (() => {
+    const name = '조사 겹쳐 적기'; if (off(name)) return; count(name);
+    const RE = /[가-힣A-Za-z0-9)」』'"](은\(는\)|는\(은\)|이\(가\)|가\(이\)|을\(를\)|를\(을\)|과\(와\)|와\(과\)|\(으\)로|\(이\)라)/;
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => RE.test(n.textContent) && !n.parentElement.closest('pre, code') && shown(n.parentElement) && !skipFor(n.parentElement, name) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+    for (let n; (n = walker.nextNode());) {
+      const m = n.textContent.match(RE);
+      // 「국그릇은(는)」처럼 틀린 꼴을 낫표·따옴표로 감싸 예로 든 문서 글은 뺀다(바로 뒤가 닫는 낫표·따옴표)
+      if (/^[」』"”']/.test(n.textContent.slice(m.index + m[0].length))) continue;
+      warn(name, n.parentElement, `「${n.textContent.slice(Math.max(0, m.index - 8), m.index + m[0].length).trim()}」 — 조사를 둘 다 적었다. 받침에 맞춰 하나만 쓴다(Armatura.format.particle)`, { found: m[1] });
+    }
+  })();
+
+  // 24. 홀로 꺾인 단추(경고) — 감싸는 flex 줄(flex-wrap)의 마지막 단추가 혼자 다음 줄로 떨어졌다(쿠폰 배지·설명 뒤 「쿠폰 빼기」, 단추 셋의 2+1).
+  // 무엇에 딸린 단추인지 흐려지고 그 오른쪽이 빈다. 단추를 줄 끝에 고정하고 글을 아래로 내리거나, 좁은 폭에서 단추를 모두 세로로 쌓는다.
+  // 자식이 셋 이상이고, 앞 자식들이 모두 윗줄에 있을 때만 본다(둘이면 그냥 세로 쌓임이다)
+  (() => {
+    const name = '홀로 꺾인 단추'; if (off(name)) return; count(name);
+    for (const box of document.body.querySelectorAll('*')) {
+      if (!shown(box) || skipFor(box, name)) continue;
+      const cs = getComputedStyle(box);
+      if (!/flex/.test(cs.display) || cs.flexWrap === 'nowrap' || /column/.test(cs.flexDirection)) continue;
+      const kids = [...box.children].filter(k => shown(k) && getComputedStyle(k).position !== 'absolute');
+      if (kids.length < 3) continue;
+      const last = kids[kids.length - 1];
+      if (!last.matches('.ui-btn, button')) continue;
+      const lr = rect(last), prev = kids.slice(0, -1).map(rect);
+      if (!prev.every(r => r.bottom <= lr.top + 1)) continue;
+      const lineTop = Math.max(...prev.map(r => r.top));
+      if (prev.filter(r => Math.abs(r.top - lineTop) < 4).length < 2) continue;
+      warn(name, last, `「${(last.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 30)}」 단추만 다음 줄에 홀로 떨어졌다(앞 ${prev.length}개는 윗줄) — 단추를 줄 끝에 고정하거나 모두 세로로 쌓는다`, { siblings: prev.length });
+    }
+  })();
+
+  // 25. 빈 상태 주 단추(경고) — 빈 상태 안에 채운 주 단추(ui-btn--primary)가 있는데 같은 화면 다른 자리(쪽 머리 「글쓰기」 등)에도 주 단추가 보인다.
+  // 같은 화면에 주 단추는 하나다(patterns.md 「빈 상태는 쪽 머리·절 제목과 같은 말을 되풀이하지 않는다」). 빈 상태 단추를 빼거나 보조 단추로 둔다.
+  // 떠 있는 층·고정 막대 안 단추는 세지 않는다(usable)
+  (() => {
+    const name = '빈 상태 주 단추'; if (off(name)) return; count(name);
+    const primaries = [...document.body.querySelectorAll('.ui-btn--primary')].filter(usable);
+    const outside = primaries.filter(b => !b.closest('.ui-empty'));
+    if (!outside.length) return;
+    for (const b of primaries) {
+      const empty = b.closest('.ui-empty');
+      if (!empty || skipFor(b, name)) continue;
+      const other = outside[0];
+      warn(name, b, `빈 상태 단추 「${(b.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 20)}」와 「${(other.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 20)}」가 둘 다 채운 주 단추다 — 빈 상태 단추를 빼거나 보조 단추로 둔다`, { others: outside.length });
     }
   })();
 

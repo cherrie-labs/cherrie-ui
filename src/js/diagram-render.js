@@ -1301,7 +1301,7 @@
       return `참여자 ${m.parts.length}명이 주고받는 메시지 ${msgs.length}개를 위에서 아래로 시간 순서대로 그린 그림.`;
     }
     const name = id => { const n = m.byId[id]; return n.shape === "start" ? "시작" : (n.shape === "end" ? "끝" : oneLine(n.lines)); };
-    const pairs = m.edges.slice(0, 6).map(e => `${name(e.from)}에서 ${name(e.to)}(으)로`);
+    const pairs = m.edges.slice(0, 6).map(e => `${name(e.from)}에서 ${Armatura.format.particle(name(e.to), "으로/로")}`);
     return `노드 ${m.nodes.length}개와 연결 ${m.edges.length}개. ${pairs.join(", ")}${m.edges.length > 6 ? " 등으로 이어진다." : " 이어진다."}`;
   }
 

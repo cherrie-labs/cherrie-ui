@@ -1,4 +1,4 @@
-/* Armatura.format — 날짜·숫자·크기·시간 길이를 한 곳에서 같은 꼴로 만든다.
+/* Armatura.format — 날짜·숫자·크기·시간 길이와 한국어 조사를 한 곳에서 같은 꼴로 만든다.
    Intl 만 쓴다. 기본 로캘 ko-KR, 시간대는 실행 환경. 잘못된 값은 「—」. */
 (() => {
   const DASH = "—";
@@ -183,8 +183,25 @@
     return sign + new Intl.NumberFormat(korean ? "ko-KR" : "en-US").format(Math.round(a));
   }
 
+  /* 조사: 낱말 끝 받침에 맞춰 「은/는」「이/가」「을/를」「과/와」「으로/로」 가운데 하나를 붙인다.
+     particle("국그릇", "은/는") → "국그릇은". 받침 있는 쪽을 앞에 쓴다. 「으로/로」는 ㄹ 받침도 「로」다.
+     한글로 끝나지 않으면(영문·숫자·기호) 받침을 알 수 없어 「은(는)」처럼 둘을 적는 대신 받침 없는 쪽을 쓴다.
+     화면에 「은(는)」을 그대로 내면 템플릿 문자열을 보인 티가 난다.
+     josa(word, pair) 는 조사만 돌려준다 — 낱말과 조사 사이에 따옴표가 낄 때 쓴다: `「${t}」${josa(t, "은/는")}` */
+  function josa(word, pair) {
+    const w = String(word == null ? "" : word), p = String(pair).split("/");
+    const code = w.charCodeAt(w.length - 1) - 0xac00;
+    if (!(code >= 0 && code < 11172)) return p[1];
+    const jong = code % 28;
+    const useFirst = p[0] === "으로" ? jong !== 0 && jong !== 8 : jong !== 0;
+    return useFirst ? p[0] : p[1];
+  }
+  function particle(word, pair) {
+    return String(word == null ? "" : word) + josa(word, pair);
+  }
+
   Armatura.format = {
     date, relative, day, number, percent,
-    currency, bytes, duration, compact, setLocale
+    currency, bytes, duration, compact, particle, josa, setLocale
   };
 })();

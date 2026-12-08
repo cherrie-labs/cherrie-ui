@@ -19,7 +19,7 @@ App.boot((data, view) => {
       return;
     }
     const sold = t.infos.filter(i => i.soldOut);
-    body.innerHTML = `<div class="ui-grid ui-grid--12 ui-grid--gap-section ui-grid--top"><section class="ui-grid__span-8 ui-stack ui-stack--group" aria-labelledby="lines-t"><h2 class="ui-sr-only" id="lines-t">담은 상품</h2>${sold.length ? `<div class="ui-alert ui-alert--warning" role="status"><i class="ui-icon" data-icon="warning"></i><div class="ui-alert__body"><div class="ui-alert__title">품절된 상품 ${sold.length}개는 주문에 넣지 않습니다</div><div class="ui-alert__text">${esc(sold.map(i => i.product.name + (i.product.multi ? ` · ${i.option.label}` : "")).join(", "))}은(는) 담은 뒤에 다 팔렸습니다. 빼거나 그대로 두어도 주문 금액에는 들어가지 않습니다.</div><div class="ui-alert__actions"><button type="button" class="ui-btn ui-btn--secondary" id="drop-sold">품절 상품 빼기</button></div></div></div>` : ""}<ul class="app-lines">${t.infos.map(lineHtml).join("")}</ul><div><a class="ui-btn ui-btn--text" href="index.html"><i class="ui-icon" data-icon="arrow-left"></i>쇼핑 계속하기</a></div></section><aside class="ui-grid__span-4 app-summary" aria-labelledby="sum-t" id="summary"></aside></div>`;
+    body.innerHTML = `<div class="ui-grid ui-grid--12 ui-grid--gap-section ui-grid--top"><section class="ui-grid__span-8 ui-stack ui-stack--group" aria-labelledby="lines-t"><h2 class="ui-sr-only" id="lines-t">담은 상품</h2>${sold.length ? `<div class="ui-alert ui-alert--warning" role="status"><i class="ui-icon" data-icon="warning"></i><div class="ui-alert__body"><div class="ui-alert__title">품절된 상품 ${sold.length}개는 주문에 넣지 않습니다</div><div class="ui-alert__text">${esc(Armatura.format.particle(sold.map(i => i.product.name + (i.product.multi ? ` · ${i.option.label}` : "")).join(", "), "은/는"))} 담은 뒤에 다 팔렸습니다. 빼거나 그대로 두어도 주문 금액에는 들어가지 않습니다.</div><div class="ui-alert__actions"><button type="button" class="ui-btn ui-btn--secondary" id="drop-sold">품절 상품 빼기</button></div></div></div>` : ""}<ul class="app-lines">${t.infos.map(lineHtml).join("")}</ul><div><a class="ui-btn ui-btn--text" href="index.html"><i class="ui-icon" data-icon="arrow-left"></i>쇼핑 계속하기</a></div></section><aside class="ui-grid__span-4 app-summary" aria-labelledby="sum-t" id="summary"></aside></div>`;
     summary();
     App.keepScenario(body);
 
@@ -80,7 +80,7 @@ App.boot((data, view) => {
     render();
     const next = body.querySelector("[data-remove]") || body.querySelector(".ui-empty .ui-btn");
     if (next) next.focus();
-    Armatura.toast.show({ tone: "success", title: `${info ? info.product.name : "상품"}을(를) 뺐습니다`,
+    Armatura.toast.show({ tone: "success", title: `${Armatura.format.particle(info ? info.product.name : "상품", "을/를")} 뺐습니다`,
       action: { label: "되돌리기", onClick() {
         const now = lines();
         if (now.some(l => l.key === gone.key)) return;
