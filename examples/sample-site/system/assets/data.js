@@ -11344,6 +11344,7 @@ window.SystemData = {
       "오류 문구는 무엇이 잘못됐고 어떻게 고치는지를 한 문장씩 쓴다: 「비밀번호가 맞지 않습니다. 대소문자를 확인해 주세요.」 사과나 「알 수 없는 오류」로 끝내지 않는다.",
       "사람이 아는 이름으로 부른다. 「웹훅 설정」 대신 「알림 받을 곳」. 화면에 내부 동작(「캐시를 갱신하는 중」)을 설명하지 않는다.",
       "빈 상태는 무엇이 비었는지와 첫 동작을 쓴다: 「아직 프로젝트가 없습니다」 + 「새 프로젝트」 단추.",
+      "빈 상태·오류 화면도 쪽 머리는 정상 화면과 같다. 목록 자리에만 빈 상태·오류를 넣고, 쪽 제목을 상태 문장으로 바꾸거나 쪽 머리를 지우지 않는다(`patterns.md` 「빈·불러오는 중·오류 세 상태 고르기」).",
       "숫자는 손으로 적지 않고 화면 코드가 데이터에서 센다. 천 단위 쉼표(`1,284`), 단위는 붙여 쓴다(`10MB`, `3분 전`). 자리가 좁은 큰 수는 `Armatura.format.compact`로 줄인다 — 한국어 화면은 `1.2만`·`3.5억`, 영어 화면은 `1.2K`·`2.5M`. 표처럼 정확한 값을 견줘야 하는 자리에서는 줄이지 않는다.",
       "날짜·시각은 한 제품 안에서 한 꼴로 통일하고, 한 함수에서 만든다. 기본 스타일의 꼴은 `10-15 16:46`(월-일 시:분), 연도가 필요한 기록에서만 `2026-10-15 16:46`이다. 상대 시각은 하루 안만 「3시간 전」이고, 하루가 넘으면 「12월 3일」(해가 다르면 「2025년 12월 3일」)이다.",
       "제품 이름은 공식 표기 그대로 쓴다(GitHub, Slack). 이모지를 장식으로 쓰지 않는다."
@@ -17899,8 +17900,8 @@ window.SystemData = {
    "rules": {
     "file": "dist/AGENTS.armatura.md",
     "name": "AGENTS.armatura.md",
-    "text": "# Armatura 규칙 요약\n\n<!-- 손으로 고치지 않는다. Armatura 원본의 scripts/build_rules.py 가 README.md·USING.md 에서 만든다. 원본 판 3. -->\n\n이 프로젝트의 화면은 Armatura 판 3의 토큰과 `ui-` 부품으로 짠다. 아래는 원본의 `USING.md` 절과 `README.md` 「간격」「상태 색」 절은 그대로, 나머지 `README.md` 절은 항목마다 첫 문장(짧거나 예외를 말하면 둘째 문장까지)만 옮긴 것이다.\n\n`<Armatura 원본>/`로 시작하는 경로와 글 속의 「README 「글자」」 같은 문서 이름은 이 프로젝트가 아니라 Armatura 원본 저장소를 가리킨다. 규칙 전문과 부품마다의 마크업은 원본에서 읽는다.\n\n## 먼저 읽을 것\n\n원천: `USING.md` 「먼저 읽을 것」\n\n1. `<Armatura 원본>/README.md` — 규칙 전부(뼈대와 살, 문구, 색·상태, 글자, 간격, 움직임, 접근성, 아이콘, 컴포넌트 목록). 화면을 만들기 전에 끝까지 읽는다.\n2. 쓸 컴포넌트마다 `<Armatura 원본>/components/<이름>/README.md`(언제 쓰나·마크업·행동·움직임·하지 말 것)와 `preview.html`(그대로 옮겨 쓸 수 있는 마크업 예시).\n3. 화면 견본 `<Armatura 원본>/components/Template*/` — 목록→상세, 설정, 폼, 로그인, 오류, 첫 사용 빈 화면. 새 화면은 템플릿 쪽(`<Armatura 원본>/examples/sample-site/system/templates.html`, 분류 탭과 큰 썸네일)에서 가장 가까운 견본을 골라 그 `preview.html`을 복사해 시작한다.\n4. `<Armatura 원본>/patterns.md`(갱신되는 목록 같은 반복 문제의 해법)와 `<Armatura 원본>/copy.md`(표준 문구).\n\n## 프로젝트에 넣을 때\n\n원천: `USING.md` 「3. 프로젝트에 넣는다」\n\n| 프로젝트 | 넣는 법 |\n| --- | --- |\n| 정적 HTML·서버 템플릿 | `armatura.css`·`armatura.js`를 `vendor/armatura/`에 두고 불러온다. 마크업은 `preview.html`에서 옮긴다. |\n| React·Vue·Svelte | CSS는 그대로 불러오고, 컴포넌트는 그 프레임워크로 다시 짜되 **클래스 이름·속성(`aria-*`, `data-*`)은 미리보기 마크업 그대로** 쓴다. 열고 닫기·포커스 같은 행동은 `armatura.js`를 쓰거나, 그 프레임워크의 접근성 라이브러리(Radix 등)로 대신한다. 아이콘은 `@phosphor-icons/react`·`@phosphor-icons/vue`(이름이 같다). |\n| claude.ai 아티팩트 | 아래 「아티팩트에서」. |\n\n공통 규칙:\n- 바깥 요소(대개 `body`)에 `class=\"ui-root\"`, 제품 CSS 맨 앞에 `@layer armatura, product;`. 제품 스타일은 `@layer product { … }` 안에 쓴다.\n- 부품 CSS와 `<Armatura 원본>/tokens.css`를 같은 판으로 복사한다. 부품 CSS는 그 판의 `<Armatura 원본>/tokens.css`가 선언하는 역할 토큰(`--gap-block`·`--row-h` 등)을 읽고 폴백 값을 적지 않는다. 한쪽만 새 판으로 바꾸면 없는 변수를 읽은 간격이 0이 된다. `armatura.css`는 둘을 이미 한 파일에 담았다. 판 번호는 `<Armatura 원본>/tokens.json`의 `version`이다.\n- 복사해 온 `armatura.css`·`armatura.js`는 고치지 않는다. 바꿀 것은 제품 층에서 덮어쓴다. 파일 첫 줄에 원본 커밋을 적어 둔다(`/* Armatura @<git sha> */`).\n- 견본 테마(`<Armatura 원본>/themes/<id>.css`)는 `armatura.css` 뒤에 불러온다. 합본의 토큰이 층 밖 맨 위에 있어 앞에 둔 테마는 진다. `<Armatura 원본>/tokens.css`·`bundle.css`를 따로 쓰면 그 사이에 둔다(`<Armatura 원본>/themes/README.md` 「쓰는 법」).\n- 제품에만 있는 컴포넌트는 `ui-` 대신 제품 접두(`app-`)를 쓰고, 값은 Armatura 토큰(`var(--surface)` 등)에서만 가져온다. 새 색·px를 만들지 않는다.\n- 아이콘은 Phosphor 한 벌. 손으로 그리지 않는다.\n- 글꼴은 링크 두 개로 불러온다. 본문·제목은 Pretendard(쓰는 글자만 받는 분할판), 코드는 IBM Plex Mono:\n  `https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css` 와 `https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap`\n  Pretendard는 jsDelivr의 npm 경로(`/npm/pretendard@1.3.9/…`)로 부른다. claude.ai 아티팩트의 CSP(불러올 수 있는 주소 목록)가 이 경로를 허용하고, GitHub 경로(`/gh/…`)는 막는다. 저장소의 샘플·미리보기도 모두 이 주소를 쓴다.\n\n## 밀도와 폭\n\n원천: `USING.md` 「4. 밀도와 폭을 고른다」\n\n사이트 하나에 밀도 하나다. 사이트 성격으로 단계를 고른다. 값은 README 「밀도」와 디자인 시스템 문서의 「간격과 밀도」 쪽에 있다.\n\n| 사이트 성격 | 단계 | 샘플(`<Armatura 원본>/examples/sample-site/`) |\n| --- | --- | --- |\n| 행 수십~수백 개를 훑고 고치는 업무 화면(주문·재고 관리, 이슈 목록, 관리 콘솔) | `compact` | `commerce`·`workspace` |\n| 찾아 읽고 조금 조작하는 화면(문서, 소비자 앱, 설정) | `regular`(기본값) | `docs`·`store`·`community`·`booking`·`finance`·`system` |\n| 처음부터 끝까지 읽거나 한 가지를 결정하는 화면(읽는 글, 랜딩) | `spacious` | `blog`·`landing` |\n\n1. 고른 단계를 `<html data-density=\"…\">`로 단다. `regular`도 적는다. 속성이 없으면 정적 검사(`<Armatura 원본>/scripts/check_spacing.py`)가 경고한다.\n2. 쪽 본문을 `<main class=\"ui-page\">`로 감싼다. `AppShell` 안에서는 `ui-app-shell__main` 안의 `<div class=\"ui-page\">`다.\n3. 글 쪽은 쪽 틀에 `data-frame=\"read\"`를 단다. 랜딩 띠 쪽은 `data-frame=\"bands\"`다. 목록·설정 쪽은 달지 않는다.\n4. 사이트 전체가 읽는 글이면 `<html>`에 `data-width=\"read\"`를 더 단다. 본문 폭이 `read-max`로 줄어든다.\n5. 열이 7개 이상인 업무 목록 쪽은 그 쪽 틀에 `data-width=\"full\"`을 단다.\n6. `spacious` 쪽 안의 폼·표·가격 견줌표는 테두리나 바탕이 있는 상자에 `data-density=\"regular\"`를 단다.\n\n`compact` 사이트에서는 `ui-btn--sm`·`ui-table--compact`를 적지 않는다. 행과 밀도가 조작 요소 크기를 정한다. 쪽 틀과 겉 틀(`AppShell`·`TopNav --full` + `ui-page-shell`·`TopNav`)의 조합은 디자인 시스템 문서의 「레이아웃」 쪽에 있다.\n\n## 화면을 짤 때\n\n원천: `USING.md` 「5. 화면을 짠다」\n\n- 바깥은 `AppShell`(사이드바·상단 막대·본문), 화면 안은 `Container`·`Stack`·`Grid`·`Section`으로 배치한다. 요소마다 margin을 주지 않는다.\n- 상태는 `Badge`(상태)와 `Tag`(분류)를 섞지 않는다. 빈 자리·불러오는 중·오류는 `EmptyState`·`Skeleton`으로.\n- 제품 CSS에서 글자 크기·줄 높이를 직접 쓰지 않는다(`font: 13px/20px …` 금지). `font: var(--type-body-sm)` 또는 `font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line)`로 쓴다. 변수는 스타일마다 `--type-<이름>`(축약)·`-size`·`-line`·`-weight`와, 자간이 있는 `display-lg`·`display`·`heading-1`~`3`·`overline`의 `-tracking`이다. `font` 축약은 자간을 건드리지 않으니 `letter-spacing: var(--type-heading-2-tracking)`을 따로 쓴다. 크기와 줄 높이를 서로 다른 스타일에서 섞지 않는다. 목록은 README 「글자」.\n- 문구는 README 「내용 원칙」과 `<Armatura 원본>/copy.md`를 따른다. 날짜·숫자는 `Armatura.format`으로 만든다.\n- 쪽 여백은 `--page-gutter` 하나로 맞춘다. 600px 미만에서 표 감싸개(`ui-table-wrap`)·카드 목록(`ui-list--card`)·한 면 요약 묶음(`ui-stat-group--joined`)·테두리 알림(`ui-alert--outline`)은 바깥 상자를 버리고 화면 끝까지 붙는다. 이것이 기본값이다. 부품은 `--page-gutter`만큼 음수 여백을 써서 화면 끝에 닿고, 행 글자는 쪽 제목과 같은 선에서 시작한다. `--page-gutter`는 밀도 역할이라 `<html data-density>`가 값을 정한다(768px 이상 `compact` 24 · `regular`·`spacious` 32, 미만 16). 쪽 본문은 쪽 틀 `<main class=\"ui-page\">`로 감싼다. 쪽 틀이 이 값으로 좌우 여백을 주고 위·아래 여백(`page-pad-top`·`page-pad-bottom`)과 덩어리 사이(`gap-section`)도 준다(`<Armatura 원본>/components/Page`). 제품 CSS에서 `--page-gutter`를 다시 선언하지 않는다. 여백을 바꾸려면 사이트 밀도를 고른다. 카드·대화상자·서랍·시트·팝오버 안은 붙지 않는다. 상자를 남겨야 하는 자리에는 그 요소나 조상에 `data-bleed=\"off\"`를 단다. 넘쳐서 끝까지 밀리는 쪽 안 분할 선택(`ui-segmented`)도 이 표시를 따른다.\n- 끝나면 두 테마(`data-theme=\"light\"`·`\"dark\"`)와 휴대폰 폭(390px)에서 한 번씩 본다.\n\n## 간격\n\n원천: `README.md` 「간격 — 그릇이 정한다」\n\n- 간격은 원시 값(`space-*`)이 아니라 역할 토큰에서 고른다. 역할은 요소가 어느 그릇 안에 있느냐로 정해진다. 항목 안 낱말과 아이콘 사이는 `space-4`, 한 항목의 두 줄 사이 `gap-tight`, 줄 안 `gap-item`, 상자 안 `gap-group`, 절 안 `gap-block`, 쪽 안 `gap-section`이다.\n- **묶음 안은 가깝게, 묶음 사이는 멀게.** 절 안 덩어리 사이(`gap-block`)와 쪽 안 덩어리 사이(`gap-section`)는 모든 밀도와 모든 폭에서 1:2다. 두 값이 비슷하면 모든 것이 고르게 떠서 답답해 보인다. 그래서 절 제목 아래(`gap-block`)는 절 위(`gap-section`)보다 좁다.\n- 한 그릇 안의 형제 사이는 한 값이다. 요소마다 margin을 주지 않고 부모의 `gap`으로 준다. 쪽의 위·아래·좌우 여백과 큰 덩어리 사이는 쪽 틀(`ui-page`)이 준다(`Page`).\n- 카드·타일 안쪽은 `pad-box-block`·`pad-box-inline`, 표·목록 행의 위아래는 `pad-row-block`이다. 행의 첫 칸 왼쪽과 끝 칸 오른쪽은 `pad-box-inline`이라 카드 안 글자와 표 안 글자가 같은 선에서 시작한다.\n- 부품 안쪽의 고정 치수(배지 안쪽, 메뉴 항목 높이)만 `space-*`를 직접 쓴다. 화면을 조립하는 CSS는 `space-16` 이상을 직접 쓰지 않는다. `<Armatura 원본>/scripts/check_spacing.py`가 샘플 사이트에서 이 자리를 센다.\n\n## 상태 색\n\n원천: `README.md` 「상태 색 — 색 하나에 뜻 하나」\n\n| 상태 | 진한 색(아이콘·점·테두리) | 옅은 바탕 | 글자 | 뜻 |\n| --- | --- | --- | --- | --- |\n| success | `success` | `success-soft` | `success-text` | 끝났다·정상이다 |\n| info | `info` | `info-soft` | `info-text` | 진행 중이다·알아 두면 좋다 |\n| warning | `warning` | `warning-soft` | `warning-text` | 누군가의 답·확인을 기다린다·곧 문제가 된다 |\n| danger | `danger` | `danger-soft` | `danger-text` | 막혔다·실패했다·되돌릴 수 없다 |\n| 중립 | `text-3` | `surface-sunken` | `text-2` | 시작 전·꺼짐·판단할 수 없음 |\n\n- 자리마다 낱말이 달라도(완료·반영됨·성공) 뜻이 같으면 같은 상태 색을 쓴다. 제품은 낱말을 상태에 놓는 대응표를 하나 갖는다.\n- 상태 색은 브랜드 색을 따라 바뀌지 않는다. 브랜드가 빨강이어도 `danger`는 그대로다.\n- 색만으로 상태를 말하지 않는다. 낱말이나 아이콘이 늘 같이 간다(`Badge`, `Alert`, `Toast`).\n- 분류(종류·출처·부서)는 상태가 아니다. 상태 색 대신 테두리만 있는 중립 `Tag`로 그린다. 같은 색이 상태로 읽히기 때문이다.\n- 상태 색은 두 벌이다. 점·아이콘·테두리처럼 작은 표식은 진한 색(`success` …), 누적 막대 칸처럼 면적이 있는 표식은 채도를 낮춘 채움 색(`success-fill`·`info-fill`·`warning-fill`·`danger-fill`)이다. 진한 색을 넓게 칠하면 여러 칸이 이어질 때 화면이 시끄러워진다. 채움 색도 `surface` 위 3:1 이상이다.\n- 상태를 더 나눠야 하면(예: 「이번 범위 밖」) 새 색을 만들지 말고 기존 색에 모양(빗금·속 빈 점)을 더한 변형으로 만든다.\n\n## 글자\n\n원천: `README.md` 「글자」 · 항목마다 첫 문장\n\n- 세 역할이다. 제목·큰 숫자는 `font-display`(`display-lg`, `display`, `heading-*`), 본문은 `font-sans`(Pretendard), 코드는 `font-mono`(IBM Plex Mono, `code`)다.\n- **제목 굵기는 크기로 정한다.** 20px 이상 제목은 700, 15~17px 제목과 요약 숫자는 600, 라벨·캡션은 500, 본문은 400이다.\n- 스타일은 아래 표에서 고른다. 새 크기는 밀도 역할 표(`<Armatura 원본>/tokens.json`의 `density.roles`)에 그 크기가 들어갈 자리가 있을 때만 더한다.\n\n  | 스타일 | 크기/줄 높이 | 굵기 | 좁은 폭 | 쓰는 곳 |\n  | --- | --- | --- | --- | --- |\n  | `display-lg` | 56/64 | 700 | 31/38(`display`의 좁은 폭 값과 같다) | 랜딩 첫 제목. 한 화면에 하나 |\n  | `display` | 36/44 | 700 | 31/38 | 답 숫자를 담은 화면 제목(「오늘 출고할 주문 9건」) |\n  | `heading-1` | 26/32 | 700 | 24/32 | 화면 제목 h1, 상품 이름 |\n  | `heading-2` | 20/28 | 700 | 18/26 600, 자간 -0.01em | 대화상자·서랍·시트 제목, 랜딩 절 제목 |\n  | `heading-3` | 16/24 | 600 | 17/24 | 카드 제목, 상단 막대 제목 |\n  | `title` | 15/24 | 600 | 15/24 그대로 | 입력 칸 글자, 체크·스위치 라벨, 큰 단추, 목록 상자 항목 |\n  | `section-title` | 15/24 | 600 | 17/24 | 절 제목(`ui-section__title`), 차트 제목, 알림 제목 |\n  | `title-lg` | 17/24 | 600 | 그대로 | 밀도 역할용. `regular`의 절 제목·읽는 글 h3, `spacious`의 카드 제목 |\n  | `stat` | `clamp(20px, 13cqi, 28px)`/1.2 | 600 | 같은 식(390px 2열에서 20) | 요약 타일 숫자. `tabular-nums` |\n  | `body-xl` | 17/28 | 400 | 그대로 | 밀도 역할용. `spacious`의 읽는 글과 쪽 머리 설명 |\n  | `body-lg` | 16/26 | 400 | 그대로 | 읽는 글, 랜딩 소개 문단 |\n  | `body` | 14/22 | 400 | 16/24 | 기본 본문 |\n  | `body-sm` | 13/20 | 400 | 14/20 | 표 칸, 도움말, 도구 줄 컨트롤 글자, 쌓인 행 메타 줄 |\n  | `label` | 14/20 | 500 | 그대로 | 단추·탭·입력 칸 이름 |\n  | `label-sm` | 12/16 | 600 | 그대로 | 작은 단추, 사진 위 배지 |\n  | `caption`·`overline` | 12/16 | 500 | 그대로 | 시각·메타, 요약 타일 라벨 |\n  | `code` | 12.5/18 | 400 | 그대로 | 코드(IBM Plex Mono) |\n  | `numeric` | 13/20 | 500 | 그대로 | 자릿수를 맞추는 숫자 |\n\n- **요약 숫자는 제목보다 한 단계 가볍다.** `stat`은 600이고 상한 28px이다.\n- **좁은 폭에서 절 제목은 본문보다 크다.** 599px 이하에서 본문이 16px로 커지므로 `section-title`·`ui-heading--3`·카드 제목은 17/24, 절·서랍 안 소제목은 16/24 600이다.\n- 제품 CSS 는 글자 크기·줄 높이를 숫자로 쓰지 않고 변수로 쓴다.\n- **좁은 화면(599px 이하)에서는 본문 두 단계와 절 제목(`section-title`)이 커지고, 큰 제목 넷의 값이 바뀐다.** `body`가 14/22에서 16/24로, `body-sm`이 13/20에서 14/20으로, `section-title`이 15/24에서 17/24로 바뀐다.\n- 마크업에서 스타일을 통째로 입히는 클래스는 `ui-type-display`, `ui-type-heading-1`, `ui-type-body`, `ui-type-label`, `ui-type-code` …처럼 `ui-type-` 접두가 붙고 `@layer armatura` 안에 있다.\n- `hidden` 속성은 부품이 `display`를 정해 둔 곳(`ui-alert`·`ui-card`·`ui-btn`·`ui-stack` …)에서도 늘 감춘다(`00-base`의 전역 규칙, 층 안 `!important`).\n- 한글 본문에는 `word-break: keep-all`(`ui-root`가 건다), 제목에는 `text-wrap: balance`.\n- **줄바꿈 단위.** 한 덩어리로 읽는 값은 줄 사이에서 갈라지지 않는다.\n- 읽는 글은 `measure`(680px, 옛 이름 `prose-max`)에서 멈춘다.\n\n## 문구\n\n원천: `README.md` 「내용 원칙」 · 항목마다 첫 문장\n\n- 화면 문구는 한 제품 안에서 한 말투로 통일한다. 고객이 보는 화면은 합니다체(「저장했습니다」), 내부 도구는 한다체(「막힌 항목이 없다」)가 기본값이다.\n- 단추 글자는 무슨 일이 일어나는지 동사로 쓴다: 「저장」「초대 보내기」.\n- 오류 문구는 무엇이 잘못됐고 어떻게 고치는지를 한 문장씩 쓴다: 「비밀번호가 맞지 않습니다. 대소문자를 확인해 주세요.」 사과나 「알 수 없는 오류」로 끝내지 않는다.\n- 사람이 아는 이름으로 부른다. 「웹훅 설정」 대신 「알림 받을 곳」.\n- 빈 상태는 무엇이 비었는지와 첫 동작을 쓴다: 「아직 프로젝트가 없습니다」 + 「새 프로젝트」 단추.\n- 숫자는 손으로 적지 않고 화면 코드가 데이터에서 센다. 천 단위 쉼표(`1,284`), 단위는 붙여 쓴다(`10MB`, `3분 전`).\n- 날짜·시각은 한 제품 안에서 한 꼴로 통일하고, 한 함수에서 만든다.\n- 제품 이름은 공식 표기 그대로 쓴다(GitHub, Slack).\n\n## 조립\n\n원천: `README.md` 「조립 원칙」 · 항목마다 첫 문장\n\n- **기본값만으로 맞는다.** 부품을 어디에 붙여도 덮어쓰기 없이 높이·간격·글자 위계가 맞아야 한다.\n- **같은 역할은 같은 값이다.** 같은 관계의 요소 사이 간격은 같은 단계, 같은 역할의 글자는 같은 크기와 굵기다.\n- **어려운 내용에서 깨지지 않는다.** 긴 이름, 0건, 수천 건, 오류, 390px 폭, 어두운 테마에서도 잘리거나 넘치거나 겹치지 않아야 한다.\n\n## 사람이 짠 화면처럼\n\n원천: `README.md` 「사람이 짠 화면처럼」 · 항목마다 첫 문장\n\n**위계와 강조**\n\n- 제목 하나로 말한다. 제목 위의 작은 라벨(`overline`)은 제목에 없는 정보(날짜, 분류)가 있을 때만 쓰고, 제목을 되풀이하지 않는다.\n- 강조는 크기와 굵기의 위계로 한다. 제목 속 한 단어만 기울이거나 다른 색으로 칠하지 않는다.\n- 글자 크기는 정해진 단계(`type`)에서 고른다. 제목이 본문의 네 배를 넘는 것은 첫 화면의 결과 숫자나 이름 하나뿐이다.\n- 첫 화면에는 시선을 받을 것 하나(큰 숫자, 그림, 제목)에 힘을 준다.\n\n**묶음과 배치**\n\n- 모든 내용을 카드에 담지 않는다. 구역은 제목, 여백, 구분선으로 나눈다.\n- 구역에 01·02·03 번호를 붙이지 않는다. 번호는 실제 순서가 있는 절차(`ui-stepper`, 설치 단계)에만 쓴다.\n- 구역 제목은 왼쪽 정렬이 기본이다. 가운데 정렬은 첫 화면 한 구역이나 빈 상태처럼 홀로 선 블록에만 쓴다.\n- 똑같은 크기의 카드 세 개를 가로로 나란히 두는 배치를 습관으로 쓰지 않는다.\n- 장식으로 기울이지 않는다. 카드, 휴대폰 목업, 스티커를 비스듬히 놓는 것은 기울임에 뜻이 있을 때만 쓴다.\n\n**장식과 기호**\n\n- 단추와 링크 끝에 `→`·`↗`를 붙이지 않는다. 동사로 된 단추 글자로 충분하다.\n- 독자가 쓰지 않는 기술 수치(상태 표시, 버전 번호, 좌표)를 장식으로 붙이지 않는다.\n- 곳곳에 작은 보조 문구를 달지 않는다. 보조 문구 없이 읽히게 본문을 고친다.\n- 보라·파랑 그라데이션 배경, 네온 강조색, 카드 왼쪽의 색 막대, 아이콘 대신 쓴 이모지를 쓰지 않는다.\n\n**내용**\n\n- 제목은 무엇을 주는지 한 문장으로 쓴다. 「빠르게. 쉽게. 함께.」처럼 짧은 구절을 늘어놓은 슬로건으로 쓰지 않는다.\n- 혜택만 말하고 멈추지 않는다. 어떻게, 얼마나, 무엇으로 증명되는지까지 쓴다.\n- 지어낸 후기, 실적 숫자, 인증, 고객 로고를 넣지 않는다.\n\n**취향**\n\n- 주제에서 출발한다. 색, 사진, 글꼴 변형은 그 제품의 세계에서 가져온다.\n- 대담함보다 마감이 먼저다. 눌림, 포커스, 꺼짐, 빈 상태, 오류, 바닥글까지 빈 데 없이 채운 화면이 반쯤 만든 대담한 화면을 이긴다.\n\n## 접근성\n\n원천: `README.md` 「접근성」 · 항목마다 첫 문장\n\n- 글자 대비는 두 테마 모두 4.5:1 이상(24px 이상 제목은 3:1), 포커스 링·뜻을 가진 아이콘은 3:1 이상이다.\n- 체크박스·라디오·스위치·슬라이더 손잡이의 꺼진 윤곽은 `check-border`이고, 두 테마의 모든 바탕(`bg`·`bg-side`·`surface`·`surface-raised`·`surface-sunken`) 위 3:1 이상이다(WCAG 1.4.11).\n- 입력 칸·선택 상자·보조 단추의 평소 테두리(`control-border`)는 3:1 이 되지 않는다. 사용자 의견으로 정한 예외다(「색」 절의 2026-12-06 결정).\n- 고대비 모드(`forced-colors: active`)를 지원한다.\n- 손가락 화면(`pointer: coarse`)과 600px 미만 화면에서 기본 단추·입력 칸과 작은 컨트롤(`--sm` 단추·입력 칸·선택 상자, 분할 선택, 도구 줄·쪽 넘김 안 컨트롤)은 44px이다.\n- **정보를 `title` 말풍선에만 두지 않는다(2026-12-07 결정).** 마우스를 올려야 보이는 OS 기본 말풍선은 휴대폰에서 볼 길이 없다.\n- 움직임 줄이기(`prefers-reduced-motion: reduce`)에서는 투명도·색 변화만 남는다(「움직임」).\n- 누르는 것은 실제 `button`·`a`·`input`으로 만든다.\n- 모든 입력 칸에는 보이는 `label`이 있다. 도움말과 오류는 `aria-describedby`로 칸에 잇는다.\n- 대화상자·서랍·시트는 `<dialog>`를 `showModal()`로 열고 `aria-labelledby`(또는 `aria-label`)를 `<dialog>`에 단다.\n- 토스트 영역은 `role=\"status\"`(오류는 `role=\"alert\"`)라 화면 낭독기가 읽는다.\n\n## 아이콘\n\n원천: `README.md` 「아이콘」 · 항목마다 첫 문장\n\n- 아이콘은 [Phosphor](https://phosphoricons.com)(MIT) 한 벌만 쓴다.\n- 마크업은 `<i class=\"ui-icon\" data-icon=\"trash\"></i>`다.\n- 굵기는 `regular`가 기본이다. 선택·켜짐 상태(선택된 내비 항목 등)는 `data-weight=\"fill\"`(글자·정렬 아이콘은 채우면 속이 찬 네모가 되므로 제외), 16px 이하에서 가늘어 보이면 `bold`.\n- 색은 글자색을 따르고(`fill: currentColor`), 상태 아이콘만 상태의 진한 색을 쓴다.\n- 크기는 `icon-sm`(16px)·`icon-md`(20px)·`icon-lg`(24px) 셋이다. 바깥으로 나가는 링크는 아이콘 대신 끝에 ↗를 붙인다.\n- 다른 스택에서는 같은 아이콘을 공식 패키지로 쓴다: React `@phosphor-icons/react`, Vue `@phosphor-icons/vue`.\n- 체크박스의 체크 선, 단계 표시의 체크, 스피너, 표의 정렬 표시는 아이콘이 아니라 컴포넌트가 그리는 표식이다.\n- 글자 없는 아이콘 단추(`ui-btn--icon`)에는 `aria-label`을 달고 툴팁으로 이름을 보인다.\n- 로고와 마스코트는 뼈대에 없다. 제품이 자기 파일로 넣는다.\n\n## 하지 말 것\n\n원천: `USING.md` 「하지 말 것」\n\n- 원본 저장소의 파일을 다른 프로젝트 요청 때문에 고치지 않는다. 원본에 넣을 만한 개선이면 그 사실을 사용자에게 알리고 원본에서 따로 작업한다.\n- 클래스 이름을 바꾸거나 다른 디자인 시스템(shadcn 기본 테마, Material 등)의 생김새와 섞지 않는다.\n- 미리보기 마크업의 접근성 속성을 빼고 옮기지 않는다.\n\n## 원본과 브라우저 하한\n\n원천: `USING.md` 첫 절 앞 목록\n\n- 원본: https://github.com/yjun1806/armatura (비공개) · 로컬 `~/Documents/projects/armatura`\n- 둘러보기: 디자인 시스템 페이지 https://claude.ai/artifact/6L1xX31NxuPSCBpfvx3yZb (컴포넌트를 눌러 볼 수 있다)\n- 브라우저 하한: Chrome 105·Safari 16·Firefox 121 이상. CSS가 `:has()`·`@container`를 쓰고, JS는 그에 맞춰 ES2022 문법이다. 복사해 가는 프로젝트가 더 낮은 브라우저를 지원해야 하면 그 프로젝트에서 따로 바꾼다.\n\n## 검사\n\n원본의 간격 정적 검사를 이 프로젝트 폴더에 돌린다. 판정은 아래 일곱이고, 다른 폴더를 볼 때는 모두 경고다. `--strict`를 붙이면 경고가 하나라도 있을 때 종료 코드 1이다. 읽는 파일과 꼴, 밀도를 찾는 법은 원본 `USING.md` 「내 코드가 규칙을 지키나」에 있다.\n\n```bash\npython3 <Armatura 원본>/scripts/check_spacing.py --root <화면 코드 폴더> --verbose\n```\n\n- **밀도 속성** — 사이트의 `<html>`에 `data-density`가 없거나 값이 `compact`·`regular`·`spacious` 밖이다\n- **원시 간격** — `gap`·`padding`·`margin`에 px 숫자가 있다. 0, ±1px(선 겹침), 44·48·56px(누를 영역)는 뺀다\n- **역할 건너뛰기** — `gap`·`padding`·`margin`이 `--space-16` 이상을 직접 읽는다. 줄에 `/* spacing: 이유 */`가 있으면 뺀다\n- **숫자 변형** — 마크업이 `ui-stack--16` 이상, `ui-grid--gap-16` 이상을 쓴다. `ui-cluster`의 숫자 변형은 뺀다 — 글자 단추·글자 링크 줄은 밀도와 관계없이 16이라 `ui-cluster--16`을 쓴다\n- **역할 토큰 덮기** — CSS·`style` 속성·`setProperty`가 밀도 역할(`<Armatura 원본>/tokens.json`의 `density.roles`)과 `measure`·`content-max`를 다시 선언한다\n- **작은 변형** — `compact` 사이트의 마크업에 `ui-btn--sm`·`ui-table--compact`·`ui-card--compact`가 있다\n- **옛 쪽 여백** — 쪽 틀(`ui-page`) 이전의 이름 `--page-bottom`을 선언한다. 쪽 틀로 옮긴 뒤 지울 선언이다\n",
-    "lines": 257,
+    "text": "# Armatura 규칙 요약\n\n<!-- 손으로 고치지 않는다. Armatura 원본의 scripts/build_rules.py 가 README.md·USING.md 에서 만든다. 원본 판 3. -->\n\n이 프로젝트의 화면은 Armatura 판 3의 토큰과 `ui-` 부품으로 짠다. 아래는 원본의 `USING.md` 절과 `README.md` 「간격」「상태 색」 절은 그대로, 나머지 `README.md` 절은 항목마다 첫 문장(짧거나 예외를 말하면 둘째 문장까지)만 옮긴 것이다.\n\n`<Armatura 원본>/`로 시작하는 경로와 글 속의 「README 「글자」」 같은 문서 이름은 이 프로젝트가 아니라 Armatura 원본 저장소를 가리킨다. 규칙 전문과 부품마다의 마크업은 원본에서 읽는다.\n\n## 먼저 읽을 것\n\n원천: `USING.md` 「먼저 읽을 것」\n\n1. `<Armatura 원본>/README.md` — 규칙 전부(뼈대와 살, 문구, 색·상태, 글자, 간격, 움직임, 접근성, 아이콘, 컴포넌트 목록). 화면을 만들기 전에 끝까지 읽는다.\n2. 쓸 컴포넌트마다 `<Armatura 원본>/components/<이름>/README.md`(언제 쓰나·마크업·행동·움직임·하지 말 것)와 `preview.html`(그대로 옮겨 쓸 수 있는 마크업 예시).\n3. 화면 견본 `<Armatura 원본>/components/Template*/` — 목록→상세, 설정, 폼, 로그인, 오류, 첫 사용 빈 화면. 새 화면은 템플릿 쪽(`<Armatura 원본>/examples/sample-site/system/templates.html`, 분류 탭과 큰 썸네일)에서 가장 가까운 견본을 골라 그 `preview.html`을 복사해 시작한다.\n4. `<Armatura 원본>/patterns.md`(갱신되는 목록 같은 반복 문제의 해법)와 `<Armatura 원본>/copy.md`(표준 문구).\n\n## 프로젝트에 넣을 때\n\n원천: `USING.md` 「3. 프로젝트에 넣는다」\n\n| 프로젝트 | 넣는 법 |\n| --- | --- |\n| 정적 HTML·서버 템플릿 | `armatura.css`·`armatura.js`를 `vendor/armatura/`에 두고 불러온다. 마크업은 `preview.html`에서 옮긴다. |\n| React·Vue·Svelte | CSS는 그대로 불러오고, 컴포넌트는 그 프레임워크로 다시 짜되 **클래스 이름·속성(`aria-*`, `data-*`)은 미리보기 마크업 그대로** 쓴다. 열고 닫기·포커스 같은 행동은 `armatura.js`를 쓰거나, 그 프레임워크의 접근성 라이브러리(Radix 등)로 대신한다. 아이콘은 `@phosphor-icons/react`·`@phosphor-icons/vue`(이름이 같다). |\n| claude.ai 아티팩트 | 아래 「아티팩트에서」. |\n\n공통 규칙:\n- 바깥 요소(대개 `body`)에 `class=\"ui-root\"`, 제품 CSS 맨 앞에 `@layer armatura, product;`. 제품 스타일은 `@layer product { … }` 안에 쓴다.\n- 부품 CSS와 `<Armatura 원본>/tokens.css`를 같은 판으로 복사한다. 부품 CSS는 그 판의 `<Armatura 원본>/tokens.css`가 선언하는 역할 토큰(`--gap-block`·`--row-h` 등)을 읽고 폴백 값을 적지 않는다. 한쪽만 새 판으로 바꾸면 없는 변수를 읽은 간격이 0이 된다. `armatura.css`는 둘을 이미 한 파일에 담았다. 판 번호는 `<Armatura 원본>/tokens.json`의 `version`이다.\n- 복사해 온 `armatura.css`·`armatura.js`는 고치지 않는다. 바꿀 것은 제품 층에서 덮어쓴다. 파일 첫 줄에 원본 커밋을 적어 둔다(`/* Armatura @<git sha> */`).\n- 견본 테마(`<Armatura 원본>/themes/<id>.css`)는 `armatura.css` 뒤에 불러온다. 합본의 토큰이 층 밖 맨 위에 있어 앞에 둔 테마는 진다. `<Armatura 원본>/tokens.css`·`bundle.css`를 따로 쓰면 그 사이에 둔다(`<Armatura 원본>/themes/README.md` 「쓰는 법」).\n- 제품에만 있는 컴포넌트는 `ui-` 대신 제품 접두(`app-`)를 쓰고, 값은 Armatura 토큰(`var(--surface)` 등)에서만 가져온다. 새 색·px를 만들지 않는다.\n- 아이콘은 Phosphor 한 벌. 손으로 그리지 않는다.\n- 글꼴은 링크 두 개로 불러온다. 본문·제목은 Pretendard(쓰는 글자만 받는 분할판), 코드는 IBM Plex Mono:\n  `https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css` 와 `https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap`\n  Pretendard는 jsDelivr의 npm 경로(`/npm/pretendard@1.3.9/…`)로 부른다. claude.ai 아티팩트의 CSP(불러올 수 있는 주소 목록)가 이 경로를 허용하고, GitHub 경로(`/gh/…`)는 막는다. 저장소의 샘플·미리보기도 모두 이 주소를 쓴다.\n\n## 밀도와 폭\n\n원천: `USING.md` 「4. 밀도와 폭을 고른다」\n\n사이트 하나에 밀도 하나다. 사이트 성격으로 단계를 고른다. 값은 README 「밀도」와 디자인 시스템 문서의 「간격과 밀도」 쪽에 있다.\n\n| 사이트 성격 | 단계 | 샘플(`<Armatura 원본>/examples/sample-site/`) |\n| --- | --- | --- |\n| 행 수십~수백 개를 훑고 고치는 업무 화면(주문·재고 관리, 이슈 목록, 관리 콘솔) | `compact` | `commerce`·`workspace` |\n| 찾아 읽고 조금 조작하는 화면(문서, 소비자 앱, 설정) | `regular`(기본값) | `docs`·`store`·`community`·`booking`·`finance`·`system` |\n| 처음부터 끝까지 읽거나 한 가지를 결정하는 화면(읽는 글, 랜딩) | `spacious` | `blog`·`landing` |\n\n1. 고른 단계를 `<html data-density=\"…\">`로 단다. `regular`도 적는다. 속성이 없으면 정적 검사(`<Armatura 원본>/scripts/check_spacing.py`)가 경고한다.\n2. 쪽 본문을 `<main class=\"ui-page\">`로 감싼다. `AppShell` 안에서는 `ui-app-shell__main` 안의 `<div class=\"ui-page\">`다.\n3. 글 쪽은 쪽 틀에 `data-frame=\"read\"`를 단다. 랜딩 띠 쪽은 `data-frame=\"bands\"`다. 목록·설정 쪽은 달지 않는다.\n4. 사이트 전체가 읽는 글이면 `<html>`에 `data-width=\"read\"`를 더 단다. 본문 폭이 `read-max`로 줄어든다.\n5. 열이 7개 이상인 업무 목록 쪽은 그 쪽 틀에 `data-width=\"full\"`을 단다.\n6. `spacious` 쪽 안의 폼·표·가격 견줌표는 테두리나 바탕이 있는 상자에 `data-density=\"regular\"`를 단다.\n\n`compact` 사이트에서는 `ui-btn--sm`·`ui-table--compact`를 적지 않는다. 행과 밀도가 조작 요소 크기를 정한다. 쪽 틀과 겉 틀(`AppShell`·`TopNav --full` + `ui-page-shell`·`TopNav`)의 조합은 디자인 시스템 문서의 「레이아웃」 쪽에 있다.\n\n## 화면을 짤 때\n\n원천: `USING.md` 「5. 화면을 짠다」\n\n- 바깥은 `AppShell`(사이드바·상단 막대·본문), 화면 안은 `Container`·`Stack`·`Grid`·`Section`으로 배치한다. 요소마다 margin을 주지 않는다.\n- 상태는 `Badge`(상태)와 `Tag`(분류)를 섞지 않는다. 빈 자리·불러오는 중·오류는 `EmptyState`·`Skeleton`으로.\n- 제품 CSS에서 글자 크기·줄 높이를 직접 쓰지 않는다(`font: 13px/20px …` 금지). `font: var(--type-body-sm)` 또는 `font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line)`로 쓴다. 변수는 스타일마다 `--type-<이름>`(축약)·`-size`·`-line`·`-weight`와, 자간이 있는 `display-lg`·`display`·`heading-1`~`3`·`overline`의 `-tracking`이다. `font` 축약은 자간을 건드리지 않으니 `letter-spacing: var(--type-heading-2-tracking)`을 따로 쓴다. 크기와 줄 높이를 서로 다른 스타일에서 섞지 않는다. 목록은 README 「글자」.\n- 문구는 README 「내용 원칙」과 `<Armatura 원본>/copy.md`를 따른다. 날짜·숫자는 `Armatura.format`으로 만든다.\n- 쪽 여백은 `--page-gutter` 하나로 맞춘다. 600px 미만에서 표 감싸개(`ui-table-wrap`)·카드 목록(`ui-list--card`)·한 면 요약 묶음(`ui-stat-group--joined`)·테두리 알림(`ui-alert--outline`)은 바깥 상자를 버리고 화면 끝까지 붙는다. 이것이 기본값이다. 부품은 `--page-gutter`만큼 음수 여백을 써서 화면 끝에 닿고, 행 글자는 쪽 제목과 같은 선에서 시작한다. `--page-gutter`는 밀도 역할이라 `<html data-density>`가 값을 정한다(768px 이상 `compact` 24 · `regular`·`spacious` 32, 미만 16). 쪽 본문은 쪽 틀 `<main class=\"ui-page\">`로 감싼다. 쪽 틀이 이 값으로 좌우 여백을 주고 위·아래 여백(`page-pad-top`·`page-pad-bottom`)과 덩어리 사이(`gap-section`)도 준다(`<Armatura 원본>/components/Page`). 제품 CSS에서 `--page-gutter`를 다시 선언하지 않는다. 여백을 바꾸려면 사이트 밀도를 고른다. 카드·대화상자·서랍·시트·팝오버 안은 붙지 않는다. 상자를 남겨야 하는 자리에는 그 요소나 조상에 `data-bleed=\"off\"`를 단다. 넘쳐서 끝까지 밀리는 쪽 안 분할 선택(`ui-segmented`)도 이 표시를 따른다.\n- 끝나면 두 테마(`data-theme=\"light\"`·`\"dark\"`)와 휴대폰 폭(390px)에서 한 번씩 본다.\n\n## 간격\n\n원천: `README.md` 「간격 — 그릇이 정한다」\n\n- 간격은 원시 값(`space-*`)이 아니라 역할 토큰에서 고른다. 역할은 요소가 어느 그릇 안에 있느냐로 정해진다. 항목 안 낱말과 아이콘 사이는 `space-4`, 한 항목의 두 줄 사이 `gap-tight`, 줄 안 `gap-item`, 상자 안 `gap-group`, 절 안 `gap-block`, 쪽 안 `gap-section`이다.\n- **묶음 안은 가깝게, 묶음 사이는 멀게.** 절 안 덩어리 사이(`gap-block`)와 쪽 안 덩어리 사이(`gap-section`)는 모든 밀도와 모든 폭에서 1:2다. 두 값이 비슷하면 모든 것이 고르게 떠서 답답해 보인다. 그래서 절 제목 아래(`gap-block`)는 절 위(`gap-section`)보다 좁다.\n- 한 그릇 안의 형제 사이는 한 값이다. 요소마다 margin을 주지 않고 부모의 `gap`으로 준다. 쪽의 위·아래·좌우 여백과 큰 덩어리 사이는 쪽 틀(`ui-page`)이 준다(`Page`).\n- 카드·타일 안쪽은 `pad-box-block`·`pad-box-inline`, 표·목록 행의 위아래는 `pad-row-block`이다. 행의 첫 칸 왼쪽과 끝 칸 오른쪽은 `pad-box-inline`이라 카드 안 글자와 표 안 글자가 같은 선에서 시작한다.\n- 부품 안쪽의 고정 치수(배지 안쪽, 메뉴 항목 높이)만 `space-*`를 직접 쓴다. 화면을 조립하는 CSS는 `space-16` 이상을 직접 쓰지 않는다. `<Armatura 원본>/scripts/check_spacing.py`가 샘플 사이트에서 이 자리를 센다.\n\n## 상태 색\n\n원천: `README.md` 「상태 색 — 색 하나에 뜻 하나」\n\n| 상태 | 진한 색(아이콘·점·테두리) | 옅은 바탕 | 글자 | 뜻 |\n| --- | --- | --- | --- | --- |\n| success | `success` | `success-soft` | `success-text` | 끝났다·정상이다 |\n| info | `info` | `info-soft` | `info-text` | 진행 중이다·알아 두면 좋다 |\n| warning | `warning` | `warning-soft` | `warning-text` | 누군가의 답·확인을 기다린다·곧 문제가 된다 |\n| danger | `danger` | `danger-soft` | `danger-text` | 막혔다·실패했다·되돌릴 수 없다 |\n| 중립 | `text-3` | `surface-sunken` | `text-2` | 시작 전·꺼짐·판단할 수 없음 |\n\n- 자리마다 낱말이 달라도(완료·반영됨·성공) 뜻이 같으면 같은 상태 색을 쓴다. 제품은 낱말을 상태에 놓는 대응표를 하나 갖는다.\n- 상태 색은 브랜드 색을 따라 바뀌지 않는다. 브랜드가 빨강이어도 `danger`는 그대로다.\n- 색만으로 상태를 말하지 않는다. 낱말이나 아이콘이 늘 같이 간다(`Badge`, `Alert`, `Toast`).\n- 분류(종류·출처·부서)는 상태가 아니다. 상태 색 대신 테두리만 있는 중립 `Tag`로 그린다. 같은 색이 상태로 읽히기 때문이다.\n- 상태 색은 두 벌이다. 점·아이콘·테두리처럼 작은 표식은 진한 색(`success` …), 누적 막대 칸처럼 면적이 있는 표식은 채도를 낮춘 채움 색(`success-fill`·`info-fill`·`warning-fill`·`danger-fill`)이다. 진한 색을 넓게 칠하면 여러 칸이 이어질 때 화면이 시끄러워진다. 채움 색도 `surface` 위 3:1 이상이다.\n- 상태를 더 나눠야 하면(예: 「이번 범위 밖」) 새 색을 만들지 말고 기존 색에 모양(빗금·속 빈 점)을 더한 변형으로 만든다.\n\n## 글자\n\n원천: `README.md` 「글자」 · 항목마다 첫 문장\n\n- 세 역할이다. 제목·큰 숫자는 `font-display`(`display-lg`, `display`, `heading-*`), 본문은 `font-sans`(Pretendard), 코드는 `font-mono`(IBM Plex Mono, `code`)다.\n- **제목 굵기는 크기로 정한다.** 20px 이상 제목은 700, 15~17px 제목과 요약 숫자는 600, 라벨·캡션은 500, 본문은 400이다.\n- 스타일은 아래 표에서 고른다. 새 크기는 밀도 역할 표(`<Armatura 원본>/tokens.json`의 `density.roles`)에 그 크기가 들어갈 자리가 있을 때만 더한다.\n\n  | 스타일 | 크기/줄 높이 | 굵기 | 좁은 폭 | 쓰는 곳 |\n  | --- | --- | --- | --- | --- |\n  | `display-lg` | 56/64 | 700 | 31/38(`display`의 좁은 폭 값과 같다) | 랜딩 첫 제목. 한 화면에 하나 |\n  | `display` | 36/44 | 700 | 31/38 | 답 숫자를 담은 화면 제목(「오늘 출고할 주문 9건」) |\n  | `heading-1` | 26/32 | 700 | 24/32 | 화면 제목 h1, 상품 이름 |\n  | `heading-2` | 20/28 | 700 | 18/26 600, 자간 -0.01em | 대화상자·서랍·시트 제목, 랜딩 절 제목 |\n  | `heading-3` | 16/24 | 600 | 17/24 | 카드 제목, 상단 막대 제목 |\n  | `title` | 15/24 | 600 | 15/24 그대로 | 입력 칸 글자, 체크·스위치 라벨, 큰 단추, 목록 상자 항목 |\n  | `section-title` | 15/24 | 600 | 17/24 | 절 제목(`ui-section__title`), 차트 제목, 알림 제목 |\n  | `title-lg` | 17/24 | 600 | 그대로 | 밀도 역할용. `regular`의 절 제목·읽는 글 h3, `spacious`의 카드 제목 |\n  | `stat` | `clamp(20px, 13cqi, 28px)`/1.2 | 600 | 같은 식(390px 2열에서 20) | 요약 타일 숫자. `tabular-nums` |\n  | `body-xl` | 17/28 | 400 | 그대로 | 밀도 역할용. `spacious`의 읽는 글과 쪽 머리 설명 |\n  | `body-lg` | 16/26 | 400 | 그대로 | 읽는 글, 랜딩 소개 문단 |\n  | `body` | 14/22 | 400 | 16/24 | 기본 본문 |\n  | `body-sm` | 13/20 | 400 | 14/20 | 표 칸, 도움말, 도구 줄 컨트롤 글자, 쌓인 행 메타 줄 |\n  | `label` | 14/20 | 500 | 그대로 | 단추·탭·입력 칸 이름 |\n  | `label-sm` | 12/16 | 600 | 그대로 | 작은 단추, 사진 위 배지 |\n  | `caption`·`overline` | 12/16 | 500 | 그대로 | 시각·메타, 요약 타일 라벨 |\n  | `code` | 12.5/18 | 400 | 그대로 | 코드(IBM Plex Mono) |\n  | `numeric` | 13/20 | 500 | 그대로 | 자릿수를 맞추는 숫자 |\n\n- **요약 숫자는 제목보다 한 단계 가볍다.** `stat`은 600이고 상한 28px이다.\n- **좁은 폭에서 절 제목은 본문보다 크다.** 599px 이하에서 본문이 16px로 커지므로 `section-title`·`ui-heading--3`·카드 제목은 17/24, 절·서랍 안 소제목은 16/24 600이다.\n- 제품 CSS 는 글자 크기·줄 높이를 숫자로 쓰지 않고 변수로 쓴다.\n- **좁은 화면(599px 이하)에서는 본문 두 단계와 절 제목(`section-title`)이 커지고, 큰 제목 넷의 값이 바뀐다.** `body`가 14/22에서 16/24로, `body-sm`이 13/20에서 14/20으로, `section-title`이 15/24에서 17/24로 바뀐다.\n- 마크업에서 스타일을 통째로 입히는 클래스는 `ui-type-display`, `ui-type-heading-1`, `ui-type-body`, `ui-type-label`, `ui-type-code` …처럼 `ui-type-` 접두가 붙고 `@layer armatura` 안에 있다.\n- `hidden` 속성은 부품이 `display`를 정해 둔 곳(`ui-alert`·`ui-card`·`ui-btn`·`ui-stack` …)에서도 늘 감춘다(`00-base`의 전역 규칙, 층 안 `!important`).\n- 한글 본문에는 `word-break: keep-all`(`ui-root`가 건다), 제목에는 `text-wrap: balance`.\n- **줄바꿈 단위.** 한 덩어리로 읽는 값은 줄 사이에서 갈라지지 않는다.\n- 읽는 글은 `measure`(680px, 옛 이름 `prose-max`)에서 멈춘다.\n\n## 문구\n\n원천: `README.md` 「내용 원칙」 · 항목마다 첫 문장\n\n- 화면 문구는 한 제품 안에서 한 말투로 통일한다. 고객이 보는 화면은 합니다체(「저장했습니다」), 내부 도구는 한다체(「막힌 항목이 없다」)가 기본값이다.\n- 단추 글자는 무슨 일이 일어나는지 동사로 쓴다: 「저장」「초대 보내기」.\n- 오류 문구는 무엇이 잘못됐고 어떻게 고치는지를 한 문장씩 쓴다: 「비밀번호가 맞지 않습니다. 대소문자를 확인해 주세요.」 사과나 「알 수 없는 오류」로 끝내지 않는다.\n- 사람이 아는 이름으로 부른다. 「웹훅 설정」 대신 「알림 받을 곳」.\n- 빈 상태는 무엇이 비었는지와 첫 동작을 쓴다: 「아직 프로젝트가 없습니다」 + 「새 프로젝트」 단추.\n- 빈 상태·오류 화면도 쪽 머리는 정상 화면과 같다. 목록 자리에만 빈 상태·오류를 넣고, 쪽 제목을 상태 문장으로 바꾸거나 쪽 머리를 지우지 않는다(`<Armatura 원본>/patterns.md` 「빈·불러오는 중·오류 세 상태 고르기」).\n- 숫자는 손으로 적지 않고 화면 코드가 데이터에서 센다. 천 단위 쉼표(`1,284`), 단위는 붙여 쓴다(`10MB`, `3분 전`).\n- 날짜·시각은 한 제품 안에서 한 꼴로 통일하고, 한 함수에서 만든다.\n- 제품 이름은 공식 표기 그대로 쓴다(GitHub, Slack).\n\n## 조립\n\n원천: `README.md` 「조립 원칙」 · 항목마다 첫 문장\n\n- **기본값만으로 맞는다.** 부품을 어디에 붙여도 덮어쓰기 없이 높이·간격·글자 위계가 맞아야 한다.\n- **같은 역할은 같은 값이다.** 같은 관계의 요소 사이 간격은 같은 단계, 같은 역할의 글자는 같은 크기와 굵기다.\n- **어려운 내용에서 깨지지 않는다.** 긴 이름, 0건, 수천 건, 오류, 390px 폭, 어두운 테마에서도 잘리거나 넘치거나 겹치지 않아야 한다.\n\n## 사람이 짠 화면처럼\n\n원천: `README.md` 「사람이 짠 화면처럼」 · 항목마다 첫 문장\n\n**위계와 강조**\n\n- 제목 하나로 말한다. 제목 위의 작은 라벨(`overline`)은 제목에 없는 정보(날짜, 분류)가 있을 때만 쓰고, 제목을 되풀이하지 않는다.\n- 강조는 크기와 굵기의 위계로 한다. 제목 속 한 단어만 기울이거나 다른 색으로 칠하지 않는다.\n- 글자 크기는 정해진 단계(`type`)에서 고른다. 제목이 본문의 네 배를 넘는 것은 첫 화면의 결과 숫자나 이름 하나뿐이다.\n- 첫 화면에는 시선을 받을 것 하나(큰 숫자, 그림, 제목)에 힘을 준다.\n\n**묶음과 배치**\n\n- 모든 내용을 카드에 담지 않는다. 구역은 제목, 여백, 구분선으로 나눈다.\n- 구역에 01·02·03 번호를 붙이지 않는다. 번호는 실제 순서가 있는 절차(`ui-stepper`, 설치 단계)에만 쓴다.\n- 구역 제목은 왼쪽 정렬이 기본이다. 가운데 정렬은 첫 화면 한 구역이나 빈 상태처럼 홀로 선 블록에만 쓴다.\n- 똑같은 크기의 카드 세 개를 가로로 나란히 두는 배치를 습관으로 쓰지 않는다.\n- 장식으로 기울이지 않는다. 카드, 휴대폰 목업, 스티커를 비스듬히 놓는 것은 기울임에 뜻이 있을 때만 쓴다.\n\n**장식과 기호**\n\n- 단추와 링크 끝에 `→`·`↗`를 붙이지 않는다. 동사로 된 단추 글자로 충분하다.\n- 독자가 쓰지 않는 기술 수치(상태 표시, 버전 번호, 좌표)를 장식으로 붙이지 않는다.\n- 곳곳에 작은 보조 문구를 달지 않는다. 보조 문구 없이 읽히게 본문을 고친다.\n- 보라·파랑 그라데이션 배경, 네온 강조색, 카드 왼쪽의 색 막대, 아이콘 대신 쓴 이모지를 쓰지 않는다.\n\n**내용**\n\n- 제목은 무엇을 주는지 한 문장으로 쓴다. 「빠르게. 쉽게. 함께.」처럼 짧은 구절을 늘어놓은 슬로건으로 쓰지 않는다.\n- 혜택만 말하고 멈추지 않는다. 어떻게, 얼마나, 무엇으로 증명되는지까지 쓴다.\n- 지어낸 후기, 실적 숫자, 인증, 고객 로고를 넣지 않는다.\n\n**취향**\n\n- 주제에서 출발한다. 색, 사진, 글꼴 변형은 그 제품의 세계에서 가져온다.\n- 대담함보다 마감이 먼저다. 눌림, 포커스, 꺼짐, 빈 상태, 오류, 바닥글까지 빈 데 없이 채운 화면이 반쯤 만든 대담한 화면을 이긴다.\n\n## 접근성\n\n원천: `README.md` 「접근성」 · 항목마다 첫 문장\n\n- 글자 대비는 두 테마 모두 4.5:1 이상(24px 이상 제목은 3:1), 포커스 링·뜻을 가진 아이콘은 3:1 이상이다.\n- 체크박스·라디오·스위치·슬라이더 손잡이의 꺼진 윤곽은 `check-border`이고, 두 테마의 모든 바탕(`bg`·`bg-side`·`surface`·`surface-raised`·`surface-sunken`) 위 3:1 이상이다(WCAG 1.4.11).\n- 입력 칸·선택 상자·보조 단추의 평소 테두리(`control-border`)는 3:1 이 되지 않는다. 사용자 의견으로 정한 예외다(「색」 절의 2026-12-06 결정).\n- 고대비 모드(`forced-colors: active`)를 지원한다.\n- 손가락 화면(`pointer: coarse`)과 600px 미만 화면에서 기본 단추·입력 칸과 작은 컨트롤(`--sm` 단추·입력 칸·선택 상자, 분할 선택, 도구 줄·쪽 넘김 안 컨트롤)은 44px이다.\n- **정보를 `title` 말풍선에만 두지 않는다(2026-12-07 결정).** 마우스를 올려야 보이는 OS 기본 말풍선은 휴대폰에서 볼 길이 없다.\n- 움직임 줄이기(`prefers-reduced-motion: reduce`)에서는 투명도·색 변화만 남는다(「움직임」).\n- 누르는 것은 실제 `button`·`a`·`input`으로 만든다.\n- 모든 입력 칸에는 보이는 `label`이 있다. 도움말과 오류는 `aria-describedby`로 칸에 잇는다.\n- 대화상자·서랍·시트는 `<dialog>`를 `showModal()`로 열고 `aria-labelledby`(또는 `aria-label`)를 `<dialog>`에 단다.\n- 토스트 영역은 `role=\"status\"`(오류는 `role=\"alert\"`)라 화면 낭독기가 읽는다.\n\n## 아이콘\n\n원천: `README.md` 「아이콘」 · 항목마다 첫 문장\n\n- 아이콘은 [Phosphor](https://phosphoricons.com)(MIT) 한 벌만 쓴다.\n- 마크업은 `<i class=\"ui-icon\" data-icon=\"trash\"></i>`다.\n- 굵기는 `regular`가 기본이다. 선택·켜짐 상태(선택된 내비 항목 등)는 `data-weight=\"fill\"`(글자·정렬 아이콘은 채우면 속이 찬 네모가 되므로 제외), 16px 이하에서 가늘어 보이면 `bold`.\n- 색은 글자색을 따르고(`fill: currentColor`), 상태 아이콘만 상태의 진한 색을 쓴다.\n- 크기는 `icon-sm`(16px)·`icon-md`(20px)·`icon-lg`(24px) 셋이다. 바깥으로 나가는 링크는 아이콘 대신 끝에 ↗를 붙인다.\n- 다른 스택에서는 같은 아이콘을 공식 패키지로 쓴다: React `@phosphor-icons/react`, Vue `@phosphor-icons/vue`.\n- 체크박스의 체크 선, 단계 표시의 체크, 스피너, 표의 정렬 표시는 아이콘이 아니라 컴포넌트가 그리는 표식이다.\n- 글자 없는 아이콘 단추(`ui-btn--icon`)에는 `aria-label`을 달고 툴팁으로 이름을 보인다.\n- 로고와 마스코트는 뼈대에 없다. 제품이 자기 파일로 넣는다.\n\n## 하지 말 것\n\n원천: `USING.md` 「하지 말 것」\n\n- 원본 저장소의 파일을 다른 프로젝트 요청 때문에 고치지 않는다. 원본에 넣을 만한 개선이면 그 사실을 사용자에게 알리고 원본에서 따로 작업한다.\n- 클래스 이름을 바꾸거나 다른 디자인 시스템(shadcn 기본 테마, Material 등)의 생김새와 섞지 않는다.\n- 미리보기 마크업의 접근성 속성을 빼고 옮기지 않는다.\n\n## 원본과 브라우저 하한\n\n원천: `USING.md` 첫 절 앞 목록\n\n- 원본: https://github.com/yjun1806/armatura (비공개) · 로컬 `~/Documents/projects/armatura`\n- 둘러보기: 디자인 시스템 페이지 https://claude.ai/artifact/6L1xX31NxuPSCBpfvx3yZb (컴포넌트를 눌러 볼 수 있다)\n- 브라우저 하한: Chrome 105·Safari 16·Firefox 121 이상. CSS가 `:has()`·`@container`를 쓰고, JS는 그에 맞춰 ES2022 문법이다. 복사해 가는 프로젝트가 더 낮은 브라우저를 지원해야 하면 그 프로젝트에서 따로 바꾼다.\n\n## 검사\n\n원본의 간격 정적 검사를 이 프로젝트 폴더에 돌린다. 판정은 아래 일곱이고, 다른 폴더를 볼 때는 모두 경고다. `--strict`를 붙이면 경고가 하나라도 있을 때 종료 코드 1이다. 읽는 파일과 꼴, 밀도를 찾는 법은 원본 `USING.md` 「내 코드가 규칙을 지키나」에 있다.\n\n```bash\npython3 <Armatura 원본>/scripts/check_spacing.py --root <화면 코드 폴더> --verbose\n```\n\n- **밀도 속성** — 사이트의 `<html>`에 `data-density`가 없거나 값이 `compact`·`regular`·`spacious` 밖이다\n- **원시 간격** — `gap`·`padding`·`margin`에 px 숫자가 있다. 0, ±1px(선 겹침), 44·48·56px(누를 영역)는 뺀다\n- **역할 건너뛰기** — `gap`·`padding`·`margin`이 `--space-16` 이상을 직접 읽는다. 줄에 `/* spacing: 이유 */`가 있으면 뺀다\n- **숫자 변형** — 마크업이 `ui-stack--16` 이상, `ui-grid--gap-16` 이상을 쓴다. `ui-cluster`의 숫자 변형은 뺀다 — 글자 단추·글자 링크 줄은 밀도와 관계없이 16이라 `ui-cluster--16`을 쓴다\n- **역할 토큰 덮기** — CSS·`style` 속성·`setProperty`가 밀도 역할(`<Armatura 원본>/tokens.json`의 `density.roles`)과 `measure`·`content-max`를 다시 선언한다\n- **작은 변형** — `compact` 사이트의 마크업에 `ui-btn--sm`·`ui-table--compact`·`ui-card--compact`가 있다\n- **옛 쪽 여백** — 쪽 틀(`ui-page`) 이전의 이름 `--page-bottom`을 선언한다. 쪽 틀로 옮긴 뒤 지울 선언이다\n",
+    "lines": 258,
     "sections": [
      "먼저 읽을 것",
      "프로젝트에 넣을 때",
@@ -18484,6 +18485,38 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
+           "text": "**쪽 머리는 상태와 상관없이 정상 화면과 같다.** 쪽 제목·설명·주 동작 단추는 그대로 두고, 목록·본문 자리에만 빈 상태·오류(`EmptyState`)를 넣는다. 쪽 제목은 화면 이름(「글」·「주문」·「내 할 일」)이고 상태를 말하지 않는다. 상태는 빈 상태 하나가 말한다. 쪽 제목을 「아직 올린 글이 없습니다」로 바꾸면 바로 아래 빈 상태 제목과 같은 말을 두 번 하고 큰 제목 둘이 경쟁한다. 오류 상태에서 쪽 머리를 지우면 옆 칸 제목이 화면에서 가장 큰 글자가 되고 어느 화면인지 모른다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "**빈 상태는 쪽 머리·절 제목과 같은 말을 되풀이하지 않는다.** 절 제목이 「결과」면 빈 상태 제목이 「3명이 들어갈 빈자리가 없습니다」를 말한다. 절 제목까지 「예약할 수 있는 곳이 없습니다」로 바꾸지 않는다. 같은 화면에 주 단추는 하나다(쪽 머리 「글쓰기」가 있으면 빈 상태 단추는 빼거나 보조로). 머리 배지(「주소 확인 필요」)와 알림 제목이 같은 말을 하면 알림 제목은 다음 할 일(「배송지를 고쳐 다시 보내세요」)로 쓴다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "**쪽 전체가 상태인 화면은 예외다.** 404·권한 없음처럼 화면 자체가 상태이면 빈 상태 제목이 쪽 제목(h1)이다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "쪽 검사 「제목 되풀이」(경고)가 잰다: 목록 자리의 빈 상태가 보이는 쪽에서 h1이 상태 문장(「~습니다」)이거나, 쪽 제목·설명이 빈 상태 제목과 같은 말(핵심 낱말 둘 이상, 또는 둘 다 「없다」)을 하거나, 쪽 제목이 없거나, 절 제목이 상태 문장으로 빈 상태를 되풀이하거나, 머리 배지와 알림 제목이 같은 말이면 걸린다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
            "text": "견본: `TemplateListDetail`(불러오는 중), `TemplateEmpty`(빈), `TemplateError`(오류)."
           }
          ]
@@ -18512,7 +18545,10 @@ window.SystemData = {
       }
      ],
      "samples": [],
-     "citedBy": []
+     "citedBy": [
+      "EmptyState",
+      "Page"
+     ]
     },
     {
      "title": "긴 작업 진행 알리기",
@@ -20483,6 +20519,14 @@ window.SystemData = {
            "목록 밖 아이콘을 켤 때 채워야 하면 아이콘에 `data-fill-on`을 단다"
           ],
           [
+           "쪽 틀(`ui-page`·`ui-page-shell`)을 `body`에 바로 둔 쪽에서 `body`가 화면 높이(`min-height: 100dvh`)의 세로 flex 줄이 된다(`page.css`). 내용이 짧은 쪽(빈 상태·오류)에서 바닥글이 화면 중간에 뜨던 모습을 없앴다(blog·booking·community)",
+           "`body`를 블록으로 두고 바닥글 위치를 따로 짠 제품은 할 일이 없다. `body` 바로 아래에 쪽 틀 말고 다른 흐름 요소(띠·알림)를 둔 화면은 그 요소가 flex 칸이 되어 위아래 `margin`이 더는 겹치지(상쇄되지) 않으므로 간격이 늘었는지 본다"
+          ],
+          [
+           "`ui-prose` 안 그림 틀(`ui-aspect`)의 사진이 틀을 채운다. 전에는 `.ui-prose img { height: auto }`가 그림 틀의 `height: 100%`·`object-fit: cover`를 덮어 사진 아래가 300px 넘게 빈 회색으로 남았다(blog 글 본문)",
+           "할 일이 없다"
+          ],
+          [
            "`display-lg` 토큰에 좁은 폭 값(599px 이하 31/38)이 생겼다. 전에는 `ui-heading--display-lg` 클래스만 줄었고 `font: var(--type-display-lg)`로 쓴 글자는 390 폭에서도 56px였다",
            "할 일이 없다. 토큰으로 쓴 큰 제목이 휴대폰에서 31px가 된다"
           ],
@@ -20565,7 +20609,7 @@ window.SystemData = {
          ]
         }
        ],
-       "count": 30
+       "count": 32
       },
       {
        "title": "새로 생긴 것",
@@ -20578,7 +20622,23 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "**문서 사이트 위 막대(2026-12-08):** 문서 사이트(`system`)의 겉 틀을 `AppShell`에서 `TopNav --full` + `ui-page-shell`로 바꿨다. 위 막대는 왼쪽 상표, 화면 한가운데 구역 링크 여섯(문서·컴포넌트·템플릿·테마·놀이터·샘플, 지금 구역은 `text` 600 + 밑줄), 오른쪽 검색·테마 아이콘 단추와 알약 「시작하기」다. 왼쪽 탐색은 지금 구역의 묶음만 보이고, 쪽이 하나뿐인 테마·놀이터는 왼쪽 탐색 없이 좌우 여백이 같다. 1023px 이하에서는 메뉴 단추 하나가 구역 링크와 지금 구역 나무를 서랍으로 연다. 이를 위해 `ui-top-nav--center`(1fr auto 1fr 세 칸, 1023px 이하 접힘, 구역 링크의 `aria-current=\"true\"`), `ui-page-shell--fold-lg`와 탐색 칸 없는 `ui-page-shell`, `ui-btn--pill`, `ui-tooltip--end`를 더했다."
+             "text": "**상태 화면 규칙과 가운데 한 열 쪽(2026-12-08):** 빈 상태·오류 화면도 쪽 머리(쪽 제목·설명·주 동작)는 정상 화면과 같게 두고 목록 자리에만 `EmptyState`를 넣는다는 규칙을 `patterns.md` 「빈·불러오는 중·오류 세 상태 고르기」, `EmptyState`·`Page` README에 적었다. 한 열 폼처럼 좁은 내용만 있는 쪽에 다는 `.ui-page[data-width=\"narrow\"]`(쪽 머리와 본문을 `measure` 한 열에 담아 가운데에 둔다)를 더하고 커뮤니티 글쓰기·랜딩 가입·`TemplateForm`에 달았다. 1200·1440·2560px에서 좌우 여백이 같다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**쪽 검사 셋(2026-12-08):** `auditPage`에 경고 「제목 되풀이」(빈 상태가 보이는 쪽의 제목이 상태 문장이거나 빈 상태와 같은 말을 하거나 쪽 제목이 없다, 머리 배지와 알림 제목이 같은 말이다)·「바닥글 위치」(쪽이 창보다 짧은데 바닥글 아래가 100px 넘게 빈다)·「그림 틀 빈칸」(비율 틀 안 사진이 틀을 다 채우지 못하거나 늘어난다)을 더했다. 「상표와 쪽 제목」은 가운데 한 열 쪽에서 좌우 여백이 같은지 잰다. `tools/capture/test-page-state.mjs`가 양성·음성을 시험한다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**문서 사이트 위 막대(2026-12-08):** 문서 사이트(`system`)의 겉 틀을 `AppShell`에서 `TopNav --full` + `ui-page-shell`로 바꿨다. 위 막대는 왼쪽 상표, 화면 한가운데 구역 링크 여섯(문서·컴포넌트·템플릿·테마·놀이터·샘플, 지금 구역은 `text` 600 + 밑줄), 오른쪽 검색·테마 아이콘 단추와 알약 「시작하기」다. 왼쪽 탐색은 지금 구역의 묶음만 보이고, 쪽이 하나뿐인 테마·놀이터는 왼쪽 탐색 없이 좌우 여백이 같다. 1023px 이하에서는 메뉴 단추 하나가 구역 링크와 지금 구역 나무를 서랍으로 열고, 연 채 창을 넓히면 서랍이 닫힌다. 이를 위해 `ui-top-nav--center`(1fr auto 1fr 세 칸, 창 폭 1023px 이하 접힘 — 왼쪽 탐색과 같은 기준이라 스크롤 막대가 폭을 차지해도 둘이 함께 접힌다, 구역 링크의 `aria-current=\"true\"`), `ui-page-shell--fold-lg`와 탐색 칸 없는 `ui-page-shell`, `ui-btn--pill`, `ui-tooltip--end`를 더했다."
             }
            ]
           },
@@ -20779,6 +20839,14 @@ window.SystemData = {
             {
              "t": "p",
              "text": "**쪽 검사 「절 안 시작선」(관문):** `tools/capture/audit.mjs`의 `auditPage`가 테두리·바탕 없는 덩어리(상자 밖 목록의 행·묶음 머리·목록 안 빈 상태, 작은 빈 상태, 밑줄 탭 첫 탭)마다 첫 잉크(글자·아이콘·아바타, 면이 있는 배지·코드 조각이면 그 면)의 x가 덩어리 왼쪽 끝과 0.5px 넘게 다르면 실패로 센다. 앞 표시 없는 행이 다른 행의 제목 열에 맞춘 것은 통과다. 카드·카드 목록 안 목록까지 모든 목록에서는 앞 표시 있는 행끼리 제목 x가 같은지, 앞 표시 없는 행의 본문이 그 제목 x나 앞 표시 x에 서는지(어중간한 x 금지), 본문 아래 줄로 내려간 메타·동작이 본문 x에 서는지도 잰다. 「시작선 수」는 덩어리 상자의 x만 재서 행 안쪽 여백만큼 들어간 글자를 놓쳤다. `capture.mjs`는 부품 미리보기의 밝음 1200·390에서도 이 판정(관문)과 「시작선 수」(경고, 미리보기 틀이 일부러 시작선을 여럿 둔다)를 돈다. main 기준 이 판정에 걸리던 20화면(List·EmptyState·Tabs·TemplateProfile, booking·community·docs·system 등 샘플)이 이번 수정으로 0이다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**캡처 브라우저를 전용 창 없는 브라우저로:** 캡처·시험 도구가 설치된 Google Chrome 대신 Playwright의 `chromium-headless-shell`을 띄운다(`tools/capture/browser.mjs`). 캡처할 때마다 Chrome 창·Dock 아이콘이 잠깐 뜨던 일이 없어지고 브라우저를 더 빨리 띄운다. 처음 한 번 `node tools/capture/node_modules/playwright-core/cli.js install chromium-headless-shell`로 내려받는다. 없으면 설치된 Chrome으로 대신 띄운다. 글자 렌더링이 조금 달라 예전 캡처와 비교하면 한 번은 「바뀜」이 많이 나온다. 강제 종료로 부모가 죽고 남은 전용 브라우저는 다음 실행이 처음 띄울 때 끈다."
             }
            ]
           },
@@ -21049,7 +21117,7 @@ window.SystemData = {
          ]
         }
        ],
-       "count": 59
+       "count": 62
       }
      ]
     },
@@ -23545,7 +23613,7 @@ window.SystemData = {
           "blocks": [
            {
             "t": "p",
-            "text": "띄운 화면은 `tools/capture/capture.mjs`의 쪽 단위 검사(`auditPage`)가 샘플 사이트의 밝음 1200·700·390px에서 잰다. 관문 열하나(밀도 속성과 섬, 상표와 쪽 제목, 시작선 수, 절 안 시작선, 같은 관계의 다른 단계, 행 높이, 제목 순서, 390px 수렴, 없는 클래스, 제목 아래 < 제목 위, 열 폭 불균형)에 걸리면 캡처가 실패하고 종료 코드가 1이다. 부품 미리보기는 밝음 1200·390px에서 「절 안 시작선」·「열 폭 불균형」(실패)과 「시작선 수」·표 판정 넷(경고)만 잰다. 리듬 밖 값·끝선 수 같은 나머지 열셋 판정은 경고로만 남는다. 좁은 폭 검사(`auditNarrow`)는 부품 미리보기와 샘플 사이트의 밝음 모든 폭에서 칸 넘침(입력 값이 칸보다 길거나 칸 안 단추와 겹침, 조작 요소가 칸·화면 밖으로 나감)·누름 높이(600px 미만 44px)·390px 수렴(미리보기의 표·목록 행 44px)을 재고, 걸리면 캡처가 실패한다."
+            "text": "띄운 화면은 `tools/capture/capture.mjs`의 쪽 단위 검사(`auditPage`)가 샘플 사이트의 밝음 1200·700·390px에서 잰다. 관문 열하나(밀도 속성과 섬, 상표와 쪽 제목, 시작선 수, 절 안 시작선, 같은 관계의 다른 단계, 행 높이, 제목 순서, 390px 수렴, 없는 클래스, 제목 아래 < 제목 위, 열 폭 불균형)에 걸리면 캡처가 실패하고 종료 코드가 1이다. 부품 미리보기는 밝음 1200·390px에서 「절 안 시작선」·「열 폭 불균형」(실패)과 「시작선 수」·표 판정 넷·그림 틀 빈칸(경고)만 잰다. 리듬 밖 값·끝선 수·제목 되풀이·바닥글 위치·그림 틀 빈칸 같은 나머지 열여섯 판정은 경고로만 남는다. 좁은 폭 검사(`auditNarrow`)는 부품 미리보기와 샘플 사이트의 밝음 모든 폭에서 칸 넘침(입력 값이 칸보다 길거나 칸 안 단추와 겹침, 조작 요소가 칸·화면 밖으로 나감)·누름 높이(600px 미만 44px)·390px 수렴(미리보기의 표·목록 행 44px)을 재고, 걸리면 캡처가 실패한다."
            }
           ]
          }
@@ -24129,7 +24197,7 @@ window.SystemData = {
           "blocks": [
            {
             "t": "p",
-            "text": "**끝선은 둘까지다.** 끝선은 글 끝선(`measure`)과 쪽 끝선뿐이다. 읽는 글·쪽 머리 설명은 글 끝선에서, 표·격자·도구 줄·폼은 쪽 끝선(놓인 칸 끝)에서 멈춘다. 표에서 남는 폭을 가질 열은 하나다: 숫자·날짜·상태(배지 하나)·꺾지 않는 칸은 내용 폭(`width: 1%`)이고, 글 열이 둘 이상이면 하나의 열 머리에 `ui-table__primary`를 단다. 한 열이 절반 넘게 비는데 다른 열 글이 꺾이면 쪽 검사 「열 폭 불균형」이 실패다."
+            "text": "**끝선은 둘까지다.** 끝선은 글 끝선(`measure`)과 쪽 끝선뿐이다. 읽는 글·쪽 머리 설명은 글 끝선에서, 표·격자·도구 줄·폼은 쪽 끝선(놓인 칸 끝)에서 멈춘다. 한 열 폼처럼 좁은 내용만 있는 쪽은 칸을 억지로 채우지 않고 쪽 전체를 가운데 한 열(`.ui-page[data-width=\"narrow\"]`, 폭 `measure`)로 두어 좌우 여백을 같게 한다. 상자 안에서 한쪽만 비는 배치는 어느 경우에도 두지 않는다. 표에서 남는 폭을 가질 열은 하나다: 숫자·날짜·상태(배지 하나)·꺾지 않는 칸은 내용 폭(`width: 1%`)이고, 글 열이 둘 이상이면 하나의 열 머리에 `ui-table__primary`를 단다. 한 열이 절반 넘게 비는데 다른 열 글이 꺾이면 쪽 검사 「열 폭 불균형」이 실패다."
            }
           ]
          },
@@ -24945,9 +25013,9 @@ window.SystemData = {
      "line": "토큰",
      "earlier": [],
      "components": [
+      "Page",
       "Container",
       "Diagram",
-      "Page",
       "Blockquote",
       "EmptyState",
       "Example",
@@ -29144,7 +29212,7 @@ window.SystemData = {
         "blocks": [
          {
           "t": "p",
-          "text": "**폼 폭.** `FormLayout`은 쪽 틀 안이든 밖이든 놓인 칸의 폭을 그대로 쓴다. 글 끝선(`measure`)에서 멈추면 넓은 화면에서 폼 오른쪽만 빈다(아래 「한쪽 빈 상자」). 칸 하나하나의 폭은 필드가 정한다(`ui-field--short` 120 · `ui-field--medium` 240). 폼을 좁게 두려면 읽는 쪽(`read`)의 옆 칸에 도움말·요약을 둔다. 2026-12-07까지는 쪽 틀 안의 한 열 폼이 `measure`에서 멈췄다."
+          "text": "**폼 폭.** `FormLayout`은 쪽 틀 안이든 밖이든 놓인 칸의 폭을 그대로 쓴다. 글 끝선(`measure`)에서 왼쪽에 붙어 멈추면 넓은 화면에서 폼 오른쪽만 빈다(아래 「한쪽 빈 상자」). 칸 하나하나의 폭은 필드가 정한다(`ui-field--short` 120 · `ui-field--medium` 240). 폼을 좁게 두려면 읽는 쪽(`read`)의 옆 칸에 도움말·요약을 두거나, 쪽 전체를 가운데 한 열(`data-width=\"narrow\"`)로 둔다."
          }
         ]
        },
@@ -29152,7 +29220,31 @@ window.SystemData = {
         "blocks": [
          {
           "t": "p",
-          "text": "**가로 flex 안.** 쪽 틀은 `inline-size` 컨테이너라 안 내용으로 폭을 정하지 못한다. 그래서 `flex: 1 1 auto`로 남는 폭을 받는다. 제품이 짠 가로 flex 줄(사이드바 + 쪽)에 `ui-page`를 놓아도 0 폭이 되지 않는다. 세로 flex 줄(바닥글을 아래로 미는 `body`) 안에서는 쪽 틀이 남는 높이를 받아 바닥글이 화면 아래에 붙는다."
+          "text": "**가운데 한 열.** `.ui-page[data-width=\"narrow\"]`는 쪽 머리와 본문을 글 폭(`measure` 680) 한 열에 담고 쪽 안쪽 폭 가운데에 둔다. 한 열 폼·가입 흐름처럼 좁은 내용만 있는 쪽에 단다(커뮤니티 글쓰기, 랜딩 가입, `TemplateForm`). 칸을 억지로 채우지 않고 좌우 여백을 같게 해 1200·1440·2560px에서 균형이 같다. 쪽 제목은 상단 막대 상표와 다른 x에서 시작한다. 쪽 검사 「상표와 쪽 제목」은 이 쪽에서 상표 x 대신 한 열의 좌우 여백이 같은지(1px 안) 잰다. 옆 칸이 있는 읽는 쪽에는 달지 않는다. 쪽 폭이 `measure`보다 좁으면 한 열이 쪽 폭을 다 쓴다."
+         }
+        ]
+       },
+       {
+        "blocks": [
+         {
+          "t": "p",
+          "text": "**가로 flex 안.** 쪽 틀은 `inline-size` 컨테이너라 안 내용으로 폭을 정하지 못한다. 그래서 `flex: 1 1 auto`로 남는 폭을 받는다. 제품이 짠 가로 flex 줄(사이드바 + 쪽)에 `ui-page`를 놓아도 0 폭이 되지 않는다. 세로 flex 줄 안에서는 쪽 틀이 남는 높이를 받는다."
+         }
+        ]
+       },
+       {
+        "blocks": [
+         {
+          "t": "p",
+          "text": "**바닥글.** 쪽 틀(`ui-page`·`ui-page-shell`)을 `body`에 바로 둔 사이트는 `body`가 화면 높이(`min-height: 100dvh`)의 세로 flex 줄이 된다(`page.css`의 `body.ui-root:has(> .ui-page, > .ui-page-shell)`). 쪽 틀이 남는 높이를 받아, 빈 상태·오류처럼 내용이 짧은 쪽에서도 바닥글이 화면 아래에 붙는다. 제품 CSS가 `body`를 다시 세로 flex로 짤 필요가 없다. 쪽 검사 「바닥글 위치」가 쪽이 창보다 짧은데 바닥글 아래가 100px 넘게 비면 경고한다."
+         }
+        ]
+       },
+       {
+        "blocks": [
+         {
+          "t": "p",
+          "text": "**상태 화면.** 빈 상태·오류 화면도 쪽 머리(쪽 제목·설명·주 동작)는 정상 화면과 같게 두고, 목록·본문 자리에만 `EmptyState`를 넣는다(`patterns.md` 「빈·불러오는 중·오류 세 상태 고르기」). 쪽 제목을 「아직 글이 없습니다」 같은 상태 문장으로 바꾸거나 쪽 머리를 지우지 않는다. 쪽 검사 「제목 되풀이」가 잰다."
          }
         ]
        }
@@ -30144,7 +30236,10 @@ window.SystemData = {
      "한쪽 빈 상자",
      "감긴 마지막 줄",
      "표 가로 스크롤",
-     "열 머리 정렬선"
+     "열 머리 정렬선",
+     "제목 되풀이",
+     "바닥글 위치",
+     "그림 틀 빈칸"
     ]
    },
    "examples": {

@@ -254,6 +254,13 @@
     drawer.setAttribute("aria-labelledby", "site-menu-title");
     drawer.innerHTML = `<section class="ui-drawer ui-drawer--left"><div class="ui-drawer__head"><h2 class="ui-drawer__title" id="site-menu-title">Armatura</h2><button type="button" class="ui-drawer__close" data-ui-close aria-label="메뉴 닫기"><i class="ui-icon" data-icon="x"></i></button></div><div class="ui-drawer__body"><nav class="ui-sidebar" data-ui="sidebar" aria-label="전체 메뉴">${sectionItems()}${HAS_SIDE ? tree("m", SIDE_GROUPS) : ""}<div data-filter-room aria-hidden="true"></div></nav></div></section>`;
     document.body.appendChild(drawer);
+    /* 서랍은 막대가 접히는 폭(1023px 이하)에서만 쓴다. 연 채 창을 넓히면 구역 링크·왼쪽 탐색이 다시 보이므로 서랍을 닫는다.
+       서랍이 body 에 있어 앱 틀의 넓은 화면 숨김 규칙이 걸리지 않고, CSS 로 숨기기만 하면 열린 <dialog> 가 쪽을 계속 막는다 */
+    if (window.matchMedia) {
+      const wide = matchMedia("(min-width: 1024px)");
+      const shut = () => { if (!wide.matches || !drawer.open) return; if (window.Armatura && Armatura.drawer) Armatura.drawer.close(drawer); else drawer.close(); };
+      if (wide.addEventListener) wide.addEventListener("change", shut); else if (wide.addListener) wide.addListener(shut);
+    }
     const palette = document.createElement("dialog");
     palette.className = "ui-command-palette";
     palette.id = "docs-search";
