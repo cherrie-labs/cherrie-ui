@@ -16,15 +16,15 @@ python3 examples/sample-site/system/build.py
 | `principles.html` 원칙 | 저장소 README의 「내용 원칙」「조립 원칙」「사람이 짠 화면처럼」(위계와 강조·묶음과 배치·장식과 기호·내용·취향) 전문 | Heading, Section(구분선), Link, Text |
 | `getting-started.html` 시작하기 | `USING.md` 전부(먼저 읽을 것·절차 1~5단계·아티팩트에서·하지 말 것). 코드 블록마다 머리줄 복사. 글 속 `patterns.md`·`copy.md`와 부품 이름은 이 사이트의 쪽으로 잇는다 | Heading, Section, Markdown(Prose), CodeBlock, Table, Link |
 | `tokens.html` 토큰 | 기초 쪽 아홉으로 가는 카드(묶음별 개수, README 첫 문단). 토큰이 한 쪽이던 때의 주소(`#s-color`·`#s-size`·`#token-<이름>`)는 그 값이 옮겨 간 기초 쪽으로 보낸다 | Card(interactive), Grid |
-| `foundations-color.html` 색 | 쓰임별 표(밝음·어두움 값을 한 칸에, 대비가 가장 낮은 쌍), 원시 팔레트, README 「색 — 두 층」「상태 색」 | Table, CopyButton, Accordion |
-| `foundations-type.html` 글자 | 글꼴, 묶음별 글자 스타일, README 「글자」 | Table, CopyButton |
-| `foundations-space.html` 간격과 밀도 | 그릇 다섯 겹 그림, 밀도 역할 28개 표(간격·쪽과 띠 여백·상자와 행 안쪽·높이·글자·폭), 견본의 밀도를 바꿔 보는 상자, 샘플 사이트별 밀도, 섞는 규칙과 짝 둘, 행 높이(`Table`·`DataTable` 「밀도 세 단계」 예시), 좁은 폭 값, 원시 눈금, 검사기 셋의 판정, README 「간격」「밀도」 | SegmentedControl, PageHeader, Table, Card, Grid, DoDont, Example, Badge, CopyButton |
-| `foundations-radius.html` 모서리 | 상자 견본, 표, README 「모양」 | Grid, Table, CopyButton |
-| `foundations-shadow.html` 그림자 | 두 테마 판, 표, README 「면과 그림자」「사진」 | Table, CopyButton |
-| `foundations-motion.html` 움직임 | 길이·곡선·거리·비율·흐림 표마다 재생 단추와 「모두 재생」, README 「움직임」(부품별 열림·닫힘 표) | Button, Table, CopyButton |
-| `foundations-icons.html` 아이콘 | `vendor/phosphor`의 93개 격자. 이름 검색(결과 없음은 copy.md 「검색만 0개」), 굵기·크기 분할 선택, 이름 복사, 쓰는 부품 수(`dist/components.json`). 크기 토큰 표, README 「아이콘」 | TextField, SegmentedControl, Icon, CopyButton, EmptyState |
-| `foundations-layout.html` 레이아웃 | 폭 토큰과 시작선 하나·끝선 둘 그림, 쪽 틀 셋·겉 틀 셋·폭 속성 둘과 쓰는 샘플(`Page` README 「쪽 틀과 겉 틀」과 예시 셋), 쪽 머리 값, 절 리듬과 제목 순서, 읽는 쪽 1440px 좌표 세 경우, 띠 값, 표와 폼의 폭, 격자와 폭 기준(Grid·Container), 쪽 여백 그림, 크기, 겹침 순서, README 「배치」「정렬」「덜 그리기 — 업무용 대시보드」 | Table, Example, Grid, Card, CodeBlock, DoDont |
-| `foundations-accessibility.html` 접근성 | `check_contrast.py`의 검사 넷 전부: 대비 쌍(프리셋별, 요약 통계, 전체·3:1·프리셋이 바꾼 쌍·미달 거르기, 글자·선 색 묶음별 소제목, 두 테마 견본), 상태 짝, 키·위험 색상각, 프리셋 고정 토큰. 포커스 링(견본 칸으로 포커스 옮기기, `00-base.css` 규칙), 움직임 줄이기(`zz-reduced-motion.css` 전부), README 「접근성」「상태 표시」 | Stat, SegmentedControl, Table, CodeBlock, Button, TextField, Checkbox |
+| `foundations-color.html` 색 | 쓰임별 표(밝음·어두움 값을 한 칸에, 대비가 가장 낮은 쌍), 원시 팔레트. 쓰임별 표 뒤에 README 「색 — 두 층」「상태 색」의 그 묶음 규칙(600px 미만 본문 폭에서 접힘) | Table, CopyButton, Accordion |
+| `foundations-type.html` 글자 | 글꼴, 묶음별 글자 스타일(그 묶음 규칙과 함께), 좁은 화면의 글자, 줄 길이와 줄바꿈, CSS 변수와 클래스 | Table, CopyButton |
+| `foundations-space.html` 간격과 밀도 | 그릇 다섯 겹 그림, 밀도 역할 28개 표(간격·쪽과 띠 여백·상자와 행 안쪽·높이·글자·폭), 견본의 밀도를 바꿔 보는 상자, 샘플 사이트별 밀도, 섞는 규칙과 짝 둘, 행 높이(`Table`·`DataTable` 「밀도 세 단계」 예시), 좁은 폭 값, 검사기 셋의 판정. 원시 눈금은 역할 표 바로 뒤. README 「간격」「밀도」 문장은 그 규칙을 보이는 절 안에 | SegmentedControl, PageHeader, Table, Card, Grid, DoDont, Example, Badge, CopyButton |
+| `foundations-radius.html` 모서리 | 상자 견본, 표, 역할별 모양, 한 줄의 높이(README 「모양」) | Grid, Table, CopyButton |
+| `foundations-shadow.html` 그림자 | 두 테마 판, 표, 사진(README 「면과 그림자」「사진」) | Table, CopyButton |
+| `foundations-motion.html` 움직임 | 길이·곡선·거리·비율·흐림 표마다 재생 단추와 「모두 재생」, 부품별 열림과 닫힘, 움직임을 거는 법(README 「움직임」) | Button, Table, CopyButton |
+| `foundations-icons.html` 아이콘 | `vendor/phosphor`의 93개 격자. 이름 검색(결과 없음은 copy.md 「검색만 0개」), 굵기·크기 분할 선택, 이름 복사, 쓰는 부품 수(`dist/components.json`). 크기 토큰 표, 마크업과 쓰는 법(README 「아이콘」) | TextField, SegmentedControl, Icon, CopyButton, EmptyState |
+| `foundations-layout.html` 레이아웃 | 폭 토큰과 시작선 하나·끝선 둘 그림, 쪽 틀 셋·겉 틀 셋·폭 속성 둘과 쓰는 샘플(`Page` README 「쪽 틀과 겉 틀」과 예시 셋), 쪽 머리 값, 절 리듬과 제목 순서, 읽는 쪽 1440px 좌표 세 경우, 띠 값, 표와 폼의 폭, 격자와 폭 기준(Grid·Container), 쪽 여백 그림, 줄 맞추기, 업무 화면에서 덜 그리기, 크기, 겹침 순서(README 「배치」「정렬」「덜 그리기」는 그 규칙을 보이는 절 안에) | Table, Example, Grid, Card, CodeBlock, DoDont |
+| `foundations-accessibility.html` 접근성 | `check_contrast.py`의 검사 넷 전부: 대비 쌍(프리셋별, 요약 통계, 전체·3:1·프리셋이 바꾼 쌍·미달 거르기, 글자·선 색 묶음별 소제목, 두 테마 견본), 상태 짝, 키·위험 색상각, 프리셋 고정 토큰. 포커스 링(견본 칸으로 포커스 옮기기, `00-base.css` 규칙), 조작 요소의 상태 표시, 움직임 줄이기(`zz-reduced-motion.css` 전부), 마크업과 누름 범위(README 「접근성」「상태 표시」) | Stat, SegmentedControl, Table, CodeBlock, Button, TextField, Checkbox |
 | `components.html` 컴포넌트 | 분류별 썸네일 카드 격자(화면 견본은 템플릿 쪽에 따로 싣는다, 1200px에서 세 줄). 썸네일은 지금 보이는 테마의 판, 이름, README 첫 문단, 샘플에서 쓴 곳 수. 이름·설명 거르기, 분류 칩, 「샘플에서 아직 쓰지 않은 것만」, 결과 없음 상태 | TextField, Tag(필터 칩), Section, Grid, Card(compact), AspectRatio, EmptyState |
 | `component.html?name=<이름>` 상세 | 모든 부품이 같은 차례의 표준 절을 쓴다(아래 「컴포넌트 상세의 표준 절」). 원천이 없는 절은 그리지 않는다 | Breadcrumb, Heading, Tag, Example, DoDont, Table, Kbd, CodeBlock, CopyButton, List, Card, AspectRatio, Accordion, EmptyState, Grid, Icon |
 | `templates.html` 템플릿 | 화면 견본(`Template*`, 미리보기 1행 `group="Templates"`) 카드 격자. 분류 탭(전체 + 견본이 있는 분류, 고른 탭은 주소의 `?category=`), 카드마다 미리 찍은 큰 썸네일(1200px 화면에서 글자가 있는 576×360 창, 880×550, 늦게 불러오지 않는다)·이름(h2, 상세로, 폴더 이름에서 「Template」을 뗀 것)·README 첫 문장·분류·밀도·「README」·「크게 열기」(쪽을 옮기지 않고 거의 화면 전체의 대화상자로 `preview.html`을 연다. 아래 「템플릿 크게 보기」). 1440px 세 줄, 1200·700px 두 줄, 390px 한 줄. 덜 찬 마지막 줄은 가운데로 민다. 주소로 고른 탭이 넘치는 탭 목록 밖이면 목록만 넘겨 보이게 한다. 분류는 README 둘째 줄의 `<!-- template: category=<값> -->` 주석, 밀도는 미리보기 `<html>`의 `data-density`(없으면 보통)에서 읽는다. 공용 목록 파일이 없어 `Template*` 폴더를 더하고 `build.py`를 다시 돌리면 쪽에 나타난다 | Tabs, Badge(개수), Grid, Card, AspectRatio, Button, EmptyState, Dialog(`ui-dialog--full`), SegmentedControl |
@@ -100,7 +100,7 @@ python3 examples/sample-site/system/build.py
 
 ### 컴포넌트 상세의 표준 절
 
-`component_doc.py`가 README 절 이름을 아래 표준 절로 잇는다(`SECTION_MAP`). 잇지 못한 절은 「더 읽기」에 README 이름 그대로 남는다. 화면은 `assets/component-page.js`가 그린다.
+`component_doc.py`가 README 절 이름을 아래 표준 절로 잇는다(`SECTION_MAP`). 잇지 못한 절은 「변형과 상태」 바로 뒤에 README 이름 그대로 절 하나씩(`#s-readme-<번호>`) 선다. 쪽 끝에 몰지 않는다. 화면은 `assets/component-page.js`가 그린다.
 
 | 차례 | 절 | 원천 |
 | --- | --- | --- |
@@ -108,7 +108,9 @@ python3 examples/sample-site/system/build.py
 | 2 | 언제 쓰나 | 「언제 쓰나」 절. README가 `### 쓰지 않을 때` 소제목으로 가른 부품만 「쓸 때」「쓰지 않을 때」 두 묶음으로 보인다. 소제목이 없는 절(표·문단 하나)은 차례 그대로다. 글을 읽어 짐작하지 않는다. 다른 부품 이름은 그 상세로 잇는다 |
 | 3 | 구성 요소(템플릿은 「구성」) | 부분 표(`component_doc.py`의 `anatomy_table`). README에 부분 클래스를 행 머리에 둔 표(머리 「클래스·요소·부분 \| 뜻·하는 일·역할·설명·내용」)가 있으면 그 표에서 첫 칸이 클래스 이름만인 행을 그대로 옮긴다(클래스마다 `CopyButton`, 복사 값은 태그를 뗀 이름). 속성 선택자가 든 상태 행(`tbody[aria-busy="true"]`)과 첫 칸에 쓰는 법이 붙은 행은 뺀다. `ui-table__truncate` 같은 도우미 클래스는 BEM 부분이라 남긴다. 그런 표가 없으면 「마크업」 html 코드의 자기 부분 클래스(나온 차례, 감싼 부분 수만큼 들여 씀)와 태그, 그 뒤에 코드에 없지만 README 「부분:」 목록에 있거나 README가 이름·역할을 준 부분(요소 칸 —). 이름 칸은 README가 「이름(`__부분`)」(괄호 안이 그 부분 코드 하나일 때)이나 「이름은 `__부분`」 꼴로 부른 낱말. 「README 문장」 칸은 그 부분이 주어인 문장(「`__foot`은 …」)이나 정의하는 문장(「날짜 구분은 `ui-chat__day`」), 없으면 이 부품의 부분 가운데 그 부분 하나만 부르는 문장에 「언급」 표시. 문장은 README 문단과 글머리표 항목에서만 찾는다(표 칸·번호 목록의 조각은 역할이 아니다). 줄인 이름(`__avatar`)은 자기 부분 가운데 그 접미사가 하나뿐이고 부품 블록이 하나이거나 그 부분이 주된 블록(코드에 먼저 나온 블록)의 것일 때만 센다. 이름이나 문장이 있는 부분이 둘 미만이거나 빈 행이 절반을 넘으면 표 없이 메모만 둔다. 표 아래 「구성 메모」는 「마크업」·「클래스」 항목 가운데 `__부분` 이름이 든 것과 「쓰는 컴포넌트」. 표가 있으면 「부분:」 목록 항목과 표에 든 문장을 문장 단위로 뺀다(뺀 문장의 부분 이름은 이름표 줄에 남는다) |
 | 4 | 변형과 상태 | 「마크업」 항목 가운데 `--변형`·`aria-`·`disabled`·「변형」「상태」가 든 것, `preview.html`의 예시 묶음(`data-example`)마다 `Example` 하나(`?example=<이름>`). 30줄 이하인 코드는 처음부터 펼쳐져 있고(`data-code="open"`, 더 긴 코드는 「코드」 단추로 연다), 무대와 코드 사이 한 줄 설명(`__note`)에 묶음의 설명과 「이 모양을 만드는 클래스·속성」(그 부품의 API 표에 든 클래스·속성 가운데 코드에 쓰인 것)을 적는다. 처음 넷만 바로 보이고, 여섯 개 이상이면 나머지는 접힌 `Accordion` 안에 둔다(iframe 수와 Tab 횟수를 줄인다) 예시 틀 막대의 제목 뒤에 「놀이터에서 열기」(`playground.html?component=<부품>&example=<묶음 이름>`)가 있다. 템플릿 상세는 쪽 머리 메타 줄에 같은 링크(`?template=<이름>`)를 둔다 |
-| 5 | 해야 할 것과 하지 말 것 | 같은 이름의 절. `DoDont` 두 칸. 칸마다 README 절 끝의 `html` 코드 블록을 그림 칸(`__example`)에 그린다 |
+| 4-1 | README 절 이름 그대로 | 위에 잇지 못한 부품만의 절(Chart 「색」, AppShell 「머리 막대」 …). 절 하나에 h2 하나 |
+| 4-2 | 행동과 움직임 | 「행동」 가운데 키·접근성 문장(6번 절로 간다)을 뺀 나머지와 「움직임」. 한쪽만 있으면 절 이름이 「행동」이나 「움직임」이고, 「움직임」이 「없다.」 한 문장뿐이면(문단이든 항목 하나짜리 목록이든) 그리지 않는다 |
+| 5 | 해야 할 것과 하지 말 것 | 같은 이름의 절. `DoDont` 두 칸. 칸마다 README 절 끝의 `html` 코드 블록을 그림 칸(`__example`)에 그린다. 목록·첫 그림 밖 글(문단, 둘째 예시 코드)은 두 칸 아래에 둔다. 목록 없이 문단만 있는 README(`List`·`TreeList` …)는 「해야 할 것」「하지 말 것」 두 절에 문단으로 둔다 |
 | 6 | 접근성과 키보드 | 「행동」·「접근성」 문장 가운데 키 이름(Tab·Enter·Space·Esc·방향키·Home·End·Shift+↑ 등)이 든 조각으로 만든 `Kbd` 표. 「키보드:」 문장은 쉼표마다 한 행이다. 좁은 폭 절은 이름 있는 키(Esc·Enter 등)가 든 문장만 쓰고 「캡처에서 볼 것」 메모는 뺀다. 앞뒤가 띄어 쓰인 「→」(「15px → 17px」)는 흐름 표시로 보고, 「화살표」는 같은 조각에 키·방향·누르기·옮기기가 있을 때만 키로 센다. 「행동」의 접근성 항목(aria·포커스·낭독 등). 그 아래 「색 대비」 표: 이 부품 몫 CSS 규칙이 읽는 색 토큰(`component_doc.py`의 `rule_tokens`. 주어 클래스가 다른 부품 블록인 규칙은 그 부품 몫이라 tooltip.css 의 `.ui-kbd`는 Kbd 표에 든다)끼리의 조합 가운데 `check_contrast.py`의 `pairs()`에 있는 것. 두 색이 실제로 한 자리에서 겹치는지는 보지 않는다. 바탕 짝이 부품 규칙에 하나도 없는 글자·선 토큰은 쪽 바탕(`bg`·`surface`) 위에서 잰 행(「쪽 바탕」)이다. 값은 `build.py`가 같은 계산식으로 기본 프리셋 두 테마에서 잰 것, 기준과 WCAG 항목(4.5:1 → 1.4.3, 3:1 → 1.4.11). 테마 칸 이름은 열 머리에만 있고(쌓인 표에서는 칸 위 `data-label`), 칸 안 묶음은 줄바꿈되어 표가 본문 폭(1200px에서 606px)을 넘지 않는다. 수치는 고정 폭(7ch)이라 배지 시작선이 행마다 같다. 16쌍을 넘으면 접힌 `Accordion`이다. 표가 없는 컴포넌트는 까닭(자기 CSS 파일 없음 · 색 토큰 없음 · 읽는 색 토큰이 짝에 없음)을 한 줄로 적는다 |
 | 7 | 휴대폰 모양 | 폭 390으로 연 `Example`, 「좁은 폭」·「좁은 폭·손가락 화면」·「좁은 폭과 넘침」·「반응형」 |
 | 8 | 코드 | 「마크업」의 코드 블록(`CodeBlock`, 복사), 나머지 문장, 「소비자가 주는 것」 |
@@ -116,13 +118,14 @@ python3 examples/sample-site/system/build.py
 | 10 | 관련 부품 | README 글(코드 블록 밖)에 나오는 다른 부품 이름, 처음 나온 차례. 썸네일 카드 |
 | 11 | 샘플에서 쓴 곳 | `usage.py`. 600px 미만에서는 접힌 `Accordion`으로 시작한다 |
 | 12 | 변경 기록 | `CHANGELOG.md`의 표 행·목록 항목 가운데 부품 이름(`` `이름` ``·`**이름:**`)이나 자기 블록 클래스가 나오는 것. 날짜·절 이름과 「제품이 할 일」 칸을 함께 보인다 |
-| 13 | 더 읽기 | 위에 잇지 못한 README 절(「움직임」, 「행동」의 나머지, 부품만의 절) |
+
+옛 주소 `#s-more`(쪽 끝 「더 읽기」)는 그 글이 옮겨 간 첫 절(`#s-readme-1` 또는 `#s-behavior`)로 바뀐다.
 
 ## 데이터
 
 `build.py`와 `usage.py`(표준 라이브러리만)가 만든다.
 
-- 안내 쪽(`guides.py`): `USING.md`·`patterns.md`·`copy.md`·`CHANGELOG.md`·`CONTRIBUTING.md`를 블록 목록(제목·문단·목록·표·코드·인용)으로 바꿔 `data.js`의 `guides`에 둔다. 화면은 `assets/doc.js`가 Prose·CodeBlock·Table(쌓기)·DoDont로 그린다. 기초 쪽 글은 README 「시각 원칙」의 절과 「접근성」「아이콘」이다. 아이콘은 `vendor/phosphor/`의 파일과 `build_dist.py`의 부품별 아이콘 색인이다.
+- 안내 쪽(`guides.py`): `USING.md`·`patterns.md`·`copy.md`·`CHANGELOG.md`·`CONTRIBUTING.md`를 블록 목록(제목·문단·목록·표·코드·인용)으로 바꿔 `data.js`의 `guides`에 둔다. 화면은 `assets/doc.js`가 Prose·CodeBlock·Table(쌓기)·DoDont로 그린다. 기초 쪽 글은 README 「시각 원칙」의 절과 「접근성」「아이콘」이다. 쪽 끝에 절째 붙이지 않는다. `guides.py`의 `FOUNDATION_FLOW`가 README 절을 낱개(문단·표·목록 항목)로 쪼개, 낱개마다 쪽 머리 설명(`lead`), 어느 절의 시각화 앞(`s-id^`)·뒤(`s-id`), 또는 뺌(`None`, 쪽의 토큰 표·견본이 같은 값을 보일 때)을 정한다. README에 낱개가 늘거나 첫 글자가 바뀌어 짝이 맞지 않으면 빌드가 멈춘다. README 글만으로 된 절(글자 「좁은 화면의 글자」, 레이아웃 「줄 맞추기」 …)의 제목도 여기서 정한다. 쪽 머리 메타 줄에 「README.md 원문」 링크와 옮긴 절 이름이 있다. 옛 주소 `#<접두>-rule-<번호>`(쪽 끝 README 절)는 그 글이 처음 놓인 절로 바뀐다(`moved`). 글 대부분이 다른 절에 놓이면 `FOUNDATION_FLOW`의 `moved`에 직접 적는다(`#a-rule-1` → `#s-feedback`). 아이콘은 `vendor/phosphor/`의 파일과 `build_dist.py`의 부품별 아이콘 색인이다.
 - 원칙: 저장소 `README.md`의 `## 내용 원칙`·`## 조립 원칙`·`## 사람이 짠 화면처럼` 절. 한 줄 전체가 `**굵게**`인 줄을 묶음 제목으로, `- `로 시작하는 줄을 규칙으로 읽는다.
 - 색: `tokens.json`의 `color.tokens`. 별칭은 `scripts/tokens_lib.py`의 `resolve`로 끝까지 따라간다. 대비는 `scripts/check_contrast.py`의 `pairs()`가 정한 쌍을 같은 계산식으로 잰다. 표에는 가장 낮은 값을 보인다. 바탕 토큰에는 그 위 `text*` 글자의 값을 보이고, 검사 쌍에 없는 토큰은 「검사 안 함」이다.
 - 컴포넌트: `components/<이름>/preview.html` 첫 줄의 `group`·`height`, 같은 폴더 `README.md` 첫 문단. 분류 이름과 순서는 `scripts/build_catalog.py`를 쓴다.
@@ -184,7 +187,7 @@ README의 「해야 할 것」「하지 말 것」 절 끝에 `html` 코드 블�
 | `component.html?name=Table#s-anatomy` | README 「클래스 \| 뜻」 표에서 옮긴 구성 요소 표 |
 | `component.html?name=Button#s-a11y` | 색 대비 18쌍(글자 4.5:1, 선 3:1), 접힌 `Accordion` 안 |
 | `component.html?name=Dialog#s-api` | 클래스·속성·이벤트·명령형·토큰 의존 표 |
-| `component.html?name=Typography#s-more` | 더 읽기. 표준 절에 잇지 못한 README 절 |
+| `component.html?name=Chart#s-readme-1` | 표준 절에 잇지 못한 README 절. 「변형과 상태」 뒤에 README 이름 그대로 |
 | `component.html?name=Toolbar` | 상세. 샘플에서 쓰지 않은 컴포넌트 |
 | `component.html?name=Icon` | 첫 컴포넌트. 이전은 「전체 목록」이고 왼쪽 탐색의 「기본 요소」 묶음이 펼쳐져 있다 |
 | `templates.html?category=state` | 템플릿 분류 거르기(상태 화면 2) |

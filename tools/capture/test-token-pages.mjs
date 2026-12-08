@@ -16,7 +16,8 @@
 //   7. 390px: 색 쪽이 가로로 넘치지 않고, 역할 표의 모든 행이 두 줄 목록 행(견본·이름 / 두 테마 값·쓰임)으로 접힌다. 펼침 단추의 누름 범위가 44×44px 이상이다.
 //      쪽 길이는 회귀 상한(H390_CEIL) 이하인지 잰다. 완료 기준(#32 전 34,534px의 1/3, 11,511px)과의 차이는 결과 줄에 적는다.
 //      길이는 웹 글꼴(Pretendard·IBM Plex Mono)을 막은 조건(open()이 바깥 요청을 끊는다, 대체 글꼴 Apple SD Gothic Neo)에서 잰다. 기준값 34,534px도 같은 조건이다
-//   8. 600px 미만 감싸개 폭에서 README 두 절(「색 — 두 층」·「상태 색」)이 Accordion 으로 접힌다. 1440·1200·700·1000px 에서는 접지 않는다.
+//   8. 600px 미만 감싸개 폭에서 역할 표 뒤에 둔 README 규칙 글(절마다 하나)이 Accordion 으로 접힌다. 1440·1200·700·1000px 에서는 접지 않는다.
+//      옛 주소 #c-rule-0·#c-rule-1(쪽 끝 README 두 절)은 그 글이 옮겨 간 「바탕」·「상태」 절로 간다.
 //      기준이 본문 폭이라 사이드가 보이는 900px 화면(본문 596px)에서도 접힌다.
 //      절 제목(h2) 순서는 넓은 폭과 같고 제목은 접힌 덩어리 위에 보인다. 머리 단추는 44px 이상이고 Tab 으로 닿아 포커스 링이 보이며 Enter·Space 로 열고 닫힌다.
 //      머리 글자의 개수는 접힌 내용 안의 카드·목록 항목(겹친 목록 포함)·표 수와 같다. 접힌 Accordion 아래 테두리는 다음 절 구분선과 한 줄로 겹친다.
@@ -50,6 +51,8 @@ const SLACK = 48;
 const H390_BEFORE = 34534;
 const H390_GOAL = Math.floor(H390_BEFORE / 3);
 const H390_CEIL = 11990;
+// 390px 에서 접히는 절: README 규칙 글이 표 뒤에 붙은 역할 절(쪽 차례). guides.py FOUNDATION_FLOW["color"] 의 자리와 같다
+const FOLDED = ['s-surface', 's-text', 's-border', 's-accent', 's-control', 's-key', 's-status', 's-data'];
 
 const browser = await launchBrowser();
 async function open(name, width, hash = '') {
@@ -255,18 +258,19 @@ try {
     const sec = acc.parentElement, h2 = sec.querySelector(':scope > .ui-section__header h2'), sum = acc.querySelector('summary').getBoundingClientRect();
     return { id: h2.id, open: acc.querySelector('details').open, titleAbove: h2.getBoundingClientRect().bottom <= sum.top, h: Math.round(sum.height), w: Math.round(sum.width),
       rest: [...sec.children].filter(el => el !== acc && !el.matches('.ui-section__header')).length, label: acc.querySelector('summary').textContent.trim(),
-      count: { 카드: acc.querySelectorAll('article.ui-card').length, 항목: acc.querySelectorAll('.ui-prose li').length, 표: acc.querySelectorAll('table').length },
+      count: { 카드: acc.querySelectorAll('article.ui-card').length, 문단: acc.querySelectorAll('.ui-prose > p').length, 항목: acc.querySelectorAll('.ui-prose li').length, 표: acc.querySelectorAll('table').length },
       // 다음이 구분선으로 시작하는 절이나 이전·다음 쪽 줄이면 Accordion 아래 테두리(아래 끝 1px)가 다음 절 구분선(위 끝 1px)과 같은 줄이다
       seam: sec.nextElementSibling && sec.nextElementSibling.matches('.ui-section--divided, .app-pager') ? Math.round(acc.getBoundingClientRect().bottom - sec.nextElementSibling.getBoundingClientRect().top) : null };
   }));
-  assert.deepEqual(fold.map(f => f.id), ['c-rule-0', 'c-rule-1'], `390 접힌 절: ${JSON.stringify(fold)}`);
+  assert.deepEqual(fold.map(f => f.id), FOLDED, `390 접힌 절: ${JSON.stringify(fold)}`);
   for (const f of fold) {
     assert.equal(f.open, false, `390 ${f.id} 가 처음부터 펼쳐져 있다`);
     assert(f.titleAbove, `390 ${f.id} 제목이 접힌 덩어리 위에 없다`);
     assert(f.h >= 44 && f.w >= 44, `390 ${f.id} 머리 단추 누름 범위 ${f.w}×${f.h}`);
-    assert.equal(f.rest, 0, `390 ${f.id} 절 머리 밖 덩어리가 접히지 않고 남았다`);
+    // 역할 절은 표 뒤의 규칙 글만 접는다(역할 표는 그대로 보인다)
+    assert(f.rest >= 1 && /^README\.md 규칙 — /.test(f.label), `390 ${f.id} 역할 표가 접혔거나 규칙 글 접힘 머리가 다르다: ${f.label}`);
     assert.match(f.label, /— .+ \d+/, `390 ${f.id} 머리 글자에 든 것의 개수가 없다: ${f.label}`);
-    const said = Object.fromEntries([...f.label.matchAll(/(카드|항목|표) (\d+)/g)].map(m => [m[1], +m[2]]));
+    const said = Object.fromEntries([...f.label.matchAll(/(카드|문단|항목|표) (\d+)/g)].map(m => [m[1], +m[2]]));
     const seen = Object.fromEntries(Object.entries(f.count).filter(([, k]) => k));
     assert.deepEqual(said, seen, `390 ${f.id} 머리 글자의 개수가 보이는 것과 다르다: ${f.label}`);
     if (f.seam !== null) assert.equal(f.seam, 1, `390 ${f.id} 접힌 Accordion 아래 테두리와 다음 절 구분선이 한 줄로 겹치지 않는다(차이 ${f.seam}px)`);
@@ -291,7 +295,7 @@ try {
   }, id);
   const landed = v => v.open && v.top >= v.bar && Math.abs(v.top - v.want) <= 2;
   // 쪽 안 hashchange: 첫 화면 밖에 있는 접힌 두 절의 제목으로 간다. Chrome 은 주소 이동 때 details 를 먼저 열기도 한다
-  for (const id of ['c-rule-1', 'c-rule-0']) {
+  for (const id of ['s-data', 's-key']) {
     await page.evaluate(() => { document.querySelectorAll('#view [data-fold] details').forEach(d => { d.open = false; }); window.scrollTo(0, 0); });
     await page.waitForTimeout(300);
     assert(await page.evaluate(id => document.getElementById(id).getBoundingClientRect().top > innerHeight, id), `390 #${id} 가 처음부터 화면 안에 있어 굴림을 잴 수 없다`);
@@ -309,17 +313,16 @@ try {
     await page.waitForTimeout(700);
     return inView(id);
   };
-  let v = await tocGo('c-rule-1');
-  assert(landed(v), `390 목차로 간 #c-rule-1 이 펼쳐지지 않았거나 위 막대 아래로 오지 않았다: ${JSON.stringify(v)}`);
+  let v = await tocGo('s-status');
+  assert(landed(v), `390 목차로 간 #s-status 의 규칙 글이 펼쳐지지 않았거나 위 막대 아래로 오지 않았다: ${JSON.stringify(v)}`);
   // 펼친 절을 다시 접은 뒤 같은 목차 링크를 누르면(주소가 같아 hashchange 가 없다) 다시 펼쳐진다
-  await page.evaluate(() => { document.querySelector('#c-rule-1').closest('section').querySelector('[data-fold] details').open = false; });
+  await page.evaluate(() => { document.querySelector('#s-status').closest('section').querySelector('[data-fold] details').open = false; });
   await page.waitForTimeout(300);
-  v = await tocGo('c-rule-1');
-  assert(landed(v), `390 접은 뒤 같은 목차 링크로 간 #c-rule-1 이 다시 펼쳐지지 않았다: ${JSON.stringify(v)}`);
-  // 「색 — 두 층」으로 가면 그 절이 펼쳐져 쪽이 길어지므로 목차의 현재 항목도 그 절이다
-  v = await tocGo('c-rule-0');
-  assert(landed(v), `390 목차로 간 #c-rule-0 이 펼쳐지지 않았거나 위 막대 아래로 오지 않았다: ${JSON.stringify(v)}`);
-  assert.equal(await page.evaluate(() => document.querySelector('#page-toc [aria-current]')?.getAttribute('href')), '#c-rule-0', '390 목차로 간 #c-rule-0 에서 목차의 현재 항목이 다르다');
+  v = await tocGo('s-status');
+  assert(landed(v), `390 접은 뒤 같은 목차 링크로 간 #s-status 가 다시 펼쳐지지 않았다: ${JSON.stringify(v)}`);
+  v = await tocGo('s-surface');
+  assert(landed(v), `390 목차로 간 #s-surface 가 펼쳐지지 않았거나 위 막대 아래로 오지 않았다: ${JSON.stringify(v)}`);
+  assert.equal(await page.evaluate(() => document.querySelector('#page-toc [aria-current]')?.getAttribute('href')), '#s-surface', '390 목차로 간 #s-surface 에서 목차의 현재 항목이 다르다');
   // 쪽 안 ⌘K: 역할 토큰 행은 접지 않으므로 그대로 펼쳐진다. 390px 에서는 머리 막대의 검색 단추 대신 단축키로 연다
   await page.keyboard.press('ControlOrMeta+k');
   await page.waitForSelector('#docs-search .ui-command-palette__input', { state: 'visible' });
@@ -333,14 +336,16 @@ try {
   await page.setViewportSize({ width: 1440, height: 900 }); await page.waitForTimeout(200);
   assert.equal(await page.evaluate(() => document.querySelectorAll('#view [data-fold]').length), 0, '1440 으로 넓혔는데 접힘이 남았다');
   await page.setViewportSize({ width: 390, height: 900 }); await page.waitForTimeout(200);
-  assert.equal(await page.evaluate(() => document.querySelectorAll('#view [data-fold]').length), 2, '390 으로 좁혔는데 다시 접히지 않았다');
+  assert.equal(await page.evaluate(() => document.querySelectorAll('#view [data-fold]').length), FOLDED.length, '390 으로 좁혔는데 다시 접히지 않았다');
   const audit = await page.evaluate(auditPage, options);
   assert.deepEqual(audit.warnings.map(w => `${w.category}: ${w.message}`), [], '390 색 쪽 auditPage 경고');
   await page.done(); checks++;
-  // 처음 열 때 주소가 접힌 절의 제목을 가리키면 펼쳐진 채 위 막대 아래로 간다
-  for (const id of ['c-rule-1', 'c-rule-0']) {
-    page = await open('color', 390, `#${id}`);
+  // 처음 열 때 주소가 접힌 절의 제목이나 그 안을 가리키면 펼쳐진 채 위 막대 아래로 간다
+  // 옛 주소 #c-rule-1·#c-rule-0 은 주소가 새 절(#s-status·#s-surface)로 바뀌고 그 절의 규칙 글이 펼쳐진다
+  for (const [hash, id] of [['c-rule-1', 's-status'], ['c-rule-0', 's-surface']]) {
+    page = await open('color', 390, `#${hash}`);
     await page.waitForTimeout(400);
+    assert.equal(await page.evaluate(() => location.hash), `#${id}`, `390 #${hash} 가 #${id} 로 옮겨지지 않았다`);
     const r = await page.evaluate(id => {
       const el = document.getElementById(id), r = el.getBoundingClientRect(), bar = document.querySelector('.ui-top-nav').getBoundingClientRect().bottom;
       const want = parseFloat(getComputedStyle(document.scrollingElement).scrollPaddingTop) + (parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
@@ -352,9 +357,16 @@ try {
     assert(r.open && r.top >= r.bar && Math.abs(r.top - r.want) <= 2 && !r.shifted, `390 #${id} 로 처음 연 쪽의 접힌 절이 펼쳐지지 않았거나 위 막대 아래로 오지 않았다: ${JSON.stringify(r)}`);
     await page.done(); checks++;
   }
+  // 옛 주소의 새 자리는 그 README 절의 글 대부분이 놓인 절이다: 접근성 「상태 표시(조작 요소)」(#a-rule-1)는 상태 짝이 아니라 조작 요소의 상태 표시로 간다
+  for (const [kind, hash, id] of [['accessibility', 'a-rule-0', 's-markup'], ['accessibility', 'a-rule-1', 's-feedback']]) {
+    page = await open(kind, 1440, `#${hash}`);
+    await page.waitForTimeout(300);
+    assert.equal(await page.evaluate(() => location.hash), `#${id}`, `${kind} #${hash} 가 #${id} 로 옮겨지지 않았다`);
+    await page.done(); checks++;
+  }
   // 접힘 기준은 화면이 아니라 본문 폭(600 미만)이다: 왼쪽 탐색이 서랍으로 간 620px 화면(본문 588px)에서 접히고,
   // 왼쪽 탐색이 보이는 1024px 화면(본문 720px)에서는 접지 않는다
-  for (const [width, n, side] of [[620, 2, false], [1024, 0, true]]) {
+  for (const [width, n, side] of [[620, FOLDED.length, false], [1024, 0, true]]) {
     page = await open('color', width);
     const f = await page.evaluate(() => ({ n: document.querySelectorAll('#view [data-fold]').length, view: document.querySelector('#view').clientWidth, side: getComputedStyle(document.querySelector('.ui-page-shell__nav')).display !== 'none' }));
     assert.equal(f.n, n, `${width}px(본문 ${f.view}px) 접힌 절 수`);

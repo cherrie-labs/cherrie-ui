@@ -227,7 +227,7 @@ def readme_section(title, level):
     hashes = "#" * level
     m = re.search(rf"^{hashes} {re.escape(title)}\n(.*?)(?=^#{{1,{level}}} )", text, flags=re.S | re.M)
     if not m:
-        raise SystemExit(f"README.md 에 「{title}」 절({hashes})이 없다. guides.py 의 FOUNDATION_RULES 를 고친다.")
+        raise SystemExit(f"README.md 에 「{title}」 절({hashes})이 없다. guides.py 의 FOUNDATION_FLOW 를 고친다.")
     return blocks(m.group(1))
 
 
@@ -485,18 +485,290 @@ def contributing(groups):
 
 # ── 기초 ─────────────────────────────
 
-# 기초 쪽 → README.md 의 절(제목, 단계). 쪽의 「규칙」 절이 이 글을 그대로 보인다
-FOUNDATION_RULES = {
-    "color": [("색 — 두 층", 3), ("상태 색 — 색 하나에 뜻 하나", 3)],
-    "type": [("글자", 3)],
-    "space": [("간격 — 그릇이 정한다", 3), ("밀도 — 사이트 성격에 맞춘다", 3)],
-    "radius": [("모양 — 모양 하나에 뜻 하나", 3)],
-    "shadow": [("면과 그림자", 3), ("사진", 2)],
-    "motion": [("움직임", 3)],
-    "icons": [("아이콘", 2)],
-    "layout": [("배치", 3), ("정렬 — 선을 잇는다", 3), ("덜 그리기 — 업무용 대시보드", 3)],
-    "accessibility": [("접근성", 2), ("상태 표시(조작 요소)", 3)],
+# 기초 쪽마다 README.md 의 절을 낱개(문단·표·목록 항목)로 쪼개 쪽의 어느 절에 둘지 정한다.
+# 쪽 끝에 원문 절을 통째로 덧붙이지 않고, 규칙 문장을 그 규칙을 보여 주는 절 안에 둔다.
+#   sources: 읽는 README 절(제목, 단계). prefix: 옛 주소(<prefix>-rule-<번호>)를 새 자리로 옮길 때 쓴다
+#   titles:  README 글만으로 새로 만드는 절의 id → 제목. moved: 옛 주소의 새 자리를 직접 정할 때(없으면 그 README 절의 낱개가 처음 놓인 절)
+#   place:   (낱개의 첫 글자, 자리). 표는 「표:첫 열 머리」로 부른다. 자리는
+#              "lead"      쪽 머리 설명(첫 낱개)과 첫 절 앞 글
+#              "s-id"      그 절의 시각화 뒤
+#              "s-id^"     그 절의 시각화 앞(절 설명 자리)
+#              None        뺀다. 같은 말을 쪽의 시각화(토큰 표·견본)가 이미 보인다
+#            자리 뒤에 「 -표」를 붙이면 그 항목 안의 표를 뺀다(쪽의 토큰 표와 같은 값).
+# README 에 낱개가 늘거나 첫 글자가 바뀌어 짝이 맞지 않으면 빌드가 멈춘다. 새 낱개의 자리를 여기서 정한다.
+FOUNDATION_FLOW = {
+    "color": {
+        "prefix": "c",
+        "sources": [("색 — 두 층", 3), ("상태 색 — 색 하나에 뜻 하나", 3)],
+        "titles": {},
+        "place": [
+            ("토큰은 두 층이다.", "lead"),
+            ("바탕은 흰색 한 장이 기본이다.", "s-surface"),
+            ("앱 틀(`AppShell`)의 사이드 영역만", "s-surface"),
+            ("글자는 세 단계다.", "s-text"),
+            ("화면의 대부분은 회색이다.", "lead"),
+            ("`accent`(검정)는 주 동작 색이다.", "s-accent"),
+            ("`key`(체리 캔디", "s-key"),
+            ("**체리는 한 화면 세 자리까지다.**", "s-key"),
+            ("체리를 넓은 면·제목", "s-key"),
+            ("`key`와 `danger`는 색상각", "s-key"),
+            ("**소비자 화면 프리셋.**", "s-key"),
+            ("**선은 두 단계다.**", "s-border"),
+            ("**누르거나 입력하는 요소의 테두리는", "s-control"),
+            ("**조작 요소 테두리를 3:1 로", "s-control"),
+            ("선택 표시(켜진 체크박스", "s-accent"),
+            ("차트 색은 하는 일로 고른다.", "s-data"),
+            ("**차트 막대는 가볍게 그린다.**", "s-data"),
+            ("**집계가 끝나지 않은 구간", "s-data"),
+            ("**차트의 상태는 글자 라벨로", "s-data"),
+            ("표:상태", "s-status"),
+            ("자리마다 낱말이 달라도", "s-status"),
+            ("상태 색은 브랜드 색을 따라", "s-status"),
+            ("색만으로 상태를 말하지 않는다.", "s-status"),
+            ("분류(종류·출처·부서)는 상태가 아니다.", "s-status"),
+            ("상태 색은 두 벌이다.", "s-status"),
+            ("상태를 더 나눠야 하면", "s-status"),
+        ],
+    },
+    "type": {
+        "prefix": "t",
+        "sources": [("글자", 3)],
+        "titles": {"s-narrow": "좁은 화면의 글자", "s-wrap": "줄 길이와 줄바꿈", "s-css": "CSS 변수와 클래스"},
+        "place": [
+            ("세 역할이다.", "s-family^"),
+            ("**제목 굵기는 크기로 정한다.**", "s-type-0"),
+            # 표(스타일·크기·굵기·좁은 폭·쓰는 곳)는 쪽의 글자 스타일 표가 같은 값을 tokens.json 에서 보인다
+            ("스타일은 아래 표에서 고른다.", "lead -표"),
+            ("**요약 숫자는 제목보다 한 단계 가볍다.**", "s-type-0"),
+            ("**좁은 폭에서 절 제목은 본문보다 크다.**", "s-narrow"),
+            ("제품 CSS 는 글자 크기·줄 높이를", "s-css"),
+            ("**좁은 화면(599px 이하)에서는", "s-narrow^"),
+            ("마크업에서 스타일을 통째로 입히는 클래스는", "s-css"),
+            ("`hidden` 속성은", "s-css"),
+            ("한글 본문에는 `word-break: keep-all`", "s-wrap"),
+            ("**줄바꿈 단위.**", "s-wrap"),
+            ("읽는 글은 `measure`(680px", "s-wrap^"),
+        ],
+    },
+    "space": {
+        "prefix": "sp",
+        "sources": [("간격 — 그릇이 정한다", 3), ("밀도 — 사이트 성격에 맞춘다", 3)],
+        "titles": {},
+        "place": [
+            ("간격은 원시 값(`space-*`)이 아니라", "lead"),
+            ("**묶음 안은 가깝게, 묶음 사이는 멀게.**", "s-nest^"),
+            ("한 그릇 안의 형제 사이는 한 값이다.", "s-nest"),
+            # 「역할 표」의 `pad-box-*`·`pad-row-block` 행 설명(tokens.json usage)이 같은 말을 한다
+            ("카드·타일 안쪽은 `pad-box-block`", None),
+            ("부품 안쪽의 고정 치수", "s-scale^"),
+            ("사이트 최상위 요소에 `data-density`를 단다.", "s-pick^"),
+            # 문장은 바로 아래 「밀도 단계」 표의 「고르는 화면」 칸이, 표(밀도마다 간격·여백·행 높이·글자 값)는 「역할 표」가 tokens.json 에서 같은 말을 한다
+            ("행을 훑고 고치는 업무 화면은 `compact`", None),
+            ("본문 폭(`content-max` 1200)과 읽는 폭", "s-roles"),
+            ("사이트 하나에 밀도 하나다.", "s-mix^"),
+            ("`compact` 사이트에서는 `ui-btn--sm`", "s-rows"),
+            ("768px 미만에서는 쪽 좌우 16", "s-narrow^"),
+            ("제품 CSS가 역할 토큰 값을 다시 선언하지 않는다.", "s-roles"),
+            ("띄운 화면은 `tools/capture/capture.mjs`의", "s-check"),
+        ],
+    },
+    "radius": {
+        "prefix": "r",
+        "sources": [("모양 — 모양 하나에 뜻 하나", 3)],
+        "titles": {"s-shape": "역할별 모양", "s-height": "한 줄의 높이"},
+        "place": [
+            ("모서리·높이·테두리가 그 요소가", "lead"),
+            ("표:역할", "s-shape"),
+            ("**한 줄에 놓이는 조작 요소는 같은 높이**", "s-height"),
+            ("**「+N」은 옆 항목의 모양을 따른다.**", "s-shape"),
+            ("표식은 조작보다 진해 보이지 않는다.", "s-shape"),
+            ("손가락으로 누르는 화면의 주 동작은", "s-height"),
+            ("**손가락 화면(`pointer: coarse`)에서는 높이 토큰 둘이", "s-height"),
+            ("**손가락 화면과 600px 미만 화면에서 작은 컨트롤도", "s-height"),
+        ],
+    },
+    "shadow": {
+        "prefix": "sh",
+        "sources": [("면과 그림자", 3), ("사진", 2)],
+        "titles": {"s-photo": "사진"},
+        "place": [
+            ("평소 면은 그림자 없이 `border`로 가른다.", "lead"),
+            ("**상자 안에 상자를 넣지 않는다.**", "lead"),
+            ("그림자는 떠 있는 것에만 쓰고", "s-panels^"),
+            ("어두운 테마에서는 뜨는 면을", "s-panels^"),
+            # 겹침 순서는 레이아웃 쪽 「겹침 순서」 표가 z 값 순서로 보인다
+            ("겹침 순서는 `z-sticky`", None),
+            ("사람은 머리글자 아바타가 기본이다", "s-photo"),
+            ("상품 사진은 실제 상품과 맞는 것만", "s-photo"),
+            ("사진에는 무엇이 찍혔는지 `alt`를", "s-photo"),
+            ("현재 상태: 샘플 사이트의 상품 사진은", "s-photo"),
+        ],
+    },
+    "motion": {
+        "prefix": "m",
+        "sources": [("움직임", 3)],
+        "titles": {"s-pairs": "부품별 열림과 닫힘", "s-how": "움직임을 거는 법"},
+        "moved": {"m-rule-0": "s-pairs"},
+        "place": [
+            ("움직임은 [transitions.dev]", "lead"),
+            # 길이 일곱과 거리·크기·흐림 값은 쪽의 토큰 표가 재생 견본과 함께 보인다
+            ("**길이:**", None),
+            ("**곡선:**", "s-easing^"),
+            ("**거리·크기·흐림:**", None),
+            ("표:무엇", "s-pairs"),
+            ("닫을 때가 열 때보다 빠르다.", "s-pairs^"),
+            ("`opacity`·`transform`·`filter`만 움직인다.", "s-how"),
+            ("움직이는 것은 상태가 바뀐 것뿐이다.", "s-how"),
+            ("나가는 움직임은 `data-state=\"closing\"`", "s-how"),
+        ],
+    },
+    "icons": {
+        "prefix": "i",
+        "sources": [("아이콘", 2)],
+        "titles": {"s-use": "마크업과 쓰는 법"},
+        "place": [
+            ("아이콘은 [Phosphor]", "lead"),
+            ("마크업은 `<i class=\"ui-icon\"", "s-use"),
+            ("굵기는 `regular`가 기본이다.", "s-grid^"),
+            ("색은 글자색을 따르고", "s-grid^"),
+            ("크기는 `icon-sm`(16px)", "s-size^"),
+            ("다른 스택에서는 같은 아이콘을", "s-use"),
+            ("체크박스의 체크 선, 단계 표시의 체크", "s-use"),
+            ("글자 없는 아이콘 단추(`ui-btn--icon`)", "s-use"),
+            ("로고와 마스코트는 뼈대에 없다.", "s-use"),
+        ],
+    },
+    "layout": {
+        "prefix": "l",
+        "sources": [("배치", 3), ("정렬 — 선을 잇는다", 3), ("덜 그리기 — 업무용 대시보드", 3)],
+        "titles": {"s-align": "줄 맞추기", "s-less": "업무 화면에서 덜 그리기"},
+        "place": [
+            ("**새 화면의 큰 칸은 영역 틀(`Frame`)과 폭 선(`Lines`)으로 짠다.**", "s-frames^"),
+            ("폭 기준은 `bp-sm`(480px)", "s-grid"),
+            ("본문 영역은 `content-max`(1200px)에서 멈춘다.", "s-frames"),
+            # 「덜 그리기」의 「접지 않는다」와 같은 말이다
+            ("내용을 접어 숨기지 않는 것이 기본이다.", None),
+            # 「간격과 밀도」 쪽 「그릇 다섯 겹」의 「한 그릇 안의 형제 사이는 한 값이다」와 같은 말이다
+            ("묶음 간격은 요소마다 margin을 주지 않고", None),
+            ("**600px 미만에서 목록·표·요약 묶음은 화면 끝까지 붙는다.**", "s-gutter"),
+            ("좁은 폭 규칙은 부품 기본값에 들어 있다.", "s-grid"),
+            ("**세로선:**", "s-lines^"),
+            ("**한 사이트의 시작선은 하나다.**", "lead"),
+            ("**상자 밖 덩어리의 글자는", "s-lines"),
+            ("**보이는 시작으로 맞춘다.**", "s-lines"),
+            ("**끝선은 둘까지다.**", "s-lines"),
+            ("**옆 칸은 본문에 붙인다.**", "s-read"),
+            ("**가로선:**", "s-frames"),
+            ("**끝 맞추기:**", "s-align"),
+            ("**머리 한 줄:**", "s-align"),
+            ("**성격이 다르면 간격도 다르다:**", "s-align"),
+            ("**최대 폭:**", "s-frames"),
+            ("숫자 열은 오른쪽 정렬", "s-align"),
+            ("**키·값, 라벨·글처럼 옆으로 놓인 글은", "s-align"),
+            ("회색 화면이 깔끔하게 읽히는 것은", "s-less^"),
+            ("큰 막대는 화면 맨 위에 하나만 둔다", "s-less"),
+            ("단추·변화량 글자 옆에 덧붙이는 장식 아이콘은", "s-less"),
+            ("표는 테두리 하나로 감싼다.", "s-less"),
+            ("묶음은 간격(12/32)과 절 제목으로 나눈다.", "s-less"),
+            ("접지 않는다.", "s-less"),
+        ],
+    },
+    "accessibility": {
+        "prefix": "a",
+        "sources": [("접근성", 2), ("상태 표시(조작 요소)", 3)],
+        "titles": {"s-feedback": "조작 요소의 상태 표시", "s-markup": "마크업과 누름 범위"},
+        "moved": {"a-rule-0": "s-markup", "a-rule-1": "s-feedback"},
+        "place": [
+            ("글자 대비는 두 테마 모두 4.5:1 이상", "lead"),
+            ("체크박스·라디오·스위치·슬라이더 손잡이의 꺼진 윤곽은", "s-contrast^"),
+            ("입력 칸·선택 상자·보조 단추의 평소 테두리", "s-contrast^"),
+            ("고대비 모드(`forced-colors: active`)", "s-focus"),
+            ("손가락 화면(`pointer: coarse`)과 600px 미만", "s-markup"),
+            ("**정보를 `title` 말풍선에만 두지 않는다", "s-markup"),
+            ("움직임 줄이기(`prefers-reduced-motion: reduce`)에서는", "s-reduce^"),
+            ("누르는 것은 실제 `button`", "s-markup^"),
+            ("모든 입력 칸에는 보이는 `label`이 있다.", "s-markup^"),
+            ("대화상자·서랍·시트는 `<dialog>`를", "s-markup"),
+            ("토스트 영역은 `role=\"status\"`", "s-markup"),
+            ("hover는 바탕을 한 단계", "s-states^"),
+            ("**hover는 hover가 되는 기기에서만 그린다.**", "s-feedback"),
+            ("**누름은 작게 줄어든다.**", "s-feedback"),
+            ("키보드 포커스는 모든 요소가 같다", "s-focus^"),
+            ("꺼짐은 `text-disabled` 글자로 알린다.", "s-feedback"),
+            ("**상태 면은 놓인 면과 1.1:1 이상이다", "s-states"),
+            ("오류는 `aria-invalid=\"true\"`로 걸고", "s-feedback"),
+            ("불러오는 중은 자리 모양을 아는 곳이면", "s-feedback"),
+        ],
+    },
 }
+
+
+def unit_key(b):
+    """README 낱개의 머리 글자: 문단은 글, 표는 「표:첫 열 머리」, 목록 항목은 첫 문단."""
+    if b["t"] == "table":
+        return f"표:{b['head'][0]}"
+    if b["t"] == "item":
+        first = b["blocks"][0] if b["blocks"] else {}
+        return first.get("text", "")
+    return b.get("text", "")
+
+
+def foundation_flow(kind, spec):
+    """README 절을 낱개로 쪼개 쪽의 자리마다 블록 목록으로 모은다. 짝이 맞지 않는 낱개나 머리 글자가 있으면 멈춘다.
+    돌려주는 것: readme(원문 절 제목) · lead(쪽 머리 설명 + 첫 절 앞 글) · slots(자리 → {before, after}) · titles · moved(옛 주소 → 새 절)."""
+    units = []
+    for si, (title, level) in enumerate(spec["sources"]):
+        for b in readme_section(title, level):
+            if b["t"] in ("ul", "ol"):
+                units += [(si, b["t"], {"t": "item", "blocks": it["blocks"]}) for it in b["items"]]
+            else:
+                units.append((si, None, b))
+    used = [False] * len(spec["place"])
+    slots, lead, moved, dropped = {}, [], {}, []
+    for si, list_t, b in units:
+        key = unit_key(b)
+        hits = [i for i, (k, _) in enumerate(spec["place"]) if key.startswith(k)]
+        if len(hits) != 1:
+            why = "자리가 없다" if not hits else f"머리 글자 {len(hits)}개와 맞는다"
+            raise SystemExit(f"README.md 「{spec['sources'][si][0]}」의 낱개 「{key[:40]}」에 {why}. guides.py 의 FOUNDATION_FLOW[\"{kind}\"] 를 고친다.")
+        i = hits[0]
+        if used[i]:
+            raise SystemExit(f"FOUNDATION_FLOW[\"{kind}\"] 의 「{spec['place'][i][0]}」가 낱개 둘과 맞는다. 머리 글자를 늘린다.")
+        used[i] = True
+        target = spec["place"][i][1]
+        if target is None:
+            dropped.append(key)
+            continue
+        where, *flags = target.split(" ")
+        if b["t"] == "item" and "-표" in flags:
+            b = {"t": "item", "blocks": [x for x in b["blocks"] if x["t"] != "table"]}
+        if where == "lead":
+            dest = lead
+        else:
+            sid, part = (where[:-1], "before") if where.endswith("^") else (where, "after")
+            dest = slots.setdefault(sid, {"before": [], "after": []})[part]
+            # 옛 주소 #<prefix>-rule-<절 번호> 는 그 README 절의 낱개가 처음 놓인 절로 간다
+            moved.setdefault(f"{spec['prefix']}-rule-{si}", sid)
+        # 이어진 목록 항목은 한 목록으로 묶는다(원문 차례 그대로)
+        if b["t"] == "item":
+            if dest and dest[-1]["t"] == (list_t or "ul") and dest[-1].get("_src") == si:
+                dest[-1]["items"].append({"blocks": b["blocks"]})
+            else:
+                dest.append({"t": list_t or "ul", "items": [{"blocks": b["blocks"]}], "_src": si})
+        else:
+            dest.append(b)
+    unused = [spec["place"][i][0] for i, u in enumerate(used) if not u]
+    if unused:
+        raise SystemExit(f"FOUNDATION_FLOW[\"{kind}\"] 의 머리 글자 「{unused[0]}」와 맞는 README 낱개가 없다. README 를 고쳤으면 여기도 고친다.")
+    strip = lambda bl: [{k: v for k, v in x.items() if k != "_src"} for x in bl]
+    return {
+        "readme": [t for t, _ in spec["sources"]],
+        "lead": strip(lead),
+        "slots": {k: {"before": strip(v["before"]), "after": strip(v["after"])} for k, v in slots.items()},
+        "titles": spec["titles"],
+        "moved": {**moved, **spec.get("moved", {})},
+        "dropped": len(dropped),
+    }
 
 
 def icons():
@@ -547,9 +819,8 @@ def contrast_report(doc):
 
 
 def foundations(doc):
-    rules = {k: [{"title": t, "blocks": readme_section(t, lv)} for t, lv in v] for k, v in FOUNDATION_RULES.items()}
     return {
-        "rules": rules,
+        "flow": {k: foundation_flow(k, v) for k, v in FOUNDATION_FLOW.items()},
         "icons": icons(),
         "contrast": contrast_report(doc),
         "focusCss": css_rule("00-base.css", "/* 포커스", "outline-offset: 2px;\n}"),
