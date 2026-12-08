@@ -102,7 +102,8 @@
   /* 템플릿 크게 보기(template-viewer.js): Dialog 의 ui-dialog--full 안에 preview.html iframe.
      무대(__stage)가 몸의 남는 높이를 다 받고, iframe 은 고른 폭 그대로 두고 무대가 좁으면 --tv-scale 로 줄인다(놀이터 app-pg__screen 과 같은 방식) */
   .app-tpl-view__heading { display: grid; gap: var(--space-2); min-inline-size: 0; }
-  .app-tpl-view__desc { margin: 0; font: var(--type-caption); color: var(--text-2); }
+  .app-tpl-view__meta { display: flex; flex-wrap: wrap; gap: 0 var(--gap-block); margin: 0; font: var(--type-caption); color: var(--text-2); }
+  .app-tpl-view__desc { min-inline-size: 0; }
   .app-tpl-view__stage { display: grid; justify-items: center; overflow: hidden; padding: 0; border-radius: var(--radius-lg); background: var(--bg-subtle); }
   .app-tpl-view__stage:not([data-width="wide"]) { padding-block: var(--space-16); /* spacing: 예시 틀(Example) 무대와 같은 여백 */ }
   .app-tpl-view__screen { --tv-w: 100%; --tv-scale: 1; position: relative; overflow: hidden; inline-size: calc(var(--tv-w) * var(--tv-scale)); block-size: 100%; }

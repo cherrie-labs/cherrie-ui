@@ -18,16 +18,21 @@
 
 문서 사이트 쪽마다 에이전트용 짝 문서가 하나씩 있다. 받은 쪽 주소를 아래 규칙으로 바꿔 연다.
 
-| 받은 주소(문서 사이트) | 열 짝 문서 |
+| 받은 주소 | 열 짝 문서 |
 | --- | --- |
 | `…/system/component.html?name=<이름>` (컴포넌트) | `…/system/agents/components/<이름>.md` |
 | `…/system/component.html?name=Template<이름>` (템플릿) | `…/system/agents/templates/<이름>.md` (앞의 `Template`을 뗀다) |
+| `…/system/templates.html#preview=Template<이름>` (템플릿 보기 창) | `…/system/agents/templates/<이름>.md` (앞의 `Template`을 뗀다) |
+| `https://yjun1806.github.io/armatura/components/<이름>/preview.html` (미리보기만 연 창) | `…/system/agents/components/<이름>.md`. 이름이 `Template`으로 시작하면 그 말을 뗀 `…/system/agents/templates/<이름>.md` |
 | `…/system/foundations-<쪽>.html` (기초) | `…/system/agents/foundations/<쪽>.md` |
 | `…/system/samples.html?site=<폴더>` (샘플 사이트 설명) | `…/system/agents/samples/<폴더>.md` |
-| `…/system/<쪽>.html` (그 밖의 쪽) | `…/system/agents/<쪽>.md` |
-| `https://yjun1806.github.io/armatura/` · `…/system/` (첫 화면) | `…/system/agents/index.md` |
+| `https://yjun1806.github.io/armatura/examples/sample-site/<폴더>/<쪽>.html` (샘플 사이트의 쪽) | `…/system/agents/samples/<폴더>.md` |
+| `…/system/component.html` (이름 없음) | `…/system/agents/components.md` |
+| `…/system/theme-preview.html` (테마 쪽 안의 견본 화면) | `…/system/agents/themes.md` |
+| `…/system/<쪽>.html` (위에 없는 쪽) | `…/system/agents/<쪽>.md` |
+| `https://yjun1806.github.io/armatura/` · `https://yjun1806.github.io/armatura/examples/sample-site/` · `…/system/` (첫 화면) | `…/system/agents/index.md` |
 
-`…/system/`은 `https://yjun1806.github.io/armatura/examples/sample-site/system/`이다. `file://…/examples/sample-site/system/`로 받은 주소도 같은 규칙으로 바꾸고, 같은 폴더의 `agents/` 파일을 연다. `#…` 절 주소와 `scenario`·`theme`·`example` 같은 다른 쿼리는 떼고 연다.
+`…/system/`은 `https://yjun1806.github.io/armatura/examples/sample-site/system/`이다. `file://`로 받은 저장소 안 주소도 같은 규칙으로 바꾸고, 그 저장소의 `examples/sample-site/system/agents/` 파일을 연다. `#preview=`는 그 값(템플릿 이름)만 쓰고 뒤의 `&width=`·`&theme=`는 뗀다. 그 밖의 `#…` 절 주소와 `scenario`·`theme`·`example` 같은 다른 쿼리는 떼고 연다.
 
 전체 목록은 <https://yjun1806.github.io/armatura/llms.txt>에 종류별로 있다. 짝 문서는 153개다.
 

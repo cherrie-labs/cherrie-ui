@@ -29,19 +29,28 @@ PUBLIC = "https://yjun1806.github.io/armatura/"
 AGENTS = "agents"
 SITE = PUBLIC + SYS + "/"
 TEMPLATE_PREFIX = "Template"
+# 폴더 주소는 GitHub Pages 가 목록을 보여 주지 않아(index.html 이 없으면 404) 저장소 폴더 보기로 잇는다
+REPO_TREE = "https://github.com/yjun1806/armatura/tree/main/"
 
 # 문서 사이트 주소 → 짝 문서 주소 규칙. llms.txt · 루트 AGENTS.md · skills/armatura/SKILL.md 의 표가 이 목록에서 만들어진다
 ADDRESS_RULES = [
     ("`…/system/component.html?name=<이름>` (컴포넌트)", "`…/system/agents/components/<이름>.md`"),
     ("`…/system/component.html?name=Template<이름>` (템플릿)", "`…/system/agents/templates/<이름>.md` (앞의 `Template`을 뗀다)"),
+    ("`…/system/templates.html#preview=Template<이름>` (템플릿 보기 창)", "`…/system/agents/templates/<이름>.md` (앞의 `Template`을 뗀다)"),
+    ("`https://yjun1806.github.io/armatura/components/<이름>/preview.html` (미리보기만 연 창)",
+     "`…/system/agents/components/<이름>.md`. 이름이 `Template`으로 시작하면 그 말을 뗀 `…/system/agents/templates/<이름>.md`"),
     ("`…/system/foundations-<쪽>.html` (기초)", "`…/system/agents/foundations/<쪽>.md`"),
     ("`…/system/samples.html?site=<폴더>` (샘플 사이트 설명)", "`…/system/agents/samples/<폴더>.md`"),
-    ("`…/system/<쪽>.html` (그 밖의 쪽)", "`…/system/agents/<쪽>.md`"),
-    ("`https://yjun1806.github.io/armatura/` · `…/system/` (첫 화면)", "`…/system/agents/index.md`"),
+    ("`https://yjun1806.github.io/armatura/examples/sample-site/<폴더>/<쪽>.html` (샘플 사이트의 쪽)", "`…/system/agents/samples/<폴더>.md`"),
+    ("`…/system/component.html` (이름 없음)", "`…/system/agents/components.md`"),
+    ("`…/system/theme-preview.html` (테마 쪽 안의 견본 화면)", "`…/system/agents/themes.md`"),
+    ("`…/system/<쪽>.html` (위에 없는 쪽)", "`…/system/agents/<쪽>.md`"),
+    ("`https://yjun1806.github.io/armatura/` · `https://yjun1806.github.io/armatura/examples/sample-site/` · `…/system/` (첫 화면)", "`…/system/agents/index.md`"),
 ]
 ADDRESS_NOTE = ("`…/system/`은 `https://yjun1806.github.io/armatura/examples/sample-site/system/`이다. "
-                "`file://…/examples/sample-site/system/`로 받은 주소도 같은 규칙으로 바꾸고, 같은 폴더의 `agents/` 파일을 연다. "
-                "`#…` 절 주소와 `scenario`·`theme`·`example` 같은 다른 쿼리는 떼고 연다.")
+                "`file://`로 받은 저장소 안 주소도 같은 규칙으로 바꾸고, 그 저장소의 `examples/sample-site/system/agents/` 파일을 연다. "
+                "`#preview=`는 그 값(템플릿 이름)만 쓰고 뒤의 `&width=`·`&theme=`는 뗀다. "
+                "그 밖의 `#…` 절 주소와 `scenario`·`theme`·`example` 같은 다른 쿼리는 떼고 연다.")
 
 # README 절 이름 → 짝 문서의 자리. 묶음 안 차례는 README 차례다. 어느 묶음에도 없는 절은 「그 밖의 README 절」 자리에 이름 그대로 둔다
 WHEN = ("푸는 문제", "언제 쓰나")
@@ -496,7 +505,7 @@ def parts_dont(parts, common):
 
 def template_code(name):
     """템플릿 preview.html → 그대로 저장해 열면 공개 주소의 Armatura 로 그려지는 HTML 문서"""
-    text = CARD_LINE.sub("", (ROOT / "components" / name / "preview.html").read_text(), count=1)
+    text = strip_agent_head(CARD_LINE.sub("", (ROOT / "components" / name / "preview.html").read_text(), count=1))
     if not STANDALONE.search(text):
         raise SystemExit(f"agents.py: components/{name}/preview.html 에 <script src=\"../standalone.js\"></script> 가 없다")
     text = rebase_html(STANDALONE.sub("", text, count=1), f"components/{name}")
@@ -720,12 +729,12 @@ def start_order(common):
 
 
 def address_table():
-    return ["| 받은 주소(문서 사이트) | 열 짝 문서 |", "| --- | --- |"] + [f"| {a} | {b} |" for a, b in ADDRESS_RULES] + ["", ADDRESS_NOTE]
+    return ["| 받은 주소 | 열 짝 문서 |", "| --- | --- |"] + [f"| {a} | {b} |" for a, b in ADDRESS_RULES] + ["", ADDRESS_NOTE]
 
 
 def components_doc(p, common, plist):
     out = [f"# {p['title']}", "", f"Armatura 컴포넌트 {sum(1 for x in plist if x['kind'] == 'component')}개의 목록. 분류마다 이름 · 한 줄 설명 · 짝 문서다.", ""]
-    out += meta_block(p, [pub("dist/components.json"), pub("components/")]) + [""]
+    out += meta_block(p, [pub("dist/components.json"), REPO_TREE + "components"]) + [""]
     for g in common.data["componentGroups"]:
         out += [f"## {g['label']}", "", "| 컴포넌트 | 무엇 |", "| --- | --- |"]
         for c in common.data["components"]:
@@ -738,7 +747,7 @@ def components_doc(p, common, plist):
 
 def templates_doc(p, common, plist):
     out = [f"# {p['title']}", "", f"Armatura 화면 견본(템플릿) {len(common.data['templates'])}개의 목록. 새 화면은 가장 가까운 견본의 짝 문서에서 시작한다.", ""]
-    out += meta_block(p, [pub("components/")]) + [""]
+    out += meta_block(p, [REPO_TREE + "components"]) + [""]
     for cat in common.data["templateCategories"]:
         out += [f"## {cat['label']}", "", "| 템플릿 | 밀도 | 무엇 |", "| --- | --- | --- |"]
         for t in common.data["templates"]:
@@ -917,23 +926,81 @@ def write_map(path):
     return False
 
 
+AGENT_START = "<!-- 에이전트용 짝 문서: build.py(agents.py)가 쪽마다 다시 쓴다. 손으로 고치지 않는다 -->"
+AGENT_END = "<!-- /에이전트용 짝 문서 -->"
+AGENT_HEAD = re.compile(re.escape(AGENT_START) + r".*?" + re.escape(AGENT_END) + r"\n", re.S)
+
+
+def agent_head(text, links, llms):
+    """<head> 끝의 짝 문서 링크 묶음(표지 주석 두 줄 사이)을 다시 쓴다. llms 는 그 파일에서 본 llms.txt 상대 주소다"""
+    block = "\n".join([AGENT_START, *links, f'<link rel="alternate" type="text/plain" href="{llms}" title="llms.txt — 짝 문서 전체 목록">', AGENT_END]) + "\n"
+    if AGENT_HEAD.search(text):
+        return AGENT_HEAD.sub(lambda m: block, text, count=1)
+    if "</head>" not in text:
+        raise SystemExit("agents.py: </head> 가 없는 HTML 에 짝 문서 링크를 둘 수 없다")
+    return text.replace("</head>", block + "</head>", 1)
+
+
+def strip_agent_head(text):
+    """미리보기 마크업을 옮겨 쓰는 곳(템플릿 전체 마크업, 놀이터)은 짝 문서 링크 묶음을 뺀다. 옮긴 자리에서는 상대 주소가 틀린다"""
+    return AGENT_HEAD.sub("", text)
+
+
+def alt_link(href, title="에이전트용 문서", agent_for=""):
+    attr = f' data-agent-for="{agent_for}"' if agent_for else ""
+    return f'<link rel="alternate" type="text/markdown" href="{href}" title="{title}"{attr}>'
+
+
 def head_links(page_file, plist):
     """쪽 HTML 하나의 <head> 에 둘 짝 문서 링크. 쿼리로 내용이 바뀌는 쪽(component.html · samples.html)은 이름마다 한 줄이고
-    data-agent-for 에 쿼리 값을 적는다. app.js 가 주소에 맞는 줄을 골라 쪽 머리의 「에이전트용 문서」 링크로 보인다"""
+    data-agent-for 에 쿼리 값을 적는다. app.js 가 주소에 맞는 줄을 골라 쪽 머리의 「에이전트용 문서」 링크로 보인다.
+    templates.html 은 템플릿 보기 창(#preview=Template<이름>)이 쓰도록 템플릿마다 한 줄을 더 둔다(template-viewer.js 가 읽는다).
+    theme-preview.html(테마 쪽 iframe 안의 견본 화면)은 테마 짝 문서를 가리킨다"""
     out = []
     for p in plist:
         base = p["html"].split("?")[0]
         if base != page_file:
             continue
         q = p["html"].split("=", 1)[1] if "?" in p["html"] else ""
-        attr = f' data-agent-for="{q}"' if q else ""
-        title = f"{p['title']} 에이전트용 문서" if q else "에이전트용 문서"
-        out.append(f'<link rel="alternate" type="text/markdown" href="{p["md"]}" title="{title}"{attr}>')
-    if page_file == "component.html" and not any("data-agent-for" not in l for l in out):
-        comp = next((p for p in plist if p["html"] == "components.html"), None)
-        if comp:
-            out.insert(0, f'<link rel="alternate" type="text/markdown" href="{comp["md"]}" title="에이전트용 문서">')
+        out.append(alt_link(p["md"], f"{p['title']} 에이전트용 문서" if q else "에이전트용 문서", q))
+    by_html = {p["html"]: p for p in plist}
+    if page_file == "component.html" and not any("data-agent-for" not in l for l in out) and "components.html" in by_html:
+        out.insert(0, alt_link(by_html["components.html"]["md"]))
+    if page_file == "templates.html":
+        out += [alt_link(p["md"], f"{p['title']} 에이전트용 문서", p["key"]) for p in plist if p["kind"] == "template"]
+    if page_file == "theme-preview.html" and "themes.html" in by_html:
+        out.append(alt_link(by_html["themes.html"]["md"]))
     return out
+
+
+def pair_for_preview(name, plist):
+    """components/<이름>/preview.html → 짝 문서(system 기준). 짝 문서가 없는 폴더면 None"""
+    return next((p["md"] for p in plist if p["kind"] in ("component", "template") and p["key"] == name), None)
+
+
+def write_heads(plist, data):
+    """문서 사이트 밖 HTML 의 <head> 짝 문서 링크: 부품 미리보기(components/<이름>/preview.html),
+    샘플 사이트의 쪽(examples/sample-site/<폴더>/*.html), 저장소 첫 주소(index.html)와 샘플 묶음 첫 주소(examples/sample-site/index.html).
+    「미리보기만 따로 열기」·「새 탭에서 열기」·샘플 사이트 링크를 받은 에이전트가 HTML 만 읽고도 짝 문서를 찾는다. 바뀐 파일 수를 돌려준다"""
+    targets = []
+    for d in sorted((ROOT / "components").iterdir()):
+        md = pair_for_preview(d.name, plist)
+        if md and (d / "preview.html").exists():
+            targets.append((d / "preview.html", [alt_link(f"../../{SYS}/{md}")], "../../llms.txt"))
+    for s in data["samples"]:
+        md = f"{AGENTS}/samples/{s['dir']}.md"
+        for f in sorted((ROOT / "examples" / "sample-site" / s["dir"]).glob("*.html")):
+            targets.append((f, [alt_link(f"../system/{md}", f"{s['name']} 에이전트용 문서")], "../../../llms.txt"))
+    targets.append((ROOT / "index.html", [alt_link(f"{SYS}/{AGENTS}/index.md")], "llms.txt"))
+    targets.append((ROOT / "examples" / "sample-site" / "index.html", [alt_link(f"system/{AGENTS}/index.md")], "../../llms.txt"))
+    changed = 0
+    for path, links, llms in targets:
+        text = path.read_text()
+        new = agent_head(text, links, llms)
+        if new != text:
+            path.write_text(new)
+            changed += 1
+    return changed
 
 
 def write(data, docs):
@@ -958,4 +1025,5 @@ def write(data, docs):
             changed += 1
     for f in (ROOT / "AGENTS.md", ROOT / "skills" / "armatura" / "SKILL.md"):
         changed += write_map(f)
+    changed += write_heads(plist, data)
     return plist, changed, size

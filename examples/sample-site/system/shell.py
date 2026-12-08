@@ -13,6 +13,8 @@ import html
 import json
 import re
 
+import agents
+
 # 목차가 셋 미만이라 app.js 가 옆 칸을 숨기는 읽는 쪽. 목차 뼈대를 두지 않는다(두면 그린 뒤 본문 칸이 넓어진다)
 NO_TOC = {"foundations-shadow.html"}
 
@@ -201,18 +203,12 @@ SAMPLE_SCRIPT = ('    <script>/* shell.py: 주소의 ?site= 로 정적 탐색의
                  '    })();</script>\n')
 
 
-AGENT_START = "<!-- 에이전트용 짝 문서: build.py(agents.py)가 쪽마다 다시 쓴다. 손으로 고치지 않는다 -->"
-AGENT_END = "<!-- /에이전트용 짝 문서 -->"
-AGENT_HEAD = re.compile(re.escape(AGENT_START) + r".*?" + re.escape(AGENT_END) + r"\n", re.S)
 LLMS = "../../../llms.txt"
 
 
 def agent_head(text, links):
-    """<head> 끝의 짝 문서 링크 묶음을 다시 쓴다. 자바스크립트 없이 쪽 HTML 을 읽는 에이전트가 <head> 에서 짝 문서를 찾는다"""
-    block = "\n".join([AGENT_START, *links, f'<link rel="alternate" type="text/plain" href="{LLMS}" title="llms.txt — 짝 문서 전체 목록">', AGENT_END]) + "\n"
-    if AGENT_HEAD.search(text):
-        return AGENT_HEAD.sub(lambda m: block, text, count=1)
-    return text.replace("</head>", block + "</head>", 1)
+    """<head> 끝의 짝 문서 링크 묶음을 다시 쓴다(agents.agent_head). 자바스크립트 없이 쪽 HTML 을 읽는 에이전트가 <head> 에서 짝 문서를 찾는다"""
+    return agents.agent_head(text, links, LLMS)
 
 
 def agent_noscript(page_file, links):
@@ -223,6 +219,9 @@ def agent_noscript(page_file, links):
     elif page_file == "samples.html":
         body = (f'이 쪽은 스크립트로 그린다. 에이전트용 문서(마크다운): <a href="{links[0]}">{links[0]}</a>, '
                 '사이트 설명 <code>samples.html?site=&lt;폴더&gt;</code> → <code>agents/samples/&lt;폴더&gt;.md</code>.')
+    elif page_file == "templates.html":
+        body = (f'이 쪽은 스크립트로 그린다. 에이전트용 문서(마크다운): <a href="{links[0]}">{links[0]}</a>, '
+                '템플릿 보기 창 <code>#preview=Template&lt;이름&gt;</code> → <code>agents/templates/&lt;이름&gt;.md</code>.')
     else:
         body = f'이 쪽은 스크립트로 그린다. 에이전트용 문서(마크다운): <a href="{links[0]}">{links[0]}</a>.'
     return f'    <noscript><p class="ui-page-header__meta">{body} 전체 목록: <a href="{LLMS}">llms.txt</a></p></noscript>\n'
@@ -231,7 +230,8 @@ def agent_noscript(page_file, links):
 def render(data, ic, page_file, text, agent_links=()):
     """쪽 HTML 하나의 겉 틀 뼈대를 다시 쓴 글을 돌려준다. 틀이 없는 쪽(theme-preview)은 그대로 돌려준다"""
     if 'data-shell="frame"' not in text:
-        return text
+        # 틀이 없는 쪽(theme-preview)도 <head> 의 짝 문서 링크는 둔다
+        return agent_head(text, agent_links) if agent_links else text
     hrefs = [re.search(r'href="([^"]+)"', l).group(1) for l in agent_links if "data-agent-for" not in l]
     if agent_links:
         text = agent_head(text, agent_links)

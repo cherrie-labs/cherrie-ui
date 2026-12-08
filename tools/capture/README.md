@@ -63,7 +63,7 @@ node tools/capture/test-capture-checks.mjs  # 고정 저장소: scroll·mermaid 
 node tools/capture/test-templates-page.mjs  # 문서 사이트 템플릿 쪽: 분류 탭·썸네일·탐색·템플릿 상세·「Template」을 뗀 이름·크게 보기 대화상자(여백·키보드·주소·뒤로·앞으로 가기·절 위치가 있는 주소에서 닫은 뒤 포커스와 스크롤)·패턴 쪽 화면 견본 링크
 node tools/capture/test-themes-page.mjs     # 문서 사이트 테마 쪽: 테마 고르기·견본 화면 값·폭·붙는 목록·CSS 복사(실패 포함)·글꼴 받기·넘침
 node tools/capture/test-playground.mjs  # 문서 사이트 놀이터: file:// 로 연 미리보기에 CSS·JS·사진이 실림(막힌 불러오기 0)·편집→미리보기·sandbox 격리·템플릿 15개 첫 상호작용·테마·밀도·폭(1280 줄여 보기)·공유 주소·내려받기·불러오기·「놀이터에서 열기」
-node tools/capture/test-agent-docs.mjs   # 에이전트용 짝 문서: 수 = 문서 사이트 쪽 수, 주소 규칙(루트 AGENTS.md 표)대로의 파일, 공개 주소 링크가 모두 실제 파일, 쪽 <head> 링크와 file:// 로 연 쪽 머리 「에이전트용 문서」
+node tools/capture/test-agent-docs.mjs   # 에이전트용 짝 문서: 수 = 문서 사이트 쪽 수, 주소 규칙(루트 AGENTS.md 표)대로의 파일, 공개 주소 링크가 모두 실제 파일(폴더 주소는 index.html 이 있을 때만), 쪽 <head> 링크, 미리보기·샘플 사이트 쪽·첫 주소의 <head> 링크, file:// 로 연 쪽 머리와 템플릿 보기 창의 「에이전트용 문서」
 node tools/capture/test-file-scheme.mjs  # 문서 사이트 모든 쪽을 file:// 로: 콘솔 「Not allowed to load local resource」 0, iframe 마다 tokens.css·주 단추 바탕
 node tools/capture/test-template-data.mjs # 데이터 화면 견본 셋(Table·Analytics·Inbox)의 배치와 행동
 node tools/capture/test-narrow-lists.mjs    # 좁은 칸의 RowList 끝선·시작선, SectionSummary 타일 수 × 칸 폭

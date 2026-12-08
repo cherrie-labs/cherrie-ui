@@ -2,6 +2,7 @@
    쪽을 옮기지 않고 거의 화면 전체의 대화상자(Dialog 의 ui-dialog--full)를 열어 그 안에 preview.html 을 iframe 으로 띄운다.
    - 여는 단추: data-tpl-view="<폴더 이름>"(TemplateDashboard). 화면에 보이는 이름은 data.templates 의 label(Dashboard)이다.
    - 머리 줄: 이름 · 폭(넓게·태블릿·390) · 테마(밝음·어두움) · 새 탭에서 열기 · 놀이터에서 열기 · 닫기.
+     이름 아래 설명 줄 끝에 그 템플릿의 「에이전트용 문서」(agents/templates/<이름>.md) 링크가 있다. 보기 창 주소를 받은 에이전트가 갈 곳이다.
      폭은 놀이터(playground.js fit)와 같은 방식이다. iframe 은 고른 폭 그대로 두고, 무대가 그보다 좁으면 transform: scale 로 줄인다
      (@media·컨테이너 쿼리가 고른 폭으로 걸린다). 넓게는 1280px 과 무대 폭 가운데 큰 값이다. 무대가 640px 보다 좁으면 390 으로 연다.
    - 주소: 열린 동안 #preview=<폴더 이름>(고른 폭·테마가 있으면 &width=·&theme=)이 붙는다. 단추로 열면 기록을 하나 더해
@@ -33,7 +34,7 @@
     return `<div class="ui-segmented ui-segmented--sm" data-ui="segmented" role="radiogroup" aria-label="${esc(label)}" data-tv="${name}"><span class="ui-segmented__thumb" aria-hidden="true"></span>${options.map(o => `<label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="tv-${name}" value="${o.v}"><span>${o.label}</span></label>`).join("")}</div>`;
   }
 
-  let dlg = null, title, desc, stage, screen, frame, newTab, playLink;
+  let dlg = null, title, desc, stage, screen, frame, newTab, playLink, agentLink;
   /* name: 열린 견본, width·theme: 지금 값, pinned*: 사용자가 고르거나 주소가 정한 값(아니면 무대 폭·쪽 테마를 따른다) */
   const st = { name: null, width: "wide", theme: "light", pinnedWidth: false, pinnedTheme: false };
   let pushed = false;          // 지금 기록이 이 스크립트가 더한 것(단추로 열었거나 앞으로 가기로 돌아왔다) → 닫을 때 history.back()
@@ -48,7 +49,8 @@
       `<dialog class="ui-overlay" id="${ID}" data-ui="dialog" aria-labelledby="${ID}-title" aria-describedby="${ID}-desc">`
       + `<div class="ui-dialog ui-dialog--full app-tpl-view">`
       + `<div class="ui-dialog__head">`
-      + `<div class="app-tpl-view__heading"><h2 class="ui-dialog__title" id="${ID}-title"></h2><p class="app-tpl-view__desc" id="${ID}-desc"></p></div>`
+      + `<div class="app-tpl-view__heading"><h2 class="ui-dialog__title" id="${ID}-title"></h2>`
+      + `<p class="app-tpl-view__meta"><span class="app-tpl-view__desc" id="${ID}-desc"></span><a class="ui-link app-tpl-view__agent" type="text/markdown" data-tv-agent hidden>에이전트용 문서</a></p></div>`
       + `<div class="ui-dialog__tools">${segmented("width", "미리보기 폭", WIDTHS)}${segmented("theme", "미리보기 테마", MODES)}`
       + `<a class="ui-btn ui-btn--text ui-btn--sm" data-tv-newtab target="_blank" rel="noopener"><i class="ui-icon" data-icon="export"></i><span>새 탭<span class="app-tpl-view__more">에서 열기</span></span></a>`
       + `<a class="ui-btn ui-btn--text ui-btn--sm" data-tv-play><i class="ui-icon" data-icon="play"></i><span>놀이터<span class="app-tpl-view__more">에서 열기</span></span></a></div>`
@@ -63,6 +65,7 @@
     screen = dlg.querySelector(".app-tpl-view__screen");
     newTab = dlg.querySelector("[data-tv-newtab]");
     playLink = dlg.querySelector("[data-tv-play]");
+    agentLink = dlg.querySelector("[data-tv-agent]");
 
     dlg.addEventListener("change", e => {
       const box = e.target.closest("[data-tv]");
@@ -153,9 +156,18 @@
     mountFrame();
     newTab.setAttribute("href", src());
     playLink.setAttribute("href", S.frame.href(`playground.html?template=${encodeURIComponent(name)}`));
+    /* 그 템플릿의 짝 문서. 주소는 쪽 <head> 의 짝 문서 링크(data-agent-for="Template<이름>", agents.py 의 head_links)에서 읽는다 */
+    const md = agentHref(name);
+    agentLink.hidden = !md;
+    if (md) agentLink.setAttribute("href", md); else agentLink.removeAttribute("href");
     check("width", st.width);
     check("theme", st.theme);
     fit();
+  }
+
+  function agentHref(name) {
+    const l = [...document.querySelectorAll('link[rel="alternate"][type="text/markdown"][data-agent-for]')].find(x => x.getAttribute("data-agent-for") === name);
+    return l ? l.getAttribute("href") : "";
   }
 
   /* ── 주소(#preview=) ── */

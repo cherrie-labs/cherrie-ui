@@ -17,7 +17,14 @@ const BUILT = [
 const BUILDS = ['scripts/build_bundle.py', 'scripts/build_dist.py', 'examples/sample-site/system/build.py'];
 // 문서 사이트 쪽 HTML 의 겉 틀 뼈대(build.py 의 shell.py 가 다시 쓴다). 컴포넌트를 더하고 빌드를 빠뜨리면 정적 탐색이 낡는다
 const SYS = 'examples/sample-site/system';
-for (const f of (await fs.readdir(path.join(root, SYS))).sort()) if (f.endsWith('.html') && (await fs.readFile(path.join(root, SYS, f), 'utf8')).includes('data-shell="frame"')) BUILT.push(`${SYS}/${f}`);
+// theme-preview.html 처럼 틀이 없는 쪽도 <head> 의 짝 문서 링크는 빌드가 쓴다
+for (const f of (await fs.readdir(path.join(root, SYS))).sort()) if (f.endsWith('.html')) BUILT.push(`${SYS}/${f}`);
+// 문서 사이트 밖 HTML 의 <head> 짝 문서 링크(agents.py 의 write_heads): 부품 미리보기, 샘플 사이트의 쪽, 저장소 첫 주소와 샘플 묶음 첫 주소
+const marked = async rel => (await fs.readFile(path.join(root, rel), 'utf8').catch(() => '')).includes('<!-- 에이전트용 짝 문서:');
+for (const n of (await fs.readdir(path.join(root, 'components'))).sort()) if (await marked(`components/${n}/preview.html`)) BUILT.push(`components/${n}/preview.html`);
+for (const d of (await fs.readdir(path.join(root, 'examples/sample-site'), { withFileTypes: true })).filter(e => e.isDirectory() && e.name !== 'system').map(e => e.name).sort())
+  for (const f of (await fs.readdir(path.join(root, 'examples/sample-site', d))).sort()) if (f.endsWith('.html') && await marked(`examples/sample-site/${d}/${f}`)) BUILT.push(`examples/sample-site/${d}/${f}`);
+BUILT.push('index.html', 'examples/sample-site/index.html');
 // 에이전트용 짝 문서(agents/**/*.md)·llms.txt 둘·루트 AGENTS.md 와 skills/armatura/SKILL.md 의 주소 규칙 표(build.py 의 agents.py 가 쓴다).
 // 컴포넌트를 더하거나 README 를 고치고 빌드를 빠뜨리면 에이전트가 낡은 마크업을 옮긴다. 짝 문서는 빌드가 새로 만들거나 지운 파일도 잡도록 목록을 견준다
 const agentFiles = async () => (await fs.readdir(path.join(root, SYS, 'agents'), { recursive: true })).filter(f => f.endsWith('.md')).map(f => `${SYS}/agents/${f.split(path.sep).join('/')}`).sort();

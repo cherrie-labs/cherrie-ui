@@ -22,6 +22,8 @@ import os
 import re
 from pathlib import Path
 
+from agents import strip_agent_head
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 
@@ -98,7 +100,7 @@ def asset_files(codes, themes):
 
 def template_code(name, preview, comp_dir):
     """템플릿 미리보기 → 놀이터 편집 칸에 넣을 HTML 문서. standalone.js 가 없으면 멈춘다(어디에 Armatura 를 넣을지 모른다)."""
-    text = CARD_LINE.sub("", preview, count=1)
+    text = strip_agent_head(CARD_LINE.sub("", preview, count=1))
     if not STANDALONE.search(text):
         raise SystemExit(f"components/{name}/preview.html 에 <script src=\"../standalone.js\"></script> 가 없다. 놀이터가 Armatura 를 넣을 자리를 모른다.")
     text = STANDALONE.sub("", text, count=1)

@@ -176,19 +176,26 @@ README의 「해야 할 것」「하지 말 것」 절 끝에 `html` 코드 블�
 | `component.html?name=Template<이름>` | `agents/templates/<이름>.md` | 템플릿 README, `preview.html` 전체(「이 템플릿 스타일로 만들기」 순서, 배치 부품과 쓰인 부품) |
 | `foundations-<쪽>.html` | `agents/foundations/<쪽>.md` | `docs/foundations/<쪽>.md` 전부, 그 쪽 토큰 표(`tokens.json` 값, 검색 색인이 정한 토큰 → 쪽) |
 | `samples.html?site=<폴더>` | `agents/samples/<폴더>.md` | 사이트 README·`capture.json`의 쪽 |
+| `templates.html#preview=Template<이름>`(템플릿 보기 창) | `agents/templates/<이름>.md` | 위 템플릿 짝 문서 그대로. 카드를 누르면 주소가 이 꼴이 되어, 사람이 「이 템플릿 스타일로」 하며 가장 흔히 주는 주소다 |
+| `components/<이름>/preview.html`(「새 탭에서 열기」·「미리보기만 따로 열기」) | `agents/components/<이름>.md`, 템플릿은 `agents/templates/<이름>.md` | 위 컴포넌트·템플릿 짝 문서 그대로 |
+| `examples/sample-site/<폴더>/<쪽>.html`(샘플 사이트의 쪽) | `agents/samples/<폴더>.md` | 위 사이트 설명 짝 문서 그대로 |
+| `component.html`(이름 없음) · `theme-preview.html`(테마 쪽 iframe) | `agents/components.md` · `agents/themes.md` | 목록 쪽 · 테마 쪽 짝 문서 그대로 |
 | 그 밖의 `<쪽>.html` | `agents/<쪽>.md` | 시작하기 `USING.md`, 원칙 `docs/principles.md`, 패턴 `patterns.md`, 문구 `copy.md`, 고치는 법 `docs/maintaining.md`·`repository.md`·`extending.md`, 변경 기록 `CHANGELOG.md` 맨 위 날짜 절(한 절이 100KB 가까워 나머지는 날짜와 쪽 주소만), 테마 `themes/themes.json`·`themes/README.md`, 목록 쪽은 `data.js`의 목록 |
 
 컴포넌트·템플릿 짝 문서는 차례가 같다: 한 줄 설명 → 불러올 파일(공개 주소와 복사 경로, 글꼴, 테마·밀도) → 언제 쓰나 → 마크업 → 예시 묶음 → 소비자가 주는 것 → 해야 할 것 → 하지 말 것 → 좁은 폭 → 접근성(키 표, 색 대비 요약) → 행동·움직임 → 그 밖의 README 절 → 관련(짝 문서 링크) → 끝나면 확인할 것(콘솔 오류, 아이콘, 두 테마, 390px 넘침, 키보드, `check_spacing.py`). README에 「해야 할 것」「하지 말 것」「좁은 폭」 절이 없으면 없다고 적고 따를 공통 규칙으로 잇는다. 원천의 상대 링크는 공개 주소(https://yjun1806.github.io/armatura/…)로, 짝 문서가 있는 원천은 짝 문서 주소로 바꾼다. 파일 하나만 받아도 링크가 살도록 짝 문서끼리 절대 주소로 잇고, 글 속 주소는 `<…>`로 감싸 뒤에 붙는 조사가 주소로 읽히지 않게 한다.
 
-쪽 안에서 짝 문서를 가리키는 자리는 셋이다.
+쪽 안에서 짝 문서를 가리키는 자리는 넷이다.
 
 - `<head>` 끝의 `<link rel="alternate" type="text/markdown" href="agents/….md">`와 `llms.txt` 링크. 표지 주석 사이를 `shell.py`가 다시 쓴다. 쿼리로 내용이 바뀌는 `component.html`·`samples.html`은 이름마다 한 줄(`data-agent-for="<이름>"`, `component.html` 123줄)을 둔다. 쿼리는 정적 파일이 읽지 못하므로, 스크립트 없이 HTML을 읽는 에이전트가 이름으로 고를 수 있는 목록을 둔 것이다. 쪽마다 정적 HTML(`component/Button.html` 같은)을 만드는 길은 쪽 122개가 더 생기고 상세 쪽 주소가 둘이 되어 버렸다.
+- 템플릿 보기 창(`template-viewer.js`) 이름 아래 설명 줄 끝의 「에이전트용 문서」. 주소는 `templates.html`·`component.html` `<head>`의 템플릿마다 한 줄(`data-agent-for="Template<이름>"`)에서 읽는다. 창 뒤 쪽 머리의 링크는 그 쪽(템플릿 목록)의 짝 문서 그대로다.
 - `<main>` 맨 앞의 `<noscript>` 한 줄. `<head>`를 버리고 본문만 글로 바꾸는 가져오기 도구도 짝 문서 경로와 주소 규칙을 읽는다. 스크립트가 도는 화면에는 보이지 않는다.
 - 쪽 머리 맨 아래의 「에이전트용 문서」 링크(`app.js`의 `placeAgentLink`, `ui-link`, `body-sm`·`text-2`). 쪽 머리 메타 줄 크기라 제목·설명보다 한참 작다. 링크만 늘어선 상세 쪽 메타 줄(「README.md 원문」 옆)에는 그 끝에, 글로 된 메타 줄이 있거나 없는 쪽에는 한 줄을 따로 둔다. 원천 설명 글 끝에 붙이면 그 글의 일부로 읽혔다(2026-12-08 테마 쪽 「원천 … → themes/<id>.css 에이전트용 문서」). 없는 컴포넌트 상세에는 두지 않는다.
 
-`llms.txt`는 저장소 루트(공개 주소 https://yjun1806.github.io/armatura/llms.txt)와 이 폴더에 같은 글로 있다. 시작 순서, 주소 규칙 표, 짝 문서 전체 목록(시작과 안내 · 기초 규칙 · 컴포넌트 · 템플릿 · 샘플 사이트)이다. 짝 문서를 모두 이은 `llms-full.txt`는 두지 않는다. 153개를 이으면 4,088KB(2026-12-08, `build.py`가 「에이전트용 짝 문서」 줄에 찍는 합계)라 한 번에 읽기에 크다. 루트 `AGENTS.md`와 `skills/armatura/SKILL.md`의 주소 규칙 표도 `agents.py`의 `ADDRESS_RULES`에서 쓴다.
+문서 사이트 밖 HTML도 `<head>`에 같은 표지 주석 묶음을 둔다(`agents.py`의 `write_heads`): 부품 미리보기 `components/<이름>/preview.html` 122개, 샘플 사이트의 쪽, 저장소 첫 주소 `index.html`(공개 주소 https://yjun1806.github.io/armatura/)과 샘플 묶음 첫 주소 `examples/sample-site/index.html`. 첫 주소 둘은 넘기기만 하는 쪽이라 넘김(meta refresh)을 따르지 않는 가져오기 도구가 본문만 보므로, 본문에도 `llms.txt`·`AGENTS.md` 링크를 손으로 적어 둔다. 미리보기 마크업을 옮겨 쓰는 템플릿 「전체 마크업」과 놀이터는 이 묶음을 뺀다(`strip_agent_head`). 옮긴 자리에서는 상대 주소가 틀린다. 짝 문서의 「원천」 줄이 저장소 폴더를 가리킬 때는 GitHub 폴더 보기(`https://github.com/yjun1806/armatura/tree/main/…`)로 잇는다. GitHub Pages는 `index.html` 없는 폴더를 404로 돌려준다.
 
-`node tools/capture/test-agent-docs.mjs`가 짝 문서 수 = 쪽 수, 주소 규칙대로의 파일, 짝 문서 · `llms.txt` · `AGENTS.md` · `SKILL.md`의 공개 주소 링크(2026-12-08 7,681개)가 저장소의 실제 파일인지, 상대 링크와 조사가 붙은 주소가 없는지, 쪽 `<head>` 링크, `file://`로 연 쪽 12개의 「에이전트용 문서」가 실제 파일로 가는지 본다. `test-built-fresh.mjs`가 빌드를 빠뜨린 짝 문서를 잡는다.
+`llms.txt`는 저장소 루트(공개 주소 https://yjun1806.github.io/armatura/llms.txt)와 이 폴더에 같은 글로 있다. 시작 순서, 주소 규칙 표, 짝 문서 전체 목록(시작과 안내 · 기초 규칙 · 컴포넌트 · 템플릿 · 샘플 사이트)이다. 짝 문서를 모두 이은 `llms-full.txt`는 두지 않는다. 153개를 이으면 4,090KB(2026-12-08, `build.py`가 「에이전트용 짝 문서」 줄에 찍는 합계)라 한 번에 읽기에 크다. 루트 `AGENTS.md`와 `skills/armatura/SKILL.md`의 주소 규칙 표도 `agents.py`의 `ADDRESS_RULES`에서 쓴다.
+
+`node tools/capture/test-agent-docs.mjs`가 짝 문서 수 = 쪽 수, 주소 규칙대로의 파일, 짝 문서 · `llms.txt` · `AGENTS.md` · `SKILL.md`의 공개 주소 링크(2026-12-08 7,682개)가 저장소의 실제 파일인지, 상대 링크와 조사가 붙은 주소가 없는지, 쪽 `<head>` 링크, 문서 사이트 폴더의 HTML 파일마다 주소 규칙이 가리키는 짝 문서가 있는지, 문서 사이트 밖 HTML 158개의 `<head>` 링크가 주소 규칙과 같은지, `file://`로 연 쪽 12개와 템플릿 보기 창(주소로 연 것과 카드를 눌러 연 것)의 「에이전트용 문서」가 실제 파일로 가는지 본다. 폴더 주소는 그 폴더에 `index.html`이 있을 때만 산 링크로 센다. `test-built-fresh.mjs`가 빌드를 빠뜨린 짝 문서를 잡는다.
 
 ## 주소로 여는 상태
 
