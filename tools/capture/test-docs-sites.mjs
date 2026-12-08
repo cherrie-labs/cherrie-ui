@@ -70,11 +70,12 @@ try {
   page = await open('examples/sample-site/system/getting-started.html', { width: 390, touch: true });
   const search = await box(page, '.ui-top-nav .app-top-search');
   const themeBtn = await box(page, '.ui-top-nav .app-top-theme');
+  const repoBtn = await box(page, '.ui-top-nav .app-top-repo');
   const menu = await box(page, '.ui-top-nav .ui-top-nav__toggle');
   near(search.height, 44, '390 손가락 화면 검색 아이콘 단추 높이'); near(search.width, 44, '390 손가락 화면 검색 아이콘 단추 폭');
   near(themeBtn.height, 44, '390 손가락 화면 테마 아이콘 단추 높이');
   near(menu.height, 44, '390 손가락 화면 메뉴 단추 높이');
-  near(menu.left + 14, 16, '390 메뉴 아이콘 왼쪽 = 쪽 여백선'); near(themeBtn.right - 14, 390 - 16, '390 테마 아이콘 오른쪽 = 쪽 여백선');
+  near(menu.left + 14, 16, '390 메뉴 아이콘 왼쪽 = 쪽 여백선'); near(repoBtn.right - 14, 390 - 16, '390 맨 끝 아이콘(GitHub 저장소) 오른쪽 = 쪽 여백선');
   assert.equal(await page.$eval('.app-top-start', el => el.getClientRects().length), 0, '390 시작하기 알약은 숨는다');
   await page.done();
 

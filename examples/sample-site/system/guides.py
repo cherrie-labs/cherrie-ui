@@ -377,7 +377,7 @@ def copy_doc():
 # ── 변경 기록 ─────────────────────────────
 
 def changelog():
-    """CHANGELOG.md 의 ## 절은 날짜(2026-12-08) 하나다. 판 번호는 두지 않는다.
+    """CHANGELOG.md 의 ## 절은 날짜(2026-12-08) 하나다. 판(v0.1.N)마다의 변경은 GitHub 릴리스가 따로 쌓으므로 절 제목에 판을 쓰지 않는다.
     절 id 는 날짜에서 만든다(`d-2026-12-08`). 위에서 매긴 순번이면 새 날짜 절을 열 때마다 밖에서 걸어 둔 고리가 다른 날을 가리킨다."""
     doc, _ = sections((ROOT / "CHANGELOG.md").read_text(), prefix="v")
     for s in doc["sections"]:

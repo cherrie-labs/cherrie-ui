@@ -18,6 +18,7 @@
 | `docs/principles.md`·`docs/foundations/` | 원칙과 기초 규칙. 문서 사이트 「원칙」·「기초」 쪽의 글이다 |
 | `docs/platform.md`·`docs/extending.md`·`docs/decisions.md` | 브라우저 기능과 스크립트 행동, 바꾸고 더하는 법, 사용자 결정으로 정한 예외의 이유 |
 | `ROADMAP.md`·`docs/maintaining.md` | 앞으로 할 일, 고친 뒤 다시 만들고 검사하는 순서 |
+| `VERSION`·`.github/workflows/release.yml`·`scripts/versioning.py` | 주·부 판(`0.1`), PR이 병합될 때마다 판 태그·릴리스를 만들고 판을 찍은 사본을 Pages에 올리는 워크플로, 그 워크플로가 부르는 판 셈·판 찍기(`docs/maintaining.md` 「판과 릴리스」) |
 
 ```bash
 python3 scripts/build_tokens.py     # tokens.json → tokens.css, themes/themes.json → themes/*.css
@@ -26,6 +27,7 @@ python3 scripts/build_dist.py       # dist/ 합본과 규칙 요약 파일
 python3 scripts/build_rules.py --check   # dist/AGENTS.armatura.md 가 docs/·USING.md 와 맞는지
 python3 scripts/check_contrast.py   # 글자·바탕 대비 검사
 python3 scripts/brand.py "#E64885"  # 대표색 하나로 brand 열 단계 만들기
+python3 scripts/test_versioning.py # 판 셈(임시 git 저장소)과 판 찍기 시험
 ```
 
 만든 파일(`tokens.css` · `components/bundle.*` · `components/Catalog/preview.html` · `dist/` · `examples/sample-site/system/assets/data.js`·`component-docs.js`, README 의 `count:` 표식 안 숫자)은 손으로 고치지 않는다. 브랜치를 합칠 때 이 파일들이 충돌하면 원본(`src/` · `components/*/README.md`·`preview.html` · `tokens.json`)만 풀고, main 위에서 위 명령과 `python3 examples/sample-site/system/build.py`를 다시 돌려 만든다.

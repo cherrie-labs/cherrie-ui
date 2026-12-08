@@ -108,25 +108,21 @@ class StaleTest(unittest.TestCase):
 
 
 class PasteTest(unittest.TestCase):
-    """USING.md 「AI 도구에 붙여 넣기」 안내문이 가리키는 원본 파일이 실제로 있는지 본다"""
+    """USING.md 「AI 도구에 붙여 넣기」 안내문은 원본 경로 없이 공개 llms.txt 한 곳만 가리킨다(시작 순서는 llms.txt 가 적는다)"""
 
-    def test_paste_paths_exist(self):
+    def test_paste_points_to_llms_txt(self):
         using = (ROOT / "USING.md").read_text(encoding="utf-8")
         body = br.section(using, "AI 도구에 붙여 넣기", 2, "USING.md")
         prompt = re.search(r"```text\n(.*?)\n```", body, re.S)
         self.assertIsNotNone(prompt, "안내문 코드 블록(```text)이 없다")
         text = prompt.group(1)
-        # 「~/Documents/projects/armatura/」 뒤나 낱말 앞의 원본 상대 경로(dist/…, components/…/, scripts/…)와 대문자 .md 파일
-        text = text.replace("~/Documents/projects/armatura/", "")
-        paths = set(re.findall(r"(?<![\w/~.:@])((?:[a-z_]+/)+[\w.*]*/?|[A-Z]+(?:\.[a-z]+)?\.md)", text))
-        # 안내문의 네 단계(가져오기 · 규칙 읽기 · 견본에서 시작 · 검사)가 가리키는 파일
-        for p in ("USING.md", "docs/principles.md", "docs/foundations/", "dist/AGENTS.armatura.md", "components/Template*/", "scripts/check_spacing.py"):
-            self.assertIn(p.rstrip("/"), {x.rstrip("/") for x in paths} | {x.split("armatura/", 1)[-1] for x in paths}, p)
-        for p in sorted(paths):
-            if p in ("AGENTS.md", "CLAUDE.md", "AGENTS.armatura.md"):  # 가져다 쓰는 프로젝트 쪽 파일
-                continue
-            matches = list(ROOT.glob(p.rstrip("/") or p))
-            self.assertTrue(matches, f"안내문의 {p} 가 원본에 없다")
+        urls = re.findall(r"https://\S+", text)
+        self.assertEqual(urls, ["https://yjun1806.github.io/armatura/llms.txt"], text)
+        # 공개 주소가 가리키는 파일(루트 llms.txt)이 원본에 있고 「시작 순서」 절을 둔다
+        llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
+        self.assertIn("## 시작 순서", llms)
+        # 원본 상대 경로(dist/…, docs/…, scripts/…)를 안내문에 다시 적지 않는다
+        self.assertEqual(re.findall(r"(?<![\w/~.:@])(?:[a-z_]+/)+[\w.*]+", text.replace(urls[0], "")), [], text)
 
 
 class GettingStartedIdsTest(unittest.TestCase):

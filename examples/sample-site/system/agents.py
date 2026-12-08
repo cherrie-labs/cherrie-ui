@@ -20,10 +20,15 @@ import json
 import os
 import re
 from pathlib import Path
+import sys
 from urllib.parse import parse_qs, urlsplit
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
+from versioning import DEV_LINE, RELEASES, REPO, read_version  # noqa: E402
+
+MINOR = read_version(ROOT)  # VERSION 파일의 주·부 판(0.1)
 SYS = "examples/sample-site/system"
 PUBLIC = "https://yjun1806.github.io/armatura/"
 AGENTS = "agents"
@@ -77,6 +82,23 @@ COMMENT_LINE = re.compile(r"^\s*<!--.*-->\s*$")
 
 def pub(repo_rel):
     return PUBLIC + repo_rel
+
+
+def pinned(repo_rel, tag=f"v{MINOR}.<N>"):
+    """판을 고정한 jsDelivr 주소. 태그(v<주>.<부>.<N>)는 PR 이 병합될 때마다 .github/workflows/release.yml 이 단다"""
+    return f"https://cdn.jsdelivr.net/gh/{REPO}@{tag}/{repo_rel}"
+
+
+# 「불러올 파일」 머리 설명. 공개 주소는 main 을 따라 바뀌고, 판 고정 주소는 태그 하나에 묶인다
+LOAD_NOTE = [
+    "시험에는 공개 주소를 바로 부른다. 공개 주소는 저장소 `main`을 내보내므로 PR이 병합될 때마다 바뀐다. "
+    "제품에는 판을 고정한 주소를 부르거나 그 판의 파일을 내려받는다.",
+    "",
+    f"판은 `v{MINOR}.<N>` 꼴이고, PR이 병합될 때마다 N이 하나씩 오른다. 판 목록과 판마다 바뀐 내용은 <{RELEASES}>에 있다. "
+    "판 고정 주소의 `<N>`에 고른 판 번호를 넣는다. "
+    f"내려받으려면 `curl -fsSLO {RELEASES}/download/v{MINOR}.<N>/armatura.css`(스크립트는 `armatura.js`)로 그 판의 릴리스 파일을 받는다. "
+    f"릴리스 파일은 첫 줄에 판 머리(`/* Armatura @v{MINOR}.<N> …`)가 찍혀 있다.",
+]
 
 
 def pair_url(md_rel):
@@ -259,16 +281,14 @@ class Common:
     def load(self, name=None, density=None, template=False):
         pre, mono = self.fonts
         rows = [
-            "| 무엇 | 공개 주소(시험용) | 복사 경로(Armatura 저장소 안) |",
-            "| --- | --- | --- |",
-            f"| CSS(토큰 포함) | {pub('dist/armatura.css')} | `dist/armatura.css` |",
-            f"| 스크립트 | {pub('dist/armatura.js')} | `dist/armatura.js` |",
-            f"| 본문 글꼴 Pretendard | {pre} | 없음(CDN) |",
-            f"| 코드 글꼴 IBM Plex Mono | {mono} | 없음(CDN) |",
+            "| 무엇 | 공개 주소(시험용) | 판 고정 주소(제품용) | 복사 경로(Armatura 저장소 안) |",
+            "| --- | --- | --- | --- |",
+            f"| CSS(토큰 포함) | {pub('dist/armatura.css')} | {pinned('dist/armatura.css')} | `dist/armatura.css` |",
+            f"| 스크립트 | {pub('dist/armatura.js')} | {pinned('dist/armatura.js')} | `dist/armatura.js` |",
+            f"| 본문 글꼴 Pretendard | {pre} | 왼쪽과 같다 | 없음(CDN) |",
+            f"| 코드 글꼴 IBM Plex Mono | {mono} | 왼쪽과 같다 | 없음(CDN) |",
         ]
-        out = ["## 불러올 파일", "",
-               "공개 주소는 저장소 `main`을 그대로 내보내므로 예고 없이 바뀐다. 시험에는 공개 주소를, 제품에는 내려받은 파일을 쓴다"
-               f"(`curl -fsSLO {pub('dist/armatura.css')}`, `curl -fsSLO {pub('dist/armatura.js')}` 또는 `git clone https://github.com/yjun1806/armatura.git`).", ""]
+        out = ["## 불러올 파일", ""] + LOAD_NOTE + [""]
         out += rows + [""]
         if not template:
             out += ["```html", "<!doctype html>", f'<html lang="ko" data-theme="light" data-density="{density or "regular"}">', "<head>",
@@ -707,7 +727,7 @@ def index_doc(p, common, plist):
     what = next((l for l in intro.split("\n\n") if not l.startswith("<") and l.strip()), "")
     what = re.sub(r"<!-- count:\w+ -->(\d+)<!-- /count -->", r"\1", what)
     out = [f"# Armatura", "", what.strip(), ""]
-    out += meta_block(p, [pub("README.md")]) + [""]
+    out += meta_block(p, [pub("README.md")]) + [f"- {DEV_LINE}", ""]
     out += start_order(common)
     out += ["## 문서 사이트 주소 → 짝 문서", "", "문서 사이트 쪽마다 에이전트용 짝 문서가 하나씩 있다. 받은 쪽 주소를 아래 규칙으로 바꿔 연다.", ""] + address_table() + [""]
     out += [f"전체 목록은 <{pub('llms.txt')}>에 종류별로 있다. 짝 문서는 {len(plist)}개다.", ""]
@@ -880,6 +900,7 @@ def llms_txt(plist, common, size):
            "이 파일은 에이전트가 Armatura 로 화면을 만들 때 여는 목록이다. 문서 사이트 쪽마다 짝을 이루는 에이전트용 마크다운(짝 문서)이 있다. "
            f"짝 문서 하나에 불러올 파일 · 마크업 · 해야 할 것과 하지 말 것 · 좁은 폭 · 접근성 · 끝나면 확인할 것이 다 있다. "
            f"`examples/sample-site/system/build.py`가 원천에서 만든다. 저장소 진입 안내는 <{pub('AGENTS.md')}>.", "",
+           DEV_LINE, "",
            f"짝 문서를 모두 이은 llms-full.txt 는 두지 않는다. {len(plist)}개를 이으면 {size // 1024:,}KB 라 한 번에 읽기에 크다. 일에 필요한 짝 문서만 연다.", ""]
     out += start_order(common)
     out += ["## 문서 사이트 주소 → 짝 문서", ""] + address_table() + [""]
