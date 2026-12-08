@@ -539,6 +539,14 @@ def build():
         "/* build.py(playground.py)가 만든 파일. 손으로 고치지 않는다 — components/Template*·preview.html·themes/ 를 바꾸면\n"
         "   python3 examples/sample-site/system/build.py 를 다시 실행한다. */\n"
         f"window.PlaygroundData = {json.dumps(pg, ensure_ascii=False, separators=(',', ':'))};\n")
+    # 놀이터 미리보기에 글로 넣을 파일(tokens.css · bundle.css · bundle.js · 견본 테마 · 템플릿·예시가 부르는 파일).
+    # 미리보기는 sandbox srcdoc 이라 file:// 에서 저장소 파일을 부르지 못한다(playground.py 머리 설명)
+    pg_assets = playground.build_assets(pg)
+    pga_target = HERE / "assets" / "playground-assets.js"
+    pga_target.write_text(
+        "/* build.py(playground.py)가 만든 파일. 손으로 고치지 않는다 — tokens.css·components/bundle.*·themes/·템플릿이 부르는 파일을 바꾸면\n"
+        "   python3 examples/sample-site/system/build.py 를 다시 실행한다. */\n"
+        f"window.PlaygroundAssets = {json.dumps(pg_assets, ensure_ascii=False, separators=(',', ':'))};\n")
     # 미리보기 예시 묶음(data-example) 표시 검사: 빠진 부품이 하나라도 있으면 쓴 뒤 종료 코드 1로 끝낸다
     problems = [(n, p) for n, d in docs.items() for p in d.pop("problems")]
     examples = sum(len(d["examples"]) for d in docs.values())
@@ -548,7 +556,7 @@ def build():
     idx = data["search"]
     print(f"썼다: {target.relative_to(ROOT)} (색 {len(data['colors'])}개, 컴포넌트 {len(comps)}개, 샘플에서 안 쓴 것 {len(unused)}개, "
           f"템플릿 {len(templates)}개(분류 {len(data['templateCategories'])}), 상세 절 {doc_target.name}, "
-          f"놀이터 {pg_target.name}(템플릿 {len(pg['templates'])}·예시 {len(pg['examples'])}·견본 테마 {len(pg['themes'])}), "
+          f"놀이터 {pg_target.name}(템플릿 {len(pg['templates'])}·예시 {len(pg['examples'])}·견본 테마 {len(pg['themes'])}, 미리보기에 넣을 파일 {len(pg_assets)}개 {pga_target.stat().st_size // 1024}KB), "
           f"샘플 사이트 {len(data['samples'])}개(썸네일 없는 것 {sum(1 for x in data['samples'] if not x['thumb'])}개), 탐색 쪽 {pages}개·아직 없는 쪽 {planned}개, 검색 색인 토큰 {len(idx['tokens'])}개·클래스 {len(idx['classes'])}개)")
     print(f"미리보기 예시 묶음 {examples}개, 표시 누락 {len(problems)}건")
     # README 「언제 쓰나」 규약(쓸 때·쓰지 않을 때를 소제목으로 가른다)은 경고만 한다. 복사해 간 제품의 README 가 어겨도 빌드는 된다

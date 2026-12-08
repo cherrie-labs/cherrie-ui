@@ -62,11 +62,14 @@ node tools/capture/test-image-check.mjs     # 같은 띠 반복·그림 폭 판�
 node tools/capture/test-capture-checks.mjs  # 고정 저장소: scroll·mermaid 실패, 긴 쪽 조각, 모달 창 높이, 늦게 그린 쪽 기다리기, 반복 애니메이션 2초
 node tools/capture/test-templates-page.mjs  # 문서 사이트 템플릿 쪽: 분류 탭·썸네일·탐색·템플릿 상세·「Template」을 뗀 이름·크게 보기 대화상자(여백·키보드·주소·뒤로·앞으로 가기·절 위치가 있는 주소에서 닫은 뒤 포커스와 스크롤)·패턴 쪽 화면 견본 링크
 node tools/capture/test-themes-page.mjs     # 문서 사이트 테마 쪽: 테마 고르기·견본 화면 값·폭·붙는 목록·CSS 복사(실패 포함)·글꼴 받기·넘침
-node tools/capture/test-playground.mjs  # 문서 사이트 놀이터: 편집→미리보기·sandbox 격리·템플릿 15개 첫 상호작용·테마·밀도·폭(1280 줄여 보기)·공유 주소·내려받기·불러오기·「놀이터에서 열기」
+node tools/capture/test-playground.mjs  # 문서 사이트 놀이터: file:// 로 연 미리보기에 CSS·JS·사진이 실림(막힌 불러오기 0)·편집→미리보기·sandbox 격리·템플릿 15개 첫 상호작용·테마·밀도·폭(1280 줄여 보기)·공유 주소·내려받기·불러오기·「놀이터에서 열기」
+node tools/capture/test-file-scheme.mjs  # 문서 사이트 모든 쪽을 file:// 로: 콘솔 「Not allowed to load local resource」 0, iframe 마다 tokens.css·주 단추 바탕
 node tools/capture/test-template-data.mjs # 데이터 화면 견본 셋(Table·Analytics·Inbox)의 배치와 행동
 node tools/capture/test-narrow-lists.mjs    # 좁은 칸의 RowList 끝선·시작선, SectionSummary 타일 수 × 칸 폭
 node tools/capture/test-frame-checks.mjs    # 틀 검사 넷과 날 z-index 양성·음성, 조립 예시 일곱 개를 700~1100px 1px씩 훑어 접기 일치 0
 ```
+
+캡처(`capture.mjs`)와 쪽 시험 대부분은 저장소를 http 서버(`127.0.0.1`)로 열지만, 문서 사이트와 샘플 사이트는 파일을 바로 여는 것(`file://`)이 기본이다. 둘은 출처가 불투명한 문서에서 갈린다. http 에서는 sandbox srcdoc iframe 도 같은 서버의 파일을 부르지만, `file://` 에서는 「Not allowed to load local resource」로 막힌다. 그래서 놀이터 미리보기가 사용자 화면에서는 꾸밈 없는 글이었는데 캡처는 정상으로 찍혔다(2026-12-08). `test-file-scheme.mjs`가 문서 사이트 모든 쪽(놀이터 템플릿·컴포넌트 상세·템플릿 크게 보기 대화상자 포함)을 `file://`로 열어 이 차이를 막는다.
 
 `test-narrow-lists.mjs`는 빌드된 `tokens.css`·`components/bundle.css`로 미리보기 견본 밖의 경우를 잰다. 미리보기에는 타일 8개·행 11개짜리 견본 하나뿐이라 캡처 검사로는 타일 수와 칸 순서가 바뀌는 경우를 못 본다. `RowList`(목록 폭 358px)는 끝 칸 오른쪽 끝이 모든 행(`+n` 행 포함)에서 행 끝과 같은지, 둘째 줄 첫 칸이 제목 시작선에 서는지(제목 바로 뒤가 숨긴 `data-collapse` 칸이어도), 제목 바로 뒤가 끝 칸이면 행 끝에 서는지 본다. `SectionSummary`는 타일 1~30개 × 칸 폭 23가지(280~2560px)에서 마지막 줄이 타일 하나면 그 타일이 줄 끝까지 닿는지, 한 칸이 148px 이상인지 본다. 고치기 전 규칙을 덧씌운 음성 견본에서는 같은 판정이 걸려야 한다.
 
