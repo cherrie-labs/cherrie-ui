@@ -11,7 +11,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright-core';
+import { launchBrowser } from './browser.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const tokens = await fs.readFile(path.join(root, 'tokens.css'), 'utf8');
@@ -68,7 +68,7 @@ ${css}</style></head><body class="ui-root" style="margin:0;padding:16px">${body}
 const DENSITIES = ['compact', 'regular', 'spacious'];
 const ICON = { 1200: { compact: 32, regular: 40, spacious: 40 }, 390: { compact: 32, regular: 40, spacious: 40 } };
 
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const browser = await launchBrowser();
 try {
   for (const width of [1200, 390]) {
     const page = await browser.newPage({ viewport: { width, height: 1400 } });

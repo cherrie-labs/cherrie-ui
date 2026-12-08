@@ -18,7 +18,7 @@
 //    가운데 덩어리 하나인 견본(로그인·오류·빈 화면)도 빈 면이 아니라 그 덩어리가 찍힌다.
 // --check 는 찍지 않고 결과 폴더의 파일만 본다: 컴포넌트마다 두 장이 있는지, 크기가 맞는지, 빈 썸네일이 없는지.
 // 결과: components/Catalog/thumbs/<이름>-light.jpg · <이름>-dark.jpg
-import { chromium } from 'playwright-core';
+import { launchBrowser } from './browser.mjs';
 import fs from 'node:fs/promises';
 import http from 'node:http';
 import path from 'node:path';
@@ -93,7 +93,7 @@ const server = http.createServer(async (req, res) => {
 });
 await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
 const origin = `http://127.0.0.1:${server.address().port}`;
-const browser = await chromium.launch({ channel: 'chrome' });
+const browser = await launchBrowser();
 
 // 그림 바이트가 빈 썸네일인지 브라우저 캔버스로 센다
 const judge = await browser.newPage();

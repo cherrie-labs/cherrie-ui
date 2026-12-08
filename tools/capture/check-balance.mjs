@@ -9,7 +9,7 @@ import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright-core';
+import { launchBrowser } from './browser.mjs';
 import { auditPage } from './audit.mjs';
 import { loadLayoutTokens } from './layout-tokens.mjs';
 import { eagerImagesInit, loadImages } from './images.mjs';
@@ -58,7 +58,7 @@ const server = http.createServer(async (req, res) => {
 });
 await new Promise(r => server.listen(0, '127.0.0.1', r));
 const origin = `http://127.0.0.1:${server.address().port}`;
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const browser = await launchBrowser();
 const results = [];
 try {
   const context = await browser.newContext({ viewport: { width: 1200, height: 900 }, locale: 'ko-KR', timezoneId: 'Asia/Seoul' });

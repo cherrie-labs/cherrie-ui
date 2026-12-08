@@ -1,9 +1,10 @@
 # 화면 캡처 검사
 
-저장소 루트에서 실행한다. 설치된 Google Chrome을 쓰며 브라우저를 따로 내려받지 않는다. Node.js 20 이상이 필요하다.
+저장소 루트에서 실행한다. Node.js 20 이상이 필요하다. 브라우저는 Playwright 전용 창 없는 브라우저(`chromium-headless-shell`, 약 100MB)를 한 번 내려받아 쓴다(`browser.mjs`). 설치된 Google Chrome은 창 없는 모드여도 macOS에서 켜질 때마다 Dock 아이콘·창이 잠깐 나타나고 띄우는 데 더 오래 걸려서 바꿨다. 전용 브라우저가 없으면 경고를 내고 설치된 Chrome으로 대신 띄운다.
 
 ```sh
 npm ci --prefix tools/capture
+node tools/capture/node_modules/playwright-core/cli.js install chromium-headless-shell
 node tools/capture/capture.mjs
 node tools/capture/capture.mjs --only Dialog,DataTable,Cover --out out/capture/sample
 node tools/capture/capture.mjs --only 'Sample-*' --out out/capture/sample-site
@@ -11,6 +12,8 @@ node tools/capture/capture.mjs --compare out/capture/sample --out out/capture/ne
 node tools/capture/capture.mjs --only Card,Table --widths 1440,1200 --out out/capture/wide
 node tools/capture/capture.mjs --changed --out out/capture/changed   # origin/main 과 견줘 바뀐 파일이 닿는 화면만
 ```
+
+설치 도구가 내려받기 100% 뒤 압축 풀기에서 멈추면(Node 26에서 확인) 끄고, 로그에 나온 zip 주소를 `curl -L -o hs.zip <주소>`로 받아 `unzip -q hs.zip -d ~/Library/Caches/ms-playwright/chromium_headless_shell-<번호>`로 푼 뒤 그 폴더에 빈 `INSTALLATION_COMPLETE` 파일을 만든다.
 
 **바뀐 것만 찍기(`--changed [기준]`).** 기준(기본 `origin/main`)과의 차이와 커밋 안 된 변경을 모아 찍을 화면을 고른다(`changed.mjs`). 병합 전 확인은 이것으로 하고, 인자 없는 전체 캡처는 토큰을 바꿨거나 여러 단계를 합친 뒤 한 번 돌린다.
 

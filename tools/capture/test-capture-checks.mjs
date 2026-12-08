@@ -15,7 +15,7 @@ const page = (body, script = '') => `<!doctype html><html><head><style>body{marg
 const tall = n => Array.from({ length: n }, (_, i) => `<p style="margin:0;height:100px">줄 ${i + 1}</p>`).join('');
 try {
   await fs.mkdir(path.join(fixture, 'tools/capture'), { recursive: true });
-  for (const name of ['capture.mjs', 'audit.mjs', 'images.mjs', 'layout-tokens.mjs', 'image-check.mjs', 'png.mjs']) await fs.copyFile(path.join(here, name), path.join(fixture, 'tools/capture', name));
+  for (const name of ['capture.mjs', 'audit.mjs', 'images.mjs', 'layout-tokens.mjs', 'image-check.mjs', 'png.mjs', 'browser.mjs']) await fs.copyFile(path.join(here, name), path.join(fixture, 'tools/capture', name));
   await fs.symlink(path.join(here, 'node_modules'), path.join(fixture, 'tools/capture/node_modules'));
   await fs.writeFile(path.join(fixture, 'tokens.css'), 'html{--bg:white;--text:black}');
   await fs.mkdir(path.join(fixture, 'components'), { recursive: true });

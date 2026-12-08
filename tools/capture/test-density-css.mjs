@@ -5,13 +5,13 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright-core';
+import { launchBrowser } from './browser.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const tokens = await fs.readFile(path.join(root, 'tokens.css'), 'utf8');
 const doc = (density, body) => `<!doctype html><html${density ? ` data-density="${density}"` : ''}><head><style>${tokens}</style></head><body>${body}</body></html>`;
 
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const browser = await launchBrowser();
 try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 800 } });
   const read = (id, names) => page.evaluate(([id, names]) => {

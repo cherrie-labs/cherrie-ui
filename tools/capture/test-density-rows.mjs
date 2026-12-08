@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright-core';
+import { launchBrowser } from './browser.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const tokens = await fs.readFile(path.join(root, 'tokens.css'), 'utf8');
@@ -34,7 +34,7 @@ const table = d => `<section data-density="${d}" id="t-${d}"><div class="ui-tabl
 const doc = body => `<!doctype html><html><head><style>${tokens}
 ${css}</style></head><body class="ui-root" style="margin:0;padding:16px">${body}</body></html>`;
 
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const browser = await launchBrowser();
 try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 900 } });
   await page.setContent(doc(['compact', 'regular', 'spacious'].map(table).join('')));

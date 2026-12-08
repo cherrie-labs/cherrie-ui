@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright-core';
+import { launchBrowser } from './browser.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const bundle = await fs.readFile(path.join(root, 'components/bundle.js'), 'utf8');
@@ -32,7 +32,7 @@ ${table('unknown', tabs('data-rows', ['tight', 'default', 'comfortable'], 'defau
   <tr data-key="c"><td data-col="name">이도윤</td><td data-col="n">3</td></tr></tbody></table></div>
 </body></html>`;
 
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const browser = await launchBrowser();
 try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 800 } });
   const errors = [];

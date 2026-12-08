@@ -4,12 +4,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright-core';
+import { launchBrowser } from './browser.mjs';
 import { auditIconStart } from './audit.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const css = (await fs.readFile(path.join(root, 'tokens.css'), 'utf8')) + (await fs.readFile(path.join(root, 'components/bundle.css'), 'utf8'));
 const svg = '<svg viewBox="0 0 16 16"><rect width="16" height="16"/></svg>';
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const browser = await launchBrowser();
 try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 900 } });
   const run = async body => { await page.setContent(`<!doctype html><html data-theme="light"><style>${css}</style><body class="ui-root" style="margin:0;padding:16px">${body}</body></html>`); return page.evaluate(auditIconStart); };

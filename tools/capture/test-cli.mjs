@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
-import { chromium } from 'playwright-core';
+import { launchBrowser } from './browser.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const fixture = await fs.mkdtemp(path.join(os.tmpdir(), 'armatura-capture-test-'));
 async function run(args) {
@@ -21,7 +21,7 @@ try {
   await fs.mkdir(path.join(fixture, 'tools/capture'), {recursive:true});
   await fs.mkdir(path.join(fixture, 'components/Good'), {recursive:true});
   await fs.mkdir(path.join(fixture, 'components/Bad'), {recursive:true});
-  for (const name of ['capture.mjs','audit.mjs','images.mjs','layout-tokens.mjs','image-check.mjs','png.mjs']) await fs.copyFile(path.join(here,name),path.join(fixture,'tools/capture',name));
+  for (const name of ['capture.mjs','audit.mjs','images.mjs','layout-tokens.mjs','image-check.mjs','png.mjs','browser.mjs']) await fs.copyFile(path.join(here,name),path.join(fixture,'tools/capture',name));
   await fs.symlink(path.join(here,'node_modules'),path.join(fixture,'tools/capture/node_modules'));
   await fs.writeFile(path.join(fixture,'tokens.css'),'html{--bg:white;--text:black}');
   await fs.writeFile(path.join(fixture,'components/bundle.css'),'body{margin:0;min-height:100px}');
@@ -43,7 +43,7 @@ try {
   const same = JSON.parse(await fs.readFile(path.join(fixture,'same/report.json')));
   assert(same.captures.every(c=>c.comparison.percent >= 0 && c.comparison.percent <= .5),JSON.stringify(same.captures.map(c=>({condition:c.condition,comparison:c.comparison})),null,2));
   // Replace previous PNGs with black screenshots: all four must be changed, without failing.
-  const browser=await chromium.launch({channel:'chrome',headless:true});
+  const browser=await launchBrowser();
   try {
     const page=await browser.newPage();
     for(const c of report.captures.filter(c=>c.component==='Good')) {

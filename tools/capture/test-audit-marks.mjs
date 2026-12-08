@@ -11,7 +11,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright-core';
+import { launchBrowser } from './browser.mjs';
 import { audit, auditPage } from './audit.mjs';
 import { loadLayoutTokens } from './layout-tokens.mjs';
 
@@ -20,7 +20,7 @@ const tokens = await fs.readFile(path.join(root, 'tokens.css'), 'utf8');
 const css = await fs.readFile(path.join(root, 'components/bundle.css'), 'utf8');
 const js = await fs.readFile(path.join(root, 'components/bundle.js'), 'utf8');
 
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const browser = await launchBrowser();
 const page = await browser.newPage({ viewport: { width: 800, height: 600 } });
 async function load(body, { bundle = true, script = true } = {}) {
   await page.goto('about:blank'); // setContent 는 창(window)을 다시 쓰므로 번들이 한 번만 돌지 않게 새 창에서 연다

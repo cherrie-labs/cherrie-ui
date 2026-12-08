@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright-core';
+import { launchBrowser } from './browser.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const tokens = await fs.readFile(path.join(root, 'tokens.css'), 'utf8');
@@ -41,7 +41,7 @@ const oldSummaryCss = `.ui-section-summary .ui-section-summary__list { grid-temp
   .ui-section-summary .ui-section-summary__list { --_cols: 4 !important; }
   ${[[5, 5], [1, 1], [2, 2], [3, 3], [4, 4], [6, 3], [9, 3], [10, 5]].map(([n, c]) => `.ui-section-summary[data-n="${n}"] .ui-section-summary__list { --_cols: ${c} !important; }`).join('\n')}`;
 
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const browser = await launchBrowser();
 try {
   const page = await browser.newPage({ viewport: { width: 2600, height: 900 } });
 

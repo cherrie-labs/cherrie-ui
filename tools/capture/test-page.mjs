@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright-core';
+import { launchBrowser } from './browser.mjs';
 import { auditPage, PAGE_GATES, PAGE_WARNINGS } from './audit.mjs';
 import { loadLayoutTokens, bundleClasses, componentReadmes } from './layout-tokens.mjs';
 
@@ -24,7 +24,7 @@ const options = { spacing, classes: bundleClasses(bundleCss, bundleJs, await com
   assert(!options.classes.includes('ui-stack--48'));
 }
 
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const browser = await launchBrowser();
 const page = await browser.newPage();
 async function run(body, { width = 1200, html = 'lang="ko" data-density="regular"', css = '' } = {}) {
   await page.setViewportSize({ width, height: 900 });

@@ -8,7 +8,7 @@ import fs from 'node:fs/promises';
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright-core';
+import { launchBrowser } from './browser.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const tokens = await fs.readFile(path.join(root, 'tokens.css'), 'utf8');
@@ -24,7 +24,7 @@ await new Promise(r => server.listen(0, '127.0.0.1', r));
 const origin = `http://127.0.0.1:${server.address().port}`;
 const doc = body => `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${tokens}\n${css}\nbody{margin:0}</style><script>${js.replace(/<\/script/gi, '<\\/script')}</script></head><body class="ui-root">${body}</body></html>`;
 
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const browser = await launchBrowser();
 const context = await browser.newContext({ locale: 'ko-KR' });
 await context.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => r.abort());
 const near = (a, b, msg) => assert(Math.abs(a - b) <= 0.5, `${msg}: ${a} ≠ ${b}`);

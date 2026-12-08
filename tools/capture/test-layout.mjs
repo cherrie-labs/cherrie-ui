@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
-import { chromium } from 'playwright-core';
+import { launchBrowser } from './browser.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { auditLayout } from './audit.mjs';
 import { loadLayoutTokens } from './layout-tokens.mjs';
 const tokens = await loadLayoutTokens(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'));
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const browser = await launchBrowser();
 try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 900 } });
   await page.setContent(`<!doctype html><style>

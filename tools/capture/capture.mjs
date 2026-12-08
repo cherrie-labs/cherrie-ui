@@ -5,7 +5,7 @@ import os from 'node:os';
 import http from 'node:http';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright-core';
+import { launchBrowser } from './browser.mjs';
 import { audit, auditLayout, auditPage, auditNarrow, auditWrap, auditIconStart, auditHitOverlap, PAGE_GATES, NARROW_GATES, WRAP_WARNINGS } from './audit.mjs';
 import { loadLayoutTokens, bundleClasses, componentReadmes } from './layout-tokens.mjs';
 import { eagerImagesInit, loadImages } from './images.mjs';
@@ -244,7 +244,7 @@ try {
   });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const origin = `http://127.0.0.1:${server.address().port}`;
-  browser = await chromium.launch({ channel: 'chrome', headless: true });
+  browser = await launchBrowser();
   report.browser = browser.version();
   // 쪽마다 따로 연 컨텍스트에서 찍는다. 한 컨텍스트를 함께 쓰면 같은 사이트의 다른 쪽이 localStorage 를 바꿔
   // 같은 상태 화면이 조건마다 달라졌다(store-checkout-done 이 어떤 조건에서는 빈 장바구니로 찍혔다)
@@ -271,7 +271,7 @@ try {
       try { const ctx = await jobContext(job); return { ctx, page: await ctx.newPage() }; }
       catch (error) {
         if (attempt || used.isConnected()) throw error;
-        if (browser === used) relaunching ||= chromium.launch({ channel: 'chrome', headless: true }).then(b => { browser = b; report.browserRelaunched = (report.browserRelaunched || 0) + 1; }).finally(() => { relaunching = null; });
+        if (browser === used) relaunching ||= launchBrowser().then(b => { browser = b; report.browserRelaunched = (report.browserRelaunched || 0) + 1; }).finally(() => { relaunching = null; });
         await relaunching;
       }
     }
