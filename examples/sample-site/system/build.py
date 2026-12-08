@@ -272,7 +272,6 @@ NAV = [
         ("principles", "principles.html", "원칙"),
     ]),
     ("foundations", "기초", [
-        ("tokens", "tokens.html", "토큰"),
         ("foundations-color", "foundations-color.html", "색"),
         ("foundations-type", "foundations-type.html", "글자"),
         ("foundations-space", "foundations-space.html", "간격과 밀도"),
@@ -282,6 +281,8 @@ NAV = [
         ("foundations-icons", "foundations-icons.html", "아이콘"),
         ("foundations-layout", "foundations-layout.html", "레이아웃"),
         ("foundations-accessibility", "foundations-accessibility.html", "접근성"),
+        # 토큰 쪽은 위 쪽들이 저마다 다루는 토큰 값을 한곳에 모은 찾아보기다. 기초의 상위가 아니므로(접근성·레이아웃·아이콘은 토큰만이 아니다) 맨 끝에 둔다
+        ("tokens", "tokens.html", {"fixed": "토큰 전체"}),
     ]),
     ("components", "컴포넌트", [
         ("components", "components.html", {"fixed": "전체 목록"}),
@@ -302,8 +303,8 @@ NAV = [
     ("samples", "샘플", [
         ("samples", "samples.html", {"fixed": "전체 목록"}),
     ]),
-    # 묶음 이름이 원천에 없어 머리 없이 둔다(맡은 범위가 넷을 따로 불렀다). 탐색은 묶음 제목 없이 네 줄, 이전·다음은 쪽 이름만 적는다
-    ("guides", "", [
+    # 화면을 짤 때 되풀이해 찾는 해법(패턴)과 표준 문구(문구)
+    ("guides", "가이드", [
         ("patterns", "patterns.html", "패턴"),
         ("content", "content.html", "문구"),
         ("changelog", "changelog.html", "변경 기록"),

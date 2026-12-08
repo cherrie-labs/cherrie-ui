@@ -201,7 +201,7 @@
   .app-top-theme__icon[hidden] { display: none; }
   @container ui-top-nav (max-width: 599.98px) {
     .app-top-start { display: none; }
-    .app-top-theme { margin-inline-end: var(--_flush); }
+    .app-top-repo { margin-inline-end: var(--_flush); }
   }
 
   /* 쪽 끝 이전·다음: 구분선 절처럼 선 위아래가 같은 간격(gap-section)이다 */
@@ -324,7 +324,12 @@
   .app-icon-search { inline-size: min(100%, calc(var(--space-64) * 4)); }
   .app-icon-grid { list-style: none; margin: 0; padding: 0; }
   /* 칸은 Card(ui-card--compact)다. 여기서는 가운데 정렬만 */
-  .app-icon-cell { align-items: center; text-align: center; }
+  .app-icon-cell { position: relative; align-items: center; text-align: center; }
+  /* 이름은 칸 폭 전체를 쓰고 붙임표에서 꺾는다. 이름과 「부품 N개」를 한 덩어리로 묶고 이름 칸에 두 줄 자리를 잡아, 「부품 N개」 줄이 칸마다 같은 높이에 온다.
+     복사 단추는 이름 옆에 두면 이름 폭을 줄여 한 줄로 들어갈 이름도 꺾이므로 칸 오른쪽 위 모서리에 둔다 */
+  .app-icon-cell__text { display: grid; grid-template-rows: auto auto; justify-items: center; align-content: start; inline-size: 100%; gap: var(--space-4); }
+  .app-icon-cell__name { display: grid; align-items: start; inline-size: 100%; min-block-size: 2lh; font-family: var(--font-mono); color: var(--text); text-wrap: balance; }
+  .app-icon-cell__copy { position: absolute; inset-block-start: var(--space-4); inset-inline-end: var(--space-4); }
   .app-icon-cell__glyph { display: grid; place-items: center; block-size: var(--control-md); color: var(--text); }
 
   /* 대비 견본: 그 테마의 바탕 위에 그 글자·선 색 */

@@ -11725,12 +11725,6 @@ window.SystemData = {
     "label": "기초",
     "items": [
      {
-      "key": "tokens",
-      "href": "tokens.html",
-      "label": "토큰",
-      "exists": true
-     },
-     {
       "key": "foundations-color",
       "href": "foundations-color.html",
       "label": "색",
@@ -11782,6 +11776,12 @@ window.SystemData = {
       "key": "foundations-accessibility",
       "href": "foundations-accessibility.html",
       "label": "접근성",
+      "exists": true
+     },
+     {
+      "key": "tokens",
+      "href": "tokens.html",
+      "label": "토큰 전체",
       "exists": true
      }
     ],
@@ -11866,7 +11866,7 @@ window.SystemData = {
    },
    {
     "id": "guides",
-    "label": "",
+    "label": "가이드",
     "items": [
      {
       "key": "patterns",
@@ -26877,6 +26877,15 @@ window.SystemData = {
      },
      {
       "name": "git-pull-request",
+      "weights": [
+       "bold",
+       "fill",
+       "regular"
+      ],
+      "components": []
+     },
+     {
+      "name": "github-logo",
       "weights": [
        "bold",
        "fill",
