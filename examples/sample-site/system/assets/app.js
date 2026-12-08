@@ -608,10 +608,10 @@
   }
   /* 샘플 사이트 썸네일: tools/capture/sample-thumbs.mjs 가 찍은 880×550 그림(사이트 첫 화면 1200×750). 템플릿 썸네일처럼 늦게 불러오지 않는다 */
   const SAMPLE_THUMBS = "assets/sample-thumbs/";
-  /* 카드는 880×550, 설명 화면(large)은 2040×1275 그림을 쓴다 — 설명 화면 그림 틀(약 1020px)에 카드 그림을 늘려 쓰면 흐리다 */
+  /* 카드는 880×550, 설명 화면(large)은 2400×1500 그림을 쓴다 — 설명 화면 그림 틀(본문 칸 끝까지, 최대 1200px)에 카드 그림을 늘려 쓰면 흐리다 */
   function sampleThumb(x, large) {
     if (!x.thumb) return '<span class="ui-aspect__placeholder"><i class="ui-icon" data-icon="image"></i><span>미리보기 그림이 없다</span></span>';
-    const suffix = large ? "-large" : "", size = large ? 'width="2040" height="1275"' : 'width="880" height="550"';
+    const suffix = large ? "-large" : "", size = large ? 'width="2400" height="1500"' : 'width="880" height="550"';
     return `<img src="${SAMPLE_THUMBS}${esc(x.dir)}-${theme()}${suffix}.jpg" data-sample-thumb="${esc(x.dir)}" data-sample-suffix="${suffix}" alt="" loading="eager" decoding="async" ${size}>`;
   }
   document.addEventListener("docs:theme", () => {

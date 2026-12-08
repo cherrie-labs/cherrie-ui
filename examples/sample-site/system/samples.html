@@ -27,6 +27,15 @@
       </div>
       <span class="ui-sr-only">불러오는 중</span>
     </div>
+    <script>/* shell.py: 주소의 ?site= 로 정적 탐색의 지금 항목과 쪽 머리 · 본문 뼈대를 사이트 설명 모양으로 바꾼다(app.js 가 진짜 틀로 바꾸기 전) */(function () {
+      var s = (new URLSearchParams(location.search).get("site") || "").replace(/["\\]/g, ""), nav = document.querySelector(".ui-page-shell__nav[data-shell-static]");
+      var a = s && nav && nav.querySelector('a[href="samples.html?site=' + s + '"]'), h = document.querySelector(".ui-page > .ui-page-header[data-shell-static]"), v = document.getElementById("view");
+      if (!a || !h || !v) return;
+      nav.querySelectorAll("[aria-current]").forEach(function (c) { c.removeAttribute("aria-current"); }); a.setAttribute("aria-current", "page");
+      h.insertAdjacentHTML("afterbegin", "<div class=\"app-shell-crumb\"><span class=\"ui-skeleton ui-skeleton--text\"></span></div>"); var d = h.querySelector(".app-shell-desc"); d.classList.add("app-shell-desc--site"); d.innerHTML = "<span class=\"ui-skeleton ui-skeleton--text\"></span><span class=\"ui-skeleton ui-skeleton--text\"></span>"; d.insertAdjacentHTML("afterend", "<p class=\"ui-page-header__meta\"><span class=\"ui-skeleton ui-skeleton--text\"></span></p>");
+      h.querySelector(".ui-page-header__row").insertAdjacentHTML("beforeend", "<div class=\"ui-page-header__actions app-shell-actions\"><span class=\"ui-skeleton\"></span></div>");
+      v.innerHTML = "<div class=\"ui-stack ui-stack--block\" aria-hidden=\"true\"><div class=\"ui-aspect app-sample__shot\" style=\"--_ratio: 16 / 10\"><span class=\"ui-skeleton\"></span></div></div><span class=\"ui-sr-only\">불러오는 중</span>";
+    })();</script>
   </main>
 </div>
 

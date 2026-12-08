@@ -24,6 +24,8 @@ REGION = re.compile(r'<a class="ui-app-shell__skip" href="#main">본문으로 �
 VIEW_HEAD = re.compile(r'^ *<span class="ui-skeleton ui-skeleton--(?:title|text)"></span>\n', re.M)
 MAIN = re.compile(r'<main id="main"[^>]*>')
 VIEW = re.compile(r'    <div id="view" class="ui-page__body">\n.*?\n    </div>\n(?=  </main>)', re.S)
+# 지난 빌드가 #view 뒤에 둔 샘플 쪽 스크립트(SAMPLE_SCRIPT). 다시 쓸 때 걷어 낸다
+SAMPLE_SCRIPT_RE = re.compile(r'    <script>/\* shell\.py: 주소의 \?site= .*?</script>\n', re.S)
 STATIC_LINE = re.compile(r'    <(?:header|aside) class="ui-page(?:-header|__aside)"[^\n]*data-shell-static[^\n]*\n')
 SK = '<span class="ui-skeleton ui-skeleton--text"></span>'
 
@@ -172,6 +174,26 @@ DETAIL_SCRIPT = ('<script>/* shell.py: 주소의 ?name= 으로 정적 탐색의 
                  '})();</script>\n')
 
 
+# 샘플 쪽(samples.html)도 파일 하나가 목록과 사이트 설명(?site=<폴더>)을 보인다. 주소의 ?site= 가 왼쪽 탐색의 사이트 줄과 맞으면
+# 지금 항목을 그 줄로 옮기고, 쪽 머리 뼈대를 설명 쪽 모양(제목 위 경로 한 줄 · 제목 줄 단추 자리 · 설명(쪽 안쪽 600 미만 두 줄, 넓으면 한 줄) · 메타 한 줄)으로, 본문 뼈대를 첫 화면 그림 자리(16:10)로 바꾼다.
+# 없는 폴더 이름이면 목록 쪽(경고 + 카드 격자)이 그려지므로 그대로 둔다. #view 뒤에 두어 쪽 머리 · 본문 뼈대가 이미 있을 때 돈다
+SAMPLE_HEAD = f'<div class="app-shell-crumb">{SK}</div>'
+SAMPLE_META = f'<p class="ui-page-header__meta">{SK}</p>'
+# 제목 줄 오른쪽 README · 사이트 열기 단추 자리. 좁은 화면(390)에서는 제목 아래 줄로 꺾여 본문 칸을 내리므로 뼈대에도 둔다
+SAMPLE_ACTIONS = '<div class="ui-page-header__actions app-shell-actions"><span class="ui-skeleton"></span></div>'
+SAMPLE_BODY = ('<div class="ui-stack ui-stack--block" aria-hidden="true"><div class="ui-aspect app-sample__shot" style="--_ratio: 16 / 10">'
+               '<span class="ui-skeleton"></span></div></div><span class="ui-sr-only">불러오는 중</span>')
+SAMPLE_SCRIPT = ('    <script>/* shell.py: 주소의 ?site= 로 정적 탐색의 지금 항목과 쪽 머리 · 본문 뼈대를 사이트 설명 모양으로 바꾼다(app.js 가 진짜 틀로 바꾸기 전) */(function () {\n'
+                 '      var s = (new URLSearchParams(location.search).get("site") || "").replace(/["\\\\]/g, ""), nav = document.querySelector(".ui-page-shell__nav[data-shell-static]");\n'
+                 '      var a = s && nav && nav.querySelector(\'a[href="samples.html?site=\' + s + \'"]\'), h = document.querySelector(".ui-page > .ui-page-header[data-shell-static]"), v = document.getElementById("view");\n'
+                 '      if (!a || !h || !v) return;\n'
+                 '      nav.querySelectorAll("[aria-current]").forEach(function (c) { c.removeAttribute("aria-current"); }); a.setAttribute("aria-current", "page");\n'
+                 f'      h.insertAdjacentHTML("afterbegin", {json.dumps(SAMPLE_HEAD, ensure_ascii=False)}); var d = h.querySelector(".app-shell-desc"); d.classList.add("app-shell-desc--site"); d.innerHTML = {json.dumps(SK * 2, ensure_ascii=False)}; d.insertAdjacentHTML("afterend", {json.dumps(SAMPLE_META, ensure_ascii=False)});\n'
+                 f'      h.querySelector(".ui-page-header__row").insertAdjacentHTML("beforeend", {json.dumps(SAMPLE_ACTIONS, ensure_ascii=False)});\n'
+                 f'      v.innerHTML = {json.dumps(SAMPLE_BODY, ensure_ascii=False)};\n'
+                 '    })();</script>\n')
+
+
 def render(data, ic, page_file, text):
     """쪽 HTML 하나의 겉 틀 뼈대를 다시 쓴 글을 돌려준다. 틀이 없는 쪽(theme-preview)은 그대로 돌려준다"""
     if 'data-shell="frame"' not in text:
@@ -181,7 +203,7 @@ def render(data, ic, page_file, text):
         raise SystemExit(f"shell.py: {page_file} 의 쪽 틀 모양이 README 「쪽 틀」 뼈대와 다르다(</main> · </div> 를 줄마다 둔다)")
     block = m.group(0)
     main = MAIN.search(block).group(0)
-    view = VIEW.search(STATIC_LINE.sub("", block))
+    view = VIEW.search(SAMPLE_SCRIPT_RE.sub("", STATIC_LINE.sub("", block)))
     if not view:
         raise SystemExit(f"shell.py: {page_file} 의 #view 를 찾지 못했다")
     key = re.search(r'<body[^>]*data-page="([^"]+)"', text).group(1)
@@ -196,6 +218,8 @@ def render(data, ic, page_file, text):
         nav = side_nav(data, ic, section, key)
     header = head(page_file == "component.html")
     body = VIEW_HEAD.sub("", view.group(0))
+    if page_file == "samples.html":
+        body += SAMPLE_SCRIPT
     aside = toc(ic) if 'data-frame="read"' in main and page_file not in NO_TOC else ""
     out = ('<a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>\n'
            '<!-- 겉 틀 뼈대: build.py(shell.py)가 쪽마다 다시 쓴다. 손으로 고치지 않는다. app.js 가 같은 자리의 진짜 틀로 바꾼다 -->\n'

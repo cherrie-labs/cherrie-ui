@@ -119,9 +119,10 @@
     .ui-dialog__tools .ui-btn:has(.app-tpl-view__more) > .ui-icon { display: none; }
   }
 
-  /* 샘플 쪽(samples.html): 카드는 템플릿 카드와 같은 모양이다. 사이트 설명의 첫 화면 그림은 본문 폭을 다 쓰되 읽는 폭(prose-max)의 1.5배에서 멈춘다 */
-  .app-sample__shot { max-inline-size: calc(var(--prose-max) * 1.5); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+  /* 샘플 쪽(samples.html): 카드는 템플릿 카드와 같은 모양이다. 사이트 설명의 첫 화면 그림은 쪽 머리 단추·절과 같은 본문 칸 끝까지 간다(쪽 안 오른쪽 끝선 하나) */
+  .app-sample__shot { border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
   .app-sample__shot img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+  .app-sample__shot > .ui-skeleton { display: block; block-size: 100%; border-radius: 0; } /* 겉 틀 뼈대(shell.py)의 그림 자리 */
 
   /* 테마 쪽(themes.html): 화면이 1100px 이상이면 왼쪽 목록(side-width) · 오른쪽 견본 화면, 그보다 좁으면 목록 위 · 견본 아래.
      목록 칸 폭은 옆 칸 폭(side-width)의 1.25배다 — 카드 안 설명이 세 줄 안에 든다.
@@ -186,6 +187,8 @@
   .app-shell-desc > .ui-skeleton:last-child { inline-size: 60%; }
   .app-shell-crumb { display: flex; align-items: center; block-size: var(--type-body-sm-line); }
   .app-shell-crumb > .ui-skeleton { inline-size: calc(var(--space-64) * 2); }
+  @container ui-page (min-width: 600px) { .app-shell-desc--site > .ui-skeleton + .ui-skeleton { display: none; } } /* 샘플 설명 쪽 한 줄 설명은 좁은 화면(390)에서 두 줄로 꺾인다 */
+  .app-shell-actions > .ui-skeleton { inline-size: calc(var(--space-64) * 2.5); block-size: var(--control-h); border-radius: var(--radius-md); } /* 샘플 설명 쪽 README · 사이트 열기 단추 둘 */
   .ui-page-header__meta > .ui-skeleton:only-child { inline-size: calc(var(--space-64) * 4); }
   .app-shell-toc__lines > .ui-skeleton { inline-size: 70%; margin-block: var(--space-12); }
   /* 목차 뼈대의 두 모양: 옆에 설 때(목록) · 접힐 때(단추 한 줄). 경계는 page.css 의 채우는 읽는 쪽 접힘(쪽 안쪽 968)과 같다 */
