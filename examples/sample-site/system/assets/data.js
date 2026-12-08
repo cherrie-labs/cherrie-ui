@@ -4622,16 +4622,6 @@ window.SystemData = {
    "thumb": true,
    "usedIn": [
     {
-     "site": "commerce",
-     "name": "소담 공방 주문 관리",
-     "pages": [
-      {
-       "file": "settings.html",
-       "title": "설정"
-      }
-     ]
-    },
-    {
      "site": "blog",
      "name": "느린 기록",
      "pages": [
@@ -5802,6 +5792,10 @@ window.SystemData = {
       {
        "file": "products.html",
        "title": "상품"
+      },
+      {
+       "file": "settings.html",
+       "title": "설정"
       }
      ]
     },
@@ -6025,10 +6019,6 @@ window.SystemData = {
      "site": "workspace",
      "name": "한마당",
      "pages": [
-      {
-       "file": "calendar.html",
-       "title": "일정"
-      },
       {
        "file": "index.html",
        "title": "내 할 일"
@@ -10397,6 +10387,18 @@ window.SystemData = {
       {
        "file": "index.html",
        "title": "오늘 현황"
+      },
+      {
+       "file": "orders.html",
+       "title": "주문"
+      },
+      {
+       "file": "products.html",
+       "title": "상품"
+      },
+      {
+       "file": "settings.html",
+       "title": "설정"
       }
      ]
     },
@@ -10539,6 +10541,10 @@ window.SystemData = {
       {
        "file": "report.html",
        "title": "연간 보고"
+      },
+      {
+       "file": "transactions.html",
+       "title": "거래 내역"
       }
      ]
     }
@@ -16149,6 +16155,10 @@ window.SystemData = {
     "component": "Markdown"
    },
    {
+    "name": "ui-prose--nested",
+    "component": "Markdown"
+   },
+   {
     "name": "ui-prose--raw",
     "component": "Markdown"
    },
@@ -20495,6 +20505,10 @@ window.SystemData = {
          ],
          "rows": [
           [
+           "`Armatura.formLayout.showSummary`가 넘겨받은 오류 목록을 칸의 문서 순서로 다시 줄 세운다. 검사 함수가 칸을 돈 순서대로 적혀 요약과 화면 순서가 달랐다(가입 1단계)",
+           "할 일이 없다. 요약 순서를 일부러 다르게 두던 화면이면 요약을 손으로 그린다"
+          ],
+          [
            "스크립트의 `Armatura.version`(`\"0.2.0\"`)을 지웠다. 판 번호(`tokens.json`의 `version`)와 다른 수라 판을 잘못 읽게 했다",
            "제품 코드가 `Armatura.version`을 읽으면 `undefined`가 된다. 판은 `tokens.json`의 `version`으로 본다"
           ],
@@ -20637,7 +20651,7 @@ window.SystemData = {
          ]
         }
        ],
-       "count": 35
+       "count": 36
       },
       {
        "title": "새로 생긴 것",
@@ -20646,6 +20660,30 @@ window.SystemData = {
         {
          "t": "ul",
          "items": [
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**나란한 절의 본문 윗선 맞추기와 절 안 짧은 본문(2026-12-08):** `ui-grid--align-heads`는 같은 줄 절(`ui-section`)이 머리 행·본문 행을 함께 써(subgrid) 한쪽 머리에만 단추·두 줄 설명이 있어도 목록·표 상자가 같은 높이에서 시작한다(소담 공방 오늘 현황 아래 두 열이 20px 어긋나던 것) 본문 상자는 제 내용 높이에서 끝난다(짧은 목록이 옆 표 높이까지 늘어나 아래 73px가 비던 것). 쪽 검사 「나란한 절 윗선」은 본문 상자가 내용보다 8px 넘게 긴 것도 경고한다. `ui-prose--nested`는 상세 칸·서랍의 「설명」 절처럼 절 제목 아래 놓인 글의 제목을 label 크기로 낮춰 절 제목보다 커지지 않게 한다(한마당 이슈 상세)."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**샘플 사이트 화면 구성 판정(2026-12-08):** 쪽 검사 「제목 순서」(관문)가 절 제목과 그 절 본문 안 글 제목을 견준다. 경고 「나란한 절 윗선」(격자 한 줄 두 절의 본문 윗선이 2px 넘게 어긋남)·「오류 요약 순서」(요약 링크의 칸이 문서 순서가 아님)를 더했다. 「제목 되풀이」는 앱 틀에서 상단 막대 h1 대신 본문 칸의 쪽 제목을 보고, 상세 맨 위 상태 줄의 배지도 알림 제목과 견준다. `node tools/capture/test-site-layout.mjs`가 시험한다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "**소담 공방·살림·한마당·모아 가입 화면 구성(2026-12-08):** 소담 공방 설정에 쪽 제목 「설정」과 가운데 한 열, 상점 닫기를 설정 행 꼴로 바꿨다. 오늘 현황의 세 목록을 카드 목록 하나로 통일하고, 출고할 주문이 없으면 머리 단추를 빼되 두 절은 나란히 둔다(목록을 본문 폭 전체로 펴면 2560px에서 상품 이름과 수량이 1,100px 떨어진다). 주문 상세 알림 제목은 배지를 되풀이하지 않고 다음 할 일을 말하며, 환불 주문의 상품 줄은 「반품됨」, 환불 금액 옆에 차액 까닭을 적는다. 살림은 상단 막대도 상표 「살림」을 쓰고, 오류 상태에서도 프로필 자리를 남기며, 두 알림을 같은 채운 꼴로 맞췄다. 한마당 일정은 달력에 마감 점을 달고 같은 말을 되풀이하던 「이달 마감」 표를 걷었다. 보드 열의 「N개 더 보기」는 보조 단추라 열 폭을 채운 채 글자가 가운데에 서도 줄 시작선 판정에 걸리지 않는다. 세 앱 틀 사이트의 오류·빈 화면은 쪽 제목을 화면 이름으로 남긴다. 모아 가입 오류 요약은 칸 순서이고, 칸 아래 오류 문장은 도움말을 되풀이하지 않고, 칸 아래 오류 문장은 칸 안 예시 글(placeholder)도 되풀이하지 않는다. 전화번호 검사는 줄 바꿈 없는 하이픈(U+2011)·대시를 붙여 넣어도 구분 기호로 지운다. 소담 공방 주문 상세 알림 문구는 상태 사전(`catalog.js`) 한곳에 두고, 상점 잘못 반품은 수량 2개 이상 줄을 「1개 반품됨」으로 적는다."
+            }
+           ]
+          },
           {
            "blocks": [
             {
@@ -21289,7 +21327,7 @@ window.SystemData = {
          ]
         }
        ],
-       "count": 80
+       "count": 83
       }
      ]
     },
@@ -23785,7 +23823,7 @@ window.SystemData = {
           "blocks": [
            {
             "t": "p",
-            "text": "띄운 화면은 `tools/capture/capture.mjs`의 쪽 단위 검사(`auditPage`)가 샘플 사이트의 밝음 1200·700·390px에서 잰다. 관문 열둘(밀도 속성과 섬, 상표와 쪽 제목, 시작선 수, 절 안 시작선, 같은 관계의 다른 단계, 행 높이, 제목 순서, 390px 수렴, 없는 클래스, 제목 아래 < 제목 위, 열 폭 불균형, select 화살표 없음)에 걸리면 캡처가 실패하고 종료 코드가 1이다. 부품 미리보기는 밝음 1200·390px에서 「절 안 시작선」·「열 폭 불균형」·「select 화살표 없음」·견본 묶음 사이의 「같은 관계의 다른 단계」(실패)와 「시작선 수」·표 판정 넷·그림 틀 빈칸(경고)만 잰다. 견본 묶음 사이는 `gap-section` 하나이고, 한 줄에 나란히 둔 견본은 카드·입력 칸 같은 주 상자의 윗선이 같아야 한다(120px 이상 판은 아랫선도). 한 칸에만 상자 위 조작부·긴 이름표가 있으면 이름표 줄을 subgrid로 맞추고, 짝은 생김이 같은 견본끼리 짓는다. 견본 이름표(`pv-cap`)는 견본 위에 블록(`div`)으로 둔다. 리듬 밖 값·끝선 수·제목 되풀이·바닥글 위치·그림 틀 빈칸·한 열 몰림·도움말 되풀이·조사 겹쳐 적기·홀로 꺾인 단추·빈 상태 주 단추 같은 나머지 스물세 판정은 경고로만 남는다. 좁은 폭 검사(`auditNarrow`)는 부품 미리보기와 샘플 사이트의 밝음 모든 폭에서 칸 넘침(입력 값이 칸보다 길거나 칸 안 단추와 겹침, 조작 요소가 칸·화면 밖으로 나감)·누름 높이(600px 미만 44px)·390px 수렴(미리보기의 표·목록 행 44px)을 재고, 걸리면 캡처가 실패한다."
+            "text": "띄운 화면은 `tools/capture/capture.mjs`의 쪽 단위 검사(`auditPage`)가 샘플 사이트의 밝음 1200·700·390px에서 잰다. 관문 열둘(밀도 속성과 섬, 상표와 쪽 제목, 시작선 수, 절 안 시작선, 같은 관계의 다른 단계, 행 높이, 제목 순서, 390px 수렴, 없는 클래스, 제목 아래 < 제목 위, 열 폭 불균형, select 화살표 없음)에 걸리면 캡처가 실패하고 종료 코드가 1이다. 부품 미리보기는 밝음 1200·390px에서 「절 안 시작선」·「열 폭 불균형」·「select 화살표 없음」·견본 묶음 사이의 「같은 관계의 다른 단계」(실패)와 「시작선 수」·표 판정 넷·그림 틀 빈칸(경고)만 잰다. 견본 묶음 사이는 `gap-section` 하나이고, 한 줄에 나란히 둔 견본은 카드·입력 칸 같은 주 상자의 윗선이 같아야 한다(120px 이상 판은 아랫선도). 한 칸에만 상자 위 조작부·긴 이름표가 있으면 이름표 줄을 subgrid로 맞추고, 짝은 생김이 같은 견본끼리 짓는다. 견본 이름표(`pv-cap`)는 견본 위에 블록(`div`)으로 둔다. 리듬 밖 값·끝선 수·제목 되풀이·바닥글 위치·그림 틀 빈칸·한 열 몰림·도움말 되풀이·조사 겹쳐 적기·홀로 꺾인 단추·빈 상태 주 단추·나란한 절 윗선·오류 요약 순서 같은 나머지 스물다섯 판정은 경고로만 남는다. 좁은 폭 검사(`auditNarrow`)는 부품 미리보기와 샘플 사이트의 밝음 모든 폭에서 칸 넘침(입력 값이 칸보다 길거나 칸 안 단추와 겹침, 조작 요소가 칸·화면 밖으로 나감)·누름 높이(600px 미만 44px)·390px 수렴(미리보기의 표·목록 행 44px)을 재고, 걸리면 캡처가 실패한다."
            }
           ]
          }
@@ -24776,10 +24814,10 @@ window.SystemData = {
      "earlier": [],
      "components": [
       "FormLayout",
-      "Stat",
-      "Cluster",
       "Grid",
       "Markdown",
+      "Stat",
+      "Cluster",
       "Section",
       "Stack"
      ],
@@ -29257,7 +29295,7 @@ window.SystemData = {
       {
        "t": "code",
        "lang": "html",
-       "text": "<div class=\"ui-grid ui-grid--3 ui-grid--gap-24\">…</div>\n\n<div class=\"ui-grid ui-grid--12\">\n  <div class=\"ui-grid__span-8\">…</div>\n  <div class=\"ui-grid__span-4\">…</div>\n</div>\n\n<div class=\"ui-grid ui-grid--auto\" style=\"--_min: 200px\">…</div>"
+       "text": "<div class=\"ui-grid ui-grid--3 ui-grid--gap-24\">…</div>\n\n<div class=\"ui-grid ui-grid--12\">\n  <div class=\"ui-grid__span-8\">…</div>\n  <div class=\"ui-grid__span-4\">…</div>\n</div>\n\n<div class=\"ui-grid ui-grid--auto\" style=\"--_min: 200px\">…</div>\n\n<div class=\"ui-grid ui-grid--12 ui-grid--gap-section ui-grid--top ui-grid--align-heads\">\n  <section class=\"ui-grid__span-7 ui-section\"><div class=\"ui-section__header\">…</div><div class=\"ui-table-wrap\">…</div></section>\n  <section class=\"ui-grid__span-5 ui-section\"><div class=\"ui-section__header\">…</div><ul class=\"ui-list ui-list--card\">…</ul></section>\n</div>"
       },
       {
        "t": "ul",
@@ -29291,6 +29329,14 @@ window.SystemData = {
           {
            "t": "p",
            "text": "간격: 없으면 절 안 덩어리 사이(`gap-block`, `regular` 16 · `compact` 12 · `spacious` 24)다. 큰 열 사이는 `ui-grid--gap-section`(`regular` 32)이다. 숫자 변형 `ui-grid--gap-8|12|16|24|32`는 밀도가 바뀌어도 그대로다. 맞춤은 `ui-grid--top`."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "나란한 절의 본문 윗선: `ui-grid--align-heads`. 같은 줄에 놓인 절(`ui-section`, 자식은 머리와 본문 둘)이 머리 행과 본문 행을 함께 쓴다(subgrid). 한쪽 머리에만 단추나 두 줄 설명이 있어도 두 절의 목록·표 상자가 같은 높이에서 시작한다. 본문 상자는 제 내용 높이에서 끝난다(본문 행 높이는 긴 쪽이 정하지만 짧은 쪽 상자가 그만큼 늘어나지 않는다). 절을 칸 걸치기 클래스와 함께 격자 바로 아래에 둔다(감싸는 `div`를 두지 않는다). 768px 미만에서 한 열로 접히면 걸리지 않는다. 쪽 검사 「나란한 절 윗선」이 윗선 어긋남과, 본문 상자가 내용보다 8px 넘게 길어 아래가 비는 것을 경고한다."
           }
          ]
         }
@@ -29939,7 +29985,7 @@ window.SystemData = {
        "frame": "read",
        "full": false,
        "fill": false,
-       "narrow": false,
+       "narrow": true,
        "shell": "AppShell",
        "aside": false
       }
@@ -30482,7 +30528,9 @@ window.SystemData = {
      "그림 틀 빈칸",
      "조사 겹쳐 적기",
      "홀로 꺾인 단추",
-     "빈 상태 주 단추"
+     "빈 상태 주 단추",
+     "나란한 절 윗선",
+     "오류 요약 순서"
     ]
    },
    "examples": {
