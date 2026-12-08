@@ -67,7 +67,7 @@ SystemApp.boot((data, view) => {
       + `<a class="ui-aspect app-comp__thumb app-tpl__thumb" style="--_ratio: 16 / 10" href="${esc(detail)}" tabindex="-1" aria-hidden="true">${SystemApp.templateThumb(t)}</a>`
       + `<div class="ui-card__head"><div><h2 class="ui-card__title" id="tpl-${esc(t.name)}"><a class="app-tpl__link" href="${esc(detail)}">${esc(t.name)}</a></h2><div class="ui-card__meta">${meta}</div></div></div>`
       + `<div class="ui-card__body"><p class="ui-text ui-text--sm ui-text--muted ui-text--clamp-2" title="${esc(t.summary)}">${inline(firstSentence(t.summary))}</p></div>`
-      + `<div class="ui-card__foot"><a class="ui-btn ui-btn--text" href="${ROOT}${esc(t.name)}/README.md">README</a><a class="ui-btn ui-btn--secondary" href="${ROOT}${esc(t.name)}/preview.html" target="_blank" rel="noopener">크게 열기<i class="ui-icon" data-icon="export"></i><span class="ui-sr-only">(새 탭)</span></a></div>`
+      + `<div class="ui-card__foot"><a class="ui-btn ui-btn--text" href="${ROOT}${esc(t.name)}/README.md">README</a><a class="ui-btn ui-btn--secondary" href="${ROOT}${esc(t.name)}/preview.html" target="_blank" rel="noopener">크게 열기<span class="ui-sr-only">(새 탭)</span></a></div>`
       + `</article>`;
   }
 

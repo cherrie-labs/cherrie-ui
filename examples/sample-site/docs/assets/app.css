@@ -13,10 +13,14 @@
      이름이 두 글자씩 꺾이므로, 이 폭에서는 설명 열 폭도 표 자동 배분(width: auto)으로 돌린다 */
   @media (max-width: 599.98px) {
     .app-fn-table td:first-child { white-space: normal; }
-    .app-fn-table td:first-child .ui-code { overflow-wrap: anywhere; }
+    .app-fn-table td:first-child .ui-code { white-space: normal; overflow-wrap: anywhere; }
     /* 짧은 열 규칙(width: 1%)과 남는 폭 열 머리(width: 100%)도 이 폭에서는 자동 배분으로 돌린다 */
     .app-fn-table.ui-table > * > tr > :is(th, td):is(:first-child, .ui-table__primary) { width: auto; }
   }
+
+  /* 매개변수 표의 타입·기본값 코드: 긴 유니언 타입(「ReminderChannel | ReminderChannel[] | (…) => …」)은 낱말 사이 공백에서만 꺾는다.
+     표 안 코드는 기본이 한 줄이라(table.css) 꺾지 않으면 표가 가로로 밀려 설명 열이 칸 밖으로 나간다. 낱말 가운데서는 꺾지 않는다 */
+  .ui-table.app-params td:not(:first-child) code { white-space: normal; overflow-wrap: normal; }
 
   /* 위 막대의 버전 고르기와 검색 단추 */
   /* 버전 묶음은 검색 단추와 다른 일이라 묶음 사이를 16px(막대 동작 간격 4px + 12px) 띄운다 */
@@ -32,8 +36,10 @@
   @media (min-width: 768px) { .app-pager__next { grid-column: 2; } }
 
   /* 변경 기록의 변경 줄 */
-  .app-changes { display: grid; gap: var(--gap-item); margin: var(--gap-item) 0 0; padding: 0; list-style: none; }
-  .app-changes li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: var(--gap-item); }
+  /* 분류 배지는 한 열, 설명은 다음 열이다. 줄마다 따로 격자를 두면 배지 폭에 따라 설명 시작선이 줄마다 달라진다.
+     목록 하나가 두 열을 정하고 줄은 그 열을 물려받는다(subgrid). 분류 이름은 모두 두 글자라 버전끼리도 시작선이 같다 */
+  .app-changes { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--gap-item); margin: var(--gap-item) 0 0; padding: 0; list-style: none; }
+  .app-changes li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; }
 
   @media (max-width: 767px) {
     .app-search__text, .app-search__keys { display: none; }

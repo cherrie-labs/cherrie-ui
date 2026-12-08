@@ -133,7 +133,7 @@ App.ready(() => {
   const check = App.validator(form, [
     { id: "c-name", check: App.rules.required("이름을 입력해 주세요.") },
     { id: "c-store", check: App.rules.required("가게 이름을 입력해 주세요. 가게가 여럿이면 대표 가게 하나만 적습니다.") },
-    { id: "c-tel", check: App.rules.phone("전화번호를 입력해 주세요. 이 번호로 전화드립니다.") },
+    { id: "c-tel", check: App.rules.phone("전화번호를 입력해 주세요.") },
     { id: "c-kind", check: App.rules.required("업종을 골라 주세요. 맞는 것이 없으면 「기타」를 고릅니다.") },
     { id: "c-agree", check: App.rules.checked("동의해야 문의를 보낼 수 있습니다. 상자를 체크해 주세요.") }
   ]);
@@ -190,7 +190,6 @@ App.ready(() => {
   }
 
   /* 가게 장면 사진(shared/images.js 가 생기면 채워진다) */
-  App.photo($("photo-features"), "places", 0, "손님이 줄 서는 가게 앞 장면");
   App.photo($("photo-contact"), "places", 1, "가게 카운터 장면");
   App.avatar($("staff-0"), 0);
 

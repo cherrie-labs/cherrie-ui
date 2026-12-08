@@ -137,6 +137,11 @@ try {
   near(full.left, 240 + 32, '1920 data-width="full" 쪽 왼쪽'); near(full.right, 1920 - 32, '1920 data-width="full" 쪽 오른쪽');
   // 상단 막대 제목도 같은 x 에서 시작한다(1440 에서는 두 식이 같은 값이라 1920 에서 잰다)
   near((await box(page, '#fx-bar-title')).left, (await box(page, '#fx-full-title')).left, '1920 data-width="full" 막대 제목 x = 쪽 제목 x');
+  // 2560: full 쪽도 상한(content-max 1200 + 옆 칸 240 × 2 = 1680)에서 멈추고 본문 칸(2320) 가운데에 선다. 막대 제목도 같은 x
+  await page.setViewportSize({ width: 2560, height: 900 }); await page.waitForTimeout(100);
+  const wide = await box(page, '#fx-full');
+  near(wide.left, 240 + 320, '2560 data-width="full" 쪽 왼쪽(상한 1680 가운데)'); near(wide.right, 2560 - 320, '2560 data-width="full" 쪽 오른쪽');
+  near((await box(page, '#fx-bar-title')).left, wide.left, '2560 data-width="full" 막대 제목 x = 쪽 왼쪽');
   await page.setViewportSize({ width: 700, height: 900 }); await page.waitForTimeout(100);
   const m = await page.$eval('#fx-bar', el => { const s = getComputedStyle(el); return [s.marginLeft, s.marginRight, s.marginBottom, s.marginTop].map(parseFloat); });
   assert.deepEqual(m, [-16, -16, -32, 0], `앱 틀 안 쪽 틀의 ActionBar 여백 ${m}`);
@@ -166,8 +171,9 @@ try {
     <div><main class="ui-page" data-frame="bands"><section class="ui-band"><p>띠</p></section><div class="ui-action-bar" id="f2-bands-bar"><button class="ui-btn ui-btn--primary" type="button">저장</button></div></main></div>
     <div style="display:flex" id="f2-flex"><nav style="width:200px;flex:none">탐색</nav><main class="ui-page" id="f2-flex-page"><p>본문</p></main></div>`);
   page = await open(1920, origin + '/fixture2');
-  near((await box(page, '#f2-brand')).left, 32, '1920 TopNav + full 상표 x');
-  near((await box(page, '#f2-title')).left, 32, '1920 TopNav + full 쪽 제목 x');
+  // TopNav + full: 1920 은 상한 1680 을 넘어 (1920 - 1680) / 2 = 120 에서 상표와 쪽 제목이 함께 시작한다
+  near((await box(page, '#f2-brand')).left, 120, '1920 TopNav + full 상표 x');
+  near((await box(page, '#f2-title')).left, 120, '1920 TopNav + full 쪽 제목 x');
   near((await box(page, '#f2-brand-c')).left, 360, '1920 full 쪽과 부모가 다른 TopNav 는 그대로');
   await page.setViewportSize({ width: 1440, height: 900 }); await page.waitForTimeout(100);
   // 목차(840)가 쪽 머리 + 본문보다 길어도 쪽 머리 줄은 제목 높이, 본문은 쪽 머리 아래 gap-section(32)

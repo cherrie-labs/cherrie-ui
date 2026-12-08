@@ -81,7 +81,7 @@
       H(`<span class="ui-table__nowrap">${releaseLink(t)}${t.earlier && t.earlier.length ? `<span class="ui-table__sub">처음 ${esc(t.earlier.join(" · "))}</span>` : ""}</span>`),
       H(`${inline(t.usage)}${t.components.length ? `<span class="ui-table__sub">${S.compLinks(t.components, "읽는 부품")}</span>` : ""}`)
     ];
-    const rest = small.length ? tokenTable("같은 판에 더한 다른 토큰", ["토큰", RELEASE_HEAD, "쓰임"], small.map(restRow), { narrow: i => i === 0 ? "title" : i === 1 ? "end" : "block" }) : "";
+    const rest = small.length ? tokenTable("같은 판에 더한 다른 토큰", ["토큰", RELEASE_HEAD, "쓰임"], small.map(restRow), { narrow: i => i === 0 ? "title" : i === 1 ? "meta" : "block" }) : "";
     return S.section(o.id || "new", "새로 생긴 토큰", `${muted(inline("`CHANGELOG.md` 「새로 생긴 것」의 토큰 줄에 나온 이름이다. 읽는 부품은 `src/css`에서 이 변수를 읽는 부품이고, 많이 읽는 순이다."))}<div class="ui-stack ui-stack--block">${cards.join("")}${rest}</div>`, { count: list.length });
   }
 
@@ -1026,7 +1026,10 @@
     const cell = (p, th) => { const ok = p[th] >= p.need; return `<span class="ui-cluster ui-cluster--8 ui-cluster--nowrap"><span class="ui-text ui-text--caption ui-text--subtle">${THEME_KO[th]}</span>${sample(p, th)}<span class="app-mono">${p[th].toFixed(2)}:1</span>${ok ? "" : '<span class="ui-badge ui-badge--danger"><span class="ui-badge__dot"></span>미달</span>'}</span>`; };
     function tableHtml() {
       const ps = current();
-      const list = ps.pairs.filter(p => filter === "fail" ? failed(p) : filter === "3" ? p.need === 3 : filter === "changed" ? p.changed : true);
+      /* check_contrast.py 는 같은 쌍을 쓰는 곳마다 한 번씩 낸다(Avatar 이니셜과 강조 글자 모두 accent-text / accent-soft). 표에는 쌍·기준마다 한 줄만 둔다 */
+      const seen = new Set();
+      const list = ps.pairs.filter(p => filter === "fail" ? failed(p) : filter === "3" ? p.need === 3 : filter === "changed" ? p.changed : true)
+        .filter(p => { const k = `${p.fg}|${p.on}|${p.need}`; if (seen.has(k)) return false; seen.add(k); return true; });
       if (!list.length) return A.emptyState({ compact: true, icon: "check-circle", title: "미달인 쌍이 없다", text: `${ps.name} 프리셋은 두 테마 모두 모든 쌍이 기준을 넘는다.` });
       /* 글자·선 색의 묶음(색 쪽의 묶음과 같다)마다 소제목을 두어 쪽 목차에서 바로 간다 */
       const groups = [];
@@ -1103,7 +1106,8 @@
       const page = PAGES[KIND_PAGE[t.kind]];
       const id = t.kind === "type" ? `type-${t.name}` : t.name;
       return [H(`<span class="ui-table__primary">${S.copyName(t.name, t.kind === "type" ? `--type-${t.name}` : `--${t.name}`)}</span>`), H(page ? `<span class="ui-table__nowrap"><a class="ui-link" href="${esc(A.frame.href(`${page.href}#token-${id}`))}">${esc(page.title)}</a></span>` : esc(t.kind)), H(`<span class="ui-table__nowrap"><a class="ui-link" href="${esc(A.frame.href(`changelog.html#${t.releaseId}`))}">${esc(t.release)}</a></span>`), t.usage];
-    }), { caption: "새로 생긴 토큰", narrow: i => i === 0 ? "title" : i === 1 ? "end" : "block", primary: 3, nowrap: i => i === 0 });
+      /* 좁은 폭: 더한 판(「판 3」)은 이름표 칸으로 쌓지 않고 2행 보조 줄(meta)에 둔다. 49행마다 「더한 판 / 판 3」 두 줄이 되풀이되지 않게 */
+    }), { caption: "새로 생긴 토큰", narrow: i => i === 0 ? "title" : i === 1 ? "end" : i === 2 ? "meta" : "block", primary: 3, nowrap: i => i === 0 });
     view.innerHTML = wrap(S.pageHead("토큰", `${inline("`tokens.json`의 값을 기초 쪽 아홉에 나눠 두었다. 색은 두 층(원시 팔레트와 의미 토큰)이고, 화면 코드는 의미 토큰만 쓴다.")}`),
       S.section("s-pages", "기초 쪽", `<ul class="ui-grid ui-grid--auto app-palette" style="--_min: 240px">${cards}</ul>`, { count: Object.keys(PAGES).length }) +
       S.section("s-new", "새로 생긴 토큰", `${muted(inline("`CHANGELOG.md` 「새로 생긴 것」의 토큰 줄에 나온 이름이다."))}${newTable}`, { count: all.length }));

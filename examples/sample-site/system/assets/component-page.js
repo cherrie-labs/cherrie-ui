@@ -36,8 +36,9 @@
 
     if (!c) {
       view.innerHTML = `${crumb(name || "없음")}${S.emptyState({ icon: templateLike ? "sidebar-simple" : "squares-four",
-        title: templateLike ? `「${name}」 템플릿이 없다` : name ? `「${name}」 컴포넌트가 없다` : "컴포넌트 이름이 주소에 없다",
-        text: "이름의 대소문자를 확인하거나 목록에서 고른다.",
+        /* 목록 자체가 비었으면(data.js 를 비운 채 만들었을 때) 주소의 이름이 없다고 말하지 않는다. 있는 부품을 없다고 하면 틀린 말이 된다 */
+        title: !(templateLike ? templates : list).length ? (templateLike ? "템플릿 목록이 비어 있다" : "컴포넌트 목록이 비어 있다") : templateLike ? `「${name}」 템플릿이 없다` : name ? `「${name}」 컴포넌트가 없다` : "컴포넌트 이름이 주소에 없다",
+        text: !(templateLike ? templates : list).length ? "assets/data.js 에 읽을 항목이 하나도 없다. python3 examples/sample-site/system/build.py 로 다시 만든다." : "이름의 대소문자를 확인하거나 목록에서 고른다.",
         action: `<a class="ui-btn ui-btn--secondary" href="${esc(S.frame.href(parent.href))}">${templateLike ? "템플릿 목록" : "컴포넌트 목록"}</a>` })}`;
       return;
     }
@@ -82,6 +83,9 @@
     function copyName(text, copy) {
       return `<span class="ui-copy-text"><code class="ui-code">${esc(text)}</code><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--xs ui-copy" data-ui="copy" data-copy="${esc(copy || text)}" aria-label="${esc(copy || text)} 복사"></button></span>`;
     }
+    /* 화면 한 장(템플릿)과 넓은 표 부품은 개요 미리보기를 「넓게」로 연다. 본문 칸(1200 화면에서 약 575px)으로 열면
+       600px 미만 규칙에 걸려 처음부터 휴대폰용 쌓인 목록으로 보이고, 데스크톱 모양은 「넓게」를 눌러야 보인다 */
+    const wideOverview = !!tpl || c.name === "DataTable" || c.name === "Table";
     function example(o) {
       const src = `${o.src}`;
       const code = o.source ? (o.open ? ' data-code="open"' : "") : ' data-code="off"';
@@ -109,7 +113,7 @@
 
     /* 개요: 미리보기 전체 + README 머리글의 남은 문단 + 「푸는 문제」 */
     add("s-overview", "개요",
-      `${doc && doc.overview.length ? prose(blocks(doc.overview)) : ""}${example({ src: preview, title: `${c.name} 미리보기` })}`);
+      `${doc && doc.overview.length ? prose(blocks(doc.overview)) : ""}${example({ src: preview, title: `${c.name} 미리보기`, width: wideOverview ? "full" : "" })}`);
 
     if (doc) {
       /* 언제 쓰나: README 「언제 쓰나」 절. README 가 「### 쓰지 않을 때」 소제목으로 가른 것만 「쓸 때」「쓰지 않을 때」 두 묶음으로 보인다.
@@ -277,7 +281,8 @@
         add("s-related", "쓰는 부품", `<div class="ui-table-wrap ui-table-wrap--stack"><table class="ui-table ui-table--stack"><thead><tr><th scope="col">부품</th><th scope="col">묶음</th><th scope="col" class="ui-table__primary">하는 일</th></tr></thead><tbody>${rel.map(r => `<tr><td class="ui-table__nowrap" data-narrow="title"><a class="ui-link" href="${esc(S.frame.componentHref(r.name))}">${esc(r.name)}</a></td><td class="ui-table__nowrap" data-narrow="end">${esc(groupLabel[r.group] || r.group)}</td><td class="ui-table__primary" data-narrow="block">${S.inline(firstSentence(r.summary))}</td></tr>`).join("")}</tbody></table></div>`,
           `미리보기(${S.code("preview.html")})에 클래스·${S.code("data-ui")}·스크립트 API가 나오는 부품 ${rel.length}개, 미리보기에 처음 나온 차례다. 하는 일은 그 부품 README 첫 문장이다.`);
       } else if (rel.length) {
-        add("s-related", "관련 부품", `<div class="ui-grid ui-grid--auto" style="--_min: 220px" data-audit-skip="리듬 밖 값: 같은 줄 카드가 높이를 맞춰 발(ui-card__foot)이 바닥에 붙는다(Card 세로 흐름)">${rel.map(r => `<article class="ui-card ui-card--interactive app-comp" aria-labelledby="rel-${esc(r.name)}"><div class="ui-aspect app-comp__thumb" style="--_ratio: 440 / 275">${S.thumb(r)}</div><div class="ui-card__head"><h3 class="ui-card__title" id="rel-${esc(r.name)}"><a class="app-comp__link" href="${esc(S.frame.componentHref(r.name))}">${esc(r.name)}</a></h3><span class="ui-card__meta">${esc(groupLabel[r.group] || r.group)}</span></div><div class="ui-card__body"><p class="ui-text ui-text--sm ui-text--muted ui-text--clamp-2">${S.inline(r.summary)}</p></div></article>`).join("")}</div>`,
+        // 관련 부품이 4개면 2 × 2 로 둔다. 자동 채우기는 넓은 화면에서 3 + 1 로 감겨 마지막 줄 오른쪽 2/3가 빈다(쪽 검사 「감긴 마지막 줄」)
+        add("s-related", "관련 부품", `<div class="ui-grid ${rel.length === 4 ? "ui-grid--2" : "ui-grid--auto"}" style="--_min: 220px" data-audit-skip="리듬 밖 값: 같은 줄 카드가 높이를 맞춰 발(ui-card__foot)이 바닥에 붙는다(Card 세로 흐름)">${rel.map(r => `<article class="ui-card ui-card--interactive app-comp" aria-labelledby="rel-${esc(r.name)}"><div class="ui-aspect app-comp__thumb" style="--_ratio: 440 / 275">${S.thumb(r)}</div><div class="ui-card__head"><h3 class="ui-card__title" id="rel-${esc(r.name)}"><a class="app-comp__link" href="${esc(S.frame.componentHref(r.name))}">${esc(r.name)}</a></h3><span class="ui-card__meta">${esc(groupLabel[r.group] || r.group)}</span></div><div class="ui-card__body"><p class="ui-text ui-text--sm ui-text--muted ui-text--clamp-2">${S.inline(r.summary)}</p></div></article>`).join("")}</div>`,
           `README에 이름이 나오는 다른 부품 ${rel.length}개, 처음 나온 차례다.`);
       }
     }

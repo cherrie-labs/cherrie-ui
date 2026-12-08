@@ -11,6 +11,8 @@
 .ui-form-layout__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-8); padding-top: var(--space-16); border-top: 1px solid var(--border); }
 /* 긴 폼: 제출 줄이 화면 아래에 붙어 따라온다 */
 .ui-form-layout__actions--sticky { position: sticky; bottom: 0; z-index: var(--z-sticky); padding-bottom: var(--space-16); background: var(--bg); }
+/* 붙은 줄 위로 지나가는 내용은 선에 닿기 전에 바탕색으로 흐려진다. 흐림이 없으면 선이 지나가는 제목·칸이 잘린 것처럼 보인다 */
+.ui-form-layout__actions--sticky::before { content: ""; position: absolute; inset-inline: 0; bottom: calc(100% + 1px); height: var(--space-24); background: linear-gradient(to top, var(--bg), transparent); pointer-events: none; }
 .ui-form-layout__summary { scroll-margin-top: var(--space-16); }
 .ui-form-layout__errors { display: grid; gap: var(--space-2); margin: 0; padding: 0 0 0 var(--space-20); font: var(--type-body); }
 .ui-form-layout__errors a { color: var(--danger-text); text-decoration: underline; text-underline-offset: 2px; border-radius: var(--radius-xs); }

@@ -327,13 +327,15 @@
   function pageItems() {
     return ORDER.filter(o => o.key.indexOf("component:") !== 0).map(o => ({ id: `p:${o.key}`, group: "쪽", name: o.label, hint: o.group, icon: "file-text", href: o.href }));
   }
+  /* 검색 결과 보조 글은 글자 그대로 그린다(팔레트가 textContent 로 넣는다). README 에서 온 `코드` 표시는 백틱을 벗긴다 */
+  const plain = t => String(t || "").replace(/`([^`]*)`/g, "$1");
   function allItems() {
     if (!D || !D.search) return pageItems();
     const s = D.search;
     return pageItems()
-      .concat(s.components.map(c => ({ id: `c:${c.name}`, group: "컴포넌트", name: c.name, hint: `${c.group} · ${c.hint}`, icon: "squares-four", href: componentHref(c.name) })))
-      .concat((s.templates || []).map(t => ({ id: `tp:${t.name}`, group: "템플릿", name: t.name, hint: `${t.category} · ${t.hint}`, icon: "sidebar-simple", href: componentHref(t.name) })))
-      .concat(s.tokens.map(t => ({ id: `t:${t.name}`, group: "토큰", name: t.name, hint: `${t.kind}${t.hint ? ` · ${t.hint}` : ""}`, icon: "palette", href: href(t.href) })))
+      .concat(s.components.map(c => ({ id: `c:${c.name}`, group: "컴포넌트", name: c.name, hint: plain(`${c.group} · ${c.hint}`), icon: "squares-four", href: componentHref(c.name) })))
+      .concat((s.templates || []).map(t => ({ id: `tp:${t.name}`, group: "템플릿", name: t.name, hint: plain(`${t.category} · ${t.hint}`), icon: "sidebar-simple", href: componentHref(t.name) })))
+      .concat(s.tokens.map(t => ({ id: `t:${t.name}`, group: "토큰", name: t.name, hint: plain(`${t.kind}${t.hint ? ` · ${t.hint}` : ""}`), icon: "palette", href: href(t.href) })))
       .concat(s.classes.map(c => ({ id: `k:${c.name}`, group: "클래스", name: c.name, hint: c.component, icon: "link-simple", href: componentHref(c.component) })));
   }
   function setupSearch() {

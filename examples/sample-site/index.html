@@ -27,9 +27,17 @@
       <p class="ui-heading__desc">각 사이트는 Armatura 빌드 파일(<code class="ui-code">tokens.css</code>, <code class="ui-code">bundle.css</code>, <code class="ui-code">bundle.js</code>)만 불러옵니다. 부품을 어디에 붙여도 기본값만으로 간격·높이·글자 위계가 맞아야 합니다. 어긋나 보이면 사이트가 아니라 디자인 시스템을 고칩니다. 가게·사람·글은 모두 예시 데이터입니다.</p>
     </div>
 
+    <section class="ui-section" aria-labelledby="t-system">
+      <div class="ui-section__header"><div class="ui-section__heading">
+        <div class="ui-section__titleline"><h2 class="ui-section__title" id="t-system">디자인 시스템</h2></div>
+        <p class="ui-section__desc">아래 아홉 사이트가 쓰는 토큰과 부품의 문서입니다. 이 문서 사이트도 같은 부품으로 만들었습니다.</p>
+      </div></div>
+      <div class="ui-stack ui-stack--group" id="system"></div>
+    </section>
+
     <section class="ui-section" aria-labelledby="t-sites">
       <div class="ui-section__header"><div class="ui-section__heading">
-        <div class="ui-section__titleline"><h2 class="ui-section__title" id="t-sites">사이트</h2><span class="ui-section__count" id="site-count"></span></div>
+        <div class="ui-section__titleline"><h2 class="ui-section__title" id="t-sites">샘플 사이트</h2><span class="ui-section__count" id="site-count"></span></div>
         <p class="ui-section__desc">카드의 「어려운 상태」는 그 사이트에서 깨지기 쉬운 화면을 바로 엽니다.</p>
       </div></div>
       <div class="ui-grid ui-grid--auto portal__sites" id="sites" style="--_min: 340px"></div>
@@ -41,7 +49,7 @@
       </div></div>
       <ol class="ui-list ui-list--divided ui-list--card">
         <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">빌드한다</span><span class="ui-list__description"><code class="ui-code">python3 scripts/build_bundle.py</code>. 사이트는 늘 마지막 빌드를 보여 줍니다.</span></span></div></li>
-        <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">캡처 검사를 돌린다</span><span class="ui-list__description"><code class="ui-code">node tools/capture/capture.mjs --only 'Sample-*'</code>. 사이트마다 폴더의 <code class="ui-code">capture.json</code>에 적힌 상태를 밝음·어두움, 1200·390px로 찍고 콘솔 오류·넘침·대비를 검사합니다.</span></span></div></li>
+        <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">캡처 검사를 돌린다</span><span class="ui-list__description"><code class="ui-code">node tools/capture/capture.mjs --only 'Sample-*'</code>. 사이트마다 폴더의 <code class="ui-code">capture.json</code>에 적힌 상태를 밝음·어두움, 1200·700·390px로 찍고 콘솔 오류·넘침·대비를 검사합니다.</span></span></div></li>
         <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">찍은 화면을 눈으로 본다</span><span class="ui-list__description">검사를 통과해도 배치가 무너질 수 있습니다. 사이트끼리 견주어 같은 부품이 같은 높이·간격·글자로 보이는지 봅니다.</span></span></div></li>
         <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">직접 눌러 본다</span><span class="ui-list__description">각 사이트 README의 점검 순서를 따라 서랍·대화상자·폼 오류·키보드 이동을 해 봅니다.</span></span></div></li>
       </ol>
@@ -51,7 +59,8 @@
 
 <script src="../../components/bundle.js"></script>
 <script>
-/* 사이트 목록. 새 사이트를 더하면 여기에 한 항목, 폴더에 README.md 와 capture.json 을 둔다. */
+/* 사이트 목록. 첫 항목(디자인 시스템)은 카드 격자 위 자기 절에 따로 그린다. 나머지가 샘플 사이트다(제목의 「아홉」과 수가 같아야 한다).
+   새 사이트를 더하면 여기에 한 항목, 폴더에 README.md 와 capture.json 을 두고 제목의 수도 고친다. */
 const SITES = [
   { dir: "system", name: "Armatura 디자인 시스템", kind: "디자인 시스템", icon: "palette",
     desc: "토큰, 컴포넌트 목록, 원칙. 아래 사이트들이 모두 이 부품으로 만들어졌습니다.",
@@ -112,8 +121,14 @@ const SITES = [
     '"': "&quot;"
   })[c]); }
   function href(site, path) { return `${site.dir}/${path.replace(/ /g, "%20")}`; }
-  document.getElementById("site-count").textContent = SITES.length;
-  document.getElementById("sites").innerHTML = SITES.map(s => `<article class="ui-card portal__site" aria-labelledby="s-${s.dir}"><div class="ui-card__head"><div class="ui-stack ui-stack--tight"><span class="ui-tag">${esc(s.kind)}</span><h3 class="ui-card__title" id="s-${s.dir}">${esc(s.name)}</h3><div class="ui-card__meta ui-text--meta">${s.parts.split(" · ").map(x => `<span>${esc(x)}</span>`).join("")}</div></div></div><div class="ui-card__body ui-stack ui-stack--group"><p class="ui-text">${esc(s.desc)}</p><nav aria-label="${esc(s.name)} 쪽"><ul class="portal__pages">${s.pages.map(p => `<li><a class="ui-link" href="${href(s, p[0])}">${esc(p[1])}</a></li>`).join("")}</ul></nav>${s.hard.length ? `<div class="ui-stack ui-stack--item"><span class="ui-text ui-text--sm ui-text--muted">어려운 상태</span><div class="ui-cluster ui-cluster--item">${s.hard.map(h => `<a class="ui-btn ui-btn--secondary" href="${href(s, h[0])}">${esc(h[1])}</a>`).join("")}</div></div>` : ""}</div><div class="ui-card__foot"><a class="ui-btn ui-btn--primary" href="${href(s, s.pages[0][0])}">${esc(s.name)} 열기</a></div></article>`).join("");
+  const [system, ...sites] = SITES;
+  document.getElementById("site-count").textContent = sites.length;
+  const pages = s => `<nav aria-label="${esc(s.name)} 쪽"><ul class="portal__pages">${s.pages.map(p => `<li><a class="ui-link" href="${href(s, p[0])}">${esc(p[1])}</a></li>`).join("")}</ul></nav>`;
+  const hard = s => s.hard.length ? `<div class="ui-stack ui-stack--item portal__hard"><span class="ui-text ui-text--sm ui-text--muted">어려운 상태</span><div class="ui-cluster ui-cluster--item">${s.hard.map(h => `<a class="ui-btn ui-btn--secondary" href="${href(s, h[0])}">${esc(h[1])}</a>`).join("")}</div></div>` : "";
+  /* 디자인 시스템은 상자 없이 절 본문으로 둔다. 한 장짜리 카드를 쪽 폭으로 늘리면 상자 오른쪽 절반이 빈다 */
+  document.getElementById("system").innerHTML = `<p class="ui-text ui-text--muted">${esc(system.parts)}</p>${pages(system)}${hard(system)}`;
+  /* 사이트를 여는 길은 카드 안 쪽 링크다(첫 링크가 사이트 첫 쪽). 카드마다 검은 「열기」 단추를 두면 아홉 개가 서로 겨룬다 */
+  document.getElementById("sites").innerHTML = sites.map(s => `<article class="ui-card portal__site" aria-labelledby="s-${s.dir}"><div class="ui-card__head"><div class="ui-stack ui-stack--tight"><span class="ui-tag">${esc(s.kind)}</span><h3 class="ui-card__title" id="s-${s.dir}">${esc(s.name)}</h3><div class="ui-card__meta ui-text--meta">${s.parts.split(" · ").map(x => `<span>${esc(x)}</span>`).join("")}</div></div></div><div class="ui-card__body ui-stack ui-stack--group"><p class="ui-text">${esc(s.desc)}</p>${pages(s)}${hard(s)}</div></article>`).join("");
 })();
 </script>
 </body>

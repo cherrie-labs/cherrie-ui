@@ -45,21 +45,28 @@
     slot.querySelector("[data-latest]").addEventListener("click", () => { setVersion(S.LATEST); });
   }
 
-  /* 고른 버전에 없는 절(data-since 가 더 큰 것)에 알림 상자를 붙인다 */
+  /* 고른 버전에 없는 절(data-since 가 더 큰 것)은 제목 아래 배지 줄을 「2.4에 없음 · 3.0부터」 배지 하나로 바꾼다.
+     함수마다 같은 알림 상자를 되풀이하지 않는다. 몇 개가 없는지는 쪽 머리 설명(#api-desc) 한 곳에서 말한다 */
   function markSince(view) {
-    view.querySelectorAll("[data-since-note]").forEach(n => { n.remove(); });
-    view.querySelectorAll("[data-since]").forEach(sec => {
+    const old = vnum(SH.version) < vnum(S.LATEST);
+    let missing = 0, total = 0;
+    view.querySelectorAll(".ui-prose > h2[id]").forEach(sec => {
+      const sig = sec.nextElementSibling && sec.nextElementSibling.classList.contains("app-sig") ? sec.nextElementSibling : null;
+      if (!sig) return;
+      total++;
+      if (!sig.hasAttribute("data-sig")) sig.setAttribute("data-sig", sig.innerHTML);
       const since = sec.getAttribute("data-since");
-      if (vnum(SH.version) >= vnum(since)) return;
-      const note = document.createElement("div");
-      note.className = "ui-alert";
-      note.setAttribute("role", "status");
-      note.setAttribute("data-since-note", "");
-      note.innerHTML = `<i class="ui-icon" data-icon="info"></i><div class="ui-alert__body"><div class="ui-alert__title">${esc(since)}에서 생긴 함수입니다</div><div class="ui-alert__text">고른 버전(${esc(SH.version)})에는 없습니다. 쓰려면 ${esc(since)} 이상으로 올립니다.</div></div>`;
-      /* 함수 제목(h2) 바로 아래 배지 줄(.app-sig) 다음에 둔다 */
-      const after = sec.nextElementSibling && sec.nextElementSibling.classList.contains("app-sig") ? sec.nextElementSibling : sec;
-      after.insertAdjacentElement("afterend", note);
+      if (since && vnum(SH.version) < vnum(since)) {
+        missing++;
+        sig.innerHTML = `<span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>${esc(SH.version)}에 없음 · ${esc(since)}부터</span>`;
+      } else sig.innerHTML = sig.getAttribute("data-sig");
     });
+    const desc = view.querySelector("#api-desc");
+    if (!desc) return;
+    if (!desc.hasAttribute("data-latest")) desc.setAttribute("data-latest", desc.innerHTML);
+    desc.innerHTML = old
+      ? `잇다 ${esc(SH.version)}에서는 이 쪽 함수 ${total}개 가운데 ${total - missing}개를 쓸 수 있습니다. 나머지 ${missing}개는 제목 아래에 「${esc(SH.version)}에 없음」으로 표시했습니다.`
+      : desc.getAttribute("data-latest");
   }
 
   function setVersion(id) {

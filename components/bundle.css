@@ -2308,6 +2308,8 @@ textarea.ui-input { height: auto; min-height: 96px; padding: var(--space-8) var(
 .ui-form-layout__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-8); padding-top: var(--space-16); border-top: 1px solid var(--border); }
 /* 긴 폼: 제출 줄이 화면 아래에 붙어 따라온다 */
 .ui-form-layout__actions--sticky { position: sticky; bottom: 0; z-index: var(--z-sticky); padding-bottom: var(--space-16); background: var(--bg); }
+/* 붙은 줄 위로 지나가는 내용은 선에 닿기 전에 바탕색으로 흐려진다. 흐림이 없으면 선이 지나가는 제목·칸이 잘린 것처럼 보인다 */
+.ui-form-layout__actions--sticky::before { content: ""; position: absolute; inset-inline: 0; bottom: calc(100% + 1px); height: var(--space-24); background: linear-gradient(to top, var(--bg), transparent); pointer-events: none; }
 .ui-form-layout__summary { scroll-margin-top: var(--space-16); }
 .ui-form-layout__errors { display: grid; gap: var(--space-2); margin: 0; padding: 0 0 0 var(--space-20); font: var(--type-body); }
 .ui-form-layout__errors a { color: var(--danger-text); text-decoration: underline; text-underline-offset: 2px; border-radius: var(--radius-xs); }
@@ -3092,11 +3094,17 @@ a.ui-list__row:active, button.ui-list__row:active, .ui-list__row[role="option"]:
 .ui-page__aside { min-width: 0; }
 /* 앱 틀 본문 안: 본문(ui-app-shell__main)이 이미 같은 식으로 여백을 준다. 여백을 두 번 얹지 않고 배치만 준다 */
 .ui-app-shell__main > .ui-page { padding: 0; }
-/* 쪽 하나만 본문 폭 제한을 푼다(data-width="full"). 열이 많은 업무 표가 넓은 화면을 끝까지 쓴다.
-   겉 틀의 막대도 같은 폭을 써서, 막대 제목·상표와 쪽 제목이 어느 화면 폭에서나 한 세로선(page-gutter)에서 시작한다.
-   앱 틀: 본문과 상단 막대가 함께 읽는 본문 폭(--_content)을 100% 로. TopNav: 쪽 틀과 같은 부모 아래의 막대가 content-max 를 100% 로 */
-.ui-app-shell:has(> .ui-app-shell__grid > .ui-app-shell__main > .ui-page[data-width="full"]) { --_content: 100%; }
-:has(> .ui-page[data-width="full"]) > .ui-top-nav .ui-top-nav__inner { --content-max: 100%; }
+/* 쪽 하나만 본문 폭 제한을 넓힌다(data-width="full"). 열이 많은 업무 표가 본문 폭(content-max 1200)보다 넓게 펼친다.
+   상한은 본문 폭 + 옆 칸 둘(1200 + 240 × 2 = 1680)이다. 상한이 없으면 2560 화면에서 표가 2,300px 로 늘어 남는 폭을 갖는 열 하나에
+   1,500px 빈 칸이 생긴다. 상한을 넘는 화면에서는 좌우 여백이 같게 가운데에 선다.
+   겉 틀의 막대도 같은 폭을 써서, 막대 제목·상표와 쪽 제목이 어느 화면 폭에서나 한 세로선에서 시작한다.
+   앱 틀: 본문과 상단 막대가 함께 읽는 본문 폭(--_content)을 상한으로. TopNav: 쪽 틀과 같은 부모 아래의 막대가 같은 상한으로.
+   tokens.css 가 쪽 틀의 content-max 를 100% 로 두므로 쪽 틀(앱 틀 밖)은 좌우 여백을 상한으로 다시 잰다 */
+:root { --_page-full: calc(var(--content-max) + 2 * var(--side-width)); }
+.ui-page[data-width="full"] { padding-inline: max(var(--page-gutter), calc((100% - var(--_page-full)) / 2)); }
+.ui-app-shell__main > .ui-page[data-width="full"] { padding-inline: 0; }
+.ui-app-shell:has(> .ui-app-shell__grid > .ui-app-shell__main > .ui-page[data-width="full"]) { --_content: var(--_page-full); }
+:has(> .ui-page[data-width="full"]) > .ui-top-nav .ui-top-nav__inner { --content-max: var(--_page-full); }
 
 /* 읽는 쪽(read): 본문(measure)과 옆 칸(side-width)을 한 묶음으로 시작선에 붙인다. 옆 칸은 본문 오른쪽 끝에서 gap-aside 떨어진다.
    쪽 안쪽 폭이 measure 최소(608) + gap-aside + side-width 이상이면 옆 칸을 두고, 본문은 608~680 사이에서 남는 폭을 갖는다.
@@ -4486,6 +4494,16 @@ svg.ui-stat__spark path { fill: none; stroke: var(--key); stroke-width: 1.5; str
 .ui-table:not(.ui-table--fixed) :is(th, td):is(.ui-table__num, [data-type="number"], [data-type="date"]),
 .ui-table:not(.ui-table--fixed) td.ui-table__nowrap,
 .ui-table:not(.ui-table--fixed) td:has(> :is(.ui-badge, .ui-table__expand):only-child) { width: 1%; white-space: nowrap; }
+/* 본문 폭(content-max 1200)보다 넓은 쪽(data-width="full", 2560 화면에서 1680)에서는 남는 폭을 한 열에 몰지 않는다.
+   몰면 이름 열이 이름 뒤로 1,000px 가까이 비고 짧은 열은 오른쪽 끝에 뭉친다(TemplateTable 2560). 이 폭에서는 짧은 열도 줄을 바꿀 일이 없으므로
+   모든 열을 자동 폭으로 돌려 남는 폭을 열마다 내용 폭에 비례해 나눈다. 고정 배치와 쌓인 표는 건드리지 않는다 */
+@container ui-page (min-width: 1201px) {
+  .ui-table:not(.ui-table--fixed) :is(thead th, th[scope="col"], col).ui-table__primary,
+  .ui-table:not(.ui-table--fixed) tr:has(> .ui-table__nowrap) > :is(td, th).ui-table__primary,
+  .ui-table:not(.ui-table--fixed) :is(th, td):is(.ui-table__num, [data-type="number"], [data-type="date"]),
+  .ui-table:not(.ui-table--fixed) td.ui-table__nowrap,
+  .ui-table:not(.ui-table--fixed) td:has(> :is(.ui-badge, .ui-table__expand):only-child) { width: auto; }
+}
 /* 꺾지 않는 칸 안의 태그 묶음도 한 줄로 둔다. 남는 폭을 가질 열이 있는 표에서 이 열은 내용 폭으로 줄어, 줄바꿈을 허용하면 태그가 세로로 쌓인다 */
 .ui-table__nowrap .ui-tag-group, .ui-table__nowrap.ui-tag-group { flex-wrap: nowrap; }
 /* 칸 안 글자 색: 상태를 글자색으로만 알리는 짧은 값(「주문 제작」·재고 0). ui-text--muted·--danger 는 본문 글자(copy-body)를 다시 정해

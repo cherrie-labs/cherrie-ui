@@ -15,11 +15,17 @@
 .ui-page__aside { min-width: 0; }
 /* 앱 틀 본문 안: 본문(ui-app-shell__main)이 이미 같은 식으로 여백을 준다. 여백을 두 번 얹지 않고 배치만 준다 */
 .ui-app-shell__main > .ui-page { padding: 0; }
-/* 쪽 하나만 본문 폭 제한을 푼다(data-width="full"). 열이 많은 업무 표가 넓은 화면을 끝까지 쓴다.
-   겉 틀의 막대도 같은 폭을 써서, 막대 제목·상표와 쪽 제목이 어느 화면 폭에서나 한 세로선(page-gutter)에서 시작한다.
-   앱 틀: 본문과 상단 막대가 함께 읽는 본문 폭(--_content)을 100% 로. TopNav: 쪽 틀과 같은 부모 아래의 막대가 content-max 를 100% 로 */
-.ui-app-shell:has(> .ui-app-shell__grid > .ui-app-shell__main > .ui-page[data-width="full"]) { --_content: 100%; }
-:has(> .ui-page[data-width="full"]) > .ui-top-nav .ui-top-nav__inner { --content-max: 100%; }
+/* 쪽 하나만 본문 폭 제한을 넓힌다(data-width="full"). 열이 많은 업무 표가 본문 폭(content-max 1200)보다 넓게 펼친다.
+   상한은 본문 폭 + 옆 칸 둘(1200 + 240 × 2 = 1680)이다. 상한이 없으면 2560 화면에서 표가 2,300px 로 늘어 남는 폭을 갖는 열 하나에
+   1,500px 빈 칸이 생긴다. 상한을 넘는 화면에서는 좌우 여백이 같게 가운데에 선다.
+   겉 틀의 막대도 같은 폭을 써서, 막대 제목·상표와 쪽 제목이 어느 화면 폭에서나 한 세로선에서 시작한다.
+   앱 틀: 본문과 상단 막대가 함께 읽는 본문 폭(--_content)을 상한으로. TopNav: 쪽 틀과 같은 부모 아래의 막대가 같은 상한으로.
+   tokens.css 가 쪽 틀의 content-max 를 100% 로 두므로 쪽 틀(앱 틀 밖)은 좌우 여백을 상한으로 다시 잰다 */
+:root { --_page-full: calc(var(--content-max) + 2 * var(--side-width)); }
+.ui-page[data-width="full"] { padding-inline: max(var(--page-gutter), calc((100% - var(--_page-full)) / 2)); }
+.ui-app-shell__main > .ui-page[data-width="full"] { padding-inline: 0; }
+.ui-app-shell:has(> .ui-app-shell__grid > .ui-app-shell__main > .ui-page[data-width="full"]) { --_content: var(--_page-full); }
+:has(> .ui-page[data-width="full"]) > .ui-top-nav .ui-top-nav__inner { --content-max: var(--_page-full); }
 
 /* 읽는 쪽(read): 본문(measure)과 옆 칸(side-width)을 한 묶음으로 시작선에 붙인다. 옆 칸은 본문 오른쪽 끝에서 gap-aside 떨어진다.
    쪽 안쪽 폭이 measure 최소(608) + gap-aside + side-width 이상이면 옆 칸을 두고, 본문은 608~680 사이에서 남는 폭을 갖는다.

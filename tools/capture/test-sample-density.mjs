@@ -2,7 +2,8 @@
 //   node tools/capture/test-sample-density.mjs
 // 빌드된 tokens.css · components/bundle.css · bundle.js 를 쓴다(python3 scripts/build_tokens.py · build_bundle.py 먼저).
 // 바깥 글꼴 요청은 막는다(대체 글꼴로 잰다).
-//   1. 표의 남는 폭: 1920·1440·1280px 에서 표마다 열 머리에 ui-table__primary 가 하나이고, 그 열을 뺀 열의 남는 폭이 48px 이하다
+//   1. 표의 남는 폭: 1920·1440·1280px 에서 표마다 열 머리에 ui-table__primary 가 하나이고, 그 열을 뺀 열의 남는 폭이 48px 이하다.
+//      표가 본문 폭(1200)보다 넓으면 남는 폭을 열마다 나누므로 대신 어느 열도 표 폭의 40% 넘게 비지 않는지 본다
 //   2. 1280px 이슈 표: 감싸개가 가로로 넘치지 않는다(라벨 열이 잘리지 않는다)
 //   3. 390px 알림 팝오버 바닥의 「모두 읽음」 단추가 44px 이상이다(상단 막대 단추 규칙이 팝오버 안까지 걸리지 않는다)
 //   4. 390px 소개 쪽의 회색 띠(ui-band--plain-narrow)는 바탕이 bg 다(회색 띠 위 회색 판 두 겹이 없다)
@@ -48,6 +49,7 @@ const columns = () => [...document.querySelectorAll('main table.ui-table, .ui-ap
   return {
     caption: (t.caption && t.caption.textContent.trim()) || t.getAttribute('aria-label') || '',
     wrapOver: (w => w ? w.scrollWidth - w.clientWidth : 0)(t.closest('.ui-table-wrap')),
+    width: Math.round(t.getBoundingClientRect().width),
     cols: [...head.cells].filter(th => th.getBoundingClientRect().width > 0).map(th => {
       const i = th.cellIndex; const cells = [th, ...rows.map(r => r.cells[i]).filter(Boolean)];
       const cs = getComputedStyle(th); const inner = th.getBoundingClientRect().width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
@@ -77,8 +79,14 @@ try {
     for (const t of tables) {
       const where = `${url} ${width}px [${t.caption}]`;
       assert.equal(t.cols.filter(c => c.primary).length, 1, `${where}: 열 머리의 ui-table__primary 가 하나가 아니다`);
-      const loose = t.cols.filter(c => !c.primary && c.slack > SLACK);
-      assert.deepEqual(loose.map(c => `${c.head} ${c.slack}px`), [], `${where}: 남는 폭을 가질 열이 아닌데 ${SLACK}px 넘게 빈 열`);
+      if (t.width > 1200) {
+        // 본문 폭(1200)보다 넓은 표: 넓은 쪽 규칙(table.css @container ui-page (min-width: 1201px))이 남는 폭을 열마다 나눈다. 한 열이 표 폭의 40% 넘게 비지 않는다(쪽 검사 「한 열 몰림」)
+        const hog = t.cols.filter(c => c.slack > t.width * .4);
+        assert.deepEqual(hog.map(c => `${c.head} ${c.slack}px`), [], `${where}: 표 폭 ${t.width}px 가운데 한 열이 40% 넘게 빈다`);
+      } else {
+        const loose = t.cols.filter(c => !c.primary && c.slack > SLACK);
+        assert.deepEqual(loose.map(c => `${c.head} ${c.slack}px`), [], `${where}: 남는 폭을 가질 열이 아닌데 ${SLACK}px 넘게 빈 열`);
+      }
       if (url === 'workspace/issues.html' && width === 1280) assert.equal(t.wrapOver, 0, `${where}: 표 감싸개가 가로로 ${t.wrapOver}px 넘친다`);
       checks++;
     }

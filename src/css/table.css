@@ -132,6 +132,16 @@
 .ui-table:not(.ui-table--fixed) :is(th, td):is(.ui-table__num, [data-type="number"], [data-type="date"]),
 .ui-table:not(.ui-table--fixed) td.ui-table__nowrap,
 .ui-table:not(.ui-table--fixed) td:has(> :is(.ui-badge, .ui-table__expand):only-child) { width: 1%; white-space: nowrap; }
+/* 본문 폭(content-max 1200)보다 넓은 쪽(data-width="full", 2560 화면에서 1680)에서는 남는 폭을 한 열에 몰지 않는다.
+   몰면 이름 열이 이름 뒤로 1,000px 가까이 비고 짧은 열은 오른쪽 끝에 뭉친다(TemplateTable 2560). 이 폭에서는 짧은 열도 줄을 바꿀 일이 없으므로
+   모든 열을 자동 폭으로 돌려 남는 폭을 열마다 내용 폭에 비례해 나눈다. 고정 배치와 쌓인 표는 건드리지 않는다 */
+@container ui-page (min-width: 1201px) {
+  .ui-table:not(.ui-table--fixed) :is(thead th, th[scope="col"], col).ui-table__primary,
+  .ui-table:not(.ui-table--fixed) tr:has(> .ui-table__nowrap) > :is(td, th).ui-table__primary,
+  .ui-table:not(.ui-table--fixed) :is(th, td):is(.ui-table__num, [data-type="number"], [data-type="date"]),
+  .ui-table:not(.ui-table--fixed) td.ui-table__nowrap,
+  .ui-table:not(.ui-table--fixed) td:has(> :is(.ui-badge, .ui-table__expand):only-child) { width: auto; }
+}
 /* 꺾지 않는 칸 안의 태그 묶음도 한 줄로 둔다. 남는 폭을 가질 열이 있는 표에서 이 열은 내용 폭으로 줄어, 줄바꿈을 허용하면 태그가 세로로 쌓인다 */
 .ui-table__nowrap .ui-tag-group, .ui-table__nowrap.ui-tag-group { flex-wrap: nowrap; }
 /* 칸 안 글자 색: 상태를 글자색으로만 알리는 짧은 값(「주문 제작」·재고 0). ui-text--muted·--danger 는 본문 글자(copy-body)를 다시 정해
