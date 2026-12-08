@@ -40,7 +40,8 @@ let checks = 0;
 // 390px 쪽 길이 회귀 상한(웹 글꼴을 막은 조건). 600px 미만 역할 표가 세 값을 한 줄로 잇게 고친 뒤 잰 값 + 5% 안쪽이다.
 // 고치기 전(세 값을 한 줄씩 쌓음)은 간격 33,291px · 레이아웃 27,925px, 판 2(origin/main fb439e1 앞)는 9,639px · 9,925px 였다.
 // 판 3 쪽은 1440px 길이도 판 2의 3배쯤(간격 5,004 → 16,997px)이라, 390 ÷ 1440 비율(판 2 1.93 → 1.5 안팎)로 좁은 폭에서만 늘어난 길이가 없는지 본다
-const H390_CEIL = { 'foundations-space.html': 27000, 'foundations-layout.html': 27000 };
+// 레이아웃 쪽은 #60(상태 화면 규칙·가운데 한 열 쪽)이 Page 설명을 더해 390px 27,931px(main 28,225px)로 늘어, 상한을 29,000px로 올렸다. 역할 표가 다시 쌓이면 수천 px가 늘어 여전히 걸린다
+const H390_CEIL = { 'foundations-space.html': 27000, 'foundations-layout.html': 29000 };
 const levels = tokens.density.levels.map(l => l.id);
 
 async function open(url, width, opts = {}) {
@@ -215,7 +216,7 @@ try {
       return t ? [...t.tBodies[0].rows].map(r => ({ links: [...r.cells[0].querySelectorAll('a[data-sample-link]')].map(a => a.getAttribute('href')), cells: [...r.cells].slice(1).map(c => c.textContent.trim()) })) : null;
     });
     await page.close();
-    assert.ok(rows && rows.length === 3, '읽는 쪽 좌표 표의 행이 셋이 아니다(왼쪽 탐색 틀 문서 · 섞인 · 읽는 사이트)');
+    assert.ok(rows && rows.length === 3, '읽는 쪽 좌표 표의 행이 셋이 아니다(왼쪽 탐색 틀 문서 · 가운데 한 열 · 읽는 사이트)');
     const span = s => s.split('~').map(Number);
     for (const row of rows) {
       assert.ok(row.links.length, `좌표 행(${row.cells.join(' | ')})에 샘플 링크가 없다`);
