@@ -168,6 +168,8 @@
     if (page && window.ResizeObserver) {
       ro = new ResizeObserver(() => { const f = folded(); if (f !== lastFold) { lastFold = f; applyFold(); } });
       ro.observe(page);
+      /* 쪽 폭이 그대로여도 옆 칸이 접힐 수 있다(예시 틀 「넓게」). 접히면 옆 칸 폭이 바뀐다 */
+      ro.observe(aside);
     }
 
     const api = {

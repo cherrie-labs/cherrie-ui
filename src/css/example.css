@@ -9,15 +9,13 @@
 .ui-example__canvas { box-sizing: border-box; inline-size: 100%; min-width: 0; padding: var(--space-24); border-radius: var(--radius-md); background: var(--bg); color: var(--text); }
 /* 폭 390: 휴대폰 기준 폭. 무대가 그보다 좁으면 무대 폭까지만 */
 .ui-example[data-width="390"] .ui-example__canvas { inline-size: 390px; max-inline-size: 100%; box-shadow: 0 0 0 1px var(--border); }
-/* 넓게(full): 읽는 쪽 틀 안에서 본문 칸(measure)을 벗어나 본문 + gap-aside + 옆 칸 묶음의 오른쪽 끝(목차 끝)까지 편다.
-   쪽 틀 안쪽 폭(100cqi, 쪽 틀이 컨테이너다)이 그보다 좁으면 쪽 틀 폭까지다. 쪽 틀의 끝선을 넘는 새 끝선을 만들지 않는다.
-   옆 칸(목차)이 있는 자리를 덮으므로 면을 위로 올린다. 읽는 쪽 틀 밖에서는 스크립트가 「넓게」 칸을 두지 않는다 */
-.ui-page[data-frame="read"] .ui-example[data-width="full"] {
-  --_full: min(100cqi, var(--measure) + var(--gap-aside) + var(--side-width));
-  position: relative; z-index: 1; inline-size: var(--_full); max-inline-size: var(--_full); box-shadow: var(--shadow-md);
-}
-/* 채우는 읽는 쪽(data-width="fill"): 본문 칸이 이미 쪽 폭을 채운다. 넓게는 옆 칸 끝(쪽 안쪽 폭 전체)까지다 */
-.ui-page[data-frame="read"][data-width="fill"] .ui-example[data-width="full"] { --_full: 100cqi; }
+/* 넓게(full): 옆 칸(목차)이 있는 읽는 쪽 틀 안에서만 둔다. 넓게를 고르면 쪽 틀(page.css)이 옆 칸을 쪽 머리 아래 한 줄로 접고,
+   예시 틀은 놓인 칸에서 비워진 옆 칸 자리(--_full-extra = gap-aside + 옆 칸)만큼 오른쪽으로 더 편다. 본문 칸 폭은 그대로라 다른 예시·표는 움직이지 않는다.
+   격자(예시 묶음) 안에서는 한 줄을 다 차지해 옆 예시를 덮지 않는다. 옆 칸이 이미 접힌 폭에서는 --_full-extra 가 없어 기본과 같고, 스크립트가 칸을 숨긴다 */
+.ui-page[data-frame="read"] .ui-example[data-width="full"] { inline-size: calc(100% + var(--_full-extra, 0px)); max-inline-size: none; }
+.ui-page[data-frame="read"] > * .ui-example[data-width="full"] { grid-column: 1 / -1; }
+/* 폭 칸 중 지금 바뀌는 것이 없는 칸(넓게)은 스크립트가 hidden 으로 숨긴다 */
+.ui-example__controls .ui-segmented__item[hidden] { display: none; }
 /* iframe 예시: 캔버스 여백 없이 iframe 이 채운다. 높이는 iframe 안 문서가 알려 준 값(--_h) */
 .ui-example__canvas:has(> .ui-example__frame) { padding: 0; overflow: hidden; }
 .ui-example__frame { display: block; inline-size: 100%; block-size: var(--_h, 320px); border: 0; background: var(--bg); }

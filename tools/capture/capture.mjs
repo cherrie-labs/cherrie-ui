@@ -18,7 +18,7 @@ const args = process.argv.slice(2), options = {};
 for (let i = 0; i < args.length; i++) {
   if (args[i] === '--help') { console.log('node tools/capture/capture.mjs [--only A,B,Sample-*] [--changed [base]] [--out folder] [--compare previous-folder] [--widths 1200,700,390] [--jobs N] [--layout-strict] [--page-advisory]'); process.exit(0); }
   if (args[i] === '--layout-strict') { options.layoutStrict = true; continue; }
-  // 쪽 단위 검사의 관문 열셋은 샘플 사이트에서(부품 미리보기는 「절 안 시작선」·「열 폭 불균형」만) 기본 실패다. --page-advisory 는 경고로만 남긴다(옮기는 중인 사이트를 볼 때)
+  // 쪽 단위 검사의 관문 열넷은 샘플 사이트에서(부품 미리보기는 「절 안 시작선」·「열 폭 불균형」만) 기본 실패다. --page-advisory 는 경고로만 남긴다(옮기는 중인 사이트를 볼 때)
   if (args[i] === '--page-advisory') { options.pageAdvisory = true; continue; }
   // --changed [기준]: 기준(기본 origin/main)과 견줘 바뀐 파일(커밋 안 된 변경 포함)이 닿는 화면만 찍는다
   if (args[i] === '--changed') { options.changed = args[i + 1] && !args[i + 1].startsWith('--') ? args[++i] : 'origin/main'; continue; }
@@ -80,7 +80,7 @@ const conditions = widths.flatMap(width => ['light', 'dark'].map(theme => ({ wid
 const report = { version: 1, startedAt: now.toISOString(), root, output: out, compare, conditions, components: names, samples: Object.fromEntries(names.filter(n => samples.has(n)).map(n => [n, samples.get(n)])), captures: [], notes: ['정지 화면만 검사하며 닫힌 메뉴·대화상자와 상호작용 이후 상태는 열지 않습니다. 주소로 연 겹침(모달·팝오버)이 있는 상태 화면은 창 높이(900, 600px 미만은 844)로만 찍습니다.', '배경 이미지·그라데이션·겹친 형제 요소·가상 요소의 글자는 대비 계산에서 완전히 재현하지 못합니다. unsupported 항목과 캡처를 함께 확인하세요.', '쪽이 조용해질 때(기다리는 타이머·끝나는 애니메이션·요청이 없을 때)까지 기다려 찍습니다. 반복 애니메이션은 끄지 않으며, 있으면 2초 뒤의 프레임을 찍습니다. 픽셀 비교는 글꼴·브라우저·시간 의존 콘텐츠의 영향도 받습니다.'] };
 // 간격·조작 높이 눈금은 tokens.json 에서만 읽는다(layout-tokens.mjs). auditLayout·auditPage 가 같은 목록을 쓴다
 const layoutTokens = await loadLayoutTokens(root);
-// 쪽 단위 검사(auditPage): 샘플 사이트의 밝음 1200·700·390. 부품 미리보기는 밝음 1200·390 에서 시작선 판정 둘과 표·짧은 칸 판정 다섯만(아래 PREVIEW_PAGE_CHECKS). 관문 열셋(PAGE_GATES)과 이유 없는 건너뛰기는 기본 실패(item.failures 의 'page'),
+// 쪽 단위 검사(auditPage): 샘플 사이트의 밝음 1200·700·390. 부품 미리보기는 밝음 1200·390 에서 시작선 판정 둘과 표·짧은 칸 판정 다섯만(아래 PREVIEW_PAGE_CHECKS). 관문 열넷(PAGE_GATES)과 이유 없는 건너뛰기는 기본 실패(item.failures 의 'page'),
 // 나머지 판정은 끝까지 경고다. --page-advisory 를 주면 관문도 경고로만 남는다
 report.page = { strict: !options.pageAdvisory, conditions: ['light-1200', 'light-700', 'light-390'], previewConditions: ['light-1200', 'light-390'], previewChecks: ['절 안 시작선(관문)', '열 폭 불균형(관문)', '같은 관계의 다른 단계(관문, 견본 묶음 사이만)', 'select 화살표 없음(관문)', '시작선 수(경고)', '칸 빈칸(경고)', '긴 짧은 칸(경고)', '표 가로 스크롤(경고)', '열 머리 정렬선(경고)', '그림 틀 빈칸(경고)', 'Template*: 머리표 뒤 글 시작·쌓인 표 빈 이름표·제목 되풀이·도움말 되풀이·감긴 마지막 줄(경고)', '1600 이상(--widths): 한 열 몰림(경고)'], gates: PAGE_GATES, warnings: 0, gateWarnings: 0, byCategory: {}, bySite: {}, skipped: 0, checkedCaptures: 0 };
 report.layout = { strict: !!options.layoutStrict, conditions: ['light-1200: all five checks', 'light-390: control-height only'], tokens: layoutTokens, warnings: 0, byCategory: {}, checkedCaptures: 0, textMethod: 'Range.getClientRects() first visual line; multi-line list body group box; native input content-box approximation', scope: 'pv-* layout branches excluded; nested ui-* component starts a fresh scope', notes: ['닫힌 상태와 상호작용 뒤 상태는 검사하지 않습니다.', '텍스트 Range 상자는 글꼴 메트릭 상자이며 실제 잉크 윤곽과 다를 수 있습니다.', 'calc/auto 및 토큰에서 1px 차이는 눈금 밖(계산) 후보로 분류합니다. 원인 확정은 CSS 확인이 필요합니다.'] };

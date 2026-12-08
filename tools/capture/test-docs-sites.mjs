@@ -2,7 +2,7 @@
 //   node tools/capture/test-docs-sites.mjs
 // 빌드된 tokens.css · components/bundle.css · bundle.js 와 system/assets/data.js 를 쓴다(build_tokens · build_bundle · system/build.py 먼저).
 // 390px docs 함수 목록 표의 이름 열이 눌리지 않는지, 목차가 쪽 머리와 같은 줄에서 시작하는지(창 스크롤·본문 상자 스크롤 둘 다),
-// 손가락 화면 상단 막대 아이콘 단추가 44px 인지, system 위 막대의 구역 링크가 화면 가운데에 서고 지금 구역만 왼쪽 탐색에 보이는지, 테마 단추가 고른 값을 기억하는지, Example 「넓게」가 읽는 묶음 끝에서 멈추고 읽는 쪽 틀 밖에서는 칸이 없는지,
+// 손가락 화면 상단 막대 아이콘 단추가 44px 인지, system 위 막대의 구역 링크가 화면 가운데에 서고 지금 구역만 왼쪽 탐색에 보이는지, 테마 단추가 고른 값을 기억하는지, Example 기본이 본문 칸 안이고 「넓게」가 목차를 접어 그 예시만 쪽 안쪽 끝까지 펴며(다른 예시 폭·누른 예시 높이 그대로) 목차가 이미 접힌 폭과 읽는 쪽 틀 밖에서는 칸이 없는지,
 // 사이드 현재 위치 알약 크기가 사이드바 항목과 트리 행에서 같은지, 기초 쪽 표가 목록 항목 밖 본문 시작선에 서는지,
 // 샘플 묶음 첫 쪽이 문서 사이트로 넘기는지, 샘플 쪽 왼쪽 탐색·카드가 사이트 폴더 전부를 담는지 본다.
 import assert from 'node:assert/strict';
@@ -78,19 +78,55 @@ try {
   assert.equal(await page.$eval('.app-top-start', el => el.getClientRects().length), 0, '390 시작하기 알약은 숨는다');
   await page.done();
 
-  // 4. Example 「넓게」: 읽는 쪽 틀 안에서 본문 + 옆 칸 묶음 끝(목차 오른쪽 끝)에서 멈춘다. system 은 채우는 읽는 쪽(fill)이라 1440 에서 1408 이다
-  for (const [width, right] of [[1440, 1408], [1200, 1168]]) {
-    page = await open('examples/sample-site/system/component.html?name=Button', { width });
-    const ex = '.ui-page__body .ui-example';
-    const labels = await page.$eval(ex, el => [...el.querySelectorAll('.ui-example__controls .ui-segmented')].map(s => s.textContent.trim()));
-    assert(labels.some(t => t.includes('기본') && t.includes('넓게') && t.includes('390')), `읽는 쪽 Example 폭 선택: ${labels}`);
-    await page.$eval(ex, el => el.closest('.ui-example').querySelector('input[value="full"], [data-value="full"]').click());
-    await page.waitForTimeout(200);
-    const r = await box(page, `${ex}[data-width="full"]`);
-    const aside = await box(page, '.ui-page__aside');
-    near(r.left, 272, `${width} 넓게 왼쪽`); near(r.right, right, `${width} 넓게 오른쪽`); near(r.right, aside.right, `${width} 넓게 오른쪽 = 옆 칸 오른쪽`);
-    await page.done();
+  // 4. Example: 기본은 본문 칸 안이다(목차 칸에 들어가지 않는다). 템플릿 상세도 기본 폭으로 연다.
+  //    「넓게」는 목차를 쪽 머리 아래 한 줄로 접고 누른 예시만 쪽 안쪽 끝까지 편다. 본문 칸은 그대로라 같은 쪽 다른 예시 폭이 바뀌지 않고,
+  //    누른 예시는 화면에서 같은 높이에 머문다(2026-12-08 검토: 목차를 접으며 본문 칸을 넓히자 예시 묶음이 1열 → 2열이 되어 848 → 560, 위로 사라졌다).
+  //    「기본」으로 돌리면 목차가 다시 옆에 선다. Button 의 넷째 예시는 2560 에서 2열 묶음 안이다
+  for (const [width, left, bodyRight, innerRight] of [[1440, 272, 1120, 1408], [2560, 656, 1856, 2144]]) {
+    for (const [name, idx] of [['Button', 0], ['TemplateEmpty', 0], ['Button', 3]]) {
+      page = await open(`examples/sample-site/system/component.html?name=${name}`, { width });
+      await page.$$eval('.ui-page__body .ui-example', (xs, i) => { xs.forEach(x => x.removeAttribute('data-pick')); xs[i].setAttribute('data-pick', ''); xs[i].scrollIntoView({ block: 'center' }); }, idx);
+      await page.waitForTimeout(200);
+      const ex = '.ui-page__body .ui-example[data-pick]';
+      const widthsOf = () => page.$$eval('.ui-page__body .ui-example:not([data-pick])', xs => xs.map(x => Math.round(x.getBoundingClientRect().width)));
+      const others = await widthsOf();
+      const labels = await page.$eval(ex, el => [...el.querySelectorAll('.ui-example__controls .ui-segmented')].map(s => s.textContent.trim()));
+      assert(labels.some(t => t.includes('기본') && t.includes('넓게') && t.includes('390')), `읽는 쪽 Example 폭 선택: ${labels}`);
+      let r = await box(page, ex), aside = await box(page, '.ui-page__aside');
+      assert(!await page.$eval(ex, el => el.hasAttribute('data-width')), `${name} ${width} 미리보기는 기본 폭으로 연다`);
+      const top0 = r.top;
+      if (idx === 0) { near(r.left, left, `${name} ${width} 기본 왼쪽`); near(r.right, bodyRight, `${name} ${width} 기본 오른쪽 = 본문 칸 끝`); }
+      assert(aside.left >= r.right + 32, `${name} ${width} 목차가 미리보기 옆에 선다`);
+      await page.$eval(ex, el => el.querySelector('input[value="full"]').click());
+      await page.waitForTimeout(300);
+      r = await box(page, `${ex}[data-width="full"]`); aside = await box(page, '.ui-page__aside');
+      near(r.left, left, `${name}#${idx} ${width} 넓게 왼쪽`); near(r.right, innerRight, `${name}#${idx} ${width} 넓게 오른쪽 = 쪽 안쪽 끝`);
+      near(r.top, top0, `${name}#${idx} ${width} 넓게: 누른 예시가 화면에서 같은 높이`);
+      assert.deepEqual(await widthsOf(), others, `${name}#${idx} ${width} 넓게: 다른 예시 폭은 그대로`);
+      assert(aside.bottom <= r.top, `${name} ${width} 넓게: 접힌 목차는 미리보기 위`);
+      assert(await page.$eval('.ui-page__aside .ui-toc', n => n.hasAttribute('data-folded')), `${name} ${width} 넓게: 목차가 접힌다`);
+      await page.$eval(ex, el => el.querySelector('input[value="wide"]').click());
+      await page.waitForTimeout(200);
+      near((await box(page, '.ui-page__aside')).right, innerRight, `${name} ${width} 기본으로 돌리면 목차가 다시 옆에 선다`);
+      await page.done();
+    }
   }
+  // 목차가 이미 접힌 폭(1200: 쪽 안쪽 896 < 968)에서는 「넓게」가 바꿀 것이 없어 칸을 숨긴다. 넓게를 고른 채 좁아지면 기본으로 돌렸다가 넓어지면 되돌린다
+  page = await open('examples/sample-site/system/component.html?name=TemplateEmpty', { width: 1440 });
+  {
+    const ex = '.ui-page__body .ui-example';
+    const st = () => page.$eval(ex, el => ({ shown: el.querySelector('input[value="full"]').closest('label').getClientRects().length > 0, width: el.getAttribute('data-width') }));
+    await page.$eval(ex, el => el.querySelector('input[value="full"]').click());
+    await page.waitForTimeout(200);
+    assert.deepEqual(await st(), { shown: true, width: 'full' }, '1440 넓게');
+    for (const w of [1024, 1200, 1271]) {
+      await page.setViewportSize({ width: w, height: 900 }); await page.waitForTimeout(300);
+      assert.deepEqual(await st(), { shown: false, width: null }, `${w} 목차가 접힌 폭에서는 넓게 칸이 없다`);
+    }
+    await page.setViewportSize({ width: 1440, height: 900 }); await page.waitForTimeout(300);
+    assert.deepEqual(await st(), { shown: true, width: 'full' }, '1440 으로 넓히면 넓게가 돌아온다');
+  }
+  await page.done();
   // 읽는 쪽 틀 밖(content 쪽)에 놓인 Example 은 「넓게」 칸이 없다
   page = await open('examples/sample-site/system/components.html', { width: 1440 });
   await page.evaluate(() => {
@@ -115,11 +151,12 @@ try {
   const docsPill = await pill('examples/sample-site/docs/api.html', '.ui-page-shell__nav .ui-tree [aria-selected="true"] > .ui-tree__row');
   assert.deepEqual(docsPill, sysPill, '사이드 현재 위치 알약 계산 스타일');
 
-  // 6. 기초 쪽(글자): 1200px 에서 표가 목록 항목 밖 본문 시작선(272)·본문 폭(608)에 서서 쌓이지 않는다
+  // 6. 기초 쪽(글자): 1200px 에서 표가 목록 항목 밖 본문 시작선(272)에 서서 쌓이지 않는다. 본문 칸은 896(목차가 접힌다)이고,
+  //    남는 폭을 받을 열이 없는 표는 읽는 폭(680)에서, 받는 표는 본문 칸 끝(896)에서 멈춘다
   page = await open('examples/sample-site/system/foundations-type.html', { width: 1200 });
   const tables = await page.$$eval('.ui-page__body .ui-table-wrap', ws => ws.map(w => ({ inLi: !!w.closest('li'), left: Math.round(w.getBoundingClientRect().left), width: Math.round(w.getBoundingClientRect().width), stacked: getComputedStyle(w.querySelector('tbody')).display === 'block' })));
   assert(tables.length > 0);
-  for (const t of tables) { assert(!t.inLi, '표가 목록 항목 안에 있다'); assert.equal(t.left, 272, '표 왼쪽'); assert.equal(t.width, 608, '표 폭'); assert(!t.stacked, '1200 에서 표가 쌓였다'); }
+  for (const t of tables) { assert(!t.inLi, '표가 목록 항목 안에 있다'); assert.equal(t.left, 272, '표 왼쪽'); assert([680, 896].includes(t.width), `표 폭 ${t.width}`); assert(!t.stacked, '1200 에서 표가 쌓였다'); }
   await page.done();
 
   // 7. system 개요는 글 쪽이라 읽는 쪽 틀이다. 컴포넌트 전체 목록만 content 다
@@ -243,7 +280,7 @@ try {
     await context.close();
   }
 
-  console.log('PASS: 390 함수 목록 이름 열 · 목차 y = 쪽 머리 y(창·본문 상자) · 손가락 화면 막대 아이콘 44 · Example 넓게 끝(1440·1200)과 읽는 쪽 밖 칸 없음 · 알약 크기 · 기초 쪽 표 시작선 · 개요 읽는 쪽 · 위 막대 구역 링크 가운데 · 구역별 왼쪽 탐색 · 1023 서랍 · 샘플 묶음 첫 쪽 넘김 · 샘플 쪽 탐색·카드·사이트 설명 · 테마 기억');
+  console.log('PASS: 390 함수 목록 이름 열 · 목차 y = 쪽 머리 y(창·본문 상자) · 손가락 화면 막대 아이콘 44 · Example 기본 = 본문 칸·넓게는 목차 접고 그 예시만 펌·다른 예시 폭·누른 높이 그대로(1440·2560)·목차가 접힌 폭(1024~1271)과 읽는 쪽 밖 칸 없음 · 알약 크기 · 기초 쪽 표 시작선 · 개요 읽는 쪽 · 위 막대 구역 링크 가운데 · 구역별 왼쪽 탐색 · 1023 서랍 · 샘플 묶음 첫 쪽 넘김 · 샘플 쪽 탐색·카드·사이트 설명 · 테마 기억');
 } finally {
   await browser.close();
   server.close();

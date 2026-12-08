@@ -668,13 +668,13 @@ export function auditLayout(options = {}) {
 // 아래 열(PAGE_GATES)은 관문이다. capture.mjs 가 샘플 사이트에서 관문 경고(gate: true)를 실패로 센다(--page-advisory 면 경고). 나머지(PAGE_WARNINGS)는 끝까지 경고다.
 // 기대값은 탐침으로 읽는다: 재려는 요소 안에 width: var(--역할) 인 보이지 않는 요소를 잠깐 넣고 폭을 잰 뒤 지운다.
 // 요소에 data-audit-skip="<판정>: <이유>" 를 달면 그 요소와 자손을 그 판정에서 뺀다. 이유가 비면 「건너뛰기 이유 없음」이고 관문과 같이 실패다(명세 7절). 뺀 것은 skipped 에 남는다.
-export const PAGE_GATES = ['밀도 속성과 섬', '상표와 쪽 제목', '시작선 수', '절 안 시작선', '같은 관계의 다른 단계', '행 높이', '제목 순서', '390px 수렴', '없는 클래스', '제목 아래 < 제목 위', '열 폭 불균형', 'select 화살표 없음', '사이드바 간격'];
+export const PAGE_GATES = ['밀도 속성과 섬', '상표와 쪽 제목', '시작선 수', '절 안 시작선', '같은 관계의 다른 단계', '행 높이', '제목 순서', '390px 수렴', '없는 클래스', '제목 아래 < 제목 위', '열 폭 불균형', 'select 화살표 없음', '사이드바 간격', '옆 칸 겹침'];
 export const PAGE_WARNINGS = ['리듬 밖 값', '가운데 축', '상자 안 글자 시작', '끝선 수', '글 폭', '옆 칸 거리', '막대 안 높이', '칸 빈칸', '긴 짧은 칸', '한쪽 빈 상자', '감긴 마지막 줄', '표 가로 스크롤', '열 머리 정렬선', '한 열 몰림', '머리표 뒤 글 시작', '쌓인 표 빈 이름표', '제목 되풀이', '도움말 되풀이', '바닥글 위치', '그림 틀 빈칸', '조사 겹쳐 적기', '홀로 꺾인 단추', '빈 상태 주 단추', '나란한 절 윗선', '오류 요약 순서'];
 
 export function auditPage(options = {}) {
   if (!Array.isArray(options.spacing)) throw new Error('auditPage: spacing 을 layout-tokens.mjs 로 읽어 넘기세요');
   // page.evaluate 는 이 함수 글자만 브라우저로 보내므로 판정 이름을 안에 다시 적는다. test-page.mjs 가 PAGE_GATES 와 같은지 본다
-  const PAGE_GATES = ['밀도 속성과 섬', '상표와 쪽 제목', '시작선 수', '절 안 시작선', '같은 관계의 다른 단계', '행 높이', '제목 순서', '390px 수렴', '없는 클래스', '제목 아래 < 제목 위', '열 폭 불균형', 'select 화살표 없음', '사이드바 간격'];
+  const PAGE_GATES = ['밀도 속성과 섬', '상표와 쪽 제목', '시작선 수', '절 안 시작선', '같은 관계의 다른 단계', '행 높이', '제목 순서', '390px 수렴', '없는 클래스', '제목 아래 < 제목 위', '열 폭 불균형', 'select 화살표 없음', '사이드바 간격', '옆 칸 겹침'];
   const known = new Set(options.classes || []);
   const TOL = .5;
   const warnings = [], skipped = [], checked = {};
@@ -1959,6 +1959,51 @@ export function auditPage(options = {}) {
       if (!empty || skipFor(b, name)) continue;
       const other = outside[0];
       warn(name, b, `빈 상태 단추 「${(b.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 20)}」와 「${(other.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 20)}」가 둘 다 채운 주 단추다 — 빈 상태 단추를 빼거나 보조 단추로 둔다`, { others: outside.length });
+    }
+  })();
+
+  // 26. 옆 칸 겹침(관문) — 본문 요소가 쪽 옆 칸(읽는 쪽 ui-page__aside, 목차)이나 왼쪽 탐색(ui-page-shell__nav · ui-app-shell__side) 칸에 가로로 1px 넘게 들어간다.
+  // 옆 칸은 붙어 따라오므로(sticky) 스크롤하면 그 본문 위에 겹친다. 문서 사이트 템플릿 상세에서 「넓게」 미리보기가 1440 화면 목차 칸(1168~1408)까지 펴졌었다(2026-12-08).
+  // 옆 칸이 본문 옆에 설 때만 잰다(접혀 본문 위로 온 옆 칸은 칸이 아니다). 위에서부터 내려가며, 걸린 요소는 그 요소만 알리고 자손은 보지 않는다.
+  // 걸리지 않은 요소가 넘침을 자르면(overflow ≠ visible) 자손도 칸에 닿지 못하므로 내려가지 않는다. 떠 있는 층·고정 막대·iframe 안은 뺀다
+  (() => {
+    const name = '옆 칸 겹침'; if (off(name)) return; count(name);
+    const regions = [];
+    for (const pg of document.querySelectorAll('.ui-page')) {
+      const aside = [...pg.children].find(c => c.matches('.ui-page__aside') && visible(c));
+      if (!aside) continue;
+      const pr = pg.getBoundingClientRect(), ar = aside.getBoundingClientRect();
+      const start = pr.left + (parseFloat(style(pg).paddingLeft) || 0);
+      if (ar.left <= start + 1) continue;
+      regions.push({ label: '쪽 옆 칸(ui-page__aside)', side: aside, roots: [...pg.children].filter(c => c !== aside), x0: ar.left, x1: ar.right, y0: pr.top, y1: pr.bottom });
+    }
+    for (const nav of document.querySelectorAll('.ui-page-shell__nav, .ui-app-shell__side')) {
+      if (!visible(nav)) continue;
+      const shell = nav.closest('.ui-page-shell, .ui-app-shell');
+      if (!shell) continue;
+      const shellNav = nav.matches('.ui-page-shell__nav');
+      const roots = shellNav ? [...nav.parentElement.children].filter(c => c !== nav) : [...shell.querySelectorAll('.ui-app-shell__main')];
+      const nr = nav.getBoundingClientRect(), sr = shell.getBoundingClientRect();
+      regions.push({ label: shellNav ? '왼쪽 탐색(ui-page-shell__nav)' : '앱 틀 사이드(ui-app-shell__side)', side: nav, roots, x0: nr.left, x1: nr.right, y0: sr.top, y1: sr.bottom });
+    }
+    for (const reg of regions) {
+      const walk = el => {
+        if (el === reg.side || el.closest(FLOATING)) return;
+        const s = style(el);
+        if (s.display === 'none' || s.visibility === 'hidden' || s.position === 'fixed') return;
+        const r = el.getBoundingClientRect();
+        if (r.width >= .5 && r.height >= .5) {
+          const dx = Math.min(r.right, reg.x1) - Math.max(r.left, reg.x0), dy = Math.min(r.bottom, reg.y1) - Math.max(r.top, reg.y0);
+          if (dx > 1 && dy > 1) {
+            if (!skipFor(el, name)) warn(name, el, `본문 요소(x ${round(r.left)}~${round(r.right)})가 ${reg.label} 칸(x ${round(reg.x0)}~${round(reg.x1)})에 ${round(dx)}px 들어간다 — 붙어 따라오는 옆 칸이 스크롤하면 그 위에 겹친다. 본문 요소는 본문 칸 안에 둔다`, { overlap: round(dx), region: [round(reg.x0), round(reg.x1)] });
+            return;
+          }
+          if (s.overflowX !== 'visible' && s.overflowY !== 'visible') return;
+        }
+        if (el.localName === 'iframe') return;
+        for (const c of el.children) walk(c);
+      };
+      for (const root of reg.roots) walk(root);
     }
   })();
 

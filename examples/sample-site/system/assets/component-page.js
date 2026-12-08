@@ -86,9 +86,8 @@
     function copyName(text, copy) {
       return `<span class="ui-copy-text"><code class="ui-code">${esc(text)}</code><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--xs ui-copy" data-ui="copy" data-copy="${esc(copy || text)}" aria-label="${esc(copy || text)} 복사"></button></span>`;
     }
-    /* 화면 한 장(템플릿)과 넓은 표 부품은 개요 미리보기를 「넓게」로 연다. 본문 칸(1200 화면에서 약 575px)으로 열면
-       600px 미만 규칙에 걸려 처음부터 휴대폰용 쌓인 목록으로 보이고, 데스크톱 모양은 「넓게」를 눌러야 보인다 */
-    const wideOverview = !!tpl || c.name === "DataTable" || c.name === "Table";
+    /* 개요 미리보기는 기본 폭(본문 칸)으로 연다. 본문 칸은 목차가 옆에 설 때 680px 이상이다(그보다 좁아지면 쪽 틀이 목차를 접는다, page.css).
+       예전에는 템플릿·넓은 표를 「넓게」로 열어 미리보기가 목차 칸까지 펴졌다. 목차는 붙어 따라오므로 스크롤하면 미리보기 위에 겹쳤다(2026-12-08) */
     function example(o) {
       const src = `${o.src}`;
       const code = o.source ? (o.open ? ' data-code="open"' : "") : ' data-code="off"';
@@ -116,7 +115,7 @@
 
     /* 개요: 미리보기 전체 + README 머리글의 남은 문단 + 「푸는 문제」 */
     add("s-overview", "개요",
-      `${doc && doc.overview.length ? prose(blocks(doc.overview)) : ""}${example({ src: preview, title: `${title} 미리보기`, width: wideOverview ? "full" : "" })}`);
+      `${doc && doc.overview.length ? prose(blocks(doc.overview)) : ""}${example({ src: preview, title: `${title} 미리보기` })}`);
 
     if (doc) {
       /* 언제 쓰나: README 「언제 쓰나」 절. README 가 「### 쓰지 않을 때」 소제목으로 가른 것만 「쓸 때」「쓰지 않을 때」 두 묶음으로 보인다.
