@@ -118,9 +118,12 @@
           keepScenario();
         }, err => {
           slot.removeAttribute("aria-busy");
-          slot.innerHTML = emptyState({ tone: "danger", icon: "warning-circle", title: opts.errorTitle || "가계부를 불러오지 못했습니다",
+          const error = emptyState({ tone: "danger", icon: "warning-circle", title: opts.errorTitle || "가계부를 불러오지 못했습니다",
             text: `${err.message} 잠시 뒤 다시 시도해 주세요. 입력해 둔 거래는 지워지지 않습니다.`,
             action: '<button type="button" class="ui-btn ui-btn--secondary" data-retry>다시 시도</button>' });
+          /* 상태 화면 규칙: 쪽 머리는 정상 화면과 같게 둔다. 쪽 머리가 #view 안에서 그려지는 쪽은 앱 틀의 화면 이름(data-title)을 쪽 제목으로 두고, 오류는 본문 자리에만 넣는다 */
+          const name = document.querySelector(".ui-app-shell").getAttribute("data-title");
+          slot.innerHTML = document.querySelector("#main .ui-page-header") ? error : `<div class="ui-stack ui-stack--section"><div class="ui-heading-group"><h2 class="ui-heading ui-heading--1">${esc(name)}</h2></div>${error}</div>`;
           slot.querySelector("[data-retry]").addEventListener("click", attempt);
         });
       }

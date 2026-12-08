@@ -107,7 +107,8 @@
     required(msg) { return el => el.value.trim() ? "" : msg; },
     phone(emptyMsg) {
       return el => {
-        const v = el.value.replace(/[\s-]/g, "");
+        /* 붙여 넣은 번호의 줄 바꿈 없는 하이픈(U+2011)·대시·빼기 기호도 구분 기호로 지운다 */
+        const v = el.value.replace(/[\s\-\u2010-\u2015\u2212]/g, "");
         if (!v) return emptyMsg;
         return /^0\d{8,10}$/.test(v) ? "" : "전화번호 꼴이 아닙니다. 010-1234-5678처럼 숫자 10~11자리로 입력해 주세요.";
       };

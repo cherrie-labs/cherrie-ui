@@ -18,8 +18,12 @@
     <div class="ui-app-shell__side" data-shell="side"></div>
     <header class="ui-app-shell__top" data-shell="top"></header>
     <main class="ui-app-shell__main" id="main" tabindex="-1">
-      <div class="ui-page" data-frame="read">
+      <div class="ui-page" data-frame="read" data-width="narrow">
         <div id="banner" hidden></div>
+        <header class="ui-page-header">
+          <div class="ui-page-header__row"><h2 class="ui-page-header__title">설정</h2></div>
+          <p class="ui-page-header__desc">상점 정보와 알림, 주문 받기를 정합니다.</p>
+        </header>
 
         <form class="ui-form-layout" id="store-form" data-ui="field-validate" novalidate>
           <fieldset class="ui-form-layout__group">
@@ -31,7 +35,7 @@
             </div>
             <div class="ui-field">
               <label class="ui-field__label" for="f-mail">고객 문의 받을 메일</label>
-              <input class="ui-input" id="f-mail" name="mail" type="email" value="hello@example.com" required inputmode="email" aria-describedby="f-mail-help" data-error-missing="문의 받을 메일을 입력해 주세요." data-error-invalid="메일 주소 꼴이 아닙니다. 예: hello@example.com">
+              <input class="ui-input" id="f-mail" name="mail" type="email" value="hello@example.com" required inputmode="email" aria-describedby="f-mail-help" data-error-missing="문의 받을 메일을 입력해 주세요." data-error-invalid="@ 뒤 도메인까지 적어 주세요. 예: hello@example.com">
               <div class="ui-field__help" id="f-mail-help">주문 확인 메일의 답장이 이 주소로 갑니다.</div>
             </div>
             <div class="ui-form-layout__row">
@@ -73,9 +77,8 @@
         <section class="ui-section" aria-labelledby="t-store">
           <div class="ui-section__header"><div class="ui-section__heading">
             <div class="ui-section__titleline"><h2 class="ui-section__title" id="t-store">상점 열고 닫기</h2></div>
-            <p class="ui-section__desc">닫는 동안 새 주문을 받지 않습니다. 들어온 주문은 그대로 출고합니다.</p>
           </div></div>
-          <div class="ui-card app-danger" id="store-state"></div>
+          <ul class="ui-list ui-list--divided ui-list--card"><li><div class="ui-list__row" id="store-state"></div></li></ul>
         </section>
 
       </div>
@@ -115,9 +118,10 @@ App.boot(data => {
   const pending = data.orders.filter(o => o.group !== "done").length;
   function paint() {
     const box = document.getElementById("store-state");
+    /* 설정 행 꼴(알림 목록과 같은 상자): 왼쪽 이름·설명, 오른쪽 단추 */
     box.innerHTML = closed
-      ? '<p class="ui-text">지금 닫혀 있습니다. 열면 바로 주문을 받습니다.</p><button type="button" class="ui-btn ui-btn--primary" id="open-store">상점 열기</button>'
-      : '<p class="ui-text">휴가나 재고 정리 때 씁니다. 언제든 다시 열 수 있습니다.</p><button type="button" class="ui-btn ui-btn--danger" data-ui-open="close-dlg" aria-haspopup="dialog">상점 닫기</button>';
+      ? '<span class="ui-list__body"><span class="ui-list__title">지금 닫혀 있습니다</span><span class="ui-list__description">열면 바로 새 주문을 받습니다.</span></span><button type="button" class="ui-btn ui-btn--primary" id="open-store">상점 열기</button>'
+      : '<span class="ui-list__body"><span class="ui-list__title">지금 주문을 받고 있습니다</span><span class="ui-list__description">닫는 동안 새 주문을 받지 않고, 들어온 주문은 그대로 출고합니다. 휴가나 재고 정리 때 씁니다.</span></span><button type="button" class="ui-btn ui-btn--danger" data-ui-open="close-dlg" aria-haspopup="dialog">상점 닫기</button>';
     const b = document.getElementById("open-store");
     if (b) b.addEventListener("click", () => {
       closed = false; paint(); App.setBanner("");

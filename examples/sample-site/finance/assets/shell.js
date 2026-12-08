@@ -9,8 +9,9 @@
   ];
   const shell = document.querySelector(".ui-app-shell");
   const page = shell.getAttribute("data-page");
-  /* 상단 막대 제목은 쪽 제목(h2)과 같은 말을 쓰지 않고 상위 맥락을 둔다. 넓은 화면(1024px 이상)은 사이드가 상표를 보이므로 화면에서만 숨긴다(app.css) */
-  const CONTEXT = "우리 집 가계부";
+  /* 상단 막대 제목은 쪽 제목(h2)과 같은 말을 쓰지 않고 상표를 둔다. 사이드 상표·메뉴 서랍 제목과 같은 이름이라 폭이 바뀌어도 앱 이름이 하나다.
+     넓은 화면(1024px 이상)은 사이드가 상표를 보이므로 화면에서만 숨긴다(app.css) */
+  const BRAND = "살림";
 
   function list() {
     return `<div class="ui-sidebar__group"><ul class="ui-sidebar__list">${NAV.map(n => {
@@ -20,17 +21,17 @@
   }
 
   document.querySelector('[data-shell="side"]').innerHTML =
-    `<nav class="ui-sidebar" data-ui="sidebar" aria-label="주 메뉴"><p class="ui-sidebar__brand">살림</p>${list()}</nav>`;
+    `<nav class="ui-sidebar" data-ui="sidebar" aria-label="주 메뉴"><p class="ui-sidebar__brand">${BRAND}</p>${list()}</nav>`;
 
   document.querySelector('[data-shell="top"]').innerHTML =
-    `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-app-shell__menu" data-ui-open="nav" aria-label="메뉴 열기" aria-haspopup="dialog"><i class="ui-icon" data-icon="list"></i></button><h1 class="ui-app-shell__title app-context">${CONTEXT}</h1><div class="ui-app-shell__spacer"></div><div class="ui-app-shell__actions">${SampleLink.top()}<span data-shell="members"></span></div>`;
+    `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-app-shell__menu" data-ui-open="nav" aria-label="메뉴 열기" aria-haspopup="dialog"><i class="ui-icon" data-icon="list"></i></button><h1 class="ui-app-shell__title app-context">${BRAND}</h1><div class="ui-app-shell__spacer"></div><div class="ui-app-shell__actions">${SampleLink.top()}<span data-shell="members"><span class="ui-avatar ui-avatar--sm" aria-hidden="true"><i class="ui-icon" data-icon="user"></i></span></span></div>`;
 
   const drawer = document.createElement("dialog");
   drawer.className = "ui-overlay ui-overlay--drawer ui-app-shell__drawer";
   drawer.id = "nav";
   drawer.setAttribute("data-ui", "drawer");
   drawer.setAttribute("aria-label", "주 메뉴");
-  drawer.innerHTML = `<section class="ui-drawer ui-drawer--left"><div class="ui-drawer__head"><h2 class="ui-drawer__title">살림</h2><button type="button" class="ui-drawer__close" data-ui-close aria-label="메뉴 닫기"><i class="ui-icon" data-icon="x"></i></button></div><div class="ui-drawer__body"><nav class="ui-sidebar" data-ui="sidebar" aria-label="주 메뉴">${list()}${SampleLink.sidebarGroup()}</nav></div></section>`;
+  drawer.innerHTML = `<section class="ui-drawer ui-drawer--left"><div class="ui-drawer__head"><h2 class="ui-drawer__title">${BRAND}</h2><button type="button" class="ui-drawer__close" data-ui-close aria-label="메뉴 닫기"><i class="ui-icon" data-icon="x"></i></button></div><div class="ui-drawer__body"><nav class="ui-sidebar" data-ui="sidebar" aria-label="주 메뉴">${list()}${SampleLink.sidebarGroup()}</nav></div></section>`;
   shell.appendChild(drawer);
 
   /* 767px 이하: 메뉴 단추 대신 아래 탭 막대로 네 화면을 오간다 */

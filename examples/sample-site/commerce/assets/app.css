@@ -104,17 +104,10 @@
   /* 오른쪽 건수(확인이 필요한 주문 · 많이 팔린 상품): 목록 메타 기본값(작은 흐린 글자)보다 한 단계 올려 굵은 본문 색으로 읽힌다 */
   .ui-list__meta.app-count { font: 600 var(--type-label-size)/var(--type-label-line) var(--font-sans); color: var(--text); font-variant-numeric: tabular-nums; }
 
-  /* 확인이 필요한 주문: 상자 없이 절 제목 아래 위 선(border) 하나와 행 사이 옅은 선(border-subtle)으로 둔다.
-     행은 두 줄(56px 이하) — 1행 상태 배지와 오른쪽 건수, 2행 할 일을 앞에 둔 설명 한 줄 */
-  .app-att__list { border-top: 1px solid var(--border); }
-  .app-att__list > li { border-bottom: 1px solid var(--border-subtle); }
-  .app-att__list.ui-list--divided > li + li { border-top: 0; }
-  .app-att__list .ui-list__row { align-items: flex-start; padding: var(--space-6) var(--space-4); min-height: 56px; }
+  /* 확인이 필요한 주문: 아래 두 목록과 같은 카드 목록이다. 행은 두 줄 — 1행 상태 배지와 오른쪽 건수, 2행 할 일을 앞에 둔 설명 한 줄 */
+  .app-att__list .ui-list__row { align-items: flex-start; }
   .app-att__list .ui-list__body { gap: var(--space-2); }
   .app-att__list .ui-list__title { display: flex; align-items: center; }
-  @container ui-app-shell (max-width: 767px) {
-    .app-att__list .ui-list__row { padding-inline: 0; }
-  }
 
   /* 두 목록은 360px 남짓한 칸에서도 건수를 제목 첫 줄 오른쪽에 둔다(List 는 360px 미만에서 메타를 본문 아래로 내린다).
      건수는 짧은 숫자라 옆에 두어도 제목이 눌리지 않는다 */
@@ -156,7 +149,4 @@
     .app-ready > tbody > tr > td > .app-ready__date::after { content: "·"; margin-inline: var(--space-6); color: var(--text-3); }
     .app-ready > tbody > tr > td.ui-table__num .app-ago { display: inline; }
   }
-
-  /* 위험 구역 줄 */
-  .ui-card.app-danger { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--gap-group); }
 }

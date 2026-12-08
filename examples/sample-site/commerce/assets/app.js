@@ -97,9 +97,12 @@
           const target = slot || document.getElementById("banner");
           if (slot) slot.removeAttribute("aria-busy");
           target.hidden = false;
-          target.innerHTML = emptyState({ tone: "danger", icon: "warning-circle", title: opts.errorTitle || "주문을 불러오지 못했습니다",
+          const error = emptyState({ tone: "danger", icon: "warning-circle", title: opts.errorTitle || "주문을 불러오지 못했습니다",
             text: `${err.message} 잠시 뒤 다시 시도해 주세요. 계속되면 상태 페이지를 확인합니다.`,
             action: '<button type="button" class="ui-btn ui-btn--secondary" data-retry>다시 시도</button>' });
+          /* 상태 화면 규칙: 쪽 머리는 정상 화면과 같게 둔다. 쪽 머리가 #view 안에서 그려지는 쪽(오늘 현황)은 앱 틀의 화면 이름(data-title)을 쪽 제목으로 두고, 오류는 본문 자리에만 넣는다 */
+          const name = document.querySelector(".ui-app-shell").getAttribute("data-title");
+          target.innerHTML = slot && !document.querySelector("#main .ui-page-header") ? `<div class="ui-stack ui-stack--section"><div class="ui-heading-group"><h2 class="ui-heading ui-heading--1">${esc(name)}</h2></div>${error}</div>` : error;
           target.querySelector("[data-retry]").addEventListener("click", attempt);
         });
       }

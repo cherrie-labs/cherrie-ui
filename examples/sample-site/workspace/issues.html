@@ -48,7 +48,7 @@
     <div class="ui-drawer__foot" id="detail-foot">
       <button type="button" class="ui-btn ui-btn--text app-btn-danger-text app-foot-start" id="delete-issue"><i class="ui-icon" data-icon="trash"></i>삭제</button>
       <button type="button" class="ui-btn ui-btn--secondary" id="copy-link"><i class="ui-icon" data-icon="link-simple"></i>주소 복사</button>
-      <button type="button" class="ui-btn ui-btn--primary" data-ui-close>닫기</button>
+      <button type="button" class="ui-btn ui-btn--secondary" data-ui-close>닫기</button>
     </div>
   </section>
 </dialog>
@@ -212,7 +212,7 @@ App.boot((data, view) => {
     return `<div class="app-board" data-audit-skip="390px 수렴: 칸반 열은 바탕이 있는 상자라 카드가 열 안쪽 여백에서 시작한다; 시작선 수: 칸반 열 안 카드는 열 상자 안쪽 시작선을 쓴다; 끝선 수: 칸반 열은 가로로 놓인 상자라 열 안 카드 글의 끝선은 쪽 끝선이 아니다">${C.STATUS_ORDER.map(s => {
   const col = list.filter(i => i.status === s).sort((a, b) => C.PRIORITY[a.priority].rank - C.PRIORITY[b.priority].rank || b.updated - a.updated);
   const shown = expanded[s] ? col : col.slice(0, BOARD_CAP);
-  return `<section class="app-board__col" aria-labelledby="col-${s.replace(/ /g, "")}"><div class="app-board__head"><h3 class="ui-section__title" id="col-${s.replace(/ /g, "")}">${App.badge(s)}</h3><span class="ui-section__count">${F.number(col.length)}</span></div>${col.length ? `<ul class="app-board__cards">${shown.map(card).join("")}</ul>` : '<p class="ui-text ui-text--sm ui-text--muted">이 상태인 이슈가 없습니다.</p>'}${col.length > shown.length ? `<button type="button" class="ui-btn ui-btn--text" data-more="${s}">${F.number(col.length - shown.length)}개 더 보기</button>` : ""}</section>`;
+  return `<section class="app-board__col" aria-labelledby="col-${s.replace(/ /g, "")}"><div class="app-board__head"><h3 class="ui-section__title" id="col-${s.replace(/ /g, "")}">${App.badge(s)}</h3><span class="ui-section__count">${F.number(col.length)}</span></div>${col.length ? `<ul class="app-board__cards">${shown.map(card).join("")}</ul>` : '<p class="ui-text ui-text--sm ui-text--muted">이 상태인 이슈가 없습니다.</p>'}${col.length > shown.length ? `<button type="button" class="ui-btn ui-btn--secondary" data-more="${s}">${F.number(col.length - shown.length)}개 더 보기</button>` : ""}</section>`;
 }).join("")}</div>`;
   }
 

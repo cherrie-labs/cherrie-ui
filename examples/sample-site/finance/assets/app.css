@@ -9,7 +9,7 @@
   /* 제목 속 숫자 */
   .app-num { font-variant-numeric: tabular-nums; }
 
-  /* 상단 막대 제목(상위 맥락 「우리 집 가계부」): 사이드가 상표 이름을 다 보이는 1024px 이상에서는 화면에서만 숨긴다. 화면 낭독기에는 h1 로 남는다 */
+  /* 상단 막대 제목(상표 「살림」): 사이드가 상표 이름을 다 보이는 1024px 이상에서는 화면에서만 숨긴다. 화면 낭독기에는 h1 로 남는다 */
   @container ui-app-shell (min-width: 1024px) {
     .ui-app-shell__title.app-context { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   }

@@ -669,7 +669,7 @@ export function auditLayout(options = {}) {
 // 기대값은 탐침으로 읽는다: 재려는 요소 안에 width: var(--역할) 인 보이지 않는 요소를 잠깐 넣고 폭을 잰 뒤 지운다.
 // 요소에 data-audit-skip="<판정>: <이유>" 를 달면 그 요소와 자손을 그 판정에서 뺀다. 이유가 비면 「건너뛰기 이유 없음」이고 관문과 같이 실패다(명세 7절). 뺀 것은 skipped 에 남는다.
 export const PAGE_GATES = ['밀도 속성과 섬', '상표와 쪽 제목', '시작선 수', '절 안 시작선', '같은 관계의 다른 단계', '행 높이', '제목 순서', '390px 수렴', '없는 클래스', '제목 아래 < 제목 위', '열 폭 불균형', 'select 화살표 없음'];
-export const PAGE_WARNINGS = ['리듬 밖 값', '가운데 축', '상자 안 글자 시작', '끝선 수', '글 폭', '옆 칸 거리', '막대 안 높이', '칸 빈칸', '긴 짧은 칸', '한쪽 빈 상자', '감긴 마지막 줄', '표 가로 스크롤', '열 머리 정렬선', '한 열 몰림', '머리표 뒤 글 시작', '쌓인 표 빈 이름표', '제목 되풀이', '도움말 되풀이', '바닥글 위치', '그림 틀 빈칸', '조사 겹쳐 적기', '홀로 꺾인 단추', '빈 상태 주 단추'];
+export const PAGE_WARNINGS = ['리듬 밖 값', '가운데 축', '상자 안 글자 시작', '끝선 수', '글 폭', '옆 칸 거리', '막대 안 높이', '칸 빈칸', '긴 짧은 칸', '한쪽 빈 상자', '감긴 마지막 줄', '표 가로 스크롤', '열 머리 정렬선', '한 열 몰림', '머리표 뒤 글 시작', '쌓인 표 빈 이름표', '제목 되풀이', '도움말 되풀이', '바닥글 위치', '그림 틀 빈칸', '조사 겹쳐 적기', '홀로 꺾인 단추', '빈 상태 주 단추', '나란한 절 윗선', '오류 요약 순서'];
 
 export function auditPage(options = {}) {
   if (!Array.isArray(options.spacing)) throw new Error('auditPage: spacing 을 layout-tokens.mjs 로 읽어 넘기세요');
@@ -1406,6 +1406,18 @@ export function auditPage(options = {}) {
       if (!p) continue;
       for (const h of prose.querySelectorAll('h2, h3, h4')) if (visible(h) && size(h) < size(p)) warn(name, h, `읽는 글 소제목 ${size(h)}px 가 본문 ${size(p)}px 보다 작다`, { heading: size(h), body: size(p) });
     }
+    // 절 제목 아래 본문 안 제목: 절 안 글(상세 칸의 「설명」 절 속 마크다운 ### 등)의 제목이 절 제목보다 크거나, 같은 크기에 더 굵으면 부모가 자식보다 약하다.
+    // 안쪽 절·카드·빈 상태·알림·대화상자 제목은 저마다 단계가 따로 있어 뺀다
+    const weight = el => parseFloat(style(el).fontWeight) || 400;
+    for (const title of sections) {
+      const sec = title.closest('.ui-section');
+      if (!sec) continue;
+      for (const h of sec.querySelectorAll('h1, h2, h3, h4, h5, h6, .ui-heading')) {
+        if (h === title || !usable(h) || h.closest('.ui-section') !== sec || h.closest('.ui-section__header, .ui-card, .ui-empty, .ui-alert, .ui-list, table') || skipFor(h, name)) continue;
+        const a = size(h), b = size(title);
+        if (a > b + .1 || (Math.abs(a - b) <= .1 && weight(h) > weight(title))) warn(name, h, `절 「${(title.textContent || '').trim().slice(0, 20)}」(${b}px) 안의 제목이 ${a}px${a > b + .1 ? '로 더 크다' : `에 더 굵다(${weight(h)})`} — 절 안 글 제목은 절 제목보다 낮춘다(ui-prose--nested)`, { section: b, inner: a });
+      }
+    }
     for (const page of document.querySelectorAll('.ui-page[data-frame="read"]')) {
       const lead = page.querySelector('.ui-page-header__desc');
       const body = page.querySelector('.ui-page__body .ui-prose p, .ui-page__body p');
@@ -1506,8 +1518,13 @@ export function auditPage(options = {}) {
     const shared = (a, b) => { const B = words(b); return [...words(a)].filter(w => B.has(w)); };
     const sentence = t => /(습니다|니다|어요|아요|해요|세요|까요)[.!?]?$/.test((t || '').trim());
     const text = el => (el && el.textContent || '').replace(/\s+/g, ' ').trim();
-    const h1 = [...document.querySelectorAll('h1')].find(h => usable(h) && !h.closest('.ui-top-nav'));
-    const desc = h1 && h1.closest('.ui-page-header') ? h1.closest('.ui-page-header').querySelector('.ui-page-header__desc') : null;
+    // 쪽 제목: 앱 틀에서는 상단 막대의 h1(상표·맥락)이 아니라 본문 칸의 첫 쪽 제목(쪽 머리 제목 · heading-1 · display, 보통 h2)이다
+    const PAGE_TITLE = '.ui-page-header__title, .ui-heading--1, .ui-heading--display, .ui-heading--display-lg';
+    const h1 = appShell
+      ? (main ? [...main.querySelectorAll(`${PAGE_TITLE}, h1`)].find(h => usable(h) && !h.closest('.ui-app-shell__top, .ui-empty, .ui-card, .ui-section')) : null)
+      : [...document.querySelectorAll('h1')].find(h => usable(h) && !h.closest('.ui-top-nav'));
+    const descBox = h1 && h1.closest('.ui-page-header, .ui-heading-group');
+    const desc = descBox ? descBox.querySelector('.ui-page-header__desc, .ui-heading__desc') : null;
     const empties = main ? [...main.querySelectorAll('.ui-empty')].filter(e => usable(e) && !skipFor(e, name)) : [];
     let pageDone = false;
     for (const empty of empties) {
@@ -1515,11 +1532,13 @@ export function auditPage(options = {}) {
       const et = text(empty.querySelector('.ui-empty__title')) || text(empty.querySelector('.ui-empty__text'));
       if (!et) continue;
       // 바로 위 절 제목: 빈 상태와 그 조상의 앞 형제 가운데 가장 가까운 h2·h3. 절 제목이 있으면 빈 상태는 그 절(댓글·하위 목록)의 상태다
-      let head = null;
-      for (let n = empty; n && n !== main && !head; n = n.parentElement) {
-        for (let sib = n.previousElementSibling; sib && !head; sib = sib.previousElementSibling) {
+      let head = null, atTitle = false;
+      for (let n = empty; n && n !== main && !head && !atTitle; n = n.parentElement) {
+        for (let sib = n.previousElementSibling; sib && !head && !atTitle; sib = sib.previousElementSibling) {
           if (!visible(sib) || sib.matches('.ui-page-header')) continue;
           head = sib.matches('h2, h3') ? sib : [...sib.querySelectorAll('h2, h3')].filter(visible).pop() || null;
+          // 쪽 제목(앱 틀 본문의 h2)에 닿으면 절 제목이 아니라 쪽 머리다: 아래에서 쪽 머리와 견준다
+          if (head && h1 && (head === h1 || h1.contains(head) || head.contains(h1))) { head = null; atTitle = true; }
         }
       }
       if (head && !empty.contains(head)) {
@@ -1545,19 +1564,35 @@ export function auditPage(options = {}) {
       }
     }
     // 쪽 제목 바로 다음 첫 묶음·절·카드 제목이 쪽 제목과 글자까지 같다. 쪽 제목은 앱 틀 머리 막대의 h1 도 친다(TemplateSettings 의 #st-title)
-    if (h1 && !skipFor(h1, name)) {
-      const flat = t => (t || '').replace(/\s+/g, '').replace(/[()·:.,]/g, '');
+    // 앱 틀에서는 본문 칸의 쪽 제목과 머리 막대 제목(ui-app-shell__title) 둘 다와 견준다
+    const barTitle = appShell ? [...appShell.querySelectorAll('.ui-app-shell__title')].find(usable) : null;
+    const flat = t => (t || '').replace(/\s+/g, '').replace(/[()·:.,]/g, '');
+    for (const top of [...new Set([h1, barTitle].filter(Boolean))]) {
+      if (skipFor(top, name)) continue;
       const next = [...document.querySelectorAll('h2, h3, legend, .ui-section__title, .ui-card__title')]
-        .find(h => usable(h) && !h1.contains(h) && (h1.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING));
-      if (next && flat(text(next)) && flat(text(next)) === flat(text(h1)) && !skipFor(next, name)) warn(name, next, `첫 묶음 제목 「${text(next).slice(0, 20)}」이 쪽 제목과 같다 — 묶음이 담는 내용으로 이름을 짓는다`, { pageTitle: text(h1), sectionTitle: text(next) });
+        .find(h => usable(h) && h !== top && !top.contains(h) && !(h1 && h1.contains(h)) && h !== h1 && (top.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING));
+      if (next && flat(text(next)) && flat(text(next)) === flat(text(top)) && !skipFor(next, name)) { warn(name, next, `첫 묶음 제목 「${text(next).slice(0, 20)}」이 쪽 제목과 같다 — 묶음이 담는 내용으로 이름을 짓는다`, { pageTitle: text(top), sectionTitle: text(next) }); break; }
     }
     // 머리의 배지·태그와 알림 제목: 상태를 배지와 알림이 두 번 말한다(서랍 안 상세 머리도 본다)
     const shown = el => { const r = el.getBoundingClientRect(); if (r.width < .5 || r.height < .5) return false; for (let p = el; p; p = p.parentElement) { const s = style(p); if (s.display === 'none' || s.visibility === 'hidden') return false; } return true; };
     const badges = [...document.querySelectorAll('.ui-badge, .ui-tag')].filter(b => shown(b) && b.closest('header, .ui-page-header, [class*="__head"]') && text(b).length >= 2);
+    // 알림 바로 앞 형제(조상 세 단계까지)의 배지도 머리 배지로 본다: 상세 칸·서랍 맨 위 상태 줄(배지 + 주문 시각) 바로 아래 알림.
+    // 목록·표는 행마다 배지가 있어 빼고, 배지가 셋 넘게 든 덩어리도 뺀다
+    const before = alert => {
+      const out = [];
+      for (let n = alert, d = 0; n && d < 3 && n !== main; n = n.parentElement, d++) {
+        for (let sib = n.previousElementSibling; sib; sib = sib.previousElementSibling) {
+          if (sib.matches('ul, ol, table, .ui-table-wrap, .ui-list, .ui-alert') || !shown(sib)) continue;
+          const bs = [...(sib.matches('.ui-badge, .ui-tag') ? [sib] : []), ...sib.querySelectorAll('.ui-badge, .ui-tag')].filter(b => shown(b) && text(b).length >= 2);
+          if (bs.length && bs.length <= 3) out.push(...bs);
+        }
+      }
+      return out;
+    };
     for (const at of document.querySelectorAll('.ui-alert__title')) {
       if (!shown(at) || skipFor(at, name)) continue;
       const t = text(at), flat = t.replace(/\s+/g, '');
-      const hit = badges.find(b => { const bt = text(b).replace(/\s+/g, ''); return !at.closest('.ui-alert').contains(b) && (flat.includes(bt) && bt.length >= 4 || shared(t, text(b)).length >= 2); });
+      const hit = [...badges, ...before(at.closest('.ui-alert'))].find(b => { const bt = text(b).replace(/\s+/g, ''); return !at.closest('.ui-alert').contains(b) && (flat.includes(bt) && bt.length >= 4 || shared(t, text(b)).length >= 2); });
       if (hit) warn(name, at, `알림 제목 「${t}」이 머리 배지 「${text(hit)}」와 같은 말을 한다 — 알림 제목은 다음 할 일을 말한다`, { alertTitle: t, badge: text(hit) });
     }
   })();
@@ -1580,6 +1615,51 @@ export function auditPage(options = {}) {
       const repeated = error.textContent.split(/(?<=[.!?。])\s+/).map(t => [...words(t)]).find(ws => ws.length >= 2 && ws.filter(w => H.has(w)).length * 3 >= ws.length * 2);
       const both = repeated ? repeated.filter(w => H.has(w)) : [];
       if (repeated) warn(name, error, `오류 문장이 도움말과 같은 말을 한다(${both.join('·')}) — 오류는 무엇을 고칠지만 말한다`, { help: help.textContent.trim().slice(0, 40), error: error.textContent.trim().slice(0, 40), words: both });
+    }
+  })();
+
+  // 23. 나란한 절 윗선(경고) — 격자 한 줄에 나란히 선 절(ui-section)의 본문(머리 다음 덩어리: 목록·표 상자)이 같은 높이에서 시작하지 않는다.
+  // 한쪽 머리에만 단추·두 줄 설명이 있으면 두 상자의 윗선이 계단이 된다. 고치는 법은 격자에 ui-grid--align-heads(머리 행·본문 행을 subgrid 로 나눠 씀)
+  // 같은 줄 두 절의 본문 상자가 제 내용보다 8px 넘게 길어(늘어나) 상자 아래가 비는 것도 잰다
+  (() => {
+    const name = '나란한 절 윗선'; if (off(name)) return; count(name);
+    const secOf = el => el.matches('.ui-section') ? el : (el.firstElementChild && el.firstElementChild.matches('.ui-section') && el.children.length === 1 ? el.firstElementChild : null);
+    for (const grid of document.querySelectorAll('.ui-grid')) {
+      if (!usable(grid)) continue;
+      const secs = [...grid.children].map(c => ({ c, s: secOf(c) })).filter(x => x.s && usable(x.s) && !skipFor(x.s, name));
+      const body = s => { const h = s.querySelector(':scope > .ui-section__header'); const b = h && h.nextElementSibling; return b && visible(b) ? b : null; };
+      // 상자 안쪽 아랫선(테두리·안 여백 뺌)과 마지막 보이는 자식 아래(바깥 여백 더함)의 차이
+      const slack = b => {
+        const kids = [...b.children].filter(k => visible(k)); if (!kids.length) return 0;
+        const cs = style(b), last = kids[kids.length - 1], r = b.getBoundingClientRect();
+        const inner = r.bottom - parseFloat(cs.borderBottomWidth) - parseFloat(cs.paddingBottom);
+        return round(inner - (last.getBoundingClientRect().bottom + Math.max(0, parseFloat(style(last).marginBottom) || 0)));
+      };
+      for (let i = 0; i < secs.length; i++) for (let j = i + 1; j < secs.length; j++) {
+        const A = secs[i].c.getBoundingClientRect(), B = secs[j].c.getBoundingClientRect();
+        if (Math.abs(A.top - B.top) > 2 || !(A.right <= B.left + 1 || B.right <= A.left + 1)) continue;
+        const ba = body(secs[i].s), bb = body(secs[j].s);
+        if (!ba || !bb) continue;
+        const d = round(Math.abs(ba.getBoundingClientRect().top - bb.getBoundingClientRect().top));
+        if (d > 2) warn(name, bb, `나란한 두 절의 본문 윗선이 ${d}px 어긋난다 — 머리 높이가 다르면 격자에 ui-grid--align-heads 를 단다`, { delta: d });
+        // 윗선을 맞추느라 짧은 쪽 본문 상자가 긴 쪽 높이까지 늘어나면 상자 아래가 빈다(마지막 자식 아래 ~ 상자 안쪽 아랫선)
+        for (const b of [ba, bb]) { const sl = slack(b); if (sl > 8) warn(name, b, `나란한 절의 본문 상자가 내용보다 ${sl}px 길다 — 상자 아래가 빈다. 본문을 align-self: start 로 둔다`, { slack: sl }); }
+      }
+    }
+  })();
+
+  // 24. 오류 요약 순서(경고) — 폼 오류 요약(ui-form-layout__errors)의 링크가 가리키는 칸이 화면 순서(문서 순서)가 아니다. 요약을 읽고 위에서 아래로 고칠 수 없다
+  (() => {
+    const name = '오류 요약 순서'; if (off(name)) return; count(name);
+    for (const list of document.querySelectorAll('.ui-form-layout__errors')) {
+      if (!visible(list) || skipFor(list, name)) continue;
+      const targets = [...list.querySelectorAll('a[href^="#"]')].map(a => ({ a, el: document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))) })).filter(x => x.el);
+      for (let i = 1; i < targets.length; i++) {
+        if (targets[i - 1].el.compareDocumentPosition(targets[i].el) & Node.DOCUMENT_POSITION_PRECEDING) {
+          warn(name, targets[i].a, `오류 요약 ${i + 1}번째(「${targets[i].a.textContent.trim().slice(0, 24)}」)가 가리키는 칸이 앞 항목의 칸보다 위에 있다 — 요약은 칸이 놓인 순서로 적는다`, { index: i });
+          break;
+        }
+      }
     }
   })();
 

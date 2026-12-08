@@ -138,7 +138,7 @@
     let status;
     const deadline = o.ts + C.DEPOSIT_DAYS * DAY;
     let lineState = o.lines.map(() => "출고 전");
-    let refund = 0, tracking = null, shipAt = null, deliverAt = null;
+    let refund = 0, refundNote = "", tracking = null, shipAt = null, deliverAt = null;
 
     if (o.deposit && o.flags.unpaid) {
       ev(o.ts, "입금 안내", `${C.DEPOSIT_DAYS}일 안에 입금하지 않으면 취소됩니다`);
@@ -218,8 +218,11 @@
           /* 상점 잘못이면 상품 하나 값만 부분 환불, 고객 사유면 왕복 배송비를 빼고 전액 */
           const first = o.lines[0];
           refund = rr.fault === "shop" ? first.option.price : a.total - 2 * C.SHIPPING_FEE;
+          refundNote = rr.fault === "shop" ? `${first.product.name} 1개 값` : `왕복 배송비 ${won(2 * C.SHIPPING_FEE)} 차감`;
+          /* 돌려받은 상품 줄은 「반품됨」이다. 상점 잘못이면 첫 상품 줄의 1개만 돌려받으므로, 그 줄 수량이 2개 이상이면 「1개 반품됨」이다. 고객 사유면 모든 줄 */
+          lineState = o.lines.map((l, i) => rr.fault !== "shop" ? "반품됨" : i === 0 ? (l.qty > 1 ? "1개 반품됨" : "반품됨") : lineState[i]);
           ev(reqAt + 2 * DAY, "회수 완료", "");
-          ev(reqAt + 3 * DAY, "환불", won(refund) + (rr.fault === "shop" ? ` (${first.product.name} 1개)` : ` (왕복 배송비 ${won(2 * C.SHIPPING_FEE)} 차감)`));
+          ev(reqAt + 3 * DAY, "환불", `${won(refund)} (${refundNote})`);
           status = "환불 완료";
         }
       }
@@ -244,7 +247,7 @@
           state: lineState[i]
         })),
         summary: head, itemCount: o.lines.reduce((s, l) => s + l.qty, 0),
-        amounts: a, refund, payment: o.payment, deposit: o.deposit, depositDeadline: o.deposit ? deadline : null,
+        amounts: a, refund, refundNote, payment: o.payment, deposit: o.deposit, depositDeadline: o.deposit ? deadline : null,
         coupon: o.coupon, carrier: o.carrier.name, tracking, shipAt, deliverAt, events
       };
     }
