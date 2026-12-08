@@ -26,7 +26,7 @@ from pathlib import Path
 import sys
 from urllib.parse import parse_qs, urlsplit
 
-from public_scope import clean_md
+from public_scope import clean_md, strip_dev_attrs
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -530,7 +530,7 @@ def parts_dont(parts, common):
 
 def template_code(name):
     """템플릿 preview.html → 그대로 저장해 열면 공개 주소의 Armatura 로 그려지는 HTML 문서"""
-    text = strip_agent_head(CARD_LINE.sub("", (ROOT / "components" / name / "preview.html").read_text(), count=1))
+    text = strip_dev_attrs(strip_agent_head(CARD_LINE.sub("", (ROOT / "components" / name / "preview.html").read_text(), count=1)))
     if not STANDALONE.search(text):
         raise SystemExit(f"agents.py: components/{name}/preview.html 에 <script src=\"../standalone.js\"></script> 가 없다")
     text = rebase_html(STANDALONE.sub("", text, count=1), f"components/{name}")
@@ -941,9 +941,10 @@ def write_map(path):
     return False
 
 
-AGENT_START = "<!-- 에이전트용 짝 문서: build.py(agents.py)가 쪽마다 다시 쓴다. 손으로 고치지 않는다 -->"
+# 공개 HTML 에 남는 표지라 빌드 이야기를 적지 않는다. 옛 표지(「…: build.py(agents.py)가 쪽마다 다시 쓴다 …」)도 찾아 바꾼다
+AGENT_START = "<!-- 에이전트용 짝 문서 -->"
 AGENT_END = "<!-- /에이전트용 짝 문서 -->"
-AGENT_HEAD = re.compile(re.escape(AGENT_START) + r".*?" + re.escape(AGENT_END) + r"\n", re.S)
+AGENT_HEAD = re.compile(r"<!-- 에이전트용 짝 문서(?::[^>]*)? -->" + r".*?" + re.escape(AGENT_END) + r"\n", re.S)
 
 
 def agent_head(text, links, llms):

@@ -342,7 +342,7 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
         </div>
       </div>
       <div class="app-canvas__stage">
-        <figure class="app-board" id="ed-board" data-theme="light" aria-label="포스터 A3 판" data-audit-skip="390px 수렴: 편집 화판 위 포스터 글자는 판 축척을 따르는 사용자 내용이라 화면 글자 단계가 아니다"></figure>
+        <figure class="app-board" id="ed-board" data-theme="light" aria-label="포스터 A3 판"></figure>
       </div>
     </main>
     <aside class="ui-app-shell__detail" id="ed-props" aria-labelledby="ed-props-t">

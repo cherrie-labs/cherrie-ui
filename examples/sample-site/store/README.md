@@ -31,7 +31,7 @@
 
 금액 규칙은 한 함수(`App.totals`)에 있다. 무료 배송 기준은 겨울 할인을 뺀 상품 금액이다. 쿠폰은 그 뒤에 빼고, 제주·도서산간 배송비는 무료 배송이어도 붙는다. 품절된 줄은 금액에 넣지 않는다.
 
-사진: `shared/images.js`(전역 `SampleImages.products`, 키 P01~P14)가 생기면 `App.photo`가 사진을 쓰고, 없으면 「사진 준비 중」 빈 자리를 그린다. 2026-12-05 현재 파일이 없어 네 쪽의 `<script>`에 넣지 않았다. 파일이 생기면 각 쪽의 `catalog.js` 줄 앞에 `<script src="../shared/images.js"></script>`를 더한다. 없는 파일을 부르면 콘솔 오류가 난다.
+사진: `shared/images.js`(전역 `SampleImages.products`, 키 P01~P14)의 사진을 `App.photo`가 쓰고, 사진이 없으면 「사진 준비 중」 빈 자리를 그린다.
 
 데이터에 일부러 넣은 어려운 경우:
 

@@ -280,7 +280,7 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
         </div>
 
         <div class="ui-scroll-area ui-scroll-area--horizontal" data-ui="scroll-area" tabindex="0" aria-label="상태별 카드 보드" style="--_max: none">
-          <div class="app-board" id="bd-board" data-audit-skip="390px 수렴: 보드 열은 바탕이 있는 상자라 카드가 열 안쪽 여백에서 시작한다; 시작선 수: 보드 열 안 카드는 열 상자 안쪽 시작선을 쓴다; 끝선 수: 보드 열은 가로로 놓인 상자라 열 안 카드 글의 끝선은 쪽 끝선이 아니다"></div>
+          <div class="app-board" id="bd-board"></div>
         </div>
         <p class="ui-sr-only" role="status" aria-live="polite" id="bd-live"></p>
       </div>

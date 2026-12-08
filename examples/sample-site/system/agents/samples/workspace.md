@@ -155,7 +155,7 @@ Armatura 샘플 사이트(분야: 협업 도구, 밀도: `compact`). 작은 팀�
 
 faker 한국어판의 사용자 이름 생성기는 깨진 문자열을 내서 메일 주소는 직접 조합한다(`…@hanmadang.example`). 이슈 제목과 설명은 faker가 영어나 무의미한 문장을 내서 `catalog.js`에 손으로 적었다.
 
-사진: `../shared/images.js`가 전역 `SampleImages`(people, covers 또는 workspace)를 만들면 담당자·댓글·팀원 아바타와 프로젝트 표지에 사진을 쓴다. 셋에 한 명은 일부러 글자 아바타로 두고, 마지막 프로젝트는 표지 없이 둔다. 그 파일이 아직 없어서 각 쪽에 `<script src="../shared/images.js"></script>` 태그를 넣지 않았다(없는 파일을 부르면 콘솔 오류가 난다). 파일이 생기면 네 쪽의 faker 태그 바로 다음 줄에 넣는다.
+사진: `../shared/images.js`가 만드는 전역 `SampleImages`(people, covers 또는 workspace)로 담당자·댓글·팀원 아바타와 프로젝트 표지에 사진을 쓴다. `people`이 비어 있어 아바타는 지금 모두 글자 아바타다. 셋에 한 명은 일부러 글자 아바타로 두고, 마지막 프로젝트는 표지 없이 둔다.
 
 데이터에 일부러 넣은 어려운 경우:
 

@@ -4,7 +4,9 @@
 // 2026-12-08 에 샘플 쪽 끝 「점검 순서」(build_bundle.py · capture.mjs), 짝 문서 머리마다 「build.py 가 만든다」, 시작하기의 개인 경로(~/Documents/…),
 // 변경 기록·고치는 법 쪽이 공개 사이트에 있었다. 원천 README 에는 개발용 글이 그대로 있으므로, 옮기는 길(public_scope.py)이 빠지면 다시 샌다. 본다:
 // - 짝 문서 전부 · llms.txt 둘 · 루트 AGENTS.md 의 링크 진입 부분(「이 저장소를 고치는 일이면」 앞) 글
-// - 문서 사이트 쪽 전부(탐색의 쪽 · 컴포넌트와 템플릿 상세 · 샘플 사이트 설명)를 file:// 로 그린 본문(#view)과 쪽 머리, 예시 코드(<template>)
+// - 문서 사이트 쪽 전부(탐색의 쪽 · 컴포넌트와 템플릿 상세 · 샘플 사이트 설명)를 file:// 로 그린 본문(#view)과 쪽 머리, 예시 코드(<template>)의 글과 검사기 속성,
+//   놀이터 · 상세 쪽 예시 코드 데이터(playground-data.js · component-docs.js)의 검사기 속성
+// - 시작하기 「변형하고 확장하는 법」(docs/extending.md)이 같은 쪽 USING.md 와 같은 이름 규칙(제품 컴포넌트는 app-)을 말하고, 그 쪽에 없는 절을 가리키지 않는다
 // - 탐색(왼쪽 · 위 막대 · 검색 색인)에 변경 기록 · 고치는 법이 없고, 옛 주소 changelog.html · contributing.html 이 개요로 넘어간다(#k-extend 는 시작하기 「변형하고 확장하는 법」)
 // - 양성·음성: 금지 목록이 개발용 명령을 잡고, 가져다 쓰는 사람이 돌리는 명령(허용 목록)은 넘긴다
 // 금지 목록은 examples/sample-site/system/public_scope.py 의 DEV 와 같은 뜻이다(함께 고친다).
@@ -27,7 +29,10 @@ const FORBIDDEN = [
   ['문서 사이트 빌드', /(?<![\w-])build\.py/],
   ['캡처 도구', /tools\/capture|\b[\w-]+\.mjs\b|capture\.json|\bauditPage\b|--page-advisory|캡처 (?:관문|검사|도구)/],
   ['저장소 유지 문서', /docs\/maintaining\.md|docs\/repository\.md|CONTRIBUTING\.md/],
-  ['저장소 점검 절', /점검 순서|지금 보이는 결함/],
+  ['저장소 점검 절', /점검 순서|지금 보이는 결함|고친 기록/],
+  // 2026-12-09 검토: 이름 없이 서술한 개발 기록(Page 「한쪽 빈 상자」의 고친 자리 표)과 할 일 메모(그림자 「현재 상태」, 샘플 「shared/images.js 가 생기면」 — 파일은 이미 있어 낡은 글이기도 했다)가 남았다
+  ['저장소 할 일 · 고친 기록', /images\.js`?[^.\n]{0,80}(?:가 생기면|파일이 없어)|현재 상태:|아직 바꾸지 않았|일이 남았다|에 고친 곳이다|\d+건이 (?:더 )?걸렸|\d+건이 됐다/],
+  ['캡처 판정 전용 속성', /data-audit-[a-z]/],
   ['문서 사이트에서 뺀 쪽', /system\/(?:changelog|contributing)\.(?:html|md)|agents\/(?:changelog|contributing)\.md|(?:^|[\s("'])(?:changelog|contributing)\.html/],
 ];
 // 가져다 쓰는 사람이 자기 제품이나 원본을 받은 폴더에서 돌리는 명령. 금지 목록에 걸리면 안 된다
@@ -49,10 +54,12 @@ function hits(text) {
 
 // 양성 · 음성
 for (const cmd of ['python3 scripts/build_bundle.py', 'node tools/capture/capture.mjs --only Sample-*', 'python3 ~/Documents/projects/armatura/scripts/check_spacing.py',
-  'python3 examples/sample-site/system/build.py', '## 점검 순서', '<a href="contributing.html">고치는 법</a>', 'python3 scripts/test_build_dist.py'])
+  'python3 examples/sample-site/system/build.py', '## 점검 순서', '<a href="contributing.html">고치는 법</a>', 'python3 scripts/test_build_dist.py',
+  '2026-12-07에 고친 곳이다. 판정을 처음 돌렸을 때 폭별로 168건이 걸렸고', '- 현재 상태: 샘플 사이트의 상품 사진은 아직 바꾸지 않았다.',
+  '`../shared/images.js`가 생기면 사진을 쓴다.', '<div class="ui-card" data-audit-skip="한쪽 빈 상자: 견본">'])
   assert.ok(hits(cmd).length > 0, `금지 목록이 「${cmd}」를 잡는다`);
 for (const ok of ALLOWED) assert.deepEqual(hits(ok), [], `허용: 「${ok}」`);
-checks += 14;
+checks += 18;
 
 // 짝 문서 · llms.txt · AGENTS.md 의 링크 진입 부분
 async function walk(dir) {
@@ -76,6 +83,24 @@ assert.ok(entry.length < agentsMd.length, 'AGENTS.md 에 「이 저장소를 고
 for (const h of hits(entry)) bad.push(`AGENTS.md(링크 진입 부분): ${h}`);
 checks += 2;
 assert.ok(!agentFiles.some(f => /agents\/(changelog|contributing)\.md$/.test(f)), '짝 문서에 변경 기록 · 고치는 법이 없다');
+// 시작하기: 가져다 쓰는 사람에게 두 이름 규칙을 나란히 두지 않는다(2026-12-09 검토 — extending.md 「새 컴포넌트 만들기: 이름은 ui-<이름>」이 USING.md 「제품 접두 app-」와 부딪쳤다)
+{
+  const gs = await fs.readFile(path.join(site, 'agents/getting-started.md'), 'utf8');
+  const ext = gs.split('## 변형하고 확장하는 법')[1]?.split(/\n## /)[0] ?? '';
+  assert.ok(ext.length > 0, '시작하기 짝 문서에 「변형하고 확장하는 법」 절이 있다');
+  assert.ok(/새 컴포넌트 만들기[^\n]*`app-<이름>`/.test(ext), '「새 컴포넌트 만들기」가 제품 접두 app- 를 쓴다');
+  assert.ok(!/이름은 `ui-<이름>`/.test(ext), '「새 컴포넌트 만들기」가 ui- 이름을 시키지 않는다');
+  assert.ok(gs.includes('`app-`'), 'USING.md 의 제품 접두(app-) 규칙이 같은 쪽에 있다');
+  for (const ref of ['아래 「상태 표시」', '(「색 — 두 층」)']) assert.ok(!ext.includes(ref), `「변형하고 확장하는 법」이 시작하기 쪽에 없는 절 ${ref} 를 가리키지 않는다`);
+  checks += 6;
+}
+
+// 놀이터 · 상세 쪽의 예시 코드 데이터: 복사해 가는 코드에 검사기 속성이 없다
+for (const f of ['assets/playground-data.js', 'assets/component-docs.js']) {
+  const m = (await fs.readFile(path.join(site, f), 'utf8')).match(/.{0,60}data-audit-[a-z-]+.{0,40}/);
+  if (m) bad.push(`${f}: 캡처 판정 전용 속성: …${m[0]}…`);
+  checks++;
+}
 
 // 문서 사이트 쪽 전부
 const ctx = { window: {} };
@@ -110,7 +135,8 @@ try {
       const got = await page.evaluate(() => {
         const view = document.getElementById('view');
         const head = document.querySelector('.ui-page > .ui-page-header');
-        const tpl = [...document.querySelectorAll('#view template')].map(t => t.content.textContent).join('\n');
+        // 예시 코드(<template>)는 글과 함께 속성까지 본다. 복사해 가는 마크업에 검사기 속성(data-audit-skip)이 남으면 안 된다
+        const tpl = [...document.querySelectorAll('#view template')].map(t => `${t.content.textContent}\n${t.innerHTML.match(/data-audit-[a-z-]+/g)?.join(' ') ?? ''}`).join('\n');
         const nav = [...document.querySelectorAll('.ui-page-shell__nav a, .ui-top-nav a')].map(a => a.getAttribute('href') || '');
         return { text: `${head ? head.textContent : ''}\n${view.textContent}\n${tpl}`, nav, size: view.textContent.length };
       });

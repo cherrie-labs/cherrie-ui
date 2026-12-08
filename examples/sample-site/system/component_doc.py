@@ -11,7 +11,7 @@ import re
 from html.parser import HTMLParser
 from pathlib import Path
 
-from public_scope import clean_md
+from public_scope import clean_md, strip_dev_attrs
 
 ROOT = Path(__file__).resolve().parents[3]
 SRC = ROOT / "src"
@@ -686,6 +686,8 @@ def preview_examples(html):
             source = format_html(_tidy("\n".join(emit.node(n) for n in [ex] + withs)))
             for p in dict.fromkeys(emit.problems):
                 problems.append(f"data-example=\"{name}\": {p}")
+        # 캡처 판정 전용 속성(data-audit-skip)은 복사해 가는 코드에 싣지 않는다
+        source = strip_dev_attrs(source)
         if not source.strip():
             problems.append(f"data-example=\"{name}\" 의 코드가 비었다")
             continue

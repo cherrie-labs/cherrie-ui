@@ -10,7 +10,7 @@
 tools/capture/test-public-scope.mjs 가 그린 쪽과 짝 문서에서 같은 이름을 다시 찾는다(그쪽 목록과 함께 고친다)."""
 import re
 
-# 저장소를 고치는 사람만 쓰는 이름: 개인 경로, 저장소 빌드·시험 스크립트, 캡처 도구, 저장소 유지 문서
+# 저장소를 고치는 사람만 쓰는 이름: 개인 경로, 저장소 빌드·시험 스크립트, 캡처 도구, 저장소 유지 문서, 저장소 할 일 메모
 DEV = re.compile("|".join([
     r"~/Documents", r"/Users/", r"\borca\b",
     r"\bbuild_(?!dist\.py|tokens\.py)[a-z_]+\.py", r"check_vars\.py", r"density\.py",
@@ -18,10 +18,21 @@ DEV = re.compile("|".join([
     r"tools/capture", r"\b[\w-]+\.mjs\b", r"capture\.json", r"\bauditPage\b", r"\bPAGE_GATES\b", r"\bauditIconStart\b", r"--page-advisory",
     r"캡처 (?:관문|검사|도구)", r"캡처가 (?:실패|잡|잰)", r"쪽 단위 검사가", r"쪽 (?:단위 )?검사 「",
     r"docs/maintaining\.md", r"docs/repository\.md", r"CONTRIBUTING\.md",
+    # 저장소 할 일 메모(「현재 상태:」 · 「… 일이 남았다」), 캡처 판정 전용 속성
+    r"현재 상태:", r"바꾸는 일이 남았다", r"data-audit-",
 ]))
 
-# 통째로 빼는 절: 샘플 사이트 README 의 저장소 점검 절차 · 검토 메모, 컴포넌트 README 의 저장소에 들이는 절차, themes/README.md 의 저장소 검사
-DEV_SECTIONS = ("점검 순서", "지금 보이는 결함", "새 아이콘 들이기", "저장소에서 만들고 검사하기", "시험", "캡처")
+# 통째로 빼는 절: 샘플 사이트 README 의 저장소 점검 절차 · 검토 메모, 컴포넌트 README 의 저장소에 들이는 절차 · 캡처 판정 · 고친 기록, themes/README.md 의 저장소 검사
+DEV_SECTIONS = ("점검 순서", "지금 보이는 결함", "새 아이콘 들이기", "저장소에서 만들고 검사하기", "시험", "캡처", "고친 기록")
+
+# 캡처 판정만 읽는 속성(data-audit-skip="판정: 이유"). 복사해 가는 예시 코드에 들어가면 제품 마크업에 검사기 메모가 남는다
+DEV_ATTR = re.compile(r'\s+data-audit-[a-z-]+(?:="[^"]*"|=\'[^\']*\')?')
+
+
+def strip_dev_attrs(html):
+    """예시 코드(복사용 마크업)에서 캡처 판정 전용 속성을 뺀다. 그려지는 미리보기는 원천 preview.html 그대로라 판정은 그대로 돈다"""
+    return DEV_ATTR.sub("", html or "")
+
 
 HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*$")
 ITEM = re.compile(r"^(\s*)([-*]|(\d+)\.)\s+(.*)$")

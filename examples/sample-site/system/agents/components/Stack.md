@@ -147,7 +147,7 @@ Armatura 컴포넌트(분류: 배치). 자식을 세로로 쌓고 간격을 부�
 ```html
 <div class="ui-stack ui-stack--8" id="stk-demo">
   <div class="ui-card ui-card--compact">첫째 칸</div>
-  <div class="ui-card ui-card--compact" style="inline-size: 120px" data-audit-skip="한쪽 빈 상자: 정렬(시작·가운데·끝) 견본이라 폭이 좁은 칸을 일부러 둔다">둘째 칸</div>
+  <div class="ui-card ui-card--compact" style="inline-size: 120px">둘째 칸</div>
   <div class="ui-card ui-card--compact">셋째 칸은 조금 더 긴 글자를 담습니다</div>
 </div>
 ```

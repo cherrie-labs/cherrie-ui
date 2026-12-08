@@ -193,7 +193,7 @@ faker 한국어판은 문장을 영어나 뜻 없는 말로 내서, 글과 댓�
 
 ### 사진
 
-공용 사진 묶음 `../shared/images.js`(전역 `SampleImages`)가 생기면 아바타와 본문 사진 자리가 사진으로 바뀐다. 2026-12-05 현재 그 파일이 없어 쪽에서 부르지 않는다. 없는 파일을 `<script src>`로 부르면 콘솔 오류가 나기 때문이다. 파일이 생기면 네 쪽의 `faker` 스크립트 줄 뒤에 `<script src="../shared/images.js"></script>`를 더한다. 그 전까지는 글자 아바타와 AspectRatio 빈 자리로 보인다.
+공용 사진 묶음 `../shared/images.js`(전역 `SampleImages`)가 아바타와 본문 사진 자리를 채운다. `people`이 비어 있어 아바타는 글자 아바타다. 사진을 읽지 못하면 AspectRatio 빈 자리로 보인다.
 
 ## 끝나면 확인할 것
 

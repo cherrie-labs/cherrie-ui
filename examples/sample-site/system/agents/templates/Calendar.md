@@ -313,7 +313,7 @@ README에 「해야 할 것」 절이 없다. 공통 규칙은 [원칙](https://
         </div>
 
         <div class="app-cal">
-          <section class="ui-card" aria-label="달력" data-audit-skip="상자 안 글자 시작: 달력 머리의 달 이름은 앞뒤 넘김 단추 사이 가운데에 선다">
+          <section class="ui-card" aria-label="달력">
             <div class="ui-calendar--fill" id="cal" data-week-start="0"></div>
           </section>
           <div class="app-cal__side">

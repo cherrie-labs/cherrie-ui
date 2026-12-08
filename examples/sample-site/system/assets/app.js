@@ -600,7 +600,7 @@
           const page = slot.closest(".ui-page");
           if (page) page.querySelectorAll(":scope > .ui-page-header[data-shell-static]").forEach(h => { h.remove(); });
           slot.innerHTML = emptyState({ tone: "danger", icon: "warning-circle", title: "디자인 시스템 값을 불러오지 못했다",
-            text: `${err.message} 다시 시도해도 같으면 쪽을 새로 고친다.`,
+            text: `${err.message} 이 쪽과 같은 폴더에 assets/ 폴더가 함께 있는지 본다.`,
             action: '<button type="button" class="ui-btn ui-btn--secondary" data-retry>다시 시도</button>' });
           slot.querySelector("[data-retry]").addEventListener("click", attempt);
           refreshToc();
