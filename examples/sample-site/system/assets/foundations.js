@@ -1,9 +1,11 @@
 /* 기초 쪽: 토큰(개요) · 색 · 글자 · 간격 · 모서리 · 그림자 · 움직임 · 아이콘 · 레이아웃 · 접근성.
-   값은 data.js 의 tokens.json 사본, 글은 README.md 의 절(guides.foundations.rules)이다.
+   값은 data.js 의 tokens.json 사본, 글은 README.md 의 절(guides.foundations.flow)이다.
+   README 글은 쪽 끝에 절째 붙이지 않는다. guides.py 의 FOUNDATION_FLOW 가 낱개(문단·표·목록 항목)마다 정한 절의 시각화 앞(before)·뒤(after)에 둔다.
+   원문 전체는 쪽 머리의 「README.md 원문」 링크로 간다. 옛 주소 #<접두>-rule-<번호> 는 그 글이 옮겨 간 절로 간다(followMoved).
    표는 이름 칸에 CopyButton(복사되는 글자는 CSS 변수 꼴 --이름)을 두고, 600px 미만 감싸개 폭에서는 행이 목록 모양으로 쌓인다(ui-table--stack).
    표는 본문 폭(680) 안에 맞추고, 남는 폭을 가질 열은 하나(기본은 끝 열 「쓰임」)이며 다른 열은 줄을 바꾸지 않는다. 색 쪽 역할 표는 견본 칩·이름·쓰임 한 줄만 보이고
    밝음·어두움 값과 대비는 펼친 상세 행에 둔다. 600px 미만에서는 두 테마 값이 쓰임 앞 줄에 나온다(tools/capture/test-token-pages.mjs 가 잰다).
-   600px 미만 감싸개 폭에서는 색 쪽 README 두 절의 본문을 Accordion 으로 접는다(foldSection). 주소 #id 가 그 안을 가리키면 펼친다.
+   색 쪽은 600px 미만 감싸개 폭에서 절마다의 README 규칙 글을 Accordion 으로 접는다(foldSection). 주소 #id 가 그 안을 가리키면 펼친다.
    행마다 id="token-<이름>"(글자 스타일은 token-type-<이름>)이 있어 ⌘K 검색이 그 행으로 온다. */
 (() => {
   const A = window.SystemApp, S = window.SystemDoc;
@@ -39,16 +41,59 @@
   /* 쪽 머리 · 절들. 쪽 틀 본문(ui-page__body)이 덩어리 사이를 gap-section 으로 둔다 */
   function wrap(head, body) { return `${head}${body}`; }
 
-  /* README 의 절: 쪽 머리 설명은 첫 절의 첫 문단, 「규칙」 절은 나머지 글 전부 */
-  function rules(kind) { return D.guides.foundations.rules[kind]; }
-  function headDesc(kind) { return inline(S.leadText(rules(kind)[0].blocks)); }
-  function rulesSections(kind, prefix) {
-    return rules(kind).map((r, i) => {
-      let list = r.blocks;
-      /* 첫 절이 문단으로 열리면 그 문단은 쪽 머리 설명이라 뺀다. 목록으로 열리면 목록을 그대로 둔다 */
-      if (i === 0 && list[0] && list[0].t === "p") list = list.slice(1);
-      return S.section(`${prefix}-rule-${i}`, r.title, `${muted(inline(`저장소 \`README.md\`의 「${r.title}」 절이다.`))}${S.blocks(list, { headings: true })}`);
-    }).join("");
+  /* README 글의 자리(guides.py FOUNDATION_FLOW): lead 는 쪽 머리 설명(첫 낱개)과 첫 절 앞 글, slots 는 절 id → 시각화 앞(before)·뒤(after) 글 */
+  function flow(kind) { return D.guides.foundations.flow[kind]; }
+  function slot(kind, id) { return flow(kind).slots[id] || { before: [], after: [] }; }
+  /* 쪽 머리 설명: 첫 낱개가 문단이면 그 문단, 목록이면 첫 항목의 첫 문단. 나머지는 leadRest 가 첫 절 앞에 둔다 */
+  function leadSplit(kind) {
+    const list = flow(kind).lead, b = list[0];
+    if (!b) return { desc: "", rest: [] };
+    if (b.t === "p") return { desc: b.text, rest: list.slice(1) };
+    const first = b.items[0].blocks, more = { t: b.t, items: b.items.slice(1) };
+    const rest = first.slice(1).concat(more.items.length ? [more] : []).concat(list.slice(1));
+    return { desc: first[0] ? first[0].text : "", rest };
+  }
+  function headDesc(kind) { return inline(leadSplit(kind).desc); }
+  function leadRest(kind) { const r = leadSplit(kind).rest; return r.length ? S.lead(S.blocks(unlist(r, true))) : ""; }
+  /* 쪽 머리 메타 줄의 원문 링크. 이 쪽 글이 온 README 절 제목을 함께 적는다 */
+  function readmeLink(kind) {
+    return `<p class="ui-text ui-text--sm ui-text--subtle"><a class="ui-link" href="../../../README.md">README.md 원문</a> ${esc(flow(kind).readme.map(t => `「${t}」`).join("·"))} 절에서 옮겼다.</p>`;
+  }
+  /* 절의 시각화 앞(절 설명 자리)·뒤에 두는 README 글. 뒤 글(data-rules)은 색 쪽 좁은 폭에서 접는다 */
+  /* 시각화 앞 글은 절 설명이라 목록 항목을 문단으로 푼다. 뒤 글도 항목 하나뿐인 목록은 글머리 점 없이 문단으로 둔다 */
+  function unlist(raw, all) {
+    /* README 절이 달라 갈린 이웃 목록은 한 목록으로 잇는다 */
+    const list = raw.reduce((out, b) => {
+      const prev = out[out.length - 1];
+      if (prev && b.t === "ul" && prev.t === "ul") out[out.length - 1] = { t: "ul", items: prev.items.concat(b.items) };
+      else out.push(b);
+      return out;
+    }, []);
+    return list.reduce((out, b) => out.concat((b.t === "ul" || b.t === "ol") && (all || b.items.length === 1) ? b.items.reduce((a, it) => a.concat(it.blocks), []) : [b]), []);
+  }
+  function before(kind, id) { const b = slot(kind, id).before; return b.length ? `<div class="ui-stack ui-stack--block">${S.blocks(unlist(b, true))}</div>` : ""; }
+  function after(kind, id) { const b = slot(kind, id).after; return b.length ? `<div class="ui-stack ui-stack--block" data-rules>${S.blocks(unlist(b, false))}</div>` : ""; }
+  /* README 글만으로 된 절: 제목은 FOUNDATION_FLOW 의 titles */
+  function ruleSection(kind, id) {
+    const sl = slot(kind, id);
+    return sl.before.length || sl.after.length ? S.section(id, flow(kind).titles[id], `${before(kind, id)}${after(kind, id)}`) : "";
+  }
+  /* 옛 주소(#c-rule-0 …)는 그 글이 옮겨 간 절로 바꾼다. 처음 열 때는 쪽 틀의 #id 이동보다 먼저 주소만 바꾸고, 쪽 안에서 바뀌면 그 절로 굴린다 */
+  let movedListener = null;
+  function followMoved(kind) {
+    const moved = flow(kind).moved || {};
+    const go = scroll => {
+      let id = "";
+      try { id = decodeURIComponent(location.hash.replace(/^#/, "")); } catch (err) { return; }
+      if (!moved[id]) return;
+      history.replaceState(history.state, "", `#${moved[id]}`);
+      const el = scroll && document.getElementById(moved[id]);
+      if (el) el.scrollIntoView();
+    };
+    go(false);
+    if (movedListener) window.removeEventListener("hashchange", movedListener);
+    movedListener = () => go(true);
+    window.addEventListener("hashchange", movedListener);
   }
 
   /* 견본 체크박스: components/Checkbox/README.md 「마크업」(체크·가로선 svg 포함) 그대로다. 접근성 쪽 포커스 견본이 쓴다 */
@@ -136,10 +181,10 @@
     const more = `<div class="ui-accordion"><details class="ui-accordion__item"><summary class="ui-accordion__trigger"><span class="ui-accordion__title">${esc(g.label)} 값 ${list.length}개</span><i class="ui-icon ui-accordion__icon" data-icon="caret-down"></i></summary><div class="ui-accordion__inner"><div class="ui-accordion__content">${values}</div></div></details></div>`;
     return sub(`${esc(g.label)} ${count(list.length)}`, `${strip}${more}`);
   }
-  /* 600px 미만 감싸개 폭에서 접는 절(색 쪽의 README 두 절).
+  /* 600px 미만 감싸개 폭에서 접는 덩어리(색 쪽의 역할 표 뒤에 둔 README 규칙 글).
      기준은 화면 폭이 아니라 본문(#view) 폭이다. 역할 표가 두 줄 목록 행으로 바뀌는 기준(ui-table-stack 컨테이너 600)과 같아,
      사이드가 보이는 768~999px 화면(본문 464~596px)과 600~631px 화면에서도 접힌다.
-     절 머리(h2·개수)는 늘 보이고, 그 아래 전부(출처 줄 포함)를 Accordion 하나에 옮겨 접는다. 머리 글자는 출처 파일과 화면에 보이는 카드·목록 항목·표의 개수다.
+     역할 절마다 표 뒤의 규칙 글만 Accordion 하나에 옮겨 접는다. 머리 글자는 출처 파일과 화면에 보이는 문단·목록 항목·표의 개수다.
      600px 이상이면 접지 않은 원래 DOM 그대로다.
      접힌 내용 안의 표는 Accordion 내용 칸(overflow: hidden)에 잘리지 않게 끝까지 붙이지 않는다(data-bleed="off").
      그래서 펼친 접힘 안의 표는 쪽 여백 안의 테두리 상자이고, 접지 않은 역할 표(화면 끝까지 붙는 띠)와 끝선이 다르다. 의도다 — 표가 접힘 안에 있다는 것이 보인다 */
@@ -148,15 +193,17 @@
     const n = sel => nodes.reduce((k, el) => k + el.querySelectorAll(sel).length + (el.matches(sel) ? 1 : 0), 0);
     const parts = [];
     /* 화면에 보이는 단위 그대로 센다: 겹친 목록의 항목과 카드 안 견본 표도 하나씩이다 */
-    const cards = n("article.ui-card"), items = n(".ui-prose li"), tables = n("table");
+    const cards = n("article.ui-card"), items = n(".ui-prose li"), paras = n(".ui-prose > p"), tables = n("table");
     if (cards) parts.push(`카드 ${cards}장`);
+    if (paras) parts.push(`문단 ${paras}개`);
     if (items) parts.push(`항목 ${items}개`);
     if (tables) parts.push(`표 ${tables}개`);
     return `${source} — ${parts.join(" · ")}`;
   }
-  function foldSection(sec, source) {
-    if (sec.querySelector(":scope > [data-fold]")) return;
-    const nodes = [...sec.children].filter(el => !el.matches(".ui-section__header"));
+  /* node 를 주면 절 안의 그 덩어리 하나만, 없으면 절 머리 밖 전부를 접는다. 접힘은 접은 덩어리가 있던 자리에 둔다 */
+  function foldSection(sec, source, node) {
+    if (node ? node.closest("[data-fold]") : sec.querySelector(":scope > [data-fold]")) return;
+    const nodes = node ? [node] : [...sec.children].filter(el => !el.matches(".ui-section__header"));
     if (!nodes.length) return;
     const acc = document.createElement("div");
     acc.className = "ui-accordion";
@@ -164,11 +211,11 @@
     acc.setAttribute("data-bleed", "off");
     acc.innerHTML = `<details class="ui-accordion__item"><summary class="ui-accordion__trigger"><span class="ui-accordion__title">${esc(foldLabel(source, nodes))}</span><i class="ui-icon ui-accordion__icon" data-icon="caret-down"></i></summary><div class="ui-accordion__inner"><div class="ui-accordion__content"><div class="ui-stack ui-stack--block"></div></div></div></details>`;
     const box = acc.querySelector(".ui-stack");
+    sec.insertBefore(acc, nodes[0]);
     nodes.forEach(el => box.appendChild(el));
-    sec.appendChild(acc);
   }
-  function unfoldSection(sec) {
-    const acc = sec.querySelector(":scope > [data-fold]");
+  function unfoldSection(sec, node) {
+    const acc = node ? node.closest("[data-fold]") : sec.querySelector(":scope > [data-fold]");
     if (!acc) return;
     [...acc.querySelector(".ui-accordion__content > .ui-stack").children].forEach(el => sec.insertBefore(el, acc));
     acc.remove();
@@ -215,16 +262,17 @@
     const groupSec = g => {
       const list = data.colors.filter(c => c.group === g.id);
       if (!list.length) return "";
-      return S.section(`s-${g.id}`, g.label, roleTable(g, list, rev), { raw: true, count: list.length });
+      return S.section(`s-${g.id}`, g.label, `${roleTable(g, list, rev)}${after("color", `s-${g.id}`)}`, { raw: true, count: list.length });
     };
     const palette = palettes.map(g => ramp(g, data.colors.filter(c => c.group === g.id))).join("");
     const total = data.colors.length;
     /* 「모두 펼치기」는 쪽 머리 동작 자리(ui-page-header__actions)에 둔다. 눌림 상태(aria-pressed) 대신 글자가 다음 동작을 말한다 */
     const toggleAll = '<button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-expand-all>값·대비 모두 펼치기</button>';
-    view.innerHTML = wrap(S.pageHead("색", headDesc("color"), `<p class="ui-text ui-text--sm ui-text--subtle">${inline(`색 토큰 ${total}개. 견본 칩은 왼쪽 반이 밝음, 오른쪽 반이 어두움 테마이고 \`tokens.css\`의 CSS 변수로 칠했다. 행을 펼치면 두 테마의 값과 대비(\`scripts/check_contrast.py\`가 재는 쌍 가운데 가장 낮은 값)가 나온다.`)}</p>`, { actions: toggleAll }),
+    view.innerHTML = wrap(S.pageHead("색", headDesc("color"), `<p class="ui-text ui-text--sm ui-text--subtle">${inline(`색 토큰 ${total}개. 견본 칩은 왼쪽 반이 밝음, 오른쪽 반이 어두움 테마이고 \`tokens.css\`의 CSS 변수로 칠했다. 행을 펼치면 두 테마의 값과 대비(\`scripts/check_contrast.py\`가 재는 쌍 가운데 가장 낮은 값)가 나온다.`)}</p>${readmeLink("color")}`, { actions: toggleAll }),
+      leadRest("color") +
       semantic.map(groupSec).join("") +
-      S.section("s-palette", "원시 팔레트", `${muted("화면 코드에서 직접 쓰지 않는다. 의미 토큰이 이 값을 가리킨다.")}<div class="ui-stack ui-stack--section">${palette}</div>`, { count: palettes.reduce((n, g) => n + data.colors.filter(c => c.group === g.id).length, 0) }) +
-      rulesSections("color", "c"));
+      S.section("s-palette", "원시 팔레트", `${muted("화면 코드에서 직접 쓰지 않는다. 의미 토큰이 이 값을 가리킨다.")}<div class="ui-stack ui-stack--section">${palette}</div>`, { count: palettes.reduce((n, g) => n + data.colors.filter(c => c.group === g.id).length, 0) }));
+    followMoved("color");
     /* 쪽 틀이 쪽 머리를 본문(view) 밖으로 옮기므로 「모두 펼치기」는 쪽 전체(.ui-page)에서 찾는다 */
     const scope = () => view.closest(".ui-page") || view;
     const expanders = () => [...view.querySelectorAll(".app-color-table .ui-table__expand")];
@@ -253,15 +301,14 @@
       syncAll();
       if (A.frame.refresh) A.frame.refresh();
     }, { signal });
-    /* 600px 미만 감싸개 폭에서 README 두 절을 접는다. 폭이 600을 넘나들 때만 접고 편다 */
-    const foldSecs = rules("color").map((r, i) => [`c-rule-${i}`, "README.md 원문"])
-      .map(([id, source]) => ({ el: view.querySelector(`#${id}`), source })).filter(f => f.el).map(f => ({ sec: f.el.closest("section"), source: f.source }));
+    /* 600px 미만 감싸개 폭에서 절마다 표 뒤의 README 규칙 글을 접는다. 폭이 600을 넘나들 때만 접고 편다 */
+    const foldSecs = [...view.querySelectorAll("[data-rules]")].map(el => ({ sec: el.closest("section"), node: el, source: "README.md 규칙" }));
     let folded = null;
     const applyFold = () => {
       const narrow = view.clientWidth > 0 && view.clientWidth < FOLD_BELOW;
       if (narrow === folded) return;
       folded = narrow;
-      foldSecs.forEach(f => narrow ? foldSection(f.sec, f.source) : unfoldSection(f.sec));
+      foldSecs.forEach(f => narrow ? foldSection(f.sec, f.source, f.node) : unfoldSection(f.sec, f.node));
     };
     applyFold();
     if (window.ResizeObserver) {
@@ -307,10 +354,12 @@
         const style = `font-family: var(--font-${g.family}); font-size: var(--type-${s.name}-size, ${s.fontSize}); line-height: var(--type-${s.name}-line, ${s.lineHeight}); font-weight: ${s.fontWeight}${s.letterSpacing ? `; letter-spacing: ${s.letterSpacing}` : ""}`;
         /* 견본 아래에 쓰임을 둔다. 스타일 값(띄어쓰기 있음)이 이름 열에서 꺾이지 않게 이름 열은 꺾지 않는다 */
         return [H(nameCell(s.name, `type-${s.name}`, `--type-${s.name}`, `<span class="app-mono">${esc(spec)}</span>`)), H(`<span class="app-specimen" style="${esc(style)}">${S.dotList(s.sample) ? S.meta(S.dotList(s.sample).map(esc)) : esc(s.sample)}</span><span class="ui-table__sub app-type-usage">${inline(s.usage || "")}</span>`)];
-      }), { cls: "app-type-table", nowrap: i => i === 0 }), { raw: true, count: g.styles.length })).join("");
-    view.innerHTML = wrap(S.pageHead("글자", headDesc("type")),
-      S.section("s-family", "글꼴", `${muted("견본은 실제 글꼴로 그렸다. 글꼴을 불러오지 못하면 묶음의 다음 글꼴로 보인다.")}${fam}`, { count: Object.keys(data.type.families).length }) +
-      groups + rulesSections("type", "t"));
+      }), { cls: "app-type-table", nowrap: i => i === 0 }) + after("type", `s-type-${gi}`), { raw: true, count: g.styles.length })).join("");
+    view.innerHTML = wrap(S.pageHead("글자", headDesc("type"), readmeLink("type")),
+      leadRest("type") +
+      S.section("s-family", "글꼴", `${before("type", "s-family")}${muted("견본은 실제 글꼴로 그렸다. 글꼴을 불러오지 못하면 묶음의 다음 글꼴로 보인다.")}${fam}`, { count: Object.keys(data.type.families).length }) +
+      groups + ["s-narrow", "s-wrap", "s-css"].map(id => ruleSection("type", id)).join(""));
+    followMoved("type");
   }
 
   /* ── 간격과 밀도 ── */
@@ -544,7 +593,7 @@
     }).join("");
     const h1 = typeStyle("heading-1");
     const example = h1 && h1.narrow ? `(\`heading-1\` ${num(h1.fontSize)}/${num(h1.lineHeight)} → ${num(h1.narrow.fontSize)}/${num(h1.narrow.lineHeight)} 등)` : "";
-    return `${muted(inline(`조건은 셋이다. 글자 역할은 600px 미만에서 글자 토큰의 좁은 폭 값을 쓴다${example}. 값은 px이고, 글자는 크기/줄 높이다. 44px 규칙은 밀도보다 먼저다. 표에 없는 역할은 폭에 따라 바뀌지 않는다.`))}<div class="ui-stack ui-stack--block">${tables}</div><p class="ui-text ui-text--sm ui-text--muted">${inline("쪽 여백이 좁은 폭에서 표를 화면 끝까지 붙이는 그림은 [레이아웃](foundations-layout.html#s-gutter) 쪽에 있다.")}</p>`;
+    return `${muted(inline(`조건은 셋이다. 글자 역할은 600px 미만에서 글자 토큰의 좁은 폭 값을 쓴다${example}. 값은 px이고, 글자는 크기/줄 높이다. 표에 없는 역할은 폭에 따라 바뀌지 않는다.`))}<div class="ui-stack ui-stack--block">${tables}</div><p class="ui-text ui-text--sm ui-text--muted">${inline("쪽 여백이 좁은 폭에서 표를 화면 끝까지 붙이는 그림은 [레이아웃](foundations-layout.html#s-gutter) 쪽에 있다.")}</p>`;
   }
 
   /* 쪽 여백 그림: 레이아웃 쪽 「쪽 여백」 절이 쓴다 */
@@ -606,23 +655,27 @@
       const roles = pointing(t.name);
       return [H(nameCell(t.name)), H(valueCell(t.value)), H(`<span class="app-bar" style="--_w: ${esc(w)}" aria-hidden="true"></span>`), H(`${inline(t.usage || "")}${roles.length ? `<span class="ui-table__sub">가리키는 역할: ${roles.map(n => `<a class="ui-link" href="#token-${esc(n)}"><code class="ui-code">${esc(n)}</code></a>`).join(", ")}</span>` : ""}`)];
     });
-    const scale = S.section("s-scale", "원시 눈금", `${muted(inline("역할이 가리키는 원시 간격이다. 화면을 조립하는 CSS는 역할을 읽고, 원시 값은 부품 안쪽의 고정 치수(배지 안쪽, 메뉴 항목 높이)에만 직접 쓴다. `space-16` 이상을 직접 쓰면 정적 검사의 「역할 건너뛰기」 경고다. 「쓰임」은 부품 안에서 직접 쓰는 자리이고, 아랫줄은 그 값을 가리키는 밀도 역할이다."))}${data.spacing.note ? muted(inline(data.spacing.note)) : ""}${tokenTable("간격 단계", ["토큰", "값", "막대", "쓰임"], rows, { narrow: i => i === 0 ? "title" : i === 1 ? "end" : i === 2 ? "hide" : "block" })}`, { count: data.spacing.tokens.length });
+    const scale = S.section("s-scale", "원시 눈금", `${before("space", "s-scale")}${muted(inline("역할이 가리키는 원시 간격이다. `space-16` 이상을 직접 쓰면 정적 검사의 「역할 건너뛰기」 경고다. 「쓰임」은 부품 안에서 직접 쓰는 자리이고, 아랫줄은 그 값을 가리키는 밀도 역할이다."))}${data.spacing.note ? muted(inline(data.spacing.note)) : ""}${tokenTable("간격 단계", ["토큰", "값", "막대", "쓰임"], rows, { narrow: i => i === 0 ? "title" : i === 1 ? "end" : i === 2 ? "hide" : "block" })}`, { count: data.spacing.tokens.length });
     if (!data.density || !Array.isArray(data.density.roles)) {
-      view.innerHTML = wrap(S.pageHead("간격과 밀도", headDesc("space")), scale + rulesSections("space", "sp"));
+      view.innerHTML = wrap(S.pageHead("간격과 밀도", headDesc("space"), readmeLink("space")), leadRest("space") + scale);
+      followMoved("space");
       return;
     }
     const den = data.density;
-    view.innerHTML = wrap(S.pageHead("간격과 밀도", headDesc("space")),
-      S.section("s-nest", "그릇 다섯 겹", `${muted(inline("간격은 요소가 어느 그릇 안에 있느냐로 고른다. 묶음 안은 가깝게, 묶음 사이는 멀게 둔다. 절 안(`gap-block`)과 쪽 안(`gap-section`)은 모든 밀도와 폭에서 1:2다."))}${nestFigure()}`) +
-      S.section("s-roles", "역할 표", `${muted(inline(`\`tokens.json\`의 \`density.roles\`다. 사이트 최상위 요소의 \`${den.attribute}\`가 단계를 고르고, 없으면 \`${den.default}\`다. 값은 768px 이상 마우스 화면의 px이고, 아랫줄은 가리키는 원시 토큰이다. 좁은 폭 값은 아래 「좁은 폭과 손가락 화면」에 있다.`))}<div class="ui-stack ui-stack--block">${roleTables()}</div>`, { count: den.roles.length }) +
-      S.section("s-try", "밀도 바꿔 보기", `${muted(inline("같은 견본을 세 단계로 바꿔 본다. 견본 상자에 단 `data-density`(섬)만 바꾼다. 행 끝 단추와 찾기 칸은 행과 도구 줄이 정한 높이를 따른다."))}${densityDemo()}`) +
-      S.section("s-pick", "사이트 성격별 고르기", pickTables()) +
-      S.section("s-mix", "섞는 규칙", `${muted(inline("사이트 하나에 밀도 하나다. 다른 밀도는 아래 네 경우에만 두고, 섬은 테두리나 바탕이 있는 상자에 단다."))}${mixRules()}`) +
-      S.section("s-rows", "행 높이와 행 안 조작 요소", rowRules()) +
-      S.section("s-narrow", "좁은 폭과 손가락 화면", narrowTable()) +
+    /* 읽는 차례: 그릇(무엇) → 역할 표 → 역할이 가리키는 원시 눈금 → 밀도 바꿔 보기 → 고르기 → 섞기 → 행 → 좁은 폭 → 검사 */
+    const sp = id => slot("space", id);
+    view.innerHTML = wrap(S.pageHead("간격과 밀도", headDesc("space"), readmeLink("space")),
+      leadRest("space") +
+      S.section("s-nest", "그릇 다섯 겹", `${before("space", "s-nest")}${nestFigure()}${after("space", "s-nest")}`) +
+      S.section("s-roles", "역할 표", `${muted(inline(`\`tokens.json\`의 \`density.roles\`다. 사이트 최상위 요소의 \`${den.attribute}\`가 단계를 고르고, 없으면 \`${den.default}\`다. 값은 768px 이상 마우스 화면의 px이고, 아랫줄은 가리키는 원시 토큰이다. 좁은 폭 값은 아래 「좁은 폭과 손가락 화면」에 있다.`))}<div class="ui-stack ui-stack--block">${roleTables()}</div>${after("space", "s-roles")}`, { count: den.roles.length }) +
       scale +
-      S.section("s-check", "검사", checkTables()) +
-      rulesSections("space", "sp"));
+      S.section("s-try", "밀도 바꿔 보기", `${muted(inline("같은 견본을 세 단계로 바꿔 본다. 견본 상자에 단 `data-density`(섬)만 바꾼다. 행 끝 단추와 찾기 칸은 행과 도구 줄이 정한 높이를 따른다."))}${densityDemo()}`) +
+      S.section("s-pick", "사이트 성격별 고르기", `${before("space", "s-pick")}${pickTables()}`) +
+      S.section("s-mix", "섞는 규칙", `${sp("s-mix").before.length ? before("space", "s-mix") : muted(inline("사이트 하나에 밀도 하나다. 다른 밀도는 아래 네 경우에만 두고, 섬은 테두리나 바탕이 있는 상자에 단다."))}${mixRules()}`) +
+      S.section("s-rows", "행 높이와 행 안 조작 요소", `${rowRules()}${after("space", "s-rows")}`) +
+      S.section("s-narrow", "좁은 폭과 손가락 화면", `${before("space", "s-narrow")}${narrowTable()}`) +
+      S.section("s-check", "검사", `${checkTables()}${after("space", "s-check")}`));
+    followMoved("space");
     /* 밀도 바꿔 보기: 분할 선택이 견본 상자의 data-density 와 아래 한 줄을 바꾼다 */
     view.addEventListener("change", e => {
       if (e.target.name !== "density-demo") return;
@@ -638,9 +691,11 @@
     setup(data);
     const boxes = `<ul class="ui-grid ui-grid--auto app-palette" style="--_min: 160px">${data.radius.tokens.map(t => `<li class="ui-stack ui-stack--8"><span class="app-radius" style="--_r: var(--${esc(t.name)})" aria-hidden="true"></span><span class="ui-stack ui-stack--4">${S.copyName(t.name, `--${t.name}`)}<span class="ui-text ui-text--caption ui-text--subtle app-mono">${esc(t.value)}</span></span></li>`).join("")}</ul>`;
     const rows = data.radius.tokens.map(t => [H(nameCell(t.name)), H(valueCell(t.value)), t.usage]);
-    view.innerHTML = wrap(S.pageHead("모서리", headDesc("radius")),
+    view.innerHTML = wrap(S.pageHead("모서리", headDesc("radius"), readmeLink("radius")),
+      leadRest("radius") +
       S.section("s-boxes", "단계", `${boxes}${tokenTable("모서리", ["토큰", "값", "쓰임"], rows, { narrow: i => i === 0 ? "title" : i === 1 ? "end" : "block" })}`, { count: data.radius.tokens.length }) +
-      rulesSections("radius", "r"));
+      ruleSection("radius", "s-shape") + ruleSection("radius", "s-height"));
+    followMoved("radius");
   }
 
   /* ── 그림자 ── */
@@ -649,9 +704,11 @@
     const themes = data.themes.map(t => t.id);
     const panels = `<div class="ui-grid ui-grid--2">${themes.map(th => `<div class="app-theme-panel" data-theme="${th}"><p class="ui-text ui-text--sm ui-text--muted">${THEME_KO[th]}</p><div class="ui-stack ui-stack--block">${data.shadow.tokens.map(t => `<div class="app-shadow" style="--_s: var(--${esc(t.name)})"><code class="ui-code">${esc(t.name)}</code><span class="ui-text ui-text--caption ui-text--subtle app-mono">${esc(typeof t.value === "object" ? t.value[th] : t.value)}</span></div>`).join("")}</div></div>`).join("")}</div>`;
     const rows = data.shadow.tokens.map(t => [H(nameCell(t.name)), t.usage]);
-    view.innerHTML = wrap(S.pageHead("그림자", headDesc("shadow")),
-      S.section("s-panels", "두 테마의 그림자", `${muted("어두운 테마는 그림자 대신 한 단계 밝은 면으로 띄운다. 두 판을 나란히 놓았다.")}${panels}${tokenTable("그림자 쓰임", ["토큰", "쓰임"], rows)}`, { count: data.shadow.tokens.length }) +
-      rulesSections("shadow", "sh"));
+    view.innerHTML = wrap(S.pageHead("그림자", headDesc("shadow"), readmeLink("shadow")),
+      leadRest("shadow") +
+      S.section("s-panels", "두 테마의 그림자", `${before("shadow", "s-panels")}${panels}${tokenTable("그림자 쓰임", ["토큰", "쓰임"], rows)}`, { count: data.shadow.tokens.length }) +
+      ruleSection("shadow", "s-photo"));
+    followMoved("shadow");
   }
 
   /* ── 움직임: 재생 견본. 움직임 줄이기 설정에서는 ui-root 가 거리·배율·흐림 토큰을 덮어 제자리에 머문다 ── */
@@ -659,6 +716,9 @@
     return `<div class="ui-cluster ui-cluster--12 ui-cluster--nowrap"><button type="button" class="ui-btn ui-btn--secondary ui-btn--sm ui-btn--icon" data-play aria-label="${esc(label)} 재생"><i class="ui-icon ui-icon--sm" data-icon="play"></i></button><span class="app-demo app-demo--${kind}" style="${esc(style)}"><span class="app-demo__dot"></span></span></div>`;
   }
   function playAll(label) { return `<button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-play-all><i class="ui-icon ui-icon--sm" data-icon="play"></i>${esc(label)}</button>`; }
+  /* tokens.json 묶음 설명(note)의 「transitions.dev 의 모션 토큰을 값·이름 그대로 쓴다.」는 쪽 머리 설명과 같은 말이라 절마다 되풀이하지 않는다 */
+  const SOURCE_NOTE = /^transitions\.dev 의 모션 토큰을 값·이름 그대로 쓴다\.\s*/;
+  function note(group) { return (group && group.note || "").replace(SOURCE_NOTE, ""); }
   function motion(data, view) {
     setup(data);
     const nn = i => i === 0 ? "title" : i === 1 ? "end" : "block";
@@ -671,13 +731,15 @@
     const kindDemo = { distance: "rise", scale: "grow", blur: "focus" };
     const small = ["distance", "scale", "blur"].map(k => {
       const label = { distance: "거리", scale: "크기 비율", blur: "흐림" }[k];
-      return S.section(`s-${k}`, label, (data[k].note ? muted(inline(data[k].note)) : "") + `<div>${playAll(`${label} 모두 재생`)}</div>` +
+      return S.section(`s-${k}`, label, (note(data[k]) ? muted(inline(note(data[k]))) : "") + `<div>${playAll(`${label} 모두 재생`)}</div>` +
         tokenTable(label, ["토큰", "값", "재생", "쓰임"], data[k].tokens.map(t => [H(nameCell(t.name)), H(valueCell(t.value)), H(demo(kindDemo[k], `--_v: var(--${t.name})`, t.name)), t.usage]), Object.assign({ narrow: nn, auditSkip: playSkip }, free)), { count: data[k].tokens.length });
     }).join("");
-    view.innerHTML = wrap(S.pageHead("움직임", headDesc("motion"), `<p class="ui-text ui-text--sm ui-text--subtle">재생 단추를 누르면 견본이 그 토큰으로 움직인다. 움직임 줄이기 설정에서는 거리·배율·흐림이 0과 1로 덮여 제자리에 머문다.</p>`),
-      S.section("s-duration", "길이", (data.duration.note ? muted(inline(data.duration.note)) : "") + `<div>${playAll("길이 모두 재생")}</div>${dur}`, { count: data.duration.tokens.length }) +
-      S.section("s-easing", "곡선", `${muted(`재생은 모두 ${code("duration-very-slow")}로 움직인다.`)}${data.easing.note ? muted(inline(data.easing.note)) : ""}<div>${playAll("곡선 모두 재생")}</div>${ease}`, { count: data.easing.tokens.length }) +
-      small + rulesSections("motion", "m"));
+    view.innerHTML = wrap(S.pageHead("움직임", headDesc("motion"), `<p class="ui-text ui-text--sm ui-text--subtle">재생 단추를 누르면 견본이 그 토큰으로 움직인다. 움직임 줄이기 설정에서는 거리·배율·흐림이 0과 1로 덮여 제자리에 머문다.</p>${readmeLink("motion")}`),
+      leadRest("motion") +
+      S.section("s-duration", "길이", (note(data.duration) ? muted(inline(note(data.duration))) : "") + `<div>${playAll("길이 모두 재생")}</div>${dur}`, { count: data.duration.tokens.length }) +
+      S.section("s-easing", "곡선", `${before("motion", "s-easing")}${muted(`재생은 모두 ${code("duration-very-slow")}로 움직인다.`)}${note(data.easing) ? muted(inline(note(data.easing))) : ""}<div>${playAll("곡선 모두 재생")}</div>${ease}`, { count: data.easing.tokens.length }) +
+      small + ruleSection("motion", "s-pairs") + ruleSection("motion", "s-how"));
+    followMoved("motion");
     view.addEventListener("click", e => {
       const one = e.target.closest("[data-play]");
       const all = e.target.closest("[data-play-all]");
@@ -702,10 +764,12 @@
     const sizeCls = { "icon-sm": "ui-icon--sm", "icon-md": "", "icon-lg": "ui-icon--lg" };
     const used = I.items.filter(i => i.components.length).length;
     const controls = `<div class="ui-cluster ui-cluster--12 app-icon-controls"><div class="ui-field app-icon-search"><label class="ui-field__label ui-sr-only" for="icon-q">아이콘 이름</label><input class="ui-input" id="icon-q" type="search" placeholder="이름으로 찾기" autocomplete="off"></div>${seg("icon-weight", "굵기", ["regular", "fill", "bold"].filter(w => I.weights.indexOf(w) >= 0).concat(I.weights.filter(w => ["regular", "fill", "bold"].indexOf(w) < 0)).map(w => [w, w]), "regular")}${seg("icon-size", "크기", sizes.map(t => [t.name, `${t.name} ${t.value}`]), "icon-lg")}</div>`;
-    view.innerHTML = wrap(S.pageHead("아이콘", headDesc("icons"), `<p class="ui-text ui-text--sm ui-text--subtle">${inline(`저장소 \`vendor/phosphor/\`에 든 아이콘 ${I.items.length}개, 굵기 ${I.weights.length}가지다. ${used}개는 부품 미리보기나 스크립트가 쓴다(\`dist/components.json\` 색인).`)}</p>`),
-      S.section("s-grid", "아이콘 목록", `${controls}<p class="ui-text ui-text--sm ui-text--muted" id="icon-count" role="status"></p><div id="icon-grid"></div>`, { count: I.items.length }) +
-      S.section("s-size", "크기", tokenTable("아이콘 크기", ["토큰", "값", "견본", "쓰임"], sizes.map(t => [H(`<span class="ui-table__primary">${S.copyName(t.name, `--${t.name}`)}</span>`), H(valueCell(t.value)), H(`<span class="app-icon-sample"><i class="ui-icon ${sizeCls[t.name] || ""}" data-icon="gear"></i></span>`), t.usage]), { narrow: i => i === 0 ? "title" : i === 1 ? "end" : "block" }), { count: sizes.length }) +
-      rulesSections("icons", "i"));
+    view.innerHTML = wrap(S.pageHead("아이콘", headDesc("icons"), `<p class="ui-text ui-text--sm ui-text--subtle">${inline(`저장소 \`vendor/phosphor/\`에 든 아이콘 ${I.items.length}개, 굵기 ${I.weights.length}가지다. ${used}개는 부품 미리보기나 스크립트가 쓴다(\`dist/components.json\` 색인).`)}</p>${readmeLink("icons")}`),
+      leadRest("icons") +
+      S.section("s-grid", "아이콘 목록", `${before("icons", "s-grid")}${controls}<p class="ui-text ui-text--sm ui-text--muted" id="icon-count" role="status"></p><div id="icon-grid"></div>`, { count: I.items.length }) +
+      S.section("s-size", "크기", before("icons", "s-size") + tokenTable("아이콘 크기", ["토큰", "값", "견본", "쓰임"], sizes.map(t => [H(`<span class="ui-table__primary">${S.copyName(t.name, `--${t.name}`)}</span>`), H(valueCell(t.value)), H(`<span class="app-icon-sample"><i class="ui-icon ${sizeCls[t.name] || ""}" data-icon="gear"></i></span>`), t.usage]), { narrow: i => i === 0 ? "title" : i === 1 ? "end" : "block" }), { count: sizes.length }) +
+      ruleSection("icons", "s-use"));
+    followMoved("icons");
     const grid = view.querySelector("#icon-grid"), status = view.querySelector("#icon-count"), q = view.querySelector("#icon-q");
     let weight = "regular", size = "icon-lg";
     function draw() {
@@ -924,19 +988,22 @@
     const z = tokenTable("겹침 순서", ["토큰", "값", "쓰임"], data.zIndex.tokens.map(t => [H(nameCell(t.name)), H(valueCell(t.value)), t.usage]), { narrow: nn });
     const comp = (name, extra) => `<p class="ui-text ui-text--prose">${inline(L[name].summary)} <a class="ui-link" href="${esc(A.frame.componentHref(name))}">${esc(name)} 문서</a></p>${extra || ""}${S.blocks(L[name].markup)}`;
     const roles = !!(data.density && Array.isArray(data.density.roles));
-    view.innerHTML = wrap(S.pageHead("레이아웃", headDesc("layout")),
-      (roles ? S.section("s-lines", "폭 토큰과 끝선 규칙", `${muted(inline("한 쪽의 본문 영역에서 덩어리의 시작선은 하나, 끝선은 둘까지다. 폭 토큰은 밀도와 무관하고, 밀도에 따라 바뀌는 폭은 `read-max` 하나다."))}${linesFigure()}${widthTable()}`) +
-        S.section("s-frames", "쪽 틀과 겉 틀", framesTables()) +
+    /* 읽는 차례: 선(시작선·끝선) → 틀 → 쪽 머리 → 절 리듬 → 읽는 쪽 → 띠 → 표와 폼의 폭 → 줄 맞추기 → 덜 그리기 → 격자 → 쪽 여백 → 토큰 표(크기·겹침) */
+    view.innerHTML = wrap(S.pageHead("레이아웃", headDesc("layout"), readmeLink("layout")),
+      leadRest("layout") +
+      (roles ? S.section("s-lines", "폭 토큰과 끝선 규칙", `${before("layout", "s-lines")}${muted(inline("폭 토큰은 밀도와 무관하고, 밀도에 따라 바뀌는 폭은 `read-max` 하나다."))}${linesFigure()}${widthTable()}${after("layout", "s-lines")}`) +
+        S.section("s-frames", "쪽 틀과 겉 틀", `${before("layout", "s-frames")}${framesTables()}${after("layout", "s-frames")}`) +
         S.section("s-header", "쪽 머리", headerTable()) +
         S.section("s-rhythm", "절 리듬과 제목 순서", rhythmTables()) +
-        S.section("s-read", "읽는 쪽 틀", readCoords()) +
+        S.section("s-read", "읽는 쪽 틀", `${readCoords()}${after("layout", "s-read")}`) +
         S.section("s-bands", "랜딩 띠", bandSection()) +
         S.section("s-widths", "표와 폼의 폭", widthRules()) : "") +
-      S.section("s-grid", "격자와 폭 기준", `${sub("Grid", comp("Grid", gridDemo()), "grid-grid")}${sub("폭 기준", bp, "grid-breakpoint")}${sub("Container", comp("Container"), "grid-container")}`) +
-      S.section("s-gutter", "쪽 여백", `<p class="ui-text ui-text--prose">${inline((densityRole("page-gutter") || {}).usage || "")}</p>${gutterFigure()}<p class="ui-text ui-text--sm ui-text--muted">${inline("밀도마다 값을 적은 표는 [간격과 밀도](foundations-space.html#token-page-gutter) 쪽에 있다.")}</p>`) +
+      ruleSection("layout", "s-align") + ruleSection("layout", "s-less") +
+      S.section("s-grid", "격자와 폭 기준", `${sub("Grid", comp("Grid", gridDemo()), "grid-grid")}${sub("폭 기준", bp, "grid-breakpoint")}${sub("Container", comp("Container"), "grid-container")}${after("layout", "s-grid")}`) +
+      S.section("s-gutter", "쪽 여백", `<p class="ui-text ui-text--prose">${inline((densityRole("page-gutter") || {}).usage || "")}</p>${gutterFigure()}<p class="ui-text ui-text--sm ui-text--muted">${inline("밀도마다 값을 적은 표는 [간격과 밀도](foundations-space.html#token-page-gutter) 쪽에 있다.")}</p>${after("layout", "s-gutter")}`) +
       S.section("s-size", "크기", `${muted("조작 요소·머리 막대·아이콘·본문 폭이다. 막대 옆 견본은 실제 컴포넌트라 높이가 막대와 같아야 한다.")}${size}`, { count: data.size.tokens.length }) +
-      S.section("s-layer", "겹침 순서", z, { count: data.zIndex.tokens.length }) +
-      rulesSections("layout", "l"));
+      S.section("s-layer", "겹침 순서", z, { count: data.zIndex.tokens.length }));
+    followMoved("layout");
   }
 
   /* ── 접근성: 대비 검사 결과(scripts/check_contrast.py 의 네 검사 전부) · 포커스 링 · 움직임 줄이기 ── */
@@ -999,14 +1066,18 @@
     const hue = R.hue.map(h => `${THEME_KO[h.theme]} ${h.gap}도`).join(" · ");
     const fixed = R.presetFixed.map(f => `${f.name} 프리셋이 \`${f.token}\`을 ${f.ok ? "바꾸지 않는다" : "바꾼다(미달)"}`).join(". ") + (R.presetFixed.length ? "." : "");
     const others = `<div class="ui-stack ui-stack--block"><p class="ui-text ui-text--prose">${inline("같은 자리의 기본·hover·누름(또는 선 두 단계) 값이 같으면 상태 변화가 보이지 않는다. `STATE_SETS`의 묶음마다 두 테마에서 값이 모두 다른지 본다.")}</p>${stateTable}<div class="ui-stack ui-stack--item"><h3 class="ui-heading ui-heading--3" id="s-hue">색상각과 프리셋 고정</h3><dl class="ui-metadata ui-metadata--horizontal" data-ui="metadata-list"><div class="ui-metadata__item"><dt>${inline("`key`와 `danger` 색상각")}</dt><dd>${esc(hue)} ${inline(`(기준 ${R.hue[0].min}도 이상)`)}</dd></div><div class="ui-metadata__item"><dt>프리셋 고정 토큰</dt><dd>${inline(fixed || "—")}</dd></div></dl></div></div>`;
-    const focus = `<div class="ui-stack ui-stack--block"><p class="ui-text ui-text--prose">${inline("모든 조작 요소가 같은 윤곽선을 쓴다(`src/css/00-base.css`). 아래 단추를 누르면 견본 칸으로 키보드 포커스를 옮겨 링을 보인다.")}</p><div class="ui-cluster ui-cluster--12 app-focus-demo"><button type="button" class="ui-btn ui-btn--primary" data-focus-show>포커스 옮기기</button><button type="button" class="ui-btn ui-btn--secondary" id="focus-target">견본 단추</button><input class="ui-input app-focus-input" aria-label="견본 입력 칸" placeholder="견본 입력 칸">${checkbox("견본 체크", false)}</div>${S.table(["토큰", "밝음", "어두움", "대비(가장 낮은 쌍)"], data.colors.filter(c => /^focus-ring/.test(c.name)).map(c => [H(nameCell(c.name)), H(colorCell(c, "light")), H(colorCell(c, "dark")), H(contrastCell(c, reverseMap()))]), { caption: "포커스 링 색" })}${S.codeBlock(data.guides.foundations.focusCss, "css", "src/css/00-base.css")}</div>`;
+    const focus = `<div class="ui-stack ui-stack--block"><p class="ui-text ui-text--prose">${inline("윤곽선 규칙은 `src/css/00-base.css`에 있다. 아래 단추를 누르면 견본 칸으로 키보드 포커스를 옮겨 링을 보인다.")}</p><div class="ui-cluster ui-cluster--12 app-focus-demo"><button type="button" class="ui-btn ui-btn--primary" data-focus-show>포커스 옮기기</button><button type="button" class="ui-btn ui-btn--secondary" id="focus-target">견본 단추</button><input class="ui-input app-focus-input" aria-label="견본 입력 칸" placeholder="견본 입력 칸">${checkbox("견본 체크", false)}</div>${S.table(["토큰", "밝음", "어두움", "대비(가장 낮은 쌍)"], data.colors.filter(c => /^focus-ring/.test(c.name)).map(c => [H(nameCell(c.name)), H(colorCell(c, "light")), H(colorCell(c, "dark")), H(contrastCell(c, reverseMap()))]), { caption: "포커스 링 색" })}${S.codeBlock(data.guides.foundations.focusCss, "css", "src/css/00-base.css")}</div>`;
     const reduce = `<div class="ui-stack ui-stack--block"><p class="ui-text ui-text--prose">${inline("`prefers-reduced-motion: reduce`에서는 `ui-root`가 거리·배율·흐림 토큰을 덮어, 토큰으로 움직이는 부품이 제자리에서 나타나고 사라진다. 아래는 그 규칙 파일 전부다.")} <a class="ui-link" href="${esc(A.frame.href("foundations-motion.html"))}">움직임 쪽에서 재생해 보기</a></p>${S.codeBlock(data.guides.foundations.reducedMotionCss, "css", "src/css/zz-reduced-motion.css")}</div>`;
-    view.innerHTML = wrap(S.pageHead("접근성", headDesc("accessibility")),
-      S.section("s-contrast", "대비 검사 결과", `${intro}${summary}<div class="ui-cluster ui-cluster--12">${presetSeg}<span id="pair-filter-slot">${filterSeg()}</span></div><p class="ui-text ui-text--sm ui-text--muted" id="pair-preset-usage">${inline(ps0.usage || "")}</p><div class="ui-stack ui-stack--section" id="pair-table">${tableHtml()}</div>`, { count: ps0.pairs.length }) +
-      S.section("s-states", "상태 짝", others, { count: R.states.length }) +
-      S.section("s-focus", "포커스 링", focus) +
-      S.section("s-reduce", "움직임 줄이기", reduce) +
-      rulesSections("accessibility", "a"));
+    /* 읽는 차례: 대비 → 상태 짝(hover·누름 값) → 상태 표시 → 포커스 링 → 움직임 줄이기 → 마크업과 누름 범위 */
+    view.innerHTML = wrap(S.pageHead("접근성", headDesc("accessibility"), readmeLink("accessibility")),
+      leadRest("accessibility") +
+      S.section("s-contrast", "대비 검사 결과", `${intro}${before("accessibility", "s-contrast")}${summary}<div class="ui-cluster ui-cluster--12">${presetSeg}<span id="pair-filter-slot">${filterSeg()}</span></div><p class="ui-text ui-text--sm ui-text--muted" id="pair-preset-usage">${inline(ps0.usage || "")}</p><div class="ui-stack ui-stack--section" id="pair-table">${tableHtml()}</div>`, { count: ps0.pairs.length }) +
+      S.section("s-states", "상태 짝", `${before("accessibility", "s-states")}${others}${after("accessibility", "s-states")}`, { count: R.states.length }) +
+      ruleSection("accessibility", "s-feedback") +
+      S.section("s-focus", "포커스 링", `${before("accessibility", "s-focus")}${focus}${after("accessibility", "s-focus")}`) +
+      S.section("s-reduce", "움직임 줄이기", `${before("accessibility", "s-reduce")}${reduce}`) +
+      ruleSection("accessibility", "s-markup"));
+    followMoved("accessibility");
     function redraw() {
       view.querySelector("#pair-table").innerHTML = tableHtml();
       const u = view.querySelector("#pair-preset-usage");
@@ -1047,7 +1118,7 @@
       icons: `아이콘 ${data.guides.foundations.icons.items.length}개`, layout: `폭 기준 ${n("breakpoint")} · 크기 ${n("size")} · 겹침 ${n("zIndex")}`,
       accessibility: `대비 검사 ${data.colors.reduce((a, c) => a + c.contrast.length, 0)}쌍`
     };
-    const cards = Object.keys(PAGES).map(k => `<li><a class="ui-card ui-card--interactive app-foundation-card" href="${esc(A.frame.href(PAGES[k].href))}"><span class="ui-card__title">${esc(PAGES[k].title)}</span><span class="ui-card__meta">${esc(counts[k])}</span>${S.leadText(rules(k)[0].blocks) ? `<span class="ui-text ui-text--sm ui-text--muted ui-text--clamp-3">${S.plain(S.leadText(rules(k)[0].blocks))}</span>` : ""}</a></li>`).join("");
+    const cards = Object.keys(PAGES).map(k => `<li><a class="ui-card ui-card--interactive app-foundation-card" href="${esc(A.frame.href(PAGES[k].href))}"><span class="ui-card__title">${esc(PAGES[k].title)}</span><span class="ui-card__meta">${esc(counts[k])}</span>${leadSplit(k).desc ? `<span class="ui-text ui-text--sm ui-text--muted ui-text--clamp-3">${S.plain(leadSplit(k).desc)}</span>` : ""}</a></li>`).join("");
     view.innerHTML = wrap(S.pageHead("토큰", `${inline("`tokens.json`의 값을 기초 쪽 아홉에 나눠 두었다. 색은 두 층(원시 팔레트와 의미 토큰)이고, 화면 코드는 의미 토큰만 쓴다.")}`),
       S.section("s-pages", "기초 쪽", `<ul class="ui-grid ui-grid--auto app-palette" style="--_min: 240px">${cards}</ul>`, { count: Object.keys(PAGES).length }));
   }

@@ -1,10 +1,11 @@
 """컴포넌트 상세 쪽(component.html)의 표준 절을 만든다(build.py 가 부른다). 표준 라이브러리만 쓴다.
 
 부품마다 README 절 이름이 달라도 상세 쪽은 같은 차례로 보인다.
-  개요 → 언제 쓰나 → 구성 요소 → 변형과 상태 → 해야 할 것과 하지 말 것 → 접근성과 키보드 → 휴대폰 모양 → 코드
-  → 클래스·속성·이벤트·토큰 → 관련 부품 → 샘플에서 쓴 곳 → 변경 기록 → 더 읽기
+  개요 → 언제 쓰나 → 구성 요소 → 변형과 상태 → (표준 절에 잇지 못한 README 절) → 행동과 움직임 → 해야 할 것과 하지 말 것
+  → 접근성과 키보드 → 휴대폰 모양 → 코드 → 클래스·속성·이벤트·토큰 → 관련 부품 → 샘플에서 쓴 곳 → 변경 기록
 글은 모두 원천(README.md·preview.html·src/css·src/js·tokens.json·CHANGELOG.md)에서 뽑는다. 원천이 없는 절은 비워 두고 화면이 숨긴다.
-README 절 → 표준 절 이어 붙이기는 SECTION_MAP 이고, 여기에 없는 절은 「더 읽기」에 남는다."""
+README 절 → 표준 절 이어 붙이기는 SECTION_MAP 이고, 여기에 없는 절(more)은 「변형과 상태」 뒤에 README 절 이름 그대로 하나씩 선다.
+「행동」에서 키·접근성 문장을 뺀 나머지(behavior)와 「움직임」(motion)은 「행동과 움직임」 절, 「해야 할 것」「하지 말 것」 절의 목록·첫 그림 밖 글(doMore·dontMore)은 그 절 안이다."""
 import json
 import re
 from html.parser import HTMLParser
@@ -1352,7 +1353,8 @@ def changes_for(name, blocks, entries):
 def component_doc(name, source, preview_html, names, marks, stems, helpers):
     intro, sections = split_readme(source)
     doc = {k: [] for k in ("overview", "when", "whenNot", "whenRest", "anatomy", "variantNotes", "do", "dont",
-                           "keys", "a11y", "narrow", "code", "codeNotes", "consumer", "more")}
+                           "keys", "a11y", "narrow", "code", "codeNotes", "consumer", "more",
+                           "behavior", "motion", "doMore", "dontMore")}
     doc["doExample"] = doc["dontExample"] = ""
     doc["overview"] += intro
     behavior_texts = []
@@ -1412,7 +1414,7 @@ def component_doc(name, source, preview_html, names, marks, stems, helpers):
                 if kept:
                     rest.append({"t": b["t"], "items": kept})
             if rest:
-                doc["more"].append({"title": "행동", "blocks": rest})
+                doc["behavior"] += rest
         elif SECTION_MAP.get(key) in ("do", "dont"):
             kind = SECTION_MAP[key]
             doc[kind] += items_of(blocks)
@@ -1423,7 +1425,7 @@ def component_doc(name, source, preview_html, names, marks, stems, helpers):
                 doc[kind + "Example"] = figs[0]["text"]
             extra = [b for b in blocks if b["t"] not in ("ul", "ol") and b not in figs[:1]]
             if extra:
-                doc["more"].append({"title": title, "blocks": extra})
+                doc[kind + "More"] += extra
         elif SECTION_MAP.get(key) == "a11y":
             for it in items_of(blocks):
                 doc["keys"] += keyboard_rows(it["text"])
@@ -1443,6 +1445,8 @@ def component_doc(name, source, preview_html, names, marks, stems, helpers):
             doc["anatomy"] += items_of(blocks) + [{"text": b["text"], "sub": []} for b in blocks if b["t"] == "p"]
         elif title == "소비자가 주는 것":
             doc["consumer"] += blocks
+        elif title == "움직임":
+            doc["motion"] += blocks
         else:
             doc["more"].append({"title": title, "blocks": blocks})
 

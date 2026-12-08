@@ -2,7 +2,9 @@
    모든 부품이 같은 차례의 표준 절을 쓴다. 글은 build.py(component_doc.py)가 만든 window.SystemComponentDocs 에서만 온다.
    원천에 없는 절은 그리지 않는다(「개요」·「샘플에서 쓴 곳」만 늘 있다).
      개요 → 언제 쓰나 → 구성 요소(템플릿은 「구성」) → 변형과 상태 → 해야 할 것과 하지 말 것 → 접근성과 키보드 → 휴대폰 모양 → 코드
-     → 클래스·속성·이벤트·토큰 → 관련 부품 → 샘플에서 쓴 곳 → 변경 기록 → 더 읽기
+     → 클래스·속성·이벤트·토큰 → 관련 부품 → 샘플에서 쓴 곳 → 변경 기록
+   표준 절에 잇지 못한 README 절(Chart 「색」, AppShell 「머리 막대」 …)은 쪽 끝에 몰지 않고 「변형과 상태」 바로 뒤에 README 절 이름 그대로 하나씩 둔다.
+   README 「행동」 가운데 키·접근성 문장을 뺀 나머지와 「움직임」은 그 뒤 「행동과 움직임」 절이다. 옛 주소 #s-more 는 그 첫 절로 간다.
    템플릿(화면 견본, data.templates)도 이 쪽을 쓴다. 자기 클래스·스크립트가 없어 「클래스·속성·이벤트·토큰」「샘플에서 쓴 곳」을 그리지 않고,
    README 「바꿔 쓸 때 지킬 것」과 「하지 말 것」은 그림 칸 없는 목록으로 나란히 두고, 「화면 순서」는 「구성」이다.
    「관련 부품」 자리는 「쓰는 부품」 표다. 미리보기에 실제로 나오는 부품(build.py 가 클래스·data-ui·API 로 찾았다)이고 썸네일을 두지 않는다.
@@ -111,7 +113,7 @@
 
     /* 절: [id, 제목, 본문]. 본문이 비면 그리지 않는다 */
     const sections = [];
-    function add(id, title, body, lead) { if (body) sections.push({ id, title, body, lead }); }
+    function add(id, title, body, lead, html) { if (body) sections.push({ id, title, body, lead, html }); }
 
     /* 개요: 미리보기 전체 + README 머리글의 남은 문단 + 「푸는 문제」 */
     add("s-overview", "개요",
@@ -187,16 +189,34 @@
           doc.examples.length ? `미리보기(${S.code("preview.html")})의 예시 묶음 ${doc.examples.length}개를 하나씩 예시 틀에 담았다. 틀마다 그 묶음의 마크업과, 모양을 만드는 클래스·속성을 붙였다.${rest.length ? ` 처음 ${head.length}개만 바로 보이고 나머지는 펼치면 보인다.` : ""} 막대에서 테마와 폭 390을 바꾼다.` : "");
       }
 
+      /* 표준 절에 잇지 못한 README 절: 절 이름 그대로 하나씩. 변형을 설명하는 세부 규칙이라 변형과 상태 바로 뒤다 */
+      (doc.more || []).forEach((m, i) => add(`s-readme-${i + 1}`, md(m.title), prose(blocks(m.blocks)), "", true));
+      /* 행동과 움직임: README 「행동」의 남은 문장(키는 접근성과 키보드 절로 갔다)과 「움직임」 */
+      /* 「움직임」이 「없다.」 한 문장뿐이면 절을 세우지 않는다 */
+      const beh = doc.behavior || [], motRaw = doc.motion || [];
+      const mot = motRaw.length === 1 && motRaw[0].t === "p" && /^없다\.?$/.test(motRaw[0].text) ? [] : motRaw;
+      if (beh.length && mot.length) {
+        add("s-behavior", "행동과 움직임", `<div class="ui-stack ui-stack--item"><h3 class="ui-heading ui-heading--3" id="s-behavior-act">행동</h3>${prose(blocks(beh))}</div><div class="ui-stack ui-stack--item"><h3 class="ui-heading ui-heading--3" id="s-behavior-motion">움직임</h3>${prose(blocks(mot))}</div>`);
+      } else if (beh.length || mot.length) {
+        add("s-behavior", beh.length ? "행동" : "움직임", prose(blocks(beh.length ? beh : mot)));
+      }
+
       /* 해야 할 것과 하지 말 것 */
       if (tpl && (doc.do.length || doc.dont.length)) {
         /* 템플릿 README 의 「바꿔 쓸 때 지킬 것」「하지 말 것」은 그림 칸 없는 목록이다. 두 칸 틀(DoDont)에 한 칸만 두면 옆이 비므로 절마다 목록으로 둔다.
            절 이름은 README 그대로다 */
-        if (doc.do.length) add("s-do", doc.doTitle || "해야 할 것", prose(items(doc.do)));
-        if (doc.dont.length) add("s-dont", "하지 말 것", prose(items(doc.dont)));
+        if (doc.do.length) add("s-do", doc.doTitle || "해야 할 것", prose(items(doc.do)) + ((doc.doMore || []).length ? prose(blocks(doc.doMore)) : ""));
+        if (doc.dont.length) add("s-dont", "하지 말 것", prose(items(doc.dont)) + ((doc.dontMore || []).length ? prose(blocks(doc.dontMore)) : ""));
+      } else if (!doc.do.length && !doc.dont.length && ((doc.doMore || []).length || (doc.dontMore || []).length)) {
+        /* README 가 목록 대신 문단으로 쓴 「해야 할 것」「하지 말 것」(List·TreeList …)은 그림 칸 없이 절마다 문단으로 둔다 */
+        if ((doc.doMore || []).length) add("s-do", "해야 할 것", prose(blocks(doc.doMore)));
+        if ((doc.dontMore || []).length) add("s-dont", "하지 말 것", prose(blocks(doc.dontMore)));
       } else if (doc.do.length || doc.dont.length) {
         /* 그림 칸(__example)은 README 절의 ```html 예시 마크업이다. 목록 첫 항목을 그린다 */
         const cell = (kind, arr) => arr.length ? `<figure class="ui-do-dont__item ui-do-dont__item--${kind}">${doc[kind + "Example"] ? `<div class="ui-do-dont__example">${doc[kind + "Example"]}</div>` : ""}<figcaption class="ui-do-dont__body"><p class="ui-do-dont__verdict"><i class="ui-icon" data-icon="${kind === "do" ? "check-circle" : "x-circle"}" data-weight="fill"></i>${kind === "do" ? "해야 할 것" : "하지 말 것"}</p><ul class="ui-do-dont__list">${arr.map(it => `<li>${md(it.text)}</li>`).join("")}</ul></figcaption></figure>` : "";
-        add("s-dodont", "해야 할 것과 하지 말 것", `<div class="ui-do-dont">${cell("do", doc.do)}${cell("dont", doc.dont)}</div>`);
+        /* README 절 안의 목록·첫 그림 밖 글(문단·둘째 예시 코드)은 두 칸 아래에 둔다 */
+        const extra = (doc.doMore || []).concat(doc.dontMore || []);
+        add("s-dodont", "해야 할 것과 하지 말 것", `<div class="ui-do-dont">${cell("do", doc.do)}${cell("dont", doc.dont)}</div>${extra.length ? prose(blocks(extra)) : ""}`);
       }
 
       /* 접근성과 키보드: 키 표 · 접근성 문장 · 색 대비 표.
@@ -312,11 +332,6 @@
           `${S.code("CHANGELOG.md")}에서 이 부품 이름이나 클래스가 나오는 항목 ${doc.changes.length}개를 골랐다.`);
       }
 
-      /* 더 읽기: 표준 절에 잇지 못한 README 절 */
-      if (doc.more.length) {
-        add("s-more", "더 읽기", doc.more.map(m => `<section class="ui-stack ui-stack--item"><h3 class="ui-heading ui-heading--3">${md(m.title)}</h3>${prose(blocks(m.blocks))}</section>`).join(""),
-          "README의 나머지 절이다. 절 이름은 README 그대로다.");
-      }
     }
 
     const readmeLink = c.readme ? `<a class="ui-link" href="${ROOT}${esc(c.name)}/README.md">README.md 원문</a>` : "";
@@ -329,7 +344,13 @@
     view.innerHTML =
       `<header class="ui-page-header">${crumb(title)}<div class="ui-page-header__row"><h1 class="ui-page-header__title">${esc(title)}</h1>${tag}</div><p class="ui-page-header__desc">${c.summary ? md(c.summary) : "README.md 가 없다."}</p><p class="ui-page-header__meta app-doc-meta"><span>${first}</span>${readmeLink}${tpl ? `<button type="button" class="ui-link" data-tpl-view="${esc(c.name)}">크게 열기</button>` : `<a class="ui-link" href="${esc(preview)}" target="_blank" rel="noopener">미리보기만 따로 열기</a>`}${tpl ? `<a class="ui-link" href="${esc(S.frame.href(`playground.html?template=${encodeURIComponent(c.name)}`))}">놀이터에서 열기</a>` : ""}</p></header>` +
       (doc ? "" : S.emptyState({ compact: true, icon: "file-text", title: "README.md 가 없어 표준 절을 만들지 못했다", text: `components/${c.name}/README.md 를 쓰고 build.py 를 다시 실행한다.` })) +
-      sections.map((s, i) => `<section class="ui-section${i ? " ui-section--divided" : ""}" aria-labelledby="${s.id}"><div class="ui-section__header"><div class="ui-section__heading"><h2 class="ui-section__title" id="${s.id}">${esc(s.title)}</h2>${s.lead ? `<p class="ui-section__desc">${s.lead}</p>` : ""}</div></div>${s.body}</section>`).join("");
+      sections.map((s, i) => `<section class="ui-section${i ? " ui-section--divided" : ""}" aria-labelledby="${s.id}"><div class="ui-section__header"><div class="ui-section__heading"><h2 class="ui-section__title" id="${s.id}">${s.html ? s.title : esc(s.title)}</h2>${s.lead ? `<p class="ui-section__desc">${s.lead}</p>` : ""}</div></div>${s.body}</section>`).join("");
+
+    /* 옛 주소 #s-more(쪽 끝 「더 읽기」)는 그 글이 옮겨 간 첫 절로 바꾼다. 쪽 틀의 #id 이동보다 먼저 주소만 바꾼다 */
+    if (location.hash === "#s-more") {
+      const to = sections.find(x => /^s-(readme-|behavior)/.test(x.id));
+      if (to) history.replaceState(history.state, "", `#${to.id}`);
+    }
 
     /* 좁은 폭으로 바뀌면 「샘플에서 쓴 곳」을 접고, 넓어지면 편다 */
     if (NARROW && NARROW.addEventListener) NARROW.addEventListener("change", () => {
