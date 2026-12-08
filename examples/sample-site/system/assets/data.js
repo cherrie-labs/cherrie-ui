@@ -16170,6 +16170,10 @@ window.SystemData = {
     "component": "DoDont"
    },
    {
+    "name": "ui-do-dont__context",
+    "component": "DoDont"
+   },
+   {
     "name": "ui-do-dont__example",
     "component": "DoDont"
    },
@@ -21545,7 +21549,7 @@ window.SystemData = {
          ],
          "rows": [
           [
-           "`DoDont` 칸에서 위쪽 4px 성공·위험 띠와 칸 면(`surface`·테두리·모서리)을 뺐다. 예시 그림이 옅은 틀(`bg-subtle`·1px `border-subtle`·`radius-lg`)에 담겨 주인공이 되고, 어느 쪽인지는 그 아래 캡션 첫 줄의 판정(채운 `check-circle`·`x-circle` + 글자, 색은 `success-text`·`danger-text` 글자에만)이 알린다. 그림 없는 칸은 캡션 위에 중립 1px 선을 긋고, 두 칸이 쌓이는 폭(자기 폭 536px 미만, 컨테이너 쿼리)에서는 하지 말 것 캡션 위 선을 빼 선 하나가 한 짝을 묶는다. 여백은 밀도 토큰(`pad-box-*`·`gap-block`·`gap-group`·`gap-tight`)을 따른다",
+           "`DoDont` 칸에서 위쪽 4px 성공·위험 띠와 칸 면(`surface`·테두리·모서리)을 뺐다. 예시 그림이 옅은 틀(`bg-subtle`·1px `border-subtle`·`radius-lg`)에 담겨 주인공이 되고, 어느 쪽인지는 그 아래 캡션 첫 줄의 판정(채운 `check-circle`·`x-circle` + 글자, 색은 `success-text`·`danger-text` 글자에만)이 알린다. 그림 없는 칸은 캡션 위에 중립 1px 선을 긋고, 두 칸이 쌓이는 폭(자기 폭 536px 미만, 컨테이너 쿼리)에서는 하지 말 것 캡션 위 선을 빼 선 하나가 한 짝을 묶는다. 그림 있는 짝이 쌓이면 칸 사이를 `gap-section`으로 벌린다. 짝 위에 상황을 적는 상황 줄(`ui-do-dont__context`)을 새로 두고, 중립 선은 상황 줄 위에 긋는다. 여백은 밀도 토큰(`pad-box-*`·`gap-block`·`gap-group`·`gap-tight`·`gap-section`)을 따른다",
            "마크업은 그대로다. `ui-do-dont`가 컨테이너가 되어 내용 폭으로 줄어드는 자리(가운데 정렬 격자 칸)에서는 폭이 0으로 잡히므로 폭을 준다. 칸에 색 띠·색 바탕을 덧칠하던 제품 CSS는 지운다"
           ],
           [

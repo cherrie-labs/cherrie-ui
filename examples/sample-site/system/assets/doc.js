@@ -99,7 +99,8 @@
 
   function doDont(b) {
     const item = (kind, label, text) => `<figure class="ui-do-dont__item ui-do-dont__item--${kind}"><figcaption class="ui-do-dont__body"><p class="ui-do-dont__verdict"><i class="ui-icon" data-icon="${kind === "do" ? "check-circle" : "x-circle"}" data-weight="fill"></i>${esc(label)}</p><p class="ui-do-dont__text">${inline(text)}</p></figcaption></figure>`;
-    return `<div class="ui-stack ui-stack--block">${b.rows.map(r => `<div class="ui-stack ui-stack--item">${r.context ? `<p class="ui-text ui-text--sm ui-text--muted">${esc(b.context)} · ${inline(r.context)}</p>` : ""}<div class="ui-do-dont">${item("do", b.doLabel, r.do)}${item("dont", b.dontLabel, r.dont)}</div></div>`).join("")}</div>`;
+    /* 상황 줄은 DoDont 의 __context(짝 바로 앞 형제)다. 중립 선이 상황 줄 위에 와서 선 하나 아래에 상황·해야 할 것·하지 말 것이 한 짝으로 묶인다 */
+    return `<div class="ui-stack ui-stack--block">${b.rows.map(r => `<div>${r.context ? `<p class="ui-do-dont__context">${esc(b.context)} · ${inline(r.context)}</p>` : ""}<div class="ui-do-dont">${item("do", b.doLabel, r.do)}${item("dont", b.dontLabel, r.dont)}</div></div>`).join("")}</div>`;
   }
 
   function listHtml(b) {

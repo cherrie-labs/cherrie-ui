@@ -2943,7 +2943,15 @@ a .ui-code { text-decoration: inherit; }
    둘째 칸에도 선을 그으면 짝 사이 선과 같아져 어느 둘이 한 짝인지 갈리지 않는다 */
 @container do-dont (width < 536px) {
   .ui-do-dont__item + .ui-do-dont__item > .ui-do-dont__body:first-child { border-top: 0; padding-top: 0; }
+  /* 그림 있는 짝이 쌓이면 칸 사이를 gap-section 으로 벌린다. 칸 사이가 gap-block 이면 그림과 제 캡션 사이(gap-group)와 4~8px 밖에 안 달라
+     하지 말 것 그림이 위 칸 캡션에 붙어 보인다. gap-section 은 gap-group 의 세 배다(compact 24:8 · regular 32:12 · spacious 48:16) */
+  .ui-do-dont__item + .ui-do-dont__item:has(> .ui-do-dont__example) { margin-block-start: calc(var(--gap-section) - var(--gap-block)); }
 }
+/* 상황 줄(선택): 짝 바로 앞 형제로 두고 「어떤 상황의 규칙인지」를 적는다. 중립 선은 상황 줄 위에 긋고, 뒤따르는 짝의 캡션은 선을 긋지 않는다.
+   선 하나 아래에 상황 줄과 두 칸이 이어져야 상황 줄이 제 짝에 묶인다(선이 상황 줄과 짝 사이에 오면 상황 줄이 앞 짝의 꼬리처럼 읽힌다).
+   격자 밖 형제인 까닭: auto-fit 격자 안에서 두 칸을 가로지르면(1 / -1) 빈 칸 자리가 접히지 않아 넓은 화면에서 두 칸이 좁아진다 */
+.ui-do-dont__context { margin: 0 0 var(--gap-group); padding-block-start: var(--gap-group); border-top: 1px solid var(--border); color: var(--text-3); font: var(--type-body-sm); }
+.ui-do-dont__context + .ui-do-dont > .ui-do-dont__item > .ui-do-dont__body:first-child { border-top: 0; padding-top: 0; }
 .ui-do-dont__verdict { display: flex; align-items: center; gap: var(--space-6); margin: 0; color: var(--_tone-text); font: var(--type-label); font-weight: 600; }
 .ui-do-dont__verdict > svg { flex: none; width: var(--icon-sm); height: var(--icon-sm); }
 .ui-do-dont__text { margin: 0; color: var(--text-2); font: var(--type-body-sm); }
