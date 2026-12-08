@@ -4,7 +4,7 @@
 // 잰 쪽: 토큰 개요(tokens.html)와 기초 쪽 여덟(색·글자·간격·모서리·그림자·움직임·아이콘·레이아웃). 기초 쪽 표는 doc.js table 하나로 그려 폭 규칙을 함께 받는다.
 //   1. 1440·1200·700px: 본문(#view) 안 덩어리가 본문 끝선에서 멈추고, 쪽과 표 상자가 가로로 넘치지 않는다.
 //      Accordion 머리의 누름 면은 README 대로 좌우 4px 바깥에 나오므로 그만큼은 허용한다
-//   2. 1440·1200·700px: 표마다(새 토큰 카드 안의 부품 견본 표는 빼고) 남는 폭을 가질 열이 하나다. 머리에 표시한 열이 있으면 다른 열의 남는 폭은 48px 이하이고,
+//   2. 1440·1200·700px: 표마다 남는 폭을 가질 열이 하나다. 머리에 표시한 열이 있으면 다른 열의 남는 폭은 48px 이하이고,
 //      다른 열 칸의 글이 줄을 바꾸지 않는다(보조 줄 ui-table__sub 는 따로 한 줄이다). 눌려서 감긴 열은 남는 폭이 0 이라 남는 폭만 재면 통과하므로 따로 잰다.
 //      색 쪽 역할 표의 이름 열은 모든 역할 표가 같은 고정 폭이라 남는 폭 대신 열 시작 x 가 표마다 같은지 잰다
 //   3. auditPage 「끝선 수」·「칸 빈칸」 경고가 없다(1440·1200·700px)
@@ -16,11 +16,11 @@
 //   7. 390px: 색 쪽이 가로로 넘치지 않고, 역할 표의 모든 행이 두 줄 목록 행(견본·이름 / 두 테마 값·쓰임)으로 접힌다. 펼침 단추의 누름 범위가 44×44px 이상이다.
 //      쪽 길이는 회귀 상한(H390_CEIL) 이하인지 잰다. 완료 기준(#32 전 34,534px의 1/3, 11,511px)과의 차이는 결과 줄에 적는다.
 //      길이는 웹 글꼴(Pretendard·IBM Plex Mono)을 막은 조건(open()이 바깥 요청을 끊는다, 대체 글꼴 Apple SD Gothic Neo)에서 잰다. 기준값 34,534px도 같은 조건이다
-//   8. 600px 미만 감싸개 폭에서 새 토큰 카드와 README 두 절(「색 — 두 층」·「상태 색」)이 Accordion 으로 접힌다. 1440·1200·700·1000px 에서는 접지 않는다.
+//   8. 600px 미만 감싸개 폭에서 README 두 절(「색 — 두 층」·「상태 색」)이 Accordion 으로 접힌다. 1440·1200·700·1000px 에서는 접지 않는다.
 //      기준이 본문 폭이라 사이드가 보이는 900px 화면(본문 596px)에서도 접힌다.
 //      절 제목(h2) 순서는 넓은 폭과 같고 제목은 접힌 덩어리 위에 보인다. 머리 단추는 44px 이상이고 Tab 으로 닿아 포커스 링이 보이며 Enter·Space 로 열고 닫힌다.
 //      머리 글자의 개수는 접힌 내용 안의 카드·목록 항목(겹친 목록 포함)·표 수와 같다. 접힌 Accordion 아래 테두리는 다음 절 구분선과 한 줄로 겹친다.
-//      주소 #id(처음 열 때 · 쪽 안 hashchange · 목차 누르기 · 같은 목차 링크 다시 누르기)가 접힌 절의 제목이나 그 안을 가리키면 그 절이 펼쳐지고,
+//      주소 #id(처음 열 때 · 쪽 안 hashchange · 목차 누르기 · 같은 목차 링크 다시 누르기)가 접힌 절의 제목을 가리키면 그 절이 펼쳐지고,
 //      창이 굴러 그 자리가 위 막대 아래(scroll-padding-top + scroll-margin-top, 브라우저의 #id 이동과 같은 기준)에 온다.
 //      쪽 안 ⌘K 로 고른 역할 토큰 행도 390px 에서 펼쳐진다. 폭을 1440↔390 으로 바꾸면 접힘이 풀리고 다시 접힌다. auditPage 경고가 없다
 import assert from 'node:assert/strict';
@@ -83,7 +83,7 @@ const overflow = () => {
 
 // 표마다 열의 남는 폭과 감긴 칸. 내용 폭은 test-sample-density.mjs 와 같은 식(글자 상자·자식 상자의 오른쪽 끝)이다.
 // 감긴 칸: 보조 줄(ui-table__sub)과 낭독기 전용 글자를 뺀 글 조각의 줄 위 끝이 둘 이상이다
-const slack = () => [...document.querySelectorAll('#view table.ui-table')].filter(t => t.getBoundingClientRect().height > 0 && t.tHead && !t.closest('.app-new-demo')).map(t => {
+const slack = () => [...document.querySelectorAll('#view table.ui-table')].filter(t => t.getBoundingClientRect().height > 0 && t.tHead).map(t => {
   const head = t.tHead.rows[0];
   const stacked = getComputedStyle(t).display === 'block';
   const rows = [...t.tBodies].flatMap(b => [...b.rows]).filter(r => r.getBoundingClientRect().height > 0 && !r.matches('.ui-table__detail')).slice(0, 40);
@@ -259,7 +259,7 @@ try {
       // 다음이 구분선으로 시작하는 절이나 이전·다음 쪽 줄이면 Accordion 아래 테두리(아래 끝 1px)가 다음 절 구분선(위 끝 1px)과 같은 줄이다
       seam: sec.nextElementSibling && sec.nextElementSibling.matches('.ui-section--divided, .app-pager') ? Math.round(acc.getBoundingClientRect().bottom - sec.nextElementSibling.getBoundingClientRect().top) : null };
   }));
-  assert.deepEqual(fold.map(f => f.id), ['s-new', 'c-rule-0', 'c-rule-1'], `390 접힌 절: ${JSON.stringify(fold)}`);
+  assert.deepEqual(fold.map(f => f.id), ['c-rule-0', 'c-rule-1'], `390 접힌 절: ${JSON.stringify(fold)}`);
   for (const f of fold) {
     assert.equal(f.open, false, `390 ${f.id} 가 처음부터 펼쳐져 있다`);
     assert(f.titleAbove, `390 ${f.id} 제목이 접힌 덩어리 위에 없다`);
@@ -290,10 +290,8 @@ try {
     return { open: d.open, top: Math.round(r.top), want: Math.round(want), bar: Math.round(bar), y: Math.round(scrollY) };
   }, id);
   const landed = v => v.open && v.top >= v.bar && Math.abs(v.top - v.want) <= 2;
-  // 쪽 안 hashchange: 접힌 새 토큰 카드 가운데 첫 화면 밖에 있는 둘째·셋째 카드의 제목으로 간다. Chrome 은 주소 이동 때 details 를 먼저 열기도 한다
-  const cardIds = await page.evaluate(() => [...document.querySelectorAll('#view [data-fold] article h3[id]')].map(h => h.id));
-  assert(cardIds.length >= 3, `390 접힌 새 토큰 카드가 셋보다 적다: ${cardIds}`);
-  for (const id of cardIds.slice(1, 3)) {
+  // 쪽 안 hashchange: 첫 화면 밖에 있는 접힌 두 절의 제목으로 간다. Chrome 은 주소 이동 때 details 를 먼저 열기도 한다
+  for (const id of ['c-rule-1', 'c-rule-0']) {
     await page.evaluate(() => { document.querySelectorAll('#view [data-fold] details').forEach(d => { d.open = false; }); window.scrollTo(0, 0); });
     await page.waitForTimeout(300);
     assert(await page.evaluate(id => document.getElementById(id).getBoundingClientRect().top > innerHeight, id), `390 #${id} 가 처음부터 화면 안에 있어 굴림을 잴 수 없다`);
@@ -335,12 +333,12 @@ try {
   await page.setViewportSize({ width: 1440, height: 900 }); await page.waitForTimeout(200);
   assert.equal(await page.evaluate(() => document.querySelectorAll('#view [data-fold]').length), 0, '1440 으로 넓혔는데 접힘이 남았다');
   await page.setViewportSize({ width: 390, height: 900 }); await page.waitForTimeout(200);
-  assert.equal(await page.evaluate(() => document.querySelectorAll('#view [data-fold]').length), 3, '390 으로 좁혔는데 다시 접히지 않았다');
+  assert.equal(await page.evaluate(() => document.querySelectorAll('#view [data-fold]').length), 2, '390 으로 좁혔는데 다시 접히지 않았다');
   const audit = await page.evaluate(auditPage, options);
   assert.deepEqual(audit.warnings.map(w => `${w.category}: ${w.message}`), [], '390 색 쪽 auditPage 경고');
   await page.done(); checks++;
-  // 처음 열 때 주소가 접힌 절의 제목이나 그 안을 가리키면 펼쳐진 채 위 막대 아래로 간다
-  for (const id of ['c-rule-1', 'c-rule-0', 's-new', cardIds[0], cardIds[2]]) {
+  // 처음 열 때 주소가 접힌 절의 제목을 가리키면 펼쳐진 채 위 막대 아래로 간다
+  for (const id of ['c-rule-1', 'c-rule-0']) {
     page = await open('color', 390, `#${id}`);
     await page.waitForTimeout(400);
     const r = await page.evaluate(id => {
@@ -356,7 +354,7 @@ try {
   }
   // 접힘 기준은 화면이 아니라 본문 폭(600 미만)이다: 왼쪽 탐색이 서랍으로 간 620px 화면(본문 588px)에서 접히고,
   // 왼쪽 탐색이 보이는 1024px 화면(본문 720px)에서는 접지 않는다
-  for (const [width, n, side] of [[620, 3, false], [1024, 0, true]]) {
+  for (const [width, n, side] of [[620, 2, false], [1024, 0, true]]) {
     page = await open('color', width);
     const f = await page.evaluate(() => ({ n: document.querySelectorAll('#view [data-fold]').length, view: document.querySelector('#view').clientWidth, side: getComputedStyle(document.querySelector('.ui-page-shell__nav')).display !== 'none' }));
     assert.equal(f.n, n, `${width}px(본문 ${f.view}px) 접힌 절 수`);

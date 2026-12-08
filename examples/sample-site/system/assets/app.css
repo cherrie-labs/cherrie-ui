@@ -216,7 +216,7 @@
   .app-value { display: grid; white-space: nowrap; }
   .app-comp-links { color: var(--text-3); }
   .ui-table__primary:has(> .ui-copy-text) { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
-  /* 꺾지 않는 칸(ui-table__nowrap)의 이름은 새 토큰 배지까지 한 줄이다 */
+  /* 꺾지 않는 칸(ui-table__nowrap)의 이름은 복사 단추까지 한 줄이다 */
   .ui-table__nowrap > .ui-table__primary:has(> .ui-copy-text) { flex-wrap: nowrap; }
 
   /* 쪽 여백 그림: 화면(가장자리 띠 = page-gutter) · 제목·글 줄 · 표 */
@@ -335,13 +335,6 @@
 
   /* 기초 쪽 카드·패턴 절 끝 */
   .app-foundation-card { display: grid; align-content: start; gap: var(--gap-group); block-size: 100%; text-decoration: none; color: inherit; }
-  .app-new-demo { padding: var(--pad-box-block) var(--pad-box-inline); border-radius: var(--radius-md); background: var(--bg-subtle); overflow-x: auto; }
-  /* check-mark 견본: 상자·원을 control-sm 으로 키워 체크 선·라디오 점(표시 색)을 크게 본다 */
-  .app-check-zoom :is(.ui-check, .ui-radio) { align-items: center; }
-  .app-check-zoom :is(.ui-check__box, .ui-radio__dot) { inline-size: var(--control-sm); block-size: var(--control-sm); margin-block-start: 0; }
-  .app-check-zoom .ui-check__box svg { inline-size: var(--icon-md); block-size: var(--icon-md); }
-  .app-check-zoom .ui-radio__dot::after { inline-size: var(--space-12); block-size: var(--space-12); }
-  .app-photo-demo { inline-size: calc(var(--space-64) * 2); margin-inline: auto; /* 견본 상자 가운데(한쪽 빈 상자) */ }
   .app-pattern-meta { padding-block-start: var(--gap-block); border-block-start: 1px solid var(--border-subtle); }
 
   /* 놀이터(playground.html): 왼쪽 HTML 편집 칸 · 오른쪽 미리보기. 놀이터 폭이 960px 이상이면 두 칸(2 : 3), 그보다 좁으면 편집 칸 위 · 미리보기 아래.

@@ -4655,7 +4655,7 @@ window.Armatura = Armatura;
      single 은 compact 세로 값(ui-table--compact)에 보조 줄 숨김(ui-table--single, 화면에서만 숨기고 600px 미만 쌓기에서는 보인다)을 더한다.
      숨긴 보조 줄 글은 그 칸의 title 로도 옮긴다 */
   const ROW_HEIGHT = { single: ["ui-table--compact", "ui-table--single"], comfortable: ["ui-table--comfortable"] };
-  /* 판 2까지의 탭 속성 data-density 와 값 compact 도 읽는다. 판 3 뒤 지운다.
+  /* 2026-12-07 전의 탭 속성 data-density 와 값 compact 도 읽는다. 지우는 날은 CHANGELOG.md 「복사해 간 제품이 고칠 것」에 적는다.
      옛 속성은 시작할 때 data-rows 로 바꿔 쓰고 지운다. 탭 단추에 data-density 가 남으면 밀도 선택자([data-density])가
      그 단추 하나에 밀도 역할 토큰을 다시 선언한다. 새 속성에 옛 값(data-rows="compact")을 적은 경우도 같은 값으로 읽는다 */
   const LEGACY_ROW_HEIGHT = { compact: "single" };
@@ -7966,7 +7966,7 @@ window.Armatura = Armatura;
   const inst = new WeakMap();
   const kept = new WeakMap(); // 문서에서 빠질 때의 원문·테마·폭·코드 펼침. 다시 붙으면 이어받는다(캔버스 마크업은 그새 부품이 바꿔 놓았을 수 있다)
   const THEMES = [{ v: "light", label: "밝음" }, { v: "dark", label: "어두움" }];
-  /* wide 는 놓인 상자 폭(기본), full 은 놓인 칸 + 비워진 옆 칸 자리(넓게), 390 은 휴대폰 폭이다. 값 wide 는 판 3 앞의 「넓게」와 같은 뜻이라 이름을 그대로 둔다 */
+  /* wide 는 놓인 상자 폭(기본), full 은 놓인 칸 + 비워진 옆 칸 자리(넓게), 390 은 휴대폰 폭이다. 값 wide 는 2026-12-07 전의 「넓게」와 같은 뜻이라 이름을 그대로 둔다 */
   const WIDTHS = [{ v: "wide", label: "기본" }, { v: "full", label: "넓게" }, { v: "390", label: "390" }];
 
   function attr(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]); }

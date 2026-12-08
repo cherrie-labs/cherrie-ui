@@ -25,7 +25,7 @@
 - 속성: `data-min`·`data-max`·`data-step`(기본 1)·`data-page-step`(기본 step×10)·`data-unit`·`data-decimals`·`data-format="plain"`(쉼표 끔). 크기는 `ui-number-input--sm`·`--lg`.
 - 칸은 `role="spinbutton"`, `inputmode="decimal"`이다.
 - **폭은 내용 폭이다(2026-12-06).** 단추 둘 + 숫자 칸(`--_chars`, 기본 `8ch` = 「000,000」) + 단위 글자다. 넓은 칸에서도 늘지 않아 − 단추와 숫자 사이가 비지 않는다. 표 칸은 이 폭을 내용 폭으로 받아 「650,000 원」이 잘리지 않는다. 폭이 정해진 칸(격자 칸)이 이 폭보다 좁으면 숫자 칸만 줄어 상자가 칸 안에 든다(`min-width: 0`, 2026-12-07). 390px 두 열 격자(칸 약 175px)에서 + 단추가 칸 밖으로 잘리던 것을 고쳤다. 기본 크기·단위 「원」이면 약 190px, `--sm`이면 약 164px이다.
-- 자릿수가 다르면 `--_chars`를 바꾼다: 수량(최대 99)은 `style="--_chars: 3ch"`, 억 단위 금액은 `--_chars: 11ch`. 스크립트가 `data-max`의 자릿수(쉼표 포함)로 `--_chars`를 정해 줄 수 있다 — `el.style.setProperty("--_chars", `${Armatura.format.number(max).length}ch`)`. 지금 `number-input.js`는 이 계산을 하지 않으므로 제품이나 다음 판에서 넣는다.
+- 자릿수가 다르면 `--_chars`를 바꾼다: 수량(최대 99)은 `style="--_chars: 3ch"`, 억 단위 금액은 `--_chars: 11ch`. 스크립트가 `data-max`의 자릿수(쉼표 포함)로 `--_chars`를 정해 줄 수 있다 — `el.style.setProperty("--_chars", `${Armatura.format.number(max).length}ch`)`. 지금 `number-input.js`는 이 계산을 하지 않으므로 필요하면 제품 스크립트에서 넣는다.
 - 놓인 칸을 다 채워야 하면 `ui-number-input--block`을 단다. 이때만 가운데 숫자 칸이 늘어난다.
 - 입력 칸 `ui-input--lg`(48px, `control-lg`)도 있어 `ui-btn--lg`와 높이가 맞는다.
 

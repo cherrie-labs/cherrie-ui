@@ -302,13 +302,13 @@
     if (doc) {
       /* 변경 기록: CHANGELOG.md 가운데 이 부품 이름이나 클래스가 나오는 항목 */
       if (doc.changes.length) {
-        const byRelease = [];
+        const byDate = [];
         doc.changes.forEach(e => {
-          let g = byRelease.find(x => x.release === e.release);
-          if (!g) byRelease.push(g = { release: e.release, items: [] });
+          let g = byDate.find(x => x.date === e.date);
+          if (!g) byDate.push(g = { date: e.date, items: [] });
           g.items.push(e);
         });
-        add("s-changes", "변경 기록", byRelease.map(g => `<div class="ui-stack ui-stack--item"><h3 class="ui-heading ui-heading--3">${esc(g.release)}</h3><ul class="ui-list ui-list--divided">${g.items.map(e => `<li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__meta"><span class="ui-tag">${esc(e.section)}</span></span><span class="ui-list__description app-doc-text">${md(e.text)}</span>${e.action ? `<span class="ui-list__description app-doc-text"><strong>${esc(e.actionLabel)}</strong> · ${md(e.action)}</span>` : ""}</span></div></li>`).join("")}</ul></div>`).join(""),
+        add("s-changes", "변경 기록", byDate.map(g => `<div class="ui-stack ui-stack--item"><h3 class="ui-heading ui-heading--3">${esc(g.date)}</h3><ul class="ui-list ui-list--divided">${g.items.map(e => `<li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__meta"><span class="ui-tag">${esc(e.section)}</span></span><span class="ui-list__description app-doc-text">${md(e.text)}</span>${e.action ? `<span class="ui-list__description app-doc-text"><strong>${esc(e.actionLabel)}</strong> · ${md(e.action)}</span>` : ""}</span></div></li>`).join("")}</ul></div>`).join(""),
           `${S.code("CHANGELOG.md")}에서 이 부품 이름이나 클래스가 나오는 항목 ${doc.changes.length}개를 골랐다.`);
       }
 

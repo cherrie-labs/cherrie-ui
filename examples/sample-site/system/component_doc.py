@@ -1310,18 +1310,16 @@ def contrast_rows(color_tokens, pairs, measure):
 
 def changelog_entries():
     text = (ROOT / "CHANGELOG.md").read_text()
-    release, section, head, out = "", "", None, []
+    date, section, head, out = "", "", None, []
     for line in text.split("\n"):
         if line.startswith("## "):
-            # 판 이름은 변경 기록 쪽(guides.py changelog)과 같게 부른다: 「2 — 2026-12-07」 → 「판 2 · 2026-12-07」, 미출시 절은 제목 그대로
-            title = line[3:].strip()
-            m = re.fullmatch(r"(.+?) — (\d{4}-\d{2}-\d{2})", title)
-            release, section, head = (f"판 {m.group(1)} · {m.group(2)}" if m else title), "", None
+            # ## 절 제목은 날짜(2026-12-08)다. 변경 기록 쪽(guides.py changelog)과 같은 이름이다
+            date, section, head = line[3:].strip(), "", None
             continue
         if line.startswith("### "):
             section, head = line[4:].strip(), None
             continue
-        if not release:
+        if not date:
             continue
         if line.startswith("|"):
             cells = [c.strip() for c in line.strip().strip("|").split("|")]
@@ -1330,10 +1328,10 @@ def changelog_entries():
             if head is None:
                 head = cells
                 continue
-            out.append({"release": release, "section": section, "text": cells[0],
+            out.append({"date": date, "section": section, "text": cells[0],
                         "action": cells[1] if len(cells) > 1 else "", "actionLabel": head[1] if len(head) > 1 else ""})
         elif line.startswith("- "):
-            out.append({"release": release, "section": section, "text": line[2:].strip(), "action": "", "actionLabel": ""})
+            out.append({"date": date, "section": section, "text": line[2:].strip(), "action": "", "actionLabel": ""})
         elif line.startswith("  ") and out and line.strip():
             out[-1]["text"] += " " + line.strip()
         elif not line.strip():

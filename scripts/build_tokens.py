@@ -94,7 +94,7 @@ def main():
             lines += ["  " + b for b in block] + ["  }", "}", ""]
     lines.append(":root {")
     for fam, body in doc.items():
-        if fam in ("name", "version", "color", "presets", "type", "shadow", "density") or not isinstance(body, dict):
+        if fam in ("name", "color", "presets", "type", "shadow", "density") or not isinstance(body, dict):
             continue
         lines += [f"  --{t['name']}: {t['value']};" for t in body.get("tokens", [])]
     for key, stack in doc["type"]["families"].items():

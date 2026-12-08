@@ -52,7 +52,7 @@ if (!window.Armatura && !getComputedStyle(document.documentElement).getPropertyV
       only([hit].concat(withs), label);
     });
   }
-  /* ?section=<번호>: 판 2까지의 주소. 절 이름표 가운데 그 번째 절만 남긴다.
+  /* ?section=<번호>: 2026-12-07 전의 주소. 절 이름표 가운데 그 번째 절만 남긴다.
      절 이름표는 <caption> 이 아니고, 앞선 이름표의 절 안에 들지 않은 .pv-cap 이다(절 안의 그림 이름표·줄 안 이름표는 내용이다).
      부모의 바로 아래 이름표가 그것 하나뿐이면 부모 전체, 여럿이면 이름표부터 다음 이름표 앞까지의 형제들이 절이다. */
   const section = params.get("section");

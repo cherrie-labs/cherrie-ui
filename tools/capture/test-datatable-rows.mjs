@@ -1,5 +1,5 @@
 // DataTable 행 높이 탭 시험. 빌드된 components/bundle.js·bundle.css 와 tokens.css 를 쓴다(python3 scripts/build_tokens.py · build_bundle.py 먼저).
-// 판 3의 탭 속성 data-rows(single · default · comfortable)와, 판 3 동안 함께 읽는 판 2의 data-density(compact · default · comfortable)를
+// 탭 속성 data-rows(single · default · comfortable)와, 당분간 함께 읽는 2026-12-07 전의 data-density(compact · default · comfortable)를
 // 같은 쪽에 두고 탭을 눌러 표에 걸리는 변형 클래스를 견준다. 처음 고른 탭(aria-selected)도 읽는지 본다.
 // 옛 속성은 시작할 때 data-rows 로 바뀌고 지워져 밀도 선택자가 탭 단추에 걸리지 않는지(1200px, regular 사이트), 새 속성에 옛 값(compact)을 적어도 같은 값으로 읽는지, 모르는 값이면 경고를 내는지 본다.
 import assert from 'node:assert/strict';
