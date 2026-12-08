@@ -51,7 +51,7 @@
     b.appendChild(Armatura.icon("arrow-left"));
     const s = document.createElement("span"); s.textContent = t ? t.textContent.trim() : "이전";
     b.appendChild(s);
-    b.setAttribute("aria-label", (t ? t.textContent.trim() : "이전") + "(으)로 돌아가기");
+    b.setAttribute("aria-label", Armatura.format.particle(s.textContent, "으로/로") + " 돌아가기");
     b.addEventListener("click", () => close(dlg));
     head.insertBefore(b, head.firstChild);
   }

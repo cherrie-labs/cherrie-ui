@@ -88,7 +88,7 @@
     if (main) out.textContent = "저장했습니다.";
   });
   document.addEventListener("ui-menu:select", e => {
-    document.getElementById("pv-out").textContent = `${e.detail.value} 을(를) 골랐습니다.`;
+    document.getElementById("pv-out").textContent = `${Armatura.format.particle(e.detail.value, "을/를")} 골랐습니다.`;
   });
 </script>
 </body>

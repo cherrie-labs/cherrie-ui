@@ -73,7 +73,8 @@ App.boot((data, view) => {
     const priceText = l.kind === "studio"
       ? `${App.won(unitPrice(l))} <span class="ui-text--muted">/ 1인 ${App.minutes(l.minutes)}</span>`
       : `${App.won(l.price)} <span class="ui-text--muted">/ 1인</span>`;
-    return `<a class="ui-card ui-card--interactive app-result" href="detail.html?${q}">${App.photo(l.photo, l.name)}<div class="ui-card__head"><div><h3 class="ui-card__title">${esc(l.name)}</h3><div class="ui-card__meta">${esc(l.areaInfo.label)} · ${esc(l.cat)} · ${kind}</div></div>${soon ? App.badge("warning", "마감 임박") : ""}</div><div class="ui-card__body ui-stack ui-stack--tight"><p class="ui-text ui-text--strong app-result__price">${priceText}</p>${first
+    /* 「마감 임박」 배지는 가격 줄 끝에 둔다. 제목 줄에 두면 배지가 제목 폭을 뺏어 첫 카드만 네 줄로 꺾인다 */
+    return `<a class="ui-card ui-card--interactive app-result" href="detail.html?${q}">${App.photo(l.photo, l.name)}<div class="ui-card__head"><div><h3 class="ui-card__title app-result__title">${esc(l.name)}</h3><div class="ui-card__meta">${esc(l.areaInfo.label)} · ${esc(l.cat)} · ${kind}</div></div></div><div class="ui-card__body ui-stack ui-stack--tight"><div class="ui-cluster ui-cluster--item"><p class="ui-text ui-text--strong app-result__price">${priceText}</p>${soon ? App.badge("warning", "마감 임박") : ""}</div>${first
       ? `<p class="ui-text ui-text--sm ui-text--muted">가장 빠른 자리 ${App.when(first.date, first.time)} · ${first.left <= 2 ? `${first.left}자리 남음` : `빈자리 ${first.left}`}</p><p class="ui-text ui-text--sm ui-text--subtle">고른 기간에 열린 시간 ${open.length}개</p>`
       : `<p class="ui-text ui-text--sm ui-text--muted">고른 기간에 ${state.people}명이 들어갈 자리가 없습니다</p>`}</div></a>`;
   }
@@ -106,8 +107,9 @@ App.boot((data, view) => {
     open.sort(by[state.sort] || by.soon);
 
     const areaName = state.area ? C.AREAS.filter(a => a.value === state.area)[0].label : "";
+    /* 결과가 0곳이면 정렬을 빼고, 머리는 수만 말한다(빈 상태 제목이 이유를 말한다 — 같은 말을 두 번 하지 않는다) */
     const head =
-      `<div class="ui-cluster ui-cluster--group ui-cluster--between"><h2 class="ui-heading ui-heading--2" id="result-title">${open.length ? `예약할 수 있는 곳 ${open.length}곳` : "예약할 수 있는 곳이 없습니다"}</h2><div class="ui-select-wrap"><select class="ui-select ui-select--sm" id="f-sort" aria-label="정렬">${[["soon", "가장 빠른 자리 순"], ["price", "낮은 가격 순"], ["left", "남은 자리 적은 순"]].map(o => `<option value="${o[0]}"${state.sort === o[0] ? " selected" : ""}>${o[1]}</option>`).join("")}</select><i class="ui-icon" data-icon="caret-down" aria-hidden="true"></i></div></div>`;
+      `<div class="ui-cluster ui-cluster--group ui-cluster--between"><h2 class="ui-heading ui-heading--2" id="result-title">예약할 수 있는 곳 ${open.length}곳</h2>${open.length < 2 ? "" : `<div class="ui-select-wrap"><select class="ui-select ui-select--sm" id="f-sort" aria-label="정렬">${[["soon", "가장 빠른 자리 순"], ["price", "낮은 가격 순"], ["left", "남은 자리 적은 순"]].map(o => `<option value="${o[0]}"${state.sort === o[0] ? " selected" : ""}>${o[1]}</option>`).join("")}</select><i class="ui-icon" data-icon="caret-down" aria-hidden="true"></i></div>`}</div>`;
 
     let body;
     if (!rows.length) {
@@ -125,7 +127,9 @@ App.boot((data, view) => {
     }
     view.innerHTML = `<div class="ui-stack ui-stack--section">${head}${body}</div>`;
     App.keepScenario(view);
-    document.getElementById("f-sort").addEventListener("change", e => { state.sort = e.target.value; update(); });
+    const sortEl = document.getElementById("f-sort");
+    if (sortEl) sortEl.addEventListener("change", e => { state.sort = e.target.value; update(); });
+    summarize();
     const reset = document.getElementById("reset");
     if (reset) reset.addEventListener("click", () => {
       state.area = ""; state.kind = "all"; state.cats = [];
@@ -137,5 +141,17 @@ App.boot((data, view) => {
       document.getElementById("result-title").focus();
     });
   }
+  /* 접힌 조건 단추의 글: 지금 조건 요약 */
+  const toggle = document.getElementById("filters-toggle"), form = document.getElementById("filters");
+  function summarize() {
+    const areaLabel = state.area ? C.AREAS.filter(a => a.value === state.area)[0].label : "모든 지역";
+    const when = state.from ? (state.to && state.to !== state.from ? `${App.day(state.from)}~${App.day(state.to)}` : App.day(state.from)) : "4주 전체";
+    document.getElementById("filters-summary").textContent = `조건 · ${areaLabel} · ${when} · ${state.people}명`;
+  }
+  toggle.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") !== "true";
+    toggle.setAttribute("aria-expanded", String(open));
+    form.toggleAttribute("data-folded", !open);
+  });
   render();
 }, { errorTitle: "수업 목록을 불러오지 못했습니다" });

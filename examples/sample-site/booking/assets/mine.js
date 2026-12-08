@@ -56,7 +56,8 @@ App.boot((data, view) => {
     up.forEach(m => { overlapsOf(m).forEach(b => { if (m.rid < b.rid) pairs.push([m, b]); }); });
     return `<div class="ui-stack ui-stack--group">${pairs.map(p => `<div class="ui-alert ui-alert--warning" role="status"><i class="ui-icon" data-icon="warning"></i><div class="ui-alert__body"><div class="ui-alert__title">${App.day(p[0].date)} 예약 두 건의 시간이 겹칩니다</div><div class="ui-alert__text">「${esc(p[0].item.name)}」 ${App.hours(p[0].slot)}와 「${esc(p[1].item.name)}」 ${App.hours(p[1].slot)}. 한 건의 시간을 바꾸거나 취소해 주세요.</div></div></div>`).join("")}${up.map(m => {
   const d = H.diffDays(data.TODAY, m.date);
-  const badges = `${App.badge("success", "예약 확정") + (overlapsOf(m).length ? App.badge("warning", "시간 겹침") : "")}<span class="ui-text ui-text--sm ui-text--muted">${App.dayWord(m.date, data.TODAY)}</span>`;
+  /* 다가오는 예약은 모두 확정이라 「예약 확정」 배지는 정보가 되지 않는다. 예외(시간 겹침)만 배지로 단다 */
+  const badges = `${overlapsOf(m).length ? App.badge("warning", "시간 겹침") : ""}<span class="ui-text ui-text--sm ui-text--muted">${App.dayWord(m.date, data.TODAY)}</span>`;
   const acts = `<button type="button" class="ui-btn ui-btn--secondary" data-act="change" data-rid="${m.rid}"${m.changed ? " disabled" : ""}>시간 바꾸기</button><button type="button" class="ui-btn ui-btn--text" data-act="cancel" data-rid="${m.rid}">예약 취소</button>${m.changed ? '<span class="ui-text ui-text--sm ui-text--subtle">시간은 한 번만 바꿀 수 있습니다</span>' : ""}`;
   void d;
   return item(m, badges, acts);
@@ -109,15 +110,20 @@ App.boot((data, view) => {
   let active = null;
   function find(rid) { return list.filter(m => m.rid === rid)[0]; }
 
+  /* 시간 바꾸기: 같은 날 열린 시간대가 몇 개뿐이라 자유 입력 시각 칸 대신 시간대를 고르게 한다(틀린 시각을 적을 길을 만들지 않는다).
+     지금 시간대와 인원이 안 들어가는 시간대는 꺼 두고 이유를 적는다 */
   function openChange(m) {
     active = m;
     const l = m.item;
     const day = l.slots.filter(s => s.date === m.date);
     const ok = day.filter(s => s.time !== m.time && s.left >= m.people).map(s => s.time);
-    const first = day.length ? day[0].time : l.times[0], last = day.length ? day[day.length - 1].time : l.times[l.times.length - 1];
     document.getElementById("change-body").innerHTML =
       `<dl class="ui-metadata ui-metadata--horizontal">${App.metaItem("수업", esc(l.name))}${App.metaItem("지금 예약", `${App.span(m.slot)}, ${m.people}명`)}</dl>${ok.length
-  ? `<div class="ui-field ui-time-input" data-ui="time-input" id="ch-time" data-step="30" data-min="${first}" data-max="${last}"><label class="ui-field__label" for="ch-time-in">바꿀 시작 시각</label><input class="ui-input" id="ch-time-in" placeholder="${ok[0]}" aria-describedby="ch-help"><div class="ui-field__help" id="ch-help">${App.day(m.date)}에 ${m.people}명이 들어갈 시각: ${ok.join(", ")}. 날짜는 바꿀 수 없습니다.</div></div>`
+  ? `<fieldset class="ui-choice-group" id="ch-time" aria-describedby="ch-help"><legend>${App.day(m.date)}의 다른 시간대</legend>${day.map(s => {
+      const now = s.time === m.time, full = s.left < m.people;
+      const why = now ? " (지금 예약)" : full ? ` (남은 자리 ${s.left}개)` : "";
+      return `<label class="ui-radio"><input type="radio" name="ch-time" value="${s.time}"${now || full ? " disabled" : ""}><span class="ui-radio__dot"></span><span>${App.hours(s)}${why}</span></label>`; /* 날짜는 묶음 제목이 한 번 말한다 */
+    }).join("")}<div class="ui-field__help" id="ch-help">날짜는 바꿀 수 없습니다.</div></fieldset>`
   : App.emptyState({ compact: true, icon: "calendar-blank", title: "이날은 바꿀 시간대가 없습니다", text: "다른 시간대가 모두 찼습니다. 취소하고 다른 날로 다시 예약해 주세요." })}`;
     Armatura.dialog.open("dlg-change");
     Armatura.init(document.getElementById("change-body"));
@@ -125,28 +131,26 @@ App.boot((data, view) => {
     return ok;
   }
   function changeError(msg) {
-    const input = document.getElementById("ch-time-in");
+    const group = document.getElementById("ch-time");
     let err = document.getElementById("ch-err");
-    if (!msg) { if (err) err.remove(); input.removeAttribute("aria-invalid"); input.setAttribute("aria-describedby", "ch-help"); return; }
+    if (!msg) { if (err) err.remove(); group.setAttribute("aria-describedby", "ch-help"); return; }
     if (!err) {
       err = document.createElement("div"); err.className = "ui-field__error"; err.id = "ch-err";
-      document.getElementById("ch-time").appendChild(err);
+      group.appendChild(err);
     }
     err.innerHTML = `<i class="ui-icon" data-icon="warning-circle" aria-hidden="true"></i><span>${esc(msg)}</span>`;
-    input.setAttribute("aria-invalid", "true"); input.setAttribute("aria-describedby", "ch-err ch-help");
-    Armatura.motion.replay(input, "ui-shake");
-    input.focus();
+    group.setAttribute("aria-describedby", "ch-err ch-help");
+    Armatura.motion.replay(group, "ui-shake");
+    const first = group.querySelector("input:not(:disabled)");
+    if (first) first.focus();
   }
   document.getElementById("f-change").addEventListener("submit", e => {
     e.preventDefault();
     const m = active, l = m.item;
-    const v = Armatura.timeInput.get("ch-time").getValue ? Armatura.timeInput.get("ch-time").getValue() : document.querySelector('#ch-time input[type=hidden]').value;
-    if (!v) return changeError("바꿀 시각을 입력해 주세요.");
-    if (v === m.time) return changeError("지금 예약과 같은 시각입니다. 다른 시각을 골라 주세요.");
+    const picked = document.querySelector('#ch-time input[name="ch-time"]:checked');
+    if (!picked) return changeError("옮길 시간대를 하나 골라 주세요.");
+    const v = picked.value;
     const slot = l.slots.filter(s => s.date === m.date && s.time === v)[0];
-    const ok = l.slots.filter(s => s.date === m.date && s.time !== m.time && s.left >= m.people).map(s => s.time);
-    if (!slot) return changeError(`${v}에 시작하는 시간대가 없습니다. ${ok.join(", ")} 가운데 골라 주세요.`);
-    if (slot.left < m.people) return changeError(`${v} 시간대는 남은 자리가 ${slot.left}개라 ${m.people}명은 옮길 수 없습니다.`);
     changeError("");
     m.time = v; m.slot = slot; m.changed = true;
     Armatura.dialog.close("dlg-change");
@@ -210,11 +214,12 @@ App.boot((data, view) => {
   const act = P.get("act"), target = find(P.get("rid") || "");
   if (act === "change" && target) {
     openChange(target);
+    /* &time= 이 열린 시간대면 그것을 고른 채 열고, 아니면(예: 16:30) 아무것도 고르지 않고 제출한 오류 모습을 연다 */
     if (P.get("time")) {
-      Armatura.timeInput.get("ch-time").setValue ? Armatura.timeInput.get("ch-time").setValue(P.get("time")) : (document.getElementById("ch-time-in").value = P.get("time"));
-      document.getElementById("f-change").requestSubmit();
+      const r = document.querySelector(`#ch-time input[value="${P.get("time")}"]:not(:disabled)`);
+      if (r) r.checked = true; else document.getElementById("f-change").requestSubmit();
     }
   }
   if (act === "cancel" && target) openCancel(target);
   if (act === "review") { const w = of("past")[0]; if (w) openReview(w); }
-}, { errorTitle: "내 예약을 불러오지 못했습니다" });
+}, { errorTitle: "예약 목록을 불러오지 못했습니다", errorHeader: '<div class="ui-heading-group"><h1 class="ui-heading ui-heading--1">내 예약</h1></div>' });

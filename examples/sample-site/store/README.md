@@ -2,7 +2,7 @@
 
 샘플 모음(`../README.md`)의 하나다. 관리 화면 `commerce/`와 같은 가상의 도자기 공방 「소담 공방」의 고객용 온라인 상점이다. 휴대폰부터 짜는 고객 화면에서 상품 격자, 옵션 고르기, 장바구니, 단계형 주문이 맞물리는지 본다.
 
-상품 14개의 이름·옵션·가격·재고·배송비·출고 마감은 `../commerce/assets/data/catalog.js`를 그대로 불러온다(그 파일은 고치지 않는다). 그래서 관리 화면에서 품절인 국그릇과 분청 접시 30cm는 여기서도 품절이고, 판매 중지한 소금단지(P14)는 목록에 없다. 상점·상품·주문은 모두 예시 데이터이고 실제로 결제되지 않는다. 기준 시각은 2026-12-04(금) 14:00 KST로 고정했다.
+상품 14개의 이름·옵션·가격·재고·배송비·출고 마감은 `../commerce/assets/data/catalog.js`를 그대로 불러온다(그 파일은 고치지 않는다). 그래서 관리 화면에서 품절인 국그릇과 분청 접시 30cm는 여기서도 품절이고, 판매 중지한 소금단지(P14)는 목록에 없다. 향꽂이(P13)는 맞는 사진이 없어 상점에서 팔지 않는다(`store-data.js`의 `NO_PHOTO`). 그래서 목록은 12개이고 분류는 식기 5 · 잔과 다기 5 · 화병과 소품 2(달항아리 화병·수저받침)다. 상점·상품·주문은 모두 예시 데이터이고 실제로 결제되지 않는다. 기준 시각은 2026-12-04(금) 14:00 KST로 고정했다.
 
 ## 여는 법
 
@@ -14,7 +14,7 @@
 
 | 파일 | 화면 | 쓰는 컴포넌트 |
 | --- | --- | --- |
-| `index.html` | 상품 목록. 분류는 상단 메뉴(767px 이하는 막대 아래 분류 줄)가 맡는다. 도구 줄 한 줄(왼쪽 「상품 13개」, 오른쪽 「가격」 팝오버·「품절 빼기」·정렬, 모두 32px), 상품 카드 격자(1200px 이상 4열, 768px 이상 3열, 그 아래 2열, 열 사이 16px·줄 사이 32px, 600px 미만 12·24px), 사진 위 배지 하나(품절·일부 품절만 상태색 점), 결과 없음 | TopNav, Container, Heading, FilterBar, Popover, Slider(가격 상한), Checkbox, Select, Card(`ui-card--product`), AspectRatio, Badge, EmptyState, Skeleton |
+| `index.html` | 상품 목록. 분류는 상단 메뉴(767px 이하는 막대 아래 분류 줄)가 맡는다. 도구 줄 한 줄(왼쪽 「상품 12개」, 오른쪽 「가격」 팝오버·「품절 빼기」·정렬, 모두 32px), 상품 카드 격자(1200px 이상 4열, 768px 이상 3열, 그 아래 2열, 열 사이 16px·줄 사이 32px, 600px 미만 12·24px), 사진 위 배지 하나(품절·일부 품절만 상태색 점), 결과 없음 | TopNav, Container, Heading, FilterBar, Popover, Slider(가격 상한), Checkbox, Select, Card(`ui-card--product`), AspectRatio, Badge, EmptyState, Skeleton |
 | `product.html?id=P02` | 상품 상세. 사진 세 장과 작은 사진 고르기(고른 사진은 2px 잉크 테두리. 600px 미만에서는 첫 사진이 모서리 없이 화면 끝까지 차고, 작은 사진 줄 대신 사진 아래 점 단추 셋이 놓인다. 점은 8px, 누를 영역은 44×44), 이름(heading-1)과 「32,000원부터」 대표 가격, 옵션 요약 줄(「크기 18·24·30cm · 30cm 품절」, 767px 이하에서 누르면 옵션 시트가 열린다), 옵션(세로 한 열 56px 행 목록 「18cm · 32,000원 · 바로 출고」, 품절 행은 흐린 글자로 꺼짐), 각인 글자(P09, 12자, 글자 수와 오류), 포장(긴 이름), 수량, 합계, 장바구니 담기와 바로 주문(ActionBar. 768px 미만에서는 화면 바닥에 붙고, 두 단추가 옵션·수량을 고르는 아래 시트를 연다), 배송 안내·상품 정보·쓰는 법과 관리·교환과 반품을 네 항목으로 둔 아코디언 하나 | Breadcrumb, AspectRatio, ActionBar, BottomSheet(휴대폰 폭에서 옵션·수량), SelectableCard, TextField(글자 수·오류·흔들림), Radio, NumberInput, Button, Alert, MetadataList, Accordion, Toast(동작 단추) |
 | `cart.html` | 장바구니. 수량 바꾸기, 빼기와 되돌리기, 품절된 줄 경고와 한 번에 빼기, 무료 배송까지 남은 금액, 빈 장바구니 | Heading, Badge, Alert, NumberInput(작게), Button, Progress(필드), Toast(되돌리기), EmptyState |
 | `checkout.html` | 단계형 주문. 배송지 폼 검사(오류 요약), 결제 수단과 무통장입금 기한, 쿠폰(없는 번호·끝난 쿠폰·최소 금액), 확인과 동의, 결제 거절, 주문 완료 | Stepper, FormLayout(오류 요약), TextField, Select, SelectableCard, Alert, Badge, Checkbox, MetadataList(복사 단추), List, Spinner |
@@ -47,12 +47,12 @@
 | 값 | 뜻 |
 | --- | --- |
 | `?cart=demo` | 예시 장바구니 다섯 줄로 바꾼다. 채운 뒤 주소에서 이 값을 지워, 새로 고쳐도 다시 덮지 않는다 |
-| `?cart=small` | 수저받침·향꽂이 두 줄(28,000원). 무료 배송까지 22,000원 |
+| `?cart=small` | 수저받침·술잔 두 줄(38,100원, 술잔은 겨울 할인 15%). 무료 배송까지 11,900원 |
 | `?scenario=late` | 같은 날 17:30. 출고 마감이 지나 12월 7일(월) 출고를 안내한다 |
 | `?scenario=empty` | 파는 상품이 없고 장바구니도 비어 있다 |
 | `?scenario=error` | 첫 불러오기가 실패한다. 「다시 시도」를 누르면 불러온다 |
 | `index.html?cat=deco&price=20000&avail=1&sort=low` | 거르기 상태. 화면에서 바꾸면 주소에도 남는다. `price`는 가격 상한(원, 10,000 단위, 맨 끝 190,000이면 거르지 않아 주소에서 빠진다). `cat=deco&price=10000`은 결과 0개 |
-| `product.html?id=P14` | 판매 중지 상품. `id=X99`는 없는 상품 |
+| `product.html?id=P14` | 판매 중지 상품(`id=P13` 향꽂이도 같다). `id=X99`는 없는 상품 |
 | `checkout.html?step=1\|2\|3` | 그 단계를 연다. 배송지가 덜 채워졌으면 1단계로 돌아간다 |
 | `checkout.html?fill=jeju\|seoul\|ulleung` | faker 예시 주문자로 배송지를 채운다 |
 | `checkout.html?pay=card\|easy\|deposit&coupon=WINTER10` | 결제 수단과 쿠폰을 미리 고른다 |

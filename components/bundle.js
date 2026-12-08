@@ -439,7 +439,7 @@ window.Armatura = Armatura;
 })();
 
 /* ── 02-format.js ── */
-/* Armatura.format — 날짜·숫자·크기·시간 길이를 한 곳에서 같은 꼴로 만든다.
+/* Armatura.format — 날짜·숫자·크기·시간 길이와 한국어 조사를 한 곳에서 같은 꼴로 만든다.
    Intl 만 쓴다. 기본 로캘 ko-KR, 시간대는 실행 환경. 잘못된 값은 「—」. */
 (() => {
   const DASH = "—";
@@ -624,9 +624,26 @@ window.Armatura = Armatura;
     return sign + new Intl.NumberFormat(korean ? "ko-KR" : "en-US").format(Math.round(a));
   }
 
+  /* 조사: 낱말 끝 받침에 맞춰 「은/는」「이/가」「을/를」「과/와」「으로/로」 가운데 하나를 붙인다.
+     particle("국그릇", "은/는") → "국그릇은". 받침 있는 쪽을 앞에 쓴다. 「으로/로」는 ㄹ 받침도 「로」다.
+     한글로 끝나지 않으면(영문·숫자·기호) 받침을 알 수 없어 「은(는)」처럼 둘을 적는 대신 받침 없는 쪽을 쓴다.
+     화면에 「은(는)」을 그대로 내면 템플릿 문자열을 보인 티가 난다.
+     josa(word, pair) 는 조사만 돌려준다 — 낱말과 조사 사이에 따옴표가 낄 때 쓴다: `「${t}」${josa(t, "은/는")}` */
+  function josa(word, pair) {
+    const w = String(word == null ? "" : word), p = String(pair).split("/");
+    const code = w.charCodeAt(w.length - 1) - 0xac00;
+    if (!(code >= 0 && code < 11172)) return p[1];
+    const jong = code % 28;
+    const useFirst = p[0] === "으로" ? jong !== 0 && jong !== 8 : jong !== 0;
+    return useFirst ? p[0] : p[1];
+  }
+  function particle(word, pair) {
+    return String(word == null ? "" : word) + josa(word, pair);
+  }
+
   Armatura.format = {
     date, relative, day, number, percent,
-    currency, bytes, duration, compact, setLocale
+    currency, bytes, duration, compact, particle, josa, setLocale
   };
 })();
 
@@ -7659,7 +7676,7 @@ window.Armatura = Armatura;
       return `참여자 ${m.parts.length}명이 주고받는 메시지 ${msgs.length}개를 위에서 아래로 시간 순서대로 그린 그림.`;
     }
     const name = id => { const n = m.byId[id]; return n.shape === "start" ? "시작" : (n.shape === "end" ? "끝" : oneLine(n.lines)); };
-    const pairs = m.edges.slice(0, 6).map(e => `${name(e.from)}에서 ${name(e.to)}(으)로`);
+    const pairs = m.edges.slice(0, 6).map(e => `${name(e.from)}에서 ${Armatura.format.particle(name(e.to), "으로/로")}`);
     return `노드 ${m.nodes.length}개와 연결 ${m.edges.length}개. ${pairs.join(", ")}${m.edges.length > 6 ? " 등으로 이어진다." : " 이어진다."}`;
   }
 
@@ -7874,7 +7891,7 @@ window.Armatura = Armatura;
     b.appendChild(Armatura.icon("arrow-left"));
     const s = document.createElement("span"); s.textContent = t ? t.textContent.trim() : "이전";
     b.appendChild(s);
-    b.setAttribute("aria-label", (t ? t.textContent.trim() : "이전") + "(으)로 돌아가기");
+    b.setAttribute("aria-label", Armatura.format.particle(s.textContent, "으로/로") + " 돌아가기");
     b.addEventListener("click", () => close(dlg));
     head.insertBefore(b, head.firstChild);
   }
@@ -11790,8 +11807,8 @@ window.Armatura = Armatura;
 
     function validate(text) {
       if (customValidator) { const c = customValidator(text); if (c) return String(c); }
-      if (kind === "email" && !EMAIL.test(text)) return invalidText || `“${text}”은(는) 이메일 주소 형식이 아닙니다. name@example.com 처럼 입력해 주세요.`;
-      if (pattern && !pattern.test(text)) return invalidText || `“${text}”은(는) 형식이 맞지 않습니다. 다시 확인해 주세요.`;
+      if (kind === "email" && !EMAIL.test(text)) return invalidText || `“${text}”${Armatura.format.josa(text, "은/는")} 이메일 주소 형식이 아닙니다. name@example.com 처럼 입력해 주세요.`;
+      if (pattern && !pattern.test(text)) return invalidText || `“${text}”${Armatura.format.josa(text, "은/는")} 형식이 맞지 않습니다. 다시 확인해 주세요.`;
       return "";
     }
 
@@ -11859,7 +11876,7 @@ window.Armatura = Armatura;
       parts.forEach(raw => {
         const text = normalize(raw);
         if (!text) return;
-        if (tags.some(t => t.text.toLowerCase() === text.toLowerCase())) { skipped = `“${text}”은(는) 이미 추가했습니다.`; return; }
+        if (tags.some(t => t.text.toLowerCase() === text.toLowerCase())) { skipped = `“${text}”${Armatura.format.josa(text, "은/는")} 이미 추가했습니다.`; return; }
         if (max && tags.length >= max) { skipped = `최대 ${max}개까지 추가할 수 있습니다.`; return; }
         tags.push({ text, error: fromList ? "" : validate(text) });
         added++;

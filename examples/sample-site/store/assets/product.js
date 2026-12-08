@@ -8,7 +8,7 @@ App.boot((data, view) => {
   if (!p || p.hidden) {
     document.title = "판매하지 않는 상품 — 소담 공방";
     view.innerHTML = App.emptyState({ icon: "archive", title: p ? "지금은 판매하지 않는 상품입니다" : "상품을 찾지 못했습니다",
-      text: p ? `${p.name}은(는) 판매를 멈췄습니다. 다른 상품을 둘러봐 주세요.` : `주소의 상품 번호(${id})가 맞는지 확인해 주세요.`,
+      text: p ? `${Armatura.format.particle(p.name, "은/는")} 판매를 멈췄습니다. 다른 상품을 둘러봐 주세요.` : `주소의 상품 번호(${id})가 맞는지 확인해 주세요.`,
       action: '<a class="ui-btn ui-btn--primary" href="index.html">전체 상품 보기</a>' });
     return;
   }
@@ -49,7 +49,10 @@ App.boot((data, view) => {
   const cm = labels.every(l => /cm$/.test(l));
   const outs = p.options.filter(o => o.stock === 0).map(o => o.label);
   const optText = cm ? `크기 ${labels.map(l => l.replace(/cm$/, "")).join("·")}cm` : `옵션 ${labels.join("·")}`;
-  const summary = showOptions && !soldOut ? `<button type="button" class="app-opt-summary" data-open-sheet aria-haspopup="dialog" aria-controls="buy-sheet"><span class="app-opt-summary__text">${esc(optText)}${outs.length ? ` · <span class="app-opt-summary__out">${esc(outs.join("·"))} 품절</span>` : ""}</span><i class="ui-icon" data-icon="caret-right" aria-hidden="true"></i></button>` : "";
+  /* 각인 상품도 「새길 글자」 칸이 시트로 옮겨 가므로 요약 줄을 둔다. 없으면 휴대폰에서 각인을 적을 곳이 쪽에 보이지 않는다 */
+  const optPart = showOptions ? `${esc(optText)}${outs.length ? ` · <span class="app-opt-summary__out">${esc(outs.join("·"))} 품절</span>` : ""}` : "";
+  const engravePart = p.engrave ? `${optPart ? " · " : ""}새길 글자 <span class="app-opt-summary__out" id="engrave-sum">아직 없음</span>` : "";
+  const summary = (showOptions || p.engrave) && !soldOut ? `<button type="button" class="app-opt-summary" data-open-sheet aria-haspopup="dialog" aria-controls="buy-sheet"><span class="app-opt-summary__text">${optPart}${engravePart}</span><i class="ui-icon" data-icon="caret-right" aria-hidden="true"></i></button>` : "";
 
   view.innerHTML = `<div class="ui-stack ui-stack--block"><nav class="ui-breadcrumb" aria-label="경로"><ol class="ui-breadcrumb__list"><li class="ui-breadcrumb__item"><a class="ui-breadcrumb__link" href="index.html">전체 상품</a><span class="ui-breadcrumb__sep" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span></li>${cat ? `<li class="ui-breadcrumb__item"><a class="ui-breadcrumb__link" href="index.html?cat=${cat.key}">${esc(cat.label)}</a><span class="ui-breadcrumb__sep" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span></li>` : ""}<li class="ui-breadcrumb__item"><span class="ui-breadcrumb__current" aria-current="page">${esc(p.name)}</span></li></ol></nav><div class="ui-grid ui-grid--12 ui-grid--gap-section ui-grid--top"><section class="ui-grid__span-7 app-gallery" aria-label="상품 사진"><div id="main-photo">${App.photo(p)}</div><div class="app-thumbs" role="group" aria-label="사진 고르기">${VIEWS.map((v, i) => `<button type="button" class="app-thumb" data-view="${v.key}" aria-pressed="${i === 0}" aria-label="사진 ${i + 1}: ${v.label}">${App.photo(p, { decorative: true, small: true, cls: `app-view-${v.key}` })}</button>`).join("")}</div></section><div class="ui-grid__span-5 app-buy"><div class="ui-stack ui-stack--group">${App.stateBadge(p.state) || p.saleRate ? `<div class="app-product__badges">${App.stateBadge(p.state)}${p.saleRate ? `<span class="ui-badge ui-badge--accent">겨울 할인 ${F.percent(p.saleRate)}</span>` : ""}</div>` : ""}<h1 class="ui-heading ui-heading--1" data-audit-skip="상표와 쪽 제목: 상품 쪽은 사진 열이 왼쪽에 먼저 서고 상품 이름은 오른쪽 구매 열의 머리다">${esc(p.name)}</h1><p class="app-price app-price-lead" id="price">${leadPrice}</p><p class="ui-text ui-text--lg ui-text--muted">${esc(p.desc)}</p>${summary}</div><form class="ui-stack ui-stack--block" id="buy" novalidate><div class="ui-stack ui-stack--block" id="buy-fields">${optionsHtml}${engraveHtml}${wrapHtml}${soldOut ? "" : `<div class="ui-field"><label class="ui-field__label" for="qty">수량</label><div class="ui-number-input" data-ui="number-input" data-min="1" data-max="${maxQty(pick)}" data-step="1" data-unit="개" id="qty-box"><input class="ui-number-input__input" id="qty" type="text" value="1" aria-describedby="qty-help"></div><div class="ui-field__help" id="qty-help"></div></div>`}<div class="app-total-line"><span class="ui-text ui-text--muted">합계</span><span class="app-price app-price-lead" id="sum" aria-live="polite"></span></div></div>${soldOut
           ? '<div class="ui-alert ui-alert--warning" role="status"><i class="ui-icon" data-icon="warning"></i><div class="ui-alert__body"><div class="ui-alert__title">모든 옵션이 품절입니다</div><div class="ui-alert__text">다시 굽는 날을 정하면 이 쪽에 적습니다.</div></div></div>' +
@@ -133,6 +136,8 @@ App.boot((data, view) => {
   }
   if (engrave) engrave.addEventListener("input", () => {
     document.getElementById("engrave-count").textContent = `${engrave.value.length} / ${p.engrave}`;
+    const es = document.getElementById("engrave-sum");
+    if (es) es.textContent = engrave.value.trim() ? `「${engrave.value.trim()}」` : "아직 없음";
     if (engrave.getAttribute("aria-invalid")) checkEngrave();
   });
 

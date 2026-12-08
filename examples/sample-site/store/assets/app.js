@@ -175,7 +175,9 @@
   }
 
   /* 화면을 띄우는 순서: 뼈대(불러오는 중) → 데이터 → render. 실패하면 오류 상자와 다시 시도 단추. */
-  function boot(render) {
+  /* opts.errorHeader: 불러오기에 실패해도 둘 쪽 머리(HTML). 상태 화면 규칙 — 쪽 제목은 정상 화면과 같게, 오류는 내용 자리에만 */
+  function boot(render, opts) {
+    opts = opts || {};
     function ready(fn) {
       if (window.Armatura && document.readyState !== "loading") fn(); else window.addEventListener("DOMContentLoaded", fn);
     }
@@ -194,9 +196,10 @@
           updateCount();
         }, err => {
           slot.removeAttribute("aria-busy");
-          slot.innerHTML = emptyState({ tone: "danger", icon: "warning-circle", title: "상품을 불러오지 못했습니다",
+          const box = emptyState({ tone: "danger", icon: "warning-circle", title: "상품을 불러오지 못했습니다",
             text: `${err.message} 장바구니에 담은 상품은 그대로 있습니다. 잠시 뒤 다시 시도해 주세요.`,
             action: '<button type="button" class="ui-btn ui-btn--secondary" data-retry><i class="ui-icon" data-icon="arrow-clockwise"></i>다시 시도</button>' });
+          slot.innerHTML = opts.errorHeader ? `<div class="ui-stack ui-stack--section">${opts.errorHeader}${box}</div>` : box;
           slot.querySelector("[data-retry]").addEventListener("click", attempt);
         });
       }

@@ -143,7 +143,7 @@
     const sc = SCENARIOS[name] || SCENARIOS["default"];
     return new Promise((resolve, reject) => {
       setTimeout(() => {
-        if (sc.fail) reject(new Error("예약 서버가 응답하지 않습니다(오류\u00a0503)."));
+        if (sc.fail) reject(new Error("예약 서버가 응답하지 않습니다\u2060(오류\u00a0503)."));
         else resolve(build(SCENARIOS[name] ? name : "default"));
       }, 350);
     });

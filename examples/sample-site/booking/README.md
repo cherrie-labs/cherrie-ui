@@ -13,10 +13,10 @@
 
 | 파일 | 화면 | 쓰는 컴포넌트 |
 | --- | --- | --- |
-| `index.html` | 찾기. 지역·날짜·인원·종류·분류로 거르고 정렬한다. 조건은 주소에 남는다. 고른 기간에 빈자리가 없는 곳은 「모두 찬 곳」으로 따로 모은다 | TopNav, MobileNav(전체 화면 메뉴), Heading, Combobox(묶음·꺼진 항목), DateRangeInput, NumberInput, ToggleGroup(하나·여럿), Select, Grid, Card(눌리는 카드), AspectRatio, Badge, Section, EmptyState, Skeleton, Toast |
-| `detail.html?id=R01` | 수업 상세. 사진, 장소·시간·정원, 진행자, 환불 규정. 오른쪽 예약 칸에서 달력으로 날을 고르고(쉬는 날·모두 찬 날은 꺼짐) 시간대를 고르고 인원을 정하면 금액이 계산된다 | Breadcrumb, AspectRatio, Tag, MetadataList, Section, Avatar(사진·글자), Accordion, Calendar(`isDisabled`), SelectableCard(라디오, 꺼짐), NumberInput(두 명 단위 포함), Alert, Button |
-| `reserve.html` | 예약 단계: 시간 확인 → 예약자 정보 → 결제 → 완료. 결제 단계에 들어가면 자리를 10분 동안 잡아 두고 남은 시간을 센다. 시간이 끝나면 1단계로 돌려보내며 안내를 띄운다. 결제 중에는 단추와 안내에 스피너가 돈다. 완료 화면에서 예약 번호를 복사하고 `.ics` 일정 파일을 받는다 | Stepper, MetadataList(복사 단추), Alert, FormLayout, TextField, FieldValidate(`data-error-missing`·`data-error-invalid`), Checkbox, Radio, Timer(작은 크기, 자리 잡아 두기 10분), Spinner, Button(`aria-busy`), Toast |
-| `mine.html` | 내 예약. 다가오는·지난·취소한 예약을 탭으로 나눈다. 시간 바꾸기(같은 날 다른 시각, 한 번만), 취소 확인(환불 금액 계산), 후기 쓰기가 대화상자다 | Tabs(개수 배지), Card, Badge, Alert, Dialog(휴대폰 시트), TimeInput, MetadataList, List, Section, EmptyState, Toast |
+| `index.html` | 찾기. 지역·날짜·인원·종류·분류로 거르고 정렬한다. 조건은 주소에 남는다. 고른 기간에 빈자리가 없는 곳은 「모두 찬 곳」으로 따로 모은다. 휴대폰에서는 조건 칸을 요약 단추 하나로 접고, 결과를 왼쪽 사진·오른쪽 글의 가로 카드로 놓는다 | TopNav, MobileNav(전체 화면 메뉴), Heading, Combobox(묶음·꺼진 항목), DateRangeInput, NumberInput, ToggleGroup(하나·여럿), Select, Grid, Card(눌리는 카드), AspectRatio, Badge, Section, EmptyState, Skeleton, Toast |
+| `detail.html?id=R01` | 수업 상세. 사진, 장소·시간·정원, 진행자, 환불 규정. 오른쪽 예약 칸(휴대폰에서는 제목 바로 아래)에서 달력으로 날을 고르고(쉬는 날·모두 찬 날은 꺼짐) 시간대를 고르고 인원을 정하면 금액이 계산된다. 모든 시간이 찬 수업은 예약 칸에 빈자리 알림 단추만 둔다 | Breadcrumb, AspectRatio, Tag, MetadataList, Section, Avatar(사진·글자), Accordion, Calendar(`isDisabled`), SelectableCard(라디오, 꺼짐), NumberInput(두 명 단위 포함), Alert, Button |
+| `reserve.html` | 예약 단계: 시간 확인 → 예약자 정보 → 결제 → 완료. 결제 단계에 들어가면 자리를 10분 동안 잡아 두고 알림 상자 안에서 남은 시간을 센다. 세 단계의 행동 줄은 「이전」 왼쪽·주 단추 오른쪽으로 같고, 휴대폰에서는 예약 내용 요약이 단계 본문 위에 온다. 시간이 끝나면 1단계로 돌려보내며 안내를 띄운다. 결제 중에는 단추와 안내에 스피너가 돈다. 완료 화면에서 예약 번호를 복사하고 `.ics` 일정 파일을 받는다 | Stepper, MetadataList(복사 단추), Alert, FormLayout, TextField, FieldValidate(`data-error-missing`·`data-error-invalid`), Checkbox, Radio, Timer(작은 크기, 자리 잡아 두기 10분), Spinner, Button(`aria-busy`), Toast |
+| `mine.html` | 내 예약. 다가오는·지난·취소한 예약을 탭으로 나눈다. 시간 바꾸기(같은 날 열린 시간대 가운데 고르기, 한 번만), 취소 확인(환불 금액 계산), 후기 쓰기가 대화상자다 | Tabs(개수 배지), Card, Badge, Alert, Dialog(휴대폰 시트), Radio, MetadataList, List, Section, EmptyState, Toast |
 
 ## 데이터
 
@@ -60,7 +60,7 @@ faker는 진행자 이름과 숫자 흩뿌리기에만 쓴다. 수업 이름·�
 | `reserve.html?…&expired=1` | 시간이 끝나 1단계로 돌아온 모습을 바로 연다 |
 | `reserve.html?…&done=1` | 완료 화면 |
 | `mine.html?tab=past` · `tab=cancelled` | 그 탭을 연다 |
-| `mine.html?act=change&rid=JR-48213&time=16:30` | 시간 바꾸기를 열고 없는 시각으로 제출한다 |
+| `mine.html?act=change&rid=JR-48213&time=16:30` | 시간 바꾸기를 열고 시간대를 고르지 않은 채 제출한다(16:30 은 열린 시간대가 아니다) |
 | `mine.html?act=cancel&rid=JR-48452` | 취소 확인(50% 환불)을 연다 |
 | `mine.html?act=review` | 가장 최근 지난 예약의 후기 쓰기를 연다 |
 

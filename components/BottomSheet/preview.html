@@ -82,7 +82,7 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
 <script>
 /* 미리보기 결과 칸: 고른 곳을 적고 시트를 닫는다 */
 document.querySelectorAll("#share-list .ui-list__row").forEach(b => b.addEventListener("click", () => {
-  document.getElementById("pv-out").textContent = `${b.querySelector(".ui-list__title").textContent}(으)로 공유했습니다.`;
+  document.getElementById("pv-out").textContent = `${Armatura.format.particle(b.querySelector(".ui-list__title").textContent, "으로/로")} 공유했습니다.`;
   Armatura.bottomSheet.close("share");
 }));
 </script>

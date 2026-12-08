@@ -55,6 +55,11 @@
       "name": "community-profile-long",
       "path": "profile.html?u=u19&act=report",
       "note": "긴 별명 프로필과 신고 대화상자(제목이 넘친다)"
+    },
+    {
+      "name": "community-profile-block",
+      "path": "profile.html?u=u02&act=block",
+      "note": "보통 길이 별명의 차단 대화상자(제목이 한 줄에 들어간다)"
     }
   ]
 }

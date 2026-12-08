@@ -11,7 +11,7 @@
     { "name": "booking-reserve-invalid", "path": "reserve.html?id=R05&date=2026-12-06&time=16:00&people=1&step=2&invalid=1", "note": "예약자 정보: 빈 칸·틀린 꼴 오류 문구가 다름" },
     { "name": "booking-mine", "path": "mine.html", "note": "다가오는 예약 4건, 시간 겹침, 자정 넘김" },
     { "name": "booking-mine-cancel", "path": "mine.html?act=cancel&rid=JR-48452", "note": "취소 확인: 50% 환불 계산" },
-    { "name": "booking-mine-change-invalid", "path": "mine.html?act=change&rid=JR-48213&time=16:30", "note": "시간 바꾸기: 없는 시각 오류" },
+    { "name": "booking-mine-change-invalid", "path": "mine.html?act=change&rid=JR-48213&time=16:30", "note": "시간 바꾸기: 시간대를 고르지 않고 제출한 오류" },
     { "name": "booking-mine-error", "path": "mine.html?scenario=error", "note": "불러오기 실패, 다시 시도" }
   ]
 }

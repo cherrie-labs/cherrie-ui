@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright-core';
+import { launchBrowser } from './browser.mjs';
 import { auditPage, PAGE_WARNINGS } from './audit.mjs';
 import { loadLayoutTokens } from './layout-tokens.mjs';
 
@@ -16,7 +16,7 @@ const { spacing } = await loadLayoutTokens(root);
 const NAMES = ['제목 되풀이', '바닥글 위치', '그림 틀 빈칸'];
 for (const n of NAMES) assert(PAGE_WARNINGS.includes(n), `${n} 이 PAGE_WARNINGS 에 없다`);
 
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const browser = await launchBrowser();
 const page = await browser.newPage();
 async function run(body, { width = 1200, css = '' } = {}) {
   await page.setViewportSize({ width, height: 900 });
