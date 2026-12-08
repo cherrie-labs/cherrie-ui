@@ -197,13 +197,14 @@ try {
   checks++;
   await page.done();
 
-  // 템플릿 상세 절: 모든 견본에서 「바꿔 쓸 때 지킬 것」이 「하지 말 것」과 붙어 있고(하지 말 것이 있으면), 더 읽기로 밀리지 않는다.
+  // 템플릿 상세 절: 모든 견본에서 「바꿔 쓸 때 지킬 것」이 「하지 말 것」과 붙어 있고(하지 말 것이 있으면), README 이름 그대로 서는 절(s-readme-N)로 밀리지 않는다.
   // 「쓰는 부품」은 미리보기에서 찾은 부품 표이고 늦게 불러오는 그림이 없다. 제목 차례가 건너뛰지 않는다
   for (const t of await (async () => { const p = await open('examples/sample-site/system/templates.html'); const l = await p.evaluate(() => window.SystemData.templates.map(x => x.name)); await p.done(); return l; })()) {
     page = await open(`examples/sample-site/system/component.html?name=${t}`);
     const s = await page.evaluate(() => ({
       ids: [...document.querySelectorAll('#view > section')].map(x => x.getAttribute('aria-labelledby')),
-      more: [...document.querySelectorAll('#s-more ~ * h3, section[aria-labelledby="s-more"] h3')].map(h => h.textContent),
+      // 표준 절에 잇지 못하고 README 이름 그대로 선 절(s-readme-N)의 제목
+      more: [...document.querySelectorAll('section[aria-labelledby^="s-readme-"] h2')].map(h => h.textContent.trim()),
       doTitle: (document.getElementById('s-do') || {}).textContent,
       uses: document.querySelectorAll('section[aria-labelledby="s-related"] tbody tr').length,
       lazy: document.querySelectorAll('#view img[loading="lazy"]').length,
@@ -216,7 +217,7 @@ try {
     assert(s.ids.includes('s-do'), `${t} 「바꿔 쓸 때 지킬 것」 절`);
     assert.equal(s.doTitle, '바꿔 쓸 때 지킬 것', `${t} 지킬 것 절 이름`);
     if (s.ids.includes('s-dont')) assert.equal(s.ids.indexOf('s-dont'), s.ids.indexOf('s-do') + 1, `${t} 지킬 것과 하지 말 것이 떨어져 있다`);
-    assert(!s.more.includes('바꿔 쓸 때 지킬 것') && !s.more.some(h => h.startsWith('화면 순서')), `${t} 더 읽기로 밀린 규칙 절`);
+    assert(!s.more.includes('바꿔 쓸 때 지킬 것') && !s.more.some(h => h.startsWith('화면 순서')), `${t} 표준 절에 잇지 못한 README 절로 밀린 규칙 절: ${s.more}`);
     assert(s.uses > 0 && s.uses === s.docUses, `${t} 쓰는 부품 표 ${s.uses}행`);
     assert.equal(s.lazy, 0, `${t} 늦게 불러오는 그림`);
     s.heads.forEach((h, i) => assert(i === 0 ? h === 1 : h <= s.heads[i - 1] + 1, `${t} 제목 차례 h${s.heads[i - 1]} → h${h}`));

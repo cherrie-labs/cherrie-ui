@@ -558,11 +558,12 @@ FOUNDATION_FLOW = {
             ("간격은 원시 값(`space-*`)이 아니라", "lead"),
             ("**묶음 안은 가깝게, 묶음 사이는 멀게.**", "s-nest^"),
             ("한 그릇 안의 형제 사이는 한 값이다.", "s-nest"),
-            ("카드·타일 안쪽은 `pad-box-block`", "s-roles"),
+            # 「역할 표」의 `pad-box-*`·`pad-row-block` 행 설명(tokens.json usage)이 같은 말을 한다
+            ("카드·타일 안쪽은 `pad-box-block`", None),
             ("부품 안쪽의 고정 치수", "s-scale^"),
             ("사이트 최상위 요소에 `data-density`를 단다.", "s-pick^"),
-            # 표(밀도마다 간격·여백·행 높이·글자 값)는 「역할 표」가 tokens.json 에서 같은 값을 보인다
-            ("행을 훑고 고치는 업무 화면은 `compact`", "s-pick^ -표"),
+            # 문장은 바로 아래 「밀도 단계」 표의 「고르는 화면」 칸이, 표(밀도마다 간격·여백·행 높이·글자 값)는 「역할 표」가 tokens.json 에서 같은 말을 한다
+            ("행을 훑고 고치는 업무 화면은 `compact`", None),
             ("본문 폭(`content-max` 1200)과 읽는 폭", "s-roles"),
             ("사이트 하나에 밀도 하나다.", "s-mix^"),
             ("`compact` 사이트에서는 `ui-btn--sm`", "s-rows"),
@@ -676,7 +677,7 @@ FOUNDATION_FLOW = {
         "prefix": "a",
         "sources": [("접근성", 2), ("상태 표시(조작 요소)", 3)],
         "titles": {"s-feedback": "조작 요소의 상태 표시", "s-markup": "마크업과 누름 범위"},
-        "moved": {"a-rule-0": "s-markup"},
+        "moved": {"a-rule-0": "s-markup", "a-rule-1": "s-feedback"},
         "place": [
             ("글자 대비는 두 테마 모두 4.5:1 이상", "lead"),
             ("체크박스·라디오·스위치·슬라이더 손잡이의 꺼진 윤곽은", "s-contrast^"),

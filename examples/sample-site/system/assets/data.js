@@ -21744,7 +21744,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "**문서 사이트 기초 쪽과 컴포넌트 상세의 README 글 자리(2026-12-08):** 기초 쪽 아홉이 쪽 끝에 붙이던 README 원문 절(「간격 — 그릇이 정한다」·「밀도 — 사이트 성격에 맞춘다」 등 15절)을 낱개 131개로 쪼개, 그 규칙을 보이는 절 안에 두었다(「묶음 안은 가깝게」는 「그릇 다섯 겹」 그림 앞, 「사이트 하나에 밀도 하나」는 「섞는 규칙」 앞). 쪽의 토큰 표와 같은 값을 되풀이하던 낱개 5개와 항목 속 표 2개는 뺐다. 자리는 `examples/sample-site/system/guides.py`의 `FOUNDATION_FLOW`가 정하고, README 낱개가 늘거나 첫 글자가 바뀌면 빌드가 멈춘다. 원문은 쪽 머리 「README.md 원문」 링크로 가고, 옛 주소 `#sp-rule-0`·`#c-rule-1` 등은 새 절로 바뀐다. 컴포넌트 상세의 쪽 끝 「더 읽기」(부품 111개)는 없애고, 부품만의 README 절은 「변형과 상태」 뒤에 이름 그대로, 「행동」의 나머지와 「움직임」은 「행동과 움직임」 절에 둔다(`#s-more`는 그 첫 절로 바뀐다). 움직임 쪽 다섯 절이 되풀이하던 「transitions.dev 의 모션 토큰을 값·이름 그대로 쓴다.」는 쪽 머리에만 남겼다."
+             "text": "**문서 사이트 기초 쪽과 컴포넌트 상세의 README 글 자리(2026-12-08):** 기초 쪽 아홉이 쪽 끝에 붙이던 README 원문 절(「간격 — 그릇이 정한다」·「밀도 — 사이트 성격에 맞춘다」 등 15절)을 낱개 131개로 쪼개, 그 규칙을 보이는 절 안에 두었다(「묶음 안은 가깝게」는 「그릇 다섯 겹」 그림 앞, 「사이트 하나에 밀도 하나」는 「섞는 규칙」 앞). 쪽의 토큰 표·고르기 표와 같은 말을 되풀이하던 낱개 7개(간격과 밀도 쪽의 「업무 화면은 `compact`…」, 「카드·타일 안쪽은 `pad-box-block`…」 포함)와 항목 속 표 1개는 뺐다. 자리는 `examples/sample-site/system/guides.py`의 `FOUNDATION_FLOW`가 정하고, README 낱개가 늘거나 첫 글자가 바뀌면 빌드가 멈춘다. 원문은 쪽 머리 「README.md 원문」 링크로 가고, 옛 주소 `#sp-rule-0`·`#c-rule-1` 등은 새 절로 바뀐다(`#a-rule-1` 「상태 표시(조작 요소)」는 글 대부분이 놓인 「조작 요소의 상태 표시」로). 컴포넌트 상세의 쪽 끝 「더 읽기」(부품 111개)는 없애고, 부품만의 README 절은 「변형과 상태」 뒤에 이름 그대로, 「행동」의 나머지와 「움직임」은 「행동과 움직임」 절에 둔다(「움직임」이 「없다.」 한 문장뿐인 부품 11개는 문단이든 목록이든 이 절을 그리지 않는다)(`#s-more`는 그 첫 절로 바뀐다). 움직임 쪽 다섯 절이 되풀이하던 「transitions.dev 의 모션 토큰을 값·이름 그대로 쓴다.」는 쪽 머리에만 남겼다."
             }
            ]
           },
@@ -24722,45 +24722,6 @@ window.SystemData = {
         }
        ]
       },
-      "s-roles": {
-       "before": [],
-       "after": [
-        {
-         "t": "ul",
-         "items": [
-          {
-           "blocks": [
-            {
-             "t": "p",
-             "text": "카드·타일 안쪽은 `pad-box-block`·`pad-box-inline`, 표·목록 행의 위아래는 `pad-row-block`이다. 행의 첫 칸 왼쪽과 끝 칸 오른쪽은 `pad-box-inline`이라 카드 안 글자와 표 안 글자가 같은 선에서 시작한다."
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "t": "ul",
-         "items": [
-          {
-           "blocks": [
-            {
-             "t": "p",
-             "text": "본문 폭(`content-max` 1200)과 읽는 폭(`measure` 680)은 밀도와 무관하다."
-            }
-           ]
-          },
-          {
-           "blocks": [
-            {
-             "t": "p",
-             "text": "제품 CSS가 역할 토큰 값을 다시 선언하지 않는다. 맞는 단계가 없으면 이 저장소의 `tokens.json`을 고친다. 샘플 사이트에서 다시 선언하면 `scripts/check_spacing.py`가 실패한다."
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
       "s-scale": {
        "before": [
         {
@@ -24791,19 +24752,37 @@ window.SystemData = {
              "text": "사이트 최상위 요소에 `data-density`를 단다. 값은 `compact`(촘촘)·`regular`(보통, 기본값)·`spacious`(여유) 셋이다."
             }
            ]
-          },
-          {
-           "blocks": [
-            {
-             "t": "p",
-             "text": "행을 훑고 고치는 업무 화면은 `compact`, 문서와 소비자 앱은 `regular`, 읽는 글과 랜딩은 `spacious`다."
-            }
-           ]
           }
          ]
         }
        ],
        "after": []
+      },
+      "s-roles": {
+       "before": [],
+       "after": [
+        {
+         "t": "ul",
+         "items": [
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "본문 폭(`content-max` 1200)과 읽는 폭(`measure` 680)은 밀도와 무관하다."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
+             "text": "제품 CSS가 역할 토큰 값을 다시 선언하지 않는다. 맞는 단계가 없으면 이 저장소의 `tokens.json`을 고친다. 샘플 사이트에서 다시 선언하면 `scripts/check_spacing.py`가 실패한다."
+            }
+           ]
+          }
+         ]
+        }
+       ]
       },
       "s-mix": {
        "before": [
@@ -24883,7 +24862,7 @@ window.SystemData = {
       "sp-rule-0": "s-nest",
       "sp-rule-1": "s-pick"
      },
-     "dropped": 0
+     "dropped": 2
     },
     "radius": {
      "readme": [
@@ -26040,7 +26019,7 @@ window.SystemData = {
      },
      "moved": {
       "a-rule-0": "s-markup",
-      "a-rule-1": "s-states"
+      "a-rule-1": "s-feedback"
      },
      "dropped": 0
     }

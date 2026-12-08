@@ -192,9 +192,12 @@
       /* 표준 절에 잇지 못한 README 절: 절 이름 그대로 하나씩. 변형을 설명하는 세부 규칙이라 변형과 상태 바로 뒤다 */
       (doc.more || []).forEach((m, i) => add(`s-readme-${i + 1}`, md(m.title), prose(blocks(m.blocks)), "", true));
       /* 행동과 움직임: README 「행동」의 남은 문장(키는 접근성과 키보드 절로 갔다)과 「움직임」 */
-      /* 「움직임」이 「없다.」 한 문장뿐이면 절을 세우지 않는다 */
+      /* 「움직임」이 「없다.」 한 문장뿐이면(문단이든 항목 하나짜리 목록이든) 절을 세우지 않는다 */
       const beh = doc.behavior || [], motRaw = doc.motion || [];
-      const mot = motRaw.length === 1 && motRaw[0].t === "p" && /^없다\.?$/.test(motRaw[0].text) ? [] : motRaw;
+      const only = motRaw.length !== 1 ? null
+        : motRaw[0].t === "p" ? motRaw[0].text
+        : (motRaw[0].t === "ul" || motRaw[0].t === "ol") && motRaw[0].items.length === 1 && !(motRaw[0].items[0].sub || []).length ? motRaw[0].items[0].text : null;
+      const mot = only !== null && /^없다\.?$/.test(only.trim()) ? [] : motRaw;
       if (beh.length && mot.length) {
         add("s-behavior", "행동과 움직임", `<div class="ui-stack ui-stack--item"><h3 class="ui-heading ui-heading--3" id="s-behavior-act">행동</h3>${prose(blocks(beh))}</div><div class="ui-stack ui-stack--item"><h3 class="ui-heading ui-heading--3" id="s-behavior-motion">움직임</h3>${prose(blocks(mot))}</div>`);
       } else if (beh.length || mot.length) {

@@ -159,6 +159,12 @@ try {
   page = await open('component.html?name=Stack');
   assert(/대비 표가 없다/.test(await page.$eval('#s-a11y-contrast + p', p => p.textContent)), 'Stack 대비 표 없음 안내');
   await page.done();
+  // 「움직임」이 「없다.」 한 문장뿐이면 문단(Stack)이든 항목 하나짜리 목록(Section)이든 행동과 움직임 절을 세우지 않는다. 움직임이 있는 Link 는 세운다
+  for (const [n, want] of [['Stack', false], ['Section', false], ['Link', true]]) {
+    page = await open(`component.html?name=${n}`);
+    assert.equal(!!await page.$('#s-behavior'), want, `${n} 행동과 움직임 절 ${want ? '없음' : '있음'}`);
+    await page.done();
+  }
 
   // 3. 대비 표가 본문 폭 안에 든다: 표 상자 scrollWidth ≤ clientWidth (Button·Badge × 1440·1200·700·390 × 밝음·어두움)
   let fits = 0;

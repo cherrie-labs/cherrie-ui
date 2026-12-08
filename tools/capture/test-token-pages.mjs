@@ -357,6 +357,13 @@ try {
     assert(r.open && r.top >= r.bar && Math.abs(r.top - r.want) <= 2 && !r.shifted, `390 #${id} 로 처음 연 쪽의 접힌 절이 펼쳐지지 않았거나 위 막대 아래로 오지 않았다: ${JSON.stringify(r)}`);
     await page.done(); checks++;
   }
+  // 옛 주소의 새 자리는 그 README 절의 글 대부분이 놓인 절이다: 접근성 「상태 표시(조작 요소)」(#a-rule-1)는 상태 짝이 아니라 조작 요소의 상태 표시로 간다
+  for (const [kind, hash, id] of [['accessibility', 'a-rule-0', 's-markup'], ['accessibility', 'a-rule-1', 's-feedback']]) {
+    page = await open(kind, 1440, `#${hash}`);
+    await page.waitForTimeout(300);
+    assert.equal(await page.evaluate(() => location.hash), `#${id}`, `${kind} #${hash} 가 #${id} 로 옮겨지지 않았다`);
+    await page.done(); checks++;
+  }
   // 접힘 기준은 화면이 아니라 본문 폭(600 미만)이다: 왼쪽 탐색이 서랍으로 간 620px 화면(본문 588px)에서 접히고,
   // 왼쪽 탐색이 보이는 1024px 화면(본문 720px)에서는 접지 않는다
   for (const [width, n, side] of [[620, FOLDED.length, false], [1024, 0, true]]) {
