@@ -15,16 +15,10 @@ Armatura 를 다른 프로젝트에 붙이는 절차다(`USING.md` 그대로).
 
 ## AI 도구에 붙여 넣기
 
-Claude Code·Codex 같은 AI 도구에 아래 안내문을 그대로 붙여 넣으면, 그 도구가 Armatura를 가져와 규칙을 읽고 견본에서 화면을 시작한 뒤 검사까지 돌린다. 원본 폴더가 `~/Documents/projects/armatura`가 아니면 안내문의 경로를 바꿔 붙인다.
+Claude Code·Codex 같은 AI 도구에 아래 안내문을 그대로 붙여 넣는다. 원본을 어디서 가져오는지, 어떤 견본에서 시작하는지, 무엇을 검사하는지는 안내문이 가리키는 목록과 짝 문서에 있어서 안내문에는 경로를 적지 않는다. 특정 쪽 그대로 만들게 하려면 문서 사이트 그 쪽의 링크를 함께 준다.
 
 ```text
-이 프로젝트의 화면을 Armatura 디자인 시스템으로 만든다.
-1. Armatura 원본을 가져온다. ~/Documents/projects/armatura 가 있으면 그 폴더에서 git pull, 없으면 git clone https://github.com/yjun1806/armatura.git ~/Documents/projects/armatura
-2. 원본의 USING.md 를 읽고 그 절차를 따른다. 화면을 만들기 전에 원본의 docs/principles.md 와 docs/foundations/ 의 파일을 끝까지 읽는다.
-3. 원본의 dist/AGENTS.armatura.md 를 이 프로젝트 루트에 복사한다. 이 프로젝트의 AGENTS.md(없으면 CLAUDE.md)에 「화면 규칙은 AGENTS.armatura.md 를 따른다」 한 줄을 더한다.
-4. 새 화면은 원본 components/Template*/ 가운데 가장 가까운 견본의 preview.html 을 복사해 시작한다.
-5. 화면을 다 짜면 python3 ~/Documents/projects/armatura/scripts/check_spacing.py --root <이 프로젝트의 화면 코드 폴더> --verbose 를 돌리고 나온 경고를 고친다.
-6. 밝음·어두움 두 테마와 390px 폭에서 화면을 한 번씩 열어 본다.
+이 프로젝트의 화면을 Armatura 디자인 시스템으로 만든다. https://yjun1806.github.io/armatura/llms.txt 를 원문 그대로 받아 읽고, 거기 적힌 시작 순서를 따른다.
 ```
 
 `dist/AGENTS.armatura.md`는 이 문서와 `docs/`의 핵심 규칙을 한 파일로 줄인 규칙 요약 파일이다. 이 문서의 절과 `docs/foundations/space.md` 「간격」, `docs/foundations/color.md` 「상태 색」 절은 그대로 옮긴다. `docs/foundations/type.md` 「글자」와 원칙 절(`docs/principles.md`, 「접근성」「아이콘」)은 항목마다 첫 문장(짧거나 예외를 말하면 둘째 문장까지)만 옮긴다. 제품 루트에 놓이는 파일이라, 원본 경로는 `<Armatura 원본>/docs/principles.md`처럼 앞에 원본 표시를 붙인다. `python3 scripts/build_rules.py`가 만들고 `python3 scripts/build_dist.py`도 함께 만든다. 원천을 고친 뒤 다시 만들지 않으면 `python3 scripts/test_build_dist.py`가 실패한다.
