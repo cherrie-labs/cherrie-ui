@@ -1892,7 +1892,9 @@ export function auditPage(options = {}) {
         const repeated = grid && tracks.length > 1 && tracks.every(t => Math.abs(t - tracks[0]) <= 1);
         const boxes = items.filter(c => c.el && boxy(c.el));
         // 그리드에 칸 하나·열 하나면 그 덩어리를 칸 기준으로 잰다(아래). 가로 줄의 칸은 아래에서 재지 않으니 하나여도 여기서 잰다
-        if ((items.length > 1 || tracks.length > 1 || flexRow) && !repeated && (grid ? boxes.length : boxes.length === items.length)) {
+        // 옆 칸 자리를 잡아 둔 쪽 틀(ui-page[data-aside="reserve"])의 빈 옆 칸은 일부러 비운 자리다. 목차가 있는 쪽과 본문 시작선 · 폭을 맞춘다(Page README 「옆 칸 자리 잡아 두기」)
+        const reserved = grid && el.matches('.ui-page[data-aside="reserve"]');
+        if (!reserved && (items.length > 1 || tracks.length > 1 || flexRow) && !repeated && (grid ? boxes.length : boxes.length === items.length)) {
           const rs = items.map(c => c.rect);
           // 가로 줄은 가장 넓은 한 줄로 잰다(감긴 줄은 감긴 마지막 줄이 본다)
           const used = { left: Math.min(...rs.map(x => x.left)), right: Math.max(...rs.map(x => x.right)) };

@@ -179,7 +179,7 @@
 | 0 | 판정 다섯을 `tools/capture/audit.mjs`(`auditFrame`)와 `tools/capture/zindex.mjs`에 더한다. 지금 코드에서 먼저 돌려 실패 목록을 받는다 | 판정이 양성·음성 시험을 통과한다 | 됨 |
 | 1 | `frame.css`·`lines.css`·`frame.js`와 쌓임 토큰 셋, 폭 토큰 넷, 매개변수 등록을 더한다. 옛 파일은 그대로 둔다. 새 블록의 문서와 조립 예시를 만든다 | 조립 예시 아홉 개가 캡처에 들어가고 판정을 통과한다 | 됨 |
 | 2 | 맥락 계약을 먼저 옮긴다. 옛 틀도 `--inset-top`·`--bleed-inline`을 내보내게 하고, 부품 13개 파일의 부모 이름 선택자를 변수 읽기로 바꾼다. 쪽 여백 밀도를 `[data-region]`에도 건다 | 부모 이름 선택자 0줄. 전체 캡처 그림 차이 0. 「선 맞춤」 관문 | |
-| 3 | 문서 사이트(system)를 옮긴다. 틀을 `assets/app.js` 한 곳이 만들므로 22쪽이 한 번에 바뀐다. 넓은 미리보기는 본문 칸 끝까지로 바꾼다. 읽는 쪽 글자 규칙을 새 읽는 틀에도 건다 | 22쪽이 판정을 통과한다. 「영역 겹침」 관문 | |
+| 3 | 문서 사이트(system)를 옮긴다. 틀을 `assets/app.js` 한 곳이 만들므로 22쪽이 한 번에 바뀐다. 넓은 미리보기는 본문 칸 끝까지로 바꾼다. 목차가 없는 쪽도 옆 열을 비워 두어 본문 시작선과 폭을 모든 쪽에서 같게 둔다(지금은 `data-aside="reserve"`, `tools/capture/test-docs-width.mjs`). 읽는 쪽 글자 규칙을 새 읽는 틀에도 건다 | 22쪽이 판정을 통과한다. 「영역 겹침」 관문 | |
 | 4 | 템플릿과 샘플 사이트를 codemod로 옮긴다. 틀 두 겹 → 한 겹, 서랍용 사이드바 지우기, 클래스 → `data-region`. 템플릿의 로컬 배치 CSS는 손으로 지운다 | `ui-app-shell`·`ui-page-shell` 사용 0. 템플릿 `<style>`에 `grid-template` 0. 「접기 일치」 관문 | |
 | 5 | 뜨는 면을 옮긴다. Drawer·BottomSheet·MobileMenu·Dialog의 겉 틀을 `ui-layer`로, 말풍선·토스트를 `popover`로 | `--z-overlay` 이상 토큰 사용 0. 「뜬 면이 맨 위」·「날 z-index」 관문 | |
 | 6 | 옛 CSS·JS를 지우고 CHANGELOG·USING.md·`dist/AGENTS.armatura.md`를 고친다 | `dist/armatura.css` 크기를 전후로 적는다 | |
@@ -201,6 +201,7 @@
 | `data-frame="read"` · `ui-page__aside` | 안쪽 `ui-frame[data-arrange="read"]` · `aside[data-fold="stack"]` |
 | `data-frame="bands"` · `ui-band` | `ui-lines[data-pad="0"]` · `ui-lines[data-span="bleed"][data-pad="band"]` |
 | `data-width="narrow"` · `full` | `data-max="text"` · `data-max="wide"` |
+| `data-aside="reserve"`(옆 칸이 없어도 그 열을 비워 둔다) | 단계 3에서 정한다. 영역 틀의 옆 열은 `auto`라 영역이 없으면 0이 되므로, 빈 열 폭을 `--aside-size`로 남기는 속성이 하나 필요하다 |
 | `ui-container` | `ui-lines` |
 
 ### 위험

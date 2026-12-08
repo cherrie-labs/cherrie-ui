@@ -10,7 +10,7 @@
      <html lang="ko" data-density="regular"> … <body class="ui-root" data-page="<nav 의 key>">
      <a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
      <div class="ui-page-shell ui-page-shell--fold-lg" data-shell="frame">
-       <main id="main" class="ui-page" data-frame="read" data-width="fill" tabindex="-1"><div id="view" class="ui-page__body">…불러오는 중…</div></main>
+       <main id="main" class="ui-page" data-frame="read" data-width="fill" data-aside="reserve" tabindex="-1"><div id="view" class="ui-page__body">…불러오는 중…</div></main>
      </div>
      <script src="assets/data.js"></script><script src="assets/app.js"></script><script src="../../../components/bundle.js"></script>
      <script>SystemApp.boot((data, view) => { view.innerHTML = …; });</script>

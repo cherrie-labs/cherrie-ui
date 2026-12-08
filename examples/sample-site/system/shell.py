@@ -20,7 +20,7 @@ import agents
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
 from versioning import DEV_HTML as DEV_VERSION  # noqa: E402
 
-# 목차가 셋 미만이라 app.js 가 옆 칸을 숨기는 읽는 쪽. 목차 뼈대를 두지 않는다(두면 그린 뒤 본문 칸이 넓어진다)
+# 목차가 셋 미만이라 app.js 가 옆 칸을 숨기는 읽는 쪽. 목차 뼈대를 두지 않는다(두면 그린 뒤 목차 자리가 비어 뼈대만 사라진다. 본문 칸 폭은 쪽 틀의 data-aside="reserve" 가 목차 유무와 상관없이 같게 둔다)
 NO_TOC = {"foundations-shadow.html"}
 
 BRAND_MARK = ('<svg class="app-brand__mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 4H40A4 4 0 0 1 44 8V12A4 4 0 0 1 40 16H20A4 4 0 0 0 16 20V40A4 4 0 0 1 12 44H8A4 4 0 0 1 4 40V8A4 4 0 0 1 8 4Z" fill="currentColor"/>'

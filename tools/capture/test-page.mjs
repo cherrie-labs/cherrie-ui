@@ -398,6 +398,12 @@ try {
   // 쪽 본문: 덩어리가 최대 폭에서 멈추고 왼쪽에 붙으면 걸린다(가운데면 통과)
   r = await run(`<div id="wide" style="max-width:800px"><h1>제목</h1><p>본문</p></div>`, { width: 1440 });
   yes(r, 'wide', '쪽 안 본문 덩어리가 최대 폭에서 멈춰 왼쪽에 붙으면 경고');
+  // 옆 칸 자리를 잡아 둔 쪽 틀(data-aside="reserve")의 빈 옆 칸은 일부러 비운 자리라 걸리지 않는다. 같은 칸 나눔을 손으로 준 쪽 틀은 걸린다
+  const reservedBody = `<header class="ui-page-header"><h1 class="ui-page-header__title">목록</h1></header><div class="ui-page__body"><div style="height:120px;background:var(--surface-2)"></div></div>`;
+  r = await run(`<main class="ui-page" id="cols" style="grid-template-columns:minmax(0,1fr) 240px;column-gap:48px">${reservedBody}</main>`, { width: 1440, css: '#cols > * { grid-column: 1; }' });
+  yes(r, 'cols', '옆 칸 열을 손으로 비운 쪽 틀은 경고');
+  r = await run(`<main class="ui-page" id="reserved" data-aside="reserve">${reservedBody}</main>`, { width: 1440 }); no(r);
+  assert.equal(await page.$eval('#reserved > .ui-page__body', el => Math.round(el.getBoundingClientRect().width)), 1440 - 64 - 48 - 240, '1440 에서 자리를 잡아 둔 쪽의 본문 칸 = 쪽 안쪽 − gap-aside − 옆 칸');
   r = await run(`<div id="wide" style="max-width:800px;margin-inline:auto"><h1>제목</h1><p>본문</p></div>`, { width: 1440 }); no(r);
   // measure 예외는 글 요소에만 건다: 글 끝선(680)에서 멈춘 폼은 넓은 쪽에서 걸린다. 글만 든 목록이 measure 에서 멈춘 것은 문단과 같다
   r = await run(`<main class="ui-page"><form id="form680" style="max-width:var(--measure)"><div class="ui-field"><label class="ui-field__label" for="fa">이름</label><input class="ui-input" id="fa"></div></form></main>`, { width: 1440 });
