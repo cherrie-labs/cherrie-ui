@@ -21503,6 +21503,14 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
+             "text": "**Armatura 상징(2026-12-08):** 위와 옆을 감싸는 굵은 ㄱ(뼈대, 잉크색)과 남은 자리를 채우는 본문 면(체리 키 색 `brand-400` #E64885)으로 된 상징을 `docs/brand/`에 두었다(48 격자, ㄱ 굵기 12·틈 5). `mark.svg`(ㄱ이 `currentColor`)·`mark-light.svg`·`mark-dark.svg`·`favicon.svg`(시스템 테마로 ㄱ 색이 바뀐다)와 PNG 여섯 장(`png/`: 파비콘 16·32, apple-touch 180, 512 투명·흰 바탕·어두운 바탕용). PNG는 `node tools/capture/brand-png.mjs`가 SVG에서 굽는다. 문서 사이트 위 막대 상표가 「상징 24px + 이름」이 되고, 문서 사이트의 모든 쪽과 샘플 묶음 첫 쪽(문서 사이트로 넘기는 쪽)에 파비콘이 붙었다. README 머리가 GitHub 테마를 따라 바뀌는 상징을 보인다. 쪽 검사 「상표와 쪽 제목」은 상표 시작을 첫 글자 대신 첫 잉크(상징 svg의 왼쪽 끝)로 잰다. 쓰는 법은 `docs/brand/README.md`."
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "t": "p",
              "text": "**나란한 절의 본문 윗선 맞추기와 절 안 짧은 본문(2026-12-08):** `ui-grid--align-heads`는 같은 줄 절(`ui-section`)이 머리 행·본문 행을 함께 써(subgrid) 한쪽 머리에만 단추·두 줄 설명이 있어도 목록·표 상자가 같은 높이에서 시작한다(소담 공방 오늘 현황 아래 두 열이 20px 어긋나던 것) 본문 상자는 제 내용 높이에서 끝난다(짧은 목록이 옆 표 높이까지 늘어나 아래 73px가 비던 것). 쪽 검사 「나란한 절 윗선」은 본문 상자가 내용보다 8px 넘게 긴 것도 경고한다. `ui-prose--nested`는 상세 칸·서랍의 「설명」 절처럼 절 제목 아래 놓인 글의 제목을 label 크기로 낮춰 절 제목보다 커지지 않게 한다(한마당 이슈 상세)."
             }
            ]
@@ -22166,7 +22174,7 @@ window.SystemData = {
          ]
         }
        ],
-       "count": 84
+       "count": 85
       }
      ]
     },
@@ -23647,6 +23655,10 @@ window.SystemData = {
       [
        "`patterns.md`·`copy.md`",
        "반복 문제의 해법, 표준 문구"
+      ],
+      [
+       "`docs/brand/`",
+       "Armatura 상징 SVG·PNG와 쓰는 법(`docs/brand/README.md`)"
       ],
       [
        "`scripts/`",

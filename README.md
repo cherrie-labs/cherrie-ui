@@ -1,4 +1,4 @@
-# Armatura
+<h1><picture><source media="(prefers-color-scheme: dark)" srcset="docs/brand/mark-dark.svg"><img src="docs/brand/mark-light.svg" width="40" height="40" alt="" align="absmiddle"></picture> Armatura</h1>
 
 ![반은 철사 뼈대, 반은 체리색으로 칠해진 동그란 친구가 붓을 들고 웃는다](docs/armatura-hero.svg)
 
@@ -67,6 +67,7 @@
 | `components/` | 컴포넌트별 문서·미리보기와 합본 `bundle.css`·`bundle.js` |
 | `dist/` | 한 파일 합본과 컴포넌트 목록 `components.json`, 가져다 쓰는 프로젝트에 두는 규칙 요약 파일 `AGENTS.armatura.md` |
 | `patterns.md`·`copy.md` | 반복 문제의 해법, 표준 문구 |
+| `docs/brand/` | Armatura 상징 SVG·PNG와 쓰는 법(`docs/brand/README.md`) |
 | `scripts/` | 만들기와 검사(아래) |
 | `ROADMAP.md`·`SYNC.md` | 앞으로 할 일, 디자인 시스템 페이지와 맞추는 법 |
 

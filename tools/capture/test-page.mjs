@@ -78,6 +78,18 @@ try {
   const shell = pad => `<header class="ui-top-nav ui-top-nav--full"><div class="ui-top-nav__inner"><a class="ui-top-nav__brand" id="pbrand" href="#">상표</a></div></header><div class="ui-page-shell"><nav class="ui-page-shell__nav"><div class="ui-sidebar"><ul class="ui-sidebar__list"><li><a class="ui-sidebar__item" href="#" ${pad ? `style="padding-left:${pad}px"` : ''}><span class="ui-sidebar__label">시작</span></a></li></ul></div></nav><main class="ui-page"><header class="ui-page-header"><div class="ui-page-header__row"><h1 class="ui-page-header__title">시작</h1></div></header></main></div>`;
   r = await run(shell()); none(r, '상표와 쪽 제목');
   r = await run(shell(28)); assert(has(r, '상표와 쪽 제목', 'pbrand'), 'ui-page-shell: 상표 x ≠ 탐색 항목 안쪽 x');
+  // 「상징 + 이름」 상표: 시작선은 글자가 아니라 상징 svg 의 왼쪽 끝이다(글자는 상징 24 + 사이 8 만큼 뒤에 선다)
+  const mark = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" style="display:block;flex:none"><rect width="24" height="24" fill="currentColor"/></svg>';
+  const withMark = (html, id) => html.replace(`id="${id}" href="#">상표<`, `id="${id}" href="#" style="display:inline-flex;align-items:center;gap:8px">${mark}<span>상표</span><`);
+  const markPage = withMark(goodPage, 'brand');
+  r = await run(markPage); none(r, '상표와 쪽 제목');
+  r = await run(markPage, { css: '#title{margin-left:32px}' });
+  assert(has(r, '상표와 쪽 제목', 'title'), 'TopNav: 쪽 제목이 상징 대신 상표 글자에 맞으면 경고');
+  r = await run(withMark(shell(), 'pbrand')); none(r, '상표와 쪽 제목');
+  r = await run(withMark(shell(44), 'pbrand')); assert(has(r, '상표와 쪽 제목', 'pbrand'), 'ui-page-shell: 탐색 항목이 상징 대신 상표 글자에 맞으면 경고');
+  const sideMark = pad => appShell(pad).replace('id="sbrand">상표<', `id="sbrand" style="display:flex;align-items:center;gap:8px">${mark}<span>상표</span><`);
+  r = await run(sideMark()); none(r, '상표와 쪽 제목');
+  r = await run(sideMark(44)); assert(has(r, '상표와 쪽 제목', 'sbrand'), 'AppShell: 사이드 항목이 상징 대신 상표 글자에 맞으면 경고');
   // 탐색이 서랍으로 간 폭(768px 미만)에서는 상표가 메뉴 단추 뒤에 서므로 판정하지 않는다(앱 틀 서랍 폭과 같다)
   r = await run(shell(28).replace('<a class="ui-top-nav__brand"', '<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-top-nav__toggle" aria-label="메뉴">≡</button><a class="ui-top-nav__brand"'), { width: 390 }); none(r, '상표와 쪽 제목');
 
@@ -516,7 +528,7 @@ try {
   assert.deepEqual(PAGE_GATES.filter(g => !seen.includes(g)), [], '실패로 잡힌 적 없는 관문');
   // 경고 행은 관문 여부와 위치를 갖는다
   assert(r.warnings.every(w => typeof w.gate === 'boolean' && w.selector && w.rect));
-  console.log(`PASS: 관문 열셋(밀도 속성과 섬 · 상표와 쪽 제목 3틀 + 좁은 폭 메뉴 단추 · 시작선 수 · 절 안 시작선(상자 밖 목록·묶음 머리·작은 빈 상태·밑줄 탭·앞 칸 폭·상자 안 목록 제목 열·아래 줄 동작) · 같은 관계의 다른 단계 · 행 높이 · 제목 순서 · 390px 수렴 · 없는 클래스 · 제목 아래 < 제목 위 · 사이드바 간격) · data-audit-skip · 스크롤된 쪽 · 접힌 옆 칸 순서 · 글 폭의 코드 · Cluster 안 글 줄 · 띠 쪽 머리 · 표 묶음 머리 행과 마지막 행 · 스크립트가 다는 클래스 · 배지로 시작하는 제목 · 알림 띠 아래 쪽 머리 · 한쪽 빈 상자 · 감긴 마지막 줄 · 열 폭 불균형 · 짧은 열 폭 · 표 가로 스크롤(글 속 표 390 포함) · select 화살표 없음 · 견본 묶음 사이 · 나란한 견본 윗선·아랫선 · 열 머리 정렬선(걸릴 것 ${pos} · 안 걸릴 것 ${neg} · only)`);
+  console.log(`PASS: 관문 열셋(밀도 속성과 섬 · 상표와 쪽 제목 3틀 + 상징 붙은 상표 + 좁은 폭 메뉴 단추 · 시작선 수 · 절 안 시작선(상자 밖 목록·묶음 머리·작은 빈 상태·밑줄 탭·앞 칸 폭·상자 안 목록 제목 열·아래 줄 동작) · 같은 관계의 다른 단계 · 행 높이 · 제목 순서 · 390px 수렴 · 없는 클래스 · 제목 아래 < 제목 위 · 사이드바 간격) · data-audit-skip · 스크롤된 쪽 · 접힌 옆 칸 순서 · 글 폭의 코드 · Cluster 안 글 줄 · 띠 쪽 머리 · 표 묶음 머리 행과 마지막 행 · 스크립트가 다는 클래스 · 배지로 시작하는 제목 · 알림 띠 아래 쪽 머리 · 한쪽 빈 상자 · 감긴 마지막 줄 · 열 폭 불균형 · 짧은 열 폭 · 표 가로 스크롤(글 속 표 390 포함) · select 화살표 없음 · 견본 묶음 사이 · 나란한 견본 윗선·아랫선 · 열 머리 정렬선(걸릴 것 ${pos} · 안 걸릴 것 ${neg} · only)`);
 } finally {
   await browser.close();
 }
