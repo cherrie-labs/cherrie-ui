@@ -51,22 +51,35 @@ python3 scripts/build_dist.py --pick AppShell,DataTable,Dialog,FormLayout -o /tm
 ```
 고른 컴포넌트와 그 의존만 담은 `armatura.css`·`armatura.js`·`USED.md`가 나온다. 전부 필요하면 `python3 scripts/build_dist.py` 뒤 `dist/armatura.css`·`dist/armatura.js`를 쓴다.
 
-**공개 주소에서 받기:** 원본을 복제하지 않고 전부를 쓸 때는 GitHub Pages가 내보내는 `main`의 합본 두 파일을 받는다. npm 꾸러미는 내지 않는다.
+**공개 주소에서 받기:** 원본을 복제하지 않고 전부를 쓸 때는 공개된 합본 두 파일을 받는다. npm 꾸러미는 내지 않는다. 아래 명령은 지금 `main`의 커밋을 `SHA`에 담고, 그 커밋의 두 파일을 raw 주소로 받는다. 다른 커밋에 고정하려면 `SHA=` 뒤에 그 커밋을 직접 넣는다.
 
 ```bash
+SHA=$(git ls-remote https://github.com/yjun1806/armatura.git main | cut -f1)
 mkdir -p vendor/armatura && cd vendor/armatura
-curl -fsSLO https://yjun1806.github.io/armatura/dist/armatura.css
-curl -fsSLO https://yjun1806.github.io/armatura/dist/armatura.js
-git ls-remote https://github.com/yjun1806/armatura.git main   # 첫 칸이 받은 커밋
-# 커밋 하나에 고정해 받을 때는 raw 주소에 커밋을 넣는다
-curl -fsSLO https://raw.githubusercontent.com/yjun1806/armatura/<git sha>/dist/armatura.css
+curl -fsSLO "https://raw.githubusercontent.com/yjun1806/armatura/$SHA/dist/armatura.css"
+curl -fsSLO "https://raw.githubusercontent.com/yjun1806/armatura/$SHA/dist/armatura.js"
+echo "$SHA"   # 두 파일 첫 줄에 적을 커밋
 ```
 
 1. 받은 두 파일을 제품 저장소에 넣는다.
-2. 두 파일 첫 줄에 받은 커밋을 적는다(`/* Armatura @<git sha> */`).
-3. 제품 쪽 `<link>`·`<script>`는 넣은 파일을 부른다. Pages 주소를 화면에서 바로 부르지 않는다 — `main`이 바뀌면 제품 화면이 예고 없이 바뀐다.
+2. 두 파일 첫 줄에 `echo`가 찍은 커밋을 적는다(`/* Armatura @<git sha> */`).
+3. 제품 쪽 `<link>`·`<script>`는 넣은 파일을 부른다. 공개 주소를 화면에서 바로 부르지 않는다 — `main`이 바뀌면 제품 화면이 예고 없이 바뀐다.
 
-견본 테마는 같은 자리의 `themes/<id>.css`다. 고른 컴포넌트만 담은 묶음(`--pick`)은 공개 주소에 없다. 원본을 복제해 위 `build_dist.py --pick` 명령으로 만든다.
+GitHub Pages도 `main`의 두 파일을 아래 주소로 내보낸다. 다만 Pages는 병합 뒤 몇 분 늦게 다시 내보내므로, 받은 파일이 어느 커밋인지 정확히 적을 수 없다. 커밋을 정확히 고정하려면 위 raw 주소로 받는다.
+
+```text
+https://yjun1806.github.io/armatura/dist/armatura.css
+https://yjun1806.github.io/armatura/dist/armatura.js
+```
+
+견본 테마는 `dist/` 밖, 저장소 맨 위 `themes/`에 있다. 아래 주소의 `<id>`에 테마 이름(`ink`·`forest`·`plum`)을 넣는다. 첫 줄이 raw 주소, 둘째 줄이 Pages 주소다.
+
+```text
+https://raw.githubusercontent.com/yjun1806/armatura/$SHA/themes/<id>.css
+https://yjun1806.github.io/armatura/themes/<id>.css
+```
+
+고른 컴포넌트만 담은 묶음(`--pick`)은 공개 주소에 없다. 원본을 복제해 위 `build_dist.py --pick` 명령으로 만든다.
 
 ### 3. 프로젝트에 넣는다
 | 프로젝트 | 넣는 법 |

@@ -18472,12 +18472,12 @@ window.SystemData = {
       },
       {
        "t": "p",
-       "text": "**공개 주소에서 받기:** 원본을 복제하지 않고 전부를 쓸 때는 GitHub Pages가 내보내는 `main`의 합본 두 파일을 받는다. npm 꾸러미는 내지 않는다."
+       "text": "**공개 주소에서 받기:** 원본을 복제하지 않고 전부를 쓸 때는 공개된 합본 두 파일을 받는다. npm 꾸러미는 내지 않는다. 아래 명령은 지금 `main`의 커밋을 `SHA`에 담고, 그 커밋의 두 파일을 raw 주소로 받는다. 다른 커밋에 고정하려면 `SHA=` 뒤에 그 커밋을 직접 넣는다."
       },
       {
        "t": "code",
        "lang": "bash",
-       "text": "mkdir -p vendor/armatura && cd vendor/armatura\ncurl -fsSLO https://yjun1806.github.io/armatura/dist/armatura.css\ncurl -fsSLO https://yjun1806.github.io/armatura/dist/armatura.js\ngit ls-remote https://github.com/yjun1806/armatura.git main   # 첫 칸이 받은 커밋\n# 커밋 하나에 고정해 받을 때는 raw 주소에 커밋을 넣는다\ncurl -fsSLO https://raw.githubusercontent.com/yjun1806/armatura/<git sha>/dist/armatura.css"
+       "text": "SHA=$(git ls-remote https://github.com/yjun1806/armatura.git main | cut -f1)\nmkdir -p vendor/armatura && cd vendor/armatura\ncurl -fsSLO \"https://raw.githubusercontent.com/yjun1806/armatura/$SHA/dist/armatura.css\"\ncurl -fsSLO \"https://raw.githubusercontent.com/yjun1806/armatura/$SHA/dist/armatura.js\"\necho \"$SHA\"   # 두 파일 첫 줄에 적을 커밋"
       },
       {
        "t": "ol",
@@ -18495,7 +18495,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "두 파일 첫 줄에 받은 커밋을 적는다(`/* Armatura @<git sha> */`)."
+           "text": "두 파일 첫 줄에 `echo`가 찍은 커밋을 적는다(`/* Armatura @<git sha> */`)."
           }
          ],
          "num": 2
@@ -18504,7 +18504,7 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "제품 쪽 `<link>`·`<script>`는 넣은 파일을 부른다. Pages 주소를 화면에서 바로 부르지 않는다 — `main`이 바뀌면 제품 화면이 예고 없이 바뀐다."
+           "text": "제품 쪽 `<link>`·`<script>`는 넣은 파일을 부른다. 공개 주소를 화면에서 바로 부르지 않는다 — `main`이 바뀌면 제품 화면이 예고 없이 바뀐다."
           }
          ],
          "num": 3
@@ -18513,7 +18513,25 @@ window.SystemData = {
       },
       {
        "t": "p",
-       "text": "견본 테마는 같은 자리의 `themes/<id>.css`다. 고른 컴포넌트만 담은 묶음(`--pick`)은 공개 주소에 없다. 원본을 복제해 위 `build_dist.py --pick` 명령으로 만든다."
+       "text": "GitHub Pages도 `main`의 두 파일을 아래 주소로 내보낸다. 다만 Pages는 병합 뒤 몇 분 늦게 다시 내보내므로, 받은 파일이 어느 커밋인지 정확히 적을 수 없다. 커밋을 정확히 고정하려면 위 raw 주소로 받는다."
+      },
+      {
+       "t": "code",
+       "lang": "text",
+       "text": "https://yjun1806.github.io/armatura/dist/armatura.css\nhttps://yjun1806.github.io/armatura/dist/armatura.js"
+      },
+      {
+       "t": "p",
+       "text": "견본 테마는 `dist/` 밖, 저장소 맨 위 `themes/`에 있다. 아래 주소의 `<id>`에 테마 이름(`ink`·`forest`·`plum`)을 넣는다. 첫 줄이 raw 주소, 둘째 줄이 Pages 주소다."
+      },
+      {
+       "t": "code",
+       "lang": "text",
+       "text": "https://raw.githubusercontent.com/yjun1806/armatura/$SHA/themes/<id>.css\nhttps://yjun1806.github.io/armatura/themes/<id>.css"
+      },
+      {
+       "t": "p",
+       "text": "고른 컴포넌트만 담은 묶음(`--pick`)은 공개 주소에 없다. 원본을 복제해 위 `build_dist.py --pick` 명령으로 만든다."
       },
       {
        "t": "h",
@@ -21704,7 +21722,7 @@ window.SystemData = {
            "blocks": [
             {
              "t": "p",
-             "text": "**claude.ai 페이지 운영 중단(2026-12-08):** claude.ai에 올려 저장소와 맞추던 디자인 시스템 페이지를 더 갱신하지 않는다. 공개 [문서 사이트](https://yjun1806.github.io/armatura/examples/sample-site/system/)가 GitHub Pages로 `main`을 그대로 보여 주기 때문이다. 동기화 안내 `SYNC.md`와 페이지 목차 파일 `artifact/design-system.json`을 지우고, 「바꾼 뒤 할 일」과 「판 번호와 따라잡기」는 `CONTRIBUTING.md`로 옮겼다. `USING.md`에 공개 주소에서 `dist/armatura.css`·`armatura.js`를 바로 받는 법을 더했고, 목록 카드(`Catalog`)의 이름은 문서 사이트의 그 컴포넌트 쪽으로 잇는다. 아티팩트를 만들 때 Armatura 페이지를 디자인 시스템으로 고르던 단계는 지웠다 — 고른 합본을 인라인으로 넣는다(`USING.md` 「아티팩트에서」)."
+             "text": "**claude.ai 페이지 운영 중단(2026-12-08):** claude.ai에 올려 저장소와 맞추던 디자인 시스템 페이지를 더 갱신하지 않는다. 공개 [문서 사이트](https://yjun1806.github.io/armatura/examples/sample-site/system/)가 GitHub Pages로 `main`을 그대로 보여 주기 때문이다. 동기화 안내 `SYNC.md`와 페이지 목차 파일 `artifact/design-system.json`을 지우고, 「바꾼 뒤 할 일」과 「판 번호와 따라잡기」는 `CONTRIBUTING.md`로 옮겼다. `USING.md`에 공개 주소에서 `dist/armatura.css`·`armatura.js`를 받는 법을 더했다. 그대로 복사해 돌리는 명령이 지금 `main`의 커밋을 `SHA`에 담아 raw 주소로 두 파일을 받으므로, 파일 첫 줄에 적는 커밋이 받은 파일과 맞는다. 견본 테마 주소(`themes/<id>.css`, `dist/` 밖)도 그대로 적었고, 목록 카드(`Catalog`)의 이름은 문서 사이트의 그 컴포넌트 쪽으로 잇는다. 아티팩트를 만들 때 Armatura 페이지를 디자인 시스템으로 고르던 단계는 지웠다 — 고른 합본을 인라인으로 넣는다(`USING.md` 「아티팩트에서」)."
             }
            ]
           },
@@ -23714,7 +23732,7 @@ window.SystemData = {
     {
      "lines": [
       {
-       "text": "`src/css`·`src/js`: 컴포넌트 원본",
+       "text": "`src/css`·`src/js`: 컴포넌트 원본. 컴포넌트마다 한 파일이고, `build_bundle.py`가 이 파일들을 묶어 `components/bundle.*`를 만든다",
        "source": "README.md 「저장소 지도」",
        "anchor": ""
       }
@@ -23811,7 +23829,7 @@ window.SystemData = {
       ],
       [
        "`src/css`·`src/js`",
-       "컴포넌트 원본"
+       "컴포넌트 원본. 컴포넌트마다 한 파일이고, `build_bundle.py`가 이 파일들을 묶어 `components/bundle.*`를 만든다"
       ],
       [
        "`components/`",

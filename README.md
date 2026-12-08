@@ -65,7 +65,7 @@
 | --- | --- |
 | `tokens.json` → `tokens.css` | 토큰 원본과 만들어진 CSS 변수 |
 | `themes/` | 견본 테마 세 벌의 원천 `themes.json`과 덮어쓰기 CSS(`<id>.css`, `tokens.css` 다음에 불러온다) |
-| `src/css`·`src/js` | 컴포넌트 원본 |
+| `src/css`·`src/js` | 컴포넌트 원본. 컴포넌트마다 한 파일이고, `build_bundle.py`가 이 파일들을 묶어 `components/bundle.*`를 만든다 |
 | `components/` | 컴포넌트별 문서·미리보기와 합본 `bundle.css`·`bundle.js` |
 | `dist/` | 한 파일 합본과 컴포넌트 목록 `components.json`, 가져다 쓰는 프로젝트에 두는 규칙 요약 파일 `AGENTS.armatura.md` |
 | `patterns.md`·`copy.md` | 반복 문제의 해법, 표준 문구 |
