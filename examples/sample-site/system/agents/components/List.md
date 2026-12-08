@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 데이터). 제목·설명·앞 표시·뒤 동작을 한 행으로 묶는 목록이다. 알림이나 검색 결과처럼 같은 형태의 항목을 훑을 때 쓴다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=List>
-- 원천: <https://yjun1806.github.io/armatura/components/List/README.md>, <https://yjun1806.github.io/armatura/components/List/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/List/README.md>, <https://yjun1806.github.io/armatura/components/List/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일
@@ -350,7 +350,6 @@ aria-busy 를 단 상자 안에 Skeleton 행을 둔다
 - 앞 칸(`__leading`) 폭은 목록 단위로 같다. 목록에 아바타가 있으면 가장 큰 아바타 지름(24·32·40·64)이, 없으면 `icon-md`(20)가 앞 칸 폭이다. 앞 표시는 칸 왼쪽에 붙어 행의 시작선이 하나다. 행에 바로 넣은 작은 아바타도 뒤에 빈 폭을 두어 앞 칸 폭을 채운다.
 - 앞 칸이 모두 아이콘·아바타인 목록에서는 앞 표시 없는 행의 본문을 앞 칸 폭 + 칸 사이만큼 밀어, 모든 행의 제목이 한 x에서 시작한다. 좁은 폭에서 본문 아래 줄로 내려간 메타·동작도 같이 밀려 본문과 같은 x에 선다. 앞 칸에 번호 글자·사진·썸네일처럼 폭을 모르는 것이 있으면 밀지 않고, 앞 표시 없는 행은 앞 표시와 같은 x(행 시작선)에 선다.
 - 좁은 폭에서 행이 두 칸 격자로 바뀔 때 행에 바로 넣은 아바타도 앞 칸처럼 첫 칸에 남는다. 위로 쌓이지 않는다.
-- 쪽 검사 「절 안 시작선」(`tools/capture/audit.mjs`)이 상자 밖 목록의 행·묶음 머리·목록 안 빈 상태마다 첫 글자·앞 표시의 x가 목록 왼쪽 끝과 같은지(허용 0.5px) 잰다. 카드·카드 목록 안 목록까지 모든 목록에서 앞 표시 있는 행끼리 제목 x가 같은지, 앞 표시 없는 행의 본문이 그 제목 x나 앞 표시 x에 서는지, 아래 줄 메타·동작이 본문 x에 서는지도 잰다.
 - 화면 폭 600px 미만에서 카드 목록(`ui-list--card`)은 바깥 상자를 버리고 화면 끝까지 붙는다. 쪽 여백(`--page-gutter`)만큼 음수 여백을 쓰고, 좌우 테두리·모서리·안쪽 여백을 없애고 위·아래 선만 `border-subtle`로 남긴다. 바탕은 페이지 바탕(`bg`)이다. 행 좌우 여백이 `--page-gutter`와 같아져 행 글자가 쪽 제목과 같은 선(16px)에서 시작한다. 카드(`ui-card`)·대화상자·서랍·바닥 시트·팝오버·앱 틀 상세 안, 그리고 `data-bleed="off"`를 단 요소 안에서는 상자 그대로다.
 - 눌리는 행(`a`·`button`·`role="option"`)은 포인터를 올리면(`hover: hover` 화면만) `surface-hover`, 누르는 동안 `surface-pressed`다.
 - 390px 캡처에서 볼 것: 본문이 한 글자씩 꺾이지 않는가, 내려간 시간·동작이 본문 시작선에 맞는가.

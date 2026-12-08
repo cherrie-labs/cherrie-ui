@@ -8,8 +8,11 @@
 - 컴포넌트·템플릿: components/<이름>/README.md(절 이름 그대로), 예시 묶음 코드와 키 표·색 대비·관련 부품은 component_doc.py 의 상세 데이터,
   쓰는 CSS·스크립트·아이콘은 dist/components.json, 템플릿 전체 마크업은 preview.html.
 - 기초: docs/foundations/<쪽>.md 와 tokens.json(data.js 의 토큰 값, 검색 색인이 정한 토큰 → 기초 쪽 짝).
-- 안내: USING.md · docs/principles.md · patterns.md · copy.md · CHANGELOG.md · docs/maintaining.md · docs/repository.md · docs/extending.md.
-- 샘플 사이트: examples/sample-site/<폴더>/README.md 와 capture.json(samples.py).
+- 안내: USING.md · docs/extending.md · docs/principles.md · patterns.md · copy.md.
+- 샘플 사이트: examples/sample-site/<폴더>/README.md 와 samples.py 가 읽은 쪽 목록.
+
+저장소를 고치는 사람용 글(빌드·시험·캡처 도구, CHANGELOG.md · docs/maintaining.md · docs/repository.md)은 옮기지 않는다.
+원천 마크다운은 rebase_md 가 public_scope.clean_md 로 걷어 낸 뒤 옮긴다.
 - 테마: themes/themes.json · themes/README.md.
 
 원천 마크다운의 상대 링크는 공개 주소로 바꾼다. 짝 문서가 있는 원천(컴포넌트 README, 기초 글, 문서 사이트 쪽)은 짝 문서 주소로 바꾼다.
@@ -22,6 +25,8 @@ import re
 from pathlib import Path
 import sys
 from urllib.parse import parse_qs, urlsplit
+
+from public_scope import clean_md
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -157,8 +162,7 @@ class Index:
             elif p["key"].startswith("foundations-"):
                 self.by_file[f"docs/foundations/{p['key'][len('foundations-'):]}.md"] = p
         for file, key in (("USING.md", "getting-started"), ("docs/principles.md", "principles"), ("patterns.md", "patterns"),
-                          ("copy.md", "content"), ("CHANGELOG.md", "changelog"), ("docs/maintaining.md", "contributing"),
-                          ("themes/README.md", "themes")):
+                          ("copy.md", "content"), ("docs/extending.md", "getting-started"), ("themes/README.md", "themes")):
             if f"{key}.html" in self.by_html:
                 self.by_file[file] = self.by_html[f"{key}.html"]
 
@@ -195,9 +199,10 @@ def abs_link(url, src_dir, index):
 
 
 def rebase_md(text, src_dir, index):
-    """코드 울타리 밖 마크다운 링크만 바꾼다. 울타리 안 글은 따라 쓸 코드라 그대로 둔다"""
+    """코드 울타리 밖 마크다운 링크만 바꾼다. 울타리 안 글은 따라 쓸 코드라 그대로 둔다.
+    저장소 개발용 글(빌드·시험·캡처 도구, 저장소에 들이는 절차)은 먼저 걷어 낸다(public_scope.py)"""
     out, fence = [], False
-    for line in text.split("\n"):
+    for line in clean_md(text).split("\n"):
         if line.lstrip().startswith("```"):
             fence = not fence
         elif not fence:
@@ -361,7 +366,7 @@ Index.link_page = link_page
 
 def meta_block(p, sources):
     out = [f"- 사람이 보는 쪽: <{SITE}{p['html']}>",
-           f"- 원천: {', '.join(f'<{x}>' for x in sources)}. 이 파일은 `{SYS}/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.",
+           f"- 원천: {', '.join(f'<{x}>' for x in sources)}",
            f"- 짝 문서 전체 목록: <{pub('llms.txt')}>"]
     return out
 
@@ -703,15 +708,6 @@ def guide_doc(p, common, files, lead):
     out += meta_block(p, [pub(f) for f in files]) + [""]
     for f in files:
         text = rebase_md((ROOT / f).read_text(), os.path.dirname(f), common.index)
-        if f == "CHANGELOG.md":
-            intro, secs = split_sections(text)
-            # 날짜 절 하나가 50KB 를 넘기도 해 맨 위(가장 최근) 절만 옮기고, 나머지는 날짜와 사람용 쪽 주소만 적는다
-            out += [re.sub(r"\A# [^\n]*\n+", "", intro).strip(), "",
-                    f"아래는 가장 최근 날짜 절 그대로다. 전체 기록은 <{pub('CHANGELOG.md')}>.", ""]
-            if secs:
-                out += section(secs[0][0], secs[0][1])
-            out += ["## 지난 날짜", ""] + [f"- {n}: <{SITE}changelog.html#d-{n}>" for n, _ in secs[1:]] + [""]
-            continue
         body = re.sub(r"\A# [^\n]*\n+", "", text.strip())
         # 원천의 ## 절을 그대로 두되, 여러 파일을 이을 때는 파일마다 절을 하나 연다
         if len(files) > 1:
@@ -797,7 +793,7 @@ def themes_doc(p, common):
 def playground_doc(p, common):
     out = [f"# {p['title']}", "",
            "사람이 HTML 을 고치며 바로 미리 보는 쪽이다. 에이전트가 따를 규칙은 이 쪽에 없다.", "",
-           *meta_block(p, [pub(f"{SYS}/playground.py")]), "",
+           *meta_block(p, [f"{SITE}playground.html"]), "",
            f"- 템플릿 코드는 {common.index.link_page('templates')}의 각 템플릿 짝 문서 「전체 마크업」에 있다.",
            f"- 부품 예시 코드는 {common.index.link_page('components')}의 각 컴포넌트 짝 문서 「예시 묶음」에 있다.",
            "- 놀이터 주소 `playground.html?template=<이름>`·`?component=<부품>&example=<묶음>`을 받았으면 그 템플릿·부품의 짝 문서를 연다.", ""]
@@ -819,7 +815,7 @@ def sample_doc(p, s, common):
     src = f"examples/sample-site/{d}/README.md"
     text = rebase_md((ROOT / src).read_text(), f"examples/sample-site/{d}", common.index)
     out = [f"# {s['name']}", "", f"Armatura 샘플 사이트(분야: {s.get('kind', '')}, 밀도: `{s.get('density', '')}`). {s.get('desc', '')}", ""]
-    out += meta_block(p, [pub(src), pub(f"examples/sample-site/{d}/capture.json")]) + [""]
+    out += meta_block(p, [pub(src)]) + [""]
     out += ["## 쪽", "", "| 쪽 | 공개 주소 |", "| --- | --- |"]
     for pg in s.get("pages", []):
         out.append(f"| {pg['title']} | {pub(f'examples/sample-site/{d}/{pg['file']}')} |")
@@ -838,12 +834,10 @@ def sample_doc(p, s, common):
 # ── 쓰기 ──
 
 GUIDES = {
-    "getting-started": (["USING.md"], "Armatura 를 다른 프로젝트에 붙이는 절차다(`USING.md` 그대로)."),
+    "getting-started": (["USING.md", "docs/extending.md"], "Armatura 를 다른 프로젝트에 붙이는 절차(`USING.md`)와 제품 층에서 변형·테마·부품을 더하는 법(`docs/extending.md`)이다."),
     "principles": (["docs/principles.md"], "Armatura 원칙이다(`docs/principles.md` 그대로). 모든 화면이 따른다."),
     "patterns": (["patterns.md"], "되풀이되는 문제의 해법이다(`patterns.md` 그대로)."),
     "content": (["copy.md"], "화면 문구 규칙과 표준 문구다(`copy.md` 그대로). 원칙의 「내용 원칙」은 원칙 짝 문서에 있다."),
-    "changelog": (["CHANGELOG.md"], "Armatura 변경 기록이다. 복사해 간 제품이 따라잡을 때 읽는다."),
-    "contributing": (["docs/maintaining.md", "docs/repository.md", "docs/extending.md"], "Armatura 저장소를 고치는 순서와 저장소 지도, 변형·확장하는 법이다."),
 }
 
 
@@ -899,7 +893,7 @@ def llms_txt(plist, common, size):
     out = ["# Armatura", "", f"> {what}", "",
            "이 파일은 에이전트가 Armatura 로 화면을 만들 때 여는 목록이다. 문서 사이트 쪽마다 짝을 이루는 에이전트용 마크다운(짝 문서)이 있다. "
            f"짝 문서 하나에 불러올 파일 · 마크업 · 해야 할 것과 하지 말 것 · 좁은 폭 · 접근성 · 끝나면 확인할 것이 다 있다. "
-           f"`examples/sample-site/system/build.py`가 원천에서 만든다. 저장소 진입 안내는 <{pub('AGENTS.md')}>.", "",
+           f"저장소 진입 안내는 <{pub('AGENTS.md')}>.", "",
            DEV_LINE, "",
            f"짝 문서를 모두 이은 llms-full.txt 는 두지 않는다. {len(plist)}개를 이으면 {size // 1024:,}KB 라 한 번에 읽기에 크다. 일에 필요한 짝 문서만 연다.", ""]
     out += start_order(common)

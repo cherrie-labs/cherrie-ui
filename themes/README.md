@@ -20,9 +20,18 @@
 
 주 단추는 견본 테마에서도 검정이다. 상점처럼 `data-preset="consumer"`를 단 손님 화면에서만 브랜드 색 면이 된다(`docs/foundations/color.md` 「소비자 화면 프리셋」).
 
-## 만들고 검사하기
+## 내 테마 만들기
 
-`themes.json`이 원천이고 `*.css`는 만들어진 파일이다. 손으로 고치지 않는다. `themes.json`에서 뺀 테마의 파일은 `build_themes.py`가 지운다. 지우는 것은 머리줄 「build_themes.py 가 만들었다」가 있는 파일뿐이다. 손으로 만든 `themes/my-brand.css` 같은 파일은 그대로 두고 알림만 찍는다.
+원본을 받은 폴더의 `themes.json`에 한 벌을 더하고 `python3 scripts/build_tokens.py`로 `themes/<id>.css`를 만든다. `*.css`는 만들어진 파일이라 손으로 고치지 않는다. 만든 뒤 `python3 scripts/check_contrast.py`로 견본 테마마다 두 테마 × 프리셋 대비와 키·위험 색상각을 잰다.
+
+- 브랜드 색은 대표색(`brand`) 하나만 적는다. `scripts/brand.py`와 같은 계산으로 열 단계를 만든다(대표색이 `brand-400`, `brand-500`이 흰 글자와 4.5:1, `brand-600`이 흰 바탕 위 4.5:1).
+- 대표색의 색상각이 위험 빨강(`danger`, 33도)과 30도 안쪽이면 `check_contrast.py`가 실패한다. 키 표시가 오류로 읽히기 때문이다.
+- 네 묶음 밖의 칸(의미 토큰, `radius-none`·`radius-full`, `photo-ring`)을 적으면 `build_tokens.py`가 테마를 만들다 무엇이 틀렸는지 적고 멈춘다.
+- 그림자는 `light`·`dark` 두 값을 다 적는다. 어두운 테마의 떠 있는 면은 그림자에 고리를 더하는 자리가 따로다.
+
+## 저장소에서 만들고 검사하기
+
+`themes.json`에서 뺀 테마의 파일은 `build_themes.py`가 지운다. 지우는 것은 머리줄 「themes/themes.json 에서 만든 파일이다」(2026-12-08 전 파일은 「build_themes.py 가 만들었다」)가 있는 파일뿐이다. 손으로 만든 `themes/my-brand.css` 같은 파일은 그대로 두고 알림만 찍는다.
 
 ```sh
 python3 scripts/build_tokens.py          # tokens.css 와 함께 themes/*.css 를 다시 쓴다
@@ -30,8 +39,3 @@ python3 scripts/build_themes.py --check  # themes/*.css 가 themes.json 과 같�
 python3 scripts/check_contrast.py        # 견본 테마마다 두 테마 × 프리셋 대비, 키·위험 색상각
 python3 scripts/test_build_themes.py     # 원천 규칙·만든 CSS·대비 검사의 시험
 ```
-
-- 브랜드 색은 대표색(`brand`) 하나만 적는다. `scripts/brand.py`와 같은 계산으로 열 단계를 만든다(대표색이 `brand-400`, `brand-500`이 흰 글자와 4.5:1, `brand-600`이 흰 바탕 위 4.5:1).
-- 대표색의 색상각이 위험 빨강(`danger`, 33도)과 30도 안쪽이면 `check_contrast.py`가 실패한다. 키 표시가 오류로 읽히기 때문이다.
-- 네 묶음 밖의 칸(의미 토큰, `radius-none`·`radius-full`, `photo-ring`)을 적으면 `build_themes.py`가 무엇이 틀렸는지 적고 멈춘다.
-- 그림자는 `light`·`dark` 두 값을 다 적는다. 어두운 테마의 떠 있는 면은 그림자에 고리를 더하는 자리가 따로다.

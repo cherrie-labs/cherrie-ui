@@ -3,7 +3,7 @@
 Armatura 템플릿(화면 견본, 분류: 앱 틀, 밀도: `regular`). 왼쪽 탐색, 읽는 본문, 오른쪽 목차로 이루어진 문서 쪽 견본이다. 겉 틀은 앱 틀(`ui-app-shell`)이고, 본문은 읽는 쪽 틀(`ui-page data-frame="read"`)이다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=TemplateDocs>
-- 원천: <https://yjun1806.github.io/armatura/components/TemplateDocs/README.md>, <https://yjun1806.github.io/armatura/components/TemplateDocs/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/TemplateDocs/README.md>, <https://yjun1806.github.io/armatura/components/TemplateDocs/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 이 템플릿 스타일로 만들기

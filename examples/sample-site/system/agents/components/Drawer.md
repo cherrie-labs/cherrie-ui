@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 겹침). 화면 오른쪽(기본)·왼쪽·아래에서 들어오는 패널이며, 아래 변형은 휴대폰 시트가 된다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=Drawer>
-- 원천: <https://yjun1806.github.io/armatura/components/Drawer/README.md>, <https://yjun1806.github.io/armatura/components/Drawer/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/Drawer/README.md>, <https://yjun1806.github.io/armatura/components/Drawer/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일

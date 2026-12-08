@@ -2,11 +2,11 @@
 
 > 프레임워크 없는 HTML 마크업과 `ui-` 클래스, CSS 변수 토큰으로 된 웹 디자인 시스템이다. 화면 견본(템플릿) 21종을 포함해 컴포넌트 122개가 있고, 설치하지 않고 복사해 가서 내 것으로 만든다.
 
-이 파일은 에이전트가 Armatura 로 화면을 만들 때 여는 목록이다. 문서 사이트 쪽마다 짝을 이루는 에이전트용 마크다운(짝 문서)이 있다. 짝 문서 하나에 불러올 파일 · 마크업 · 해야 할 것과 하지 말 것 · 좁은 폭 · 접근성 · 끝나면 확인할 것이 다 있다. `examples/sample-site/system/build.py`가 원천에서 만든다. 저장소 진입 안내는 <https://yjun1806.github.io/armatura/AGENTS.md>.
+이 파일은 에이전트가 Armatura 로 화면을 만들 때 여는 목록이다. 문서 사이트 쪽마다 짝을 이루는 에이전트용 마크다운(짝 문서)이 있다. 짝 문서 하나에 불러올 파일 · 마크업 · 해야 할 것과 하지 말 것 · 좁은 폭 · 접근성 · 끝나면 확인할 것이 다 있다. 저장소 진입 안내는 <https://yjun1806.github.io/armatura/AGENTS.md>.
 
 판: 개발 사본이라 판 번호가 없다. 공개 사이트는 배포할 때 이 줄에 판 번호를 찍는다. 판 목록과 바뀐 내용은 <https://github.com/yjun1806/armatura/releases>.
 
-짝 문서를 모두 이은 llms-full.txt 는 두지 않는다. 153개를 이으면 4,084KB 라 한 번에 읽기에 크다. 일에 필요한 짝 문서만 연다.
+짝 문서를 모두 이은 llms-full.txt 는 두지 않는다. 151개를 이으면 3,986KB 라 한 번에 읽기에 크다. 일에 필요한 짝 문서만 연다.
 
 ## 시작 순서
 
@@ -46,8 +46,6 @@
 - [샘플 사이트](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/samples.md)
 - [패턴](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/patterns.md)
 - [문구](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/content.md)
-- [변경 기록](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/changelog.md)
-- [고치는 법](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/contributing.md)
 
 ## 기초 규칙
 

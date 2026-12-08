@@ -3,7 +3,7 @@
 Armatura 원칙이다(`docs/principles.md` 그대로). 모든 화면이 따른다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/principles.html>
-- 원천: <https://yjun1806.github.io/armatura/docs/principles.md>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/docs/principles.md>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 문서 사이트 「원칙」 쪽(`principles.html`)의 글이다. 「뼈대와 살」 표의 「기본 스타일(Base)」 행은 「테마」 쪽 첫 항목 설명이 된다.

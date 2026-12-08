@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 내용). 다른 사람의 말을 따옴표 기호와 출처 줄로 보이는 인용. 옆줄 강조 대신 큰 따옴표 기호로 인용임을 알린다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=Blockquote>
-- 원천: <https://yjun1806.github.io/armatura/components/Blockquote/README.md>, <https://yjun1806.github.io/armatura/components/Blockquote/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/Blockquote/README.md>, <https://yjun1806.github.io/armatura/components/Blockquote/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일

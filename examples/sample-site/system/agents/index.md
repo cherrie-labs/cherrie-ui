@@ -3,7 +3,7 @@
 프레임워크 없는 HTML 마크업과 `ui-` 클래스, CSS 변수 토큰으로 된 웹 디자인 시스템이다. 화면 견본(템플릿) 21종을 포함해 컴포넌트 122개가 있고, 설치하지 않고 복사해 가서 내 것으로 만든다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/index.html>
-- 원천: <https://yjun1806.github.io/armatura/README.md>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/README.md>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 - 판: 개발 사본이라 판 번호가 없다. 공개 사이트는 배포할 때 이 줄에 판 번호를 찍는다. 판 목록과 바뀐 내용은 <https://github.com/yjun1806/armatura/releases>.
 
@@ -35,7 +35,7 @@
 
 `…/system/`은 `https://yjun1806.github.io/armatura/examples/sample-site/system/`이다. `file://`로 받은 저장소 안 주소도 같은 규칙으로 바꾸고, 그 저장소의 `examples/sample-site/system/agents/` 파일을 연다. `#preview=`는 그 값(템플릿 이름)만 쓰고 뒤의 `&width=`·`&theme=`는 뗀다. 그 밖의 `#…` 절 주소와 `scenario`·`theme`·`example` 같은 다른 쿼리는 떼고 연다.
 
-전체 목록은 <https://yjun1806.github.io/armatura/llms.txt>에 종류별로 있다. 짝 문서는 153개다.
+전체 목록은 <https://yjun1806.github.io/armatura/llms.txt>에 종류별로 있다. 짝 문서는 151개다.
 
 ## 쓰는 법
 

@@ -1,6 +1,6 @@
 # Armatura 규칙 요약
 
-<!-- 손으로 고치지 않는다. Armatura 원본의 scripts/build_rules.py 가 USING.md·docs/ 에서 만든다. 원본 CHANGELOG.md 2026-12-09 절까지. -->
+<!-- 손으로 고치지 않는다. Armatura 원본의 USING.md·docs/ 에서 만든 요약이다. 원본 CHANGELOG.md 2026-12-09 절까지. -->
 
 이 프로젝트의 화면은 Armatura의 토큰과 `ui-` 부품으로 짠다. 아래는 원본의 `USING.md` 절과 「간격」「상태 색」 절은 그대로, 나머지 `docs/` 규칙 절은 항목마다 첫 문장(짧거나 예외를 말하면 둘째 문장까지)만 옮긴 것이다.
 
@@ -239,7 +239,7 @@
 
 원천: `USING.md` 첫 절 앞 목록
 
-- 원본: https://github.com/yjun1806/armatura (공개) · 로컬 `~/Documents/projects/armatura`
+- 원본: https://github.com/yjun1806/armatura (공개). 이 문서는 원본을 내려받은 폴더를 「원본을 받은 폴더」라 부른다.
 - 둘러보기: 문서 사이트 https://yjun1806.github.io/armatura/examples/sample-site/system/ (컴포넌트·템플릿을 눌러 볼 수 있다)
 - 브라우저 기준선: 각 브라우저의 최신 판, Safari 26 이다. CSS가 `popover`·`@starting-style`·anchor positioning 을 쓰고, JS는 ES2022 문법이다(`<Armatura 원본>/docs/platform.md` 「브라우저와 플랫폼 기능」). 복사해 가는 프로젝트가 더 낮은 브라우저를 지원해야 하면 그 프로젝트에서 따로 바꾼다.
 

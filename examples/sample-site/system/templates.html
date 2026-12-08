@@ -82,7 +82,7 @@ SystemApp.boot((data, view) => {
 
   if (!list.length) {
     view.innerHTML = `${header()}${SystemApp.emptyState({ icon: "sidebar-simple", title: "아직 템플릿이 없다",
-      text: "components/Template<이름>/ 에 README.md 와 preview.html 을 만들고 build.py 를 다시 실행하면 이 쪽에 보인다.",
+      text: "부품 하나씩은 컴포넌트 쪽에서 볼 수 있다.",
       action: `<a class="ui-btn ui-btn--secondary" href="${esc(SystemApp.frame.href("components.html"))}">컴포넌트 보기</a>` })}`;
     return;
   }

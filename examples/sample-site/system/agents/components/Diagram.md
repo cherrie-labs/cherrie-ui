@@ -5,7 +5,7 @@ Armatura 컴포넌트(분류: 내용). 손으로 자리를 잡아 그리는 편�
 디자인 규칙은 [diagram-design](https://github.com/cathrynlavery/diagram-design)(cathrynlavery, MIT)의 철학을 Armatura 토큰에 맞춘 것이다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=Diagram>
-- 원천: <https://yjun1806.github.io/armatura/components/Diagram/README.md>, <https://yjun1806.github.io/armatura/components/Diagram/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/Diagram/README.md>, <https://yjun1806.github.io/armatura/components/Diagram/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일

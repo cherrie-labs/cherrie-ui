@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 사람). 사람이나 팀의 얼굴 사진 또는 머리글자를 동그랗게 보이는 표시이며, 겹친 묶음도 있다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=Avatar>
-- 원천: <https://yjun1806.github.io/armatura/components/Avatar/README.md>, <https://yjun1806.github.io/armatura/components/Avatar/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/Avatar/README.md>, <https://yjun1806.github.io/armatura/components/Avatar/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일

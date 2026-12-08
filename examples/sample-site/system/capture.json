@@ -39,7 +39,7 @@
     {
       "name": "system-component-datatable",
       "path": "component.html?name=DataTable",
-      "note": "상세: 표준 절(개요 미리보기·구성·변형 예시 셋·키 표·클래스 표·변경 기록), 쓴 곳 세 사이트"
+      "note": "상세: 표준 절(개요 미리보기·구성·변형 예시 셋·키 표·클래스 표), 쓴 곳 세 사이트"
     },
     {
       "name": "system-component-unused",
@@ -134,7 +134,7 @@
     {
       "name": "system-samples",
       "path": "samples.html",
-      "note": "샘플 사이트: 사이트 카드 아홉(썸네일·분야·밀도·한 줄 설명·설명·열기), 점검 순서. 왼쪽 탐색에 전체 목록과 사이트 아홉"
+      "note": "샘플 사이트: 사이트 카드 아홉(썸네일·분야·밀도·한 줄 설명·설명·열기). 왼쪽 탐색에 전체 목록과 사이트 아홉"
     },
     {
       "name": "system-samples-commerce",
@@ -245,16 +245,6 @@
       "name": "system-content",
       "path": "content.html",
       "note": "문구: 내용 원칙 + copy.md, 「쓴다/쓰지 않는다」 표는 DoDont 짝"
-    },
-    {
-      "name": "system-changelog",
-      "path": "changelog.html",
-      "note": "변경 기록: 날짜 Timeline과 날짜마다 고칠 것·새로 생긴 것"
-    },
-    {
-      "name": "system-contributing",
-      "path": "contributing.html",
-      "note": "고치는 법: 저장소 지도·확장법·README 절 통계·docs/maintaining.md"
     }
   ]
 }

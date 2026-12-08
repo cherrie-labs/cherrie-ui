@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 데이터). 카운트다운과 스톱워치. 시작·멈춤·재설정, 끝났다는 이벤트, 「N초 뒤 다시」 작은 변형이 있다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=Timer>
-- 원천: <https://yjun1806.github.io/armatura/components/Timer/README.md>, <https://yjun1806.github.io/armatura/components/Timer/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/Timer/README.md>, <https://yjun1806.github.io/armatura/components/Timer/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일

@@ -3,7 +3,7 @@
 Armatura 템플릿(화면 견본, 분류: 로그인, 밀도: `regular`). 가운데 카드 하나로 이루어진 로그인 화면 견본이다. 화면 전체가 쪽 틀(`ui-page`)이고, 카드 안 제목과 설명은 쪽 머리(`ui-page-header`)다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=TemplateAuth>
-- 원천: <https://yjun1806.github.io/armatura/components/TemplateAuth/README.md>, <https://yjun1806.github.io/armatura/components/TemplateAuth/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/TemplateAuth/README.md>, <https://yjun1806.github.io/armatura/components/TemplateAuth/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 이 템플릿 스타일로 만들기

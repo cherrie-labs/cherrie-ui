@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 상태). 화면 안에 계속 남아 상태를 알리는 알림 상자다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=Alert>
-- 원천: <https://yjun1806.github.io/armatura/components/Alert/README.md>, <https://yjun1806.github.io/armatura/components/Alert/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/Alert/README.md>, <https://yjun1806.github.io/armatura/components/Alert/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일

@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 탐색). 휴대폰 아래 탭 막대와, 위쪽 막대의 메뉴 단추로 여는 전체 화면 메뉴다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=MobileNav>
-- 원천: <https://yjun1806.github.io/armatura/components/MobileNav/README.md>, <https://yjun1806.github.io/armatura/components/MobileNav/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/MobileNav/README.md>, <https://yjun1806.github.io/armatura/components/MobileNav/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일

@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 탐색). 서비스 이름·주요 링크·동작을 가로로 놓은 위쪽 내비게이션 막대다. 스크롤하면 그림자가 생긴다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=TopNav>
-- 원천: <https://yjun1806.github.io/armatura/components/TopNav/README.md>, <https://yjun1806.github.io/armatura/components/TopNav/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/TopNav/README.md>, <https://yjun1806.github.io/armatura/components/TopNav/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일

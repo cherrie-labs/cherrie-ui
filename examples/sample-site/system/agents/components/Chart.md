@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 데이터). 막대·선·스파크라인 차트. 라이브러리 없이 인라인 SVG로 그리고, 색은 `data-1`~`data-8` 토큰이라 테마가 바뀌어도 다시 그리지 않는다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=Chart>
-- 원천: <https://yjun1806.github.io/armatura/components/Chart/README.md>, <https://yjun1806.github.io/armatura/components/Chart/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/Chart/README.md>, <https://yjun1806.github.io/armatura/components/Chart/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일

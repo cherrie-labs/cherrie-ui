@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 데이터). 목록·표 위의 도구 한 줄이다. 찾기·거르기·정렬과 동작을 성격별로 묶고, 묶음 사이를 간격으로 갈라 「무엇을 보고 있나」와 「무엇을 할 수 있나」가 섞이지 않게 한다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=FilterBar>
-- 원천: <https://yjun1806.github.io/armatura/components/FilterBar/README.md>, <https://yjun1806.github.io/armatura/components/FilterBar/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/FilterBar/README.md>, <https://yjun1806.github.io/armatura/components/FilterBar/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일

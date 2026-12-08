@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 내용). 대화 목록이다. 내 말은 오른쪽 말풍선, 상대·AI의 말은 왼쪽에 말풍선 없이 글로 두고, 보내는 중·실패·입력 중·근거를 같은 틀로 보인다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=Chat>
-- 원천: <https://yjun1806.github.io/armatura/components/Chat/README.md>, <https://yjun1806.github.io/armatura/components/Chat/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/Chat/README.md>, <https://yjun1806.github.io/armatura/components/Chat/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일

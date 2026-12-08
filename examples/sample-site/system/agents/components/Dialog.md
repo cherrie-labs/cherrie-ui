@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 겹침). 화면을 막고 그 위에 뜨는 대화상자이며, 휴대폰에서는 아래에서 올라오는 시트가 된다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=Dialog>
-- 원천: <https://yjun1806.github.io/armatura/components/Dialog/README.md>, <https://yjun1806.github.io/armatura/components/Dialog/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/Dialog/README.md>, <https://yjun1806.github.io/armatura/components/Dialog/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일

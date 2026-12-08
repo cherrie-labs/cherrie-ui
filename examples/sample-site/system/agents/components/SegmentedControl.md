@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 동작). 값 하나를 고르는 알약 선택 칸. 고른 칸으로 흰 알약이 미끄러진다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=SegmentedControl>
-- 원천: <https://yjun1806.github.io/armatura/components/SegmentedControl/README.md>, <https://yjun1806.github.io/armatura/components/SegmentedControl/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/SegmentedControl/README.md>, <https://yjun1806.github.io/armatura/components/SegmentedControl/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일

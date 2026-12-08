@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 입력). 시각을 직접 쓰거나 간격 목록에서 고르는 입력이다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=TimeInput>
-- 원천: <https://yjun1806.github.io/armatura/components/TimeInput/README.md>, <https://yjun1806.github.io/armatura/components/TimeInput/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/TimeInput/README.md>, <https://yjun1806.github.io/armatura/components/TimeInput/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일

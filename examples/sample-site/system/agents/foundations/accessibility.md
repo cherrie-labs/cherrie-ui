@@ -3,7 +3,7 @@
 Armatura 기초 규칙. 문서 사이트 「접근성」 쪽(`foundations-accessibility.html`)의 규칙 글이다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/foundations-accessibility.html>
-- 원천: <https://yjun1806.github.io/armatura/docs/foundations/accessibility.md>, <https://yjun1806.github.io/armatura/tokens.json>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/docs/foundations/accessibility.md>, <https://yjun1806.github.io/armatura/tokens.json>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일
@@ -142,7 +142,7 @@ Armatura 기초 규칙. 문서 사이트 「접근성」 쪽(`foundations-access
 - **누름은 작게 줄어든다.** 단추(`ui-btn`)·토글 단추·분할 선택 칸·필터 칩은 `:active`에서 `scale: var(--scale-medium)`(0.97)이다. 꺼진 단추와 `aria-busy="true"` 단추는 줄지 않는다.
 - 키보드 포커스는 모든 요소가 같다: `focus-ring` 2px 실선, 오프셋 2px. `:focus-visible`에만 그리고, 지우지 않는다. 예외는 스크립트가 옮긴 포커스다. 오류 요약·결과 알림·절 제목처럼 `tabindex="-1"`로 포커스만 받는 자리(Tab으로 닿지 않는 곳)에는 링을 그리지 않는다. 낭독기에 읽을 자리를 알리는 포커스라 링이 뜻을 더하지 않고, 빨강·초록 알림 테두리 밖에 파란 테가 한 겹 더 생긴다.
 - 꺼짐은 `text-disabled` 글자로 알린다. 흐리게(opacity) 만들지 않는다. 입력 칸(입력·선택 상자·태그 입력·숫자·OTP·기간)은 `control-disabled` 바탕을 더하고, 칸 안 태그는 흰 면(`surface`)으로 띄워 모양을 남긴다. 토글 단추는 바탕 없이 글자색만 낮춘다 — 회색 바탕을 두면 고른 칸(`accent-soft`)과 같은 회색이라 꺼짐이 고름처럼 보인다.
-- **상태 면은 놓인 면과 1.1:1 이상이다(두 테마 모두).** 고른 알약·눌린 토글·지금 항목·꺼진 칸·옆 띠처럼 면으로 상태를 보이는 자리는 바탕 대비가 1.1:1 이상이거나 1px 고리(`border`)를 둔다. 어두운 테마에서 `surface`와 `surface-sunken`은 1.07:1 이라 이 둘만으로 고름·꺼짐을 가를 수 없다. `scripts/check_contrast.py`가 토큰 짝을, 캡처 검사의 「상태 면 대비」가 그린 화면을 잰다.
+- **상태 면은 놓인 면과 1.1:1 이상이다(두 테마 모두).** 고른 알약·눌린 토글·지금 항목·꺼진 칸·옆 띠처럼 면으로 상태를 보이는 자리는 바탕 대비가 1.1:1 이상이거나 1px 고리(`border`)를 둔다. 어두운 테마에서 `surface`와 `surface-sunken`은 1.07:1 이라 이 둘만으로 고름·꺼짐을 가를 수 없다.
 - 오류는 `aria-invalid="true"`로 걸고, 테두리 `danger`와 그 아래 `danger-text` 문장이 같이 간다.
 - 불러오는 중은 자리 모양을 아는 곳이면 `Skeleton`, 단추 안이면 `ui-spinner`다. 진행률을 모르면 숫자를 지어내지 않는다.
 

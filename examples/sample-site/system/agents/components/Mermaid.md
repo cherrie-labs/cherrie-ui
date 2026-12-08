@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 내용). Mermaid 문법으로 쓴 흐름도·시퀀스·상태도를 그리는 틀이다. 머리줄(제목·「다이어그램/원문」 탭·확대·축소·맞추기·원문 복사)과 그림 밑 설명(figcaption), 그리는 중·문법 오류 상태를 갖는다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=Mermaid>
-- 원천: <https://yjun1806.github.io/armatura/components/Mermaid/README.md>, <https://yjun1806.github.io/armatura/components/Mermaid/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/Mermaid/README.md>, <https://yjun1806.github.io/armatura/components/Mermaid/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일
@@ -331,7 +331,7 @@ README에 좁은 폭 절이 없다. 공통 규칙은 [레이아웃](https://yjun
 ## 행동
 
 - `data-ui="mermaid"` 가 `window.mermaid` 를 `securityLevel: 'strict'`, `theme: 'base'` 로 초기화한다. `themeVariables` 는 지금 계산된 CSS 변수(`--surface`, `--text`, `--border-strong`, `--font-sans` 등)에서 읽는다.
-- 화면에 들어올 때 그린다(IntersectionObserver). 그리는 중에는 Skeleton 이 보인다. 틀의 `data-state` 가 `idle`(아직 안 그림)·`loading`(그리는 중)·`drawn`(그림)·`error`(문법 오류) 중 지금 상태를 알린다. 캡처 도구는 `idle` 인 틀을 `__armaturaMermaid.redraw()` 로 그리게 하고 `drawn`·`error` 가 될 때까지 기다린다.
+- 화면에 들어올 때 그린다(IntersectionObserver). 그리는 중에는 Skeleton 이 보인다. 틀의 `data-state` 가 `idle`(아직 안 그림)·`loading`(그리는 중)·`drawn`(그림)·`error`(문법 오류) 중 지금 상태를 알린다.
 - `data-theme` 이 바뀌면 다시 그린다.
 - 그림 `svg`는 `role="img"`다. 원문에 `accTitle`·`accDescr` 가 있으면 라이브러리가 단 제목·설명 연결을 쓰고, 없으면 `data-title` 로 `aria-label` 을 단다.
 - 그림 밑 설명(`figcaption`)은 `data-caption` 이 먼저이고, 없으면 `accDescr` 문장이다. 둘 다 없으면 만들지 않는다.

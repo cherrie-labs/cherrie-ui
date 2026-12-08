@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 탐색). 쪽 안의 절로 건너가는 목차다. 넓은 폭에서는 본문 옆에 붙어 따라오며 지금 읽는 절을 표시하고, 좁은 폭에서는 본문 위의 접힌 단추 한 줄이 된다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=TableOfContents>
-- 원천: <https://yjun1806.github.io/armatura/components/TableOfContents/README.md>, <https://yjun1806.github.io/armatura/components/TableOfContents/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/TableOfContents/README.md>, <https://yjun1806.github.io/armatura/components/TableOfContents/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일

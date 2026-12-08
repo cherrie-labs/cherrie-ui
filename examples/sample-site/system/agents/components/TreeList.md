@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 데이터). 프로젝트 폴더처럼 부모와 자식이 있는 자료를 탐색하는 트리다. 단일 선택과 부모의 일부 선택 상태를 표시하는 체크 트리를 제공한다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=TreeList>
-- 원천: <https://yjun1806.github.io/armatura/components/TreeList/README.md>, <https://yjun1806.github.io/armatura/components/TreeList/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/TreeList/README.md>, <https://yjun1806.github.io/armatura/components/TreeList/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일

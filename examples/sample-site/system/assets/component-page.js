@@ -2,7 +2,7 @@
    모든 부품이 같은 차례의 표준 절을 쓴다. 글은 build.py(component_doc.py)가 만든 window.SystemComponentDocs 에서만 온다.
    원천에 없는 절은 그리지 않는다(「개요」·「샘플에서 쓴 곳」만 늘 있다).
      개요 → 언제 쓰나 → 구성 요소(템플릿은 「구성」) → 변형과 상태 → 해야 할 것과 하지 말 것 → 접근성과 키보드 → 휴대폰 모양 → 코드
-     → 클래스·속성·이벤트·토큰 → 관련 부품 → 샘플에서 쓴 곳 → 변경 기록
+     → 클래스·속성·이벤트·토큰 → 관련 부품 → 샘플에서 쓴 곳
    표준 절에 잇지 못한 README 절(Chart 「색」, AppShell 「머리 막대」 …)은 쪽 끝에 몰지 않고 「변형과 상태」 바로 뒤에 README 절 이름 그대로 하나씩 둔다.
    README 「행동」 가운데 키·접근성 문장을 뺀 나머지와 「움직임」은 그 뒤 「행동과 움직임」 절이다. 옛 주소 #s-more 는 그 첫 절로 간다.
    템플릿(화면 견본, data.templates)도 이 쪽을 쓴다. 자기 클래스·스크립트가 없어 「클래스·속성·이벤트·토큰」「샘플에서 쓴 곳」을 그리지 않고,
@@ -40,7 +40,7 @@
       view.innerHTML = `${crumb(name || "없음")}${S.emptyState({ icon: templateLike ? "sidebar-simple" : "squares-four",
         /* 목록 자체가 비었으면(data.js 를 비운 채 만들었을 때) 주소의 이름이 없다고 말하지 않는다. 있는 부품을 없다고 하면 틀린 말이 된다 */
         title: !(templateLike ? templates : list).length ? (templateLike ? "템플릿 목록이 비어 있다" : "컴포넌트 목록이 비어 있다") : templateLike ? `「${name}」 템플릿이 없다` : name ? `「${name}」 컴포넌트가 없다` : "컴포넌트 이름이 주소에 없다",
-        text: !(templateLike ? templates : list).length ? "assets/data.js 에 읽을 항목이 하나도 없다. python3 examples/sample-site/system/build.py 로 다시 만든다." : "이름의 대소문자를 확인하거나 목록에서 고른다.",
+        text: !(templateLike ? templates : list).length ? "문서 데이터(assets/data.js)에 읽을 항목이 하나도 없다. 쪽을 새로 고친다." : "이름의 대소문자를 확인하거나 목록에서 고른다.",
         action: `<a class="ui-btn ui-btn--secondary" href="${esc(S.frame.href(parent.href))}">${templateLike ? "템플릿 목록" : "컴포넌트 목록"}</a>` })}`;
       return;
     }
@@ -322,21 +322,6 @@
     }
     if (!tpl) add("s-usage", "샘플에서 쓴 곳", usage(), c.usedIn && c.usedIn.length ? "샘플 사이트 쪽의 HTML과 그 쪽이 부르는 스크립트에서 이 부품의 클래스·행동·API를 글자로 찾았다. 주석 속 이름도 걸리므로 수는 추정치다." : "");
 
-    if (doc) {
-      /* 변경 기록: CHANGELOG.md 가운데 이 부품 이름이나 클래스가 나오는 항목 */
-      if (doc.changes.length) {
-        const byDate = [];
-        doc.changes.forEach(e => {
-          let g = byDate.find(x => x.date === e.date);
-          if (!g) byDate.push(g = { date: e.date, items: [] });
-          g.items.push(e);
-        });
-        add("s-changes", "변경 기록", byDate.map(g => `<div class="ui-stack ui-stack--item"><h3 class="ui-heading ui-heading--3">${esc(g.date)}</h3><ul class="ui-list ui-list--divided">${g.items.map(e => `<li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__meta"><span class="ui-tag">${esc(e.section)}</span></span><span class="ui-list__description app-doc-text">${md(e.text)}</span>${e.action ? `<span class="ui-list__description app-doc-text"><strong>${esc(e.actionLabel)}</strong> · ${md(e.action)}</span>` : ""}</span></div></li>`).join("")}</ul></div>`).join(""),
-          `${S.code("CHANGELOG.md")}에서 이 부품 이름이나 클래스가 나오는 항목 ${doc.changes.length}개를 골랐다.`);
-      }
-
-    }
-
     const readmeLink = c.readme ? `<a class="ui-link" href="${ROOT}${esc(c.name)}/README.md">README.md 원문</a>` : "";
     /* 쪽 머리(PageHeader): 1번 자리 경로 · 제목 + 분류 태그 · 설명 · 메타 줄. 절은 구분선 절(Section)이다.
        템플릿은 분류 태그가 템플릿 쪽의 그 분류 탭으로 가고, 메타 줄 첫 칸이 쓰임 대신 밀도다 */
@@ -346,12 +331,13 @@
     const first = tpl ? `밀도 ${esc(tpl.densityLabel)} · ${tpl.densitySet ? S.code(`data-density="${tpl.density}"`) : `${S.code("data-density")} 없음(기본값)`}` : esc(S.usageLine(c));
     view.innerHTML =
       `<header class="ui-page-header">${crumb(title)}<div class="ui-page-header__row"><h1 class="ui-page-header__title">${esc(title)}</h1>${tag}</div><p class="ui-page-header__desc">${c.summary ? md(c.summary) : "README.md 가 없다."}</p><p class="ui-page-header__meta app-doc-meta"><span>${first}</span>${readmeLink}${tpl ? `<button type="button" class="ui-link" data-tpl-view="${esc(c.name)}">크게 열기</button>` : `<a class="ui-link" href="${esc(preview)}" target="_blank" rel="noopener">미리보기만 따로 열기</a>`}${tpl ? `<a class="ui-link" href="${esc(S.frame.href(`playground.html?template=${encodeURIComponent(c.name)}`))}">놀이터에서 열기</a>` : ""}</p></header>` +
-      (doc ? "" : S.emptyState({ compact: true, icon: "file-text", title: "README.md 가 없어 표준 절을 만들지 못했다", text: `components/${c.name}/README.md 를 쓰고 build.py 를 다시 실행한다.` })) +
+      (doc ? "" : S.emptyState({ compact: true, icon: "file-text", title: "README.md 가 없어 표준 절을 만들지 못했다", text: "이 부품은 미리보기만 있다." })) +
       sections.map((s, i) => `<section class="ui-section${i ? " ui-section--divided" : ""}" aria-labelledby="${s.id}"><div class="ui-section__header"><div class="ui-section__heading"><h2 class="ui-section__title" id="${s.id}">${s.html ? s.title : esc(s.title)}</h2>${s.lead ? `<p class="ui-section__desc">${s.lead}</p>` : ""}</div></div>${s.body}</section>`).join("");
 
     /* 옛 주소 #s-more(쪽 끝 「더 읽기」)는 그 글이 옮겨 간 첫 절로 바꾼다. 쪽 틀의 #id 이동보다 먼저 주소만 바꾼다 */
-    if (location.hash === "#s-more") {
-      const to = sections.find(x => /^s-(readme-|behavior)/.test(x.id));
+    if (location.hash === "#s-more" || location.hash === "#s-changes") {
+      /* #s-changes: 변경 기록 절(CHANGELOG.md 에서 고른 항목)이 있던 때의 주소. 저장소 개발 기록이라 상세 쪽에서 뺐다. 쪽 첫 절로 보낸다 */
+      const to = location.hash === "#s-changes" ? sections[0] : sections.find(x => /^s-(readme-|behavior)/.test(x.id));
       if (to) history.replaceState(history.state, "", `#${to.id}`);
     }
 

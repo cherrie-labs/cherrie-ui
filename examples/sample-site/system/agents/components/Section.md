@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 배치). 화면 안의 절 머리. 제목과 건수, 보조 문장, 오른쪽 동작 단추를 한 줄에 묶는다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=Section>
-- 원천: <https://yjun1806.github.io/armatura/components/Section/README.md>, <https://yjun1806.github.io/armatura/components/Section/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/Section/README.md>, <https://yjun1806.github.io/armatura/components/Section/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일

@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 입력). 달 단위로 날짜를 보여 주고 하나 또는 기간을 고르게 하는 달력이다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=Calendar>
-- 원천: <https://yjun1806.github.io/armatura/components/Calendar/README.md>, <https://yjun1806.github.io/armatura/components/Calendar/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/Calendar/README.md>, <https://yjun1806.github.io/armatura/components/Calendar/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일

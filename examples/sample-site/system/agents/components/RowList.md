@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 데이터). 표처럼 열이 맞는 목록이다. 행마다 앞 표식·제목·분류·끝 칸이 같은 열 폭을 나눠 써서, 제목이 두 줄이 돼도 옆 칸이 위아래로 맞는다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=RowList>
-- 원천: <https://yjun1806.github.io/armatura/components/RowList/README.md>, <https://yjun1806.github.io/armatura/components/RowList/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/RowList/README.md>, <https://yjun1806.github.io/armatura/components/RowList/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일

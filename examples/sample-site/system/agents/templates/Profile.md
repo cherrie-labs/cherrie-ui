@@ -3,7 +3,7 @@
 Armatura 템플릿(화면 견본, 분류: 콘텐츠, 밀도: `regular`). 사람 한 명의 이름·역할·상태를 쪽 머리에 두고, 아래에 활동·맡은 일·소개 탭과 옆 칸의 팀·연락 카드를 두는 소개 쪽 견본이다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=TemplateProfile>
-- 원천: <https://yjun1806.github.io/armatura/components/TemplateProfile/README.md>, <https://yjun1806.github.io/armatura/components/TemplateProfile/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/TemplateProfile/README.md>, <https://yjun1806.github.io/armatura/components/TemplateProfile/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 이 템플릿 스타일로 만들기

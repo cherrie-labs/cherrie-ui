@@ -3,7 +3,7 @@
 Armatura 템플릿(화면 견본, 분류: 입력 폼, 밀도: `regular`). 입력 칸이 많은 긴 폼의 견본이다. 묶음·두 칸 행·오류 요약·하단 고정 제출 줄을 갖춘다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=TemplateForm>
-- 원천: <https://yjun1806.github.io/armatura/components/TemplateForm/README.md>, <https://yjun1806.github.io/armatura/components/TemplateForm/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/TemplateForm/README.md>, <https://yjun1806.github.io/armatura/components/TemplateForm/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 이 템플릿 스타일로 만들기

@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 배치). 제한된 높이나 너비 안에서 내용을 스크롤하는 영역이다. 얇은 스크롤바와 가장자리 선으로 아직 남은 내용이 있는지 표시한다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=ScrollArea>
-- 원천: <https://yjun1806.github.io/armatura/components/ScrollArea/README.md>, <https://yjun1806.github.io/armatura/components/ScrollArea/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/ScrollArea/README.md>, <https://yjun1806.github.io/armatura/components/ScrollArea/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일

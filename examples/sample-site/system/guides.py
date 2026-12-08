@@ -1,20 +1,18 @@
-"""안내 쪽(시작하기·기초·패턴·문구·변경 기록·고치는 법)의 데이터를 만든다(build.py 가 부른다). 표준 라이브러리만 쓴다.
+"""안내 쪽(시작하기·기초·패턴·문구)의 데이터를 만든다(build.py 가 부른다). 표준 라이브러리만 쓴다.
 
 글은 모두 저장소 원천에서 옮긴다. 이 파일은 마크다운을 블록 목록으로 바꾸고, 원천에서 사실을 뽑아 붙이기만 한다.
-  - 시작하기: USING.md 전체와 규칙 요약 파일(scripts/build_rules.py 가 만드는 dist/AGENTS.armatura.md 의 글)
+  - 시작하기: USING.md 전체, docs/extending.md 「변형하고 확장하는 법」, 규칙 요약 파일(scripts/build_rules.py 가 만드는 dist/AGENTS.armatura.md 의 글)
   - 기초: docs/foundations/<쪽>.md 의 절, tokens.json,
           vendor/phosphor(아이콘), dist 색인(아이콘을 쓰는 부품)
   - 패턴: patterns.md 의 절. 절 글에 나오는 부품·화면 견본·샘플 이름, 그 패턴을 「」로 부르는 부품 README
   - 문구: copy.md 의 절. 「쓴다」「쓰지 않는다」「대신」 열이 있는 표만 해야 할 것·하지 말 것 짝으로 바꾼다
-  - 변경 기록: CHANGELOG.md 의 날짜(## 절)
-  - 고치는 법: docs/maintaining.md, docs/repository.md 「저장소 지도」, docs/extending.md 「변형하고 확장하는 법」, 부품 README 절 이름 통계, preview.html 첫 줄
+저장소를 고치는 사람용 글(빌드·시험·캡처 도구, docs/maintaining.md · docs/repository.md · CHANGELOG.md)은 싣지 않는다. 원천 마크다운은 public_scope.clean_md 를 거쳐 읽는다.
 
 블록 꼴: {"t": "h", "level", "text", "id"} · {"t": "p", "text"} · {"t": "ul"|"ol", "items": [{"num"?, "blocks"}]}
         · {"t": "table", "head", "rows"} · {"t": "code", "lang", "text", "file"?, "label"?} · {"t": "quote", "blocks"}
         · {"t": "dodont", "context"?, "rows": [{"context"?, "do", "dont"}]}"""
 import re
 import sys
-from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -23,6 +21,7 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from build_dist import manifest  # noqa: E402
+from public_scope import clean_md, is_dev  # noqa: E402
 from usage import block  # noqa: E402
 
 LIST_ITEM = re.compile(r"^(\s*)([-*]|(\d+)\.)\s+(.*)$")
@@ -180,7 +179,7 @@ def slug(text):
 def sections(text, level=2, prefix="s", fixed=None):
     """문서를 {title, intro, sections:[{title, id, blocks}]} 로. 제목 고리 → 절 id 표도 돌려준다.
     fixed(제목 → id)에 든 절은 그 id 를 쓰고 번호를 세지 않는다. 문서 중간에 절을 더해도 다른 절의 번호 id 가 밀리지 않는다."""
-    bl = blocks(text)
+    bl = blocks(clean_md(text))
     title = ""
     if bl and bl[0]["t"] == "h" and bl[0]["level"] == 1:
         title = bl.pop(0)["text"]
@@ -228,7 +227,7 @@ def doc_section(path, title, level=2):
     m = re.search(rf"^{hashes} {re.escape(title)}\n(.*?)(?=^#{{1,{level}}} |\Z)", text, flags=re.S | re.M)
     if not m:
         raise SystemExit(f"{path} 에 「{title}」 절({hashes})이 없다. guides.py 를 고친다.")
-    return blocks(m.group(1))
+    return blocks(clean_md(m.group(1)))
 
 
 def walk_text(bl):
@@ -254,6 +253,7 @@ def walk_text(bl):
 USING_PASTE = "AI 도구에 붙여 넣기"
 USING_CHECK = "내 코드가 규칙을 지키나"
 USING_FIXED_IDS = {USING_PASTE: "u-paste", USING_CHECK: "u-check"}
+EXTEND = "변형하고 확장하는 법"
 
 
 def using():
@@ -274,6 +274,11 @@ def using():
     if len(prompts) != 1:
         raise SystemExit(f"USING.md 「{USING_PASTE}」 절에 안내문 코드 블록(```text)이 하나여야 한다. 지금 {len(prompts)}개")
     prompts[0].update({"lang": "", "label": "AI 도구에 붙여 넣을 안내문"})
+    # 제품 층에서 변형·테마·컴포넌트를 더하는 법(docs/extending.md)은 가져다 쓰는 사람이 쓰는 글이라 「하지 말 것」 앞에 둔다.
+    # 고치는 법 쪽이 있던 때의 옛 주소 contributing.html#k-extend 는 이 절(#u-extend)로 넘긴다
+    extend = {"title": EXTEND, "id": "u-extend", "role": "extend", "blocks": doc_section("docs/extending.md", EXTEND)}
+    at = next((i for i, sec in enumerate(doc["sections"]) if sec["title"] == "하지 말 것"), len(doc["sections"]))
+    doc["sections"].insert(at, extend)
     text = build_rules.render()
     doc["rules"] = {"file": f"dist/{build_rules.NAME}", "name": build_rules.NAME, "text": text,
                     "lines": text.count("\n"), "sections": re.findall(r"^## (.+)$", text, flags=re.M)}
@@ -374,115 +379,6 @@ def copy_doc():
     return relink(doc, anchors)
 
 
-# ── 변경 기록 ─────────────────────────────
-
-def changelog():
-    """CHANGELOG.md 의 ## 절은 날짜(2026-12-08) 하나다. 판(v0.1.N)마다의 변경은 GitHub 릴리스가 따로 쌓으므로 절 제목에 판을 쓰지 않는다.
-    절 id 는 날짜에서 만든다(`d-2026-12-08`). 위에서 매긴 순번이면 새 날짜 절을 열 때마다 밖에서 걸어 둔 고리가 다른 날을 가리킨다."""
-    doc, _ = sections((ROOT / "CHANGELOG.md").read_text(), prefix="v")
-    for s in doc["sections"]:
-        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", s["title"]):
-            raise SystemExit(f"CHANGELOG.md 의 ## 절 제목은 날짜(YYYY-MM-DD)다: 「{s['title']}」")
-        s["date"] = s["title"]
-        old, s["id"] = s["id"], f"d-{s['date']}"
-        for b in s["blocks"]:
-            if b["t"] == "h" and b.get("id", "").startswith(old + "-"):
-                b["id"] = s["id"] + b["id"][len(old):]
-        parts, intro = [], []
-        for b in s["blocks"]:
-            if b["t"] == "h" and b["level"] == 3:
-                parts.append({"title": b["text"], "id": b["id"], "blocks": []})
-            elif parts:
-                parts[-1]["blocks"].append(b)
-            else:
-                intro.append(b)
-        for p in parts:
-            p["count"] = sum(len(b["rows"]) if b["t"] == "table" else len(b["items"]) if b["t"] in ("ul", "ol") else 0
-                             for b in p["blocks"])
-        s["intro"], s["parts"] = intro, parts
-        del s["blocks"]
-    return doc
-
-
-# ── 고치는 법 ─────────────────────────────
-
-def item_text(bl, needle):
-    """블록 목록(목록 안까지)에서 needle 이 든 첫 글 덩어리. 목록 항목이면 그 항목의 첫 문단이다."""
-    for b in bl:
-        if b["t"] == "p" and needle in b["text"]:
-            return b["text"]
-        if b["t"] in ("ul", "ol"):
-            for it in b["items"]:
-                hit = item_text(it["blocks"], needle)
-                if hit:
-                    return hit
-        if b["t"] == "table":
-            for r in b["rows"]:
-                if needle in r[0]:
-                    return f"{r[0]}: {r[-1]}"
-    return ""
-
-
-COMMAND = re.compile(r"`((?:python3|node|npm) [^`]+)`")
-
-
-def add_steps(doc):
-    """부품을 더하는 순서. 단계마다 원천 문장을 그대로 옮기고 원천 위치를 단다. 명령은 그 문장의 백틱 속 명령이다."""
-    extend = doc_section("docs/extending.md", "변형하고 확장하는 법")
-    repo_map = doc_section("docs/repository.md", "저장소 지도")
-    comp_dir = doc_section("docs/repository.md", "컴포넌트 폴더")
-    after = next(x for x in doc["sections"] if x["title"] == "바꾼 뒤 할 일")
-    plan = [
-        (extend, "**새 컴포넌트 만들기:**", "docs/extending.md 「변형하고 확장하는 법」", None),
-        (repo_map, "`src/css`·`src/js`", "docs/repository.md 「저장소 지도」", None),
-        (comp_dir, "컴포넌트마다 `components/<이름>/README.md`", "docs/repository.md 「컴포넌트 폴더」", "k-readme"),
-        (after["blocks"], "`src/`를 바꿨으면", "docs/maintaining.md 「바꾼 뒤 할 일」", after["id"]),
-        (after["blocks"], "JS를 바꿨으면", "docs/maintaining.md 「바꾼 뒤 할 일」", after["id"]),
-        (after["blocks"], "check_contrast.py", "docs/maintaining.md 「바꾼 뒤 할 일」", after["id"]),
-        (after["blocks"], "capture.mjs", "docs/maintaining.md 「바꾼 뒤 할 일」", after["id"]),
-        (after["blocks"], "thumbs.mjs", "docs/maintaining.md 「바꾼 뒤 할 일」", after["id"]),
-    ]
-    lines = []
-    for bl, needle, source, anchor in plan:
-        text = item_text(bl, needle)
-        if not text:
-            raise SystemExit(f"{source}에 「{needle}」 줄이 없다. guides.py 의 add_steps 를 고친다.")
-        lines.append({"text": text, "source": source, "anchor": anchor or ""})
-    # 한 줄이 한 단계다
-    steps = [[x] for x in lines]
-    return [{"lines": st, "commands": [c for x in st for c in COMMAND.findall(x["text"]) if not c.startswith("npm ")]}
-            for st in steps]
-
-
-def contributing(groups):
-    doc, anchors = sections((ROOT / "docs" / "maintaining.md").read_text(), prefix="y")
-    # 부품 README 의 ## 절 이름이 몇 개 부품에 나오는가(많은 순)
-    heads, total = Counter(), 0
-    for d in sorted((ROOT / "components").iterdir()):
-        rd = d / "README.md"
-        if not rd.exists() or d.name in ("Cover", "Catalog"):
-            continue
-        total += 1
-        heads.update(set(re.findall(r"^## (.+)$", rd.read_text(), flags=re.M)))
-    first_lines = {}
-    for d in sorted((ROOT / "components").iterdir()):
-        pv = d / "preview.html"
-        if pv.exists():
-            first_lines.setdefault(d.name, pv.read_text().split("\n", 1)[0])
-    doc = relink(doc, anchors)
-    return {
-        "doc": doc,
-        "addSteps": add_steps(doc),
-        "map": doc_section("docs/repository.md", "저장소 지도"),
-        "extend": doc_section("docs/extending.md", "변형하고 확장하는 법"),
-        # 건수가 같으면 이름 순(set 순서는 실행마다 달라 data.js 가 재현되지 않는다)
-        "readmeHeads": [{"title": t, "count": n} for t, n in sorted(heads.items(), key=lambda kv: (-kv[1], kv[0])) if n >= 3],
-        "readmeTotal": total,
-        "previewHead": first_lines.get("Button", ""),
-        "groups": groups,
-    }
-
-
 # ── 기초 ─────────────────────────────
 
 # 기초 쪽마다 원천 파일 docs/foundations/<쪽>.md 의 절을 낱개(문단·표·목록 항목)로 쪼개 쪽의 어느 절에 둘지 정한다.
@@ -557,6 +453,8 @@ FOUNDATION_FLOW = {
         "prefix": "sp",
         "sources": ["간격 — 그릇이 정한다", "밀도 — 사이트 성격에 맞춘다"],
         "titles": {},
+        # 「검사」 절에서 뺀 빌드 검사 · 쪽 단위 검사 소절의 옛 주소는 남은 정적 검사 소절로 간다
+        "moved": {"check-build": "check-static", "check-page": "check-static"},
         "place": [
             ("간격은 원시 값(`space-*`)이 아니라", "lead"),
             ("**묶음 안은 가깝게, 묶음 사이는 멀게.**", "s-nest^"),
@@ -766,7 +664,8 @@ def foundation_flow(kind, spec):
                 dest.append({"t": list_t or "ul", "items": [{"blocks": b["blocks"]}], "_src": si})
         else:
             dest.append(b)
-    unused = [spec["place"][i][0] for i, u in enumerate(used) if not u]
+    # 개발용 글이라 public_scope 가 걷어 낸 낱개의 자리는 비어도 된다
+    unused = [spec["place"][i][0] for i, u in enumerate(used) if not u and not is_dev(spec["place"][i][0])]
     if unused:
         raise SystemExit(f"FOUNDATION_FLOW[\"{kind}\"] 의 머리 글자 「{unused[0]}」와 맞는 {spec['file']} 낱개가 없다. 원천을 고쳤으면 여기도 고친다.")
     strip = lambda bl: [{k: v for k, v in x.items() if k != "_src"} for x in bl]
@@ -845,7 +744,7 @@ def foundations(doc):
 
 def component_parts(name, titles):
     """components/<name>/README.md 의 ### 절 본문(다음 #·##·### 제목 앞까지)을 블록으로. 제목 → 블록."""
-    text = (ROOT / "components" / name / "README.md").read_text()
+    text = clean_md((ROOT / "components" / name / "README.md").read_text())
     out = {}
     for title in titles:
         m = re.search(rf"^### {re.escape(title)}\n(.*?)(?=^#{{1,3}} |\Z)", text, flags=re.S | re.M)
@@ -875,7 +774,7 @@ def sample_sites():
     out = []
     for folder, name, field in rows:
         d = SAMPLES / folder
-        out.append({"folder": folder, "name": name, "field": field, **site_pages(d, sorted(f.name for f in d.glob("*.html")))})
+        out.append({"folder": folder, "name": name, "field": field, **site_pages(d, sorted(f.name for f in d.glob("*.html") if '<meta name="armatura-moved"' not in f.read_text()))})
     return out
 
 
@@ -903,27 +802,15 @@ def page_title_of(t):
 
 
 def checks():
-    """검사기 셋의 판정 이름: 빌드 검사(scripts/density.py 의 번호 주석), 정적 검사(scripts/check_spacing.py),
-    쪽 단위 검사(tools/capture/audit.mjs 의 PAGE_GATES·PAGE_WARNINGS). 문서가 손으로 적은 목록을 두지 않는다."""
+    """정적 검사(scripts/check_spacing.py)의 판정 이름과 제품 코드에서의 설명. 문서가 손으로 적은 목록을 두지 않는다.
+    빌드 검사(scripts/density.py)와 쪽 단위 검사(tools/capture/audit.mjs)는 저장소를 고칠 때만 돌아서 문서 사이트에 싣지 않는다(public_scope.py)."""
     import check_spacing as cs
-    dens = (ROOT / "scripts" / "density.py").read_text()
-    build = [{"num": int(n), "text": t.strip()} for n, t in re.findall(r"^\s*# ([1-9])\. (.+)$", dens, flags=re.M)]
-    doc3 = re.search(r'"""검사 3\. (.+?)\n', dens)
-    if doc3 and not any(b["num"] == 3 for b in build):
-        build.append({"num": 3, "text": doc3.group(1).strip()})
-    build.sort(key=lambda b: b["num"])
-    # 모듈 설명의 판정 표(check_spacing.check_notes). text 는 샘플 메모까지(기초 쪽), product 는 제품용 설명만(시작하기 쪽)
-    notes, product = cs.check_notes(samples=True), cs.check_notes()
-    spacing = [{"name": n, "text": notes.get(n, ""), "product": product.get(n, ""), "fail": n in cs.FAIL_IN_SAMPLES} for n in cs.CHECKS]
-    audit = (ROOT / "tools" / "capture" / "audit.mjs").read_text()
-    def names(const):
-        mm = re.search(rf"^export const {const} = \[(.*?)\];", audit, flags=re.M)
-        return re.findall(r"'([^']+)'", mm.group(1)) if mm else []
-    return {"build": build, "spacing": spacing, "gates": names("PAGE_GATES"), "warnings": names("PAGE_WARNINGS")}
+    product = cs.check_notes()
+    return {"spacing": [{"name": n, "text": product.get(n, "")} for n in cs.CHECKS]}
 
 
 def readme_component(name):
-    text = (ROOT / "components" / name / "README.md").read_text()
+    text = clean_md((ROOT / "components" / name / "README.md").read_text())
     m = re.search(r"^## 마크업\n(.*?)(?=^## )", text, flags=re.S | re.M)
     first = text.strip().split("\n\n", 1)[0]
     return {"summary": first, "markup": blocks(m.group(1)) if m else []}
@@ -935,7 +822,5 @@ def build(doc, comps, groups, classes):
         "using": using(),
         "patterns": patterns(set(names), classes),
         "copy": copy_doc(),
-        "changelog": changelog(),
-        "contributing": contributing(groups),
         "foundations": foundations(doc),
     }

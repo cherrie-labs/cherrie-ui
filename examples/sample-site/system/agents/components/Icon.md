@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 기본 요소). Phosphor 아이콘 한 벌. 이름으로 고르고, 글자색을 따라 칠해지며, 세 굵기와 세 크기가 있다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=Icon>
-- 원천: <https://yjun1806.github.io/armatura/components/Icon/README.md>, <https://yjun1806.github.io/armatura/components/Icon/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/Icon/README.md>, <https://yjun1806.github.io/armatura/components/Icon/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일
@@ -230,17 +230,6 @@ README에 좁은 폭 절이 없다. 공통 규칙은 [레이아웃](https://yjun
 ## 크기
 
 `ui-icon`은 `icon-md`(20px)다. `ui-icon--sm`은 16px, `ui-icon--lg`는 24px이다. 단추·알림·메뉴 같은 컴포넌트는 안쪽 svg 크기를 스스로 정하니 따로 쓰지 않는다. 색은 `color`를 따르고, 흐린 색은 `ui-icon--muted`다.
-
-## 새 아이콘 들이기
-
-저장소에는 쓰는 아이콘만 `vendor/phosphor/`에 둔다. 이름은 phosphoricons.com 기준이다.
-
-```sh
-python3 scripts/build_icons.py add --from <@phosphor-icons/core 의 assets 폴더> trash caret-down
-python3 scripts/build_bundle.py
-```
-
-`data-icon`에 쓴 이름이 vendor에 없으면 `build_bundle.py`가 빠진 이름을 알리며 실패한다.
 
 ## 다른 스택에서 쓰기
 

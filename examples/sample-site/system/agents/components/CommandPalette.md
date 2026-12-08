@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 겹침). ⌘K(Ctrl+K)로 여는 검색 대화상자이며, 페이지 이동과 동작 실행을 키보드만으로 끝내게 한다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=CommandPalette>
-- 원천: <https://yjun1806.github.io/armatura/components/CommandPalette/README.md>, <https://yjun1806.github.io/armatura/components/CommandPalette/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/CommandPalette/README.md>, <https://yjun1806.github.io/armatura/components/CommandPalette/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일

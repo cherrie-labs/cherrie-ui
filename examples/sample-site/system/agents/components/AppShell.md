@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 배치). 사이드바·상단 막대·본문·오른쪽 상세 패널로 이루어진 앱 바깥 틀이다. 스크롤은 본문만 한다(`--window`는 창이 스크롤한다).
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=AppShell>
-- 원천: <https://yjun1806.github.io/armatura/components/AppShell/README.md>, <https://yjun1806.github.io/armatura/components/AppShell/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/AppShell/README.md>, <https://yjun1806.github.io/armatura/components/AppShell/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일

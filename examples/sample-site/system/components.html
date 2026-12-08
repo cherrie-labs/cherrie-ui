@@ -50,7 +50,7 @@ SystemApp.boot((data, view) => {
 
   if (!data.components.length) {
     view.innerHTML = `${header()}${SystemApp.emptyState({ icon: "squares-four", title: "아직 컴포넌트가 없다",
-  text: "components/<이름>/preview.html 을 만들고 build.py 를 다시 실행하면 이 목록에 보인다.",
+  text: "토큰 쪽에서 색·글자·간격 값을 먼저 볼 수 있다.",
   action: '<a class="ui-btn ui-btn--secondary" href="tokens.html">토큰 보기</a>' })}`;
     return;
   }

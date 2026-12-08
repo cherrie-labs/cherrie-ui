@@ -3,7 +3,7 @@
 Armatura 템플릿(화면 견본, 분류: 도구, 밀도: `compact`). 왼쪽 레이어 나무, 가운데 캔버스, 오른쪽 속성 패널, 위 도구 막대로 이루어진 디자인·문서 편집기 견본이다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=TemplateEditor>
-- 원천: <https://yjun1806.github.io/armatura/components/TemplateEditor/README.md>, <https://yjun1806.github.io/armatura/components/TemplateEditor/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/TemplateEditor/README.md>, <https://yjun1806.github.io/armatura/components/TemplateEditor/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 이 템플릿 스타일로 만들기

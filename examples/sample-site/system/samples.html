@@ -62,7 +62,8 @@
    이름·분야·주로 보는 것은 examples/sample-site/README.md 「사이트」 표, 아이콘·한 줄 설명·부품은 그 폴더 capture.json 의 "site",
    쪽은 폴더의 *.html, 상태는 capture.json 의 쿼리·앵커가 붙은 경로다.
    썸네일은 tools/capture/sample-thumbs.mjs 가 미리 찍은 그림(사이트 첫 화면 1200×750, 카드 880×550 · 설명 화면 2040×1275)이라 늦게 불러오는 회색 칸이 없다.
-   제목 차례: 목록은 쪽 h1(샘플 사이트) → 카드 h2(사이트 이름) · 점검 순서 h2. 설명은 쪽 h1(사이트 이름) → 절 h2 */
+   제목 차례: 목록은 쪽 h1(샘플 사이트) → 카드 h2(사이트 이름). 설명은 쪽 h1(사이트 이름) → 절 h2.
+   저장소를 고칠 때 도는 점검 순서(빌드 · 캡처 검사)는 이 쪽에 두지 않고 examples/sample-site/README.md 「점검 순서」에 둔다 */
 SystemApp.boot((data, view) => {
   const esc = SystemApp.esc, inline = SystemApp.inline, code = SystemApp.code, F = Armatura.format;
   const frame = SystemApp.frame;
@@ -81,9 +82,8 @@ SystemApp.boot((data, view) => {
 
   function overview() {
     const missing = asked ? `<div class="ui-alert ui-alert--warning" role="status"><i class="ui-icon" data-icon="warning"></i><div class="ui-alert__body"><div class="ui-alert__title">「${esc(asked)}」 사이트가 없다</div><div class="ui-alert__text">주소의 ${code("site=")} 값을 아래 사이트 폴더 이름 가운데 하나로 고친다.</div></div></div>` : "";
-    view.innerHTML = `<header class="ui-page-header"><div class="ui-page-header__row"><h1 class="ui-page-header__title">샘플 사이트</h1></div><p class="ui-page-header__desc">분야가 다른 ${SystemApp.countWord(list.length)} 사이트에 같은 부품을 붙여 본다. 각 사이트는 Armatura 빌드 파일(${code("tokens.css")}, ${code("bundle.css")}, ${code("bundle.js")})만 불러온다. 부품을 어디에 붙여도 기본값만으로 간격·높이·글자 위계가 맞아야 하고, 어긋나 보이면 사이트가 아니라 디자인 시스템을 고친다.</p><p class="ui-page-header__meta">가게·사람·글은 모두 예시 데이터다. 목록은 ${code("examples/sample-site/")}의 사이트 폴더를 읽어 만든다.</p></header>`
-      + `${missing}<div class="ui-grid ui-grid--auto app-tpl-grid">${list.map(card).join("")}</div>`
-      + checkSteps();
+    view.innerHTML = `<header class="ui-page-header"><div class="ui-page-header__row"><h1 class="ui-page-header__title">샘플 사이트</h1></div><p class="ui-page-header__desc">분야가 다른 ${SystemApp.countWord(list.length)} 사이트에 같은 부품을 붙여 본다. 각 사이트는 Armatura 빌드 파일(${code("tokens.css")}, ${code("bundle.css")}, ${code("bundle.js")})만 불러온다. 분야마다 같은 부품을 어떻게 조립했는지 견주어 보고, 가장 가까운 사이트의 쪽을 열어 마크업을 옮긴다.</p><p class="ui-page-header__meta">가게·사람·글은 모두 예시 데이터다.</p></header>`
+      + `${missing}<div class="ui-grid ui-grid--auto app-tpl-grid">${list.map(card).join("")}</div>`;
     centerLastRow(view.querySelector(".app-tpl-grid"));
   }
 
@@ -113,16 +113,6 @@ SystemApp.boot((data, view) => {
       + `</article>`;
   }
 
-  function checkSteps() {
-    const row = (title, text) => `<li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">${title}</span><span class="ui-list__description">${text}</span></span></div></li>`;
-    return `<section class="ui-section ui-section--divided" aria-labelledby="t-check"><div class="ui-section__header"><div class="ui-section__heading"><h2 class="ui-section__title" id="t-check">점검 순서</h2></div></div><ol class="ui-list ui-list--divided">`
-      + row("빌드한다", `${code("python3 scripts/build_bundle.py")}. 사이트는 늘 마지막 빌드를 보여 준다.`)
-      + row("캡처 검사를 돌린다", `${code("node tools/capture/capture.mjs --only 'Sample-*'")}. 사이트마다 폴더의 ${code("capture.json")}에 적힌 상태를 밝음·어두움, 1200·700·390px로 찍고 콘솔 오류·넘침·대비를 검사한다.`)
-      + row("찍은 화면을 눈으로 본다", "검사를 통과해도 배치가 무너질 수 있다. 사이트끼리 견주어 같은 부품이 같은 높이·간격·글자로 보이는지 본다.")
-      + row("직접 눌러 본다", "각 사이트 README의 점검 순서를 따라 서랍·대화상자·폼 오류·키보드 이동을 해 본다.")
-      + `</ol></section>`;
-  }
-
   function detail(x) {
     const crumb = `<nav class="ui-breadcrumb" aria-label="경로"><ol class="ui-breadcrumb__list"><li class="ui-breadcrumb__item"><a class="ui-breadcrumb__link" href="${esc(frame.href("samples.html"))}">샘플 사이트</a><span class="ui-breadcrumb__sep" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span></li><li class="ui-breadcrumb__item"><span class="ui-breadcrumb__current" aria-current="page">${esc(x.name)}</span></li></ol></nav>`;
     const actions = `<div class="ui-page-header__actions"><a class="ui-btn ui-btn--text" href="${esc(siteHref(x, "README.md"))}">README</a><a class="ui-btn ui-btn--primary" href="${esc(siteHref(x, "index.html"))}">사이트 열기</a></div>`;
@@ -140,12 +130,12 @@ SystemApp.boot((data, view) => {
       + `<div class="ui-aspect app-sample__shot" style="--_ratio: 16 / 10">${SystemApp.sampleThumb(x, true).replace('alt=""', `alt="${esc(x.name)} 첫 화면(1200px)"`)}</div>`
       + section("t-focus", "무엇을 보나", `${inline(x.focus)}. 주로 쓰는 부품은 아래와 같다.`, parts)
       + section("t-pages", "쪽", `사이트 폴더의 HTML ${F.number(x.pages.length)}개다. 서버 없이 파일로 열린다.`, pages)
-      + section("t-states", "상태", `주소로 여는 어려운 상태다. 캡처 검사가 이 목록(${code(`${x.dir}/capture.json`)})을 찍는다.`, states);
+      + section("t-states", "상태", "빈 목록·오류·불러오는 중처럼 주소로 바로 여는 상태다. 누르면 그 상태로 사이트가 열린다.", states);
   }
 
   function empty() {
     view.innerHTML = `<header class="ui-page-header"><div class="ui-page-header__row"><h1 class="ui-page-header__title">샘플 사이트</h1></div></header>${SystemApp.emptyState({ icon: "stack", title: "아직 샘플 사이트가 없다",
-      text: "examples/sample-site/<폴더>/ 에 쪽과 capture.json 을 두고 README 「사이트」 표에 한 행을 더한 뒤 build.py 를 다시 실행하면 이 쪽에 보인다.",
+      text: "화면 견본은 템플릿 쪽에서 볼 수 있다.",
       action: `<a class="ui-btn ui-btn--secondary" href="${esc(frame.href("templates.html"))}">템플릿 보기</a>` })}`;
   }
 });

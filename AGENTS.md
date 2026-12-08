@@ -9,7 +9,7 @@
 | [`llms.txt`](llms.txt) | 짝 문서 전체 목록(종류별). 공개 주소 https://yjun1806.github.io/armatura/llms.txt |
 | [`skills/armatura/SKILL.md`](skills/armatura/SKILL.md) | 같은 순서를 Claude Code 스킬로 묶은 것 |
 
-짝 문서는 문서 사이트 쪽마다 하나씩 있는 에이전트용 마크다운이다(`examples/sample-site/system/agents/`). 불러올 파일, 마크업, 해야 할 것과 하지 말 것, 좁은 폭, 접근성, 관련 문서, 끝나면 확인할 것을 한 파일에 담는다. `examples/sample-site/system/build.py`가 컴포넌트 README·`tokens.json`·`docs/foundations/`·`dist/components.json`에서 만든다.
+짝 문서는 문서 사이트 쪽마다 하나씩 있는 에이전트용 마크다운이다(`examples/sample-site/system/agents/`). 불러올 파일, 마크업, 해야 할 것과 하지 말 것, 좁은 폭, 접근성, 관련 문서, 끝나면 확인할 것을 한 파일에 담는다. 짝 문서와 문서 사이트에는 가져다 쓰는 데 필요한 글만 있다. 이 저장소를 빌드·검사하는 절차는 아래 「이 저장소를 고치는 일이면」이 가리키는 저장소 문서에 있다.
 
 ## Armatura로 구현하라는 요청을 받으면
 
@@ -42,4 +42,4 @@
 
 ## 이 저장소를 고치는 일이면
 
-화면 규칙 대신 저장소 규칙을 따른다. 고치는 순서는 [`docs/maintaining.md`](docs/maintaining.md), 파일 자리는 [`docs/repository.md`](docs/repository.md)에 있다. 짝 문서·`llms.txt`·위 주소 규칙 표는 빌드가 만드는 파일이라 손으로 고치지 않는다. 원천(컴포넌트 README, `docs/foundations/`, `tokens.json`)을 고친 뒤 `python3 examples/sample-site/system/build.py`를 돌린다.
+화면 규칙 대신 저장소 규칙을 따른다. 짝 문서는 `examples/sample-site/system/build.py`가 컴포넌트 README·`tokens.json`·`docs/foundations/`·`dist/components.json`에서 만들고, 원천의 개발용 글(빌드·시험·캡처 도구)은 `examples/sample-site/system/public_scope.py`가 옮길 때 뺀다. 고치는 순서는 [`docs/maintaining.md`](docs/maintaining.md), 파일 자리는 [`docs/repository.md`](docs/repository.md)에 있다. 짝 문서·`llms.txt`·위 주소 규칙 표는 빌드가 만드는 파일이라 손으로 고치지 않는다. 원천(컴포넌트 README, `docs/foundations/`, `tokens.json`)을 고친 뒤 `python3 examples/sample-site/system/build.py`를 돌린다.

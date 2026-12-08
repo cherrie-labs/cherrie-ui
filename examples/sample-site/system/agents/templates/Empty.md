@@ -3,7 +3,7 @@
 Armatura 템플릿(화면 견본, 분류: 상태 화면, 밀도: `regular`). 처음 쓰는 사람이 데이터 없는 화면을 만났을 때 보이는 첫 사용 화면 견본이다. 빈 상태와 시작 체크리스트를 함께 둔다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=TemplateEmpty>
-- 원천: <https://yjun1806.github.io/armatura/components/TemplateEmpty/README.md>, <https://yjun1806.github.io/armatura/components/TemplateEmpty/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/TemplateEmpty/README.md>, <https://yjun1806.github.io/armatura/components/TemplateEmpty/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 이 템플릿 스타일로 만들기

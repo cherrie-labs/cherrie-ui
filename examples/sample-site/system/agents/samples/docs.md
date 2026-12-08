@@ -3,7 +3,7 @@
 Armatura 샘플 사이트(분야: 개발 문서, 밀도: `regular`). 일정 알림 라이브러리의 문서. 문서 트리, 코드 탭, API 표, 검색 창을 본다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/samples.html?site=docs>
-- 원천: <https://yjun1806.github.io/armatura/examples/sample-site/docs/README.md>, <https://yjun1806.github.io/armatura/examples/sample-site/docs/capture.json>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/examples/sample-site/docs/README.md>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 쪽
@@ -135,8 +135,7 @@ Armatura 컴포넌트로 짠 개발 문서 사이트 네 쪽이다. 문서 사�
 
 ### 여는 법
 
-1. `src/`를 바꿨으면 `python3 scripts/build_bundle.py`를 실행한다.
-2. `examples/sample-site/docs/index.html`을 브라우저로 연다. 서버는 필요 없다.
+1. `examples/sample-site/docs/index.html`을 브라우저로 연다. 서버는 필요 없다.
 
 코드 칠하기(highlight.js)와 상태도 배치(ELK), Mermaid 대체 렌더는 CDN에서 불러온다. 오프라인이면 코드는 칠하지 않은 채로, 상태도는 그리지 못한 채로 보인다.
 
@@ -186,39 +185,6 @@ Armatura 컴포넌트로 짠 개발 문서 사이트 네 쪽이다. 문서 사�
 | `#절-id` | 그 절로 바로 간다(예: `api.html#set-quiet-hours`) |
 
 `v`와 `scenario`는 화면 안의 링크를 따라가도 유지된다. 버전은 위 막대의 고르기 칸으로 바꿔도 주소에 남는다.
-
-### 점검 순서
-
-1. 캡처 검사를 돌린다. 이 폴더의 `capture.json`에 상태 12개가 있다(캡처 도구 연결은 별도 작업).
-2. 넓은 폭(1440px)과 좁은 폭(390px), 밝음·어두움으로 눈으로 본다.
-3. 직접 눌러 본다.
-   - ⌘K(Ctrl+K)로 검색을 열고 `cancel`을 쳐 Enter. API 쪽 그 절로 간다
-   - 버전을 2.4로 바꾼 뒤 띠의 「최신 문서 보기」
-   - 설치 탭 바꾸기, 코드 상자 복사
-   - 문서 트리: Tab으로 들어가 ↑↓·Home·End, → 펼침(또 누르면 첫 자식), ← 접음(또 누르면 부모), 「API」처럼 첫 글자 입력, Enter로 쪽·절 열기. 서랍(390px)에서도 같고 절을 고르면 서랍이 닫힌다
-   - 안내서의 「알림이 나가는 길」 그림(390px에서는 그림 상자 안에서 가로 스크롤, 키보드는 그림 상자에 Tab으로 들어가 방향키)
-   - 왼쪽 묶음 접고 펴기, 스크롤하면 이 쪽의 목차의 표시가 따라옴
-   - 390px에서 메뉴 단추로 서랍을 열고 Esc로 닫기
-   - `?scenario=error`에서 「다시 시도」
-
-`assets/app.css`에는 이 사이트에만 있는 배치(버전 칸, 함수 머리 줄, 이전·다음 쪽 카드, 변경 줄, 600px 미만 함수 목록 표의 이름 꺾기)만 둔다. 여백·폭·목차 자리는 쪽 틀이 정한다. Armatura의 결함을 여기서 덮어 가리지 않는다.
-
-### 지금 보이는 결함(2026-12-05 검토)
-
-| 어디서 보이나 | 무엇 | 원인 |
-| --- | --- | --- |
-| 모든 쪽 본문의 인라인 코드(`guide.html#rule`의 `"month"`, `index.html` 390px의 `version`) | 짧은 코드 낱말이 줄 끝에서 `"mon`/`th"`처럼 쪼개진다 | `.ui-prose :not(pre) > code`가 `word-break: break-all`이다. 긴 경로만 끊으면 될 것을 모든 코드에 건다 |
-| `api.html` 390px 매개변수 표 | 표가 가로로 스크롤되지 않고 칸이 좁아져 `rul`/`e.ev`/`ery`처럼 이름과 타입이 글자 단위로 꺾인다 | 위와 같은 `break-all`(`ui-code`에도 걸림) 탓에 표 최소 폭이 줄어, `ui-table-wrap`의 가로 스크롤이 일하지 않는다 |
-| 문서 트리의 `scheduleRecurring…` 항목(SidebarNav 때) | 해결: 문서 트리를 TreeList로 바꾸자 긴 이름이 폭 안에서 줄을 바꿔 넘치지 않는다. SidebarNav의 `ui-sidebar__sublink`에 줄이는 규칙이 없는 결함은 그대로다 | `ui-sidebar__sublink`에 `ui-sidebar__item`의 `__label`처럼 줄이는 규칙(`min-width: 0`, 말줄임)이 없다 |
-| `guide.html#states` 상태도 | 선 라벨 `cancelReminder`가 `CANCELREMINDER`로, 8px 고정폭 글자로 그려진다. 함수 이름의 대소문자가 바뀌어 뜻이 달라진다 | Diagram 렌더(`labelBox`)가 한글이 없는 라벨을 모두 대문자로 바꾸고 `ui-diagram__label`을 8px로 그린다. Mermaid README의 「한글 글자를 12px 아래로 줄이지 않는다」와 어긋난다 |
-| 검색 결과 없음(`?q=웹훅`) | 「「웹훅」에 맞는 결과가 없습니다.」만 보이고 다음 동작이 없다 | CommandPalette의 빈 상태 문장이 스크립트에 박혀 있어 제품이 문구나 단추를 줄 수 없다. README 내용 원칙(빈 상태는 첫 동작을 쓴다)과 어긋난다 |
-| 버전 고르기 | Select README는 「고르자마자 화면이 바뀌는 용도로 쓰지 않는다」인데, 문서 사이트의 버전 고르기는 흔히 이렇게 쓴다(여기서는 띠만 바뀐다) | 문서 버전 전환에 맞는 컴포넌트(메뉴형 고르기)가 없다 |
-| 세 칸 틀 | 해결: TopNav `--full` + 왼쪽 탐색 틀(`ui-page-shell`) + 읽는 쪽 틀(본문 680 + 목차 240)로 바꿔 직접 짠 격자(`app-docs__grid`)와 목차(`app-toc`)를 지웠다. 서랍은 아직 `ui-app-shell__drawer`를 AppShell 밖에서 빌려 쓴다 | 왼쪽 탐색 틀에 서랍 마크업이 없어 AppShell의 서랍을 빌린다 |
-| 변경 기록의 겹친 아바타(`ui-avatar--sm`) | 겹침 때문에 머리글자 반쪽이 앞 아바타에 가린다 | `ui-avatar-stack`의 겹침이 크기와 상관없이 `margin-left: -8px`로 고정이라, 24px 아바타에서는 1/3이 가린다 |
-| 문서 트리(TreeList) 항목 | 항목이 링크가 아니다. 새 탭에서 열기·주소 복사가 안 되고, 「쪽으로 간다」는 것은 샘플이 `ui-tree:select`를 받아 `location`을 바꿔 한다. 같은 쪽의 `#절`을 고르면 브라우저가 포커스를 문서로 돌려, 키보드로 이어서 옮기려면 샘플이 포커스를 항목에 되돌려야 했다 | TreeList의 항목은 `li[role=treeitem]`과 `span` 라벨이라 `<a>`를 둘 자리가 없다. 사이트 탐색용(이동하는 항목)으로 쓰기 위한 링크 항목 마크업이 README에 없다 |
-| 문서 트리의 긴 이름 | 탐색 칸이 240으로 좁아져, 셋째 단 항목의 글자 칸이 96px이다. `scheduleRecurring…`뿐 아니라 `createReminder`(99px)도 끝이 말줄임으로 잘린다. 「이 쪽의 목차」는 camelCase 경계에서 줄을 바꿔 온전히 보인다 | 트리 라벨이 한 줄 말줄임이고, 사이드바 안 트리에 들여쓰기를 줄이거나 줄을 바꾸는 변형이 없다 |
-
-고친 기록(2026-12-06, 샘플 화면 검토): 앞·뒤 쪽 이동 카드에서 빈 칸을 그리지 않고, 「다음 쪽」 카드를 오른쪽에 붙였다. 버전 칸과 검색 단추 사이를 띄웠다. 767px 아래에서는 검색 단추를 아이콘 단추로 바꾼다.
 
 ## 끝나면 확인할 것
 

@@ -3,7 +3,7 @@
 Armatura 샘플 사이트(분야: 쇼핑몰, 밀도: `regular`). 주문 관리와 같은 가게의 고객용 상점. 상품 목록, 옵션 고르기, 장바구니, 단계형 주문이 있다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/samples.html?site=store>
-- 원천: <https://yjun1806.github.io/armatura/examples/sample-site/store/README.md>, <https://yjun1806.github.io/armatura/examples/sample-site/store/capture.json>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/examples/sample-site/store/README.md>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 쪽
@@ -135,9 +135,8 @@ Armatura 샘플 사이트(분야: 쇼핑몰, 밀도: `regular`). 주문 관리�
 
 ### 여는 법
 
-1. `src/`를 바꿨으면 `python3 scripts/build_bundle.py`를 실행한다.
-2. `examples/sample-site/store/index.html`을 브라우저로 연다. 서버는 필요 없다.
-3. 장바구니가 비어 있으면 `cart.html?cart=demo`로 예시 장바구니를 채운다.
+1. `examples/sample-site/store/index.html`을 브라우저로 연다. 서버는 필요 없다.
+2. 장바구니가 비어 있으면 `cart.html?cart=demo`로 예시 장바구니를 채운다.
 
 ### 화면과 쓰는 컴포넌트
 
@@ -190,50 +189,6 @@ Armatura 샘플 사이트(분야: 쇼핑몰, 밀도: `regular`). 주문 관리�
 | `checkout.html?done=1` | 주문 완료 화면 |
 
 시나리오 값은 화면 안의 링크를 따라가도 유지된다.
-
-### 점검 순서
-
-1. 캡처 검사를 돌린다. 이 폴더의 `capture.json`에 적힌 10개 상태를 찍는다.
-
-   ```sh
-   node tools/capture/capture.mjs --only 'Sample-store-*' --out out/capture/store
-   ```
-
-2. 찍은 화면을 390px과 1440px, 밝음과 어두움에서 눈으로 본다.
-3. 직접 눌러 본다.
-   - 목록: 분류(상단 메뉴·분류 줄 링크), 가격 상한(「가격」 단추를 눌러 팝오버의 슬라이더를 끌거나 방향키·Home·End로 옮긴다), 품절 빼기, 정렬. `화병과 소품` + 가격 상한 10,000원이면 결과 없음과 「조건 지우기」
-   - 상세(휴대폰 폭 390px): 「장바구니에 담기」가 옵션·수량 시트를 연다. P09는 시트 안에서 빈 각인으로 담으면 시트가 열린 채 오류가 나고, 바르게 쓰면 시트가 닫히고 담기 알림이 뜬다. 창을 768px 이상으로 넓히면 칸이 쪽 안으로 돌아간다
-   - 상세(P09): 빈 각인으로 담기 → 오류와 흔들림, 「!」를 넣으면 다른 오류, 바르게 쓰면 담기 알림과 위쪽 개수 배지가 튄다
-   - 상세(P04): 「중」을 담은 뒤 한 번 더 담으면 남은 수량 알림
-   - 장바구니: 수량 더하기로 무료 배송 막대가 바뀌는지, 빼기 뒤 「되돌리기」로 같은 자리에 돌아오는지
-   - 주문: 1단계 빈 제출 → 오류 요약 링크, 2단계 무통장입금 고르기와 쿠폰 셋, 3단계 동의 없이 제출, `payfail=1`로 거절 알림
-
-`assets/app.css`에는 이 샘플에만 있는 배치만 둔다. Armatura의 결함을 여기서 덮어 가리지 않는다. 결함은 `src/`에서 고친다.
-
-### 지금 보이는 결함
-
-2026-12-05 ego 브라우저로 1440·390px, 밝음·어두움에서 확인했다.
-
-| 어디서 보이나 | 무엇 | 원인 |
-| --- | --- | --- |
-| 위쪽 내비게이션의 장바구니 개수(`ui-badge--count`) | 0개일 때 `hidden`을 달아도 「0」 배지가 보인다. 이 샘플은 0개면 배지를 그리지 않는 것으로 피했다(`app.js` `updateCount`) | `bundle.css`에 전역 `[hidden] { display: none }`이 없고 컴포넌트마다 따로 둔다. `.ui-badge { display: inline-flex }`가 브라우저 기본 `[hidden]`을 이긴다. Badge 말고도 `[hidden]` 규칙이 없는 부품은 같을 것으로 추정 |
-| `cart.html?cart=demo` 주문 금액의 무료 배송 막대 값(`ui-progress-field__value`) | 「329,400원 / 50,000원」의 「원」이 고정폭 글꼴 대체 글자로 그려져 글자 사이가 벌어진다 | 값 자리가 `font-mono`다. `docs/foundations/type.md` 「글자」는 한글 문장에 고정폭 글꼴을 쓰지 말라고 하는데, 값에 단위가 붙으면 한글이 들어간다 |
-| `checkout.html?…&done=1` 주문 번호 줄(`ui-metadata--horizontal` + `ui-metadata__copy`) | 키 「주문 번호」가 값 글자보다 약 7px 위에 놓인다 | 값 칸 안의 32px 복사 단추가 줄 높이를 키우는데 키는 위쪽에 맞춘다(추정) |
-
-결함은 아니지만 알아 둘 것: Phosphor 묶음(`vendor/phosphor/`)에 장바구니·가방·트럭 아이콘이 없어 장바구니 단추는 글자로만 둔다.
-
-고친 기록(2026-12-07, 밀도 적용): 네 쪽에 `regular` 밀도를 명시하고 본문을 쪽 틀(`<main class="ui-page">`)로 바꿨다. `app-main`이 선언하던 옛 쪽 아래 여백(`--page-bottom`)과 위아래 여백을 지우고, 바깥 감싸개 `<div class="app-page">`와 `app-main` 클래스도 지웠다. 바닥 안내 줄을 화면 아래에 붙이는 일은 `body`의 세로 flex 줄과 쪽 틀의 `flex: 1 1 auto`가 맡는다. 쪽 이름(`data-page`)은 `body`에 단다. 휴대폰 바닥 구매 단추 줄은 쪽 틀의 아래 여백만큼 내려가 바닥에 붙는다. 숫자 변형과 `--space-16` 이상 직접 값을 역할(`gap-*`·`pad-box-*`)로 바꿨다. 주소 단계 제목을 폼 밖으로 꺼내 제목 아래가 위보다 좁다. 연락처는 `ui-field--medium`, 우편번호는 `ui-field--short` 폭이다.
-
-고친 기록(2026-12-06, 샘플 화면 검토): 상품 카드의 할인·품절 배지를 사진 위에 얹고 설명을 두 줄로 줄였다. 상품 쪽 옵션 카드를 한 칸으로 쌓고, 390px에서 「장바구니에 담기·바로 주문하기」를 화면 아래 고정 줄로 두었다. 알림은 `data-sticky-bottom`으로 그 줄 위에 뜬다. 상품 쪽에서도 TopNav의 해당 분류가 지금 자리로 보이게 `aria-current="page"`를 붙였다(DS가 `page` 값만 꾸미므로 `location`이 아니라 `page`를 썼다). 장바구니의 무료 배송 줄은 「무료 배송 조건을 채웠습니다 · 50,000원 이상 · 무료 배송」으로 바꿨다. 머리에 「샘플 모음」 링크를 두고 메뉴 바닥 단추는 뺐다.
-
-남은 것: 조건에 맞는 상품이 없을 때 빈 상태의 깔때기 아이콘이 24px로 다른 아이콘(20px)보다 크다. EmptyState(`ui-empty__mark`)의 정해진 크기라 `src/` 몫으로 남긴다.
-
-고친 기록(2026-12-06, 모바일 CSS 작업):
-
-- 네 쪽의 `<html>`에 `data-preset="consumer"`를 단다. 소비자 화면 프리셋이라 주 단추(`ui-btn--primary`)가 검정 대신 체리(`key-solid`)가 된다. 다른 아홉 샘플은 기본값(검정 주 단추)이다.
-- 위 막대의 「장바구니」 글자 링크를 장바구니 아이콘과 개수 배지(`ui-badge--count`)로 바꿨다. 이름은 `aria-label`(「장바구니, 상품 N개」)이 말한다.
-- 상품 목록 카드를 `ui-card--product`(테두리 없는 1:1 사진, 이름·설명·가격 한 줄씩)로 바꾸고, 격자를 4·3·2열로 고정했다. 390px에서 사진은 약 170px 정사각이다. 사진은 그대로다.
-- 상품 쪽의 샘플 전용 하단 고정 줄(`app.css`의 `.app-buy__actions` 규칙)을 지우고 ActionBar로 바꿨다. 767px 이하에서는 `product.js`가 줄을 본문(`.app-main`) 끝으로 옮겨 sticky로 화면 바닥에 붙인다. 넓은 화면에서는 폼 끝에 오른쪽 정렬로 놓인다. 주 단추(장바구니에 담기)를 줄의 끝에 둔다.
 
 ## 끝나면 확인할 것
 

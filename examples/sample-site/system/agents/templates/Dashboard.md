@@ -3,7 +3,7 @@
 Armatura 템플릿(화면 견본, 분류: 대시보드, 밀도: `regular`). 여러 묶음의 진척을 한 화면에서 훑고, 봐야 할 곳으로 바로 들어가는 요약 화면 견본이다.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=TemplateDashboard>
-- 원천: <https://yjun1806.github.io/armatura/components/TemplateDashboard/README.md>, <https://yjun1806.github.io/armatura/components/TemplateDashboard/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/TemplateDashboard/README.md>, <https://yjun1806.github.io/armatura/components/TemplateDashboard/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 이 템플릿 스타일로 만들기
@@ -47,7 +47,7 @@ Armatura 템플릿(화면 견본, 분류: 대시보드, 밀도: `regular`). 여�
 
 1. **맨 위 큰 진척 하나:** 큰 숫자 + 한 문장 + `StatusBar --lg`와 범례. 1024px 이상에서 범례는 세로로 서고 건수는 오른쪽 끝에 맞는다. 옆에 추이 차트(`Chart` line, 계열 둘 이하). 큰 막대는 화면에 이것 하나다.
 2. **눌리는 요약 타일:** `a.ui-stat--interactive`를 `ui-stat-group ui-stat-group--joined` 한 면에 묶는다. 숫자만 두고 막대를 넣지 않는다. 타일마다 테두리를 두르면 아래 묶음 카드와 무게가 같아져 카드 열한 개가 한 덩어리로 보인다.
-3. **묶음 카드:** `ui-card--interactive ui-card--compact`. 머리(이름·출처·상태 배지) · **무엇이 되고 무엇이 남았나 한두 문장** · 바닥의 큰 퍼센트와 `완료 / 전체`(`ui-card__end`, 두 값을 양 끝에 떼어 둔다). 문장이 상태를 말하고 숫자는 바닥에서 한 줄로 맞는다. 두 값을 붙여 쓰면 「81 %47 / 58」처럼 퍼센트 기호가 다음 숫자에 붙어 읽힌다. 카드 격자의 열 수는 카드 수를 나누어떨어지게 고른다. 4장이면 4열(본문 폭 1100 이상) · 2열 · 1열(560 미만)이다. 자동 채우기(`auto-fill`)로 두면 1200 화면에서 3 + 1로 감겨 마지막 줄 오른쪽이 비고, 3열 카드에서는 메타 줄이 배지에 밀려 꺾인다. 부품 미리보기 쪽 검사 「감긴 마지막 줄」(경고)이 두 줄 이하 카드 격자의 마지막 줄이 첫 줄의 절반에 못 미치는지 본다.
+3. **묶음 카드:** `ui-card--interactive ui-card--compact`. 머리(이름·출처·상태 배지) · **무엇이 되고 무엇이 남았나 한두 문장** · 바닥의 큰 퍼센트와 `완료 / 전체`(`ui-card__end`, 두 값을 양 끝에 떼어 둔다). 문장이 상태를 말하고 숫자는 바닥에서 한 줄로 맞는다. 두 값을 붙여 쓰면 「81 %47 / 58」처럼 퍼센트 기호가 다음 숫자에 붙어 읽힌다. 카드 격자의 열 수는 카드 수를 나누어떨어지게 고른다. 4장이면 4열(본문 폭 1100 이상) · 2열 · 1열(560 미만)이다. 자동 채우기(`auto-fill`)로 두면 1200 화면에서 3 + 1로 감겨 마지막 줄 오른쪽이 비고, 3열 카드에서는 메타 줄이 배지에 밀려 꺾인다.
 4. **막힌 곳 띠:** 화면에서 가장 봐야 할 것 하나. 큰 문장과, 무엇을 기다리는지 묶음별 건수·대표 항목 두셋.
 5. **최근 변화:** `List`, 날짜(모노) · 한 줄 · 번호. 머리 오른쪽에 더 보기 링크.
 6. **질문창:** `ChatPanel` — 이 화면의 자료로만 답한다.

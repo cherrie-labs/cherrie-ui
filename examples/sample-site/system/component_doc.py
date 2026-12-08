@@ -11,6 +11,8 @@ import re
 from html.parser import HTMLParser
 from pathlib import Path
 
+from public_scope import clean_md
+
 ROOT = Path(__file__).resolve().parents[3]
 SRC = ROOT / "src"
 
@@ -1324,51 +1326,12 @@ def contrast_rows(color_tokens, pairs, measure):
     return out
 
 
-# ── CHANGELOG ──
-
-
-def changelog_entries():
-    text = (ROOT / "CHANGELOG.md").read_text()
-    date, section, head, out = "", "", None, []
-    for line in text.split("\n"):
-        if line.startswith("## "):
-            # ## 절 제목은 날짜(2026-12-08)다. 변경 기록 쪽(guides.py changelog)과 같은 이름이다
-            date, section, head = line[3:].strip(), "", None
-            continue
-        if line.startswith("### "):
-            section, head = line[4:].strip(), None
-            continue
-        if not date:
-            continue
-        if line.startswith("|"):
-            cells = [c.strip() for c in line.strip().strip("|").split("|")]
-            if all(re.fullmatch(r":?-{2,}:?", c) for c in cells):
-                continue
-            if head is None:
-                head = cells
-                continue
-            out.append({"date": date, "section": section, "text": cells[0],
-                        "action": cells[1] if len(cells) > 1 else "", "actionLabel": head[1] if len(head) > 1 else ""})
-        elif line.startswith("- "):
-            out.append({"date": date, "section": section, "text": line[2:].strip(), "action": "", "actionLabel": ""})
-        elif line.startswith("  ") and out and line.strip():
-            out[-1]["text"] += " " + line.strip()
-        elif not line.strip():
-            head = None if not line.startswith("|") else head
-    return out
-
-
-def changes_for(name, blocks, entries):
-    pats = [re.compile(r"`" + re.escape(name) + r"`"), re.compile(r"\*\*" + re.escape(name) + r"[:：]")]
-    # 블록 자신·__부분·--변형(ui-btn, ui-btn--sm). ui-btn-group 같은 다른 블록은 걸리지 않는다
-    pats += [re.compile(r"(?<![a-z0-9-])" + re.escape(b) + r"(?=--|__|[^a-z0-9-]|$)") for b in blocks]
-    return [e for e in entries if any(p.search(e["text"]) or p.search(e["action"]) for p in pats)]
-
-
 # ── 한 부품의 상세 ──
 
 
 def component_doc(name, source, preview_html, names, marks, stems, helpers):
+    # README 의 저장소 개발용 글(캡처 도구·빌드 명령·저장소에 들이는 절차)은 상세 쪽에 옮기지 않는다(public_scope.py)
+    source = clean_md(source)
     intro, sections = split_readme(source)
     doc = {k: [] for k in ("overview", "when", "whenNot", "whenRest", "anatomy", "variantNotes", "do", "dont",
                            "keys", "a11y", "narrow", "code", "codeNotes", "consumer", "more",
@@ -1505,6 +1468,5 @@ def component_doc(name, source, preview_html, names, marks, stems, helpers):
         if m.group(1) not in found:
             found.append(m.group(1))
     doc["related"] = found
-    doc["changes"] = changes_for(name, sorted(marks.get("blocks", set())), helpers["changes"])
     doc["mappedFrom"] = [t for t, _ in sections]
     return doc

@@ -3,7 +3,7 @@
 Armatura 컴포넌트(분류: 탐색). 여러 단계로 된 흐름(가입·결제)에서 지금 어디인지 보여 주는 진행 표시.
 
 - 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=Stepper>
-- 원천: <https://yjun1806.github.io/armatura/components/Stepper/README.md>, <https://yjun1806.github.io/armatura/components/Stepper/preview.html>. 이 파일은 `examples/sample-site/system/build.py`(`agents.py`)가 원천에서 만든다. 손으로 고치지 않는다.
+- 원천: <https://yjun1806.github.io/armatura/components/Stepper/README.md>, <https://yjun1806.github.io/armatura/components/Stepper/preview.html>
 - 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
 
 ## 불러올 파일

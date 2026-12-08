@@ -191,7 +191,7 @@ def render() -> str:
     out = [
         "# Armatura 규칙 요약",
         "",
-        f"<!-- {GENERATED}. Armatura 원본의 scripts/build_rules.py 가 USING.md·docs/ 에서 만든다. 원본 CHANGELOG.md {date} 절까지. -->",
+        f"<!-- {GENERATED}. Armatura 원본의 USING.md·docs/ 에서 만든 요약이다. 원본 CHANGELOG.md {date} 절까지. -->",
         "",
         "이 프로젝트의 화면은 Armatura의 토큰과 `ui-` 부품으로 짠다. "
         "아래는 원본의 `USING.md` 절과 「간격」「상태 색」 절은 그대로, 나머지 `docs/` 규칙 절은 항목마다 첫 문장(짧거나 예외를 말하면 둘째 문장까지)만 옮긴 것이다.",
