@@ -716,7 +716,7 @@
     const nn = i => i === 0 ? "title" : i === 1 ? "end" : "block";
     /* 재생 칸은 재생 단추와 견본(최대 control-md 40)을 한 줄로 묶어, 행이 row-h 보다 높다. 쪽 단위 검사의 행 높이에서 뺀다 */
     const playSkip = "행 높이: 재생 단추와 움직임 견본을 묶은 칸이라 행이 row-h보다 높다";
-    /* 재생 칸(단추 + 견본 트랙 128)이 넓어, 1200px 본문(608)에서 쓰임 열 최소 폭(160)을 지키면 표가 가로로 밀린다. 남는 폭 열을 두지 않는다 */
+    /* 재생 칸(단추 + 견본 트랙 128)이 넓어, 목차 옆 좁은 본문(680 안팎)에서 쓰임 열 최소 폭(160)을 지키면 표가 가로로 밀린다. 남는 폭 열을 두지 않는다 */
     const free = { primary: null };
     const dur = tokenTable("움직임 길이", ["토큰", "값", "재생", "쓰임"], data.duration.tokens.map(t => [H(nameCell(t.name)), H(valueCell(t.value)), H(demo("track", `--_d: var(--${t.name}); --_e: var(--ease-smooth-out)`, t.name)), t.usage]), Object.assign({ narrow: nn, auditSkip: playSkip }, free));
     const ease = tokenTable("움직임 곡선", ["토큰", "값", "재생", "쓰임"], data.easing.tokens.map(t => [H(nameCell(t.name)), H(`<span class="app-mono app-usage">${esc(t.value).split(" ").map(p => `<span class="app-nw">${p.replace("(", "<wbr>(")}</span>`).join(" ")}</span>`), H(demo("track", `--_d: var(--duration-very-slow); --_e: var(--${t.name})`, t.name)), t.usage]), Object.assign({ narrow: i => i === 0 ? "title" : "block", auditSkip: playSkip }, free));
@@ -971,7 +971,7 @@
       if (t.name === "side-width") d = `<span class="app-bar" style="--_w: var(--${esc(t.name)})" aria-hidden="true"></span>`;
       if (/^field-/.test(t.name)) d = `<input class="ui-input" style="inline-size: var(--${esc(t.name)})" aria-label="${esc(t.name)} 폭 입력 칸 견본" placeholder="입력 칸">`;
       return [H(nameCell(t.name, null, null, valueSub(t.value))), H(`<div class="ui-cluster ui-cluster--8 ui-cluster--nowrap">${ruler}${d}</div><span class="ui-table__sub app-type-usage">${inline(t.usage || "")}</span>`)];
-    /* 견본(높이 자·입력 칸)이 넓어 열 넷으로는 1200px 본문(608)에서 쓰임 열이 눌린다. 글자 표처럼 열을 둘로 줄인다 */
+    /* 견본(높이 자·입력 칸)이 넓어 열 넷으로는 목차 옆 좁은 본문(680 안팎)에서 쓰임 열이 눌린다. 글자 표처럼 열을 둘로 줄인다 */
     }), { narrow: i => i === 0 ? "title" : "block" });
     const z = tokenTable("겹침 순서", ["토큰", "값", "쓰임"], data.zIndex.tokens.map(t => [H(nameCell(t.name)), H(valueCell(t.value)), t.usage]), { narrow: nn });
     const comp = (name, extra) => `<p class="ui-text ui-text--prose">${inline(L[name].summary)} <a class="ui-link" href="${esc(A.frame.componentHref(name))}">${esc(name)} 문서</a></p>${extra || ""}${S.blocks(L[name].markup)}`;

@@ -41,6 +41,16 @@
    옆 칸은 본문 폭 오른쪽 끝에 붙는다. 그래서 넓은 화면에서도 본문 왼쪽 여백과 목차 오른쪽 여백이 같다.
    표·코드·견본이 많은 문서 사이트(system)에 단다. 문단(ui-text--prose · 쪽 머리 설명 · ui-prose)은 여전히 measure 에서 멈춘다 */
 .ui-page[data-frame="read"][data-width="fill"] { grid-template-columns: minmax(0, 1fr) var(--side-width); }
+/* 채우는 읽는 쪽에 옆 칸이 있으면 쪽 안쪽 폭 상한이 본문 폭 + gap-aside + 옆 칸(1200 + 48 + 240 = 1488)이다(--_page-fill).
+   넓은 화면에서 본문 칸 자체가 본문 폭(content-max)까지 넓어지고, 목차는 그 오른쪽에 따로 선다. 상한이 content-max 그대로면
+   2560 화면에서도 본문 칸이 912px 에 멈춰, 미리보기·표가 목차 칸까지 펴져야 넓게 보였다(2026-12-08 템플릿 상세).
+   앱 틀 안에서는 본문(ui-app-shell__main)이 여백을 주므로 앱 틀의 본문 폭(--_content)을 같은 상한으로 넓힌다.
+   TopNav 막대도 같은 상한을 써서 상표와 쪽 제목이 한 세로선에서 시작한다(data-width="full" 쪽과 같은 짝 규칙) */
+:root { --_page-fill: calc(var(--content-max) + var(--gap-aside) + var(--side-width)); }
+.ui-page[data-frame="read"][data-width="fill"]:has(> .ui-page__aside:not([hidden])) { padding-inline: max(var(--page-gutter), calc((100% - var(--_page-fill)) / 2)); }
+.ui-app-shell__main > .ui-page[data-frame="read"][data-width="fill"]:has(> .ui-page__aside:not([hidden])) { padding-inline: 0; }
+.ui-app-shell:has(> .ui-app-shell__grid > .ui-app-shell__main > .ui-page[data-frame="read"][data-width="fill"] > .ui-page__aside:not([hidden])) { --_content: var(--_page-fill); }
+:has(> .ui-page[data-frame="read"][data-width="fill"] > .ui-page__aside:not([hidden])) > .ui-top-nav .ui-top-nav__inner { --content-max: var(--_page-fill); }
 /* 옆 칸이 없는 읽는 쪽: 빈 옆 칸 자리를 남기지 않고 본문 칸이 쪽 안쪽 폭을 다 받는다(한쪽만 비지 않게 — Page README 「한쪽 빈 상자」).
    문단(ui-text--prose · 쪽 머리 설명 · ui-prose)은 채우는 읽는 쪽처럼 여전히 measure 에서 멈춘다 */
 .ui-page[data-frame="read"]:not(:has(> .ui-page__aside:not([hidden]))) { grid-template-columns: minmax(0, 1fr); }
@@ -53,6 +63,29 @@
   .ui-page[data-frame="read"] > .ui-page__aside { grid-column: 1 / -1; grid-row: auto; order: -1; --_folded: 1; }
   /* 목차가 아닌 옆 칸(글쓴이·태그·관련 글)은 본문 뒤로 간다. 읽기 전에 훑을 것이 아니라 다 읽은 뒤 이어 갈 곳이다 */
   .ui-page[data-frame="read"] > .ui-page__aside--end { order: 1; }
+}
+/* 채우는 읽는 쪽은 본문 칸이 글 폭(measure 680)보다 좁아지기 전에 목차를 접는다: 쪽 안쪽 폭 968px(680 + 48 + 240) 미만.
+   본문 칸에 미리보기·표·예시 틀이 놓여, 608px 본문 칸(1200 화면, 왼쪽 탐색 240)에서는 화면 견본이 600px 미만 규칙으로 쌓여 보였다 */
+@container ui-page (max-width: 967.98px) {
+  .ui-page[data-frame="read"][data-width="fill"] > * { grid-column: 1 / -1; }
+  .ui-page[data-frame="read"][data-width="fill"] > .ui-page-header { order: -2; }
+  .ui-page[data-frame="read"][data-width="fill"] > .ui-page__aside { grid-column: 1 / -1; grid-row: auto; order: -1; --_folded: 1; }
+  .ui-page[data-frame="read"][data-width="fill"] > .ui-page__aside--end { order: 1; }
+}
+/* 본문 요소는 옆 칸(목차)에 들어가지 않는다. 예시 틀을 「넓게」(ui-example[data-width="full"]) 보는 동안은 옆 칸을 좁은 폭처럼 접어
+   쪽 머리 아래 한 줄로 올린다. 칸 나눔(grid-template-columns)은 그대로 둔다. 본문 칸 폭이 바뀌면 본문 안 자동 열 격자(ui-grid--auto)의
+   열 수가 늘어 다른 예시가 좁아지고 쪽 높이가 바뀐다(2026-12-08 검토: 1440 에서 848 → 560). 넓게 고른 예시 틀만 비워진 옆 칸 자리까지 편다(example.css).
+   붙어 따라오는 목차가 넓은 예시 위에 겹치지 않는다(캡처 관문 「옆 칸 겹침」) */
+.ui-page[data-frame="read"]:has(.ui-example[data-width="full"]) > .ui-page-header { order: -2; }
+.ui-page[data-frame="read"]:has(.ui-example[data-width="full"]) > .ui-page__aside { grid-column: 1 / -1; grid-row: auto; order: -1; --_folded: 1; }
+.ui-page[data-frame="read"]:has(.ui-example[data-width="full"]) > .ui-page__aside--end { order: 1; }
+/* 넓게가 더하는 폭(--_full-extra = gap-aside + 옆 칸)은 옆 칸이 옆에 서는 폭에서만 둔다. 이미 접힌 폭(읽는 쪽 896 · 채우는 읽는 쪽 968 미만)에서는
+   본문 칸이 쪽 안쪽 폭을 다 받아 넓게가 바꿀 것이 없다. 예시 스크립트는 --_full-ok 가 1 일 때만 「넓게」 칸을 보인다(Example README) */
+@container ui-page (min-width: 896px) {
+  .ui-page[data-frame="read"]:not([data-width="fill"]):has(> .ui-page__aside:not([hidden])) > * { --_full-extra: calc(var(--gap-aside) + var(--side-width)); --_full-ok: 1; }
+}
+@container ui-page (min-width: 968px) {
+  .ui-page[data-frame="read"][data-width="fill"]:has(> .ui-page__aside:not([hidden])) > * { --_full-extra: calc(var(--gap-aside) + var(--side-width)); --_full-ok: 1; }
 }
 /* 앱 틀 본문은 상단 막대 아래에서 스크롤하는 상자다. 붙는 자리는 스크롤 상자의 위 여백(page-pad-top) 안쪽이라 --_top 을 0 으로 둔다.
    여백을 한 번 더 더하면 스크롤하지 않은 처음 화면에서도 목차가 쪽 머리보다 아래에서 시작한다.

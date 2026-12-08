@@ -5,7 +5,9 @@
              <template class="ui-example__source">…코드로 보일 글자(없으면 캔버스 마크업)…</template></figure>
    막대 오른쪽에 테마(밝음·어두움)와 폭(기본·넓게·390) 분할 선택, 코드 펼치기 단추, 코드 복사 단추를 만든다.
    테마는 캔버스의 data-theme, 폭은 루트의 data-width="full|390"(기본은 속성 없음).
-   넓게(full)는 읽는 쪽 틀(ui-page[data-frame="read"]) 안에서 본문 칸(680)을 벗어나 본문 + 옆 칸 묶음 끝(목차 오른쪽 끝)까지 쓰는 보기다. 읽는 쪽 틀 밖에서는 이 칸을 두지 않는다. data-src 를 주면 캔버스에 그 주소의 iframe 을 넣고
+   넓게(full)는 옆 칸이 있는 읽는 쪽 틀(ui-page[data-frame="read"]) 안에서 옆 칸(목차)을 쪽 머리 아래 한 줄로 접고, 이 예시 틀만 비워진 옆 칸 자리까지 펴는 보기다(page.css · example.css).
+   본문 칸 폭은 그대로라 다른 예시는 움직이지 않고, 누른 예시 틀은 화면에서 같은 높이에 머문다(스크롤을 옮긴 만큼 되돌린다).
+   옆 칸이 없는 쪽에서는 이 칸을 두지 않는다. 옆 칸이 이미 접힌 폭(CSS 의 --_full-ok 가 1 이 아님)에서는 칸을 숨겼다가 넓어지면 다시 보인다. data-src 를 주면 캔버스에 그 주소의 iframe 을 넣고
    테마를 주소의 ?theme= 로 넘긴다(components/standalone.js 가 받는다). iframe 은 폭이 실제로 390px 이 되어 @media 규칙도 바뀐다.
    끄기: data-themes="off" · data-widths="off" · data-code="off". 처음 값: data-theme-value="light|dark", data-width-value="wide|full|390"(wide 가 기본),
    data-code="open"(코드를 펼친 채로 시작). 무대 아래 한 줄 설명은 <p class="ui-example__note"> 이고, 코드 칸은 그 아래에 놓인다.
@@ -16,7 +18,7 @@
   const inst = new WeakMap();
   const kept = new WeakMap(); // 문서에서 빠질 때의 원문·테마·폭·코드 펼침. 다시 붙으면 이어받는다(캔버스 마크업은 그새 부품이 바꿔 놓았을 수 있다)
   const THEMES = [{ v: "light", label: "밝음" }, { v: "dark", label: "어두움" }];
-  /* wide 는 놓인 상자 폭(기본), full 은 쪽 틀 폭 전체(넓게), 390 은 휴대폰 폭이다. 값 wide 는 판 3 앞의 「넓게」와 같은 뜻이라 이름을 그대로 둔다 */
+  /* wide 는 놓인 상자 폭(기본), full 은 놓인 칸 + 비워진 옆 칸 자리(넓게), 390 은 휴대폰 폭이다. 값 wide 는 판 3 앞의 「넓게」와 같은 뜻이라 이름을 그대로 둔다 */
   const WIDTHS = [{ v: "wide", label: "기본" }, { v: "full", label: "넓게" }, { v: "390", label: "390" }];
 
   function attr(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]); }
@@ -40,6 +42,15 @@
   }
   function segmented(name, label, options, value) {
     return `<div class="ui-segmented ui-segmented--sm" data-ui="segmented" role="radiogroup" aria-label="${attr(label)}"><span class="ui-segmented__thumb" aria-hidden="true"></span>${options.map(o => `<label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="${name}" value="${o.v}"${o.v === value ? " checked" : ""}><span>${o.label}</span></label>`).join("")}</div>`;
+  }
+
+  /* 예시 틀이 놓인 스크롤 상자. 앱 틀 본문처럼 안에서 스크롤하는 상자가 없으면 창이다 */
+  function scroller(el) {
+    for (let p = el.parentElement; p && p !== document.body && p !== document.documentElement; p = p.parentElement) {
+      const o = getComputedStyle(p).overflowY;
+      if ((o === "auto" || o === "scroll") && p.scrollHeight > p.clientHeight) return p;
+    }
+    return window;
   }
 
   function setup(root) {
@@ -75,8 +86,10 @@
     /* 고정: data-theme-value 를 줬거나 사용자가 막대에서 테마를 골랐다. 그 전까지는 쪽 테마를 따라간다 */
     let pinned = theme === fixed;
     let syncing = false;
-    /* 「넓게」는 읽는 쪽 틀 안에서만 기본과 다르다. 그 밖에서는 눌러도 바뀌는 것이 없어 칸을 두지 않는다 */
-    const widths = root.closest('.ui-page[data-frame="read"]') ? WIDTHS : WIDTHS.filter(w => w.v !== "full");
+    /* 「넓게」는 옆 칸(목차)이 있는 읽는 쪽 틀 안에서만 기본과 다르다(옆 칸을 접고 예시 틀을 그 자리까지 편다). 그 밖에서는 눌러도 바뀌는 것이 없어 칸을 두지 않는다.
+       옆 칸이 이미 접힌 폭에서는 아래 syncFull 이 칸을 숨긴다 */
+    const readPage = root.closest('.ui-page[data-frame="read"]');
+    const widths = readPage && readPage.querySelector(":scope > .ui-page__aside:not([hidden])") ? WIDTHS : WIDTHS.filter(w => w.v !== "full");
     const allowed = v => widths.some(w => w.v === v);
     let width = allowed(root.getAttribute("data-width-value")) ? root.getAttribute("data-width-value") : "wide";
     if (was) { pinned = was.pinned; if (pinned) theme = was.theme; width = allowed(was.width) ? was.width : "wide"; }
@@ -137,13 +150,37 @@
       toggle.querySelector("span").textContent = open ? "코드 접기" : "코드";
     }
 
+    /* 폭을 바꾸면 위쪽 목차가 접히거나 펴지고 예시 틀이 줄을 옮겨, 쪽 높이가 바뀐다. 누른 예시 틀의 위 끝을 화면의 같은 높이에 둔다.
+       목차 스크립트가 ResizeObserver 로 접힌 모양을 그린 뒤에도 한 번 더 맞춘다(다음 두 프레임) */
+    function keepPlace(change) {
+      const top0 = root.getBoundingClientRect().top;
+      change();
+      const box = scroller(root);
+      const fix = () => {
+        const d = root.getBoundingClientRect().top - top0;
+        if (Math.abs(d) >= 1) box.scrollBy({ top: d, behavior: "instant" });
+      };
+      fix();
+      requestAnimationFrame(() => { fix(); requestAnimationFrame(fix); });
+    }
+    /* 「넓게」가 지금 바꾸는 것이 있는지(CSS --_full-ok). 없으면 칸을 숨기고, 넓게를 고른 채였으면 기본으로 돌렸다가 다시 넓어지면 되돌린다 */
+    let dropped = false;
+    const fullOk = () => getComputedStyle(root).getPropertyValue("--_full-ok").trim() === "1";
+    function syncFull() {
+      const inp = controls.querySelector(`.ui-segmented__input[name="${id}-width"][value="full"]`);
+      if (!inp) return;
+      const ok = fullOk();
+      const item = inp.closest(".ui-segmented__item");
+      if (item.hidden !== !ok) item.hidden = !ok;
+      if (!ok && width === "full") { dropped = true; width = "wide"; check(width, `${id}-width`); apply(); }
+      else if (ok && dropped) { dropped = false; if (width === "wide") { width = "full"; check(width, `${id}-width`); apply(); } }
+    }
+
     function onChange(e) {
       const t = e.target;
       if (syncing || !t.matches || !t.matches(".ui-segmented__input")) return;
-      if (t.name === `${id}-theme`) { theme = t.value; pinned = true; }
-      else if (t.name === `${id}-width`) width = t.value;
-      else return;
-      apply();
+      if (t.name === `${id}-theme`) { theme = t.value; pinned = true; apply(); }
+      else if (t.name === `${id}-width`) { dropped = false; width = t.value; keepPlace(apply); }
     }
     function onClick(e) {
       if (toggle && e.target.closest(".ui-example__toggle") === toggle) setCode(codeBox.hidden);
@@ -186,12 +223,16 @@
     controls.addEventListener("ui-copy:done", onCopied);
     if (frame) window.addEventListener("message", onMessage);
     apply(true);
+    /* 쪽 폭이 옆 칸 접힘 경계를 넘으면 「넓게」 칸을 숨기거나 다시 보인다 */
+    const ro = readPage && widths.length === WIDTHS.length && withWidths && window.ResizeObserver ? new ResizeObserver(syncFull) : null;
+    if (ro) ro.observe(readPage);
+    if (withWidths) syncFull();
 
     if (was ? was.codeOpen : root.getAttribute("data-code") === "open") setCode(true); // data-code="open" 은 처음부터 펼친다. 다시 붙은 예시는 펼친 상태를 잇는다
     const api = {
       set(o) {
         if (o && (o.theme === "light" || o.theme === "dark")) { theme = o.theme; pinned = true; }
-        if (o && allowed(o.width)) width = o.width;
+        if (o && allowed(o.width)) { width = o.width; dropped = false; }
         check(theme, `${id}-theme`);
         check(width, `${id}-width`);
         apply();
@@ -206,6 +247,7 @@
       controls.removeEventListener("click", onClick);
       controls.removeEventListener("ui-copy:done", onCopied);
       if (mo) mo.disconnect();
+      if (ro) ro.disconnect();
       if (mq && mq.removeEventListener) mq.removeEventListener("change", follow);
       window.removeEventListener("message", onMessage);
       inst.delete(root);

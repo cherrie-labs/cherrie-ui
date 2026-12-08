@@ -1,6 +1,7 @@
 // 쪽 틀(components/Page)의 좌표를 잰다. 빌드된 tokens.css · components/bundle.css · components/bundle.js 를 쓴다.
 //   node tools/capture/test-page-frame.mjs
-// 1440px AppShell 안 읽는 쪽(fill): 쪽 제목 272, 본문 272~1120, 목차 1168~1408. 1200px: 본문 608. 896px 미만 쪽: 목차가 접혀 본문 위로 온다.
+// 1440px AppShell 안 읽는 쪽(fill): 쪽 제목 272, 본문 272~1120, 목차 1168~1408. 2560px: 본문 656~1856(content-max 1200), 목차 1904~2144.
+// 1280px: 본문 688. fill 쪽은 쪽 안쪽 968px 미만(1200px)에서, 다른 읽는 쪽은 896px 미만에서 목차가 접혀 본문 위로 온다. 예시 「넓게」도 목차를 접는다.
 // TopNav 사이트: 상표 x = 쪽 제목 x. ui-page-shell: 상표 x = 탐색 항목 안쪽 x. 띠: 바탕이 같은 띠의 위 여백 접기.
 // 390px: 쪽 틀 마지막 ActionBar 가 화면 끝까지 닿고, 끝까지 내리면 바닥글 윗선에 붙는다.
 import assert from 'node:assert/strict';
@@ -70,15 +71,46 @@ try {
   assert.deepEqual(page.errors, []);
   await page.close();
 
-  // 1200px: 본문 608, 목차 남는다
-  page = await open(1200);
-  body = await box(page, '#pf-read .ui-page__body');
-  near(body.left, 272, '1200 본문 왼쪽'); near(body.right - body.left, 608, '1200 본문 폭');
-  near((await box(page, '#pf-read .ui-page__aside')).left, 928, '1200 목차 왼쪽');
-  assert(!(await page.$eval('#pf-read .ui-toc', n => n.hasAttribute('data-folded'))), '1200 목차는 접히지 않는다');
+  // 넓게 본 예시(ui-example[data-width="full"])가 있으면 목차가 접혀 쪽 머리 아래 한 줄로 온다. 본문 칸(272~1120)은 그대로이고
+  // 넓게 본 예시만 비워진 옆 칸 자리까지(1408) 편다. 본문 칸이 넓어지면 자동 열 격자의 열 수가 늘어 다른 예시가 좁아진다.
+  // 쪽 폭은 그대로라 목차 스크립트는 옆 칸 폭이 바뀐 것으로 접힘을 다시 읽는다. 넓게를 풀면 목차가 다시 옆에 선다
+  page = await open(1440);
+  await page.evaluate(() => { const f = document.createElement('figure'); f.className = 'ui-example'; f.id = 'pf-wide'; f.setAttribute('data-width', 'full'); f.textContent = '넓은 예시'; document.querySelector('#pf-read .ui-page__body').appendChild(f); });
+  await page.waitForTimeout(200);
+  body = await box(page, '#pf-read .ui-page__body'); aside = await box(page, '#pf-read .ui-page__aside');
+  near(body.left, 272, '넓게: 본문 왼쪽'); near(body.right, 1120, '넓게: 본문 칸 오른쪽은 그대로');
+  near((await box(page, '#pf-wide')).left, 272, '넓게: 예시 왼쪽'); near((await box(page, '#pf-wide')).right, 1408, '넓게: 예시 오른쪽 = 쪽 안쪽 끝');
+  assert(aside.bottom <= body.top, '넓게: 접힌 목차는 본문 위');
+  assert(await page.$eval('#pf-read .ui-toc', n => n.hasAttribute('data-folded')), '넓게: 목차가 접힌 한 줄이 된다');
+  await page.evaluate(() => document.getElementById('pf-wide').removeAttribute('data-width'));
+  await page.waitForTimeout(200);
+  near((await box(page, '#pf-read .ui-page__aside')).left, 1168, '넓게를 풀면 목차가 다시 옆에 선다');
+  assert(!(await page.$eval('#pf-read .ui-toc', n => n.hasAttribute('data-folded'))), '넓게를 풀면 목차가 펼쳐진다');
   await page.close();
 
-  // 1000px: 쪽 안쪽 896 미만 → 목차가 접혀 쪽 머리 아래·본문 위에 온다
+  // 2560px: fill 쪽 안쪽 폭 상한은 본문 폭 + gap-aside + 옆 칸(1200 + 48 + 240 = 1488). 본문 칸이 content-max(1200)까지 넓어진다
+  page = await open(2560);
+  body = await box(page, '#pf-read .ui-page__body'); aside = await box(page, '#pf-read .ui-page__aside');
+  near(body.left, 656, '2560 본문 왼쪽'); near(body.right - body.left, 1200, '2560 본문 폭 = content-max');
+  near(aside.left, 1904, '2560 목차 왼쪽'); near(aside.right, 2144, '2560 목차 오른쪽');
+  near((await box(page, '#pf-read .ui-page-header__title')).left, 656, '2560 쪽 제목 x = 본문 왼쪽');
+  await page.close();
+
+  // 1280px: 쪽 안쪽 976 ≥ 968 → 목차가 옆에 서고 본문 688(measure 이상)
+  page = await open(1280);
+  body = await box(page, '#pf-read .ui-page__body');
+  near(body.left, 272, '1280 본문 왼쪽'); near(body.right - body.left, 688, '1280 본문 폭');
+  assert(!(await page.$eval('#pf-read .ui-toc', n => n.hasAttribute('data-folded'))), '1280 목차는 접히지 않는다');
+  await page.close();
+
+  // 1200px: fill 쪽 안쪽 896 < 968 → 본문 칸이 measure(680)보다 좁아지기 전에 목차를 접는다. 본문 272~1168(896)
+  page = await open(1200);
+  body = await box(page, '#pf-read .ui-page__body');
+  near(body.left, 272, '1200 본문 왼쪽'); near(body.right - body.left, 896, '1200 본문 폭(목차 접힘)');
+  assert(await page.$eval('#pf-read .ui-toc', n => n.hasAttribute('data-folded')), '1200 fill 쪽 목차는 접힌다');
+  await page.close();
+
+  // 1000px: 쪽 안쪽 968 미만 → 목차가 접혀 쪽 머리 아래·본문 위에 온다
   page = await open(1000);
   aside = await box(page, '#pf-read .ui-page__aside');
   body = await box(page, '#pf-read .ui-page__body');
@@ -152,6 +184,9 @@ try {
     <div><header class="ui-top-nav"><div class="ui-top-nav__inner"><a class="ui-top-nav__brand" id="f2-brand" href="#">상표</a></div></header>
       <main class="ui-page" data-width="full"><header class="ui-page-header"><div class="ui-page-header__row"><h1 class="ui-page-header__title" id="f2-title">주문</h1></div></header><p>표</p></main></div>
     <div><header class="ui-top-nav"><div class="ui-top-nav__inner"><a class="ui-top-nav__brand" id="f2-brand-c" href="#">상표</a></div></header></div>
+    <div><header class="ui-top-nav"><div class="ui-top-nav__inner"><a class="ui-top-nav__brand" id="f2-brand-fill" href="#">상표</a></div></header>
+      <main class="ui-page" data-frame="read" data-width="fill"><header class="ui-page-header"><div class="ui-page-header__row"><h1 class="ui-page-header__title" id="f2-fill-title">문서</h1></div></header>
+      <div class="ui-page__body"><p>본문</p></div><aside class="ui-page__aside"><p>목차</p></aside></main></div>
     <div><main class="ui-page" data-frame="read" id="f2-read">
       <header class="ui-page-header" id="f2-read-head"><div class="ui-page-header__row"><h1 class="ui-page-header__title" id="f2-read-title">제목</h1></div></header>
       <div class="ui-page__body" id="f2-read-body"><section><p>짧은 글</p></section><section><p>짧은 글</p></section><section><p>짧은 글</p></section></div>
@@ -175,6 +210,9 @@ try {
   near((await box(page, '#f2-brand')).left, 120, '1920 TopNav + full 상표 x');
   near((await box(page, '#f2-title')).left, 120, '1920 TopNav + full 쪽 제목 x');
   near((await box(page, '#f2-brand-c')).left, 360, '1920 full 쪽과 부모가 다른 TopNav 는 그대로');
+  // TopNav + 옆 칸 있는 채우는 읽는 쪽: 상한 1488(본문 폭 + gap-aside + 옆 칸)을 막대도 쓴다. (1920 - 1488) / 2 = 216
+  near((await box(page, '#f2-brand-fill')).left, 216, '1920 TopNav + 채우는 읽는 쪽 상표 x');
+  near((await box(page, '#f2-fill-title')).left, 216, '1920 TopNav + 채우는 읽는 쪽 제목 x');
   await page.setViewportSize({ width: 1440, height: 900 }); await page.waitForTimeout(100);
   // 목차(840)가 쪽 머리 + 본문보다 길어도 쪽 머리 줄은 제목 높이, 본문은 쪽 머리 아래 gap-section(32)
   const rHead = await box(page, '#f2-read-head'); const rTitle = await box(page, '#f2-read-title'); const rBody = await box(page, '#f2-read-body');
@@ -210,7 +248,7 @@ try {
     }
     await page.close();
   }
-  console.log('PASS: 읽는 쪽 좌표 1440·1200 · 896 미만 접힘 · 상표 = 쪽 제목(TopNav·page-shell) · 띠 위 여백 접기 · 짧은 칸 · 390 ActionBar · page-shell 서랍 · data-width="full"(1920 막대 정렬) · 긴 목차 · 폼 폭 · 옆 칸 없는 읽는 쪽 · 띠 쪽 ActionBar · 가로 flex · 제목 ↔ 설명 · 접힌 목차 44');
+  console.log('PASS: 읽는 쪽 좌표 2560·1440·1280·1200 · fill 968 미만·그 밖 896 미만 접힘 · 넓게 예시가 목차를 접고 본문 칸은 그대로 · TopNav + 채우는 읽는 쪽 막대 정렬 · 상표 = 쪽 제목(TopNav·page-shell) · 띠 위 여백 접기 · 짧은 칸 · 390 ActionBar · page-shell 서랍 · data-width="full"(1920 막대 정렬) · 긴 목차 · 폼 폭 · 옆 칸 없는 읽는 쪽 · 띠 쪽 ActionBar · 가로 flex · 제목 ↔ 설명 · 접힌 목차 44');
 } finally {
   await browser.close();
   server.close();
