@@ -42,7 +42,8 @@ let checks = 0;
 // 고치기 전(세 값을 한 줄씩 쌓음)은 간격 33,291px · 레이아웃 27,925px, 판 2(origin/main fb439e1 앞)는 9,639px · 9,925px 였다.
 // 판 3 쪽은 1440px 길이도 판 2의 3배쯤(간격 5,004 → 16,997px)이라, 390 ÷ 1440 비율(판 2 1.93 → 1.5 안팎)로 좁은 폭에서만 늘어난 길이가 없는지 본다
 // 레이아웃 쪽은 #60(상태 화면 규칙·가운데 한 열 쪽)이 Page 설명을 더해 390px 27,931px(main 28,225px)로 늘어, 상한을 29,000px로 올렸다. 역할 표가 다시 쌓이면 수천 px가 늘어 여전히 걸린다
-const H390_CEIL = { 'foundations-space.html': 29500, 'foundations-layout.html': 29000 };
+// 2026-12-08: 영역 틀·폭 선을 들이며 크기 토큰 넷(wide-max · sub-width · aside-width · drawer-width)과 쌓임 토큰 셋(z-stick · z-head · z-panel)이 표에 더해져 레이아웃 쪽 390px 이 29,781px 가 됐다. 상한을 31,000px 로 올린다
+const H390_CEIL = { 'foundations-space.html': 29500, 'foundations-layout.html': 31000 };
 const levels = tokens.density.levels.map(l => l.id);
 
 async function open(url, width, opts = {}) {

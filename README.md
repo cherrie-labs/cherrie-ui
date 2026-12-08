@@ -14,7 +14,7 @@
 
 | | |
 | --- | --- |
-| 컴포넌트 | <!-- count:components -->120<!-- /count -->개. 기본 요소·배치·탐색·동작·입력·상태·겹침·데이터·내용·사람, 그리고 화면 견본 <!-- count:templates -->21<!-- /count -->종 |
+| 컴포넌트 | <!-- count:components -->122<!-- /count -->개. 기본 요소·배치·탐색·동작·입력·상태·겹침·데이터·내용·사람, 그리고 화면 견본 <!-- count:templates -->21<!-- /count -->종 |
 | 토큰 | 색·글자·간격·모서리·그림자·움직임을 `tokens.json` 하나에서 CSS 변수로 |
 | 테마 | 라이트·다크. 글자와 바탕의 대비는 `check_contrast.py`가 모든 쌍을 검사한다 |
 | 의존 | 없다. HTML 마크업 + `ui-` 클래스 + 프레임워크 없는 스크립트 하나 |
@@ -68,6 +68,7 @@
 | `dist/` | 한 파일 합본과 컴포넌트 목록 `components.json`, 가져다 쓰는 프로젝트에 두는 규칙 요약 파일 `AGENTS.armatura.md` |
 | `patterns.md`·`copy.md` | 반복 문제의 해법, 표준 문구 |
 | `docs/brand/` | Armatura 상징 SVG·PNG와 쓰는 법(`docs/brand/README.md`) |
+| `docs/layout.md`·`examples/layouts/` | 배치 구조(원시 블록 다섯, 쌓임 설계, 옮기기 단계)와 영역 틀·폭 선 조립 예시 아홉 개 |
 | `scripts/` | 만들기와 검사(아래) |
 | `ROADMAP.md`·`SYNC.md` | 앞으로 할 일, 디자인 시스템 페이지와 맞추는 법 |
 
@@ -413,6 +414,7 @@ python3 scripts/brand.py "#E64885"  # 대표색 하나로 brand 열 단계 만�
 
 ### 배치
 
+- **새 화면의 큰 칸은 영역 틀(`Frame`)과 폭 선(`Lines`)으로 짠다.** 접기·스크롤·붙기·겹침 순서는 영역 틀이, 쪽 여백과 본문 최대 폭은 폭 선이 한 번만 계산한다. 가장 가까운 조립 예시(`examples/layouts/`)를 복사해 시작하고, 배치마다 CSS를 새로 쓰지 않는다. 구조와 옮기기 단계는 `docs/layout.md`에 있다. `AppShell`·`Page`·`Container`는 옮기기가 끝날 때까지 그대로 쓸 수 있다.
 - 폭 기준은 `bp-sm`(480px)·`bp-md`(768px)·`bp-lg`(1024px)·`bp-xl`(1440px)이다. 기본 스타일은 데스크톱 업무 화면을 먼저 짜고, 고객용 제품은 휴대폰부터 짠다.
 - 본문 영역은 `content-max`(1200px)에서 멈춘다. `AppShell`이 기본으로 그렇게 둔다. 480px 이하에서 대화상자는 아래에서 올라오는 시트(`ui-overlay--sheet`)가 된다.
 - 내용을 접어 숨기지 않는 것이 기본이다. 훑기 좋게 하려면 소제목과 개요 목록을 쓴다.
@@ -459,7 +461,7 @@ python3 scripts/brand.py "#E64885"  # 대표색 하나로 brand 열 단계 만�
 
 ## 컴포넌트
 
-모두 <!-- count:components -->120<!-- /count -->개다(맨 앞의 전체 목록 카드 `Catalog` 제외). 이 숫자는 `scripts/build_catalog.py`가 `components/` 폴더를 세어 채운다. 묶음은 디자인 시스템 페이지의 분류와 같다.
+모두 <!-- count:components -->122<!-- /count -->개다(맨 앞의 전체 목록 카드 `Catalog` 제외). 이 숫자는 `scripts/build_catalog.py`가 `components/` 폴더를 세어 채운다. 묶음은 디자인 시스템 페이지의 분류와 같다.
 
 ### 기본 요소
 
@@ -480,7 +482,9 @@ python3 scripts/brand.py "#E64885"  # 대표색 하나로 brand 열 단계 만�
 | `Container` | 본문 폭을 제한하고 가운데에 놓는 상자다. |
 | `Divider` | 영역과 항목을 가르는 선이다. |
 | `FormLayout` | 폼 칸을 쌓고 묶고 나란히 놓고, 아래 제출 줄과 오류 요약까지 한 틀로 다루는 배치 틀이다. |
+| `Frame` | 화면을 머리·탐색·목록·본문·옆 칸·아래 줄 여섯 영역으로 나누는 영역 틀이다. |
 | `Grid` | 열 격자다. |
+| `Lines` | 쪽 여백과 본문 최대 폭을 세 줄 이름(`bleed`·`content`·`text`)으로 주는 폭 선이다. |
 | `Link` | 글 안에서 다른 곳으로 이어 주는 링크. |
 | `Page` | 쪽의 여백과 큰 덩어리 사이 간격을 주는 쪽 틀이다. 쪽 머리·띠·왼쪽 탐색 틀이 함께 있다. |
 | `ScrollArea` | 제한된 높이나 너비 안에서 내용을 스크롤하는 영역이다. |

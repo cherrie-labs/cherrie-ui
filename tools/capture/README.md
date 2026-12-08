@@ -23,6 +23,7 @@ node tools/capture/capture.mjs --changed --out out/capture/changed   # origin/ma
 | `components/<이름>/…` | 그 부품 미리보기 |
 | `src/css/<이름>.css`, `src/js/NN-<이름>.js` | 마크업(샘플은 사이트 스크립트 포함)에 `ui-<이름>`이 나오는 부품 미리보기와 샘플 쪽 |
 | `examples/sample-site/<사이트>/…` | 그 사이트 쪽 전부(`shared/`·샘플 폴더 바로 아래 파일은 샘플 전부) |
+| `examples/layouts/…` | 배치 조립 예시 전부(`Layout-*`) |
 | 만든 파일(`components/bundle.*`, `dist/`, 문서 사이트 `data.js`·`component-docs.js`, 썸네일·샘플 사이트 썸네일, `01-icons.js`) | 없음(원천 변경을 따라온다) |
 
 `tools/capture/test-changed.mjs`가 이 규칙을 시험한다.
@@ -64,6 +65,7 @@ node tools/capture/test-themes-page.mjs     # 문서 사이트 테마 쪽: 테�
 node tools/capture/test-playground.mjs  # 문서 사이트 놀이터: 편집→미리보기·sandbox 격리·템플릿 15개 첫 상호작용·테마·밀도·폭(1280 줄여 보기)·공유 주소·내려받기·불러오기·「놀이터에서 열기」
 node tools/capture/test-template-data.mjs # 데이터 화면 견본 셋(Table·Analytics·Inbox)의 배치와 행동
 node tools/capture/test-narrow-lists.mjs    # 좁은 칸의 RowList 끝선·시작선, SectionSummary 타일 수 × 칸 폭
+node tools/capture/test-frame-checks.mjs    # 틀 검사 넷과 날 z-index 양성·음성, 조립 예시 일곱 개를 700~1100px 1px씩 훑어 접기 일치 0
 ```
 
 `test-narrow-lists.mjs`는 빌드된 `tokens.css`·`components/bundle.css`로 미리보기 견본 밖의 경우를 잰다. 미리보기에는 타일 8개·행 11개짜리 견본 하나뿐이라 캡처 검사로는 타일 수와 칸 순서가 바뀌는 경우를 못 본다. `RowList`(목록 폭 358px)는 끝 칸 오른쪽 끝이 모든 행(`+n` 행 포함)에서 행 끝과 같은지, 둘째 줄 첫 칸이 제목 시작선에 서는지(제목 바로 뒤가 숨긴 `data-collapse` 칸이어도), 제목 바로 뒤가 끝 칸이면 행 끝에 서는지 본다. `SectionSummary`는 타일 1~30개 × 칸 폭 23가지(280~2560px)에서 마지막 줄이 타일 하나면 그 타일이 줄 끝까지 닿는지, 한 칸이 148px 이상인지 본다. 고치기 전 규칙을 덧씌운 음성 견본에서는 같은 판정이 걸려야 한다.
@@ -216,3 +218,22 @@ node tools/capture/check-balance.mjs --skip-system --json              # 문서 
 ## 줄바꿈 단위 검사
 
 `audit.mjs`의 `auditWrap`은 모든 화면(부품 미리보기·샘플 쪽)의 밝음 세 폭에서 돈다. 모두 경고이고 `report.json`의 `report.wrap`에 합계가 남는다. 「낱말 안 줄바꿈」은 인라인 코드·표 칸·`time` 안에서 줄이 공백이 아닌 자리(「radius- / md」), 또는 숫자 묶음 사이(「12 / 24」, 「10-17 / 09:12」)에서 바뀐 것을 잡는다. 글 문단 안에서는 붙임표 뒤가 숫자인 자리(「12- / 05(토)」, 「JR- / 48452」)만 본다. 가운뎃점·빗금 뒤, 여는 괄호 앞, 두 요소의 경계, 줄 폭을 다 채운 긴 코드는 넘긴다. 「감긴 마지막 줄」은 글 문단(줄 안 요소만 담은 블록)의 마지막 줄이 한 어절(한글 4자 이하·라틴 6자 이하)이고 바로 앞 줄은 여러 어절인 것을 잡는다. 표 칸은 열 폭 문제라 넘긴다. 「줄 끝 가운뎃점」은 앞뒤가 빈칸인 글자 「 · 」 뒤에서 줄이 바뀐 메타 줄(「13:25 등록 · / 뒷자리 4508」)을 잡는다. 마침표로 끝나는 문장이 든 덩어리는 넘긴다(문장 속 「 · 」는 쉼표처럼 줄 끝에 와도 된다). 「빈 들여쓰기 줄」은 코드 상자(`ui-code-block`)의 한 줄이 감기면서 들여쓰기 빈칸만 든 줄이 생긴 것을 잡는다. 첫 낱말 하나가 줄 폭보다 긴 줄(빈칸 없는 긴 주소)은 넘긴다. 「링크 밑줄 빠짐」은 밑줄 있는 링크 안 `code`가 줄 안 상자라 밑줄 없이 그려진 것을 잡는다. `inert` 안도 본다(조작만 막을 뿐 화면에 그려진다). 빼려면 `data-audit-skip="<판정>: <이유>"`.
+
+## 틀 검사(auditFrame)와 날 z-index(zindex.mjs)
+
+배치 구조(`docs/layout.md` 「쌓임 설계」)의 캡처 판정 다섯이다. `capture.mjs`가 **밝음 모든 폭**의 모든 화면(부품 미리보기·샘플 쪽·조립 예시)에서 `auditFrame`을 돌리고, 캡처마다 `frame`, 합계는 `report.frame`에 남긴다. 날 z-index는 화면이 아니라 CSS 파일(`src/css`·`examples` 아래 `.css`)을 실행마다 한 번 읽어 `report.frame.zindex`에 남긴다. 지금은 모두 경고이고 실패로 세지 않는다.
+
+| 판정 | 재는 것 | 관문으로 올리는 단계 |
+| --- | --- | --- |
+| 영역 겹침 | 한 틀의 보이는 영역 상자끼리 겹친다. 새 틀(`ui-frame`)과 옛 틀(AppShell의 사이드·막대·본문·상세, 왼쪽 탐색 틀의 탐색 칸과 쪽)을 본다. 뜬 영역(`over`·열린 서랍, `z-index` 30 이상·고정 위치)과 창이 스크롤하는 틀에서 위에 붙는 머리는 뺀다. 새 틀은 넘침을 자르지 않는 영역 안 요소가 옆 영역 상자로 2px 넘게 들어간 것도 잡는다. 옛 읽는 쪽의 본문 → 옆 칸 넘침은 `auditPage`의 「옆 칸 겹침」이 본다 | 3(문서 사이트를 옮긴 뒤) |
+| 접기 일치 | 새 틀: `popover` 탐색 칸이 칸으로 보이면 메뉴 단추(`data-frame-open`)가 숨고 반대도 같다. 탐색 칸은 틀 폭 768(`data-fold-at="lg"`면 1024) 이상에서만 칸이다. 서랍 없는 틀에 메뉴 단추가 보이면 경고다. 옛 틀: AppShell 사이드 ⇔ 메뉴 단추(아래 탭 막대 `ui-mobile-nav`가 보이면 단추가 없어도 된다), TopNav 링크 줄 ⇔ 메뉴 단추, 왼쪽 탐색 칸이 숨었을 때 막대 메뉴 단추 | 4(템플릿·샘플을 옮긴 뒤) |
+| 뜬 면이 맨 위 | 열린 `dialog`·`popover`, 고정·절대 위치의 토스트 자리(`ui-toast-region`)·말풍선(`ui-tooltip`)의 가운데 점에서 맨 위 요소(`elementFromPoint`, 잠깐 모든 요소의 `pointer-events`를 켠다)가 어떤 뜬 면 안에도 없다. 흐름 안 견본, 감춘 말풍선(`opacity: 0`), `inert` 안은 뺀다 | 5(뜨는 면을 옮긴 뒤) |
+| 선 맞춤 | 새 틀: 머리와 본문 영역의 첫 폭 선이 같은 최대 폭(`data-max`·`--lines-max`)이고 영역 가로 범위가 같거나 머리가 `data-track`이면, 본문 줄(`grid-column: content` 탐침)의 왼쪽·오른쪽 끝이 1px 안에서 같다. 옛 틀: TopNav(`--full` 아님) 안쪽 줄과 같은 폭의 변형 없는 Container 안쪽 줄의 왼쪽 끝 | 2(맥락 계약을 옮긴 뒤) |
+| 날 z-index | `z-index: 5` 이상 날 숫자, 그리고 날 숫자 `z-index`를 쓰면서 `isolation: isolate`가 한 곳도 없는 파일. 토큰(`var(--z-…)`)·`auto`·0·음수·주석은 보지 않는다 | 5 |
+
+2026-12-08 main(872bd33)에서 285쪽(부품 미리보기 122 · 샘플 상태 163) × 1440·1200·1024·768·700·390으로 처음 돌린 결과는 이렇다. 브라우저 판정 넷은 0건이다. 처음 판정은 88건(AppShell 「사이드 숨음 + 메뉴 단추 없음」, commerce·finance)·76건(TopNav와 쪽 줄, landing·signup·community)·30건(Toast·Tooltip 미리보기)을 냈는데, 모두 판정이 잘못 잡은 것이었다. 아래 탭 막대가 메뉴 단추를 대신하는 틀, 띠와 가운데 폼처럼 일부러 다른 줄을 쓰는 쪽(`ui-page`·`ui-container--*`), 흐름 안 견본과 `inert` 안 견본을 빼서 고쳤다. 날 z-index는 11개 파일이다(`app-shell` `aspect-ratio` `button-group` `calendar` `chat` `context-menu` `dialog` `example` `row-list` `table`, 샘플 `store/assets/app.css`). 모두 「날 숫자를 쓰는데 맥락을 닫지 않음」이고 5 이상 날 숫자는 없다.
+
+이 판정을 들인 가지에서 `--only 'Layout-*,Frame,Lines,AppShell,Page,TopNav'`와 샘플 일곱 상태(commerce 넷·docs 둘·finance 하나)를 4조건 × 1200·700·390으로 찍은 150장은 실패 0이다. 틀 판정 경고도 0건이다. 쪽 검사(`auditPage`)는 영역 틀에 맞춰 두 곳을 고쳤다. 좁은 폭에서 `data-fold="swap"`이 본문을 숨기고 목록 칸을 보이면 그 목록 칸을 본문 자리로 잰다(전에는 `body`로 떨어져 막대 제목까지 본문 시작선으로 셌다). 폭 선의 띠(`ui-lines data-pad="band"`)는 `ui-band`처럼 「제목 아래 < 제목 위」의 경계로 본다.
+
+`test-frame-checks.mjs`가 판정마다 양성·음성을 시험하고, 탐색 칸이 있는 조립 예시 일곱 개(`app` `panel` `mail` `editor` `chat` `docs` `modal`)를 폭 700~1100에서 1px씩 훑어 「접기 일치」가 0건인지 본다(2,807번).
+

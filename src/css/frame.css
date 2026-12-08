@@ -1,0 +1,160 @@
+/* Frame — 영역 틀(ui-frame). 이름 붙은 영역 여섯(head · nav · sub · main · aside · foot)을 4열 × 4행 격자 하나에 놓고,
+   접기 · 스크롤 · 붙기 · 영역 사이 겹침 순서를 한 번만 계산한다. 배치는 「영역이 어느 칸에 걸치나」 한 값(--frame-areas)만 다르다.
+   열은 탐색 · 목록 · 본문 · 옆 칸이고 옆 열은 auto 라, 영역이 없거나 숨으면 폭이 0 이 된다.
+   행은 머리 · 내려온 칸(stack) · 가운데 · 아래 줄이다. stack 행은 옆 칸이 접혀 머리와 본문 사이로 내려올 때만 쓰고, 평소에는 높이 0 이다.
+   틀 자신의 행은 컨테이너 쿼리로 바꿀 수 없으므로(쿼리는 조상 틀을 본다) 처음부터 행을 따로 둔다
+   매개변수(--frame-areas · --frame-gap · --nav-size · --sub-size · --aside-size)는 tokens.css 가 @property 로 물려주지 않게 등록했다.
+   틀은 읽은 값을 도움 변수(--_nav 등)로 자기 영역에 넘기고, 안쪽 틀은 자기 값을 다시 정한다.
+   접기 기준은 화면 폭이 아니라 틀 상자의 폭이다(container ui-frame). 막대 단추와 탐색 칸이 같은 컨테이너에 묻으므로 다른 폭에서 접히지 않는다.
+   설계와 옮기기 단계는 docs/layout.md 다 */
+.ui-frame {
+  --_nav: var(--nav-size, var(--side-width));
+  --_sub: var(--sub-size, var(--sub-width));
+  --_aside: var(--aside-size, var(--aside-width));
+  --_gap-aside: var(--frame-gap, 0px);
+  container: ui-frame / inline-size;
+  position: relative; display: grid; min-width: 0; min-height: 0;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  grid-template-rows: auto auto auto auto;
+  grid-template-areas: var(--frame-areas, "head head head head" "stack stack stack stack" "nav sub main aside" "foot foot foot foot");
+}
+/* 스크롤 주인인 틀만 가운데 행이 남는 높이를 받는다. 높이가 내용으로 정해지는 틀(쪽 안 · 대화상자 안의 틀)은 행이 모두 내용 높이다.
+   regions 는 가운데 행이 0 까지 줄어 영역이 스크롤하고(minmax(0, 1fr)), page 는 내용보다 줄지 않고 남는 높이만 더 받는다(1fr = minmax(auto, 1fr)).
+   내용 높이로 정해지는 틀에 minmax(0, 1fr) 행을 두면 WebKit 16.4 가 그 행을 0 이나 창 높이로 잡아 본문이 아래 영역 위로 넘쳤다 */
+.ui-frame[data-scroll="regions"] { grid-template-rows: auto auto minmax(0, 1fr) auto; }
+.ui-frame[data-scroll="page"] { grid-template-rows: auto auto 1fr auto; }
+/* 앱형: 탐색이 위에서 아래까지 */
+.ui-frame[data-arrange="app"] { --frame-areas: "nav head head head" "nav stack stack stack" "nav sub main aside" "nav foot foot foot"; }
+/* 읽는 쪽: 옆 칸(목차)이 쪽 머리 높이에서 시작해 본문 끝까지 따라온다 */
+.ui-frame[data-arrange="read"] {
+  --frame-areas: "head head head aside" "stack stack stack aside" "nav sub main aside" "foot foot foot aside";
+  --_aside: var(--aside-size, var(--side-width)); --_gap-aside: var(--frame-gap, var(--gap-aside));
+}
+.ui-frame[data-arrange="read"] > [data-region="head"] { margin-block-end: var(--gap-section); }
+.ui-frame[data-arrange="read"] > [data-region="foot"] { margin-block-start: var(--gap-section); }
+
+/* 영역은 모두 쌓임 맥락이다. 본문 안의 어떤 z-index 도 막대 위로 올라오지 못한다 */
+.ui-frame > [data-region] { box-sizing: border-box; min-width: 0; isolation: isolate; }
+/* 영역마다 스크롤하는 틀에서만 영역이 내용보다 낮아질 수 있다. 창이 스크롤하는 틀에서 min-height: 0 을 주면
+   WebKit 16.4 가 가운데 행(1fr)을 창 높이로 잡아 본문이 아래 줄 위로 넘쳤다 */
+.ui-frame[data-scroll="regions"] > [data-region] { min-height: 0; }
+.ui-frame > [data-region="head"] { grid-area: head; position: relative; z-index: var(--z-head); }
+.ui-frame > [data-region="foot"] { grid-area: foot; position: relative; z-index: var(--z-head); }
+.ui-frame > [data-region="nav"] { grid-area: nav; inline-size: var(--_nav); }
+.ui-frame > [data-region="sub"] { grid-area: sub; inline-size: var(--_sub); }
+.ui-frame > [data-region="main"] { grid-area: main; outline: 0; }
+.ui-frame > [data-region="aside"] { grid-area: aside; inline-size: var(--_aside); margin-inline-start: var(--_gap-aside); }
+.ui-frame > [data-region][hidden] { display: none; }
+/* 영역의 외자식(사이드바 · 목록 · 폼)은 영역 폭을 채운다. 칸의 폭은 틀이 정하고, 자식은 자기 기본 폭(side-width 등)을 들고 오지 않는다 */
+.ui-frame > [data-region] > :only-child { inline-size: auto; max-inline-size: none; }
+/* 머리 안쪽을 본문 열 선에 맞춘다: 머리가 틀의 열을 물려받고(subgrid) 자식은 본문 열에 선다.
+   옆 칸이 열려도 막대 제목 · 끝 단추가 본문 칸의 폭 선과 같은 세로선에 선다 */
+.ui-frame > [data-region="head"][data-track="main"] { display: grid; grid-template-columns: subgrid; }
+.ui-frame > [data-region="head"][data-track="main"] > * { grid-column: main; min-width: 0; }
+
+/* 탐색 서랍(popover). 넓으면 격자 칸에 서고(아래 @container 의 display: block), 좁으면 브라우저가 감췄다가
+   popovertarget 단추로 최상위 층에 연다. 브라우저 기본 popover 모양(고정 위치 · 테두리 · 바탕)을 걷어 낸다 */
+.ui-frame > [data-region][popover] {
+  position: static; inset: auto; margin: 0; padding: 0; border: 0; block-size: auto;
+  max-inline-size: none; max-block-size: none; overflow: visible; color: inherit; background: transparent;
+}
+.ui-frame > [data-region][popover]:popover-open {
+  position: fixed; inset: 0 auto 0 0; z-index: auto; inline-size: min(var(--drawer-width), 86vw); block-size: 100dvh;
+  overflow-y: auto; overscroll-behavior: contain; background: var(--bg-side); box-shadow: var(--shadow-lg);
+  transition: translate var(--duration-medium) var(--ease-smooth-out), opacity var(--duration-medium) var(--ease-smooth-out);
+}
+@starting-style { .ui-frame > [data-region][popover]:popover-open { translate: calc(-1 * var(--distance-large)) 0; opacity: 0; } }
+.ui-frame > [data-region][popover]::backdrop { background: var(--overlay); }
+
+/* 스크롤 주인.
+   없음: 틀은 스크롤을 모른다(쪽 안의 틀, 대화상자 안의 틀). 붙는 자리(--inset-top)는 바깥에서 물려받는다.
+   regions: 틀이 부모 높이를 채우고 영역마다 스크롤한다. 붙는 요소는 그 영역의 위 끝에 붙는다(--inset-top 0).
+   page: 창이 스크롤하고 머리가 위에 붙는다. 다른 영역의 붙는 요소는 머리 아래(막대 높이)에 붙는다 */
+.ui-frame[data-scroll="regions"] { block-size: 100%; }
+body > .ui-frame[data-scroll="regions"] { block-size: 100dvh; }
+.ui-frame[data-scroll="regions"] > [data-region] { --inset-top: 0px; }
+.ui-frame[data-scroll="regions"] > :is([data-region="nav"], [data-region="sub"], [data-region="main"], [data-region="aside"]) { overflow: auto; overscroll-behavior: contain; }
+.ui-frame[data-scroll="page"] { min-block-size: 100dvh; }
+.ui-frame[data-scroll="page"]:has(> [data-region="head"]) > [data-region]:not([data-region="head"]) { --inset-top: var(--bar); }
+/* 앱형의 탐색 칸은 머리 옆에서 위 끝까지 올라가므로 가려지는 높이가 없다 */
+.ui-frame[data-scroll="page"][data-arrange="app"] > [data-region="nav"] { --inset-top: 0px; }
+.ui-frame[data-scroll="page"] > [data-region="head"] { position: sticky; top: 0; }
+/* 옆 영역은 칸(바탕)이 본문 높이까지 늘고, 안쪽 첫 자식이 창 높이에 붙어 따로 스크롤한다 */
+.ui-frame[data-scroll="page"] > :is([data-region="nav"], [data-region="sub"], [data-region="aside"]):not(:popover-open) > :first-child {
+  position: sticky; top: var(--inset-top); max-block-size: calc(100dvh - var(--inset-top)); overflow-y: auto; overscroll-behavior: contain;
+}
+html:has(body > .ui-frame[data-scroll="page"] > [data-region="head"]) { scroll-padding-top: calc(var(--bar) + var(--space-16)); }
+
+/* 붙기 속성: 가장 가까운 스크롤 주인의 위 끝 + 틀이 내보낸 --inset-top 에 붙는다. 영역 안에서만 겨룬다(z-stick) */
+[data-stick] { position: sticky; top: calc(var(--inset-top) + var(--stick-gap, 0px)); z-index: var(--z-stick); }
+/* 남는 자리 받기: 세로 흐름(대화 + 입력 칸)에서 한 자식이 남는 높이를 받는다 */
+[data-grow] { flex: 1 1 0; min-width: 0; min-height: 0; }
+
+/* 면: 영역과 폭 선만 바탕을 고른다(docs/layout.md 「면 단계」). 영역 사이는 바탕 차이나 선 하나로 나눈다 */
+:is(.ui-frame > [data-region], .ui-lines)[data-surface="base"] { background: var(--bg); }
+:is(.ui-frame > [data-region], .ui-lines)[data-surface="side"] { background: var(--bg-side); }
+:is(.ui-frame > [data-region], .ui-lines)[data-surface="subtle"] { background: var(--bg-subtle); }
+:is(.ui-frame > [data-region], .ui-lines)[data-surface="card"] { background: var(--surface); }
+:is(.ui-frame > [data-region], .ui-lines)[data-line~="top"] { border-block-start: 1px solid var(--border); }
+:is(.ui-frame > [data-region], .ui-lines)[data-line~="bottom"] { border-block-end: 1px solid var(--border); }
+:is(.ui-frame > [data-region], .ui-lines)[data-line~="start"] { border-inline-start: 1px solid var(--border); }
+:is(.ui-frame > [data-region], .ui-lines)[data-line~="end"] { border-inline-end: 1px solid var(--border); }
+
+/* ── 접기. 무엇으로 접히나는 영역 속성(popover = 서랍, data-fold = over · stack · swap), 언제 접히나는 data-fold-at(md 768 · lg 1024).
+   경계 표기는 한 벌이다: 넓은 쪽 min-width: N, 좁은 쪽 max-width: N − 0.02 ── */
+/* 「접혔나」는 틀의 탐색 서랍이 접히는 폭(md, 서랍이 data-fold-at="lg" 면 lg)으로 정한다. 탐색 서랍이 없는 틀은 md 다.
+   data-frame-open(서랍 여는 단추) · data-when="folded" 는 접혔을 때만, data-when="wide" 는 펼쳤을 때만 보인다.
+   보이는 쪽의 display 는 그 요소 자신의 규칙(단추 inline-flex 등)을 그대로 두고, 숨길 때만 display: none 을 건다 */
+.ui-frame:not(:has(> [data-region][popover])) > [data-region] [data-frame-open] { display: none; }
+@container ui-frame (min-width: 768px) {
+  .ui-frame > [data-region][popover]:not([data-fold-at="lg"]) { display: block; }
+  .ui-frame:not(:has(> [data-region][popover][data-fold-at="lg"])) > [data-region] :is([data-frame-open], [data-when="folded"]) { display: none; }
+}
+@container ui-frame (min-width: 1024px) {
+  .ui-frame > [data-region][popover][data-fold-at="lg"] { display: block; }
+  .ui-frame:has(> [data-region][popover][data-fold-at="lg"]) > [data-region] :is([data-frame-open], [data-when="folded"]) { display: none; }
+}
+
+@container ui-frame (max-width: 1023.98px) {
+  .ui-frame:has(> [data-region][popover][data-fold-at="lg"]) > [data-region] [data-when="wide"] { display: none; }
+  /* over: 옆 칸이 본문 칸 위에 겹쳐 선다. 같은 격자 칸에 놓고 끝에 붙이므로 좌표를 계산하지 않는다 */
+  .ui-frame > [data-region="aside"][data-fold="over"]:not([data-fold-at="md"]) {
+    grid-area: main; justify-self: end; max-inline-size: 100%; margin: 0; z-index: var(--z-panel); background: var(--surface); box-shadow: var(--shadow-lg);
+  }
+  /* stack: 옆 칸이 머리와 본문 사이 줄(stack 행)로 내려온다. 읽는 쪽은 아래 896 규칙이 맡는다 */
+  .ui-frame:not([data-arrange="read"]) > [data-region="aside"][data-fold="stack"]:not([data-fold-at="md"]) { grid-area: stack; inline-size: auto; margin: 0 0 var(--gap-section); }
+  .ui-frame:not([data-arrange="read"]) > [data-region="aside"][data-fold="stack"]:not([data-fold-at="md"]) [data-stick] { position: static; }
+}
+/* 읽는 쪽 옆 칸(목차): 본문 608 + 사이 48 + 목차 240 = 896 미만이면 쪽 머리와 본문 사이로 내려온다 */
+@container ui-frame (max-width: 895.98px) {
+  .ui-frame[data-arrange="read"] > [data-region="aside"][data-fold="stack"] { grid-area: stack; inline-size: auto; margin: 0 0 var(--gap-section); }
+  .ui-frame[data-arrange="read"] > [data-region="aside"][data-fold="stack"] [data-stick] { position: static; }
+}
+@container ui-frame (max-width: 767.98px) {
+  /* 틀이 좁으면 화면이 넓어도 쪽 여백 셋을 좁은 값으로 바꿔 끼운다(대화상자 · 견본 상자 안의 틀) */
+  .ui-frame > [data-region] { --page-gutter: var(--page-gutter-narrow); --page-pad-top: var(--page-pad-top-narrow); --page-pad-bottom: var(--page-pad-bottom-narrow); }
+  .ui-frame > [data-region] [data-when="wide"] { display: none; }
+  .ui-frame > [data-region="aside"][data-fold="over"] {
+    grid-area: main; justify-self: end; inline-size: 100%; margin: 0; z-index: var(--z-panel); background: var(--surface); box-shadow: var(--shadow-lg);
+  }
+  .ui-frame:not([data-arrange="read"]) > [data-region="aside"][data-fold="stack"] { grid-area: stack; inline-size: auto; margin: 0 0 var(--gap-section); }
+  .ui-frame:not([data-arrange="read"]) > [data-region="aside"][data-fold="stack"] [data-stick] { position: static; }
+  /* swap: 목록과 본문을 한 칸씩 본다. 틀의 data-view="main" 이면 본문, 아니면 목록 */
+  .ui-frame > [data-region="sub"][data-fold="swap"] { grid-column: 1 / -1; inline-size: auto; }
+  .ui-frame[data-view="main"] > [data-region="sub"][data-fold="swap"] { display: none; }
+  .ui-frame:not([data-view="main"]):has(> [data-region="sub"][data-fold="swap"]:not([hidden])) > [data-region="main"] { display: none; }
+}
+@container ui-frame (min-width: 768px) {
+  /* 넓으면 목록과 본문이 나란하므로 목록으로 돌아가는 단추(data-frame-view="sub")를 감춘다 */
+  .ui-frame:has(> [data-region="sub"][data-fold="swap"]) [data-frame-view="sub"] { display: none; }
+}
+
+/* 건너뛰기 링크(ui-skip): 틀과 무관하게 body 맨 앞에 하나 둔다. 대상은 바깥 틀의 main 영역(id · tabindex="-1")이다.
+   포커스를 받을 때만 화면 왼쪽 위에 나온다 */
+.ui-skip {
+  position: fixed; left: var(--space-8); top: var(--space-8); z-index: var(--z-panel); padding: var(--space-8) var(--space-16);
+  background: var(--surface-raised); color: var(--text); border: 1px solid var(--border-strong); border-radius: var(--radius-md); box-shadow: var(--shadow-md);
+  font: var(--type-label); text-decoration: none; translate: 0 calc(-100% - var(--space-16)); opacity: 0;
+  transition: translate var(--duration-quick) var(--ease-smooth-out), opacity var(--duration-quick) var(--ease-smooth-out);
+}
+.ui-skip:focus-visible { translate: 0 0; opacity: 1; outline: 2px solid var(--focus-ring); outline-offset: 2px; }

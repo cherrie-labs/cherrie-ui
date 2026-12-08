@@ -1,5 +1,23 @@
 /* Armatura — generated from tokens.json */
 
+/* 배치 블록 매개변수 — 블록 하나에만 준다. 물려주면 바깥 블록의 값이 안쪽 블록까지 내려간다(tokens.json layout.params) */
+@property --lines-max { syntax: "*"; inherits: false; }
+@property --lines-gap { syntax: "*"; inherits: false; }
+@property --lines-pad-top { syntax: "*"; inherits: false; }
+@property --lines-pad-bottom { syntax: "*"; inherits: false; }
+@property --frame-areas { syntax: "*"; inherits: false; }
+@property --frame-gap { syntax: "*"; inherits: false; }
+@property --nav-size { syntax: "*"; inherits: false; }
+@property --sub-size { syntax: "*"; inherits: false; }
+@property --aside-size { syntax: "*"; inherits: false; }
+@property --stick-gap { syntax: "*"; inherits: false; }
+
+/* 배치 맥락 변수 — 부모 블록이 내보내고 자식이 읽는다(tokens.json layout.context) */
+:root {
+  --inset-top: 0px;
+  --bleed-inline: 0px;
+}
+
 :root, [data-theme="light"] {
   color-scheme: light;
   --neutral-0: oklch(100% 0 0);
@@ -361,6 +379,10 @@
   --measure: 680px;
   --prose-max: var(--measure);
   --side-width: 240px;
+  --wide-max: 1680px;
+  --sub-width: 360px;
+  --aside-width: 320px;
+  --drawer-width: 288px;
   --field-short: 120px;
   --field-medium: 240px;
   --duration-stagger: 40ms;
@@ -387,6 +409,9 @@
   --blur-small: 2px;
   --blur-medium: 3px;
   --blur-large: 8px;
+  --z-stick: 10;
+  --z-head: 20;
+  --z-panel: 30;
   --z-sticky: 100;
   --z-dropdown: 200;
   --z-overlay: 300;
