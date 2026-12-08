@@ -39,7 +39,7 @@
 .ui-page[data-frame="read"]:not(:has(> .ui-page-header)) { grid-template-rows: auto; }
 /* 채우는 읽는 쪽(read + data-width="fill"): 본문 폭(content-max)은 그대로 가운데에 두고, 그 안에서 본문 칸이 measure 에서 멈추지 않고 남는 폭을 받는다.
    옆 칸은 본문 폭 오른쪽 끝에 붙는다. 그래서 넓은 화면에서도 본문 왼쪽 여백과 목차 오른쪽 여백이 같다.
-   표·코드·견본이 많은 문서 사이트(system)에 단다. 문단(ui-text--prose · 쪽 머리 설명 · ui-prose)은 여전히 measure 에서 멈춘다 */
+   표·코드·견본이 많은 문서 사이트(system)에 단다. 문단(ui-text--prose · 쪽 머리 설명 · ui-prose)도 본문 칸 끝까지 간다 — 한 쪽의 오른쪽 끝선이 하나다 */
 .ui-page[data-frame="read"][data-width="fill"] { grid-template-columns: minmax(0, 1fr) var(--side-width); }
 /* 채우는 읽는 쪽에 옆 칸이 있으면 쪽 안쪽 폭 상한이 본문 폭 + gap-aside + 옆 칸(1200 + 48 + 240 = 1488)이다(--_page-fill).
    넓은 화면에서 본문 칸 자체가 본문 폭(content-max)까지 넓어지고, 목차는 그 오른쪽에 따로 선다. 상한이 content-max 그대로면
@@ -52,7 +52,7 @@
 .ui-app-shell:has(> .ui-app-shell__grid > .ui-app-shell__main > .ui-page[data-frame="read"][data-width="fill"] > .ui-page__aside:not([hidden])) { --_content: var(--_page-fill); }
 :has(> .ui-page[data-frame="read"][data-width="fill"] > .ui-page__aside:not([hidden])) > .ui-top-nav .ui-top-nav__inner { --content-max: var(--_page-fill); }
 /* 옆 칸이 없는 읽는 쪽: 빈 옆 칸 자리를 남기지 않고 본문 칸이 쪽 안쪽 폭을 다 받는다(한쪽만 비지 않게 — Page README 「한쪽 빈 상자」).
-   문단(ui-text--prose · 쪽 머리 설명 · ui-prose)은 채우는 읽는 쪽처럼 여전히 measure 에서 멈춘다 */
+   문단(ui-text--prose · 쪽 머리 설명 · ui-prose)도 본문 칸 끝까지 간다 */
 .ui-page[data-frame="read"]:not(:has(> .ui-page__aside:not([hidden]))) { grid-template-columns: minmax(0, 1fr); }
 .ui-page[data-frame="read"] > * { grid-column: 1; }
 .ui-page[data-frame="read"] > .ui-page__aside { grid-column: 2; grid-row: 1 / -1; --_folded: 0; }
@@ -134,7 +134,7 @@ body.ui-root > .ui-page-shell { flex: 1 1 auto; }
    2 제목 줄(__row): 제목(__title, heading-page) + 배지, 오른쪽 끝에 동작(__actions). 제목 ↔ 배지 ↔ 동작 gap-item.
      줄 높이는 제목 줄 높이(heading-page-line)다. 동작 단추가 제목보다 높으면 위아래로 음수 여백을 줘 줄 높이를 늘리지 않는다.
      그래서 제목 ↔ 설명이 동작 단추가 있든 없든 gap-tight 하나다
-   3 설명(__desc, copy-lead, text-2, measure 에서 멈춘다) — 제목에서 gap-tight
+   3 설명(__desc, copy-lead, text-2, 쪽 머리 폭을 다 쓴다) — 제목에서 gap-tight
    4 메타 줄(__meta) 또는 쪽 사이 탭 — 위로 gap-group
    아래 여백은 없다. 쪽 머리와 첫 덩어리 사이는 ui-page 의 gap 이 준다.
    넓을 때는 자리마다 한 줄이다. 520px 미만이면 제목 줄을 풀어(display: contents) 동작 단추만 설명 뒤 줄로 보낸다 */
@@ -150,7 +150,7 @@ body.ui-root > .ui-page-shell { flex: 1 1 auto; }
 /* 동작 단추 자리의 글자 크기를 정해 둔다: 혼자 놓인 링크가 바깥 글자 크기를 받지 않게 */
 .ui-page-header__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap-item); margin-inline-start: auto; font: var(--type-label); }
 .ui-page-header__row > .ui-page-header__actions { margin-block: min(0px, (var(--heading-page-line) - var(--control-h)) / 2); }
-.ui-page-header__desc { margin-top: var(--gap-tight); max-width: var(--measure); font: var(--copy-lead); color: var(--text-2); }
+.ui-page-header__desc { margin-top: var(--gap-tight); font: var(--copy-lead); color: var(--text-2); }
 .ui-page-header__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--gap-item); margin-top: var(--gap-group); font: var(--type-body-sm); color: var(--text-2); }
 /* 동작을 설명 아래 줄에 두는 모양(spacious 쪽 머리, 띠 제목 묶음): __actions 를 제목 줄 밖, 설명 뒤에 둔다 */
 .ui-page-header > .ui-page-header__actions { margin-top: var(--gap-group); margin-inline-start: 0; }

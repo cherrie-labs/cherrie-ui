@@ -21,6 +21,11 @@
   /* 매개변수 표의 타입·기본값 코드: 긴 유니언 타입(「ReminderChannel | ReminderChannel[] | (…) => …」)은 낱말 사이 공백에서만 꺾는다.
      표 안 코드는 기본이 한 줄이라(table.css) 꺾지 않으면 표가 가로로 밀려 설명 열이 칸 밖으로 나간다. 낱말 가운데서는 꺾지 않는다 */
   .ui-table.app-params td:not(:first-child) code { white-space: normal; overflow-wrap: normal; }
+  /* 매개변수 표는 본문 칸 끝까지 간다(글 묶음 폭 상한을 없앤 뒤, 2026-12-08). 설명 열이 남는 폭을 다 가져가면(width: 100%)
+     짧은 설명 옆의 타입 열(「"day" | "week" | "month"」)이 낱말마다 꺾인다. 600px 이상에서는 두 열을 표 자동 배분에 맡긴다 */
+  @media (min-width: 600px) {
+    .ui-table.app-params > * > tr > .ui-table__primary { width: auto; }
+  }
 
   /* 위 막대의 버전 고르기와 검색 단추 */
   /* 버전 묶음은 검색 단추와 다른 일이라 묶음 사이를 16px(막대 동작 간격 4px + 12px) 띄운다 */

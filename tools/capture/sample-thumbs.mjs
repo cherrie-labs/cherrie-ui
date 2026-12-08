@@ -3,8 +3,8 @@
 // 사이트 폴더(examples/sample-site/<폴더>/capture.json 이 있는 폴더, system·shared 빼고)마다 index.html 을
 // 1200×750 화면을 2배 해상도로 열어 첫 화면 전체를 찍고, 한 장에서 두 그림을 만든다(밝음·어두움). 사이트는 prefers-color-scheme 으로 테마를 바꾼다.
 //   카드용 880×550 JPEG(품질 0.8) — 카드 칸은 880px 을 넘지 않는다.
-//   설명 화면용 2040×1275 JPEG(품질 0.72, <폴더>-<테마>-large.jpg) — 그림 틀 상한(prose-max × 1.5, 약 1020px)을 2배 화면에서도
-//   늘리지 않고 채운다. 카드 그림을 늘려 쓰면 1440px 이상에서 1.16배, 레티나에서 2.3배로 커져 글자가 뭉개진다.
+//   설명 화면용 2400×1500 JPEG(품질 0.72, <폴더>-<테마>-large.jpg) — 찍은 그대로다. 그림 틀은 본문 칸 끝까지 가고(쪽 안 오른쪽 끝선 하나)
+//   본문 칸 상한(content-max 1200)을 2배 화면에서도 늘리지 않고 채운다. 카드 그림을 늘려 쓰면 2배 화면에서 2.7배로 커져 글자가 뭉개진다.
 // 사이트 첫 화면 전체를 찍는 까닭: 카드는 그 사이트의 겉 틀(앱 틀·상단 막대·띠 쪽)을 알아보게 하는 그림이다. 글자를 읽히게 하는
 // 템플릿 썸네일(thumbs.mjs, 576×360 창)과 다르다.
 // 글꼴·사진(picsum)은 실제로 받는다. 받기를 기다린 뒤 쪽이 조용해지면 찍는다(settle.mjs).
@@ -28,7 +28,7 @@ const only = arg('--only') ? new Set(arg('--only').split(',')) : null;
 const checkOnly = process.argv.includes('--check');
 const VIEW = { width: 1200, height: 750 }, SCALE = 2;
 // 이름 뒤붙이 → [가로, 세로, JPEG 품질]
-const SIZES = { '': [880, 550, 0.8], '-large': [2040, 1275, 0.72] };
+const SIZES = { '': [880, 550, 0.8], '-large': [2400, 1500, 0.72] };
 const BLANK_RATIO = 0.01;
 
 const sites = [];

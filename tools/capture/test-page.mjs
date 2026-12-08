@@ -1,4 +1,4 @@
-// auditPage(쪽 단위 검사)의 관문 열넷을 고정 HTML 로 시험한다. 판정마다 걸려야 할 쪽과 걸리지 않아야 할 쪽을 둘 다 띄운다.
+// auditPage(쪽 단위 검사)의 관문 열다섯을 고정 HTML 로 시험한다. 판정마다 걸려야 할 쪽과 걸리지 않아야 할 쪽을 둘 다 띄운다.
 //   node tools/capture/test-page.mjs
 // 빌드된 tokens.css · components/bundle.css 를 쓴다(탐침이 역할 값을 읽어야 하므로).
 import assert from 'node:assert/strict';
@@ -30,7 +30,7 @@ async function run(body, { width = 1200, html = 'lang="ko" data-density="regular
   await page.setViewportSize({ width, height: 900 });
   await page.setContent(`<!doctype html><html ${html}><head><meta charset="utf-8"><style>${tokensCss}\n${bundleCss}\nbody{margin:0;font-family:Arial} main > p, .ui-section > p{margin:0}${css}</style></head><body class="ui-root">${body}</body></html>`);
   const result = await page.evaluate(auditPage, options);
-  // 관문 열넷과 이유 없는 건너뛰기만 gate: true(capture.mjs 가 샘플에서 실패로 센다). 나머지 판정은 끝까지 경고다
+  // 관문 열다섯과 이유 없는 건너뛰기만 gate: true(capture.mjs 가 샘플에서 실패로 센다). 나머지 판정은 끝까지 경고다
   for (const w of result.warnings) assert.equal(w.gate, PAGE_GATES.includes(w.category) || w.category === '건너뛰기 이유 없음', `${w.category} 의 gate`);
   seen.push(...result.warnings.filter(w => w.gate).map(w => w.category));
   return result;
@@ -53,9 +53,9 @@ try {
   // 판정 이름: 브라우저 안 목록과 내보낸 목록이 같다
   let r = await run(goodPage);
   assert.deepEqual(r.gates, PAGE_GATES);
-  assert.equal(PAGE_GATES.length, 14);
+  assert.equal(PAGE_GATES.length, 15);
   for (const name of [...PAGE_GATES, ...PAGE_WARNINGS]) assert(name in r.checked, `판정 ${name} 이 돌지 않았다`);
-  // 바른 쪽은 관문 열넷에 걸리지 않는다
+  // 바른 쪽은 관문 열다섯에 걸리지 않는다
   assert.deepEqual(r.warnings.filter(w => w.gate).map(w => `${w.category}: ${w.message}`), []);
 
   // 1. 밀도 속성과 섬
@@ -249,11 +249,39 @@ try {
   const readPage = `<main class="ui-page" data-frame="read"><header class="ui-page-header"><div class="ui-page-header__row"><h1 class="ui-page-header__title">제목</h1></div></header><div class="ui-page__body" id="rb"><p>글</p><p>글</p></div><aside class="ui-page__aside"><nav class="ui-toc"><ol class="ui-toc__list"><li><a class="ui-toc__link" href="#a">절</a></li></ol></nav></aside></main>`;
   r = await run(readPage, { width: 700, css: '#rb > p{margin:0}' }); none(r, '리듬 밖 값'); none(r, '같은 관계의 다른 단계');
 
-  // 글 폭: 가로로 스크롤하는 표 감싸개 안의 긴 글은 감싸개 끝에서 자른다
-  r = await run(`<main class="ui-page" data-frame="read"><div class="ui-page__body"><div class="ui-prose" id="pr"><p>글</p><div class="ui-table-wrap"><table class="ui-table"><tbody><tr><td class="ui-table__nowrap">${'아주긴이름'.repeat(60)}</td></tr></tbody></table></div></div></div></main>`);
-  assert(!r.warnings.some(w => w.category === '글 폭'), '스크롤 상자 안 글은 글 폭에 넣지 않는다');
-  r = await run(`<main class="ui-page"><div class="ui-prose" id="pr2" style="max-width:none"><p style="white-space:nowrap">${'넓은문단'.repeat(80)}</p></div></main>`);
-  assert(r.warnings.some(w => w.category === '글 폭'), '넓은 문단은 글 폭 경고');
+  // 오른쪽 끝선 어긋남: 글 묶음은 본문 칸 끝까지 간다(부품에 글 폭 상한이 없다). 상한을 덧씌운 쪽만 걸린다
+  {
+    const EDGE = '오른쪽 끝선 어긋남';
+    const long = '한 쪽 안의 오른쪽 끝선은 하나다. 글이 상한에서 끊기면 표와 미리보기만 칸 끝까지 가서 끝선이 들쭉날쭉하다. '.repeat(8);
+    const body = (inner, desc = long) => `<main class="ui-page" data-frame="read" data-width="fill"><header class="ui-page-header"><div class="ui-page-header__row"><h1 class="ui-page-header__title">제목</h1></div><p class="ui-page-header__desc" id="hd">${desc}</p></header><div class="ui-page__body">${inner}</div></main>`;
+    const fill = `<div class="ui-prose" id="pr"><p>${long}</p><ul><li>${long}</li></ul></div><figure class="ui-example" style="height:120px"></figure><p class="ui-text ui-text--prose" id="tp">${long}</p>`;
+    r = await run(body(fill), { width: 1440 }); none(r, EDGE);
+    // 고치기 전 CSS(글 묶음 measure 680)를 덧씌우면 문단·쪽 머리 설명·ui-text--prose 가 걸린다
+    r = await run(body(fill), { width: 1440, css: '.ui-prose, .ui-page-header__desc, .ui-text--prose { max-width: 680px }' });
+    assert(has(r, EDGE, 'pr'), 'measure 에서 끊긴 ui-prose 는 미리보기보다 짧다');
+    assert(has(r, EDGE, 'hd'), 'measure 에서 끊긴 쪽 머리 설명은 제목 줄보다 짧다');
+    assert(has(r, EDGE, 'tp'), 'measure 에서 끊긴 ui-text--prose');
+    assert(hits(r, EDGE).every(w => w.gate), '관문이다');
+    assert(!hits(r, EDGE).some(w => /li\b/.test(w.selector)), '걸린 글 묶음 안의 목록은 다시 알리지 않는다');
+    // 글이 실제로 짧아 상한에 닿지 않으면 통과
+    r = await run(body('<p class="ui-text ui-text--prose" id="short">짧은 한 줄</p><figure class="ui-example" style="height:120px"></figure>', '짧은 설명'), { width: 1440, css: '.ui-text--prose, .ui-page-header__desc { max-width: 680px }' });
+    none(r, EDGE);
+    // 가운데 한 열(좌우 여백이 같은 칸)은 칸 자체의 폭이다
+    r = await run(body(`<p class="ui-text" style="max-width:600px;margin-inline:auto">${long}</p><figure class="ui-example" style="height:120px"></figure>`), { width: 1440 });
+    none(r, EDGE);
+    // 더 넓은 형제가 없으면(칸 안에 글뿐) 끝선이 하나라 통과
+    r = await run(`<main class="ui-page"><div class="ui-stack"><p class="ui-text" style="max-width:680px">${long}</p></div></main>`, { width: 1440 });
+    none(r, EDGE);
+    // 가로로 스크롤하는 표 감싸개 안의 긴 글은 글 묶음의 줄로 세지 않는다
+    r = await run(body(`<div class="ui-prose" style="max-width:680px"><p>짧다</p><div class="ui-table-wrap"><table class="ui-table"><tbody><tr><td class="ui-table__nowrap">${'아주긴이름'.repeat(60)}</td></tr></tbody></table></div></div><figure class="ui-example" style="height:120px"></figure>`, '짧은 설명'), { width: 1440 });
+    none(r, EDGE);
+    // 폭 선이 글 폭에서 멈추게 고른 덩어리(data-span="text")는 예외 쪽의 의도라 뺀다
+    r = await run(body(`<p class="ui-text" data-span="text" style="max-width:680px">${long}</p><figure class="ui-example" style="height:120px"></figure>`, '짧은 설명'), { width: 1440 });
+    none(r, EDGE);
+    // 이유 단 건너뛰기
+    r = await run(body(`<p class="ui-text" data-audit-skip="오른쪽 끝선 어긋남: 시험" style="max-width:680px">${long}</p><figure class="ui-example" style="height:120px"></figure>`, '짧은 설명'), { width: 1440 });
+    none(r, EDGE);
+  }
 
   // 행 높이: 내용이 row-h 보다 높아 늘어난 행끼리는, 아래 선이 없는 마지막 행도 같은 높이로 본다
   const tallRows = n => `<main class="ui-page"><div class="ui-table-wrap"><table class="ui-table" id="tall"><tbody>${'<tr><td><span style="display:inline-block;height:28px">이름</span></td></tr>'.repeat(n)}</tbody></table></div></main>`;
@@ -279,9 +307,9 @@ try {
   r = await run(`<main class="ui-page"><div class="ui-card ui-card--imaginary" data-audit-skip="없는 클래스:">카드</div></main>`);
   assert(has(r, '건너뛰기 이유 없음'));
   assert(hits(r, '건너뛰기 이유 없음').every(w => w.gate), '이유 없는 건너뛰기는 관문 경고(실패)다');
-  // 관문 열넷 밖 판정(끝까지 경고)은 gate 가 false 다
-  r = await run(`<main class="ui-page"><p id="wide" class="ui-text" style="max-width:none">${'글 '.repeat(400)}</p><div class="ui-prose" id="wp" style="max-width:none"><p>${'글 '.repeat(400)}</p></div></main>`);
-  assert(has(r, '글 폭'), '글 폭 경고가 난다');
+  // 관문 열다섯 밖 판정(끝까지 경고)은 gate 가 false 다
+  r = await run(`<main class="ui-page"><p class="ui-text">글</p><div class="ui-card" style="width:300px">카드</div><div class="ui-card" style="width:500px">카드</div><div class="ui-card">카드</div></main>`);
+  assert(has(r, '끝선 수'), '끝선 수 경고가 난다');
   assert(r.warnings.filter(w => PAGE_WARNINGS.includes(w.category)).every(w => w.gate === false), '경고 판정은 gate false');
 
   // 좁은 폭: 메뉴 단추가 상표 앞에 서면 막대 시작선은 메뉴 아이콘의 왼쪽 끝이다(상표는 단추 뒤로 밀린다)
@@ -303,9 +331,7 @@ try {
   r = await run(folded, { width: 700 }); none(r, '리듬 밖 값');
   r = await run(folded.replace('class="ui-page__aside"', 'class="ui-page__aside ui-page__aside--end"'), { width: 700 }); none(r, '리듬 밖 값');
 
-  // 글 폭: 스크롤하는 코드·표 안의 글자는 세지 않는다. Cluster 안의 글 줄은 내용 폭이라 끝선으로 세지 않는다
-  r = await run(`<main class="ui-page" data-frame="read"><div class="ui-page__body"><div class="ui-prose" id="pr"><p>본문</p><pre style="overflow:auto"><code>${'x'.repeat(300)}</code></pre></div></div></main>`);
-  none(r, '글 폭');
+  // 끝선 수: Cluster 안의 글 줄은 내용 폭이라 끝선으로 세지 않는다
   r = await run(`<main class="ui-page"><p>문단 하나가 끝선까지 가는 긴 글입니다.</p><div class="ui-card">카드</div><div class="ui-cluster"><p>짧은 메타</p><span>태그</span></div><div class="ui-cluster"><p>다른 길이의 메타 줄</p></div></main>`);
   none(r, '끝선 수');
 
@@ -559,11 +585,11 @@ try {
     assert(has(r, SIDE, 'card'), '본문이 자르지 않으면 앱 틀 사이드 칸으로 들어간 카드는 걸린다');
   }
 
-  // 관문 열넷이 저마다 한 번 이상 실패(gate: true)로 잡혔다
+  // 관문 열다섯이 저마다 한 번 이상 실패(gate: true)로 잡혔다
   assert.deepEqual(PAGE_GATES.filter(g => !seen.includes(g)), [], '실패로 잡힌 적 없는 관문');
   // 경고 행은 관문 여부와 위치를 갖는다
   assert(r.warnings.every(w => typeof w.gate === 'boolean' && w.selector && w.rect));
-  console.log(`PASS: 관문 열넷(밀도 속성과 섬 · 상표와 쪽 제목 3틀 + 상징 붙은 상표 + 좁은 폭 메뉴 단추 · 시작선 수 · 절 안 시작선(상자 밖 목록·묶음 머리·작은 빈 상태·밑줄 탭·앞 칸 폭·상자 안 목록 제목 열·아래 줄 동작) · 같은 관계의 다른 단계 · 행 높이 · 제목 순서 · 390px 수렴 · 없는 클래스 · 제목 아래 < 제목 위 · 사이드바 간격 · 옆 칸 겹침(목차·왼쪽 탐색·앱 틀 사이드, 접힌 목차·스크롤 상자·넓게 예시는 통과)) · data-audit-skip · 스크롤된 쪽 · 접힌 옆 칸 순서 · 글 폭의 코드 · Cluster 안 글 줄 · 띠 쪽 머리 · 표 묶음 머리 행과 마지막 행 · 스크립트가 다는 클래스 · 배지로 시작하는 제목 · 알림 띠 아래 쪽 머리 · 한쪽 빈 상자 · 감긴 마지막 줄 · 열 폭 불균형 · 짧은 열 폭 · 표 가로 스크롤(글 속 표 390 포함) · select 화살표 없음 · 견본 묶음 사이 · 나란한 견본 윗선·아랫선 · 열 머리 정렬선(걸릴 것 ${pos} · 안 걸릴 것 ${neg} · only)`);
+  console.log(`PASS: 관문 열다섯(밀도 속성과 섬 · 상표와 쪽 제목 3틀 + 상징 붙은 상표 + 좁은 폭 메뉴 단추 · 시작선 수 · 절 안 시작선(상자 밖 목록·묶음 머리·작은 빈 상태·밑줄 탭·앞 칸 폭·상자 안 목록 제목 열·아래 줄 동작) · 같은 관계의 다른 단계 · 행 높이 · 제목 순서 · 390px 수렴 · 없는 클래스 · 제목 아래 < 제목 위 · 사이드바 간격 · 옆 칸 겹침(목차·왼쪽 탐색·앱 틀 사이드, 접힌 목차·스크롤 상자·넓게 예시는 통과) · 오른쪽 끝선 어긋남(measure 덧씌운 문단·설명·ui-text--prose 걸림, 짧은 글·가운데 한 열·넓은 형제 없음·스크롤 표·data-span="text" 통과)) · data-audit-skip · 스크롤된 쪽 · 접힌 옆 칸 순서 · Cluster 안 글 줄 · 띠 쪽 머리 · 표 묶음 머리 행과 마지막 행 · 스크립트가 다는 클래스 · 배지로 시작하는 제목 · 알림 띠 아래 쪽 머리 · 한쪽 빈 상자 · 감긴 마지막 줄 · 열 폭 불균형 · 짧은 열 폭 · 표 가로 스크롤(글 속 표 390 포함) · select 화살표 없음 · 견본 묶음 사이 · 나란한 견본 윗선·아랫선 · 열 머리 정렬선(걸릴 것 ${pos} · 안 걸릴 것 ${neg} · only)`);
 } finally {
   await browser.close();
 }

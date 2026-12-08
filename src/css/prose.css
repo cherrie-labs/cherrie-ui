@@ -1,6 +1,8 @@
-/* Prose — 마크다운이 바뀐 HTML 을 시스템 글꼴·간격으로 읽는 글 */
+/* Prose — 마크다운이 바뀐 HTML 을 시스템 글꼴·간격으로 읽는 글.
+   폭은 놓인 칸이 정한다(글 묶음이 measure 에서 따로 자르지 않는다). 한 줄 길이는 칸 자체의 상한으로 다룬다:
+   읽는 쪽(data-frame="read") 본문 칸 measure, 가운데 한 열(data-width="narrow"), ui-container--prose, 채우는 읽는 쪽 본문 칸 content-max */
 .ui-prose {
-  max-width: var(--measure); color: var(--text); font: var(--copy-prose);
+  color: var(--text); font: var(--copy-prose);
   word-break: keep-all; overflow-wrap: break-word;
 }
 .ui-prose :where(p, ul, ol, pre, blockquote, figure, table, h1, h2, h3, h4) { margin: 0; }

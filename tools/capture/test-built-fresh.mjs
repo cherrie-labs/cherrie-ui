@@ -1,4 +1,4 @@
-// 만든 파일이 소스와 맞는지 본다. 소스(src/css·src/js·components/*·README.md·copy.md …)를 고치고 빌드를 빠뜨리면
+// 만든 파일이 소스와 맞는지 본다(문서 사이트 쪽 HTML 의 겉 틀 뼈대 포함). 소스(src/css·src/js·components/*·README.md·copy.md …)를 고치고 빌드를 빠뜨리면
 // 부품 묶음(components/bundle.*)·배포본(dist/)·문서 사이트 데이터(system/assets/*.js)가 낡은 채로 남는다(2026-12-08, README 조사 규칙과 부품 쓰는 곳 목록이 문서 사이트에 빠진 채 올라갈 뻔했다).
 // 빌드 셋을 다시 돌려 만든 파일이 한 글자라도 바뀌면 실패한다. 끝나면 원래 내용으로 되돌려 작업 폴더를 바꾸지 않는다.
 //   node tools/capture/test-built-fresh.mjs
@@ -15,6 +15,9 @@ const BUILT = [
   'examples/sample-site/system/assets/data.js', 'examples/sample-site/system/assets/component-docs.js', 'examples/sample-site/system/assets/playground-data.js', 'examples/sample-site/system/assets/playground-assets.js'
 ];
 const BUILDS = ['scripts/build_bundle.py', 'scripts/build_dist.py', 'examples/sample-site/system/build.py'];
+// 문서 사이트 쪽 HTML 의 겉 틀 뼈대(build.py 의 shell.py 가 다시 쓴다). 컴포넌트를 더하고 빌드를 빠뜨리면 정적 탐색이 낡는다
+const SYS = 'examples/sample-site/system';
+for (const f of (await fs.readdir(path.join(root, SYS))).sort()) if (f.endsWith('.html') && (await fs.readFile(path.join(root, SYS, f), 'utf8')).includes('data-shell="frame"')) BUILT.push(`${SYS}/${f}`);
 
 const read = async () => Object.fromEntries(await Promise.all(BUILT.map(async f => [f, await fs.readFile(path.join(root, f), 'utf8').catch(() => null)])));
 // 두 스냅숏에서 내용이 다른 파일 이름

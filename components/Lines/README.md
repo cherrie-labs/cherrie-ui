@@ -18,7 +18,7 @@
   <div class="ui-lines">
     <header class="ui-page-header">…</header>
     <div class="ui-grid ui-grid--3">…</div>
-    <p data-span="text">긴 설명 문단은 글 폭에서 멈춘다.</p>
+    <p>설명 문단도 본문 줄 끝까지 간다. 격자와 같은 오른쪽 끝에 선다.</p>
   </div>
 </main>
 
@@ -30,6 +30,7 @@
 </div>
 ```
 
+- 글 묶음은 따로 폭을 자르지 않는다(`Page` 「글 폭」). 한 줄을 짧게 둘 화면은 폭 선 자체를 `data-max="text"`로 둔다(가입, 대화, 받은편지함 읽기 창). 자식의 `data-span="text"`는 랜딩 첫 화면 제목 묶음처럼 그 덩어리 하나만 좁게 세우는 예외다. 나란한 표·격자 옆 문단에 달면 오른쪽 끝선이 둘이 된다.
 - 폭 선은 열 셋인 격자다. `[bleed-start] 쪽 여백 이상 [content-start] 최대 폭까지 [content-end] 쪽 여백 이상 [bleed-end]`. 자식은 기본으로 `content` 열에 선다.
 - 자식 사이 세로 간격은 `gap-section`, 위아래 여백은 쪽 위·아래 여백(`page-pad-top`·`page-pad-bottom`)이 기본이다.
 - 폭 선은 맥락 변수 `--bleed-inline`(쪽 여백 값)을 내보낸다. 좁은 폭에서 화면 끝까지 붙는 부품(표, 카드 목록)이 음수 여백으로 쓴다.

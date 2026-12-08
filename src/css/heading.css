@@ -23,7 +23,7 @@
 /* 제목 + 위 설명 + 아래 설명 */
 .ui-heading-group { display: grid; gap: var(--gap-tight); min-width: 0; }
 .ui-heading__eyebrow { margin: 0; font: var(--type-caption); color: var(--text-2); }
-.ui-heading__desc { margin: 0; max-width: var(--measure); font: var(--copy-lead); color: var(--text-2); }
+.ui-heading__desc { margin: 0; font: var(--copy-lead); color: var(--text-2); }
 
 /* 제목 옆 배지·동작 줄 */
 .ui-heading-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8) var(--space-12); min-width: 0; container-type: inline-size; }

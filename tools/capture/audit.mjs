@@ -668,13 +668,13 @@ export function auditLayout(options = {}) {
 // 아래 열(PAGE_GATES)은 관문이다. capture.mjs 가 샘플 사이트에서 관문 경고(gate: true)를 실패로 센다(--page-advisory 면 경고). 나머지(PAGE_WARNINGS)는 끝까지 경고다.
 // 기대값은 탐침으로 읽는다: 재려는 요소 안에 width: var(--역할) 인 보이지 않는 요소를 잠깐 넣고 폭을 잰 뒤 지운다.
 // 요소에 data-audit-skip="<판정>: <이유>" 를 달면 그 요소와 자손을 그 판정에서 뺀다. 이유가 비면 「건너뛰기 이유 없음」이고 관문과 같이 실패다(명세 7절). 뺀 것은 skipped 에 남는다.
-export const PAGE_GATES = ['밀도 속성과 섬', '상표와 쪽 제목', '시작선 수', '절 안 시작선', '같은 관계의 다른 단계', '행 높이', '제목 순서', '390px 수렴', '없는 클래스', '제목 아래 < 제목 위', '열 폭 불균형', 'select 화살표 없음', '사이드바 간격', '옆 칸 겹침'];
-export const PAGE_WARNINGS = ['리듬 밖 값', '가운데 축', '상자 안 글자 시작', '끝선 수', '글 폭', '옆 칸 거리', '막대 안 높이', '칸 빈칸', '긴 짧은 칸', '한쪽 빈 상자', '감긴 마지막 줄', '표 가로 스크롤', '열 머리 정렬선', '한 열 몰림', '머리표 뒤 글 시작', '쌓인 표 빈 이름표', '제목 되풀이', '도움말 되풀이', '바닥글 위치', '그림 틀 빈칸', '조사 겹쳐 적기', '홀로 꺾인 단추', '빈 상태 주 단추', '나란한 절 윗선', '오류 요약 순서'];
+export const PAGE_GATES = ['밀도 속성과 섬', '상표와 쪽 제목', '시작선 수', '절 안 시작선', '같은 관계의 다른 단계', '행 높이', '제목 순서', '390px 수렴', '없는 클래스', '제목 아래 < 제목 위', '열 폭 불균형', 'select 화살표 없음', '사이드바 간격', '옆 칸 겹침', '오른쪽 끝선 어긋남'];
+export const PAGE_WARNINGS = ['리듬 밖 값', '가운데 축', '상자 안 글자 시작', '끝선 수', '옆 칸 거리', '막대 안 높이', '칸 빈칸', '긴 짧은 칸', '한쪽 빈 상자', '감긴 마지막 줄', '표 가로 스크롤', '열 머리 정렬선', '한 열 몰림', '머리표 뒤 글 시작', '쌓인 표 빈 이름표', '제목 되풀이', '도움말 되풀이', '바닥글 위치', '그림 틀 빈칸', '조사 겹쳐 적기', '홀로 꺾인 단추', '빈 상태 주 단추', '나란한 절 윗선', '오류 요약 순서'];
 
 export function auditPage(options = {}) {
   if (!Array.isArray(options.spacing)) throw new Error('auditPage: spacing 을 layout-tokens.mjs 로 읽어 넘기세요');
   // page.evaluate 는 이 함수 글자만 브라우저로 보내므로 판정 이름을 안에 다시 적는다. test-page.mjs 가 PAGE_GATES 와 같은지 본다
-  const PAGE_GATES = ['밀도 속성과 섬', '상표와 쪽 제목', '시작선 수', '절 안 시작선', '같은 관계의 다른 단계', '행 높이', '제목 순서', '390px 수렴', '없는 클래스', '제목 아래 < 제목 위', '열 폭 불균형', 'select 화살표 없음', '사이드바 간격', '옆 칸 겹침'];
+  const PAGE_GATES = ['밀도 속성과 섬', '상표와 쪽 제목', '시작선 수', '절 안 시작선', '같은 관계의 다른 단계', '행 높이', '제목 순서', '390px 수렴', '없는 클래스', '제목 아래 < 제목 위', '열 폭 불균형', 'select 화살표 없음', '사이드바 간격', '옆 칸 겹침', '오른쪽 끝선 어긋남'];
   const known = new Set(options.classes || []);
   const TOL = .5;
   const warnings = [], skipped = [], checked = {};
@@ -1189,16 +1189,38 @@ export function auditPage(options = {}) {
     if (rights.length > limit || close) warn(name, items[0], `한 열의 끝선이 ${rights.length}개다: ${rights.join(' · ')}${readBody ? '(읽는 쪽 본문)' : ''}`, { values: rights });
   })();
 
-  // 8. 글 폭
+  // 8. 오른쪽 끝선 어긋남(관문): 글 폭은 본문 칸이 정한다. 글 묶음(문단·목록·설명·읽는 글)이 자기 최대 폭(max-width) 때문에
+  //    같은 부모 안 형제 블록(표·미리보기·제목 줄)보다 64px 넘게 짧게 끊기면 한 쪽의 오른쪽 끝선이 들쭉날쭉하다(2026-12-08 문서 사이트:
+  //    1440 본문 칸 848 에서 문단만 680 에서 끊겨 168px 이 빔). 글이 실제로 짧아 끝이 비는 것(줄이 상한에 닿지 않음)과
+  //    가운데 한 열(좌우 여백이 같은 칸 — 가입 폼, 받은편지함 읽기 창)은 칸 자체의 폭이라 세지 않는다. 폭 선의 data-span="text" 도 뺀다
   (() => {
-    const name = '글 폭'; if (off(name)) return; count(name);
-    // 표·코드·그림은 자기 상자 안에서 가로로 스크롤한다(명세 「글 폭」 예외). 그 안의 글자는 글 폭으로 세지 않는다
+    const name = '오른쪽 끝선 어긋남'; if (off(name)) return; count(name);
+    const TEXT = 'p, ul, ol, dl, blockquote, .ui-prose, .ui-text, .ui-page-header__desc, .ui-heading__desc, .ui-section__desc, .ui-form-layout__desc, .ui-blockquote__body, .ui-diagram__caption';
     const wide = 'pre, table, figure, .ui-code-block, .ui-prose__scroll, .ui-table-wrap';
-    for (const el of document.querySelectorAll('.ui-prose, .ui-heading__desc, .ui-page-header__desc')) {
-      if (!usable(el) || skipFor(el, name)) continue;
-      const measure = probe(el.parentElement || el, 'measure');
-      const w = Math.max(...textRects(el, wide).map(r => r.right), rect(el).left) - rect(el).left;
-      if (w > measure + TOL) warn(name, el, `글 상자 폭 ${round(w)}px 가 measure ${round(measure)}px 보다 넓다`, { width: round(w), measure: round(measure) });
+    const seen = [];
+    for (const el of document.querySelectorAll(TEXT)) {
+      if (!usable(el) || skipFor(el, name) || seen.some(s => s.contains(el))) continue;
+      // 폭 선이 글 폭에서 멈추게 고른 덩어리(data-span="text")는 예외 쪽(랜딩 첫 화면)의 의도라 뺀다(docs/layout.md 「폭 선」)
+      if (el.closest('[data-span="text"]')) continue;
+      const parent = el.parentElement;
+      if (!parent || /inline/.test(style(el).display)) continue;
+      const cs = style(el);
+      const capText = [cs.maxWidth, cs.maxInlineSize].find(v => v && v !== 'none' && !v.endsWith('%'));
+      if (!capText) continue;
+      const cap = parseFloat(capText), r = rect(el);
+      if (!(cap > 0) || Math.abs(r.width - cap) > 1) continue;
+      // 글이 상한에 닿아 꺾였는가: 줄 오른쪽 끝이 상자 끝 가까이(32px 안)까지 온다
+      const lines = textRects(el, wide);
+      if (!lines.length || Math.max(...lines.map(x => x.right)) < r.right - 32) continue;
+      // 가운데 한 열: 부모 안쪽 좌우 여백이 같다
+      const ps = style(parent), pr = rect(parent);
+      const innerL = pr.left + parseFloat(ps.borderLeftWidth) + parseFloat(ps.paddingLeft), innerR = pr.right - parseFloat(ps.borderRightWidth) - parseFloat(ps.paddingRight);
+      if (r.left - innerL > 1 && Math.abs((r.left - innerL) - (innerR - r.right)) <= 1) continue;
+      const sibs = [...parent.children].filter(o => o !== el && usable(o) && !/inline/.test(style(o).display) && style(o).position !== 'absolute' && style(o).position !== 'fixed');
+      const ref = Math.max(-Infinity, ...sibs.map(o => rect(o).right).filter(x => x > r.right + 64));
+      if (!Number.isFinite(ref)) continue;
+      seen.push(el);
+      warn(name, el, `글 묶음이 최대 폭 ${round(cap)}px 에서 끊겨 오른쪽 끝 ${round(r.right)} 이 형제 블록 끝 ${round(ref)} 보다 ${round(ref - r.right)}px 짧다`, { cap: round(cap), right: round(r.right), sibling: round(ref) });
     }
   })();
 

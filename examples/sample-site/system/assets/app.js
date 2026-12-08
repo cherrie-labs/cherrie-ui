@@ -257,7 +257,10 @@
     top.className = "ui-top-nav ui-top-nav--full ui-top-nav--center";
     top.setAttribute("data-ui", "top-nav");
     top.innerHTML = `<div class="ui-top-nav__inner"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-top-nav__toggle" data-ui-open="site-menu" aria-label="메뉴 열기" aria-haspopup="dialog"><i class="ui-icon" data-icon="list"></i></button><a class="ui-top-nav__brand app-brand" href="${esc(href("index.html"))}">${BRAND_MARK}Armatura</a><nav class="ui-top-nav__links" aria-label="구역">${sectionLinks()}</nav><div class="ui-top-nav__actions">${searchBtn}${themeBtn}${start}</div></div>`;
-    shell.parentNode.insertBefore(top, shell);
+    /* 쪽 HTML 의 정적 겉 틀 뼈대(build.py 의 shell.py, data-shell-static)는 같은 자리의 진짜 틀로 바꾼다 — 첫 그리기와 같은 자리다 */
+    const staticTop = shell.previousElementSibling && shell.previousElementSibling.matches(".ui-top-nav[data-shell-static]") ? shell.previousElementSibling : null;
+    if (staticTop) staticTop.replaceWith(top); else shell.parentNode.insertBefore(top, shell);
+    shell.querySelectorAll(":scope > [data-shell-static]").forEach(el => { el.remove(); });
     if (HAS_SIDE) {
       const side = document.createElement("nav");
       side.className = "ui-page-shell__nav";
@@ -298,7 +301,10 @@
     const aside = document.createElement("aside");
     aside.className = "ui-page__aside";
     aside.setAttribute("aria-label", "이 쪽 목차");
-    aside.hidden = true;
+    /* 정적 목차 뼈대가 있던 쪽은 본문을 그릴 때까지 옆 칸을 보인 채 둔다(본문 칸 폭이 그리기 전과 같다). 없으면 목차를 만들 때까지 숨긴다 */
+    const staticAside = page.querySelector(":scope > .ui-page__aside[data-shell-static]");
+    aside.hidden = !staticAside;
+    if (staticAside) staticAside.remove();
     aside.innerHTML = '<nav class="ui-toc ui-toc--sticky" id="page-toc" data-ui="toc" aria-label="이 쪽 목차"><p class="ui-toc__title">이 쪽 목차</p><ol class="ui-toc__list"></ol></nav>';
     page.appendChild(aside);
   }
@@ -560,6 +566,8 @@
           refreshToc();
         }, err => {
           slot.removeAttribute("aria-busy");
+          const page = slot.closest(".ui-page");
+          if (page) page.querySelectorAll(":scope > .ui-page-header[data-shell-static]").forEach(h => { h.remove(); });
           slot.innerHTML = emptyState({ tone: "danger", icon: "warning-circle", title: "디자인 시스템 값을 불러오지 못했다",
             text: `${err.message} 다시 시도해도 같으면 build.py 를 다시 실행한다.`,
             action: '<button type="button" class="ui-btn ui-btn--secondary" data-retry>다시 시도</button>' });
@@ -600,10 +608,10 @@
   }
   /* 샘플 사이트 썸네일: tools/capture/sample-thumbs.mjs 가 찍은 880×550 그림(사이트 첫 화면 1200×750). 템플릿 썸네일처럼 늦게 불러오지 않는다 */
   const SAMPLE_THUMBS = "assets/sample-thumbs/";
-  /* 카드는 880×550, 설명 화면(large)은 2040×1275 그림을 쓴다 — 설명 화면 그림 틀(약 1020px)에 카드 그림을 늘려 쓰면 흐리다 */
+  /* 카드는 880×550, 설명 화면(large)은 2400×1500 그림을 쓴다 — 설명 화면 그림 틀(본문 칸 끝까지, 최대 1200px)에 카드 그림을 늘려 쓰면 흐리다 */
   function sampleThumb(x, large) {
     if (!x.thumb) return '<span class="ui-aspect__placeholder"><i class="ui-icon" data-icon="image"></i><span>미리보기 그림이 없다</span></span>';
-    const suffix = large ? "-large" : "", size = large ? 'width="2040" height="1275"' : 'width="880" height="550"';
+    const suffix = large ? "-large" : "", size = large ? 'width="2400" height="1500"' : 'width="880" height="550"';
     return `<img src="${SAMPLE_THUMBS}${esc(x.dir)}-${theme()}${suffix}.jpg" data-sample-thumb="${esc(x.dir)}" data-sample-suffix="${suffix}" alt="" loading="eager" decoding="async" ${size}>`;
   }
   document.addEventListener("docs:theme", () => {
