@@ -3,7 +3,7 @@
    실제 회사·팀·사람이 아니다. */
 (() => {
   /* 상태 낱말 → 상태 색. 보드의 열 순서이기도 하다.
-     검토 중은 「누군가의 확인을 기다린다」라서 warning 이다(README 「상태 색」). */
+     검토 중은 「누군가의 확인을 기다린다」라서 warning 이다(docs/foundations/color.md 「상태 색」). */
   const STATUS = {
     "할 일":   { tone: "",        icon: "tray",         hint: "아직 손대지 않았습니다" },
     "진행 중": { tone: "info",    icon: "play",         hint: "담당자가 작업하고 있습니다" },

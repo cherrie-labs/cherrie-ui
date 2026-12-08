@@ -1876,7 +1876,7 @@ window.Armatura = Armatura;
       const detail = isRange() ? { start: st.start, end: st.end, complete: !!(st.start && st.end) } : { value: st.value };
       if (extra) for (const k in extra) detail[k] = extra[k];
       o.onChange && o.onChange(detail);
-      el.dispatchEvent(new CustomEvent("ui-calendar:change", { bubbles: true, detail })); /* 옛 이름도 보낸다(다음 큰 판에서 뺀다) */ el.dispatchEvent(new CustomEvent("calendar:change", { bubbles: true, detail }));
+      el.dispatchEvent(new CustomEvent("ui-calendar:change", { bubbles: true, detail })); /* 옛 이름도 보낸다(저장소 안 사용처를 다 옮기면 뺀다) */ el.dispatchEvent(new CustomEvent("calendar:change", { bubbles: true, detail }));
     }
 
     function goToMonth(d, dir) {
@@ -5638,7 +5638,7 @@ window.Armatura = Armatura;
     }
     function emit() {
       hidden.dispatchEvent(new Event("change", { bubbles: true }));
-      host.dispatchEvent(new CustomEvent("ui-date-input:change", { bubbles: true, detail: { value, date: value ? U.parseISO(value) : null } })); /* 옛 이름도 보낸다(다음 큰 판에서 뺀다) */ host.dispatchEvent(new CustomEvent("date-input:change", { bubbles: true, detail: { value, date: value ? U.parseISO(value) : null } }));
+      host.dispatchEvent(new CustomEvent("ui-date-input:change", { bubbles: true, detail: { value, date: value ? U.parseISO(value) : null } })); /* 옛 이름도 보낸다(저장소 안 사용처를 다 옮기면 뺀다) */ host.dispatchEvent(new CustomEvent("date-input:change", { bubbles: true, detail: { value, date: value ? U.parseISO(value) : null } }));
     }
     function set(iso, notify) {
       const changed = iso !== value;
@@ -5962,7 +5962,7 @@ window.Armatura = Armatura;
     }
     function emit() {
       hiddenS.dispatchEvent(new Event("change", { bubbles: true }));
-      host.dispatchEvent(new CustomEvent("ui-date-range-input:change", { bubbles: true, detail: { start: value.start, end: value.end } })); /* 옛 이름도 보낸다(다음 큰 판에서 뺀다) */ host.dispatchEvent(new CustomEvent("date-range-input:change", { bubbles: true, detail: { start: value.start, end: value.end } }));
+      host.dispatchEvent(new CustomEvent("ui-date-range-input:change", { bubbles: true, detail: { start: value.start, end: value.end } })); /* 옛 이름도 보낸다(저장소 안 사용처를 다 옮기면 뺀다) */ host.dispatchEvent(new CustomEvent("date-range-input:change", { bubbles: true, detail: { start: value.start, end: value.end } }));
     }
     function setValue(s, e, notify) {
       let swapped = false;
@@ -6299,7 +6299,7 @@ window.Armatura = Armatura;
       if (v !== value) {
         value = v;
         hidden.dispatchEvent(new Event("change", { bubbles: true }));
-        host.dispatchEvent(new CustomEvent("ui-datetime-input:change", { bubbles: true, detail: { value: v } })); /* 옛 이름도 보낸다(다음 큰 판에서 뺀다) */ host.dispatchEvent(new CustomEvent("datetime-input:change", { bubbles: true, detail: { value: v } }));
+        host.dispatchEvent(new CustomEvent("ui-datetime-input:change", { bubbles: true, detail: { value: v } })); /* 옛 이름도 보낸다(저장소 안 사용처를 다 옮기면 뺀다) */ host.dispatchEvent(new CustomEvent("datetime-input:change", { bubbles: true, detail: { value: v } }));
       }
     }
     function onChild(e) { if (e.target !== host) combine(); }
@@ -7797,7 +7797,7 @@ window.Armatura = Armatura;
     const dlg = Armatura.byId(idOrEl);
     if (!isDialog(dlg) || !Armatura.modal.open(dlg)) return;
     firstFocus(dlg).focus();
-    dlg.dispatchEvent(new CustomEvent("ui-dialog:open", { bubbles: true })); /* 옛 이름도 보낸다(다음 큰 판에서 뺀다) */ dlg.dispatchEvent(new CustomEvent("ui-dialog-open", { bubbles: true }));
+    dlg.dispatchEvent(new CustomEvent("ui-dialog:open", { bubbles: true })); /* 옛 이름도 보낸다(저장소 안 사용처를 다 옮기면 뺀다) */ dlg.dispatchEvent(new CustomEvent("ui-dialog-open", { bubbles: true }));
   }
 
   function close(idOrEl) {
@@ -7824,7 +7824,7 @@ window.Armatura = Armatura;
       if (c && c.closest("dialog") === dlg) close(dlg);
     };
     const onClose = () => {
-      dlg.dispatchEvent(new CustomEvent("ui-dialog:close", { bubbles: true })); /* 옛 이름도 보낸다(다음 큰 판에서 뺀다) */ dlg.dispatchEvent(new CustomEvent("ui-dialog-close", { bubbles: true }));
+      dlg.dispatchEvent(new CustomEvent("ui-dialog:close", { bubbles: true })); /* 옛 이름도 보낸다(저장소 안 사용처를 다 옮기면 뺀다) */ dlg.dispatchEvent(new CustomEvent("ui-dialog-close", { bubbles: true }));
     };
     dlg.addEventListener("click", onClick);
     dlg.addEventListener("close", onClose);
@@ -11844,7 +11844,7 @@ window.Armatura = Armatura;
       });
       place(true);
       if (focus) tab.focus();
-      root.dispatchEvent(new CustomEvent("ui-tabs:change", { bubbles: true, detail: { tab } })); /* 옛 이름도 보낸다(다음 큰 판에서 뺀다) */ root.dispatchEvent(new CustomEvent("ui-tabs-change", { bubbles: true, detail: { tab } }));
+      root.dispatchEvent(new CustomEvent("ui-tabs:change", { bubbles: true, detail: { tab } })); /* 옛 이름도 보낸다(저장소 안 사용처를 다 옮기면 뺀다) */ root.dispatchEvent(new CustomEvent("ui-tabs-change", { bubbles: true, detail: { tab } }));
     }
 
     function onClick(e) {
@@ -12264,7 +12264,7 @@ window.Armatura = Armatura;
     }
     function emit() {
       hidden.dispatchEvent(new Event("change", { bubbles: true }));
-      host.dispatchEvent(new CustomEvent("ui-time-input:change", { bubbles: true, detail: { value } })); /* 옛 이름도 보낸다(다음 큰 판에서 뺀다) */ host.dispatchEvent(new CustomEvent("time-input:change", { bubbles: true, detail: { value } }));
+      host.dispatchEvent(new CustomEvent("ui-time-input:change", { bubbles: true, detail: { value } })); /* 옛 이름도 보낸다(저장소 안 사용처를 다 옮기면 뺀다) */ host.dispatchEvent(new CustomEvent("time-input:change", { bubbles: true, detail: { value } }));
     }
     function set(hhmm, notify) {
       const changed = hhmm !== value;

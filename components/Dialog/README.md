@@ -47,7 +47,7 @@
   4. 바닥의 첫 조작 요소, 그다음 대화상자 자체.
 - 뒤 문서는 브라우저가 비활성(inert)으로 만들어 Tab·클릭·낭독기가 닿지 않는다. 닫으면 연 요소로 포커스가 돌아온다.
 - 열린 동안 문서 스크롤이 멈춘다(CSS `html:has(dialog:modal)`).
-- 명령형: `Armatura.dialog.open(id)`, `Armatura.dialog.close(id)`. 열고 닫힐 때 `ui-dialog:open`·`ui-dialog:close` 이벤트가 오른다(옛 이름 `ui-dialog-open`·`ui-dialog-close`도 함께 오르지만 다음 큰 판에서 빠진다).
+- 명령형: `Armatura.dialog.open(id)`, `Armatura.dialog.close(id)`. 열고 닫힐 때 `ui-dialog:open`·`ui-dialog:close` 이벤트가 오른다(옛 이름 `ui-dialog-open`·`ui-dialog-close`도 함께 오르고, 저장소 안 사용처를 다 옮기면 지운다).
 - 손가락 화면(`pointer: coarse`)과 600px 미만 폭에서 닫기 단추(`ui-dialog__close`)는 보이는 크기(`control-sm`)를 그대로 두고 `::after`로 누름 범위만 44 × 44px 로 넓힌다(`Button` 아이콘 단추와 같은 방법).
 
 ## 움직임

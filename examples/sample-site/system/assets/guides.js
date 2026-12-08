@@ -1,4 +1,4 @@
-/* 안내 쪽 다섯: 시작하기(USING.md) · 패턴(patterns.md) · 문구(copy.md + README 「내용 원칙」) · 변경 기록(CHANGELOG.md) · 기여(CONTRIBUTING.md 외).
+/* 안내 쪽 다섯: 시작하기(USING.md) · 패턴(patterns.md) · 문구(copy.md + docs/principles.md 「내용 원칙」) · 변경 기록(CHANGELOG.md) · 고치는 법(docs/maintaining.md 외).
    글은 모두 data.js 의 guides(build.py → guides.py 가 원천에서 옮긴 것)이고, 여기서는 배치만 정한다.
    쪽마다 HTML 의 마지막 스크립트가 SystemApp.boot((d, v) => SystemGuides.<쪽>(d, v)) 를 부른다. */
 (() => {
@@ -59,7 +59,7 @@
     view.innerHTML = wrap(head, `${S.blocks(rest(p.intro))}<p class="ui-text ui-text--sm ui-text--muted">${inline(`절 끝의 부품·화면 견본·샘플 화면은 그 절의 글에 이름이나 \`ui-\` 클래스가 나온 것만 모았다. 화면 견본은 ${counts.templates}개 절, 샘플 화면은 ${counts.samples}개 절에 있다. 샘플 사이트는 쓴 패턴을 따로 적지 않는다.`)}</p>${index}`, secs);
   }
 
-  /* ── 문구: README 「내용 원칙」 + copy.md. 「쓴다」「쓰지 않는다」「대신」 열이 있는 표만 DoDont 짝으로 그린다 ── */
+  /* ── 문구: docs/principles.md 「내용 원칙」 + copy.md. 「쓴다」「쓰지 않는다」「대신」 열이 있는 표만 DoDont 짝으로 그린다 ── */
   function content(data, view) {
     const c = data.guides.copy;
     const principle = data.principles.find(p => p.title === "내용 원칙");
@@ -67,7 +67,7 @@
     let first = "";
     if (principle) {
       const idx = data.principles.indexOf(principle);
-      const body = `${principle.intro.map(t => `<p class="ui-text ui-text--prose">${inline(t)}</p>`).join("")}${principle.groups.map(g => `${g.title ? `<h3 class="ui-heading ui-heading--3">${esc(g.title)}</h3>` : ""}<div class="ui-prose"><ul>${g.items.map(i => `<li>${inline(i)}</li>`).join("")}</ul></div>`).join("")}<p class="ui-text ui-text--sm ui-text--muted">${inline("저장소 `README.md`의 같은 절이다.")} <a class="ui-link" href="${esc(A.frame.href(`principles.html#p-${idx}`))}">원칙 쪽에서 보기</a></p>`;
+      const body = `${principle.intro.map(t => `<p class="ui-text ui-text--prose">${inline(t)}</p>`).join("")}${principle.groups.map(g => `${g.title ? `<h3 class="ui-heading ui-heading--3">${esc(g.title)}</h3>` : ""}<div class="ui-prose"><ul>${g.items.map(i => `<li>${inline(i)}</li>`).join("")}</ul></div>`).join("")}<p class="ui-text ui-text--sm ui-text--muted">${inline("`docs/principles.md`의 같은 절이다.")} <a class="ui-link" href="${esc(A.frame.href(`principles.html#p-${idx}`))}">원칙 쪽에서 보기</a></p>`;
       first = S.section("c-principle", principle.title, body);
     }
     const pairs = c.sections.reduce((n, s) => n + s.blocks.filter(b => b.t === "dodont").reduce((m, b) => m + b.rows.length, 0), 0);
@@ -87,25 +87,25 @@
     view.innerHTML = wrap(head, `${S.blocks(rest(log.intro))}${line}`, secs);
   }
 
-  /* ── 기여: 저장소 지도 · 변형하고 확장하는 법(README) · 부품 README 의 절(통계) · 미리보기 첫 줄 · CONTRIBUTING.md ── */
+  /* ── 고치는 법: 저장소 지도(docs/repository.md) · 변형하고 확장하는 법(docs/extending.md) · 부품 README 의 절(통계) · 미리보기 첫 줄 · docs/maintaining.md ── */
   function contributing(data, view) {
     const c = data.guides.contributing;
-    const head = S.pageHead("기여", inline(S.firstText(c.doc.intro)));
+    const head = S.pageHead("고치는 법", inline(S.firstText(c.doc.intro)));
     const heads = S.table(["절 이름", { html: "부품 수" }], c.readmeHeads.map(h => [h.title, { html: `<span class="app-mono">${h.count}</span>` }]),
       { caption: "부품 README 의 ## 절", narrow: i => i === 0 ? "title" : "end", num: i => i === 1, cls: "app-small" });
     const groups = S.table(["group", "목록의 분류 이름"], c.groups.map(g => [{ html: S.copyName(g.id, g.id) }, g.label]),
       { caption: "미리보기 첫 줄의 group 값", cls: "app-small" });
     const preview = `<div class="ui-prose"><p>${inline("미리보기 `components/<이름>/preview.html`의 첫 줄은 목록 카드의 분류(`group`)와 문서 사이트 미리보기 높이(`height`)다. `Button`의 첫 줄:")}</p>${S.codeBlock(c.previewHead, "html", "components/Button/preview.html")}</div>${groups}`;
-    /* 부품을 더하는 순서: 단계마다 원천 문장(README.md·CONTRIBUTING.md)과 그 위치, 문장 속 명령 */
+    /* 부품을 더하는 순서: 단계마다 원천 문장(docs/)과 그 위치, 문장 속 명령 */
     const steps = `<div class="ui-prose"><ol>${c.addSteps.map(st => `<li>${st.lines.map(l => `<p>${inline(l.text)}</p><p class="ui-text ui-text--caption ui-text--subtle">원천: ${l.anchor ? `<a class="ui-link" href="#${esc(l.anchor)}">${esc(l.source)}</a>` : esc(l.source)}</p>`).join("")}${st.commands.length ? S.codeBlock(st.commands.join("\n"), "sh") : ""}</li>`).join("")}</ol></div>`;
     const secs = [
-      S.section("k-add", "부품을 더하는 순서", `<p class="ui-text ui-text--sm ui-text--muted">${inline("`README.md`와 `CONTRIBUTING.md`에서 부품을 더할 때 따르는 문장을 순서대로 옮겼다. 명령은 그 문장에 든 것이다.")}</p>${steps}`, { count: c.addSteps.length }),
+      S.section("k-add", "부품을 더하는 순서", `<p class="ui-text ui-text--sm ui-text--muted">${inline("`docs/extending.md`·`docs/repository.md`·`docs/maintaining.md`에서 부품을 더할 때 따르는 문장을 순서대로 옮겼다. 명령은 그 문장에 든 것이다.")}</p>${steps}`, { count: c.addSteps.length }),
       S.section("k-map", "저장소 지도", S.blocks(c.map)),
       S.section("k-extend", "변형하고 확장하는 법", S.blocks(c.extend)),
       S.section("k-readme", "부품 README의 절", `<p class="ui-text ui-text--prose">${inline(`부품 README ${c.readmeTotal}개에서 \`## \` 절 이름을 셌다. 부품 셋 이상이 쓰는 이름만 많은 순으로 둔다.`)}</p>${heads}`),
       S.section("k-preview", "미리보기 첫 줄", preview)
     ].concat(c.doc.sections.map(s => S.section(s.id, s.title, S.blocks(s.blocks, { headings: true }))));
-    view.innerHTML = wrap(head, `${S.blocks(rest(c.doc.intro))}<p class="ui-text ui-text--sm ui-text--muted">${inline("원천: `CONTRIBUTING.md`, `README.md`의 「저장소 지도」·「변형하고 확장하는 법」, `components/*/README.md`, `components/*/preview.html` 첫 줄.")}</p>`, secs.join(""));
+    view.innerHTML = wrap(head, `${S.blocks(rest(c.doc.intro))}<p class="ui-text ui-text--sm ui-text--muted">${inline("원천: `docs/maintaining.md`, `docs/repository.md` 「저장소 지도」, `docs/extending.md` 「변형하고 확장하는 법」, `components/*/README.md`, `components/*/preview.html` 첫 줄.")}</p>`, secs.join(""));
   }
 
   window.SystemGuides = { gettingStarted, patterns, content, changelog, contributing };

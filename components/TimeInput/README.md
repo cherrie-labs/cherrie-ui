@@ -27,7 +27,7 @@
 - `14:30`, `1430`, `14`, `오후 2:30`, `오후 2시 30분`, `2:30 PM`을 읽는다. 목록에 없는 `14:37`도 받는다.
 - 칸을 누르거나 위·아래 화살표로 목록이 열린다. 위·아래로 옮기고 Enter로 고르고 Esc로 닫는다. 포커스는 계속 입력 칸에 있다(`combobox`·`listbox`).
 - 범위 밖이면 「09:00부터 18:00까지 고를 수 있습니다」처럼 말한다.
-- `ui-time-input:change`(`detail.value`)(옛 이름도 함께 오르지만 다음 큰 판에서 빠진다). 명령형은 `Armatura.timeInput.get(el)`.
+- `ui-time-input:change`(`detail.value`)(옛 이름도 함께 오르고, 저장소 안 사용처를 다 옮기면 지운다). 명령형은 `Armatura.timeInput.get(el)`.
 
 ## 움직임
 
@@ -64,6 +64,6 @@
 ## 좁은 폭·손가락 화면
 
 - 손가락 화면(`pointer: coarse`)에서 기본 칸은 44px(밀도 역할 `control-h`), `--sm` 칸은 36px(`control-sm`)이다. 입력 글자는 16px 이상이라 iOS 가 포커스 때 화면을 확대하지 않는다(00-base.css).
-- 테두리는 `control-border`다. 옅은 회색이라 바탕과 3:1 이 되지 않는다. 칸 경계는 칸 바탕(`surface`)과 이름표가 함께 알린다(README 「색」 절). 마우스를 올렸을 때 진해지는 테두리(`border-hover`)는 마우스가 있는 화면에만 생긴다.
+- 테두리는 `control-border`다. 옅은 회색이라 바탕과 3:1 이 되지 않는다. 칸 경계는 칸 바탕(`surface`)과 이름표가 함께 알린다(`docs/foundations/color.md` 「색 — 두 층」). 마우스를 올렸을 때 진해지는 테두리(`border-hover`)는 마우스가 있는 화면에만 생긴다.
 - 시각 목록 항목의 hover 바탕은 마우스가 있는 화면에만 생긴다. 고른 항목은 고대비 모드에서 `SelectedItem` 윤곽으로 보인다.
 - 고대비 모드(`forced-colors: active`)에서는 포커스 윤곽을 시스템 강조색(`Highlight`)으로 그린다.

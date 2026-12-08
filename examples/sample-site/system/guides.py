@@ -1,13 +1,13 @@
-"""안내 쪽(시작하기·기초·패턴·문구·변경 기록·기여)의 데이터를 만든다(build.py 가 부른다). 표준 라이브러리만 쓴다.
+"""안내 쪽(시작하기·기초·패턴·문구·변경 기록·고치는 법)의 데이터를 만든다(build.py 가 부른다). 표준 라이브러리만 쓴다.
 
 글은 모두 저장소 원천에서 옮긴다. 이 파일은 마크다운을 블록 목록으로 바꾸고, 원천에서 사실을 뽑아 붙이기만 한다.
   - 시작하기: USING.md 전체와 규칙 요약 파일(scripts/build_rules.py 가 만드는 dist/AGENTS.armatura.md 의 글)
-  - 기초: README.md 「시각 원칙」의 절과 「접근성」「아이콘」, tokens.json,
+  - 기초: docs/foundations/<쪽>.md 의 절, tokens.json,
           vendor/phosphor(아이콘), dist 색인(아이콘을 쓰는 부품)
   - 패턴: patterns.md 의 절. 절 글에 나오는 부품·화면 견본·샘플 이름, 그 패턴을 「」로 부르는 부품 README
   - 문구: copy.md 의 절. 「쓴다」「쓰지 않는다」「대신」 열이 있는 표만 해야 할 것·하지 말 것 짝으로 바꾼다
   - 변경 기록: CHANGELOG.md 의 날짜(## 절)
-  - 기여: CONTRIBUTING.md, README.md 「저장소 지도」「변형하고 확장하는 법」, 부품 README 절 이름 통계, preview.html 첫 줄
+  - 고치는 법: docs/maintaining.md, docs/repository.md 「저장소 지도」, docs/extending.md 「변형하고 확장하는 법」, 부품 README 절 이름 통계, preview.html 첫 줄
 
 블록 꼴: {"t": "h", "level", "text", "id"} · {"t": "p", "text"} · {"t": "ul"|"ol", "items": [{"num"?, "blocks"}]}
         · {"t": "table", "head", "rows"} · {"t": "code", "lang", "text", "file"?, "label"?} · {"t": "quote", "blocks"}
@@ -221,13 +221,13 @@ def relink(node, anchors, page=""):
     return node
 
 
-def readme_section(title, level):
-    """README.md 에서 제목이 title 인 절의 본문(같은 단계 다음 제목 앞까지)을 블록으로."""
-    text = (ROOT / "README.md").read_text()
+def doc_section(path, title, level=2):
+    """저장소 문서 path 에서 제목이 title 인 절의 본문(같은 단계 이상의 다음 제목 앞까지, 없으면 파일 끝까지)을 블록으로."""
+    text = (ROOT / path).read_text()
     hashes = "#" * level
-    m = re.search(rf"^{hashes} {re.escape(title)}\n(.*?)(?=^#{{1,{level}}} )", text, flags=re.S | re.M)
+    m = re.search(rf"^{hashes} {re.escape(title)}\n(.*?)(?=^#{{1,{level}}} |\Z)", text, flags=re.S | re.M)
     if not m:
-        raise SystemExit(f"README.md 에 「{title}」 절({hashes})이 없다. guides.py 의 FOUNDATION_FLOW 를 고친다.")
+        raise SystemExit(f"{path} 에 「{title}」 절({hashes})이 없다. guides.py 를 고친다.")
     return blocks(m.group(1))
 
 
@@ -404,7 +404,7 @@ def changelog():
     return doc
 
 
-# ── 기여 ─────────────────────────────
+# ── 고치는 법 ─────────────────────────────
 
 def item_text(bl, needle):
     """블록 목록(목록 안까지)에서 needle 이 든 첫 글 덩어리. 목록 항목이면 그 항목의 첫 문단이다."""
@@ -428,19 +428,19 @@ COMMAND = re.compile(r"`((?:python3|node|npm) [^`]+)`")
 
 def add_steps(doc):
     """부품을 더하는 순서. 단계마다 원천 문장을 그대로 옮기고 원천 위치를 단다. 명령은 그 문장의 백틱 속 명령이다."""
-    readme = blocks((ROOT / "README.md").read_text())
-    extend = readme_section("변형하고 확장하는 법", 2)
-    repo_map = readme_section("저장소 지도", 2)
+    extend = doc_section("docs/extending.md", "변형하고 확장하는 법")
+    repo_map = doc_section("docs/repository.md", "저장소 지도")
+    comp_dir = doc_section("docs/repository.md", "컴포넌트 폴더")
     after = next(x for x in doc["sections"] if x["title"] == "바꾼 뒤 할 일")
     plan = [
-        (extend, "**새 컴포넌트 만들기:**", "README.md 「변형하고 확장하는 법」", None),
-        (repo_map, "`src/css`·`src/js`", "README.md 「저장소 지도」", None),
-        (readme, "컴포넌트마다 `components/<이름>/README.md`", "README.md 「빨리 시작하기」", "k-readme"),
-        (after["blocks"], "`src/`를 바꿨으면", "CONTRIBUTING.md 「바꾼 뒤 할 일」", after["id"]),
-        (after["blocks"], "JS를 바꿨으면", "CONTRIBUTING.md 「바꾼 뒤 할 일」", after["id"]),
-        (after["blocks"], "check_contrast.py", "CONTRIBUTING.md 「바꾼 뒤 할 일」", after["id"]),
-        (after["blocks"], "capture.mjs", "CONTRIBUTING.md 「바꾼 뒤 할 일」", after["id"]),
-        (after["blocks"], "thumbs.mjs", "CONTRIBUTING.md 「바꾼 뒤 할 일」", after["id"]),
+        (extend, "**새 컴포넌트 만들기:**", "docs/extending.md 「변형하고 확장하는 법」", None),
+        (repo_map, "`src/css`·`src/js`", "docs/repository.md 「저장소 지도」", None),
+        (comp_dir, "컴포넌트마다 `components/<이름>/README.md`", "docs/repository.md 「컴포넌트 폴더」", "k-readme"),
+        (after["blocks"], "`src/`를 바꿨으면", "docs/maintaining.md 「바꾼 뒤 할 일」", after["id"]),
+        (after["blocks"], "JS를 바꿨으면", "docs/maintaining.md 「바꾼 뒤 할 일」", after["id"]),
+        (after["blocks"], "check_contrast.py", "docs/maintaining.md 「바꾼 뒤 할 일」", after["id"]),
+        (after["blocks"], "capture.mjs", "docs/maintaining.md 「바꾼 뒤 할 일」", after["id"]),
+        (after["blocks"], "thumbs.mjs", "docs/maintaining.md 「바꾼 뒤 할 일」", after["id"]),
     ]
     lines = []
     for bl, needle, source, anchor in plan:
@@ -455,7 +455,7 @@ def add_steps(doc):
 
 
 def contributing(groups):
-    doc, anchors = sections((ROOT / "CONTRIBUTING.md").read_text(), prefix="y")
+    doc, anchors = sections((ROOT / "docs" / "maintaining.md").read_text(), prefix="y")
     # 부품 README 의 ## 절 이름이 몇 개 부품에 나오는가(많은 순)
     heads, total = Counter(), 0
     for d in sorted((ROOT / "components").iterdir()):
@@ -473,8 +473,8 @@ def contributing(groups):
     return {
         "doc": doc,
         "addSteps": add_steps(doc),
-        "map": readme_section("저장소 지도", 2),
-        "extend": readme_section("변형하고 확장하는 법", 2),
+        "map": doc_section("docs/repository.md", "저장소 지도"),
+        "extend": doc_section("docs/extending.md", "변형하고 확장하는 법"),
         # 건수가 같으면 이름 순(set 순서는 실행마다 달라 data.js 가 재현되지 않는다)
         "readmeHeads": [{"title": t, "count": n} for t, n in sorted(heads.items(), key=lambda kv: (-kv[1], kv[0])) if n >= 3],
         "readmeTotal": total,
@@ -485,21 +485,22 @@ def contributing(groups):
 
 # ── 기초 ─────────────────────────────
 
-# 기초 쪽마다 README.md 의 절을 낱개(문단·표·목록 항목)로 쪼개 쪽의 어느 절에 둘지 정한다.
+# 기초 쪽마다 원천 파일 docs/foundations/<쪽>.md 의 절을 낱개(문단·표·목록 항목)로 쪼개 쪽의 어느 절에 둘지 정한다.
 # 쪽 끝에 원문 절을 통째로 덧붙이지 않고, 규칙 문장을 그 규칙을 보여 주는 절 안에 둔다.
-#   sources: 읽는 README 절(제목, 단계). prefix: 옛 주소(<prefix>-rule-<번호>)를 새 자리로 옮길 때 쓴다
-#   titles:  README 글만으로 새로 만드는 절의 id → 제목. moved: 옛 주소의 새 자리를 직접 정할 때(없으면 그 README 절의 낱개가 처음 놓인 절)
+#   file:    원천 파일. sources: 그 파일에서 읽는 ## 절 제목. prefix: 옛 주소(<prefix>-rule-<번호>)를 새 자리로 옮길 때 쓴다
+#   titles:  원천 글만으로 새로 만드는 절의 id → 제목. moved: 옛 주소의 새 자리를 직접 정할 때(없으면 그 원천 절의 낱개가 처음 놓인 절)
 #   place:   (낱개의 첫 글자, 자리). 표는 「표:첫 열 머리」로 부른다. 자리는
 #              "lead"      쪽 머리 설명(첫 낱개)과 첫 절 앞 글
 #              "s-id"      그 절의 시각화 뒤
 #              "s-id^"     그 절의 시각화 앞(절 설명 자리)
 #              None        뺀다. 같은 말을 쪽의 시각화(토큰 표·견본)가 이미 보인다
 #            자리 뒤에 「 -표」를 붙이면 그 항목 안의 표를 뺀다(쪽의 토큰 표와 같은 값).
-# README 에 낱개가 늘거나 첫 글자가 바뀌어 짝이 맞지 않으면 빌드가 멈춘다. 새 낱개의 자리를 여기서 정한다.
+# 원천에 낱개가 늘거나 첫 글자가 바뀌어 짝이 맞지 않으면 빌드가 멈춘다. 새 낱개의 자리를 여기서 정한다.
 FOUNDATION_FLOW = {
     "color": {
+        "file": "docs/foundations/color.md",
         "prefix": "c",
-        "sources": [("색 — 두 층", 3), ("상태 색 — 색 하나에 뜻 하나", 3)],
+        "sources": ["색 — 두 층", "상태 색 — 색 하나에 뜻 하나"],
         "titles": {},
         "place": [
             ("토큰은 두 층이다.", "lead"),
@@ -531,8 +532,9 @@ FOUNDATION_FLOW = {
         ],
     },
     "type": {
+        "file": "docs/foundations/type.md",
         "prefix": "t",
-        "sources": [("글자", 3)],
+        "sources": ["글자"],
         "titles": {"s-narrow": "좁은 화면의 글자", "s-wrap": "줄 길이와 줄바꿈", "s-css": "CSS 변수와 클래스"},
         "place": [
             ("세 역할이다.", "s-family^"),
@@ -551,8 +553,9 @@ FOUNDATION_FLOW = {
         ],
     },
     "space": {
+        "file": "docs/foundations/space.md",
         "prefix": "sp",
-        "sources": [("간격 — 그릇이 정한다", 3), ("밀도 — 사이트 성격에 맞춘다", 3)],
+        "sources": ["간격 — 그릇이 정한다", "밀도 — 사이트 성격에 맞춘다"],
         "titles": {},
         "place": [
             ("간격은 원시 값(`space-*`)이 아니라", "lead"),
@@ -573,8 +576,9 @@ FOUNDATION_FLOW = {
         ],
     },
     "radius": {
+        "file": "docs/foundations/radius.md",
         "prefix": "r",
-        "sources": [("모양 — 모양 하나에 뜻 하나", 3)],
+        "sources": ["모양 — 모양 하나에 뜻 하나"],
         "titles": {"s-shape": "역할별 모양", "s-height": "한 줄의 높이"},
         "place": [
             ("모서리·높이·테두리가 그 요소가", "lead"),
@@ -588,8 +592,9 @@ FOUNDATION_FLOW = {
         ],
     },
     "shadow": {
+        "file": "docs/foundations/shadow.md",
         "prefix": "sh",
-        "sources": [("면과 그림자", 3), ("사진", 2)],
+        "sources": ["면과 그림자", "사진"],
         "titles": {"s-photo": "사진"},
         "place": [
             ("평소 면은 그림자 없이 `border`로 가른다.", "lead"),
@@ -605,8 +610,9 @@ FOUNDATION_FLOW = {
         ],
     },
     "motion": {
+        "file": "docs/foundations/motion.md",
         "prefix": "m",
-        "sources": [("움직임", 3)],
+        "sources": ["움직임"],
         "titles": {"s-pairs": "부품별 열림과 닫힘", "s-how": "움직임을 거는 법"},
         "moved": {"m-rule-0": "s-pairs"},
         "place": [
@@ -623,8 +629,9 @@ FOUNDATION_FLOW = {
         ],
     },
     "icons": {
+        "file": "docs/foundations/icons.md",
         "prefix": "i",
-        "sources": [("아이콘", 2)],
+        "sources": ["아이콘"],
         "titles": {"s-use": "마크업과 쓰는 법"},
         "place": [
             ("아이콘은 [Phosphor]", "lead"),
@@ -639,8 +646,9 @@ FOUNDATION_FLOW = {
         ],
     },
     "layout": {
+        "file": "docs/foundations/layout.md",
         "prefix": "l",
-        "sources": [("배치", 3), ("정렬 — 선을 잇는다", 3), ("덜 그리기 — 업무용 대시보드", 3)],
+        "sources": ["배치", "정렬 — 선을 잇는다", "덜 그리기 — 업무용 대시보드"],
         "titles": {"s-align": "줄 맞추기", "s-less": "업무 화면에서 덜 그리기"},
         "place": [
             ("**새 화면의 큰 칸은 영역 틀(`Frame`)과 폭 선(`Lines`)으로 짠다.**", "s-frames^"),
@@ -669,13 +677,14 @@ FOUNDATION_FLOW = {
             ("큰 막대는 화면 맨 위에 하나만 둔다", "s-less"),
             ("단추·변화량 글자 옆에 덧붙이는 장식 아이콘은", "s-less"),
             ("표는 테두리 하나로 감싼다.", "s-less"),
-            ("묶음은 간격(12/32)과 절 제목으로 나눈다.", "s-less"),
+            ("묶음은 간격(`gap-block`·`gap-section`", "s-less"),
             ("접지 않는다.", "s-less"),
         ],
     },
     "accessibility": {
+        "file": "docs/foundations/accessibility.md",
         "prefix": "a",
-        "sources": [("접근성", 2), ("상태 표시(조작 요소)", 3)],
+        "sources": ["접근성", "상태 표시(조작 요소)"],
         "titles": {"s-feedback": "조작 요소의 상태 표시", "s-markup": "마크업과 누름 범위"},
         "moved": {"a-rule-0": "s-markup", "a-rule-1": "s-feedback"},
         "place": [
@@ -704,7 +713,7 @@ FOUNDATION_FLOW = {
 
 
 def unit_key(b):
-    """README 낱개의 머리 글자: 문단은 글, 표는 「표:첫 열 머리」, 목록 항목은 첫 문단."""
+    """원천 낱개의 머리 글자: 문단은 글, 표는 「표:첫 열 머리」, 목록 항목은 첫 문단."""
     if b["t"] == "table":
         return f"표:{b['head'][0]}"
     if b["t"] == "item":
@@ -714,11 +723,11 @@ def unit_key(b):
 
 
 def foundation_flow(kind, spec):
-    """README 절을 낱개로 쪼개 쪽의 자리마다 블록 목록으로 모은다. 짝이 맞지 않는 낱개나 머리 글자가 있으면 멈춘다.
-    돌려주는 것: readme(원문 절 제목) · lead(쪽 머리 설명 + 첫 절 앞 글) · slots(자리 → {before, after}) · titles · moved(옛 주소 → 새 절)."""
+    """원천 파일의 절을 낱개로 쪼개 쪽의 자리마다 블록 목록으로 모은다. 짝이 맞지 않는 낱개나 머리 글자가 있으면 멈춘다.
+    돌려주는 것: file(원천 파일) · readme(원문 절 제목) · lead(쪽 머리 설명 + 첫 절 앞 글) · slots(자리 → {before, after}) · titles · moved(옛 주소 → 새 절)."""
     units = []
-    for si, (title, level) in enumerate(spec["sources"]):
-        for b in readme_section(title, level):
+    for si, title in enumerate(spec["sources"]):
+        for b in doc_section(spec["file"], title):
             if b["t"] in ("ul", "ol"):
                 units += [(si, b["t"], {"t": "item", "blocks": it["blocks"]}) for it in b["items"]]
             else:
@@ -730,7 +739,7 @@ def foundation_flow(kind, spec):
         hits = [i for i, (k, _) in enumerate(spec["place"]) if key.startswith(k)]
         if len(hits) != 1:
             why = "자리가 없다" if not hits else f"머리 글자 {len(hits)}개와 맞는다"
-            raise SystemExit(f"README.md 「{spec['sources'][si][0]}」의 낱개 「{key[:40]}」에 {why}. guides.py 의 FOUNDATION_FLOW[\"{kind}\"] 를 고친다.")
+            raise SystemExit(f"{spec['file']} 「{spec['sources'][si]}」의 낱개 「{key[:40]}」에 {why}. guides.py 의 FOUNDATION_FLOW[\"{kind}\"] 를 고친다.")
         i = hits[0]
         if used[i]:
             raise SystemExit(f"FOUNDATION_FLOW[\"{kind}\"] 의 「{spec['place'][i][0]}」가 낱개 둘과 맞는다. 머리 글자를 늘린다.")
@@ -747,7 +756,7 @@ def foundation_flow(kind, spec):
         else:
             sid, part = (where[:-1], "before") if where.endswith("^") else (where, "after")
             dest = slots.setdefault(sid, {"before": [], "after": []})[part]
-            # 옛 주소 #<prefix>-rule-<절 번호> 는 그 README 절의 낱개가 처음 놓인 절로 간다
+            # 옛 주소 #<prefix>-rule-<절 번호> 는 그 원천 절의 낱개가 처음 놓인 절로 간다
             moved.setdefault(f"{spec['prefix']}-rule-{si}", sid)
         # 이어진 목록 항목은 한 목록으로 묶는다(원문 차례 그대로)
         if b["t"] == "item":
@@ -759,10 +768,11 @@ def foundation_flow(kind, spec):
             dest.append(b)
     unused = [spec["place"][i][0] for i, u in enumerate(used) if not u]
     if unused:
-        raise SystemExit(f"FOUNDATION_FLOW[\"{kind}\"] 의 머리 글자 「{unused[0]}」와 맞는 README 낱개가 없다. README 를 고쳤으면 여기도 고친다.")
+        raise SystemExit(f"FOUNDATION_FLOW[\"{kind}\"] 의 머리 글자 「{unused[0]}」와 맞는 {spec['file']} 낱개가 없다. 원천을 고쳤으면 여기도 고친다.")
     strip = lambda bl: [{k: v for k, v in x.items() if k != "_src"} for x in bl]
     return {
-        "readme": [t for t, _ in spec["sources"]],
+        "file": spec["file"],
+        "readme": list(spec["sources"]),
         "lead": strip(lead),
         "slots": {k: {"before": strip(v["before"]), "after": strip(v["after"])} for k, v in slots.items()},
         "titles": spec["titles"],

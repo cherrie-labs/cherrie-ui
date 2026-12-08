@@ -21,7 +21,7 @@ from build_catalog import GROUP_KO, GROUP_ORDER  # noqa: E402
 from usage import block, components_in, used_in, own_stems  # noqa: E402
 from build_dist import subject_classes  # noqa: E402
 import shell  # noqa: E402
-from component_doc import api_tables, changelog_entries, component_doc, contrast_rows, css_rule_index, rule_tokens, when_issues  # noqa: E402
+from component_doc import api_tables, changelog_entries, component_doc, contrast_rows, css_rule_index, rule_tokens, section_name_issues, when_issues  # noqa: E402
 from guides import build as guides  # noqa: E402
 from density import role_tokens  # noqa: E402
 import build_themes  # noqa: E402
@@ -48,7 +48,7 @@ def template_label(name):
     return name[len(TEMPLATE_PREFIX):] if name.startswith(TEMPLATE_PREFIX) and len(name) > len(TEMPLATE_PREFIX) else name
 
 
-# <html data-density> 값 → 화면 이름. 속성이 없으면 regular(README 「밀도」)
+# <html data-density> 값 → 화면 이름. 속성이 없으면 regular(docs/foundations/space.md 「밀도」)
 DENSITY_KO = {"compact": "촘촘", "regular": "보통", "spacious": "여유"}
 
 # 의미 토큰을 쓰임별로 묶는다. 앞에서부터 맞는 첫 묶음에 들어간다.
@@ -229,18 +229,19 @@ def token_table(doc):
     return out
 
 
+PRINCIPLES = "docs/principles.md"
 PRINCIPLE_SECTIONS = ("내용 원칙", "조립 원칙", "사람이 짠 화면처럼")
 
 
 def principles():
-    """저장소 README.md 의 원칙 절을 {title, intro, groups:[{title, items}]} 로 옮긴다.
+    """docs/principles.md 의 원칙 절을 {title, intro, groups:[{title, items}]} 로 옮긴다.
     글은 마크다운 그대로 둔다(**굵게**, `코드`). 묶음 제목은 한 줄 전체가 **굵게**인 줄이다."""
-    text = (ROOT / "README.md").read_text()
+    text = (ROOT / PRINCIPLES).read_text()
     out = []
     for title in PRINCIPLE_SECTIONS:
-        m = re.search(r"^## " + re.escape(title) + r"\n(.*?)(?=^## )", text, flags=re.S | re.M)
+        m = re.search(r"^## " + re.escape(title) + r"\n(.*?)(?=^## |\Z)", text, flags=re.S | re.M)
         if not m:
-            continue
+            sys.exit(f"build.py: {PRINCIPLES} 에 「{title}」 절이 없다(PRINCIPLE_SECTIONS)")
         intro, groups, cur = [], [], None
         for block in re.split(r"\n\s*\n", m.group(1).strip()):
             block = block.strip()
@@ -305,7 +306,7 @@ NAV = [
         ("patterns", "patterns.html", "패턴"),
         ("content", "content.html", "문구"),
         ("changelog", "changelog.html", "변경 기록"),
-        ("contributing", "contributing.html", "기여"),
+        ("contributing", "contributing.html", "고치는 법"),
     ]),
 ]
 
@@ -448,10 +449,10 @@ def foundation_examples(docs):
 
 
 def base_style_summary():
-    """README 「뼈대와 살」 표의 기본 스타일(Base) 행 둘째 칸. 테마 쪽 목록의 첫 항목 설명이다."""
-    m = re.search(r"^\| 기본 스타일\(Base\) \| (.+?) \|", (ROOT / "README.md").read_text(), flags=re.M)
+    """docs/principles.md 「뼈대와 살」 표의 기본 스타일(Base) 행 둘째 칸. 테마 쪽 목록의 첫 항목 설명이다."""
+    m = re.search(r"^\| 기본 스타일\(Base\) \| (.+?) \|", (ROOT / PRINCIPLES).read_text(), flags=re.M)
     if not m:
-        sys.exit("build.py: README.md 「뼈대와 살」 표에 「기본 스타일(Base)」 행이 없다(테마 쪽 첫 항목 설명)")
+        sys.exit(f"build.py: {PRINCIPLES} 「뼈대와 살」 표에 「기본 스타일(Base)」 행이 없다(테마 쪽 첫 항목 설명)")
     return m.group(1).strip()
 
 
@@ -516,7 +517,7 @@ def build():
         # 샘플 쪽(samples.html)의 사이트 카드와 상세. 왼쪽 탐색·검색도 쓴다
         "samples": sample_sites.build(),
         "search": search,
-        # 안내 쪽(시작하기·기초·패턴·문구·변경 기록·기여)의 글과 원천에서 뽑은 사실(guides.py)
+        # 안내 쪽(시작하기·기초·패턴·문구·변경 기록·고치는 법)의 글과 원천에서 뽑은 사실(guides.py)
         "guides": guides(doc, comps, [{"id": g, "label": GROUP_KO.get(g, g)} for g in GROUP_ORDER], search["classes"]),
     }
     data["guides"]["foundations"]["examples"] = foundation_examples(docs)
@@ -568,6 +569,12 @@ def build():
             for p in when_issues((COMP / n / "README.md").read_text())]
     print(f"「언제 쓰나」 소제목 규약 경고 {len(when)}건")
     for n, p in when:
+        print(f"  components/{n}/README.md: {p}", file=sys.stderr)
+    # README ## 절 이름 규약(같은 절은 이름 하나, 「움직임」은 움직임이 있을 때만)도 경고만 한다. 정리가 끝나면 실패로 올린다
+    names = [(n, p) for n in sorted(p.name for p in COMP.iterdir() if (p / "README.md").exists())
+             for p in section_name_issues((COMP / n / "README.md").read_text())]
+    print(f"README 절 이름 규약 경고 {len(names)}건")
+    for n, p in names:
         print(f"  components/{n}/README.md: {p}", file=sys.stderr)
     if problems:
         for n, p in problems:

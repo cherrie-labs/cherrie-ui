@@ -123,7 +123,7 @@ class FreshTest(unittest.TestCase):
     def test_dist_matches_fresh_build(self):
         with tempfile.TemporaryDirectory() as d:
             run("-o", d)
-            # AGENTS.armatura.md 는 README.md·USING.md 에서 만든다. 원천만 고치고 다시 만들지 않으면 여기서 걸린다
+            # AGENTS.armatura.md 는 USING.md·docs/ 에서 만든다. 원천만 고치고 다시 만들지 않으면 여기서 걸린다
             for name in ("armatura.css", "armatura.js", "components.json", "AGENTS.armatura.md"):
                 self.assertEqual((bd.DIST / name).read_bytes(), (Path(d) / name).read_bytes(), f"dist/{name} 가 새로 묶은 결과와 다르다")
 

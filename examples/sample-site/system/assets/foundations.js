@@ -1,11 +1,11 @@
 /* 기초 쪽: 토큰(개요) · 색 · 글자 · 간격 · 모서리 · 그림자 · 움직임 · 아이콘 · 레이아웃 · 접근성.
-   값은 data.js 의 tokens.json 사본, 글은 README.md 의 절(guides.foundations.flow)이다.
-   README 글은 쪽 끝에 절째 붙이지 않는다. guides.py 의 FOUNDATION_FLOW 가 낱개(문단·표·목록 항목)마다 정한 절의 시각화 앞(before)·뒤(after)에 둔다.
-   원문 전체는 쪽 머리의 「README.md 원문」 링크로 간다. 옛 주소 #<접두>-rule-<번호> 는 그 글이 옮겨 간 절로 간다(followMoved).
+   값은 data.js 의 tokens.json 사본, 글은 docs/foundations/<쪽>.md 의 절(guides.foundations.flow)이다.
+   원천 글은 쪽 끝에 절째 붙이지 않는다. guides.py 의 FOUNDATION_FLOW 가 낱개(문단·표·목록 항목)마다 정한 절의 시각화 앞(before)·뒤(after)에 둔다.
+   원문 전체는 쪽 머리의 「<파일> 원문」 링크로 간다. 옛 주소 #<접두>-rule-<번호> 는 그 글이 옮겨 간 절로 간다(followMoved).
    표는 이름 칸에 CopyButton(복사되는 글자는 CSS 변수 꼴 --이름)을 두고, 600px 미만 감싸개 폭에서는 행이 목록 모양으로 쌓인다(ui-table--stack).
    표는 본문 폭(680) 안에 맞추고, 남는 폭을 가질 열은 하나(기본은 끝 열 「쓰임」)이며 다른 열은 줄을 바꾸지 않는다. 색 쪽 역할 표는 견본 칩·이름·쓰임 한 줄만 보이고
    밝음·어두움 값과 대비는 펼친 상세 행에 둔다. 600px 미만에서는 두 테마 값이 쓰임 앞 줄에 나온다(tools/capture/test-token-pages.mjs 가 잰다).
-   색 쪽은 600px 미만 감싸개 폭에서 절마다의 README 규칙 글을 Accordion 으로 접는다(foldSection). 주소 #id 가 그 안을 가리키면 펼친다.
+   색 쪽은 600px 미만 감싸개 폭에서 절마다의 원천 규칙 글을 Accordion 으로 접는다(foldSection). 주소 #id 가 그 안을 가리키면 펼친다.
    행마다 id="token-<이름>"(글자 스타일은 token-type-<이름>)이 있어 ⌘K 검색이 그 행으로 온다. */
 (() => {
   const A = window.SystemApp, S = window.SystemDoc;
@@ -41,7 +41,7 @@
   /* 쪽 머리 · 절들. 쪽 틀 본문(ui-page__body)이 덩어리 사이를 gap-section 으로 둔다 */
   function wrap(head, body) { return `${head}${body}`; }
 
-  /* README 글의 자리(guides.py FOUNDATION_FLOW): lead 는 쪽 머리 설명(첫 낱개)과 첫 절 앞 글, slots 는 절 id → 시각화 앞(before)·뒤(after) 글 */
+  /* 원천 글의 자리(guides.py FOUNDATION_FLOW): lead 는 쪽 머리 설명(첫 낱개)과 첫 절 앞 글, slots 는 절 id → 시각화 앞(before)·뒤(after) 글 */
   function flow(kind) { return D.guides.foundations.flow[kind]; }
   function slot(kind, id) { return flow(kind).slots[id] || { before: [], after: [] }; }
   /* 쪽 머리 설명: 첫 낱개가 문단이면 그 문단, 목록이면 첫 항목의 첫 문단. 나머지는 leadRest 가 첫 절 앞에 둔다 */
@@ -55,14 +55,14 @@
   }
   function headDesc(kind) { return inline(leadSplit(kind).desc); }
   function leadRest(kind) { const r = leadSplit(kind).rest; return r.length ? S.lead(S.blocks(unlist(r, true))) : ""; }
-  /* 쪽 머리 메타 줄의 원문 링크. 이 쪽 글이 온 README 절 제목을 함께 적는다 */
+  /* 쪽 머리 메타 줄의 원문 링크. 이 쪽 글이 온 원천 파일(docs/foundations/<쪽>.md)과 절 제목을 함께 적는다 */
   function readmeLink(kind) {
-    return `<p class="ui-text ui-text--sm ui-text--subtle"><a class="ui-link" href="../../../README.md">README.md 원문</a> ${esc(flow(kind).readme.map(t => `「${t}」`).join("·"))} 절에서 옮겼다.</p>`;
+    return `<p class="ui-text ui-text--sm ui-text--subtle"><a class="ui-link" href="../../../${esc(flow(kind).file)}">${esc(flow(kind).file.split("/").pop())} 원문</a> ${esc(flow(kind).readme.map(t => `「${t}」`).join("·"))} 절에서 옮겼다.</p>`;
   }
-  /* 절의 시각화 앞(절 설명 자리)·뒤에 두는 README 글. 뒤 글(data-rules)은 색 쪽 좁은 폭에서 접는다 */
+  /* 절의 시각화 앞(절 설명 자리)·뒤에 두는 원천 글. 뒤 글(data-rules)은 색 쪽 좁은 폭에서 접는다 */
   /* 시각화 앞 글은 절 설명이라 목록 항목을 문단으로 푼다. 뒤 글도 항목 하나뿐인 목록은 글머리 점 없이 문단으로 둔다 */
   function unlist(raw, all) {
-    /* README 절이 달라 갈린 이웃 목록은 한 목록으로 잇는다 */
+    /* 원천 절이 달라 갈린 이웃 목록은 한 목록으로 잇는다 */
     const list = raw.reduce((out, b) => {
       const prev = out[out.length - 1];
       if (prev && b.t === "ul" && prev.t === "ul") out[out.length - 1] = { t: "ul", items: prev.items.concat(b.items) };
@@ -73,7 +73,7 @@
   }
   function before(kind, id) { const b = slot(kind, id).before; return b.length ? `<div class="ui-stack ui-stack--block">${S.blocks(unlist(b, true))}</div>` : ""; }
   function after(kind, id) { const b = slot(kind, id).after; return b.length ? `<div class="ui-stack ui-stack--block" data-rules>${S.blocks(unlist(b, false))}</div>` : ""; }
-  /* README 글만으로 된 절: 제목은 FOUNDATION_FLOW 의 titles */
+  /* 원천 글만으로 된 절: 제목은 FOUNDATION_FLOW 의 titles */
   function ruleSection(kind, id) {
     const sl = slot(kind, id);
     return sl.before.length || sl.after.length ? S.section(id, flow(kind).titles[id], `${before(kind, id)}${after(kind, id)}`) : "";
@@ -181,7 +181,7 @@
     const more = `<div class="ui-accordion"><details class="ui-accordion__item"><summary class="ui-accordion__trigger"><span class="ui-accordion__title">${esc(g.label)} 값 ${list.length}개</span><i class="ui-icon ui-accordion__icon" data-icon="caret-down"></i></summary><div class="ui-accordion__inner"><div class="ui-accordion__content">${values}</div></div></details></div>`;
     return sub(`${esc(g.label)} ${count(list.length)}`, `${strip}${more}`);
   }
-  /* 600px 미만 감싸개 폭에서 접는 덩어리(색 쪽의 역할 표 뒤에 둔 README 규칙 글).
+  /* 600px 미만 감싸개 폭에서 접는 덩어리(색 쪽의 역할 표 뒤에 둔 원천 규칙 글).
      기준은 화면 폭이 아니라 본문(#view) 폭이다. 역할 표가 두 줄 목록 행으로 바뀌는 기준(ui-table-stack 컨테이너 600)과 같아,
      사이드가 보이는 768~999px 화면(본문 464~596px)과 600~631px 화면에서도 접힌다.
      역할 절마다 표 뒤의 규칙 글만 Accordion 하나에 옮겨 접는다. 머리 글자는 출처 파일과 화면에 보이는 문단·목록 항목·표의 개수다.
@@ -301,8 +301,8 @@
       syncAll();
       if (A.frame.refresh) A.frame.refresh();
     }, { signal });
-    /* 600px 미만 감싸개 폭에서 절마다 표 뒤의 README 규칙 글을 접는다. 폭이 600을 넘나들 때만 접고 편다 */
-    const foldSecs = [...view.querySelectorAll("[data-rules]")].map(el => ({ sec: el.closest("section"), node: el, source: "README.md 규칙" }));
+    /* 600px 미만 감싸개 폭에서 절마다 표 뒤의 원천 규칙 글을 접는다. 폭이 600을 넘나들 때만 접고 편다 */
+    const foldSecs = [...view.querySelectorAll("[data-rules]")].map(el => ({ sec: el.closest("section"), node: el, source: `${flow("color").file.split("/").pop()} 규칙` }));
     let folded = null;
     const applyFold = () => {
       const narrow = view.clientWidth > 0 && view.clientWidth < FOLD_BELOW;
@@ -507,7 +507,7 @@
       sub("샘플 사이트의 밀도", `${muted(inline("각 사이트 쪽의 `<html>`과 쪽 틀(`ui-page`)에 단 속성이다. `build.py`가 HTML에서 읽는다."))}${tokenTable("샘플 사이트의 밀도", ["사이트", "분야", "data-density", "폭"], siteRows, { primary: 3, narrow: i => i === 0 ? "title" : i === 2 ? "end" : "meta", nowrap: i => i < 3 })}`, "pick-sites");
   }
 
-  /* 5. 섞는 규칙: README 「밀도」의 네 경우와 짝 둘 */
+  /* 5. 섞는 규칙: docs/foundations/space.md 「밀도」의 네 경우와 짝 둘 */
   function mixRules() {
     const cases = [
       ["`spacious` 쪽 안의 폼·표·가격 견줌표", "`regular` 섬(테두리나 바탕이 있는 상자에 `data-density=\"regular\"`)"],
@@ -604,7 +604,7 @@
     const wide = rolePx(r.values[lv]).px, narrow = rolePx((r.narrow || r.values)[lv]).px;
     const levelName = (D.density.levels.find(x => x.id === lv) || {}).name || lv;
     const screen = (label, bleed) => `<figure class="app-gutter${bleed ? " app-gutter--bleed" : ""}"><div class="app-gutter__screen" aria-hidden="true"><span class="app-gutter__side"></span><div class="app-gutter__body"><span class="app-gutter__title"></span><span class="app-gutter__line"></span><span class="app-gutter__line app-gutter__line--short"></span><div class="app-gutter__table"><span class="app-gutter__row"></span><span class="app-gutter__row"></span><span class="app-gutter__row"></span></div></div><span class="app-gutter__side"></span></div><figcaption class="ui-text ui-text--sm ui-text--muted">${label}</figcaption></figure>`;
-    return `<div class="ui-stack ui-stack--group"><div class="ui-grid app-gutter-pair">${screen("600px 이상: 표는 쪽 여백 안의 상자", false)}${screen(`600px 미만: 표가 쪽 여백만큼 밖으로 나가 화면 끝까지 붙고, 행 글자는 쪽 제목과 같은 선`, true)}</div>${muted(inline(`파랗게 칠한 띠가 \`page-gutter\`다. ${esc(levelName)} 밀도의 \`:root\` 값은 768px 이상 ${esc(wide)}, 미만 ${esc(narrow)}다. \`AppShell\` 본문·\`TopNav\` 안쪽·\`Container\`·쪽 틀(\`ui-page\`)이 이 값을 같은 식으로 읽는다. 그림의 두 문장은 \`README.md\` 「배치」의 「600px 미만에서 목록·표·요약 묶음은 화면 끝까지 붙는다」를 줄였다.`))}</div>`;
+    return `<div class="ui-stack ui-stack--group"><div class="ui-grid app-gutter-pair">${screen("600px 이상: 표는 쪽 여백 안의 상자", false)}${screen(`600px 미만: 표가 쪽 여백만큼 밖으로 나가 화면 끝까지 붙고, 행 글자는 쪽 제목과 같은 선`, true)}</div>${muted(inline(`파랗게 칠한 띠가 \`page-gutter\`다. ${esc(levelName)} 밀도의 \`:root\` 값은 768px 이상 ${esc(wide)}, 미만 ${esc(narrow)}다. \`AppShell\` 본문·\`TopNav\` 안쪽·\`Container\`·쪽 틀(\`ui-page\`)이 이 값을 같은 식으로 읽는다. 그림의 두 문장은 \`docs/foundations/layout.md\` 「배치」의 「600px 미만에서 목록·표·요약 묶음은 화면 끝까지 붙는다」를 줄였다.`))}</div>`;
   }
 
   /* 9. 검사: 판정 이름은 검사기 원천(density.py · check_spacing.py · audit.mjs)에서 build.py 가 읽는다 */

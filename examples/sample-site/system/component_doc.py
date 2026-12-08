@@ -142,6 +142,24 @@ def when_issues(source):
     return []
 
 
+# README ## 절 이름 규약(같은 절은 이름 하나). 지금은 빌드 경고만 낸다
+SECTION_ALIASES = {"좁은 폭·손가락 화면": "좁은 폭", "좁은 폭과 넘침": "좁은 폭", "반응형": "좁은 폭", "쓰는 부품": "쓰는 컴포넌트"}
+
+
+def section_name_issues(source):
+    """README ## 절 이름이 규약과 다른 곳: 같은 절의 다른 이름(SECTION_ALIASES), 괄호 덧말이 붙은 「화면 순서」,
+    움직임이 없다는 한 문장뿐인 「움직임」 절(움직임 절은 움직임이 있을 때만 둔다)."""
+    out = []
+    for title, body in split_readme(source)[1]:
+        if title in SECTION_ALIASES:
+            out.append(f"「{title}」 절의 이름은 「{SECTION_ALIASES[title]}」이다")
+        elif title.startswith("화면 순서 "):
+            out.append(f"「{title}」 절의 이름은 괄호 덧말 없이 「화면 순서」다")
+        elif title == "움직임" and re.fullmatch(r"\s*(?:- )?없다\.\s*", body):
+            out.append("「움직임」 절이 「없다.」뿐이다. 움직임이 없으면 절을 두지 않는다")
+    return out
+
+
 def items_of(blocks):
     """목록 블록의 항목만(하위 목록은 「— 」로 이어 붙이지 않고 그대로 둔다)."""
     return [it for b in blocks if b["t"] in ("ul", "ol") for it in b["items"]]

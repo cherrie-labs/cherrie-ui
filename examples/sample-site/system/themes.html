@@ -74,7 +74,7 @@ SystemApp.boot((data, view) => {
   }
 
   const header = `<header class="ui-page-header"><div class="ui-page-header__row"><h1 class="ui-page-header__title">테마</h1></div>`
-    + `<p class="ui-page-header__desc">Armatura는 토큰의 이름을 고정하고 값과 생김새는 제품에 맡긴다(README 「뼈대와 살」). 견본 테마는 브랜드 색 열 단계·글꼴·모서리·그림자 값만 바꾼 덮어쓰기 CSS다. ${code("tokens.css")} 다음에 불러오면 부품 CSS를 고치지 않아도 화면 전체가 따라온다.</p>`
+    + `<p class="ui-page-header__desc">Armatura는 토큰의 이름을 고정하고 값과 생김새는 제품에 맡긴다(docs/principles.md 「뼈대와 살」). 견본 테마는 브랜드 색 열 단계·글꼴·모서리·그림자 값만 바꾼 덮어쓰기 CSS다. ${code("tokens.css")} 다음에 불러오면 부품 CSS를 고치지 않아도 화면 전체가 따라온다.</p>`
     + `<p class="ui-page-header__meta">원천 ${code("themes/themes.json")} → ${code("scripts/build_themes.py")} → ${code("themes/<id>.css")}</p></header>`;
 
   const samples = list.filter(t => t.id !== "base").length;
@@ -95,7 +95,7 @@ SystemApp.boot((data, view) => {
     + `<li>${inline("토큰이 든 한 파일 합본 `dist/armatura.css`를 쓰면 테마를 그 **뒤에** 불러온다. 합본의 토큰은 층 밖 맨 위에 있어 앞에 둔 테마는 진다. 아티팩트처럼 합본을 `<style>`에 통째로 넣을 때는 테마를 별도 `<style>`로 그 뒤에 두고, `@import` 줄을 그 `<style>`의 맨 위에 둔다. 같은 `<style>` 끝에 붙이면 규칙 뒤의 `@import`가 무시되어 글꼴만 빠진다.")}</li>`
     + `<li>${inline("글꼴을 내려받는 테마는 맨 위 `@import` 줄이 있다. 다른 CSS 파일에 붙여 넣을 때도 그 파일의 맨 위에 둔다.")}</li>`
     + `<li>${inline("값을 바꿔 내 테마를 만들려면 `themes/themes.json`에 한 벌을 더하고 `python3 scripts/build_tokens.py`와 `python3 scripts/check_contrast.py`를 돌린다. 브랜드 색은 대표색 하나만 적으면 `brand.py`와 같은 계산으로 열 단계가 나온다.")}</li>`
-    + `</ol><p>${inline("견본 테마는 의미 토큰(`bg`·`text`·`accent`·`key` …)·상태 색·간격·밀도를 바꾸지 않는다. 주 단추는 여전히 검정이고, 상점처럼 `data-preset=\"consumer\"`를 단 손님 화면에서만 브랜드 색 면이 된다(README 「소비자 화면 프리셋」). 이 네 묶음 밖의 값을 적으면 `build_themes.py`가 멈춘다.")}</p></div></section>`;
+    + `</ol><p>${inline("견본 테마는 의미 토큰(`bg`·`text`·`accent`·`key` …)·상태 색·간격·밀도를 바꾸지 않는다. 주 단추는 여전히 검정이고, 상점처럼 `data-preset=\"consumer\"`를 단 손님 화면에서만 브랜드 색 면이 된다(docs/foundations/color.md 「소비자 화면 프리셋」). 이 네 묶음 밖의 값을 적으면 `build_themes.py`가 멈춘다.")}</p></div></section>`;
 
   const frame = view.querySelector("#theme-frame");
   const stage = view.querySelector("#theme-stage");

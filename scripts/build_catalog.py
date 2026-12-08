@@ -23,8 +23,8 @@ COUNT_MARK = re.compile(r"(<!-- count:(components|templates) -->)\d*(<!-- /count
 
 
 def component_count():
-    """README 「컴포넌트」 절의 셈법: components/ 아래 README.md 가 있는 폴더 수에서 전체 목록 카드 Catalog 하나를 뺀다.
-    Template* 견본과 Cover 는 README 표에 실리므로 센다."""
+    """루트 README.md 첫 문단의 컴포넌트 수 셈법: components/ 아래 README.md 가 있는 폴더 수에서 전체 목록 카드 Catalog 하나를 뺀다.
+    Template* 템플릿과 Cover 도 센다."""
     return sum(1 for d in COMP.iterdir() if d.is_dir() and d.name != "Catalog" and (d / "README.md").exists())
 
 

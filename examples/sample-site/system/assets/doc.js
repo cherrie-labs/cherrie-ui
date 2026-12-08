@@ -1,4 +1,4 @@
-/* 안내 쪽(시작하기·기초·패턴·문구·변경 기록·기여)이 함께 쓰는 그리기 조각.
+/* 안내 쪽(시작하기·기초·패턴·문구·변경 기록·고치는 법)이 함께 쓰는 그리기 조각.
    build.py(guides.py)가 마크다운을 블록 목록으로 바꿔 data.js 의 guides 에 둔다. 여기서는 그 블록을 Armatura 부품 마크업으로 그린다.
      글 덩어리 → Prose(ui-prose) · 코드 → CodeBlock(머리줄 복사) · 표 → Table(600px 미만 감싸개 폭에서 쌓기) · 짝 표 → DoDont
      이름 복사 → CopyButton · 쪽 머리 → PageHeader(ui-page-header) · 절 → Section(구분선 절)
@@ -12,8 +12,17 @@
   /* 저장소 문서 → 이 사이트에서 그 문서를 보이는 쪽 */
   const DOC_PAGES = {
     "USING.md": "getting-started.html", "patterns.md": "patterns.html", "copy.md": "content.html",
-    "CHANGELOG.md": "changelog.html", "CONTRIBUTING.md": "contributing.html", "tokens.json": "tokens.html"
+    "CHANGELOG.md": "changelog.html", "docs/maintaining.md": "contributing.html", "tokens.json": "tokens.html",
+    "docs/principles.md": "principles.html",
+    ...Object.fromEntries(["color", "type", "space", "radius", "shadow", "motion", "icons", "layout", "accessibility"]
+      .map(k => [`docs/foundations/${k}.md`, `foundations-${k}.html`]))
   };
+  /* 사이트에 쪽이 없는 저장소 글(docs/decisions.md·docs/platform.md …)은 원본 파일로 잇는다. 공개 주소와 파일로 연 사이트 모두 저장소 뿌리가 세 단계 위다 */
+  const REPO_ROOT = "../../../";
+  function docHref(p) {
+    if (DOC_PAGES[p]) return A.frame.href(DOC_PAGES[p]);
+    return /^docs\/[a-z0-9/-]+\.md$/.test(p) ? REPO_ROOT + p : "";
+  }
 
   /* ui- 클래스 → 부품(build.py 검색 색인의 클래스 표). 정의된 클래스가 아니면 블록(__·-- 앞)으로 찾는다 */
   const CLASS_OF = {}, BLOCK_OF = {};
@@ -35,13 +44,13 @@
     const tag = `<code class="ui-code">${spaced(c)}</code>`;
     if (plain) return tag;
     if (COMP.has(raw)) return `<a class="ui-link" href="${esc(A.frame.componentHref(raw))}">${tag}</a>`;
-    if (DOC_PAGES[raw]) return `<a class="ui-link" href="${esc(A.frame.href(DOC_PAGES[raw]))}">${tag}</a>`;
+    if (docHref(raw)) return `<a class="ui-link" href="${esc(docHref(raw))}">${tag}</a>`;
     const comp = classComponent(raw);
     if (comp) return `<a class="ui-link" href="${esc(A.frame.componentHref(comp))}" title="${esc(comp)}">${tag}</a>`;
     return tag;
   }
 
-  /* 글 한 줄: `코드` · **굵게** · [글](주소) · 맨 주소. 바깥 주소는 끝에 ↗(README 「아이콘」).
+  /* 글 한 줄: `코드` · **굵게** · [글](주소) · 맨 주소. 바깥 주소는 끝에 ↗(docs/foundations/icons.md 「아이콘」).
      이 사이트의 쪽(…html, #절)은 그 쪽으로 잇는다. opts.plain 이면 링크를 하나도 만들지 않는다(링크 안에 놓일 글) */
   function inline(s, opts) {
     const plain = !!(opts && opts.plain);
@@ -52,7 +61,7 @@
       if (plain) html = label;
       else if (/^https?:/.test(url)) html = `<a class="ui-link" href="${url}">${label} ↗</a>`;
       else if (url[0] === "#") html = `<a class="ui-link" href="${url}">${label}</a>`;
-      else if (DOC_PAGES[url]) html = `<a class="ui-link" href="${esc(A.frame.href(DOC_PAGES[url]))}">${label}</a>`;
+      else if (docHref(url)) html = `<a class="ui-link" href="${esc(docHref(url))}">${label}</a>`;
       else if (/^[a-z0-9-]+\.html(?:[?#][^\s]*)?$/.test(url)) html = `<a class="ui-link" href="${esc(A.frame.href(url))}">${label}</a>`;
       else html = label;
       links.push(html);

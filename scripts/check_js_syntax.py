@@ -1,4 +1,4 @@
-"""JS 는 ES2022 문법으로 쓴다(README 「행동(스크립트)」). 다시 var 가 들어오면 종료 코드 1.
+"""JS 는 ES2022 문법으로 쓴다(docs/platform.md 「행동(스크립트)」). 다시 var 가 들어오면 종료 코드 1.
 검사 대상: src/js/*.js, components/standalone.js, components/*/preview.html 의 인라인 <script>,
 examples/sample-site 의 JS 와 HTML 인라인 <script>(외부 묶음 shared/lib 와 생성물 system/assets/data.js·component-docs.js 는 뺀다).
 src/ 아래 낯선 파일도 막는다: src/css 에는 .css, src/js 에는 .js 만 둔다(sed -i 백업 *-E 같은 파일이 묶음에 섞이지 않게)."""

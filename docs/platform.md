@@ -1,0 +1,40 @@
+# 브라우저와 스크립트
+
+Armatura가 기대는 브라우저 기능과 `components/bundle.js`의 행동 규칙이다.
+
+## 브라우저와 플랫폼 기능
+
+웹(데스크톱·모바일 브라우저)만을 위한 시스템이다. 대상은 각 브라우저의 최신 판이고, 기준선은 **Safari 26**이다. **HTML·CSS가 할 수 있는 일은 스크립트로 하지 않는다.** 스크립트는 HTML·CSS에 없는 행동(키보드 이동, 검색·필터, 끌기, 표·차트·달력 그리기, 한국어 오류 문장)만 맡는다.
+
+| 하는 일 | 쓰는 기능 | 컴포넌트 |
+| --- | --- | --- |
+| 화면을 막는 층, 뒤 문서 비활성, 포커스 가두기·복귀, Esc | `<dialog>` + `showModal()`, `::backdrop`, `html:has(dialog:modal)` 스크롤 잠금 | Dialog, Drawer, BottomSheet, CommandPalette, MobileNav 메뉴 |
+| 떠 있는 상자, 바깥 누르기·Esc로 닫기 | `popover` 속성(`popovertarget`, `auto`·`manual`) | Popover, Menu, ContextMenu, HoverCard, OverflowList, Select 목록, 목록 상자, 날짜·시각 상자 |
+| 기준 요소에 붙이기, 자리가 없으면 뒤집기 | CSS anchor positioning(`anchor-name`, `position-anchor`, `position-area`, `position-try-fallbacks`, `anchor-size()`) | 위와 같음 |
+| 열림·닫힘 움직임 | `@starting-style`, `transition-behavior: allow-discrete`(`display`·`overlay`) | 떠 있는 층 전부 |
+| 접고 펴기, 하나만 열기 | `<details name>`, `::details-content` | Accordion |
+| 스크롤 가장자리 표시 | scroll-driven animation(`animation-timeline: scroll()`) | ScrollArea |
+| 부모 상태에 따른 모양, 폭에 따른 배치 | `:has()`, 컨테이너 쿼리(`@container`) | 곳곳 |
+
+- 최상위 층(top layer)에 뜨는 상자는 부모의 `overflow`·`z-index`에 잘리거나 가려지지 않는다. z-index 싸움을 하지 않는다.
+- 모달이 열린 동안 바깥은 브라우저가 비활성으로 만든다. 그 위에 떠야 하는 토스트는 맨 위 모달 안으로 옮겨 단다(`Armatura.modal.top()`).
+- 한 브라우저만 아직 모르는 기능은 폴리필 대신 작게 물러선다. CSS anchor positioning을 모르면 열 때 한 번 좌표로 두고, `animation-timeline`을 모르면 ScrollArea가 스크롤을 지켜 속성을 단다.
+
+## 제품에 붙이는 법
+
+1. `tokens.css`와 `components/bundle.css`를 차례로 불러오고, 앱 바깥 요소(대개 `body`)에 `class="ui-root"`를 단다. 움직임 줄이기와 한글 줄바꿈 규칙이 이 클래스 아래에서 돈다.
+2. 제품 CSS의 맨 앞에서 층 순서를 선언한다: `@layer armatura, product;` 이후 제품 스타일은 `@layer product { … }` 안이나 층 밖에 쓴다.
+3. 테마는 루트 요소의 `data-theme`으로 고른다(`light`·`dark`). 속성이 없으면 시스템 설정(`prefers-color-scheme`)을 따른다. 한 테마로 고정하려면 속성을 단다.
+
+## 행동(스크립트)
+
+`components/bundle.js`는 프레임워크 없는 스크립트 하나이고, `window.Armatura`를 만든다. 생김새는 CSS만으로 되고, 열고 닫기·키보드·포커스 같은 행동만 이 스크립트가 맡는다.
+
+- 마크업에 `data-ui="<이름>"`을 달면 행동이 자동으로 붙는다. 나중에 들어온 요소에도 붙는다. 여는 단추는 `data-ui-open="<대상 id>"`, 닫는 단추는 `data-ui-close`다.
+- 컴포넌트가 올리는 이벤트 이름은 `ui-<부품>:<사건>`이다(예: `ui-tabs:change`, `ui-dialog:open`, `ui-datatable:bulk`). 2026-12-05 전의 붙임표 이름(`ui-tabs-change`, `ui-dialog-open`, `date-input:change` 등)은 한동안 함께 오른다. 저장소 안 사용처를 다 옮기면 지운다.
+- **기준 시각.** 「오늘」(Calendar·DateInput·DateRangeInput)과 상대 시각(Timestamp)은 기기 시계가 기본이다. 샘플·스크린샷처럼 시각을 고정하려면 `Armatura.config({ now: "2026-12-04T14:00:00+09:00" })`(Date·밀리초·ISO 글자·함수) 또는 `<html data-ui-now="…">`를 준다. 부품 하나만이면 날짜 부품에 `data-today="2026-12-05"`, Timestamp에 `data-now="…"`(요소나 조상)를 단다. `Armatura.now()`가 지금 쓰는 기준 시각을 돌려준다.
+- **오류 문장 자리.** 모든 부품의 오류 문장(`ui-field__error`)은 필드 묶음 `ui-field`의 맨 끝, 도움말 아래에 붙는다. 부품이 입력 칸에 `setCustomValidity`로 오류를 걸면 `data-ui="field-validate"` 폼이 제출 때 그 오류를 알아본다.
+- 명령형으로도 부른다: `Armatura.dialog.open('id')`, `Armatura.toast.show({ tone: 'success', title: '저장했습니다' })`.
+- React·Vue 같은 프레임워크를 쓰면 이 스크립트 대신 그 프레임워크의 접근성 라이브러리(Radix 등)를 쓰고, 클래스와 토큰만 가져가도 된다. 뼈대는 클래스와 토큰이고, 스크립트는 기본 살이다.
+- 새 행동은 `Armatura.register('<이름>', el => { … return cleanup })`로 더한다. 요소(또는 그 조상)가 문서에서 빠지면 스크립트가 `cleanup`을 부르고, 같은 요소가 다시 붙으면 행동 함수를 다시 부른다. 그래서 `cleanup`은 `document`·`window`·`body`에 단 것을 모두 떼고, 요소 안에 지은 칸도 걷어 처음 마크업으로 되돌린다. 값처럼 이어야 할 상태는 `data-*` 속성이나 모듈 안 `WeakMap`으로 넘긴다. 다시 붙은 요소는 원문 마크업의 처음 값(`<option selected>`, `data-initial` 등)이 아니라 빠질 때의 값을 이어야 한다. 사용자가 고르거나 친 값이 떼었다 붙인 뒤에 원문 값으로 돌아가면 안 된다. 같은 순간에 다른 자리로 옮겨진 요소는 정리하지 않고, 같은 순간에 붙었다 다시 빠진 요소에는 행동을 붙이지 않는다. `data-ui` 없이 명령형으로 붙인 행동은 `Armatura.onRemove(el, fn)`으로 정리 함수를 건다. `fn`이 함수를 돌려주면 같은 요소가 다시 붙을 때 그 함수를 부른다.
+- **문법과 묶음.** JS는 ES2022 문법으로 쓴다(`var` 대신 `let`·`const`, 화살표 함수, 템플릿 문자열, `??`·`?.`). 근거: CSS가 기대는 `popover`·`@starting-style`·`::details-content`를 아는 브라우저(위 「브라우저와 플랫폼 기능」의 기준선 Safari 26)는 ES2022를 모두 안다. 모듈이 아니라 전역 스크립트(IIFE)로 묶는 것은 `file://`로 열기 위해서다. `python3 scripts/check_js_syntax.py`가 `var`가 다시 들어오면 실패시킨다.

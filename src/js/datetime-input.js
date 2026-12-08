@@ -115,7 +115,7 @@
       if (v !== value) {
         value = v;
         hidden.dispatchEvent(new Event("change", { bubbles: true }));
-        host.dispatchEvent(new CustomEvent("ui-datetime-input:change", { bubbles: true, detail: { value: v } })); /* 옛 이름도 보낸다(다음 큰 판에서 뺀다) */ host.dispatchEvent(new CustomEvent("datetime-input:change", { bubbles: true, detail: { value: v } }));
+        host.dispatchEvent(new CustomEvent("ui-datetime-input:change", { bubbles: true, detail: { value: v } })); /* 옛 이름도 보낸다(저장소 안 사용처를 다 옮기면 뺀다) */ host.dispatchEvent(new CustomEvent("datetime-input:change", { bubbles: true, detail: { value: v } }));
       }
     }
     function onChild(e) { if (e.target !== host) combine(); }

@@ -27,7 +27,7 @@
 - 두 칸 모두 `DateInput`과 같은 꼴로 읽는다. 끝이 시작보다 앞이면 자리를 바꾸고 화면 낭독기에 알린다.
 - 팝오버: 폭이 `bp-lg` 이상이면 두 달을 나란히, 좁으면 한 달과 빠른 범위 줄이다. 빠른 범위 기본은 과거 쪽 다섯 개(`today`·`last7`·`last30`·`thisMonth`·`lastMonth`)다. `data-presets`에 이름을 쉼표로 적어 고른다. 미래 쪽은 `tomorrow`(내일)·`next7`(다음 7일, 오늘 포함)·`next30`·`thisWeek`(이번 주)·`nextWeek`(다음 주)·`weekend`(이번 주말, 일요일이면 그날만)·`nextMonth`(다음 달)이고, 주는 `data-week-start`를 따른다(예: `data-presets="today,next7,weekend,nextMonth"`). 어느 쪽이든 `data-max`·`data-min` 밖은 잘라서 쓴다.
 - 시작을 누르면 마우스를 옮기는 동안 범위와 일수가 미리 보인다. 끝을 누르면 닫힌다. 중간에 닫으면 원래 값으로 돌아간다.
-- `ui-date-range-input:change`(`detail.start`·`end`, 옛 이름 `date-range-input:change`도 함께 오르지만 다음 큰 판에서 빠진다). 명령형은 `Armatura.dateRangeInput.get(el)`의 `setValue(start, end)`·`getValue`·`open`.
+- `ui-date-range-input:change`(`detail.start`·`end`, 옛 이름 `date-range-input:change`도 함께 오르고, 저장소 안 사용처를 다 옮기면 지운다). 명령형은 `Armatura.dateRangeInput.get(el)`의 `setValue(start, end)`·`getValue`·`open`.
 - 두 날짜는 다른 입력 칸처럼 왼쪽 안쪽 여백(`space-12`)에서 시작하고 내용 폭만 차지한다(`field-sizing: content`, 모르는 브라우저는 `10ch`). 「~」는 첫 날짜 바로 뒤에 오고, 남는 폭은 지우기·달력 단추 앞 빈칸으로 간다. 비었을 때 「시작일 ~ 종료일」도 같은 선에서 시작한다(2026-12-06).
 - 오류 문장이 보이는 동안 도움말은 숨는다(`DateInput`과 같다, `data-keep-on-error`로 남긴다).
 
@@ -66,6 +66,6 @@
 ## 좁은 폭·손가락 화면
 
 - 손가락 화면(`pointer: coarse`)에서 기본 칸은 44px(밀도 역할 `control-h`), `--sm` 칸은 36px(`control-sm`)이다. 입력 글자는 16px 이상이라 iOS 가 포커스 때 화면을 확대하지 않는다(00-base.css).
-- 테두리는 `control-border`다. 옅은 회색이라 바탕과 3:1 이 되지 않는다. 칸 경계는 칸 바탕(`surface`)과 이름표가 함께 알린다(README 「색」 절). 마우스를 올렸을 때 진해지는 테두리(`border-hover`)는 마우스가 있는 화면에만 생긴다.
+- 테두리는 `control-border`다. 옅은 회색이라 바탕과 3:1 이 되지 않는다. 칸 경계는 칸 바탕(`surface`)과 이름표가 함께 알린다(`docs/foundations/color.md` 「색 — 두 층」). 마우스를 올렸을 때 진해지는 테두리(`border-hover`)는 마우스가 있는 화면에만 생긴다.
 - 스크립트가 화면 폭을 재서 팝오버의 `data-layout`을 정한다. 390px 화면에서는 `narrow`라 미리 정한 기간(`presets`) 단추가 달력 위에서 줄바꿈되고, 넓은 화면에서만 왼쪽 세로 줄(`wide`)로 놓인다.
 - 고대비 모드(`forced-colors: active`)에서는 포커스 윤곽을 시스템 강조색(`Highlight`)으로 그린다.

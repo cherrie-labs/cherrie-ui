@@ -285,7 +285,7 @@ Armatura.toast.show({ tone: "success", title: "내보냈습니다", action: { la
 
 ## 상태 낱말을 색에 놓는 대응표
 
-화면마다 상태 낱말이 달라도(완료·반영됨·성공) 뜻이 같으면 같은 색이다. 낱말을 아래 다섯 칸 중 하나에 놓고, 제품은 이 표를 하나만 갖는다. 색의 뜻은 `README.md`의 「상태 색 — 색 하나에 뜻 하나」다.
+화면마다 상태 낱말이 달라도(완료·반영됨·성공) 뜻이 같으면 같은 색이다. 낱말을 아래 다섯 칸 중 하나에 놓고, 제품은 이 표를 하나만 갖는다. 색의 뜻은 `docs/foundations/color.md`의 「상태 색 — 색 하나에 뜻 하나」다.
 
 | 뜻 | 배지 | 낱말 예 | 고르는 기준 |
 | --- | --- | --- | --- |
@@ -353,7 +353,7 @@ Armatura.toast.show({ tone: "success", title: "내보냈습니다", action: { la
 
 ## 데이터 화면의 밀도
 
-2026-12-07부터는 사이트 최상위 요소의 `data-density`(`compact` 촘촘·`regular` 보통·`spacious` 여유)가 화면 전체의 간격·행 높이·조작 높이·글자를 정한다. 「밀도 토큰은 두지 않는다(2026-12-06)」를 2026-12-07에 뒤집었다(`ROADMAP.md`의 「밀도 체계」). 표의 변형이 아니라 사이트 밀도로 고른다.
+사이트 최상위 요소의 `data-density`(`compact` 촘촘·`regular` 보통·`spacious` 여유)가 화면 전체의 간격·행 높이·조작 높이·글자를 정한다. 표의 변형이 아니라 사이트 밀도로 고른다(이유는 `docs/decisions.md` 「사이트 밀도를 둔다」).
 
 | 화면 | 고를 것 | 이유 |
 | --- | --- | --- |
@@ -362,7 +362,7 @@ Armatura.toast.show({ tone: "success", title: "내보냈습니다", action: { la
 | `regular` 쪽에 긴 데이터 표 하나 | 그 표에만 `ui-table--compact` | 사이트 밀도를 바꾸지 않고 표 하나만 촘촘하게 한다 |
 
 - `TemplateListDetail` 견본은 `compact` 사이트다. 표에 `ui-table--compact`를 따로 달지 않는다. `compact` 사이트에서 `ui-btn--sm`·`ui-table--compact`를 적으면 `scripts/check_spacing.py`가 경고한다.
-- 샘플 사이트의 주문 관리(`commerce/orders`)·업무(`workspace`)는 아직 `ui-table--compact`를 쓴다. 샘플에 밀도를 다는 단계에서 사이트 밀도로 옮긴다.
+- 샘플 사이트의 주문 관리(`commerce`)·업무(`workspace`)는 `compact` 사이트다. 쪽마다 `<html data-density="compact">`를 달고, 표에 `ui-table--compact`를 따로 달지 않는다.
 - 열이 7개 이상인 업무 목록 쪽은 `.ui-page[data-width="full"]`로 그 쪽만 본문 폭 제한(1200)을 푼다.
 - 촘촘한 화면에서도 손가락 화면과 600px 미만에서는 조작 요소와 행이 44px이다. 행 높이를 줄이려고 글자 크기를 낮추지 않는다.
 - 한 화면에 촘촘한 표와 기본 표를 섞지 않는다.

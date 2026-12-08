@@ -1,6 +1,6 @@
 # 디자인 시스템
 
-Armatura 자체를 소개하는 사이트다. 지금은 개요·시작하기·원칙, 토큰 개요와 기초 쪽 아홉(색·글자·간격·모서리·그림자·움직임·아이콘·레이아웃·접근성), 컴포넌트 목록과 상세, 템플릿 목록과 상세, 견본 테마 비교, 샘플 사이트 목록과 사이트 설명, 패턴·문구·변경 기록·기여 쪽이 있고, 모든 쪽이 위 막대(구역 링크)·지금 구역의 왼쪽 탐색·이 쪽 목차·⌘K 검색·이전·다음이 있는 한 쪽 틀을 쓴다. 화면의 숫자·원칙·목록·안내 글은 저장소의 `README.md`·`USING.md`·`patterns.md`·`copy.md`·`CHANGELOG.md`·`CONTRIBUTING.md`·`tokens.json`·`components/`와 샘플 사이트의 마크업에서 만들었고, 지어낸 데이터가 없다. 샘플 묶음의 첫 쪽(`../index.html`)이 이 사이트 개요(`index.html`)로 넘기고, 서버 없이 파일로 연다. 공개 주소는 https://yjun1806.github.io/armatura/examples/sample-site/system/ 이고, GitHub Pages가 `main`을 그대로 내보낸다. 샘플 사이트 목록은 샘플 쪽(`samples.html`)이다.
+Armatura 자체를 소개하는 사이트다. 지금은 개요·시작하기·원칙, 토큰 개요와 기초 쪽 아홉(색·글자·간격·모서리·그림자·움직임·아이콘·레이아웃·접근성), 컴포넌트 목록과 상세, 템플릿 목록과 상세, 견본 테마 비교, 샘플 사이트 목록과 사이트 설명, 패턴·문구·변경 기록·고치는 법 쪽이 있고, 모든 쪽이 위 막대(구역 링크)·지금 구역의 왼쪽 탐색·이 쪽 목차·⌘K 검색·이전·다음이 있는 한 쪽 틀을 쓴다. 화면의 숫자·원칙·목록·안내 글은 저장소의 `README.md`·`USING.md`·`patterns.md`·`copy.md`·`CHANGELOG.md`·`CONTRIBUTING.md`·`tokens.json`·`components/`와 샘플 사이트의 마크업에서 만들었고, 지어낸 데이터가 없다. 샘플 묶음의 첫 쪽(`../index.html`)이 이 사이트 개요(`index.html`)로 넘기고, 서버 없이 파일로 연다. 공개 주소는 https://yjun1806.github.io/armatura/examples/sample-site/system/ 이고, GitHub Pages가 `main`을 그대로 내보낸다. 샘플 사이트 목록은 샘플 쪽(`samples.html`)이다.
 
 디자인 시스템이나 샘플 사이트를 바꾸면 다음 명령을 다시 실행한다. `assets/data.js`가 새로 만들어진다.
 
@@ -13,18 +13,18 @@ python3 examples/sample-site/system/build.py
 | 쪽 | 내용 | 쓰는 컴포넌트 |
 | --- | --- | --- |
 | `index.html` 개요 | Armatura가 무엇인지와 지금 개수, 원칙 세 절의 요약(원칙 쪽으로 가는 행), 쓰는 법 네 단계, 샘플 모음으로 가는 단추 | Heading, List, CodeBlock, Section(구분선), Button |
-| `principles.html` 원칙 | 저장소 README의 「내용 원칙」「조립 원칙」「사람이 짠 화면처럼」(위계와 강조·묶음과 배치·장식과 기호·내용·취향) 전문 | Heading, Section(구분선), Link, Text |
+| `principles.html` 원칙 | `docs/principles.md`의 「내용 원칙」「조립 원칙」「사람이 짠 화면처럼」(위계와 강조·묶음과 배치·장식과 기호·내용·취향) 전문 | Heading, Section(구분선), Link, Text |
 | `getting-started.html` 시작하기 | `USING.md` 전부(먼저 읽을 것·절차 1~5단계·아티팩트에서·하지 말 것). 코드 블록마다 머리줄 복사. 글 속 `patterns.md`·`copy.md`와 부품 이름은 이 사이트의 쪽으로 잇는다 | Heading, Section, Markdown(Prose), CodeBlock, Table, Link |
-| `tokens.html` 토큰 | 기초 쪽 아홉으로 가는 카드(묶음별 개수, README 첫 문단). 토큰이 한 쪽이던 때의 주소(`#s-color`·`#s-size`·`#token-<이름>`)는 그 값이 옮겨 간 기초 쪽으로 보낸다 | Card(interactive), Grid |
-| `foundations-color.html` 색 | 쓰임별 표(밝음·어두움 값을 한 칸에, 대비가 가장 낮은 쌍), 원시 팔레트. 쓰임별 표 뒤에 README 「색 — 두 층」「상태 색」의 그 묶음 규칙(600px 미만 본문 폭에서 접힘) | Table, CopyButton, Accordion |
+| `tokens.html` 토큰 | 기초 쪽 아홉으로 가는 카드(묶음별 개수, 원천 첫 문단). 토큰이 한 쪽이던 때의 주소(`#s-color`·`#s-size`·`#token-<이름>`)는 그 값이 옮겨 간 기초 쪽으로 보낸다 | Card(interactive), Grid |
+| `foundations-color.html` 색 | 쓰임별 표(밝음·어두움 값을 한 칸에, 대비가 가장 낮은 쌍), 원시 팔레트. 쓰임별 표 뒤에 `docs/foundations/color.md` 「색 — 두 층」「상태 색」의 그 묶음 규칙(600px 미만 본문 폭에서 접힘) | Table, CopyButton, Accordion |
 | `foundations-type.html` 글자 | 글꼴, 묶음별 글자 스타일(그 묶음 규칙과 함께), 좁은 화면의 글자, 줄 길이와 줄바꿈, CSS 변수와 클래스 | Table, CopyButton |
-| `foundations-space.html` 간격과 밀도 | 그릇 다섯 겹 그림, 밀도 역할 28개 표(간격·쪽과 띠 여백·상자와 행 안쪽·높이·글자·폭), 견본의 밀도를 바꿔 보는 상자, 샘플 사이트별 밀도, 섞는 규칙과 짝 둘, 행 높이(`Table`·`DataTable` 「밀도 세 단계」 예시), 좁은 폭 값, 검사기 셋의 판정. 원시 눈금은 역할 표 바로 뒤. README 「간격」「밀도」 문장은 그 규칙을 보이는 절 안에 | SegmentedControl, PageHeader, Table, Card, Grid, DoDont, Example, Badge, CopyButton |
-| `foundations-radius.html` 모서리 | 상자 견본, 표, 역할별 모양, 한 줄의 높이(README 「모양」) | Grid, Table, CopyButton |
-| `foundations-shadow.html` 그림자 | 두 테마 판, 표, 사진(README 「면과 그림자」「사진」) | Table, CopyButton |
-| `foundations-motion.html` 움직임 | 길이·곡선·거리·비율·흐림 표마다 재생 단추와 「모두 재생」, 부품별 열림과 닫힘, 움직임을 거는 법(README 「움직임」) | Button, Table, CopyButton |
-| `foundations-icons.html` 아이콘 | `vendor/phosphor`의 93개 격자. 이름 검색(결과 없음은 copy.md 「검색만 0개」), 굵기·크기 분할 선택, 이름 복사, 쓰는 부품 수(`dist/components.json`). 크기 토큰 표, 마크업과 쓰는 법(README 「아이콘」) | TextField, SegmentedControl, Icon, CopyButton, EmptyState |
-| `foundations-layout.html` 레이아웃 | 폭 토큰과 시작선 하나·끝선 하나 그림, 쪽 틀 셋·겉 틀 셋·폭 속성 둘과 쓰는 샘플(`Page` README 「쪽 틀과 겉 틀」과 예시 셋), 쪽 머리 값, 절 리듬과 제목 순서, 읽는 쪽 1440px 좌표 세 경우, 띠 값, 표와 폼의 폭, 격자와 폭 기준(Grid·Container), 쪽 여백 그림, 줄 맞추기, 업무 화면에서 덜 그리기, 크기, 겹침 순서(README 「배치」「정렬」「덜 그리기」는 그 규칙을 보이는 절 안에) | Table, Example, Grid, Card, CodeBlock, DoDont |
-| `foundations-accessibility.html` 접근성 | `check_contrast.py`의 검사 넷 전부: 대비 쌍(프리셋별, 요약 통계, 전체·3:1·프리셋이 바꾼 쌍·미달 거르기, 글자·선 색 묶음별 소제목, 두 테마 견본), 상태 짝, 키·위험 색상각, 프리셋 고정 토큰. 포커스 링(견본 칸으로 포커스 옮기기, `00-base.css` 규칙), 조작 요소의 상태 표시, 움직임 줄이기(`zz-reduced-motion.css` 전부), 마크업과 누름 범위(README 「접근성」「상태 표시」) | Stat, SegmentedControl, Table, CodeBlock, Button, TextField, Checkbox |
+| `foundations-space.html` 간격과 밀도 | 그릇 다섯 겹 그림, 밀도 역할 28개 표(간격·쪽과 띠 여백·상자와 행 안쪽·높이·글자·폭), 견본의 밀도를 바꿔 보는 상자, 샘플 사이트별 밀도, 섞는 규칙과 짝 둘, 행 높이(`Table`·`DataTable` 「밀도 세 단계」 예시), 좁은 폭 값, 검사기 셋의 판정. 원시 눈금은 역할 표 바로 뒤. `docs/foundations/space.md` 「간격」「밀도」 문장은 그 규칙을 보이는 절 안에 | SegmentedControl, PageHeader, Table, Card, Grid, DoDont, Example, Badge, CopyButton |
+| `foundations-radius.html` 모서리 | 상자 견본, 표, 역할별 모양, 한 줄의 높이(`docs/foundations/radius.md` 「모양」) | Grid, Table, CopyButton |
+| `foundations-shadow.html` 그림자 | 두 테마 판, 표, 사진(`docs/foundations/shadow.md` 「면과 그림자」「사진」) | Table, CopyButton |
+| `foundations-motion.html` 움직임 | 길이·곡선·거리·비율·흐림 표마다 재생 단추와 「모두 재생」, 부품별 열림과 닫힘, 움직임을 거는 법(`docs/foundations/motion.md` 「움직임」) | Button, Table, CopyButton |
+| `foundations-icons.html` 아이콘 | `vendor/phosphor`의 93개 격자. 이름 검색(결과 없음은 copy.md 「검색만 0개」), 굵기·크기 분할 선택, 이름 복사, 쓰는 부품 수(`dist/components.json`). 크기 토큰 표, 마크업과 쓰는 법(`docs/foundations/icons.md` 「아이콘」) | TextField, SegmentedControl, Icon, CopyButton, EmptyState |
+| `foundations-layout.html` 레이아웃 | 폭 토큰과 시작선 하나·끝선 하나 그림, 쪽 틀 셋·겉 틀 셋·폭 속성 둘과 쓰는 샘플(`Page` README 「쪽 틀과 겉 틀」과 예시 셋), 쪽 머리 값, 절 리듬과 제목 순서, 읽는 쪽 1440px 좌표 세 경우, 띠 값, 표와 폼의 폭, 격자와 폭 기준(Grid·Container), 쪽 여백 그림, 줄 맞추기, 업무 화면에서 덜 그리기, 크기, 겹침 순서(`docs/foundations/layout.md` 「배치」「정렬」「덜 그리기」는 그 규칙을 보이는 절 안에) | Table, Example, Grid, Card, CodeBlock, DoDont |
+| `foundations-accessibility.html` 접근성 | `check_contrast.py`의 검사 넷 전부: 대비 쌍(프리셋별, 요약 통계, 전체·3:1·프리셋이 바꾼 쌍·미달 거르기, 글자·선 색 묶음별 소제목, 두 테마 견본), 상태 짝, 키·위험 색상각, 프리셋 고정 토큰. 포커스 링(견본 칸으로 포커스 옮기기, `00-base.css` 규칙), 조작 요소의 상태 표시, 움직임 줄이기(`zz-reduced-motion.css` 전부), 마크업과 누름 범위(`docs/foundations/accessibility.md` 「접근성」「상태 표시」) | Stat, SegmentedControl, Table, CodeBlock, Button, TextField, Checkbox |
 | `components.html` 컴포넌트 | 분류별 썸네일 카드 격자(화면 견본은 템플릿 쪽에 따로 싣는다, 1200px에서 세 줄). 썸네일은 지금 보이는 테마의 판, 이름, README 첫 문단, 샘플에서 쓴 곳 수. 이름·설명 거르기, 분류 칩, 「샘플에서 아직 쓰지 않은 것만」, 결과 없음 상태 | TextField, Tag(필터 칩), Section, Grid, Card(compact), AspectRatio, EmptyState |
 | `component.html?name=<이름>` 상세 | 모든 부품이 같은 차례의 표준 절을 쓴다(아래 「컴포넌트 상세의 표준 절」). 원천이 없는 절은 그리지 않는다 | Breadcrumb, Heading, Tag, Example, DoDont, Table, Kbd, CodeBlock, CopyButton, List, Card, AspectRatio, Accordion, EmptyState, Grid, Icon |
 | `templates.html` 템플릿 | 화면 견본(`Template*`, 미리보기 1행 `group="Templates"`) 카드 격자. 분류 탭(전체 + 견본이 있는 분류, 고른 탭은 주소의 `?category=`), 카드마다 미리 찍은 큰 썸네일(1200px 화면에서 글자가 있는 576×360 창, 880×550, 늦게 불러오지 않는다)·이름(h2, 상세로, 폴더 이름에서 「Template」을 뗀 것)·README 첫 문장·분류·밀도·「README」·「크게 열기」(쪽을 옮기지 않고 거의 화면 전체의 대화상자로 `preview.html`을 연다. 아래 「템플릿 크게 보기」). 1440px 세 줄, 1200·700px 두 줄, 390px 한 줄. 덜 찬 마지막 줄은 가운데로 민다. 주소로 고른 탭이 넘치는 탭 목록 밖이면 목록만 넘겨 보이게 한다. 분류는 README 둘째 줄의 `<!-- template: category=<값> -->` 주석, 밀도는 미리보기 `<html>`의 `data-density`(없으면 보통)에서 읽는다. 공용 목록 파일이 없어 `Template*` 폴더를 더하고 `build.py`를 다시 돌리면 쪽에 나타난다 | Tabs, Badge(개수), Grid, Card, AspectRatio, Button, EmptyState, Dialog(`ui-dialog--full`), SegmentedControl |
@@ -33,9 +33,9 @@ python3 examples/sample-site/system/build.py
 | `theme-preview.html` 테마 견본 화면 | 테마 쪽 iframe 이 여는 한 쪽(탐색에 없다). `?id=<견본 테마>`로 `themes/<id>.css`를 `tokens.css` 뒤에 건다. 샘플 상점 「소담 공방」 데이터(`../commerce/assets/data/catalog.js`·`../store/assets/data/store-data.js`)로 그린 상점 머리 막대(분류 링크, 768px 미만은 메뉴 단추가 여는 서랍), 상품 카드 넷(900px 미만 두 칸 두 줄), 주문 폼과 상담 대화창(나란히 같은 높이, 768px 미만 위아래), 재고 표(상태 탭으로 거르기, 600px 미만 쌓기). 손님 화면 셋은 `data-preset="consumer"`, 재고 표는 프리셋 없이 둔다 | TopNav, Drawer, SidebarNav, Card(product), Badge, Button, TextField, SelectableCard, Progress, MetadataList, Checkbox, ChatPanel, Chat, Composer, Avatar, Tabs, Table |
 | `playground.html` 놀이터 | 왼쪽 HTML 편집 칸(textarea를 코드 블록 면 위에 겹치고, 밑의 pre가 highlight.js 문법 색으로 같은 글을 그린다)과 오른쪽 미리보기(iframe `srcdoc`, `sandbox`에 `allow-same-origin`이 없어 미리보기 스크립트는 이 사이트의 문서·저장소에 닿지 못한다. srcdoc 문서에서 던지는 `history.replaceState` 오류는 미리보기에만 끼운 스크립트가 삼킨다). 편집 칸은 HTML 문서 한 벌이고 `tokens.css` · `bundle.css` · `bundle.js`를 `<link>`·`<script>`로 부른다(srcdoc의 기준 주소가 이 쪽이라 상대 주소가 맞는다). 미리보기는 출처가 불투명해 이 쪽을 `file://`로 열면 저장소 파일을 부르지 못하므로(「Not allowed to load local resource」), 미리보기를 그릴 때만 그 줄을 `assets/playground-assets.js`에 담긴 글로 바꿔 `<style>`·`<script>`·`data:` 사진으로 넣는다. http로 열어도 같은 길로 그리고, 편집 칸 글·내려받기·공유 주소는 `<link>` 그대로다. 미리보기 테마와 history 오류를 삼키는 스크립트는 글을 넣기 전의 코드에 건다(넣은 `bundle.js` 주석에도 `<html …>` 글이 있어, `<html>`·`<head>` 없는 조각 코드에서 넣은 뒤에 찾으면 스크립트가 중간에 끊긴다). 미리보기 테마(밝음·어두움)와 폭(1280·390, 무대가 640px 보다 좁으면 390으로 연다)은 미리보기에만 걸고(무대가 고른 폭보다 좁으면 그 폭 화면을 `transform: scale`로 줄이고 막대에 비율을 적는다), 밀도와 견본 테마(`themes/themes.json`이 있을 때만 보인다)는 코드의 `data-density`와 테마 `<link>`(tokens.css와 bundle.css 사이)를 고친다. 불러오기는 템플릿 전부와 부품 예시 묶음 전부다(「불러오기」를 눌러야 편집 중인 글을 덮는다). 고칠 때마다 주소의 `#c=`에 코드·테마·폭을 deflate-raw(`CompressionStream`)로 줄여 담고, 「주소 복사」가 그 주소를 복사한다(deflate-raw를 못 하면 `#t=`, 잘린 주소를 열면 경고 토스트, 8,000자를 넘는 주소는 내려받기를 권하는 경고 토스트). 「HTML 내려받기」는 상대 주소를 이 쪽 기준 절대 주소로 바꾼 파일이다. 주소의 `?template=<이름>` · `?component=<부품>&example=<묶음 이름>`으로 열면 그 코드를 불러오고, 없는 이름이면 경고 토스트와 기본 예시(Card 첫 예시)를 연다. 1440px에서 편집 칸 왼쪽 · 미리보기 오른쪽(2 : 3), 놀이터 폭 960px 미만은 위아래 | PageHeader, Button, SegmentedControl, Select, CodeBlock(면·문법 색), Toast |
 | `patterns.html` 패턴 | `patterns.md` 15절. 위에 절 목록, 절 끝에 그 절 글에 이름이 나온 부품·화면 견본(`Template*`, 「Template」을 뗀 이름, 누르면 「템플릿 크게 보기」 대화상자)·샘플 화면과 그 패턴을 「」로 부르는 부품 README | List, Section, MetadataList, CodeBlock, Table |
-| `content.html` 문구 | README 「내용 원칙」 + `copy.md` 11절. 「쓴다」「대신」과 「쓰지 않는다」 열이 있는 표(위치 단어, 짧게 쓰는 문구)만 해야 할 것·하지 말 것 짝으로 그린다 | DoDont, Table, Section |
+| `content.html` 문구 | `docs/principles.md` 「내용 원칙」 + `copy.md` 11절. 「쓴다」「대신」과 「쓰지 않는다」 열이 있는 표(위치 단어, 짧게 쓰는 문구)만 해야 할 것·하지 말 것 짝으로 그린다 | DoDont, Table, Section |
 | `changelog.html` 변경 기록 | `CHANGELOG.md`의 날짜마다 Timeline 한 줄(소제목별 건수), 날짜 절 안에 원문 소제목(고칠 것·새로 생긴 것·390px에서 달라지는 것·알려진 한계). 절 id 는 `d-<날짜>`다 | Timeline, Table, Section |
-| `contributing.html` 기여 | 부품을 더하는 순서(README.md·CONTRIBUTING.md 문장을 단계마다 원천과 함께), `CONTRIBUTING.md` 전부, README 「저장소 지도」「변형하고 확장하는 법」, 부품 README 의 `##` 절 이름 통계, `preview.html` 첫 줄과 분류 값 | Table, CodeBlock, CopyButton |
+| `contributing.html` 고치는 법 | 부품을 더하는 순서(`docs/` 문장을 단계마다 원천과 함께), `docs/maintaining.md` 전부, `docs/repository.md` 「저장소 지도」, `docs/extending.md` 「변형하고 확장하는 법」, 부품 README 의 `##` 절 이름 통계, `preview.html` 첫 줄과 분류 값 | Table, CodeBlock, CopyButton |
 
 `build.py`의 `NAV`가 탐색의 파일 이름을 정한다. 파일이 없으면 `exists: false`로 적어 화면이 거른다. 지금은 스물한 쪽이 모두 있다.
 `build.py`의 `SECTIONS`가 위 막대 가운데의 구역 링크 여섯과, 구역마다 맡는 `NAV` 묶음을 정한다. 묶음마다 구역이 꼭 하나여야 하고(아니면 `build.py`가 멈춘다), 왼쪽 탐색은 지금 쪽이 든 구역의 묶음만 그린다.
@@ -48,7 +48,7 @@ python3 examples/sample-site/system/build.py
 | 템플릿 | 템플릿 | `templates.html`(전체 목록), 템플릿 분류(`build.py`의 `TEMPLATE_CATEGORIES` 차례, 견본이 있는 분류만)마다 접히는 묶음 아래 `component.html?name=<Template 이름>` |
 | 테마 | 테마 | `themes.html`(견본 테마). 쪽이 하나라 왼쪽 탐색이 없다 |
 | 놀이터 | 놀이터 | `playground.html`(HTML 편집과 미리보기). 쪽이 하나라 왼쪽 탐색이 없다 |
-| 문서 | (묶음 이름 없음) | `patterns.html`(패턴), `content.html`(문구), `changelog.html`(변경 기록), `contributing.html`(기여). 원천에 이 넷을 묶는 이름이 없어 탐색에서 묶음 제목 없이 둔다 |
+| 문서 | (묶음 이름 없음) | `patterns.html`(패턴), `content.html`(문구), `changelog.html`(변경 기록), `contributing.html`(고치는 법). 원천에 이 넷을 묶는 이름이 없어 탐색에서 묶음 제목 없이 둔다 |
 | 샘플 | 샘플 | `samples.html`(전체 목록: 사이트 카드·점검 순서), 사이트마다 `samples.html?site=<폴더>`(무엇을 보나·쪽·상태). 사이트 목록은 `samples.py`가 `../<폴더>/capture.json`과 `../README.md` 「사이트」 표에서 읽는다 |
 
 탐색의 이름은 쪽이 있으면 그 쪽 `<title>`의 「 — 」 앞 글자, 없으면 `NAV`의 이름이다. 「전체 목록」만 이름을 고정했다.
@@ -56,13 +56,6 @@ python3 examples/sample-site/system/build.py
 ### 쪽 틀
 
 모든 쪽이 `assets/app.js` 한 곳의 쪽 틀을 쓴다. 새 쪽은 아래 뼈대를 그대로 두고 `SystemApp.boot`의 render 안에서 본문만 그린다. 스크립트 순서는 `data.js` → `app.js` → `bundle.js`다. `app.js`가 틀을 `bundle.js`보다 먼저 그려, Armatura가 처음 훑을 때 완성된 마크업을 본다.
-
-**겉 틀 뼈대(정적 HTML).** `build.py`가 쪽 HTML마다 위 막대 · 왼쪽 탐색 · 쪽 머리 뼈대 · 목차 칸 뼈대를 정적 마크업으로 다시 쓴다(`shell.py`, 「본문으로 건너뛰기」부터 쪽 틀의 닫는 태그까지. 표시 `data-shell-static`). 그래서 스크립트가 그리기 전(첫 그리기, 자바스크립트를 끈 화면)에도 겉 틀이 그린 뒤와 같은 자리에 선다. `app.js`는 같은 자리의 정적 요소를 진짜 틀로 바꾼다. 전에는 쪽 HTML에 본문 뼈대만 있어, 1440px에서 뼈대가 x=120 폭 1200으로 그려졌다가 위 막대·왼쪽 탐색이 끼면서 x=272 폭 848로 옮겨 갔다. 첫 그리기 → 그린 뒤 레이아웃 이동(CLS)이 65개 쪽·폭에서 가장 큰 값 0.434, 0.1 초과 63개였고 이제 74개 쪽·폭에서 가장 큰 값 0.194, 0.1 초과 11개다(남은 이동은 쪽 머리 설명 줄 수 — 뼈대는 두 줄이고 실제 설명은 쪽마다 1~8줄이다).
-
-- 상세 쪽(`component.html`)은 파일 하나가 모든 컴포넌트·템플릿을 보이므로 컴포넌트 구역과 템플릿 구역 탐색을 둘 다 넣고, 쪽 안 짧은 스크립트가 주소의 `?name=`으로 하나를 고르고 지금 항목의 묶음을 연다. 자바스크립트를 끈 화면은 컴포넌트 구역이다.
-- 샘플 쪽(`samples.html`)도 파일 하나가 목록과 사이트 설명(`?site=<폴더>`)을 보인다. `#view` 뒤의 쪽 안 짧은 스크립트가 `?site=`를 읽어 왼쪽 탐색의 지금 항목을 그 사이트 줄로 옮기고, 쪽 머리 뼈대에 제목 위 경로 줄 · 단추 자리 · 메타 줄을 더하고, 본문 뼈대를 첫 화면 그림 자리(16:10)로 바꾼다. 없는 폴더 이름이면 목록 뼈대 그대로다(그린 뒤도 경고 + 목록). 전에는 1440px에서 지금 항목이 「전체 목록」으로 서 있다가 사이트 줄로 옮겨 가고 쪽 제목이 28px 내려갔다.
-- 목차가 셋 미만이라 옆 칸을 숨기는 읽는 쪽은 `shell.py`의 `NO_TOC`에 적는다(지금 `foundations-shadow.html`). 적지 않으면 목차 칸 뼈대가 섰다가 사라져 본문 칸이 넓어진다.
-- `app.js`의 위 막대·탐색 마크업(`renderShell` · `tree`)을 바꾸면 `shell.py`도 같이 바꾼다. `node tools/capture/test-docs-shell.mjs`가 모든 쪽(상세 `?name=` 셋, 샘플 설명 `?site=` 셋 포함) × 1440·390과 여섯 쪽 × 2560·1200·1023에서 그리기 전(외부 스크립트를 막은 첫 그리기)과 그린 뒤의 위 막대 · 상표 · 왼쪽 탐색 · 첫 탐색 항목 · 지금 탐색 항목 · 쪽 제목 · 본문 칸(x·폭) · 목차 칸 좌표를 견주어 4px 넘게 다르면 실패한다.
 
 모든 쪽의 `<head>`에는 `<title>` 바로 뒤에 파비콘 세 줄을 둔다. PNG 대체를 먼저, SVG를 뒤에 두어야 SVG를 읽는 브라우저가 SVG를 고른다.
 
@@ -75,13 +68,8 @@ python3 examples/sample-site/system/build.py
 ```html
 <body class="ui-root" data-page="<NAV 의 key>">
 <a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
-<!-- 이 사이 겉 틀 뼈대(위 막대 · 왼쪽 탐색 · 쪽 머리 · 목차 칸)는 build.py 가 다시 쓴다 -->
 <div class="ui-page-shell ui-page-shell--fold-lg" data-shell="frame">
-  <main id="main" class="ui-page" data-frame="read" data-width="fill" tabindex="-1">
-    <div id="view" class="ui-page__body">
-      …본문 덩어리 뼈대(ui-skeleton--block)…
-    </div>
-  </main>
+  <main id="main" class="ui-page" data-frame="read" data-width="fill" tabindex="-1"><div id="view" class="ui-page__body">…불러오는 중 뼈대…</div></main>
 </div>
 <script src="assets/data.js"></script>
 <script src="assets/app.js"></script>
@@ -94,7 +82,7 @@ python3 examples/sample-site/system/build.py
 | 위 막대 | `app.js`가 틀(`data-shell="frame"`) 앞에 끼우는 `TopNav --full --center`. 왼쪽 끝 상표(개요로): Armatura 상징 24px(`docs/brand/mark.svg`와 같은 인라인 SVG. ㄱ은 `currentColor`라 어두운 테마에서 밝아지고 본문 면은 체리 #E64885 고정) + 8 + 「Armatura」. 링크 이름은 글자 「Armatura」 하나이고 상징은 `aria-hidden`이다. 390px에서도 상표는 줄거나 꺾이지 않는다(`.app-brand`), 화면 한가운데 구역 링크 여섯(문서·컴포넌트·템플릿·테마·놀이터·샘플. 세 칸 `1fr auto 1fr`이라 양옆 폭이 달라도 가운데 축이 화면 가운데다. 지금 구역은 `aria-current`(구역 첫 쪽이면 `page`, 아니면 `true`)와 600 굵기·밑줄), 오른쪽 끝 검색 아이콘 단추(⌘K 팔레트를 연다, 이름·말풍선 「검색 ⌘K」), 테마 아이콘 단추(밝을 때 달, 어두울 때 해. 처음은 시스템 설정을 따르고 누르면 반대 테마를 `localStorage`의 `armatura-docs-theme`에 기억한다), 진한 알약 「시작하기」(`ui-btn--primary ui-btn--pill`, `getting-started.html`). 상표와 막대 오른쪽 끝은 쪽 여백(`page-gutter`)에 선다. 1023px 이하에서는 구역 링크가 접히고 메뉴 단추가 상표 앞에 나온다. 이 경계는 막대 상자가 아니라 창 폭이라, 스크롤 막대가 폭을 차지하는 브라우저에서도 왼쪽 탐색과 같은 폭에서 접힌다. 600px 미만에서는 「시작하기」가 숨고(서랍의 문서 구역에 있다) 양 끝 아이콘이 쪽 여백선(16)에 닿는다. 손가락 화면에서 아이콘 단추는 44px다 | TopNav, Button, Tooltip, Kbd |
 | 왼쪽 탐색 | 지금 구역의 묶음만 그린 위 표의 나무(`ui-page-shell__nav`). 문서 구역은 시작하기·기초·안내 넷, 컴포넌트 구역은 전체 목록과 분류 묶음(묶음이 하나뿐인 구역은 묶음 제목이 위 막대 구역 이름을 되풀이하므로 두지 않는다), 템플릿 구역은 전체 목록과 분류 묶음이다. 항목이 하나뿐인 구역(테마·놀이터)은 왼쪽 탐색을 두지 않고 쪽 틀이 화면 폭을 다 받는다. 컴포넌트 묶음 위에 이름 거르기 칸(TextField `ui-input--sm`)이 있다. 글자를 치면 이름에 그 글자가 든 컴포넌트만 남기고 남은 분류를 펼치며 건수를 남은 수로 바꾼다. ↓는 첫 결과로, 결과 안 ↑·↓는 앞뒤로, 첫 결과에서 ↑는 칸으로, Enter는 첫 결과를 열고, Esc는 지워 처음 펼침으로 돌아간다. 한글 입력기가 조합 중인 키(조합을 끝내는 Enter)는 받지 않는다. 결과가 없으면 「「<글자>」에 맞는 컴포넌트가 없다.」. 컴포넌트는 분류마다 접히는 묶음(건수 표시)이고, 지금 쪽이 든 묶음만 펼쳐져 있다. 위 막대 아래에 붙어 따라오고 길면 탐색 안에서 스크롤한다. 지금 항목이 보이게 탐색만 처음 한 번 스크롤한다. 1023px 이하에서는 숨고 서랍이 같은 나무를 보인다 | SidebarNav, TextField, Page(`ui-page-shell`) |
 | 서랍 | 1023px 이하에서 위 막대의 메뉴 단추로 여는 왼쪽 서랍. 맨 위 「구역」 묶음에 구역 링크 여섯(지금 구역은 흰 알약), 그 아래 왼쪽 탐색과 같은 지금 구역 나무. 거르기 칸에 들어가거나 글자를 치면 서랍 본문을 굴려 칸을 서랍 머리 바로 아래에 둔다(칸 아래 내용이 짧으면 목록 끝 빈 자리를 늘려 굴릴 거리를 만든다. 결과가 칸 아래에 바로 보이고 가상 키보드에 가리지 않는다). Esc는 처음에 글자를 지우고, 칸이 비었으면 서랍을 닫는다. 연 채 창을 1024px 이상으로 넓히면 서랍이 닫힌다 | Drawer, SidebarNav |
-| 이 쪽 목차 | 본문의 `h2[id]`로 만든다(쪽의 `body`에 `data-toc-levels="3"`이면 `h3[id]`까지). 쪽 안쪽 폭이 968px 이상(왼쪽 탐색이 있는 화면 1272px 이상)이면 본문 오른쪽 칸에 붙어 따라오며 지금 절을 표시한다(DOM에서는 본문 뒤라 키보드·화면 낭독기가 h1을 먼저 만난다). 본문 칸은 이때 680px 이상이고, 2560px에서 1200px까지 넓어진다(`Page` 「채우는 읽는 쪽」). 문단·목록·쪽 머리 설명도 본문 칸 끝까지 간다(`Page` 「글 폭」). 그보다 좁거나 예시 틀을 「넓게」 보는 동안은 쪽 머리(h1과 설명) 바로 뒤의 접힌 단추 한 줄이다. 「넓게」는 그 예시만 목차 자리까지 펴고 다른 예시 폭은 그대로 두며, 목차가 이미 접힌 폭(1024~1271px)에서는 칸이 없다. 본문 요소(미리보기·표·예시 틀)는 목차 칸에 들어가지 않는다 — 캡처 관문 「옆 칸 겹침」. 부품·템플릿 상세의 개요 미리보기는 기본 폭(본문 칸)으로 연다. 다른 자리에 두려면 render가 `<div data-toc-slot></div>`를 둔다. 절이 셋 미만이면 숨긴다 | TableOfContents |
+| 이 쪽 목차 | 본문의 `h2[id]`로 만든다(쪽의 `body`에 `data-toc-levels="3"`이면 `h3[id]`까지). 쪽 안쪽 폭이 968px 이상(왼쪽 탐색이 있는 화면 1272px 이상)이면 본문 오른쪽 칸에 붙어 따라오며 지금 절을 표시한다(DOM에서는 본문 뒤라 키보드·화면 낭독기가 h1을 먼저 만난다). 본문 칸은 이때 680px 이상이고, 2560px에서 1200px까지 넓어진다(`Page` 「채우는 읽는 쪽」). 그보다 좁거나 예시 틀을 「넓게」 보는 동안은 쪽 머리(h1과 설명) 바로 뒤의 접힌 단추 한 줄이다. 「넓게」는 그 예시만 목차 자리까지 펴고 다른 예시 폭은 그대로 두며, 목차가 이미 접힌 폭(1024~1271px)에서는 칸이 없다. 본문 요소(미리보기·표·예시 틀)는 목차 칸에 들어가지 않는다 — 캡처 관문 「옆 칸 겹침」. 부품·템플릿 상세의 개요 미리보기는 기본 폭(본문 칸)으로 연다. 다른 자리에 두려면 render가 `<div data-toc-slot></div>`를 둔다. 절이 셋 미만이면 숨긴다 | TableOfContents |
 | 쪽 끝 이전·다음 | 왼쪽 탐색과 같은 차례로 앞뒤 쪽. 위에 「이전 · 묶음」을 적고(이름 없는 묶음은 「이전」만), 컴포넌트는 「컴포넌트 · 탐색」처럼 분류까지 적는다. 지금 쪽이 데이터에 없으면(없는 컴포넌트) 이전·다음을 그리지 않는다. 600px 미만에서는 위아래로 쌓인다 | Card(interactive, compact), Icon |
 | 검색(⌘K) | 빈 검색어면 쪽 목록, 글자를 치면 쪽·컴포넌트·토큰·클래스에서 찾는다(이름이 같거나 검색어로 시작하는 것이 앞, 묶음마다 20~30개). 고르면 그 쪽·행으로 간다. 결과가 없으면 `copy.md` 「빈 상태」의 검색 줄(「「<검색어>」와 맞는 결과가 없습니다」·「검색어를 바꿔 보세요.」)과 「검색어 지우기」·「컴포넌트 목록」 | CommandPalette, Kbd, Button |
 
@@ -137,8 +125,8 @@ python3 examples/sample-site/system/build.py
 
 `build.py`와 `usage.py`(표준 라이브러리만)가 만든다.
 
-- 안내 쪽(`guides.py`): `USING.md`·`patterns.md`·`copy.md`·`CHANGELOG.md`·`CONTRIBUTING.md`를 블록 목록(제목·문단·목록·표·코드·인용)으로 바꿔 `data.js`의 `guides`에 둔다. 화면은 `assets/doc.js`가 Prose·CodeBlock·Table(쌓기)·DoDont로 그린다. 기초 쪽 글은 README 「시각 원칙」의 절과 「접근성」「아이콘」이다. 쪽 끝에 절째 붙이지 않는다. `guides.py`의 `FOUNDATION_FLOW`가 README 절을 낱개(문단·표·목록 항목)로 쪼개, 낱개마다 쪽 머리 설명(`lead`), 어느 절의 시각화 앞(`s-id^`)·뒤(`s-id`), 또는 뺌(`None`, 쪽의 토큰 표·견본이 같은 값을 보일 때)을 정한다. README에 낱개가 늘거나 첫 글자가 바뀌어 짝이 맞지 않으면 빌드가 멈춘다. README 글만으로 된 절(글자 「좁은 화면의 글자」, 레이아웃 「줄 맞추기」 …)의 제목도 여기서 정한다. 쪽 머리 메타 줄에 「README.md 원문」 링크와 옮긴 절 이름이 있다. 옛 주소 `#<접두>-rule-<번호>`(쪽 끝 README 절)는 그 글이 처음 놓인 절로 바뀐다(`moved`). 글 대부분이 다른 절에 놓이면 `FOUNDATION_FLOW`의 `moved`에 직접 적는다(`#a-rule-1` → `#s-feedback`). 아이콘은 `vendor/phosphor/`의 파일과 `build_dist.py`의 부품별 아이콘 색인이다.
-- 원칙: 저장소 `README.md`의 `## 내용 원칙`·`## 조립 원칙`·`## 사람이 짠 화면처럼` 절. 한 줄 전체가 `**굵게**`인 줄을 묶음 제목으로, `- `로 시작하는 줄을 규칙으로 읽는다.
+- 안내 쪽(`guides.py`): `USING.md`·`patterns.md`·`copy.md`·`CHANGELOG.md`·`docs/maintaining.md`를 블록 목록(제목·문단·목록·표·코드·인용)으로 바꿔 `data.js`의 `guides`에 둔다. 화면은 `assets/doc.js`가 Prose·CodeBlock·Table(쌓기)·DoDont로 그린다. 글 속 파일 이름은 그 글을 보이는 쪽으로 잇고, 사이트에 쪽이 없는 `docs/*.md`(`docs/decisions.md`·`docs/platform.md` …)는 저장소의 원본 파일로 잇는다(`doc.js`의 `docHref`). 기초 쪽 글은 쪽마다 파일 하나인 `docs/foundations/<쪽>.md`의 절이다. 쪽 끝에 절째 붙이지 않는다. `guides.py`의 `FOUNDATION_FLOW`가 그 파일의 절을 낱개(문단·표·목록 항목)로 쪼개, 낱개마다 쪽 머리 설명(`lead`), 어느 절의 시각화 앞(`s-id^`)·뒤(`s-id`), 또는 뺌(`None`, 쪽의 토큰 표·견본이 같은 값을 보일 때)을 정한다. 원천에 낱개가 늘거나 첫 글자가 바뀌어 짝이 맞지 않으면 빌드가 멈춘다. 원천 글만으로 된 절(글자 「좁은 화면의 글자」, 레이아웃 「줄 맞추기」 …)의 제목도 여기서 정한다. 쪽 머리 메타 줄에 「<파일> 원문」 링크와 옮긴 절 이름이 있다. 옛 주소 `#<접두>-rule-<번호>`(쪽 끝 README 절)는 그 글이 처음 놓인 절로 바뀐다(`moved`). 글 대부분이 다른 절에 놓이면 `FOUNDATION_FLOW`의 `moved`에 직접 적는다(`#a-rule-1` → `#s-feedback`). 아이콘은 `vendor/phosphor/`의 파일과 `build_dist.py`의 부품별 아이콘 색인이다.
+- 원칙: `docs/principles.md`의 `## 내용 원칙`·`## 조립 원칙`·`## 사람이 짠 화면처럼` 절. 한 줄 전체가 `**굵게**`인 줄을 묶음 제목으로, `- `로 시작하는 줄을 규칙으로 읽는다.
 - 색: `tokens.json`의 `color.tokens`. 별칭은 `scripts/tokens_lib.py`의 `resolve`로 끝까지 따라간다. 대비는 `scripts/check_contrast.py`의 `pairs()`가 정한 쌍을 같은 계산식으로 잰다. 표에는 가장 낮은 값을 보인다. 바탕 토큰에는 그 위 `text*` 글자의 값을 보이고, 검사 쌍에 없는 토큰은 「검사 안 함」이다.
 - 컴포넌트: `components/<이름>/preview.html` 첫 줄의 `group`·`height`, 같은 폴더 `README.md` 첫 문단. 분류 이름과 순서는 `scripts/build_catalog.py`를 쓴다.
 - 컴포넌트 상세의 표준 절: `component_doc.py`가 `assets/component-docs.js`(`window.SystemComponentDocs`, 약 1MB)로 따로 쓴다. `component.html`만 이 파일을 읽는다.
