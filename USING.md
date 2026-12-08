@@ -48,7 +48,8 @@ python3 scripts/build_dist.py --pick AppShell,DataTable,Dialog,FormLayout -o /tm
 **공개 주소에서 받기:** 원본을 복제하지 않고 전부를 쓸 때는 판을 하나 골라 그 판의 합본 두 파일을 받는다. npm 꾸러미는 내지 않는다. 판은 `v0.1.<N>`이고, PR이 병합될 때마다 N이 하나씩 오른다. 판 목록과 판마다 바뀐 내용은 <https://github.com/yjun1806/armatura/releases>에 있다. 아래 명령은 가장 새 판을 `TAG`에 담고, 그 판의 릴리스 파일 두 개를 받는다. 다른 판에 고정하려면 `TAG=` 뒤에 그 판(`v0.1.12` 꼴)을 직접 넣는다.
 
 ```bash
-TAG=$(git ls-remote --tags --sort=-version:refname https://github.com/yjun1806/armatura.git 'v*' | head -1 | sed 's#.*refs/tags/##')
+TAG=$(git ls-remote --tags --refs --sort=-version:refname https://github.com/yjun1806/armatura.git 'v[0-9]*' | head -1 | sed 's#.*refs/tags/##')
+: "${TAG:?판 태그가 아직 없다}"
 mkdir -p vendor/armatura && cd vendor/armatura
 curl -fsSLO "https://github.com/yjun1806/armatura/releases/download/$TAG/armatura.css"
 curl -fsSLO "https://github.com/yjun1806/armatura/releases/download/$TAG/armatura.js"
@@ -91,7 +92,7 @@ https://yjun1806.github.io/armatura/themes/<id>.css
 
 공통 규칙:
 - 바깥 요소(대개 `body`)에 `class="ui-root"`, 제품 CSS 맨 앞에 `@layer armatura, product;`. 제품 스타일은 `@layer product { … }` 안에 쓴다.
-- 부품 CSS와 `tokens.css`를 같은 때 원본에서 함께 복사한다. 부품 CSS는 같은 원본의 `tokens.css`가 선언하는 역할 토큰(`--gap-block`·`--row-h` 등)을 읽고 폴백 값을 적지 않는다. 한쪽만 새로 가져오면 없는 변수를 읽은 간격이 0이 된다. `armatura.css`는 둘을 이미 한 파일에 담았다. 가져간 시점은 `CHANGELOG.md` 맨 위 날짜로 적는다.
+- 부품 CSS와 `tokens.css`를 같은 때 원본에서 함께 복사한다. 부품 CSS는 같은 원본의 `tokens.css`가 선언하는 역할 토큰(`--gap-block`·`--row-h` 등)을 읽고 폴백 값을 적지 않는다. 한쪽만 새로 가져오면 없는 변수를 읽은 간격이 0이 된다. `armatura.css`는 둘을 이미 한 파일에 담았다. 가져간 시점은 판(`v0.1.<N>`)과 `CHANGELOG.md` 맨 위 절의 날짜로 적는다.
 - 복사해 온 `armatura.css`·`armatura.js`는 고치지 않는다. 바꿀 것은 제품 층에서 덮어쓴다. 파일 첫 줄에 원본 커밋을 적어 둔다(`/* Armatura @<git sha> */`).
 - 견본 테마(`themes/<id>.css`)는 `armatura.css` 뒤에 불러온다. 합본의 토큰이 층 밖 맨 위에 있어 앞에 둔 테마는 진다. `tokens.css`·`bundle.css`를 따로 쓰면 그 사이에 둔다(`themes/README.md` 「쓰는 법」).
 - 제품에만 있는 컴포넌트는 `ui-` 대신 제품 접두(`app-`)를 쓰고, 값은 Armatura 토큰(`var(--surface)` 등)에서만 가져온다. 새 색·px를 만들지 않는다.
