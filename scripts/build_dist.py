@@ -253,6 +253,19 @@ def icon_part(name):
     return ICON_DATA.replace("NAME", json.dumps(name)).replace("DATA", json.dumps(data, ensure_ascii=False, separators=(",", ":")))
 
 
+def parts_txt(data, icons):
+    """install.sh 가 jq·Python 없이 읽는 parts.json 요약. 한 줄에 한 항목, 칸은 탭, 칸 안의 목록은 빈칸으로 가른다.
+    빈 목록은 「-」다(sh 의 read 가 탭 둘을 하나로 줄이지 않게)"""
+    j = lambda xs: " ".join(xs) or "-"
+    rows = ["# scripts/build_dist.py 가 parts.json 에서 만든다. install.sh 가 읽는다. 손으로 고치지 않는다",
+            f"always\t{j(data['always']['css'])}\t{j(data['always']['js'])}",
+            f"order\t{j(data['order']['css'])}\t{j(data['order']['js'])}",
+            f"iconRuntime\t{data['iconRuntime']}",
+            f"icons\t{j(icons)}"]
+    rows += [f"c\t{n}\t{j(c['css'])}\t{j(c['js'])}\t{j(c['icons'])}" for n, c in sorted(data["components"].items())]
+    return "\n".join(rows) + "\n"
+
+
 def build_parts(out, man, full_css, full_js):
     """압축판 두 파일과 dist/parts/ 를 쓰고 parts.json 을 돌려준다. 크기 표에 쓸 원본·압축판 크기도 함께"""
     css_files = sorted(p.name for p in (SRC / "css").glob("*.css"))
@@ -293,6 +306,7 @@ def build_parts(out, man, full_css, full_js):
         "components": man,
     }
     (out / "parts.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
+    (out / "parts.txt").write_text(parts_txt(data, icons))
     table = {k: {"raw": done[k]["raw"], "gzip": done[k]["gzip"], "br": done[k]["br"]} for k in ("raw.css", "raw.js", "full.css", "full.js")}
     return data, table
 

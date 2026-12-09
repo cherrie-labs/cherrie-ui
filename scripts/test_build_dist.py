@@ -140,7 +140,7 @@ class OutTest(unittest.TestCase):
         before = dist_fingerprint()
         with tempfile.TemporaryDirectory() as d:
             run("-o", d)
-            self.assertEqual({p.name for p in Path(d).iterdir()}, {"armatura.css", "armatura.js", "armatura.min.css", "armatura.min.js", "components.json", "parts.json", "parts", "AGENTS.armatura.md"})
+            self.assertEqual({p.name for p in Path(d).iterdir()}, {"armatura.css", "armatura.js", "armatura.min.css", "armatura.min.js", "components.json", "parts.json", "parts.txt", "parts", "AGENTS.armatura.md"})
         self.assertEqual(before, dist_fingerprint(), "저장소 dist/ 가 바뀌었다")
 
 

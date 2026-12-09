@@ -68,7 +68,7 @@
   const NATIVE = ["", "한", "두", "세", "네", "다섯", "여섯", "일곱", "여덟", "아홉", "열", "열한", "열두", "열세", "열네", "열다섯", "열여섯", "열일곱", "열여덟", "열아홉", "스무"];
   function countWord(n) { return NATIVE[n] || String(n); }
 
-  /* 묶음 주소 코드(부품 상세 「이 부품만 불러오기」, 시작하기 「쓰는 부품만 불러오기」).
+  /* 설치 명령과 묶음 주소 코드(부품 상세 「이 부품만 불러오기」, 시작하기 「쓰는 부품만 불러오기」).
      위 한 줄에 받는 크기(파일마다 잰 brotli 합, 추정), 그 아래 <link>·<script> 줄을 CodeBlock(복사 단추) 하나에 두고,
      맨 아래 한 줄에 든 아이콘과 빠진 아이콘을 더하는 길을 적는다(부품의 아이콘은 미리보기에 나온 것뿐이라 다른 아이콘은 빈 <i> 로 남는다).
      자료는 assets/parts-data.js(window.SystemParts)다. 모든 쪽이 받는 data.js 에 넣지 않으려고 이 두 쪽만 parts-data.js·parts-url.js 를 부른다.
@@ -83,12 +83,18 @@
     const full = D.size[D.full.css] + D.size[D.full.js], got = pinned.br.css + pinned.br.js;
     const pct = Math.max(1, Math.round(got / full * 100));
     /* 결정에 쓰는 숫자(받는 크기)를 코드 위에 둔다. 판이 없는 사본은 코드가 전체 압축판 주소라 그 사실을 같은 줄에 적는다 */
-    const size = `받는 크기 ${kb(got)}(CSS ${kb(pinned.br.css)} · JS ${kb(pinned.br.js)}, brotli 추정). 전체 압축판 ${kb(full)}의 ${pct}%다.` +
+    const size = `주소로 받는 크기는 ${kb(got)}(CSS ${kb(pinned.br.css)} · JS ${kb(pinned.br.js)}, brotli 추정). 전체 압축판 ${kb(full)}의 ${pct}%다.` +
       (u.pinned ? "" : " 판이 없는 사본이라 아래 주소는 전체 압축판이다. 공개 사이트에서는 판을 고정한 묶음 주소가 나온다.");
     const inIcons = P.resolve(names, D, icons).js.filter(p => p.startsWith("icons/")).map(p => p.slice(6, -7));
     const iconLine = (inIcons.length ? `든 아이콘 ${inIcons.length}개: ${inIcons.map(n => `\`${n}\``).join(" · ")}. ` : "든 아이콘이 없다. ") +
       "여기 없는 아이콘(`data-icon`)을 쓰면 그 아이콘은 그려지지 않고 콘솔에 「Armatura: 없는 아이콘」 경고만 남는다.";
-    return `<div class="ui-stack ui-stack--item" data-parts-code><p class="ui-text ui-text--sm" data-parts-size>${esc(size)}</p>` +
+    /* 설치 명령(install.sh)이 첫 길이다. 제품 폴더에 고른 부품만 담은 두 파일을 넣는다. 주소는 파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에 쓴다 */
+    const install = `curl -fsSL ${D.pages}install.sh | sh -s -- add ${names.length ? names.join(" ") : "<부품 이름…>"}` +
+      (icons.length ? ` --icons ${icons.join(",")}` : "");
+    return `<div class="ui-stack ui-stack--item" data-parts-code>` +
+      `<p class="ui-text ui-text--sm">제품 폴더에 파일로 넣는다. 고른 부품만 담은 ${code("armatura/armatura.css")}·${code("armatura.js")}가 생기고, 부품을 더하거나 판을 올릴 때 같은 명령(${code("add")}·${code("update")})을 다시 쓴다.</p>` +
+      `<figure class="ui-code-block ui-code-block--wrap" data-ui="code-block" data-lang="bash" data-parts-install><pre><code>${esc(install)}</code></pre></figure>` +
+      `<p class="ui-text ui-text--sm" data-parts-size>파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 주소로 부른다. ${esc(size)}</p>` +
       `<figure class="ui-code-block ui-code-block--wrap" data-ui="code-block" data-lang="html" data-max-height="200"><pre><code>${esc(P.html(u).join("\n"))}</code></pre></figure>` +
       `<p class="ui-text ui-text--sm ui-text--muted" data-parts-icons>${inline(iconLine)}${iconHelp ? ` ${iconHelp}` : ""}</p></div>`;
   }

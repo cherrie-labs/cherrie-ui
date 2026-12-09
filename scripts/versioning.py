@@ -25,6 +25,8 @@ RELEASES = f"https://github.com/{REPO}/releases"
 DEV_JS = '"__ARMATURA_VERSION__"'
 # 문서 사이트 쪽 HTML 의 정적 위 막대(shell.py)에서 판 표기가 설 자리
 DEV_HTML = "<!-- armatura-version -->"
+# install.sh 의 기본 판 줄. Pages 사본에서 이 판으로 바뀌어, 판 없이 받으면 배포한 판을 받는다
+DEV_INSTALL = 'DEFAULT_TAG=""'
 # llms.txt 와 짝 문서 index.md 의 판 줄(agents.py 가 쓴다)
 DEV_LINE = (f"판: 개발 사본이라 판 번호가 없다. 공개 사이트는 배포할 때 이 줄에 판 번호를 찍는다. "
             f"판 목록과 바뀐 내용은 <{RELEASES}>.")
@@ -135,6 +137,7 @@ def stamp(site: Path, tag: str, sha: str) -> dict:
     done = {"dist": stamp_dist(site, tag, sha)}
     system = site / "examples/sample-site/system"
     done["app.js"] = _replace(system / "assets/app.js", DEV_JS, f'"{tag}"')
+    done["install.sh"] = _replace(site / "install.sh", DEV_INSTALL, f'DEFAULT_TAG="{tag}"')
     html = 0
     for f in sorted(system.glob("*.html")):
         if DEV_HTML in f.read_text(encoding="utf-8"):

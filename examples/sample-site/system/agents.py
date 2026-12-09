@@ -105,6 +105,12 @@ LOAD_NOTE = [
     f"내려받으려면 `curl -fsSLO {RELEASES}/download/v{MINOR}.<N>/armatura.min.css`(스크립트는 `armatura.min.js`, 주석이 있는 원본은 `.min`을 뺀 이름)로 그 판의 릴리스 파일을 받는다. "
     f"릴리스 파일은 첫 줄에 판 머리(`/* Armatura @v{MINOR}.<N> …`)가 찍혀 있다.",
 ]
+# 설치 명령(저장소 루트 install.sh, Pages 에서 받는다). 받은 판·부품은 armatura/armatura.json 에 남는다
+INSTALL = "curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s --"
+INSTALL_NOTE = ("설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, "
+                "받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. "
+                "두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. "
+                "화면은 `<link rel=\"stylesheet\" href=\"armatura/armatura.css\">`와 `<script src=\"armatura/armatura.js\" defer></script>`로 부른다(경로는 제품에 맞춘다).")
 # 부품 여럿을 한 묶음으로 합치는 규칙. scripts/parts.py 머리 설명 1~4를 에이전트가 손으로 따라 할 수 있게 줄인 글이다
 PARTS_MERGE = ("부품을 여럿 쓰면 부품마다 줄을 따로 넣지 않고 한 묶음으로 합친다. 각 부품 짝 문서의 묶음 주소에서 쉼표로 가른 `gh/…` 항목을 모아 같은 항목은 한 번만 두고, "
                "CSS 는 `tokens.min.css`를 맨 앞에 두고 나머지 `css/…`를 파일 이름 차례로, "
@@ -113,7 +119,7 @@ PARTS_MERGE = ("부품을 여럿 쓰면 부품마다 줄을 따로 넣지 않고
                "CSS 와 JS 를 한 주소에 섞지 않는다(jsDelivr 가 400 을 돌려준다).")
 # 묶음에 드는 아이콘의 한계와 더하는 길. 부품의 아이콘은 그 부품 미리보기에 나온 것뿐이다
 PARTS_ICONS = ("묶음에 드는 아이콘은 부품 미리보기에 나온 것뿐이다. 제품 마크업이 다른 아이콘(`data-icon=\"<이름>\"`)을 쓰면 "
-               "JS 묶음 주소의 `js/01-icons.min.js` 항목 바로 앞에 `gh/…/dist/parts/icons/<이름>.min.js` 항목을 같은 판으로 더한다(아이콘끼리는 이름 차례). "
+               "설치 명령에는 `--icons <이름,…>`을 붙이고, 묶음 주소에는 JS 묶음 주소의 `js/01-icons.min.js` 항목 바로 앞에 `gh/…/dist/parts/icons/<이름>.min.js` 항목을 같은 판으로 더한다(아이콘끼리는 이름 차례). "
                "더하지 않으면 그 아이콘은 빈 `<i>`로 남고 콘솔에 경고(`Armatura: 없는 아이콘 <이름>`)만 찍힌다. "
                "저장소에서는 `python3 scripts/parts.py <부품,…> --icons <이름,…> --tag v<판>`이 아이콘까지 넣은 주소를 만들고, "
                "문서 사이트 시작하기 「쓰는 부품만 불러오기」의 「더 쓸 아이콘」 칸도 같다.")
@@ -362,7 +368,9 @@ class Common:
         full = PARTS_DATA["size"]
         whole = f"전체 압축판은 CSS {kb(full[PARTS_DATA['full']['css']])} · JS {kb(full[PARTS_DATA['full']['js']])}"
         if not (name and name in PARTS_DATA["components"]):
-            return [f"쓰는 부품만 묶음 주소로 받는다. 부품 짝 문서마다 「불러올 파일」 첫 코드에 그 부품만 담은 `<link>`·`<script>` 두 줄이 있다. {PARTS_MERGE} "
+            return [f"쓰는 부품만 받는다. 제품 저장소에서는 설치 명령으로 제품 폴더에 넣는다.", "",
+                    "```bash", f"{INSTALL} add <부품 이름…>", "```", "", INSTALL_NOTE, "",
+                    f"파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 부품 짝 문서마다 「불러올 파일」에 그 부품만 담은 `<link>`·`<script>` 두 줄이 있다. {PARTS_MERGE} "
                     f"문서 사이트 {self.index.link_page('getting-started')}의 「쓰는 부품만 불러오기」 칸이 같은 규칙으로 주소를 만든다. "
                     f"부품마다 쓰는 파일 목록은 <{pub('dist/parts.json')}>의 `components`다. {whole}(brotli)이다.", "",
                     PARTS_ICONS, ""]
@@ -370,7 +378,9 @@ class Common:
         r = parts.resolve([name], PARTS_DATA)
         what = "템플릿" if template else "부품"
         icons = sum(1 for p in r["js"] if p.startswith("icons/"))
-        return [f"쓰는 부품만 묶음 주소로 받는다. 아래 두 줄은 이 {what}이 쓰는 CSS 파일 {len(r['css'])}개(토큰 포함)와 스크립트 {len(r['js']) - icons}개 · 아이콘 {icons}개를 "
+        return [f"쓰는 부품만 받는다. 제품 저장소에서는 설치 명령으로 제품 폴더에 넣는다.", "",
+                "```bash", f"{INSTALL} add {name}", "```", "", INSTALL_NOTE, "",
+                f"파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 {what}이 쓰는 CSS 파일 {len(r['css'])}개(토큰 포함)와 스크립트 {len(r['js']) - icons}개 · 아이콘 {icons}개를 "
                 f"jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 {kb(u['br']['css'])} · JS 약 {kb(u['br']['js'])}다({whole}). "
                 f"`<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <{RELEASES}>에 있다.", "",
                 "```html", *parts.html(u), "```", "",
@@ -787,9 +797,10 @@ def start_order(common):
     ix = common.index
     return ["## 시작 순서", "",
             f"1. 받은 쪽의 짝 문서를 연다(「문서 사이트 주소 → 짝 문서」 표). 링크를 받지 않았으면 {ix.link_page('templates')}에서 가장 가까운 화면 견본을 고른다.",
-            f"2. 짝 문서 「불러올 파일」의 묶음 주소로 쓰는 부품만 받고 글꼴 두 줄을 넣는다. 부품이 여럿이면 「불러올 파일」의 합치기 규칙대로 한 묶음으로 합친다. "
+            f"2. 쓰는 부품만 받고 글꼴 두 줄을 넣는다. 제품 저장소에서는 설치 명령 `{INSTALL} add <부품 이름…>`으로 제품 폴더 `armatura/`에 두 파일을 넣는다(짝 문서 「불러올 파일」 첫 코드). "
+            "파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 「불러올 파일」의 묶음 주소를 쓰고, 부품이 여럿이면 합치기 규칙대로 한 묶음으로 합친다. "
             "전체 파일(`armatura.min.css`·`armatura.min.js`)은 시험하거나 여러 부품을 넓게 쓸 때 부른다.",
-            f"3. 규칙 요약 <{pub('dist/AGENTS.armatura.md')}>를 읽는다. 제품 저장소에서 일하면 이 파일을 제품 루트에 복사하고, 제품 `AGENTS.md`(없으면 `CLAUDE.md`)가 가리키게 한다.",
+            f"3. 규칙 요약 <{pub('dist/AGENTS.armatura.md')}>를 읽는다. 설치 명령은 이 파일을 `armatura/AGENTS.armatura.md`에 함께 넣는다. 제품 `AGENTS.md`(없으면 `CLAUDE.md`)가 그 파일을 가리키게 한다.",
             f"4. 짝 문서의 마크업을 옮긴다. 쓰는 부품마다 그 부품 짝 문서의 「하지 말 것」을 지킨다. 원칙은 {ix.link_page('principles')}, 문구는 {ix.link_page('content')}.",
             "5. 짝 문서의 「끝나면 확인할 것」을 돈다.", ""]
 
