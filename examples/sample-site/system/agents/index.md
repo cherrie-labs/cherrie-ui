@@ -35,7 +35,7 @@
 
 `…/system/`은 `https://yjun1806.github.io/armatura/examples/sample-site/system/`이다. `file://`로 받은 저장소 안 주소도 같은 규칙으로 바꾸고, 그 저장소의 `examples/sample-site/system/agents/` 파일을 연다. `#preview=`는 그 값(템플릿 이름)만 쓰고 뒤의 `&width=`·`&theme=`는 뗀다. 그 밖의 `#…` 절 주소와 `scenario`·`theme`·`example` 같은 다른 쿼리는 떼고 연다.
 
-전체 목록은 <https://yjun1806.github.io/armatura/llms.txt>에 종류별로 있다. 짝 문서는 151개다.
+전체 목록은 <https://yjun1806.github.io/armatura/llms.txt>에 종류별로 있다. 짝 문서는 152개다.
 
 ## 쓰는 법
 

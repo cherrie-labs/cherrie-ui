@@ -4301,6 +4301,24 @@ window.SystemData = {
        "title": "거래 내역"
       }
      ]
+    },
+    {
+     "site": "cloud",
+     "name": "띄움",
+     "pages": [
+      {
+       "file": "index.html",
+       "title": "띄움"
+      },
+      {
+       "file": "pricing.html",
+       "title": "요금제"
+      },
+      {
+       "file": "service.html",
+       "title": "배포"
+      }
+     ]
     }
    ]
   },
@@ -4348,6 +4366,16 @@ window.SystemData = {
       {
        "file": "detail.html",
        "title": "수업 상세"
+      }
+     ]
+    },
+    {
+     "site": "cloud",
+     "name": "띄움",
+     "pages": [
+      {
+       "file": "pricing.html",
+       "title": "요금제"
       }
      ]
     }
@@ -4506,6 +4534,24 @@ window.SystemData = {
        "title": "거래 내역"
       }
      ]
+    },
+    {
+     "site": "cloud",
+     "name": "띄움",
+     "pages": [
+      {
+       "file": "index.html",
+       "title": "띄움"
+      },
+      {
+       "file": "pricing.html",
+       "title": "요금제"
+      },
+      {
+       "file": "service.html",
+       "title": "배포"
+      }
+     ]
     }
    ]
   },
@@ -4646,6 +4692,20 @@ window.SystemData = {
        "title": "예약하기"
       }
      ]
+    },
+    {
+     "site": "cloud",
+     "name": "띄움",
+     "pages": [
+      {
+       "file": "index.html",
+       "title": "띄움"
+      },
+      {
+       "file": "service.html",
+       "title": "배포"
+      }
+     ]
     }
    ]
   },
@@ -4754,6 +4814,24 @@ window.SystemData = {
       {
        "file": "reserve.html",
        "title": "예약하기"
+      }
+     ]
+    },
+    {
+     "site": "cloud",
+     "name": "띄움",
+     "pages": [
+      {
+       "file": "index.html",
+       "title": "띄움"
+      },
+      {
+       "file": "pricing.html",
+       "title": "요금제"
+      },
+      {
+       "file": "service.html",
+       "title": "배포"
       }
      ]
     }
@@ -4888,6 +4966,20 @@ window.SystemData = {
        "title": "거래 내역"
       }
      ]
+    },
+    {
+     "site": "cloud",
+     "name": "띄움",
+     "pages": [
+      {
+       "file": "index.html",
+       "title": "띄움"
+      },
+      {
+       "file": "service.html",
+       "title": "배포"
+      }
+     ]
     }
    ]
   },
@@ -4996,6 +5088,24 @@ window.SystemData = {
        "title": "예약하기"
       }
      ]
+    },
+    {
+     "site": "cloud",
+     "name": "띄움",
+     "pages": [
+      {
+       "file": "index.html",
+       "title": "띄움"
+      },
+      {
+       "file": "pricing.html",
+       "title": "요금제"
+      },
+      {
+       "file": "service.html",
+       "title": "배포"
+      }
+     ]
     }
    ]
   },
@@ -5028,6 +5138,24 @@ window.SystemData = {
       {
        "file": "signup.html",
        "title": "가입"
+      }
+     ]
+    },
+    {
+     "site": "cloud",
+     "name": "띄움",
+     "pages": [
+      {
+       "file": "index.html",
+       "title": "띄움"
+      },
+      {
+       "file": "pricing.html",
+       "title": "요금제"
+      },
+      {
+       "file": "service.html",
+       "title": "배포"
       }
      ]
     }
@@ -5142,6 +5270,16 @@ window.SystemData = {
       {
        "file": "transactions.html",
        "title": "거래 내역"
+      }
+     ]
+    },
+    {
+     "site": "cloud",
+     "name": "띄움",
+     "pages": [
+      {
+       "file": "pricing.html",
+       "title": "요금제"
       }
      ]
     }
@@ -5313,6 +5451,24 @@ window.SystemData = {
        "title": "거래 내역"
       }
      ]
+    },
+    {
+     "site": "cloud",
+     "name": "띄움",
+     "pages": [
+      {
+       "file": "index.html",
+       "title": "띄움"
+      },
+      {
+       "file": "pricing.html",
+       "title": "요금제"
+      },
+      {
+       "file": "service.html",
+       "title": "배포"
+      }
+     ]
     }
    ]
   },
@@ -5458,6 +5614,16 @@ window.SystemData = {
       {
        "file": "index.html",
        "title": "이번 달"
+      }
+     ]
+    },
+    {
+     "site": "cloud",
+     "name": "띄움",
+     "pages": [
+      {
+       "file": "index.html",
+       "title": "띄움"
       }
      ]
     }
@@ -5660,6 +5826,24 @@ window.SystemData = {
        "title": "거래 내역"
       }
      ]
+    },
+    {
+     "site": "cloud",
+     "name": "띄움",
+     "pages": [
+      {
+       "file": "index.html",
+       "title": "띄움"
+      },
+      {
+       "file": "pricing.html",
+       "title": "요금제"
+      },
+      {
+       "file": "service.html",
+       "title": "배포"
+      }
+     ]
     }
    ]
   },
@@ -5818,6 +6002,20 @@ window.SystemData = {
       {
        "file": "transactions.html",
        "title": "거래 내역"
+      }
+     ]
+    },
+    {
+     "site": "cloud",
+     "name": "띄움",
+     "pages": [
+      {
+       "file": "index.html",
+       "title": "띄움"
+      },
+      {
+       "file": "service.html",
+       "title": "배포"
       }
      ]
     }
@@ -6020,6 +6218,24 @@ window.SystemData = {
        "title": "거래 내역"
       }
      ]
+    },
+    {
+     "site": "cloud",
+     "name": "띄움",
+     "pages": [
+      {
+       "file": "index.html",
+       "title": "띄움"
+      },
+      {
+       "file": "pricing.html",
+       "title": "요금제"
+      },
+      {
+       "file": "service.html",
+       "title": "배포"
+      }
+     ]
     }
    ]
   },
@@ -6108,6 +6324,20 @@ window.SystemData = {
        "title": "거래 내역"
       }
      ]
+    },
+    {
+     "site": "cloud",
+     "name": "띄움",
+     "pages": [
+      {
+       "file": "index.html",
+       "title": "띄움"
+      },
+      {
+       "file": "pricing.html",
+       "title": "요금제"
+      }
+     ]
     }
    ]
   },
@@ -6160,6 +6390,20 @@ window.SystemData = {
       {
        "file": "mine.html",
        "title": "내 예약"
+      }
+     ]
+    },
+    {
+     "site": "cloud",
+     "name": "띄움",
+     "pages": [
+      {
+       "file": "index.html",
+       "title": "띄움"
+      },
+      {
+       "file": "service.html",
+       "title": "배포"
       }
      ]
     }
@@ -6342,6 +6586,24 @@ window.SystemData = {
        "title": "예약하기"
       }
      ]
+    },
+    {
+     "site": "cloud",
+     "name": "띄움",
+     "pages": [
+      {
+       "file": "index.html",
+       "title": "띄움"
+      },
+      {
+       "file": "pricing.html",
+       "title": "요금제"
+      },
+      {
+       "file": "service.html",
+       "title": "배포"
+      }
+     ]
     }
    ]
   },
@@ -6513,6 +6775,16 @@ window.SystemData = {
        "title": "거래 내역"
       }
      ]
+    },
+    {
+     "site": "cloud",
+     "name": "띄움",
+     "pages": [
+      {
+       "file": "index.html",
+       "title": "띄움"
+      }
+     ]
     }
    ]
   },
@@ -6555,6 +6827,16 @@ window.SystemData = {
       {
        "file": "reserve.html",
        "title": "예약하기"
+      }
+     ]
+    },
+    {
+     "site": "cloud",
+     "name": "띄움",
+     "pages": [
+      {
+       "file": "service.html",
+       "title": "배포"
       }
      ]
     }
@@ -6731,6 +7013,24 @@ window.SystemData = {
       {
        "file": "reserve.html",
        "title": "예약하기"
+      }
+     ]
+    },
+    {
+     "site": "cloud",
+     "name": "띄움",
+     "pages": [
+      {
+       "file": "index.html",
+       "title": "띄움"
+      },
+      {
+       "file": "pricing.html",
+       "title": "요금제"
+      },
+      {
+       "file": "service.html",
+       "title": "배포"
       }
      ]
     }
@@ -6951,6 +7251,24 @@ window.SystemData = {
       {
        "file": "transactions.html",
        "title": "거래 내역"
+      }
+     ]
+    },
+    {
+     "site": "cloud",
+     "name": "띄움",
+     "pages": [
+      {
+       "file": "index.html",
+       "title": "띄움"
+      },
+      {
+       "file": "pricing.html",
+       "title": "요금제"
+      },
+      {
+       "file": "service.html",
+       "title": "배포"
       }
      ]
     }
@@ -7266,6 +7584,16 @@ window.SystemData = {
        "title": "거래 내역"
       }
      ]
+    },
+    {
+     "site": "cloud",
+     "name": "띄움",
+     "pages": [
+      {
+       "file": "index.html",
+       "title": "띄움"
+      }
+     ]
     }
    ]
   },
@@ -7505,6 +7833,16 @@ window.SystemData = {
        "title": "거래 내역"
       }
      ]
+    },
+    {
+     "site": "cloud",
+     "name": "띄움",
+     "pages": [
+      {
+       "file": "pricing.html",
+       "title": "요금제"
+      }
+     ]
     }
    ]
   },
@@ -7641,6 +7979,16 @@ window.SystemData = {
        "title": "거래 내역"
       }
      ]
+    },
+    {
+     "site": "cloud",
+     "name": "띄움",
+     "pages": [
+      {
+       "file": "index.html",
+       "title": "띄움"
+      }
+     ]
     }
    ]
   },
@@ -7769,6 +8117,20 @@ window.SystemData = {
       {
        "file": "transactions.html",
        "title": "거래 내역"
+      }
+     ]
+    },
+    {
+     "site": "cloud",
+     "name": "띄움",
+     "pages": [
+      {
+       "file": "index.html",
+       "title": "띄움"
+      },
+      {
+       "file": "pricing.html",
+       "title": "요금제"
       }
      ]
     }
@@ -8025,6 +8387,20 @@ window.SystemData = {
        "title": "거래 내역"
       }
      ]
+    },
+    {
+     "site": "cloud",
+     "name": "띄움",
+     "pages": [
+      {
+       "file": "index.html",
+       "title": "띄움"
+      },
+      {
+       "file": "pricing.html",
+       "title": "요금제"
+      }
+     ]
     }
    ]
   },
@@ -8184,6 +8560,20 @@ window.SystemData = {
       {
        "file": "report.html",
        "title": "연간 보고"
+      }
+     ]
+    },
+    {
+     "site": "cloud",
+     "name": "띄움",
+     "pages": [
+      {
+       "file": "index.html",
+       "title": "띄움"
+      },
+      {
+       "file": "pricing.html",
+       "title": "요금제"
       }
      ]
     }
@@ -8352,6 +8742,16 @@ window.SystemData = {
        "title": "예산"
       }
      ]
+    },
+    {
+     "site": "cloud",
+     "name": "띄움",
+     "pages": [
+      {
+       "file": "index.html",
+       "title": "띄움"
+      }
+     ]
     }
    ]
   },
@@ -8418,6 +8818,24 @@ window.SystemData = {
       {
        "file": "index.html",
        "title": "설치와 첫 알림"
+      }
+     ]
+    },
+    {
+     "site": "cloud",
+     "name": "띄움",
+     "pages": [
+      {
+       "file": "index.html",
+       "title": "띄움"
+      },
+      {
+       "file": "pricing.html",
+       "title": "요금제"
+      },
+      {
+       "file": "service.html",
+       "title": "배포"
       }
      ]
     }
@@ -8614,6 +9032,20 @@ window.SystemData = {
       {
        "file": "transactions.html",
        "title": "거래 내역"
+      }
+     ]
+    },
+    {
+     "site": "cloud",
+     "name": "띄움",
+     "pages": [
+      {
+       "file": "index.html",
+       "title": "띄움"
+      },
+      {
+       "file": "pricing.html",
+       "title": "요금제"
       }
      ]
     }
@@ -8857,6 +9289,16 @@ window.SystemData = {
       {
        "file": "transactions.html",
        "title": "거래 내역"
+      }
+     ]
+    },
+    {
+     "site": "cloud",
+     "name": "띄움",
+     "pages": [
+      {
+       "file": "index.html",
+       "title": "띄움"
       }
      ]
     }
@@ -9109,6 +9551,16 @@ window.SystemData = {
       {
        "file": "transactions.html",
        "title": "거래 내역"
+      }
+     ]
+    },
+    {
+     "site": "cloud",
+     "name": "띄움",
+     "pages": [
+      {
+       "file": "index.html",
+       "title": "띄움"
       }
      ]
     }
@@ -9902,6 +10354,16 @@ window.SystemData = {
        "title": "이번 달"
       }
      ]
+    },
+    {
+     "site": "cloud",
+     "name": "띄움",
+     "pages": [
+      {
+       "file": "index.html",
+       "title": "띄움"
+      }
+     ]
     }
    ]
   },
@@ -10002,6 +10464,16 @@ window.SystemData = {
       {
        "file": "transactions.html",
        "title": "거래 내역"
+      }
+     ]
+    },
+    {
+     "site": "cloud",
+     "name": "띄움",
+     "pages": [
+      {
+       "file": "pricing.html",
+       "title": "요금제"
       }
      ]
     }
@@ -10385,6 +10857,16 @@ window.SystemData = {
        "title": "설치와 첫 알림"
       }
      ]
+    },
+    {
+     "site": "cloud",
+     "name": "띄움",
+     "pages": [
+      {
+       "file": "service.html",
+       "title": "배포"
+      }
+     ]
     }
    ]
   },
@@ -10599,6 +11081,24 @@ window.SystemData = {
       {
        "file": "transactions.html",
        "title": "거래 내역"
+      }
+     ]
+    },
+    {
+     "site": "cloud",
+     "name": "띄움",
+     "pages": [
+      {
+       "file": "index.html",
+       "title": "띄움"
+      },
+      {
+       "file": "pricing.html",
+       "title": "요금제"
+      },
+      {
+       "file": "service.html",
+       "title": "배포"
       }
      ]
     }
@@ -10917,6 +11417,24 @@ window.SystemData = {
       {
        "file": "transactions.html",
        "title": "거래 내역"
+      }
+     ]
+    },
+    {
+     "site": "cloud",
+     "name": "띄움",
+     "pages": [
+      {
+       "file": "index.html",
+       "title": "띄움"
+      },
+      {
+       "file": "pricing.html",
+       "title": "요금제"
+      },
+      {
+       "file": "service.html",
+       "title": "배포"
       }
      ]
     }
@@ -12411,7 +12929,7 @@ window.SystemData = {
    "dir": "store",
    "name": "소담 공방 상점",
    "kind": "쇼핑몰",
-   "focus": "상품 격자와 상세, 옵션, 장바구니, 단계형 주문. 아홉 사이트 가운데 이곳만 소비자 화면 프리셋(`<html data-preset=\"consumer\">`, 주 단추가 체리)을 쓴다",
+   "focus": "상품 격자와 상세, 옵션, 장바구니, 단계형 주문. 열 사이트 가운데 이곳만 소비자 화면 프리셋(`<html data-preset=\"consumer\">`, 주 단추가 체리)을 쓴다",
    "icon": "storefront",
    "desc": "주문 관리와 같은 가게의 고객용 상점. 상품 목록, 옵션 고르기, 장바구니, 단계형 주문이 있다.",
    "parts": [
@@ -12739,6 +13257,77 @@ window.SystemData = {
      "path": "budget.html?changed=1",
      "file": "budget.html",
      "note": "저장 전 바뀐 칸 3개, 넘음·80% 막대"
+    }
+   ],
+   "thumb": true
+  },
+  {
+   "dir": "cloud",
+   "name": "띄움",
+   "kind": "개발자용 클라우드 서비스 소개",
+   "focus": "공지 띠, 가운데 메뉴 상단 막대, 제품 화면 모형(배포 목록), 4열 카드 격자, 어두운 띠, 사진 카드, 코드 탭, 월 요금 계산기, 스크롤 등장",
+   "icon": "rocket-launch",
+   "desc": "배포·모니터링·로그를 한 곳에서 하는 개발자용 클라우드 서비스 소개. 제품 화면 모형, 부가 서비스 격자, 어두운 띠, 팀 사례 사진, 코드 탭, 월 요금 계산기, 스크롤 등장이 있다.",
+   "parts": [
+    "TopNav",
+    "Banner",
+    "Table",
+    "Tabs",
+    "CodeBlock",
+    "Stepper",
+    "NumberInput",
+    "Accordion"
+   ],
+   "density": "spacious",
+   "pages": [
+    {
+     "file": "index.html",
+     "title": "띄움"
+    },
+    {
+     "file": "service.html",
+     "title": "배포"
+    },
+    {
+     "file": "pricing.html",
+     "title": "요금제"
+    }
+   ],
+   "states": [
+    {
+     "path": "index.html?scenario=empty",
+     "file": "index.html",
+     "note": "제품 모형 배포 목록과 공지 목록이 비었다"
+    },
+    {
+     "path": "index.html?scenario=error",
+     "file": "index.html",
+     "note": "제품 모형 배포 목록 오류와 공지 불러오기 실패, 「다시 불러오기」"
+    },
+    {
+     "path": "index.html?scenario=long",
+     "file": "index.html",
+     "note": "아주 긴 서비스 이름과 커밋 메시지, 한 시간 넘는 빌드, 긴 공지 제목"
+    },
+    {
+     "path": "service.html?lang=config&step=4",
+     "file": "service.html",
+     "note": "설정 파일(TOML) 예제 탭과 배포 흐름 4단계(승인)"
+    },
+    {
+     "path": "pricing.html?plan=pro&build=12000&band=2000",
+     "file": "pricing.html",
+     "note": "프로 요금제로 많이 쓸 때: 넘은 사용량 요금과 「팀 요금제가 덜 나온다」 안내"
+    },
+    {
+     "path": "pricing.html?scenario=error",
+     "file": "pricing.html",
+     "note": "요금제 표 불러오기 실패와 「다시 불러오기」"
+    },
+    {
+     "path": "pricing.html?scenario=long",
+     "file": "pricing.html",
+     "note": "아주 긴 요금제 이름이 비교 표 머리와 요금제 고르기에 들어간다"
     }
    ],
    "thumb": true
@@ -28473,6 +29062,50 @@ window.SystemData = {
        "fill": false,
        "narrow": false,
        "shell": "AppShell",
+       "aside": false
+      }
+     ]
+    },
+    {
+     "folder": "cloud",
+     "name": "띄움",
+     "field": "개발자용 클라우드 서비스 소개",
+     "density": "spacious",
+     "pages": [
+      {
+       "file": "index.html",
+       "title": "띄움",
+       "density": "spacious",
+       "width": "",
+       "frame": "bands",
+       "full": false,
+       "fill": false,
+       "narrow": false,
+       "shell": "TopNav",
+       "aside": false
+      },
+      {
+       "file": "pricing.html",
+       "title": "요금제",
+       "density": "spacious",
+       "width": "",
+       "frame": "bands",
+       "full": false,
+       "fill": false,
+       "narrow": false,
+       "shell": "TopNav",
+       "aside": false
+      },
+      {
+       "file": "service.html",
+       "title": "배포",
+       "density": "spacious",
+       "width": "",
+       "frame": "bands",
+       "full": false,
+       "fill": false,
+       "narrow": false,
+       "shell": "TopNav",
        "aside": false
       }
      ]

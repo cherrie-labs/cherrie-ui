@@ -6,7 +6,7 @@
 
 판: 개발 사본이라 판 번호가 없다. 공개 사이트는 배포할 때 이 줄에 판 번호를 찍는다. 판 목록과 바뀐 내용은 <https://github.com/yjun1806/armatura/releases>.
 
-짝 문서를 모두 이은 llms-full.txt 는 두지 않는다. 151개를 이으면 4,693KB 라 한 번에 읽기에 크다. 일에 필요한 짝 문서만 연다.
+짝 문서를 모두 이은 llms-full.txt 는 두지 않는다. 152개를 이으면 4,720KB 라 한 번에 읽기에 크다. 일에 필요한 짝 문서만 연다.
 
 ## 시작 순서
 
@@ -199,6 +199,7 @@
 - [마실](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/samples/community.md): 동네 취미 모임 게시판. 글 목록, 댓글과 답글, 글쓰기, 프로필이 있다.
 - [자리](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/samples/booking.md): 원데이 수업·작업실 예약. 날짜와 시간대 고르기, 인원별 금액, 단계형 예약과 취소가 있다.
 - [살림](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/samples/finance.md): 한 가구의 수입·지출·예산. 큰 숫자, 차트, 거래 표, 예산 사용률이 중심이다.
+- [띄움](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/samples/cloud.md): 배포·모니터링·로그를 한 곳에서 하는 개발자용 클라우드 서비스 소개. 제품 화면 모형, 부가 서비스 격자, 어두운 띠, 팀 사례 사진, 코드 탭, 월 요금 계산기, 스크롤 등장이 있다.
 
 ## Optional
 

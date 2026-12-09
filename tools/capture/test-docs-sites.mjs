@@ -249,7 +249,7 @@ try {
     assert.equal(s.cards.length, sites.length, '사이트 카드 수 = 사이트 폴더 수');
     assert(s.cards.every(c => c.thumb), '카드마다 썸네일이 불러와졌다');
     assert(s.cards.every(c => /^\.\.\/[a-z]+\/index\.html$/.test(c.open)), '「열기」는 사이트 첫 쪽');
-    assert(s.desc.includes(['', '', '', '', '', '', '', '', '', '아홉'][sites.length] || String(sites.length)), `설명의 사이트 수: ${s.desc}`);
+    assert(s.desc.includes(['', '', '', '', '', '', '', '', '', '아홉', '열'][sites.length] || String(sites.length)), `설명의 사이트 수: ${s.desc}`);
     await page.done();
     page = await open('examples/sample-site/system/samples.html?site=commerce', { width: 1440 });
     const d = await page.evaluate(() => ({

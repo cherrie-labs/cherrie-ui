@@ -1,0 +1,16 @@
+{
+  "about": "개발자용 클라우드 서비스 샘플(띄움)의 캡처 상태 목록. 경로는 이 폴더 기준이다. 캡처 도구(자동화 브라우저)에서는 스크롤 움직임이 꺼져 끝난 상태로 찍힌다(motion-init.js). error 상태는 가짜 요청이 300ms 뒤에 실패한다.",
+  "site": {"icon": "rocket-launch", "desc": "배포·모니터링·로그를 한 곳에서 하는 개발자용 클라우드 서비스 소개. 제품 화면 모형, 부가 서비스 격자, 어두운 띠, 팀 사례 사진, 코드 탭, 월 요금 계산기, 스크롤 등장이 있다.", "parts": ["TopNav", "Banner", "Table", "Tabs", "CodeBlock", "Stepper", "NumberInput", "Accordion"]},
+  "pages": [
+    { "name": "cloud-home", "path": "index.html", "note": "공지 띠부터 어두운 바닥글까지 긴 한 쪽. 제품 모형은 배포 목록 8건" },
+    { "name": "cloud-home-empty", "path": "index.html?scenario=empty", "note": "제품 모형 배포 목록과 공지 목록이 비었다" },
+    { "name": "cloud-home-error", "path": "index.html?scenario=error", "note": "제품 모형 배포 목록 오류와 공지 불러오기 실패, 「다시 불러오기」" },
+    { "name": "cloud-home-long", "path": "index.html?scenario=long", "note": "아주 긴 서비스 이름과 커밋 메시지, 한 시간 넘는 빌드, 긴 공지 제목" },
+    { "name": "cloud-service", "path": "service.html", "note": "배포 소개: 기능, 배포 흐름 1단계, CLI 예제, 연동 순서, 함께 쓰는 상품" },
+    { "name": "cloud-service-config", "path": "service.html?lang=config&step=4", "note": "설정 파일(TOML) 예제 탭과 배포 흐름 4단계(승인)" },
+    { "name": "cloud-pricing", "path": "pricing.html", "note": "요금제 비교 표, 프로 요금제 4,200분·620GB 계산, 자주 묻는 질문" },
+    { "name": "cloud-pricing-calc", "path": "pricing.html?plan=pro&build=12000&band=2000", "note": "프로 요금제로 많이 쓸 때: 넘은 사용량 요금과 「팀 요금제가 덜 나온다」 안내" },
+    { "name": "cloud-pricing-error", "path": "pricing.html?scenario=error", "note": "요금제 표 불러오기 실패와 「다시 불러오기」" },
+    { "name": "cloud-pricing-long", "path": "pricing.html?scenario=long", "note": "아주 긴 요금제 이름이 비교 표 머리와 요금제 고르기에 들어간다" }
+  ]
+}
