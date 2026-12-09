@@ -2,7 +2,7 @@
    - people: 비어 있다. 아바타는 머리글자가 기본이다. 전에 쓰던 AI 인물 사진(faker personPortrait)은
      실제 사람처럼 보여 예시 화면의 기본값으로 맞지 않고, 외부 저장소 한도 때문에 일부가 열리지 않아 걷어 냈다.
      people 을 읽는 사이트(commerce·landing·booking·docs·finance·community·workspace)는 사진이 없으면 머리글자를 그린다.
-   - products(키 P01~P14)·covers·places·workspace: picsum.photos 에서 주제에 맞게 골라 번호로 고정한 사진
+   - products(키 P01~P14)·covers·places·workspace·business: picsum.photos 에서 주제에 맞게 골라 번호로 고정한 사진
    사진 번호를 고정해 열 때마다 같은 사진이 나온다. 인터넷이 없으면 사진이 비고, 사이트는 깨진 그림 대신 빈 자리를 보인다.
    불러오는 순서: 사이트 스크립트 앞. */
 (() => {
@@ -69,11 +69,24 @@
     pic(513, 1280, 720, "큰 창가 공용 테이블에 앉은 사람 뒷모습")
   ];
 
+  /* 업무 사진: cloud(띄움) 샘플의 팀 사례·소식 카드·제품 소개 쪽. 차례가 곧 쓰는 자리다(cloud/assets/data/content.js).
+     picsum 에는 사무실·물류 창고 사진이 드물어 책상·가게·길 사진으로 업종을 가깝게 둔다 */
+  const business = [
+    pic(535, 1280, 720, "옷걸이에 걸린 색색의 셔츠"),
+    pic(163, 1280, 720, "화분과 칠판이 걸린 식당 테이블"),
+    pic(7, 1280, 720, "탁자에 마주 앉아 수첩에 적는 손과 태블릿, 커피잔"),
+    pic(88, 1280, 720, "위에서 내려다본 차와 트럭이 오가는 넓은 길"),
+    pic(366, 1280, 720, "어두운 책상 위 키보드와 머그잔"),
+    pic(20, 1280, 720, "책과 잡지, 휴대폰을 펼쳐 놓은 책상"),
+    pic(60, 1280, 720, "위에서 본 모니터와 태블릿, 키보드"),
+    pic(1, 1280, 720, "나무 탁자에서 노트북을 쓰는 사람")
+  ];
+
   /* 사진을 못 불러오면(오프라인 등) 깨진 그림 표시 대신 빈 자리로 둔다 */
   window.addEventListener("error", e => {
     const t = e.target;
     if (t && t.tagName === "IMG" && /picsum\.photos/.test(t.src)) t.style.visibility = "hidden";
   }, true);
 
-  window.SampleImages = { people, products, covers, places, workspace };
+  window.SampleImages = { people, products, covers, places, workspace, business };
 })();
