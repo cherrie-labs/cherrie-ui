@@ -29,6 +29,7 @@ python3 scripts/build_rules.py --check   # dist/AGENTS.armatura.md 가 docs/·US
 python3 scripts/check_contrast.py   # 글자·바탕 대비 검사
 python3 scripts/brand.py "#E64885"  # 대표색 하나로 brand 열 단계 만들기
 python3 scripts/test_versioning.py # 판 셈(임시 git 저장소)과 판 찍기 시험
+python3 scripts/test_install.py    # 설치 명령(install.sh)이 parts.py 와 같은 파일을 같은 차례로 잇는지, add·remove·update 기록
 ```
 
 만든 파일(`tokens.css` · `components/bundle.*` · `components/Catalog/preview.html` · `dist/`(`dist/README.md` 빼고) · `examples/sample-site/system/assets/data.js`·`component-docs.js`, README 의 `count:` 표식 안 숫자)은 손으로 고치지 않는다. 브랜치를 합칠 때 이 파일들이 충돌하면 원본(`src/` · `components/*/README.md`·`preview.html` · `tokens.json`)만 풀고, main 위에서 위 명령과 `python3 examples/sample-site/system/build.py`를 다시 돌려 만든다.

@@ -15,8 +15,8 @@
 
 1. 문서 사이트 링크를 받았으면 아래 표로 그 쪽의 짝 문서 주소를 구한다.
 2. 짝 문서를 원문 그대로 받는다. 공개 주소는 `curl -fsSL <주소>`로, `file://` 주소는 그 경로의 파일을 읽는다. 요약해 돌려주는 가져오기 도구는 코드 블록을 줄이므로 쓰지 않는다.
-3. 쓰는 부품만 묶음 주소로 받는다. 짝 문서 「불러올 파일」 첫 코드가 그 부품의 `<link>`·`<script>` 두 줄(판을 고정한 jsDelivr 묶음 주소)이다. 부품이 여럿이면 같은 절의 합치기 규칙대로 한 묶음으로 합친다. 글꼴 두 줄도 넣는다. 전체 파일(`dist/armatura.min.css`·`armatura.min.js`)은 시험하거나 여러 부품을 넓게 쓸 때 쓰고, 이 저장소 안이면 `dist/`의 파일을 쓴다.
-4. 규칙 요약 [`dist/AGENTS.armatura.md`](dist/AGENTS.armatura.md)를 읽는다. 제품 저장소에서 일하면 이 파일을 제품 루트에 복사하고, 제품 `AGENTS.md`(없으면 `CLAUDE.md`)에 「화면 규칙은 AGENTS.armatura.md를 따른다」를 더한다.
+3. 쓰는 부품만 받는다. 제품 저장소에서는 설치 명령 `curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add <부품 이름…>`으로 제품 폴더 `armatura/`에 고른 부품만 담은 `armatura.css`·`armatura.js`를 넣는다(짝 문서 「불러올 파일」 첫 코드). 부품을 더하면 `add`, 판을 올리면 `update`를 같은 꼴로 돌린다. 파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 「불러올 파일」의 묶음 주소 두 줄(판을 고정한 jsDelivr 주소)을 쓰고, 부품이 여럿이면 같은 절의 합치기 규칙대로 한 묶음으로 합친다. 글꼴 두 줄도 넣는다. 전체 파일(`dist/armatura.min.css`·`armatura.min.js`)은 시험하거나 여러 부품을 넓게 쓸 때 쓰고, 이 저장소 안이면 `dist/`의 파일을 쓴다.
+4. 규칙 요약 [`dist/AGENTS.armatura.md`](dist/AGENTS.armatura.md)를 읽는다. 설치 명령은 이 파일을 `armatura/AGENTS.armatura.md`에 함께 넣는다. 제품 `AGENTS.md`(없으면 `CLAUDE.md`)에 「화면 규칙은 armatura/AGENTS.armatura.md를 따른다」를 더한다.
 5. 짝 문서의 「마크업」(템플릿은 「이 템플릿 스타일로 만들기」와 「전체 마크업」)을 옮긴다. 쓰는 부품마다 그 부품의 짝 문서를 열어 「하지 말 것」을 지킨다.
 6. 짝 문서 「끝나면 확인할 것」을 돈다. 콘솔 오류 0, 두 테마, 390px 가로 넘침, 키보드, `check_spacing.py` 간격 검사다.
 

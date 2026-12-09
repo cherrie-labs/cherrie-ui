@@ -59,7 +59,7 @@
       multi("u-pick-icons", "icons", "더 쓸 아이콘", "아이콘 이름으로 찾습니다", "부품에는 그 부품 미리보기에 나온 아이콘만 든다. 제품 마크업이 다른 아이콘(<code class=\"ui-code\">data-icon</code>)을 쓰면 여기서 더 고른다.", iconOptions) +
       `<div data-parts-out>${A.partsCode([], [])}</div>`;
     return S.section("u-pick", "쓰는 부품만 불러오기", body, {
-      desc: inline("고른 부품이 쓰는 압축 파일만 jsDelivr가 차례대로 이어 보낸다. 부품이 쓰는 다른 부품과 미리보기에 나온 아이콘도 함께 든다. 전체 파일(`armatura.min.css`·`armatura.min.js`)은 시험하거나 여러 부품을 넓게 쓸 때 부른다.")
+      desc: inline("고른 부품이 쓰는 파일만 받는다. 부품이 쓰는 다른 부품과 미리보기에 나온 아이콘도 함께 든다. 설치 명령은 제품 폴더에 두 파일을 넣고, 주소는 jsDelivr가 같은 파일을 차례대로 이어 보낸다. 전체 파일(`armatura.min.css`·`armatura.min.js`)은 시험하거나 여러 부품을 넓게 쓸 때 부른다.")
     });
   }
   function bindPick(data, view) {

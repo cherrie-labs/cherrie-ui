@@ -79,7 +79,7 @@ def test_next():
 
 
 STAMP_FILES = ["dist/armatura.css", "dist/armatura.js", "dist/armatura.min.css", "dist/armatura.min.js", "llms.txt", "examples/sample-site/system/llms.txt",
-               "examples/sample-site/system/agents/index.md", "examples/sample-site/system/assets/app.js"]
+               "examples/sample-site/system/agents/index.md", "examples/sample-site/system/assets/app.js", "install.sh"]
 
 
 def copy_site(dst: Path):
@@ -94,6 +94,7 @@ def test_committed_placeholders():
     """커밋된 파일에는 판이 아니라 자리표시만 있다(test-built-fresh 가 판 때문에 깨지지 않는다)"""
     app = (ROOT / "examples/sample-site/system/assets/app.js").read_text()
     check(app.count(v.DEV_JS) == 1, "app.js 에 판 자리표시가 하나가 아니다")
+    check((ROOT / "install.sh").read_text().count(v.DEV_INSTALL) == 1, "install.sh 에 기본 판 줄이 하나가 아니다")
     for rel in ("llms.txt", "examples/sample-site/system/llms.txt", "examples/sample-site/system/agents/index.md"):
         check((ROOT / rel).read_text().count(v.DEV_LINE) == 1, f"{rel} 에 판 줄(DEV_LINE)이 하나가 아니다")
     framed = [f for f in (ROOT / "examples/sample-site/system").glob("*.html") if 'data-shell="frame"' in f.read_text()]
@@ -111,7 +112,8 @@ def test_stamp():
         site = Path(d)
         copy_site(site)
         done = v.stamp(site, "v0.1.12", sha)
-        check(done["app.js"] == 1 and done["md"] == 3 and done["html"] >= 20, f"바꾼 곳 수: {done}")
+        check('DEFAULT_TAG="v0.1.12"' in (site / "install.sh").read_text(), "install.sh 기본 판")
+        check(done["app.js"] == 1 and done["install.sh"] == 1 and done["md"] == 3 and done["html"] >= 20, f"바꾼 곳 수: {done}")
         css = (site / "dist/armatura.css").read_text()
         check(css.startswith("/* Armatura @v0.1.12 (e2f1db7e09b3) — https://github.com/yjun1806/armatura/releases/tag/v0.1.12 */\n"), "CSS 첫 줄 판 머리")
         js = (site / "dist/armatura.js").read_text().split("\n")

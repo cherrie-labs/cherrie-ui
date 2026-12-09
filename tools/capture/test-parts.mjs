@@ -8,6 +8,7 @@
 //    그 아이콘을 더한 묶음은 svg 로 그린다.
 // 2. 그림 비교: 대표 부품·템플릿 미리보기를 ① 원본(tokens.css + bundle.css + bundle.js) ② 전체 압축판(armatura.min.*)
 //    ③ 그 부품의 묶음만(resolve 결과 파일을 차례대로 이은 것 — jsDelivr combine 이 하는 일)으로 그려 ①과 화소를 견준다.
+//    ④ install.sh 로 그 부품만 원본(주석 있는 src 파일)으로 받은 두 파일. 압축판(--min) 설치는 ③과 같은 파일을 같은 차례로 잇는다(scripts/test_install.py).
 //    1200 밝음·1200 어두움·390 밝음. 다른 화소가 하나라도 있으면 실패다. 시연용 조작부(pv-demo)는 세 그림 모두에서 걷는다.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -166,10 +167,20 @@ for (const n of PICK) {
   virtual.set(`/v/parts-${n}.css`, (await Promise.all(r.css.map(p => read(data.dir + p)))).join('\n'));
   virtual.set(`/v/parts-${n}.js`, (await Promise.all(r.js.map(p => read(data.dir + p)))).join('\n'));
 }
+// ④ install.sh 원본 설치. 내려받는 대신 이 저장소에서 복사한다(ARMATURA_SOURCE)
+const os = await import('node:os');
+for (const n of PICK) {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'armatura-install-'));
+  execFileSync('sh', [path.join(root, 'install.sh'), 'add', n], { cwd: dir, env: { ...process.env, ARMATURA_SOURCE: root }, stdio: 'pipe' });
+  virtual.set(`/v/install-${n}.css`, await fs.readFile(path.join(dir, 'armatura/armatura.css'), 'utf8'));
+  virtual.set(`/v/install-${n}.js`, await fs.readFile(path.join(dir, 'armatura/armatura.js'), 'utf8'));
+  await fs.rm(dir, { recursive: true, force: true });
+}
 const harness = (name, variant, theme) => {
   const preview = virtual.get(`/src/${name}`);
-  const css = variant === 'parts' ? `/v/parts-${name}.css` : `/v/${variant}.css`;
-  const js = variant === 'parts' ? `/v/parts-${name}.js` : `/v/${variant}.js`;
+  const own = variant === 'parts' || variant === 'install';
+  const css = own ? `/v/${variant}-${name}.css` : `/v/${variant}.css`;
+  const js = own ? `/v/${variant}-${name}.js` : `/v/${variant}.js`;
   let html = preview.replace(/<html\b([^>]*)>/i, (_, a) => `<html${a.replace(/\sdata-theme\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')} data-theme="${theme}">`);
   return html.replace(/<head\b[^>]*>/i, m => `${m}\n<base href="/components/${name}/"><link rel="icon" href="data:,"><link rel="stylesheet" href="${css}"><style>html{background:var(--bg);color:var(--text)}</style><script src="${js}"></script>`);
 };
@@ -180,7 +191,7 @@ for (const n of PICK) virtual.set(`/src/${n}`, (await read(`components/${n}/prev
 
 const server = http.createServer(async (req, res) => {
   const url = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-  const m = url.match(/^\/h\/([A-Za-z]+)\/(full|min|parts)\/(light|dark)$/);
+  const m = url.match(/^\/h\/([A-Za-z]+)\/(full|min|parts|install)\/(light|dark)$/);
   const type = p => ({ '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json' }[path.extname(p)] || 'application/octet-stream');
   try {
     if (m) { res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); res.end(harness(m[1], m[2], m[3])); return; }
@@ -223,7 +234,7 @@ try {
       const { n, c } = jobs[next++];
       const base = await shoot(n, c, 'full');
       const baseImg = decodePNG(base.png);
-      for (const variant of ['min', 'parts']) {
+      for (const variant of ['min', 'parts', 'install']) {
         const got = await shoot(n, c, variant);
         const cmp = compareImages(decodePNG(got.png), baseImg);
         const row = { name: n, cond: c.id, variant, diff: cmp.changedPixels, size: cmp.currentSize, base: cmp.previousSize, errors: got.errors, icons: got.icons };
@@ -268,4 +279,4 @@ try {
 }
 for (const f of failures) console.error(`다름: ${f.name} ${f.cond} ${f.variant} — 다른 화소 ${f.diff}, 크기 ${f.size.join('×')}(원본 ${f.base.join('×')}), 남은 아이콘 ${f.icons}, 오류 ${f.errors.join(' | ') || '없음'}`);
 assert.equal(failures.length, 0, `그림이 원본과 다르다: ${failures.length}장`);
-console.log(`test-parts 그림: 부품 ${PICK.length}개 × ${CONDS.length}조건 × (압축판·부품 묶음) ${results.length}장이 원본과 화소까지 같음`);
+console.log(`test-parts 그림: 부품 ${PICK.length}개 × ${CONDS.length}조건 × (압축판·부품 묶음·설치 원본) ${results.length}장이 원본과 화소까지 같음`);

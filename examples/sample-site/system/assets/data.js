@@ -18451,7 +18451,45 @@ window.SystemData = {
       },
       {
        "t": "p",
-       "text": "문서 사이트 부품 상세의 「이 부품만 불러오기」(템플릿은 「이 템플릿만 불러오기」)에 그 부품의 `<link>`·`<script>` 두 줄이 있다. 부품을 여럿 쓰면 시작하기 쪽 「쓰는 부품만 불러오기」 칸에서 함께 골라 한 묶음으로 받는다. 두 줄은 판을 고정한 jsDelivr 묶음 주소(`cdn.jsdelivr.net/combine/…`)다. 부품이 쓰는 토큰·CSS 원천 파일·스크립트·아이콘의 압축 파일(`dist/parts/`)만 jsDelivr가 차례대로 이어 보낸다. Button 하나면 받는 크기가 약 11KB(brotli)로, 전체 압축판 158KB의 7%다."
+       "text": "제품 저장소에서는 설치 명령으로 쓰는 부품만 제품 폴더에 넣는다. `curl`과 `sh`만 쓴다(npm 꾸러미는 없다)."
+      },
+      {
+       "t": "code",
+       "lang": "bash",
+       "text": "curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Button Dialog Table"
+      },
+      {
+       "t": "ul",
+       "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "제품의 `armatura/` 폴더에 고른 부품과 그 부품이 쓰는 부품·아이콘만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`이 생긴다. 화면은 `<link rel=\"stylesheet\" href=\"armatura/armatura.css\">`와 `<script src=\"armatura/armatura.js\" defer></script>`로 부른다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "같은 명령의 `add <이름>`이 부품을 더하고, `remove <이름>`이 빼고, `update`가 같은 부품을 새 판으로 다시 받는다. `list`는 받을 수 있는 이름이다. 두 파일은 `armatura.json`으로 다시 만들므로 손으로 고치지 않는다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "기본은 주석이 있는 원본이다. 주석 없는 압축판은 `--min`, 미리보기 밖 아이콘은 `--icons arrow-right,x`, 판 고정은 `--tag v0.1.<N>`을 붙인다. 판을 주지 않으면 공개 사이트에 올라간 가장 새 판을 받는다."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "p",
+       "text": "파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 주소로 부른다. 문서 사이트 부품 상세의 「이 부품만 불러오기」(템플릿은 「이 템플릿만 불러오기」)에 그 부품의 `<link>`·`<script>` 두 줄이 있다. 부품을 여럿 쓰면 시작하기 쪽 「쓰는 부품만 불러오기」 칸에서 함께 골라 한 묶음으로 받는다. 두 줄은 판을 고정한 jsDelivr 묶음 주소(`cdn.jsdelivr.net/combine/…`)다. 부품이 쓰는 토큰·CSS 원천 파일·스크립트·아이콘의 압축 파일(`dist/parts/`)만 jsDelivr가 차례대로 이어 보낸다. Button 하나면 받는 크기가 약 11KB(brotli)로, 전체 압축판 158KB의 7%다."
       },
       {
        "t": "p",
@@ -18459,7 +18497,7 @@ window.SystemData = {
       },
       {
        "t": "p",
-       "text": "**아이콘은 따로 더한다.** 부품에 드는 아이콘은 그 부품 미리보기에 나온 것뿐이다(Button은 `magnifying-glass`·`plus`·`trash`). 제품 마크업이 다른 아이콘(`data-icon=\"arrow-right\"`)을 쓰면 시작하기 쪽 「쓰는 부품만 불러오기」의 「더 쓸 아이콘」 칸에서 고른다. 주소를 손으로 고치려면 JS 묶음 주소의 `js/01-icons.min.js` 항목 바로 앞에 `gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/arrow-right.min.js`를 쉼표로 더한다. 더하지 않으면 그 아이콘은 빈 `<i>`로 남고, 콘솔에는 오류가 아닌 경고(`Armatura: 없는 아이콘 arrow-right …`)만 찍힌다. 저장소에서는 `python3 scripts/parts.py Button --icons arrow-right --tag v0.1.<N>`이 같은 주소를 만든다."
+       "text": "**아이콘은 따로 더한다.** 부품에 드는 아이콘은 그 부품 미리보기에 나온 것뿐이다(Button은 `magnifying-glass`·`plus`·`trash`). 제품 마크업이 다른 아이콘(`data-icon=\"arrow-right\"`)을 쓰면 설치 명령에 `--icons arrow-right`를 붙이고, 주소로 부르면 시작하기 쪽 「쓰는 부품만 불러오기」의 「더 쓸 아이콘」 칸에서 고른다. 주소를 손으로 고치려면 JS 묶음 주소의 `js/01-icons.min.js` 항목 바로 앞에 `gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/arrow-right.min.js`를 쉼표로 더한다. 더하지 않으면 그 아이콘은 빈 `<i>`로 남고, 콘솔에는 오류가 아닌 경고(`Armatura: 없는 아이콘 arrow-right …`)만 찍힌다. 저장소에서는 `python3 scripts/parts.py Button --icons arrow-right --tag v0.1.<N>`이 같은 주소를 만든다."
       },
       {
        "t": "p",

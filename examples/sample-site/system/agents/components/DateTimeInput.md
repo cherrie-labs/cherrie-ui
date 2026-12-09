@@ -8,14 +8,22 @@ Armatura 컴포넌트(분류: 입력). 날짜 칸과 시각 칸을 한 줄로 �
 
 ## 불러올 파일
 
-쓰는 부품만 묶음 주소로 받는다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 20개(토큰 포함)와 스크립트 9개 · 아이콘 3개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 22.3KB · JS 약 29.3KB다(전체 압축판은 CSS 41.0KB · JS 117.5KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+쓰는 부품만 받는다. 제품 저장소에서는 설치 명령으로 제품 폴더에 넣는다.
+
+```bash
+curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add DateTimeInput
+```
+
+설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
+
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 20개(토큰 포함)와 스크립트 9개 · 아이콘 3개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 22.3KB · JS 약 29.3KB다(전체 압축판은 CSS 41.0KB · JS 117.5KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.1.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/badge.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/calendar.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/chart.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/code-block.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/date-input.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/date-range-input.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/datetime-input.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/diagram.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/field.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/mermaid.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/popover.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/segmented.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/table.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/tabs.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/time-input.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/zz-reduced-motion.min.css">
 <script src="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.1.<N>/dist/parts/js/00-core.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/caret-left.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/caret-right.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/globe-hemisphere-east.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/js/01-icons.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/js/02-format.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/js/04-date-util.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/js/calendar.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/js/chart.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/js/date-input.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/js/datetime-input.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/js/time-input.min.js"></script>
 ```
 
-이 묶음에 든 아이콘: `caret-left`, `caret-right`, `globe-hemisphere-east`. 묶음에 드는 아이콘은 부품 미리보기에 나온 것뿐이다. 제품 마크업이 다른 아이콘(`data-icon="<이름>"`)을 쓰면 JS 묶음 주소의 `js/01-icons.min.js` 항목 바로 앞에 `gh/…/dist/parts/icons/<이름>.min.js` 항목을 같은 판으로 더한다(아이콘끼리는 이름 차례). 더하지 않으면 그 아이콘은 빈 `<i>`로 남고 콘솔에 경고(`Armatura: 없는 아이콘 <이름>`)만 찍힌다. 저장소에서는 `python3 scripts/parts.py <부품,…> --icons <이름,…> --tag v<판>`이 아이콘까지 넣은 주소를 만들고, 문서 사이트 시작하기 「쓰는 부품만 불러오기」의 「더 쓸 아이콘」 칸도 같다.
+이 묶음에 든 아이콘: `caret-left`, `caret-right`, `globe-hemisphere-east`. 묶음에 드는 아이콘은 부품 미리보기에 나온 것뿐이다. 제품 마크업이 다른 아이콘(`data-icon="<이름>"`)을 쓰면 설치 명령에는 `--icons <이름,…>`을 붙이고, 묶음 주소에는 JS 묶음 주소의 `js/01-icons.min.js` 항목 바로 앞에 `gh/…/dist/parts/icons/<이름>.min.js` 항목을 같은 판으로 더한다(아이콘끼리는 이름 차례). 더하지 않으면 그 아이콘은 빈 `<i>`로 남고 콘솔에 경고(`Armatura: 없는 아이콘 <이름>`)만 찍힌다. 저장소에서는 `python3 scripts/parts.py <부품,…> --icons <이름,…> --tag v<판>`이 아이콘까지 넣은 주소를 만들고, 문서 사이트 시작하기 「쓰는 부품만 불러오기」의 「더 쓸 아이콘」 칸도 같다.
 
 부품을 여럿 쓰면 부품마다 줄을 따로 넣지 않고 한 묶음으로 합친다. 각 부품 짝 문서의 묶음 주소에서 쉼표로 가른 `gh/…` 항목을 모아 같은 항목은 한 번만 두고, CSS 는 `tokens.min.css`를 맨 앞에 두고 나머지 `css/…`를 파일 이름 차례로, JS 는 `js/00-core.min.js`, `icons/…`(이름 차례), `js/01-icons.min.js`, 나머지 `js/…`(파일 이름 차례) 순으로 잇는다. 한 주소가 8,000자를 넘으면 차례를 지킨 채 두 주소로 나눠 `<link>`·`<script>`를 한 줄씩 더 둔다. CSS 와 JS 를 한 주소에 섞지 않는다(jsDelivr 가 400 을 돌려준다).
 
