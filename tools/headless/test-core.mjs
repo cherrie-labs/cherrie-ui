@@ -653,7 +653,7 @@ test('Menu 항목: 역할을 모르는 항목은 menuitem', () => {
 });
 
 /* ── data 묶음(7단계): 서식, Timestamp, Stat, MetadataList, Timer ── */
-import { timestamp, stat, metadataList, timer } from '../../src/headless/core/index.js';
+import { timestamp, stat, metadataList, timer, config } from '../../src/headless/core/index.js';
 import { createFormat, clock, bytes, duration, DASH } from '../../src/headless/core/format.js';
 import { clockSource } from '../../src/headless/core/timer.js';
 
@@ -680,6 +680,18 @@ test('서식: 옛 Cherrie.format 과 같은 글자(기준 시각은 넘긴다)',
   assert.equal(clock(65), '01:05');
   assert.equal(clock(65, true), '00:01:05');
   assert.equal(f.particle('국그릇', '은/는'), '국그릇은');
+});
+
+test('Timestamp: 기준 시각은 요소 data-now → config({ now })(함수도) → 문서 data-cherrie-now 차례다(옛 00-core)', () => {
+  const at = iso => ({ name: 'timestamp', options: { datetime: '2026-12-10T08:00:00+09:00', format: 'relative', ...iso }, ids: {}, items: {} });
+  const text = init => { const m = timestamp.create(init); m.connect(); return m.children('root')[0]; };
+  try {
+    config({ now: () => '2026-12-10T11:00:00+09:00' });
+    assert.equal(text(at({ pageNow: '2026-12-10T09:00:00+09:00' })), '3시간 전', 'config 가 문서 data-cherrie-now 보다 먼저(함수는 불러서)');
+    assert.equal(text(at({ now: '2026-12-10T10:00:00+09:00', pageNow: '2026-12-10T09:00:00+09:00' })), '2시간 전', '요소 data-now 가 config 보다 먼저');
+    config({ now: null });
+    assert.equal(text(at({ pageNow: '2026-12-10T09:00:00+09:00' })), '1시간 전', 'config 를 지우면 문서 data-cherrie-now');
+  } finally { config({ now: null }); }
 });
 
 test('Timestamp: 상대 시각 글자, 60초 타이머, datetime 이 바뀌면 다시 쓰고 data-swap', () => {

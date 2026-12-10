@@ -12,6 +12,8 @@ import { timer } from "./timer.js";
 export { dialog, drawer, menu, combobox };
 export { timestamp, stat, metadataList, timer };
 export { createFormat, format, clock, bytes, duration } from "./format.js";
+// 전역 설정(기준 시각). 옛 Cherrie.config 와 같은 꼴
+export { config } from "./config.js";
 export { createMachine, flag, ariaBool, ref, bundle } from "./machine.js";
 
 /** 바닐라 연결 층이 data-cherrie 값으로 찾는 명세 목록 */

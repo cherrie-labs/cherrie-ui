@@ -4,12 +4,14 @@
 import * as React from 'react';
 import * as ReactDOM from 'react-dom';
 import { Dialog, Drawer, Menu, Combobox, icon } from '../../../src/react/index.js';
+import { config } from '../../../src/headless/core/index.js';
 
 const { useState, useRef, useEffect } = React;
 
 /** 장면 시험이 명령형 API 를 부를 수 있게(window.CherrieHeadless.get(id)) id 별로 모아 둔다 */
 const apis = {};
-if (typeof window !== 'undefined') window.CherrieHeadless = { get: id => (apis[id] && apis[id].current) || null };
+// config: 코어의 전역 설정(기준 시각). 장면이 React 앱처럼 코어 config 를 부른다
+if (typeof window !== 'undefined') window.CherrieHeadless = { get: id => (apis[id] && apis[id].current) || null, config };
 function useApiFor(id) {
   const ref = useRef(null);
   apis[id] = ref;

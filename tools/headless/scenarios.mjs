@@ -370,6 +370,15 @@ Object.assign(SCENARIOS, {
     ['기준 시각이 2시간 흐른 뒤 다시 세기(refresh)', async p => {
       await advance(2 * 3600000)(p);
       await p.evaluate(() => document.querySelectorAll('#activity time').forEach(el => (window.CherrieHeadless ? window.CherrieHeadless.get(el).refresh() : window.Cherrie.timestamp.refresh(el))));
+    }, { wait: 400 }],
+    // 기준 시각의 차례(옛 00-core): config({ now })(함수도) 가 <html data-cherrie-now> 보다 먼저다
+    ['전역 기준 시각 config({ now: 함수 })가 data-cherrie-now 보다 먼저', async p => {
+      await p.evaluate(() => {
+        document.documentElement.setAttribute('data-cherrie-now', '2026-12-10T20:00:00+09:00');
+        // 옛 쪽·바닐라 헤드리스는 옛 전역 Cherrie.config(바닐라는 boot 가 헤드리스 설정으로 잇는다), React 쪽은 코어의 config
+        ((window.CherrieHeadless && window.CherrieHeadless.config) || window.Cherrie.config)({ now: () => '2026-12-11T09:00:00+09:00' });
+        document.querySelectorAll('[data-cherrie~="timestamp"]').forEach(el => (window.CherrieHeadless ? window.CherrieHeadless.get(el).refresh() : window.Cherrie.timestamp.refresh(el)));
+      });
     }, { wait: 400 }]
   ],
   Stat: [

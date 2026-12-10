@@ -20,7 +20,7 @@ const byEl = new WeakMap();
 function lookupByElement() {
   if (typeof window === 'undefined' || !window.CherrieHeadless) return;
   const byId = window.CherrieHeadless.get;
-  window.CherrieHeadless = { get: x => (typeof x === 'string' ? byId(x) : (byEl.get(x) && byEl.get(x).current) || null) };
+  window.CherrieHeadless = { ...window.CherrieHeadless, get: x => (typeof x === 'string' ? byId(x) : (byEl.get(x) && byEl.get(x).current) || null) };
 }
 
 /** 글자는 코어가 붙은 뒤에 센다. 서버 그리기에서는 빈 <time datetime> 이다 */
