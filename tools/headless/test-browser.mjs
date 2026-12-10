@@ -13,6 +13,7 @@ import { decodePNG } from '../capture/png.mjs';
 import { compareImages } from '../capture/image-check.mjs';
 import { createServer } from './serve.mjs';
 import { harness, SCENARIOS } from './scenarios.mjs';
+import { reviewChecks } from './review-checks.mjs';
 
 const shotsArg = process.argv.indexOf('--shots');
 const shotsDir = shotsArg > 0 ? process.argv[shotsArg + 1] : null;
@@ -155,6 +156,8 @@ try {
   assert.deepEqual(bareResult.cbOut, { out: 'busan', hidden: 'busan', name: 'city' });
   assert.deepEqual(bareResult.errors, []);
   console.log('PASS: 맨 쪽 — 클래스 0개로 대화상자·위험 확인·서랍 쌓기·메뉴·콤보박스가 동작한다');
+  // 반대 검토(PR #107)에서 나온 결함: 샘플 사이트·저장소 전체·연결 층
+  for (const [ok, msg] of await reviewChecks({ open })) { console.log(`${ok ? 'PASS' : '  ✗ FAIL'}: 검토 — ${msg}`); if (!ok) failed = true; }
   if (failed) { console.log('\nFAIL: 지금 미리보기와 다른 곳이 있다'); process.exitCode = 1; }
   else console.log('PASS: 세 부품(+서랍) 미리보기와 동작·캡처가 같다');
 } finally {
