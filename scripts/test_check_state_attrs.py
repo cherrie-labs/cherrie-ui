@@ -53,6 +53,10 @@ class CheckOldNames(unittest.TestCase):
         self.assertEqual(len(cs.check_old_names("root.setAttribute('data-loading', '')")), 1)
         self.assertEqual(cs.check_old_names('root.getAttribute("data-loading-text")'), [])
 
+    def test_data_active_is_flagged_anywhere(self):
+        self.assertEqual(len(cs.check_old_names("toggle.setAttribute('data-active', '')")), 1)
+        self.assertEqual(cs.check_old_names("data-active-color"), [])
+
     def test_new_names_are_allowed(self):
         self.assertEqual(cs.check_old_names('<li data-closing data-status="error" aria-busy="true" data-busy>'), [])
 

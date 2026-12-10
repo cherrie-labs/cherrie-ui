@@ -55,6 +55,18 @@ class ConvertStates(unittest.TestCase):
         self.assertEqual(conv('n.setAttribute("data-active", "")'), 'n.setAttribute("data-highlighted", "")')
         self.assertEqual(conv("data-active-color"), "data-active-color")
 
+    def test_stepper_root_number_becomes_step(self):
+        self.assertEqual(conv('<ol class="cherrie-stepper" data-current="2">'), '<ol class="cherrie-stepper" data-step="2">')
+        self.assertEqual(conv("el.setAttribute('data-current', '1')"), "el.setAttribute('data-current', '1')")
+        for text in ('<li aria-current="step">', '<li data-current>', '<li data-current="page">'):
+            self.assertEqual(conv(text), text, text)
+
+    def test_filter_toggle_active_is_left_and_reported(self):
+        line = '<button class="cherrie-filter-bar__sheet-toggle" data-active>필터 2</button>'
+        self.assertEqual(conv(line), line)
+        self.assertEqual(states.notices(line, RULES), {"filter-toggle-active": 1})
+        self.assertEqual(conv(line + '\n<li data-active>'), line + '\n<li data-highlighted>')
+
     def test_idempotent(self):
         once = conv('<li data-state="done" data-active><b data-state="closing"></b>')
         self.assertEqual(conv(once), once)

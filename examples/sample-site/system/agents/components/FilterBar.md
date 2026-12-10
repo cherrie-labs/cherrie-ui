@@ -16,7 +16,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add FilterB
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 12개(토큰 포함)와 스크립트 6개 · 아이콘 8개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 12.5KB · JS 약 12.8KB다(전체 압축판은 CSS 42.0KB · JS 117.5KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 12개(토큰 포함)와 스크립트 6개 · 아이콘 8개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 12.5KB · JS 약 12.8KB다(전체 압축판은 CSS 42.0KB · JS 117.4KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/bottom-sheet.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/field.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/filter-bar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/listbox.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/multi-select.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/spinner.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tag.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
@@ -296,7 +296,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add FilterB
 | `data-narrow`가 없는 `__group` | 그대로 남아 검색 칸·「필터 N」·동작 뒤에 이어진다. 검색 칸이 있으면 검색 칸이 첫 줄을 채워 둘째 줄로 가고, 없으면 자리가 남는 한 첫 줄에 남는다(상점 상품 목록의 정렬) |
 | `__sep` | 숨는다 |
 | `__actions` | 첫 줄 끝에 남는다. 글자를 `__action-label`에 담은 단추는 아이콘만 보이는 정사각 단추가 되고, 글자는 화면 낭독용 이름으로 남는다 |
-| `__sheet-toggle` | 평소 `display: none`. 접을 묶음이 있으면 스크립트가 검색 칸 뒤에 만든다 |
+| `__sheet-toggle` | 평소 `display: none`. 접을 묶음이 있으면 스크립트가 검색 칸 뒤에 만든다. 거르기가 하나라도 걸려 있으면 `aria-pressed="true"`, 없으면 `"false"`다 |
 
 「필터 N」 시트는 이렇게 움직인다(`data-cherrie="filter-bar"`, `src/js/filter-bar.js`).
 

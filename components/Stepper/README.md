@@ -37,7 +37,7 @@
 ## 행동
 
 - `Cherrie.stepper.set(el, index)`: `index`(0부터) 앞 단계를 끝남, 그 단계를 현재, 뒤를 예정으로 바꾼다. 단계 수와 같은 값을 주면 모두 끝난다. 바뀌면 `cherrie-stepper:change` 이벤트가 오른다. `get(el)`은 현재 번호를 돌려준다.
-- 처음 상태는 마크업의 `aria-current="step"` 위치(없으면 `data-current`)에서 읽는다.
+- 처음 상태는 마크업의 `aria-current="step"` 위치(없으면 루트의 `data-step="<번호>"`)에서 읽는다.
 - 단계 원은 누르는 요소가 아니다. 이동 단추는 소비자가 만든다.
 
 ## 움직임

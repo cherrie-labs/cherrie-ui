@@ -1,7 +1,7 @@
 """상태 속성 규칙을 지킨다(설계: 상태 규칙·공통 상태 사전). 어기면 종료 코드 1.
 
 1. data-state 는 어디에도 남기지 않는다. 열림은 data-open, 닫는 중은 data-closing, 진행 단계는 data-status="…"로 쓴다.
-2. 옛 이름 data-loading(→ aria-busy)은 쓰지 않는다(data-loading-text 같은 다른 속성은 괜찮다).
+2. 옛 이름 data-loading(→ aria-busy)과 data-active(→ data-highlighted, 토글 단추는 aria-pressed)는 쓰지 않는다(data-loading-text 같은 다른 속성은 괜찮다).
 3. 디자인 CSS(src/css)는 ARIA·브라우저 상태와 뜻이 같은 data-*(selected·checked·indeterminate·expanded·pressed·current·invalid·busy·disabled)를
    선택자로 읽지 않는다. 옛 키보드 강조 data-active 도 읽지 않는다(→ data-highlighted).
    스크립트가 뜨기 전에도, 스크립트 없는 부품에서도 화면이 맞게 칠해지려면 aria-*·:checked·[open] 을 읽어야 한다.
@@ -24,6 +24,7 @@ CSS_ALLOWED = {"date-range-input.css": {"data-disabled"}}
 OLD_NAMES = (
     (re.compile(r"data-state(?![-\w])"), "data-state 는 없앴다 — 열림 data-open · 닫는 중 data-closing · 진행 단계 data-status=\"…\""),
     (re.compile(r"data-loading(?![-\w])"), "data-loading 은 없앴다 — aria-busy=\"true\" 로 쓴다"),
+    (re.compile(r"data-active(?![-\w])"), "data-active 는 없앴다 — 키보드 강조는 data-highlighted, 토글 단추의 눌림은 aria-pressed"),
 )
 
 SKIP_DIRS = {"node_modules", "out", "dist", "agents", "lib", "migrate"}
@@ -83,7 +84,7 @@ def main():
     if bad:
         print("\n".join(bad))
         sys.exit(1)
-    print("data-state·data-loading 없음, 디자인 CSS 는 ARIA·브라우저 상태와 같은 뜻의 data-* 를 읽지 않음")
+    print("data-state·data-loading·data-active 없음, 디자인 CSS 는 ARIA·브라우저 상태와 같은 뜻의 data-* 를 읽지 않음")
 
 
 if __name__ == "__main__":

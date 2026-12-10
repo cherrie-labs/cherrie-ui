@@ -22,18 +22,18 @@
       const st = s.querySelector(".cherrie-stepper__status");
       if (st) st.textContent = ` (${label(el, kind)})`;
     });
-    el.setAttribute("data-current", String(index));
+    el.setAttribute("data-step", String(index));
     el.dispatchEvent(new CustomEvent("cherrie-stepper:change", { bubbles: true, detail: { index } }));
   }
 
   function get(idOrEl) {
     const el = Cherrie.byId(idOrEl);
-    return el ? parseInt(el.getAttribute("data-current"), 10) || 0 : 0;
+    return el ? parseInt(el.getAttribute("data-step"), 10) || 0 : 0;
   }
 
   Cherrie.register("stepper", el => {
     const cur = el.querySelector('.cherrie-stepper__step[aria-current="step"]');
-    const idx = cur ? steps(el).indexOf(cur) : parseInt(el.getAttribute("data-current"), 10) || 0;
+    const idx = cur ? steps(el).indexOf(cur) : parseInt(el.getAttribute("data-step"), 10) || 0;
     set(el, idx);
   });
 

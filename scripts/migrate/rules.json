@@ -1658,7 +1658,8 @@
    {
     "from": "data-active",
     "to": "data-highlighted",
-    "note": "키보드로 강조한 항목. 목록 상자·Select·Combobox·시간 입력·차트 막대."
+    "note": "키보드로 강조한 항목. 목록 상자·Select·Combobox·시간 입력·차트 막대. 한 줄에 sheet-toggle(FilterBar 토글)이 같이 있으면 바꾸지 않고 알린다.",
+    "skipLineWith": "sheet-toggle"
    }
   ],
   "notify": [
@@ -1673,7 +1674,16 @@
    {
     "pattern": "alertdialog-missing",
     "reason": "위험 단추(cherrie-btn--danger)가 든 <dialog> 에 role=\"alertdialog\" 가 없다. 첫 초점이 안전한 단추로 가려면 role=\"alertdialog\" 를 단다."
+   },
+   {
+    "pattern": "filter-toggle-active",
+    "reason": "FilterBar 토글의 data-active 는 없어졌다. 거르기가 걸리면 aria-pressed=\"true\", 아니면 \"false\"로 읽고 쓴다(CSS 는 [aria-pressed=\"true\"])."
    }
-  ]
+  ],
+  "step": {
+   "from": "data-current",
+   "to": "data-step",
+   "note": "Stepper 루트의 숫자 값(data-current=\"2\")만 data-step 으로 바꾼다. aria-current 와 값 없는 data-current 는 건드리지 않는다."
+  }
  }
 }

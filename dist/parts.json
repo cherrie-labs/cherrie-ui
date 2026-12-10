@@ -194,7 +194,7 @@
  },
  "size": {
   "dist/armatura.min.css": 43020,
-  "dist/armatura.min.js": 120350,
+  "dist/armatura.min.js": 120267,
   "dist/parts/tokens.min.css": 4259,
   "dist/parts/css/00-base.min.css": 1415,
   "dist/parts/css/accordion.min.css": 550,
@@ -322,7 +322,7 @@
   "dist/parts/js/drawer.min.js": 844,
   "dist/parts/js/example.min.js": 2878,
   "dist/parts/js/field.min.js": 1009,
-  "dist/parts/js/filter-bar.min.js": 1496,
+  "dist/parts/js/filter-bar.min.js": 1510,
   "dist/parts/js/form-layout.min.js": 587,
   "dist/parts/js/frame.min.js": 942,
   "dist/parts/js/hover-card.min.js": 777,

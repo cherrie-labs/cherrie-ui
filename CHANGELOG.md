@@ -35,6 +35,8 @@
 | Dialog의 첫 초점이 클래스 `cherrie-btn--danger`가 아니라 `role="alertdialog"`를 읽는다. 위험 확인의 안전한 단추는 바닥의 첫 닫기 단추(`data-cherrie-close`)다 | 위험 단추가 든 `<dialog>`에 `role="alertdialog"`를 단다(알림) |
 | Dialog가 서랍을 클래스 `cherrie-overlay--drawer`가 아니라 `data-cherrie="drawer"`로 가른다 | 서랍 마크업에 `data-cherrie="drawer"`가 있는지 확인한다(문서의 서랍 마크업은 이미 그렇다) |
 | Calendar 날짜 칸을 `td[data-selected]`가 아니라 `td[aria-selected="true"]`로 칠한다. `data-selected`는 `aria-selected`와 같은 값으로 함께 붙는다(범위의 가운데 날짜에도 붙는다) | 제품 CSS가 `td[data-selected]`로 끝 날짜만 골랐다면 `td[aria-selected="true"]:where(:not([data-range="middle"]))`로 바꾼다 |
+| Stepper 루트의 시작 번호가 `data-current="<번호>"`에서 `data-step="<번호>"`로 바뀌었다. `data-current`는 지금 위치를 뜻하는 이름이라 겹침을 없앴다 | 루트의 `data-current="2"`를 `data-step="2"`로 바꾼다(자동) |
+| FilterBar의 「필터 N」 단추(`cherrie-filter-bar__sheet-toggle`)가 거르기가 걸렸을 때 `data-active` 대신 `aria-pressed="true"`(없으면 `"false"`)와 값 없는 `data-pressed`를 단다 | 이 단추의 `data-active`를 읽던 제품 CSS·스크립트는 `[aria-pressed="true"]`로 바꾼다(알림) |
 
 디자인 CSS(`src/css`)는 이제 `aria-*`·`:checked`·`[open]` 같은 ARIA·브라우저 상태를 먼저 읽고, 같은 뜻의 `data-*`(`data-selected`·`data-disabled`·`data-busy` 같은 것)를 선택자로 읽지 않는다. `python3 scripts/check_state_attrs.py`가 이를 지킨다.
 
