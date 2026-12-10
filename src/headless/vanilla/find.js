@@ -75,6 +75,12 @@ export function readValue(rs, el, partEl) {
     return rs.default !== undefined ? rs.default : last;
   }
   let node = rs.part ? partEl(rs.part) : el;
+  if (node && rs.depth) {
+    // 그 선택자에 맞는 조상의 수(자신은 세지 않는다). 나무 항목의 깊이
+    let n = 0;
+    for (let p = node.parentElement; p; p = p.parentElement) if (p.matches(rs.depth)) n++;
+    return n;
+  }
   if (node && rs.ancestor) node = node.closest(rs.ancestor);
   if (node && rs.descendant) node = node.querySelector(rs.descendant);
   if (!node) return rs.default;

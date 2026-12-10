@@ -311,8 +311,12 @@ export interface ReadSpec {
   text?: true;
   /** 가장 가까운 조상 태그에서 읽기(option 의 optgroup label) */
   ancestor?: string;
-  /** 안쪽의 처음 맞는 요소에서 읽기(단추 안 아이콘의 data-icon). 계약 변경(0.2 7단계 list-b) */
+  /** 안쪽의 처음 맞는 요소에서 읽기(단추 안 아이콘의 data-icon, 나무 항목의 이름표). ancestor 다음에 본다. 계약 변경(0.2 7단계 list-b) */
   descendant?: string;
+  /** 그 선택자에 맞는 조상의 수(자신 제외). 나무 항목의 깊이. 있으면 다른 칸을 보지 않는다. 계약 변경(0.2 7단계) */
+  depth?: string;
+  /** 계약 변경(0.2 7단계): 처음 마크업에서만 읽는 값(고름·펼침·체크의 처음 상태). 그 뒤는 코어가 원천이라, 요소를 그리는 연결 층은 이 속성을 작성자 입력으로 보지 않는다(코어 묶음이 이긴다) */
+  initial?: boolean;
   /** attr 값이 이것과 같으면 true */
   equals?: string;
   /** attr 이 있으면 true */

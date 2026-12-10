@@ -15,6 +15,7 @@ import { segmented } from '../../src/headless/core/segmented.js';
 import { toolbar } from '../../src/headless/core/toolbar.js';
 import { contextMenu } from '../../src/headless/core/context-menu.js';
 import { commandPalette } from '../../src/headless/core/command-palette.js';
+import { list, rowList, treeList } from '../../src/headless/core/index.js';
 import { multiSelect } from '../../src/headless/core/multi-select.js';
 import { select } from '../../src/headless/core/select.js';
 
@@ -1198,6 +1199,102 @@ test('CommandPalette: ⌘K 듣개는 붙일 때 달고, 팔레트가 여럿이�
   a.takeEffects();
   a.send(l.then);
   assert.equal(a.getState().status, 'closing');
+});
+
+/* ── List·RowList·TreeList ── */
+test('List: 화살표는 초점만(끝에서 멈춤), Enter 가 고르고 cherrie-list:select, 꺼진·숨은 항목은 건너뜀', () => {
+  const items = [{ key: 'a', selected: false, value: 'all' }, { key: 'b', disabled: true, value: 'x' }, { key: 'c', selected: true, value: 'm' }, { key: 'd', hidden: true, value: 'h' }];
+  const m = list.create({ name: 'list', options: {}, ids: {}, items: { option: items } });
+  assert.equal(m.props('option', 'c').attrs.tabindex, '0', '고른 항목이 Tab 진입점');
+  assert.equal(m.props('option', 'a').attrs.tabindex, '-1');
+  assert.equal(m.props('option', 'b').attrs.tabindex, undefined, '꺼진 항목은 Tab 순서를 건드리지 않는다');
+  const e = fire(m, 'option', 'keydown', ev({ key: 'ArrowUp' }), info(), 'c');
+  assert.ok(e.prevented);
+  let fx = m.takeEffects();
+  assert.deepEqual(fx, [{ type: 'focus', target: { $part: 'option', key: 'a' } }], '꺼진 b 를 건너뛴다');
+  fire(m, 'option', 'keydown', ev({ key: 'ArrowUp' }), info(), 'a');
+  assert.equal(m.takeEffects()[0].target.key, 'a', '끝에서 멈춘다');
+  assert.equal(m.props('option', 'c').attrs['aria-selected'], 'true', '초점 이동은 고르지 않는다');
+  fire(m, 'option', 'keydown', ev({ key: 'Enter' }), info(), 'a');
+  fx = m.takeEffects();
+  assert.equal(fx[0].name, 'cherrie-list:select');
+  assert.equal(fx[0].detail.value, 'all');
+  assert.equal(m.props('option', 'a').attrs['aria-selected'], 'true');
+  assert.equal(m.props('option', 'a').attrs['data-selected'], true);
+  assert.equal(m.props('option', 'c').attrs['aria-selected'], 'false');
+  m.api.select('m');
+  assert.equal(m.props('option', 'c').attrs['aria-selected'], 'true', 'API select(value)');
+});
+
+test('RowList: 행 누르기·Enter 는 cherrie-row-list:open, 행 안 링크·단추를 거친 누르기와 행이 아닌 대상의 Enter 는 열지 않는다', () => {
+  const m = rowList.create({ name: 'row-list', options: {}, ids: {}, items: { row: [{ key: 'r1', dataKey: 't-0' }] } });
+  fire(m, 'row', 'click', ev(), info({ targetParts: ['row'] }), 'r1');
+  let fx = m.takeEffects();
+  assert.equal(fx[0].name, 'cherrie-row-list:open');
+  assert.deepEqual(fx[0].detail, { key: 't-0', row: { $part: 'row', key: 'r1' } });
+  fire(m, 'row', 'click', ev(), info({ targetParts: ['action', 'row'] }), 'r1');
+  assert.deepEqual(m.takeEffects(), []);
+  const e = fire(m, 'row', 'keydown', ev({ key: ' ' }), info({ self: true }), 'r1');
+  assert.ok(e.prevented);
+  assert.equal(m.takeEffects().length, 1);
+  fire(m, 'row', 'keydown', ev({ key: 'Enter' }), info({ self: false }), 'r1');
+  assert.deepEqual(m.takeEffects(), []);
+});
+
+test('TreeList: 보이는 항목 사이 이동, → 펼치기·첫 자식, ← 접기·부모, 글자 찾기, 묶음 숨김', () => {
+  // 프로젝트(가지, 펼침) > src(가지, 접힘) > App ; README
+  const items = [
+    { key: 'p', depth: 0, expanded: 'true', text: '프로젝트', value: 'p' },
+    { key: 's', depth: 1, expanded: 'false', text: 'src', value: 's' },
+    { key: 'a', depth: 2, expanded: null, text: 'App.tsx', value: 'a' },
+    { key: 'r', depth: 1, expanded: null, text: 'README.md', value: 'r', selected: true }
+  ];
+  const m = treeList.create({ name: 'tree-list', options: {}, ids: {}, items: { item: items, group: [{ key: 'gp' }, { key: 'gs' }] } });
+  assert.equal(m.props('item', 'r').attrs.tabindex, '0', '고른 항목이 Tab 진입점');
+  assert.equal(m.props('item', 'a').attrs['aria-expanded'], null, '끝 항목에는 aria-expanded 가 없다');
+  assert.equal(m.props('item', 's').attrs['aria-label'], 'src', '이름표 글자를 aria-label 로');
+  assert.equal(m.props('group', 'gs').attrs.hidden, true, '접힌 가지의 묶음은 숨는다');
+  assert.equal(m.props('group', 'gp').attrs.hidden, false);
+  const key = (k, at) => { fire(m, 'item', 'keydown', ev({ key: k }), info({ self: true }), at); return m.takeEffects(); };
+  assert.equal(key('ArrowDown', 's')[0].target.key, 'r', '접힌 src 의 자식(App)은 건너뛴다');
+  assert.deepEqual(types(key('ArrowRight', 's')), ['emit'], '→ 는 접힌 가지를 펼친다');
+  assert.equal(m.props('group', 'gs').attrs.hidden, false);
+  assert.equal(key('ArrowRight', 's')[0].target.key, 'a', '→ 다시 누르면 첫 자식');
+  assert.equal(key('ArrowLeft', 'a')[0].target.key, 's', '← 끝 항목은 부모로');
+  key('ArrowLeft', 's');
+  assert.equal(m.props('item', 's').attrs['aria-expanded'], 'false', '← 펼친 가지는 접는다');
+  const fx = key('r', 'p');
+  assert.equal(fx.find(f => f.type === 'focus').target.key, 'r', '글자 r 로 README');
+  assert.equal(fx.find(f => f.type === 'timer').ms, 700);
+  const sel = key('Enter', 's');
+  assert.equal(sel[0].name, 'cherrie-tree-list:select');
+  assert.equal(m.props('item', 's').attrs['aria-selected'], 'true');
+  assert.equal(m.props('item', 'r').attrs['aria-selected'], 'false');
+  fire(m, 'item', 'click', ev(), info({ targetParts: ['caret', 'item'] }), 'p');
+  assert.equal(m.props('item', 'p').attrs['aria-expanded'], 'false', '갈매기는 펼침만 바꾼다');
+  assert.equal(m.props('item', 'p').attrs['aria-selected'], 'false');
+  fire(m, 'item', 'click', ev(), info({ targetParts: ['item', 'group', 'item'] }), 'p');
+  assert.equal(m.props('item', 'p').attrs['aria-selected'], 'false', '자식 항목을 누른 것은 부모가 받지 않는다');
+});
+
+test('TreeList 체크: 부모 체크는 자손 모두, 일부면 mixed, 처음 상태도 자식으로 셈', () => {
+  const items = [
+    { key: 'p', depth: 0, expanded: 'true', text: 'p', checked: 'false' },
+    { key: 'a', depth: 1, expanded: null, text: 'a', checked: 'true' },
+    { key: 'b', depth: 1, expanded: null, text: 'b', checked: 'false' }
+  ];
+  const m = treeList.create({ name: 'tree-list', options: { checkable: true }, ids: {}, items: { item: items, group: [{ key: 'g' }] } });
+  assert.equal(m.props('root').attrs['aria-multiselectable'], 'true');
+  assert.equal(m.props('item', 'p').attrs['aria-checked'], 'mixed', '처음 상태도 자식으로 셈한다');
+  assert.equal(m.props('item', 'p').attrs['data-indeterminate'], true);
+  assert.equal(m.props('item', 'p').attrs['aria-selected'], null, '체크 트리는 aria-selected 를 쓰지 않는다');
+  fire(m, 'item', 'click', ev(), info({ targetParts: ['label', 'item'] }), 'p');
+  const fx = m.takeEffects();
+  assert.equal(fx.find(f => f.type === 'emit').name, 'cherrie-tree-list:check');
+  assert.equal(fx.find(f => f.type === 'emit').detail.checked, 'true');
+  assert.deepEqual(['p', 'a', 'b'].map(k => m.props('item', k).attrs['aria-checked']), ['true', 'true', 'true']);
+  fire(m, 'item', 'click', ev(), info({ targetParts: ['item'] }), 'b');
+  assert.deepEqual(['p', 'a', 'b'].map(k => m.props('item', k).attrs['aria-checked']), ['mixed', 'true', 'false']);
 });
 
 console.log(`\n${passed}개 통과${failed.length ? `, ${failed.length}개 실패` : ''}`);

@@ -41,6 +41,11 @@ export async function build() {
       icons[n][w] = svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
     }
   }
+  // 목록 묶음 A(List·RowList·TreeList) 쪽이 쓰는 아이콘. 폴더는 fill 굵기다
+  for (const [n, weights] of [['chat-circle', ['regular']], ['bell', ['regular']], ['caret-right', ['regular']], ['file', ['regular']], ['folder', ['fill']], ['folder-open', ['fill']]]) {
+    icons[n] = icons[n] || {};
+    for (const w of weights) icons[n][w] = (await fs.readFile(path.join(root, 'vendor/phosphor', w, `${n}.svg`), 'utf8')).replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+  }
   await fs.writeFile(path.join(OUT, 'demo-icons.json'), JSON.stringify(icons));
 
   const common = { bundle: true, jsx: 'transform', logLevel: 'error', define: { 'process.env.NODE_ENV': '"development"' }, loader: { '.jsx': 'jsx' } };

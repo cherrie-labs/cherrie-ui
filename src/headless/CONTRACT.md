@@ -73,7 +73,9 @@ React 연결 층은 찾기를 쓰지 않는다. 부위는 부품 컴포넌트(`<
 | `prop` | DOM 프로퍼티(`disabled`, `readOnly`, `value`) |
 | `text` | 글자 내용(앞뒤 공백 뺌) |
 | `ancestor` | 가장 가까운 그 태그 조상에서 읽기 |
-| `descendant` | 안쪽의 처음 맞는 요소에서 읽기 |
+| `descendant` | 안쪽의 처음 맞는 요소에서 읽기(단추 안 아이콘의 `data-icon`, 나무 항목의 이름표). `ancestor` 다음에 본다 |
+| `depth` | 그 선택자에 맞는 조상의 수(자신 제외). 나무 항목의 깊이 |
+| `initial` | 처음 마크업에서만 읽는 값. React·Vue 는 이 속성을 작성자 입력으로 보지 않아 코어 묶음이 이긴다(List·TreeList 의 고름·펼침·체크) |
 | `part` | 다른 부위에서 읽기(옵션 전용) |
 | `any` | 차례로 읽어 처음 참인 값 |
 | `number`, `default` | 수로 바꾸기, 비었을 때의 값 |
@@ -238,6 +240,13 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 - 기다리는 동안 칸을 떠나면 그 요청을 버린다. 불러오는 중(`aria-busy`)을 끄고, 다음에 열 때 다시 요청한다.
 - 한글 조합 중인 키(`isComposing`, Safari는 `keyCode` 229)는 고르기·이동에 쓰지 않는다.
 
+### TreeList
+
+- 항목의 깊이는 조상 `role="treeitem"` 수다. 가지 항목은 `aria-expanded`를 달고 바로 안에 `role="group"` 하나를 둔다. 묶음은 문서 차례로 가지 항목과 짝짓는다.
+- 항목 이름은 `[data-cherrie-part="label"]`의 글자다. 코어가 `aria-label`로 함께 적는다(`aria-labelledby`가 있으면 건드리지 않는다). 갈매기(`[data-cherrie-part="caret"]`)를 거친 누르기는 펼침만 바꾼다.
+- 사건 이름은 `cherrie-tree-list:select`·`:check`·`:toggle`이다. 옛 스크립트는 `cherrie-tree:*`를 냈다.
+- 체크 트리의 장식 체크 상자(`aria-hidden`)는 건드리지 않는다. 디자인 CSS가 항목의 `aria-checked`로 상자를 그린다.
+
 ## 계약 변경 기록
 
 | 판 | 바뀐 것 | 소비자가 할 일 |
@@ -257,6 +266,7 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 | 7단계(list-b) | 효과 `measure`·`observe-resize`·`fit`·`watch-overflow`, `ReadSpec.descendant` 추가(`set-prop`은 Select 줄의 것을 같이 쓴다). Toolbar·ToggleGroup 방향 옵션 `orientation`. 부품 ToggleButton·ToggleGroup·SegmentedControl·Toolbar | 직접 그리는 연결 층의 효과 실행기는 새 효과 넷을 처리한다(바닐라·React·Vue는 공용 `dom/effects.js`) |
 | 7단계 묶음 A(ContextMenu) | 이벤트 이름 `contextmenu`·`pointermove`·`pointerup`·`pointercancel`·`pointerover`, `NeutralEvent`의 `clientX`·`clientY`·`pointerType`·`shiftKey`(Alt·Ctrl·⌘ 는 Select 줄의 것을 같이 쓴다), `EventInfo.targetItems`, 효과 `place-point`·`measure-fit`·`listen`·`unlisten` 추가. 코어 명세의 내보낸 이름은 명세 이름의 낙타 꼴(`contextMenu`)이고 생성기 틀이 그 이름으로 가져온다 | 연결 층은 새 이벤트 이름을 프레임워크 꼴로 바꾸고(React `onContextMenu` 등), 중립 이벤트에 새 칸을 옮기고, `info`에 `targetItems`를 채운다. 효과는 공용 실행기가 한다 |
 | 7단계 묶음 A(CommandPalette) | `ComponentSpec.event`(알리는 사건 이름의 앞부분, 없으면 `cherrie-<name>`). Dialog 코어가 정의 `dialogDef(init, holder, { event })`와 `DIALOG_PARTS`·`DIALOG_CONTROLS`를 내보내 다른 부품이 감싸 쓴다 | 연결 층은 `on<사건>` prop 을 `spec.event` 앞부분으로 찾는다(React·Vue 공용 dom/instance.js 한 줄). 바닐라는 없음 |
+| 7단계(목록 묶음 A) | `ReadSpec.depth`(나무 항목의 깊이. 이름표는 list-b 줄의 `descendant`를 같이 쓴다, 수정 키는 Select 줄의 것을 같이 쓴다). `ReadSpec.initial`(처음 상태만 마크업에서). List·RowList·TreeList 명세 추가 | 연결 층의 값 읽기(`vanilla/find.js`의 `readValue`, React·Vue 는 같은 함수)에 `depth` 한 칸. `dom/instance.js`의 작성자 입력 목록이 `initial` 칸을 뺀다. 이벤트는 플랫폼 것을 그대로 넘기면 된다 |
 
 ## 요소를 그리는 연결 층(React·Vue)
 

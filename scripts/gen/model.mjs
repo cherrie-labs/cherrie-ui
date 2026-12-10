@@ -136,6 +136,7 @@ export async function buildModels() {
     }
     out.push({
       component: map.component, headless: map.headless, file,
+      // core/index.js 가 내보내는 이름: 명세 이름(tree-list)을 낙타 꼴(treeList)로
       parts: Object.values(parts),
       options: Object.keys(spec.options || {}),
       controls: Object.keys(spec.controls || {}),

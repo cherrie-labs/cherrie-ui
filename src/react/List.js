@@ -1,0 +1,68 @@
+/* 생성물 — 고치지 않는다. 원천: src/partmap/list.json + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */
+import * as React from "react";
+import { list as spec } from "../headless/core/index.js";
+import { createComponent } from "../headless/react/index.js";
+import { describe } from "../design/decorate.js";
+import { cx, icon } from "./shared.js";
+
+const h = React.createElement;
+const H = createComponent(spec, { decorate: describe, displayName: "List" });
+
+/** 헤드리스 부위 root. 단일 선택 목록. 이름(aria-label·aria-labelledby)은 작성자가 준다 */
+const ListRoot = React.forwardRef(function ListRoot({ className, children, card, divided, ...props }, ref) {
+  return h(H.Root, { "role": "listbox", ...props, ref, className: cx("cherrie-list", card && "cherrie-list--card", divided && "cherrie-list--divided", className) }, children);
+});
+ListRoot.displayName = "List.Root";
+
+/** 헤드리스 부위 option. 고르는 행. data-value 가 고른 값이다 */
+const ListItem = React.forwardRef(function ListItem({ className, children, ...props }, ref) {
+  return h(H.Option, { "role": "option", ...props, ref, className: cx("cherrie-list__row", className) }, children);
+});
+ListItem.displayName = "List.Item";
+
+/** 디자인만의 부위(span) */
+const ListLeading = React.forwardRef(function ListLeading({ as, className, children, ...props }, ref) {
+  return h(as || "span", { ...props, ref, className: cx("cherrie-list__leading", className) }, children);
+});
+ListLeading.displayName = "List.Leading";
+
+/** 디자인만의 부위(span) */
+const ListBody = React.forwardRef(function ListBody({ as, className, children, ...props }, ref) {
+  return h(as || "span", { ...props, ref, className: cx("cherrie-list__body", className) }, children);
+});
+ListBody.displayName = "List.Body";
+
+/** 디자인만의 부위(span) */
+const ListTitle = React.forwardRef(function ListTitle({ as, className, children, ...props }, ref) {
+  return h(as || "span", { ...props, ref, className: cx("cherrie-list__title", className) }, children);
+});
+ListTitle.displayName = "List.Title";
+
+/** 디자인만의 부위(span) */
+const ListDescription = React.forwardRef(function ListDescription({ as, className, children, ...props }, ref) {
+  return h(as || "span", { ...props, ref, className: cx("cherrie-list__description", className) }, children);
+});
+ListDescription.displayName = "List.Description";
+
+/** 디자인만의 부위(span) */
+const ListMeta = React.forwardRef(function ListMeta({ as, className, children, ...props }, ref) {
+  return h(as || "span", { ...props, ref, className: cx("cherrie-list__meta", className) }, children);
+});
+ListMeta.displayName = "List.Meta";
+
+/** 공급자. DOM 을 그리지 않는다. 옵션(없음)·제어 값(없음)·on<사건> 을 prop 으로 받는다 */
+export function List(props) {
+  return h(H, props);
+}
+// 만들어 넣는 부위(없음)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
+Object.assign(List, {
+  Root: ListRoot,
+  Item: ListItem,
+  Leading: ListLeading,
+  Body: ListBody,
+  Title: ListTitle,
+  Description: ListDescription,
+  Meta: ListMeta,
+  useApi: H.useApi,
+  Headless: H
+});

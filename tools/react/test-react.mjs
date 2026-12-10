@@ -36,6 +36,7 @@ const { open, compare } = harness({ browser, base, shotsDir });
 const pickArg = args.includes('--component') ? args[args.indexOf('--component') + 1].split(',') : null;  // --component Menu,Dialog
 const REACT_SCENARIOS = ['Dialog', 'Drawer', 'Menu', 'Combobox', 'MultiSelect', 'Select', 'ToggleButton', 'ToggleGroup', 'SegmentedControl'].filter(n => !pickArg || pickArg.includes(n)).map(n => [n, SCENARIOS[n]]);
 for (const n of ['ContextMenu', 'CommandPalette']) if (!pickArg || pickArg.includes(n)) REACT_SCENARIOS.push([n, SCENARIOS[n]]);
+for (const n of ['List', 'RowList', 'TreeList']) if (!pickArg || pickArg.includes(n)) REACT_SCENARIOS.push([n, SCENARIOS[n]]);
 
 /** 캡처 차이 허용(부품/장면 → 화소 수, 까닭). 따로 띄우면 같은 화소이고 장면을 이어 돌릴 때만 나는 차이만 적는다 */
 const SHOT_ALLOW = {
@@ -54,6 +55,15 @@ Object.assign(SHOT_ALLOW, {
   'MultiSelect/「ja」를 치면 걸러지고 첫 행 강조': { visible: 8, why: MS_ICON_EDGE },
   'MultiSelect/바깥을 누르면 닫히고 넘친 태그는 +N 으로': { visible: 2, why: MS_ICON_EDGE },
   'MultiSelect/최대 개수: 셋을 고르면 나머지가 꺼진다': { visible: 5, why: MS_ICON_EDGE }
+});
+
+Object.assign(SHOT_ALLOW, {
+  'TreeList/체크 트리: 폴더를 누르면 자손 모두 체크': { visible: 8, why: '체크 표시(✓·—) 획 가장자리 화소 4~6개. 확대해 보면 모양·자리가 같다(stroke-dashoffset 전환이 끝난 뒤 획의 래스터 반올림)' },
+  'TreeList/자식 하나를 풀면 부모는 mixed': { visible: 8, why: '체크 표시(✓·—) 획 가장자리 화소 4~6개. 확대해 보면 모양·자리가 같다(stroke-dashoffset 전환이 끝난 뒤 획의 래스터 반올림)' },
+  'List/둘째 항목을 누르면 초점과 고름이 옮겨 간다': { visible: 4, why: '아이콘 가장자리 화소 4개. 전체를 돌릴 때만 나고 --component List 로 따로 돌리면 0 이다(앞 쪽에서 남은 래스터 반올림)' },
+  'List/↑': { visible: 4, why: '아이콘 가장자리 화소 4개. 전체를 돌릴 때만 나고 --component List 로 따로 돌리면 0 이다(앞 쪽에서 남은 래스터 반올림)' },
+  'RowList/행을 누르면 열린다': { visible: 12, why: '초점 고리 가장자리 화소 11개가 돌릴 때마다 생기거나 없어진다(따로 돌리면 0)' },
+  'RowList/Tab 다음 행에서 Space': { visible: 12, why: '초점 고리 가장자리 화소 11개가 돌릴 때마다 생기거나 없어진다. 바닐라 견주기에서도 같은 걸음에 같은 수가 났다가 다시 돌리면 0 이다' }
 });
 
 let failed = false;

@@ -18,6 +18,7 @@ PILOT_SCRIPTS.push('select.js');
 PILOT_SCRIPTS.push('toggle-button.js', 'toggle-group.js', 'segmented.js', 'toolbar.js');
 PILOT_SCRIPTS.push('context-menu.js');
 PILOT_SCRIPTS.push('command-palette.js');
+PILOT_SCRIPTS.push('list.js', 'row-list.js', 'tree-list.js');
 
 /**
  * 미리보기 마크업에 더하는 것(부품별). 판정 자료 「클래스와 data-cherrie-part 를 둘 다 다는 부위」가 여기서 나온다.
@@ -77,6 +78,18 @@ MARKUP_EDITS.Select = [
   { part: null, from: /<div class="cherrie-select-wrap">/g, to: '<div class="cherrie-select-wrap" data-cherrie="select">' },
   { part: null, from: /Cherrie\.select\.open\("sel-d", \{ focus: false, sheet: false \}\)/g, to: 'CherrieHeadless.get(document.getElementById("sel-d").parentElement).open({ focus: false })' }
 ];
+Object.assign(MARKUP_EDITS, {
+  List: [],
+  RowList: [],
+  TreeList: [
+    // 이름표: 항목 글자(textContent)는 자손 항목의 이름까지 담는다. 자기 이름만 읽으려면 표시가 필요하다
+    { part: 'label', from: /(<span class="cherrie-tree__label")/g, to: '$1 data-cherrie-part="label"' },
+    // 갈매기: 누르면 펼침만 바꾼다. 장식 아이콘이라 role·네이티브 요소로 가를 수 없다
+    { part: 'caret', from: /(<i class="cherrie-icon cherrie-tree__caret")/g, to: '$1 data-cherrie-part="caret"' },
+    // 사건 이름을 부품 이름(cherrie-tree-list:*)으로 맞춘다. 옛 스크립트는 cherrie-tree:* 를 낸다
+    { part: null, page: true, from: /'cherrie-tree:(select|check)'/g, to: "'cherrie-tree-list:$1'" }
+  ]
+});
 
 const HEAD = `<link rel="stylesheet" href="../../dist/armatura.css">
 <link rel="stylesheet" href="../../tools/headless/compat-state.css">

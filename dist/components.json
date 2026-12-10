@@ -28,6 +28,7 @@
       "01-icons.js",
       "02-format.js",
       "app-shell.js",
+      "dialog.js",
       "drawer.js"
     ],
     "icons": [
@@ -76,6 +77,7 @@
       "01-icons.js",
       "02-format.js",
       "app-shell.js",
+      "dialog.js",
       "drawer.js",
       "sidebar.js"
     ],
@@ -306,15 +308,21 @@
       "avatar.css",
       "button.css",
       "chat.css",
+      "dialog.css",
+      "drawer.css",
       "icon.css",
       "zz-reduced-motion.css"
     ],
     "js": [
       "01-icons.js",
-      "chat.js"
+      "02-format.js",
+      "chat.js",
+      "dialog.js",
+      "drawer.js"
     ],
     "icons": [
       "arrow-down",
+      "arrow-left",
       "arrow-up",
       "check",
       "copy",
@@ -330,15 +338,21 @@
       "avatar.css",
       "button.css",
       "chat.css",
+      "dialog.css",
+      "drawer.css",
       "icon.css",
       "zz-reduced-motion.css"
     ],
     "js": [
       "01-icons.js",
-      "chat.js"
+      "02-format.js",
+      "chat.js",
+      "dialog.js",
+      "drawer.js"
     ],
     "icons": [
       "arrow-down",
+      "arrow-left",
       "arrow-up",
       "check",
       "copy",
@@ -379,10 +393,14 @@
     ],
     "js": [
       "01-icons.js",
+      "02-format.js",
       "bottom-sheet.js",
+      "dialog.js",
+      "drawer.js",
       "select.js"
     ],
     "icons": [
+      "arrow-left",
       "caret-down",
       "check",
       "trash",
@@ -394,15 +412,21 @@
       "00-base.css",
       "button.css",
       "code-block.css",
+      "dialog.css",
+      "drawer.css",
       "icon.css",
       "prose.css",
       "zz-reduced-motion.css"
     ],
     "js": [
       "01-icons.js",
-      "code-block.js"
+      "02-format.js",
+      "code-block.js",
+      "dialog.js",
+      "drawer.js"
     ],
     "icons": [
+      "arrow-left",
       "caret-down",
       "check",
       "copy",
@@ -414,6 +438,8 @@
       "00-base.css",
       "button.css",
       "combobox.css",
+      "dialog.css",
+      "drawer.css",
       "field.css",
       "icon.css",
       "listbox.css",
@@ -423,10 +449,14 @@
     ],
     "js": [
       "01-icons.js",
+      "02-format.js",
       "03-listbox.js",
-      "combobox.js"
+      "combobox.js",
+      "dialog.js",
+      "drawer.js"
     ],
     "icons": [
+      "arrow-left",
       "caret-down",
       "check",
       "globe-simple",
@@ -442,6 +472,8 @@
       "00-base.css",
       "button.css",
       "command-palette.css",
+      "dialog.css",
+      "drawer.css",
       "empty.css",
       "icon.css",
       "kbd.css",
@@ -450,9 +482,13 @@
     ],
     "js": [
       "01-icons.js",
-      "command-palette.js"
+      "02-format.js",
+      "command-palette.js",
+      "dialog.js",
+      "drawer.js"
     ],
     "icons": [
+      "arrow-left",
       "caret-right",
       "file-text",
       "gear",
@@ -468,15 +504,21 @@
       "avatar.css",
       "button.css",
       "chat.css",
+      "dialog.css",
+      "drawer.css",
       "icon.css",
       "zz-reduced-motion.css"
     ],
     "js": [
       "01-icons.js",
-      "chat.js"
+      "02-format.js",
+      "chat.js",
+      "dialog.js",
+      "drawer.js"
     ],
     "icons": [
       "arrow-down",
+      "arrow-left",
       "arrow-up",
       "check",
       "copy",
@@ -501,6 +543,8 @@
     "css": [
       "00-base.css",
       "context-menu.css",
+      "dialog.css",
+      "drawer.css",
       "icon.css",
       "kbd.css",
       "list.css",
@@ -511,9 +555,13 @@
     ],
     "js": [
       "01-icons.js",
-      "context-menu.js"
+      "02-format.js",
+      "context-menu.js",
+      "dialog.js",
+      "drawer.js"
     ],
     "icons": [
+      "arrow-left",
       "caret-right",
       "copy",
       "export",
@@ -529,6 +577,8 @@
       "button.css",
       "code-block.css",
       "copy-button.css",
+      "dialog.css",
+      "drawer.css",
       "icon.css",
       "prose.css",
       "table.css",
@@ -536,10 +586,14 @@
     ],
     "js": [
       "01-icons.js",
+      "02-format.js",
       "code-block.js",
-      "copy-button.js"
+      "copy-button.js",
+      "dialog.js",
+      "drawer.js"
     ],
     "icons": [
+      "arrow-left",
       "caret-down",
       "check",
       "copy",
@@ -572,13 +626,17 @@
     ],
     "js": [
       "01-icons.js",
+      "02-format.js",
       "bottom-sheet.js",
       "datatable.js",
+      "dialog.js",
+      "drawer.js",
       "menu.js",
       "select.js",
       "tabs.js"
     ],
     "icons": [
+      "arrow-left",
       "caret-down",
       "caret-left",
       "caret-right",
@@ -756,7 +814,9 @@
       "button.css",
       "cluster.css",
       "code-block.css",
+      "dialog.css",
       "do-dont.css",
+      "drawer.css",
       "icon.css",
       "kbd.css",
       "prose.css",
@@ -766,9 +826,13 @@
     ],
     "js": [
       "01-icons.js",
-      "code-block.js"
+      "02-format.js",
+      "code-block.js",
+      "dialog.js",
+      "drawer.js"
     ],
     "icons": [
+      "arrow-left",
       "caret-down",
       "check",
       "check-circle",
@@ -790,6 +854,7 @@
     "js": [
       "01-icons.js",
       "02-format.js",
+      "dialog.js",
       "drawer.js"
     ],
     "icons": [
@@ -823,6 +888,8 @@
       "cluster.css",
       "code-block.css",
       "copy-button.css",
+      "dialog.css",
+      "drawer.css",
       "example.css",
       "field.css",
       "icon.css",
@@ -841,10 +908,13 @@
       "chart.js",
       "code-block.js",
       "copy-button.js",
+      "dialog.js",
+      "drawer.js",
       "example.js",
       "segmented.js"
     ],
     "icons": [
+      "arrow-left",
       "caret-down",
       "check",
       "copy",
@@ -874,6 +944,8 @@
       "00-base.css",
       "bottom-sheet.css",
       "button.css",
+      "dialog.css",
+      "drawer.css",
       "field.css",
       "filter-bar.css",
       "icon.css",
@@ -885,12 +957,16 @@
     ],
     "js": [
       "01-icons.js",
+      "02-format.js",
       "03-listbox.js",
       "bottom-sheet.js",
+      "dialog.js",
+      "drawer.js",
       "filter-bar.js",
       "multi-select.js"
     ],
     "icons": [
+      "arrow-left",
       "caret-down",
       "check",
       "export",
@@ -922,11 +998,15 @@
     ],
     "js": [
       "01-icons.js",
+      "02-format.js",
       "bottom-sheet.js",
+      "dialog.js",
+      "drawer.js",
       "form-layout.js",
       "select.js"
     ],
     "icons": [
+      "arrow-left",
       "caret-down",
       "check",
       "trash",
@@ -980,10 +1060,14 @@
     ],
     "js": [
       "01-icons.js",
+      "02-format.js",
       "bottom-sheet.js",
+      "dialog.js",
+      "drawer.js",
       "select.js"
     ],
     "icons": [
+      "arrow-left",
       "caret-down",
       "check",
       "trash",
@@ -1089,6 +1173,8 @@
       "badge.css",
       "button.css",
       "card.css",
+      "dialog.css",
+      "drawer.css",
       "icon.css",
       "inline-confirm.css",
       "metadata-list.css",
@@ -1097,9 +1183,13 @@
     ],
     "js": [
       "01-icons.js",
+      "02-format.js",
+      "dialog.js",
+      "drawer.js",
       "inline-confirm.js"
     ],
     "icons": [
+      "arrow-left",
       "trash",
       "warning-circle"
     ]
@@ -1164,6 +1254,8 @@
       "card.css",
       "code-block.css",
       "diagram.css",
+      "dialog.css",
+      "drawer.css",
       "field.css",
       "grid.css",
       "icon.css",
@@ -1180,10 +1272,13 @@
       "02-format.js",
       "code-block.js",
       "diagram-render.js",
+      "dialog.js",
+      "drawer.js",
       "markdown.js",
       "mermaid.js"
     ],
     "icons": [
+      "arrow-left",
       "caret-down",
       "check",
       "copy",
@@ -1222,6 +1317,8 @@
       "alert.css",
       "button.css",
       "diagram.css",
+      "dialog.css",
+      "drawer.css",
       "icon.css",
       "mermaid.css",
       "skeleton.css",
@@ -1234,9 +1331,12 @@
       "01-icons.js",
       "02-format.js",
       "diagram-render.js",
+      "dialog.js",
+      "drawer.js",
       "mermaid.js"
     ],
     "icons": [
+      "arrow-left",
       "check",
       "copy",
       "trash",
@@ -1248,6 +1348,8 @@
       "00-base.css",
       "badge.css",
       "button.css",
+      "dialog.css",
+      "drawer.css",
       "icon.css",
       "link.css",
       "metadata-list.css",
@@ -1255,9 +1357,13 @@
     ],
     "js": [
       "01-icons.js",
+      "02-format.js",
+      "dialog.js",
+      "drawer.js",
       "metadata-list.js"
     ],
     "icons": [
+      "arrow-left",
       "check",
       "copy",
       "trash"
@@ -1295,6 +1401,8 @@
     "css": [
       "00-base.css",
       "button.css",
+      "dialog.css",
+      "drawer.css",
       "field.css",
       "icon.css",
       "listbox.css",
@@ -1305,10 +1413,14 @@
     ],
     "js": [
       "01-icons.js",
+      "02-format.js",
       "03-listbox.js",
+      "dialog.js",
+      "drawer.js",
       "multi-select.js"
     ],
     "icons": [
+      "arrow-left",
       "caret-down",
       "check",
       "plus",
@@ -1320,6 +1432,8 @@
   "NumberInput": {
     "css": [
       "00-base.css",
+      "dialog.css",
+      "drawer.css",
       "field.css",
       "icon.css",
       "number-input.css",
@@ -1327,9 +1441,13 @@
     ],
     "js": [
       "01-icons.js",
+      "02-format.js",
+      "dialog.js",
+      "drawer.js",
       "number-input.js"
     ],
     "icons": [
+      "arrow-left",
       "trash",
       "warning-circle"
     ]
@@ -1338,6 +1456,8 @@
     "css": [
       "00-base.css",
       "button.css",
+      "dialog.css",
+      "drawer.css",
       "field.css",
       "icon.css",
       "otp-input.css",
@@ -1345,9 +1465,13 @@
     ],
     "js": [
       "01-icons.js",
+      "02-format.js",
+      "dialog.js",
+      "drawer.js",
       "otp-input.js"
     ],
     "icons": [
+      "arrow-left",
       "trash",
       "warning-circle"
     ]
@@ -1405,6 +1529,7 @@
       "02-format.js",
       "app-shell.js",
       "code-block.js",
+      "dialog.js",
       "drawer.js",
       "mobile-nav.js",
       "sidebar.js",
@@ -1568,10 +1693,14 @@
     ],
     "js": [
       "01-icons.js",
+      "02-format.js",
       "bottom-sheet.js",
+      "dialog.js",
+      "drawer.js",
       "select.js"
     ],
     "icons": [
+      "arrow-left",
       "caret-down",
       "check",
       "trash",
@@ -1671,10 +1800,14 @@
     ],
     "js": [
       "01-icons.js",
+      "02-format.js",
       "bottom-sheet.js",
+      "dialog.js",
+      "drawer.js",
       "select.js"
     ],
     "icons": [
+      "arrow-left",
       "caret-down",
       "check",
       "trash",
@@ -1772,6 +1905,8 @@
       "app-shell.css",
       "button.css",
       "code-block.css",
+      "dialog.css",
+      "drawer.css",
       "heading.css",
       "icon.css",
       "page.css",
@@ -1783,10 +1918,14 @@
     ],
     "js": [
       "01-icons.js",
+      "02-format.js",
       "code-block.js",
+      "dialog.js",
+      "drawer.js",
       "table-of-contents.js"
     ],
     "icons": [
+      "arrow-left",
       "caret-down",
       "check",
       "copy",
@@ -1821,6 +1960,8 @@
     "css": [
       "00-base.css",
       "button.css",
+      "dialog.css",
+      "drawer.css",
       "field.css",
       "icon.css",
       "listbox.css",
@@ -1833,9 +1974,12 @@
       "01-icons.js",
       "02-format.js",
       "03-listbox.js",
+      "dialog.js",
+      "drawer.js",
       "tag-input.js"
     ],
     "icons": [
+      "arrow-left",
       "check",
       "plus",
       "trash",
@@ -1867,6 +2011,7 @@
       "app-shell.js",
       "chat.js",
       "code-block.js",
+      "dialog.js",
       "drawer.js",
       "sidebar.js",
       "toast.js"
@@ -1920,6 +2065,7 @@
       "app-shell.js",
       "bottom-sheet.js",
       "chat.js",
+      "dialog.js",
       "drawer.js",
       "select.js",
       "sidebar.js",
@@ -1977,6 +2123,7 @@
       "app-shell.js",
       "calendar.js",
       "chart.js",
+      "dialog.js",
       "drawer.js",
       "segmented.js",
       "sidebar.js"
@@ -2007,6 +2154,8 @@
       "card.css",
       "cluster.css",
       "code-block.css",
+      "dialog.css",
+      "drawer.css",
       "grid.css",
       "icon.css",
       "mobile-nav.css",
@@ -2021,7 +2170,10 @@
     ],
     "js": [
       "01-icons.js",
+      "02-format.js",
       "code-block.js",
+      "dialog.js",
+      "drawer.js",
       "mobile-nav.js",
       "table-of-contents.js",
       "top-nav.js"
@@ -2046,7 +2198,9 @@
       "alert.css",
       "button.css",
       "check.css",
+      "dialog.css",
       "divider.css",
+      "drawer.css",
       "field.css",
       "icon.css",
       "link.css",
@@ -2059,10 +2213,14 @@
     ],
     "js": [
       "01-icons.js",
+      "02-format.js",
+      "dialog.js",
+      "drawer.js",
       "field.js",
       "toast.js"
     ],
     "icons": [
+      "arrow-left",
       "eye",
       "trash",
       "warning-circle"
@@ -2112,6 +2270,7 @@
       "bottom-sheet.js",
       "calendar.js",
       "chart.js",
+      "dialog.js",
       "drawer.js",
       "filter-bar.js",
       "multi-select.js",
@@ -2251,6 +2410,7 @@
       "app-shell.js",
       "chat.js",
       "code-block.js",
+      "dialog.js",
       "drawer.js",
       "sidebar.js",
       "toast.js"
@@ -2307,6 +2467,7 @@
       "app-shell.js",
       "chart.js",
       "chat.js",
+      "dialog.js",
       "drawer.js",
       "sidebar.js"
     ],
@@ -2353,6 +2514,7 @@
       "02-format.js",
       "app-shell.js",
       "code-block.js",
+      "dialog.js",
       "drawer.js",
       "sidebar.js",
       "table-of-contents.js"
@@ -2411,6 +2573,7 @@
       "02-format.js",
       "app-shell.js",
       "bottom-sheet.js",
+      "dialog.js",
       "drawer.js",
       "menu.js",
       "segmented.js",
@@ -2478,6 +2641,7 @@
       "01-icons.js",
       "02-format.js",
       "app-shell.js",
+      "dialog.js",
       "drawer.js",
       "sidebar.js",
       "toast.js"
@@ -2539,12 +2703,16 @@
     ],
     "js": [
       "01-icons.js",
+      "02-format.js",
       "bottom-sheet.js",
+      "dialog.js",
+      "drawer.js",
       "form-layout.js",
       "select.js",
       "toast.js"
     ],
     "icons": [
+      "arrow-left",
       "caret-down",
       "caret-right",
       "check",
@@ -2636,6 +2804,7 @@
       "calendar.js",
       "chart.js",
       "code-block.js",
+      "dialog.js",
       "drawer.js",
       "list.js",
       "segmented.js",
@@ -2703,6 +2872,7 @@
       "02-format.js",
       "app-shell.js",
       "datatable.js",
+      "dialog.js",
       "drawer.js",
       "inline-confirm.js",
       "sidebar.js",
@@ -2905,6 +3075,7 @@
       "calendar.js",
       "chart.js",
       "datatable.js",
+      "dialog.js",
       "drawer.js",
       "filter-bar.js",
       "menu.js",
@@ -2944,6 +3115,8 @@
       "card.css",
       "cluster.css",
       "code-block.css",
+      "dialog.css",
+      "drawer.css",
       "field.css",
       "icon.css",
       "prose.css",
@@ -2954,9 +3127,12 @@
     "js": [
       "01-icons.js",
       "02-format.js",
-      "code-block.js"
+      "code-block.js",
+      "dialog.js",
+      "drawer.js"
     ],
     "icons": [
+      "arrow-left",
       "caret-down",
       "check",
       "copy",
@@ -3053,6 +3229,8 @@
       "button.css",
       "cluster.css",
       "code-block.css",
+      "dialog.css",
+      "drawer.css",
       "icon.css",
       "list.css",
       "prose.css",
@@ -3065,9 +3243,12 @@
       "01-icons.js",
       "02-format.js",
       "code-block.js",
+      "dialog.js",
+      "drawer.js",
       "timestamp.js"
     ],
     "icons": [
+      "arrow-left",
       "caret-down",
       "check",
       "copy",
@@ -3114,6 +3295,8 @@
   "ToggleGroup": {
     "css": [
       "00-base.css",
+      "dialog.css",
+      "drawer.css",
       "icon.css",
       "toggle-button.css",
       "toggle-group.css",
@@ -3121,10 +3304,14 @@
     ],
     "js": [
       "01-icons.js",
+      "02-format.js",
+      "dialog.js",
+      "drawer.js",
       "toggle-button.js",
       "toggle-group.js"
     ],
     "icons": [
+      "arrow-left",
       "text-align-center",
       "text-align-left",
       "text-align-right",
@@ -3137,6 +3324,8 @@
       "00-base.css",
       "button.css",
       "context-menu.css",
+      "dialog.css",
+      "drawer.css",
       "icon.css",
       "menu.css",
       "segmented.css",
@@ -3148,6 +3337,9 @@
     ],
     "js": [
       "01-icons.js",
+      "02-format.js",
+      "dialog.js",
+      "drawer.js",
       "menu.js",
       "segmented.js",
       "toggle-button.js",
@@ -3155,6 +3347,7 @@
       "toolbar.js"
     ],
     "icons": [
+      "arrow-left",
       "arrow-u-up-left",
       "arrow-u-up-right",
       "check",
@@ -3226,15 +3419,21 @@
     "css": [
       "00-base.css",
       "check.css",
+      "dialog.css",
+      "drawer.css",
       "icon.css",
       "tree-list.css",
       "zz-reduced-motion.css"
     ],
     "js": [
       "01-icons.js",
+      "02-format.js",
+      "dialog.js",
+      "drawer.js",
       "tree-list.js"
     ],
     "icons": [
+      "arrow-left",
       "caret-right",
       "file",
       "folder",
