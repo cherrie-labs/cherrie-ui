@@ -183,7 +183,7 @@ export function coreTests(t) {
     assert.equal(m3.props('error', 'f').attrs.hidden, false);
   });
 
-  test('aria-invalid 합치기(dom/attr-merge.js): 한 쪽이라도 "true" 면 "true", 다른 속성은 나중 쪽이 이긴다', () => {
+  test('aria-invalid·data-invalid 합치기(dom/attr-merge.js): 한 쪽이라도 켜면 켜지고, 다른 속성은 나중 쪽이 이긴다', () => {
     assert.equal(stackAttr('aria-invalid', 'true', 'false'), 'true');
     assert.equal(stackAttr('aria-invalid', 'false', 'true'), 'true');
     assert.equal(stackAttr('aria-invalid', 'false', 'false'), 'false');
@@ -197,6 +197,15 @@ export function coreTests(t) {
     assert.deepEqual(kept, { 'aria-invalid': 'true', id: 'x' });
     assert.equal(out['aria-invalid'], 'false');
     assert.equal(keepAuthorTrue(out, { 'aria-invalid': 'false' }), out);
+    // 짝 data-invalid(값 없는 속성): 있으면 켜짐. 폼 검사가 켠 것을 부품의 「없음」(false)이 지우지 않는다
+    assert.equal(stackAttr('data-invalid', '', false), '');
+    assert.equal(stackAttr('data-invalid', true, false), true);
+    assert.equal(stackAttr('data-invalid', false, true), true);
+    assert.equal(stackAttr('data-invalid', undefined, false), false);
+    assert.deepEqual(mergeBundles([{ attrs: { 'data-invalid': true } }, { attrs: { 'data-invalid': false } }]).attrs, { 'data-invalid': true });
+    assert.deepEqual(keepAuthorTrue({ 'data-invalid': false }, { 'data-invalid': '' }), { 'data-invalid': '' });
+    const plain = { 'data-invalid': false };
+    assert.equal(keepAuthorTrue(plain, { 'data-invalid': false }), plain);
   });
 }
 /** React 쪽(tools/react/pages/input/TextField.jsx)이 있으면 true. 아이콘: React 쪽이 쓰는 대응표 밖 아이콘 */

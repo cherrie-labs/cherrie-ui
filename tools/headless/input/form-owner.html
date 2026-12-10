@@ -31,6 +31,17 @@
       <label for="fo-code">코드</label>
       <input id="fo-code" name="code" type="text" value="x">
     </div>
+    <!-- 빈 필수 칸: 폼 검사는 틀렸다고, 부품은 아직 오류가 없다고 본다. aria-invalid 와 data-invalid 가 함께 켜져야 한다 -->
+    <div data-cherrie-part="field" id="fo-cnt-field">
+      <label for="fo-cnt">개수</label>
+      <div data-cherrie="number-input" id="fo-cnt-root" data-min="0" data-max="20" data-step="1" data-name="cnt">
+        <input id="fo-cnt" type="text" required>
+      </div>
+    </div>
+    <div data-cherrie="date-input" id="fo-day-root" data-name="day" data-required>
+      <label for="fo-day">날짜</label>
+      <input id="fo-day" placeholder="YYYY-MM-DD" required>
+    </div>
     <button type="submit" id="fo-submit">보내기</button>
   </form>
 </body>
