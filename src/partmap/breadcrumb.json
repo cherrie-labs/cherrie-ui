@@ -1,0 +1,54 @@
+{
+  "component": "Breadcrumb",
+  "static": true,
+  "parts": {
+    "root": {
+      "main": true,
+      "tag": "nav",
+      "class": "cherrie-breadcrumb",
+      "note": "작성자가 aria-label 을 단다"
+    },
+    "list": {
+      "name": "List",
+      "tag": "ol",
+      "class": "cherrie-breadcrumb__list",
+      "in": "root"
+    },
+    "item": {
+      "name": "Item",
+      "tag": "li",
+      "class": "cherrie-breadcrumb__item",
+      "in": "list"
+    },
+    "link": {
+      "name": "Link",
+      "tag": "a",
+      "class": "cherrie-breadcrumb__link",
+      "in": "item"
+    },
+    "sep": {
+      "name": "Separator",
+      "tag": "span",
+      "class": "cherrie-breadcrumb__sep",
+      "props": {
+        "aria-hidden": "true"
+      },
+      "in": "item"
+    },
+    "current": {
+      "name": "Current",
+      "tag": "span",
+      "class": "cherrie-breadcrumb__current",
+      "props": {
+        "aria-current": "page"
+      },
+      "in": "item"
+    },
+    "more": {
+      "name": "More",
+      "tag": "button",
+      "class": "cherrie-breadcrumb__more",
+      "in": "item"
+    }
+  }
+}

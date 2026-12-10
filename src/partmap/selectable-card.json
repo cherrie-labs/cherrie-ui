@@ -1,0 +1,72 @@
+{
+  "component": "SelectableCard",
+  "static": true,
+  "parts": {
+    "root": {
+      "main": true,
+      "tag": "label",
+      "class": "cherrie-selectable-card",
+      "variants": {
+        "check": {
+          "true": "cherrie-selectable-card--check"
+        }
+      },
+      "note": "안에 SelectableCard.Input(라디오·체크박스)을 둔다"
+    },
+    "list": {
+      "name": "List",
+      "tag": "ul",
+      "class": "cherrie-selectable-card__list",
+      "in": "root",
+      "note": "카드 안 짧은 목록"
+    },
+    "input": {
+      "name": "Input",
+      "tag": "input",
+      "class": "cherrie-selectable-card__input",
+      "props": {
+        "type": "radio"
+      },
+      "in": "root",
+      "note": "기본은 라디오. 체크박스 카드는 type=\"checkbox\""
+    },
+    "body": {
+      "name": "Body",
+      "tag": "span",
+      "class": "cherrie-selectable-card__body",
+      "in": "root"
+    },
+    "head": {
+      "name": "Header",
+      "tag": "span",
+      "class": "cherrie-selectable-card__head",
+      "in": "body"
+    },
+    "price": {
+      "name": "Price",
+      "tag": "span",
+      "class": "cherrie-selectable-card__price",
+      "in": "head"
+    },
+    "desc": {
+      "name": "Description",
+      "tag": "span",
+      "class": "cherrie-selectable-card__desc",
+      "in": "body"
+    },
+    "mark": {
+      "name": "Mark",
+      "tag": "span",
+      "class": "cherrie-selectable-card__mark",
+      "props": {
+        "aria-hidden": "true"
+      },
+      "in": "root"
+    },
+    "group": {
+      "name": "Group",
+      "tag": "fieldset",
+      "class": "cherrie-selectable-card-group"
+    }
+  }
+}

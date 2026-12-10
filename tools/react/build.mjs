@@ -1,7 +1,8 @@
 // React 시범 쪽 묶기. esbuild 로 tools/react/.build/ 에 낸다. 저장소 루트에는 의존성을 두지 않는다.
 //   npm ci --prefix tools/react && npm ci --prefix tools/react/r18   (처음 한 번)
 //   node tools/react/build.mjs
-// 낸 것: styled.js·styled-18.js(브라우저, React 19·18), ssr.mjs·ssr-18.mjs(node), tailwind.js·tailwind.css, controlled·edge(-18).js, vue-dialog.js, demo-icons.json
+// 낸 것: styled.js·styled-18.js(브라우저, React 19·18), ssr.mjs·ssr-18.mjs(node), tailwind.js·tailwind.css, controlled·edge(-18).js, vue-dialog.js, demo-icons.json,
+//        static-react(-18).mjs·static-vue.mjs(코어 없는 부품의 서버 그리기, node)
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs/promises';
 import { createRequire } from 'node:module';
@@ -58,6 +59,11 @@ export async function build() {
     esbuild.build({ ...common, entryPoints: [path.join(here, 'pages/entry.jsx')], outfile: path.join(OUT, 'styled-18.js'), format: 'esm', plugins: [r18] }),
     esbuild.build({ ...common, entryPoints: [path.join(here, 'pages/ssr.jsx')], outfile: path.join(OUT, 'ssr.mjs'), format: 'esm', ...node, plugins: [r19] }),
     esbuild.build({ ...common, entryPoints: [path.join(here, 'pages/ssr.jsx')], outfile: path.join(OUT, 'ssr-18.mjs'), format: 'esm', ...node, plugins: [r18] }),
+    // 코어 없는 부품(순수 표현 부품)의 서버 그리기: React 19·18, Vue(tools/react/test-static.mjs)
+    esbuild.build({ ...common, entryPoints: [path.join(here, 'pages/static-react.jsx')], outfile: path.join(OUT, 'static-react.mjs'), format: 'esm', ...node, plugins: [r19] }),
+    esbuild.build({ ...common, entryPoints: [path.join(here, 'pages/static-react.jsx')], outfile: path.join(OUT, 'static-react-18.mjs'), format: 'esm', ...node, plugins: [r18] }),
+    esbuild.build({ ...common, entryPoints: [path.join(here, 'pages/static-vue.js')], outfile: path.join(OUT, 'static-vue.mjs'), format: 'esm', ...node, plugins: [r19],
+      define: { ...common.define, __VUE_OPTIONS_API__: 'false', __VUE_PROD_DEVTOOLS__: 'false' } }),
     esbuild.build({ ...common, entryPoints: [path.join(here, 'pages/tailwind.jsx')], outfile: path.join(OUT, 'tailwind.js'), format: 'esm', plugins: [r19] }),
     esbuild.build({ ...common, entryPoints: [path.join(here, 'pages/controlled.jsx')], outfile: path.join(OUT, 'controlled.js'), format: 'esm', plugins: [r19] }),
     esbuild.build({ ...common, entryPoints: [path.join(here, 'pages/controlled.jsx')], outfile: path.join(OUT, 'controlled-18.js'), format: 'esm', plugins: [r18] }),

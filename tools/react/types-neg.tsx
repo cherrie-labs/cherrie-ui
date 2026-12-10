@@ -1,7 +1,7 @@
 // .d.ts 반례: 잘못 쓴 코드는 tsc 가 막아야 한다. 막지 않으면 「쓰이지 않은 @ts-expect-error」로 tsc 가 실패한다.
 //   test-react.mjs --only types 가 types-check.tsx 와 함께 돌린다
 import * as React from 'react';
-import { Dialog, Menu, Combobox, List, TreeList } from '../../src/react/index.js';
+import { Dialog, Menu, Combobox, Button, Stack, Text, Table, StatusDot, Heading, TextField, Divider, List, TreeList } from '../../src/react/index.js';
 
 export const bad = () => {
   const input = React.useRef<HTMLInputElement>(null);
@@ -31,6 +31,28 @@ export const bad = () => {
       <TreeList expanded="p" />
       {/* @ts-expect-error 만들어 넣는 부위는 공개 부위가 아니다 */}
       <Combobox.Listbox />
+      {/* @ts-expect-error 없는 단추 모양 */}
+      <Button variant="fancy" />
+      {/* @ts-expect-error 참·거짓 변형에 글자 */}
+      <Button block="yes" />
+      {/* @ts-expect-error 없는 간격 */}
+      <Stack gap={5} />
+      {/* @ts-expect-error clamp 는 2·3 만 */}
+      <Text clamp={4} />
+      {/* @ts-expect-error 칸 변형은 부위마다 다르다(Table 에는 column 이 없다) */}
+      <Table column="num" />
+      {/* @ts-expect-error ref 요소는 부위 태그(<button>)의 것 */}
+      <Button ref={input} />
+      {/* @ts-expect-error 없는 tone */}
+      <StatusDot tone="purple" />
+      {/* @ts-expect-error 단추 변형 이름은 iconOnly 다(네이티브 icon 속성이 아니다) */}
+      <Button icon />
+      {/* @ts-expect-error 제목 글자 크기 변형은 size 다 */}
+      <Heading level="1" />
+      {/* @ts-expect-error 입력 칸의 size 는 크기 변형이라 숫자(네이티브 size)를 받지 않는다 */}
+      <TextField size={20} />
+      {/* @ts-expect-error 구분선 방향은 orientation 이다 */}
+      <Divider vertical />
     </>
   );
 };

@@ -1,7 +1,7 @@
 // .d.ts 확인: 스타일 입힌 부품(src/react/index.d.ts)과 헤드리스 연결 층(src/headless/react/index.d.ts)의 타입으로 짠 코드가 tsc 를 지나는가.
 //   node_modules/.bin/tsc -p tools/react/tsconfig.json   (test-react.mjs 가 부른다)
 import * as React from 'react';
-import { Dialog, Menu, Combobox, Drawer, CherrieRoot, List, TreeList } from '../../src/react/index.js';
+import { Dialog, Menu, Combobox, Drawer, CherrieRoot, Button, Card, Stack, Text, AspectRatio, Table, Progress, StatusDot, TextField, DoDont, List, TreeList } from '../../src/react/index.js';
 import { createComponent } from '../../src/headless/react/index.js';
 import { dialog } from '../../src/headless/core/index.js';
 
@@ -35,6 +35,19 @@ export function App() {
         <Combobox.Field><Combobox.InputGroup><Combobox.Input /></Combobox.InputGroup></Combobox.Field>
       </Combobox>
       <H><H.Root as="dialog" /></H>
+      {/* 코어 없는 부품(순수 표현 부품): 변형은 허용 값으로 막히고, 숫자 꼴 값은 숫자도 받고, as 로 태그를 바꾼다 */}
+      <Button variant="key" size="lg" block iconOnly disabled onClick={e => e.currentTarget.blur()}>저장</Button>
+      <Card as="a" href="#" interactive><Card.Header><Card.Title>제목</Card.Title></Card.Header><Card.Body>본문</Card.Body></Card>
+      <Stack gap={16} align="center"><Text size="sm" tone="muted" clamp={2} truncate>글</Text></Stack>
+      <Stack gap="tight" />
+      <AspectRatio ratio="16:9" role="img" aria-label="자리" />
+      <Table density="compact"><Table.Head><Table.Row><Table.HeaderCell column="num">금액</Table.HeaderCell></Table.Row></Table.Head></Table>
+      <Progress tone="success" aria-label="진행" aria-valuenow={60}><Progress.Bar style={{ width: '60%' }} /></Progress>
+      <StatusDot tone="success" live hollow />
+      <Button as="a" href="#" variant="primary">링크 단추</Button>
+      <TextField.Field measure="short"><TextField.Label htmlFor="a">이름<TextField.Optional>(선택)</TextField.Optional></TextField.Label><TextField id="a" size="sm" aria-invalid /></TextField.Field>
+      <TextField as="textarea" rows={3} />
+      <DoDont><DoDont.Item verdict="dont" /></DoDont>
     </CherrieRoot>
   );
 }

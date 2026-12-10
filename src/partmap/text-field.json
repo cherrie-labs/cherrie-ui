@@ -1,0 +1,78 @@
+{
+  "component": "TextField",
+  "static": true,
+  "parts": {
+    "root": {
+      "main": true,
+      "tag": "input",
+      "class": "cherrie-input",
+      "allowNative": [
+        "size"
+      ],
+      "variants": {
+        "size": {
+          "sm": "cherrie-input--sm",
+          "lg": "cherrie-input--lg"
+        }
+      },
+      "states": [
+        "[aria-invalid=true]",
+        "[disabled]"
+      ],
+      "note": "크기 변형 prop size 가 input 의 네이티브 size(글자 수)를 대신한다(타입에서 네이티브 size 를 뺀다). 여러 줄은 as=\"textarea\". 검사는 폼의 data-cherrie=\"field-validate\"(field.js)가 따로 한다"
+    },
+    "field": {
+      "name": "Field",
+      "tag": "div",
+      "class": "cherrie-field",
+      "variants": {
+        "measure": {
+          "short": "cherrie-field--short",
+          "medium": "cherrie-field--medium"
+        }
+      }
+    },
+    "label": {
+      "name": "Label",
+      "tag": "label",
+      "class": "cherrie-field__label",
+      "in": "field"
+    },
+    "opt": {
+      "name": "Optional",
+      "tag": "span",
+      "class": "cherrie-field__opt",
+      "in": "label"
+    },
+    "help": {
+      "name": "Help",
+      "tag": "div",
+      "class": "cherrie-field__help",
+      "in": "field"
+    },
+    "error": {
+      "name": "Error",
+      "tag": "div",
+      "class": "cherrie-field__error",
+      "in": "field"
+    },
+    "count": {
+      "name": "Count",
+      "tag": "div",
+      "class": "cherrie-field__count",
+      "in": "field"
+    },
+    "wrap": {
+      "name": "Wrap",
+      "tag": "div",
+      "class": "cherrie-input-wrap",
+      "in": "field"
+    },
+    "wrapEnd": {
+      "name": "WrapEnd",
+      "tag": "span",
+      "class": "cherrie-input-wrap__end",
+      "in": "wrap"
+    }
+  }
+}

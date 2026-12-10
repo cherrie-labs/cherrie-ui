@@ -1,0 +1,189 @@
+{
+  "component": "Table",
+  "static": true,
+  "parts": {
+    "root": {
+      "main": true,
+      "tag": "table",
+      "class": "cherrie-table",
+      "variants": {
+        "density": {
+          "compact": "cherrie-table--compact",
+          "comfortable": "cherrie-table--comfortable"
+        },
+        "fixed": {
+          "true": "cherrie-table--fixed"
+        },
+        "single": {
+          "true": "cherrie-table--single"
+        },
+        "stack": {
+          "true": "cherrie-table--stack"
+        }
+      },
+      "note": "가로로 넘치면 Table.Wrap 으로 감싼다"
+    },
+    "wrap": {
+      "name": "Wrap",
+      "tag": "div",
+      "class": "cherrie-table-wrap",
+      "variants": {
+        "scroll": {
+          "true": "cherrie-table-wrap--scroll"
+        },
+        "stack": {
+          "true": "cherrie-table-wrap--stack"
+        }
+      }
+    },
+    "head": {
+      "name": "Head",
+      "tag": "thead",
+      "in": "root"
+    },
+    "body": {
+      "name": "Body",
+      "tag": "tbody",
+      "in": "root"
+    },
+    "row": {
+      "name": "Row",
+      "tag": "tr",
+      "variants": {
+        "interactive": {
+          "true": "cherrie-table__row--interactive"
+        }
+      },
+      "in": "root"
+    },
+    "th": {
+      "name": "HeaderCell",
+      "tag": "th",
+      "props": {
+        "scope": "col"
+      },
+      "variants": {
+        "column": {
+          "primary": "cherrie-table__primary",
+          "num": "cherrie-table__num",
+          "select": "cherrie-table__select",
+          "actions": "cherrie-table__actions",
+          "nowrap": "cherrie-table__nowrap"
+        },
+        "sticky": {
+          "true": "cherrie-table__sticky"
+        }
+      },
+      "states": [
+        "[aria-sort]"
+      ],
+      "in": "row"
+    },
+    "cell": {
+      "name": "Cell",
+      "tag": "td",
+      "variants": {
+        "column": {
+          "primary": "cherrie-table__primary",
+          "num": "cherrie-table__num",
+          "select": "cherrie-table__select",
+          "actions": "cherrie-table__actions",
+          "nowrap": "cherrie-table__nowrap",
+          "muted": "cherrie-table__muted",
+          "danger": "cherrie-table__danger"
+        },
+        "sticky": {
+          "true": "cherrie-table__sticky"
+        }
+      },
+      "in": "row"
+    },
+    "sort": {
+      "name": "Sort",
+      "tag": "button",
+      "class": "cherrie-table__sort",
+      "in": "th"
+    },
+    "expand": {
+      "name": "Expand",
+      "tag": "button",
+      "class": "cherrie-table__expand",
+      "states": [
+        "[aria-expanded]"
+      ],
+      "in": "cell"
+    },
+    "primary": {
+      "name": "Primary",
+      "tag": "span",
+      "class": "cherrie-table__primary",
+      "in": "cell"
+    },
+    "sub": {
+      "name": "Sub",
+      "tag": "span",
+      "class": "cherrie-table__sub",
+      "in": "cell"
+    },
+    "truncate": {
+      "name": "Truncate",
+      "tag": "span",
+      "class": "cherrie-table__truncate",
+      "in": "cell"
+    },
+    "sortUp": {
+      "name": "SortUp",
+      "tag": "polyline",
+      "class": "cherrie-table__sort-up",
+      "props": {
+        "points": "7 9 12 4 17 9"
+      },
+      "in": "sort",
+      "note": "정렬 화살표 svg 안의 위쪽 선(aria-sort 에 따라 켜짐)"
+    },
+    "sortDown": {
+      "name": "SortDown",
+      "tag": "polyline",
+      "class": "cherrie-table__sort-down",
+      "props": {
+        "points": "7 15 12 20 17 15"
+      },
+      "in": "sort",
+      "note": "정렬 화살표 svg 안의 아래쪽 선"
+    },
+    "detail": {
+      "name": "Detail",
+      "tag": "tr",
+      "class": "cherrie-table__detail",
+      "in": "body",
+      "note": "펼침 행"
+    },
+    "empty": {
+      "name": "Empty",
+      "tag": "tr",
+      "class": "cherrie-table__empty",
+      "in": "body",
+      "note": "빈 상태 행"
+    },
+    "loading": {
+      "name": "Loading",
+      "tag": "tr",
+      "class": "cherrie-table__loading",
+      "in": "body",
+      "note": "불러오는 중 행"
+    },
+    "group": {
+      "name": "Group",
+      "tag": "tr",
+      "class": "cherrie-table__group",
+      "in": "body",
+      "note": "묶음 제목 행"
+    },
+    "groupName": {
+      "name": "GroupName",
+      "tag": "span",
+      "class": "cherrie-table__group-name",
+      "in": "group"
+    }
+  }
+}

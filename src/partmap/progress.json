@@ -1,0 +1,102 @@
+{
+  "component": "Progress",
+  "static": true,
+  "parts": {
+    "root": {
+      "main": true,
+      "tag": "div",
+      "class": "cherrie-progress",
+      "props": {
+        "role": "progressbar"
+      },
+      "propsWhen": {
+        "aria-valuenow": {
+          "aria-valuemin": "0",
+          "aria-valuemax": "100"
+        }
+      },
+      "variants": {
+        "tone": {
+          "success": "cherrie-progress--success",
+          "warning": "cherrie-progress--warning",
+          "danger": "cherrie-progress--danger"
+        },
+        "size": {
+          "sm": "cherrie-progress--sm"
+        },
+        "indeterminate": {
+          "true": "cherrie-progress--indeterminate"
+        }
+      },
+      "states": [
+        "[aria-valuenow]"
+      ],
+      "note": "작성자가 aria-label 또는 aria-labelledby 와 aria-valuenow 를 단다. 막대 폭은 Bar 의 style"
+    },
+    "bar": {
+      "name": "Bar",
+      "tag": "div",
+      "class": "cherrie-progress__bar",
+      "in": "root"
+    },
+    "field": {
+      "name": "Field",
+      "tag": "div",
+      "class": "cherrie-progress-field"
+    },
+    "head": {
+      "name": "FieldHead",
+      "tag": "div",
+      "class": "cherrie-progress-field__head",
+      "in": "field"
+    },
+    "label": {
+      "name": "FieldLabel",
+      "tag": "span",
+      "class": "cherrie-progress-field__label",
+      "in": "head"
+    },
+    "value": {
+      "name": "FieldValue",
+      "tag": "span",
+      "class": "cherrie-progress-field__value",
+      "in": "head"
+    },
+    "track": {
+      "name": "Track",
+      "tag": "div",
+      "class": "cherrie-progress-track",
+      "in": "field"
+    },
+    "mark": {
+      "name": "Mark",
+      "tag": "span",
+      "class": "cherrie-progress__mark",
+      "props": {
+        "aria-hidden": "true"
+      },
+      "in": "track"
+    },
+    "markLabel": {
+      "name": "MarkLabel",
+      "tag": "span",
+      "class": "cherrie-progress__mark-label",
+      "in": "track"
+    },
+    "steps": {
+      "name": "Steps",
+      "tag": "ol",
+      "class": "cherrie-progress-steps"
+    },
+    "step": {
+      "name": "Step",
+      "tag": "li",
+      "class": "cherrie-progress-steps__step",
+      "states": [
+        "[data-status=done]",
+        "[aria-current=step]"
+      ],
+      "in": "steps"
+    }
+  }
+}

@@ -52,3 +52,46 @@ node tools/headless/test-partmap.mjs
 ```
 
 생성물을 손으로 고치지 않는다. 손으로 고칠 일이 생기면 표에 칸을 더하거나 틀을 고친다. `tools/capture/test-built-fresh.mjs`가 생성물과 생성기 출력이 한 글자라도 다르면 실패한다.
+
+## 코어 없는 부품(순수 표현 부품)
+
+스크립트(행동)가 없고 CSS 클래스만 있는 부품(Button, Card, Alert, Table …)은 코어 명세가 없다. 이런 부품은 맨 위에 `"static": true`를 달고 `headless`를 달지 않는다. 부위는 모두 태그 하나(`design`)로 그려지고, 부품 자신인 부위는 이름이 `root`이고 `"main": true`를 단다.
+
+```json
+{
+  "component": "Button",
+  "static": true,
+  "parts": {
+    "root": { "main": true, "tag": "button", "class": "cherrie-btn", "props": { "type": "button" },
+      "variants": { "variant": { "primary": "cherrie-btn--primary" }, "block": { "true": "cherrie-btn--block" } } }
+  }
+}
+```
+
+| 칸 | 뜻 |
+| --- | --- |
+| `static` | 코어 없는 부품. 생성 부품은 공급자·헤드리스 연결 층 없이 `forwardRef` 컴포넌트(Vue는 `defineComponent`)만 낸다 |
+| `parts.root.main` | 부품 자신. `<Button>`이 이 부위이고, 나머지 부위는 `<Card.Header>`처럼 붙는다. `name`은 달지 않는다 |
+| `parts.<부위>.tag` | 기본 태그(없으면 `div`). 호출 쪽이 `as`로 바꾼다(`<Card as="a" href>`) |
+| `parts.<부위>.props` | 기본 prop. 이름에 따라 붙는 조건이 둘로 갈린다. 태그에 묶인 속성(`type`, `scope`)은 그 부위의 기본 태그일 때만 붙는다(`<Table.HeaderCell as="td">`에는 `scope`가 없다). 그 밖의 속성(`role`, `aria-*`, `points` …)은 `as`를 바꿔도 늘 붙는다(`<Breadcrumb.Current as="a">`는 `aria-current="page"`를 지킨다). 끄려면 호출 쪽이 `undefined`를 넘긴다. 어느 쪽인지는 `scripts/gen/attrs.mjs`의 `TAG_BOUND` 한 곳에서 정한다 |
+| `parts.<부위>.propsWhen` | 조건부 기본 prop(`"aria-label": { "role": "img" }`, 앞에 `!`를 붙이면 그 prop이 없을 때: `"!aria-label": { "aria-hidden": "true" }`). 기본 태그일 때만 붙는다 |
+| 결과 태그가 `button`일 때 | 대응표에 적지 않아도 `type="button"`이 붙는다(작성자가 `type`을 주면 그것). 폼 안에서 제출로 새는 것을 막는 늘 같은 규칙이다 |
+| `parts.<부위>.variantTags` | 변형이 태그와 속성을 정한다(`"orientation": { "vertical": { "tag": "span", "props": { "role": "separator" } } }`). 우선순위는 `as` > 변형이 정한 태그 > 기본 태그이고, `as`를 직접 주면 변형이 정한 속성은 붙지 않는다 |
+| `parts.<부위>.asIcon`·`iconWeight` | 부위 자신이 아이콘(`svg`)이다(`Blockquote.Mark`). 아이콘 이름과 굵기(`regular`·`bold`·`fill`)를 적는다. 굵기는 `icons.js`에 필요한 것만 들어간다 |
+| `parts.<부위>.wrapText` | 글자 덩어리가 정확히 하나일 때만 `{ "part": "<부위>", "unless": "<변형>" }`의 부위로 감싼다(바닐라 `badge-text` 스크립트와 같은 규칙. `Badge`는 `count`일 때 제외) |
+| `parts.<부위>.allowNative` | 변형 이름이 네이티브 속성 이름과 겹쳐도 허용한다(`TextField`의 `size`). 생성 타입이 그 네이티브 속성을 뺀다 |
+| `parts.<부위>.variants` | prop → 값 → 클래스. 값은 타입에서 허용 값으로 막힌다. 값이 숫자 꼴(`"16"`)이면 숫자도 받는다(`<Stack gap={16}>`). 키가 `true` 하나뿐이면 참·거짓 prop이다 |
+| `parts.<부위>.states` | 디자인 CSS가 읽는 상태(문서용). 상태는 prop이 아니라 ARIA·네이티브 속성(`disabled`, `aria-busy`, `aria-current`)을 그대로 넘긴다 |
+
+변형 이름 규칙(스키마 검사가 어기면 멈춘다)
+
+- 모양 변형은 `variant`, 크기는 `size`, 밀도는 `density`, 방향은 `orientation`, 본문 폭은 `measure`(`width`는 네이티브 속성 이름이라 쓰지 않는다), 칸·열 수는 `columns`다. 여러 부품에서 같은 뜻이면 같은 이름을 쓴다(`Heading`의 크기는 `size`, `Alert`·`Card`의 모양은 `variant`).
+- 예약 이름(`as`, `className`, `children`, `icon` …)과 네이티브 HTML 속성 이름(`type`, `title`, `width`, `disabled` …)은 쓸 수 없다. 단추의 아이콘 전용 모양은 `iconOnly`다. `size`만은 변형 이름이 우선이라 `input`·`select` 부위에서 쓰려면 `allowNative`에 적는다.
+- 참·거짓 변형은 키가 `true` 하나뿐이다. 참·거짓과 글자 값을 섞을 수 없다.
+- 상태(`disabled`, `aria-*`)는 변형이 아니라 네이티브 속성이다.
+
+`Table.Wrap`의 넘침 감지(`.cherrie-table-wrap`이 가로로 넘치면 스크립트가 표시를 다는 일)는 행동이라 이 틀의 몫이 아니다. 헤드리스로 옮기는 묶음(E)이 맡는다. 지금은 바닐라 스크립트가 있을 때만 켜진다.
+
+코어가 없으므로 `vnode`·`iconSlots`는 쓸 수 없고, 코어 부위와의 일관성 검사는 건너뛴다. 클래스 존재 검사와 아이콘 검사는 같다.
+
+`node tools/react/test-static.mjs`가 생성한 React(19·18)·Vue 부품을 서버에서 그려 지금 `components/*/preview.html`의 요소와 같은 DOM인지 본다(부위별로 미리보기의 모든 요소를 되풀어 그리고, 대표 마크업은 부품을 겹쳐 짜서 견준다). 대응표가 미리보기를 설명하지 못하면(풀리지 않는 부품 클래스, 대부분의 요소가 다는데 기본 prop에 없는 속성, 허용 목록 밖의 `as`) 그것만으로 실패한다. 대응표를 메모리에서 깨뜨려 이 시험이 잡는지 보는 양성 대조도 함께 돈다. `node tools/headless/test-partmap.mjs`의 완전성 검사는 CSS·미리보기·README에 나오는 부품 클래스가 대응표에 모두 있는지 본다(일부러 뺀 것은 `COMPLETE_IGNORE`에 까닭과 함께 적는다). 타입은 `tools/react/types-check.tsx`·`types-neg.tsx`가 본다.

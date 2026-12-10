@@ -155,8 +155,8 @@ async function compare(component, scenario, o = {}) {
       await before.page.mouse.move(0, 0); await after.page.mouse.move(0, 0);
       for (const pg of [before.page, after.page]) await pg.addStyleTag({ content: '* { caret-color: transparent !important; }' });
       await Promise.all([waitAnimations(before.page), waitAnimations(after.page)]);
-      // 쪽 전체를 한 번 다시 그린 뒤 찍는다. 부분 다시 그리기만 거친 초점 고리 모서리는 같은 쪽끼리 찍어도
-      // 안티에일리어싱이 달라진다(말풍선 장면에서 옛 미리보기끼리 견줘도 24화소가 오락가락했다)
+      // 쪽 전체를 한 번 다시 그린 뒤 찍는다. 부분 다시 그리기만 거친 가장자리는 같은 쪽끼리 찍어도
+      // 안티에일리어싱이 달라진다(7단계 묶음 B가 찾은 흔들림)
       await Promise.all([before.page, after.page].map(pg => pg.evaluate(() => new Promise(r => {
         const b = document.body; b.style.opacity = '0.99'; void b.offsetHeight;
         requestAnimationFrame(() => { b.style.opacity = ''; requestAnimationFrame(() => requestAnimationFrame(r)); });

@@ -4,6 +4,7 @@
 // 다른 프레임워크는 이 파일과 같은 꼴의 틀 하나(files(models) → { 경로: 내용 })를 더한다.
 
 import { specExport } from './model.mjs';
+import { staticReactFile, staticReactDts, STATIC_DTS_HEAD, REACT_SHARED_EXTRA } from './static-react.mjs';
 
 const HEAD = src => `/* 생성물 — 고치지 않는다. 원천: ${src} + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */\n`;
 const q = s => JSON.stringify(s);
@@ -41,6 +42,7 @@ const pascalOf = (m, name) => m.parts.find(p => p.name === name).Name;
 
 /** @param {import('./model.mjs').ComponentModel} m */
 function componentFile(m) {
+  if (m.static) return staticReactFile(m, HEAD(m.file));
   const parts = m.parts.filter(p => p.kind !== 'vnode');
   // 만들어 넣는 부위를 쓰는 부위보다 먼저 선언한다
   const order = [...parts.filter(p => p.generated), ...parts.filter(p => !p.generated)];
@@ -79,15 +81,17 @@ export const cx = (...list) => list.filter(Boolean).join(" ") || undefined;
 const HTML = new Map();
 const html = s => { if (!HTML.has(s)) HTML.set(s, { __html: s }); return HTML.get(s); };
 
-/** 아이콘 하나. 바닐라 아이콘 런타임(<i class="cherrie-icon" data-icon>)이 만드는 svg 와 같은 꼴이다 */
-export function icon(name, weight) {
+/** 아이콘 하나. 바닐라 아이콘 런타임(<i class="cherrie-icon" data-icon>)이 만드는 svg 와 같은 꼴이다. extra 는 svg 에 더하는 속성(className 은 합친다) */
+export function icon(name, weight, extra) {
   const w = iconWeight(name, weight);
+  const { className, ...rest } = extra || {};
   return React.createElement("svg", {
-    viewBox: "0 0 256 256", fill: "currentColor", className: "cherrie-icon", "data-icon": name, "data-weight": w, "aria-hidden": "true",
+    viewBox: "0 0 256 256", fill: "currentColor", "data-icon": name, "data-weight": w, "aria-hidden": "true", ...rest,
+    className: cx("cherrie-icon", className),
     dangerouslySetInnerHTML: html(iconInner(name, w) || "")
   });
 }
-`;
+${REACT_SHARED_EXTRA}`;
 }
 
 function indexFile(models) {
@@ -112,6 +116,7 @@ function dtsFile(models) {
   const ctlType = t => (t === 'boolean' ? 'boolean' : t === 'string' ? 'string' : t === 'string[]' ? 'readonly string[]' : 'unknown');
   const ctlIn = t => (t === 'string' ? 'string | null' : t === 'string[]' ? 'readonly string[] | null' : ctlType(t));
   const comp = m => {
+    if (m.static) return staticReactDts(m);
     const own = [
       // 제어 값과 이름이 같은 옵션(Dialog 의 open)은 제어 값으로만 적는다
       ...m.options.filter(o => !m.controls.includes(o)).map(o => `${o}?: ${m.optionTypes[o]}`),
@@ -140,7 +145,8 @@ export interface ProviderProps {
 
 ${models.map(comp).join('\n\n')}
 
-export declare function icon(name: string, weight?: "regular" | "bold" | "fill"): React.ReactElement;
+${STATIC_DTS_HEAD}
+export declare function icon(name: string, weight?: "regular" | "bold" | "fill", extra?: Record<string, any>): React.ReactElement;
 export declare function addIcons(data: Record<string, Partial<Record<"regular" | "bold" | "fill", string>>>): void;
 export { createComponent, CherrieRoot } from "../headless/react/index.js";
 `;

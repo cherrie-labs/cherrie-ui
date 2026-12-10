@@ -4,7 +4,7 @@
 //   node tools/react/test-react.mjs --quick        React 19 한 판만
 //   node tools/react/test-react.mjs --shots <폴더>  캡처를 남긴다
 //   node tools/react/test-react.mjs --component Menu  고른 부품만(견주기·SSR)
-//   node tools/react/test-react.mjs --only tailwind  한 절만(types · ssr · compare · controlled · edge · vue · tailwind)
+//   node tools/react/test-react.mjs --only tailwind  한 절만(types · ssr · compare · controlled · edge · vue · tailwind · static)
 // 장면(걸음)은 헤드리스 바닐라 시험과 같은 것(tools/headless/scenarios.mjs)을 쓴다.
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
@@ -42,8 +42,7 @@ if (!pickArg || pickArg.includes('Toolbar')) REACT_SCENARIOS.push(['Toolbar', SC
 // Select 의 바닥 시트(390px 손가락 화면). 쪽은 Select 의 것을 쓴다(이름 끝 Sheet 를 뗀다)
 if (!pickArg || pickArg.includes('Select')) REACT_SCENARIOS.push(['SelectSheet', SCENARIOS.SelectSheet]);
 
-/** 캡처 차이 허용(부품/장면 → 화소 수, 까닭). 따로 띄우면 같은 화소이고 장면을 이어 돌릴 때만 나는 차이만 적는다 */
-// 캡처 허용: 「부품/걸음 이름」 → { visible, why }. 원인을 확인하기 전에는 아무것도 적지 않는다(눈으로 같아도 허용으로 덮지 않는다)
+/** 캡처 차이 허용(부품/장면 → 화소 수, 까닭). 원인을 확인하기 전에는 아무것도 적지 않는다(눈으로 같아도 허용으로 덮지 않는다) */
 const SHOT_ALLOW = {};
 
 let failed = false;
@@ -419,6 +418,13 @@ try {
     errors.forEach(e => fail(`Tailwind 쪽 콘솔: ${e}`));
     await page.close();
     console.log(`\nTailwind 쪽: 확인 ${checks.length}개 — ${checks.join(' / ')}`);
+  }
+
+  /* 코어 없는 부품(순수 표현 부품): 생성한 React·Vue 부품이 지금 미리보기와 같은 DOM 을 낸다(SSR, test-static.mjs) */
+  if (want('static')) {
+    try {
+      execFileSync(process.execPath, [path.join(here, 'test-static.mjs'), ...(quick ? ['--quick'] : [])], { stdio: 'inherit' });
+    } catch { fail('코어 없는 부품의 서버 그리기 견주기(test-static.mjs)'); }
   }
 
   if (failed) { console.log('\nFAIL'); process.exitCode = 1; }

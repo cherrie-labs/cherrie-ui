@@ -1,0 +1,20 @@
+{
+  "component": "ButtonGroup",
+  "static": true,
+  "parts": {
+    "root": {
+      "main": true,
+      "tag": "div",
+      "class": "cherrie-button-group",
+      "props": {
+        "role": "group"
+      },
+      "variants": {
+        "orientation": {
+          "vertical": "cherrie-button-group--vertical"
+        }
+      },
+      "note": "작성자가 aria-label 을 단다"
+    }
+  }
+}

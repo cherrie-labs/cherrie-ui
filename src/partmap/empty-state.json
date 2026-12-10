@@ -1,0 +1,52 @@
+{
+  "component": "EmptyState",
+  "static": true,
+  "parts": {
+    "root": {
+      "main": true,
+      "tag": "section",
+      "class": "cherrie-empty",
+      "variants": {
+        "tone": {
+          "danger": "cherrie-empty--danger"
+        },
+        "density": {
+          "compact": "cherrie-empty--compact"
+        }
+      },
+      "note": "불러오기 실패는 tone=\"danger\" + role=\"alert\""
+    },
+    "mark": {
+      "name": "Mark",
+      "tag": "div",
+      "class": "cherrie-empty__mark",
+      "variants": {
+        "art": {
+          "true": "cherrie-empty__mark--art"
+        },
+        "wiggle": {
+          "true": "cherrie-empty__mark--wiggle"
+        }
+      },
+      "in": "root"
+    },
+    "title": {
+      "name": "Title",
+      "tag": "h3",
+      "class": "cherrie-empty__title",
+      "in": "root"
+    },
+    "text": {
+      "name": "Text",
+      "tag": "p",
+      "class": "cherrie-empty__text",
+      "in": "root"
+    },
+    "actions": {
+      "name": "Actions",
+      "tag": "div",
+      "class": "cherrie-empty__actions",
+      "in": "root"
+    }
+  }
+}

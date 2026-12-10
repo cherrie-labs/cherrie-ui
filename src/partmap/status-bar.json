@@ -1,0 +1,72 @@
+{
+  "component": "StatusBar",
+  "static": true,
+  "parts": {
+    "root": {
+      "main": true,
+      "tag": "div",
+      "class": "cherrie-status-bar",
+      "props": {
+        "role": "img"
+      },
+      "variants": {
+        "size": {
+          "lg": "cherrie-status-bar--lg"
+        }
+      },
+      "note": "작성자가 수치를 말하는 aria-label 을 단다"
+    },
+    "seg": {
+      "name": "Segment",
+      "tag": "i",
+      "class": "cherrie-status-bar__seg",
+      "variants": {
+        "tone": {
+          "success": "cherrie-status-bar__seg--success",
+          "warning": "cherrie-status-bar__seg--warning",
+          "danger": "cherrie-status-bar__seg--danger",
+          "info": "cherrie-status-bar__seg--info",
+          "later": "cherrie-status-bar__seg--later"
+        }
+      },
+      "in": "root"
+    },
+    "legend": {
+      "name": "Legend",
+      "tag": "ul",
+      "class": "cherrie-status-bar__legend"
+    },
+    "key": {
+      "name": "Key",
+      "tag": "li",
+      "class": "cherrie-status-bar__key",
+      "variants": {
+        "tone": {
+          "success": "cherrie-status-bar__key--success",
+          "warning": "cherrie-status-bar__key--warning",
+          "danger": "cherrie-status-bar__key--danger",
+          "info": "cherrie-status-bar__key--info",
+          "later": "cherrie-status-bar__key--later"
+        }
+      },
+      "in": "legend"
+    },
+    "n": {
+      "name": "Count",
+      "tag": "span",
+      "class": "cherrie-status-bar__n",
+      "in": "key"
+    },
+    "field": {
+      "name": "Field",
+      "tag": "div",
+      "class": "cherrie-status-bar-field"
+    },
+    "fieldValue": {
+      "name": "FieldValue",
+      "tag": "span",
+      "class": "cherrie-status-bar-field__value",
+      "in": "field"
+    }
+  }
+}

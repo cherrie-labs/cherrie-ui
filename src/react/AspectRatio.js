@@ -1,0 +1,23 @@
+/* 생성물 — 고치지 않는다. 원천: src/partmap/aspect-ratio.json + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */
+import * as React from "react";
+import { cx } from "./shared.js";
+
+const h = React.createElement;
+
+/** AspectRatio 자신(div) */
+const AspectRatioRoot = React.forwardRef(function AspectRatioRoot({ as, className, children, ratio, ...props }, ref) {
+  const tag = as || "div";
+  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-aspect", {"1:1":"cherrie-aspect--1-1","4:3":"cherrie-aspect--4-3","16:9":"cherrie-aspect--16-9","21:9":"cherrie-aspect--21-9"}[ratio], className) }, children);
+});
+AspectRatioRoot.displayName = "AspectRatio";
+
+/** 부위(span) */
+const AspectRatioPlaceholder = React.forwardRef(function AspectRatioPlaceholder({ as, className, children, ...props }, ref) {
+  const tag = as || "span";
+  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-aspect__placeholder", className) }, children);
+});
+AspectRatioPlaceholder.displayName = "AspectRatio.Placeholder";
+
+export const AspectRatio = Object.assign(AspectRatioRoot, {
+  Placeholder: AspectRatioPlaceholder
+});
