@@ -89,13 +89,22 @@ function makeSpec(name, variant) {
 export const dialog = makeSpec("dialog", "dialog");
 export const drawer = makeSpec("drawer", "drawer");
 
-/** @param {MachineInit} init */
-export function createDialog(init) {
+/**
+ * @param {MachineInit} init
+ * @param {DialogTweak} [tweak] 같은 기계를 쓰는 다른 부품(MobileNav 의 전체 화면 메뉴)의 차이
+ */
+export function createDialog(init, tweak = {}) {
   const holder = { machine: /** @type {any} */ (null) };
-  const def = dialogDef(init, holder);
+  const def = dialogDef(init, holder, tweak);
   holder.machine = createMachine(def);
   return holder.machine;
 }
+
+/**
+ * first: data-autofocus 다음의 첫 초점 후보, closeOn: 누르면 닫는 부위(메뉴 안 링크),
+ * expanded: 여는 단추에 aria-expanded + data-expanded 를 단다
+ * @typedef {{ first?: import("./contract").Ref, closeOn?: string[], expanded?: boolean }} DialogTweak
+ */
 
 /**
  * 대화상자 기계의 정의(createMachine 에 넘길 것). 다른 부품(CommandPalette)이 전이·속성을 감싸 쓴다.
@@ -103,8 +112,9 @@ export function createDialog(init) {
  * 알리는 사건 이름은 cherrie-<init.name>:open·close 다(감싸 쓰는 부품의 이름이 그대로 들어간다)
  * @param {MachineInit} init
  * @param {{ machine: any }} holder
+ * @param {DialogTweak} [tweak]
  */
-export function dialogDef(init, holder) {
+export function dialogDef(init, holder, tweak = {}) {
   const eventBase = `cherrie-${init.name}`;
   const variant = init.options.variant === "drawer" ? "drawer" : "dialog";
   const stackId = idFor(init, "layer");
@@ -142,6 +152,7 @@ export function dialogDef(init, holder) {
       return { type: "focus-initial", strategies: [{ match: "autofocus", within: panel }], fallback: panel, preventScroll: true };
     }
     const strategies = [{ match: "autofocus", within: panel }];
+    if (tweak.first) strategies.push({ match: "ref", ref: tweak.first, within: panel });
     if (state.alert) {
       // 위험 확인: data-autofocus → 취소 부위 → 상자 자체. 어떤 단추에도 초점을 주지 않는다
       strategies.push({ match: "ref", ref: ref("cancel"), within: panel });
@@ -253,7 +264,8 @@ export function dialogDef(init, holder) {
       }
       case "opener": {
         const o = (key && s.openers[key]) || {};
-        return bundle({ "aria-haspopup": o.haspopup || "dialog" }, {
+        const exp = tweak.expanded ? { "aria-expanded": s.status === "open" ? "true" : "false", "data-expanded": flag(s.status === "open") } : {};
+        return bundle({ "aria-haspopup": o.haspopup || "dialog", ...exp }, {
           click: ev => { ev.preventDefault(); send({ type: "open" }); }
         });
       }
@@ -268,6 +280,7 @@ export function dialogDef(init, holder) {
         });
       }
       default:
+        if (tweak.closeOn && tweak.closeOn.includes(part)) return bundle({}, { click: () => send({ type: "close" }) });
         return bundle();
     }
   }

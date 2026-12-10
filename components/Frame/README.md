@@ -15,7 +15,7 @@
 
 ```html
 <a class="cherrie-skip" href="#main">본문으로 건너뛰기</a>
-<div class="cherrie-frame" data-arrange="app" data-scroll="regions">
+<div class="cherrie-frame" data-cherrie="frame" data-arrange="app" data-scroll="regions">
   <header data-region="head" data-line="bottom">
     <div class="cherrie-lines" data-pad="0">
       <div class="cherrie-cluster cherrie-cluster--between">

@@ -1,0 +1,102 @@
+{
+  "component": "Sidebar",
+  "headless": "sidebar",
+  "parts": {
+    "root": {
+      "name": "Root",
+      "class": "cherrie-sidebar",
+      "note": "data-select 를 주면(시연용) 누른 항목이 지금 쪽이 된다"
+    },
+    "brand": {
+      "name": "Brand",
+      "design": true,
+      "tag": "p",
+      "class": "cherrie-sidebar__brand",
+      "in": "root"
+    },
+    "group": {
+      "name": "Group",
+      "design": true,
+      "class": "cherrie-sidebar__group",
+      "in": "root"
+    },
+    "groupTitle": {
+      "name": "GroupLabel",
+      "design": true,
+      "tag": "p",
+      "class": "cherrie-sidebar__group-title",
+      "in": "group"
+    },
+    "list": {
+      "name": "List",
+      "design": true,
+      "tag": "ul",
+      "class": "cherrie-sidebar__list",
+      "in": "group"
+    },
+    "item": {
+      "name": "Item",
+      "class": "cherrie-sidebar__item",
+      "in": "list",
+      "states": [
+        "aria-current"
+      ],
+      "note": "하위 목록 안의 링크는 SubItem"
+    },
+    "toggle": {
+      "name": "Trigger",
+      "class": "cherrie-sidebar__item",
+      "in": "list",
+      "props": {
+        "type": "button"
+      },
+      "states": [
+        "aria-expanded"
+      ]
+    },
+    "sub": {
+      "name": "Sub",
+      "class": "cherrie-sidebar__sub",
+      "in": "list",
+      "states": [
+        "[hidden]"
+      ]
+    },
+    "sublink": {
+      "name": "SubItem",
+      "of": "item",
+      "class": "cherrie-sidebar__sublink",
+      "in": "sub",
+      "states": [
+        "aria-current"
+      ],
+      "note": "하위 목록 안의 링크(코어 부위 item)"
+    },
+    "label": {
+      "name": "Label",
+      "design": true,
+      "tag": "span",
+      "class": "cherrie-sidebar__label",
+      "in": "item"
+    },
+    "count": {
+      "name": "Count",
+      "design": true,
+      "tag": "span",
+      "class": "cherrie-sidebar__count",
+      "in": "item"
+    },
+    "chevron": {
+      "name": "Chevron",
+      "design": true,
+      "tag": "span",
+      "class": "cherrie-sidebar__chevron",
+      "in": "toggle",
+      "props": {
+        "aria-hidden": "true"
+      },
+      "icon": "caret-right"
+    }
+  },
+  "iconSlots": []
+}

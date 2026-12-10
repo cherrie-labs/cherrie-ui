@@ -102,13 +102,20 @@ export async function auditInput({ open, components, fail, pass }) {
     // 처음 화면에 그 클래스가 없으면(오류 칸) 시험 자료의 auditProbe(제출 등)로 보이게 한 뒤 지운다
     const data = await import(pathToFileURL(path.join(root, 'tools/headless/input', `${folder}.mjs`)).href);
     if (!rootClass && data.auditProbe) { await data.auditProbe(p); await p.waitForTimeout(300); }
-    const targets = rootClass ? [rootClass] : [...new Set((await inRoot(rootSel)).filter(c => own.includes(c)))];
+    const ownIn = [...new Set((await inRoot(rootSel)).filter(c => own.includes(c)))];
     await p.mouse.move(0, 0);
     const a = await p.screenshot({ fullPage: true });
-    await p.evaluate(cs => cs.forEach(c => document.querySelectorAll(`.${c}`).forEach(e => e.classList.remove(c))), targets);
-    await p.waitForTimeout(50);
-    const b = await p.screenshot({ fullPage: true });
-    const n = targets.length ? visibleDiff(a, b) : 0;
+    /** cs 를 지우고 찍어 처음 화면과 견준다 @param {string[]} cs */
+    const strip = async cs => {
+      await p.evaluate(list => list.forEach(c => document.querySelectorAll(`.${c}`).forEach(e => e.classList.remove(c))), cs);
+      await p.waitForTimeout(50);
+      return cs.length ? visibleDiff(a, await p.screenshot({ fullPage: true })) : 0;
+    };
+    // 뿌리 클래스만 지워 본다. 그것이 이 화면에서 보이는 일을 하지 않으면(DateTimeInput 뿌리는 긴 시간 글자의 오른쪽 여백만 맡는다.
+    // 전환을 끈 끝 상태에서는 화면이 같다) 뿌리 안의 이 부품 대응표 클래스를 모두 지운다
+    let targets = rootClass ? [rootClass] : ownIn;
+    let n = await strip(targets);
+    if (!(n > 0) && rootClass && ownIn.length) { targets = [rootClass, ...ownIn.filter(c => c !== rootClass)]; n = await strip(targets); }
     await p.close();
     const what = targets.length ? targets.map(c => `.${c}`).join(', ') : '(대응표 클래스 없음)';
     if (!(n > 0)) fail(`${folder}: ${what} 를 지워도 캡처가 같다(견주기가 대응표의 빠짐을 못 잡는다)`);

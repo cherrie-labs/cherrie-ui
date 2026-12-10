@@ -34,6 +34,37 @@ const small = compileRules(SMALL);
 const run = (text, opts) => convert(text, small, opts).text;
 const same = (s) => assert.equal(run(s), s, s);
 
+describe("옛 붙임표 이벤트 이름(실제 규칙)", () => {
+  const real = compileRules(JSON.parse(fs.readFileSync(DEFAULT_RULES, "utf8")));
+  it("cherrie-tabs-change·ui-tabs-change → cherrie-tabs:change", () => {
+    for (const old of ["ui-tabs-change", "cherrie-tabs-change"]) {
+      const r = convert(`el.addEventListener("${old}", f); new CustomEvent('${old}')`, real);
+      assert.equal(r.text, `el.addEventListener("cherrie-tabs:change", f); new CustomEvent('cherrie-tabs:change')`);
+      assert.equal(r.counts.get("event"), 2);
+    }
+  });
+  it("경계와 두 번 돌리기", () => {
+    for (const s of ["cherrie-tabs-changed", "my-cherrie-tabs-change", "cherrie-tabs:change", "cherrie-tabs-change-x"]) assert.equal(convert(s, real).text, s);
+  });
+});
+
+describe("클래스로만 알리던 변형에 속성 더하기(실제 규칙 addAttribute)", () => {
+  const real = compileRules(JSON.parse(fs.readFileSync(DEFAULT_RULES, "utf8")));
+  it("분할 Tabs 에 data-variant=\"segmented\"", () => {
+    const r = convert('<div class="cherrie-tabs cherrie-tabs--segmented" data-cherrie="tabs">', real);
+    assert.equal(r.text, '<div class="cherrie-tabs cherrie-tabs--segmented" data-variant="segmented" data-cherrie="tabs">');
+    assert.equal(r.counts.get("addAttribute"), 1);
+    assert.equal(convert("<section class='ui-tabs ui-tabs--segmented'>", real).text, "<section class='cherrie-tabs cherrie-tabs--segmented' data-variant='segmented'>");
+    assert.equal(convert('<Tabs.Root className="cherrie-tabs--segmented x">', real).text, '<Tabs.Root className="cherrie-tabs--segmented x" data-variant="segmented">');
+  });
+  it("이미 있거나 다른 클래스·글 속이면 그대로, 두 번 돌려도 같다", () => {
+    for (const s of ['<div class="cherrie-tabs cherrie-tabs--segmented" data-variant="segmented">', '<div data-variant="line" class="cherrie-tabs--segmented">',
+      '<div class="cherrie-tabs cherrie-tabs--segmented-x">', '<div class="cherrie-tabs">', 'querySelector(".cherrie-tabs--segmented")']) assert.equal(convert(s, real).text, s);
+    const once = convert('<div class="cherrie-tabs--segmented">', real).text;
+    assert.equal(convert(once, real).text, once);
+  });
+});
+
 describe("클래스 이름", () => {
   it("마크업과 선택자의 목록 이름", () => {
     assert.equal(run('<button class="ui-btn ui-btn--lg">'), '<button class="cherrie-btn cherrie-btn--lg">');

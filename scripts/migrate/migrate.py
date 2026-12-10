@@ -95,6 +95,9 @@ class Rules:
         ev = data.get("event", {}).get("names", {})
         self.event_names = dict(ev)
         self.event_re = rc(r"(?<![A-Za-z0-9_.-])(?:ui|cherrie)-(" + "|".join(re.escape(k) for k in sorted(ev, key=len, reverse=True)) + r")(?![A-Za-z0-9_-])") if ev else None
+        # 클래스로만 알리던 변형에 행동이 읽는 속성을 더한다(cherrie-tabs--segmented -> data-variant="segmented"). 클래스 이름을 바꾼 뒤에 적용한다
+        self.add_attrs = [(r["class"], r["name"], r["value"], rc(r"(?<![\w-])" + re.escape(r["name"]) + r"(?![\w-])"))
+                          for r in data.get("addAttribute", {}).get("rules", [])]
         glob = data["global"]
         self.global_to = glob["to"]
         g = re.escape(glob["from"])
@@ -115,6 +118,35 @@ def load_rules(path=DEFAULT_RULES):
 
 # 파일 이름처럼 보이는 꼴. 이름 바로 뒤에 이 확장자가 오면 경로로 보고 알림만 한다(경계는 ASCII, 한글 조사가 붙어도 같다)
 PATH_EXT = rc(r"\.(?:png|jpe?g|gif|svg|webp|avif|ico|html?|css|scss|sass|less|m?js|cjs|tsx?|jsx|vue|svelte|json|md|txt|py|woff2?|map)\b")
+
+
+# 여는 태그와 그 안의 class(JSX 는 className) 속성. JS 판(cli/migrate-core.mjs OPEN_TAG·CLASS_ATTR)과 같은 꼴이다
+OPEN_TAG = rc(r"<[A-Za-z][A-Za-z0-9.-]*(?:\s[^<>]*)?>")
+CLASS_ATTR = rc(r"(?<![\w-])(?:class|className)\s*=\s*([\"'])(.*?)\1")
+
+
+def add_attributes(text, rules, counts):
+    """class 에 그 클래스가 있고 그 속성이 없는 여는 태그에 속성을 더한다(class 속성 바로 뒤). 바꾼 수는 counts['addAttribute'] 에 센다"""
+    if not rules.add_attrs:
+        return text
+
+    def one(t):
+        tag = t.group(0)
+        m = CLASS_ATTR.search(tag)
+        if not m:
+            return tag
+        names = re.split(r"\s+", m.group(2))
+        extra = ""
+        for cls, name, value, has in rules.add_attrs:
+            if cls not in names or has.search(tag) or has.search(extra):
+                continue
+            extra += f" {name}={m.group(1)}{value}{m.group(1)}"
+            counts["addAttribute"] += 1
+        if not extra:
+            return tag
+        return tag[:m.end()] + extra + tag[m.end():]
+
+    return OPEN_TAG.sub(one, text)
 
 
 def theme_names(text, rules):
@@ -204,6 +236,7 @@ def convert(text, rules, prefix_all=False):
         out = sub(rules.event_re, lambda m: "cherrie-" + rules.event_names[m.group(1)], "event", out)
     out = rules.class_re.sub(klass, out)
     out = sub(rules.attr_re, rules.attr_to, "attribute", out)
+    out = add_attributes(out, rules, counts)
     out = rules.var_re.sub(var, out)
     out = sub(rules.stem_re, lambda m: rules.var_to + m.group(1), "cssVar", out)
     out = sub(rules.anchor_re, rules.anchor_to, "cssVar", out)

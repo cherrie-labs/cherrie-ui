@@ -1,0 +1,54 @@
+/* 생성물 — 고치지 않는다. 원천: src/partmap/tabs.json + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */
+import * as React from "react";
+import { tabs as spec } from "../headless/core/index.js";
+import { createComponent } from "../headless/react/index.js";
+import { describe, createDecorator } from "../design/decorate.js";
+import { cx, icon } from "./shared.js";
+
+const h = React.createElement;
+// decorateElement: 중첩 부품(명세의 nested, 예: Toolbar 더보기의 Menu)이 만들어 넣는 요소에 디자인을 적는다
+const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: "Tabs" });
+
+/** 헤드리스 부위 indicator. 헤드리스가 목록 맨 앞에 만드는 표시줄 */
+const TabsIndicator = React.forwardRef(function TabsIndicator({ className, children, ...props }, ref) {
+  return h(H.Indicator, { ...props, ref, className: cx("cherrie-tabs__indicator", className) }, children);
+});
+TabsIndicator.displayName = "Tabs.Indicator";
+
+/** 헤드리스 부위 root. 분할 단추. variant="segmented" 는 클래스와 함께 data-variant 를 달아 코어 옵션에 닿는다(표시줄을 탭 끝에서 끝까지 둔다). 바닐라는 뿌리에 data-variant 를 직접 단다 */
+const TabsRoot = React.forwardRef(function TabsRoot({ className, children, variant, ...props }, ref) {
+  return h(H.Root, { "as": "section", "data-variant": variant, ...props, ref, className: cx({"segmented":"cherrie-tabs--segmented"}[variant], className) }, children);
+});
+TabsRoot.displayName = "Tabs.Root";
+
+/** 헤드리스 부위 list */
+const TabsList = React.forwardRef(function TabsList({ className, children, ...props }, ref) {
+  return h(H.List, { "role": "tablist", ...props, ref, className: cx("cherrie-tabs__list", className) }, h(TabsIndicator), children);
+});
+TabsList.displayName = "Tabs.List";
+
+/** 헤드리스 부위 tab */
+const TabsTab = React.forwardRef(function TabsTab({ className, children, ...props }, ref) {
+  return h(H.Tab, { "type": "button", "role": "tab", ...props, ref, className: cx("cherrie-tabs__tab", className) }, children);
+});
+TabsTab.displayName = "Tabs.Tab";
+
+/** 헤드리스 부위 panel */
+const TabsPanel = React.forwardRef(function TabsPanel({ className, children, ...props }, ref) {
+  return h(H.Panel, { "role": "tabpanel", ...props, ref, className: cx("cherrie-tabs__panel", className) }, children);
+});
+TabsPanel.displayName = "Tabs.Panel";
+
+/** 공급자. DOM 을 그리지 않는다. 옵션(variant)·제어 값(value)·on<사건> 을 prop 으로 받는다 */
+export function Tabs(props) {
+  return h(H, props);
+}
+// 만들어 넣는 부위(Indicator)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
+Object.assign(Tabs, {
+  Root: TabsRoot,
+  List: TabsList,
+  Tab: TabsTab,
+  Panel: TabsPanel,
+  useApi: H.useApi,
+  Headless: H
+});

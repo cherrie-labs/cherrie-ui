@@ -119,6 +119,56 @@ try {
   await checkFormOwner(open);
   await checkIme(open);
 
+  // 반대 검토 4·8·9·11: 탐색 부품 경계(클래스 없는 쪽)
+  const ne = await open('/tools/headless/nav-edge.html');
+  const np = ne.page;
+  const navEdge = {};
+  navEdge.asideInertAtStart = await np.evaluate(() => document.getElementById('ne-aside').hasAttribute('inert'));
+  await np.click('#ne-step-move');
+  await np.waitForTimeout(100);
+  navEdge.stepper = await np.evaluate(() => ({
+    step: document.getElementById('ne-steps').getAttribute('data-step'),
+    status: [...document.querySelectorAll('#ne-steps li')].map(li => li.getAttribute('data-status') || (li.getAttribute('aria-current') ? 'current' : ''))
+  }));
+  await np.click('#ne-open');
+  await np.waitForTimeout(200);
+  navEdge.open = await np.evaluate(() => ({
+    inner: document.getElementById('ne-inner').hasAttribute('inert'),
+    main: document.querySelector('#ne-frame > main').hasAttribute('inert'),
+    aside: document.getElementById('ne-aside').hasAttribute('inert')
+  }));
+  // 서랍 안에서 Tab: 지금 항목(홈) 다음은 안쪽 영역의 링크다(안쪽이 inert 면 건너뛰고 감아 돈다)
+  navEdge.focusOpen = await np.evaluate(() => document.activeElement.id);
+  await np.keyboard.press('Tab');
+  navEdge.tab = await np.evaluate(() => document.activeElement.id);
+  await np.keyboard.press('Escape');
+  await np.waitForTimeout(200);
+  navEdge.closed = await np.evaluate(() => ({
+    main: document.querySelector('#ne-frame > main').hasAttribute('inert'),
+    aside: document.getElementById('ne-aside').hasAttribute('inert')
+  }));
+  await np.click('#ne-sb1 a[href="#c"]');
+  await np.waitForTimeout(100);
+  navEdge.shellSync = await np.evaluate(() => ['ne-sb1', 'ne-sb2', 'ne-sb3'].map(id => [...document.querySelectorAll(`#${id} a`)].findIndex(a => a.getAttribute('aria-current') === 'page')));
+  await np.evaluate(() => window.scrollTo(0, 400));
+  await np.waitForTimeout(150);
+  navEdge.topScrolled = await np.evaluate(() => document.getElementById('ne-top').hasAttribute('data-scrolled'));
+  navEdge.errors = ne.errors;
+  await np.close();
+  console.log('\n탐색 부품 경계:', JSON.stringify(navEdge));
+  assert.deepEqual(navEdge, {
+    asideInertAtStart: true,
+    stepper: { step: '2', status: ['done', 'done', 'current'] },
+    open: { inner: false, main: true, aside: true },
+    focusOpen: 'ne-nav-a',
+    tab: 'ne-inner-a',
+    closed: { main: false, aside: true },
+    shellSync: [2, 2, 0],
+    topScrolled: true,
+    errors: []
+  }, '앱이 옮긴 aria-current 를 따르고, 서랍 안 data-region 은 영역이 아니고, 작성자 inert 는 남고, 없는 스크롤 대상은 창으로');
+  console.log('PASS: 탐색 부품 경계 — Stepper 작성자 aria-current, Frame 직계 영역·작성자 inert, 없는 스크롤 대상은 창');
+
   const bareResult = { classes, classesAfter, dlgFocus, dlgBack, alertFocus, drawerFocus, back, under, menuFocus, menuSkip, menuOut, cbList, cbOut, errors: bare.errors };
   await p.close();
 

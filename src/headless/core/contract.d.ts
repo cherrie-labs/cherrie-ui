@@ -24,6 +24,8 @@ export type LiveProp = "value";
 export type EventName =
   | "click" | "keydown" | "pointerdown" | "mousedown" | "mousemove"
   | "focusin" | "focusout" | "input" | "toggle" | "cancel" | "close"
+  /** popover 가 열리고 닫히기 직전(newState). 계약 변경(0.2 7단계 묶음 D 후속, Frame 서랍의 inert 를 닫기 전에 푼다) */
+  | "beforetoggle"
   /* 입력 부품 묶음(0.2 7단계 input)에서 더함. React 는 change 를 요소에 직접 단다(React 의 onChange 는 input 이다) */
   | "change" | "paste" | "submit" | "pointerup" | "pointermove" | "pointerover" | "pointerleave" | "pointercancel"
   | "dragenter" | "dragover" | "dragleave" | "drop" | "compositionstart" | "compositionend"
@@ -149,12 +151,16 @@ export type FocusStrategy =
   | { match: "autofocus"; within?: Ref }
   /** within 안에서 Tab 으로 갈 수 있는 첫 요소. exclude 부위 안의 요소는 뺀다 */
   | { match: "tabbable"; within?: Ref; exclude?: Ref[] }
-  /** ref 가 가리키는 요소 가운데 within 안에 있고 exclude 가 아닌 첫 요소 */
-  | { match: "ref"; ref: Ref; within?: Ref; exclude?: Ref[] };
+  /** ref 가 가리키는 요소 가운데 within 안에 있고 exclude 가 아닌 첫 요소. makeFocusable 이면 초점을 받지 못하는 요소(제목)에 그때 tabindex="-1" 을 단다 */
+  | { match: "ref"; ref: Ref; within?: Ref; exclude?: Ref[]; makeFocusable?: boolean };
 
 export type Effect =
   | { type: "focus"; target: Ref; preventScroll?: boolean; onlyIfFocusIn?: Ref[]; orBody?: boolean }
   | { type: "focus-initial"; strategies: FocusStrategy[]; fallback: Ref; preventScroll?: boolean }
+  /** 지금 초점이 있는 요소를 id 로 기억한다(문서 몸통이면 기억하지 않는다). target 은 그 요소의 문서를 정한다 */
+  | { type: "remember-focus"; id: string; target: Ref }
+  /** prefer 가 있으면 그리로, 없으면 remember-focus 로 기억한 요소로 초점을 돌리고 기억을 지운다 */
+  | { type: "restore-focus"; id: string; prefer?: Ref; preventScroll?: boolean }
   | { type: "show-modal"; target: Ref }
   | { type: "close-modal"; target: Ref }
   | { type: "show-popover"; target: Ref }
@@ -198,9 +204,9 @@ export type Effect =
   /**
    * target 요소의 자리(into 의 안쪽 왼쪽 끝에서 잰 가로 자리, 스크롤 포함)와 폭을 into 의 CSS 변수(vars.left·vars.width)로 적는다.
    * 소수점 폭까지 잰다. reveal 이면 into 가 가로로 넘칠 때 target 이 into 의 scroll-padding(없으면 안쪽 여백, 최소 8px) 안에 보이게 스크롤한다.
-   * 고른 칸을 따라가는 표시(Segmented 알약)가 쓴다. 계약 변경(0.2 7단계 list-b)
+   * 고른 칸을 따라가는 표시(Segmented 알약)가 쓴다. 계약 변경(0.2 7단계 list-b. nav 와 합칠 때 measure 에서 measure-into 로 이름을 바꿨다)
    */
-  | { type: "measure"; target: Ref; into: Ref; vars: { left?: string; width?: string }; reveal?: boolean }
+  | { type: "measure-into"; target: Ref; into: Ref; vars: { left?: string; width?: string }; reveal?: boolean }
   /**
    * targets 의 크기가 바뀌거나 글꼴이 들어오면 then 을 보낸다. 같은 id 로 다시 내면 대상을 바꿔 다시 지켜본다(항목이 바뀌었을 때).
    * 실행기를 없애면 지켜보기도 끝난다. 계약 변경(0.2 7단계 list-b)
@@ -244,13 +250,44 @@ export type Effect =
     }
   | { type: "unlisten"; id: string }
   /**
-   * 바깥 신호를 지켜보다가 올 때마다 then 을 보낸다. id 하나에 지켜보기 하나(같은 id 로 다시 내면 바꾼다). 실행기를 없애면 지켜보기도 끝난다.
-   * 꼴은 묶음 D(0.2 7단계 nav)의 observe 와 같다. 이 갈래에는 media 만 있고, scroll·resize 는 D 가 더한다
-   * - media: target 부위가 든 창의 미디어 질의(query)의 참·거짓. then 에 matches 를 붙이고, 붙이자마자 한 번 보낸다
-   *   (좁은 손가락 화면에서 Select 가 바닥 시트로 열 때 쓴다. 계약 변경(0.2 7단계 Select 회복))
+   * 요소의 자리·크기와 고른 계산 스타일(css 의 이름들, 사용자 정의 속성도 된다)을 재서 then 에 boxes(target 요소마다 Measure)를 붙여 보낸다.
+   * 탭 표시줄의 자리, 목차의 지난 절처럼 화면을 봐야 아는 판단에 쓴다. 계약 변경(0.2 7단계 nav)
    */
-  | { type: "observe"; id: string; on: "media"; target: Ref; query?: string; then: MachineEvent }
+  | { type: "measure"; target: Ref; css?: string[]; then: MachineEvent }
+  /**
+   * 바깥 신호를 지켜보다가 올 때마다 then 을 보낸다. id 하나에 지켜보기 하나(같은 id 로 다시 내면 바꾼다). 계약 변경(0.2 7단계 nav)
+   * - scroll: 스크롤 상자(scroller: "self" 기본 = target, "nearest" = target 에서 가장 가까운 스크롤 상자 없으면 창, "window")의 스크롤.
+   *   then 에 scroll(ScrollState)을 붙인다. initial 이 false 가 아니면 붙이자마자 한 번 보낸다
+   * - resize: target 요소들의 크기 바뀜(ResizeObserver). viewport 면 창 크기 바뀜도
+   * - media: 미디어 질의(query)의 참·거짓. then 에 matches 를 붙이고, 붙이자마자 한 번 보낸다
+   */
+  /** orWindow: scroll 대상이 없으면(가리킨 id 가 없음) 이 부위가 든 창을 지켜본다 */
+  | { type: "observe"; id: string; on: "scroll" | "resize" | "media"; target: Ref; scroller?: "self" | "nearest" | "window"; orWindow?: Ref; initial?: boolean; viewport?: boolean; query?: string; then: MachineEvent }
+  /**
+   * within(없으면 target 의 문서) 안의 제목(selector, 기본 "h2[id], h3[id]")을 읽어 then 에 items: [{ id, label, level }] 로 보낸다.
+   * label 은 data-toc-label, 없으면 제목 글자(제목 자신을 가리키는 링크·aria-hidden 은 뺀다). 이름이 빈 제목은 뺀다
+   */
+  | { type: "read-headings"; target: Ref; within?: Ref; selector?: string; then: MachineEvent }
+  /** 지켜보기 tab-loop: 걸린 동안 Tab·Shift+Tab 이 target 안 보이는 초점 자리의 끝과 처음에서 감아 돈다(popover 처럼 브라우저가 가두지 않는 칸) */
+  | { type: "observe"; id: string; on: "tab-loop"; target: Ref }
   | { type: "unobserve"; id: string };
+
+/** measure 효과가 재는 값. offset* 은 offsetParent 기준, rect 는 화면 기준(getBoundingClientRect) */
+export interface Measure {
+  offsetLeft: number; offsetTop: number; offsetWidth: number; offsetHeight: number;
+  rect: { top: number; bottom: number; left: number; right: number; width: number; height: number };
+  scrollTop: number; scrollLeft: number; scrollHeight: number; scrollWidth: number; clientHeight: number; clientWidth: number;
+  /** 요청한 계산 스타일 값(앞뒤 공백 뺌) */
+  css: Record<string, string>;
+}
+
+/** observe scroll 이 붙이는 값. 창이면 window 가 참이고 문서 전체의 값이다 */
+export interface ScrollState {
+  window: boolean;
+  /** 상자의 화면 위 자리(getBoundingClientRect().top, 창은 0)와 계산 값 scroll-padding-top(px). 계약 변경(0.2 7단계 묶음 D 후속, 목차 기준선) */
+  top: number; scrollPaddingTop: number;
+  scrollTop: number; scrollLeft: number; clientHeight: number; clientWidth: number; scrollHeight: number; scrollWidth: number;
+}
 
 /* ── 상태 기계 ─────────────────────────────────────────────── */
 
@@ -301,7 +338,10 @@ export interface Machine<S = unknown> {
   send(event: MachineEvent): void;
   /** 부위의 속성 묶음. 만들어 넣는 부위가 지금 없어야 하면 null */
   props(part: string, key?: string): PropBundle | null;
-  /** 연결 층이 채울 자식. undefined 면 자식을 건드리지 않는다. key 는 항목마다 만드는 부위(generate.each)의 항목 열쇠(계약 변경 0.2 7단계 input) */
+  /**
+   * 연결 층이 채울 자식. undefined 면 자식을 건드리지 않는다. 모음 부위(many)는 항목마다 key(항목 열쇠)를 주고 부른다:
+   * 그 항목 요소 안의 자식(단계마다의 낭독 글자. 계약 변경 0.2 7단계 nav)과, 항목마다 만드는 부위(generate.each)의 자식(0.2 7단계 input)
+   */
   children(part: string, key?: string): Array<VNode | string> | undefined;
   /** 쌓인 효과를 꺼낸다. 연결 층은 속성을 다 옮겨 적은 뒤에 부른다 */
   takeEffects(): Effect[];
@@ -344,6 +384,8 @@ export type Finder =
   | { labels: true }
   /** 문서 어디서든 attr 값이 뿌리의 id 와 같은 요소(data-cherrie-open="id") */
   | { opener: string }
+  /** 문서 어디서든 href="#id" 의 id 가 linkTo 부위(모음이면 모두)의 id 인 링크(건너뛰기 링크). 계약 변경(0.2 7단계 묶음 D 후속, Frame) */
+  | { linkTo: string }
   /** 뿌리(자신 포함)에서 가장 가까운, 이 선택자(태그·속성 조건만)에 맞는 조상. 계약 변경(0.2 7단계 input) */
   | { closest: string };
 
@@ -390,6 +432,10 @@ export interface ReadSpec {
   present?: true;
   /** 수로 바꾼다 */
   number?: true;
+  /** 모음에서 한 항목만 갖는 값(지금 쪽의 aria-current). 작성자가 한 항목에라도 주면 그 모음 전체를 작성자가 맡고, 코어는 다른 항목에 표시를 더하지 않는다 */
+  exclusive?: true;
+  /** 자식 요소 수(<wbr> 은 세지 않는다). 글자만 든 요소인지 가린다 */
+  elements?: true;
   /** 앞의 것이 비면 차례로 본다 */
   any?: ReadSpec[];
   default?: unknown;

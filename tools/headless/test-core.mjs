@@ -20,6 +20,12 @@ import { list, rowList, treeList } from '../../src/headless/core/index.js';
 import { sameValue } from '../../src/headless/core/values.js';
 import { multiSelect } from '../../src/headless/core/multi-select.js';
 import { select } from '../../src/headless/core/select.js';
+// 7단계 묶음 D(탐색·쪽 틀)
+import { tabs as navTabs, accordion as navAccordion, stepper as navStepper, pagination as navPagination, sidebar as navSidebar, mobileMenu as navMobileMenu, topNav as navTopNav, scrollArea as navScrollArea } from '../../src/headless/core/index.js';
+import { pageItems } from '../../src/headless/core/pagination.js';
+import { appShell as navAppShell, specs as allSpecs } from '../../src/headless/core/index.js';
+import { tableOfContents as navToc } from '../../src/headless/core/index.js';
+import { frame as navFrame } from '../../src/headless/core/index.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 assert.equal(typeof globalThis.document, 'undefined', 'node 에는 document 가 없어야 한다');
@@ -59,11 +65,20 @@ test('코어 파일에 DOM API·React·cherrie- 클래스 문자열이 없다', 
 });
 
 test('연결 층·효과 실행기에 부품 이름 분기와 클래스 읽기가 없다(판정 조건)', () => {
-  for (const dir of ['src/headless/vanilla', 'src/headless/dom']) {
+  // 모든 부품 이름(명세 목록에서 뽑는다. 부품이 늘면 저절로 는다)과 카멜 꼴. 연결 층 React·Vue 도 본다
+  const names = [...new Set(allSpecs.flatMap(sp => [sp.name, sp.name.replace(/-([a-z])/g, (_, c) => c.toUpperCase())]).concat(['listbox']))];
+  assert.ok(names.includes('frame') && names.includes('toc') && names.includes('app-shell'), names.join());
+  const nameRe = new RegExp(`["'\`](${names.join('|')})["'\`]`);
+  // 효과 종류 이름(contract.d.ts 의 Effect type)은 계약의 효과 이름이다. 부품 이름과 같은 글자(select)여도 실행기의 case 는 분기가 아니다
+  const effectTypes = new Set([...fs.readFileSync(path.join(root, 'src/headless/core/contract.d.ts'), 'utf8').matchAll(/\{ type: "([a-z-]+)"/g)].map(m => m[1]));
+  const effectCase = /case "([a-z-]+)":/g;
+  for (const dir of ['src/headless/vanilla', 'src/headless/dom', 'src/headless/react', 'src/headless/vue']) {
     for (const f of fs.readdirSync(path.join(root, dir)).filter(n => n.endsWith('.js'))) {
-      const src = fs.readFileSync(path.join(root, dir, f), 'utf8').replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
-      assert.doesNotMatch(src, /["'`](dialog|drawer|menu|combobox|listbox)["'`]/, `${dir}/${f}: 부품 이름 문자열(대문자 태그 이름 DIALOG 비교는 네이티브 요소 검사라 뺀다)`);
-      assert.doesNotMatch(src, /classList\s*\.\s*(contains|add|remove|toggle)|className|getAttribute\(\s*["']class/, `${dir}/${f}: 클래스 읽기·쓰기`);
+      const src = fs.readFileSync(path.join(root, dir, f), 'utf8').replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '')
+        .replace(effectCase, (m, t) => (effectTypes.has(t) ? 'case EFFECT:' : m));
+      assert.doesNotMatch(src, nameRe, `${dir}/${f}: 부품 이름 문자열(대문자 태그 이름 DIALOG 비교는 네이티브 요소 검사라 뺀다)`);
+      // React·Vue 는 디자인 묶음이 준 클래스를 VNode 의 className 으로 옮기므로 클래스 검사는 바닐라·DOM 에만
+      if (!/react|vue/.test(dir)) assert.doesNotMatch(src, /classList\s*\.\s*(contains|add|remove|toggle)|className|getAttribute\(\s*["']class/, `${dir}/${f}: 클래스 읽기·쓰기`);
     }
   }
 });
@@ -673,6 +688,559 @@ test('Menu 항목: 역할을 모르는 항목은 menuitem', () => {
   assert.equal(m.props('item', 'x').attrs.role, 'menuitem');
 });
 
+/* ── 7단계 묶음 D(탐색·쪽 틀) ── */
+const tabsInit = (over = {}) => ({
+  name: 'tabs', options: { variant: 'line' }, ids: {},
+  items: {
+    tab: [
+      { key: 'a', id: 't1', controls: 'p1', selected: true },
+      { key: 'b', id: 't2', controls: 'p2' },
+      { key: 'c', id: 't3', controls: 'p3', disabled: true },
+      { key: 'd', id: 't4', controls: 'p4' }
+    ],
+    panel: [{ key: 'x1', id: 'p1' }, { key: 'x2', id: 'p2' }, { key: 'x3', id: 'p3' }, { key: 'x4', id: 'p4' }]
+  },
+  ...over
+});
+
+test('Tabs: 고른 탭만 aria-selected·tabindex 0, 패널은 고른 것만 보이고 aria-labelledby', () => {
+  const m = navTabs.create(tabsInit());
+  assert.equal(m.props('tab', 'a').attrs['aria-selected'], 'true');
+  assert.equal(m.props('tab', 'b').attrs['aria-selected'], 'false');
+  assert.equal(m.props('tab', 'a').attrs.tabindex, '0');
+  assert.equal(m.props('tab', 'b').attrs.tabindex, '-1');
+  assert.equal(m.props('panel', 'x1').attrs.hidden, false);
+  assert.equal(m.props('panel', 'x1').attrs['aria-labelledby'], 't1');
+  assert.equal(m.props('panel', 'x2').attrs.hidden, true);
+});
+
+test('Tabs: 화살표는 꺼진 탭을 건너뛰고 감아 돌며 초점·change, Home·End', () => {
+  const m = navTabs.create(tabsInit());
+  m.takeEffects();
+  m.send({ type: 'key', key: 'b', which: 'ArrowRight' });
+  assert.equal(m.getState().selected, 'd');
+  const fx = m.takeEffects();
+  assert.ok(types(fx).includes('focus'));
+  assert.equal(fx.find(f => f.type === 'emit').name, 'cherrie-tabs:change');
+  m.send({ type: 'key', key: 'd', which: 'ArrowRight' });
+  assert.equal(m.getState().selected, 'a');
+  m.send({ type: 'key', key: 'a', which: 'ArrowLeft' });
+  assert.equal(m.getState().selected, 'd');
+  m.send({ type: 'key', key: 'd', which: 'Home' });
+  assert.equal(m.getState().selected, 'a');
+  m.send({ type: 'key', key: 'a', which: 'End' });
+  assert.equal(m.getState().selected, 'd');
+  m.send({ type: 'click', key: 'c' });
+  assert.equal(m.getState().selected, 'd');
+});
+
+test('Tabs: 표시줄은 재어 둔다 — 선형은 좌우 안쪽 여백(-4)을 빼고 분할 단추는 탭 끝에서 끝까지', () => {
+  const box = { offsetLeft: 100, offsetWidth: 80, css: { 'padding-left': '12px', 'padding-right': '12px' } };
+  const line = navTabs.create(tabsInit());
+  line.send({ type: 'measured', animate: false, boxes: [box] });
+  assert.deepEqual(line.getState().bar, { x: 108, w: 64 });
+  assert.equal(line.props('list').attrs['data-ready'], false);
+  assert.ok(types(line.takeEffects()).includes('timer'));
+  line.send({ type: 'ready' });
+  assert.equal(line.props('list').attrs['data-ready'], true);
+  const seg = navTabs.create(tabsInit({ options: { variant: 'segmented' } }));
+  seg.send({ type: 'measured', animate: true, boxes: [box] });
+  assert.deepEqual(seg.getState().bar, { x: 100, w: 80 });
+});
+
+test('Tabs: 목록이 가로로 넘치면 data-overflow-start·end(옛 00-core 의 넘침 표시를 코어로 옮김)', () => {
+  const m = navTabs.create(tabsInit());
+  m.send({ type: 'list-scroll', scroll: { scrollLeft: 0, scrollWidth: 300, clientWidth: 200 } });
+  assert.equal(m.props('list').attrs['data-overflow-start'], false);
+  assert.equal(m.props('list').attrs['data-overflow-end'], true);
+  m.send({ type: 'list-scroll', scroll: { scrollLeft: 100, scrollWidth: 300, clientWidth: 200 } });
+  assert.equal(m.props('list').attrs['data-overflow-start'], true);
+  assert.equal(m.props('list').attrs['data-overflow-end'], false);
+  m.send({ type: 'list-measured', boxes: [{ scrollLeft: 0, scrollWidth: 205, clientWidth: 200 }] });
+  assert.equal(m.props('list').attrs['data-overflow-start'], false);
+  assert.equal(m.props('list').attrs['data-overflow-end'], false);
+});
+
+test('Tabs: 앱이 aria-selected 를 바꾸면($items) 그 탭을 고른 것으로 받는다', () => {
+  const m = navTabs.create(tabsInit());
+  const items = tabsInit().items.tab.map(t => ({ ...t, selected: t.key === 'b' }));
+  m.send({ type: '$items', part: 'tab', items });
+  assert.equal(m.getState().selected, 'b');
+  assert.equal(m.props('panel', 'x2').attrs.hidden, false);
+});
+
+test('Accordion: details 의 open 을 data-open 으로 비추고 toggle(index) 로 여닫는다', () => {
+  const m = navAccordion.create({ name: 'accordion', options: {}, ids: {}, items: { item: [{ key: 'i1', open: true }, { key: 'i2' }] } });
+  assert.equal(m.props('item', 'i1').attrs['data-open'], true);
+  assert.equal(m.props('item', 'i2').attrs['data-open'], false);
+  m.api.toggle(1);
+  assert.equal(m.props('item', 'i2').attrs.open, true);
+  m.api.toggle(1, false);
+  assert.equal(m.props('item', 'i2').attrs.open, false);
+});
+
+test('Accordion: 머리를 누르면 브라우저 기본 열기를 막고 코어가 연다', () => {
+  const m = navAccordion.create({ name: 'accordion', options: {}, ids: {}, items: { item: [{ key: 'i1' }, { key: 'i2' }] } });
+  const e = fire(m, 'item', 'click', ev(), info({ targetParts: ['trigger', 'item'] }), 'i1');
+  assert.equal(e.prevented, true);
+  assert.equal(m.props('item', 'i1').attrs.open, true);
+  const inside = fire(m, 'item', 'click', ev(), info({ targetParts: ['item'] }), 'i1');
+  assert.equal(inside.prevented, false);
+});
+
+test('Accordion 제어 value: 누르기·toggle() 은 요청만, 브라우저가 연 것(사실)은 따르고 연결 층이 되돌린다', () => {
+  const m = navAccordion.create({ name: 'accordion', options: {}, ids: {}, items: { item: [{ key: 'i1', value: 'a' }, { key: 'i2', value: 'b' }] } });
+  m.send({ type: '$controlled', name: 'value', on: true });
+  m.send({ type: '$control', name: 'value', value: 'a' });
+  assert.equal(m.props('item', 'i1').attrs.open, true);
+  m.api.toggle(1);
+  assert.equal(m.props('item', 'i2').attrs.open, false);
+  assert.deepEqual(m.takeRequests(), [{ name: 'value', value: 'a b' }]);
+  fire(m, 'item', 'click', ev(), info({ targetParts: ['trigger'] }), 'i1');
+  assert.equal(m.props('item', 'i1').attrs.open, true);
+  assert.deepEqual(m.takeRequests(), [{ name: 'value', value: '' }]);
+  fire(m, 'item', 'toggle', ev({ newState: 'open' }), info(), 'i2');
+  assert.equal(m.props('item', 'i2').attrs.open, true);
+});
+
+test('Accordion: 절을 읽기 전에 온 기본값(defaultValue)은 절을 읽을 때 연다', () => {
+  const m = navAccordion.create({ name: 'accordion', options: {}, ids: {}, items: {} });
+  m.send({ type: '$control', name: 'value', value: ['b'] });
+  m.send({ type: '$items', part: 'item', items: [{ key: 'i1', value: 'a' }, { key: 'i2', value: 'b' }] });
+  assert.equal(m.props('item', 'i2').attrs.open, true);
+  assert.equal(m.props('item', 'i1').attrs.open, false);
+});
+
+test('Stepper: 앞은 끝남, 지금은 aria-current=step, 뒤는 예정. 낭독 글자를 채운다', () => {
+  const m = navStepper.create({ name: 'stepper', options: {}, ids: {}, items: { step: [{ key: 's1' }, { key: 's2', current: true }, { key: 's3' }], status: [{ key: 'a' }, { key: 'b' }, { key: 'c' }] } });
+  assert.equal(m.props('root').attrs['data-step'], '1');
+  assert.equal(m.props('step', 's1').attrs['data-status'], 'done');
+  assert.equal(m.props('step', 's2').attrs['aria-current'], 'step');
+  assert.equal(m.props('step', 's2').attrs['data-current'], true);
+  assert.equal(m.props('step', 's3').attrs['aria-current'], null);
+  assert.deepEqual(m.children('status', 'a'), [' (완료)']);
+  m.api.set(3);
+  assert.equal(m.api.get(), 3);
+  assert.equal(m.props('step', 's3').attrs['data-status'], 'done');
+  assert.equal(m.takeEffects().find(f => f.type === 'emit').detail.index, 3);
+  m.api.set(99);
+  assert.equal(m.api.get(), 3);
+});
+
+/* 반대 검토(PR #106) 1·2·6: 제어 값의 요청-승인. 막힌 사용자 전이의 효과(초점·알림)는 요청과 함께 기억했다가
+   부모가 그 값을 승인하면 실행하고, 거부하거나 다른 값을 주면 버린다. 부모가 정한 값과 기본값은 알리지 않는다 */
+test('제어 Tabs: 화살표는 요청만 하고, 부모가 승인하면 그때 새 탭으로 초점과 change', () => {
+  const m = navTabs.create(tabsInit());
+  m.send({ type: '$controlled', name: 'value', on: true });
+  m.takeEffects();
+  m.send({ type: 'key', key: 'a', which: 'ArrowRight' });
+  assert.equal(m.getState().selected, 'a', '제어 중이면 사용자 조작으로 바뀌지 않는다');
+  assert.deepEqual(m.takeEffects(), [], '승인 전에는 효과가 없다');
+  assert.deepEqual(m.takeRequests(), [{ name: 'value', value: 't2' }]);
+  m.send({ type: '$control', name: 'value', value: 't2' });
+  assert.equal(m.getState().selected, 'b');
+  const fx = m.takeEffects();
+  assert.deepEqual(fx.find(f => f.type === 'focus').target, { $part: 'tab', key: 'b' }, '승인되면 요청한 탭으로 초점');
+  assert.equal(fx.filter(f => f.type === 'emit').length, 1, 'change 는 한 번');
+});
+
+test('제어 Tabs: 부모가 거부하거나 다른 값을 주면 기억한 효과를 버린다', () => {
+  const m = navTabs.create(tabsInit());
+  m.send({ type: '$controlled', name: 'value', on: true });
+  m.takeEffects();
+  m.send({ type: 'key', key: 'a', which: 'ArrowRight' });
+  m.takeRequests();
+  // 다른 값(t4)을 정했다: 초점은 옮기지 않고 알리지도 않는다
+  m.send({ type: '$control', name: 'value', value: 't4' });
+  let fx = m.takeEffects();
+  assert.equal(m.getState().selected, 'd');
+  assert.ok(!fx.some(f => f.type === 'focus') && !fx.some(f => f.type === 'emit'), JSON.stringify(fx));
+  // 거부(부모가 그대로 둠) 뒤 다른 조작이 오면 기억은 버려진다: 나중에 부모가 그 값을 정해도 초점이 튀지 않는다
+  m.send({ type: 'key', key: 'd', which: 'ArrowLeft' });
+  m.send({ type: 'click', key: 'd' });
+  m.send({ type: '$control', name: 'value', value: 't2' });
+  fx = m.takeEffects();
+  assert.ok(!fx.some(f => f.type === 'focus'), '낡은 요청의 초점은 실행하지 않는다');
+});
+
+test('Tabs: 부모가 정한 값과 기본값($control)은 change 를 내지 않는다', () => {
+  const m = navTabs.create(tabsInit());
+  m.takeEffects();
+  m.send({ type: '$control', name: 'value', value: 't2' });
+  assert.equal(m.getState().selected, 'b');
+  assert.equal(m.takeEffects().filter(f => f.type === 'emit').length, 0);
+  m.api.select('t4');
+  assert.equal(m.takeEffects().filter(f => f.type === 'emit').length, 1, '코드로 고른 select() 는 알린다');
+});
+
+test('제어 Pagination: 「다음」 승인 뒤 초점은 쪽 번호가 아니라 「다음」에 남는다', () => {
+  const m = navPagination.create({ name: 'pagination', options: { total: 12, page: 3 }, ids: { root: 'pg' }, items: {} });
+  m.send({ type: '$controlled', name: 'page', on: true });
+  m.takeEffects();
+  m.send({ type: 'go', key: 'next' });
+  assert.equal(m.getState().page, 3);
+  assert.deepEqual(m.takeEffects(), []);
+  assert.deepEqual(m.takeRequests(), [{ name: 'page', value: 4 }]);
+  m.send({ type: '$control', name: 'page', value: 4 });
+  const focus = m.takeEffects().filter(f => f.type === 'focus');
+  assert.ok(focus.length && String(focus[focus.length - 1].target.key).endsWith('-next'), JSON.stringify(focus));
+});
+
+test('Stepper: 앱이 aria-current="step" 을 옮기면($items) 그 단계를 지금으로 받는다(반대 검토 4)', () => {
+  const m = navStepper.create({ name: 'stepper', options: { step: 0 }, ids: {}, items: { step: [{ key: 'a', current: true }, { key: 'b' }, { key: 'c' }] } });
+  assert.equal(m.getState().index, 0);
+  m.takeEffects();
+  m.send({ type: '$items', part: 'step', items: [{ key: 'a' }, { key: 'b' }, { key: 'c', current: true }] });
+  assert.equal(m.getState().index, 2);
+  assert.equal(m.props('step', 'c').attrs['aria-current'], 'step');
+  assert.equal(m.props('step', 'a').attrs['data-status'], 'done');
+  // 코어가 적은 표시가 남은 채 새 단계에 더한 경우: 새로 옮긴 쪽
+  m.send({ type: '$items', part: 'step', items: [{ key: 'a' }, { key: 'b', current: true }, { key: 'c', current: true }] });
+  assert.equal(m.getState().index, 1);
+  assert.equal(m.takeEffects().filter(f => f.type === 'emit').length, 0, '마크업을 따른 것은 알리지 않는다');
+});
+
+test('Pagination: 쪽 묶음은 1·끝과 지금 앞뒤, 사이는 null(…)', () => {
+  assert.deepEqual(pageItems(5, 3), [1, 2, 3, 4, 5]);
+  assert.deepEqual(pageItems(12, 6), [1, null, 5, 6, 7, null, 12]);
+  assert.deepEqual(pageItems(12, 1), [1, 2, 3, 4, null, 12]);
+});
+
+test('Pagination: 쪽을 누르면 change·초점(사라진 단추 대비 orBody), 끝 쪽에서 다음은 꺼진다', () => {
+  const m = navPagination.create({ name: 'pagination', options: { total: 12, page: 1 }, ids: { root: 'pg' }, items: {} });
+  m.send({ type: 'go', key: 12 });
+  const fx = m.takeEffects();
+  const focus = fx.find(f => f.type === 'focus');
+  assert.equal(focus.orBody, true);
+  assert.equal(fx.find(f => f.type === 'emit').detail.page, 12);
+  assert.equal(m.props('root').attrs['data-page'], '12');
+  const kids = JSON.stringify(m.children('root'));
+  assert.ok(kids.includes('"data-cherrie-part":"next"'));
+  m.send({ type: 'go', key: 'next' });
+  assert.equal(m.getState().page, 12);
+});
+
+test('Pagination: set 은 쪽을 당기고, 조용한 set 과 $options 는 이벤트도 초점 당김도 없다(orBody 없음)', () => {
+  const m = navPagination.create({ name: 'pagination', options: { total: 12, page: 5 }, ids: {}, items: {} });
+  m.api.set({ total: 3 });
+  assert.equal(m.getState().page, 3);
+  const fx = m.takeEffects();
+  assert.equal(fx.find(f => f.type === 'emit').detail.page, 3);
+  assert.ok(!fx.find(f => f.type === 'focus').orBody);
+  m.send({ type: '$options', options: { total: 1 } });
+  assert.equal(m.props('root').attrs.hidden, true);
+  assert.equal(m.takeEffects().filter(f => f.type === 'emit').length, 0);
+});
+
+test('Pagination: data-page 는 값이 바뀔 때만 따른다(먼저 온 defaultPage 를 옛 문서 값으로 되돌리지 않는다)', () => {
+  const m = navPagination.create({ name: 'pagination', options: { total: 12 }, ids: {}, items: {} });
+  m.send({ type: '$control', name: 'page', value: 5 });
+  m.send({ type: '$options', options: { total: 12, page: '1' } });
+  assert.equal(m.getState().page, 5);
+  const r = navPagination.create({ name: 'pagination', options: { total: 12, page: 1 }, ids: {}, items: {} });
+  r.send({ type: '$control', name: 'page', value: 5 });
+  r.send({ type: '$options', options: { total: 12, page: '1' } });
+  assert.equal(r.getState().page, 5);
+  r.send({ type: '$options', options: { total: 12, page: '8' } });
+  assert.equal(r.getState().page, 8);
+});
+
+test('Sidebar: aria-current 를 data-current 로 비추고, data-select 일 때만 눌러 고른다', () => {
+  const init = select => ({ name: 'sidebar', options: { select }, ids: {}, items: {
+    item: [{ key: 'a', current: 'page' }, { key: 'b' }],
+    toggle: [{ key: 't', controls: 'sub', expanded: true }],
+    sub: [{ key: 's', id: 'sub' }]
+  } });
+  const off = navSidebar.create(init(false));
+  const e1 = fire(off, 'item', 'click', ev(), info(), 'b');
+  assert.equal(e1.prevented, false);
+  assert.equal(off.props('item', 'a').attrs['aria-current'], 'page');
+  const on = navSidebar.create(init(true));
+  const e2 = fire(on, 'item', 'click', ev(), info(), 'b');
+  assert.equal(e2.prevented, true);
+  assert.equal(on.props('item', 'b').attrs['aria-current'], 'page');
+  assert.equal(on.props('item', 'b').attrs['data-current'], true);
+  assert.equal(on.props('item', 'a').attrs['aria-current'], null);
+  assert.equal(on.takeEffects().find(f => f.type === 'emit').name, 'cherrie-sidebar:select');
+  assert.equal(on.props('sub', 's').attrs.hidden, false);
+  fire(on, 'toggle', 'click', ev(), info(), 't');
+  assert.equal(on.props('toggle', 't').attrs['aria-expanded'], 'false');
+  assert.equal(on.props('toggle', 't').attrs['data-expanded'], false);
+  assert.equal(on.props('sub', 's').attrs.hidden, true);
+});
+
+test('Sidebar 맞추기: 같은 data-cherrie-sync 이름의 막대끼리 고른 순번을 맞추고, 받은 쪽은 알림을 내지 않는다', () => {
+  const mk = (shared, sync) => navSidebar.create({ name: 'sidebar', options: { select: true, sync }, ids: {}, shared, items: { item: [{ key: 'a', current: 'page' }, { key: 'b' }, { key: 'c' }] } });
+  const shared = sharedScope();
+  const desk = mk(shared, 'main'), drawerNav = mk(shared, 'main'), other = mk(shared, 'other'), none = mk(shared, undefined);
+  [desk, drawerNav, other, none].forEach(x => x.connect());
+  fire(desk, 'item', 'click', ev(), info(), 'c');
+  assert.equal(drawerNav.props('item', 'c').attrs['aria-current'], 'page');
+  assert.equal(drawerNav.props('item', 'a').attrs['aria-current'], null);
+  assert.equal(drawerNav.takeEffects().filter(f => f.type === 'emit').length, 0);
+  assert.equal(other.props('item', 'c').attrs['aria-current'], null);
+  assert.equal(none.props('item', 'c').attrs['aria-current'], null);
+  // 서랍 쪽에서 고르면 데스크톱 쪽이 따라온다
+  fire(drawerNav, 'item', 'click', ev(), info(), 'b');
+  assert.equal(desk.props('item', 'b').attrs['aria-current'], 'page');
+  // 연결 층이 다르면(저장소가 다르면) 맞추지 않는다
+  const far = mk(sharedScope(), 'main'); far.connect();
+  fire(desk, 'item', 'click', ev(), info(), 'a');
+  assert.equal(far.props('item', 'a').attrs['aria-current'], 'page');
+  assert.equal(far.props('item', 'b').attrs['aria-current'], null);
+  fire(far, 'item', 'click', ev(), info(), 'c');
+  assert.equal(desk.props('item', 'a').attrs['aria-current'], 'page');
+});
+
+test('AppShell: 상세 칸을 단추로 열면 제목에 초점·data-entering, 칸 안 닫기·Esc 로 닫으면 연 단추로 초점', () => {
+  const m = navAppShell.create({ name: 'app-shell', options: {}, ids: {}, items: { toggle: [{ key: 't', target: 'det' }], detail: [{ key: 'd', id: 'det', hidden: true }] } });
+  assert.equal(m.props('detail', 'd').attrs.hidden, true);
+  assert.equal(m.props('toggle', 't').attrs['aria-expanded'], 'false');
+  fire(m, 'toggle', 'click', ev(), info(), 't');
+  assert.equal(m.props('detail', 'd').attrs.hidden, false);
+  assert.equal(m.props('detail', 'd').attrs['data-entering'], true);
+  assert.equal(m.props('toggle', 't').attrs['aria-expanded'], 'true');
+  const fx = m.takeEffects();
+  // 제목으로 옮기기 전에 지금 초점을 기억한다
+  assert.deepEqual(types(fx), ['remember-focus', 'focus-initial', 'exit', 'emit']);
+  assert.equal(fx[0].id, 'app-shell:detail:det');
+  assert.equal(fx[3].name, 'cherrie-app-shell:detail-open');
+  m.send(fx[2].then);
+  assert.equal(m.props('detail', 'd').attrs['data-entering'], false);
+  // 칸 안의 다른 곳을 누르면 그대로
+  fire(m, 'detail', 'click', ev(), info({ targetParts: ['detail'] }), 'd');
+  assert.equal(m.props('detail', 'd').attrs.hidden, false);
+  const esc = fire(m, 'detail', 'keydown', ev({ key: 'Escape' }), info(), 'd');
+  assert.equal(esc.prevented, true);
+  assert.equal(m.props('detail', 'd').attrs.hidden, true);
+  const back = m.takeEffects();
+  // 단추로 열었으면 그 단추로
+  assert.deepEqual(back[0], { type: 'restore-focus', id: 'app-shell:detail:det', prefer: { $part: 'toggle', key: 't' } });
+  fire(m, 'toggle', 'click', ev(), info(), 't');
+  fire(m, 'detail', 'click', ev(), info({ targetParts: ['detailClose', 'detail'] }), 'd');
+  assert.equal(m.props('detail', 'd').attrs.hidden, true);
+});
+
+test('AppShell: API 로 연 상세 칸은 닫을 때 opener(id), 없으면 열 때 초점이 있던 요소로 돌아간다(옛 openers 기억)', () => {
+  const m = navAppShell.create({ name: 'app-shell', options: {}, ids: {}, items: { toggle: [{ key: 't', target: 'det' }], detail: [{ key: 'd', id: 'det', hidden: true }] } });
+  m.api.openDetail('det', 'row-3');
+  assert.equal(m.takeEffects()[0].type, 'remember-focus');
+  m.api.closeDetail('det');
+  assert.deepEqual(m.takeEffects()[0], { type: 'restore-focus', id: 'app-shell:detail:det', prefer: { $part: 'root', key: 'row-3' } });
+  // opener 없이 열었으면 기억한 요소로(prefer 없음). 앞서 단추로 연 기록도 남기지 않는다
+  fire(m, 'toggle', 'click', ev(), info(), 't');
+  fire(m, 'toggle', 'click', ev(), info(), 't');
+  m.takeEffects();
+  m.api.openDetail('det');
+  m.takeEffects();
+  m.api.closeDetail('det');
+  assert.deepEqual(m.takeEffects()[0], { type: 'restore-focus', id: 'app-shell:detail:det' });
+});
+
+test('AppShell: 서랍 안 링크를 누르면 서랍 쌓임의 맨 위 단에 닫기를 부탁한다', () => {
+  const shared = sharedScope();
+  const d = drawer.create({ ...dlgInit({ name: 'drawer', label: '주 메뉴' }), options: { variant: 'drawer' }, shared });
+  d.connect();
+  const m = navAppShell.create({ name: 'app-shell', options: {}, ids: {}, items: { drawerLink: [{ key: 'l' }] }, shared });
+  d.api.open(); d.takeEffects();
+  assert.equal(d.props('root').attrs['data-open'], true);
+  fire(m, 'drawerLink', 'click', ev(), info(), 'l');
+  assert.equal(d.props('root').attrs['data-closing'], true);
+  // 서랍이 없으면 아무 일도 없다
+  const lone = navAppShell.create({ name: 'app-shell', options: {}, ids: {}, items: { drawerLink: [{ key: 'l' }] }, shared: sharedScope() });
+  fire(lone, 'drawerLink', 'click', ev(), info(), 'l');
+});
+
+const tocMachine = (options = {}) => navToc.create({ name: 'toc', options, ids: {}, label: '이 쪽 목차', items: {
+  link: [{ key: 'a', href: '#s-a', text: '첫 절' }, { key: 'b', href: '#s-b', text: '둘째 절' }, { key: 'c', href: '#s-c', text: '셋째 절' }],
+  target: [{ key: 't1', id: 's-a' }, { key: 't2', id: 's-b' }, { key: 't3', id: 's-c' }]
+} });
+const box = (top, margin = '0px') => ({ rect: { top }, css: { 'scroll-margin-top': margin } });
+const scrollAt = (scrollTop, extra = {}) => ({ window: false, top: 0, scrollPaddingTop: 0, scrollTop, clientHeight: 300, scrollHeight: 1000, ...extra });
+
+test('TableOfContents: 기준선(scroll-padding-top + 8 + 절의 scroll-margin-top)을 지난 마지막 절의 링크가 지금 자리다', () => {
+  const m = tocMachine();
+  m.send({ type: 'scroll', scroll: scrollAt(100, { scrollPaddingTop: 16 }) });
+  assert.equal(m.takeEffects().find(f => f.type === 'measure').css[0], 'scroll-margin-top');
+  // 기준선 24. 둘째 절은 40 이지만 scroll-margin-top 24 를 더하면 48 안이라 지났다
+  m.send({ type: 'targets', boxes: [box(-50), box(40, '24px'), box(200)] });
+  assert.equal(m.props('link', 'b').attrs['aria-current'], 'location');
+  assert.equal(m.props('link', 'a').attrs['aria-current'], null);
+  const fx = m.takeEffects();
+  assert.equal(fx.find(f => f.type === 'emit').name, 'cherrie-toc:change');
+  assert.equal(fx.find(f => f.type === 'emit').detail.id, 's-b');
+  // 끝까지 내려오면 화면 안에 든 마지막 절
+  m.send({ type: 'scroll', scroll: scrollAt(700) });
+  m.send({ type: 'targets', boxes: [box(-500), box(-300), box(250)] });
+  assert.equal(m.props('link', 'c').attrs['aria-current'], 'location');
+  // 아무 절도 지나지 않았으면 첫 절
+  m.send({ type: 'scroll', scroll: scrollAt(0) });
+  m.send({ type: 'targets', boxes: [box(100), box(400), box(800)] });
+  assert.equal(m.props('link', 'a').attrs['aria-current'], 'location');
+});
+
+test('TableOfContents: 크기가 바뀌면 스크롤 지켜보기를 다시 걸어 그때의 스크롤 상태로 다시 고른다', () => {
+  const m = tocMachine();
+  m.send({ type: 'watch' });
+  m.takeEffects();
+  m.send({ type: 'resized' });
+  const fx = m.takeEffects();
+  // 옛 스크립트처럼 그 자리의 값(보이는 높이·끝 닿음)을 다시 읽는다. 걸어 둔 처음 값을 그대로 쓰지 않는다
+  assert.ok(fx.some(f => f.type === 'observe' && f.id === 'scroll' && f.on === 'scroll'));
+  assert.ok(fx.some(f => f.type === 'measure' && f.css[0] === '--_folded'));
+});
+
+test('TableOfContents: build 는 목록을 VNode 로 내고(level 3 은 앞 항목의 하위 목록), 링크 이름의 낙타 표기 경계에 <wbr>', () => {
+  const m = tocMachine();
+  m.takeEffects();
+  m.api.build([{ id: 'a b', label: 'useState', level: 2 }, { id: 'c', label: 'getElementById', level: 3 }, { id: 'd', label: '정리', level: 2 }, { id: '', label: '빈 id' }]);
+  const kids = m.children('list');
+  assert.equal(kids.length, 2);
+  const [first, second] = kids;
+  const a = first.children[0];
+  assert.equal(a.attrs.href, '#a%20b');
+  assert.equal(a.attrs['data-cherrie-part'], 'link');
+  assert.deepEqual(a.children, ['use', { tag: 'wbr', key: 'w1' }, 'State']);
+  const sub = first.children[1];
+  assert.equal(sub.tag, 'ol');
+  assert.equal(sub.attrs['data-cherrie-part'], 'sublist');
+  assert.deepEqual(sub.children[0].children[0].children, ['get', { tag: 'wbr', key: 'w1' }, 'Element', { tag: 'wbr', key: 'w2' }, 'By', { tag: 'wbr', key: 'w3' }, 'Id']);
+  assert.deepEqual(second.children[0].children, ['정리']);
+  // 만든 링크로 지금 절을 고른다
+  m.send({ type: 'scroll', scroll: scrollAt(100) });
+  m.send({ type: 'targets', boxes: [box(-50), box(5), box(400)] });
+  assert.equal(m.children('list')[0].children[1].children[0].children[0].attrs['aria-current'], 'location');
+  // 마크업 목록(build 없음)은 건드리지 않는다
+  assert.equal(tocMachine().children('list'), undefined);
+});
+
+test('TableOfContents: 마크업 링크는 글자만 든 것만 <wbr> 을 넣고, fromHeadings 는 read-headings 로 읽어 build 한다', () => {
+  const m = navToc.create({ name: 'toc', options: {}, ids: {}, label: '', items: {
+    link: [{ key: 'p', href: '#p', text: 'fromHeadings', elements: 0 }, { key: 'i', href: '#i', text: 'withIcon', elements: 1 }, { key: 'k', href: '#k', text: '한글', elements: 0 }]
+  } });
+  assert.deepEqual(m.children('link', 'p'), ['from', { tag: 'wbr', key: 'w1' }, 'Headings']);
+  assert.equal(m.children('link', 'i'), undefined);
+  assert.equal(m.children('link', 'k'), undefined);
+  m.takeEffects();
+  m.api.fromHeadings('view', 'h2[id]');
+  const fx = m.takeEffects().find(f => f.type === 'read-headings');
+  assert.deepEqual(fx.within, { $part: 'root', key: 'view' });
+  assert.equal(fx.selector, 'h2[id]');
+  m.send({ ...fx.then, items: [{ id: 'x', label: '첫 절', level: 2 }] });
+  assert.equal(m.children('list').length, 1);
+});
+
+test('TableOfContents: 뿌리에 이름이 없으면 「이 쪽 목차」를 달고, 작성자가 다른 이름을 주면 그만 단다', () => {
+  const m = navToc.create({ name: 'toc', options: {}, ids: {}, label: '', items: {} });
+  assert.equal(m.props('root').attrs['aria-label'], '이 쪽 목차');
+  // 연결 층이 단 이름을 다시 읽어 와도 그대로
+  m.send({ type: '$label', label: '이 쪽 목차' });
+  assert.equal(m.props('root').attrs['aria-label'], '이 쪽 목차');
+  m.send({ type: '$label', label: '이 글 목차' });
+  assert.equal(m.props('root').attrs['aria-label'], undefined);
+  const named = navToc.create({ name: 'toc', options: {}, ids: {}, label: '문서 목차', items: {} });
+  assert.equal(named.props('root').attrs['aria-label'], undefined);
+});
+
+test('TableOfContents: data-offset 을 주면 그 값이 기준선이고 절의 scroll-margin-top 은 더하지 않는다', () => {
+  const m = tocMachine({ offset: 24 });
+  m.send({ type: 'scroll', scroll: scrollAt(100, { scrollPaddingTop: 200 }) });
+  m.send({ type: 'targets', boxes: [box(-50), box(40, '24px'), box(200)] });
+  assert.equal(m.props('link', 'a').attrs['aria-current'], 'location');
+});
+
+test('TableOfContents: 접힘은 --_folded 나 폭 질의로, 접히면 단추가 펴고 Esc 는 접고 단추로, 접힘이 풀리면 펼침도 푼다', () => {
+  const m = tocMachine({ fold: 1024 });
+  m.send({ type: 'watch' });
+  const watch = m.takeEffects();
+  assert.equal(watch.find(f => f.on === 'media').query, '(max-width: 1023.98px)');
+  m.send({ type: 'fold-css', boxes: [{ css: { '--_folded': '1' } }] });
+  assert.equal(m.props('root').attrs['data-folded'], true);
+  fire(m, 'toggle', 'click');
+  assert.equal(m.props('root').attrs['data-open'], true);
+  assert.equal(m.props('toggle').attrs['aria-expanded'], 'true');
+  fire(m, 'root', 'keydown', ev({ key: 'Escape' }));
+  assert.equal(m.props('root').attrs['data-open'], false);
+  assert.deepEqual(m.takeEffects().find(f => f.type === 'focus'), { type: 'focus', target: { $part: 'toggle' } });
+  m.api.open();
+  m.send({ type: 'fold-css', boxes: [{ css: { '--_folded': '0' } }] });
+  assert.equal(m.props('root').attrs['data-folded'], false);
+  assert.equal(m.props('root').attrs['data-open'], false);
+  m.send({ type: 'media', matches: true });
+  assert.equal(m.props('root').attrs['data-folded'], true);
+  m.api.open();
+  fire(m, 'link', 'click', ev(), info(), 'b');
+  assert.equal(m.props('root').attrs['data-open'], false);
+});
+
+test('Frame: 서랍이 열리면 다른 영역을 inert, 닫히기 직전(beforetoggle)에 먼저 풀고, 틀이 넓어지면 서랍을 닫는다', () => {
+  const m = navFrame.create({ name: 'frame', options: {}, ids: {}, items: {
+    region: [{ key: 'h', region: 'head' }, { key: 'n', region: 'nav', popover: true, id: 'nav' }, { key: 'm', region: 'main' }],
+    opener: [{ key: 'o', target: 'nav' }]
+  } });
+  fire(m, 'region', 'toggle', ev({ newState: 'open' }), info(), 'n');
+  assert.equal(m.props('region', 'h').attrs.inert, true);
+  assert.equal(m.props('region', 'n').attrs.inert, false);
+  const opened = m.takeEffects();
+  assert.equal(opened[0].type, 'focus-initial');
+  // 열린 동안 Tab 을 서랍 안에 가둔다
+  assert.deepEqual(opened[1], { type: 'observe', id: 'tab-loop', on: 'tab-loop', target: { $part: 'region', key: 'n' } });
+  // 넓어지면(768 이상) 닫기
+  m.send({ type: 'width', boxes: [{ clientWidth: 900 }] });
+  assert.deepEqual(m.takeEffects(), [{ type: 'hide-popover', target: { $part: 'region', key: 'n' } }]);
+  fire(m, 'region', 'beforetoggle', ev({ newState: 'closed' }), info(), 'n');
+  assert.equal(m.props('region', 'h').attrs.inert, false);
+  fire(m, 'region', 'toggle', ev({ newState: 'closed' }), info(), 'n');
+  assert.deepEqual(m.takeEffects(), [{ type: 'unobserve', id: 'tab-loop' }, { type: 'focus', target: { $part: 'opener', key: 'o' }, onlyIfFocusIn: [{ $part: 'region', key: 'n' }], orBody: true }]);
+});
+
+test('Frame: 칸 바꾸기 단추는 data-view 를 바꾸고, 건너뛰기 링크는 대상 칸이 숨었을 때만 막고 보이는 swap 칸으로', () => {
+  const m = navFrame.create({ name: 'frame', options: {}, ids: {}, items: {
+    region: [{ key: 's', region: 'sub', fold: 'swap' }, { key: 'm', region: 'main', id: 'main' }],
+    view: [{ key: 'v', view: 'main' }], skip: [{ key: 'k', href: '#main' }]
+  } });
+  m.send({ type: 'regions-measured', boxes: [{ css: { display: 'block' }, rect: { width: 400 } }, { css: { display: 'none' }, rect: { width: 0 } }] });
+  const e1 = fire(m, 'skip', 'click', ev(), info(), 'k');
+  assert.equal(e1.prevented, true);
+  const jump = m.takeEffects()[0];
+  assert.equal(jump.fallback.key, 's');
+  // 제목은 미리 tabindex 를 받지 않고, 초점을 옮길 때만 받는다(옛 동작)
+  assert.equal(m.props('heading', 'x').attrs.tabindex, undefined);
+  assert.ok(jump.strategies.every(st => st.makeFocusable === true));
+  fire(m, 'view', 'click', ev(), info(), 'v');
+  assert.equal(m.props('root').attrs['data-view'], 'main');
+  m.send({ type: 'regions-measured', boxes: [{ css: { display: 'none' }, rect: { width: 0 } }, { css: { display: 'block' }, rect: { width: 400 } }] });
+  const e2 = fire(m, 'skip', 'click', ev(), info(), 'k');
+  assert.equal(e2.prevented, false);
+});
+
+test('MobileMenu: 대화상자 코어를 쓰고, 여는 단추에 aria-expanded, 첫 초점은 링크, 링크를 누르면 닫는다', () => {
+  const m = navMobileMenu.create({ name: 'mobile-menu', options: { variant: 'dialog', alert: false }, ids: {}, items: { opener: [{ key: 'o' }], link: [{ key: 'l1' }] }, label: '메뉴' });
+  assert.equal(m.props('opener', 'o').attrs['aria-expanded'], 'false');
+  fire(m, 'opener', 'click', ev(), info(), 'o');
+  const fx = m.takeEffects();
+  assert.ok(fx.find(f => f.type === 'focus-initial').strategies.some(s => s.match === 'ref'));
+  assert.equal(m.props('opener', 'o').attrs['aria-expanded'], 'true');
+  assert.equal(m.props('opener', 'o').attrs['data-expanded'], true);
+  fire(m, 'link', 'click', ev(), info(), 'l1');
+  assert.equal(m.props('root').attrs['data-closing'], true);
+});
+
+test('TopNav: 스크롤 상자를 지켜 보고 맨 위가 아니면 data-scrolled', () => {
+  const m = navTopNav.create({ name: 'top-nav', options: {}, ids: {}, items: {} });
+  m.send({ type: 'watch' });
+  assert.equal(m.takeEffects().find(f => f.type === 'observe').on, 'scroll');
+  m.send({ type: 'scroll', scroll: { scrollTop: 40 } });
+  assert.equal(m.props('root').attrs['data-scrolled'], true);
+  m.send({ type: 'scroll', scroll: { scrollTop: 0 } });
+  assert.equal(m.props('root').attrs['data-scrolled'], false);
+});
+
+test('ScrollArea: 작성자가 준 tabindex 를 지키고, 없으면 0', () => {
+  assert.equal(navScrollArea.create({ name: 'scroll-area', options: {}, ids: {}, items: {} }).props('root').attrs.tabindex, '0');
+  assert.equal(navScrollArea.create({ name: 'scroll-area', options: { tabindex: '-1' }, ids: {}, items: {} }).props('root').attrs.tabindex, undefined);
+});
+
 // 입력 부품 묶음(0.2 7단계 input)의 코어 시험. 부품마다 tools/headless/input/<부품>.mjs 의 coreTests
 inputCoreTests({ test, ev, info, fire, types, sharedScope });
 /* ── 목록 상자 공용(listbox.js) ── */
@@ -1044,7 +1612,7 @@ test('SegmentedControl: 붙이면 재고 지켜보고 준비, 고르면 다시 �
   } }));
   m.connect();
   let fx = m.takeEffects();
-  assert.deepEqual(types(fx), ['measure', 'observe-resize', 'watch-overflow', 'timer']);
+  assert.deepEqual(types(fx), ['measure-into', 'observe-resize', 'watch-overflow', 'timer']);
   assert.equal(fx[0].target.key, 'l2', '고른 칸의 label 을 잰다');
   assert.equal(fx[0].reveal, true);
   assert.equal(m.props('root').style['--_i'], '1');

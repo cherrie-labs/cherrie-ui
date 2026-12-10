@@ -44,6 +44,8 @@ for (const n of ['List', 'RowList', 'TreeList']) if (!pickArg || pickArg.include
 if (!pickArg || pickArg.includes('Toolbar')) REACT_SCENARIOS.push(['Toolbar', SCENARIOS.Toolbar]);
 // Select 의 바닥 시트(390px 손가락 화면). 쪽은 Select 의 것을 쓴다(이름 끝 Sheet 를 뗀다)
 if (!pickArg || pickArg.includes('Select')) REACT_SCENARIOS.push(['SelectSheet', SCENARIOS.SelectSheet]);
+// 7단계 묶음 D(탐색·쪽 틀)
+for (const n of ['Tabs', 'Accordion', 'Stepper', 'Pagination', 'SidebarNav', 'MobileNav', 'TopNav', 'ScrollArea', 'TableOfContents']) if (!pickArg || pickArg.includes(n)) REACT_SCENARIOS.push([n, SCENARIOS[n]]);
 // 입력 부품 묶음(0.2 7단계 input)
 for (const n of INPUT_REACT) if (!pickArg || pickArg.includes(n)) REACT_SCENARIOS.push([n, SCENARIOS[n]]);
 
@@ -113,7 +115,51 @@ try {
           assert.match(html, /role="menu" popover="auto"/);
           assert.match(html, /aria-expanded="false"/);
         }
+        // 7단계 묶음 D: 제어 값·default<이름> 은 서버 그리기 첫 화면부터 맞다
+        if (name === 'Pagination') {
+          assert.match(html, /id="pg-main"[^>]*data-page="5"|data-page="5"[^>]*id="pg-main"/, 'defaultPage=5 가 서버 그리기에 있다');
+          assert.match(html, /aria-current="page"[^>]*aria-label="5쪽"|aria-label="5쪽"[^>]*aria-current="page"/, '5쪽 단추가 지금 쪽');
+        }
+        if (name === 'Stepper') {
+          assert.match(html, /id="stp"[^>]*data-step="1"|data-step="1"[^>]*id="stp"/, '제어 step=1 이 서버 그리기에 있다');
+          assert.match(html, /data-step="2"/, 'defaultStep=2 가 서버 그리기에 있다');
+        }
+        // 반대 검토 3: 항목 기준 값(탭·접이 항목·단계)도 서버 그리기 첫 화면부터 맞다. 붙기 전에는 작성자 prop 에서 읽은 항목으로 그린다
+        const tagOf = (re) => (html.match(re) || [''])[0];
+        if (name === 'Tabs') {
+          assert.match(html, /role="tablist"/);
+          // 분할 단추: 데모는 Tabs.Root 에만 variant 를 준다. 생성 부품이 그 값을 data-variant 로도 내야 코어 옵션에 닿는다
+          assert.match(html, /<section[^>]*id="pv-seg"[^>]*>/, '분할 단추 데모가 서버 그리기에 있다');
+          assert.match(html.match(/<section[^>]*id="pv-seg"[^>]*>/)[0], /data-variant="segmented"/, 'Tabs.Root variant="segmented" 가 data-variant 를 낸다');
+          for (const [on, offs, panel, hiddenPanels] of [['t1', ['t2', 't3'], 'p1', ['p2', 'p3']], ['s2', ['s1', 's3'], null, []]]) {
+            const t = tagOf(new RegExp(`<button[^>]*id="${on}"[^>]*>`));
+            assert.match(t, /aria-selected="true"/, `defaultValue 탭 ${on} 이 골라져 있다: ${t}`);
+            assert.match(t, /tabindex="0"/, `${on} 만 Tab 으로 닿는다`);
+            for (const off of offs) {
+              const o = tagOf(new RegExp(`<button[^>]*id="${off}"[^>]*>`));
+              assert.match(o, /aria-selected="false"/, `${off} 는 고르지 않았다: ${o}`);
+              assert.match(o, /tabindex="-1"/);
+            }
+            if (panel) assert.doesNotMatch(tagOf(new RegExp(`<div[^>]*id="${panel}"[^>]*>`)), /hidden/, `${panel} 은 보인다`);
+            for (const hp of hiddenPanels) assert.match(tagOf(new RegExp(`<div[^>]*id="${hp}"[^>]*>`)), /hidden=""/, `${hp} 는 숨는다`);
+          }
+          assert.match(tagOf(/<div[^>]*id="sp1"[^>]*>/), /aria-labelledby="s2"/, '분할 탭 패널은 고른 탭(s2)을 가리킨다');
+        }
+        if (name === 'Accordion') {
+          assert.match(html, /<details name="[^"]*" data-value="faq-0"[^>]*open=""/, 'defaultValue 항목(faq-0)이 열려 있다');
+          assert.doesNotMatch(html, /<details[^>]*data-value="faq-1"[^>]*open=""/, '다른 항목은 닫혀 있다');
+        }
+        if (name === 'Stepper') {
+          const lis = html.match(/<li class="cherrie-stepper__step"[^>]*>/g) || [];
+          assert.equal(lis[1], '<li class="cherrie-stepper__step" aria-current="step" data-current="">', '제어 step=1: 둘째 단계가 지금');
+          assert.match(lis[0], /data-status="done"/);
+          assert.equal(lis[6], '<li class="cherrie-stepper__step" aria-current="step" data-current="">', 'defaultStep=2: 둘째 목록의 셋째 단계가 지금');
+          const status = [...html.matchAll(/cherrie-stepper__status">([^<]*)</g)].map(m => m[1]);
+          assert.deepEqual(status.slice(0, 4), [' (완료)', ' (진행 중)', ' (예정)', ' (예정)'], '화면 낭독기 상태 글자');
+        }
         if (name === 'Combobox') {
+          // 반대 검토 10: 값만 알고 옵션 이름표를 아직 모르면 입력 칸에 코드값(kr)을 보이지 않는다
+          assert.match(tagOf(/<input[^>]*id="cb-sel"[^>]*>/), /value=""/, `defaultValue="kr" 입력 칸: ${tagOf(/<input[^>]*id="cb-sel"[^>]*>/)}`);
           assert.match(html, /role="combobox"/);
           assert.match(html, /class="cherrie-listbox"[^>]*role="listbox"|role="listbox"[^>]*class="cherrie-listbox"/);
           assert.match(html, /aria-label="목록 열기"/);
@@ -422,6 +468,85 @@ try {
     const invA = await el('inv-author', e => e.getAttribute('aria-invalid')), invC = await el('inv-core', e => e.getAttribute('aria-invalid'));
     check(invA === 'true' && invC === 'false', `aria-invalid: 작성자 true 는 남고(${invA}), 표시 없으면 코어 값(${invC})`);
 
+    // 작성자 aria-current 가 원천(묶음 D 후속): 코어 선택이 표시를 하나 더 얹지 않는다. aria-current 와 data-current 는 늘 짝
+    const cur = root => page.evaluate(r => [...document.querySelectorAll(`#${r} a`)].map(a => `${a.getAttribute('aria-current') || '-'}/${a.hasAttribute('data-current') ? 'd' : '-'}`).join(' '), root);
+    check(await cur('ac-auth') === 'page/d -/- -/-' && await cur('ac-bare') === '-/- -/- -/-', `처음: 작성자 표시만(${await cur('ac-auth')} | ${await cur('ac-bare')})`);
+    // 앞 장면의 겹이 화면을 가릴 수 있어 요소를 바로 누른다(가림과 무관한 확인)
+    await page.evaluate(() => ['ac-a-1', 'ac-b-1'].forEach(id => document.getElementById(id).click())); await w(200);
+    check(await cur('ac-auth') === 'page/d -/- -/-', `작성자가 aria-current 를 쥔 사이드바: 다른 항목을 눌러도 지금 표시는 작성자 것 하나(${await cur('ac-auth')})`);
+    check(await cur('ac-bare') === '-/- page/d -/-', `작성자 표시가 없는 사이드바: 코어가 누른 항목을 지금으로(${await cur('ac-bare')})`);
+
+    // 반대 검토(PR #106) 1·2·5: 탐색 부품의 제어 값
+    const nav = () => page.evaluate(() => window.T.nav.splice(0));
+    const selOf = p => page.evaluate(pp => [1, 2, 3].map(i => { const t = document.getElementById(`${pp}${i}`); return `${t.getAttribute('aria-selected')}/${t.getAttribute('tabindex')}`; }).join(' '), p);
+    const active = () => page.evaluate(() => document.activeElement && (document.activeElement.id || document.activeElement.textContent.trim()));
+    // 앞 장면의 모달이 남아 있으면 뒤가 inert 라 초점·누르기가 막힌다
+    await page.evaluate(() => document.querySelectorAll('dialog[open]').forEach(d => d.close())); await w(700);
+    let n = await nav();
+    // 붙을 때: 기본값·부모 값은 알리지 않는다(change 없음). 범위 밖 값은 코어가 바로잡은 값을 한 번만 요청한다
+    check(!n.some(x => /change$/.test(x)), `기본값·부모 값으로 붙을 때 change 를 내지 않는다(${n})`);
+    check(n.filter(x => x.startsWith('cto:')).join() === 'cto:cto1', `없는 탭 id 는 첫 탭을 한 번 요청한다(${n})`);
+    check(n.filter(x => x.startsWith('pgo:')).join() === 'pgo:5', `page=99 total=5 는 5쪽을 한 번 요청한다(${n})`);
+    check(n.filter(x => x.startsWith('sto:')).join() === 'sto:3', `step=10(단계 3개)은 3 을 한 번 요청한다(${n})`);
+    check(await selOf('ctd') === 'false/-1 true/0 false/-1', `defaultValue 탭(${await selOf('ctd')})`);
+    // 부모가 값을 바꾸지 않고 다시 그려도(범위 밖 값 그대로) 요청을 되풀이하지 않는다
+    await page.evaluate(() => window.T.setCur(0)); await page.evaluate(() => window.T.setTab('cta1')); await w(100);
+    n = await nav();
+    check(!n.some(x => /^(cto|pgo|sto):/.test(x)), `다시 그려도 바로잡기 요청을 되풀이하지 않는다(${n})`);
+
+    // 제어 Tabs 키보드: 승인하는 부모는 → 한 번에 고르고 초점도 옮긴다. 거부하는 부모는 그대로(초점도 그대로)
+    await page.focus('#cta1'); await page.keyboard.press('ArrowRight'); await w(100);
+    check(await selOf('cta') === 'false/-1 true/0 false/-1' && await active() === 'cta2', `승인: → 한 번에 둘째 탭이 골라지고 초점도 간다(${await selOf('cta')}, 초점 ${await active()})`);
+    n = await nav();
+    check(n.join() === 'cta:cta2,cta:change', `승인: 요청 한 번, change 한 번(${n})`);
+    await page.focus('#ctr1'); await page.keyboard.press('ArrowRight'); await w(100);
+    check(await selOf('ctr') === 'true/0 false/-1 false/-1' && await active() === 'ctr1', `거부: 고른 탭과 초점이 그대로(${await selOf('ctr')}, 초점 ${await active()})`);
+    n = await nav();
+    check(n.join() === 'ctr:ctr2', `거부: 요청만 한 번(${n})`);
+    // 코드로 select(): 제어 중이면 요청, 부모가 받으면 고른다(초점은 옮기지 않는다)
+    await page.evaluate(() => window.T.tabsApi.current.select('cta3')); await w(100);
+    check(await selOf('cta') === 'false/-1 false/-1 true/0', `select() 를 부모가 받으면 셋째 탭(${await selOf('cta')})`);
+    // 앱이 aria-selected 를 옮긴다(비제어)
+    await page.evaluate(() => window.T.setUsel('ctu3')); await w(100);
+    check(await selOf('ctu') === 'false/-1 false/-1 true/0', `앱이 aria-selected 를 옮기면 따른다(${await selOf('ctu')})`);
+    nav();
+
+    // 제어 Accordion: 승인하는 부모는 열고, 거부하는 부모는 닫힌 채. toggle() 도 요청
+    const openOf = p => page.evaluate(pp => [0, 1].map(i => document.getElementById(`${pp}-${i}`).open ? 'o' : '-').join(''), p);
+    await page.evaluate(() => document.getElementById('cacc-0-t').click()); await w(150);
+    await page.evaluate(() => document.getElementById('cacr-0-t').click()); await w(150);
+    check(await openOf('cacc') === 'o-' && await openOf('cacr') === '--', `Accordion 승인은 열고 거부는 닫힌 채(${await openOf('cacc')} ${await openOf('cacr')})`);
+    await page.evaluate(() => window.T.accApi.current.toggle(1)); await w(150);
+    check(await openOf('cacc') === 'oo', `toggle(1) 을 부모가 받으면 둘째도 열린다(${await openOf('cacc')})`);
+    n = await nav();
+    check(n.includes('cacr:cacr-0') && n.includes('cacc:cacc-0 cacc-1'), `Accordion 요청(${n})`);
+
+    // 제어 Pagination: 「다음」을 승인하면 4쪽, 초점은 「다음」에 남는다(쪽 번호로 튀지 않는다)
+    await page.evaluate(() => { const b = [...document.querySelectorAll('#cpg button')].find(x => /다음/.test(x.textContent)); b.focus(); b.click(); }); await w(150);
+    const pg = await page.evaluate(() => ({ page: document.getElementById('cpg').getAttribute('data-page'), focus: document.activeElement.textContent.trim() }));
+    check(pg.page === '4' && /다음/.test(pg.focus), `Pagination 「다음」 승인 뒤 4쪽, 초점은 「다음」(${JSON.stringify(pg)})`);
+    // 앱이 Stepper 의 aria-current 를 옮긴다
+    await page.evaluate(() => window.T.setCur(2)); await w(100);
+    const st = await page.evaluate(() => document.getElementById('cstc').getAttribute('data-step'));
+    check(st === '2', `앱이 aria-current="step" 을 옮기면 Stepper 가 따른다(data-step ${st})`);
+    nav();
+    // 분할 Tabs: 공급자에 variant 없이 Tabs.Root 의 variant 만으로 분할로 동작한다(표시줄이 고른 탭 끝에서 끝까지)
+    {
+      const { page: tp, errors: terr } = await open(`/components/Tabs/react.html${q}`, { ready: 'html[data-react-ready]' });
+      await tp.waitForTimeout(300);
+      const seg = await tp.evaluate(() => {
+        const r = document.getElementById('pv-seg');
+        const bar = r && r.querySelector('[data-cherrie-part="indicator"]');
+        const tab = r && r.querySelector('[role="tab"][aria-selected="true"]');
+        if (!bar || !tab) return null;
+        const a = bar.getBoundingClientRect(), b = tab.getBoundingClientRect();
+        return { variant: r.getAttribute('data-variant'), dx: Math.abs(a.left - b.left), dw: Math.abs(a.width - b.width), w: b.width };
+      });
+      check(!!seg && seg.variant === 'segmented', `분할 Tabs: Tabs.Root variant 가 data-variant="segmented" 를 단다(${seg && seg.variant})`);
+      check(!!seg && seg.w > 0 && seg.dx <= 1 && seg.dw <= 1, `분할 Tabs: 표시줄이 고른 탭을 꽉 채운다(${JSON.stringify(seg)})`);
+      terr.forEach(e => fail(`분할 Tabs(React ${v}) 콘솔: ${e}`));
+      await tp.close();
+    }
     // 폼 안의 Select: 필수 칸을 비운 채 제출하면 트리거로 초점, optgroup 사이 항목은 원본 차례, reset 이면 트리거 글자가 처음 값으로
     const fsText = () => el('fs-sel-trigger', e => e.textContent.trim());
     // 앞 장면에서 남은 서랍을 닫는다(모달 뒤는 누를 수 없다)

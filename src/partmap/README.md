@@ -28,12 +28,13 @@
 | `parts.<부위>.name` | 프레임워크용 이름(React·Vue 생성 부품의 `<Dialog.Trigger>`). Radix·Base UI 관례를 따른다. 없으면 부위 이름의 낙타 대문자. 코어 부위 이름·바닐라 속성은 바뀌지 않고, 헤드리스 연결 층(`createComponent`)은 코어 부위 이름(`<Dialog.Opener>`)을 쓴다 |
 | `parts.<부위>.class` | 그 부위에 붙는 클래스(빈칸으로 여럿). `null`이면 클래스가 없다 |
 | `parts.<부위>.in` | 해부 나무의 부모 부위. 연결 층이 만들어 넣는 부위의 자리(코어 `generate`의 `near`·`up`)를 이 나무에서 푼다 |
+| `parts.<부위>.of` | 같은 코어 부위를 다른 이름·클래스로 그리는 부위(사이드바 하위 목록의 링크 `SubItem`은 코어의 `item`이다). 키는 코어에 없는 이름으로 짓고, `of`에 대응표의 코어 부위를 적는다. 생성 부품은 그 코어 부위로 그리고, 바닐라 디자인 묶음은 읽지 않는다 |
 | `parts.<부위>.design` | 디자인만의 부위(코어에 없는 감싸개, 예: 메뉴 기준 상자 `anchor`, 대화상자 머리 도구 `tools`). 생성 부품은 태그 하나로 그린다 |
 | `parts.<부위>.vnode` | 코어가 `children()`으로 그리는 VNode 부위(`data-cherrie-part` 값). 생성 부품은 만들지 않고, 디자인 묶음이 클래스를 단다 |
 | `parts.<부위>.tag` | 생성 부품의 태그. 코어 기본 태그(`PartSpec.tag`)와 다르면 생성 부품이 `as`로 넘긴다(서랍 상자는 `section`) |
 | `parts.<부위>.props` | 생성 부품의 기본 prop(`type: "button"`, 닫기 단추의 `aria-label`) |
 | `parts.<부위>.icon` | 자식을 주지 않았을 때 그리는 아이콘 |
-| `parts.<부위>.variants` | prop → 값 → 클래스. `{ "size": { "lg": "cherrie-dialog--lg" } }`이면 `<Dialog.Content size="lg">` |
+| `parts.<부위>.variants` | prop → 값 → 클래스. `{ "size": { "lg": "cherrie-dialog--lg" } }`이면 `<Dialog.Content size="lg">`. 변형 이름이 코어 옵션 이름과 같고 코어가 그 옵션을 이 부위의 속성 값으로 읽으면(Tabs `variant` ← 뿌리 `data-variant`), 생성 부품은 클래스와 함께 그 속성도 단다. 그래서 `<Tabs.Root variant="segmented">`만으로 코어 옵션이 닿는다 |
 | `parts.<부위>.states` | 디자인 CSS가 읽는 상태(문서용. `data-open`·`aria-expanded`·`:popover-open` …) |
 | `parts.<부위>.note` | 생성 부품 주석으로 옮겨지는 설명 |
 | `iconSlots` | 코어가 내는 아이콘 자리(`iconSlot`)와 그 아이콘. `*`는 앱이 고르는 아이콘(옵션의 `data-icon`)이라 앱이 등록한다 |

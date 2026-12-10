@@ -1033,7 +1033,9 @@
       "text.css",
       "zz-reduced-motion.css"
     ],
-    "js": [],
+    "js": [
+      "frame.js"
+    ],
     "icons": [
       "arrow-left",
       "calendar-blank",

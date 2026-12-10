@@ -209,7 +209,7 @@ export function createComponent(spec, opts = {}) {
         out = keepAuthorTrue(out, rest);
         if (Object.keys(merged.style).length || userStyle) out.style = [userStyle, merged.style];
         const tag = props.as || main.tag || (main.generate && main.generate.tag) || "div";
-        const kids = inst.machine.children(names[0]);
+        const kids = inst.view().children(names[0], main.many ? key : undefined);
         const el = kids !== undefined ? h(tag, out, kids.map((/** @type {VNode | string} */ c, /** @type {number} */ i) => renderVNode(inst, c, i))) : h(tag, out, slots.default ? slots.default() : undefined);
         const extra = main.many ? eachNodes(inst, names[0], key) : [];
         return extra.length ? [el, ...extra] : el;
