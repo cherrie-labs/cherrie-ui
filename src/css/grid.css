@@ -37,7 +37,7 @@
   .cherrie-grid--align-heads > .cherrie-section > * + * { align-self: start; }
 }
 /* 휴대폰(768px 미만)에서는 고정 열이 모두 한 열이 되고, 칸 걸치기는 풀린다 */
-@media (max-width: 767px) {
+@media (max-width: 767.98px) {
   .cherrie-grid--2, .cherrie-grid--3, .cherrie-grid--4, .cherrie-grid--6, .cherrie-grid--12 { --_cols: 1; }
   .cherrie-grid > [class*="cherrie-grid__span-"], .cherrie-grid > .cherrie-grid__full { grid-column: auto; }
 }

@@ -4,7 +4,7 @@
    원문 전체는 쪽 머리의 「<파일> 원문」 링크로 간다. 옛 주소 #<접두>-rule-<번호> 는 그 글이 옮겨 간 절로 간다(followMoved).
    표는 이름 칸에 CopyButton(복사되는 글자는 CSS 변수 꼴 --이름)을 두고, 600px 미만 감싸개 폭에서는 행이 목록 모양으로 쌓인다(cherrie-table--stack).
    표는 본문 폭(680) 안에 맞추고, 남는 폭을 가질 열은 하나(기본은 끝 열 「쓰임」)이며 다른 열은 줄을 바꾸지 않는다. 색 쪽 역할 표는 견본 칩·이름·쓰임 한 줄만 보이고
-   밝음·어두움 값과 대비는 펼친 상세 행에 둔다. 600px 미만에서는 두 테마 값이 쓰임 앞 줄에 나온다(tools/capture/test-token-pages.mjs 가 잰다).
+   밝음·어두움 값과 대비는 펼친 상세 행에 둔다. 640px 미만에서는 두 테마 값이 쓰임 앞 줄에 나온다(tools/capture/test-token-pages.mjs 가 잰다).
    색 쪽은 600px 미만 감싸개 폭에서 절마다의 원천 규칙 글을 Accordion 으로 접는다(foldSection). 주소 #id 가 그 안을 가리키면 펼친다.
    행마다 id="token-<이름>"(글자 스타일은 token-type-<이름>)이 있어 ⌘K 검색이 그 행으로 온다. */
 (() => {
@@ -185,7 +185,7 @@
      기준은 화면 폭이 아니라 본문(#view) 폭이다. 역할 표가 두 줄 목록 행으로 바뀌는 기준(cherrie-table-stack 컨테이너 600)과 같아,
      사이드가 보이는 768~999px 화면(본문 464~596px)과 600~631px 화면에서도 접힌다.
      역할 절마다 표 뒤의 규칙 글만 Accordion 하나에 옮겨 접는다. 머리 글자는 출처 파일과 화면에 보이는 문단·목록 항목·표의 개수다.
-     600px 이상이면 접지 않은 원래 DOM 그대로다.
+     640px 이상이면 접지 않은 원래 DOM 그대로다.
      접힌 내용 안의 표는 Accordion 내용 칸(overflow: hidden)에 잘리지 않게 끝까지 붙이지 않는다(data-bleed="off").
      그래서 펼친 접힘 안의 표는 쪽 여백 안의 테두리 상자이고, 접지 않은 역할 표(화면 끝까지 붙는 띠)와 끝선이 다르다. 의도다 — 표가 접힘 안에 있다는 것이 보인다 */
   const FOLD_BELOW = 600;
@@ -350,7 +350,7 @@
       (g.note ? muted(inline(g.note)) : "") + tokenTable(`${g.name} 글자 스타일`, ["스타일", { html: "견본 · 쓰임", label: "" }], g.styles.map(s => {
         const narrow = s.narrow ? ` · 좁은 폭 ${s.narrow.fontSize || s.fontSize}/${s.narrow.lineHeight || s.lineHeight}` : "";
         const spec = `${s.fontSize}/${s.lineHeight} · ${s.fontWeight}${s.letterSpacing ? ` · ${s.letterSpacing}` : ""}${narrow}`;
-        /* 견본은 토큰 변수로 그린다. 599px 이하 화면에서는 토큰의 좁은 폭 값(narrow)으로 줄어, 휴대폰에서 보는 견본이 실제 크기와 같다 */
+        /* 견본은 토큰 변수로 그린다. 640px 미만 화면에서는 토큰의 좁은 폭 값(narrow)으로 줄어, 휴대폰에서 보는 견본이 실제 크기와 같다 */
         const style = `font-family: var(--cherrie-font-${g.family}); font-size: var(--cherrie-type-${s.name}-size, ${s.fontSize}); line-height: var(--cherrie-type-${s.name}-line, ${s.lineHeight}); font-weight: ${s.fontWeight}${s.letterSpacing ? `; letter-spacing: ${s.letterSpacing}` : ""}`;
         /* 견본 아래에 쓰임을 둔다. 스타일 값(띄어쓰기 있음)이 이름 열에서 꺾이지 않게 이름 열은 꺾지 않는다 */
         return [H(nameCell(s.name, `type-${s.name}`, `--cherrie-type-${s.name}`, `<span class="app-mono">${esc(spec)}</span>`)), H(`<span class="app-specimen" style="${esc(style)}">${S.dotList(s.sample) ? S.meta(S.dotList(s.sample).map(esc)) : esc(s.sample)}</span><span class="cherrie-table__sub app-type-usage">${inline(s.usage || "")}</span>`)];
@@ -474,7 +474,7 @@
     const comps = D.components.slice(0, 5);
     const groups = D.componentGroups.slice(0, 3);
     const seg = `<div class="cherrie-segmented" data-cherrie="segmented" role="radiogroup" aria-label="견본의 밀도"><span class="cherrie-segmented__thumb" aria-hidden="true"></span>${lvs.map(l => `<label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="density-demo" value="${esc(l.id)}"${l.id === lv ? " checked" : ""}><span>${esc(l.name)}</span></label>`).join("")}</div>`;
-    /* 견본 표는 쌓지 않는다(카드 안 폭이 600 미만인 1200px 화면에서도 행 높이를 보여야 한다). 600px 미만 화면에서는 묶음·한 줄 열을 접어 이름과 행 끝 단추만 남긴다(app.css) */
+    /* 견본 표는 쌓지 않는다(카드 안 폭이 600 미만인 1200px 화면에서도 행 높이를 보여야 한다). 640px 미만 화면에서는 묶음·한 줄 열을 접어 이름과 행 끝 단추만 남긴다(app.css) */
     const table = `<div class="cherrie-table-wrap app-density-demo__table" data-bleed="off"><table class="cherrie-table"><caption class="cherrie-sr-only">컴포넌트 다섯</caption><thead><tr><th scope="col">이름</th><th scope="col">묶음</th><th scope="col" class="cherrie-table__primary">한 줄</th><th scope="col"><span class="cherrie-sr-only">동작</span></th></tr></thead><tbody>${comps.map(c => `<tr><td class="cherrie-table__nowrap"><code class="cherrie-code">${esc(c.name)}</code></td><td class="cherrie-table__nowrap">${esc((D.componentGroups.find(g => g.id === c.group) || {}).label || c.group)}</td><td class="cherrie-table__primary"><span class="cherrie-table__truncate" title="${esc(S.plain(c.summary || ""))}">${esc(S.plain(c.summary || ""))}</span></td><td><a class="cherrie-btn cherrie-btn--secondary" href="${esc(A.frame.componentHref(c.name))}">문서</a></td></tr>`).join("")}</tbody></table></div>`;
     const cards = `<div class="cherrie-grid cherrie-grid--3 cherrie-grid--gap-section">${groups.map(g => `<article class="cherrie-card"><div class="cherrie-card__head"><h4 class="cherrie-card__title">${esc(g.label)}</h4></div><div class="cherrie-card__body"><p>${esc(`컴포넌트 ${g.count}개`)}</p></div></article>`).join("")}</div>`;
     /* 섬은 테두리가 있는 상자(카드)에 단다. 카드가 한 덩어리라 안의 축소 화면은 쪽의 시작선·끝선 판정에 들지 않는다 */
@@ -545,8 +545,8 @@
   }
 
   /* 7. 좁은 폭과 손가락 화면: 역할이 폭과 입력 방식에 따라 바뀌는 값. 조건은 tokens.json density.media 셋이다.
-     narrow(768px 미만): 간격 역할의 narrow. touch(손가락 화면과 600px 미만): 역할의 touch.
-     typeNarrow(600px 미만): 글자 역할은 narrow 스타일로 바꿔 끼고(없으면 넓은 폭 스타일), 그 스타일의 좁은 폭 값(type.groups[].styles[].narrow)을 쓴다 */
+     narrow(768px 미만): 간격 역할의 narrow. touch(손가락 화면과 640px 미만): 역할의 touch.
+     typeNarrow(640px 미만): 글자 역할은 narrow 스타일로 바꿔 끼고(없으면 넓은 폭 스타일), 그 스타일의 좁은 폭 값(type.groups[].styles[].narrow)을 쓴다 */
   function narrowType(r, lv) {
     const raw = (r.narrow && r.narrow[lv]) || r.values[lv];
     const spec = typeof raw === "string" ? { style: raw } : raw || {};
@@ -580,7 +580,7 @@
     }
     return out;
   }
-  const MEDIA_LABEL = { narrow: "768px 미만", touch: "손가락 화면과 600px 미만", typeNarrow: "600px 미만(글자)" };
+  const MEDIA_LABEL = { narrow: "768px 미만", touch: "손가락 화면과 640px 미만", typeNarrow: "640px 미만(글자)" };
   /* 조건마다 표 하나. 열은 역할(남는 폭) + 세 단계 값이라 1200px 본문(606)에 든다 */
   function narrowTable() {
     const lvs = levelsOf(), media = D.density.media || {}, all = narrowRows();
@@ -593,7 +593,7 @@
     }).join("");
     const h1 = typeStyle("heading-1");
     const example = h1 && h1.narrow ? `(\`heading-1\` ${num(h1.fontSize)}/${num(h1.lineHeight)} → ${num(h1.narrow.fontSize)}/${num(h1.narrow.lineHeight)} 등)` : "";
-    return `${muted(inline(`조건은 셋이다. 글자 역할은 600px 미만에서 글자 토큰의 좁은 폭 값을 쓴다${example}. 값은 px이고, 글자는 크기/줄 높이다. 표에 없는 역할은 폭에 따라 바뀌지 않는다.`))}<div class="cherrie-stack cherrie-stack--block">${tables}</div><p class="cherrie-text cherrie-text--sm cherrie-text--muted">${inline("쪽 여백이 좁은 폭에서 표를 화면 끝까지 붙이는 그림은 [레이아웃](foundations-layout.html#s-gutter) 쪽에 있다.")}</p>`;
+    return `${muted(inline(`조건은 셋이다. 글자 역할은 640px 미만에서 글자 토큰의 좁은 폭 값을 쓴다${example}. 값은 px이고, 글자는 크기/줄 높이다. 표에 없는 역할은 폭에 따라 바뀌지 않는다.`))}<div class="cherrie-stack cherrie-stack--block">${tables}</div><p class="cherrie-text cherrie-text--sm cherrie-text--muted">${inline("쪽 여백이 좁은 폭에서 표를 화면 끝까지 붙이는 그림은 [레이아웃](foundations-layout.html#s-gutter) 쪽에 있다.")}</p>`;
   }
 
   /* 쪽 여백 그림: 레이아웃 쪽 「쪽 여백」 절이 쓴다 */
@@ -604,7 +604,7 @@
     const wide = rolePx(r.values[lv]).px, narrow = rolePx((r.narrow || r.values)[lv]).px;
     const levelName = (D.density.levels.find(x => x.id === lv) || {}).name || lv;
     const screen = (label, bleed) => `<figure class="app-gutter${bleed ? " app-gutter--bleed" : ""}"><div class="app-gutter__screen" aria-hidden="true"><span class="app-gutter__side"></span><div class="app-gutter__body"><span class="app-gutter__title"></span><span class="app-gutter__line"></span><span class="app-gutter__line app-gutter__line--short"></span><div class="app-gutter__table"><span class="app-gutter__row"></span><span class="app-gutter__row"></span><span class="app-gutter__row"></span></div></div><span class="app-gutter__side"></span></div><figcaption class="cherrie-text cherrie-text--sm cherrie-text--muted">${label}</figcaption></figure>`;
-    return `<div class="cherrie-stack cherrie-stack--group"><div class="cherrie-grid app-gutter-pair">${screen("600px 이상: 표는 쪽 여백 안의 상자", false)}${screen(`600px 미만: 표가 쪽 여백만큼 밖으로 나가 화면 끝까지 붙고, 행 글자는 쪽 제목과 같은 선`, true)}</div>${muted(inline(`파랗게 칠한 띠가 \`page-gutter\`다. ${esc(levelName)} 밀도의 \`:root\` 값은 768px 이상 ${esc(wide)}, 미만 ${esc(narrow)}다. \`AppShell\` 본문·\`TopNav\` 안쪽·\`Container\`·쪽 틀(\`cherrie-page\`)이 이 값을 같은 식으로 읽는다. 그림의 두 문장은 \`docs/foundations/layout.md\` 「배치」의 「600px 미만에서 목록·표·요약 묶음은 화면 끝까지 붙는다」를 줄였다.`))}</div>`;
+    return `<div class="cherrie-stack cherrie-stack--group"><div class="cherrie-grid app-gutter-pair">${screen("640px 이상: 표는 쪽 여백 안의 상자", false)}${screen(`640px 미만: 표가 쪽 여백만큼 밖으로 나가 화면 끝까지 붙고, 행 글자는 쪽 제목과 같은 선`, true)}</div>${muted(inline(`파랗게 칠한 띠가 \`page-gutter\`다. ${esc(levelName)} 밀도의 \`:root\` 값은 768px 이상 ${esc(wide)}, 미만 ${esc(narrow)}다. \`AppShell\` 본문·\`TopNav\` 안쪽·\`Container\`·쪽 틀(\`cherrie-page\`)이 이 값을 같은 식으로 읽는다. 그림의 두 문장은 \`docs/foundations/layout.md\` 「배치」의 「640px 미만에서 목록·표·요약 묶음은 화면 끝까지 붙는다」를 줄였다.`))}</div>`;
   }
 
   /* 9. 검사: 정적 검사(check_spacing.py) 판정 이름과 제품 코드에서의 설명. build.py 가 검사기 원천에서 읽는다.
@@ -896,7 +896,7 @@
       tokenTable("쪽 머리 자리", ["자리", "내용", "간격"], slots.map(s => [mono(s[0]), H(inline(s[1])), H(inline(s[2]))]), { primary: 1, narrow: i => i === 0 ? "end" : "block", nowrap: i => i !== 1 }) +
       tokenTable("쪽 머리 밀도별 값", [""].concat(lvHead()), rows, { primary: 0, narrow: i => i === 0 ? "title" : LEVEL_NARROW, nowrap: i => i > 0 }) +
       `<p class="cherrie-text cherrie-text--sm cherrie-text--muted">${inline("쪽 머리 폭이 520px보다 좁으면 동작 단추만 설명 아래 줄로 내려간다. 제목과 배지는 한 줄에 남는다.")}</p>${foundationExample("Page/쪽 머리 자리 넷과 밀도")}` +
-      foundationExample("Page/쪽 머리 자리 넷과 밀도", { width: "390", title: "390px 화면의 쪽 머리", note: "위 견본을 390px 폭으로 고정해 그렸다. `compact`·`regular` 쪽 머리의 동작 단추가 설명 아래 줄로 내려가고, 제목과 배지는 한 줄에 남는다. 제목 글자는 600px 미만 값(`heading-1` 24/32, `display` 31/38)으로 그려져 견본 글 속 숫자(넓은 폭 값)보다 작거나 크다." });
+      foundationExample("Page/쪽 머리 자리 넷과 밀도", { width: "390", title: "390px 화면의 쪽 머리", note: "위 견본을 390px 폭으로 고정해 그렸다. `compact`·`regular` 쪽 머리의 동작 단추가 설명 아래 줄로 내려가고, 제목과 배지는 한 줄에 남는다. 제목 글자는 640px 미만 값(`heading-1` 24/32, `display` 31/38)으로 그려져 견본 글 속 숫자(넓은 폭 값)보다 작거나 크다." });
   }
 
   /* 4. 절 리듬과 제목 순서: 쪽 > 절 > 카드 제목은 모든 밀도에서 크기 순서가 지켜진다(빌드 검사 5) */

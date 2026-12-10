@@ -14,9 +14,9 @@
 //               맞추기 배율에서 한 단계, 150% 에서 판 위·왼쪽이 스크롤로 닿음, 판 색이 테마를 따르지 않음,
 //               속성 패널이 768px 미만에서 화면 폭 전체 · 그 위 폭에서 도구 막대 단추를 덮지 않음
 //      보드 — Alt+→ 옮기기와 알림, 거르기를 켠 끌어 놓기 자리와 알림 순번(1200px 이상), 거른 채 Alt+↑(좁은 폭), 마감 MM-DD 꼴,
-//               600px 미만 서랍 닫기 단추 누름 범위 44px
+//               640px 미만 서랍 닫기 단추 누름 범위 44px
 //      달력 — 설명 글에 방향 없음, 두 칸일 때 카드·옆 칸 바닥이 맞고 날을 바꿔도 카드 높이가 그대로, 새 일정과 제출 검사,
-//               시작 시각 비우면 막힘 · 「하루 종일」, 다른 달(2027-01) 일정 뒤 설명·칩 수, 600px 미만 날 단추 44px · 대화상자 닫기 44px.
+//               시작 시각 비우면 막힘 · 「하루 종일」, 다른 달(2027-01) 일정 뒤 설명·칩 수, 640px 미만 날 단추 44px · 대화상자 닫기 44px.
 //      달력에서 cherrie-calendar--fill 을 떼고 시작선에 붙이면 균형 검사가 그 달력을 잡는지도 본다(검사기가 실제로 걸리는지)
 // --shots 를 주면 폭·테마마다 앱 틀 본문 전체가 보이게 화면을 늘려 PNG 로 찍는다.
 import assert from 'node:assert/strict';
@@ -267,8 +267,8 @@ const CASES = {
       await page.fill('#bd-q', '');
       assert.deepEqual(await order('todo'), ['APP-52', 'APP-47', 'APP-49', 'APP-45'], '찾기를 지운 뒤 할 일 열 순서');
     }
-    // 600px 미만: 서랍 닫기 단추의 누름 범위가 44 × 44px 이다(가운데에서 ±21px 이 단추에 닿는다)
-    if (width < 600) {
+    // 640px 미만: 서랍 닫기 단추의 누름 범위가 44 × 44px 이다(가운데에서 ±21px 이 단추에 닿는다)
+    if (width < 640) {
       await page.locator('.cherrie-app-shell__menu').click();
       await page.waitForTimeout(400);
       for (const [dx, dy] of [[21, 0], [-21, 0], [0, 21], [0, -21]]) assert.ok(await hits(page, hit('#bd-nav .cherrie-drawer__close', dx, dy)), `서랍 닫기 단추 누름 범위(${dx}, ${dy})`);
@@ -303,17 +303,17 @@ const CASES = {
     const t = await page.textContent('#cal-day-t');
     assert.match(t, /12월 9일/, `날짜 고르기 뒤 목록 제목: ${t}`);
     if (two) { const b1 = await bottoms(); assert.ok(Math.abs(b1.h - b0.h) <= 1, `날을 바꾸자 달력 카드 높이가 바뀌었다(${b0.h} → ${b1.h})`); }
-    // 600px 미만: 날 단추 높이 44px, 대화상자 닫기 단추 누름 범위 44 × 44px
-    if (width < 600) {
+    // 640px 미만: 날 단추 높이 44px, 대화상자 닫기 단추 누름 범위 44 × 44px
+    if (width < 640) {
       const small = await page.evaluate(() => [...document.querySelectorAll('#cal .cherrie-calendar__day')].filter(b => b.getBoundingClientRect().height < 44 - 0.5).length);
-      assert.equal(small, 0, '600px 미만에서 44px 보다 낮은 날 단추');
+      assert.equal(small, 0, '640px 미만에서 44px 보다 낮은 날 단추');
     }
     // 새 일정: 제목 없이 만들면 오류, 채우면 목록에 더해지고 달력 표시가 는다
     const mark = () => page.evaluate(() => Number(document.querySelector('#cal td[data-date="2026-12-09"]:not([data-outside])').getAttribute('data-mark') || 0));
     const marks0 = await mark();
     const openDialog = async () => { await page.locator('#cal-new').click(); await page.waitForTimeout(400); };
     await openDialog();
-    if (width < 600) for (const [dx, dy] of [[21, 0], [-21, 0], [0, 21], [0, -21]]) assert.ok(await hits(page, hit('#cal-dlg .cherrie-dialog__close', dx, dy)), `대화상자 닫기 단추 누름 범위(${dx}, ${dy})`);
+    if (width < 640) for (const [dx, dy] of [[21, 0], [-21, 0], [0, 21], [0, -21]]) assert.ok(await hits(page, hit('#cal-dlg .cherrie-dialog__close', dx, dy)), `대화상자 닫기 단추 누름 범위(${dx}, ${dy})`);
     await page.locator('#cal-submit').click();
     const invalid = await page.evaluate(() => document.getElementById('cal-f-title').getAttribute('aria-invalid'));
     assert.equal(invalid, 'true', '제목 없이 만들기가 막히지 않았다');

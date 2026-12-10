@@ -434,7 +434,7 @@ try {
   r = await run(card(`<div style="display:flex;gap:8px"><button class="cherrie-btn">저장</button><button class="cherrie-btn">취소</button></div>`, 900)); no(r);
   // 들여쓰기(자동이 아닌 margin 만큼 좁아진 것)는 멈춘 것이 아니다
   r = await run(card(block('indent', 'margin-left:48px'), 900)); no(r);
-  // 600px 미만은 시작선에 붙는 것이 규칙이다(390px 수렴). 같은 덩어리를 오른쪽에 붙이면 걸린다
+  // 640px 미만은 시작선에 붙는 것이 규칙이다(390px 수렴). 같은 덩어리를 오른쪽에 붙이면 걸린다
   r = await run(`<main class="cherrie-page">${block('n390', 'max-width:280px')}</main>`, { width: 390 }); no(r);
   r = await run(`<main class="cherrie-page">${block('n390', 'width:280px;margin-left:auto')}</main>`, { width: 390 });
   yes(r, 'n390', '390 에서 오른쪽에 붙은 좁은 덩어리');

@@ -258,7 +258,7 @@ try {
     await page.waitForFunction(() => document.getElementById('tpl-viewer')?.open);
     await page.waitForTimeout(400);
     let v = await page.evaluate(viewerState);
-    const pad = width < 600 ? 0 : 24;
+    const pad = width < 640 ? 0 : 24;
     assert.deepEqual(v.margins, [pad, pad, pad, pad], `${width}px 대화상자 상하좌우 여백`);
     assert.equal(v.path.endsWith('/templates.html'), true, `${width}px 쪽이 옮겨 가지 않는다`);
     assert.equal(v.hash, `#preview=${t.name}`, `${width}px 주소`);

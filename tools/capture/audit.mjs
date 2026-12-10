@@ -687,7 +687,7 @@ export function auditPage(options = {}) {
     return band > 0 ? new DOMRect(r.left + band, r.top, r.width - band, r.height) : r;
   };
   const style = el => getComputedStyle(el);
-  const narrow = innerWidth < 600;
+  const narrow = innerWidth < 640;
   const count = name => { checked[name] = (checked[name] || 0) + 1; };
   // options.only: 이 판정들만 돌린다(check-balance.mjs 가 「한쪽 빈 상자」만 볼 때). 없으면 모두 돈다
   const off = name => Array.isArray(options.only) && !options.only.includes(name);
@@ -1394,7 +1394,7 @@ export function auditPage(options = {}) {
     }
   })();
 
-  // 13-6. 쌓인 표 빈 이름표(경고) — 600px 미만에서 행을 쌓은 표의 이름표 칸(data-label)에 값이 없어 「메모」 같은 이름표만 홀로 남는다
+  // 13-6. 쌓인 표 빈 이름표(경고) — 640px 미만에서 행을 쌓은 표의 이름표 칸(data-label)에 값이 없어 「메모」 같은 이름표만 홀로 남는다
   (() => {
     const name = '쌓인 표 빈 이름표'; if (off(name)) return; count(name);
     for (const td of document.querySelectorAll('.cherrie-table--stack td[data-label]')) {
@@ -1494,14 +1494,14 @@ export function auditPage(options = {}) {
     }
   })();
 
-  // 15. 390px 수렴 — 600px 미만에서만
+  // 15. 390px 수렴 — 640px 미만에서만
   (() => {
     const name = '390px 수렴'; if (off(name)) return; count(name);
     if (!narrow) return;
     for (const el of firstColumn) {
       if (fullBleed(el) || skipFor(el, name)) continue;
       const x = round(rect(el).left);
-      if (Math.abs(x - 16) > TOL) warn(name, el, `600px 미만 시작선 x=${x} (기대 16)`, { x });
+      if (Math.abs(x - 16) > TOL) warn(name, el, `640px 미만 시작선 x=${x} (기대 16)`, { x });
     }
     // 좁은 폭 가장 큰 글자 단계(display, 31px)보다 큰 글자: 좁은 폭 값이 없는 글자 단계(예: display-lg 56px)가 390 에서도 그대로면
     // 숫자 하나·낱말 하나가 다음 줄로 밀린다. 밀도마다 쪽 제목(heading-page)은 heading-1·2 일 수 있어, 그보다 큰 display 숫자는 허용하고 display 를 한도로 둔다
@@ -1515,19 +1515,19 @@ export function auditPage(options = {}) {
         seen.add(el);
         if (!usable(el) || skipFor(el, name)) continue;
         const size = parseFloat(style(el).fontSize);
-        if (size > pageTitle + TOL) warn(name, el, `600px 미만 글자 ${round(size)}px > 좁은 폭 display ${round(pageTitle)}px`, { fontSize: round(size), pageTitle: round(pageTitle) });
+        if (size > pageTitle + TOL) warn(name, el, `640px 미만 글자 ${round(size)}px > 좁은 폭 display ${round(pageTitle)}px`, { fontSize: round(size), pageTitle: round(pageTitle) });
       }
     }
     for (const r of document.querySelectorAll('.cherrie-table tbody tr, .cherrie-list__row')) {
       if (!usable(r) || skipFor(r, name) || r.matches('.cherrie-table__group, .cherrie-table__detail, .cherrie-table__empty') || r.querySelector('th[scope="colgroup"]')) continue;
       const h = round(rect(r).height);
-      if (h < 44 - TOL) warn(name, r, `600px 미만 행 높이 ${h}px < 44`, { height: h });
+      if (h < 44 - TOL) warn(name, r, `640px 미만 행 높이 ${h}px < 44`, { height: h });
     }
     for (const c of document.querySelectorAll('.cherrie-btn:not(.cherrie-btn--icon):not(.cherrie-btn--ghost), .cherrie-input:not(textarea), .cherrie-select')) {
       if (!usable(c) || skipFor(c, name) || c.closest('.cherrie-table, .cherrie-list__row, .cherrie-input-wrap__end, .cherrie-pagination, .cherrie-tag, .cherrie-chip') || centered(c) && c.matches('.cherrie-btn--text')) continue;
       if (c.matches('.cherrie-btn') && !c.textContent.trim()) continue;
       const h = round(rect(c).height);
-      if (h < 44 - TOL) warn(name, c, `600px 미만 글자 조작 요소 ${h}px < 44`, { height: h });
+      if (h < 44 - TOL) warn(name, c, `640px 미만 글자 조작 요소 ${h}px < 44`, { height: h });
     }
   })();
 
@@ -1774,7 +1774,7 @@ export function auditPage(options = {}) {
   // 그리드 자신도 본다: 칸 덩어리들이 차지한 폭(합집합)이 그리드 안쪽 폭보다 좁아 한쪽만 비면 걸린다(열 합 < 그릇 폭, 빈 옆 칸).
   // 빼는 것: 읽는 폭(measure 절반 이상)에서 멈춘 글 요소(TEXT)와 글만 든 그리드 칸, 읽는 쪽 안에서 measure 에서 멈춘 글 목록·표, 말줄임 글, 표 칸 안, 폼 조작 칸(시작선에 붙는 것이 폼 규칙이다),
   // 작은 요소(폭 120px 미만·높이 32px 미만), 줄 안 요소, 띄운 요소, 가로 flex 줄의 칸(줄 배치는 정렬 규칙이 맡는다),
-  // 들여쓰기(자동이 아닌 margin 만큼 좁아진 것), 600px 미만에서 시작선에 붙은 것(390px 수렴: 시작선 16),
+  // 들여쓰기(자동이 아닌 margin 만큼 좁아진 것), 640px 미만에서 시작선에 붙은 것(390px 수렴: 시작선 16),
   // data-audit-skip="한쪽 빈 상자: <이유>".
   // 19. 감긴 마지막 줄(경고) — 테두리 상자 하나로 묶인 줄(한 면 묶음 등)이 감겨 마지막 줄이 덜 차 상자 안 한쪽이 빈다(3 + 1).
   // 고치는 법은 그 자리에 맞게 셋 중 하나다: 채우기(최대 폭을 풀거나 --fill) · 가운데(margin-inline: auto) · 상자 폭을 내용에 맞추기
@@ -1843,7 +1843,7 @@ export function auditPage(options = {}) {
       if (W <= r.width + 1) return;
       const L = r.left - slot.left, R = slot.right - r.right;
       if (L < -1 || R < -1) return; // 칸 밖으로 넘친 것(가로 스크롤)은 다른 판정이 본다
-      if (narrow && L <= 1) return; // 600px 미만은 시작선에 붙는 것이 규칙이다(390px 수렴: 시작선 16)
+      if (narrow && L <= 1) return; // 640px 미만은 시작선에 붙는 것이 규칙이다(390px 수렴: 시작선 16)
       const diff = Math.abs(L - R), limit = limitOf(W);
       if (diff < limit || skipFor(el, name)) return;
       flagged.push(el);
@@ -2043,8 +2043,8 @@ export function auditPage(options = {}) {
 // 좁은 폭 검사(auditNarrow). 부품 미리보기와 샘플 사이트 모두에서 돈다(capture.mjs: 밝음 테마의 모든 폭). 세 판정 모두 관문이다(실패로 센다).
 // - 칸 넘침(모든 폭): 입력 칸 안 값이 칸보다 길거나(scrollWidth > clientWidth), 칸 안에 절대 위치로 놓인 단추(지우기·달력)가 값 글자 상자와 겹치거나,
 //   조작 요소(입력·선택·숫자 입력·단추 묶음)가 놓인 칸(부모 안쪽 폭)이나 화면 밖으로 나간다. 가로 스크롤 상자 안은 뺀다.
-// - 누름 높이(600px 미만): 눌리는 요소의 누를 자리 높이가 44px 보다 낮다. 누를 자리는 요소 상자와, 절대 위치로 넓힌 ::before·::after 상자 중 큰 쪽이다.
-// - 390px 수렴(600px 미만, 미리보기 견본 포함): 표 행·목록 행 높이가 44px 보다 낮다. auditPage 의 같은 판정은 pv-* 견본 안을 빼므로 부품 미리보기에서는 이것이 대신 돈다.
+// - 누름 높이(640px 미만): 눌리는 요소의 누를 자리 높이가 44px 보다 낮다. 누를 자리는 요소 상자와, 절대 위치로 넓힌 ::before·::after 상자 중 큰 쪽이다.
+// - 390px 수렴(640px 미만, 미리보기 견본 포함): 표 행·목록 행 높이가 44px 보다 낮다. auditPage 의 같은 판정은 pv-* 견본 안을 빼므로 부품 미리보기에서는 이것이 대신 돈다.
 // data-audit-skip="<판정>: <이유>" 로 뺄 수 있다(auditPage 와 같은 규칙. 이유가 없으면 「건너뛰기 이유 없음」으로 실패).
 export const NARROW_GATES = ['칸 넘침', '누름 높이', '390px 수렴'];
 export function auditNarrow(options = {}) {
@@ -2055,7 +2055,7 @@ export function auditNarrow(options = {}) {
   const round = n => Math.round(n * 10) / 10;
   const rect = el => el.getBoundingClientRect();
   const style = (el, pseudo) => getComputedStyle(el, pseudo);
-  const narrow = innerWidth < 600;
+  const narrow = innerWidth < 640;
   const count = name => { checked[name] = (checked[name] || 0) + 1; };
   const scrollers = [document.scrollingElement || document.documentElement, ...document.querySelectorAll('.cherrie-app-shell__main, .cherrie-frame[data-scroll="regions"] > [data-region]')].map(el => ({ el, top: el.scrollTop, left: el.scrollLeft }));
   for (const s of scrollers) { s.el.scrollTop = 0; s.el.scrollLeft = 0; }
@@ -2148,7 +2148,7 @@ export function auditNarrow(options = {}) {
     }
   })();
 
-  // 2. 누름 높이 — 600px 미만
+  // 2. 누름 높이 — 640px 미만
   (() => {
     const name = '누름 높이'; count(name);
     if (!narrow) return;
@@ -2170,18 +2170,18 @@ export function auditNarrow(options = {}) {
       if (!visible(el) || disabled(el) || skipFor(el, name)) continue;
       if (el.matches('.cherrie-calendar__day') && el.closest('td[data-outside]') && el.closest('.cherrie-calendar[data-months="2"]')) continue;
       const h = round(hit(el));
-      if (h < TARGET - TOL) warn(name, el, `600px 미만 누를 자리 높이 ${h}px < 44`, { height: h });
+      if (h < TARGET - TOL) warn(name, el, `640px 미만 누를 자리 높이 ${h}px < 44`, { height: h });
     }
   })();
 
-  // 3. 390px 수렴(미리보기) — 600px 미만, 표 행·목록 행
+  // 3. 390px 수렴(미리보기) — 640px 미만, 표 행·목록 행
   (() => {
     const name = '390px 수렴'; count(name);
     if (!narrow || !previewMode) return;
     for (const r of document.querySelectorAll('.cherrie-table tbody tr, .cherrie-list__row')) {
       if (!visible(r) || skipFor(r, name) || r.matches('.cherrie-table__group, .cherrie-table__detail, .cherrie-table__empty, .cherrie-table__loading') || r.querySelector('th[scope="colgroup"]')) continue;
       const h = round(rect(r).height);
-      if (h < TARGET - TOL) warn(name, r, `600px 미만 행 높이 ${h}px < 44`, { height: h });
+      if (h < TARGET - TOL) warn(name, r, `640px 미만 행 높이 ${h}px < 44`, { height: h });
     }
   })();
 

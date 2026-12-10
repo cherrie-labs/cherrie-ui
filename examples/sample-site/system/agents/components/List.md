@@ -16,7 +16,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add List
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 9개(토큰 포함)와 스크립트 3개 · 아이콘 4개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 9.9KB · JS 약 5.0KB다(전체 압축판은 CSS 42.0KB · JS 117.6KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 9개(토큰 포함)와 스크립트 3개 · 아이콘 4개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 9.9KB · JS 약 5.0KB다(전체 압축판은 CSS 42.0KB · JS 117.5KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/avatar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/empty.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/list.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/skeleton.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
@@ -241,7 +241,7 @@ aria-busy 를 단 상자 안에 Skeleton 행을 둔다
 </section>
 ```
 
-### 600px 미만 끝까지 붙기
+### 640px 미만 끝까지 붙기
 
 카드 목록(cherrie-list--card)은 상자를 버리고 화면 끝까지, 행 여백이 쪽 여백(16)이 된다. 카드 안은 상자 그대로
 
@@ -371,7 +371,7 @@ aria-busy 를 단 상자 안에 Skeleton 행을 둔다
 - 앞 칸(`__leading`) 폭은 목록 단위로 같다. 목록에 아바타가 있으면 가장 큰 아바타 지름(24·32·40·64)이, 없으면 `icon-md`(20)가 앞 칸 폭이다. 앞 표시는 칸 왼쪽에 붙어 행의 시작선이 하나다. 행에 바로 넣은 작은 아바타도 뒤에 빈 폭을 두어 앞 칸 폭을 채운다.
 - 앞 칸이 모두 아이콘·아바타인 목록에서는 앞 표시 없는 행의 본문을 앞 칸 폭 + 칸 사이만큼 밀어, 모든 행의 제목이 한 x에서 시작한다. 좁은 폭에서 본문 아래 줄로 내려간 메타·동작도 같이 밀려 본문과 같은 x에 선다. 앞 칸에 번호 글자·사진·썸네일처럼 폭을 모르는 것이 있으면 밀지 않고, 앞 표시 없는 행은 앞 표시와 같은 x(행 시작선)에 선다.
 - 좁은 폭에서 행이 두 칸 격자로 바뀔 때 행에 바로 넣은 아바타도 앞 칸처럼 첫 칸에 남는다. 위로 쌓이지 않는다.
-- 화면 폭 600px 미만에서 카드 목록(`cherrie-list--card`)은 바깥 상자를 버리고 화면 끝까지 붙는다. 쪽 여백(`--cherrie-page-gutter`)만큼 음수 여백을 쓰고, 좌우 테두리·모서리·안쪽 여백을 없애고 위·아래 선만 `border-subtle`로 남긴다. 바탕은 페이지 바탕(`bg`)이다. 행 좌우 여백이 `--cherrie-page-gutter`와 같아져 행 글자가 쪽 제목과 같은 선(16px)에서 시작한다. 카드(`cherrie-card`)·대화상자·서랍·바닥 시트·팝오버·앱 틀 상세 안, 그리고 `data-bleed="off"`를 단 요소 안에서는 상자 그대로다.
+- 화면 폭 640px 미만에서 카드 목록(`cherrie-list--card`)은 바깥 상자를 버리고 화면 끝까지 붙는다. 쪽 여백(`--cherrie-page-gutter`)만큼 음수 여백을 쓰고, 좌우 테두리·모서리·안쪽 여백을 없애고 위·아래 선만 `border-subtle`로 남긴다. 바탕은 페이지 바탕(`bg`)이다. 행 좌우 여백이 `--cherrie-page-gutter`와 같아져 행 글자가 쪽 제목과 같은 선(16px)에서 시작한다. 카드(`cherrie-card`)·대화상자·서랍·바닥 시트·팝오버·앱 틀 상세 안, 그리고 `data-bleed="off"`를 단 요소 안에서는 상자 그대로다.
 - 눌리는 행(`a`·`button`·`role="option"`)은 포인터를 올리면(`hover: hover` 화면만) `surface-hover`, 누르는 동안 `surface-pressed`다.
 - 390px 캡처에서 볼 것: 본문이 한 글자씩 꺾이지 않는가, 내려간 시간·동작이 본문 시작선에 맞는가.
 

@@ -67,17 +67,17 @@
 /* 스크립트가 아직 알약을 못 놓았을 때(또는 없을 때)도 고른 칸이 보이게 한다 */
 .cherrie-segmented:not([data-ready]) .cherrie-segmented__item:has(input:checked) { background: var(--cherrie-control-selected); box-shadow: var(--cherrie-shadow-sm); }
 
-/* 손가락 화면·좁은 폭(600px 미만): 틀 높이 44px. 기본은 control-h 가 이미 44px 이고, 작은 변형(--sm)과 도구 줄 안의 분할 선택은 여기서 control-sm 을 올린다 */
-@media (pointer: coarse), (max-width: 599.98px) {
+/* 손가락 화면·좁은 폭(640px 미만): 틀 높이 44px. 기본은 control-h 가 이미 44px 이고, 작은 변형(--sm)과 도구 줄 안의 분할 선택은 여기서 control-sm 을 올린다 */
+@media (pointer: coarse), (max-width: 639.98px) {
   .cherrie-segmented { --cherrie-control-sm: 44px; }
 }
-/* 좁은 폭(600px 미만): 쪽 안 거르기(세로 쌓기 바로 안)가 넘치거나, 목록·표 바로 위에 놓이면 화면 끝까지 밀린 띠가 된다.
+/* 좁은 폭(640px 미만): 쪽 안 거르기(세로 쌓기 바로 안)가 넘치거나, 목록·표 바로 위에 놓이면 화면 끝까지 밀린 띠가 된다.
    쪽 여백(--cherrie-page-gutter)만큼 밖으로 나가고, 안쪽 시작 여백은 쪽 여백에서 칸 여백(--_pad-x, 기본 12)을 뺀 값이다.
    그래서 첫 칸 글자가 쪽 제목·목록 행 글자와 같은 선(16)에서 시작한다.
    끝 여백은 흐림(24)만큼 둔다 — 마지막 칸이 흐림 밖으로 나올 수 있고, 끝까지 밀어도 다시 넘쳐 줄이 흔들리지 않는다.
    제목 줄·도구 줄에 놓인 작은 분할 선택(차트/표, 목록/보드)은 세로 쌓기 바로 안이 아니라 상자 그대로다.
    카드·대화상자·서랍·시트·팝오버·앱 틀 상세 안, 그리고 자신이나 조상에 data-bleed="off" 를 단 줄은 밀리지 않는다 */
-@media (max-width: 599.98px) {
+@media (max-width: 639.98px) {
   .cherrie-stack > .cherrie-segmented:not(.cherrie-segmented--block, :is(.cherrie-card, .cherrie-dialog, .cherrie-drawer, .cherrie-bottom-sheet, .cherrie-popover, .cherrie-app-shell__detail, [data-bleed="off"]) *, [data-bleed="off"]):is([data-overflow-start], [data-overflow-end], :has(+ :is(.cherrie-datatable, .cherrie-table-wrap, .cherrie-list, .cherrie-row-list))) {
     --_bleed-start: max(0px, calc(var(--cherrie-page-gutter) - var(--_pad-x)));
     align-self: stretch; width: auto; max-width: none;

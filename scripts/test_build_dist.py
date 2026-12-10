@@ -99,7 +99,7 @@ class VarCheckTest(unittest.TestCase):
 
     def test_role_name_global_or_same_rule_is_fine(self):
         css = (":root { --g: 1px; } [data-density=\"compact\"] { --d: 2px; } .t { --t: 3px; bottom: var(--t); } "
-               "@media (max-width: 600px) { .t { --t: 4px; } .u { gap: var(--g) var(--d); } } .v { left: var(--_local); }")
+               "@media (max-width: 639.98px) { .t { --t: 4px; } .u { gap: var(--g) var(--d); } } .v { left: var(--_local); }")
         self.assertEqual(cv.local_only_vars(css), [])
 
     def test_only_set_property_names_count_as_script_vars(self):

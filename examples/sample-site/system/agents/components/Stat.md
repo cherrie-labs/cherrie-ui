@@ -16,7 +16,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Stat
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 9개(토큰 포함)와 스크립트 5개 · 아이콘 2개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 14.3KB · JS 약 15.8KB다(전체 압축판은 CSS 42.0KB · JS 117.6KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 9개(토큰 포함)와 스크립트 5개 · 아이콘 2개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 14.3KB · JS 약 15.8KB다(전체 압축판은 CSS 42.0KB · JS 117.5KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/chart.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/segmented.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/stat.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/table.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
@@ -250,7 +250,7 @@ Cherrie.stat.set(el, value) 로 값을 바꾸면 숫자가 묶음의 꼴로 다�
 </div>
 ```
 
-### 600px 미만 끝까지 붙기
+### 640px 미만 끝까지 붙기
 
 한 면 묶음(--joined)은 좌우 테두리 없이 화면 끝까지 붙고 칸은 선으로만 나눈다
 
@@ -307,7 +307,7 @@ Cherrie.stat.set(el, value) 로 값을 바꾸면 숫자가 묶음의 꼴로 다�
 
 - 카드가 자기 폭을 잰다(`container-type: inline-size`). 큰 숫자는 카드 폭에 맞춰 20~28px(`clamp(20px, 13cqi, 28px)`)로 줄고, 자릿수 중간에서 꺾이지 않는다. 자리가 모자라면 단위만 다음 줄로 내려간다. 그래서 카드는 격자 칸이나 블록 폭을 받는 자리에 둔다.
 - 휴대폰(480px 이하)에서는 두 열이고, 마지막 카드가 홀로 남으면 두 칸을 다 쓴다. 이때도 숫자 크기는 옆 카드와 같다(넓어진 폭만큼 커지지 않는다).
-- 화면 폭 600px 미만에서 한 면 묶음(`--joined`)은 바깥 상자를 버리고 화면 끝까지 붙는다. 쪽 여백(`--cherrie-page-gutter`)만큼 음수 여백을 쓰고, 좌우 테두리·모서리를 없애고 위·아래 선만 `border-subtle`로 남긴다. 칸 바탕은 페이지 바탕(`bg`)이고, 768px 미만 칸 안쪽 여백이 16px이라 1열 숫자가 쪽 제목과 같은 선에서 시작한다. 카드(`cherrie-card`)·대화상자·서랍·바닥 시트·팝오버·앱 틀 상세 안, 그리고 `data-bleed="off"`를 단 요소 안에서는 상자 그대로다.
+- 화면 폭 640px 미만에서 한 면 묶음(`--joined`)은 바깥 상자를 버리고 화면 끝까지 붙는다. 쪽 여백(`--cherrie-page-gutter`)만큼 음수 여백을 쓰고, 좌우 테두리·모서리를 없애고 위·아래 선만 `border-subtle`로 남긴다. 칸 바탕은 페이지 바탕(`bg`)이고, 768px 미만 칸 안쪽 여백이 16px이라 1열 숫자가 쪽 제목과 같은 선에서 시작한다. 카드(`cherrie-card`)·대화상자·서랍·바닥 시트·팝오버·앱 틀 상세 안, 그리고 `data-bleed="off"`를 단 요소 안에서는 상자 그대로다.
 - 한 면 묶음의 칸 사이 선은 `border-subtle`, 바깥 테두리는 `border`다.
 - 한 면 묶음(`--joined`)도 390px에서 두 열이다. 1px 선은 칸 사이에만 생기고, 홀수 마지막 칸은 두 칸을 다 쓴다. 비교 문구(「지난주보다」)는 칸이 좁으면 줄을 바꾼다.
 - 보조 문구(`cherrie-stat__vs`)는 혼자 쓰이면 라벨·숫자와 같은 시작선이고, 변화량 뒤에 붙을 때만 4px 띄운다.

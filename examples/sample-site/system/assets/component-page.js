@@ -14,7 +14,7 @@
    쓰는 부품: Breadcrumb, PageHeader, Section, Tag, Example, DoDont, Table, Kbd, CodeBlock, CopyButton, List, Card, AspectRatio, Accordion, EmptyState. */
 (() => {
   const ROOT = "../../../components/";
-  const NARROW = window.matchMedia ? matchMedia("(max-width: 599.98px)") : null;
+  const NARROW = window.matchMedia ? matchMedia("(max-width: 639.98px)") : null;
 
   function render(data, view) {
     const S = SystemApp, esc = S.esc;

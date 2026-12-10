@@ -48,8 +48,8 @@
    surface-sunken 은 어두운 테마 카드 위에서 1.07:1 이라 카드 안 탭의 개수 원이 사라졌다 */
 .cherrie-tabs__tab > .cherrie-badge--count { background: var(--cherrie-surface-hover); color: var(--cherrie-text-2); }
 .cherrie-tabs__tab[aria-selected="true"] > .cherrie-badge--count { color: var(--cherrie-text); }
-/* 손가락 화면·좁은 폭(600px 미만): 분할 탭의 틀 높이를 44px 로 둔다(칸 40 + 틀 안쪽 여백 2 × 2). 분할 선택(SegmentedControl)과 같은 누를 자리다 */
-@media (pointer: coarse), (max-width: 599.98px) {
+/* 손가락 화면·좁은 폭(640px 미만): 분할 탭의 틀 높이를 44px 로 둔다(칸 40 + 틀 안쪽 여백 2 × 2). 분할 선택(SegmentedControl)과 같은 누를 자리다 */
+@media (pointer: coarse), (max-width: 639.98px) {
   .cherrie-tabs--segmented .cherrie-tabs__tab { height: calc(44px - var(--cherrie-space-4)); }
 }
 /* 분할 탭은 틀이 surface-sunken 이라 밝은 테마에서 고르지 않은 탭의 개수 원(neutral-100)이 틀과 같은 값이 되어 사라진다. 틀 위에서는 한 단계 진한 surface-pressed 로 띄운다

@@ -81,11 +81,11 @@ svg.cherrie-stat__spark path { fill: none; stroke: var(--cherrie-key); stroke-wi
 .cherrie-stat--interactive[aria-pressed="true"], .cherrie-stat--interactive[aria-current="true"] { border-color: var(--cherrie-accent); box-shadow: inset 0 0 0 1px var(--cherrie-accent); }
 .cherrie-stat-group--joined > .cherrie-stat--interactive[aria-pressed="true"], .cherrie-stat-group--joined > .cherrie-stat--interactive[aria-current="true"] { box-shadow: 0 0 0 1px var(--cherrie-border-subtle), inset 0 0 0 2px var(--cherrie-accent); }
 
-/* 휴대폰 끝까지 쓰기: 화면 폭 600px 미만에서 한 면 묶음은 바깥 상자를 버리고 쪽 여백(--cherrie-page-gutter)만큼 밖으로 나가 화면 끝까지 붙는다.
+/* 휴대폰 끝까지 쓰기: 화면 폭 640px 미만에서 한 면 묶음은 바깥 상자를 버리고 쪽 여백(--cherrie-page-gutter)만큼 밖으로 나가 화면 끝까지 붙는다.
    좌우 테두리·모서리를 없애고 위·아래 선만 border-subtle 로 남긴다. 칸 바탕은 페이지 바탕(bg)이다.
-   칸의 좌우 안쪽 여백을 쪽 여백(--cherrie-page-gutter)으로 둬, 481~599px 에서도 1열 글자가 쪽 제목과 같은 선(16)에서 시작한다.
+   칸의 좌우 안쪽 여백을 쪽 여백(--cherrie-page-gutter)으로 둬, 481~639px 에서도 1열 글자가 쪽 제목과 같은 선(16)에서 시작한다.
    카드·대화상자·서랍·시트·팝오버·앱 틀 상세 안, 그리고 data-bleed="off" 안에서는 상자 그대로다 */
-@media (max-width: 599.98px) {
+@media (max-width: 639.98px) {
   .cherrie-stat-group--joined:not(:is(.cherrie-card, .cherrie-dialog, .cherrie-drawer, .cherrie-bottom-sheet, .cherrie-popover, .cherrie-app-shell__detail, [data-bleed="off"]) *, [data-bleed="off"]) {
     --_cell-bg: var(--cherrie-bg);
     margin-inline: calc(-1 * var(--cherrie-page-gutter)); border-inline: 0; border-radius: 0; border-block-color: var(--cherrie-border-subtle); background: var(--cherrie-bg);

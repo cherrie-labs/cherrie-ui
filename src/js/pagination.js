@@ -48,7 +48,7 @@
     }
     // 쪽이 하나뿐이면 넘길 곳이 없으니 숨긴다(건수 요약이 있는 compact 형은 요약을 위해 남긴다)
     el.hidden = !compact && st.total <= 1;
-    // 쪽이 하나뿐인 compact 형: 600px 미만에서는 넘길 곳 없는 「이전 · 1 / 1 · 다음」 대신 건수 글자를 남긴다(CSS)
+    // 쪽이 하나뿐인 compact 형: 640px 미만에서는 넘길 곳 없는 「이전 · 1 / 1 · 다음」 대신 건수 글자를 남긴다(CSS)
     el.toggleAttribute("data-single", compact && st.total <= 1);
     if (focusKey) {
       const target = el.querySelector(`[data-pg="${focusKey}"]:not(:disabled)`) || el.querySelector('[aria-current="page"]') || el.querySelector("button:not(:disabled)");

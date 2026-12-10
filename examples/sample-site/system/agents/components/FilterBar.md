@@ -16,7 +16,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add FilterB
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 12개(토큰 포함)와 스크립트 6개 · 아이콘 8개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 12.5KB · JS 약 12.8KB다(전체 압축판은 CSS 42.0KB · JS 117.6KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 12개(토큰 포함)와 스크립트 6개 · 아이콘 8개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 12.6KB · JS 약 12.8KB다(전체 압축판은 CSS 42.0KB · JS 117.5KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/bottom-sheet.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/field.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/filter-bar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/listbox.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/multi-select.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/spinner.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tag.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
@@ -162,7 +162,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add FilterB
 - 정렬처럼 이름이 필요한 묶음은 앞에 `cherrie-filter-bar__label`(「정렬」)을 둔다. 거르기와 정렬 사이를 더 갈라야 하면 `<hr class="cherrie-filter-bar__sep">`(세로 1px)을 둔다.
 - 절 제목과 한 줄에 둘 때는 제목 바로 뒤에 둔다. 제목과 24px 떨어진다.
 - 한 줄 안의 컨트롤은 높이와 글자가 같다. 바가 줄 안의 `cherrie-input`·`cherrie-select`·`cherrie-btn`·`cherrie-segmented`·칩·복합 입력 칸(MultiSelect 등)을 `control-sm`(32px) 높이와 `body-sm`(13px) 글자로 맞추므로 `--sm` 수식어를 빠뜨려도 섞이지 않는다.
-- 손가락 화면(`pointer: coarse`)과 600px 미만 화면에서는 바가 `control-sm`을 44px로 올려 줄 안의 모든 컨트롤이 44px다. 「필터 N」 단추·검색 칸·정렬 칸·분할 선택·아이콘 단추가 한 높이로 선다. 「필터」 시트(`cherrie-filter-bar__sheet`)로 옮겨 간 칩과 입력 칸도 바 밖이지만 같은 44px다.
+- 손가락 화면(`pointer: coarse`)과 640px 미만 화면에서는 바가 `control-sm`을 44px로 올려 줄 안의 모든 컨트롤이 44px다. 「필터 N」 단추·검색 칸·정렬 칸·분할 선택·아이콘 단추가 한 높이로 선다. 「필터」 시트(`cherrie-filter-bar__sheet`)로 옮겨 간 칩과 입력 칸도 바 밖이지만 같은 44px다.
 - 테두리는 모두 `control-border` 하나다(입력 칸·선택 상자·보조 단추·칩·+N).
 
 ## 예시 묶음
@@ -349,7 +349,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add FilterB
 - 고른 칩이 +N 뒤에 있으면 +N이 고른 칩과 같은 모양(`accent-soft` 바탕, `accent` 테두리)이 된다. 줄만 봐도 거르기가 걸려 있다는 것을 안다.
 - 칩 처리는 묶음에 위임한다. 펼친 상자도 묶음 안에 있어 상자 안 칩의 클릭이 묶음까지 올라온다.
 - 칩을 갈아 끼우면 `Cherrie.overflowList.refresh(루트)`를 부른다.
-- 600px 미만의 「필터 N」 시트 안에서는 바가 `OverflowList`를 풀어 칩을 모두 줄바꿈해 펼치고 +N을 숨긴다(CSS `display: contents`).
+- 640px 미만의 「필터 N」 시트 안에서는 바가 `OverflowList`를 풀어 칩을 모두 줄바꿈해 펼치고 +N을 숨긴다(CSS `display: contents`).
 
 ## 관련
 

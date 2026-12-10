@@ -20,8 +20,8 @@
   .aw-doc .cherrie-card__head { justify-content: flex-start; align-items: center; }
   .aw-doc .cherrie-card__head > .cherrie-icon { flex: none; }
   .aw-detail-meta { margin: 0; }
-  /* 600px 미만: AI 기록의 글·발이 얼굴 칸 아래로 내려와 쪽 시작선에서 시작한다. 얼굴은 이름 줄 앞에 남는다(Chat 부품의 기본 배치는 그대로) */
-  @media (max-width: 599.98px) {
+  /* 640px 미만: AI 기록의 글·발이 얼굴 칸 아래로 내려와 쪽 시작선에서 시작한다. 얼굴은 이름 줄 앞에 남는다(Chat 부품의 기본 배치는 그대로) */
+  @media (max-width: 639.98px) {
     .aw-main .cherrie-chat__msg:not(.cherrie-chat__msg--mine):has(> .cherrie-chat__head) > :is(.cherrie-chat__text, .cherrie-chat__cites, .cherrie-chat__foot) { grid-column: 1 / -1; }
     .aw-main .cherrie-chat__msg:has(> .cherrie-chat__head) > .cherrie-chat__avatar { grid-row: auto; align-self: center; }
   }

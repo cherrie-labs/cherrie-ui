@@ -21,7 +21,7 @@ def narrow_lines(doc):
              for st in styles if "narrow" in st]
     # 아래 셋은 토큰이 아니라 src/css/heading.css 의 cherrie-heading 규칙이다. 그 파일을 바꾸면 여기도 고친다
     lines += [
-        "- `cherrie-heading--display-lg`: 599px 이하에서 `display` 크기(36 / 44)로 내린다. 56px로는 휴대폰 한 줄에 네댓 글자만 들어간다.",
+        "- `cherrie-heading--display-lg`: 640px 미만에서 `display` 크기(36 / 44)로 내린다. 56px로는 휴대폰 한 줄에 네댓 글자만 들어간다.",
         "- `cherrie-heading--display`: 500px 이하에서 `display`와 `heading-1`의 가운데 크기(31 / 38)로 내린다.",
         "- `cherrie-heading--1`: 500px 이하에서 22 / 28로 내린다.",
     ]
@@ -84,7 +84,7 @@ def build():
   .pv-samples p {{ margin: 0; overflow-wrap: anywhere; }}
   .pv-samples .pv-latin {{ color: var(--cherrie-text-2); }}
   .pv-usage {{ grid-column: 2; margin: 0; font: 400 12px/16px var(--cherrie-font-sans); color: var(--cherrie-text-3); }}
-  @media (max-width: 600px) {{ .pv-row {{ grid-template-columns: minmax(0, 1fr); }} .pv-usage {{ grid-column: 1; }} }}
+  @media (max-width: 639.98px) {{ .pv-row {{ grid-template-columns: minmax(0, 1fr); }} .pv-usage {{ grid-column: 1; }} }}
 </style>
 </head>
 <body class="cherrie-root" data-audit-skip="같은 관계의 다른 단계: 글자 단계 견본표다. 행은 선으로 이어 붙이고 묶음 머리만 띄운다">

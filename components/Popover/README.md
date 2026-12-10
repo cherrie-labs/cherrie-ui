@@ -24,7 +24,7 @@
 ```
 
 - 상자는 `popover` 속성으로 최상위 층(top layer)에 뜨고, CSS anchor positioning으로 트리거에 붙는다. 부모의 `overflow`·`z-index`에 잘리거나 가려지지 않고, 스크롤해도 트리거를 따라간다.
-- 위치: 기본은 트리거 아래·시작 끝. `--top`(위), `--end`(끝에 맞춤)로 바꾸며 함께 쓸 수 있다. 자리가 모자라면 CSS가 반대쪽으로 뒤집는다(`position-try-fallbacks`). 600px 미만 화면에서는 상자가 좌우 16px 쪽 여백선 안에 들어온다. 시작 맞춤은 왼쪽 여백선, `--end`는 오른쪽 여백선에 서고, 폭은 화면 − 32px를 넘지 않는다. `--top`과 `--end`를 함께 단 상자도 같다. 이 규칙은 Popover 상자에만 걸린다. 같은 `cherrie-popover` 클래스를 다는 DateInput·DateRangeInput·TimeInput의 펼침 상자(`cherrie-*__pop`)는 좁은 폭에서도 입력 칸 바로 아래에 붙는다.
+- 위치: 기본은 트리거 아래·시작 끝. `--top`(위), `--end`(끝에 맞춤)로 바꾸며 함께 쓸 수 있다. 자리가 모자라면 CSS가 반대쪽으로 뒤집는다(`position-try-fallbacks`). 640px 미만 화면에서는 상자가 좌우 16px 쪽 여백선 안에 들어온다. 시작 맞춤은 왼쪽 여백선, `--end`는 오른쪽 여백선에 서고, 폭은 화면 − 32px를 넘지 않는다. `--top`과 `--end`를 함께 단 상자도 같다. 이 규칙은 Popover 상자에만 걸린다. 같은 `cherrie-popover` 클래스를 다는 DateInput·DateRangeInput·TimeInput의 펼침 상자(`cherrie-*__pop`)는 좁은 폭에서도 입력 칸 바로 아래에 붙는다.
 - 부분: `__title`, `__body`, `__foot`.
 
 ## 행동

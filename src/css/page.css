@@ -141,9 +141,9 @@ body.cherrie-root > .cherrie-page-shell { flex: 1 1 auto; }
 .cherrie-band:not(.cherrie-band--subtle) + .cherrie-band:not(.cherrie-band--subtle),
 .cherrie-band--subtle + .cherrie-band--subtle { padding-top: 0; }
 .cherrie-band--subtle + .cherrie-band--subtle { border-top: 0; }
-/* 600px 미만에서 바탕을 바꾸지 않는 회색 띠(cherrie-band--plain-narrow). 띠 안의 움푹한 판(surface-sunken)이 화면 끝까지 붙는 좁은 폭에서는
-   회색 띠 위의 회색 판이 두 겹 회색이 된다. 이 변형은 600px 미만에서 띠 바탕을 bg 로 두고 위아래 선(border-subtle)으로만 나눈다 */
-@media (max-width: 599.98px) {
+/* 640px 미만에서 바탕을 바꾸지 않는 회색 띠(cherrie-band--plain-narrow). 띠 안의 움푹한 판(surface-sunken)이 화면 끝까지 붙는 좁은 폭에서는
+   회색 띠 위의 회색 판이 두 겹 회색이 된다. 이 변형은 640px 미만에서 띠 바탕을 bg 로 두고 위아래 선(border-subtle)으로만 나눈다 */
+@media (max-width: 639.98px) {
   .cherrie-band--subtle.cherrie-band--plain-narrow { background: var(--cherrie-bg); border-color: var(--cherrie-border-subtle); }
 }
 

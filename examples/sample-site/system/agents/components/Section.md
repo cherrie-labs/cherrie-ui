@@ -16,7 +16,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Section
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 8개(토큰 포함)와 스크립트 2개 · 아이콘 0개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 9.8KB · JS 약 3.3KB다(전체 압축판은 CSS 42.0KB · JS 117.6KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 8개(토큰 포함)와 스크립트 2개 · 아이콘 0개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 9.8KB · JS 약 3.3KB다(전체 압축판은 CSS 42.0KB · JS 117.5KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/list.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/section-summary.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/section.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
@@ -161,7 +161,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Section
 </section>
 ```
 
-- 제목은 밀도 역할 `heading-section`의 `h2`다. `compact` 15/24 · `regular` 17/24(`title-lg`) · `spacious` 20/28이고, 600px 미만에서 `compact`·`regular`는 17/24다. 쪽 제목 > 절 제목 > 카드 제목 순서를 세 밀도가 모두 지킨다. 건수는 `numeric`처럼 고정폭 숫자(`cherrie-section__count`), 보조 문장은 `text-3`다.
+- 제목은 밀도 역할 `heading-section`의 `h2`다. `compact` 15/24 · `regular` 17/24(`title-lg`) · `spacious` 20/28이고, 640px 미만에서 `compact`·`regular`는 17/24다. 쪽 제목 > 절 제목 > 카드 제목 순서를 세 밀도가 모두 지킨다. 건수는 `numeric`처럼 고정폭 숫자(`cherrie-section__count`), 보조 문장은 `text-3`다.
 - 표지 글자(`cherrie-section__eyebrow`)는 `overline` 스타일이고 선택이다.
 - 절 머리와 본문, 본문 안 덩어리 사이는 `gap-block`(`regular` 16)이다. `cherrie-section--divided`를 더하면 위에 `border` 구분선과 절 사이 간격(`gap-section`, `regular` 32)만큼의 여백이 생겨 선 위아래가 같은 간격이 된다. 절 사이 간격은 부모의 `gap`(`gap-section`)으로 준다.
 - 절은 부모 폭(`minmax(0, 1fr)`)에 맞춘다. 긴 보조 문장이 있어도 좁은 화면에서 부모 밖으로 넘치지 않는다.

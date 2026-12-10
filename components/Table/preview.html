@@ -22,7 +22,7 @@
   .pv-dset { display: grid; gap: var(--cherrie-space-8); min-width: 0; background: var(--cherrie-bg); }
   .pv-dset > .cherrie-table-wrap + .cherrie-table-wrap { margin-top: var(--cherrie-space-16); }
   /* 휴대폰 틀 견본은 이름표와 함께 틀 폭(390)으로 묶어 가운데에 둔다(한쪽 빈 상자) */
-  @media (min-width: 600px) { .pv-set:has(> .pv-phone) { max-width: 390px; margin-inline: auto; } }
+  @media (min-width: 640px) { .pv-set:has(> .pv-phone) { max-width: 390px; margin-inline: auto; } }
   /* 견본 묶음 사이는 gap-section 하나다(쪽 바로 아래 견본 틀) */
   body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--cherrie-gap-section); }
 </style>
@@ -278,7 +278,7 @@
   </div>
 
 </div>
-<div class="pv-v2-wrap" style="padding:0 0 var(--cherrie-space-24)"><section class="pv-v2" style="display:grid;gap:var(--cherrie-space-8);margin-top:var(--cherrie-gap-section);min-width:0" data-example="600px 미만 끝까지 붙기"><p class="pv-cap" style="margin:0">600px 미만 끝까지 붙기 · 감싸개가 쪽 여백(--cherrie-page-gutter)만큼 밖으로 나가 상자 없이 화면 끝까지 붙고, 첫 칸 글자는 쪽 제목과 같은 선에서 시작한다. 카드 안은 상자 그대로</p><div class="cherrie-table-wrap"><table class="cherrie-table"><caption class="cherrie-sr-only">끝까지 붙는 표</caption><thead><tr><th scope="col" class="cherrie-table__primary" style="--_min: var(--cherrie-space-96)">주문</th><th scope="col">받는 사람</th><th scope="col" class="cherrie-table__num">금액</th></tr></thead><tbody><tr><td>A-1042</td><td>김서연</td><td class="cherrie-table__num">32,000원</td></tr><tr><td>A-1041</td><td>박도윤</td><td class="cherrie-table__num">58,000원</td></tr></tbody></table></div><div class="cherrie-card"><p class="cherrie-card__title">카드 안 표</p><div class="cherrie-table-wrap"><table class="cherrie-table"><caption class="cherrie-sr-only">카드 안 표</caption><thead><tr><th scope="col" class="cherrie-table__primary" style="--_min: var(--cherrie-space-96)">주문</th><th scope="col">받는 사람</th><th scope="col" class="cherrie-table__num">금액</th></tr></thead><tbody><tr><td>A-1042</td><td>김서연</td><td class="cherrie-table__num">32,000원</td></tr><tr><td>A-1041</td><td>박도윤</td><td class="cherrie-table__num">58,000원</td></tr></tbody></table></div></div></section></div><!-- /pv-v2 -->
+<div class="pv-v2-wrap" style="padding:0 0 var(--cherrie-space-24)"><section class="pv-v2" style="display:grid;gap:var(--cherrie-space-8);margin-top:var(--cherrie-gap-section);min-width:0" data-example="640px 미만 끝까지 붙기"><p class="pv-cap" style="margin:0">640px 미만 끝까지 붙기 · 감싸개가 쪽 여백(--cherrie-page-gutter)만큼 밖으로 나가 상자 없이 화면 끝까지 붙고, 첫 칸 글자는 쪽 제목과 같은 선에서 시작한다. 카드 안은 상자 그대로</p><div class="cherrie-table-wrap"><table class="cherrie-table"><caption class="cherrie-sr-only">끝까지 붙는 표</caption><thead><tr><th scope="col" class="cherrie-table__primary" style="--_min: var(--cherrie-space-96)">주문</th><th scope="col">받는 사람</th><th scope="col" class="cherrie-table__num">금액</th></tr></thead><tbody><tr><td>A-1042</td><td>김서연</td><td class="cherrie-table__num">32,000원</td></tr><tr><td>A-1041</td><td>박도윤</td><td class="cherrie-table__num">58,000원</td></tr></tbody></table></div><div class="cherrie-card"><p class="cherrie-card__title">카드 안 표</p><div class="cherrie-table-wrap"><table class="cherrie-table"><caption class="cherrie-sr-only">카드 안 표</caption><thead><tr><th scope="col" class="cherrie-table__primary" style="--_min: var(--cherrie-space-96)">주문</th><th scope="col">받는 사람</th><th scope="col" class="cherrie-table__num">금액</th></tr></thead><tbody><tr><td>A-1042</td><td>김서연</td><td class="cherrie-table__num">32,000원</td></tr><tr><td>A-1041</td><td>박도윤</td><td class="cherrie-table__num">58,000원</td></tr></tbody></table></div></div></section></div><!-- /pv-v2 -->
 <script>
   /* 시연: 체크하면 행이 선택되고, 갈매기는 상세 행을 접고 폅니다 */
   (() => {
@@ -333,7 +333,7 @@
         <thead><tr><th scope="col">변형</th><th scope="col">하는 일</th></tr></thead>
         <tbody>
         <tr data-pv-row="wrap"><td class="cherrie-table__nowrap" data-narrow="title"><code>cherrie-table--single</code></td><td data-narrow="block" data-label="하는 일">보조 줄(<code>cherrie-table__sub</code>)을 화면에서만 숨겨 모든 행을 한 줄 행 높이로 둔다. 화면 낭독기는 보조 줄을 그대로 읽고, 600px 미만에서 쌓인 표는 보조 줄을 숨기지 않는다.</td></tr>
-        <tr data-pv-row="wrap"><td class="cherrie-table__nowrap" data-narrow="title"><code>cherrie-table--compact</code></td><td data-narrow="block" data-label="하는 일">이 표 하나만 행 높이를 33px로 바꾼다. 손가락 화면과 600px 미만에서는 행 안 조작 요소(44px)가 들어가는 45px 행이다.</td></tr>
+        <tr data-pv-row="wrap"><td class="cherrie-table__nowrap" data-narrow="title"><code>cherrie-table--compact</code></td><td data-narrow="block" data-label="하는 일">이 표 하나만 행 높이를 33px로 바꾼다. 손가락 화면과 640px 미만에서는 행 안 조작 요소(44px)가 들어가는 45px 행이다.</td></tr>
         </tbody>
       </table>
     </div>
@@ -369,7 +369,7 @@
         <thead><tr><th scope="col">변형</th><th scope="col">하는 일</th></tr></thead>
         <tbody>
         <tr data-pv-row="wrap"><td class="cherrie-table__nowrap" data-narrow="title"><code>cherrie-table--single</code></td><td data-narrow="block" data-label="하는 일">보조 줄(<code>cherrie-table__sub</code>)을 화면에서만 숨겨 모든 행을 한 줄 행 높이로 둔다. 화면 낭독기는 보조 줄을 그대로 읽고, 600px 미만에서 쌓인 표는 보조 줄을 숨기지 않는다.</td></tr>
-        <tr data-pv-row="wrap"><td class="cherrie-table__nowrap" data-narrow="title"><code>cherrie-table--compact</code></td><td data-narrow="block" data-label="하는 일">이 표 하나만 행 높이를 33px로 바꾼다. 손가락 화면과 600px 미만에서는 행 안 조작 요소(44px)가 들어가는 45px 행이다.</td></tr>
+        <tr data-pv-row="wrap"><td class="cherrie-table__nowrap" data-narrow="title"><code>cherrie-table--compact</code></td><td data-narrow="block" data-label="하는 일">이 표 하나만 행 높이를 33px로 바꾼다. 손가락 화면과 640px 미만에서는 행 안 조작 요소(44px)가 들어가는 45px 행이다.</td></tr>
         </tbody>
       </table>
     </div>
@@ -405,7 +405,7 @@
         <thead><tr><th scope="col">변형</th><th scope="col">하는 일</th></tr></thead>
         <tbody>
         <tr data-pv-row="wrap"><td class="cherrie-table__nowrap" data-narrow="title"><code>cherrie-table--single</code></td><td data-narrow="block" data-label="하는 일">보조 줄(<code>cherrie-table__sub</code>)을 화면에서만 숨겨 모든 행을 한 줄 행 높이로 둔다. 화면 낭독기는 보조 줄을 그대로 읽고, 600px 미만에서 쌓인 표는 보조 줄을 숨기지 않는다.</td></tr>
-        <tr data-pv-row="wrap"><td class="cherrie-table__nowrap" data-narrow="title"><code>cherrie-table--compact</code></td><td data-narrow="block" data-label="하는 일">이 표 하나만 행 높이를 33px로 바꾼다. 손가락 화면과 600px 미만에서는 행 안 조작 요소(44px)가 들어가는 45px 행이다.</td></tr>
+        <tr data-pv-row="wrap"><td class="cherrie-table__nowrap" data-narrow="title"><code>cherrie-table--compact</code></td><td data-narrow="block" data-label="하는 일">이 표 하나만 행 높이를 33px로 바꾼다. 손가락 화면과 640px 미만에서는 행 안 조작 요소(44px)가 들어가는 45px 행이다.</td></tr>
         </tbody>
       </table>
     </div>

@@ -7,31 +7,31 @@
   body { margin: 0; background: var(--cherrie-bg); }
   main:focus { outline: none; }
 
-  /* 안내 띠: 정보 색 대신 bg-subtle 바탕과 caption text-2 한 줄. 600px 미만은 「예시 화면입니다 · 샘플 모음」만 */
+  /* 안내 띠: 정보 색 대신 bg-subtle 바탕과 caption text-2 한 줄. 640px 미만은 「예시 화면입니다 · 샘플 모음」만 */
   .app-note-band { --_bg: var(--cherrie-bg-subtle); grid-template-columns: minmax(0, 1fr); border-bottom-color: var(--cherrie-border-subtle); }
   .app-note-band .cherrie-banner__text { font: var(--cherrie-type-caption); color: var(--cherrie-text-2); }
   .app-note-band .cherrie-banner__title { color: var(--cherrie-text); font-weight: 600; }
   .app-note-band .cherrie-banner__link { color: var(--cherrie-text-2); }
   .app-band-sep { display: none; }
-  @media (max-width: 599.98px) {
+  @media (max-width: 639.98px) {
     .app-note-band .cherrie-banner__text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .app-band-more { display: none; }
     .app-band-sep { display: inline; }
   }
-  /* 폭에 따라 하나만 보이는 글(600px 기준) */
+  /* 폭에 따라 하나만 보이는 글(640px 기준) */
   .app-narrow { display: none; }
-  @media (max-width: 599.98px) {
+  @media (max-width: 639.98px) {
     .app-wide { display: none; }
     .app-narrow { display: revert; }
   }
 
-  /* 위에 붙은 TopNav 높이만큼 앵커 이동 자리를 비운다. 바탕이 바뀌는 띠의 위아래 선과 600px 미만의 흰 바탕(cherrie-band--plain-narrow)은 띠 부품이 준다 */
+  /* 위에 붙은 TopNav 높이만큼 앵커 이동 자리를 비운다. 바탕이 바뀌는 띠의 위아래 선과 640px 미만의 흰 바탕(cherrie-band--plain-narrow)은 띠 부품이 준다 */
   .cherrie-band[id] { scroll-margin-top: var(--cherrie-bar); }
 
   /* 첫 화면: 글과 시연 판이 같은 윗선(띠 안쪽 여백 band-pad)에서 시작한다 */
   .app-hero__grid { align-items: start; }
-  /* 600px 미만: 히어로 단추 둘은 세로 전폭. 폭을 다 쓰는 주 단추는 48px(cherrie-btn--lg) 하나다 */
-  @media (max-width: 599.98px) {
+  /* 640px 미만: 히어로 단추 둘은 세로 전폭. 폭을 다 쓰는 주 단추는 48px(cherrie-btn--lg) 하나다 */
+  @media (max-width: 639.98px) {
     .app-hero__copy .cherrie-cluster { display: grid; grid-template-columns: minmax(0, 1fr); }
     .app-hero__copy .cherrie-cluster > .cherrie-btn { justify-content: center; }
   }
@@ -46,7 +46,7 @@
   .app-hero__foot { align-items: center; justify-content: space-between; }
   .app-sms { align-content: start; }
   /* 문자 카드의 대기 번호: 31번 행과 같은 번호를 key-text 로 적는다(이 화면의 체리 한 점) */
-  /* 차례 번호는 글자 단계 display 다(1200 36px · 600px 미만 31px). 손으로 적은 32px 는 단계 밖이라 390 에서도 줄지 않았다 */
+  /* 차례 번호는 글자 단계 display 다(1200 36px · 640px 미만 31px). 손으로 적은 32px 는 단계 밖이라 390 에서도 줄지 않았다 */
   .app-sms__no { margin: 0; font: var(--cherrie-type-display-weight) var(--cherrie-type-display-size)/var(--cherrie-type-display-line) var(--cherrie-font-display); letter-spacing: var(--cherrie-type-display-tracking); color: var(--cherrie-key-text); font-variant-numeric: tabular-nums; }
   .app-sms__no small { margin-left: var(--cherrie-space-4); font: 500 var(--cherrie-type-label-size)/var(--cherrie-type-label-line) var(--cherrie-font-sans); letter-spacing: 0; color: var(--cherrie-text-2); }
   /* 문구 미리보기: 상자 없이 위쪽 선 하나로 나눈다 */
@@ -55,11 +55,11 @@
   .app-hero__list .cherrie-list__row { display: flex; padding-block: var(--cherrie-space-8); padding-inline: 0; }
   .app-hero__list .cherrie-list__row > .cherrie-list__actions { margin: 0; }
   /* 768px 미만: 판 안 카드를 한 열로 쌓는다. 첫 화면 판(.app-shot--hero)의 두 열 규칙이 명시도가 높아 같은 선택자로 되돌린다 */
-  @media (max-width: 767px) {
+  @media (max-width: 767.98px) {
     .app-shot__screen, .app-shot--hero .app-shot__screen { grid-template-columns: minmax(0, 1fr); padding: var(--cherrie-gap-group); }
   }
-  /* 600px 미만: 판은 화면 끝까지, 안쪽 카드 여백 16. 대기 행은 셋만, 문자 카드는 대기 목록 아래에 옅은 선으로 이어 붙는다 */
-  @media (max-width: 599.98px) {
+  /* 640px 미만: 판은 화면 끝까지, 안쪽 카드 여백 16. 대기 행은 셋만, 문자 카드는 대기 목록 아래에 옅은 선으로 이어 붙는다 */
+  @media (max-width: 639.98px) {
     .app-shot__screen { margin-inline: calc(-1 * var(--cherrie-page-gutter)); border-radius: 0; }
     .app-shot__card { padding: var(--cherrie-gap-group); }
     .app-shot--hero .app-shot__screen { gap: 0; }
@@ -87,7 +87,7 @@
   .app-plan--recommended { border-color: var(--cherrie-accent); }
   .app-plan__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--cherrie-space-4); margin: 0; }
   .app-plan__note { min-height: var(--cherrie-space-40); }
-  @media (max-width: 599.98px) { .app-plan__note { min-height: 0; } }
+  @media (max-width: 639.98px) { .app-plan__note { min-height: 0; } }
   .app-num { font-variant-numeric: tabular-nums; }
   /* 요금제 견줌표: 요금제 열은 같은 폭으로 나누고 기능 이름 열이 남는 폭을 갖는다. 좁으면 표를 옆으로 민다(첫 열은 제자리) */
   .app-compare { min-width: 600px; }
@@ -100,7 +100,7 @@
   .app-footer__links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--cherrie-text-2); text-decoration: none; }
   @media (hover: hover) { .app-footer__links a:hover { color: var(--cherrie-text); } }
   /* 격자가 한 열로 접히면 두 링크 묶음이 한 목록으로 이어지게 묶음 사이 간격(gap-block)을 없앤다 */
-  @media (max-width: 767px) { .app-footer nav + nav { margin-top: calc(-1 * var(--cherrie-gap-block)); } }
+  @media (max-width: 767.98px) { .app-footer nav + nav { margin-top: calc(-1 * var(--cherrie-gap-block)); } }
 
   /* TopNav 가 접히는 폭에서는 「샘플 모음」·「도입 문의」를 메뉴로만 보낸다. 상단 막대에는 로고와 「무료로 시작」만 남고,
      그 단추도 히어로의 같은 단추가 보이는 동안 숨는다(index.js 가 data-hero-visible 을 단다) */

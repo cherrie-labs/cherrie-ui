@@ -16,7 +16,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add <부품
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 부품 짝 문서마다 「불러올 파일」에 그 부품만 담은 `<link>`·`<script>` 두 줄이 있다. 부품을 여럿 쓰면 부품마다 줄을 따로 넣지 않고 한 묶음으로 합친다. 각 부품 짝 문서의 묶음 주소에서 쉼표로 가른 `gh/…` 항목을 모아 같은 항목은 한 번만 두고, CSS 는 `tokens.min.css`를 맨 앞에 두고 나머지 `css/…`를 파일 이름 차례로, JS 는 `js/00-core.min.js`, `icons/…`(이름 차례), `js/01-icons.min.js`, 나머지 `js/…`(파일 이름 차례) 순으로 잇는다. 한 주소가 8,000자를 넘으면 차례를 지킨 채 두 주소로 나눠 `<link>`·`<script>`를 한 줄씩 더 둔다. CSS 와 JS 를 한 주소에 섞지 않는다(jsDelivr 가 400 을 돌려준다). 문서 사이트 [시작하기](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/getting-started.md)의 「쓰는 부품만 불러오기」 칸이 같은 규칙으로 주소를 만든다. 부품마다 쓰는 파일 목록은 <https://yjun1806.github.io/armatura/dist/parts.json>의 `components`다. 전체 압축판은 CSS 42.0KB · JS 117.6KB(brotli)이다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 부품 짝 문서마다 「불러올 파일」에 그 부품만 담은 `<link>`·`<script>` 두 줄이 있다. 부품을 여럿 쓰면 부품마다 줄을 따로 넣지 않고 한 묶음으로 합친다. 각 부품 짝 문서의 묶음 주소에서 쉼표로 가른 `gh/…` 항목을 모아 같은 항목은 한 번만 두고, CSS 는 `tokens.min.css`를 맨 앞에 두고 나머지 `css/…`를 파일 이름 차례로, JS 는 `js/00-core.min.js`, `icons/…`(이름 차례), `js/01-icons.min.js`, 나머지 `js/…`(파일 이름 차례) 순으로 잇는다. 한 주소가 8,000자를 넘으면 차례를 지킨 채 두 주소로 나눠 `<link>`·`<script>`를 한 줄씩 더 둔다. CSS 와 JS 를 한 주소에 섞지 않는다(jsDelivr 가 400 을 돌려준다). 문서 사이트 [시작하기](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/getting-started.md)의 「쓰는 부품만 불러오기」 칸이 같은 규칙으로 주소를 만든다. 부품마다 쓰는 파일 목록은 <https://yjun1806.github.io/armatura/dist/parts.json>의 `components`다. 전체 압축판은 CSS 42.0KB · JS 117.5KB(brotli)이다.
 
 묶음에 드는 아이콘은 부품 미리보기에 나온 것뿐이다. 제품 마크업이 다른 아이콘(`data-icon="<이름>"`)을 쓰면 설치 명령에는 `--icons <이름,…>`을 붙이고, 묶음 주소에는 JS 묶음 주소의 `js/01-icons.min.js` 항목 바로 앞에 `gh/…/dist/parts/icons/<이름>.min.js` 항목을 같은 판으로 더한다(아이콘끼리는 이름 차례). 더하지 않으면 그 아이콘은 빈 `<i>`로 남고 콘솔에 경고(`Armatura: 없는 아이콘 <이름>`)만 찍힌다. 저장소에서는 `python3 scripts/parts.py <부품,…> --icons <이름,…> --tag v<판>`이 아이콘까지 넣은 주소를 만들고, 문서 사이트 시작하기 「쓰는 부품만 불러오기」의 「더 쓸 아이콘」 칸도 같다.
 
@@ -130,11 +130,11 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add <부품
 ## 배치
 
 - **새 화면의 큰 칸은 영역 틀(`Frame`)과 폭 선(`Lines`)으로 짠다.** 접기·스크롤·붙기·겹침 순서는 영역 틀이, 쪽 여백과 본문 최대 폭은 폭 선이 한 번만 계산한다. 가장 가까운 조립 예시(`examples/layouts/`)를 복사해 시작하고, 배치마다 CSS를 새로 쓰지 않는다. 구조와 옮기기 단계는 `docs/layout.md`에 있다. `AppShell`·`Page`·`Container`는 옮기기가 끝날 때까지 그대로 쓸 수 있다.
-- 폭 기준은 `bp-sm`(480px)·`bp-md`(768px)·`bp-lg`(1024px)·`bp-xl`(1440px)이다. 기본 스타일은 데스크톱 업무 화면을 먼저 짜고, 고객용 제품은 휴대폰부터 짠다.
+- 폭 기준은 `bp-sm`(640px)·`bp-md`(768px)·`bp-lg`(1024px)·`bp-xl`(1280px)이다. Tailwind v4 기본값과 같다. 기본 스타일은 데스크톱 업무 화면을 먼저 짜고, 고객용 제품은 휴대폰부터 짠다.
 - 본문 영역은 `content-max`(1200px)에서 멈춘다. `AppShell`이 기본으로 그렇게 둔다. 480px 이하에서 대화상자는 아래에서 올라오는 시트(`cherrie-overlay--sheet`)가 된다.
 - 내용을 접어 숨기지 않는 것이 기본이다. 훑기 좋게 하려면 소제목과 개요 목록을 쓴다.
 - 묶음 간격은 요소마다 margin을 주지 않고 부모의 `gap`으로 준다.
-- **600px 미만에서 목록·표·요약 묶음은 화면 끝까지 붙는다.** 표 감싸개(`cherrie-table-wrap`)·카드 목록(`cherrie-list--card`)·한 면 요약 묶음(`cherrie-stat-group--joined`)이 좌우 테두리·모서리를 버리고 쪽 여백(`--cherrie-page-gutter`)만큼 밖으로 나간다. 위·아래 선만 `border-subtle`로 남고 바탕은 페이지 바탕 `bg`다. 행 안쪽 여백이 쪽 여백(16)과 같아져, 행 글자가 쪽 제목과 같은 선(x=16)에서 시작한다. 넓은 화면에서는 지금처럼 상자다.
+- **640px 미만에서 목록·표·요약 묶음은 화면 끝까지 붙는다.** 표 감싸개(`cherrie-table-wrap`)·카드 목록(`cherrie-list--card`)·한 면 요약 묶음(`cherrie-stat-group--joined`)이 좌우 테두리·모서리를 버리고 쪽 여백(`--cherrie-page-gutter`)만큼 밖으로 나간다. 위·아래 선만 `border-subtle`로 남고 바탕은 페이지 바탕 `bg`다. 행 안쪽 여백이 쪽 여백(16)과 같아져, 행 글자가 쪽 제목과 같은 선(x=16)에서 시작한다. 넓은 화면에서는 지금처럼 상자다.
   - 예외: 카드·대화상자·서랍·시트·팝오버·앱 틀 상세 안은 붙지 않는다. 요금제 카드처럼 상자 자체가 뜻인 것도 상자로 남긴다. 그런 자리에는 요소나 조상에 `data-bleed="off"`를 단다.
   - 테두리 알림(`cherrie-alert--outline`)은 상자 대신 옅은 상태색 띠로 끝까지 붙는다. 띠 색이 알림이라는 뜻을 남기고, 본문 글자가 쪽 제목과 같은 선에서 시작한다.
   - 목록 위 쪽 안 분할 선택(`cherrie-segmented`)이 넘치면 화면 끝까지 밀리고 오른쪽 끝 24px를 흐린다. 표·목록과 같은 예외를 따라, 앱 틀 상세 안이나 `data-bleed="off"` 안에서는 밀리지 않는다.
@@ -200,10 +200,10 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add <부품
 | `z-modal` | `310` | 대화상자·서랍. |
 | `z-toast` | `400` | 토스트. 대화상자 위에도 보인다. |
 | `z-tooltip` | `500` | 툴팁. 가장 위. |
-| `bp-sm` | `480px` | 이보다 좁으면 휴대폰. 한 열로 쌓는다. |
+| `bp-sm` | `640px` | 이보다 좁으면 휴대폰 크기 화면이다(`max-width: 639.98px`). 한 열로 쌓는다. |
 | `bp-md` | `768px` | 태블릿 세로. 사이드바를 서랍으로 바꾼다. |
 | `bp-lg` | `1024px` | 데스크톱. 사이드바를 고정한다. |
-| `bp-xl` | `1440px` | 넓은 화면. 본문은 `content-max`에서 멈춘다. |
+| `bp-xl` | `1280px` | 넓은 화면. 본문은 `content-max`에서 멈춘다. |
 
 ## 관련
 

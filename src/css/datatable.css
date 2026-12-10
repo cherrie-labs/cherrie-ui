@@ -34,12 +34,12 @@
 .cherrie-datatable__tools .cherrie-tabs--segmented .cherrie-tabs__list { vertical-align: middle; }
 
 /* 도구 줄 한 높이·한 글자: 입력·선택 상자·단추·분할 선택을 control-sm 높이와 body-sm 글자로 맞춘다.
-   손가락 화면(pointer: coarse)과 좁은 폭(600px 미만)에서는 도구 줄·일괄 동작 줄의 control-sm 을 44px 로 올린다 */
+   손가락 화면(pointer: coarse)과 좁은 폭(640px 미만)에서는 도구 줄·일괄 동작 줄의 control-sm 을 44px 로 올린다 */
 .cherrie-datatable__toolbar :is(.cherrie-input, .cherrie-select) { height: var(--cherrie-control-sm); font-size: var(--cherrie-type-body-sm-size); }
 .cherrie-datatable__toolbar .cherrie-btn { --_h: var(--cherrie-control-sm); }
 .cherrie-datatable__toolbar .cherrie-segmented { --_size: var(--cherrie-control-sm); }
 .cherrie-datatable__toolbar .cherrie-tabs--segmented .cherrie-tabs__tab { height: calc(var(--cherrie-control-sm) - var(--cherrie-space-4)); }
-@media (pointer: coarse), (max-width: 599.98px) {
+@media (pointer: coarse), (max-width: 639.98px) {
   .cherrie-datatable__toolbar, .cherrie-datatable__bulk, .cherrie-datatable__foot { --cherrie-control-sm: 44px; }
 }
 /* 좁은 폭(표 600px 미만): 검색 칸이 줄 전체를 쓰고, 도구(__tools)는 다음 줄 오른쪽에 붙는다 */
@@ -93,8 +93,8 @@
   .cherrie-datatable .cherrie-pagination__list { display: none; }
   .cherrie-datatable .cherrie-pagination__position { display: inline-block; }
 }
-/* 600px 미만: 건수 글자(「1–20 / 140건」)를 빼고 「이전 · 1 / 7 · 다음」만 가운데 둔다. 건수는 위치 글자가 이미 알린다 */
-@media (max-width: 599.98px) {
+/* 640px 미만: 건수 글자(「1–20 / 140건」)를 빼고 「이전 · 1 / 7 · 다음」만 가운데 둔다. 건수는 위치 글자가 이미 알린다 */
+@media (max-width: 639.98px) {
   .cherrie-datatable__foot { justify-content: center; }
   .cherrie-datatable__range { display: none; }
   /* 쪽이 하나뿐이라 쪽 넘김이 숨으면 위치 글자도 없으니 건수 글자를 남긴다 */

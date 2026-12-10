@@ -1,13 +1,13 @@
 /* Select — 기본 <select class="cherrie-select"> 를 Armatura 목록 팝업으로 연다.
    원본 select 는 값·폼 제출·required·disabled·change 이벤트의 원천으로 남는다. 스크립트는 같은 자리에
    같은 모양의 트리거 단추(role=combobox)와 목록(role=listbox)을 만들고, 원본은 보이지 않게 덮어 둔다.
-   목록은 Menu 와 같은 면(cherrie-menu)이고 최상위 층(popover)에 뜬다. 600px 미만 손가락 화면에서는 같은 목록을 바닥 시트로 연다.
+   목록은 Menu 와 같은 면(cherrie-menu)이고 최상위 층(popover)에 뜬다. 640px 미만 손가락 화면에서는 같은 목록을 바닥 시트로 연다.
    스크립트가 없으면 원본 select 가 그대로 OS 목록을 연다.
    data-cherrie 를 달 필요가 없다: select.cherrie-select 마다 한 번 붙는다(여럿 고르기·size 목록은 붙지 않는다). */
 (() => {
   let seq = 0;
   const inst = new WeakMap();
-  const PHONE = "(max-width: 599.98px) and (pointer: coarse)";
+  const PHONE = "(max-width: 639.98px) and (pointer: coarse)";
   const MIRROR = ["disabled", "required", "aria-invalid", "aria-describedby", "aria-label", "aria-labelledby", "class"];
   /* 원본 안의 option·optgroup 속성 중 목록과 트리거 글자를 바꾸는 것. 속성 감시(attributeFilter)는 원본과 자식 모두에 걸린다 */
   const OPTION_ATTRS = ["selected", "label", "hidden", "value"];

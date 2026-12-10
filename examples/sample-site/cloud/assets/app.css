@@ -8,20 +8,20 @@
   body { margin: 0; background: var(--cherrie-bg); }
   main:focus { outline: none; }
 
-  /* 예시 안내 띠: landing 과 같다. 600px 미만은 「예시 화면입니다 · 샘플 모음」만 */
+  /* 예시 안내 띠: landing 과 같다. 640px 미만은 「예시 화면입니다 · 샘플 모음」만 */
   .app-note-band { --_bg: var(--cherrie-bg-subtle); grid-template-columns: minmax(0, 1fr); border-bottom-color: var(--cherrie-border-subtle); }
   .app-note-band .cherrie-banner__text { font: var(--cherrie-type-caption); color: var(--cherrie-text-2); }
   .app-note-band .cherrie-banner__title { color: var(--cherrie-text); font-weight: 600; }
   .app-note-band .cherrie-banner__link { color: var(--cherrie-text-2); }
   .app-band-sep { display: none; }
-  @media (max-width: 599.98px) {
+  @media (max-width: 639.98px) {
     .app-note-band .cherrie-banner__text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .app-band-more { display: none; }
     .app-band-sep { display: inline; }
   }
 
   /* 상단 막대: 접히는 폭(--center 는 1023px)에서는 「샘플 모음」·「회원가입」을 메뉴로만 보낸다 */
-  @media (max-width: 1023px) { .app-hide-narrow { display: none; } }
+  @media (max-width: 1023.98px) { .app-hide-narrow { display: none; } }
   .cherrie-band[id] { scroll-margin-top: var(--cherrie-bar); }
 
   /* ── 첫 화면 ── */
@@ -51,9 +51,9 @@
   .app-mock__filter .cherrie-select-wrap { width: 14ch; }
   .app-mock__sum { margin-left: auto; }
   .app-mock__alert { margin: var(--cherrie-gap-group); text-align: start; }
-  @media (max-width: 1023px) { .app-mock__side { display: none; } .app-window__body { grid-template-columns: minmax(0, 1fr); } }
-  @media (max-width: 599.98px) { .app-col-mid { display: none; } }
-  @media (max-width: 767px) { .app-col-wide { display: none; } .app-mock__filter > :is(input, span[aria-hidden]) { display: none; } }
+  @media (max-width: 1023.98px) { .app-mock__side { display: none; } .app-window__body { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 639.98px) { .app-col-mid { display: none; } }
+  @media (max-width: 767.98px) { .app-col-wide { display: none; } .app-mock__filter > :is(input, span[aria-hidden]) { display: none; } }
 
   /* ── 부가 서비스 카드: 아래 줄에 「자세히 보기」와 분류 아이콘 ── */
   .app-service__end { display: flex; align-items: center; justify-content: space-between; }
@@ -71,7 +71,7 @@
   .app-count__num { font: var(--cherrie-type-display-lg-weight) var(--cherrie-type-display-lg-size)/var(--cherrie-type-display-lg-line) var(--cherrie-font-display); letter-spacing: var(--cherrie-type-display-lg-tracking); color: var(--cherrie-key-text); font-variant-numeric: tabular-nums; }
   .app-count__unit { font: var(--cherrie-type-heading-2); color: var(--cherrie-key-text); }
   .app-count__note { font: var(--cherrie-type-caption); color: var(--cherrie-text-3); }
-  @media (max-width: 767px) {
+  @media (max-width: 767.98px) {
     .app-count { grid-template-columns: minmax(0, 1fr); }
     .app-count__value { justify-items: start; }
   }
@@ -83,7 +83,7 @@
   /* ── 마무리 띠: 가운데 정렬(히어로와 함께 이 쪽에서 가운데 정렬은 둘뿐) ── */
   .app-cta__inner { justify-items: center; text-align: center; }
   .app-cta__actions { justify-content: center; }
-  @media (max-width: 599.98px) {
+  @media (max-width: 639.98px) {
     .app-cta__actions { display: grid; width: 100%; grid-template-columns: minmax(0, 1fr); }
     .app-cta__actions > .cherrie-btn { justify-content: center; }
   }

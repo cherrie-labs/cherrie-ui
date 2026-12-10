@@ -31,7 +31,7 @@
 - 정렬처럼 이름이 필요한 묶음은 앞에 `cherrie-filter-bar__label`(「정렬」)을 둔다. 거르기와 정렬 사이를 더 갈라야 하면 `<hr class="cherrie-filter-bar__sep">`(세로 1px)을 둔다.
 - 절 제목과 한 줄에 둘 때는 제목 바로 뒤에 둔다. 제목과 24px 떨어진다.
 - 한 줄 안의 컨트롤은 높이와 글자가 같다. 바가 줄 안의 `cherrie-input`·`cherrie-select`·`cherrie-btn`·`cherrie-segmented`·칩·복합 입력 칸(MultiSelect 등)을 `control-sm`(32px) 높이와 `body-sm`(13px) 글자로 맞추므로 `--sm` 수식어를 빠뜨려도 섞이지 않는다.
-- 손가락 화면(`pointer: coarse`)과 600px 미만 화면에서는 바가 `control-sm`을 44px로 올려 줄 안의 모든 컨트롤이 44px다. 「필터 N」 단추·검색 칸·정렬 칸·분할 선택·아이콘 단추가 한 높이로 선다. 「필터」 시트(`cherrie-filter-bar__sheet`)로 옮겨 간 칩과 입력 칸도 바 밖이지만 같은 44px다.
+- 손가락 화면(`pointer: coarse`)과 640px 미만 화면에서는 바가 `control-sm`을 44px로 올려 줄 안의 모든 컨트롤이 44px다. 「필터 N」 단추·검색 칸·정렬 칸·분할 선택·아이콘 단추가 한 높이로 선다. 「필터」 시트(`cherrie-filter-bar__sheet`)로 옮겨 간 칩과 입력 칸도 바 밖이지만 같은 44px다.
 - 테두리는 모두 `control-border` 하나다(입력 칸·선택 상자·보조 단추·칩·+N).
 
 ## 주의 띠
@@ -108,7 +108,7 @@
 - 고른 칩이 +N 뒤에 있으면 +N이 고른 칩과 같은 모양(`accent-soft` 바탕, `accent` 테두리)이 된다. 줄만 봐도 거르기가 걸려 있다는 것을 안다.
 - 칩 처리는 묶음에 위임한다. 펼친 상자도 묶음 안에 있어 상자 안 칩의 클릭이 묶음까지 올라온다.
 - 칩을 갈아 끼우면 `Cherrie.overflowList.refresh(루트)`를 부른다.
-- 600px 미만의 「필터 N」 시트 안에서는 바가 `OverflowList`를 풀어 칩을 모두 줄바꿈해 펼치고 +N을 숨긴다(CSS `display: contents`).
+- 640px 미만의 「필터 N」 시트 안에서는 바가 `OverflowList`를 풀어 칩을 모두 줄바꿈해 펼치고 +N을 숨긴다(CSS `display: contents`).
 
 ## 좁은 폭
 

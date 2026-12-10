@@ -1,7 +1,7 @@
 /* DataTable — 정렬·검색·선택·쪽 나눔·열 보이기를 얹은 데이터 표.
    <div class="cherrie-datatable" data-cherrie="datatable" [data-mode="server"] [data-size="20"] [data-total="1284"]
         [data-narrow-layout="stack|scroll"] [data-narrow-select]>
-   좁은 폭(600px 미만): 기본(stack)은 행을 2~3줄 목록 모양으로 쌓는다. 열 머리 th[data-narrow] 로 칸 자리를 고른다
+   좁은 폭(640px 미만): 기본(stack)은 행을 2~3줄 목록 모양으로 쌓는다. 열 머리 th[data-narrow] 로 칸 자리를 고른다
    (title · end · meta · hide). scroll 은 이전처럼 표를 가로로 민다. */
 (() => {
   const CHEV_L = '<i class="cherrie-icon" data-icon="caret-left"></i>';

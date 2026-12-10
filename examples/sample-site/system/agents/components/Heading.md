@@ -16,7 +16,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Heading
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 8개(토큰 포함)와 스크립트 2개 · 아이콘 0개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 9.2KB · JS 약 3.3KB다(전체 압축판은 CSS 42.0KB · JS 117.6KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 8개(토큰 포함)와 스크립트 2개 · 아이콘 0개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 9.2KB · JS 약 3.3KB다(전체 압축판은 CSS 42.0KB · JS 117.5KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/badge.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/card.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/heading.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
@@ -157,7 +157,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Heading
 </div>
 ```
 
-- 모양: `cherrie-heading--display-lg`(56px) · `--display`(36px) · `--1`(26px, 599px 이하 24px) · `--2`(20px) · `--3`(16px). 클래스만 쓰면 `--2`다. 글자는 모두 `--cherrie-type-*` 토큰이다.
+- 모양: `cherrie-heading--display-lg`(56px) · `--display`(36px) · `--1`(26px, 640px 미만 24px) · `--2`(20px) · `--3`(16px). 클래스만 쓰면 `--2`다. 글자는 모두 `--cherrie-type-*` 토큰이다.
 - `cherrie-heading--display-lg`는 랜딩 첫 화면의 큰 제목(히어로) 하나에만 쓴다. `display-lg` 토큰(700 56/64, 자간 -0.035em)에 `text-wrap: balance`다.
 - **태그 단계와 모양 단계는 따로 고른다.** 문서 구조는 `h1`~`h6`로, 보이는 크기는 `--1`~`--3`로 정한다. 절 제목이 `h2`여도 화면에서 작게 보여야 하면 `<h2 class="cherrie-heading cherrie-heading--3">`이다. 단계를 건너뛰지 않는다.
 - `cherrie-heading__eyebrow`는 `overline` 스타일의 위 설명이다. `cherrie-heading__desc`는 아래 설명이다.
@@ -170,7 +170,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Heading
 
 ### 랜딩 히어로
 
-display-lg, 600px 미만에서 display 크기
+display-lg, 640px 미만에서 display 크기
 
 ```html
 <div class="cherrie-card">
@@ -269,9 +269,9 @@ display · 1 · 2 · 3
 ### 좁은 폭과 넘침
 
 - 제목 줄(`cherrie-heading-row`)이 든 묶음(`cherrie-heading-group`)은 자기 폭을 잰다. 520px보다 좁으면 단추(`__actions`)가 설명 뒤 줄로 간다. 순서는 제목(+배지) → 설명 → 단추다. 넓은 화면 배치는 그대로다.
-- 600px 미만에서는 `display-lg`가 `display` 크기로 내려간다. 56px로는 390px 한 줄에 네댓 글자만 들어간다. 600px 미만에서 `display`는 31/38, `--1`은 24/32다. 이 값은 글자 토큰의 좁은 폭 값(`tokens.json`의 `narrow`)이다.
-- 600px 미만에서 `--2`는 18/26·600으로 내려간다. `--1`(600px 미만 24)과 6px 이상, `--3`(17)과 1px 벌어지고 굵기는 `--1`(700)과 갈린다. 구역 제목과 그 아래 기능 제목이 같은 단계로 읽히지 않는다.
-- 600px 미만에서 `--3`은 17/24다(카드 제목·절 제목과 같은 크기). 절·서랍 안의 소제목(`--4`, `.cherrie-section .cherrie-heading--3`, `.cherrie-drawer__body .cherrie-heading--3`)은 16/24·600이라 본문(좁은 폭 16px)보다 작지 않다.
+- 640px 미만에서는 `display-lg`가 `display` 크기로 내려간다. 56px로는 390px 한 줄에 네댓 글자만 들어간다. 640px 미만에서 `display`는 31/38, `--1`은 24/32다. 이 값은 글자 토큰의 좁은 폭 값(`tokens.json`의 `narrow`)이다.
+- 640px 미만에서 `--2`는 18/26·600으로 내려간다. `--1`(640px 미만 24)과 6px 이상, `--3`(17)과 1px 벌어지고 굵기는 `--1`(700)과 갈린다. 구역 제목과 그 아래 기능 제목이 같은 단계로 읽히지 않는다.
+- 640px 미만에서 `--3`은 17/24다(카드 제목·절 제목과 같은 크기). 절·서랍 안의 소제목(`--4`, `.cherrie-section .cherrie-heading--3`, `.cherrie-drawer__body .cherrie-heading--3`)은 16/24·600이라 본문(좁은 폭 16px)보다 작지 않다.
 
 ## 접근성
 

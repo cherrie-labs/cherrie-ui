@@ -56,14 +56,14 @@
 .cherrie-table :is(td, th) { box-sizing: border-box; }
 .cherrie-table :is(td, tbody th) { --cherrie-control-h: var(--cherrie-control-h-row); --cherrie-control-icon: var(--cherrie-control-h-row); }
 /* 행 높이: 칸 높이는 row-h(아래 선 1px 포함 33 · 45 · 55. 표 칸의 height 는 선을 포함해 잰다)이고, 내용이 더 높으면 칸이 늘어난다.
-   글자 칸의 위아래 여백은 (row-h − 1 − 칸 줄 높이) ÷ 2 로, 세 밀도에서 pad-row-block(6 · 12 · 16, 손가락 화면·600px 미만 12 · 12 · 16)과 같다.
+   글자 칸의 위아래 여백은 (row-h − 1 − 칸 줄 높이) ÷ 2 로, 세 밀도에서 pad-row-block(6 · 12 · 16, 손가락 화면·640px 미만 12 · 12 · 16)과 같다.
    한 줄 글자는 행 높이에 꼭 맞고, 여러 줄로 감겨도 여백이 그대로 남아 글자가 행 선에 닿지 않는다. 행 높이 변형(--compact 등)이 글자 크기가 다른 밀도에 걸려도 한 줄 행은 row-h 다.
    보조 줄(cherrie-table__sub)이 있는 칸도 같은 여백이라 두 줄 행은 compact 49 · regular 61 · spacious 71 이다 */
 .cherrie-table :is(td, tbody th) { --_pb: max(0px, (var(--cherrie-row-h) - 1px - var(--cherrie-copy-cell-line)) / 2); }
 .cherrie-table td { height: var(--cherrie-row-h); padding: var(--_pb) var(--cherrie-space-16); border-bottom: 1px solid var(--cherrie-border-subtle); background: var(--_cell-bg, var(--cherrie-surface)); vertical-align: middle; word-break: keep-all; overflow-wrap: break-word; }
 .cherrie-table > :last-child > tr:last-child td { border-bottom: 0; }
 /* 조작 요소 칸: 글자 줄보다 높은 요소(행 안 단추·입력 칸·선택 상자·체크 상자·스위치·배지·태그·아바타·펼침 단추와 그 묶음)를 바로 아래 자식으로 둔 칸은
-   위아래 여백을 (row-h − 1 − control-h-row) ÷ 2(2 · 6 · 11, 손가락 화면·600px 미만 0 · 0 · 5)로 줄여, 높이가 control-h-row 이하인 요소가 든 행도 row-h 가 된다.
+   위아래 여백을 (row-h − 1 − control-h-row) ÷ 2(2 · 6 · 11, 손가락 화면·640px 미만 0 · 0 · 5)로 줄여, 높이가 control-h-row 이하인 요소가 든 행도 row-h 가 된다.
    요소가 제목·설명 아래 줄처럼 다른 상자 안에 든 칸은 여러 줄 칸으로 보고 줄이지 않는다.
    보조 줄이 함께 든 칸은 두 줄 행이라 줄이지 않는다(「한 줄」에서는 보조 줄이 숨으므로 줄인다).
    복사 단추가 붙은 이름(CopyButton 의 cherrie-copy-text)도 조작 요소다. 이름 칸 글자(cherrie-table__primary·cherrie-table__nowrap)에 한 겹 싸여 있거나,
@@ -84,8 +84,8 @@
 /* 행 높이 변형: 이 표 하나만 세로 값을 바꾼다. 좌우 시작선·글자는 사이트 밀도를 따른다 */
 .cherrie-table--compact { --cherrie-row-h: 33px; --cherrie-pad-row-block: var(--cherrie-space-6); }
 .cherrie-table--comfortable { --cherrie-row-h: 55px; --cherrie-pad-row-block: var(--cherrie-space-16); }
-/* 손가락 화면·600px 미만: 촘촘한 표도 행 안 조작 요소(44px)가 들어가는 45px 행이다 */
-@media (pointer: coarse), (max-width: 599.98px) {
+/* 손가락 화면·640px 미만: 촘촘한 표도 행 안 조작 요소(44px)가 들어가는 45px 행이다 */
+@media (pointer: coarse), (max-width: 639.98px) {
   .cherrie-table--compact { --cherrie-row-h: 45px; --cherrie-pad-row-block: var(--cherrie-space-12); }
 }
 /* 한 줄(DataTable 「한 줄」 탭이 단다): 보조 줄을 화면에서만 숨겨 모든 행을 한 줄 행 높이로 둔다. 화면 낭독기는 그대로 읽는다.
@@ -185,8 +185,8 @@
 @media (hover: hover) {
   .cherrie-table__expand:hover { background: var(--cherrie-surface-hover); color: var(--cherrie-text); }
 }
-/* 손가락 화면·600px 미만: 보이는 크기(24px)는 그대로 두고 누름 범위만 44×44px 로 넓힌다(아이콘 단추의 ::after 누름 면과 같다) */
-@media (pointer: coarse), (max-width: 599.98px) {
+/* 손가락 화면·640px 미만: 보이는 크기(24px)는 그대로 두고 누름 범위만 44×44px 로 넓힌다(아이콘 단추의 ::after 누름 면과 같다) */
+@media (pointer: coarse), (max-width: 639.98px) {
   .cherrie-table__expand { position: relative; }
   .cherrie-table__expand::after { content: ""; position: absolute; inset: calc((24px - 44px) / 2); }
 }
@@ -333,11 +333,11 @@
   }
 }
 
-/* 휴대폰 끝까지 쓰기: 화면 폭 600px 미만에서 감싸개는 바깥 상자를 버리고 쪽 여백(--cherrie-page-gutter)만큼 밖으로 나가 화면 끝까지 붙는다.
+/* 휴대폰 끝까지 쓰기: 화면 폭 640px 미만에서 감싸개는 바깥 상자를 버리고 쪽 여백(--cherrie-page-gutter)만큼 밖으로 나가 화면 끝까지 붙는다.
    좌우 테두리·모서리를 없애고 위·아래 선만 border-subtle 로 남긴다. 칸·쌓인 행의 바탕은 페이지 바탕(bg)이라 어두운 테마에서도 띠가 생기지 않는다.
    첫 칸·끝 칸(쌓인 행은 행 좌우)의 안쪽 여백이 쪽 여백과 같아져 행 글자가 쪽 제목과 같은 선에서 시작한다.
    카드·대화상자·서랍·시트·팝오버·앱 틀 상세 안, 그리고 data-bleed="off" 안에서는 상자 그대로다 */
-@media (max-width: 599.98px) {
+@media (max-width: 639.98px) {
   .cherrie-table-wrap:not(:is(.cherrie-card, .cherrie-dialog, .cherrie-drawer, .cherrie-bottom-sheet, .cherrie-popover, .cherrie-app-shell__detail, [data-bleed="off"]) *, [data-bleed="off"]) {
     --_cell-bg: var(--cherrie-bg); --_row-px: var(--cherrie-page-gutter);
     margin-inline: calc(-1 * var(--cherrie-page-gutter)); border-inline: 0; border-radius: 0; border-block-color: var(--cherrie-border-subtle);

@@ -25,7 +25,7 @@
   .cherrie-segmented__item:has(input:checked) .app-seg-count { color: var(--cherrie-text-2); }
   /* 고르기 단추는 선택 칸을 숨기는 쌓인 표(600px 미만)에서만 쓴다 */
   .app-pick-toggle { display: none; }
-  @media (max-width: 599.98px) {
+  @media (max-width: 639.98px) {
     .app-pick-toggle { display: inline-flex; }
     /* 쌓인 표에는 행 높이 탭이 뜻이 없다 */
     .app-rows { display: none; }
@@ -79,7 +79,7 @@
   /* 좁은 화면(767px 아래): 주문 일시는 상대 시간만, 서랍의 주문 상품은 목록으로 */
   .app-lines { display: none; }
   .app-line__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cherrie-space-4) var(--cherrie-space-8); font-variant-numeric: tabular-nums; }
-  @media (max-width: 767px) {
+  @media (max-width: 767.98px) {
     .app-wide-line { display: none; }
     .app-lines { display: block; }
     .app-lines-table { display: none; }
@@ -91,8 +91,8 @@
     .cherrie-app-shell__title.app-context { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   }
 
-  /* 좁은 폭(600px 미만)에서 견줌 글을 줄인다: 「지난달 같은 기간보다」 → 「지난달보다」 */
-  @media (max-width: 599.98px) { .app-wide-text { display: none; } }
+  /* 좁은 폭(640px 미만)에서 견줌 글을 줄인다: 「지난달 같은 기간보다」 → 「지난달보다」 */
+  @media (max-width: 639.98px) { .app-wide-text { display: none; } }
 
   /* 오늘 현황의 주 동작: 넓은 화면은 제목 줄 오른쪽. 앱 틀 767px 이하에서는 바닥 ActionBar 대신(아래 탭 막대와 겹친다)
      설명 아래 두 칸 전폭 단추로 둔다. 높이는 44px 다(단추의 control 값을 올려 --_h 가 따라온다) */
@@ -139,7 +139,7 @@
     .app-ready > tbody > tr > td.cherrie-table__num .cherrie-table__sub:not(.app-ago--late) { color: var(--cherrie-text-2); }
     @media (hover: hover) { .app-ready > tbody > tr:hover { background-color: var(--cherrie-surface-hover); } }
   }
-  /* 받는 사람 이름은 표 모양(600px 이상)에서는 「주문」 칸 둘째 줄에 있다. 쌓인 행에서는 480px 미만(휴대폰)일 때만 뺀다 —
+  /* 받는 사람 이름은 표 모양(640px 이상)에서는 「주문」 칸 둘째 줄에 있다. 쌓인 행에서는 480px 미만(휴대폰)일 때만 뺀다 —
      넓은 화면의 span-7 칸(512px 안팎)은 쌓인 행이어도 받는 사람과 주문 일시(「12-04 11:58 · 2일 전」)를 보인다 */
   .app-ready__who { display: none; }
   @container cherrie-table-stack (min-width: 480px) and (max-width: 599.98px) {

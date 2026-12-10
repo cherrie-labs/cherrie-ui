@@ -38,9 +38,9 @@
     .app-cat-row__link[aria-current="page"]::after { content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 2px; background: var(--cherrie-key); }
     .app-cat-row__link:focus-visible { outline: 2px solid var(--cherrie-focus-ring); outline-offset: -2px; }
   }
-  /* 쪽 설명: 600px 미만은 두 줄 안의 짧은 문장만 */
+  /* 쪽 설명: 640px 미만은 두 줄 안의 짧은 문장만 */
   .app-desc-narrow { display: none; }
-  @media (max-width: 599.98px) {
+  @media (max-width: 639.98px) {
     .app-desc-wide { display: none; }
     .app-desc-narrow { display: inline; }
   }
@@ -57,11 +57,11 @@
   .cherrie-filter-bar__sheet .app-shop-filters__stock { display: grid; grid-template-columns: minmax(0, 1fr); }
   .cherrie-filter-bar__sheet .app-price-btn { width: 100%; justify-content: space-between; }
   /* 상품 격자: 열 수는 격자가 정한다(Card README). 1200px 이상 4열, 768px 이상 3열, 그 아래 2열. 열 사이 16px, 줄 사이 32px.
-     600px 미만은 열 사이 12, 줄 사이 24 이고 카드 설명 한 줄을 숨긴다 */
+     640px 미만은 열 사이 12, 줄 사이 24 이고 카드 설명 한 줄을 숨긴다 */
   .app-products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--cherrie-gap-section) var(--cherrie-gap-block); }
   @media (min-width: 768px) { .app-products { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (min-width: 1200px) { .app-products { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-  @media (max-width: 599.98px) {
+  @media (max-width: 639.98px) {
     .app-products { gap: var(--cherrie-gap-block) var(--cherrie-gap-item); }
     .app-products .cherrie-card__body { display: none; }
   }
@@ -88,10 +88,10 @@
   .app-view-near img { transform: scale(1.8); }
   .app-view-top img { object-position: top; transform: scale(1.3); }
   .app-buy { display: grid; gap: var(--cherrie-gap-block); align-content: start; }
-  /* 대표 가격 22/28 600 고정폭 숫자(600px 미만 20/28). 이름(heading-1 700)보다 작고 가벼워 제목과 다투지 않는다 */
+  /* 대표 가격 22/28 600 고정폭 숫자(640px 미만 20/28). 이름(heading-1 700)보다 작고 가벼워 제목과 다투지 않는다 */
   .app-price-lead { margin: 0; gap: var(--cherrie-space-4) var(--cherrie-space-6); }
   .app-price-lead .app-price__now { font: 600 22px/28px var(--cherrie-font-sans); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-  @media (max-width: 599.98px) { .app-price-lead .app-price__now { font-size: 20px; } }
+  @media (max-width: 639.98px) { .app-price-lead .app-price__now { font-size: 20px; } }
   /* 옵션: 세로 한 열 56px 행 목록(「18cm · 32,000원 · 바로 출고」). 품절 행은 바탕 없이 흐린 글자 */
   .app-options { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .app-options > .cherrie-selectable-card { display: flex; align-items: center; min-height: 56px; padding: 0 var(--cherrie-pad-box-inline); border-radius: 0; margin-top: -1px; }
@@ -127,8 +127,8 @@
   .app-sheet-go { width: 100%; }
   .app-total-line { display: flex; justify-content: space-between; align-items: baseline; gap: var(--cherrie-gap-item); padding-top: var(--cherrie-gap-group); border-top: 1px solid var(--cherrie-border-subtle); }
   .cherrie-bottom-sheet__foot .app-total-line { padding-top: 0; border-top: 0; }
-  /* 600px 미만: 경로는 분류(식기)까지만, 첫 사진은 모서리 없이 화면 끝까지, 썸네일 줄은 사진 아래 점 표시 */
-  @media (max-width: 599.98px) {
+  /* 640px 미만: 경로는 분류(식기)까지만, 첫 사진은 모서리 없이 화면 끝까지, 썸네일 줄은 사진 아래 점 표시 */
+  @media (max-width: 639.98px) {
     body[data-page="product"] .cherrie-breadcrumb__item:last-child { display: none; }
     body[data-page="product"] .cherrie-breadcrumb__item:nth-last-child(2) .cherrie-breadcrumb__sep { display: none; }
     #main-photo > .cherrie-aspect { width: calc(100% + 2 * var(--cherrie-page-gutter)); max-width: none; margin-inline: calc(-1 * var(--cherrie-page-gutter)); border-radius: 0; }
@@ -177,7 +177,7 @@
   /* 적용한 쿠폰 줄: 배지 · 설명 · 「쿠폰 빼기」. 「쿠폰 빼기」는 늘 줄 오른쪽 끝(배지와 같은 줄)이다.
      좁은 폭에서는 설명만 아래 줄로 내린다 — 한 묶음(cluster)으로 두면 단추만 다음 줄에 홀로 떨어진다 */
   .app-coupon-on { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--cherrie-space-4) var(--cherrie-gap-item); }
-  @media (max-width: 599.98px) {
+  @media (max-width: 639.98px) {
     .app-coupon-on { grid-template-columns: auto minmax(0, 1fr); }
     .app-coupon-on > .cherrie-btn { grid-column: 2; grid-row: 1; justify-self: end; }
     .app-coupon-on__text { grid-column: 1 / -1; }

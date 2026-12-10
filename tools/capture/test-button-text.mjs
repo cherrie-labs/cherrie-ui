@@ -193,7 +193,7 @@ try {
       if (m.titles.length === 2) {
         m.titles.forEach((t, i) => assert.ok(Math.abs(t - m.panes[i]) < 0.5, `${at}: 두 달 달력 ${i + 1}번째 제목 가운데가 달 칸 가운데와 같다(${t} vs ${m.panes[i]})`));
       } else {
-        assert.ok(width < 600, `${at}: 넓은 화면에서는 두 달 달력의 제목이 둘이다`);
+        assert.ok(width < 640, `${at}: 넓은 화면에서는 두 달 달력의 제목이 둘이다`);
       }
       if (width === 1200) assert.deepEqual(m.tn, [16, 16], `${at}: TopNav 머리 막대에서 글자 단추 옆은 16(간격 4 + margin 12)`);
       assert.ok(Math.abs(m.cb[0] - m.cb[1]) < 0.5, `${at}: CodeBlock 머리줄의 파일 이름 왼쪽 들임과 「복사」 글자 오른쪽 들임이 같다(${m.cb.join(' / ')})`);

@@ -305,7 +305,7 @@ try {
     assert(landed(v) && v.y > 0, `390 #${id}(쪽 안 hashchange) 접힌 절이 펼쳐지지 않았거나 위 막대 아래로 오지 않았다: ${JSON.stringify(v)}`);
   }
   // 목차의 「상태 색」 절 링크: 그 절 제목으로 가고 절이 펼쳐진다
-  // 600px 미만에서 목차는 본문 위의 접힌 목차다. 펼침 단추로 연 뒤 링크를 누른다
+  // 640px 미만에서 목차는 본문 위의 접힌 목차다. 펼침 단추로 연 뒤 링크를 누른다
   const tocGo = async id => {
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.click('#page-toc .cherrie-toc__toggle');

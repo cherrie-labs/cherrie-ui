@@ -102,10 +102,10 @@ try {
   assert.ok(stack.sub > 1, '쌓인 표에서는 「한 줄」이어도 보조 줄이 보인다');
   console.log('PASS: 600px 미만 쌓인 표의 첫 칸·끝 칸 여백과 보조 줄');
 
-  // 600px 미만(쌓지 않는 표): 감기는 칸 여백이 손가락 값 pad-row-block 12 를 지킨다
+  // 640px 미만(쌓지 않는 표): 감기는 칸 여백이 손가락 값 pad-row-block 12 를 지킨다
   await page.setContent(doc(`<div class="cherrie-table-wrap" style="width:300px"><table class="cherrie-table"><tbody><tr><td>이름</td><td id="w">${LONG}</td></tr></tbody></table></div>`));
-  assert.equal(await page.evaluate(() => getComputedStyle(document.getElementById('w')).paddingTop), '12px', '600px 미만에서 감기는 칸 위 여백은 12px');
-  console.log('PASS: 600px 미만 감기는 칸 여백');
+  assert.equal(await page.evaluate(() => getComputedStyle(document.getElementById('w')).paddingTop), '12px', '640px 미만에서 감기는 칸 위 여백은 12px');
+  console.log('PASS: 640px 미만 감기는 칸 여백');
 } finally {
   await browser.close();
 }

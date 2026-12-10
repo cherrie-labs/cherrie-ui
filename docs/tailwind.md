@@ -72,7 +72,7 @@ Tailwind 기본 테마와 같은 이름 13개는 Cherrie 값이 덮는다. 같�
 | font | sans · mono | 시스템 글꼴 → Pretendard · IBM Plex Mono 묶음 |
 | ease | in-out · out | 베지어 → `ease-in-out` · `ease-out` 키워드 |
 
-- 화면 분기점(`sm:`·`md:`·`lg:`·`xl:`)은 덮지 않는다. Tailwind 기본(640·768·1024·1280px)을 따른다. Cherrie CSS 안의 분기점(599.98px 등)과는 값이 다를 수 있다.
+- 화면 분기점(`sm:`·`md:`·`lg:`·`xl:`)은 덮지 않는다. Tailwind 기본(640·768·1024·1280px)을 따른다. Cherrie CSS 안의 분기점(639.98px 등)과 값이 같다.
 - `neutral-*`은 날것 회색이고 Tailwind 팔레트와 이름이 겹쳐 내지 않는다. 의미 토큰(`surface`, `text-3` …)을 쓴다.
 - 접두를 붙이는 안(`rounded-cherrie-md`)은 택하지 않았다. 변수 이름 `--cherrie-*`가 이미 Cherrie 쪽 접두이고, Tailwind 쪽 이름은 「토큰 이름에서 묶음 접두를 뗀 것」이라는 한 규칙으로 읽히는 것이 낫다.
 - 이 파일을 불러오는 것이 덮어쓰기에 동의하는 일이다. 덮어쓰기가 싫으면 이 파일을 불러오지 않고 `var(--cherrie-radius-md)`를 임의 값으로 쓴다(`rounded-[var(--cherrie-radius-md)]`).

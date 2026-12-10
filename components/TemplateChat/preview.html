@@ -16,9 +16,9 @@
   .chat-main > .cherrie-chat { padding: var(--cherrie-page-pad-top) var(--chat-side) var(--cherrie-gap-block); }
   .chat-foot { display: grid; gap: var(--cherrie-gap-tight); padding: 0 var(--chat-side) var(--cherrie-gap-block); }
   .chat-foot > p { text-align: center; }
-  /* 600px 미만: AI 답의 글·근거·발이 얼굴 칸 아래로 내려와 쪽 시작선에서 시작한다. 얼굴은 이름 줄 앞에 남는다.
+  /* 640px 미만: AI 답의 글·근거·발이 얼굴 칸 아래로 내려와 쪽 시작선에서 시작한다. 얼굴은 이름 줄 앞에 남는다.
      좁은 화면에서 글 폭 38px 을 얼굴 칸에 내주지 않으려는 이 화면의 배치다(Chat 부품의 기본 배치는 그대로) */
-  @media (max-width: 599.98px) {
+  @media (max-width: 639.98px) {
     .chat-main .cherrie-chat__msg:not(.cherrie-chat__msg--mine):has(> .cherrie-chat__head) > :is(.cherrie-chat__text, .cherrie-chat__cites, .cherrie-chat__foot) { grid-column: 1 / -1; }
     .chat-main .cherrie-chat__msg:has(> .cherrie-chat__head) > .cherrie-chat__avatar { grid-row: auto; align-self: center; }
   }

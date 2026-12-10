@@ -16,7 +16,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add ButtonG
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 10개(토큰 포함)와 스크립트 4개 · 아이콘 1개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 9.5KB · JS 약 5.9KB다(전체 압축판은 CSS 42.0KB · JS 117.6KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 10개(토큰 포함)와 스크립트 4개 · 아이콘 1개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 9.5KB · JS 약 5.9KB다(전체 압축판은 CSS 42.0KB · JS 117.5KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button-group.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/cluster.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/context-menu.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/menu.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/select.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
@@ -269,7 +269,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add ButtonG
 
 ### 좁은 폭·손가락 화면
 
-- 손가락 화면(`pointer: coarse`)과 600px 미만 폭에서 붙은 단추는 44px 이고 `--sm`도 44px 이다(`button.css`). 분할 단추의 아이콘 쪽(▾)도 묶음 안에서는 글자 단추와 같은 `control-h`를 따라, 붙은 단추의 아래 끝이 한 선에 선다(2026-12-07). 390px 화면에서 묶음이 넘치면 가로 묶음 대신 `cherrie-button-group--vertical`이나 메뉴로 접는다.
+- 손가락 화면(`pointer: coarse`)과 640px 미만 폭에서 붙은 단추는 44px 이고 `--sm`도 44px 이다(`button.css`). 분할 단추의 아이콘 쪽(▾)도 묶음 안에서는 글자 단추와 같은 `control-h`를 따라, 붙은 단추의 아래 끝이 한 선에 선다(2026-12-07). 390px 화면에서 묶음이 넘치면 가로 묶음 대신 `cherrie-button-group--vertical`이나 메뉴로 접는다.
 - 붙은 단추도 낱개 단추처럼 누르는 동안 97%로 줄어들고, `aria-busy="true"`인 단추는 다시 눌리지 않는다(Button 참고).
 - hover 때 단추를 앞으로 올리는 규칙은 마우스가 있는 화면에만 걸린다.
 - 고대비 모드(`forced-colors: active`)에서는 포커스 윤곽을 시스템 강조색(`Highlight`)으로 그린다.

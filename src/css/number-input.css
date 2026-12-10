@@ -48,7 +48,7 @@
 .cherrie-number-input__btn:active { background: var(--cherrie-surface-pressed); }
 .cherrie-number-input__btn:focus-visible { outline: 2px solid var(--cherrie-focus-ring); outline-offset: -2px; }
 .cherrie-number-input__btn:disabled { background: var(--cherrie-surface-sunken); color: var(--cherrie-text-disabled); cursor: not-allowed; }
-/* 손가락 화면·좁은 폭(600px 미만): 작은 변형(--sm)도 44px 다. 작은 단추(cherrie-btn--sm)가 44px 로 커지는 규칙과 같다. 빼기·더하기 단추는 상자 높이를 채운다 */
-@media (pointer: coarse), (max-width: 599.98px) {
+/* 손가락 화면·좁은 폭(640px 미만): 작은 변형(--sm)도 44px 다. 작은 단추(cherrie-btn--sm)가 44px 로 커지는 규칙과 같다. 빼기·더하기 단추는 상자 높이를 채운다 */
+@media (pointer: coarse), (max-width: 639.98px) {
   .cherrie-number-input--sm { --_h: 44px; }
 }

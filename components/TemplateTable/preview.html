@@ -17,7 +17,7 @@
   }
   /* 「고르기」는 선택 칸을 숨기는 쌓인 표(600px 미만)에서만 쓴다. 쌓인 표에는 열 머리와 행 높이가 없어 열 메뉴·행 높이 탭을 숨긴다 */
   .pv-pick { display: none; }
-  @media (max-width: 599.98px) {
+  @media (max-width: 639.98px) {
     .pv-pick { display: inline-flex; }
     .pv-rows, .pv-cols { display: none; }
   }
@@ -286,8 +286,8 @@
   new ResizeObserver(() => { cancelAnimationFrame(fitFrame); fitFrame = requestAnimationFrame(fit); }).observe(wrap);
   fit();
 
-  /* 600px 미만: 검색 자리표시를 칸에 드는 「상품 찾기」로 줄인다 */
-  const narrow = matchMedia("(max-width: 599.98px)");
+  /* 640px 미만: 검색 자리표시를 칸에 드는 「상품 찾기」로 줄인다 */
+  const narrow = matchMedia("(max-width: 639.98px)");
   const search = table.querySelector('input[data-dt="search"]');
   const wideHint = search.placeholder;
   function fitHint() { search.placeholder = narrow.matches ? search.dataset.placeholderNarrow : wideHint; }

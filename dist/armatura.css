@@ -418,10 +418,10 @@
   --cherrie-z-modal: 310;
   --cherrie-z-toast: 400;
   --cherrie-z-tooltip: 500;
-  --cherrie-bp-sm: 480px;
+  --cherrie-bp-sm: 640px;
   --cherrie-bp-md: 768px;
   --cherrie-bp-lg: 1024px;
-  --cherrie-bp-xl: 1440px;
+  --cherrie-bp-xl: 1280px;
   --cherrie-font-sans: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   --cherrie-font-display: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   --cherrie-font-mono: "IBM Plex Mono", "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", ui-monospace, Menlo, monospace;
@@ -516,7 +516,7 @@
   --cherrie-text-on-accent: var(--cherrie-text-on-key);
 }
 
-@media (max-width: 599.98px) {
+@media (max-width: 639.98px) {
   :root {
     --cherrie-type-display-lg-size: 31px;
     --cherrie-type-display-lg-line: 38px;
@@ -825,8 +825,8 @@ html[data-density="spacious"],
   }
 }
 
-/* 손가락 화면과 600px 미만. 역할의 `touch` 값을 쓴다. */
-@media (pointer: coarse), (max-width: 599.98px) {
+/* 손가락 화면과 640px 미만. 역할의 `touch` 값을 쓴다. */
+@media (pointer: coarse), (max-width: 639.98px) {
   :root,
   [data-density="regular"],
   [data-density="spacious"] :is(.cherrie-dialog, .cherrie-drawer, .cherrie-overlay, .cherrie-bottom-sheet, .cherrie-popover, .cherrie-menu, .cherrie-listbox, .cherrie-command-palette, .cherrie-toast, .cherrie-hover-card, .cherrie-tooltip, .cherrie-context-menu, .cherrie-mobile-menu, .cherrie-overflow__panel):not([data-density]):not([data-density="spacious"] [data-density]:not([data-density="spacious"]) *) {
@@ -850,7 +850,7 @@ html[data-density="spacious"],
 }
 
 /* 글자 토큰의 좁은 폭. 글자 역할의 `narrow` 스타일로 바꿔 낀다. */
-@media (max-width: 599.98px) {
+@media (max-width: 639.98px) {
   :root,
   [data-density="regular"],
   [data-density="spacious"] :is(.cherrie-dialog, .cherrie-drawer, .cherrie-overlay, .cherrie-bottom-sheet, .cherrie-popover, .cherrie-menu, .cherrie-listbox, .cherrie-command-palette, .cherrie-toast, .cherrie-hover-card, .cherrie-tooltip, .cherrie-context-menu, .cherrie-mobile-menu, .cherrie-overflow__panel):not([data-density]):not([data-density="spacious"] [data-density]:not([data-density="spacious"]) *) {
@@ -1153,11 +1153,11 @@ html:has(dialog:modal:is(.cherrie-overlay, .cherrie-bottom-sheet, .cherrie-comma
 }
 .cherrie-alert > svg { width: var(--cherrie-icon-md); height: var(--cherrie-icon-md); color: var(--_mark); margin-top: 2px; }
 .cherrie-alert__body { display: grid; gap: var(--cherrie-space-4); min-width: 0; }
-/* 제목은 절 제목과 같은 section-title 이다(15/24 600, 599px 이하 17/24) */
+/* 제목은 절 제목과 같은 section-title 이다(15/24 600, 640px 미만 17/24) */
 .cherrie-alert__title { font: var(--cherrie-type-section-title); color: var(--_ink); }
 .cherrie-alert__text { font: var(--cherrie-type-body); color: var(--cherrie-text); }
 /* 본문 안 목록(오류 요약 등): 넓은 폭에서는 점이 제목 글자 시작선에 오고 글은 그 뒤에 온다.
-   600px 미만에서는 본문 글과 같은 상자 안쪽 여백 선(16)에 점이 온다(아래 휴대폰 폭 규칙) */
+   640px 미만에서는 본문 글과 같은 상자 안쪽 여백 선(16)에 점이 온다(아래 휴대폰 폭 규칙) */
 .cherrie-alert__body :is(ul, ol) { margin: 0; padding-inline-start: 1.1em; }
 /* 글자 단추(cherrie-btn--text)는 좌우 여백이 없어 첫 자리에 두면 글자가 본문 시작선에 선다 */
 .cherrie-alert__actions { display: flex; flex-wrap: wrap; gap: var(--cherrie-space-8); margin-top: var(--cherrie-space-4); }
@@ -1168,13 +1168,13 @@ html:has(dialog:modal:is(.cherrie-overlay, .cherrie-bottom-sheet, .cherrie-comma
    상태 수식어와 함께 쓴다. 왼쪽 색 막대는 쓰지 않는다 */
 .cherrie-alert.cherrie-alert--outline { background: var(--cherrie-surface); border: 1px solid var(--cherrie-border); }
 .cherrie-alert--outline .cherrie-alert__title { color: var(--cherrie-text); }
-/* 휴대폰 폭(599.98px 미만): 화면 여백 16 · 상자 여백 16 · 아이콘 칸 32 가 겹쳐 본문이 64px 에서 시작하던 것을 푼다.
+/* 휴대폰 폭(640px 미만): 화면 여백 16 · 상자 여백 16 · 아이콘 칸 32 가 겹쳐 본문이 64px 에서 시작하던 것을 푼다.
    - 모든 알림(옅은 바탕·테두리 변형): 아이콘은 제목 옆에 두고, 본문 글·목록·단추는 아이콘 칸 아래까지 넓혀 상자 안쪽 여백(16)에서 시작한다.
      첫 글자 단추(cherrie-btn--text)는 좌우 여백이 없어 본문과 같은 선에 선다.
    - 옅은 바탕 알림은 상자(모서리·바탕) 그대로다. 상자 자체가 알림이라는 뜻이다.
    - 테두리 변형만 카드·대화상자·서랍·시트 밖이면 테두리와 모서리를 빼고 옅은 상태색 띠로 화면 끝까지 붙는다. 안쪽 여백은 쪽 여백(--cherrie-page-gutter)과 같다.
      그래서 본문 글자가 쪽 제목과 같은 선에서 시작하고, 띠 색이 알림이라는 뜻을 남긴다. 알림 자신이나 조상에 data-bleed="off" 를 달면 상자 그대로다 */
-@media (max-width: 599.98px) {
+@media (max-width: 639.98px) {
   .cherrie-alert { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: var(--cherrie-space-8); }
   /* 닫기 단추 같은 3열 칸이 없으면 열을 둘로 둔다. 빈 3열에도 열 간격 8 이 남아 제목이 본문보다 8px 좁아지던 것을 막는다 */
   .cherrie-alert:not(:has(> :not(svg, .cherrie-icon, .cherrie-alert__body))) { grid-template-columns: auto minmax(0, 1fr); }
@@ -1325,11 +1325,11 @@ html:has(dialog:modal:is(.cherrie-overlay, .cherrie-bottom-sheet, .cherrie-comma
 
 /* 상단 막대의 조작 요소는 모두 control-sm(32px)로 맞춘다 — 검색 칸(cherrie-input--sm)과 단추 높이가 갈리지 않게.
    막대에서 열리는 떠 있는 층(팝오버·메뉴·대화상자) 안의 단추는 막대가 아니라 그 층의 단추라 빼고 제 높이를 둔다.
-   빼지 않으면 600px 미만에서 「모두 읽음」 같은 팝오버 바닥 단추가 44px 가 아니라 32px 가 된다. :where 로 감싸 특이도를 올리지 않는다 */
+   빼지 않으면 640px 미만에서 「모두 읽음」 같은 팝오버 바닥 단추가 44px 가 아니라 32px 가 된다. :where 로 감싸 특이도를 올리지 않는다 */
 .cherrie-app-shell__top .cherrie-btn:where(:not(:is(.cherrie-popover, .cherrie-menu, .cherrie-overlay, .cherrie-hover-card, [popover], dialog) *)) { --_h: var(--cherrie-control-sm); }
 /* 손가락 화면과 좁은 폭에서는 상단 막대의 아이콘 단추(검색 아이콘 등)를 메뉴 단추와 같은 control-md(손가락 화면 44px)로 되돌린다.
    위 규칙이 단추 높이를 control-sm 으로 덮어 아이콘 단추가 36px 로 줄지 않게 한다 */
-@media (pointer: coarse), (max-width: 599.98px) {
+@media (pointer: coarse), (max-width: 639.98px) {
   .cherrie-app-shell__top .cherrie-btn:is(.cherrie-btn--icon, .cherrie-btn--ghost) { --_h: var(--cherrie-control-md); width: var(--cherrie-control-md); height: var(--cherrie-control-md); }
   /* 글자가 든 단추(「검색」 등)는 다른 글자 단추처럼 control-h(44px)다. 32px 그대로면 손가락으로 누를 자리가 모자란다 */
   .cherrie-app-shell__top .cherrie-btn:where(:not(:is(.cherrie-popover, .cherrie-menu, .cherrie-overlay, .cherrie-hover-card, [popover], dialog) *)):not(.cherrie-btn--icon, .cherrie-btn--ghost, .cherrie-btn--text) { --_h: var(--cherrie-control-h); }
@@ -1609,7 +1609,7 @@ a.cherrie-avatar { text-decoration: none; }
 .cherrie-button-group { display: inline-flex; align-items: stretch; vertical-align: middle; }
 .cherrie-button-group > .cherrie-menu-anchor { display: inline-flex; }
 /* 붙은 묶음 안의 아이콘 단추(분할 단추의 ▾)는 글자 단추와 같은 높이(control-h)다. 넓은 화면에서는 control-icon 과 같은 값이고,
-   손가락 화면·600px 미만에서 글자 단추만 44px 로 커져 붙은 단추 아래 끝이 계단(44/40)이 되던 것을 막는다. 크기 변형(--sm 등)은 그대로 이긴다 */
+   손가락 화면·640px 미만에서 글자 단추만 44px 로 커져 붙은 단추 아래 끝이 계단(44/40)이 되던 것을 막는다. 크기 변형(--sm 등)은 그대로 이긴다 */
 .cherrie-button-group .cherrie-btn--icon:not(.cherrie-btn--xs, .cherrie-btn--sm, .cherrie-btn--lg) { --_h: var(--cherrie-control-h); }
 .cherrie-button-group > .cherrie-btn, .cherrie-button-group > .cherrie-menu-anchor > .cherrie-btn { border-radius: 0; }
 .cherrie-button-group > * + * { margin-inline-start: -1px; }
@@ -1640,7 +1640,7 @@ a.cherrie-avatar { text-decoration: none; }
 }
 
 /* ── button.css ── */
-/* Button — 크기 변형이 없으면 높이는 밀도 역할 control-h(compact 32 · regular·spacious 40, 손가락 화면·600px 미만 44)다.
+/* Button — 크기 변형이 없으면 높이는 밀도 역할 control-h(compact 32 · regular·spacious 40, 손가락 화면·640px 미만 44)다.
    아이콘 단추와 아이콘 도구 단추(--ghost)는 control-icon 이다. --xs·--sm·--lg 는 밀도와 무관한 28·32·48 이다 */
 .cherrie-btn {
   --_h: var(--cherrie-control-h);
@@ -1725,16 +1725,16 @@ a.cherrie-btn { text-decoration: none; }
 /* 불러오는 중인 단추는 다시 눌리지 않는다. 포인터는 여기서 막고, 키보드·스크립트 클릭은 코어(00-core.js)가 막는다 */
 .cherrie-btn[aria-busy="true"] { cursor: progress; pointer-events: none; }
 
-/* 손가락 화면(pointer: coarse)과 좁은 폭(600px 미만): 기본 단추와 작은 단추(--sm)가 모두 높이 44px 이다.
+/* 손가락 화면(pointer: coarse)과 좁은 폭(640px 미만): 기본 단추와 작은 단추(--sm)가 모두 높이 44px 이다.
    한 화면의 글자가 든 단추가 40·44 두 높이로 갈리지 않게 한다. 기본 단추는 tokens.css 의 control-h 가 이미 44px 이고,
    작은 단추는 여기서 control-sm 을 44px 로 바꿔 --_h 가 따라온다.
    아이콘 단추는 보이는 크기를 두고 아래 ::after 로 누름 범위만 넓힌다 */
-@media (pointer: coarse), (max-width: 599.98px) {
+@media (pointer: coarse), (max-width: 639.98px) {
   .cherrie-btn--sm { --cherrie-control-sm: 44px; }
 }
 /* 아이콘 단추·아이콘 도구 단추·xs 단추는 보이는 크기를 그대로 두고 누름 범위만 44×44px 로 넓힌다. 글자 단추는 높이만 44px 로 넓힌다.
    :where 로 감싸 position 을 약하게 건다 — 칸 끝에 절대 위치로 붙은 단추(DateInput 달력 단추 등)를 밀어내지 않는다 */
-@media (pointer: coarse), (max-width: 599.98px) {
+@media (pointer: coarse), (max-width: 639.98px) {
   :where(.cherrie-btn--icon, .cherrie-btn--ghost, .cherrie-btn--text, .cherrie-btn--xs) { position: relative; }
   /* 절대 위치의 기준은 테두리 안쪽이다. 1px 테두리가 있는 단추는 1px 더 빼야 테두리 바깥 기준 44px 다(32 - 2 + 7 × 2 = 44) */
   .cherrie-btn:is(.cherrie-btn--icon, .cherrie-btn--xs)::after { content: ""; position: absolute; inset: calc(min(0px, (var(--_h) - 44px) / 2) - 1px); }
@@ -1886,16 +1886,16 @@ td[data-preview][data-range="end"] > .cherrie-calendar__day { background: var(--
 @keyframes cherrie-calendar-out-prev { to { opacity: 0; translate: var(--cherrie-distance-base) 0; filter: blur(var(--cherrie-blur-medium)); } }
 .cherrie-calendar__nav:disabled { background: transparent; color: var(--cherrie-text-disabled); }
 td[data-range="middle"] > .cherrie-calendar__day[aria-current="date"] { border-radius: var(--cherrie-radius-md); }
-/* 손가락 화면(pointer: coarse)과 좁은 폭(600px 미만): 날 칸 높이를 44px 로 올려 누를 자리 44px 를 지킨다(밀도와 상관없이).
+/* 손가락 화면(pointer: coarse)과 좁은 폭(640px 미만): 날 칸 높이를 44px 로 올려 누를 자리 44px 를 지킨다(밀도와 상관없이).
    팝오버 안 달력도 7 × 44 = 308px 이라 390px 화면에 들어간다 */
-@media (pointer: coarse), (max-width: 599.98px) {
+@media (pointer: coarse), (max-width: 639.98px) {
   .cherrie-calendar { --_cell: max(var(--cherrie-control-md), 44px); }
 }
-/* 두 달 달력의 좁은 폭(600px 미만): 두 달을 세로로 쌓는다. 나란히 두면 390px 에서 날 칸이 20px 안팎으로 줄어 「10」이 「1/0」으로 꺾인다.
+/* 두 달 달력의 좁은 폭(640px 미만): 두 달을 세로로 쌓는다. 나란히 두면 390px 에서 날 칸이 20px 안팎으로 줄어 「10」이 「1/0」으로 꺾인다.
    머리·몸·판 묶음을 풀어(display: contents) 제목과 달 판이 달력 격자의 행이 되게 하고, 제목 → 그 달 → 다음 제목 → 다음 달 순으로 놓는다.
    이전·다음 단추는 첫 제목 줄 양끝에 남는다. 둘째 달 제목 위는 gap-block(space-16)을 더 띄워 두 달이 나뉘어 보이게 한다.
    한 달 판의 최대 폭(--_max)은 한 달 값으로 돌아간다. 쌓인 동안에는 달 넘김의 나가는 판(ghost)을 그리지 않는다 */
-@media (max-width: 599.98px) {
+@media (max-width: 639.98px) {
   .cherrie-calendar[data-months="2"] { --_max: calc(var(--_day) * 7 + var(--cherrie-space-4) * 2); position: relative; row-gap: var(--cherrie-space-8); }
   .cherrie-calendar[data-months="2"] :is(.cherrie-calendar__head, .cherrie-calendar__body, .cherrie-calendar__panes) { display: contents; }
   .cherrie-calendar[data-months="2"] .cherrie-calendar__title { justify-self: center; grid-column: auto; height: var(--cherrie-control-md); }
@@ -1965,7 +1965,7 @@ button.cherrie-card { inline-size: 100%; font: inherit; text-align: start; }
 .cherrie-card .cherrie-chart { --_surface: var(--cherrie-surface); }
 .cherrie-card--sunken .cherrie-chart { --_surface: var(--cherrie-surface-sunken); }
 .cherrie-card--product .cherrie-chart { --_surface: var(--cherrie-bg); }
-/* 통계 칸(cherrie-stat)도 자기 바탕을 칠한 면이다. 600px 미만 이어 붙인 통계 띠에서는 칸 바탕(--_cell-bg)이 bg 다 */
+/* 통계 칸(cherrie-stat)도 자기 바탕을 칠한 면이다. 640px 미만 이어 붙인 통계 띠에서는 칸 바탕(--_cell-bg)이 bg 다 */
 .cherrie-stat .cherrie-chart { --_surface: var(--_cell-bg, var(--cherrie-surface)); }
 
 /* 계열 색 — 색은 개체를 따른다(필터로 계열이 줄어도 번호가 안 바뀐다) */
@@ -2127,7 +2127,7 @@ button.cherrie-card { inline-size: 100%; font: inherit; text-align: start; }
 @media (hover: hover) { .cherrie-chat__cite:hover { border-color: var(--cherrie-border-hover); color: var(--cherrie-text); } }
 /* 손가락 화면: 보이는 높이는 24 그대로 두고 누를 영역을 단추 사이 간격(4)의 절반씩 넓혀 28 로 맞춘다.
    근거가 두 줄로 접혀도 위아래 단추의 누를 영역이 겹치지 않는다(겹치면 뒤 줄 단추가 앞 줄 단추 아래쪽을 가로챈다) */
-@media (pointer: coarse), (max-width: 599.98px) {
+@media (pointer: coarse), (max-width: 639.98px) {
   .cherrie-chat__cite { position: relative; }
   .cherrie-chat__cite::after { content: ""; position: absolute; inset: calc(var(--cherrie-space-4) / -2 - 1px); }
 }
@@ -2172,7 +2172,7 @@ button.cherrie-card { inline-size: 100%; font: inherit; text-align: start; }
 .cherrie-composer__tools .cherrie-btn--sm { --cherrie-control-sm: 32px; }
 /* 좁은 폭·손가락 화면에서는 도구 단추의 누름 범위가 양옆으로 6px 씩 넓어진다(32 → 44). 간격 2px 이면 이웃 누름 범위가 10px 겹쳐
    첫 단추의 보이는 오른쪽 끝을 눌러도 둘째 단추가 잡힌다. 간격을 20px 로 벌려 누름 범위 사이를 8px 띄운다(20 − 6 × 2) */
-@media (pointer: coarse), (max-width: 599.98px) { .cherrie-composer__tools { gap: var(--cherrie-space-20); } }
+@media (pointer: coarse), (max-width: 639.98px) { .cherrie-composer__tools { gap: var(--cherrie-space-20); } }
 .cherrie-composer__hint { min-width: 0; font: 400 var(--cherrie-type-caption-size)/var(--cherrie-type-caption-line) var(--cherrie-font-sans); color: var(--cherrie-text-3); text-align: end; text-wrap: balance; }
 /* 키 안내(「Enter 보내기 · Shift+Enter 줄바꿈」)는 입력 칸이 좁으면(420px 미만) 숨긴다. 좁은 칸에서는 「줄바꿈」 한 어절만 다음 줄로 떨어지고,
    손가락 화면에는 Shift 키가 없다. 「답을 받는 중에는 쓸 수 없습니다」 같은 상태 안내는 --keys 를 달지 않아 늘 보인다 */
@@ -2265,10 +2265,10 @@ button.cherrie-card { inline-size: 100%; font: inherit; text-align: start; }
 .cherrie-check__desc { font: var(--cherrie-type-body-sm); color: var(--cherrie-text-3); }
 .cherrie-choice-group { border: 0; margin: 0; padding: 0; display: grid; gap: var(--cherrie-space-8); min-width: 0; }
 .cherrie-choice-group > legend { padding: 0; margin-bottom: var(--cherrie-space-8); font: var(--cherrie-type-label); color: var(--cherrie-text); }
-/* 손가락 화면(pointer: coarse)과 좁은 폭(600px 미만): 묶음(cherrie-choice-group) 안 선택지 한 줄의 누름 높이를 44px 로 둔다.
+/* 손가락 화면(pointer: coarse)과 좁은 폭(640px 미만): 묶음(cherrie-choice-group) 안 선택지 한 줄의 누름 높이를 44px 로 둔다.
    한 줄 글자(24px) 위아래에 space-10 을 두고, 행끼리는 붙인다(gap 0). 글자 줄 사이는 44px 이 되고, 설명이 붙은 항목은 그만큼 늘어난다.
    데스크톱의 32px 간격 그대로면 손가락으로 옆 항목을 잘못 누르기 쉽다 */
-@media (pointer: coarse), (max-width: 599.98px) {
+@media (pointer: coarse), (max-width: 639.98px) {
   .cherrie-choice-group { row-gap: 0; }
   .cherrie-choice-group > :is(.cherrie-check, .cherrie-radio) { padding-block: var(--cherrie-space-10); }
   .cherrie-choice-group > legend { margin-bottom: 0; }
@@ -2584,12 +2584,12 @@ a .cherrie-code { text-decoration: inherit; }
 .cherrie-datatable__tools .cherrie-tabs--segmented .cherrie-tabs__list { vertical-align: middle; }
 
 /* 도구 줄 한 높이·한 글자: 입력·선택 상자·단추·분할 선택을 control-sm 높이와 body-sm 글자로 맞춘다.
-   손가락 화면(pointer: coarse)과 좁은 폭(600px 미만)에서는 도구 줄·일괄 동작 줄의 control-sm 을 44px 로 올린다 */
+   손가락 화면(pointer: coarse)과 좁은 폭(640px 미만)에서는 도구 줄·일괄 동작 줄의 control-sm 을 44px 로 올린다 */
 .cherrie-datatable__toolbar :is(.cherrie-input, .cherrie-select) { height: var(--cherrie-control-sm); font-size: var(--cherrie-type-body-sm-size); }
 .cherrie-datatable__toolbar .cherrie-btn { --_h: var(--cherrie-control-sm); }
 .cherrie-datatable__toolbar .cherrie-segmented { --_size: var(--cherrie-control-sm); }
 .cherrie-datatable__toolbar .cherrie-tabs--segmented .cherrie-tabs__tab { height: calc(var(--cherrie-control-sm) - var(--cherrie-space-4)); }
-@media (pointer: coarse), (max-width: 599.98px) {
+@media (pointer: coarse), (max-width: 639.98px) {
   .cherrie-datatable__toolbar, .cherrie-datatable__bulk, .cherrie-datatable__foot { --cherrie-control-sm: 44px; }
 }
 /* 좁은 폭(표 600px 미만): 검색 칸이 줄 전체를 쓰고, 도구(__tools)는 다음 줄 오른쪽에 붙는다 */
@@ -2643,8 +2643,8 @@ a .cherrie-code { text-decoration: inherit; }
   .cherrie-datatable .cherrie-pagination__list { display: none; }
   .cherrie-datatable .cherrie-pagination__position { display: inline-block; }
 }
-/* 600px 미만: 건수 글자(「1–20 / 140건」)를 빼고 「이전 · 1 / 7 · 다음」만 가운데 둔다. 건수는 위치 글자가 이미 알린다 */
-@media (max-width: 599.98px) {
+/* 640px 미만: 건수 글자(「1–20 / 140건」)를 빼고 「이전 · 1 / 7 · 다음」만 가운데 둔다. 건수는 위치 글자가 이미 알린다 */
+@media (max-width: 639.98px) {
   .cherrie-datatable__foot { justify-content: center; }
   .cherrie-datatable__range { display: none; }
   /* 쪽이 하나뿐이라 쪽 넘김이 숨으면 위치 글자도 없으니 건수 글자를 남긴다 */
@@ -2857,12 +2857,12 @@ a .cherrie-code { text-decoration: inherit; }
 .cherrie-dialog > form { display: contents; }
 .cherrie-dialog--lg { width: min(720px, 100%); }
 /* 거의 화면 전체(full): 막의 안쪽 여백(상하좌우 같은 space-24)만 남기고 화면을 채운다. 몸(__body)이 남는 높이를 다 받고, 넘치면 몸만 스크롤한다.
-   미리보기 iframe·큰 그림처럼 화면을 넓게 써야 하는 내용에 쓴다. 600px 미만에서는 여백·모서리 없이 화면 전체다 */
+   미리보기 iframe·큰 그림처럼 화면을 넓게 써야 하는 내용에 쓴다. 640px 미만에서는 여백·모서리 없이 화면 전체다 */
 .cherrie-overlay:has(> .cherrie-dialog--full) { padding: var(--cherrie-space-24); }
 .cherrie-dialog--full { container: cherrie-dialog / inline-size; width: 100%; height: 100%; max-height: none; grid-template-rows: auto minmax(0, 1fr); overflow: hidden; }
 .cherrie-dialog--full:has(> .cherrie-dialog__foot, > form > .cherrie-dialog__foot) { grid-template-rows: auto minmax(0, 1fr) auto; }
 .cherrie-dialog--full .cherrie-dialog__body { min-height: 0; overflow: auto; }
-@media (max-width: 599.98px) {
+@media (max-width: 639.98px) {
   .cherrie-overlay:has(> .cherrie-dialog--full) { padding: 0; }
   .cherrie-dialog--full { padding: var(--cherrie-space-16); border-radius: 0; }
 }
@@ -2898,8 +2898,8 @@ a .cherrie-code { text-decoration: inherit; }
   }
   .cherrie-dialog__foot .cherrie-btn { flex: 1; }
 }
-/* 손가락 화면과 좁은 폭(600px 미만): 닫기 단추는 보이는 크기(control-sm)를 두고 ::after 로 누름 범위만 44×44px 로 넓힌다(Button 의 아이콘 단추와 같은 방법) */
-@media (pointer: coarse), (max-width: 599.98px) {
+/* 손가락 화면과 좁은 폭(640px 미만): 닫기 단추는 보이는 크기(control-sm)를 두고 ::after 로 누름 범위만 44×44px 로 넓힌다(Button 의 아이콘 단추와 같은 방법) */
+@media (pointer: coarse), (max-width: 639.98px) {
   .cherrie-dialog__close { position: relative; }
   .cherrie-dialog__close::after { content: ""; position: absolute; inset: min(0px, (var(--cherrie-control-sm) - 44px) / 2); }
 }
@@ -3026,8 +3026,8 @@ a .cherrie-code { text-decoration: inherit; }
   .cherrie-drawer__foot { padding-bottom: calc(var(--cherrie-space-16) + env(safe-area-inset-bottom, 0px)); }
   .cherrie-drawer__foot .cherrie-btn { flex: 1; }
 }
-/* 손가락 화면과 좁은 폭(600px 미만): 닫기 단추는 보이는 크기(control-sm)를 두고 ::after 로 누름 범위만 44×44px 로 넓힌다(Button 의 아이콘 단추와 같은 방법) */
-@media (pointer: coarse), (max-width: 599.98px) {
+/* 손가락 화면과 좁은 폭(640px 미만): 닫기 단추는 보이는 크기(control-sm)를 두고 ::after 로 누름 범위만 44×44px 로 넓힌다(Button 의 아이콘 단추와 같은 방법) */
+@media (pointer: coarse), (max-width: 639.98px) {
   .cherrie-drawer__close { position: relative; }
   .cherrie-drawer__close::after { content: ""; position: absolute; inset: min(0px, (var(--cherrie-control-sm) - 44px) / 2); }
 }
@@ -3134,8 +3134,8 @@ textarea.cherrie-input { height: auto; min-height: 96px; padding: var(--cherrie-
 .cherrie-input:disabled, .cherrie-select:disabled { background: var(--cherrie-control-disabled); color: var(--cherrie-text-disabled); border-color: var(--cherrie-border); cursor: not-allowed; }
 .cherrie-input[readonly] { background: var(--cherrie-control-disabled); border-color: var(--cherrie-border); }
 .cherrie-input--sm, .cherrie-select--sm { height: var(--cherrie-control-sm); font-size: var(--cherrie-type-body-sm-size); }
-/* 손가락 화면·좁은 폭(600px 미만): 작은 입력 칸·선택 상자도 높이 44px 다. 옆의 44px 단추와 한 높이로 선다 */
-@media (pointer: coarse), (max-width: 599.98px) {
+/* 손가락 화면·좁은 폭(640px 미만): 작은 입력 칸·선택 상자도 높이 44px 다. 옆의 44px 단추와 한 높이로 선다 */
+@media (pointer: coarse), (max-width: 639.98px) {
   .cherrie-input--sm, .cherrie-select--sm { --cherrie-control-sm: 44px; }
 }
 .cherrie-input--lg, .cherrie-select--lg { height: var(--cherrie-control-lg); }
@@ -3178,7 +3178,7 @@ textarea.cherrie-input { height: auto; min-height: 96px; padding: var(--cherrie-
 .cherrie-section__title + .cherrie-filter-bar { margin-left: var(--cherrie-space-12); }
 
 /* 한 줄 한 높이·한 글자: 줄 안의 입력·선택 상자·단추·분할 선택·칩·복합 입력 칸을 control-sm 높이와 body-sm 글자로 맞춘다.
-   손가락 화면(pointer: coarse)과 좁은 폭(600px 미만)에서는 줄의 control-sm 을 44px 로 올려 모두 따라 커진다 */
+   손가락 화면(pointer: coarse)과 좁은 폭(640px 미만)에서는 줄의 control-sm 을 44px 로 올려 모두 따라 커진다 */
 .cherrie-filter-bar :is(.cherrie-input, .cherrie-select) { height: var(--cherrie-control-sm); font-size: var(--cherrie-type-body-sm-size); }
 .cherrie-filter-bar .cherrie-btn { --_h: var(--cherrie-control-sm); font-size: var(--cherrie-type-body-sm-size); }
 .cherrie-filter-bar .cherrie-segmented { --_size: var(--cherrie-control-sm); }
@@ -3190,7 +3190,7 @@ textarea.cherrie-input { height: auto; min-height: 96px; padding: var(--cherrie-
 .cherrie-filter-bar :is(.cherrie-combobox__input, .cherrie-multi-select__input, .cherrie-tag-input__input) { font-size: var(--cherrie-type-body-sm-size); }
 .cherrie-filter-bar .cherrie-multi-select:not(:focus-within) .cherrie-multi-select__control { height: var(--cherrie-control-sm); }
 /* 좁은 폭에서 「필터」 시트(.cherrie-filter-bar__sheet)로 옮겨진 칩·입력 칸은 바 밖이라 바의 값을 받지 못한다. 시트 루트에도 같은 값을 준다 */
-@media (pointer: coarse), (max-width: 599.98px) {
+@media (pointer: coarse), (max-width: 639.98px) {
   .cherrie-filter-bar, .cherrie-filter-bar__sheet { --cherrie-control-sm: 44px; }
 }
 
@@ -3207,7 +3207,7 @@ textarea.cherrie-input { height: auto; min-height: 96px; padding: var(--cherrie-
 .cherrie-filter-bar__sheet-toggle { display: none; }
 
 /* 좁은 폭에서는 묶음 사이도 8로 줄인다(바 자신의 간격은 컨테이너 쿼리로 못 바꿔 화면 폭으로 고른다) */
-@media (max-width: 599.98px) {
+@media (max-width: 639.98px) {
   .cherrie-filter-bar { column-gap: var(--cherrie-space-8); }
 }
 /* 좁은 폭(바 600px 미만): 첫 줄에 [검색 칸][필터 N][동작]만 남긴다. 접지 않은 묶음은 그다음 줄부터 이어진다 */
@@ -3494,7 +3494,7 @@ html:has(body > .cherrie-frame[data-scroll="page"] > [data-region="head"]) { scr
   .cherrie-grid--align-heads > .cherrie-section > * + * { align-self: start; }
 }
 /* 휴대폰(768px 미만)에서는 고정 열이 모두 한 열이 되고, 칸 걸치기는 풀린다 */
-@media (max-width: 767px) {
+@media (max-width: 767.98px) {
   .cherrie-grid--2, .cherrie-grid--3, .cherrie-grid--4, .cherrie-grid--6, .cherrie-grid--12 { --_cols: 1; }
   .cherrie-grid > [class*="cherrie-grid__span-"], .cherrie-grid > .cherrie-grid__full { grid-column: auto; }
 }
@@ -3513,11 +3513,11 @@ html:has(body > .cherrie-frame[data-scroll="page"] > [data-region="head"]) { scr
 .cherrie-heading--3 { font: var(--cherrie-type-heading-3); letter-spacing: var(--cherrie-type-heading-3-tracking); }
 /* 4단: 절·서랍 안의 소제목. 절 제목(regular 17px)과 서랍 제목(16px)보다 커지지 않도록 3단을 한 단계 내려 쓴다 */
 .cherrie-heading--4, .cherrie-section .cherrie-heading--3, .cherrie-drawer__body .cherrie-heading--3 { font: 600 var(--cherrie-type-label-size)/var(--cherrie-type-label-line) var(--cherrie-font-sans); letter-spacing: 0; }
-/* 휴대폰 폭(599.98px 이하):
+/* 휴대폰 폭(640px 미만):
    - display-lg·display·1단·2단·3단의 좁은 폭 값은 토큰(tokens.json 의 narrow)이 준다. display-lg·display 31/38, 1단 24/32, 2단 18/26 600 -0.01em, 3단 17/24.
      display-lg(56px)는 한 줄에 네댓 글자만 들어가므로 토큰이 display 와 같은 크기로 내린다. 자간만 display 값으로 맞춘다.
    - 절·서랍 안 4단 소제목은 16/24 600 이다. 본문(좁은 폭 16px)보다 작지 않게 한다 */
-@media (max-width: 599.98px) {
+@media (max-width: 639.98px) {
   .cherrie-heading--display-lg { letter-spacing: var(--cherrie-type-display-tracking); }
   .cherrie-heading--4, .cherrie-section .cherrie-heading--3, .cherrie-drawer__body .cherrie-heading--3 { font: 600 16px/24px var(--cherrie-font-sans); }
 }
@@ -3785,11 +3785,11 @@ a.cherrie-list__row:active, button.cherrie-list__row:active, .cherrie-list__row[
   .cherrie-list .cherrie-list__row:has(> .cherrie-list__actions) > .cherrie-list__meta { align-self: center; }
 }
 
-/* 휴대폰 끝까지 쓰기: 화면 폭 600px 미만에서 카드 목록은 바깥 상자를 버리고 쪽 여백(--cherrie-page-gutter)만큼 밖으로 나가 화면 끝까지 붙는다.
+/* 휴대폰 끝까지 쓰기: 화면 폭 640px 미만에서 카드 목록은 바깥 상자를 버리고 쪽 여백(--cherrie-page-gutter)만큼 밖으로 나가 화면 끝까지 붙는다.
    좌우 테두리·모서리·안쪽 여백을 없애고 위·아래 선만 border-subtle 로 남긴다. 바탕은 페이지 바탕(bg)이다.
    행의 좌우 여백이 쪽 여백과 같아져 행 글자가 쪽 제목과 같은 선에서 시작한다.
    카드·대화상자·서랍·시트·팝오버·앱 틀 상세 안, 그리고 data-bleed="off" 안에서는 상자 그대로다 */
-@media (max-width: 599.98px) {
+@media (max-width: 639.98px) {
   .cherrie-list--card:not(:is(.cherrie-card, .cherrie-dialog, .cherrie-drawer, .cherrie-bottom-sheet, .cherrie-popover, .cherrie-app-shell__detail, [data-bleed="off"]) *, [data-bleed="off"]) {
     margin-inline: calc(-1 * var(--cherrie-page-gutter)); padding-inline: 0; border-inline: 0; border-radius: 0; border-block-color: var(--cherrie-border-subtle); background: var(--cherrie-bg);
   }
@@ -4155,8 +4155,8 @@ a.cherrie-list__row:active, button.cherrie-list__row:active, .cherrie-list__row[
 .cherrie-number-input__btn:active { background: var(--cherrie-surface-pressed); }
 .cherrie-number-input__btn:focus-visible { outline: 2px solid var(--cherrie-focus-ring); outline-offset: -2px; }
 .cherrie-number-input__btn:disabled { background: var(--cherrie-surface-sunken); color: var(--cherrie-text-disabled); cursor: not-allowed; }
-/* 손가락 화면·좁은 폭(600px 미만): 작은 변형(--sm)도 44px 다. 작은 단추(cherrie-btn--sm)가 44px 로 커지는 규칙과 같다. 빼기·더하기 단추는 상자 높이를 채운다 */
-@media (pointer: coarse), (max-width: 599.98px) {
+/* 손가락 화면·좁은 폭(640px 미만): 작은 변형(--sm)도 44px 다. 작은 단추(cherrie-btn--sm)가 44px 로 커지는 규칙과 같다. 빼기·더하기 단추는 상자 높이를 채운다 */
+@media (pointer: coarse), (max-width: 639.98px) {
   .cherrie-number-input--sm { --_h: 44px; }
 }
 
@@ -4201,7 +4201,7 @@ a.cherrie-list__row:active, button.cherrie-list__row:active, .cherrie-list__row[
 .cherrie-overflow__track { display: flex; align-items: center; gap: var(--cherrie-space-8); min-width: 0; overflow: hidden; }
 .cherrie-overflow__item, .cherrie-overflow__more { flex: none; white-space: nowrap; }
 .cherrie-overflow__item[hidden], .cherrie-overflow__more[hidden] { display: none; }
-.cherrie-overflow__panel { width: max-content; min-width: 0; max-width: min(calc(100vw - var(--cherrie-space-32)), var(--cherrie-bp-sm)); max-height: calc(var(--cherrie-control-lg) * 5); overflow: auto; }
+.cherrie-overflow__panel { width: max-content; min-width: 0; max-width: min(calc(100vw - var(--cherrie-space-32)), 480px); max-height: calc(var(--cherrie-control-lg) * 5); overflow: auto; }
 /* +N 단추의 끝에 맞춰 아래로 편다 */
 .cherrie-overflow__panel[popover] { position-area: block-end span-inline-start; }
 .cherrie-overflow__panel-list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cherrie-space-8); }
@@ -4227,13 +4227,13 @@ a.cherrie-list__row:active, button.cherrie-list__row:active, .cherrie-list__row[
 /* 아바타 줄: 원 — 높이와 같은 폭, 모서리 끝까지 */
 .cherrie-overflow:has(.cherrie-overflow__item.cherrie-avatar, .cherrie-overflow__item .cherrie-avatar) .cherrie-overflow__more { --_s: 32px; align-self: center; width: var(--_s); height: var(--_s); min-height: 0; padding: 0; border-radius: var(--cherrie-radius-full); justify-content: center; }
 .cherrie-overflow:has(.cherrie-overflow__item.cherrie-avatar--sm, .cherrie-overflow__item .cherrie-avatar--sm) .cherrie-overflow__more { --_s: 24px; font-size: 11px; }
-/* 손가락 화면과 좁은 폭(600px 미만): +N 의 보이는 모양(태그 22px, 아바타 32·24px 원)은 그대로 두고 ::after 로 누를 영역만 넓힌다.
+/* 손가락 화면과 좁은 폭(640px 미만): +N 의 보이는 모양(태그 22px, 아바타 32·24px 원)은 그대로 두고 ::after 로 누를 영역만 넓힌다.
    줄(track)은 overflow: hidden 이라 줄 밖으로 나간 누를 영역이 잘린다. overflow-clip-margin 은 Safari 가 몰라 쓰지 않는다.
    대신 줄에 사방 11px(22px → 44px 에 필요한 한쪽 몫) 안쪽 여백을 주고 같은 크기의 음수 바깥 여백을 줘, 보이는 자리는 그대로 둔 채
    자르는 상자만 넓힌다. 스크립트는 줄 폭을 잴 때 이 안쪽 여백을 뺀다.
    세로는 44px 까지 넓힌다. 가로는 44px 와 「보이는 폭(테두리 포함) + 양쪽 줄 간격」 중 작은 쪽까지만 넓혀, 넓힌 영역이 앞 항목을 덮지 않는다.
    작은 아바타 줄(24px)은 줄 간격을 10px 로 둬 가로도 44px 가 된다 */
-@media (pointer: coarse), (max-width: 599.98px) {
+@media (pointer: coarse), (max-width: 639.98px) {
   .cherrie-overflow__track:not(.cherrie-overflow__measure) { --_gap: var(--cherrie-space-8); gap: var(--_gap); padding: 11px; margin: -11px; }
   .cherrie-overflow:has(.cherrie-overflow__item.cherrie-avatar--sm, .cherrie-overflow__item .cherrie-avatar--sm) .cherrie-overflow__track:not(.cherrie-overflow__measure) { --_gap: var(--cherrie-space-10); }
   .cherrie-overflow .cherrie-overflow__more { position: relative; }
@@ -4387,9 +4387,9 @@ body.cherrie-root > .cherrie-page-shell { flex: 1 1 auto; }
 .cherrie-band:not(.cherrie-band--subtle) + .cherrie-band:not(.cherrie-band--subtle),
 .cherrie-band--subtle + .cherrie-band--subtle { padding-top: 0; }
 .cherrie-band--subtle + .cherrie-band--subtle { border-top: 0; }
-/* 600px 미만에서 바탕을 바꾸지 않는 회색 띠(cherrie-band--plain-narrow). 띠 안의 움푹한 판(surface-sunken)이 화면 끝까지 붙는 좁은 폭에서는
-   회색 띠 위의 회색 판이 두 겹 회색이 된다. 이 변형은 600px 미만에서 띠 바탕을 bg 로 두고 위아래 선(border-subtle)으로만 나눈다 */
-@media (max-width: 599.98px) {
+/* 640px 미만에서 바탕을 바꾸지 않는 회색 띠(cherrie-band--plain-narrow). 띠 안의 움푹한 판(surface-sunken)이 화면 끝까지 붙는 좁은 폭에서는
+   회색 띠 위의 회색 판이 두 겹 회색이 된다. 이 변형은 640px 미만에서 띠 바탕을 bg 로 두고 위아래 선(border-subtle)으로만 나눈다 */
+@media (max-width: 639.98px) {
   .cherrie-band--subtle.cherrie-band--plain-narrow { background: var(--cherrie-bg); border-color: var(--cherrie-border-subtle); }
 }
 
@@ -4485,8 +4485,8 @@ body.cherrie-root > .cherrie-page-shell { flex: 1 1 auto; }
   .cherrie-pagination__list { display: none; }
   .cherrie-pagination > .cherrie-pagination__position { display: inline-block; }
 }
-/* 600px 미만: 건수 글자를 빼고 「이전 · 1 / 7 · 다음」만 가운데 둔다. 위치 글자가 쪽 수를 알린다 */
-@media (max-width: 599.98px) {
+/* 640px 미만: 건수 글자를 빼고 「이전 · 1 / 7 · 다음」만 가운데 둔다. 위치 글자가 쪽 수를 알린다 */
+@media (max-width: 639.98px) {
   .cherrie-pagination, .cherrie-pagination--compact { justify-content: center; }
   .cherrie-pagination__range { display: none; }
   .cherrie-pagination__list { display: none; }
@@ -4496,7 +4496,7 @@ body.cherrie-root > .cherrie-page-shell { flex: 1 1 auto; }
   .cherrie-pagination[data-single] .cherrie-pagination__nav { display: none; }
 }
 /* 손가락 화면·좁은 폭: 이전·다음과 쪽 번호 단추의 높이(누를 자리)는 44px 다 */
-@media (pointer: coarse), (max-width: 599.98px) {
+@media (pointer: coarse), (max-width: 639.98px) {
   .cherrie-pagination { --cherrie-control-sm: 44px; }
 }
 
@@ -4524,12 +4524,12 @@ body.cherrie-root > .cherrie-page-shell { flex: 1 1 auto; }
 .cherrie-popover__foot { display: flex; justify-content: flex-end; gap: var(--cherrie-space-8); }
 @keyframes cherrie-popover-in { from { opacity: 0; scale: var(--cherrie-scale-medium); } }
 
-/* 좁은 화면(600px 미만): 떠 있는 팝오버는 기준 단추 아래 줄 전체(화면 폭)에서 좌우 space-16(쪽 여백선) 안에 놓인다.
+/* 좁은 화면(640px 미만): 떠 있는 팝오버는 기준 단추 아래 줄 전체(화면 폭)에서 좌우 space-16(쪽 여백선) 안에 놓인다.
    폭은 max-width(화면 − 32px)를 넘지 않고, 시작 맞춤은 왼쪽 여백선, 끝 맞춤(--end)은 오른쪽 여백선에 선다.
    끝 맞춤 상자가 단추 왼쪽 남은 자리보다 넓으면 화면 왼쪽 끝(x=0)에 붙고 오른쪽만 비던 것을 막는다.
    Popover 부품의 상자에만 건다. 날짜·시각 펼침 상자(cherrie-*__pop)도 cherrie-popover 클래스를 달지만 입력 칸 바로 아래에 붙어야 한다.
    --top·--end 를 함께 단 상자는 위 기본 규칙(특이도 0,3,0)을 이기도록 따로 적는다 */
-@media (max-width: 599.98px) {
+@media (max-width: 639.98px) {
   .cherrie-popover[popover]:not([class*="__pop"]) { position-area: block-end; position-try-fallbacks: flip-block; inset-inline: var(--cherrie-space-16); justify-self: start; }
   .cherrie-popover--end[popover]:not([class*="__pop"]) { justify-self: end; }
   .cherrie-popover--top[popover]:not([class*="__pop"]),
@@ -4720,12 +4720,12 @@ body.cherrie-root > .cherrie-page-shell { flex: 1 1 auto; }
 .cherrie-prose thead tr:first-child > th:first-child { border-top-left-radius: calc(var(--cherrie-radius-lg) - 1px); }
 .cherrie-prose thead tr:first-child > th:last-child { border-top-right-radius: calc(var(--cherrie-radius-lg) - 1px); }
 /* 감싸개(cherrie-table-wrap) 안의 표는 틀을 감싸개에 맡긴다. 표가 테두리·모서리를 또 그리면 선이 두 겹이 되고,
-   600px 미만에서 감싸개가 화면 끝까지 붙을 때 표의 왼쪽 선과 둥근 모서리가 화면 끝에 남아 첫 칸 글자가 1px 밀린다 */
+   640px 미만에서 감싸개가 화면 끝까지 붙을 때 표의 왼쪽 선과 둥근 모서리가 화면 끝에 남아 첫 칸 글자가 1px 밀린다 */
 .cherrie-prose .cherrie-table-wrap > table { border: 0; border-radius: 0; }
 .cherrie-prose .cherrie-table-wrap > table > thead tr:first-child > th { border-radius: 0; }
-/* 600px 미만: 긴 열 머리(「비율(스타터 : 밀가루 : 물)」)가 한 줄로 열을 넓혀 옆 열 값을 「주말 / 전날 / 밤」처럼 낱말 폭으로 꺾지 않게,
+/* 640px 미만: 긴 열 머리(「비율(스타터 : 밀가루 : 물)」)가 한 줄로 열을 넓혀 옆 열 값을 「주말 / 전날 / 밤」처럼 낱말 폭으로 꺾지 않게,
    이 폭에서는 머리도 낱말 단위로 꺾는다. 칸에 하한 폭은 주지 않는다 — 칸마다 하한을 두면 네 열 표가 358px 칸을 넘쳐 끝 열 값이 잘린다 */
-@media (max-width: 599.98px) {
+@media (max-width: 639.98px) {
   .cherrie-prose .cherrie-prose__scroll > table th { white-space: normal; }
 }
 
@@ -5031,17 +5031,17 @@ body.cherrie-root > .cherrie-page-shell { flex: 1 1 auto; }
 /* 스크립트가 아직 알약을 못 놓았을 때(또는 없을 때)도 고른 칸이 보이게 한다 */
 .cherrie-segmented:not([data-ready]) .cherrie-segmented__item:has(input:checked) { background: var(--cherrie-control-selected); box-shadow: var(--cherrie-shadow-sm); }
 
-/* 손가락 화면·좁은 폭(600px 미만): 틀 높이 44px. 기본은 control-h 가 이미 44px 이고, 작은 변형(--sm)과 도구 줄 안의 분할 선택은 여기서 control-sm 을 올린다 */
-@media (pointer: coarse), (max-width: 599.98px) {
+/* 손가락 화면·좁은 폭(640px 미만): 틀 높이 44px. 기본은 control-h 가 이미 44px 이고, 작은 변형(--sm)과 도구 줄 안의 분할 선택은 여기서 control-sm 을 올린다 */
+@media (pointer: coarse), (max-width: 639.98px) {
   .cherrie-segmented { --cherrie-control-sm: 44px; }
 }
-/* 좁은 폭(600px 미만): 쪽 안 거르기(세로 쌓기 바로 안)가 넘치거나, 목록·표 바로 위에 놓이면 화면 끝까지 밀린 띠가 된다.
+/* 좁은 폭(640px 미만): 쪽 안 거르기(세로 쌓기 바로 안)가 넘치거나, 목록·표 바로 위에 놓이면 화면 끝까지 밀린 띠가 된다.
    쪽 여백(--cherrie-page-gutter)만큼 밖으로 나가고, 안쪽 시작 여백은 쪽 여백에서 칸 여백(--_pad-x, 기본 12)을 뺀 값이다.
    그래서 첫 칸 글자가 쪽 제목·목록 행 글자와 같은 선(16)에서 시작한다.
    끝 여백은 흐림(24)만큼 둔다 — 마지막 칸이 흐림 밖으로 나올 수 있고, 끝까지 밀어도 다시 넘쳐 줄이 흔들리지 않는다.
    제목 줄·도구 줄에 놓인 작은 분할 선택(차트/표, 목록/보드)은 세로 쌓기 바로 안이 아니라 상자 그대로다.
    카드·대화상자·서랍·시트·팝오버·앱 틀 상세 안, 그리고 자신이나 조상에 data-bleed="off" 를 단 줄은 밀리지 않는다 */
-@media (max-width: 599.98px) {
+@media (max-width: 639.98px) {
   .cherrie-stack > .cherrie-segmented:not(.cherrie-segmented--block, :is(.cherrie-card, .cherrie-dialog, .cherrie-drawer, .cherrie-bottom-sheet, .cherrie-popover, .cherrie-app-shell__detail, [data-bleed="off"]) *, [data-bleed="off"]):is([data-overflow-start], [data-overflow-end], :has(+ :is(.cherrie-datatable, .cherrie-table-wrap, .cherrie-list, .cherrie-row-list))) {
     --_bleed-start: max(0px, calc(var(--cherrie-page-gutter) - var(--_pad-x)));
     align-self: stretch; width: auto; max-width: none;
@@ -5080,7 +5080,7 @@ body.cherrie-root > .cherrie-page-shell { flex: 1 1 auto; }
 /* 마우스로 가리킨 항목과 키보드 항목이 둘 다 칠해지지 않게, 목록 안의 hover 바탕은 data-highlighted 하나로 그린다 */
 @media (hover: hover) { .cherrie-select__list .cherrie-select__option:not([data-highlighted]):hover { background: transparent; } }
 
-/* 휴대폰(600px 미만 손가락 화면): 같은 목록을 바닥 시트로 연다. 항목은 손가락 높이(control-lg) */
+/* 휴대폰(640px 미만 손가락 화면): 같은 목록을 바닥 시트로 연다. 항목은 손가락 높이(control-lg) */
 .cherrie-select__sheet-list { display: grid; gap: 1px; outline: none; }
 .cherrie-select__sheet-list .cherrie-select__option { min-height: var(--cherrie-control-lg); padding: 0 var(--cherrie-space-12); font: 400 var(--cherrie-type-title-size)/var(--cherrie-type-title-line) var(--cherrie-font-sans); }
 .cherrie-select__sheet-list:focus-visible .cherrie-select__option[data-highlighted] { outline: 2px solid var(--cherrie-focus-ring); outline-offset: -2px; }
@@ -5382,11 +5382,11 @@ svg.cherrie-stat__spark path { fill: none; stroke: var(--cherrie-key); stroke-wi
 .cherrie-stat--interactive[aria-pressed="true"], .cherrie-stat--interactive[aria-current="true"] { border-color: var(--cherrie-accent); box-shadow: inset 0 0 0 1px var(--cherrie-accent); }
 .cherrie-stat-group--joined > .cherrie-stat--interactive[aria-pressed="true"], .cherrie-stat-group--joined > .cherrie-stat--interactive[aria-current="true"] { box-shadow: 0 0 0 1px var(--cherrie-border-subtle), inset 0 0 0 2px var(--cherrie-accent); }
 
-/* 휴대폰 끝까지 쓰기: 화면 폭 600px 미만에서 한 면 묶음은 바깥 상자를 버리고 쪽 여백(--cherrie-page-gutter)만큼 밖으로 나가 화면 끝까지 붙는다.
+/* 휴대폰 끝까지 쓰기: 화면 폭 640px 미만에서 한 면 묶음은 바깥 상자를 버리고 쪽 여백(--cherrie-page-gutter)만큼 밖으로 나가 화면 끝까지 붙는다.
    좌우 테두리·모서리를 없애고 위·아래 선만 border-subtle 로 남긴다. 칸 바탕은 페이지 바탕(bg)이다.
-   칸의 좌우 안쪽 여백을 쪽 여백(--cherrie-page-gutter)으로 둬, 481~599px 에서도 1열 글자가 쪽 제목과 같은 선(16)에서 시작한다.
+   칸의 좌우 안쪽 여백을 쪽 여백(--cherrie-page-gutter)으로 둬, 481~639px 에서도 1열 글자가 쪽 제목과 같은 선(16)에서 시작한다.
    카드·대화상자·서랍·시트·팝오버·앱 틀 상세 안, 그리고 data-bleed="off" 안에서는 상자 그대로다 */
-@media (max-width: 599.98px) {
+@media (max-width: 639.98px) {
   .cherrie-stat-group--joined:not(:is(.cherrie-card, .cherrie-dialog, .cherrie-drawer, .cherrie-bottom-sheet, .cherrie-popover, .cherrie-app-shell__detail, [data-bleed="off"]) *, [data-bleed="off"]) {
     --_cell-bg: var(--cherrie-bg);
     margin-inline: calc(-1 * var(--cherrie-page-gutter)); border-inline: 0; border-radius: 0; border-block-color: var(--cherrie-border-subtle); background: var(--cherrie-bg);
@@ -5499,9 +5499,9 @@ svg.cherrie-stat__spark path { fill: none; stroke: var(--cherrie-key); stroke-wi
 .cherrie-stepper--vertical .cherrie-stepper__step:last-child .cherrie-stepper__body { padding-bottom: 0; }
 /* 단계 이름 곁의 상태 글자(보는 중·완료·예정). 화면 낭독기에만 읽히고(cherrie-sr-only) 스크립트가 갈아 끼운다. 이름과 한 덩어리로 읽히게 줄을 바꾸지 않는다 */
 .cherrie-stepper__status { white-space: nowrap; }
-/* 좁은 폭(600px 미만)의 가로형: 지금 단계의 설명만 남긴다. 네 단계 설명을 모두 보이면 칸이 80px 안팎이라 한 단계만 두 줄로 꺾이고
+/* 좁은 폭(640px 미만)의 가로형: 지금 단계의 설명만 남긴다. 네 단계 설명을 모두 보이면 칸이 80px 안팎이라 한 단계만 두 줄로 꺾이고
    마지막 설명이 화면 끝에 닿는다. 단계 이름은 모두 남아 흐름은 그대로 읽힌다 */
-@media (max-width: 599.98px) {
+@media (max-width: 639.98px) {
   .cherrie-stepper:not(.cherrie-stepper--vertical) > .cherrie-stepper__step:not([aria-current="step"]) .cherrie-stepper__desc { display: none; }
 }
 
@@ -5583,8 +5583,8 @@ svg.cherrie-stat__spark path { fill: none; stroke: var(--cherrie-key); stroke-wi
 @media (hover: hover) {
   .cherrie-toc[data-folded] > .cherrie-toc__toggle:hover { background: var(--cherrie-surface-hover); }
 }
-/* 좁은 화면(600px 미만)과 손가락 화면: 접힌 단추가 누를 영역 44px 이다. 읽는 쪽 틀이 좁으면 늘 이 단추가 쪽 머리 아래에 온다 */
-@media (max-width: 599.98px) {
+/* 좁은 화면(640px 미만)과 손가락 화면: 접힌 단추가 누를 영역 44px 이다. 읽는 쪽 틀이 좁으면 늘 이 단추가 쪽 머리 아래에 온다 */
+@media (max-width: 639.98px) {
   .cherrie-toc[data-folded] > .cherrie-toc__toggle { min-height: 44px; }
 }
 /* 손가락 화면: 링크 한 줄이 44px(14/20 글자 + 위아래 12px) */
@@ -5652,14 +5652,14 @@ svg.cherrie-stat__spark path { fill: none; stroke: var(--cherrie-key); stroke-wi
 .cherrie-table :is(td, th) { box-sizing: border-box; }
 .cherrie-table :is(td, tbody th) { --cherrie-control-h: var(--cherrie-control-h-row); --cherrie-control-icon: var(--cherrie-control-h-row); }
 /* 행 높이: 칸 높이는 row-h(아래 선 1px 포함 33 · 45 · 55. 표 칸의 height 는 선을 포함해 잰다)이고, 내용이 더 높으면 칸이 늘어난다.
-   글자 칸의 위아래 여백은 (row-h − 1 − 칸 줄 높이) ÷ 2 로, 세 밀도에서 pad-row-block(6 · 12 · 16, 손가락 화면·600px 미만 12 · 12 · 16)과 같다.
+   글자 칸의 위아래 여백은 (row-h − 1 − 칸 줄 높이) ÷ 2 로, 세 밀도에서 pad-row-block(6 · 12 · 16, 손가락 화면·640px 미만 12 · 12 · 16)과 같다.
    한 줄 글자는 행 높이에 꼭 맞고, 여러 줄로 감겨도 여백이 그대로 남아 글자가 행 선에 닿지 않는다. 행 높이 변형(--compact 등)이 글자 크기가 다른 밀도에 걸려도 한 줄 행은 row-h 다.
    보조 줄(cherrie-table__sub)이 있는 칸도 같은 여백이라 두 줄 행은 compact 49 · regular 61 · spacious 71 이다 */
 .cherrie-table :is(td, tbody th) { --_pb: max(0px, (var(--cherrie-row-h) - 1px - var(--cherrie-copy-cell-line)) / 2); }
 .cherrie-table td { height: var(--cherrie-row-h); padding: var(--_pb) var(--cherrie-space-16); border-bottom: 1px solid var(--cherrie-border-subtle); background: var(--_cell-bg, var(--cherrie-surface)); vertical-align: middle; word-break: keep-all; overflow-wrap: break-word; }
 .cherrie-table > :last-child > tr:last-child td { border-bottom: 0; }
 /* 조작 요소 칸: 글자 줄보다 높은 요소(행 안 단추·입력 칸·선택 상자·체크 상자·스위치·배지·태그·아바타·펼침 단추와 그 묶음)를 바로 아래 자식으로 둔 칸은
-   위아래 여백을 (row-h − 1 − control-h-row) ÷ 2(2 · 6 · 11, 손가락 화면·600px 미만 0 · 0 · 5)로 줄여, 높이가 control-h-row 이하인 요소가 든 행도 row-h 가 된다.
+   위아래 여백을 (row-h − 1 − control-h-row) ÷ 2(2 · 6 · 11, 손가락 화면·640px 미만 0 · 0 · 5)로 줄여, 높이가 control-h-row 이하인 요소가 든 행도 row-h 가 된다.
    요소가 제목·설명 아래 줄처럼 다른 상자 안에 든 칸은 여러 줄 칸으로 보고 줄이지 않는다.
    보조 줄이 함께 든 칸은 두 줄 행이라 줄이지 않는다(「한 줄」에서는 보조 줄이 숨으므로 줄인다).
    복사 단추가 붙은 이름(CopyButton 의 cherrie-copy-text)도 조작 요소다. 이름 칸 글자(cherrie-table__primary·cherrie-table__nowrap)에 한 겹 싸여 있거나,
@@ -5680,8 +5680,8 @@ svg.cherrie-stat__spark path { fill: none; stroke: var(--cherrie-key); stroke-wi
 /* 행 높이 변형: 이 표 하나만 세로 값을 바꾼다. 좌우 시작선·글자는 사이트 밀도를 따른다 */
 .cherrie-table--compact { --cherrie-row-h: 33px; --cherrie-pad-row-block: var(--cherrie-space-6); }
 .cherrie-table--comfortable { --cherrie-row-h: 55px; --cherrie-pad-row-block: var(--cherrie-space-16); }
-/* 손가락 화면·600px 미만: 촘촘한 표도 행 안 조작 요소(44px)가 들어가는 45px 행이다 */
-@media (pointer: coarse), (max-width: 599.98px) {
+/* 손가락 화면·640px 미만: 촘촘한 표도 행 안 조작 요소(44px)가 들어가는 45px 행이다 */
+@media (pointer: coarse), (max-width: 639.98px) {
   .cherrie-table--compact { --cherrie-row-h: 45px; --cherrie-pad-row-block: var(--cherrie-space-12); }
 }
 /* 한 줄(DataTable 「한 줄」 탭이 단다): 보조 줄을 화면에서만 숨겨 모든 행을 한 줄 행 높이로 둔다. 화면 낭독기는 그대로 읽는다.
@@ -5781,8 +5781,8 @@ svg.cherrie-stat__spark path { fill: none; stroke: var(--cherrie-key); stroke-wi
 @media (hover: hover) {
   .cherrie-table__expand:hover { background: var(--cherrie-surface-hover); color: var(--cherrie-text); }
 }
-/* 손가락 화면·600px 미만: 보이는 크기(24px)는 그대로 두고 누름 범위만 44×44px 로 넓힌다(아이콘 단추의 ::after 누름 면과 같다) */
-@media (pointer: coarse), (max-width: 599.98px) {
+/* 손가락 화면·640px 미만: 보이는 크기(24px)는 그대로 두고 누름 범위만 44×44px 로 넓힌다(아이콘 단추의 ::after 누름 면과 같다) */
+@media (pointer: coarse), (max-width: 639.98px) {
   .cherrie-table__expand { position: relative; }
   .cherrie-table__expand::after { content: ""; position: absolute; inset: calc((24px - 44px) / 2); }
 }
@@ -5929,11 +5929,11 @@ svg.cherrie-stat__spark path { fill: none; stroke: var(--cherrie-key); stroke-wi
   }
 }
 
-/* 휴대폰 끝까지 쓰기: 화면 폭 600px 미만에서 감싸개는 바깥 상자를 버리고 쪽 여백(--cherrie-page-gutter)만큼 밖으로 나가 화면 끝까지 붙는다.
+/* 휴대폰 끝까지 쓰기: 화면 폭 640px 미만에서 감싸개는 바깥 상자를 버리고 쪽 여백(--cherrie-page-gutter)만큼 밖으로 나가 화면 끝까지 붙는다.
    좌우 테두리·모서리를 없애고 위·아래 선만 border-subtle 로 남긴다. 칸·쌓인 행의 바탕은 페이지 바탕(bg)이라 어두운 테마에서도 띠가 생기지 않는다.
    첫 칸·끝 칸(쌓인 행은 행 좌우)의 안쪽 여백이 쪽 여백과 같아져 행 글자가 쪽 제목과 같은 선에서 시작한다.
    카드·대화상자·서랍·시트·팝오버·앱 틀 상세 안, 그리고 data-bleed="off" 안에서는 상자 그대로다 */
-@media (max-width: 599.98px) {
+@media (max-width: 639.98px) {
   .cherrie-table-wrap:not(:is(.cherrie-card, .cherrie-dialog, .cherrie-drawer, .cherrie-bottom-sheet, .cherrie-popover, .cherrie-app-shell__detail, [data-bleed="off"]) *, [data-bleed="off"]) {
     --_cell-bg: var(--cherrie-bg); --_row-px: var(--cherrie-page-gutter);
     margin-inline: calc(-1 * var(--cherrie-page-gutter)); border-inline: 0; border-radius: 0; border-block-color: var(--cherrie-border-subtle);
@@ -6001,8 +6001,8 @@ svg.cherrie-stat__spark path { fill: none; stroke: var(--cherrie-key); stroke-wi
    surface-sunken 은 어두운 테마 카드 위에서 1.07:1 이라 카드 안 탭의 개수 원이 사라졌다 */
 .cherrie-tabs__tab > .cherrie-badge--count { background: var(--cherrie-surface-hover); color: var(--cherrie-text-2); }
 .cherrie-tabs__tab[aria-selected="true"] > .cherrie-badge--count { color: var(--cherrie-text); }
-/* 손가락 화면·좁은 폭(600px 미만): 분할 탭의 틀 높이를 44px 로 둔다(칸 40 + 틀 안쪽 여백 2 × 2). 분할 선택(SegmentedControl)과 같은 누를 자리다 */
-@media (pointer: coarse), (max-width: 599.98px) {
+/* 손가락 화면·좁은 폭(640px 미만): 분할 탭의 틀 높이를 44px 로 둔다(칸 40 + 틀 안쪽 여백 2 × 2). 분할 선택(SegmentedControl)과 같은 누를 자리다 */
+@media (pointer: coarse), (max-width: 639.98px) {
   .cherrie-tabs--segmented .cherrie-tabs__tab { height: calc(44px - var(--cherrie-space-4)); }
 }
 /* 분할 탭은 틀이 surface-sunken 이라 밝은 테마에서 고르지 않은 탭의 개수 원(neutral-100)이 틀과 같은 값이 되어 사라진다. 틀 위에서는 한 단계 진한 surface-pressed 로 띄운다
@@ -6037,7 +6037,7 @@ svg.cherrie-stat__spark path { fill: none; stroke: var(--cherrie-key); stroke-wi
 .cherrie-tag__remove svg { width: 12px; height: 12px; }
 /* 손가락 화면: 보이는 16px 은 그대로 두고 누를 영역만 칩 안에서 넓힌다(가로 22 × 세로 20) — 위아래는 칩 안쪽 끝까지(2), 오른쪽은 칩 안쪽 여백까지(4),
    왼쪽은 글자와의 사이(gap 4)의 절반까지. 칩 상자 밖으로는 넓히지 않는다. 밖으로 넓히면 칩 글자·이웃 칩·옆 입력 칸을 누를 때 칩이 지워진다 */
-@media (pointer: coarse), (max-width: 599.98px) {
+@media (pointer: coarse), (max-width: 639.98px) {
   .cherrie-tag__remove { position: relative; }
   .cherrie-tag__remove::after { content: ""; position: absolute; inset: -2px -4px -2px -2px; }
 }

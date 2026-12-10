@@ -19,6 +19,7 @@
 | 행동 속성이 `data-ui="…"`에서 `data-cherrie="…"`로, `data-ui-open`·`data-ui-close`·`data-ui-toggle`·`data-ui-toast`·`data-ui-now`가 `data-cherrie-*`로 바뀌었다 | 마크업과 선택자의 `data-ui` 접두를 `data-cherrie`로 바꾼다 |
 | CSS 층 이름이 `@layer armatura`에서 `@layer cherrie`로 바뀌었다. 제품 층 `product`는 그대로다 | 층 순서 선언 `@layer armatura, product;`를 `@layer cherrie, product;`로 바꾼다 |
 | JS 전역이 `Armatura`에서 `Cherrie`로 바뀌었다(`Armatura.dialog.open` → `Cherrie.dialog.open`, `Armatura.register`, `Armatura.onRemove`, `window.Armatura`) | 스크립트의 `Armatura.` 호출과 `window.Armatura` 확인을 `Cherrie`로 바꾼다 |
+| 화면 분기점이 Tailwind v4 기본값(sm 640 · md 768 · lg 1024 · xl 1280px)에 맞춰졌다. 좁은 폭 경계가 `599.98px`에서 `639.98px`로, `(min-width: 600px)`가 `640px`로, 정수 꼴 `767px`·`1023px`가 `767.98px`·`1023.98px`로 바뀌었다. `bp-sm`은 480px에서 640px로, `bp-xl`은 1440px에서 1280px로 바뀌었다. 화면 폭 600~639px(620px 등)에서 좁은 배치가 나온다. 그 밖의 정수 폭 화면은 그대로다 | 제품 CSS·스크립트의 화면 폭 쿼리를 같은 값으로 바꾼다. `bp-sm`을 최대 폭 값으로 읽던 곳은 480px 값을 직접 쓴다. `python3 scripts/check_media_widths.py`가 정해진 폭 목록 밖의 값을 찾는다 |
 
 바뀌지 않은 것: 상태 속성(`data-state` 같은 것은 아래 「상태 속성」에서 바뀐다), 배포 파일 이름(`armatura.css`·`armatura.js`, `dist/AGENTS.armatura.md`), 설치 명령 `install.sh`와 제품의 `armatura/` 폴더, 문서 사이트 주소, 제품 접두 `app-`.
 

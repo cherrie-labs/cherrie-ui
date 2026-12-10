@@ -129,16 +129,16 @@ td[data-preview][data-range="end"] > .cherrie-calendar__day { background: var(--
 @keyframes cherrie-calendar-out-prev { to { opacity: 0; translate: var(--cherrie-distance-base) 0; filter: blur(var(--cherrie-blur-medium)); } }
 .cherrie-calendar__nav:disabled { background: transparent; color: var(--cherrie-text-disabled); }
 td[data-range="middle"] > .cherrie-calendar__day[aria-current="date"] { border-radius: var(--cherrie-radius-md); }
-/* 손가락 화면(pointer: coarse)과 좁은 폭(600px 미만): 날 칸 높이를 44px 로 올려 누를 자리 44px 를 지킨다(밀도와 상관없이).
+/* 손가락 화면(pointer: coarse)과 좁은 폭(640px 미만): 날 칸 높이를 44px 로 올려 누를 자리 44px 를 지킨다(밀도와 상관없이).
    팝오버 안 달력도 7 × 44 = 308px 이라 390px 화면에 들어간다 */
-@media (pointer: coarse), (max-width: 599.98px) {
+@media (pointer: coarse), (max-width: 639.98px) {
   .cherrie-calendar { --_cell: max(var(--cherrie-control-md), 44px); }
 }
-/* 두 달 달력의 좁은 폭(600px 미만): 두 달을 세로로 쌓는다. 나란히 두면 390px 에서 날 칸이 20px 안팎으로 줄어 「10」이 「1/0」으로 꺾인다.
+/* 두 달 달력의 좁은 폭(640px 미만): 두 달을 세로로 쌓는다. 나란히 두면 390px 에서 날 칸이 20px 안팎으로 줄어 「10」이 「1/0」으로 꺾인다.
    머리·몸·판 묶음을 풀어(display: contents) 제목과 달 판이 달력 격자의 행이 되게 하고, 제목 → 그 달 → 다음 제목 → 다음 달 순으로 놓는다.
    이전·다음 단추는 첫 제목 줄 양끝에 남는다. 둘째 달 제목 위는 gap-block(space-16)을 더 띄워 두 달이 나뉘어 보이게 한다.
    한 달 판의 최대 폭(--_max)은 한 달 값으로 돌아간다. 쌓인 동안에는 달 넘김의 나가는 판(ghost)을 그리지 않는다 */
-@media (max-width: 599.98px) {
+@media (max-width: 639.98px) {
   .cherrie-calendar[data-months="2"] { --_max: calc(var(--_day) * 7 + var(--cherrie-space-4) * 2); position: relative; row-gap: var(--cherrie-space-8); }
   .cherrie-calendar[data-months="2"] :is(.cherrie-calendar__head, .cherrie-calendar__body, .cherrie-calendar__panes) { display: contents; }
   .cherrie-calendar[data-months="2"] .cherrie-calendar__title { justify-self: center; grid-column: auto; height: var(--cherrie-control-md); }
