@@ -1,5 +1,5 @@
 /* 안내 쪽(시작하기·기초·패턴·문구·변경 기록·고치는 법)이 함께 쓰는 그리기 조각.
-   build.py(guides.py)가 마크다운을 블록 목록으로 바꿔 data.js 의 guides 에 둔다. 여기서는 그 블록을 Armatura 부품 마크업으로 그린다.
+   build.py(guides.py)가 마크다운을 블록 목록으로 바꿔 data.js 의 guides 에 둔다. 여기서는 그 블록을 Cherrie 부품 마크업으로 그린다.
      글 덩어리 → Prose(cherrie-prose) · 코드 → CodeBlock(머리줄 복사) · 표 → Table(640px 미만 감싸개 폭에서 쌓기) · 짝 표 → DoDont
      이름 복사 → CopyButton · 쪽 머리 → PageHeader(cherrie-page-header) · 절 → Section(구분선 절)
    글 속 `부품이름` 은 그 부품 상세로, `patterns.md` 같은 저장소 문서는 이 사이트의 쪽으로 잇는다.

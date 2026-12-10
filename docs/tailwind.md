@@ -1,12 +1,12 @@
 # Tailwind와 함께 쓰기
 
-`dist/tailwind.css` 한 파일을 Tailwind v4 CSS에 불러오면 Cherrie 토큰이 `bg-surface`·`p-space-16`·`rounded-md` 같은 유틸리티가 되고, 상태 별칭 변형 `cherrie-open:`이 생긴다. Tailwind v4만 대상으로 한다. 이 파일은 `scripts/build_tailwind.py`가 `tokens.json`에서 만든다. 손으로 고치지 않는다.
+`cherrie/tailwind.css` 한 파일을 Tailwind v4 CSS에 불러오면 Cherrie 토큰이 `bg-surface`·`p-space-16`·`rounded-md` 같은 유틸리티가 되고, 상태 별칭 변형 `cherrie-open:`이 생긴다. Tailwind v4만 대상으로 한다. Cherrie 디자인 CSS는 Tailwind로 짜지 않은 일반 CSS이고, 층 순서로 Tailwind와 함께 선다.
 
-확인은 실제 Tailwind 빌드로 한다: `npm ci --prefix tools/tailwind-check && npm ci --prefix tools/capture && node tools/tailwind-check/check.mjs`.
+쓰는 길은 둘이다. Cherrie 부품을 그대로 쓰고 유틸리티를 곁들이면 유틸리티가 이긴다. 헤드리스 부품만 쓰고 모양 전부를 유틸리티로 정해도 된다([헤드리스 층](headless.md)).
 
 ## 시작 CSS
 
-층 순서 선언 `@layer theme, base, cherrie, components, utilities;`를 CSS 맨 앞, 모든 `@import`보다 앞에 둔다. 이 선언이 `cherrie` 층을 `utilities` 앞에 세운다. 층 순서는 처음 나온 선언이 정하므로, 선언이 import 뒤에 있거나 없으면 Cherrie 층이 `utilities` 뒤로 가서 Cherrie 부품이 유틸리티를 이긴다. `check.mjs`가 이 둘을 빌드해 깨지는 것을 고정해 두었다.
+층 순서 선언 `@layer theme, base, cherrie, components, utilities;`를 CSS 맨 앞, 모든 `@import`보다 앞에 둔다. 이 선언이 `cherrie` 층을 `utilities` 앞에 세운다. 층 순서는 처음 나온 선언이 정한다. 한 줄 꼴(`@import "tailwindcss"`)에서 이 선언이 import 뒤에 있거나 없으면 Cherrie 층이 `utilities` 뒤로 가서 Cherrie 부품이 유틸리티를 이긴다.
 
 일반 한 줄 꼴을 쓰는 제품은 이렇게 쓴다.
 
@@ -18,7 +18,7 @@
 @import "cherrie/tailwind.css";   /* @theme inline + 별칭 변형 */
 ```
 
-층을 하나씩 나눠 쓰는 꼴(저장소의 `tools/tailwind-check/starter.css`가 빌드해 확인하는 견본)은 이렇다. 패키지 경로 대신 `dist/` 상대 경로를 쓴다.
+층을 하나씩 나눠 쓰는 꼴은 이렇다. `npx cherrie init --tailwind`가 넣는 `cherrie/start.css`도 이렇게 층을 나눠 부른다.
 
 ```css
 @layer theme, base, cherrie, components, utilities;
@@ -31,7 +31,9 @@
 @source "./src";                  /* 클래스를 찾을 폴더는 제품이 정한다 */
 ```
 
-`source(none)`은 Tailwind가 작업 폴더 전체를 훑지 않게 한다. Tailwind 없이 쓰면 이 파일은 필요 없고, 지금처럼 `@layer cherrie, product;`로 시작한다.
+`source(none)`은 Tailwind가 작업 폴더 전체를 훑지 않게 한다. Tailwind 없이 쓰면 `cherrie/tailwind.css`는 필요 없고, `@layer cherrie, product;`로 시작한다.
+
+CLI로 고른 부품만 받은 제품은 `@import "cherrie/css";` 대신 `@import "./cherrie.css";`를 쓴다. `cherrie/tailwind.css`는 npm 패키지에만 있다.
 
 ## 이름공간 대응
 
@@ -57,7 +59,7 @@
 
 ### 왜 `@theme inline`인가
 
-`@theme`(inline 없이)는 `--color-surface: var(--cherrie-surface)`를 `:root`에 내고 유틸리티는 `var(--color-surface)`를 읽는다. 이 값은 `:root`에서 한 번 정해지므로 안쪽 상자에 건 `data-theme="dark"`·`data-density="compact"`가 유틸리티에 닿지 않는다. `@theme inline`은 유틸리티가 `var(--cherrie-surface)`를 직접 쓰게 해서 쓰는 요소에서 값이 정해진다. 실제 빌드로 둘을 견줬다(`check.mjs`): inline이면 어두운 섬의 `bg-surface`가 어두운 값이고 촘촘 섬의 `p-pad-box-block`이 16px(여유 섬은 24px)이다. inline이 아니면 어두운 섬도 밝은 값이고 두 밀도 섬 모두 20px이다.
+`@theme`(inline 없이)는 `--color-surface: var(--cherrie-surface)`를 `:root`에 내고 유틸리티는 `var(--color-surface)`를 읽는다. 이 값은 `:root`에서 한 번 정해지므로 안쪽 상자에 건 `data-theme="dark"`·`data-density="compact"`가 유틸리티에 닿지 않는다. `@theme inline`은 유틸리티가 `var(--cherrie-surface)`를 직접 쓰게 해서 쓰는 요소에서 값이 정해진다. 실제 빌드로 둘을 견줬다. inline이면 어두운 섬의 `bg-surface`가 어두운 값이고 촘촘 섬의 `p-pad-box-block`이 16px(여유 섬은 24px)이다. inline이 아니면 어두운 섬도 밝은 값이고 두 밀도 섬 모두 20px이다.
 
 `@theme inline`을 쓰면 `--color-surface` 같은 Tailwind 변수는 CSS에 나오지 않는다. 제품 CSS에서 `var(--color-surface)`를 읽으면 `:root`의 값으로 굳어 테마 섬이 깨지므로 `var(--cherrie-surface)`를 쓴다.
 
@@ -73,16 +75,15 @@ Tailwind 기본 테마와 같은 이름 13개는 Cherrie 값이 덮는다. 같�
 | ease | in-out · out | 베지어 → `ease-in-out` · `ease-out` 키워드 |
 
 - 화면 분기점(`sm:`·`md:`·`lg:`·`xl:`)은 덮지 않는다. Tailwind 기본(640·768·1024·1280px)을 따른다. Cherrie CSS 안의 분기점(639.98px 등)과 값이 같다.
-- 컨테이너 쿼리의 경계(표 쌓기 639.98px, 앱 틀 767·1023px 등)는 상자 폭 기준이라 부품마다 따로 정한다. 화면 분기점과 값이 같아도 컨테이너 쿼리는 `check_media_widths.py` 도 보지 않는다.
-- Tailwind 의 분기점은 rem(`40rem` 등)이고 Cherrie 의 화면 분기점은 px 라서, 브라우저 기본 글자 크기가 16px 가 아니면 둘이 어긋난다. Cherrie CSS 는 em·rem 으로 폭 조건을 쓰지 않는다(`check_media_widths.py` 가 막는다).
+- 컨테이너 쿼리의 경계(표 쌓기 639.98px, 앱 틀 767·1023px 등)는 상자 폭 기준이라 부품마다 따로 정한다.
+- Tailwind 의 분기점은 rem(`40rem` 등)이고 Cherrie 의 화면 분기점은 px 라서, 브라우저 기본 글자 크기가 16px 가 아니면 둘이 어긋난다. Cherrie CSS 는 em·rem 으로 폭 조건을 쓰지 않는다.
 - `neutral-*`은 날것 회색이고 Tailwind 팔레트와 이름이 겹쳐 내지 않는다. 의미 토큰(`surface`, `text-3` …)을 쓴다.
 - 접두를 붙이는 안(`rounded-cherrie-md`)은 택하지 않았다. 변수 이름 `--cherrie-*`가 이미 Cherrie 쪽 접두이고, Tailwind 쪽 이름은 「토큰 이름에서 묶음 접두를 뗀 것」이라는 한 규칙으로 읽히는 것이 낫다.
 - 이 파일을 불러오는 것이 덮어쓰기에 동의하는 일이다. 덮어쓰기가 싫으면 이 파일을 불러오지 않고 `var(--cherrie-radius-md)`를 임의 값으로 쓴다(`rounded-[var(--cherrie-radius-md)]`).
-- 어느 이름이 겹치는지는 `scripts/test_build_tailwind.py`의 `EXPECTED_OVERRIDES`가 지킨다. 겹침이 늘면 시험이 실패한다.
 
 ## 상태 별칭 변형
 
-헤드리스 코어가 ARIA·브라우저 상태와 같은 뜻으로 함께 내는 값 없는 `data-*`를 읽는다(Cherrie 0.2 설계 「상태 규칙」·「공통 상태 사전」). 별칭 목록은 상태 사전 전부이고 열아홉 개다.
+헤드리스 코어가 ARIA·브라우저 상태와 같은 뜻으로 함께 내는 값 없는 `data-*`를 읽는다([헤드리스 층](headless.md) 「상태 속성」). 별칭은 열아홉 개다.
 
 | 별칭 | 선택자 | 별칭 | 선택자 |
 | --- | --- | --- | --- |
@@ -97,10 +98,10 @@ Tailwind 기본 테마와 같은 이름 13개는 Cherrie 값이 덮는다. 같�
 | `cherrie-highlighted:` | `&[data-highlighted]` | `cherrie-align-end:` | `&[data-align="end"]` |
 | `cherrie-disabled:` | `&[data-disabled]` | | |
 
-- 아직: 이 변형이 읽는 `data-*`는 헤드리스 코어가 붙어야 생긴다. `closing`·`highlighted`·`checked` 등 대부분은 헤드리스 코어가 붙은 뒤 실제 부품에서 켜진다. 지금은 `data-*`를 손으로 단 마크업(정적 견본)에서만 확인했다.
+- 이 변형이 읽는 `data-*`는 헤드리스 코어가 붙은 요소에만 생긴다. 스크립트가 없는 부품(Button, Card 같은 표현 부품)과 스크립트가 붙기 전의 마크업에는 없다. 그런 자리는 `aria-selected:`·`disabled:` 같은 Tailwind 내장 변형으로 읽는다.
 - 값 없는 상태는 속성 존재로, `side`·`align`은 값으로 가른다. `data-status`는 값이 부품마다 달라 별칭을 만들지 않는다. `data-[status=error]:`로 쓴다.
 - Tailwind 내장 `data-open:`도 같은 일을 한다. 별칭의 값은 이름이 `cherrie-`로 모여 찾기 쉽고, 속성 이름이 바뀌어도 이 파일 한 곳만 고치면 된다는 점이다.
-- 변형은 `group-cherrie-open:` · `peer-cherrie-selected:` · `not-cherrie-open:` · `has-cherrie-open:`과 겹쳐 쓸 수 있다. 열아홉 별칭 × 다섯 꼴(단독 · group · peer · not · has)을 켜짐·꺼짐 모두 `check.mjs`가 확인한다. `@custom-variant`는 `&`를 쓰는 중첩 꼴이면 Tailwind v4가 `group-`·`peer-` 같은 복합 변형 앞에 그대로 붙여 준다. 별도 `@variant` 정의가 필요 없다.
+- 변형은 `group-cherrie-open:` · `peer-cherrie-selected:` · `not-cherrie-open:` · `has-cherrie-open:`과 겹쳐 쓸 수 있다. 열아홉 별칭 × 다섯 꼴(단독 · group · peer · not · has)을 켜짐·꺼짐 모두 실제 빌드로 확인했다. `@custom-variant`는 `&`를 쓰는 중첩 꼴이면 Tailwind v4가 `group-`·`peer-` 같은 복합 변형 앞에 그대로 붙여 준다. 별도 `@variant` 정의가 필요 없다.
 
 ## 층 순서의 결과
 
@@ -121,8 +122,12 @@ preflight는 `base` 층에 있고 `cherrie` 층이 그 뒤라서, Cherrie가 스
 
 - 위 셋 밖의 계산값 차이도 있다. 그림이 안 바뀌어 위 표에 넣지 않았다: 맨 `<input>`의 글꼴·색 물려받기(`button, input … { font: inherit; color: inherit }`), `svg`의 `display: block · vertical-align: middle`, `<hr>`의 `color: inherit`, `<option>`의 안쪽 여백. 부품 밖의 맨 요소에는 영향이 있을 수 있다.
 - `border: 0 solid`로 모든 요소의 테두리 스타일이 `none`에서 `solid`가 된다. Cherrie는 `border: 1px solid …` 꼴이라 그림이 같았다.
-- 규칙별로 하나씩 빼고 다시 찍어 원인을 가렸다(`out/tailwind-check/preflight-isolation.json`).
+- 규칙별로 하나씩 빼고 다시 찍어 원인을 가렸다.
 
-## 정적 견본
+## 저장소에서 만들고 검사하기
+
+`dist/tailwind.css`는 `scripts/build_tailwind.py`가 `tokens.json`에서 만든다. 손으로 고치지 않는다. 어느 이름이 Tailwind 기본 테마와 겹치는지는 `scripts/test_build_tailwind.py`의 `EXPECTED_OVERRIDES`가 지킨다. 겹침이 늘면 시험이 실패한다. 화면 분기점의 px 값은 `check_media_widths.py`가 지킨다(컨테이너 쿼리는 보지 않는다).
+
+실제 Tailwind 빌드로 확인한다: `npm ci --prefix tools/tailwind-check && npm ci --prefix tools/capture && node tools/tailwind-check/check.mjs`. `check.mjs`는 층 순서 선언이 없거나 import 뒤에 있을 때 깨지는 것, `@theme inline`과 아닌 것의 차이, 열아홉 별칭 × 다섯 꼴을 빌드해 본다. 층을 나눠 쓰는 시작 CSS 견본은 `tools/tailwind-check/starter.css`이고 패키지 경로 대신 `dist/` 상대 경로를 쓴다. preflight 원인 가리기 결과는 `out/tailwind-check/preflight-isolation.json`에 남는다.
 
 `tools/tailwind-check/pages/menu-sample.html`은 `cherrie-*` 부품 클래스 없이 유틸리티와 별칭 변형만으로 꾸민 열린 메뉴다. `data-open`·`data-highlighted`·`data-checked`·`data-disabled`·`data-expanded`·`data-side`를 손으로 달았고, 밝은 테마와 어두운 테마가 `data-theme`만 다르다. `check.mjs`가 각 상태가 모양에 닿는지, 속성을 걷으면 돌아오는지, 390px에서 가로로 넘치지 않는지 확인한다.

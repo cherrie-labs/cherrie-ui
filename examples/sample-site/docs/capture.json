@@ -15,7 +15,7 @@
     {
       "name": "docs-guide-states",
       "path": "guide.html#states",
-      "note": "상태도(Mermaid → Armatura 렌더), 좁은 폭에서 가로 스크롤, 영문 선 라벨이 대문자로 바뀌는 결함"
+      "note": "상태도(Mermaid → Cherrie 렌더), 좁은 폭에서 가로 스크롤, 영문 선 라벨이 대문자로 바뀌는 결함"
     },
     {
       "name": "docs-guide-route",

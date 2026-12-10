@@ -1,19 +1,19 @@
-# Armatura
+# Cherrie
 
-> 프레임워크 없는 HTML 마크업과 `cherrie-` 클래스, CSS 변수 토큰으로 된 웹 디자인 시스템이다. 화면 견본(템플릿) 21종을 포함해 컴포넌트 122개가 있고, 설치하지 않고 복사해 가서 내 것으로 만든다.
+> Cherrie는 헤드리스 층과 디자인 층 두 겹으로 된 웹 디자인 시스템이다. 헤드리스 층은 부품의 행동과 접근성만 맡고, 디자인 층은 CSS 변수 토큰과 `cherrie-` 클래스의 부품 CSS다. 화면 견본(템플릿) 21종을 포함해 컴포넌트 122개가 있고, HTML 마크업과 React 양쪽에서 쓴다.
 
-이 파일은 에이전트가 Armatura 로 화면을 만들 때 여는 목록이다. 문서 사이트 쪽마다 짝을 이루는 에이전트용 마크다운(짝 문서)이 있다. 짝 문서 하나에 불러올 파일 · 마크업 · 해야 할 것과 하지 말 것 · 좁은 폭 · 접근성 · 끝나면 확인할 것이 다 있다. 저장소 진입 안내는 <https://yjun1806.github.io/armatura/AGENTS.md>.
+이 파일은 에이전트가 Cherrie 로 화면을 만들 때 여는 목록이다. 문서 사이트 쪽마다 짝을 이루는 에이전트용 마크다운(짝 문서)이 있다. 짝 문서 하나에 불러올 파일 · 마크업 · 해야 할 것과 하지 말 것 · 좁은 폭 · 접근성 · 끝나면 확인할 것이 다 있다. 저장소 진입 안내는 <https://yjun1806.github.io/armatura/AGENTS.md>.
 
 판: 개발 사본이라 판 번호가 없다. 공개 사이트는 배포할 때 이 줄에 판 번호를 찍는다. 판 목록과 바뀐 내용은 <https://github.com/yjun1806/armatura/releases>.
 
-짝 문서를 모두 이은 llms-full.txt 는 두지 않는다. 152개를 이으면 5,039KB 라 한 번에 읽기에 크다. 일에 필요한 짝 문서만 연다.
+짝 문서를 모두 이은 llms-full.txt 는 두지 않는다. 154개를 이으면 5,297KB 라 한 번에 읽기에 크다. 일에 필요한 짝 문서만 연다.
 
 ## 시작 순서
 
 1. 받은 쪽의 짝 문서를 연다(「문서 사이트 주소 → 짝 문서」 표). 링크를 받지 않았으면 [템플릿](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/templates.md)에서 가장 가까운 화면 견본을 고른다.
-2. 쓰는 부품만 받고 글꼴 두 줄을 넣는다. 제품 저장소에서는 설치 명령 `curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add <부품 이름…>`으로 제품 폴더 `armatura/`에 두 파일을 넣는다(짝 문서 「불러올 파일」 첫 코드). 파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 「불러올 파일」의 묶음 주소를 쓰고, 부품이 여럿이면 합치기 규칙대로 한 묶음으로 합친다. 전체 파일(`armatura.min.css`·`armatura.min.js`)은 시험하거나 여러 부품을 넓게 쓸 때 부른다.
-3. 규칙 요약 <https://yjun1806.github.io/armatura/dist/AGENTS.armatura.md>를 읽는다. 설치 명령은 이 파일을 `armatura/AGENTS.armatura.md`에 함께 넣는다. 제품 `AGENTS.md`(없으면 `CLAUDE.md`)가 그 파일을 가리키게 한다.
-4. 짝 문서의 마크업을 옮긴다. 쓰는 부품마다 그 부품 짝 문서의 「하지 말 것」을 지킨다. 원칙은 [원칙](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/principles.md), 문구는 [문구](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/content.md).
+2. 길을 고른다. React 앱이면 `npm i cherrie` 뒤 `import "cherrie/css";`와 `cherrie/react`의 부품을 쓴다(짝 문서 「React로 쓰기」). 프레임워크 없는 HTML이면 CLI `npx cherrie add <부품 이름…>`으로 제품 폴더 `cherrie/`에 고른 부품만 담은 `cherrie.css`·`cherrie.js`를 넣는다(짝 문서 「불러올 파일」 첫 코드). 파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 「불러올 파일」의 묶음 주소를 쓰고, 부품이 여럿이면 합치기 규칙대로 한 묶음으로 합친다. 모양을 직접 정하려면 헤드리스 층만 쓴다([헤드리스 층](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/headless.md), Tailwind는 [Tailwind](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/tailwind.md)). 어느 길이든 글꼴 두 줄을 넣는다.
+3. 규칙 요약을 읽는다. CLI(`npx cherrie init`·`add`)가 `cherrie/AGENTS.cherrie.md`로 함께 넣고, 공개 주소는 <https://yjun1806.github.io/armatura/dist/AGENTS.armatura.md>다. 제품 `AGENTS.md`(없으면 `CLAUDE.md`)가 그 파일을 가리키게 한다.
+4. 짝 문서의 「마크업」(React면 「React로 쓰기」)을 옮긴다. 쓰는 부품마다 그 부품 짝 문서의 「하지 말 것」을 지킨다. 원칙은 [원칙](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/principles.md), 문구는 [문구](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/content.md).
 5. 짝 문서의 「끝나면 확인할 것」을 돈다.
 
 ## 문서 사이트 주소 → 짝 문서
@@ -38,6 +38,8 @@
 
 - [개요](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/index.md)
 - [시작하기](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/getting-started.md)
+- [헤드리스 층](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/headless.md)
+- [Tailwind](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/tailwind.md)
 - [원칙](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/principles.md)
 - [컴포넌트](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components.md)
 - [템플릿](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/templates.md)
@@ -110,7 +112,7 @@
 - [NumberInput](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/NumberInput.md): 숫자 입력 칸과 빼기·더하기 단추. 범위·간격·단위를 갖고 천 단위 쉼표로 보인다.
 - [OtpInput](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/OtpInput.md): 인증번호 칸. 4·6자리를 한 칸씩 받고, 다 채우면 알린다.
 - [Radio](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Radio.md): 여럿 중 하나를 고르는 동그라미 묶음. 같은 `name`으로 묶인 것 중 하나만 켜진다.
-- [Select](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Select.md): 정해진 목록에서 하나를 고르는 칸. 기본 `select`를 쓰고, 스크립트가 그 위에 Armatura 목록 팝업(Menu와 같은 면)을 얹는다. 휴대폰에서는 같은 목록을 바닥 시트로 연다.
+- [Select](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Select.md): 정해진 목록에서 하나를 고르는 칸. 기본 `select`를 쓰고, 스크립트가 그 위에 Cherrie 목록 팝업(Menu와 같은 면)을 얹는다. 휴대폰에서는 같은 목록을 바닥 시트로 연다.
 - [SelectableCard](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/SelectableCard.md): 카드 전체를 눌러 고르는 선택지. 요금제·배송 방법처럼 설명이 붙는 선택에 쓴다.
 - [Slider](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Slider.md): 범위 입력. 네이티브 `input type="range"`를 꾸민 것으로, 끌어서 숫자 값을 고른다.
 - [Switch](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Switch.md): 바로 적용되는 켜기·끄기. 누르는 즉시 결과가 반영되는 설정에 쓴다.
@@ -203,7 +205,8 @@
 
 ## Optional
 
-- [규칙 요약 dist/AGENTS.armatura.md](https://yjun1806.github.io/armatura/dist/AGENTS.armatura.md): 제품 루트에 복사해 두는 한 파일 규칙 요약
+- [규칙 요약 dist/AGENTS.armatura.md](https://yjun1806.github.io/armatura/dist/AGENTS.armatura.md): CLI가 제품의 `cherrie/AGENTS.cherrie.md`로 넣는 한 파일 규칙 요약
+- [Tailwind 연결 파일 dist/tailwind.css](https://yjun1806.github.io/armatura/dist/tailwind.css): `cherrie/tailwind.css`의 내용. `@theme inline`과 별칭 변형
 - [컴포넌트 의존 목록 dist/components.json](https://yjun1806.github.io/armatura/dist/components.json): 부품마다 CSS 조각 · 스크립트 · 아이콘
 - [부품별 압축 파일 목록 dist/parts.json](https://yjun1806.github.io/armatura/dist/parts.json): 묶음 주소를 만드는 차례 · 파일마다 brotli 크기 · 부품마다 쓰는 파일
 - [토큰 원천 tokens.json](https://yjun1806.github.io/armatura/tokens.json)

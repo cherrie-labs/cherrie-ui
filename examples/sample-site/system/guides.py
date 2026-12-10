@@ -252,7 +252,9 @@ def walk_text(bl):
 # 두 절은 번호 대신 고정 id 를 써서, 전부터 있던 절의 id(u-1 먼저 읽을 것 · u-2 절차 · u-3 아티팩트에서 · u-4 하지 말 것)가 그대로다
 USING_PASTE = "AI 도구에 붙여 넣기"
 USING_CHECK = "내 코드가 규칙을 지키나"
-USING_FIXED_IDS = {USING_PASTE: "u-paste", USING_CHECK: "u-check"}
+# 0.2 에서 더한 네 절도 고정 id 다(Tailwind·TypeScript·옮기기·판)
+USING_FIXED_IDS = {USING_PASTE: "u-paste", USING_CHECK: "u-check", "Tailwind와 함께 쓰기": "u-tailwind", "TypeScript": "u-typescript",
+                   "0.1에서 옮기기": "u-migrate", "판": "u-version"}
 EXTEND = "변형하고 확장하는 법"
 
 
@@ -817,10 +819,37 @@ def readme_component(name):
     return {"summary": first, "markup": blocks(m.group(1)) if m else []}
 
 
+# ── 헤드리스 층 · Tailwind ─────────────────────────────
+
+# 저장소 문서 한 파일을 그대로 한 쪽으로 싣는 안내 쪽. (data.guides 의 열쇠, 원천, 절 id 접두)
+# 원천끼리의 링크([헤드리스 층](headless.md))는 문서 사이트의 그 쪽 주소로 바꾼다
+PLAIN_DOCS = [("headless", "docs/headless.md", "h"), ("tailwind", "docs/tailwind.md", "tw")]
+PLAIN_LINKS = {"headless.md": "headless.html", "tailwind.md": "tailwind.html", "../USING.md": "getting-started.html"}
+
+
+def relink_files(node):
+    def fix(s):
+        return re.sub(r"\]\(([\w./-]+\.md)(#[^)]*)?\)", lambda m: f"]({PLAIN_LINKS[m.group(1)]}{m.group(2) or ''})" if m.group(1) in PLAIN_LINKS else m.group(0), s)
+    if isinstance(node, dict):
+        return {k: (fix(v) if isinstance(v, str) and k == "text" else relink_files(v)) for k, v in node.items()}
+    if isinstance(node, list):
+        return [fix(x) if isinstance(x, str) else relink_files(x) for x in node]
+    return node
+
+
+def plain_doc(path, prefix):
+    """저장소 문서 한 파일 → {title, intro, sections, source}. 저장소 개발용 절·문장은 sections() 가 clean_md 로 걷어 낸다"""
+    doc, anchors = sections((ROOT / path).read_text(), prefix=prefix)
+    doc = relink_files(relink(doc, anchors))
+    doc["source"] = path
+    return doc
+
+
 def build(doc, comps, groups, classes):
     names = [c["name"] for c in comps]
     return {
         "using": using(),
+        **{key: plain_doc(path, prefix) for key, path, prefix in PLAIN_DOCS},
         "patterns": patterns(set(names), classes),
         "copy": copy_doc(),
         "foundations": foundations(doc),

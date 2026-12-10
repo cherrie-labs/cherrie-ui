@@ -6,7 +6,7 @@ build.py 가 부른다. 목록 파일을 따로 두지 않는다.
 - 견본 테마: themes/themes.json 이 있으면 그 목록. 없으면 빈 목록이고 놀이터는 기본 스타일만 보인다.
 
 놀이터의 편집 칸은 HTML 문서 한 벌을 통째로 담는다. 내려받은 파일과 공유한 주소가 편집 칸 글 그대로다.
-템플릿 미리보기(preview.html)는 components/standalone.js 로 Armatura 를 불러오는데, 놀이터 iframe(srcdoc)에서는
+템플릿 미리보기(preview.html)는 components/standalone.js 로 Cherrie 를 불러오는데, 놀이터 iframe(srcdoc)에서는
 그 스크립트의 상대 경로가 맞지 않는다. 그래서 standalone.js 줄을 tokens.css · bundle.css · bundle.js 세 줄로 바꾸고,
 나머지 상대 경로(images.js 등)를 놀이터 쪽 기준으로 다시 적는다. srcdoc 문서의 기준 주소는 놀이터 쪽 주소다.
 부품 예시도 상세 쪽 예시 틀(components/<부품>/preview.html) 기준 상대 주소라 같은 방식으로 다시 적는다.
@@ -100,14 +100,14 @@ def asset_files(codes, themes):
 
 
 def template_code(name, preview, comp_dir):
-    """템플릿 미리보기 → 놀이터 편집 칸에 넣을 HTML 문서. standalone.js 가 없으면 멈춘다(어디에 Armatura 를 넣을지 모른다)."""
+    """템플릿 미리보기 → 놀이터 편집 칸에 넣을 HTML 문서. standalone.js 가 없으면 멈춘다(어디에 Cherrie 를 넣을지 모른다)."""
     text = strip_dev_attrs(strip_agent_head(CARD_LINE.sub("", preview, count=1)))
     if not STANDALONE.search(text):
-        raise SystemExit(f"components/{name}/preview.html 에 <script src=\"../standalone.js\"></script> 가 없다. 놀이터가 Armatura 를 넣을 자리를 모른다.")
+        raise SystemExit(f"components/{name}/preview.html 에 <script src=\"../standalone.js\"></script> 가 없다. 놀이터가 Cherrie 를 넣을 자리를 모른다.")
     text = STANDALONE.sub("", text, count=1)
     text = rebase(text, comp_dir / name)
-    # Armatura 세 줄은 <head> 의 첫 <style> 앞(글꼴 링크 뒤), 없으면 </head> 앞이다. bundle.js 를 head 에 두는 것은
-    # standalone.js 와 같다: 본문 안 스크립트가 Armatura 를 바로 부를 수 있다
+    # Cherrie 세 줄은 <head> 의 첫 <style> 앞(글꼴 링크 뒤), 없으면 </head> 앞이다. bundle.js 를 head 에 두는 것은
+    # standalone.js 와 같다: 본문 안 스크립트가 Cherrie 를 바로 부를 수 있다
     head_end = text.find("</head>")
     style = text.find("<style", 0, head_end if head_end >= 0 else None)
     at = style if style >= 0 else head_end

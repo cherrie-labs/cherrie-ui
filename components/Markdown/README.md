@@ -31,7 +31,7 @@
 - DOMPurify 가 없으면 렌더를 거부하고 콘솔에 경고하며 원문을 글자로 보인다.
 - 제목에는 id 와 앵커(`#`)가 붙는다. 가리키면 나타난다.
 - 따옴표 제목(`![대체](x.png "설명")`, `[글](url "설명")`)은 `title` 말풍선으로 남기지 않는다. 휴대폰에는 마우스 올림이 없다. 문단에 그림 하나만 있으면 제목이 `figcaption` 이 된다. 글 사이 그림과 링크는 제목을 지우고, 요소 바로 뒤에 「(설명)」 글자(`cherrie-prose__title-note`)로 붙인다. 링크 글자와 같은 제목은 지우기만 한다.
-- ```` ```mermaid ```` 코드 블록은 Mermaid 뷰어로, 다른 코드 블록은 CodeBlock 으로 감싼다. 뷰어는 Armatura 렌더(Diagram 규칙, 흐름도·상태도·시퀀스의 지원 문법)를 먼저 시도하고, 지원 밖이면 mermaid 라이브러리로 그린다. 글 요소에 `data-mermaid-renderer="mermaid"` 를 주거나 `render(el, src, {mermaid: "mermaid"})` 로 부르면 Mermaid 로 강제한다. 뷰어(Mermaid 컴포넌트)가 없으면 Diagram 그림만 직접 넣고, 지원 밖이면 코드 블록으로 남는다. mermaid 라이브러리는 지원 밖 종류에만 필요하다.
+- ```` ```mermaid ```` 코드 블록은 Mermaid 뷰어로, 다른 코드 블록은 CodeBlock 으로 감싼다. 뷰어는 Cherrie 렌더(Diagram 규칙, 흐름도·상태도·시퀀스의 지원 문법)를 먼저 시도하고, 지원 밖이면 mermaid 라이브러리로 그린다. 글 요소에 `data-mermaid-renderer="mermaid"` 를 주거나 `render(el, src, {mermaid: "mermaid"})` 로 부르면 Mermaid 로 강제한다. 뷰어(Mermaid 컴포넌트)가 없으면 Diagram 그림만 직접 넣고, 지원 밖이면 코드 블록으로 남는다. mermaid 라이브러리는 지원 밖 종류에만 필요하다.
 - `data-cherrie="markdown"` 요소 속 `<script type="text/markdown">` 도 같은 길로 그린다.
 
 ## 움직임
