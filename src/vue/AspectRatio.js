@@ -5,11 +5,11 @@ import { cx } from "./shared.js";
 const AspectRatioRoot = defineComponent({
   name: "AspectRatio",
   inheritAttrs: false,
-  props: { as: { type: [String, Object, Function], default: undefined }, ratio: { type: [Boolean, String, Number], default: undefined } },
+  props: { as: { type: /** @type {import("vue").PropType<string | import("vue").Component>} */ ([String, Object, Function]), default: undefined }, ratio: { type: /** @type {import("vue").PropType<"1:1" | "4:3" | "16:9" | "21:9">} */ ([Boolean, String, Number]), default: undefined } },
   setup(props, { attrs, slots }) {
     return () => {
       const tag = props.as || "div";
-      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-aspect", {"1:1":"cherrie-aspect--1-1","4:3":"cherrie-aspect--4-3","16:9":"cherrie-aspect--16-9","21:9":"cherrie-aspect--21-9"}[props.ratio], attrs.class) }, slots.default ? slots.default() : []);
+      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-aspect", {"1:1":"cherrie-aspect--1-1","4:3":"cherrie-aspect--4-3","16:9":"cherrie-aspect--16-9","21:9":"cherrie-aspect--21-9"}[/** @type {NonNullable<typeof props.ratio>} */ (props.ratio)], attrs.class) }, slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : []);
     };
   }
 });
@@ -17,11 +17,11 @@ const AspectRatioRoot = defineComponent({
 const AspectRatioPlaceholder = defineComponent({
   name: "AspectRatioPlaceholder",
   inheritAttrs: false,
-  props: { as: { type: [String, Object, Function], default: undefined } },
+  props: { as: { type: /** @type {import("vue").PropType<string | import("vue").Component>} */ ([String, Object, Function]), default: undefined } },
   setup(props, { attrs, slots }) {
     return () => {
       const tag = props.as || "span";
-      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-aspect__placeholder", attrs.class) }, slots.default ? slots.default() : []);
+      return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...attrs, class: cx("cherrie-aspect__placeholder", attrs.class) }, slots.default ? /** @type {import("vue").Slot} */ (slots.default)() : []);
     };
   }
 });

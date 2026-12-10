@@ -5,9 +5,12 @@ import { cx } from "./shared.js";
 const h = React.createElement;
 
 /** Skeleton 자신(span) */
-const SkeletonRoot = React.forwardRef(function SkeletonRoot({ as, className, children, shape, ...props }, ref) {
+const SkeletonRoot = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps & { shape?: "circle" | "title" | "text" | "block" }} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function SkeletonRoot({ as, className, children, shape, ...props }, ref) {
   const tag = as || "span";
-  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-skeleton", {"circle":"cherrie-skeleton--circle","title":"cherrie-skeleton--title","text":"cherrie-skeleton--text","block":"cherrie-skeleton--block"}[shape], className) }, children);
+  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-skeleton", {"circle":"cherrie-skeleton--circle","title":"cherrie-skeleton--title","text":"cherrie-skeleton--text","block":"cherrie-skeleton--block"}[/** @type {NonNullable<typeof shape>} */ (shape)], className) }, children);
 });
 SkeletonRoot.displayName = "Skeleton";
 

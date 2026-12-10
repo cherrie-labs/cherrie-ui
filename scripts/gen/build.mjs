@@ -35,20 +35,34 @@ for (const name of iconNames(models)) {
 }
 out['src/design/icons.js'] = `${HEAD}/* 아이콘 등록부. 대응표가 부르는 아이콘(${Object.keys(icons).join(', ')})이 들어 있고, 앱이 쓰는 아이콘은 addIcons 로 더한다.
    그림은 Phosphor(MIT, vendor/phosphor)다. 굵기는 regular·bold 와 대응표 iconWeight 가 부른 것(blockquote 의 fill)만 넣는다 */
+/** 이름 → 굵기 → svg 안 그림 @type {Record<string, Record<string, string>>} */
 const ICONS = ${JSON.stringify(icons, null, 1)};
 
-/** 아이콘 더하기: { 이름: { regular, bold, fill } } (dist/parts/icons/*.min.js 의 Cherrie.iconData 와 같은 꼴) */
+/**
+ * 아이콘 더하기: { 이름: { regular, bold, fill } } (dist/parts/icons/*.min.js 의 Cherrie.iconData 와 같은 꼴)
+ * @param {Record<string, Partial<Record<"regular" | "bold" | "fill", string>>>} data
+ */
 export function addIcons(data) {
   Object.entries(data || {}).forEach(([name, set]) => { ICONS[name] = { ...(ICONS[name] || {}), ...set }; });
 }
 
-/** 있는 굵기(없으면 regular) */
+/**
+ * 있는 굵기(없으면 regular)
+ * @param {string} name
+ * @param {string | null} [weight]
+ * @returns {string}
+ */
 export function iconWeight(name, weight) {
   const set = ICONS[name] || {};
   return weight && set[weight] ? weight : "regular";
 }
 
-/** svg 안에 넣을 그림. 없는 아이콘이면 null */
+/**
+ * svg 안에 넣을 그림. 없는 아이콘이면 null
+ * @param {string} name
+ * @param {string | null} [weight]
+ * @returns {string | null}
+ */
 export function iconInner(name, weight) {
   const set = ICONS[name];
   return set ? set[iconWeight(name, weight)] || null : null;

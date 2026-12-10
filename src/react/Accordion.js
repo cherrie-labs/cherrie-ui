@@ -10,42 +10,63 @@ const h = React.createElement;
 const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: "Accordion" });
 
 /** 헤드리스 부위 root */
-const AccordionRoot = React.forwardRef(function AccordionRoot({ className, children, ...props }, ref) {
+const AccordionRoot = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function AccordionRoot({ className, children, ...props }, ref) {
   return h(H.Root, { ...props, ref, className: cx("cherrie-accordion", className) }, children);
 });
 AccordionRoot.displayName = "Accordion.Root";
 
 /** 헤드리스 부위 item */
-const AccordionItem = React.forwardRef(function AccordionItem({ className, children, ...props }, ref) {
+const AccordionItem = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function AccordionItem({ className, children, ...props }, ref) {
   return h(H.Item, { ...props, ref, className: cx("cherrie-accordion__item", className) }, children);
 });
 AccordionItem.displayName = "Accordion.Item";
 
 /** 헤드리스 부위 trigger */
-const AccordionTrigger = React.forwardRef(function AccordionTrigger({ className, children, ...props }, ref) {
+const AccordionTrigger = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function AccordionTrigger({ className, children, ...props }, ref) {
   return h(H.Trigger, { ...props, ref, className: cx("cherrie-accordion__trigger", className) }, children);
 });
 AccordionTrigger.displayName = "Accordion.Trigger";
 
 /** 디자인만의 부위(span) */
-const AccordionTitle = React.forwardRef(function AccordionTitle({ as, className, children, ...props }, ref) {
+const AccordionTitle = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function AccordionTitle({ as, className, children, ...props }, ref) {
   return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-accordion__title", className) }, children);
 });
 AccordionTitle.displayName = "Accordion.Title";
 
 /** 디자인만의 부위(div). 열리고 닫히는 높이를 움직이는 감싸개 */
-const AccordionPanel = React.forwardRef(function AccordionPanel({ as, className, children, ...props }, ref) {
+const AccordionPanel = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function AccordionPanel({ as, className, children, ...props }, ref) {
   return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-accordion__inner", className) }, children);
 });
 AccordionPanel.displayName = "Accordion.Panel";
 
 /** 디자인만의 부위(div) */
-const AccordionContent = React.forwardRef(function AccordionContent({ as, className, children, ...props }, ref) {
+const AccordionContent = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function AccordionContent({ as, className, children, ...props }, ref) {
   return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-accordion__content", className) }, children);
 });
 AccordionContent.displayName = "Accordion.Content";
 
-/** 공급자. DOM 을 그리지 않는다. 옵션(없음)·제어 값(value)·on<사건> 을 prop 으로 받는다 */
+/**
+ * 공급자. DOM 을 그리지 않는다. 옵션(없음)·제어 값(value)·on<사건> 을 prop 으로 받는다
+ * @param {import("../headless/react/index.js").ProviderProps} props
+ */
 export function Accordion(props) {
   return h(H, props);
 }

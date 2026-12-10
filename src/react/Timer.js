@@ -10,42 +10,63 @@ const h = React.createElement;
 const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: "Timer" });
 
 /** 헤드리스 부위 live. 끝나면 알리는 칸. 헤드리스가 뿌리 끝에 만든다 */
-const TimerLive = React.forwardRef(function TimerLive({ className, children, ...props }, ref) {
+const TimerLive = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function TimerLive({ className, children, ...props }, ref) {
   return h(H.Live, { ...props, ref, className: cx("cherrie-sr-only", className) }, children);
 });
 TimerLive.displayName = "Timer.Live";
 
 /** 헤드리스 부위 root. variant="resend" 는 「N초 뒤 다시」 꼴(다시 보내기 단추 옆 작은 초 글자) */
-const TimerRoot = React.forwardRef(function TimerRoot({ className, children, size, variant, ...props }, ref) {
-  return h(H.Root, { ...props, ref, className: cx("cherrie-timer", {"sm":"cherrie-timer--sm"}[size], {"resend":"cherrie-timer-resend"}[variant], className) }, children, h(TimerLive));
+const TimerRoot = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps & { size?: "sm", variant?: "resend" }} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function TimerRoot({ className, children, size, variant, ...props }, ref) {
+  return h(H.Root, { ...props, ref, className: cx("cherrie-timer", {"sm":"cherrie-timer--sm"}[/** @type {NonNullable<typeof size>} */ (size)], {"resend":"cherrie-timer-resend"}[/** @type {NonNullable<typeof variant>} */ (variant)], className) }, children, h(TimerLive));
 });
 TimerRoot.displayName = "Timer.Root";
 
 /** 헤드리스 부위 display. 시간 글자. data-format="seconds" 면 남은 초 수만 */
-const TimerDisplay = React.forwardRef(function TimerDisplay({ className, children, ...props }, ref) {
+const TimerDisplay = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function TimerDisplay({ className, children, ...props }, ref) {
   return h(H.Display, { "role": "timer", ...props, ref, className: cx("cherrie-timer__display", className) }, children);
 });
 TimerDisplay.displayName = "Timer.Display";
 
 /** 디자인만의 부위(div) */
-const TimerActions = React.forwardRef(function TimerActions({ as, className, children, ...props }, ref) {
+const TimerActions = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function TimerActions({ as, className, children, ...props }, ref) {
   return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-timer__actions", className) }, children);
 });
 TimerActions.displayName = "Timer.Actions";
 
 /** 헤드리스 부위 action. data-timer-action 에 toggle·reset·restart. 모양은 Button 을 작성자가 고른다 */
-const TimerAction = React.forwardRef(function TimerAction({ className, children, ...props }, ref) {
+const TimerAction = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function TimerAction({ className, children, ...props }, ref) {
   return h(H.Action, { "type": "button", ...props, ref, className: cx(className) }, children);
 });
 TimerAction.displayName = "Timer.Action";
 
 /** 헤드리스 부위 when. data-timer-when 의 상태(idle running paused ended)일 때만 보인다. variant="count" 는 「N초 뒤 다시」의 초 글자 줄 */
-const TimerWhen = React.forwardRef(function TimerWhen({ className, children, variant, ...props }, ref) {
-  return h(H.When, { ...props, ref, className: cx({"count":"cherrie-timer-resend__count"}[variant], className) }, children);
+const TimerWhen = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps & { variant?: "count" }} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function TimerWhen({ className, children, variant, ...props }, ref) {
+  return h(H.When, { ...props, ref, className: cx({"count":"cherrie-timer-resend__count"}[/** @type {NonNullable<typeof variant>} */ (variant)], className) }, children);
 });
 TimerWhen.displayName = "Timer.When";
 
-/** 공급자. DOM 을 그리지 않는다. 옵션(mode, duration, warnAt, autostart, endLabel)·제어 값(없음)·on<사건> 을 prop 으로 받는다 */
+/**
+ * 공급자. DOM 을 그리지 않는다. 옵션(mode, duration, warnAt, autostart, endLabel)·제어 값(없음)·on<사건> 을 prop 으로 받는다
+ * @param {import("../headless/react/index.js").ProviderProps} props
+ */
 export function Timer(props) {
   return h(H, props);
 }

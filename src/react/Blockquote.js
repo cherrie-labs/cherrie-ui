@@ -5,27 +5,39 @@ import { cx, icon } from "./shared.js";
 const h = React.createElement;
 
 /** Blockquote 자신(figure) */
-const BlockquoteRoot = React.forwardRef(function BlockquoteRoot({ as, className, children, pull, ...props }, ref) {
+const BlockquoteRoot = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps & { pull?: boolean }} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function BlockquoteRoot({ as, className, children, pull, ...props }, ref) {
   const tag = as || "figure";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-blockquote", pull && "cherrie-blockquote--pull", className) }, children);
 });
 BlockquoteRoot.displayName = "Blockquote";
 
 /** 부위(svg). 부위 자신이 아이콘(svg)이다 */
-const BlockquoteMark = React.forwardRef(function BlockquoteMark({ as, className, children, ...props }, ref) {
+const BlockquoteMark = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function BlockquoteMark({ as, className, children, ...props }, ref) {
   return icon("quotes", "fill", { ...props, ref, className: cx("cherrie-blockquote__mark", className) });
 });
 BlockquoteMark.displayName = "Blockquote.Mark";
 
 /** 부위(blockquote) */
-const BlockquoteBody = React.forwardRef(function BlockquoteBody({ as, className, children, ...props }, ref) {
+const BlockquoteBody = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function BlockquoteBody({ as, className, children, ...props }, ref) {
   const tag = as || "blockquote";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-blockquote__body", className) }, children);
 });
 BlockquoteBody.displayName = "Blockquote.Body";
 
 /** 부위(figcaption) */
-const BlockquoteCite = React.forwardRef(function BlockquoteCite({ as, className, children, ...props }, ref) {
+const BlockquoteCite = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function BlockquoteCite({ as, className, children, ...props }, ref) {
   const tag = as || "figcaption";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-blockquote__cite", className) }, children);
 });

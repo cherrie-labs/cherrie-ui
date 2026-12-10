@@ -10,54 +10,81 @@ const h = React.createElement;
 const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: "Stepper" });
 
 /** 헤드리스 부위 root */
-const StepperRoot = React.forwardRef(function StepperRoot({ className, children, orientation, ...props }, ref) {
-  return h(H.Root, { ...props, ref, className: cx("cherrie-stepper", {"vertical":"cherrie-stepper--vertical"}[orientation], className) }, children);
+const StepperRoot = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps & { orientation?: "vertical" }} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function StepperRoot({ className, children, orientation, ...props }, ref) {
+  return h(H.Root, { ...props, ref, className: cx("cherrie-stepper", {"vertical":"cherrie-stepper--vertical"}[/** @type {NonNullable<typeof orientation>} */ (orientation)], className) }, children);
 });
 StepperRoot.displayName = "Stepper.Root";
 
 /** 헤드리스 부위 step */
-const StepperStep = React.forwardRef(function StepperStep({ className, children, ...props }, ref) {
+const StepperStep = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function StepperStep({ className, children, ...props }, ref) {
   return h(H.Step, { ...props, ref, className: cx("cherrie-stepper__step", className) }, children);
 });
 StepperStep.displayName = "Stepper.Step";
 
 /** 디자인만의 부위(span) */
-const StepperMarker = React.forwardRef(function StepperMarker({ as, className, children, ...props }, ref) {
+const StepperMarker = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function StepperMarker({ as, className, children, ...props }, ref) {
   return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-stepper__marker", className) }, children);
 });
 StepperMarker.displayName = "Stepper.Marker";
 
 /** 디자인만의 부위(span) */
-const StepperNumber = React.forwardRef(function StepperNumber({ as, className, children, ...props }, ref) {
+const StepperNumber = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function StepperNumber({ as, className, children, ...props }, ref) {
   return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), "aria-hidden": "true", ...props, ref, className: cx("cherrie-stepper__num", className) }, children);
 });
 StepperNumber.displayName = "Stepper.Number";
 
 /** 디자인만의 부위(span) */
-const StepperBody = React.forwardRef(function StepperBody({ as, className, children, ...props }, ref) {
+const StepperBody = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function StepperBody({ as, className, children, ...props }, ref) {
   return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-stepper__body", className) }, children);
 });
 StepperBody.displayName = "Stepper.Body";
 
 /** 디자인만의 부위(span) */
-const StepperTitle = React.forwardRef(function StepperTitle({ as, className, children, ...props }, ref) {
+const StepperTitle = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function StepperTitle({ as, className, children, ...props }, ref) {
   return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-stepper__title", className) }, children);
 });
 StepperTitle.displayName = "Stepper.Title";
 
 /** 헤드리스 부위 status. 화면 낭독기용 상태 글자. 헤드리스가 채운다 */
-const StepperStatus = React.forwardRef(function StepperStatus({ className, children, ...props }, ref) {
+const StepperStatus = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function StepperStatus({ className, children, ...props }, ref) {
   return h(H.Status, { ...props, ref, className: cx("cherrie-sr-only", "cherrie-stepper__status", className) }, children);
 });
 StepperStatus.displayName = "Stepper.Status";
 
 /** 디자인만의 부위(span) */
-const StepperDescription = React.forwardRef(function StepperDescription({ as, className, children, ...props }, ref) {
+const StepperDescription = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function StepperDescription({ as, className, children, ...props }, ref) {
   return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-stepper__desc", className) }, children);
 });
 StepperDescription.displayName = "Stepper.Description";
 
-/** 공급자. DOM 을 그리지 않는다. 옵션(step, labelDone, labelCurrent, labelUpcoming)·제어 값(step)·on<사건> 을 prop 으로 받는다 */
+/**
+ * 공급자. DOM 을 그리지 않는다. 옵션(step, labelDone, labelCurrent, labelUpcoming)·제어 값(step)·on<사건> 을 prop 으로 받는다
+ * @param {import("../headless/react/index.js").ProviderProps} props
+ */
 export function Stepper(props) {
   return h(H, props);
 }

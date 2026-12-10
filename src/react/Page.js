@@ -5,84 +5,120 @@ import { cx } from "./shared.js";
 const h = React.createElement;
 
 /** Page 자신(div). 틀·폭·밀도는 data-frame·data-width·data-density 로 준다. 본문 영역이면 as="main" */
-const PageRoot = React.forwardRef(function PageRoot({ as, className, children, ...props }, ref) {
+const PageRoot = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function PageRoot({ as, className, children, ...props }, ref) {
   const tag = as || "div";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-page", className) }, children);
 });
 PageRoot.displayName = "Page";
 
 /** 부위(div) */
-const PageBody = React.forwardRef(function PageBody({ as, className, children, ...props }, ref) {
+const PageBody = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function PageBody({ as, className, children, ...props }, ref) {
   const tag = as || "div";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-page__body", className) }, children);
 });
 PageBody.displayName = "Page.Body";
 
 /** 부위(aside) */
-const PageAside = React.forwardRef(function PageAside({ as, className, children, side, ...props }, ref) {
+const PageAside = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps & { side?: "end" }} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function PageAside({ as, className, children, side, ...props }, ref) {
   const tag = as || "aside";
-  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-page__aside", {"end":"cherrie-page__aside--end"}[side], className) }, children);
+  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-page__aside", {"end":"cherrie-page__aside--end"}[/** @type {NonNullable<typeof side>} */ (side)], className) }, children);
 });
 PageAside.displayName = "Page.Aside";
 
 /** 부위(header) */
-const PageHeader = React.forwardRef(function PageHeader({ as, className, children, ...props }, ref) {
+const PageHeader = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function PageHeader({ as, className, children, ...props }, ref) {
   const tag = as || "header";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-page-header", className) }, children);
 });
 PageHeader.displayName = "Page.Header";
 
 /** 부위(div) */
-const PageHeaderRow = React.forwardRef(function PageHeaderRow({ as, className, children, ...props }, ref) {
+const PageHeaderRow = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function PageHeaderRow({ as, className, children, ...props }, ref) {
   const tag = as || "div";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-page-header__row", className) }, children);
 });
 PageHeaderRow.displayName = "Page.HeaderRow";
 
 /** 부위(p) */
-const PageLabel = React.forwardRef(function PageLabel({ as, className, children, ...props }, ref) {
+const PageLabel = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function PageLabel({ as, className, children, ...props }, ref) {
   const tag = as || "p";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-page-header__label", className) }, children);
 });
 PageLabel.displayName = "Page.Label";
 
 /** 부위(h1) */
-const PageTitle = React.forwardRef(function PageTitle({ as, className, children, ...props }, ref) {
+const PageTitle = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function PageTitle({ as, className, children, ...props }, ref) {
   const tag = as || "h1";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-page-header__title", className) }, children);
 });
 PageTitle.displayName = "Page.Title";
 
 /** 부위(p) */
-const PageDescription = React.forwardRef(function PageDescription({ as, className, children, ...props }, ref) {
+const PageDescription = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function PageDescription({ as, className, children, ...props }, ref) {
   const tag = as || "p";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-page-header__desc", className) }, children);
 });
 PageDescription.displayName = "Page.Description";
 
 /** 부위(div) */
-const PageMeta = React.forwardRef(function PageMeta({ as, className, children, ...props }, ref) {
+const PageMeta = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function PageMeta({ as, className, children, ...props }, ref) {
   const tag = as || "div";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-page-header__meta", className) }, children);
 });
 PageMeta.displayName = "Page.Meta";
 
 /** 부위(div) */
-const PageActions = React.forwardRef(function PageActions({ as, className, children, ...props }, ref) {
+const PageActions = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function PageActions({ as, className, children, ...props }, ref) {
   const tag = as || "div";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-page-header__actions", className) }, children);
 });
 PageActions.displayName = "Page.Actions";
 
 /** 부위(div). fold="lg" 는 탐색이 서랍으로 접히는 폭을 1023px 이하로 넓힌다 */
-const PageShell = React.forwardRef(function PageShell({ as, className, children, fold, ...props }, ref) {
+const PageShell = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps & { fold?: "lg" }} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function PageShell({ as, className, children, fold, ...props }, ref) {
   const tag = as || "div";
-  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-page-shell", {"lg":"cherrie-page-shell--fold-lg"}[fold], className) }, children);
+  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-page-shell", {"lg":"cherrie-page-shell--fold-lg"}[/** @type {NonNullable<typeof fold>} */ (fold)], className) }, children);
 });
 PageShell.displayName = "Page.Shell";
 
 /** 부위(nav) */
-const PageShellNav = React.forwardRef(function PageShellNav({ as, className, children, ...props }, ref) {
+const PageShellNav = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function PageShellNav({ as, className, children, ...props }, ref) {
   const tag = as || "nav";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-page-shell__nav", className) }, children);
 });

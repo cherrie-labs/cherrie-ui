@@ -10,60 +10,90 @@ const h = React.createElement;
 const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: "HoverCard" });
 
 /** 헤드리스 부위 root. 트리거와 카드를 감싸는 기준 상자 */
-const HoverCardAnchor = React.forwardRef(function HoverCardAnchor({ className, children, ...props }, ref) {
+const HoverCardAnchor = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function HoverCardAnchor({ className, children, ...props }, ref) {
   return h(H.Root, { ...props, ref, className: cx("cherrie-hover-card-anchor", className) }, children);
 });
 HoverCardAnchor.displayName = "HoverCard.Anchor";
 
 /** 헤드리스 부위 trigger. 링크·아바타. 모양은 Link·Avatar 를 작성자가 고른다 */
-const HoverCardTrigger = React.forwardRef(function HoverCardTrigger({ className, children, ...props }, ref) {
+const HoverCardTrigger = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function HoverCardTrigger({ className, children, ...props }, ref) {
   return h(H.Trigger, { ...props, ref, className: cx(className) }, children);
 });
 HoverCardTrigger.displayName = "HoverCard.Trigger";
 
 /** 헤드리스 부위 card */
-const HoverCardContent = React.forwardRef(function HoverCardContent({ className, children, ...props }, ref) {
+const HoverCardContent = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function HoverCardContent({ className, children, ...props }, ref) {
   return h(H.Card, { ...props, ref, className: cx("cherrie-hover-card", className) }, children);
 });
 HoverCardContent.displayName = "HoverCard.Content";
 
 /** 디자인만의 부위(span) */
-const HoverCardHeader = React.forwardRef(function HoverCardHeader({ as, className, children, ...props }, ref) {
+const HoverCardHeader = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function HoverCardHeader({ as, className, children, ...props }, ref) {
   return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-hover-card__head", className) }, children);
 });
 HoverCardHeader.displayName = "HoverCard.Header";
 
 /** 디자인만의 부위(span) */
-const HoverCardWho = React.forwardRef(function HoverCardWho({ as, className, children, ...props }, ref) {
+const HoverCardWho = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function HoverCardWho({ as, className, children, ...props }, ref) {
   return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-hover-card__who", className) }, children);
 });
 HoverCardWho.displayName = "HoverCard.Who";
 
 /** 디자인만의 부위(span) */
-const HoverCardName = React.forwardRef(function HoverCardName({ as, className, children, ...props }, ref) {
+const HoverCardName = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function HoverCardName({ as, className, children, ...props }, ref) {
   return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-hover-card__name", className) }, children);
 });
 HoverCardName.displayName = "HoverCard.Name";
 
 /** 디자인만의 부위(span) */
-const HoverCardMeta = React.forwardRef(function HoverCardMeta({ as, className, children, ...props }, ref) {
+const HoverCardMeta = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function HoverCardMeta({ as, className, children, ...props }, ref) {
   return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-hover-card__meta", className) }, children);
 });
 HoverCardMeta.displayName = "HoverCard.Meta";
 
 /** 디자인만의 부위(span) */
-const HoverCardBody = React.forwardRef(function HoverCardBody({ as, className, children, ...props }, ref) {
+const HoverCardBody = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function HoverCardBody({ as, className, children, ...props }, ref) {
   return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-hover-card__body", className) }, children);
 });
 HoverCardBody.displayName = "HoverCard.Body";
 
 /** 디자인만의 부위(span) */
-const HoverCardFooter = React.forwardRef(function HoverCardFooter({ as, className, children, ...props }, ref) {
+const HoverCardFooter = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function HoverCardFooter({ as, className, children, ...props }, ref) {
   return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-hover-card__foot", className) }, children);
 });
 HoverCardFooter.displayName = "HoverCard.Footer";
 
-/** 공급자. DOM 을 그리지 않는다. 옵션(openDelay, closeDelay, popover, role)·제어 값(open)·on<사건> 을 prop 으로 받는다 */
+/**
+ * 공급자. DOM 을 그리지 않는다. 옵션(openDelay, closeDelay, popover, role)·제어 값(open)·on<사건> 을 prop 으로 받는다
+ * @param {import("../headless/react/index.js").ProviderProps} props
+ */
 export function HoverCard(props) {
   return h(H, props);
 }

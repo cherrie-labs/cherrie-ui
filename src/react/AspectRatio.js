@@ -5,14 +5,20 @@ import { cx } from "./shared.js";
 const h = React.createElement;
 
 /** AspectRatio 자신(div) */
-const AspectRatioRoot = React.forwardRef(function AspectRatioRoot({ as, className, children, ratio, ...props }, ref) {
+const AspectRatioRoot = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps & { ratio?: "1:1" | "4:3" | "16:9" | "21:9" }} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function AspectRatioRoot({ as, className, children, ratio, ...props }, ref) {
   const tag = as || "div";
-  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-aspect", {"1:1":"cherrie-aspect--1-1","4:3":"cherrie-aspect--4-3","16:9":"cherrie-aspect--16-9","21:9":"cherrie-aspect--21-9"}[ratio], className) }, children);
+  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-aspect", {"1:1":"cherrie-aspect--1-1","4:3":"cherrie-aspect--4-3","16:9":"cherrie-aspect--16-9","21:9":"cherrie-aspect--21-9"}[/** @type {NonNullable<typeof ratio>} */ (ratio)], className) }, children);
 });
 AspectRatioRoot.displayName = "AspectRatio";
 
 /** 부위(span) */
-const AspectRatioPlaceholder = React.forwardRef(function AspectRatioPlaceholder({ as, className, children, ...props }, ref) {
+const AspectRatioPlaceholder = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function AspectRatioPlaceholder({ as, className, children, ...props }, ref) {
   const tag = as || "span";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-aspect__placeholder", className) }, children);
 });

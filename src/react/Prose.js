@@ -5,28 +5,40 @@ import { cx } from "./shared.js";
 const h = React.createElement;
 
 /** Prose 자신(div). 마크다운이 바꾼 HTML 이나 글 덩어리를 읽는 글 스타일로 감싼다 */
-const ProseRoot = React.forwardRef(function ProseRoot({ as, className, children, size, nested, raw, ...props }, ref) {
+const ProseRoot = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps & { size?: "sm", nested?: boolean, raw?: boolean }} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function ProseRoot({ as, className, children, size, nested, raw, ...props }, ref) {
   const tag = as || "div";
-  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-prose", {"sm":"cherrie-prose--sm"}[size], nested && "cherrie-prose--nested", raw && "cherrie-prose--raw", className) }, children);
+  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-prose", {"sm":"cherrie-prose--sm"}[/** @type {NonNullable<typeof size>} */ (size)], nested && "cherrie-prose--nested", raw && "cherrie-prose--raw", className) }, children);
 });
 ProseRoot.displayName = "Prose";
 
 /** 부위(a) */
-const ProseAnchor = React.forwardRef(function ProseAnchor({ as, className, children, ...props }, ref) {
+const ProseAnchor = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function ProseAnchor({ as, className, children, ...props }, ref) {
   const tag = as || "a";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-prose__anchor", className) }, children);
 });
 ProseAnchor.displayName = "Prose.Anchor";
 
 /** 부위(span). 따옴표 제목을 요소 뒤 「(설명)」 글자로 붙인다 */
-const ProseTitleNote = React.forwardRef(function ProseTitleNote({ as, className, children, ...props }, ref) {
+const ProseTitleNote = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function ProseTitleNote({ as, className, children, ...props }, ref) {
   const tag = as || "span";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-prose__title-note", className) }, children);
 });
 ProseTitleNote.displayName = "Prose.TitleNote";
 
 /** 부위(div) */
-const ProseScroll = React.forwardRef(function ProseScroll({ as, className, children, ...props }, ref) {
+const ProseScroll = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function ProseScroll({ as, className, children, ...props }, ref) {
   const tag = as || "div";
   return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-prose__scroll", className) }, children);
 });

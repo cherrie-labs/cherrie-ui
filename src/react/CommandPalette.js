@@ -10,90 +10,135 @@ const h = React.createElement;
 const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: "CommandPalette" });
 
 /** 헤드리스 부위 emptyTitle. 헤드리스가 만드는 빈 상태 제목. 루트의 data-empty-title 이 틀이다({q} 는 검색어) */
-const CommandPaletteEmptyTitle = React.forwardRef(function CommandPaletteEmptyTitle({ className, children, ...props }, ref) {
+const CommandPaletteEmptyTitle = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function CommandPaletteEmptyTitle({ className, children, ...props }, ref) {
   return h(React.Fragment, null, h(H.EmptyTitle, { ...props, ref, className: cx("cherrie-empty__title", className) }, children), h(CommandPaletteEmptyText));
 });
 CommandPaletteEmptyTitle.displayName = "CommandPalette.EmptyTitle";
 
 /** 헤드리스 부위 emptyText. 헤드리스가 만드는 빈 상태 설명. 루트의 data-empty-text 가 틀이다 */
-const CommandPaletteEmptyText = React.forwardRef(function CommandPaletteEmptyText({ className, children, ...props }, ref) {
+const CommandPaletteEmptyText = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function CommandPaletteEmptyText({ className, children, ...props }, ref) {
   return h(H.EmptyText, { ...props, ref, className: cx("cherrie-empty__text", className) }, children);
 });
 CommandPaletteEmptyText.displayName = "CommandPalette.EmptyText";
 
 /** 헤드리스 부위 status. 결과 수를 읽어 주는 알림 칸. 없으면 헤드리스가 만든다 */
-const CommandPaletteStatus = React.forwardRef(function CommandPaletteStatus({ className, children, ...props }, ref) {
+const CommandPaletteStatus = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function CommandPaletteStatus({ className, children, ...props }, ref) {
   return h(H.Status, { ...props, ref, className: cx("cherrie-command-palette__status", className) }, children);
 });
 CommandPaletteStatus.displayName = "CommandPalette.Status";
 
 /** 헤드리스 부위 opener. 여는 단추. 모양은 Button 을 작성자가 고른다. ⌘K / Ctrl+K 로도 열린다 */
-const CommandPaletteTrigger = React.forwardRef(function CommandPaletteTrigger({ className, children, ...props }, ref) {
+const CommandPaletteTrigger = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function CommandPaletteTrigger({ className, children, ...props }, ref) {
   return h(H.Opener, { "type": "button", ...props, ref, className: cx(className) }, children);
 });
 CommandPaletteTrigger.displayName = "CommandPalette.Trigger";
 
 /** 헤드리스 부위 root */
-const CommandPaletteOverlay = React.forwardRef(function CommandPaletteOverlay({ className, children, ...props }, ref) {
+const CommandPaletteOverlay = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function CommandPaletteOverlay({ className, children, ...props }, ref) {
   return h(H.Root, { "aria-label": "명령 팔레트", ...props, ref, className: cx("cherrie-command-palette", className) }, children);
 });
 CommandPaletteOverlay.displayName = "CommandPalette.Overlay";
 
 /** 헤드리스 부위 panel */
-const CommandPaletteContent = React.forwardRef(function CommandPaletteContent({ className, children, ...props }, ref) {
+const CommandPaletteContent = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function CommandPaletteContent({ className, children, ...props }, ref) {
   return h(H.Panel, { ...props, ref, className: cx("cherrie-command-palette__panel", className) }, children, h(CommandPaletteStatus));
 });
 CommandPaletteContent.displayName = "CommandPalette.Content";
 
 /** 디자인만의 부위(div). 검색 칸 줄. 앞에 돋보기 아이콘을 작성자가 둔다 */
-const CommandPaletteSearch = React.forwardRef(function CommandPaletteSearch({ as, className, children, ...props }, ref) {
+const CommandPaletteSearch = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function CommandPaletteSearch({ as, className, children, ...props }, ref) {
   return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-command-palette__search", className) }, children);
 });
 CommandPaletteSearch.displayName = "CommandPalette.Search";
 
 /** 헤드리스 부위 crumb */
-const CommandPaletteCrumb = React.forwardRef(function CommandPaletteCrumb({ className, children, ...props }, ref) {
+const CommandPaletteCrumb = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function CommandPaletteCrumb({ className, children, ...props }, ref) {
   return h(H.Crumb, { "hidden": true, ...props, ref, className: cx("cherrie-command-palette__crumb", className) }, children);
 });
 CommandPaletteCrumb.displayName = "CommandPalette.Crumb";
 
 /** 헤드리스 부위 input. 맨 위 단계의 자리 글은 네이티브 placeholder 로 준다(단계 안에서는 코어가 「… 안에서 검색」으로 바꾸고, 맨 위로 오면 되돌린다) */
-const CommandPaletteInput = React.forwardRef(function CommandPaletteInput({ className, children, ...props }, ref) {
+const CommandPaletteInput = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function CommandPaletteInput({ className, children, ...props }, ref) {
   return h(H.Input, { "type": "text", ...props, ref, className: cx("cherrie-command-palette__input", className) }, children);
 });
 CommandPaletteInput.displayName = "CommandPalette.Input";
 
 /** 헤드리스 부위 list */
-const CommandPaletteList = React.forwardRef(function CommandPaletteList({ className, children, ...props }, ref) {
+const CommandPaletteList = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function CommandPaletteList({ className, children, ...props }, ref) {
   return h(H.List, { ...props, ref, className: cx("cherrie-command-palette__list", className) }, children);
 });
 CommandPaletteList.displayName = "CommandPalette.List";
 
 /** 헤드리스 부위 empty */
-const CommandPaletteEmpty = React.forwardRef(function CommandPaletteEmpty({ className, children, ...props }, ref) {
+const CommandPaletteEmpty = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function CommandPaletteEmpty({ className, children, ...props }, ref) {
   return h(H.Empty, { "hidden": true, ...props, ref, className: cx("cherrie-command-palette__empty", "cherrie-empty", className) }, h(CommandPaletteEmptyTitle), children);
 });
 CommandPaletteEmpty.displayName = "CommandPalette.Empty";
 
 /** 디자인만의 부위(div). 빈 상태 아래의 단추 자리(작성자가 둔다) */
-const CommandPaletteEmptyActions = React.forwardRef(function CommandPaletteEmptyActions({ as, className, children, ...props }, ref) {
+const CommandPaletteEmptyActions = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function CommandPaletteEmptyActions({ as, className, children, ...props }, ref) {
   return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-empty__actions", className) }, children);
 });
 CommandPaletteEmptyActions.displayName = "CommandPalette.EmptyActions";
 
 /** 디자인만의 부위(div) */
-const CommandPaletteFooter = React.forwardRef(function CommandPaletteFooter({ as, className, children, ...props }, ref) {
+const CommandPaletteFooter = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function CommandPaletteFooter({ as, className, children, ...props }, ref) {
   return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-command-palette__foot", className) }, children);
 });
 CommandPaletteFooter.displayName = "CommandPalette.Footer";
 
 /** 헤드리스 부위 closer */
-const CommandPaletteClose = React.forwardRef(function CommandPaletteClose({ className, children, ...props }, ref) {
+const CommandPaletteClose = React.forwardRef(/**
+ * @param {import("./shared.js").PartProps} props
+ * @param {React.ForwardedRef<Element>} ref
+ */ function CommandPaletteClose({ className, children, ...props }, ref) {
   return h(H.Closer, { "type": "button", ...props, ref, className: cx(className) }, children);
 });
 CommandPaletteClose.displayName = "CommandPalette.Close";
 
-/** 공급자. DOM 을 그리지 않는다. 옵션(variant, open, listId, placeholder, emptyTitle, emptyText, shortcut)·제어 값(open)·on<사건> 을 prop 으로 받는다 */
+/**
+ * 공급자. DOM 을 그리지 않는다. 옵션(variant, open, listId, placeholder, emptyTitle, emptyText, shortcut)·제어 값(open)·on<사건> 을 prop 으로 받는다
+ * @param {import("../headless/react/index.js").ProviderProps} props
+ */
 export function CommandPalette(props) {
   return h(H, props);
 }
