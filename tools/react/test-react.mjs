@@ -4,7 +4,7 @@
 //   node tools/react/test-react.mjs --quick        React 19 한 판만
 //   node tools/react/test-react.mjs --shots <폴더>  캡처를 남긴다
 //   node tools/react/test-react.mjs --component Menu  고른 부품만(견주기·SSR)
-//   node tools/react/test-react.mjs --only tailwind  한 절만(types · ssr · compare · controlled · vue · tailwind)
+//   node tools/react/test-react.mjs --only tailwind  한 절만(types · ssr · compare · controlled · edge · vue · tailwind)
 // 장면(걸음)은 헤드리스 바닐라 시험과 같은 것(tools/headless/scenarios.mjs)을 쓴다.
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
@@ -199,6 +199,96 @@ try {
     errors.forEach(e => fail(`제어 값(React ${v}) 콘솔: ${e}`));
     await page.close();
     console.log(`${results.every(Boolean) && !errors.length ? 'PASS' : 'FAIL'}: 제어·비제어 값과 여러 루트(React ${v}) — 확인 ${results.length}개`);
+  }
+
+  /* 5-1. 경계 장면(반대 검토의 재현). 제어 값은 요청-승인: 사용자 조작은 on<값>Change 만 내고 부모가 값을 바꾸기 전에는 효과가 없다 */
+  for (const [v, q] of want('edge') ? (quick ? [['19', '']] : [['19', ''], ['18', '?react=18']]) : []) {
+    const { page, errors } = await open(`/tools/react/edge.html${q}`, { ready: 'html[data-react-ready]' });
+    const results = [];
+    const check = (ok, msg) => { results.push(ok); if (!ok) fail(`경계(React ${v}): ${msg}`); };
+    const T = () => page.evaluate(() => ({ log: window.T.log.splice(0), seen: JSON.parse(JSON.stringify(window.T.seen)) }));
+    const el = (id, f) => page.evaluate(([i, src]) => { const e = document.getElementById(i); return e ? new Function('e', `return (${src})(e)`)(e) : null; }, [id, String(f)]);
+    const w = ms => page.waitForTimeout(ms);
+    // 누르지 못하면(모달에 가림) 확인 실패로 적고 다음으로 간다
+    const tap = sel => page.click(sel, { timeout: 1000 }).catch(() => check(false, `${sel} 을 누를 수 없다`));
+    await w(300);
+    let t = await T();
+    check(!t.log.some(l => /Maximum update depth|UNCAUGHT/.test(l)), `value={null}·숫자에 무한 갱신이 없다(${t.log.filter(l => /UNCAUGHT|CE/.test(l)).join(' | ')})`);
+    check(await el('null-in', e => e.value) === '', 'value={null} 은 값 없음(빈 칸)');
+    check(await el('num-in', e => e.value) === 'One', `value={1} 은 "1" 과 같은 값(One)(${await el('num-in', e => e.value)})`);
+    check(!t.log.some(l => /^(null|num):/.test(l)), `처음 맞추기는 onValueChange 를 부르지 않는다(${t.log.filter(l => /^(null|num):/.test(l))})`);
+
+    // 거부: 닫기를 눌러도 닫는 효과(움직임·close)가 없다. 요청만 한 번
+    await tap('#refuse-close'); await w(800);
+    t = await T();
+    check(JSON.stringify(t.log.filter(l => l.startsWith('refuse'))) === '["refuse:false"]', `거부하는 부모(open): 닫기 → onOpenChange(false) 한 번, onClose 없음(${t.log})`);
+    check(await el('refuse-dlg', e => e.open) === true && !t.seen['refuse-dlg'].some(x => x !== 'open'), `거부하는 부모(open): 닫히는 중·닫힘이 한 번도 보이지 않는다(${t.seen['refuse-dlg']})`);
+    await page.evaluate(() => window.T.hideRefuse()); await w(100);
+    await tap('#reject-open'); await w(800);
+    t = await T();
+    check(JSON.stringify(t.log.filter(l => l.startsWith('reject'))) === '["reject:true"]', `거부하는 부모(닫힘): 열기 → onOpenChange(true) 한 번, onOpen 없음(${t.log})`);
+    check(t.seen['reject-dlg'].every(x => x === '-'), `거부하는 부모(닫힘): 열림이 한 번도 보이지 않는다(${t.seen['reject-dlg']})`);
+
+    // 되울림: 부모가 바꾼 값은 onOpenChange 로 돌아오지 않는다
+    await page.evaluate(() => window.T.setEcho(true)); await w(150);
+    await page.evaluate(() => window.T.setEcho(false)); await w(800);
+    t = await T();
+    check(!t.log.some(l => /^echo:(true|false)$/.test(l)), `부모가 바꾼 open 은 되울리지 않는다(${t.log})`);
+    check(t.log.includes('echo:onOpen'), '부모가 연 것은 열기 효과를 실행한다(onOpen)');
+    // 요청-승인 순서: 요청 → (부모가 받아들임) → 열림
+    await tap('#echo-open'); await w(150);
+    t = await T();
+    check(JSON.stringify(t.log) === '["echo:true","echo:onOpen"]', `받아들이는 부모: 요청 다음에 열린다(${t.log})`);
+    await tap('#echo-close'); await w(800);
+    t = await T();
+    check(JSON.stringify(t.log) === '["echo:false"]' && await el('echo-dlg', e => e.open) === false, `받아들이는 부모: 닫기 요청 한 번, 닫힘(${t.log})`);
+
+    // 조건부 뿌리: 뿌리가 없을 때 연 단추 → 요청 → 부모가 뿌리를 그리면 열린다. 닫으면 뿌리가 사라지고 다시 열 수 있다
+    for (const round of [1, 2]) {
+      await tap('#cond-open'); await w(200);
+      check(await el('cond-dlg', e => e.open) === true, `조건부 뿌리 ${round}번째: 열기 요청을 부모가 받아 뿌리를 그리면 열린다`);
+      await tap('#cond-close'); await w(800);
+      check(await el('cond-dlg', e => e.open) === null, `조건부 뿌리 ${round}번째: 닫으면 뿌리가 사라진다`);
+    }
+    t = await T();
+    check(JSON.stringify(t.log.filter(l => l.startsWith('cond'))) === '["cond:true","cond:false","cond:true","cond:false"]', `조건부 뿌리: 요청 순서(${t.log})`);
+    // Suspense 뒤의 뿌리(비제어): 뿌리가 오기 전에 열면 뿌리가 붙을 때 열린다
+    await tap('#lazy-open'); await w(100);
+    await page.evaluate(() => window.T.resolveLazy()); await w(300);
+    check(await el('lazy-dlg', e => e.open) === true, 'Suspense 뒤의 뿌리: 붙기 전에 연 것이 붙을 때 열린다');
+    await tap('#lazy-close'); await w(800);
+    check(await el('lazy-dlg', e => e.open) === false, 'Suspense 뒤의 뿌리: 닫힌다');
+
+    // 작성자 ARIA 가 원천: aria-checked 를 앱이 쥔다. 역할을 안 준 항목은 menuitem
+    check(await el('cm-plain', e => e.getAttribute('role')) === 'menuitem' && await el('pm-a', e => e.getAttribute('role')) === 'menuitem', 'Menu.Item 의 기본 역할은 menuitem(스타일·헤드리스)');
+    await page.evaluate(() => window.T.setGrid(false)); await w(100);
+    check(await el('cm-grid', e => e.getAttribute('aria-checked')) === 'false', `앱이 aria-checked 를 false 로 바꾸면 따른다(${await el('cm-grid', e => e.getAttribute('aria-checked'))})`);
+    await tap('#cm-root'); await w(150); await tap('#cm-grid'); await w(150);
+    t = await T();
+    check(t.log.includes('menu:grid:true') && await el('cm-grid', e => e.getAttribute('aria-checked')) === 'true', `고르면 onSelect(checked true) → 앱 상태 → aria-checked true(${t.log})`);
+
+    // 작성자 onCancel 의 preventDefault 를 존중한다
+    await page.evaluate(() => window.T.blk.open()); await w(200);
+    await page.focus('#blk-in'); await page.keyboard.press('Escape'); await w(800);
+    t = await T();
+    check(await el('blk-dlg', e => e.open) === true && t.log.includes('blk:prevented') && !t.log.includes('blk:false'), `작성자가 cancel 을 막으면 닫지 않는다(${t.log})`);
+    await page.evaluate(() => window.T.blk.close()); await w(800);
+
+    // 제목이 aria-labelledby 로 저절로 이어진다
+    const tl = await el('tl-dlg', e => [e.getAttribute('aria-labelledby'), e.querySelector('h2') && e.querySelector('h2').id]);
+    check(!!tl[0] && tl[0] === tl[1], `Dialog.Title 이 aria-labelledby 로 이어진다(${tl})`);
+
+    // 머리 없이 제목만 둔 둘째 단 서랍: 돌아가기 단추가 상자 맨 앞에
+    await tap('#bn-a-open'); await w(400); await tap('#bn-b-open'); await w(400);
+    const back = await el('bn-b', e => { const b = e.querySelector('[data-cherrie-part="back"]'); return b && [b.parentElement.tagName, b.getAttribute('aria-label')]; });
+    check(!!back, `머리 없는 둘째 단 서랍에 돌아가기 단추(${back})`);
+    await page.keyboard.press('Escape'); await w(450); await page.keyboard.press('Escape'); await w(450);
+
+    t = await T();
+    errors.forEach(e => fail(`경계(React ${v}) 콘솔: ${e}`));
+    t.log.filter(l => /^(ERR|CE|UNCAUGHT)/.test(l)).forEach(l => fail(`경계(React ${v}): ${l}`));
+    await page.close();
+    console.log(`${results.every(Boolean) && !errors.length ? 'PASS' : 'FAIL'}: 경계 장면(React ${v}) — 확인 ${results.length}개`);
   }
 
   /* 6. Vue 증명: Vue 연결 층 + Vue 틀로 만든 Dialog. 미리보기의 눌러 보는 두 예만 옮겼으므로(정적 「열린 모양」 예는 없다) 캡처는 견주지 않고 동작만 견준다 */

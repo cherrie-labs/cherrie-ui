@@ -3,6 +3,7 @@
 //   /components/<부품>/react.html   그 부품 preview.html 의 머리(CSS·문서 틀)에 본문만 React 로 그린 쪽
 //        ?react=18  React 18 묶음   ?strict  StrictMode   ?ssr  서버가 그린 HTML 을 수화   ?theme=dark  어두운 테마
 //   /tools/react/tailwind.html       헤드리스 React + Tailwind 유틸리티·별칭 변형만으로 꾸민 쪽(디자인 CSS 없음)
+//   /tools/react/controlled.html · edge.html   제어 값·여러 루트, 연결 층의 경계 장면(?react=18)
 //   /components/Dialog/vue.html      Vue 연결 층 + Vue 틀로 만든 Dialog(미리보기의 눌러 보는 두 예)
 import fs from 'node:fs/promises';
 import http from 'node:http';

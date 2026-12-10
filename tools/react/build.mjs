@@ -1,7 +1,7 @@
 // React 시범 쪽 묶기. esbuild 로 tools/react/.build/ 에 낸다. 저장소 루트에는 의존성을 두지 않는다.
 //   npm ci --prefix tools/react && npm ci --prefix tools/react/r18   (처음 한 번)
 //   node tools/react/build.mjs
-// 낸 것: styled.js·styled-18.js(브라우저, React 19·18), ssr.mjs·ssr-18.mjs(node), tailwind.js·tailwind.css, vue-dialog.js, demo-icons.json
+// 낸 것: styled.js·styled-18.js(브라우저, React 19·18), ssr.mjs·ssr-18.mjs(node), tailwind.js·tailwind.css, controlled·edge(-18).js, vue-dialog.js, demo-icons.json
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs/promises';
 import { createRequire } from 'node:module';
@@ -48,6 +48,8 @@ export async function build() {
     esbuild.build({ ...common, entryPoints: [path.join(here, 'pages/tailwind.jsx')], outfile: path.join(OUT, 'tailwind.js'), format: 'esm', plugins: [r19] }),
     esbuild.build({ ...common, entryPoints: [path.join(here, 'pages/controlled.jsx')], outfile: path.join(OUT, 'controlled.js'), format: 'esm', plugins: [r19] }),
     esbuild.build({ ...common, entryPoints: [path.join(here, 'pages/controlled.jsx')], outfile: path.join(OUT, 'controlled-18.js'), format: 'esm', plugins: [r18] }),
+    esbuild.build({ ...common, entryPoints: [path.join(here, 'pages/edge.jsx')], outfile: path.join(OUT, 'edge.js'), format: 'esm', plugins: [r19] }),
+    esbuild.build({ ...common, entryPoints: [path.join(here, 'pages/edge.jsx')], outfile: path.join(OUT, 'edge-18.js'), format: 'esm', plugins: [r18] }),
     esbuild.build({ ...common, entryPoints: [path.join(here, 'pages/vue-dialog.js')], outfile: path.join(OUT, 'vue-dialog.js'), format: 'esm', plugins: [r19],
       define: { ...common.define, __VUE_OPTIONS_API__: 'false', __VUE_PROD_DEVTOOLS__: 'false', __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: 'false' } })
   ]);
