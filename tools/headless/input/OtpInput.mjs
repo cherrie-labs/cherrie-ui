@@ -74,6 +74,11 @@ export function coreTests({ test, ev, info, types }) {
     assert.equal(m.props('error').attrs.hidden, true);
   });
 
+  test('OtpInput: 뿌리에 칸 수(data-length)를 단다. 디자인이 6자리를 3·3 으로 띄우는 데 읽는다', () => {
+    assert.equal(make().props('root').attrs['data-length'], '4');
+    assert.equal(make({ length: 6 }).props('root').attrs['data-length'], '6');
+  });
+
   test('OtpInput: 한 자리를 치면 다음 칸으로 가고 글자를 고른다. 다 채우면 change·complete', () => {
     const m = make();
     on(m, 0, 'input', ev(), info({ value: '5' }));
@@ -182,5 +187,5 @@ export function coreTests({ test, ev, info, types }) {
   });
 }
 /** React 쪽(tools/react/pages/input/OtpInput.jsx)이 있으면 true. 아이콘: React 쪽이 쓰는 대응표 밖 아이콘 */
-export const react = false;
+export const react = true;
 export const icons = [];

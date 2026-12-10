@@ -142,7 +142,7 @@ export async function buildModels() {
     // 만들어 넣는 부위의 자리: 코어의 generate(near·up·where)와 fallback 을 대응표 나무(in)에서 찾는다.
     // 같은 자리는 한 번만 둔다. 자리 후보가 여럿이면 순위를 매기고, 앞선 후보가 아래 후보를 감싸면 그 순위를 아래로 알린다(scope)
     for (const [name, ps] of Object.entries(spec.parts)) {
-      // 항목마다 만드는 부위(generate.each)는 바닐라만 그린다. 생성 부품에는 자리를 두지 않는다(계약 변경 0.2 7단계 input)
+      // 항목마다 만드는 부위(generate.each)는 생성 부품에 자리를 두지 않는다. 바닐라는 항목마다 만들고, React·Vue 연결 층은 항목 요소 바로 뒤에 그린다(계약 변경 0.2 7단계 input)
       if (!ps.generate || ps.generate.each) continue;
       const seen = new Set();
       const places = [];
@@ -176,7 +176,7 @@ export async function buildModels() {
         rs.present || rs.equals !== undefined || rs.any ? 'boolean'
           : rs.number ? 'number'
             : ['disabled', 'readOnly', 'checked', 'open'].includes(rs.prop) ? 'boolean' : 'string'])),
-      controlTypes: Object.fromEntries(Object.entries(spec.controls || {}).map(([k, c]) => [k, c.type || 'unknown'])),
+      controlTypes: Object.fromEntries(Object.entries(spec.controls || {}).map(([k, c]) => [k, c.type === 'number' && c.nullable === false ? 'number!' : c.type || 'unknown'])),
       iconSlots: map.iconSlots || []
     });
   }

@@ -62,6 +62,12 @@ const DateInputInput = React.forwardRef(function DateInputInput({ className, chi
 });
 DateInputInput.displayName = "DateInput.Input";
 
+/** 디자인만의 부위(div). 칸 아래 도움말. 작성자가 쓴다(입력 칸의 aria-describedby 는 작성자가 잇는다) */
+const DateInputDescription = React.forwardRef(function DateInputDescription({ as, className, children, ...props }, ref) {
+  return h(as || "div", { ...props, ref, className: cx("cherrie-field__help", className) }, children);
+});
+DateInputDescription.displayName = "DateInput.Description";
+
 /** 공급자. DOM 을 그리지 않는다. 옵션(min, max, format, weekStart, weekends, today, now, name, value, inputValue, quick, required, disabled, readOnly, described, label)·제어 값(value)·on<사건> 을 prop 으로 받는다 */
 export function DateInput(props) {
   return h(H, props);
@@ -72,6 +78,7 @@ Object.assign(DateInput, {
   Label: DateInputLabel,
   InputGroup: DateInputInputGroup,
   Input: DateInputInput,
+  Description: DateInputDescription,
   useApi: H.useApi,
   Headless: H
 });

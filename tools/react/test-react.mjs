@@ -147,6 +147,34 @@ try {
     if (list.length) await auditInput({ open, components: list, fail, pass });
   }
 
+  /* 3-2. 입력 부품 묶음: StrictMode 로 붙였다 떼었다 다시 붙여도 붙을 때의 바깥 알림(처음 change 등)이 한 번만 나간다 */
+  if (want('compare') || want('strict-emit')) {
+    const list = INPUT_REACT.filter(n => !pickArg || pickArg.includes(n));
+    const sent = async (component, q) => {
+      const page = await browser.newPage();
+      // 문서에 보내는 cherrie-<부품>:<사건> 을 모두 적는다(사건 이름을 몰라도 세도록 dispatchEvent 를 감싼다)
+      await page.addInitScript(() => {
+        window.__sent = [];
+        const orig = EventTarget.prototype.dispatchEvent;
+        EventTarget.prototype.dispatchEvent = function (e) {
+          if (/^cherrie-[a-z-]+:/.test(e.type)) window.__sent.push(`${e.type} ${JSON.stringify(e.detail ?? null)}`);
+          return orig.call(this, e);
+        };
+      });
+      await page.goto(`${base}/components/${component}/react.html${q}`);
+      await page.waitForSelector('html[data-react-ready]');
+      await page.waitForTimeout(300);
+      const out = await page.evaluate(() => window.__sent);
+      await page.close();
+      return out;
+    };
+    for (const component of list) {
+      const once = await sent(component, ''), strict = await sent(component, '?strict');
+      if (JSON.stringify(strict) === JSON.stringify(once)) pass(`${component}: StrictMode 에서도 붙을 때의 알림이 한 번(${once.length}개)`);
+      else fail(`${component}: StrictMode 의 붙을 때 알림 ${strict.length}개, 보통 ${once.length}개\n      보통 ${JSON.stringify(once)}\n      Strict ${JSON.stringify(strict)}`);
+    }
+  }
+
   /* 5. 제어·비제어 값, 여러 루트(공유 저장소 경계), StrictMode. React 19·18 */
   for (const [v, q] of want('controlled') ? (quick ? [['19', '']] : [['19', ''], ['19 StrictMode', '?strict'], ['18', '?react=18'], ['18 StrictMode', '?react=18&strict']]) : []) {
     const { page, errors } = await open(`/tools/react/controlled.html${q}`, { ready: 'html[data-react-ready]' });

@@ -23,6 +23,8 @@ export interface ProviderProps {
   ids?: Record<string, string>;
   /** 명령형 API 를 받는 ref */
   apiRef?: React.Ref<HeadlessApi | null>;
+  /** 처음 항목({ 부위: 항목[] }). 코어가 목록을 그리는 부위(Upload 의 처음 행)는 마크업에서 읽을 수 없어 여기로 준다. 계약 변경(0.2 7단계 input) */
+  defaultItems?: Record<string, Array<Record<string, unknown>>>;
   "aria-label"?: string;
   [prop: string]: unknown;
 }

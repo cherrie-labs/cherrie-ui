@@ -180,6 +180,17 @@ export function coreTests({ test, ev, info, types }) {
     assert.equal(input(m).attrs.role, undefined);
   });
 
+  test('TagInput: 처음에 제안이 없어도 원천 항목($items)을 받으면 목록 상자·알림 칸·combobox 가 생긴다(React 는 그린 뒤 원천을 읽는다)', () => {
+    const m = make();
+    assert.equal(m.props('listbox'), null);
+    m.send({ type: '$items', part: 'sourceOption', items: KW.sourceOption });
+    assert.notEqual(m.props('listbox'), null);
+    assert.notEqual(m.props('live'), null);
+    assert.equal(input(m).attrs.role, 'combobox');
+    m.send({ type: '$items', part: 'sourceOption', items: [] });
+    assert.notEqual(m.props('listbox'), null, '한 번 생긴 목록 상자는 원천이 비어도 남는다(빈 결과 행을 보인다)');
+  });
+
   test('TagInput 제어 value: 맞는 태그 배열. 더하면 요청만, 승인하면 든다. 같은 배열은 === 로 같다', () => {
     const m = make({ validate: 'email' });
     m.send({ type: '$controlled', name: 'value', on: true });
@@ -198,5 +209,5 @@ export function coreTests({ test, ev, info, types }) {
   });
 }
 /** React 쪽(tools/react/pages/input/TagInput.jsx)이 있으면 true. 아이콘: React 쪽이 쓰는 대응표 밖 아이콘 */
-export const react = false;
+export const react = true;
 export const icons = [];

@@ -372,6 +372,13 @@ export const partmap = {
         "in": "root",
         "note": "헤드리스가 만드는 폼 값 칸(YYYY-MM-DD)"
       },
+      "help": {
+        "name": "Description",
+        "design": true,
+        "class": "cherrie-field__help",
+        "in": "root",
+        "note": "칸 아래 도움말. 작성자가 쓴다(입력 칸의 aria-describedby 는 작성자가 잇는다)"
+      },
       "error": {
         "name": "Error",
         "class": "cherrie-field__error",
@@ -1085,7 +1092,7 @@ export const partmap = {
         "states": [
           "[hidden]"
         ],
-        "note": "헤드리스가 칸마다 처음 틀릴 때 만드는 오류 문장 칸. 칸을 감싼 [data-cherrie-part=\"field\"] 끝, 없으면 칸 바로 뒤. 바닐라만 그린다"
+        "note": "헤드리스가 칸마다 처음 틀릴 때 만드는 오류 문장 칸. 칸을 감싼 [data-cherrie-part=\"field\"] 끝, 없으면 칸 바로 뒤. React·Vue 는 늘 칸 바로 뒤에 그린다(칸이 묶음의 마지막이면 같은 자리)"
       }
     },
     "iconSlots": [
@@ -1374,6 +1381,7 @@ export const partmap = {
           "role": "group"
         },
         "states": [
+          "data-length",
           "data-invalid",
           "data-expired"
         ]
@@ -1789,6 +1797,14 @@ export const partmap = {
           ":disabled"
         ],
         "note": "숨긴 파일 칸. 키보드 초점을 받는다(display: none 으로 숨기지 않는다)"
+      },
+      "icon": {
+        "name": "Icon",
+        "design": true,
+        "tag": "svg",
+        "class": "cherrie-upload__icon",
+        "in": "drop",
+        "note": "놓는 자리의 아이콘. 아이콘 그림(svg)을 as 로 준다. 클래스는 그림의 cherrie-icon 뒤에 붙는다"
       },
       "title": {
         "name": "Title",

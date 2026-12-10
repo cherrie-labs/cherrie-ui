@@ -139,5 +139,5 @@ export function coreTests(t) {
   });
 }
 /** React 쪽(tools/react/pages/input/FileUpload.jsx)이 있으면 true. 아이콘: React 쪽이 쓰는 대응표 밖 아이콘 */
-export const react = false;
-export const icons = [];
+export const react = true;
+export const icons = ['upload-simple'];

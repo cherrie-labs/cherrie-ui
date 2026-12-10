@@ -128,5 +128,7 @@ export function coreTests(t) {
   });
 }
 /** React 쪽(tools/react/pages/input/TextField.jsx)이 있으면 true. 아이콘: React 쪽이 쓰는 대응표 밖 아이콘 */
-export const react = false;
-export const icons = [];
+export const react = true;
+export const icons = ['magnifying-glass'];
+/** React 견주기 검사(tools/react/audit-input.mjs)의 양성 대조: 뿌리에 대응표 클래스가 없으므로 제출해 오류 칸(cherrie-field__error)을 보인 뒤 지워 본다 */
+export const auditProbe = p => p.click('#pv-form button[type=submit]');

@@ -350,6 +350,8 @@ export interface PartSpec {
 export interface ControlSpec<S = any> {
   /** 값의 꼴. 생성기가 타입을 쓸 때 읽는다(boolean → open: boolean, string → value: string | null). 동작에는 쓰지 않는다 */
   type?: "boolean" | "string" | "number";
+  /** number 값이 비어(null) 있을 수 있나. 없으면 있다고 본다(NumberInput 의 빈칸). false 면 생성기가 number 만 쓴다(Slider). 동작에는 쓰지 않는다 */
+  nullable?: boolean;
   /** 지금 상태에서 그 값. normalize 를 거친 꼴로 돌려준다(같은 값이면 === 로 같다) */
   get(state: S): unknown;
   /** 그 값으로 바꾸는 사건. value 는 normalize 를 거친 값이다 */

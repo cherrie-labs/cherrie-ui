@@ -71,6 +71,13 @@
       "in": "root",
       "note": "헤드리스가 만드는 폼 값 칸(YYYY-MM-DD)"
     },
+    "help": {
+      "name": "Description",
+      "design": true,
+      "class": "cherrie-field__help",
+      "in": "root",
+      "note": "칸 아래 도움말. 작성자가 쓴다(입력 칸의 aria-describedby 는 작성자가 잇는다)"
+    },
     "error": {
       "name": "Error",
       "class": "cherrie-field__error",

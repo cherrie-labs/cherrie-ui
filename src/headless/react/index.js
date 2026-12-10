@@ -20,6 +20,9 @@ const h = React.createElement;
 const REACT_MAJOR = parseInt(React.version, 10) || 18;
 /* 서버에서는 레이아웃 효과가 돌지 않는다. 경고 없이 넘기려고 서버에서는 useEffect 를 쓴다(어차피 돌지 않는다) */
 const useIso = typeof window === "undefined" ? React.useEffect : React.useLayoutEffect;
+/* 그린 뒤 맞추기(레이아웃 효과 안)에서 효과를 실행하는 중인가. 그때 효과가 보낸 브라우저 사건(숨은 칸의 change 등)을
+   받은 처리기는 flushSync 를 쓸 수 없다(React 가 그리는 중). 바로 부르고, 바뀐 상태는 React 가 이어서 그린다 */
+let syncing = 0;
 
 /* ── 이름 바꾸기 ─────────────────────────────────────────────── */
 
@@ -28,12 +31,15 @@ const PROP_NAME = {
   class: "className", for: "htmlFor", tabindex: "tabIndex", autocomplete: "autoComplete", spellcheck: "spellCheck",
   readonly: "readOnly", maxlength: "maxLength", minlength: "minLength", autofocus: "autoFocus", enterkeyhint: "enterKeyHint",
   inputmode: "inputMode", contenteditable: "contentEditable",
+  // 폼 검사(field-validate)의 뿌리. 입력 부품 묶음(0.2 7단계 input)
+  novalidate: "noValidate",
   // React 19 는 popoverTarget 을 알고, 18 은 모르는 속성을 소문자 그대로 넘긴다
   popovertarget: REACT_MAJOR >= 19 ? "popoverTarget" : "popovertarget",
   popovertargetaction: REACT_MAJOR >= 19 ? "popoverTargetAction" : "popovertargetaction"
 };
-/** React 가 참·거짓으로 다루는 prop. true 를 그대로 넘긴다(""로 바꾸면 React 는 거짓으로 읽는다) */
-const BOOL_PROPS = new Set(["hidden", "disabled", "readOnly", "open", "autoFocus", "checked", "multiple", "required", "selected", "inert"]);
+/** React 가 참·거짓으로 다루는 prop. true 를 그대로 넘긴다(""로 바꾸면 React 는 거짓으로 읽는다).
+    inert 는 React 19 부터 참·거짓 prop 이다. React 18 은 모르는 속성이라 true 를 주면 경고하고, ""를 주면 inert="" 로 적는다 */
+const BOOL_PROPS = new Set(["hidden", "disabled", "readOnly", "open", "autoFocus", "checked", "multiple", "required", "selected", "noValidate", ...(REACT_MAJOR >= 19 ? ["inert"] : [])]);
 /** 표준 이벤트 이름 → React prop. React 는 onFocus·onBlur 를 focusin·focusout 으로, onChange 를 input 으로 위임한다 */
 const EVENT_PROP = {
   click: "onClick", keydown: "onKeyDown", pointerdown: "onPointerDown", mousedown: "onMouseDown", mousemove: "onMouseMove",
@@ -45,6 +51,11 @@ const EVENT_PROP = {
 };
 /** React 18 이 모든 요소에 위임하지 않는 이벤트(popover 의 toggle, dialog 의 cancel·close). 연결 층이 요소에 직접 단다 */
 const NATIVE_EVENTS = ["toggle", "cancel", "close", "change"];
+/**
+ * 거품이 없는 focus·blur. React 의 onFocus·onBlur 는 focusin·focusout 처럼 자손에서도 오므로 그 요소 자신의 것만 코어에 넘긴다.
+ * 같은 부위가 focusin 과 focus 를 함께 내면 한 prop 에서 차례로 부른다. 계약 변경(0.2 7단계 input)
+ */
+const SELF_ONLY = { focus: "onFocus", blur: "onBlur" };
 
 const camel = k => (k.startsWith("--") ? k : k.replace(/-([a-z])/g, (_, c) => c.toUpperCase()));
 
@@ -104,20 +115,28 @@ function neutral(e) {
 function eventProps(inst, on, user, capture) {
   /** @type {Record<string, Function>} */
   const out = {};
+  /** @type {Record<string, Array<(e: any) => void>>} */
+  const core = {};
   Object.entries(on || {}).forEach(([name, fn]) => {
+    const base = EVENT_PROP[name] || SELF_ONLY[name];
     // 잡기 단계(PropBundle.capture)는 onSubmitCapture 꼴. 계약 변경(0.2 7단계 input)
-    const prop = EVENT_PROP[name] && capture && capture.includes(name) ? `${EVENT_PROP[name]}Capture` : EVENT_PROP[name];
+    const prop = base && capture && capture.includes(name) ? `${base}Capture` : base;
     if (!prop || !fn) return;
+    const self = !EVENT_PROP[name];
+    (core[prop] = core[prop] || []).push(e => { if (!self || e.target === e.currentTarget) fn(neutral(e), infoOf(inst, e, e.currentTarget)); });
+  });
+  Object.entries(core).forEach(([prop, fns]) => {
     const mine = user && user[prop];
     out[prop] = e => {
       if (typeof mine === "function") mine(e);
       if (e.defaultPrevented && mine) return;
-      fn(neutral(e), infoOf(inst, e, e.currentTarget));
+      fns.forEach(f => f(e));
     };
   });
   return out;
 }
 
+const noop = () => {};
 /** 같은 그림이면 같은 { __html } 객체. React 는 이 prop 의 객체가 바뀌면 글자가 같아도 innerHTML 을 다시 써서 아이콘을 다시 그린다 */
 const HTML_PROPS = new Map();
 function htmlProp(s) {
@@ -178,6 +197,21 @@ export function CherrieRoot({ children, idPrefix = "" }) {
 export function createComponent(spec, opts = {}) {
   const Ctx = React.createContext(/** @type {any} */ (null));
   const display = opts.displayName || pascal(spec.name);
+  // 모음 부위 → 그 항목마다 만들어 넣는 부위들(generate.each). 계약 변경(0.2 7단계 input)
+  /** @type {Record<string, string[]>} */
+  const EACH = {};
+  Object.entries(spec.parts).forEach(([n, ps]) => { if (ps.generate && ps.generate.each) (EACH[ps.generate.each] = EACH[ps.generate.each] || []).push(n); });
+  /**
+   * 항목 하나(key)의 만들어 넣는 부위들을 그 항목 요소 바로 뒤에 그린다. React 는 조상(closest)에 끼워 넣지 못하므로
+   * 바닐라의 자리(항목을 감싼 묶음 끝)가 아니라 항목 뒤다. 묶음 안에서 항목이 마지막이면 같은 자리다
+   */
+  const eachNodes = (inst, part, key) => (EACH[part] || []).map(name => {
+    const b = inst.machine.props(name, key);
+    if (!b) return null;
+    const g = spec.parts[name].generate;
+    const vn = { tag: g.tag || "div", key: `${name}:${key}`, attrs: { "data-cherrie-part": name, ...b.attrs }, style: b.style, on: b.on, children: inst.machine.children(name, key) };
+    return renderVNode(inst, vn, 0);
+  }).filter(Boolean);
 
   /** 공급자: DOM 을 그리지 않는다. 옵션·제어 값·on<사건> 을 prop 으로 받는다 */
   function Provider(props) {
@@ -196,13 +230,14 @@ export function createComponent(spec, opts = {}) {
     useIso(() => {
       if (inst.dead) { inst.makeMachine(); force(); }
       // 공유 저장소 구독 등 바깥에 거는 일은 붙을 때만 한다(만들기는 부작용이 없다)
-      const disconnect = inst.machine.connect();
+      const disconnect = inst.connect();
       return () => { disconnect(); inst.kill(); };
     }, []);
     // 그릴 때마다: 그린 상태를 적고 문서와 맞춘 뒤 효과를 실행한다(속성이 먼저, 효과가 나중)
     useIso(() => {
       inst.committed = state;
-      inst.sync();
+      syncing++;
+      try { inst.sync(); } finally { syncing--; }
     });
     useIso(() => {
       const r = props.apiRef;
@@ -261,7 +296,8 @@ export function createComponent(spec, opts = {}) {
       nativeRef.current[n] = e => {
         if (typeof mine === "function") mine(e);
         if (mine && e.defaultPrevented) return;
-        flushSync(() => chained[n](e, infoOf(inst, e, e.currentTarget)));
+        const run = () => chained[n](e, infoOf(inst, e, e.currentTarget));
+        if (syncing) run(); else flushSync(run);
       };
     });
     /** @type {Record<string, any>} */
@@ -278,12 +314,18 @@ export function createComponent(spec, opts = {}) {
       const name = PROP_NAME[a] || a;
       if (rest[name] !== undefined) out[name] = rest[name];
     });
+    // 코어가 value 를 주는 칸(파일 칸은 늘 "")에 작성자 onChange 가 없으면 React 가 「읽기 전용 칸」으로 경고한다.
+    // 코어의 change 는 요소에 직접 달고(NATIVE_EVENTS), 값은 코어가 다시 그리므로 빈 처리기를 둔다. 입력 부품 묶음(0.2 7단계 input)
+    if (out.value !== undefined && !out.onChange && !out.readOnly) out.onChange = noop;
+    // aria-invalid 는 한 쪽이라도 "true" 면 "true" 다(바닐라 apply.js 의 ANY_TRUE 와 같다). 묶음 부품이 as 로 안쪽 부품의 칸을 탓할 때
+    if (rest["aria-invalid"] === "true" || rest["aria-invalid"] === true) out["aria-invalid"] = "true";
     const s = normalizeStyle(style);
     if (s || userStyle) out.style = { ...(userStyle || {}), ...(s || {}) };
     const kids = m.children(names[0]);
     const Tag = as || main.tag || (main.generate && main.generate.tag) || "div";
-    if (kids !== undefined) return h(Tag, out, ...kids.map((c, i) => renderVNode(inst, c, i)));
-    return h(Tag, out, children);
+    const el = kids !== undefined ? h(Tag, out, ...kids.map((c, i) => renderVNode(inst, c, i))) : h(Tag, out, children);
+    const extra = main.many ? eachNodes(inst, names[0], key) : [];
+    return extra.length ? h(React.Fragment, null, el, ...extra) : el;
   }
 
   /** @type {any} */

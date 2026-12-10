@@ -72,8 +72,8 @@ function sharedFile() {
   return `${HEAD('src/design/icons.js')}import * as React from "react";
 import { iconInner, iconWeight } from "../design/icons.js";
 
-/** 클래스 이름 잇기(빈 값은 뺀다) */
-export const cx = (...list) => list.filter(Boolean).join(" ") || undefined;
+/** 클래스 이름 잇기(빈 값과 겹친 이름은 뺀다. 두 부품의 부위를 as 로 한 요소에 겹치면 같은 클래스가 두 번 온다) */
+export const cx = (...list) => [...new Set(list.filter(Boolean).join(" ").split(/\\s+/).filter(Boolean))].join(" ") || undefined;
 
 /** 같은 그림이면 같은 { __html } 객체. React 는 이 prop 의 객체가 바뀌면 innerHTML 을 다시 써서(글자가 같아도) 아이콘을 다시 그린다 */
 const HTML = new Map();
@@ -105,10 +105,12 @@ function dtsFile(models) {
     const variants = p.variants.map(v => `${v.prop}?: ${v.boolean ? 'boolean' : Object.keys(v.map).map(q).join(' | ')}`);
     const extra = ['as?: React.ElementType', ...variants].join('; ');
     // ref 는 부위 태그의 요소(Dialog.Root → HTMLDialogElement). as 로 태그를 바꾸면 그 요소가 오지만 타입은 기본 태그를 따른다
-    return `React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<${q(p.tag)}> & { ${extra} } & React.RefAttributes<HTMLElementTagNameMap[${q(p.tag)}]>>`;
+    // svg 부위(아이콘 자리)의 요소는 SVG 쪽 표에 있다
+    const tagMap = p.tag === 'svg' ? 'SVGElementTagNameMap' : 'HTMLElementTagNameMap';
+    return `React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<${q(p.tag)}> & { ${extra} } & React.RefAttributes<${tagMap}[${q(p.tag)}]>>`;
   };
-  /** 제어 값의 타입(코어 ControlSpec.type). 받는 값은 null 도 된다(값 없음), 알리는 값은 코어의 꼴이다 */
-  const ctlType = t => (t === 'boolean' ? 'boolean' : t === 'string' ? 'string' : t === 'number' ? 'number | null' : 'unknown');
+  /** 제어 값의 타입(코어 ControlSpec.type). 받는 값은 null 도 된다(값 없음), 알리는 값은 코어의 꼴이다. number! 는 nullable: false(늘 값이 있다) */
+  const ctlType = t => (t === 'boolean' ? 'boolean' : t === 'string' ? 'string' : t === 'number' ? 'number | null' : t === 'number!' ? 'number' : 'unknown');
   const ctlIn = t => (t === 'string' ? 'string | null' : ctlType(t));
   const comp = m => {
     if (m.static) return staticReactDts(m);
@@ -133,6 +135,8 @@ export interface ProviderProps {
   ids?: Record<string, string>;
   /** 명령형 API(open, close, setOptions …)를 받는 ref */
   apiRef?: React.Ref<Record<string, (...args: any[]) => any> | null>;
+  /** 처음 항목({ 부위: 항목[] }). 코어가 목록을 그리는 부위(Upload 의 처음 행)에 마크업 대신 준다 */
+  defaultItems?: Record<string, Array<Record<string, unknown>>>;
   [event: \`on\${string}\`]: ((...args: any[]) => void) | undefined;
 }
 

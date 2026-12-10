@@ -26,6 +26,12 @@ const UploadInput = React.forwardRef(function UploadInput({ className, children,
 });
 UploadInput.displayName = "Upload.Input";
 
+/** 디자인만의 부위(svg). 놓는 자리의 아이콘. 아이콘 그림(svg)을 as 로 준다. 클래스는 그림의 cherrie-icon 뒤에 붙는다 */
+const UploadIcon = React.forwardRef(function UploadIcon({ as, className, children, ...props }, ref) {
+  return h(as || "svg", { ...props, ref, className: cx("cherrie-upload__icon", className) }, children);
+});
+UploadIcon.displayName = "Upload.Icon";
+
 /** 디자인만의 부위(span) */
 const UploadTitle = React.forwardRef(function UploadTitle({ as, className, children, ...props }, ref) {
   return h(as || "span", { ...props, ref, className: cx("cherrie-upload__title", className) }, children);
@@ -59,6 +65,7 @@ Object.assign(Upload, {
   Root: UploadRoot,
   Dropzone: UploadDropzone,
   Input: UploadInput,
+  Icon: UploadIcon,
   Title: UploadTitle,
   Hint: UploadHint,
   List: UploadList,

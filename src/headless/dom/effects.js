@@ -210,7 +210,10 @@ export function createEffectRunner(io) {
         // 사용자가 친 것처럼 글자를 넣는다: value 를 바꾸고 input·change 를 낸다(다른 부품이 품은 칸의 글자를 바꿀 때)
         const el = /** @type {any} */ (one(fx.target));
         if (!el || !("value" in el)) return;
-        el.value = fx.value;
+        // 원형(HTMLInputElement 등)의 setter 로 넣는다. React 는 요소 자신의 value setter 로 값을 기억해 두고, 기억과 같으면
+        // 뒤따르는 input 사건을 바뀜이 아니라고 보고 버린다(사용자가 친 것과 같게 하려면 기억을 건너야 한다)
+        const desc = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el), "value");
+        if (desc && desc.set) desc.set.call(el, fx.value); else el.value = fx.value;
         const View = el.ownerDocument.defaultView;
         el.dispatchEvent(new View.Event("input", { bubbles: true }));
         el.dispatchEvent(new View.Event("change", { bubbles: true }));

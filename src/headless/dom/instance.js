@@ -47,6 +47,10 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     /** @type {any} */ machine: null,
     /** @type {any} */ runner: null,
     dead: false,
+    /** 기계를 붙이는 중(connect). 이때 낸 효과는 바로 실행하지 않는다 */
+    connecting: false,
+    /** @type {string[] | null} 앞서 붙을 때 낸 바깥 알림(emit)의 이름·내용. StrictMode 로 다시 붙을 때 같은 알림을 거른다 */
+    connectEmits: null,
     dirty: false,
     scheduled: false,
     started: false,
@@ -153,7 +157,10 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     inst.lastOptions = JSON.stringify(options);
     inst.lastItems = new Map();
     inst.lastLabel = inst.props["aria-label"] || "";
-    inst.machine = spec.create({ name: spec.name, options, ids: ids(), items: {}, label: inst.lastLabel, idBase, shared });
+    // 처음 항목: 공급자 prop defaultItems({ 부위: 항목[] }). 코어가 목록을 그리는 부위(Upload 의 처음 행)는 작성자 마크업이 그려지지 않아
+    // 문서에서 읽을 수 없으므로 바닐라가 마크업에서 읽던 처음 항목을 prop 으로 준다. 계약 변경(0.2 7단계 input)
+    const first = inst.props.defaultItems && typeof inst.props.defaultItems === "object" ? inst.props.defaultItems : {};
+    inst.machine = spec.create({ name: spec.name, options, ids: ids(), items: first, label: inst.lastLabel, idBase, shared });
     inst.runner = null;
     inst.reported = {};
     inst.ctl = {};
@@ -178,7 +185,8 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
 
   /** 요청 전달과 효과 실행. emit 의 cherrie-<이름>:<사건> 은 공급자의 on<사건> prop 으로도 부른다(이름에서 기계적으로) */
   function flush() {
-    if (inst.dead || typeof document === "undefined") return;
+    // 붙는 중(connect)에 낸 효과는 connect 가 모아 다음 맞추기로 넘긴다
+    if (inst.dead || inst.connecting || typeof document === "undefined") return;
     // 바깥이 제어하는 값을 사용자가 바꾸려 했다: 부모에게 요청만 한다. 부모가 prop 을 바꾸면 syncControls 가 그 값으로 바꾼다
     inst.machine.takeRequests().forEach(r => {
       const onChange = inst.props[changeProp(r.name)];
@@ -236,6 +244,9 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     const linkSig = IDREFS.map(([p]) => { const el = els.get(p); return el ? el.id : ""; }).join("|");
     if (linkSig !== inst.lastLinks) { inst.lastLinks = linkSig; inst.relink(); }
     if (!root) return;
+    // 이번 맞추기에서 상태가 바뀌었으면(제어 값·기본값을 맞췄다) 문서는 아직 옛 상태로 그려져 있다. 코어가 쓰는 값(범위 칸의 value)을
+    // 옛 문서에서 읽으면 방금 맞춘 값을 되돌리므로, 옵션은 새 상태를 그린 다음 맞추기에서 읽는다. 계약 변경(0.2 7단계 input)
+    if (inst.committed !== undefined && m.getState() !== inst.committed) return;
     // 옵션은 효과를 다 실행한 뒤에 읽는다. 브라우저 상태가 원천인 옵션(<dialog> 의 open)은 효과(showModal·close)가 바꾸므로,
     // 효과 전에 읽으면 닫는 중의 옛 열림을 「앱이 다시 열었다」로 잘못 읽는다. 여기서 낸 효과는 상태가 바뀌어 다시 그릴 때 실행된다
     const options = readOptions(true);
@@ -389,6 +400,25 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
       if (el) partOf.set(el, (partOf.get(el) || []).filter(p => p !== part).concat([part]));
       inst.markDirty();
     },
+    /**
+     * 기계를 붙인다. 붙을 때 코어가 낸 효과(처음 change 알림, 시계 시작 등)는 다음 맞추기(sync)에서 실행한다.
+     * StrictMode 는 같은 공급자를 붙였다 떼었다 다시 붙인다. 다시 붙으면 새 기계가 붙을 때 효과를 또 내는데,
+     * 바깥에 보내는 알림(emit)이 앞 기계가 붙을 때 낸 것과 이름·내용이 같으면 다시 보내지 않는다(앱의 on<사건> 이 두 번 불리지 않게).
+     * 시계처럼 앞 기계와 함께 사라진 효과는 그대로 다시 실행한다. 부품마다 다르게 다루지 않는다(0.2 7단계 input)
+     * @returns {() => void}
+     */
+    connect() {
+      inst.connecting = true;
+      let off;
+      try { off = inst.machine.connect(); } finally { inst.connecting = false; }
+      const fx = inst.machine.takeEffects();
+      const sig = f => JSON.stringify([f.name, f.detail === undefined ? null : f.detail]);
+      const seen = inst.connectEmits;
+      inst.connectEmits = fx.filter(f => f.type === "emit").map(sig);
+      inst.waiting = inst.waiting.concat(seen ? fx.filter(f => f.type !== "emit" || !seen.includes(sig(f))) : fx);
+      inst.markDirty();
+      return off;
+    },
     /** @returns {Element | null} */
     root: rootEl,
     kill() {
@@ -405,7 +435,8 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
 /** 요소를 보고 계산하는 사실. 부품 이름과 상관없이 모든 이벤트에 같은 방법으로 채운다 */
 export function infoOf(inst, e, el) {
   const target = e.target;
-  const related = e.relatedTarget;
+  // React 의 합성 leave 사건은 문서 밖으로 나가면 relatedTarget 에 window 를 넣는다. 노드가 아니면 없는 것으로 본다
+  const related = e.relatedTarget && typeof e.relatedTarget.nodeType === "number" ? e.relatedTarget : null;
   /** @type {string[]} */
   const targetParts = [];
   for (let n = target; n && n.nodeType === 1; n = n.parentElement) {

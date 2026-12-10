@@ -224,7 +224,8 @@ export function createOtp(init) {
     const timed = s.left !== null;
     switch (part) {
       case "root":
-        return bundle({ "data-invalid": flag(!!s.error), "data-expired": timed ? flag(s.left === 0) : undefined });
+        // 칸 수(data-length)는 디자인이 6자리를 3·3 으로 띄우는 데 읽는다. 바닐라는 작성자가 적고, React·Vue 는 length 옵션만 받으므로 코어가 단다
+        return bundle({ "data-length": String(s.length), "data-invalid": flag(!!s.error), "data-expired": timed ? flag(s.left === 0) : undefined });
       case "cells":
         return bundle({ "data-cherrie-part": "cells" });
       case "hidden":

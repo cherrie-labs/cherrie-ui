@@ -8,6 +8,8 @@ export interface ProviderProps {
   ids?: Record<string, string>;
   /** 명령형 API(open, close, setOptions …)를 받는 ref */
   apiRef?: React.Ref<Record<string, (...args: any[]) => any> | null>;
+  /** 처음 항목({ 부위: 항목[] }). 코어가 목록을 그리는 부위(Upload 의 처음 행)에 마크업 대신 준다 */
+  defaultItems?: Record<string, Array<Record<string, unknown>>>;
   [event: `on${string}`]: ((...args: any[]) => void) | undefined;
 }
 
@@ -99,6 +101,7 @@ export declare const DateInput: ((props: ProviderProps & { min?: string; max?: s
   Label: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"label"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["label"]>>;
   InputGroup: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
   Input: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"input"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["input"]>>;
+  Description: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
   useApi(): Record<string, (...args: any[]) => any> | null;
   Headless: any;
 };
@@ -324,7 +327,7 @@ export declare const SelectableCard: StaticPart<"label", { check?: boolean }> & 
 
 export declare const Skeleton: StaticPart<"span", { shape?: "circle" | "title" | "text" | "block" }>;
 
-export declare const Slider: ((props: ProviderProps & { unit?: string; format?: string; min?: string; max?: string; disabled?: boolean; value?: number | null; defaultValue?: number | null; onValueChange?: (value: number | null) => void }) => React.ReactElement) & {
+export declare const Slider: ((props: ProviderProps & { unit?: string; format?: string; min?: string; max?: string; disabled?: boolean; value?: number; defaultValue?: number; onValueChange?: (value: number) => void }) => React.ReactElement) & {
   Root: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
   Header: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
   Label: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"label"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["label"]>>;
@@ -434,6 +437,7 @@ export declare const Upload: ((props: ProviderProps & { required?: boolean; disa
   Root: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"div"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["div"]>>;
   Dropzone: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"label"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["label"]>>;
   Input: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"input"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["input"]>>;
+  Icon: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"svg"> & { as?: React.ElementType } & React.RefAttributes<SVGElementTagNameMap["svg"]>>;
   Title: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
   Hint: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"span"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["span"]>>;
   List: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"ul"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["ul"]>>;

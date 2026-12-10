@@ -13,7 +13,8 @@ export function observe() {
     if (!el || el === document.body) return 'body';
     // 글자 사이 공백은 뺀다(미리보기 HTML 의 줄바꿈과 JSX 처럼 공백 없이 쓴 마크업이 같게 읽힌다)
     const label = el.getAttribute('aria-label') || (el.textContent || '').replace(/\s+/g, '').slice(0, 24) || el.value || '';
-    return `${el.tagName.toLowerCase()}${el.id && el.getAttribute('role') !== 'option' ? `#${el.id}` : ''}${el.getAttribute('role') ? `[${el.getAttribute('role')}]` : ''}:${label}`;
+    // 연결 층이 지은 id(cherrie- 로 시작: 바닐라는 차례 번호, React 는 useId)는 두 쪽이 다르게 지으므로 적지 않는다
+    return `${el.tagName.toLowerCase()}${el.id && !el.id.startsWith('cherrie-') && el.getAttribute('role') !== 'option' ? `#${el.id}` : ''}${el.getAttribute('role') ? `[${el.getAttribute('role')}]` : ''}:${label}`;
   };
   const listbox = [...document.querySelectorAll('[role="listbox"]')].find(l => l.matches(':popover-open'));
   const active = document.activeElement;
@@ -28,8 +29,10 @@ export function observe() {
       level: d.getAttribute('data-level')
     })),
     back: [...document.querySelectorAll('.cherrie-drawer__back, [data-cherrie-part="back"]')].map(b => `${b.getAttribute('aria-label')}|${b.textContent.trim()}`),
-    popovers: [...document.querySelectorAll(':popover-open')].map(p => p.id || p.getAttribute('role')),
-    expanded: [...document.querySelectorAll('[aria-expanded]')].map(e => `${e.id || e.getAttribute('aria-label') || e.textContent.trim().slice(0, 8)}=${e.getAttribute('aria-expanded')}`),
+    // 연결 층이 지은 id(cherrie- 로 시작)는 두 쪽이 다르게 지으므로 역할로 적는다(아래 expanded 와 같은 규칙)
+    popovers: [...document.querySelectorAll(':popover-open')].map(p => (p.id && !p.id.startsWith('cherrie-') ? p.id : '') || p.getAttribute('role') || 'popover'),
+    // 연결 층이 지은 id(cherrie- 로 시작: 바닐라는 차례 번호, React 는 useId)는 두 쪽이 다르게 지으므로 이름표·글자로 적는다
+    expanded: [...document.querySelectorAll('[aria-expanded]')].map(e => `${(e.id && !e.id.startsWith('cherrie-') ? e.id : '') || e.getAttribute('aria-label') || e.textContent.trim().slice(0, 8)}=${e.getAttribute('aria-expanded')}`),
     checked: [...document.querySelectorAll('[role^="menuitem"][aria-checked]')].map(e => `${e.getAttribute('data-value')}=${e.getAttribute('aria-checked')}`),
     options: listbox ? [...listbox.querySelectorAll('[role="option"]')].map(o =>
       `${o.textContent.trim()}${o.getAttribute('aria-selected') === 'true' ? '+sel' : ''}${o.getAttribute('aria-disabled') === 'true' ? '+dis' : ''}${o.hasAttribute('data-highlighted') ? '+hl' : ''}`) : null,
@@ -41,12 +44,14 @@ export function observe() {
     }),
     outputs: [...document.querySelectorAll('.pv-out')].map(o => o.textContent.trim()),
     // 입력 부품 묶음(0.2 7단계 input): 뿌리마다 칸 값·틀림·고름·지금·눌림·값 글자를 ARIA·브라우저 상태로 적는다(data-* 는 읽지 않는다)
-    inputs: [...document.querySelectorAll('[data-cherrie]')].filter(r => r.getAttribute('data-cherrie').split(/\s+/).some(n =>
-      ['calendar', 'date-input', 'date-range-input', 'datetime-input', 'time-input', 'number-input', 'otp-input', 'tag-input', 'slider', 'field-validate', 'form-layout', 'upload'].includes(n))).map(r => {
+    // 뿌리: 바닐라는 data-cherrie, React 쪽은 data-cherrie 가 없으므로 같은 이름의 뿌리 클래스(cherrie-<이름>)로도 찾는다
+    inputs: (names => [...document.querySelectorAll(names.flatMap(n => [`[data-cherrie~="${n}"]`, `.cherrie-${n}`]).join(','))]
+      .map(r => [r, names.find(n => r.matches(`.cherrie-${n}`))]))(
+      ['calendar', 'date-input', 'date-range-input', 'datetime-input', 'time-input', 'number-input', 'otp-input', 'tag-input', 'slider', 'field-validate', 'form-layout', 'upload']).map(([r, byClass]) => {
       const q = s => [...r.querySelectorAll(s)];
       const text = e => (e.getAttribute('aria-label') || e.textContent || '').replace(/\s+/g, ' ').trim();
       return {
-        id: r.id || r.getAttribute('data-cherrie'),
+        id: r.id || r.getAttribute('data-cherrie') || byClass,
         // 이름 차례: name → aria-label → 작성자 id(만든 칸의 id 는 두 쪽이 다르게 짓는다) → type
         values: q('input, textarea, select').map(i => `${i.name || i.getAttribute('aria-label') || (i.id && !i.hasAttribute('data-cherrie-part') ? i.id : '') || i.type}=${i.type === 'checkbox' || i.type === 'radio' ? i.checked : i.value}${i.getAttribute('aria-invalid') === 'true' ? '!' : ''}${i.disabled ? '#dis' : ''}`),
         // 닫힌 popover 안(옛 시각 목록은 닫은 뒤에도 지난 열림의 고름을 남긴다)은 보이지 않으므로 세지 않는다

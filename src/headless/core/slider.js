@@ -24,6 +24,8 @@ const num = (v, d) => {
 const CONTROLS = {
   value: {
     type: "number",
+    // range 는 늘 값이 있다(null 이 없다). 생성 타입이 value: number 가 된다
+    nullable: false,
     get: s => s.value,
     set: v => ({ type: "set-value", value: v }),
     normalize: v => num(v, 0)
@@ -87,7 +89,9 @@ export function createSlider(init) {
   function props(s, part, key, send) {
     switch (part) {
       case "input":
-        return bundle({ value: String(s.value), "aria-valuetext": fmt(s.value) }, {
+        // min·max 도 낸다. 공급자 prop 으로 범위를 받는 쪽(React)은 범위 칸에 따로 적지 않아도 되고, 범위를 모른 채 값을 먼저 쓰다
+        // 브라우저가 기본 범위(0~100)로 당기는 일이 없다. 바닐라는 마크업의 min·max 를 읽어 같은 값을 쓴다
+        return bundle({ value: String(s.value), min: String(s.min), max: String(s.max), "aria-valuetext": fmt(s.value) }, {
           input: (ev, info) => send({ type: "input", value: info.value })
         }, { "--_p": String(ratio(s)) });
       case "output":

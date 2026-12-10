@@ -8,7 +8,7 @@ import { cx, icon } from "./shared.js";
 const h = React.createElement;
 const H = createComponent(spec, { decorate: describe, displayName: "FieldValidate" });
 
-/** 헤드리스 부위 error. 헤드리스가 칸마다 처음 틀릴 때 만드는 오류 문장 칸. 칸을 감싼 [data-cherrie-part="field"] 끝, 없으면 칸 바로 뒤. 바닐라만 그린다 */
+/** 헤드리스 부위 error. 헤드리스가 칸마다 처음 틀릴 때 만드는 오류 문장 칸. 칸을 감싼 [data-cherrie-part="field"] 끝, 없으면 칸 바로 뒤. React·Vue 는 늘 칸 바로 뒤에 그린다(칸이 묶음의 마지막이면 같은 자리) */
 const FieldValidateError = React.forwardRef(function FieldValidateError({ className, children, ...props }, ref) {
   return h(H.Error, { ...props, ref, className: cx("cherrie-field__error", className) }, children);
 });

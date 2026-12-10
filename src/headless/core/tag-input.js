@@ -341,7 +341,10 @@ export function createTagInput(init) {
       }
       case "$items": {
         if (e.part !== "sourceOption") return s;
-        const next = { ...s, suggestions: /** @type {any[]} */ (e.items).map(toSuggestion) };
+        // 제안 원천(<select> 의 option)은 연결 층이 붙은 뒤에 읽어 줄 수도 있다(React 는 처음 그린 다음 $items 로 준다).
+        // 그래서 목록 상자가 있는지(hasList)는 처음 항목만이 아니라 원천에서 처음 항목을 받은 때에도 정한다
+        const items = /** @type {any[]} */ (e.items);
+        const next = { ...s, suggestions: items.map(toSuggestion), hasList: s.hasList || items.length > 0 };
         return next.open ? rerender(next, fx) : next;
       }
       case "$options": {
