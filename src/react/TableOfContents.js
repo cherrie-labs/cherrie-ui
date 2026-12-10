@@ -1,6 +1,6 @@
 /* 생성물 — 고치지 않는다. 원천: src/partmap/table-of-contents.json + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */
 import * as React from "react";
-import { tableOfContents as spec } from "../headless/core/index.js";
+import { toc as spec } from "../headless/core/index.js";
 import { createComponent } from "../headless/react/index.js";
 import { describe } from "../design/decorate.js";
 import { cx, icon } from "./shared.js";

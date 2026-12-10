@@ -20,6 +20,8 @@ import { frame } from "./frame.js";
 export { dialog, drawer, menu, combobox };
 export { tabs, accordion, stepper, pagination, sidebar, mobileNav, mobileMenu, topNav, scrollArea };
 export { appShell, tableOfContents, frame };
+// 목차 명세 이름은 toc(data-cherrie="toc", cherrie-toc:*)다. 생성기는 명세 이름의 낙타 꼴(specExport)로 가져오므로 그 이름으로도 내보낸다
+export { tableOfContents as toc };
 export { createMachine, flag, ariaBool, ref, bundle } from "./machine.js";
 
 /** 바닐라 연결 층이 data-cherrie 값으로 찾는 명세 목록 */
