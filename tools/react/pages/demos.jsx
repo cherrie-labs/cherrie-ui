@@ -765,9 +765,11 @@ function ScrollAreaDemo() {
         <div className="pv-box">
           <ScrollArea>
             <ScrollArea.Root id="order-scroll" ref={box} tabIndex={0} aria-label="주문 처리 기록" style={{ '--_max': 'calc(var(--cherrie-control-lg) * 5)' }}>
+              {/* 「N일 전」은 글자 노드 하나로 둔다. {i + 1}일 전 은 노드 둘(「1」「일 전」)로 갈려, 리눅스 Chromium 이 노드마다 글자 모양을 따로 잡아
+                  미리보기(노드 하나)와 글자 자리가 1px 안쪽으로 어긋난다(macOS 에서는 같게 그린다) */}
               <ul className="cherrie-list cherrie-list--divided">
                 {ORDERS.map(([t, d], i) => (
-                  <li key={t}><div className="cherrie-list__row"><span className="cherrie-list__body"><span className="cherrie-list__title">{t}</span><span className="cherrie-list__description">{d}</span></span><span className="cherrie-list__meta">{i + 1}일 전</span></div></li>
+                  <li key={t}><div className="cherrie-list__row"><span className="cherrie-list__body"><span className="cherrie-list__title">{t}</span><span className="cherrie-list__description">{d}</span></span><span className="cherrie-list__meta">{`${i + 1}일 전`}</span></div></li>
                 ))}
               </ul>
             </ScrollArea.Root>
