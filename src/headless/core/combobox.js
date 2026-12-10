@@ -10,6 +10,8 @@ import { navigate, listboxNodes, statusRow } from "./listbox.js";
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
 /** @typedef {import("./contract").VNode} VNode */
+/** @typedef {import("./contract").Effect} Effect */
+/** @typedef {(e: import("./contract").MachineEvent) => void} Send */
 
 /**
  * @typedef {{ value: string, label: string, icon?: string, meta?: string, group?: string, disabled?: boolean, selected?: boolean, created?: boolean }} Option
@@ -61,6 +63,7 @@ const CONTROLS = {
 };
 
 /** 입력 칸의 틀(입력 칸의 부모)이 없을 때의 자리: 입력 칸 바로 뒤. 요소를 직접 그리는 연결 층에서 틀 없이 입력 칸만 둔 경우다 */
+/** @type {import("./contract").Placement[]} */
 const INPUT_SIDE = [{ near: "input", where: "after" }];
 
 /** @type {ComponentSpec} */
@@ -153,20 +156,24 @@ export function createCombobox(init) {
     active: -1
   };
 
+  /** @param {ComboState} s */
   const inactive = s => s.disabled || s.readOnly;
+  /** @param {ComboState} s */
   const query = s => (s.dirty ? s.inputValue : "");
 
+  /** @param {ComboState} s */
   function createText(s) {
     const q = query(s).trim();
     if (!s.creatable || !q) return "";
     return s.options.some(x => x.label.toLowerCase() === q.toLowerCase()) ? "" : q;
   }
 
-  /** 보이는 옵션과 고를 수 있는 행 */
+  /** 보이는 옵션과 고를 수 있는 행 @param {ComboState} s */
   function view(s) {
     const q = query(s);
     // 불러오는 중에는 상태 행 하나만 보이고 고를 행이 없다
     if (s.loading) return { q, items: [], create: "", rows: [] };
+    /** @type {Option[]} */
     const items = s.async ? s.options : filterOptions(s.options, q);
     const create = s.loading ? "" : createText(s);
     /** @type {Row[]} */
@@ -176,10 +183,13 @@ export function createCombobox(init) {
     return { q, items, create, rows };
   }
 
+  /** @param {ComboState} s @param {Option} opt */
   const isSel = (s, opt) => !!s.sel && String(s.sel.value) === String(opt.value);
+  /** @param {Row} row */
   const optionId = row => (row.create ? `${listId}-create` : `${listId}-o${row.index}`);
 
-  /** 목록을 다시 그린 것으로 친다: 강조를 지우고, 치는 중이면 첫 행을 강조하고, 결과 수를 알린다 */
+  /** 목록을 다시 그린 것으로 친다: 강조를 지우고, 치는 중이면 첫 행을 강조하고, 결과 수를 알린다
+   * @param {ComboState} s @param {Effect[]} fx */
   function rerender(s, fx) {
     if (!s.open) return { ...s, active: -1 };
     const v = view(s);
@@ -189,6 +199,7 @@ export function createCombobox(init) {
     return { ...s, active: auto };
   }
 
+  /** @param {ComboState} s @param {number} i @param {Effect[]} fx @param {boolean} [scroll] */
   function setActive(s, i, fx, scroll) {
     const rows = view(s).rows;
     const next = i < 0 || !rows[i] ? -1 : i;
@@ -198,6 +209,7 @@ export function createCombobox(init) {
     return next === s.active ? s : { ...s, active: next };
   }
 
+  /** @param {ComboState} s @param {Effect[]} fx */
   function request(s, fx) {
     const q = query(s), id = s.reqId + 1;
     const next = { ...s, loading: true, stale: false, reqId: id, reqQ: q };
@@ -205,6 +217,7 @@ export function createCombobox(init) {
     return next.open ? rerender(next, fx) : next;
   }
 
+  /** @param {ComboState} s @param {Effect[]} fx */
   function openList(s, fx) {
     if (s.open) return s;
     let next = { ...s, open: true };
@@ -215,13 +228,15 @@ export function createCombobox(init) {
     return next;
   }
 
+  /** @param {ComboState} s @param {Effect[]} fx */
   function closeList(s, fx) {
     if (!s.open) return s;
     fx.push({ type: "hide-popover", target: ref("listbox") });
     return { ...s, open: false, active: -1 };
   }
 
-  /** 고른 값이 바뀌었음을 알린다: 숨은 칸의 change, 그리고 cherrie-<이름>:select */
+  /** 고른 값이 바뀌었음을 알린다: 숨은 칸의 change, 그리고 cherrie-<이름>:select
+   * @param {Effect[]} fx @param {Option | null} opt */
   function announceSelect(fx, opt) {
     fx.push({ type: "emit", target: ref("hidden"), name: "change", native: true });
     fx.push({
@@ -232,13 +247,16 @@ export function createCombobox(init) {
     });
   }
 
+  /** @param {ComboState} s @param {Option} opt @param {Effect[]} fx */
   function select(s, opt, fx) {
+    /** @type {ComboState} */
     let next = { ...s, sel: opt, dirty: false, inputValue: opt.label };
     next = closeList(next, fx);
     announceSelect(fx, opt);
     return next;
   }
 
+  /** @param {ComboState} s @param {number} i @param {Effect[]} fx */
   function choose(s, i, fx) {
     const row = view(s).rows[i];
     if (!row) return s;
@@ -254,19 +272,22 @@ export function createCombobox(init) {
     return select(s, row.opt, fx);
   }
 
+  /** @param {ComboState} s */
   function revert(s) {
     return { ...s, dirty: false, inputValue: s.sel ? s.sel.label : "" };
   }
 
+  /** @param {ComboState} s @param {Effect[]} fx */
   function clearAll(s, fx) {
     const had = !!s.sel;
+    /** @type {ComboState} */
     let next = { ...s, sel: null, dirty: false, inputValue: "" };
     if (had) announceSelect(fx, null);
     if (next.open) next = next.async ? request(next, fx) : rerender(next, fx);
     return next;
   }
 
-  /** @param {ComboState} s */
+  /** @param {ComboState} s @param {import("./contract").MachineEvent} e @param {Effect[]} fx */
   function transition(s, e, fx) {
     switch (e.type) {
       case "input": {
@@ -377,7 +398,7 @@ export function createCombobox(init) {
         let next = { ...s, options: list, marked: mark ? mark.value : null };
         if (mark && mark.value !== s.marked) next = { ...next, sel: mark, dirty: false, inputValue: mark.label };
         // 값이 목록보다 먼저 왔으면(서버 그리기 첫 상태의 defaultValue) 이름표를 값 그대로 두었다. 목록이 오면 이름표를 맞춘다
-        const known = next.sel && list.find(x => x.value === String(next.sel.value));
+        const known = next.sel && list.find(x => x.value === String(/** @type {Option} */ (next.sel).value));
         if (known && next.sel && (known.label !== next.sel.label || (!next.dirty && next.inputValue !== known.label))) next = { ...next, sel: known, inputValue: next.dirty ? next.inputValue : known.label };
         return next.open ? rerender(next, fx) : next;
       }
@@ -390,7 +411,7 @@ export function createCombobox(init) {
     }
   }
 
-  /** @param {ComboState} s */
+  /** @param {ComboState} s @param {string} part @param {string | undefined} key @param {Send} send */
   function props(s, part, key, send) {
     switch (part) {
       case "root":
@@ -474,7 +495,7 @@ export function createCombobox(init) {
     }
   }
 
-  /** 목록 상자 안: 묶음 머리, 옵션, 만들기 행, 상태 행 */
+  /** 목록 상자 안: 묶음 머리, 옵션, 만들기 행, 상태 행 @param {ComboState} s @param {string} part @param {Send} send */
   function children(s, part, send) {
     if (part === "clear") return [iconSlot("x", "bold")];
     if (part === "toggle") return [iconSlot("caret-down", "bold")];

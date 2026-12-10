@@ -14,6 +14,11 @@ import { navigate, typeahead, listboxNodes } from "./listbox.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
+/** @typedef {import("./contract").Effect} Effect */
+/** @typedef {import("./contract").MachineEvent} MachineEvent */
+/** @typedef {import("./contract").VNode} VNode */
+/** @typedef {import("./contract").NeutralEvent} NeutralEvent */
+/** @typedef {(e: MachineEvent) => void} Send */
 
 /**
  * @typedef {{ key: string, value: string, label: string, group: string, disabled: boolean, hidden: boolean, selected: boolean, index: number }} SelectItem
@@ -124,14 +129,20 @@ export function createSelect(init) {
     ...fromOptions(o)
   };
   /** 열린 곳이 있나(팝업 또는 시트) */
+  /** @param {SelectState} s */
   const shown_ = s => s.open || s.sheet;
 
   /** 그리는 옵션(숨은 것 뺌)과 고를 수 있는 칸 */
+  /** @param {SelectState} s */
   const shown = s => s.items.filter(x => !x.hidden);
+  /** @param {SelectState} s */
   const rows = s => shown(s).filter(x => !x.disabled);
+  /** @param {SelectState} s */
   const selected = s => s.items.find(x => x.key === s.selKey) || null;
+  /** @param {SelectState} s */
   const selRow = s => rows(s).findIndex(x => x.key === s.selKey);
 
+  /** @param {SelectState} s @param {number} i @param {Effect[]} fx @param {boolean} [scroll] */
   function setActive(s, i, fx, scroll) {
     const list = rows(s);
     const next = i < 0 || !list[i] ? -1 : i;
@@ -142,7 +153,7 @@ export function createSelect(init) {
     return next === s.active ? s : { ...s, active: next };
   }
 
-  /** @param {"first" | "last" | null} where @param {boolean} [noSheet] 휴대폰에서도 팝업으로 */
+  /** @param {SelectState} s @param {"first" | "last" | null} where @param {Effect[]} fx @param {boolean} [noSheet] 휴대폰에서도 팝업으로 */
   function open(s, where, fx, noSheet) {
     if (shown_(s) || s.disabled) return s;
     if (!noSheet && s.phone && !s.inSheet) {
@@ -159,6 +170,7 @@ export function createSelect(init) {
     return setActive(next, where === "last" ? rows(next).length - 1 : where === "first" ? 0 : (r >= 0 ? r : 0), fx);
   }
 
+  /** @param {SelectState} s @param {Effect[]} fx @param {boolean} focusTrigger */
   function close(s, fx, focusTrigger) {
     if (s.sheet) {
       // 시트의 닫기 단추를 누른다(바닥 시트 부품이 움직임과 함께 닫는다). 닫히면 브라우저가 트리거로 초점을 돌려준다
@@ -171,11 +183,12 @@ export function createSelect(init) {
     return { ...s, open: false, active: -1 };
   }
 
-  /** 고르기: 원본에 넣고 input·change 를 낸다(바뀌었을 때만) */
+  /** 고르기: 원본에 넣고 input·change 를 낸다(바뀌었을 때만) @param {SelectState} s @param {number} i @param {Effect[]} fx */
   function choose(s, i, fx) {
     const it = rows(s)[i];
     if (!it) return s;
     const changed = it.key !== s.selKey;
+    /** @type {SelectState} */
     let next = { ...s, selKey: it.key, items: s.items.map(x => (x.selected === (x.key === it.key) ? x : { ...x, selected: x.key === it.key })) };
     fx.push({ type: "set-prop", target: ref("source"), prop: "selectedIndex", value: it.index });
     next = close(next, fx, true);
@@ -186,13 +199,14 @@ export function createSelect(init) {
     return next;
   }
 
+  /** @param {SelectState} s @param {string} ch @param {Effect[]} fx */
   function find(s, ch, fx) {
     const r = typeahead(s.typed, ch, rows(s).map(x => x.label), s.active, fx, { ms: TYPE_MS, resetType: "typed-reset" });
     const next = { ...s, typed: r.buffer };
     return r.index >= 0 ? setActive(next, r.index, fx) : next;
   }
 
-  /** @param {SelectState} s */
+  /** @param {SelectState} s @param {MachineEvent} e @param {Effect[]} fx */
   function transition(s, e, fx) {
     switch (e.type) {
       case "key": {
@@ -284,6 +298,7 @@ export function createSelect(init) {
   }
 
   /** 트리거와 시트 목록이 같이 쓰는 키 처리: 기본 동작을 막을 키를 막고 코어에 보낸다 */
+  /** @param {SelectState} s @param {Send} send @returns {(ev: NeutralEvent) => void} */
   const onKeydown = (s, send) => ev => {
     if (ev.isComposing || ev.metaKey || ev.ctrlKey) return;
     const k = /** @type {string} */ (ev.key);
@@ -297,7 +312,7 @@ export function createSelect(init) {
     send({ type: "key", key: k, alt: !!ev.altKey });
   };
 
-  /** @param {SelectState} s */
+  /** @param {SelectState} s @param {string} part @param {string | undefined} key @param {Send} send */
   function props(s, part, key, send) {
     const labelledby = s.labelledby || s.labels.map(l => l.id).join(" ") || null;
     switch (part) {
@@ -376,6 +391,7 @@ export function createSelect(init) {
     }
   }
 
+  /** @param {SelectState} s @param {string} part @param {Send} send */
   function children(s, part, send) {
     if (part === "trigger") {
       const it = selected(s);
@@ -390,6 +406,7 @@ export function createSelect(init) {
   }
 
   /** 목록 상자 안(팝업과 시트가 같이 쓴다). 항목 id 는 그리는 곳의 id 를 앞에 붙여 겹치지 않는다 */
+  /** @param {SelectState} s @param {string} host @param {Send} send */
   function optionNodes(s, host, send) {
     const list = rows(s);
     return listboxNodes({
@@ -409,6 +426,7 @@ export function createSelect(init) {
   }
 
   /** 바닥 시트의 안: 판·손잡이·머리(제목, 닫기)·몸(목록 상자). 제목은 원본의 첫 이름표 글자(없으면 aria-label, 그것도 없으면 「고르기」) */
+  /** @param {SelectState} s @param {Send} send */
   function sheetNodes(s, send) {
     const title = (s.labels[0] && s.labels[0].text) || (s.ariaLabel || "").trim() || "고르기";
     const row = s.sheet && s.active >= 0 ? rows(s)[s.active] : null;
