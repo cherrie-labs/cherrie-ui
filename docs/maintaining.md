@@ -37,3 +37,44 @@
 - **다시 실행해도 같은 판:** 이미 판 태그가 있는 커밋이면 그 태그를 다시 쓰고, 릴리스가 있으면 건너뛴다. 사이트를 다시 올리려면 Actions 탭에서 `release`를 손으로 돌린다(`workflow_dispatch`).
 - **몰린 병합:** 워크플로는 한 번에 하나만 돈다. 대기가 둘 넘게 쌓이면 GitHub가 가운데 대기를 지운다. 그 커밋은 태그 없이 다음 판 릴리스 노트에 함께 실린다.
 - **시험:** `python3 scripts/test_versioning.py`가 판 셈을 임시 git 저장소에서(태그 0개, `v0.1.0`~`2`, 같은 커밋 재실행, `0.2`로 바꿈), 판 찍기를 이 저장소 파일의 복사본에서 시험한다. 워크플로 문법은 `actionlint .github/workflows/release.yml`.
+
+## PR 검사
+
+`.github/workflows/check.yml`이 모든 base의 PR과 모든 push에서 돈다. 작업은 둘이다.
+
+- `check`: 브라우저 없이 되는 검사를 돈다. `scripts/test_*.py`, `scripts/migrate/test_migrate.py`, `scripts/check_*.py`, `build_rules.py --check`, `tools/capture`의 `test-built-fresh.mjs`·`test-image-check.mjs`, CLI 시험 `node --test cli/test/`, 패키지 꼴 `node cli/check-package.mjs`.
+- `browser`: Playwright 전용 브라우저를 설치해 `tools/capture/test-*.mjs`(위 두 개 빼고)를 돈다.
+
+전체 캡처(`capture.mjs`)는 1,700장이라 돌리지 않는다. 화면을 바꾼 PR은 위 「바꾼 뒤 할 일」대로 손으로 돌린다. 로컬에서 같은 검사를 도는 순서는 이 파일 위쪽 명령과 같고, 워크플로 문법은 `actionlint .github/workflows/check.yml`로 본다.
+
+## npm 패키지와 CLI
+
+루트 `package.json`이 npm 패키지 `cherrie`를 정한다. 판은 `VERSION`에 `.0`을 붙인 값이다(`0.2` → `0.2.0`). `cli/check-package.mjs`가 둘이 맞는지 본다.
+
+| 경로 | 가리키는 파일 | 만드는 쪽 |
+| --- | --- | --- |
+| `cherrie/css` | `dist/armatura.css` | `build_dist.py` |
+| `cherrie/headless` | `dist/headless/index.js` | 헤드리스 코어 빌드(아직 없다) |
+| `cherrie/react` | `dist/react/index.js` | React 연결 층 빌드(아직 없다) |
+| `cherrie/tailwind.css` | `dist/tailwind.css` | Tailwind 생성기(아직 없다) |
+
+- 아직 없는 산출물은 자리 파일을 두지 않는다. 같은 경로를 각 빌드가 만들 때 충돌하기 때문이다. `node cli/check-package.mjs`는 그 파일이 없어도 알림만 하고 통과하고, `--strict`는 실패한다. `npm publish` 직전(`prepublishOnly`)에는 `--strict`가 돈다.
+- `dist/` 파일 이름을 `cherrie.*`로 바꿀 때는 `package.json`의 `exports`·`files`와 `cli/check-package.mjs`도 함께 고친다.
+- 배포 대상은 `files`로 좁힌다. 확인은 `npm pack --dry-run`이다. jsDelivr 묶음 주소는 `gh/<저장소>@<판>/dist/parts/…`로 저장소 파일을 직접 읽으므로 `package.json`의 영향을 받지 않는다(`cli/test/package.test.mjs`가 `parts.json`의 `cdn`·`dir`·파일을 본다).
+- **`npm publish`는 사람이 한다.** 이 저장소의 워크플로는 배포하지 않는다.
+
+CLI는 `bin/cherrie.mjs`와 `cli/`다. 외부 의존이 없고 Node 18 이상이다.
+
+| 명령 | 하는 일 |
+| --- | --- |
+| `init` | `<폴더>/start.css`(층 순서가 맞는 시작 CSS)와 `AGENTS.cherrie.md`를 넣는다. Tailwind·React 여부는 플래그나 질문, `package.json` 감지로 정한다 |
+| `add <부품…>` | 고른 부품만 담은 `<폴더>/cherrie.css`·`cherrie.js`를 만든다. `dist/parts.txt`를 읽는 규칙은 `scripts/parts.py`의 `resolve`·옛 `install.sh`와 같다 |
+| `update` | 기록(`<폴더>/cherrie.json`)대로 새 판으로 다시 만든다. 0.1 판 기록(`armatura.json`)이면 새 기록으로 옮기고 옛 파일을 지운다 |
+| `migrate [경로…]` | `scripts/migrate/rules.json`으로 옛 이름을 새 이름으로 바꾼다. 목록을 먼저 보이고 확인을 받는다(`--yes`, `--dry-run`) |
+| `docs <부품>` | `examples/sample-site/system/agents/components/<이름>.md`를 그대로 출력한다 |
+| `remove`·`list` | 옛 `install.sh`가 하던 일이다 |
+
+- 내려받는 곳은 판 태그의 jsDelivr 주소다. `--source <저장소 폴더>`(또는 `CHERRIE_SOURCE`)를 주면 그 폴더에서 읽는다. 시험이 이 방법을 쓴다.
+- 부품 CSS를 감싸는 층 이름은 받는 판을 따른다(0.1은 `armatura`, 0.2부터 `cherrie`).
+- 규칙 원천은 `rules.json` 하나다. Python 판(`scripts/migrate/migrate.py`)과 JS 판(`cli/migrate-core.mjs`)이 같은 파일을 읽는다. 규칙을 고치면 두 시험(`test_migrate.py`, `cli/test/migrate.test.mjs`)을 함께 돈다.
+- 시험은 `node --test cli/test/`다. 끝에서 끝까지 시험(`cli.e2e.test.mjs`)이 임시 폴더에서 init → add → update → migrate → docs를 돈다.

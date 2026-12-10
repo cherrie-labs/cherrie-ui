@@ -1,0 +1,86 @@
+# PR(모든 base 브랜치)과 push 마다 docs/maintaining.md 의 검사를 돈다. release.yml(main 병합 뒤 판·배포)과 따로다.
+# 두 작업이다. check 는 브라우저 없이 되는 검사와 CLI 시험이고, browser 는 Playwright 전용 브라우저로 도는 tools/capture 의 시험이다.
+# 전체 캡처(tools/capture/capture.mjs, 1,700장)는 오래 걸려 여기서 돌리지 않는다. 화면을 바꾼 PR 은 손으로 돌린다.
+name: check
+
+on:
+  pull_request:
+  push:
+
+# 같은 브랜치의 앞선 실행은 새 실행이 오면 끝낸다
+concurrency:
+  group: check-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      # esbuild(압축판 만들기)와 playwright-core 가 tools/capture 의 의존이다. test_build_dist.py 와 test-built-fresh 가 esbuild 를 쓴다
+      - name: tools/capture 의존 설치
+        run: npm ci --prefix tools/capture
+      - name: Python 시험
+        run: |
+          status=0
+          for t in scripts/test_*.py scripts/migrate/test_migrate.py; do
+            echo "::group::$t"
+            python3 "$t" || { echo "::error::$t 실패"; status=1; }
+            echo "::endgroup::"
+          done
+          exit $status
+      - name: Python 검사(check_*.py, 규칙 요약 최신)
+        run: |
+          status=0
+          for c in scripts/check_*.py; do
+            echo "::group::$c"
+            python3 "$c" || { echo "::error::$c 실패"; status=1; }
+            echo "::endgroup::"
+          done
+          python3 scripts/build_rules.py --check || status=1
+          exit $status
+      - name: 만든 파일이 원천과 맞는지(브라우저 없이)
+        run: |
+          status=0
+          for t in tools/capture/test-built-fresh.mjs tools/capture/test-image-check.mjs; do
+            echo "::group::$t"
+            node "$t" || { echo "::error::$t 실패"; status=1; }
+            echo "::endgroup::"
+          done
+          exit $status
+      - name: CLI 시험(끝에서 끝까지 포함)
+        run: node --test cli/test/
+      - name: 패키지 꼴
+        run: |
+          node cli/check-package.mjs
+          npm pack --dry-run
+
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: tools/capture 의존 설치
+        run: npm ci --prefix tools/capture
+      # browser.mjs 가 쓰는 전용 창 없는 브라우저와 그 시스템 라이브러리
+      - name: 브라우저 설치
+        run: node tools/capture/node_modules/playwright-core/cli.js install --with-deps chromium-headless-shell
+      - name: tools/capture 시험
+        run: |
+          status=0
+          for t in tools/capture/test-*.mjs; do
+            case "$t" in
+              # check 작업이 이미 돈다
+              tools/capture/test-built-fresh.mjs|tools/capture/test-image-check.mjs) continue ;;
+            esac
+            echo "::group::$t"
+            node "$t" || { echo "::error::$t 실패"; status=1; }
+            echo "::endgroup::"
+          done
+          exit $status

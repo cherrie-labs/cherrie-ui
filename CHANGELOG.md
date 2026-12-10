@@ -22,6 +22,11 @@
 
 바뀌지 않은 것: 상태 속성(`data-state` 같은 것, 뒤 단계에서 바뀐다), 배포 파일 이름(`armatura.css`·`armatura.js`, `dist/AGENTS.armatura.md`), 설치 명령 `install.sh`와 제품의 `armatura/` 폴더, 문서 사이트 주소, 제품 접두 `app-`.
 
+### 새로 생긴 것
+
+- npm 패키지 `cherrie`(0.2.0)의 꼴과 CLI가 생겼다. 명령은 `init`·`add`·`update`·`migrate`·`docs`다. `add`·`update`는 옛 `install.sh`와 같은 파일을 같은 차례로 이어 `cherrie/cherrie.css`·`cherrie.js`를 만들고, `migrate`는 `scripts/migrate/rules.json`을 읽어 옛 이름을 새 이름으로 바꾼다(바뀔 목록을 먼저 보이고 확인받는다). 패키지는 아직 npm에 올리지 않았다(`docs/maintaining.md` 「npm 패키지와 CLI」).
+- PR과 push마다 검사하는 `.github/workflows/check.yml`이 생겼다(`docs/maintaining.md` 「PR 검사」).
+
 ## 2026-12-09
 
 ### 복사해 간 제품이 고칠 것
