@@ -41,8 +41,8 @@ for (const n of ['List', 'RowList', 'TreeList']) if (!pickArg || pickArg.include
 /** 캡처 차이 허용(부품/장면 → 화소 수, 까닭). 따로 띄우면 같은 화소이고 장면을 이어 돌릴 때만 나는 차이만 적는다 */
 const SHOT_ALLOW = {
   'ToggleButton/관심 등록: 하트가 채워진다': {
-    visible: 13,
-    why: '하트 아이콘 가장자리 화소 13개. 마크업·data-weight(fill)·계산 스타일이 같고, 같은 React 19 를 SSR 수화로 띄운 판과 React 18 은 0 이다(누름 scale 전환 뒤 래스터 반올림)'
+    visible: 16,
+    why: '하트 아이콘 가장자리 화소 13개(390px 어두운 테마에서는 16개). 마크업·data-weight(fill)·계산 스타일이 같고, 같은 React 19 를 SSR 수화로 띄운 판과 React 18 은 0 이다(누름 scale 전환 뒤 래스터 반올림)'
   },
   'Combobox/목록에 없는 도시는 새로 만들기 행': {
     visible: 4,

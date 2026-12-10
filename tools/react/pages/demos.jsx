@@ -72,7 +72,8 @@ function DialogDemo() {
                 <Dialog.Title id="dlg-full-title">대시보드 미리보기</Dialog.Title>
                 <Dialog.Tools>
                   {/* Segmented 는 옛 행동 스크립트(legacy.js)가 수화 전에 style 을 적는다. React 밖의 위젯이라 수화 경고를 끈다 */}
-                  <div suppressHydrationWarning className="cherrie-segmented cherrie-segmented--sm" data-cherrie="segmented" role="radiogroup" aria-label="미리보기 폭"><span className="cherrie-segmented__thumb" aria-hidden="true"></span><label className="cherrie-segmented__item"><input className="cherrie-segmented__input" type="radio" name="dlg-full-w" value="wide" defaultChecked /><span>넓게</span></label><label className="cherrie-segmented__item"><input className="cherrie-segmented__input" type="radio" name="dlg-full-w" value="390" /><span>390</span></label></div>
+                  {/* 폭 고르기: 옛 Segmented 스크립트를 뺐으므로 생성 부품으로 그린다(알약 자리는 헤드리스가 잰다) */}
+                  <Seg name="dlg-full-w" label="미리보기 폭" size="sm" items={[['wide', '넓게'], ['390', '390']]} />
                   <a className="cherrie-btn cherrie-btn--text cherrie-btn--sm" href="preview.html" target="_blank" rel="noopener">새 탭에서 열기</a>
                 </Dialog.Tools>
                 <Dialog.CloseIcon data-cherrie-close />
@@ -687,8 +688,6 @@ function SelectDemo() {
   );
 }
 demos.Select = SelectDemo;
-  );
-}
 
 
 /* ── ContextMenu ── */
@@ -827,7 +826,6 @@ function CommandPaletteDemo() {
   );
 }
 
-export const demos = { Dialog: DialogDemo, Drawer: DrawerDemoFlat, Menu: MenuDemo, Combobox: ComboboxDemo };
 demos.ContextMenu = ContextMenuDemo;
 demos.CommandPalette = CommandPaletteDemo;
 

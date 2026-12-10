@@ -176,6 +176,7 @@ export type Effect =
   /** 가로 넘침 표시: target 이 앞·뒤로 더 있으면 data-overflow-start·data-overflow-end 를 단다(스크롤·크기 바뀜마다). 옛 00-core.js 기능. 계약 변경(0.2 7단계 list-b) */
   | { type: "watch-overflow"; id: string; target: Ref }
   | { type: "fit"; container: Ref; items: Ref; alongside?: Ref; reserve?: Ref; keep?: number; then: MachineEvent }
+  /**
    * 계약 변경(7단계 묶음 A). target 을 뷰포트의 한 점(x, y. 또는 at 요소의 아래쪽: 왼쪽 + min(폭/2, 48), 아래)에 fixed 로 둔다.
    * 오른쪽·아래로 넘치면 점의 왼쪽·위로 뒤집고(가장자리 margin, 기본 8), 뒤집은 결과를 then 에 { flipX, flipY } 로 붙여 보낸다
    */

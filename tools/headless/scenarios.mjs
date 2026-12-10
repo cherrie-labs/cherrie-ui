@@ -47,9 +47,9 @@ export function observe() {
     segments: !/\/(SegmentedControl|Toolbar)\//.test(location.pathname) ? [] : [...document.querySelectorAll('[role="radiogroup"]:has(input[type="radio"])')].map(g => `${g.getAttribute('aria-label')}:${g.style.getPropertyValue('--_i')}|${g.hasAttribute('data-ready')}|${g.scrollLeft}`),
     hiddenGroups: [...document.querySelectorAll('[role="toolbar"] [hidden]:not(.cherrie-toolbar__more)')].length,
     moreItems: [...document.querySelectorAll('.cherrie-toolbar__more:not([hidden]) [role^="menuitem"]')].map(m => `${m.textContent.trim()}${m.getAttribute('aria-checked') ? `=${m.getAttribute('aria-checked')}` : ''}${m.disabled ? '+dis' : ''}`),
-    // 목록·나무(List·RowList·TreeList): 결과 줄, 고름·체크, Tab 진입점(listTabstops), 숨은 묶음(treeGroups)
+    // 목록·나무(List·RowList·TreeList): 결과 줄, 고름(대화상자 안의 목록 상자는 그 부품의 칸이 본다)·체크, Tab 진입점(listTabstops), 숨은 묶음(treeGroups)
     results: [...document.querySelectorAll('.pv-result')].map(o => o.textContent.trim()),
-    picked: [...document.querySelectorAll('[role="listbox"]:not([popover]) [role="option"][aria-selected="true"], [role="treeitem"][aria-selected="true"], [role="button"][aria-selected="true"]')].map(e => e.id || e.getAttribute('data-value') || e.getAttribute('data-key')),
+    picked: [...document.querySelectorAll('[role="listbox"]:not([popover]) [role="option"][aria-selected="true"], [role="treeitem"][aria-selected="true"], [role="button"][aria-selected="true"]')].filter(e => !e.closest('dialog')).map(e => e.id || e.getAttribute('data-value') || e.getAttribute('data-key')),
     treeChecked: [...document.querySelectorAll('[role="treeitem"][aria-checked]')].map(e => `${e.id}=${e.getAttribute('aria-checked')}`),
     listTabstops: [...document.querySelectorAll('[role="listbox"]:not([popover]) [role="option"], [role="treeitem"]')].filter(e => e.getAttribute('tabindex') === '0').map(e => e.id || e.getAttribute('data-value')),
     treeGroups: [...document.querySelectorAll('[role="tree"] [role="group"]')].map(g => g.hidden),
