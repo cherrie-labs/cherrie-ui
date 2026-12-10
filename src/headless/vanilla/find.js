@@ -5,6 +5,9 @@
 /** @typedef {import("../core/contract").Finder} Finder */
 /** @typedef {import("../core/contract").ReadSpec} ReadSpec */
 
+/** 부위 이름표. 찾기 목록의 마지막 차례다 */
+const PART_ATTR = "data-cherrie-part";
+
 const esc = s => (typeof CSS !== "undefined" && CSS.escape ? CSS.escape(s) : String(s).replace(/"/g, '\\"'));
 
 /** 찾기 하나의 서명. 같은 서명을 가진 안쪽 부품의 요소는 바깥 부품이 가져가지 않는다(대화상자 안 대화상자의 닫기 단추) */
@@ -32,7 +35,7 @@ export function findPart(root, name, spec, scope, claimedByInner) {
     else if ("role" in f) hits = [...box.querySelectorAll(f.role.map(r => `[role="${r}"]`).join(","))];
     else if ("native" in f) hits = [...box.querySelectorAll(f.native)];
     else if ("attr" in f) hits = [...box.querySelectorAll(`[${f.attr}]`)];
-    else if ("part" in f) hits = [...box.querySelectorAll(`[data-cherrie-part="${esc(name)}"]`)];
+    else if ("part" in f) hits = [...box.querySelectorAll(`[${PART_ATTR}="${esc(name)}"]`)];
     else if ("idref" in f) {
       const id = (root.getAttribute(f.idref) || "").trim().split(/\s+/)[0];
       const el = id ? root.ownerDocument.getElementById(id) : null;
@@ -89,6 +92,23 @@ export function watchedAttrs(rs, out = new Set()) {
   if (rs.any) rs.any.forEach(r => watchedAttrs(r, out));
   if (rs.attr) out.add(rs.attr);
   if (rs.prop) out.add(rs.prop.toLowerCase());
+  return out;
+}
+
+/**
+ * 부위 찾기가 보는 속성 이름(바뀌면 다시 찾는다). 찾기 목록 끝에 늘 붙는 data-cherrie-part 도 넣는다
+ * @param {PartSpec} ps
+ * @param {Set<string>} out
+ */
+export function finderAttrs(ps, out = new Set()) {
+  if (!ps.find || !ps.find.length) return out;
+  out.add(PART_ATTR);
+  ps.find.forEach(f => {
+    if ("role" in f) out.add("role");
+    else if ("attr" in f) out.add(f.attr);
+    else if ("idref" in f) out.add(f.idref);
+    else if ("opener" in f) out.add(f.opener);
+  });
   return out;
 }
 

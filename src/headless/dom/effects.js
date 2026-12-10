@@ -36,8 +36,12 @@ export function createEffectRunner(io) {
   const send = e => { if (!dead && e) io.send(e); };
   const within = (box, el) => !!box && !!el && (box === el || box.contains(el));
 
-  function reducedMotion() {
-    return typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /** 전역 document·window 대신 요소가 든 문서와 창을 쓴다(iframe·여러 문서) */
+  const viewOf = el => el.ownerDocument.defaultView;
+
+  function reducedMotion(el) {
+    const win = viewOf(el);
+    return !!win && typeof win.matchMedia === "function" && win.matchMedia("(prefers-reduced-motion: reduce)").matches;
   }
 
   /** @param {Extract<Effect, { type: "focus-initial" }>} fx */
@@ -62,10 +66,11 @@ export function createEffectRunner(io) {
 
   /** anchor positioning 이 없는 브라우저: 기준 요소 아래(자리가 없으면 위)에 둔다 */
   function place(pop, anchor) {
-    if (typeof CSS !== "undefined" && CSS.supports && CSS.supports("anchor-name: --a")) return;
-    const r = anchor.getBoundingClientRect(), p = pop.getBoundingClientRect(), vw = document.documentElement.clientWidth;
+    const win = viewOf(pop);
+    if (win && win.CSS && win.CSS.supports && win.CSS.supports("anchor-name: --a")) return;
+    const r = anchor.getBoundingClientRect(), p = pop.getBoundingClientRect(), vw = pop.ownerDocument.documentElement.clientWidth;
     let top = r.bottom + 4;
-    if (top + p.height > window.innerHeight && r.top - p.height - 4 > 0) top = r.top - p.height - 4;
+    if (top + p.height > (win ? win.innerHeight : Infinity) && r.top - p.height - 4 > 0) top = r.top - p.height - 4;
     pop.style.top = `${top}px`;
     pop.style.left = `${Math.max(8, Math.min(r.left, vw - p.width - 8))}px`;
   }
@@ -77,8 +82,8 @@ export function createEffectRunner(io) {
         const el = one(fx.target);
         if (!el) return;
         if (fx.onlyIfFocusIn) {
-          const a = document.activeElement;
-          const ok = (fx.orBody && (!a || a === document.body)) || fx.onlyIfFocusIn.some(r => all(r).some(box => within(box, a)));
+          const doc = el.ownerDocument, a = doc.activeElement;
+          const ok = (fx.orBody && (!a || a === doc.body)) || fx.onlyIfFocusIn.some(r => all(r).some(box => within(box, a)));
           if (!ok) return;
         }
         el.focus({ preventScroll: !!fx.preventScroll });
@@ -109,7 +114,7 @@ export function createEffectRunner(io) {
       }
       case "exit": {
         const el = one(fx.target);
-        if (!el || reducedMotion()) { send(fx.then); return; }
+        if (!el || reducedMotion(el)) { send(fx.then); return; }
         let finished = false;
         const end = () => {
           if (finished) return;

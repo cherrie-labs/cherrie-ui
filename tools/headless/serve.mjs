@@ -2,6 +2,7 @@
 //   node tools/headless/serve.mjs            → http://127.0.0.1:4174/components/Dialog/headless.html 등
 // 저장소 파일은 그대로 내고, 아래 두 주소만 만들어 낸다.
 //   /components/<부품>/headless.html : 그 부품의 preview.html 에서 행동 스크립트만 헤드리스로 바꿔 끼운 쪽
+//   /tools/headless/edge.html·edge-old.html : 경계 장면 쪽(edge.html)에 헤드리스 또는 옛 행동 스크립트를 끼운 쪽
 //   /tools/headless/legacy.js        : src/js 가운데 시범 부품(Dialog·Drawer·Menu·Combobox)의 행동을 뺀 나머지(아이콘·Segmented 등)
 import fs from 'node:fs/promises';
 import http from 'node:http';
@@ -48,6 +49,18 @@ export async function demoPage(name) {
   return html;
 }
 
+/** 옛 행동 스크립트(지금 묶음)를 싣는 머리. 경계 장면 쪽의 견줄 쪽이다 */
+const OLD_HEAD = `<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../components/bundle.css">
+<style>html{background:var(--cherrie-bg);color:var(--cherrie-text)}</style>
+<script src="../../components/bundle.js"></script>`;
+
+/** @param {boolean} old */
+export async function edgePage(old) {
+  const html = await fs.readFile(path.join(root, 'tools/headless/edge.html'), 'utf8');
+  return html.replace('<!--BEHAVIOR-->', old ? OLD_HEAD : HEAD);
+}
+
 export async function legacyScript() {
   const dir = path.join(root, 'src/js');
   const files = (await fs.readdir(dir)).filter(f => f.endsWith('.js') && !PILOT_SCRIPTS.includes(f)).sort();
@@ -65,6 +78,7 @@ export function createServer() {
       const demo = p.match(/^\/components\/([A-Za-z]+)\/headless\.html$/);
       let body, type;
       if (demo) { body = await demoPage(demo[1]); type = TYPES['.html']; }
+      else if (p === '/tools/headless/edge.html' || p === '/tools/headless/edge-old.html') { body = await edgePage(p.endsWith('-old.html')); type = TYPES['.html']; }
       else if (p === '/tools/headless/legacy.js') { body = await legacyScript(); type = TYPES['.js']; }
       else {
         const file = path.join(root, p);

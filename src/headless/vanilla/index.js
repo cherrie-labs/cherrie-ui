@@ -3,9 +3,10 @@
    1. 코어 상태를 구독해, 바뀔 때마다 부위마다 속성 묶음을 다시 적는다(만들어 넣는 부위는 만들고 뺀다).
    2. 표준 이벤트를 DOM 듣개로 단다(이름 바꾸기가 필요 없다 — 바닐라는 표준 이름 그대로다).
    3. 코어가 부위 이름으로 부르는 요소를 실제 요소로 바꿔 효과 실행기에 넘긴다.
-   부품 이름으로 갈라지는 분기는 없다. 부품마다 다른 것은 모두 명세(자료)에서 온다. */
+   부품 이름으로 갈라지는 분기는 없다. 부품마다 다른 것은 모두 명세(자료)에서 온다. 지켜볼 속성 이름도 명세의 find·read 에서 모은다.
+   start() 한 번이 공유 저장소(MachineInit.shared) 하나를 만든다. 서랍 쌓임처럼 부품끼리 나누는 기록은 그 안에 있다. */
 
-import { findPart, readValue, watchedAttrs, labelOf, finderKey } from "./find.js";
+import { findPart, readValue, watchedAttrs, finderAttrs, labelOf, finderKey } from "./find.js";
 import { applyBundle, mergeBundles, restore, reconcile, createElement } from "./apply.js";
 import { createEffectRunner } from "../dom/effects.js";
 
@@ -32,6 +33,7 @@ import { createEffectRunner } from "../dom/effects.js";
  *   flushing: boolean,
  *   again: boolean,
  *   off: () => void,
+ *   disconnect: () => void,
  *   runner: ReturnType<typeof createEffectRunner>,
  * }} Instance
  */
@@ -50,6 +52,9 @@ export function start(specs, opts = {}) {
   const generatedEls = new WeakSet();
   let keySeq = 0;
   const decorate = opts.decorate || (() => {});
+  // 이 연결 층의 공유 저장소. 코어가 키로 꺼낸다(예: 서랍 쌓임 "cherrie:drawer-stack")
+  const store = new Map();
+  const shared = (key, make) => { if (!store.has(key)) store.set(key, make()); return store.get(key); };
 
   const keyOf = el => {
     let k = itemKeys.get(el);
@@ -146,13 +151,18 @@ export function start(specs, opts = {}) {
       return;
     }
     if (own && own.isConnected) return;
-    let base = single(inst.els.get(g.near));
-    for (let i = 0; base && i < (g.up || 0); i++) base = base.parentElement;
+    // 자리: near 부위에서 up 단계 위. 그 부위가 없으면 fallback 의 자리를 차례로 본다
+    let base = null, where = g.where;
+    for (const at of [g, ...(g.fallback || [])]) {
+      base = single(inst.els.get(at.near));
+      for (let i = 0; base && i < (at.up || 0); i++) base = base.parentElement;
+      if (base) { where = at.where; break; }
+    }
     if (!base) return;
-    const el = own || createElement(g.tag);
-    if (g.where === "append") base.appendChild(el);
-    else if (g.where === "prepend") base.insertBefore(el, base.firstChild);
-    else if (g.where === "before") base.before(el);
+    const el = own || createElement(/** @type {Document} */ (base.ownerDocument), g.tag);
+    if (where === "append") base.appendChild(el);
+    else if (where === "prepend") base.insertBefore(el, base.firstChild);
+    else if (where === "before") base.before(el);
     else base.after(el);
     if (!own) {
       inst.generated.set(name, el);
@@ -169,6 +179,7 @@ export function start(specs, opts = {}) {
     const info = infoFor(inst);
     const ctx = {
       info,
+      owner: inst,
       created: el => {
         const part = el.getAttribute && el.getAttribute("data-cherrie-part");
         decorate({ component: inst.spec.name, part: part || "", element: el });
@@ -197,7 +208,8 @@ export function start(specs, opts = {}) {
           const kids = inst.machine.children(name);
           if (kids !== undefined) fills.push([/** @type {Element} */ (v), kids]);
         });
-        perEl.forEach((list, el) => applyBundle(el, mergeBundles(list), info));
+        // 이 부품(inst)의 몫으로 적는다. 같은 요소를 맡은 다른 부품의 몫은 그대로 남는다
+        perEl.forEach((list, el) => applyBundle(el, mergeBundles(list), info, inst));
         fills.forEach(([el, kids]) => reconcile(el, kids, ctx));
         inst.runner.run(inst.machine.takeEffects());
         if (++rounds > 50) throw new Error(`Cherrie headless: ${inst.spec.name} 이 멈추지 않고 다시 그려진다`);
@@ -240,19 +252,23 @@ export function start(specs, opts = {}) {
     });
     const options = readOptions(inst);
     inst.lastOptions = JSON.stringify(options);
-    inst.machine = spec.create({ name: spec.name, options, ids, items, label: labelOf(root) });
+    inst.machine = spec.create({ name: spec.name, options, ids, items, label: labelOf(root), shared });
     inst.runner = createEffectRunner({ resolve: resolver(inst), send: e => inst.machine.send(e) });
     inst.off = inst.machine.subscribe(() => flush(inst));
+    // 바깥(공유 저장소)을 구독하는 일은 붙일 때 한다
+    inst.disconnect = inst.machine.connect();
     flush(inst);
     return inst;
   }
 
   function unmount(inst) {
+    inst.disconnect();
     inst.off();
     inst.runner.destroy();
     inst.machine.destroy();
     inst.generated.forEach(el => el.remove());
-    inst.els.forEach(v => (Array.isArray(v) ? v : v ? [v] : []).forEach(restore));
+    // 이 부품의 몫만 뗀다. 같은 요소를 맡은 다른 부품의 속성·처리기는 남는다
+    inst.els.forEach(v => (Array.isArray(v) ? v : v ? [v] : []).forEach(el => restore(el, inst)));
     const there = mounted.get(inst.root);
     if (there) { there.delete(inst.spec.name); if (!there.size) mounted.delete(inst.root); }
   }
@@ -288,11 +304,14 @@ export function start(specs, opts = {}) {
     });
   }
 
-  // 지켜볼 속성: 명세의 읽기가 보는 속성 + 찾기에 쓰는 속성
-  const watched = new Set(["data-cherrie", "data-cherrie-part", "role", "id", "aria-controls", "aria-labelledby", "data-cherrie-open", "data-cherrie-close"]);
+  // 지켜볼 속성: 붙이는 속성(data-cherrie)과 id(이름표 참조의 대상), 그리고 명세의 찾기·읽기가 보는 속성
+  const watched = new Set(["data-cherrie", "id"]);
   specs.forEach(s => {
     Object.values(s.options || {}).forEach(rs => watchedAttrs(rs, watched));
-    Object.values(s.parts).forEach(ps => Object.values(ps.read || {}).forEach(rs => watchedAttrs(rs, watched)));
+    Object.values(s.parts).forEach(ps => {
+      finderAttrs(ps, watched);
+      Object.values(ps.read || {}).forEach(rs => watchedAttrs(rs, watched));
+    });
   });
 
   /** 연결 층이 만든 요소 안의 바뀜(목록 상자 옵션 다시 그리기)은 다시 찾을 거리가 아니다 */

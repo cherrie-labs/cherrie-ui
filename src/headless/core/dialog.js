@@ -3,10 +3,12 @@
    바깥 비활성·Tab 가두기·연 요소로 초점 복귀는 브라우저(showModal)가 한다. 코어는 그 요청만 낸다.
 
    상태: closed → open → closing → closed. closing 동안 뿌리에 data-closing 이 붙고, 나가는 움직임이 끝나면 닫는다.
-   변형: role="alertdialog"(위험 확인) — 첫 초점이 닫는 단추로 간다. variant "drawer" — 첫 초점이 패널 자체이고 세 단까지 쌓인다. */
+   변형: role="alertdialog"(위험 확인, 뿌리나 상자에) — 첫 초점이 발의 닫는 단추로 간다. variant "drawer" — 첫 초점이 패널 자체이고 세 단까지 쌓인다.
+   원천은 브라우저다: 앱이 showModal()·close() 를 직접 불러도, 마크업이 처음부터 open 이어도 코어가 그 열림을 따른다($options.open).
+   서랍의 쌓임 기록은 연결 층이 준 공유 저장소(init.shared)의 "cherrie:drawer-stack" 에 있고, 구독은 connect() 때 한다. */
 
-import { createMachine, flag, ref, bundle, iconSlot, uid } from "./machine.js";
-import { drawerStack } from "./stack.js";
+import { createMachine, flag, ref, bundle, iconSlot, uid, privateShared } from "./machine.js";
+import { createStack } from "./stack.js";
 import { particle } from "./text.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
@@ -20,7 +22,7 @@ import { particle } from "./text.js";
  *   label: string,
  *   openers: Record<string, { haspopup?: string }>,
  *   backdropDown: boolean,
- *   stackRev: number,
+ *   pos: { level: number, depth: number, below: { label: string } | null } | null,
  * }} DialogState
  */
 
@@ -40,8 +42,15 @@ const PARTS = {
   /** 몸·발. 첫 초점을 몸 → 발 순으로 찾는다. 서랍은 열 때 몸을 맨 위로 되돌린다 */
   body: { find: [{ part: true }] },
   footer: { find: [{ part: true }] },
-  /** 둘째 단 서랍부터 머리 맨 앞에 두는 「← 아래 단 제목」 단추(연결 층이 만든다) */
-  back: { generate: { tag: "button", near: "title", up: 1, where: "prepend" } }
+  /** 머리. 제목이 없을 때(aria-label 로 이름을 단 서랍) 돌아가기 단추의 자리다 */
+  head: { find: [{ part: true }] },
+  /** 둘째 단 서랍부터 머리 맨 앞에 두는 「← 아래 단 제목」 단추(연결 층이 만든다). 제목의 부모 → 머리 → 상자 차례로 자리를 찾는다 */
+  back: {
+    generate: {
+      tag: "button", near: "title", up: 1, where: "prepend",
+      fallback: [{ near: "head", where: "prepend" }, { near: "panel", where: "prepend" }]
+    }
+  }
 };
 
 /** @param {"dialog" | "drawer"} variant */
@@ -51,8 +60,11 @@ function makeSpec(name, variant) {
     name,
     parts: PARTS,
     options: {
-      alert: { attr: "role", equals: "alertdialog" },
-      variant: { attr: "data-variant", default: variant }
+      // 위험 확인: 뿌리(<dialog>) 또는 상자의 role=alertdialog. 위험 단추의 클래스는 읽지 않는다
+      alert: { any: [{ attr: "role", equals: "alertdialog" }, { part: "panel", attr: "role", equals: "alertdialog" }] },
+      variant: { attr: "data-variant", default: variant },
+      // 브라우저의 실제 열림(open 속성). 앱이 showModal()·close() 를 직접 불러도 따라간다
+      open: { attr: "open", present: true }
     },
     create: init => createDialog(init)
   };
@@ -66,16 +78,27 @@ export function createDialog(init) {
   const variant = init.options.variant === "drawer" ? "drawer" : "dialog";
   const stackId = uid("cherrie-layer");
   const isDrawer = variant === "drawer";
+  const shared = init.shared || privateShared();
+  /** 서랍만 쓴다. 연결 층 하나에 기록 하나 */
+  const stack = isDrawer ? shared("cherrie:drawer-stack", () => createStack(3)) : null;
 
   /** @type {DialogState} */
   const initial = {
-    status: "closed",
+    status: init.options.open ? "open" : "closed",
     variant,
     alert: !!init.options.alert,
     label: init.label || "",
     openers: Object.fromEntries((init.items.opener || []).map(it => [it.key, { haspopup: /** @type {string} */ (it.haspopup) }])),
     backdropDown: false,
-    stackRev: 0
+    pos: null
+  };
+
+  /** 쌓임 기록의 항목 */
+  const entry = s => ({ id: stackId, label: s.label, close: () => m.send({ type: "close" }) });
+  /** 쌓임에서 이 단의 자리(상태에 담을 수 있게 값만 뽑는다) */
+  const position = () => {
+    const p = stack ? stack.position(stackId) : null;
+    return p && { level: p.level, depth: p.depth, below: p.below && { label: p.below.label } };
   };
 
   const panel = ref("panel"), closer = ref("closer"), close = ref("close");
@@ -98,30 +121,37 @@ export function createDialog(init) {
     return { type: "focus-initial", strategies, fallback: panel };
   }
 
+  /** 열림으로 바꾼다. external 이면 브라우저가 이미 열었다 */
+  function openIt(s, fx, external) {
+    if (!external) fx.push({ type: "show-modal", target: ref("root") });
+    let pos = null;
+    if (isDrawer) {
+      if (!stack.has(stackId)) stack.push(entry(s));
+      pos = position();
+      fx.push({ type: "scroll-top", target: ref("body") });
+    }
+    fx.push(initialFocus(s));
+    fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:open` });
+    return { ...s, status: "open", backdropDown: false, pos };
+  }
+
   /** @param {DialogState} s */
   function transition(s, e, fx) {
     switch (e.type) {
       case "open": {
         if (s.status !== "closed") return s;
-        if (isDrawer && (drawerStack.full() || drawerStack.has(stackId))) return s;
-        fx.push({ type: "show-modal", target: ref("root") });
-        if (isDrawer) {
-          drawerStack.push({ id: stackId, label: s.label, close: () => m.send({ type: "close" }) });
-          fx.push({ type: "scroll-top", target: ref("body") });
-        }
-        fx.push(initialFocus(s));
-        fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:open` });
-        return { ...s, status: "open", backdropDown: false };
+        if (isDrawer && (stack.full() || stack.has(stackId))) return s;
+        return openIt(s, fx, false);
       }
       case "close": {
         if (s.status !== "open") return s;
         if (isDrawer) {
           // 위에 쌓인 서랍을 먼저 닫는다
-          drawerStack.above(stackId).forEach(entry => entry.close());
-          drawerStack.remove(stackId);
+          stack.above(stackId).forEach(x => x.close());
+          stack.remove(stackId);
         }
         fx.push({ type: "exit", target: ref("root"), then: { type: "exit-done" } });
-        return { ...s, status: "closing", backdropDown: false };
+        return { ...s, status: "closing", backdropDown: false, pos: null };
       }
       case "exit-done": {
         if (s.status !== "closing") return s;
@@ -130,9 +160,9 @@ export function createDialog(init) {
       }
       case "native-close": {
         // 브라우저가 닫았다(close() 끝, form method=dialog). 쌓임에서 빼고 닫힘을 알린다
-        if (isDrawer) drawerStack.remove(stackId);
+        if (isDrawer) stack.remove(stackId);
         fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:close` });
-        return s.status === "closed" ? s : { ...s, status: "closed" };
+        return s.status === "closed" ? s : { ...s, status: "closed", pos: null };
       }
       case "backdrop-down":
         return s.backdropDown === e.self ? s : { ...s, backdropDown: !!e.self };
@@ -141,30 +171,39 @@ export function createDialog(init) {
         const next = s.backdropDown ? { ...s, backdropDown: false } : s;
         return hit ? transition(next, { type: "close" }, fx) : next;
       }
-      case "stack":
-        return { ...s, stackRev: s.stackRev + 1 };
+      case "stack": {
+        // 다른 단이 열리고 닫혔다. 단 번호·밀림·돌아가기 단추를 다시 계산한다(닫히는 중에는 지금 모양을 둔다)
+        if (s.status !== "open") return s;
+        const pos = position();
+        return JSON.stringify(pos) === JSON.stringify(s.pos) ? s : { ...s, pos };
+      }
       case "$items": {
         if (e.part !== "opener") return s;
         const items = /** @type {Array<{key: string, haspopup?: string}>} */ (e.items);
         return { ...s, openers: Object.fromEntries(items.map(it => [it.key, { haspopup: it.haspopup }])) };
       }
-      case "$options":
-        return { ...s, alert: !!(/** @type {any} */ (e.options).alert) };
+      case "$options": {
+        const o = /** @type {any} */ (e.options);
+        const next = { ...s, alert: !!o.alert };
+        // 앱이 showModal() 로 직접 열었다: 이미 열렸으니 열기 효과 없이 열림으로 맞추고 첫 초점·쌓임·알림은 한다
+        if (o.open === true && s.status === "closed") return openIt(next, fx, true);
+        // 앱이 close() 로 직접 닫았다(움직임 없이). 닫힘 알림은 브라우저의 close 사건이 낸다
+        if (o.open === false && s.status !== "closed") {
+          if (isDrawer) stack.remove(stackId);
+          return { ...next, status: "closed", pos: null, backdropDown: false };
+        }
+        return next;
+      }
       default:
         return s;
     }
   }
 
   /** @param {DialogState} s */
-  function stackPos(s) {
-    return isDrawer && s.status === "open" ? drawerStack.position(stackId) : null;
-  }
-
-  /** @param {DialogState} s */
   function props(s, part, key, send) {
     switch (part) {
       case "root": {
-        const pos = stackPos(s);
+        const pos = s.pos;
         const attrs = {
           "data-open": flag(s.status !== "closed"),
           "data-closing": flag(s.status === "closing")
@@ -177,7 +216,12 @@ export function createDialog(init) {
           style = { "--_depth": pos ? String(pos.depth) : null };
         }
         return bundle(attrs, {
-          cancel: ev => { ev.preventDefault(); send({ type: "close" }); },
+          // Esc. 코어가 닫힘으로 아는 동안(앱이 연 것을 아직 따라잡지 못함)은 막지 않고 브라우저가 닫게 둔다
+          cancel: ev => {
+            if (s.status === "closed") return;
+            ev.preventDefault();
+            send({ type: "close" });
+          },
           close: () => send({ type: "native-close" }),
           pointerdown: (ev, info) => send({ type: "backdrop-down", self: info.self }),
           click: (ev, info) => send({ type: "backdrop-click", self: info.self })
@@ -192,7 +236,7 @@ export function createDialog(init) {
       case "closer":
         return bundle({}, { click: () => send({ type: "close" }) });
       case "back": {
-        const pos = stackPos(s);
+        const pos = s.pos;
         if (!pos || !pos.below) return null;
         const below = pos.below.label || "이전";
         return bundle({ type: "button", "data-cherrie-part": "back", "aria-label": `${particle(below, "으로/로")} 돌아가기` }, {
@@ -207,7 +251,7 @@ export function createDialog(init) {
   /** @param {DialogState} s */
   function children(s, part) {
     if (part !== "back") return undefined;
-    const pos = stackPos(s);
+    const pos = s.pos;
     if (!pos || !pos.below) return undefined;
     return [iconSlot("arrow-left"), { tag: "span", children: [pos.below.label || "이전"] }];
   }
@@ -221,9 +265,15 @@ export function createDialog(init) {
       open: () => send({ type: "open" }),
       close: () => send({ type: "close" })
     }),
-    onDestroy: () => { off(); drawerStack.remove(stackId); }
+    onDestroy: () => { if (stack) stack.remove(stackId); },
+    // 쌓임 기록 구독은 붙일 때 한다. 처음부터 열려 있던 서랍은 이때 쌓임에 넣는다
+    onConnect: (send, get) => {
+      if (!stack) return () => {};
+      const off = stack.subscribe(() => send({ type: "stack" }));
+      if (get().status === "open" && !stack.has(stackId)) stack.push(entry(get()));
+      send({ type: "stack" });
+      return () => { off(); stack.remove(stackId); };
+    }
   });
-  // 다른 단이 열리고 닫히면 단 번호·밀림·돌아가기 단추를 다시 계산한다
-  const off = isDrawer ? drawerStack.subscribe(() => m.send({ type: "stack" })) : () => {};
   return m;
 }

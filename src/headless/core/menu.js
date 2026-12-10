@@ -1,7 +1,8 @@
 /* Menu — 단추를 누르면 열리는 동작 목록. DOM 을 모른다.
    뿌리는 여는 단추(data-cherrie="menu", aria-controls="메뉴 id")다. 메뉴는 popover 로 최상위 층에 뜬다.
    열고 닫기·바깥 누르기·Esc 는 popover(popovertarget)가, 자리는 CSS anchor positioning 이 맡는다.
-   코어는 키보드, 고르기, 초점 요청만 낸다. 항목은 role=menuitem|menuitemcheckbox|menuitemradio 로 찾는다. */
+   코어는 키보드, 고르기, 초점 요청만 낸다. 항목은 role=menuitem|menuitemcheckbox|menuitemradio 로 찾는다.
+   항목의 체크·꺼짐은 마크업의 aria-checked·disabled·aria-disabled 가 원천이다. 앱이 바꾸면($items) 코어가 따른다. */
 
 import { createMachine, flag, ariaBool, ref, bundle, uid } from "./machine.js";
 
@@ -153,14 +154,9 @@ export function createMenu(init) {
         return s.focusedKey === e.key ? { ...s, focusedKey: null } : s;
       case "$items": {
         if (e.part !== "item") return s;
-        // 이미 아는 항목은 코어가 가진 체크 상태를 지킨다. 새 항목만 마크업의 aria-checked 를 읽는다
-        const known = new Map(s.items.map(it => [it.key, it]));
-        const items = /** @type {any[]} */ (e.items).map(raw => {
-          const fresh = toItem(raw);
-          const old = known.get(fresh.key);
-          return old ? { ...fresh, checked: old.checked } : fresh;
-        });
-        return { ...s, items };
+        // 마크업이 원천이다: 앱이 aria-checked·aria-disabled 를 바꾸면 그대로 받아들인다(data-checked 는 묶음이 함께 맞춘다).
+        // 코어가 고른 결과는 묶음으로 마크업에 먼저 적히므로, 다시 읽어도 같은 값이 돌아온다
+        return { ...s, items: /** @type {any[]} */ (e.items).map(toItem) };
       }
       case "$options":
         return { ...s, popover: /** @type {any} */ (e.options).popover || "auto" };

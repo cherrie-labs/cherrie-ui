@@ -22,6 +22,10 @@ import { filterOptions, splitHit } from "./text.js";
  *   inputValue: string,
  *   dirty: boolean,
  *   loading: boolean,
+ *   stale: boolean,
+ *   reqId: number,
+ *   reqQ: string | null,
+ *   marked: string | null,
  *   open: boolean,
  *   active: number,
  * }} ComboState
@@ -106,6 +110,13 @@ export function createCombobox(init) {
     inputValue: sel ? sel.label : typed,
     dirty: false,
     loading: false,
+    // 기다리던 요청을 칸을 떠나며 버렸다. 다시 열면 다시 요청한다
+    stale: false,
+    // 마지막 요청의 번호와 검색어. 응답(setOptions 의 meta)과 짝지어 늦게 온 옛 응답을 버린다
+    reqId: 0,
+    reqQ: null,
+    // 마크업 <option selected> 의 값. 앱이 바꾸면 고른 값을 따라 바꾼다
+    marked: (options.find(x => x.selected) || { value: null }).value,
     open: false,
     active: -1
   };
@@ -156,15 +167,16 @@ export function createCombobox(init) {
   }
 
   function request(s, fx) {
-    const next = { ...s, loading: true };
-    fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:query`, detail: { q: query(s) } });
+    const q = query(s), id = s.reqId + 1;
+    const next = { ...s, loading: true, stale: false, reqId: id, reqQ: q };
+    fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:query`, detail: { q, id } });
     return next.open ? rerender(next, fx) : next;
   }
 
   function openList(s, fx) {
     if (s.open) return s;
     let next = { ...s, open: true };
-    if (next.async && !next.options.length && !next.loading) next = request(next, fx);
+    if (next.async && !next.loading && (!next.options.length || next.stale)) next = request(next, fx);
     next = rerender(next, fx);
     fx.push({ type: "show-popover", target: ref("listbox") });
     fx.push({ type: "position", target: ref("listbox"), anchor: ref("root") });
@@ -272,7 +284,9 @@ export function createCombobox(init) {
       case "focusout": {
         if (e.inside) return s;
         fx.push({ type: "cancel-timer", id: "query" });
-        const next = closeList(s, fx);
+        // 기다리던 요청은 버린다: 불러오는 중을 끄고, 다음에 열 때 다시 요청한다
+        const left = s.loading ? { ...s, loading: false, stale: true } : s;
+        const next = closeList(left, fx);
         return next.dirty || (next.sel && next.inputValue !== next.sel.label) ? revert(next) : next;
       }
       case "toggle-click":
@@ -303,7 +317,11 @@ export function createCombobox(init) {
       case "clear":
         return clearAll(s, fx);
       case "set-options": {
-        const next = { ...s, options: /** @type {any[]} */ (e.list || []).map(toOption), loading: false };
+        // 응답 짝짓기: meta.id 나 meta.q 를 주면 마지막 요청과 같을 때만 받는다(늦게 온 옛 응답은 버린다)
+        const meta = /** @type {any} */ (e.meta) || {};
+        if (meta.id !== undefined && meta.id !== s.reqId) return s;
+        if (meta.q !== undefined && s.reqQ !== null && meta.q !== s.reqQ) return s;
+        const next = { ...s, options: /** @type {any[]} */ (e.list || []).map(toOption), loading: false, stale: false };
         return next.open ? rerender(next, fx) : next;
       }
       case "set-loading": {
@@ -315,6 +333,15 @@ export function createCombobox(init) {
         const found = s.options.find(x => String(x.value) === String(v));
         const opt = v === "" || v == null ? null : (found || { value: String(v), label: /** @type {string} */ (e.label) || String(v) });
         return { ...s, sel: opt, dirty: false, inputValue: opt ? opt.label : "" };
+      }
+      case "$items": {
+        // 옵션 원천(<select> 의 <option>)을 앱이 바꿨다. 목록을 다시 읽고, <option selected> 가 바뀌었으면 고른 값도 따른다
+        if (e.part !== "sourceOption") return s;
+        const list = /** @type {any[]} */ (e.items).map(toOption);
+        const mark = list.find(x => x.selected) || null;
+        let next = { ...s, options: list, marked: mark ? mark.value : null };
+        if (mark && mark.value !== s.marked) next = { ...next, sel: mark, dirty: false, inputValue: mark.label };
+        return next.open ? rerender(next, fx) : next;
       }
       case "$options": {
         const n = /** @type {any} */ (e.options);
@@ -360,7 +387,9 @@ export function createCombobox(init) {
         }, {
           input: (ev, info) => send({ type: "input", value: info.value }),
           keydown: ev => {
-            if (inactive(s) || ev.isComposing) return;
+            // 한글 조합 중: isComposing, 그리고 Safari 는 조합을 끝내는 Enter 를 keyCode 229 로만 알린다
+            const composing = !!ev.isComposing || ev.keyCode === 229;
+            if (inactive(s) || composing) return;
             const k = ev.key, rows = v.rows;
             const handled = k === "ArrowDown" || k === "ArrowUp" ||
               (k === "Enter" && s.open && s.active >= 0) ||
@@ -368,7 +397,7 @@ export function createCombobox(init) {
               ((k === "Home" || k === "End") && s.open && s.active >= 0 && rows.length > 0);
             if (handled) ev.preventDefault();
             if (k === "Escape" && s.open) ev.stopPropagation();
-            send({ type: "key", key: k, composing: !!ev.isComposing });
+            send({ type: "key", key: k, composing });
           },
           click: () => send({ type: "input-click" })
         });
@@ -509,7 +538,8 @@ export function createCombobox(init) {
     props,
     children,
     api: (send, get) => ({
-      setOptions: list => send({ type: "set-options", list }),
+      // meta: { id } 또는 { q } — query 사건의 detail 에 온 값. 주면 마지막 요청의 응답만 받는다
+      setOptions: (list, meta) => send({ type: "set-options", list, meta }),
       setLoading: on => send({ type: "set-loading", on }),
       setValue: (value, label) => send({ type: "set-value", value, label }),
       getValue: () => { const s = get(); return s.sel ? String(s.sel.value) : ""; },

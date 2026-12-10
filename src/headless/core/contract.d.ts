@@ -159,6 +159,12 @@ export interface MachineInit {
   items: Record<string, ItemData[]>;
   /** 뿌리의 이름(aria-labelledby 가 가리키는 글자, 없으면 aria-label) */
   label?: string;
+  /**
+   * 연결 층 하나(바닐라 start() 한 번, React Provider 하나)가 나눠 주는 공유 저장소. 키가 처음 불릴 때 make() 로 만든다.
+   * 부품끼리 나누는 기록(서랍 쌓임 "cherrie:drawer-stack")은 모듈 전역이 아니라 여기에 둔다.
+   * 주지 않으면 기계 하나만의 저장소를 쓴다(다른 기계와 나누지 않는다). 계약 변경(0.2 3단계 검토 반영)
+   */
+  shared?: <T>(key: string, make: () => T) => T;
 }
 
 export interface Machine<S = unknown> {
@@ -174,6 +180,12 @@ export interface Machine<S = unknown> {
   takeEffects(): Effect[];
   /** 명령형 API(open, close, setOptions…). 부르면 send 로 바뀐다 */
   api: Record<string, (...args: never[]) => unknown>;
+  /**
+   * 바깥(공유 저장소)을 구독한다. 연결 층은 붙일 때(바닐라 mount, React useEffect) 부르고, 뗄 때 돌려받은 함수를 부른다.
+   * 만들기(create)는 바깥을 건드리지 않는다. 그래서 만들고 버린 기계(React StrictMode)는 새지 않는다.
+   * 돌려받은 함수는 여러 번 불러도 한 번만 돈다. destroy 는 남은 연결을 모두 끊는다. 계약 변경(0.2 3단계 검토 반영)
+   */
+  connect(): () => void;
   destroy(): void;
 }
 
@@ -196,12 +208,17 @@ export type Finder =
   /** 문서 어디서든 attr 값이 뿌리의 id 와 같은 요소(data-cherrie-open="id") */
   | { opener: string };
 
-export interface GenerateSpec {
-  tag: string;
-  /** 넣을 자리: near 부위(에서 up 단계 위의 요소)를 기준으로 */
+/** 만들어 넣는 요소의 자리: near 부위(에서 up 단계 위의 요소)를 기준으로 */
+export interface Placement {
   near: string;
   up?: number;
   where: "append" | "prepend" | "before" | "after";
+}
+
+export interface GenerateSpec extends Placement {
+  tag: string;
+  /** near 부위가 없을 때 차례로 볼 자리(예: 제목이 없는 서랍의 돌아가기 단추 → 머리 → 상자). 계약 변경(0.2 3단계 검토 반영) */
+  fallback?: Placement[];
 }
 
 /** 요소에서 값 하나 읽기. 처음 붙을 때와 지켜보는 속성이 바뀔 때 연결 층이 읽는다 */

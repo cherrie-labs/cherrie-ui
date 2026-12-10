@@ -8,6 +8,7 @@
    - `tokens.json`을 바꿨으면 `python3 scripts/build_tokens.py`로 `tokens.css`를 다시 만든다.
    - `src/`를 바꿨으면 `python3 scripts/build_bundle.py`로 `components/bundle.css`·`bundle.js`를 다시 만든다. 이 두 파일은 직접 고치지 않는다.
    - JS를 바꿨으면 `python3 scripts/check_js_syntax.py`로 `var`가 없는지 본다(ES2022 문법). 있으면 종료 코드가 1이다.
+   - `src/headless/`나 시범 부품(Dialog·Drawer·Menu·Combobox)의 미리보기·`src/js`를 바꿨으면 헤드리스 시험 둘을 돌린다. `node tools/headless/test-core.mjs`는 코어 단위 시험이고, `node tools/headless/test-browser.mjs`(처음 한 번 `npm ci --prefix tools/capture`)는 지금 미리보기·경계 장면 쪽과 동작·캡처를 견준다. 실패가 있으면 둘 다 종료 코드가 1이다. 계약(`src/headless/CONTRACT.md`·`core/contract.d.ts`)을 바꾸면 그 문서의 「계약 변경 기록」에 한 줄을 더한다.
    - 합본이나 규칙 문서를 바꿨으면 `python3 scripts/build_dist.py`로 `dist/`(합본·압축판·부품별 압축 파일 `parts/`와 `parts.json`·컴포넌트 목록·규칙 요약 파일)를 다시 만든다. 압축은 `tools/capture`의 개발 의존 esbuild가 하므로 먼저 `npm ci --prefix tools/capture`를 한 번 돌린다. 규칙 요약 파일 `dist/AGENTS.armatura.md`는 `python3 scripts/build_rules.py`가 `USING.md`·`docs/`에서 만들고, 원천을 고친 뒤 다시 만들지 않으면 `python3 scripts/test_build_dist.py`가 실패한다.
    - 문서 사이트가 읽는 원천(`docs/`·`USING.md`·`patterns.md`·`copy.md`·`tokens.json`·`components/`)을 바꿨으면 `python3 examples/sample-site/system/build.py`로 문서 사이트의 데이터 파일(`assets/data.js` 등)을 다시 만든다.
    - Armatura에 컴포넌트를 더할 때는 `cherrie-<이름>`으로 짓는다. `docs/extending.md`의 `app-<이름>`은 가져다 쓰는 사람의 제품 컴포넌트 이름이다.

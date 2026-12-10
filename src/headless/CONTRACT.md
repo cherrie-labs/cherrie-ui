@@ -16,7 +16,12 @@ Cherrie 헤드리스는 세 겹이다. 코어(`core/`)는 부품마다 상태 �
 2. 속성 묶음의 표준 이벤트 이름을 프레임워크 꼴로 바꿔 단다.
 3. 코어가 부위 이름으로 부르는 요소(`Ref`)를 실제 요소로 바꿔 효과 실행기에 넘긴다.
 
-한 요소가 부위 둘을 맡을 수 있다. 상자를 못 찾으면 뿌리가 상자이고, 머리의 X 단추는 닫는 단추이기도 하다. 연결 층은 요소마다 묶음을 모아 하나로 합친 뒤 적는다. 속성은 뒤의 부위가(`undefined`가 아니면) 이기고, 같은 이벤트의 처리기는 모두 차례로 부른다.
+한 요소가 부위 둘을 맡을 수 있다. 한 부품 안에서는 상자를 못 찾으면 뿌리가 상자이고, 머리의 X 단추는 닫는 단추이기도 하다. 부품 둘이 한 요소를 맡기도 한다. 메뉴 항목(`role="menuitem"`)이 `data-cherrie-open`으로 대화상자를 여는 단추이기도 한 경우다.
+
+- 연결 층은 요소마다 맡은 쪽(붙은 부품 하나)별로 묶음을 따로 보관하고, 적을 때 합친다. 한 부품 안의 부위 둘은 먼저 하나로 합친 뒤 그 부품의 몫으로 넣는다.
+- 속성은 나중에 붙은 쪽, 같은 부품 안에서는 뒤의 부위가 이긴다(`undefined`는 이기지 않는다).
+- 같은 이벤트의 처리기는 모두 붙은 차례로 부른다. 처리기에 넘기는 `info`는 맡은 쪽마다 따로 계산한다.
+- 떼면 자기 몫만 빠진다. 자기가 적은 속성 가운데 남은 쪽이 아무도 적지 않는 것만 처음 값으로 되돌린다.
 
 옮겨 적은 뒤에 `takeEffects()`로 효과를 꺼내 실행기에 넘긴다. 속성이 먼저, 효과가 나중이다. 나가는 움직임은 `data-closing`이 붙은 뒤에야 기다릴 수 있고, 초점은 요소가 보인 뒤에야 옮길 수 있기 때문이다.
 
@@ -47,7 +52,7 @@ Cherrie 헤드리스는 세 겹이다. 코어(`core/`)는 부품마다 상태 �
 
 `within`이 있으면 그 부위 안에서만 찾는다. 안쪽에 붙은 다른 부품이 같은 찾기로 가져가는 요소는 바깥 부품이 가져가지 않는다(대화상자 안 대화상자의 닫기 단추).
 
-`generate`가 있는 부위를 찾지 못하면 연결 층이 만들어 넣는다. 자리는 `near` 부위에서 `up` 단계 올라간 요소를 기준으로 `append`·`prepend`·`before`·`after`다. `props(part)`가 `null`이면 그 부위는 지금 없어야 하므로 만든 요소를 뺀다. 만든 요소에는 코어가 `data-cherrie-part`를 단다. 클래스는 디자인 묶음이 `decorate` 갈고리로 단다(아래 「디자인 묶음과의 경계」).
+`generate`가 있는 부위를 찾지 못하면 연결 층이 만들어 넣는다. 자리는 `near` 부위에서 `up` 단계 올라간 요소를 기준으로 `append`·`prepend`·`before`·`after`다. `near` 부위가 없으면 `fallback`의 자리를 차례로 본다. 서랍의 돌아가기 단추는 제목의 부모, 머리(`data-cherrie-part="head"`), 상자 차례다. `props(part)`가 `null`이면 그 부위는 지금 없어야 하므로 만든 요소를 뺀다. 만든 요소에는 코어가 `data-cherrie-part`를 단다. 클래스는 디자인 묶음이 `decorate` 갈고리로 단다(아래 「디자인 묶음과의 경계」).
 
 React 연결 층은 찾기를 쓰지 않는다. 부위는 부품 컴포넌트(`<Dialog.Panel>` 등)가 렌더하고 ref로 등록한다. 찾기 표는 바닐라 마크업의 약속이다.
 
@@ -67,6 +72,16 @@ React 연결 층은 찾기를 쓰지 않는다. 부위는 부품 컴포넌트(`<
 
 문서가 바뀌면 연결 층은 다시 읽고, 달라졌을 때만 `{ type: "$items", part, items }`와 `{ type: "$options", options }`를 보낸다. 같은 값을 다시 보내지 않아야 코어가 쓴 속성(`aria-checked` 등)을 다시 읽는 고리가 생기지 않는다.
 
+**원천은 마크업과 브라우저다.** 사람이(앱이) 쓴 ARIA와 브라우저의 상태가 코어 상태보다 앞선다. 코어는 `$items`·`$options`로 받은 값을 그대로 받아들이고, 같이 내는 `data-*`를 맞춘다. 코어가 고른 결과는 묶음으로 먼저 마크업에 적히므로 다시 읽어도 같은 값이 돌아온다.
+
+| 부품 | 원천으로 읽는 것 |
+| --- | --- |
+| Dialog·Drawer | `<dialog>`의 `open`(앱이 `showModal()`·`close()`를 직접 불러도, 마크업이 처음부터 `open`이어도 따른다), 뿌리나 상자의 `role="alertdialog"` |
+| Menu | 항목의 `aria-checked`, `disabled`·`aria-disabled`, `role` |
+| Combobox | 입력 칸의 `disabled`·`readOnly`·`aria-invalid`, 옵션 원천 `<option>` 목록과 `selected`(바뀌면 고른 값도 따른다) |
+
+연결 층이 지켜보는 속성 이름은 명세에서 모은다. 찾기의 `role`·`attr`·`idref`·`opener`, 늘 붙는 `data-cherrie-part`, `read`·`options`가 보는 속성이다. 연결 층 자신은 `data-cherrie`와 `id`만 안다.
+
 ## 상태 기계
 
 ```ts
@@ -78,14 +93,18 @@ interface Machine {
   children(part: string): Array<VNode | string> | undefined;
   takeEffects(): Effect[];
   api: Record<string, Function>;   // open, close, setOptions …
+  connect(): () => void;           // 붙일 때 부르고, 돌려받은 함수로 뗀다
   destroy(): void;
 }
 ```
 
 - `subscribe`의 듣개는 상태가 바뀌거나 효과가 쌓이면 불린다. 인자는 없다. React는 `useSyncExternalStore(subscribe, getState)`로 쓴다. `getState()`는 바뀔 때마다 새 객체이고, 안 바뀌면 같은 객체다.
 - `send` 도중에 다시 들어온 사건은 지금 전이가 끝난 뒤 차례로 처리한다.
-- `init`(`MachineInit`)은 `name`, `options`, `ids`(작성자가 적은 부위 id), `items`(모음 부위의 첫 항목), `label`(뿌리의 이름: `aria-labelledby`가 가리키는 글자, 없으면 `aria-label`)이다.
-- `destroy`는 여러 번 불러도 된다.
+- `init`(`MachineInit`)은 `name`, `options`, `ids`(작성자가 적은 부위 id), `items`(모음 부위의 첫 항목), `label`(뿌리의 이름: `aria-labelledby`가 가리키는 글자, 없으면 `aria-label`), `shared`다.
+- `shared(key, make)`는 연결 층 하나(바닐라 `start()` 한 번, React Provider 하나)가 나눠 주는 공유 저장소다. 부품끼리 나누는 기록은 모듈 전역이 아니라 여기에 둔다. 지금 쓰는 키는 서랍 쌓임 `"cherrie:drawer-stack"` 하나다. 주지 않으면 기계 하나만의 저장소를 쓴다.
+- `create`는 바깥을 건드리지 않는다. 공유 저장소 구독은 `connect()`에서 한다. 연결 층은 붙일 때(바닐라 mount, React `useEffect`) 부르고, 뗄 때 돌려받은 함수를 부른다. 그 함수는 여러 번 불러도 한 번만 돈다. 만들고 버린 기계(React StrictMode)는 아무것도 구독하지 않는다.
+- `props()`·`children()`은 상태만 읽는다. 쌓임 자리처럼 바깥에서 온 값은 사건(`stack`)으로 상태에 담은 뒤 읽는다.
+- `destroy`는 여러 번 불러도 된다. 남은 연결도 끊는다.
 
 ## 속성 묶음
 
@@ -178,6 +197,33 @@ DOM이 필요한 일은 코어가 효과로 요청하고 `dom/effects.js`의 `cr
 
 React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<name>:<event>`를 `on<Event>` prop 호출로 바꿔도 된다. 바꾸는 규칙은 이름에서 기계적으로 나오므로 부품별 코드가 아니다.
 
+## 부품별 약속
+
+### Dialog·Drawer
+
+- 위험 확인은 뿌리(`<dialog>`)나 상자의 `role="alertdialog"`로 안다. 첫 초점이 발의 닫는 단추(대개 「취소」)로 간다. 위험 단추의 클래스(`cherrie-btn--danger`)는 읽지 않는다. 지금 스크립트는 그 클래스가 있는 `role="dialog"`도 위험 확인으로 보지만, 헤드리스에서는 `role="alertdialog"`를 달아야 한다.
+- 앱이 `showModal()`로 직접 열면 코어가 열림을 따라잡고 첫 초점 규칙, 쌓임, `cherrie-<이름>:open`을 같게 한다. 따라잡기 전에 온 Esc는 막지 않는다.
+- 서랍의 돌아가기 단추는 제목이 없으면(`aria-label`로 이름을 단 서랍) 머리, 그것도 없으면 상자 맨 앞에 둔다.
+
+### Combobox(비동기)
+
+- `cherrie-combobox:query`의 `detail`은 `{ q, id }`다. `id`는 요청마다 하나씩 는다.
+- 응답은 `setOptions(list, meta)`로 준다. `meta`에 `{ id }`나 `{ q }`를 주면 마지막 요청과 같을 때만 받고, 늦게 온 옛 응답은 버린다. `meta`가 없으면 늘 받는다(지금 스크립트와 같다).
+- 기다리는 동안 칸을 떠나면 그 요청을 버린다. 불러오는 중(`aria-busy`)을 끄고, 다음에 열 때 다시 요청한다.
+- 한글 조합 중인 키(`isComposing`, Safari는 `keyCode` 229)는 고르기·이동에 쓰지 않는다.
+
+## 계약 변경 기록
+
+| 판 | 바뀐 것 | 소비자가 할 일 |
+| --- | --- | --- |
+| 3단계 검토 반영 | `Machine.connect()` 추가. 서랍 쌓임 구독이 만들 때에서 붙일 때로 옮겼다 | 연결 층은 붙일 때 `connect()`, 뗄 때 돌려받은 함수 |
+| 3단계 검토 반영 | `MachineInit.shared` 추가. 모듈 전역 `drawerStack` 삭제 | 연결 층 하나마다 저장소 하나를 만들어 `create`에 넘긴다 |
+| 3단계 검토 반영 | `GenerateSpec.fallback` 추가 | 만들어 넣는 자리를 차례로 찾는다 |
+| 3단계 검토 반영 | 한 요소를 여러 부품이 맡으면 맡은 쪽별로 보관·합치기·떼기 | 연결 층의 적기·떼기에 맡은 쪽을 넘긴다 |
+| 3단계 검토 반영 | Dialog 옵션 `open`, `alert`가 상자의 role도 읽음. 상태 `stackRev` → `pos` | 없음(명세 자료로 온다) |
+| 3단계 검토 반영 | Menu `$items`의 `checked`를 그대로 받음 | 없음 |
+| 3단계 검토 반영 | Combobox `query` detail에 `id`, `setOptions(list, meta)`, `$items`(옵션 원천) 처리 | 응답 짝짓기를 쓰려면 `meta`를 넘긴다 |
+
 ## 디자인 묶음과의 경계
 
 - 헤드리스는 클래스를 읽지도 쓰지도 않는다.
@@ -194,4 +240,4 @@ const cherrie = start(specs, { decorate });   // decorate 는 디자인 묶음�
 cherrie.get("dlg").open();                    // 명령형 API
 ```
 
-`start`는 문서의 `[data-cherrie]`를 찾아 붙이고, 이후 들어오고 빠지는 요소를 지켜본다. 뿌리가 문서에서 빠지면 떼고, 적었던 속성을 처음 값으로 되돌리고, 만든 요소를 뺀다.
+`start`는 문서의 `[data-cherrie]`를 찾아 붙이고, 이후 들어오고 빠지는 요소를 지켜본다. 뿌리가 문서에서 빠지면 떼고, 그 부품이 적었던 속성을 처음 값으로 되돌리고(같은 요소를 맡은 다른 부품의 몫은 남긴다), 만든 요소를 뺀다.

@@ -17,6 +17,7 @@
  *   children?: (state: S, part: string, send: (e: MachineEvent) => void) => Array<VNode | string> | undefined,
  *   api?: (send: (e: MachineEvent) => void, get: () => S) => Record<string, (...args: any[]) => unknown>,
  *   onDestroy?: (state: S) => void,
+ *   onConnect?: (send: (e: MachineEvent) => void, get: () => S) => (() => void),
  * }} def
  * @returns {Machine & { getState(): S }}
  */
@@ -26,6 +27,8 @@ export function createMachine(def) {
   let queue = [];
   const listeners = new Set();
   let destroyed = false;
+  /** @type {Set<() => void>} */
+  const disconnects = new Set();
 
   /** 전이 도중에 들어온 사건(다른 기계·쌓임 기록이 되부른 것)은 지금 전이가 끝난 뒤 차례로 처리한다 */
   /** @type {MachineEvent[]} */
@@ -74,8 +77,19 @@ export function createMachine(def) {
       return out;
     },
     api: def.api ? def.api(send, get) : {},
+    connect() {
+      // 바깥(공유 저장소 등)을 구독하는 일은 만들 때가 아니라 연결 층이 붙일 때 한다.
+      // 만들고 버린 기계(React StrictMode)는 아무것도 구독하지 않는다. 떼기는 여러 번 불러도 한 번만 돈다
+      if (destroyed || !def.onConnect) return () => {};
+      const off = def.onConnect(send, get);
+      let done = false;
+      const stop = () => { if (done) return; done = true; disconnects.delete(stop); off(); };
+      disconnects.add(stop);
+      return stop;
+    },
     destroy() {
       if (destroyed) return;
+      [...disconnects].forEach(stop => stop());
       destroyed = true;
       listeners.clear();
       queue = [];
@@ -118,6 +132,15 @@ export function iconSlot(name, weight, part) {
   if (weight) attrs["data-weight"] = weight;
   if (part) attrs["data-cherrie-part"] = part;
   return { tag: "svg", key: `icon-${name}`, attrs };
+}
+
+/**
+ * 연결 층이 공유 저장소를 주지 않았을 때 쓰는 기계 하나만의 저장소. 다른 기계와 나누지 않는다
+ * @returns {<T>(key: string, make: () => T) => T}
+ */
+export function privateShared() {
+  const store = new Map();
+  return (key, make) => { if (!store.has(key)) store.set(key, make()); return store.get(key); };
 }
 
 /** 고유 번호. 코어가 id·anchor 이름을 지을 때 쓴다 */

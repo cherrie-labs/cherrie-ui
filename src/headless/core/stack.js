@@ -1,5 +1,7 @@
 /* 쌓이는 층의 기록 — 서랍처럼 여러 단이 겹쳐 열리는 부품이 함께 본다. DOM 을 모른다.
-   항목은 { id, label, close } 이고 아래 단부터 쌓인다. 바뀌면 구독자를 부른다. */
+   항목은 { id, label, close } 이고 아래 단부터 쌓인다. 바뀌면 구독자를 부른다.
+   모듈 전역 기록은 두지 않는다. 부품은 연결 층이 준 공유 저장소(MachineInit.shared)에서 키로 꺼내 쓴다.
+   그래서 연결 층 하나(바닐라 start 한 번, React Provider 하나)마다 기록이 하나다. */
 
 export function createStack(max) {
   /** @type {Array<{ id: string, label: string, close: () => void }>} */
@@ -39,5 +41,3 @@ export function createStack(max) {
   };
 }
 
-/** 서랍은 세 단까지 쌓인다 */
-export const drawerStack = createStack(3);

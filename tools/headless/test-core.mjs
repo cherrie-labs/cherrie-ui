@@ -6,6 +6,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { dialog, drawer, menu, combobox } from '../../src/headless/core/index.js';
 import { splitHit, particle, filterOptions } from '../../src/headless/core/text.js';
+import { createStack } from '../../src/headless/core/stack.js';
+import { applyBundle, restore } from '../../src/headless/vanilla/apply.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 assert.equal(typeof globalThis.document, 'undefined', 'node 에는 document 가 없어야 한다');
@@ -21,7 +23,17 @@ const info = (fields = {}) => ({ self: false, relatedInside: false, targetParts:
 const fire = (m, part, name, e = ev(), i = info(), key) => { m.props(part, key).on[name](e, i); return e; };
 const types = fx => fx.map(f => f.type);
 let passed = 0;
-const test = (name, fn) => { fn(); passed++; console.log(`PASS: ${name}`); };
+const failed = [];
+// 하나가 실패해도 나머지를 돈다. 끝에 실패를 모아 알리고 종료 코드 1
+const test = (name, fn) => {
+  try { fn(); passed++; console.log(`PASS: ${name}`); }
+  catch (e) { failed.push(name); console.log(`FAIL: ${name}\n  ${String(e.message).split('\n').slice(0, 4).join('\n  ')}`); }
+};
+// 연결 층이 주는 공유 저장소(한 연결 층 = 한 저장소). 시험은 저장소를 미리 채워 엿볼 수 있다
+const sharedScope = (preset = {}) => {
+  const store = new Map(Object.entries(preset));
+  return (k, make) => { if (!store.has(k)) store.set(k, make()); return store.get(k); };
+};
 
 /* ── 코어는 DOM·React·클래스 이름을 가져오지 않는다 ── */
 test('코어 파일에 DOM API·React·cherrie- 클래스 문자열이 없다', () => {
@@ -121,10 +133,10 @@ test('Dialog: role=alertdialog 면 첫 초점이 발의 닫는 단추', () => {
 
 /* ── Drawer(같은 기계의 변형) ── */
 test('Drawer: 세 단까지 쌓이고, 아래 단은 data-under, 둘째 단부터 돌아가기 단추', () => {
-  const a = drawer.create({ ...dlgInit({ name: 'drawer', label: '프로젝트 설정' }), options: { variant: 'drawer' } });
-  const b = drawer.create({ ...dlgInit({ name: 'drawer', label: '권한 설정' }), options: { variant: 'drawer' } });
-  const c = drawer.create({ ...dlgInit({ name: 'drawer', label: '셋째' }), options: { variant: 'drawer' } });
-  const d = drawer.create({ ...dlgInit({ name: 'drawer', label: '넷째' }), options: { variant: 'drawer' } });
+  const shared = sharedScope();
+  const mk = label => drawer.create({ ...dlgInit({ name: 'drawer', label }), options: { variant: 'drawer' }, shared });
+  const [a, b, c, d] = ['프로젝트 설정', '권한 설정', '셋째', '넷째'].map(mk);
+  [a, b, c, d].forEach(x => x.connect());
   a.api.open();
   const fa = a.takeEffects();
   assert.deepEqual(types(fa), ['show-modal', 'scroll-top', 'focus-initial', 'emit']);
@@ -374,7 +386,7 @@ test('Combobox: 비동기 — 치면 불러오는 중, 잠시 뒤 query, setOpti
   assert.equal(timer.ms, 150);
   m.send(timer.then);
   fx = m.takeEffects();
-  assert.deepEqual(fx.find(f => f.type === 'emit').detail, { q: '대' });
+  assert.deepEqual(fx.find(f => f.type === 'emit').detail, { q: '대', id: 1 });
   m.api.setOptions([{ value: 'kr', label: '대한민국' }]);
   assert.equal(m.props('root').attrs['aria-busy'], null);
   assert.equal(optionNodes(m).length, 1);
@@ -388,4 +400,159 @@ test('Combobox: 꺼진·읽기 전용 칸은 열리지 않는다', () => {
   }
 });
 
-console.log(`\n${passed}개 통과`);
+/* ── 반대 검토에서 나온 결함의 재현 ── */
+test('Dialog: 마크업이 처음부터 open 이면 열린 상태로 시작하고 닫는 단추로 닫힌다', () => {
+  const m = dialog.create(dlgInit({ options: { variant: 'dialog', alert: false, open: true } }));
+  assert.equal(m.getState().status, 'open');
+  fire(m, 'closer', 'click');
+  assert.equal(m.getState().status, 'closing');
+});
+
+test('Dialog: 앱이 showModal()·close() 로 직접 열고 닫으면($options.open) 코어가 따르고 Esc 로 닫힌다', () => {
+  const m = dialog.create(dlgInit());
+  // 따라잡기 전에 온 Esc 는 막지 않는다(브라우저가 닫게 둔다)
+  assert.equal(fire(m, 'root', 'cancel').prevented, false);
+  m.send({ type: '$options', options: { variant: 'dialog', alert: false, open: true } });
+  assert.equal(m.getState().status, 'open');
+  assert.equal(m.props('root').attrs['data-open'], true);
+  const fx = m.takeEffects();
+  assert.ok(!fx.some(f => f.type === 'show-modal'), '이미 열린 것을 다시 열지 않는다');
+  assert.ok(fx.some(f => f.type === 'focus-initial'), '첫 초점 규칙은 따른다');
+  const e = fire(m, 'root', 'cancel');
+  assert.equal(e.prevented, true);
+  assert.equal(m.getState().status, 'closing');
+  // 앱이 close() 하면(움직임 없이) 닫힘으로 맞춘다
+  const m2 = dialog.create(dlgInit());
+  m2.api.open(); m2.takeEffects();
+  m2.send({ type: '$options', options: { variant: 'dialog', alert: false, open: false } });
+  assert.equal(m2.getState().status, 'closed');
+});
+
+test('Drawer: 앱이 직접 연 서랍도 쌓임에 들어가고 Esc 로 닫힌다', () => {
+  const shared = sharedScope();
+  const a = drawer.create({ ...dlgInit({ name: 'drawer', label: '필터' }), options: { variant: 'drawer' }, shared });
+  const stop = a.connect();
+  a.send({ type: '$options', options: { variant: 'drawer', open: true } });
+  assert.equal(a.props('root').attrs['data-level'], '1');
+  assert.equal(fire(a, 'root', 'cancel').prevented, true);
+  assert.equal(a.getState().status, 'closing');
+  stop(); a.destroy();
+});
+
+test('Drawer: 쌓임은 연결 층이 준 공유 저장소에 있다 — 연결 층이 다르면 섞이지 않고, connect 전에는 구독하지 않는다', () => {
+  const mk = (shared, label) => drawer.create({ ...dlgInit({ name: 'drawer', label }), options: { variant: 'drawer' }, shared });
+  const a = mk(sharedScope(), '하나'), b = mk(sharedScope(), '둘');
+  a.connect(); b.connect();
+  a.api.open(); b.api.open();
+  assert.equal(a.props('root').attrs['data-level'], '1');
+  assert.equal(b.props('root').attrs['data-level'], '1', '다른 연결 층의 서랍은 아래 단이 아니다');
+  // connect 하지 않은 기계(StrictMode 가 만들고 버린 것)는 구독하지 않는다
+  let subs = 0;
+  const spy = { ...createStack(3), subscribe: () => { subs++; return () => { subs--; }; } };
+  mk(sharedScope({ 'cherrie:drawer-stack': spy }), '버림');
+  assert.equal(subs, 0);
+  const c = mk(sharedScope({ 'cherrie:drawer-stack': spy }), '붙임');
+  const stop = c.connect();
+  assert.equal(subs, 1);
+  stop(); stop();
+  assert.equal(subs, 0, '떼기는 여러 번 불러도 한 번만');
+});
+
+test('Menu: 앱이 바꾼 aria-checked 를 받아들이고 data-checked 도 함께 맞춘다', () => {
+  const m = menu.create(menuInit());
+  m.send({ type: '$items', part: 'item', items: menuItems.map(it => (it.key === 'd' ? { ...it, checked: true } : it)) });
+  assert.equal(m.props('item', 'd').attrs['aria-checked'], 'true');
+  assert.equal(m.props('item', 'd').attrs['data-checked'], true);
+});
+
+test('Combobox: 기다리는 동안 칸을 떠나면 불러오기를 끄고, 다시 열면 다시 요청한다', () => {
+  const m = combobox.create(cbInit({ async: true }, []));
+  typeIn(m, '호'); m.takeEffects();
+  fire(m, 'root', 'focusout', ev(), info({ relatedInside: false }));
+  assert.equal(m.getState().loading, false);
+  assert.equal(m.props('root').attrs['aria-busy'], null);
+  fire(m, 'input', 'click');
+  const q = m.takeEffects().find(f => f.type === 'emit' && f.name === 'cherrie-combobox:query');
+  assert.ok(q, '다시 열면 query 를 낸다');
+});
+
+test('Combobox: 늦게 온 옛 응답은 버린다(setOptions 의 id·q 로 짝짓는다)', () => {
+  const m = combobox.create(cbInit({ async: true }, []));
+  const ask = v => { typeIn(m, v); const t = m.takeEffects().find(f => f.type === 'timer'); m.send(t.then); return m.takeEffects().find(f => f.type === 'emit').detail; };
+  const d1 = ask('대'), d2 = ask('대한');
+  assert.equal(d1.q, '대'); assert.equal(typeof d1.id, 'number'); assert.notEqual(d1.id, d2.id);
+  m.api.setOptions([{ value: 'x', label: '대구' }], { id: d1.id });
+  assert.equal(m.getState().loading, true, '옛 id 의 응답은 버린다');
+  m.api.setOptions([{ value: 'x', label: '대구' }], { q: '대' });
+  assert.equal(m.getState().loading, true, '옛 q 의 응답도 버린다');
+  m.api.setOptions([{ value: 'kr', label: '대한민국' }], { id: d2.id });
+  assert.equal(m.getState().loading, false);
+  assert.equal(optionNodes(m).length, 1);
+});
+
+test('Combobox: 조합 중인 Enter(isComposing 또는 keyCode 229, Safari)는 고르지 않는다', () => {
+  const m = combobox.create(cbInit());
+  typeIn(m, '일');
+  m.takeEffects();
+  const e = fire(m, 'input', 'keydown', ev({ key: 'Enter', keyCode: 229, isComposing: false }));
+  assert.equal(e.prevented, false);
+  assert.equal(m.getState().sel, null);
+  assert.equal(m.getState().open, true);
+});
+
+test('Dialog: 위험 확인은 뿌리 또는 상자(panel)의 role=alertdialog 로 안다(클래스는 읽지 않는다)', () => {
+  const s = JSON.stringify(dialog.options.alert);
+  assert.match(s, /"part":"panel"/);
+  assert.doesNotMatch(s, /cherrie-btn/);
+});
+
+test('Drawer: 제목이 없으면(aria-label) 머리, 그것도 없으면 상자 맨 앞에 돌아가기 단추를 둔다', () => {
+  const g = drawer.parts.back.generate;
+  assert.deepEqual((g.fallback || []).map(x => x.near), ['head', 'panel']);
+  assert.ok(drawer.parts.head, '머리 부위가 있다');
+});
+
+test('코어·연결 층에 모듈 전역 쌓임과 전역 document 가 없다(React·여러 문서 대비)', () => {
+  const read = f => fs.readFileSync(path.join(root, f), 'utf8').replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
+  assert.doesNotMatch(read('src/headless/core/dialog.js'), /drawerStack/);
+  assert.doesNotMatch(read('src/headless/core/stack.js'), /export const/);
+  for (const f of ['src/headless/vanilla/apply.js', 'src/headless/dom/effects.js']) {
+    assert.doesNotMatch(read(f), /(?<![\w.])(document|window)\s*\./, `${f}: 전역 document·window`);
+  }
+});
+
+test('연결 층: 한 요소를 두 부품이 맡으면 몫을 따로 두고 합쳐 적고, 떼면 자기 몫만 빠진다', () => {
+  // 브라우저 없이 도는 가짜 요소(apply.js 가 쓰는 것만)
+  const attrs = new Map([['tabindex', '0']]), listeners = {}, css = new Map();
+  const el = {
+    getAttribute: k => (attrs.has(k) ? attrs.get(k) : null), hasAttribute: k => attrs.has(k),
+    setAttribute: (k, v) => attrs.set(k, String(v)), removeAttribute: k => attrs.delete(k),
+    addEventListener: (n, fn) => { (listeners[n] = listeners[n] || []).push(fn); },
+    style: { setProperty: (k, v) => css.set(k, v), removeProperty: k => css.delete(k), getPropertyValue: k => css.get(k) || '' }
+  };
+  const calls = [];
+  const infoOf = who => () => ({ self: false, relatedInside: false, targetParts: [who] });
+  applyBundle(el, { attrs: { tabindex: '-1', 'data-highlighted': true }, on: { click: (e, i) => calls.push(`menu:${i.targetParts[0]}`) } }, infoOf('item'), 'menu');
+  applyBundle(el, { attrs: { 'aria-haspopup': 'dialog' }, on: { click: (e, i) => calls.push(`dialog:${i.targetParts[0]}`) } }, infoOf('opener'), 'dialog');
+  // 메뉴가 다시 적어도 대화상자의 몫은 남는다
+  applyBundle(el, { attrs: { tabindex: '-1', 'data-highlighted': false }, on: { click: (e, i) => calls.push(`menu:${i.targetParts[0]}`) } }, infoOf('item'), 'menu');
+  assert.equal(listeners.click.length, 1, '이벤트 이름마다 듣개 하나');
+  listeners.click[0]({});
+  assert.deepEqual(calls, ['menu:item', 'dialog:opener'], '두 쪽 처리기를 붙은 차례로, info 는 각자의 것으로');
+  restore(el, 'menu');
+  assert.equal(el.getAttribute('tabindex'), '0', '메뉴가 적은 속성은 처음 값으로');
+  assert.equal(el.getAttribute('aria-haspopup'), 'dialog', '대화상자의 몫은 남는다');
+  calls.length = 0;
+  listeners.click[0]({});
+  assert.deepEqual(calls, ['dialog:opener']);
+  restore(el, 'dialog');
+  assert.equal(el.hasAttribute('aria-haspopup'), false);
+});
+
+test('연결 층에 찾기 속성 이름 문자열이 없다(명세의 find 에서 모은다)', () => {
+  const src = fs.readFileSync(path.join(root, 'src/headless/vanilla/index.js'), 'utf8').replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
+  for (const a of ['aria-controls', 'aria-labelledby', 'data-cherrie-open', 'data-cherrie-close']) assert.ok(!src.includes(`"${a}"`), a);
+});
+
+console.log(`\n${passed}개 통과${failed.length ? `, ${failed.length}개 실패` : ''}`);
+if (failed.length) process.exitCode = 1;

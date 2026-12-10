@@ -4,6 +4,7 @@
 // 몇 장면의 화면 캡처를 견준다. 클래스 없는 맨 쪽(tools/headless/bare.html)의 동작도 본다.
 //   node tools/headless/test-browser.mjs            (처음 한 번 npm ci --prefix tools/capture)
 //   node tools/headless/test-browser.mjs --shots <폴더>   캡처를 남긴다
+//   node tools/headless/test-browser.mjs --only Edge      고른 장면만
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -15,6 +16,9 @@ import { createServer } from './serve.mjs';
 const shotsArg = process.argv.indexOf('--shots');
 const shotsDir = shotsArg > 0 ? process.argv[shotsArg + 1] : null;
 if (shotsDir) await fs.mkdir(shotsDir, { recursive: true });
+// --only Edge,Menu : 고른 장면만 돈다(고치는 동안 빨리 보려고). 맨 쪽은 늘 본다
+const onlyArg = process.argv.indexOf('--only');
+const only = onlyArg > 0 ? process.argv[onlyArg + 1].split(',') : null;
 
 const srv = createServer();
 await new Promise(r => srv.listen(0, '127.0.0.1', r));
@@ -67,7 +71,7 @@ async function open(url) {
   await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => r.abort());
   await page.goto(base + url);
   await page.waitForFunction(() => document.readyState === 'complete');
-  if (url.includes('headless')) await page.waitForSelector('html[data-headless-ready]', { state: 'attached' });
+  if (!url.includes('preview.html') && !url.includes('-old.html')) await page.waitForSelector('html[data-headless-ready]', { state: 'attached' });
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(100);
   return { page, errors };
@@ -78,8 +82,9 @@ const waitAnimations = page => page.waitForFunction(() => document.getAnimations
 
 /** 장면 하나를 두 쪽에서 돌려 걸음마다 견준다 */
 async function compare(component, scenario) {
-  const before = await open(`/components/${component}/preview.html`);
-  const after = await open(`/components/${component}/headless.html`);
+  const urls = PAGES[component] || { before: `/components/${component}/preview.html`, after: `/components/${component}/headless.html` };
+  const before = await open(urls.before);
+  const after = await open(urls.after);
   const diffs = [];
   const intended = [];
   const shots = [];
@@ -136,6 +141,9 @@ const focus = sel => p => p.focus(sel);
 const type = (sel, text) => async p => { await p.focus(sel); await p.keyboard.type(text); };
 const fill = (sel, text) => p => p.fill(sel, text);
 const exitWait = { wait: 450 };
+
+/** 미리보기가 아닌 쪽에서 견주는 장면: 경계 장면 쪽(tools/headless/edge.html)의 옛 행동 스크립트판과 헤드리스판 */
+const PAGES = { Edge: { before: '/tools/headless/edge-old.html', after: '/tools/headless/edge.html' } };
 
 const SCENARIOS = {
   Dialog: [
@@ -212,12 +220,37 @@ const SCENARIOS = {
     ['꺼진 칸은 열리지 않는다', p => p.click('#cb-dis', { force: true })],
     ['읽기 전용 칸은 열리지 않는다', async p => { await p.click('#cb-ro'); await p.keyboard.press('ArrowDown'); }],
     ['틀 빈 곳을 누르면 입력 칸에 초점', p => p.click('#cb-err-root .cherrie-combobox__control', { position: { x: 300, y: 10 } })]
+  ],
+  // 반대 검토에서 나온 경계 장면
+  Edge: [
+    ['메뉴 항목이 대화상자를 여는 단추이기도 하다: 열리고 「취소」에 초점', async p => { await p.click('#e-menu-btn'); await p.click('#e-menu [data-value="delete"]'); }, { wait: 300 }],
+    ['Esc 로 닫기', press('Escape'), exitWait],
+    ['앱이 showModal() 로 연 대화상자', click('#e-dB-show'), { wait: 100, differs: { active: '옛 스크립트는 앱이 직접 연 대화상자에 첫 초점 규칙을 쓰지 않아 브라우저가 고른 상자에 초점이 있다. 헤드리스는 열림을 따라잡고 같은 규칙(몸의 첫 입력 칸)을 쓴다' } }],
+    ['그 대화상자도 Esc 로 닫힌다', press('Escape'), exitWait],
+    ['다시 showModal(), 닫기 단추로 닫힌다', async p => { await p.click('#e-dB-show'); await p.waitForTimeout(100); await p.click('#dB-close'); }, exitWait],
+    ['(정리) 열린 대화상자를 모두 닫는다', p => p.evaluate(() => document.querySelectorAll('dialog[open]').forEach(d => d.close())), exitWait],
+    ['앱이 showModal() 로 연 서랍을 Esc 로 닫는다', async p => { await p.click('#e-drB-show'); await p.waitForTimeout(400); await p.keyboard.press('Escape'); }, { ...exitWait, differs: { dialogs: '옛 서랍 스크립트는 앱이 직접 showModal() 한 서랍의 Esc 를 막고 닫지 않는다(옛 결함). 헤드리스는 브라우저의 실제 열림을 따라 닫는다', active: '위와 같은 까닭(옛은 서랍 안 닫기 단추에 초점이 남는다)' } }],
+    ['(정리) 열린 대화상자를 모두 닫는다', p => p.evaluate(() => document.querySelectorAll('dialog[open]').forEach(d => d.close())), exitWait],
+    ['앱이 메뉴 항목의 aria-checked 를 바꾼다', click('#e-set-wrap'), { wait: 50 }],
+    ['Enter 로 열면 앱이 체크한 항목에 초점', async p => { await p.focus('#e-menu2-btn'); await p.keyboard.press('Enter'); }, { wait: 100 }],
+    ['그 항목을 누르면 꺼진다', p => p.click('#e-wrap'), { wait: 50 }],
+    ['(정리) 열린 대화상자를 모두 닫는다', p => p.evaluate(() => document.querySelectorAll('dialog[open]').forEach(d => d.close())), exitWait],
+    ['위험 단추가 있는 role=dialog(data-autofocus 없음)', click('#e-dD-open'), { differs: { active: '옛 스크립트는 .cherrie-btn--danger 클래스를 읽어 위험 확인으로 보고 발의 「취소」에 초점을 준다. 헤드리스는 클래스를 읽지 않으므로 role="alertdialog" 를 달아야 같은 규칙이 걸린다(없으면 몸의 첫 조작부)' } }],
+    ['닫기', press('Escape'), exitWait],
+    ['(정리) 열린 대화상자를 모두 닫는다', p => p.evaluate(() => document.querySelectorAll('dialog[open]').forEach(d => d.close())), exitWait],
+    ['aria-label 로 이름을 단 서랍을 둘째 단으로', async p => { await p.click('#e-drE1-open'); await p.waitForTimeout(400); await p.click('#e-drE2-open'); }, { wait: 400 }],
+    ['Esc 두 번', async p => { await p.keyboard.press('Escape'); await p.waitForTimeout(450); await p.keyboard.press('Escape'); }, exitWait],
+    ['(정리) 열린 대화상자를 모두 닫는다', p => p.evaluate(() => document.querySelectorAll('dialog[open]').forEach(d => d.close())), exitWait],
+    ['비동기: 치고 기다리는 동안 칸을 떠난다', async p => { await p.focus('#e-cb'); await p.keyboard.type('호'); await p.mouse.click(1100, 850); }, { wait: 600 }],
+    ['다시 누르면 다시 요청해 결과가 온다', click('#e-cb'), { wait: 600, differs: { options: '옛 스크립트는 칸을 떠나며 버린 요청을 다시 하지 않아, 다시 열고 0.6초가 지나도 「검색하는 중」만 보인다. 헤드리스는 다시 요청해 결과를 보인다', listStatus: '위와 같은 까닭' } }]
   ]
 };
 
 const results = [];
 try {
-  for (const [component, scenario] of Object.entries(SCENARIOS)) results.push(await compare(component, scenario));
+  for (const [component, scenario] of Object.entries(SCENARIOS)) {
+    if (!only || only.includes(component)) results.push(await compare(component, scenario));
+  }
 
   // 클래스 없는 맨 쪽
   const bare = await open('/tools/headless/bare.html');
@@ -256,6 +289,25 @@ try {
   await p.keyboard.press('Enter');
   const cbOut = await p.evaluate(() => ({ out: document.getElementById('bare-cb-out').textContent, hidden: document.querySelector('#bare-cb-root input[type=hidden]').value, name: document.querySelector('#bare-cb-root input[type=hidden]').name }));
   const classesAfter = await p.evaluate(() => document.querySelectorAll('[class]').length);
+  // 한 요소를 두 부품이 맡을 때 한쪽을 떼면 자기 몫만 빠진다(경계 장면 쪽, 헤드리스만)
+  const ed = await open('/tools/headless/edge.html');
+  const shareCheck = await ed.page.evaluate(async () => {
+    const item = document.querySelector('#e-menu [data-value="delete"]');
+    const read = () => ({ tabindex: item.getAttribute('tabindex'), haspopup: item.getAttribute('aria-haspopup') });
+    const before = read();
+    document.getElementById('e-menu-btn').remove(); // 메뉴를 뗀다
+    await new Promise(r => setTimeout(r, 50));
+    const after = read();
+    item.click();
+    await new Promise(r => setTimeout(r, 50));
+    return { before, after, opened: document.getElementById('dA').open };
+  });
+  await ed.page.close();
+  console.log('\n두 부품이 맡은 요소에서 메뉴만 떼기:', JSON.stringify(shareCheck));
+  assert.deepEqual(shareCheck, { before: { tabindex: '-1', haspopup: 'dialog' }, after: { tabindex: null, haspopup: 'dialog' }, opened: true }, '메뉴의 몫(tabindex)만 빠지고 대화상자의 몫(aria-haspopup, click)은 남는다');
+  assert.deepEqual(ed.errors, []);
+  console.log('PASS: 한 요소를 두 부품이 맡아도 처리기·속성이 덮이지 않고, 떼면 자기 몫만 빠진다');
+
   const bareResult = { classes, classesAfter, dlgFocus, dlgBack, alertFocus, drawerFocus, back, under, menuFocus, menuSkip, menuOut, cbList, cbOut, errors: bare.errors };
   await p.close();
 
