@@ -1885,7 +1885,7 @@ function BottomSheetView() {
 Object.assign(demos, { BottomSheet: BottomSheetDemo });
 
 /* ── 7단계 float: 넘침 목록 ── */
-import { OverflowList } from '../../../src/react/index.js';
+import { OverflowList, Slider } from '../../../src/react/index.js';
 
 /**
  * React 는 원본 항목을 옮기지 않는다. 코어가 정한 개수(onCountChange)를 받아 앞 count 개는 Track 에, 나머지는 PanelList 에 그린다.
@@ -1928,21 +1928,21 @@ const stage = t => <button type="button" className="cherrie-tag cherrie-tag--fil
 
 function OverflowListDemo() {
   const wrap = React.useRef(null);
-  const [width, setWidth] = React.useState(70);
   return (
     <>
       <div className="pv-stack">
         <section className="pv-section" data-example="프로젝트 분류">
           <h2 className="pv-cap">프로젝트 분류 · 폭에 맞춰 나머지를 접는다</h2>
-          <div className="cherrie-slider" data-cherrie="slider" data-unit="%">
-            <div className="cherrie-slider__head">
-              <label className="cherrie-slider__label" htmlFor="overflow-width">목록 너비</label>
-              <output className="cherrie-slider__value" htmlFor="overflow-width">{`${width}%`}</output>
-            </div>
-            {/* 슬라이더는 아직 옛 바닐라 스크립트가 맡아 수화 전에 aria-valuetext·--_p 를 쓴다. 그 속성의 어긋남은 React 가 고칠 일이 아니다 */}
-            <input suppressHydrationWarning className="cherrie-slider__input" id="overflow-width" type="range" min="35" max="100" defaultValue="70"
-              onInput={e => { setWidth(e.currentTarget.value); wrap.current.style.width = `${e.currentTarget.value}%`; }} />
-          </div>
+          {/* 넓이 조절 막대는 React Slider 부품(입력 부품 묶음). 값이 바뀌면 목록 감싸개의 폭을 바꾼다 */}
+          <Slider unit="%" min="35" max="100" defaultValue={70} onValueChange={v => { wrap.current.style.width = `${v}%`; }}>
+            <Slider.Root>
+              <Slider.Header>
+                <Slider.Label htmlFor="overflow-width">목록 너비</Slider.Label>
+                <Slider.Value htmlFor="overflow-width" />
+              </Slider.Header>
+              <Slider.Input id="overflow-width" />
+            </Slider.Root>
+          </Slider>
           <div id="overflow-wrap" ref={wrap} style={{ width: '70%' }}>
             <Overflow id="topic-overflow" items={TOPICS} render={tag} />
           </div>
