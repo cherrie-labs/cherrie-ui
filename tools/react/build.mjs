@@ -53,6 +53,15 @@ export async function build() {
       icons[n][w] = svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
     }
   }
+  // data 묶음(7단계): Timer 의 재생·멈춤(채움 굵기)·재설정, Stat 의 증감 화살표
+  // 대화 묶음: 도우미 아바타(채움), 붙이기 단추
+  for (const n of ['play', 'pause', 'arrow-counter-clockwise', 'arrow-up', 'arrow-down', 'sparkle', 'paperclip', 'image']) {
+    icons[n] = {};
+    for (const w of ['regular', 'bold', 'fill']) {
+      const svg = await fs.readFile(path.join(root, 'vendor/phosphor', w, `${n}.svg`), 'utf8');
+      icons[n][w] = svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+    }
+  }
   // 목록 묶음 A(List·RowList·TreeList) 쪽이 쓰는 아이콘. 폴더는 fill 굵기다
   for (const [n, weights] of [['chat-circle', ['regular']], ['bell', ['regular']], ['caret-right', ['regular']], ['file', ['regular']], ['folder', ['fill']], ['folder-open', ['fill']]]) {
     icons[n] = icons[n] || {};

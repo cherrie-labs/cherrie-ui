@@ -1,0 +1,21 @@
+{
+  "component": "MetadataList",
+  "headless": "metadata-list",
+  "parts": {
+    "root": { "name": "Root", "class": "cherrie-metadata",
+      "variants": { "orientation": { "horizontal": "cherrie-metadata--horizontal" }, "columns": { "2": "cherrie-metadata--columns" } } },
+    "item": { "name": "Item", "design": true, "class": "cherrie-metadata__item", "in": "root" },
+    "key": { "name": "Key", "design": true, "tag": "dt", "class": null, "in": "item" },
+    "detail": { "name": "Detail", "design": true, "tag": "dd", "class": null, "in": "item" },
+    "value": { "name": "Value", "design": true, "tag": "span", "class": "cherrie-metadata__value", "in": "detail" },
+    "empty": { "name": "Empty", "design": true, "tag": "span", "class": "cherrie-metadata__empty", "in": "detail", "note": "값이 없을 때 쓰는 자리 글자(—). aria-label 에 「없음」을 단다" },
+    "copy": { "name": "Copy", "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm cherrie-metadata__copy", "in": "value",
+      "props": { "type": "button" }, "states": ["data-copied"],
+      "note": "data-copy 에 복사할 값, aria-label 에 이름(「주문 번호 복사」). 안의 아이콘은 헤드리스가 copy·check 로 갈아 끼운다" },
+    "live": { "name": "Live", "class": "cherrie-sr-only", "in": "root", "note": "목록 바로 뒤에 헤드리스가 만드는 알림 칸" }
+  },
+  "iconSlots": [
+    { "part": "copy", "icon": "copy" },
+    { "part": "copy", "icon": "check" }
+  ]
+}

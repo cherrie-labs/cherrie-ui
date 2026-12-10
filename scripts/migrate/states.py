@@ -8,6 +8,8 @@ migrate.py 가 불러 쓴다. 자동으로 바꾸는 꼴과 사람이 봐야 하
 - data-state="done" 같은 목록의 진행 단계 값   → data-status="done"
 - data-active                               → data-highlighted (목록 상자류 줄에서만. 그 밖은 알림)
 - data-current="2" (Stepper 루트 숫자 값)    → data-step="2"
+- 부위 이름표: rules.json state.parts.classes 의 클래스(cherrie-chat__msg …)를 단 시작 태그에 data-cherrie-part 가 없으면 단다
+  (헤드리스 대화 묶음이 메시지·글·다시 보내기·멈추기를 클래스 없이 이 이름표로 찾는다)
 
 알리기만 한다(notices).
 - 목록에 없는 값이나 값 없이 이름만 읽고 지우는 data-state
@@ -47,8 +49,37 @@ class StateRules:
         self.open_value = re.compile(r"data-open=[\"']?false|[\"']data-open[\"']\s*,\s*(?:String\(|[\"']?(?:true|false)[\"']?\s*\))")
         self.notify = {n["pattern"]: n["reason"] for n in spec["notify"]}
         self.state_left = re.compile(r"(?<![\w-])data-state" + NAME_TAIL)
+        self.part_classes = dict((spec.get("parts") or {}).get("classes") or {})
         self.loading_left = re.compile(r"(?<![\w-])data-loading" + NAME_TAIL)
         self.tooltip_side = re.compile(r"(?<![\w-])cherrie-tooltip--(?:bottom|start|end)(?![\w-])")
+
+
+OPEN_TAG = re.compile(r"<([A-Za-z][\w-]*)(\s[^<>]*?)?(/?)>")
+CLASS_ATTR = re.compile(r"(?<![\w-])class(?:Name)?=([\"'])(.*?)\1")
+
+
+def label_parts(text, rules, counts=None):
+    """부위 이름표 달기. 클래스 토큰이 rules.part_classes 에 있고 data-cherrie-part 가 없는 시작 태그에 단다."""
+    if not rules.part_classes:
+        return text
+
+    def f(m):
+        attrs = m.group(2) or ""
+        if "data-cherrie-part" in attrs:
+            return m.group(0)
+        c = CLASS_ATTR.search(attrs)
+        if not c:
+            return m.group(0)
+        part = next((rules.part_classes[t] for t in c.group(2).split() if t in rules.part_classes), None)
+        if not part:
+            return m.group(0)
+        if counts is not None:
+            counts["part"] += 1
+        # 이름표는 class 바로 앞에 둔다
+        at = c.start()
+        return f"<{m.group(1)}{attrs[:at]}data-cherrie-part=\"{part}\" {attrs[at:]}{m.group(3)}>"
+
+    return OPEN_TAG.sub(f, text)
 
 
 def convert_states(text, rules):
@@ -71,6 +102,7 @@ def convert_states(text, rules):
             out = "".join(sub(rx, to, "state", ln) if only.search(ln) else ln for ln in out.splitlines(keepends=True))
         else:
             out = sub(rx, to, "state", out)
+    out = label_parts(out, rules, counts)
     return out, counts
 
 

@@ -3074,7 +3074,7 @@ a.cherrie-list__row:active, button.cherrie-list__row:active, .cherrie-list__row[
 .cherrie-metadata--horizontal.cherrie-metadata--columns { grid-template-columns: repeat(2, var(--_key-width, fit-content(40%)) minmax(0, 1fr)); }
 .cherrie-metadata--horizontal.cherrie-metadata--columns .cherrie-metadata__item { grid-column: span 2; }
 .cherrie-metadata--columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.cherrie-metadata__copy[data-copied="true"] { color: var(--cherrie-success-text); }
+.cherrie-metadata__copy[data-copied] { color: var(--cherrie-success-text); }
 @media (max-width: 479.98px) { .cherrie-metadata--columns { grid-template-columns: minmax(0, 1fr); } }
 /* 좁은 목록(360px 미만)에서는 라벨을 값 위로 쌓는다 */
 @container (max-width: 359.98px) {
@@ -5252,8 +5252,10 @@ svg.cherrie-stat__spark path { fill: none; stroke: var(--cherrie-key); stroke-wi
 .cherrie-timer[data-tone="danger"] .cherrie-timer__display { color: var(--cherrie-danger-text); }
 
 /* 「N초 뒤 다시」 작은 변형 */
-.cherrie-timer-resend { display: inline-flex; align-items: center; gap: var(--cherrie-space-8); }
+.cherrie-timer-resend { display: inline-flex; flex-wrap: nowrap; align-items: center; gap: var(--cherrie-space-8); }
 .cherrie-timer-resend__count { font: 500 var(--cherrie-type-body-sm-size)/var(--cherrie-type-body-sm-line) var(--cherrie-font-sans); font-variant-numeric: tabular-nums; color: var(--cherrie-text-2); }
+/* 생성 부품(Timer.Root variant="resend")은 cherrie-timer 와 함께 붙고, 초 글자 칸이 Timer.Display(cherrie-timer__display)다. 작은 줄 글자를 그대로 따르게 한다 */
+.cherrie-timer-resend .cherrie-timer-resend__count .cherrie-timer__display { font: inherit; letter-spacing: inherit; color: inherit; }
 
 /* ── timestamp.css ── */
 /* Timestamp */

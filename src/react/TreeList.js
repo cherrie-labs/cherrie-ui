@@ -23,19 +23,19 @@ TreeListItem.displayName = "TreeList.Item";
 
 /** 디자인만의 부위(div) */
 const TreeListRow = React.forwardRef(function TreeListRow({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-tree__row", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-tree__row", className) }, children);
 });
 TreeListRow.displayName = "TreeList.Row";
 
 /** 디자인만의 부위(span). 누르면 펼침만 바꾸는 갈매기 자리. 안에 caret-right 아이콘을 둔다 */
 const TreeListCaret = React.forwardRef(function TreeListCaret({ as, className, children, ...props }, ref) {
-  return h(as || "span", { "data-cherrie-part": "caret", "aria-hidden": "true", ...props, ref, className: cx("cherrie-tree__caret", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), "data-cherrie-part": "caret", "aria-hidden": "true", ...props, ref, className: cx("cherrie-tree__caret", className) }, children);
 });
 TreeListCaret.displayName = "TreeList.Caret";
 
 /** 디자인만의 부위(span). 항목 이름. 헤드리스가 aria-label 과 글자 찾기에 쓴다 */
 const TreeListLabel = React.forwardRef(function TreeListLabel({ as, className, children, ...props }, ref) {
-  return h(as || "span", { "data-cherrie-part": "label", ...props, ref, className: cx("cherrie-tree__label", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), "data-cherrie-part": "label", ...props, ref, className: cx("cherrie-tree__label", className) }, children);
 });
 TreeListLabel.displayName = "TreeList.Label";
 

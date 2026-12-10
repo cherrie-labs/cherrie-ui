@@ -689,6 +689,529 @@ test('Menu 항목: 역할을 모르는 항목은 menuitem', () => {
   assert.equal(m.props('item', 'x').attrs.role, 'menuitem');
 });
 
+/* ── data 묶음(7단계): 서식, Timestamp, Stat, MetadataList, Timer ── */
+import { timestamp, stat, metadataList, timer, config } from '../../src/headless/core/index.js';
+import { createFormat, clock, bytes, duration, DASH } from '../../src/headless/core/format.js';
+import { clockSource } from '../../src/headless/core/timer.js';
+
+test('서식: 옛 Cherrie.format 과 같은 글자(기준 시각은 넘긴다)', () => {
+  const f = createFormat({ timeZone: 'Asia/Seoul' });
+  const base = new Date('2026-12-10T10:00:00+09:00');
+  assert.equal(f.relative(new Date(base - 30000), base), '방금');
+  assert.equal(f.relative(new Date(base - 3 * 60000), base), '3분 전');
+  assert.equal(f.relative(new Date(+base + 2 * 3600000), base), '2시간 후');
+  assert.equal(f.relative(new Date(base - 27 * 3600000), base), '12월 9일');
+  assert.equal(f.relative(new Date('2025-01-02T10:00:00+09:00'), base), '2025년 1월 2일');
+  assert.equal(f.date('2026-12-10T08:30:00+09:00', 'full'), '2026-12-10 08:30');
+  assert.equal(f.date('2026-12-10T08:30:00+09:00', 'short'), '12-10');
+  assert.equal(f.date('2026-12-10T08:30:00+09:00', 'long'), '2026년 12월 10일');
+  assert.equal(f.date('잘못된 값'), DASH);
+  assert.equal(f.number(1234567.891, { decimals: 1 }), '1,234,567.9');
+  assert.equal(f.percent(0.256, { decimals: 1 }), '25.6%');
+  assert.equal(f.currency(12000), '12,000원');
+  assert.equal(f.compact(3012345, { trim: true }), '301.2만');
+  assert.equal(f.compact(3012345, { locale: 'en', trim: true }), '3M');
+  assert.equal(f.compact(999950, { locale: 'en' }), '1.0M');
+  assert.equal(bytes(1258291), '1.2MB');
+  assert.equal(duration(3900000), '1시간 5분');
+  assert.equal(clock(65), '01:05');
+  assert.equal(clock(65, true), '00:01:05');
+  assert.equal(f.particle('국그릇', '은/는'), '국그릇은');
+});
+
+test('Timestamp: 기준 시각은 요소 data-now → config({ now })(함수도) → 문서 data-cherrie-now 차례다(옛 00-core)', () => {
+  const at = iso => ({ name: 'timestamp', options: { datetime: '2026-12-10T08:00:00+09:00', format: 'relative', ...iso }, ids: {}, items: {} });
+  const text = init => { const m = timestamp.create(init); m.connect(); return m.children('root')[0]; };
+  try {
+    config({ now: () => '2026-12-10T11:00:00+09:00' });
+    assert.equal(text(at({ pageNow: '2026-12-10T09:00:00+09:00' })), '3시간 전', 'config 가 문서 data-cherrie-now 보다 먼저(함수는 불러서)');
+    assert.equal(text(at({ now: '2026-12-10T10:00:00+09:00', pageNow: '2026-12-10T09:00:00+09:00' })), '2시간 전', '요소 data-now 가 config 보다 먼저');
+    config({ now: null });
+    assert.equal(text(at({ pageNow: '2026-12-10T09:00:00+09:00' })), '1시간 전', 'config 를 지우면 문서 data-cherrie-now');
+  } finally { config({ now: null }); }
+});
+
+test('Timestamp: 상대 시각 글자, 60초 타이머, datetime 이 바뀌면 다시 쓰고 data-swap', () => {
+  const now = '2026-12-10T10:00:00+09:00';
+  const m = timestamp.create({ name: 'timestamp', options: { datetime: '2026-12-10T09:57:00+09:00', format: 'relative', now }, ids: {}, items: {} });
+  assert.deepEqual(m.children('root'), [''], '붙기 전(서버 그리기)에는 비어 있다');
+  m.api.refresh();
+  assert.deepEqual(m.children('root'), [''], '붙기 전에는 다시 세지 않는다');
+  m.connect();
+  assert.deepEqual(m.children('root'), ['3분 전']);
+  assert.equal(m.props('root').attrs['data-swap'], false, '처음 세기는 움직이지 않는다');
+  assert.deepEqual(m.takeEffects().map(f => [f.type, f.ms]), [['timer', 60000]]);
+  m.send({ type: '$options', options: { datetime: '2026-12-10T09:50:00+09:00', format: 'relative', now } });
+  assert.deepEqual(m.children('root'), ['10분 전']);
+  assert.equal(m.props('root').attrs['data-swap'], true);
+  const fx = m.takeEffects();
+  assert.equal(fx[0].type, 'exit');
+  m.send(fx[0].then);
+  assert.equal(m.props('root').attrs['data-swap'], false);
+  // 꼴이 relative 가 아니면 다시 세지 않는다(타이머를 끈다)
+  m.send({ type: '$options', options: { datetime: '2026-12-10T09:50:00+09:00', format: 'short', now } });
+  assert.deepEqual(m.children('root'), ['12-10']);
+  assert.ok(m.takeEffects().some(f => f.type === 'cancel-timer'));
+});
+
+test('Stat: 글자를 칸으로 나누고 sr 하나만 읽힌다. set 은 묶음 꼴로 쓰고 튀어 오른다', () => {
+  const m = stat.create({ name: 'stat', options: { text: ' 3,012,345 ', format: 'compact', decimals: null, locale: 'ko' }, ids: {}, items: {} });
+  const kids = m.children('root');
+  assert.equal(kids[0].attrs['data-cherrie-part'], 'sr');
+  assert.deepEqual(kids[0].children, ['301.2만']);
+  assert.equal(kids.length, 1 + '301.2만'.length);
+  assert.ok(kids.slice(1).every(k => k.attrs['aria-hidden'] === 'true' && k.attrs['data-pop'] === false));
+  m.api.set(12345678);
+  const after = m.children('root');
+  assert.deepEqual(after[0].children, ['1,234.6만']);
+  assert.ok(after.slice(1).every(k => k.attrs['data-pop'] === true));
+  assert.notEqual(after[1].key, kids[1].key, '새 칸이라 움직임이 처음부터 돈다');
+  assert.equal(after[3].style['--_i'], '2');
+  // 다시 읽은 글자(text)는 받지 않는다(코어가 쓴 글자다)
+  m.send({ type: '$options', options: { text: '1,234.6만1,234.6만', format: 'compact', decimals: null, locale: 'ko' } });
+  assert.deepEqual(m.children('root')[0].children, ['1,234.6만']);
+  const ex = stat.create({ name: 'stat', options: { text: '1,284', format: 'exact', decimals: null, locale: 'ko' }, ids: {}, items: {} });
+  ex.api.set(5321.5);
+  assert.deepEqual(ex.children('root')[0].children, ['5,322']);
+});
+
+test('Stat: 글자를 모르면 그리지 않고(작성자 자식), 문서에서 읽은 글자·묶음 꼴로 그린다. 꼴이 바뀌면 다시 세고 코어가 쓴 글자는 받지 않는다', () => {
+  // React 의 첫 그림: 문서를 읽기 전이라 글자가 없고 꼴은 기본값
+  const m = stat.create({ name: 'stat', options: { format: 'exact', decimals: null, locale: 'ko' }, ids: {}, items: {} });
+  assert.equal(m.children('root'), undefined, '작성자 자식을 지우지 않는다');
+  m.send({ type: '$options', options: { text: '3,012,345', format: 'compact', decimals: null, locale: 'ko' } });
+  const kids = m.children('root');
+  assert.deepEqual(kids[0].children, ['301.2만'], '묶음의 data-format(compact)을 따른다');
+  assert.ok(kids.slice(1).every(k => k.attrs['data-pop'] === false), '처음 알게 된 글자는 튀지 않는다');
+  // 그린 뒤 다시 읽은 글자(숨긴 칸 + 칸들)는 코어가 쓴 것이다
+  m.send({ type: '$options', options: { text: '301.2만301.2만', format: 'compact', decimals: null, locale: 'ko' } });
+  assert.deepEqual(m.children('root')[0].children, ['301.2만']);
+  // 꼴이 바뀌면 원문에서 다시 센다(exact 는 쓴 글자 그대로)
+  m.send({ type: '$options', options: { text: '301.2만301.2만', format: 'exact', decimals: null, locale: 'ko' } });
+  assert.deepEqual(m.children('root')[0].children, ['3,012,345']);
+  // 작성자가 글자를 바꿨다: 받고 튄다
+  m.send({ type: '$options', options: { text: '4,100,000', format: 'compact', decimals: null, locale: 'ko' } });
+  const changed = m.children('root');
+  assert.deepEqual([changed[0].children[0], changed[1].attrs['data-pop']], ['410만', true]);
+});
+
+test('MetadataList: 복사 성공이면 체크·알림, 1.5초 뒤 되돌림. 단추 이름은 작성자 것 그대로. 실패면 알림만', () => {
+  const m = metadataList.create({ name: 'metadata-list', options: {}, ids: {}, items: { copy: [{ key: 'c1', value: 'ORD-1', label: '주문 번호 복사' }] } });
+  assert.equal(m.props('copy', 'c1').attrs['aria-label'], '주문 번호 복사');
+  assert.equal(m.children('copy', 'c1')[0].attrs['data-icon'], 'copy');
+  fire(m, 'copy', 'click', ev(), info(), 'c1');
+  const [clip] = m.takeEffects();
+  assert.deepEqual([clip.type, clip.text], ['clipboard', 'ORD-1']);
+  m.send(clip.then);
+  const b = m.props('copy', 'c1').attrs;
+  assert.deepEqual([b['aria-label'], b['data-copy-label'], b['data-copied']], ['주문 번호 복사', undefined, true], '이름은 바꾸지 않는다(작성자 ARIA 가 원천)');
+  assert.equal(m.children('copy', 'c1')[0].attrs['data-icon'], 'check');
+  assert.deepEqual(m.children('live'), ['복사했습니다.']);
+  const t = m.takeEffects().find(f => f.type === 'timer');
+  assert.equal(t.ms, 1500);
+  m.send(t.then);
+  assert.equal(m.props('copy', 'c1').attrs['aria-label'], '주문 번호 복사');
+  assert.equal(m.props('copy', 'c1').attrs['data-copied'], false);
+  fire(m, 'copy', 'click', ev(), info(), 'c1');
+  m.send(m.takeEffects().find(f => f.type === 'clipboard').otherwise);
+  assert.equal(m.props('copy', 'c1').attrs['data-copied'], false);
+  assert.match(m.children('live')[0], /직접 복사/);
+  assert.equal(m.props('live').attrs.role, 'status');
+  // 작성자가 이름을 주지 않았으면 기본 이름. 다시 읽어도(값 복사) 같은 값이라 흔들리지 않는다
+  const bare = metadataList.create({ name: 'metadata-list', options: {}, ids: {}, items: { copy: [{ key: 'c', value: 'x', label: null }] } });
+  assert.equal(bare.props('copy', 'c').attrs['aria-label'], '값 복사');
+  bare.send({ type: '$items', part: 'copy', items: [{ key: 'c', value: 'x', label: '값 복사' }] });
+  assert.equal(bare.props('copy', 'c').attrs['aria-label'], '값 복사');
+});
+
+test('Timer: 시작·멈춤·계속·경고·끝. 글자는 시계에서 읽는다. 사건과 aria-pressed·data-pressed·data-status', () => {
+  let t = 1_000_000;
+  const real = clockSource.now;
+  clockSource.now = () => t;
+  try {
+    const items = { display: [{ key: 'd', format: '' }], action: [{ key: 'tg', action: 'toggle' }, { key: 'rs', action: 'restart' }], when: [{ key: 'w1', when: 'running' }, { key: 'w2', when: 'idle paused ended' }] };
+    const m = timer.create({ name: 'timer', options: { mode: 'countdown', duration: 70, warnAt: 60, autostart: false, endLabel: '시간이 끝났습니다' }, ids: {}, items });
+    assert.deepEqual(m.children('display', 'd'), ['01:10']);
+    assert.equal(m.props('root').attrs['data-status'], 'idle');
+    assert.equal(m.props('when', 'w1').attrs.hidden, true);
+    fire(m, 'action', 'click', ev(), info(), 'tg');
+    let fx = m.takeEffects();
+    assert.deepEqual(types(fx), ['timer', 'emit']);
+    assert.equal(fx[1].name, 'cherrie-timer:start');
+    assert.deepEqual([m.props('action', 'tg').attrs['aria-pressed'], m.props('action', 'tg').attrs['data-pressed']], ['true', true]);
+    assert.equal(m.props('action', 'rs').attrs.disabled, true, '다시 보내기는 도는 동안 꺼진다');
+    assert.equal(m.props('when', 'w1').attrs.hidden, false);
+    t += 2000; m.send({ type: 'tick' });
+    assert.deepEqual(m.children('display', 'd'), ['01:08']);
+    fire(m, 'action', 'click', ev(), info(), 'tg');
+    assert.equal(m.props('root').attrs['data-status'], 'paused');
+    t += 5000; m.send({ type: 'tick' });
+    assert.deepEqual(m.children('display', 'd'), ['01:08'], '멈춘 동안은 그대로');
+    fire(m, 'action', 'click', ev(), info(), 'tg');
+    t += 9000; m.send({ type: 'tick' });
+    assert.equal(m.props('root').attrs['data-tone'], 'warning');
+    t += 60000; m.takeEffects(); m.send({ type: 'tick' });
+    fx = m.takeEffects();
+    assert.equal(fx.find(f => f.type === 'emit').name, 'cherrie-timer:end');
+    assert.equal(m.props('root').attrs['data-tone'], 'danger');
+    assert.deepEqual(m.children('live'), ['시간이 끝났습니다']);
+    assert.deepEqual(m.children('display', 'd'), ['00:00']);
+    // 끝난 뒤 시작은 재설정부터
+    fire(m, 'action', 'click', ev(), info(), 'tg');
+    assert.deepEqual(m.takeEffects().filter(f => f.type === 'emit').map(f => f.name), ['cherrie-timer:reset', 'cherrie-timer:start']);
+    // 초 수만 보이는 칸, 시가 있으면 시:분:초
+    const sec = timer.create({ name: 'timer', options: { mode: 'countdown', duration: 10, autostart: true }, ids: {}, items: { display: [{ key: 'd', format: 'seconds' }] } });
+    sec.connect();
+    assert.equal(sec.props('root').attrs['data-status'], 'running', '자동 시작은 붙을 때');
+    assert.deepEqual(sec.children('display', 'd'), ['10']);
+    const long = timer.create({ name: 'timer', options: { mode: 'countdown', duration: 5400 }, ids: {}, items: { display: [{ key: 'd' }] } });
+    assert.deepEqual(long.children('display', 'd'), ['01:30:00']);
+    const sw = timer.create({ name: 'timer', options: { mode: 'stopwatch' }, ids: {}, items: { display: [{ key: 'd' }] } });
+    sw.api.start(); t += 3500; sw.send({ type: 'tick' });
+    assert.deepEqual(sw.children('display', 'd'), ['00:03']);
+    assert.equal(sw.props('root').attrs['data-tone'], null);
+  } finally { clockSource.now = real; }
+});
+
+test('Timer: 같은 초 안의 째깍은 상태를 바꾸지 않고(구독자를 깨우지 않는다) 타이머만 다시 건다. 옵션($options)이 바뀌면 길이를 따른다', () => {
+  let t = 2_000_000;
+  const real = clockSource.now;
+  clockSource.now = () => t;
+  try {
+    const m = timer.create({ name: 'timer', options: { mode: 'countdown', duration: 10 }, ids: {}, items: { display: [{ key: 'd' }] } });
+    m.api.start(); m.takeEffects();
+    const s0 = m.getState();
+    // 같은 초(10 → 남은 9.x 초는 올림 10) 안의 째깍 셋: 상태가 그대로다
+    for (const step of [250, 250, 250]) { t += step; m.send({ type: 'tick' }); }
+    assert.equal(m.getState(), s0, '같은 초 안에서는 같은 상태(React 가 다시 그리지 않는다)');
+    assert.deepEqual(types(m.takeEffects()), ['timer', 'timer', 'timer'], '타이머 효과는 계속 낸다');
+    t += 300; m.send({ type: 'tick' });
+    assert.notEqual(m.getState(), s0, '초가 바뀌면 상태가 바뀐다');
+    assert.deepEqual(m.children('display', 'd'), ['00:09']);
+    // 길이를 바꾼다(React 의 duration prop, 바닐라의 data-duration): 지난 1초는 그대로, 남은 시간을 다시 센다
+    m.send({ type: '$options', options: { mode: 'countdown', duration: 20 } });
+    assert.deepEqual(m.children('display', 'd'), ['00:19']);
+    // 길이보다 이미 많이 지났으면 끝난다
+    m.takeEffects();
+    m.send({ type: '$options', options: { mode: 'countdown', duration: 1 } });
+    assert.equal(m.props('root').attrs['data-status'], 'ended');
+    // React 의 첫 그림: 길이를 모른 채 붙고(자동 시작 못 함), 문서에서 읽은 길이가 오면 그때 자동 시작한다
+    const r = timer.create({ name: 'timer', options: { mode: 'countdown', duration: 0, autostart: true }, ids: {}, items: { display: [{ key: 'd' }] } });
+    r.connect();
+    assert.equal(r.props('root').attrs['data-status'], 'idle');
+    r.send({ type: '$options', options: { mode: 'countdown', duration: 5, autostart: true } });
+    assert.deepEqual([r.props('root').attrs['data-status'], r.children('display', 'd')[0]], ['running', '00:05']);
+    // 자동 시작은 한 번이다: 재설정 뒤 옵션이 다시 와도 저절로 시작하지 않는다
+    r.api.reset();
+    r.send({ type: '$options', options: { mode: 'countdown', duration: 6, autostart: true } });
+    assert.equal(r.props('root').attrs['data-status'], 'idle');
+  } finally { clockSource.now = real; }
+});
+
+/* ── data 묶음(7단계): CodeBlock — 동작만(그리기는 디자인 층) ── */
+import { codeBlock } from '../../src/headless/core/index.js';
+
+test('CodeBlock: 복사는 코드 칸 글자를 1초 안에 쓰고, 되면 data-copied·「복사했습니다」, 안 되면 글자를 고르고 알린다. 1.5초 뒤 되돌림', () => {
+  const m = codeBlock.create({ name: 'code-block', options: {}, ids: {}, items: {} });
+  assert.deepEqual(m.children('copy-label'), ['복사']);
+  assert.deepEqual(m.children('status'), []);
+  fire(m, 'copy', 'click', ev(), info());
+  const [clip] = m.takeEffects();
+  assert.deepEqual([clip.type, clip.from, clip.timeout], ['clipboard', { $part: 'code' }, 1000]);
+  m.send(clip.then);
+  assert.equal(m.props('copy').attrs['data-copied'], true);
+  assert.deepEqual(m.children('copy-label'), ['복사했습니다']);
+  assert.deepEqual(m.children('status'), ['코드를 복사했습니다.']);
+  const t = m.takeEffects().find(f => f.type === 'timer');
+  assert.equal(t.ms, 1500);
+  m.send(t.then);
+  assert.equal(m.props('copy').attrs['data-copied'], false);
+  assert.deepEqual(m.children('status'), []);
+  fire(m, 'copy', 'click', ev(), info());
+  m.send(m.takeEffects()[0].otherwise);
+  const fx = m.takeEffects();
+  assert.deepEqual(fx.find(f => f.type === 'select-text').target, { $part: 'code' });
+  assert.equal(m.props('copy').attrs['data-copied'], false, '못 했으면 표시하지 않는다');
+  assert.deepEqual(m.children('copy-label'), ['선택했습니다']);
+  assert.match(m.children('status')[0], /직접 복사/);
+});
+
+test('CodeBlock: 펼칠 만큼 길 때만 접힌 채 시작하고, 단추가 aria-expanded·글자를 바꾼다', () => {
+  const short = codeBlock.create({ name: 'code-block', options: {}, ids: {}, items: {} });
+  assert.equal(short.props('root').attrs['data-collapsed'], false);
+  const m = codeBlock.create({ name: 'code-block', options: { collapsible: true }, ids: {}, items: {} });
+  assert.equal(m.props('root').attrs['data-collapsed'], true);
+  assert.equal(m.props('expand').attrs['aria-expanded'], 'false');
+  assert.deepEqual(m.children('expand-label'), ['펼치기']);
+  fire(m, 'expand', 'click', ev(), info());
+  assert.equal(m.props('root').attrs['data-collapsed'], false);
+  assert.equal(m.props('expand').attrs['aria-expanded'], 'true');
+  assert.deepEqual(m.children('expand-label'), ['접기']);
+  // 그리기가 뒤늦게 길다고 재면($options) 접힘이 켜진다
+  short.send({ type: '$options', options: { collapsible: true } });
+  assert.equal(short.props('root').attrs['data-collapsed'], true);
+});
+
+/* ── data 묶음(7단계): Composer ── */
+import { composer } from '../../src/headless/core/composer.js';
+
+test('Composer: Enter 는 보내고 Shift+Enter·한글 조합 중(isComposing·keyCode 229)은 보내지 않는다. 막히지 않으면 칸을 비운다', () => {
+  const m = composer.create({ name: 'composer', options: { value: '' }, ids: {}, items: {} });
+  assert.equal(m.props('send').attrs.disabled, true, '빈 칸이면 보내기 단추가 꺼진다');
+  fire(m, 'input', 'input', ev(), { ...info(), value: '  안녕  ' });
+  assert.equal(m.props('send').attrs.disabled, false);
+  m.takeEffects();
+  for (const k of [{ key: 'Enter', shiftKey: true }, { key: 'Enter', isComposing: true }, { key: 'Enter', keyCode: 229 }]) {
+    fire(m, 'input', 'keydown', ev(k), info());
+    assert.deepEqual(m.takeEffects(), [], JSON.stringify(k));
+  }
+  fire(m, 'input', 'keydown', ev({ key: 'Enter' }), info());
+  const [e] = m.takeEffects();
+  assert.deepEqual([e.type, e.name, e.detail, e.cancelable], ['emit', 'cherrie-composer:send', { text: '안녕' }, true]);
+  assert.equal(m.props('input').attrs.value, '  안녕  ', '막힐 수 있으니 답을 받기 전에는 지우지 않는다');
+  m.send(e.then);
+  assert.equal(m.props('input').attrs.value, '');
+});
+
+test('Composer: 흘러나오는 중이면 data-status=streaming·보내기 꺼짐·보내지 않음. aria-disabled 도 막는다. 멈추기는 stop 을 낸다', () => {
+  const m = composer.create({ name: 'composer', options: { value: '글' }, ids: {}, items: {} });
+  m.api.setStreaming(true);
+  assert.equal(m.props('root').attrs['data-status'], 'streaming');
+  assert.equal(m.props('send').attrs.disabled, true);
+  m.takeEffects();
+  fire(m, 'root', 'submit', ev(), info());
+  assert.deepEqual(m.takeEffects(), []);
+  fire(m, 'stop', 'click', ev(), info());
+  assert.equal(m.takeEffects()[0].name, 'cherrie-composer:stop');
+  m.api.setStreaming(false);
+  m.send({ type: '$options', options: { value: '글', disabled: 'true' } });
+  fire(m, 'root', 'submit', ev(), info());
+  assert.deepEqual(m.takeEffects(), []);
+});
+
+/* ── data 묶음(7단계): Chat·ChatPanel ── */
+test('Composer: 흘러나오기가 시작되면 보내기 단추가 꺼지고, 글을 치면 다시 켜진다. 보내기 자체는 흘러나오는 동안 막힌다', () => {
+  const m = composer.create({ name: 'composer', options: {}, ids: {}, items: {} });
+  m.send({ type: 'input', value: '다음 질문' });
+  m.api.setStreaming(true);
+  assert.equal(m.props('send').attrs.disabled, true, '시작하면 끈다');
+  m.send({ type: 'input', value: '다음 질문!' });
+  assert.equal(m.props('send').attrs.disabled, false, '치면 다시 켠다(옛 동작)');
+  m.takeEffects();
+  m.send({ type: 'submit' });
+  assert.deepEqual(m.takeEffects().filter(f => f.type === 'emit'), [], '흘러나오는 동안은 보내지 않는다');
+  m.send({ type: '$options', options: { streaming: false } });
+  m.send({ type: '$options', options: { streaming: true } });
+  assert.equal(m.props('send').attrs.disabled, true, 'React prop 으로 다시 시작해도 끈다');
+  m.api.setStreaming(false);
+  assert.equal(m.props('send').attrs.disabled, false);
+});
+
+import { chat, chatPanel } from '../../src/headless/core/index.js';
+
+test('Chat: 바닥을 보고 있으면 새 메시지를 따라가고, 위를 보고 있으면 「새 메시지」 단추만. 단추는 끝으로 부드럽게', () => {
+  const m = chat.create({ name: 'chat', options: {}, ids: {}, items: {} });
+  m.send({ type: 'connect' });
+  assert.deepEqual(types(m.takeEffects()), ['observe-overflow', 'scroll-end']);
+  const at = (top, reason) => ({ type: 'metrics', reason, scrollTop: top, scrollHeight: 1000, clientHeight: 400 });
+  assert.equal(m.props('jump').attrs.hidden, true);
+  m.send(at(600, 'content'));
+  assert.deepEqual(types(m.takeEffects()), ['scroll-end'], '바닥이면 따라간다');
+  m.send(at(100, 'scroll'));
+  m.send(at(100, 'content'));
+  assert.deepEqual(m.takeEffects(), [], '위를 보고 있으면 넘기지 않는다');
+  assert.equal(m.props('jump').attrs.hidden, false);
+  fire(m, 'jump', 'click', ev(), info());
+  assert.equal(m.takeEffects()[0].smooth, true);
+  assert.equal(m.props('jump').attrs.hidden, true);
+  m.send(at(560, 'scroll'));
+  m.send(at(560, 'content'));
+  assert.deepEqual(types(m.takeEffects()), ['scroll-end'], '바닥에서 48px 안이면 바닥이다');
+});
+
+test('Chat: 메시지 단추는 품은 메시지를 넘기고, 복사는 글 칸을 복사한 뒤 1.5초 동안 data-copied·check·알림. 이름은 바꾸지 않는다', () => {
+  const m = chat.create({ name: 'chat', options: {}, ids: {}, items: { cite: [{ key: 'c', cite: 'req:1' }], copy: [{ key: 'k', label: '답 복사' }] } });
+  fire(m, 'cite', 'click', ev(), info(), 'c');
+  const [cite] = m.takeEffects();
+  assert.deepEqual([cite.name, cite.detail.cite, cite.detail.message], ['cherrie-chat:cite', 'req:1', { $part: 'cite', key: 'c', closest: 'message' }]);
+  fire(m, 'copy', 'click', ev(), info(), 'k');
+  const [clip, emit] = m.takeEffects();
+  assert.deepEqual(clip.from, { $part: 'copy', key: 'k', closest: 'message', inner: 'text' });
+  assert.equal(emit.detail.text.text, true);
+  m.send(clip.then);
+  assert.equal(m.props('copy', 'k').attrs['aria-label'], '답 복사', '이름은 작성자 것 그대로');
+  assert.equal(m.props('copy', 'k').attrs['data-copied'], true);
+  assert.equal(m.children('copy', 'k')[0].attrs['data-icon'], 'check');
+  assert.deepEqual(m.children('live'), ['복사했습니다.']);
+  m.send(m.takeEffects().find(f => f.type === 'timer').then);
+  assert.equal(m.props('copy', 'k').attrs['data-copied'], false);
+  assert.deepEqual(m.children('live'), []);
+});
+
+test('Chat: 알림 칸(live)은 복사 단추가 있을 때만 만들고, 첫 복사 전에 미리 둔다', () => {
+  const bare = chat.create({ name: 'chat', options: {}, ids: {}, items: {} });
+  assert.equal(bare.props('live'), null, '복사 단추가 없으면 알릴 것이 없어 만들지 않는다(옛 스크립트도 복사 전에는 없었다)');
+  const withCopy = chat.create({ name: 'chat', options: {}, ids: {}, items: { copy: [{ key: 'k', label: '답 복사' }] } });
+  assert.equal(withCopy.props('live').attrs.role, 'status', '복사 단추가 있으면 복사 전에도 둔다');
+  bare.send({ type: '$items', part: 'copy', items: [{ key: 'n', label: '새 답 복사' }] });
+  assert.equal(bare.props('live').attrs.role, 'status', '복사 단추가 생기면 그때 만든다');
+});
+
+test('ChatPanel: 열면 쓰는 칸 초점·목록 끝·open, 닫으면 나가는 움직임 뒤 숨고 여는 단추로 초점·close. Esc 는 창에서 받는다', () => {
+  const m = chatPanel.create({ name: 'chat-panel', options: { hidden: true }, ids: {}, items: { suggest: [{ key: 's', value: '', label: '이번 주 할 일은?' }] } });
+  assert.equal(m.props('root').attrs.hidden, true);
+  fire(m, 'launcher', 'click', ev(), info(), 'l');
+  const opened = m.takeEffects();
+  assert.deepEqual(types(opened), ['remember-focus', 'focus-initial', 'scroll-end', 'emit']);
+  assert.equal(opened[0].id, 'opener');
+  assert.equal(m.props('launcher', 'l').attrs['aria-expanded'], 'true');
+  const esc = fire(m, 'root', 'keydown', ev({ key: 'Escape' }), info());
+  assert.equal(esc.prevented, true);
+  const fx = m.takeEffects();
+  assert.deepEqual(types(fx), ['exit', 'restore-focus', 'emit']);
+  assert.deepEqual([fx[1].id, fx[1].prefer], ['opener', { $part: 'launcher' }], '여는 단추가 먼저, 없으면 열 때 기억한 요소');
+  assert.equal(m.props('root').attrs['data-closing'], true);
+  m.send(fx[0].then);
+  assert.equal(m.props('root').attrs.hidden, true);
+  fire(m, 'suggest', 'click', ev(), info(), 's');
+  const [fill, focus, submit] = m.takeEffects();
+  assert.deepEqual([fill.type, fill.value, focus.type, focus.target.$part, submit.type], ['fill', '이번 주 할 일은?', 'focus', 'input', 'request-submit']);
+});
+
+test('ChatPanel: 열림의 원천은 창의 hidden 이다. 앱이 숨기면($options) 효과 없이 닫힘으로, 그 뒤 여는 단추는 연다', () => {
+  const m = chatPanel.create({ name: 'chat-panel', options: { hidden: false }, ids: {}, items: {} });
+  assert.equal(m.props('launcher', 'l').attrs['aria-expanded'], 'true');
+  m.send({ type: '$options', options: { hidden: true } });
+  assert.deepEqual(m.takeEffects(), [], '앱이 숨긴 것은 알림·초점 없이 맞춘다');
+  assert.equal(m.props('root').attrs.hidden, true, '다시 그려도 숨김을 되돌리지 않는다');
+  assert.equal(m.props('launcher', 'l').attrs['aria-expanded'], 'false');
+  fire(m, 'launcher', 'click', ev(), info(), 'l');
+  assert.deepEqual(types(m.takeEffects()), ['remember-focus', 'focus-initial', 'scroll-end', 'emit'], '닫기가 아니라 열기');
+  // 닫는 중(hidden 이 아직 없다)의 읽기는 사실이 아니다
+  fire(m, 'root', 'keydown', ev({ key: 'Escape' }), info());
+  m.takeEffects();
+  m.send({ type: '$options', options: { hidden: false } });
+  assert.equal(m.props('root').attrs['data-closing'], true, '닫는 중에 다시 열리지 않는다');
+  // 앱이 보였다: 열림으로 맞춘다
+  const m2 = chatPanel.create({ name: 'chat-panel', options: { hidden: true }, ids: {}, items: {} });
+  m2.send({ type: '$options', options: { hidden: false } });
+  assert.deepEqual([m2.takeEffects().length, m2.props('root').attrs.hidden, m2.props('launcher', 'l').attrs['aria-expanded']], [0, false, 'true']);
+});
+
+/* ── data 묶음(7단계): Chart ── */
+import { chart } from '../../src/headless/core/index.js';
+
+test('Chart: 범례는 계열을 켜고 끄고(aria-pressed·data-pressed), 마지막 하나는 막고, Shift 는 그것만 남기거나 모두 켠다', () => {
+  const legend = [{ key: 'a', series: 'sub' }, { key: 'b', series: 'ads' }, { key: 'c', series: 'fee' }];
+  const m = chart.create({ name: 'chart', options: { count: '12', drawn: 'x1' }, ids: {}, items: { 'legend-item': legend } });
+  const st = k => { const a = m.props('legend-item', k).attrs; return `${a['aria-pressed']}${a['data-pressed'] ? '+' : '-'}${a['aria-disabled'] ? '!' : ''}`; };
+  assert.deepEqual(['a', 'b', 'c'].map(st), ['true+', 'true+', 'true+']);
+  fire(m, 'legend-item', 'click', ev(), info(), 'b');
+  assert.deepEqual(m.takeEffects().map(f => [f.name, f.detail.hidden]), [['cherrie-chart:series', ['ads']]]);
+  fire(m, 'legend-item', 'click', ev(), info(), 'c');
+  m.takeEffects();
+  assert.deepEqual(['a', 'b', 'c'].map(st), ['true+!', 'false-', 'false-'], '남은 하나는 막힌다');
+  fire(m, 'legend-item', 'click', ev(), info(), 'a');
+  assert.deepEqual(m.takeEffects(), [], '마지막 하나는 끄지 않는다');
+  fire(m, 'legend-item', 'click', ev({ shiftKey: true }), info(), 'c');
+  assert.deepEqual(m.takeEffects()[0].detail.hidden, ['sub', 'ads'], 'Shift: 그것만 남긴다');
+  fire(m, 'legend-item', 'click', ev({ shiftKey: true }), info(), 'c');
+  assert.deepEqual(m.takeEffects()[0].detail.hidden, [], '그것만 남은 계열을 Shift 로 누르면 모두 켠다');
+  fire(m, 'legend-item', 'click', ev(), info(), 'b');
+  m.send({ type: '$options', options: { count: '12', drawn: 'x2' } });
+  assert.equal(st('b'), 'true+', '다시 그리면 처음 상태');
+});
+
+test('Chart: 그림 칸 키로 값을 훑고(처음이면 끝·처음부터), Esc·초점 떠남은 풀고, 가리킨 점에서 이어 간다. 점이 없으면 키를 받지 않는다', () => {
+  const m = chart.create({ name: 'chart', options: { count: '5', drawn: 'x' }, ids: {}, items: {} });
+  const key = k => { const e = fire(m, 'plot', 'keydown', ev({ key: k }), info()); const fx = m.takeEffects(); return [e.prevented, fx.map(f => `${f.detail.index}${f.detail.key ? 'k' : ''}`).join()]; };
+  assert.deepEqual(key('ArrowLeft'), [true, '4k'], '처음 ← 는 끝');
+  assert.deepEqual(key('Home'), [true, '0k']);
+  assert.deepEqual(key('ArrowUp'), [true, '0k'], '처음보다 앞으로는 가지 않고 다시 알린다');
+  assert.deepEqual(key('Escape'), [true, '-1k']);
+  assert.deepEqual(key('Escape'), [false, ''], '풀린 뒤 Esc 는 넘긴다');
+  assert.deepEqual(key('Tab'), [false, '']);
+  m.api.point(2);
+  assert.equal(m.takeEffects()[0].detail.index, 2);
+  m.api.point(2);
+  assert.deepEqual(m.takeEffects(), [], '같은 점을 다시 가리키면 알리지 않는다');
+  assert.deepEqual(key('ArrowRight'), [true, '3k'], '가리킨 점에서 이어 간다');
+  fire(m, 'plot', 'focusout', ev(), info());
+  assert.equal(m.takeEffects()[0].detail.index, -1);
+  m.send({ type: '$options', options: { count: '0', drawn: 'x' } });
+  assert.deepEqual(key('ArrowRight'), [false, ''], '훑기를 끈 차트(점 0개)는 키를 받지 않는다');
+});
+
+/* ── data 묶음(7단계): Mermaid ── */
+import { mermaid } from '../../src/headless/core/index.js';
+
+test('Mermaid: 탭과 탭 목록 키로 보기를 바꾸고(키면 그 탭에 초점), 확대는 25%~300% 에서 막히고, 맞추기는 그리기에 맡기고 그 배율을 읽는다', () => {
+  const m = mermaid.create({ name: 'mermaid', options: { view: 'diagram', zoom: '1' }, ids: {}, items: { tab: [{ key: 'd', view: 'diagram' }, { key: 's', view: 'source' }] } });
+  assert.deepEqual([m.props('tab', 'd').attrs['aria-selected'], m.props('tab', 's').attrs.tabIndex], ['true', -1]);
+  fire(m, 'tab', 'click', ev(), info(), 's');
+  assert.deepEqual(m.takeEffects().map(f => [f.name, f.detail.view]), [['cherrie-mermaid:view', 'source']]);
+  assert.equal(m.props('root').attrs['data-view'], 'source');
+  const k = fire(m, 'tablist', 'keydown', ev({ key: 'Home' }), info());
+  assert.equal(k.prevented, true);
+  assert.deepEqual(types(m.takeEffects()), ['focus', 'emit'], '키로 옮기면 그 탭에 초점');
+  for (let i = 0; i < 10; i++) fire(m, 'viewport', 'keydown', ev({ key: '=' }), info());
+  assert.deepEqual([m.children('zoom-label')[0], m.props('zoom-in').attrs.disabled, m.props('root').attrs['data-zoom']], ['300%', true, '3']);
+  m.takeEffects();
+  fire(m, 'viewport', 'keydown', ev({ key: '0' }), info());
+  assert.deepEqual(m.takeEffects().map(f => f.name), ['cherrie-mermaid:fit']);
+  m.send({ type: '$options', options: { view: 'diagram', zoom: '0.73' } });
+  assert.deepEqual([m.children('zoom-label')[0], m.props('zoom-in').attrs.disabled], ['73%', false], '그리기가 맞춘 배율을 읽는다');
+  for (let i = 0; i < 5; i++) fire(m, 'zoom-out', 'click', ev(), info());
+  assert.deepEqual([m.children('zoom-label')[0], m.props('zoom-out').attrs.disabled], ['25%', true]);
+});
+
+test('Mermaid: 원문 칸 글자를 복사하면 1.5초 동안 check·알림, 못 하면 원문 탭으로 바꾸고 골라 두되 check 는 띄우지 않는다', () => {
+  const m = mermaid.create({ name: 'mermaid', options: {}, ids: {}, items: { tab: [{ key: 'd', view: 'diagram' }, { key: 's', view: 'source' }] } });
+  fire(m, 'copy', 'click', ev(), info());
+  const [clip] = m.takeEffects();
+  assert.deepEqual([clip.type, clip.from, clip.timeout], ['clipboard', { $part: 'source' }, 1000]);
+  m.send(clip.otherwise);
+  const fx = m.takeEffects();
+  assert.deepEqual(types(fx), ['emit', 'select-text', 'timer']);
+  assert.deepEqual([m.props('root').attrs['data-view'], m.children('copy')[0].attrs['data-icon'], m.children('status')[0]], ['source', 'copy', '복사하지 못했습니다. 선택된 원문을 직접 복사해 주세요.']);
+  m.send(fx[2].then);
+  assert.deepEqual(m.children('status'), []);
+  m.send(clip.then);
+  assert.deepEqual([m.children('copy')[0].attrs['data-icon'], m.children('status')[0]], ['check', '원문을 복사했습니다.']);
+});
+
+import { overflow, codeBlock as codeBlockSpec } from '../../src/headless/core/index.js';
+import { overflowFlags } from '../../src/headless/core/overflow.js';
+test('Overflow: 8px 넘게 넘칠 때만 앞·뒤·아래 표시, 오른쪽에서 왼쪽 문서의 음수 scrollLeft 도 읽는다', () => {
+  const M = (o) => ({ scrollTop: 0, scrollLeft: 0, scrollWidth: 200, scrollHeight: 100, clientWidth: 200, clientHeight: 100, ...o });
+  assert.deepEqual(overflowFlags(M({ scrollWidth: 208 })), { start: false, end: false, bottom: false }, '8px 은 넘침이 아니다');
+  assert.deepEqual(overflowFlags(M({ scrollWidth: 400 })), { start: false, end: true, bottom: false });
+  assert.deepEqual(overflowFlags(M({ scrollWidth: 400, scrollLeft: 100 })), { start: true, end: true, bottom: false });
+  assert.deepEqual(overflowFlags(M({ scrollWidth: 400, scrollLeft: 200 })), { start: true, end: false, bottom: false });
+  assert.deepEqual(overflowFlags(M({ scrollWidth: 400, scrollLeft: -200 })), { start: true, end: false, bottom: false }, 'RTL');
+  assert.deepEqual(overflowFlags(M({ scrollHeight: 300 })), { start: false, end: false, bottom: true });
+  assert.deepEqual(overflowFlags(M({ scrollHeight: 300, scrollTop: 200 })).bottom, false);
+  const m = overflow.create({ name: 'overflow', options: {}, ids: {}, items: {} });
+  const off = m.connect();
+  const [watch] = m.takeEffects();
+  assert.deepEqual([watch.type, watch.then, watch.content, watch.children], ['observe-overflow', 'metrics', true, true]);
+  assert.deepEqual(Object.keys(m.props('root').attrs).filter(k => m.props('root').attrs[k] !== undefined && m.props('root').attrs[k] !== false), [], '처음엔 표시가 없다');
+  m.send({ type: 'metrics', ...M({ scrollWidth: 400, scrollLeft: 100 }) });
+  const a = m.props('root').attrs;
+  assert.deepEqual([a['data-overflow-start'], a['data-overflow-end'], a['data-overflow-bottom']].map(v => v !== undefined && v !== false), [true, true, false]);
+  off();
+});
+
+test('CodeBlock: 코드 칸이 넘치면 넘침 표시를 단다(옛 00-core 넘침 감시를 옮김)', () => {
+  const m = codeBlockSpec.create({ name: 'code-block', options: {}, ids: {}, items: {} });
+  m.connect();
+  const fx = m.takeEffects();
+  assert.deepEqual(fx.map(f => [f.type, f.target && f.target.$part]), [['observe-overflow', 'code']]);
+  m.send({ type: 'code-metrics', scrollTop: 0, scrollLeft: 0, scrollWidth: 900, scrollHeight: 100, clientWidth: 300, clientHeight: 100 });
+  const a = m.props('code').attrs;
+  assert.deepEqual([a['data-overflow-start'], a['data-overflow-end']].map(v => v !== undefined && v !== false), [false, true]);
+});
+
 /* ── 7단계 묶음 D(탐색·쪽 틀) ── */
 const tabsInit = (over = {}) => ({
   name: 'tabs', options: { variant: 'line' }, ids: {},

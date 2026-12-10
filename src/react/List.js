@@ -23,31 +23,31 @@ ListItem.displayName = "List.Item";
 
 /** 디자인만의 부위(span) */
 const ListLeading = React.forwardRef(function ListLeading({ as, className, children, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-list__leading", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-list__leading", className) }, children);
 });
 ListLeading.displayName = "List.Leading";
 
 /** 디자인만의 부위(span) */
 const ListBody = React.forwardRef(function ListBody({ as, className, children, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-list__body", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-list__body", className) }, children);
 });
 ListBody.displayName = "List.Body";
 
 /** 디자인만의 부위(span) */
 const ListTitle = React.forwardRef(function ListTitle({ as, className, children, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-list__title", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-list__title", className) }, children);
 });
 ListTitle.displayName = "List.Title";
 
 /** 디자인만의 부위(span) */
 const ListDescription = React.forwardRef(function ListDescription({ as, className, children, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-list__description", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-list__description", className) }, children);
 });
 ListDescription.displayName = "List.Description";
 
 /** 디자인만의 부위(span) */
 const ListMeta = React.forwardRef(function ListMeta({ as, className, children, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-list__meta", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-list__meta", className) }, children);
 });
 ListMeta.displayName = "List.Meta";
 

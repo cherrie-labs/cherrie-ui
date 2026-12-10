@@ -35,13 +35,13 @@ InlineConfirmContent.displayName = "InlineConfirm.Content";
 
 /** 디자인만의 부위(p) */
 const InlineConfirmText = React.forwardRef(function InlineConfirmText({ as, className, children, ...props }, ref) {
-  return h(as || "p", { ...props, ref, className: cx("cherrie-inline-confirm__text", className) }, children);
+  return h(as || "p", { ...((as || "p") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-inline-confirm__text", className) }, children);
 });
 InlineConfirmText.displayName = "InlineConfirm.Text";
 
 /** 디자인만의 부위(div) */
 const InlineConfirmActions = React.forwardRef(function InlineConfirmActions({ as, className, children, ...props }, ref) {
-  return h(React.Fragment, null, h(H.Slot, { part: "error", rank: 0, render: InlineConfirmError }), h(as || "div", { ...props, ref, className: cx("cherrie-inline-confirm__actions", className) }, children == null ? children : h(H.Scope, { ranks: {"error":0} }, children)));
+  return h(React.Fragment, null, h(H.Slot, { part: "error", rank: 0, render: InlineConfirmError }), h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-inline-confirm__actions", className) }, children == null ? children : h(H.Scope, { ranks: {"error":0} }, children)));
 });
 InlineConfirmActions.displayName = "InlineConfirm.Actions";
 

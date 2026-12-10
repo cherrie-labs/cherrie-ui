@@ -76,6 +76,24 @@ function topModal(doc) {
 const EXIT_FALLBACK_MS = 600;
 
 /**
+ * 요소의 글자를 줄 단위로 읽는다(클립보드 from). 글자를 모두 담은 외자식(pre > code)은 걸러 들어가고,
+ * 자식이 모두 블록이고 사이에 맨 글자가 없으면 자식 하나를 한 줄로 보고 textContent 를 "\n" 으로 잇는다(빈 줄도 남는다).
+ * 줄로 나뉘지 않았으면 textContent 그대로다. innerText 는 빈 블록 줄을 버려 쓰지 않는다.
+ * @param {Element} el
+ * @returns {string}
+ */
+export function lineText(el) {
+  let box = el;
+  while (box.children.length === 1 && box.textContent === box.children[0].textContent) box = box.children[0];
+  const kids = Array.from(box.children);
+  const win = box.ownerDocument.defaultView;
+  const block = (/** @type {Element} */ k) => { const d = win ? win.getComputedStyle(k).display : "inline"; return !d.startsWith("inline") && d !== "contents"; };
+  const bareText = Array.from(box.childNodes).some(n => n.nodeType === 3 && /\S/.test(n.textContent || ""));
+  if (kids.length > 1 && !bareText && kids.every(block)) return kids.map(k => k.textContent || "").join("\n");
+  return el.textContent || "";
+}
+
+/**
  * @param {{
  *   resolve: (ref: Ref) => Element | Element[] | null,
  *   send: (event: MachineEvent) => void,
@@ -96,16 +114,22 @@ export function createEffectRunner(io) {
   const keyListeners = new Map();
   /** remember-focus 의 id → 그때 초점이 있던 요소 */
   const remembered = new Map();
-  /** observe-resize 의 지켜보기(id → 끊기) */
+  /** 지켜보기(id → 끊기): observe·observe-resize·observe-overflow·watch-overflow 가 한 표를 쓰고 unobserve 가 같은 id 로 끊는다 */
   const watchers = new Map();
   /** @type {Map<string, () => void>} listen 효과의 떼기 */
   const listeners = new Map();
   let dead = false;
 
+  /** 부위 이름표로 찾는 선택자. 연결 층과 디자인 그리기가 다는 data-cherrie-part 를 본다 */
+  const partSel = (/** @type {string} */ name) => `[data-cherrie-part="${String(name).replace(/["\\]/g, "\\$&")}"]`;
   /** @param {Ref | null | undefined} r @returns {any} */
   const one = r => {
     const v = r ? io.resolve(r) : null;
-    return Array.isArray(v) ? v[0] || null : v || null;
+    let el = Array.isArray(v) ? v[0] || null : v || null;
+    // closest: 그 요소를 품은 가장 가까운 부위(메시지 안 단추 → 메시지). inner: 그 안의 부위(없으면 그대로)
+    if (el && r.closest) el = el.closest(partSel(r.closest));
+    if (el && r.inner) el = el.querySelector(partSel(r.inner)) || el;
+    return el;
   };
   /** @param {Ref | null | undefined} r @returns {any[]} */
   const all = r => {
@@ -212,15 +236,15 @@ export function createEffectRunner(io) {
   }
 
   /**
-   * 클립보드에 쓰기. 권한 거절·1초 안에 답이 없으면 실패다
-   * @param {Window | null} win @param {string} text
+   * 클립보드에 쓰기. 권한 거절·ms(기본 1초) 안에 답이 없으면 실패다
+   * @param {Window | null} win @param {string} text @param {number} [ms]
    */
-  function writeClipboard(win, text) {
+  function writeClipboard(win, text, ms = 1000) {
     const nav = win && win.navigator;
     if (!(nav && nav.clipboard && nav.clipboard.writeText)) return Promise.reject(new Error("no clipboard"));
     return Promise.race([
       nav.clipboard.writeText(text),
-      new Promise((_, no) => { setTimeout(() => { no(new Error("timeout")); }, 1000); })
+      new Promise((_, no) => { setTimeout(() => { no(new Error("timeout")); }, ms); })
     ]);
   }
 
@@ -522,6 +546,8 @@ export function createEffectRunner(io) {
         Object.entries(fx.detail || {}).forEach(([k, v]) => {
           // 최상위 Ref 와 Ref 의 배열(파일 올리기의 rows, 폼 검사의 fields)은 요소로 바꾼다. 배열은 계약 변경(0.2 7단계 input)
           const isRef = (/** @type {any} */ x) => x && typeof x === "object" && "$part" in x;
+          // Ref 의 text: 요소 대신 그 보이는 글자(innerText). 계약 변경(0.2 7단계 Chat)
+          if (isRef(v) && /** @type {any} */ (v).text) { const t = one(/** @type {Ref} */ (v)); detail[k] = t ? t.innerText ?? t.textContent : ""; return; }
           detail[k] = isRef(v) ? one(/** @type {Ref} */ (v)) : Array.isArray(v) && v.length && v.every(isRef) ? v.map(one) : v;
         });
         const init = { bubbles: true, cancelable: !!fx.cancelable };
@@ -533,6 +559,63 @@ export function createEffectRunner(io) {
       case "timer": {
         clearTimeout(timers.get(fx.id));
         timers.set(fx.id, setTimeout(() => { timers.delete(fx.id); send(fx.then); }, fx.ms));
+        return;
+      }
+      case "request-submit": {
+        const el = one(fx.target);
+        if (el && typeof el.requestSubmit === "function") el.requestSubmit();
+        return;
+      }
+      case "autosize": {
+        // 글 칸 높이를 글에 맞춘다(한 번 auto 로 줄였다가 scrollHeight 로)
+        const el = one(fx.target);
+        if (!el) return;
+        el.style.height = "auto";
+        el.style.height = `${el.scrollHeight}px`;
+        return;
+      }
+      case "scroll-end": {
+        // 끝(맨 아래)으로 넘긴다. smooth 면 부드럽게, 움직임 줄이기면 바로
+        const el = one(fx.target);
+        if (!el) return;
+        el.scrollTo({ top: el.scrollHeight, behavior: fx.smooth && !reducedMotion(el) ? "smooth" : "auto" });
+        return;
+      }
+      case "observe-overflow": {
+        // 크기·스크롤 치수를 사건(then)으로 보낸다: 처음 한 번, 넘길 때, 크기가 바뀔 때(children 이면 자식 크기도), content 면 안에 요소·글자가 더해질 때
+        const el = one(fx.target);
+        stopWatch(fx.id);
+        if (!el) return;
+        const win = viewOf(el);
+        const report = reason => send({
+          type: fx.then, reason,
+          scrollTop: el.scrollTop, scrollLeft: el.scrollLeft, scrollWidth: el.scrollWidth, scrollHeight: el.scrollHeight,
+          clientWidth: el.clientWidth, clientHeight: el.clientHeight
+        });
+        const onScroll = () => report("scroll");
+        el.addEventListener("scroll", onScroll, { passive: true });
+        const ro = win && win.ResizeObserver ? new win.ResizeObserver(() => report("resize")) : null;
+        if (ro) ro.observe(el);
+        // children 이면 자식의 크기도 본다(칸 크기는 그대로인데 안의 표·코드만 넓어질 때). 자식이 바뀌면 새 자식으로 다시 건다
+        /** @type {Set<Element>} */
+        const watched = new Set();
+        const watchKids = () => {
+          if (!ro || !fx.children) return;
+          const now = new Set(Array.from(el.children));
+          watched.forEach(c => { if (!now.has(c)) { ro.unobserve(c); watched.delete(c); } });
+          now.forEach(c => { if (!watched.has(c)) { ro.observe(c); watched.add(c); } });
+        };
+        watchKids();
+        const kidsMo = ro && fx.children && win && win.MutationObserver ? new win.MutationObserver(watchKids) : null;
+        if (kidsMo) kidsMo.observe(el, { childList: true });
+        const mo = fx.content && win && win.MutationObserver ? new win.MutationObserver(records => {
+          // 글이 든 글자 노드도 센다. React 는 같은 요소를 두고 안의 글자 노드만 바꿔 넣기도 한다(쓰는 중 → 답)
+          const grew = records.some(r => r.type === "characterData" || Array.from(r.addedNodes).some(n => n.nodeType === 1 || (n.nodeType === 3 && !!(n.textContent || "").trim())));
+          if (grew) report("content");
+        }) : null;
+        if (mo) mo.observe(el, { childList: true, subtree: true, characterData: true });
+        watchers.set(fx.id, () => { el.removeEventListener("scroll", onScroll); if (ro) ro.disconnect(); if (kidsMo) kidsMo.disconnect(); if (mo) mo.disconnect(); });
+        report("start");
         return;
       }
       case "cancel-timer":
@@ -556,8 +639,14 @@ export function createEffectRunner(io) {
         return;
       }
       case "clipboard": {
-        const el = one(fx.target);
-        writeClipboard(el ? viewOf(el) : null, fx.text).then(() => send(fx.then), () => send(fx.otherwise));
+        // 글자를 클립보드에 쓴다. 되면 then, 못 하면(클립보드 없음·거절·timeout ms(기본 1초) 안에 답이 없음) otherwise.
+        // from 이 있으면 그 요소의 글자를 줄 단위로 읽어 쓴다(lineText: 블록으로 나눈 줄마다 한 줄, 빈 줄도 남는다)
+        const src = "from" in fx ? one(fx.from) : null;
+        const at = src || ("target" in fx && fx.target ? one(fx.target) : null);
+        const win = at ? viewOf(at) : /** @type {any} */ (globalThis).window || null;
+        const done = (/** @type {MachineEvent | undefined} */ ev) => { if (ev) send(ev); };
+        if ("from" in fx && !src) { done(fx.otherwise); return; }
+        writeClipboard(win, src ? lineText(src) : /** @type {{ text: string }} */ (fx).text, fx.timeout).then(() => done(fx.then), () => done(fx.otherwise));
         return;
       }
       case "select-text": {

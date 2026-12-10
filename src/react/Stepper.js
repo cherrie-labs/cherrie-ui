@@ -23,25 +23,25 @@ StepperStep.displayName = "Stepper.Step";
 
 /** 디자인만의 부위(span) */
 const StepperMarker = React.forwardRef(function StepperMarker({ as, className, children, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-stepper__marker", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-stepper__marker", className) }, children);
 });
 StepperMarker.displayName = "Stepper.Marker";
 
 /** 디자인만의 부위(span) */
 const StepperNumber = React.forwardRef(function StepperNumber({ as, className, children, ...props }, ref) {
-  return h(as || "span", { "aria-hidden": "true", ...props, ref, className: cx("cherrie-stepper__num", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), "aria-hidden": "true", ...props, ref, className: cx("cherrie-stepper__num", className) }, children);
 });
 StepperNumber.displayName = "Stepper.Number";
 
 /** 디자인만의 부위(span) */
 const StepperBody = React.forwardRef(function StepperBody({ as, className, children, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-stepper__body", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-stepper__body", className) }, children);
 });
 StepperBody.displayName = "Stepper.Body";
 
 /** 디자인만의 부위(span) */
 const StepperTitle = React.forwardRef(function StepperTitle({ as, className, children, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-stepper__title", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-stepper__title", className) }, children);
 });
 StepperTitle.displayName = "Stepper.Title";
 
@@ -53,7 +53,7 @@ StepperStatus.displayName = "Stepper.Status";
 
 /** 디자인만의 부위(span) */
 const StepperDescription = React.forwardRef(function StepperDescription({ as, className, children, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-stepper__desc", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-stepper__desc", className) }, children);
 });
 StepperDescription.displayName = "Stepper.Description";
 

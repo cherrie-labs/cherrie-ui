@@ -29,7 +29,7 @@ CopyButtonLive.displayName = "CopyButton.Live";
 
 /** 디자인만의 부위(span). 이름과 단추를 한 덩어리로 묶는 상자 */
 const CopyButtonText = React.forwardRef(function CopyButtonText({ as, className, children, ...props }, ref) {
-  return h(as || "span", { ...props, ref, className: cx("cherrie-copy-text", className) }, children);
+  return h(as || "span", { ...((as || "span") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-copy-text", className) }, children);
 });
 CopyButtonText.displayName = "CopyButton.Text";
 

@@ -1,0 +1,22 @@
+{
+  "component": "Stat",
+  "headless": "stat",
+  "parts": {
+    "group": { "name": "Group", "design": true, "class": "cherrie-stat-group",
+      "variants": { "variant": { "joined": "cherrie-stat-group--joined" } },
+      "note": "지표 묶음. 숫자 꼴은 data-format(exact·compact)으로 정한다" },
+    "item": { "name": "Item", "design": true, "class": "cherrie-stat", "in": "group",
+      "variants": { "interactive": { "true": "cherrie-stat--interactive" } } },
+    "label": { "name": "Label", "design": true, "class": "cherrie-stat__label", "in": "item" },
+    "value": { "name": "Value", "design": true, "class": "cherrie-stat__value", "in": "item" },
+    "root": { "name": "Number", "tag": "span", "class": "cherrie-stat__number", "in": "value", "note": "큰 숫자. 헤드리스가 글자를 칸으로 나눠 다시 쓴다" },
+    "unit": { "name": "Unit", "design": true, "tag": "span", "class": "cherrie-stat__unit", "in": "value" },
+    "delta": { "name": "Delta", "design": true, "class": "cherrie-stat__delta", "in": "item",
+      "variants": { "tone": { "success": "cherrie-stat__delta--success", "danger": "cherrie-stat__delta--danger" } } },
+    "vs": { "name": "Vs", "design": true, "tag": "span", "class": "cherrie-stat__vs", "in": "delta" },
+    "spark": { "name": "Spark", "design": true, "class": "cherrie-stat__spark", "in": "item", "note": "스파크라인 자리. 안에 Chart(sparkline)를 둔다" },
+    "sr": { "vnode": true, "class": "cherrie-sr-only", "in": "root" },
+    "digit": { "vnode": true, "class": "cherrie-stat__digit", "in": "root", "states": ["data-pop"] }
+  },
+  "iconSlots": []
+}

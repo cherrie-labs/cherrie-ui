@@ -140,7 +140,7 @@ export function createMachine(def) {
     },
     send,
     props: (part, key) => def.props(state, part, key, send),
-    // key: 항목마다 만들어 넣는 부위(generate.each)의 항목 열쇠. 계약 변경(0.2 7단계 input)
+    // key: 항목 열쇠. 항목마다 만들어 넣는 부위(generate.each)와 모음 부위(many)의 항목마다 자식을 채울 때 준다. 계약 변경(0.2 7단계 input·data 묶음)
     children: (part, key) => (def.children ? def.children(state, part, send, key) : undefined),
     takeEffects() {
       const out = queue;

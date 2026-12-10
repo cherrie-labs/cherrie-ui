@@ -1707,6 +1707,15 @@
     "reason": "말풍선 클래스 변형 cherrie-tooltip--bottom·--start·--end 는 없어졌다. 놓인 쪽은 말풍선에 data-side=\"bottom\", data-align=\"start\"·\"end\" 로 단다(디자인 CSS 가 그 값을 읽는다). React 는 Tooltip 의 side·align prop 이다."
    }
   ],
+  "parts": {
+   "$comment": "헤드리스가 클래스 없이 찾는 부위 이름표(0.2 7단계 대화 묶음). 이 클래스를 단 시작 태그에 data-cherrie-part 가 없으면 단다. 이미 있으면 건드리지 않는다.",
+   "classes": {
+    "cherrie-chat__msg": "message",
+    "cherrie-chat__text": "text",
+    "cherrie-chat__retry": "retry",
+    "cherrie-composer__stop": "stop"
+   }
+  },
   "step": {
    "from": "data-current",
    "to": "data-step",

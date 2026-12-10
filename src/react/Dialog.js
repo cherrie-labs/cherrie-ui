@@ -47,7 +47,7 @@ DialogTitle.displayName = "Dialog.Title";
 
 /** 디자인만의 부위(div) */
 const DialogTools = React.forwardRef(function DialogTools({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-dialog__tools", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-dialog__tools", className) }, children);
 });
 DialogTools.displayName = "Dialog.Tools";
 

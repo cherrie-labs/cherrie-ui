@@ -1,5 +1,8 @@
 /* Mermaid — window.mermaid 가 있으면 그린다. 엄격 모드(securityLevel strict)·테마 변수는 현재 CSS 변수에서 읽는다.
-   화면에 들어올 때 그리고, data-theme 이 바뀌면 다시 그린다. */
+   화면에 들어올 때 그리고, data-theme 이 바뀌면 다시 그린다.
+   보기 탭·확대 단추·원문 복사의 동작은 mermaid-actions.js(헤드리스에서는 코어 mermaid)가 맡는다. 그리기는 조작부에 data-cherrie-part 를 달고,
+   동작이 내는 cherrie-mermaid:view { view }·zoom { zoom }·fit 을 받아 칸을 바꾸고 배율을 적용한다.
+   맞춘 배율과 지금 보기는 뿌리 data-zoom·data-view 에 적어 동작과 나눈다. */
 (() => {
   let uid = 0;
   let instances = [];
@@ -9,15 +12,6 @@
   const cvs = document.createElement("canvas");
   cvs.width = cvs.height = 1;
   const cx = cvs.getContext("2d", { willReadFrequently: true });
-
-  /* 복사: 권한 창이 열린 채 답이 없는 환경에서도 1초 뒤엔 글자 선택으로 넘어간다 */
-  function writeClip(text) {
-    if (!(navigator.clipboard && navigator.clipboard.writeText)) return Promise.reject(new Error("no clipboard"));
-    return Promise.race([
-      navigator.clipboard.writeText(text),
-      new Promise((_, no) => { setTimeout(() => { no(new Error("timeout")); }, 1000); })
-    ]);
-  }
 
   function enqueue(fn) {
     const run = queue.then(fn, fn);
@@ -141,13 +135,13 @@
     return e;
   }
 
-  function iconBtn(label, icon, onClick) {
+  function iconBtn(label, icon, part) {
     const anchor = mk("span", "cherrie-tooltip-anchor");
     anchor.setAttribute("data-cherrie", "tooltip");
     const b = mk("button", "cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon");
     b.type = "button"; b.setAttribute("aria-label", label);
+    b.setAttribute("data-cherrie-part", part);
     b.appendChild(Cherrie.icon(icon));
-    b.addEventListener("click", onClick);
     anchor.appendChild(b);
     anchor.appendChild(mk("span", "cherrie-tooltip", label));
     return { anchor, button: b };
@@ -162,7 +156,7 @@
     /* 캡션: 이 그림이 말하는 주장 한 문장. data-caption 이 먼저, 없으면 원문의 accDescr */
     const caption = (root.getAttribute("data-caption") || (accD && accD[1].replace(/\s+/g, " ").trim()) || "");
     const id = ++uid;
-    let z = 1, auto = true, nat = null, state = "idle", view = "diagram", dead = false, timer = 0;
+    let z = 1, auto = true, nat = null, state = "idle", view = "diagram", dead = false;
     const was = kept.get(root);
     kept.delete(root);
     if (was) { z = was.z; auto = was.auto; }
@@ -178,22 +172,26 @@
     head.appendChild(mk("span", "cherrie-mermaid__title", title));
     const tabs = mk("div", "cherrie-tabs cherrie-tabs--segmented");
     const list = mk("div", "cherrie-tabs__list"); list.setAttribute("role", "tablist"); list.setAttribute("aria-label", `${title} 보기 방식`);
+    list.setAttribute("data-cherrie-part", "tablist");
     const tabD = mk("button", "cherrie-tabs__tab", "다이어그램");
     const tabS = mk("button", "cherrie-tabs__tab", "원문");
     [tabD, tabS].forEach((t, i) => {
       t.type = "button"; t.setAttribute("role", "tab");
       t.id = `cherrie-mmd-tab-${id}-${i}`;
+      t.setAttribute("data-cherrie-part", "tab");
+      t.setAttribute("data-mermaid-view", i ? "source" : "diagram");
     });
     list.appendChild(tabD); list.appendChild(tabS); tabs.appendChild(list); head.appendChild(tabs);
 
     const tools = mk("div", "cherrie-mermaid__tools");
-    const zoomOut = iconBtn("축소", "magnifying-glass-minus", () => { zoomBy(-0.25); });
+    const zoomOut = iconBtn("축소", "magnifying-glass-minus", "zoom-out");
     const zoomLabel = mk("span", "cherrie-mermaid__zoom", "100%");
-    const zoomIn = iconBtn("확대", "magnifying-glass-plus", () => { zoomBy(0.25); });
-    const fitBtn = iconBtn("화면에 맞추기", "corners-in", () => { auto = true; fitAll = true; fit(); });
+    zoomLabel.setAttribute("data-cherrie-part", "zoom-label");
+    const zoomIn = iconBtn("확대", "magnifying-glass-plus", "zoom-in");
+    const fitBtn = iconBtn("화면에 맞추기", "corners-in", "fit");
     const zoomGroup = mk("div", "cherrie-mermaid__tools");
     [zoomOut.anchor, zoomLabel, zoomIn.anchor, fitBtn.anchor].forEach(n => { zoomGroup.appendChild(n); });
-    const copyBtn = iconBtn("원문 복사", "copy", copy);
+    const copyBtn = iconBtn("원문 복사", "copy", "copy");
     tools.appendChild(zoomGroup); tools.appendChild(mk("span", "cherrie-mermaid__sep")); tools.appendChild(copyBtn.anchor);
     head.appendChild(tools);
     root.appendChild(head);
@@ -202,6 +200,7 @@
     const body = mk("div", "cherrie-mermaid__body");
     const viewport = mk("div", "cherrie-mermaid__viewport");
     viewport.tabIndex = 0; viewport.setAttribute("role", "region"); viewport.setAttribute("aria-label", `${title} 그림`);
+    viewport.setAttribute("data-cherrie-part", "viewport");
     const sizer = mk("div", "cherrie-mermaid__sizer");
     const stage = mk("div", "cherrie-mermaid__stage");
     sizer.appendChild(stage); viewport.appendChild(sizer);
@@ -212,6 +211,7 @@
     const err = mk("div", "cherrie-mermaid__error"); err.hidden = true;
     const srcPre = mk("pre", "cherrie-mermaid__source", source); srcPre.hidden = true; srcPre.tabIndex = 0;
     srcPre.setAttribute("role", "region"); srcPre.setAttribute("aria-label", `${title} 원문`);
+    srcPre.setAttribute("data-cherrie-part", "source");
     viewport.hidden = true;
     [wait, viewport, err, srcPre].forEach(n => { body.appendChild(n); });
     root.appendChild(body);
@@ -220,16 +220,20 @@
       root.appendChild(mk("figcaption", "cherrie-mermaid__caption", caption));
     }
     const status = mk("span", "cherrie-mermaid__status"); status.setAttribute("role", "status");
+    status.setAttribute("data-cherrie-part", "status");
     root.appendChild(status);
 
-    function setView(v, focusTab) {
+    /* 처음 보기(다시 붙으면 이어받은 보기)는 그리기가 적는다. 탭 상태는 동작이 이 값을 보고 맞춘다 */
+    function setView(v) {
       view = v;
       const isD = v === "diagram";
+      root.setAttribute("data-view", v);
       tabD.setAttribute("aria-selected", String(isD)); tabD.tabIndex = isD ? 0 : -1;
       tabS.setAttribute("aria-selected", String(!isD)); tabS.tabIndex = isD ? -1 : 0;
       refreshPanels();
-      if (focusTab) (isD ? tabD : tabS).focus();
     }
+    const onView = e => { view = e.detail.view === "source" ? "source" : "diagram"; refreshPanels(); };
+    root.addEventListener("cherrie-mermaid:view", onView);
     /* state: idle(아직 안 그림) · loading · drawn · error. 바깥(캡처 도구·시험)이 그리기가 끝났는지 알 수 있게 data-status 로도 둔다 */
     function refreshPanels() {
       const isD = view === "diagram";
@@ -240,14 +244,7 @@
       srcPre.hidden = isD;
       zoomGroup.hidden = !(isD && state === "drawn");
     }
-    tabD.addEventListener("click", () => { setView("diagram"); });
-    tabS.addEventListener("click", () => { setView("source"); });
-    list.addEventListener("keydown", e => {
-      if (e.key === "ArrowRight" || e.key === "ArrowLeft" || e.key === "Home" || e.key === "End") {
-        e.preventDefault();
-        setView(e.key === "ArrowLeft" || e.key === "Home" ? "diagram" : "source", true);
-      }
-    });
+
 
     /* 확대·축소·맞추기 */
     if (root.hasAttribute("data-max")) root.style.setProperty("--_max", root.getAttribute("data-max"));
@@ -262,9 +259,7 @@
       sizer.style.height = `${Math.ceil(nat.h * z)}px`;
       // 실제로 가로로 넘칠 때만(계산값 대신 상자의 스크롤 폭으로 판정)
       root.toggleAttribute("data-overflow-x", viewport.scrollWidth - viewport.clientWidth > 24 && !(auto && z < 1)); // 반올림으로 생기는 몇 px 넘침은 무시
-      zoomLabel.textContent = `${Math.round(z * 100)}%`;
-      zoomOut.button.disabled = z <= 0.25;
-      zoomIn.button.disabled = z >= 3;
+      root.setAttribute("data-zoom", String(z));
     }
     /* 저절로 줄이는 한도. 두 렌더러(Mermaid·Armatura) 모두 같다. 이보다 더 줄여야 들어가면 줄이지 않고(100%) 가로 스크롤로 보인다.
        390 폭에서 Mermaid 그림을 61% 로 줄여 13px 상자 글자가 8px 남짓이 되던 것을 막는다(13px × 0.7 ≈ 9px).
@@ -278,37 +273,17 @@
       if (!force && z < READABLE) z = 1;
       apply();
     }
-    function zoomBy(d) { auto = false; fitAll = false; z = Math.min(3, Math.max(0.25, Math.round((z + d) * 100) / 100)); apply(); }
-    viewport.addEventListener("keydown", e => {
-      if (e.key === "+" || e.key === "=") zoomBy(0.25);
-      else if (e.key === "-") zoomBy(-0.25);
-      else if (e.key === "0") { auto = true; fitAll = true; fit(); }
-    });
+    const onZoom = e => { auto = false; fitAll = false; z = e.detail.zoom; apply(); };
+    const onFit = () => { auto = true; fitAll = true; fit(); };
+    root.addEventListener("cherrie-mermaid:zoom", onZoom);
+    root.addEventListener("cherrie-mermaid:fit", onFit);
     let ro = null;
     if (window.ResizeObserver) {
       ro = new ResizeObserver(() => { if (auto && state === "drawn" && view === "diagram") fit(); });
       ro.observe(viewport);
     }
 
-    /* 원문 복사 */
-    function copy() {
-      const ok = () => { flash("원문을 복사했습니다."); };
-      const ng = () => {
-        setView("source");
-        const r = document.createRange(); r.selectNodeContents(srcPre);
-        const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-        flash("복사하지 못했습니다. 선택된 원문을 직접 복사해 주세요.");
-      };
-      writeClip(source).then(ok, ng);
-    }
-    function flash(msg) {
-      status.textContent = msg;
-      const ic = copyBtn.button.querySelector("svg");
-      const done = Cherrie.icon("check");
-      ic.replaceWith(done);
-      clearTimeout(timer);
-      timer = setTimeout(() => { status.textContent = ""; done.replaceWith(Cherrie.icon("copy")); }, 1500);
-    }
+    /* 원문 복사는 동작이 맡는다(원문 칸 data-cherrie-part="source" 의 글자) */
 
     /* 오류 상자 */
     function showError(e) {
@@ -442,6 +417,7 @@
     instances = instances.filter(i => i.root.isConnected);
     instances.push(entry);
     setView(was ? was.view : "diagram");
+    root.setAttribute("data-zoom", String(z));
     refreshPanels();
     if (window.IntersectionObserver) {
       io = new IntersectionObserver(items => {
@@ -453,7 +429,10 @@
     root.__armaturaMermaid = { redraw: draw, source() { return source; } };
 
     return function cleanup() {
-      dead = true; clearTimeout(timer);
+      dead = true;
+      root.removeEventListener("cherrie-mermaid:view", onView);
+      root.removeEventListener("cherrie-mermaid:zoom", onZoom);
+      root.removeEventListener("cherrie-mermaid:fit", onFit);
       if (io) io.disconnect();
       if (ro) ro.disconnect();
       instances = instances.filter(x => x !== entry);

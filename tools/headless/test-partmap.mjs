@@ -106,7 +106,7 @@ export function completeness(staticMaps, sources) {
 //    (MetadataList.Copy 가 함께 다는 cherrie-btn 은 Button 의 줄기라 빌린 것). 그리기 층(src/js)이 SVG·그림 안에 만드는 클래스는
 //    대응표 부위가 아니므로 DRAWN 에 까닭과 함께 적고, 그 파일에 실제로 있는지 본다(목록이 낡지 않게)
 {
-  const DATA = ['Popover', 'Tooltip', 'HoverCard', 'Banner', 'Toast', 'InlineConfirm', 'CopyButton', 'BottomSheet', 'OverflowList'];
+  const DATA = ['Timestamp', 'Stat', 'MetadataList', 'Timer', 'CodeBlock', 'Chat', 'Composer', 'ChatPanel', 'Chart', 'Mermaid', 'Popover', 'Tooltip', 'HoverCard', 'Banner', 'Toast', 'InlineConfirm', 'CopyButton', 'BottomSheet', 'OverflowList'];
   const BORROWED = { 'cherrie-tabs': 'Tabs 부품의 클래스. Mermaid 보기 탭이 빌려 쓴다', 'cherrie-icon': 'Icon 부품의 클래스. Banner 앞머리 아이콘이 빌려 쓴다' };
   /** @type {Record<string, { file: string, why: string, classes: string[] }>} */
   const DRAWN = {
@@ -148,14 +148,59 @@ export function completeness(staticMaps, sources) {
   const readMany = async (dir, name) => (await Promise.all((await fs.readdir(dir, { withFileTypes: true })).filter(d => d.isDirectory()).map(d => fs.readFile(path.join(dir, d.name, name), 'utf8').catch(() => '')))).join('\n');
   const sources = { 'src/css': css, 'components 미리보기': await readMany(path.join(root, 'components'), 'preview.html'), 'components README': await readMany(path.join(root, 'components'), 'README.md') };
   problems.push(...coreComplete(dataMaps, sources));
+  // 양성 대조: 부위 하나(Stat.Spark), 변형 하나(Chart spark), DRAWN 한 줄을 빼면 잡는다
+  const c1 = structuredClone(dataMaps); delete c1.find(m => m.component === 'Stat').parts.spark;
+  assert.ok(coreComplete(c1, sources).some(x => /cherrie-stat__spark/.test(x)), '완전성 검사(코어 부품)가 지운 부위를 못 잡는다');
+  const c2 = structuredClone(dataMaps); delete c2.find(m => m.component === 'Chart').parts.root.variants.variant.spark;
+  assert.ok(coreComplete(c2, sources).some(x => /cherrie-chart--spark/.test(x)), '완전성 검사(코어 부품)가 지운 변형을 못 잡는다');
+  const saved = DRAWN.Mermaid.classes; DRAWN.Mermaid.classes = saved.filter(c => c !== 'cherrie-mermaid__wait');
+  assert.ok(coreComplete(dataMaps, sources).some(x => /cherrie-mermaid__wait/.test(x)), '완전성 검사(코어 부품)가 DRAWN 에서 뺀 클래스를 못 잡는다');
+  DRAWN.Mermaid.classes = saved;
   // 양성 대조: 부위 하나(Banner.Icon), 변형 하나(Banner tone success), 측정 상자(OverflowList.Measure)를 빼면 잡는다
-  const c1 = structuredClone(dataMaps); delete c1.find(m => m.component === 'Banner').parts.icon;
-  assert.ok(coreComplete(c1, sources).some(x => /cherrie-banner__icon/.test(x)), '완전성 검사(코어 부품)가 지운 부위를 못 잡는다');
-  const c2 = structuredClone(dataMaps); delete c2.find(m => m.component === 'Banner').parts.root.variants.tone.success;
-  assert.ok(coreComplete(c2, sources).some(x => /cherrie-banner--success/.test(x)), '완전성 검사(코어 부품)가 지운 변형을 못 잡는다');
-  const c3 = structuredClone(dataMaps); delete c3.find(m => m.component === 'OverflowList').parts.measure;
-  assert.ok(coreComplete(c3, sources).some(x => /cherrie-overflow__measure/.test(x)), '완전성 검사(코어 부품)가 지운 측정 상자를 못 잡는다');
+  const c4 = structuredClone(dataMaps); delete c4.find(m => m.component === 'Banner').parts.icon;
+  assert.ok(coreComplete(c4, sources).some(x => /cherrie-banner__icon/.test(x)), '완전성 검사(코어 부품)가 지운 부위를 못 잡는다');
+  const c5 = structuredClone(dataMaps); delete c5.find(m => m.component === 'Banner').parts.root.variants.tone.success;
+  assert.ok(coreComplete(c5, sources).some(x => /cherrie-banner--success/.test(x)), '완전성 검사(코어 부품)가 지운 변형을 못 잡는다');
+  const c6 = structuredClone(dataMaps); delete c6.find(m => m.component === 'OverflowList').parts.measure;
+  assert.ok(coreComplete(c6, sources).some(x => /cherrie-overflow__measure/.test(x)), '완전성 검사(코어 부품)가 지운 측정 상자를 못 잡는다');
+}
+
+// 7. 공개 묶음 칸(7단계 검토 반영): 생성기는 부품 이름으로 갈라지지 않고 대응표 칸(designExports·unpublished)을 따른다
+{
+  /** designExports 의 이름이 그 디자인 파일(js)에서 내보내지고 옆 .d.ts 에 선언됐나 */
+  const exportProblems = async list => {
+    const out = [];
+    for (const m of list) {
+      for (const d of m.designExports) {
+        const mod = await import(path.join(root, 'src/design', d.from));
+        const dts = await fs.readFile(path.join(root, 'src/design', d.from.replace(/\.js$/, '.d.ts')), 'utf8').catch(() => '');
+        d.names.filter(n => typeof mod[n] !== 'function').forEach(n => out.push(`${m.component}: designExports 의 ${n} 이 src/design/${d.from} 에 없다`));
+        d.names.filter(n => !new RegExp(`export declare function ${n}\\b`).test(dts)).forEach(n => out.push(`${m.component}: designExports 의 ${n} 이 ${d.from.replace(/\.js$/, '.d.ts')} 에 선언되지 않았다`));
+      }
+    }
+    return out;
+  };
+  problems.push(...await exportProblems(models));
+  // 양성 대조: 없는 이름은 잡는다
+  const fake = [{ component: 'X', designExports: [{ from: 'code-lines.js', names: ['codeLinez'] }] }];
+  assert.equal((await exportProblems(fake)).length, 2, 'designExports 검사가 없는 이름을 못 잡는다');
+  // 공개 묶음: unpublished 부품은 index.js·index.d.ts 에 없고, 나머지는 있다
+  const idx = await fs.readFile(path.join(root, 'src/react/index.js'), 'utf8');
+  const dts = await fs.readFile(path.join(root, 'src/react/index.d.ts'), 'utf8');
+  for (const m of models) {
+    const inJs = new RegExp(`^export \\{ ${m.component} \\}`, 'm').test(idx);
+    const inDts = new RegExp(`^export declare const ${m.component}\\b`, 'm').test(dts);
+    if (m.unpublished && (inJs || inDts)) problems.push(`${m.component}: unpublished 인데 공개 묶음에 있다`);
+    if (!m.unpublished && !(inJs && inDts)) problems.push(`${m.component}: 공개 묶음(index.js·d.ts)에 없다`);
+  }
+  assert.ok(models.some(m => m.unpublished), 'unpublished 부품이 하나도 없다(Chart·Mermaid)');
+  // 생성기에 부품 이름 분기가 없다(m.component === '…')
+  for (const f of ['react.mjs', 'vue.mjs', 'static-react.mjs', 'static-vue.mjs', 'model.mjs']) {
+    const src = await fs.readFile(path.join(root, 'scripts/gen', f), 'utf8');
+    const hit = src.match(/\.component\s*===\s*['"][A-Z]/g);
+    if (hit) problems.push(`scripts/gen/${f}: 부품 이름 분기(${hit.join(', ')})가 있다. 대응표 칸으로 옮긴다`);
+  }
 }
 
 assert.deepEqual(problems, []);
-console.log(`PASS: 대응표 ${models.length}개 — 꼴(알 수 없는 칸·기준 없는 vnode 부위 없음)이 맞고, 클래스 ${classes}개가 src/css(표시 클래스는 src/js)에 있고, vnode 부위 ${vnodes}개를 코어가 내고, 코어 부위가 모두 대응표에 있고, 코어 없는 부품의 클래스(src/css·미리보기·README)가 모두 대응표에 있고, 아이콘 ${icons.length}개가 vendor 에 있다`);
+console.log(`PASS: 대응표 ${models.length}개 — 꼴(알 수 없는 칸·기준 없는 vnode 부위 없음)이 맞고, 클래스 ${classes}개가 src/css(표시 클래스는 src/js)에 있고, vnode 부위 ${vnodes}개를 코어가 내고, 코어 부위가 모두 대응표에 있고, 코어 없는 부품의 클래스(src/css·미리보기·README)가 모두 대응표에 있고, 아이콘 ${icons.length}개가 vendor 에 있고, 공개 묶음이 대응표 칸(designExports·unpublished)을 따른다`);

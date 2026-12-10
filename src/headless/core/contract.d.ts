@@ -156,6 +156,12 @@ export interface Ref {
   $part: string;
   /** 모음 부위면 항목 열쇠, 아니면 VNode 안 요소의 id. [ 로 시작하면 그 부위 안에서 찾는 속성 선택자(계약 변경 0.2 7단계 input) */
   key?: string;
+  /** 계약 변경(0.2 7단계 Chat): 그 요소를 품은 가장 가까운 부위(data-cherrie-part). 메시지 안 단추 → 메시지 */
+  closest?: string;
+  /** 계약 변경(0.2 7단계 Chat): 그 안의 부위(data-cherrie-part). 없으면 요소 그대로 */
+  inner?: string;
+  /** 계약 변경(0.2 7단계 Chat): emit detail 에서만. 요소 대신 그 보이는 글자(innerText)를 넣는다 */
+  text?: boolean;
 }
 
 /* ── 효과(코어가 내는 DOM 요청) ────────────────────────────── */
@@ -220,6 +226,20 @@ export type Effect =
       native?: boolean; cancelable?: boolean; then?: MachineEvent; otherwise?: MachineEvent;
     }
   | { type: "timer"; id: string; ms: number; then: MachineEvent }
+  // 계약 변경(0.2 7단계 Chat): form 의 requestSubmit()
+  | { type: "request-submit"; target: Ref }
+  // 계약 변경(0.2 7단계 넘침 감시): 글 칸 높이를 글에 맞춘다(Composer)
+  | { type: "autosize"; target: Ref }
+  // 계약 변경(0.2 7단계 넘침 감시): 끝(맨 아래)으로 넘긴다. smooth 면 부드럽게(움직임 줄이기면 바로)
+  | { type: "scroll-end"; target: Ref; smooth?: boolean }
+  /**
+   * 계약 변경(0.2 7단계 넘침 감시): target 의 크기·스크롤 치수를 사건 then 으로 보낸다. 처음 한 번(reason start), 넘길 때(scroll),
+   * 크기가 바뀔 때(resize, children 이면 지금 있는 자식의 크기가 바뀔 때도), content 면 안에 요소·글자가 더해질 때(content). 같은 id 로 다시 내면 앞의 감시를 끊고 새로 건다.
+   * 사건: { type: then, reason, scrollTop, scrollLeft, scrollWidth, scrollHeight, clientWidth, clientHeight }.
+   * 넘침 표시(data-overflow-start·end·bottom)는 코어가 이 치수로 셈한다(Table.Wrap·코드 블록·탭 목록이 같이 쓴다)
+   */
+  // children: 자식의 크기도 본다. 자식이 더해지거나 바뀌면 새 자식으로 다시 건다(7단계 검토 반영)
+  | { type: "observe-overflow"; id: string; target: Ref; then: string; content?: boolean; children?: boolean }
   | { type: "cancel-timer"; id: string }
   /* 아래는 입력 부품 묶음(0.2 7단계 input)에서 더함 */
   /** 입력 칸의 setCustomValidity(message). 빈 글자면 지운다. 폼 검사(Field)가 다른 부품이 건 오류를 알아본다 */
@@ -238,8 +258,16 @@ export type Effect =
    * prevent 면 기본 동작과 전파를 막는다. 같은 id 는 하나만 단다. unlisten 이나 실행기 destroy 로 뗀다. 계약 변경(0.2 7단계 float)
    */
   | { type: "listen-key"; id: string; target: Ref; keys: string[]; capture?: boolean; prevent?: boolean; then: MachineEvent }
-  /** 클립보드에 text 를 쓴다. 되면 then, 권한 거절·1초 안에 답이 없으면 otherwise. 계약 변경(0.2 7단계 float) */
-  | { type: "clipboard"; target: Ref; text: string; then: MachineEvent; otherwise: MachineEvent }
+  /**
+   * 클립보드에 text 를 쓴다. 되면 then, 권한 거절·timeout ms(기본 1000) 안에 답이 없으면 otherwise. 계약 변경(0.2 7단계 float).
+   * target 은 어느 창의 클립보드인지 정한다(없으면 지금 창). then·otherwise 가 없으면 보내지 않는다(0.2 7단계 data 묶음)
+   */
+  | { type: "clipboard"; target?: Ref; text: string; then?: MachineEvent; otherwise?: MachineEvent; timeout?: number }
+  /**
+   * text 대신 요소(from)의 글자를 줄 단위로 읽어 쓴다(블록 자식 줄마다 textContent 를 "\n" 으로 잇고 빈 줄도 남긴다).
+   * 요소를 못 찾으면 otherwise. 계약 변경(0.2 7단계 code-block)
+   */
+  | { type: "clipboard"; from: Ref; then?: MachineEvent; otherwise?: MachineEvent; timeout?: number }
   /** target 의 글자를 고른다(입력 칸은 select()). 복사하지 못했을 때 사용자가 직접 복사하게. 계약 변경(0.2 7단계 float) */
   | { type: "select-text"; target: Ref }
   /**
@@ -316,6 +344,7 @@ export type Effect =
   | { type: "read-headings"; target: Ref; within?: Ref; selector?: string; then: MachineEvent }
   /** 지켜보기 tab-loop: 걸린 동안 Tab·Shift+Tab 이 target 안 보이는 초점 자리의 끝과 처음에서 감아 돈다(popover 처럼 브라우저가 가두지 않는 칸) */
   | { type: "observe"; id: string; on: "tab-loop"; target: Ref }
+  /** 같은 id 의 지켜보기를 끊는다(observe·observe-overflow·observe-resize·watch-overflow 가 한 표를 쓴다) */
   | { type: "unobserve"; id: string };
 
 /** measure 효과가 재는 값. offset* 은 offsetParent 기준, rect 는 화면 기준(getBoundingClientRect) */
@@ -386,7 +415,7 @@ export interface Machine<S = unknown> {
   props(part: string, key?: string): PropBundle | null;
   /**
    * 연결 층이 채울 자식. undefined 면 자식을 건드리지 않는다. 모음 부위(many)는 항목마다 key(항목 열쇠)를 주고 부른다:
-   * 그 항목 요소 안의 자식(단계마다의 낭독 글자. 계약 변경 0.2 7단계 nav)과, 항목마다 만드는 부위(generate.each)의 자식(0.2 7단계 input)
+   * 그 항목 요소 안의 자식(단계마다의 낭독 글자. 계약 변경 0.2 7단계 nav. 복사 단추 안의 아이콘·타이머 글자 칸도 같다)과, 항목마다 만드는 부위(generate.each)의 자식(0.2 7단계 input)
    */
   children(part: string, key?: string): Array<VNode | string> | undefined;
   /** 쌓인 효과를 꺼낸다. 연결 층은 속성을 다 옮겨 적은 뒤에 부른다 */
@@ -490,6 +519,15 @@ export interface ReadSpec {
   /** 앞의 것이 비면 차례로 본다 */
   any?: ReadSpec[];
   default?: unknown;
+  /**
+   * 계약 변경(0.2 7단계 ChatPanel): 브라우저 상태가 원천인 옵션(창의 hidden). 요소를 직접 그리는 연결 층에서
+   * 공급자 prop 은 처음 값만 정하고, 붙은 뒤로는 문서에서 읽는다(앱이 속성을 직접 바꾸면 그것을 따른다)
+   */
+  fact?: true;
+  /** 계약 변경(0.2 7단계 검토 반영): 요소를 그리는 연결 층 prop 의 타입(TypeScript 꼴). 읽은 값 말고도 받는 꼴이 있을 때(Timestamp now: "Date | string") */
+  propType?: string;
+  /** 계약 변경(0.2 7단계 검토 반영): 연결 층·그리기가 적는 안쪽 값(Chart 의 count·drawn). 공개 prop 이 아니고 늘 문서에서 읽는다 */
+  internal?: true;
 }
 
 export interface PartSpec {

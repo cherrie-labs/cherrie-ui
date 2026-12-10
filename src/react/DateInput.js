@@ -65,7 +65,7 @@ DateInputInput.displayName = "DateInput.Input";
 
 /** 디자인만의 부위(div). 칸 아래 도움말. 작성자가 쓴다(입력 칸의 aria-describedby 는 작성자가 잇는다) */
 const DateInputDescription = React.forwardRef(function DateInputDescription({ as, className, children, ...props }, ref) {
-  return h(as || "div", { ...props, ref, className: cx("cherrie-field__help", className) }, children);
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-field__help", className) }, children);
 });
 DateInputDescription.displayName = "DateInput.Description";
 
