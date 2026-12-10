@@ -1,9 +1,504 @@
-/* 자리표시 — 입력 부품 묶음(0.2 7단계 input)에서 옮기는 중. 옛 행동: src/js/tag-input.js */
-import { createMachine, bundle } from "./machine.js";
+/* TagInput — 자유 입력 태그(Tokenizer). Enter·쉼표로 태그를 만들고, 붙여 넣은 글은 쉼표·줄바꿈·쌍반점으로 나눈다. DOM 을 모른다.
+   옛 행동: src/js/tag-input.js. 뿌리(data-cherrie="tag-input") 안에 칸 틀(control, [data-cherrie-part="control"]) > 입력 칸(input).
+   연결 층이 만들어 넣는 것: 태그 자리(tags, 입력 칸 바로 앞. display: contents 라 태그가 칸 틀의 줄에 그대로 선다),
+   폼 값 칸 묶음(values, 숨은 input 들), 오류 칸(error, 필드 묶음 끝), 제안이 있으면 목록 상자(listbox)와 알림 칸(live).
+   제안 원천은 <select hidden> 의 <option>. 목록 상자 그리기는 core/tag-input-listbox.js.
+   바뀔 때마다 cherrie-tag-input:change { values: 맞는 태그 글자[], invalid: 틀린 태그 글자[] }. */
 
-/** @type {import("./contract").ComponentSpec} */
+import { createMachine, flag, ariaBool, ref, bundle, iconSlot, idFor, VISUALLY_HIDDEN } from "./machine.js";
+import { errorProps, errorChildren, describedBy, invalidAttrs } from "./field-error.js";
+import { josa } from "./text.js";
+import { toSuggestion, suggestView, suggestChildren, suggestionId, resultText } from "./tag-input-listbox.js";
+
+/** @typedef {import("./contract").ComponentSpec} ComponentSpec */
+/** @typedef {import("./contract").MachineInit} MachineInit */
+/** @typedef {import("./contract").VNode} VNode */
+/** @typedef {import("./tag-input-listbox.js").Suggestion} Suggestion */
+
+/**
+ * @typedef {{ text: string, error: string }} Tag
+ * @typedef {{
+ *   tags: Tag[],
+ *   values: string[],
+ *   transient: string,
+ *   text: string,
+ *   composing: boolean,
+ *   validator: ((text: string) => unknown) | null,
+ *   suggestions: Suggestion[],
+ *   hasList: boolean,
+ *   open: boolean,
+ *   active: number,
+ *   disabled: boolean, readOnly: boolean,
+ *   describedBy: string,
+ * }} TagState
+ */
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const SPLIT = /[,\n;]+/;
+const EMPTY_TEXT = "추천할 항목이 없습니다";
+const clean = t => String(t == null ? "" : t).replace(/\s+/g, " ").trim();
+const sameList = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+
+/** 맞는 태그의 글자 목록. 내용이 같으면 앞의 배열을 그대로 쓴다(제어 값을 === 로 견준다) */
+function withTags(s, tags) {
+  const vals = tags.filter(t => !t.error).map(t => t.text);
+  return { ...s, tags, values: sameList(vals, s.values) ? s.values : vals };
+}
+
+/**
+ * 제어 값 value: 맞는 태그의 글자 배열(틀린 태그는 빠진다. 옛 getValue·change 의 values 와 같다).
+ * 틀린 태그는 값이 아니라 화면의 표시다. 바깥이 값을 쥐어도 틀린 태그는 칸에 남는다.
+ */
+function normalizeValue(v) {
+  const arr = v == null ? [] : Array.isArray(v) ? v : [v];
+  // 이미 고른 꼴이면 같은 배열(부모가 받은 배열을 그대로 돌려줄 때 === 로 같다)
+  if (arr.every(x => typeof x === "string" && x === clean(x) && x)) return arr;
+  return arr.map(clean).filter(Boolean);
+}
+
+/** 태그 목록에 값 목록을 맞춘다: 값에 없는 맞는 태그는 빼고, 없는 값은 뒤에 더한다. 틀린 태그와 차례는 그대로 */
+function applyValues(tags, values, check) {
+  const want = new Set(values.map(v => v.toLowerCase()));
+  const kept = tags.filter(t => t.error || want.has(t.text.toLowerCase()));
+  const have = new Set(kept.filter(t => !t.error).map(t => t.text.toLowerCase()));
+  const added = values.filter(v => !have.has(v.toLowerCase())).map(text => ({ text, error: check(text) }));
+  return kept.concat(added);
+}
+
+/** @type {Record<string, import("./contract").ControlSpec>} */
+const CONTROLS = {
+  value: {
+    type: "unknown",
+    get: s => s.values,
+    set: v => ({ type: "set-value", value: v }),
+    normalize: normalizeValue,
+    // 바깥이 값을 쥐면 태그 더하기·지우기는 요청만 한다. 입력 칸 글자·안내·목록은 남기고, 맞는 태그는 앞 값으로 둔다
+    keep: (next, prev, fx) => [withTags(next, applyValues(next.tags, prev.values, () => "")), fx.filter(f => !(f.type === "emit" && /:change$/.test(String(f.name))))]
+  }
+};
+
+/** @type {ComponentSpec} */
 export const tagInput = {
   name: "tag-input",
-  parts: { root: { find: [{ self: true }], tag: "div" } },
-  create: () => createMachine({ initial: {}, transition: s => s, props: () => bundle() })
+  parts: {
+    root: { find: [{ self: true }], tag: "div" },
+    control: { find: [], tag: "div" },
+    input: { find: [{ role: ["combobox"] }, { native: "input:not([type=hidden])" }], tag: "input" },
+    tags: { generate: { tag: "span", near: "input", where: "before" } },
+    source: { find: [{ native: "select" }], tag: "select" },
+    sourceOption: {
+      find: [{ native: "option" }],
+      tag: "option",
+      within: "source",
+      many: true,
+      read: {
+        value: { prop: "value" },
+        label: { text: true },
+        icon: { attr: "data-icon" },
+        meta: { attr: "data-meta" },
+        group: { ancestor: "optgroup", attr: "label" },
+        disabled: { prop: "disabled" }
+      }
+    },
+    values: { generate: { tag: "span", near: "root", where: "append" } },
+    // 오류 문장은 필드 묶음(뿌리의 부모) 끝. 부모가 없으면 칸 틀 뒤
+    error: { generate: { tag: "div", near: "root", up: 1, where: "append", fallback: [{ near: "control", where: "after" }] } },
+    listbox: { generate: { tag: "div", near: "root", where: "append" } },
+    live: { generate: { tag: "div", near: "root", where: "append" } }
+  },
+  options: {
+    disabled: { part: "input", prop: "disabled" },
+    readOnly: { part: "input", prop: "readOnly" },
+    max: { attr: "data-max", number: true, default: 0 },
+    validate: { attr: "data-validate" },
+    pattern: { attr: "data-pattern" },
+    invalidText: { attr: "data-invalid-text" },
+    initial: { attr: "data-initial" },
+    name: { any: [{ attr: "data-name" }, { part: "input", attr: "name" }] },
+    placeholder: { part: "input", attr: "placeholder" },
+    describedBy: { part: "input", attr: "aria-describedby" }
+  },
+  controls: CONTROLS,
+  create: init => createTagInput(init)
 };
+
+/** @param {MachineInit} init */
+export function createTagInput(init) {
+  const o = init.options;
+  const base = init.ids.input || idFor(init, "ti");
+  const errId = `${base}-err`;
+  const listId = `${base}-list`;
+  const max = Math.max(0, Math.floor(Number(o.max) || 0));
+  const kind = /** @type {string} */ (o.validate || "");
+  let pattern = null;
+  try { pattern = o.pattern ? new RegExp(/** @type {string} */ (o.pattern)) : null; } catch { pattern = null; }
+  const invalidText = /** @type {string} */ (o.invalidText || "");
+  const name = /** @type {string} */ (o.name || "");
+  // 처음 자리표시 글자. 태그가 있으면 비우고, 다 지우면 되살린다(코어가 바꾼 값을 다시 읽지 않게 처음 것만 쓴다)
+  const basePlaceholder = /** @type {string} */ (o.placeholder || "");
+  const suggestions = (init.items.sourceOption || []).map(toSuggestion);
+
+  /** @type {TagState} */
+  let initial = {
+    tags: [],
+    values: [],
+    transient: "",
+    text: "",
+    composing: false,
+    validator: null,
+    suggestions,
+    hasList: suggestions.length > 0,
+    open: false,
+    active: -1,
+    disabled: !!o.disabled,
+    readOnly: !!o.readOnly,
+    describedBy: /** @type {string} */ (o.describedBy || "")
+  };
+
+  const inactive = s => s.disabled || s.readOnly;
+
+  function check(s, text) {
+    if (s.validator) { const c = s.validator(text); if (c) return String(c); }
+    if (kind === "email" && !EMAIL.test(text)) return invalidText || `“${text}”${josa(text, "은/는")} 이메일 주소 형식이 아닙니다. name@example.com 처럼 입력해 주세요.`;
+    if (pattern && !pattern.test(text)) return invalidText || `“${text}”${josa(text, "은/는")} 형식이 맞지 않습니다. 다시 확인해 주세요.`;
+    return "";
+  }
+
+  function changed(s, fx) {
+    fx.push({
+      type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`,
+      detail: { values: s.values, invalid: s.tags.filter(t => t.error).map(t => t.text) }
+    });
+    return s;
+  }
+
+  /** 글 조각 여럿을 태그로. 중복·상한에 걸린 조각은 건너뛰고 안내(흔들림)만 남긴다 */
+  function addMany(s, parts, fromList, fx) {
+    let skipped = "";
+    let tags = s.tags;
+    parts.forEach(raw => {
+      const text = clean(raw);
+      if (!text) return;
+      if (tags.some(t => t.text.toLowerCase() === text.toLowerCase())) { skipped = `“${text}”${josa(text, "은/는")} 이미 추가했습니다.`; return; }
+      if (max && tags.length >= max) { skipped = `최대 ${max}개까지 추가할 수 있습니다.`; return; }
+      tags = tags.concat([{ text, error: fromList ? "" : check(s, text) }]);
+    });
+    if (skipped) fx.push({ type: "replay", target: ref("control"), attr: "data-shake" });
+    const next = { ...withTags(s, tags), transient: skipped };
+    return tags !== s.tags ? changed(next, fx) : next;
+  }
+
+  function removeAt(s, i, fx) {
+    const t = s.tags[i];
+    if (!t) return s;
+    let next = changed({ ...withTags(s, s.tags.filter((_, k) => k !== i)), transient: "" }, fx);
+    if (next.open) next = rerender(next, fx);
+    if (next.hasList) fx.push({ type: "announce", target: ref("live"), text: `${t.text} 지움` });
+    return next;
+  }
+
+  /* ── 제안 목록 ── */
+  const view = s => suggestView(s.suggestions, s.text, s.tags.map(t => t.text));
+
+  /** 목록을 다시 그린 것으로 친다: 강조를 지우고 결과 수를 알린다(옛 목록 상자의 render) */
+  function rerender(s, fx) {
+    if (!s.open) return s;
+    fx.push({ type: "announce", target: ref("live"), text: resultText(view(s).items.length, EMPTY_TEXT) });
+    return s.active === -1 ? s : { ...s, active: -1 };
+  }
+
+  function openList(s, fx) {
+    if (!s.hasList || s.open) return s;
+    const next = rerender({ ...s, open: true }, fx);
+    fx.push({ type: "show-popover", target: ref("listbox") });
+    fx.push({ type: "position", target: ref("listbox"), anchor: ref("root") });
+    return next;
+  }
+
+  function closeList(s, fx) {
+    if (!s.open) return s;
+    fx.push({ type: "hide-popover", target: ref("listbox") });
+    return { ...s, open: false, active: -1 };
+  }
+
+  function setActive(s, i, fx, scroll) {
+    const rows = view(s).rows;
+    const next = i < 0 || !rows[i] ? -1 : i;
+    if (next >= 0 && scroll !== false) {
+      fx.push({ type: "scroll-into-view", target: ref("option", suggestionId(listId, s.suggestions, rows[next])), container: ref("listbox"), margin: 4 });
+    }
+    return next === s.active ? s : { ...s, active: next };
+  }
+
+  function choose(s, i, fx) {
+    const row = view(s).rows[i];
+    if (!row) return s;
+    return rerender(addMany({ ...s, text: "" }, [row.label], true, fx), fx);
+  }
+
+  /** 입력 칸의 글자를 받는다. 조합 중이 아니면 쉼표 앞 조각을 태그로 만들고, 제안 목록을 여닫는다 */
+  function takeText(s, value, fx) {
+    let next = { ...s, text: value, transient: "" };
+    if (value.includes(",") && !next.composing) {
+      const parts = value.split(SPLIT);
+      const rest = /** @type {string} */ (parts.pop());
+      next = { ...addMany(next, parts, false, fx), text: rest };
+    }
+    if (!next.hasList) return next;
+    if (next.text.trim()) return next.open ? rerender(next, fx) : openList(next, fx);
+    return closeList(next, fx);
+  }
+
+  function commit(s, fx) {
+    if (!clean(s.text)) return s.text ? { ...s, text: "" } : s;
+    return { ...addMany(s, [s.text], false, fx), text: "" };
+  }
+
+  /** @param {TagState} s */
+  function transition(s, e, fx) {
+    switch (e.type) {
+      case "$mount":
+        // 처음 태그(data-initial)를 넣고 처음 change 를 낸다(옛 스크립트가 붙을 때 낸 것과 같다)
+        return changed(s, fx);
+      case "input":
+        if (inactive(s)) return s;
+        return takeText(s, /** @type {string} */ (e.value ?? ""), fx);
+      case "composition":
+        if (e.on) return s.composing ? s : { ...s, composing: true };
+        // 조합이 끝나면 그 글자로 다시 한 번 받는다(옛 compositionend → onInput)
+        return inactive(s) ? { ...s, composing: false } : takeText({ ...s, composing: false }, /** @type {string} */ (e.value ?? s.text), fx);
+      case "key": {
+        if (inactive(s)) return s;
+        const k = e.key;
+        // 목록 상자가 먼저(옛 lb.keydown). 조합 중 키는 목록도 태그도 건드리지 않는다
+        if (e.composing) return s;
+        if (s.hasList) {
+          const rows = view(s).rows;
+          if (k === "ArrowDown" || k === "ArrowUp") {
+            if (!s.open) {
+              const opened = openList(s, fx);
+              return setActive(opened, k === "ArrowDown" ? 0 : view(opened).rows.length - 1, fx);
+            }
+            if (!rows.length) return s;
+            const n = s.active < 0 ? (k === "ArrowDown" ? 0 : rows.length - 1) : (s.active + (k === "ArrowDown" ? 1 : -1) + rows.length) % rows.length;
+            return setActive(s, n, fx);
+          }
+          if (k === "Enter" && s.open && s.active >= 0) return choose(s, s.active, fx);
+          if (k === "Escape" && s.open) return closeList(s, fx);
+          if ((k === "Home" || k === "End") && s.open && s.active >= 0) return setActive(s, k === "Home" ? 0 : rows.length - 1, fx);
+          if (k === "Tab" && s.open) return closeList(s, fx);
+        }
+        if (k === "Enter" || k === ",") {
+          if (k === "Enter" && !clean(s.text)) return s;
+          const next = commit(s, fx);
+          return next.open ? rerender(next, fx) : next;
+        }
+        if (k === "Backspace" && s.text === "" && s.tags.length) return removeAt(s, s.tags.length - 1, fx);
+        return s;
+      }
+      case "paste": {
+        if (inactive(s)) return s;
+        // 나눔 글자가 든 글만 받는다. 붙일 자리는 칸 글자의 끝이다(연결 층이 고른 구간을 알리지 않는다)
+        const parts = (s.text + /** @type {string} */ (e.text)).split(SPLIT);
+        const rest = /** @type {string} */ (parts.pop());
+        return { ...addMany({ ...s, transient: "" }, parts, false, fx), text: rest };
+      }
+      case "remove-click":
+        if (inactive(s)) return s;
+        fx.push({ type: "focus", target: ref("input") });
+        return removeAt(s, /** @type {number} */ (e.index), fx);
+      case "control-down":
+        fx.push({ type: "focus", target: ref("input") });
+        return s;
+      case "focusout": {
+        if (e.inside) return s;
+        const next = closeList(s, fx);
+        return clean(next.text) && !inactive(next) ? commit(next, fx) : next;
+      }
+      case "option-click":
+        return choose(s, /** @type {number} */ (e.row), fx);
+      case "option-hover":
+        return e.row === s.active ? s : setActive(s, /** @type {number} */ (e.row), fx, false);
+      case "add":
+        return addMany(s, /** @type {string[]} */ (e.list), false, fx);
+      case "set-value": {
+        const vals = normalizeValue(e.value);
+        if (sameList(vals, s.values)) return s;
+        // 옛 setValue: 처음부터 다시 넣는다(검사를 거친다). 안내는 지운다
+        if (e.reset) return changed({ ...addMany({ ...withTags(s, []), transient: "" }, vals, false, []), transient: "" }, fx);
+        return changed(withTags(s, applyValues(s.tags, vals, t => check(s, t))), fx);
+      }
+      case "clear":
+        return changed({ ...withTags(s, []), transient: "" }, fx);
+      case "set-validator": {
+        const next = { ...s, validator: /** @type {any} */ (e.fn) || null };
+        return changed(withTags(next, next.tags.map(t => ({ text: t.text, error: check(next, t.text) }))), fx);
+      }
+      case "set-suggestions": {
+        const list = /** @type {any[]} */ (e.list || []).map(toSuggestion);
+        const next = { ...s, suggestions: list };
+        return next.open ? rerender(next, fx) : next;
+      }
+      case "$items": {
+        if (e.part !== "sourceOption") return s;
+        const next = { ...s, suggestions: /** @type {any[]} */ (e.items).map(toSuggestion) };
+        return next.open ? rerender(next, fx) : next;
+      }
+      case "$options": {
+        const n = /** @type {any} */ (e.options);
+        return { ...s, disabled: !!n.disabled, readOnly: !!n.readOnly, describedBy: n.describedBy || "" };
+      }
+      default:
+        return s;
+    }
+  }
+
+  /** @param {TagState} s */
+  function props(s, part, key, send) {
+    const bad = s.tags.filter(t => t.error);
+    const message = s.transient || (bad.length ? (bad.length > 1 ? `${bad[0].error} 외 ${bad.length - 1}개도 지우거나 고쳐 주세요.` : bad[0].error) : "");
+    switch (part) {
+      case "root":
+        return bundle({}, {
+          focusout: (ev, info) => send({ type: "focusout", inside: info.relatedInside })
+        }, s.hasList ? { "anchor-name": `--${listId}` } : undefined);
+      case "control":
+        return bundle({ "data-cherrie-part": "control" }, {
+          mousedown: (ev, info) => {
+            // 칸 틀의 빈 곳(태그 글자 포함)을 누르면 입력 칸에 초점. 입력 칸과 지우기 단추는 그쪽이 맡는다
+            if (inactive(s) || info.targetParts.some(p => p === "input" || p === "tag-remove")) return;
+            ev.preventDefault();
+            send({ type: "control-down" });
+          }
+        });
+      case "input": {
+        const list = s.hasList;
+        const row = list && s.open && s.active >= 0 ? view(s).rows[s.active] : null;
+        return bundle({
+          value: s.text,
+          // 폼 이름은 숨은 값 칸들이 가진다
+          name: name ? null : undefined,
+          placeholder: s.tags.length ? "" : (basePlaceholder || null),
+          "aria-describedby": describedBy(s.describedBy, errId, true),
+          ...invalidAttrs(bad.length > 0),
+          "data-disabled": flag(s.disabled),
+          role: list ? "combobox" : undefined,
+          autocomplete: list ? "off" : undefined,
+          "aria-controls": list ? listId : undefined,
+          "aria-expanded": list ? ariaBool(s.open) : undefined,
+          "data-expanded": list ? flag(s.open) : undefined,
+          "aria-autocomplete": list ? "list" : undefined,
+          "aria-haspopup": list ? "listbox" : undefined,
+          "aria-activedescendant": list ? (row ? suggestionId(listId, s.suggestions, row) : null) : undefined
+        }, {
+          input: (ev, info) => send({ type: "input", value: info.value }),
+          compositionstart: () => send({ type: "composition", on: true }),
+          compositionend: (ev, info) => send({ type: "composition", on: false, value: info.value }),
+          keydown: ev => {
+            if (inactive(s)) return;
+            // 한글 조합 중: isComposing, 그리고 Safari 는 조합을 끝내는 Enter 를 keyCode 229 로만 알린다
+            const composing = !!ev.isComposing || ev.keyCode === 229;
+            const k = ev.key || "";
+            if (!composing) {
+              const rows = list ? view(s).rows : [];
+              const listKey = list && (k === "ArrowDown" || k === "ArrowUp" ||
+                (k === "Enter" && s.open && s.active >= 0) ||
+                (k === "Escape" && s.open) ||
+                ((k === "Home" || k === "End") && s.open && s.active >= 0 && rows.length > 0));
+              const own = (k === "Enter" && clean(s.text)) || k === "," || (k === "Backspace" && s.text === "" && s.tags.length > 0);
+              if (listKey || own) ev.preventDefault();
+              if (k === "Escape" && list && s.open) ev.stopPropagation();
+            }
+            send({ type: "key", key: k, composing });
+          },
+          paste: (ev, info) => {
+            if (inactive(s)) return;
+            const text = info.text || "";
+            if (!SPLIT.test(text)) return;
+            ev.preventDefault();
+            send({ type: "paste", text });
+          }
+        });
+      }
+      case "tags":
+        // 태그가 칸 틀의 줄(flex-wrap)에 그대로 서게 자리 상자는 상자를 만들지 않는다
+        return bundle({ "data-cherrie-part": "tags" }, {}, { display: "contents" });
+      case "values":
+        return bundle({ hidden: true, "data-cherrie-part": "values" });
+      case "error": {
+        const b = errorProps(errId, message, true);
+        return b && bundle({ ...b.attrs, role: "alert" });
+      }
+      case "listbox":
+        if (!s.hasList) return null;
+        return bundle({
+          id: listId,
+          role: "listbox",
+          popover: "manual",
+          hidden: false,
+          "data-open": flag(s.open),
+          "data-cherrie-part": "listbox"
+        }, {
+          mousedown: ev => ev.preventDefault()
+        }, { "position-anchor": `--${listId}` });
+      case "live":
+        if (!s.hasList) return null;
+        return bundle({ role: "status", "aria-live": "polite", "data-cherrie-part": "live" }, {}, { ...VISUALLY_HIDDEN });
+      default:
+        return bundle();
+    }
+  }
+
+  /** @param {TagState} s */
+  function children(s, part, send) {
+    if (part === "tags") {
+      return s.tags.map((t, i) => ({
+        tag: "span",
+        key: `t:${t.text}`,
+        attrs: { "data-cherrie-part": "tag", "aria-invalid": t.error ? "true" : null, "data-invalid": flag(!!t.error) },
+        children: [
+          { tag: "span", key: "text", attrs: { "data-cherrie-part": "tag-text" }, children: [t.text] },
+          {
+            tag: "button", key: "remove",
+            attrs: { type: "button", "data-cherrie-part": "tag-remove", "aria-label": `${t.text} 지우기` },
+            on: { mousedown: ev => ev.preventDefault(), click: () => send({ type: "remove-click", index: i }) },
+            children: [iconSlot("x", "bold")]
+          }
+        ]
+      }));
+    }
+    if (part === "values") {
+      return name ? s.values.map(v => ({ tag: "input", key: `v:${v}`, attrs: { type: "hidden", name, value: v } })) : [];
+    }
+    if (part === "error") {
+      const bad = s.tags.filter(t => t.error);
+      return errorChildren(s.transient || (bad.length ? (bad.length > 1 ? `${bad[0].error} 외 ${bad.length - 1}개도 지우거나 고쳐 주세요.` : bad[0].error) : ""));
+    }
+    if (part === "listbox") {
+      if (!s.hasList || !s.open) return [];
+      return suggestChildren(view(s), { q: s.text, listId, list: s.suggestions, active: s.active, emptyText: EMPTY_TEXT }, send);
+    }
+    return undefined;
+  }
+
+  // 처음 태그: data-initial="a,b,c"(옛 스크립트처럼 검사를 거친다)
+  if (o.initial) initial = { ...addMany(initial, String(o.initial).split(","), false, []), transient: "" };
+
+  return createMachine({
+    controls: CONTROLS,
+    initial,
+    transition,
+    props,
+    children,
+    onConnect: send => { send({ type: "$mount" }); return () => {}; },
+    api: (send, get) => ({
+      getValue: () => get().values.slice(),
+      setValue: arr => send({ type: "set-value", value: arr || [], reset: true }),
+      // 더한 개수를 돌려준다(옛 API). 바깥이 값을 쥐면 요청만 하므로 0
+      add: arr => { const n = get().tags.length; send({ type: "add", list: Array.isArray(arr) ? arr : [arr] }); return get().tags.length - n; },
+      clear: () => send({ type: "clear" }),
+      setValidator: fn => send({ type: "set-validator", fn }),
+      setSuggestions: list => send({ type: "set-suggestions", list })
+    })
+  });
+}

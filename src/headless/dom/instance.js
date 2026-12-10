@@ -112,6 +112,8 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     if (!el && ps && (ps.find || []).some(f => "self" in f)) el = rootEl();
     if (r.key === undefined) return el;
     const host = el || rootEl();
+    // [ 로 시작하는 열쇠는 그 부위 안에서 찾는 속성 선택자다(달력의 초점 받을 날처럼 id 를 달지 않는 VNode 요소). 계약 변경(0.2 7단계 input)
+    if (host && r.key.startsWith("[")) return host.querySelector(r.key);
     return host ? host.ownerDocument.getElementById(r.key) : null;
   }
 
@@ -348,8 +350,11 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     const style = {};
     /** @type {Record<string, Function[]>} */
     const lists = {};
+    /** @type {string[]} */
+    const capture = [];
     bundles.forEach(b => {
       if (!b) return;
+      (b.capture || []).forEach(n => { if (!capture.includes(n)) capture.push(n); });
       Object.entries(b.attrs || {}).forEach(([k, v]) => { if (v !== undefined) attrs[k] = v; });
       Object.assign(style, b.style || {});
       Object.entries(b.on || {}).forEach(([n, fn]) => { if (fn) (lists[n] = lists[n] || []).push(fn); });
@@ -357,11 +362,11 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     /** @type {Record<string, (e: any, info: any) => void>} */
     const on = {};
     Object.entries(lists).forEach(([n, fns]) => { on[n] = (e, i) => fns.forEach(fn => fn(e, i)); });
-    return { attrs, style, on };
+    return capture.length ? { attrs, style, on, capture } : { attrs, style, on };
   }
 
   Object.assign(inst, {
-    resolve, sync, flush, makeMachine, partBundle, links, inputs, claim, bestClaim,
+    resolve, sync, flush, makeMachine, partBundle, links, inputs, claim, bestClaim, readItems,
     /** 부위 컴포넌트가 그려졌다: 이번 그리기가 끝난 뒤 한 번 맞춘다 */
     markDirty() {
       inst.dirty = true;
@@ -410,7 +415,18 @@ export function infoOf(inst, e, el) {
     if (n === el) break;
   }
   const root = inst.root();
+  // 이벤트 처리 직전에 다시 읽는 모음 부위(PartSpec.live)와 대상이 든 항목의 열쇠. 계약 변경(0.2 7단계 input)
+  /** @type {Record<string, any[]> | undefined} */
+  let items;
+  Object.entries(inst.spec.parts).forEach(([name, ps]) => { if (ps.many && ps.live) (items = items || {})[name] = inst.readItems(name); });
+  let targetKey;
+  for (let n = target; !targetKey && n && n.nodeType === 1; n = n.parentElement) {
+    for (const [name, m] of inst.many) for (const [k, v] of m) if (v === n && inst.spec.parts[name].many) targetKey = k;
+    if (n === el) break;
+  }
   return {
+    ...(items ? { items } : {}),
+    ...(targetKey ? { targetKey } : {}),
     self: target === el,
     relatedInside: !!related && !!root && root.contains(related),
     targetParts,

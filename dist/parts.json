@@ -193,7 +193,7 @@
   ]
  },
  "size": {
-  "dist/armatura.min.css": 43019,
+  "dist/armatura.min.css": 43077,
   "dist/armatura.min.js": 120284,
   "dist/parts/tokens.min.css": 4266,
   "dist/parts/css/00-base.min.css": 1415,
@@ -210,7 +210,7 @@
   "dist/parts/css/breadcrumb.min.css": 496,
   "dist/parts/css/button-group.min.css": 392,
   "dist/parts/css/button.min.css": 1201,
-  "dist/parts/css/calendar.min.css": 1741,
+  "dist/parts/css/calendar.min.css": 1754,
   "dist/parts/css/card.min.css": 709,
   "dist/parts/css/chart.min.css": 1540,
   "dist/parts/css/chat.min.css": 2159,

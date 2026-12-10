@@ -47,12 +47,17 @@ export function observe() {
       const text = e => (e.getAttribute('aria-label') || e.textContent || '').replace(/\s+/g, ' ').trim();
       return {
         id: r.id || r.getAttribute('data-cherrie'),
-        values: q('input, textarea, select').map(i => `${i.name || i.id || i.type}=${i.type === 'checkbox' || i.type === 'radio' ? i.checked : i.value}${i.getAttribute('aria-invalid') === 'true' ? '!' : ''}${i.disabled ? '#dis' : ''}`),
-        selected: q('[aria-selected="true"]').map(text),
+        // 이름 차례: name → aria-label → 작성자 id(만든 칸의 id 는 두 쪽이 다르게 짓는다) → type
+        values: q('input, textarea, select').map(i => `${i.name || i.getAttribute('aria-label') || (i.id && !i.hasAttribute('data-cherrie-part') ? i.id : '') || i.type}=${i.type === 'checkbox' || i.type === 'radio' ? i.checked : i.value}${i.getAttribute('aria-invalid') === 'true' ? '!' : ''}${i.disabled ? '#dis' : ''}`),
+        // 닫힌 popover 안(옛 시각 목록은 닫은 뒤에도 지난 열림의 고름을 남긴다)은 보이지 않으므로 세지 않는다
+        selected: q('[aria-selected="true"]').filter(e => !e.closest('[popover]:not(:popover-open)')).map(text),
         current: q('[aria-current]:not([aria-current="false"])').map(e => `${e.getAttribute('aria-current')}:${text(e)}`),
         pressed: q('[aria-pressed="true"]').map(text),
         valuetext: q('[aria-valuetext], [aria-valuenow]').map(e => e.getAttribute('aria-valuetext') || e.getAttribute('aria-valuenow')),
-        invalid: q('[aria-invalid="true"]').length
+        invalid: q('[aria-invalid="true"]').length,
+        // 초점: 뿌리 안 조작 요소 가운데 몇째인가(헤드리스가 만든 칸은 id 가 있어 active 의 #id 가 옛과 다르다. 자리로 견준다). 단추는 글자와 꺼짐
+        focus: q('input:not([type=hidden]), textarea, select, button').indexOf(document.activeElement),
+        buttons: q('button').map(b => `${text(b)}${b.disabled ? '#dis' : ''}${b.hidden ? '#hid' : ''}`)
       };
     }),
     // 보이는 오류 문장(필드 묶음 어디에 붙든)

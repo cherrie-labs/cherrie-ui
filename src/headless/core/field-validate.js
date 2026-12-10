@@ -1,9 +1,229 @@
-/* 자리표시 — 입력 부품 묶음(0.2 7단계 input)에서 옮기는 중. 옛 행동: src/js/field.js */
-import { createMachine, bundle } from "./machine.js";
+/* Field(폼 검사) — 제출할 때 틀린 칸에 오류 문장과 흔들림. DOM 을 모른다. 옛 행동: src/js/field.js
+   <form data-cherrie="field-validate">. 폼의 submit 을 잡기 단계(capture)에서 먼저 듣는다. 틀린 칸이 있으면 submit 을 멈추고
+   (preventDefault + stopImmediatePropagation) 폼에 cherrie-field-validate:invalid 를 올린다. 모두 맞으면 :valid 를 올리고 submit 은 이어진다.
+   - 칸(control)은 모음 부위이고 live 다: 연결 층이 이벤트마다 다시 찾고 validity 를 읽어 EventInfo.items 로 넘긴다.
+     브라우저 상태(validity, 다른 부품이 setCustomValidity 로 건 오류)는 속성 변화로 알 수 없기 때문이다.
+   - 오류 칸(error)은 칸마다 하나씩 만들어 넣는다(generate.each). 자리는 칸을 감싼 [data-cherrie-part="field"] 끝, 없으면 칸 바로 뒤.
+     라디오 묶음은 같은 name 의 첫 칸에만 오류 칸을 두고 묶음의 칸들이 함께 가리킨다.
+   - 틀린 칸: aria-invalid="true" 와 data-invalid 를 함께(core/field-error.js). 이 검사가 건드리지 않은 칸은 손대지 않는다(다른 부품의 몫).
+   - 흔들림은 효과 replay(data-shake). 대상은 칸에서 가장 가까운 [data-cherrie-part="wrap"](없으면 칸 자신). */
 
-/** @type {import("./contract").ComponentSpec} */
+import { createMachine, bundle, ref } from "./machine.js";
+import { errorProps, errorChildren, describedBy, invalidAttrs } from "./field-error.js";
+
+/** @typedef {import("./contract").ComponentSpec} ComponentSpec */
+/** @typedef {import("./contract").MachineInit} MachineInit */
+
+/**
+ * 칸 하나를 읽은 것
+ * @typedef {{ key: string, id?: string, name?: string, type?: string, required?: boolean, disabled?: boolean, willValidate?: boolean,
+ *   valid?: boolean, customError?: boolean, valueMissing?: boolean, message?: string, checked?: boolean, value?: string,
+ *   errorMissing?: string, errorInvalid?: string, error?: string, describedby?: string }} Control
+ * 칸마다의 표시. on: 지금 틀렸나, text: 오류 문장(숨겨도 남긴다)
+ * @typedef {{ on: boolean, text: string }} Mark
+ * @typedef {{ controls: Control[], marks: Record<string, Mark> }} FieldState
+ */
+
+const DEFAULT_MISSING = "필수 항목입니다. 값을 입력해 주세요.";
+const DEFAULT_INVALID = "형식이 올바르지 않습니다. 다시 확인해 주세요.";
+
+/** 검사할 칸: 꺼진 칸은 빼고, 체크·라디오는 필수일 때만, 나머지는 필수이거나 브라우저 검사 대상일 때 */
+export function checkable(c) {
+  if (c.disabled) return false;
+  if (c.type === "checkbox" || c.type === "radio") return !!c.required;
+  return !!(c.required || c.willValidate);
+}
+
+/** 비었나. 체크·라디오는 값이 늘 있으므로 체크 여부(라디오는 묶음의 valueMissing)로 가린다 */
+const empty = c => (c.type === "checkbox" ? !c.checked
+  : c.type === "radio" ? !!c.valueMissing
+    : String(c.value || "").trim() === "" || !!c.valueMissing);
+
+/** 틀렸나. 다른 부품이 건 setCustomValidity 오류가 먼저. 빈 칸은 필수일 때만 틀림, 값이 있으면 꼴 검사 */
+export function bad(c) {
+  if (c.customError) return true;
+  if (c.type === "checkbox" || c.type === "radio") return empty(c);
+  if (String(c.value || "").trim() === "") return !!c.required;
+  return c.valid === false;
+}
+
+/** 오류 문장: 다른 부품이 건 문장 → data-error-missing / data-error-invalid → data-error → 기본 문장 */
+export function messageOf(c) {
+  if (c.customError && c.message) return c.message;
+  const isEmpty = empty(c);
+  return (isEmpty ? c.errorMissing : c.errorInvalid) || c.error || (isEmpty ? DEFAULT_MISSING : DEFAULT_INVALID);
+}
+
+const READ = {
+  id: { attr: "id" },
+  name: { attr: "name" },
+  type: { prop: "type" },
+  required: { prop: "required" },
+  disabled: { prop: "disabled" },
+  willValidate: { prop: "willValidate" },
+  valid: { prop: "validity.valid" },
+  customError: { prop: "validity.customError" },
+  valueMissing: { prop: "validity.valueMissing" },
+  message: { prop: "validationMessage" },
+  checked: { prop: "checked" },
+  value: { prop: "value" },
+  errorMissing: { attr: "data-error-missing" },
+  errorInvalid: { attr: "data-error-invalid" },
+  error: { attr: "data-error" },
+  describedby: { attr: "aria-describedby" }
+};
+
+/** @type {ComponentSpec} */
 export const fieldValidate = {
   name: "field-validate",
-  parts: { root: { find: [{ self: true }], tag: "div" } },
-  create: () => createMachine({ initial: {}, transition: s => s, props: () => bundle() })
+  parts: {
+    root: { find: [{ self: true }], tag: "form" },
+    control: {
+      find: [{ native: "input:not([type=hidden]):not([type=submit]):not([type=button]):not([type=reset]):not([type=image]), select, textarea" }],
+      many: true,
+      live: true,
+      tag: "input",
+      read: /** @type {any} */ (READ)
+    },
+    error: {
+      generate: {
+        tag: "div", each: "control", near: "control", closest: "[data-cherrie-part=field]", where: "append",
+        fallback: [{ near: "control", where: "after" }]
+      }
+    }
+  },
+  create: init => createFieldValidate(init)
 };
+
+/** @param {MachineInit} init */
+export function createFieldValidate(init) {
+  /** @type {FieldState} */
+  const initial = { controls: /** @type {Control[]} */ (init.items.control || []), marks: {} };
+
+  /** 오류 칸을 가진 칸의 열쇠: 라디오는 같은 name 의 첫 칸 */
+  function boxKey(controls, c) {
+    if (c.type !== "radio" || !c.name) return c.key;
+    const first = controls.find(x => x.type === "radio" && x.name === c.name);
+    return first ? first.key : c.key;
+  }
+  const boxId = (controls, key) => {
+    const c = controls.find(x => x.key === key);
+    return `${(c && c.id) || `cherrie-field-${key}`}-err`;
+  };
+
+  /** 지금 칸들로 표시를 다시 매긴다. 오류 칸은 묶음에서 하나라도 틀리면 보인다 */
+  function remark(controls, marks, flags) {
+    /** @type {Record<string, Mark>} */
+    const next = { ...marks };
+    Object.entries(flags).forEach(([key, on]) => {
+      const c = controls.find(x => x.key === key);
+      if (!c) return;
+      next[key] = { on, text: on ? messageOf(c) : (next[key] ? next[key].text : "") };
+    });
+    return next;
+  }
+
+  /** @param {FieldState} s */
+  function transition(s, e, fx) {
+    switch (e.type) {
+      case "$items": {
+        if (e.part !== "control") return s;
+        return { ...s, controls: /** @type {Control[]} */ (e.items) };
+      }
+      case "submit": {
+        const controls = /** @type {Control[]} */ (e.controls || s.controls);
+        const flags = {};
+        const invalid = [];
+        controls.filter(checkable).forEach(c => {
+          const b = bad(c);
+          if (b || s.marks[c.key]) flags[c.key] = b;
+          if (b) invalid.push(c);
+        });
+        const next = { controls, marks: remark(controls, s.marks, flags) };
+        if (!invalid.length) {
+          fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:valid` });
+          return next;
+        }
+        fx.push({ type: "focus", target: ref("control", invalid[0].key) });
+        fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:invalid`, detail: { fields: invalid.map(c => ref("control", c.key)) } });
+        invalid.forEach(c => fx.push({ type: "replay", target: ref("control", c.key), attr: "data-shake", closest: "[data-cherrie-part=wrap]" }));
+        return next;
+      }
+      case "edit": {
+        // 고치는 중: 이 검사가 틀렸다고 한 칸이 맞아지면 지운다(라디오는 묶음 전부)
+        const controls = /** @type {Control[]} */ (e.controls || s.controls);
+        const c = controls.find(x => x.key === e.key);
+        if (!c) return { ...s, controls };
+        const group = c.type === "radio" && c.name ? controls.filter(x => x.type === "radio" && x.name === c.name) : [c];
+        const flags = {};
+        group.forEach(x => { if (s.marks[x.key] && s.marks[x.key].on && !bad(x)) flags[x.key] = false; });
+        return Object.keys(flags).length ? { controls, marks: remark(controls, s.marks, flags) } : { ...s, controls };
+      }
+      default:
+        return s;
+    }
+  }
+
+  /** 칸의 오류 칸이 보이나: 그 칸을 가리키는 묶음(라디오) 가운데 하나라도 틀렸나 */
+  function boxOn(s, key) {
+    return s.controls.some(c => boxKey(s.controls, c) === key && s.marks[c.key] && s.marks[c.key].on);
+  }
+  function boxText(s, key) {
+    const c = s.controls.find(x => boxKey(s.controls, x) === key && s.marks[x.key] && s.marks[x.key].on);
+    const m = s.marks[c ? c.key : key];
+    return m ? m.text : "";
+  }
+
+  /** @param {FieldState} s */
+  function props(s, part, key, send) {
+    switch (part) {
+      case "root": {
+        const live = info => (info.items && info.items.control) || undefined;
+        return {
+          ...bundle({ novalidate: true }, {
+            submit: (ev, info) => {
+              if (!info.self || info.noValidate) return;
+              const controls = live(info) || s.controls;
+              // 폼 자신과 그 뒤 듣개(앱의 submit 처리기)에 닿기 전에 멈춘다
+              if (controls.some(c => checkable(c) && bad(c))) {
+                ev.preventDefault();
+                if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+              }
+              send({ type: "submit", controls });
+            },
+            input: (ev, info) => { if (info.targetKey) send({ type: "edit", key: info.targetKey, controls: live(info) }); },
+            change: (ev, info) => { if (info.targetKey) send({ type: "edit", key: info.targetKey, controls: live(info) }); }
+          }),
+          capture: ["submit"]
+        };
+      }
+      case "control": {
+        const m = key !== undefined ? s.marks[key] : undefined;
+        if (!m) return bundle();
+        const c = s.controls.find(x => x.key === key);
+        const id = boxId(s.controls, boxKey(s.controls, c || { key }));
+        return bundle({ ...invalidAttrs(m.on), "aria-describedby": describedBy(c && c.describedby, id, m.on) });
+      }
+      case "error": {
+        if (key === undefined) return null;
+        const c = s.controls.find(x => x.key === key);
+        if (!c || boxKey(s.controls, c) !== key) return null;
+        const made = s.controls.some(x => boxKey(s.controls, x) === key && s.marks[x.key]);
+        return errorProps(boxId(s.controls, key), boxOn(s, key) ? boxText(s, key) || " " : "", made);
+      }
+      default:
+        return bundle();
+    }
+  }
+
+  return createMachine({
+    initial,
+    transition,
+    props,
+    children: (s, part, send, key) => (part === "error" && key !== undefined ? errorChildren(boxText(s, key)) : undefined),
+    api: (send, get) => ({
+      /** 지금 틀렸다고 표시한 칸의 열쇠 */
+      invalid: () => Object.entries(get().marks).filter(([, m]) => m.on).map(([k]) => k)
+    })
+  });
+}

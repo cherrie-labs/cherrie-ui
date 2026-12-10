@@ -1,0 +1,91 @@
+/* 생성물 — 고치지 않는다. 원천: src/partmap/tag-input.json + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */
+import * as React from "react";
+import { tagInput as spec } from "../headless/core/index.js";
+import { createComponent } from "../headless/react/index.js";
+import { describe } from "../design/decorate.js";
+import { cx, icon } from "./shared.js";
+
+const h = React.createElement;
+const H = createComponent(spec, { decorate: describe, displayName: "TagInput" });
+
+/** 헤드리스 부위 tags. 헤드리스가 입력 칸 앞에 만드는 태그 자리(display: contents) */
+const TagInputTags = React.forwardRef(function TagInputTags({ className, children, ...props }, ref) {
+  return h(H.Tags, { ...props, ref, className: cx(className) }, children);
+});
+TagInputTags.displayName = "TagInput.Tags";
+
+/** 헤드리스 부위 values. 헤드리스가 만드는 폼 값 칸 묶음(맞는 태그마다 숨은 input) */
+const TagInputHiddenValues = React.forwardRef(function TagInputHiddenValues({ className, children, ...props }, ref) {
+  return h(H.Values, { ...props, ref, className: cx(className) }, children);
+});
+TagInputHiddenValues.displayName = "TagInput.HiddenValues";
+
+/** 헤드리스 부위 error. 헤드리스가 만드는 오류 문장 칸 */
+const TagInputError = React.forwardRef(function TagInputError({ className, children, ...props }, ref) {
+  return h(H.Error, { ...props, ref, className: cx("cherrie-field__error", className) }, children);
+});
+TagInputError.displayName = "TagInput.Error";
+
+/** 헤드리스 부위 listbox. 제안이 있을 때만 만든다 */
+const TagInputListbox = React.forwardRef(function TagInputListbox({ className, children, ...props }, ref) {
+  return h(H.Listbox, { ...props, ref, className: cx("cherrie-listbox", className) }, children);
+});
+TagInputListbox.displayName = "TagInput.Listbox";
+
+/** 헤드리스 부위 live. 결과 수·지운 태그를 읽어 주는 알림 칸. 제안이 있을 때만 만든다 */
+const TagInputLive = React.forwardRef(function TagInputLive({ className, children, ...props }, ref) {
+  return h(H.Live, { ...props, ref, className: cx(className) }, children);
+});
+TagInputLive.displayName = "TagInput.Live";
+
+/** 디자인만의 부위(div). 필드 묶음. 오류 문장이 이 묶음 끝에 붙는다 */
+const TagInputField = React.forwardRef(function TagInputField({ as, className, children, ...props }, ref) {
+  return h(as || "div", { ...props, ref, className: cx("cherrie-field", className) }, children == null ? children : h(H.Scope, { ranks: {"error":0} }, children), h(H.Slot, { part: "error", rank: 0, render: TagInputError }));
+});
+TagInputField.displayName = "TagInput.Field";
+
+/** 헤드리스 부위 root */
+const TagInputRoot = React.forwardRef(function TagInputRoot({ className, children, ...props }, ref) {
+  return h(H.Root, { ...props, ref, className: cx("cherrie-tag-input", className) }, children, h(TagInputHiddenValues), h(TagInputListbox), h(TagInputLive));
+});
+TagInputRoot.displayName = "TagInput.Root";
+
+/** 헤드리스 부위 control. 칸 틀. 빈 곳을 누르면 입력 칸에 초점. 중복·상한에 걸리면 흔들린다(data-shake) */
+const TagInputControl = React.forwardRef(function TagInputControl({ className, children, ...props }, ref) {
+  return h(React.Fragment, null, h(H.Control, { ...props, ref, className: cx("cherrie-tag-input__control", className) }, children == null ? children : h(H.Scope, { ranks: {"error":1} }, children)), h(H.Slot, { part: "error", rank: 1, render: TagInputError }));
+});
+TagInputControl.displayName = "TagInput.Control";
+
+/** 헤드리스 부위 input */
+const TagInputInput = React.forwardRef(function TagInputInput({ className, children, ...props }, ref) {
+  return h(React.Fragment, null, h(TagInputTags), h(H.Input, { "type": "text", ...props, ref, className: cx("cherrie-tag-input__input", className) }, children));
+});
+TagInputInput.displayName = "TagInput.Input";
+
+/** 헤드리스 부위 source. 제안 목록의 원천 */
+const TagInputSource = React.forwardRef(function TagInputSource({ className, children, ...props }, ref) {
+  return h(H.Source, { "hidden": true, ...props, ref, className: cx("cherrie-tag-input__source", className) }, children);
+});
+TagInputSource.displayName = "TagInput.Source";
+
+/** 헤드리스 부위 sourceOption */
+const TagInputOption = React.forwardRef(function TagInputOption({ className, children, ...props }, ref) {
+  return h(H.SourceOption, { ...props, ref, className: cx(className) }, children);
+});
+TagInputOption.displayName = "TagInput.Option";
+
+/** 공급자. DOM 을 그리지 않는다. 옵션(disabled, readOnly, max, validate, pattern, invalidText, initial, name, placeholder, describedBy)·제어 값(value)·on<사건> 을 prop 으로 받는다 */
+export function TagInput(props) {
+  return h(H, props);
+}
+// 만들어 넣는 부위(Tags, HiddenValues, Error, Listbox, Live)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
+Object.assign(TagInput, {
+  Field: TagInputField,
+  Root: TagInputRoot,
+  Control: TagInputControl,
+  Input: TagInputInput,
+  Source: TagInputSource,
+  Option: TagInputOption,
+  useApi: H.useApi,
+  Headless: H
+});

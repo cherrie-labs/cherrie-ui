@@ -129,7 +129,20 @@ export function start(specs, opts = {}) {
         if (p) targetParts.push(p);
         if (n === el) break;
       }
+      // 이벤트 처리 직전에 다시 읽는 모음 부위(PartSpec.live)와 대상이 든 항목의 열쇠. 계약 변경(0.2 7단계 input)
+      /** @type {Record<string, any[]> | undefined} */
+      let items;
+      const live = Object.entries(inst.spec.parts).filter(([, ps]) => ps.many && ps.live);
+      if (live.length) { findAll(inst); items = {}; live.forEach(([name]) => { /** @type {any} */ (items)[name] = readItems(inst, name); }); }
+      let targetKey;
+      for (let n = target; n && n.nodeType === 1; n = n.parentElement) {
+        const p = inst.partByEl.get(n);
+        if (p && inst.spec.parts[p] && inst.spec.parts[p].many) { targetKey = keyOf(n); break; }
+        if (n === el) break;
+      }
       return {
+        ...(items ? { items } : {}),
+        ...(targetKey ? { targetKey } : {}),
         self: target === el,
         relatedInside: !!related && inst.root.contains(related),
         targetParts,
@@ -175,6 +188,53 @@ export function start(specs, opts = {}) {
     inst.partByEl.set(el, name);
   }
 
+  /**
+   * 모음 항목(generate.each 부위)마다 하나씩 만들어 넣는다. 자리는 그 항목(near 가 each 이면)이나 near 부위에서 closest·up 으로 찾는다.
+   * props(부위, 항목 열쇠)가 null 이면 그 항목의 요소는 없어야 한다. 항목이 빠지면 뺀다. 계약 변경(0.2 7단계 input)
+   * @returns {Array<[string, Element]>}
+   */
+  function placeEach(inst, name) {
+    const g = /** @type {any} */ (inst.spec.parts[name].generate);
+    if (!inst.each) inst.each = new Map();
+    if (!inst.each.has(name)) inst.each.set(name, new Map());
+    /** @type {Map<string, Element>} */
+    const made = inst.each.get(name);
+    const items = /** @type {Element[]} */ (inst.els.get(g.each) || []);
+    const keep = new Set();
+    /** @type {Array<[string, Element]>} */
+    const out = [];
+    items.forEach(item => {
+      const key = keyOf(item);
+      let el = made.get(key);
+      if (!inst.machine.props(name, key)) { if (el) { el.remove(); made.delete(key); } return; }
+      keep.add(key);
+      if (!el || !el.isConnected) {
+        let base = null, where = g.where;
+        for (const at of [g, ...(g.fallback || [])]) {
+          base = at.near === g.each ? item : single(inst.els.get(at.near));
+          if (base && at.closest) base = base.closest(at.closest);
+          for (let i = 0; base && i < (at.up || 0); i++) base = base.parentElement;
+          if (base) { where = at.where; break; }
+        }
+        if (!base) return;
+        if (!el) {
+          el = createElement(/** @type {Document} */ (base.ownerDocument), g.tag);
+          made.set(key, el);
+          generatedEls.add(el);
+          inst.partByEl.set(el, name);
+          decorate({ component: inst.spec.name, part: name, element: el });
+        }
+        if (where === "append") base.appendChild(el);
+        else if (where === "prepend") base.insertBefore(el, base.firstChild);
+        else if (where === "before") base.before(el);
+        else base.after(el);
+      }
+      out.push([key, el]);
+    });
+    made.forEach((el, key) => { if (!keep.has(key)) { el.remove(); made.delete(key); } });
+    return out;
+  }
+
   function flush(inst) {
     if (inst.flushing) { inst.again = true; return; }
     inst.flushing = true;
@@ -199,6 +259,15 @@ export function start(specs, opts = {}) {
         /** @type {Array<[Element, any]>} */
         const fills = [];
         Object.entries(inst.spec.parts).forEach(([name, ps]) => {
+          // 모음 항목마다 하나씩 만들어 넣는 부위(generate.each). 계약 변경(0.2 7단계 input)
+          if (ps.generate && ps.generate.each) {
+            placeEach(inst, name).forEach(([key, el]) => {
+              add(el, inst.machine.props(name, key));
+              const kids = inst.machine.children(name, key);
+              if (kids !== undefined) fills.push([el, kids]);
+            });
+            return;
+          }
           placeGenerated(inst, name);
           const v = inst.els.get(name);
           if (ps.many) {
@@ -224,11 +293,18 @@ export function start(specs, opts = {}) {
   /** @param {Ref} r */
   function resolver(inst) {
     return r => {
+      // 항목마다 만들어 넣은 부위(generate.each)는 항목 열쇠로 부른다
+      if (inst.each && inst.each.has(r.$part)) {
+        const made = inst.each.get(r.$part);
+        return r.key === undefined ? [...made.values()] : made.get(r.key) || null;
+      }
       const v = inst.els.get(r.$part);
       if (r.key === undefined) return v || null;
       if (Array.isArray(v)) return v.find(el => itemKeys.get(el) === r.key) || null;
       // 만들어 넣은 내용 안의 요소(목록 상자 옵션)는 id 로 부른다
       const host = v ? /** @type {Element} */ (v) : inst.root;
+      // [ 로 시작하는 열쇠는 그 부위 안에서 찾는 속성 선택자다(id 를 달지 않는 VNode 요소). 계약 변경(0.2 7단계 input)
+      if (r.key.startsWith("[")) return host.querySelector(r.key);
       return host.ownerDocument.getElementById(r.key) || null;
     };
   }
@@ -269,6 +345,7 @@ export function start(specs, opts = {}) {
     inst.runner.destroy();
     inst.machine.destroy();
     inst.generated.forEach(el => el.remove());
+    if (inst.each) inst.each.forEach(made => made.forEach(el => el.remove()));
     // 이 부품의 몫만 뗀다. 같은 요소를 맡은 다른 부품의 속성·처리기는 남는다
     inst.els.forEach(v => (Array.isArray(v) ? v : v ? [v] : []).forEach(el => restore(el, inst)));
     const there = mounted.get(inst.root);

@@ -1,14 +1,132 @@
-// TextField — 입력 부품 묶음(0.2 7단계 input)의 시험 자료. 옛 행동 스크립트: src/js/field.js
+// TextField — 입력 부품 묶음(0.2 7단계 input)의 시험 자료. 옛 행동 스크립트: src/js/field.js(폼 검사 field-validate)
 // steps: 미리보기(옛)와 헤드리스 쪽에서 같은 걸음을 돌려 견주는 장면(tools/headless/scenarios.mjs 의 꼴)
 // edits: 헤드리스 쪽 미리보기 마크업에 더하는 것(tools/headless/serve.mjs MARKUP_EDITS 의 꼴)
 // coreTests: 코어 단위 시험(tools/headless/test-core.mjs 가 부른다)
+import assert from 'node:assert/strict';
+import { fieldValidate, bad, messageOf, checkable } from '../../../src/headless/core/field-validate.js';
 
 export const script = 'field.js';
-export const edits = [];
+// 오류 칸의 자리: 옛 스크립트는 .cherrie-field 끝에 둔다. 헤드리스는 클래스를 읽지 않으므로 묶음에 부위 표시를 단다
+export const edits = [
+  { part: null, from: /<div class="cherrie-field">(\s*<label class="cherrie-field__label" for="su-)/g, to: '<div class="cherrie-field" data-cherrie-part="field">$1' }
+];
+
+const submit = p => p.click('#pv-form button[type=submit]');
+
 /** @param {{ click: Function, press: Function, focus: Function, type: Function, fill: Function, exitWait: object }} h */
-export const steps = h => [];
+export const steps = h => [
+  ['비워 두고 가입하기: 두 칸에 오류, 첫 칸에 초점', submit, { wait: 400, shot: true }],
+  ['이름을 쓰면 그 칸의 오류가 사라진다', p => p.fill('#su-name', '김하늘'), { wait: 50 }],
+  ['꼴이 틀린 이메일로 다시 제출', async p => { await p.fill('#su-mail', 'abc'); await submit(p); }, { wait: 400, shot: true }],
+  ['다른 부품이 setCustomValidity 로 건 오류도 틀림으로 본다', async p => {
+    await p.evaluate(() => document.getElementById('su-name').setCustomValidity('이미 쓰는 이름입니다.'));
+    await submit(p);
+  }, { wait: 400 }],
+  ['오류를 풀고 이메일을 고치면 제출된다', async p => {
+    await p.evaluate(() => document.getElementById('su-name').setCustomValidity(''));
+    await p.fill('#su-name', '김하늘');
+    await p.fill('#su-mail', 'sky@example.com');
+    await submit(p);
+  }, { wait: 400, shot: true }]
+];
+
 /** @param {{ test: Function, ev: Function, info: Function, fire: Function, types: Function, sharedScope: Function }} t */
-export function coreTests(t) {}
+export function coreTests(t) {
+  const { test, ev, info, fire, types } = t;
+  const text = (o = {}) => ({ type: 'text', required: true, willValidate: true, valid: true, value: '', ...o });
+  const init = controls => ({ name: 'field-validate', options: {}, ids: {}, items: { control: controls }, idBase: 'f' });
+  const submitWith = (m, controls) => {
+    const e = ev();
+    let immediate = false;
+    e.stopImmediatePropagation = () => { immediate = true; };
+    fire(m, 'root', 'submit', e, info({ self: true, items: { control: controls } }));
+    return { e, immediate };
+  };
+
+  test('Field: 칸 고르기·틀림·문장(옛 field.js 와 같은 규칙)', () => {
+    assert.equal(checkable({ type: 'checkbox', required: false }), false);
+    assert.equal(checkable({ type: 'text', willValidate: true }), true);
+    assert.equal(checkable({ type: 'text', disabled: true, required: true }), false);
+    assert.equal(bad(text()), true);
+    assert.equal(bad(text({ required: false })), false);
+    assert.equal(bad(text({ value: 'abc', valid: false })), true);
+    assert.equal(messageOf(text()), '필수 항목입니다. 값을 입력해 주세요.');
+    assert.equal(messageOf(text({ value: 'x', valid: false, errorInvalid: '메일 꼴' })), '메일 꼴');
+    assert.equal(messageOf(text({ value: 'x', valid: false, error: '공통' })), '공통');
+  });
+
+  test('Field: 틀린 칸이 있으면 submit 을 멈추고 첫 칸에 초점, invalid 에 칸들, 흔들림', () => {
+    const controls = [text({ key: 'a', id: 'su-name' }), text({ key: 'b', id: 'su-mail', value: 'ok@x.y' })];
+    const m = fieldValidate.create(init(controls));
+    assert.equal(m.props('root').attrs.novalidate, true);
+    assert.deepEqual(m.props('root').capture, ['submit']);
+    const { e, immediate } = submitWith(m, controls);
+    assert.equal(e.prevented, true);
+    assert.equal(immediate, true);
+    const fx = m.takeEffects();
+    assert.deepEqual(types(fx), ['focus', 'emit', 'replay']);
+    assert.deepEqual(fx[0].target, { $part: 'control', key: 'a' });
+    assert.deepEqual(fx[1].detail.fields, [{ $part: 'control', key: 'a' }]);
+    assert.equal(fx[2].attr, 'data-shake');
+    const a = m.props('control', 'a').attrs;
+    assert.equal(a['aria-invalid'], 'true');
+    assert.equal(a['data-invalid'], true);
+    assert.equal(a['aria-describedby'], 'su-name-err');
+    assert.deepEqual(m.props('control', 'b').attrs, {}, '건드린 적 없는 칸은 손대지 않는다');
+    assert.equal(m.props('error', 'a').attrs.hidden, false);
+    assert.equal(m.props('error', 'b'), null);
+    assert.equal(m.children('error', 'a')[1].children[0], '필수 항목입니다. 값을 입력해 주세요.');
+  });
+
+  test('Field: 다른 부품이 setCustomValidity 로 건 오류(customError)도 틀림이고 그 문장을 쓴다', () => {
+    const controls = [text({ key: 'u', type: 'file', required: false, value: '', customError: true, valid: false, message: '파일을 하나 이상 올려 주세요.' })];
+    const m = fieldValidate.create(init(controls));
+    const { e } = submitWith(m, controls);
+    assert.equal(e.prevented, true);
+    assert.equal(m.children('error', 'u')[1].children[0], '파일을 하나 이상 올려 주세요.');
+  });
+
+  test('Field: 고쳐서 맞아지면 오류를 지운다(aria-invalid="false", 오류 칸 숨김, describedby 에서 뺌). 모두 맞으면 valid', () => {
+    const controls = [text({ key: 'a', id: 'n', describedby: 'n-help' })];
+    const m = fieldValidate.create(init(controls));
+    submitWith(m, controls);
+    assert.equal(m.props('control', 'a').attrs['aria-describedby'], 'n-help n-err');
+    m.takeEffects();
+    const fixed = [{ ...controls[0], value: '김하늘', describedby: 'n-help n-err' }];
+    fire(m, 'root', 'input', ev(), info({ targetKey: 'a', items: { control: fixed } }));
+    const a = m.props('control', 'a').attrs;
+    assert.equal(a['aria-invalid'], 'false');
+    assert.equal(a['data-invalid'], false);
+    assert.equal(a['aria-describedby'], 'n-help');
+    assert.equal(m.props('error', 'a').attrs.hidden, true);
+    const { e } = submitWith(m, fixed);
+    assert.equal(e.prevented, false);
+    assert.deepEqual(m.takeEffects().map(f => f.name), ['cherrie-field-validate:valid']);
+  });
+
+  test('Field: formnovalidate 단추로 낸 제출과 폼 밖에서 올라온 submit 은 보지 않는다', () => {
+    const controls = [text({ key: 'a' })];
+    const m = fieldValidate.create(init(controls));
+    const e1 = fire(m, 'root', 'submit', ev(), info({ self: true, noValidate: true, items: { control: controls } }));
+    const e2 = fire(m, 'root', 'submit', ev(), info({ self: false, items: { control: controls } }));
+    assert.equal(e1.prevented || e2.prevented, false);
+    assert.deepEqual(m.takeEffects(), []);
+  });
+
+  test('Field: 라디오 묶음은 첫 칸에만 오류 칸을 두고, 하나를 고르면 묶음 전체가 풀린다(옛 결함: 고른 묶음의 다른 칸도 틀렸다)', () => {
+    const r = (key, o = {}) => ({ key, id: key, name: 'plan', type: 'radio', required: true, valueMissing: true, checked: false, ...o });
+    const controls = [r('r1'), r('r2')];
+    const m = fieldValidate.create(init(controls));
+    submitWith(m, controls);
+    assert.notEqual(m.props('error', 'r1'), null);
+    assert.equal(m.props('error', 'r2'), null);
+    assert.equal(m.props('control', 'r2').attrs['aria-describedby'], 'r1-err');
+    const picked = [r('r1', { valueMissing: false }), r('r2', { valueMissing: false, checked: true })];
+    fire(m, 'root', 'change', ev(), info({ targetKey: 'r2', items: { control: picked } }));
+    assert.equal(m.props('control', 'r1').attrs['aria-invalid'], 'false');
+    assert.equal(m.props('error', 'r1').attrs.hidden, true);
+  });
+}
 /** React 쪽(tools/react/pages/input/TextField.jsx)이 있으면 true. 아이콘: React 쪽이 쓰는 대응표 밖 아이콘 */
 export const react = false;
 export const icons = [];

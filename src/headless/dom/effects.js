@@ -21,6 +21,9 @@ const EXIT_FALLBACK_MS = 600;
 export function createEffectRunner(io) {
   const timers = new Map();
   const exits = new Set();
+  /** @type {Map<string, () => void>} 지켜보는 미디어 쿼리(media 효과) */
+  const medias = new Map();
+  const stopMedia = id => { const off = medias.get(id); if (off) { off(); medias.delete(id); } };
   let dead = false;
 
   /** @returns {any} */
@@ -138,6 +141,7 @@ export function createEffectRunner(io) {
         const n = one(fx.target), list = one(fx.container);
         if (!n || !list) return;
         const m = fx.margin || 0;
+        if (fx.center) { list.scrollTop = Math.max(0, n.offsetTop - list.clientHeight / 2 + n.offsetHeight / 2); return; }
         const top = n.offsetTop, bottom = top + n.offsetHeight;
         if (top < list.scrollTop) list.scrollTop = top - m;
         else if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight + m;
@@ -160,7 +164,9 @@ export function createEffectRunner(io) {
         if (!el) { send(fx.then); return; }
         const detail = {};
         Object.entries(fx.detail || {}).forEach(([k, v]) => {
-          detail[k] = v && typeof v === "object" && "$part" in v ? one(/** @type {Ref} */ (v)) : v;
+          // 최상위 Ref 와 Ref 의 배열(파일 올리기의 rows, 폼 검사의 fields)은 요소로 바꾼다. 배열은 계약 변경(0.2 7단계 input)
+          const isRef = x => x && typeof x === "object" && "$part" in x;
+          detail[k] = isRef(v) ? one(/** @type {Ref} */ (v)) : Array.isArray(v) && v.length && v.every(isRef) ? v.map(one) : v;
         });
         const init = { bubbles: true, cancelable: !!fx.cancelable };
         const ev = fx.native ? new Event(fx.name, init) : new CustomEvent(fx.name, { ...init, detail });
@@ -181,7 +187,8 @@ export function createEffectRunner(io) {
         all(fx.target).forEach(el => { if (typeof el.setCustomValidity === "function") el.setCustomValidity(fx.message || ""); });
         return;
       case "replay":
-        all(fx.target).forEach(el => {
+        // closest: 대상에서 가장 가까운 이 선택자의 조상(없으면 대상 자신)을 흔든다. 계약 변경(0.2 7단계 input)
+        all(fx.target).map(t => (fx.closest && t.closest(fx.closest)) || t).forEach(el => {
           el.removeAttribute(fx.attr);
           if (reducedMotion(el)) return;
           void el.offsetWidth; // 같은 움직임을 처음부터 다시 돌린다
@@ -199,6 +206,31 @@ export function createEffectRunner(io) {
         if (el) el.click();
         return;
       }
+      case "fill": {
+        // 사용자가 친 것처럼 글자를 넣는다: value 를 바꾸고 input·change 를 낸다(다른 부품이 품은 칸의 글자를 바꿀 때)
+        const el = /** @type {any} */ (one(fx.target));
+        if (!el || !("value" in el)) return;
+        el.value = fx.value;
+        const View = el.ownerDocument.defaultView;
+        el.dispatchEvent(new View.Event("input", { bubbles: true }));
+        el.dispatchEvent(new View.Event("change", { bubbles: true }));
+        return;
+      }
+      case "media": {
+        // 지켜볼 창은 첫 해석 가능한 요소의 창이 아니라 전역 창이다. 실행기는 요소 없이도 돌아야 하므로 globalThis 를 쓴다
+        stopMedia(fx.id);
+        const win = /** @type {any} */ (globalThis);
+        if (!win.matchMedia) return;
+        const mq = win.matchMedia(fx.query);
+        const fire = () => send({ type: fx.event, matches: mq.matches });
+        mq.addEventListener("change", fire);
+        medias.set(fx.id, () => mq.removeEventListener("change", fire));
+        fire();
+        return;
+      }
+      case "cancel-media":
+        stopMedia(fx.id);
+        return;
       case "reveal": {
         const el = one(fx.target);
         if (el) el.scrollIntoView({ block: fx.block || "nearest", behavior: reducedMotion(el) ? "auto" : "smooth" });
@@ -218,6 +250,7 @@ export function createEffectRunner(io) {
       timers.forEach(t => clearTimeout(t));
       timers.clear();
       exits.clear();
+      [...medias.keys()].forEach(stopMedia);
     }
   };
 }

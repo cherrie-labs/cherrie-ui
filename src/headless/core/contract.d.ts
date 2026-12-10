@@ -47,8 +47,12 @@ export interface NeutralEvent {
   readonly ctrlKey?: boolean;
   readonly metaKey?: boolean;
   readonly altKey?: boolean;
+  /** pointerdown 의 누른 단추(0 은 주 단추). 계약 변경(0.2 7단계 input) */
+  readonly button?: number;
   preventDefault(): void;
   stopPropagation(): void;
+  /** 같은 요소의 다음 듣개도 막는다(폼 검사가 앱의 submit 처리를 막을 때). React 는 전파를 막는 것으로 대신한다. 계약 변경(0.2 7단계 input) */
+  stopImmediatePropagation?(): void;
 }
 
 /** 연결 층이 요소를 보고 계산해 코어에 같이 넘기는 사실. 부품 이름과 상관없이 모든 이벤트에 같은 방법으로 채운다. */
@@ -70,6 +74,10 @@ export interface EventInfo {
   files?: Array<{ readonly name: string; readonly size: number; readonly type: string }>;
   /** submit 을 누른 단추가 formnovalidate 인가 */
   noValidate?: boolean;
+  /** live 모음 부위(PartSpec.live)를 이벤트 처리 직전에 다시 읽은 항목. 부위 이름 → 항목. 계약 변경(0.2 7단계 input) */
+  items?: Record<string, Array<{ key: string; [field: string]: unknown }>>;
+  /** 이벤트 대상(이나 그 조상)이 모음 부위의 항목이면 그 항목 열쇠. 계약 변경(0.2 7단계 input) */
+  targetKey?: string;
 }
 
 export type Handler = (event: NeutralEvent, info: EventInfo) => void;
@@ -84,6 +92,8 @@ export interface PropBundle {
   on: Partial<Record<EventName, Handler>>;
   /** 동작에 꼭 필요한 모양만(화면 낭독기 전용 숨김, anchor 이름). 키는 CSS 속성 이름 그대로(케밥) */
   style?: Record<string, string | null>;
+  /** 잡기 단계(capture)에서 들을 이벤트 이름. 같은 요소의 앱 듣개보다 먼저 불린다(폼 검사의 submit). 계약 변경(0.2 7단계 input) */
+  capture?: EventName[];
 }
 
 /* ── 연결 층이 직접 만드는 요소 ───────────────────────────── */
@@ -112,6 +122,7 @@ export interface VNode {
  */
 export interface Ref {
   $part: string;
+  /** 모음 부위면 항목 열쇠, 아니면 VNode 안 요소의 id. [ 로 시작하면 그 부위 안에서 찾는 속성 선택자(계약 변경 0.2 7단계 input) */
   key?: string;
 }
 
@@ -136,7 +147,8 @@ export type Effect =
   /** 나가는 움직임(CSS animation)이 끝나기를 기다렸다가 then 을 코어에 보낸다. 움직임 줄이기면 바로 보낸다 */
   | { type: "exit"; target: Ref; then: MachineEvent }
   | { type: "scroll-top"; target: Ref }
-  | { type: "scroll-into-view"; target: Ref; container: Ref; margin?: number }
+  /** center 면 target 을 container 가운데로 둔다(시각 목록을 열 때). 계약 변경(0.2 7단계 input) */
+  | { type: "scroll-into-view"; target: Ref; container: Ref; margin?: number; center?: boolean }
   /** anchor positioning 을 못 쓰는 브라우저에서만 target 을 anchor 아래(자리가 없으면 위)에 둔다 */
   | { type: "position"; target: Ref; anchor: Ref }
   /** 화면 낭독기 알림 칸의 글자를 비웠다가 다시 적는다(같은 문장도 다시 읽히게) */
@@ -155,14 +167,20 @@ export type Effect =
   /* 아래는 입력 부품 묶음(0.2 7단계 input)에서 더함 */
   /** 입력 칸의 setCustomValidity(message). 빈 글자면 지운다. 폼 검사(Field)가 다른 부품이 건 오류를 알아본다 */
   | { type: "validity"; target: Ref; message: string }
-  /** 한 번 도는 움직임(오류 흔들림)을 다시 돌린다: attr 를 지웠다가 다시 달고, animationend 에 지운다. 움직임 줄이기면 하지 않는다 */
-  | { type: "replay"; target: Ref; attr: string }
+  /** 한 번 도는 움직임(오류 흔들림)을 다시 돌린다: attr 를 지웠다가 다시 달고, animationend 에 지운다. 움직임 줄이기면 하지 않는다.
+      closest 면 대상에서 가장 가까운 그 선택자의 조상(없으면 대상)에 단다(폼 검사의 칸 감싸개). closest 는 계약 변경(0.2 7단계 input) */
+  | { type: "replay"; target: Ref; attr: string; closest?: string }
   /** 입력 칸의 글자를 모두 고른다(select()) */
   | { type: "select"; target: Ref }
   /** 요소를 누른다(click()). 숨긴 파일 칸의 고르기 창을 연다 */
   | { type: "pick"; target: Ref }
   /** 요소가 보이게 스크롤한다(scrollIntoView). 움직임 줄이기면 바로 간다 */
-  | { type: "reveal"; target: Ref; block?: "start" | "center" | "end" | "nearest" };
+  | { type: "reveal"; target: Ref; block?: "start" | "center" | "end" | "nearest" }
+  /** 사용자가 친 것처럼 칸에 글자를 넣는다(value 를 바꾸고 input·change 를 낸다). 묶음 부품이 품은 다른 부품의 칸을 바꿀 때. 계약 변경(0.2 7단계 input) */
+  | { type: "fill"; target: Ref; value: string }
+  /** 미디어 쿼리를 지켜본다. 붙일 때와 바뀔 때마다 { type: event, matches } 를 보낸다. 같은 id 는 바꾼다 */
+  | { type: "media"; id: string; query: string; event: string }
+  | { type: "cancel-media"; id: string };
 
 /* ── 상태 기계 ─────────────────────────────────────────────── */
 
@@ -213,8 +231,8 @@ export interface Machine<S = unknown> {
   send(event: MachineEvent): void;
   /** 부위의 속성 묶음. 만들어 넣는 부위가 지금 없어야 하면 null */
   props(part: string, key?: string): PropBundle | null;
-  /** 연결 층이 채울 자식. undefined 면 자식을 건드리지 않는다 */
-  children(part: string): Array<VNode | string> | undefined;
+  /** 연결 층이 채울 자식. undefined 면 자식을 건드리지 않는다. key 는 항목마다 만드는 부위(generate.each)의 항목 열쇠(계약 변경 0.2 7단계 input) */
+  children(part: string, key?: string): Array<VNode | string> | undefined;
   /** 쌓인 효과를 꺼낸다. 연결 층은 속성을 다 옮겨 적은 뒤에 부른다 */
   takeEffects(): Effect[];
   /**
@@ -260,10 +278,17 @@ export interface Placement {
   near: string;
   up?: number;
   where: "append" | "prepend" | "before" | "after";
+  /** 기준 요소에서 이 선택자(태그·속성 조건만)에 맞는 가장 가까운 조상(자신 포함)으로 옮긴다. 없으면 이 자리는 없다. 계약 변경(0.2 7단계 input) */
+  closest?: string;
 }
 
 export interface GenerateSpec extends Placement {
   tag: string;
+  /**
+   * 이 모음 부위의 항목마다 하나씩 만든다(폼 검사의 칸마다 오류 상자). near 가 each 와 같으면 그 항목이 기준이다.
+   * props(부위, 항목 열쇠)가 null 이면 그 항목의 요소는 없다. 바닐라만 그린다. 계약 변경(0.2 7단계 input)
+   */
+  each?: string;
   /** near 부위가 없을 때 차례로 볼 자리(예: 제목이 없는 서랍의 돌아가기 단추 → 머리 → 상자). 계약 변경(0.2 3단계 검토 반영) */
   fallback?: Placement[];
 }
@@ -273,8 +298,10 @@ export interface ReadSpec {
   /** 어느 부위에서 읽나(기본 root). 모음 항목의 read 에서는 항목 자신 */
   part?: string;
   attr?: string;
-  /** DOM 프로퍼티(disabled, readOnly, value) */
+  /** DOM 프로퍼티(disabled, readOnly, value). 점 경로(validity.valueMissing)도 된다(계약 변경 0.2 7단계 input) */
   prop?: string;
+  /** 이 선택자(태그·속성 조건만)에 맞는 첫 자손에서 읽는다(파일 올리기 행의 이름 span). 계약 변경(0.2 7단계 input) */
+  child?: string;
   /** 글자 내용(앞뒤 공백 뺌) */
   text?: true;
   /** 가장 가까운 조상 태그에서 읽기(option 의 optgroup label) */
@@ -309,6 +336,11 @@ export interface PartSpec {
   generate?: GenerateSpec;
   /** many 부위의 항목마다 읽을 필드 */
   read?: Record<string, ReadSpec>;
+  /**
+   * many 부위를 이벤트마다 다시 찾고 읽어 EventInfo.items 로 넘긴다(폼 검사가 제출 순간의 validity 를 볼 때).
+   * 브라우저 상태(validity)는 속성 변화로 알 수 없어 지켜볼 수 없다. 계약 변경(0.2 7단계 input)
+   */
+  live?: boolean;
 }
 
 /**
@@ -317,7 +349,7 @@ export interface PartSpec {
  */
 export interface ControlSpec<S = any> {
   /** 값의 꼴. 생성기가 타입을 쓸 때 읽는다(boolean → open: boolean, string → value: string | null). 동작에는 쓰지 않는다 */
-  type?: "boolean" | "string";
+  type?: "boolean" | "string" | "number";
   /** 지금 상태에서 그 값. normalize 를 거친 꼴로 돌려준다(같은 값이면 === 로 같다) */
   get(state: S): unknown;
   /** 그 값으로 바꾸는 사건. value 는 normalize 를 거친 값이다 */

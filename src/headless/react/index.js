@@ -89,20 +89,24 @@ function neutral(e) {
     ctrlKey: n.ctrlKey,
     metaKey: n.metaKey,
     altKey: n.altKey,
+    button: n.button,
     get defaultPrevented() { return !!e.defaultPrevented; },
     preventDefault() { e.preventDefault(); },
-    stopPropagation() { e.stopPropagation(); }
+    stopPropagation() { e.stopPropagation(); },
+    // React 의 합성 이벤트에는 같은 요소의 다음 처리기만 막는 길이 없다. 전파를 막아 뒤 처리기(onSubmit)가 불리지 않게 한다
+    stopImmediatePropagation() { e.stopPropagation(); }
   };
 }
 
 /* ── 이벤트 처리기와 VNode ─────────────────────────────────────── */
 
 /** 표준 이름의 처리기 묶음 → React prop. 작성자 처리기를 먼저 부르고, 작성자가 기본 동작을 막았으면 코어 처리기는 부르지 않는다 */
-function eventProps(inst, on, user) {
+function eventProps(inst, on, user, capture) {
   /** @type {Record<string, Function>} */
   const out = {};
   Object.entries(on || {}).forEach(([name, fn]) => {
-    const prop = EVENT_PROP[name];
+    // 잡기 단계(PropBundle.capture)는 onSubmitCapture 꼴. 계약 변경(0.2 7단계 input)
+    const prop = EVENT_PROP[name] && capture && capture.includes(name) ? `${EVENT_PROP[name]}Capture` : EVENT_PROP[name];
     if (!prop || !fn) return;
     const mine = user && user[prop];
     out[prop] = e => {
@@ -266,7 +270,7 @@ export function createComponent(spec, opts = {}) {
       ...normalizeAttrs(inst.links(all)),
       ...rest,
       ...normalizeAttrs(attrs),
-      ...eventProps(inst, chained, rest),
+      ...eventProps(inst, chained, rest, merged.capture),
       ref: mergeRefs(userRef, own, listen)
     };
     // 코어가 읽는 속성(항목의 role·aria-checked, 꺼짐 …)을 작성자가 주면 그것이 원천이다. 코어 묶음이 덮지 않는다

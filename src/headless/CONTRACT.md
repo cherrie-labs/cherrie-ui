@@ -19,7 +19,7 @@ Cherrie 헤드리스는 세 겹이다. 코어(`core/`)는 부품마다 상태 �
 한 요소가 부위 둘을 맡을 수 있다. 한 부품 안에서는 상자를 못 찾으면 뿌리가 상자이고, 머리의 X 단추는 닫는 단추이기도 하다. 부품 둘이 한 요소를 맡기도 한다. 메뉴 항목(`role="menuitem"`)이 `data-cherrie-open`으로 대화상자를 여는 단추이기도 한 경우다.
 
 - 연결 층은 요소마다 맡은 쪽(붙은 부품 하나)별로 묶음을 따로 보관하고, 적을 때 합친다. 한 부품 안의 부위 둘은 먼저 하나로 합친 뒤 그 부품의 몫으로 넣는다.
-- 속성은 나중에 붙은 쪽, 같은 부품 안에서는 뒤의 부위가 이긴다(`undefined`는 이기지 않는다).
+- 속성은 나중에 붙은 쪽, 같은 부품 안에서는 뒤의 부위가 이긴다(`undefined`는 이기지 않는다). 다만 `aria-invalid`는 한 쪽이라도 `"true"`면 `"true"`다(틀렸다는 판정은 합친다).
 - 같은 이벤트의 처리기는 모두 붙은 차례로 부른다. 처리기에 넘기는 `info`는 맡은 쪽마다 따로 계산한다.
 - 떼면 자기 몫만 빠진다. 자기가 적은 속성 가운데 남은 쪽이 아무도 적지 않는 것만 처음 값으로 되돌린다.
 
@@ -193,7 +193,7 @@ interface VNode { tag: string; key?: string; attrs?; style?; on?; children?: Arr
 
 - `key`가 없으면 그 부위의 요소(모음 부위면 전부).
 - 모음 부위에서 `key`는 항목 열쇠.
-- 모음이 아닌 부위에서 `key`는 그 부위가 그린 VNode 안 요소의 `id`(목록 상자 옵션).
+- 모음이 아닌 부위에서 `key`는 그 부위가 그린 VNode 안 요소의 `id`(목록 상자 옵션). `[`로 시작하면 그 부위 안에서 찾는 속성 선택자다(달력의 초점 받을 날 `[data-cherrie-part="day"][tabindex="0"]`). id를 달면 화면 낭독기·시험이 보는 이름이 바뀌는 요소에 쓴다.
 
 바닐라는 찾아 둔 요소와 만든 요소로 바꾼다. React는 부위 컴포넌트가 ref 콜백으로 등록한 요소로 바꾼다.
 
@@ -218,6 +218,8 @@ DOM이 필요한 일은 코어가 효과로 요청하고 `dom/effects.js`의 `cr
 | `select` | 입력 칸의 글자를 모두 고른다 |
 | `pick` | 요소를 누른다(숨긴 파일 칸의 고르기 창) |
 | `reveal` | 요소가 보이게 스크롤한다(움직임 줄이기면 바로) |
+| `fill` | 사용자가 친 것처럼 칸에 글자를 넣는다(value를 바꾸고 `input`·`change`를 낸다). 묶음 부품(DateTimeInput)이 품은 다른 부품의 칸을 바꿀 때 |
+| `media`, `cancel-media` | 미디어 쿼리를 지켜본다. 붙일 때와 바뀔 때마다 `{ type: event, matches }`를 보낸다(기간 칸의 두 달 달력, 1024px) |
 
 모르는 효과를 받으면 실행기는 오류를 던진다. 코어와 실행기의 판이 어긋났다는 뜻이기 때문이다.
 
@@ -252,7 +254,7 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 | 2단계 검토 반영 | Dialog 부위 `cancel` 추가. alertdialog의 첫 초점이 「발의 첫 닫는 단추」에서 「`data-autofocus` → `cancel` 부위 → 상자 자체」로 바뀜 | 위험 확인 대화상자의 취소 단추에 `data-cherrie-part="cancel"`을 단다. 없으면 초점이 상자로 간다 |
 | 4단계 검토 반영 | 제어 값은 요청-승인: `ControlSpec.type`·`normalize`·`keep`, 사건 `$controlled`·`$control`, `Machine.takeRequests()`. `createMachine`의 `controls`·`facts`·`after`. 같은 값 사건은 같은 상태. Dialog 전이를 순수하게(쌓임은 `after`). Menu 항목의 기본 `role="menuitem"`. Combobox 숨은 칸·지우기·열기 단추에 `generate.fallback`(입력 칸 뒤) | 바닐라는 없음. 요소를 그리는 연결 층은 `$controlled`·`$control`로 제어 값을 맞추고 `takeRequests()`를 `on<이름>Change`로 전한다 |
 | 4단계(React 연결 층) | `PartSpec.tag`·`also`, `ComponentSpec.controls`, `MachineInit.idBase`, 사건 `$label` 추가. 코어 이름 짓기가 `idFor(init, 이름)`으로 바뀜 | 바닐라는 없음(모두 선택 칸). 직접 그리는 연결 층은 `idBase`를 주고 `controls`로 제어 값을 맞춘다 |
-| 7단계 input | 이벤트 이름 `change`·`paste`·`submit`·`pointer*`·`drag*`·`drop`·`composition*`, `NeutralEvent`의 `keyCode`·수정 키, `EventInfo`의 `checked`·`text`·`files`·`noValidate`(`dom/facts.js`), 효과 `validity`·`replay`·`select`·`pick`·`reveal`, 찾기 `closest` | 연결 층은 새 이벤트를 프레임워크 꼴로 단다(React는 `change`를 요소에 직접). 효과 실행기는 새 효과를 한다 |
+| 7단계 input | 이벤트 이름 `change`·`paste`·`submit`·`pointer*`·`drag*`·`drop`·`composition*`, `NeutralEvent`의 `keyCode`·수정 키, `EventInfo`의 `checked`·`text`·`files`·`noValidate`(`dom/facts.js`), 효과 `validity`·`replay`·`select`·`pick`·`reveal`, 찾기 `closest`, `scroll-into-view`의 `center`, `NeutralEvent.button`, `ControlSpec.type`의 `"number"`(값 없음은 `null`). F1(날짜): `Ref.key`의 속성 선택자(`[`로 시작), 효과 `media`·`cancel-media`·`fill`, 한 요소를 여럿이 맡을 때 `aria-invalid`는 한 쪽이라도 `"true"`면 `"true"`(바닐라 연결 층). F4(파일·폼): `ReadSpec.child`·`prop` 점 경로, `PartSpec.live`와 `EventInfo.items`·`targetKey`, `PropBundle.capture`, `NeutralEvent.stopImmediatePropagation`, `GenerateSpec.each`·`Placement.closest`, `Machine.children(part, key)`, `emit` detail 의 Ref 배열, `replay`의 `closest` | 연결 층은 새 이벤트를 프레임워크 꼴로 단다(React는 `change`를 요소에 직접). 효과 실행기는 새 효과를 한다. F4: 바닐라는 `capture` 이벤트를 잡기 단계로 달고 `each` 부위를 항목마다 만든다. React는 `capture`를 `on…Capture`로 단다(`each` 부위는 그리지 않는다) |
 
 ## 요소를 그리는 연결 층(React·Vue)
 

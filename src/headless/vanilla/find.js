@@ -76,11 +76,14 @@ export function readValue(rs, el, partEl) {
   }
   let node = rs.part ? partEl(rs.part) : el;
   if (node && rs.ancestor) node = node.closest(rs.ancestor);
+  // 안쪽 요소에서 읽기(파일 올리기 행의 이름 span). 계약 변경(0.2 7단계 input)
+  if (node && rs.child) node = node.querySelector(rs.child);
   if (!node) return rs.default;
   /** @type {any} */
   let v;
   if (rs.text) v = (node.textContent || "").trim();
-  else if (rs.prop) v = /** @type {any} */ (node)[rs.prop];
+  // 점 경로(validity.valueMissing)는 차례로 따라간다. 계약 변경(0.2 7단계 input)
+  else if (rs.prop) v = rs.prop.split(".").reduce((o, k) => (o == null ? o : o[k]), /** @type {any} */ (node));
   else if (rs.attr) {
     if (rs.present) v = node.hasAttribute(rs.attr);
     else if (rs.equals !== undefined) v = node.getAttribute(rs.attr) === rs.equals;
@@ -95,7 +98,7 @@ export function readValue(rs, el, partEl) {
 export function watchedAttrs(rs, out = new Set()) {
   if (rs.any) rs.any.forEach(r => watchedAttrs(r, out));
   if (rs.attr) out.add(rs.attr);
-  if (rs.prop) out.add(rs.prop.toLowerCase());
+  if (rs.prop) out.add(rs.prop.split(".")[0].toLowerCase());
   return out;
 }
 

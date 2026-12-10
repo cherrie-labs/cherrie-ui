@@ -1,0 +1,39 @@
+/* 생성물 — 고치지 않는다. 원천: src/partmap/field-validate.json + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */
+import * as React from "react";
+import { fieldValidate as spec } from "../headless/core/index.js";
+import { createComponent } from "../headless/react/index.js";
+import { describe } from "../design/decorate.js";
+import { cx, icon } from "./shared.js";
+
+const h = React.createElement;
+const H = createComponent(spec, { decorate: describe, displayName: "FieldValidate" });
+
+/** 헤드리스 부위 error. 헤드리스가 칸마다 처음 틀릴 때 만드는 오류 문장 칸. 칸을 감싼 [data-cherrie-part="field"] 끝, 없으면 칸 바로 뒤. 바닐라만 그린다 */
+const FieldValidateError = React.forwardRef(function FieldValidateError({ className, children, ...props }, ref) {
+  return h(H.Error, { ...props, ref, className: cx("cherrie-field__error", className) }, children);
+});
+FieldValidateError.displayName = "FieldValidate.Error";
+
+/** 헤드리스 부위 root. 검사할 폼. 모양 클래스는 작성자가 고른다(cherrie-stack 등) */
+const FieldValidateForm = React.forwardRef(function FieldValidateForm({ className, children, ...props }, ref) {
+  return h(H.Root, { ...props, ref, className: cx(className) }, children);
+});
+FieldValidateForm.displayName = "FieldValidate.Form";
+
+/** 헤드리스 부위 control. 폼 안의 입력 칸(input·select·textarea). 헤드리스가 제출 때마다 다시 찾고 validity 를 읽는다. 모양은 TextField 등 각 부품의 클래스 */
+const FieldValidateControl = React.forwardRef(function FieldValidateControl({ className, children, ...props }, ref) {
+  return h(H.Control, { ...props, ref, className: cx(className) }, children);
+});
+FieldValidateControl.displayName = "FieldValidate.Control";
+
+/** 공급자. DOM 을 그리지 않는다. 옵션(없음)·제어 값(없음)·on<사건> 을 prop 으로 받는다 */
+export function FieldValidate(props) {
+  return h(H, props);
+}
+// 만들어 넣는 부위(Error)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
+Object.assign(FieldValidate, {
+  Form: FieldValidateForm,
+  Control: FieldValidateControl,
+  useApi: H.useApi,
+  Headless: H
+});

@@ -1,0 +1,24 @@
+{
+  "component": "Calendar",
+  "headless": "calendar",
+  "parts": {
+    "root": { "name": "Root", "class": "cherrie-calendar", "states": ["data-view", "data-months", "aria-disabled"], "note": "안은 헤드리스가 그린다(머리·몸·숨은 값 칸)" },
+    "head": { "vnode": true, "class": "cherrie-calendar__head", "in": "root" },
+    "prev": { "vnode": true, "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm cherrie-calendar__nav cherrie-calendar__nav--prev", "in": "head", "states": [":disabled"] },
+    "title": { "vnode": true, "class": "cherrie-btn cherrie-btn--text cherrie-btn--sm cherrie-calendar__title", "in": "head", "states": ["aria-expanded", "[hidden]"] },
+    "next": { "vnode": true, "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm cherrie-calendar__nav cherrie-calendar__nav--next", "in": "head", "states": [":disabled"] },
+    "body": { "vnode": true, "class": "cherrie-calendar__body", "in": "root" },
+    "panes": { "vnode": true, "class": "cherrie-calendar__panes", "in": "body", "states": ["data-dir", "data-enter"] },
+    "pane": { "vnode": true, "class": "cherrie-calendar__pane", "in": "panes" },
+    "grid": { "vnode": true, "class": "cherrie-calendar__grid", "in": "pane" },
+    "cell": { "vnode": true, "class": null, "in": "grid", "states": ["aria-selected", "data-range", "data-preview", "data-mark", "data-outside"] },
+    "day": { "vnode": true, "class": "cherrie-calendar__day", "in": "cell", "states": ["aria-current", "aria-disabled"] },
+    "picker": { "vnode": true, "class": "cherrie-calendar__picker", "in": "panes" },
+    "pick": { "vnode": true, "class": "cherrie-calendar__pick", "in": "picker", "states": ["aria-pressed", "aria-current", "aria-disabled"] },
+    "ghost": { "vnode": true, "class": "cherrie-calendar__ghost", "in": "body", "states": ["data-dir"], "note": "달을 넘길 때 반대로 빠지는 이전 판의 사본" }
+  },
+  "iconSlots": [
+    { "part": "prev", "icon": "caret-left" },
+    { "part": "next", "icon": "caret-right" }
+  ]
+}

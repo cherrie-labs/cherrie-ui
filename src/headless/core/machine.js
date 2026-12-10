@@ -119,7 +119,8 @@ export function createMachine(def) {
     },
     send,
     props: (part, key) => def.props(state, part, key, send),
-    children: part => (def.children ? def.children(state, part, send) : undefined),
+    // key: 항목마다 만들어 넣는 부위(generate.each)의 항목 열쇠. 계약 변경(0.2 7단계 input)
+    children: (part, key) => (def.children ? def.children(state, part, send, key) : undefined),
     takeEffects() {
       const out = queue;
       queue = [];

@@ -2,6 +2,7 @@
    - 한 요소를 여러 부품이 함께 맡을 수 있다(메뉴 항목이 대화상자를 여는 단추이기도 함). 요소마다 「맡은 쪽(owner, 붙은 부품 하나)」별로
      묶음을 따로 보관하고, 적을 때 합친다. 뗄 때는 자기 몫만 뺀다.
    - 속성: true 는 값 없이, false·null 은 지움, undefined 는 건드리지 않음. 맡은 쪽 여럿이 같은 속성을 적으면 나중에 붙은 쪽이 이긴다.
+     다만 aria-invalid 는 한 쪽이라도 "true" 면 "true" 다(틀렸다는 판정은 합친다. 묶음 부품이 안쪽 부품의 칸을 탓할 때). 계약 변경(0.2 7단계 input)
      처음 건드린 속성의 원래 값을 적어 두었다가, 그 속성을 적는 쪽이 하나도 남지 않으면 되돌린다.
    - value 는 속성이 아니라 요소의 값(property)으로 적는다.
    - 듣개: 요소·이벤트 이름마다 듣개 하나를 달고, 맡은 쪽마다의 처리기를 붙은 차례로 부른다. 처리기에 넘기는 info 도 맡은 쪽마다 따로다.
@@ -15,6 +16,10 @@
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const LIVE_PROPS = new Set(["value"]);
+/** 한 쪽이라도 "true" 를 적으면 "true" 가 이기는 속성 */
+const ANY_TRUE = new Set(["aria-invalid"]);
+/** 앞서 모은 값 위에 v 를 얹는다 */
+const stack = (k, prev, v) => (ANY_TRUE.has(k) && (prev === "true" || prev === true) ? prev : v);
 
 /**
  * 맡은 쪽 하나의 몫
@@ -48,8 +53,11 @@ function write(el, st) {
   /** @type {Map<string, string | null>} */
   const style = new Map();
   const events = new Set();
+  // 잡기 단계에서 들을 이벤트(PropBundle.capture). 계약 변경(0.2 7단계 input)
+  const capture = new Set();
   st.owners.forEach(sh => {
-    Object.entries(sh.bundle.attrs || {}).forEach(([k, v]) => { if (v !== undefined) attrs.set(k, v); });
+    (sh.bundle.capture || []).forEach(n => capture.add(n));
+    Object.entries(sh.bundle.attrs || {}).forEach(([k, v]) => { if (v !== undefined) attrs.set(k, stack(k, attrs.get(k), v)); });
     Object.entries(sh.bundle.style || {}).forEach(([k, v]) => { if (v !== undefined) style.set(k, v); });
     Object.entries(sh.bundle.on || {}).forEach(([n, fn]) => { if (fn) events.add(n); });
   });
@@ -74,7 +82,7 @@ function write(el, st) {
   events.forEach(n => {
     if (on.has(n)) return;
     on.add(n);
-    el.addEventListener(n, e => dispatch(el, n, e));
+    el.addEventListener(n, e => dispatch(el, n, e), capture.has(n));
   });
 }
 
@@ -104,8 +112,11 @@ export function applyBundle(el, b, info, owner = ANON) {
 export function mergeBundles(list) {
   if (list.length === 1) return list[0];
   const attrs = {}, style = {}, on = {};
+  /** @type {any[]} */
+  const capture = [];
   list.forEach(b => {
-    Object.entries(b.attrs || {}).forEach(([k, v]) => { if (v !== undefined) attrs[k] = v; });
+    (b.capture || []).forEach(n => { if (!capture.includes(n)) capture.push(n); });
+    Object.entries(b.attrs || {}).forEach(([k, v]) => { if (v !== undefined) attrs[k] = stack(k, attrs[k], v); });
     Object.assign(style, b.style || {});
     Object.entries(b.on || {}).forEach(([name, fn]) => {
       if (!fn) return;
@@ -113,7 +124,7 @@ export function mergeBundles(list) {
       on[name] = prev ? (e, i) => { prev(e, i); fn(e, i); } : fn;
     });
   });
-  return { attrs, on, style };
+  return capture.length ? { attrs, on, style, capture } : { attrs, on, style };
 }
 
 /**

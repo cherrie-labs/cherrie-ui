@@ -1,0 +1,215 @@
+{
+  "component": "DateInput",
+  "headless": "date-input",
+  "parts": {
+    "root": {
+      "name": "Root",
+      "class": "cherrie-field cherrie-date-input"
+    },
+    "label": {
+      "name": "Label",
+      "class": "cherrie-field__label",
+      "in": "root"
+    },
+    "box": {
+      "name": "InputGroup",
+      "class": "cherrie-input-wrap cherrie-date-input__box",
+      "in": "root",
+      "note": "칸 틀. 단추와 팝오버가 이 안에 붙고, 팝오버의 기준(anchor)이다. 오류가 새로 보이면 흔들린다(data-shake)"
+    },
+    "input": {
+      "name": "Input",
+      "class": "cherrie-input",
+      "in": "box",
+      "states": [
+        "aria-invalid",
+        ":disabled",
+        "[readonly]"
+      ]
+    },
+    "clear": {
+      "name": "Clear",
+      "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm cherrie-date-input__clear",
+      "in": "box",
+      "states": [
+        "[hidden]",
+        ":disabled"
+      ]
+    },
+    "toggle": {
+      "name": "Trigger",
+      "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm cherrie-date-input__open",
+      "in": "box",
+      "states": [
+        "aria-expanded",
+        ":disabled"
+      ]
+    },
+    "pop": {
+      "name": "Popup",
+      "class": "cherrie-popover cherrie-date-input__pop",
+      "in": "box",
+      "states": [
+        ":popover-open"
+      ]
+    },
+    "quick": {
+      "vnode": true,
+      "class": "cherrie-date-input__quick",
+      "in": "pop"
+    },
+    "quick-btn": {
+      "vnode": true,
+      "class": "cherrie-btn cherrie-btn--text cherrie-btn--sm",
+      "in": "quick",
+      "states": [
+        ":disabled"
+      ]
+    },
+    "hidden": {
+      "name": "HiddenInput",
+      "in": "root",
+      "note": "헤드리스가 만드는 폼 값 칸(YYYY-MM-DD)"
+    },
+    "error": {
+      "name": "Error",
+      "class": "cherrie-field__error",
+      "in": "root",
+      "states": [
+        "[hidden]"
+      ],
+      "note": "헤드리스가 처음 틀릴 때 만드는 오류 문장 칸"
+    },
+    "calendar": {
+      "vnode": true,
+      "class": "cherrie-calendar",
+      "in": "pop",
+      "states": [
+        "data-view",
+        "data-months"
+      ],
+      "note": "팝오버 안 달력. Calendar 코어의 그리기를 그대로 쓴다"
+    },
+    "head": {
+      "vnode": true,
+      "class": "cherrie-calendar__head",
+      "in": "calendar"
+    },
+    "prev": {
+      "vnode": true,
+      "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm cherrie-calendar__nav cherrie-calendar__nav--prev",
+      "in": "head",
+      "states": [
+        ":disabled"
+      ]
+    },
+    "title": {
+      "vnode": true,
+      "class": "cherrie-btn cherrie-btn--text cherrie-btn--sm cherrie-calendar__title",
+      "in": "head",
+      "states": [
+        "aria-expanded",
+        "[hidden]"
+      ]
+    },
+    "next": {
+      "vnode": true,
+      "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm cherrie-calendar__nav cherrie-calendar__nav--next",
+      "in": "head",
+      "states": [
+        ":disabled"
+      ]
+    },
+    "body": {
+      "vnode": true,
+      "class": "cherrie-calendar__body",
+      "in": "calendar"
+    },
+    "panes": {
+      "vnode": true,
+      "class": "cherrie-calendar__panes",
+      "in": "body",
+      "states": [
+        "data-dir",
+        "data-enter"
+      ]
+    },
+    "pane": {
+      "vnode": true,
+      "class": "cherrie-calendar__pane",
+      "in": "panes"
+    },
+    "grid": {
+      "vnode": true,
+      "class": "cherrie-calendar__grid",
+      "in": "pane"
+    },
+    "cell": {
+      "vnode": true,
+      "class": null,
+      "in": "grid",
+      "states": [
+        "aria-selected",
+        "data-range",
+        "data-preview",
+        "data-mark",
+        "data-outside"
+      ]
+    },
+    "day": {
+      "vnode": true,
+      "class": "cherrie-calendar__day",
+      "in": "cell",
+      "states": [
+        "aria-current",
+        "aria-disabled"
+      ]
+    },
+    "picker": {
+      "vnode": true,
+      "class": "cherrie-calendar__picker",
+      "in": "panes"
+    },
+    "pick": {
+      "vnode": true,
+      "class": "cherrie-calendar__pick",
+      "in": "picker",
+      "states": [
+        "aria-pressed",
+        "aria-current",
+        "aria-disabled"
+      ]
+    },
+    "ghost": {
+      "vnode": true,
+      "class": "cherrie-calendar__ghost",
+      "in": "body",
+      "states": [
+        "data-dir"
+      ],
+      "note": "달을 넘길 때 반대로 빠지는 이전 판의 사본"
+    }
+  },
+  "iconSlots": [
+    {
+      "part": "clear",
+      "icon": "x"
+    },
+    {
+      "part": "toggle",
+      "icon": "calendar-blank"
+    },
+    {
+      "part": "error-icon",
+      "icon": "warning-circle"
+    },
+    {
+      "part": "prev",
+      "icon": "caret-left"
+    },
+    {
+      "part": "next",
+      "icon": "caret-right"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "component": "FormLayout",
+  "headless": "form-layout",
+  "parts": {
+    "root": { "name": "Root", "class": "cherrie-form-layout", "variants": { "orientation": { "horizontal": "cherrie-form-layout--horizontal" } } },
+    "summary": { "name": "Summary", "class": "cherrie-alert cherrie-alert--danger cherrie-form-layout__summary", "in": "root", "states": ["[hidden]"] },
+    "body": { "name": "SummaryBody", "design": true, "class": "cherrie-alert__body", "in": "summary" },
+    "title": { "name": "SummaryTitle", "class": "cherrie-alert__title", "in": "body", "note": "요약을 처음 보일 때 헤드리스가 개수를 적는다" },
+    "list": { "name": "SummaryList", "class": "cherrie-form-layout__errors", "in": "body", "note": "항목(li > a)은 헤드리스가 그린다" },
+    "error-link": { "vnode": true, "in": "list" },
+    "control": { "name": "Control", "note": "폼 안의 id 가 있는 입력 칸. 요약 순서(문서 순서)와 링크 이동의 대상이다. 모양은 각 부품의 클래스" },
+    "group": { "name": "Group", "design": true, "tag": "fieldset", "class": "cherrie-form-layout__group", "in": "root" },
+    "legend": { "name": "Legend", "design": true, "tag": "legend", "class": "cherrie-form-layout__legend", "in": "group" },
+    "desc": { "name": "Description", "design": true, "tag": "p", "class": "cherrie-form-layout__desc", "in": "group" },
+    "row": { "name": "Row", "design": true, "class": "cherrie-form-layout__row", "in": "group" },
+    "actions": { "name": "Actions", "design": true, "class": "cherrie-form-layout__actions", "in": "root" }
+  },
+  "iconSlots": []
+}
