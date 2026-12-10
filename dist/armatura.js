@@ -433,6 +433,8 @@ window.Cherrie = Cherrie;
       className: cls
     });
     if (svg && el.hasAttribute("data-fill-on")) svg.setAttribute("data-fill-on", el.getAttribute("data-fill-on")); // ToggleButton 이 켤 때 채울지
+    // 헤드리스가 부위를 찾는 표시(data-cherrie-part="caret" 등)는 그림으로 바꿔도 남긴다
+    if (svg && el.hasAttribute("data-cherrie-part")) svg.setAttribute("data-cherrie-part", el.getAttribute("data-cherrie-part"));
     if (svg) el.replaceWith(svg);
   }, { selector: "i[data-icon], span[data-icon]" });
 
@@ -4147,7 +4149,7 @@ window.Cherrie = Cherrie;
    마크업: <dialog class="cherrie-command-palette" id="id" data-cherrie="command-palette" aria-label="명령 팔레트">
              <div class="cherrie-command-palette__panel"> 검색 칸(__search > input.__input) · 목록(div.__list) · 빈 상태(__empty) · 바닥 줄(__foot) </div></dialog>
    <dialog> 의 showModal() 로 열린다. 바깥 비활성·포커스 가두기·연 요소로 복귀는 브라우저가 한다.
-   여는 단추 data-cherrie-open="id". 항목은 Cherrie.commandPalette.setItems(el, items) 로 준다. 실행하면 cherrie-command:run 이 오른다. */
+   여는 단추 data-cherrie-open="id". 항목은 Cherrie.commandPalette.setItems(el, items) 로 준다. 실행하면 cherrie-command-palette:run 이 오른다. */
 (() => {
   const inst = new WeakMap();   // overlay -> api
   const all = [];               // 등록된 팔레트(단축키 대상)
@@ -4312,7 +4314,7 @@ window.Cherrie = Cherrie;
 
     function run(item) {
       if (item.children && item.children.length) { enter(item); return; }
-      root.dispatchEvent(new CustomEvent("cherrie-command:run", { bubbles: true, detail: { id: item.id, item } }));
+      root.dispatchEvent(new CustomEvent("cherrie-command-palette:run", { bubbles: true, detail: { id: item.id, item } }));
       close();
     }
 
@@ -4342,7 +4344,7 @@ window.Cherrie = Cherrie;
       Cherrie.modal.open(root);
       input.setAttribute("aria-expanded", "true");
       input.focus();
-      root.dispatchEvent(new CustomEvent("cherrie-command:open", { bubbles: true }));
+      root.dispatchEvent(new CustomEvent("cherrie-command-palette:open", { bubbles: true }));
     }
     function close() {
       if (!isOpen) return;
@@ -4353,7 +4355,7 @@ window.Cherrie = Cherrie;
       isOpen = false;
       if (openOne === api) openOne = null;
       input.setAttribute("aria-expanded", "false");
-      root.dispatchEvent(new CustomEvent("cherrie-command:close", { bubbles: true }));
+      root.dispatchEvent(new CustomEvent("cherrie-command-palette:close", { bubbles: true }));
     }
 
     input.addEventListener("input", onInput);
@@ -4407,14 +4409,13 @@ window.Cherrie = Cherrie;
     target.toggle();
   });
   /* 초점이 쪽 안 iframe(미리보기 문서) 안에 있으면 키가 이 문서까지 오지 않는다.
-     그 문서의 components/standalone.js 가 ⌘K 를 armatura:shortcut 메시지로 넘겨 주면 같은 일을 한다. 이 문서 안 iframe 이 보낸 것만 받는다. */
+     그 문서의 components/standalone.js 가 ⌘K 를 armatura:shortcut 메시지로 넘겨 주면 같은 일을 한다. 이 문서 안 iframe 이 보낸 것만 받는다 */
   window.addEventListener("message", e => {
     if (!e.data || e.data.type !== "armatura:shortcut" || e.data.key !== "k") return;
     if (!Array.prototype.some.call(document.querySelectorAll("iframe"), f => f.contentWindow === e.source)) return;
     const target = shortcutTarget();
     if (target) target.toggle();
   });
-
   Cherrie.register("command-palette", setup);
   Cherrie.commandPalette = {
     open(idOrEl) { const a = get(idOrEl); if (a) a.open(); },
@@ -13025,7 +13026,7 @@ window.Cherrie = Cherrie;
    켜짐은 단추 바탕(accent-soft)이 보여 준다. 목록 밖 아이콘을 채우려면 아이콘에 data-fill-on 을 단다.
    마크업: <button class="cherrie-toggle-button" aria-pressed="false"><i class="cherrie-icon" data-icon="text-b"></i></button>
    ToggleGroup 안의 단추는 묶음이 켜짐을 맡는다. DateRangeInput 의 미리 정한 기간 단추(data-preset)는
-   DateRangeInput 이 고른 기간에 맞춰 aria-pressed 를 정하므로, 이 스크립트가 붙잡지 않는다(누름을 뒤집지 않고 cherrie-toggle:change 도 보내지 않는다). */
+   DateRangeInput 이 고른 기간에 맞춰 aria-pressed 를 정하므로, 이 스크립트가 붙잡지 않는다(누름을 뒤집지 않고 cherrie-toggle-button:change 도 보내지 않는다). */
 (() => {
   const SVGNS = "http://www.w3.org/2000/svg";
   /* 채워도 모양이 그대로 읽히는 아이콘만 켜질 때 fill 로 바꾼다 */
@@ -13073,7 +13074,7 @@ window.Cherrie = Cherrie;
       if (btn.disabled || btn.getAttribute("aria-disabled") === "true") return;
       const next = !isOn(btn);
       setPressed(btn, next);
-      btn.dispatchEvent(new CustomEvent("cherrie-toggle:change", { bubbles: true, detail: { pressed: next } }));
+      btn.dispatchEvent(new CustomEvent("cherrie-toggle-button:change", { bubbles: true, detail: { pressed: next } }));
     }
     btn.addEventListener("click", onClick);
     return function cleanup() { btn.removeEventListener("click", onClick); };
@@ -13443,14 +13444,13 @@ window.Cherrie = Cherrie;
     function box(i) { return row(i).querySelector('input[type="checkbox"]'); }
     function parent(i) { return i.parentElement.closest('[role="treeitem"]'); }
     function name(i) { const label = row(i).querySelector(".cherrie-tree__label"); return (label ? label.textContent : row(i).textContent).trim(); }
-    function emit(action, i) { root.dispatchEvent(new CustomEvent(`cherrie-tree:${action}`, { bubbles: true, detail: { item: i, value: i.getAttribute("data-value"), checked: i.getAttribute("aria-checked") } })); }
+    function emit(action, i) { root.dispatchEvent(new CustomEvent(`cherrie-tree-list:${action}`, { bubbles: true, detail: { item: i, value: i.getAttribute("data-value"), checked: i.getAttribute("aria-checked") } })); }
     function focus(i) { if (!i) return; items().forEach(n => { n.tabIndex = n === i ? 0 : -1; }); i.focus(); }
     function expand(i, open) {
       const g = group(i); if (!g) return;
       if (!open && g.contains(document.activeElement)) focus(i);
       i.setAttribute("aria-expanded", open ? "true" : "false"); g.hidden = !open;
-      const icon = row(i).querySelector(".cherrie-tree__folder");
-      if (icon) icon.replaceWith(Cherrie.icon(open ? "folder-open" : "folder", { weight: "fill", className: "cherrie-tree__folder" }));
+      // 폴더 아이콘은 마크업의 두 아이콘(--closed·--open) 가운데 CSS 가 aria-expanded 로 하나를 보인다. 스크립트는 바꾸지 않는다
       emit("toggle", i);
     }
     function writeCheck(i, state) { i.setAttribute("aria-checked", state); const b = box(i); if (b) { b.checked = state === "true"; b.indeterminate = state === "mixed"; } }

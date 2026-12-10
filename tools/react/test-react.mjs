@@ -34,11 +34,17 @@ const { open, compare } = harness({ browser, base, shotsDir });
 
 /** React 판이 있는 장면(경계 장면 Edge 는 바닐라 마크업만의 것이다) */
 const pickArg = args.includes('--component') ? args[args.indexOf('--component') + 1].split(',') : null;  // --component Menu,Dialog
-const REACT_SCENARIOS = ['Dialog', 'Drawer', 'Menu', 'Combobox'].filter(n => !pickArg || pickArg.includes(n)).map(n => [n, SCENARIOS[n]]);
+const REACT_SCENARIOS = ['Dialog', 'Drawer', 'Menu', 'Combobox', 'MultiSelect', 'Select', 'ToggleButton', 'ToggleGroup', 'SegmentedControl'].filter(n => !pickArg || pickArg.includes(n)).map(n => [n, SCENARIOS[n]]);
+for (const n of ['ContextMenu', 'CommandPalette']) if (!pickArg || pickArg.includes(n)) REACT_SCENARIOS.push([n, SCENARIOS[n]]);
+for (const n of ['List', 'RowList', 'TreeList']) if (!pickArg || pickArg.includes(n)) REACT_SCENARIOS.push([n, SCENARIOS[n]]);
+// Toolbar: 더보기 단추의 Menu 는 연결 층이 중첩 부품(명세의 nested)으로 붙인다
+if (!pickArg || pickArg.includes('Toolbar')) REACT_SCENARIOS.push(['Toolbar', SCENARIOS.Toolbar]);
+// Select 의 바닥 시트(390px 손가락 화면). 쪽은 Select 의 것을 쓴다(이름 끝 Sheet 를 뗀다)
+if (!pickArg || pickArg.includes('Select')) REACT_SCENARIOS.push(['SelectSheet', SCENARIOS.SelectSheet]);
 // data 묶음(7단계)
 REACT_SCENARIOS.push(...['Timestamp', 'Stat', 'MetadataList', 'Timer', 'CodeBlock', 'Chat', 'Composer', 'ChatPanel'].filter(n => !pickArg || pickArg.includes(n)).map(n => [n, SCENARIOS[n]]));
 
-/** 캡처 차이 허용(부품/장면 → 화소 수, 까닭). 따로 띄우면 같은 화소이고 장면을 이어 돌릴 때만 나는 차이만 적는다 */
+/** 캡처 차이 허용(부품/장면 → 화소 수, 까닭). 원인을 확인하기 전에는 아무것도 적지 않는다(눈으로 같아도 허용으로 덮지 않는다) */
 const SHOT_ALLOW = {};
 
 let failed = false;
@@ -70,7 +76,8 @@ function report(title, r) {
 }
 
 /** 캡처만 하는 장면: 장면의 shot 걸음까지 그대로 따라가되 캡처를 찍는 걸음만 남긴다(390px 어두운 테마) */
-const shotOnly = scenario => scenario.map(([label, act, o = {}]) => [label, act, { ...o }]);
+// 넓은 폭에서만 뜻이 있는 걸음(wideOnly: 좁으면 그 칸이 접혀 옛 쪽도 누를 수 없다)은 뺀다
+const shotOnly = scenario => scenario.filter(([, , o = {}]) => !o.wideOnly).map(([label, act, o = {}]) => [label, act, { ...o }]);
 
 try {
   /* 0. 타입: 생성한 index.d.ts 와 헤드리스 연결 층 d.ts 로 짠 코드(types-check.tsx)가 tsc 를 지나고, 반례(types-neg.tsx 의 @ts-expect-error)가 모두 오류다 */
@@ -88,7 +95,8 @@ try {
     const orig = console.error;
     console.error = (...a) => errors.push(a.join(' '));
     try {
-      for (const [name] of REACT_SCENARIOS) {
+      // 시트 장면(SelectSheet)은 같은 쪽(Select)이라 서버 그리기를 다시 하지 않는다
+      for (const [name] of REACT_SCENARIOS.filter(([n]) => !n.endsWith('Sheet'))) {
         const html = mod.render(name);
         const strictHtml = mod.render(name, true);
         assert.ok(html.length > 1000, `${name} 서버 그리기가 비었다`);
@@ -130,14 +138,14 @@ try {
   const titles = { '': 'React 19', '-18': 'React 18', '-strict': 'React 19 StrictMode', '-ssr': 'React 19 SSR 수화' };
   for (const v of want('compare') ? variants : []) {
     for (const [component, scenario] of REACT_SCENARIOS) {
-      const r = await compare(component, scenario, { after: `/components/${component}/react.html${v.q}`, ready: 'html[data-react-ready]', tag: v.tag });
+      const r = await compare(component, scenario, { after: `/components/${component.replace(/Sheet$/, '')}/react.html${v.q}`, ready: 'html[data-react-ready]', tag: v.tag });
       report(`${component} — ${titles[v.tag]}`, r);
     }
   }
 
   /* 3. 390px 어두운 테마 캡처 */
   for (const [component, scenario] of want('compare') ? REACT_SCENARIOS : []) {
-    const r = await compare(component, shotOnly(scenario), { after: `/components/${component}/react.html`, ready: 'html[data-react-ready]', width: 390, height: 844, theme: 'dark', tag: '-390-dark' });
+    const r = await compare(component, shotOnly(scenario), { after: `/components/${component.replace(/Sheet$/, '')}/react.html`, ready: 'html[data-react-ready]', width: 390, height: 844, theme: 'dark', tag: '-390-dark' });
     report(`${component} — 390px 어두운 테마`, r);
   }
 
@@ -193,6 +201,62 @@ try {
     s = await state();
     check(s.valAcc === '미국' && s.valAccOut === 'us', `받아들이는 부모: 고르면 onValueChange(us) → 미국(${s.valAcc}, ${s.valAccOut})`);
     check(s.valRej === '대한민국' && s.log.includes('val-rej:us'), `거부하는 부모: onValueChange(us) 는 오지만 kr 로 되돌아간다(${s.valRej})`);
+
+    // List·TreeList 제어 값(요청-승인): 누르기는 on<값>Change 만, 부모가 받아들여야 바뀐다
+    const sel = ids => page.evaluate(ids => ids.map(id => document.getElementById(id).getAttribute('aria-selected')), ids);
+    const exp = id => page.evaluate(id => document.getElementById(id).getAttribute('aria-expanded'), id);
+    check((await sel(['ls-acc-b', 'ls-rej-b'])).join() === 'true,true', '제어 List value="b" 가 aria-selected 로 나온다');
+    await page.click('#ls-acc-c'); await page.click('#ls-rej-a'); await tick();
+    let l = await sel(['ls-acc-b', 'ls-acc-c', 'ls-rej-a', 'ls-rej-b']);
+    s = await state();
+    check(l.join() === 'false,true,false,true' && s.log.includes('ls-acc:c') && s.log.includes('ls-rej:a'),
+      `List: 받아들이면 c 로, 거부하면 b 그대로(onValueChange 는 둘 다 온다)(${l})`);
+    check(await page.evaluate(() => document.activeElement && document.activeElement.id) === 'ls-rej-a', 'List: 거부해도 누른 항목으로 초점은 옮긴다');
+    await page.evaluate(() => window.T.setListValue('a')); await tick();
+    check((await sel(['ls-acc-a', 'ls-acc-c'])).join() === 'true,false', '부모가 List value 를 a 로 바꾸면 따른다');
+    check((await sel(['tr-acc-r', 'tr-rej-r'])).join() === 'true,true' && await exp('tr-acc-p') === 'false', '제어 TreeList value="r"·expanded=[] 가 속성으로 나온다(마크업의 펼침보다 제어 값)');
+    await page.click('#tr-acc-p-caret'); await page.click('#tr-rej-p-caret'); await tick();
+    s = await state();
+    check(await exp('tr-acc-p') === 'true' && await exp('tr-rej-p') === 'false' && s.log.includes('tr-acc:expanded:p') && s.log.includes('tr-rej:expanded:p'),
+      `TreeList: 갈매기 → onExpandedChange([p]), 받아들이면 펼치고 거부하면 접힌 그대로(${await exp('tr-acc-p')}, ${await exp('tr-rej-p')})`);
+    await page.click('#tr-acc-a'); await tick();
+    check((await sel(['tr-acc-a', 'tr-acc-r'])).join() === 'true,false', 'TreeList: 받아들이면 누른 항목을 고른다');
+    await page.click('#tr-rej-p'); await tick();
+    s = await state();
+    check((await sel(['tr-rej-p', 'tr-rej-r'])).join() === 'false,true' && s.log.includes('tr-rej:value:p'), 'TreeList: 거부하면 고름이 그대로(onValueChange 는 온다)');
+    await page.evaluate(() => window.T.setTreeExpanded([])); await tick();
+    check(await exp('tr-acc-p') === 'false', '부모가 expanded 를 []로 바꾸면 접는다');
+
+    // Select: 원본 <select> value 를 부모가 쥔다. 거부하면 화면(트리거)과 폼 값(원본) 모두 a 로 남는다
+    const pickSel = async id => { await page.click(`#${id}-trigger`); await tick(); await page.click(`#${id}-list [role="option"]:nth-child(2)`); await page.waitForTimeout(150); };
+    await pickSel('se-acc'); await pickSel('se-rej');
+    const selOut = await page.evaluate(() => ['se-acc', 'se-rej'].map(id => [document.getElementById(id).value, document.getElementById(`${id}-trigger`).textContent.trim()]));
+    s = await state();
+    check(selOut[0][0] === 'b' && selOut[0][1] === '비', `Select 받아들임: 원본 b, 트리거 비(${selOut[0]})`);
+    check(selOut[1][0] === 'a' && selOut[1][1] === '에이' && s.log.includes('se-rej:b'), `Select 거부: onChange(b) 는 오지만 원본·트리거 모두 a(${selOut[1]})`);
+
+    // MultiSelect: 거부하면 태그·폼 값이 그대로다. 부모가 다른 차례·없는 값을 줘도 onValueChange 가 다시 오지 않는다(되울림 없음)
+    const tags = id => page.evaluate(id => ({ hidden: [...document.querySelectorAll(`input[type=hidden][name="${id}"]`)].map(i => i.value).join(',') }), id);
+    for (const id of ['mu-acc', 'mu-rej']) { await page.focus(`#${id}`); await page.keyboard.press('ArrowDown'); await page.keyboard.press('ArrowDown'); await page.keyboard.press('Enter'); await page.keyboard.press('Escape'); await tick(); }
+    const ma = await tags('mu-acc'), mr = await tags('mu-rej');
+    s = await state();
+    check(ma.hidden === 'a,b' && s.log.includes('mu-acc:a,b'), `MultiSelect 받아들임: 폼 값 a,b(${JSON.stringify(ma)})`);
+    check(mr.hidden === 'a' && s.log.includes('mu-rej:a,b'), `MultiSelect 거부: onValueChange(a,b) 는 오지만 폼 값은 a(${JSON.stringify(mr)})`);
+    const before = (await state()).log.length;
+    await page.evaluate(() => window.T.setMulti(['b', 'a', 'zz'])); await tick();
+    await page.evaluate(() => window.T.setMulti(['c'])); await tick();
+    const echoed = (await state()).log.slice(before).filter(l => l.startsWith('mu-acc:'));
+    check(echoed.length === 0 && (await tags('mu-acc')).hidden === 'c', `MultiSelect: 부모가 ["b","a","zz"]·["c"] 를 줘도 되울리지 않는다(${echoed.join(' ')})`);
+
+    // 시트 꼴 대화상자: 공급자 <Dialog sheet> 하나가 정한다. 코어가 뿌리에 data-sheet-form 을 적고, CSS 가 390px 에서 그 표지로 시트 꼴을 그린다
+    await page.addStyleTag({ path: path.join(here, '../../dist/armatura.css') });
+    await page.setViewportSize({ width: 390, height: 800 });
+    const sheetOut = await page.evaluate(() => ['sheet-dlg', 'plain-dlg'].map(id => {
+      const el = document.getElementById(id);
+      return [el.hasAttribute('data-sheet-form'), getComputedStyle(el).placeItems];
+    }));
+    check(sheetOut[0][0] && sheetOut[0][1] === 'end stretch', `<Dialog sheet>: 뿌리 data-sheet-form, 390px 에서 시트 꼴(${sheetOut[0]})`);
+    check(!sheetOut[1][0] && sheetOut[1][1] !== 'end stretch', `<Dialog>: 표지·시트 꼴 없음(${sheetOut[1]})`);
 
     // 여러 루트: 첫 루트의 서랍 A·B 는 쌓이고, 둘째 루트의 서랍 A 는 따로 첫 단이다
     await page.click('#r1-a-open'); await page.waitForTimeout(400);
@@ -319,6 +383,19 @@ try {
     await w(2000);
     const r1 = await page.evaluate(() => window.T.renders.tm);
     check(r1 - r0 >= 1 && r1 - r0 <= 3, `도는 타이머는 2초에 다시 그림 1~3번(째깍마다면 8번)(${r1 - r0})`);
+    // 폼 안의 Select: 필수 칸을 비운 채 제출하면 트리거로 초점, optgroup 사이 항목은 원본 차례, reset 이면 트리거 글자가 처음 값으로
+    const fsText = () => el('fs-sel-trigger', e => e.textContent.trim());
+    // 앞 장면에서 남은 서랍을 닫는다(모달 뒤는 누를 수 없다)
+    await page.evaluate(() => document.querySelectorAll('dialog[open]').forEach(d => d.close())); await w(450);
+    await tap('#fs-submit'); await w(200);
+    check(await page.evaluate(() => document.activeElement && document.activeElement.id) === 'fs-sel-trigger', `필수 Select 를 비운 채 제출하면 트리거로 초점`);
+    await page.keyboard.press('ArrowDown'); await w(200);
+    const order = await el('fs-sel-list', e => [...e.children].map(c => c.getAttribute('role') === 'group' ? `[${c.textContent.trim()}]` : c.textContent.trim()).join(' '));
+    check(order === '선택해 주세요 [개발프론트엔드] 디자인 [개발인프라]', `optgroup 사이의 항목은 원본 차례 그대로(${order})`);
+    await page.keyboard.press('End'); await page.keyboard.press('Enter'); await w(200);
+    check(await fsText() === '인프라', `고른 값이 트리거에(${await fsText()})`);
+    await tap('#fs-reset'); await w(200);
+    check(await fsText() === '선택해 주세요' && await el('fs-sel', e => e.value) === '', `폼 reset 이면 트리거 글자도 처음 값으로(${await fsText()})`);
 
     t = await T();
     errors.forEach(e => fail(`경계(React ${v}) 콘솔: ${e}`));
@@ -330,7 +407,7 @@ try {
   /* 6. Vue 증명: Vue 연결 층 + Vue 틀로 만든 Dialog. 미리보기의 눌러 보는 두 예만 옮겼으므로(정적 「열린 모양」 예는 없다) 캡처는 견주지 않고 동작만 견준다 */
   if (want('vue')) {
     const noShots = SCENARIOS.Dialog.map(([label, act, o = {}]) => [label, act, { ...o, shot: false }]);
-    const r = await compare('Dialog', noShots, { after: '/components/Dialog/vue.html', ready: 'html[data-react-ready]', tag: '-vue' });
+    const r = await compare('Dialog', noShots, { after: '/components/Dialog/vue.html', ready: 'html[data-react-ready]', tag: '-vue', classIgnore: { 'div.cherrie-overlay': 'Vue 증명 쪽은 눌러 보는 두 예만 옮겨 정적 「열린 모양」 예(막만 그린 div)가 없다' } });
     report('Dialog — Vue 3', r);
     // 템플릿 꼴: 선언하지 않은 속성의 케밥 이름(default-open)과 값 없는 참(defaultOpen), v-model:open
     const { page: vp, errors: verr } = await open('/tools/react/vue-edge.html', { ready: 'html[data-react-ready]' });

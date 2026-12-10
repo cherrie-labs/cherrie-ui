@@ -25,7 +25,11 @@ export type EventName =
   | "click" | "keydown" | "pointerdown" | "mousedown" | "mousemove"
   | "focusin" | "focusout" | "input" | "toggle" | "cancel" | "close"
   /** 계약 변경(0.2 7단계 Composer): 폼 제출. React 는 onSubmit */
-  | "submit";
+  | "submit"
+  /** 계약 변경(7단계 묶음 A): 오른쪽 단추 메뉴, 길게 누르기, 가리키면 여는 하위 메뉴 */
+  | "contextmenu" | "pointermove" | "pointerup" | "pointercancel" | "pointerover"
+  /** 계약 변경(7단계 묶음 A 검토): 원본 select 의 change(앱이 값을 바꾸고 change 만 낸다). React 는 onChange 가 input 과 함께 받으므로 따로 잇지 않는다 */
+  | "change";
 
 /**
  * 코어가 이벤트에서 읽는 것. 연결 층은 플랫폼 이벤트를 그대로 넘기고, 코어는 아래 이름만 읽는다.
@@ -35,14 +39,22 @@ export interface NeutralEvent {
   readonly type: string;
   readonly key?: string;
   readonly isComposing?: boolean;
-  /** 계약 변경(0.2 7단계 Composer): 조합을 끝내는 Enter 의 keyCode 229(Safari)와 Shift+Enter 를 가린다 */
+  /** 계약 변경(0.2 7단계 Composer): 조합을 끝내는 Enter 의 keyCode 229(Safari)를 가린다(Shift+Enter 는 아래 shiftKey) */
   readonly keyCode?: number;
-  readonly shiftKey?: boolean;
+  /** 수정 키. 글자 찾기·단축키가 Alt·Ctrl·⌘ 조합을 가른다. 계약 변경(0.2 7단계 Select) */
+  readonly altKey?: boolean;
+  readonly ctrlKey?: boolean;
+  readonly metaKey?: boolean;
   /** click 의 누른 횟수. 키보드로 누른 click 은 0 이다 */
   readonly detail?: number;
   /** toggle 이벤트(popover)의 새 상태 */
   readonly newState?: "open" | "closed";
   readonly defaultPrevented?: boolean;
+  /** 계약 변경(7단계 묶음 A ContextMenu): 누른 자리(뷰포트 좌표), 누른 도구(mouse·touch·pen), Shift 키(Alt·Ctrl·⌘ 는 위의 것을 같이 쓴다) */
+  readonly clientX?: number;
+  readonly clientY?: number;
+  readonly pointerType?: string;
+  readonly shiftKey?: boolean;
   preventDefault(): void;
   stopPropagation(): void;
 }
@@ -57,6 +69,11 @@ export interface EventInfo {
   targetParts: string[];
   /** 이벤트 대상의 value(입력 칸). 없으면 undefined */
   value?: string;
+  /**
+   * 대상에서 듣개를 단 요소까지 올라가며 만난 모음 부위(many) 항목의 열쇠. 부위 이름 → 가장 가까운 항목의 key.
+   * 오른쪽 단추 메뉴가 어느 대상([data-context-target]) 위에서 열렸는지 알 때 쓴다. 계약 변경(7단계 묶음 A)
+   */
+  targetItems?: Record<string, string>;
 }
 
 export type Handler = (event: NeutralEvent, info: EventInfo) => void;
@@ -173,9 +190,64 @@ export type Effect =
    */
   // children: 자식의 크기도 본다. 자식이 더해지거나 바뀌면 새 자식으로 다시 건다(7단계 검토 반영)
   | { type: "observe-overflow"; id: string; target: Ref; then: string; content?: boolean; children?: boolean }
-  /** 계약 변경(0.2 7단계 넘침 감시): observe-overflow 감시를 끊는다 */
-  | { type: "unobserve"; id: string }
-  | { type: "cancel-timer"; id: string };
+  | { type: "cancel-timer"; id: string }
+  /**
+   * target 요소의 자리(into 의 안쪽 왼쪽 끝에서 잰 가로 자리, 스크롤 포함)와 폭을 into 의 CSS 변수(vars.left·vars.width)로 적는다.
+   * 소수점 폭까지 잰다. reveal 이면 into 가 가로로 넘칠 때 target 이 into 의 scroll-padding(없으면 안쪽 여백, 최소 8px) 안에 보이게 스크롤한다.
+   * 고른 칸을 따라가는 표시(Segmented 알약)가 쓴다. 계약 변경(0.2 7단계 list-b)
+   */
+  | { type: "measure"; target: Ref; into: Ref; vars: { left?: string; width?: string }; reveal?: boolean }
+  /**
+   * targets 의 크기가 바뀌거나 글꼴이 들어오면 then 을 보낸다. 같은 id 로 다시 내면 대상을 바꿔 다시 지켜본다(항목이 바뀌었을 때).
+   * 실행기를 없애면 지켜보기도 끝난다. 계약 변경(0.2 7단계 list-b)
+   */
+  | { type: "observe-resize"; id: string; targets: Ref[]; then: MachineEvent }
+  /**
+   * 요소의 살아 있는 값(property)을 적는다(radio 의 checked). 다를 때만 적고, 이벤트는 내지 않는다.
+   * 사용자 조작이 바꾸는 브라우저 상태를 명령형 API 가 바꿀 때 쓴다. 원본 select 의 selectedIndex 도 이것으로 한 번 쓴다
+   * (다시 그릴 때 되쓰지 않으므로 앱이 바꾼 값을 덮지 않는다). target 이 모음 부위면 모두에 쓴다. 계약 변경(0.2 7단계 list-b·Select)
+   */
+  | { type: "set-prop"; target: Ref; prop: string; value: unknown }
+  /**
+   * 넘침 맞추기: items 를 모두 보이게 하고(alongside 도, reserve 도) container 가 가로로 넘치면 items 를 뒤에서부터 숨긴다
+   * (앞의 keep 개는 남긴다. items[i] 를 숨길 때 alongside[i - 1] 도 숨긴다). 넘치지 않으면 reserve 를 숨긴다.
+   * 숨긴 수를 { ...then, count } 로 보낸다. 코어는 그 수로 hidden 을 다시 적는다(같은 값이다).
+   * Toolbar 가 뒤쪽 묶음을 「더보기」로 접을 때 쓴다. 계약 변경(0.2 7단계 list-b)
+   */
+  /** 가로 넘침 표시: target 이 앞·뒤로 더 있으면 data-overflow-start·data-overflow-end 를 단다(스크롤·크기 바뀜마다). 옛 00-core.js 기능. 계약 변경(0.2 7단계 list-b) */
+  | { type: "watch-overflow"; id: string; target: Ref }
+  | { type: "fit"; container: Ref; items: Ref; alongside?: Ref; reserve?: Ref; keep?: number; then: MachineEvent }
+  /**
+   * 계약 변경(7단계 묶음 A). target 을 뷰포트의 한 점(x, y. 또는 at 요소의 아래쪽: 왼쪽 + min(폭/2, 48), 아래)에 fixed 로 둔다.
+   * 오른쪽·아래로 넘치면 점의 왼쪽·위로 뒤집고(가장자리 margin, 기본 8), 뒤집은 결과를 then 에 { flipX, flipY } 로 붙여 보낸다
+   */
+  | { type: "place-point"; target: Ref; x?: number; y?: number; at?: Ref; margin?: number; then: MachineEvent }
+  /**
+   * 계약 변경(7단계 묶음 A). 열린 target(하위 메뉴)의 상자를 재어 then 에 { flip, shift } 를 붙여 보낸다.
+   * flip: 오른쪽으로 넘친다. shift: 위아래로 넘치지 않게 옮길 px(0 이면 그대로)
+   */
+  | { type: "measure-fit"; target: Ref; margin?: number; then: MachineEvent }
+  /**
+   * 계약 변경(7단계 묶음 A). target 부위가 든 문서·창에 듣개를 단다(부품 밖의 누르기, 창 크기·스크롤·초점 잃기, 전역 단축키).
+   * outside 면 target 부위 밖에서 난 이벤트만, key 를 주면 그 키(mod: Ctrl 또는 ⌘, Alt·Shift 없이)만 받는다.
+   * prevent 면 받은 이벤트의 기본 동작을 막는다. 받으면 then 을 보낸다. 같은 id 를 다시 달면 앞의 것을 뗀다
+   */
+  | {
+      type: "listen"; id: string; target: Ref; on: "document" | "window"; events: string[]; capture?: boolean;
+      outside?: boolean; key?: { key: string; mod?: boolean }; prevent?: boolean; then: MachineEvent;
+      /** key 와 함께: 이 문서 안 iframe 이 postMessage({ type: "armatura:shortcut", key }) 로 넘긴 같은 키도 받는다(초점이 iframe 안이면 키가 이 문서까지 오지 않는다) */
+      frames?: boolean;
+    }
+  | { type: "unlisten"; id: string }
+  /**
+   * 바깥 신호를 지켜보다가 올 때마다 then 을 보낸다. id 하나에 지켜보기 하나(같은 id 로 다시 내면 바꾼다). 실행기를 없애면 지켜보기도 끝난다.
+   * 꼴은 묶음 D(0.2 7단계 nav)의 observe 와 같다. 이 갈래에는 media 만 있고, scroll·resize 는 D 가 더한다
+   * - media: target 부위가 든 창의 미디어 질의(query)의 참·거짓. then 에 matches 를 붙이고, 붙이자마자 한 번 보낸다
+   *   (좁은 손가락 화면에서 Select 가 바닥 시트로 열 때 쓴다. 계약 변경(0.2 7단계 Select 회복))
+   */
+  | { type: "observe"; id: string; on: "media"; target: Ref; query?: string; then: MachineEvent }
+  /** 같은 id 의 지켜보기를 끊는다(observe·observe-overflow·observe-resize·watch-overflow). 계약 변경(0.2 7단계 넘침 감시·Select 회복) */
+  | { type: "unobserve"; id: string };
 
 /* ── 상태 기계 ─────────────────────────────────────────────── */
 
@@ -266,6 +338,8 @@ export type Finder =
   | { attr: string }
   /** from 부위의 attr 값이 가리키는 id 의 요소(aria-controls, aria-labelledby) */
   | { idref: string; from?: string }
+  /** within 부위(폼 조작부)의 이름표(브라우저의 labels: <label for>, 감싼 label). 계약 변경(0.2 7단계 Select) */
+  | { labels: true }
   /** 문서 어디서든 attr 값이 뿌리의 id 와 같은 요소(data-cherrie-open="id") */
   | { opener: string };
 
@@ -293,6 +367,12 @@ export interface ReadSpec {
   text?: true;
   /** 가장 가까운 조상 태그에서 읽기(option 의 optgroup label) */
   ancestor?: string;
+  /** 안쪽의 처음 맞는 요소에서 읽기(단추 안 아이콘의 data-icon, 나무 항목의 이름표). ancestor 다음에 본다. 계약 변경(0.2 7단계 list-b) */
+  descendant?: string;
+  /** 그 선택자에 맞는 조상의 수(자신 제외). 나무 항목의 깊이. 있으면 다른 칸을 보지 않는다. 계약 변경(0.2 7단계) */
+  depth?: string;
+  /** 계약 변경(0.2 7단계): 처음 마크업에서만 읽는 값(고름·펼침·체크의 처음 상태). 그 뒤는 코어가 원천이라, 요소를 그리는 연결 층은 이 속성을 작성자 입력으로 보지 않는다(코어 묶음이 이긴다) */
+  initial?: boolean;
   /** attr 값이 이것과 같으면 true */
   equals?: string;
   /** attr 이 있으면 true */
@@ -340,7 +420,12 @@ export interface PartSpec {
  */
 export interface ControlSpec<S = any> {
   /** 값의 꼴. 생성기가 타입을 쓸 때 읽는다(boolean → open: boolean, string → value: string | null). 동작에는 쓰지 않는다 */
-  type?: "boolean" | "string";
+  type?: "boolean" | "string" | "string[]";
+  /**
+   * 알리는 값(on<이름>Change 의 인자)이 null 일 수 있다(고른 것 없음. List·TreeList value). 생성기가 타입을 쓸 때만 읽는다.
+   * 없으면 코어의 꼴 그대로다(Combobox value 는 고른 것이 없으면 "" 라 null 이 아니다)
+   */
+  nullable?: boolean;
   /** 지금 상태에서 그 값. normalize 를 거친 꼴로 돌려준다(같은 값이면 === 로 같다) */
   get(state: S): unknown;
   /** 그 값으로 바꾸는 사건. value 는 normalize 를 거친 값이다 */
@@ -364,5 +449,11 @@ export interface ComponentSpec {
   options?: Record<string, ReadSpec>;
   /** 제어할 수 있는 값. 이름이 open 이면 React 는 open·defaultOpen·onOpenChange prop 을 받는다 */
   controls?: Record<string, ControlSpec>;
+  /**
+   * 중첩 부품: 이 부품의 VNode 안에 data-cherrie="<이름>" 으로 그리는 다른 부품의 명세(Toolbar 더보기의 Menu).
+   * 요소를 직접 그리는 연결 층(React·Vue)은 VNode 내용을 그린 부위 요소 안에서 이 목록의 부품만 바닐라와 같은 규칙으로 붙인다
+   * (생기면 붙이고, 다시 그려도 유지하고, 사라지면 뗀다). 바닐라는 문서 전체를 지켜보므로 이 칸을 읽지 않는다. 계약 변경(7단계 묶음 A Toolbar React)
+   */
+  nested?: ComponentSpec[];
   create(init: MachineInit): Machine;
 }

@@ -1,0 +1,30 @@
+{
+  "component": "Select",
+  "headless": "select",
+  "parts": {
+    "root": { "name": "Root", "class": "cherrie-select-wrap", "states": ["data-enhanced"], "note": "원본 select 를 감싸는 상자. 화살표 아이콘(svg, caret-down)은 작성자가 원본 뒤에 둔다" },
+    "source": { "name": "Source", "class": "cherrie-select", "in": "root", "states": [":disabled", "aria-invalid"], "variants": { "size": { "sm": "cherrie-select--sm", "lg": "cherrie-select--lg" } }, "note": "값·폼 제출·required·disabled 의 원천인 원본 select. 헤드리스가 탭 순서와 낭독에서 뺀다. 크기 변형(size)은 트리거가 디자인 CSS(:has)로 따른다" },
+    "sourceOption": { "name": "Option", "in": "source" },
+    "label": { "name": "Label", "in": "root", "note": "원본 select 의 이름표(<label for>). 트리거가 aria-labelledby 로 가리킨다" },
+    "trigger": { "name": "Trigger", "class": "cherrie-select cherrie-select__trigger", "in": "root", "states": ["aria-expanded", ":disabled", "aria-invalid"], "note": "헤드리스가 원본 뒤에 만드는 트리거 단추(role=combobox)" },
+    "value": { "vnode": true, "class": "cherrie-select__value", "in": "trigger", "states": ["data-placeholder"] },
+    "listbox": { "name": "Listbox", "class": "cherrie-menu cherrie-select__list", "in": "root", "states": [":popover-open"] },
+    "option": { "vnode": true, "class": "cherrie-menu__item cherrie-select__option", "in": "listbox", "states": ["aria-selected", "aria-disabled", "data-highlighted"] },
+    "option-check": { "vnode": true, "class": "cherrie-menu__check", "in": "option" },
+    "option-label": { "vnode": true, "class": "cherrie-menu__text", "in": "option" },
+    "group": { "vnode": true, "class": "cherrie-select__group", "in": "listbox" },
+    "group-label": { "vnode": true, "class": "cherrie-menu__label", "in": "group" },
+    "sheet": { "name": "Sheet", "class": "cherrie-bottom-sheet cherrie-select__sheet", "in": "root", "states": ["open", "data-fit"], "note": "좁은 손가락 화면(639.98px 이하, pointer coarse)에서 같은 목록을 여는 바닥 시트(<dialog data-cherrie=\"bottom-sheet\">). 헤드리스가 뿌리 끝에 만들어 넣고, 끌기·높이 맞춤은 바닥 시트 부품이 맡는다" },
+    "sheet-panel": { "vnode": true, "class": "cherrie-bottom-sheet__panel", "in": "sheet" },
+    "sheet-grabber": { "vnode": true, "class": "cherrie-bottom-sheet__grabber", "in": "sheet-panel" },
+    "sheet-head": { "vnode": true, "class": "cherrie-bottom-sheet__head", "in": "sheet-panel" },
+    "sheet-title": { "vnode": true, "class": "cherrie-bottom-sheet__title", "in": "sheet-head" },
+    "sheet-close": { "vnode": true, "class": "cherrie-bottom-sheet__close", "in": "sheet-head" },
+    "sheet-body": { "vnode": true, "class": "cherrie-bottom-sheet__body", "in": "sheet-panel" },
+    "sheet-list": { "vnode": true, "class": "cherrie-select__sheet-list", "in": "sheet-body", "states": ["aria-activedescendant", "data-touch"] }
+  },
+  "iconSlots": [
+    { "part": "option-check", "icon": "check" },
+    { "part": "sheet-close", "icon": "x" }
+  ]
+}

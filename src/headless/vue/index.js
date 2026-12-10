@@ -7,6 +7,7 @@
 
 import { defineComponent, h, inject, provide, shallowRef, ref, computed, watch, onMounted, onBeforeUnmount, onUpdated, useId } from "vue";
 import { createInstance, infoOf, pascal } from "../dom/instance.js";
+import { attachNested } from "../dom/nested.js";
 import { privateShared } from "../core/machine.js";
 
 /** @typedef {import("../core/contract").ComponentSpec} ComponentSpec */
@@ -101,7 +102,8 @@ function renderVNode(inst, vn, i) {
 
 /**
  * @param {ComponentSpec} spec
- * @param {{ decorate?: (args: any) => any, displayName?: string }} [opts]
+ * @param {{ decorate?: (args: any) => any, decorateElement?: (args: { component: string, part: string, element: Element }) => void, displayName?: string }} [opts]
+ *   decorateElement: 중첩 부품(명세의 nested)이 만들어 넣는 요소에 디자인을 적는 바닐라 꼴 갈고리(디자인 묶음의 createDecorator())
  */
 export function createComponent(spec, opts = {}) {
   const CTX = Symbol(`cherrie-${spec.name}`);
@@ -150,10 +152,21 @@ export function createComponent(spec, opts = {}) {
       const key = useId();
       const main = spec.parts[names[0]];
       const all = names.concat(main.also || []).filter((n, i, a) => a.indexOf(n) === i);
-      const own = el => all.forEach(p => inst.register(p, key, el));
+      // 중첩 부품: VNode 내용을 그리는 부위 요소 안의 data-cherrie="<이름>"(명세의 nested)을 바닐라와 같은 규칙으로 붙인다. 계약 「중첩 부품」
+      const { shared } = inject(SHARED, defaultShared);
+      /** @type {Element | null} */
+      let host = null;
+      let detach = () => {};
+      const own = el => {
+        all.forEach(p => inst.register(p, key, el));
+        if (el === host || !(spec.nested && spec.nested.length)) return;
+        detach(); detach = () => {};
+        host = el;
+        if (el && inst.machine.children(names[0]) !== undefined) detach = attachNested(el, spec.nested, { shared, decorate: opts.decorateElement });
+      };
       onMounted(() => inst.markDirty());
       onUpdated(() => inst.markDirty());
-      onBeforeUnmount(() => { own(null); inst.markDirty(); });
+      onBeforeUnmount(() => { detach(); own(null); inst.markDirty(); });
       return () => {
         void state.value; // 상태가 바뀌면 다시 그린다
         void rev.value;

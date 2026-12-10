@@ -1,0 +1,115 @@
+/* 생성물 — 고치지 않는다. 원천: src/partmap/command-palette.json + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */
+import * as React from "react";
+import { commandPalette as spec } from "../headless/core/index.js";
+import { createComponent } from "../headless/react/index.js";
+import { describe, createDecorator } from "../design/decorate.js";
+import { cx, icon } from "./shared.js";
+
+const h = React.createElement;
+// decorateElement: 중첩 부품(명세의 nested, 예: Toolbar 더보기의 Menu)이 만들어 넣는 요소에 디자인을 적는다
+const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: "CommandPalette" });
+
+/** 헤드리스 부위 emptyTitle. 헤드리스가 만드는 빈 상태 제목. 루트의 data-empty-title 이 틀이다({q} 는 검색어) */
+const CommandPaletteEmptyTitle = React.forwardRef(function CommandPaletteEmptyTitle({ className, children, ...props }, ref) {
+  return h(React.Fragment, null, h(H.EmptyTitle, { ...props, ref, className: cx("cherrie-empty__title", className) }, children), h(CommandPaletteEmptyText));
+});
+CommandPaletteEmptyTitle.displayName = "CommandPalette.EmptyTitle";
+
+/** 헤드리스 부위 emptyText. 헤드리스가 만드는 빈 상태 설명. 루트의 data-empty-text 가 틀이다 */
+const CommandPaletteEmptyText = React.forwardRef(function CommandPaletteEmptyText({ className, children, ...props }, ref) {
+  return h(H.EmptyText, { ...props, ref, className: cx("cherrie-empty__text", className) }, children);
+});
+CommandPaletteEmptyText.displayName = "CommandPalette.EmptyText";
+
+/** 헤드리스 부위 status. 결과 수를 읽어 주는 알림 칸. 없으면 헤드리스가 만든다 */
+const CommandPaletteStatus = React.forwardRef(function CommandPaletteStatus({ className, children, ...props }, ref) {
+  return h(H.Status, { ...props, ref, className: cx("cherrie-command-palette__status", className) }, children);
+});
+CommandPaletteStatus.displayName = "CommandPalette.Status";
+
+/** 헤드리스 부위 opener. 여는 단추. 모양은 Button 을 작성자가 고른다. ⌘K / Ctrl+K 로도 열린다 */
+const CommandPaletteTrigger = React.forwardRef(function CommandPaletteTrigger({ className, children, ...props }, ref) {
+  return h(H.Opener, { "type": "button", ...props, ref, className: cx(className) }, children);
+});
+CommandPaletteTrigger.displayName = "CommandPalette.Trigger";
+
+/** 헤드리스 부위 root */
+const CommandPaletteOverlay = React.forwardRef(function CommandPaletteOverlay({ className, children, ...props }, ref) {
+  return h(H.Root, { "aria-label": "명령 팔레트", ...props, ref, className: cx("cherrie-command-palette", className) }, children);
+});
+CommandPaletteOverlay.displayName = "CommandPalette.Overlay";
+
+/** 헤드리스 부위 panel */
+const CommandPaletteContent = React.forwardRef(function CommandPaletteContent({ className, children, ...props }, ref) {
+  return h(H.Panel, { ...props, ref, className: cx("cherrie-command-palette__panel", className) }, children, h(CommandPaletteStatus));
+});
+CommandPaletteContent.displayName = "CommandPalette.Content";
+
+/** 디자인만의 부위(div). 검색 칸 줄. 앞에 돋보기 아이콘을 작성자가 둔다 */
+const CommandPaletteSearch = React.forwardRef(function CommandPaletteSearch({ as, className, children, ...props }, ref) {
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-command-palette__search", className) }, children);
+});
+CommandPaletteSearch.displayName = "CommandPalette.Search";
+
+/** 헤드리스 부위 crumb */
+const CommandPaletteCrumb = React.forwardRef(function CommandPaletteCrumb({ className, children, ...props }, ref) {
+  return h(H.Crumb, { "hidden": true, ...props, ref, className: cx("cherrie-command-palette__crumb", className) }, children);
+});
+CommandPaletteCrumb.displayName = "CommandPalette.Crumb";
+
+/** 헤드리스 부위 input. 맨 위 단계의 자리 글은 네이티브 placeholder 로 준다(단계 안에서는 코어가 「… 안에서 검색」으로 바꾸고, 맨 위로 오면 되돌린다) */
+const CommandPaletteInput = React.forwardRef(function CommandPaletteInput({ className, children, ...props }, ref) {
+  return h(H.Input, { "type": "text", ...props, ref, className: cx("cherrie-command-palette__input", className) }, children);
+});
+CommandPaletteInput.displayName = "CommandPalette.Input";
+
+/** 헤드리스 부위 list */
+const CommandPaletteList = React.forwardRef(function CommandPaletteList({ className, children, ...props }, ref) {
+  return h(H.List, { ...props, ref, className: cx("cherrie-command-palette__list", className) }, children);
+});
+CommandPaletteList.displayName = "CommandPalette.List";
+
+/** 헤드리스 부위 empty */
+const CommandPaletteEmpty = React.forwardRef(function CommandPaletteEmpty({ className, children, ...props }, ref) {
+  return h(H.Empty, { "hidden": true, ...props, ref, className: cx("cherrie-command-palette__empty", "cherrie-empty", className) }, h(CommandPaletteEmptyTitle), children);
+});
+CommandPaletteEmpty.displayName = "CommandPalette.Empty";
+
+/** 디자인만의 부위(div). 빈 상태 아래의 단추 자리(작성자가 둔다) */
+const CommandPaletteEmptyActions = React.forwardRef(function CommandPaletteEmptyActions({ as, className, children, ...props }, ref) {
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-empty__actions", className) }, children);
+});
+CommandPaletteEmptyActions.displayName = "CommandPalette.EmptyActions";
+
+/** 디자인만의 부위(div) */
+const CommandPaletteFooter = React.forwardRef(function CommandPaletteFooter({ as, className, children, ...props }, ref) {
+  return h(as || "div", { ...((as || "div") === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-command-palette__foot", className) }, children);
+});
+CommandPaletteFooter.displayName = "CommandPalette.Footer";
+
+/** 헤드리스 부위 closer */
+const CommandPaletteClose = React.forwardRef(function CommandPaletteClose({ className, children, ...props }, ref) {
+  return h(H.Closer, { "type": "button", ...props, ref, className: cx(className) }, children);
+});
+CommandPaletteClose.displayName = "CommandPalette.Close";
+
+/** 공급자. DOM 을 그리지 않는다. 옵션(variant, open, listId, placeholder, emptyTitle, emptyText, shortcut)·제어 값(open)·on<사건> 을 prop 으로 받는다 */
+export function CommandPalette(props) {
+  return h(H, props);
+}
+// 만들어 넣는 부위(EmptyTitle, EmptyText, Status)는 내보내지 않는다. 생성 부품이 자리를 찾아 스스로 그린다(id 가 겹치지 않는다)
+Object.assign(CommandPalette, {
+  Trigger: CommandPaletteTrigger,
+  Overlay: CommandPaletteOverlay,
+  Content: CommandPaletteContent,
+  Search: CommandPaletteSearch,
+  Crumb: CommandPaletteCrumb,
+  Input: CommandPaletteInput,
+  List: CommandPaletteList,
+  Empty: CommandPaletteEmpty,
+  EmptyActions: CommandPaletteEmptyActions,
+  Footer: CommandPaletteFooter,
+  Close: CommandPaletteClose,
+  useApi: H.useApi,
+  Headless: H
+});

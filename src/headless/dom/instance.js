@@ -61,6 +61,8 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     /** @type {Map<string, Map<string, { rank: number, force: () => void }>>} 만들어 넣는 부위의 자리 후보 */
     claims: new Map(),
     lastLinks: "",
+    /** @type {(() => void) | null} 폼 reset 지켜보기를 뗀다 */
+    offReset: null,
     /** @type {any[]} 뿌리가 붙기를 기다리는 효과 */
     waiting: [],
     committed: /** @type {unknown} */ (undefined),
@@ -78,7 +80,8 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     const out = {};
     const add = (part, name) => { (out[part] = out[part] || new Set()).add(name); };
     const walk = (rs, part) => {
-      if (!rs) return;
+      // initial: 처음 마크업에서만 읽는 값(고름·펼침의 처음 상태). 그 뒤는 코어가 원천이라 작성자 prop 이 덮지 않는다
+      if (!rs || rs.initial) return;
       const at = rs.part || part;
       if (rs.attr) add(at, rs.attr);
       if (rs.prop) add(at, rs.prop);
@@ -236,6 +239,23 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
       offs.push(() => el.removeEventListener(f.name, fn));
     });
     try { runner().run(fx); } finally { offs.forEach(off => off()); }
+    // 코어가 네이티브 폼 요소(select·input·textarea)의 값을 바꾼(set-prop) 뒤: 프레임워크가 제어하는 요소면 부모가 받아들이지 않은 값을
+    // 사건 없이 되돌린다(React 의 제어 <select value>). 그때만 지난 읽기 기록을 비우고 다시 읽어 코어를 원본에 맞춘다.
+    // 값이 그대로면 다시 읽지 않는다(코어에만 있는 항목, 예: Combobox 가 만든 항목을 지우지 않는다)
+    /** @type {Array<[any, string, unknown]>} */
+    const wrote = [];
+    fx.forEach(f => {
+      if (f.type !== "set-prop") return;
+      const t = resolve(f.target);
+      const el = Array.isArray(t) ? t[0] : t;
+      if (el && /^(SELECT|INPUT|TEXTAREA)$/.test(el.tagName)) wrote.push([el, f.prop, f.value]);
+    });
+    if (wrote.length) queueMicrotask(() => {
+      if (inst.dead || wrote.every(([el, prop, value]) => el[prop] === value)) return;
+      inst.lastItems = new Map();
+      inst.lastOptions = "";
+      inst.markDirty();
+    });
   }
 
   /** 그린 뒤: 항목·옵션·이름을 문서에서 다시 읽어 달라졌으면 코어에 알리고, 제어 값을 맞추고, 효과를 실행한다 */
@@ -252,6 +272,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
       inst.lastItems.set(name, sig);
       m.send({ type: "$items", part: name, items });
     });
+    if (root && !inst.offReset) watchReset(root);
     const label = root ? labelOf(root) || "" : inst.lastLabel;
     if (label !== inst.lastLabel) { inst.lastLabel = label; m.send({ type: "$label", label }); }
     // 제어 값은 뿌리가 없어도 맞춘다(열기 요청을 받은 부모가 그제야 뿌리를 그린다)
@@ -266,6 +287,23 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     const options = readOptions(true);
     const osig = JSON.stringify(options);
     if (osig !== inst.lastOptions) { inst.lastOptions = osig; m.send({ type: "$options", options }); }
+  }
+
+  /** 폼 reset 은 속성이 아니라 값(selected·checked·value)을 되돌린다. 뿌리를 품은 폼이 되돌린 뒤(다음 틱) 다시 읽는다 */
+  function watchReset(root) {
+    const doc = root.ownerDocument;
+    const fn = e => {
+      const r = rootEl(), form = e.target;
+      if (r && form && form.contains && form.contains(r)) setTimeout(() => {
+        if (inst.dead) return;
+        // 지난 읽기 기록은 코어가 고른 뒤로 낡았을 수 있다(되돌린 값이 처음 읽은 값과 같다). 비우고 다시 읽는다
+        inst.lastItems = new Map();
+        inst.lastOptions = "";
+        inst.markDirty();
+      }, 0);
+    };
+    doc.addEventListener("reset", fn, true);
+    inst.offReset = () => doc.removeEventListener("reset", fn, true);
   }
 
   /**
@@ -418,6 +456,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
       inst.dead = true;
       if (rootWatch.mo) rootWatch.mo.disconnect();
       rootWatch.el = null; rootWatch.mo = null;
+      if (inst.offReset) inst.offReset();
       if (inst.runner) inst.runner.destroy();
       inst.machine.destroy();
     }
@@ -432,8 +471,15 @@ export function infoOf(inst, e, el) {
   const related = e.relatedTarget;
   /** @type {string[]} */
   const targetParts = [];
+  /** @type {Record<string, string>} */
+  const targetItems = {};
   for (let n = target; n && n.nodeType === 1; n = n.parentElement) {
     const ps = inst.partOf.get(n);
+    // 모음 부위의 항목이면 가장 가까운 것의 열쇠
+    (ps || []).forEach(p => {
+      if (p in targetItems) return;
+      for (const [k, v] of inst.many.get(p) || []) if (v === n) { targetItems[p] = k; break; }
+    });
     if (ps) targetParts.push(...ps);
     else if (n.getAttribute("data-cherrie-part")) targetParts.push(n.getAttribute("data-cherrie-part"));
     if (n === el) break;
@@ -443,6 +489,7 @@ export function infoOf(inst, e, el) {
     self: target === el,
     relatedInside: !!related && !!root && root.contains(related),
     targetParts,
+    targetItems,
     value: target && "value" in target ? String(target.value) : undefined
   };
 }

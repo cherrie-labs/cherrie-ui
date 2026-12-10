@@ -16,14 +16,14 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add TreeLis
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 6개(토큰 포함)와 스크립트 3개 · 아이콘 5개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 7.4KB · JS 약 6.1KB다(전체 압축판은 CSS 42.0KB · JS 118.8KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 6개(토큰 포함)와 스크립트 3개 · 아이콘 4개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 7.6KB · JS 약 5.7KB다(전체 압축판은 CSS 42.2KB · JS 118.7KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/check.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tree-list.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
-<script src="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/00-core.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/caret-right.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/file.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/folder.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/folder-open.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/trash.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/01-icons.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/tree-list.min.js"></script>
+<script src="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/00-core.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/caret-right.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/file.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/folder.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/folder-open.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/01-icons.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/tree-list.min.js"></script>
 ```
 
-이 묶음에 든 아이콘: `caret-right`, `file`, `folder`, `folder-open`, `trash`. 묶음에 드는 아이콘은 부품 미리보기에 나온 것뿐이다. 제품 마크업이 다른 아이콘(`data-icon="<이름>"`)을 쓰면 설치 명령에는 `--icons <이름,…>`을 붙이고, 묶음 주소에는 JS 묶음 주소의 `js/01-icons.min.js` 항목 바로 앞에 `gh/…/dist/parts/icons/<이름>.min.js` 항목을 같은 판으로 더한다(아이콘끼리는 이름 차례). 더하지 않으면 그 아이콘은 빈 `<i>`로 남고 콘솔에 경고(`Armatura: 없는 아이콘 <이름>`)만 찍힌다. 저장소에서는 `python3 scripts/parts.py <부품,…> --icons <이름,…> --tag v<판>`이 아이콘까지 넣은 주소를 만들고, 문서 사이트 시작하기 「쓰는 부품만 불러오기」의 「더 쓸 아이콘」 칸도 같다.
+이 묶음에 든 아이콘: `caret-right`, `file`, `folder`, `folder-open`. 묶음에 드는 아이콘은 부품 미리보기에 나온 것뿐이다. 제품 마크업이 다른 아이콘(`data-icon="<이름>"`)을 쓰면 설치 명령에는 `--icons <이름,…>`을 붙이고, 묶음 주소에는 JS 묶음 주소의 `js/01-icons.min.js` 항목 바로 앞에 `gh/…/dist/parts/icons/<이름>.min.js` 항목을 같은 판으로 더한다(아이콘끼리는 이름 차례). 더하지 않으면 그 아이콘은 빈 `<i>`로 남고 콘솔에 경고(`Armatura: 없는 아이콘 <이름>`)만 찍힌다. 저장소에서는 `python3 scripts/parts.py <부품,…> --icons <이름,…> --tag v<판>`이 아이콘까지 넣은 주소를 만들고, 문서 사이트 시작하기 「쓰는 부품만 불러오기」의 「더 쓸 아이콘」 칸도 같다.
 
 부품을 여럿 쓰면 부품마다 줄을 따로 넣지 않고 한 묶음으로 합친다. 각 부품 짝 문서의 묶음 주소에서 쉼표로 가른 `gh/…` 항목을 모아 같은 항목은 한 번만 두고, CSS 는 `tokens.min.css`를 맨 앞에 두고 나머지 `css/…`를 파일 이름 차례로, JS 는 `js/00-core.min.js`, `icons/…`(이름 차례), `js/01-icons.min.js`, 나머지 `js/…`(파일 이름 차례) 순으로 잇는다. 한 주소가 8,000자를 넘으면 차례를 지킨 채 두 주소로 나눠 `<link>`·`<script>`를 한 줄씩 더 둔다. CSS 와 JS 를 한 주소에 섞지 않는다(jsDelivr 가 400 을 돌려준다).
 
@@ -125,7 +125,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add TreeLis
 - `class="cherrie-root"`를 앱 바깥 요소에 단다. `data-theme`은 `light`·`dark`이고, 없으면 시스템 설정을 따른다.
 - `data-density`는 `compact` · `regular` · `spacious`다. 사이트 하나에 밀도 하나다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
 - 견본 테마(`ink`(먹) · `forest`(숲) · `plum`(자두))를 쓰려면 `armatura.css` 뒤에 `https://yjun1806.github.io/armatura/themes/<id>.css`를 더 불러온다([테마](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/themes.md)).
-- 묶음 주소에 든 원천 파일. CSS 조각: `00-base.css`, `check.css`, `icon.css`, `tree-list.css`, `zz-reduced-motion.css`. 전용 스크립트: `01-icons.js`, `tree-list.js`. 아이콘: `caret-right`, `file`, `folder`, `folder-open`, `trash`.
+- 묶음 주소에 든 원천 파일. CSS 조각: `00-base.css`, `check.css`, `icon.css`, `tree-list.css`, `zz-reduced-motion.css`. 전용 스크립트: `tree-list.js`. 아이콘: `caret-right`, `file`, `folder`, `folder-open`.
 - 토큰은 CSS 변수로 읽는다: 토큰 이름 앞에 `--cherrie-`를 붙여 `var(--cherrie-space-16)`·`var(--cherrie-border)`·`var(--cherrie-text-2)`처럼 쓴다. 아래 역할 토큰 밖의 이름(`control-md` 같은 원시 크기, 색)의 값과 쓰임은 [토큰](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/tokens.md)에서 가는 기초 쪽 짝 문서의 토큰 표에 있다.
 - 화면을 조립하는 간격·여백·높이·글자는 밀도 역할 토큰 28개다: `gap-tight` · `gap-item` · `gap-group` · `gap-block` · `gap-section` · `gap-aside` · `page-pad-top` · `page-pad-bottom` · `page-gutter` · `band-pad` · `pad-box-block` · `pad-box-inline` · `pad-row-block` · `control-h` · `control-icon` · `control-h-row` · `row-h` · `copy-body` · `copy-prose` · `copy-lead` · `copy-cell` · `copy-card` · `heading-page` · `heading-section` · `heading-card` · `heading-prose-2` · `heading-prose-3` · `read-max`. 원시 간격(`space-*`)은 부품 안쪽 고정 치수에만 쓴다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
 - 배치 분류 부품: [Accordion](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Accordion.md), [AppShell](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AppShell.md), [AspectRatio](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AspectRatio.md), [Card](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Card.md), [Cluster](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Cluster.md), [Container](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Container.md), [Divider](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Divider.md), [FormLayout](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/FormLayout.md), [Frame](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Frame.md), [Grid](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Grid.md), [Lines](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Lines.md), [Link](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Link.md), [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md), [ScrollArea](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/ScrollArea.md), [Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md), [Stack](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Stack.md), [Table](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Table.md), [Tabs](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Tabs.md). 가로 줄은 `cherrie-cluster`, 세로 쌓기는 `cherrie-stack`, 칸 나누기는 `cherrie-grid`이고, 클래스와 변형은 각 짝 문서에 있다.
@@ -146,7 +146,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add TreeLis
   <li role="treeitem" id="source" aria-expanded="true" aria-selected="false">
     <div class="cherrie-tree__row">
       <i class="cherrie-icon cherrie-tree__caret" data-icon="caret-right"></i>
-      <i class="cherrie-icon cherrie-tree__folder" data-icon="folder-open" data-weight="fill"></i>
+      <i class="cherrie-icon cherrie-tree__folder cherrie-tree__folder--closed" data-icon="folder" data-weight="fill"></i><i class="cherrie-icon cherrie-tree__folder cherrie-tree__folder--open" data-icon="folder-open" data-weight="fill"></i>
       <span class="cherrie-tree__label">src</span>
     </div>
     <ul role="group">
@@ -163,6 +163,8 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add TreeLis
 
 이름은 한 줄 말줄임이 기본이다. `scheduleRecurringReminderWithTimezoneAwareness` 같은 긴 코드 이름이 좁은 사이드바에서 여러 줄로 쪼개지지 않는다. 잘린 이름을 `title` 말풍선으로 보이지 않는다. 손가락 화면에는 마우스 올림이 없어 볼 수 없다. 그래서 기본 말줄임은 항목을 고르면 본문 제목·편집기 탭처럼 다른 자리에 전체 이름이 보이는 트리에만 쓴다. 그런 자리가 없으면 루트에 `cherrie-tree--wrap`을 더해 여러 줄로 보인다(낱말 단위로 꺾고, 정 모자랄 때만 낱말 안에서 꺾는다).
 
+폴더 아이콘은 닫힌 꼴(`cherrie-tree__folder--closed`, `folder`)과 열린 꼴(`cherrie-tree__folder--open`, `folder-open`) 둘을 나란히 두고, CSS가 항목의 `aria-expanded`로 하나만 보인다. 스크립트는 아이콘을 바꾸지 않는다. 펼침과 상관없는 아이콘은 표시 클래스 없이 `cherrie-tree__folder` 하나만 두면 늘 보인다.
+
 들여쓰기 한 단계는 갈매기 칸 폭(`icon-sm`, 16px) 하나다. 갈매기는 16px이고 아이콘과 4px 떨어진다. 자식이 없는 항목은 갈매기 칸(16px + 4px)만큼만 비워 형제 폴더와 아이콘·이름의 시작선을 맞춘다. 트리 자체는 `min-width: 0`이라 격자·flex 부모를 이름 폭으로 밀어 넓히지 않는다.
 
 체크 트리는 루트에 `data-checkable`, 각 항목에 `aria-checked`를 준다. 행 안에 `cherrie-check`의 숨긴 input과 상자·체크·가로줄을 넣는다. input은 `tabindex="-1"`, 바깥 표시는 `aria-hidden="true"`로 두고 treeitem이 선택을 알린다. 자세한 마크업은 preview를 따른다.
@@ -178,16 +180,16 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add TreeLis
 ```html
 <ul class="cherrie-tree" data-cherrie="tree-list" role="tree" id="project-tree">
   <li role="treeitem" id="project" data-value="project" aria-expanded="true" aria-selected="false">
-    <div class="cherrie-tree__row"><i class="cherrie-icon cherrie-tree__caret" data-icon="caret-right" data-weight="regular"></i><i class="cherrie-icon cherrie-tree__folder" data-icon="folder-open" data-weight="fill"></i><span class="cherrie-tree__label">프로젝트</span></div>
+    <div class="cherrie-tree__row"><i class="cherrie-icon cherrie-tree__caret" data-icon="caret-right" data-weight="regular"></i><i class="cherrie-icon cherrie-tree__folder cherrie-tree__folder--closed" data-icon="folder" data-weight="fill"></i><i class="cherrie-icon cherrie-tree__folder cherrie-tree__folder--open" data-icon="folder-open" data-weight="fill"></i><span class="cherrie-tree__label">프로젝트</span></div>
     <ul role="group">
       <li role="treeitem" id="source" data-value="source" aria-expanded="true" aria-selected="false">
-        <div class="cherrie-tree__row"><i class="cherrie-icon cherrie-tree__caret" data-icon="caret-right" data-weight="regular"></i><i class="cherrie-icon cherrie-tree__folder" data-icon="folder-open" data-weight="fill"></i><span class="cherrie-tree__label">src</span></div>
+        <div class="cherrie-tree__row"><i class="cherrie-icon cherrie-tree__caret" data-icon="caret-right" data-weight="regular"></i><i class="cherrie-icon cherrie-tree__folder cherrie-tree__folder--closed" data-icon="folder" data-weight="fill"></i><i class="cherrie-icon cherrie-tree__folder cherrie-tree__folder--open" data-icon="folder-open" data-weight="fill"></i><span class="cherrie-tree__label">src</span></div>
         <ul role="group">
           <li role="treeitem" id="app-file" data-value="app-file" aria-selected="false">
             <div class="cherrie-tree__row"><i class="cherrie-icon cherrie-tree__file" data-icon="file" data-weight="regular"></i><span class="cherrie-tree__label">App.tsx</span></div>
           </li>
           <li role="treeitem" id="component-folder" data-value="component-folder" aria-expanded="false" aria-selected="false">
-            <div class="cherrie-tree__row"><i class="cherrie-icon cherrie-tree__caret" data-icon="caret-right" data-weight="regular"></i><i class="cherrie-icon cherrie-tree__folder" data-icon="folder" data-weight="fill"></i><span class="cherrie-tree__label">components</span></div>
+            <div class="cherrie-tree__row"><i class="cherrie-icon cherrie-tree__caret" data-icon="caret-right" data-weight="regular"></i><i class="cherrie-icon cherrie-tree__folder cherrie-tree__folder--closed" data-icon="folder" data-weight="fill"></i><i class="cherrie-icon cherrie-tree__folder cherrie-tree__folder--open" data-icon="folder-open" data-weight="fill"></i><span class="cherrie-tree__label">components</span></div>
             <ul role="group" hidden>
               <li role="treeitem" id="button-file" data-value="button-file" aria-selected="false">
                 <div class="cherrie-tree__row"><i class="cherrie-icon cherrie-tree__file" data-icon="file" data-weight="regular"></i><span class="cherrie-tree__label">Button.tsx</span></div>
@@ -200,7 +202,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add TreeLis
         </ul>
       </li>
       <li role="treeitem" id="assets" data-value="assets" aria-expanded="false" aria-selected="false">
-        <div class="cherrie-tree__row"><i class="cherrie-icon cherrie-tree__caret" data-icon="caret-right" data-weight="regular"></i><i class="cherrie-icon cherrie-tree__folder" data-icon="folder" data-weight="fill"></i><span class="cherrie-tree__label">assets</span></div>
+        <div class="cherrie-tree__row"><i class="cherrie-icon cherrie-tree__caret" data-icon="caret-right" data-weight="regular"></i><i class="cherrie-icon cherrie-tree__folder cherrie-tree__folder--closed" data-icon="folder" data-weight="fill"></i><i class="cherrie-icon cherrie-tree__folder cherrie-tree__folder--open" data-icon="folder-open" data-weight="fill"></i><span class="cherrie-tree__label">assets</span></div>
         <ul role="group" hidden>
           <li role="treeitem" id="logo-file" data-value="logo-file" aria-selected="false">
             <div class="cherrie-tree__row"><i class="cherrie-icon cherrie-tree__file" data-icon="file" data-weight="regular"></i><span class="cherrie-tree__label">logo.svg</span></div>
@@ -231,7 +233,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add TreeLis
           <svg class="cherrie-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>
         </span>
       </span>
-      <i class="cherrie-icon cherrie-tree__folder" data-icon="folder-open" data-weight="fill"></i><span class="cherrie-tree__label">내보낼 파일</span>
+      <i class="cherrie-icon cherrie-tree__folder cherrie-tree__folder--closed" data-icon="folder" data-weight="fill"></i><i class="cherrie-icon cherrie-tree__folder cherrie-tree__folder--open" data-icon="folder-open" data-weight="fill"></i><span class="cherrie-tree__label">내보낼 파일</span>
     </div>
     <ul role="group">
       <li role="treeitem" id="export-src" data-value="export-src" aria-expanded="true" aria-checked="false">
@@ -244,7 +246,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add TreeLis
               <svg class="cherrie-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>
             </span>
           </span>
-          <i class="cherrie-icon cherrie-tree__folder" data-icon="folder-open" data-weight="fill"></i><span class="cherrie-tree__label">src</span>
+          <i class="cherrie-icon cherrie-tree__folder cherrie-tree__folder--closed" data-icon="folder" data-weight="fill"></i><i class="cherrie-icon cherrie-tree__folder cherrie-tree__folder--open" data-icon="folder-open" data-weight="fill"></i><span class="cherrie-tree__label">src</span>
         </div>
         <ul role="group">
           <li role="treeitem" id="export-app" data-value="export-app" aria-checked="true">
@@ -308,13 +310,13 @@ README에 좁은 폭 절이 없다. 공통 규칙은 [레이아웃](https://yjun
 
 ## 접근성
 
-이 부품 CSS가 읽는 색 토큰끼리의 쌍 4개를 두 테마에서 쟀다(원본 `scripts/check_contrast.py`와 같은 식). 기준 미달 0쌍. 여유가 가장 적은 쌍은 `text-3` / `surface-hover`(밝음 5.12:1 · 어두움 4.93:1, 기준 4.5:1)이다.
+이 부품 CSS가 읽는 색 토큰끼리의 쌍 7개를 두 테마에서 쟀다(원본 `scripts/check_contrast.py`와 같은 식). 기준 미달 0쌍. 여유가 가장 적은 쌍은 `text-3` / `surface-hover`(밝음 5.12:1 · 어두움 4.93:1, 기준 4.5:1)이다.
 
 ## 행동
 
 위아래·Home·End는 보이는 노드 사이를 이동한다. 오른쪽은 펼치거나 첫 자식으로, 왼쪽은 접거나 부모로 간다. Enter·Space·행 클릭은 선택한다. 갈매기 클릭은 펼침만 바꾼다. 첫 글자 입력과 연속 입력으로 이름을 찾는다. 같은 글자를 반복하면 해당 글자로 시작하는 다음 항목으로 간다.
 
-일반 트리는 `aria-selected` 하나를, 체크 트리는 `aria-checked`를 쓴다. 부모 체크는 자손에 전파되고 자식 일부만 체크하면 부모는 `mixed`, input은 `indeterminate`가 된다. `Cherrie.treeList.expand(itemOrId, boolean)`과 `.select(itemOrId)`를 제공한다. `cherrie-tree:select`·`:check`·`:toggle` 이벤트의 detail은 `item`·`value`·`checked`다.
+일반 트리는 `aria-selected` 하나를, 체크 트리는 `aria-checked`를 쓴다. 부모 체크는 자손에 전파되고 자식 일부만 체크하면 부모는 `mixed`, input은 `indeterminate`가 된다. `Cherrie.treeList.expand(itemOrId, boolean)`과 `.select(itemOrId)`를 제공한다. `cherrie-tree-list:select`·`:check`·`:toggle` 이벤트의 detail은 `item`·`value`·`checked`다. React 부품의 제어 값은 단일 선택의 `value`와 펼침 `expanded`뿐이다. 체크 트리의 체크 값은 제어하지 않으므로 마크업의 `aria-checked`로 처음 값을 주고 `cherrie-tree-list:check` 사건으로 따라간다.
 
 행 hover 바탕(`surface-hover`)은 `(hover: hover)` 기기에서만 칠한다. 손가락 화면에서는 누르는 동안만 눌림 바탕(`surface-pressed`)이 보이고, 손을 떼면 남지 않는다.
 

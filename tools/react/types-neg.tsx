@@ -1,10 +1,13 @@
 // .d.ts 반례: 잘못 쓴 코드는 tsc 가 막아야 한다. 막지 않으면 「쓰이지 않은 @ts-expect-error」로 tsc 가 실패한다.
 //   test-react.mjs --only types 가 types-check.tsx 와 함께 돌린다
 import * as React from 'react';
-import { Dialog, Menu, Combobox, Button, Stack, Text, Table, StatusDot, Heading, TextField, Divider, Timestamp, Composer } from '../../src/react/index.js';
+import { Dialog, Menu, Combobox, Button, Stack, Text, Table, StatusDot, Heading, TextField, Divider, List, TreeList, MultiSelect, Timestamp, Composer } from '../../src/react/index.js';
 import * as Pub from '../../src/react/index.js';
+import type { ApiOf } from '../../src/react/index.js';
 
 export const bad = () => {
+  const dlgApi = React.useRef<ApiOf<typeof Dialog> | null>(null);
+
   const input = React.useRef<HTMLInputElement>(null);
   return (
     <>
@@ -18,12 +21,28 @@ export const bad = () => {
       <Dialog onOpenChange={(v: number) => v} />
       {/* @ts-expect-error 없는 tone */}
       <Menu.Item tone="warning" />
+      {/* @ts-expect-error 명령형 API 의 이름은 코어 명세에서 읽는다(없는 이름은 막힌다) */}
+      <button onClick={() => dlgApi.current?.opne()} />
+      {/* @ts-expect-error 다른 부품의 API 를 받는 ref 는 맞지 않는다(Dialog API 에는 setOptions 가 없다) */}
+      <Combobox apiRef={dlgApi} />
       {/* @ts-expect-error 오타(없는 옵션) */}
       <Dialog opne />
       {/* @ts-expect-error ref 요소는 부위 태그(<dialog>)의 것 */}
       <Dialog.Overlay ref={input} />
-      {/* @ts-expect-error 참·거짓 변형에 글자 */}
-      <Dialog.Overlay sheet="no" />
+      {/* @ts-expect-error 시트 꼴은 공급자 하나가 정한다(<Dialog sheet>). Overlay 에는 sheet 가 없다 */}
+      <Dialog.Overlay sheet />
+      {/* @ts-expect-error sheet 는 참·거짓이다 */}
+      <Dialog sheet="no" />
+      {/* @ts-expect-error name 은 글자(폼 이름)다 */}
+      <MultiSelect name />
+      {/* @ts-expect-error Combobox name 도 글자다 */}
+      <Combobox name={true} />
+      {/* @ts-expect-error List 는 고른 것이 없으면 null 을 알린다. string 만 받는 처리기는 안 된다 */}
+      <List onValueChange={(v: string) => v} />
+      {/* @ts-expect-error TreeList value 도 null 을 알린다 */}
+      <TreeList onValueChange={(v: string) => v} />
+      {/* @ts-expect-error expanded 는 글자 목록 */}
+      <TreeList expanded="p" />
       {/* @ts-expect-error 만들어 넣는 부위는 공개 부위가 아니다 */}
       <Combobox.Listbox />
       {/* @ts-expect-error 없는 단추 모양 */}
