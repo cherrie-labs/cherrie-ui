@@ -86,9 +86,10 @@ class Rules:
             rc(r"(?<=layer\()" + frm + r"(?=\))"),
         ]
         self.state = state_rules.StateRules(data["state"]) if "state" in data else None
-        # 옛 붙임표 이벤트 이름(cherrie-tabs-change -> cherrie-tabs:change). 클래스 이름을 바꾼 뒤에 적용한다
-        self.event_res = [(rc(r"(?<![\w-])" + re.escape(r["from"]) + r"(?![\w:-])"), r["to"])
-                          for r in data.get("event", {}).get("rename", [])]
+        # 사건 이름(0.2 7단계): 목록의 cherrie-<옛>:<사건>·ui-<옛>:<사건> 만 cherrie-<새>:<사건> 으로. 선택자의 :hover 등은 목록에 없어 그대로다
+        ev = data.get("event", {}).get("names", {})
+        self.event_names = dict(ev)
+        self.event_re = rc(r"(?<![A-Za-z0-9_.-])(?:ui|cherrie)-(" + "|".join(re.escape(k) for k in sorted(ev, key=len, reverse=True)) + r")(?![A-Za-z0-9_-])") if ev else None
         # 클래스로만 알리던 변형에 행동이 읽는 속성을 더한다(cherrie-tabs--segmented -> data-variant="segmented"). 클래스 이름을 바꾼 뒤에 적용한다
         self.add_attrs = [(r["class"], r["name"], r["value"], rc(r"(?<![\w-])" + re.escape(r["name"]) + r"(?![\w-])"))
                           for r in data.get("addAttribute", {}).get("rules", [])]
@@ -225,9 +226,10 @@ def convert(text, rules, prefix_all=False):
     for kind, rx in rules.note_res.items():
         for m in rx.finditer(text):
             note(kind, m.group(0))
-    out = rules.class_re.sub(klass, text)
-    for rx, to in rules.event_res:
-        out = sub(rx, to, "event", out)
+    out = text
+    if rules.event_re:
+        out = sub(rules.event_re, lambda m: "cherrie-" + rules.event_names[m.group(1)], "event", out)
+    out = rules.class_re.sub(klass, out)
     out = sub(rules.attr_re, rules.attr_to, "attribute", out)
     out = add_attributes(out, rules, counts)
     out = rules.var_re.sub(var, out)

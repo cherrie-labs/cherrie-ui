@@ -27,17 +27,32 @@ const reactFrom = dir => ({
 export async function build() {
   await fs.mkdir(OUT, { recursive: true });
   // 시범 쪽이 쓰는 아이콘(대응표 밖의 것). vendor/phosphor 에서 읽는다
-  const names = ['x', 'dots-three', 'pencil-simple', 'copy', 'arrow-right', 'trash', 'caret-down', 'check', 'map-pin', 'globe-simple', 'warning-circle', /* 7단계 묶음 D */ 'caret-left', 'caret-right', 'house', 'archive', 'check-square', 'folder', 'users', 'gear', 'list', 'magnifying-glass', 'chat-circle', 'bell', 'user', 'chart-bar', 'sign-out'];
+  const names = ['x', 'dots-three', 'pencil-simple', 'copy', 'arrow-right', 'trash', 'caret-down', 'check', 'map-pin', 'globe-simple', 'warning-circle',
+    'star', 'bell', 'heart', 'text-b', 'text-italic', 'text-underline', 'text-align-left', 'text-align-center', 'text-align-right',
+    'list-bullets', 'squares-four', 'lock-simple', 'users', 'eye'];
+  // 켜진 ToggleButton 이 채운 굵기로 그리는 아이콘(src/design/pressed-icons.js FILL_ON)
+  const fills = ['star', 'bell', 'heart', 'eye', 'lock-simple'];
+  names.push('file-text', 'folder-open', 'export', 'caret-right');
+  names.push('magnifying-glass', 'gear', 'house', 'plus', 'link-simple', 'palette', 'sun', 'moon', 'sign-out');
+  // Toolbar 시범 쪽의 칸 아이콘
+  names.push('image', 'arrow-u-up-left', 'arrow-u-up-right');
+  // 7단계 묶음 D(탐색·쪽 틀)
+  names.push('caret-left', 'archive', 'check-square', 'folder', 'list', 'chat-circle', 'user', 'chart-bar');
   const icons = {};
-  for (const n of names) {
+  for (const n of new Set(names)) {
     icons[n] = {};
-    // fill 은 마크업이 data-weight="fill" 로 부를 때(사이드바의 지금 쪽 집 아이콘)만 쓴다. 없는 굵기는 건너뛴다
+    // fill 은 켜진 ToggleButton(fills)과 마크업이 data-weight="fill" 로 부를 때(사이드바의 지금 쪽 집 아이콘)만 쓴다. 없는 굵기는 건너뛴다
     for (const w of ['regular', 'bold', 'fill']) {
       const file = path.join(root, 'vendor/phosphor', w, `${n}.svg`);
-      if (w === 'fill' && !(await fs.stat(file).catch(() => null))) continue;
+      if (w === 'fill' && !fills.includes(n) && !(await fs.stat(file).catch(() => null))) continue;
       const svg = await fs.readFile(file, 'utf8');
       icons[n][w] = svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
     }
+  }
+  // 목록 묶음 A(List·RowList·TreeList) 쪽이 쓰는 아이콘. 폴더는 fill 굵기다
+  for (const [n, weights] of [['chat-circle', ['regular']], ['bell', ['regular']], ['caret-right', ['regular']], ['file', ['regular']], ['folder', ['fill']], ['folder-open', ['fill']]]) {
+    icons[n] = icons[n] || {};
+    for (const w of weights) icons[n][w] = (await fs.readFile(path.join(root, 'vendor/phosphor', w, `${n}.svg`), 'utf8')).replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
   }
   await fs.writeFile(path.join(OUT, 'demo-icons.json'), JSON.stringify(icons));
 

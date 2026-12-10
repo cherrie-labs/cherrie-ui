@@ -5,8 +5,10 @@
 /** @typedef {import("../core/contract").Effect} Effect */
 /** @typedef {import("../core/contract").Ref} Ref */
 /** @typedef {import("../core/contract").MachineEvent} MachineEvent */
+import { asOwnWrite } from "./own-write.js";
 
 /** Tab 으로 갈 수 있는 요소. 지금 src/js 의 Cherrie.focus.selector 와 같다 */
+
 export const TABBABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
 
 /** 나가는 움직임이 없을 때 기다리는 끝(지금 Cherrie.motion.leave 와 같다) */
@@ -23,6 +25,10 @@ export function createEffectRunner(io) {
   const exits = new Set();
   /** remember-focus 의 id → 그때 초점이 있던 요소 */
   const remembered = new Map();
+  /** observe-resize 의 지켜보기(id → 끊기) */
+  const watchers = new Map();
+  /** @type {Map<string, () => void>} listen 효과의 떼기 */
+  const listeners = new Map();
   let dead = false;
 
   /** @returns {any} */
@@ -125,11 +131,10 @@ export function createEffectRunner(io) {
 
   /** 지켜보기: 이름 붙은 것 하나마다 끊는 함수 하나 */
   /** @type {Map<string, () => void>} */
-  const watches = new Map();
   /** @param {string} id */
   function stopWatch(id) {
-    const off = watches.get(id);
-    if (off) { watches.delete(id); off(); }
+    const off = watchers.get(id);
+    if (off) { watchers.delete(id); off(); }
   }
 
   /** @param {Extract<Effect, { type: "observe" }>} fx */
@@ -177,7 +182,8 @@ export function createEffectRunner(io) {
       offs.push(() => first.removeEventListener("keydown", onKey));
     } else if (fx.on === "media") {
       const win = first ? viewOf(first) : null;
-      if (!win || typeof win.matchMedia !== "function" || !fx.query) return;
+      if (!win || typeof win.matchMedia !== "function") { send({ ...fx.then, matches: false }); return; }
+      if (!fx.query) return;
       const mq = win.matchMedia(fx.query);
       const fire = () => send({ ...fx.then, matches: mq.matches });
       mq.addEventListener("change", fire);
@@ -186,7 +192,7 @@ export function createEffectRunner(io) {
     } else {
       throw new Error(`Cherrie headless: 모르는 지켜보기 ${fx.on}`);
     }
-    watches.set(fx.id, () => offs.forEach(f => f()));
+    watchers.set(fx.id, () => offs.forEach(f => f()));
   }
 
   /** @param {Effect} fx */
@@ -342,6 +348,169 @@ export function createEffectRunner(io) {
       case "unobserve":
         stopWatch(fx.id);
         return;
+      case "measure-into": {
+        const item = one(fx.target), box = one(fx.into);
+        if (!item || !box || !item.offsetWidth) return;
+        /* 소수점 폭까지 잰다(offsetWidth 는 정수로 반올림한다). 누르는 동안 줄어 있으면(scale) 화면 상자가 작으니 offset 값을 쓴다 */
+        const ir = item.getBoundingClientRect(), rr = box.getBoundingClientRect();
+        const exact = Math.abs(ir.width - item.offsetWidth) <= 1;
+        if (fx.vars.left) box.style.setProperty(fx.vars.left, `${exact ? ir.left - rr.left - box.clientLeft + box.scrollLeft : item.offsetLeft}px`);
+        if (fx.vars.width) box.style.setProperty(fx.vars.width, `${exact ? ir.width : item.offsetWidth}px`);
+        if (fx.reveal && box.scrollWidth > box.clientWidth) {
+          const win = viewOf(box);
+          if (!win) return;
+          const cs = win.getComputedStyle(box);
+          const edge = (scrollPad, pad) => {
+            const sp = parseFloat(scrollPad);
+            return Number.isFinite(sp) ? sp : Math.max(8, parseFloat(pad) || 0);
+          };
+          const padStart = edge(cs.scrollPaddingInlineStart, cs.paddingInlineStart);
+          const padEnd = edge(cs.scrollPaddingInlineEnd, cs.paddingInlineEnd);
+          const left = item.offsetLeft, right = left + item.offsetWidth;
+          if (left - padStart < box.scrollLeft) box.scrollLeft = left - padStart;
+          else if (right + padEnd > box.scrollLeft + box.clientWidth) box.scrollLeft = right + padEnd - box.clientWidth;
+        }
+        return;
+      }
+      case "observe-resize": {
+        const prev = watchers.get(fx.id);
+        if (prev) prev();
+        const els = fx.targets.flatMap(all);
+        if (!els.length) { watchers.delete(fx.id); return; }
+        const win = viewOf(els[0]);
+        const doc = els[0].ownerDocument;
+        const ping = () => send(fx.then);
+        const ro = win && win.ResizeObserver ? new win.ResizeObserver(ping) : null;
+        if (ro) els.forEach(el => ro.observe(el));
+        const fonts = doc.fonts;
+        let live = true;
+        if (fonts && fonts.ready) fonts.ready.then(() => { if (live) ping(); });
+        if (fonts && fonts.addEventListener) fonts.addEventListener("loadingdone", ping);
+        watchers.set(fx.id, () => {
+          live = false;
+          if (ro) ro.disconnect();
+          if (fonts && fonts.removeEventListener) fonts.removeEventListener("loadingdone", ping);
+        });
+        return;
+      }
+      case "watch-overflow": {
+        // 가로 넘침 표시(옛 00-core.js 「가로 넘침 표시」를 옮김): 앞·뒤로 더 있으면 data-overflow-start·end. 스크롤·크기 바뀜마다 다시 잰다
+        const el = one(fx.target);
+        const prev = watchers.get(fx.id);
+        if (prev) prev();
+        if (!el) { watchers.delete(fx.id); return; }
+        const SLACK = 8;
+        const measure = () => {
+          const max = el.scrollWidth - el.clientWidth;
+          const x = Math.abs(el.scrollLeft);
+          const start = max > SLACK && x > 1, end = max > SLACK && x < max - 1;
+          if (start !== el.hasAttribute("data-overflow-start")) el.toggleAttribute("data-overflow-start", start);
+          if (end !== el.hasAttribute("data-overflow-end")) el.toggleAttribute("data-overflow-end", end);
+        };
+        const win = viewOf(el);
+        const ro = win && win.ResizeObserver ? new win.ResizeObserver(measure) : null;
+        if (ro) { ro.observe(el); [...el.children].forEach(c => ro.observe(c)); }
+        el.addEventListener("scroll", measure, { passive: true });
+        measure();
+        watchers.set(fx.id, () => { if (ro) ro.disconnect(); el.removeEventListener("scroll", measure); });
+        return;
+      }
+      case "fit": {
+        const box = one(fx.container);
+        if (!box) return;
+        const items = all(fx.items), along = fx.alongside ? all(fx.alongside) : [], reserve = fx.reserve ? one(fx.reserve) : null;
+        items.forEach(el => { el.hidden = false; });
+        along.forEach(el => { el.hidden = false; });
+        if (reserve) reserve.hidden = false;
+        const over = () => box.scrollWidth > box.clientWidth + 1;
+        let count = 0;
+        if (over()) {
+          for (let i = items.length - 1; i >= (fx.keep || 0) && over(); i--) {
+            items[i].hidden = true;
+            if (along[i - 1]) along[i - 1].hidden = true;
+            count++;
+          }
+        }
+        if (reserve && !count) reserve.hidden = true;
+        send({ ...fx.then, count });
+        return;
+      }
+      case "set-prop":
+        // 요소의 살아 있는 값(property)을 다를 때만 한 번 쓴다(원본 select 의 selectedIndex, radio 의 checked). 다시 그릴 때 되쓰지 않는다
+        all(fx.target).forEach(el => { if (el[fx.prop] !== fx.value) asOwnWrite(() => { el[fx.prop] = fx.value; }); });
+        return;
+      case "place-point": {
+        const el = one(fx.target);
+        if (!el) return;
+        const m = fx.margin === undefined ? 8 : fx.margin;
+        let x = fx.x || 0, y = fx.y || 0;
+        const at = fx.at ? one(fx.at) : null;
+        if (at) { const r = at.getBoundingClientRect(); x = r.left + Math.min(r.width / 2, 48); y = r.bottom; }
+        const win = viewOf(el);
+        el.style.left = "0px"; el.style.top = "0px";
+        const w = el.offsetWidth, h = el.offsetHeight, vw = win ? win.innerWidth : Infinity, vh = win ? win.innerHeight : Infinity;
+        let left = x, top = y, flipX = false, flipY = false;
+        if (left + w > vw - m) { left = x - w; flipX = true; }
+        if (top + h > vh - m) { top = y - h; flipY = true; }
+        el.style.left = `${Math.max(m, left)}px`;
+        el.style.top = `${Math.max(m, top)}px`;
+        send({ ...fx.then, flipX, flipY, x, y });
+        return;
+      }
+      case "measure-fit": {
+        const el = one(fx.target);
+        if (!el) return;
+        const m = fx.margin === undefined ? 8 : fx.margin;
+        const win = viewOf(el);
+        const vw = win ? win.innerWidth : Infinity, vh = win ? win.innerHeight : Infinity;
+        const r = el.getBoundingClientRect();
+        const flip = r.right > vw - m;
+        let shift = 0;
+        if (r.bottom > vh - m) shift = vh - m - r.bottom;
+        if (r.top + shift < m) shift = m - r.top;
+        send({ ...fx.then, flip, shift });
+        return;
+      }
+      case "listen": {
+        const prev = listeners.get(fx.id);
+        if (prev) prev();
+        // 듣는 곳: target 부위가 든 문서·창
+        const base = one(fx.target);
+        if (!base) return;
+        const doc = base.ownerDocument;
+        const where = fx.on === "window" ? doc.defaultView : doc;
+        if (!where) return;
+        const fn = e => {
+          if (fx.outside && all(fx.target).some(box => within(box, e.target))) return;
+          if (fx.key) {
+            if (String(e.key).toLowerCase() !== fx.key.key || e.altKey || e.shiftKey || e.isComposing) return;
+            if (fx.key.mod && !(e.metaKey || e.ctrlKey)) return;
+          }
+          if (fx.prevent) e.preventDefault();
+          send(fx.then);
+        };
+        fx.events.forEach(n => where.addEventListener(n, fn, !!fx.capture));
+        // frames: 이 문서 안 iframe 이 넘긴 같은 키(armatura:shortcut 메시지, components/standalone.js 가 보낸다)도 받는다
+        const win = doc.defaultView;
+        /** @param {MessageEvent} e */
+        const onMsg = e => {
+          if (!e.data || e.data.type !== "armatura:shortcut" || !fx.key || e.data.key !== fx.key.key) return;
+          if (![...doc.querySelectorAll("iframe")].some(f => f.contentWindow === e.source)) return;
+          send(fx.then);
+        };
+        if (fx.frames && fx.key && win) win.addEventListener("message", onMsg);
+        listeners.set(fx.id, () => {
+          fx.events.forEach(n => where.removeEventListener(n, fn, !!fx.capture));
+          if (fx.frames && fx.key && win) win.removeEventListener("message", onMsg);
+          listeners.delete(fx.id);
+        });
+        return;
+      }
+      case "unlisten": {
+        const off = listeners.get(fx.id);
+        if (off) off();
+        return;
+      }
       default:
         // 모르는 효과는 조용히 넘기지 않는다: 코어와 실행기의 판이 어긋났다는 뜻이다
         throw new Error(`Cherrie headless: 모르는 효과 ${/** @type {any} */ (fx).type}`);
@@ -356,7 +525,8 @@ export function createEffectRunner(io) {
       timers.forEach(t => clearTimeout(t));
       timers.clear();
       exits.clear();
-      [...watches.keys()].forEach(stopWatch);
+      [...watchers.keys()].forEach(stopWatch);
+      [...listeners.values()].forEach(off => off());
       remembered.clear();
     }
   };

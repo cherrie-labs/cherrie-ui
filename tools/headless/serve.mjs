@@ -13,6 +13,12 @@ export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 
 /** 시범 부품. 새 헤드리스가 맡으므로 옛 행동 스크립트를 싣지 않는다 */
 export const PILOT_SCRIPTS = ['dialog.js', 'drawer.js', 'menu.js', 'combobox.js'];
+PILOT_SCRIPTS.push('multi-select.js');
+PILOT_SCRIPTS.push('select.js');
+PILOT_SCRIPTS.push('toggle-button.js', 'toggle-group.js', 'segmented.js', 'toolbar.js');
+PILOT_SCRIPTS.push('context-menu.js');
+PILOT_SCRIPTS.push('command-palette.js');
+PILOT_SCRIPTS.push('list.js', 'row-list.js', 'tree-list.js');
 // 7단계 묶음 D(탐색·쪽 틀)
 PILOT_SCRIPTS.push('tabs.js', 'accordion.js', 'stepper.js', 'pagination.js', 'sidebar.js', 'mobile-nav.js', 'top-nav.js', 'scroll-area.js');
 PILOT_SCRIPTS.push('app-shell.js', 'table-of-contents.js', 'frame.js');
@@ -34,8 +40,58 @@ export const MARKUP_EDITS = {
   ],
   Menu: [],
   Combobox: [
-    { part: null, from: /Cherrie\.combobox\.setOptions\(root, /g, to: 'CherrieHeadless.get(root).setOptions(' }
+    { part: null, page: true, from: /Cherrie\.combobox\.setOptions\(root, /g, to: 'CherrieHeadless.get(root).setOptions(' }
   ],
+  // 옛 ToggleButton 은 클래스 선택자(.cherrie-toggle-button[aria-pressed])로 붙는다. 헤드리스는 data-cherrie 로만 붙는다(부위 이름표가 아니라 붙이기 표시)
+  ToggleButton: [
+    { part: null, from: /(<button[^>]*class="cherrie-toggle-button[^"]*"[^>]*?)(\saria-pressed=)/g, to: '$1 data-cherrie="toggle-button"$2' }
+  ],
+  // 알약: role 도 네이티브 요소도 아닌 span 이라 이름표가 필요하다(없으면 헤드리스가 만들어 넣는다)
+  SegmentedControl: [
+    { part: 'thumb', from: /(<span class="cherrie-segmented__thumb")/g, to: '$1 data-cherrie-part="thumb"' }
+  ],
+  ToggleGroup: [],
+  Toolbar: [
+    // 넘침을 재는 칸 띠와 접히는 단위인 묶음: role 이 없는 div 라 이름표가 필요하다
+    { part: 'strip', from: /(<div class="cherrie-toolbar__items")/g, to: '$1 data-cherrie-part="strip"' },
+    { part: 'group', from: /(<div class="cherrie-toolbar__group")/g, to: '$1 data-cherrie-part="group"' },
+    { part: null, from: /(<button[^>]*class="cherrie-toggle-button[^"]*"[^>]*?)(\saria-pressed=)/g, to: '$1 data-cherrie="toggle-button"$2' },
+    { part: 'thumb', from: /(<span class="cherrie-segmented__thumb")/g, to: '$1 data-cherrie-part="thumb"' }
+
+  ],
+  ContextMenu: [
+    // 하위 메뉴를 여는 항목의 「›」 표시. 옛 스크립트가 만들어 넣던 아이콘을 마크업에 둔다(헤드리스는 아이콘을 만들지 않는다)
+    { part: null, from: /(aria-controls="file-menu-sub">[\s\S]*?)(<\/button>)/, to: '$1<i class="cherrie-icon cherrie-context-menu__next" data-icon="caret-right"></i>$2' }
+  ],
+  CommandPalette: [
+    // 상자·경로·목록·빈 상태: role 이 없는 div·span 이라 이름표가 필요하다
+    { part: 'panel', from: /(<div class="cherrie-command-palette__panel")>/, to: '$1 data-cherrie-part="panel">' },
+    { part: 'crumb', from: /(<span class="cherrie-command-palette__crumb")/, to: '$1 data-cherrie-part="crumb"' },
+    { part: 'list', from: /(<div class="cherrie-command-palette__list")>/, to: '$1 data-cherrie-part="list">' },
+    // 빈 상태의 Empty 모양(cherrie-empty·__actions)은 옛 스크립트가 붙이던 클래스다. 마크업에 둔다
+    { part: 'empty', from: /<div class="cherrie-command-palette__empty" hidden>/, to: '<div class="cherrie-command-palette__empty cherrie-empty" data-cherrie-part="empty" hidden>' },
+    { part: null, from: /class="cherrie-command-palette__empty-actions"/, to: 'class="cherrie-command-palette__empty-actions cherrie-empty__actions"' },
+    // 미리보기 스크립트는 헤드리스가 붙은 뒤(모듈 boot.js 다음)에 돈다
+    { part: null, page: true, from: /<script>\n\(\(\) => \{\n  const cp = /, to: '<script type="module">\n(() => {\n  const cp = ' },
+    { part: null, page: true, from: /Cherrie\.commandPalette\.setItems\(cp, /g, to: 'CherrieHeadless.get(cp).setItems(' }
+  ]
+};
+// Select: 옛판은 select.cherrie-select 에 클래스로 붙는다. 헤드리스는 감싸는 상자의 data-cherrie 로만 붙는다(부위 이름표는 없다)
+MARKUP_EDITS.Select = [
+  { part: null, from: /<div class="cherrie-select-wrap">/g, to: '<div class="cherrie-select-wrap" data-cherrie="select">' },
+  { part: null, from: /Cherrie\.select\.open\("sel-d", \{ focus: false, sheet: false \}\)/g, to: 'CherrieHeadless.get(document.getElementById("sel-d").parentElement).open({ focus: false, sheet: false })' }
+];
+Object.assign(MARKUP_EDITS, {
+  List: [],
+  RowList: [],
+  TreeList: [
+    // 이름표: 항목 글자(textContent)는 자손 항목의 이름까지 담는다. 자기 이름만 읽으려면 표시가 필요하다
+    { part: 'label', from: /(<span class="cherrie-tree__label")/g, to: '$1 data-cherrie-part="label"' },
+    // 갈매기: 누르면 펼침만 바꾼다. 장식 아이콘이라 role·네이티브 요소로 가를 수 없다
+    { part: 'caret', from: /(<i class="cherrie-icon cherrie-tree__caret")/g, to: '$1 data-cherrie-part="caret"' },
+  ]
+});
+Object.assign(MARKUP_EDITS, {
   // 7단계 묶음 D(탐색·쪽 틀)
   // 분할 단추는 미리보기 마크업이 data-variant="segmented" 를 단다(옛 스크립트는 클래스로, 헤드리스는 이 속성으로 안다)
   Tabs: [],
@@ -46,17 +102,17 @@ export const MARKUP_EDITS = {
   Stepper: [
     // 단계마다의 낭독 글자: role·네이티브 요소로 가를 수 없다
     { part: 'status', from: /(<span class="cherrie-sr-only cherrie-stepper__status")/g, to: '$1 data-cherrie-part="status"' },
-    { part: null, from: /Cherrie\.stepper\.set\(el, Cherrie\.stepper\.get\(el\) ([+-]) 1\)/g, to: "CherrieHeadless.get(el).set((+el.getAttribute('data-step') || 0) $1 1)" },
-    { part: null, from: /Cherrie\.stepper\.get\(el\)/g, to: "(+el.getAttribute('data-step') || 0)" }
+    { part: null, page: true, from: /Cherrie\.stepper\.set\(el, Cherrie\.stepper\.get\(el\) ([+-]) 1\)/g, to: "CherrieHeadless.get(el).set((+el.getAttribute('data-step') || 0) $1 1)" },
+    { part: null, page: true, from: /Cherrie\.stepper\.get\(el\)/g, to: "(+el.getAttribute('data-step') || 0)" }
   ],
   Pagination: [
-    { part: null, from: /Cherrie\.pagination\.set\("pg-filtered", /g, to: 'CherrieHeadless.get("pg-filtered").set(' }
+    { part: null, page: true, from: /Cherrie\.pagination\.set\("pg-filtered", /g, to: 'CherrieHeadless.get("pg-filtered").set(' }
   ]
-};
+});
 // 앱 틀의 서랍은 Drawer 부품 그대로다: 같은 부위 이름표(패널·몸)를 단다
 MARKUP_EDITS.AppShell = MARKUP_EDITS.Drawer.slice();
 MARKUP_EDITS.TableOfContents = [
-  { part: null, from: /Cherrie\.toc\.open\("toc-open"\)/g, to: 'CherrieHeadless.get("toc-open").open()' }
+  { part: null, page: true, from: /Cherrie\.toc\.open\("toc-open"\)/g, to: 'CherrieHeadless.get("toc-open").open()' }
 ];
 
 const HEAD = `<link rel="stylesheet" href="../../dist/armatura.css">
@@ -69,7 +125,16 @@ const HEAD = `<link rel="stylesheet" href="../../dist/armatura.css">
 export async function demoPage(name) {
   let html = await fs.readFile(path.join(root, 'components', name, 'preview.html'), 'utf8');
   html = html.replace('<script src="../standalone.js"></script>', HEAD);
-  for (const e of MARKUP_EDITS[name] || []) html = html.replace(e.from, e.to);
+  // 부위 이름표·붙이기 표시는 그 부품의 마크업이 어느 쪽에 있든 단다(Dialog 머리 안의 Segmented, Toolbar 안의 ToggleButton).
+  // 옛 스크립트를 legacy.js 에서 뺐으므로 다른 쪽에 든 같은 부품도 헤드리스가 맡아야 한다. 같은 고침은 한 번만 한다.
+  // 예시 스크립트의 옛 전역 API 를 바꾸는 고침(page: true)은 그 부품 쪽에서만 한다
+  const done = new Set();
+  const edits = [...(MARKUP_EDITS[name] || []), ...Object.values(MARKUP_EDITS).flat().filter(e => !e.page)];
+  for (const e of edits) {
+    if (done.has(String(e.from))) continue;
+    done.add(String(e.from));
+    html = html.replace(e.from, e.to);
+  }
   return html;
 }
 

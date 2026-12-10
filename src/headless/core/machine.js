@@ -1,6 +1,8 @@
 /* 상태 기계 틀 — 부품마다 상태(불변 객체)·전이 함수·속성 묶음 함수를 주면 계약의 Machine 을 만든다.
    DOM 을 모른다. 전이 함수는 새 상태를 돌려주고, DOM 이 필요한 일은 효과 목록(fx)에 요청으로 넣는다. */
 
+import { sameValue } from "./values.js";
+
 /** @typedef {import("./contract").Machine} Machine */
 /** @typedef {import("./contract").MachineEvent} MachineEvent */
 /** @typedef {import("./contract").Effect} Effect */
@@ -95,7 +97,7 @@ export function createMachine(def) {
           next = def.transition(state, c.set(c.normalize ? c.normalize(e.value) : e.value), fx);
           const asked = deferred.get(/** @type {string} */ (e.name));
           deferred.delete(/** @type {string} */ (e.name));
-          if (asked && c.get(next) === asked.value) {
+          if (asked && sameValue(c.get(next), asked.value)) {
             const seen = new Set(asked.fx.map(f => JSON.stringify(f)));
             fx = fx.filter(f => !seen.has(JSON.stringify(f))).concat(asked.fx);
           }

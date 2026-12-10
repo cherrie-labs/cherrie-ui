@@ -2,11 +2,12 @@
 import * as React from "react";
 import { topNav as spec } from "../headless/core/index.js";
 import { createComponent } from "../headless/react/index.js";
-import { describe } from "../design/decorate.js";
+import { describe, createDecorator } from "../design/decorate.js";
 import { cx, icon } from "./shared.js";
 
 const h = React.createElement;
-const H = createComponent(spec, { decorate: describe, displayName: "TopNav" });
+// decorateElement: 중첩 부품(명세의 nested, 예: Toolbar 더보기의 Menu)이 만들어 넣는 요소에 디자인을 적는다
+const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: "TopNav" });
 
 /** 헤드리스 부위 root. 스크롤 상자가 창이 아니면 data-scroll-target 에 상자 id */
 const TopNavRoot = React.forwardRef(function TopNavRoot({ className, children, ...props }, ref) {

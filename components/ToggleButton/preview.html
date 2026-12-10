@@ -64,7 +64,7 @@
 </div>
 <script>
   const on = { "기울임": true };
-  document.addEventListener("cherrie-toggle:change", e => {
+  document.addEventListener("cherrie-toggle-button:change", e => {
     const b = e.target;
     if (b.dataset.demo) {
       on[b.dataset.demo] = e.detail.pressed;

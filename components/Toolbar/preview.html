@@ -113,7 +113,7 @@
     s.style.fontStyle = st.i ? "italic" : "normal";
     s.style.textDecoration = st.u ? "underline" : "none";
   }
-  document.addEventListener("cherrie-toggle:change", e => {
+  document.addEventListener("cherrie-toggle-button:change", e => {
     const k = e.target.dataset.demo;
     if (k) { st[k] = e.detail.pressed; paint(); }
   });

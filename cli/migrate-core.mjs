@@ -62,8 +62,11 @@ export function compileRules(data) {
       new RegExp(`(?<=layer )${layerFrom}(?![${W}-]|\\.[a-z])`, "g"),
       new RegExp(`(?<=layer\\()${layerFrom}(?=\\))`, "g"),
     ],
-    // 옛 붙임표 이벤트 이름(cherrie-tabs-change -> cherrie-tabs:change). 클래스 이름을 바꾼 뒤에 적용한다
-    eventRes: (data.event?.rename ?? []).map((r) => [new RegExp(`${NOT_AFTER_WORD_OR_DASH}${esc(r.from)}(?![${W}:-])`, "g"), r.to]),
+    // 사건 이름(0.2 7단계): 목록의 cherrie-<옛>:<사건>·ui-<옛>:<사건> 만 cherrie-<새>:<사건> 으로. 선택자의 :hover 등은 목록에 없어 그대로다
+    eventNames: new Map(Object.entries((data.event && data.event.names) || {})),
+    eventRe: data.event && Object.keys(data.event.names || {}).length
+      ? new RegExp(`(?<![${W}.-])(?:ui|cherrie)-(${longestFirst(new Set(Object.keys(data.event.names))).map(esc).join("|")})(?![${W}-])`, "g")
+      : null,
     // 클래스로만 알리던 변형에 행동이 읽는 속성을 더한다(cherrie-tabs--segmented -> data-variant="segmented"). 클래스 이름을 바꾼 뒤에 적용한다
     addAttrs: (data.addAttribute?.rules ?? []).map((r) => ({ cls: r.class, name: r.name, value: r.value, has: new RegExp(`(?<![${W}-])${esc(r.name)}(?![${W}-])`) })),
     globalTo: data.global.to,
@@ -204,8 +207,9 @@ export function convert(text, rules, { prefixAll = false } = {}) {
   };
 
   for (const [kind, rx] of Object.entries(rules.noteRes)) for (const m of text.matchAll(rx)) note(kind, m[0]);
-  let out = text.replace(rules.classRe, klass);
-  for (const [rx, to] of rules.eventRes) out = sub(rx, to, "event", out);
+  let out = text;
+  if (rules.eventRe) out = sub(rules.eventRe, (_m, name) => "cherrie-" + rules.eventNames.get(name), "event", out);
+  out = out.replace(rules.classRe, klass);
   out = sub(rules.attrRe, rules.attrTo, "attribute", out);
   out = addAttributes(out, rules.addAttrs, counts);
   out = out.replace(rules.varRe, toVar);

@@ -1,0 +1,35 @@
+{
+  "component": "CommandPalette",
+  "headless": "command-palette",
+  "parts": {
+    "opener": { "name": "Trigger", "props": { "type": "button" }, "note": "여는 단추. 모양은 Button 을 작성자가 고른다. ⌘K / Ctrl+K 로도 열린다" },
+    "root": { "name": "Overlay", "class": "cherrie-command-palette", "states": ["[open]", "data-closing"], "props": { "aria-label": "명령 팔레트" } },
+    "panel": { "name": "Content", "class": "cherrie-command-palette__panel", "in": "root" },
+    "search": { "name": "Search", "design": true, "class": "cherrie-command-palette__search", "in": "panel", "note": "검색 칸 줄. 앞에 돋보기 아이콘을 작성자가 둔다" },
+    "crumb": { "name": "Crumb", "class": "cherrie-command-palette__crumb", "in": "search", "props": { "hidden": true }, "states": ["[hidden]"] },
+    "input": { "name": "Input", "class": "cherrie-command-palette__input", "in": "search", "props": { "type": "text" }, "states": ["aria-expanded"], "note": "맨 위 단계의 자리 글은 네이티브 placeholder 로 준다(단계 안에서는 코어가 「… 안에서 검색」으로 바꾸고, 맨 위로 오면 되돌린다)" },
+    "list": { "name": "List", "class": "cherrie-command-palette__list", "in": "panel" },
+    "group": { "vnode": true, "class": "cherrie-command-palette__group", "in": "list" },
+    "group-label": { "vnode": true, "class": "cherrie-command-palette__group-label", "in": "group" },
+    "item": { "vnode": true, "class": "cherrie-command-palette__item", "in": "group", "states": ["aria-selected", "data-highlighted"] },
+    "item-icon": { "vnode": true, "class": "cherrie-command-palette__icon", "in": "item" },
+    "item-text": { "vnode": true, "class": "cherrie-command-palette__text", "in": "item" },
+    "item-name": { "vnode": true, "class": "cherrie-command-palette__name", "in": "item-text" },
+    "hit": { "vnode": true, "class": "cherrie-command-palette__mark", "in": "item-name" },
+    "item-hint": { "vnode": true, "class": "cherrie-command-palette__hint", "in": "item-text" },
+    "item-keys": { "vnode": true, "class": "cherrie-command-palette__keys", "in": "item" },
+    "kbd": { "vnode": true, "class": "cherrie-kbd", "in": "item-keys" },
+    "item-next": { "vnode": true, "class": "cherrie-command-palette__next", "in": "item" },
+    "empty": { "name": "Empty", "class": "cherrie-command-palette__empty cherrie-empty", "in": "panel", "props": { "hidden": true }, "states": ["[hidden]"] },
+    "emptyTitle": { "name": "EmptyTitle", "class": "cherrie-empty__title", "in": "empty", "note": "헤드리스가 만드는 빈 상태 제목. 루트의 data-empty-title 이 틀이다({q} 는 검색어)" },
+    "emptyText": { "name": "EmptyText", "class": "cherrie-empty__text", "in": "empty", "note": "헤드리스가 만드는 빈 상태 설명. 루트의 data-empty-text 가 틀이다" },
+    "emptyActions": { "name": "EmptyActions", "design": true, "class": "cherrie-empty__actions", "in": "empty", "note": "빈 상태 아래의 단추 자리(작성자가 둔다)" },
+    "foot": { "name": "Footer", "design": true, "class": "cherrie-command-palette__foot", "in": "panel" },
+    "status": { "name": "Status", "class": "cherrie-command-palette__status", "in": "panel", "note": "결과 수를 읽어 주는 알림 칸. 없으면 헤드리스가 만든다" },
+    "closer": { "name": "Close", "props": { "type": "button" } }
+  },
+  "iconSlots": [
+    { "part": "item-icon", "icon": "*", "note": "항목의 icon 값. 앱이 쓰는 아이콘을 아이콘 등록부에 더한다" },
+    { "part": "item-next", "icon": "caret-right" }
+  ]
+}

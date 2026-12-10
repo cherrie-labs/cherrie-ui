@@ -28,6 +28,7 @@ const SMALL = {
   },
   layer: { from: "armatura", to: "cherrie" },
   global: { from: "Armatura", to: "Cherrie" },
+  event: { names: { "tree:select": "tree-list:select", "toggle:change": "toggle-button:change" } },
 };
 const small = compileRules(SMALL);
 const run = (text, opts) => convert(text, small, opts).text;
@@ -95,6 +96,17 @@ describe("클래스 이름", () => {
     same("ui-btn--lg-x");
   });
   it("경계는 ASCII 다. 한글 바로 뒤의 ui- 는 바꾼다", () => assert.equal(run("한ui-btn"), "한cherrie-btn"));
+});
+
+describe("사건 이름", () => {
+  it("목록의 사건 이름만 부품 이름 꼴로 바꾼다. 옛 앞부분 ui-·cherrie- 둘 다, 두 번 돌려도 같다", () => {
+    assert.equal(run('el.addEventListener("ui-tree:select", f)'), 'el.addEventListener("cherrie-tree-list:select", f)');
+    assert.equal(run("on('cherrie-toggle:change')"), "on('cherrie-toggle-button:change')");
+    same('"cherrie-tree-list:select"');
+  });
+  it("선택자·목록에 없는 사건·단어 중간은 그대로", () => {
+    for (const s of [".cherrie-tree:hover {}", "cherrie-tree:focus", "my-cherrie-tree:select", ".cherrie-tree:select"]) same(s);
+  });
 });
 
 describe("data 속성", () => {

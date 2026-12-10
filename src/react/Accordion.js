@@ -2,11 +2,12 @@
 import * as React from "react";
 import { accordion as spec } from "../headless/core/index.js";
 import { createComponent } from "../headless/react/index.js";
-import { describe } from "../design/decorate.js";
+import { describe, createDecorator } from "../design/decorate.js";
 import { cx, icon } from "./shared.js";
 
 const h = React.createElement;
-const H = createComponent(spec, { decorate: describe, displayName: "Accordion" });
+// decorateElement: 중첩 부품(명세의 nested, 예: Toolbar 더보기의 Menu)이 만들어 넣는 요소에 디자인을 적는다
+const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: "Accordion" });
 
 /** 헤드리스 부위 root */
 const AccordionRoot = React.forwardRef(function AccordionRoot({ className, children, ...props }, ref) {

@@ -39,6 +39,8 @@
 | `parts.<부위>.note` | 생성 부품 주석으로 옮겨지는 설명 |
 | `iconSlots` | 코어가 내는 아이콘 자리(`iconSlot`)와 그 아이콘. `*`는 앱이 고르는 아이콘(옵션의 `data-icon`)이라 앱이 등록한다 |
 
+변형 prop 이름은 `orientation`·`variant`·`tone`·`density`·`size`·`align`(가로 맞춤) 가운데서 고른다. 값이 여럿이면 문자열 값으로 두고(`variant: "card" | "plain"`), 기본값은 클래스 없이 `null`로 적는다(`"plain": null`). 예약어와 네이티브 HTML 속성 이름(`hidden`·`type`·`name` 같은 것. 그 부위의 태그가 받는 속성만 따진다)은 변형 이름으로 쓰지 않는다. 다만 `size`가 네이티브 속성과 겹치면 생성 타입이 그 속성을 빼고 변형 쪽을 둔다. 구분선·감싸기 같은 켜고 끄는 꼴은 불리언을 허용한다(`divided`, `wrap`). 함께 켤 수 있는 꼴을 값 하나로 묶지 않는다.
+
 쓸 수 있는 칸은 위 표의 것뿐이다. 모르는 칸(`clas` 같은 오타)이나 기준 부위(`in`)가 없는 `vnode` 부위가 있으면 생성기와 `test-partmap`이 멈춘다(`scripts/gen/model.mjs`의 `schemaProblems`).
 
 코어가 만들어 넣는 부위(`generate`)는 스타일 입힌 부품의 공개 부위가 아니다(`<Combobox.Listbox>`는 없다). 생성 부품이 코어의 자리(`near`·`up`·`where`)와 `fallback`을 이 표의 나무(`in`)에서 풀어 자리 후보로 두고, 앞선 후보 하나에 스스로 그린다. 예: 숨은 칸은 `Control` 뒤, `Control`이 없으면 입력 칸 뒤.

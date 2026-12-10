@@ -12,14 +12,13 @@
     function box(i) { return row(i).querySelector('input[type="checkbox"]'); }
     function parent(i) { return i.parentElement.closest('[role="treeitem"]'); }
     function name(i) { const label = row(i).querySelector(".cherrie-tree__label"); return (label ? label.textContent : row(i).textContent).trim(); }
-    function emit(action, i) { root.dispatchEvent(new CustomEvent(`cherrie-tree:${action}`, { bubbles: true, detail: { item: i, value: i.getAttribute("data-value"), checked: i.getAttribute("aria-checked") } })); }
+    function emit(action, i) { root.dispatchEvent(new CustomEvent(`cherrie-tree-list:${action}`, { bubbles: true, detail: { item: i, value: i.getAttribute("data-value"), checked: i.getAttribute("aria-checked") } })); }
     function focus(i) { if (!i) return; items().forEach(n => { n.tabIndex = n === i ? 0 : -1; }); i.focus(); }
     function expand(i, open) {
       const g = group(i); if (!g) return;
       if (!open && g.contains(document.activeElement)) focus(i);
       i.setAttribute("aria-expanded", open ? "true" : "false"); g.hidden = !open;
-      const icon = row(i).querySelector(".cherrie-tree__folder");
-      if (icon) icon.replaceWith(Cherrie.icon(open ? "folder-open" : "folder", { weight: "fill", className: "cherrie-tree__folder" }));
+      // 폴더 아이콘은 마크업의 두 아이콘(--closed·--open) 가운데 CSS 가 aria-expanded 로 하나를 보인다. 스크립트는 바꾸지 않는다
       emit("toggle", i);
     }
     function writeCheck(i, state) { i.setAttribute("aria-checked", state); const b = box(i); if (b) { b.checked = state === "true"; b.indeterminate = state === "mixed"; } }

@@ -1634,16 +1634,6 @@
   "from": "Armatura",
   "to": "Cherrie"
  },
- "event": {
-  "$comment": "옛 붙임표 이벤트 이름 -> cherrie-<부품>:<사건>. 클래스 이름 바꾸기(ui- -> cherrie-) 뒤에 적용하므로 ui- 꼴도 함께 바뀐다.",
-  "rename": [
-   {
-    "from": "cherrie-tabs-change",
-    "to": "cherrie-tabs:change",
-    "note": "Tabs 고름 이벤트. 헤드리스 Tabs 는 새 이름만 낸다(0.2 7단계)."
-   }
-  ]
- },
  "state": {
   "$comment": "상태 속성 규칙(0.2 2단계). scripts/migrate/states.py 가 읽는다. 자동으로 바꾸는 꼴만 여기 적고, 나머지는 notify 로 알린다.",
   "closing": {
@@ -1729,5 +1719,18 @@
     "note": "분할 Tabs. 헤드리스 Tabs 는 클래스를 읽지 않고 data-variant 로 분할을 안다(표시줄이 탭 끝에서 끝까지)."
    }
   ]
+ },
+ "event": {
+  "$comment": "사건 이름 바꾸기(0.2 7단계). 사건 이름은 부품 이름에서 나온다(cherrie-<부품>:<사건>). 이름이 바뀐 사건만 적는다. 옛 앞부분 ui-·cherrie- 둘 다 바꾸고, 클래스 규칙보다 먼저 돈다. 목록의 사건 이름만 바꾸므로 .cherrie-tree:hover 같은 선택자는 그대로다. tabs-change 는 옛 붙임표 꼴(cherrie-tabs-change)을 cherrie-tabs:change 로 바꾼다(헤드리스 Tabs 는 새 이름만 낸다)",
+  "names": {
+   "tabs-change": "tabs:change",
+   "tree:select": "tree-list:select",
+   "tree:check": "tree-list:check",
+   "tree:toggle": "tree-list:toggle",
+   "toggle:change": "toggle-button:change",
+   "command:run": "command-palette:run",
+   "command:open": "command-palette:open",
+   "command:close": "command-palette:close"
+  }
  }
 }

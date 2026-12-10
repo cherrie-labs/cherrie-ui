@@ -28,6 +28,7 @@ SMALL = {
                "anchorNameFrom": "--ui-", "anchorNameTo": "--cherrie-"},
     "layer": {"from": "armatura", "to": "cherrie"},
     "global": {"from": "Armatura", "to": "Cherrie"},
+    "event": {"names": {"tree:select": "tree-list:select", "toggle:change": "toggle-button:change"}},
 }
 
 
@@ -193,6 +194,15 @@ class LayerAndGlobal(unittest.TestCase):
         for s in ["@layer product", "dist/armatura.css", "layer armatura.css", "layer armaturas"]:
             self.assertEqual(run(s), s, s)
 
+    def test_event_names(self):
+        # 목록의 사건 이름만 부품 이름 꼴로 바꾼다. 옛 앞부분 ui-·cherrie- 둘 다, 두 번 돌려도 같다
+        self.assertEqual(run('el.addEventListener("ui-tree:select", f)'), 'el.addEventListener("cherrie-tree-list:select", f)')
+        self.assertEqual(run("on('cherrie-toggle:change')"), "on('cherrie-toggle-button:change')")
+        self.assertEqual(run('"cherrie-tree-list:select"'), '"cherrie-tree-list:select"')
+        # 선택자·목록에 없는 사건·단어 중간은 그대로
+        for s in [".cherrie-tree:hover {}", "cherrie-tree:focus", "my-cherrie-tree:select", ".cherrie-tree:select"]:
+            self.assertEqual(run(s), s, s)
+
     def test_global(self):
         self.assertEqual(run("Armatura.dialog.open(el); window.Armatura && Armatura.register('a', f)"),
                          "Cherrie.dialog.open(el); window.Cherrie && Cherrie.register('a', f)")
@@ -228,7 +238,7 @@ class Idempotent(unittest.TestCase):
 
 
 class Events(unittest.TestCase):
-    """옛 붙임표 이벤트 이름(rules.json event.rename). 실제 규칙으로 본다."""
+    """옛 붙임표 이벤트 이름(rules.json event.names 의 tabs-change). 실제 규칙으로 본다."""
 
     def test_tabs_change_renamed(self):
         rules = migrate.load_rules()
