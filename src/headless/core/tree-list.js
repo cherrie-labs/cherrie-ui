@@ -44,6 +44,7 @@ const dropEmit = (fx, name) => fx.filter(f => !(f.type === "emit" && f.name.ends
 const CONTROLS = {
   value: {
     type: "string",
+    nullable: true,
     get: selectedValue,
     set: v => ({ type: "set-value", value: v }),
     normalize: v => (v == null ? null : String(v)),

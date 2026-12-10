@@ -118,7 +118,9 @@ function dtsFile(models) {
       ...m.controls.flatMap(c => {
         const t = m.controlTypes[c];
         const C = `${c[0].toUpperCase()}${c.slice(1)}`;
-        return [`${c}?: ${ctlIn(t)}`, `default${C}?: ${ctlIn(t)}`, `on${C}Change?: (${c}: ${ctlType(t)}) => void`];
+        // 알리는 값이 null 일 수 있으면(ControlSpec.nullable) 인자 타입에 null 을 더한다
+        const out = m.controlNullable.includes(c) ? `${ctlType(t)} | null` : ctlType(t);
+        return [`${c}?: ${ctlIn(t)}`, `default${C}?: ${ctlIn(t)}`, `on${C}Change?: (${c}: ${out}) => void`];
       })
     ].join('; ');
     const parts = m.parts.filter(p => p.kind !== 'vnode' && !p.generated).map(p => `  ${p.Name}: ${partType(m, p)};`).join('\n');

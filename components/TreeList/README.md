@@ -42,7 +42,7 @@
 
 위아래·Home·End는 보이는 노드 사이를 이동한다. 오른쪽은 펼치거나 첫 자식으로, 왼쪽은 접거나 부모로 간다. Enter·Space·행 클릭은 선택한다. 갈매기 클릭은 펼침만 바꾼다. 첫 글자 입력과 연속 입력으로 이름을 찾는다. 같은 글자를 반복하면 해당 글자로 시작하는 다음 항목으로 간다.
 
-일반 트리는 `aria-selected` 하나를, 체크 트리는 `aria-checked`를 쓴다. 부모 체크는 자손에 전파되고 자식 일부만 체크하면 부모는 `mixed`, input은 `indeterminate`가 된다. `Cherrie.treeList.expand(itemOrId, boolean)`과 `.select(itemOrId)`를 제공한다. `cherrie-tree-list:select`·`:check`·`:toggle` 이벤트의 detail은 `item`·`value`·`checked`다.
+일반 트리는 `aria-selected` 하나를, 체크 트리는 `aria-checked`를 쓴다. 부모 체크는 자손에 전파되고 자식 일부만 체크하면 부모는 `mixed`, input은 `indeterminate`가 된다. `Cherrie.treeList.expand(itemOrId, boolean)`과 `.select(itemOrId)`를 제공한다. `cherrie-tree-list:select`·`:check`·`:toggle` 이벤트의 detail은 `item`·`value`·`checked`다. React 부품의 제어 값은 단일 선택의 `value`와 펼침 `expanded`뿐이다. 체크 트리의 체크 값은 제어하지 않으므로 마크업의 `aria-checked`로 처음 값을 주고 `cherrie-tree-list:check` 사건으로 따라간다.
 
 행 hover 바탕(`surface-hover`)은 `(hover: hover)` 기기에서만 칠한다. 손가락 화면에서는 누르는 동안만 눌림 바탕(`surface-pressed`)이 보이고, 손을 떼면 남지 않는다.
 

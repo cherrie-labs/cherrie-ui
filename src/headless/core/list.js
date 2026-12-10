@@ -28,6 +28,7 @@ const valueOf = s => {
 const CONTROLS = {
   value: {
     type: "string",
+    nullable: true,
     get: valueOf,
     set: v => ({ type: "set-value", value: v }),
     normalize: v => (v == null ? null : String(v)),

@@ -357,6 +357,11 @@ export interface PartSpec {
 export interface ControlSpec<S = any> {
   /** 값의 꼴. 생성기가 타입을 쓸 때 읽는다(boolean → open: boolean, string → value: string | null). 동작에는 쓰지 않는다 */
   type?: "boolean" | "string" | "string[]";
+  /**
+   * 알리는 값(on<이름>Change 의 인자)이 null 일 수 있다(고른 것 없음. List·TreeList value). 생성기가 타입을 쓸 때만 읽는다.
+   * 없으면 코어의 꼴 그대로다(Combobox value 는 고른 것이 없으면 "" 라 null 이 아니다)
+   */
+  nullable?: boolean;
   /** 지금 상태에서 그 값. normalize 를 거친 꼴로 돌려준다(같은 값이면 === 로 같다) */
   get(state: S): unknown;
   /** 그 값으로 바꾸는 사건. value 는 normalize 를 거친 값이다 */

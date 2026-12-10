@@ -1,7 +1,7 @@
 // .d.ts 확인: 스타일 입힌 부품(src/react/index.d.ts)과 헤드리스 연결 층(src/headless/react/index.d.ts)의 타입으로 짠 코드가 tsc 를 지나는가.
 //   node_modules/.bin/tsc -p tools/react/tsconfig.json   (test-react.mjs 가 부른다)
 import * as React from 'react';
-import { Dialog, Menu, Combobox, Drawer, CherrieRoot } from '../../src/react/index.js';
+import { Dialog, Menu, Combobox, Drawer, CherrieRoot, List, TreeList } from '../../src/react/index.js';
 import { createComponent } from '../../src/headless/react/index.js';
 import { dialog } from '../../src/headless/core/index.js';
 
@@ -29,6 +29,8 @@ export function App() {
         <Menu.Anchor><Menu.Trigger>메뉴</Menu.Trigger><Menu.Content align="end"><Menu.Item tone="danger" role="menuitem">삭제</Menu.Item></Menu.Content></Menu.Anchor>
       </Menu>
       <Combobox value={null} onValueChange={(v: string) => v} />
+      <List value={null} onValueChange={(v: string | null) => v}><List.Root variant="card" divided aria-label="목록" /></List>
+      <TreeList value="r" expanded={['p']} onValueChange={(v: string | null) => v} onExpandedChange={(e: readonly string[]) => e} />
       <Combobox value="kr" debounce={200} onValueChange={(v: string) => v}>
         <Combobox.Field><Combobox.InputGroup><Combobox.Input /></Combobox.InputGroup></Combobox.Field>
       </Combobox>

@@ -1,7 +1,7 @@
 // .d.ts 반례: 잘못 쓴 코드는 tsc 가 막아야 한다. 막지 않으면 「쓰이지 않은 @ts-expect-error」로 tsc 가 실패한다.
 //   test-react.mjs --only types 가 types-check.tsx 와 함께 돌린다
 import * as React from 'react';
-import { Dialog, Menu, Combobox } from '../../src/react/index.js';
+import { Dialog, Menu, Combobox, List, TreeList } from '../../src/react/index.js';
 
 export const bad = () => {
   const input = React.useRef<HTMLInputElement>(null);
@@ -23,6 +23,12 @@ export const bad = () => {
       <Dialog.Overlay ref={input} />
       {/* @ts-expect-error 참·거짓 변형에 글자 */}
       <Dialog.Overlay sheet="no" />
+      {/* @ts-expect-error List 는 고른 것이 없으면 null 을 알린다. string 만 받는 처리기는 안 된다 */}
+      <List onValueChange={(v: string) => v} />
+      {/* @ts-expect-error TreeList value 도 null 을 알린다 */}
+      <TreeList onValueChange={(v: string) => v} />
+      {/* @ts-expect-error expanded 는 글자 목록 */}
+      <TreeList expanded="p" />
       {/* @ts-expect-error 만들어 넣는 부위는 공개 부위가 아니다 */}
       <Combobox.Listbox />
     </>
