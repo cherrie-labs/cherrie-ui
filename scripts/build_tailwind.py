@@ -10,13 +10,14 @@ Cherrie 토큰(--cherrie-*)을 Tailwind 테마 이름 공간에 잇고(@theme in
 import re
 import sys
 
-from tokens_lib import ROOT, load, prefix_vars
+from tokens_lib import ROOT, load
 
 OUT = ROOT / "dist" / "tailwind.css"
 
 # 날것 색 단계. 의미 토큰이 가리키는 값이라 화면 코드에서 직접 쓰지 않는다. neutral-* 는 Tailwind 기본 팔레트(neutral-50~950)와 이름이 겹친다
 RAW_COLOR = re.compile(r"^(neutral|brand)-\d+$")
 
+# 화면 분기점(breakpoint)은 내지 않는다. Tailwind 기본(sm 640 · xl 1280px 등)을 존중한다. @media 는 var() 를 못 읽어 값을 복사해야 하기도 하다
 # 토큰 묶음 → (Tailwind 변수 접두, 토큰 이름에서 뗄 접두, 설명). 뗄 접두가 비어 있으면 이름을 그대로 쓴다
 NAMESPACES = [
     ("color", "--color-", "", "bg-surface · text-text-2 · border-border (날것 neutral-*·brand-* 는 뺀다)"),
@@ -30,7 +31,6 @@ NAMESPACES = [
     ("blur", "--blur-", "blur-", "blur-small · backdrop-blur-large"),
     ("zIndex", "--z-index-", "z-", "z-modal · z-tooltip"),
     ("distance", "--spacing-", "", "translate-y-distance-small"),
-    ("breakpoint", "--breakpoint-", "bp-", "md:flex (값은 숫자 그대로, @media 가 var() 를 못 읽는다)"),
 ]
 
 # 상태 별칭 변형: (별칭, 선택자). 설계의 공통 상태 사전이 정한 값 없는 data-* 와 값 있는 data-side·data-align 이다.
@@ -50,14 +50,6 @@ def variants():
     return out
 
 
-def literal(value):
-    """@media 안에서 쓰는 값은 var() 일 수 없다. 숫자 값만 받는다."""
-    value = prefix_vars(value)
-    if not re.fullmatch(r"[\d.]+(px|rem|em)", value):
-        raise ValueError(f"브레이크포인트 값이 숫자 길이가 아니다: {value}")
-    return value
-
-
 def theme_lines(doc):
     """@theme inline 안의 선언 목록. (이름공간 이름, 선언 줄) 쌍."""
     out = []
@@ -67,7 +59,7 @@ def theme_lines(doc):
             if fam == "color" and RAW_COLOR.match(name):
                 continue
             short = name[len(strip):] if strip and name.startswith(strip) else name
-            value = literal(tok["value"]) if fam == "breakpoint" else f"var(--cherrie-{name})"
+            value = f"var(--cherrie-{name})"
             out.append((fam, f"{prefix}{short}: {value};"))
     # 밀도 역할: 간격·크기·합은 spacing, 글자는 text
     for role in doc["density"]["roles"]:

@@ -28,7 +28,6 @@ EXPECTED_OVERRIDES = {
     "--radius-xs", "--radius-sm", "--radius-md", "--radius-lg", "--radius-xl",
     "--shadow-xs", "--shadow-sm", "--shadow-md", "--shadow-lg",
     "--font-sans", "--font-mono", "--ease-in-out", "--ease-out",
-    "--breakpoint-sm", "--breakpoint-md", "--breakpoint-lg", "--breakpoint-xl",
 }
 
 
@@ -49,9 +48,9 @@ class FileTest(unittest.TestCase):
 
 
 class ReferenceTest(unittest.TestCase):
-    def test_values_are_var_references_except_breakpoints(self):
+    def test_values_are_var_references(self):
         # 값을 복사하면 data-theme·data-density 가 바뀌어도 유틸리티가 따라가지 않는다
-        copied = [(k, v) for k, v in declarations(TEXT) if not k.startswith("--breakpoint-") and not re.fullmatch(r"var\(--cherrie-[a-z0-9-]+\)", v)]
+        copied = [(k, v) for k, v in declarations(TEXT) if not re.fullmatch(r"var\(--cherrie-[a-z0-9-]+\)", v)]
         self.assertEqual(copied, [])
 
     def test_every_referenced_variable_exists_in_tokens_css(self):
@@ -60,17 +59,9 @@ class ReferenceTest(unittest.TestCase):
         missing = sorted({m for _, v in declarations(TEXT) for m in re.findall(r"var\((--cherrie-[a-z0-9-]+)\)", v)} - declared)
         self.assertEqual(missing, [])
 
-    def test_breakpoints_are_literal_and_match_tokens(self):
-        got = dict(declarations(TEXT))
-        for tok in DOC["breakpoint"]["tokens"]:
-            self.assertEqual(got[f"--breakpoint-{tok['name'][3:]}"], tok["value"])
-
-    def test_breakpoint_that_is_not_a_length_fails(self):
-        # @media 는 var() 를 못 읽는다. 값이 var() 가 되면 만들지 않고 멈춘다
-        doc = copy.deepcopy(DOC)
-        doc["breakpoint"]["tokens"][0]["value"] = "var(--cherrie-space-16)"
-        with self.assertRaises(ValueError):
-            bt.build(doc)
+    def test_breakpoints_are_not_emitted(self):
+        # 화면 분기점은 Tailwind 기본을 따른다. 덮으면 sm:·xl: 폭이 달라진다
+        self.assertNotIn("--breakpoint-", TEXT)
 
     def test_theme_is_inline(self):
         # inline 이 아니면 :root 에서 값이 정해져 안쪽 상자의 테마·밀도가 유틸리티에 닿지 않는다
@@ -93,7 +84,7 @@ class CoverageTest(unittest.TestCase):
         # 묶음 이름 접두는 이름공간이 같으면 떼고, 아니면 둔다
         for want in ("--spacing-space-8", "--spacing-control-md", "--spacing-gap-block", "--spacing-pad-box-block", "--spacing-read-max",
                      "--radius-md", "--shadow-md", "--shadow-photo-ring", "--transition-duration-fast", "--ease-smooth-out",
-                     "--scale-small", "--blur-small", "--z-index-modal", "--breakpoint-md", "--font-sans",
+                     "--scale-small", "--blur-small", "--z-index-modal", "--font-sans",
                      "--text-body", "--text-body--line-height", "--text-body--font-weight", "--text-copy-body", "--text-copy-body--letter-spacing"):
             self.assertIn(want, got)
 

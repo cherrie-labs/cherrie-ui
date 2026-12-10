@@ -184,11 +184,6 @@
   --spacing-distance-base: var(--cherrie-distance-base);
   --spacing-distance-medium: var(--cherrie-distance-medium);
   --spacing-distance-large: var(--cherrie-distance-large);
-  /* breakpoint */
-  --breakpoint-sm: 480px;
-  --breakpoint-md: 768px;
-  --breakpoint-lg: 1024px;
-  --breakpoint-xl: 1440px;
   /* density */
   --spacing-gap-tight: var(--cherrie-gap-tight);
   --spacing-gap-item: var(--cherrie-gap-item);
