@@ -198,7 +198,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Banner
 
 ```html
 <div class="cherrie-banner-stack">
-  <div class="cherrie-banner cherrie-banner--info" data-cherrie="banner" role="status">
+  <div class="cherrie-banner" data-cherrie="banner" role="status">
     <i class="cherrie-icon cherrie-banner__icon" data-icon="info"></i>
     <p class="cherrie-banner__text">새 기능이 추가되었습니다. <a class="cherrie-banner__link" href="#">알아보기</a></p>
     <button type="button" class="cherrie-banner__close" data-cherrie-close aria-label="닫기"><i class="cherrie-icon" data-icon="x"></i></button>

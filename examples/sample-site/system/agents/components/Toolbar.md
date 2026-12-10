@@ -247,7 +247,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Toolbar
 <div class="cherrie-toolbar" role="toolbar" aria-label="글 서식">
   <div class="cherrie-toolbar__items">
     <div class="cherrie-toolbar__group">
-      <span class="cherrie-tooltip-anchor"><button type="button" class="cherrie-toggle-button cherrie-toggle-button--sm cherrie-toggle-button--icon" aria-pressed="false" aria-label="굵게"><i class="cherrie-icon" data-icon="text-b"></i></button><span class="cherrie-tooltip cherrie-tooltip--bottom" role="tooltip">굵게</span></span>
+      <span class="cherrie-tooltip-anchor"><button type="button" class="cherrie-toggle-button cherrie-toggle-button--sm cherrie-toggle-button--icon" aria-pressed="false" aria-label="굵게"><i class="cherrie-icon" data-icon="text-b"></i></button><span class="cherrie-tooltip" data-side="bottom" role="tooltip">굵게</span></span>
       <button type="button" class="cherrie-toggle-button cherrie-toggle-button--sm cherrie-toggle-button--icon" aria-pressed="false" aria-label="기울임"><i class="cherrie-icon" data-icon="text-italic"></i></button>
     </div>
   </div>

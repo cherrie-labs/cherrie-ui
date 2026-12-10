@@ -8,14 +8,32 @@
 /** 부위 이름표. 찾기 목록의 마지막 차례다 */
 const PART_ATTR = "data-cherrie-part";
 
+/** @param {string} s */
 const esc = s => (typeof CSS !== "undefined" && CSS.escape ? CSS.escape(s) : String(s).replace(/"/g, '\\"'));
 
 /** 찾기 하나의 서명. 같은 서명을 가진 안쪽 부품의 요소는 바깥 부품이 가져가지 않는다(대화상자 안 대화상자의 닫기 단추) */
+/** @param {Finder} f */
 export const finderKey = f => JSON.stringify(f);
 
 /** href 의 # 뒤를 푼다. 잘못된 % 꼴이면 빈 글자 @param {string} v */
 function safeDecode(v) {
   try { return decodeURIComponent(v); } catch (e) { return ""; }
+}
+
+/**
+ * 요소를 품은 가장 가까운 <dialog>(네이티브 요소 검사)
+ * @param {Element} el
+ * @returns {Element | null}
+ */
+function modalBox(el) {
+  // 모달이 아닌 채 열린 <dialog open>(show() 로 연 것) 안은 모달 안으로 치지 않는다. 그 안의 단추는 바깥 영역에 묶인다.
+  // 닫힌 dialog 는 모달로 열릴 자리로 본다(열 때마다 다시 찾지 않아도 묶임이 맞게)
+  for (let n = el.parentElement; n; n = n.parentElement) if (n.tagName === "DIALOG" && !openNonModal(n)) return n;
+  return null;
+}
+/** @param {Element} el */
+function openNonModal(el) {
+  try { return el.hasAttribute("open") && !el.matches(":modal"); } catch { return false; }
 }
 
 /**
@@ -40,6 +58,23 @@ export function findPart(root, name, spec, scope, claimedByInner, partEls) {
     if ("self" in f) { hits = [root]; scoped = false; }
     else if ("role" in f) hits = [...box.querySelectorAll(f.role.map(r => `[role="${r}"]`).join(","))];
     else if ("native" in f) hits = [...box.querySelectorAll(f.native)];
+    else if ("attr" in f && f.anywhere) {
+      hits = [...root.ownerDocument.querySelectorAll(`[${f.attr}]`)];
+      // owner: 요소가 owner 속성으로 뿌리 id 를 가리키면 그 뿌리 것. 값이 없으면 뿌리 하나에만 묶인다(두 번 묶이지 않게):
+      // 요소가 든 <dialog> 안에 같은 data-cherrie 뿌리가 있으면 그것, 없으면 <dialog> 밖의 첫 뿌리(그것도 없으면 문서의 첫 뿌리)
+      if (f.owner) {
+        const owner = /** @type {string} */ (f.owner);
+        const roots = [...root.ownerDocument.querySelectorAll(`[data-cherrie="${esc(root.getAttribute("data-cherrie") || "")}"]`)];
+        const outside = roots.find(r => !modalBox(r)) || roots[0] || null;
+        hits = hits.filter(el => {
+          const to = (el.getAttribute(owner) || "").trim();
+          if (to) return to === root.id;
+          const box = modalBox(el);
+          return ((box && roots.find(r => box.contains(r))) || outside) === root;
+        });
+      }
+      scoped = false;
+    }
     else if ("attr" in f) hits = [...box.querySelectorAll(`[${f.attr}]`)];
     else if ("part" in f) hits = [...box.querySelectorAll(`[${PART_ATTR}="${esc(name)}"]`)];
     else if ("idref" in f) {
@@ -54,6 +89,12 @@ export function findPart(root, name, spec, scope, claimedByInner, partEls) {
       });
       hits = ids.map(id => root.ownerDocument.getElementById(id)).filter(/** @returns {el is HTMLElement} */ el => !!el && !hits.includes(el));
       hits = hits.filter((el, i) => hits.indexOf(el) === i);
+      scoped = false;
+    } else if ("sibling" in f) {
+      const prev = root.previousElementSibling;
+      // 앞 형제가 앞 부품이 만들어 넣은 부위(말풍선·알림 칸)면 대상이 없다. 클래스가 아니라 data-cherrie-part 로 가린다
+      const skip = prev && f.notParts && f.notParts.includes(prev.getAttribute("data-cherrie-part") || "");
+      hits = prev && !skip ? [prev] : [];
       scoped = false;
     } else if ("labels" in f) {
       // 이름표: within 부위(폼 조작부)의 <label for>·감싼 label. 연결 층이 아니라 브라우저가 이어 준 것을 그대로 쓴다
@@ -124,7 +165,12 @@ export function readValue(rs, el, partEl) {
   return v;
 }
 
-/** 읽기 명세가 보는 속성 이름(바뀌면 다시 읽는다). 프로퍼티는 같은 이름의 속성으로 본다 */
+/**
+ * 읽기 명세가 보는 속성 이름(바뀌면 다시 읽는다). 프로퍼티는 같은 이름의 속성으로 본다
+ * @param {ReadSpec} rs
+ * @param {Set<string>} [out]
+ * @returns {Set<string>}
+ */
 export function watchedAttrs(rs, out = new Set()) {
   if (rs.any) rs.any.forEach(r => watchedAttrs(r, out));
   if (rs.attr) out.add(rs.attr);
@@ -142,7 +188,7 @@ export function finderAttrs(ps, out = new Set()) {
   out.add(PART_ATTR);
   ps.find.forEach(f => {
     if ("role" in f) out.add("role");
-    else if ("attr" in f) out.add(f.attr);
+    else if ("attr" in f) { out.add(f.attr); if (f.owner) out.add(f.owner); }
     else if ("idref" in f) out.add(f.idref);
     else if ("opener" in f) out.add(f.opener);
     else if ("linkTo" in f) out.add("href");
@@ -150,9 +196,12 @@ export function finderAttrs(ps, out = new Set()) {
   return out;
 }
 
-/** 뿌리의 이름: aria-labelledby 가 가리키는 글자, 없으면 aria-label */
+/**
+ * 뿌리의 이름: aria-labelledby 가 가리키는 글자, 없으면 aria-label
+ * @param {Element} root
+ */
 export function labelOf(root) {
   const ids = (root.getAttribute("aria-labelledby") || "").trim().split(/\s+/).filter(Boolean);
-  const text = ids.map(id => root.ownerDocument.getElementById(id)).filter(Boolean).map(el => el.textContent.trim()).join(" ");
+  const text = ids.map(id => root.ownerDocument.getElementById(id)).filter(Boolean).map(el => /** @type {string} */ (/** @type {Element} */ (el).textContent).trim()).join(" ");
   return text || root.getAttribute("aria-label") || "";
 }

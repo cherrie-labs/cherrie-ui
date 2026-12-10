@@ -18779,18 +18779,6 @@ window.SystemData = {
     "component": "Tooltip"
    },
    {
-    "name": "cherrie-tooltip--bottom",
-    "component": "Tooltip"
-   },
-   {
-    "name": "cherrie-tooltip--end",
-    "component": "Tooltip"
-   },
-   {
-    "name": "cherrie-tooltip--start",
-    "component": "Tooltip"
-   },
-   {
     "name": "cherrie-tooltip-anchor",
     "component": "Tooltip"
    },

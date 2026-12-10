@@ -107,6 +107,11 @@ class ConvertStates(unittest.TestCase):
         for ok in ('<i data-open>', 'tip.toggleAttribute("data-open", on)', '<i data-open-delay="300">'):
             self.assertEqual(states.notices(ok, RULES), {}, ok)
 
+    def test_tooltip_side_class_is_reported(self):
+        self.assertEqual(states.notices('<span class="cherrie-tooltip cherrie-tooltip--bottom cherrie-tooltip--end">', RULES), {"tooltip-side-class": 2})
+        for ok in ('<span class="cherrie-tooltip" data-side="bottom">', '.cherrie-tooltip--bottomish', 'cherrie-tooltip-anchor'):
+            self.assertEqual(states.notices(ok, RULES), {}, ok)
+
     def test_idempotent(self):
         once = conv('<li role="option" data-state="done" data-active><b data-state="closing"></b>')
         self.assertEqual(conv(once), once)

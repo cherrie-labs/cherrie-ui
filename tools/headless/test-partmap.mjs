@@ -106,8 +106,8 @@ export function completeness(staticMaps, sources) {
 //    (MetadataList.Copy 가 함께 다는 cherrie-btn 은 Button 의 줄기라 빌린 것). 그리기 층(src/js)이 SVG·그림 안에 만드는 클래스는
 //    대응표 부위가 아니므로 DRAWN 에 까닭과 함께 적고, 그 파일에 실제로 있는지 본다(목록이 낡지 않게)
 {
-  const DATA = ['Timestamp', 'Stat', 'MetadataList', 'Timer', 'CodeBlock', 'Chat', 'Composer', 'ChatPanel', 'Chart', 'Mermaid'];
-  const BORROWED = { 'cherrie-tabs': 'Tabs 부품의 클래스. Mermaid 보기 탭이 빌려 쓴다' };
+  const DATA = ['Timestamp', 'Stat', 'MetadataList', 'Timer', 'CodeBlock', 'Chat', 'Composer', 'ChatPanel', 'Chart', 'Mermaid', 'Popover', 'Tooltip', 'HoverCard', 'Banner', 'Toast', 'InlineConfirm', 'CopyButton', 'BottomSheet', 'OverflowList'];
+  const BORROWED = { 'cherrie-tabs': 'Tabs 부품의 클래스. Mermaid 보기 탭이 빌려 쓴다', 'cherrie-icon': 'Icon 부품의 클래스. Banner 앞머리 아이콘이 빌려 쓴다' };
   /** @type {Record<string, { file: string, why: string, classes: string[] }>} */
   const DRAWN = {
     Chart: { file: 'src/js/chart.js', why: '그리기가 SVG 안에 만드는 축·선·막대·점·도움말 칸', classes: ['cherrie-chart--texture', 'cherrie-chart__area', 'cherrie-chart__bar', 'cherrie-chart__cross', 'cherrie-chart__dot', 'cherrie-chart__empty', 'cherrie-chart__gridline', 'cherrie-chart__gridline--base', 'cherrie-chart__hit', 'cherrie-chart__label', 'cherrie-chart__line', 'cherrie-chart__mark--partial', 'cherrie-chart__note', 'cherrie-chart__note--danger', 'cherrie-chart__note--info', 'cherrie-chart__note--success', 'cherrie-chart__note--warning', 'cherrie-chart__pattern-bg', 'cherrie-chart__pattern-ink', 'cherrie-chart__switch', 'cherrie-chart__tick', 'cherrie-chart__tick--cat', 'cherrie-chart__tip-exact', 'cherrie-chart__tip-key', 'cherrie-chart__tip-label', 'cherrie-chart__tip-row', 'cherrie-chart__tip-row--on', 'cherrie-chart__tip-title', 'cherrie-chart__tip-value'] },
@@ -156,6 +156,13 @@ export function completeness(staticMaps, sources) {
   const saved = DRAWN.Mermaid.classes; DRAWN.Mermaid.classes = saved.filter(c => c !== 'cherrie-mermaid__wait');
   assert.ok(coreComplete(dataMaps, sources).some(x => /cherrie-mermaid__wait/.test(x)), '완전성 검사(코어 부품)가 DRAWN 에서 뺀 클래스를 못 잡는다');
   DRAWN.Mermaid.classes = saved;
+  // 양성 대조: 부위 하나(Banner.Icon), 변형 하나(Banner tone success), 측정 상자(OverflowList.Measure)를 빼면 잡는다
+  const c4 = structuredClone(dataMaps); delete c4.find(m => m.component === 'Banner').parts.icon;
+  assert.ok(coreComplete(c4, sources).some(x => /cherrie-banner__icon/.test(x)), '완전성 검사(코어 부품)가 지운 부위를 못 잡는다');
+  const c5 = structuredClone(dataMaps); delete c5.find(m => m.component === 'Banner').parts.root.variants.tone.success;
+  assert.ok(coreComplete(c5, sources).some(x => /cherrie-banner--success/.test(x)), '완전성 검사(코어 부품)가 지운 변형을 못 잡는다');
+  const c6 = structuredClone(dataMaps); delete c6.find(m => m.component === 'OverflowList').parts.measure;
+  assert.ok(coreComplete(c6, sources).some(x => /cherrie-overflow__measure/.test(x)), '완전성 검사(코어 부품)가 지운 측정 상자를 못 잡는다');
 }
 
 // 7. 공개 묶음 칸(7단계 검토 반영): 생성기는 부품 이름으로 갈라지지 않고 대응표 칸(designExports·unpublished)을 따른다

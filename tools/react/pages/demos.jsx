@@ -1464,6 +1464,521 @@ import { codeDemos } from './demos-code.jsx';
 Object.assign(demos, codeDemos);
 import { chatDemos } from './demos-chat.jsx';
 Object.assign(demos, chatDemos);
+/* ── 7단계 묶음 B(float): 떠 있는 층·알림 ──
+   data-cherrie="tooltip|banner|inline-confirm"·data-confirm-* 도 장면 선택자와 관찰(observe)을 맞추려는 표시다. React 동작에는 쓰이지 않는다 */
+import { Popover, Tooltip, Banner, InlineConfirm } from '../../../src/react/index.js';
+
+const checkTick = <span className="cherrie-check__box"><svg className="cherrie-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg></span>;
+
+function PopoverDemo() {
+  return (
+    <div className="pv-col">
+      <div className="pv-set" data-example="필터 설정">
+        <div className="pv-cap">눌러 보기 — 필터 설정</div>
+        <Popover ids={{ content: 'pop-1' }}>
+          <Popover.Anchor>
+            <Popover.Trigger className="cherrie-btn cherrie-btn--secondary" aria-controls="pop-1">{icon('funnel')}<span className="cherrie-btn__label">필터</span></Popover.Trigger>
+            <Popover.Content id="pop-1" aria-labelledby="pop-1-t">
+              <Popover.Title id="pop-1-t">필터 설정</Popover.Title>
+              <Popover.Body>
+                <div className="pv-checks">
+                  <label className="cherrie-check"><input type="checkbox" defaultChecked />{checkTick}<span>진행 중인 프로젝트</span></label>
+                  <label className="cherrie-check"><input type="checkbox" />{checkTick}<span>보관한 프로젝트</span></label>
+                  <label className="cherrie-check"><input type="checkbox" />{checkTick}<span>내가 만든 프로젝트만</span></label>
+                </div>
+              </Popover.Body>
+              <Popover.Footer>
+                <Popover.Close className="cherrie-btn cherrie-btn--text cherrie-btn--sm" data-cherrie-close="">초기화</Popover.Close>
+                <Popover.Close className="cherrie-btn cherrie-btn--primary cherrie-btn--sm" data-cherrie-close="">적용</Popover.Close>
+              </Popover.Footer>
+            </Popover.Content>
+          </Popover.Anchor>
+        </Popover>
+      </div>
+      <div className="pv-set pv-static" data-example="열린 모양">
+        <div className="pv-cap">열린 모양 — 설명만 있는 팝오버</div>
+        <div className="cherrie-popover" role="dialog" aria-labelledby="pop-s-t" style={{ width: '280px' }}>
+          <h2 className="cherrie-popover__title" id="pop-s-t">보관이란?</h2>
+          <div className="cherrie-popover__body">보관한 프로젝트는 목록에서 숨겨지고 읽기만 할 수 있습니다. 언제든 다시 꺼낼 수 있습니다.</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function TooltipDemo() {
+  return (
+    <div className="pv-col">
+      <div className="pv-set" data-example="아이콘 도움말">
+        <div className="pv-cap">아이콘에 마우스를 올리거나 Tab으로 포커스를 옮기면 말풍선이 뜬다. Esc로 닫힌다.</div>
+        <div className="pv-tips"><div className="cherrie-cluster cherrie-cluster--32">
+          <Tooltip ids={{ tip: 'pv-tip1' }} align="start">
+            <Tooltip.Anchor as="span" data-cherrie="tooltip">
+              <Tooltip.Trigger className="cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-flush-start" aria-label="새 프로젝트">{icon('plus')}</Tooltip.Trigger>
+              <Tooltip.Content id="pv-tip1">새 프로젝트</Tooltip.Content>
+            </Tooltip.Anchor>
+          </Tooltip>
+          <Tooltip ids={{ tip: 'pv-tip2' }} side="bottom">
+            <Tooltip.Anchor as="span" data-cherrie="tooltip">
+              <Tooltip.Trigger className="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" aria-label="검색">{icon('magnifying-glass')}</Tooltip.Trigger>
+              <Tooltip.Content id="pv-tip2">검색 <kbd className="cherrie-kbd">K</kbd></Tooltip.Content>
+            </Tooltip.Anchor>
+          </Tooltip>
+          <Tooltip ids={{ tip: 'pv-tip3' }}>
+            <Tooltip.Anchor as="span" data-cherrie="tooltip">
+              <Tooltip.Trigger className="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" aria-label="도움말">{icon('question')}</Tooltip.Trigger>
+              <Tooltip.Content id="pv-tip3">도움말 열기</Tooltip.Content>
+            </Tooltip.Anchor>
+          </Tooltip>
+        </div></div>
+      </div>
+      <div className="pv-set pv-static" data-example="열린 모양" data-example-figure="" {...{ inert: Number(React.version.split('.')[0]) >= 19 ? true : '' }} aria-hidden="true" data-example-note="켠 말풍선을 멈춘 채 그린 그림이다. 따라 쓸 마크업은 「아이콘 도움말」 예시다">
+        <div className="pv-cap">열린 모양 — 위(시작 맞춤) · 아래(단축키 포함)</div>
+        <div className="pv-tips"><div className="cherrie-cluster cherrie-cluster--32">
+          <span className="cherrie-tooltip-anchor">
+            <button type="button" className="cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-flush-start" aria-label="새 프로젝트" aria-describedby="tip-new-project">{icon('plus')}</button>
+            <span className="cherrie-tooltip" data-align="start" id="tip-new-project" role="tooltip" data-open="">새 프로젝트</span>
+          </span>
+          <span className="cherrie-tooltip-anchor">
+            <button type="button" className="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" aria-label="검색" aria-describedby="tip-search">{icon('magnifying-glass')}</button>
+            <span className="cherrie-tooltip" data-side="bottom" id="tip-search" role="tooltip" data-open="">검색 <kbd className="cherrie-kbd">K</kbd></span>
+          </span>
+        </div></div>
+      </div>
+    </div>
+  );
+}
+
+function OneBanner({ id, tone, role, iconName, apiRef, onDismiss, children }) {
+  return (
+    <Banner apiRef={apiRef} onDismiss={onDismiss}>
+      <Banner.Root id={id} tone={tone} role={role} data-cherrie="banner">
+        {React.cloneElement(icon(iconName), { className: 'cherrie-icon cherrie-banner__icon' })}
+        {children}
+        <Banner.Close data-cherrie-close="" />
+      </Banner.Root>
+    </Banner>
+  );
+}
+
+function BannerDemo() {
+  const [out, setOut] = useState(' ');
+  const refs = [useApiFor('pv-b1'), useApiFor('pv-b2'), useApiFor('pv-b3')];
+  const onDismiss = d => setOut(`닫음: ${d.banner.id} — 기억은 제품이 맡습니다.`);
+  const reset = () => refs.forEach((r, i) => setTimeout(() => { if (r.current) r.current.show(); }, i * 40));
+  return (
+    <div className="pv-stack">
+      <section data-example="여러 개 쌓임">
+        <div className="pv-cap">여러 개 쌓임 — 닫기를 누르면 그 띠가 닫히고, 다시 띄우면 위에서 내려온다.</div>
+        <div className="pv-page">
+          <Banner.Stack id="pv-stack">
+            <OneBanner id="pv-b1" tone="brand" role="status" iconName="sparkle" apiRef={refs[0]} onDismiss={onDismiss}>
+              <Banner.Text><Banner.Title>체험판이 3일 남았습니다.</Banner.Title> 그 뒤에는 읽기만 할 수 있습니다. <Banner.Link href="#">요금제 보기</Banner.Link></Banner.Text>
+              <Banner.Actions><button type="button" className="cherrie-btn cherrie-btn--secondary cherrie-btn--sm">지금 업그레이드</button></Banner.Actions>
+            </OneBanner>
+            <OneBanner id="pv-b2" tone="warning" role="alert" iconName="warning" apiRef={refs[1]} onDismiss={onDismiss}>
+              <Banner.Text><Banner.Title>10월 20일 02:00~04:00 점검이 있습니다.</Banner.Title> 이 시간에는 저장이 되지 않습니다. <Banner.Link href="#">자세히 보기</Banner.Link></Banner.Text>
+            </OneBanner>
+            <OneBanner id="pv-b3" tone="danger" role="alert" iconName="wifi-slash" apiRef={refs[2]} onDismiss={onDismiss}>
+              <Banner.Text><Banner.Title>오프라인입니다.</Banner.Title> 연결되면 바뀐 내용이 자동으로 저장됩니다.</Banner.Text>
+              <Banner.Actions><button type="button" className="cherrie-btn cherrie-btn--secondary cherrie-btn--sm">다시 시도</button></Banner.Actions>
+            </OneBanner>
+          </Banner.Stack>
+          <div className="pv-body">페이지 내용이 여기에서 시작합니다.</div>
+        </div>
+        <div className="pv-row" style={{ marginTop: 'var(--cherrie-space-12)' }}>
+          <button type="button" className="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" id="pv-reset" onClick={reset}>모두 다시 띄우기</button>
+          <span className="pv-out" id="pv-out" style={{ margin: 0 }} aria-live="polite">{out}</span>
+        </div>
+      </section>
+      <section data-example="상태별">
+        <div className="pv-cap">상태별</div>
+        <div className="pv-page">
+          <Banner.Stack>
+            <OneBanner role="status" iconName="info"><Banner.Text>새 기능이 추가되었습니다. <Banner.Link href="#">알아보기</Banner.Link></Banner.Text></OneBanner>
+            <OneBanner tone="success" role="status" iconName="check-circle"><Banner.Text>결제가 확인되었습니다. 이제 모든 기능을 쓸 수 있습니다.</Banner.Text></OneBanner>
+          </Banner.Stack>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+function InlineConfirmDemo() {
+  const tries = useRef(0);
+  const onConfirm = (d, e) => {
+    e.preventDefault();
+    setTimeout(() => { if (tries.current++ === 0) d.fail('연결을 해제하지 못했습니다. 서버에 닿지 못했습니다 — 잠시 뒤 다시 눌러 주세요.'); else d.done(); }, 900);
+  };
+  return (
+    <div className="pv-box" data-example="삭제 확인" data-example-note="처음 누르면 실패(서버에 닿지 못함), 다시 누르면 성공한다">
+      <section className="cherrie-card" aria-labelledby="confirm-title">
+        <div className="cherrie-section__header"><h3 className="cherrie-section__title" id="confirm-title">내 Slack 연결</h3></div>
+        <dl className="cherrie-metadata cherrie-metadata--horizontal">
+          <div className="cherrie-metadata__item"><dt>연결 상태</dt><dd><span className="cherrie-badge cherrie-badge--success"><span className="cherrie-badge__dot"></span>{/* 배지 스크립트가 수화 전에 글자를 감싸므로 감싼 꼴로 둔다 */}<span className="cherrie-badge__text">연결됨</span></span></dd></div>
+          <div className="cherrie-metadata__item"><dt>계정</dt><dd>hanul.kim</dd></div>
+        </dl>
+        <InlineConfirm idleLabel="연결 해제" busyLabel="해제하는 중…" onConfirm={onConfirm}>
+          <InlineConfirm.Root id="pv-ic" data-cherrie="inline-confirm">
+            <InlineConfirm.Trigger className="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" data-confirm-start="">연결 해제</InlineConfirm.Trigger>
+            <InlineConfirm.Content aria-label="연결 해제 확인">
+              <InlineConfirm.Text>연결을 해제하면 <b>이 계정의 새 대화는 더 이상 정리되지 않습니다.</b> 이미 정리된 결과는 남습니다.</InlineConfirm.Text>
+              <InlineConfirm.Actions>
+                <InlineConfirm.Confirm className="cherrie-btn cherrie-btn--danger cherrie-btn--sm" data-confirm-ok="" data-busy-label="해제하는 중…">연결 해제</InlineConfirm.Confirm>
+                <InlineConfirm.Cancel className="cherrie-btn cherrie-btn--text cherrie-btn--sm" data-confirm-cancel="">취소</InlineConfirm.Cancel>
+              </InlineConfirm.Actions>
+            </InlineConfirm.Content>
+          </InlineConfirm.Root>
+        </InlineConfirm>
+      </section>
+      <p className="pv-cap">미리보기: 처음 누르면 실패(서버에 닿지 못함), 다시 누르면 성공한다.</p>
+    </div>
+  );
+}
+
+Object.assign(demos, { Popover: PopoverDemo, Tooltip: TooltipDemo, Banner: BannerDemo, InlineConfirm: InlineConfirmDemo });
+
+/* ── 호버 카드·토스트·복사 단추 ──
+   data-cherrie="hover-card|toast|copy"·data-copy 도 장면 선택자와 관찰(observe)을 맞추려는 표시다 */
+import { HoverCard, Toast, CopyButton } from '../../../src/react/index.js';
+
+const figure = { inert: Number(React.version.split('.')[0]) >= 19 ? true : '' };
+
+function PersonCard({ label, initial, name, meta, href, children }) {
+  return (
+    <HoverCard.Content role="dialog" aria-label={label}>
+      <HoverCard.Header>
+        <span className="cherrie-avatar cherrie-avatar--xl" aria-hidden="true">{initial}</span>
+        <HoverCard.Who><HoverCard.Name>{name}</HoverCard.Name><HoverCard.Meta>{meta}</HoverCard.Meta></HoverCard.Who>
+      </HoverCard.Header>
+      <HoverCard.Body>{children}</HoverCard.Body>
+      <HoverCard.Footer><a className="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" href={href}>프로필 보기</a></HoverCard.Footer>
+    </HoverCard.Content>
+  );
+}
+
+function HoverCardDemo() {
+  return (
+    <div className="pv-col">
+      <div className="pv-set" data-example="사람 이름 링크">
+        <div className="pv-cap">링크에 포인터를 0.5초 올리거나 Tab 으로 포커스하면 카드가 뜬다. 카드로 옮겨도 유지되고, Esc 로 닫는다.</div>
+        <div className="cherrie-stack cherrie-stack--16">
+          {/* 빈칸과 글자를 한 글자 노드로 둔다. 노드가 갈리면 글자 모양 잡기가 따로 되어 뒤 글자가 반 화소쯤 어긋난다(미리보기는 한 노드) */}
+          <p className="cherrie-text">{'이번 분기 일정은 '}
+            <HoverCard>
+              <HoverCard.Anchor as="span" data-cherrie="hover-card">
+                <HoverCard.Trigger as="a" className="cherrie-link" href="#profile-jiwon">@이지원</HoverCard.Trigger>
+                <PersonCard label="이지원 프로필 미리보기" initial="이" name="이지원" meta="프로덕트 디자이너" href="#profile-jiwon">디자인 시스템과 온보딩 흐름을 맡고 있습니다. 매주 수요일에 디자인 리뷰를 엽니다.</PersonCard>
+              </HoverCard.Anchor>
+            </HoverCard>
+            {' 님이 정리했고, 검토는 아래 담당자가 맡습니다.'}</p>
+          <div className="cherrie-cluster cherrie-cluster--12 cherrie-cluster--nowrap cherrie-text cherrie-text--sm cherrie-text--muted">
+            <span>검토 담당</span>
+            <HoverCard>
+              <HoverCard.Anchor as="span" data-cherrie="hover-card">
+                <HoverCard.Trigger as="a" className="cherrie-avatar cherrie-avatar--lg" href="#profile-seojun" aria-label="박서준 프로필">박</HoverCard.Trigger>
+                <PersonCard label="박서준 프로필 미리보기" initial="박" name="박서준" meta="프론트엔드 엔지니어" href="#profile-seojun">컴포넌트 라이브러리와 접근성 점검을 맡고 있습니다.</PersonCard>
+              </HoverCard.Anchor>
+            </HoverCard>
+          </div>
+        </div>
+      </div>
+      <div className="pv-set pv-static" data-example="열린 모양" data-example-figure="" {...figure} aria-hidden="true" data-example-note="뜬 카드를 멈춘 채 그린 그림이다. 따라 쓸 마크업은 「사람 이름 링크」 예시다">
+        <div className="pv-cap">열린 모양 — 사람 카드</div>
+        <div className="cherrie-hover-card" role="dialog" aria-label="이지원 프로필 미리보기">
+          <span className="cherrie-hover-card__head">
+            <span className="cherrie-avatar cherrie-avatar--xl" aria-hidden="true">이</span>
+            <span className="cherrie-hover-card__who"><span className="cherrie-hover-card__name">이지원</span><span className="cherrie-hover-card__meta">프로덕트 디자이너</span></span>
+          </span>
+          <span className="cherrie-hover-card__body">디자인 시스템과 온보딩 흐름을 맡고 있습니다. 매주 수요일에 디자인 리뷰를 엽니다.</span>
+          <span className="cherrie-hover-card__foot"><a className="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" href="#profile-jiwon">프로필 보기</a></span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ToastFigure({ tone, iconName, title, text, action }) {
+  return (
+    <div className={`cherrie-toast cherrie-toast--${tone}`}>
+      {icon(iconName)}
+      <div className="cherrie-toast__body"><div className="cherrie-toast__title">{title}</div>{text && <div className="cherrie-toast__text">{text}</div>}{action && <button type="button" className="cherrie-toast__action">{action}</button>}</div>
+      <button type="button" className="cherrie-toast__close" aria-label="닫기">{icon('x')}</button>
+    </div>
+  );
+}
+
+function ToastDemo() {
+  const api = useApiFor('toast-region');
+  const sendFailed = () => api.current.show({
+    tone: 'danger', title: '메시지를 보내지 못했습니다', text: '연결을 확인한 뒤 다시 시도해 주세요.',
+    action: { label: '되돌리기', onClick() { api.current.show({ tone: 'success', title: '되돌렸습니다' }); } }
+  });
+  return (
+    <Toast apiRef={api}>
+      <div className="pv-col">
+        <div className="pv-set" data-example="종류별 토스트">
+          <div className="pv-cap">단추를 누르면 오른쪽 아래에 토스트가 뜬다. 성공·안내는 5초 뒤에 닫히고, 오류는 직접 닫는다.</div>
+          <div className="pv-row">
+            <Toast.Trigger className="cherrie-btn cherrie-btn--secondary" data-cherrie-toast='{"tone":"success","title":"저장했습니다"}'>저장</Toast.Trigger>
+            <button type="button" className="cherrie-btn cherrie-btn--secondary" id="pv-err" onClick={sendFailed}>전송</button>
+            <Toast.Trigger className="cherrie-btn cherrie-btn--secondary" data-cherrie-toast='{"tone":"info","title":"새 버전이 있습니다","text":"새로 고치면 최신 화면으로 바뀝니다."}'>안내</Toast.Trigger>
+          </div>
+        </div>
+        <div className="pv-set pv-static" data-example="모양" data-example-figure="" {...figure} aria-hidden="true" data-example-note="뜬 토스트를 멈춘 채 그린 그림이다. 토스트는 마크업으로 두지 않고 `Cherrie.toast.show()` 나 `data-cherrie-toast` 단추로 띄운다">
+          <div className="pv-cap">모양 — 성공 · 안내 · 오류(되돌리기 단추)</div>
+          <div className="cherrie-stack cherrie-stack--8" style={{ width: 'min(380px, 100%)' }}>
+            <ToastFigure tone="success" iconName="check-circle" title="저장했습니다" />
+            <ToastFigure tone="info" iconName="info" title="새 버전이 있습니다" text="새로 고치면 최신 화면으로 바뀝니다." />
+            <ToastFigure tone="danger" iconName="warning-circle" title="메시지를 보내지 못했습니다" text="연결을 확인한 뒤 다시 시도해 주세요." action="되돌리기" />
+          </div>
+        </div>
+      </div>
+      <Toast.Region id="toast-region" data-cherrie="toast" />
+    </Toast>
+  );
+}
+
+const copyBtn = size => `cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--${size}`;
+
+function CopyName({ children, copy, copied }) {
+  return (
+    <CopyButton copy={copy} copied={copied}>
+      <CopyButton.Text>
+        <CopyButton.Target as="code" className="cherrie-code">{children}</CopyButton.Target>
+        <CopyButton.Button className={copyBtn('xs')} data-cherrie="copy" data-copy={copy} />
+      </CopyButton.Text>
+    </CopyButton>
+  );
+}
+
+function CopyButtonDemo() {
+  return (
+    <div className="pv-stack">
+      <section data-example="이름 옆">
+        <div className="pv-cap">이름 옆 (cherrie-btn--xs) — 누르면 복사된다</div>
+        <div className="pv-row">
+          <CopyName copy="--cherrie-border-subtle">--cherrie-border-subtle</CopyName>
+          <CopyName>cherrie-btn--key</CopyName>
+        </div>
+      </section>
+      <section data-example="표의 이름 칸">
+        <div className="pv-cap">표의 이름 칸</div>
+        <div className="cherrie-table-wrap">
+          <table className="cherrie-table">
+            <caption className="cherrie-sr-only">선 토큰</caption>
+            <thead><tr><th scope="col">토큰</th><th scope="col" className="cherrie-table__primary">쓰임</th></tr></thead>
+            <tbody>
+              <tr><td className="cherrie-table__nowrap"><CopyName copy="--cherrie-border">border</CopyName></td><td>바깥 틀과 열 머리 아래 선</td></tr>
+              <tr><td className="cherrie-table__nowrap"><CopyName copy="--cherrie-border-subtle">border-subtle</CopyName></td><td>묶음 안 행 사이와 목록 구분선</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section data-example="명령 한 줄">
+        <div className="pv-cap">명령 한 줄 (cherrie-btn--sm, data-copy-target)</div>
+        <div className="pv-row">
+          <CopyButton label="명령 복사">
+            <CopyButton.Text>
+              <CopyButton.Target as="code" className="cherrie-code" id="cmd">python3 scripts/check_spacing.py --root ./src</CopyButton.Target>
+              <CopyButton.Button className={copyBtn('sm')} data-cherrie="copy" aria-label="명령 복사" />
+            </CopyButton.Text>
+          </CopyButton>
+        </div>
+      </section>
+      <section data-example="복사한 뒤">
+        <div className="pv-cap">복사한 뒤 (data-copied)</div>
+        <div className="pv-row">
+          <CopyName copy="--cherrie-page-gutter" copied>--cherrie-page-gutter</CopyName>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+Object.assign(demos, { HoverCard: HoverCardDemo, Toast: ToastDemo, CopyButton: CopyButtonDemo });
+
+/* ── 7단계 float: 하단 시트 ── */
+import { BottomSheet } from '../../../src/react/index.js';
+import { particle } from '../../../src/headless/core/text.js';
+
+const SHARE_TARGETS = [
+  ['링', '링크 복사'], ['메', '메일'], ['메', '메시지'], ['메', '메모'], ['캘', '캘린더'], ['파', '파일로 저장'], ['인', '인쇄'],
+  ['이', '이지원'], ['박', '박서준'], ['김', '김하늘'], ['최', '최민재'], ['정', '정유진'], ['한', '한도윤'], ['오', '오세아'],
+  ['강', '강태양'], ['윤', '윤서아'], ['임', '임주원'], ['송', '송지호'], ['문', '문채원'], ['배', '배현우']
+];
+
+function SheetCheck({ label, checked }) {
+  return (
+    <label className="cherrie-check">
+      <input type="checkbox" defaultChecked={checked} />
+      <span className="cherrie-check__box">
+        <svg className="cherrie-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+        <svg className="cherrie-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" /></svg>
+      </span>
+      <span>{label}</span>
+    </label>
+  );
+}
+
+/** React 는 뿌리에 data-snap 을 쓰지 않는다(작성자 prop 이 코어가 적는 값을 덮는다). 처음 단계는 defaultSnap, 제어는 snap·onSnapChange */
+function BottomSheetDemo() {
+  const share = useApiFor('share');
+  const [out, setOut] = React.useState('고른 곳이 여기에 표시됩니다.');
+  return (
+    <>
+      <div className="pv-cap pv-control" style={{ textAlign: 'center' }}>손잡이를 끌어 올리면 전체, 내리면 닫힌다. 손잡이를 누르면 높이가 바뀐다. 창을 768px 이상으로 넓히면 「보기 설정」은 가운데 상자가 된다.</div>
+      <div className="pv-stage">
+        <BottomSheet apiRef={share}>
+          <div className="pv-body">
+            <BottomSheet.Trigger className="cherrie-btn cherrie-btn--primary" data-cherrie-open="share">{icon('export')}공유하기</BottomSheet.Trigger>
+            <BottomSheetView />
+            <div className="pv-out" id="pv-out" aria-live="polite">{out}</div>
+          </div>
+          <BottomSheet.Root id="share" data-cherrie="bottom-sheet" aria-labelledby="share-title">
+            <BottomSheet.Content>
+              <BottomSheet.Grabber />
+              <BottomSheet.Header>
+                <BottomSheet.Title id="share-title">공유하기</BottomSheet.Title>
+                <BottomSheet.CloseIcon data-cherrie-close />
+              </BottomSheet.Header>
+              <BottomSheet.Body>
+                <ul className="cherrie-list" id="share-list">
+                  {SHARE_TARGETS.map(([a, t]) => (
+                    <li key={t}>
+                      <button type="button" className="cherrie-list__row" onClick={() => { setOut(`${particle(t, '으로/로')} 공유했습니다.`); share.current.close(); }}>
+                        <span className="cherrie-list__leading"><span className="cherrie-avatar cherrie-avatar--sm" aria-hidden="true">{a}</span></span>
+                        <span className="cherrie-list__body"><span className="cherrie-list__title">{t}</span></span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </BottomSheet.Body>
+            </BottomSheet.Content>
+          </BottomSheet.Root>
+        </BottomSheet>
+      </div>
+    </>
+  );
+}
+
+/**
+ * 넓은 화면에서 가운데 상자가 되는 시트. 여는 단추가 같은 공급자 안에 있어야 해서 뿌리도 가운데 정렬한 .pv-body 안에 그린다.
+ * 미리보기는 뿌리가 .pv-body 밖이라, 물려받는 가운데 정렬을 뿌리에서 되돌린다
+ */
+function BottomSheetView() {
+  return (
+    <BottomSheet>
+      <BottomSheet.Trigger className="cherrie-btn cherrie-btn--secondary" data-cherrie-open="view">보기 설정</BottomSheet.Trigger>
+      <BottomSheet.Root id="view" variant="adaptive" data-cherrie="bottom-sheet" aria-labelledby="view-title" style={{ textAlign: 'start' }}>
+        <BottomSheet.Content>
+          <BottomSheet.Grabber />
+          <BottomSheet.Header>
+            <BottomSheet.Title id="view-title">보기 설정</BottomSheet.Title>
+            <BottomSheet.CloseIcon data-cherrie-close />
+          </BottomSheet.Header>
+          <BottomSheet.Body>
+            <div className="pv-opt">
+              <SheetCheck label="완료한 항목 보이기" checked />
+              <SheetCheck label="담당자 이름 보이기" />
+              <BottomSheet.Close className="cherrie-btn cherrie-btn--primary" data-cherrie-close>적용</BottomSheet.Close>
+            </div>
+          </BottomSheet.Body>
+        </BottomSheet.Content>
+      </BottomSheet.Root>
+    </BottomSheet>
+  );
+}
+
+Object.assign(demos, { BottomSheet: BottomSheetDemo });
+
+/* ── 7단계 float: 넘침 목록 ── */
+import { OverflowList, Slider } from '../../../src/react/index.js';
+
+/**
+ * React 는 원본 항목을 옮기지 않는다. 코어가 정한 개수(onCountChange)를 받아 앞 count 개는 Track 에, 나머지는 PanelList 에 그린다.
+ * 처음에는 모두 Track 에 둔다(폭을 재야 하므로)
+ */
+function Overflow({ id, max: initialMax, items, render }) {
+  const [count, setCount] = React.useState(items.length);
+  // 시범 쪽 장면은 루트의 data-max 를 바꾼다. React 는 옵션을 prop 으로 받으므로 그 변화를 상태로 옮겨 「작성자가 prop 을 바꾼 것」으로 다시 그린다
+  const [max, setMax] = React.useState(initialMax);
+  const root = React.useRef(null);
+  React.useEffect(() => {
+    const el = root.current;
+    if (!el) return undefined;
+    const mo = new MutationObserver(() => setMax(el.getAttribute('data-max') ?? undefined));
+    mo.observe(el, { attributes: true, attributeFilter: ['data-max'] });
+    return () => mo.disconnect();
+  }, []);
+  const item = (x, i) => <OverflowList.Item key={i}>{render(x)}</OverflowList.Item>;
+  return (
+    <OverflowList max={max} count={count} onCountChange={setCount}>
+      <OverflowList.Root ref={root} id={id} data-cherrie="overflow-list" data-max={max}>
+        <OverflowList.Track>
+          {items.slice(0, count).map(item)}
+          <OverflowList.More />
+        </OverflowList.Track>
+        <OverflowList.Panel>
+          <OverflowList.PanelList>{items.slice(count).map((x, i) => item(x, count + i))}</OverflowList.PanelList>
+        </OverflowList.Panel>
+      </OverflowList.Root>
+    </OverflowList>
+  );
+}
+
+const TOPICS = ['기획', '디자인 검토', '개발', '문서 작성', '고객 지원', '운영', '번역', '접근성 검토'];
+const PEOPLE = [['서', '서연'], ['도', '도윤'], ['지', '지우'], ['하', '하준'], ['수', '수아'], ['민', '민준']];
+const ORDER_STAGES = ['전체', '결제 완료', '출고 준비', '배송 중', '배송 완료', '취소', '환불'];
+const tag = t => <span className="cherrie-tag">{t}</span>;
+const avatar = sm => ([a, n]) => <span className={`cherrie-avatar${sm ? ' cherrie-avatar--sm' : ''}`} role="img" aria-label={n}>{a}</span>;
+const stage = t => <button type="button" className="cherrie-tag cherrie-tag--filter" aria-pressed={t === '전체' ? 'true' : 'false'}>{t}</button>;
+
+function OverflowListDemo() {
+  const wrap = React.useRef(null);
+  return (
+    <>
+      <div className="pv-stack">
+        <section className="pv-section" data-example="프로젝트 분류">
+          <h2 className="pv-cap">프로젝트 분류 · 폭에 맞춰 나머지를 접는다</h2>
+          {/* 넓이 조절 막대는 React Slider 부품(입력 부품 묶음). 값이 바뀌면 목록 감싸개의 폭을 바꾼다 */}
+          <Slider unit="%" min="35" max="100" defaultValue={70} onValueChange={v => { wrap.current.style.width = `${v}%`; }}>
+            <Slider.Root>
+              <Slider.Header>
+                <Slider.Label htmlFor="overflow-width">목록 너비</Slider.Label>
+                <Slider.Value htmlFor="overflow-width" />
+              </Slider.Header>
+              <Slider.Input id="overflow-width" />
+            </Slider.Root>
+          </Slider>
+          <div id="overflow-wrap" ref={wrap} style={{ width: '70%' }}>
+            <Overflow id="topic-overflow" items={TOPICS} render={tag} />
+          </div>
+          <p className="pv-result">+N 단추를 누르면 나머지 분류를 확인합니다. Esc로 닫을 수 있습니다.</p>
+        </section>
+        <section className="pv-section" data-example="담당자">
+          <h2 className="pv-cap">담당자 · 최대 3명까지 표시</h2>
+          <Overflow id="people-overflow" max="3" items={PEOPLE} render={avatar(false)} />
+          <p className="pv-result">원래 항목을 그대로 옮겨 이름과 동작을 유지합니다.</p>
+        </section>
+      </div>
+      <div className="pv-v2-wrap" style={{ padding: '0 0 var(--cherrie-space-24)' }}>
+        <section className="pv-v2 pv-v2--narrow" style={{ display: 'grid', gap: 'var(--cherrie-space-8)', marginTop: 'var(--cherrie-gap-section)', minWidth: 0 }} data-example="+N 모양">
+          <p className="pv-cap" style={{ margin: 0 }}>+N 은 옆 항목 모양을 따른다 · 칩 줄은 칩(줄 높이·모서리 8), 태그 줄은 태그(22px·모서리 4), 아바타 줄은 원. 테두리는 모두 control-border</p>
+          <div style={{ display: 'grid', gap: 'var(--cherrie-space-12)', width: '300px', maxWidth: '100%' }}>
+            <div className="cherrie-filter-bar" role="group" aria-label="주문 단계">
+              <div className="cherrie-filter-bar__group"><Overflow items={ORDER_STAGES} render={stage} /></div>
+            </div>
+            <Overflow items={TOPICS.slice(0, 7)} render={tag} />
+            <div style={{ width: '120px' }}><Overflow items={PEOPLE} render={avatar(true)} /></div>
+          </div>
+        </section>
+      </div>
+    </>
+  );
+}
+
+Object.assign(demos, { OverflowList: OverflowListDemo });
 // 7단계 묶음 D(탐색·쪽 틀)
 Object.assign(demos, { Tabs: TabsDemo, Accordion: AccordionDemo, Stepper: StepperDemo, Pagination: PaginationDemo });
 Object.assign(demos, { SidebarNav: SidebarNavDemo, MobileNav: MobileNavDemo, TopNav: TopNavDemo, ScrollArea: ScrollAreaDemo });

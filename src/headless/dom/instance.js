@@ -8,7 +8,7 @@
    - idref 로 찾는 부위(대화상자 제목)의 id 와 뿌리의 참조 속성(aria-labelledby) 잇기
    - 작성자가 준 속성 가운데 코어가 읽는 것(항목의 role·aria-checked 등)이 코어 묶음보다 앞서게 하기 */
 
-import { createEffectRunner } from "./effects.js";
+import { createEffectRunner, inField, popoverInside } from "./effects.js";
 import { eventFacts } from "./facts.js";
 import { stackAttr } from "./attr-merge.js";
 import { SETTLE_EVENTS, settleValue } from "./settle.js";
@@ -782,11 +782,17 @@ export function infoOf(inst, e, el) {
   return {
     ...(items ? { items } : {}),
     self: target === el,
-    relatedInside: !!related && !!root && root.contains(related),
+    // React 의 pointerenter·pointerleave 는 문서 밖에서 오면 relatedTarget 이 window 다(노드가 아님)
+    relatedInside: !!related && !!root && typeof related.nodeType === "number" && root.contains(related),
+    relatedNone: !related,
     targetParts,
     targetItems,
     value: target && "value" in target ? String(target.value) : undefined,
-    ...eventFacts(e.nativeEvent || e, target)
+    ...eventFacts(e.nativeEvent || e, target),
+    focusVisible: (() => { try { return !!target && target.nodeType === 1 && target.matches(":focus-visible"); } catch { return false; } })(),
+    inField: inField(target, el),
+    // 묻는 처리기만 문서를 뒤진다(포인터 움직임마다 찾지 않게)
+    get popoverInside() { return popoverInside(el); }
   };
 }
 

@@ -37,6 +37,8 @@ export async function build() {
   names.push('magnifying-glass', 'gear', 'house', 'plus', 'link-simple', 'palette', 'sun', 'moon', 'sign-out');
   // Toolbar 시범 쪽의 칸 아이콘
   names.push('image', 'arrow-u-up-left', 'arrow-u-up-right');
+  // 7단계 묶음 B(float) 시범 쪽
+  names.push('funnel', 'sparkle', 'warning', 'wifi-slash', 'info', 'check-circle', 'plus', 'magnifying-glass', 'question', 'export');
   // 7단계 묶음 D(탐색·쪽 틀)
   names.push('caret-left', 'archive', 'check-square', 'folder', 'list', 'chat-circle', 'user', 'chart-bar');
   names.push(...INPUT_DEMO_ICONS.filter(n => !names.includes(n))); // 입력 부품 묶음(0.2 7단계 input)의 쪽이 쓰는 아이콘

@@ -10,6 +10,8 @@
 .cherrie-copy__icon > svg:last-child { opacity: 0; scale: var(--cherrie-scale-large); color: var(--cherrie-success-text); }
 .cherrie-copy[data-copied] .cherrie-copy__icon > svg:first-child { opacity: 0; scale: var(--cherrie-scale-large); }
 .cherrie-copy[data-copied] .cherrie-copy__icon > svg:last-child { opacity: 1; scale: 1; }
+/* 아직 띄운 적 없는 말풍선(popover 속성이 붙기 전)은 자리를 차지하지 않는다. 빈 칸으로 남으면 .cherrie-copy-text 의 gap 이 단추 뒤에 한 번 더 붙는다 */
+.cherrie-copy__bubble:not([popover]) { display: none; }
 /* 말풍선: 최상위 층(popover)에 떠서 표 상자·스크롤 영역에 잘리지 않는다. 단추 위, 자리가 없으면 아래 */
 .cherrie-copy__bubble[popover] {
   position: fixed; inset: auto; margin: 0; position-area: block-start; margin-block: var(--cherrie-space-4); position-try-fallbacks: flip-block;

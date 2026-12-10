@@ -4,7 +4,7 @@ import * as React from 'react';
 import { createRoot } from 'react-dom/client';
 import { dialog, drawer, combobox, menu, numberInput } from '../../../src/headless/core/index.js';
 import { createComponent, CherrieRoot } from '../../../src/headless/react/index.js';
-import { Menu as SMenu, Drawer as SDrawer, Select as SSelect, Sidebar, Tabs, Accordion, Pagination, Stepper } from '../../../src/react/index.js';
+import { Menu as SMenu, Drawer as SDrawer, Select as SSelect, Dialog as SDialog, Toast as SToast, Sidebar, Tabs, Accordion, Pagination, Stepper } from '../../../src/react/index.js';
 
 const Dialog = createComponent(dialog);
 const Combobox = createComponent(combobox);
@@ -266,7 +266,27 @@ function FormSelect() {
   );
 }
 
-const SCENES = { NullValue, NumValue, RefuseClose, RejectOpen, Echo, CondRoot, SuspenseRoot, CheckMenu, PlainMenu, BlockEsc, TitleLink, BackNoHead, AuthoredCurrent, NavControlled, FormSelect };
+/** 모달 위 토스트(React): 모달 안 토스트는 Dialog.Content 안에 <Toast.Region> 을 두고 그 Toast 공급자로 띄운다(바닐라처럼 영역을 옮기지 않는다) */
+function ToastInModal() {
+  return (
+    <SDialog>
+      <SDialog.Trigger id="tm-open">모달 열기</SDialog.Trigger>
+      <SDialog.Overlay id="tm-dlg" aria-labelledby="tm-t">
+        <SDialog.Content>
+          <SDialog.Title id="tm-t">모달</SDialog.Title>
+          <SToast>
+            <SDialog.Body>
+              <SToast.Trigger id="tm-show" data-cherrie-toast='{"tone":"danger","title":"모달 안 토스트"}'>띄우기</SToast.Trigger>
+            </SDialog.Body>
+            <SToast.Region id="tm-region" />
+          </SToast>
+        </SDialog.Content>
+      </SDialog.Overlay>
+    </SDialog>
+  );
+}
+
+const SCENES = { ToastInModal, NullValue, NumValue, RefuseClose, RejectOpen, Echo, CondRoot, SuspenseRoot, CheckMenu, PlainMenu, BlockEsc, TitleLink, BackNoHead, AuthoredCurrent, NavControlled, FormSelect };
 /** aria-invalid 합치기(dom/attr-merge.js): 작성자가 "true" 로 표시한 칸은 코어가 "false" 로 봐도 "true". 표시가 없으면 코어 값 */
 const HNum = createComponent(numberInput);
 function InvalidMerge() {

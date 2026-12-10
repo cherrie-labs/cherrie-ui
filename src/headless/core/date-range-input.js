@@ -164,7 +164,7 @@ export function createDateRangeInput(init) {
     live: "", msg: "", last: "start",
     open: false, wide: false, layout: null, cal: /** @type {any} */ (null), attrs: o, refocus: false
   };
-  base.cal = calInit({ ...calOptions(base), mode: "range", today: base.today }, calUid(init));
+  base.cal = calInit({ ...calOptions(base), mode: "range" }, calUid(init));
   const initial = { ...base, startText: showISO(si, base.format), endText: showISO(ei, base.format) };
 
   /** @param {Effect[]} fx @param {RangeState} s */
