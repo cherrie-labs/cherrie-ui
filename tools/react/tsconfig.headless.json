@@ -1,0 +1,22 @@
+{
+  "//": "헤드리스 층(src/headless) 전체의 JSDoc 타입 검사(checkJs strict). test-react 의 types 절이 돌린다. 오류가 하나라도 있으면 실패다",
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "strict": true,
+    "noEmit": true,
+    "allowJs": true,
+    "checkJs": true,
+    "skipLibCheck": true,
+    "typeRoots": ["./node_modules/@types"],
+    "paths": {
+      "react": ["./node_modules/@types/react"],
+      "react/*": ["./node_modules/@types/react/*"],
+      "react-dom": ["./react-dom-shim.d.ts"],
+      "vue": ["./node_modules/vue"]
+    }
+  },
+  "include": ["../../src/headless/**/*.js"]
+}

@@ -19,6 +19,14 @@ import { privateShared } from "../core/machine.js";
 /** @typedef {import("../core/contract").VNode} VNode */
 /** @typedef {import("../core/contract").Ref} Ref */
 /** @typedef {ReturnType<typeof createInstance>} Inst */
+/** @typedef {import("../core/contract").NeutralEvent} NeutralEvent */
+/**
+ * 이 층이 읽는 플랫폼 이벤트의 칸(키보드·가리킴·popover toggle). 이벤트마다 있는 칸만 있다
+ * @typedef {Event & Partial<Pick<KeyboardEvent, "key" | "isComposing" | "altKey" | "ctrlKey" | "metaKey" | "shiftKey" | "keyCode">>
+ *   & Partial<Pick<PointerEvent, "detail" | "button" | "clientX" | "clientY" | "pointerType" | "pointerId">> & { newState?: "open" | "closed" }} NativeLike
+ */
+/** React 합성 이벤트(nativeEvent 를 가진다)나 플랫폼 이벤트 그대로 @typedef {NativeLike & { nativeEvent?: NativeLike }} SynthLike */
+/** 요소 참조를 받는 곳: React ref(함수·객체)나 연결 층의 등록 함수 @typedef {React.Ref<unknown> | ((el: Element | null) => void) | undefined} AnyRef */
 
 const h = React.createElement;
 const REACT_MAJOR = parseInt(React.version, 10) || 18;
@@ -31,7 +39,8 @@ let syncing = 0;
 
 /* ── 이름 바꾸기 ─────────────────────────────────────────────── */
 
-/** DOM 속성 이름 → React prop 이름. 여기 없는 이름(aria-*, data-*, role, id, type …)은 그대로다 */
+/** DOM 속성 이름 → React prop 이름. 여기 없는 이름(aria-*, data-*, role, id, type …)은 그대로다
+ * @type {Record<string, string>} */
 const PROP_NAME = {
   class: "className", for: "htmlFor", tabindex: "tabIndex", autocomplete: "autoComplete", spellcheck: "spellCheck",
   readonly: "readOnly", maxlength: "maxLength", minlength: "minLength", autofocus: "autoFocus", enterkeyhint: "enterKeyHint",
@@ -66,7 +75,7 @@ const NATIVE_EVENTS = ["toggle", "cancel", "close", "beforetoggle", "change"];
 /** @type {Record<string, string>} */
 const SELF_ONLY = { focus: "onFocus", blur: "onBlur" };
 
-const camel = k => (k.startsWith("--") ? k : k.replace(/-([a-z])/g, (_, c) => c.toUpperCase()));
+const camel = (/** @type {string} */ k) => (k.startsWith("--") ? k : k.replace(/-([a-z])/g, (_, c) => c.toUpperCase()));
 
 /**
  * 속성 묶음의 attrs 를 React prop 으로. undefined 는 넣지 않는다(작성자 prop 을 그대로 둔다).
@@ -92,7 +101,8 @@ export function normalizeAttrs(attrs) {
   return out;
 }
 
-/** style 키: 케밥 → 낙타. 사용자 정의 속성(--x)은 그대로. null 은 뺀다 */
+/** style 키: 케밥 → 낙타. 사용자 정의 속성(--x)은 그대로. null 은 뺀다
+ * @param {Record<string, string | null | undefined> | undefined} style */
 export function normalizeStyle(style) {
   if (!style) return undefined;
   /** @type {Record<string, string>} */
@@ -101,7 +111,8 @@ export function normalizeStyle(style) {
   return out;
 }
 
-/** React 합성 이벤트를 코어가 읽는 중립 이벤트로. 코어는 아래 이름만 읽는다 */
+/** React 합성 이벤트를 코어가 읽는 중립 이벤트로. 코어는 아래 이름만 읽는다
+ * @param {SynthLike} e @returns {NeutralEvent} */
 function neutral(e) {
   const n = e.nativeEvent || e;
   return {
@@ -154,7 +165,7 @@ function eventProps(inst, on, user, capture) {
   });
   Object.entries(core).forEach(([prop, fns]) => {
     const mine = user && user[prop];
-    out[prop] = e => {
+    out[prop] = (/** @type {SynthLike} */ e) => {
       if (typeof mine === "function") mine(e);
       if (e.defaultPrevented && mine) return;
       fns.forEach(f => f(e));
@@ -170,12 +181,14 @@ const isClient = () => true;
 const isServer = () => false;
 /** 같은 그림이면 같은 { __html } 객체. React 는 이 prop 의 객체가 바뀌면 글자가 같아도 innerHTML 을 다시 써서 아이콘을 다시 그린다 */
 const HTML_PROPS = new Map();
+/** @param {string} s */
 function htmlProp(s) {
   if (!HTML_PROPS.has(s)) HTML_PROPS.set(s, { __html: s });
   return HTML_PROPS.get(s);
 }
 
-/** 코어가 낸 VNode 를 React 요소로. 디자인 묶음의 decorate 가 클래스와 아이콘 그림을 준다 */
+/** 코어가 낸 VNode 를 React 요소로. 디자인 묶음의 decorate 가 클래스와 아이콘 그림을 준다
+ * @param {Inst} inst @param {VNode | string} vn @param {number} i @returns {React.ReactNode} */
 function renderVNode(inst, vn, i) {
   if (typeof vn === "string") return vn;
   const attrs = vn.attrs || {};
@@ -202,7 +215,8 @@ function renderVNode(inst, vn, i) {
 
 /* ── 공장 ──────────────────────────────────────────────────────── */
 
-const mergeRefs = (...refs) => el => refs.forEach(r => {
+/** @param {...AnyRef} refs */
+const mergeRefs = (...refs) => (/** @type {Element | null} */ el) => refs.forEach(r => {
   if (typeof r === "function") r(el);
   else if (r) r.current = el;
 });
@@ -271,7 +285,8 @@ export function createComponent(spec, opts = {}) {
     return renderVNode(inst, vn, 0);
   }).filter(Boolean);
 
-  /** 공급자: DOM 을 그리지 않는다. 옵션·제어 값·on<사건> 을 prop 으로 받는다 */
+  /** 공급자: DOM 을 그리지 않는다. 옵션·제어 값·on<사건> 을 prop 으로 받는다
+   * @param {{ apiRef?: ((api: unknown) => void) | { current: unknown } | null, children?: React.ReactNode } & Record<string, unknown>} props */
   function Provider(props) {
     const rawId = React.useId();
     const { shared, idPrefix } = React.useContext(SharedCtx);
@@ -312,7 +327,10 @@ export function createComponent(spec, opts = {}) {
   }
   Provider.displayName = display;
 
-  /** 부위 하나(또는 같은 요소가 맡는 여럿)를 그린다 */
+  /** 부위 하나(또는 같은 요소가 맡는 여럿)를 그린다
+   * @param {string[]} names
+   * @param {{ as?: string, children?: React.ReactNode, style?: Record<string, string> } & Record<string, unknown>} props
+   * @param {AnyRef} userRef */
   function usePart(names, props, userRef) {
     const ctx = React.useContext(Ctx);
     if (!ctx) throw new Error(`Cherrie: <${display}.${pascal(names[0])}> 는 <${display}> 안에서 쓴다`);
@@ -323,17 +341,17 @@ export function createComponent(spec, opts = {}) {
     const all = names.concat(main.also || []).filter((n, i, a) => a.indexOf(n) === i);
 
     // 부위 등록(ref). 이름 목록은 그리는 동안 바뀌지 않는다
-    const own = React.useCallback(el => { all.forEach(p => inst.register(p, key, el)); }, [inst, key]);
+    const own = React.useCallback((/** @type {Element | null} */ el) => { all.forEach(p => inst.register(p, key, el)); }, [inst, key]);
     // popover 의 toggle, dialog 의 cancel·close 는 요소에 직접 단다
     const nativeRef = React.useRef(/** @type {Record<string, Function>} */ ({}));
     const listen = React.useMemo(() => {
       /** @type {Element | null} */
       let cur = null;
-      const fns = NATIVE_EVENTS.map(name => [name, e => { const f = nativeRef.current[name]; if (f) f(e); }]);
-      return el => {
-        if (cur) fns.forEach(([n, f]) => cur.removeEventListener(n, f));
+      const fns = /** @type {Array<[string, (e: Event) => void]>} */ (NATIVE_EVENTS.map(name => [name, (/** @type {Event} */ e) => { const f = nativeRef.current[name]; if (f) f(e); }]));
+      return (/** @type {Element | null} */ el) => {
+        if (cur) fns.forEach(([n, f]) => /** @type {Element} */ (cur).removeEventListener(n, f));
         cur = el;
-        if (cur) fns.forEach(([n, f]) => cur.addEventListener(n, f));
+        if (cur) fns.forEach(([n, f]) => /** @type {Element} */ (cur).addEventListener(n, f));
       };
     }, []);
     useIso(() => { inst.markDirty(); });
@@ -368,7 +386,7 @@ export function createComponent(spec, opts = {}) {
     // 중첩 부품: VNode 내용을 그리는 부위 요소 안의 data-cherrie="<이름>"(명세의 nested)을 바닐라와 같은 규칙으로 붙인다. 계약 「중첩 부품」
     const { shared } = React.useContext(SharedCtx);
     const [hostEl, setHostEl] = React.useState(/** @type {Element | null} */ (null));
-    const nestedRef = React.useCallback(el => { if (spec.nested && spec.nested.length) setHostEl(el); }, []);
+    const nestedRef = React.useCallback((/** @type {Element | null} */ el) => { if (spec.nested && spec.nested.length) setHostEl(el); }, []);
     useIso(() => (hostEl && m.children(names[0]) !== undefined ? attachNested(hostEl, spec.nested || [], { shared, decorate: opts.decorateElement }) : undefined), [hostEl, inst]);
 
     // 붙기 전(서버 그리기·첫 그림): 모음 항목을 작성자 prop 으로 읽어 둔다. 코어는 그 항목으로 첫 그림을 정한다(DOM 을 읽은 뒤와 같은 값)
@@ -393,10 +411,10 @@ export function createComponent(spec, opts = {}) {
       if (prop) delete rest[prop];
       // React 밖에서 온 사건(popover 의 toggle 등)으로 바뀐 상태는 React 가 다음 작업에서야 그린다. 그사이 다음 키가 오면
       // 초점 효과(열린 메뉴의 첫 항목)보다 키가 먼저 닿는다. 바로 그리고 효과까지 실행한다
-      nativeRef.current[n] = e => {
+      nativeRef.current[n] = (/** @type {Event} */ e) => {
         if (typeof mine === "function") mine(e);
         if (mine && e.defaultPrevented) return;
-        const run = () => chained[n](e, infoOf(inst, e, e.currentTarget));
+        const run = () => chained[n](e, infoOf(inst, e, /** @type {Element} */ (e.currentTarget)));
         if (syncing) run(); else flushSync(run);
       };
     });
@@ -412,7 +430,7 @@ export function createComponent(spec, opts = {}) {
     // 코어가 읽는 속성(항목의 role·aria-checked, 꺼짐 …)을 작성자가 주면 그것이 원천이다. 코어 묶음이 덮지 않는다.
     // 모음에서 한 항목만 갖는 값(exclusive: 지금 쪽의 aria-current)은 한 항목에라도 주면 모음 전체를 작성자가 맡는다.
     // 라우터는 지금 항목에만 값을 주고(나머지 undefined) 코어의 고르기·맞추기가 다른 항목에 표시를 더하면 두 곳에 남기 때문이다
-    inst.inputs(all).forEach(a => {
+    inst.inputs(all).forEach((/** @type {string} */ a) => {
       const name = PROP_NAME[a] || a;
       const given = rest[name] !== undefined;
       if (given && inst.noteAuthored(names[0], a)) queueMicrotask(() => { if (!inst.dead) inst.relink(); });
@@ -454,9 +472,10 @@ export function createComponent(spec, opts = {}) {
     Comp[pascal(name)] = P;
   });
   /** 부위 이름을 직접 주는 부위 컴포넌트. part 에 여럿을 주면 한 요소가 그 부위를 모두 맡는다 */
-  const Part = React.forwardRef((props, ref) => {
+  const Part = React.forwardRef((/** @type {Record<string, unknown>} */ props, ref) => {
     const { part, ...rest } = props;
-    return usePart(Array.isArray(part) ? part : [part], rest, ref);
+    // part: 부위 이름 하나나 그 목록
+    return usePart(/** @type {string[]} */ (Array.isArray(part) ? part : [part]), rest, ref);
   });
   Part.displayName = `${display}.Part`;
   Comp.Part = Part;
