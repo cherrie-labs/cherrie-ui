@@ -1143,7 +1143,7 @@ test('CommandPalette: 열면 대화상자 효과 다음 첫 행 강조, 묶음 �
   m.send({ type: 'open' });
   const fx = m.takeEffects();
   assert.deepEqual(types(fx), ['show-modal', 'focus-initial', 'emit']);
-  assert.equal(fx[2].name, 'cherrie-command:open');
+  assert.equal(fx[2].name, 'cherrie-command-palette:open');
   const input = m.props('input').attrs;
   assert.deepEqual([input.role, input['aria-expanded'], input['aria-activedescendant'], input['aria-controls']], ['combobox', 'true', 'cp-list-o0', 'cp-list']);
   const groups = m.children('list');
@@ -1181,7 +1181,7 @@ test('CommandPalette: ↑↓ 는 감아 돌고, 하위 단계로 들어가 경�
   m.send({ type: 'row-click', row: 0 });
   const fx = m.takeEffects();
   assert.deepEqual(types(fx), ['emit', 'exit']);
-  assert.equal(fx[0].name, 'cherrie-command:run');
+  assert.equal(fx[0].name, 'cherrie-command-palette:run');
   assert.deepEqual([fx[0].detail.id, fx[0].detail.item.name], ['home', '홈']);
 });
 
@@ -1200,6 +1200,22 @@ test('CommandPalette: ⌘K 듣개는 붙일 때 달고, 팔레트가 여럿이�
   a.takeEffects();
   a.send(l.then);
   assert.equal(a.getState().status, 'closing');
+});
+
+test('CommandPalette: 한 번에 하나만 열린다(하나가 열리면 열려 있던 다른 팔레트를 닫는다), 자리 글은 단계 밖에서 처음 값', () => {
+  const shared = sharedScope();
+  const a = cpInit({}, shared), b = cpInit({ shortcut: 'off' }, shared), other = cpInit({});
+  [a, b, other].forEach(x => x.connect());
+  b.send({ type: 'open' });
+  other.send({ type: 'open' });
+  assert.equal(b.getState().status, 'open');
+  a.send({ type: 'open' });
+  assert.equal(a.getState().status, 'open');
+  assert.equal(b.getState().status, 'closing', '같은 저장소의 다른 팔레트는 닫힌다');
+  assert.equal(other.getState().status, 'open', '다른 연결 층(저장소)의 팔레트는 건드리지 않는다');
+  assert.equal(a.props('input').attrs.placeholder, '명령 검색');
+  const fresh = cpInit({ placeholder: undefined });
+  assert.equal(fresh.props('input').attrs.placeholder, undefined, '처음 값을 모르면 작성자 값을 덮지 않는다');
 });
 
 /* ── List·RowList·TreeList ── */

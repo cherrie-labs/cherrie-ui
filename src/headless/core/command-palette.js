@@ -3,8 +3,10 @@
    그 위에 검색 칸(role=combobox)과 목록(role=listbox)을 더한다. 항목은 앱이 setItems(목록) 으로 준다:
      { id, name, group?, hint?, icon?, kbd?(「G H」 또는 [키…]), keywords?, children?(하위 단계), placeholder? }
    ↑↓ 는 감아 돌고, Enter·누르기는 실행(하위 단계가 있으면 그 단계로), 빈 칸의 Backspace 는 한 단계 위로.
-   실행하면 cherrie-command:run(detail { id, item })을 내고 닫는다. 열고 닫을 때 cherrie-command:open·close.
-   ⌘K / Ctrl+K: 문서의 keydown 을 듣는다(listen 효과). 팔레트가 여럿이면 붙은 차례로 첫째(data-shortcut="off" 는 뺀다)만 연다·닫는다. */
+   실행하면 cherrie-command-palette:run(detail { id, item })을 내고 닫는다. 열고 닫을 때 cherrie-command-palette:open·close.
+   자리 글은 검색 칸의 네이티브 placeholder 다. 단계 안에서는 코어가 「… 안에서 검색」으로 바꾸고, 맨 위로 오면 처음 값으로 되돌린다.
+   ⌘K / Ctrl+K: 문서의 keydown 을 듣는다(listen 효과). 팔레트가 여럿이면 붙은 차례로 첫째(data-shortcut="off" 는 뺀다)만 연다·닫는다.
+   한 번에 하나만 열린다: 하나가 열리면 열려 있던 다른 팔레트를 닫는다(연결 층이 준 공유 저장소 MachineInit.shared 의 기록으로 서로 안다). */
 
 import { createMachine, flag, ariaBool, ref, bundle, iconSlot, idFor, privateShared, VISUALLY_HIDDEN } from "./machine.js";
 import { DIALOG_PARTS, DIALOG_CONTROLS, dialogDef } from "./dialog.js";
@@ -42,8 +44,8 @@ const PARTS = {
 
 /** @param {VNode} n @param {Record<string, string>} attrs */
 const withAttrs = (n, attrs) => ({ ...n, attrs: { ...n.attrs, ...attrs } });
-/** 알리는 사건 이름의 앞부분(옛 이름) */
-const EVENT = "cherrie-command";
+/** 알리는 사건 이름의 앞부분(부품 이름에서 나온다) */
+const EVENT = "cherrie-command-palette";
 const lc = v => String(v == null ? "" : v).toLowerCase();
 
 /** @param {CommandItem} it @param {string} q 소문자, 다듬은 검색어 */
@@ -56,16 +58,13 @@ function matches(it, q) {
 /** @type {ComponentSpec} */
 export const commandPalette = {
   name: "command-palette",
-  // 사건 이름은 옛 이름 cherrie-command:run·open·close 를 지킨다. 연결 층은 이 앞부분으로 on<사건> prop 을 찾는다
-  event: EVENT,
   parts: PARTS,
   options: {
     variant: { default: "dialog" },
     open: { attr: "open", present: true },
     listId: { part: "list", attr: "id" },
-    placeholder: { part: "input", attr: "placeholder" },
-    // 맨 위 단계의 자리 글. 작성자 prop 이 코어 값을 이기는 연결 층(React)에서는 placeholder 대신 이것을 준다
-    basePlaceholder: { part: "input", attr: "data-placeholder" },
+    // 맨 위 단계의 자리 글. 단계 안에서는 코어가 바꿔 적으므로 작성자 입력이 아니라 처음 값으로 읽는다(React 에서도 코어 묶음이 이긴다)
+    placeholder: { part: "input", attr: "placeholder", initial: true },
     emptyTitle: { attr: "data-empty-title" },
     emptyText: { attr: "data-empty-text" },
     shortcut: { attr: "data-shortcut" }
@@ -77,13 +76,13 @@ export const commandPalette = {
 /** @param {MachineInit} init */
 function createCommandPalette(init) {
   const holder = { machine: /** @type {any} */ (null) };
-  const d = dialogDef({ ...init, options: { ...init.options, variant: "dialog", alert: false } }, holder, { event: EVENT });
+  const d = dialogDef({ ...init, options: { ...init.options, variant: "dialog", alert: false } }, holder);
   const o = /** @type {Record<string, any>} */ (init.options);
   const listId = o.listId || idFor(init, "list");
   const selfId = idFor(init, "palette");
   const shared = init.shared || privateShared();
-  /** 단축키를 받을 팔레트들(붙은 차례) */
-  const palettes = shared("cherrie:command-palettes", () => /** @type {Array<{ id: string, off: () => boolean }>} */ ([]));
+  /** 붙은 팔레트들(붙은 차례). 단축키를 받을 첫째를 고르고, 하나가 열리면 나머지를 닫는 데 쓴다 */
+  const palettes = shared("cherrie:command-palettes", () => /** @type {Array<{ id: string, off: () => boolean, isOpen: () => boolean, close: () => void }>} */ ([]));
   const str = v => (typeof v === "string" ? v : null);
 
   const initial = {
@@ -92,7 +91,7 @@ function createCommandPalette(init) {
     /** @type {CommandItem[]} */ levels: [],
     query: "",
     active: -1,
-    basePlaceholder: String(o.basePlaceholder ?? o.placeholder ?? ""),
+    basePlaceholder: String(o.placeholder ?? ""),
     emptyTitle: str(o.emptyTitle),
     emptyText: str(o.emptyText),
     shortcut: str(o.shortcut)
@@ -171,7 +170,7 @@ function createCommandPalette(init) {
       case "$options": {
         const op = /** @type {any} */ (e.options);
         // 단계 안에서는 자리 글을 코어가 바꿔 두었다. 맨 위 단계에서 읽은 값만 바탕으로 삼는다
-        const base = typeof op.basePlaceholder === "string" ? op.basePlaceholder : s.levels.length ? s.basePlaceholder : String(op.placeholder || "");
+        const base = s.levels.length ? s.basePlaceholder : String(op.placeholder ?? s.basePlaceholder);
         const next = { ...s, basePlaceholder: base, emptyTitle: str(op.emptyTitle), emptyText: str(op.emptyText), shortcut: str(op.shortcut) };
         return withDialog(next, { ...e, options: { ...op, alert: false } }, fx);
       }
@@ -200,7 +199,8 @@ function createCommandPalette(init) {
           "aria-activedescendant": rows[s.active] ? rowId(s.active) : null,
           autocomplete: "off",
           spellcheck: "false",
-          placeholder: top ? (top.placeholder || `${top.name} 안에서 검색`) : s.basePlaceholder,
+          // 맨 위: 처음 값을 아직 모르면(React 의 첫 그리기) 작성자 값을 그대로 둔다
+          placeholder: top ? (top.placeholder || `${top.name} 안에서 검색`) : s.basePlaceholder || undefined,
           value: s.query
         }, {
           input: (ev, info) => send({ type: "query", value: info.value }),
@@ -289,6 +289,12 @@ function createCommandPalette(init) {
     props,
     children,
     controls: DIALOG_CONTROLS,
+    /** 열리면 열려 있던 다른 팔레트를 닫는다(옛 동작: 한 번에 하나). 전이 밖이라 버려진 전이(제어 값 요청)는 닫지 않는다 */
+    after: (prev, next, send) => {
+      if (d.after) d.after(prev, next, send);
+      if (prev.status === "open" || next.status !== "open") return;
+      palettes.filter(p => p.id !== selfId && p.isOpen()).forEach(p => p.close());
+    },
     api: send => ({
       open: () => send({ type: "open" }),
       close: () => send({ type: "close" }),
@@ -296,7 +302,7 @@ function createCommandPalette(init) {
       setItems: items => send({ type: "set-items", items })
     }),
     onConnect: (send, get) => {
-      const me = { id: selfId, off: () => get().shortcut === "off" };
+      const me = { id: selfId, off: () => get().shortcut === "off", isOpen: () => get().status === "open", close: () => send({ type: "close" }) };
       palettes.push(me);
       send({ type: "bind" });
       return () => { const i = palettes.indexOf(me); if (i >= 0) palettes.splice(i, 1); };

@@ -57,7 +57,7 @@ const CommandPaletteCrumb = React.forwardRef(function CommandPaletteCrumb({ clas
 });
 CommandPaletteCrumb.displayName = "CommandPalette.Crumb";
 
-/** 헤드리스 부위 input. 맨 위 단계의 자리 글은 data-placeholder 로 준다(단계 안에서는 코어가 「… 안에서 검색」으로 바꾼다) */
+/** 헤드리스 부위 input. 맨 위 단계의 자리 글은 네이티브 placeholder 로 준다(단계 안에서는 코어가 「… 안에서 검색」으로 바꾸고, 맨 위로 오면 되돌린다) */
 const CommandPaletteInput = React.forwardRef(function CommandPaletteInput({ className, children, ...props }, ref) {
   return h(H.Input, { "type": "text", ...props, ref, className: cx("cherrie-command-palette__input", className) }, children);
 });
@@ -93,7 +93,7 @@ const CommandPaletteClose = React.forwardRef(function CommandPaletteClose({ clas
 });
 CommandPaletteClose.displayName = "CommandPalette.Close";
 
-/** 공급자. DOM 을 그리지 않는다. 옵션(variant, open, listId, placeholder, basePlaceholder, emptyTitle, emptyText, shortcut)·제어 값(open)·on<사건> 을 prop 으로 받는다 */
+/** 공급자. DOM 을 그리지 않는다. 옵션(variant, open, listId, placeholder, emptyTitle, emptyText, shortcut)·제어 값(open)·on<사건> 을 prop 으로 받는다 */
 export function CommandPalette(props) {
   return h(H, props);
 }

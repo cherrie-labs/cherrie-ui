@@ -91,7 +91,7 @@ React 연결 층은 찾기를 쓰지 않는다. 부위는 부품 컴포넌트(`<
 | Select | 원본 `<select>`의 `<option>`(값·글자·`disabled`·`hidden`·`selected`)과 `disabled`·`required`·`aria-invalid`·`aria-describedby`, 원본의 `input`(앱이 값을 바꾸고 낸 것도 따른다) |
 | Combobox | 입력 칸의 `disabled`·`readOnly`·`aria-invalid`, 옵션 원천 `<option>` 목록과 `selected`(바뀌면 고른 값도 따른다) |
 | ContextMenu | 영역의 `data-context-menu`(메뉴 id), 대상의 `data-context-target`, 항목은 Menu 와 같고 하위 메뉴를 여는 항목의 `aria-haspopup="menu"`·`aria-controls` |
-| CommandPalette | Dialog 와 같고, 검색 칸의 `placeholder`(또는 `data-placeholder`), 루트의 `data-empty-title`·`data-empty-text`·`data-shortcut`(off 면 ⌘K 를 듣지 않는다), 목록의 `id` |
+| CommandPalette | Dialog 와 같고, 검색 칸의 `placeholder`(맨 위 단계의 자리 글. 처음 값으로 읽고, 단계 안에서는 코어가 바꿔 적는다), 루트의 `data-empty-title`·`data-empty-text`·`data-shortcut`(off 면 ⌘K 를 듣지 않는다), 목록의 `id` |
 
 연결 층이 지켜보는 속성 이름은 명세에서 모은다. 찾기의 `role`·`attr`·`idref`·`opener`, 늘 붙는 `data-cherrie-part`, `read`·`options`가 보는 속성이다. 연결 층 자신은 `data-cherrie`와 `id`만 안다.
 
@@ -265,7 +265,7 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 | 7단계 묶음 A(Select) | 찾기 `{ labels: true }`, 효과 `set-prop`, 코어가 읽는 이벤트 칸 `altKey`·`ctrlKey`·`metaKey` 추가 | 바닐라는 `find.js`, 효과 실행기는 `set-prop` 하나. React 는 중립 이벤트에 수정 키 셋을 옮긴다. Vue 는 없음(DOM 이벤트를 그대로 넘긴다) |
 | 7단계(list-b) | 효과 `measure`·`observe-resize`·`fit`·`watch-overflow`, `ReadSpec.descendant` 추가(`set-prop`은 Select 줄의 것을 같이 쓴다). Toolbar·ToggleGroup 방향 옵션 `orientation`. 부품 ToggleButton·ToggleGroup·SegmentedControl·Toolbar | 직접 그리는 연결 층의 효과 실행기는 새 효과 넷을 처리한다(바닐라·React·Vue는 공용 `dom/effects.js`) |
 | 7단계 묶음 A(ContextMenu) | 이벤트 이름 `contextmenu`·`pointermove`·`pointerup`·`pointercancel`·`pointerover`, `NeutralEvent`의 `clientX`·`clientY`·`pointerType`·`shiftKey`(Alt·Ctrl·⌘ 는 Select 줄의 것을 같이 쓴다), `EventInfo.targetItems`, 효과 `place-point`·`measure-fit`·`listen`·`unlisten` 추가. 코어 명세의 내보낸 이름은 명세 이름의 낙타 꼴(`contextMenu`)이고 생성기 틀이 그 이름으로 가져온다 | 연결 층은 새 이벤트 이름을 프레임워크 꼴로 바꾸고(React `onContextMenu` 등), 중립 이벤트에 새 칸을 옮기고, `info`에 `targetItems`를 채운다. 효과는 공용 실행기가 한다 |
-| 7단계 묶음 A(CommandPalette) | `ComponentSpec.event`(알리는 사건 이름의 앞부분, 없으면 `cherrie-<name>`). Dialog 코어가 정의 `dialogDef(init, holder, { event })`와 `DIALOG_PARTS`·`DIALOG_CONTROLS`를 내보내 다른 부품이 감싸 쓴다 | 연결 층은 `on<사건>` prop 을 `spec.event` 앞부분으로 찾는다(React·Vue 공용 dom/instance.js 한 줄). 바닐라는 없음 |
+| 7단계 묶음 A(CommandPalette) | Dialog 코어가 정의 `dialogDef(init, holder)`와 `DIALOG_PARTS`·`DIALOG_CONTROLS`를 내보내 다른 부품이 감싸 쓴다. 사건 이름은 늘 `cherrie-<name>:*`다(옛 `cherrie-command:*`는 `cherrie-command-palette:*`로 바뀐다. migrate 규칙) | 없음 |
 | 7단계(목록 묶음 A) | `ReadSpec.depth`(나무 항목의 깊이. 이름표는 list-b 줄의 `descendant`를 같이 쓴다, 수정 키는 Select 줄의 것을 같이 쓴다). `ReadSpec.initial`(처음 상태만 마크업에서). List·RowList·TreeList 명세 추가 | 연결 층의 값 읽기(`vanilla/find.js`의 `readValue`, React·Vue 는 같은 함수)에 `depth` 한 칸. `dom/instance.js`의 작성자 입력 목록이 `initial` 칸을 뺀다. 이벤트는 플랫폼 것을 그대로 넘기면 된다 |
 | 7단계 묶음 A(Toolbar React) | `ComponentSpec.nested`(이 부품의 VNode 안에 `data-cherrie="<이름>"`으로 그리는 부품의 명세). Toolbar 는 `nested: [menu]`. 더보기 단추는 코어가 상태 안의 칸으로 다루고(문서에서 찾지 않음), 숨은·꺼진 칸의 tabindex 는 마지막 초점 칸이면 0, 아니면 -1 | 요소를 그리는 연결 층(React·Vue)은 VNode 내용을 그린 부위 요소 안에서 `nested` 부품만 바닐라 규칙으로 붙인다(`dom/nested.js`, 바닐라 `start`의 `root`·`shared`). `createComponent`의 `decorateElement`(생성 부품이 디자인 묶음의 `createDecorator()`를 넘긴다). 바닐라는 없음 |
 

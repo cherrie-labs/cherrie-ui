@@ -4013,7 +4013,7 @@ window.Cherrie = Cherrie;
    마크업: <dialog class="cherrie-command-palette" id="id" data-cherrie="command-palette" aria-label="명령 팔레트">
              <div class="cherrie-command-palette__panel"> 검색 칸(__search > input.__input) · 목록(div.__list) · 빈 상태(__empty) · 바닥 줄(__foot) </div></dialog>
    <dialog> 의 showModal() 로 열린다. 바깥 비활성·포커스 가두기·연 요소로 복귀는 브라우저가 한다.
-   여는 단추 data-cherrie-open="id". 항목은 Cherrie.commandPalette.setItems(el, items) 로 준다. 실행하면 cherrie-command:run 이 오른다. */
+   여는 단추 data-cherrie-open="id". 항목은 Cherrie.commandPalette.setItems(el, items) 로 준다. 실행하면 cherrie-command-palette:run 이 오른다. */
 (() => {
   const inst = new WeakMap();   // overlay -> api
   const all = [];               // 등록된 팔레트(단축키 대상)
@@ -4178,7 +4178,7 @@ window.Cherrie = Cherrie;
 
     function run(item) {
       if (item.children && item.children.length) { enter(item); return; }
-      root.dispatchEvent(new CustomEvent("cherrie-command:run", { bubbles: true, detail: { id: item.id, item } }));
+      root.dispatchEvent(new CustomEvent("cherrie-command-palette:run", { bubbles: true, detail: { id: item.id, item } }));
       close();
     }
 
@@ -4208,7 +4208,7 @@ window.Cherrie = Cherrie;
       Cherrie.modal.open(root);
       input.setAttribute("aria-expanded", "true");
       input.focus();
-      root.dispatchEvent(new CustomEvent("cherrie-command:open", { bubbles: true }));
+      root.dispatchEvent(new CustomEvent("cherrie-command-palette:open", { bubbles: true }));
     }
     function close() {
       if (!isOpen) return;
@@ -4219,7 +4219,7 @@ window.Cherrie = Cherrie;
       isOpen = false;
       if (openOne === api) openOne = null;
       input.setAttribute("aria-expanded", "false");
-      root.dispatchEvent(new CustomEvent("cherrie-command:close", { bubbles: true }));
+      root.dispatchEvent(new CustomEvent("cherrie-command-palette:close", { bubbles: true }));
     }
 
     input.addEventListener("input", onInput);
@@ -4272,15 +4272,7 @@ window.Cherrie = Cherrie;
     e.preventDefault();
     target.toggle();
   });
-  /* 초점이 쪽 안 iframe(미리보기 문서) 안에 있으면 키가 이 문서까지 오지 않는다.
-     그 문서의 components/standalone.js 가 ⌘K 를 armatura:shortcut 메시지로 넘겨 주면 같은 일을 한다. 이 문서 안 iframe 이 보낸 것만 받는다. */
-  window.addEventListener("message", e => {
-    if (!e.data || e.data.type !== "armatura:shortcut" || e.data.key !== "k") return;
-    if (!Array.prototype.some.call(document.querySelectorAll("iframe"), f => f.contentWindow === e.source)) return;
-    const target = shortcutTarget();
-    if (target) target.toggle();
-  });
-
+  /* 쪽 안 iframe(미리보기 문서)에서 넘어오는 ⌘K(armatura:shortcut 메시지)는 문서 사이트 스크립트(examples/sample-site/system/assets/app.js)가 받는다 */
   Cherrie.register("command-palette", setup);
   Cherrie.commandPalette = {
     open(idOrEl) { const a = get(idOrEl); if (a) a.open(); },

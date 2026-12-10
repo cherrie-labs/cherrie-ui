@@ -376,8 +376,6 @@ export interface ControlSpec<S = any> {
 
 export interface ComponentSpec {
   name: string;
-  /** 계약 변경(7단계 묶음 A): 알리는 사건 이름의 앞부분. 없으면 cherrie-<name>. 옛 이름을 지키는 부품만 쓴다(CommandPalette 의 cherrie-command) */
-  event?: string;
   parts: Record<string, PartSpec>;
   options?: Record<string, ReadSpec>;
   /** 제어할 수 있는 값. 이름이 open 이면 React 는 open·defaultOpen·onOpenChange prop 을 받는다 */

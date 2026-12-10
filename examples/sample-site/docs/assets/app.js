@@ -128,7 +128,7 @@
   function setupSearch() {
     const el = document.getElementById("search");
     Cherrie.commandPalette.setItems(el, S.SEARCH);
-    el.addEventListener("cherrie-command:run", e => {
+    el.addEventListener("cherrie-command-palette:run", e => {
       const href = withParams(e.detail.item.href);
       const here = location.pathname.split("/").pop() || "index.html";
       if (href.split(/[?#]/)[0] === here && href.includes("#")) location.hash = href.slice(href.indexOf("#"));

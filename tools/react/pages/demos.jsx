@@ -750,7 +750,10 @@ const cpIcon = (name, cls) => React.cloneElement(icon(name), { className: cls ? 
 function CommandPaletteDemo() {
   const api = useRef(null);
   const [ran, setRan] = useState(null);
+  // 장면 시험이 팔레트를 하나 더 붙인다(한 번에 하나만 열림). 바닐라 쪽은 같은 마크업을 문서 끝에 넣는다
+  const [second, setSecond] = useState(false);
   useEffect(() => { if (api.current) api.current.setItems(CP_ITEMS); }, []);
+  useEffect(() => { window.pvAddPalette = () => setSecond(true); return () => { delete window.pvAddPalette; }; }, []);
   // 검색어 지우기: 입력 칸의 값을 비우고 input 사건을 낸다(미리보기 스크립트와 같은 일)
   const clear = e => {
     const inp = e.currentTarget.closest('dialog').querySelector('input');
@@ -783,7 +786,7 @@ function CommandPaletteDemo() {
               <CommandPalette.Search>
                 {cpIcon('magnifying-glass')}
                 <CommandPalette.Crumb />
-                <CommandPalette.Input data-placeholder="명령이나 페이지 검색" aria-label="명령이나 페이지 검색" />
+                <CommandPalette.Input placeholder="명령이나 페이지 검색" aria-label="명령이나 페이지 검색" />
               </CommandPalette.Search>
               <CommandPalette.List />
               <CommandPalette.Empty>
@@ -795,6 +798,21 @@ function CommandPaletteDemo() {
             </CommandPalette.Content>
           </CommandPalette.Overlay>
         </CommandPalette>
+        {second ? (
+          <CommandPalette>
+            <CommandPalette.Trigger data-cherrie-open="command-palette-2">두 번째 팔레트</CommandPalette.Trigger>
+            <CommandPalette.Overlay id="command-palette-2" data-cherrie="command-palette" data-shortcut="off" aria-label="두 번째 팔레트">
+              <CommandPalette.Content>
+                <CommandPalette.Search>
+                  <CommandPalette.Crumb />
+                  <CommandPalette.Input placeholder="두 번째 팔레트 검색" aria-label="두 번째 팔레트 검색" />
+                </CommandPalette.Search>
+                <CommandPalette.List />
+                <CommandPalette.Empty />
+              </CommandPalette.Content>
+            </CommandPalette.Overlay>
+          </CommandPalette>
+        ) : null}
       </div>
       <div className="pv-set" data-example="열린 모양" data-example-figure {...{ inert: React.version.startsWith('18') ? '' : true }} aria-hidden="true" data-example-note="열린 팔레트를 멈춘 채 그린 그림이다. 따라 쓸 마크업은 「단추와 ⌘K로 열기」 예시다">
         <div className="pv-cap">열린 모양 — 검색어를 넣기 전 첫 목록</div>
