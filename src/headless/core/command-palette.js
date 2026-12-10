@@ -195,7 +195,7 @@ function createCommandPalette(init) {
 
   /** 대화상자의 전이. 닫힘에서 열림이 되면 단계·검색어를 비우고 첫 행을 강조한다 @param {PaletteState} s @param {MachineEvent} e @param {Effect[]} fx */
   function withDialog(s, e, fx) {
-    const n = d.transition(s, e, fx);
+    const n = /** @type {PaletteState} */ (d.transition(s, e, fx));
     if (n === s) return s;
     return s.status !== "open" && n.status === "open" ? fresh({ ...n, levels: [], query: "" }) : n;
   }

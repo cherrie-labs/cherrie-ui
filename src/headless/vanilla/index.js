@@ -62,14 +62,14 @@ export function start(specs, opts = {}) {
   const store = new Map();
   const shared = opts.shared || ((key, make) => { if (!store.has(key)) store.set(key, make()); return store.get(key); });
 
-  const keyOf = el => {
+  const keyOf = (/** @type {Element} */ el) => {
     let k = itemKeys.get(el);
     if (!k) { k = `k${++keySeq}`; itemKeys.set(el, k); }
     return k;
   };
-  const single = v => (Array.isArray(v) ? v[0] || null : v || null);
+  const single = (/** @type {Element | Element[] | null | undefined} */ v) => (Array.isArray(v) ? v[0] || null : v || null);
 
-  /** 안쪽에 붙은 다른 부품이 같은 찾기로 가져가는 요소인가 */
+  /** 안쪽에 붙은 다른 부품이 같은 찾기로 가져가는 요소인가 @param {Instance} inst @returns {(el: Element, key: string) => boolean} */
   function claimer(inst) {
     return (el, key) => {
       for (let p = el.parentElement; p && p !== inst.root; p = p.parentElement) {
@@ -83,13 +83,14 @@ export function start(specs, opts = {}) {
     };
   }
 
-  /** 모든 부위를 다시 찾는다. within 부위를 먼저 찾는다 */
+  /** 모든 부위를 다시 찾는다. within 부위를 먼저 찾는다 @param {Instance} inst */
   function findAll(inst) {
     const claimed = claimer(inst);
     /** @type {Map<string, Element | Element[] | null>} */
     const done = new Map();
+    /** @param {string} name @returns {Element | Element[] | null} */
     const locate = name => {
-      if (done.has(name)) return done.get(name);
+      if (done.has(name)) return /** @type {Element | Element[] | null} */ (done.get(name));
       const ps = inst.spec.parts[name];
       done.set(name, ps.many ? [] : null); // 서로 가리키는 within 을 끊는다
       const scope = ps.within ? single(locate(ps.within)) : null;
@@ -113,7 +114,7 @@ export function start(specs, opts = {}) {
    */
   function readItem(inst, name, el) {
     const ps = inst.spec.parts[name];
-    /** @type {Record<string, unknown>} */
+    /** @type {import("../core/contract").ItemData} */
     const item = { key: keyOf(el) };
     Object.entries(ps.read || {}).forEach(([field, rs]) => { item[field] = readValue(rs, el, () => el); });
     return item;
@@ -128,7 +129,9 @@ export function start(specs, opts = {}) {
     return list.map(el => readItem(inst, name, el));
   }
 
+  /** @param {Instance} inst */
   function readOptions(inst) {
+    /** @type {Record<string, unknown>} */
     const out = {};
     Object.entries(inst.spec.options || {}).forEach(([k, rs]) => {
       out[k] = readValue(rs, inst.root, p => single(inst.els.get(p)));
@@ -139,7 +142,7 @@ export function start(specs, opts = {}) {
   /** 대상이 키보드로 온 초점인가(:focus-visible 을 모르는 브라우저는 거짓) @param {Element | null} t */
   const focusVisible = t => { try { return !!t && t.nodeType === 1 && t.matches(":focus-visible"); } catch { return false; } };
 
-  /** @returns {(e: Event, el: Element) => EventInfo} */
+  /** @param {Instance} inst @returns {(e: Event, el: Element) => EventInfo} */
   function infoFor(inst) {
     return (e, el) => {
       const target = /** @type {any} */ (e.target);
@@ -186,7 +189,7 @@ export function start(specs, opts = {}) {
     };
   }
 
-  /** 만들어 넣는 부위: 있어야 하면 만들어 자리에 넣고, 없어야 하면 뺀다 */
+  /** 만들어 넣는 부위: 있어야 하면 만들어 자리에 넣고, 없어야 하면 뺀다 @param {Instance} inst @param {string} name */
   function placeGenerated(inst, name) {
     const ps = inst.spec.parts[name];
     const g = ps.generate;
@@ -270,6 +273,7 @@ export function start(specs, opts = {}) {
     return out;
   }
 
+  /** @param {Instance} inst */
   function flush(inst) {
     if (inst.flushing) { inst.again = true; return; }
     inst.flushing = true;
@@ -277,7 +281,7 @@ export function start(specs, opts = {}) {
     const ctx = {
       info,
       owner: inst,
-      created: el => {
+      created: (/** @type {Element} */ el) => {
         const part = el.getAttribute && el.getAttribute("data-cherrie-part");
         decorate({ component: inst.spec.name, part: part || "", element: el });
       }
@@ -290,7 +294,7 @@ export function start(specs, opts = {}) {
         // 요소마다 묶음을 모아 하나로 합친 뒤 한 번 적는다
         /** @type {Map<Element, any[]>} */
         const perEl = new Map();
-        const add = (el, b) => { if (!b) return; if (!perEl.has(el)) perEl.set(el, []); perEl.get(el).push(b); };
+        const add = (/** @type {Element} */ el, /** @type {unknown} */ b) => { if (!b) return; if (!perEl.has(el)) perEl.set(el, []); /** @type {unknown[]} */ (perEl.get(el)).push(b); };
         /** @type {Array<[Element, any]>} */
         const fills = [];
         Object.entries(inst.spec.parts).forEach(([name, ps]) => {
@@ -314,7 +318,7 @@ export function start(specs, opts = {}) {
             return;
           }
           if (!v) return;
-          add(v, inst.machine.props(name));
+          add(/** @type {Element} */ (v), inst.machine.props(name));
           const kids = inst.machine.children(name);
           if (kids !== undefined) fills.push([/** @type {Element} */ (v), kids]);
         });
@@ -329,12 +333,12 @@ export function start(specs, opts = {}) {
     }
   }
 
-  /** @param {Ref} r */
+  /** @param {Instance} inst */
   function resolver(inst) {
-    return r => {
+    return (/** @type {Ref} */ r) => {
       // 항목마다 만들어 넣은 부위(generate.each)는 항목 열쇠로 부른다
       if (inst.each && inst.each.has(r.$part)) {
-        const made = inst.each.get(r.$part);
+        const made = /** @type {Map<string, Element>} */ (inst.each.get(r.$part));
         return r.key === undefined ? [...made.values()] : made.get(r.key) || null;
       }
       const v = inst.els.get(r.$part);
@@ -356,7 +360,8 @@ export function start(specs, opts = {}) {
    */
   const valueWatch = new WeakMap();
   const VALUE_PROPS = ["value", "selectedIndex"];
-  const isFormControl = el => /^(SELECT|INPUT|TEXTAREA)$/.test(el.tagName);
+  const isFormControl = (/** @type {Element} */ el) => /^(SELECT|INPUT|TEXTAREA)$/.test(el.tagName);
+  /** @param {Instance} inst */
   function watchValues(inst) {
     inst.els.forEach(v => (Array.isArray(v) ? v : v ? [v] : []).forEach(el => {
       if (!isFormControl(el)) return;
@@ -382,6 +387,7 @@ export function start(specs, opts = {}) {
       });
     }));
   }
+  /** @param {Instance} inst */
   function unwatchValues(inst) {
     inst.els.forEach(v => (Array.isArray(v) ? v : v ? [v] : []).forEach(el => {
       const insts = valueWatch.get(el);
@@ -392,17 +398,19 @@ export function start(specs, opts = {}) {
       VALUE_PROPS.forEach(prop => { if (Object.prototype.hasOwnProperty.call(el, prop)) delete /** @type {any} */ (el)[prop]; });
     }));
   }
-  const mountedInst = inst => { const there = mounted.get(inst.root); return !!there && there.get(inst.spec.name) === inst; };
+  const mountedInst = (/** @type {Instance} */ inst) => { const there = mounted.get(inst.root); return !!there && there.get(inst.spec.name) === inst; };
   /** 지난 읽기 기록을 비우고 다시 읽는다(코어가 고른 뒤로 기록이 낡아 되돌린 값이 「같음」으로 보일 수 있다) */
+  /** @param {Instance} inst */
   function reread(inst) {
     inst.lastItems.clear();
     inst.lastOptions = "";
     refresh(inst);
   }
 
+  /** @param {Element} root @param {ComponentSpec} spec @returns {Instance} */
   function mount(root, spec) {
     let there = mounted.get(root);
-    if (there && there.has(spec.name)) return there.get(spec.name);
+    if (there && there.has(spec.name)) return /** @type {Instance} */ (there.get(spec.name));
     /** @type {Instance} */
     const inst = /** @type {any} */ ({
       spec, root, els: new Map(), generated: new Map(), partByEl: new WeakMap(),
@@ -411,8 +419,10 @@ export function start(specs, opts = {}) {
     if (!there) { there = new Map(); mounted.set(root, there); }
     there.set(spec.name, inst);
     findAll(inst);
+    /** @type {Record<string, string>} */
     const ids = {};
     inst.els.forEach((v, name) => { const el = Array.isArray(v) ? null : v; if (el && el.id) ids[name] = el.id; });
+    /** @type {Record<string, import("../core/contract").ItemData[]>} */
     const items = {};
     Object.entries(spec.parts).forEach(([name, ps]) => {
       if (!ps.many) return;
@@ -441,6 +451,7 @@ export function start(specs, opts = {}) {
     return inst;
   }
 
+  /** @param {Instance} inst */
   function unmount(inst) {
     unwatchValues(inst);
     inst.disconnect();
@@ -456,6 +467,7 @@ export function start(specs, opts = {}) {
   }
 
   /** 문서가 바뀐 뒤: 모음 부위·옵션을 다시 읽고, 달라졌으면 코어에 알린다 */
+  /** @param {Instance} inst */
   function refresh(inst) {
     findAll(inst);
     watchValues(inst);
@@ -476,8 +488,9 @@ export function start(specs, opts = {}) {
     flush(inst);
   }
 
+  /** @param {Document | Element} node */
   function scan(node) {
-    const list = node.nodeType === 1 && /** @type {Element} */ (node).hasAttribute("data-cherrie") ? [node] : [];
+    const list = /** @type {Element[]} */ (node.nodeType === 1 && /** @type {Element} */ (node).hasAttribute("data-cherrie") ? [node] : []);
     if (node.querySelectorAll) list.push(...node.querySelectorAll("[data-cherrie]"));
     list.forEach(el => {
       (el.getAttribute("data-cherrie") || "").split(/\s+/).forEach(n => {
@@ -498,8 +511,8 @@ export function start(specs, opts = {}) {
   });
 
   /** 연결 층이 만든 요소 안의 바뀜(목록 상자 옵션 다시 그리기)은 다시 찾을 거리가 아니다 */
-  const insideGenerated = n => {
-    for (let p = n && n.nodeType === 1 ? n : n && n.parentElement; p; p = p.parentElement) {
+  const insideGenerated = (/** @type {Node | null} */ n) => {
+    for (let p = /** @type {Element | null} */ (n && n.nodeType === 1 ? n : n && n.parentElement); p; p = p.parentElement) {
       if (generatedEls.has(p)) return true;
     }
     return false;
@@ -511,7 +524,7 @@ export function start(specs, opts = {}) {
     if (!relevant.length) return;
     // 문서에서 빠진 뿌리를 뗀다
     mounted.forEach(there => there.forEach(inst => { if (!inst.root.isConnected) unmount(inst); }));
-    relevant.forEach(r => r.addedNodes.forEach(n => { if (n.nodeType === 1 && n.isConnected) scan(n); }));
+    relevant.forEach(r => r.addedNodes.forEach(n => { if (n.nodeType === 1 && n.isConnected) scan(/** @type {Element} */ (n)); }));
     mounted.forEach(there => there.forEach(inst => refresh(inst)));
   });
 
@@ -541,7 +554,7 @@ export function start(specs, opts = {}) {
   if (doc.readyState === "loading" && !opts.root) doc.addEventListener("DOMContentLoaded", begin);
   else begin();
 
-  const instanceOf = idOrEl => {
+  const instanceOf = (/** @type {string | Element} */ idOrEl) => {
     const el = typeof idOrEl === "string" ? doc.getElementById(idOrEl) : idOrEl;
     const there = el && mounted.get(el);
     return there ? there.values().next().value : null;
@@ -549,6 +562,7 @@ export function start(specs, opts = {}) {
 
   return {
     /** 붙은 부품의 명령형 API(open, close, setOptions…). 없으면 null */
+    /** @param {string | Element} idOrEl */
     get(idOrEl) {
       const inst = instanceOf(idOrEl);
       return inst ? inst.machine.api : null;
@@ -557,12 +571,14 @@ export function start(specs, opts = {}) {
      * 그 뿌리(또는 그 안의 원본 요소)의 부품이 문서를 다시 읽는다. 속성이 아니라 속성값(option.selected = true)을 바꾸고
      * 사건을 내지 않았을 때 부른다(옛 Cherrie.select.sync)
      */
+    /** @param {string | Element} idOrEl */
     sync(idOrEl) {
       const el = typeof idOrEl === "string" ? doc.getElementById(idOrEl) : idOrEl;
       if (!el) return;
       mounted.forEach(there => there.forEach(inst => { if (inst.root === el || inst.root.contains(el)) reread(inst); }));
     },
     /** 시험용: 붙은 기계 */
+    /** @param {string | Element} idOrEl */
     machine(idOrEl) {
       const inst = instanceOf(idOrEl);
       return inst ? inst.machine : null;
