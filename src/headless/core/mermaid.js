@@ -39,35 +39,47 @@ export const mermaid = {
   create: init => createMermaid(init)
 };
 
+/** @typedef {"diagram" | "source"} MermaidView */
+/** @typedef {{ key: string, view: MermaidView }} MermaidTab */
+/** @typedef {{ view: MermaidView, zoom: number, copied: boolean, status: string, tabs: MermaidTab[] }} MermaidState */
+
 /** @param {import("./contract").MachineInit} init */
 function createMermaid(init) {
   const o = /** @type {any} */ (init.options);
+  /** @param {unknown} v @returns {MermaidView} */
   const viewOf = v => (v === "source" ? "source" : "diagram");
+  /** @param {unknown} v */
   const zoomOf = v => { const n = Number(v); return Number.isFinite(n) && n > 0 ? n : 1; };
+  /** @param {import("./contract").ItemData[] | undefined} list @returns {MermaidTab[]} */
   const tabs = list => (list || []).map(i => ({ key: i.key, view: viewOf(i.view) }));
+  /** @type {MermaidState} */
   const initial = { view: viewOf(o.view), zoom: zoomOf(o.zoom), copied: false, status: "", tabs: tabs(init.items.tab) };
   const root = { $part: "root" };
 
+  /** @param {MermaidState} s @param {MermaidView} view @param {import("./contract").Effect[]} fx @param {boolean} focus @returns {MermaidState} */
   function show(s, view, fx, focus) {
     if (focus) {
-      const t = s.tabs.find(x => x.view === view);
+      const t = s.tabs.find(/** @param {MermaidTab} x */ x => x.view === view);
       if (t) fx.push({ type: "focus", target: { $part: "tab", key: t.key } });
     }
     if (view === s.view) return s;
     fx.push({ type: "emit", target: root, name: "cherrie-mermaid:view", detail: { view } });
     return { ...s, view };
   }
+  /** @param {MermaidState} s @param {number} d @param {import("./contract").Effect[]} fx @returns {MermaidState} */
   function zoomBy(s, d, fx) {
     const zoom = Math.min(MAX, Math.max(MIN, Math.round((s.zoom + d) * 100) / 100));
     fx.push({ type: "emit", target: root, name: "cherrie-mermaid:zoom", detail: { zoom } });
     return { ...s, zoom };
   }
+  /** @param {import("./contract").Effect[]} fx */
   const restore = fx => fx.push({ type: "timer", id: "copied", ms: RESTORE_MS, then: { type: "restore" } });
 
+  /** @param {MermaidState} s @param {any} e @param {import("./contract").Effect[]} fx @returns {MermaidState} */
   function transition(s, e, fx) {
     switch (e.type) {
       case "tab": {
-        const t = s.tabs.find(x => x.key === e.key);
+        const t = s.tabs.find(/** @param {MermaidTab} x */ x => x.key === e.key);
         return t ? show(s, t.view, fx, false) : s;
       }
       case "tab-key":
@@ -104,6 +116,7 @@ function createMermaid(init) {
     }
   }
 
+  /** @param {MermaidState} s @param {string} part @param {string | undefined} key @param {(e: import("./contract").MachineEvent) => void} send */
   function props(s, part, key, send) {
     switch (part) {
       case "root":
@@ -111,13 +124,13 @@ function createMermaid(init) {
       case "tablist":
         return bundle({}, {
           keydown: ev => {
-            if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(ev.key)) return;
+            if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(/** @type {string} */ (ev.key))) return;
             ev.preventDefault();
             send({ type: "tab-key", key: ev.key });
           }
         });
       case "tab": {
-        const t = s.tabs.find(x => x.key === key);
+        const t = s.tabs.find(/** @param {MermaidTab} x */ x => x.key === key);
         const on = !!t && t.view === s.view;
         return bundle({ "aria-selected": on ? "true" : "false", tabIndex: on ? 0 : -1 }, { click: () => send({ type: "tab", key }) });
       }
@@ -142,6 +155,7 @@ function createMermaid(init) {
     }
   }
 
+  /** @param {MermaidState} s @param {string} part */
   function children(s, part) {
     if (part === "zoom-label") return [`${Math.round(s.zoom * 100)}%`];
     if (part === "copy") return [iconSlot(s.copied ? "check" : "copy")];

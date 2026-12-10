@@ -30,12 +30,17 @@ export const chatPanel = {
   create: init => createChatPanel(init)
 };
 
+/** @typedef {{ open: boolean, closing: boolean, suggests: Array<{ key: string, text: string }> }} ChatPanelState */
+
 /** @param {import("./contract").MachineInit} init */
 function createChatPanel(init) {
-  const items = list => (list || []).map(i => ({ key: i.key, text: String(i.value || i.label || "") }));
+  /** @param {import("./contract").ItemData[] | undefined} list */
+  const items = list => (list || []).map(/** @param {import("./contract").ItemData} i */ i => ({ key: i.key, text: String(i.value || i.label || "") }));
+  /** @type {ChatPanelState} */
   const initial = { open: init.options.hidden === false, closing: false, suggests: items(init.items.suggest) };
   const root = { $part: "root" };
 
+  /** @param {ChatPanelState} s @param {any} e @param {import("./contract").Effect[]} fx @returns {ChatPanelState} */
   function transition(s, e, fx) {
     switch (e.type) {
       case "open":
@@ -56,7 +61,7 @@ function createChatPanel(init) {
       case "toggle":
         return transition(s, { type: s.open ? "close" : "open" }, fx);
       case "suggest": {
-        const it = s.suggests.find(x => x.key === e.key);
+        const it = s.suggests.find(/** @param {{ key: string, text: string }} x */ x => x.key === e.key);
         if (!it) return s;
         fx.push({ type: "fill", target: { $part: "input" }, value: it.text });
         fx.push({ type: "request-submit", target: { $part: "composer" } });
@@ -69,6 +74,7 @@ function createChatPanel(init) {
     }
   }
 
+  /** @param {ChatPanelState} s @param {string} part @param {string | undefined} key @param {(e: import("./contract").MachineEvent) => void} send */
   function props(s, part, key, send) {
     switch (part) {
       case "root":

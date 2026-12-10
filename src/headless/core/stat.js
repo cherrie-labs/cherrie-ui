@@ -10,6 +10,7 @@ import { createFormat } from "./format.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").VNode} VNode */
+/** @typedef {{ options: Record<string, unknown>, text: string, pop: boolean, rev: number }} StatState */
 
 /** @type {ComponentSpec} */
 export const stat = {
@@ -27,7 +28,7 @@ export const stat = {
   create: init => createStat(init)
 };
 
-/** 마크업에 쓴 「3,012,345」를 수로. 수가 아니면(「—」 등) null */
+/** 마크업에 쓴 「3,012,345」를 수로. 수가 아니면(「—」 등) null @param {unknown} text */
 function parse(text) {
   const n = Number(String(text).replace(/,/g, ""));
   return text !== "" && Number.isFinite(n) ? n : null;
@@ -53,8 +54,10 @@ function createStat(init) {
   const first = String(o.text || "").trim();
   // 줄인 꼴(compact)은 마크업의 정확한 값을 줄여 쓴다. exact 는 쓴 글자 그대로
   const n = o.format === "compact" ? parse(first) : null;
+  /** @type {StatState} */
   const initial = { options: o, text: n === null ? first : statText(n, o), pop: false, rev: 0 };
 
+  /** @param {StatState} s @param {any} e @returns {StatState} */
   function transition(s, e) {
     switch (e.type) {
       case "set":
@@ -69,7 +72,7 @@ function createStat(init) {
     }
   }
 
-  /** @returns {VNode[]} */
+  /** @param {StatState} s @returns {VNode[]} */
   function digits(s) {
     /** @type {VNode[]} */
     const out = [{ tag: "span", key: "sr", attrs: { "data-cherrie-part": "sr" }, style: { ...VISUALLY_HIDDEN }, children: [s.text] }];
@@ -90,6 +93,6 @@ function createStat(init) {
     transition,
     props: () => bundle(),
     children: (s, part) => (part === "root" ? digits(s) : undefined),
-    api: send => ({ set: value => send({ type: "set", value }) })
+    api: send => ({ set: /** @param {unknown} value */ value => send({ type: "set", value }) })
   });
 }

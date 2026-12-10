@@ -38,16 +38,21 @@ export const codeBlock = {
   create: init => createCodeBlock(init)
 };
 
+/** @typedef {{ collapsible: boolean, open: boolean, copied: boolean, label: string, status: string, over: import("./overflow.js").OverflowFlags }} CodeBlockState */
+
 /** @param {import("./contract").MachineInit} init */
 function createCodeBlock(init) {
+  /** @type {CodeBlockState} */
   const initial = { collapsible: !!init.options.collapsible, open: false, copied: false, label: "복사", status: "", over: NO_OVERFLOW };
 
+  /** @param {CodeBlockState} s @param {import("./contract").Effect[]} fx */
   function restore(s, fx) {
     fx.push({ type: "cancel-timer", id: "restore" });
     fx.push({ type: "timer", id: "restore", ms: RESTORE_MS, then: { type: "restore" } });
     return s;
   }
 
+  /** @param {CodeBlockState} s @param {any} e @param {import("./contract").Effect[]} fx @returns {CodeBlockState} */
   function transition(s, e, fx) {
     switch (e.type) {
       case "connect":
@@ -78,6 +83,7 @@ function createCodeBlock(init) {
     }
   }
 
+  /** @param {CodeBlockState} s @param {string} part @param {string | undefined} _key @param {(e: import("./contract").MachineEvent) => void} send */
   function props(s, part, _key, send) {
     switch (part) {
       case "root":
@@ -93,6 +99,7 @@ function createCodeBlock(init) {
     }
   }
 
+  /** @param {CodeBlockState} s @param {string} part */
   function children(s, part) {
     if (part === "copy-label") return [s.label];
     if (part === "status") return s.status ? [s.status] : [];

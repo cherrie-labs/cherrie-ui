@@ -27,10 +27,15 @@ export const chat = {
   create: init => createChat(init)
 };
 
+/** @typedef {{ key: string, cite: string | null, label: string }} ChatItem */
+/** @typedef {{ pinned: boolean, jump: boolean, cites: ChatItem[], copies: ChatItem[], copied: Record<string, boolean> }} ChatState */
+
+/** @param {import("./contract").ItemData[] | undefined} list @returns {ChatItem[]} */
 const ofItems = list => (list || []).map(i => ({ key: i.key, cite: i.cite == null ? null : String(i.cite), label: i.label == null ? "" : String(i.label) }));
 
 /** @param {import("./contract").MachineInit} init */
 function createChat(init) {
+  /** @type {ChatState} */
   const initial = {
     pinned: true,
     jump: false,
@@ -39,6 +44,7 @@ function createChat(init) {
     copied: /** @type {Record<string, boolean>} */ ({})
   };
 
+  /** @param {ChatState} s @param {any} e @param {import("./contract").Effect[]} fx @returns {ChatState} */
   function transition(s, e, fx) {
     switch (e.type) {
       case "connect":
@@ -66,7 +72,7 @@ function createChat(init) {
         fx.push({ type: "emit", target: { $part: "root" }, name: "cherrie-chat:retry", detail: { message: { $part: "retry", key: e.key, closest: "message" } } });
         return s;
       case "cite": {
-        const it = s.cites.find(x => x.key === e.key);
+        const it = s.cites.find(/** @param {ChatItem} x */ x => x.key === e.key);
         fx.push({ type: "emit", target: { $part: "root" }, name: "cherrie-chat:cite", detail: { cite: it ? it.cite : null, message: { $part: "cite", key: e.key, closest: "message" } } });
         return s;
       }
@@ -94,6 +100,7 @@ function createChat(init) {
     }
   }
 
+  /** @param {ChatState} s @param {string} part @param {string | undefined} key @param {(e: import("./contract").MachineEvent) => void} send */
   function props(s, part, key, send) {
     switch (part) {
       case "jump":
@@ -103,7 +110,7 @@ function createChat(init) {
       case "cite":
         return bundle({}, { click: () => send({ type: "cite", key }) });
       case "copy": {
-        const it = s.copies.find(x => x.key === key);
+        const it = s.copies.find(/** @param {ChatItem} x */ x => x.key === key);
         // 작성자 이름을 그대로 다시 적는다
         return bundle({ "aria-label": (it && it.label) || null, "data-copied": flag(!!s.copied[/** @type {string} */ (key)]) }, { click: () => send({ type: "copy", key }) });
       }
@@ -114,6 +121,7 @@ function createChat(init) {
     }
   }
 
+  /** @param {ChatState} s @param {string} part @param {unknown} _send @param {string} [key] */
   function children(s, part, _send, key) {
     if (part === "jump") return [iconSlot("arrow-down"), "새 메시지"];
     if (part === "live") return Object.keys(s.copied).length ? ["복사했습니다."] : [];

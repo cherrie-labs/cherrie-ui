@@ -23,7 +23,9 @@ export type LiveProp = "value";
 /** 표준 DOM 이벤트 이름. 코어는 이 이름으로만 듣개를 낸다. 연결 층이 프레임워크 꼴(onClick 등)로 바꾼다. */
 export type EventName =
   | "click" | "keydown" | "pointerdown" | "mousedown" | "mousemove"
-  | "focusin" | "focusout" | "input" | "toggle" | "cancel" | "close";
+  | "focusin" | "focusout" | "input" | "toggle" | "cancel" | "close"
+  /** 계약 변경(0.2 7단계 Composer): 폼 제출. React 는 onSubmit */
+  | "submit";
 
 /**
  * 코어가 이벤트에서 읽는 것. 연결 층은 플랫폼 이벤트를 그대로 넘기고, 코어는 아래 이름만 읽는다.

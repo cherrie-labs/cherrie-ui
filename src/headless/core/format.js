@@ -7,26 +7,32 @@ import { josa, particle } from "./text.js";
 
 export const DASH = "—";
 
-/** Date·밀리초·ISO 글자를 Date 로. 읽지 못하면 null */
+/** Date·밀리초·ISO 글자를 Date 로. 읽지 못하면 null @param {unknown} v @returns {Date | null} */
 export function toDate(v) {
   if (v === null || v === undefined || v === "") return null;
   const d = v instanceof Date ? v : new Date(/** @type {any} */ (v));
   return isNaN(d.getTime()) ? null : d;
 }
 
+/** @param {unknown} n @returns {number | null} */
 function num(n) {
   if (n === null || n === undefined || n === "") return null;
   const x = Number(n);
   return isFinite(x) ? x : null;
 }
 
+/** @param {FormatOptions} [o] */
 function dec(o) {
   const d = o && o.decimals;
-  return d > 0 ? Math.min(20, Math.floor(d)) : 0;
+  return /** @type {number} */ (d) > 0 ? Math.min(20, Math.floor(/** @type {number} */ (d))) : 0;
 }
 
+/** @type {Array<[number, string]>} */
 const LATIN_UNITS = [[1e12, "T"], [1e9, "B"], [1e6, "M"], [1e3, "K"]];
+/** @type {Array<[number, string]>} */
 const KOREAN_UNITS = [[1e16, "경"], [1e12, "조"], [1e8, "억"], [1e4, "만"]];
+
+/** @typedef {{ decimals?: number, locale?: string, style?: string, trim?: boolean }} FormatOptions */
 
 /**
  * 서식 묶음 하나. 옛 Cherrie.format 과 같은 함수를 낸다(setLocale 대신 새 묶음을 만든다)
@@ -39,25 +45,28 @@ export function createFormat(opts = {}) {
   /** @type {Record<string, any>} */
   const cache = {};
 
+  /** @param {string} key @param {Intl.DateTimeFormatOptions} o */
   function dtf(key, o) {
     if (!cache[`d${key}`]) cache[`d${key}`] = new Intl.DateTimeFormat(locale, timeZone ? { ...o, timeZone } : o);
     return cache[`d${key}`];
   }
+  /** @param {string} key @param {Intl.NumberFormatOptions} o */
   function nf(key, o) {
     if (!cache[`n${key}`]) cache[`n${key}`] = new Intl.NumberFormat(locale, o);
     return cache[`n${key}`];
   }
 
-  /** 시간대를 반영한 연·월·일·시·분(두 자리 글자) */
+  /** 시간대를 반영한 연·월·일·시·분(두 자리 글자) @param {Date} d */
   function parts(d) {
     const f = dtf("parts", { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
     /** @type {Record<string, string>} */
     const out = {};
-    f.formatToParts(d).forEach(p => { out[p.type] = p.value; });
+    f.formatToParts(d).forEach(/** @param {Intl.DateTimeFormatPart} p */ p => { out[p.type] = p.value; });
     if (out.hour === "24") out.hour = "00";
     return out;
   }
 
+  /** @param {unknown} v @param {string} [style] */
   function date(v, style) {
     const d = toDate(v);
     if (!d) return DASH;
@@ -73,7 +82,7 @@ export function createFormat(opts = {}) {
     }
   }
 
-  /** 하루가 넘은 시각은 날짜로: 「12월 3일」, 해가 다르면 「2025년 12월 3일」 */
+  /** 하루가 넘은 시각은 날짜로: 「12월 3일」, 해가 다르면 「2025년 12월 3일」 @param {unknown} v @param {unknown} [now] */
   function day(v, now) {
     const d = toDate(v);
     if (!d) return DASH;
@@ -84,7 +93,7 @@ export function createFormat(opts = {}) {
     return dtf(same ? "md" : "ymd", same ? { month: "short", day: "numeric" } : { year: "numeric", month: "short", day: "numeric" }).format(d);
   }
 
-  /** 「방금」·「3분 전」·「2시간 후」, 하루가 넘으면 날짜. now 가 없으면 지금 */
+  /** 「방금」·「3분 전」·「2시간 후」, 하루가 넘으면 날짜. now 가 없으면 지금 @param {unknown} v @param {unknown} [now] */
   function relative(v, now) {
     const d = toDate(v);
     if (!d) return DASH;
@@ -100,6 +109,7 @@ export function createFormat(opts = {}) {
     return day(d, base);
   }
 
+  /** @param {unknown} n @param {FormatOptions} [o] */
   function number(n, o) {
     const x = num(n);
     if (x === null) return DASH;
@@ -107,7 +117,7 @@ export function createFormat(opts = {}) {
     return nf(`n${d}`, { minimumFractionDigits: d, maximumFractionDigits: d }).format(x);
   }
 
-  /** n 은 비율이다(0.256 → 25.6%) */
+  /** n 은 비율이다(0.256 → 25.6%) @param {unknown} n @param {FormatOptions} [o] */
   function percent(n, o) {
     const x = num(n);
     if (x === null) return DASH;
@@ -115,6 +125,7 @@ export function createFormat(opts = {}) {
     return nf(`p${d}`, { style: "percent", minimumFractionDigits: d, maximumFractionDigits: d }).format(x);
   }
 
+  /** @param {unknown} n @param {string} [code] */
   function currency(n, code) {
     const x = num(n);
     if (x === null) return DASH;
@@ -126,6 +137,7 @@ export function createFormat(opts = {}) {
   /**
    * 큰 수 줄이기. 영어 1,234 → 1.2K, 한국어 12,345 → 1.2만.
    * o.locale(기본 이 묶음의 로캘), o.style "auto"|"latin"|"korean", o.decimals(기본 1), o.trim(끝의 .0 떼기)
+   * @param {unknown} n @param {FormatOptions} [o]
    */
   function compact(n, o = {}) {
     const x = num(n);
@@ -158,7 +170,7 @@ export function createFormat(opts = {}) {
   return { locale, date, relative, day, number, percent, currency, bytes, duration, compact, particle, josa };
 }
 
-/** 크기: 1536 → 1.5KB */
+/** 크기: 1536 → 1.5KB @param {unknown} n */
 export function bytes(n) {
   let x = num(n);
   if (x === null || x < 0) return DASH;
@@ -171,7 +183,7 @@ export function bytes(n) {
   return s.replace(/\.0$/, "") + units[i];
 }
 
-/** 시간 길이: 3723000 → 「1시간 2분」 */
+/** 시간 길이: 3723000 → 「1시간 2분」 @param {unknown} ms */
 export function duration(ms) {
   const x = num(ms);
   if (x === null || x < 0) return DASH;
@@ -186,8 +198,9 @@ export function duration(ms) {
   return out.length ? out.join(" ") : "0초";
 }
 
-/** 시계 꼴: 65 → 「01:05」, 시가 있거나 withHours 면 「00:01:05」 */
+/** 시계 꼴: 65 → 「01:05」, 시가 있거나 withHours 면 「00:01:05」 @param {number} sec @param {boolean} [withHours] */
 export function clock(sec, withHours) {
+  /** @param {number} n */
   const pad = n => (n < 10 ? `0${n}` : String(n));
   const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
   return withHours || h > 0 ? `${pad(h)}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;

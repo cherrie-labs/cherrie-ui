@@ -8,6 +8,7 @@ import { createMachine, flag, bundle } from "./machine.js";
 import { createFormat, toDate } from "./format.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
+/** @typedef {{ options: Record<string, any>, text: string, swap: boolean, rev: number, connected: boolean }} TimestampState */
 
 const INTERVAL = 60000;
 
@@ -29,7 +30,7 @@ export const timestamp = {
 
 /** @param {import("./contract").MachineInit} init */
 function createTimestamp(init) {
-  /** 기준 시각: 마크업이 정한 시각(흐르지 않는다), 없으면 지금 */
+  /** 기준 시각: 마크업이 정한 시각(흐르지 않는다), 없으면 지금 @param {Record<string, any>} o */
   const nowOf = o => toDate(o.now) || new Date();
   // 옛 Cherrie.format 처럼 로캘은 ko-KR 하나다(문서 lang 을 따르지 않는다)
   const f = createFormat();
@@ -41,10 +42,13 @@ function createTimestamp(init) {
   }
 
   const o0 = init.options;
+  /** @type {TimestampState} */
   const initial = { options: o0, text: "", swap: false, rev: 0, connected: false };
+  /** @param {TimestampState} s */
   const relative = s => (s.options.format || "relative") === "relative";
 
   /** 글자를 다시 센다. 바뀌었으면 data-swap 을 달고 움직임이 끝나면 뗀다 */
+  /** @param {TimestampState} s @param {import("./contract").Effect[]} fx @param {boolean} animate @returns {TimestampState} */
   function recount(s, fx, animate) {
     const text = textOf(s.options);
     if (text === s.text) return s;
@@ -53,11 +57,13 @@ function createTimestamp(init) {
     return { ...s, text, swap: true, rev: s.rev + 1 };
   }
 
+  /** @param {TimestampState} s @param {import("./contract").Effect[]} fx */
   function arm(s, fx) {
     if (relative(s)) fx.push({ type: "timer", id: "tick", ms: INTERVAL, then: { type: "tick" } });
     else fx.push({ type: "cancel-timer", id: "tick" });
   }
 
+  /** @param {TimestampState} s @param {any} e @param {import("./contract").Effect[]} fx @returns {TimestampState} */
   function transition(s, e, fx) {
     switch (e.type) {
       case "start": {

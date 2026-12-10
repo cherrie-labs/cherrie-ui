@@ -36,8 +36,12 @@ export const metadataList = {
   create: init => createMetadataList(init)
 };
 
+/** @typedef {{ key: string, value: string | null, label: string | null }} MetaItem */
+/** @typedef {{ items: MetaItem[], copied: Record<string, boolean>, status: string, seq: number }} MetaState */
+
 /** @param {import("./contract").MachineInit} init */
 function createMetadataList(init) {
+  /** @type {MetaState} */
   const initial = {
     items: (init.items.copy || []).map(i => ({ key: i.key, value: i.value == null ? null : String(i.value), label: i.label ? String(i.label) : null })),
     copied: /** @type {Record<string, boolean>} */ ({}),
@@ -45,10 +49,11 @@ function createMetadataList(init) {
     seq: 0
   };
 
+  /** @param {MetaState} s @param {any} e @param {import("./contract").Effect[]} fx @returns {MetaState} */
   function transition(s, e, fx) {
     switch (e.type) {
       case "copy": {
-        const it = s.items.find(x => x.key === e.key);
+        const it = s.items.find(/** @param {MetaItem} x */ x => x.key === e.key);
         if (!it) return s;
         if (it.value === null) return restore({ ...s, status: MSG.none, seq: s.seq + 1 }, it.key, fx);
         fx.push({ type: "clipboard", text: it.value, then: { type: "copied", key: it.key }, otherwise: { type: "copy-failed", key: it.key } });
@@ -63,12 +68,13 @@ function createMetadataList(init) {
         return restore(s, /** @type {string} */ (e.key), fx);
       case "$items":
         if (e.part !== "copy") return s;
-        return { ...s, items: /** @type {any[]} */ (e.items).map(i => ({ key: i.key, value: i.value == null ? null : String(i.value), label: i.label ? String(i.label) : null })) };
+        return { ...s, items: /** @type {any[]} */ (e.items).map(/** @param {any} i */ i => ({ key: i.key, value: i.value == null ? null : String(i.value), label: i.label ? String(i.label) : null })) };
       default:
         return s;
     }
   }
 
+  /** @param {MetaState} s @param {string} key @param {import("./contract").Effect[]} fx @returns {MetaState} */
   function restore(s, key, fx) {
     fx.push({ type: "cancel-timer", id: `restore-${key}` });
     if (!s.copied[key]) return s;
@@ -77,10 +83,11 @@ function createMetadataList(init) {
     return { ...s, copied };
   }
 
+  /** @param {MetaState} s @param {string} part @param {string | undefined} key @param {(e: import("./contract").MachineEvent) => void} send */
   function props(s, part, key, send) {
     if (part === "live") return bundle({ role: "status" }, {}, { ...VISUALLY_HIDDEN });
     if (part !== "copy") return bundle();
-    const it = s.items.find(x => x.key === key);
+    const it = s.items.find(/** @param {MetaItem} x */ x => x.key === key);
     if (!it) return bundle();
     const on = !!s.copied[it.key];
     return bundle({
@@ -90,6 +97,7 @@ function createMetadataList(init) {
     }, { click: () => send({ type: "copy", key: it.key }) });
   }
 
+  /** @param {MetaState} s @param {string} part @param {unknown} _send @param {string} [key] */
   function children(s, part, _send, key) {
     if (part === "live") return s.status ? [s.status] : [];
     // 단추 안 아이콘: 복사한 동안 check, 그 밖에는 copy. 안의 그림은 디자인 묶음이 채운다
@@ -104,6 +112,7 @@ function createMetadataList(init) {
     children,
     api: send => ({
       /** 그 단추의 값을 복사한다(옛 Cherrie.metadataList.copy). 단추는 항목 열쇠로 준다 */
+      /** @param {unknown} key */
       copy: key => send({ type: "copy", key })
     })
   });

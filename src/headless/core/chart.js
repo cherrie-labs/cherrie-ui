@@ -27,21 +27,29 @@ export const chart = {
   create: init => createChart(init)
 };
 
+/** @typedef {{ key: string, series: string }} ChartLegend */
+/** @typedef {{ count: number, drawn: string, hidden: Record<string, boolean>, active: number, legend: ChartLegend[] }} ChartState */
+
 /** @param {import("./contract").MachineInit} init */
 function createChart(init) {
   const o = /** @type {any} */ (init.options);
-  const items = list => (list || []).map(i => ({ key: i.key, series: String(i.series ?? "") }));
+  /** @param {import("./contract").ItemData[] | undefined} list */
+  const items = list => (list || []).map(/** @param {import("./contract").ItemData} i */ i => ({ key: i.key, series: String(i.series ?? "") }));
+  /** @type {ChartState} */
   const initial = { count: Number(o.count) || 0, drawn: String(o.drawn ?? ""), hidden: /** @type {Record<string, boolean>} */ ({}), active: -1, legend: items(init.items["legend-item"]) };
   const root = { $part: "root" };
 
+  /** @param {ChartState} s */
   const visible = s => s.legend.filter(it => !s.hidden[it.series]);
   /** 훑던 점을 바꾸고 알린다 */
+  /** @param {ChartState} s @param {number} index @param {boolean} key @param {import("./contract").Effect[]} fx @returns {ChartState} */
   function move(s, index, key, fx) {
     if (index === s.active && !key) return s;
     fx.push({ type: "emit", target: root, name: "cherrie-chart:active", detail: { index, key } });
     return { ...s, active: index };
   }
 
+  /** @param {ChartState} s @param {any} e @param {import("./contract").Effect[]} fx @returns {ChartState} */
   function transition(s, e, fx) {
     switch (e.type) {
       case "toggle": {
@@ -50,12 +58,12 @@ function createChart(init) {
         const h = {};
         if (e.isolate) {
           const only = vis.length === 1 && vis[0].series === e.series;
-          s.legend.forEach(it => { h[it.series] = only ? false : it.series !== e.series; });
+          s.legend.forEach(/** @param {ChartLegend} it */ it => { h[it.series] = only ? false : it.series !== e.series; });
         } else {
           if (!s.hidden[e.series] && vis.length === 1) return s; // 마지막 하나는 끄지 않는다
           Object.assign(h, s.hidden, { [e.series]: !s.hidden[e.series] });
         }
-        const off = s.legend.filter(it => h[it.series]).map(it => it.series);
+        const off = s.legend.filter(/** @param {ChartLegend} it */ it => h[it.series]).map(/** @param {ChartLegend} it */ it => it.series);
         fx.push({ type: "emit", target: root, name: "cherrie-chart:series", detail: { hidden: off } });
         // 다시 그리면 점 위치가 바뀌므로 훑던 점은 푼다(그리기는 series 를 받으면 강조를 지운다)
         return { ...s, hidden: h, active: -1 };
@@ -64,8 +72,8 @@ function createChart(init) {
         const n = s.count, cur = s.active;
         if (!n) return s;
         if (e.key === "Escape") return cur >= 0 ? move(s, -1, true, fx) : s;
-        const next = { ArrowLeft: cur < 0 ? n - 1 : Math.max(0, cur - 1), ArrowUp: cur < 0 ? n - 1 : Math.max(0, cur - 1),
-          ArrowRight: cur < 0 ? 0 : Math.min(n - 1, cur + 1), ArrowDown: cur < 0 ? 0 : Math.min(n - 1, cur + 1), Home: 0, End: n - 1 }[e.key];
+        const next = /** @type {Record<string, number>} */ ({ ArrowLeft: cur < 0 ? n - 1 : Math.max(0, cur - 1), ArrowUp: cur < 0 ? n - 1 : Math.max(0, cur - 1),
+          ArrowRight: cur < 0 ? 0 : Math.min(n - 1, cur + 1), ArrowDown: cur < 0 ? 0 : Math.min(n - 1, cur + 1), Home: 0, End: n - 1 })[e.key];
         return next === undefined ? s : move(s, next, true, fx);
       }
       case "point":
@@ -85,12 +93,13 @@ function createChart(init) {
     }
   }
 
+  /** @param {ChartState} s @param {string} part @param {string | undefined} key @param {(e: import("./contract").MachineEvent) => void} send */
   function props(s, part, key, send) {
     switch (part) {
       case "plot":
         return bundle({}, {
           keydown: ev => {
-            if (!s.count || !["ArrowLeft", "ArrowUp", "ArrowRight", "ArrowDown", "Home", "End", "Escape"].includes(ev.key)) return;
+            if (!s.count || !["ArrowLeft", "ArrowUp", "ArrowRight", "ArrowDown", "Home", "End", "Escape"].includes(/** @type {string} */ (ev.key))) return;
             if (ev.key === "Escape" && s.active < 0) return;
             ev.preventDefault();
             send({ type: "nav", key: ev.key });
@@ -99,7 +108,7 @@ function createChart(init) {
           focusout: () => send({ type: "clear" })
         });
       case "legend-item": {
-        const it = s.legend.find(x => x.key === key);
+        const it = s.legend.find(/** @param {ChartLegend} x */ x => x.key === key);
         if (!it) return bundle();
         const on = !s.hidden[it.series];
         const last = on && visible(s).length === 1;
@@ -118,6 +127,7 @@ function createChart(init) {
     props,
     api: send => ({
       /** 가리킨 점(그리기가 셈한 번호) */
+      /** @param {unknown} i */
       point: i => send({ type: "point", index: Number(i) }),
       clear: () => send({ type: "clear" })
     })

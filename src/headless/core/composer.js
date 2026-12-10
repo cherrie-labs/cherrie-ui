@@ -28,17 +28,23 @@ export const composer = {
   create: init => createComposer(init)
 };
 
+/** @typedef {{ value: string, disabled: boolean, streaming: boolean, held: boolean }} ComposerState */
+
 /** @param {import("./contract").MachineInit} init */
 function createComposer(init) {
   const o = /** @type {any} */ (init.options);
   const streaming0 = o.streaming === true;
   // held: 흘러나오기가 시작된 뒤 아직 글을 치지 않았다. 그동안 보내기 단추를 끈다
+  /** @type {ComposerState} */
   const initial = { value: String(o.value ?? ""), disabled: o.disabled === true || o.disabled === "true", streaming: streaming0, held: streaming0 };
   /** 흘러나오는 중 여부를 바꾼다. 시작하면 단추를 끄고, 끝나면 푼다 */
+  /** @param {ComposerState} s @param {boolean} on @returns {ComposerState} */
   const stream = (s, on) => (on === s.streaming ? s : { ...s, streaming: on, held: on });
 
+  /** @param {ComposerState} s */
   const blocked = s => s.disabled || s.streaming;
 
+  /** @param {ComposerState} s @param {any} e @param {import("./contract").Effect[]} fx @returns {ComposerState} */
   function transition(s, e, fx) {
     switch (e.type) {
       case "connect":
@@ -78,6 +84,7 @@ function createComposer(init) {
     }
   }
 
+  /** @param {ComposerState} s @param {string} part @param {string | undefined} _key @param {(e: import("./contract").MachineEvent) => void} send */
   function props(s, part, _key, send) {
     switch (part) {
       case "root":
@@ -111,7 +118,9 @@ function createComposer(init) {
     props,
     onConnect: send => { send({ type: "connect" }); return () => {}; },
     api: send => ({
+      /** @param {unknown} on */
       setStreaming: on => send({ type: "set-streaming", on: !!on }),
+      /** @param {unknown} text */
       setValue: text => send({ type: "set-value", value: text })
     })
   });

@@ -58,6 +58,7 @@ const shown = s => (s.mode === "countdown" ? Math.ceil(/** @type {number} */ (re
 /** @param {import("./contract").MachineInit} init */
 function createTimer(init) {
   const o = init.options;
+  /** @param {string} name @param {"format" | "action" | "when"} field @returns {TimerItem[]} */
   const items = (name, field) => (init.items[name] || []).map(i => ({ key: i.key, [field]: /** @type {any} */ (i)[field] || "" }));
   /** @type {TimerState} */
   const initial = {
@@ -73,11 +74,13 @@ function createTimer(init) {
   };
   const useHours = initial.total >= 3600000;
 
+  /** @param {TimerState} s @param {string} name @param {import("./contract").Effect[]} fx */
   const emit = (s, name, fx) => fx.push({
     type: "emit", target: ref("root"), name: `cherrie-${init.name}:${name}`,
     detail: { state: s.state, elapsed: elapsed(s), remaining: remaining(s) }
   });
 
+  /** @param {TimerState} s @param {import("./contract").Effect[]} fx @param {number} at @returns {TimerState} */
   function start(s, fx, at) {
     if (s.state === "running") return s;
     let cur = s;
@@ -88,6 +91,7 @@ function createTimer(init) {
     emit(next, "start", fx);
     return next;
   }
+  /** @param {TimerState} s @param {import("./contract").Effect[]} fx @param {number} at @returns {TimerState} */
   function pause(s, fx, at) {
     if (s.state !== "running") return s;
     const base = elapsed({ ...s, now: at });
@@ -96,12 +100,14 @@ function createTimer(init) {
     emit(next, "pause", fx);
     return next;
   }
+  /** @param {TimerState} s @param {import("./contract").Effect[]} fx @returns {TimerState} */
   function reset(s, fx) {
     fx.push({ type: "cancel-timer", id: "tick" });
     const next = { ...s, base: 0, state: /** @type {const} */ ("idle"), live: "" };
     emit(next, "reset", fx);
     return next;
   }
+  /** @param {TimerState} s @param {import("./contract").Effect[]} fx @returns {TimerState} */
   function end(s, fx) {
     fx.push({ type: "cancel-timer", id: "tick" });
     const next = { ...s, base: s.total, state: /** @type {const} */ ("ended"), live: s.endLabel };
@@ -109,7 +115,7 @@ function createTimer(init) {
     return next;
   }
 
-  /** @param {TimerState} s */
+  /** @param {TimerState} s @param {any} e @param {import("./contract").Effect[]} fx @returns {TimerState} */
   function transition(s, e, fx) {
     const at = typeof e.at === "number" ? e.at : clockSource.now();
     switch (e.type) {
@@ -153,7 +159,7 @@ function createTimer(init) {
     return null;
   }
 
-  /** @param {TimerState} s */
+  /** @param {TimerState} s @param {string} part @param {string | undefined} key @param {(e: import("./contract").MachineEvent) => void} send */
   function props(s, part, key, send) {
     switch (part) {
       case "root":
@@ -181,7 +187,7 @@ function createTimer(init) {
     }
   }
 
-  /** @param {TimerState} s */
+  /** @param {TimerState} s @param {string} part @param {unknown} _send @param {string} [key] */
   function children(s, part, _send, key) {
     if (part === "live") return s.live ? [s.live] : [];
     if (part === "display" && key !== undefined) {
