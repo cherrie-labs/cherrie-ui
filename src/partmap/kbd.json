@@ -1,0 +1,31 @@
+{
+  "component": "Kbd",
+  "static": true,
+  "parts": {
+    "root": {
+      "main": true,
+      "tag": "kbd",
+      "class": "cherrie-kbd",
+      "variants": {
+        "size": {
+          "sm": "cherrie-kbd--sm",
+          "lg": "cherrie-kbd--lg"
+        }
+      }
+    },
+    "combo": {
+      "name": "Combo",
+      "tag": "span",
+      "class": "cherrie-kbd-combo"
+    },
+    "sep": {
+      "name": "Separator",
+      "tag": "span",
+      "class": "cherrie-kbd-combo__sep",
+      "props": {
+        "aria-hidden": "true"
+      },
+      "in": "combo"
+    }
+  }
+}

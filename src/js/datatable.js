@@ -1,7 +1,7 @@
 /* DataTable — 정렬·검색·선택·쪽 나눔·열 보이기를 얹은 데이터 표.
    <div class="cherrie-datatable" data-cherrie="datatable" [data-mode="server"] [data-size="20"] [data-total="1284"]
         [data-narrow-layout="stack|scroll"] [data-narrow-select]>
-   좁은 폭(600px 미만): 기본(stack)은 행을 2~3줄 목록 모양으로 쌓는다. 열 머리 th[data-narrow] 로 칸 자리를 고른다
+   좁은 폭(640px 미만): 기본(stack)은 행을 2~3줄 목록 모양으로 쌓는다. 열 머리 th[data-narrow] 로 칸 자리를 고른다
    (title · end · meta · hide). scroll 은 이전처럼 표를 가로로 민다. */
 (() => {
   const CHEV_L = '<i class="cherrie-icon" data-icon="caret-left"></i>';
@@ -10,7 +10,7 @@
   const INBOX = '<i class="cherrie-icon" data-icon="tray"></i>';
   const INTERACTIVE = "a,button,input,select,textarea,label,summary,[role=menuitem],[role=menuitemcheckbox],[role=menuitemradio],.cherrie-menu-anchor";
   /* 행 높이 탭(data-rows): single(한 줄) · default(기본) · comfortable(넉넉). 기본은 변형 없이 사이트 밀도를 따른다.
-     single 은 compact 세로 값(cherrie-table--compact)에 보조 줄 숨김(cherrie-table--single, 화면에서만 숨기고 600px 미만 쌓기에서는 보인다)을 더한다.
+     single 은 compact 세로 값(cherrie-table--compact)에 보조 줄 숨김(cherrie-table--single, 화면에서만 숨기고 640px 미만 쌓기에서는 보인다)을 더한다.
      숨긴 보조 줄 글은 그 칸의 title 로도 옮긴다 */
   const ROW_HEIGHT = { single: ["cherrie-table--compact", "cherrie-table--single"], comfortable: ["cherrie-table--comfortable"] };
   /* 2026-12-07 전의 탭 속성 data-density 와 값 compact 도 읽는다. 지우는 날은 CHANGELOG.md 「복사해 간 제품이 고칠 것」에 적는다.

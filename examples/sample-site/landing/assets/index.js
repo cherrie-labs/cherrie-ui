@@ -26,7 +26,7 @@ App.ready(() => {
   }
   /* 근무 직원 둘: 첫째는 공용 사진이 있으면 사진, 둘째는 늘 머리글자 아바타 */
   const staff = (() => { const f = window.SampleFaker.faker; f.seed(404); return [0, 1].map(() => f.person.lastName() + f.person.firstName()); })();
-  /* 넓은 화면은 다섯 팀, 600px 미만은 세 팀만 보인다(app.css). 「외 N팀」도 두 폭의 수를 따로 적는다 */
+  /* 넓은 화면은 다섯 팀, 640px 미만은 세 팀만 보인다(app.css). 「외 N팀」도 두 폭의 수를 따로 적는다 */
   const shown = W.waiting.slice(0, 5);
   const rest = W.waiting.length - shown.length;
   const restNarrow = W.waiting.length - Math.min(3, W.waiting.length);

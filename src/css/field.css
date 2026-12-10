@@ -34,8 +34,8 @@ textarea.cherrie-input { height: auto; min-height: 96px; padding: var(--cherrie-
 .cherrie-input:disabled, .cherrie-select:disabled { background: var(--cherrie-control-disabled); color: var(--cherrie-text-disabled); border-color: var(--cherrie-border); cursor: not-allowed; }
 .cherrie-input[readonly] { background: var(--cherrie-control-disabled); border-color: var(--cherrie-border); }
 .cherrie-input--sm, .cherrie-select--sm { height: var(--cherrie-control-sm); font-size: var(--cherrie-type-body-sm-size); }
-/* 손가락 화면·좁은 폭(600px 미만): 작은 입력 칸·선택 상자도 높이 44px 다. 옆의 44px 단추와 한 높이로 선다 */
-@media (pointer: coarse), (max-width: 599.98px) {
+/* 손가락 화면·좁은 폭(640px 미만): 작은 입력 칸·선택 상자도 높이 44px 다. 옆의 44px 단추와 한 높이로 선다 */
+@media (pointer: coarse), (max-width: 639.98px) {
   .cherrie-input--sm, .cherrie-select--sm { --cherrie-control-sm: 44px; }
 }
 .cherrie-input--lg, .cherrie-select--lg { height: var(--cherrie-control-lg); }

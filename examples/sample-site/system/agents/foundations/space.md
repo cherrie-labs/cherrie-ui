@@ -16,7 +16,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add <부품
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 부품 짝 문서마다 「불러올 파일」에 그 부품만 담은 `<link>`·`<script>` 두 줄이 있다. 부품을 여럿 쓰면 부품마다 줄을 따로 넣지 않고 한 묶음으로 합친다. 각 부품 짝 문서의 묶음 주소에서 쉼표로 가른 `gh/…` 항목을 모아 같은 항목은 한 번만 두고, CSS 는 `tokens.min.css`를 맨 앞에 두고 나머지 `css/…`를 파일 이름 차례로, JS 는 `js/00-core.min.js`, `icons/…`(이름 차례), `js/01-icons.min.js`, 나머지 `js/…`(파일 이름 차례) 순으로 잇는다. 한 주소가 8,000자를 넘으면 차례를 지킨 채 두 주소로 나눠 `<link>`·`<script>`를 한 줄씩 더 둔다. CSS 와 JS 를 한 주소에 섞지 않는다(jsDelivr 가 400 을 돌려준다). 문서 사이트 [시작하기](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/getting-started.md)의 「쓰는 부품만 불러오기」 칸이 같은 규칙으로 주소를 만든다. 부품마다 쓰는 파일 목록은 <https://yjun1806.github.io/armatura/dist/parts.json>의 `components`다. 전체 압축판은 CSS 42.1KB · JS 118.8KB(brotli)이다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 부품 짝 문서마다 「불러올 파일」에 그 부품만 담은 `<link>`·`<script>` 두 줄이 있다. 부품을 여럿 쓰면 부품마다 줄을 따로 넣지 않고 한 묶음으로 합친다. 각 부품 짝 문서의 묶음 주소에서 쉼표로 가른 `gh/…` 항목을 모아 같은 항목은 한 번만 두고, CSS 는 `tokens.min.css`를 맨 앞에 두고 나머지 `css/…`를 파일 이름 차례로, JS 는 `js/00-core.min.js`, `icons/…`(이름 차례), `js/01-icons.min.js`, 나머지 `js/…`(파일 이름 차례) 순으로 잇는다. 한 주소가 8,000자를 넘으면 차례를 지킨 채 두 주소로 나눠 `<link>`·`<script>`를 한 줄씩 더 둔다. CSS 와 JS 를 한 주소에 섞지 않는다(jsDelivr 가 400 을 돌려준다). 문서 사이트 [시작하기](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/getting-started.md)의 「쓰는 부품만 불러오기」 칸이 같은 규칙으로 주소를 만든다. 부품마다 쓰는 파일 목록은 <https://yjun1806.github.io/armatura/dist/parts.json>의 `components`다. 전체 압축판은 CSS 42.0KB · JS 118.8KB(brotli)이다.
 
 묶음에 드는 아이콘은 부품 미리보기에 나온 것뿐이다. 제품 마크업이 다른 아이콘(`data-icon="<이름>"`)을 쓰면 설치 명령에는 `--icons <이름,…>`을 붙이고, 묶음 주소에는 JS 묶음 주소의 `js/01-icons.min.js` 항목 바로 앞에 `gh/…/dist/parts/icons/<이름>.min.js` 항목을 같은 판으로 더한다(아이콘끼리는 이름 차례). 더하지 않으면 그 아이콘은 빈 `<i>`로 남고 콘솔에 경고(`Armatura: 없는 아이콘 <이름>`)만 찍힌다. 저장소에서는 `python3 scripts/parts.py <부품,…> --icons <이름,…> --tag v<판>`이 아이콘까지 넣은 주소를 만들고, 문서 사이트 시작하기 「쓰는 부품만 불러오기」의 「더 쓸 아이콘」 칸도 같다.
 
@@ -156,7 +156,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add <부품
 - 본문 폭(`content-max` 1200)과 읽는 폭(`measure` 680)은 밀도와 무관하다.
 - 사이트 하나에 밀도 하나다. 다른 밀도는 네 경우에만 둔다. `spacious` 쪽 안의 폼·표·가격 견줌표는 `regular` 섬, 제품 화면을 보여 주는 판은 그 제품의 밀도, `regular` 쪽의 긴 데이터 표 하나는 `cherrie-table--compact`, 사용자가 행 높이를 고르는 표는 고른 변형이다. 섬은 테두리나 바탕이 있는 상자에 단다.
 - `compact` 사이트에서는 `cherrie-btn--sm`·`cherrie-table--compact`를 적지 않는다. 행 안의 단추에도 크기 변형을 적지 않는다. 행이 조작 요소 크기를 정한다.
-- 768px 미만에서는 쪽 좌우 16, 카드 안쪽 16으로 모인다. 손가락 화면과 600px 미만에서는 글자 조작 요소와 행이 44px 이상이 된다. 44px 규칙은 밀도보다 먼저다.
+- 768px 미만에서는 쪽 좌우 16, 카드 안쪽 16으로 모인다. 손가락 화면과 640px 미만에서는 글자 조작 요소와 행이 44px 이상이 된다. 44px 규칙은 밀도보다 먼저다.
 - 제품 CSS가 역할 토큰 값을 다시 선언하지 않는다. 맞는 단계가 없으면 이 저장소의 `tokens.json`을 고친다. 샘플 사이트에서 다시 선언하면 `scripts/check_spacing.py`가 실패한다.
 
 ## 토큰
@@ -188,7 +188,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add <부품
 | `gap-aside` | compact `{space-32}` · regular `{space-48}` · spacious `{space-64}` | 읽는 본문과 옆 칸(목차·요약 칸) 사이. |
 | `page-pad-top` | compact `{space-24}` · regular `{space-32}` · spacious `{space-48}` | 쪽 위 여백. 상단 막대 아래에서 쪽 머리까지. |
 | `page-pad-bottom` | compact `{space-32}` · regular `{space-48}` · spacious `{space-64}` | 쪽 아래 여백. 마지막 덩어리 아래에서 쪽 끝까지. |
-| `page-gutter` | compact `{space-24}` · regular `{space-32}` · spacious `{space-32}` | 쪽 좌우 여백. 시작선과 쪽 끝선을 정한다. 600px 미만에서 표·목록·요약 묶음이 화면 끝까지 붙을 때 이 값만큼 음수 여백을 쓰고, 행 글자가 쪽 제목과 같은 선에 선다. |
+| `page-gutter` | compact `{space-24}` · regular `{space-32}` · spacious `{space-32}` | 쪽 좌우 여백. 시작선과 쪽 끝선을 정한다. 640px 미만에서 표·목록·요약 묶음이 화면 끝까지 붙을 때 이 값만큼 음수 여백을 쓰고, 행 글자가 쪽 제목과 같은 선에 선다. |
 | `band-pad` | compact `{space-48}` · regular `{space-64}` · spacious `{space-96}` | 화면 폭 띠(랜딩의 구역)의 안쪽 위아래 여백. |
 | `pad-box-block` | compact `{space-16}` · regular `{space-20}` · spacious `{space-24}` | 카드·요약 타일·판·알림 상자의 안쪽 위아래 여백. |
 | `pad-box-inline` | compact `{space-20}` · regular `{space-20}` · spacious `{space-24}` | 카드·요약 타일·판·알림 상자의 안쪽 좌우 여백. 표 첫 칸 왼쪽·끝 칸 오른쪽과 목록 행 좌우도 이 값이라 카드 안 글자와 표 안 글자가 같은 선에서 시작한다. |

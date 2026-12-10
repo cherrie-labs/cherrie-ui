@@ -16,7 +16,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Tag
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 5개(토큰 포함)와 스크립트 2개 · 아이콘 1개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 6.6KB · JS 약 3.5KB다(전체 압축판은 CSS 42.1KB · JS 118.8KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 5개(토큰 포함)와 스크립트 2개 · 아이콘 1개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 6.6KB · JS 약 3.5KB다(전체 압축판은 CSS 42.0KB · JS 118.8KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tag.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
@@ -202,7 +202,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Tag
 - 분류 이름. 짧은 명사로 쓴다.
 - 필터 칩의 선택 상태는 `aria-pressed="true|false"`로 건다. 클래스로 걸지 않는다.
 - 지우기 단추의 `aria-label`에 어떤 태그를 지우는지 적는다. 지운 뒤 포커스는 이웃 태그나 묶음으로 옮긴다.
-- 지우기 단추는 보이는 크기 16px이다. 손가락 화면과 600px 미만에서는 누를 영역만 칩 안에서 가로 22 × 세로 20px로 넓힌다(`::after`). 칩 상자 밖으로는 넓히지 않는다 — 칩 글자·이웃 칩·옆 입력 칸을 누를 때 칩이 지워지면 안 된다. 더 큰 누를 영역이 필요하면 칩 자체를 키운다.
+- 지우기 단추는 보이는 크기 16px이다. 손가락 화면과 640px 미만에서는 누를 영역만 칩 안에서 가로 22 × 세로 20px로 넓힌다(`::after`). 칩 상자 밖으로는 넓히지 않는다 — 칩 글자·이웃 칩·옆 입력 칸을 누를 때 칩이 지워지면 안 된다. 더 큰 누를 영역이 필요하면 칩 자체를 키운다.
 - 필터 묶음에는 이름을 가리키는 `aria-labelledby`를 단다.
 
 ## 해야 할 것
@@ -235,7 +235,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Tag
 
 ### 좁은 폭·손가락 화면
 
-- 필터 칩(`cherrie-tag--filter`)은 `control-sm` 높이라 손가락 화면(`pointer: coarse`)에서 36px 이다. 거르기 줄(`FilterBar`) 안과, 좁은 폭에서 칩을 옮겨 담는 「필터」 시트 안에서는 손가락 화면과 600px 미만 화면에서 44px다. 줄 끝 +N 단추(`OverflowList`)는 칩 줄에서 칩과 같은 높이·모서리·글자다. 누르는 동안 97%(`scale-medium`)로 줄어들고, 움직임 줄이기 설정에서는 줄지 않는다.
+- 필터 칩(`cherrie-tag--filter`)은 `control-sm` 높이라 손가락 화면(`pointer: coarse`)에서 36px 이다. 거르기 줄(`FilterBar`) 안과, 좁은 폭에서 칩을 옮겨 담는 「필터」 시트 안에서는 손가락 화면과 640px 미만 화면에서 44px다. 줄 끝 +N 단추(`OverflowList`)는 칩 줄에서 칩과 같은 높이·모서리·글자다. 누르는 동안 97%(`scale-medium`)로 줄어들고, 움직임 줄이기 설정에서는 줄지 않는다.
 - hover 바탕은 마우스가 있는 화면에만 생긴다. 고른 칩(`aria-pressed="true"`)은 고대비 모드에서 `SelectedItem` 윤곽으로 보인다.
 - 칩 안 개수(`cherrie-tag__n`)는 본문 글꼴에 고정 폭 숫자(`tabular-nums`)다.
 - 지우기 단추(`cherrie-tag__remove`)는 16px 이라 손가락으로 누르기 어렵다. 손가락 화면에서 지우는 일이 잦으면 태그를 누르면 지우기 확인이 뜨게 한다.

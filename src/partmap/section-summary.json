@@ -1,0 +1,47 @@
+{
+  "component": "SectionSummary",
+  "static": true,
+  "parts": {
+    "root": {
+      "main": true,
+      "tag": "nav",
+      "class": "cherrie-section-summary",
+      "note": "작성자가 aria-label 을 단다"
+    },
+    "list": {
+      "name": "List",
+      "tag": "ul",
+      "class": "cherrie-section-summary__list",
+      "in": "root"
+    },
+    "item": {
+      "name": "Item",
+      "tag": "a",
+      "class": "cherrie-section-summary__item",
+      "variants": {
+        "tone": {
+          "danger": "cherrie-section-summary__item--danger",
+          "warning": "cherrie-section-summary__item--warning",
+          "info": "cherrie-section-summary__item--info",
+          "success": "cherrie-section-summary__item--success"
+        },
+        "empty": {
+          "true": "cherrie-section-summary__item--empty"
+        }
+      },
+      "in": "list"
+    },
+    "count": {
+      "name": "Count",
+      "tag": "span",
+      "class": "cherrie-section-summary__count",
+      "in": "item"
+    },
+    "label": {
+      "name": "Label",
+      "tag": "span",
+      "class": "cherrie-section-summary__label",
+      "in": "item"
+    }
+  }
+}

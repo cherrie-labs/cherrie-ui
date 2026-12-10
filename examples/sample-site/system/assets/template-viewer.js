@@ -191,11 +191,11 @@
   const base = () => location.pathname + location.search;
   function syncHash() { if (st.name) history.replaceState(history.state, "", base() + hashOf()); }
 
-  /* 무대 폭은 열어야 잴 수 있다. 화면 폭에서 막·대화상자 여백(600px 이상에서 좌우 24 + 24)을 뺀 값으로 미리 고른다.
-     600px 미만에서는 무대가 화면 끝까지 닿는다(app.css) */
+  /* 무대 폭은 열어야 잴 수 있다. 화면 폭에서 막·대화상자 여백(640px 이상에서 좌우 24 + 24)을 뺀 값으로 미리 고른다.
+     640px 미만에서는 무대가 화면 끝까지 닿는다(app.css) */
   function defaultWidth() {
     const vw = document.documentElement.clientWidth;
-    const stageW = vw >= 600 ? vw - 96 : vw;
+    const stageW = vw >= 640 ? vw - 96 : vw;
     return stageW < NARROW_STAGE ? "390" : stageW < TABLET_STAGE ? "tablet" : "wide";
   }
 

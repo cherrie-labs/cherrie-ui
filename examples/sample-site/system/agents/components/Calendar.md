@@ -16,7 +16,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Calenda
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 24개(토큰 포함)와 스크립트 16개 · 아이콘 9개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 29.3KB · JS 약 49.4KB다(전체 압축판은 CSS 42.1KB · JS 118.8KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 24개(토큰 포함)와 스크립트 16개 · 아이콘 9개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 29.3KB · JS 약 49.4KB다(전체 압축판은 CSS 42.0KB · JS 118.8KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/alert.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/avatar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/badge.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/calendar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/chart.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/chat.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/code-block.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/diagram.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/dialog.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/drawer.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/field.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/mermaid.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/prose.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/segmented.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/skeleton.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/table.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tabs.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/text.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tooltip.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
@@ -156,8 +156,8 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Calenda
 - 일정 보기처럼 놓인 칸을 다 채우려면 `cherrie-calendar--fill`을 단다. 이때만 날짜 칸이 칸 폭을 따라 가로로 늘어난다.
 - 날짜 글자는 세 상태로 갈린다: 이번 달 고를 수 있음 `text`, 다른 달이지만 고를 수 있음 `text-3`, 고를 수 없음 `text-disabled` + 옅은 가로줄. 다른 달 표시(`td[data-outside]`)는 처음 그릴 때뿐 아니라 값·옵션이 바뀌어 다시 칠할 때도 표의 달(`table[data-pane-month]`)과 견줘 다시 붙인다.
 - 옛 고정 크기(7 × 40px = 280px)는 `cherrie-calendar--fixed`와 팝오버(`DateInput`·`DateRangeInput`) 안의 달력이 지킨다. 칸이 넓어도 작게 두고 싶으면 `cherrie-calendar--fixed`를 단다.
-- 손가락 화면(`pointer: coarse`)과 600px 미만 폭에서는 날 칸 높이가 밀도와 상관없이 44px 이다(누를 자리 44px). 팝오버 달력도 7 × 44 = 308px 이라 390px 화면에 들어간다.
-- 600px 미만 폭에서 두 달 달력(`data-months="2"`)은 두 달을 세로로 쌓는다(2026-12-07). 첫 달 제목 → 첫 달 → 둘째 달 제목 → 둘째 달 순이고, 이전·다음 단추는 첫 제목 줄 양끝에 남는다. 나란히 두면 390px에서 날 칸이 20px 안팎으로 줄어 두 자리 날이 꺾였다. 팝오버 안 두 달 달력도 같다.
+- 손가락 화면(`pointer: coarse`)과 640px 미만 폭에서는 날 칸 높이가 밀도와 상관없이 44px 이다(누를 자리 44px). 팝오버 달력도 7 × 44 = 308px 이라 390px 화면에 들어간다.
+- 640px 미만 폭에서 두 달 달력(`data-months="2"`)은 두 달을 세로로 쌓는다(2026-12-07). 첫 달 제목 → 첫 달 → 둘째 달 제목 → 둘째 달 순이고, 이전·다음 단추는 첫 제목 줄 양끝에 남는다. 나란히 두면 390px에서 날 칸이 20px 안팎으로 줄어 두 자리 날이 꺾였다. 팝오버 안 두 달 달력도 같다.
 
 ## 예시 묶음
 
@@ -201,7 +201,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Calenda
 
 ### 두 달 나란히
 
-(기간 고르기의 팝오버가 쓰는 모양). 화면 폭 600px 미만에서는 위아래로 쌓인다
+(기간 고르기의 팝오버가 쓰는 모양). 화면 폭 640px 미만에서는 위아래로 쌓인다
 
 ```html
 <div data-cherrie="calendar" data-mode="range" data-months="2" data-start="2026-10-27" data-end="2026-11-05"></div>

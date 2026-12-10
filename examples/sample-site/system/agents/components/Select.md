@@ -16,7 +16,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Select
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 12개(토큰 포함)와 스크립트 4개 · 아이콘 5개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 13.1KB · JS 약 9.8KB다(전체 압축판은 CSS 42.1KB · JS 118.8KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 12개(토큰 포함)와 스크립트 4개 · 아이콘 5개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 13.1KB · JS 약 9.8KB다(전체 압축판은 CSS 42.0KB · JS 118.8KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/bottom-sheet.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/context-menu.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/dialog.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/drawer.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/field.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/menu.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/mobile-nav.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/select.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
@@ -290,8 +290,8 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Select
 
 ### 좁은 폭·손가락 화면
 
-- 600px 미만 손가락 화면에서는 목록을 바닥 시트(BottomSheet)로 연다. 절반 높이로 열리고 끌어 올리면 전체가 된다. 항목은 48px(`control-lg`)이고 본문 글자 크기다. 고르면 시트가 닫히고 포커스가 트리거로 돌아온다. 이미 바닥 시트 안에 있는 칸(FilterBar 「필터」 시트 등)은 시트를 겹쳐 쌓지 않고 팝업으로 연다.
-- 손가락 화면(`pointer: coarse`)에서 기본 칸은 44px(밀도 역할 `control-h`)이다. `--sm` 칸은 손가락 화면과 600px 미만 화면에서 44px다(넓은 화면 32px). 거르기 줄·DataTable 도구 줄 안의 칸도 같다. 칸 글자는 16px 이상이라 iOS 가 포커스 때 화면을 확대하지 않는다(00-base.css).
+- 640px 미만 손가락 화면에서는 목록을 바닥 시트(BottomSheet)로 연다. 절반 높이로 열리고 끌어 올리면 전체가 된다. 항목은 48px(`control-lg`)이고 본문 글자 크기다. 고르면 시트가 닫히고 포커스가 트리거로 돌아온다. 이미 바닥 시트 안에 있는 칸(FilterBar 「필터」 시트 등)은 시트를 겹쳐 쌓지 않고 팝업으로 연다.
+- 손가락 화면(`pointer: coarse`)에서 기본 칸은 44px(밀도 역할 `control-h`)이다. `--sm` 칸은 손가락 화면과 640px 미만 화면에서 44px다(넓은 화면 32px). 거르기 줄·DataTable 도구 줄 안의 칸도 같다. 칸 글자는 16px 이상이라 iOS 가 포커스 때 화면을 확대하지 않는다(00-base.css).
 - 테두리는 `control-border`다. 보조 단추·칩·토글·+N과 같은 옅은 회색이라 바탕과 3:1 이 되지 않는다. 칸 경계는 칸 바탕(`surface`)과 이름표가 함께 알린다(`docs/foundations/color.md` 「색 — 두 층」). 마우스를 올리면 `border-hover`(3:1 이상)로 진해지고, 목록이 열린 동안에도 같은 선이다.
 - 고대비 모드(`forced-colors: active`)에서는 포커스 윤곽을 시스템 강조색(`Highlight`)으로, 고른 항목을 `SelectedItem` 윤곽으로 그린다.
 
@@ -335,7 +335,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Select
 | 트리거 `button.cherrie-select.cherrie-select__trigger` | `role="combobox"`, `aria-haspopup="listbox"`, `aria-expanded`, `aria-controls`. 이름은 원본의 `label`(없으면 원본의 `aria-label`)을 잇는다. `disabled`·`aria-invalid`·`aria-describedby`·`required`(→`aria-required`)를 원본에서 따라 쓴다 |
 | 목록 `div.cherrie-menu.cherrie-select__list[role="listbox"]` | 최상위 층(popover)에 뜨고 트리거 아래에 붙는다. 아래에 자리가 없으면 위로 뒤집힌다. 폭은 트리거보다 좁지 않다 |
 | 항목 `div.cherrie-menu__item.cherrie-select__option[role="option"]` | Menu 항목과 같은 높이·글자·모서리. 고른 항목은 `aria-selected="true"`와 왼쪽 체크 표시, 꺼진 항목은 `aria-disabled="true"` |
-| 휴대폰 시트 `dialog.cherrie-bottom-sheet.cherrie-select__sheet` | 600px 미만 손가락 화면(`pointer: coarse`)에서만 만든다. 제목은 칸 이름표, 본문은 같은 항목 목록(`cherrie-select__sheet-list`, 항목 48px). 시트 높이는 항목 수에 맞추고(`data-fit`), 화면 절반보다 길면 절반에서 멈춘다. 바닥 시트·시트 모양 대화상자(`cherrie-overlay--sheet`)·서랍·휴대폰 메뉴 안의 칸은 시트를 겹쳐 쌓지 않고 팝업으로 연다. 시트 `id`에는 번호가 붙어, 같은 `id`의 칸을 다시 그려도 겹치지 않는다. 원본 `select`가 문서에서 빠지면 시트와 감시도 함께 정리된다 |
+| 휴대폰 시트 `dialog.cherrie-bottom-sheet.cherrie-select__sheet` | 640px 미만 손가락 화면(`pointer: coarse`)에서만 만든다. 제목은 칸 이름표, 본문은 같은 항목 목록(`cherrie-select__sheet-list`, 항목 48px). 시트 높이는 항목 수에 맞추고(`data-fit`), 화면 절반보다 길면 절반에서 멈춘다. 바닥 시트·시트 모양 대화상자(`cherrie-overlay--sheet`)·서랍·휴대폰 메뉴 안의 칸은 시트를 겹쳐 쌓지 않고 팝업으로 연다. 시트 `id`에는 번호가 붙어, 같은 `id`의 칸을 다시 그려도 겹치지 않는다. 원본 `select`가 문서에서 빠지면 시트와 감시도 함께 정리된다 |
 
 원본 `select`는 값·폼 제출·`required` 검사·`disabled`·`change` 이벤트의 원천으로 남는다. 트리거 아래에 투명하게 겹쳐 있고, 탭 순서와 낭독에서는 빠진다(`tabindex="-1"`, `aria-hidden="true"`). 이름표를 누르거나 폼 검사가 원본에 포커스를 주면 스크립트가 트리거로 넘긴다. 스크립트가 없으면 원본이 그대로 OS 목록을 연다.
 

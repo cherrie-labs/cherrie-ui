@@ -16,7 +16,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Dialog
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 21개(토큰 포함)와 스크립트 15개 · 아이콘 8개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 25.8KB · JS 약 43.6KB다(전체 압축판은 CSS 42.1KB · JS 118.8KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 21개(토큰 포함)와 스크립트 15개 · 아이콘 8개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 25.8KB · JS 약 43.6KB다(전체 압축판은 CSS 42.0KB · JS 118.8KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/alert.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/avatar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/chart.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/chat.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/code-block.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/diagram.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/dialog.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/drawer.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/mermaid.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/prose.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/segmented.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/skeleton.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/table.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tabs.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/text.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tooltip.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
@@ -160,7 +160,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Dialog
 </dialog>
 ```
 
-- 변형: `cherrie-dialog--lg`(폭 720px). `cherrie-dialog--full`(거의 화면 전체)은 막의 안쪽 여백(상하좌우 같은 `space-24`)만 남기고 화면을 채운다. 몸(`__body`)이 남는 높이를 다 받고, 넘치면 몸만 스크롤한다. 600px 미만에서는 여백·모서리 없이 화면 전체이고 안쪽 여백이 `space-16`이다. 미리보기 iframe·큰 그림처럼 화면을 넓게 써야 하는 내용에 쓴다(문서 사이트의 템플릿 「크게 열기」). 480px 이하에서 시트로 만들려면 오버레이에 `cherrie-overlay--sheet`를 더한다. 이때 단추는 폭을 나눠 가진다. 시트에서 발(`cherrie-dialog__foot`)은 위에 `border` 1px 선을 두고 시트 아래에 붙는다. 긴 폼을 열어도 취소·제출 단추가 첫 화면에 남는다. 스크롤이 없는 짧은 대화상자에서는 발이 제자리(시트 맨 아래)에 있어 본문 마지막 줄을 덮지 않는다.
+- 변형: `cherrie-dialog--lg`(폭 720px). `cherrie-dialog--full`(거의 화면 전체)은 막의 안쪽 여백(상하좌우 같은 `space-24`)만 남기고 화면을 채운다. 몸(`__body`)이 남는 높이를 다 받고, 넘치면 몸만 스크롤한다. 640px 미만에서는 여백·모서리 없이 화면 전체이고 안쪽 여백이 `space-16`이다. 미리보기 iframe·큰 그림처럼 화면을 넓게 써야 하는 내용에 쓴다(문서 사이트의 템플릿 「크게 열기」). 480px 미만에서 시트로 만들려면 오버레이에 `cherrie-overlay--sheet`를 더한다. 이때 단추는 폭을 나눠 가진다. 시트에서 발(`cherrie-dialog__foot`)은 위에 `border` 1px 선을 두고 시트 아래에 붙는다. 긴 폼을 열어도 취소·제출 단추가 첫 화면에 남는다. 스크롤이 없는 짧은 대화상자에서는 발이 제자리(시트 맨 아래)에 있어 본문 마지막 줄을 덮지 않는다.
 - 부분: `__head`, `__title`, `__close`, `__body`, `__foot`, `__tools`.
 - 머리 도구(`__tools`): 제목과 닫기 사이에 두는 분할 선택·작은 단추 묶음이다. `__head` 안에서 `__title`(또는 제목을 감싼 상자) 다음, `__close` 앞에 둔다. 머리는 이때 「제목 · 닫기」 줄과 그 아래 도구 줄로 나뉜다. `cherrie-dialog--full`의 폭이 880px 이상이면 도구가 제목과 같은 줄 오른쪽으로 올라간다.
 - `form`으로 감싸도 머리·몸·발의 간격이 같다(`.cherrie-dialog > form`은 `display: contents`). 폼 대화상자는 `<dialog class="cherrie-overlay" …><div class="cherrie-dialog"><form method="dialog"><div class="cherrie-dialog__head">…</div><div class="cherrie-dialog__body">…</div><div class="cherrie-dialog__foot">…</div></form></div></dialog>`다. 역할은 `<dialog>`가 갖으므로 `role="dialog"`를 따로 달지 않는다.
@@ -205,7 +205,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Dialog
 
 ### 거의 화면 전체
 
-cherrie-dialog--full 은 막의 안쪽 여백(상하좌우 24px)만 남기고 화면을 채운다. 몸이 남는 높이를 다 받는다. 600px 미만에서는 여백 없이 화면 전체다. 머리 도구(__tools)는 제목과 닫기 사이에 놓이고, 대화상자 폭이 880px 미만이면 아래 줄로 내려간다
+cherrie-dialog--full 은 막의 안쪽 여백(상하좌우 24px)만 남기고 화면을 채운다. 몸이 남는 높이를 다 받는다. 640px 미만에서는 여백 없이 화면 전체다. 머리 도구(__tools)는 제목과 닫기 사이에 놓이고, 대화상자 폭이 880px 미만이면 아래 줄로 내려간다
 
 ```html
 <div class="cherrie-stack cherrie-stack--8">
@@ -303,7 +303,7 @@ README에 좁은 폭 절이 없다. 공통 규칙은 [레이아웃](https://yjun
 - 뒤 문서는 브라우저가 비활성(inert)으로 만들어 Tab·클릭·낭독기가 닿지 않는다. 닫으면 연 요소로 포커스가 돌아온다.
 - 열린 동안 문서 스크롤이 멈춘다(CSS `html:has(dialog:modal)`).
 - 명령형: `Cherrie.dialog.open(id)`, `Cherrie.dialog.close(id)`. 열고 닫힐 때 `cherrie-dialog:open`·`cherrie-dialog:close` 이벤트가 오른다(옛 이름 `cherrie-dialog-open`·`cherrie-dialog-close`도 함께 오르고, 저장소 안 사용처를 다 옮기면 지운다).
-- 손가락 화면(`pointer: coarse`)과 600px 미만 폭에서 닫기 단추(`cherrie-dialog__close`)는 보이는 크기(`control-sm`)를 그대로 두고 `::after`로 누름 범위만 44 × 44px 로 넓힌다(`Button` 아이콘 단추와 같은 방법).
+- 손가락 화면(`pointer: coarse`)과 640px 미만 폭에서 닫기 단추(`cherrie-dialog__close`)는 보이는 크기(`control-sm`)를 그대로 두고 `::after`로 누름 범위만 44 × 44px 로 넓힌다(`Button` 아이콘 단추와 같은 방법).
 
 ## 움직임
 

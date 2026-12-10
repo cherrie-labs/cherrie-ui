@@ -16,7 +16,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Alert
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 6개(토큰 포함)와 스크립트 2개 · 아이콘 4개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 7.8KB · JS 약 4.6KB다(전체 압축판은 CSS 42.1KB · JS 118.8KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 6개(토큰 포함)와 스크립트 2개 · 아이콘 4개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 7.8KB · JS 약 4.6KB다(전체 압축판은 CSS 42.0KB · JS 118.8KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/alert.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
@@ -157,7 +157,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Alert
 - 테두리 변형 `cherrie-alert--outline`은 상태 수식어와 함께 쓴다(`cherrie-alert cherrie-alert--warning cherrie-alert--outline`). 바탕은 `surface`, 테두리는 1px `border`, 제목은 `text`이고 아이콘만 상태색이다. 카드·표처럼 흰 면이 많은 화면에서 옅은 색 면이 튀어 보일 때 쓴다. 기본은 상태별 옅은 바탕이다.
 - 부분: `__body`, `__title`, `__text`, `__actions`. 아이콘은 첫 자식 `svg`다(`icon-md`).
 - 상태 색은 아이콘과 제목에 쓰고, 본문은 `text` 색이다.
-- 본문 안 목록(`cherrie-alert__body`의 `ul`·`ol`, 예: 폼 오류 요약)은 넓은 폭에서 점이 제목 글자 시작선에 오고 글은 그 뒤에 온다. 600px 미만에서는 점이 본문 글과 같은 상자 안쪽 여백(16) 선에 온다. `cherrie-alert--danger` 안의 포커스 링은 `focus-ring-danger`다(2026-12-06).
+- 본문 안 목록(`cherrie-alert__body`의 `ul`·`ol`, 예: 폼 오류 요약)은 넓은 폭에서 점이 제목 글자 시작선에 오고 글은 그 뒤에 온다. 640px 미만에서는 점이 본문 글과 같은 상자 안쪽 여백(16) 선에 온다. `cherrie-alert--danger` 안의 포커스 링은 `focus-ring-danger`다(2026-12-06).
 
 ## 예시 묶음
 
@@ -265,9 +265,9 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Alert
 
 - 격자가 아이콘 · 본문 · 끝 칸 세 줄이고, 단추 묶음(`__actions`)은 본문(`__body`) 안 마지막 줄이라 390px에서도 제목·설명 아래에 온다. 단추가 한 줄에 다 들어가지 않으면 다음 줄로 넘어간다.
 - 왼쪽 색 막대는 어느 폭에서도 쓰지 않는다(`docs/foundations/accessibility.md` 「상태 표시(조작 요소)」).
-- 제목(`__title`)은 `section-title` 스타일(15/24·600, 600px 미만 17/24)이다.
+- 제목(`__title`)은 `section-title` 스타일(15/24·600, 640px 미만 17/24)이다.
 - `__actions`의 첫 단추가 글자 단추(`cherrie-btn--text`)면 좌우 여백이 없어 단추 글자가 본문 시작선에 선다.
-- 600px 미만에서는 모든 알림(옅은 바탕·테두리 변형)이 아이콘을 제목 옆에 두고, 본문 글·목록·단추를 아이콘 칸 아래까지 넓힌다. 화면 여백·상자 여백·아이콘 칸이 겹쳐 본문이 64px에서 시작하던 것이 상자 안쪽 여백(16) 선으로 온다. 옅은 바탕 알림은 상자(모서리·바탕)를 그대로 둔다. 아이콘이 없으면 제목도 본문과 같은 선에서 시작한다. 닫기 단추처럼 오른쪽 칸에 놓일 것이 없으면 열을 둘로 둬, 제목도 본문과 같은 폭까지 쓴다. 아이콘은 `svg`든 아직 바뀌기 전의 `<i class="cherrie-icon">`든 첫 칸에 놓인다.
+- 640px 미만에서는 모든 알림(옅은 바탕·테두리 변형)이 아이콘을 제목 옆에 두고, 본문 글·목록·단추를 아이콘 칸 아래까지 넓힌다. 화면 여백·상자 여백·아이콘 칸이 겹쳐 본문이 64px에서 시작하던 것이 상자 안쪽 여백(16) 선으로 온다. 옅은 바탕 알림은 상자(모서리·바탕)를 그대로 둔다. 아이콘이 없으면 제목도 본문과 같은 선에서 시작한다. 닫기 단추처럼 오른쪽 칸에 놓일 것이 없으면 열을 둘로 둬, 제목도 본문과 같은 폭까지 쓴다. 아이콘은 `svg`든 아직 바뀌기 전의 `<i class="cherrie-icon">`든 첫 칸에 놓인다.
 - 같은 폭에서 테두리 변형만 테두리·모서리를 빼고 옅은 상태색 띠(`--_soft`)로 화면 끝까지 붙는다(`--cherrie-page-gutter`만큼 음수 여백, 안쪽 여백은 `--cherrie-page-gutter`). 띠 색이 알림이라는 뜻을 남긴다. 카드(`cherrie-card`)·대화상자·서랍·바닥 시트·팝오버·앱 틀 상세 안, 그리고 알림 자신이나 조상에 `data-bleed="off"`를 달면 상자 그대로다.
 
 ## 접근성

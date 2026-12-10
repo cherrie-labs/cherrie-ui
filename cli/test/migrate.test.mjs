@@ -184,6 +184,14 @@ describe("알림만 남기는 것", () => {
     assert.ok(notesOf("el.dataset.uiOpen").has("dataset.ui*"));
     assert.ok(notesOf("var(--${name})").has("조립하는 변수 이름"));
   });
+  it("분기점 토큰 값 변경과 옛 화면 폭 쿼리(599.98·600px)는 알린다", () => {
+    const bp = "분기점 토큰 bp-sm(480→640px)·bp-xl(1440→1280px) 값이 바뀜";
+    for (const s of ["max-width: var(--cherrie-bp-sm);", "max-width: var(--armatura-bp-sm);", "width: var(--bp-xl)", "tokens: bp-xl 를 쓴다"]) assert.ok(notesOf(s).has(bp), s);
+    for (const s of ["var(--cherrie-bp-md)", "var(--cherrie-bp-lg)", "--cherrie-bp-smx: 1px"]) assert.ok(!notesOf(s).has(bp), s);
+    const old = "옛 화면 폭 쿼리 599.98·600px(→ 639.98·640px)";
+    for (const s of ["@media (max-width: 599.98px) { .a {} }", "@media (min-width: 600px) { .a {} }", "@media (pointer: coarse), (max-width: 600px) {}", "window.matchMedia('(max-width: 599px)')"]) assert.ok(notesOf(s).has(old), s);
+    for (const s of ["@media (max-width: 639.98px) { .a {} }", "@media (min-width: 640px) { .a {} }", "@container (max-width: 599.98px) { .a {} }", ".a { max-width: 600px; }"]) assert.ok(!notesOf(s).has(old), s);
+  });
 });
 
 describe("표준 이름과 Tailwind 테마", () => {

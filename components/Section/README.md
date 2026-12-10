@@ -30,7 +30,7 @@
 </section>
 ```
 
-- 제목은 밀도 역할 `heading-section`의 `h2`다. `compact` 15/24 · `regular` 17/24(`title-lg`) · `spacious` 20/28이고, 600px 미만에서 `compact`·`regular`는 17/24다. 쪽 제목 > 절 제목 > 카드 제목 순서를 세 밀도가 모두 지킨다. 건수는 `numeric`처럼 고정폭 숫자(`cherrie-section__count`), 보조 문장은 `text-3`다.
+- 제목은 밀도 역할 `heading-section`의 `h2`다. `compact` 15/24 · `regular` 17/24(`title-lg`) · `spacious` 20/28이고, 640px 미만에서 `compact`·`regular`는 17/24다. 쪽 제목 > 절 제목 > 카드 제목 순서를 세 밀도가 모두 지킨다. 건수는 `numeric`처럼 고정폭 숫자(`cherrie-section__count`), 보조 문장은 `text-3`다.
 - 표지 글자(`cherrie-section__eyebrow`)는 `overline` 스타일이고 선택이다.
 - 절 머리와 본문, 본문 안 덩어리 사이는 `gap-block`(`regular` 16)이다. `cherrie-section--divided`를 더하면 위에 `border` 구분선과 절 사이 간격(`gap-section`, `regular` 32)만큼의 여백이 생겨 선 위아래가 같은 간격이 된다. 절 사이 간격은 부모의 `gap`(`gap-section`)으로 준다.
 - 절은 부모 폭(`minmax(0, 1fr)`)에 맞춘다. 긴 보조 문장이 있어도 좁은 화면에서 부모 밖으로 넘치지 않는다.

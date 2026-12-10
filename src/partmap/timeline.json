@@ -1,0 +1,64 @@
+{
+  "component": "Timeline",
+  "static": true,
+  "parts": {
+    "root": {
+      "main": true,
+      "tag": "ol",
+      "class": "cherrie-timeline"
+    },
+    "item": {
+      "name": "Item",
+      "tag": "li",
+      "class": "cherrie-timeline__item",
+      "variants": {
+        "tone": {
+          "info": "cherrie-timeline__item--info",
+          "success": "cherrie-timeline__item--success",
+          "warning": "cherrie-timeline__item--warning",
+          "danger": "cherrie-timeline__item--danger"
+        }
+      },
+      "states": [
+        "[aria-current=step]"
+      ],
+      "in": "root"
+    },
+    "dot": {
+      "name": "Dot",
+      "tag": "span",
+      "class": "cherrie-timeline__dot",
+      "in": "item"
+    },
+    "body": {
+      "name": "Body",
+      "tag": "div",
+      "class": "cherrie-timeline__body",
+      "in": "item"
+    },
+    "time": {
+      "name": "Time",
+      "tag": "time",
+      "class": "cherrie-timeline__time",
+      "in": "body"
+    },
+    "title": {
+      "name": "Title",
+      "tag": "p",
+      "class": "cherrie-timeline__title",
+      "in": "body"
+    },
+    "desc": {
+      "name": "Description",
+      "tag": "p",
+      "class": "cherrie-timeline__desc",
+      "in": "body"
+    },
+    "who": {
+      "name": "Who",
+      "tag": "span",
+      "class": "cherrie-timeline__who",
+      "in": "body"
+    }
+  }
+}

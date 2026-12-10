@@ -16,7 +16,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Paginat
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 8개(토큰 포함)와 스크립트 3개 · 아이콘 2개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 8.3KB · JS 약 5.2KB다(전체 압축판은 CSS 42.1KB · JS 118.8KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 8개(토큰 포함)와 스크립트 3개 · 아이콘 2개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 8.3KB · JS 약 5.2KB다(전체 압축판은 CSS 42.0KB · JS 118.8KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/cluster.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/pagination.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/stack.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
@@ -257,7 +257,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Paginat
 ### 좁은 폭과 넘침
 
 - 쪽 넘김은 한 줄이다(줄바꿈 없음). 자기 폭이 420px보다 좁으면 쪽 번호 목록을 숨기고 「3 / 60」 위치(`cherrie-pagination__summary cherrie-pagination__position`, 화면 낭독은 「60쪽 중 3쪽」)와 이전·다음만 보인다. 폭은 쪽 넘김 자신을 재므로(`container-type: inline-size`) 블록 폭을 받는 자리에 둔다. 내용 폭으로 줄어드는 줄 안에 넣을 때는 바깥 줄을 컨테이너로 삼는다(DataTable 바닥 줄이 그 예).
-- 600px 미만 화면에서는 건수 글자(`--compact`의 「1–20 / 140건」)와 쪽 번호 목록을 빼고 「이전 · 1 / 7 · 다음」만 가운데 둔다. 쪽이 하나뿐인 `--compact`는 넘길 곳이 없으니 거꾸로 이전·다음을 빼고 건수 글자만 둔다(스크립트가 `data-single`을 단다). 이전·다음과 쪽 번호 단추는 손가락 화면과 600px 미만 화면에서 44px다.
+- 640px 미만 화면에서는 건수 글자(`--compact`의 「1–20 / 140건」)와 쪽 번호 목록을 빼고 「이전 · 1 / 7 · 다음」만 가운데 둔다. 쪽이 하나뿐인 `--compact`는 넘길 곳이 없으니 거꾸로 이전·다음을 빼고 건수 글자만 둔다(스크립트가 `data-single`을 단다). 이전·다음과 쪽 번호 단추는 손가락 화면과 640px 미만 화면에서 44px다.
 - 전체 쪽이 1이면 스크립트가 `hidden`을 단다. 건수 요약이 있는 `--compact`(`data-count`)는 요약을 보이려고 남긴다.
 - 꺼진 이전·다음은 켜진 단추와 같은 테두리 모양에 흐린 글자(`text-disabled`)다. 회색 채움으로 바뀌지 않는다.
 

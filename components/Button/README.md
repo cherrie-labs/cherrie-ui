@@ -100,9 +100,9 @@
 - 보조 단추(`cherrie-btn--secondary`)의 테두리는 옅은 회색 `control-border`이고, 마우스를 올리면 한 단계 진한 `border-hover`가 된다. 누르거나 입력하는 요소(입력 칸·선택 상자·칩·토글·+N)는 모두 이 선 하나를 쓴다. 표·카드·목록처럼 묶기만 하는 상자는 `border`·`border-subtle`이다.
 - 아이콘 단추 안 마지막에 건수 배지(`cherrie-badge--count`)를 넣으면 아이콘 오른쪽 위 모서리에 겹쳐 붙는다(`Badge` 참고).
 
-- 손가락 화면(`pointer: coarse`)과 600px 미만 화면에서 글자가 있는 기본 단추와 `cherrie-btn--sm`은 모두 44px다. 마우스를 쓰는 좁은 화면에서도 같다. 작은 단추만 44px로 올라가 옆의 40px 기본 단추보다 커지던 것을 없앴다. 390px 화면의 주 동작은 `cherrie-btn--lg cherrie-btn--block`으로 한 줄을 채운다.
+- 손가락 화면(`pointer: coarse`)과 640px 미만 화면에서 글자가 있는 기본 단추와 `cherrie-btn--sm`은 모두 44px다. 마우스를 쓰는 좁은 화면에서도 같다. 작은 단추만 44px로 올라가 옆의 40px 기본 단추보다 커지던 것을 없앴다. 390px 화면의 주 동작은 `cherrie-btn--lg cherrie-btn--block`으로 한 줄을 채운다.
 - 아이콘 단추(`cherrie-btn--icon`)의 기본 크기는 밀도 역할 `control-icon`(`compact` 32 · `regular`·`spacious` 40)이다. 표·목록 행 안에 놓인 단추·입력 칸은 행 안 조작 높이 `control-h-row`(28·32·32)를 따르므로 크기 변형을 적지 않는다.
-- `cherrie-btn--icon`·`cherrie-btn--ghost`·`cherrie-btn--text`·`cherrie-btn--xs`는 손가락 화면과 600px 미만 화면에서 보이는 크기는 그대로 두고, 투명한 `::after`로 누름 범위만 44×44px로 넓힌다. 글자 단추는 높이만 44px 이상으로 넓히고 폭은 글자 폭 그대로다. 옆으로 넓히면 「취소」처럼 짧은 글자 단추의 누름 범위가 간격 8px를 넘어 옆 단추를 덮기 때문이다. 새로고침·알림 같은 아이콘 단추가 여기에 든다. 아이콘 단추·아이콘 도구 단추·`xs` 단추를 서로 44px 보다 가깝게 붙이면 누름 범위가 겹치므로 `gap`을 `space-8` 이상 둔다.
+- `cherrie-btn--icon`·`cherrie-btn--ghost`·`cherrie-btn--text`·`cherrie-btn--xs`는 손가락 화면과 640px 미만 화면에서 보이는 크기는 그대로 두고, 투명한 `::after`로 누름 범위만 44×44px로 넓힌다. 글자 단추는 높이만 44px 이상으로 넓히고 폭은 글자 폭 그대로다. 옆으로 넓히면 「취소」처럼 짧은 글자 단추의 누름 범위가 간격 8px를 넘어 옆 단추를 덮기 때문이다. 새로고침·알림 같은 아이콘 단추가 여기에 든다. 아이콘 단추·아이콘 도구 단추·`xs` 단추를 서로 44px 보다 가깝게 붙이면 누름 범위가 겹치므로 `gap`을 `space-8` 이상 둔다.
 - 누르는 동안 단추가 97%(`scale-medium`)로 줄어든다. 꺼진 단추와 불러오는 중인 단추는 줄지 않는다. 움직임 줄이기 설정에서는 줄지 않고 색만 바뀐다.
 - hover 바탕은 마우스가 있는 화면에만 생긴다. 손가락으로 누른 뒤 hover 색이 남지 않는다. 누르는 동안의 색(`--pressed`)은 모든 변형이 hover 보다 한 단계 진하다.
 - `aria-busy="true"`인 단추는 다시 눌리지 않는다. CSS 가 포인터를 막고, 코어 스크립트(`00-core.js`)가 키보드 Enter·Space 와 스크립트 클릭을 문서 캡처 단계에서 끊는다.

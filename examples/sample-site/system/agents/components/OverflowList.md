@@ -16,7 +16,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Overflo
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 13개(토큰 포함)와 스크립트 3개 · 아이콘 0개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 11.8KB · JS 약 4.5KB다(전체 압축판은 CSS 42.1KB · JS 118.8KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 13개(토큰 포함)와 스크립트 3개 · 아이콘 0개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 11.8KB · JS 약 4.5KB다(전체 압축판은 CSS 42.0KB · JS 118.8KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/avatar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/date-input.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/date-range-input.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/filter-bar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/overflow-list.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/popover.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tag.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/time-input.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
@@ -298,7 +298,7 @@ ResizeObserver로 너비가 바뀌면 다시 잰다. 항목과 +N 단추의 폭,
 | 거르기 칩(`cherrie-tag--filter`) | `control-sm` 높이, 모서리 `radius-md`(8), 13px(`body-sm`) 글자, `surface` 바탕. 칩과 한 모양이다 |
 | 아바타(`cherrie-avatar`) | 아바타와 같은 크기의 원(32px, `--sm`이면 24px) |
 
-손가락 화면과 600px 미만에서는 보이는 모양을 그대로 두고 `::after`로 누를 영역만 44×44px로 넓힌다. 이 폭에서 줄(`__track`)은 사방 11px 안쪽 여백과 같은 크기의 음수 바깥 여백을 받는다. 보이는 자리는 그대로이고 자르는 상자만 넓어져, Safari를 포함한 모든 브라우저에서 넓힌 영역이 잘리지 않는다. 스크립트는 줄 폭에서 이 안쪽 여백을 빼고 잰다. 가로로는 앞 항목을 덮지 않도록 「보이는 폭 + 양쪽 줄 간격」까지만 넓힌다. 그래서 작은 아바타(24px) 줄은 이 폭에서 줄 간격이 8px가 아니라 10px다. 줄 둘레 11px 안에 다른 누를 요소를 붙여 두면 넓힌 영역이 그 위에 겹치니 띄워 둔다.
+손가락 화면과 640px 미만에서는 보이는 모양을 그대로 두고 `::after`로 누를 영역만 44×44px로 넓힌다. 이 폭에서 줄(`__track`)은 사방 11px 안쪽 여백과 같은 크기의 음수 바깥 여백을 받는다. 보이는 자리는 그대로이고 자르는 상자만 넓어져, Safari를 포함한 모든 브라우저에서 넓힌 영역이 잘리지 않는다. 스크립트는 줄 폭에서 이 안쪽 여백을 빼고 잰다. 가로로는 앞 항목을 덮지 않도록 「보이는 폭 + 양쪽 줄 간격」까지만 넓힌다. 그래서 작은 아바타(24px) 줄은 이 폭에서 줄 간격이 8px가 아니라 10px다. 줄 둘레 11px 안에 다른 누를 요소를 붙여 두면 넓힌 영역이 그 위에 겹치니 띄워 둔다.
 
 테두리는 어느 줄에서나 `control-border`다. 입력 칸·보조 단추·칩과 같은 선이라 「눌러서 펼치는 것」으로 읽힌다. 펼친 동안은 hover와 같은 바탕이다. 거르기 줄이 좁은 폭에서 「필터 N」 시트로 접히면 칩이 시트 안에 모두 펼쳐지고 +N은 숨는다.
 

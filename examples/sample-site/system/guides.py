@@ -440,7 +440,7 @@ FOUNDATION_FLOW = {
             ("**요약 숫자는 제목보다 한 단계 가볍다.**", "s-type-0"),
             ("**좁은 폭에서 절 제목은 본문보다 크다.**", "s-narrow"),
             ("제품 CSS 는 글자 크기·줄 높이를", "s-css"),
-            ("**좁은 화면(599px 이하)에서는", "s-narrow^"),
+            ("**좁은 화면(640px 미만)에서는", "s-narrow^"),
             ("마크업에서 스타일을 통째로 입히는 클래스는", "s-css"),
             ("`hidden` 속성은", "s-css"),
             ("한글 본문에는 `word-break: keep-all`", "s-wrap"),
@@ -486,7 +486,7 @@ FOUNDATION_FLOW = {
             ("표식은 조작보다 진해 보이지 않는다.", "s-shape"),
             ("손가락으로 누르는 화면의 주 동작은", "s-height"),
             ("**손가락 화면(`pointer: coarse`)에서는 높이 토큰 둘이", "s-height"),
-            ("**손가락 화면과 600px 미만 화면에서 작은 컨트롤도", "s-height"),
+            ("**손가락 화면과 640px 미만 화면에서 작은 컨트롤도", "s-height"),
         ],
     },
     "shadow": {
@@ -551,13 +551,13 @@ FOUNDATION_FLOW = {
         "titles": {"s-align": "줄 맞추기", "s-less": "업무 화면에서 덜 그리기"},
         "place": [
             ("**새 화면의 큰 칸은 영역 틀(`Frame`)과 폭 선(`Lines`)으로 짠다.**", "s-frames^"),
-            ("폭 기준은 `bp-sm`(480px)", "s-grid"),
+            ("폭 기준은 `bp-sm`(640px)", "s-grid"),
             ("본문 영역은 `content-max`(1200px)에서 멈춘다.", "s-frames"),
             # 「덜 그리기」의 「접지 않는다」와 같은 말이다
             ("내용을 접어 숨기지 않는 것이 기본이다.", None),
             # 「간격과 밀도」 쪽 「그릇 다섯 겹」의 「한 그릇 안의 형제 사이는 한 값이다」와 같은 말이다
             ("묶음 간격은 요소마다 margin을 주지 않고", None),
-            ("**600px 미만에서 목록·표·요약 묶음은 화면 끝까지 붙는다.**", "s-gutter"),
+            ("**640px 미만에서 목록·표·요약 묶음은 화면 끝까지 붙는다.**", "s-gutter"),
             ("좁은 폭 규칙은 부품 기본값에 들어 있다.", "s-grid"),
             ("**세로선:**", "s-lines^"),
             ("**한 사이트의 시작선은 하나다.**", "lead"),
@@ -591,7 +591,7 @@ FOUNDATION_FLOW = {
             ("체크박스·라디오·스위치·슬라이더 손잡이의 꺼진 윤곽은", "s-contrast^"),
             ("입력 칸·선택 상자·보조 단추의 평소 테두리", "s-contrast^"),
             ("고대비 모드(`forced-colors: active`)", "s-focus"),
-            ("손가락 화면(`pointer: coarse`)과 600px 미만", "s-markup"),
+            ("손가락 화면(`pointer: coarse`)과 640px 미만", "s-markup"),
             ("**정보를 `title` 말풍선에만 두지 않는다", "s-markup"),
             ("움직임 줄이기(`prefers-reduced-motion: reduce`)에서는", "s-reduce^"),
             ("누르는 것은 실제 `button`", "s-markup^"),

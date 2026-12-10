@@ -27,7 +27,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Templat
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 템플릿이 쓰는 CSS 파일 30개(토큰 포함)와 스크립트 17개 · 아이콘 13개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 33.4KB · JS 약 45.9KB다(전체 압축판은 CSS 42.1KB · JS 118.8KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 템플릿이 쓰는 CSS 파일 30개(토큰 포함)와 스크립트 17개 · 아이콘 13개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 33.4KB · JS 약 45.9KB다(전체 압축판은 CSS 42.0KB · JS 118.8KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/alert.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/app-shell.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/aspect-ratio.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/avatar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/card.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/chart.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/chat.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/code-block.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/diagram.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/dialog.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/drawer.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/empty.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/grid.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/mermaid.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/mobile-nav.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/page.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/prose.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/segmented.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/skeleton.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/stack.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/table.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tabs.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/text.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tooltip.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/top-nav.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
@@ -70,9 +70,9 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Templat
 
 1. **상단 막대(`TopNav`):** 서비스 이름 · 쪽 링크 · 「사진 올리기」 주 단추. 768px 미만에서는 메뉴 단추가 전체 화면 메뉴(`MobileNav`)를 연다.
 2. **쪽 머리(`cherrie-page-header`):** 제목과 한 줄 설명(「팀이 올린 사진을 분류별로 모았습니다. …」).
-3. **분류 거르기(`SegmentedControl`):** 「전체」와 사진이 있는 분류만. 600px 미만에서는 화면 끝까지 밀린 띠가 되어 옆으로 민다.
+3. **분류 거르기(`SegmentedControl`):** 「전체」와 사진이 있는 분류만. 640px 미만에서는 화면 끝까지 밀린 띠가 되어 옆으로 민다.
 4. **사진 격자:** `cherrie-grid--auto` 안의 눌리는 상품 카드(`cherrie-card--product cherrie-card--interactive`). 사진은 1:1 정사각, 아래에 사진 설명 한 줄과 분류 한 줄.
-5. **크게 보기(`Dialog --lg`):** 제목은 사진 설명, 본문은 4:3 칸에 잘라 내지 않은 사진(`object-fit: contain`)과 「분류 · 3 / 6」, 바닥은 「이전 사진」「다음 사진」. 480px 이하에서는 아래에서 올라오는 시트다. 화면 높이가 낮으면 사진 칸만 줄어, 머리(제목·닫기)와 바닥 단추가 늘 함께 보인다(배치 CSS가 상자 줄을 `auto minmax(0, 1fr) auto`로 둔다).
+5. **크게 보기(`Dialog --lg`):** 제목은 사진 설명, 본문은 4:3 칸에 잘라 내지 않은 사진(`object-fit: contain`)과 「분류 · 3 / 6」, 바닥은 「이전 사진」「다음 사진」. 480px 미만에서는 아래에서 올라오는 시트다. 화면 높이가 낮으면 사진 칸만 줄어, 머리(제목·닫기)와 바닥 단추가 늘 함께 보인다(배치 CSS가 상자 줄을 `auto minmax(0, 1fr) auto`로 둔다).
 
 ## 쓰는 컴포넌트
 
@@ -219,7 +219,7 @@ README에 좁은 폭 절이 없다. 공통 규칙은 [레이아웃](https://yjun
   body { margin: 0; background: var(--cherrie-bg); }
   /* 배치만: 사진 격자는 칸 최소 폭으로 열 수를 정한다(1440 다섯 열, 1200 네 열, 700·390 두 열). 칸이 쪽 끝선까지 채운다 */
   .pv-photos { --_min: 220px; margin: 0; padding: 0; list-style: none; }
-  @media (max-width: 599.98px) { .pv-photos { --_min: 150px; } }
+  @media (max-width: 639.98px) { .pv-photos { --_min: 150px; } }
   /* 크게 보기: 사진 전체가 보이게 잘라 내지 않는다(AspectRatio 「해야 할 것」의 contain) */
   .pv-view img { object-fit: contain; }
   /* 크게 보기 높이: 화면이 낮으면 사진 칸이 줄어 머리(제목·닫기)와 바닥 단추가 함께 보인다.
@@ -273,7 +273,7 @@ README에 좁은 폭 절이 없다. 공통 규칙은 [레이아웃](https://yjun
   </div>
 </main>
 
-<!-- 크게 보기: 대화상자(Dialog --lg). 480px 이하에서는 아래에서 올라오는 시트가 된다 -->
+<!-- 크게 보기: 대화상자(Dialog --lg). 480px 미만에서는 아래에서 올라오는 시트가 된다 -->
 <dialog class="cherrie-overlay cherrie-overlay--sheet" id="gl-viewer" data-cherrie="dialog" aria-labelledby="gl-v-title">
   <div class="cherrie-dialog cherrie-dialog--lg">
     <div class="cherrie-dialog__head">

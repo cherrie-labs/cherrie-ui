@@ -8,7 +8,7 @@
 // 틀은 프레임워크마다 하나이고 files(models) → { 경로: 내용 } 꼴이다. 새 프레임워크는 TEMPLATES 에 하나를 더한다.
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { root, readPartmaps, buildModels, iconNames } from './model.mjs';
+import { root, readPartmaps, buildModels, iconNames, extraIconWeights } from './model.mjs';
 import * as react from './react.mjs';
 import * as vue from './vue.mjs';
 
@@ -21,19 +21,20 @@ const models = await buildModels();
 const out = {};
 
 const maps = await readPartmaps();
-out['src/design/partmap.js'] = `${HEAD}/** 헤드리스 부품 이름 → 부위 대응표 */\nexport const partmap = ${JSON.stringify(Object.fromEntries(maps.map(({ map }) => [map.headless, map])), null, 2)};\n`;
+out['src/design/partmap.js'] = `${HEAD}/** 헤드리스 부품 이름 → 부위 대응표 */\nexport const partmap = ${JSON.stringify(Object.fromEntries(maps.filter(({ map }) => !map.static).map(({ map }) => [map.headless, map])), null, 2)};\n\n/** 코어 없는 부품(순수 표현 부품) 이름 → 부위 대응표 */\nexport const staticPartmap = ${JSON.stringify(Object.fromEntries(maps.filter(({ map }) => map.static).map(({ map }) => [map.component, map])), null, 2)};\n`;
 
 const WEIGHTS = ['regular', 'bold'];
 const icons = {};
+const extra = extraIconWeights(models);
 for (const name of iconNames(models)) {
   icons[name] = {};
-  for (const w of WEIGHTS) {
+  for (const w of [...WEIGHTS, ...(extra[name] || [])]) {
     const svg = await fs.readFile(path.join(root, 'vendor/phosphor', w, `${name}.svg`), 'utf8');
     icons[name][w] = svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
   }
 }
 out['src/design/icons.js'] = `${HEAD}/* 아이콘 등록부. 대응표가 부르는 아이콘(${Object.keys(icons).join(', ')})이 들어 있고, 앱이 쓰는 아이콘은 addIcons 로 더한다.
-   그림은 Phosphor(MIT, vendor/phosphor)다. 굵기는 regular·bold 만 넣는다 */
+   그림은 Phosphor(MIT, vendor/phosphor)다. 굵기는 regular·bold 와 대응표 iconWeight 가 부른 것(blockquote 의 fill)만 넣는다 */
 const ICONS = ${JSON.stringify(icons, null, 1)};
 
 /** 아이콘 더하기: { 이름: { regular, bold, fill } } (dist/parts/icons/*.min.js 의 Cherrie.iconData 와 같은 꼴) */

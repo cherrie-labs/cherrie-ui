@@ -8,7 +8,7 @@ from tokens_lib import ROOT, load, prefix_vars, themes
 
 OUT = ROOT / "tokens.css"
 LENGTH_KEYS = ("fontSize", "lineHeight", "letterSpacing")
-NARROW_MEDIA = "(max-width: 599.98px)"  # :root 토큰은 컨테이너 쿼리로 바꿀 수 없어 화면 폭으로 나눈다
+NARROW_MEDIA = "(max-width: 639.98px)"  # :root 토큰은 컨테이너 쿼리로 바꿀 수 없어 화면 폭으로 나눈다
 COARSE_MEDIA = "(pointer: coarse)"
 
 

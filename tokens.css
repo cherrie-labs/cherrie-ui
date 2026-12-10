@@ -418,10 +418,10 @@
   --cherrie-z-modal: 310;
   --cherrie-z-toast: 400;
   --cherrie-z-tooltip: 500;
-  --cherrie-bp-sm: 480px;
+  --cherrie-bp-sm: 640px;
   --cherrie-bp-md: 768px;
   --cherrie-bp-lg: 1024px;
-  --cherrie-bp-xl: 1440px;
+  --cherrie-bp-xl: 1280px;
   --cherrie-font-sans: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   --cherrie-font-display: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   --cherrie-font-mono: "IBM Plex Mono", "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", ui-monospace, Menlo, monospace;
@@ -516,7 +516,7 @@
   --cherrie-text-on-accent: var(--cherrie-text-on-key);
 }
 
-@media (max-width: 599.98px) {
+@media (max-width: 639.98px) {
   :root {
     --cherrie-type-display-lg-size: 31px;
     --cherrie-type-display-lg-line: 38px;
@@ -825,8 +825,8 @@ html[data-density="spacious"],
   }
 }
 
-/* 손가락 화면과 600px 미만. 역할의 `touch` 값을 쓴다. */
-@media (pointer: coarse), (max-width: 599.98px) {
+/* 손가락 화면과 640px 미만. 역할의 `touch` 값을 쓴다. */
+@media (pointer: coarse), (max-width: 639.98px) {
   :root,
   [data-density="regular"],
   [data-density="spacious"] :is(.cherrie-dialog, .cherrie-drawer, .cherrie-overlay, .cherrie-bottom-sheet, .cherrie-popover, .cherrie-menu, .cherrie-listbox, .cherrie-command-palette, .cherrie-toast, .cherrie-hover-card, .cherrie-tooltip, .cherrie-context-menu, .cherrie-mobile-menu, .cherrie-overflow__panel):not([data-density]):not([data-density="spacious"] [data-density]:not([data-density="spacious"]) *) {
@@ -850,7 +850,7 @@ html[data-density="spacious"],
 }
 
 /* 글자 토큰의 좁은 폭. 글자 역할의 `narrow` 스타일로 바꿔 낀다. */
-@media (max-width: 599.98px) {
+@media (max-width: 639.98px) {
   :root,
   [data-density="regular"],
   [data-density="spacious"] :is(.cherrie-dialog, .cherrie-drawer, .cherrie-overlay, .cherrie-bottom-sheet, .cherrie-popover, .cherrie-menu, .cherrie-listbox, .cherrie-command-palette, .cherrie-toast, .cherrie-hover-card, .cherrie-tooltip, .cherrie-context-menu, .cherrie-mobile-menu, .cherrie-overflow__panel):not([data-density]):not([data-density="spacious"] [data-density]:not([data-density="spacious"]) *) {

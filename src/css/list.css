@@ -68,7 +68,7 @@ a.cherrie-list__row:active, button.cherrie-list__row:active, .cherrie-list__row[
 /* 나눔 없는 카드 목록은 상자 안쪽 4px 만큼 행 좌우 여백을 덜어, 행 글자가 카드 글자와 같은 x(pad-box-inline)에서 시작한다 */
 .cherrie-list--card:not(.cherrie-list--divided) .cherrie-list__row { padding-inline: calc(var(--cherrie-pad-box-inline) - var(--cherrie-space-4)); }
 .cherrie-list__body .cherrie-skeleton { width: 100%; }
-@media (max-width: 480px) { .cherrie-list__row { --_gap: var(--cherrie-space-8); padding-inline: var(--cherrie-space-12); } }
+@media (max-width: 479.98px) { .cherrie-list__row { --_gap: var(--cherrie-space-8); padding-inline: var(--cherrie-space-12); } }
 /* 좁은 행: 앞 표시(앞 칸·행에 바로 넣은 아바타) | 본문 두 칸 격자로 바꾸고, 메타·동작은 본문 아래 줄에 본문 시작선을 맞춰 놓는다.
    앞 표시 없는 행을 미는 목록(--_push)에서는 아래 줄 메타·동작도 본문과 같이 민다.
    동작 단추가 있는 행은 420px 미만에서, 짧은 메타(시간·수)만 있는 행은 360px 미만에서 내린다.
@@ -99,11 +99,11 @@ a.cherrie-list__row:active, button.cherrie-list__row:active, .cherrie-list__row[
   .cherrie-list .cherrie-list__row:has(> .cherrie-list__actions) > .cherrie-list__meta { align-self: center; }
 }
 
-/* 휴대폰 끝까지 쓰기: 화면 폭 600px 미만에서 카드 목록은 바깥 상자를 버리고 쪽 여백(--cherrie-page-gutter)만큼 밖으로 나가 화면 끝까지 붙는다.
+/* 휴대폰 끝까지 쓰기: 화면 폭 640px 미만에서 카드 목록은 바깥 상자를 버리고 쪽 여백(--cherrie-page-gutter)만큼 밖으로 나가 화면 끝까지 붙는다.
    좌우 테두리·모서리·안쪽 여백을 없애고 위·아래 선만 border-subtle 로 남긴다. 바탕은 페이지 바탕(bg)이다.
    행의 좌우 여백이 쪽 여백과 같아져 행 글자가 쪽 제목과 같은 선에서 시작한다.
    카드·대화상자·서랍·시트·팝오버·앱 틀 상세 안, 그리고 data-bleed="off" 안에서는 상자 그대로다 */
-@media (max-width: 599.98px) {
+@media (max-width: 639.98px) {
   .cherrie-list--card:not(:is(.cherrie-card, .cherrie-dialog, .cherrie-drawer, .cherrie-bottom-sheet, .cherrie-popover, .cherrie-app-shell__detail, [data-bleed="off"]) *, [data-bleed="off"]) {
     margin-inline: calc(-1 * var(--cherrie-page-gutter)); padding-inline: 0; border-inline: 0; border-radius: 0; border-block-color: var(--cherrie-border-subtle); background: var(--cherrie-bg);
   }

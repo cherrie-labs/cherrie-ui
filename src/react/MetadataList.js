@@ -15,8 +15,8 @@ const MetadataListLive = React.forwardRef(function MetadataListLive({ className,
 MetadataListLive.displayName = "MetadataList.Live";
 
 /** 헤드리스 부위 root */
-const MetadataListRoot = React.forwardRef(function MetadataListRoot({ className, children, orientation, layout, ...props }, ref) {
-  return h(React.Fragment, null, h(H.Root, { ...props, ref, className: cx("cherrie-metadata", {"horizontal":"cherrie-metadata--horizontal"}[orientation], {"columns":"cherrie-metadata--columns"}[layout], className) }, children), h(MetadataListLive));
+const MetadataListRoot = React.forwardRef(function MetadataListRoot({ className, children, orientation, columns, ...props }, ref) {
+  return h(React.Fragment, null, h(H.Root, { ...props, ref, className: cx("cherrie-metadata", {"horizontal":"cherrie-metadata--horizontal"}[orientation], {"2":"cherrie-metadata--columns"}[columns], className) }, children), h(MetadataListLive));
 });
 MetadataListRoot.displayName = "MetadataList.Root";
 
@@ -44,6 +44,12 @@ const MetadataListValue = React.forwardRef(function MetadataListValue({ as, clas
 });
 MetadataListValue.displayName = "MetadataList.Value";
 
+/** 디자인만의 부위(span). 값이 없을 때 쓰는 자리 글자(—). aria-label 에 「없음」을 단다 */
+const MetadataListEmpty = React.forwardRef(function MetadataListEmpty({ as, className, children, ...props }, ref) {
+  return h(as || "span", { ...props, ref, className: cx("cherrie-metadata__empty", className) }, children);
+});
+MetadataListEmpty.displayName = "MetadataList.Empty";
+
 /** 헤드리스 부위 copy. data-copy 에 복사할 값, aria-label 에 이름(「주문 번호 복사」). 안의 아이콘은 헤드리스가 copy·check 로 갈아 끼운다 */
 const MetadataListCopy = React.forwardRef(function MetadataListCopy({ className, children, ...props }, ref) {
   return h(H.Copy, { "type": "button", ...props, ref, className: cx("cherrie-btn", "cherrie-btn--ghost", "cherrie-btn--icon", "cherrie-btn--sm", "cherrie-metadata__copy", className) }, children);
@@ -61,6 +67,7 @@ Object.assign(MetadataList, {
   Key: MetadataListKey,
   Detail: MetadataListDetail,
   Value: MetadataListValue,
+  Empty: MetadataListEmpty,
   Copy: MetadataListCopy,
   useApi: H.useApi,
   Headless: H

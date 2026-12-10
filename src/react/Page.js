@@ -1,0 +1,103 @@
+/* 생성물 — 고치지 않는다. 원천: src/partmap/page.json + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */
+import * as React from "react";
+import { cx } from "./shared.js";
+
+const h = React.createElement;
+
+/** Page 자신(div). 틀·폭·밀도는 data-frame·data-width·data-density 로 준다. 본문 영역이면 as="main" */
+const PageRoot = React.forwardRef(function PageRoot({ as, className, children, ...props }, ref) {
+  const tag = as || "div";
+  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-page", className) }, children);
+});
+PageRoot.displayName = "Page";
+
+/** 부위(div) */
+const PageBody = React.forwardRef(function PageBody({ as, className, children, ...props }, ref) {
+  const tag = as || "div";
+  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-page__body", className) }, children);
+});
+PageBody.displayName = "Page.Body";
+
+/** 부위(aside) */
+const PageAside = React.forwardRef(function PageAside({ as, className, children, side, ...props }, ref) {
+  const tag = as || "aside";
+  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-page__aside", {"end":"cherrie-page__aside--end"}[side], className) }, children);
+});
+PageAside.displayName = "Page.Aside";
+
+/** 부위(header) */
+const PageHeader = React.forwardRef(function PageHeader({ as, className, children, ...props }, ref) {
+  const tag = as || "header";
+  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-page-header", className) }, children);
+});
+PageHeader.displayName = "Page.Header";
+
+/** 부위(div) */
+const PageHeaderRow = React.forwardRef(function PageHeaderRow({ as, className, children, ...props }, ref) {
+  const tag = as || "div";
+  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-page-header__row", className) }, children);
+});
+PageHeaderRow.displayName = "Page.HeaderRow";
+
+/** 부위(p) */
+const PageLabel = React.forwardRef(function PageLabel({ as, className, children, ...props }, ref) {
+  const tag = as || "p";
+  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-page-header__label", className) }, children);
+});
+PageLabel.displayName = "Page.Label";
+
+/** 부위(h1) */
+const PageTitle = React.forwardRef(function PageTitle({ as, className, children, ...props }, ref) {
+  const tag = as || "h1";
+  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-page-header__title", className) }, children);
+});
+PageTitle.displayName = "Page.Title";
+
+/** 부위(p) */
+const PageDescription = React.forwardRef(function PageDescription({ as, className, children, ...props }, ref) {
+  const tag = as || "p";
+  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-page-header__desc", className) }, children);
+});
+PageDescription.displayName = "Page.Description";
+
+/** 부위(div) */
+const PageMeta = React.forwardRef(function PageMeta({ as, className, children, ...props }, ref) {
+  const tag = as || "div";
+  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-page-header__meta", className) }, children);
+});
+PageMeta.displayName = "Page.Meta";
+
+/** 부위(div) */
+const PageActions = React.forwardRef(function PageActions({ as, className, children, ...props }, ref) {
+  const tag = as || "div";
+  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-page-header__actions", className) }, children);
+});
+PageActions.displayName = "Page.Actions";
+
+/** 부위(div). fold="lg" 는 탐색이 서랍으로 접히는 폭을 1023px 이하로 넓힌다 */
+const PageShell = React.forwardRef(function PageShell({ as, className, children, fold, ...props }, ref) {
+  const tag = as || "div";
+  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-page-shell", {"lg":"cherrie-page-shell--fold-lg"}[fold], className) }, children);
+});
+PageShell.displayName = "Page.Shell";
+
+/** 부위(nav) */
+const PageShellNav = React.forwardRef(function PageShellNav({ as, className, children, ...props }, ref) {
+  const tag = as || "nav";
+  return h(tag, { ...(tag === "button" ? { "type": "button" } : {}), ...props, ref, className: cx("cherrie-page-shell__nav", className) }, children);
+});
+PageShellNav.displayName = "Page.ShellNav";
+
+export const Page = Object.assign(PageRoot, {
+  Body: PageBody,
+  Aside: PageAside,
+  Header: PageHeader,
+  HeaderRow: PageHeaderRow,
+  Label: PageLabel,
+  Title: PageTitle,
+  Description: PageDescription,
+  Meta: PageMeta,
+  Actions: PageActions,
+  Shell: PageShell,
+  ShellNav: PageShellNav
+});

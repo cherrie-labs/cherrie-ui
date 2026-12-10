@@ -1204,8 +1204,8 @@ export const partmap = {
           "orientation": {
             "horizontal": "cherrie-metadata--horizontal"
           },
-          "layout": {
-            "columns": "cherrie-metadata--columns"
+          "columns": {
+            "2": "cherrie-metadata--columns"
           }
         }
       },
@@ -1235,6 +1235,14 @@ export const partmap = {
         "tag": "span",
         "class": "cherrie-metadata__value",
         "in": "detail"
+      },
+      "empty": {
+        "name": "Empty",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-metadata__empty",
+        "in": "detail",
+        "note": "값이 없을 때 쓰는 자리 글자(—). aria-label 에 「없음」을 단다"
       },
       "copy": {
         "name": "Copy",
@@ -1336,6 +1344,13 @@ export const partmap = {
         "tag": "span",
         "class": "cherrie-stat__vs",
         "in": "delta"
+      },
+      "spark": {
+        "name": "Spark",
+        "design": true,
+        "class": "cherrie-stat__spark",
+        "in": "item",
+        "note": "스파크라인 자리. 안에 Chart(sparkline)를 둔다"
       },
       "sr": {
         "vnode": true,
@@ -1445,5 +1460,2013 @@ export const partmap = {
       }
     },
     "iconSlots": []
+  }
+};
+
+/** 코어 없는 부품(순수 표현 부품) 이름 → 부위 대응표 */
+export const staticPartmap = {
+  "ActionBar": {
+    "component": "ActionBar",
+    "static": true,
+    "parts": {
+      "root": {
+        "main": true,
+        "tag": "div",
+        "class": "cherrie-action-bar",
+        "note": "화면 아래에 붙이려면 data-sticky-bottom"
+      }
+    }
+  },
+  "Alert": {
+    "component": "Alert",
+    "static": true,
+    "parts": {
+      "root": {
+        "main": true,
+        "tag": "div",
+        "class": "cherrie-alert",
+        "props": {
+          "role": "status"
+        },
+        "variants": {
+          "tone": {
+            "success": "cherrie-alert--success",
+            "warning": "cherrie-alert--warning",
+            "danger": "cherrie-alert--danger"
+          },
+          "variant": {
+            "outline": "cherrie-alert--outline"
+          }
+        },
+        "states": [
+          "[role=alert]"
+        ],
+        "note": "실패·막힘은 role=\"alert\"로 바꾼다"
+      },
+      "body": {
+        "name": "Body",
+        "tag": "div",
+        "class": "cherrie-alert__body",
+        "in": "root"
+      },
+      "title": {
+        "name": "Title",
+        "tag": "div",
+        "class": "cherrie-alert__title",
+        "in": "body"
+      },
+      "text": {
+        "name": "Text",
+        "tag": "div",
+        "class": "cherrie-alert__text",
+        "in": "body"
+      },
+      "actions": {
+        "name": "Actions",
+        "tag": "div",
+        "class": "cherrie-alert__actions",
+        "in": "root"
+      }
+    }
+  },
+  "AspectRatio": {
+    "component": "AspectRatio",
+    "static": true,
+    "parts": {
+      "root": {
+        "main": true,
+        "tag": "div",
+        "class": "cherrie-aspect",
+        "variants": {
+          "ratio": {
+            "1:1": "cherrie-aspect--1-1",
+            "4:3": "cherrie-aspect--4-3",
+            "16:9": "cherrie-aspect--16-9",
+            "21:9": "cherrie-aspect--21-9"
+          }
+        }
+      },
+      "placeholder": {
+        "name": "Placeholder",
+        "tag": "span",
+        "class": "cherrie-aspect__placeholder",
+        "in": "root"
+      }
+    }
+  },
+  "Avatar": {
+    "component": "Avatar",
+    "static": true,
+    "parts": {
+      "root": {
+        "main": true,
+        "tag": "span",
+        "class": "cherrie-avatar",
+        "propsWhen": {
+          "aria-label": {
+            "role": "img"
+          }
+        },
+        "variants": {
+          "size": {
+            "sm": "cherrie-avatar--sm",
+            "lg": "cherrie-avatar--lg",
+            "xl": "cherrie-avatar--xl"
+          },
+          "more": {
+            "true": "cherrie-avatar--more"
+          }
+        },
+        "note": "글자 아바타는 aria-label 이 있을 때만 role=img 가 붙는다. 꾸밈이면 aria-hidden=\"true\" 를 단다"
+      },
+      "status": {
+        "name": "Status",
+        "tag": "span",
+        "class": "cherrie-avatar__status",
+        "props": {
+          "role": "img"
+        },
+        "variants": {
+          "status": {
+            "online": "cherrie-avatar__status--online",
+            "away": "cherrie-avatar__status--away",
+            "busy": "cherrie-avatar__status--busy"
+          }
+        },
+        "in": "root"
+      },
+      "group": {
+        "name": "Group",
+        "tag": "div",
+        "class": "cherrie-avatar-stack",
+        "props": {
+          "role": "group"
+        }
+      }
+    }
+  },
+  "Badge": {
+    "component": "Badge",
+    "static": true,
+    "parts": {
+      "root": {
+        "main": true,
+        "tag": "span",
+        "class": "cherrie-badge",
+        "variants": {
+          "tone": {
+            "success": "cherrie-badge--success",
+            "warning": "cherrie-badge--warning",
+            "danger": "cherrie-badge--danger",
+            "info": "cherrie-badge--info",
+            "accent": "cherrie-badge--accent",
+            "later": "cherrie-badge--later"
+          },
+          "variant": {
+            "subtle": "cherrie-badge--subtle"
+          },
+          "count": {
+            "true": "cherrie-badge--count"
+          },
+          "ring": {
+            "true": "cherrie-badge--ring"
+          }
+        },
+        "wrapText": {
+          "part": "text",
+          "unless": "count"
+        },
+        "note": "글자 덩어리가 하나뿐이면 Badge.Text 로 감싼다(count 변형은 제외). 말줄임은 이 감싸개가 맡는다"
+      },
+      "dot": {
+        "name": "Dot",
+        "tag": "span",
+        "class": "cherrie-badge__dot",
+        "in": "root"
+      },
+      "text": {
+        "name": "Text",
+        "tag": "span",
+        "class": "cherrie-badge__text",
+        "in": "root"
+      }
+    }
+  },
+  "Blockquote": {
+    "component": "Blockquote",
+    "static": true,
+    "parts": {
+      "root": {
+        "main": true,
+        "tag": "figure",
+        "class": "cherrie-blockquote",
+        "variants": {
+          "pull": {
+            "true": "cherrie-blockquote--pull"
+          }
+        }
+      },
+      "mark": {
+        "name": "Mark",
+        "tag": "svg",
+        "class": "cherrie-blockquote__mark",
+        "asIcon": "quotes",
+        "iconWeight": "fill",
+        "in": "root",
+        "note": "부위 자신이 아이콘(svg)이다"
+      },
+      "body": {
+        "name": "Body",
+        "tag": "blockquote",
+        "class": "cherrie-blockquote__body",
+        "in": "root"
+      },
+      "cite": {
+        "name": "Cite",
+        "tag": "figcaption",
+        "class": "cherrie-blockquote__cite",
+        "in": "root"
+      }
+    }
+  },
+  "Breadcrumb": {
+    "component": "Breadcrumb",
+    "static": true,
+    "parts": {
+      "root": {
+        "main": true,
+        "tag": "nav",
+        "class": "cherrie-breadcrumb",
+        "note": "작성자가 aria-label 을 단다"
+      },
+      "list": {
+        "name": "List",
+        "tag": "ol",
+        "class": "cherrie-breadcrumb__list",
+        "in": "root"
+      },
+      "item": {
+        "name": "Item",
+        "tag": "li",
+        "class": "cherrie-breadcrumb__item",
+        "in": "list"
+      },
+      "link": {
+        "name": "Link",
+        "tag": "a",
+        "class": "cherrie-breadcrumb__link",
+        "in": "item"
+      },
+      "sep": {
+        "name": "Separator",
+        "tag": "span",
+        "class": "cherrie-breadcrumb__sep",
+        "props": {
+          "aria-hidden": "true"
+        },
+        "in": "item"
+      },
+      "current": {
+        "name": "Current",
+        "tag": "span",
+        "class": "cherrie-breadcrumb__current",
+        "props": {
+          "aria-current": "page"
+        },
+        "in": "item"
+      },
+      "more": {
+        "name": "More",
+        "tag": "button",
+        "class": "cherrie-breadcrumb__more",
+        "in": "item"
+      }
+    }
+  },
+  "ButtonGroup": {
+    "component": "ButtonGroup",
+    "static": true,
+    "parts": {
+      "root": {
+        "main": true,
+        "tag": "div",
+        "class": "cherrie-button-group",
+        "props": {
+          "role": "group"
+        },
+        "variants": {
+          "orientation": {
+            "vertical": "cherrie-button-group--vertical"
+          }
+        },
+        "note": "작성자가 aria-label 을 단다"
+      }
+    }
+  },
+  "Button": {
+    "component": "Button",
+    "static": true,
+    "parts": {
+      "root": {
+        "main": true,
+        "tag": "button",
+        "class": "cherrie-btn",
+        "variants": {
+          "variant": {
+            "primary": "cherrie-btn--primary",
+            "key": "cherrie-btn--key",
+            "secondary": "cherrie-btn--secondary",
+            "text": "cherrie-btn--text",
+            "danger": "cherrie-btn--danger",
+            "ghost": "cherrie-btn--ghost"
+          },
+          "size": {
+            "xs": "cherrie-btn--xs",
+            "sm": "cherrie-btn--sm",
+            "lg": "cherrie-btn--lg"
+          },
+          "block": {
+            "true": "cherrie-btn--block"
+          },
+          "iconOnly": {
+            "true": "cherrie-btn--icon"
+          },
+          "pill": {
+            "true": "cherrie-btn--pill"
+          }
+        },
+        "states": [
+          "[disabled]",
+          "[aria-busy=true]"
+        ],
+        "note": "모양은 variant·size. 꺼짐은 disabled, 불러오는 중은 aria-busy"
+      },
+      "label": {
+        "name": "Label",
+        "tag": "span",
+        "class": "cherrie-btn__label",
+        "markers": [
+          "cherrie-btn__label"
+        ],
+        "in": "root",
+        "note": "불러오는 중 단추의 글자. 표시 클래스(CSS 규칙 없음)"
+      }
+    }
+  },
+  "Card": {
+    "component": "Card",
+    "static": true,
+    "parts": {
+      "root": {
+        "main": true,
+        "tag": "article",
+        "class": "cherrie-card",
+        "variants": {
+          "interactive": {
+            "true": "cherrie-card--interactive"
+          },
+          "density": {
+            "compact": "cherrie-card--compact"
+          },
+          "variant": {
+            "sunken": "cherrie-card--sunken"
+          },
+          "product": {
+            "true": "cherrie-card--product"
+          }
+        },
+        "note": "눌리는 카드는 as=\"a\" + interactive"
+      },
+      "head": {
+        "name": "Header",
+        "tag": "div",
+        "class": "cherrie-card__head",
+        "in": "root"
+      },
+      "title": {
+        "name": "Title",
+        "tag": "h3",
+        "class": "cherrie-card__title",
+        "in": "head"
+      },
+      "meta": {
+        "name": "Meta",
+        "tag": "div",
+        "class": "cherrie-card__meta",
+        "in": "head"
+      },
+      "end": {
+        "name": "End",
+        "tag": "div",
+        "class": "cherrie-card__end",
+        "in": "head"
+      },
+      "body": {
+        "name": "Body",
+        "tag": "div",
+        "class": "cherrie-card__body",
+        "in": "root"
+      },
+      "price": {
+        "name": "Price",
+        "tag": "span",
+        "class": "cherrie-card__price",
+        "in": "root"
+      },
+      "foot": {
+        "name": "Footer",
+        "tag": "div",
+        "class": "cherrie-card__foot",
+        "in": "root"
+      }
+    }
+  },
+  "Checkbox": {
+    "component": "Checkbox",
+    "static": true,
+    "parts": {
+      "root": {
+        "main": true,
+        "tag": "label",
+        "class": "cherrie-check",
+        "note": "안에 <input type=\"checkbox\">를 둔다. 켜짐·섞임은 input 의 checked·indeterminate"
+      },
+      "input": {
+        "name": "Input",
+        "tag": "input",
+        "props": {
+          "type": "checkbox"
+        },
+        "in": "root",
+        "note": "네이티브 체크박스. 섞임은 indeterminate"
+      },
+      "box": {
+        "name": "Box",
+        "tag": "span",
+        "class": "cherrie-check__box",
+        "in": "root"
+      },
+      "tick": {
+        "name": "Tick",
+        "tag": "svg",
+        "class": "cherrie-check__tick",
+        "props": {
+          "viewBox": "0 0 24 24",
+          "fill": "none",
+          "stroke": "currentColor",
+          "stroke-width": "2",
+          "stroke-linecap": "round",
+          "stroke-linejoin": "round",
+          "aria-hidden": "true"
+        },
+        "in": "box"
+      },
+      "dash": {
+        "name": "Dash",
+        "tag": "svg",
+        "class": "cherrie-check__dash",
+        "props": {
+          "viewBox": "0 0 24 24",
+          "fill": "none",
+          "stroke": "currentColor",
+          "stroke-width": "2",
+          "stroke-linecap": "round",
+          "stroke-linejoin": "round",
+          "aria-hidden": "true"
+        },
+        "in": "box"
+      },
+      "text": {
+        "name": "Text",
+        "tag": "span",
+        "class": "cherrie-check__text",
+        "in": "root"
+      },
+      "desc": {
+        "name": "Description",
+        "tag": "span",
+        "class": "cherrie-check__desc",
+        "in": "root"
+      }
+    }
+  },
+  "Cluster": {
+    "component": "Cluster",
+    "static": true,
+    "parts": {
+      "root": {
+        "main": true,
+        "tag": "div",
+        "class": "cherrie-cluster",
+        "variants": {
+          "gap": {
+            "2": "cherrie-cluster--2",
+            "4": "cherrie-cluster--4",
+            "8": "cherrie-cluster--8",
+            "12": "cherrie-cluster--12",
+            "16": "cherrie-cluster--16",
+            "24": "cherrie-cluster--24",
+            "32": "cherrie-cluster--32",
+            "tight": "cherrie-cluster--tight",
+            "item": "cherrie-cluster--item",
+            "group": "cherrie-cluster--group",
+            "block": "cherrie-cluster--block",
+            "section": "cherrie-cluster--section"
+          },
+          "justify": {
+            "start": "cherrie-cluster--start",
+            "center": "cherrie-cluster--center",
+            "end": "cherrie-cluster--end",
+            "between": "cherrie-cluster--between"
+          },
+          "align": {
+            "top": "cherrie-cluster--top",
+            "bottom": "cherrie-cluster--bottom",
+            "baseline": "cherrie-cluster--baseline"
+          },
+          "nowrap": {
+            "true": "cherrie-cluster--nowrap"
+          }
+        }
+      }
+    }
+  },
+  "Container": {
+    "component": "Container",
+    "static": true,
+    "parts": {
+      "root": {
+        "main": true,
+        "tag": "div",
+        "class": "cherrie-container",
+        "variants": {
+          "measure": {
+            "fluid": "cherrie-container--fluid",
+            "prose": "cherrie-container--prose"
+          }
+        }
+      }
+    }
+  },
+  "Divider": {
+    "component": "Divider",
+    "static": true,
+    "parts": {
+      "root": {
+        "main": true,
+        "tag": "hr",
+        "class": "cherrie-divider",
+        "variants": {
+          "variant": {
+            "strong": "cherrie-divider--strong"
+          },
+          "orientation": {
+            "vertical": "cherrie-divider--vertical"
+          },
+          "labeled": {
+            "true": "cherrie-divider--label"
+          }
+        },
+        "variantTags": {
+          "orientation": {
+            "vertical": {
+              "tag": "span",
+              "props": {
+                "role": "separator",
+                "aria-orientation": "vertical"
+              }
+            }
+          },
+          "labeled": {
+            "true": {
+              "tag": "div",
+              "props": {
+                "role": "separator"
+              }
+            }
+          }
+        },
+        "note": "가로선은 hr, 세로선은 span(role=separator, aria-orientation=vertical), 글자 든 선(labeled)은 div(role=separator). 변형이 태그를 정한다"
+      },
+      "label": {
+        "name": "Label",
+        "tag": "span",
+        "class": "cherrie-divider__label",
+        "in": "root"
+      }
+    }
+  },
+  "DoDont": {
+    "component": "DoDont",
+    "static": true,
+    "parts": {
+      "root": {
+        "main": true,
+        "tag": "div",
+        "class": "cherrie-do-dont",
+        "note": "목록으로 쓰면 as=\"ul\""
+      },
+      "item": {
+        "name": "Item",
+        "tag": "figure",
+        "class": "cherrie-do-dont__item",
+        "variants": {
+          "verdict": {
+            "do": "cherrie-do-dont__item--do",
+            "dont": "cherrie-do-dont__item--dont"
+          }
+        },
+        "markers": [
+          "cherrie-do-dont__item--do"
+        ],
+        "in": "root",
+        "note": "--do 는 표시 클래스(CSS 규칙 없음, 기본이 하기)"
+      },
+      "example": {
+        "name": "Example",
+        "tag": "div",
+        "class": "cherrie-do-dont__example",
+        "in": "item"
+      },
+      "body": {
+        "name": "Body",
+        "tag": "figcaption",
+        "class": "cherrie-do-dont__body",
+        "in": "item"
+      },
+      "verdict": {
+        "name": "Verdict",
+        "tag": "p",
+        "class": "cherrie-do-dont__verdict",
+        "in": "body"
+      },
+      "text": {
+        "name": "Text",
+        "tag": "p",
+        "class": "cherrie-do-dont__text",
+        "in": "body"
+      },
+      "list": {
+        "name": "List",
+        "tag": "ul",
+        "class": "cherrie-do-dont__list",
+        "in": "root"
+      },
+      "context": {
+        "name": "Context",
+        "tag": "p",
+        "class": "cherrie-do-dont__context",
+        "in": "root"
+      }
+    }
+  },
+  "EmptyState": {
+    "component": "EmptyState",
+    "static": true,
+    "parts": {
+      "root": {
+        "main": true,
+        "tag": "section",
+        "class": "cherrie-empty",
+        "variants": {
+          "tone": {
+            "danger": "cherrie-empty--danger"
+          },
+          "density": {
+            "compact": "cherrie-empty--compact"
+          }
+        },
+        "note": "불러오기 실패는 tone=\"danger\" + role=\"alert\""
+      },
+      "mark": {
+        "name": "Mark",
+        "tag": "div",
+        "class": "cherrie-empty__mark",
+        "variants": {
+          "art": {
+            "true": "cherrie-empty__mark--art"
+          },
+          "wiggle": {
+            "true": "cherrie-empty__mark--wiggle"
+          }
+        },
+        "in": "root"
+      },
+      "title": {
+        "name": "Title",
+        "tag": "h3",
+        "class": "cherrie-empty__title",
+        "in": "root"
+      },
+      "text": {
+        "name": "Text",
+        "tag": "p",
+        "class": "cherrie-empty__text",
+        "in": "root"
+      },
+      "actions": {
+        "name": "Actions",
+        "tag": "div",
+        "class": "cherrie-empty__actions",
+        "in": "root"
+      }
+    }
+  },
+  "Grid": {
+    "component": "Grid",
+    "static": true,
+    "parts": {
+      "root": {
+        "main": true,
+        "tag": "div",
+        "class": "cherrie-grid",
+        "variants": {
+          "columns": {
+            "2": "cherrie-grid--2",
+            "3": "cherrie-grid--3",
+            "4": "cherrie-grid--4",
+            "6": "cherrie-grid--6",
+            "12": "cherrie-grid--12",
+            "auto": "cherrie-grid--auto"
+          },
+          "gap": {
+            "8": "cherrie-grid--gap-8",
+            "12": "cherrie-grid--gap-12",
+            "16": "cherrie-grid--gap-16",
+            "24": "cherrie-grid--gap-24",
+            "32": "cherrie-grid--gap-32",
+            "section": "cherrie-grid--gap-section"
+          },
+          "top": {
+            "true": "cherrie-grid--top"
+          },
+          "alignHeads": {
+            "true": "cherrie-grid--align-heads"
+          }
+        }
+      },
+      "item": {
+        "name": "Item",
+        "tag": "div",
+        "variants": {
+          "columns": {
+            "2": "cherrie-grid__span-2",
+            "3": "cherrie-grid__span-3",
+            "4": "cherrie-grid__span-4",
+            "5": "cherrie-grid__span-5",
+            "6": "cherrie-grid__span-6",
+            "7": "cherrie-grid__span-7",
+            "8": "cherrie-grid__span-8",
+            "9": "cherrie-grid__span-9",
+            "10": "cherrie-grid__span-10",
+            "12": "cherrie-grid__span-12"
+          },
+          "full": {
+            "true": "cherrie-grid__full"
+          }
+        },
+        "in": "root"
+      }
+    }
+  },
+  "Heading": {
+    "component": "Heading",
+    "static": true,
+    "parts": {
+      "root": {
+        "main": true,
+        "tag": "h2",
+        "class": "cherrie-heading",
+        "variants": {
+          "size": {
+            "1": "cherrie-heading--1",
+            "2": "cherrie-heading--2",
+            "3": "cherrie-heading--3",
+            "4": "cherrie-heading--4",
+            "display": "cherrie-heading--display",
+            "display-lg": "cherrie-heading--display-lg"
+          }
+        },
+        "note": "글자 크기는 size, 문서 개요 단계는 as(\"h1\" …)로 정한다"
+      },
+      "eyebrow": {
+        "name": "Eyebrow",
+        "tag": "p",
+        "class": "cherrie-heading__eyebrow"
+      },
+      "desc": {
+        "name": "Description",
+        "tag": "p",
+        "class": "cherrie-heading__desc"
+      },
+      "group": {
+        "name": "Group",
+        "tag": "div",
+        "class": "cherrie-heading-group"
+      },
+      "row": {
+        "name": "Row",
+        "tag": "div",
+        "class": "cherrie-heading-row"
+      },
+      "actions": {
+        "name": "Actions",
+        "tag": "div",
+        "class": "cherrie-heading-row__actions",
+        "in": "row"
+      }
+    }
+  },
+  "Kbd": {
+    "component": "Kbd",
+    "static": true,
+    "parts": {
+      "root": {
+        "main": true,
+        "tag": "kbd",
+        "class": "cherrie-kbd",
+        "variants": {
+          "size": {
+            "sm": "cherrie-kbd--sm",
+            "lg": "cherrie-kbd--lg"
+          }
+        }
+      },
+      "combo": {
+        "name": "Combo",
+        "tag": "span",
+        "class": "cherrie-kbd-combo"
+      },
+      "sep": {
+        "name": "Separator",
+        "tag": "span",
+        "class": "cherrie-kbd-combo__sep",
+        "props": {
+          "aria-hidden": "true"
+        },
+        "in": "combo"
+      }
+    }
+  },
+  "Lines": {
+    "component": "Lines",
+    "static": true,
+    "parts": {
+      "root": {
+        "main": true,
+        "tag": "div",
+        "class": "cherrie-lines",
+        "note": "쪽 여백과 본문 폭은 data-pad·data-gap 으로 준다"
+      }
+    }
+  },
+  "Link": {
+    "component": "Link",
+    "static": true,
+    "parts": {
+      "root": {
+        "main": true,
+        "tag": "a",
+        "class": "cherrie-link",
+        "variants": {
+          "tone": {
+            "subtle": "cherrie-link--subtle"
+          },
+          "more": {
+            "true": "cherrie-link--more"
+          },
+          "external": {
+            "true": "cherrie-link--external"
+          }
+        },
+        "note": "바깥 링크는 external + target=\"_blank\" rel=\"noopener\""
+      },
+      "ext": {
+        "name": "ExternalMark",
+        "tag": "span",
+        "class": "cherrie-link__ext",
+        "props": {
+          "aria-hidden": "true"
+        },
+        "in": "root"
+      }
+    }
+  },
+  "Page": {
+    "component": "Page",
+    "static": true,
+    "parts": {
+      "root": {
+        "main": true,
+        "tag": "div",
+        "class": "cherrie-page",
+        "note": "틀·폭·밀도는 data-frame·data-width·data-density 로 준다. 본문 영역이면 as=\"main\""
+      },
+      "body": {
+        "name": "Body",
+        "tag": "div",
+        "class": "cherrie-page__body",
+        "in": "root"
+      },
+      "aside": {
+        "name": "Aside",
+        "tag": "aside",
+        "class": "cherrie-page__aside",
+        "variants": {
+          "side": {
+            "end": "cherrie-page__aside--end"
+          }
+        },
+        "in": "root"
+      },
+      "header": {
+        "name": "Header",
+        "tag": "header",
+        "class": "cherrie-page-header",
+        "in": "root"
+      },
+      "headerRow": {
+        "name": "HeaderRow",
+        "tag": "div",
+        "class": "cherrie-page-header__row",
+        "in": "header"
+      },
+      "label": {
+        "name": "Label",
+        "tag": "p",
+        "class": "cherrie-page-header__label",
+        "in": "header"
+      },
+      "title": {
+        "name": "Title",
+        "tag": "h1",
+        "class": "cherrie-page-header__title",
+        "in": "headerRow"
+      },
+      "desc": {
+        "name": "Description",
+        "tag": "p",
+        "class": "cherrie-page-header__desc",
+        "in": "header"
+      },
+      "meta": {
+        "name": "Meta",
+        "tag": "div",
+        "class": "cherrie-page-header__meta",
+        "in": "header"
+      },
+      "actions": {
+        "name": "Actions",
+        "tag": "div",
+        "class": "cherrie-page-header__actions",
+        "in": "headerRow"
+      },
+      "shell": {
+        "name": "Shell",
+        "tag": "div",
+        "class": "cherrie-page-shell",
+        "variants": {
+          "fold": {
+            "lg": "cherrie-page-shell--fold-lg"
+          }
+        },
+        "note": "fold=\"lg\" 는 탐색이 서랍으로 접히는 폭을 1023px 이하로 넓힌다"
+      },
+      "shellNav": {
+        "name": "ShellNav",
+        "tag": "nav",
+        "class": "cherrie-page-shell__nav",
+        "in": "shell"
+      }
+    }
+  },
+  "Progress": {
+    "component": "Progress",
+    "static": true,
+    "parts": {
+      "root": {
+        "main": true,
+        "tag": "div",
+        "class": "cherrie-progress",
+        "props": {
+          "role": "progressbar"
+        },
+        "propsWhen": {
+          "aria-valuenow": {
+            "aria-valuemin": "0",
+            "aria-valuemax": "100"
+          }
+        },
+        "variants": {
+          "tone": {
+            "success": "cherrie-progress--success",
+            "warning": "cherrie-progress--warning",
+            "danger": "cherrie-progress--danger"
+          },
+          "size": {
+            "sm": "cherrie-progress--sm"
+          },
+          "indeterminate": {
+            "true": "cherrie-progress--indeterminate"
+          }
+        },
+        "states": [
+          "[aria-valuenow]"
+        ],
+        "note": "작성자가 aria-label 또는 aria-labelledby 와 aria-valuenow 를 단다. 막대 폭은 Bar 의 style"
+      },
+      "bar": {
+        "name": "Bar",
+        "tag": "div",
+        "class": "cherrie-progress__bar",
+        "in": "root"
+      },
+      "field": {
+        "name": "Field",
+        "tag": "div",
+        "class": "cherrie-progress-field"
+      },
+      "head": {
+        "name": "FieldHead",
+        "tag": "div",
+        "class": "cherrie-progress-field__head",
+        "in": "field"
+      },
+      "label": {
+        "name": "FieldLabel",
+        "tag": "span",
+        "class": "cherrie-progress-field__label",
+        "in": "head"
+      },
+      "value": {
+        "name": "FieldValue",
+        "tag": "span",
+        "class": "cherrie-progress-field__value",
+        "in": "head"
+      },
+      "track": {
+        "name": "Track",
+        "tag": "div",
+        "class": "cherrie-progress-track",
+        "in": "field"
+      },
+      "mark": {
+        "name": "Mark",
+        "tag": "span",
+        "class": "cherrie-progress__mark",
+        "props": {
+          "aria-hidden": "true"
+        },
+        "in": "track"
+      },
+      "markLabel": {
+        "name": "MarkLabel",
+        "tag": "span",
+        "class": "cherrie-progress__mark-label",
+        "in": "track"
+      },
+      "steps": {
+        "name": "Steps",
+        "tag": "ol",
+        "class": "cherrie-progress-steps"
+      },
+      "step": {
+        "name": "Step",
+        "tag": "li",
+        "class": "cherrie-progress-steps__step",
+        "states": [
+          "[data-status=done]",
+          "[aria-current=step]"
+        ],
+        "in": "steps"
+      }
+    }
+  },
+  "Prose": {
+    "component": "Prose",
+    "static": true,
+    "parts": {
+      "root": {
+        "main": true,
+        "tag": "div",
+        "class": "cherrie-prose",
+        "variants": {
+          "size": {
+            "sm": "cherrie-prose--sm"
+          },
+          "nested": {
+            "true": "cherrie-prose--nested"
+          },
+          "raw": {
+            "true": "cherrie-prose--raw"
+          }
+        },
+        "note": "마크다운이 바꾼 HTML 이나 글 덩어리를 읽는 글 스타일로 감싼다"
+      },
+      "anchor": {
+        "name": "Anchor",
+        "tag": "a",
+        "class": "cherrie-prose__anchor",
+        "in": "root"
+      },
+      "titleNote": {
+        "name": "TitleNote",
+        "tag": "span",
+        "class": "cherrie-prose__title-note",
+        "in": "root",
+        "note": "따옴표 제목을 요소 뒤 「(설명)」 글자로 붙인다"
+      },
+      "scroll": {
+        "name": "Scroll",
+        "tag": "div",
+        "class": "cherrie-prose__scroll",
+        "in": "root"
+      }
+    }
+  },
+  "Radio": {
+    "component": "Radio",
+    "static": true,
+    "parts": {
+      "root": {
+        "main": true,
+        "tag": "label",
+        "class": "cherrie-radio",
+        "note": "안에 <input type=\"radio\">를 둔다"
+      },
+      "input": {
+        "name": "Input",
+        "tag": "input",
+        "props": {
+          "type": "radio"
+        },
+        "in": "root",
+        "note": "네이티브 라디오"
+      },
+      "dot": {
+        "name": "Dot",
+        "tag": "span",
+        "class": "cherrie-radio__dot",
+        "in": "root"
+      }
+    }
+  },
+  "SectionSummary": {
+    "component": "SectionSummary",
+    "static": true,
+    "parts": {
+      "root": {
+        "main": true,
+        "tag": "nav",
+        "class": "cherrie-section-summary",
+        "note": "작성자가 aria-label 을 단다"
+      },
+      "list": {
+        "name": "List",
+        "tag": "ul",
+        "class": "cherrie-section-summary__list",
+        "in": "root"
+      },
+      "item": {
+        "name": "Item",
+        "tag": "a",
+        "class": "cherrie-section-summary__item",
+        "variants": {
+          "tone": {
+            "danger": "cherrie-section-summary__item--danger",
+            "warning": "cherrie-section-summary__item--warning",
+            "info": "cherrie-section-summary__item--info",
+            "success": "cherrie-section-summary__item--success"
+          },
+          "empty": {
+            "true": "cherrie-section-summary__item--empty"
+          }
+        },
+        "in": "list"
+      },
+      "count": {
+        "name": "Count",
+        "tag": "span",
+        "class": "cherrie-section-summary__count",
+        "in": "item"
+      },
+      "label": {
+        "name": "Label",
+        "tag": "span",
+        "class": "cherrie-section-summary__label",
+        "in": "item"
+      }
+    }
+  },
+  "Section": {
+    "component": "Section",
+    "static": true,
+    "parts": {
+      "root": {
+        "main": true,
+        "tag": "section",
+        "class": "cherrie-section",
+        "variants": {
+          "divided": {
+            "true": "cherrie-section--divided"
+          }
+        },
+        "note": "작성자가 aria-labelledby 로 제목과 잇는다"
+      },
+      "header": {
+        "name": "Header",
+        "tag": "div",
+        "class": "cherrie-section__header",
+        "in": "root"
+      },
+      "heading": {
+        "name": "Heading",
+        "tag": "div",
+        "class": "cherrie-section__heading",
+        "in": "header"
+      },
+      "eyebrow": {
+        "name": "Eyebrow",
+        "tag": "p",
+        "class": "cherrie-section__eyebrow",
+        "in": "heading"
+      },
+      "titleline": {
+        "name": "Titleline",
+        "tag": "div",
+        "class": "cherrie-section__titleline",
+        "in": "heading"
+      },
+      "title": {
+        "name": "Title",
+        "tag": "h2",
+        "class": "cherrie-section__title",
+        "in": "titleline"
+      },
+      "count": {
+        "name": "Count",
+        "tag": "span",
+        "class": "cherrie-section__count",
+        "in": "titleline"
+      },
+      "desc": {
+        "name": "Description",
+        "tag": "p",
+        "class": "cherrie-section__desc",
+        "in": "heading"
+      },
+      "actions": {
+        "name": "Actions",
+        "tag": "div",
+        "class": "cherrie-section__actions",
+        "in": "header"
+      },
+      "none": {
+        "name": "None",
+        "tag": "p",
+        "class": "cherrie-section__none",
+        "in": "root",
+        "note": "내용이 없을 때의 한 줄"
+      }
+    }
+  },
+  "SelectableCard": {
+    "component": "SelectableCard",
+    "static": true,
+    "parts": {
+      "root": {
+        "main": true,
+        "tag": "label",
+        "class": "cherrie-selectable-card",
+        "variants": {
+          "check": {
+            "true": "cherrie-selectable-card--check"
+          }
+        },
+        "note": "안에 SelectableCard.Input(라디오·체크박스)을 둔다"
+      },
+      "list": {
+        "name": "List",
+        "tag": "ul",
+        "class": "cherrie-selectable-card__list",
+        "in": "root",
+        "note": "카드 안 짧은 목록"
+      },
+      "input": {
+        "name": "Input",
+        "tag": "input",
+        "class": "cherrie-selectable-card__input",
+        "props": {
+          "type": "radio"
+        },
+        "in": "root",
+        "note": "기본은 라디오. 체크박스 카드는 type=\"checkbox\""
+      },
+      "body": {
+        "name": "Body",
+        "tag": "span",
+        "class": "cherrie-selectable-card__body",
+        "in": "root"
+      },
+      "head": {
+        "name": "Header",
+        "tag": "span",
+        "class": "cherrie-selectable-card__head",
+        "in": "body"
+      },
+      "price": {
+        "name": "Price",
+        "tag": "span",
+        "class": "cherrie-selectable-card__price",
+        "in": "head"
+      },
+      "desc": {
+        "name": "Description",
+        "tag": "span",
+        "class": "cherrie-selectable-card__desc",
+        "in": "body"
+      },
+      "mark": {
+        "name": "Mark",
+        "tag": "span",
+        "class": "cherrie-selectable-card__mark",
+        "props": {
+          "aria-hidden": "true"
+        },
+        "in": "root"
+      },
+      "group": {
+        "name": "Group",
+        "tag": "fieldset",
+        "class": "cherrie-selectable-card-group"
+      }
+    }
+  },
+  "Skeleton": {
+    "component": "Skeleton",
+    "static": true,
+    "parts": {
+      "root": {
+        "main": true,
+        "tag": "span",
+        "class": "cherrie-skeleton",
+        "variants": {
+          "shape": {
+            "circle": "cherrie-skeleton--circle",
+            "title": "cherrie-skeleton--title",
+            "text": "cherrie-skeleton--text",
+            "block": "cherrie-skeleton--block"
+          }
+        }
+      }
+    }
+  },
+  "Spinner": {
+    "component": "Spinner",
+    "static": true,
+    "parts": {
+      "root": {
+        "main": true,
+        "tag": "span",
+        "class": "cherrie-spinner",
+        "props": {
+          "aria-hidden": "true"
+        },
+        "variants": {
+          "size": {
+            "md": "cherrie-spinner--md",
+            "lg": "cherrie-spinner--lg",
+            "xl": "cherrie-spinner--xl"
+          },
+          "accent": {
+            "true": "cherrie-spinner--accent"
+          }
+        }
+      }
+    }
+  },
+  "Stack": {
+    "component": "Stack",
+    "static": true,
+    "parts": {
+      "root": {
+        "main": true,
+        "tag": "div",
+        "class": "cherrie-stack",
+        "variants": {
+          "gap": {
+            "2": "cherrie-stack--2",
+            "4": "cherrie-stack--4",
+            "8": "cherrie-stack--8",
+            "12": "cherrie-stack--12",
+            "16": "cherrie-stack--16",
+            "24": "cherrie-stack--24",
+            "32": "cherrie-stack--32",
+            "tight": "cherrie-stack--tight",
+            "item": "cherrie-stack--item",
+            "group": "cherrie-stack--group",
+            "block": "cherrie-stack--block",
+            "section": "cherrie-stack--section"
+          },
+          "align": {
+            "start": "cherrie-stack--start",
+            "center": "cherrie-stack--center",
+            "end": "cherrie-stack--end",
+            "stretch": "cherrie-stack--stretch"
+          }
+        }
+      }
+    }
+  },
+  "StatusBar": {
+    "component": "StatusBar",
+    "static": true,
+    "parts": {
+      "root": {
+        "main": true,
+        "tag": "div",
+        "class": "cherrie-status-bar",
+        "props": {
+          "role": "img"
+        },
+        "variants": {
+          "size": {
+            "lg": "cherrie-status-bar--lg"
+          }
+        },
+        "note": "작성자가 수치를 말하는 aria-label 을 단다"
+      },
+      "seg": {
+        "name": "Segment",
+        "tag": "i",
+        "class": "cherrie-status-bar__seg",
+        "variants": {
+          "tone": {
+            "success": "cherrie-status-bar__seg--success",
+            "warning": "cherrie-status-bar__seg--warning",
+            "danger": "cherrie-status-bar__seg--danger",
+            "info": "cherrie-status-bar__seg--info",
+            "later": "cherrie-status-bar__seg--later"
+          }
+        },
+        "in": "root"
+      },
+      "legend": {
+        "name": "Legend",
+        "tag": "ul",
+        "class": "cherrie-status-bar__legend"
+      },
+      "key": {
+        "name": "Key",
+        "tag": "li",
+        "class": "cherrie-status-bar__key",
+        "variants": {
+          "tone": {
+            "success": "cherrie-status-bar__key--success",
+            "warning": "cherrie-status-bar__key--warning",
+            "danger": "cherrie-status-bar__key--danger",
+            "info": "cherrie-status-bar__key--info",
+            "later": "cherrie-status-bar__key--later"
+          }
+        },
+        "in": "legend"
+      },
+      "n": {
+        "name": "Count",
+        "tag": "span",
+        "class": "cherrie-status-bar__n",
+        "in": "key"
+      },
+      "field": {
+        "name": "Field",
+        "tag": "div",
+        "class": "cherrie-status-bar-field"
+      },
+      "fieldValue": {
+        "name": "FieldValue",
+        "tag": "span",
+        "class": "cherrie-status-bar-field__value",
+        "in": "field"
+      }
+    }
+  },
+  "StatusDot": {
+    "component": "StatusDot",
+    "static": true,
+    "parts": {
+      "root": {
+        "main": true,
+        "tag": "span",
+        "class": "cherrie-status-dot",
+        "propsWhen": {
+          "!aria-label": {
+            "aria-hidden": "true"
+          }
+        },
+        "variants": {
+          "tone": {
+            "success": "cherrie-status-dot--success",
+            "warning": "cherrie-status-dot--warning",
+            "danger": "cherrie-status-dot--danger",
+            "info": "cherrie-status-dot--info",
+            "neutral": "cherrie-status-dot--neutral",
+            "key": "cherrie-status-dot--key"
+          },
+          "size": {
+            "sm": "cherrie-status-dot--sm",
+            "lg": "cherrie-status-dot--lg"
+          },
+          "hollow": {
+            "true": "cherrie-status-dot--hollow"
+          },
+          "live": {
+            "true": "cherrie-status-dot--live"
+          }
+        },
+        "note": "꾸밈이면 aria-hidden 이 붙고, 점만 뜻을 나르면 aria-label 과 role=\"img\"를 단다(aria-label 이 있으면 aria-hidden 이 붙지 않는다)"
+      },
+      "wrap": {
+        "name": "Status",
+        "tag": "span",
+        "class": "cherrie-status",
+        "variants": {
+          "size": {
+            "sm": "cherrie-status--sm"
+          }
+        },
+        "note": "점과 글자를 한 줄로 묶는다"
+      }
+    }
+  },
+  "Switch": {
+    "component": "Switch",
+    "static": true,
+    "parts": {
+      "root": {
+        "main": true,
+        "tag": "label",
+        "class": "cherrie-switch",
+        "note": "안에 <input type=\"checkbox\" role=\"switch\">를 둔다. 켜짐은 input 의 checked"
+      },
+      "input": {
+        "name": "Input",
+        "tag": "input",
+        "props": {
+          "type": "checkbox",
+          "role": "switch"
+        },
+        "in": "root",
+        "note": "네이티브 체크박스. role=\"switch\"가 기본이다"
+      },
+      "track": {
+        "name": "Track",
+        "tag": "span",
+        "class": "cherrie-switch__track",
+        "in": "root"
+      }
+    }
+  },
+  "Table": {
+    "component": "Table",
+    "static": true,
+    "parts": {
+      "root": {
+        "main": true,
+        "tag": "table",
+        "class": "cherrie-table",
+        "variants": {
+          "density": {
+            "compact": "cherrie-table--compact",
+            "comfortable": "cherrie-table--comfortable"
+          },
+          "fixed": {
+            "true": "cherrie-table--fixed"
+          },
+          "single": {
+            "true": "cherrie-table--single"
+          },
+          "stack": {
+            "true": "cherrie-table--stack"
+          }
+        },
+        "note": "가로로 넘치면 Table.Wrap 으로 감싼다"
+      },
+      "wrap": {
+        "name": "Wrap",
+        "tag": "div",
+        "class": "cherrie-table-wrap",
+        "variants": {
+          "scroll": {
+            "true": "cherrie-table-wrap--scroll"
+          },
+          "stack": {
+            "true": "cherrie-table-wrap--stack"
+          }
+        }
+      },
+      "head": {
+        "name": "Head",
+        "tag": "thead",
+        "in": "root"
+      },
+      "body": {
+        "name": "Body",
+        "tag": "tbody",
+        "in": "root"
+      },
+      "row": {
+        "name": "Row",
+        "tag": "tr",
+        "variants": {
+          "interactive": {
+            "true": "cherrie-table__row--interactive"
+          }
+        },
+        "in": "root"
+      },
+      "th": {
+        "name": "HeaderCell",
+        "tag": "th",
+        "props": {
+          "scope": "col"
+        },
+        "variants": {
+          "column": {
+            "primary": "cherrie-table__primary",
+            "num": "cherrie-table__num",
+            "select": "cherrie-table__select",
+            "actions": "cherrie-table__actions",
+            "nowrap": "cherrie-table__nowrap"
+          },
+          "sticky": {
+            "true": "cherrie-table__sticky"
+          }
+        },
+        "states": [
+          "[aria-sort]"
+        ],
+        "in": "row"
+      },
+      "cell": {
+        "name": "Cell",
+        "tag": "td",
+        "variants": {
+          "column": {
+            "primary": "cherrie-table__primary",
+            "num": "cherrie-table__num",
+            "select": "cherrie-table__select",
+            "actions": "cherrie-table__actions",
+            "nowrap": "cherrie-table__nowrap",
+            "muted": "cherrie-table__muted",
+            "danger": "cherrie-table__danger"
+          },
+          "sticky": {
+            "true": "cherrie-table__sticky"
+          }
+        },
+        "in": "row"
+      },
+      "sort": {
+        "name": "Sort",
+        "tag": "button",
+        "class": "cherrie-table__sort",
+        "in": "th"
+      },
+      "expand": {
+        "name": "Expand",
+        "tag": "button",
+        "class": "cherrie-table__expand",
+        "states": [
+          "[aria-expanded]"
+        ],
+        "in": "cell"
+      },
+      "primary": {
+        "name": "Primary",
+        "tag": "span",
+        "class": "cherrie-table__primary",
+        "in": "cell"
+      },
+      "sub": {
+        "name": "Sub",
+        "tag": "span",
+        "class": "cherrie-table__sub",
+        "in": "cell"
+      },
+      "truncate": {
+        "name": "Truncate",
+        "tag": "span",
+        "class": "cherrie-table__truncate",
+        "in": "cell"
+      },
+      "sortUp": {
+        "name": "SortUp",
+        "tag": "polyline",
+        "class": "cherrie-table__sort-up",
+        "props": {
+          "points": "7 9 12 4 17 9"
+        },
+        "in": "sort",
+        "note": "정렬 화살표 svg 안의 위쪽 선(aria-sort 에 따라 켜짐)"
+      },
+      "sortDown": {
+        "name": "SortDown",
+        "tag": "polyline",
+        "class": "cherrie-table__sort-down",
+        "props": {
+          "points": "7 15 12 20 17 15"
+        },
+        "in": "sort",
+        "note": "정렬 화살표 svg 안의 아래쪽 선"
+      },
+      "detail": {
+        "name": "Detail",
+        "tag": "tr",
+        "class": "cherrie-table__detail",
+        "in": "body",
+        "note": "펼침 행"
+      },
+      "empty": {
+        "name": "Empty",
+        "tag": "tr",
+        "class": "cherrie-table__empty",
+        "in": "body",
+        "note": "빈 상태 행"
+      },
+      "loading": {
+        "name": "Loading",
+        "tag": "tr",
+        "class": "cherrie-table__loading",
+        "in": "body",
+        "note": "불러오는 중 행"
+      },
+      "group": {
+        "name": "Group",
+        "tag": "tr",
+        "class": "cherrie-table__group",
+        "in": "body",
+        "note": "묶음 제목 행"
+      },
+      "groupName": {
+        "name": "GroupName",
+        "tag": "span",
+        "class": "cherrie-table__group-name",
+        "in": "group"
+      }
+    }
+  },
+  "Tag": {
+    "component": "Tag",
+    "static": true,
+    "parts": {
+      "root": {
+        "main": true,
+        "tag": "span",
+        "class": "cherrie-tag",
+        "variants": {
+          "filter": {
+            "true": "cherrie-tag--filter"
+          }
+        },
+        "states": [
+          "[aria-pressed]"
+        ],
+        "note": "거르개 태그는 as=\"button\" + filter + aria-pressed"
+      },
+      "n": {
+        "name": "Count",
+        "tag": "span",
+        "class": "cherrie-tag__n",
+        "in": "root"
+      },
+      "text": {
+        "name": "Text",
+        "tag": "span",
+        "class": "cherrie-tag__text",
+        "in": "root",
+        "note": "긴 글을 말줄임하는 감싸개"
+      },
+      "remove": {
+        "name": "Remove",
+        "tag": "button",
+        "class": "cherrie-tag__remove",
+        "note": "작성자가 aria-label 을 단다",
+        "in": "root"
+      },
+      "group": {
+        "name": "Group",
+        "tag": "div",
+        "class": "cherrie-tag-group"
+      }
+    }
+  },
+  "TextField": {
+    "component": "TextField",
+    "static": true,
+    "parts": {
+      "root": {
+        "main": true,
+        "tag": "input",
+        "class": "cherrie-input",
+        "allowNative": [
+          "size"
+        ],
+        "variants": {
+          "size": {
+            "sm": "cherrie-input--sm",
+            "lg": "cherrie-input--lg"
+          }
+        },
+        "states": [
+          "[aria-invalid=true]",
+          "[disabled]"
+        ],
+        "note": "크기 변형 prop size 가 input 의 네이티브 size(글자 수)를 대신한다(타입에서 네이티브 size 를 뺀다). 여러 줄은 as=\"textarea\". 검사는 폼의 data-cherrie=\"field-validate\"(field.js)가 따로 한다"
+      },
+      "field": {
+        "name": "Field",
+        "tag": "div",
+        "class": "cherrie-field",
+        "variants": {
+          "measure": {
+            "short": "cherrie-field--short",
+            "medium": "cherrie-field--medium"
+          }
+        }
+      },
+      "label": {
+        "name": "Label",
+        "tag": "label",
+        "class": "cherrie-field__label",
+        "in": "field"
+      },
+      "opt": {
+        "name": "Optional",
+        "tag": "span",
+        "class": "cherrie-field__opt",
+        "in": "label"
+      },
+      "help": {
+        "name": "Help",
+        "tag": "div",
+        "class": "cherrie-field__help",
+        "in": "field"
+      },
+      "error": {
+        "name": "Error",
+        "tag": "div",
+        "class": "cherrie-field__error",
+        "in": "field"
+      },
+      "count": {
+        "name": "Count",
+        "tag": "div",
+        "class": "cherrie-field__count",
+        "in": "field"
+      },
+      "wrap": {
+        "name": "Wrap",
+        "tag": "div",
+        "class": "cherrie-input-wrap",
+        "in": "field"
+      },
+      "wrapEnd": {
+        "name": "WrapEnd",
+        "tag": "span",
+        "class": "cherrie-input-wrap__end",
+        "in": "wrap"
+      }
+    }
+  },
+  "Text": {
+    "component": "Text",
+    "static": true,
+    "parts": {
+      "root": {
+        "main": true,
+        "tag": "p",
+        "class": "cherrie-text",
+        "variants": {
+          "size": {
+            "sm": "cherrie-text--sm",
+            "lg": "cherrie-text--lg",
+            "caption": "cherrie-text--caption"
+          },
+          "tone": {
+            "muted": "cherrie-text--muted",
+            "subtle": "cherrie-text--subtle",
+            "danger": "cherrie-text--danger",
+            "success": "cherrie-text--success"
+          },
+          "weight": {
+            "medium": "cherrie-text--medium",
+            "strong": "cherrie-text--strong"
+          },
+          "meta": {
+            "true": "cherrie-text--meta"
+          },
+          "truncate": {
+            "true": "cherrie-text--truncate"
+          },
+          "tabular": {
+            "true": "cherrie-text--tabular"
+          },
+          "prose": {
+            "true": "cherrie-text--prose"
+          },
+          "clamp": {
+            "2": "cherrie-text--clamp-2",
+            "3": "cherrie-text--clamp-3"
+          }
+        }
+      },
+      "style": {
+        "name": "Style",
+        "tag": "span",
+        "variants": {
+          "tone": {
+            "muted": "cherrie-text--muted",
+            "subtle": "cherrie-text--subtle",
+            "danger": "cherrie-text--danger",
+            "success": "cherrie-text--success"
+          },
+          "weight": {
+            "medium": "cherrie-text--medium",
+            "strong": "cherrie-text--strong"
+          },
+          "meta": {
+            "true": "cherrie-text--meta"
+          },
+          "tabular": {
+            "true": "cherrie-text--tabular"
+          }
+        },
+        "note": "기본 글꼴 클래스 없이 글자 꾸밈만 입힌다(다른 부품 요소에 얹는 용도)"
+      }
+    }
+  },
+  "Timeline": {
+    "component": "Timeline",
+    "static": true,
+    "parts": {
+      "root": {
+        "main": true,
+        "tag": "ol",
+        "class": "cherrie-timeline"
+      },
+      "item": {
+        "name": "Item",
+        "tag": "li",
+        "class": "cherrie-timeline__item",
+        "variants": {
+          "tone": {
+            "info": "cherrie-timeline__item--info",
+            "success": "cherrie-timeline__item--success",
+            "warning": "cherrie-timeline__item--warning",
+            "danger": "cherrie-timeline__item--danger"
+          }
+        },
+        "states": [
+          "[aria-current=step]"
+        ],
+        "in": "root"
+      },
+      "dot": {
+        "name": "Dot",
+        "tag": "span",
+        "class": "cherrie-timeline__dot",
+        "in": "item"
+      },
+      "body": {
+        "name": "Body",
+        "tag": "div",
+        "class": "cherrie-timeline__body",
+        "in": "item"
+      },
+      "time": {
+        "name": "Time",
+        "tag": "time",
+        "class": "cherrie-timeline__time",
+        "in": "body"
+      },
+      "title": {
+        "name": "Title",
+        "tag": "p",
+        "class": "cherrie-timeline__title",
+        "in": "body"
+      },
+      "desc": {
+        "name": "Description",
+        "tag": "p",
+        "class": "cherrie-timeline__desc",
+        "in": "body"
+      },
+      "who": {
+        "name": "Who",
+        "tag": "span",
+        "class": "cherrie-timeline__who",
+        "in": "body"
+      }
+    }
   }
 };

@@ -16,7 +16,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add <부품
 
 설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 부품 짝 문서마다 「불러올 파일」에 그 부품만 담은 `<link>`·`<script>` 두 줄이 있다. 부품을 여럿 쓰면 부품마다 줄을 따로 넣지 않고 한 묶음으로 합친다. 각 부품 짝 문서의 묶음 주소에서 쉼표로 가른 `gh/…` 항목을 모아 같은 항목은 한 번만 두고, CSS 는 `tokens.min.css`를 맨 앞에 두고 나머지 `css/…`를 파일 이름 차례로, JS 는 `js/00-core.min.js`, `icons/…`(이름 차례), `js/01-icons.min.js`, 나머지 `js/…`(파일 이름 차례) 순으로 잇는다. 한 주소가 8,000자를 넘으면 차례를 지킨 채 두 주소로 나눠 `<link>`·`<script>`를 한 줄씩 더 둔다. CSS 와 JS 를 한 주소에 섞지 않는다(jsDelivr 가 400 을 돌려준다). 문서 사이트 [시작하기](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/getting-started.md)의 「쓰는 부품만 불러오기」 칸이 같은 규칙으로 주소를 만든다. 부품마다 쓰는 파일 목록은 <https://yjun1806.github.io/armatura/dist/parts.json>의 `components`다. 전체 압축판은 CSS 42.1KB · JS 118.8KB(brotli)이다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 부품 짝 문서마다 「불러올 파일」에 그 부품만 담은 `<link>`·`<script>` 두 줄이 있다. 부품을 여럿 쓰면 부품마다 줄을 따로 넣지 않고 한 묶음으로 합친다. 각 부품 짝 문서의 묶음 주소에서 쉼표로 가른 `gh/…` 항목을 모아 같은 항목은 한 번만 두고, CSS 는 `tokens.min.css`를 맨 앞에 두고 나머지 `css/…`를 파일 이름 차례로, JS 는 `js/00-core.min.js`, `icons/…`(이름 차례), `js/01-icons.min.js`, 나머지 `js/…`(파일 이름 차례) 순으로 잇는다. 한 주소가 8,000자를 넘으면 차례를 지킨 채 두 주소로 나눠 `<link>`·`<script>`를 한 줄씩 더 둔다. CSS 와 JS 를 한 주소에 섞지 않는다(jsDelivr 가 400 을 돌려준다). 문서 사이트 [시작하기](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/getting-started.md)의 「쓰는 부품만 불러오기」 칸이 같은 규칙으로 주소를 만든다. 부품마다 쓰는 파일 목록은 <https://yjun1806.github.io/armatura/dist/parts.json>의 `components`다. 전체 압축판은 CSS 42.0KB · JS 118.8KB(brotli)이다.
 
 묶음에 드는 아이콘은 부품 미리보기에 나온 것뿐이다. 제품 마크업이 다른 아이콘(`data-icon="<이름>"`)을 쓰면 설치 명령에는 `--icons <이름,…>`을 붙이고, 묶음 주소에는 JS 묶음 주소의 `js/01-icons.min.js` 항목 바로 앞에 `gh/…/dist/parts/icons/<이름>.min.js` 항목을 같은 판으로 더한다(아이콘끼리는 이름 차례). 더하지 않으면 그 아이콘은 빈 `<i>`로 남고 콘솔에 경고(`Armatura: 없는 아이콘 <이름>`)만 찍힌다. 저장소에서는 `python3 scripts/parts.py <부품,…> --icons <이름,…> --tag v<판>`이 아이콘까지 넣은 주소를 만들고, 문서 사이트 시작하기 「쓰는 부품만 불러오기」의 「더 쓸 아이콘」 칸도 같다.
 
@@ -129,7 +129,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add <부품
 
 ### display-lg
 
-56px / 64px · 700 · -0.035em. 랜딩 첫 제목. 한 화면에 하나만. 599px 이하 화면에서는 좁은 화면의 `display`와 같은 31px / 38px로 내린다. 그래야 390 폭에서 열 자리 숫자·짧은 제목이 한 글자만 다음 줄로 넘어가지 않고, 쪽 제목보다 커지지 않는다.
+56px / 64px · 700 · -0.035em. 랜딩 첫 제목. 한 화면에 하나만. 640px 미만 화면에서는 좁은 화면의 `display`와 같은 31px / 38px로 내린다. 그래야 390 폭에서 열 자리 숫자·짧은 제목이 한 글자만 다음 줄로 넘어가지 않고, 쪽 제목보다 커지지 않는다.
 
 ```html
 <p class="cherrie-type-display-lg">98%</p>
@@ -137,7 +137,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add <부품
 
 ### display
 
-36px / 44px · 700 · -0.03em. 답 숫자를 담은 화면 제목(「오늘 출고할 주문 9건」)·첫 화면의 큰 숫자. 숫자에는 `tabular-nums`를 켠다. 599px 이하 화면에서는 31px / 38px.
+36px / 44px · 700 · -0.03em. 답 숫자를 담은 화면 제목(「오늘 출고할 주문 9건」)·첫 화면의 큰 숫자. 숫자에는 `tabular-nums`를 켠다. 640px 미만 화면에서는 31px / 38px.
 
 ```html
 <p class="cherrie-type-display">1,284건 · 98.2%</p>
@@ -145,7 +145,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add <부품
 
 ### heading-1
 
-26px / 32px · 700 · -0.02em. 화면 제목 h1. 599px 이하 화면에서는 24px / 32px.
+26px / 32px · 700 · -0.02em. 화면 제목 h1. 640px 미만 화면에서는 24px / 32px.
 
 ```html
 <p class="cherrie-type-heading-1">결제 수단 관리</p>
@@ -153,7 +153,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add <부품
 
 ### heading-2
 
-20px / 28px · 700 · -0.02em. 대화상자·서랍 제목, 큰 절 제목. 599px 이하 화면에서는 18px / 26px, 굵기 600, 자간 -0.01em.
+20px / 28px · 700 · -0.02em. 대화상자·서랍 제목, 큰 절 제목. 640px 미만 화면에서는 18px / 26px, 굵기 600, 자간 -0.01em.
 
 ```html
 <p class="cherrie-type-heading-2">최근 주문 12건</p>
@@ -161,7 +161,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add <부품
 
 ### heading-3
 
-16px / 24px · 600 · -0.01em. 카드 제목·상단 바 제목. 599px 이하 화면에서는 17px / 24px(좁은 폭 본문 16px보다 크다).
+16px / 24px · 600 · -0.01em. 카드 제목·상단 바 제목. 640px 미만 화면에서는 17px / 24px(좁은 폭 본문 16px보다 크다).
 
 ```html
 <p class="cherrie-type-heading-3">배송지 · Seoul</p>
@@ -185,7 +185,7 @@ clamp(20px, 13cqi, 28px) / 1.2 · 600 · -0.02em. 요약 타일 숫자. 타일 �
 
 ### section-title
 
-15px / 24px · 600. 절 제목·차트 제목·알림 상자 제목. 599px 이하 화면에서는 17px / 24px 로 올려 좁은 폭 본문(16px)보다 작아지지 않는다.
+15px / 24px · 600. 절 제목·차트 제목·알림 상자 제목. 640px 미만 화면에서는 17px / 24px 로 올려 좁은 폭 본문(16px)보다 작아지지 않는다.
 
 ```html
 <p class="cherrie-type-section-title">최근 주문 12건</p>
@@ -217,7 +217,7 @@ clamp(20px, 13cqi, 28px) / 1.2 · 600 · -0.02em. 요약 타일 숫자. 타일 �
 
 ### body
 
-14px / 22px · 400. 기본 본문·입력 칸 글자. 599px 이하 화면에서는 16px / 24px.
+14px / 22px · 400. 기본 본문·입력 칸 글자. 640px 미만 화면에서는 16px / 24px.
 
 ```html
 <p class="cherrie-type-body">변경 사항은 저장하면 바로 반영됩니다. (v2.1)</p>
@@ -225,7 +225,7 @@ clamp(20px, 13cqi, 28px) / 1.2 · 600 · -0.02em. 요약 타일 숫자. 타일 �
 
 ### body-sm
 
-13px / 20px · 400. 표 셀·도움말·보조 설명. 599px 이하 화면에서는 14px / 20px.
+13px / 20px · 400. 표 셀·도움말·보조 설명. 640px 미만 화면에서는 14px / 20px.
 
 ```html
 <p class="cherrie-type-body-sm">최대 10MB까지 올릴 수 있습니다.</p>
@@ -291,15 +291,15 @@ README에 「하지 말 것」 절이 없다. 공통 규칙은 [원칙](https://
 
 견본 카드는 넓은 화면 값을 보여 준다. 좁은 화면에서는 다음 크기가 바뀐다.
 
-- `display-lg`: 56px / 64px → 31px / 38px. `tokens.css`가 `(max-width: 599.98px)`에서 `--cherrie-type-display-lg-size`·`--cherrie-type-display-lg-line`을 바꾼다.
-- `display`: 36px / 44px → 31px / 38px. `tokens.css`가 `(max-width: 599.98px)`에서 `--cherrie-type-display-size`·`--cherrie-type-display-line`을 바꾼다.
-- `heading-1`: 26px / 32px → 24px / 32px. `tokens.css`가 `(max-width: 599.98px)`에서 `--cherrie-type-heading-1-size`·`--cherrie-type-heading-1-line`을 바꾼다.
-- `heading-2`: 20px / 28px → 18px / 26px. `tokens.css`가 `(max-width: 599.98px)`에서 `--cherrie-type-heading-2-size`·`--cherrie-type-heading-2-line`을 바꾼다.
-- `heading-3`: 16px / 24px → 17px / 24px. `tokens.css`가 `(max-width: 599.98px)`에서 `--cherrie-type-heading-3-size`·`--cherrie-type-heading-3-line`을 바꾼다.
-- `section-title`: 15px / 24px → 17px / 24px. `tokens.css`가 `(max-width: 599.98px)`에서 `--cherrie-type-section-title-size`·`--cherrie-type-section-title-line`을 바꾼다.
-- `body`: 14px / 22px → 16px / 24px. `tokens.css`가 `(max-width: 599.98px)`에서 `--cherrie-type-body-size`·`--cherrie-type-body-line`을 바꾼다.
-- `body-sm`: 13px / 20px → 14px / 20px. `tokens.css`가 `(max-width: 599.98px)`에서 `--cherrie-type-body-sm-size`·`--cherrie-type-body-sm-line`을 바꾼다.
-- `cherrie-heading--display-lg`: 599px 이하에서 `display` 크기(36 / 44)로 내린다. 56px로는 휴대폰 한 줄에 네댓 글자만 들어간다.
+- `display-lg`: 56px / 64px → 31px / 38px. `tokens.css`가 `(max-width: 639.98px)`에서 `--cherrie-type-display-lg-size`·`--cherrie-type-display-lg-line`을 바꾼다.
+- `display`: 36px / 44px → 31px / 38px. `tokens.css`가 `(max-width: 639.98px)`에서 `--cherrie-type-display-size`·`--cherrie-type-display-line`을 바꾼다.
+- `heading-1`: 26px / 32px → 24px / 32px. `tokens.css`가 `(max-width: 639.98px)`에서 `--cherrie-type-heading-1-size`·`--cherrie-type-heading-1-line`을 바꾼다.
+- `heading-2`: 20px / 28px → 18px / 26px. `tokens.css`가 `(max-width: 639.98px)`에서 `--cherrie-type-heading-2-size`·`--cherrie-type-heading-2-line`을 바꾼다.
+- `heading-3`: 16px / 24px → 17px / 24px. `tokens.css`가 `(max-width: 639.98px)`에서 `--cherrie-type-heading-3-size`·`--cherrie-type-heading-3-line`을 바꾼다.
+- `section-title`: 15px / 24px → 17px / 24px. `tokens.css`가 `(max-width: 639.98px)`에서 `--cherrie-type-section-title-size`·`--cherrie-type-section-title-line`을 바꾼다.
+- `body`: 14px / 22px → 16px / 24px. `tokens.css`가 `(max-width: 639.98px)`에서 `--cherrie-type-body-size`·`--cherrie-type-body-line`을 바꾼다.
+- `body-sm`: 13px / 20px → 14px / 20px. `tokens.css`가 `(max-width: 639.98px)`에서 `--cherrie-type-body-sm-size`·`--cherrie-type-body-sm-line`을 바꾼다.
+- `cherrie-heading--display-lg`: 640px 미만에서 `display` 크기(36 / 44)로 내린다. 56px로는 휴대폰 한 줄에 네댓 글자만 들어간다.
 - `cherrie-heading--display`: 500px 이하에서 `display`와 `heading-1`의 가운데 크기(31 / 38)로 내린다.
 - `cherrie-heading--1`: 500px 이하에서 22 / 28로 내린다.
 

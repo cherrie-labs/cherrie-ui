@@ -17,7 +17,7 @@
 
   /* 조건 접기 단추는 휴대폰에서만. 넓은 화면은 조건 칸을 늘 펼쳐 둔다 */
   .app-filters-toggle { display: none; }
-  @media (max-width: 767px) {
+  @media (max-width: 767.98px) {
     .app-filters-toggle { display: inline-flex; justify-content: flex-start; }
     .cherrie-card.app-filters[data-folded] { display: none; }
     /* 휴대폰 결과는 가로 행 카드: 왼쪽 정사각 사진 | 오른쪽 글. 한 장이 430px 에서 사진 높이만큼 줄어든다 */
@@ -43,7 +43,7 @@
   .app-hold__timer { display: flex; align-items: baseline; gap: var(--cherrie-space-8); }
   /* 예약 단계: 휴대폰(한 열)에서는 예약 내용 요약이 단계 표시 바로 아래, 단계 본문 위에 온다. 행동 줄이 화면 맨 아래에 남는다.
      요약 사진은 휴대폰에서 뺀다 — 요약은 글 세 줄이면 된다 */
-  @media (max-width: 767px) {
+  @media (max-width: 767.98px) {
     .app-summary { order: -1; }
     .app-summary .cherrie-aspect { display: none; }
   }
@@ -56,7 +56,7 @@
   .app-booking__aside { display: grid; gap: var(--cherrie-space-8); justify-items: end; text-align: end; }
   .app-booking__aside > .cherrie-cluster { justify-content: flex-end; }
   .app-booking__aside > p { margin: 0; }
-  @media (max-width: 767px) {
+  @media (max-width: 767.98px) {
     .app-booking { grid-template-columns: calc(var(--cherrie-space-48) * 2) minmax(0, 1fr); }
     .app-booking__aside { grid-column: 2; justify-items: start; text-align: start; }
     .app-booking__aside > .cherrie-cluster { justify-content: flex-start; }

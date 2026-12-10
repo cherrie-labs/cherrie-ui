@@ -108,12 +108,12 @@
 
 ## 상단 막대 높이
 
-상단 막대 안의 단추는 CSS가 `control-sm`(32px)로 맞춘다. 검색 칸은 `cherrie-input--sm`을 쓴다. 한 줄에 놓인 조작 요소의 높이를 하나로 맞추기 위해서다. 손가락 화면과 600px 미만 폭에서는 아이콘 단추가 `control-md`, 글자가 든 단추(「검색」)가 `control-h`(44px)로 커진다(2026-12-07).
+상단 막대 안의 단추는 CSS가 `control-sm`(32px)로 맞춘다. 검색 칸은 `cherrie-input--sm`을 쓴다. 한 줄에 놓인 조작 요소의 높이를 하나로 맞추기 위해서다. 손가락 화면과 640px 미만 폭에서는 아이콘 단추가 `control-md`, 글자가 든 단추(「검색」)가 `control-h`(44px)로 커진다(2026-12-07).
 
 ## 쪽 여백 전달(`--cherrie-page-gutter`)
 
 - `__main`의 좌우 최소 여백은 밀도 역할 `--cherrie-page-gutter`다(넓은 화면 `regular` 32px · `compact` 24px, 앱 틀이 767px 이하이면 `--cherrie-page-gutter-narrow` 16px). 위·아래 여백은 `--cherrie-page-pad-top`·`--cherrie-page-pad-bottom`이다.
-- 안의 부품은 이 값을 읽는다. 600px 미만에서 표(`cherrie-table-wrap`)·카드 목록(`cherrie-list--card`)·한 면 요약 묶음(`cherrie-stat-group--joined`)·테두리 알림(`cherrie-alert--outline`)은 이 값만큼 음수 여백을 써서 화면 끝까지 붙고, 행 글자는 쪽 제목과 같은 선(16px)에서 시작한다. 바닥 `ActionBar`도 이 값으로 가장자리까지 닿는다.
+- 안의 부품은 이 값을 읽는다. 640px 미만에서 표(`cherrie-table-wrap`)·카드 목록(`cherrie-list--card`)·한 면 요약 묶음(`cherrie-stat-group--joined`)·테두리 알림(`cherrie-alert--outline`)은 이 값만큼 음수 여백을 써서 화면 끝까지 붙고, 행 글자는 쪽 제목과 같은 선(16px)에서 시작한다. 바닥 `ActionBar`도 이 값으로 가장자리까지 닿는다.
 - 본문 안에 좌우 여백이 다른 상자를 새로 만들면 그 상자에서 `--cherrie-page-gutter`를 다시 정한다.
 
 ## 머리 막대

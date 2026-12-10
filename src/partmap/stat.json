@@ -14,6 +14,7 @@
     "delta": { "name": "Delta", "design": true, "class": "cherrie-stat__delta", "in": "item",
       "variants": { "tone": { "success": "cherrie-stat__delta--success", "danger": "cherrie-stat__delta--danger" } } },
     "vs": { "name": "Vs", "design": true, "tag": "span", "class": "cherrie-stat__vs", "in": "delta" },
+    "spark": { "name": "Spark", "design": true, "class": "cherrie-stat__spark", "in": "item", "note": "스파크라인 자리. 안에 Chart(sparkline)를 둔다" },
     "sr": { "vnode": true, "class": "cherrie-sr-only", "in": "root" },
     "digit": { "vnode": true, "class": "cherrie-stat__digit", "in": "root", "states": ["data-pop"] }
   },

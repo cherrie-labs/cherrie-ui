@@ -1,6 +1,8 @@
 // Vue 생성기 틀(증명판) — 부품 모형(model.mjs)에서 스타일 입힌 Vue 부품을 쓴다. React 틀(react.mjs)과 같은 모형을 읽고, 부품 이름으로 갈라지지 않는다.
 // 지금은 Dialog 하나만 낸다(VUE_COMPONENTS). 틀 자체는 모든 부품에 같은 규칙을 쓴다.
 
+import { staticVueFile, VUE_SHARED_EXTRA } from './static-vue.mjs';
+
 const HEAD = src => `/* 생성물 — 고치지 않는다. 원천: ${src} + scripts/gen/vue.mjs(Vue 틀). 다시 만들기: node scripts/gen/build.mjs */\n`;
 const q = s => JSON.stringify(s);
 /** 증명으로 내는 부품 */
@@ -44,10 +46,11 @@ function partCode(m, p) {
 
 /** @param {import('./model.mjs').ComponentModel} m */
 function componentFile(m) {
+  if (m.static) return staticVueFile(m, HEAD(m.file));
   const parts = m.parts.filter(p => p.kind !== 'vnode');
   const order = [...parts.filter(p => p.generated), ...parts.filter(p => !p.generated)];
   return `${HEAD(m.file)}import { defineComponent, h } from "vue";
-import { ${m.exportName} as spec } from "../headless/core/index.js";
+import { ${m.specExport} as spec } from "../headless/core/index.js";
 import { createComponent } from "../headless/vue/index.js";
 import { describe } from "../design/decorate.js";
 import { cx, icon } from "./shared.js";
@@ -72,26 +75,28 @@ ${parts.filter(p => !p.generated).map(p => `  ${p.Name}: ${m.component}${p.Name}
 }
 
 function sharedFile() {
-  return `${HEAD('src/design/icons.js')}import { h } from "vue";
+  return `${HEAD('src/design/icons.js')}import { h, Text } from "vue";
 import { iconInner, iconWeight } from "../design/icons.js";
 
 /** 클래스 이름 잇기(빈 값은 뺀다) */
 export const cx = (...list) => list.filter(Boolean).join(" ") || undefined;
 
-/** 아이콘 하나. 바닐라 아이콘 런타임이 만드는 svg 와 같은 꼴이다 */
-export function icon(name, weight) {
+/** 아이콘 하나. 바닐라 아이콘 런타임이 만드는 svg 와 같은 꼴이다. extra 는 svg 에 더하는 속성(class 는 합친다) */
+export function icon(name, weight, extra) {
   const w = iconWeight(name, weight);
+  const { class: cls, ...rest } = extra || {};
   return h("svg", {
-    viewBox: "0 0 256 256", fill: "currentColor", class: "cherrie-icon", "data-icon": name, "data-weight": w, "aria-hidden": "true",
+    viewBox: "0 0 256 256", fill: "currentColor", "data-icon": name, "data-weight": w, "aria-hidden": "true", ...rest,
+    class: cx("cherrie-icon", cls),
     innerHTML: iconInner(name, w) || ""
   });
 }
-`;
+${VUE_SHARED_EXTRA}`;
 }
 
 /** @param {import('./model.mjs').ComponentModel[]} models */
 export function files(models) {
-  const picked = models.filter(m => VUE_COMPONENTS.includes(m.component));
+  const picked = models.filter(m => m.static || VUE_COMPONENTS.includes(m.component));
   /** @type {Record<string, string>} */
   const out = {
     'src/vue/shared.js': sharedFile(),

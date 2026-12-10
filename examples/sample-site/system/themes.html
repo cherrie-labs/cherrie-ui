@@ -40,7 +40,7 @@
 <script src="../../../components/bundle.js"></script>
 <script>
 /* 테마 쪽: 왼쪽 견본 테마 목록(기본 스타일 + themes/themes.json), 오른쪽 같은 견본 화면(theme-preview.html, iframe)이 고른 테마로 바뀐다.
-   넓은 쪽(앱 틀 1100px 이상)은 목록 칸이 위에 붙어 견본을 내려 봐도 보인다. 600px 미만은 목록 카드 대신 위에 붙는 Segmented 로 고른다.
+   넓은 쪽(앱 틀 1100px 이상)은 목록 칸이 위에 붙어 견본을 내려 봐도 보인다. 640px 미만은 목록 카드 대신 위에 붙는 Segmented 로 고른다.
    고른 테마는 주소의 ?id= 에 남는다. 견본 화면의 밝음·어두움은 위 막대의 테마를 따른다.
    목록·CSS 글·대비 수는 build.py 가 themes/*.css 와 check_contrast.pairs 로 만든 data.sampleThemes 다.
    제목 차례: 쪽 h1(테마) → h2(이 테마 CSS · 쓰는 법). 목록 카드 이름은 고르는 칸 이름이라 제목이 아니다. */
@@ -119,7 +119,7 @@ SystemApp.boot((data, view) => {
   frame.addEventListener("load", send);
   /* 견본 화면 폭: 「넓은 화면」은 견본을 DESKTOP px 폭(상품 카드 네 칸 한 줄 · 주문 폼과 대화 나란히가 나오는 폭)으로 그리고,
      칸이 그보다 좁으면 transform 으로 줄여 보인다. 「휴대폰」은 PHONE px(칸이 더 좁으면 칸 폭) 그대로 가운데에 둔다.
-     처음 값은 칸 폭으로 정한다 — 560px 이상(문서 쪽 600px 이상)이면 넓은 화면 */
+     처음 값은 칸 폭으로 정한다 — 560px 이상(문서 쪽 640px 이상)이면 넓은 화면 */
   const DESKTOP = 1024, PHONE = 390;
   let contentH = 0, mode = "";
   function layout() {
@@ -197,7 +197,7 @@ SystemApp.boot((data, view) => {
     });
   });
 
-  /* 테마 고르기: 넓은 쪽은 목록 카드, 600px 미만은 위에 붙는 Segmented. 두 칸을 서로 맞춘다 */
+  /* 테마 고르기: 넓은 쪽은 목록 카드, 640px 미만은 위에 붙는 Segmented. 두 칸을 서로 맞춘다 */
   function choose(id) {
     if (id === current || !byId[id]) return;
     current = id;

@@ -32,8 +32,8 @@
 
 - 부분: `cherrie-card__head` · `cherrie-card__title` · `cherrie-card__meta` · `cherrie-card__body` · `cherrie-card__foot` · `cherrie-card__end`.
 - 바깥 테두리는 `border`, 발(`__foot`) 위 선은 한 단계 옅은 `border-subtle`이다(선 두 단계).
-- 제목은 밀도 역할 `heading-card`다. `compact` 14/20 · `regular` 15/24(`title`) · `spacious` 17/24이고 굵기는 600이다. 600px 미만에서도 같다. 절 제목(`regular` 17)보다 작고 카드 본문(`copy-card`, `regular` 15/24)보다 작지 않다. 촘촘한 카드·상품 카드는 각자 크기를 지킨다.
-- 카드 안의 표·카드 목록·한 면 요약 묶음은 600px 미만에서도 화면 끝까지 붙지 않고 상자 그대로다.
+- 제목은 밀도 역할 `heading-card`다. `compact` 14/20 · `regular` 15/24(`title`) · `spacious` 17/24이고 굵기는 600이다. 640px 미만에서도 같다. 절 제목(`regular` 17)보다 작고 카드 본문(`copy-card`, `regular` 15/24)보다 작지 않다. 촘촘한 카드·상품 카드는 각자 크기를 지킨다.
+- 카드 안의 표·카드 목록·한 면 요약 묶음은 640px 미만에서도 화면 끝까지 붙지 않고 상자 그대로다.
 - 카드는 세로로 흐른다. 같은 줄의 카드가 높이를 맞추면 발(`__foot`)과 끝 줄(`__end`, 큰 숫자·링크 줄처럼 바닥에 둘 것)이 **바닥에 붙어** 줄마다 수평선이 맞는다.
 - 카드에서 이동하는 길은 하나다. 카드 전체가 눌리거나(`cherrie-card--interactive`), 눌리지 않는 카드의 머리 오른쪽 끝에 더 보기 링크(`cherrie-link--more`)를 둔다. 둘을 함께 두지 않는다.
 - `cherrie-card--compact`: 대시보드처럼 작은 카드가 여럿 놓이는 자리. 여백 위아래 16·좌우 `pad-box-inline`(768px 이상 20, 미만 16. 보통 카드와 같은 시작선), 제목 15px, 본문 13px/20px. 기본 카드는 문서처럼 넉넉한 자리에 쓴다.

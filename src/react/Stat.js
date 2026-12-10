@@ -56,6 +56,12 @@ const StatVs = React.forwardRef(function StatVs({ as, className, children, ...pr
 });
 StatVs.displayName = "Stat.Vs";
 
+/** 디자인만의 부위(div). 스파크라인 자리. 안에 Chart(sparkline)를 둔다 */
+const StatSpark = React.forwardRef(function StatSpark({ as, className, children, ...props }, ref) {
+  return h(as || "div", { ...props, ref, className: cx("cherrie-stat__spark", className) }, children);
+});
+StatSpark.displayName = "Stat.Spark";
+
 /** 공급자. DOM 을 그리지 않는다. 옵션(text, format, decimals, locale)·제어 값(없음)·on<사건> 을 prop 으로 받는다 */
 export function Stat(props) {
   return h(H, props);
@@ -70,6 +76,7 @@ Object.assign(Stat, {
   Unit: StatUnit,
   Delta: StatDelta,
   Vs: StatVs,
+  Spark: StatSpark,
   useApi: H.useApi,
   Headless: H
 });

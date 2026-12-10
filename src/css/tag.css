@@ -12,7 +12,7 @@
 .cherrie-tag__remove svg { width: 12px; height: 12px; }
 /* 손가락 화면: 보이는 16px 은 그대로 두고 누를 영역만 칩 안에서 넓힌다(가로 22 × 세로 20) — 위아래는 칩 안쪽 끝까지(2), 오른쪽은 칩 안쪽 여백까지(4),
    왼쪽은 글자와의 사이(gap 4)의 절반까지. 칩 상자 밖으로는 넓히지 않는다. 밖으로 넓히면 칩 글자·이웃 칩·옆 입력 칸을 누를 때 칩이 지워진다 */
-@media (pointer: coarse), (max-width: 599.98px) {
+@media (pointer: coarse), (max-width: 639.98px) {
   .cherrie-tag__remove { position: relative; }
   .cherrie-tag__remove::after { content: ""; position: absolute; inset: -2px -4px -2px -2px; }
 }
