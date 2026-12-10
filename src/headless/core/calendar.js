@@ -22,7 +22,7 @@ const GHOST = '[data-cherrie-part="ghost"]';
  *   mode: "single" | "range", weekStart: number, months: number, min: string, max: string,
  *   weekends: boolean, isDisabled: ((d: Date, iso: string) => boolean) | null,
  *   marks: Record<string, any>, markLabel: string, month: string,
- *   name: string, nameStart: string, nameEnd: string, today: string, uid: string,
+ *   name: string, nameStart: string, nameEnd: string, today: string, live: boolean, uid: string,
  *   view: "days" | "months" | "years", value: string, start: string, end: string, hover: string, focus: string,
  *   vy: number, vm: number, py: number, ys: number,
  *   dir: string | null, drawn: boolean, ghost: { n: number, dir: string, snap: any } | null, seq: number,
@@ -65,6 +65,9 @@ export function calInit(o, uid) {
     month: /^\d{4}-\d{2}$/.test(o.month || "") ? o.month : "",
     name: o.name || "", nameStart: o.nameStart || "", nameEnd: o.nameEnd || "",
     today: o.today || U.toISO(U.today()),
+    // 오늘 표시(aria-current="date")는 붙은 뒤($mount)에 단다. 서버에서 그린 첫 화면과 브라우저의 첫 그림이 서버 시간대의 「오늘」로
+    // 갈리지 않게 한다(수화 어긋남). 오늘을 고정하려면 today 옵션(data-today)을 준다. 계약 변경(0.2 7단계 input)
+    live: false,
     uid,
     view: "days", value: o.value || "", start: o.start || "", end: o.end || "", hover: "", focus: "",
     vy: 0, vm: 0, py: 0, ys: 0,
@@ -72,6 +75,14 @@ export function calInit(o, uid) {
   });
   return initFocus(c);
 }
+
+/**
+ * 붙은 뒤: 이 기기의 시계로 오늘을 다시 정하고 오늘 표시를 켠다(calInit 의 live)
+ * @param {Cal} c
+ * @param {string} today
+ * @returns {Cal}
+ */
+export const calLive = (c, today) => (c.live && c.today === today ? c : { ...c, live: true, today });
 
 /* ── 판정 ── */
 export function calDisabled(c, iso) {
@@ -393,7 +404,7 @@ function paneNodes(c, send, ghost) {
               tabindex: !ghost && x === tab ? "0" : "-1",
               "aria-label": n ? `${base}, ${markText(c, iso)}` : base,
               "aria-disabled": x.dis ? "true" : null, "data-disabled": flag(x.dis),
-              "aria-current": iso === c.today ? "date" : null, "data-current": flag(iso === c.today)
+              "aria-current": c.live && iso === c.today ? "date" : null, "data-current": flag(c.live && iso === c.today)
             },
             on: ghost ? {} : {
               click: () => send({ type: "cal", act: "choose", iso }),
@@ -453,7 +464,7 @@ function pickerNode(c, send, ghost) {
       const on = c.py === c.vy && i === c.vm;
       sel = `[data-cherrie-part="pick"][data-month="${i}"]`;
       attrs = { type: "button", "data-cherrie-part": "pick", "data-month": String(i), "aria-pressed": on ? "true" : "false", "data-pressed": flag(on),
-        "aria-current": ym === c.today.slice(0, 7) ? "date" : null, "data-current": flag(ym === c.today.slice(0, 7)), "aria-disabled": dis ? "true" : null, "data-disabled": flag(dis) };
+        "aria-current": c.live && ym === c.today.slice(0, 7) ? "date" : null, "data-current": flag(c.live && ym === c.today.slice(0, 7)), "aria-disabled": dis ? "true" : null, "data-disabled": flag(dis) };
       text = `${i + 1}월`;
       act = dis ? null : { type: "cal", act: "pick-month", m: i };
     } else {
@@ -461,7 +472,7 @@ function pickerNode(c, send, ghost) {
       const dis = (c.max && y > +c.max.slice(0, 4)) || (c.min && y < +c.min.slice(0, 4));
       sel = `[data-cherrie-part="pick"][data-year="${y}"]`;
       attrs = { type: "button", "data-cherrie-part": "pick", "data-year": String(y), "aria-pressed": y === c.vy ? "true" : "false", "data-pressed": flag(y === c.vy),
-        "aria-current": y === +c.today.slice(0, 4) ? "date" : null, "data-current": flag(y === +c.today.slice(0, 4)), "aria-disabled": dis ? "true" : null, "data-disabled": flag(dis) };
+        "aria-current": c.live && y === +c.today.slice(0, 4) ? "date" : null, "data-current": flag(c.live && y === +c.today.slice(0, 4)), "aria-disabled": dis ? "true" : null, "data-disabled": flag(dis) };
       text = `${y}년`;
       act = dis ? null : { type: "cal", act: "pick-year", y };
     }
@@ -587,6 +598,10 @@ function createCalendar(init) {
 
   function transition(s, e, fx) {
     switch (e.type) {
+      case "$mount": {
+        const cal = calLive(s.cal, todayOf(s.attrs));
+        return cal === s.cal ? s : { ...s, cal };
+      }
       case "cal": {
         const r = calStep(s.cal, e, fx, P);
         const next = r.cal === s.cal ? s : { ...s, cal: r.cal };
@@ -658,6 +673,7 @@ function createCalendar(init) {
 
   return createMachine({
     controls: calendar.controls,
+    mount: true,
     initial,
     transition,
     props,

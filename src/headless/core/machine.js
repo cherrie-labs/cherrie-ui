@@ -165,6 +165,13 @@ function shallowEqual(a, b) {
   return ka.length === kb.length && ka.every(k => Object.is(a[k], b[k]));
 }
 
+/**
+ * 한글 조합 중인가: isComposing, 그리고 Safari 는 조합을 끝내는 Enter 를 keyCode 229 로만 알린다
+ * @param {{ isComposing?: boolean, keyCode?: number }} ev
+ * @returns {boolean}
+ */
+export const composing = ev => !!ev.isComposing || ev.keyCode === 229;
+
 /** 값 없는 상태 속성(data-open 등): 참이면 true(값 없이 적음), 거짓이면 false(지움) */
 export const flag = on => !!on;
 

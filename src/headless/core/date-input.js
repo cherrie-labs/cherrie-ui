@@ -6,10 +6,10 @@
    옛 스크립트는 칸 틀을 스스로 만들어 입력 칸을 감쌌다. 헤드리스는 작성자의 요소를 옮기지 않으므로 마크업에 칸 틀을 쓴다(TimeInput 과 같다).
    옛 스크립트처럼 팝오버 안 달력은 열 때만 값·옵션을 맞춘다(닫힌 동안의 달력은 마지막으로 연 때 그대로다). */
 
-import { createMachine, flag, ariaBool, ref, bundle, iconSlot, idFor } from "./machine.js";
+import { createMachine, flag, ariaBool, ref, bundle, iconSlot, idFor, composing } from "./machine.js";
 import * as U from "./date.js";
 import { ERROR_PART, errorProps, errorChildren, describedBy, invalidAttrs, ERROR_OWNER } from "./field-error.js";
-import { calUid, calInit, calStep, calNodes, calAttrs, calKeydown, calPatch, calSetValue, calReset, DAY_FOCUS } from "./calendar.js";
+import { calUid, calInit, calStep, calNodes, calAttrs, calKeydown, calPatch, calSetValue, calReset, calLive, DAY_FOCUS } from "./calendar.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
@@ -52,8 +52,8 @@ const PRESSABLE = new Set(["day", "pick", "prev", "next", "title", "quick-btn", 
 /** 팝오버의 mousedown: 단추가 아닌 곳을 누르면 초점을 지킨다(옛 스크립트는 바깥 pointerdown 만 닫았다. 헤드리스는 초점이 뿌리 밖으로 나가면 닫는다) */
 export const popMousedown = (ev, info) => { if (!info.targetParts.some(p => PRESSABLE.has(p))) ev.preventDefault(); };
 
-/** 한글 조합 중: isComposing, Safari 는 조합을 끝내는 Enter 를 keyCode 229 로만 알린다 */
-export const composing = ev => !!ev.isComposing || ev.keyCode === 229;
+/** 한글 조합 중(machine.js 의 composing). 날짜 부품들이 이 파일에서 가져다 쓴다 */
+export { composing };
 
 /** 옛 마크업 속성의 공통 옵션 */
 export const DATE_OPTIONS = {
@@ -242,6 +242,12 @@ export function createDateInput(init) {
   /** @param {DateState} s */
   function transition(s, e, fx) {
     switch (e.type) {
+      case "$mount": {
+        // 붙은 뒤에 오늘을 이 기기 시계로 다시 정하고 달력의 오늘 표시를 켠다(calendar.js 의 calLive)
+        const today = todayISO(o);
+        const cal = calLive(s.cal, today);
+        return cal === s.cal && today === s.today ? s : { ...s, today, cal };
+      }
       case "input": {
         let next = { ...s, text: String(e.value ?? "") };
         if (next.error) {
@@ -422,6 +428,7 @@ export function createDateInput(init) {
 
   return createMachine({
     controls: CONTROLS,
+    mount: true,
     initial,
     transition,
     props,

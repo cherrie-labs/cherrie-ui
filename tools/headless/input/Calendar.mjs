@@ -76,8 +76,11 @@ const btn = (m, iso) => cell(m, iso).children[0];
 
 /** @param {{ test: Function, ev: Function, info: Function, fire: Function, types: Function, sharedScope: Function }} t */
 export function coreTests({ test }) {
-  test('Calendar: 처음 그림 — 보는 판·달 수, 6주 42칸, 고름은 aria-selected, 오늘은 aria-current="date"', () => {
+  test('Calendar: 처음 그림 — 보는 판·달 수, 6주 42칸, 고름은 aria-selected, 오늘은 붙은 뒤에 aria-current="date"', () => {
     const m = make({ value: '2026-10-17' });
+    // 서버에서 그린 첫 화면과 브라우저의 첫 그림이 같게, 오늘 표시는 붙기($mount) 전에는 없다
+    assert.equal(btn(m, '2026-10-05').attrs['aria-current'], null);
+    m.connect();
     assert.deepEqual(m.props('root').attrs, { 'data-view': 'days', 'data-months': '1' });
     assert.equal(cells(m).length, 42);
     assert.equal(cell(m, '2026-10-17').attrs['aria-selected'], 'true');

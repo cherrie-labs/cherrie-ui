@@ -9,7 +9,7 @@
 import { createMachine, flag, ariaBool, ref, bundle, iconSlot, idFor } from "./machine.js";
 import * as U from "./date.js";
 import { ERROR_PART, errorProps, errorChildren, describedBy, invalidAttrs, ERROR_OWNER } from "./field-error.js";
-import { calUid, calInit, calStep, calNodes, calAttrs, calKeydown, calPatch, calSetRange, calReset, DAY_FOCUS } from "./calendar.js";
+import { calUid, calInit, calStep, calNodes, calAttrs, calKeydown, calPatch, calSetRange, calReset, calLive, DAY_FOCUS } from "./calendar.js";
 import { example, showISO, dateProblem, calOptions, popMousedown, composing, DATE_OPTIONS, kindOf, weekStartOf, todayISO, dateUid } from "./date-input.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
@@ -246,6 +246,12 @@ export function createDateRangeInput(init) {
   /** @param {RangeState} s */
   function transition(s, e, fx) {
     switch (e.type) {
+      case "$mount": {
+        // 붙은 뒤에 오늘을 이 기기 시계로 다시 정하고 달력의 오늘 표시를 켠다(calendar.js 의 calLive)
+        const today = todayISO(o);
+        const cal = calLive(s.cal, today);
+        return cal === s.cal && today === s.today ? s : { ...s, today, cal };
+      }
       case "input": {
         let next = e.which === "end" ? { ...s, endText: String(e.value ?? "") } : { ...s, startText: String(e.value ?? "") };
         if (next.error) {
@@ -474,6 +480,7 @@ export function createDateRangeInput(init) {
 
   return createMachine({
     controls: CONTROLS,
+    mount: true,
     initial,
     transition,
     props,
