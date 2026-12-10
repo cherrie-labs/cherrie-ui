@@ -112,3 +112,4 @@ TypeScript로 Cherrie를 쓰는 사람이 모든 공개 진입점에서 맞는 �
 - 진입점 d.ts를 고치면 `check-dts.mjs`와 `check-consumer.mjs`를 함께 돈다. `cherrie/headless`의 `index.js`에 내보내기를 더하면 `index.d.ts`에도 한 줄을 더한다. 더하지 않으면 `check-dts.mjs`가 「구현이 내보내는데 d.ts에 없다」로 실패한다.
 - 생성물(`src/react/*.js`·`src/vue/*.js`)의 checkJs 오류는 생성기(`scripts/gen/`)를 고쳐 줄인다. 생성물을 직접 고치면 `test-built-fresh`가 실패한다.
 - 결과 파일은 `tools/types/.build/`에 쌓이고 저장소에 넣지 않는다.
+- `node tools/types/seed-lists.mjs`는 예외 목록 셋(`checkjs-allow.json`·`any-baseline.json`·`dts-allow.json`)을 지금 코드에서 다시 뽑는다. 목록을 처음 들이는 PR에서만 쓴다. 다른 PR에서 쓰면 늘어난 목록을 `check-lists.mjs --base`가 막는다. `dts-allow.json`에는 생성 d.ts의 「구현 타입이 맞지 않는다」만 넣고, 이름·인자 수가 어긋나면 넣지 않고 실패한다.

@@ -118,7 +118,12 @@ export function compare() {
     const implFile = program.getSourceFile(path.join(declRoot, pair.js.replace(/\.js$/, ".d.ts")));
     const hand = valueExports(checker, handFile);
     const impl = valueExports(checker, implFile);
-    for (const name of impl.keys()) if (!hand.has(name)) fail(`${pair.dts} › ${name}`, "구현이 내보내는데 d.ts 에 없다");
+    for (const [name, t] of impl) {
+      if (hand.has(name)) continue;
+      // 부품 명세(parts·create 가 있는 값)면 더할 한 줄을 알려 준다
+      const isSpec = t.getProperty("parts") && t.getProperty("create");
+      fail(`${pair.dts} › ${name}`, `구현이 내보내는데 d.ts 에 없다${isSpec ? `. 더할 줄: export declare const ${name}: ComponentSpec;` : ""}`);
+    }
     for (const name of hand.keys()) if (!impl.has(name)) fail(`${pair.dts} › ${name}`, `d.ts 에 있는데 구현(${pair.js})이 내보내지 않는다`);
     for (const [name, h] of hand) {
       const i = impl.get(name);
