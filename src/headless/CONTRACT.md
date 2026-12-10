@@ -75,6 +75,7 @@ React 연결 층은 찾기를 쓰지 않는다. 부위는 부품 컴포넌트(`<
 | `part` | 다른 부위에서 읽기(옵션 전용) |
 | `any` | 차례로 읽어 처음 참인 값 |
 | `number`, `default` | 수로 바꾸기, 비었을 때의 값 |
+| `fact` | 브라우저 상태가 원천인 옵션(ChatPanel 창의 `hidden`). 요소를 그리는 연결 층에서 공급자 prop은 처음 값만 정하고, 붙은 뒤로는 문서에서 읽는다. 연결 층은 뿌리의 옵션 속성을 지켜보다 바뀌면 다시 읽는다 |
 
 문서가 바뀌면 연결 층은 다시 읽고, 달라졌을 때만 `{ type: "$items", part, items }`와 `{ type: "$options", options }`를 보낸다. 같은 값을 다시 보내지 않아야 코어가 쓴 속성(`aria-checked` 등)을 다시 읽는 고리가 생기지 않는다.
 
@@ -266,6 +267,7 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 | 7단계 Composer | 표준 이벤트 `submit` 추가(React `onSubmit`). 중립 이벤트에 `keyCode`·`shiftKey` 추가 | React 연결 층이 넘긴다(바닐라·Vue 는 브라우저 이벤트를 그대로 넘겨 이미 있다). React 에서 Combobox 의 keyCode 229 검사가 이제 동작한다 |
 | 7단계 Chat | `Ref`에 `closest`·`inner`(그 요소를 품은 부위·그 안의 부위, `data-cherrie-part`로 찾는다), emit detail 의 `text`(요소 대신 보이는 글자), 효과 `fill`·`request-submit` 추가 | DOM 실행기가 효과의 참조를 풀 때 따른다. 디자인 그리기는 메시지·글 칸에 부위 이름표를 단다 |
 | 7단계 넘침 감시 | 효과 `observe-overflow`·`unobserve`·`scroll-end`·`autosize` 추가. 크기·스크롤 치수가 사건으로 코어에 온다. `content` 감시는 더해진 요소와 글이 든 글자 노드를 늘어남으로 센다 | DOM 실행기가 감시를 걸고 끊는다. 넘침 표시와 「바닥을 보고 있나」는 코어가 치수로 셈한다 |
+| 7단계 검토 반영(ChatPanel) | `ReadSpec.fact` 추가. 요소를 그리는 연결 층이 뿌리의 옵션 속성(`attr`)을 지켜보다 바뀌면 다시 읽는다 | 앱이 `panel.hidden`을 직접 바꾸면 코어가 열림을 맞춘다(바닐라는 이미 문서 감시로 읽었다). React 공급자의 `hidden` prop은 처음 값만 정한다 |
 | 7단계 ChatPanel | 효과 `remember-focus`·`restore-focus` 추가 | DOM 실행기가 id 별로 초점 요소를 기억하고 돌려준다. 브라우저가 돌려주지 않는 모달 아닌 창(ChatPanel)이 쓴다 |
 | 7단계 넘침 표시 | 명세 `overflow` 추가. `observe-overflow`에 `children`(지금 있는 자식의 크기도 본다) 추가 | 표 감싸개(`Table.Wrap`)의 생성 부품이 `overflow` 명세를 붙인다. 코드 블록의 코드 칸은 CodeBlock 코어가 같은 셈(`overflowFlags`)으로 `data-overflow-start·end·bottom`을 단다. 바닐라는 지금처럼 00-core 의 넘침 감시가 단다 |
 | 4단계 검토 반영 | 제어 값은 요청-승인: `ControlSpec.type`·`normalize`·`keep`, 사건 `$controlled`·`$control`, `Machine.takeRequests()`. `createMachine`의 `controls`·`facts`·`after`. 같은 값 사건은 같은 상태. Dialog 전이를 순수하게(쌓임은 `after`). Menu 항목의 기본 `role="menuitem"`. Combobox 숨은 칸·지우기·열기 단추에 `generate.fallback`(입력 칸 뒤) | 바닐라는 없음. 요소를 그리는 연결 층은 `$controlled`·`$control`로 제어 값을 맞추고 `takeRequests()`를 `on<이름>Change`로 전한다 |

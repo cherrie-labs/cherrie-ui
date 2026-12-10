@@ -4,6 +4,7 @@
    열기: hidden 을 풀고, 쓰는 칸(textarea) → 첫 조작 요소 → 창 자체 차례로 초점, 대화 목록(role=log)을 끝으로 넘기고 cherrie-chat-panel:open.
    닫기: 나가는 움직임(data-closing) 뒤 hidden, 여는 단추로 초점을 돌리고 cherrie-chat-panel:close.
    여는 단추가 없으면 열 때 초점을 갖고 있던 요소로 돌린다(remember-focus → restore-focus. 옛 스크립트와 같다).
+   열림의 원천은 창의 hidden 속성이다(옛 스크립트처럼). 앱이 panel.hidden 을 직접 바꾸면 효과 없이 열림만 맞춰, 다음 여는 단추가 닫기로 읽히지 않는다.
    창 안의 data-cherrie-close 단추는 닫고, data-chat-suggest 단추는 그 글(값이 없으면 단추 글자)을 쓰는 칸에 넣고 보낸다(fill → request-submit).
  */
 
@@ -25,7 +26,9 @@ export const chatPanel = {
     suggest: { find: [{ attr: "data-chat-suggest" }], tag: "button", many: true, read: { value: { attr: "data-chat-suggest" }, label: { text: true } } }
   },
   options: {
-    hidden: { prop: "hidden" }
+    // 브라우저 상태가 원천이다: 앱이 panel.hidden 을 직접 바꾸면($options) 열림을 그에 맞춘다
+    // React 공급자의 hidden prop 은 처음 값만 정한다(fact)
+    hidden: { attr: "hidden", present: true, fact: true }
   },
   create: init => createChatPanel(init)
 };
@@ -65,6 +68,15 @@ function createChatPanel(init) {
         if (!it) return s;
         fx.push({ type: "fill", target: { $part: "input" }, value: it.text });
         fx.push({ type: "request-submit", target: { $part: "composer" } });
+        return s;
+      }
+      case "$options": {
+        // 닫는 중에는 hidden 이 아직 없다(나가는 움직임 뒤에 단다). 그동안의 읽기는 사실이 아니다
+        if (s.closing) return s;
+        const hidden = !!(/** @type {any} */ (e.options).hidden);
+        // 앱이 숨겼다: 닫힘으로 맞춘다(초점·알림 없음). 앱이 보였다: 열림으로 맞춘다
+        if (hidden && s.open) return { ...s, open: false };
+        if (!hidden && !s.open) return { ...s, open: true };
         return s;
       }
       case "$items":

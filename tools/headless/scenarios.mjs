@@ -441,6 +441,10 @@ Object.assign(SCENARIOS, {
     ['창 밖에서 Esc 는 닫지 않는다(모달이 아니다)', async p => { await p.click('.cherrie-chat-launcher'); await p.waitForTimeout(200); await p.evaluate(() => document.activeElement && document.activeElement.blur()); await p.keyboard.press('Escape'); }, { wait: 300 }],
     ['제안 단추: 그 글을 보내고 답이 흘러나온다(멈추기 단추)', click('#ask [data-chat-suggest]'), { wait: 300 }],
     ['멈추기', click('#ask .cherrie-composer__stop'), { wait: 100 }],
+    // 열림의 원천은 창의 hidden 이다. 앱이 직접 숨긴 뒤 여는 단추는 닫기가 아니라 열기다
+    ['앱이 panel.hidden = true 로 창을 직접 숨긴다', async p => { await p.evaluate(() => { document.getElementById('ask').hidden = true; }); }, { wait: 200,
+      differs: { expanded: '옛 스크립트는 앱이 숨겨도 여는 단추의 aria-expanded 를 true 로 두어 단추가 CSS 로 숨은 채였다. 헤드리스는 hidden 을 읽어 false 로 맞추고 단추가 다시 보인다' } }],
+    ['그 뒤 여는 단추는 창을 연다(쓰는 칸에 초점)', async p => { await p.evaluate(() => document.querySelector('.cherrie-chat-launcher').click()); }, { wait: 200 }],
     // 여는 단추를 떼고 제목에 초점을 둔 채 API 로 연다. 닫으면 초점이 제목으로 돌아온다(옛 스크립트와 같다)
     ['여는 단추가 없으면 닫을 때 열 때 초점이 있던 요소로 돌아온다', async p => {
       await p.click('#ask [data-cherrie-close]');

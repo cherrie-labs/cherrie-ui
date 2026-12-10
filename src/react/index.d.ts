@@ -82,7 +82,7 @@ export declare const Chart: ((props: ProviderProps & { count?: string; drawn?: s
   Headless: any;
 };
 
-export declare const ChatPanel: ((props: ProviderProps & { hidden?: string }) => React.ReactElement) & {
+export declare const ChatPanel: ((props: ProviderProps & { hidden?: boolean }) => React.ReactElement) & {
   Root: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"section"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["section"]>>;
   Launcher: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"button"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["button"]>>;
   Head: React.ForwardRefExoticComponent<React.ComponentPropsWithoutRef<"header"> & { as?: React.ElementType } & React.RefAttributes<HTMLElementTagNameMap["header"]>>;

@@ -965,6 +965,26 @@ test('ChatPanel: 열면 쓰는 칸 초점·목록 끝·open, 닫으면 나가는
   assert.deepEqual([fill.type, fill.value, submit.type], ['fill', '이번 주 할 일은?', 'request-submit']);
 });
 
+test('ChatPanel: 열림의 원천은 창의 hidden 이다. 앱이 숨기면($options) 효과 없이 닫힘으로, 그 뒤 여는 단추는 연다', () => {
+  const m = chatPanel.create({ name: 'chat-panel', options: { hidden: false }, ids: {}, items: {} });
+  assert.equal(m.props('launcher', 'l').attrs['aria-expanded'], 'true');
+  m.send({ type: '$options', options: { hidden: true } });
+  assert.deepEqual(m.takeEffects(), [], '앱이 숨긴 것은 알림·초점 없이 맞춘다');
+  assert.equal(m.props('root').attrs.hidden, true, '다시 그려도 숨김을 되돌리지 않는다');
+  assert.equal(m.props('launcher', 'l').attrs['aria-expanded'], 'false');
+  fire(m, 'launcher', 'click', ev(), info(), 'l');
+  assert.deepEqual(types(m.takeEffects()), ['remember-focus', 'focus-initial', 'scroll-end', 'emit'], '닫기가 아니라 열기');
+  // 닫는 중(hidden 이 아직 없다)의 읽기는 사실이 아니다
+  fire(m, 'root', 'keydown', ev({ key: 'Escape' }), info());
+  m.takeEffects();
+  m.send({ type: '$options', options: { hidden: false } });
+  assert.equal(m.props('root').attrs['data-closing'], true, '닫는 중에 다시 열리지 않는다');
+  // 앱이 보였다: 열림으로 맞춘다
+  const m2 = chatPanel.create({ name: 'chat-panel', options: { hidden: true }, ids: {}, items: {} });
+  m2.send({ type: '$options', options: { hidden: false } });
+  assert.deepEqual([m2.takeEffects().length, m2.props('root').attrs.hidden, m2.props('launcher', 'l').attrs['aria-expanded']], [0, false, 'true']);
+});
+
 /* ── data 묶음(7단계): Chart ── */
 import { chart } from '../../src/headless/core/index.js';
 

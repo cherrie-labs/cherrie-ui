@@ -301,6 +301,11 @@ export interface ReadSpec {
   /** 앞의 것이 비면 차례로 본다 */
   any?: ReadSpec[];
   default?: unknown;
+  /**
+   * 계약 변경(0.2 7단계 ChatPanel): 브라우저 상태가 원천인 옵션(창의 hidden). 요소를 직접 그리는 연결 층에서
+   * 공급자 prop 은 처음 값만 정하고, 붙은 뒤로는 문서에서 읽는다(앱이 속성을 직접 바꾸면 그것을 따른다)
+   */
+  fact?: true;
 }
 
 export interface PartSpec {
