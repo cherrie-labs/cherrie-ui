@@ -1457,6 +1457,317 @@ export const partmap = {
       }
     ]
   },
+  "datatable": {
+    "component": "DataTable",
+    "headless": "datatable",
+    "parts": {
+      "root": {
+        "name": "Root",
+        "class": "cherrie-datatable",
+        "states": [
+          "data-bulk",
+          "data-mode",
+          "data-size",
+          "data-total",
+          "data-row-open"
+        ],
+        "variants": {
+          "variant": {
+            "scroll": "cherrie-datatable--scroll"
+          }
+        },
+        "note": "헤드리스는 정렬·검색·거르기·선택·펼침·쪽 상태와 행 사이 키 이동만 한다. 행은 cherrie-datatable:view 의 keys 차례대로 그리기(바닐라 src/js/datatable-draw.js, React 는 앱)가 놓는다. 좁은 폭 쌓기(cherrie-table--stack)·열 폭 잠금·쪽 넘김 단추·빈 행·불러오는 중 행도 그리기 몫이다"
+      },
+      "header": {
+        "name": "Header",
+        "design": true,
+        "class": "cherrie-datatable__head",
+        "in": "root"
+      },
+      "toolbar": {
+        "name": "Toolbar",
+        "class": "cherrie-datatable__toolbar",
+        "in": "header",
+        "states": [
+          "inert"
+        ],
+        "note": "고른 행이 있으면 inert(일괄 막대와 자리를 바꾼다)"
+      },
+      "search-box": {
+        "name": "SearchBox",
+        "design": true,
+        "class": "cherrie-input-wrap cherrie-datatable__search",
+        "in": "toolbar"
+      },
+      "search": {
+        "name": "Search",
+        "tag": "input",
+        "class": "cherrie-input cherrie-input--sm",
+        "in": "search-box",
+        "props": {
+          "type": "search",
+          "data-dt": "search"
+        },
+        "note": "친 뒤 150ms 뒤에 거른다. Enter 는 바로"
+      },
+      "filters": {
+        "name": "Filters",
+        "design": true,
+        "class": "cherrie-datatable__filters",
+        "in": "toolbar",
+        "props": {
+          "role": "group"
+        }
+      },
+      "filter": {
+        "name": "Filter",
+        "class": "cherrie-tag cherrie-tag--filter",
+        "in": "filters",
+        "props": {
+          "type": "button"
+        },
+        "states": [
+          "aria-pressed",
+          "data-pressed"
+        ],
+        "note": "data-dt-filter 와 data-col·data-value. 같은 열의 값끼리는 하나라도 맞으면 남긴다"
+      },
+      "tools": {
+        "name": "Tools",
+        "design": true,
+        "class": "cherrie-datatable__tools",
+        "in": "toolbar",
+        "note": "열 보이기 메뉴(data-dt-columns)·행 높이 탭(data-rows)·단추 자리"
+      },
+      "bulk": {
+        "name": "Bulk",
+        "class": "cherrie-datatable__bulk",
+        "in": "header",
+        "props": {
+          "role": "group"
+        },
+        "states": [
+          "inert"
+        ],
+        "note": "고른 행이 없으면 inert"
+      },
+      "count-box": {
+        "name": "CountBox",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-datatable__count",
+        "in": "bulk"
+      },
+      "count": {
+        "name": "Count",
+        "tag": "span",
+        "class": null,
+        "in": "count-box",
+        "props": {
+          "data-dt": "count"
+        },
+        "note": "고른 행 수(천 단위 쉼표)를 헤드리스가 채운다"
+      },
+      "bulk-actions": {
+        "name": "BulkActions",
+        "design": true,
+        "class": "cherrie-datatable__bulk-actions",
+        "in": "bulk"
+      },
+      "action": {
+        "name": "Action",
+        "class": "cherrie-btn cherrie-btn--text cherrie-btn--sm",
+        "in": "bulk-actions",
+        "props": {
+          "type": "button"
+        },
+        "note": "data-action. 누르면 cherrie-datatable:bulk { action, keys }"
+      },
+      "clear": {
+        "name": "Clear",
+        "class": "cherrie-btn cherrie-btn--text cherrie-btn--sm cherrie-datatable__bulk-end",
+        "in": "bulk",
+        "props": {
+          "type": "button",
+          "data-dt": "clear"
+        },
+        "note": "선택을 풀고 검색 칸으로 초점을 옮긴다"
+      },
+      "wrap": {
+        "name": "Wrap",
+        "design": true,
+        "class": "cherrie-table-wrap",
+        "in": "root",
+        "behavior": "overflow",
+        "variants": {
+          "scroll": {
+            "true": "cherrie-table-wrap--scroll"
+          },
+          "stack": {
+            "true": "cherrie-table-wrap--stack"
+          }
+        },
+        "note": "Table.Wrap 과 같다: 가로로 넘치면 헤드리스 넘침 명세(overflow)가 data-overflow-start·end(세로 스크롤 상자는 bottom)를 단다"
+      },
+      "table": {
+        "name": "Table",
+        "design": true,
+        "tag": "table",
+        "class": "cherrie-table",
+        "in": "wrap"
+      },
+      "head": {
+        "name": "ColumnHeader",
+        "tag": "th",
+        "class": null,
+        "in": "table",
+        "states": [
+          "aria-sort"
+        ],
+        "note": "aria-sort 를 단 머리가 정렬할 수 있는 열이다. data-col·data-type(text·number·date)·data-label. 처음 정렬은 마크업의 aria-sort(ascending·descending)에서 읽는다. 바닐라는 aria-sort 없이 data-col 만 단 머리도 이 부위로 읽어 짧은 열의 폭만 잠근다(min-width)"
+      },
+      "sort": {
+        "name": "SortButton",
+        "class": "cherrie-table__sort",
+        "in": "head",
+        "props": {
+          "type": "button"
+        },
+        "note": "없으면 그리기가 머리 글자를 감싸 만든다"
+      },
+      "select-all": {
+        "name": "SelectAll",
+        "tag": "input",
+        "class": null,
+        "in": "table",
+        "props": {
+          "type": "checkbox"
+        },
+        "states": [
+          "checked",
+          "indeterminate",
+          "disabled"
+        ],
+        "note": "이 쪽의 행을 모두 고르거나 푼다. 일부만 골랐으면 indeterminate"
+      },
+      "body": {
+        "name": "Body",
+        "tag": "tbody",
+        "class": null,
+        "in": "table",
+        "states": [
+          "aria-busy"
+        ]
+      },
+      "row": {
+        "name": "Row",
+        "tag": "tr",
+        "class": null,
+        "in": "body",
+        "states": [
+          "aria-selected",
+          "data-selected",
+          "aria-current",
+          "tabindex"
+        ],
+        "note": "data-key 가 행 key. 열 수 있는 행(data-href·data-open, 또는 뿌리에 data-row-open)은 하나만 tabindex 0 이고 ↑↓·Home·End 로 옮기고 Enter·누르기로 연다(cherrie-datatable:open, 막지 않으면 data-href 로 간다)"
+      },
+      "select": {
+        "name": "RowSelect",
+        "tag": "input",
+        "class": null,
+        "in": "row",
+        "props": {
+          "type": "checkbox"
+        },
+        "states": [
+          "checked"
+        ]
+      },
+      "expand": {
+        "name": "Expand",
+        "class": "cherrie-table__expand",
+        "in": "row",
+        "props": {
+          "type": "button"
+        },
+        "states": [
+          "aria-expanded",
+          "data-expanded"
+        ],
+        "note": "aria-controls 로 상세 행(tr.cherrie-table__detail[data-detail-for])을 가리킨다"
+      },
+      "clear-search": {
+        "name": "ClearSearch",
+        "class": "cherrie-btn cherrie-btn--secondary cherrie-btn--sm",
+        "in": "body",
+        "props": {
+          "type": "button",
+          "data-dt": "clear-search"
+        },
+        "note": "검색 결과가 없을 때 빈 행에 그리기가 넣는다"
+      },
+      "foot": {
+        "name": "Foot",
+        "design": true,
+        "class": "cherrie-datatable__foot",
+        "in": "root"
+      },
+      "range": {
+        "name": "Range",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-datatable__range",
+        "in": "foot",
+        "props": {
+          "data-dt": "range"
+        },
+        "note": "「1–10 / 37건」. 그리기가 채운다"
+      },
+      "foot-end": {
+        "name": "FootEnd",
+        "design": true,
+        "class": "cherrie-datatable__foot-end",
+        "in": "foot"
+      },
+      "size-label": {
+        "name": "SizeLabel",
+        "design": true,
+        "tag": "label",
+        "class": "cherrie-datatable__size",
+        "in": "foot-end"
+      },
+      "size": {
+        "name": "PageSize",
+        "tag": "select",
+        "class": "cherrie-select cherrie-select--sm",
+        "in": "size-label",
+        "props": {
+          "data-dt": "size"
+        }
+      },
+      "page": {
+        "name": "Page",
+        "class": null,
+        "in": "foot-end",
+        "props": {
+          "type": "button"
+        },
+        "note": "data-pg 에 쪽 번호·prev·next. 쪽 넘김(nav[data-dt=pagination])은 그리기가 짓는다"
+      },
+      "live": {
+        "name": "Live",
+        "class": "cherrie-sr-only",
+        "in": "root",
+        "props": {
+          "role": "status",
+          "data-dt": "live"
+        },
+        "note": "알림 칸. 비웠다가 30ms 뒤에 적는다"
+      }
+    },
+    "iconSlots": []
+  },
   "date-input": {
     "component": "DateInput",
     "headless": "date-input",
@@ -2253,6 +2564,158 @@ export const partmap = {
       {
         "part": "error-icon",
         "icon": "warning-circle"
+      }
+    ]
+  },
+  "filter-bar": {
+    "component": "FilterBar",
+    "headless": "filter-bar",
+    "parts": {
+      "root": {
+        "name": "Root",
+        "class": "cherrie-filter-bar",
+        "props": {
+          "role": "group"
+        },
+        "note": "목록·표 위의 도구 한 줄. 이름(aria-label)은 작성자가 준다. 바 폭이 640px 미만이면 data-narrow=\"sheet\" 묶음을 「필터 N」 단추 뒤 바닥 시트로 접는다"
+      },
+      "search": {
+        "name": "Search",
+        "class": "cherrie-input-wrap cherrie-filter-bar__search",
+        "in": "root",
+        "note": "검색 칸(input type=search)을 든 상자. 「필터 N」 단추가 그 뒤에 선다"
+      },
+      "group": {
+        "name": "Group",
+        "class": "cherrie-filter-bar__group",
+        "in": "root",
+        "props": {
+          "role": "group"
+        },
+        "note": "거르기·정렬 묶음. 이름(aria-label)을 준다. data-narrow=\"sheet\" 면 좁은 폭에서 시트로 접힌다. 칩 묶음이면 cherrie-tag-group 을 함께 단다"
+      },
+      "label": {
+        "name": "Label",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-filter-bar__label",
+        "in": "group",
+        "note": "묶음 이름(「정렬」). 시트 안에서는 칩 위 제목 줄이 된다"
+      },
+      "sep": {
+        "name": "Separator",
+        "design": true,
+        "tag": "hr",
+        "class": "cherrie-filter-bar__sep",
+        "in": "root",
+        "props": {
+          "aria-orientation": "vertical"
+        }
+      },
+      "actions": {
+        "name": "Actions",
+        "design": true,
+        "class": "cherrie-filter-bar__actions",
+        "in": "root",
+        "note": "동작 묶음(내보내기 등). 오른쪽 끝에 붙는다"
+      },
+      "actionLabel": {
+        "name": "ActionLabel",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-filter-bar__action-label",
+        "in": "actions",
+        "note": "동작 단추의 글자. 좁은 폭에서 단추가 아이콘만 남기고 이 글자는 낭독용 이름으로 남는다"
+      },
+      "toggle": {
+        "name": "Toggle",
+        "class": "cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-filter-bar__sheet-toggle",
+        "in": "root",
+        "states": [
+          "aria-pressed",
+          "data-pressed"
+        ],
+        "note": "「필터 N」 단추. 접는 묶음이 있으면 헤드리스가 검색 칸 뒤(없으면 바 맨 앞)에 만든다. 넓은 폭에서는 디자인 CSS 가 숨긴다"
+      },
+      "toggle-label": {
+        "vnode": true,
+        "class": "cherrie-filter-bar__sheet-label",
+        "in": "toggle"
+      },
+      "sheet": {
+        "name": "Sheet",
+        "class": "cherrie-bottom-sheet cherrie-bottom-sheet--adaptive cherrie-filter-bar__sheet",
+        "in": "root",
+        "states": [
+          "open"
+        ],
+        "note": "「필터」 바닥 시트(<dialog data-cherrie=\"bottom-sheet\">). data-sheet 가 가리키는 시트가 없으면 헤드리스가 문서 body 끝에 만든다(React·Vue 는 body 로 포털). 접은 묶음이 몸으로 옮겨 온다"
+      },
+      "panel": {
+        "vnode": true,
+        "class": "cherrie-bottom-sheet__panel",
+        "in": "sheet"
+      },
+      "grabber": {
+        "vnode": true,
+        "class": "cherrie-bottom-sheet__grabber",
+        "in": "panel"
+      },
+      "head": {
+        "vnode": true,
+        "class": "cherrie-bottom-sheet__head",
+        "in": "panel"
+      },
+      "sheet-title": {
+        "vnode": true,
+        "class": "cherrie-bottom-sheet__title",
+        "in": "head"
+      },
+      "close": {
+        "vnode": true,
+        "class": "cherrie-bottom-sheet__close",
+        "in": "head"
+      },
+      "body": {
+        "vnode": true,
+        "class": "cherrie-bottom-sheet__body",
+        "in": "panel"
+      },
+      "sheet-foot": {
+        "vnode": true,
+        "class": "cherrie-bottom-sheet__foot",
+        "in": "panel"
+      },
+      "sheet-actions": {
+        "vnode": true,
+        "class": "cherrie-filter-bar__sheet-actions",
+        "in": "sheet-foot"
+      },
+      "sheet-reset": {
+        "vnode": true,
+        "class": "cherrie-btn cherrie-btn--secondary",
+        "in": "sheet-actions"
+      },
+      "sheet-done": {
+        "vnode": true,
+        "class": "cherrie-btn cherrie-btn--primary",
+        "in": "sheet-actions"
+      },
+      "reset": {
+        "name": "Reset",
+        "in": "sheet",
+        "class": null,
+        "note": "작성자가 둔 시트(data-sheet) 안의 「초기화」 단추(data-filter-reset). 헤드리스가 만든 시트에는 이미 있다"
+      }
+    },
+    "iconSlots": [
+      {
+        "part": "toggle",
+        "icon": "funnel"
+      },
+      {
+        "part": "close",
+        "icon": "x"
       }
     ]
   },

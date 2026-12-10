@@ -60,10 +60,10 @@
     sheet.setAttribute("data-snap", "half");
     sheet.setAttribute("aria-labelledby", `${id}-title`);
     sheet.setAttribute("data-filter-bar-sheet", "");
-    sheet.innerHTML = `<section class="cherrie-bottom-sheet__panel"><button type="button" class="cherrie-bottom-sheet__grabber"></button>`
-      + `<div class="cherrie-bottom-sheet__head"><h2 class="cherrie-bottom-sheet__title" id="${id}-title">필터</h2>`
+    sheet.innerHTML = `<section class="cherrie-bottom-sheet__panel" data-cherrie-part="panel"><button type="button" class="cherrie-bottom-sheet__grabber" data-cherrie-part="grabber"></button>`
+      + `<div class="cherrie-bottom-sheet__head" data-cherrie-part="head"><h2 class="cherrie-bottom-sheet__title" id="${id}-title">필터</h2>`
       + `<button type="button" class="cherrie-bottom-sheet__close" aria-label="닫기" data-cherrie-close>${CLOSE_ICON}</button></div>`
-      + `<div class="cherrie-bottom-sheet__body"></div>`
+      + `<div class="cherrie-bottom-sheet__body" data-cherrie-part="body"></div>`
       + `<div class="cherrie-bottom-sheet__foot"><div class="cherrie-filter-bar__sheet-actions">`
       + `<button type="button" class="cherrie-btn cherrie-btn--secondary" data-filter-reset>초기화</button>`
       + `<button type="button" class="cherrie-btn cherrie-btn--primary" data-cherrie-close>결과 보기</button>`

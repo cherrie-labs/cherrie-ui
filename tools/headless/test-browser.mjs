@@ -12,7 +12,7 @@ import { launchBrowser } from '../capture/browser.mjs';
 import { decodePNG } from '../capture/png.mjs';
 import { compareImages } from '../capture/image-check.mjs';
 import { createServer } from './serve.mjs';
-import { harness, SCENARIOS } from './scenarios.mjs';
+import { harness, SCENARIOS, lateServerResponse } from './scenarios.mjs';
 import { checkFormOwner } from './input/form-owner.mjs';
 import { checkIme } from './input/ime.mjs';
 import { reviewChecks } from './review-checks.mjs';
@@ -37,6 +37,17 @@ try {
     if (!only || only.includes(component)) results.push(await compare(component, scenario));
   }
 
+  // DataTable 서버 모드: 늦게 온 옛 응답은 버린다(옛 스크립트에는 없는 짝짓기라 견주지 않고 헤드리스 쪽만 본다)
+  if (!only || only.includes('DataTable')) {
+    const dt = await open(`/components/DataTable/headless.html?example=${encodeURIComponent('서버 모드')}`);
+    const late = await lateServerResponse(dt.page);
+    await dt.page.close();
+    console.log('\nDataTable 늦게 온 옛 응답:', JSON.stringify(late));
+    assert.ok(late.rows.length > 0 && late.rows.every(t => t.includes(late.want)), `마지막 검색(${late.want})의 행만 보인다(${late.rows})`);
+    assert.equal(late.busy, null, '불러오는 중이 풀린다');
+    assert.deepEqual(dt.errors, []);
+    console.log('PASS: DataTable 서버 모드는 늦게 온 옛 응답(요청 id 가 다르다)을 버린다');
+  }
   // 양성 대조: 대응표에서 부위 하나의 클래스를 지우면 견주기가 실패해야 한다(클래스 자국이 동어반복이 아님을 보인다)
   const control = [];
   // 부품마다 한 줄: [장면, 지울 부위(<부품>.<부위>), 돌릴 걸음 수]. 지울 부위는 첫 몇 걸음 안에 보이는 것
@@ -48,6 +59,8 @@ try {
     ['Toolbar', 'toolbar.more', 14],
     // ContextMenu 는 없다: 그 클래스는 모두 작성자 마크업에서 오고 코어가 그려 대응표 클래스를 받는 요소가 없다
     ['CommandPalette', 'command-palette.item-next', 1],
+    // FilterBar: 코어가 만드는 「필터 N」 단추의 클래스. 첫 걸음(390px)에서 보인다
+    ['FilterBar', 'filter-bar.toggle', 1],
     // List·RowList·TreeList 는 없다: 클래스가 모두 작성자 마크업에 있고 코어가 그려 대응표 클래스를 받는 요소가 없다
   ];
   for (const [component, drop, n] of CONTROLS) {
@@ -118,6 +131,83 @@ try {
   // 입력 부품 묶음(0.2 7단계 input): 폼 검사 안의 오류 칸 주인
   await checkFormOwner(open);
   await checkIme(open);
+
+  // 7단계 FilterBar 경계(PR #118 반대 검토 3·4·5·6, 헤드리스만): 작성자 시트 표지, 연 채 바를 떼면 시트도 닫힘,
+  // 몸 없는 작성자 시트는 열지 않고 알림, 꺼진 MultiSelect 도 초기화가 지우고 초점을 옮기지 않는다
+  if (!only || only.includes('FilterBar')) {
+    const fp = await open('/components/FilterBar/headless.html', { width: 390, height: 844 });
+    const fbCheck = await fp.page.evaluate(async () => {
+      const wait = ms => new Promise(r => setTimeout(r, ms));
+      const warns = [];
+      const ow = console.warn;
+      console.warn = (...a) => { warns.push(String(a[0])); ow(...a); };
+      const bar = (id, sheet) => `<div class="cherrie-filter-bar" role="group" aria-label="${id}" id="${id}" data-cherrie="filter-bar" data-sheet="${sheet}">`
+        + `<div class="cherrie-filter-bar__search"><input class="cherrie-input" type="search" aria-label="${id} 찾기"></div>`
+        + `<div class="cherrie-tag-group cherrie-filter-bar__group" role="group" aria-label="${id} 상태" data-narrow="sheet">`
+        + '<button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="true" data-default>전체</button>'
+        + '<button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false">진행 중</button></div></div>';
+      const sheet = (id, body) => `<dialog class="cherrie-bottom-sheet" id="${id}" data-cherrie="bottom-sheet" aria-label="${id}">`
+        + '<section class="cherrie-bottom-sheet__panel" data-cherrie-part="panel" tabindex="-1">'
+        + `<div class="cherrie-bottom-sheet__body"${body ? ' data-cherrie-part="body"' : ''}></div>`
+        + '<button type="button" data-filter-reset>초기화</button><button type="button" data-cherrie-close>닫기</button></section></dialog>';
+      document.body.insertAdjacentHTML('beforeend', bar('fa', 'fa-sheet') + sheet('fa-sheet', true) + bar('fb', 'fb-sheet') + sheet('fb-sheet', false));
+      await wait(100);
+      const fa = document.getElementById('fa'), faSheet = document.getElementById('fa-sheet');
+      const mark = faSheet.getAttribute('data-filter-bar-sheet');
+      fa.querySelector('[data-cherrie-part="toggle"]').click();
+      await wait(300);
+      const opened = { open: faSheet.open, moved: !!faSheet.querySelector('[data-cherrie-part="body"] [data-narrow]') };
+      fa.remove();
+      await wait(200);
+      const afterRemove = { open: faSheet.open, inBody: !!faSheet.querySelector('[data-narrow]') };
+      const fb = document.getElementById('fb'), fbSheet = document.getElementById('fb-sheet'), fbToggle = fb.querySelector('[data-cherrie-part="toggle"]');
+      const openAttr = fbToggle.getAttribute('data-cherrie-open');
+      fbToggle.click();
+      await wait(300);
+      const noBody = { open: fbSheet.open, stayed: !!fb.querySelector(':scope > [data-narrow]'), warned: warns.some(w => /data-cherrie-part="body"/.test(w)) };
+      console.warn = ow;
+      return { mark, opened, afterRemove, openAttr, noBody };
+    });
+    console.log('\nFilterBar 작성자 시트:', JSON.stringify(fbCheck));
+    assert.deepEqual(fbCheck, {
+      mark: 'author',
+      opened: { open: true, moved: true },
+      afterRemove: { open: false, inBody: false },
+      openAttr: null,
+      noBody: { open: false, stayed: true, warned: true }
+    }, '작성자 시트 표지·떼면 닫힘·몸 없으면 열지 않고 알림');
+    // 꺼진 MultiSelect: 「주문 도구」에 조건 묶음을 더하고 하나 고른 뒤 끈다. 초기화가 지우고, 초점은 초기화 단추에 남는다
+    const msCheck = await fp.page.evaluate(async () => {
+      const wait = ms => new Promise(r => setTimeout(r, ms));
+      const bar = document.querySelector('[aria-label="주문 도구"]');
+      bar.querySelector(':scope > .cherrie-filter-bar__actions').insertAdjacentHTML('beforebegin', '<div class="cherrie-filter-bar__group" role="group" aria-label="조건" data-narrow="sheet">'
+        + '<div class="cherrie-multi-select" data-cherrie="multi-select" id="fd-ms-root"><div class="cherrie-multi-select__control"><div class="cherrie-multi-select__tags">'
+        + '<input class="cherrie-multi-select__input" id="fd-ms" type="text" placeholder="택배사" aria-label="택배사"></div></div>'
+        + '<select class="cherrie-multi-select__source" hidden multiple><option value="c0" selected>한진</option><option value="c1">우체국</option></select></div></div>');
+      await wait(200);
+      const input = document.getElementById('fd-ms');
+      input.disabled = true;
+      input.setAttribute('disabled', '');
+      await wait(100);
+      const tags = () => document.querySelectorAll('#fd-ms-root [data-cherrie-part="tag"]').length;
+      const before = tags();
+      const label = () => bar.querySelector('[data-cherrie-part="toggle-label"]').textContent;
+      const labelBefore = label();
+      bar.querySelector('[data-cherrie-part="toggle"]').click();
+      await wait(300);
+      const sheet = document.getElementById(bar.getAttribute('data-sheet'));
+      const reset = sheet.querySelector('[data-filter-reset]');
+      reset.focus();
+      reset.click();
+      await wait(300);
+      return { before, labelBefore, after: tags(), labelAfter: label(), focusStays: document.activeElement === reset };
+    });
+    await fp.page.close();
+    console.log('FilterBar 꺼진 MultiSelect 초기화:', JSON.stringify(msCheck));
+    assert.deepEqual(msCheck, { before: 1, labelBefore: '필터 1', after: 0, labelAfter: '필터', focusStays: true }, '꺼진 MultiSelect 도 지우고 초점을 옮기지 않는다');
+    assert.deepEqual(fp.errors, []);
+    console.log('PASS: FilterBar 작성자 시트(표지·떼면 닫힘·몸 없으면 알림)와 꺼진 MultiSelect 초기화');
+  }
 
   // 7단계 float: 토스트 단추는 영역 하나에만 묶이고(값 없으면 첫 영역), 모달 위에서도 토스트를 누를 수 있다(헤드리스만)
   if (!only || only.includes('Toast')) {

@@ -5,6 +5,7 @@
 //   /tools/react/tailwind.html       헤드리스 React + Tailwind 유틸리티·별칭 변형만으로 꾸민 쪽(디자인 CSS 없음)
 //   /tools/react/controlled.html · edge.html   제어 값·여러 루트, 연결 층의 경계 장면(?react=18)
 //   /components/Dialog/vue.html      Vue 연결 층 + Vue 틀로 만든 Dialog(미리보기의 눌러 보는 두 예)
+//   /components/FilterBar/vue.html   Vue 틀로 만든 FilterBar(미리보기 전체, 바닥 시트는 body 로 Teleport)
 import fs from 'node:fs/promises';
 import http from 'node:http';
 import path from 'node:path';
@@ -50,9 +51,9 @@ export function createServer() {
       const p = decodeURIComponent(url.pathname);
       const page = p.match(/^\/components\/([A-Za-z]+)\/react\.html$/);
       const demo = p.match(/^\/components\/([A-Za-z]+)\/headless\.html$/);
-      const vue = p === '/components/Dialog/vue.html';
+      const vue = p.match(/^\/components\/(Dialog|FilterBar)\/vue\.html$/);
       let body, type;
-      if (vue) { body = await reactPage('Dialog', url.searchParams, 'vue-dialog.js'); type = TYPES['.html']; }
+      if (vue) { body = await reactPage(vue[1], url.searchParams, `vue-${vue[1].toLowerCase()}.js`); type = TYPES['.html']; }
       else if (page) { body = await reactPage(page[1], url.searchParams); type = TYPES['.html']; }
       else if (demo) { body = await demoPage(demo[1]); type = TYPES['.html']; }
       else if (p === '/tools/headless/legacy.js') { body = await legacyScript(REACT_DRAWN); type = TYPES['.js']; }

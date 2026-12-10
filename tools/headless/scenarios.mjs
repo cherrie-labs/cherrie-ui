@@ -23,7 +23,8 @@ export function observe() {
     active: name(active),
     activedescendant: ad ? name(document.getElementById(ad)) : null,
     dialogs: [...document.querySelectorAll('dialog')].filter(d => d.open).map(d => ({
-      id: d.id,
+      // 연결 층이 지은 id(cherrie- 로 시작: 옛 FilterBar 시트는 문서 차례 번호, 헤드리스는 코어 공용 번호)는 두 쪽이 다르게 지으므로 이름표로 적는다
+      id: d.id && !d.id.startsWith('cherrie-') ? d.id : `(지은 id)${d.getAttribute('aria-label') || (d.getAttribute('aria-labelledby') && document.getElementById(d.getAttribute('aria-labelledby')) ? document.getElementById(d.getAttribute('aria-labelledby')).textContent.trim() : '')}`,
       closing: d.hasAttribute('data-closing'),
       under: d.getAttribute('data-under') === 'true' || d.hasAttribute('data-under'),
       level: d.getAttribute('data-level')
@@ -108,6 +109,36 @@ export function observe() {
       return `${c.id}|${[...lg.querySelectorAll('button')].map(b => `${b.getAttribute('aria-pressed')}${b.getAttribute('aria-disabled') === 'true' ? '!' : ''}`).join(',')}|${c.querySelectorAll('.cherrie-chart__bar, .cherrie-chart__line').length}|${tip && !tip.hidden ? (tip.querySelector('.cherrie-chart__tip-title') || {}).textContent : '-'}|${live ? live.textContent : ''}`;
     }),
     events: document.body.dataset.events || null,
+    // 데이터 표(7단계): 행 차례와 행마다 상태(선택·현재·탭 차례·체크·펼침), 머리 정렬, 전체 선택 칸, 선택 수, 막대 inert, 범위·쪽 넘김, 알림, 쪽당 개수, 검색 칸, 거르기, 숨긴 열, 행 높이
+    tables: [...document.querySelectorAll('[data-cherrie~="datatable"]')].map(r => {
+      const tb = r.querySelector('table.cherrie-table > tbody');
+      const all = r.querySelector('thead input[type="checkbox"]');
+      const q = sel => r.querySelector(sel);
+      const rows = tb ? [...tb.children].map(tr => {
+        if (tr.hasAttribute('data-key')) {
+          const cb = tr.querySelector(':scope > td input[type="checkbox"]'), ex = tr.querySelector(':scope > td > button[aria-expanded]');
+          return `${tr.getAttribute('data-key')}:${tr.getAttribute('aria-selected') || '-'}${tr.getAttribute('aria-current') || '-'}${tr.getAttribute('tabindex') ?? '_'}${cb ? (cb.checked ? 'x' : 'o') : ''}${ex ? ex.getAttribute('aria-expanded')[0] : ''}${[...tr.cells].filter(c => c.hidden).length}${tr.className}`;
+        }
+        return `${tr.className || tr.tagName}:${tr.getAttribute('data-detail-for') || ''}:${tr.textContent.replace(/\s+/g, '').slice(0, 30)}`;
+      }) : [];
+      const pager = q('[data-dt="pagination"]');
+      return [
+        r.id, r.getAttribute('data-bulk'), rows.join(','),
+        [...r.querySelectorAll('thead th')].map(th => `${th.getAttribute('aria-sort') || ''}${th.hidden ? 'H' : ''}${th.style.minWidth ? 'w' : ''}`).join(','),
+        all ? `${all.checked}${all.indeterminate}${all.disabled}` : '-',
+        q('[data-dt="count"]') ? q('[data-dt="count"]').textContent : '-',
+        [...r.querySelectorAll('.cherrie-datatable__toolbar, .cherrie-datatable__bulk')].map(b => b.inert).join(','),
+        q('[data-dt="range"]') ? q('[data-dt="range"]').textContent : '-',
+        pager ? `${pager.hidden}:${[...pager.querySelectorAll('button')].map(b => `${b.getAttribute('data-pg')}${b.disabled ? '!' : ''}${b.getAttribute('aria-current') ? '*' : ''}`).join(' ')}:${pager.textContent.replace(/\s+/g, '')}` : '-',
+        q('[data-dt="live"]') ? q('[data-dt="live"]').textContent : '-',
+        q('select[data-dt="size"]') ? q('select[data-dt="size"]').value : '-',
+        q('input[data-dt="search"]') ? q('input[data-dt="search"]').value : '-',
+        [...r.querySelectorAll('[data-dt-filter]')].map(f => f.getAttribute('aria-pressed')).join(','),
+        tb ? `${tb.getAttribute('aria-busy')}` : '-',
+        (q('table.cherrie-table') || { className: '' }).className,
+        (q('.cherrie-table-wrap') || { scrollTop: 0 }).scrollTop
+      ].join(' | ');
+    }),
     // 넘침 목록: 줄에 둔 항목 / 상자에 둔 항목 / +N 단추(숨으면 -) / 펼침
     overflows: [...document.querySelectorAll('[data-cherrie="overflow-list"]')].map((r, i) => {
       const names = box => box ? [...box.querySelectorAll('.cherrie-overflow__item')].map(it => it.textContent.trim() || (it.querySelector('[aria-label]') || {}).getAttribute?.('aria-label') || '').join(',') : '';
@@ -121,7 +152,7 @@ export function observe() {
     sheets: [...document.querySelectorAll('[data-cherrie="bottom-sheet"]')].filter(d => d.open).map(d => {
       const panel = d.querySelector('.cherrie-bottom-sheet__panel'), body = d.querySelector('.cherrie-bottom-sheet__body');
       const title = d.getAttribute('aria-labelledby') && document.getElementById(d.getAttribute('aria-labelledby'));
-      const label = d.matches('.cherrie-select__sheet') && title ? `title:${title.textContent.trim()}` : d.id;
+      const label = (d.matches('.cherrie-select__sheet') || d.id.startsWith('cherrie-')) && title ? `title:${title.textContent.trim()}` : d.id;
       return `${label}|${d.getAttribute('data-snap')}|y=${panel ? panel.style.getPropertyValue('--_y') : ''}|${d.hasAttribute('data-dragging') ? 'dragging' : ''}|top=${body ? body.getAttribute('data-at-top') : ''}`;
     }),
     // 7단계 묶음 B(float): 떠 있는 층·알림. 미리보기의 정지 그림(inert·aria-hidden)은 빼고 움직이는 예만 본다
@@ -228,6 +259,23 @@ export function observe() {
       if (!own.length && el.style && el.style.clip === 'rect(0px, 0px, 0px, 0px)' && el.style.position === 'absolute') own.push('cherrie-sr-only');
       return own.length ? `${el.localName}.${own.sort().join('.')}` : null;
     }).filter(Boolean),
+    // FilterBar: 바마다 자식 차례(묶음은 이름표, 「필터 N」 단추는 글자·눌림), 시트 몸으로 옮겨 간 묶음과 그 안의 칸 값.
+    // 「필터 N」 단추가 가리키는 시트(aria-controls)와 바의 data-sheet 가 같은지도 본다(id 값은 두 쪽이 다르게 짓는다)
+    filterBars: [...document.querySelectorAll('.cherrie-filter-bar')].filter(b => b.hasAttribute('data-sheet') || b.querySelector(':scope > [data-narrow], :scope > [data-cherrie-holder] > [data-narrow]')).map(b => {
+      const toggle = b.querySelector(':scope > .cherrie-filter-bar__sheet-toggle');
+      // React·Vue 는 옮길 수 있는 묶음을 그릇(data-cherrie-holder, display: contents)에 그리고 제자리 표시(data-cherrie-anchor, 숨김)를 둔다.
+      // 화면에 차지하는 자리가 없는 연결 층 구조라 건너 본다
+      const flat = el => [...el.children].flatMap(c => (c.hasAttribute('data-cherrie-anchor') ? [] : c.hasAttribute('data-cherrie-holder') ? [...c.children] : [c]));
+      const sheet = b.getAttribute('data-sheet') ? document.getElementById(b.getAttribute('data-sheet')) : null;
+      const kid = c => (c === toggle ? `[${c.textContent.trim()}|${c.getAttribute('aria-pressed')}|${c.getAttribute('aria-haspopup')}]` : c.getAttribute('aria-label') || c.className.split(' ').filter(x => x.startsWith('cherrie-filter-bar__'))[0] || c.localName);
+      const vals = g => [...g.querySelectorAll('select, input')].map(i => (i.type === 'checkbox' || i.type === 'radio' ? `${i.checked}` : i.value)).join(',');
+      return {
+        kids: flat(b).map(kid),
+        linked: toggle ? toggle.getAttribute('aria-controls') === b.getAttribute('data-sheet') : null,
+        sheet: sheet ? { open: sheet.open, body: [...sheet.querySelectorAll('.cherrie-bottom-sheet__body')].flatMap(flat).map(g => `${g.getAttribute('aria-label')}:${vals(g)}`) } : null,
+        values: [...b.querySelectorAll('.cherrie-filter-bar__group')].map(vals).join('|')
+      };
+    }),
     // MultiSelect: 태그(넘친 태그 표시), +N, 숨은 칸, 자리 글자, 지우기 단추
     multi: [...document.querySelectorAll('[data-cherrie="multi-select"]')].map(r => {
       const input = r.querySelector('input:not([type=hidden])');
@@ -242,7 +290,8 @@ export function observe() {
       return `${sel.id}=${sel.value}|${t ? `${t.textContent.trim()}${t.querySelector('[data-placeholder]') ? '+ph' : ''}${t.disabled ? '+dis' : ''}|${t.getAttribute('aria-labelledby') ? 'named' : '-'}` : '-'}`;
     }),
     // 열린 대화상자 안 입력 칸의 자리 글(CommandPalette 의 단계 안 「… 안에서 검색」과 맨 위로 돌아온 처음 값)
-    dialogHints: [...document.querySelectorAll('dialog[open] input[placeholder]')].map(i => `${i.closest('dialog').id}:${i.placeholder}`)
+    // 연결 층이 지은 시트 id(cherrie- 로 시작)는 두 쪽이 다르게 지으므로 적지 않는다(위 dialogs 와 같은 규칙)
+    dialogHints: [...document.querySelectorAll('dialog[open] input[placeholder]')].map(i => `${i.closest('dialog').id.startsWith('cherrie-') ? '(지은 id)' : i.closest('dialog').id}:${i.placeholder}`)
   };
 }
 
@@ -497,6 +546,43 @@ PAGES.SelectInSheet = PAGES.SelectSheet;
 // 입력 부품 묶음(0.2 7단계 input): 클래스 자국에서 떼고 보는 클래스(input/registry.mjs)
 for (const [n, list] of Object.entries(INPUT_CLASS_STRIP)) PAGES[n] = { ...(PAGES[n] || {}), classStrip: list };
 
+// FilterBar: 390px 폭(바가 좁은 배치라 「필터 N」 단추가 보인다)
+PAGES.FilterBar = { before: '/components/FilterBar/preview.html', after: '/components/FilterBar/headless.html', width: 390, height: 844 };
+
+/** FilterBar 「주문 도구」 바에 접는 묶음 하나를 더 붙인다. 옛 스크립트는 붙을 때의 묶음만 알므로, 바를 문서에서 뺀 뒤(detachOrderBar, 한 틱 뒤)
+    묶음을 더해 다시 넣어 두 쪽 모두 처음부터 붙인다: 선택 상자·체크 칸·슬라이더·MultiSelect(기본값과 다르게 바꾼 수를 센다). React 쪽은 window.pvAddFilterControls */
+function detachOrderBar() {
+  // 바를 빼면 그 안의 초점이 body 로 떨어진다. React 쪽(빼지 않는다)도 같게 초점을 먼저 놓는다
+  if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+  if (window.pvAddFilterControls) return;
+  const bar = document.querySelector('[aria-label="주문 도구"]');
+  window.pvDetached = { bar, parent: bar.parentNode, next: bar.nextSibling };
+  bar.remove();
+}
+function addFilterControls() {
+  if (window.pvAddFilterControls) { window.pvAddFilterControls(); return; }
+  const { bar, parent, next } = window.pvDetached;
+  const actions = bar.querySelector(':scope > .cherrie-filter-bar__actions');
+  actions.insertAdjacentHTML('beforebegin', '<div class="cherrie-filter-bar__group" role="group" aria-label="조건" data-narrow="sheet">'
+    + '<span class="cherrie-filter-bar__label">조건</span>'
+    + '<select aria-label="창고"><option selected>전체 창고</option><option>서울</option><option>부산</option></select>'
+    + '<label class="cherrie-checkbox"><input type="checkbox" aria-label="재고 있음만"> 재고 있음만</label>'
+    + '<input type="range" min="0" max="100" value="50" aria-label="최소 금액">'
+    + '<div class="cherrie-multi-select" data-cherrie="multi-select" id="fb-ms-root"><div class="cherrie-multi-select__control"><div class="cherrie-multi-select__tags">'
+    + '<input class="cherrie-multi-select__input" id="fb-ms" type="text" placeholder="택배사" aria-label="택배사"></div></div>'
+    + '<select class="cherrie-multi-select__source" hidden multiple><option value="c0">한진</option><option value="c1">우체국</option><option value="c2">로젠</option></select></div>'
+    + '</div>');
+  parent.insertBefore(bar, next);
+}
+
+/** 슬라이더 값을 사용자가 옮긴 것처럼 바꾼다(input·change) */
+const slide = (sel, v) => p => p.evaluate(([s, val]) => {
+  const r = document.querySelector(s);
+  r.value = val;
+  r.dispatchEvent(new Event('input', { bubbles: true }));
+  r.dispatchEvent(new Event('change', { bubbles: true }));
+}, [sel, v]);
+
 /** 시트 꼴 대화상자(cherrie-overlay--sheet + data-sheet-form) 안에 Select 하나를 붙인다 */
 function addSheetDialog() {
   document.body.insertAdjacentHTML('beforeend', '<button type="button" id="sh-open" data-cherrie-open="sh-dlg">시트 대화상자</button>'
@@ -536,6 +622,11 @@ PAGES.CopyEdge = { before: '/components/CopyButton/preview.html', after: '/compo
 PAGES.CopyButton = { tagSwap: { 'span.cherrie-sr-only': ['div.cherrie-sr-only', '낭독 칸이 단추 옆 글줄 안에 생겨 span 이다(옛 스크립트는 body 끝의 div). 보이지 않는 칸이고 글·role 은 같다'] } };
 PAGES.CopyEdge.tagSwap = PAGES.CopyButton.tagSwap;
 // 넘침 목록의 측정 상자: 헤드리스가 「+N」 자리를 「+전체 개수」 폭으로 재려고 뿌리 끝에 둔 화면 밖 상자(aria-hidden·inert). 옛 스크립트에는 없다
+// 쪽당 개수 고르기: 옛 select.js 는 원본의 크기 클래스(--sm)를 트리거에 옮겨 달았다. 헤드리스 Select 는 트리거에 달지 않고 디자인 CSS(:has)로 크기를 따른다(Select 이관의 결정)
+{
+  const why = '헤드리스 Select 트리거는 크기 클래스를 옮겨 달지 않고 .cherrie-select-wrap:has(> select.cherrie-select--sm) 로 같은 높이·글자 크기를 받는다';
+  PAGES.DataTable = { ...(PAGES.DataTable || {}), classIgnore: { 'button.cherrie-select.cherrie-select--sm.cherrie-select__trigger': why, 'button.cherrie-select.cherrie-select__trigger': why } };
+}
 PAGES.OverflowList = { classIgnore: { 'div.cherrie-overflow__measure': '「+N」 자리를 「+전체 개수」 폭으로 재는 화면 밖 측정 상자(aria-hidden·inert). 옛 스크립트는 보이는 단추를 쟀다' } };
 
 /** 토스트 띄우기(옛 Cherrie.toast.show ↔ 헤드리스 영역 API)와 모달 열기(옛 Cherrie.modal.open 은 쌓임 차례를 적는다) */
@@ -619,7 +710,34 @@ export const SCENARIOS = {
     ['↓ Enter 로 고르기', async p => { await p.keyboard.press('ArrowDown'); await p.keyboard.press('Enter'); }],
     ['꺼진 칸은 열리지 않는다', p => p.click('#cb-dis', { force: true })],
     ['읽기 전용 칸은 열리지 않는다', async p => { await p.click('#cb-ro'); await p.keyboard.press('ArrowDown'); }],
-    ['틀 빈 곳을 누르면 입력 칸에 초점', p => p.click('#cb-err-root .cherrie-combobox__control', { position: { x: 300, y: 10 } })]
+    ['틀 빈 곳을 누르면 입력 칸에 초점', p => p.click('#cb-err-root .cherrie-combobox__control', { position: { x: 300, y: 10 } })],
+    // 반대 검토: 질의 듣개 안에서 바로(동기) 답하면, 그 답의 알림(결과 수)이 질의의 「검색하는 중」보다 뒤에 남는다
+    ['비동기: 질의 듣개 안에서 바로 답하면 결과 수를 알린다', async p => {
+      await p.evaluate(() => {
+        const root = document.getElementById('cb-async-root');
+        const list = [{ value: 'kr', label: '한국' }, { value: 'jp', label: '일본' }];
+        root.addEventListener('cherrie-combobox:query', e => {
+          e.stopImmediatePropagation();
+          const H = /** @type {any} */ (window).CherrieHeadless;
+          const api = H && (H.get(root) || H.get(root.id));
+          if (api) api.setOptions(list, { id: e.detail.id });
+          else /** @type {any} */ (window).Cherrie.combobox.setOptions(root, list);
+        }, true);
+      });
+      // 고른 값을 지우기 단추로 비운다(글자를 지우면 숨은 폼 값을 비우는 때가 옛 스크립트와 다르다)
+      await p.click('#cb-async-root button[aria-label="선택 지우기"]');
+      await p.focus('#cb-async');
+      await p.keyboard.type('한');
+      await p.waitForTimeout(300);
+      // 알림 칸 글을 견주는 출력 칸(.pv-out)에 옮겨 적는다
+      await p.evaluate(() => {
+        const live = document.querySelector('#cb-async-root [aria-live], #cb-async-root [role="status"]');
+        const out = document.createElement('output');
+        out.className = 'pv-out';
+        out.textContent = `cb-async live: ${live ? live.textContent : '-'}`;
+        document.body.appendChild(out);
+      });
+    }]
   ],
   // 7단계 묶음 D(탐색·쪽 틀)
   Tabs: [
@@ -841,6 +959,24 @@ export const SCENARIOS = {
     ['시트 꼴 대화상자를 붙이고 연다', async p => { await p.evaluate(addSheetDialog); await p.waitForTimeout(200); await p.tap('#sh-open'); }, { wait: 500 }],
     ['안의 Select 를 누르면 시트가 아니라 팝업 목록', p => p.tap('#sh-sel-trigger'), { wait: 500, shot: true }],
     ['Esc 로 목록만 닫는다', press('Escape'), { wait: 300 }]
+  ],
+  // FilterBar(390px): 「필터 N」 단추, 묶음을 시트로 옮기기·되돌리기, 수 세기, 초기화
+  FilterBar: [
+    ['처음: 접는 묶음이 있는 바에만 「필터」 단추가 선다', () => {}, { shot: true }],
+    ['「주문 도구」의 「필터」를 누르면 두 묶음이 시트 몸으로 옮겨 가고 시트가 열린다', click('[aria-label="주문 도구"] .cherrie-filter-bar__sheet-toggle'), { wait: 500, shot: true }],
+    ['시트 안의 칩 「결제 완료」를 누르면 「필터 1」', click('dialog[open] >> text=결제 완료')],
+    ['「카드」도 누르면 「필터 2」', click('dialog[open] >> text=카드')],
+    ['「초기화」를 누르면 기본 칩으로 돌아가 「필터」', click('dialog[open] [data-filter-reset]')],
+    ['「배송 중」을 누르고 「결과 보기」로 닫으면 묶음이 제자리로 돌아오고 「필터 1」', async p => { await p.click('dialog[open] >> text=배송 중'); await p.click('dialog[open] >> text=결과 보기'); }, { wait: 500, shot: true }],
+    ['다시 열고 Esc 로 닫는다', async p => { await p.click('[aria-label="주문 도구"] .cherrie-filter-bar__sheet-toggle'); await p.waitForTimeout(500); await p.keyboard.press('Escape'); }, { wait: 500 }],
+    ['선택 상자·체크 칸·슬라이더·MultiSelect 를 든 묶음을 더 붙인다', async p => { await p.evaluate(detachOrderBar); await p.waitForTimeout(50); await p.evaluate(addFilterControls); }, { wait: 200 }],
+    ['열고 선택 상자를 바꾸면 수가 는다', async p => { await p.click('[aria-label="주문 도구"] .cherrie-filter-bar__sheet-toggle'); await p.waitForTimeout(500); await p.selectOption('dialog[open] select[aria-label="창고"]', { label: '부산' }); }],
+    ['체크 칸을 켠다', p => p.check('dialog[open] input[aria-label="재고 있음만"]')],
+    ['슬라이더를 옮긴다', slide('dialog[open] input[type=range]', '80')],
+    ['MultiSelect 에서 하나 고른다', async p => { await p.click('#fb-ms'); await p.waitForTimeout(200); await p.click('[role="option"] >> text=우체국'); }, { wait: 200 }],
+    ['「초기화」는 칩·선택 상자·체크 칸·슬라이더·MultiSelect 를 모두 처음 값으로', click('dialog[open] [data-filter-reset]'), { wait: 200 }],
+    ['머리의 닫기 단추로 닫는다', click('dialog[open] [aria-label="닫기"]'), { wait: 500 }],
+    ['「할 일 도구」 바의 「필터」를 열고 칩을 누른 뒤 닫는다', async p => { await p.click('[aria-label="할 일 도구"] .cherrie-filter-bar__sheet-toggle'); await p.waitForTimeout(500); await p.click('dialog[open] >> text=막힘'); await p.click('dialog[open] >> text=결과 보기'); }, { wait: 500, shot: true }]
   ],
   // 반대 검토에서 나온 경계 장면
   Edge: [
@@ -1335,6 +1471,197 @@ Object.assign(SCENARIOS, {
     ['클립보드 권한을 주고 누르면 check 와 「원문을 복사했습니다.」, 복사한 글자는 원문', copyRead(`${MMD} button[aria-label="원문 복사"]`, 40), { wait: 50 }]
   ]
 });
+
+/* 7단계: DataTable — 정렬·검색·거르기·선택·펼침·쪽·행 키보드. 행은 그리기(datatable-draw.js)가 코어의 차례대로 놓는다 */
+// 표의 공개 사건을 body 의 data-events 에 적는다(그리기용 view 는 옛 스크립트에 없는 내부 사건이라 적지 않는다)
+export const listenTable = p => p.evaluate(() => {
+  const log = t => { document.body.dataset.events = `${(document.body.dataset.events || '').slice(-600)}${t};`; };
+  ['select', 'bulk', 'open', 'sort', 'search', 'page', 'filter'].forEach(n => document.addEventListener(`cherrie-datatable:${n}`, e => {
+    const d = { ...e.detail };
+    if (d.row) d.row = d.row.getAttribute('data-key');
+    // 서버 모드 요청 사건의 id(응답 짝짓기 번호)는 헤드리스가 더한 칸이라 옛 스크립트에 없다. 짝짓기는 lateServerResponse 가 따로 본다
+    delete d.id;
+    log(`${e.target.id}:${n}:${JSON.stringify(d)}`);
+  }));
+});
+const DT = '#dt-client';
+const head = (id, col) => `${id} th[data-col="${col}"] .cherrie-table__sort`;
+const rowSel = (id, key) => `${id} tr[data-key="${key}"]`;
+const tick = (id, key) => `${rowSel(id, key)} label.cherrie-check`;
+/** API 를 부른다. 헤드리스 쪽도 같은 전역 이름(Cherrie.datatable)을 그리기가 내놓는다 */
+const api = (fn, ...args) => p => p.evaluate(([f, a]) => {
+  const out = window.Cherrie.datatable[f](...a);
+  if (out !== undefined) document.body.dataset.api = JSON.stringify(out);
+}, [fn, args]);
+const T = { wait: 120 };
+Object.assign(SCENARIOS, {
+  DataTable: [
+    ['처음: 37명 가운데 1쪽 10행', listenTable, { shot: true }],
+    ['이름 머리: 오름차순', click(head(DT, 'name')), T],
+    ['한 번 더: 내림차순', click(head(DT, 'name')), T],
+    ['세 번째: 정렬 해제', click(head(DT, 'name')), T],
+    ['프로젝트(숫자) 오름차순', click(head(DT, 'projects')), T],
+    ['마지막 접속(날짜) 내림차순은 빈 값이 뒤로', async p => { await p.click(head(DT, 'seen')); await p.click(head(DT, 'seen')); }, T],
+    ['검색: 친 뒤 150ms 기다린다(바로는 그대로)', type(`${DT} input[data-dt="search"]`, '김'), { wait: 20 }],
+    ['150ms 뒤 걸러진다', () => {}, { wait: 250 }],
+    ['Enter 는 기다리지 않는다', async p => { await p.fill(`${DT} input[data-dt="search"]`, 'example'); await p.keyboard.press('Enter'); }, T],
+    ['맞는 것이 없으면 빈 행과 「검색 지우기」', async p => { await p.fill(`${DT} input[data-dt="search"]`, '없는사람'); await p.keyboard.press('Enter'); }, { wait: 120, shot: true }],
+    ['검색 지우기: 칸을 비우고 초점', click(`${DT} [data-dt="clear-search"]`), T],
+    ['역할 거르기: 관리자', click(`${DT} [data-dt-filter][data-value="관리자"]`), T],
+    ['편집자도 더한다', click(`${DT} [data-dt-filter][data-value="편집자"]`), T],
+    ['관리자를 뺀다', click(`${DT} [data-dt-filter][data-value="관리자"]`), T],
+    ['편집자도 빼면 전부', click(`${DT} [data-dt-filter][data-value="편집자"]`), T],
+    ['행 고르기: 일괄 막대가 나온다', click(tick(DT, 'u1')), { wait: 120, shot: true }],
+    ['둘째 행도: 전체 선택 칸은 일부', click(tick(DT, 'u2')), T],
+    ['전체 선택: 이 쪽 모두', click(`${DT} thead label.cherrie-check`), T],
+    ['다시 누르면 이 쪽 선택을 푼다', click(`${DT} thead label.cherrie-check`), T],
+    ['두 행을 고르고 일괄 「내보내기」', async p => { await p.click(tick(DT, 'u15')); await p.click(tick(DT, 'u24')); await p.click(`${DT} [data-action="export"]`); }, T],
+    ['API getSelection', api('getSelection', 'dt-client'), T],
+    ['선택 해제 단추: 검색 칸으로 초점', click(`${DT} [data-dt="clear"]`), T],
+    ['고른 행을 「삭제」하면 예시가 행을 다시 넣는다', async p => { await p.click(tick(DT, 'u5')); await p.click(`${DT} [data-action="remove"]`); }, { wait: 120, shot: true }],
+    ['펼치기: 상세 행', click(`${rowSel(DT, 'u1')} .cherrie-table__expand`), T],
+    ['다시 누르면 접는다', click(`${rowSel(DT, 'u1')} .cherrie-table__expand`), T],
+    ['펼친 채 2쪽으로: 감싸개가 맨 위로', async p => {
+      await p.click(`${rowSel(DT, 'u2')} .cherrie-table__expand`);
+      await p.evaluate(() => { document.querySelector('#dt-client .cherrie-table-wrap').scrollTop = 200; });
+      await p.click(`${DT} [data-pg="2"]`);
+    }, T],
+    ['다음 쪽', click(`${DT} [data-pg="next"]`), T],
+    ['이전 쪽', click(`${DT} [data-pg="prev"]`), T],
+    ['1쪽으로 돌아오면 펼친 행이 그대로', click(`${DT} [data-pg="1"]`), T],
+    ['쪽당 20개', p => p.selectOption(`${DT} select[data-dt="size"]`, '20'), T],
+    ['행 누르기: 연다', click(`${rowSel(DT, 'u7')} td[data-col="status"]`), T],
+    ['행의 체크 칸 누르기는 열지 않는다', click(tick(DT, 'u8')), T],
+    ['행 메뉴 단추도 열지 않는다', async p => { await p.click(`${rowSel(DT, 'u9')} [data-cherrie="menu"]`); await p.keyboard.press('Escape'); }, T],
+    ['행에 초점을 두고 ↓', async p => { await p.focus(rowSel(DT, 'u7')); await p.keyboard.press('ArrowDown'); }, T],
+    ['End·Home', async p => { await p.keyboard.press('End'); await p.keyboard.press('Home'); }, T],
+    ['Shift+↓ 는 옮기지 않는다', press('Shift+ArrowDown'), T],
+    ['Enter 는 연다', press('Enter'), T],
+    ['고른 행이 있으면 도구 막대가 잠긴다(inert). 선택 해제', click(`${DT} [data-dt="clear"]`), T],
+    ['열 메뉴: 역할 열을 숨긴다', async p => { await p.click(`${DT} [data-dt-columns]`); await p.click('#dt-cols [data-value="role"]'); }, T],
+    ['숨긴 열은 검색하지 않는다', async p => { await p.keyboard.press('Escape'); await p.fill(`${DT} input[data-dt="search"]`, '보기 전용'); await p.keyboard.press('Enter'); }, T],
+    ['역할 열을 다시 보인다', async p => { await p.fill(`${DT} input[data-dt="search"]`, ''); await p.keyboard.press('Enter'); await p.click(`${DT} [data-dt-columns]`); await p.click('#dt-cols [data-value="role"]'); await p.keyboard.press('Escape'); }, T],
+    ['행 높이 「한 줄」: 보조 줄은 title 로', click(`${DT} [role="tab"][data-rows="single"]`), { wait: 150, shot: true }],
+    ['「넉넉」', click(`${DT} [role="tab"][data-rows="comfortable"]`), T],
+    ['API clearSelection·refresh', async p => { await api('clearSelection', 'dt-client')(p); await api('refresh', 'dt-client')(p); }, T],
+    // 반대 검토: 행 안의 표시 부품(조작 요소가 아닌 시각 표시)을 눌러도 행이 열린다
+    ['행 안의 시각 표시(Timestamp)를 눌러도 행을 연다', async p => {
+      await p.evaluate(sel => {
+        const td = document.querySelector(`${sel} tbody tr[data-key] td[data-col="status"]`);
+        const t = document.createElement('time');
+        t.id = 'dt-probe-time';
+        t.className = 'cherrie-timestamp';
+        t.setAttribute('data-cherrie', 'timestamp');
+        t.setAttribute('datetime', '2026-01-01T00:00:00Z');
+        t.textContent = '1월 1일';
+        td.appendChild(t);
+      }, DT);
+      await p.click('#dt-probe-time');
+    }, T],
+    // 서버 모드: 표는 사건만 내고, 예시가 600ms 뒤 setLoading·setRows 로 결과를 넣는다
+    ['서버: 첫 응답', () => {}, { wait: 800, shot: true }],
+    ['서버: 이름 정렬은 사건만 내고 불러오는 중', click(head('#dt-server', 'name')), { wait: 60 }],
+    ['서버: 응답', () => {}, { wait: 800 }],
+    ['서버: 2쪽', click('#dt-server [data-pg="2"]'), { wait: 800 }],
+    ['서버: 쪽당 10개', p => p.selectOption('#dt-server select[data-dt="size"]', '10'), { wait: 800 }],
+    ['서버: 검색', async p => { await p.fill('#dt-server input[data-dt="search"]', '김'); await p.keyboard.press('Enter'); }, { wait: 800 }],
+    ['서버: 행 고르기', click(tick('#dt-server', 'u1')), T],
+    // 390px 틀: 열 수 있는 행 사이를 ↑↓ 로, 연 뒤에는 ↑↓ 가 연 행을 따라 바꾼다
+    // 앞 걸음이 남긴 스크롤(숨긴 원본 select 에 selectOption 할 때 두 판이 다르게 굴린다)에 기대지 않게 맨 위에서 틀로 굴린다
+    ['390px 틀: 처음', async p => { await p.setViewportSize({ width: 390, height: 900 }); await p.evaluate(() => window.scrollTo(0, 0)); await p.locator('#dt-narrow').scrollIntoViewIfNeeded(); }, { wait: 200, shot: true }],
+    ['좁은 폭: 행에 초점을 두고 ↓', async p => { await p.focus(rowSel('#dt-narrow', 'u1')); await p.keyboard.press('ArrowDown'); }, T],
+    ['Enter: 열고 setCurrent', press('Enter'), T],
+    ['연 뒤 ↓ 는 다음 행을 연다', press('ArrowDown'), T],
+    ['End', press('End'), T],
+    ['API setCurrent(null): 따라가기를 멈춘다', async p => { await api('setCurrent', 'dt-narrow', null)(p); await p.focus(rowSel('#dt-narrow', 'u2')); await p.keyboard.press('ArrowDown'); }, T],
+    // 390px 틀 안에서는 머리 줄이 숨는다(목록 모양). 단추를 직접 누른다
+    ['이름 머리 정렬(단추를 만들어 단다)', p => p.evaluate(sel => document.querySelector(sel).click(), head('#dt-narrow', 'name')), { wait: 150, shot: true }],
+    ['첫 행을 Enter 로 두 번 연다(같은 행 다시 열기)', async p => { await p.focus('#dt-narrow tbody > tr[data-key]:first-child'); await p.keyboard.press('Enter'); await p.keyboard.press('Enter'); }, T]
+  ]
+});
+
+/* 7단계: DataTable 의 React 장면. 미리보기의 「390px 틀」 절 하나만 견준다(React 시범은 그 절을 앱이 그린다).
+   앞쪽은 미리보기를 ?example 로 그 절만 남겨 연다 */
+const DN = '#dt-narrow';
+export const DATATABLE_NARROW_BEFORE = '/components/DataTable/preview.html?example=390px%20%ED%8B%80';
+export const DATATABLE_NARROW = [
+  // ?example 은 다른 절을 숨기기만 한다. 관찰이 그 절의 표·기록 칸까지 읽지 않게 숨은 절을 걷어낸다(React 쪽에는 숨은 절이 없다)
+  ['처음: 6행씩 7쪽', async p => {
+    await p.evaluate(() => document.querySelectorAll('.pv-stack > section, .pv-density').forEach(s => { if (getComputedStyle(s).display === 'none') s.remove(); }));
+    await listenTable(p);
+  }, { shot: true }],
+  ['검색: 친 뒤 150ms 뒤에 거른다', type(`${DN} input[data-dt="search"]`, '김'), { wait: 250 }],
+  ['맞는 것이 없으면 빈 행', async p => { await p.fill(`${DN} input[data-dt="search"]`, '없는사람'); await p.keyboard.press('Enter'); }, { wait: 120, shot: true }],
+  ['검색 지우기', click(`${DN} [data-dt="clear-search"]`), T],
+  ['이름 머리: 오름차순', p => p.evaluate(sel => document.querySelector(sel).click(), head(DN, 'name')), T],
+  ['한 번 더: 내림차순', p => p.evaluate(sel => document.querySelector(sel).click(), head(DN, 'name')), T],
+  // 좁은 폭에서는 쪽 번호 단추가 숨고 이전·다음과 「1 / 7」만 보인다. 번호 단추는 직접 누른다
+  ['2쪽', p => p.evaluate(sel => document.querySelector(sel).click(), `${DN} [data-pg="2"]`), T],
+  ['다음 쪽', click(`${DN} [data-pg="next"]`), T],
+  ['행에 초점을 두고 ↓', async p => { await p.focus(`${DN} tbody > tr[data-key]:first-child`); await p.keyboard.press('ArrowDown'); }, T],
+  ['Enter: 열고 setCurrent', press('Enter'), T],
+  ['연 뒤 ↓ 는 다음 행을 연다', press('ArrowDown'), T],
+  ['End·Home', async p => { await p.keyboard.press('End'); await p.keyboard.press('Home'); }, T],
+  ['Shift+↓ 는 옮기지 않는다', press('Shift+ArrowDown'), T],
+  ['API setCurrent(null): 따라가기를 멈춘다', async p => { await api('setCurrent', 'dt-narrow', null)(p); await p.keyboard.press('ArrowDown'); }, T],
+  ['행 누르기: 연다', click(`${DN} tbody > tr[data-key]:nth-child(2) td[data-col="status"]`), T],
+  ['마지막 쪽', p => p.evaluate(sel => document.querySelector(sel).click(), `${DN} [data-pg="7"]`), { wait: 120, shot: true }],
+  ['정렬 해제', p => p.evaluate(sel => document.querySelector(sel).click(), head(DN, 'name')), T]
+];
+
+/* 7단계: DataTable 의 React 장면(넓힌 것). 미리보기의 「클라이언트 모드」·「서버 모드」 절을 앱이 그린 쪽과 견준다.
+   걸음은 바닐라 장면(SCENARIOS.DataTable)의 것을 그대로 쓴다. 행 높이 탭은 생성 Tabs(분할 단추), 쪽당 개수는 생성 Select,
+   행 메뉴·열 메뉴는 생성 Menu 로 그리고 견준다 */
+const stripOthers = async p => {
+  await p.evaluate(() => document.querySelectorAll('.pv-stack > section, .pv-density').forEach(s => { if (getComputedStyle(s).display === 'none') s.remove(); }));
+  await listenTable(p);
+};
+const dtSteps = SCENARIOS.DataTable;
+const dtAt = label => dtSteps.findIndex(s => s[0] === label);
+export const DATATABLE_CLIENT_BEFORE = `/components/DataTable/preview.html?example=${encodeURIComponent('클라이언트 모드')}`;
+export const DATATABLE_CLIENT = [
+  ['처음: 37명 가운데 1쪽 10행', stripOthers, { shot: true }],
+  ...dtSteps.slice(1, dtAt('서버: 첫 응답'))
+];
+export const DATATABLE_SERVER_BEFORE = `/components/DataTable/preview.html?example=${encodeURIComponent('서버 모드')}`;
+// 서버 절의 첫 걸음: 가짜 서버(600ms)의 첫 응답이 온 뒤에 본다. 쪽을 여는 데 걸린 시간(수화 등)에 따라 불러오는 중·첫 응답 가운데 하나를 보면 경주가 된다
+const firstResponse = async p => {
+  await stripOthers(p);
+  await p.waitForFunction(() => /^응답/.test((document.getElementById('dt-out-s') || { textContent: '' }).textContent), null, { timeout: 5000 });
+  // 응답 알림(「37건」)은 비운 뒤 30ms 타이머로 적는다. 응답 글자보다 늦게 올 수 있어 따로 기다린다
+  await p.waitForFunction(() => /건/.test((document.querySelector('#dt-server [data-dt="live"]') || { textContent: '' }).textContent), null, { timeout: 5000 });
+};
+export const DATATABLE_SERVER = [
+  ['처음: 첫 응답을 받은 뒤', firstResponse, { shot: true }],
+  ...dtSteps.slice(dtAt('서버: 첫 응답'), dtAt('390px 틀: 처음'))
+];
+
+/**
+ * 서버 모드의 늦게 온 옛 응답(시험 쪽에서 직접 본다. 옛 스크립트는 응답 id 를 짝짓지 않아 견주기 장면에 넣을 수 없다).
+ * 가짜 서버 지연(window.dtServerDelay)을 요청마다 바꿔 첫 검색의 응답이 둘째 검색의 응답보다 늦게 오게 한다.
+ * 표는 마지막 요청(둘째 검색)의 행만 보이고 불러오는 중이 풀려 있어야 한다
+ * @param {import('playwright').Page} p
+ * @returns {Promise<{ rows: string[], busy: string | null, want: string, stale: string }>}
+ */
+export async function lateServerResponse(p) {
+  const S = '#dt-server';
+  await p.waitForFunction(() => /^응답/.test((document.getElementById('dt-out-s') || { textContent: '' }).textContent), null, { timeout: 5000 });
+  const search = async (q, delay) => {
+    await p.evaluate(d => { /** @type {any} */ (window).dtServerDelay = d; }, delay);
+    await p.fill(`${S} input[data-dt="search"]`, q);
+    await p.keyboard.press('Enter');
+  };
+  const stale = '김', want = '이';
+  await search(stale, 900);
+  await p.waitForTimeout(50);
+  await search(want, 100);
+  await p.waitForTimeout(1300);
+  return p.evaluate(({ sel, stale, want }) => ({
+    rows: [...document.querySelectorAll(`${sel} tbody tr[data-key] td[data-col="name"]`)].map(td => td.textContent.trim()),
+    busy: document.querySelector(`${sel} tbody`).getAttribute('aria-busy'),
+    want, stale
+  }), { sel: S, stale, want });
+}
 SCENARIOS.OverflowList = SCENARIOS.OverflowList.map(([label, act, o = {}]) => [label, act, { ...o, differs: { ...(o.differs || {}), overflowOrder: OVERFLOW_ORDER } }]);
 
 // 입력 부품 묶음(0.2 7단계 input)의 장면. 부품마다 tools/headless/input/<부품>.mjs 에 있다

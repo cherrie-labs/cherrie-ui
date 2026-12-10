@@ -5,6 +5,7 @@
 
 import { staticReactFile, staticReactDts, STATIC_DTS_HEAD, REACT_SHARED_EXTRA } from './static-react.mjs';
 import { TAG_BOUND } from './attrs.mjs';
+import { specExport, pascal } from './model.mjs';
 
 const HEAD = src => `/* 생성물 — 고치지 않는다. 원천: ${src} + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */\n`;
 const q = s => JSON.stringify(s);
@@ -41,7 +42,10 @@ function partCode(m, p) {
     ? `h(H.Slot, { part: ${q(sl.name)}, rank: ${sl.rank}, render: ${m.component}${pascalOf(m, sl.name)} })`
     : `h(${m.component}${pascalOf(m, sl.name)})`);
   const inner = [...p.prepend.map(gen), kids, ...p.append.map(gen)].join(', ');
-  let body = `h(${target}, { ${defaults}...props, ref, className: cx(${classArgs}) }, ${inner})`;
+  // 헤드리스 동작이 붙은 디자인만의 부위(behavior): 코어 없는 부품과 같이 그 명세의 공급자 안에서 뿌리 부위로 그린다(태그는 as 로 넘긴다)
+  let body = design && p.behavior
+    ? `h(${pascal(p.behavior)}, null, h(${pascal(p.behavior)}.Root, { ${defaults}...props, as: as || ${q(p.tag)}, ref, className: cx(${classArgs}) }, ${inner}))`
+    : `h(${target}, { ${defaults}...props, ref, className: cx(${classArgs}) }, ${inner})`;
   if (p.before.length || p.after.length) {
     body = `h(React.Fragment, null, ${[...p.before.map(gen), body, ...p.after.map(gen)].join(', ')})`;
   }
@@ -57,8 +61,11 @@ function componentFile(m) {
   const parts = m.parts.filter(p => p.kind !== 'vnode');
   // 만들어 넣는 부위를 쓰는 부위보다 먼저 선언한다
   const order = [...parts.filter(p => p.generated), ...parts.filter(p => !p.generated)];
+  const behaviors = [...new Set(parts.filter(p => p.kind === 'design').map(p => p.behavior).filter(Boolean))];
+  const bSpecs = behaviors.map(b => `, ${specExport(b)} as ${specExport(b)}Spec`).join('');
+  const bDefs = behaviors.map(b => `/** 헤드리스 동작 ${b}(넘침 표시 등)을 붙이는 공급자 */\nconst ${pascal(b)} = createComponent(${specExport(b)}Spec, { displayName: ${q(pascal(b))} });\n`).join('');
   return `${HEAD(m.file)}import * as React from "react";
-import { ${m.specExport} as spec } from "../headless/core/index.js";
+import { ${m.specExport} as spec${bSpecs} } from "../headless/core/index.js";
 import { createComponent } from "../headless/react/index.js";
 import { describe, createDecorator } from "../design/decorate.js";
 import { cx, icon } from "./shared.js";
@@ -66,7 +73,7 @@ import { cx, icon } from "./shared.js";
 const h = React.createElement;
 // decorateElement: 중첩 부품(명세의 nested, 예: Toolbar 더보기의 Menu)이 만들어 넣는 요소에 디자인을 적는다
 const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: ${q(m.component)} });
-
+${bDefs}
 ${order.map(p => partCode(m, p)).join('\n')}
 /** 공급자. DOM 을 그리지 않는다. 옵션(${m.options.join(', ') || '없음'})·제어 값(${m.controls.join(', ') || '없음'})·on<사건> 을 prop 으로 받는다 */
 export function ${m.component}(props) {

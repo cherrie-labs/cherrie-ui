@@ -27,6 +27,8 @@ PILOT_SCRIPTS.push('popover.js', 'tooltip.js', 'hover-card.js', 'banner.js', 'to
 // 7단계 묶음 D(탐색·쪽 틀)
 PILOT_SCRIPTS.push('tabs.js', 'accordion.js', 'stepper.js', 'pagination.js', 'sidebar.js', 'mobile-nav.js', 'top-nav.js', 'scroll-area.js');
 PILOT_SCRIPTS.push('app-shell.js', 'table-of-contents.js', 'frame.js');
+// 7단계 FilterBar: 좁은 폭에서 거르기 묶음을 바닥 시트로 접는다(바닥 시트 자체는 아직 옛 스크립트가 맡는다)
+PILOT_SCRIPTS.push('filter-bar.js');
 
 /**
  * 미리보기 마크업에 더하는 것(부품별). 판정 자료 「클래스와 data-cherrie-part 를 둘 다 다는 부위」가 여기서 나온다.
@@ -147,10 +149,7 @@ Object.assign(MARKUP_EDITS, {
     { part: null, from: /Cherrie\.toast\.show\(/g, to: "CherrieHeadless.get('toast-region').show(", page: true }
   ],
   BottomSheet: [
-    // 패널·몸·손잡이: role 이 없는 section·div·button 이라 이름표가 필요하다(서랍과 같다)
-    { part: 'panel', from: /(<section class="cherrie-bottom-sheet__panel")/g, to: '$1 data-cherrie-part="panel"' },
-    { part: 'body', from: /(<div class="cherrie-bottom-sheet__body")/g, to: '$1 data-cherrie-part="body"' },
-    { part: 'grabber', from: /(<button type="button" class="cherrie-bottom-sheet__grabber")/g, to: '$1 data-cherrie-part="grabber"' },
+    // 패널·머리·몸·손잡이의 이름표는 미리보기 마크업에 있다(이전 도구 rules.json addAttribute 가 옛 마크업에 다는 것과 같다)
     // 머리의 X 단추: 첫 초점 후보에서 빼는 부위(대화상자와 같다)
     { part: 'close', from: /(<button type="button" class="cherrie-bottom-sheet__close")/g, to: '$1 data-cherrie-part="close"' },
     { part: null, from: /Cherrie\.bottomSheet\.close\("share"\)/g, to: "CherrieHeadless.get('share').close()", page: true }
@@ -176,7 +175,10 @@ Object.assign(MARKUP_EDITS, INPUT_MARKUP_EDITS);
 
 const HEAD = `<link rel="stylesheet" href="../../dist/armatura.css">
 <link rel="stylesheet" href="../../tools/headless/compat-state.css">
-<style>html{background:var(--cherrie-bg);color:var(--cherrie-text)}</style>
+<style>html{background:var(--cherrie-bg);color:var(--cherrie-text)}
+/* 연결 층(boot.js 는 module 이라 첫 그림 뒤에 돈다)이 붙기 전에는 그리지 않는다. 안 가리면 마크업 그대로의 첫 그림(열 폭을 잠그기 전, 행을 그리기 전)이 붙은 채로
+   뒤에 칸이 옮겨 가고, 붙은 머리 칸(sticky 합성 층)의 글자 래스터가 옛 소수 화소 자리 그대로 남아 글자 하나가 1 화소 밀린다(DataTable 「역할」의 「할」) */
+html:not([data-headless-ready]){visibility:hidden}</style>
 <script src="../../tools/headless/legacy.js"></script>
 <script type="module" src="../../tools/headless/boot.js"></script>`;
 
@@ -268,3 +270,13 @@ PILOT_SCRIPTS.push('chart-actions.js');
 MARKUP_EDITS.Chart = [];
 PILOT_SCRIPTS.push('mermaid-actions.js');
 MARKUP_EDITS.Mermaid = [];
+// 데이터 표(7단계): 옛 스크립트(datatable.js)를 빼고 그리기(datatable-draw.js)만 남긴다. 도구 막대·일괄 막대는 class 말고 가를 표시가 없어 이름표를 단다
+PILOT_SCRIPTS.push('datatable.js');
+MARKUP_EDITS.DataTable = [
+  { part: 'toolbar', from: /class="cherrie-datatable__toolbar"/g, to: 'data-cherrie-part="toolbar" class="cherrie-datatable__toolbar"' },
+  { part: 'bulk', from: /class="cherrie-datatable__bulk"/g, to: 'data-cherrie-part="bulk" class="cherrie-datatable__bulk"' },
+  // 쪽당 개수 고르기: 헤드리스 Select 는 감싸는 상자의 data-cherrie 로만 붙는다(MARKUP_EDITS.Select 와 같다)
+  { part: null, from: /<span class="cherrie-select-wrap">/g, to: '<span class="cherrie-select-wrap" data-cherrie="select">' }
+];
+// React 쪽은 행을 앱이 그린다. 바닐라 그리기(datatable-draw.js)가 React 의 DOM 을 고치지 않게 뺀다
+REACT_DRAWN.push('datatable-draw.js');

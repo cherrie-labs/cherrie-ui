@@ -14,12 +14,19 @@ import { stackAttr } from "./attr-merge.js";
 import { SETTLE_EVENTS, settleValue } from "./settle.js";
 import { liveItems } from "./live.js";
 import { sameValue } from "../core/values.js";
-import { readValue, labelOf } from "../vanilla/find.js";
+import { readValue, labelOf, interactiveBetween } from "../vanilla/find.js";
+import { listenRequests } from "./request.js";
+
+/**
+ * 폼 조작부의 처음 값은 이 연결 층이 처음 본 때의 값이다. 프레임워크는 제어 칸의 defaultValue 속성을 지금 값에 맞춰 적으므로
+ * 기본값 속성으로는 바뀐 것을 알 수 없다(dom/baseline.js). 계약 변경(0.2 7단계 FilterBar 반대 검토)
+ * @type {import("./baseline.js").BaselineMode}
+ */
+const BASELINE = "first";
 
 /** @typedef {import("../core/contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("../core/contract").Ref} Ref */
 
-/** @param {string} s */
 export const pascal = s => s.replace(/(^|[-_:])([a-z])/g, (_, __, c) => c.toUpperCase());
 
 export { sameValue };
@@ -124,6 +131,10 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     /** @type {any[]} 뿌리가 붙기를 기다리는 효과 */
     waiting: [],
     committed: /** @type {unknown} */ (undefined),
+    /** 효과를 실행하는 중인가(emit 듣개 안에서 API 를 부르면 그 효과도 그 자리에서 실행한다) */
+    effecting: false,
+    /** @type {Set<string>} 지금 on<사건> prop 을 잇고 있는 사건 이름(겹쳐 실행할 때 두 번 잇지 않는다) */
+    listening: new Set(),
     /** @type {(cb: () => void) => () => void} */ sub: () => () => {},
     /** @type {() => unknown} */ snap: () => undefined
   };
@@ -131,13 +142,12 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
   const rootEl = () => els.get("root") || null;
 
   /** idref 로 찾는 부위와 뿌리의 참조 속성: [부위, 속성](대화상자 title → aria-labelledby, 메뉴 content → aria-controls) */
-  const IDREFS = Object.entries(parts).flatMap(([p, ps]) => (ps.find || []).filter(f => /** @type {{ idref?: string }} */ (f).idref).map(f => [p, /** @type {string} */ (/** @type {{ idref?: string }} */ (f).idref)]));
+  const IDREFS = Object.entries(parts).flatMap(([p, ps]) => (ps.find || []).filter(f => f.idref).map(f => [p, /** @type {string} */ (f.idref)]));
   /** 부위마다 코어가 읽는 속성 이름(항목의 read, 그 부위를 가리키는 옵션). 작성자가 주면 그것이 원천이다 */
   const INPUTS = (() => {
     /** @type {Record<string, Set<string>>} */
     const out = {};
-    const add = (/** @type {string} */ part, /** @type {string} */ name) => { (out[part] = out[part] || new Set()).add(name); };
-    /** @param {(import("../core/contract").ReadSpec & { part?: string }) | undefined} rs @param {string} part */
+    const add = (part, name) => { (out[part] = out[part] || new Set()).add(name); };
     const walk = (rs, part) => {
       // initial: 처음 마크업에서만 읽는 값(고름·펼침의 처음 상태). 그 뒤는 코어가 원천이라 작성자 prop 이 덮지 않는다
       if (!rs || rs.initial) return;
@@ -170,7 +180,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     rootWatch.mo = null;
     const win = el && el.ownerDocument.defaultView;
     if (!el || !ROOT_ATTRS.length || !win || !win.MutationObserver) return;
-    rootWatch.mo = new win.MutationObserver(() => /** @type {{ markDirty(): void }} */ (/** @type {unknown} */ (inst)).markDirty());
+    rootWatch.mo = new win.MutationObserver(() => /** @type {any} */ (inst).markDirty());
     rootWatch.mo.observe(el, { attributes: true, attributeFilter: ROOT_ATTRS });
   }
 
@@ -220,12 +230,10 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
   }
 
   /** 모음 부위의 요소: 문서 순서대로(등록 순서가 아니다. 나중에 끼어든 항목도 제자리에 선다) */
-  /** @param {string} part */
   function manyEls(part) {
     const list = [...itemsOf(part).values()];
     return list.sort((a, b) => (a === b ? 0 : a.compareDocumentPosition(b) & 4 ? -1 : 1));
   }
-  /** @param {string} part @param {Element} el */
   function keyOfEl(part, el) {
     for (const [k, v] of itemsOf(part)) if (v === el) return k;
     return undefined;
@@ -257,7 +265,6 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
   }
 
   /** 옵션: 공급자 prop 이 먼저, 없으면 문서에서 명세의 읽기로(바닐라와 같은 규칙) */
-  /** @param {boolean} fromDom */
   function readOptions(fromDom) {
     /** @type {Record<string, unknown>} */
     const out = {};
@@ -269,7 +276,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
       const internal = !!(/** @type {any} */ (rs).internal);
       if (!(spec.controls && k in spec.controls) && !fact && !internal && inst.props[k] !== undefined) { out[k] = inst.props[k]; return; }
       out[k] = fromDom && rootEl()
-        ? readValue(rs, rootEl(), p => { const r = parts[p] && parts[p].many ? manyEls(p)[0] || null : resolve({ $part: p }); return Array.isArray(r) ? r[0] || null : r; })
+        ? readValue(rs, rootEl(), p => { const r = parts[p] && parts[p].many ? manyEls(p)[0] || null : resolve({ $part: p }); return Array.isArray(r) ? r[0] || null : r; }, BASELINE)
         : rs.default;
     });
     return out;
@@ -284,11 +291,10 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     const ps = parts[part];
     /** @type {Record<string, unknown>} */
     const item = { key: keyOfEl(part, el) };
-    Object.entries(ps.read || {}).forEach(([field, rs]) => { item[field] = readValue(rs, el, () => el); });
+    Object.entries(ps.read || {}).forEach(([field, rs]) => { item[field] = readValue(rs, el, () => el, BASELINE); });
     return item;
   }
 
-  /** @param {string} part */
   function readItems(part) {
     return manyEls(part).map(el => readItem(part, el));
   }
@@ -302,7 +308,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
   function readLive(part, type, target) {
     const ps = parts[part];
     return liveItems(ps, type, manyEls(part), target, el => readItem(part, el),
-      (el, field) => readValue(/** @type {any} */ (ps.read)[field], el, () => el));
+      (el, field) => readValue(/** @type {any} */ (ps.read)[field], el, () => el, BASELINE));
   }
 
   function ids() {
@@ -338,23 +344,27 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     const m = inst.machine;
     inst.sub = cb => m.subscribe(() => {
       cb();
-      // 상태는 그대로고 효과만 쌓였으면 다시 그려지지 않는다. 그 효과는 지금 실행한다
+      // 상태는 그대로고 효과만 쌓였으면 다시 그려지지 않는다. 그 효과는 지금 실행한다.
+      // 계약 변경(0.2 7단계 DataTable): 효과를 실행하는 중에(emit 듣개 안에서 API 를 불러) 상태가 바뀌면 사건 알림(emit)만 그 자리에서 낸다.
+      // 바닐라 연결 층과 같은 차례다(듣개가 돌아오기 전에 결과 사건이 나간다). DOM 을 읽고 쓰는 나머지 효과는 다음 그리기 뒤에 실행한다
+      // (새 상태가 DOM 에 적히기 전에 재면 틀린다. 예: Composer 가 보낸 뒤 칸 높이를 다시 재는 효과)
       if (m.getState() === inst.committed) flush();
+      else if (inst.effecting) flush(true);
     });
     inst.snap = () => m.getState();
   }
 
   function runner() {
-    if (!inst.runner) inst.runner = createEffectRunner({ resolve, send: e => inst.machine.send(e) });
+    if (!inst.runner) inst.runner = createEffectRunner({ resolve, send: e => inst.machine.send(e), baseline: BASELINE });
     return inst.runner;
   }
 
   /** 요청 전달과 효과 실행. emit 의 cherrie-<이름>:<사건> 은 공급자의 on<사건> prop 으로도 부른다(이름에서 기계적으로) */
-  function flush() {
+  function flush(emitsOnly = false) {
     // 붙는 중(connect)에 낸 효과는 connect 가 모아 다음 맞추기로 넘긴다
     if (inst.dead || inst.connecting || typeof document === "undefined") return;
     // 바깥이 제어하는 값을 사용자가 바꾸려 했다: 부모에게 요청만 한다. 부모가 prop 을 바꾸면 syncControls 가 그 값으로 바꾼다
-    inst.machine.takeRequests().forEach((/** @type {{ name: string, value: unknown }} */ r) => {
+    inst.machine.takeRequests().forEach(r => {
       const onChange = inst.props[changeProp(r.name)];
       if (typeof onChange === "function") onChange(r.value);
     });
@@ -369,7 +379,8 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
       if (now.length) runner().run(now);
       return;
     }
-    const fx = all;
+    const fx = emitsOnly ? all.filter(f => f.type === "emit") : all;
+    if (emitsOnly) inst.waiting = all.filter(f => f.type !== "emit");
     if (!fx.length) return;
     const prefix = `cherrie-${spec.name}:`;
     /** @type {Array<() => void>} */
@@ -378,7 +389,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     /** @type {Map<Element, Set<string>>} */
     const hooked = new Map();
     fx.forEach(f => {
-      if (f.type !== "emit" || !f.name.startsWith(prefix)) return;
+      if (f.type !== "emit" || !f.name.startsWith(prefix) || inst.listening.has(f.name)) return;
       const handler = inst.props[`on${pascal(f.name.slice(prefix.length))}`];
       if (typeof handler !== "function") return;
       const t = resolve(f.target);
@@ -388,11 +399,14 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
       if (names.has(f.name)) return;
       names.add(f.name);
       hooked.set(el, names);
-      const fn = (/** @type {Event} */ e) => handler(/** @type {CustomEvent} */ (e).detail, e);
+      const fn = e => handler(e.detail, e);
       el.addEventListener(f.name, fn);
-      offs.push(() => el.removeEventListener(f.name, fn));
+      inst.listening.add(f.name);
+      offs.push(() => { el.removeEventListener(f.name, fn); inst.listening.delete(f.name); });
     });
-    try { runner().run(fx); } finally { offs.forEach(off => off()); }
+    const outer = inst.effecting;
+    inst.effecting = true;
+    try { runner().run(fx); } finally { inst.effecting = outer; offs.forEach(off => off()); }
     // 코어가 네이티브 폼 요소(select·input·textarea)의 값을 바꾼(set-prop) 뒤: 프레임워크가 제어하는 요소면 부모가 받아들이지 않은 값을
     // 사건 없이 되돌린다(React 의 제어 <select value>). 그때만 지난 읽기 기록을 비우고 다시 읽어 코어를 원본에 맞춘다.
     // 값이 그대로면 다시 읽지 않는다(코어에만 있는 항목, 예: Combobox 가 만든 항목을 지우지 않는다)
@@ -408,7 +422,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
       if (inst.dead || wrote.every(([el, prop, value]) => el[prop] === value)) return;
       inst.lastItems = new Map();
       inst.lastOptions = "";
-      /** @type {{ markDirty(): void }} */ (/** @type {unknown} */ (inst)).markDirty();
+      inst.markDirty();
     });
   }
 
@@ -454,17 +468,16 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
   }
 
   /** 폼 reset 은 속성이 아니라 값(selected·checked·value)을 되돌린다. 뿌리를 품은 폼이 되돌린 뒤(다음 틱) 다시 읽는다 */
-  /** @param {Element} root */
   function watchReset(root) {
     const doc = root.ownerDocument;
-    const fn = (/** @type {Event} */ e) => {
-      const r = rootEl(), form = /** @type {Node | null} */ (e.target);
+    const fn = e => {
+      const r = rootEl(), form = e.target;
       if (r && form && form.contains && form.contains(r)) setTimeout(() => {
         if (inst.dead) return;
         // 지난 읽기 기록은 코어가 고른 뒤로 낡았을 수 있다(되돌린 값이 처음 읽은 값과 같다). 비우고 다시 읽는다
         inst.lastItems = new Map();
         inst.lastOptions = "";
-        /** @type {{ markDirty(): void }} */ (/** @type {unknown} */ (inst)).markDirty();
+        inst.markDirty();
       }, 0);
     };
     doc.addEventListener("reset", fn, true);
@@ -484,7 +497,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
   function syncControls() {
     const m = inst.machine;
     Object.entries(spec.controls || {}).forEach(([k, c]) => {
-      const norm = (/** @type {unknown} */ v) => (c.normalize ? c.normalize(v) : v);
+      const norm = v => (c.normalize ? c.normalize(v) : v);
       const isCtl = inst.props[k] !== undefined;
       if (inst.ctl[k] !== isCtl) { inst.ctl[k] = isCtl; m.send({ type: "$controlled", name: k, on: isCtl }); }
       const cur = c.get(m.getState());
@@ -621,7 +634,6 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
   }
 
   /** 이 부위들에서 코어가 읽는 속성 이름(DOM 이름). 작성자가 주면 코어 묶음보다 앞선다 */
-  /** @param {string[]} names */
   function inputs(names) {
     /** @type {Set<string>} */
     const out = new Set();
@@ -691,6 +703,26 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     return capture.length ? { attrs, style, on, capture } : { attrs, style, on };
   }
 
+  /** @type {MutationObserver | null} 세는 값(ReadSpec.count)을 읽는 모음 부위 요소의 안쪽 바뀜 지켜보기 */
+  let counted = null;
+  /**
+   * 안쪽 요소 수를 세어 읽는 모음 부위(FilterBar 묶음의 눌린 칩·고른 태그)는 작성자 화면 코드가 그 안을 바꾸면 다시 읽어야 한다.
+   * React·Vue 는 작성자 상태를 나중에 그리므로 사건 처리기 안에서 읽으면 앞 값이다. 바뀜(속성·자식)을 지켜보다가 맞추기(sync)를 걸면
+   * readDoc 이 다시 읽어 달라졌을 때만 $items 를 보낸다. 부품 이름이 아니라 읽기 명세(count)로 가른다. 계약 변경(0.2 7단계 FilterBar)
+   * @param {import("../core/contract").PartSpec} ps
+   * @param {Element} el
+   */
+  /** @type {(() => void) | null} 뿌리의 부탁 듣개 떼기. 뿌리 요소가 등록된 동안 단다(StrictMode 가 기계를 다시 만들어도 남는다. 처리기가 지금 기계에 보낸다) */
+  let offRequests = null;
+
+  function watchCounted(ps, el) {
+    if (!Object.values(ps.read || {}).some(rs => rs && rs.count)) return;
+    const View = el.ownerDocument.defaultView;
+    if (!View || typeof View.MutationObserver !== "function") return;
+    if (!counted) counted = new View.MutationObserver(() => { if (!inst.dead) /** @type {{ markDirty(): void }} */ (/** @type {unknown} */ (inst)).markDirty(); });
+    counted.observe(el, { subtree: true, childList: true, attributes: true });
+  }
+
   Object.assign(inst, {
     resolve, sync, flush, makeMachine, partBundle, links, inputs, noteAuthored, isAuthored, claim, bestClaim, readItems, readLive, hint, view,
     /** 부위 컴포넌트가 그려졌다: 이번 그리기가 끝난 뒤 한 번 맞춘다 */
@@ -700,21 +732,26 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
       inst.scheduled = true;
       queueMicrotask(() => { inst.scheduled = false; if (inst.dirty) sync(); });
     },
-    /** @param {string} part @param {string} key @param {Element | null} el */
     register(part, key, el) {
       const ps = parts[part];
       if (ps && ps.many) {
         if (!many.has(part)) many.set(part, new Map());
-        if (el) /** @type {Map<string, Element>} */ (many.get(part)).set(key, el); else /** @type {Map<string, Element>} */ (many.get(part)).delete(key);
+        if (el) many.get(part).set(key, el); else many.get(part).delete(key);
+        if (el) watchCounted(ps, el);
       } else {
         const before = els.get(part) || null;
         if (el) els.set(part, el); else els.delete(part);
+        // 다른 부품이 효과 request 로 뿌리에 보낸 부탁(명세의 requests 에 든 사건만). 계약 변경(0.2 7단계 FilterBar 반대 검토)
+        if (part === "root" && el !== before) {
+          if (offRequests) offRequests();
+          offRequests = el ? listenRequests(spec, el, e => { if (!inst.dead) inst.machine.send(e); }) : null;
+        }
         // 제목처럼 뿌리가 id 로 가리키는 부위가 붙거나 떨어지면 맞추기(sync)에서 뿌리를 다시 그린다(lastLinks).
         // ref 가 그릴 때마다 null → 요소로 다시 불려도 끝 상태가 같으면 다시 그리지 않는다
         void before;
       }
       if (el) partOf.set(el, (partOf.get(el) || []).filter(p => p !== part).concat([part]));
-      /** @type {{ markDirty(): void }} */ (/** @type {unknown} */ (inst)).markDirty();
+      inst.markDirty();
     },
     /**
      * 기계를 붙인다. 붙을 때 코어가 낸 효과(처음 change 알림, 시계 시작 등)는 다음 맞추기(sync)에서 실행한다.
@@ -752,6 +789,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     kill() {
       if (inst.dead) return;
       inst.dead = true;
+      if (counted) counted.disconnect();
       if (rootWatch.mo) rootWatch.mo.disconnect();
       rootWatch.el = null; rootWatch.mo = null;
       if (inst.offReset) inst.offReset();
@@ -763,20 +801,11 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
   return inst;
 }
 
-/**
- * createInstance 가 Object.assign 으로 더하는 메서드 가운데 infoOf 가 쓰는 것(돌려받는 타입에는 보이지 않는다)
- * @typedef {{ root(): Element | null, readLive(part: string, type: string, target: Element | null): unknown[] }} LiveMethods
- */
-/**
- * 요소를 보고 계산하는 사실. 부품 이름과 상관없이 모든 이벤트에 같은 방법으로 채운다
- * @param {ReturnType<typeof createInstance>} inst
- * @param {{ type: string, target: EventTarget | null, relatedTarget?: EventTarget | null, nativeEvent?: Event }} e 플랫폼 이벤트나 React 합성 이벤트
- * @param {Element} el 듣개를 단 요소
- */
+/** 요소를 보고 계산하는 사실. 부품 이름과 상관없이 모든 이벤트에 같은 방법으로 채운다 */
 export function infoOf(inst, e, el) {
-  const target = /** @type {Element | null} */ (e.target);
+  const target = e.target;
   // React 의 합성 leave 사건은 문서 밖으로 나가면 relatedTarget 에 window 를 넣는다. 노드가 아니면 없는 것으로 본다
-  const related = e.relatedTarget && typeof /** @type {Node} */ (e.relatedTarget).nodeType === "number" ? /** @type {Node} */ (e.relatedTarget) : null;
+  const related = e.relatedTarget && typeof e.relatedTarget.nodeType === "number" ? e.relatedTarget : null;
   /** @type {string[]} */
   const targetParts = [];
   /** @type {Record<string, string>} */
@@ -789,14 +818,14 @@ export function infoOf(inst, e, el) {
       for (const [k, v] of inst.many.get(p) || []) if (v === n) { targetItems[p] = k; break; }
     });
     if (ps) targetParts.push(...ps);
-    else if (n.getAttribute("data-cherrie-part")) targetParts.push(/** @type {string} */ (n.getAttribute("data-cherrie-part")));
+    else if (n.getAttribute("data-cherrie-part")) targetParts.push(n.getAttribute("data-cherrie-part"));
     if (n === el) break;
   }
-  const root = /** @type {LiveMethods} */ (/** @type {unknown} */ (inst)).root();
+  const root = inst.root();
   // 이벤트 처리 직전에 다시 읽는 모음 부위(PartSpec.live)와 대상이 든 항목의 열쇠. 계약 변경(0.2 7단계 input)
   /** @type {Record<string, any[]> | undefined} */
   let items;
-  Object.entries(inst.spec.parts).forEach(([name, ps]) => { if (ps.many && ps.live) (items = items || /** @type {Record<string, any[]>} */ ({}))[name] = /** @type {LiveMethods} */ (/** @type {unknown} */ (inst)).readLive(name, e.type, target); });
+  Object.entries(inst.spec.parts).forEach(([name, ps]) => { if (ps.many && ps.live) (items = items || /** @type {Record<string, any[]>} */ ({}))[name] = inst.readLive(name, e.type, target); });
   return {
     ...(items ? { items } : {}),
     self: target === el,
@@ -810,7 +839,8 @@ export function infoOf(inst, e, el) {
     focusVisible: (() => { try { return !!target && target.nodeType === 1 && target.matches(":focus-visible"); } catch { return false; } })(),
     inField: inField(target, el),
     // 묻는 처리기만 문서를 뒤진다(포인터 움직임마다 찾지 않게)
-    get popoverInside() { return popoverInside(el); }
+    get popoverInside() { return popoverInside(el); },
+    interactive: interactiveBetween(target, el)
   };
 }
 

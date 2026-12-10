@@ -8,6 +8,7 @@ from build_catalog import build as build_catalog, ordered_names
 from build_icons import generate as build_icons
 from build_type_specimen import build as build_type_specimen
 from check_vars import check as check_vars
+from js_sources import shipped_js
 from tokens_lib import ROOT
 
 SRC = ROOT / "src"
@@ -43,7 +44,7 @@ def build_js():
     comps = ordered_names()  # 목록 카드 → 묶음 순 → 이름 순(페이지 표시 순서)
     header = {"format": 4, "namespace": NAMESPACE, "components": [{"name": c} for c in comps]}
     parts = []
-    for f in sorted((SRC / "js").glob("*.js")):
+    for f in shipped_js():  # 옛 스크립트가 남은 그리기 스크립트는 뺀다(js_sources.py)
         parts.append(f"/* ── {f.name} ── */\n" + f.read_text().strip())
     text = "/* @ds-bundle: " + json.dumps(header, ensure_ascii=False) + " */\n" \
         "/* Armatura — 컴포넌트 행동. src/js 에서 만든다 — 이 파일을 고치지 않는다. */\n" \

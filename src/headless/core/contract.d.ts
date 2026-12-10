@@ -17,8 +17,12 @@
  */
 export type AttrValue = string | number | boolean | null | undefined;
 
-/** 연결 층이 속성(attribute)이 아니라 요소의 살아 있는 값(property)으로 다루는 이름. React 에서는 제어되는 값이다. */
-export type LiveProp = "value";
+/**
+ * 연결 층이 속성(attribute)이 아니라 요소의 살아 있는 값(property)으로 다루는 이름. React 에서는 제어되는 값이다.
+ * 계약 변경(0.2 7단계 DataTable): 체크 상자의 checked·indeterminate(참·거짓). 사용자가 누른 뒤에는 checked 속성이 칸의 상태를 바꾸지 못하고,
+ * indeterminate 는 속성이 없다
+ */
+export type LiveProp = "value" | "checked" | "indeterminate";
 
 /** 표준 DOM 이벤트 이름. 코어는 이 이름으로만 듣개를 낸다. 연결 층이 프레임워크 꼴(onClick 등)로 바꾼다. */
 export type EventName =
@@ -110,6 +114,13 @@ export interface EventInfo {
   inField?: boolean;
   /** 듣개 단 요소 안에 열린 popover(:popover-open)가 있는가. 그 안의 Esc 는 popover 가 먼저 받는다. 계약 변경(0.2 7단계 float 검토) */
   popoverInside?: boolean;
+  /**
+   * 계약 변경(0.2 7단계 DataTable): 이벤트 대상에서 듣개를 단 요소 바로 아래까지 사이에 조작 요소가 있는가(듣개를 단 요소 자신은 세지 않는다).
+   * 조작 요소: a, button, input, select, textarea, label, summary, [popover], [contenteditable](false 빼고), 조작 역할(button·link·checkbox·radio·switch·tab·option·
+   * combobox·textbox·searchbox·slider·spinbutton·menuitem·menuitemcheckbox·menuitemradio). 요소와 역할로만 가른다(부품 이름이 아니다: 행 안의 시각 표시 같은 부품은 조작 요소가 아니다).
+   * 행을 누르면 여는 표가 행 안의 단추·체크 상자·메뉴를 누른 것은 열기로 보지 않을 때 쓴다
+   */
+  interactive?: boolean;
 }
 
 export type Handler = (event: NeutralEvent, info: EventInfo) => void;
@@ -249,8 +260,46 @@ export type Effect =
   | { type: "replay"; target: Ref; attr: string; closest?: string }
   /** 입력 칸의 글자를 모두 고른다(select()) */
   | { type: "select"; target: Ref }
-  /** 요소를 누른다(click()). 숨긴 파일 칸의 고르기 창을 연다 */
-  | { type: "pick"; target: Ref }
+  /**
+   * 요소를 누른다(click()). 숨긴 파일 칸의 고르기 창을 연다.
+   * select 가 있으면 target 요소(들) 안에서 그 선택자(태그·속성 조건)에 맞는 요소를 문서 차례로 모두 누른다(FilterBar 의 초기화가 칩을 눌러 되돌린다).
+   * 맞는 요소는 효과를 시작할 때 한 번 찾는다. select 는 계약 변경(0.2 7단계 FilterBar)
+   * among 이 있으면 그 id 로 mark 해 둔 요소 가운데 지금도 select 에 맞는 것만 누른다(0.2 7단계 FilterBar 반대 검토)
+   */
+  | { type: "pick"; target: Ref; select?: string; among?: string }
+  /**
+   * select 로 찾은 요소들을 id 이름으로 기억해 둔다(누르지 않는다). 뒤의 pick 이 among 으로 그 가운데서만 누른다.
+   * 같은 id 의 mark 는 기억에 더한다. unmark 로 비운다. FilterBar 초기화가 첫 박자에 「되돌릴 칩」을 정해 두고, 둘째 박자에
+   * 그 사이 사용자가 누른 칩은 건드리지 않는다. 계약 변경(0.2 7단계 FilterBar 반대 검토)
+   */
+  | { type: "mark"; id: string; target: Ref; select: string }
+  | { type: "unmark"; id: string }
+  /**
+   * 다른 부품의 기계에 사건을 보낸다. target(select 가 있으면 그 안에서 맞는 요소들)이 그 부품의 뿌리여야 하고, 받는 부품은
+   * 명세의 requests 에 그 사건 이름을 올려 둬야 받는다(바닐라·React·Vue 모두). 단추를 누르는 대신 쓴다(초점·가상 자판이 움직이지 않는다).
+   * 계약 변경(0.2 7단계 FilterBar 반대 검토)
+   */
+  | { type: "request"; target: Ref; select?: string; event: MachineEvent }
+  /** 작성자 마크업이 모자라 동작하지 못할 때 개발자 도구에 알린다(console.warn). 코어는 콘솔을 모른다. 계약 변경(0.2 7단계 FilterBar 반대 검토) */
+  | { type: "warn"; message: string }
+  /**
+   * 폼 조작부를 처음 값으로 되돌린다. 처음 값은 연결 층이 정한다: 바닐라는 defaultSelected·defaultChecked·defaultValue
+   * (form.reset() 과 같은 값), React·Vue 는 연결 층이 그 요소를 처음 본 때의 값(제어 칸은 프레임워크가 defaultValue 를 값에 맞춰 적는다).
+   * 바뀐 것만 사용자 입력처럼 바꾼다: 체크 칸·라디오는 실제로 누르고(click, 프레임워크의 onChange 가 듣는 사건), select 는 change,
+   * 그 밖의 칸은 원형 setter 로 값을 넣고 input 다음 change. select 가 있으면 target 안에서 그 선택자에 맞는 요소들이 대상이다.
+   * 계약 변경(0.2 7단계 FilterBar)
+   */
+  | { type: "restore-default"; target: Ref; select?: string }
+  /**
+   * target 요소(들)를 듣개·상태째 into 요소의 끝으로 옮긴다. 원래 자리에는 표식을 남긴다. 옮겨 가 있는 동안 연결 층은 그 요소를
+   * 여전히 그 부위의 요소로 본다(바닐라의 부위 찾기·문서 감시). 실행기를 없애면(부품을 떼면) 옮긴 요소는 원래 자리로 돌아가고,
+   * 옮겨 간 곳이 든 열린 dialog 는 닫힌다. 좁은 폭의 FilterBar 가 거르기 묶음을 바닥 시트로 옮긴다. 계약 변경(0.2 7단계 FilterBar)
+   * 프레임워크가 그린 요소는 그 프레임워크가 옮긴다: 실행기는 요소를 직접 옮기지 않고, 연결 층이 그 요소를 그려 둔 그릇
+   * (movable 부위의 포털 대상, dom/move.js 의 holder)을 옮긴다. 그릇이 없는 프레임워크 요소는 옮기지 않는다
+   */
+  | { type: "move"; target: Ref; into: Ref }
+  /** move 로 옮긴 target 요소(들)를 원래 자리로 되돌린다. 계약 변경(0.2 7단계 FilterBar) */
+  | { type: "move-back"; target: Ref }
   /** 사용자가 친 것처럼 칸에 글자를 넣는다(value 를 바꾸고 input·change 를 낸다). 묶음 부품이 품은 다른 부품의 칸을 바꿀 때. 계약 변경(0.2 7단계 input) */
   | { type: "fill"; target: Ref; value: string }
   /**
@@ -345,7 +394,9 @@ export type Effect =
   /** 지켜보기 tab-loop: 걸린 동안 Tab·Shift+Tab 이 target 안 보이는 초점 자리의 끝과 처음에서 감아 돈다(popover 처럼 브라우저가 가두지 않는 칸) */
   | { type: "observe"; id: string; on: "tab-loop"; target: Ref }
   /** 같은 id 의 지켜보기를 끊는다(observe·observe-overflow·observe-resize·watch-overflow 가 한 표를 쓴다) */
-  | { type: "unobserve"; id: string };
+  | { type: "unobserve"; id: string }
+  /** 계약 변경(0.2 7단계 DataTable): 문서를 그 주소로 옮긴다(location.assign). 행 열기를 막지 않았을 때 data-href 로 간다 */
+  | { type: "navigate"; href: string };
 
 /** measure 효과가 재는 값. offset* 은 offsetParent 기준, rect 는 화면 기준(getBoundingClientRect) */
 export interface Measure {
@@ -473,7 +524,11 @@ export type Finder =
 export interface Placement {
   near: string;
   up?: number;
-  where: "append" | "prepend" | "before" | "after";
+  /**
+   * body 는 near 요소가 든 문서의 body 끝이다(뿌리의 CSS 를 물려받지 않아야 하는 시트). 요소를 직접 그리는 연결 층은 문서 body 로 포털한다(React createPortal, Vue Teleport. React 포털 안 사건은 React 나무를 따라 올라오므로 처리기가 산다).
+   * body 에 만든 요소는 뿌리 밖에 있어도 그 부품의 것이다. 계약 변경(0.2 7단계 FilterBar)
+   */
+  where: "append" | "prepend" | "before" | "after" | "body";
   /** 기준 요소에서 이 선택자(태그·속성 조건만)에 맞는 가장 가까운 조상(자신 포함)으로 옮긴다. 없으면 이 자리는 없다. 계약 변경(0.2 7단계 input) */
   closest?: string;
 }
@@ -516,6 +571,16 @@ export interface ReadSpec {
   exclusive?: true;
   /** 자식 요소 수(<wbr> 은 세지 않는다). 글자만 든 요소인지 가린다 */
   elements?: true;
+  /**
+   * 안쪽에서 이 선택자(태그·속성 조건)에 맞는 요소의 수. 계약 변경(0.2 7단계 FilterBar).
+   * 선택자 안의 속성 이름은 지켜보는 속성이 된다. 속성이 아닌 값(selected·checked·value)의 바뀜은 사건 때 다시 읽기(PartSpec.live)로 본다
+   */
+  count?: string;
+  /**
+   * count 와 함께: 폼 조작부가 처음 값과 다른 것만 센다. select 는 꺼지지 않았고 옵션 고름이 defaultSelected 와 다를 때,
+   * 체크 칸·라디오는 처음에 꺼져 있다가 켜졌을 때, 그 밖의 칸은 꺼지지 않았고 value 가 defaultValue 와 다를 때. 계약 변경(0.2 7단계 FilterBar)
+   */
+  changed?: true;
   /** 앞의 것이 비면 차례로 본다 */
   any?: ReadSpec[];
   default?: unknown;
@@ -556,6 +621,14 @@ export interface PartSpec {
    * group 필드(read 의 이름) 값이 같은 항목만 읽는다(입력마다 모든 칸을 읽지 않는다). 대상이 항목 밖이면 빈 목록이다
    */
   live?: boolean | { full: EventName[]; group?: string };
+  /**
+   * 효과 move 의 대상이 될 수 있는 부위. 요소를 직접 그리는 연결 층(React·Vue)은 이 부위를 처음부터 연결 층이 가진 그릇
+   * (display: contents, data-cherrie-holder) 안에 포털로 그리고, 제자리 표시(숨은 span, data-cherrie-anchor)를 둔다.
+   * move 는 그 그릇을 옮기므로 프레임워크가 쥔 요소의 자리는 바뀌지 않고, 포털 대상이 그대로라 다시 붙지 않는다(안쪽 상태가 남는다).
+   * 서버 그리기와 수화 중에는 제자리에 그리고, 수화가 끝나면 그릇으로 옮겨 그린다(이때 한 번 다시 붙는다). 바닐라는 읽지 않는다.
+   * 계약 변경(0.2 7단계 FilterBar 반대 검토)
+   */
+  movable?: true;
 }
 
 /**
@@ -603,5 +676,10 @@ export interface ComponentSpec {
    * (생기면 붙이고, 다시 그려도 유지하고, 사라지면 뗀다). 바닐라는 문서 전체를 지켜보므로 이 칸을 읽지 않는다. 계약 변경(7단계 묶음 A Toolbar React)
    */
   nested?: ComponentSpec[];
+  /**
+   * 다른 부품이 효과 request 로 이 부품의 뿌리에 보내면 받는 사건 이름(MultiSelect 의 clear). 여기 없는 사건은 버린다.
+   * 연결 층은 뿌리 요소에서 "cherrie:request" 사건(detail 이 MachineEvent)을 듣는다. 계약 변경(0.2 7단계 FilterBar 반대 검토)
+   */
+  requests?: string[];
   create(init: MachineInit): Machine;
 }

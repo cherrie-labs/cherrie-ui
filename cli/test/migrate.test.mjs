@@ -49,6 +49,15 @@ describe("옛 붙임표 이벤트 이름(실제 규칙)", () => {
 });
 
 describe("클래스로만 알리던 변형에 속성 더하기(실제 규칙 addAttribute)", () => {
+  it("옛 바닥 시트(FilterBar 작성자 시트) 부위에 data-cherrie-part", () => {
+    const old = '<dialog class="ui-bottom-sheet" id="fs" data-ui="bottom-sheet"><section class="ui-bottom-sheet__panel"><div class="ui-bottom-sheet__head"></div><div class="ui-bottom-sheet__body"></div></section></dialog>';
+    const r = convert(old, real);
+    assert.equal(r.text, '<dialog class="cherrie-bottom-sheet" id="fs" data-cherrie="bottom-sheet"><section class="cherrie-bottom-sheet__panel" data-cherrie-part="panel"><div class="cherrie-bottom-sheet__head" data-cherrie-part="head"></div><div class="cherrie-bottom-sheet__body" data-cherrie-part="body"></div></section></dialog>');
+    assert.equal(r.counts.get("addAttribute"), 3);
+    assert.equal(convert(r.text, real).text, r.text, "두 번 돌려도 같다");
+    const own = '<div class="cherrie-bottom-sheet__body" data-cherrie-part="list">';
+    assert.equal(convert(own, real).text, own, "이미 부위 이름표가 있으면 건드리지 않는다");
+  });
   const real = compileRules(JSON.parse(fs.readFileSync(DEFAULT_RULES, "utf8")));
   it("분할 Tabs 에 data-variant=\"segmented\"", () => {
     const r = convert('<div class="cherrie-tabs cherrie-tabs--segmented" data-cherrie="tabs">', real);

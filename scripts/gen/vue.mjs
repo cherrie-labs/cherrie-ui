@@ -1,12 +1,13 @@
 // Vue 생성기 틀(증명판) — 부품 모형(model.mjs)에서 스타일 입힌 Vue 부품을 쓴다. React 틀(react.mjs)과 같은 모형을 읽고, 부품 이름으로 갈라지지 않는다.
-// 지금은 Dialog 하나만 낸다(VUE_COMPONENTS). 틀 자체는 모든 부품에 같은 규칙을 쓴다.
+// 지금은 Dialog 와 FilterBar(바닥 시트를 body 로 Teleport), 그 장면이 쓰는 MultiSelect 만 낸다(VUE_COMPONENTS). 틀 자체는 모든 부품에 같은 규칙을 쓴다.
 
 import { staticVueFile, VUE_SHARED_EXTRA } from './static-vue.mjs';
+import { specExport, pascal } from './model.mjs';
 
 const HEAD = src => `/* 생성물 — 고치지 않는다. 원천: ${src} + scripts/gen/vue.mjs(Vue 틀). 다시 만들기: node scripts/gen/build.mjs */\n`;
 const q = s => JSON.stringify(s);
 /** 증명으로 내는 부품 */
-const VUE_COMPONENTS = ['Dialog'];
+const VUE_COMPONENTS = ['Dialog', 'FilterBar', 'MultiSelect'];
 
 const pascalOf = (m, name) => m.parts.find(p => p.name === name).Name;
 
@@ -33,7 +34,10 @@ function partCode(m, p) {
   const kids = p.prepend.length || p.append.length ? `[${[...p.prepend.map(gen), `...(${scoped})`, ...p.append.map(gen)].join(', ')}]` : scoped;
   // 헤드리스 부위 컴포넌트는 기본 슬롯 함수로, 태그(디자인만의 부위)는 자식 배열로 넘긴다
   const children = p.kind === 'design' ? kids : `{ default: () => ${kids} }`;
-  let body = `h(${target}, { ${defaults}...attrs, class: cx(${classArgs}) }, ${children})`;
+  // 헤드리스 동작이 붙은 디자인만의 부위(behavior): 그 명세의 공급자 안에서 뿌리 부위로 그린다(코어 없는 부품과 같은 규칙)
+  let body = p.kind === 'design' && p.behavior
+    ? `h(${pascal(p.behavior)}, null, { default: () => h(${pascal(p.behavior)}.Root, { ${defaults}...attrs, as: ${q(p.tag)}, class: cx(${classArgs}) }, { default: () => ${kids} }) })`
+    : `h(${target}, { ${defaults}...attrs, class: cx(${classArgs}) }, ${children})`;
   if (p.before.length || p.after.length) body = `[${[...p.before.map(gen), body, ...p.after.map(gen)].join(', ')}]`;
   const propsDecl = variantProps.length ? `\n  props: { ${variantProps.map(v => `${v}: { type: [String, Boolean], default: undefined }`).join(', ')} },` : '';
   return `const ${fn} = defineComponent({
@@ -51,15 +55,18 @@ function componentFile(m) {
   if (m.static) return staticVueFile(m, HEAD(m.file));
   const parts = m.parts.filter(p => p.kind !== 'vnode');
   const order = [...parts.filter(p => p.generated), ...parts.filter(p => !p.generated)];
+  const behaviors = [...new Set(parts.filter(p => p.kind === 'design').map(p => p.behavior).filter(Boolean))];
+  const bSpecs = behaviors.map(b => `, ${specExport(b)} as ${specExport(b)}Spec`).join('');
+  const bDefs = behaviors.map(b => `const ${pascal(b)} = createComponent(${specExport(b)}Spec, { displayName: ${q(pascal(b))} });\n`).join('');
   return `${HEAD(m.file)}import { defineComponent, h } from "vue";
-import { ${m.specExport} as spec } from "../headless/core/index.js";
+import { ${m.specExport} as spec${bSpecs} } from "../headless/core/index.js";
 import { createComponent } from "../headless/vue/index.js";
 import { describe, createDecorator } from "../design/decorate.js";
 import { cx, icon } from "./shared.js";
 
 // decorateElement: 중첩 부품(명세의 nested, 예: Toolbar 더보기의 Menu)이 만들어 넣는 요소에 디자인을 적는다
 const H = createComponent(spec, { decorate: describe, decorateElement: createDecorator(), displayName: ${q(m.component)} });
-
+${bDefs}
 ${order.map(p => partCode(m, p)).join('\n')}
 /** 공급자. DOM 을 그리지 않는다. 옵션(${m.options.join(', ') || '없음'})·v-model 값(${m.controls.join(', ') || '없음'})·on<사건> 을 받는다 */
 export const ${m.component} = defineComponent({

@@ -5,10 +5,11 @@
    3. 요소 참조: 부위 컴포넌트의 ref 함수로 요소를 등록한다.
    제어 값은 v-model:<이름>(update:<이름> 사건)으로 받는다. Vue 3.5 이상(useId). */
 
-import { defineComponent, h, inject, provide, shallowRef, ref, computed, watch, onMounted, onBeforeUnmount, onUpdated, useId } from "vue";
+import { defineComponent, h, Teleport, inject, provide, shallowRef, ref, computed, watch, onMounted, onBeforeUnmount, onUpdated, useId } from "vue";
 import { createInstance, infoOf, pascal } from "../dom/instance.js";
 import { keepAuthorTrue } from "../dom/attr-merge.js";
 import { attachNested } from "../dom/nested.js";
+import { makeHolder, placeHolder, dropHolder } from "../dom/move.js";
 import { privateShared } from "../core/machine.js";
 
 /** @typedef {import("../core/contract").ComponentSpec} ComponentSpec */
@@ -188,9 +189,14 @@ export function createComponent(spec, opts = {}) {
         host = el;
         if (el && inst.machine.children(names[0]) !== undefined) detach = attachNested(el, spec.nested, { shared, decorate: opts.decorateElement });
       };
-      onMounted(() => inst.markDirty());
+      // 옮길 수 있는 부위(PartSpec.movable): 연결 층이 가진 그릇(holder)에 Teleport 로 그리고, 제자리에는 숨은 표시(anchor)만 둔다.
+      // 효과 move 는 요소 대신 그릇을 옮기므로 Vue 가 쥔 요소의 자리는 바뀌지 않는다. Teleport 대상이 늘 같은 그릇이라 옮겨도 다시 붙지 않는다.
+      // 계약 변경(0.2 7단계 FilterBar 반대 검토)
+      const holder = main.movable && typeof document !== "undefined" ? makeHolder(document) : null;
+      const anchor = ref(/** @type {Element | null} */ (null));
+      onMounted(() => { if (holder) placeHolder(holder, anchor.value); inst.markDirty(); });
       onUpdated(() => inst.markDirty());
-      onBeforeUnmount(() => { detach(); own(null); inst.markDirty(); });
+      onBeforeUnmount(() => { detach(); own(null); if (holder) dropHolder(holder); inst.markDirty(); });
       return () => {
         void state.value; // 상태가 바뀌면 다시 그린다
         void rev.value;
@@ -212,6 +218,9 @@ export function createComponent(spec, opts = {}) {
         const kids = inst.view().children(names[0], main.many ? key : undefined);
         const el = kids !== undefined ? h(tag, out, kids.map((/** @type {VNode | string} */ c, /** @type {number} */ i) => renderVNode(inst, c, i))) : h(tag, out, slots.default ? slots.default() : undefined);
         const extra = main.many ? eachNodes(inst, names[0], key) : [];
+        // body 에 만드는 부위(generate.where = "body", 뿌리의 CSS 를 물려받지 않는 시트)는 body 로 옮겨 그린다. 계약 변경(0.2 7단계 FilterBar)
+        if (main.generate && main.generate.where === "body") return h(Teleport, { to: "body" }, [el]);
+        if (holder) return [h("span", { ref: anchor, hidden: "", "data-cherrie-anchor": "", style: { display: "none" } }), h(Teleport, { to: holder }, [el, ...extra])];
         return extra.length ? [el, ...extra] : el;
       };
     }

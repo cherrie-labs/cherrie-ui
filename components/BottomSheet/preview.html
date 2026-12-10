@@ -33,13 +33,13 @@ body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg
   </div>
 
   <dialog class="cherrie-bottom-sheet" id="share" data-cherrie="bottom-sheet" data-snap="half" aria-labelledby="share-title">
-    <section class="cherrie-bottom-sheet__panel">
-      <button type="button" class="cherrie-bottom-sheet__grabber"></button>
-      <div class="cherrie-bottom-sheet__head">
+    <section class="cherrie-bottom-sheet__panel" data-cherrie-part="panel">
+      <button type="button" class="cherrie-bottom-sheet__grabber" data-cherrie-part="grabber"></button>
+      <div class="cherrie-bottom-sheet__head" data-cherrie-part="head">
         <h2 class="cherrie-bottom-sheet__title" id="share-title">공유하기</h2>
         <button type="button" class="cherrie-bottom-sheet__close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button>
       </div>
-      <div class="cherrie-bottom-sheet__body">
+      <div class="cherrie-bottom-sheet__body" data-cherrie-part="body">
         <ul class="cherrie-list" id="share-list">
           <li><button type="button" class="cherrie-list__row"><span class="cherrie-list__leading"><span class="cherrie-avatar cherrie-avatar--sm" aria-hidden="true">링</span></span><span class="cherrie-list__body"><span class="cherrie-list__title">링크 복사</span></span></button></li>
           <li><button type="button" class="cherrie-list__row"><span class="cherrie-list__leading"><span class="cherrie-avatar cherrie-avatar--sm" aria-hidden="true">메</span></span><span class="cherrie-list__body"><span class="cherrie-list__title">메일</span></span></button></li>
@@ -67,13 +67,13 @@ body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg
   </dialog>
 
   <dialog class="cherrie-bottom-sheet cherrie-bottom-sheet--adaptive" id="view" data-cherrie="bottom-sheet" data-snap="half" aria-labelledby="view-title">
-    <section class="cherrie-bottom-sheet__panel">
-      <button type="button" class="cherrie-bottom-sheet__grabber"></button>
-      <div class="cherrie-bottom-sheet__head">
+    <section class="cherrie-bottom-sheet__panel" data-cherrie-part="panel">
+      <button type="button" class="cherrie-bottom-sheet__grabber" data-cherrie-part="grabber"></button>
+      <div class="cherrie-bottom-sheet__head" data-cherrie-part="head">
         <h2 class="cherrie-bottom-sheet__title" id="view-title">보기 설정</h2>
         <button type="button" class="cherrie-bottom-sheet__close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button>
       </div>
-      <div class="cherrie-bottom-sheet__body">
+      <div class="cherrie-bottom-sheet__body" data-cherrie-part="body">
         <div class="pv-opt">
           <label class="cherrie-check"><input type="checkbox" checked><span class="cherrie-check__box"><svg class="cherrie-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="cherrie-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span>완료한 항목 보이기</span></label>
           <label class="cherrie-check"><input type="checkbox"><span class="cherrie-check__box"><svg class="cherrie-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="cherrie-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span>담당자 이름 보이기</span></label>

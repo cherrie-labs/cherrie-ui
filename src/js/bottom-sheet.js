@@ -1,6 +1,6 @@
 /* BottomSheet — 휴대폰 아래에서 올라오는 시트. 높이 단계(half·full), 끌어 내려 닫기, 본문 스크롤과 끌기 구분.
    마크업: <dialog class="cherrie-bottom-sheet" id="id" data-cherrie="bottom-sheet" data-snap="half" aria-labelledby="…">
-             <section class="cherrie-bottom-sheet__panel"> 손잡이(button.__grabber) · __head · __body </section></dialog>
+             <section class="cherrie-bottom-sheet__panel" data-cherrie-part="panel"> 손잡이(button.__grabber) · __head · __body </section></dialog>
    <dialog> 의 showModal() 로 열린다. 바깥 비활성·포커스 가두기·연 요소로 복귀는 브라우저가 한다.
    여는 단추 data-cherrie-open="id", 닫는 단추 data-cherrie-close. cherrie-bottom-sheet--adaptive 는 768px 이상에서 가운데 상자로 보인다. */
 (() => {

@@ -1,7 +1,7 @@
 // React 시범 쪽 묶기. esbuild 로 tools/react/.build/ 에 낸다. 저장소 루트에는 의존성을 두지 않는다.
 //   npm ci --prefix tools/react && npm ci --prefix tools/react/r18   (처음 한 번)
 //   node tools/react/build.mjs
-// 낸 것: styled.js·styled-18.js(브라우저, React 19·18), ssr.mjs·ssr-18.mjs(node), tailwind.js·tailwind.css, controlled·edge(-18).js·edge-input(-18).js, vue-dialog.js, demo-icons.json,
+// 낸 것: styled.js·styled-18.js(브라우저, React 19·18), ssr.mjs·ssr-18.mjs(node), tailwind.js·tailwind.css, controlled·edge(-18).js·edge-input(-18).js·filterbar-edge(-18).js, vue-dialog.js·vue-filterbar.js, demo-icons.json,
 //        static-react(-18).mjs·static-vue.mjs(코어 없는 부품의 서버 그리기, node)
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs/promises';
@@ -62,6 +62,14 @@ export async function build() {
       icons[n][w] = svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
     }
   }
+  // 7단계 DataTable: 쪽 넘김 화살표, 검색·빈 행·내보내기·열 메뉴·행 메뉴 아이콘
+  for (const n of ['caret-left', 'caret-right', 'magnifying-glass', 'tray', 'export', 'columns', 'dots-three-vertical']) {
+    icons[n] = {};
+    for (const w of ['regular', 'bold']) {
+      const svg = await fs.readFile(path.join(root, 'vendor/phosphor', w, `${n}.svg`), 'utf8');
+      icons[n][w] = svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+    }
+  }
   // 목록 묶음 A(List·RowList·TreeList) 쪽이 쓰는 아이콘. 폴더는 fill 굵기다
   for (const [n, weights] of [['chat-circle', ['regular']], ['bell', ['regular']], ['caret-right', ['regular']], ['file', ['regular']], ['folder', ['fill']], ['folder-open', ['fill']]]) {
     icons[n] = icons[n] || {};
@@ -89,8 +97,10 @@ export async function build() {
     esbuild.build({ ...common, entryPoints: [path.join(here, 'pages/edge.jsx')], outfile: path.join(OUT, 'edge-18.js'), format: 'esm', plugins: [r18] }),
     esbuild.build({ ...common, entryPoints: [path.join(here, 'pages/edge-input.jsx')], outfile: path.join(OUT, 'edge-input.js'), format: 'esm', plugins: [r19] }),
     esbuild.build({ ...common, entryPoints: [path.join(here, 'pages/edge-input.jsx')], outfile: path.join(OUT, 'edge-input-18.js'), format: 'esm', plugins: [r18] }),
-    esbuild.build({ ...common, entryPoints: [path.join(here, 'pages/vue-dialog.js')], outfile: path.join(OUT, 'vue-dialog.js'), format: 'esm', plugins: [r19],
-      define: { ...common.define, __VUE_OPTIONS_API__: 'false', __VUE_PROD_DEVTOOLS__: 'false', __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: 'false' } }),
+    esbuild.build({ ...common, entryPoints: [path.join(here, 'pages/filterbar-edge.jsx')], outfile: path.join(OUT, 'filterbar-edge.js'), format: 'esm', plugins: [r19] }),
+    esbuild.build({ ...common, entryPoints: [path.join(here, 'pages/filterbar-edge.jsx')], outfile: path.join(OUT, 'filterbar-edge-18.js'), format: 'esm', plugins: [r18] }),
+    ...['vue-dialog', 'vue-filterbar'].map(n => esbuild.build({ ...common, entryPoints: [path.join(here, `pages/${n}.js`)], outfile: path.join(OUT, `${n}.js`), format: 'esm', plugins: [r19],
+      define: { ...common.define, __VUE_OPTIONS_API__: 'false', __VUE_PROD_DEVTOOLS__: 'false', __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: 'false' } })),
     // Vue 템플릿 꼴: 문자열 템플릿을 런타임에 컴파일하므로 컴파일러가 든 판을 쓴다
     esbuild.build({ ...common, entryPoints: [path.join(here, 'pages/vue-edge.js')], outfile: path.join(OUT, 'vue-edge.js'), format: 'esm',
       plugins: [{ name: 'vue-full', setup(b) { b.onResolve({ filter: /^vue$/ }, () => ({ path: require.resolve('vue/dist/vue.esm-bundler.js') })); } }, r19],

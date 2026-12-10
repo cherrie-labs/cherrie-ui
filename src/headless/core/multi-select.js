@@ -104,6 +104,8 @@ export const multiSelect = {
     emptyText: { attr: "data-empty", default: "결과가 없습니다" }
   },
   controls: CONTROLS,
+  // 다른 부품이 효과 request 로 보내면 받는 사건. FilterBar 초기화가 지우기 단추를 누르는 대신 보낸다(꺼진·읽기 전용 상자도 지우고, 초점이 움직이지 않는다)
+  requests: ["clear"],
   create: init => createMultiSelect(init)
 };
 

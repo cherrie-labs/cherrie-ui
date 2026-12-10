@@ -13,9 +13,11 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { launchBrowser } from '../capture/browser.mjs';
 import { harness, SCENARIOS } from '../headless/scenarios.mjs';
+import { DATATABLE_NARROW, DATATABLE_NARROW_BEFORE, DATATABLE_CLIENT, DATATABLE_CLIENT_BEFORE, DATATABLE_SERVER, DATATABLE_SERVER_BEFORE, lateServerResponse } from '../headless/scenarios.mjs';
 import { INPUT_REACT } from '../headless/input/registry.mjs';
 import { auditInput } from './audit-input.mjs';
 import { checkEdgeInput } from './edge-input.mjs';
+import { checkFilterBarEdge } from './filterbar-edge.mjs';
 import { build, OUT } from './build.mjs';
 import { createServer } from './serve.mjs';
 
@@ -55,6 +57,8 @@ for (const n of ['Popover', 'Tooltip', 'Banner', 'InlineConfirm', 'HoverCard', '
 for (const n of ['Tabs', 'Accordion', 'Stepper', 'Pagination', 'SidebarNav', 'MobileNav', 'TopNav', 'ScrollArea', 'TableOfContents']) if (!pickArg || pickArg.includes(n)) REACT_SCENARIOS.push([n, SCENARIOS[n]]);
 // 입력 부품 묶음(0.2 7단계 input)
 for (const n of INPUT_REACT) if (!pickArg || pickArg.includes(n)) REACT_SCENARIOS.push([n, SCENARIOS[n]]);
+// 7단계 FilterBar(390px): 「필터 N」 단추, body 로 포털한 바닥 시트, 묶음 옮기기
+if (!pickArg || pickArg.includes('FilterBar')) REACT_SCENARIOS.push(['FilterBar', SCENARIOS.FilterBar]);
 
 /** 오늘에 매인 날짜 부품. 시간대 시험(ssr-tz)이 한국 0시 30분 시계로 한 번 더 견준다 */
 const DATE_COMPONENTS = ['Calendar', 'DateInput', 'DateRangeInput', 'DateTimeInput'];
@@ -94,6 +98,21 @@ function report(title, r) {
 /** 캡처만 하는 장면: 장면의 shot 걸음까지 그대로 따라가되 캡처를 찍는 걸음만 남긴다(390px 어두운 테마) */
 // 넓은 폭에서만 뜻이 있는 걸음(wideOnly: 좁으면 그 칸이 접혀 옛 쪽도 누를 수 없다)은 뺀다
 const shotOnly = scenario => scenario.filter(([, , o = {}]) => !o.wideOnly).map(([label, act, o = {}]) => [label, act, { ...o }]);
+/** 좁은 폭(390px)에서는 표 머리·체크 칸·쪽당 개수가 목록 모양 뒤로 숨는다. 두 쪽 모두 누르기·고르기를 요소에 직접 보낸다(같은 걸음을 두 쪽에 똑같이) */
+const direct = scenario => scenario.map(([label, act, o = {}]) => [label, p => act(new Proxy(p, {
+  get(t, k) {
+    // 마우스로 누르면 단추가 초점을 받는다. 그것까지 흉내 낸다(메뉴가 닫히며 초점을 돌려줄 자리가 같게)
+    if (k === 'click') return sel => t.evaluate(s => { const el = /** @type {HTMLElement} */ (document.querySelector(s)); el.focus({ preventScroll: true }); el.click(); }, sel);
+    if (k === 'selectOption') return (sel, v) => t.evaluate(([s, val]) => {
+      const el = /** @type {HTMLSelectElement} */ (document.querySelector(s));
+      el.value = val;
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+      el.dispatchEvent(new Event('change', { bubbles: true }));
+    }, [sel, v]);
+    const v = Reflect.get(t, k);
+    return typeof v === 'function' ? v.bind(t) : v;
+  }
+})), { ...o }]);
 
 try {
   /* 0. 타입: 생성한 index.d.ts 와 헤드리스 연결 층 d.ts 로 짠 코드(types-check.tsx)가 tsc 를 지나고, 반례(types-neg.tsx 의 @ts-expect-error)가 모두 오류다 */
@@ -200,6 +219,55 @@ try {
     for (const [component, scenario] of REACT_SCENARIOS) {
       const r = await compare(component, scenario, { after: `/components/${pageOf(component)}/react.html${v.q}`, ready: 'html[data-react-ready]', tag: v.tag });
       report(`${component} — ${titles[v.tag]}`, r);
+    }
+  }
+
+  /* 2-1. 7단계 DataTable: 앱이 코어의 뷰대로 행을 그린다. 미리보기의 절(클라이언트 모드·서버 모드·390px 틀)마다 ?example 로 그 절만 남겨 견준다(서버 그리기·수화 포함) */
+  const dtWanted = !pickArg || pickArg.includes('DataTable');
+  const DT_SETS = [
+    ['클라이언트 모드', DATATABLE_CLIENT, DATATABLE_CLIENT_BEFORE],
+    ['서버 모드', DATATABLE_SERVER, DATATABLE_SERVER_BEFORE],
+    ['390px 틀', DATATABLE_NARROW, DATATABLE_NARROW_BEFORE]
+  ];
+  const dtAfter = (example, q) => `/components/DataTable/react.html?example=${encodeURIComponent(example)}${q ? `&${q.slice(1)}` : ''}`;
+  for (const v of want('compare') && dtWanted ? variants : []) {
+    for (const [example, scenario, before] of DT_SETS) {
+      const r = await compare('DataTable', scenario, { before, after: dtAfter(example, v.q), ready: 'html[data-react-ready]', tag: `-${example.replace(/\s+/g, '')}${v.tag}` });
+      report(`DataTable(${example}) — ${titles[v.tag]}`, r);
+    }
+  }
+  for (const [example, scenario, before] of want('compare') && dtWanted ? DT_SETS : []) {
+    const r = await compare('DataTable', example === '390px 틀' ? shotOnly(scenario) : direct(scenario), { before, after: dtAfter(example, ''), ready: 'html[data-react-ready]', width: 390, height: 844, theme: 'dark', tag: `-${example.replace(/\s+/g, '')}-390-dark` });
+    report(`DataTable(${example}) — 390px 어두운 테마`, r);
+  }
+
+  // 서버 모드의 늦게 온 옛 응답: 앱이 요청 id 를 돌려주면 표와 앱의 행 자료가 마지막 요청의 것만 받는다(옛 스크립트에 없는 짝짓기라 직접 본다)
+  for (const [v, q] of want('compare') && dtWanted ? (quick ? [['19', '']] : [['19', ''], ['18', '?react=18']]) : []) {
+    const { page, errors } = await open(dtAfter('서버 모드', q), { ready: 'html[data-react-ready]' });
+    const late = await lateServerResponse(page);
+    await page.close();
+    const ok = late.rows.length > 0 && late.rows.every(t => t.includes(late.want)) && late.busy === null && !errors.length;
+    if (ok) console.log(`PASS: DataTable 늦게 온 옛 응답을 버린다(React ${v})`);
+    else fail(`DataTable 늦게 온 옛 응답(React ${v}): ${JSON.stringify(late)} ${errors.join(' ')}`);
+  }
+  /* 1-2. FilterBar 시트의 포털 자리: <CherrieRoot> 안팎 모두 document.body(바 부모의 글꼴·정렬을 물려받지 않는다). 층 그릇은 없다.
+     React 포털 안 사건은 React 나무를 따라 올라오므로 시트로 옮긴 칩의 onClick 이 산다(장면 견주기가 그 동작을 본다) */
+  if ((want('compare') || want('portal')) && REACT_SCENARIOS.some(([n]) => n === 'FilterBar')) {
+    for (const [q, label] of [['', 'React 19'], ['?react=18', 'React 18']]) {
+      const { page, errors } = await open(`/components/FilterBar/react.html${q}`, { ready: 'html[data-react-ready]' });
+      const where = await page.evaluate(() => ['주문 도구', '할 일 도구'].map(name => {
+        const bar = document.querySelector(`[aria-label="${name}"]`);
+        const sheet = bar && document.getElementById(bar.getAttribute('data-sheet') || '');
+        if (!sheet) return 'none';
+        const inRoot = document.getElementById('root').contains(sheet);
+        return `${sheet.parentElement === document.body ? 'body' : 'other'}${inRoot ? ':inside-root' : ''}${document.querySelector('[data-cherrie-layer]') ? ':layer' : ''}`;
+      }));
+      await page.close();
+      try {
+        assert.deepEqual(where, ['body', 'body']);
+        assert.deepEqual(errors, []);
+        pass(`FilterBar 포털 자리(${label}) — CherrieRoot 안팎 모두 document.body, 층 그릇 없음`);
+      } catch (e) { fail(`FilterBar 포털 자리(${label}): ${JSON.stringify(where)} ${errors.join(' ')}`); }
     }
   }
 
@@ -356,6 +424,60 @@ try {
     s = await state();
     check(s.valAcc === '미국' && s.valAccOut === 'us', `받아들이는 부모: 고르면 onValueChange(us) → 미국(${s.valAcc}, ${s.valAccOut})`);
     check(s.valRej === '대한민국' && s.log.includes('val-rej:us'), `거부하는 부모: onValueChange(us) 는 오지만 kr 로 되돌아간다(${s.valRej})`);
+
+    // 7단계 DataTable: 사용자 조작은 요청(on<값>Change)만, 받아들이는 부모는 따르고 거부하는 부모는 그대로. 코드로 바꾼 값은 따르고, 같은 내용의 배열 되울림은 다시 알리지 않는다
+    const dt = id => page.evaluate(i => {
+      const q = s => document.querySelector(s);
+      const all = /** @type {HTMLInputElement} */ (q(`#${i}-all`));
+      return {
+        state: q(`#${i}-state`).textContent, sort: q(`#${i}-head`).getAttribute('aria-sort'), q: /** @type {HTMLInputElement} */ (q(`#${i}-q`)).value,
+        size: /** @type {HTMLSelectElement} */ (q(`#${i}-size`)).value, all: `${all.checked}${all.indeterminate}`,
+        checked: [...document.querySelectorAll(`#${i} tbody tr`)].filter(tr => /** @type {HTMLInputElement} */ (tr.querySelector('input')).checked).map(tr => tr.getAttribute('data-key')).join(',')
+      };
+    }, id);
+    const logOf = async pre => (await page.evaluate(() => window.T.log.slice())).filter(l => l.startsWith(pre));
+    let d = await dt('dt-acc');
+    check(d.state === '1/a,b' && d.sort === 'none', `DataTable 처음: 1쪽 a,b(${d.state})`);
+    for (const id of ['dt-acc', 'dt-rej']) {
+      await page.click(`#${id}-sort`); await tick();
+      await page.click(`#${id} tbody tr[data-key="a"] input`); await tick();
+      await page.fill(`#${id}-q`, '보'); await page.press(`#${id}-q`, 'Enter'); await tick();
+    }
+    d = await dt('dt-acc');
+    check(d.sort === 'ascending' && d.checked === '' && d.state === '1/b' && d.q === '보', `받아들이는 부모: 정렬·검색을 따른다(${JSON.stringify(d)})`);
+    const r = await dt('dt-rej');
+    check(r.sort === 'none' && r.checked === '' && r.state === '1/a,b' && r.q === '보', `거부하는 부모: 정렬·고르기·검색이 그대로(칸 글자만 남는다)(${JSON.stringify(r)})`);
+    const rl = await logOf('dt-rej:');
+    check(['dt-rej:sort:"name"', 'dt-rej:selected:["a"]', 'dt-rej:search:"보"'].every(x => rl.includes(x)), `거부하는 부모도 요청은 받는다(${rl})`);
+    const al = await logOf('dt-acc:selected');
+    check(al.includes('dt-acc:selected:["a"]'), `받아들이는 부모: 고르기 요청(${al})`);
+    // 코드로 바꾼다: 검색 지우기·쪽당 5·고른 행 둘·내림차순
+    await page.evaluate(() => { const t = window.T['dt-acc']; t.setSearch(''); t.setPageSize(5); t.setSelected(['a', 'c']); t.setSort('-name'); }); await tick();
+    d = await dt('dt-acc');
+    check(d.q === '' && d.size === '5' && d.sort === 'descending' && d.state === '1/b,e,d,c,a', `코드로 바꾼 값: 검색·쪽당 개수·정렬(${JSON.stringify(d)})`);
+    check(d.checked.split(',').sort().join(',') === 'a,c' && d.all === 'falsetrue', `코드로 고른 행: 체크와 전체 칸 일부(${JSON.stringify(d)})`);
+    const dtBefore = (await logOf('dt-acc:')).length;
+    const n0 = await page.evaluate(() => window.T['dt-acc'].renders());
+    await page.evaluate(() => window.T['dt-acc'].setSelected(['a', 'c'])); await tick();
+    const n1 = await page.evaluate(() => window.T['dt-acc'].renders());
+    check((await logOf('dt-acc:')).length === dtBefore, '같은 내용의 배열을 다시 내려도 onSelectedChange 를 부르지 않는다(되울림 없음)');
+    check(n1 - n0 <= 2, `같은 내용의 배열 되울림은 한 번만 다시 그린다(${n1 - n0})`);
+    // 거부하는 부모: 쪽당 개수·쪽 넘김도 요청만
+    await page.selectOption('#dt-rej-size', '5'); await tick();
+    await page.click('#dt-rej-next'); await tick();
+    const r2 = await dt('dt-rej');
+    check(r2.size === '2' && r2.state.startsWith('1/'), `거부하는 부모: 쪽당 개수·쪽이 그대로(${JSON.stringify(r2)})`);
+    const rl2 = await logOf('dt-rej:');
+    check(rl2.includes('dt-rej:pageSize:5') && rl2.includes('dt-rej:page:2'), `거부하는 부모: 쪽당 개수·쪽 요청(${rl2})`);
+
+    // 처음 값(default<값>)은 사용자 조작이 아니다: 서버 모드 표가 sort·search·page 사건과 알림을 내지 않고 2쪽을 지킨다
+    const def = await page.evaluate(() => ({
+      state: document.getElementById('dt-def-state').textContent, live: document.getElementById('dt-def-live').textContent,
+      log: window.T.log.filter(l => l.startsWith('dt-def:'))
+    }));
+    check(def.log.length === 0, `처음 값은 서버 모드 sort·search·page 사건을 내지 않는다(${def.log})`);
+    check(def.live === '', `처음 값은 알리지 않는다(${def.live})`);
+    check(def.state === '2/c,d', `defaultPage=2 를 지킨다(${def.state})`);
 
     // List·TreeList 제어 값(요청-승인): 누르기는 on<값>Change 만, 부모가 받아들여야 바뀐다
     const sel = ids => page.evaluate(ids => ids.map(id => document.getElementById(id).getAttribute('aria-selected')), ids);
@@ -537,6 +659,9 @@ try {
     // 표 감싸개의 넘침 표시(헤드리스 overflow): 처음엔 뒤(end)·아래(bottom), 끝까지 넘기면 앞(start)만. 맨 div 에는 없다(양성 대조)
     const ov = id => el(id, e => ['start', 'end', 'bottom'].filter(k => e.hasAttribute(`data-overflow-${k}`)).join(','));
     check(await ov('wo-wrap') === 'end,bottom', `Table.Wrap: 넘치면 data-overflow-end·bottom(${await ov('wo-wrap')})`);
+    // DataTable.Wrap 도 Table.Wrap 과 같은 넘침 명세(대응표 behavior)와 변형(scroll)을 쓴다
+    check(await ov('dw-wrap') === 'end,bottom', `DataTable.Wrap: 넘치면 data-overflow-end·bottom(${await ov('dw-wrap')})`);
+    check(await el('dw-wrap', e => e.className) === 'cherrie-table-wrap cherrie-table-wrap--scroll', `DataTable.Wrap scroll 변형 클래스(${await el('dw-wrap', e => e.className)})`);
     check(await ov('wo-plain') === '', `동작 없는 맨 감싸개에는 넘침 표시가 없다(${await ov('wo-plain')})`);
     await el('wo-wrap', e => { e.scrollLeft = e.scrollWidth; e.scrollTop = e.scrollHeight; return 0; }); await w(150);
     check(await ov('wo-wrap') === 'start', `Table.Wrap: 끝까지 넘기면 data-overflow-start 만(${await ov('wo-wrap')})`);
@@ -662,12 +787,53 @@ try {
     r.problems.forEach(p => fail(p));
     console.log(`${r.problems.length ? 'FAIL' : 'PASS'}: 입력 부품 제어 값 경계(React ${v}) — 확인 ${r.results.length}개`);
   }
+  // FilterBar 경계(PR #118 반대 검토 1·2·6): 시트 연 채 묶음 넣고 빼기, 제어 조작부 초기화, 꺼진 MultiSelect 지우기
+  for (const [v, q] of want('edge') || want('filterbar-edge') ? [['React 19', ''], ['React 18', '?react=18'], ['React 19 StrictMode', '?strict'], ['React 18 StrictMode', '?react=18&strict']] : []) {
+    const r = await checkFilterBarEdge(open, v, q);
+    r.problems.forEach(p => fail(p));
+    console.log(`${r.problems.length ? 'FAIL' : 'PASS'}: FilterBar 경계(${v}) — 확인 ${r.results.length}개`);
+  }
 
   /* 6. Vue 증명: Vue 연결 층 + Vue 틀로 만든 Dialog. 미리보기의 눌러 보는 두 예만 옮겼으므로(정적 「열린 모양」 예는 없다) 캡처는 견주지 않고 동작만 견준다 */
   if (want('vue')) {
     const noShots = SCENARIOS.Dialog.map(([label, act, o = {}]) => [label, act, { ...o, shot: false }]);
     const r = await compare('Dialog', noShots, { after: '/components/Dialog/vue.html', ready: 'html[data-react-ready]', tag: '-vue', classIgnore: { 'div.cherrie-overlay': 'Vue 증명 쪽은 눌러 보는 두 예만 옮겨 정적 「열린 모양」 예(막만 그린 div)가 없다' } });
     report('Dialog — Vue 3', r);
+    // FilterBar: 시트를 body 로 Teleport 하고 묶음을 옮긴다. Vue 는 처리기를 요소에 직접 달아 옮긴 칩의 onClick 이 산다.
+    // 칩 상태가 그려지기 전(다음 틱)에 수를 읽는지, 초기화의 두 번째 pick 이 앞 pick 결과를 보는지 본다(실행기 settle 은 Vue 에 주지 않는다)
+    if (!pickArg || pickArg.includes('FilterBar')) {
+      const rf = await compare('FilterBar', SCENARIOS.FilterBar, { after: '/components/FilterBar/vue.html', ready: 'html[data-react-ready]', tag: '-vue' });
+      report('FilterBar — Vue 3', rf);
+      // 경계(PR #118 반대 검토 1): 시트가 열린 채 묶음을 끄고 앞에 넣어도 Vue 가 쥔 요소의 자리는 바뀌지 않는다(그릇을 옮긴다)
+      const { page, errors } = await open('/components/FilterBar/vue.html', { ready: 'html[data-react-ready]' });
+      const at = () => page.evaluate(() => {
+        const bar = document.querySelector('[aria-label="주문 도구"]');
+        const sheet = document.getElementById(bar.getAttribute('data-sheet') || '');
+        const flat = el => [...el.children].flatMap(c => (c.hasAttribute('data-cherrie-anchor') ? [] : c.hasAttribute('data-cherrie-holder') ? [...c.children] : [c]));
+        const names = el => flat(el).filter(c => c.hasAttribute('data-narrow')).map(c => c.getAttribute('aria-label')).join();
+        const body = sheet && sheet.querySelector('[data-cherrie-part="body"]');
+        return `${names(bar)}/${body ? names(body) : ''}/${!!(sheet && sheet.open)}`;
+      });
+      const seen = [];
+      await page.evaluate(() => /** @type {HTMLElement} */ (document.querySelector('[aria-label="주문 도구"] [data-cherrie-part="toggle"]')).click());
+      await page.waitForTimeout(400);
+      seen.push(await at());
+      await page.evaluate(() => window.pvFilterEdge.hidePay());
+      await page.waitForTimeout(200);
+      seen.push(await at());
+      await page.evaluate(() => window.pvFilterEdge.front());
+      await page.waitForTimeout(200);
+      seen.push(await at());
+      await page.evaluate(() => { const b = document.querySelector('[aria-label="주문 도구"]'); /** @type {HTMLElement} */ (document.getElementById(b.getAttribute('data-sheet')).querySelector('[data-cherrie-close]')).click(); });
+      await page.waitForTimeout(500);
+      seen.push(await at());
+      await page.close();
+      try {
+        assert.deepEqual(seen, ['/상태,결제 수단/true', '/상태/true', '앞/상태/true', '앞,상태//false']);
+        assert.deepEqual(errors, []);
+        pass('FilterBar 경계(Vue 3) — 시트 연 채 묶음을 끄고 앞에 넣어도 오류 없이, 닫으면 Vue 가 그린 차례로 돌아온다');
+      } catch (e) { fail(`FilterBar 경계(Vue 3): ${JSON.stringify(seen)} ${errors.join(' ')}`); }
+    }
     // 템플릿 꼴: 선언하지 않은 속성의 케밥 이름(default-open)과 값 없는 참(defaultOpen), v-model:open
     const { page: vp, errors: verr } = await open('/tools/react/vue-edge.html', { ready: 'html[data-react-ready]' });
     await vp.waitForTimeout(200);
