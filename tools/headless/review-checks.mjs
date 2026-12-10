@@ -70,5 +70,23 @@ export async function reviewChecks({ open }) {
   out.push([!!target && went === target, `문서 샘플: 트리 항목을 누르면 그 쪽으로 간다(${target} → ${went})`]);
   errors.forEach(e => out.push([false, `문서 샘플 콘솔: ${e}`]));
   await page.close();
+
+  // 바닐라 연결 층: start·stop 을 되풀이해도 문서의 reset 듣개가 쌓이지 않는다(stop 이 begin 이 단 것을 뗀다)
+  const bare = await open('/tools/headless/bare.html');
+  const leak = await bare.page.evaluate(async () => {
+    const { specs } = await import('/src/headless/core/index.js');
+    const { start } = await import('/src/headless/vanilla/index.js');
+    let n = 0;
+    const add = document.addEventListener, remove = document.removeEventListener;
+    document.addEventListener = function (type, ...rest) { if (type === 'reset') n++; return add.call(this, type, ...rest); };
+    document.removeEventListener = function (type, ...rest) { if (type === 'reset') n--; return remove.call(this, type, ...rest); };
+    const box = document.body.appendChild(document.createElement('div'));
+    for (let i = 0; i < 5; i++) start(specs, { root: box }).stop();
+    document.addEventListener = add; document.removeEventListener = remove;
+    return n;
+  });
+  out.push([leak === 0, `바닐라 연결 층: start·stop 다섯 번 뒤 남은 reset 듣개 ${leak}개(0이어야 한다)`]);
+  bare.errors.forEach(e => out.push([false, `맨 쪽 콘솔: ${e}`]));
+  await bare.page.close();
   return out;
 }

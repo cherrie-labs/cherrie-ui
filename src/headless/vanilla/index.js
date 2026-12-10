@@ -344,17 +344,25 @@ export function start(specs, opts = {}) {
     started = true;
     observer.observe(opts.root || doc.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: [...watched] });
     // 폼 reset 은 속성이 아니라 값(selected·checked·value)을 되돌려 문서 감시에 걸리지 않는다. 되돌린 뒤(다음 틱) 그 폼 안의 부품을 다시 읽는다
-    doc.addEventListener("reset", e => {
-      const form = /** @type {Element} */ (e.target);
-      // 지난 읽기 기록은 코어가 고른 뒤로 낡았을 수 있다(되돌린 값이 처음 읽은 값과 같다). 비우고 다시 읽는다
-      setTimeout(() => mounted.forEach(there => there.forEach(inst => {
+    doc.addEventListener("reset", onReset, true);
+    scan(opts.root || doc);
+  }
+  /** 되돌린 뒤 다시 읽을 차례(멈추면 지운다) */
+  const resetTimers = new Set();
+  /** @param {Event} e */
+  function onReset(e) {
+    const form = /** @type {Element} */ (e.target);
+    // 지난 읽기 기록은 코어가 고른 뒤로 낡았을 수 있다(되돌린 값이 처음 읽은 값과 같다). 비우고 다시 읽는다
+    const t = setTimeout(() => {
+      resetTimers.delete(t);
+      mounted.forEach(there => there.forEach(inst => {
         if (!form || !form.contains || !form.contains(inst.root)) return;
         inst.lastItems.clear();
         inst.lastOptions = "";
         refresh(inst);
-      })), 0);
-    }, true);
-    scan(opts.root || doc);
+      }));
+    }, 0);
+    resetTimers.add(t);
   }
   if (doc.readyState === "loading" && !opts.root) doc.addEventListener("DOMContentLoaded", begin);
   else begin();
@@ -378,6 +386,12 @@ export function start(specs, opts = {}) {
     },
     stop() {
       observer.disconnect();
+      // 붙였다 떼기를 되풀이해도 문서에 듣개가 쌓이지 않게 begin 이 단 것을 모두 뗀다
+      doc.removeEventListener("DOMContentLoaded", begin);
+      doc.removeEventListener("reset", onReset, true);
+      resetTimers.forEach(t => clearTimeout(t));
+      resetTimers.clear();
+      started = false;
       mounted.forEach(there => [...there.values()].forEach(unmount));
     }
   };
