@@ -238,6 +238,7 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 - Tooltip: 말풍선은 `role="tooltip"`, 열림은 값 없는 `data-open`, 놓인 쪽은 `data-side`(top·bottom)·`data-align`(start·center·end)을 말풍선에서 읽어 그대로 다시 적는다. Esc로 닫으면 뿌리에 `data-dismissed`를 달고 다시 가리킬 때 뗀다.
 - Toast·Banner는 닫을 때 `data-closing`을 달고 `exit` 효과 뒤에 뺀다(배너는 `hidden`). 배너의 `cherrie-banner:dismiss`는 막을 수 있다.
 - Toast 영역(`data-cherrie="toast"`)은 작성자가 마크업에 둔다. 스크립트처럼 처음 띄울 때 만들지 않는다. `show(opts)`는 `{ id, close }`를 돌려준다. 영역은 `popover="manual"`로 맨 위 층에 뜨고, 모달이 열려 있으면 띄울 때 다시 올린다(`raise`). 단추(`data-cherrie-toast`)는 `data-cherrie-toast-region="<영역 id>"`로 영역을 고르고, 없으면 문서의 첫 영역 하나에만 묶인다.
+- CopyButton: 말풍선은 처음부터 `popover="manual"`이다. 단추에 글자도 `aria-label`도 없으면 지금 복사할 글자로 이름을 지어 단다(「<글자> 복사」, 40자 넘으면 「복사」). 다시 읽은 `aria-label`이 지어 단 이름과 같으면 작성자 이름으로 보지 않는다.
 - InlineConfirm: 시작 단추는 `data-cherrie-part="start"`, 확인 단추는 `data-cherrie-part="confirm"`, 취소는 `data-cherrie-close`. `cherrie-inline-confirm:confirm`의 `detail`은 `{ done, fail }`이고, 막지 않으면(`preventDefault` 없음) `data-async`가 아닐 때 바로 끝낸다.
 
 ## 계약 변경 기록
@@ -275,7 +276,7 @@ React(`react/index.js`)와 Vue(`vue/index.js`, 증명판)는 `createComponent(sp
 - 붙기·떼기: 만들 때는 부작용이 없고, 붙을 때(`useLayoutEffect`, Vue `onMounted`) `connect()`, 뗄 때 끊고 기계를 없앤다. StrictMode가 붙였다 떼었다 다시 붙이면 새 기계를 만든다.
 - 서버 그리기: `renderToString`은 처음 상태(닫힘, 빈 목록 상자)를 그린다. 처음 `open`·`value`, 문서에서 읽는 항목·옵션은 수화한 뒤에 붙는다. id·anchor 이름은 `idBase`로 지어 서버와 같다.
 - 이름 바꾸기: React는 표준 이벤트 이름을 `onClick`·`onKeyDown`…으로, `focusin`·`focusout`을 `onFocus`·`onBlur`로, `input`을 `onChange`로 바꾼다. React 18이 위임하지 않는 `toggle`·`cancel`·`close`는 요소에 직접 단다. `popovertarget`은 React 19에서 `popoverTarget`, 18에서 소문자 그대로 넘긴다. Vue는 모든 이벤트를 요소에 직접 달므로 `on<이름>` 그대로다.
-- 디자인 묶음: `decorate({ component, part, tag, attrs })`가 `{ className, html, attrs }`를 돌려주면 VNode에 클래스와 아이콘 그림을 단다(`src/design/decorate.js`의 `describe`). 스타일 입힌 부품(`src/react`·`src/vue`)은 부위 대응표(`src/partmap`)에서 생성기가 만든다. 생성 부품의 부위 이름은 대응표의 `name`(Radix·Base UI 관례: `<Dialog.Trigger>`·`<Dialog.Content>`·`<Menu.Item>`)이고, 헤드리스 연결 층의 부위 이름은 코어 부위 이름(`<Dialog.Opener>`·`<Dialog.Panel>`) 그대로다.
+- 디자인 묶음: `decorate({ component, part, tag, attrs })`가 `{ className, html, attrs }`를 돌려주면 VNode에 클래스와 아이콘 그림을 단다(`src/design/decorate.js`의 `describe`). React는 같은 `html`이면 같은 `{ __html }` 객체를 넘긴다. React 19는 객체가 바뀌면 글자가 같아도 안쪽 노드를 갈아 끼워, 누르는 도중 다시 그리면 click이 나지 않는다. 스타일 입힌 부품(`src/react`·`src/vue`)은 부위 대응표(`src/partmap`)에서 생성기가 만든다. 생성 부품의 부위 이름은 대응표의 `name`(Radix·Base UI 관례: `<Dialog.Trigger>`·`<Dialog.Content>`·`<Menu.Item>`)이고, 헤드리스 연결 층의 부위 이름은 코어 부위 이름(`<Dialog.Opener>`·`<Dialog.Panel>`) 그대로다.
 
 ## 디자인 묶음과의 경계
 

@@ -866,12 +866,12 @@ test('InlineConfirm: 시작 → 취소에 초점, 확인 → 바쁨 → 실패 �
   assert.equal(a.getState().status, 'busy', '바쁜 동안 Esc 는 닫지 않는다');
 });
 
-test('CopyButton: 이름 짓기, 클립보드 성공·실패, 말풍선은 처음 복사 전에는 popover 가 아니다', () => {
+test('CopyButton: 이름 짓기, 클립보드 성공·실패, 말풍선은 처음부터 popover 다(옛 2px 자리 버릇을 버림)', () => {
   assert.equal(mk(copyButton, { copy: 'a'.repeat(41) }).props('root').attrs['aria-label'], '복사');
   assert.equal(mk(copyButton, { copy: 'x', label: '명령 복사' }).props('root').attrs['aria-label'], undefined);
   const m = mk(copyButton, { targetText: '  --gap  ' });
   assert.equal(m.props('root').attrs['aria-label'], '--gap 복사');
-  assert.equal(m.props('bubble').attrs.popover, null);
+  assert.equal(m.props('bubble').attrs.popover, 'manual', '처음 복사 전에도 popover 라 글자 줄에 자리를 차지하지 않는다');
   fire(m, 'root', 'click');
   const [c] = m.takeEffects();
   assert.deepEqual([c.type, c.text], ['clipboard', '--gap']);
@@ -893,6 +893,20 @@ test('CopyButton: 이름 짓기, 클립보드 성공·실패, 말풍선은 처�
   const none = mk(copyButton, {});
   fire(none, 'root', 'click');
   assert.deepEqual(none.takeEffects(), [], '복사할 글자가 없으면 아무것도 하지 않는다');
+});
+
+test('CopyButton: 지은 이름을 다시 읽어도 작성자 이름으로 받지 않고, 나중에 받은 대상 글자로 이름을 짓는다', () => {
+  // React 처럼 처음에는 문서를 못 읽고(targetText 없음) 그린 뒤 $options 로 받는 경우
+  const m = mk(copyButton, {});
+  assert.equal(m.props('root').attrs['aria-label'], '복사');
+  m.send({ type: '$options', options: { targetText: 'cherrie-btn--key', label: '복사', ownText: '' } });
+  assert.equal(m.props('root').attrs['aria-label'], 'cherrie-btn--key 복사', '지은 「복사」를 작성자 이름으로 받지 않고 대상 글자로 다시 짓는다');
+  // 지어 단 이름을 다시 읽어 와도 그대로다(받아들이면 이름을 거두고 다시 짓는 되돌이가 생긴다)
+  m.send({ type: '$options', options: { targetText: 'cherrie-btn--key', label: 'cherrie-btn--key 복사', ownText: '' } });
+  assert.equal(m.props('root').attrs['aria-label'], 'cherrie-btn--key 복사');
+  // 작성자가 다른 이름을 달면 그것을 따른다(지어 단 이름은 거둔다)
+  m.send({ type: '$options', options: { targetText: 'cherrie-btn--key', label: '단추 이름 복사', ownText: '' } });
+  assert.equal(m.props('root').attrs['aria-label'], undefined);
 });
 
 console.log(`\n${passed}개 통과${failed.length ? `, ${failed.length}개 실패` : ''}`);

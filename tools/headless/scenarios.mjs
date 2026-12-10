@@ -147,7 +147,10 @@ async function compare(component, scenario, o = {}) {
           if (Math.abs(ia.data[i] - ib.data[i]) > 2 || Math.abs(ia.data[i + 1] - ib.data[i + 1]) > 2 || Math.abs(ia.data[i + 2] - ib.data[i + 2]) > 2) visible++;
         }
       } else visible = cmp.changedPixels;
-      shots.push({ label, changedPixels: cmp.changedPixels, visible, percent: Number(cmp.percent.toFixed(4)) });
+      // opts.shotDiffers: { why, visible } 캡처가 일부러 다른 까닭과 그 차이의 화소 수(화면 폭마다 다르면 { 폭: 수 }). 그 수 안이면 시험이 실패로 세지 않고 까닭을 적는다
+      // (수를 함께 적어, 의도한 차이에 다른 차이가 섞여 늘면 잡히게 한다)
+      const sd = opts.shotDiffers || null;
+      shots.push({ label, changedPixels: cmp.changedPixels, visible, percent: Number(cmp.percent.toFixed(4)), why: sd && visible <= (typeof sd.visible === 'number' ? sd.visible : sd.visible[view.width] ?? 0) ? sd.why : null });
       if (shotsDir) {
         await fs.writeFile(path.join(shotsDir, `${component}${o.tag || ''}-${step}-before.png`), pa);
         await fs.writeFile(path.join(shotsDir, `${component}${o.tag || ''}-${step}-after.png`), pb);
@@ -170,6 +173,10 @@ export const exitWait = { wait: 450 };
 
 /** 미리보기가 아닌 쪽에서 견주는 장면: 경계 장면 쪽(tools/headless/edge.html)의 옛 행동 스크립트판과 헤드리스판 */
 export const PAGES = { Edge: { before: '/tools/headless/edge-old.html', after: '/tools/headless/edge.html' } };
+
+// 복사 단추의 의도한 캡처 차이: 헤드리스 말풍선은 처음부터 popover 라 자리를 차지하지 않는다. 옛 스크립트는 처음 복사할 때 popover 를 달아,
+// 그 전에는 빈 말풍선이 단추 옆에 2px 를 남겼다(아직 누르지 않은 단추가 있는 표 칸이 2px 넓다)
+const COPY_BUBBLE_POPOVER = { why: '복사 말풍선이 처음부터 popover 라 아직 누르지 않은 단추 옆에 2px 빈칸이 남지 않는다(옛 버릇을 버림). 표의 「쓰임」 열 글자가 2px 왼쪽으로 온다', visible: { 1200: 2195, 390: 2442 } };
 
 export const SCENARIOS = {
   Dialog: [
@@ -334,7 +341,7 @@ Object.assign(SCENARIOS, {
     ['다시 누르면 성공해 처음으로', press('Enter'), { wait: 1100 }]
   ],
   CopyButton: [
-    ['data-copy 단추 누르기', click('[data-cherrie="copy"][data-copy="--cherrie-border-subtle"]'), { wait: 1200, shot: true }],
+    ['data-copy 단추 누르기', click('[data-cherrie="copy"][data-copy="--cherrie-border-subtle"]'), { wait: 1200, shot: true, shotDiffers: COPY_BUBBLE_POPOVER }],
     ['앞 형제 글자를 복사하는 단추', p => p.click('.pv-row .cherrie-copy-text:nth-child(2) [data-cherrie="copy"]'), { wait: 1200 }],
     ['말풍선이 사라진다', () => {}, { wait: 3200 }]
   ]

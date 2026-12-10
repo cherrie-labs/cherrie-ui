@@ -156,7 +156,8 @@ try {
     for (const d of r.intended) console.log(`  의도한 차이 ${d.step}. ${d.label} — ${d.key}: ${d.why}`);
     for (const s of r.shots) {
       console.log(`  캡처 「${s.label}」: 다른 화소 ${s.changedPixels} (${s.percent}%), 그 가운데 2 단계 넘게 다른 화소 ${s.visible}`);
-      if (s.visible > 0) failed = true;
+      if (s.visible > 0 && s.why) console.log(`    의도한 캡처 차이: ${s.why}`);
+      else if (s.visible > 0) failed = true;
     }
     errs.forEach(e => { console.log(`  콘솔: ${e}`); failed = true; });
   }

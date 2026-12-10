@@ -13,7 +13,7 @@ import { createAnchor } from "./float.js";
 /**
  * @typedef {{
  *   copy: string | null, targetText: string, label: string | null, ownText: string, type: string | null,
- *   copied: boolean, flash: "" | "ok" | "fail", touched: boolean, bubbleText: string,
+ *   copied: boolean, flash: "" | "ok" | "fail", bubbleText: string,
  * }} CopyState
  */
 
@@ -60,15 +60,15 @@ export function createCopyButton(init) {
     type: o0.type ?? null,
     copied: !!o0.copied,
     flash: "",
-    touched: false,
     bubbleText: ""
   };
-  /** 처음 이름: 작성자가 이름도 글자도 주지 않았으면 「<글자> 복사」(40자 넘으면 「복사」) */
-  const autoLabel = (() => {
-    if (initial.label || initial.ownText) return null;
-    const t = textOf(initial);
+  /** 지어 다는 이름: 단추에 글자가 없으면 「<복사할 글자> 복사」(40자 넘으면 「복사」). 작성자 이름(aria-label)이 있으면 쓰지 않는다.
+      지금 상태에서 짓는다. React 처럼 처음에 문서를 읽지 못하는 연결 층은 그린 뒤 $options 로 대상 글자를 받는다 */
+  function autoLabelOf(s) {
+    if (s.ownText) return null;
+    const t = textOf(s);
     return t && t.length <= 40 ? `${t} 복사` : "복사";
-  })();
+  }
 
   function textOf(s) {
     return s.copy !== null ? s.copy : s.targetText;
@@ -80,7 +80,7 @@ export function createCopyButton(init) {
     fx.push({ type: "announce", target: ref("live"), text: ok ? OK_TEXT : FAIL_TEXT });
     fx.push({ type: "emit", target: ref("root"), name: `cherrie-${init.name}:done`, detail: { text, ok } });
     fx.push({ type: "timer", id: "flash", ms: ok ? SHOW_MS : SHOW_MS * 2, then: { type: "flash-end" } });
-    return { ...s, copied: ok, flash: ok ? "ok" : "fail", touched: true, bubbleText: ok ? "복사했습니다" : "선택했습니다" };
+    return { ...s, copied: ok, flash: ok ? "ok" : "fail", bubbleText: ok ? "복사했습니다" : "선택했습니다" };
   }
 
   /** @param {CopyState} s */
@@ -106,7 +106,9 @@ export function createCopyButton(init) {
           ...s,
           copy: o.copy ?? null,
           targetText: String(o.targetText || "").trim(),
-          label: o.label ?? null,
+          // 문서에서 다시 읽은 이름이 이 기계가 지어 단 이름이면 작성자 이름이 아니다. 작성자 이름으로 받으면
+          // 지은 이름을 거두고(React 는 속성을 지운다) 다시 읽으면 이름이 없어 또 짓는 되돌이가 생긴다
+          label: o.label != null && o.label === autoLabelOf(s) ? s.label : o.label ?? null,
           ownText: o.ownText || "",
           type: o.type ?? null,
           copied: !!o.copied
@@ -123,17 +125,17 @@ export function createCopyButton(init) {
       case "root":
         return bundle({
           type: s.type ? undefined : "button",
-          "aria-label": s.label ? undefined : autoLabel || undefined,
+          "aria-label": s.label ? undefined : autoLabelOf(s) || undefined,
           "data-copied": flag(s.copied)
         }, { click: () => send({ type: "click" }) }, anchor.anchorStyle);
       case "icon":
         return bundle({ "data-cherrie-part": "icon" });
       case "bubble":
-        // 처음 복사하기 전에는 popover 를 달지 않는다(옛 스크립트와 같다: 빈 말풍선이 글자 줄의 한 칸으로 남는다)
+        // 처음부터 popover 다. 옛 스크립트는 처음 복사할 때 popover 를 달아, 그 전에는 빈 말풍선이 글자 줄의 한 칸(2px)으로 남았다
         return bundle({
           "data-cherrie-part": "bubble",
           "aria-hidden": "true",
-          popover: s.touched ? "manual" : null,
+          popover: "manual",
           "data-open": flag(!!s.flash)
         }, {}, anchor.floatStyle);
       case "live":

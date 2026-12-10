@@ -34,7 +34,7 @@ const { open, compare } = harness({ browser, base, shotsDir });
 
 /** React 판이 있는 장면(경계 장면 Edge 는 바닐라 마크업만의 것이다) */
 const pickArg = args.includes('--component') ? args[args.indexOf('--component') + 1].split(',') : null;  // --component Menu,Dialog
-const REACT_SCENARIOS = ['Dialog', 'Drawer', 'Menu', 'Combobox', /* 7단계 float */ 'Popover', 'Tooltip', 'Banner', 'InlineConfirm'].filter(n => !pickArg || pickArg.includes(n)).map(n => [n, SCENARIOS[n]]);
+const REACT_SCENARIOS = ['Dialog', 'Drawer', 'Menu', 'Combobox', /* 7단계 float */ 'Popover', 'Tooltip', 'Banner', 'InlineConfirm', 'HoverCard', 'Toast', 'CopyButton'].filter(n => !pickArg || pickArg.includes(n)).map(n => [n, SCENARIOS[n]]);
 
 /** 캡처 차이 허용(부품/장면 → 화소 수, 까닭). 따로 띄우면 같은 화소이고 장면을 이어 돌릴 때만 나는 차이만 적는다 */
 const SHOT_ALLOW = {};
@@ -59,7 +59,8 @@ function report(title, r) {
   for (const s of r.shots) {
     console.log(`  캡처 「${s.label}」: 다른 화소 ${s.changedPixels} (${s.percent}%), 그 가운데 2 단계 넘게 다른 화소 ${s.visible}`);
     const allow = SHOT_ALLOW[`${title.split(' — ')[0]}/${s.label}`];
-    if (s.visible > 0 && allow && s.visible <= allow.visible) console.log(`    허용: ${allow.why}`);
+    if (s.visible > 0 && s.why) console.log(`    의도한 캡처 차이: ${s.why}`);
+    else if (s.visible > 0 && allow && s.visible <= allow.visible) console.log(`    허용: ${allow.why}`);
     else if (s.visible > 0) ok = false;
   }
   errs.forEach(e => { console.log(`  콘솔: ${e}`); ok = false; });

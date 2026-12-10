@@ -540,3 +540,163 @@ function InlineConfirmDemo() {
 }
 
 Object.assign(demos, { Popover: PopoverDemo, Tooltip: TooltipDemo, Banner: BannerDemo, InlineConfirm: InlineConfirmDemo });
+
+/* ── 호버 카드·토스트·복사 단추 ──
+   data-cherrie="hover-card|toast|copy"·data-copy 도 장면 선택자와 관찰(observe)을 맞추려는 표시다 */
+import { HoverCard, Toast, CopyButton } from '../../../src/react/index.js';
+
+const figure = { inert: Number(React.version.split('.')[0]) >= 19 ? true : '' };
+
+function PersonCard({ label, initial, name, meta, href, children }) {
+  return (
+    <HoverCard.Content role="dialog" aria-label={label}>
+      <HoverCard.Header>
+        <span className="cherrie-avatar cherrie-avatar--xl" aria-hidden="true">{initial}</span>
+        <HoverCard.Who><HoverCard.Name>{name}</HoverCard.Name><HoverCard.Meta>{meta}</HoverCard.Meta></HoverCard.Who>
+      </HoverCard.Header>
+      <HoverCard.Body>{children}</HoverCard.Body>
+      <HoverCard.Footer><a className="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" href={href}>프로필 보기</a></HoverCard.Footer>
+    </HoverCard.Content>
+  );
+}
+
+function HoverCardDemo() {
+  return (
+    <div className="pv-col">
+      <div className="pv-set" data-example="사람 이름 링크">
+        <div className="pv-cap">링크에 포인터를 0.5초 올리거나 Tab 으로 포커스하면 카드가 뜬다. 카드로 옮겨도 유지되고, Esc 로 닫는다.</div>
+        <div className="cherrie-stack cherrie-stack--16">
+          {/* 빈칸과 글자를 한 글자 노드로 둔다. 노드가 갈리면 글자 모양 잡기가 따로 되어 뒤 글자가 반 화소쯤 어긋난다(미리보기는 한 노드) */}
+          <p className="cherrie-text">{'이번 분기 일정은 '}
+            <HoverCard>
+              <HoverCard.Anchor as="span" data-cherrie="hover-card">
+                <HoverCard.Trigger as="a" className="cherrie-link" href="#profile-jiwon">@이지원</HoverCard.Trigger>
+                <PersonCard label="이지원 프로필 미리보기" initial="이" name="이지원" meta="프로덕트 디자이너" href="#profile-jiwon">디자인 시스템과 온보딩 흐름을 맡고 있습니다. 매주 수요일에 디자인 리뷰를 엽니다.</PersonCard>
+              </HoverCard.Anchor>
+            </HoverCard>
+            {' 님이 정리했고, 검토는 아래 담당자가 맡습니다.'}</p>
+          <div className="cherrie-cluster cherrie-cluster--12 cherrie-cluster--nowrap cherrie-text cherrie-text--sm cherrie-text--muted">
+            <span>검토 담당</span>
+            <HoverCard>
+              <HoverCard.Anchor as="span" data-cherrie="hover-card">
+                <HoverCard.Trigger as="a" className="cherrie-avatar cherrie-avatar--lg" href="#profile-seojun" aria-label="박서준 프로필">박</HoverCard.Trigger>
+                <PersonCard label="박서준 프로필 미리보기" initial="박" name="박서준" meta="프론트엔드 엔지니어" href="#profile-seojun">컴포넌트 라이브러리와 접근성 점검을 맡고 있습니다.</PersonCard>
+              </HoverCard.Anchor>
+            </HoverCard>
+          </div>
+        </div>
+      </div>
+      <div className="pv-set pv-static" data-example="열린 모양" data-example-figure="" {...figure} aria-hidden="true" data-example-note="뜬 카드를 멈춘 채 그린 그림이다. 따라 쓸 마크업은 「사람 이름 링크」 예시다">
+        <div className="pv-cap">열린 모양 — 사람 카드</div>
+        <div className="cherrie-hover-card" role="dialog" aria-label="이지원 프로필 미리보기">
+          <span className="cherrie-hover-card__head">
+            <span className="cherrie-avatar cherrie-avatar--xl" aria-hidden="true">이</span>
+            <span className="cherrie-hover-card__who"><span className="cherrie-hover-card__name">이지원</span><span className="cherrie-hover-card__meta">프로덕트 디자이너</span></span>
+          </span>
+          <span className="cherrie-hover-card__body">디자인 시스템과 온보딩 흐름을 맡고 있습니다. 매주 수요일에 디자인 리뷰를 엽니다.</span>
+          <span className="cherrie-hover-card__foot"><a className="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" href="#profile-jiwon">프로필 보기</a></span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ToastFigure({ tone, iconName, title, text, action }) {
+  return (
+    <div className={`cherrie-toast cherrie-toast--${tone}`}>
+      {icon(iconName)}
+      <div className="cherrie-toast__body"><div className="cherrie-toast__title">{title}</div>{text && <div className="cherrie-toast__text">{text}</div>}{action && <button type="button" className="cherrie-toast__action">{action}</button>}</div>
+      <button type="button" className="cherrie-toast__close" aria-label="닫기">{icon('x')}</button>
+    </div>
+  );
+}
+
+function ToastDemo() {
+  const api = useApiFor('toast-region');
+  const sendFailed = () => api.current.show({
+    tone: 'danger', title: '메시지를 보내지 못했습니다', text: '연결을 확인한 뒤 다시 시도해 주세요.',
+    action: { label: '되돌리기', onClick() { api.current.show({ tone: 'success', title: '되돌렸습니다' }); } }
+  });
+  return (
+    <Toast apiRef={api}>
+      <div className="pv-col">
+        <div className="pv-set" data-example="종류별 토스트">
+          <div className="pv-cap">단추를 누르면 오른쪽 아래에 토스트가 뜬다. 성공·안내는 5초 뒤에 닫히고, 오류는 직접 닫는다.</div>
+          <div className="pv-row">
+            <Toast.Trigger className="cherrie-btn cherrie-btn--secondary" data-cherrie-toast='{"tone":"success","title":"저장했습니다"}'>저장</Toast.Trigger>
+            <button type="button" className="cherrie-btn cherrie-btn--secondary" id="pv-err" onClick={sendFailed}>전송</button>
+            <Toast.Trigger className="cherrie-btn cherrie-btn--secondary" data-cherrie-toast='{"tone":"info","title":"새 버전이 있습니다","text":"새로 고치면 최신 화면으로 바뀝니다."}'>안내</Toast.Trigger>
+          </div>
+        </div>
+        <div className="pv-set pv-static" data-example="모양" data-example-figure="" {...figure} aria-hidden="true" data-example-note="뜬 토스트를 멈춘 채 그린 그림이다. 토스트는 마크업으로 두지 않고 `Cherrie.toast.show()` 나 `data-cherrie-toast` 단추로 띄운다">
+          <div className="pv-cap">모양 — 성공 · 안내 · 오류(되돌리기 단추)</div>
+          <div className="cherrie-stack cherrie-stack--8" style={{ width: 'min(380px, 100%)' }}>
+            <ToastFigure tone="success" iconName="check-circle" title="저장했습니다" />
+            <ToastFigure tone="info" iconName="info" title="새 버전이 있습니다" text="새로 고치면 최신 화면으로 바뀝니다." />
+            <ToastFigure tone="danger" iconName="warning-circle" title="메시지를 보내지 못했습니다" text="연결을 확인한 뒤 다시 시도해 주세요." action="되돌리기" />
+          </div>
+        </div>
+      </div>
+      <Toast.Region id="toast-region" data-cherrie="toast" />
+    </Toast>
+  );
+}
+
+const copyBtn = size => `cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--${size}`;
+
+function CopyName({ children, copy, copied }) {
+  return (
+    <CopyButton copy={copy} copied={copied}>
+      <CopyButton.Text>
+        <CopyButton.Target as="code" className="cherrie-code">{children}</CopyButton.Target>
+        <CopyButton.Button className={copyBtn('xs')} data-cherrie="copy" data-copy={copy} />
+      </CopyButton.Text>
+    </CopyButton>
+  );
+}
+
+function CopyButtonDemo() {
+  return (
+    <div className="pv-stack">
+      <section data-example="이름 옆">
+        <div className="pv-cap">이름 옆 (cherrie-btn--xs) — 누르면 복사된다</div>
+        <div className="pv-row">
+          <CopyName copy="--cherrie-border-subtle">--cherrie-border-subtle</CopyName>
+          <CopyName>cherrie-btn--key</CopyName>
+        </div>
+      </section>
+      <section data-example="표의 이름 칸">
+        <div className="pv-cap">표의 이름 칸</div>
+        <div className="cherrie-table-wrap">
+          <table className="cherrie-table">
+            <caption className="cherrie-sr-only">선 토큰</caption>
+            <thead><tr><th scope="col">토큰</th><th scope="col" className="cherrie-table__primary">쓰임</th></tr></thead>
+            <tbody>
+              <tr><td className="cherrie-table__nowrap"><CopyName copy="--cherrie-border">border</CopyName></td><td>바깥 틀과 열 머리 아래 선</td></tr>
+              <tr><td className="cherrie-table__nowrap"><CopyName copy="--cherrie-border-subtle">border-subtle</CopyName></td><td>묶음 안 행 사이와 목록 구분선</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section data-example="명령 한 줄">
+        <div className="pv-cap">명령 한 줄 (cherrie-btn--sm, data-copy-target)</div>
+        <div className="pv-row">
+          <CopyButton label="명령 복사">
+            <CopyButton.Text>
+              <CopyButton.Target as="code" className="cherrie-code" id="cmd">python3 scripts/check_spacing.py --root ./src</CopyButton.Target>
+              <CopyButton.Button className={copyBtn('sm')} data-cherrie="copy" aria-label="명령 복사" />
+            </CopyButton.Text>
+          </CopyButton>
+        </div>
+      </section>
+      <section data-example="복사한 뒤">
+        <div className="pv-cap">복사한 뒤 (data-copied)</div>
+        <div className="pv-row">
+          <CopyName copy="--cherrie-page-gutter" copied>--cherrie-page-gutter</CopyName>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+Object.assign(demos, { HoverCard: HoverCardDemo, Toast: ToastDemo, CopyButton: CopyButtonDemo });
