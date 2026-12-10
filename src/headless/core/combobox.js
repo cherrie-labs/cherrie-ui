@@ -6,7 +6,7 @@
 import { createMachine, flag, ariaBool, ref, bundle, iconSlot, idFor, VISUALLY_HIDDEN, composing } from "./machine.js";
 import { createAnchor, placeEffect } from "./float.js";
 import { filterOptions } from "./text.js";
-import { navigate, listboxNodes, statusRow } from "./listbox.js";
+import { navigate, toOption, listboxNodes, statusRow } from "./listbox.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
@@ -109,19 +109,13 @@ export const combobox = {
   create: init => createCombobox(init)
 };
 
-/** @param {any} raw @returns {Option} */
-function toOption(raw) {
-  return {
-    value: String(raw.value ?? ""), label: String(raw.label ?? ""), icon: raw.icon || "", meta: raw.meta || "",
-    group: raw.group || "", disabled: !!raw.disabled, selected: !!raw.selected
-  };
-}
 
 /** @param {MachineInit} init */
 export function createCombobox(init) {
   const o = init.options;
   const anchor = createAnchor(init);
   const listId = init.ids.input ? `${init.ids.input}-list` : `${idFor(init, "cb")}-list`;
+  /** @type {Option[]} */
   const options = (init.items.sourceOption || []).map(toOption);
 
   // 처음 고른 값: <option selected>, 없으면 숨은 칸에 이미 있는 값(서버가 채운 값)
@@ -353,7 +347,7 @@ export function createCombobox(init) {
         const meta = /** @type {any} */ (e.meta) || {};
         if (meta.id !== undefined && meta.id !== s.reqId) return s;
         if (meta.q !== undefined && s.reqQ !== null && meta.q !== s.reqQ) return s;
-        const next = { ...s, options: /** @type {any[]} */ (e.list || []).map(toOption), loading: false, stale: false };
+        const next = { ...s, options: /** @type {unknown[]} */ (e.list || []).map(toOption), loading: false, stale: false };
         return next.open ? rerender(next, fx) : next;
       }
       case "set-loading": {
@@ -373,7 +367,7 @@ export function createCombobox(init) {
       case "$items": {
         // 옵션 원천(<select> 의 <option>)을 앱이 바꿨다. 목록을 다시 읽고, <option selected> 가 바뀌었으면 고른 값도 따른다
         if (e.part !== "sourceOption") return s;
-        const list = /** @type {any[]} */ (e.items).map(toOption);
+        const list = /** @type {unknown[]} */ (e.items).map(toOption);
         const mark = list.find(x => x.selected) || null;
         let next = { ...s, options: list, marked: mark ? mark.value : null };
         if (mark && mark.value !== s.marked) next = { ...next, sel: mark, dirty: false, inputValue: mark.label };
