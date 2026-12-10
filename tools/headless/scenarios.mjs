@@ -286,7 +286,7 @@ export const SCENARIOS = {
 // 목록·선택 묶음 A: List·RowList·TreeList
 Object.assign(SCENARIOS, {
   List: [
-    ['둘째 항목을 누르면 초점과 고름이 옮겨 간다', click('#notice-filter [data-value="mentions"]'), { shot: true }],
+    ['둘째 항목을 누르면 초점과 고름이 옮겨 간다', click('#notice-filter [data-value="mentions"]'), { shot: true, wait: 400 }],
     ['↓ 는 초점만 옮긴다', press('ArrowDown')],
     ['↓ 끝에서 멈춘다', press('ArrowDown')],
     ['Enter 로 고르기', press('Enter')],
@@ -294,17 +294,17 @@ Object.assign(SCENARIOS, {
     ['Space 로 고르기', press(' ')],
     ['End', press('End')],
     ['Shift+Tab 으로 나갔다가 Tab 으로 돌아오면 지금 항목', async p => { await p.keyboard.press('Shift+Tab'); await p.keyboard.press('Tab'); }],
-    ['↑', press('ArrowUp'), { shot: true }]
+    ['↑', press('ArrowUp'), { shot: true, wait: 400 }]
   ],
   RowList: [
-    ['행을 누르면 열린다', click('#todo-rows [data-key="t-0"] .cherrie-row-list__title'), { shot: true }],
+    ['행을 누르면 열린다', click('#todo-rows [data-key="t-0"] .cherrie-row-list__title'), { shot: true, wait: 400 }],
     ['행 안의 링크는 행을 열지 않는다', p => p.evaluate(() => { const a = document.querySelector('#todo-rows [data-key="t-3"] a'); a.addEventListener('click', e => e.preventDefault(), { once: true }); a.click(); })],
     ['Enter 로 열기', async p => { await p.focus('#todo-rows [data-key="t-1"]'); await p.keyboard.press('Enter'); }],
-    ['Tab 다음 행에서 Space', async p => { await p.keyboard.press('Tab'); await p.keyboard.press(' '); }, { shot: true }],
+    ['Tab 다음 행에서 Space', async p => { await p.keyboard.press('Tab'); await p.keyboard.press(' '); }, { shot: true, wait: 400 }],
     ['행 안 링크에 초점을 두고 Enter 는 행을 열지 않는다', p => p.evaluate(() => { const a = document.querySelector('#todo-rows [data-key="t-4"] a'); a.focus(); a.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })); })]
   ],
   TreeList: [
-    ['파일 이름을 누르면 고른다', click('#app-file .cherrie-tree__label'), { shot: true }],
+    ['파일 이름을 누르면 고른다', click('#app-file .cherrie-tree__label'), { shot: true, wait: 400 }],
     ['↓ 보이는 다음 항목', press('ArrowDown')],
     ['→ 접힌 폴더를 펼친다', press('ArrowRight')],
     ['→ 첫 자식으로', press('ArrowRight')],
@@ -322,10 +322,10 @@ Object.assign(SCENARIOS, {
     // 옛 스크립트는 펼치면 폴더 아이콘을 folder-open 으로 바꿔 그린다. 헤드리스는 아이콘 모양을 바꾸지 않는다(의도한 차이, 디자인 몫).
     // 아래 캡처가 그 차이를 다시 재지 않게 펼친 폴더를 처음 모양으로 접어 둔다
     ['갈매기를 다시 눌러 접는다(폴더 아이콘은 처음 모양)', click('#assets .cherrie-tree__caret')],
-    ['체크 트리: 폴더를 누르면 자손 모두 체크', click('#export-src .cherrie-tree__label'), { shot: true }],
-    ['자식 하나를 풀면 부모는 mixed', click('#export-style .cherrie-tree__label'), { shot: true }],
+    ['체크 트리: 폴더를 누르면 자손 모두 체크', click('#export-src .cherrie-tree__label'), { shot: true, wait: 400 }],
+    ['자식 하나를 풀면 부모는 mixed', click('#export-style .cherrie-tree__label'), { shot: true, wait: 400 }],
     ['맨 위를 Space 로 체크', async p => { await p.focus('#export-root'); await p.keyboard.press(' '); }],
-    ['다시 Space 로 모두 풀기', press(' '), { shot: true }]
+    ['다시 Space 로 모두 풀기', press(' '), { shot: true, wait: 400 }]
   ]
 });
 
