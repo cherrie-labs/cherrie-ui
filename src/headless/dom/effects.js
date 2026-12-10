@@ -1,0 +1,191 @@
+/* DOM 효과 실행기 — 코어가 낸 효과(초점, 모달·popover 열고 닫기, 나가는 움직임 기다리기, 이벤트 내기, 타이머)를 DOM 에서 한다.
+   부품 이름을 모른다. 효과의 종류로만 갈라진다. 바닐라·React(그리고 나중의 Vue·Svelte) 연결 층이 같이 쓴다.
+   연결 층은 resolve(ref) → 요소(들) 와 send(event) 만 넘긴다. */
+
+/** @typedef {import("../core/contract").Effect} Effect */
+/** @typedef {import("../core/contract").Ref} Ref */
+/** @typedef {import("../core/contract").MachineEvent} MachineEvent */
+
+/** Tab 으로 갈 수 있는 요소. 지금 src/js 의 Cherrie.focus.selector 와 같다 */
+export const TABBABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+
+/** 나가는 움직임이 없을 때 기다리는 끝(지금 Cherrie.motion.leave 와 같다) */
+const EXIT_FALLBACK_MS = 600;
+
+/**
+ * @param {{
+ *   resolve: (ref: Ref) => Element | Element[] | null,
+ *   send: (event: MachineEvent) => void,
+ * }} io
+ */
+export function createEffectRunner(io) {
+  const timers = new Map();
+  const exits = new Set();
+  let dead = false;
+
+  /** @returns {any} */
+  const one = r => {
+    const v = r ? io.resolve(r) : null;
+    return Array.isArray(v) ? v[0] || null : v || null;
+  };
+  /** @returns {any[]} */
+  const all = r => {
+    const v = r ? io.resolve(r) : null;
+    return Array.isArray(v) ? v : v ? [v] : [];
+  };
+  const send = e => { if (!dead && e) io.send(e); };
+  const within = (box, el) => !!box && !!el && (box === el || box.contains(el));
+
+  function reducedMotion() {
+    return typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  /** @param {Extract<Effect, { type: "focus-initial" }>} fx */
+  function focusInitial(fx) {
+    for (const s of fx.strategies) {
+      const scope = s.within ? one(s.within) : null;
+      if (s.within && !scope) continue;
+      const excluded = ("exclude" in s && s.exclude ? s.exclude : []).flatMap(all);
+      const usable = el => !el.disabled && el.type !== "hidden" && !el.closest("[hidden]") && !excluded.some(x => within(x, el));
+      let found = null;
+      if (s.match === "autofocus") found = scope && scope.querySelector("[data-autofocus],[autofocus]");
+      else if (s.match === "tabbable") found = scope && [...scope.querySelectorAll(TABBABLE)].find(usable);
+      else if (s.match === "ref") found = all(s.ref).find(el => (!scope || within(scope, el)) && usable(el));
+      if (found) { found.focus(); return; }
+    }
+    const fb = one(fx.fallback);
+    if (!fb) return;
+    // 조작 요소가 아닌 상자에 초점을 줄 수 있게 tabindex=-1 을 단다(이미 있으면 그대로)
+    if (!fb.hasAttribute("tabindex") && fb.tagName !== "DIALOG") fb.setAttribute("tabindex", "-1");
+    fb.focus({ preventScroll: !!fx.preventScroll });
+  }
+
+  /** anchor positioning 이 없는 브라우저: 기준 요소 아래(자리가 없으면 위)에 둔다 */
+  function place(pop, anchor) {
+    if (typeof CSS !== "undefined" && CSS.supports && CSS.supports("anchor-name: --a")) return;
+    const r = anchor.getBoundingClientRect(), p = pop.getBoundingClientRect(), vw = document.documentElement.clientWidth;
+    let top = r.bottom + 4;
+    if (top + p.height > window.innerHeight && r.top - p.height - 4 > 0) top = r.top - p.height - 4;
+    pop.style.top = `${top}px`;
+    pop.style.left = `${Math.max(8, Math.min(r.left, vw - p.width - 8))}px`;
+  }
+
+  /** @param {Effect} fx */
+  function run1(fx) {
+    switch (fx.type) {
+      case "focus": {
+        const el = one(fx.target);
+        if (!el) return;
+        if (fx.onlyIfFocusIn) {
+          const a = document.activeElement;
+          const ok = (fx.orBody && (!a || a === document.body)) || fx.onlyIfFocusIn.some(r => all(r).some(box => within(box, a)));
+          if (!ok) return;
+        }
+        el.focus({ preventScroll: !!fx.preventScroll });
+        return;
+      }
+      case "focus-initial":
+        focusInitial(fx);
+        return;
+      case "show-modal": {
+        const el = one(fx.target);
+        if (el && !el.open) el.showModal();
+        return;
+      }
+      case "close-modal": {
+        const el = one(fx.target);
+        if (el && el.open) el.close();
+        return;
+      }
+      case "show-popover": {
+        const el = one(fx.target);
+        if (el && !el.matches(":popover-open")) el.showPopover();
+        return;
+      }
+      case "hide-popover": {
+        const el = one(fx.target);
+        if (el && el.matches(":popover-open")) el.hidePopover();
+        return;
+      }
+      case "exit": {
+        const el = one(fx.target);
+        if (!el || reducedMotion()) { send(fx.then); return; }
+        let finished = false;
+        const end = () => {
+          if (finished) return;
+          finished = true;
+          exits.delete(end);
+          el.removeEventListener("animationend", end);
+          clearTimeout(t);
+          send(fx.then);
+        };
+        el.addEventListener("animationend", end);
+        const t = setTimeout(end, EXIT_FALLBACK_MS);
+        exits.add(end);
+        return;
+      }
+      case "scroll-top": {
+        const el = one(fx.target);
+        if (el) el.scrollTop = 0;
+        return;
+      }
+      case "scroll-into-view": {
+        const n = one(fx.target), list = one(fx.container);
+        if (!n || !list) return;
+        const m = fx.margin || 0;
+        const top = n.offsetTop, bottom = top + n.offsetHeight;
+        if (top < list.scrollTop) list.scrollTop = top - m;
+        else if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight + m;
+        return;
+      }
+      case "position": {
+        const pop = one(fx.target), anchor = one(fx.anchor);
+        if (pop && anchor) place(pop, anchor);
+        return;
+      }
+      case "announce": {
+        const el = one(fx.target);
+        if (!el) return;
+        el.textContent = "";
+        el.textContent = fx.text;
+        return;
+      }
+      case "emit": {
+        const el = one(fx.target);
+        if (!el) { send(fx.then); return; }
+        const detail = {};
+        Object.entries(fx.detail || {}).forEach(([k, v]) => {
+          detail[k] = v && typeof v === "object" && "$part" in v ? one(/** @type {Ref} */ (v)) : v;
+        });
+        const init = { bubbles: true, cancelable: !!fx.cancelable };
+        const ev = fx.native ? new Event(fx.name, init) : new CustomEvent(fx.name, { ...init, detail });
+        const ok = el.dispatchEvent(ev);
+        send(fx.cancelable && !ok ? fx.otherwise : fx.then);
+        return;
+      }
+      case "timer": {
+        clearTimeout(timers.get(fx.id));
+        timers.set(fx.id, setTimeout(() => { timers.delete(fx.id); send(fx.then); }, fx.ms));
+        return;
+      }
+      case "cancel-timer":
+        clearTimeout(timers.get(fx.id));
+        timers.delete(fx.id);
+        return;
+      default:
+        // 모르는 효과는 조용히 넘기지 않는다: 코어와 실행기의 판이 어긋났다는 뜻이다
+        throw new Error(`Cherrie headless: 모르는 효과 ${/** @type {any} */ (fx).type}`);
+    }
+  }
+
+  return {
+    /** @param {Effect[]} effects */
+    run(effects) { effects.forEach(run1); },
+    destroy() {
+      dead = true;
+      timers.forEach(t => clearTimeout(t));
+      timers.clear();
+      exits.clear();
+    }
+  };
+}

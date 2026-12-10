@@ -9,6 +9,8 @@
 | `tokens.json` → `tokens.css` | 토큰 원본과 만들어진 CSS 변수 |
 | `themes/` | 견본 테마 세 벌의 원천 `themes.json`과 덮어쓰기 CSS(`<id>.css`, `tokens.css` 다음에 불러온다) |
 | `src/css`·`src/js` | 컴포넌트 원본. 컴포넌트마다 한 파일이고, `build_bundle.py`가 이 파일들을 묶어 `components/bundle.*`를 만든다 |
+| `src/headless` | 0.2 헤드리스 원본(시범: Dialog·Drawer·Menu·Combobox). `core/`는 DOM을 모르는 상태 기계와 속성 묶음, `dom/`은 효과 실행기, `vanilla/`는 바닐라 연결 층. 계약은 `src/headless/CONTRACT.md`. 아직 묶음에 들어가지 않는다 |
+| `tools/headless` | 헤드리스 시험과 시범 화면. `node tools/headless/test-core.mjs`(코어 단위), `node tools/headless/test-browser.mjs`(지금 미리보기와 동작·캡처 비교), `node tools/headless/serve.mjs`(시범 화면 서버) |
 | `components/` | 컴포넌트별 문서·미리보기와 합본 `bundle.css`·`bundle.js` |
 | `dist/` | 한 파일 합본과 압축판(`armatura.min.*`), 부품별 압축 파일 `parts/`와 묶음 주소 자료 `parts.json`, 컴포넌트 목록 `components.json`, 가져다 쓰는 프로젝트에 두는 규칙 요약 파일 `AGENTS.armatura.md`. 파일과 크기는 `dist/README.md` |
 | `patterns.md`·`copy.md` | 반복 문제의 해법, 표준 문구 |
