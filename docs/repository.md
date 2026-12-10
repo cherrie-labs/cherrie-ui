@@ -10,7 +10,8 @@
 | `themes/` | 견본 테마 세 벌의 원천 `themes.json`과 덮어쓰기 CSS(`<id>.css`, `tokens.css` 다음에 불러온다) |
 | `src/css`·`src/js` | 컴포넌트 원본. 컴포넌트마다 한 파일이고, `build_bundle.py`가 이 파일들을 묶어 `components/bundle.*`를 만든다 |
 | `components/` | 컴포넌트별 문서·미리보기와 합본 `bundle.css`·`bundle.js` |
-| `dist/` | 한 파일 합본과 압축판(`armatura.min.*`), 부품별 압축 파일 `parts/`와 묶음 주소 자료 `parts.json`, 컴포넌트 목록 `components.json`, 가져다 쓰는 프로젝트에 두는 규칙 요약 파일 `AGENTS.armatura.md`. 파일과 크기는 `dist/README.md` |
+| `dist/` | 한 파일 합본과 압축판(`armatura.min.*`), 부품별 압축 파일 `parts/`와 묶음 주소 자료 `parts.json`, 컴포넌트 목록 `components.json`, 가져다 쓰는 프로젝트에 두는 규칙 요약 파일 `AGENTS.armatura.md`, Tailwind v4 연결 파일 `tailwind.css`. 파일과 크기는 `dist/README.md` |
+| `tools/tailwind-check/` | Tailwind v4 와 함께 쓰는 약속을 실제 빌드로 확인하는 도구(층 순서, 별칭 변형, preflight 견주기). 개발 의존은 이 폴더 안에만 둔다 |
 | `patterns.md`·`copy.md` | 반복 문제의 해법, 표준 문구 |
 | `docs/brand/` | Armatura 상징 SVG·PNG와 쓰는 법(`docs/brand/README.md`) |
 | `docs/layout.md`·`examples/layouts/` | 배치 구조(원시 블록 다섯, 쌓임 설계, 옮기기 단계)와 영역 틀·폭 선 조립 예시 아홉 개 |
@@ -23,12 +24,14 @@
 ```bash
 python3 scripts/build_tokens.py     # tokens.json → tokens.css, themes/themes.json → themes/*.css
 python3 scripts/build_bundle.py     # src → components/bundle.*, 전체 목록
+python3 scripts/build_tailwind.py   # tokens.json → dist/tailwind.css (Tailwind v4 @theme inline + 상태 별칭 변형, --check 는 맞는지만)
 python3 scripts/build_dist.py       # dist/ 합본·압축판·부품별 압축 파일과 규칙 요약 파일(esbuild: npm ci --prefix tools/capture)
 python3 scripts/parts.py Button,Dialog --tag v0.1.12   # 고른 부품의 jsDelivr 묶음 주소 두 줄
 python3 scripts/build_rules.py --check   # dist/AGENTS.armatura.md 가 docs/·USING.md 와 맞는지
 python3 scripts/check_contrast.py   # 글자·바탕 대비 검사
 python3 scripts/brand.py "#E64885"  # 대표색 하나로 brand 열 단계 만들기
 python3 scripts/test_versioning.py # 판 셈(임시 git 저장소)과 판 찍기 시험
+python3 scripts/test_build_tailwind.py   # tailwind.css 생성기: 값을 복사하지 않고 var() 로 잇는지, 이름 겹침, 상태 변형
 python3 scripts/test_install.py    # 설치 명령(install.sh)이 parts.py 와 같은 파일을 같은 차례로 잇는지, add·remove·update 기록
 ```
 

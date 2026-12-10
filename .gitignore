@@ -5,3 +5,5 @@ tools/capture/node_modules/
 
 # macOS sed -i -E 실수로 생기는 백업
 *-E
+tools/tailwind-check/node_modules/
+tools/tailwind-check/.build/

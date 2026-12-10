@@ -11,6 +11,7 @@
 | `armatura.css`·`armatura.js` | 전체 원본. 주석이 있는 합본이다 |
 | `components.json` | 부품마다 쓰는 CSS 원천·스크립트·아이콘 |
 | `AGENTS.armatura.md` | 제품 루트에 복사해 두는 규칙 요약 |
+| `tailwind.css` | Tailwind v4 연결 파일. `@theme inline`으로 토큰을 `bg-surface` 같은 유틸리티에 잇고, 상태 별칭 변형 `cherrie-open:`을 정의한다. `scripts/build_tailwind.py`가 만든다. 쓰는 법은 `docs/tailwind.md` |
 
 ## 설치 명령
 

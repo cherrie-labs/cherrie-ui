@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Tailwind 연결 시험 쪽</title>
+<link rel="stylesheet" href="/out/tailwind-check/cases.css">
+</head>
+<body class="cherrie-root">
+
+<!-- 토큰 이름공간: 유틸리티가 Cherrie 값을 읽는가 -->
+<section id="tokens">
+  <div id="t-color" class="bg-surface-sunken text-text-2 border border-border-strong">색</div>
+  <div id="t-space" class="p-space-16 gap-gap-block h-control-md max-w-measure">간격</div>
+  <div id="t-radius" class="rounded-md shadow-md">모서리·그림자</div>
+  <div id="t-text" class="text-heading-1 font-mono">글자</div>
+  <div id="t-z" class="relative z-modal">층</div>
+  <div id="t-motion" class="transition duration-fast ease-smooth-out scale-small blur-small">움직임</div>
+</section>
+
+<!-- 테마·밀도 섬: inline 이어야 안쪽 상자의 값이 유틸리티에 닿는다 -->
+<section id="islands">
+  <div data-theme="light"><div id="i-light" class="bg-surface text-text">밝음</div></div>
+  <div data-theme="dark"><div id="i-dark" class="bg-surface text-text">어두움</div></div>
+  <div data-density="compact"><div id="d-compact" class="p-pad-box-block gap-gap-block h-control-h">촘촘</div></div>
+  <div data-density="spacious"><div id="d-spacious" class="p-pad-box-block gap-gap-block h-control-h">여유</div></div>
+</section>
+
+<!-- (a) 부품 위에 유틸리티: 선택자 무게와 상관없이 유틸리티가 이긴다 -->
+<section id="over">
+  <button id="a-btn" type="button" class="cherrie-btn cherrie-btn--primary bg-danger text-text-on-danger rounded-full p-space-4">단추</button>
+  <button id="a-btn-plain" type="button" class="cherrie-btn cherrie-btn--primary">단추 대조</button>
+  <input id="a-input" class="cherrie-input border-danger bg-surface-sunken" value="입력">
+  <input id="a-input-plain" class="cherrie-input" value="입력 대조">
+  <button id="a-btn-off" type="button" class="cherrie-btn cherrie-btn--primary bg-danger" disabled>꺼짐</button>
+</section>
+
+<!-- (c) 애니메이션이 도는 동안 -->
+<section id="anim">
+  <div id="c-skeleton" class="cherrie-skeleton opacity-25"></div>
+  <div id="c-skeleton-imp" class="cherrie-skeleton opacity-25!"></div>
+  <div id="c-skeleton-plain" class="cherrie-skeleton"></div>
+  <div id="c-dialog" class="cherrie-dialog scale-small opacity-50">열리는 상자</div>
+  <div id="c-dialog-imp" class="cherrie-dialog scale-small! opacity-50!">열리는 상자 중요</div>
+</section>
+
+<!-- 별칭 변형 -->
+<section id="variants"></section>
+</body>
+</html>
