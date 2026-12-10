@@ -9,8 +9,6 @@
     "src/headless/react/index.d.ts › HeadlessApi › Record<> › 반환",
     "src/headless/react/index.d.ts › HeadlessComponent › Part › React.ForwardRefExoticComponent<> › React.RefAttributes<>",
     "src/headless/react/index.d.ts › HeadlessComponent › [string]",
-    "src/headless/react/index.d.ts › PartComponent › React.ForwardRefExoticComponent<> › React.RefAttributes<>",
-    "src/react/index.d.ts › StaticPart › (props) › ref › React.Ref<>",
-    "src/react/index.d.ts › icon › (extra) › Record<>"
+    "src/headless/react/index.d.ts › PartComponent › React.ForwardRefExoticComponent<> › React.RefAttributes<>"
   ]
 }

@@ -5,6 +5,7 @@
 
 import { classOf } from "./decorate.js";
 
+/** @type {Record<string, string>} */
 const NAMES = {
   js: "JavaScript", javascript: "JavaScript", jsx: "JSX", ts: "TypeScript", typescript: "TypeScript", tsx: "TSX",
   css: "CSS", html: "HTML", xml: "XML", json: "JSON", py: "Python", python: "Python",
@@ -13,15 +14,21 @@ const NAMES = {
   nohighlight: "텍스트", "no-highlight": "텍스트", plain: "텍스트", none: "텍스트"
 };
 
-/** 머리줄에 보일 언어 이름. 목록에 없으면 첫 글자만 대문자(rust → Rust) */
+/**
+ * 머리줄에 보일 언어 이름. 목록에 없으면 첫 글자만 대문자(rust → Rust)
+ * @param {string} lang
+ */
 export function langName(lang) {
   if (!lang) return "";
   return NAMES[lang.toLowerCase()] || lang.charAt(0).toUpperCase() + lang.slice(1);
 }
 
-const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const esc = /** @param {string} s */ s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-/** "3,5-7" → { 3: true, 5: true, 6: true, 7: true } */
+/**
+ * "3,5-7" → { 3: true, 5: true, 6: true, 7: true }
+ * @param {string} spec
+ */
 function parseRanges(spec) {
   /** @type {Record<number, boolean>} */
   const set = {};
@@ -34,8 +41,12 @@ function parseRanges(spec) {
   return set;
 }
 
-/** 칠한 HTML 을 줄로 나눈다. 줄을 넘어 열려 있는 span 은 줄마다 닫고 다시 연다 */
+/**
+ * 칠한 HTML 을 줄로 나눈다. 줄을 넘어 열려 있는 span 은 줄마다 닫고 다시 연다
+ * @param {string} html
+ */
 function splitHtml(html) {
+  /** @type {string[]} */
   const lines = [];
   let cur = "";
   /** @type {string[]} */
@@ -50,11 +61,21 @@ function splitHtml(html) {
   return lines;
 }
 
-/** 맨 앞 빈 줄 하나와 끝의 빈 줄들을 뗀다. 줄바꿈은 \n 으로 맞춘다 */
+/**
+ * 맨 앞 빈 줄 하나와 끝의 빈 줄들을 뗀다. 줄바꿈은 \n 으로 맞춘다
+ * @param {string} text
+ */
 export function trimSource(text) {
   return text.replace(/\r\n?/g, "\n").replace(/^\n/, "").replace(/(\n[ \t]*)+$/, "");
 }
 
+/**
+ * @typedef {{ getLanguage?: (name: string) => unknown, highlight: (code: string, o: { language: string, ignoreIllegals: boolean }) => { value: string } }} Highlighter
+ *   highlight.js 꼴. codeLines 가 쓰는 두 함수만 적는다
+ * @typedef {"add" | "del" | "ctx" | "hunk"} DiffKind
+ */
+
+/** @param {string} text @param {string} lang @param {Highlighter | null} hljs */
 function paint(text, lang, hljs) {
   if (hljs && lang && hljs.getLanguage && hljs.getLanguage(lang)) {
     try { return hljs.highlight(text, { language: lang, ignoreIllegals: true }).value; } catch { /* 칠하지 않고 둔다 */ }
@@ -63,8 +84,8 @@ function paint(text, lang, hljs) {
 }
 
 /**
- * @param {{ source: string, lang?: string, diff?: boolean, diffLang?: string, highlight?: string, hljs?: any }} o
- * @returns {{ source: string, lang: string, label: string, digits: number, lines: { html: string, diff?: string, hl: boolean }[] }}
+ * @param {{ source: string, lang?: string, diff?: boolean, diffLang?: string, highlight?: string, hljs?: Highlighter | null }} o
+ * @returns {{ source: string, lang: string, label: string, digits: number, lines: { html: string, diff?: DiffKind, hl: boolean }[] }}
  *   html 은 줄 안에 넣을 HTML(diff 면 앞에 기호 칸). diff 는 add·del·ctx·hunk
  */
 export function codeLines({ source, lang = "", diff = false, diffLang = "", highlight = "", hljs = null }) {
@@ -74,12 +95,13 @@ export function codeLines({ source, lang = "", diff = false, diffLang = "", high
   const paintLang = lang === "diff" ? diffLang : lang;
   const hl = parseRanges(highlight);
   const rows = text0.split("\n");
-  /** @type {{ kind: string, sign: string }[]} */
+  /** @type {{ kind: DiffKind, sign: string }[]} */
   const signs = [];
   let text = text0;
   if (isDiff) {
     text = rows.map(r => {
       const c = r.charAt(0);
+      /** @type {DiffKind} */
       let kind = "ctx";
       if (/^(\+\+\+|---) /.test(r) || /^@@/.test(r) || /^diff /.test(r) || /^index /.test(r)) { signs.push({ kind: "hunk", sign: "" }); return r; }
       if (c === "+") kind = "add"; else if (c === "-") kind = "del"; else if (c !== " ") { signs.push({ kind: "ctx", sign: " " }); return r; }

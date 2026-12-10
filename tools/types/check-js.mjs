@@ -96,6 +96,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   for (const file of Object.keys(allow)) {
     if (!m.counts.has(file)) notes.push([file, 0]);
   }
+  // 헤드리스 층은 기준선과 상관없이 늘 오류 0 이다(#120). 허용 목록에 올려 덮을 수 없다
+  for (const file of Object.keys(allow)) {
+    if (file.startsWith("src/headless/")) errors.push(`${file}: 헤드리스 층(src/headless)은 허용 목록에 둘 수 없다. 오류 0 이어야 한다`);
+  }
 
   if (flag("--update")) {
     if (errors.length) {
