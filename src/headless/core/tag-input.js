@@ -2,13 +2,13 @@
    옛 행동: src/js/tag-input.js. 뿌리(data-cherrie="tag-input") 안에 칸 틀(control, [data-cherrie-part="control"]) > 입력 칸(input).
    연결 층이 만들어 넣는 것: 태그 자리(tags, 입력 칸 바로 앞. display: contents 라 태그가 칸 틀의 줄에 그대로 선다),
    폼 값 칸 묶음(values, 숨은 input 들), 오류 칸(error, 필드 묶음 끝), 제안이 있으면 목록 상자(listbox)와 알림 칸(live).
-   제안 원천은 <select hidden> 의 <option>. 목록 상자 그리기는 core/tag-input-listbox.js.
+   제안 원천은 <select hidden> 의 <option>. 목록 상자의 이동·그리기는 공용 core/listbox.js(navigate·listboxNodes)를 쓴다.
    바뀔 때마다 cherrie-tag-input:change { values: 맞는 태그 글자[], invalid: 틀린 태그 글자[] }. */
 
 import { createMachine, flag, ariaBool, ref, bundle, iconSlot, idFor, VISUALLY_HIDDEN, composing } from "./machine.js";
 import { errorProps, errorChildren, describedBy, invalidAttrs, ERROR_OWNER } from "./field-error.js";
-import { josa } from "./text.js";
-import { toSuggestion, suggestView, suggestChildren, suggestionId, resultText } from "./tag-input-listbox.js";
+import { josa, filterOptions } from "./text.js";
+import { navigate, listboxNodes } from "./listbox.js";
 
 /** @typedef {import("./contract").ComponentSpec} ComponentSpec */
 /** @typedef {import("./contract").MachineInit} MachineInit */
@@ -16,7 +16,7 @@ import { toSuggestion, suggestView, suggestChildren, suggestionId, resultText } 
 /** @typedef {import("./contract").MachineEvent} MachineEvent */
 /** @typedef {import("./contract").Effect} Effect */
 /** @typedef {import("./contract").PropBundle} PropBundle */
-/** @typedef {import("./tag-input-listbox.js").Suggestion} Suggestion */
+/** @typedef {import("./listbox.js").ListOption} Suggestion */
 
 /**
  * @typedef {{ text: string, error: string }} Tag
@@ -36,6 +36,28 @@ import { toSuggestion, suggestView, suggestChildren, suggestionId, resultText } 
  *   describedBy: string,
  * }} TagState
  */
+
+/** 제안 하나. 글자 하나(setSuggestions(["a"]))도 받는다 @param {any} raw @returns {Suggestion} */
+function toSuggestion(raw) {
+  if (typeof raw === "string") return { value: raw, label: raw, icon: "", meta: "", group: "", disabled: false };
+  return {
+    value: String(raw.value ?? raw.label ?? ""), label: String(raw.label ?? raw.value ?? ""), icon: raw.icon || "", meta: raw.meta || "",
+    group: raw.group || "", disabled: !!raw.disabled
+  };
+}
+
+/**
+ * 보이는 제안과 고를 수 있는 행. 이미 태그로 있는 것(대소문자 무시)은 뺀다
+ * @param {Suggestion[]} list @param {string} q @param {string[]} have 이미 있는 태그 글자
+ */
+function suggestView(list, q, have) {
+  const taken = new Set(have.map(t => t.toLowerCase()));
+  const items = /** @type {Suggestion[]} */ (filterOptions(list, q)).filter(o => !taken.has(o.label.toLowerCase()));
+  return { items, rows: items.filter(o => !o.disabled) };
+}
+
+/** 결과 수 알림 글자(Combobox·MultiSelect 와 같은 꼴) @param {number} count */
+const resultText = count => (count ? `${count}개 결과` : EMPTY_TEXT);
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const SPLIT = /[,\n;]+/;
@@ -236,12 +258,14 @@ export function createTagInput(init) {
   /* ── 제안 목록 ── */
   /** @param {TagState} s */
   const view = s => suggestView(s.suggestions, s.text, s.tags.map(t => t.text));
+  /** 옵션 id(aria-activedescendant 와 스크롤 대상). 차례는 제안 원천의 차례다 @param {TagState} s @param {Suggestion} opt */
+  const optionId = (s, opt) => `${listId}-o${s.suggestions.indexOf(opt)}`;
 
   /** 목록을 다시 그린 것으로 친다: 강조를 지우고 결과 수를 알린다(옛 목록 상자의 render) */
   /** @param {TagState} s @param {Effect[]} fx @returns {TagState} */
   function rerender(s, fx) {
     if (!s.open) return s;
-    fx.push({ type: "announce", target: ref("live"), text: resultText(view(s).items.length, EMPTY_TEXT) });
+    fx.push({ type: "announce", target: ref("live"), text: resultText(view(s).items.length) });
     return s.active === -1 ? s : { ...s, active: -1 };
   }
 
@@ -266,7 +290,7 @@ export function createTagInput(init) {
     const rows = view(s).rows;
     const next = i < 0 || !rows[i] ? -1 : i;
     if (next >= 0 && scroll !== false) {
-      fx.push({ type: "scroll-into-view", target: ref("option", suggestionId(listId, s.suggestions, rows[next])), container: ref("listbox"), margin: 4 });
+      fx.push({ type: "scroll-into-view", target: ref("option", optionId(s, rows[next])), container: ref("listbox"), margin: 4 });
     }
     return next === s.active ? s : { ...s, active: next };
   }
@@ -324,12 +348,11 @@ export function createTagInput(init) {
               return setActive(opened, k === "ArrowDown" ? 0 : view(opened).rows.length - 1, fx);
             }
             if (!rows.length) return s;
-            const n = s.active < 0 ? (k === "ArrowDown" ? 0 : rows.length - 1) : (s.active + (k === "ArrowDown" ? 1 : -1) + rows.length) % rows.length;
-            return setActive(s, n, fx);
+            return setActive(s, /** @type {number} */ (navigate(k, s.active, rows.length)), fx);
           }
           if (k === "Enter" && s.open && s.active >= 0) return choose(s, s.active, fx);
           if (k === "Escape" && s.open) return closeList(s, fx);
-          if ((k === "Home" || k === "End") && s.open && s.active >= 0) return setActive(s, k === "Home" ? 0 : rows.length - 1, fx);
+          if ((k === "Home" || k === "End") && s.open && s.active >= 0) return setActive(s, /** @type {number} */ (navigate(k, s.active, rows.length)), fx);
           if (k === "Tab" && s.open) return closeList(s, fx);
         }
         if (k === "Enter" || k === ",") {
@@ -441,7 +464,7 @@ export function createTagInput(init) {
           "data-expanded": list ? flag(s.open) : undefined,
           "aria-autocomplete": list ? "list" : undefined,
           "aria-haspopup": list ? "listbox" : undefined,
-          "aria-activedescendant": list ? (row ? suggestionId(listId, s.suggestions, row) : null) : undefined
+          "aria-activedescendant": list ? (row ? optionId(s, row) : null) : undefined
         }, {
           input: (ev, info) => send({ type: "input", value: info.value }),
           compositionstart: () => send({ type: "composition", on: true }),
@@ -527,7 +550,14 @@ export function createTagInput(init) {
     }
     if (part === "listbox") {
       if (!s.hasList || !s.open) return [];
-      return suggestChildren(view(s), { q: s.text, listId, list: s.suggestions, active: s.active, emptyText: EMPTY_TEXT }, send);
+      const v = view(s);
+      // 고른 표시는 없다(고르면 태그가 되고 목록에서 빠진다). 결과가 없으면 상태 행
+      return listboxNodes({
+        listId, items: v.items, query: s.text, active: s.active, empty: EMPTY_TEXT,
+        optionId: opt => optionId(s, opt), optionKey: opt => `o${s.suggestions.indexOf(opt)}`,
+        row: opt => v.rows.indexOf(opt), selected: () => false,
+        onPick: row => send({ type: "option-click", row }), onHover: row => send({ type: "option-hover", row })
+      });
     }
     return undefined;
   }
