@@ -1,6 +1,282 @@
 /* 생성물 — 고치지 않는다. 원천: src/partmap/*.json. 다시 만들기: node scripts/gen/build.mjs */
 /** 헤드리스 부품 이름 → 부위 대응표 */
 export const partmap = {
+  "chat-panel": {
+    "component": "ChatPanel",
+    "headless": "chat-panel",
+    "parts": {
+      "root": {
+        "name": "Root",
+        "tag": "section",
+        "class": "cherrie-chat-panel",
+        "props": {
+          "role": "dialog",
+          "aria-modal": "false"
+        },
+        "states": [
+          "data-closing"
+        ],
+        "note": "모달이 아니다. Esc 는 창 안에 초점이 있을 때만 닫는다"
+      },
+      "launcher": {
+        "name": "Launcher",
+        "class": "cherrie-chat-launcher",
+        "props": {
+          "type": "button"
+        },
+        "note": "aria-controls 로 창 id 를 가리킨다. 열림은 aria-expanded"
+      },
+      "head": {
+        "name": "Head",
+        "design": true,
+        "tag": "header",
+        "class": "cherrie-chat-panel__head",
+        "in": "root"
+      },
+      "title": {
+        "name": "Title",
+        "design": true,
+        "tag": "h2",
+        "class": "cherrie-chat-panel__title",
+        "in": "head"
+      },
+      "sub": {
+        "name": "Sub",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-chat-panel__sub",
+        "in": "title"
+      },
+      "close": {
+        "name": "Close",
+        "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon",
+        "in": "head",
+        "props": {
+          "type": "button"
+        },
+        "note": "data-cherrie-close 를 단다"
+      },
+      "suggest": {
+        "name": "Suggest",
+        "class": "cherrie-btn cherrie-btn--secondary cherrie-btn--sm",
+        "props": {
+          "type": "button"
+        },
+        "note": "data-chat-suggest(값이 없으면 단추 글자)를 쓰는 칸에 넣고 보낸다. 대화 목록의 Suggestions 안에 둔다"
+      },
+      "foot": {
+        "name": "Foot",
+        "design": true,
+        "class": "cherrie-chat-panel__foot",
+        "in": "root"
+      },
+      "input": {
+        "name": "Input",
+        "class": null,
+        "note": "안의 Composer 쓰는 칸. 열 때 첫 초점"
+      },
+      "composer": {
+        "name": "Composer",
+        "class": null,
+        "note": "안의 Composer form. 제안 단추가 보낸다"
+      },
+      "list": {
+        "name": "List",
+        "class": null,
+        "note": "안의 Chat 목록(role=log). 열 때 끝으로 넘긴다"
+      }
+    },
+    "iconSlots": []
+  },
+  "chat": {
+    "component": "Chat",
+    "headless": "chat",
+    "parts": {
+      "root": {
+        "name": "Root",
+        "class": "cherrie-chat",
+        "props": {
+          "role": "log",
+          "aria-live": "polite"
+        },
+        "note": "메시지 짓기(Cherrie.chat.message·append·setStatus·typing)는 디자인 층이다. 헤드리스는 따라가기·「새 메시지」 단추·메시지 단추만 한다"
+      },
+      "day": {
+        "name": "Day",
+        "design": true,
+        "class": "cherrie-chat__day",
+        "in": "root"
+      },
+      "note": {
+        "name": "Note",
+        "design": true,
+        "tag": "p",
+        "class": "cherrie-chat__note",
+        "in": "root"
+      },
+      "intro": {
+        "name": "Intro",
+        "design": true,
+        "class": "cherrie-chat__intro",
+        "in": "root"
+      },
+      "suggestions": {
+        "name": "Suggestions",
+        "design": true,
+        "class": "cherrie-chat__suggest",
+        "in": "intro"
+      },
+      "message": {
+        "name": "Message",
+        "design": true,
+        "class": "cherrie-chat__msg",
+        "in": "root",
+        "variants": {
+          "variant": {
+            "mine": "cherrie-chat__msg--mine"
+          }
+        },
+        "note": "data-cherrie-part=\"message\". 메시지 단추가 이 부위를 찾아 이벤트의 message 로 넘긴다. data-status(sending·failed)·data-typing"
+      },
+      "avatar": {
+        "name": "Avatar",
+        "design": true,
+        "class": "cherrie-chat__avatar",
+        "in": "message"
+      },
+      "head": {
+        "name": "Head",
+        "design": true,
+        "class": "cherrie-chat__head",
+        "in": "message"
+      },
+      "author": {
+        "name": "Author",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-chat__author",
+        "in": "head"
+      },
+      "time": {
+        "name": "Time",
+        "design": true,
+        "tag": "time",
+        "class": "cherrie-chat__time",
+        "in": "message"
+      },
+      "text": {
+        "name": "Text",
+        "design": true,
+        "class": "cherrie-chat__text",
+        "in": "message",
+        "note": "data-cherrie-part=\"text\". 복사는 이 칸의 보이는 글자를 쓴다"
+      },
+      "typing": {
+        "name": "Typing",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-chat__typing",
+        "in": "text",
+        "props": {
+          "role": "status"
+        }
+      },
+      "caret": {
+        "name": "Caret",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-chat__caret",
+        "in": "text"
+      },
+      "cites": {
+        "name": "Cites",
+        "design": true,
+        "class": "cherrie-chat__cites",
+        "in": "message"
+      },
+      "cite": {
+        "name": "Cite",
+        "class": "cherrie-chat__cite",
+        "in": "cites",
+        "props": {
+          "type": "button"
+        },
+        "note": "data-cite 에 근거 id. 누르면 cherrie-chat:cite { cite, message }"
+      },
+      "foot": {
+        "name": "Foot",
+        "design": true,
+        "class": "cherrie-chat__foot",
+        "in": "message"
+      },
+      "actions": {
+        "name": "Actions",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-chat__actions",
+        "in": "foot"
+      },
+      "copy": {
+        "name": "Copy",
+        "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon",
+        "in": "actions",
+        "props": {
+          "type": "button"
+        },
+        "states": [
+          "data-copied"
+        ],
+        "note": "data-chat-copy 를 단다. aria-label 은 작성자 것 그대로. 메시지 글을 복사하고 cherrie-chat:copy { text, message }. 안의 아이콘은 헤드리스가 copy·check 로 갈아 끼운다"
+      },
+      "status": {
+        "name": "Status",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-chat__status",
+        "in": "foot",
+        "variants": {
+          "tone": {
+            "failed": "cherrie-chat__status--failed"
+          }
+        }
+      },
+      "retry": {
+        "name": "Retry",
+        "class": "cherrie-chat__retry",
+        "in": "status",
+        "props": {
+          "type": "button"
+        },
+        "note": "data-cherrie-part=\"retry\". 누르면 cherrie-chat:retry { message }"
+      },
+      "live": {
+        "name": "Live",
+        "class": "cherrie-sr-only",
+        "in": "root",
+        "note": "목록 바로 뒤에 헤드리스가 만드는 알림 칸. 복사하면 「복사했습니다.」"
+      },
+      "jump": {
+        "name": "Jump",
+        "class": "cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-chat__jump",
+        "in": "root",
+        "note": "목록 끝에 헤드리스가 만드는 「새 메시지」 단추"
+      }
+    },
+    "iconSlots": [
+      {
+        "part": "jump",
+        "icon": "arrow-down"
+      },
+      {
+        "part": "copy",
+        "icon": "copy"
+      },
+      {
+        "part": "copy",
+        "icon": "check"
+      }
+    ]
+  },
   "code-block": {
     "component": "CodeBlock",
     "headless": "code-block",
@@ -302,6 +578,74 @@ export const partmap = {
         "note": "옵션의 data-icon 값. 앱이 쓰는 아이콘을 아이콘 등록부에 더한다"
       }
     ]
+  },
+  "composer": {
+    "component": "Composer",
+    "headless": "composer",
+    "parts": {
+      "root": {
+        "name": "Root",
+        "tag": "form",
+        "class": "cherrie-composer",
+        "states": [
+          "data-status",
+          "aria-disabled"
+        ]
+      },
+      "input": {
+        "name": "Input",
+        "tag": "textarea",
+        "class": "cherrie-composer__input",
+        "in": "root",
+        "props": {
+          "rows": "1"
+        },
+        "note": "높이는 헤드리스가 글에 맞춘다"
+      },
+      "bar": {
+        "name": "Bar",
+        "design": true,
+        "class": "cherrie-composer__bar",
+        "in": "root"
+      },
+      "tools": {
+        "name": "Tools",
+        "design": true,
+        "class": "cherrie-composer__tools",
+        "in": "bar"
+      },
+      "hint": {
+        "name": "Hint",
+        "design": true,
+        "tag": "span",
+        "class": "cherrie-composer__hint",
+        "in": "bar",
+        "variants": {
+          "variant": {
+            "keys": "cherrie-composer__hint--keys"
+          }
+        }
+      },
+      "send": {
+        "name": "Send",
+        "class": "cherrie-btn cherrie-btn--primary cherrie-btn--sm cherrie-btn--icon cherrie-composer__send",
+        "in": "bar",
+        "props": {
+          "type": "submit"
+        },
+        "note": "aria-label 에 이름(「보내기」). 쓴 글이 없거나 막혔거나 흘러나오는 중이면 disabled"
+      },
+      "stop": {
+        "name": "Stop",
+        "class": "cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-composer__stop",
+        "in": "bar",
+        "props": {
+          "type": "button"
+        },
+        "note": "흘러나오는 중(data-status=streaming)에만 보인다. 누르면 cherrie-composer:stop"
+      }
+    },
+    "iconSlots": []
   },
   "dialog": {
     "component": "Dialog",

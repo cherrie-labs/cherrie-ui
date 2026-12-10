@@ -23,6 +23,8 @@ export function createEffectRunner(io) {
   const exits = new Set();
   /** observe-overflow 의 id → 끊는 함수 */
   const watches = new Map();
+  /** remember-focus 의 id → 그때 초점이 있던 요소 */
+  const remembered = new Map();
   let dead = false;
 
   /** 부위 이름표로 찾는 선택자. 연결 층과 디자인 그리기가 다는 data-cherrie-part 를 본다 */
@@ -105,6 +107,23 @@ export function createEffectRunner(io) {
       case "focus-initial":
         focusInitial(fx);
         return;
+      case "remember-focus": {
+        // 지금 초점이 있는 요소를 기억한다(문서 몸통이면 기억하지 않는다)
+        const el = one(fx.target);
+        const a = el ? el.ownerDocument.activeElement : null;
+        if (a && a !== el.ownerDocument.body) remembered.set(fx.id, a); else remembered.delete(fx.id);
+        return;
+      }
+      case "restore-focus": {
+        // prefer 가 있으면 그리로, 없으면 기억한 요소로. 기억한 요소가 문서에서 빠졌으면 옮기지 않는다
+        const back = remembered.get(fx.id);
+        remembered.delete(fx.id);
+        // 문서에 붙어 있는 요소만 쓴다(React 의 부위 참조는 떼어 낸 요소를 아직 쥐고 있을 수 있다)
+        const pref = fx.prefer ? one(fx.prefer) : null;
+        const el = (pref && pref.isConnected ? pref : null) || (back && back.isConnected ? back : null);
+        if (el && el.focus) el.focus({ preventScroll: !!fx.preventScroll });
+        return;
+      }
       case "show-modal": {
         const el = one(fx.target);
         if (el && !el.open) el.showModal();
@@ -217,7 +236,9 @@ export function createEffectRunner(io) {
         // 입력 칸에 글을 넣고 input 이벤트를 내고 초점을 준다(그 칸을 맡은 부품이 input 으로 값을 받는다)
         const el = one(fx.target);
         if (!el) return;
-        el.value = fx.value;
+        // 원형의 value 설정자로 쓴다. 요소에 바로 쓰면 React 가 값이 바뀐 줄 몰라 onChange 를 부르지 않는다
+        const desc = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el), "value");
+        if (desc && desc.set) desc.set.call(el, fx.value); else el.value = fx.value;
         el.dispatchEvent(new (viewOf(el).Event)("input", { bubbles: true }));
         el.focus();
         return;
@@ -258,7 +279,8 @@ export function createEffectRunner(io) {
         const ro = win && win.ResizeObserver ? new win.ResizeObserver(() => report("resize")) : null;
         if (ro) ro.observe(el);
         const mo = fx.content && win && win.MutationObserver ? new win.MutationObserver(records => {
-          const grew = records.some(r => r.type === "characterData" || [...r.addedNodes].some(n => n.nodeType === 1));
+          // 글이 든 글자 노드도 센다. React 는 같은 요소를 두고 안의 글자 노드만 바꿔 넣기도 한다(쓰는 중 → 답)
+          const grew = records.some(r => r.type === "characterData" || [...r.addedNodes].some(n => n.nodeType === 1 || (n.nodeType === 3 && !!(n.textContent || "").trim())));
           if (grew) report("content");
         }) : null;
         if (mo) mo.observe(el, { childList: true, subtree: true, characterData: true });
@@ -289,6 +311,7 @@ export function createEffectRunner(io) {
       exits.clear();
       watches.forEach(off => off());
       watches.clear();
+      remembered.clear();
     }
   };
 }

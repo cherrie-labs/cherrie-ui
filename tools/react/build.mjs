@@ -36,7 +36,8 @@ export async function build() {
     }
   }
   // data 묶음(7단계): Timer 의 재생·멈춤(채움 굵기)·재설정, Stat 의 증감 화살표
-  for (const n of ['play', 'pause', 'arrow-counter-clockwise', 'arrow-up', 'arrow-down']) {
+  // 대화 묶음: 도우미 아바타(채움), 붙이기 단추
+  for (const n of ['play', 'pause', 'arrow-counter-clockwise', 'arrow-up', 'arrow-down', 'sparkle', 'paperclip', 'image']) {
     icons[n] = {};
     for (const w of ['regular', 'bold', 'fill']) {
       const svg = await fs.readFile(path.join(root, 'vendor/phosphor', w, `${n}.svg`), 'utf8');

@@ -372,3 +372,5 @@ import { dataDemos } from './demos-data.jsx';
 Object.assign(demos, dataDemos({ useApiFor }));
 import { codeDemos } from './demos-code.jsx';
 Object.assign(demos, codeDemos);
+import { chatDemos } from './demos-chat.jsx';
+Object.assign(demos, chatDemos);

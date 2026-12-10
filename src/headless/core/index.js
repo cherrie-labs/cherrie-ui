@@ -22,3 +22,9 @@ specs.push(timestamp, stat, metadataList, timer);
 import { codeBlock } from "./code-block.js";
 export { codeBlock };
 specs.push(codeBlock);
+// 대화 묶음(7단계): 대화 목록 따라가기·쓰고 보내는 칸·떠 있는 대화창
+import { chat } from "./chat.js";
+import { composer } from "./composer.js";
+import { chatPanel } from "./chat-panel.js";
+export { chat, composer, chatPanel };
+specs.push(chat, composer, chatPanel);

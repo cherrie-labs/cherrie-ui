@@ -118,3 +118,14 @@ PILOT_SCRIPTS.push('code-block-actions.js');
 MARKUP_EDITS.CodeBlock = [];
 // React 쪽은 그리기도 React 가 한다(src/design/code-lines.js). 옛 그리기 스크립트가 React 의 DOM 을 고치지 않게 뺀다
 export const REACT_DRAWN = ['code-block.js'];
+// 대화 묶음(7단계): 동작 파일만 뺀다(메시지 짓기 chat.js 는 디자인 층으로 남는다)
+PILOT_SCRIPTS.push('chat-actions.js');
+const CHAT_PARTS = [
+  // 미리보기에 손으로 쓴 메시지에도 그리기가 다는 이름표를 단다(메시지 단추가 품은 메시지·글을 찾는다)
+  { part: 'message', from: /class="cherrie-chat__msg(?=[ "])/g, to: 'data-cherrie-part="message" class="cherrie-chat__msg' },
+  { part: 'text', from: /class="cherrie-chat__text"/g, to: 'data-cherrie-part="text" class="cherrie-chat__text"' },
+  { part: 'retry', from: /class="cherrie-chat__retry"/g, to: 'data-cherrie-part="retry" class="cherrie-chat__retry"' },
+  { part: 'stop', from: /class="(cherrie-btn [^"]*cherrie-composer__stop)"/g, to: 'data-cherrie-part="stop" class="$1"' },
+  { part: null, from: /Cherrie\.composer\.setStreaming\(comp, (true|false)\)/g, to: 'CherrieHeadless.get(comp).setStreaming($1)' }
+];
+Object.assign(MARKUP_EDITS, { Chat: CHAT_PARTS, Composer: CHAT_PARTS, ChatPanel: CHAT_PARTS });

@@ -306,16 +306,28 @@
       "avatar.css",
       "button.css",
       "chat.css",
+      "code-block.css",
+      "dialog.css",
+      "drawer.css",
       "icon.css",
+      "prose.css",
       "zz-reduced-motion.css"
     ],
     "js": [
       "01-icons.js",
-      "chat.js"
+      "02-format.js",
+      "chat-actions.js",
+      "chat.js",
+      "code-block-actions.js",
+      "code-block.js",
+      "dialog.js",
+      "drawer.js"
     ],
     "icons": [
       "arrow-down",
+      "arrow-left",
       "arrow-up",
+      "caret-down",
       "check",
       "copy",
       "paperclip",
@@ -330,16 +342,28 @@
       "avatar.css",
       "button.css",
       "chat.css",
+      "code-block.css",
+      "dialog.css",
+      "drawer.css",
       "icon.css",
+      "prose.css",
       "zz-reduced-motion.css"
     ],
     "js": [
       "01-icons.js",
-      "chat.js"
+      "02-format.js",
+      "chat-actions.js",
+      "chat.js",
+      "code-block-actions.js",
+      "code-block.js",
+      "dialog.js",
+      "drawer.js"
     ],
     "icons": [
       "arrow-down",
+      "arrow-left",
       "arrow-up",
+      "caret-down",
       "check",
       "copy",
       "sparkle",
@@ -392,7 +416,9 @@
   "CodeBlock": {
     "css": [
       "00-base.css",
+      "avatar.css",
       "button.css",
+      "chat.css",
       "code-block.css",
       "dialog.css",
       "drawer.css",
@@ -403,17 +429,21 @@
     "js": [
       "01-icons.js",
       "02-format.js",
+      "chat-actions.js",
+      "chat.js",
       "code-block-actions.js",
       "code-block.js",
       "dialog.js",
       "drawer.js"
     ],
     "icons": [
+      "arrow-down",
       "arrow-left",
       "caret-down",
       "check",
       "copy",
-      "trash"
+      "trash",
+      "warning-circle"
     ]
   },
   "Combobox": {
@@ -475,16 +505,28 @@
       "avatar.css",
       "button.css",
       "chat.css",
+      "code-block.css",
+      "dialog.css",
+      "drawer.css",
       "icon.css",
+      "prose.css",
       "zz-reduced-motion.css"
     ],
     "js": [
       "01-icons.js",
-      "chat.js"
+      "02-format.js",
+      "chat-actions.js",
+      "chat.js",
+      "code-block-actions.js",
+      "code-block.js",
+      "dialog.js",
+      "drawer.js"
     ],
     "icons": [
       "arrow-down",
+      "arrow-left",
       "arrow-up",
+      "caret-down",
       "check",
       "copy",
       "image",
@@ -533,7 +575,9 @@
   "CopyButton": {
     "css": [
       "00-base.css",
+      "avatar.css",
       "button.css",
+      "chat.css",
       "code-block.css",
       "copy-button.css",
       "dialog.css",
@@ -546,6 +590,8 @@
     "js": [
       "01-icons.js",
       "02-format.js",
+      "chat-actions.js",
+      "chat.js",
       "code-block-actions.js",
       "code-block.js",
       "copy-button.js",
@@ -553,11 +599,13 @@
       "drawer.js"
     ],
     "icons": [
+      "arrow-down",
       "arrow-left",
       "caret-down",
       "check",
       "copy",
-      "trash"
+      "trash",
+      "warning-circle"
     ]
   },
   "DataTable": {
@@ -730,7 +778,9 @@
   "Dialog": {
     "css": [
       "00-base.css",
+      "avatar.css",
       "button.css",
+      "chat.css",
       "code-block.css",
       "dialog.css",
       "drawer.css",
@@ -742,6 +792,8 @@
     "js": [
       "01-icons.js",
       "02-format.js",
+      "chat-actions.js",
+      "chat.js",
       "code-block-actions.js",
       "code-block.js",
       "dialog.js",
@@ -749,11 +801,13 @@
       "segmented.js"
     ],
     "icons": [
+      "arrow-down",
       "arrow-left",
       "caret-down",
       "check",
       "copy",
       "trash",
+      "warning-circle",
       "x"
     ]
   },
@@ -774,7 +828,9 @@
   "DoDont": {
     "css": [
       "00-base.css",
+      "avatar.css",
       "button.css",
+      "chat.css",
       "cluster.css",
       "code-block.css",
       "dialog.css",
@@ -790,18 +846,22 @@
     "js": [
       "01-icons.js",
       "02-format.js",
+      "chat-actions.js",
+      "chat.js",
       "code-block-actions.js",
       "code-block.js",
       "dialog.js",
       "drawer.js"
     ],
     "icons": [
+      "arrow-down",
       "arrow-left",
       "caret-down",
       "check",
       "check-circle",
       "copy",
       "trash",
+      "warning-circle",
       "x-circle"
     ]
   },
@@ -845,9 +905,11 @@
   "Example": {
     "css": [
       "00-base.css",
+      "avatar.css",
       "badge.css",
       "button.css",
       "chart.css",
+      "chat.css",
       "cluster.css",
       "code-block.css",
       "copy-button.css",
@@ -869,6 +931,8 @@
       "01-icons.js",
       "02-format.js",
       "chart.js",
+      "chat-actions.js",
+      "chat.js",
       "code-block-actions.js",
       "code-block.js",
       "copy-button.js",
@@ -878,11 +942,13 @@
       "segmented.js"
     ],
     "icons": [
+      "arrow-down",
       "arrow-left",
       "caret-down",
       "check",
       "copy",
-      "trash"
+      "trash",
+      "warning-circle"
     ]
   },
   "FileUpload": {
@@ -1194,8 +1260,10 @@
     "css": [
       "00-base.css",
       "alert.css",
+      "avatar.css",
       "button.css",
       "card.css",
+      "chat.css",
       "code-block.css",
       "diagram.css",
       "dialog.css",
@@ -1214,6 +1282,8 @@
     "js": [
       "01-icons.js",
       "02-format.js",
+      "chat-actions.js",
+      "chat.js",
       "code-block-actions.js",
       "code-block.js",
       "diagram-render.js",
@@ -1223,6 +1293,7 @@
       "mermaid.js"
     ],
     "icons": [
+      "arrow-down",
       "arrow-left",
       "caret-down",
       "check",
@@ -1416,10 +1487,12 @@
       "00-base.css",
       "action-bar.css",
       "app-shell.css",
+      "avatar.css",
       "badge.css",
       "breadcrumb.css",
       "button.css",
       "card.css",
+      "chat.css",
       "code-block.css",
       "dialog.css",
       "drawer.css",
@@ -1444,6 +1517,8 @@
       "01-icons.js",
       "02-format.js",
       "app-shell.js",
+      "chat-actions.js",
+      "chat.js",
       "code-block-actions.js",
       "code-block.js",
       "dialog.js",
@@ -1454,6 +1529,7 @@
       "top-nav.js"
     ],
     "icons": [
+      "arrow-down",
       "arrow-left",
       "caret-down",
       "caret-right",
@@ -1462,6 +1538,7 @@
       "list",
       "plus",
       "trash",
+      "warning-circle",
       "x"
     ]
   },
@@ -1812,7 +1889,9 @@
     "css": [
       "00-base.css",
       "app-shell.css",
+      "avatar.css",
       "button.css",
+      "chat.css",
       "code-block.css",
       "dialog.css",
       "drawer.css",
@@ -1828,6 +1907,8 @@
     "js": [
       "01-icons.js",
       "02-format.js",
+      "chat-actions.js",
+      "chat.js",
       "code-block-actions.js",
       "code-block.js",
       "dialog.js",
@@ -1835,11 +1916,13 @@
       "table-of-contents.js"
     ],
     "icons": [
+      "arrow-down",
       "arrow-left",
       "caret-down",
       "check",
       "copy",
-      "trash"
+      "trash",
+      "warning-circle"
     ]
   },
   "Tabs": {
@@ -1914,6 +1997,7 @@
       "01-icons.js",
       "02-format.js",
       "app-shell.js",
+      "chat-actions.js",
       "chat.js",
       "code-block-actions.js",
       "code-block.js",
@@ -1949,6 +2033,7 @@
       "button.css",
       "card.css",
       "chat.css",
+      "code-block.css",
       "context-menu.css",
       "dialog.css",
       "drawer.css",
@@ -1957,6 +2042,7 @@
       "icon.css",
       "menu.css",
       "mobile-nav.css",
+      "prose.css",
       "section-summary.css",
       "section.css",
       "select.css",
@@ -1970,7 +2056,11 @@
       "02-format.js",
       "app-shell.js",
       "bottom-sheet.js",
+      "chat-actions.js",
       "chat.js",
+      "code-block-actions.js",
+      "code-block.js",
+      "dialog.js",
       "drawer.js",
       "select.js",
       "sidebar.js",
@@ -2056,6 +2146,7 @@
       "breadcrumb.css",
       "button.css",
       "card.css",
+      "chat.css",
       "cluster.css",
       "code-block.css",
       "dialog.css",
@@ -2075,6 +2166,8 @@
     "js": [
       "01-icons.js",
       "02-format.js",
+      "chat-actions.js",
+      "chat.js",
       "code-block-actions.js",
       "code-block.js",
       "dialog.js",
@@ -2084,6 +2177,7 @@
       "top-nav.js"
     ],
     "icons": [
+      "arrow-down",
       "arrow-left",
       "arrow-right",
       "caret-down",
@@ -2094,6 +2188,7 @@
       "list",
       "magnifying-glass",
       "trash",
+      "warning-circle",
       "x"
     ]
   },
@@ -2206,6 +2301,7 @@
       "calendar.css",
       "card.css",
       "chart.css",
+      "chat.css",
       "check.css",
       "code-block.css",
       "context-menu.css",
@@ -2253,6 +2349,8 @@
       "bottom-sheet.js",
       "calendar.js",
       "chart.js",
+      "chat-actions.js",
+      "chat.js",
       "code-block-actions.js",
       "code-block.js",
       "date-input.js",
@@ -2267,6 +2365,7 @@
       "toast.js"
     ],
     "icons": [
+      "arrow-down",
       "arrow-left",
       "bell",
       "calendar-blank",
@@ -2310,6 +2409,7 @@
       "01-icons.js",
       "02-format.js",
       "app-shell.js",
+      "chat-actions.js",
       "chat.js",
       "code-block-actions.js",
       "code-block.js",
@@ -2347,6 +2447,7 @@
       "card.css",
       "chart.css",
       "chat.css",
+      "code-block.css",
       "dialog.css",
       "drawer.css",
       "field.css",
@@ -2354,6 +2455,7 @@
       "link.css",
       "list.css",
       "page.css",
+      "prose.css",
       "section-summary.css",
       "section.css",
       "segmented.css",
@@ -2369,7 +2471,11 @@
       "02-format.js",
       "app-shell.js",
       "chart.js",
+      "chat-actions.js",
       "chat.js",
+      "code-block-actions.js",
+      "code-block.js",
+      "dialog.js",
       "drawer.js",
       "sidebar.js"
     ],
@@ -2377,6 +2483,7 @@
       "arrow-down",
       "arrow-left",
       "arrow-up",
+      "caret-down",
       "check",
       "check-square",
       "clock",
@@ -2395,8 +2502,10 @@
     "css": [
       "00-base.css",
       "app-shell.css",
+      "avatar.css",
       "breadcrumb.css",
       "button.css",
+      "chat.css",
       "code-block.css",
       "dialog.css",
       "drawer.css",
@@ -2415,6 +2524,8 @@
       "01-icons.js",
       "02-format.js",
       "app-shell.js",
+      "chat-actions.js",
+      "chat.js",
       "code-block-actions.js",
       "code-block.js",
       "dialog.js",
@@ -2423,6 +2534,7 @@
       "table-of-contents.js"
     ],
     "icons": [
+      "arrow-down",
       "arrow-left",
       "caret-down",
       "caret-right",
@@ -2438,6 +2550,7 @@
       "squares-four",
       "text-b",
       "trash",
+      "warning-circle",
       "x"
     ]
   },
@@ -2623,8 +2736,10 @@
       "00-base.css",
       "app-shell.css",
       "aspect-ratio.css",
+      "avatar.css",
       "button.css",
       "card.css",
+      "chat.css",
       "code-block.css",
       "dialog.css",
       "drawer.css",
@@ -2643,6 +2758,8 @@
     "js": [
       "01-icons.js",
       "02-format.js",
+      "chat-actions.js",
+      "chat.js",
       "code-block-actions.js",
       "code-block.js",
       "dialog.js",
@@ -2652,6 +2769,7 @@
       "top-nav.js"
     ],
     "icons": [
+      "arrow-down",
       "arrow-left",
       "arrow-right",
       "caret-down",
@@ -2662,6 +2780,7 @@
       "list",
       "trash",
       "upload-simple",
+      "warning-circle",
       "x"
     ]
   },
@@ -2674,6 +2793,7 @@
       "button.css",
       "calendar.css",
       "chart.css",
+      "chat.css",
       "cluster.css",
       "code-block.css",
       "diagram.css",
@@ -2707,6 +2827,8 @@
       "app-shell.js",
       "calendar.js",
       "chart.js",
+      "chat-actions.js",
+      "chat.js",
       "code-block-actions.js",
       "code-block.js",
       "dialog.js",
@@ -2719,6 +2841,7 @@
     ],
     "icons": [
       "archive",
+      "arrow-down",
       "arrow-left",
       "arrow-u-up-left",
       "arrow-u-up-right",
@@ -2738,6 +2861,7 @@
       "star",
       "trash",
       "tray",
+      "warning-circle",
       "x"
     ]
   },
@@ -2883,6 +3007,7 @@
       "avatar.css",
       "bottom-sheet.css",
       "button.css",
+      "chat.css",
       "check.css",
       "code-block.css",
       "context-menu.css",
@@ -2911,6 +3036,8 @@
       "02-format.js",
       "app-shell.js",
       "bottom-sheet.js",
+      "chat-actions.js",
+      "chat.js",
       "code-block-actions.js",
       "code-block.js",
       "dialog.js",
@@ -2921,6 +3048,7 @@
       "toast.js"
     ],
     "icons": [
+      "arrow-down",
       "arrow-left",
       "bell",
       "caret-down",
@@ -3019,8 +3147,10 @@
   "Text": {
     "css": [
       "00-base.css",
+      "avatar.css",
       "button.css",
       "card.css",
+      "chat.css",
       "cluster.css",
       "code-block.css",
       "dialog.css",
@@ -3035,17 +3165,21 @@
     "js": [
       "01-icons.js",
       "02-format.js",
+      "chat-actions.js",
+      "chat.js",
       "code-block-actions.js",
       "code-block.js",
       "dialog.js",
       "drawer.js"
     ],
     "icons": [
+      "arrow-down",
       "arrow-left",
       "caret-down",
       "check",
       "copy",
-      "trash"
+      "trash",
+      "warning-circle"
     ]
   },
   "TextField": {
@@ -3135,7 +3269,9 @@
   "Timestamp": {
     "css": [
       "00-base.css",
+      "avatar.css",
       "button.css",
+      "chat.css",
       "cluster.css",
       "code-block.css",
       "dialog.css",
@@ -3151,6 +3287,8 @@
     "js": [
       "01-icons.js",
       "02-format.js",
+      "chat-actions.js",
+      "chat.js",
       "code-block-actions.js",
       "code-block.js",
       "dialog.js",
@@ -3158,11 +3296,13 @@
       "timestamp.js"
     ],
     "icons": [
+      "arrow-down",
       "arrow-left",
       "caret-down",
       "check",
       "copy",
-      "trash"
+      "trash",
+      "warning-circle"
     ]
   },
   "Toast": {

@@ -885,5 +885,85 @@ test('Composer: 흘러나오는 중이면 data-status=streaming·보내기 꺼�
   assert.deepEqual(m.takeEffects(), []);
 });
 
+/* ── data 묶음(7단계): Chat·ChatPanel ── */
+test('Composer: 흘러나오기가 시작되면 보내기 단추가 꺼지고, 글을 치면 다시 켜진다. 보내기 자체는 흘러나오는 동안 막힌다', () => {
+  const m = composer.create({ name: 'composer', options: {}, ids: {}, items: {} });
+  m.send({ type: 'input', value: '다음 질문' });
+  m.api.setStreaming(true);
+  assert.equal(m.props('send').attrs.disabled, true, '시작하면 끈다');
+  m.send({ type: 'input', value: '다음 질문!' });
+  assert.equal(m.props('send').attrs.disabled, false, '치면 다시 켠다(옛 동작)');
+  m.takeEffects();
+  m.send({ type: 'submit' });
+  assert.deepEqual(m.takeEffects().filter(f => f.type === 'emit'), [], '흘러나오는 동안은 보내지 않는다');
+  m.send({ type: '$options', options: { streaming: false } });
+  m.send({ type: '$options', options: { streaming: true } });
+  assert.equal(m.props('send').attrs.disabled, true, 'React prop 으로 다시 시작해도 끈다');
+  m.api.setStreaming(false);
+  assert.equal(m.props('send').attrs.disabled, false);
+});
+
+import { chat, chatPanel } from '../../src/headless/core/index.js';
+
+test('Chat: 바닥을 보고 있으면 새 메시지를 따라가고, 위를 보고 있으면 「새 메시지」 단추만. 단추는 끝으로 부드럽게', () => {
+  const m = chat.create({ name: 'chat', options: {}, ids: {}, items: {} });
+  m.send({ type: 'connect' });
+  assert.deepEqual(types(m.takeEffects()), ['observe-overflow', 'scroll-end']);
+  const at = (top, reason) => ({ type: 'metrics', reason, scrollTop: top, scrollHeight: 1000, clientHeight: 400 });
+  assert.equal(m.props('jump').attrs.hidden, true);
+  m.send(at(600, 'content'));
+  assert.deepEqual(types(m.takeEffects()), ['scroll-end'], '바닥이면 따라간다');
+  m.send(at(100, 'scroll'));
+  m.send(at(100, 'content'));
+  assert.deepEqual(m.takeEffects(), [], '위를 보고 있으면 넘기지 않는다');
+  assert.equal(m.props('jump').attrs.hidden, false);
+  fire(m, 'jump', 'click', ev(), info());
+  assert.equal(m.takeEffects()[0].smooth, true);
+  assert.equal(m.props('jump').attrs.hidden, true);
+  m.send(at(560, 'scroll'));
+  m.send(at(560, 'content'));
+  assert.deepEqual(types(m.takeEffects()), ['scroll-end'], '바닥에서 48px 안이면 바닥이다');
+});
+
+test('Chat: 메시지 단추는 품은 메시지를 넘기고, 복사는 글 칸을 복사한 뒤 1.5초 동안 data-copied·check·알림. 이름은 바꾸지 않는다', () => {
+  const m = chat.create({ name: 'chat', options: {}, ids: {}, items: { cite: [{ key: 'c', cite: 'req:1' }], copy: [{ key: 'k', label: '답 복사' }] } });
+  fire(m, 'cite', 'click', ev(), info(), 'c');
+  const [cite] = m.takeEffects();
+  assert.deepEqual([cite.name, cite.detail.cite, cite.detail.message], ['cherrie-chat:cite', 'req:1', { $part: 'cite', key: 'c', closest: 'message' }]);
+  fire(m, 'copy', 'click', ev(), info(), 'k');
+  const [clip, emit] = m.takeEffects();
+  assert.deepEqual(clip.from, { $part: 'copy', key: 'k', closest: 'message', inner: 'text' });
+  assert.equal(emit.detail.text.text, true);
+  m.send(clip.then);
+  assert.equal(m.props('copy', 'k').attrs['aria-label'], '답 복사', '이름은 작성자 것 그대로');
+  assert.equal(m.props('copy', 'k').attrs['data-copied'], true);
+  assert.equal(m.children('copy', 'k')[0].attrs['data-icon'], 'check');
+  assert.deepEqual(m.children('live'), ['복사했습니다.']);
+  m.send(m.takeEffects().find(f => f.type === 'timer').then);
+  assert.equal(m.props('copy', 'k').attrs['data-copied'], false);
+  assert.deepEqual(m.children('live'), []);
+});
+
+test('ChatPanel: 열면 쓰는 칸 초점·목록 끝·open, 닫으면 나가는 움직임 뒤 숨고 여는 단추로 초점·close. Esc 는 창에서 받는다', () => {
+  const m = chatPanel.create({ name: 'chat-panel', options: { hidden: true }, ids: {}, items: { suggest: [{ key: 's', value: '', label: '이번 주 할 일은?' }] } });
+  assert.equal(m.props('root').attrs.hidden, true);
+  fire(m, 'launcher', 'click', ev(), info(), 'l');
+  const opened = m.takeEffects();
+  assert.deepEqual(types(opened), ['remember-focus', 'focus-initial', 'scroll-end', 'emit']);
+  assert.equal(opened[0].id, 'opener');
+  assert.equal(m.props('launcher', 'l').attrs['aria-expanded'], 'true');
+  const esc = fire(m, 'root', 'keydown', ev({ key: 'Escape' }), info());
+  assert.equal(esc.prevented, true);
+  const fx = m.takeEffects();
+  assert.deepEqual(types(fx), ['exit', 'restore-focus', 'emit']);
+  assert.deepEqual([fx[1].id, fx[1].prefer], ['opener', { $part: 'launcher' }], '여는 단추가 먼저, 없으면 열 때 기억한 요소');
+  assert.equal(m.props('root').attrs['data-closing'], true);
+  m.send(fx[0].then);
+  assert.equal(m.props('root').attrs.hidden, true);
+  fire(m, 'suggest', 'click', ev(), info(), 's');
+  const [fill, submit] = m.takeEffects();
+  assert.deepEqual([fill.type, fill.value, submit.type], ['fill', '이번 주 할 일은?', 'request-submit']);
+});
+
 console.log(`\n${passed}개 통과${failed.length ? `, ${failed.length}개 실패` : ''}`);
 if (failed.length) process.exitCode = 1;

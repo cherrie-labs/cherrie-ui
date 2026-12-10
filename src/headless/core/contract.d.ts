@@ -120,6 +120,10 @@ export type FocusStrategy =
 export type Effect =
   | { type: "focus"; target: Ref; preventScroll?: boolean; onlyIfFocusIn?: Ref[]; orBody?: boolean }
   | { type: "focus-initial"; strategies: FocusStrategy[]; fallback: Ref; preventScroll?: boolean }
+  /** 지금 초점이 있는 요소를 id 로 기억한다. target 은 그 요소가 있는 문서를 알려 주는 부위 */
+  | { type: "remember-focus"; id: string; target: Ref }
+  /** prefer 가 있으면 그리로, 없으면 remember-focus 로 기억한 요소로 초점을 돌리고 기억을 지운다 */
+  | { type: "restore-focus"; id: string; prefer?: Ref; preventScroll?: boolean }
   | { type: "show-modal"; target: Ref }
   | { type: "close-modal"; target: Ref }
   | { type: "show-popover"; target: Ref }

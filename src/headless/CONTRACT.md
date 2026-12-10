@@ -147,16 +147,17 @@ interface PropBundle {
 
 ### 이벤트 이름
 
-코어는 표준 DOM 이벤트 이름으로만 낸다: `click`, `keydown`, `pointerdown`, `mousedown`, `mousemove`, `focusin`, `focusout`, `input`, `toggle`, `cancel`, `close`.
+코어는 표준 DOM 이벤트 이름으로만 낸다: `click`, `keydown`, `pointerdown`, `mousedown`, `mousemove`, `focusin`, `focusout`, `input`, `submit`, `toggle`, `cancel`, `close`.
 
 | 표준 이름 | 바닐라 | React |
 | --- | --- | --- |
 | `click`, `keydown`, `pointerdown`, `mousedown`, `mousemove` | 그대로 | `onClick` 등 낙타 꼴 |
 | `focusin`, `focusout` | 그대로 | `onFocus`, `onBlur`(React는 이 둘을 focusin·focusout으로 위임한다) |
 | `input` | 그대로 | `onChange` |
+| `submit`(form) | 그대로 | `onSubmit` |
 | `toggle`(popover), `cancel`·`close`(dialog) | 그대로 | `onToggle`, `onCancel`, `onClose` |
 
-처리기는 `(event, info)`를 받는다. 코어는 `event`에서 `key`, `isComposing`, `detail`, `newState`, `preventDefault()`, `stopPropagation()`만 읽는다. 요소를 봐야 아는 사실은 연결 층이 모든 이벤트에 같은 방법으로 `info`에 채운다.
+처리기는 `(event, info)`를 받는다. 코어는 `event`에서 `key`, `isComposing`, `keyCode`, `shiftKey`, `detail`, `newState`, `preventDefault()`, `stopPropagation()`만 읽는다. 요소를 봐야 아는 사실은 연결 층이 모든 이벤트에 같은 방법으로 `info`에 채운다.
 
 | `info` | 뜻 |
 | --- | --- |
@@ -208,6 +209,8 @@ DOM이 필요한 일은 코어가 효과로 요청하고 `dom/effects.js`의 `cr
 | `select-text` | `target` 요소의 글자를 모두 고른다 |
 | `fill` | `target`(입력 칸)에 `value`를 넣고 `input` 이벤트를 내고 초점을 준다 |
 | `request-submit` | `target`(form)의 `requestSubmit()` |
+| `remember-focus` | 지금 초점이 있는 요소를 `id`로 기억한다(문서 몸통이면 기억하지 않는다) |
+| `restore-focus` | `prefer`가 있으면 그리로, 없으면 같은 `id`로 기억한 요소로 초점을 돌리고 기억을 지운다 |
 | `autosize` | `target`(글 칸)의 높이를 글에 맞춘다 |
 | `scroll-end` | `target`을 끝(맨 아래)으로 넘긴다. `smooth`면 부드럽게, 움직임 줄이기면 바로 |
 | `observe-overflow` | `target`의 크기·스크롤 치수를 사건 `then`으로 보낸다(처음·넘길 때·크기가 바뀔 때, `content`면 안에 요소·글자가 더해질 때). 같은 `id`로 다시 걸면 앞 감시를 끊는다. 실행기가 없어질 때 모두 끊는다 |
@@ -232,6 +235,9 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 - MetadataList 복사 단추의 이름(`aria-label`)은 작성자 것이 원천이라 복사한 동안에도 바꾸지 않는다. 「복사했습니다.」는 목록 뒤 알림 칸(`live`)만 읽는다. 작성자가 이름을 주지 않았을 때만 「값 복사」를 단다. 복사한 1.5초 동안은 값 없는 `data-copied`와 check 아이콘이다.
 - Timer는 시각을 `clockSource.now()`에서 읽고 250ms마다 다시 센다. 토글 단추는 `aria-pressed`와 `data-pressed`를 함께 바꾼다.
 - CodeBlock 코어는 복사와 펼치기만 한다. 줄 나누기·칠하기·머리줄·펼칠 만큼 긴지 재기는 디자인 층이 맡는다(바닐라 `src/js/code-block.js`, React `src/design/code-lines.js`). 그리기가 조작부에 `data-cherrie-part`(`copy`·`copy-label`·`status`·`expand`·`expand-label`)를 달고, 길다고 재면 뿌리에 `data-collapsible`을 단다(옵션 `collapsible`). 복사는 코드 칸(`pre`)의 보이는 글자를 쓴다. 옛 스크립트의 원문과 같은 글자다(diff 기호 칸 포함).
+- Chat 코어는 목록 따라가기와 메시지 단추만 한다. 메시지를 짓고 붙이는 일(`Cherrie.chat.append`·`typing`, React 상태)은 디자인 층이 맡고, 그리기가 메시지·글 칸·다시 보내기에 `data-cherrie-part`(`message`·`text`·`retry`)를 단다. 메시지 단추(근거·다시 보내기·복사)는 그 이름표로 자기를 품은 메시지를 찾아 사건에 넘긴다. 바닥에서 48px 안을 보고 있으면 새 내용이 올 때 끝으로 따라가고, 아니면 「새 메시지」 단추만 띄운다. 복사가 되면 1.5초 동안 단추에 `data-copied`와 check 아이콘을 달고 목록 뒤 알림 칸에 「복사했습니다.」를 쓴다. 단추 이름(`aria-label`)은 작성자 것 그대로 둔다(MetadataList 와 같은 규칙).
+- Composer 코어는 Enter 보내기(Shift+Enter·한글 조합 중에는 보내지 않는다), 빈 칸·꺼짐·흘러나오는 중의 보내기 막기, 멈추기, 높이 늘리기를 한다. `cherrie-composer:send`는 취소할 수 있고, 취소하지 않으면 칸을 비운다. 흘러나오기가 시작되면 보내기 단추를 끄고, 그 뒤 글을 치면 다시 켠다(보내기 자체는 흘러나오는 동안 막힌다). 흘러나오는 중은 React `streaming` prop, 바닐라 `data-status="streaming"` 또는 `setStreaming()`으로 준다.
+- ChatPanel 코어는 모달이 아닌 대화창의 열고 닫기를 한다. 열면 쓰는 칸에 초점을 두고 목록 끝으로 넘긴다. 창 안의 Esc·닫기 단추는 나가는 움직임 뒤 숨기고 초점을 여는 단추로, 여는 단추가 없으면 열 때 초점이 있던 요소로 돌린다. 창 밖의 Esc 는 닫지 않는다. 제안 단추는 그 글을 쓰는 칸에 채우고 폼을 제출한다(`fill`·`request-submit`).
 
 ### Combobox(비동기)
 
@@ -255,9 +261,10 @@ React에서 `emit`은 DOM 이벤트로 내도 되고, 연결 층이 `cherrie-<na
 | 7단계 data 묶음 | `Machine.children(part, key?)`: 여러 개 부위는 항목마다 자식을 준다(복사 단추의 아이콘, 타이머 글자 칸) | 연결 층은 `many` 부위의 항목마다 `key`를 넘겨 묻는다. 한 개 부위는 그대로 |
 | 7단계 data 묶음 | 효과 `clipboard` 추가 | DOM 실행기가 `text`를 클립보드에 쓰고 `then`·`otherwise`를 보낸다 |
 | 7단계 data 묶음(CodeBlock) | `clipboard`에 `from`(요소의 보이는 글자), 효과 `select-text` 추가 | DOM 실행기가 `from` 요소의 `innerText`를 쓰고, `select-text`는 그 요소의 글자를 고른다 |
-| 7단계 Composer | 중립 이벤트에 `keyCode`·`shiftKey` 추가 | React 연결 층이 넘긴다(바닐라·Vue 는 브라우저 이벤트를 그대로 넘겨 이미 있다). React 에서 Combobox 의 keyCode 229 검사가 이제 동작한다 |
+| 7단계 Composer | 표준 이벤트 `submit` 추가(React `onSubmit`). 중립 이벤트에 `keyCode`·`shiftKey` 추가 | React 연결 층이 넘긴다(바닐라·Vue 는 브라우저 이벤트를 그대로 넘겨 이미 있다). React 에서 Combobox 의 keyCode 229 검사가 이제 동작한다 |
 | 7단계 Chat | `Ref`에 `closest`·`inner`(그 요소를 품은 부위·그 안의 부위, `data-cherrie-part`로 찾는다), emit detail 의 `text`(요소 대신 보이는 글자), 효과 `fill`·`request-submit` 추가 | DOM 실행기가 효과의 참조를 풀 때 따른다. 디자인 그리기는 메시지·글 칸에 부위 이름표를 단다 |
-| 7단계 넘침 감시 | 효과 `observe-overflow`·`unobserve`·`scroll-end`·`autosize` 추가. 크기·스크롤 치수가 사건으로 코어에 온다 | DOM 실행기가 감시를 걸고 끊는다. 넘침 표시와 「바닥을 보고 있나」는 코어가 치수로 셈한다 |
+| 7단계 넘침 감시 | 효과 `observe-overflow`·`unobserve`·`scroll-end`·`autosize` 추가. 크기·스크롤 치수가 사건으로 코어에 온다. `content` 감시는 더해진 요소와 글이 든 글자 노드를 늘어남으로 센다 | DOM 실행기가 감시를 걸고 끊는다. 넘침 표시와 「바닥을 보고 있나」는 코어가 치수로 셈한다 |
+| 7단계 ChatPanel | 효과 `remember-focus`·`restore-focus` 추가 | DOM 실행기가 id 별로 초점 요소를 기억하고 돌려준다. 브라우저가 돌려주지 않는 모달 아닌 창(ChatPanel)이 쓴다 |
 | 4단계 검토 반영 | 제어 값은 요청-승인: `ControlSpec.type`·`normalize`·`keep`, 사건 `$controlled`·`$control`, `Machine.takeRequests()`. `createMachine`의 `controls`·`facts`·`after`. 같은 값 사건은 같은 상태. Dialog 전이를 순수하게(쌓임은 `after`). Menu 항목의 기본 `role="menuitem"`. Combobox 숨은 칸·지우기·열기 단추에 `generate.fallback`(입력 칸 뒤) | 바닐라는 없음. 요소를 그리는 연결 층은 `$controlled`·`$control`로 제어 값을 맞추고 `takeRequests()`를 `on<이름>Change`로 전한다 |
 | 4단계(React 연결 층) | `PartSpec.tag`·`also`, `ComponentSpec.controls`, `MachineInit.idBase`, 사건 `$label` 추가. 코어 이름 짓기가 `idFor(init, 이름)`으로 바뀜 | 바닐라는 없음(모두 선택 칸). 직접 그리는 연결 층은 `idBase`를 주고 `controls`로 제어 값을 맞춘다 |
 

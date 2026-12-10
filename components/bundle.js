@@ -3205,16 +3205,9 @@ window.Cherrie = Cherrie;
   Cherrie.chart = { render, update, niceTicks };
 })();
 
-/* ── chat.js ── */
-/* Chat · Composer · ChatPanel — 대화 목록, 쓰고 보내는 칸, 떠 있는 대화창.
-   마크업:
-   <div class="cherrie-chat" data-cherrie="chat" role="log" aria-live="polite" aria-label="대화"> … .cherrie-chat__msg … </div>
-   <form class="cherrie-composer" data-cherrie="composer"><textarea class="cherrie-composer__input" rows="1" aria-label="메시지"></textarea>
-     <div class="cherrie-composer__bar"> … <button class="cherrie-btn cherrie-btn--primary cherrie-btn--sm cherrie-btn--icon cherrie-composer__send" type="submit" aria-label="보내기">…</button>
-     <button class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-composer__stop" type="button">멈추기</button></div></form>
-   <button class="cherrie-chat-launcher" data-cherrie="chat-launcher" aria-controls="ask" aria-expanded="false">…</button>
-   <section class="cherrie-chat-panel" id="ask" data-cherrie="chat-panel" role="dialog" aria-modal="false" aria-labelledby="…" hidden> … </section>
-   이벤트: cherrie-composer:send {text}(취소하면 칸을 비우지 않는다) · cherrie-composer:stop · cherrie-chat:retry {message} · cherrie-chat:cite {cite} · cherrie-chat:copy {text} */
+/* ── chat-actions.js ── */
+/* Chat 동작 — 대화 목록 따라가기·메시지 단추, 쓰고 보내는 칸, 떠 있는 대화창과 여는 단추. 메시지 짓기는 chat.js(그리기)가 맡는다.
+   헤드리스에서는 코어 chat·composer·chat-panel 이 같은 일을 한다. 마크업과 이벤트는 chat.js 머리 설명에 있다. */
 (() => {
   const NEAR = 48; // 바닥에서 이만큼 안이면 「바닥을 보고 있다」
 
@@ -3257,7 +3250,7 @@ window.Cherrie = Cherrie;
         list.dispatchEvent(new CustomEvent("cherrie-chat:cite", { bubbles: true, detail: { cite: t.getAttribute("data-cite"), message: msg } }));
       } else if (t.hasAttribute("data-chat-copy") && msg) {
         const text = (msg.querySelector(".cherrie-chat__text") || msg).innerText;
-        copy(text).then(() => { flash(t); }, () => {});
+        copy(text).then(() => { flash(t, list); }, () => {});
         list.dispatchEvent(new CustomEvent("cherrie-chat:copy", { bubbles: true, detail: { text: text, message: msg } }));
       }
     }
@@ -3281,101 +3274,21 @@ window.Cherrie = Cherrie;
     if (!(navigator.clipboard && navigator.clipboard.writeText)) return Promise.reject(new Error("no clipboard"));
     return navigator.clipboard.writeText(text);
   }
-  function flash(btn) {
-    const label = btn.getAttribute("aria-label") || "";
-    btn.setAttribute("aria-label", "복사했습니다");
+  /* 복사한 1.5초 동안 data-copied 와 check 아이콘, 목록 뒤 알림 칸에 「복사했습니다.」. 단추 이름(aria-label)은 작성자 것이 원천이라 바꾸지 않는다 */
+  function flash(btn, list) {
+    let live = list.nextElementSibling;
+    if (!live || !live.hasAttribute("data-chat-live")) {
+      live = document.createElement("span"); live.className = "cherrie-sr-only"; live.setAttribute("role", "status"); live.setAttribute("data-chat-live", "");
+      list.insertAdjacentElement("afterend", live);
+    }
+    btn.setAttribute("data-copied", "");
     btn.replaceChildren(Cherrie.icon("check"));
-    setTimeout(() => { btn.setAttribute("aria-label", label); btn.replaceChildren(Cherrie.icon("copy")); }, 1500);
+    live.textContent = "복사했습니다.";
+    clearTimeout(btn._cherrieCopied);
+    btn._cherrieCopied = setTimeout(() => { btn.removeAttribute("data-copied"); btn.replaceChildren(Cherrie.icon("copy")); live.textContent = ""; }, 1500);
   }
 
-  /* 메시지 한 건을 만든다. 글은 textContent 로 넣는다(서식이 필요하면 소비자가 만든 노드를 append 에 바로 넘긴다).
-     m: { mine, author, avatar(img 주소), time, text, status: "sending"|"failed", cites: [{id, label, kind}] } */
-  function message(m) {
-    const el = document.createElement("div");
-    el.className = "cherrie-chat__msg" + (m.mine ? " cherrie-chat__msg--mine" : "");
-    if (!m.mine) {
-      const av = document.createElement("div");
-      av.className = "cherrie-chat__avatar";
-      if (m.avatar) { const img = document.createElement("img"); img.src = m.avatar; img.alt = ""; av.appendChild(img); }
-      else { const a = document.createElement("span"); a.className = "cherrie-avatar cherrie-avatar--sm"; a.textContent = (m.author || "?").slice(0, 1); av.appendChild(a); }
-      el.appendChild(av);
-      const head = document.createElement("div");
-      head.className = "cherrie-chat__head";
-      head.innerHTML = '<span class="cherrie-chat__author"></span><time class="cherrie-chat__time"></time>';
-      head.firstChild.textContent = m.author || "";
-      head.lastChild.textContent = m.time || "";
-      el.appendChild(head);
-    }
-    const text = document.createElement("div");
-    text.className = "cherrie-chat__text";
-    text.textContent = m.text || "";
-    el.appendChild(text);
-    if (m.cites && m.cites.length) {
-      const cs = document.createElement("div");
-      cs.className = "cherrie-chat__cites";
-      m.cites.forEach(c => {
-        const b = document.createElement("button");
-        b.type = "button"; b.className = "cherrie-chat__cite"; b.setAttribute("data-cite", c.id);
-        if (c.kind) { const k = document.createElement("b"); k.textContent = c.kind; b.appendChild(k); }
-        const s = document.createElement("span"); s.textContent = c.label; b.appendChild(s);
-        cs.appendChild(b);
-      });
-      el.appendChild(cs);
-    }
-    const foot = document.createElement("div");
-    foot.className = "cherrie-chat__foot";
-    if (m.mine && m.time) { const t = document.createElement("time"); t.className = "cherrie-chat__time"; t.textContent = m.time; foot.appendChild(t); }
-    el.appendChild(foot);
-    setStatus(el, m.status || null);
-    return el;
-  }
-
-  function append(idOrEl, m) {
-    const list = Cherrie.byId(idOrEl);
-    if (!list) return null;
-    const node = m && m.nodeType === 1 ? m : message(m || {});
-    const jump = list.querySelector(".cherrie-chat__jump");
-    list.insertBefore(node, jump || null);
-    return node;
-  }
-
-  /* 상태: "sending"(보내는 중…) · "failed"(보내지 못했다 + 다시 보내기) · null(지운다) */
-  function setStatus(msg, state) {
-    const foot = msg.querySelector(".cherrie-chat__foot");
-    if (!foot) return;
-    const old = foot.querySelector(".cherrie-chat__status");
-    if (old) old.remove();
-    msg.removeAttribute("data-status");
-    if (!state) return;
-    msg.setAttribute("data-status", state);
-    const s = document.createElement("span");
-    if (state === "sending") { s.className = "cherrie-chat__status"; s.textContent = "보내는 중…"; }
-    else {
-      s.className = "cherrie-chat__status cherrie-chat__status--failed";
-      s.setAttribute("role", "alert");
-      s.appendChild(Cherrie.icon("warning-circle"));
-      s.appendChild(document.createTextNode("보내지 못했습니다 · "));
-      const r = document.createElement("button"); r.type = "button"; r.className = "cherrie-chat__retry"; r.textContent = "다시 보내기";
-      s.appendChild(r);
-    }
-    foot.insertBefore(s, foot.firstChild);
-  }
-
-  /* 상대가 쓰는 중: 목록 끝에 점 셋을 둔다. on=false 면 지운다 */
-  function typing(idOrEl, on, m) {
-    const list = Cherrie.byId(idOrEl);
-    if (!list) return null;
-    const cur = list.querySelector(".cherrie-chat__msg[data-typing]");
-    if (!on) { if (cur) cur.remove(); return null; }
-    if (cur) return cur;
-    const el = message(Object.assign({}, m || {}, { text: "" }));
-    el.setAttribute("data-typing", "");
-    const t = el.querySelector(".cherrie-chat__text");
-    t.innerHTML = '<span class="cherrie-chat__typing" role="status" aria-label="답을 쓰는 중"><i></i><i></i><i></i></span>';
-    return append(list, el);
-  }
-
-  Cherrie.chat = { append: append, message: message, setStatus: setStatus, typing: typing, scrollToEnd: scrollToEnd };
+  Cherrie.chat = Object.assign(Cherrie.chat || {}, { scrollToEnd: scrollToEnd });
 
   /* ── 쓰고 보내는 칸 ── */
   function autosize(ta) {
@@ -3493,6 +3406,112 @@ window.Cherrie = Cherrie;
   });
 
   Cherrie.chatPanel = { open: open, close: close, toggle: toggle };
+})();
+
+/* ── chat.js ── */
+/* Chat 그리기 — 메시지를 짓고(Cherrie.chat.message·append·setStatus·typing) 목록에 넣는다.
+   지은 메시지·글·다시 보내기 단추에 data-cherrie-part(message·text·retry)를 달아 동작 쪽이 클래스 없이 찾게 한다.
+   따라가기·쓰고 보내기·대화창 여닫기 같은 동작은 chat-actions.js 가 맡는다(헤드리스에서는 코어 chat·composer·chat-panel).
+   아래는 세 부품의 마크업과 이벤트다.
+   마크업:
+   <div class="cherrie-chat" data-cherrie="chat" role="log" aria-live="polite" aria-label="대화"> … .cherrie-chat__msg … </div>
+   <form class="cherrie-composer" data-cherrie="composer"><textarea class="cherrie-composer__input" rows="1" aria-label="메시지"></textarea>
+     <div class="cherrie-composer__bar"> … <button class="cherrie-btn cherrie-btn--primary cherrie-btn--sm cherrie-btn--icon cherrie-composer__send" type="submit" aria-label="보내기">…</button>
+     <button class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-composer__stop" type="button">멈추기</button></div></form>
+   <button class="cherrie-chat-launcher" data-cherrie="chat-launcher" aria-controls="ask" aria-expanded="false">…</button>
+   <section class="cherrie-chat-panel" id="ask" data-cherrie="chat-panel" role="dialog" aria-modal="false" aria-labelledby="…" hidden> … </section>
+   이벤트: cherrie-composer:send {text}(취소하면 칸을 비우지 않는다) · cherrie-composer:stop · cherrie-chat:retry {message} · cherrie-chat:cite {cite} · cherrie-chat:copy {text} */
+(() => {
+  /* 메시지 한 건을 만든다. 글은 textContent 로 넣는다(서식이 필요하면 소비자가 만든 노드를 append 에 바로 넘긴다).
+     m: { mine, author, avatar(img 주소), time, text, status: "sending"|"failed", cites: [{id, label, kind}] } */
+  function message(m) {
+    const el = document.createElement("div");
+    el.className = "cherrie-chat__msg" + (m.mine ? " cherrie-chat__msg--mine" : "");
+    el.setAttribute("data-cherrie-part", "message");
+    if (!m.mine) {
+      const av = document.createElement("div");
+      av.className = "cherrie-chat__avatar";
+      if (m.avatar) { const img = document.createElement("img"); img.src = m.avatar; img.alt = ""; av.appendChild(img); }
+      else { const a = document.createElement("span"); a.className = "cherrie-avatar cherrie-avatar--sm"; a.textContent = (m.author || "?").slice(0, 1); av.appendChild(a); }
+      el.appendChild(av);
+      const head = document.createElement("div");
+      head.className = "cherrie-chat__head";
+      head.innerHTML = '<span class="cherrie-chat__author"></span><time class="cherrie-chat__time"></time>';
+      head.firstChild.textContent = m.author || "";
+      head.lastChild.textContent = m.time || "";
+      el.appendChild(head);
+    }
+    const text = document.createElement("div");
+    text.className = "cherrie-chat__text";
+    text.setAttribute("data-cherrie-part", "text");
+    text.textContent = m.text || "";
+    el.appendChild(text);
+    if (m.cites && m.cites.length) {
+      const cs = document.createElement("div");
+      cs.className = "cherrie-chat__cites";
+      m.cites.forEach(c => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "cherrie-chat__cite"; b.setAttribute("data-cite", c.id);
+        if (c.kind) { const k = document.createElement("b"); k.textContent = c.kind; b.appendChild(k); }
+        const s = document.createElement("span"); s.textContent = c.label; b.appendChild(s);
+        cs.appendChild(b);
+      });
+      el.appendChild(cs);
+    }
+    const foot = document.createElement("div");
+    foot.className = "cherrie-chat__foot";
+    if (m.mine && m.time) { const t = document.createElement("time"); t.className = "cherrie-chat__time"; t.textContent = m.time; foot.appendChild(t); }
+    el.appendChild(foot);
+    setStatus(el, m.status || null);
+    return el;
+  }
+
+  function append(idOrEl, m) {
+    const list = Cherrie.byId(idOrEl);
+    if (!list) return null;
+    const node = m && m.nodeType === 1 ? m : message(m || {});
+    const jump = list.querySelector(".cherrie-chat__jump");
+    list.insertBefore(node, jump || null);
+    return node;
+  }
+
+  /* 상태: "sending"(보내는 중…) · "failed"(보내지 못했다 + 다시 보내기) · null(지운다) */
+  function setStatus(msg, state) {
+    const foot = msg.querySelector(".cherrie-chat__foot");
+    if (!foot) return;
+    const old = foot.querySelector(".cherrie-chat__status");
+    if (old) old.remove();
+    msg.removeAttribute("data-status");
+    if (!state) return;
+    msg.setAttribute("data-status", state);
+    const s = document.createElement("span");
+    if (state === "sending") { s.className = "cherrie-chat__status"; s.textContent = "보내는 중…"; }
+    else {
+      s.className = "cherrie-chat__status cherrie-chat__status--failed";
+      s.setAttribute("role", "alert");
+      s.appendChild(Cherrie.icon("warning-circle"));
+      s.appendChild(document.createTextNode("보내지 못했습니다 · "));
+      const r = document.createElement("button"); r.type = "button"; r.className = "cherrie-chat__retry"; r.setAttribute("data-cherrie-part", "retry"); r.textContent = "다시 보내기";
+      s.appendChild(r);
+    }
+    foot.insertBefore(s, foot.firstChild);
+  }
+
+  /* 상대가 쓰는 중: 목록 끝에 점 셋을 둔다. on=false 면 지운다 */
+  function typing(idOrEl, on, m) {
+    const list = Cherrie.byId(idOrEl);
+    if (!list) return null;
+    const cur = list.querySelector(".cherrie-chat__msg[data-typing]");
+    if (!on) { if (cur) cur.remove(); return null; }
+    if (cur) return cur;
+    const el = message(Object.assign({}, m || {}, { text: "" }));
+    el.setAttribute("data-typing", "");
+    const t = el.querySelector(".cherrie-chat__text");
+    t.innerHTML = '<span class="cherrie-chat__typing" role="status" aria-label="답을 쓰는 중"><i></i><i></i><i></i></span>';
+    return append(list, el);
+  }
+
+  Cherrie.chat = Object.assign(Cherrie.chat || {}, { append: append, message: message, setStatus: setStatus, typing: typing });
 })();
 
 /* ── code-block-actions.js ── */

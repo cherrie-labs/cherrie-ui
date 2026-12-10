@@ -61,7 +61,7 @@ export function observe() {
     }),
     // 복사 단추 이름: 복사한 동안에도 작성자 이름 그대로다(「복사했습니다.」는 알림 칸만 읽는다)
     copyNames: [...document.querySelectorAll('[data-cherrie~="metadata-list"] [data-copy]')].map(b => b.getAttribute('aria-label')),
-    copyLive: [...document.querySelectorAll('[data-cherrie~="metadata-list"] + [role="status"]')].map(l => l.textContent),
+    copyLive: [...document.querySelectorAll('[data-cherrie~="metadata-list"] + [role="status"]')].map(l => l.textContent).filter(t => t),
     clip: document.body.dataset.clip || null,
     // CodeBlock: 접힘, 복사 단추(표시·글자), 펼치기 단추(aria-expanded·글자), 알림 칸, 고른 글자 길이
     codeBlocks: [...document.querySelectorAll('[data-cherrie~="code-block"]')].map(r => {
@@ -72,7 +72,20 @@ export function observe() {
         expand ? `${expand.getAttribute('aria-expanded')}:${expand.textContent.trim()}` : '-',
         status ? status.textContent : '-'].join('|');
     }),
-    selected: String(getSelection()).length
+    selected: String(getSelection()).length,
+    // 대화 묶음: 목록(새 메시지 단추·바닥에 있나·메시지 수), 쓰는 칸(값·보내기 꺼짐·상태·높이), 대화창(숨김·닫는 중), 복사 단추 이름, 받은 이벤트
+    chats: [...document.querySelectorAll('[data-cherrie~="chat"]')].map(l => {
+      const j = l.querySelector('.cherrie-chat__jump');
+      return `${j ? j.hidden : '-'}|${l.scrollHeight - l.scrollTop - l.clientHeight < 2}|${l.querySelectorAll('.cherrie-chat__msg').length}`;
+    }),
+    composers: [...document.querySelectorAll('[data-cherrie~="composer"]')].map(c => {
+      const ta = c.querySelector('textarea'), send = c.querySelector('[type=submit]');
+      return `${ta.value}|${send ? send.disabled : '-'}|${c.getAttribute('data-status')}|${ta.style.height}`;
+    }),
+    panels: [...document.querySelectorAll('[data-cherrie~="chat-panel"]')].map(p => `${p.hidden}|${p.hasAttribute('data-closing')}`),
+    chatCopies: [...document.querySelectorAll('[data-chat-copy]')].map(b => `${b.getAttribute('aria-label')}|${b.hasAttribute('data-copied')}|${(b.querySelector('svg[data-icon]') || { getAttribute: () => '-' }).getAttribute('data-icon')}`),
+    chatLive: [...document.querySelectorAll('[data-cherrie~="chat"] + [role="status"]')].map(l => l.textContent).filter(t => t),
+    events: document.body.dataset.events || null
   };
 }
 
@@ -150,6 +163,8 @@ async function compare(component, scenario, o = {}) {
       // 마우스를 먼저 치우고(가리킴 전환이 끝나게) 깜빡이는 입력 커서는 감춘 뒤 찍는다
       await before.page.mouse.move(0, 0); await after.page.mouse.move(0, 0);
       for (const pg of [before.page, after.page]) await pg.addStyleTag({ content: '* { caret-color: transparent !important; }' });
+      // 가리킴이 풀린 뒤의 전환(배경색 등)이 시작된 다음에 기다린다. 바로 재면 아직 시작하지 않은 전환을 놓친다
+      await Promise.all([settle(before.page), settle(after.page)]);
       await Promise.all([waitAnimations(before.page), waitAnimations(after.page)]);
       await Promise.all([settle(before.page), settle(after.page)]);
       const [pa, pb] = await Promise.all([before.page.screenshot(), after.page.screenshot()]);
@@ -184,6 +199,18 @@ export const fill = (sel, text) => p => p.fill(sel, text);
 export const exitWait = { wait: 450 };
 
 /** 미리보기가 아닌 쪽에서 견주는 장면: 경계 장면 쪽(tools/headless/edge.html)의 옛 행동 스크립트판과 헤드리스판 */
+/** 대화 묶음의 이벤트를 body 의 data-events 에 적는다(관찰 events) */
+export const listenChat = p => p.evaluate(() => {
+  const log = t => { document.body.dataset.events = `${document.body.dataset.events || ''}${t};`; };
+  document.addEventListener('cherrie-chat:cite', e => log(`cite:${e.detail.cite}:${!!(e.detail.message && e.detail.message.matches('.cherrie-chat__msg'))}`));
+  document.addEventListener('cherrie-chat:retry', e => log(`retry:${!!(e.detail.message && e.detail.message.matches('.cherrie-chat__msg'))}`));
+  document.addEventListener('cherrie-chat:copy', e => log(`copy:${e.detail.text}`));
+  document.addEventListener('cherrie-composer:send', e => log(`send:${e.detail.text}`));
+  document.addEventListener('cherrie-composer:stop', () => log('stop'));
+  document.addEventListener('cherrie-chat-panel:open', () => log('open'));
+  document.addEventListener('cherrie-chat-panel:close', () => log('close'));
+});
+
 export const PAGES = { Edge: { before: '/tools/headless/edge-old.html', after: '/tools/headless/edge.html' } };
 
 export const SCENARIOS = {
@@ -344,6 +371,65 @@ Object.assign(SCENARIOS, {
     }, { wait: 50 }],
     ['펼치기', click('[data-cherrie="code-block"][data-max-height] [data-cherrie-part="expand"]'), { wait: 300, shot: true }],
     ['키보드로 접기', async p => { await p.focus('[data-cherrie="code-block"][data-max-height] [data-cherrie-part="expand"]'); await p.keyboard.press('Enter'); }, { wait: 300 }]
+  ],
+  Chat: [
+    // 첫 화면에는 쓰는 중 점 셋이 끝없이 움직여 캡처가 그 위상에 따라 다르다. 캡처는 점이 걷힌 뒤에 한다
+    ['처음: 목록은 끝까지 넘겨져 있다', listenChat, { wait: 50 }],
+    ['Shift+Enter 는 줄을 바꾸고 보내지 않는다', async p => { await p.focus('#pv-comp textarea'); await p.keyboard.type('첫 줄'); await p.keyboard.press('Shift+Enter'); await p.keyboard.type('둘째 줄'); }, { wait: 100 }],
+    ['Enter 로 보내면 칸을 비우고 내 메시지·쓰는 중이 붙고 끝으로 따라간다', press('Enter'), { wait: 200 }],
+    ['답이 붙는다', () => {}, { wait: 1300, shot: true }],
+    ['위로 올려 둔 채 새 메시지가 오면 「새 메시지」 단추만 뜬다', async p => {
+      await p.evaluate(() => { document.getElementById('pv-chat').scrollTop = 0; });
+      await p.waitForTimeout(100);
+      await p.focus('#pv-comp textarea'); await p.keyboard.type('하나 더'); await p.keyboard.press('Enter');
+    }, { wait: 1500 }],
+    ['「새 메시지」 단추로 끝까지 내려간다', click('#pv-chat .cherrie-chat__jump'), { wait: 900 }],
+    ['근거 단추는 cite 이벤트', click('#pv-chat [data-cite="req:230"]'), { wait: 50 }],
+    ['다시 보내기는 retry 이벤트', click('#pv-chat .cherrie-chat__retry'), { wait: 50 }],
+    ['복사가 되면 data-copied·check·알림 칸 「복사했습니다.」(단추 이름은 그대로)', async p => {
+      await p.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+      await p.click('#pv-chat [data-chat-copy]');
+    }, { wait: 200 }],
+    ['복사한 글자', async p => p.evaluate(async () => { document.body.dataset.clip = await navigator.clipboard.readText(); }), { wait: 50 }],
+    ['1.5초 뒤 되돌린다', () => {}, { wait: 1600 }]
+  ],
+  Composer: [
+    ['처음: 빈 칸은 보내기가 꺼지고, 흘러나오는 중·막힌 칸', listenChat, { shot: true }],
+    ['글을 치면 보내기가 켜지고 칸이 늘어난다', fill('[data-cherrie="composer"] textarea', '첫 줄\n둘째 줄\n셋째 줄'), { wait: 100 }],
+    ['보내기를 막으면(미리보기) 글이 남는다', click('[data-cherrie="composer"] [type=submit]'), { wait: 100 }],
+    ['흘러나오는 중에 글을 치면 보내기 단추가 다시 켜진다(보내기는 멈추기 단추에 가려 있다)', fill('[data-cherrie="composer"][data-status="streaming"] textarea', '다음 질문'), { wait: 100 }],
+    ['한글 조합 중 Enter 는 보내지 않는다', async p => {
+      await p.focus('[data-cherrie="composer"] textarea');
+      await p.evaluate(() => {
+        const ta = document.querySelector('[data-cherrie="composer"] textarea');
+        ta.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', isComposing: true, bubbles: true, cancelable: true }));
+        ta.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', keyCode: 229, bubbles: true, cancelable: true }));
+      });
+    }, { wait: 50 }],
+    ['흘러나오는 중의 멈추기', click('[data-cherrie="composer"][data-status="streaming"] .cherrie-composer__stop'), { wait: 50 }],
+    ['칸을 비우면 보내기가 꺼진다', fill('[data-cherrie="composer"] textarea', ''), { wait: 100 }]
+  ],
+  ChatPanel: [
+    ['처음: 열린 대화창(여는 단추는 열린 동안 숨는다)', listenChat, { shot: true }],
+    ['닫기 단추: 나가는 움직임 뒤 숨고 초점이 여는 단추로', click('#ask [data-cherrie-close]'), { wait: 400 }],
+    ['여는 단추: 쓰는 칸에 초점, 목록 끝으로', click('.cherrie-chat-launcher'), { wait: 200 }],
+    ['창 안에서 Esc 는 닫는다', press('Escape'), { wait: 400 }],
+    ['창 밖에서 Esc 는 닫지 않는다(모달이 아니다)', async p => { await p.click('.cherrie-chat-launcher'); await p.waitForTimeout(200); await p.evaluate(() => document.activeElement && document.activeElement.blur()); await p.keyboard.press('Escape'); }, { wait: 300 }],
+    ['제안 단추: 그 글을 보내고 답이 흘러나온다(멈추기 단추)', click('#ask [data-chat-suggest]'), { wait: 300 }],
+    ['멈추기', click('#ask .cherrie-composer__stop'), { wait: 100 }],
+    // 여는 단추를 떼고 제목에 초점을 둔 채 API 로 연다. 닫으면 초점이 제목으로 돌아온다(옛 스크립트와 같다)
+    ['여는 단추가 없으면 닫을 때 열 때 초점이 있던 요소로 돌아온다', async p => {
+      await p.click('#ask [data-cherrie-close]');
+      await p.waitForTimeout(400);
+      await p.evaluate(() => {
+        document.querySelector('.cherrie-chat-launcher').remove();
+        const h = document.querySelector('.pv-page h1');
+        h.tabIndex = -1; h.focus();
+        if (window.CherrieHeadless) window.CherrieHeadless.get('ask').open(); else window.Cherrie.chatPanel.open('ask');
+      });
+      await p.waitForTimeout(200);
+      await p.click('#ask [data-cherrie-close]');
+    }, { wait: 400 }]
   ],
   Timer: [
     ['처음: 거꾸로 세기 01:10, 자동 시작한 타이머', () => {}, { shot: true }],
